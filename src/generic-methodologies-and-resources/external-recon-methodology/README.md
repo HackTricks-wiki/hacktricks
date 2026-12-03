@@ -1,40 +1,40 @@
-# Methodik für External Recon
+# <span class="translation-source-anchor" id="external-recon-methodology"></span>Methodik der externen Aufklärung
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Asset-Ermittlung
+## <span class="translation-source-anchor" id="assets-discoveries"></span>Entdeckung von Assets
 
-Eine kategorisierte Liste zusätzlicher OSINT- und Web-Ermittlungsprojekte findest du unter [Tools und Ressourcen von Drittanbietern](../third-party-tools-and-resources.md#osint).
+Eine kategorisierte Liste weiterer OSINT- und Web-Discovery-Projekte finden Sie unter [Drittanbieter-Tools und Ressourcen](../third-party-tools-and-resources.md#osint).
 
-> Man hat dir also gesagt, dass alles, was einem bestimmten Unternehmen gehört, im Scope liegt, und du möchtest herausfinden, was dieses Unternehmen tatsächlich besitzt.
+> Man hat Ihnen also gesagt, dass alles, was zu einem bestimmten Unternehmen gehört, zum Scope zählt, und Sie möchten herausfinden, was dieses Unternehmen tatsächlich besitzt.
 
 Ziel dieser Phase ist es, alle **Unternehmen im Besitz des Hauptunternehmens** und anschließend alle **Assets** dieser Unternehmen zu ermitteln. Dazu werden wir:<sup>[[1]](#references)</sup>
 
-1. Die Übernahmen des Hauptunternehmens ermitteln. So finden wir die Unternehmen, die zum Scope gehören.
-2. Die ASN (falls vorhanden) jedes Unternehmens ermitteln. So finden wir die IP-Bereiche, die den jeweiligen Unternehmen gehören.
-3. Reverse-Whois-Abfragen verwenden, um nach weiteren Einträgen (Organisationsnamen, Domains usw.) zu suchen, die mit dem ersten Eintrag zusammenhängen (dies lässt sich rekursiv durchführen).
-4. Weitere Techniken wie die Shodan-Filter `org` und `ssl` verwenden, um nach anderen Assets zu suchen (der `ssl`-Trick lässt sich rekursiv durchführen).
+1. Die Übernahmen des Hauptunternehmens ermitteln, um die Unternehmen innerhalb des Scope zu finden.
+2. Die ASN jedes Unternehmens ermitteln (falls vorhanden), um die IP-Adressbereiche im Besitz des jeweiligen Unternehmens zu finden.
+3. Reverse-Whois-Abfragen verwenden, um nach weiteren Einträgen (Organisationsnamen, Domains usw.) zu suchen, die mit dem ersten Eintrag in Zusammenhang stehen (dies lässt sich rekursiv durchführen).
+4. Andere Techniken wie die `org`- und `ssl`-Filter von Shodan verwenden, um nach weiteren Assets zu suchen (der `ssl`-Trick lässt sich rekursiv durchführen).
 
-Eine schrittweise Übergabe von aufgelösten Subdomains an HTTP-Crawling und Port-Erkennung findest du in der [Pentesting-Methodik](../pentesting-methodology.md#11-modern-recon-pipeline).
+Den gestaffelten Übergang von aufgelösten Subdomains zum HTTP-Crawling und zur Portsuche finden Sie in der [Pentest-Methodik](../pentesting-methodology.md#11-modern-recon-pipeline).
 
-### **Übernahmen**
+### <span class="translation-source-anchor" id="acquisitions"></span>**Übernahmen**
 
-Zunächst müssen wir herausfinden, **welche anderen Unternehmen dem Hauptunternehmen gehören**.\
-Eine Möglichkeit ist, [https://www.crunchbase.com/](https://www.crunchbase.com) aufzurufen, nach dem **Hauptunternehmen zu suchen** und auf "**Übernahmen**" zu klicken. Dort werden andere Unternehmen angezeigt, die vom Hauptunternehmen übernommen wurden.\
-Alternativ kannst du die **Wikipedia**-Seite des Hauptunternehmens aufrufen und nach **Übernahmen** suchen.\
-Bei börsennotierten Unternehmen solltest du **SEC/EDGAR-Unterlagen**, **Investor-Relations**-Seiten oder lokale Unternehmensregister prüfen (z. B. **Companies House** im Vereinigten Königreich).\
-Für globale Konzernstrukturen und Tochtergesellschaften eignen sich **OpenCorporates** ([https://opencorporates.com/](https://opencorporates.com/)) und die **GLEIF-LEI**-Datenbank ([https://www.gleif.org/](https://www.gleif.org/)).
+Zunächst müssen wir wissen, welche **anderen Unternehmen dem Hauptunternehmen gehören**.\
+Eine Möglichkeit ist, [https://www.crunchbase.com/](https://www.crunchbase.com) aufzurufen, nach dem **Hauptunternehmen** zu **suchen** und auf „**Übernahmen**“ zu **klicken**. Dort sehen Sie weitere Unternehmen, die vom Hauptunternehmen übernommen wurden.\
+Eine weitere Möglichkeit ist, die **Wikipedia** -Seite des Hauptunternehmens aufzurufen und nach **Übernahmen** zu suchen.\
+Bei börsennotierten Unternehmen sollten Sie die **SEC/EDGAR-Unterlagen**, die Seiten zur **Investor-Relations** oder lokale Unternehmensregister (z. B. **Companies House** im Vereinigten Königreich) prüfen.\
+Für globale Unternehmensstrukturen und Tochtergesellschaften können Sie **OpenCorporates** ([https://opencorporates.com/](https://opencorporates.com/)) und die **GLEIF-LEI** -Datenbank ([https://www.gleif.org/](https://www.gleif.org/)) verwenden.
 
-> Okay, an diesem Punkt solltest du alle Unternehmen kennen, die zum Scope gehören. Sehen wir uns an, wie du ihre Assets findest.
+> Okay, an diesem Punkt sollten Sie alle Unternehmen innerhalb des Scope kennen. Sehen wir uns an, wie Sie ihre Assets finden.
 
 ### **ASNs**
 
-Eine Autonomous System Number (**ASN**) ist eine **eindeutige Nummer**, die von der **Internet Assigned Numbers Authority (IANA)** einem **autonomen System** (AS) zugewiesen wird.\
-Ein **AS** besteht aus **Blöcken** von **IP-Adressen**, für die eine klar definierte Richtlinie für den Zugriff auf externe Netzwerke gilt und die von einer einzelnen Organisation verwaltet werden, sich aber aus mehreren Betreibern zusammensetzen können.
+Eine autonome Systemnummer (**ASN**) ist eine **eindeutige Nummer** , die einem **autonomen System** (AS) von der **Internet Assigned Numbers Authority (IANA)** zugewiesen wird.\
+Ein **AS** besteht aus **Blöcken** von **IP-Adressen** , für die eine klar definierte Richtlinie für den Zugriff auf externe Netzwerke gilt. Sie werden von einer einzelnen Organisation verwaltet, können sich jedoch aus mehreren Betreibern zusammensetzen.
 
-Es ist sinnvoll herauszufinden, ob dem **Unternehmen eine ASN zugewiesen wurde**, um seine **IP-Bereiche** zu ermitteln. Es kann interessant sein, einen **Schwachstellentest** gegen alle **Hosts** im **Scope** durchzuführen und in diesen IPs nach **Domains** zu suchen.\
-Du kannst auf [**https://bgp.he.net/**](https://bgp.he.net) **oder** [**https://ipinfo.io/**](https://ipinfo.io/) anhand des Unternehmens**namens**, einer **IP** oder einer **Domain** suchen.\
-**Je nach Region des Unternehmens können diese Links hilfreich sein, um weitere Daten zu sammeln:** [**AFRINIC**](https://www.afrinic.net) **(Afrika),** [**Arin**](https://www.arin.net/about/welcome/region/)**(Nordamerika),** [**APNIC**](https://www.apnic.net) **(Asien),** [**LACNIC**](https://www.lacnic.net) **(Lateinamerika),** [**RIPE NCC**](https://www.ripe.net) **(Europa). Wahrscheinlich finden sich jedoch alle** nützlichen Informationen **(IP-Bereiche und Whois)** bereits im ersten Link.
+Es ist interessant herauszufinden, ob dem **Unternehmen eine ASN zugewiesen wurde** , um seine **IP-Adressbereiche** zu ermitteln. Es ist sinnvoll, einen **Schwachstellentest** für alle **Hosts** innerhalb des **Scope** durchzuführen und in diesen IP-Adressbereichen nach **Domains** zu suchen.\
+Sie können nach Firmennamen, IP-Adresse oder Domain in [https://bgp.he.net/](https://bgp.he.net) oder [https://ipinfo.io/](https://ipinfo.io/) suchen.\
+**Je nach Region des Unternehmens können diese Links hilfreich sein, um weitere Daten zu sammeln:** [**AFRINIC**](https://www.afrinic.net) **(Afrika),** [**Arin**](https://www.arin.net/about/welcome/region/)**(Nordamerika),** [**APNIC**](https://www.apnic.net) **(Asien),** [**LACNIC**](https://www.lacnic.net) **(Lateinamerika),** [**RIPE NCC**](https://www.ripe.net) **(Europa). Allerdings erscheinen wahrscheinlich bereits alle** nützlichen Informationen **(IP-Adressbereiche und Whois)** im ersten Link.
 
 ```bash
 #You can try "automate" this with amass, but it's not very recommended
@@ -42,7 +42,7 @@ amass intel -org tesla
 amass intel -asn 8911,50313,394161
 ```
 
-Außerdem aggregiert und fasst [**BBOT**](https://github.com/blacklanternsecurity/bbot)**'s** Enumeration am Ende des Scans automatisch ASNs zusammen.
+Außerdem aggregiert und fasst [**BBOT**](https://github.com/blacklanternsecurity/bbot)**'s** Aufzählung am Ende des Scans automatisch ASNs zusammen.
 
 ```bash
 bbot -t tesla.com -f subdomain-enum
@@ -61,25 +61,25 @@ bbot -t tesla.com -f subdomain-enum
 
 ```
 
-You kannst die IP-Bereiche einer Organisation auch mit [ASNLookup](https://asnlookup.com/) finden, das eine begrenzte kostenlose API-Stufe anbietet.
+Die IP-Bereiche einer Organisation finden Sie auch mit [ASNLookup](https://asnlookup.com/), das eine kostenlose API-Nutzung mit Einschränkungen bietet.
 
-### **Nach Schwachstellen suchen**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities"></span>**Nach Schwachstellen suchen**
 
-An diesem Punkt kennen wir **alle Assets innerhalb des Scopes**. Wenn es dir also erlaubt ist, könntest du einen **Vulnerability Scanner** (Nessus, OpenVAS, [**Nuclei**](https://github.com/projectdiscovery/nuclei)) über alle Hosts laufen lassen.\
-Außerdem könntest du [**Port-Scans**](../pentesting-network/index.html#discovering-hosts-from-the-outside) durchführen **oder Dienste wie** Shodan, Censys oder ZoomEye **nutzen, um** offene Ports **zu finden. Je nachdem, was du findest, solltest du in diesem Buch nachsehen, wie du verschiedene möglicherweise laufende Dienste pentesten kannst.**\
-**Außerdem ist es vielleicht erwähnenswert, dass du auch Listen mit** Standard-Benutzernamen **und** Passwörtern **vorbereiten und versuchen kannst, Dienste mit** [https://github.com/x90skysn3k/brutespray](https://github.com/x90skysn3k/brutespray) **zu bruteforcen.**
+An diesem Punkt kennen wir **alle Assets im Scope**. Wenn es Ihnen erlaubt ist, können Sie daher einen **Schwachstellenscanner** (Nessus, OpenVAS, [**Nuclei**](https://github.com/projectdiscovery/nuclei)) auf allen Hosts ausführen.\
+Außerdem können Sie [**Portscans**](../pentesting-network/index.html#discovering-hosts-from-the-outside) durchführen **oder Dienste wie** Shodan, Censys, oder ZoomEye verwenden, **um** offene Ports **zu finden. Je nachdem, was Sie entdecken, sollten Sie** in diesem Buch nachlesen, wie Sie verschiedene möglicherweise laufende Dienste pentesten.\
+**Erwähnenswert ist außerdem, dass Sie Listen mit** Standardbenutzernamen **und** Passwörtern **erstellen und versuchen können, Dienste mit** [https://github.com/x90skysn3k/brutespray](https://github.com/x90skysn3k/brutespray) durch Brute-Force-Angriffe zu kompromittieren.
 
 ## Domains
 
-> Wir kennen alle Unternehmen innerhalb des Scopes und ihre Assets. Jetzt ist es an der Zeit, die Domains innerhalb des Scopes zu finden.
+> Wir kennen alle Unternehmen im Scope und ihre Assets. Nun ist es an der Zeit, die Domains im Scope zu finden.
 
-_Bitte beachte, dass du mit den folgenden vorgeschlagenen Techniken auch Subdomains finden kannst und diese Informationen nicht unterschätzen solltest._
+_Bitte beachten Sie, dass Sie mit den im Folgenden vorgeschlagenen Techniken auch Subdomains finden können und diese Informationen nicht unterschätzt werden sollten._
 
-Zuerst solltest du nach der **Hauptdomain** jedes Unternehmens suchen. Zum Beispiel ist es für _Tesla Inc._ die Domain _tesla.com_.
+Zunächst sollten Sie nach der/den **Hauptdomain(s)** jedes Unternehmens suchen. Bei _Tesla Inc._ wäre das beispielsweise _tesla.com_.
 
 ### **Reverse DNS**
 
-Da du alle IP-Bereiche der Domains gefunden hast, könntest du versuchen, **Reverse-DNS-Lookups** für diese **IPs durchzuführen, um weitere Domains innerhalb des Scopes zu finden**. Versuche, einen DNS-Server des Opfers oder einen bekannten DNS-Server zu verwenden (1.1.1.1, 8.8.8.8)
+Nachdem Sie die IP-Adressbereiche der Domains ermittelt haben, können Sie für diese IP-Adressen **Reverse-DNS-Abfragen** durchführen, um weitere zum Scope gehörende Domains zu finden. Verwenden Sie einen DNS-Server des Opfers oder einen bekannten DNS-Server (1.1.1.1, 8.8.8.8).
 
 ```bash
 dnsrecon -r <DNS Range> -n <IP_DNS>   #DNS reverse of all of the addresses
@@ -89,33 +89,33 @@ dnsrecon -r 157.240.221.35/24 -n 8.8.8.8 #Using google dns
 ```
 
 Damit dies funktioniert, muss der Administrator PTR manuell aktivieren.\
-Für diese Informationen kannst du auch [SecurityTrails](https://securitytrails.com/) verwenden, historische DNS-Daten erfordern jedoch einen kostenpflichtigen Tarif.\
-Bei großen Bereichen eignen sich Tools wie [**massdns**](https://github.com/blechschmidt/massdns) und [**dnsx**](https://github.com/projectdiscovery/dnsx), um Reverse Lookups und die Anreicherung der Ergebnisse zu automatisieren.
+Für diese Informationen können Sie auch [SecurityTrails](https://securitytrails.com/) verwenden. Für historische DNS-Daten ist allerdings ein kostenpflichtiger Tarif erforderlich.\
+Bei großen Bereichen eignen sich Tools wie [**massdns**](https://github.com/blechschmidt/massdns) und [**dnsx**](https://github.com/projectdiscovery/dnsx), um Reverse-Lookups und die Anreicherung der Ergebnisse zu automatisieren.
 
-### **Reverse Whois (loop)**
+### <span class="translation-source-anchor" id="reverse-whois-loop"></span>**Reverse-Whois (Schleife)**
 
-In einem **whois** findest du viele interessante **Informationen**, wie **Organisationsname**, **Adresse**, **E-Mail-Adressen**, Telefonnummern ... Noch interessanter ist jedoch, dass du **weitere Assets des Unternehmens finden kannst**, wenn du **Reverse-Whois-Abfragen anhand dieser Felder durchführst** (zum Beispiel andere Whois-Einträge, in denen dieselbe E-Mail-Adresse vorkommt).\
-Du kannst Online-Tools verwenden, wie:
+In einem **Whois** -Eintrag finden Sie viele interessante **Informationen** , zum Beispiel den **Organisationsnamen**, die **Adresse**, **E-Mail-Adressen**, Telefonnummern ... Noch interessanter ist jedoch, dass du **weitere Assets im Zusammenhang mit dem Unternehmen** finden kannst, wenn du für eines dieser Felder eine **Reverse-Whois-Suche** durchführst (zum Beispiel in anderen Whois-Registern, in denen dieselbe E-Mail-Adresse vorkommt).\
+Dafür kannst du Onlinetools wie diese verwenden:
 
-- [https://ip.thc.org/](https://ip.thc.org/) - **Kostenlos** (Web und API)
-- [https://viewdns.info/reversewhois/](https://viewdns.info/reversewhois/) - **Kostenlos**
-- [https://www.reversewhois.io/](https://www.reversewhois.io) - **Kostenlos**
-- [https://www.whoxy.com/](https://www.whoxy.com) - **Kostenlose** Weboberfläche; kostenpflichtige API.
-- [https://reversewhois.domaintools.com/](https://reversewhois.domaintools.com) - Kostenpflichtig
-- [https://drs.whoisxmlapi.com/reverse-whois-search](https://drs.whoisxmlapi.com/reverse-whois-search) - Nicht kostenlos (nur **100 kostenlose** Abfragen)
-- [https://www.domainiq.com/](https://www.domainiq.com) - Nicht kostenlos
-- [https://securitytrails.com/](https://securitytrails.com/) - Begrenzter kostenloser API-Zugriff auf aktuelle DNS-Daten/Subdomains; für historische Daten und Reverse Lookups ist ein kostenpflichtiger Tarif erforderlich.
-- [https://whoisfreaks.com/](https://whoisfreaks.com/) - 500 kostenlose API-Credits bei der Registrierung; danach kostenpflichtig.
+- [https://ip.thc.org/](https://ip.thc.org/) – **Kostenlos** (Web und API)
+- [https://viewdns.info/reversewhois/](https://viewdns.info/reversewhois/) – **Kostenlos**
+- [https://www.reversewhois.io/](https://www.reversewhois.io) – **Kostenlos**
+- [https://www.whoxy.com/](https://www.whoxy.com) – **Kostenlose** Weboberfläche; API kostenpflichtig.
+- [https://reversewhois.domaintools.com/](https://reversewhois.domaintools.com) – Kostenpflichtig
+- [https://drs.whoisxmlapi.com/reverse-whois-search](https://drs.whoisxmlapi.com/reverse-whois-search) – Nicht kostenlos (nur **100 kostenlose** Suchanfragen)
+- [https://www.domainiq.com/](https://www.domainiq.com) – Nicht kostenlos
+- [https://securitytrails.com/](https://securitytrails.com/) – Begrenzter kostenloser API-Zugriff für aktuelle DNS-Daten und Subdomains; historische Daten und Reverse-Lookups erfordern einen kostenpflichtigen Tarif.
+- [https://whoisfreaks.com/](https://whoisfreaks.com/) – 500 kostenlose API-Credits bei der Registrierung; danach kostenpflichtig.
 
-Du kannst diese Aufgabe mit [**DomLink** ](https://github.com/vysecurity/DomLink) automatisieren (erfordert einen whoxy-API-Schlüssel).\
-Mit [amass](https://github.com/owasp-amass/amass) kannst du auch automatisch Reverse-Whois-Suchen durchführen: `amass intel -d tesla.com -whois`
+Du kannst diese Aufgabe mit [**DomLink** ](https://github.com/vysecurity/DomLink)automatisieren (erfordert einen Whoxy-API-Schlüssel).\
+Mit [amass](https://github.com/owasp-amass/amass) kannst du auch einige Reverse-Whois-Suchen automatisieren: `amass intel -d tesla.com -whois`
 
-**Beachte, dass du mit dieser Technik jedes Mal weitere Domainnamen entdecken kannst, wenn du eine neue Domain findest.**
+**Beachte, dass du mit dieser Technik weitere Domainnamen entdecken kannst, sobald du eine neue Domain findest.**
 
-### **Tracker**
+### <span class="translation-source-anchor" id="trackers"></span>**Tracker**
 
-Wenn du auf 2 verschiedenen Seiten **dieselbe ID desselben Trackers** findest, kannst du davon ausgehen, dass **beide Seiten** **vom selben Team verwaltet werden**.\
-Wenn du beispielsweise auf mehreren Seiten dieselbe **Google-Analytics-ID** oder dieselbe **Adsense-ID** siehst.
+Wenn du auf zwei verschiedenen Seiten dieselbe **ID desselben Trackers** findest, kannst du davon ausgehen, dass **beide Seiten** **vom selben Team verwaltet werden**.\
+Wenn du beispielsweise auf mehreren Seiten dieselbe **Google-Analytics-ID** oder dieselbe **AdSense-ID** siehst.
 
 Es gibt einige Seiten und Tools, mit denen du nach diesen und weiteren Trackern suchen kannst:
 
@@ -123,33 +123,33 @@ Es gibt einige Seiten und Tools, mit denen du nach diesen und weiteren Trackern 
 - [**BuiltWith**](https://builtwith.com)
 - [**Publicwww**](https://publicwww.com)
 - [**SpyOnWeb**](https://spyonweb.net/)
-- [**StackScan**](https://www.stackscan.com) - **Kostenpflichtiger** Web- und API-Dienst ([Preise](https://www.stackscan.com/pricing)); derzeit wird kein kostenloser Tarif angeboten. Suche anhand beliebiger bereitgestellter Assets, nicht nur Tracker-IDs: einem Skriptpfad, dem Namen eines selbst gehosteten Bundles oder dem Host, von dem ein Asset geladen wird. Das Ergebnis listet alle Websites auf, die dieses Asset verwenden.
+- [**StackScan**](https://www.stackscan.com) – **Kostenpflichtiger** Web- und API-Dienst ([Preise](https://www.stackscan.com/pricing)); derzeit wird kein kostenloser Tarif angeboten. Suche anhand beliebiger bereitgestellter Assets statt nur anhand von Tracker-IDs: einem Skriptpfad, dem Namen eines selbst gehosteten Bundles oder dem Host, von dem ein Asset geladen wird. So erhältst du jede Website, auf der es vorkommt.
 
-Die API gibt den Stack für eine einzelne Domain zurück. Das ist hilfreich, um zu bestätigen, dass ein mögliches Asset zum selben Bestand gehört:
+Die API gibt den Stack einer einzelnen Domain zurück. Das ist nützlich, um zu bestätigen, dass ein mögliches Asset zum selben Bestand gehört:
 
 ```bash
 curl -H "Authorization: Bearer $TOKEN" -H "X-Tenant-Id: $WORKSPACE" \
   "https://api.stackscan.com/v1/tech-lookup/domains/lookup?domain=tesla.com"
 ```
 
-Gibt jede erkannte Technologie mit ihrer Kategorie zurück. Asset Pivoting ist derzeit nur für das Web verfügbar; die API unterstützt die Suche nach einzelnen Domains.
+Gibt jede erkannte Technologie samt Kategorie zurück. Die Suche anhand von Assets ist derzeit nur im Web verfügbar; die API unterstützt die Suche für einzelne Domains.
 
 ### **Favicon**
 
-Wusstest du, dass wir verwandte Domains und Subdomains unseres Ziels finden können, indem wir nach demselben Favicon-Hash suchen? Genau das macht das von [@m4ll0k2](https://twitter.com/m4ll0k2) entwickelte Tool [favihash.py](https://github.com/m4ll0k/BBTz/blob/master/favihash.py). So verwendest du es:
+Wussten Sie, dass wir verwandte Domains und Subdomains unseres Ziels finden können, indem wir nach demselben Favicon-Hash suchen? Genau das macht das von [favihash.py](https://github.com/m4ll0k/BBTz/blob/master/favihash.py) entwickelte Tool [@m4ll0k2](https://twitter.com/m4ll0k2). So verwenden Sie es:
 
 ```bash
 cat my_targets.txt | xargs -I %% bash -c 'echo "http://%%/favicon.ico"' > targets.txt
 python3 favihash.py -f https://target/favicon.ico -t targets.txt -s
 ```
 
-![Favihash-Ergebnisse zum Auffinden von Domains mit demselben Favicon-Hash](https://www.infosecmatter.com/wp-content/uploads/2020/07/favihash.jpg)
+![Favihash-Ergebnisse zum Entdecken von Domains mit demselben Favicon-Hash](https://www.infosecmatter.com/wp-content/uploads/2020/07/favihash.jpg)
 
-Einfach gesagt ermöglicht uns favihash, Domains zu finden, die denselben Favicon-Hash wie unser Ziel haben.
+Einfach gesagt: Mit favihash können wir Domains entdecken, deren Favicon-Hash mit dem unseres Ziels übereinstimmt.
 
-![favihash-Ausgabe zum Auffinden von Domains mit demselben Favicon-Hash](https://www.infosecmatter.com/wp-content/uploads/2020/07/favihash.jpg)<sup>[[11]](#references)</sup>
+![favihash-Ausgabe zum Entdecken von Domains mit demselben Favicon-Hash](https://www.infosecmatter.com/wp-content/uploads/2020/07/favihash.jpg)<sup>[[11]](#references)</sup>
 
-Verwende einen bekannten Favicon-Hash als Shodan- oder FOFA-Pivot, um weitere exponierte Instanzen derselben Technologie zu finden.<sup>[[5]](#references)</sup>
+Verwenden Sie einen bekannten Favicon-Hash als Ausgangspunkt für eine Suche in Shodan oder FOFA, um weitere exponierte Instanzen derselben Technologie zu finden.<sup>[[5]](#references)</sup>
 
 ```bash
 shodan search org:"Target" http.favicon.hash:116323821 --fields ip_str,port --separator " " | awk '{print $1":"$2}'
@@ -157,7 +157,7 @@ shodan search org:"Target" http.favicon.hash:116323821 --fields ip_str,port --se
 icon_hash="116323821"
 ```
 
-So kannst du den **Favicon-Hash** einer Website berechnen (MMH3 über die **base64-kodierten** Favicon-Bytes):
+So können Sie den **Favicon-Hash berechnen** (MMH3 über die **Base64-kodierten** Favicon-Bytes einer Website):
 
 ```python
 import mmh3
@@ -172,92 +172,92 @@ def fav_hash(url):
     return fhash
 ```
 
-Du kannst favicon-Hashes auch in großem Umfang mit [**httpx**](https://github.com/projectdiscovery/httpx) (`httpx -l targets.txt -favicon`) abrufen und dann in Shodan/Censys pivotieren.
+Mit [**httpx**](https://github.com/projectdiscovery/httpx) (`httpx -l targets.txt -favicon`) können Sie Favicon-Hashes auch in großem Umfang ermitteln und anschließend die Suche in Shodan/Censys fortsetzen.
 
-Betrachte favicon-Fingerprints als Hinweise und validiere sie anhand umgebender Signale.<sup>[[3]](#references)[[4]](#references)</sup>
+Betrachten Sie Favicon-Fingerprints als Hinweise und überprüfen Sie sie anhand weiterer Signale.<sup>[[3]](#references)[[4]](#references)</sup>
 
-- **Betrachte den Hash als Indikator, nicht als Beweis**: MMH3 ist kompakt; Kollisionen, wiederverwendete Icons und absichtliches Spoofing sind möglich.
-- **Prüfe mehr als nur** `/favicon.ico`: Untersuche Framework-/Build-Pfade, Manifest-Dateien, `browserconfig.xml`, `site.webmanifest`, `apple-touch-icon*`, Inline-Data-URLs und HTML-`<link rel="icon">`-Tags.
-- **Statische Assets können hinter WAF-/SSO-/IdP-Kontrollen weiterhin erreichbar sein**: Rufe das Icon direkt ab und prüfe `ETag`, `Last-Modified`, Redirects und Cache-Header.
-- **Validiere Treffer anhand umgebender Signale**: Vergleiche den Titel, den HTML-/Body-Hash, Header, TLS-Zertifikat-Subjects/SANs, Produktkomponenten und exponierte Ports.
-- **Gruppiere nach HTML-/Body-Hash**: Ein einheitliches Template stärkt den Fingerprint; unterschiedliche Templates deuten auf ein generisches oder gemeinsam verwendetes Icon hin.
-- **Betrachte einen Hash, der über nicht zusammenhängende Signaturen, Ports und Produkte hinweg auftaucht, als möglichen Honeypot oder Platzhalter.**
-- **Vergleiche bei uneindeutigen Zielen eine echte Seite mit einem nicht existierenden Pfad**, etwa `/_favicon_probe_<8-hex>`; übereinstimmende Hosting- oder Parking-Antworten können das gemeinsame Icon erklären.
-- **Beginne die Triage mit Nuclei-Erkennungsregeln oder öffentlichen Datensätzen**, die favicon-Hashes Produkten und CPEs zuordnen.
-- **Beachte die IP-zentrierte Abdeckungslücke**: CDN-geschützte, SNI-geroutete, Anycast- und nur über Domains erreichbare Oberflächen können in Shodan-ähnlichen Datensätzen fehlen.
+- **Betrachten Sie den Hash als Indikator, nicht als Beweis**: MMH3 ist kompakt; Kollisionen, wiederverwendete Icons und gezielte Täuschungen sind möglich.
+- **Untersuchen Sie mehr als nur** `/favicon.ico`: Prüfen Sie Framework-/Build-Pfade, Manifestdateien, `browserconfig.xml`, `site.webmanifest`, `apple-touch-icon*`, Inline-Daten-URLs und HTML-Tags wie `<link rel="icon">`.
+- **Statische Assets können trotz WAF-/SSO-/IdP-Kontrollen weiterhin erreichbar sein**: Rufen Sie das Icon direkt ab und prüfen Sie `ETag`, `Last-Modified`, Weiterleitungen und Cache-Header.
+- **Überprüfen Sie Treffer anhand weiterer Signale**: Vergleichen Sie Titel, HTML-/Body-Hash, Header, TLS-Zertifikatssubjekte/SANs, Produktkomponenten und exponierte Ports.
+- **Gruppieren Sie nach HTML-/Body-Hash**: Ein einheitliches Template stärkt den Fingerprint; unterschiedliche Templates deuten auf ein allgemeines oder gemeinsam genutztes Icon hin.
+- **Ein Hash, der bei nicht zusammengehörigen Signaturen, Ports und Produkten auftaucht, sollte als möglicher Honeypot oder Platzhalter betrachtet werden.**
+- **Vergleichen Sie bei uneindeutigen Zielen eine echte Seite mit einem nicht vorhandenen Pfad** , etwa `/_favicon_probe_<8-hex>`; übereinstimmende Antworten von Hosting- oder Parking-Seiten können das gemeinsame Icon erklären.
+- **Beginnen Sie die Triage anhand von Nuclei-Erkennungsregeln oder öffentlichen Datensätzen** , die Favicon-Hashes Produkten und CPEs zuordnen.
+- **Beachten Sie die IP-zentrierte Erfassungslücke**: Oberflächen hinter CDNs, über SNI geroutete, anycast- und domain-only erreichbare Dienste fehlen möglicherweise in Datensätzen wie denen von Shodan.
 
-### **Copyright / Uniq-String**
+### <span class="translation-source-anchor" id="copyright--uniq-string"></span>**Copyright-/eindeutige Zeichenfolge**
 
-Suche auf den Webseiten nach **Strings, die auf verschiedenen Websites derselben Organisation vorkommen könnten**. Ein **Copyright-String** kann ein gutes Beispiel sein. Suche dann bei **Google**, in anderen **Browsern** oder sogar in **shodan** nach diesem String: `shodan search http.html:"Copyright string"`
+Suchen Sie auf den Webseiten nach **Zeichenfolgen, die auf verschiedenen Websites derselben Organisation vorkommen könnten**. Die **Copyright-Zeichenfolge** ist ein gutes Beispiel. Suchen Sie dann bei **Google**, in anderen **Browsern** oder sogar bei **Shodan** nach dieser Zeichenfolge: `shodan search http.html:"Copyright string"`
 
-### **CRT-Zeit**
+### <span class="translation-source-anchor" id="crt-time"></span>**Zeitpunkt der Zertifikate**
 
-Es ist üblich, einen cron job wie den folgenden zu haben
+Häufig gibt es einen Cronjob wie diesen:
 
 ```bash
 # /etc/crontab
 37 13 */10 * * certbot renew --post-hook "systemctl reload nginx"
 ```
 
-um alle Zertifikate auf einem Server gleichzeitig zu erneuern. Der Abgleich von Zertifikat-Zeitstempeln oder Positionen in Certificate-Transparency-Logs kann verwandte Domains aufdecken.<sup>[[6]](#references)</sup>
+um alle Zertifikate auf einem Server gleichzeitig zu erneuern. Durch den Abgleich von Zertifikat-Zeitstempeln oder Positionen in Certificate-Transparency-Protokollen lassen sich verwandte Domains erkennen.<sup>[[6]](#references)</sup>
 
-Verwenden Sie auch **Certificate-Transparency**-Logs direkt:
+Verwenden Sie auch direkt **Certificate-Transparency** -Protokolle:
 
 - [https://crt.sh/](https://crt.sh/)
 - [https://sslmate.com/certspotter/](https://sslmate.com/certspotter/)
 - [https://search.censys.io/](https://search.censys.io/)
 - [https://chaos.projectdiscovery.io/](https://chaos.projectdiscovery.io/) + [**chaos-client**](https://github.com/projectdiscovery/chaos-client)
 
-### Mail-DMARC-Informationen
+### <span class="translation-source-anchor" id="mail-dmarc-information"></span>E-Mail-DMARC-Informationen
 
-Sie können eine Website wie [https://dmarc.live/info/google.com](https://dmarc.live/info/google.com) oder ein Tool wie [https://github.com/Tedixx/dmarc-subdomains](https://github.com/Tedixx/dmarc-subdomains) verwenden, um **Domains und Subdomains zu finden, die dieselben DMARC-Informationen teilen**.\
+Sie können eine Website wie [https://dmarc.live/info/google.com](https://dmarc.live/info/google.com) oder ein Tool wie [https://github.com/Tedixx/dmarc-subdomains](https://github.com/Tedixx/dmarc-subdomains) verwenden, um **Domains und Subdomains zu finden, die dieselben DMARC-Informationen verwenden**.\
 Ein weiterer nützlicher Dienst ist [**dmarcian**](https://dmarcian.com/).
 
-### **Passive Takeover**
+### <span class="translation-source-anchor" id="passive-takeover"></span>**Passive Übernahme**
 
-Ein verwaister A-Record kann wieder erreichbar werden, wenn ein Cloud-Anbieter eine IP-Adresse neu vergibt. Die angeführte Forschung beschreibt einen opportunistischen Workflow, bei dem eine Instanz bereitgestellt und ihre Adresse mit passiven DNS-Daten abgeglichen wird; testen Sie Takeover-Szenarien nur innerhalb des autorisierten Umfangs.<sup>[[7]](#references)</sup>
+Ein verwaister A-Record kann wieder erreichbar werden, wenn ein Cloud-Anbieter eine IP-Adresse neu zuweist. Die zitierte Recherche zeigt einen opportunistischen Ablauf, bei dem eine Instanz bereitgestellt und ihre Adresse mit passiven DNS-Daten abgeglichen wird. Testen Sie Übernahmeszenarien nur innerhalb des autorisierten Umfangs.<sup>[[7]](#references)</sup>
 
-### **Weitere Möglichkeiten**
+### <span class="translation-source-anchor" id="other-ways"></span>**Weitere Möglichkeiten**
 
-Wiederholen Sie die passenden Discovery-Pivots jedes Mal, wenn Sie eine neue Domain finden: Jedes Ergebnis kann zusätzliche Zertifikatsnamen, Beziehungen aus passivem DNS, Favicon-Übereinstimmungen und Unternehmenskennungen offenlegen, die ausgehend vom ursprünglichen Startpunkt nicht sichtbar waren.<sup>[[9]](#references)[[10]](#references)</sup>
+Wiederholen Sie die jeweils passenden Suchschritte, sobald Sie eine neue Domain finden: Jedes Ergebnis kann zusätzliche Zertifikatsnamen, passive-DNS-Beziehungen, Favicon-Übereinstimmungen und Organisationskennungen offenlegen, die anhand des ursprünglichen Ausgangspunkts nicht sichtbar waren.<sup>[[9]](#references)[[10]](#references)</sup>
 
 **Shodan**
 
-Da Sie bereits den Namen der Organisation kennen, der der IP-Adressbereich gehört, können Sie in Shodan anhand dieser Daten suchen, zum Beispiel mit: `org:"Tesla, Inc."` Prüfen Sie die gefundenen Hosts auf neue, unerwartete Domains im TLS-Zertifikat.
+Da Sie den Namen der Organisation kennen, der der IP-Adressbereich gehört, können Sie in Shodan anhand dieser Daten suchen mit: `org:"Tesla, Inc."` Prüfen Sie die gefundenen Hosts auf neue, unerwartete Domains im TLS-Zertifikat.
 
-Sie können auf das **TLS-Zertifikat** der Hauptwebseite zugreifen, den **Organisationsnamen** ermitteln und dann in den **TLS-Zertifikaten** aller bei **Shodan** bekannten Webseiten nach diesem Namen suchen. Verwenden Sie dazu den Filter: `ssl:"Tesla Motors"` oder ein Tool wie [**sslsearch**](https://github.com/HarshVaragiya/sslsearch).
+Sie können auf das **TLS-Zertifikat** der Hauptwebseite zugreifen, den **Organisationsnamen** ermitteln und dann mit dem Filter in den **TLS-Zertifikaten** aller von **Shodan** bekannten Webseiten nach diesem Namen suchen: `ssl:"Tesla Motors"` oder ein Tool wie [**sslsearch**](https://github.com/HarshVaragiya/sslsearch) verwenden.
 
 **Assetfinder**
 
-[**Assetfinder** ](https://github.com/tomnomnom/assetfinder)ist ein Tool, das nach **Domains sucht, die mit einer Hauptdomain verwandt sind**, sowie nach deren **Subdomains** – wirklich beeindruckend.
+[**Assetfinder** ](https://github.com/tomnomnom/assetfinder)ist ein Tool, das nach **Domains sucht, die mit einer Hauptdomain zusammenhängen** , sowie nach deren **Subdomains** – ziemlich beeindruckend.
 
-**Passives DNS / Historisches DNS**
+**Passive DNS / historisches DNS**
 
-Passive DNS-Daten eignen sich hervorragend, um **alte und vergessene Einträge zu finden**, die noch aufgelöst werden oder übernommen werden können. Sehen Sie sich Folgendes an:
+Passive DNS-Daten eignen sich hervorragend, um **alte und vergessene Einträge** zu finden, die noch aufgelöst werden oder übernommen werden können. Sehen Sie sich Folgendes an:
 
 - [https://securitytrails.com/](https://securitytrails.com/)
 - [https://www.domaintools.com/platform](https://www.domaintools.com/platform)
 - [https://docs.domaintools.com/dnsdb/](https://docs.domaintools.com/dnsdb/)
 
-### **Suche nach Schwachstellen**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-1"></span>**Nach Schwachstellen suchen**
 
-Prüfen Sie, ob ein [Domain-Takeover](../../pentesting-web/domain-subdomain-takeover.md#domain-takeover) möglich ist. Vielleicht **nutzt ein Unternehmen eine Domain**, hat aber **die Eigentümerschaft verloren**. Registrieren Sie sie einfach (wenn sie günstig genug ist) und informieren Sie das Unternehmen.
+Prüfen Sie, ob eine [Domain übernommen werden kann](../../pentesting-web/domain-subdomain-takeover.md#domain-takeover). Vielleicht **nutzt ein Unternehmen eine Domain** , hat aber **die Inhaberschaft verloren**. Registrieren Sie sie einfach (sofern sie günstig genug ist) und informieren Sie das Unternehmen.
 
-Wenn Sie eine **Domain mit einer IP-Adresse finden, die sich von den bereits bei der Asset Discovery gefundenen unterscheidet**, sollten Sie einen **grundlegenden Schwachstellenscan** (mit Nessus oder OpenVAS) und einen [**Portscan**](../pentesting-network/index.html#discovering-hosts-from-the-outside) mit **nmap/masscan/shodan** durchführen. Je nachdem, welche Dienste laufen, finden Sie **in diesem Buch einige Tricks, um sie „anzugreifen“**.\
-_Beachten Sie, dass die Domain manchmal auf einer IP-Adresse gehostet wird, die nicht vom Kunden kontrolliert wird und daher nicht zum Umfang gehört. Seien Sie vorsichtig._
+Wenn Sie eine **Domain mit einer anderen IP-Adresse** finden als denen, die Sie bei der Asset-Ermittlung bereits gefunden haben, sollten Sie einen **grundlegenden Schwachstellenscan** durchführen (mit Nessus oder OpenVAS) und einen [**Portscan**](../pentesting-network/index.html#discovering-hosts-from-the-outside) mit **nmap/masscan/shodan** ausführen. Je nachdem, welche Dienste laufen, finden Sie in **diesem Buch einige Tricks, um sie „anzugreifen“**.\
+_Beachten Sie, dass die Domain manchmal auf einer IP-Adresse gehostet wird, die nicht vom Kunden kontrolliert wird und daher nicht zum autorisierten Umfang gehört. Seien Sie vorsichtig._
 
 ## Subdomains
 
-> Wir kennen alle Unternehmen im Umfang, sämtliche Assets jedes Unternehmens und alle Domains, die mit den Unternehmen in Verbindung stehen.
+> Wir kennen alle Unternehmen im Prüfungsumfang, sämtliche Assets jedes Unternehmens und alle Domains, die mit den Unternehmen zusammenhängen.
 
-Jetzt ist es an der Zeit, alle möglichen Subdomains jeder gefundenen Domain zu ermitteln.
+Es ist an der Zeit, alle möglichen Subdomains jeder gefundenen Domain zu ermitteln.
 
 > [!TIP]
-> Beachten Sie, dass einige Tools und Techniken zum Finden von Domains auch beim Finden von Subdomains helfen können.
+> Beachten Sie, dass einige der Tools und Techniken zur Ermittlung von Domains auch dabei helfen können, Subdomains zu finden
 
 ### **DNS**
 
-Versuchen wir, **Subdomains** anhand der **DNS**-Einträge zu finden. Wir sollten auch **Zone Transfer** ausprobieren (falls dies möglich ist, sollten Sie es melden).
+Versuchen wir, aus den **DNS** -Einträgen **Subdomains** zu ermitteln. Wir sollten auch einen **Zonentransfer** versuchen (Falls dieser möglich ist, sollten Sie dies melden).
 
 ```bash
 dnsrecon -a -d tesla.com
@@ -265,9 +265,9 @@ dnsrecon -a -d tesla.com
 
 ### **OSINT**
 
-Für APIs und Plattformen rund um Infrastruktur, Reputation, Breach-Datensätze und Enrichment über die Subdomain-Suche hinaus siehe den [Katalog für Reconnaissance- und Threat-Intelligence-APIs](reconnaissance-and-threat-intelligence-apis.md).
+APIs und Plattformen für Infrastruktur, Reputation, Daten zu Sicherheitsverletzungen und Anreicherung über die Subdomain-Suche hinaus finden Sie im [Katalog der APIs für Aufklärung und Bedrohungsanalysen](reconnaissance-and-threat-intelligence-apis.md).
 
-Am schnellsten erhältst du viele Subdomains, indem du externe Quellen durchsuchst. Die meistgenutzten **Tools** sind die folgenden (für bessere Ergebnisse die API-Schlüssel konfigurieren):
+Am schnellsten erhält man zahlreiche Subdomains durch die Suche in externen Quellen. Die am häufigsten verwendeten **Tools** sind die folgenden (für bessere Ergebnisse sollten Sie die API-Schlüssel konfigurieren):
 
 
 - [**BBOT**](https://github.com/blacklanternsecurity/bbot)
@@ -335,7 +335,7 @@ vita -d tesla.com
 theHarvester -d tesla.com -b "anubis, baidu, bing, binaryedge, bingapi, bufferoverun, censys, certspotter, crtsh, dnsdumpster, duckduckgo, fullhunt, github-code, google, hackertarget, hunter, intelx, linkedin, linkedin_links, n45ht, omnisint, otx, pentesttools, projectdiscovery, qwant, rapiddns, rocketreach, securityTrails, spyse, sublist3r, threatcrowd, threatminer, trello, twitter, urlscan, virustotal, yahoo, zoomeye"
 ```
 
-Es gibt **weitere interessante Tools/APIs**, die zwar nicht direkt auf das Finden von Subdomains spezialisiert sind, aber dafür nützlich sein können, zum Beispiel:
+Es gibt **weitere interessante Tools/APIs** , die zwar nicht direkt auf die Suche nach Subdomains spezialisiert sind, aber dennoch dabei helfen können, Subdomains zu finden, zum Beispiel:
 
 - [**IP.THC.ORG**](https://ip.thc.org) kostenlose API
 
@@ -343,7 +343,7 @@ Es gibt **weitere interessante Tools/APIs**, die zwar nicht direkt auf das Finde
 curl https://ip.thc.org/tesla.com
 ```
 
-- [**Kostenlose AnubisDB-API**](https://github.com/jonluca/Anubis-DB)
+- [**AnubisDB kostenlose API**](https://github.com/jonluca/Anubis-DB)
 
 ```bash
 curl https://anubisdb.com/anubis/subdomains/tesla.com | jq -r ".[]"
@@ -373,7 +373,7 @@ crt(){
 crt tesla.com
 ```
 
-- [**gau**](https://github.com/lc/gau)**:** ruft bekannte URLs für eine beliebige Domain von AlienVault's Open Threat Exchange, der Wayback Machine und Common Crawl ab.
+- [**gau**](https://github.com/lc/gau)**:** Ruft für eine beliebige Domain bekannte URLs aus AlienVaults Open Threat Exchange, der Wayback Machine und Common Crawl ab.
 
 ```bash
 # Get subdomains from GAUs found URLs
@@ -399,7 +399,7 @@ shodan domain <domain>
 shodan search "http.html:help.domain.com"
 ```
 
-- [**Censys-Subdomain-Finder**](https://github.com/christophetd/censys-subdomain-finder)
+- [**Censys Subdomain Finder**](https://github.com/christophetd/censys-subdomain-finder)
 
 ```bash
 export CENSYS_API_ID=...
@@ -413,19 +413,19 @@ python3 censys-subdomain-finder.py tesla.com
 python3 DomainTrail.py -d example.com
 ```
 
-- [**SecurityTrails**](https://securitytrails.com/) bietet begrenzten kostenlosen API-Zugriff auf aktuelle DNS- und Subdomain-Daten; für historische DNS-/IP-Daten ist ein kostenpflichtiger Tarif erforderlich.
+- [**SecurityTrails**](https://securitytrails.com/) bietet eingeschränkten kostenlosen API-Zugriff auf aktuelle DNS- und Subdomain-Daten; für historische DNS-/IP-Daten ist ein kostenpflichtiger Tarif erforderlich.
 - [**chaos.projectdiscovery.io**](https://chaos.projectdiscovery.io/#/)
 - [**activedns.net**](https://activedns.net/)
 
-Dieses Projekt bietet **kostenlos alle Subdomains zu Bug-Bounty-Programmen** an. Auf diese Daten kannst du auch mit [chaospy](https://github.com/Moaaz-0x/chaospy) zugreifen oder sogar den von diesem Projekt verwendeten Scope unter [https://github.com/projectdiscovery/public-bugbounty-programs](https://github.com/projectdiscovery/public-bugbounty-programs) abrufen.
+Dieses Projekt stellt **alle Subdomains zu Bug-Bounty-Programmen kostenlos** zur Verfügung. Auf diese Daten kannst du auch mit [chaospy](https://github.com/Moaaz-0x/chaospy) zugreifen oder sogar den von diesem Projekt verwendeten Scope abrufen: [https://github.com/projectdiscovery/public-bugbounty-programs](https://github.com/projectdiscovery/public-bugbounty-programs)
 
-Hier findest du einen **Vergleich** vieler dieser Tools: [https://blog.blacklanternsecurity.com/p/subdomain-enumeration-tool-face-off](https://blog.blacklanternsecurity.com/p/subdomain-enumeration-tool-face-off)
+Einen **Vergleich** vieler dieser Tools findest du hier: [https://blog.blacklanternsecurity.com/p/subdomain-enumeration-tool-face-off](https://blog.blacklanternsecurity.com/p/subdomain-enumeration-tool-face-off)
 
-### **DNS Brute force**
+### **DNS-Brute-Force**
 
-Versuchen wir, neue **Subdomains** zu finden, indem wir DNS-Server mit möglichen Subdomain-Namen per Brute-Force abfragen.
+Versuchen wir, durch Brute-Forcing von DNS-Servern mit möglichen Subdomain-Namen neue **Subdomains** zu finden.
 
-Dafür benötigst du einige **gängige Subdomain-Wordlists, zum Beispiel**:
+Für diesen Schritt benötigst du einige **gängige Wortlisten mit Subdomains, zum Beispiel**:
 
 - [https://gist.github.com/jhaddix/86a06c5dc309d08580a018c66354a056](https://gist.github.com/jhaddix/86a06c5dc309d08580a018c66354a056)
 - [https://wordlists-cdn.assetnote.io/data/manual/best-dns-wordlist.txt](https://wordlists-cdn.assetnote.io/data/manual/best-dns-wordlist.txt)
@@ -433,11 +433,11 @@ Dafür benötigst du einige **gängige Subdomain-Wordlists, zum Beispiel**:
 - [https://github.com/pentester-io/commonspeak](https://github.com/pentester-io/commonspeak)
 - [https://github.com/danielmiessler/SecLists/tree/master/Discovery/DNS](https://github.com/danielmiessler/SecLists/tree/master/Discovery/DNS)
 
-Außerdem benötigst du IP-Adressen zuverlässiger DNS-Resolver. Um eine Liste vertrauenswürdiger DNS-Resolver zu erstellen, kannst du die Resolver von [https://www.wirewiki.com/dns-servers/all.txt](https://www.wirewiki.com/dns-servers/all.txt) herunterladen und mit [**dnsvalidator**](https://github.com/vortexau/dnsvalidator) filtern. Alternativ kannst du diese Liste verwenden: [https://raw.githubusercontent.com/trickest/resolvers/main/resolvers-trusted.txt](https://raw.githubusercontent.com/trickest/resolvers/main/resolvers-trusted.txt)
+Außerdem benötigst du IP-Adressen zuverlässiger DNS-Resolver. Um eine Liste vertrauenswürdiger DNS-Resolver zu erstellen, kannst du die Resolver unter [https://www.wirewiki.com/dns-servers/all.txt](https://www.wirewiki.com/dns-servers/all.txt) herunterladen und mit [**dnsvalidator**](https://github.com/vortexau/dnsvalidator) filtern. Oder du kannst Folgendes verwenden: [https://raw.githubusercontent.com/trickest/resolvers/main/resolvers-trusted.txt](https://raw.githubusercontent.com/trickest/resolvers/main/resolvers-trusted.txt)
 
 Die am häufigsten empfohlenen Tools für DNS-Brute-Force sind:
 
-- [**massdns**](https://github.com/blechschmidt/massdns): Dies war das erste Tool, das effektive DNS-Brute-Force ermöglichte. Es ist sehr schnell, neigt jedoch zu falsch-positiven Ergebnissen.
+- [**massdns**](https://github.com/blechschmidt/massdns): Dies war das erste Tool, das effektives DNS-Brute-Force ermöglichte. Es ist sehr schnell, erzeugt jedoch leicht falsch positive Ergebnisse.
 
 ```bash
 sed 's/$/.domain.com/' subdomains.txt > bf-subdomains.txt
@@ -451,13 +451,13 @@ grep -E "tesla.com. [0-9]+ IN A .+" /tmp/results.txt
 gobuster dns -d mysite.com -t 50 -w subdomains.txt
 ```
 
-- [**shuffledns**](https://github.com/projectdiscovery/shuffledns) ist ein Wrapper um `massdns`, geschrieben in Go, mit dem sich gültige Subdomains durch aktives Brute-Forcing aufzählen und Subdomains mit Wildcard-Behandlung sowie einfacher Ein-/Ausgabe-Unterstützung auflösen lassen.
+- [**shuffledns**](https://github.com/projectdiscovery/shuffledns) ist ein in Go geschriebener Wrapper für `massdns`, mit dem sich gültige Subdomains per aktivem Brute-Force ermitteln lassen. Außerdem kann es Subdomains unter Berücksichtigung von Wildcards auflösen und unterstützt eine unkomplizierte Ein- und Ausgabe.
 
 ```
 shuffledns -d example.com -list example-subdomains.txt -r resolvers.txt
 ```
 
-- [**puredns**](https://github.com/d3mondev/puredns): Es verwendet ebenfalls `massdns`.
+- [**puredns**](https://github.com/d3mondev/puredns): Verwendet ebenfalls `massdns`.
 
 ```
 puredns bruteforce all.txt domain.com
@@ -469,49 +469,49 @@ puredns bruteforce all.txt domain.com
 aiodnsbrute -r resolvers -w wordlist.txt -vv -t 1024 domain.com
 ```
 
-### Zweite DNS-Brute-Force-Runde
+### <span class="translation-source-anchor" id="second-dns-brute-force-round"></span>Zweite DNS-Brute-Force-Runde
 
-Nachdem du Subdomains mithilfe offener Quellen und durch Brute-Forcing gefunden hast, kannst du Variationen der gefundenen Subdomains erstellen, um noch mehr zu finden. Dafür eignen sich mehrere Tools:
+Nachdem du mithilfe offener Quellen und durch Brute-Force Subdomains gefunden hast, kannst du daraus Varianten generieren, um noch weitere zu entdecken. Dafür eignen sich mehrere Tools:
 
-- [**dnsgen**](https://github.com/AlephNullSK/dnsgen)**:** Erzeugt Permutationen anhand der Domains und Subdomains.
+- [**dnsgen**](https://github.com/AlephNullSK/dnsgen)**:** Erzeugt Permutationen aus Domains und Subdomains.
 
 ```bash
 cat subdomains.txt | dnsgen -
 ```
 
-- [**goaltdns**](https://github.com/subfinder/goaltdns): Erzeugt Permutationen aus den angegebenen Domains und Subdomains.
-  - Die goaltdns-**wordlist** mit Permutationen findest du [**hier**](https://github.com/subfinder/goaltdns/blob/master/words.txt).
+- [**goaltdns**](https://github.com/subfinder/goaltdns): Erzeugt Permutationen aus Domains und Subdomains.
+  - Die **Wortliste** mit Permutationen von goaltdns findest du [**hier**](https://github.com/subfinder/goaltdns/blob/master/words.txt).
 
 ```bash
 goaltdns -l subdomains.txt -w /tmp/words-permutations.txt -o /tmp/final-words-s3.txt
 ```
 
-- [**gotator**](https://github.com/Josue87/gotator)**:** Anhand der Domains und Subdomains Permutationen generieren. Wenn keine Permutationsdatei angegeben ist, verwendet gotator seine eigene.
+- [**gotator**](https://github.com/Josue87/gotator)**:** Erzeugt anhand der Domains und Subdomains Permutationen. Wenn keine Datei mit Permutationen angegeben ist, verwendet gotator eine eigene.
 
 ```
 gotator -sub subdomains.txt -silent [-perm /tmp/words-permutations.txt]
 ```
 
-- [**altdns**](https://github.com/infosec-au/altdns): Neben der Generierung von Subdomain-Permutationen kann es auch versuchen, diese aufzulösen (dafür verwendet man jedoch besser die zuvor erwähnten Tools).
-  - Die altdns-Permutations-**Wortliste** findest du [**hier**](https://github.com/infosec-au/altdns/blob/master/words.txt).
+- [**altdns**](https://github.com/infosec-au/altdns): Neben dem Erzeugen von Subdomain-Permutationen kann das Tool auch versuchen, sie aufzulösen (dafür eignen sich jedoch die zuvor erwähnten Tools besser).
+  - Die **Wortliste** mit altdns-Permutationen findest du [**hier**](https://github.com/infosec-au/altdns/blob/master/words.txt).
 
 ```
 altdns -i subdomains.txt -w /tmp/words-permutations.txt -o /tmp/asd3
 ```
 
-- [**dmut**](https://github.com/bp0lr/dmut): Ein weiteres Tool zum Erstellen von Permutationen, Mutationen und Varianten von Subdomains. Dieses Tool führt für das Ergebnis einen Brute-Force-Angriff durch (DNS-Wildcards werden nicht unterstützt).
-  - Die Permutations-Wortliste für dmut findest du [**hier**](https://raw.githubusercontent.com/bp0lr/dmut/main/words.txt).
+- [**dmut**](https://github.com/bp0lr/dmut): Ein weiteres Tool zum Erzeugen von Permutationen, Mutationen und Varianten von Subdomains. Das Tool führt für die Ergebnisse Brute-Force-Angriffe aus (DNS-Wildcards werden nicht unterstützt).
+  - Die Wortliste mit dmut-Permutationen findest du [**hier**](https://raw.githubusercontent.com/bp0lr/dmut/main/words.txt).
 
 ```bash
 cat subdomains.txt | dmut -d /tmp/words-permutations.txt -w 100 \
     --dns-errorLimit 10 --use-pb --verbose -s /tmp/resolvers-trusted.txt
 ```
 
-- [**alterx**](https://github.com/projectdiscovery/alterx)**:** Basierend auf einer Domain **generiert es neue potenzielle Subdomain-Namen** anhand angegebener Muster, um weitere Subdomains aufzuspüren.
+- [**alterx**](https://github.com/projectdiscovery/alterx)**:** Ausgehend von einer Domain **generiert es Namen für mögliche neue Subdomains** , basierend auf angegebenen Mustern, um weitere Subdomains zu entdecken.
 
-#### Generierung intelligenter Permutationen
+#### <span class="translation-source-anchor" id="smart-permutations-generation"></span>Intelligente Generierung von Permutationen
 
-- [**regulator**](https://github.com/cramppet/regulator): Lernt regexähnliche Muster aus entdeckten Subdomains und generiert Kandidatennamen, die aufgelöst werden sollen.<sup>[[8]](#references)</sup>
+- [**regulator**](https://github.com/cramppet/regulator): Lernt regexartige Muster aus entdeckten Subdomains und generiert Kandidatennamen, die aufgelöst werden können.<sup>[[8]](#references)</sup>
 
 ```bash
 python3 main.py adobe.com adobe adobe.rules
@@ -519,29 +519,29 @@ make_brute_list.sh adobe.rules adobe.brute
 puredns resolve adobe.brute --write adobe.valid
 ```
 
-- [**subzuf**](https://github.com/elceef/subzuf)**:** _subzuf_ ist ein Subdomain-Brute-Force-Fuzzer, der mit einem äußerst einfachen, aber effektiven DNS-antwortgesteuerten Algorithmus kombiniert wird. Er nutzt bereitgestellte Eingabedaten wie eine angepasste Wordlist oder historische DNS-/TLS-Einträge, um präzise weitere passende Domainnamen zu generieren und diese auf Grundlage der während des DNS-Scans gesammelten Informationen in einer Schleife weiter auszubauen.
+- [**subzuf**](https://github.com/elceef/subzuf)**:** _subzuf_ ist ein Fuzzer für Subdomain-Brute-Force-Angriffe, gekoppelt mit einem immens einfachen, aber effektiven, durch DNS-Antworten gesteuerten Algorithmus. Es nutzt bereitgestellte Eingabedaten, etwa eine eigens zusammengestellte Wortliste oder historische DNS-/TLS-Datensätze, um weitere passende Domainnamen präzise zu generieren und sie anhand der während des DNS-Scans gesammelten Informationen in einer Schleife weiter auszubauen.
 
 ```
 echo www | subzuf facebook.com
 ```
 
-### **Workflow zur Subdomain-Erkennung**
+### <span class="translation-source-anchor" id="subdomain-discovery-workflow"></span>**Workflow zur Subdomain-Ermittlung**
 
-Trickest-Workflow-Beispiele kombinieren OSINT, DNS-Brute-Force und Permutationsphasen für eine wiederholbare Subdomain-Aufzählung.<sup>[[9]](#references)[[10]](#references)</sup>
+Beispiel-Workflows von Trickest kombinieren OSINT, DNS-Brute-Force und Permutationsphasen, um Subdomains reproduzierbar aufzuzählen.<sup>[[9]](#references)[[10]](#references)</sup>
 
-### **VHosts / Virtual Hosts**
+### <span class="translation-source-anchor" id="vhosts--virtual-hosts"></span>**VHosts / virtuelle Hosts**
 
-Wenn du eine IP-Adresse mit **einer oder mehreren Webseiten** gefunden hast, die zu Subdomains gehören, kannst du versuchen, **weitere Subdomains mit Webseiten auf dieser IP** zu finden, indem du in **OSINT-Quellen** nach Domains auf einer IP suchst oder **VHost-Domainnamen auf dieser IP per Brute-Force ermittelst**.
+Wenn du eine IP-Adresse mit **einer oder mehreren Webseiten** gefunden hast, die zu Subdomains gehören, kannst du versuchen, **weitere Subdomains mit Websites auf dieser IP** zu finden, indem du in **OSINT-Quellen** nach Domains auf einer IP suchst oder **VHost-Domainnamen auf dieser IP per Brute Force ermittelst**.
 
 #### OSINT
 
-Du kannst **VHosts auf IPs mithilfe von** [**HostHunter**](https://github.com/SpiderLabs/HostHunter) **oder anderen APIs finden**.
+Einige **VHosts auf IP-Adressen findest du mit** [**HostHunter**](https://github.com/SpiderLabs/HostHunter) **oder anderen APIs**.
 
-**Brute Force**
+**Brute-Force-Angriff**
 
-Wenn du vermutest, dass eine Subdomain auf einem Webserver verborgen sein könnte, kannst du versuchen, sie per Brute-Force zu ermitteln:
+Wenn du vermutest, dass ein Webserver eine Subdomain verbirgt, kannst du versuchen, sie per Brute Force zu ermitteln:
 
-Bei name-based vhosts kannst du den `Host`-Header fuzzing und die Auto-Kalibrierung von ffuf verwenden, um die Standardantwort herauszufiltern.<sup>[[2]](#references)</sup>
+Bei namensbasierten vHosts fuzzst du den `Host`-Header und verwendest die automatische Kalibrierung von ffuf, um die Standardantwort herauszufiltern.<sup>[[2]](#references)</sup>
 
 ```bash
 ffuf -u http://10.10.10.10 -H "Host: FUZZ.example.com" \
@@ -563,202 +563,202 @@ VHostScan -t example.com
 ```
 
 > [!TIP]
-> Mit dieser Technik kannst du möglicherweise sogar auf interne/versteckte Endpunkte zugreifen.
+> Mit dieser Technik kannst du möglicherweise sogar auf interne oder verborgene Endpunkte zugreifen.
 
-### **CORS Brute Force**
+### **CORS-Brute-Force**
 
-Manchmal findest du Seiten, die den Header _**Access-Control-Allow-Origin**_ nur zurückgeben, wenn im Header _**Origin**_ eine gültige Domain/Subdomain angegeben ist. In solchen Fällen kannst du dieses Verhalten ausnutzen, um neue **Subdomains** zu **entdecken**.
+Manchmal stößt du auf Seiten, die den Header _**Access-Control-Allow-Origin**_ nur dann zurückgeben, wenn im Header _**Origin**_ eine gültige Domain oder Subdomain angegeben ist. In solchen Fällen kannst du dieses Verhalten ausnutzen, um neue **Subdomains** zu **entdecken**.
 
 ```bash
 ffuf -w subdomains-top1million-5000.txt -u http://10.10.10.208 -H 'Origin: http://FUZZ.crossfit.htb' -mr "Access-Control-Allow-Origin" -ignore-body
 ```
 
-### **Bucket-Brute-Force**
+### <span class="translation-source-anchor" id="buckets-brute-force"></span>**Bucket-Brute-Force**
 
-Achte bei der Suche nach **Subdomains** darauf, ob eine davon auf irgendeine Art von **Bucket** **zeigt**. Falls ja, [**prüfe die Berechtigungen**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)**.**\
-Da du zu diesem Zeitpunkt alle Domains innerhalb des Scope kennst, kannst du außerdem versuchen, [**mögliche Bucket-Namen per Brute-Force zu ermitteln und die Berechtigungen zu prüfen**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).
+Achten Sie bei der Suche nach **Subdomains** darauf, ob sie auf eine Art **Bucket** **verweist**, und prüfen Sie in diesem Fall [**die Berechtigungen**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
+Da Sie zu diesem Zeitpunkt alle Domains innerhalb des Geltungsbereichs kennen, versuchen Sie, [**mögliche Bucket-Namen per Brute-Force zu ermitteln und die Berechtigungen zu prüfen**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).
 
-### **Überwachung**
+### <span class="translation-source-anchor" id="monitorization"></span>**Überwachung**
 
-Du kannst überwachen, ob **neue Subdomains** einer Domain erstellt werden, indem du die **Certificate-Transparency-Logs** überwachst – das macht [**sublert** ](https://github.com/yassineaboukir/sublert/blob/master/sublert.py).
+Sie können mithilfe der von [**sublert** ](https://github.com/yassineaboukir/sublert/blob/master/sublert.py)überwachten **Certificate-Transparency** -Logs **überwachen** , ob **neue Subdomains** einer Domain erstellt werden.
 
-### **Suche nach Schwachstellen**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-2"></span>**Nach Schwachstellen suchen**
 
-Prüfe auf mögliche [**Subdomain-Übernahmen**](../../pentesting-web/domain-subdomain-takeover.md#subdomain-takeover).\
-Falls die **Subdomain** auf einen **S3-Bucket** zeigt, [**prüfe die Berechtigungen**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).
+Prüfen Sie, ob [**Subdomain-Übernahmen**](../../pentesting-web/domain-subdomain-takeover.md#subdomain-takeover) möglich sind.\
+Wenn die **Subdomain** auf einen **S3-Bucket** verweist, [**prüfen Sie die Berechtigungen**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).
 
-Wenn du **eine Subdomain mit einer IP-Adresse findest, die sich von denen unterscheidet**, die du bei der Asset-Ermittlung bereits gefunden hast, solltest du einen **einfachen Schwachstellenscan** (mit Nessus oder OpenVAS) und einen [**Portscan**](../pentesting-network/index.html#discovering-hosts-from-the-outside) mit **nmap/masscan/shodan** durchführen. Je nachdem, welche Dienste laufen, findest du in **diesem Buch einige Tricks, um sie „anzugreifen“**.\
-_Beachte, dass die Subdomain manchmal auf einer IP-Adresse gehostet wird, die nicht vom Kunden kontrolliert wird und daher nicht zum Scope gehört. Sei vorsichtig._
+Wenn Sie eine **Subdomain mit einer anderen IP-Adresse** als den bereits bei der Asset-Ermittlung gefundenen entdecken, sollten Sie einen **einfachen Schwachstellenscan** (mit Nessus oder OpenVAS) und einen [**Portscan**](../pentesting-network/index.html#discovering-hosts-from-the-outside) mit **nmap/masscan/shodan** durchführen. Je nachdem, welche Dienste laufen, finden Sie in **diesem Buch einige Tricks, um sie „anzugreifen“**.\
+_Beachten Sie, dass die Subdomain manchmal auf einer IP-Adresse gehostet wird, die nicht vom Kunden kontrolliert wird und daher nicht zum Geltungsbereich gehört. Seien Sie vorsichtig._
 
-## IPs
+## <span class="translation-source-anchor" id="ips"></span>IP-Adressen
 
-Bei den ersten Schritten hast du möglicherweise **einige IP-Bereiche, Domains und Subdomains gefunden**.\
-Jetzt ist es an der Zeit, **alle IPs aus diesen Bereichen sowie für die Domains/Subdomains zusammenzutragen (DNS-Abfragen).**
+Bei den ersten Schritten haben Sie möglicherweise **einige IP-Adressbereiche, Domains und Subdomains gefunden**.\
+Jetzt ist es an der Zeit, **alle IP-Adressen aus diesen Bereichen** sowie die IP-Adressen der **Domains/Subdomains (DNS-Abfragen)** zusammenzutragen.
 
-Mit Diensten wie den folgenden kannst du auch **frühere IPs finden, die von Domains und Subdomains verwendet wurden**. Diese IPs könnten noch immer dem Kunden gehören (und dir möglicherweise dabei helfen, [**CloudFlare-Umgehungen**](../../network-services-pentesting/pentesting-web/uncovering-cloudflare.md) zu finden).
+Mithilfe der folgenden Dienste können Sie auch **frühere IP-Adressen von Domains und Subdomains** finden. Diese IP-Adressen könnten dem Kunden noch gehören (und Ihnen dabei helfen, [**Cloudflare zu umgehen**](../../network-services-pentesting/pentesting-web/uncovering-cloudflare.md)).
 
-- [**SecurityTrails**](https://securitytrails.com/) (historische DNS/IP-Daten erfordern einen kostenpflichtigen Tarif)
+- [**SecurityTrails**](https://securitytrails.com/) (historische DNS-/IP-Daten erfordern einen kostenpflichtigen Tarif)
 
-Du kannst auch mit dem Tool [**hakip2host**](https://github.com/hakluke/hakip2host) oder einem Online-Reverse-IP-Lookup wie [**NetAPI**](https://netapi.com/lookup-ip/) nach Domains suchen, die auf eine bestimmte IP-Adresse zeigen.
+Mit dem Tool [**hakip2host**](https://github.com/hakluke/hakip2host) oder einer Online-Rückwärtssuche nach IP-Adressen wie [**NetAPI**](https://netapi.com/lookup-ip/) können Sie auch Domains ermitteln, die auf eine bestimmte IP-Adresse verweisen.
 
-### **Suche nach Schwachstellen**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-3"></span>**Nach Schwachstellen suchen**
 
-**Scanne alle IPs, die nicht zu CDNs gehören, auf offene Ports** (da du dort mit hoher Wahrscheinlichkeit nichts Interessantes finden wirst). Bei den entdeckten laufenden Diensten kannst du möglicherweise **Schwachstellen finden**.
+**Führen Sie einen Portscan für alle IP-Adressen durch, die nicht zu CDNs gehören** (da Sie dort mit hoher Wahrscheinlichkeit nichts Interessantes finden werden). Bei den entdeckten laufenden Diensten können Sie möglicherweise **Schwachstellen finden**.
 
-**Hier findest du einen** [**Leitfaden**](../pentesting-network/index.html) **zum Scannen von Hosts.**
+**Hier finden Sie einen** [**Leitfaden**](../pentesting-network/index.html) **zum Scannen von Hosts.**
 
-## Suche nach Webservern
+## <span class="translation-source-anchor" id="web-servers-hunting"></span>Webserver aufspüren
 
-> Wir haben alle Unternehmen und ihre Assets gefunden und kennen die IP-Bereiche, Domains und Subdomains innerhalb des Scope. Jetzt ist es an der Zeit, nach Webservern zu suchen.
+> Wir haben alle Unternehmen und ihre Assets gefunden und kennen die IP-Adressbereiche, Domains und Subdomains innerhalb des Geltungsbereichs. Jetzt ist es an der Zeit, nach Webservern zu suchen.
 
-Bei den vorherigen Schritten hast du wahrscheinlich bereits etwas **Recon der entdeckten IPs und Domains** durchgeführt und daher möglicherweise **alle möglichen Webserver bereits gefunden**. Falls nicht, sehen wir uns nun einige **schnelle Tricks an, um Webserver innerhalb des Scope zu finden**.
+Bei den vorherigen Schritten haben Sie wahrscheinlich bereits eine **Aufklärung der entdeckten IP-Adressen und Domains** durchgeführt und möglicherweise **bereits alle möglichen Webserver gefunden**. Falls nicht, zeigen wir Ihnen nun einige **schnelle Tricks, um Webserver** innerhalb des Geltungsbereichs aufzuspüren.
 
-Beachte, dass dies auf die **Ermittlung von Web-Apps** ausgerichtet ist. Daher solltest du auch einen **Schwachstellen-** und **Portscan** durchführen (**sofern der Scope dies erlaubt**).
+Bitte beachten Sie, dass dies auf die **Suche nach Webanwendungen ausgerichtet** ist. Daher sollten Sie auch **die Schwachstellen** und **offenen Ports** scannen (**sofern der Scope dies erlaubt** ).
 
-Eine **schnelle Methode**, um mit [**masscan** offene Ports** im Zusammenhang mit Webservern zu finden, gibt es hier](../pentesting-network/index.html#http-port-discovery).\
-Ein weiteres praktisches Tool zur Suche nach Webservern ist [**httprobe**](https://github.com/tomnomnom/httprobe)**,** [**fprobe**](https://github.com/theblackturtle/fprobe) und [**httpx**](https://github.com/projectdiscovery/httpx). Du übergibst einfach eine Liste mit Domains, und das Tool versucht, eine Verbindung zu Port 80 (http) und 443 (https) herzustellen. Außerdem kannst du festlegen, dass auch andere Ports geprüft werden sollen:
+Eine **schnelle Methode** , um **offene Ports** von **Web** -Servern zu entdecken, bei der [**masscan** zum Einsatz kommt, finden Sie hier](../pentesting-network/index.html#http-port-discovery).\
+Ein weiteres praktisches Tool zum Auffinden von Webservern ist [**httprobe**](https://github.com/tomnomnom/httprobe)**,** [**fprobe**](https://github.com/theblackturtle/fprobe) und [**httpx**](https://github.com/projectdiscovery/httpx). Sie übergeben einfach eine Liste von Domains, und das Tool versucht, eine Verbindung zu Port 80 (HTTP) und 443 (HTTPS) herzustellen. Zusätzlich können Sie weitere Ports angeben, die getestet werden sollen:
 
 ```bash
 cat /tmp/domains.txt | httprobe #Test all domains inside the file for port 80 and 443
 cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 and 8080 and 8443
 ```
 
-### **Screenshots**
+### <span class="translation-source-anchor" id="screenshots"></span>**Bildschirmfotos**
 
-Nachdem du jetzt **alle Webserver** im Scope entdeckt hast (unter den **IPs** des Unternehmens sowie allen **Domains** und **Subdomains**), **weißt du wahrscheinlich nicht, wo du anfangen sollst**. Machen wir es also einfach und beginnen damit, Screenshots von allen zu erstellen. Schon ein **Blick** auf die **Hauptseite** kann **seltsame** Endpunkte aufdecken, die **wahrscheinlicher** **verwundbar** sind.
+Nachdem Sie **alle Webserver** im Scope gefunden haben (unter den **IPs** des Unternehmens sowie allen **Domains** und **Subdomains**), wissen Sie wahrscheinlich **nicht, wo Sie anfangen sollen**. Machen wir es also einfach und erstellen zunächst von allen Bildschirmfotos. Schon ein **Blick** auf die **Hauptseite** kann **seltsame** Endpunkte aufdecken, die eher **anfällig** für **Schwachstellen** sind.
 
-Für den vorgeschlagenen Ansatz kannst du [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), [**Gowitness**](https://github.com/sensepost/gowitness) oder [**webscreenshot**](https://github.com/maaaaz/webscreenshot)** verwenden.**
+Um die vorgeschlagene Idee umzusetzen, können Sie [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), [**Gowitness**](https://github.com/sensepost/gowitness) oder [**webscreenshot**](https://github.com/maaaaz/webscreenshot).
 
-Außerdem könntest du anschließend [**eyeballer**](https://github.com/BishopFox/eyeballer) über alle **Screenshots** laufen lassen, damit es dir mitteilt, **welche wahrscheinlich Schwachstellen enthalten** und welche nicht.
+Außerdem können Sie anschließend mit [**eyeballer**](https://github.com/BishopFox/eyeballer) alle **Bildschirmfotos** auswerten lassen, um herauszufinden, **welche wahrscheinlich Schwachstellen enthalten** und welche nicht.
 
-## Öffentliche Cloud-Assets
+## <span class="translation-source-anchor" id="public-cloud-assets"></span>Öffentliche Cloud-Assets
 
-Um potenzielle Cloud-Assets zu finden, die einem Unternehmen gehören, solltest du **mit einer Liste von Schlüsselwörtern beginnen, die das Unternehmen identifizieren**. Für ein Krypto-Unternehmen könntest du zum Beispiel Wörter wie `"crypto", "wallet", "dao", "<domain_name>", <"subdomain_names">` verwenden.
+Um potenzielle Cloud-Assets eines Unternehmens zu finden, sollten Sie **mit einer Liste von Schlüsselwörtern beginnen, die das Unternehmen kennzeichnen**. Für ein Krypto-Unternehmen könnten Sie beispielsweise Wörter wie diese verwenden: `"crypto", "wallet", "dao", "<domain_name>", <"subdomain_names">`.
 
-Du brauchst außerdem Wortlisten mit **häufig in Buckets verwendeten Wörtern**:
+Sie benötigen außerdem Wortlisten mit **häufig in Buckets verwendeten Wörtern**:
 
 - [https://raw.githubusercontent.com/cujanovic/goaltdns/master/words.txt](https://raw.githubusercontent.com/cujanovic/goaltdns/master/words.txt)
 - [https://raw.githubusercontent.com/infosec-au/altdns/master/words.txt](https://raw.githubusercontent.com/infosec-au/altdns/master/words.txt)
 - [https://raw.githubusercontent.com/jordanpotti/AWSBucketDump/master/BucketNames.txt](https://raw.githubusercontent.com/jordanpotti/AWSBucketDump/master/BucketNames.txt)
 
-Anschließend solltest du mit diesen Wörtern **Permutationen** erzeugen (weitere Informationen findest du unter [**Second Round DNS Brute-Force**](#second-dns-bruteforce-round)).
+Anschließend sollten Sie aus diesen Wörtern **Permutationen** erzeugen (weitere Informationen finden Sie unter [**DNS-Brute-Force in der zweiten Runde**](#second-dns-bruteforce-round)).
 
-Mit den daraus resultierenden Wortlisten könntest du Tools wie [**cloud_enum**](https://github.com/initstring/cloud_enum)**,** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**,** [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **oder** [**S3Scanner**](https://github.com/sa7mon/S3Scanner)** verwenden.**
+Mit den daraus erstellten Wortlisten können Sie Tools wie [**cloud_enum**](https://github.com/initstring/cloud_enum)**,** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**,** [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **oder** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
 
-Denk daran: Wenn du nach Cloud-Assets suchst, solltest du n**icht nur nach Buckets in AWS suchen**.
+Denken Sie daran: Bei der Suche nach Cloud-Assets sollten Sie **nach mehr als nur Buckets in AWS suchen**.
 
-### **Suche nach Schwachstellen**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-4"></span>**Nach Schwachstellen suchen**
 
-Wenn du Dinge wie **offene Buckets oder offengelegte Cloud Functions** findest, solltest du **darauf zugreifen** und herausfinden, was sie bieten und ob du sie missbrauchen kannst.
+Wenn du Dinge wie **offene Buckets oder offengelegte Cloud-Funktionen** findest, solltest du **auf sie zugreifen** und prüfen, was sie dir bieten und ob du sie missbrauchen kannst.
 
-## E-Mails
+## <span class="translation-source-anchor" id="emails"></span>E-Mail-Adressen
 
-Mit den **Domains** und **Subdomains** im Scope hast du im Grunde alles, was du **für die Suche nach E-Mail-Adressen brauchst**. Mit diesen **APIs** und **Tools** habe ich die besten Ergebnisse bei der Suche nach E-Mail-Adressen eines Unternehmens erzielt:
+Mit den **Domains** und **Subdomains** im Scope hast du im Grunde alles, was du **brauchst, um mit der Suche nach E-Mail-Adressen zu beginnen**. Das sind die **APIs** und **Tools** , die sich für mich bei der Suche nach E-Mail-Adressen eines Unternehmens am besten bewährt haben:
 
 - [**theHarvester**](https://github.com/laramies/theHarvester) – mit APIs
 - API von [**https://hunter.io/**](https://hunter.io/) (kostenlose Version)
 - API von [**https://app.snov.io/**](https://app.snov.io/) (kostenlose Version)
 - API von [**https://minelead.io/**](https://minelead.io/) (kostenlose Version)
 
-### **Suche nach Schwachstellen**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-5"></span>**Nach Schwachstellen suchen**
 
-E-Mail-Adressen sind später beim **Brute-Forcing von Web-Logins und Auth-Diensten** (wie SSH) nützlich. Außerdem werden sie für **Phishing** benötigt. Darüber hinaus liefern dir diese APIs noch mehr **Informationen über die Person** hinter der E-Mail-Adresse, was für die Phishing-Kampagne hilfreich ist.
+E-Mail-Adressen sind später nützlich, um **Web-Logins und Authentifizierungsdienste per Brute-Force anzugreifen** (zum Beispiel SSH). Außerdem werden sie für **Phishing-Angriffe** benötigt. Darüber hinaus liefern dir diese APIs noch mehr **Informationen über die Person** hinter der E-Mail-Adresse, was für die Phishing-Kampagne nützlich ist.
 
-## Credential-Leaks
+## <span class="translation-source-anchor" id="credential-leaks"></span>Offengelegte Zugangsdaten
 
-Mit den **Domains,** **Subdomains** und **E-Mail-Adressen** kannst du nach Zugangsdaten suchen, die in der Vergangenheit geleakt wurden und zu diesen E-Mail-Adressen gehören:
+Mit den **Domains,** **Subdomains** und **E-Mail-Adressen** kannst du nach Zugangsdaten suchen, die in der Vergangenheit offengelegt wurden und zu diesen E-Mail-Adressen gehören:
 
 - [https://leak-lookup.com](https://leak-lookup.com/account/login)
 - [https://www.dehashed.com/](https://www.dehashed.com/)
 
-### **Suche nach Schwachstellen**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-6"></span>**Nach Schwachstellen suchen**
 
-Wenn du **gültige geleakte** Zugangsdaten findest, ist das ein sehr einfacher Erfolg.
+Wenn du **gültige offengelegte** Zugangsdaten findest, ist das ein sehr einfacher Erfolg.
 
-## Secrets-Leaks
+## <span class="translation-source-anchor" id="secrets-leaks"></span>Offengelegte Geheimnisse
 
-Credential-Leaks hängen mit Hacks von Unternehmen zusammen, bei denen **sensible Informationen geleakt und verkauft wurden**. Unternehmen können jedoch auch von **anderen Leaks** betroffen sein, deren Informationen nicht in diesen Datenbanken zu finden sind:
+Offengelegte Zugangsdaten gehen auf Hacks von Unternehmen zurück, bei denen **sensible Informationen offengelegt und verkauft wurden**. Unternehmen können jedoch auch von **anderen Datenlecks** betroffen sein, deren Informationen nicht in diesen Datenbanken zu finden sind:
 
-### Github-Leaks
+### GitHub-Leaks
 
-Zugangsdaten und APIs könnten in den **öffentlichen Repositories** des **Unternehmens** oder der **Mitarbeiter** dieses Unternehmens auf Github geleakt worden sein.\
-Mit dem **Tool** [**Leakos**](https://github.com/carlospolop/Leakos) kannst du alle **öffentlichen Repos** einer **Organisation** und ihrer **Entwickler** **herunterladen** und automatisch [**gitleaks**](https://github.com/gitleaks/gitleaks) darauf ausführen.
+Zugangsdaten und APIs können in den **öffentlichen Repositories** des **Unternehmens** oder der **Nutzer** offengelegt werden, die für dieses GitHub-Unternehmen arbeiten.\
+Mit dem **Tool** [**Leakos**](https://github.com/carlospolop/Leakos) kannst du alle **öffentlichen Repositories** einer **Organisation** und ihrer **Entwickler** **herunterladen** und [**gitleaks**](https://github.com/gitleaks/gitleaks) automatisch darüber laufen lassen.
 
-**Leakos** kann auch verwendet werden, um **gitleaks** auf allen **Text-URLs** auszuführen, die ihm übergeben werden, da manchmal auch **Webseiten Secrets enthalten**.
+**Leakos** lässt sich auch verwenden, um **gitleaks** über alle **Textinhalte** der angegebenen **URLs** laufen zu lassen, da manchmal auch **Webseiten Geheimnisse enthalten**.
 
-#### Github Dorks
+#### GitHub-Dorks
 
-Auf der Seite [GitHub dorks and leaks](github-leaked-secrets.md) findest du mögliche **GitHub-Dorks**, mit denen du die Organisation durchsuchen kannst.
+Sieh dir die Seite [GitHub-Dorks und -Leaks](github-leaked-secrets.md) an, um nach möglichen **GitHub-Dorks** in der Organisation zu suchen.
 
-### Paste-Leaks
+### <span class="translation-source-anchor" id="pastes-leaks"></span>Paste-Leaks
 
-Manchmal **veröffentlichen Angreifer oder auch Mitarbeiter Unternehmensinhalte auf einer Paste-Site**. Diese können **sensible Informationen enthalten oder auch nicht**, aber die Suche danach lohnt sich.\
-Mit dem Tool [**Pastos**](https://github.com/carlospolop/Pastos) kannst du gleichzeitig auf mehr als 80 Paste-Sites suchen.
+Manchmal veröffentlichen Angreifer oder einfach Mitarbeitende **Unternehmensinhalte auf einer Paste-Seite**. Diese können **sensible Informationen** enthalten oder auch nicht, aber es ist sehr interessant, danach zu suchen.\
+Mit dem Tool [**Pastos**](https://github.com/carlospolop/Pastos) kannst du gleichzeitig auf mehr als 80 Paste-Seiten suchen.
 
 ### Google-Dorks
 
-Alte, aber bewährte Google-Dorks sind immer nützlich, um **offengelegte Informationen zu finden, die dort nicht sein sollten**. Das einzige Problem ist, dass die [**google-hacking-database**](https://www.exploit-db.com/google-hacking-database) mehrere **Tausend** mögliche Abfragen enthält, die du nicht manuell ausführen kannst. Du kannst also deine zehn Favoriten auswählen oder ein **Tool wie** [**Gorks**](https://github.com/carlospolop/Gorks) **verwenden, um sie alle auszuführen**.
+Die altbewährten Google-Dorks sind immer nützlich, um **offengelegte Informationen zu finden, die dort nicht sein sollten**. Das einzige Problem ist, dass die [**google-hacking-database**](https://www.exploit-db.com/google-hacking-database) mehrere **tausend** mögliche Suchanfragen enthält, die du nicht manuell ausführen kannst. Du kannst dir also deine 10 Favoriten heraussuchen oder ein **Tool wie** [**Gorks**](https://github.com/carlospolop/Gorks) **verwenden, um sie alle auszuführen**.
 
-_Beachte, dass Tools, die die gesamte Datenbank über den regulären Google-Browser abfragen sollen, nie fertig werden, da Google dich sehr, sehr schnell blockiert._
+_Beachte, dass Tools, die versuchen, die gesamte Datenbank über den regulären Google-Browser abzufragen, nie fertig werden, da Google dich sehr schnell blockiert._
 
-### **Suche nach Schwachstellen**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-7"></span>**Nach Schwachstellen suchen**
 
-Wenn du **gültige geleakte** Zugangsdaten oder API-Tokens findest, ist das ein sehr einfacher Erfolg.
+Wenn du **gültige geleakte** Zugangsdaten oder API-Token findest, ist das ein sehr einfacher Erfolg.
 
-## Schwachstellen in öffentlichem Code
+## <span class="translation-source-anchor" id="public-code-vulnerabilities"></span>Schwachstellen in öffentlichem Code
 
-Wenn du herausgefunden hast, dass das Unternehmen **Open-Source-Code** hat, kannst du ihn **analysieren** und nach **Schwachstellen** suchen.
+Wenn du feststellst, dass das Unternehmen über **Open-Source-Code** verfügt, kannst du ihn **analysieren** und darin nach **Schwachstellen** suchen.
 
-**Je nach Sprache** kannst du verschiedene **Tools** verwenden. Eine Liste findest du unter [Tools zur Überprüfung von Quellcode](../../network-services-pentesting/pentesting-web/code-review-tools.md).
+**Je nach Sprache** kannst du unterschiedliche **Tools** verwenden. Siehe die Liste der [Tools zur Überprüfung von Quellcode](../../network-services-pentesting/pentesting-web/code-review-tools.md).
 
 Es gibt auch kostenlose Dienste, mit denen du **öffentliche Repositories scannen** kannst, zum Beispiel:
 
 - [**Snyk**](https://app.snyk.io/)
 
-## [**Methodik für Web-Pentesting**](../../network-services-pentesting/pentesting-web/index.html)
+## <span class="translation-source-anchor" id="pentesting-web-methodology"></span>[**Web-Penetrationstestmethodik**](../../network-services-pentesting/pentesting-web/index.html)
 
-Die **meisten von Bug Huntern gefundenen Schwachstellen** befinden sich in **Webanwendungen**. Deshalb möchte ich an dieser Stelle eine **Methodik zum Testen von Webanwendungen** vorstellen. [**Hier findest du diese Informationen**](../../network-services-pentesting/pentesting-web/index.html).
+Die **meisten Schwachstellen** , die von Bug-Huntern gefunden werden, befinden sich in **Webanwendungen**. Deshalb möchte ich an dieser Stelle über eine **Testmethodik für Webanwendungen** sprechen, und du kannst [**hier weitere Informationen finden**](../../network-services-pentesting/pentesting-web/index.html).
 
-Besonders erwähnen möchte ich auch den Abschnitt [**Open-Source-Tools für automatisierte Web-Scanner**](../../network-services-pentesting/pentesting-web/index.html#automatic-scanners). Auch wenn du nicht erwarten solltest, dass sie sehr schwerwiegende Schwachstellen finden, eignen sie sich gut, um sie in **Workflows einzubinden und erste Informationen über das Web zu erhalten.**
+Außerdem möchte ich besonders auf den Abschnitt [**Open-Source-Tools für automatisierte Webscanner**](../../network-services-pentesting/pentesting-web/index.html#automatic-scanners) hinweisen, denn auch wenn du nicht erwarten solltest, dass sie besonders kritische Schwachstellen finden, lassen sie sich gut in **Workflows integrieren, um erste Informationen zum Webauftritt zu sammeln.**
 
-## Zusammenfassung
+## <span class="translation-source-anchor" id="recapitulation"></span>Zusammenfassung
 
-> Glückwunsch! An diesem Punkt hast du bereits **alle grundlegenden Aufklärungsarbeiten** durchgeführt. Ja, sie sind grundlegend, denn es ist noch viel mehr Aufklärung möglich (später sehen wir uns weitere Tricks an).
+> Glückwunsch! Zu diesem Zeitpunkt hast du bereits **die grundlegende Enumeration vollständig durchgeführt**. Ja, sie ist grundlegend, denn es gibt noch viel mehr, was man enumerieren kann (später sehen wir uns weitere Tricks an).
 
 Du hast also bereits:
 
-1. Alle **Unternehmen** im Scope gefunden
-2. Alle **Assets** der Unternehmen gefunden (und einen Vuln-Scan durchgeführt, falls dies im Scope liegt)
+1. Alle **Unternehmen** innerhalb des Geltungsbereichs gefunden
+2. Alle **Assets** der Unternehmen gefunden (und, falls im Umfang enthalten, einen Schwachstellenscan durchgeführt)
 3. Alle **Domains** der Unternehmen gefunden
-4. Alle **Subdomains** der Domains gefunden (gibt es ein Subdomain Takeover?)
-5. Alle **IPs** (von **CDNs und nicht von CDNs**) im Scope gefunden.
-6. Alle **Webserver** gefunden und von ihnen einen **Screenshot** erstellt (gibt es etwas Seltsames, das einen genaueren Blick wert ist?)
-7. Alle **potenziellen öffentlichen Cloud-Assets** des Unternehmens gefunden.
-8. **E-Mail-Adressen**, **Credential-Leaks** und **Secret-Leaks**, die dir **sehr leicht einen großen Erfolg verschaffen können**.
-9. **Pentesting auf allen gefundenen Websites**
+4. Alle **Subdomains** der Domains gefunden (gibt es mögliche Subdomain-Übernahmen?)
+5. Alle **IPs** innerhalb des Umfangs gefunden (von und **nicht von CDNs**).
+6. Alle **Webserver** gefunden und von ihnen einen **Screenshot** erstellt (etwas Ungewöhnliches, das einen genaueren Blick wert ist?)
+7. Alle **potenziellen Public-Cloud-Assets** des Unternehmens gefunden.
+8. **E-Mails**, **geleakte Zugangsdaten** und **geleakte Geheimnisse** , die dir ganz leicht einen **großen Erfolg** bescheren könnten.
+9. **Alle gefundenen Websites auf Schwachstellen testen**
 
-## **Tools für automatisierte vollständige Recon**
+## <span class="translation-source-anchor" id="full-recon-automatic-tools"></span>**Vollständige Tools zur automatisierten Aufklärung**
 
-Es gibt verschiedene Tools, die einen Teil der vorgeschlagenen Aktionen für einen angegebenen Scope durchführen.
+Es gibt verschiedene Tools, die einen Teil der vorgeschlagenen Maßnahmen für einen vorgegebenen Umfang durchführen.
 
 - [**https://github.com/yogeshojha/rengine**](https://github.com/yogeshojha/rengine)
 - [**https://github.com/j3ssie/Osmedeus**](https://github.com/j3ssie/Osmedeus)
 - [**https://github.com/six2dez/reconftw**](https://github.com/six2dez/reconftw)
-- [**https://github.com/hackerspider1/EchoPwn**](https://github.com/hackerspider1/EchoPwn) – etwas älter und nicht aktualisiert
+- [**https://github.com/hackerspider1/EchoPwn**](https://github.com/hackerspider1/EchoPwn) – Etwas veraltet und nicht mehr aktualisiert
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Jason Haddix – Die Methodik des Bug Hunters v4.0: Recon-Edition](https://www.youtube.com/watch?v=p4JgIu1mceI)
-- [2] [0xdf – HTB: Guardian](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)
-- [3] [Aaron Ringo (Bishop Fox) – Über Favicons: Von Browser-Symbolen zu Intelligence über die Angriffsfläche](https://bishopfox.com/blog/on-favicons-from-browser-icons-to-attack-surface-intelligence)
+- [2] [0xdf – HTB: Wächter](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)
+- [3] [Aaron Ringo (Bishop Fox) – Über Favicons: Von Browser-Symbolen zu Angriffsinformationen](https://bishopfox.com/blog/on-favicons-from-browser-icons-to-attack-surface-intelligence)
 - [4] [BishopFox/Favicons](https://github.com/BishopFox/Favicons)
-- [5] [Devansh Batham (@Asm0d3us) – favicon.ico für Bug Bounties, OSINT und mehr als Waffe einsetzen](https://medium.com/@Asm0d3us/weaponizing-favicon-ico-for-bugbounties-osint-and-what-not-ace3c214e139)
-- [6] [Arseniy Sharoglazov – Domains durch einen zeitlichen Korrelationsangriff auf Certificate Transparency entdecken](https://swarm.ptsecurity.com/discovering-domains-via-a-time-correlation-attack)
-- [7] [Kieran Miyamoto (kmsec.uk) – Passives Takeover: Eine aufwendige Subdomain-Takeover-Kampagne aufdecken (und nachbilden)](https://kmsec.uk/blog/passive-takeover/)
-- [8] [cramppet – Regulator: Eine einzigartige Methode zur Subdomain-Aufzählung](https://cramppet.github.io/regulator/index.html)
-- [9] [Carlos Polop – Vollständiger Workflow zur Subdomain-Erkennung, Teil 1](https://trickest.com/blog/full-subdomain-discovery-using-workflow/)
-- [10] [Carlos Polop – Vollständige Brute-Force-Erkennung von Subdomains mit einem automatisierten Trickest-Workflow, Teil 2](https://trickest.com/blog/full-subdomain-brute-force-discovery-using-workflow/)
+- [5] [Devansh Batham (@Asm0d3us) – favicon.ico für Bug-Bountys, OSINT und vieles mehr als Waffe einsetzen](https://medium.com/@Asm0d3us/weaponizing-favicon-ico-for-bugbounties-osint-and-what-not-ace3c214e139)
+- [6] [Arseniy Sharoglazov – Domains mithilfe eines Zeitkorrelationsangriffs auf Certificate Transparency aufspüren](https://swarm.ptsecurity.com/discovering-domains-via-a-time-correlation-attack)
+- [7] [Kieran Miyamoto (kmsec.uk) – Passive Übernahme: Eine aufwendige Kampagne zur Übernahme von Subdomains aufdecken (und nachbilden)](https://kmsec.uk/blog/passive-takeover/)
+- [8] [cramppet – Regulator: Eine einzigartige Methode zur Ermittlung von Subdomains](https://cramppet.github.io/regulator/index.html)
+- [9] [Carlos Polop – Vollständiger Workflow zur Ermittlung von Subdomains, Teil 1](https://trickest.com/blog/full-subdomain-discovery-using-workflow/)
+- [10] [Carlos Polop – Vollständige Brute-Force-Ermittlung von Subdomains mit einem automatisierten Trickest-Workflow, Teil 2](https://trickest.com/blog/full-subdomain-brute-force-discovery-using-workflow/)
 - [11] [InfoSecMatter – Screenshot der favihash-Ausgabe](https://www.infosecmatter.com/wp-content/uploads/2020/07/favihash.jpg)
 {{#include ../../banners/hacktricks-training.md}}
