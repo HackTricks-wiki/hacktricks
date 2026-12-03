@@ -1,16 +1,16 @@
-# Lạm dụng tiến trình macOS
+# <span class="translation-source-anchor" id="macos-process-abuse"></span>Lạm dụng tiến trình trên macOS
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Thông tin cơ bản về tiến trình
+## <span class="translation-source-anchor" id="processes-basic-information"></span>Thông tin cơ bản về tiến trình
 
-Tiến trình là một thực thể của chương trình thực thi đang chạy, tuy nhiên tiến trình không chạy mã mà các thread mới chạy mã. Vì vậy, **tiến trình chỉ là các vùng chứa các thread đang chạy**, cung cấp bộ nhớ, bộ mô tả, cổng, quyền...
+Tiến trình là một phiên bản của tệp thực thi đang chạy; tuy nhiên, tiến trình không chạy mã mà các luồng mới chạy mã. Vì vậy, **tiến trình chỉ là các vùng chứa cho những luồng đang chạy** , cung cấp bộ nhớ, bộ mô tả, cổng, quyền...
 
-Theo cách truyền thống, các tiến trình được khởi chạy bên trong các tiến trình khác (ngoại trừ PID 1) bằng cách gọi **`fork`**, thao tác này tạo một bản sao chính xác của tiến trình hiện tại, sau đó **tiến trình con** thường gọi **`execve`** để tải chương trình thực thi mới và chạy nó. Sau đó, **`vfork`** được giới thiệu để tăng tốc quá trình này mà không cần sao chép bộ nhớ.\
-Tiếp đó, **`posix_spawn`** được giới thiệu, kết hợp **`vfork`** và **`execve`** trong một lần gọi và chấp nhận các cờ:
+Theo cách truyền thống, các tiến trình được khởi chạy bên trong những tiến trình khác (ngoại trừ PID 1) bằng cách gọi **`fork`** , thao tác này tạo ra một bản sao chính xác của tiến trình hiện tại; sau đó, **tiến trình con** thường gọi **`execve`** để tải tệp thực thi mới và chạy tệp đó. Sau đó, **`vfork`** được giới thiệu để tăng tốc quá trình này mà không cần sao chép bộ nhớ.\
+Tiếp theo, **`posix_spawn`** được giới thiệu, kết hợp **`vfork`** và **`execve`** trong một lệnh gọi và chấp nhận các cờ:
 
 - `POSIX_SPAWN_RESETIDS`: Đặt lại ID hiệu lực thành ID thực
-- `POSIX_SPAWN_SETPGROUP`: Đặt nhóm tiến trình
+- `POSIX_SPAWN_SETPGROUP`: Thiết lập nhóm tiến trình
 - `POSUX_SPAWN_SETSIGDEF`: Đặt hành vi mặc định của tín hiệu
 - `POSIX_SPAWN_SETSIGMASK`: Đặt mặt nạ tín hiệu
 - `POSIX_SPAWN_SETEXEC`: Thực thi trong cùng tiến trình (như `execve` với nhiều tùy chọn hơn)
@@ -18,31 +18,31 @@ Tiếp đó, **`posix_spawn`** được giới thiệu, kết hợp **`vfork`** 
 - `_POSIX_SPAWN_DISABLE_ASLR`: Khởi chạy mà không có ASLR
 - `_POSIX_SPAWN_NANO_ALLOCATOR:` Sử dụng bộ cấp phát Nano của libmalloc
 - `_POSIX_SPAWN_ALLOW_DATA_EXEC:` Cho phép `rwx` trên các phân đoạn dữ liệu
-- `POSIX_SPAWN_CLOEXEC_DEFAULT`: Mặc định đóng mọi mô tả tệp khi thực thi `exec(2)`
-- `_POSIX_SPAWN_HIGH_BITS_ASLR:` Ngẫu nhiên hóa các bit cao của độ dịch ASLR
+- `POSIX_SPAWN_CLOEXEC_DEFAULT`: Theo mặc định, đóng mọi mô tả tệp khi thực thi bằng exec(2)
+- `_POSIX_SPAWN_HIGH_BITS_ASLR:` Ngẫu nhiên hóa các bit cao của độ lệch ASLR
 
-Ngoài ra, `posix_spawn` chấp nhận các thiết lập **`posix_spawnattr`** để kiểm soát các khía cạnh của tiến trình được tạo và các mục **`posix_spawn_file_actions`** để sửa đổi các bộ mô tả tệp.
+Ngoài ra, `posix_spawn` chấp nhận các thiết lập **`posix_spawnattr`** để kiểm soát một số khía cạnh của tiến trình được tạo, cùng các mục **`posix_spawn_file_actions`** để sửa đổi bộ mô tả tệp.
 
-Khi một tiến trình kết thúc, nó gửi **mã trả về cho tiến trình cha** (nếu tiến trình cha đã kết thúc, tiến trình cha mới là PID 1) bằng tín hiệu `SIGCHLD`. Tiến trình cha cần lấy giá trị này bằng cách gọi `wait4()` hoặc `waitid()`; cho đến khi việc đó xảy ra, tiến trình con vẫn ở trạng thái zombie, vẫn được liệt kê nhưng không tiêu tốn tài nguyên.
+Khi một tiến trình kết thúc, nó gửi **mã trả về cho tiến trình cha** (nếu tiến trình cha đã kết thúc thì tiến trình cha mới là PID 1) bằng tín hiệu `SIGCHLD`. Tiến trình cha cần lấy giá trị này bằng cách gọi `wait4()` hoặc `waitid()`; cho đến khi việc đó xảy ra, tiến trình con vẫn ở trạng thái zombie, nghĩa là nó vẫn được liệt kê nhưng không tiêu tốn tài nguyên.
 
-### PID
+### <span class="translation-source-anchor" id="pids"></span>PID
 
-PID (mã định danh tiến trình) xác định một tiến trình duy nhất. Trong XNU, **PID** có độ dài **64 bit**, tăng đơn điệu và **không bao giờ quay vòng** (để tránh bị lạm dụng).
+PID, tức mã định danh tiến trình, xác định một tiến trình duy nhất. Trong XNU, **PID** có độ dài **64 bit** , tăng đơn điệu và **không bao giờ quay vòng** (để tránh bị lạm dụng).
 
-### Nhóm tiến trình, phiên và coalition
+### <span class="translation-source-anchor" id="process-groups-sessions--coalations"></span>Nhóm tiến trình, phiên và liên minh
 
-**Các tiến trình** có thể được đưa vào **nhóm** để dễ quản lý hơn. Ví dụ, các lệnh trong một shell script sẽ nằm trong cùng một nhóm tiến trình, nhờ đó có thể **gửi tín hiệu đến chúng cùng lúc**, chẳng hạn bằng `kill`.\
-Cũng có thể **nhóm các tiến trình thành các phiên**. Khi một tiến trình bắt đầu một phiên (`setsid(2)`), các tiến trình con sẽ thuộc phiên đó, trừ khi chúng bắt đầu phiên riêng.
+Có thể đưa **các tiến trình** vào **nhóm** để quản lý chúng dễ dàng hơn. Ví dụ, các lệnh trong một tập lệnh shell sẽ nằm trong cùng một nhóm tiến trình, vì vậy có thể **gửi tín hiệu cho chúng cùng lúc** , chẳng hạn bằng lệnh kill.\
+Bạn cũng có thể **gom các tiến trình vào các phiên**. Khi một tiến trình bắt đầu một phiên (`setsid(2)`), các tiến trình con sẽ thuộc phiên đó, trừ khi chúng tự bắt đầu phiên riêng.
 
-Coalition là một cách khác để nhóm các tiến trình trong Darwin. Một tiến trình tham gia coalition có thể truy cập các tài nguyên dùng chung, chia sẻ một sổ cái hoặc chịu sự điều phối của Jetsam. Coalition có các vai trò khác nhau: Leader, dịch vụ XPC, Extension.
+Coalition là một cách khác để nhóm các tiến trình trong Darwin. Một tiến trình tham gia coalition có thể truy cập tài nguyên dùng chung, chia sẻ sổ cái hoặc bị Jetsam xử lý. Coalition có các vai trò khác nhau: Leader, dịch vụ XPC và Extension.
 
-### Thông tin xác thực và persona
+### <span class="translation-source-anchor" id="credentials--personae"></span>Thông tin xác thực và persona
 
-Mỗi tiến trình đều có **thông tin xác thực** để **xác định các đặc quyền** của nó trong hệ thống. Mỗi tiến trình có một `uid` chính và một `gid` chính (mặc dù có thể thuộc nhiều nhóm).\
+Mỗi tiến trình đều có **thông tin xác thực** để **xác định các đặc quyền của nó** trong hệ thống. Mỗi tiến trình có một `uid` chính và một `gid` chính (mặc dù có thể thuộc nhiều nhóm).\
 Cũng có thể thay đổi ID người dùng và nhóm nếu tệp nhị phân có bit `setuid/setgid`.\
 Có một số hàm để **đặt uid/gid mới**.
 
-Lệnh gọi hệ thống **`persona`** cung cấp một bộ **thông tin xác thực** **thay thế**. Áp dụng persona sẽ đồng thời sử dụng uid, gid và các nhóm thành viên của persona đó. Trong [**mã nguồn**](https://github.com/apple/darwin-xnu/blob/main/bsd/sys/persona.h), có thể tìm thấy cấu trúc sau:
+Lệnh gọi hệ thống **`persona`** cung cấp một bộ **thông tin xác thực** **thay thế**. Việc áp dụng một persona sẽ đồng thời nhận uid, gid và các nhóm thành viên của persona đó **cùng một lúc**. Trong [**mã nguồn**](https://github.com/apple/darwin-xnu/blob/main/bsd/sys/persona.h), bạn có thể tìm thấy cấu trúc:
 
 ```c
 struct kpersona_info { uint32_t persona_info_version;
@@ -58,43 +58,43 @@ struct kpersona_info { uint32_t persona_info_version;
 }
 ```
 
-## Thông tin cơ bản về luồng
+## <span class="translation-source-anchor" id="threads-basic-information"></span>Thông tin cơ bản về luồng
 
-1. **POSIX Threads (pthreads):** macOS hỗ trợ POSIX threads (`pthreads`), một phần của API luồng tiêu chuẩn dành cho C/C++. Phần triển khai pthreads trong macOS nằm tại `/usr/lib/system/libsystem_pthread.dylib`, có nguồn gốc từ dự án `libpthread` được cung cấp công khai. Thư viện này cung cấp các hàm cần thiết để tạo và quản lý luồng.
-2. **Tạo luồng:** Hàm `pthread_create()` được dùng để tạo luồng mới. Bên trong, hàm này gọi `bsdthread_create()`, một lời gọi hệ thống cấp thấp dành riêng cho kernel XNU (kernel làm nền tảng cho macOS). Lời gọi hệ thống này nhận nhiều cờ khác nhau, được lấy từ `pthread_attr` (các thuộc tính), để chỉ định cách luồng hoạt động, bao gồm chính sách lập lịch và kích thước stack.
-   - **Kích thước stack mặc định:** Kích thước stack mặc định cho luồng mới là 512 KB, đủ cho các hoạt động thông thường nhưng có thể điều chỉnh thông qua thuộc tính luồng nếu cần thêm hoặc bớt dung lượng.
-3. **Khởi tạo luồng:** Hàm `__pthread_init()` đóng vai trò quan trọng trong quá trình thiết lập luồng, sử dụng đối số `env[]` để phân tích các biến môi trường có thể chứa thông tin về vị trí và kích thước stack.
+1. **Luồng POSIX (pthreads):** macOS hỗ trợ luồng POSIX (`pthreads`), một phần của API luồng tiêu chuẩn dành cho C/C++. Phần triển khai pthreads trong macOS nằm trong `/usr/lib/system/libsystem_pthread.dylib`, có nguồn gốc từ dự án `libpthread` được cung cấp công khai. Thư viện này cung cấp các hàm cần thiết để tạo và quản lý luồng.
+2. **Tạo luồng:** Hàm `pthread_create()` được dùng để tạo luồng mới. Bên trong, hàm này gọi `bsdthread_create()`, một lệnh gọi hệ thống cấp thấp hơn dành riêng cho nhân XNU (nhân mà macOS dựa trên). Lệnh gọi hệ thống này nhận nhiều cờ khác nhau, bắt nguồn từ `pthread_attr` (các thuộc tính), dùng để chỉ định hành vi của luồng, bao gồm chính sách lập lịch và kích thước ngăn xếp.
+   - **Kích thước ngăn xếp mặc định:** Kích thước ngăn xếp mặc định cho luồng mới là 512 KB, đủ cho các hoạt động thông thường nhưng có thể điều chỉnh thông qua thuộc tính luồng nếu cần thêm hoặc bớt dung lượng.
+3. **Khởi tạo luồng:** Hàm `__pthread_init()` đóng vai trò thiết yếu trong quá trình thiết lập luồng, sử dụng đối số `env[]` để phân tích các biến môi trường, trong đó có thể bao gồm thông tin về vị trí và kích thước ngăn xếp.
 
-#### Kết thúc luồng trong macOS
+#### <span class="translation-source-anchor" id="thread-termination-in-macos"></span>Kết thúc luồng trong macOS
 
-1. **Thoát khỏi luồng:** Luồng thường được kết thúc bằng cách gọi `pthread_exit()`. Hàm này cho phép luồng thoát một cách an toàn, thực hiện các bước dọn dẹp cần thiết và gửi giá trị trả về cho bất kỳ luồng nào đang chờ nó.
-2. **Dọn dẹp luồng:** Khi gọi `pthread_exit()`, hàm `pthread_terminate()` sẽ được gọi để xử lý việc loại bỏ tất cả cấu trúc dữ liệu liên quan đến luồng. Hàm này giải phóng các cổng Mach của luồng (Mach là hệ thống con giao tiếp trong kernel XNU) và gọi `bsdthread_terminate`, một syscall loại bỏ các cấu trúc ở cấp kernel gắn với luồng.
+1. **Thoát khỏi luồng:** Thông thường, luồng kết thúc bằng cách gọi `pthread_exit()`. Hàm này cho phép luồng thoát đúng cách, thực hiện các bước dọn dẹp cần thiết và gửi giá trị trả về cho các luồng đang chờ tham gia.
+2. **Dọn dẹp luồng:** Khi gọi `pthread_exit()`, hàm `pthread_terminate()` sẽ được gọi để xử lý việc loại bỏ tất cả cấu trúc luồng liên quan. Hàm này giải phóng các cổng luồng Mach (Mach là hệ thống con truyền thông trong nhân XNU) và gọi `bsdthread_terminate`, một lệnh gọi hệ thống loại bỏ các cấu trúc ở cấp nhân gắn với luồng.
 
-#### Cơ chế đồng bộ hóa
+#### <span class="translation-source-anchor" id="synchronization-mechanisms"></span>Các cơ chế đồng bộ hóa
 
-Để quản lý quyền truy cập vào tài nguyên dùng chung và tránh race condition, macOS cung cấp một số primitive đồng bộ hóa. Đây là những thành phần quan trọng trong môi trường đa luồng, giúp đảm bảo tính toàn vẹn dữ liệu và độ ổn định của hệ thống:
+Để quản lý quyền truy cập vào tài nguyên dùng chung và tránh điều kiện tranh chấp, macOS cung cấp một số primitive đồng bộ hóa. Đây là những thành phần thiết yếu trong môi trường đa luồng, giúp đảm bảo tính toàn vẹn của dữ liệu và tính ổn định của hệ thống:
 
 1. **Mutex:**
-   - **Mutex thông thường (Chữ ký: 0x4D555458):** Mutex tiêu chuẩn có dung lượng bộ nhớ là 60 byte (56 byte cho mutex và 4 byte cho chữ ký).
-   - **Fast Mutex (Chữ ký: 0x4d55545A):** Tương tự mutex thông thường nhưng được tối ưu để thực hiện thao tác nhanh hơn, cũng có kích thước 60 byte.
+   - **Mutex thông thường (Chữ ký: 0x4D555458):** Mutex tiêu chuẩn có dung lượng bộ nhớ 60 byte (56 byte cho mutex và 4 byte cho chữ ký).
+   - **Mutex nhanh (Chữ ký: 0x4d55545A):** Tương tự mutex thông thường nhưng được tối ưu để thao tác nhanh hơn, cũng có kích thước 60 byte.
 2. **Biến điều kiện:**
-   - Được dùng để chờ một số điều kiện xảy ra, có kích thước 44 byte (40 byte cộng với chữ ký 4 byte).
+   - Được dùng để chờ các điều kiện nhất định xảy ra, có kích thước 44 byte (40 byte cộng với chữ ký 4 byte).
    - **Thuộc tính biến điều kiện (Chữ ký: 0x434e4441):** Các thuộc tính cấu hình cho biến điều kiện, có kích thước 12 byte.
 3. **Biến Once (Chữ ký: 0x4f4e4345):**
    - Đảm bảo một đoạn mã khởi tạo chỉ được thực thi một lần. Kích thước của nó là 12 byte.
-4. **Read-Write Lock:**
+4. **Khóa đọc-ghi:**
    - Cho phép nhiều luồng đọc hoặc một luồng ghi tại một thời điểm, giúp truy cập dữ liệu dùng chung hiệu quả.
-   - **Read Write Lock (Chữ ký: 0x52574c4b):** Có kích thước 196 byte.
-   - **Thuộc tính Read Write Lock (Chữ ký: 0x52574c41):** Các thuộc tính dành cho read-write lock, có kích thước 20 byte.
+   - **Khóa đọc-ghi (Chữ ký: 0x52574c4b):** Có kích thước 196 byte.
+   - **Thuộc tính khóa đọc-ghi (Chữ ký: 0x52574c41):** Các thuộc tính dành cho khóa đọc-ghi, có kích thước 20 byte.
 
 > [!TIP]
-> 4 byte cuối cùng của các đối tượng này được dùng để phát hiện tràn bộ đệm.
+> 4 byte cuối cùng của các đối tượng đó được dùng để phát hiện tràn.
 
-### Biến cục bộ theo luồng (TLV)
+### <span class="translation-source-anchor" id="thread-local-variables-tlv"></span>Biến cục bộ theo luồng (TLV)
 
-**Biến cục bộ theo luồng (TLV)** trong các tệp Mach-O (định dạng tệp thực thi trong macOS) được dùng để khai báo các biến dành riêng cho **từng luồng** trong ứng dụng đa luồng. Điều này đảm bảo mỗi luồng có một bản sao riêng của biến, giúp tránh xung đột và duy trì tính toàn vẹn dữ liệu mà không cần các cơ chế đồng bộ hóa tường minh như mutex.
+**Biến cục bộ theo luồng (TLV)** trong ngữ cảnh của tệp Mach-O (định dạng tệp thực thi trên macOS) được dùng để khai báo các biến chỉ dành riêng cho **từng luồng** trong một ứng dụng đa luồng. Điều này đảm bảo mỗi luồng có một phiên bản riêng của biến, giúp tránh xung đột và duy trì tính toàn vẹn của dữ liệu mà không cần các cơ chế đồng bộ hóa tường minh như mutex.
 
-Trong C và các ngôn ngữ liên quan, bạn có thể khai báo biến cục bộ theo luồng bằng từ khóa **`__thread`**. Ví dụ sau hoạt động như sau:
+Trong C và các ngôn ngữ liên quan, bạn có thể khai báo biến cục bộ theo luồng bằng từ khóa **`__thread`** . Cách hoạt động trong ví dụ của bạn như sau:
 
 ```c
 cCopy code__thread int tlv_var;
@@ -104,265 +104,265 @@ void main (int argc, char **argv){
 }
 ```
 
-Đoạn mã này định nghĩa `tlv_var` là một biến cục bộ của luồng. Mỗi luồng chạy đoạn mã này sẽ có `tlv_var` riêng, và các thay đổi mà một luồng thực hiện với `tlv_var` sẽ không ảnh hưởng đến `tlv_var` của luồng khác.
+Đoạn mã này định nghĩa `tlv_var` là một biến cục bộ theo luồng. Mỗi luồng chạy đoạn mã này sẽ có `tlv_var` riêng, và những thay đổi mà một luồng thực hiện với `tlv_var` sẽ không ảnh hưởng đến `tlv_var` ở luồng khác.
 
-Trong binary Mach-O, dữ liệu liên quan đến các biến cục bộ của luồng được tổ chức trong những section cụ thể:
+Trong tệp nhị phân Mach-O, dữ liệu liên quan đến biến cục bộ theo luồng được sắp xếp thành các section cụ thể:
 
-- **`__DATA.__thread_vars`**: Section này chứa metadata về các biến cục bộ của luồng, chẳng hạn như kiểu và trạng thái khởi tạo của chúng.
-- **`__DATA.__thread_bss`**: Section này dành cho các biến cục bộ của luồng chưa được khởi tạo tường minh. Đây là một vùng bộ nhớ dành riêng cho dữ liệu được khởi tạo bằng giá trị 0.
+- **`__DATA.__thread_vars`**: Section này chứa siêu dữ liệu về các biến cục bộ theo luồng, chẳng hạn như kiểu và trạng thái khởi tạo của chúng.
+- **`__DATA.__thread_bss`**: Section này được dùng cho các biến cục bộ theo luồng không được khởi tạo tường minh. Đây là một phần bộ nhớ dành riêng cho dữ liệu được khởi tạo bằng 0.
 
-Mach-O cũng cung cấp API riêng có tên **`tlv_atexit`** để quản lý các biến cục bộ của luồng khi một luồng kết thúc. API này cho phép bạn **đăng ký hàm hủy** — các hàm đặc biệt dùng để dọn dẹp dữ liệu cục bộ của luồng khi luồng chấm dứt.
+Mach-O cũng cung cấp một API chuyên biệt có tên **`tlv_atexit`** để quản lý các biến cục bộ theo luồng khi một luồng kết thúc. API này cho phép bạn **đăng ký hàm hủy**—các hàm đặc biệt dọn dẹp dữ liệu cục bộ theo luồng khi luồng chấm dứt.
 
-### Ưu tiên luồng
+### <span class="translation-source-anchor" id="threading-priorities"></span>Mức độ ưu tiên của luồng
 
-Để hiểu về mức ưu tiên của luồng, cần xem xét cách hệ điều hành quyết định luồng nào sẽ chạy và chạy khi nào. Quyết định này chịu ảnh hưởng bởi mức ưu tiên được gán cho từng luồng. Trong macOS và các hệ thống giống Unix, việc này được xử lý bằng các khái niệm như `nice`, `renice` và các lớp Quality of Service (QoS).
+Để hiểu mức độ ưu tiên của luồng, cần xem xét cách hệ điều hành quyết định luồng nào sẽ chạy và chạy vào thời điểm nào. Quyết định này chịu ảnh hưởng bởi mức ưu tiên được gán cho từng luồng. Trong macOS và các hệ thống tương tự Unix, việc này được xử lý thông qua các khái niệm như `nice`, `renice` và các lớp Chất lượng dịch vụ (QoS).
 
-#### Nice và Renice
+#### <span class="translation-source-anchor" id="nice-and-renice"></span>Nice và Renice
 
-1. **Nice:**
-   - Giá trị `nice` của một tiến trình là một con số ảnh hưởng đến mức ưu tiên của tiến trình đó. Mỗi tiến trình có giá trị `nice` trong khoảng từ -20 (mức ưu tiên cao nhất) đến 19 (mức ưu tiên thấp nhất). Giá trị `nice` mặc định khi tạo tiến trình thường là 0.
-   - Giá trị `nice` càng thấp (càng gần -20) thì tiến trình càng “ích kỷ”, được cấp nhiều thời gian CPU hơn các tiến trình có giá trị `nice` cao hơn.
-2. **Renice:**
-   - `renice` là lệnh dùng để thay đổi giá trị `nice` của một tiến trình đang chạy. Lệnh này có thể được dùng để điều chỉnh động mức ưu tiên của tiến trình, tăng hoặc giảm thời gian CPU được cấp tùy theo giá trị `nice` mới.
-   - Ví dụ, nếu một tiến trình tạm thời cần thêm tài nguyên CPU, bạn có thể giảm giá trị `nice` của nó bằng `renice`.
+1. **Hay lắm:**
+   - Giá trị `nice` của một tiến trình là một con số ảnh hưởng đến mức ưu tiên của tiến trình đó. Mỗi tiến trình có giá trị nice trong khoảng từ -20 (mức ưu tiên cao nhất) đến 19 (mức ưu tiên thấp nhất). Giá trị nice mặc định khi tạo tiến trình thường là 0.
+   - Giá trị nice thấp hơn (gần -20 hơn) khiến tiến trình "ích kỷ" hơn, cho phép tiến trình sử dụng CPU nhiều hơn so với các tiến trình khác có giá trị nice cao hơn.
+2. **Điều chỉnh lại mức ưu tiên:**
+   - `renice` là lệnh dùng để thay đổi giá trị nice của một tiến trình đang chạy. Lệnh này có thể được dùng để điều chỉnh linh hoạt mức ưu tiên của tiến trình, tăng hoặc giảm phần thời gian CPU được cấp dựa trên các giá trị nice mới.
+   - Ví dụ: nếu một tiến trình tạm thời cần thêm tài nguyên CPU, bạn có thể giảm giá trị nice của tiến trình đó bằng `renice`.
 
-#### Các lớp Quality of Service (QoS)
+#### <span class="translation-source-anchor" id="quality-of-service-qos-classes"></span>Các lớp Chất lượng dịch vụ (QoS)
 
-Các lớp QoS là cách tiếp cận hiện đại hơn để xử lý mức ưu tiên của luồng, đặc biệt trên những hệ thống như macOS hỗ trợ **Grand Central Dispatch (GCD)**. Các lớp QoS cho phép nhà phát triển **phân loại** công việc thành nhiều mức khác nhau dựa trên tầm quan trọng hoặc tính khẩn cấp. macOS tự động quản lý mức ưu tiên của luồng dựa trên các lớp QoS này:
+Các lớp QoS là phương pháp hiện đại hơn để xử lý mức độ ưu tiên của luồng, đặc biệt trong những hệ thống như macOS hỗ trợ **Grand Central Dispatch (GCD)**. Các lớp QoS cho phép nhà phát triển **phân loại** công việc thành các mức khác nhau dựa trên tầm quan trọng hoặc mức độ cấp thiết. macOS tự động quản lý mức độ ưu tiên của luồng dựa trên các lớp QoS này:
 
-1. **User Interactive:**
-   - Lớp này dành cho các tác vụ đang tương tác với người dùng hoặc cần có kết quả ngay lập tức để mang lại trải nghiệm tốt. Các tác vụ này được ưu tiên cao nhất để giao diện luôn phản hồi nhanh (ví dụ: hoạt ảnh hoặc xử lý sự kiện).
-2. **User Initiated:**
-   - Các tác vụ do người dùng khởi chạy và cần có kết quả ngay, chẳng hạn như mở tài liệu hoặc nhấp vào nút cần thực hiện tính toán. Đây là các tác vụ có mức ưu tiên cao, nhưng thấp hơn User Interactive.
-3. **Utility:**
-   - Các tác vụ này chạy trong thời gian dài và thường hiển thị chỉ báo tiến độ (ví dụ: tải tệp xuống, nhập dữ liệu). Chúng có mức ưu tiên thấp hơn các tác vụ do người dùng khởi chạy và không cần hoàn tất ngay lập tức.
-4. **Background:**
-   - Lớp này dành cho các tác vụ chạy nền và người dùng không nhìn thấy. Các tác vụ này có thể bao gồm lập chỉ mục, đồng bộ hóa hoặc sao lưu. Chúng có mức ưu tiên thấp nhất và ảnh hưởng tối thiểu đến hiệu năng hệ thống.
+1. **Tương tác với người dùng:**
+   - Lớp này dành cho các tác vụ đang tương tác với người dùng hoặc cần có kết quả ngay lập tức để mang lại trải nghiệm tốt. Các tác vụ này được ưu tiên cao nhất nhằm giữ cho giao diện luôn phản hồi nhanh (ví dụ: hoạt ảnh hoặc xử lý sự kiện).
+2. **Do người dùng khởi chạy:**
+   - Các tác vụ do người dùng khởi chạy và cần có kết quả ngay, chẳng hạn như mở tài liệu hoặc nhấp vào nút cần thực hiện tính toán. Những tác vụ này có mức ưu tiên cao, nhưng thấp hơn các tác vụ tương tác với người dùng.
+3. **Tiện ích:**
+   - Đây là các tác vụ chạy trong thời gian dài và thường hiển thị chỉ báo tiến trình (ví dụ: tải tệp xuống, nhập dữ liệu). Chúng có mức ưu tiên thấp hơn các tác vụ do người dùng khởi chạy và không cần hoàn tất ngay lập tức.
+4. **Nền:**
+   - Lớp này dành cho các tác vụ chạy nền và người dùng không nhìn thấy. Chẳng hạn như lập chỉ mục, đồng bộ hóa hoặc sao lưu. Chúng có mức ưu tiên thấp nhất và tác động tối thiểu đến hiệu năng hệ thống.
 
-Với các lớp QoS, nhà phát triển không cần quản lý các con số ưu tiên cụ thể mà chỉ cần tập trung vào tính chất của tác vụ; hệ thống sẽ tối ưu hóa tài nguyên CPU tương ứng.
+Khi sử dụng các lớp QoS, nhà phát triển không cần quản lý các con số mức ưu tiên cụ thể mà chỉ cần tập trung vào bản chất của tác vụ; hệ thống sẽ tối ưu hóa tài nguyên CPU cho phù hợp.
 
-Ngoài ra còn có các **chính sách lập lịch luồng** khác nhau, cho phép chỉ định tập hợp tham số lập lịch mà bộ lập lịch sẽ cân nhắc. Có thể thực hiện việc này bằng `thread_policy_[set/get]`. Điều này có thể hữu ích trong các cuộc tấn công race condition.
+Ngoài ra, còn có các **chính sách lập lịch luồng** khác nhau cho phép chỉ định một tập hợp tham số lập lịch để bộ lập lịch cân nhắc. Có thể thực hiện việc này bằng `thread_policy_[set/get]`. Điều này có thể hữu ích trong các cuộc tấn công khai thác điều kiện tranh chấp.
 
-## Lạm dụng tiến trình macOS
+## <span class="translation-source-anchor" id="macos-process-abuse-1"></span>Lạm dụng tiến trình trên macOS
 
-macOS cung cấp nhiều cơ chế để **các tiến trình tương tác, giao tiếp và chia sẻ dữ liệu**. Dù những cơ chế này thiết yếu cho hoạt động bình thường của hệ thống, kẻ tấn công có thể lạm dụng chúng để injection, thực thi mã hoặc truy cập dữ liệu.
+macOS cung cấp nhiều cơ chế để **các tiến trình tương tác, giao tiếp và chia sẻ dữ liệu**. Dù những cơ chế này thiết yếu cho hoạt động bình thường của hệ thống, kẻ tấn công có thể lợi dụng chúng để chèn mã, thực thi mã hoặc truy cập dữ liệu.
 
-### Library Injection
+### <span class="translation-source-anchor" id="library-injection"></span>Tiêm thư viện
 
-Library Injection là kỹ thuật trong đó kẻ tấn công **buộc một tiến trình tải thư viện độc hại**. Sau khi được inject, thư viện chạy trong ngữ cảnh của tiến trình mục tiêu, giúp kẻ tấn công có cùng quyền và khả năng truy cập như tiến trình đó.
+Tiêm thư viện là kỹ thuật trong đó kẻ tấn công **buộc một tiến trình tải thư viện độc hại**. Sau khi được tiêm, thư viện chạy trong ngữ cảnh của tiến trình mục tiêu, giúp kẻ tấn công có cùng quyền và quyền truy cập như tiến trình đó.
 
 
 {{#ref}}
 macos-library-injection/
 {{#endref}}
 
-### Reflective Mach-O Loading
+### <span class="translation-source-anchor" id="reflective-mach-o-loading"></span>Tải Mach-O phản chiếu
 
 {{#ref}}
 reflective-mach-o-loading.md
 {{#endref}}
 
-### Function Hooking
+### <span class="translation-source-anchor" id="function-hooking"></span>Móc hàm
 
-Function Hooking là kỹ thuật **chặn các lệnh gọi hàm** hoặc thông điệp trong mã phần mềm. Bằng cách hook các hàm, kẻ tấn công có thể **thay đổi hành vi** của tiến trình, quan sát dữ liệu nhạy cảm hoặc thậm chí kiểm soát luồng thực thi.
+Móc hàm bao gồm việc **chặn các lệnh gọi hàm** hoặc thông điệp trong mã phần mềm. Bằng cách móc các hàm, kẻ tấn công có thể **thay đổi hành vi** của tiến trình, quan sát dữ liệu nhạy cảm hoặc thậm chí kiểm soát luồng thực thi.
 
 
 {{#ref}}
 macos-function-hooking.md
 {{#endref}}
 
-### ARM64/ARM64e Call-Stack Spoofing
+### <span class="translation-source-anchor" id="arm64arm64e-call-stack-spoofing"></span>Giả mạo ngăn xếp gọi ARM64/ARM64e
 
-Trang này trình bày metadata unwind của ARM64, các ràng buộc PAC của arm64e và các chuỗi lệnh gọi tổng hợp.
+Trang này trình bày siêu dữ liệu unwind ARM64, các ràng buộc PAC của arm64e và chuỗi gọi tổng hợp.
 
 {{#ref}}
 arm64-arm64e-call-stack-spoofing.md
 {{#endref}}
 
-### Giao tiếp liên tiến trình
+### <span class="translation-source-anchor" id="inter-process-communication"></span>Giao tiếp liên tiến trình
 
-Giao tiếp liên tiến trình (IPC) là các phương thức khác nhau để các tiến trình riêng biệt **chia sẻ và trao đổi dữ liệu**. Dù IPC là nền tảng của nhiều ứng dụng hợp pháp, nó cũng có thể bị lạm dụng để phá vỡ cơ chế cô lập tiến trình, làm rò rỉ thông tin nhạy cảm hoặc thực hiện các hành động trái phép.
+Giao tiếp liên tiến trình (IPC) là các phương thức khác nhau để những tiến trình riêng biệt **chia sẻ và trao đổi dữ liệu**. Dù IPC là nền tảng của nhiều ứng dụng hợp pháp, nó cũng có thể bị lợi dụng để phá vỡ sự cô lập giữa các tiến trình, làm rò rỉ thông tin nhạy cảm hoặc thực hiện các hành động trái phép.
 
 
 {{#ref}}
 macos-ipc-inter-process-communication/
 {{#endref}}
 
-### Injection ứng dụng Electron
+### <span class="translation-source-anchor" id="electron-applications-injection"></span>Tiêm vào ứng dụng Electron
 
-Các ứng dụng Electron chạy với những biến môi trường cụ thể có thể dễ bị process injection:
+Các ứng dụng Electron chạy với một số biến môi trường nhất định có thể dễ bị tiêm mã vào tiến trình:
 
 
 {{#ref}}
 macos-electron-applications-injection.md
 {{#endref}}
 
-### Chromium Injection
+### <span class="translation-source-anchor" id="chromium-injection"></span>Tiêm mã vào Chromium
 
-Có thể sử dụng các flag `--load-extension` và `--use-fake-ui-for-media-stream` để thực hiện **tấn công man in the browser**, qua đó đánh cắp thao tác gõ phím, lưu lượng mạng, cookie, inject script vào các trang...:
+Có thể dùng các cờ `--load-extension` và `--use-fake-ui-for-media-stream` để thực hiện **tấn công trung gian trên trình duyệt** , cho phép đánh cắp thao tác gõ phím, lưu lượng mạng, cookie, chèn tập lệnh vào các trang...:
 
 
 {{#ref}}
 macos-chromium-injection.md
 {{#endref}}
 
-### Dirty NIB
+### <span class="translation-source-anchor" id="dirty-nib"></span>NIB độc hại
 
-Các tệp NIB **định nghĩa các thành phần giao diện người dùng (UI)** và cách chúng tương tác trong một ứng dụng. Tuy nhiên, chúng có thể **thực thi các lệnh tùy ý**, và **Gatekeeper không ngăn** một ứng dụng đã được thực thi chạy lại nếu **tệp NIB bị sửa đổi**. Vì vậy, chúng có thể được dùng để khiến các chương trình tùy ý thực thi lệnh tùy ý:
+Các tệp NIB **định nghĩa các thành phần giao diện người dùng (UI)** và cách chúng tương tác trong ứng dụng. Tuy nhiên, chúng có thể **thực thi các lệnh tùy ý** và **Gatekeeper không ngăn** một ứng dụng đã được thực thi chạy lại nếu **tệp NIB bị sửa đổi**. Do đó, chúng có thể được dùng để khiến các chương trình tùy ý thực thi lệnh tùy ý:
 
 
 {{#ref}}
 macos-dirty-nib.md
 {{#endref}}
 
-### Injection ứng dụng Java
+### <span class="translation-source-anchor" id="java-applications-injection"></span>Tiêm vào ứng dụng Java
 
-Có thể inject các tùy chọn JVM thông qua **`_JAVA_OPTIONS`**, **`JAVA_TOOL_OPTIONS`** hoặc **`JDK_JAVA_OPTIONS`** để tải một Java agent hoặc native agent trước khi ứng dụng khởi chạy.
+Có thể tiêm các tùy chọn JVM thông qua **`_JAVA_OPTIONS`**, **`JAVA_TOOL_OPTIONS`** hoặc **`JDK_JAVA_OPTIONS`** rồi tải một tác tử Java hoặc gốc trước khi ứng dụng khởi chạy.
 
 
 {{#ref}}
 macos-java-apps-injection.md
 {{#endref}}
 
-### Node.js Injection
+### <span class="translation-source-anchor" id="nodejs-injection"></span>Tiêm mã vào Node.js
 
-**`NODE_OPTIONS`** preload JavaScript do kẻ tấn công kiểm soát thông qua `--require` (tệp) hoặc `--import data:text/javascript,…` (không cần tệp, Node ≥ 20.6); **`NODE_REPL_EXTERNAL_MODULE`** tải một module vào REPL tương tác, còn **`ELECTRON_RUN_AS_NODE`** bật lại tất cả các cách này trên binary Electron.
+**`NODE_OPTIONS`** nạp trước JavaScript của kẻ tấn công thông qua `--require` (tệp) hoặc `--import data:text/javascript,…` (không cần tệp, Node ≥ 20.6); **`NODE_REPL_EXTERNAL_MODULE`** nạp một mô-đun vào REPL tương tác, và **`ELECTRON_RUN_AS_NODE`** bật lại tất cả các khả năng này trên các tệp nhị phân Electron.
 
 {{#ref}}
 macos-nodejs-applications-injection.md
 {{#endref}}
 
-### Injection ứng dụng .Net
+### <span class="translation-source-anchor" id="net-applications-injection"></span>Tiêm vào ứng dụng .Net
 
-Có thể inject mã vào ứng dụng .NET thông qua **`DOTNET_STARTUP_HOOKS`** trước khi chạy `Main`, hoặc lạm dụng chức năng debug của .NET khi đáp ứng đủ điều kiện cần thiết.
+Có thể tiêm mã vào ứng dụng .NET thông qua **`DOTNET_STARTUP_HOOKS`** trước `Main`, hoặc lạm dụng chức năng gỡ lỗi .NET khi các điều kiện tiên quyết được đáp ứng.
 
 
 {{#ref}}
 macos-.net-applications-injection.md
 {{#endref}}
 
-### Shell Injection
+### <span class="translation-source-anchor" id="shell-injection"></span>Chèn lệnh Shell
 
-Bash không tương tác đọc **`BASH_ENV`**; các shell POSIX tương tác đọc **`ENV`**; zsh đọc **`$ZDOTDIR/.zshenv`**; còn fish đọc cấu hình bên dưới **`XDG_CONFIG_HOME`** hoặc **`XDG_DATA_DIRS`**. Mỗi shell đều có thể thực thi một tệp khởi động do kẻ tấn công kiểm soát trước khi chạy lệnh dự kiến. Bash cũng chạy một command substitution được đặt trong **`PS4`** mỗi khi bật xtrace (ví dụ: **`SHELLOPTS=xtrace`** được kế thừa):
+Bash không tương tác đọc **`BASH_ENV`**; các shell POSIX tương tác đọc **`ENV`**; zsh đọc **`$ZDOTDIR/.zshenv`**; và fish đọc cấu hình trong **`XDG_CONFIG_HOME`** hoặc **`XDG_DATA_DIRS`**. Mỗi biến đều có thể thực thi một tệp khởi động do kẻ tấn công kiểm soát trước khi chạy lệnh dự kiến. Bash cũng chạy phép thay thế lệnh được đặt trong **`PS4`** mỗi khi bật xtrace (ví dụ: **`SHELLOPTS=xtrace`** được kế thừa):
 
 {{#ref}}
 macos-bash-applications-injection.md
 {{#endref}}
 
-### Lén đưa lệnh qua stdin của shell
+### <span class="translation-source-anchor" id="shell-stdin-command-smuggling"></span>Nhúng lệnh Shell vào stdin
 
-Khởi chạy `/bin/zsh -s` khiến shell đọc chương trình từ standard input. Vì vậy, nếu một trình tải sao chép tài liệu có cấu trúc không đáng tin cậy vào stdin của tiến trình con mà không phân tích trước, toàn bộ tài liệu sẽ trở thành mã nguồn shell. Một loader từng được ghi nhận đã chuyển từng dòng của một tệp iCalendar công khai qua một anonymous pipe. Metadata lịch bị lỗi khi chạy dưới dạng lệnh, nhưng zsh vẫn tiếp tục cho đến khi gặp các dòng có thể thực thi được đặt sau `DESCRIPTION:`. Những dòng đó tải xuống và khởi chạy application bundle tiếp theo. Content type dự kiến của dữ liệu và việc lưu trữ trên máy chủ đáng tin cậy không khiến cách làm này an toàn; ranh giới nguy hiểm nằm ở việc chuyển các byte của dữ liệu cho một trình thông dịch.<sup>[[5]](#references)</sup>
+Khởi chạy `/bin/zsh -s` khiến shell đọc chương trình từ đầu vào chuẩn. Do đó, nếu trình tải xuống chép một tài liệu có cấu trúc không đáng tin cậy vào stdin của tiến trình con mà không phân tích tài liệu trước, toàn bộ tài liệu sẽ trở thành mã nguồn shell. Một trình tải được ghi nhận đã truyền từng dòng của một tệp iCalendar công khai qua một đường ống ẩn danh. Siêu dữ liệu lịch không chạy được dưới dạng lệnh, nhưng zsh tiếp tục cho đến khi gặp các dòng có thể thực thi được đặt sau `DESCRIPTION:`. Các dòng đó tải xuống và khởi chạy gói ứng dụng tiếp theo. Loại nội dung dự kiến của dữ liệu và nơi lưu trữ đáng tin cậy không khiến cách làm này an toàn; ranh giới nguy hiểm nằm ở việc chuyển các byte của nó cho một trình thông dịch.<sup>[[5]](#references)</sup>
 
-Các giai đoạn liên quan được trình bày trong [Mach-O overlays](../macos-files-folders-and-binaries/universal-binaries-and-mach-o-format.md), [Gatekeeper and quarantine](../macos-security-protections/macos-gatekeeper.md) và [macOS auto-start locations](../../macos-auto-start-locations.md).
+Các giai đoạn liên quan được trình bày trong [lớp phủ Mach-O](../macos-files-folders-and-binaries/universal-binaries-and-mach-o-format.md), [Gatekeeper và thuộc tính cách ly](../macos-security-protections/macos-gatekeeper.md), và [các vị trí tự khởi động của macOS](../../macos-auto-start-locations.md).
 
-### PHP Injection
+### <span class="translation-source-anchor" id="php-injection"></span>Chèn mã PHP
 
-**`PHPRC`** hoặc **`PHP_INI_SCAN_DIR`** có thể tải cấu hình PHP do kẻ tấn công kiểm soát, trong đó **`auto_prepend_file`** thực thi trước script mục tiêu.
+**`PHPRC`** hoặc **`PHP_INI_SCAN_DIR`** có thể tải cấu hình PHP do kẻ tấn công kiểm soát, trong đó **`auto_prepend_file`** thực thi trước tập lệnh đích.
 
-[Cấu hình PHP và injection khi khởi động bằng `auto_prepend_file`](macos-interpreter-startup-file-injection.md#php-startup-configuration).
+[Chèn mã khi khởi động thông qua cấu hình PHP và `auto_prepend_file`](macos-interpreter-startup-file-injection.md#php-startup-configuration).
 
-### Lua Injection
+### <span class="translation-source-anchor" id="lua-injection"></span>Chèn mã Lua
 
-Trình thông dịch Lua độc lập thực thi mã hoặc một `@file` từ **`LUA_INIT`** (hoặc biến thể dành riêng cho phiên bản) trước khi xử lý script mục tiêu.
+Trình thông dịch Lua độc lập thực thi mã hoặc một `@file` từ **`LUA_INIT`** (hoặc biến thể dành riêng cho phiên bản) trước khi xử lý tập lệnh đích.
 
-[Injection khi khởi động Lua bằng `LUA_INIT` (tệp và mã inline)](macos-interpreter-startup-file-injection.md#lua-startup-code).
+[Chèn mã khi khởi động Lua qua `LUA_INIT` (tệp và mã nội tuyến)](macos-interpreter-startup-file-injection.md#lua-startup-code).
 
-### R Injection
+### <span class="translation-source-anchor" id="r-injection"></span>Chèn mã R
 
-**`R_PROFILE_USER`** và **`R_PROFILE`** chuyển hướng đến các profile khởi động chứa mã R. Ngoài ra, **`R_DEFAULT_PACKAGES`** / **`R_SCRIPT_DEFAULT_PACKAGES`** kết hợp với đường dẫn thư viện R có thể tự động tải một package đã cài đặt.
+**`R_PROFILE_USER`** và **`R_PROFILE`** chuyển hướng đến các hồ sơ khởi động chứa mã R. **`R_DEFAULT_PACKAGES`** / **`R_SCRIPT_DEFAULT_PACKAGES`** kết hợp với đường dẫn thư viện R có thể tự động tải một gói đã cài đặt.
 
-[Profile khởi động R và tải package](macos-interpreter-startup-file-injection.md#r-startup-profiles-and-package-loading)
+[Hồ sơ khởi động R và tải gói](macos-interpreter-startup-file-injection.md#r-startup-profiles-and-package-loading)
 
-### Julia Injection
+### <span class="translation-source-anchor" id="julia-injection"></span>Chèn mã Julia
 
-**`JULIA_DEPOT_PATH`** chuyển hướng đến depot có `config/startup.jl` được tự động thực thi.
+**`JULIA_DEPOT_PATH`** chuyển hướng kho lưu trữ có `config/startup.jl` được tự động thực thi.
 
-[Injection bằng `JULIA_DEPOT_PATH` và `startup.jl` của Julia](macos-interpreter-startup-file-injection.md#julia-startup-depot).
+[Chèn mã qua `JULIA_DEPOT_PATH` và `startup.jl` của Julia](macos-interpreter-startup-file-injection.md#julia-startup-depot).
 
-### Erlang và Elixir Injection
+### <span class="translation-source-anchor" id="erlang-and-elixir-injection"></span>Chèn mã vào Erlang và Elixir
 
-**`ERL_AFLAGS`**, **`ERL_FLAGS`** hoặc **`ERL_ZFLAGS`** có thể inject một biểu thức Erlang VM **`-eval`** mà không cần tệp payload; các workload Elixir thường khởi chạy cùng VM này.
+**`ERL_AFLAGS`**, **`ERL_FLAGS`** hoặc **`ERL_ZFLAGS`** có thể chèn biểu thức **`-eval`** vào máy ảo Erlang mà không cần tệp tải trọng ; các khối lượng công việc Elixir thường khởi chạy cùng máy ảo này.
 
-[Injection bằng flag Erlang/Elixir VM](macos-interpreter-startup-file-injection.md#erlang-and-elixir-vm-flags)
+[Chèn cờ vào máy ảo Erlang/Elixir](macos-interpreter-startup-file-injection.md#erlang-and-elixir-vm-flags)
 
-### GNU Octave Injection
+### <span class="translation-source-anchor" id="gnu-octave-injection"></span>Chèn mã vào GNU Octave
 
-**`OCTAVE_SITE_INITFILE`** và **`OCTAVE_VERSION_INITFILE`** chuyển hướng đến các script khởi động của Octave.
+**`OCTAVE_SITE_INITFILE`** và **`OCTAVE_VERSION_INITFILE`** chuyển hướng các tập lệnh khởi động của Octave.
 
-[Injection bằng tệp khởi động GNU Octave](macos-interpreter-startup-file-injection.md#gnu-octave-startup-files).
+[Chèn mã qua tệp khởi động GNU Octave](macos-interpreter-startup-file-injection.md#gnu-octave-startup-files).
 
-### PowerShell Injection
+### <span class="translation-source-anchor" id="powershell-injection"></span>Chèn mã vào PowerShell
 
-`pwsh` là ứng dụng .NET đa nền tảng, vì vậy một số biến môi trường có thể khiến mã chạy trước lệnh: **`XDG_CONFIG_HOME`** chuyển hướng đến các script profile chạy lúc khởi động, **`PSModulePath`** chiếm quyền cơ chế tự động tải module (một tệp `.psm1` được cài sẵn sẽ chạy khi import và có thể che khuất các cmdlet tích hợp sẵn), còn các biến .NET **`CORECLR_PROFILER`**/**`COR_PROFILER`** và **`DOTNET_STARTUP_HOOKS`** tải mã của kẻ tấn công vào tiến trình trước khi chạy `Main`.
+`pwsh` là ứng dụng .NET đa nền tảng, vì vậy một số biến môi trường cho phép thực thi trước lệnh: **`XDG_CONFIG_HOME`** chuyển hướng các tập lệnh hồ sơ chạy khi khởi động, **`PSModulePath`** chiếm quyền tự động tải mô-đun (tệp `.psm1` được cài cắm sẽ chạy khi nhập và có thể giả mạo các lệnh ghép sẵn), và các biến .NET **`CORECLR_PROFILER`**/**`COR_PROFILER`** cùng **`DOTNET_STARTUP_HOOKS`** nạp mã của kẻ tấn công vào tiến trình trước `Main`.
 
 {{#ref}}
 macos-powershell-applications-injection.md
 {{#endref}}
 
-### Perl Injection
+### <span class="translation-source-anchor" id="perl-injection"></span>Chèn mã vào Perl
 
-Kiểm tra các tùy chọn khác nhau để khiến một script Perl thực thi mã tùy ý trong:
+Kiểm tra các tùy chọn khác nhau để khiến tập lệnh Perl thực thi mã tùy ý trong:
 
 
 {{#ref}}
 macos-perl-applications-injection.md
 {{#endref}}
 
-### Ruby Injection
+### <span class="translation-source-anchor" id="ruby-injection"></span>Chèn mã vào Ruby
 
-Cũng có thể lạm dụng các biến môi trường của Ruby (**`RUBYOPT`**, **`RUBYLIB`**) để khiến các script tùy ý thực thi mã tùy ý:
+Cũng có thể lợi dụng các biến môi trường ruby (**`RUBYOPT`**, **`RUBYLIB`**) để khiến các tập lệnh tùy ý thực thi mã tùy ý:
 
 
-[Tùy chọn loader Ruby `RUBYOPT`/`RUBYLIB`](macos-interpreter-startup-file-injection.md#ruby-loader-options)
+[Tùy chọn bộ nạp `RUBYOPT`/`RUBYLIB` của Ruby](macos-interpreter-startup-file-injection.md#ruby-loader-options)
 
-### Python Injection
+### <span class="translation-source-anchor" id="python-injection"></span>Chèn mã vào Python
 
-Chuỗi kết hợp **`PYTHONWARNINGS`** và **`BROWSER`** trong standard library có thể thực thi một lệnh khi phân tích bộ lọc cảnh báo. Một phương án dùng tệp đặt `sitecustomize.py` trên **`PYTHONPATH`**, để quá trình khởi tạo `site` thông thường import tệp này trước script mục tiêu. **`PYTHONBREAKPOINT`** chạy callable/module được chọn khi mã gọi đến `breakpoint()`.
+Chuỗi kết hợp thư viện chuẩn **`PYTHONWARNINGS`** và **`BROWSER`** có thể thực thi lệnh trong quá trình phân tích bộ lọc cảnh báo. Một phương án thay thế dựa trên tệp đặt `sitecustomize.py` trên **`PYTHONPATH`** để quá trình khởi tạo thông thường của `site` nhập tệp này trước tập lệnh đích. **`PYTHONBREAKPOINT`** chạy một hàm có thể gọi/mô-đun được chọn khi mã đi đến `breakpoint()`.
 
-Trên CPython 3.13+, **`PYTHONINSPECT`** cũng có thể chạy một tệp **`PYTHONSTARTUP`** sau khi script kết thúc, khi PyREPL khởi chạy trong terminal.<sup>[[6]](#references)</sup>
+Trên CPython 3.13 trở lên, **`PYTHONINSPECT`** cũng có thể chạy tệp **`PYTHONSTARTUP`** sau một tập lệnh khi PyREPL khởi chạy trong một thiết bị đầu cuối.<sup>[[6]](#references)</sup>
 
-Lưu ý rằng các executable được biên dịch bằng **`pyinstaller`** sẽ không sử dụng những biến môi trường này, ngay cả khi chúng chạy bằng Python nhúng.
+Lưu ý rằng các tệp thực thi được biên dịch bằng **`pyinstaller`** sẽ không sử dụng các biến môi trường này, ngay cả khi chúng đang chạy bằng Python nhúng.
 
 {{#ref}}
 macos-python-applications-injection.md
 {{#endref}}
 
-### Vim/Neovim Injection
+### <span class="translation-source-anchor" id="vimneovim-injection"></span>Chèn mã vào Vim/Neovim
 
-**`VIMINIT`** (và biến dự phòng `EXINIT`) được thực thi dưới dạng lệnh Ex khi khởi động thông thường, nên `:!cmd` / `:call system(...)` sẽ cho phép thực thi mã khi nạn nhân mở Vim/Neovim với môi trường do kẻ tấn công kiểm soát:
+**`VIMINIT`** (và phương án dự phòng `EXINIT` của nó) được thực thi dưới dạng lệnh Ex khi khởi động bình thường, vì vậy `:!cmd` / `:call system(...)` có thể thực thi mã khi nạn nhân mở Vim/Neovim trong một môi trường bị kiểm soát:
 
 {{#ref}}
 macos-vim-applications-injection.md
 {{#endref}}
 
-Riêng biệt, Homebrew thường cài Python bên dưới `/opt/homebrew`, nơi các thành viên trong nhóm `admin` cục bộ có thể thay thế launcher. Đây là chiếm quyền binary có thể ghi được, không phải injection qua biến môi trường; hãy xác minh quyền sở hữu và ACL trước khi kết luận rằng có thể khai thác.
+Ngoài ra, Homebrew thường cài Python trong `/opt/homebrew`, nơi các thành viên của nhóm `admin` cục bộ có thể thay thế trình khởi chạy. Đây là kiểu chiếm quyền bằng cách thay thế tệp nhị phân có quyền ghi, chứ không phải tiêm biến môi trường; hãy xác minh quyền sở hữu và ACL trước khi kết luận rằng lỗ hổng có thể bị khai thác.
 
 
-## Phát hiện
+## <span class="translation-source-anchor" id="detection"></span>Phát hiện
 
-### Shield
+### <span class="translation-source-anchor" id="shield"></span>Lá chắn
 
-[**Shield**](https://github.com/theevilbit/Shield) là ứng dụng mã nguồn mở dựa trên **EndpointSecurity**, có khả năng phát hiện và chặn process injection. Đây là tài liệu tham khảo hữu ích về những tín hiệu có thể quan sát qua Endpoint Security, vì ứng dụng này cảnh báo khi phát hiện:<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup>
+[**Shield**](https://github.com/theevilbit/Shield) là một ứng dụng mã nguồn mở dựa trên **EndpointSecurity**, có khả năng phát hiện và chặn việc tiêm mã vào tiến trình. Đây là tài liệu tham khảo hữu ích về những tín hiệu có thể quan sát được thông qua Endpoint Security, vì ứng dụng cảnh báo về:<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup>
 
-- **Các biến môi trường injection** khi thực thi tiến trình: `DYLD_INSERT_LIBRARIES`, `CFNETWORK_LIBRARY_PATH`, `RAWCAMERA_BUNDLE_PATH` và `ELECTRON_RUN_AS_NODE`.
-- Các lệnh gọi **`task_for_pid`** — một tiến trình yêu cầu task port của tiến trình khác; đây là điều kiện tiên quyết để inject vào tiến trình đó.
-- **Các đối số debug của Electron** — `--inspect`, `--inspect-brk` và `--remote-debugging-port`, dùng để khởi chạy ứng dụng Electron ở chế độ debug và cho phép bất kỳ ai attach vào rồi thực thi mã bên trong ứng dụng.<sup>[[3]](#references)</sup>
-- **Tạo symlink/hardlink giữa các cấp quyền** — primitive kinh điển “tạo link với tư cách người dùng thông thường rồi trỏ nó đến một vị trí đặc quyền”. Lưu ý rằng **có thể cảnh báo về symlink nhưng không thể chặn**: EndpointSecurity không cung cấp đích đến của link trước khi nó được tạo.
+- **Biến môi trường tiêm mã** khi thực thi tiến trình: `DYLD_INSERT_LIBRARIES`, `CFNETWORK_LIBRARY_PATH`, `RAWCAMERA_BUNDLE_PATH` và `ELECTRON_RUN_AS_NODE`.
+- Lệnh gọi **`task_for_pid`** — một tiến trình yêu cầu cổng tác vụ của tiến trình khác, điều kiện tiên quyết để tiêm mã vào tiến trình đó.
+- **Các đối số gỡ lỗi của Electron** — `--inspect`, `--inspect-brk` và `--remote-debugging-port`, dùng để khởi chạy ứng dụng Electron ở chế độ gỡ lỗi, cho phép bất kỳ ai kết nối và chạy mã bên trong ứng dụng đó.<sup>[[3]](#references)</sup>
+- **Tạo liên kết tượng trưng/liên kết cứng giữa các cấp đặc quyền** — thủ thuật kinh điển: “tạo liên kết bằng tài khoản người dùng thông thường, rồi trỏ liên kết đó đến một vị trí đặc quyền”. Lưu ý rằng **có thể phát hiện liên kết tượng trưng nhưng không thể chặn chúng**: EndpointSecurity không cung cấp đích đến của liên kết trước khi liên kết được tạo.
 
-### Các lệnh gọi do tiến trình khác thực hiện
+### <span class="translation-source-anchor" id="calls-made-by-other-processes"></span>Các lệnh gọi do tiến trình khác thực hiện
 
-Trong [**bài blog này**](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html), bạn có thể tìm hiểu cách sử dụng hàm **`task_name_for_pid`** để lấy thông tin về các **tiến trình khác đang inject mã vào một tiến trình**, sau đó lấy thông tin về tiến trình đó.<sup>[[4]](#references)</sup>
+Trong [**bài viết blog này**](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html), bạn có thể tìm hiểu cách sử dụng hàm **`task_name_for_pid`** để lấy thông tin về các **tiến trình tiêm mã vào một tiến trình khác** , rồi lấy thông tin về tiến trình kia.<sup>[[4]](#references)</sup>
 
-Lưu ý rằng để gọi hàm này, bạn cần có **cùng uid** với người dùng chạy tiến trình hoặc phải là **root** (hàm trả về thông tin về tiến trình, chứ không cung cấp cách inject mã).
+Lưu ý rằng để gọi hàm này, bạn cần có **cùng UID** với người dùng đang chạy tiến trình đó hoặc là **root** (hàm này trả về thông tin về tiến trình, chứ không cung cấp cách tiêm mã).
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
-- [1] [Shield — phát hiện process injection trên macOS, mã nguồn mở (GitHub)](https://github.com/theevilbit/Shield)
-- [2] [Apple Developer — framework EndpointSecurity](https://developer.apple.com/documentation/endpointsecurity)
-- [3] [Metnew - Vì sao ứng dụng Electron không thể lưu trữ bí mật một cách bảo mật: tùy chọn --inspect](https://medium.com/@metnew/why-electron-apps-cant-store-your-secrets-confidentially-inspect-option-a49950d6d51f)
-- [4] [Scott Knight - Phát hiện các sửa đổi task](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
-- [5] [Kaspersky Securelist - Phiên bản mới của trình đánh cắp macOS MacSync nhắm vào những người đam mê tiền mã hóa và nhà phát triển](https://securelist.com/macsync-new-version/121383/)
+- [1] [Shield — ứng dụng mã nguồn mở phát hiện việc tiêm mã vào tiến trình trên macOS (GitHub)](https://github.com/theevilbit/Shield)
+- [2] [Apple Developer — khung EndpointSecurity](https://developer.apple.com/documentation/endpointsecurity)
+- [3] [Metnew - Vì sao ứng dụng Electron không thể lưu giữ bí mật của bạn một cách an toàn: tùy chọn --inspect](https://medium.com/@metnew/why-electron-apps-cant-store-your-secrets-confidentially-inspect-option-a49950d6d51f)
+- [4] [Scott Knight - Phát hiện các sửa đổi tác vụ](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
+- [5] [Kaspersky Securelist - Phiên bản mới của phần mềm đánh cắp dữ liệu MacSync trên macOS nhắm đến những người đam mê tiền mã hóa và nhà phát triển](https://securelist.com/macsync-new-version/121383/)
 - [6] [Dòng lệnh và môi trường Python — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
 {{#include ../../../banners/hacktricks-training.md}}
