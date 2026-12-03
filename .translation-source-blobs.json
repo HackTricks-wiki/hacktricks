@@ -47,6 +47,7 @@
     "src/binary-exploitation/libc-heap/house-of-force.md": "dc0e77682b1cd055f692a8695049b6d978f2b9ba",
     "src/binary-exploitation/libc-heap/house-of-lore.md": "a4b0abc23dcb59b165fd3a15ce8b7f373c3f3911",
     "src/binary-exploitation/libc-heap/house-of-orange.md": "4be5cbfeaa53d391792a2cb302462e12148cc542",
+    "src/binary-exploitation/libc-heap/large-bin-attack.md": "0ec574ab07b3199b55eb879b7d917cb85e6c18ef",
     "src/binary-exploitation/linux-kernel-exploitation/af-alg-concurrent-writer-scatterlist-oob.md": "af458f0240719da06b373545102c8ef4ee60905d",
     "src/binary-exploitation/linux-kernel-exploitation/android-binder-transaction-cleanup-uaf.md": "c4bcd5ee7aaeb66a7228380cae1c39530b531a89",
     "src/binary-exploitation/linux-kernel-exploitation/android-kernel-selinux-bypass.md": "5e38aeb946d4c02fcb3cf0c3bdae943b0e9763e6",
