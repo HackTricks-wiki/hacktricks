@@ -1,43 +1,43 @@
-# Ontsnap uit KIOSKs
+# <span class="translation-source-anchor" id="escaping-from-kiosks"></span>Ontsnapping uit KIOSKs
 
 {{#include ../banners/hacktricks-training.md}}
 
 ---
 
-## Kontroleer fisiese toestel
+## <span class="translation-source-anchor" id="check-physical-device"></span>Kontroleer die fisiese toestel
 
 | Komponent    | Aksie                                                             |
 | ------------ | ------------------------------------------------------------------ |
-| Aan/af-knoppie | Deur die toestel af en weer aan te skakel, kan die beginskerm sigbaar word |
-| Kragkabel  | Kontroleer of die toestel herlaai wanneer die krag kortliks afgeskakel word |
+| Aan/uit-knoppie | As jy die toestel af- en weer aanskakel, kan die beginskerm verskyn |
+| Kragkabel  | Kyk of die toestel herlaai wanneer die krag kortliks afgesny word |
 | USB-poorte    | Koppel ’n fisiese sleutelbord met meer kortpaaie                      |
-| Ethernet     | ’n Netwerkskandering of sniffing kan verdere exploitation moontlik maak           |
+| Ethernet     | Netwerkskandering of -snuffeling kan verdere uitbuiting moontlik maak           |
 
-## Kontroleer moontlike aksies binne die GUI application
+## <span class="translation-source-anchor" id="check-for-possible-actions-inside-the-gui-application"></span>Kyk na moontlike aksies binne die GUI-toepassing
 
-**Algemene dialoogvensters** is daardie opsies om **’n file te stoor**, **’n file oop te maak**, ’n font, ’n kleur te kies... Die meeste daarvan sal **volledige Explorer-funksionaliteit bied**. Dit beteken dat jy toegang tot Explorer-funksionaliteit sal hê as jy toegang tot hierdie opsies kan verkry:
+**Algemene dialoogvensters** is dié opsies om **’n lêer te stoor**, **’n lêer oop te maak**, ’n lettertipe of kleur te kies... Die meeste daarvan **bied volledige Explorer-funksionaliteit**. Dit beteken dat jy toegang tot Explorer-funksionaliteit sal kan kry as jy toegang tot hierdie opsies kan verkry:
 
-- Close/Close as
-- Open/Open with
-- Print
-- Export/Import
-- Search
-- Scan
+- Sluit/Sluit as
+- Maak oop/Maak oop met
+- Druk
+- Voer uit/Voer in
+- Soek
+- Skandeer
 
-Jy moet kontroleer of jy:
+Jy moet kyk of jy die volgende kan doen:
 
-- Nuwe files kan wysig of skep
-- symbolic links kan skep
-- Toegang tot beperkte areas kan verkry
-- Ander apps kan uitvoer
+- Lêers wysig of nuwe lêers skep
+- Simboliese skakels skep
+- Toegang tot beperkte areas verkry
+- Ander programme uitvoer
 
-### Command Execution
+### <span class="translation-source-anchor" id="command-execution"></span>Opdraguitvoering
 
-Miskien kan jy **’n `Open with`**-opsie gebruik\*\* om ’n soort shell oop te maak/uit te voer.
+Miskien kan jy **met ’n `Open with`-opsie** ’n soort dop oopmaak/uitvoer.
 
 #### Windows
 
-Byvoorbeeld _cmd.exe, command.com, Powershell/Powershell ISE, mmc.exe, at.exe, taskschd.msc..._ vind meer binaries wat gebruik kan word om commands uit te voer (en onverwagte aksies uit te voer) hier: [https://lolbas-project.github.io/](https://lolbas-project.github.io)
+Byvoorbeeld _cmd.exe, command.com, Powershell/Powershell ISE, mmc.exe, at.exe, taskschd.msc..._ vind meer binaries wat gebruik kan word om opdragte uit te voer (en onverwagte aksies uit te voer) hier: [https://lolbas-project.github.io/](https://lolbas-project.github.io)
 
 #### \*NIX \_\_
 
@@ -45,16 +45,16 @@ _bash, sh, zsh..._ Meer hier: [https://gtfobins.github.io/](https://gtfobins.git
 
 ## Windows
 
-### Bypassing path restrictions
+### <span class="translation-source-anchor" id="bypassing-path-restrictions"></span>Omseiling van padbeperkings
 
-- **Environment variables**: Daar is baie environment variables wat na ’n path wys
-- **Other protocols**: _about:, data:, ftp:, file:, mailto:, news:, res:, telnet:, view-source:_
-- **Symbolic links**
-- **Shortcuts**: CTRL+N (open nuwe sessie), CTRL+R (Execute Commands), CTRL+SHIFT+ESC (Task Manager), Windows+E (open Explorer), CTRL-B, CTRL-I (Favourites), CTRL-H (History), CTRL-L, CTRL-O (File/Open Dialog), CTRL-P (Print Dialog), CTRL-S (Save As)
-- Versteekte Administratiewe menu: CTRL-ALT-F8, CTRL-ESC-F9
-- **Shell URIs**: _shell:Administrative Tools, shell:DocumentsLibrary, shell:Librariesshell:UserProfiles, shell:Personal, shell:SearchHomeFolder, shell:Systemshell:NetworkPlacesFolder, shell:SendTo, shell:UsersProfiles, shell:Common Administrative Tools, shell:MyComputerFolder, shell:InternetFolder_
-- **UNC paths**: Paths om aan shared folders te koppel. Jy moet probeer om aan die plaaslike masjien se C$ te koppel ("\\\127.0.0.1\c$\Windows\System32")
-- **Meer UNC paths:**
+- **Omgewingsveranderlikes**: Daar is baie omgewingsveranderlikes wat na ’n pad wys
+- **Ander protokolle**: _about:, data:, ftp:, file:, mailto:, news:, res:, telnet:, view-source:_
+- **Simboliese skakels**
+- **Kortpaaie**: CTRL+N (maak ’n nuwe sessie oop), CTRL+R (Voer opdragte uit), CTRL+SHIFT+ESC (Taakbestuurder), Windows+E (maak Explorer oop), CTRL-B, CTRL-I (Gunstelinge), CTRL-H (Geskiedenis), CTRL-L, CTRL-O (Lêer/Maak oop-dialoog), CTRL-P (Druk-dialoog), CTRL-S (Stoor as)
+  - Versteekte administrasiemenu: CTRL-ALT-F8, CTRL-ESC-F9
+- **Shell-URI’s**: _shell:Administrative Tools, shell:DocumentsLibrary, shell:Librariesshell:UserProfiles, shell:Personal, shell:SearchHomeFolder, shell:Systemshell:NetworkPlacesFolder, shell:SendTo, shell:UsersProfiles, shell:Common Administrative Tools, shell:MyComputerFolder, shell:InternetFolder_
+- **UNC-paaie**: Paaie om aan gedeelde vouers te koppel. Jy moet probeer om aan die plaaslike masjien se C$ te koppel ("\\\127.0.0.1\c$\Windows\System32")
+  - **Meer UNC-paaie:**
 
 | UNC                       | UNC            | UNC                  |
 | ------------------------- | -------------- | -------------------- |
@@ -68,31 +68,33 @@ _bash, sh, zsh..._ Meer hier: [https://gtfobins.github.io/](https://gtfobins.git
 | %TMP%                     | %USERDOMAIN%   | %USERNAME%           |
 | %USERPROFILE%             | %WINDIR%       |                      |
 
-### Restricted Desktop Breakouts (Citrix/RDS/VDI)
+### <span class="translation-source-anchor" id="restricted-desktop-breakouts-citrixrdsvdi"></span>Ontsnappings uit beperkte werkskerms (Citrix/RDS/VDI)
 
-- **Dialog-box pivoting**: Gebruik *Open/Save/Print-to-file*-dialoogvensters as Explorer-lite. Probeer `*.*` / `*.exe` in die filename-veld, regsklik op folders vir **Open in new window**, en gebruik **Properties → Open file location** om navigasie uit te brei.<sup>[[1]](#references)</sup>
-- **Skep uitvoeringspaths vanuit dialoogvensters**: Skep ’n nuwe file en hernoem dit na `.CMD` of `.BAT`, of skep ’n shortcut wat na `%WINDIR%\System32` (of ’n spesifieke binary soos `%WINDIR%\System32\cmd.exe`) wys.
-- **Shell launch pivots**: As jy na `cmd.exe` kan navigeer, probeer om enige file daarop te **sleep-en-los** om ’n prompt te begin. As Task Manager bereikbaar is (`CTRL+SHIFT+ESC`), gebruik **Run new task**.
-- **Task Scheduler bypass**: As interaktiewe shells geblokkeer word, maar scheduling toegelaat word, skep ’n task om `cmd.exe` uit te voer (GUI `taskschd.msc` of `schtasks.exe`).
-- **Weak allowlists**: As uitvoering volgens **filename/extension** toegelaat word, hernoem jou payload na ’n toegelate naam. As dit volgens **directory** toegelaat word, kopieer die payload na ’n toegelate programfolder en voer dit daar uit.
-- **Vind skryfbare staging paths**: Begin met `%TEMP%` en enumerateer skryfbare folders met Sysinternals AccessChk.
+- **Draai via dialoogvensters**: Gebruik *Maak oop/Stoor/Druk na lêer*-dialoogvensters as ’n liggewig Explorer. Probeer `*.*` / `*.exe` in die lêernaamveld, regskliek op vouers vir **Maak in nuwe venster oop**, en gebruik **Eienskappe → Maak lêerligging oop** om die navigasie uit te brei.<sup>[[1]](#references)</sup>
+- **Skep uitvoerpaaie vanuit dialoogvensters**: Skep ’n nuwe lêer en hernoem dit na `.CMD` of `.BAT`, of skep ’n kortpad wat na `%WINDIR%\System32` wys (of na ’n spesifieke binary soos `%WINDIR%\System32\cmd.exe`).
+- **Doppielaai-draaie**: As jy na `cmd.exe` kan blaai, probeer om enige lêer daarop te **sleep en los** om ’n opdragprompt te begin. As Taakbestuurder bereikbaar is (`CTRL+SHIFT+ESC`), gebruik **Voer nuwe taak uit**.
+- **Omseiling van Taakskeduleerder**: As interaktiewe doppe geblokkeer word, maar skedulering toegelaat word, skep ’n taak om `cmd.exe` uit te voer (GUI `taskschd.msc` of `schtasks.exe`).
+- **Swak toegangslyste**: As uitvoering volgens **lêernaam/lêeruitbreiding** toegelaat word, hernoem jou loonvrag na ’n toegelate naam. As dit volgens **gids** toegelaat word, kopieer die loonvrag na ’n toegelate programgids en voer dit daar uit.
+- **Vind skryfbare tydelike paaie**: Begin met `%TEMP%` en lys skryfbare vouers met Sysinternals AccessChk.
+
 ```cmd
 echo %TEMP%
 accesschk.exe -uwdqs Users c:\
 accesschk.exe -uwdqs "Authenticated Users" c:\
 ```
-- **Volgende stap**: As jy 'n shell verkry, gaan voort na die Windows LPE-kontrolelys:
+
+- **Volgende stap**: As jy ’n shell kry, skakel oor na die Windows LPE-kontrolelys:
 {{#ref}}
 ../windows-hardening/checklist-windows-privilege-escalation.md
 {{#endref}}
 
-### Laai jou binaries af
+### <span class="translation-source-anchor" id="download-your-binaries"></span>Laai jou binaries af
 
-Console: [https://sourceforge.net/projects/console/](https://sourceforge.net/projects/console/)\
-Explorer: [https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/](https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/)\
+Konsole: [https://sourceforge.net/projects/console/](https://sourceforge.net/projects/console/)\
+Verkenner: [https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/](https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/)\
 Registerredigeerder: [https://sourceforge.net/projects/uberregedit/](https://sourceforge.net/projects/uberregedit/)
 
-### Toegang tot die lêerstelsel vanaf die browser
+### <span class="translation-source-anchor" id="accessing-filesystem-from-the-browser"></span>Toegang tot die lêerstelsel vanaf die blaaier
 
 | PATH                | PATH              | PATH               | PATH                |
 | ------------------- | ----------------- | ------------------ | ------------------- |
@@ -104,47 +106,47 @@ Registerredigeerder: [https://sourceforge.net/projects/uberregedit/](https://sou
 | %TEMP%              | %SYSTEMDRIVE%     | %SYSTEMROOT%       | %APPDATA%           |
 | %HOMEDRIVE%         | %HOMESHARE        |                    | <p><br></p>         |
 
-### Kortpaaie
+### <span class="translation-source-anchor" id="shortcuts"></span>Kortpaaie
 
-- Sticky Keys – Druk SHIFT 5 keer
-- Mouse Keys – SHIFT+ALT+NUMLOCK
-- High Contrast – SHIFT+ALT+PRINTSCN
-- Toggle Keys – Hou NUMLOCK vir 5 sekondes ingedruk
-- Filter Keys – Hou die regter SHIFT vir 12 sekondes ingedruk
-- WINDOWS+F1 – Windows Search
-- WINDOWS+D – Wys Desktop
-- WINDOWS+E – Begin Windows Explorer
-- WINDOWS+R – Run
-- WINDOWS+U – Ease of Access Centre
-- WINDOWS+F – Search
-- SHIFT+F10 – Context Menu
-- CTRL+SHIFT+ESC – Task Manager
-- CTRL+ALT+DEL – Splash screen op nuwer Windows-weergawes
-- F1 – Help F3 – Search
-- F6 – Address Bar
+- Kleefsleutels – Druk SHIFT 5 keer
+- Muissleutels – SHIFT+ALT+NUMLOCK
+- Hoë kontras – SHIFT+ALT+PRINTSCN
+- Wisselsleutels – Hou NUMLOCK vir 5 sekondes in
+- Filtersleutels – Hou die regter SHIFT vir 12 sekondes in
+- WINDOWS+F1 – Windows-soektog
+- WINDOWS+D – Wys die werkskerm
+- WINDOWS+E – Begin Windows Verkenner
+- WINDOWS+R – Uitvoer
+- WINDOWS+U – Gemaklikheidsentrum
+- WINDOWS+F – Soek
+- SHIFT+F10 – Kontekskieslys
+- CTRL+SHIFT+ESC – Taakbestuurder
+- CTRL+ALT+DEL – Spatskerm in nuwer Windows-weergawes
+- F1 – Hulp F3 – Soek
+- F6 – Adresbalk
 - F11 – Wissel volskerm binne Internet Explorer
-- CTRL+H – Internet Explorer History
-- CTRL+T – Internet Explorer – New Tab
-- CTRL+N – Internet Explorer – New Page
-- CTRL+O – Open File
-- CTRL+S – Save CTRL+N – New RDP / Citrix
+- CTRL+H – Internet Explorer-geskiedenis
+- CTRL+T – Internet Explorer – Nuwe oortjie
+- CTRL+N – Internet Explorer – Nuwe bladsy
+- CTRL+O – Maak lêer oop
+- CTRL+S – Stoor CTRL+N – Nuwe RDP / Citrix
 
-### Swipes
+### <span class="translation-source-anchor" id="swipes"></span>Veeggebare
 
-- Swipe van die linkerkant na regs om alle oop Windows te sien, die KIOSK-app te minimaliseer en direk toegang tot die hele OS te verkry;
-- Swipe van die regterkant na links om Action Center oop te maak, die KIOSK-app te minimaliseer en direk toegang tot die hele OS te verkry;
-- Swipe vanaf die boonste rand om die titelbalk sigbaar te maak vir 'n app wat in volskermmodus oopgemaak is;
-- Swipe vanaf onder na bo om die taakbalk in 'n volskerm-app te wys.
+- Veeg van links na regs om alle oop Windows te sien, die KIOSK-toepassing te minimaliseer en direk toegang tot die hele bedryfstelsel te verkry;
+- Veeg van regs na links om Action Center oop te maak, die KIOSK-toepassing te minimaliseer en direk toegang tot die hele bedryfstelsel te verkry;
+- Veeg van die boonste rand af in om die titelbalk sigbaar te maak vir ’n toepassing wat in volskermmodus oopgemaak is;
+- Veeg van onder af op om die taakbalk in ’n volskermtoepassing te wys.
 
-### Internet Explorer-truuks
+### <span class="translation-source-anchor" id="internet-explorer-tricks"></span>Internet Explorer-truuks
 
-#### 'Image Toolbar'
+#### <span class="translation-source-anchor" id="image-toolbar"></span>'Beeldnutsbalk'
 
-Dit is 'n nutsbalk wat links bo aan 'n image verskyn wanneer daarop geklik word. Jy sal Save, Print, Mailto en Open "My Pictures" in Explorer kan gebruik. Die Kiosk moet Internet Explorer gebruik.
+Dit is ’n nutsbalk wat links bo op ’n beeld verskyn wanneer daarop geklik word. Jy sal Stoor, Druk, Mailto en Maak "My Pictures" in Verkenner oop kan gebruik. Die Kiosk moet Internet Explorer gebruik.
 
-#### Shell Protocol
+#### <span class="translation-source-anchor" id="shell-protocol"></span>Shell-protokol
 
-Tik hierdie URLs om 'n Explorer-aansig te verkry:
+Tik hierdie URL’s om ’n Verkenner-aansig te kry:
 
 - `shell:Administrative Tools`
 - `shell:DocumentsLibrary`
@@ -163,46 +165,46 @@ Tik hierdie URLs om 'n Explorer-aansig te verkry:
 - `Shell:System`
 - `Shell:ControlPanelFolder`
 - `Shell:Windows`
-- `shell:::{21EC2020-3AEA-1069-A2DD-08002B30309D}` --> Control Panel
-- `shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}` --> My Computer
-- `shell:::{{208D2C60-3AEA-1069-A2D7-08002B30309D}}` --> My Network Places
+- `shell:::{21EC2020-3AEA-1069-A2DD-08002B30309D}` --> Beheerpaneel
+- `shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}` --> My rekenaar
+- `shell:::{{208D2C60-3AEA-1069-A2D7-08002B30309D}}` --> My netwerkliggings
 - `shell:::{871C5380-42A0-1069-A2EA-08002B30309D}` --> Internet Explorer
 
-### Wys lêeruitbreidings
+### <span class="translation-source-anchor" id="show-file-extensions"></span>Wys lêeruitbreidings
 
-Raadpleeg hierdie bladsy vir meer inligting: [https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)<sup>[[7]](#references)</sup>
+Kyk na hierdie bladsy vir meer inligting: [https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)<sup>[[7]](#references)</sup>
 
-## Browser-truuks
+## <span class="translation-source-anchor" id="browsers-tricks"></span>Blaaiertruuks
 
-Rugsteun-iKat-weergawes:
+Rugsteunkopieë van iKat-weergawes:
 
 [http://swin.es/k/](http://swin.es/k/)\
 [http://www.ikat.kronicd.net/](http://www.ikat.kronicd.net)
 
-Skep 'n algemene dialoog met JavaScript en verkry toegang tot file explorer: `document.write('<input/type=file>')`<sup>[[2]](#references)</sup>\
+Skep ’n algemene dialoog met JavaScript en kry toegang tot lêerverkenner: `document.write('<input/type=file>')`<sup>[[2]](#references)</sup>\
 Bron: https://medium.com/@Rend\_/give-me-a-browser-ill-give-you-a-shell-de19811defa0
 
 ## iPad
 
-### Gebare en knoppies
+### <span class="translation-source-anchor" id="gestures-and-bottoms"></span>Gebare en knoppies
 
-- Swipe op met vier (of vyf) vingers / Dubbeltik die Home-knoppie: Om die multitask-aansig te sien en App te verander
-- Swipe in die een of ander rigting met vier of vyf vingers: Om na die volgende/vorige App te verander
-- Knyp die skerm met vyf vingers / Raak die Home-knoppie / Swipe vinnig met 1 vinger vanaf die onderkant van die skerm opwaarts: Om toegang tot Home te verkry
-- Swipe stadig met een vinger 1–2 duim vanaf die onderkant van die skerm: Die dock sal verskyn
-- Swipe met 1 vinger van die bokant van die skerm afwaarts: Om jou kennisgewings te sien
-- Swipe met 1 vinger vanaf die boonste regterhoek van die skerm afwaarts: Om iPad Pro se control centre te sien
-- Swipe met 1 vinger 1–2 duim vanaf die linkerkant van die skerm: Om Today view te sien
-- Swipe vinnig met 1 vinger vanaf die middel van die skerm na regs of links: Om na die volgende/vorige App te verander
-- Druk en hou die On/**Off**/Sleep-knoppie in die boonste regterhoek van die **iPad +** Beweeg die Slide to **power off**-skuifbalk heeltemal na regs: Om af te skakel
-- Druk die On/**Off**/Sleep-knoppie in die boonste regterhoek van die **iPad en die Home-knoppie vir 'n paar sekondes**: Om 'n harde afskakeling af te dwing
-- Druk die On/**Off**/Sleep-knoppie in die boonste regterhoek van die **iPad en die Home-knoppie vinnig**: Om 'n skermskoot te neem wat links onder op die skerm sal verskyn. Druk albei knoppies baie kortliks terselfdertyd; as jy hulle ’n paar sekondes hou, sal 'n harde afskakeling uitgevoer word.<sup>[[3]](#references)</sup>
+- Veeg op met vier (of vyf) vingers / Dubbeltik die Tuis-knoppie: Om die multitasking-aansig te sien en van toepassing te verander
+- Veeg in enige rigting met vier of vyf vingers: Om na die volgende/vorige toepassing te verander
+- Knyp die skerm met vyf vingers / Raak die Tuis-knoppie / Veeg met 1 vinger vinnig van die onderkant van die skerm af op: Om toegang tot Tuis te kry
+- Veeg met een vinger net 1-2 duim van die onderkant van die skerm af op (stadig): Die dok sal verskyn
+- Veeg met 1 vinger van die bokant van die skerm af af: Om jou kennisgewings te sien
+- Veeg met 1 vinger van die regter boonste hoek van die skerm af af: Om die beheersentrum van die iPad Pro te sien
+- Veeg met 1 vinger 1-2 duim van die linkerkant van die skerm af: Om Vandag-aansig te sien
+- Veeg vinnig met 1 vinger van die middel van die skerm na regs of links: Om na die volgende/vorige toepassing te verander
+- Hou die Aan/**Af**/Slaap-knoppie in die regter boonste hoek van die **iPad** in + Beweeg die Skuif om **af te skakel**-skuifknoppie heeltemal na regs: Om af te skakel
+- Druk die Aan/**Af**/Slaap-knoppie in die regter boonste hoek van die **iPad en die Tuis-knoppie vir ’n paar sekondes**: Om ’n harde afskakeling af te dwing
+- Druk die Aan/**Af**/Slaap-knoppie in die regter boonste hoek van die **iPad en die Tuis-knoppie vinnig**: Om ’n skermskoot te neem wat links onder op die skerm sal verskyn. Druk albei knoppies terselfdertyd baie kortliks; as jy hulle ’n paar sekondes inhou, sal ’n harde afskakeling plaasvind.<sup>[[3]](#references)</sup>
 
-### Kortpaaie
+### <span class="translation-source-anchor" id="shortcuts-1"></span>Kortpaaie
 
-Jy moet 'n iPad-sleutelbord of 'n USB-sleutelbordadapter hê. Slegs kortpaaie wat kan help om uit die toepassing te ontsnap, word hier gewys.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
+Jy moet ’n iPad-sleutelbord of ’n USB-sleutelbordadapter hê. Slegs kortpaaie wat kan help om uit die toepassing te ontsnap, word hier gewys.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-| Key | Name         |
+| Sleutel | Naam         |
 | --- | ------------ |
 | ⌘   | Command      |
 | ⌥   | Option (Alt) |
@@ -210,91 +212,91 @@ Jy moet 'n iPad-sleutelbord of 'n USB-sleutelbordadapter hê. Slegs kortpaaie wa
 | ↩   | Return       |
 | ⇥   | Tab          |
 | ^   | Control      |
-| ←   | Left Arrow   |
-| →   | Right Arrow  |
-| ↑   | Up Arrow     |
-| ↓   | Down Arrow   |
+| ←   | Linkerpyl    |
+| →   | Regspyltjie  |
+| ↑   | Op-pyltjie   |
+| ↓   | Af-pyltjie   |
 
-#### Stelsel-kortpaaie
+#### <span class="translation-source-anchor" id="system-shortcuts"></span>Stelselkortpaaie
 
-Hierdie kortpaaie is vir die visuele instellings en klankinstellings, afhangend van die gebruik van die iPad.
+Hierdie kortpaaie is vir die visuele instellings en klankinstellings, afhangend van hoe die iPad gebruik word.
 
-| Shortcut | Action                                                                         |
+| Kortpad | Aksie                                                                         |
 | -------- | ------------------------------------------------------------------------------ |
-| F1       | Verduister skerm                                                              |
-| F2       | Verhelder skerm                                                               |
+| F1       | Verduister skerm                                                               |
+| F2       | Maak skerm helderder                                                           |
 | F7       | Gaan een liedjie terug                                                         |
 | F8       | Speel/pouse                                                                     |
 | F9       | Slaan liedjie oor                                                              |
 | F10      | Demp                                                                           |
-| F11      | Verlaag volume                                                                |
-| F12      | Verhoog volume                                                                |
-| ⌘ Space  | Wys 'n lys van beskikbare tale; om een te kies, tik weer die spasiebalk. |
+| F11      | Verlaag volume                                                                 |
+| F12      | Verhoog volume                                                                 |
+| ⌘ Space  | Wys ’n lys van beskikbare tale; tik weer op die spasiebalk om een te kies. |
 
-#### iPad-navigasie
+#### <span class="translation-source-anchor" id="ipad-navigation"></span>iPad-navigasie
 
-| Shortcut                                           | Action                                                  |
+| Kortpad                                           | Aksie                                                  |
 | -------------------------------------------------- | ------------------------------------------------------- |
-| ⌘H                                                 | Gaan na Home                                            |
-| ⌘⇧H (Command-Shift-H)                              | Gaan na Home                                            |
+| ⌘H                                                 | Gaan na Tuis                                            |
+| ⌘⇧H (Command-Shift-H)                              | Gaan na Tuis                                            |
 | ⌘ (Space)                                          | Maak Spotlight oop                                      |
-| ⌘⇥ (Command-Tab)                                   | Lys die laaste tien gebruikte apps                     |
-| ⌘\~                                                | Gaan na die laaste App                                  |
-| ⌘⇧3 (Command-Shift-3)                              | Skermskoot (verskyn links onder om dit te stoor of daarop te reageer) |
-| ⌘⇧4                                                | Neem 'n skermskoot en maak dit in die editor oop       |
-| Druk en hou ⌘                                   | Lys van kortpaaie wat vir die App beskikbaar is         |
-| ⌘⌥D (Command-Option/Alt-D)                         | Bring die dock na vore                                  |
-| ^⌥H (Control-Option-H)                             | Home-knoppie                                             |
-| ^⌥H H (Control-Option-H-H)                         | Wys multitask-balk                                      |
-| ^⌥I (Control-Option-i)                             | Item chooser                                            |
+| ⌘⇥ (Command-Tab)                                   | Lys die tien programme wat laaste gebruik is            |
+| ⌘\~                                                | Gaan na die laaste toepassing                           |
+| ⌘⇧3 (Command-Shift-3)                              | Skermskoot (verskyn links onder om dit te stoor of iets daarmee te doen) |
+| ⌘⇧4                                                | Neem ’n skermskoot en maak dit in die redigeerder oop   |
+| Hou ⌘ in                                           | Lys van kortpaaie wat vir die toepassing beskikbaar is |
+| ⌘⌥D (Command-Option/Alt-D)                         | Bring die dok te voorskyn                               |
+| ^⌥H (Control-Option-H)                             | Tuis-knoppie                                            |
+| ^⌥H H (Control-Option-H-H)                         | Wys multitaskingbalk                                    |
+| ^⌥I (Control-Option-i)                             | Itemkieser                                              |
 | Escape                                             | Terug-knoppie                                           |
-| → (Right arrow)                                    | Volgende item                                           |
-| ← (Left arrow)                                     | Vorige item                                             |
-| ↑↓ (Up arrow, Down arrow)                          | Tik gelyktydig op die geselekteerde item                |
-| ⌥ ↓ (Option-Down arrow)                            | Scroll af                                               |
-| ⌥↑ (Option-Up arrow)                               | Scroll op                                               |
-| ⌥← or ⌥→ (Option-Left arrow or Option-Right arrow) | Scroll links of regs                                    |
+| → (Regspyltjie)                                    | Volgende item                                           |
+| ← (Linkerpyl)                                      | Vorige item                                             |
+| ↑↓ (Op-pyltjie, af-pyltjie)                        | Tik gelyktydig op die geselekteerde item                |
+| ⌥ ↓ (Option-Down arrow)                            | Rollees af                                             |
+| ⌥↑ (Option-Up arrow)                               | Rollees op                                             |
+| ⌥← or ⌥→ (Option-Left arrow or Option-Right arrow) | Rollees links of regs                                   |
 | ^⌥S (Control-Option-S)                             | Skakel VoiceOver-spraak aan of af                       |
-| ⌘⇧⇥ (Command-Shift-Tab)                            | Wissel na die vorige app                               |
-| ⌘⇥ (Command-Tab)                                   | Wissel terug na die oorspronklike app                  |
-| ←+→, then Option + ← or Option+→                   | Navigeer deur Dock                                     |
+| ⌘⇧⇥ (Command-Shift-Tab)                            | Skakel na die vorige toepassing                         |
+| ⌘⇥ (Command-Tab)                                   | Skakel terug na die oorspronklike toepassing            |
+| ←+→, then Option + ← or Option+→                   | Navigeer deur die dok                                   |
 
-#### Safari-kortpaaie
+#### <span class="translation-source-anchor" id="safari-shortcuts"></span>Safari-kortpaaie
 
-| Shortcut                | Action                                           |
+| Kortpad                | Aksie                                           |
 | ----------------------- | ------------------------------------------------ |
-| ⌘L (Command-L)          | Maak Location oop                                 |
-| ⌘T                      | Maak 'n nuwe tab oop                              |
-| ⌘W                      | Maak die huidige tab toe                          |
-| ⌘R                      | Verfris die huidige tab                           |
-| ⌘.                      | Stop die laai van die huidige tab                 |
-| ^⇥                      | Wissel na die volgende tab                        |
-| ^⇧⇥ (Control-Shift-Tab) | Beweeg na die vorige tab                          |
-| ⌘L                      | Kies die teksinvoer-/URL-veld om dit te wysig     |
-| ⌘⇧T (Command-Shift-T)   | Maak die laaste geslote tab oop (kan verskeie kere gebruik word) |
-| ⌘\[                     | Gaan een bladsy terug in jou blaaigeskiedenis      |
-| ⌘]                      | Gaan een bladsy vorentoe in jou blaaigeskiedenis  |
-| ⌘⇧R                     | Aktiveer Reader Mode                              |
+| ⌘L (Command-L)          | Maak ligging oop                                 |
+| ⌘T                      | Maak ’n nuwe oortjie oop                         |
+| ⌘W                      | Maak die huidige oortjie toe                     |
+| ⌘R                      | Verfris die huidige oortjie                      |
+| ⌘.                      | Stop die laai van die huidige oortjie            |
+| ^⇥                      | Skakel na die volgende oortjie                   |
+| ^⇧⇥ (Control-Shift-Tab) | Gaan na die vorige oortjie                       |
+| ⌘L                      | Kies die teksinvoer-/URL-veld om dit te wysig    |
+| ⌘⇧T (Command-Shift-T)   | Maak die laaste geslote oortjie oop (kan verskeie kere gebruik word) |
+| ⌘\[                     | Gaan een bladsy terug in jou blaaigeskiedenis    |
+| ⌘]                      | Gaan een bladsy vorentoe in jou blaaigeskiedenis |
+| ⌘⇧R                     | Aktiveer Leesermodus                             |
 
-#### Mail-kortpaaie
+#### <span class="translation-source-anchor" id="mail-shortcuts"></span>Mail-kortpaaie
 
-| Shortcut                   | Action                       |
+| Kortpad                   | Aksie                       |
 | -------------------------- | ---------------------------- |
-| ⌘L                         | Maak Location oop            |
-| ⌘T                         | Maak 'n nuwe tab oop         |
-| ⌘W                         | Maak die huidige tab toe     |
-| ⌘R                         | Verfris die huidige tab      |
-| ⌘.                         | Stop die laai van die huidige tab |
-| ⌘⌥F (Command-Option/Alt-F) | Search in jou mailbox       |
+| ⌘L                         | Maak ligging oop             |
+| ⌘T                         | Maak ’n nuwe oortjie oop      |
+| ⌘W                         | Maak die huidige oortjie toe  |
+| ⌘R                         | Verfris die huidige oortjie   |
+| ⌘.                         | Stop die laai van die huidige oortjie |
+| ⌘⌥F (Command-Option/Alt-F) | Soek in jou posbus            |
 
-## Verwysings
+## <span class="translation-source-anchor" id="references"></span>Verwysings
 
-- [1] [Breaking Out of Citrix and other Restricted Desktop Environments](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
-- [2] [Give me a browser, I'll give you a shell](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)
-- [3] [6 only-for-iPad gestures you need to know](https://www.macworld.com/article/2975857/6-only-for-ipad-gestures-you-need-to-know.html)
-- [4] [iPad shortcuts guide](https://www.tomsguide.com/us/ipad-shortcuts,news-18205.html)
-- [5] [Best iPad Keyboard Shortcuts](https://thesweetsetup.com/best-ipad-keyboard-shortcuts/)
-- [6] [iPad Keyboard Shortcuts](http://www.iphonehacks.com/2018/03/ipad-keyboard-shortcuts.html)
-- [7] [howtohaven.com - Show File Extensions In Windows Explorer](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)
+- [1] [Breek uit Citrix en ander beperkte werkskermomgewings](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
+- [2] [Gee my ’n blaaier, ek gee jou ’n shell](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)
+- [3] [6 iPad-gebare wat jy moet ken](https://www.macworld.com/article/2975857/6-only-for-ipad-gestures-you-need-to-know.html)
+- [4] [iPad-kortpadgids](https://www.tomsguide.com/us/ipad-shortcuts,news-18205.html)
+- [5] [Beste iPad-sleutelbordkortpaaie](https://thesweetsetup.com/best-ipad-keyboard-shortcuts/)
+- [6] [iPad-sleutelbordkortpaaie](http://www.iphonehacks.com/2018/03/ipad-keyboard-shortcuts.html)
+- [7] [howtohaven.com - Wys lêeruitbreidings in Windows Verkenner](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)
 
 {{#include ../banners/hacktricks-training.md}}

@@ -1,61 +1,61 @@
-# macOS Dyld Process
+# <span class="translation-source-anchor" id="macos-dyld-process"></span>macOS Dyld-proses
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Basiese inligting
+## <span class="translation-source-anchor" id="basic-information"></span>Basiese inligting
 
-Die werklike **entrypoint** van ’n Mach-o-binêr is die dynamic linker, wat in `LC_LOAD_DYLINKER` gedefinieer word en gewoonlik `/usr/lib/dyld` is.<sup>[[3]](#references)</sup>
+Die werklike **ingangspunt** van ’n Mach-o-binêre lêer is die dinamiese skakelprogram wat in `LC_LOAD_DYLINKER` gedefinieer word, gewoonlik `/usr/lib/dyld`.<sup>[[3]](#references)</sup>
 
-Hierdie linker moet al die uitvoerbare biblioteke opspoor, hulle in die geheue karteer en al die non-lazy-biblioteke koppel. Eers nadat hierdie proses voltooi is, word die binêr se entry-point uitgevoer.
+Hierdie skakelprogram moet al die uitvoerbare biblioteke opspoor, hulle in die geheue karteer en al die nie-lui biblioteke skakel. Eers ná hierdie proses word die binêre lêer se ingangspunt uitgevoer.
 
-Natuurlik het **`dyld`** geen afhanklikhede nie (dit gebruik syscalls en uittreksels van libSystem).
+Natuurlik het **`dyld`** geen afhanklikhede nie (dit gebruik stelseloproepe en uittreksels uit libSystem).
 
 > [!CAUTION]
-> As hierdie linker ’n kwesbaarheid bevat, sal dit moontlik wees om **voorregte te eskaleer**, aangesien dit uitgevoer word voordat enige binêr (selfs hoogs bevoorregte binaries) uitgevoer word.
+> As hierdie skakelprogram enige kwesbaarheid bevat, sou dit moontlik wees om **voorregte te eskaleer**, aangesien dit uitgevoer word voordat enige binêre lêer uitgevoer word (selfs dié met hoë voorregte).
 
-### Vloei
+### <span class="translation-source-anchor" id="flow"></span>Vloeiverloop
 
-Dyld word deur **`dyldboostrap::start`** gelaai, wat ook dinge soos die **stack canary** sal laai. Dit is omdat hierdie funksie dit en ander **sensitiewe** **waardes** in sy **`apple`**-argumentvektor ontvang.<sup>[[1]](#references)</sup>
+Dyld word deur **`dyldboostrap::start`** gelaai, wat ook dinge soos die **stapelkanaar** laai. Dit is omdat hierdie funksie dit en ander **sensitiewe** **waardes** in sy **`apple`** -argumentvektor ontvang.<sup>[[1]](#references)</sup>
 
-**`dyls::_main()`** is die entry point van dyld en sy eerste taak is om `configureProcessRestrictions()` uit te voer, wat gewoonlik **`DYLD_*`**-omgewingsveranderlikes beperk, soos verduidelik in:<sup>[[2]](#references)</sup>
+**`dyls::_main()`** is die toegangspunt van dyld, en sy eerste taak is om `configureProcessRestrictions()` uit te voer, wat gewoonlik **`DYLD_*`** -omgewingsveranderlikes beperk, soos verduidelik in:<sup>[[2]](#references)</sup>
 
 
 {{#ref}}
 ./
 {{#endref}}
 
-Daarna karteer dit die dyld shared cache, wat al die belangrike stelselbiblioteke vooraf koppel. Vervolgens karteer dit die biblioteke waarvan die binêr afhanklik is en gaan rekursief voort totdat al die nodige biblioteke gelaai is. Dus:
+Vervolgens karteer dit die gedeelde dyld-kas, wat al die belangrike stelselbiblioteke vooraf skakel. Daarna karteer dit die biblioteke waarvan die binêre lêer afhanklik is, en gaan rekursief voort totdat al die nodige biblioteke gelaai is. Daarom:
 
-1. dit begin met die laai van ingevoegde biblioteke met `DYLD_INSERT_LIBRARIES` (indien toegelaat)
-2. Daarna die biblioteke in die shared cache
-3. Daarna die ingevoerde biblioteke
-   1. Gaan dan voort om biblioteke rekursief in te voer
+1. begin dit met die laai van ingevoegde biblioteke met `DYLD_INSERT_LIBRARIES` (indien toegelaat)
+2. Dan die biblioteke in die gedeelde kas
+3. Dan die ingevoerde biblioteke
+   1. Dan gaan dit voort om biblioteke rekursief in te voer
 
-Sodra alles gelaai is, word die **initialisers** van hierdie biblioteke uitgevoer. Dit word met **`__attribute__((constructor))`** gekodeer, gedefinieer in `LC_ROUTINES[_64]` (nou afgekeur) of deur ’n wyser in ’n afdeling met die vlag `S_MOD_INIT_FUNC_POINTERS` (gewoonlik: **`__DATA.__MOD_INIT_FUNC`**).
+Sodra almal gelaai is, word die **inisialiseerders** van hierdie biblioteke uitgevoer. Dit word gekodeer met **`__attribute__((constructor))`** , gedefinieer in `LC_ROUTINES[_64]` (nou verouderd), of deur ’n wyser in ’n afdeling met die vlag `S_MOD_INIT_FUNC_POINTERS` (gewoonlik: **`__DATA.__MOD_INIT_FUNC`**).
 
-Terminators word met **`__attribute__((destructor))`** gekodeer en is in ’n afdeling met die vlag `S_MOD_TERM_FUNC_POINTERS` (**`__DATA.__mod_term_func`**).
+Termineerders word met **`__attribute__((destructor))`** gekodeer en is in ’n afdeling met die vlag `S_MOD_TERM_FUNC_POINTERS` (**`__DATA.__mod_term_func`**) geleë.
 
-Sien ook: [Reflective Mach-O Loading](../reflective-mach-o-loading.md).
+Sien ook: [Reflektiewe Mach-O-laaiing](../reflective-mach-o-loading.md).
 
-### Stubs
+### <span class="translation-source-anchor" id="stubs"></span>Stompe
 
-Alle binaries in macOS is dinamies gekoppel. Daarom bevat hulle stub-afdelings wat die binêr help om na die korrekte kode op verskillende masjiene en in verskillende kontekste te spring. Wanneer die binêr uitgevoer word, is dit dyld wat die adresse moet oplos (ten minste dié van die non-lazy-simbole).
+Alle binêre lêers in macOS word dinamies gekoppel. Daarom bevat hulle sommige stub-afdelings wat die binêre lêer help om na die korrekte kode op verskillende masjiene en in verskillende kontekste te spring. Wanneer die binêre lêer uitgevoer word, is dit dyld wat hierdie adresse moet oplos (ten minste dié wat nie lui is nie).
 
-Enkele stub-afdelings in die binêr:
+Sommige stub-afdelings in die binêre lêer:
 
-- **`__TEXT.__[auth_]stubs`**: Pointers vanaf `__DATA`-afdelings
-- **`__TEXT.__stub_helper`**: Klein stukkie kode wat dynamic linking aanroep, met inligting oor die funksie wat opgeroep moet word
-- **`__DATA.__[auth_]got`**: Global Offset Table (adresse van ingevoerde funksies; wanneer dit opgelos is, word dit tydens laaityd gebind omdat dit met die vlag `S_NON_LAZY_SYMBOL_POINTERS` gemerk is)
-- **`__DATA.__nl_symbol_ptr`**: Non-lazy-simboolwysers (word tydens laaityd gebind omdat dit met die vlag `S_NON_LAZY_SYMBOL_POINTERS` gemerk is)
-- **`__DATA.__la_symbol_ptr`**: Lazy-simboolwysers (word by die eerste toegang gebind)
+- **`__TEXT.__[auth_]stubs`**: Aanwysers vanaf `__DATA`-afdelings
+- **`__TEXT.__stub_helper`**: Klein kode wat dinamiese skakeling uitvoer met inligting oor die funksie wat aangeroep moet word
+- **`__DATA.__[auth_]got`**: Globale Offset-tabel (adresse na ingevoerde funksies, wanneer dit opgelos is, (gebind tydens laaityd omdat dit met die vlag `S_NON_LAZY_SYMBOL_POINTERS` gemerk is))
+- **`__DATA.__nl_symbol_ptr`**: Nie-lui simboolwysers (gebind tydens laaityd omdat dit met die vlag `S_NON_LAZY_SYMBOL_POINTERS` gemerk is)
+- **`__DATA.__la_symbol_ptr`**: Lui simboolwysers (gebind met die eerste toegang)
 
 > [!WARNING]
-> Let daarop dat wysers met die voorvoegsel "auth\_" ’n enkripsiesleutel binne die proses gebruik om hulle te beskerm (PAC). Verder is dit moontlik om die arm64-instruksie `BLRA[A/B]` te gebruik om die wyser te verifieer voordat dit gevolg word. En RETA\[A/B] kan in plaas van ’n RET-adres gebruik word.\
-> Die kode in **`__TEXT.__auth_stubs`** gebruik inderdaad **`braa`** in plaas van **`bl`** om die aangevraagde funksie aan te roep en die wyser te outentiseer.
+> Let daarop dat die wysers met die voorvoegsel "auth\_" een enkripsiesleutel binne die proses gebruik om dit te beskerm (PAC). Verder is dit moontlik om die arm64-instruksie `BLRA[A/B]` te gebruik om die wyser te verifieer voordat dit gevolg word. En RETA\[A/B] kan in plaas van ’n RET-adres gebruik word.\
+> Eintlik, die kode in **`__TEXT.__auth_stubs`** sal **`braa`** in plaas van **`bl`** gebruik om die aangevraagde funksie aan te roep en die wyser te staaf.
 >
-> Let ook daarop dat huidige dyld-weergawes **alles as non-lazy** laai.
+> Let ook daarop dat huidige dyld-weergawes **alles as nie-lui laai**.
 
-### Lazy-simbole vind
+### <span class="translation-source-anchor" id="finding-lazy-symbols"></span>Lui simbole vind
 
 ```c
 //gcc load.c -o load
@@ -66,7 +66,7 @@ int main (int argc, char **argv, char **envp, char **apple)
 }
 ```
 
-Interessante disassembly-deel:
+Interessante deel van die disassemblage:
 
 ```armasm
 ; objdump -d ./load
@@ -91,7 +91,7 @@ Idx Name          Size     VMA              Type
   4 __got         00000008 0000000100004000 DATA
 ```
 
-In die disassembly van die **`__stubs`**-afdeling:
+In die disassemblage van die **`__stubs`** -afdeling:
 
 ```bash
 objdump -d --section=__stubs ./load
@@ -106,19 +106,19 @@ Disassembly of section __TEXT,__stubs:
 100003fa0: d61f0200    	br	x16
 ```
 
-jy kan sien dat ons **na die adres van die GOT spring**, wat in hierdie geval non-lazy opgelos word en die adres van die printf-funksie sal bevat.
+jy kan sien dat ons **na die adres van die GOT spring**, wat in hierdie geval nie-lui opgelos is en die adres van die printf-funksie sal bevat.
 
-In ander situasies kan dit, in plaas daarvan om direk na die GOT te spring, na **`__DATA.__la_symbol_ptr`** spring, wat ’n waarde sal laai wat die funksie verteenwoordig wat dit probeer laai. Daarna spring dit na **`__TEXT.__stub_helper`**, wat na **`__DATA.__nl_symbol_ptr`** spring, wat die adres van **`dyld_stub_binder`** bevat. Dié ontvang die funksienommer en ’n adres as parameters.\
-Die binder los die simbool op en werk sy **`__DATA.__la_symbol_ptr`**-gleuf by. Die stub gebruik daardie opgeloste wyser in latere oproepe; dit word nie in `__TEXT.__stub_helper` herskryf nie.<sup>[[5]](#references)</sup>
+In ander situasies kan dit, in plaas daarvan om direk na die GOT te spring, na **`__DATA.__la_symbol_ptr`** spring, wat ’n waarde sal laai wat die funksie verteenwoordig wat dit probeer laai, dan na **`__TEXT.__stub_helper`** spring, wat na **`__DATA.__nl_symbol_ptr`** spring, wat die adres van **`dyld_stub_binder`** bevat, wat die funksienommer en ’n adres as parameters ontvang.\
+Die binder los die simbool op en werk sy **`__DATA.__la_symbol_ptr`** -gleuf by. Die stub gebruik dan daardie opgeloste wyser tydens latere aanroepe; dit word nie in `__TEXT.__stub_helper` herskryf nie.<sup>[[5]](#references)</sup>
 
 > [!TIP]
-> Let egter daarop dat huidige weergawes van dyld alles as non-lazy laai.
+> Let egter daarop dat huidige dyld-weergawes alles as nie-lui laai.
 
-#### Dyld-opkodes
+#### <span class="translation-source-anchor" id="dyld-opcodes"></span>Dyld-opkodes
 
-Uiteindelik moet **`dyld_stub_binder`** die aangeduide funksie vind en dit by die korrekte adres skryf, sodat dit nie weer daarna hoef te soek nie. Hiervoor gebruik dit opkodes (’n eindige-toestandmasjien) binne dyld.
+Laastens moet **`dyld_stub_binder`** die aangeduide funksie vind en dit by die korrekte adres skryf sodat dit nie weer daarna hoef te soek nie. Hiervoor gebruik dit opkodes (’n eindige toestandsmasjien) binne dyld.
 
-## apple\[]-argumentvektor
+## <span class="translation-source-anchor" id="apple-argument-vector"></span>apple\[] argumentvektor
 
 In macOS ontvang die hooffunksie eintlik 4 argumente in plaas van 3. Die vierde word apple genoem, en elke inskrywing het die vorm `key=value`. Byvoorbeeld:
 
@@ -132,7 +132,7 @@ int main (int argc, char **argv, char **envp, char **apple)
 }
 ```
 
-Resultaat:
+Result:
 
 ```
 0: executable_path=./a
@@ -150,9 +150,9 @@ Resultaat:
 ```
 
 > [!TIP]
-> Teen die tyd dat hierdie waardes die main-funksie bereik, is sensitiewe inligting reeds daaruit verwyder, anders sou dit 'n data leak gewees het.
+> Teen die tyd dat hierdie waardes die hooffunksie bereik, is sensitiewe inligting reeds daaruit verwyder; anders sou dit ’n datalek gewees het.
 
-Dit is moontlik om al hierdie interessante waardes te sien terwyl jy debug, voordat jy main bereik:
+dit is moontlik om al hierdie interessante waardes tydens ontfouting te sien voordat main binnegegaan word, met:
 
 <pre><code>lldb ./apple
 
@@ -170,7 +170,7 @@ Dit is moontlik om al hierdie interessante waardes te sien terwyl jy debug, voor
 0x16fdffd6a: "TERM_PROGRAM=WarpTerminal"
 0x16fdffd84: "WARP_USE_SSH_WRAPPER=1"
 0x16fdffd9b: "WARP_IS_LOCAL_SHELL_SESSION=1"
-0x16fdffd9b: "SDKROOT=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.4.sdk"
+0x16fdffdb9: "SDKROOT=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX14.4.sdk"
 0x16fdffe24: "NVM_DIR=/Users/carlospolop/.nvm"
 0x16fdffe44: "CONDA_CHANGEPS1=false"
 0x16fdffe5a: ""
@@ -195,11 +195,11 @@ Dit is moontlik om al hierdie interessante waardes te sien terwyl jy debug, voor
 
 ## dyld_all_image_infos
 
-Dit is 'n struktuur wat deur dyld uitgevoer word en inligting oor die dyld-toestand bevat. Dit kan in die [**bronkode**](https://opensource.apple.com/source/dyld/dyld-852.2/include/mach-o/dyld_images.h.auto.html) gevind word en bevat inligting soos die weergawe, 'n wyser na die dyld_image_info-skikking, na dyld_image_notifier, of proc van die gedeelde kas ontkoppel is, of die libSystem-inisialiseerder geroep is, 'n wyser na dyld se eie Mach-header, 'n wyser na die dyld-weergawe-string...<sup>[[4]](#references)</sup>
+Dit is ’n struktuur wat deur dyld uitgevoer word met inligting oor die dyld-toestand, wat in die [**bronkode**](https://github.com/apple-oss-distributions/dyld/blob/dyld-852.2/include/mach-o/dyld_images.h) gevind kan word, met inligting soos die weergawe, ’n wyser na die dyld_image_info-skikking, na dyld_image_notifier, of proc van die gedeelde kas ontkoppel is, of die libSystem-inisialiseerder geroep is, ’n wyser na dyld se eie Mach-opskrif, ’n wyser na die dyld-weergawestring...<sup>[[4]](#references)</sup>
 
-## dyld env variables
+## <span class="translation-source-anchor" id="dyld-env-variables"></span>dyld-omgewingsveranderlikes
 
-### debug dyld
+### <span class="translation-source-anchor" id="debug-dyld"></span>foutopsporing van dyld
 
 Interessante omgewingsveranderlikes wat help om te verstaan wat dyld doen:
 
@@ -225,7 +225,7 @@ dyld[19948]: <1A7038EC-EE49-35AE-8A3C-C311083795FB> /usr/lib/system/libmacho.dyl
 
 - **DYLD_PRINT_SEGMENTS**
 
-Kyk hoe elke biblioteek gelaai word:
+Kontroleer hoe elke biblioteek gelaai word:
 
 ```
 DYLD_PRINT_SEGMENTS=1 ./apple
@@ -264,7 +264,7 @@ dyld[21147]:     __LINKEDIT (r..) 0x000239574000->0x000270BE4000
 
 - **DYLD_PRINT_INITIALIZERS**
 
-Druk af wanneer elke biblioteekinitialiseerder uitgevoer word:
+Druk ’n boodskap wanneer elke biblioteek se inisialiseerder loop:
 
 ```
 DYLD_PRINT_INITIALIZERS=1 ./apple
@@ -272,47 +272,47 @@ dyld[21623]: running initializer 0x18e59e5c0 in /usr/lib/libSystem.B.dylib
 [...]
 ```
 
-### Spoor runtime-biblioteekresolusie na
+### <span class="translation-source-anchor" id="trace-runtime-library-resolution"></span>Spoor die resolusie van looptydbiblioteke na
 
-Vir ’n proses wat jy kan beheer, spoor ’n `@rpath`- of weak-library-kandidaat na voordat jy ’n vervangende dylib plaas. `DYLD_PRINT_SEARCHING` rapporteer paaie wat deur dyld oorweeg word, terwyl `DYLD_PRINT_LIBRARIES` die beelde wys wat werklik gelaai is. `DYLD_PRINT_LOADERS` onderskei tussen ’n `JustInTimeLoader` en ’n `PrebuiltLoader`, en rapporteer die gebruik van ’n voorafgeboude loader-stel.<sup>[[6]](#references)</sup>
+Vir ’n lansering waaroor jy beheer het, spoor ’n `@rpath`- of swakbiblioteekkandidaat na voordat jy ’n vervangende dylib plaas. `DYLD_PRINT_SEARCHING` rapporteer die paaie wat dyld oorweeg, terwyl `DYLD_PRINT_LIBRARIES` die beelde wys wat werklik gelaai is. `DYLD_PRINT_LOADERS` onderskei ’n `JustInTimeLoader` van ’n `PrebuiltLoader` en rapporteer die gebruik van ’n voorafgeboude laaierstel.<sup>[[6]](#references)</sup>
 
 ```bash
 DYLD_PRINT_SEARCHING=1 DYLD_PRINT_LOADERS=1 DYLD_PRINT_LIBRARIES=1 /path/to/binary 2>&1 | tee /tmp/dyld-search.log
 ```
 
-Soek die `LC_RPATH`-reël wat die image identifiseer wat ’n run path verskaf het, en vergelyk die `possible path(...)`-kandidate met `found: dylib-from-disk`, `found: dylib-from-cache` of ’n verwerping. ’n Kandidaatpad is **nie** bewys dat die dylib gelaai is nie. Die eerste bruikbare disk-pad vóór die verwagte library is die een waarvoor jy skryftoegang en [library-validation-beperkings](./#library-validation) moet toets.<sup>[[7]](#references)</sup>
+Soek die `LC_RPATH`-reël wat die beeld identifiseer wat ’n looptydpad verskaf het, en vergelyk dan die `possible path(...)`-kandidate met `found: dylib-from-disk`, `found: dylib-from-cache` of ’n verwerping. ’n Kandidaatpad is **nie** bewys dat die dylib gelaai is nie. Die eerste bruikbare skyfpad vóór die verwagte biblioteek is die een waarop jy skryftoegang en [beperkings op biblioteekvalidering](./#library-validation) moet toets.<sup>[[7]](#references)</sup>
 
-’n Voorafgeboude loader kan aangetekende afhanklikheidsinligting hergebruik in plaas daarvan om ’n volledige padsoektog te herhaal. Skaars soekuitvoer is dus nie bewys dat ’n image geen afhanklikhede het nie; inspekteer sy load commands met `otool -l` en vergelyk die library-lys.<sup>[[8]](#references)</sup> Hierdie diagnostiek vereis ook dyld se toestemming om veranderlikes te druk, so ’n beskermde teiken kan dit heeltemal ignoreer.<sup>[[2]](#references)</sup> Sien [Dylib Hijacking](./#dylib-hijacking) vir die voorvereistes vir die werklike vervangings-library.
+’n Voorafgeboude laaier kan die aangetekende afhanklikheidsinligting hergebruik eerder as om ’n volledige padsoektog te herhaal. Skaars soekuitvoer is dus nie bewys dat ’n beeld geen afhanklikhede het nie; ondersoek sy laaikommando’s met `otool -l` en vergelyk die biblioteeklys.<sup>[[8]](#references)</sup> Hierdie diagnostiek vereis ook dyld se toestemming vir drukveranderlikes, en ’n beskermde teiken kan dit dus heeltemal ignoreer.<sup>[[2]](#references)</sup> Sien [Dylib-kaping](./#dylib-hijacking) vir die werklike voorvereistes vir ’n vervangingsbiblioteek.
 
-### Ander
+### <span class="translation-source-anchor" id="others"></span>Ander
 
-Sommige skakelaars hieronder is spesifiek vir ouer dyld-vrystellings. Gaan die ondersteuning op die teikenweergawe na eerder as om aan te neem dat elke veranderlike steeds werk.<sup>[[2]](#references)[[9]](#references)</sup>
+Sommige van die skakelaars hieronder is eie aan ouer dyld-weergawes. Kontroleer ondersteuning in die teikenweergawe eerder as om te aanvaar dat elke veranderlike steeds werk.<sup>[[2]](#references)[[9]](#references)</sup>
 
-- `DYLD_BIND_AT_LAUNCH`: Lazy bindings word saam met non-lazy bindings opgelos
-- `DYLD_DISABLE_PREFETCH`: Deaktiveer voorafhaal van \_\_DATA en \_\_LINKEDIT-inhoud
-- `DYLD_FORCE_FLAT_NAMESPACE`: Bindings op enkelvlak
+- `DYLD_BIND_AT_LAUNCH`: Lui bindings word saam met nie-lui bindings opgelos
+- `DYLD_DISABLE_PREFETCH`: Deaktiveer voorafhaal van \_\_DATA- en \_\_LINKEDIT-inhoud
+- `DYLD_FORCE_FLAT_NAMESPACE`: Bindinge met ’n enkele vlak
 - `DYLD_[FRAMEWORK/LIBRARY]_PATH | DYLD_FALLBACK_[FRAMEWORK/LIBRARY]_PATH | DYLD_VERSIONED_[FRAMEWORK/LIBRARY]_PATH`: Resolusiepaaie
-- `DYLD_INSERT_LIBRARIES`: Laai ’n spesifieke library
+- `DYLD_INSERT_LIBRARIES`: Laai ’n spesifieke biblioteek
 - `DYLD_PRINT_TO_FILE`: Skryf dyld-ontfouting na ’n lêer
-- `DYLD_PRINT_APIS`: Druk libdyld API-oproepe
-- `DYLD_PRINT_APIS_APP`: Druk libdyld API-oproepe wat deur die hoofprogram gemaak word
-- `DYLD_PRINT_BINDINGS`: Druk simbole wanneer hulle gebind word
-- `DYLD_PRINT_WEAK_BINDINGS` (dyld2): Druk weak symbol-bindings
-- `DYLD_PRINT_CODE_SIGNATURES`: Druk code signature-registrasiehandelinge
-- `DYLD_PRINT_DOFS`: Druk D-Trace object format-afdelings soos hulle gelaai word
-- `DYLD_PRINT_ENV`: Druk die omgewing wat deur dyld gesien word
-- `DYLD_PRINT_INTERPOSING`: Druk interposing-handelinge
-- `DYLD_PRINT_LIBRARIES`: Druk libraries wat gelaai is
-- `DYLD_PRINT_OPTS`: Druk laai-opsies
-- `DYLD_PRINT_REBASINGS` (dyld2): Druk simbool-rebasing-handelinge
-- `DYLD_PRINT_RPATHS` (dyld2): Druk uitbreidings van `@rpath`
-- `DYLD_PRINT_SEGMENTS`: Druk kartering van Mach-O-segmente
-- `DYLD_PRINT_STATISTICS`: Druk tydstatistieke
-- `DYLD_PRINT_STATISTICS_DETAILS`: Druk gedetailleerde tydstatistieke
-- `DYLD_PRINT_WARNINGS`: Druk waarskuwingsboodskappe
-- `DYLD_SHARED_CACHE_DIR`: Pad om vir die shared library cache te gebruik
-- `DYLD_SHARED_REGION`: "use", "private", "avoid"
-- `DYLD_USE_CLOSURES`: Aktiveer closures
+- `DYLD_PRINT_APIS`: Druk libdyld-API-oproepe af
+- `DYLD_PRINT_APIS_APP`: Druk libdyld-API-oproepe af wat deur die hoofprogram gemaak word
+- `DYLD_PRINT_BINDINGS`: Druk simbole af wanneer hulle gebind word
+- `DYLD_PRINT_WEAK_BINDINGS` (dyld2): Druk swak simboolbindings af
+- `DYLD_PRINT_CODE_SIGNATURES`: Druk bewerkings vir die registrasie van kodehandtekeninge af
+- `DYLD_PRINT_DOFS`: Druk D-Trace-objekformaat-afdelings af wanneer dit gelaai word
+- `DYLD_PRINT_ENV`: Druk die omgewing af wat dyld sien
+- `DYLD_PRINT_INTERPOSING`: Druk interposisie-bewerkings af
+- `DYLD_PRINT_LIBRARIES`: Druk gelaaide biblioteke af
+- `DYLD_PRINT_OPTS`: Druk laaiopsies af
+- `DYLD_PRINT_REBASINGS` (dyld2): Druk simbool-herbasisbewerkings af
+- `DYLD_PRINT_RPATHS` (dyld2): Druk uitbreidings van `@rpath` af
+- `DYLD_PRINT_SEGMENTS`: Druk karterings van Mach-O-segmente af
+- `DYLD_PRINT_STATISTICS`: Druk tydsberekeningstatistieke af
+- `DYLD_PRINT_STATISTICS_DETAILS`: Druk gedetailleerde tydsberekeningstatistieke af
+- `DYLD_PRINT_WARNINGS`: Druk waarskuwingsboodskappe af
+- `DYLD_SHARED_CACHE_DIR`: Pad om vir die gedeelde biblioteekkas te gebruik
+- `DYLD_SHARED_REGION`: "gebruik", "privaat", "vermy"
+- `DYLD_USE_CLOSURES`: Aktiveer sluitings
 
 Dit is moontlik om meer te vind met iets soos:
 
@@ -320,7 +320,7 @@ Dit is moontlik om meer te vind met iets soos:
 strings /usr/lib/dyld | grep "^DYLD_" | sort -u
 ```
 
-Of deur die dyld-projek af te laai vanaf [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz) en dit binne die gids uit te voer:
+Of laai die dyld-projek af vanaf [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz) en voer dit binne die vouer uit:
 
 ```bash
 find . -type f | xargs grep strcmp| grep key,\ \" | cut -d'"' -f2 | sort -u
@@ -330,13 +330,13 @@ find . -type f | xargs grep strcmp| grep key,\ \" | cut -d'"' -f2 | sort -u
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
-- [1] [dyld — `dyld/dyldMain.cpp` (proses-opstartpad)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
-- [2] [dyld — `dyld/DyldProcessConfig.cpp` (proses-/sekuriteitskonfigurasie)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/DyldProcessConfig.cpp)
+- [1] [dyld — `dyld/dyldMain.cpp` (prosesbeginroete)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
+- [2] [dyld — `dyld/DyldProcessConfig.cpp` (proses-/sekuriteitsopstelling)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/DyldProcessConfig.cpp)
 - [3] [XNU — `bsd/kern/kern_exec.c` (kernelkant van `execve`, laai dyld)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_exec.c)
-- [4] [dyld — `include/mach-o/dyld_images.h` (`dyld_all_image_infos`-struktuur)](https://opensource.apple.com/source/dyld/dyld-852.2/include/mach-o/dyld_images.h.auto.html)
-- [5] [fishhook — lazy en nie-lazy simboolwyserbinding](https://github.com/meta/fishhook)
+- [4] [dyld — `include/mach-o/dyld_images.h` (`dyld_all_image_infos`-struktuur)](https://github.com/apple-oss-distributions/dyld/blob/dyld-852.2/include/mach-o/dyld_images.h)
+- [5] [fishhook — binding van lui en nie-lui simboolwysers](https://github.com/meta/fishhook)
 - [6] [dyld(1) — dinamiese skakelaar-diagnostiek](https://github.com/apple-oss-distributions/dyld/blob/main/doc/man/man1/dyld.1)
 - [7] [dyld — soektog na looptyd-biblioteekpaaie](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/Loader.cpp)
-- [8] [dyld4 — voorafgeboude en net-betyds-laaiers](https://github.com/apple-oss-distributions/dyld/blob/main/doc/dyld4.md)
+- [8] [dyld4 — voorafgeboude en net-betydse laaiers](https://github.com/apple-oss-distributions/dyld/blob/main/doc/dyld4.md)
 - [9] [dyld2 — verouderde diagnostiese veranderlikename](https://github.com/apple-oss-distributions/dyld/blob/dyld-852.2/src/dyld2.cpp)
 {{#include ../../../../banners/hacktricks-training.md}}

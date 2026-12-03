@@ -1,16 +1,15 @@
-# Sagteware-inligting
+# <span class="translation-source-anchor" id="software-information"></span>Sagteware-inligting
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Geïnstalleerde sagteware voeg verifikasie-hooks, bestuurskoppelvlakke en diensspesifieke gedrag by ’n Linux-gasheer. Identifiseer die geïnstalleerde komponent en sy voorregte, en hersien dan die relevante bladsy:
+Geïnstalleerde sagteware voeg verifikasiehake, bestuurskoppelvlakke en diensspesifieke gedrag by ’n Linux-gasheer. Identifiseer die geïnstalleerde komponent en sy voorregte, en raadpleeg dan die toepaslike bladsy:
 
-- [Plaaslike web- en verifikasiedienste](local-web-and-auth-services.md) karteer web-, proxy-, PAM-, LDAP-, pos- en CI-oppervlakke aan die gasheerkant.
-- [Databasisse en geheime materiaal](databases-and-secret-material.md) dek plaaslike DB-eindpunte, toepassingkonfigurasies, sleutelbewaarplekke en tokens.
+- [Web- en verifikasiedienste op die plaaslike gasheer](local-web-and-auth-services.md) karteer web-, instaanbediener-, PAM-, LDAP-, pos- en CI-oppervlakke aan die gasheerkant.
+- [Databasisse en geheime materiaal](databases-and-secret-material.md) dek plaaslike databasis-eindpunte, toepassingkonfigurasies, sleutelbewaarplekke en tekens.
 - [PAM: Inpropbare verifikasiemodules](pam-pluggable-authentication-modules.md) dek Linux-verifikasiemodules en -konfigurasie.
-- [FreeIPA pentesting](freeipa-pentesting.md) dek identiteitsbestuursontplooiings.
+- [Penetrasietoetsing van FreeIPA](freeipa-pentesting.md) dek identiteitsbestuur-ontplooiings.
 - [Logstash](logstash.md) dek diensspesifieke aanvaloppervlakke.
-- [Splunk LPE en persistence](splunk-lpe-and-persistence.md) dek plaaslike eskalasie- en persistence-paaie in Splunk-ontplooiings.
-- [Misbruik van Node inspector- en CEF-debuggers](electron-cef-chromium-debugger-abuse.md) dek blootgestelde debug-koppelvlakke.
-- [Omseiling van verifikasie en syscall-hooks in Android-rooting-frameworkbestuurders](../../mobile-pentesting/android-app-pentesting/android-rooting-frameworks-manager-auth-bypass-syscall-hook.md) dek plaaslike eskalasie van toepassing na root op reeds-geroote Android-toestelle; die Android-spesifieke voorvereistes verskyn onder Mobile Pentesting.
-
+- [Splunk LPE en volharding](splunk-lpe-and-persistence.md) dek plaaslike eskalasie- en volhardingspaaie in Splunk-ontplooiings.
+- [Misbruik van Node-inspekteur en CEF-ontfouter](electron-cef-chromium-debugger-abuse.md) dek blootgestelde ontfoutingskoppelvlakke.
+- [Omseiling van verifikasie en syscall-hake in Android-wortelraamwerkbestuurders](../../mobile-pentesting/android-app-pentesting/android-rooting-frameworks-manager-auth-bypass-syscall-hook.md) dek plaaslike eskalasie van toepassing na worteltoegang op Android-toestelle wat reeds gewortel is; die Android-spesifieke voorvereistes daarvan word onder Mobiele Penetrasietoetsing behandel.
 {{#include ../../banners/hacktricks-training.md}}

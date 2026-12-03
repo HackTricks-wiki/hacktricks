@@ -1,48 +1,48 @@
-# macOS Process Abuse
+# <span class="translation-source-anchor" id="macos-process-abuse"></span>Misbruik van macOS-prosesse
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Basiese inligting oor prosesse
+## <span class="translation-source-anchor" id="processes-basic-information"></span>Basiese inligting oor prosesse
 
-’n Proses is ’n instansie van ’n uitvoerbare program wat loop, maar prosesse voer nie kode uit nie; dit is drade wat dit doen. Daarom is **prosesse bloot houers vir drade wat loop**, wat geheue, beskrywers, poorte, toestemmings ...
+’n Proses is ’n instansie van ’n lopende uitvoerbare lêer, maar prosesse voer nie kode uit nie; dit is drade. Daarom is **prosesse bloot houers vir lopende drade** wat geheue, beskrywers, poorte, toestemmings … verskaf.
 
-Tradisioneel is prosesse binne ander prosesse begin (behalwe PID 1) deur **`fork`** aan te roep, wat ’n presiese kopie van die huidige proses skep. Daarna roep die **kindproses** gewoonlik **`execve`** aan om die nuwe uitvoerbare program te laai en uit te voer. Toe is **`vfork`** bekendgestel om hierdie proses te versnel sonder om geheue te kopieer.\
-Daarna is **`posix_spawn`** bekendgestel, wat **`vfork`** en **`execve`** in een aanroep kombineer en vlae aanvaar:
+Tradisioneel is prosesse binne ander prosesse begin (behalwe PID 1) deur **`fork`** aan te roep, wat ’n presiese kopie van die huidige proses sou skep. Daarna sou die **kindproses** gewoonlik **`execve`** aanroep om die nuwe uitvoerbare lêer te laai en uit te voer. Daarna is **`vfork`** bekendgestel om hierdie proses vinniger te maak sonder enige geheuekopiëring.\
+Daarna is **`posix_spawn`** bekendgestel, wat **`vfork`** en **`execve`** in een oproep kombineer en vlae aanvaar:
 
 - `POSIX_SPAWN_RESETIDS`: Stel effektiewe ID’s terug na werklike ID’s
-- `POSIX_SPAWN_SETPGROUP`: Stel prosesgroepaffiliasie in
-- `POSUX_SPAWN_SETSIGDEF`: Stel verstekgedrag vir seine in
-- `POSIX_SPAWN_SETSIGMASK`: Stel seinmasker in
-- `POSIX_SPAWN_SETEXEC`: Voer uit in dieselfde proses (soos `execve`, maar met meer opsies)
+- `POSIX_SPAWN_SETPGROUP`: Stel die prosesgroep-affiliasie in
+- `POSUX_SPAWN_SETSIGDEF`: Stel die verstekgedrag van seine in
+- `POSIX_SPAWN_SETSIGMASK`: Stel die seinmasker in
+- `POSIX_SPAWN_SETEXEC`: Voer uit in dieselfde proses (soos `execve` met meer opsies)
 - `POSIX_SPAWN_START_SUSPENDED`: Begin opgeskort
 - `_POSIX_SPAWN_DISABLE_ASLR`: Begin sonder ASLR
 - `_POSIX_SPAWN_NANO_ALLOCATOR:` Gebruik libmalloc se Nano-toekenner
 - `_POSIX_SPAWN_ALLOW_DATA_EXEC:` Laat `rwx` op datasegmente toe
-- `POSIX_SPAWN_CLOEXEC_DEFAULT`: Maak by verstek alle lêerbeskrywings toe met exec(2)
+- `POSIX_SPAWN_CLOEXEC_DEFAULT`: Sluit alle lêerbeskrywings by verstek met exec(2)
 - `_POSIX_SPAWN_HIGH_BITS_ASLR:` Randomiseer die hoë bisse van die ASLR-verskuiwing
 
-Daarbenewens aanvaar `posix_spawn` **`posix_spawnattr`**-instellings wat aspekte van die geskepte proses beheer, asook **`posix_spawn_file_actions`**-inskrywings wat lêerbeskrywings wysig.
+Boonop aanvaar `posix_spawn` **`posix_spawnattr`** -instellings wat aspekte van die geskepte proses beheer, asook **`posix_spawn_file_actions`** -inskrywings wat lêerbeskrywers wysig.
 
-Wanneer ’n proses sterf, stuur dit die **terugkeerkode na die ouerproses** (as die ouerproses gesterf het, is die nuwe ouer PID 1) met die sein `SIGCHLD`. Die ouerproses moet hierdie waarde met `wait4()` of `waitid()` verkry. Totdat dit gebeur, bly die kindproses in ’n zombie-toestand waarin dit steeds gelys word, maar geen hulpbronne verbruik nie.
+Wanneer ’n proses sterf, stuur dit die **terugkeerkode na die ouerproses** (as die ouerproses gesterf het, is die nuwe ouer PID 1) met die sein `SIGCHLD`. Die ouerproses moet hierdie waarde verkry deur `wait4()` of `waitid()` aan te roep; totdat dit gebeur, bly die kind in ’n zombie-toestand waarin dit steeds gelys word, maar geen hulpbronne verbruik nie.
 
 ### PID’s
 
-PID’s, of prosesidentifiseerders, identifiseer ’n unieke proses. In XNU is die **PID’s** **64-bis**, neem hulle monotonies toe en **vou hulle nooit om nie** (om misbruik te voorkom).
+PID’s, oftewel prosesidentifiseerders, identifiseer ’n unieke proses. In XNU is die **PID’s** **64 bis** lank, neem hulle monotoon toe en **oorloop hulle nooit** (om misbruik te voorkom).
 
-### Prosesgroepe, sessies en koalisies
+### <span class="translation-source-anchor" id="process-groups-sessions--coalations"></span>Prosesgroepe, sessies en koalisies
 
-**Prosesse** kan in **groepe** geplaas word om dit makliker te maak om hulle te hanteer. Byvoorbeeld, opdragte in ’n shell script sal in dieselfde prosesgroep wees, sodat dit moontlik is om **seine aan almal saam te stuur** deur byvoorbeeld kill te gebruik.\
-Dit is ook moontlik om **prosesse in sessies te groepeer**. Wanneer ’n proses ’n sessie begin (`setsid(2)`), word die kindprosesse binne daardie sessie geplaas, tensy hulle hul eie sessie begin.
+**Prosesse** kan in **groepe** geplaas word om dit makliker te maak om hulle te hanteer. Byvoorbeeld, opdragte in ’n dopskrif sal in dieselfde prosesgroep wees, sodat dit moontlik is om hulle **saam te sein** met byvoorbeeld kill.\
+Dit is ook moontlik om **prosesse in sessies te groepeer**. Wanneer ’n proses ’n sessie begin (`setsid(2)`), word die kinderprosesse binne die sessie geplaas, tensy hulle hul eie sessie begin.
 
-’n Koalisie is ’n ander manier om prosesse in Darwin te groepeer. Wanneer ’n proses by ’n koalisie aansluit, kan dit toegang tot poelhulpbronne kry, ’n grootboek deel of aan Jetsam blootgestel word. Koalisies het verskillende rolle: Leader, XPC service, Extension.
+Koalisie is nog ’n manier om prosesse in Darwin te groepeer. Wanneer ’n proses by ’n koalisie aansluit, kan dit toegang tot hulpbronpoele kry, ’n grootboek deel of deur Jetsam beëindig word. Koalisies het verskillende rolle: leier, XPC-diens en uitbreiding.
 
-### Geloofsbriewe en personas
+### <span class="translation-source-anchor" id="credentials--personae"></span>Geloofsbriewe en persona’s
 
-Elke proses bevat **geloofsbriewe** wat **sy voorregte** in die stelsel **identifiseer**. Elke proses het een primêre `uid` en een primêre `gid` (hoewel dit aan verskeie groepe kan behoort).\
+Elke proses het **geloofsbriewe** wat **sy voorregte identifiseer** in die stelsel. Elke proses het een primêre `uid` en een primêre `gid` (hoewel dit aan verskeie groepe kan behoort).\
 Dit is ook moontlik om die gebruiker- en groep-ID te verander as die binêre lêer die `setuid/setgid`-bis het.\
 Daar is verskeie funksies om **nuwe uid’s/gid’s in te stel**.
 
-Die stelseloproep **`persona`** verskaf ’n **alternatiewe** stel **geloofsbriewe**. Wanneer ’n persona aangeneem word, word sy uid, gid en groeplidmaatskappe **gelyktydig** oorgeneem. In die [**bronkode**](https://github.com/apple/darwin-xnu/blob/main/bsd/sys/persona.h) kan die struktuur gevind word:
+Die stelseloproep **`persona`** bied ’n **alternatiewe** stel **geloofsbriewe**. Wanneer ’n persona aangeneem word, word sy uid, gid en groeplidmaatskappe **terselfdertyd** aangeneem. In die [**bronkode**](https://github.com/apple/darwin-xnu/blob/main/bsd/sys/persona.h) is dit moontlik om die struktuur te vind:
 
 ```c
 struct kpersona_info { uint32_t persona_info_version;
@@ -58,43 +58,43 @@ struct kpersona_info { uint32_t persona_info_version;
 }
 ```
 
-## Basiese inligting oor threads
+## <span class="translation-source-anchor" id="threads-basic-information"></span>Basiese inligting oor drade
 
-1. **POSIX Threads (pthreads):** macOS ondersteun POSIX threads (`pthreads`), wat deel is van ’n standaard threading-API vir C/C++. Die implementering van pthreads in macOS is in `/usr/lib/system/libsystem_pthread.dylib`, wat afkomstig is van die publiek beskikbare `libpthread`-projek. Hierdie biblioteek verskaf die nodige funksies om threads te skep en te bestuur.
-2. **Threads skep:** Die `pthread_create()`-funksie word gebruik om nuwe threads te skep. Intern roep hierdie funksie `bsdthread_create()` aan, ’n laervlak-stelseloproep wat spesifiek vir die XNU-kernel is (die kernel waarop macOS gebaseer is). Hierdie stelseloproep neem verskeie vlae wat van `pthread_attr` (eienskappe) afgelei is en wat thread-gedrag spesifiseer, insluitend skeduleringsbeleide en stapelgrootte.
-   - **Verstekstapelgrootte:** Die verstekstapelgrootte vir nuwe threads is 512 KB. Dit is voldoende vir tipiese bewerkings, maar kan via thread-eienskappe aangepas word indien meer of minder ruimte nodig is.
-3. **Thread-inisialisering:** Die `__pthread_init()`-funksie is noodsaaklik tydens thread-opstelling en gebruik die `env[]`-argument om omgewingsveranderlikes te ontleed, wat besonderhede oor die stapel se ligging en grootte kan insluit.
+1. **POSIX-drade (pthreads):** macOS ondersteun POSIX-drade (`pthreads`), wat deel vorm van ’n standaard draad-API vir C/C++. Die implementering van pthreads in macOS is in `/usr/lib/system/libsystem_pthread.dylib` te vind; dit kom uit die publiek beskikbare `libpthread`-projek. Hierdie biblioteek bied die nodige funksies om drade te skep en te bestuur.
+2. **Drade skep:** Die funksie `pthread_create()` word gebruik om nuwe drade te skep. Intern roep hierdie funksie `bsdthread_create()` aan, ’n laervlakstelseloproep wat spesifiek vir die XNU-kern is (die kern waarop macOS gebaseer is). Hierdie stelseloproep neem verskeie vlae, afgelei van `pthread_attr` (eienskappe), wat draadgedrag spesifiseer, insluitend skeduleringsbeleide en stapelgrootte.
+   - **Verstekstapelgrootte:** Die verstekstapelgrootte vir nuwe drade is 512 KB, wat voldoende is vir tipiese bewerkings, maar via draadeienskappe aangepas kan word indien meer of minder ruimte nodig is.
+3. **Draadinisialisering:** Die funksie `__pthread_init()` is noodsaaklik tydens die opstelling van ’n draad. Dit gebruik die `env[]`-argument om omgewingsveranderlikes te ontleed, wat besonderhede oor die ligging en grootte van die stapel kan insluit.
 
-#### Thread-beëindiging in macOS
+#### <span class="translation-source-anchor" id="thread-termination-in-macos"></span>Draadbeëindiging in macOS
 
-1. **Threads verlaat:** Threads word gewoonlik beëindig deur `pthread_exit()` aan te roep. Hierdie funksie laat ’n thread toe om skoon te verlaat, die nodige opruiming uit te voer en ’n terugkeerwaarde aan enige threads wat daarop wag, terug te stuur.
-2. **Thread-opruiming:** Wanneer `pthread_exit()` aangeroep word, word die funksie `pthread_terminate()` opgeroep om alle gepaardgaande thread-strukture te verwyder. Dit deallokeer Mach-thread-poorte (Mach is die kommunikasiesubstelsel in die XNU-kernel) en roep `bsdthread_terminate` aan, ’n stelseloproep wat die kernelvlakstrukture verwyder wat met die thread geassosieer word.
+1. **Drade verlaat:** Drade word gewoonlik beëindig deur `pthread_exit()` aan te roep. Hierdie funksie laat ’n draad skoon afsluit, die nodige opruiming uitvoer en ’n terugkeerwaarde aan enige drade wat daarop wag, stuur.
+2. **Draadopruiming:** Wanneer `pthread_exit()` aangeroep word, word die funksie `pthread_terminate()` aangeroep, wat alle verwante draadstrukture verwyder. Dit deallokeer Mach-draadpoorte (Mach is die kommunikasiesubstelsel in die XNU-kern) en roep `bsdthread_terminate` aan, ’n stelseloproep wat die kernvlakstrukture wat met die draad verband hou, verwyder.
 
-#### Sinchronisasiemeganismes
+#### <span class="translation-source-anchor" id="synchronization-mechanisms"></span>Sinchronisasiemeganismes
 
-Om toegang tot gedeelde hulpbronne te bestuur en wedrenstoestande te vermy, verskaf macOS verskeie sinchronisasieprimitiewe. Dit is noodsaaklik in multithreading-omgewings om data-integriteit en stelselstabiliteit te verseker:
+Om toegang tot gedeelde hulpbronne te bestuur en wedrentetoestande te vermy, bied macOS verskeie sinchronisasie-primitiewe. Dit is noodsaaklik in multithread-omgewings om data-integriteit en stelselstabiliteit te verseker:
 
-1. **Mutexes:**
+1. **Mutexe:**
    - **Gewone mutex (handtekening: 0x4D555458):** Standaardmutex met ’n geheuevoetspoor van 60 grepe (56 grepe vir die mutex en 4 grepe vir die handtekening).
-   - **Vinnige mutex (handtekening: 0x4d55545A):** Soortgelyk aan ’n gewone mutex, maar geoptimaliseer vir vinniger bewerkings, en ook 60 grepe groot.
-2. **Toestandveranderlikes:**
+   - **Vinnige mutex (handtekening: 0x4d55545A):** Soortgelyk aan ’n gewone mutex, maar geoptimaliseer vir vinniger bewerkings; dit is ook 60 grepe groot.
+2. **Voorwaardeveranderlikes:**
    - Word gebruik om vir sekere toestande te wag, en is 44 grepe groot (40 grepe plus ’n handtekening van 4 grepe).
-   - **Toestandveranderlike-eienskappe (handtekening: 0x434e4441):** Konfigurasie-eienskappe vir toestandveranderlikes, 12 grepe groot.
+   - **Voorwaardeveranderlike-kenmerke (handtekening: 0x434e4441):** Konfigurasiekenmerke vir voorwaardeveranderlikes, met ’n grootte van 12 grepe.
 3. **Eenmalige veranderlike (handtekening: 0x4f4e4345):**
-   - Verseker dat ’n stuk inisialiseringskode slegs een keer uitgevoer word. Dit is 12 grepe groot.
+   - Verseker dat ’n stuk initialiseringskode slegs een keer uitgevoer word. Dit is 12 grepe groot.
 4. **Lees-skryf-slotte:**
    - Laat verskeie lesers of een skrywer op ’n slag toe, wat doeltreffende toegang tot gedeelde data moontlik maak.
    - **Lees-skryf-slot (handtekening: 0x52574c4b):** 196 grepe groot.
-   - **Lees-skryf-slot-eienskappe (handtekening: 0x52574c41):** Eienskappe vir lees-skryf-slotte, 20 grepe groot.
+   - **Lees-skryf-slotkenmerke (handtekening: 0x52574c41):** Kenmerke vir lees-skryf-slotte, 20 grepe groot.
 
 > [!TIP]
-> Die laaste 4 grepe van daardie objekte word gebruik om oorlope op te spoor.
+> Die laaste 4 grepe van daardie voorwerpe word gebruik om oorlope op te spoor.
 
-### Draadplaaslike veranderlikes (TLV)
+### <span class="translation-source-anchor" id="thread-local-variables-tlv"></span>Draadplaaslike veranderlikes (TLV)
 
-**Draadplaaslike veranderlikes (TLV)** word in Mach-O-lêers (die formaat vir uitvoerbare lêers in macOS) gebruik om veranderlikes te verklaar wat spesifiek vir **elke thread** in ’n multithread-toepassing is. Dit verseker dat elke thread sy eie afsonderlike instansie van ’n veranderlike het, wat ’n manier bied om konflik te vermy en data-integriteit te handhaaf sonder die behoefte aan eksplisiete sinchronisasiemeganismes soos mutexes.
+**Draadplaaslike veranderlikes (TLV)** word in die konteks van Mach-O-lêers (die formaat vir uitvoerbare lêers in macOS) gebruik om veranderlikes te verklaar wat spesifiek vir **elke draad** in ’n multithread-toepassing is. Dit verseker dat elke draad sy eie afsonderlike instansie van ’n veranderlike het, en bied ’n manier om konflik te vermy en data-integriteit te handhaaf sonder eksplisiete sinchronisasiemeganismes soos mutexes.
 
-In C en verwante tale kan jy ’n draadplaaslike veranderlike met die **`__thread`**-sleutelwoord verklaar. So werk dit in jou voorbeeld:
+In C en verwante tale kan jy ’n draadplaaslike veranderlike verklaar deur die sleutelwoord **`__thread`** te gebruik. So werk dit in jou voorbeeld:
 
 ```c
 cCopy code__thread int tlv_var;
@@ -104,265 +104,265 @@ void main (int argc, char **argv){
 }
 ```
 
-Hierdie kodebrokkie definieer `tlv_var` as ’n thread-local-veranderlike. Elke thread wat hierdie kode uitvoer, het sy eie `tlv_var`, en veranderinge wat een thread aan `tlv_var` maak, beïnvloed nie `tlv_var` in ’n ander thread nie.
+Hierdie kodebrokkie definieer `tlv_var` as ’n draadplaaslike veranderlike. Elke draad wat hierdie kode uitvoer, sal sy eie `tlv_var` hê, en veranderinge wat een draad aan `tlv_var` maak, sal nie `tlv_var` in ’n ander draad beïnvloed nie.
 
-In die Mach-O-binêre lêer word die data wat met thread-local-veranderlikes verband hou, in spesifieke afdelings georganiseer:
+In die Mach-O-binêre lêer word die data wat met draadplaaslike veranderlikes verband hou, in spesifieke afdelings georganiseer:
 
-- **`__DATA.__thread_vars`**: Hierdie afdeling bevat metadata oor die thread-local-veranderlikes, soos hul tipes en initialiseringstatus.
-- **`__DATA.__thread_bss`**: Hierdie afdeling word gebruik vir thread-local-veranderlikes wat nie uitdruklik geïnisialiseer is nie. Dit is ’n deel van die geheue wat vir data gereserveer is wat met nulle geïnisialiseer word.
+- **`__DATA.__thread_vars`**: Hierdie afdeling bevat metadata oor die draadplaaslike veranderlikes, soos hul tipes en initialiseringstatus.
+- **`__DATA.__thread_bss`**: Hierdie afdeling word gebruik vir draadplaaslike veranderlikes wat nie eksplisiet geïnitialiseer is nie. Dit is ’n deel van die geheue wat vir data wat met nulle geïnitialiseer is, gereserveer word.
 
-Mach-O bied ook ’n spesifieke API genaamd **`tlv_atexit`** om thread-local-veranderlikes te bestuur wanneer ’n thread eindig. Met hierdie API kan jy **destructors registreer**—spesiale funksies wat thread-local-data opruim wanneer ’n thread beëindig word.
+Mach-O bied ook ’n spesifieke API genaamd **`tlv_atexit`** om draadplaaslike veranderlikes te bestuur wanneer ’n draad afsluit. Met hierdie API kan jy **destruktors registreer**—spesiale funksies wat draadplaaslike data opruim wanneer ’n draad beëindig word.
 
-### Threadprioriteite
+### <span class="translation-source-anchor" id="threading-priorities"></span>Draadprioriteite
 
-Om threadprioriteite te verstaan, moet jy kyk na hoe die bedryfstelsel besluit watter threads en wanneer uitgevoer word. Hierdie besluit word beïnvloed deur die prioriteitsvlak wat aan elke thread toegeken is. In macOS en Unix-agtige stelsels word dit bestuur met konsepte soos `nice`, `renice` en Quality of Service (QoS)-klasse.
+Om draadprioriteite te verstaan, moet ’n mens kyk na hoe die bedryfstelsel besluit watter drade om te laat loop en wanneer. Hierdie besluit word beïnvloed deur die prioriteitsvlak wat aan elke draad toegeken is. In macOS- en Unix-agtige stelsels word dit hanteer met konsepte soos `nice`, `renice` en Quality of Service (QoS)-klasse.
 
-#### Nice en Renice
+#### <span class="translation-source-anchor" id="nice-and-renice"></span>Nice en Renice
 
-1. **Nice:**
-   - Die `nice`-waarde van ’n proses is ’n getal wat die prioriteit daarvan beïnvloed. Elke proses het ’n nice-waarde tussen -20 (die hoogste prioriteit) en 19 (die laagste prioriteit). Die verstek-nice-waarde wanneer ’n proses geskep word, is gewoonlik 0.
-   - ’n Laer nice-waarde (nader aan -20) maak ’n proses meer “selfsugtig” en gee dit meer CPU-tyd as ander prosesse met hoër nice-waardes.
-2. **Renice:**
-   - `renice` is ’n opdrag waarmee die nice-waarde van ’n proses wat reeds loop, verander kan word. Dit kan gebruik word om die prioriteit van prosesse dinamies aan te pas, en hul CPU-tydtoekenning te verhoog of te verlaag op grond van nuwe nice-waardes.
-   - As ’n proses byvoorbeeld tydelik meer CPU-hulpbronne benodig, kan jy sy nice-waarde met `renice` verlaag.
+1. **Mooi:**
+   - Die `nice`-waarde van ’n proses is ’n getal wat die prioriteit daarvan beïnvloed. Elke proses het ’n nice-waarde wat wissel van -20 (die hoogste prioriteit) tot 19 (die laagste prioriteit). Die verstekwaarde vir nice wanneer ’n proses geskep word, is gewoonlik 0.
+   - ’n Laer nice-waarde (nader aan -20) maak ’n proses meer “selfsugtig” en gee dit meer SVE-tyd as ander prosesse met hoër nice-waardes.
+2. **Stel weer die prioriteit in:**
+   - `renice` is ’n opdrag wat gebruik word om die nice-waarde van ’n proses wat reeds loop, te verander. Dit kan gebruik word om die prioriteit van prosesse dinamies aan te pas deur hul SVE-tydtoewysing te verhoog of te verlaag op grond van nuwe nice-waardes.
+   - As ’n proses byvoorbeeld tydelik meer SVE-hulpbronne benodig, kan jy sy nice-waarde met `renice` verlaag.
 
-#### Quality of Service (QoS)-klasse
+#### <span class="translation-source-anchor" id="quality-of-service-qos-classes"></span>Quality of Service (QoS)-klasse
 
-QoS-klasse is ’n meer moderne benadering tot die bestuur van threadprioriteite, veral in stelsels soos macOS wat **Grand Central Dispatch (GCD)** ondersteun. Met QoS-klasse kan ontwikkelaars werk **kategoriseer** volgens die belangrikheid of dringendheid daarvan. macOS bestuur threadprioritisering outomaties op grond van hierdie QoS-klasse:
+QoS-klasse is ’n meer moderne benadering tot die hantering van draadprioriteite, veral in stelsels soos macOS wat **Grand Central Dispatch (GCD)** ondersteun. QoS-klasse stel ontwikkelaars in staat om werk volgens die belangrikheid of dringendheid daarvan in verskillende vlakke te **kategoriseer** . macOS bestuur draadprioritisering outomaties op grond van hierdie QoS-klasse:
 
-1. **User Interactive:**
-   - Hierdie klas is vir take wat tans met die gebruiker in wisselwerking is, of onmiddellike resultate vereis om ’n goeie gebruikerservaring te bied. Hierdie take kry die hoogste prioriteit om die koppelvlak responsief te hou (bv. animasies of gebeurtenishantering).
-2. **User Initiated:**
-   - Take wat die gebruiker begin en waarvoor hulle onmiddellike resultate verwag, soos om ’n dokument oop te maak of ’n knoppie te klik wat berekeninge vereis. Hierdie take het ’n hoë prioriteit, maar laer as user interactive.
-3. **Utility:**
-   - Hierdie take loop lank en wys gewoonlik ’n vorderingsaanwyser (bv. om lêers af te laai of data in te voer). Hulle het ’n laer prioriteit as take wat deur die gebruiker begin is, en hoef nie onmiddellik klaar te wees nie.
-4. **Background:**
+1. **Gebruikerinteraktief:**
+   - Hierdie klas is vir take wat tans met die gebruiker in wisselwerking is of onmiddellike resultate vereis om ’n goeie gebruikerservaring te bied. Hierdie take kry die hoogste prioriteit om die koppelvlak responsief te hou (bv. animasies of gebeurtenishantering).
+2. **Gebruikergeïnisieer:**
+   - Take wat die gebruiker begin en waarvoor onmiddellike resultate verwag word, soos om ’n dokument oop te maak of ’n knoppie te klik wat berekeninge vereis. Dit geniet hoë prioriteit, maar is minder prioritêr as gebruikerinteraktiewe take.
+3. **Nutswerk:**
+   - Hierdie take loop lank en vertoon gewoonlik ’n vorderingsaanwyser (bv. die aflaai van lêers of die invoer van data). Hulle het ’n laer prioriteit as gebruiker-geïnisieerde take en hoef nie onmiddellik voltooi te word nie.
+4. **Agtergrond:**
    - Hierdie klas is vir take wat in die agtergrond loop en nie vir die gebruiker sigbaar is nie. Dit kan take soos indeksering, sinkronisering of rugsteun insluit. Hulle het die laagste prioriteit en minimale impak op stelselwerkverrigting.
 
-Met QoS-klasse hoef ontwikkelaars nie die presiese prioriteitsgetalle te bestuur nie; hulle kan eerder op die aard van die taak fokus, waarna die stelsel die CPU-hulpbronne dienooreenkomstig optimaliseer.
+Deur QoS-klasse te gebruik, hoef ontwikkelaars nie die presiese prioriteitsgetalle te bestuur nie, maar kan hulle eerder op die aard van die taak fokus; die stelsel optimaliseer dan die SVE-hulpbronne dienooreenkomstig.
 
-Daar is ook verskillende **thread-skeduleringsbeleide** wat ’n stel skeduleringsparameters spesifiseer wat die skeduleerder in ag sal neem. Dit kan met `thread_policy_[set/get]` gedoen word. Dit kan nuttig wees in race condition-aanvalle.
+Daar is ook verskillende **draadskeduleringsbeleide** wat ’n stel skeduleringsparameters spesifiseer wat die skeduleerder in ag sal neem. Dit kan met `thread_policy_[set/get]` gedoen word. Dit kan nuttig wees in aanvalle wat wedrentoestande uitbuit.
 
-## Misbruik van macOS-prosesse
+## <span class="translation-source-anchor" id="macos-process-abuse-1"></span>Misbruik van macOS-prosesse
 
-macOS bied baie meganismes waarmee **prosesse kan interaksie hê, kommunikeer en data deel**. Hoewel hierdie meganismes noodsaaklik is vir normale stelselwerking, kan aanvallers dit misbruik vir injection, kode-uitvoering of datatoegang.
+macOS bied baie meganismes waardeur **prosesse kan wisselwerk, kommunikeer en data deel**. Hoewel hierdie meganismes noodsaaklik is vir normale stelselwerking, kan aanvallers dit misbruik vir inspuiting, kode-uitvoering of datatoegang.
 
-### Library Injection
+### <span class="translation-source-anchor" id="library-injection"></span>Biblioteekinspuiting
 
-Library Injection is ’n tegniek waar ’n aanvaller **’n proses dwing om ’n kwaadwillige library te laai**. Sodra dit geïnjekteer is, loop die library binne die konteks van die teikenproses, wat die aanvaller dieselfde toestemmings en toegang as die proses gee.
+Biblioteekinspuiting is ’n tegniek waar ’n aanvaller **’n proses dwing om ’n kwaadwillige biblioteek te laai**. Nadat dit ingespuit is, loop die biblioteek binne die konteks van die teikenproses en gee dit die aanvaller dieselfde toestemmings en toegang as die proses.
 
 
 {{#ref}}
 macos-library-injection/
 {{#endref}}
 
-### Reflective Mach-O Loading
+### <span class="translation-source-anchor" id="reflective-mach-o-loading"></span>Reflektiewe Mach-O-laai
 
 {{#ref}}
 reflective-mach-o-loading.md
 {{#endref}}
 
-### Function Hooking
+### <span class="translation-source-anchor" id="function-hooking"></span>Funksiehaakwerk
 
-Function Hooking behels die **onderskep van funksie-oproepe** of boodskappe binne sagtewarekode. Deur funksies te hook, kan ’n aanvaller die gedrag van ’n proses **verander**, sensitiewe data waarneem of selfs beheer oor die uitvoeringsvloei verkry.
+Funksiehaakwerk behels **die onderskepping van funksie-oproepe** of boodskappe binne sagtewarekode. Deur funksies te haak, kan ’n aanvaller **die gedrag verander** van ’n proses, sensitiewe data waarneem, of selfs beheer oor die uitvoeringsvloei verkry.
 
 
 {{#ref}}
 macos-function-hooking.md
 {{#endref}}
 
-### ARM64/ARM64e Call-Stack Spoofing
+### <span class="translation-source-anchor" id="arm64arm64e-call-stack-spoofing"></span>ARM64/ARM64e-oproepstapelvervalsing
 
-Hierdie bladsy dek ARM64-unwind-metadata, arm64e PAC-beperkings en sintetiese oproepkettings.
+Hierdie bladsy behandel ARM64-ontwindmetadata, arm64e-PAC-beperkings en sintetiese oproepkettings.
 
 {{#ref}}
 arm64-arm64e-call-stack-spoofing.md
 {{#endref}}
 
-### Inter Process Communication
+### <span class="translation-source-anchor" id="inter-process-communication"></span>Interproseskommunikasie
 
-Inter Process Communication (IPC) verwys na verskillende metodes waarmee afsonderlike prosesse **data deel en uitruil**. Hoewel IPC vir baie wettige toepassings noodsaaklik is, kan dit ook misbruik word om proses-isolasie te ondermyn, sensitiewe inligting te lek of ongemagtigde handelinge uit te voer.
+Interproseskommunikasie (IPC) verwys na verskillende metodes waardeur afsonderlike prosesse **data deel en uitruil**. Hoewel IPC fundamenteel is vir baie wettige toepassings, kan dit ook misbruik word om proses-isolasie te ondermyn, sensitiewe inligting te laat uitlek of ongemagtigde handelinge uit te voer.
 
 
 {{#ref}}
 macos-ipc-inter-process-communication/
 {{#endref}}
 
-### Electron Applications Injection
+### <span class="translation-source-anchor" id="electron-applications-injection"></span>Inspuiting in Electron-toepassings
 
-Electron-toepassings wat met spesifieke omgewingsveranderlikes uitgevoer word, kan kwesbaar wees vir proses-injection:
+Electron-toepassings wat met spesifieke omgewingsveranderlikes uitgevoer word, kan kwesbaar wees vir prosesinspuiting:
 
 
 {{#ref}}
 macos-electron-applications-injection.md
 {{#endref}}
 
-### Chromium Injection
+### <span class="translation-source-anchor" id="chromium-injection"></span>Chromium-inspuiting
 
-Dit is moontlik om die vlae `--load-extension` en `--use-fake-ui-for-media-stream` te gebruik om ’n **man in the browser-aanval** uit te voer, wat dit moontlik maak om toetsaanslae, verkeer en koekies te steel, scripts in bladsye te injecteer, ens.:
+Dit is moontlik om die vlae `--load-extension` en `--use-fake-ui-for-media-stream` te gebruik om ’n **man-in-die-blaaier-aanval** uit te voer, wat dit moontlik maak om toetsaanslae, verkeer en koekies te steel en skrifte in bladsye in te spuit...:
 
 
 {{#ref}}
 macos-chromium-injection.md
 {{#endref}}
 
-### Dirty NIB
+### <span class="translation-source-anchor" id="dirty-nib"></span>Vuil NIB
 
-NIB-lêers **definieer gebruikerskoppelvlakelemente (UI)** en hul interaksies binne ’n toepassing. Hulle kan egter **willekeurige opdragte uitvoer**, en **Gatekeeper keer nie dat ’n reeds uitgevoerde toepassing weer uitgevoer word** as ’n **NIB-lêer gewysig is**. Daarom kan hulle gebruik word om willekeurige programme willekeurige opdragte te laat uitvoer:
+NIB-lêers **definieer gebruikerskoppelvlak-elemente** en hul interaksies binne ’n toepassing. Hulle kan egter **willekeurige opdragte uitvoer** , en **Gatekeeper keer nie** dat ’n reeds uitgevoerde toepassing weer uitgevoer word as ’n **NIB-lêer gewysig word** nie. Daarom kan hulle gebruik word om willekeurige programme willekeurige opdragte te laat uitvoer:
 
 
 {{#ref}}
 macos-dirty-nib.md
 {{#endref}}
 
-### Java Applications Injection
+### <span class="translation-source-anchor" id="java-applications-injection"></span>Inspuiting in Java-toepassings
 
-Dit is moontlik om JVM-opsies deur **`_JAVA_OPTIONS`**, **`JAVA_TOOL_OPTIONS`** of **`JDK_JAVA_OPTIONS`** te injecteer en ’n Java- of native agent te laai voordat die toepassing begin.
+Dit is moontlik om JVM-opsies in te spuit deur **`_JAVA_OPTIONS`**, **`JAVA_TOOL_OPTIONS`** of **`JDK_JAVA_OPTIONS`** en ’n Java- of inheemse agent te laai voordat die toepassing begin.
 
 
 {{#ref}}
 macos-java-apps-injection.md
 {{#endref}}
 
-### Node.js Injection
+### <span class="translation-source-anchor" id="nodejs-injection"></span>Node.js-inspuiting
 
-**`NODE_OPTIONS`** laai aanvaller-JavaScript vooraf met `--require` (lêer) of `--import data:text/javascript,…` (lêerloos, Node ≥ 20.6); **`NODE_REPL_EXTERNAL_MODULE`** laai ’n module in ’n interaktiewe REPL, en **`ELECTRON_RUN_AS_NODE`** aktiveer dit alles weer op Electron-binêre lêers.
+**`NODE_OPTIONS`** laai aanvaller-JavaScript vooraf deur middel van `--require` (lêer) of `--import data:text/javascript,…` (sonder lêer, Node ≥ 20.6); **`NODE_REPL_EXTERNAL_MODULE`** laai ’n module in ’n interaktiewe REPL, en **`ELECTRON_RUN_AS_NODE`** aktiveer dit alles weer op Electron-binêre lêers.
 
 {{#ref}}
 macos-nodejs-applications-injection.md
 {{#endref}}
 
-### .Net Applications Injection
+### <span class="translation-source-anchor" id="net-applications-injection"></span>.Net-toepassingsinspuiting
 
-Dit is moontlik om kode in .NET-toepassings te injecteer met **`DOTNET_STARTUP_HOOKS`** voor `Main`, of deur die .NET-ontfoutingsfunksionaliteit te misbruik wanneer die nodige voorvereistes aanwesig is.
+Dit is moontlik om kode in .NET-toepassings in te spuit deur **`DOTNET_STARTUP_HOOKS`** voor `Main`, of deur die .NET-ontfoutingsfunksionaliteit te misbruik wanneer aan die voorvereistes daarvoor voldoen word.
 
 
 {{#ref}}
 macos-.net-applications-injection.md
 {{#endref}}
 
-### Shell Injection
+### <span class="translation-source-anchor" id="shell-injection"></span>Dop van dop-inspuiting
 
-Nie-interaktiewe Bash lees **`BASH_ENV`**; interaktiewe POSIX-shells lees **`ENV`**; zsh lees **`$ZDOTDIR/.zshenv`**; en fish lees konfigurasie onder **`XDG_CONFIG_HOME`** of **`XDG_DATA_DIRS`**. Elkeen kan ’n beheerde opstartlêer uitvoer voordat die bedoelde opdrag loop. Bash voer ook ’n command substitution uit wat in **`PS4`** geplaas is wanneer xtrace geaktiveer is (bv. oorgeërfde **`SHELLOPTS=xtrace`**):
+Nie-interaktiewe Bash lees **`BASH_ENV`**; interaktiewe POSIX-skulpe lees **`ENV`**; zsh lees **`$ZDOTDIR/.zshenv`**; en fish lees konfigurasie onder **`XDG_CONFIG_HOME`** of **`XDG_DATA_DIRS`**. Elkeen kan ’n beheerde opstartlêer uitvoer voordat die bedoelde opdrag uitgevoer word. Bash voer ook ’n opdragvervanging in **`PS4`** uit wanneer xtrace geaktiveer is (bv. oorgeërfde **`SHELLOPTS=xtrace`**):
 
 {{#ref}}
 macos-bash-applications-injection.md
 {{#endref}}
 
-### Shell stdin command smuggling
+### <span class="translation-source-anchor" id="shell-stdin-command-smuggling"></span>Dop-stdin-opdraginsmokkelary
 
-Wanneer `/bin/zsh -s` begin word, lees die shell ’n program vanaf standaardinvoer. ’n Downloader wat dus ’n onbetroubare gestruktureerde dokument na die child se stdin kopieer sonder om dit eers te ontleed, het die hele dokument in shell-bronkode verander. Een waargenome loader het ’n openbare iCalendar-lêer reël vir reël deur ’n anonieme pyp gevoer. Die kalender-metadata het as opdragte misluk, maar zsh het voortgegaan totdat dit uitvoerbare reëls ná `DESCRIPTION:` bereik het. Dié reëls het die volgende toepassingsbundel afgelaai en begin. Die draer se verwagte inhoudtipe en betroubare hosting het dit nie veilig gemaak nie; die gevaarlike grens was dat die grepe daarvan aan ’n interpreter deurgegee is.<sup>[[5]](#references)</sup>
+As jy `/bin/zsh -s` begin, lees die dop ’n program vanaf standaardinvoer. Daarom verander ’n aflaaier wat ’n onbetroubare gestruktureerde dokument na die kindproses se stdin kopieer sonder om dit eers te ontleed, die hele dokument in dopbronkode. Een waargenome laaier het ’n openbare iCalendar-lêer reël vir reël deur ’n anonieme pyp gevoer. Kalendermetadata het as opdragte misluk, maar zsh het voortgegaan totdat dit uitvoerbare reëls bereik het wat ná `DESCRIPTION:` geplaas is. Daardie reëls het die volgende toepassingsbundel afgelaai en begin. Die draer se verwagte inhoudstipe en betroubare gasheer het dit nie veilig gemaak nie; die gevaarlike grens was om die grepe aan ’n tolk deur te gee.<sup>[[5]](#references)</sup>
 
-Verwante fases word gedek in [Mach-O overlays](../macos-files-folders-and-binaries/universal-binaries-and-mach-o-format.md), [Gatekeeper and quarantine](../macos-security-protections/macos-gatekeeper.md), en [macOS auto-start locations](../../macos-auto-start-locations.md).
+Verwante stadiums word behandel in [Mach-O-oorleggings](../macos-files-folders-and-binaries/universal-binaries-and-mach-o-format.md), [Gatekeeper en kwarantyn](../macos-security-protections/macos-gatekeeper.md), en [macOS-outomatiese beginliggings](../../macos-auto-start-locations.md).
 
-### PHP Injection
+### <span class="translation-source-anchor" id="php-injection"></span>PHP-inspuiting
 
-**`PHPRC`** of **`PHP_INI_SCAN_DIR`** kan beheerde PHP-konfigurasie laai waarvan **`auto_prepend_file`** uitgevoer word voordat die teikenscript begin.
+**`PHPRC`** of **`PHP_INI_SCAN_DIR`** kan beheerde PHP-konfigurasie laai waarvan **`auto_prepend_file`** uitgevoer word voordat die teikenskrip begin.
 
-[PHP configuration and `auto_prepend_file` startup injection](macos-interpreter-startup-file-injection.md#php-startup-configuration).
+[PHP-konfigurasie en opstartinspuiting met `auto_prepend_file`](macos-interpreter-startup-file-injection.md#php-startup-configuration).
 
-### Lua Injection
+### <span class="translation-source-anchor" id="lua-injection"></span>Lua-inspuiting
 
-Die selfstandige Lua-interpreter voer kode of ’n `@file` vanaf **`LUA_INIT`** (of die weergawe-spesifieke variant daarvan) uit voordat die teikenscript verwerk word.
+Die selfstandige Lua-tolk voer kode of ’n `@file` uit **`LUA_INIT`** (of sy weergawe-spesifieke variant) uit voordat die teikenskrip verwerk word.
 
-[Lua `LUA_INIT` startup injection (file and inline code)](macos-interpreter-startup-file-injection.md#lua-startup-code).
+[Lua-opstartinspuiting met `LUA_INIT` (lêer en ingeslote kode)](macos-interpreter-startup-file-injection.md#lua-startup-code).
 
-### R Injection
+### <span class="translation-source-anchor" id="r-injection"></span>R-inspuiting
 
-**`R_PROFILE_USER`** en **`R_PROFILE`** herlei na opstartprofiele wat R-kode bevat. **`R_DEFAULT_PACKAGES`** / **`R_SCRIPT_DEFAULT_PACKAGES`**, tesame met ’n R-biblioteekpad, kan eerder ’n geïnstalleerde pakket outomaties laai.
+**`R_PROFILE_USER`** en **`R_PROFILE`** herlei na opstartprofiele wat R-kode bevat. **`R_DEFAULT_PACKAGES`** / **`R_SCRIPT_DEFAULT_PACKAGES`** kan saam met ’n R-biblioteekpad eerder ’n geïnstalleerde pakket outomaties laai.
 
-[R startup profiles and package loading](macos-interpreter-startup-file-injection.md#r-startup-profiles-and-package-loading)
+[R-opstartprofiele en pakketlaai](macos-interpreter-startup-file-injection.md#r-startup-profiles-and-package-loading)
 
-### Julia Injection
+### <span class="translation-source-anchor" id="julia-injection"></span>Julia-inspuiting
 
-**`JULIA_DEPOT_PATH`** herlei na die depot waarvan `config/startup.jl` outomaties uitgevoer word.
+**`JULIA_DEPOT_PATH`** herlei die depot waarvan `config/startup.jl` outomaties uitgevoer word.
 
-[Julia `JULIA_DEPOT_PATH` and `startup.jl` injection](macos-interpreter-startup-file-injection.md#julia-startup-depot).
+[Julia `JULIA_DEPOT_PATH` en `startup.jl`-inspuiting](macos-interpreter-startup-file-injection.md#julia-startup-depot).
 
-### Erlang and Elixir Injection
+### <span class="translation-source-anchor" id="erlang-and-elixir-injection"></span>Erlang- en Elixir-inspuiting
 
-**`ERL_AFLAGS`**, **`ERL_FLAGS`** of **`ERL_ZFLAGS`** kan ’n Erlang VM **`-eval`**-uitdrukking injecteer sonder dat ’n payload-lêer nodig is; Elixir-werkladings begin gewoonlik dieselfde VM.
+**`ERL_AFLAGS`**, **`ERL_FLAGS`** of **`ERL_ZFLAGS`** kan ’n Erlang-VM-**`-eval`** -uitdrukking inspuit sonder dat ’n loonvraglêer nodig is ; Elixir-werkladings begin dikwels dieselfde VM.
 
-[Erlang/Elixir VM flag injection](macos-interpreter-startup-file-injection.md#erlang-and-elixir-vm-flags)
+[Erlang-/Elixir-VM-vlaginspuiting](macos-interpreter-startup-file-injection.md#erlang-and-elixir-vm-flags)
 
-### GNU Octave Injection
+### <span class="translation-source-anchor" id="gnu-octave-injection"></span>GNU Octave-inspuiting
 
-**`OCTAVE_SITE_INITFILE`** en **`OCTAVE_VERSION_INITFILE`** herlei na Octave-opstartscripts.
+**`OCTAVE_SITE_INITFILE`** en **`OCTAVE_VERSION_INITFILE`** herlei Octave-opstartskripte.
 
-[GNU Octave startup-file injection](macos-interpreter-startup-file-injection.md#gnu-octave-startup-files).
+[GNU Octave-opstartlêerinspuiting](macos-interpreter-startup-file-injection.md#gnu-octave-startup-files).
 
-### PowerShell Injection
+### <span class="translation-source-anchor" id="powershell-injection"></span>PowerShell-inspuiting
 
-`pwsh` is ’n kruisplatform-.NET-toepassing, dus kan verskeie omgewingsveranderlikes kode-uitvoering voor die opdrag moontlik maak: **`XDG_CONFIG_HOME`** herlei na die profielscripts wat by opstart loop, **`PSModulePath`** kaap outomatiese modulelaaiing (’n geplante `.psm1` loop wanneer dit ingevoer word en kan ingeboude cmdlets oorskadu), en die .NET-veranderlikes **`CORECLR_PROFILER`**/**`COR_PROFILER`** en **`DOTNET_STARTUP_HOOKS`** laai aanvallerskode in die proses voordat `Main` begin.
+`pwsh` is ’n kruisplatform-.NET-toepassing, dus maak verskeie omgewingsveranderlikes uitvoering vóór die opdrag moontlik: **`XDG_CONFIG_HOME`** herlei die profielskripte wat tydens opstart loop, **`PSModulePath`** kaap die outomatiese laai van modules (’n geplante `.psm1` loop tydens invoer en kan ingeboude cmdlets oorskadu), en die .NET-veranderlikes **`CORECLR_PROFILER`**/**`COR_PROFILER`** en **`DOTNET_STARTUP_HOOKS`** laai aanvallerskode in die proses voordat `Main` begin.
 
 {{#ref}}
 macos-powershell-applications-injection.md
 {{#endref}}
 
-### Perl Injection
+### <span class="translation-source-anchor" id="perl-injection"></span>Perl-inspuiting
 
-Kyk na verskillende opsies om ’n Perl-script willekeurige kode te laat uitvoer in:
+Kyk na verskillende maniere om ’n Perl-skrip arbitrêre kode te laat uitvoer in:
 
 
 {{#ref}}
 macos-perl-applications-injection.md
 {{#endref}}
 
-### Ruby Injection
+### <span class="translation-source-anchor" id="ruby-injection"></span>Ruby-inspuiting
 
-Dit is ook moontlik om Ruby-omgewingsveranderlikes (**`RUBYOPT`**, **`RUBYLIB`**) te misbruik om willekeurige scripts willekeurige kode te laat uitvoer:
+Dit is ook moontlik om Ruby-omgewingsveranderlikes (**`RUBYOPT`**, **`RUBYLIB`**) te misbruik om arbitrêre skripte arbitrêre kode te laat uitvoer:
 
 
-[Ruby `RUBYOPT`/`RUBYLIB` loader options](macos-interpreter-startup-file-injection.md#ruby-loader-options)
+[Ruby-laaieropsies `RUBYOPT`/`RUBYLIB`](macos-interpreter-startup-file-injection.md#ruby-loader-options)
 
-### Python Injection
+### <span class="translation-source-anchor" id="python-injection"></span>Python-inspuiting
 
-Die standaardbiblioteekketting **`PYTHONWARNINGS`** en **`BROWSER`** kan ’n opdrag uitvoer tydens die ontleding van waarskuwingsfilters. ’n Lêergebaseerde alternatief plaas `sitecustomize.py` op **`PYTHONPATH`**, sodat normale `site`-initialisering dit invoer voordat die teikenscript begin. **`PYTHONBREAKPOINT`** voer ’n gekose callable/module uit wanneer die kode `breakpoint()` bereik.
+Die standaardbiblioteek-ketting **`PYTHONWARNINGS`** en **`BROWSER`** kan ’n opdrag uitvoer tydens die ontleding van waarskuwingsfilters. ’n Lêergebaseerde alternatief plaas `sitecustomize.py` op **`PYTHONPATH`** , sodat normale `site`-initialisering dit invoer voordat die teikenskrip begin. **`PYTHONBREAKPOINT`** voer ’n gekose oproepbare funksie/module uit wanneer die kode `breakpoint()` bereik.
 
-Op CPython 3.13 en nuwer kan **`PYTHONINSPECT`** ook ’n **`PYTHONSTARTUP`**-lêer ná ’n script uitvoer wanneer sy PyREPL op ’n terminaal begin.<sup>[[6]](#references)</sup>
+Op CPython 3.13+, kan **`PYTHONINSPECT`** ook ’n **`PYTHONSTARTUP`** -lêer uitvoer nadat ’n skrip klaar is, wanneer sy PyREPL op ’n terminaal begin.<sup>[[6]](#references)</sup>
 
-Let daarop dat uitvoerbare lêers wat met **`pyinstaller`** saamgestel is, nie hierdie omgewingsveranderlikes gebruik nie, selfs wanneer hulle ’n ingebedde Python gebruik.
+Let daarop dat uitvoerbare lêers wat met **`pyinstaller`** saamgestel is, nie hierdie omgewingsveranderlikes gebruik nie, selfs al loop hulle met ’n ingebedde Python.
 
 {{#ref}}
 macos-python-applications-injection.md
 {{#endref}}
 
-### Vim/Neovim Injection
+### <span class="translation-source-anchor" id="vimneovim-injection"></span>Vim-/Neovim-inspuiting
 
-**`VIMINIT`** (en sy terugvalopsie `EXINIT`) word as Ex-opdragte uitgevoer tydens normale opstart, dus lei `:!cmd` / `:call system(...)` tot kode-uitvoering wanneer ’n slagoffer Vim/Neovim met ’n beheerde omgewing oopmaak:
+**`VIMINIT`** (en die `EXINIT`-terugvalopsie) word tydens ’n normale opstart as Ex-opdragte uitgevoer, dus lei `:!cmd` / `:call system(...)` tot kode-uitvoering wanneer ’n slagoffer Vim/Neovim met ’n beheerde omgewing oopmaak:
 
 {{#ref}}
 macos-vim-applications-injection.md
 {{#endref}}
 
-Afsonderlik installeer Homebrew Python dikwels onder `/opt/homebrew`, waar lede van die plaaslike `admin`-groep moontlik die launcher kan vervang. Dit is ’n kaping van ’n skryfbare binêre lêer, nie injection via ’n omgewingsveranderlike nie; verifieer eienaarskap en ACL’s voordat jy dit as uitbuitbaar beskou.
+Homebrew installeer Python dikwels onder `/opt/homebrew`, waar lede van die plaaslike `admin`-groep moontlik die lanseerder kan vervang. Dit is ’n kaping van ’n skryfbare binêre lêer, nie inspuiting via omgewingsveranderlikes nie; verifieer eienaarskap en ACL’s voordat jy dit as uitbuitbaar beskou.
 
 
-## Opsporing
+## <span class="translation-source-anchor" id="detection"></span>Opsporing
 
-### Shield
+### <span class="translation-source-anchor" id="shield"></span>Skild
 
-[**Shield**](https://github.com/theevilbit/Shield) is ’n oopbron-toepassing wat op **EndpointSecurity** gebaseer is en proses-injection opspoor en blokkeer. Dit is ’n goeie verwysing vir seine wat via Endpoint Security waarneembaar is, aangesien dit waarsku oor:<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup>
+[**Shield**](https://github.com/theevilbit/Shield) is ’n oopbron-toepassing wat op **EndpointSecurity** gebaseer is en prosesinspuiting opspoor en blokkeer. Dit is ’n goeie verwysing na die seine wat via Endpoint Security waarneembaar is, aangesien dit waarsku oor:<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup>
 
-- **Injection-omgewingsveranderlikes** tydens prosesuitvoering: `DYLD_INSERT_LIBRARIES`, `CFNETWORK_LIBRARY_PATH`, `RAWCAMERA_BUNDLE_PATH` en `ELECTRON_RUN_AS_NODE`.
-- **`task_for_pid`**-oproepe — een proses wat ’n ander se taakpoort versoek, wat ’n voorvereiste is om daarin te injecteer.
+- **Inspuiting-omgewingsveranderlikes** tydens prosesuitvoering: `DYLD_INSERT_LIBRARIES`, `CFNETWORK_LIBRARY_PATH`, `RAWCAMERA_BUNDLE_PATH` en `ELECTRON_RUN_AS_NODE`.
+- **`task_for_pid`** -aanroepe — een proses wat ’n ander se taakpoort aanvra, wat ’n voorvereiste is om kode daarin in te spuit.
 - **Electron-ontfoutingsargumente** — `--inspect`, `--inspect-brk` en `--remote-debugging-port`, wat ’n Electron-toepassing in ontfoutingsmodus begin en enigiemand toelaat om daaraan te koppel en kode daarin uit te voer.<sup>[[3]](#references)</sup>
-- **Skep van symlinks/hardlinks oor voorregvlakke heen** — die klassieke primitief: “plaas ’n skakel as ’n gewone gebruiker en laat dit na ’n bevoorregte ligging wys”. Let daarop dat **symlinks opgespoor kan word, maar nie geblokkeer kan word nie**: EndpointSecurity stel nie die skakelbestemming bloot voordat dit geskep word nie.
+- **Skep van simboliese/harde skakels oor voorregvlakke heen** — die klassieke primitief: “skep ’n skakel as ’n gewone gebruiker en laat dit na ’n bevoorregte ligging wys”. Let daarop dat **simboliese skakels opgespoor, maar nie geblokkeer kan word nie**: EndpointSecurity stel nie die skakelbestemming bloot voordat dit geskep is nie.
 
-### Oproepe deur ander prosesse
+### <span class="translation-source-anchor" id="calls-made-by-other-processes"></span>Aanroepe deur ander prosesse
 
-In [**this blog post**](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html) kan jy lees hoe die funksie **`task_name_for_pid`** gebruik kan word om inligting te kry oor ander **prosesse wat kode in ’n proses injecteer**, en daarna inligting oor daardie ander proses te bekom.<sup>[[4]](#references)</sup>
+In [**hierdie blogplasing**](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html) kan jy vind hoe dit moontlik is om die funksie **`task_name_for_pid`** te gebruik om inligting oor ander **prosesse wat kode in ’n proses inspuit** te kry, en dan inligting oor daardie ander proses te bekom.<sup>[[4]](#references)</sup>
 
-Let daarop dat jy **dieselfde uid** moet hê as die gebruiker wat die proses uitvoer, of **root** moet wees, om daardie funksie aan te roep (en dit gee inligting oor die proses terug, nie ’n manier om kode te injecteer nie).
+Let daarop dat jy **dieselfde uid** as die een wat die proses uitvoer, of **root** moet wees om daardie funksie aan te roep (en dit gee inligting oor die proses terug, nie ’n manier om kode in te spuit nie).
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
-- [1] [Shield — oopbron-macOS-opsporing van proses-injection (GitHub)](https://github.com/theevilbit/Shield)
+- [1] [Shield — oopbron-opsporing van macOS-prosesinspuiting (GitHub)](https://github.com/theevilbit/Shield)
 - [2] [Apple Developer — EndpointSecurity-raamwerk](https://developer.apple.com/documentation/endpointsecurity)
-- [3] [Metnew - Waarom Electron-toepassings nie jou geheime vertroulik kan stoor nie: --inspect-opsie](https://medium.com/@metnew/why-electron-apps-cant-store-your-secrets-confidentially-inspect-option-a49950d6d51f)
-- [4] [Scott Knight - Opsporing van taakwysigings](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
-- [5] [Kaspersky Securelist - ’n Nuwe weergawe van die MacSync-macOS-steler teiken kripto-entoesiaste en ontwikkelaars](https://securelist.com/macsync-new-version/121383/)
+- [3] [Metnew – Waarom Electron-toepassings nie jou geheime vertroulik kan hou nie: --inspect-opsie](https://medium.com/@metnew/why-electron-apps-cant-store-your-secrets-confidentially-inspect-option-a49950d6d51f)
+- [4] [Scott Knight – Opsporing van taakwysigings](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
+- [5] [Kaspersky Securelist – ’n Nuwe weergawe van die MacSync-macOS-diefstalprogram teiken kripto-entoesiaste en ontwikkelaars](https://securelist.com/macsync-new-version/121383/)
 - [6] [Python-opdragreël en omgewing — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
 {{#include ../../../banners/hacktricks-training.md}}
