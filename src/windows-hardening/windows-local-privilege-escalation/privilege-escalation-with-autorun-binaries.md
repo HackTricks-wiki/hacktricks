@@ -1,4 +1,4 @@
-# Voorregte-eskalasie met Autoruns
+# <span class="translation-source-anchor" id="privilege-escalation-with-autoruns"></span>Voorregte-eskalasie met Autoruns
 
 {{#include ../../banners/hacktricks-training.md}}
 
@@ -6,16 +6,16 @@
 
 ## WMIC
 
-**Wmic** kan gebruik word om programme tydens **opstart** uit te voer. Kyk met die volgende opdrag watter binêre lêers geprogrammeer is om tydens opstart te loop:
+**Wmic** kan gebruik word om programme tydens **opstart** te laat loop. Kyk watter binaries geprogrammeer is om tydens opstart te loop met:
 
 ```bash
 wmic startup get caption,command 2>nul & ^
 Get-CimInstance Win32_StartupCommand | select Name, command, Location, User | fl
 ```
 
-## Geskeduleerde take
+## <span class="translation-source-anchor" id="scheduled-tasks"></span>Geskeduleerde take
 
-**Take** kan geskeduleer word om teen ’n **spesifieke frekwensie** te loop. Gebruik die volgende opdragte om te sien watter binaries geskeduleer is om te loop:
+**Take** kan geskeduleer word om teen 'n **spesifieke frekwensie** te loop. Gebruik die volgende opdragte om te sien watter binaries geskeduleer is om te loop:
 
 ```bash
 schtasks /query /fo TABLE /nh | findstr /v /i "disable deshab"
@@ -28,13 +28,13 @@ Get-ScheduledTask | where {$_.TaskPath -notlike "\Microsoft*"} | ft TaskName,Tas
 schtasks /Create /RU "SYSTEM" /SC ONLOGON /TN "SchedPE" /TR "cmd /c net localgroup administrators user /add"
 ```
 
-'n Taak wat met `/sc ONLOGON /rl HIGHEST` geskep is, versoek die hoogste loopvlak **wat vir sy geregistreerde principal beskikbaar is**; die skakelaar alleen verander nie daardie principal nie en omseil ook nie UAC nie. 'n Proses met lae voorregte kan nie 'n taak met die hoogste loopvlak registreer of SYSTEM as die taakidentiteit kies nie. Beskou die voorbeeld hierbo as 'n aksie vir 'n oproeper wat reeds verhoogde voorregte het, nie as 'n pad van 'n standaardgebruiker na SYSTEM nie.<sup>[[8]](#references)</sup>
+'n Taak wat met `/sc ONLOGON /rl HIGHEST` geskep is, versoek die hoogste loopvlak **wat vir sy geregistreerde hoofentiteit beskikbaar is**; die skakelaar alleen verander nie daardie hoofentiteit nie en omseil ook nie UAC nie. 'n Proses met lae voorregte kan nie 'n taak met die hoogste loopvlak registreer of SYSTEM as die taak se identiteit kies nie. Beskou die voorbeeld hierbo as 'n handeling vir 'n oproeper wat reeds verhoogde voorregte het, nie as 'n roete van 'n standaardgebruiker na SYSTEM nie.<sup>[[8]](#references)</sup>
 
-'n Geaktiveerde taak wat as SYSTEM loop, verdien ondersoek, selfs wanneer sy taakdefinisie en aksielêer beskerm is. [Task Scheduler vereis uitvoertoestemming op die taak om dit op aanvraag te laat loop](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks). As 'n gebruiker met lae voorregte daardie toestemming het, ondersoek die presiese aksie, veral PowerShell-skripte wat Active Directory ACLs wysig of rekeningbeskermingsinstellings terugstel. Gaan die taak se `AllowDemandStart`-instelling na en verifieer die skrip se insette en uitwerkings; toestemming om 'n vaste taak te begin, impliseer nie op sigself arbitrêre kode-uitvoering nie.
+'n Geaktiveerde taak wat as SYSTEM loop, verdien aandag, selfs wanneer sy taakdefinisie en aksielêer beskerm is. [Taakskeduleerder vereis uitvoertoestemming op die taak om dit op aanvraag te laat loop](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks). As 'n gebruiker met lae voorregte daardie toestemming het, ondersoek die presiese aksie, veral PowerShell-skripte wat Active Directory-ACL's wysig of rekeningbeskermingsinstellings terugstel. Gaan die taak se `AllowDemandStart`-instelling na en bevestig die skrip se invoere en uitwerkings; toestemming om 'n vaste taak te begin, beteken op sigself nie dat willekeurige kode uitgevoer kan word nie.
 
-## Vouers
+## <span class="translation-source-anchor" id="folders"></span>Vouers
 
-Al die binaries in die **Startup-vouers sal tydens opstart uitgevoer word**. Die algemene Startup-vouers is dié wat hieronder gelys word, maar die Startup-vouer word in die register aangedui. [Lees hier om uit te vind waar.](privilege-escalation-with-autorun-binaries.md#startup-path)
+Al die binaries in die **opstartvouers sal tydens opstart uitgevoer word**. Die algemene opstartvouers is dié wat in die vervolg gelys word, maar die opstartvouer word in die register aangedui. [Lees hier waar.](privilege-escalation-with-autorun-binaries.md#startup-path)
 
 ```bash
 dir /b "C:\Documents and Settings\All Users\Start Menu\Programs\Startup" 2>nul
@@ -45,11 +45,11 @@ Get-ChildItem "C:\Users\All Users\Start Menu\Programs\Startup"
 Get-ChildItem "C:\Users\$env:USERNAME\Start Menu\Programs\Startup"
 ```
 
-'n Opstartinskrywing van 'n gebruiker met hoër voorregte kan 'n beskermde script begin wat herhaaldelik lêers oopmaak vanuit 'n gids waarin 'n ander gebruiker kan skryf. Gaan die inskrywing se **werklike aanmeldidentiteit**, die script se invoergids en ACL's, en die presiese aksie na voordat jy daardie gids as 'n eskalasiepad beskou. In die besonder: [`hh.exe` maak saamgestelde HTML Help (`.chm`)-lêers oop](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/about-the-html-help-executable-program); 'n script wat lêers wat deur die oproeper verskaf word daaraan deurgee, kruis 'n inhoudsvertrouensgrens, selfs al kontroleer dit die lêernaam of eerste grepe. [HTML Help-beleide kan uitvoerbare kortpaaie beperk](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/system-policies-for-shortcut-and-winhelp-commands), dus bevestig die geïnstalleerde beleid en hoe toeganklike inhoud optree. 'n `.chm`-uitbreiding of magic bytes alleen bewys nie dat kode met hoër voorregte uitgevoer word nie. Ondersoek die autorun, prosesopdragreël en padtoestemmings sonder om die onbetroubare lêer tydens die inventarisering oop te maak.
+'n Opstartinskrywing van 'n gebruiker met hoër voorregte kan 'n beskermde skrip begin wat herhaaldelik lêers oopmaak uit 'n gids waarin 'n ander gebruiker kan skryf. Gaan die inskrywing se **werklike aanmeldidentiteit**, die skrip se invoergids en ACL's, en die presiese aksie na voordat jy daardie gids as 'n eskalasieroete beskou. Veral, [`hh.exe` maak saamgestelde HTML Help-lêers (`.chm`) oop](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/about-the-html-help-executable-program); 'n Skrip wat lêers wat deur die oproeper verskaf is daaraan deurgee, kruis 'n vertrouensgrens vir inhoud, selfs al kontroleer dit die lêernaam of eerste grepe. [HTML Help-beleide kan uitvoerbare kortpaaie beperk](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/system-policies-for-shortcut-and-winhelp-commands), bevestig dus die geïnstalleerde beleid en die gedrag van inhoud wat bereikbaar is. 'n `.chm`-uitbreiding of magiese grepe alleen bewys nie dat kode met hoër voorregte uitgevoer word nie. Ondersoek die outomatiese uitvoering, die proses se opdragreël en die padtoestemmings sonder om die onbetroubare lêer tydens inventarisering oop te maak.
 
-Dieselfde inhoudsgrens bestaan wanneer iemand met hoër voorregte 'n `.chm` **handmatig oopmaak** vanuit 'n dokumentasiegids wat 'n ander gebruiker kan vervang. Bevestig die presiese lêer en skryftoestemmings op die ouergids, die werklike kykeridentiteit en die openingsgebeurtenis, en die effektiewe HTML Help-beleid. 'n Skryfbare gids of 'n versoek om dokumentasie na te gaan, bewys nie dat die identiteit met hoër voorregte aanvallerbeheerde inhoud oopgemaak het nie.
+Dieselfde inhoudsgrens bestaan wanneer ’n persoon met hoër voorregte ’n `.chm`-lêer **handmatig oopmaak** vanuit ’n dokumentasievouer wat ’n ander gebruiker kan vervang. Bevestig die presiese lêer en skryftoegangsregte vir die ouergids, die werklike kykeridentiteit en openingsgebeurtenis, en die effektiewe HTML Help-beleid. 'n Skryfbare gids of 'n versoek om dokumentasie na te gaan, bewys nie dat die gebruiker met die hoër identiteit inhoud oopgemaak het wat deur 'n aanvaller beheer word nie.
 
-> **TER INLIGTING**: Archive extraction *path traversal*-kwesbaarhede (soos die een wat in WinRAR voor 7.13 misbruik is – CVE-2025-8088) kan benut word om **payloads direk binne hierdie Startup-gidse neer te sit tydens dekompressie**, wat kode-uitvoering by die volgende gebruiker se aanmelding tot gevolg het.  Vir 'n diepgaande bespreking van hierdie tegniek, sien:
+> **Ter inligting**: Kwesbaarhede in argiefonttrekking weens *paddeurkruising* (soos die een wat in WinRAR voor weergawe 7.13 misbruik is – CVE-2025-8088) kan uitgebuit word om **ladinglêers tydens dekompressie direk in hierdie Opstart-vouers te plaas**, wat lei tot kode-uitvoering wanneer die gebruiker die volgende keer aanmeld. Vir ’n diepgaande bespreking van hierdie tegniek, sien:
 
 
 {{#ref}}
@@ -58,14 +58,14 @@ Dieselfde inhoudsgrens bestaan wanneer iemand met hoër voorregte 'n `.chm` **ha
 
 
 
-## Register
+## <span class="translation-source-anchor" id="registry"></span>Register
 
 > [!TIP]
-> [Nota van hier af](https://answers.microsoft.com/en-us/windows/forum/all/delete-registry-key/d425ae37-9dcc-4867-b49c-723dcd15147f): Die **Wow6432Node**-registerinskrywing dui aan dat jy 'n 64-bis Windows-weergawe gebruik. Die bedryfstelsel gebruik hierdie sleutel om 'n aparte aansig van HKEY_LOCAL_MACHINE\SOFTWARE te vertoon vir 32-bis-toepassings wat op 64-bis Windows-weergawes loop.
+> [Nota van hier af](https://answers.microsoft.com/en-us/windows/forum/all/delete-registry-key/d425ae37-9dcc-4867-b49c-723dcd15147f): Die **Wow6432Node** -registerinskrywing dui aan dat jy ’n 64-bis-weergawe van Windows gebruik. Die bedryfstelsel gebruik hierdie sleutel om ’n aparte aansig van HKEY_LOCAL_MACHINE\SOFTWARE vir 32-bis-toepassings wat op 64-bis-weergawes van Windows loop, te vertoon.
 
-### Runs
+### <span class="translation-source-anchor" id="runs"></span>Lopies
 
-**Algemeen bekende** AutoRun-registerinskrywings:
+**Algemeen bekend as** AutoRun-register:
 
 - `HKLM\Software\Microsoft\Windows\CurrentVersion\Run`
 - `HKLM\Software\Microsoft\Windows\CurrentVersion\RunOnce`
@@ -79,9 +79,9 @@ Dieselfde inhoudsgrens bestaan wanneer iemand met hoër voorregte 'n `.chm` **ha
 - `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Terminal Server\Install\Software\Microsoft\Windows\CurrentVersion\Runonce`
 - `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Terminal Server\Install\Software\Microsoft\Windows\CurrentVersion\RunonceEx`
 
-Registersleutels bekend as **Run** en **RunOnce** is ontwerp om programme outomaties uit te voer elke keer wanneer 'n gebruiker by die stelsel aanmeld. Die opdragreël wat as 'n sleutel se dat waarde toegewys is, is beperk tot 260 karakters of minder.<sup>[[2]](#references)</sup>
+Registersleutels bekend as **Run** en **RunOnce** is ontwerp om programme outomaties uit te voer elke keer wanneer ’n gebruiker by die stelsel aanmeld. Die opdragreël wat as die sleutel se datawaarde toegewys is, is beperk tot hoogstens 260 karakters.<sup>[[2]](#references)</sup>
 
-**Diens-runs** (kan die outomatiese opstart van dienste tydens selflaai beheer):
+**Dienste word uitgevoer** (kan die outomatiese aanvang van dienste tydens opstart beheer):
 
 - `HKLM\Software\Microsoft\Windows\CurrentVersion\RunServicesOnce`
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\RunServicesOnce`
@@ -97,17 +97,17 @@ Registersleutels bekend as **Run** en **RunOnce** is ontwerp om programme outoma
 - `HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\RunOnceEx`
 - `HKEY_LOCAL_MACHINE\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\RunOnceEx`
 
-In Windows Vista en latere weergawes word die **Run**- en **RunOnce**-registersleutels nie outomaties geskep nie. Inskrywings in hierdie sleutels kan programme direk begin of hulle as afhanklikhede spesifiseer. Om byvoorbeeld 'n DLL-lêer tydens aanmelding te laai, kan 'n mens die **RunOnceEx**-registersleutel saam met 'n "Depend"-sleutel gebruik. Dit word gedemonstreer deur 'n registerinskrywing by te voeg om "C:\temp\evil.dll" tydens stelselopstart uit te voer:<sup>[[2]](#references)</sup>
+In Windows Vista en latere weergawes word die registersleutels **Run** en **RunOnce** nie outomaties gegenereer nie. Inskrywings in hierdie sleutels kan programme direk begin of hulle as afhanklikhede spesifiseer. Om byvoorbeeld ’n DLL-lêer tydens aanmelding te laai, kan ’n mens die **RunOnceEx** -registersleutel saam met ’n "Depend"-sleutel gebruik. Dit word gedemonstreer deur ’n registerinskrywing by te voeg om "C:\temp\evil.dll" tydens die stelselopstart uit te voer:<sup>[[2]](#references)</sup>
 
 ```
 reg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnceEx\\0001\\Depend /v 1 /d "C:\\temp\\evil.dll"
 ```
 
 > [!TIP]
-> **Exploit 1**: As jy binne enige van die genoemde registersleutels in **HKLM** kan skryf, kan jy voorregte eskaleer wanneer ’n ander gebruiker aanmeld.
+> **Uitbuiting 1**: As jy in enige van die genoemde registersleutels binne **HKLM** kan skryf, kan jy voorregte eskaleer wanneer ’n ander gebruiker aanmeld.
 
 > [!TIP]
-> **Exploit 2**: As jy enige van die binaries wat in enige van die registersleutels in **HKLM** aangedui word, kan oorskryf, kan jy daardie binary met ’n backdoor wysig wanneer ’n ander gebruiker aanmeld en voorregte eskaleer.
+> **Uitbuiting 2**: As jy enige van die binêre lêers waarna enige van die registersleutels binne **HKLM** verwys, kan oorskryf, kan jy daardie binêre lêer met ’n agterdeur verander wanneer ’n ander gebruiker aanmeld en voorregte eskaleer.
 
 ```bash
 #CMD
@@ -165,17 +165,17 @@ Get-ItemProperty -Path 'Registry::HKCU\Software\Microsoft\Windows\RunOnceEx'
 Get-ItemProperty -Path 'Registry::HKCU\Software\Wow6432Node\Microsoft\Windows\RunOnceEx'
 ```
 
-### Opstartpad
+### <span class="translation-source-anchor" id="startup-path"></span>Opstartpad
 
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders`
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders`
 - `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders`
 - `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders`
 
-Kortpaaie wat in die **Startup**-lêergids geplaas word, sal dienste of toepassings outomaties laat begin wanneer ’n gebruiker aanmeld of die stelsel herlaai word. Die ligging van die **Startup**-lêergids word in die register vir beide die **Local Machine**- en **Current User**-omvang gedefinieer. Dit beteken dat enige kortpad wat by hierdie gespesifiseerde **Startup**-liggings gevoeg word, verseker dat die gekoppelde diens of program ná die aanmeld- of herlaaiproses begin, wat dit ’n eenvoudige manier maak om programme te skeduleer om outomaties te loop.<sup>[[1]](#references)[[2]](#references)</sup>
+Kortpaaie wat in die **Startup** -vouer geplaas word, sal outomaties dienste of toepassings laat begin wanneer die gebruiker aanmeld of die stelsel herlaai word. Die ligging van die **Startup** -vouer word in die register gedefinieer vir sowel die **plaaslike masjien** - as die **huidige gebruiker** -omvang. Dit beteken dat enige kortpad wat by hierdie gespesifiseerde **Startup** -liggings gevoeg word, sal verseker dat die gekoppelde diens of program ná die aanmeld- of herlaaiproses begin, wat dit ’n eenvoudige manier maak om programme te skeduleer om outomaties te loop.<sup>[[1]](#references)[[2]](#references)</sup>
 
 > [!TIP]
-> As jy enige \[User] Shell Folder onder **HKLM** kan oorskryf, sal jy dit na ’n lêergids onder jou beheer kan laat wys en ’n backdoor daarin kan plaas wat uitgevoer word wanneer enige gebruiker by die stelsel aanmeld, en sodoende voorregte eskaleer.
+> As jy enige \[Gebruiker]-dopvouer binne **HKLM** kan oorskryf, sal jy dit na ’n vouer onder jou beheer kan laat wys en ’n agterdeur daar kan plaas wat uitgevoer word elke keer wanneer ’n gebruiker by die stelsel aanmeld, en sodoende voorregte eskaleer.
 
 ```bash
 reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" /v "Common Startup"
@@ -193,10 +193,10 @@ Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion
 
 - `HKCU\Environment\UserInitMprLogonScript`
 
-Hierdie per-gebruiker-registerwaarde kan verwys na ’n script of opdrag wat uitgevoer word wanneer daardie gebruiker aanmeld. Dit is hoofsaaklik ’n **persistence**-primitief omdat dit slegs in die konteks van die betrokke gebruiker uitgevoer word, maar dit is steeds die moeite werd om dit tydens post-exploitation- en autoruns-oorsigte na te gaan.<sup>[[3]](#references)[[6]](#references)[[7]](#references)</sup>
+Hierdie registerwaarde per gebruiker kan na ’n skrip of opdrag verwys wat uitgevoer word wanneer daardie gebruiker aanmeld. Dit is hoofsaaklik ’n **volhardings** -primitief omdat dit slegs in die konteks van die betrokke gebruiker loop, maar dit is steeds die moeite werd om dit tydens ondersoeke na uitbuiting en outomatiese uitvoerings na te gaan.<sup>[[3]](#references)[[6]](#references)[[7]](#references)</sup>
 
 > [!TIP]
-> As jy hierdie waarde vir die huidige gebruiker kan skryf, kan jy die uitvoering by die volgende interaktiewe aanmelding weer aktiveer sonder dat jy adminregte nodig het. As jy dit vir ’n ander gebruiker se hive kan skryf, kan jy kode-uitvoering verkry wanneer daardie gebruiker aanmeld.
+> As jy hierdie waarde vir die huidige gebruiker kan skryf, kan jy uitvoering weer aktiveer tydens die volgende interaktiewe aanmelding, sonder dat jy administrateurregte nodig het. As jy dit vir ’n ander gebruiker se registerkorf kan skryf, kan jy kode-uitvoering verkry wanneer daardie gebruiker aanmeld.
 
 ```bash
 reg query "HKCU\Environment" /v "UserInitMprLogonScript"
@@ -208,17 +208,17 @@ Set-ItemProperty -Path 'Registry::HKCU\Environment' -Name "UserInitMprLogonScrip
 Remove-ItemProperty -Path 'Registry::HKCU\Environment' -Name "UserInitMprLogonScript"
 ```
 
-Notas:
+Notes:
 
-- Verkies volledige paaie na `.bat`-, `.cmd`-, `.ps1`- of ander launcher-lêers wat reeds deur die teikengebruiker gelees kan word.
-- Dit bly van krag ná afmelding/herlaai totdat die waarde verwyder word.
-- Anders as `HKLM\...\Run`, verleen dit nie op sigself verhoogde regte nie; dit is volharding op gebruikersvlak.
+- Verkies volledige paaie na `.bat`-, `.cmd`-, `.ps1`- of ander lanseerderlêers wat reeds vir die teikengebruiker leesbaar is.
+- Dit bly behoue ná afmelding of herlaai totdat die waarde verwyder word.
+- Anders as `HKLM\...\Run`, verleen dit **nie** vanself verhoogde regte nie; dit is volharding op gebruikersvlak.
 
-### Winlogon-sleutels
+### <span class="translation-source-anchor" id="winlogon-keys"></span>Winlogon-sleutels
 
 `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon`
 
-Tipies is die **Userinit**-sleutel op **userinit.exe** gestel. As hierdie sleutel egter gewysig word, sal **Winlogon** die gespesifiseerde uitvoerbare lêer ook begin wanneer die gebruiker aanmeld. Net so is die **Shell**-sleutel bedoel om na **explorer.exe** te verwys, wat die verstekdop vir Windows is.<sup>[[1]](#references)</sup>
+Gewoonlik is die **Userinit** -sleutel op **userinit.exe** gestel. As hierdie sleutel egter gewysig word, sal die gespesifiseerde uitvoerbare lêer ook deur **Winlogon** geloods word wanneer die gebruiker aanmeld. Net so is die **Shell** -sleutel bedoel om na **explorer.exe** te verwys, wat die verstekdop vir Windows is.<sup>[[1]](#references)</sup>
 
 ```bash
 reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v "Userinit"
@@ -228,14 +228,14 @@ Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVers
 ```
 
 > [!TIP]
-> As jy die registerwaarde of die binary kan oorskryf, sal jy voorregte kan eskaleer.
+> As jy die registerwaarde of die binêre lêer kan oorskryf, sal jy voorregte kan eskaleer.
 
-### Beleidsinstellings
+### <span class="translation-source-anchor" id="policy-settings"></span>Beleidsinstellings
 
 - `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer`
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer`
 
-Gaan die **Run**-sleutel na.
+Gaan die **Run** -sleutel na.
 
 ```bash
 reg query "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" /v "Run"
@@ -244,34 +244,34 @@ Get-ItemProperty -Path 'Registry::HKLM\Software\Microsoft\Windows\CurrentVersion
 Get-ItemProperty -Path 'Registry::HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name "Run"
 ```
 
-### AlternateShell
+### <span class="translation-source-anchor" id="alternateshell"></span>Alternatiewe dop
 
-### Verander die opdragprompt in Veilige modus
+### <span class="translation-source-anchor" id="changing-the-safe-mode-command-prompt"></span>Verander die opdragprompt in Veilige modus
 
-In die Windows-register onder `HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot` is daar ’n **`AlternateShell`**-waarde wat by verstek op `cmd.exe` gestel is. Dit beteken dat `cmd.exe` gebruik word wanneer jy tydens die opstartproses “Veilige modus met opdragprompt” kies (deur F8 te druk). Dit is egter moontlik om jou rekenaar so op te stel dat dit outomaties in hierdie modus begin, sonder dat jy F8 hoef te druk en dit handmatig te kies.
+In die Windows-register, onder `HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot`, is daar ’n **`AlternateShell`** -waarde wat by verstek op `cmd.exe` gestel is. Dit beteken dat wanneer jy tydens die opstartproses "Veilige modus met opdragprompt" kies (deur F8 te druk), `cmd.exe` gebruik word. Dit is egter moontlik om jou rekenaar so op te stel dat dit outomaties in hierdie modus begin, sonder dat jy F8 hoef te druk en dit handmatig te kies.
 
-Stappe om ’n opstartopsie te skep wat outomaties in “Veilige modus met opdragprompt” begin:<sup>[[5]](#references)</sup>
+Stappe om ’n opstartopsie te skep wat outomaties in "Veilige modus met opdragprompt" begin:<sup>[[5]](#references)</sup>
 
 1. Verander die eienskappe van die `boot.ini`-lêer om die leesalleen-, stelsel- en versteekte vlae te verwyder: `attrib c:\boot.ini -r -s -h`
 2. Maak `boot.ini` oop om dit te wysig.
 3. Voeg ’n reël soos hierdie in: `multi(0)disk(0)rdisk(0)partition(1)\WINDOWS="Microsoft Windows XP Professional" /fastdetect /SAFEBOOT:MINIMAL(ALTERNATESHELL)`
 4. Stoor die veranderinge aan `boot.ini`.
-5. Herstel die oorspronklike lêereienskappe: `attrib c:\boot.ini +r +s +h`
+5. Herstel die lêer se oorspronklike eienskappe: `attrib c:\boot.ini +r +s +h`
 
-- **Exploit 1:** Deur die **AlternateShell**-registersleutel te verander, kan ’n pasgemaakte opdragdop opgestel word, wat moontlik ongemagtigde toegang kan bied.
-- **Exploit 2 (PATH-skryftoestemmings):** As jy skryftoestemmings het vir enige deel van die stelsel se **PATH**-veranderlike, veral voor `C:\Windows\system32`, kan jy ’n pasgemaakte `cmd.exe` uitvoer. Dit kan ’n agterdeur wees as die stelsel in Veilige modus begin.
-- **Exploit 3 (PATH- en boot.ini-skryftoestemmings):** Skryftoegang tot `boot.ini` maak outomatiese opstart in Veilige modus moontlik, wat ongemagtigde toegang tydens die volgende herbegin kan vergemaklik.
+- **Uitbuiting 1:** Deur die **AlternateShell** -registersleutel te verander, kan ’n pasgemaakte opdragdop opgestel word, moontlik om ongemagtigde toegang te verkry.
+- **Uitbuiting 2 (PATH-skryftoestemmings):** As jy skryftoestemmings het vir enige deel van die stelsel se **PATH** -veranderlike, veral voor `C:\Windows\system32`, kan jy ’n pasgemaakte `cmd.exe` uitvoer, wat ’n agterdeur kan wees as die stelsel in Veilige modus begin word.
+- **Uitbuiting 3 (PATH- en boot.ini-skryftoestemmings):** Skryftoegang tot `boot.ini` maak outomatiese opstart in Veilige modus moontlik, wat ongemagtigde toegang tydens die volgende herbegin vergemaklik.
 
-Gebruik hierdie opdragte om die huidige **AlternateShell**-instelling na te gaan:
+Gebruik die volgende opdragte om die huidige **AlternateShell** -instelling na te gaan:
 
 ```bash
 reg query HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot /v AlternateShell
 Get-ItemProperty -Path 'Registry::HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SafeBoot' -Name 'AlternateShell'
 ```
 
-### Geïnstalleerde komponent
+### <span class="translation-source-anchor" id="installed-component"></span>Geïnstalleerde komponent
 
-Active Setup is ’n Windows-funksie wat **begin voordat die werkskermomgewing volledig gelaai is**. Dit gee voorkeur aan die uitvoering van sekere opdragte, wat voltooi moet word voordat die gebruikersaanmelding voortgaan. Hierdie proses vind plaas nog voordat ander opstartinskrywings, soos dié in die Run- of RunOnce-registerafdelings, geaktiveer word.
+Active Setup is ’n kenmerk in Windows wat **begin voordat die werkskermomgewing volledig gelaai is**. Dit gee voorrang aan die uitvoering van sekere opdragte, wat voltooi moet wees voordat die gebruiker se aanmelding voortgaan. Hierdie proses vind plaas selfs voordat ander opstartinskrywings, soos dié in die Run- of RunOnce-registerafdelings, geaktiveer word.
 
 Active Setup word deur die volgende registersleutels bestuur:
 
@@ -280,19 +280,19 @@ Active Setup word deur die volgende registersleutels bestuur:
 - `HKCU\SOFTWARE\Microsoft\Active Setup\Installed Components`
 - `HKCU\SOFTWARE\Wow6432Node\Microsoft\Active Setup\Installed Components`
 
-Binne hierdie sleutels bestaan daar verskeie subsleutels, elk wat met ’n spesifieke komponent ooreenstem. Sleutelwaardes van besondere belang sluit in:
+Binne hierdie sleutels is daar verskeie subsleutels, wat elk met ’n spesifieke komponent ooreenstem. Sleutelwaardes van besondere belang sluit in:
 
-- **IsInstalled:**
+- **IsGeïnstalleer:**
   - `0` dui aan dat die komponent se opdrag nie uitgevoer sal word nie.
   - `1` beteken dat die opdrag een keer vir elke gebruiker uitgevoer sal word. Dit is die verstekgedrag as die `IsInstalled`-waarde ontbreek.
 - **StubPath:** Definieer die opdrag wat deur Active Setup uitgevoer moet word. Dit kan enige geldige opdragreël wees, soos om `notepad` te begin.
 
 **Sekuriteitsinsigte:**
 
-- Die wysiging van of skryf na ’n sleutel waar **`IsInstalled`** op `"1"` gestel is, met ’n spesifieke **`StubPath`**, kan tot ongemagtigde opdraguitvoering lei, moontlik vir privilege escalation.
-- Die wysiging van die binêre lêer waarna enige **`StubPath`**-waarde verwys, kan ook privilege escalation moontlik maak, mits daar voldoende toestemmings is.
+- Die wysiging van of skryf na ’n sleutel waar **`IsInstalled`** op `"1"` gestel is, met ’n spesifieke **`StubPath`** , kan tot ongemagtigde uitvoering van opdragte lei, moontlik om voorregte te verhoog.
+- Die verandering van die binêre lêer waarna enige **`StubPath`** -waarde verwys, kan ook voorregte verhoog, mits daar voldoende toestemmings is.
 
-Om die **`StubPath`**-konfigurasies oor Active Setup-komponente te inspekteer, kan hierdie opdragte gebruik word:
+Gebruik die volgende opdragte om die **`StubPath`** -konfigurasies vir Active Setup-komponente te ondersoek:
 
 ```bash
 reg query "HKLM\SOFTWARE\Microsoft\Active Setup\Installed Components" /s /v StubPath
@@ -301,36 +301,36 @@ reg query "HKLM\SOFTWARE\Wow6432Node\Microsoft\Active Setup\Installed Components
 reg query "HKCU\SOFTWARE\Wow6432Node\Microsoft\Active Setup\Installed Components" /s /v StubPath
 ```
 
-### Browser Helper Objects
+### <span class="translation-source-anchor" id="browser-helper-objects"></span>Blaaierhulpobjekte
 
-### Oorsig van Browser Helper Objects (BHOs)
+### <span class="translation-source-anchor" id="overview-of-browser-helper-objects-bhos"></span>Oorsig van blaaierhulpobjekte (BHO's)
 
-Browser Helper Objects (BHOs) is DLL-modules wat ekstra kenmerke by Microsoft Internet Explorer voeg. Hulle laai met elke begin in Internet Explorer en Windows Explorer. Hulle uitvoering kan egter geblokkeer word deur die **NoExplorer**-sleutel op 1 te stel, wat verhoed dat hulle saam met Windows Explorer-instansies laai.<sup>[[1]](#references)</sup>
+Blaaierhulpobjekte (BHO's) is DLL-modules wat ekstra funksies by Microsoft se Internet Explorer voeg. Hulle word elke keer wanneer dit begin, in Internet Explorer en Windows Explorer gelaai. Hul uitvoering kan egter geblokkeer word deur die **NoExplorer** -sleutel op 1 te stel, wat verhoed dat hulle saam met Windows Explorer-instansies gelaai word.<sup>[[1]](#references)</sup>
 
 BHO's is versoenbaar met Windows 10 via Internet Explorer 11, maar word nie in Microsoft Edge ondersteun nie; dit is die verstekblaaier in nuwer weergawes van Windows.
 
-Om BHO's wat op ’n stelsel geregistreer is te ondersoek, kan jy die volgende registersleutels nagaan:
+Om BHO's wat op ’n stelsel geregistreer is, te ondersoek, kan jy die volgende registersleutels nagaan:
 
 - `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Browser Helper Objects`
 - `HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Explorer\Browser Helper Objects`
 
-Elke BHO word in die register deur sy **CLSID** verteenwoordig, wat as ’n unieke identifiseerder dien. Gedetailleerde inligting oor elke CLSID kan gevind word onder `HKLM\SOFTWARE\Classes\CLSID\{<CLSID>}`.
+Elke BHO word in die register deur sy **CLSID** verteenwoordig en dien as ’n unieke identifiseerder. Gedetailleerde inligting oor elke CLSID kan gevind word onder `HKLM\SOFTWARE\Classes\CLSID\{<CLSID>}`.
 
-Hierdie opdragte kan gebruik word om BHO's in die register op te soek:
+Die volgende opdragte kan gebruik word om BHO’s in die register navraag te doen:
 
 ```bash
 reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Browser Helper Objects" /s
 reg query "HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Explorer\Browser Helper Objects" /s
 ```
 
-### Internet Explorer-uitbreidings
+### <span class="translation-source-anchor" id="internet-explorer-extensions"></span>Internet Explorer-uitbreidings
 
 - `HKLM\Software\Microsoft\Internet Explorer\Extensions`
 - `HKLM\Software\Wow6432Node\Microsoft\Internet Explorer\Extensions`
 
-Let daarop dat die register een nuwe registerinskrywing vir elke DLL sal bevat, wat deur die **CLSID** voorgestel word. Jy kan die CLSID-inligting vind by `HKLM\SOFTWARE\Classes\CLSID\{<CLSID>}`
+Let daarop dat die register een nuwe registerinskrywing vir elke DLL sal bevat, wat deur die **CLSID** verteenwoordig word. Jy kan die CLSID-inligting vind in `HKLM\SOFTWARE\Classes\CLSID\{<CLSID>}`
 
-### Lettertipebestuurders
+### <span class="translation-source-anchor" id="font-drivers"></span>Lettertipe-drywers
 
 - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Font Drivers`
 - `HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Font Drivers`
@@ -342,7 +342,7 @@ Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVers
 Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows NT\CurrentVersion\Font Drivers'
 ```
 
-### Maak-opdrag
+### <span class="translation-source-anchor" id="open-command"></span>Open-opdrag
 
 - `HKLM\SOFTWARE\Classes\htmlfile\shell\open\command`
 - `HKLM\SOFTWARE\Wow6432Node\Classes\htmlfile\shell\open\command`
@@ -354,9 +354,9 @@ Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Classes\htmlfile\shell\open\comm
 Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Wow6432Node\Classes\htmlfile\shell\open\command' -Name ""
 ```
 
-### COM-hanteerders vir context menu
+### <span class="translation-source-anchor" id="context-menu-com-handlers"></span>COM-hanteerders vir kontekskieslys
 
-Explorer se context menu-handlers is shell extensions wat geregistreer is onder sleutels soos `HKLM\SOFTWARE\Classes\Directory\shellex\ContextMenuHandlers` en `HKLM\SOFTWARE\Classes\Folder\shellex\ContextMenuHandlers`. ’n Handler se verstekwaarde, of soms sy sleutelnaam, is ’n CLSID. Volg daardie CLSID na `HKLM\SOFTWARE\Classes\CLSID\{CLSID}\InprocServer32`; die verstekwaarde daarvan gee die naam van die DLL wat gelaai word wanneer die handler aangeroep word.
+Explorer-kontekskieslyshanteerders is dopuitbreidings wat geregistreer is onder sleutels soos `HKLM\SOFTWARE\Classes\Directory\shellex\ContextMenuHandlers` en `HKLM\SOFTWARE\Classes\Folder\shellex\ContextMenuHandlers`. Die verstekwaarde van ’n hanteerder, of soms sy sleutelnaam, is ’n CLSID. Volg daardie CLSID na `HKLM\SOFTWARE\Classes\CLSID\{CLSID}\InprocServer32`; die verstekwaarde daarvan dui die DLL aan wat gelaai word wanneer die hanteerder aangeroep word.
 
 ```powershell
 reg query "HKLM\SOFTWARE\Classes\Directory\shellex\ContextMenuHandlers" /s
@@ -365,9 +365,9 @@ Get-Acl 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{CLSID}\InprocServe
   Select-Object -ExpandProperty Access
 ```
 
-Kontroleer beide 32-bis- en 64-bis-registeraansigte. `HKCR` voeg gebruiker- en masjienwye klasregistrasies saam, dus moet jy verifieer watter onderliggende sleutel ’n proses sal gebruik. ’n Identiteit met lae voorregte wat ’n masjienwye `InprocServer32`-waarde kan verander, kan ’n proses met hoër voorregte na ’n ander DLL herlei, maar vir die eskalasie moet daardie proses die handler aanroep. ’n Skryfbare DLL-pad kan ’n soortgelyke risiko inhou, selfs wanneer die registerwaarde self beskerm word.
+Kontroleer beide die 32-bis- en 64-bis-registeraansigte. `HKCR` voeg klasregistrasies vir elke gebruiker en die hele masjien saam, dus moet jy nagaan watter onderliggende sleutel ’n proses sal vind. ’n Identiteit met lae voorregte wat ’n `InprocServer32`-waarde vir die hele masjien kan verander, kan ’n proses met hoër voorregte na ’n ander DLL herlei, maar die voorregte-eskalasie vereis dat dié proses die hanteerder aanroep. ’n Skryfbare DLL-pad kan ’n soortgelyke risiko skep, selfs wanneer die registerwaarde self beskerm is.
 
-### Image File Execution Options
+### <span class="translation-source-anchor" id="image-file-execution-options"></span>Opsies vir beeldlêeruitvoering
 
 ```
 HKLM\Software\Microsoft\Windows NT\CurrentVersion\Image File Execution Options
@@ -376,25 +376,25 @@ HKLM\Software\Microsoft\Wow6432Node\Windows NT\CurrentVersion\Image File Executi
 
 ## SysInternals
 
-Let daarop dat al die plekke waar jy autoruns kan vind reeds deur [**winpeas.exe**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS/winPEASexe) deursoek word. Vir ’n **meer omvattende lys van lêers wat outomaties uitgevoer word**, kan jy egter [autoruns ](https://docs.microsoft.com/en-us/sysinternals/downloads/autoruns) van systinternals gebruik:
+Let daarop dat al die plekke waar jy outomatiese uitvoerings kan vind, **reeds deur**[ **winpeas.exe**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS/winPEASexe) deursoek word. Vir ’n **meer volledige lys van lêers wat outomaties uitgevoer word,** kan jy egter [autoruns ](https://docs.microsoft.com/en-us/sysinternals/downloads/autoruns)van Sysinternals gebruik:
 
 ```
 autorunsc.exe -m -nobanner -a * -ct /accepteula
 ```
 
-## Meer
+## <span class="translation-source-anchor" id="more"></span>Meer
 
-**Vind meer Autoruns soos registers by** [**https://www.microsoftpressstore.com/articles/article.aspx?p=2762082\&seqNum=2**](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)<sup>[[4]](#references)</sup>
+**Vind meer outomatiese uitvoerings, soos registerinskrywings, by** [**https://www.microsoftpressstore.com/articles/article.aspx?p=2762082\&seqNum=2**](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)<sup>[[4]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
-- [1] [Algemene volhardingsmeganismes van wanware](https://resources.infosecinstitute.com/common-malware-persistence-mechanisms/#gref)
-- [2] [MITRE ATT&CK T1547.001 – Outomatiese opstartuitvoering tydens boot of aanmelding: Registeruitvoersleutels / Opstartgids](https://attack.mitre.org/techniques/T1547/001/)
-- [3] [MITRE ATT&CK T1037.001 – Initialiseringskripte tydens boot of aanmelding: Aanmeldingskrip (Windows)](https://attack.mitre.org/techniques/T1037/001/)
-- [4] [Autoruns – Outomatiese opstartkategorieë (Probleemoplossing met die Windows Sysinternals-gereedskap, 2de uitgawe)](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)
-- [5] [Hoe kan ek ’n opstartopsie byvoeg wat ’n alternatiewe shell begin?](https://www.itprotoday.com/cloud-computing/how-can-i-add-boot-option-starts-alternate-shell)
-- [6] [Metasploit-opsomming 04/03/2026](https://www.rapid7.com/blog/post/pt-metasploit-wrap-up-04-03-2026)
-- [7] [Metasploit PR #21032 – windows/persistence/userinit_mpr_logon_script](https://github.com/rapid7/metasploit-framework/pull/21032)
+- [1] [Algemene meganismes vir volharding van wanware](https://resources.infosecinstitute.com/common-malware-persistence-mechanisms/#gref)
+- [2] [MITRE ATT&CK T1547.001 – Opstart- of aanmeld-outomatiese uitvoering: Register Run-sleutels / Opstartlêergids](https://attack.mitre.org/techniques/T1547/001/)
+- [3] [MITRE ATT&CK T1037.001 – Opstart- of aanmeld-inisialiseringskripte: Aanmeldingskrip (Windows)](https://attack.mitre.org/techniques/T1037/001/)
+- [4] [Autoruns – Outomatiese opstartkategorieë (Foutopsporing met die Windows Sysinternals-nutsgoed, 2de uitgawe)](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)
+- [5] [Hoe kan ek ’n opstartopsie byvoeg wat ’n alternatiewe dop begin?](https://www.itprotoday.com/cloud-computing/how-can-i-add-boot-option-starts-alternate-shell)
+- [6] [Metasploit-afronding 04/03/2026](https://www.rapid7.com/blog/post/pt-metasploit-wrap-up-04-03-2026)
+- [7] [Metasploit-trekversoek #21032 – windows/persistence/userinit_mpr_logon_script](https://github.com/rapid7/metasploit-framework/pull/21032)
 - [8] [Microsoft Learn – Sekuriteitskontekste vir take](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks)
 
 {{#include ../../banners/hacktricks-training.md}}

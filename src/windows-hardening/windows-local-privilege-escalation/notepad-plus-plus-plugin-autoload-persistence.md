@@ -1,19 +1,19 @@
-# Notepad++ Plugin Autoload Persistence & Execution
+# <span class="translation-source-anchor" id="notepad-plugin-autoload-persistence--execution"></span>Notepad++-inprop-outomatiese laai, volharding en uitvoering
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Notepad++ sal **elke plugin-DLL outomaties laai wat in sy `plugins`-subvouers gevind word** wanneer dit begin. Deur ’n kwaadwillige plugin in enige **skryfbare Notepad++-installasie** te plaas, kry jy code execution binne `notepad++.exe` elke keer wanneer die redigeerder begin. Dit kan misbruik word vir **persistence**, stealthy **initial execution** of as ’n **in-process loader** wanneer die redigeerder met verhoogde regte begin word.<sup>[[1]](#references)</sup>
+Notepad++ sal **elke inpro-DLL wat in sy `plugins`-subvouers gevind word, outomaties laai** wanneer dit begin. As ’n kwaadwillige inprop in enige **skryfbare Notepad++-installasie** geplaas word, kan kode binne `notepad++.exe` uitgevoer word elke keer wanneer die redigeerder begin. Dit kan misbruik word vir **volharding**, sluipende **aanvanklike uitvoering**, of as ’n **inproseslaaier** as die redigeerder met verhoogde voorregte begin word.<sup>[[1]](#references)</sup>
 
-Sedert **Notepad++ 7.6+** is die verwagte uitleg vir handmatige installasie **een subgids per plugin** (`plugins\<PluginName>\<PluginName>.dll`). In **portable mode** (wanneer `doLocalConf.xml` langs `notepad++.exe` voorkom), bly die hele toepassingstruktuur plaaslik in daardie gids. Dit verander gekopieerde bondels administrasienutsmiddels dikwels in ’n maklike, deur gebruikers skryfbare uitvoeringsoppervlak.<sup>[[2]](#references)</sup>
+Sedert **Notepad++ 7.6+** is die verwagte uitleg vir handmatige installering **een subvouer per inprop** (`plugins\<PluginName>\<PluginName>.dll`). In **draagbare modus** (wanneer `doLocalConf.xml` langs `notepad++.exe` teenwoordig is), bly die hele toepassingstruktuur plaaslik in daardie gids. Dit maak gekopieerde bondels met administrasienutsgoed dikwels ’n maklike uitvoeringsoppervlak wat deur gebruikers geskryf kan word.<sup>[[2]](#references)</sup>
 
-## Skryfbare plugin-liggings
+## <span class="translation-source-anchor" id="writable-plugin-locations"></span>Skryfbare inpropliggings
 
-- Standaardinstallasie: `C:\Program Files\Notepad++\plugins\<PluginName>\<PluginName>.dll` (vereis gewoonlik administrateurregte om te skryf).<sup>[[1]](#references)</sup>
-- Skryfbare opsies vir operateurs met lae voorregte:<sup>[[1]](#references)</sup>
-  - Gebruik die **portable Notepad++-bou** in ’n gebruikerskryfbare gids.
-  - Kopieer `C:\Program Files\Notepad++` na ’n pad onder gebruikersbeheer (bv. `%LOCALAPPDATA%\npp\`) en laat `notepad++.exe` van daar af loop.
-  - Soek na **bondels administrasienutsmiddels**, uitgepakte zip-kopieë of hulptoonbank-nutsmiddelstelle wat reeds `doLocalConf.xml` bevat en buite `Program Files` geleë is.
-- Elke plugin kry sy eie subgids onder `plugins` en word outomaties met opstart gelaai; kieslysinskrywings verskyn onder **Plugins**.<sup>[[2]](#references)</sup>
+- Standaardinstallasie: `C:\Program Files\Notepad++\plugins\<PluginName>\<PluginName>.dll` (skryfwerk vereis gewoonlik administrateurregte).<sup>[[1]](#references)</sup>
+- Skryfbare opsies vir gebruikers met lae voorregte:<sup>[[1]](#references)</sup>
+  - Gebruik die **draagbare Notepad++-bou** in ’n vouer waarin die gebruiker kan skryf.
+  - Kopieer `C:\Program Files\Notepad++` na ’n pad onder gebruikersbeheer (bv. `%LOCALAPPDATA%\npp\`) en voer `notepad++.exe` daarvandaan uit.
+  - Soek na **bondels met administrasienutsgoed**, uitgepakte zip-kopieë of gereedskapstelle van hulptoonbanke wat reeds `doLocalConf.xml` bevat en buite `Program Files` geleë is.
+- Elke inprop kry sy eie subvouer onder `plugins` en word outomaties tydens opstart gelaai; kieslysinskrywings verskyn onder **Inproppe**.<sup>[[2]](#references)</sup>
 
 Vinnige triage:
 
@@ -23,20 +23,20 @@ for /d %D in ("%ProgramFiles%\Notepad++" "%ProgramFiles(x86)%\Notepad++" "%LOCAL
 icacls "C:\Program Files\Notepad++\plugins" 2>nul
 ```
 
-## Inprop-laaipunte (uitvoeringsprimitiewe)
+## <span class="translation-source-anchor" id="plugin-load-points-execution-primitives"></span>Inproplaai-punte (uitvoeringsprimitiewe)
 Notepad++ verwag spesifieke **uitgevoerde funksies**. Hulle word almal tydens inisialisering aangeroep, wat verskeie uitvoeringsoppervlakke bied:<sup>[[1]](#references)</sup>
 - **`DllMain`** — loop onmiddellik wanneer die DLL gelaai word (eerste uitvoeringspunt).
-- **`setInfo(NppData)`** — word een keer tydens laai aangeroep om Notepad++-handvatsels te verskaf; ’n tipiese plek om kieslysitems te registreer.
-- **`getName()`** — gee die plugin se naam terug wat in die kieslys vertoon word.
-- **`getFuncsArray(int *nbF)`** — gee kieslysopdragte terug; selfs al is dit leeg, word dit tydens opstart aangeroep.
-- **`beNotified(SCNotification*)`** — ontvang Notepad++ / Scintilla-gebeurtenisse (nuttig om payloads uit te stel totdat ’n gebruikerhandeling of redigeerdergebeurtenis plaasvind).
-- **`messageProc(UINT, WPARAM, LPARAM)`** — boodskapverwerker, nuttig vir groter data-uitruilings.
+- **`setInfo(NppData)`** — word een keer tydens laai aangeroep om Notepad++-handvatsels te verskaf; ’n gewone plek om kieslysitems te registreer.
+- **`getName()`** — gee die inpropnaam terug wat in die kieslys vertoon word.
+- **`getFuncsArray(int *nbF)`** — gee kieslysopdragte terug; selfs as die lys leeg is, word dit tydens opstart aangeroep.
+- **`beNotified(SCNotification*)`** — ontvang Notepad++-/Scintilla-gebeurtenisse (nuttig om loonvragte uit te stel totdat ’n gebruikeraksie of redigeerdergebeurtenis plaasvind).
+- **`messageProc(UINT, WPARAM, LPARAM)`** — boodskaphanteerder, nuttig vir groter data-uitruilings.
 - **`isUnicode()`** — versoenbaarheidsvlag wat tydens laai nagegaan word.
 
-Die meeste uitgevoerde funksies kan as **stubs** geïmplementeer word; uitvoering kan tydens outolaai vanuit `DllMain` of enige van die bogenoemde terugroepfunksies plaasvind.
+Die meeste uitgevoerde funksies kan as **stompfunksies** geïmplementeer word; uitvoering kan vanuit `DllMain` of enige van die bogenoemde terugroepe tydens outomatiese laai plaasvind.
 
-## Minimale kwaadwillige plugin-skelet
-Kompileer ’n DLL met die verwagte uitgevoerde funksies en plaas dit in `plugins\\MyNewPlugin\\MyNewPlugin.dll` onder ’n skryfbare Notepad++-lêergids:<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="minimal-malicious-plugin-skeleton"></span>Minimale kwaadwillige inprop-skelet
+Stel ’n DLL saam met die verwagte uitvoere en plaas dit in `plugins\\MyNewPlugin\\MyNewPlugin.dll` onder ’n skryfbare Notepad++-gids:<sup>[[1]](#references)</sup>
 
 ```c
 BOOL APIENTRY DllMain(HMODULE h, DWORD r, LPVOID) { if (r == DLL_PROCESS_ATTACH) MessageBox(NULL, TEXT("Hello from Notepad++"), TEXT("MyNewPlugin"), MB_OK); return TRUE; }
@@ -49,11 +49,11 @@ extern "C" __declspec(dllexport) BOOL isUnicode() { return TRUE; }
 ```
 
 1. Bou die DLL (Visual Studio/MinGW).
-2. Skep die plugin-subgids onder `plugins` en plaas die DLL daarin.
-3. Herbegin Notepad++; die DLL word outomaties gelaai, wat `DllMain` en daaropvolgende callbacks uitvoer.
+2. Skep die inprop-subgids onder `plugins` en plaas die DLL daarin.
+3. Herbegin Notepad++; die DLL word outomaties gelaai, wat `DllMain` en daaropvolgende terugroepe uitvoer.
 
-## Lae-geraas-snellerpatroon via `beNotified`
-Vir OPSEC behoort baie payloads nie vanaf `DllMain` uit te voer nie. ’n Stilller patroon is om die plugin skoon te laat laai en dit dan eers uit te voer ná ’n realistiese editor-gebeurtenis, soos **opstart voltooi**, **bufferaktivering** of die **eerste getikte karakter**.
+## <span class="translation-source-anchor" id="low-noise-trigger-pattern-via-benotified"></span>Lae-geraas-snellerpatroon via `beNotified`
+Vir OPSEC behoort baie loonvragte **nie** vanuit `DllMain` afgevuur te word nie. ’n Minder opvallende patroon is om die inprop skoon te laat laai en dan eers uit te voer ná ’n realistiese redigeerdergebeurtenis, soos **opstart voltooi**, **bufferaktivering** of die **eerste getikte karakter**.
 
 ```c
 static bool fired = false;
@@ -68,10 +68,10 @@ extern "C" __declspec(dllexport) void beNotified(SCNotification *n) {
 }
 ```
 
-Dit stem beter ooreen met openbare offensive research as 'n raserige `DllMain`-beacon: die DLL word steeds tydens opstart outomaties gelaai, maar die kwaadwillige aksie word uitgestel totdat Notepad++ werklik in gebruik lyk.
+Dit stem beter ooreen met openbare aanstootlike navorsing as ’n opvallende `DllMain`-sein: die DLL word steeds tydens opstart outomaties gelaai, maar die kwaadwillige handeling word uitgestel totdat dit lyk asof Notepad++ werklik gebruik word.
 
-## Gebruik die plugin-konfigurasiegids as sekondêre berging
-Notepad++ stel `NPPM_GETPLUGINSCONFIGDIR` beskikbaar, wat die **huidige gebruiker se plugin-konfigurasiegids** terugstuur.<sup>[[3]](#references)</sup> 'n Kwaadwillige plugin kan dit gebruik om die DLL op skyf minimaal te hou, terwyl dit geënkripteerde config, opgevoerde payloads of taaklêers stoor in 'n pad wat soos normale plugin-toestand lyk.
+## <span class="translation-source-anchor" id="using-the-plugin-config-directory-as-secondary-storage"></span>Gebruik die inprop-konfigurasiegids as sekondêre berging
+Notepad++ stel `NPPM_GETPLUGINSCONFIGDIR` beskikbaar, wat die **huidige gebruiker se inprop-konfigurasiegids** teruggee.<sup>[[3]](#references)</sup> ’n Kwaadwillige inprop kan dit gebruik om die DLL op skyf minimaal te hou terwyl geïnkripteerde konfigurasie gestoor word, gefaseerde loonvragte of taaklêers in ’n pad wat by die normale inpropstatus inskakel.
 
 ```c
 wchar_t cfg[MAX_PATH] = {0};
@@ -80,28 +80,28 @@ SendMessage(nppData._nppHandle, NPPM_GETPLUGINSCONFIGDIR, MAX_PATH, (LPARAM)cfg)
 ```
 
 Operasioneel is dit nuttig wanneer jy die volgende wil hê:
-- ’n klein autoloaded bootstrap-DLL;
-- taaktoewysing per gebruiker sonder om weer aan die hoofinprop-binêr te raak;
-- om die **autoload-sneller** van die swaarder tweede stadium te skei.
+- ’n piepklein outomaties gelaaide aanvangs-DLL;
+- taaktoewysing per gebruiker sonder om weer aan die hoof-inpropbinêre lêer te raak;
+- om die **outomatiese laai-sneller** van die swaarder tweede fase te skei.
 
-## Reflective loader-inprop-patroon
-’n Gewapende inprop kan Notepad++ in ’n **reflective DLL loader** omskep:<sup>[[1]](#references)</sup>
-- Bied ’n minimale UI-/kieslysinskrywing (bv. "LoadDLL").
+## <span class="translation-source-anchor" id="reflective-loader-plugin-pattern"></span>Patroon vir ’n reflektiewe laaier-inprop
+’n Gewapende inprop kan Notepad++ in ’n **reflektiewe DLL-laaier** omskep:<sup>[[1]](#references)</sup>
+- Bied ’n minimale gebruikerskoppelvlak-/kieslysinskrywing aan (bv. "LoadDLL").
 - Aanvaar ’n **lêerpad** of **URL** om ’n loonvrag-DLL te gaan haal.
-- Map die DLL reflectief in die huidige proses en roep ’n uitgevoerde toegangspunt aan (bv. ’n loader-funksie binne die gehaalde DLL).
-- Voordeel: hergebruik ’n GUI-proses wat onskuldig lyk eerder as om ’n nuwe loader te begin; die loonvrag erf die integriteitsvlak van `notepad++.exe` (insluitend verhoogde kontekste).
-- Kompromieë: om ’n **ongesigneerde inprop-DLL** na skyf te skryf, is opvallend; ’n praktiese variasie is om die autoloaded inprop slegs as ’n stub te gebruik en die werklike implant elders geënkripteer/gestageer te hou.
+- Kaart die DLL reflektief in die huidige proses in en roep ’n uitgevoerde toegangspunt aan (bv. ’n laaierfunksie binne die gehaalde DLL).
+- Voordeel: hergebruik ’n GUI-proses wat onskuldig lyk in plaas daarvan om ’n nuwe laaier te begin; die loonvrag erf die integriteitsvlak van `notepad++.exe` (insluitend verhoogde kontekste).
+- Kompromieë: om ’n **ongetekende inprop-DLL** na skyf te skryf, is opvallend; ’n praktiese variasie is om die outomaties gelaaide inprop slegs as ’n stub te gebruik en die werklike inplanting elders geënkripteer/gefaseer te hou.
 
-## Notas oor opsporing en verharding
-- Blokkeer of monitor **skryfbewerkings na Notepad++-inpropgidse** (insluitend portable kopieë in gebruikersprofiele); aktiveer beheerde vouertoegang of toepassingstoelaatlyste.
-- Stel waarskuwings in vir **nuwe ongesigneerde DLL’s** onder `plugins`, veranderinge aan portable Notepad++-bome en ongewone **kindprosesse/netwerkaktiwiteit** vanaf `notepad++.exe`.
-- Stel ’n basislyn van wettige inproppe op en ondersoek enige nuwe DLL wat die normale Notepad++-inprop-koppelvlak uitvoer, maar ook shells, PowerShell of netwerkbeacons begin.
-- Dwing inpro 설치 via **Plugins Admin** af en beperk die uitvoering van portable kopieë vanaf onbetroubare paaie.
+## <span class="translation-source-anchor" id="detection-and-hardening-notes"></span>Notas oor opsporing en verharding
+- Blokkeer of monitor **skrywery na Notepad++-inpropgidse** (insluitend draagbare kopieë in gebruikersprofiele); aktiveer beheerde vouertoegang of laat toepassings toe via ’n toestemmingslys.
+- Waarsku oor **nuwe ongetekende DLL’s** onder `plugins`, veranderinge aan draagbare Notepad++-bome, en ongewone **kindprosesse/netwerkaktiwiteit** van `notepad++.exe`.
+- Stel ’n basislyn van wettige inproppe op en ondersoek enige nuwe DLL wat die normale Notepad++-inprop-koppelvlak uitvoer, maar ook skulpe, PowerShell of netwerkbakenboodskappe begin.
+- Dwing inpropinstallasie slegs via **Plugins Admin** af, en beperk die uitvoering van draagbare kopieë vanaf onvertroude paaie.
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
-- [1] [TrustedSec - Notepad++ Inproppe: Inprop en loonvrag](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
-- [2] [Notepad++ Gebruikershandleiding - Inproppe](https://npp-user-manual.org/docs/plugins/)
-- [3] [Notepad++ Gebruikershandleiding - Inpropkommunikasie](https://npp-user-manual.org/docs/plugin-communication/)
+- [1] [TrustedSec - Notepad++-inproppe: Inprop en loonvrag](https://trustedsec.com/blog/notepad-plugins-plug-and-payload)
+- [2] [Notepad++-gebruikershandleiding - Inproppe](https://npp-user-manual.org/docs/plugins/)
+- [3] [Notepad++-gebruikershandleiding - Inpropkommunikasie](https://npp-user-manual.org/docs/plugin-communication/)
 
 {{#include ../../banners/hacktricks-training.md}}
