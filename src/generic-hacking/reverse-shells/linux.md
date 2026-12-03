@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-**As jy vrae oor enige van hierdie doppe het, kan jy dit nagaan met** [**https://explainshell.com/**](https://explainshell.com/).<sup>[[9]](#references)</sup>
+As jy vrae het oor enige van hierdie skulpe, kan jy dit met [explainshell](https://explainshell.com/) nagaan.<sup>[[9]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="full-tty"></span>Volledige TTY
 

@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**Beste hulpmiddel om Windows-plaaslike privilegie-eskalasievektore op te spoor:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
+### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**Beste hulpmiddel om plaaslike Windows-regte-eskalasievektore te soek:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
 
 Hierdie bladsy bring die algemene metodologie vir Windows-privilegie-eskalasie uit verskeie grondliggende gidse byeen.<sup>[[1]](#references)[[3]](#references)[[6]](#references)[[7]](#references)[[8]](#references)[[11]](#references)</sup> Die praktiese enumerasievloei is ook gegrond op werkswinkels en kontrolelyste uit die gemeenskap.<sup>[[4]](#references)[[9]](#references)[[10]](#references)</sup> Die historiese aanvalmateriaal sluit die DerbyCon-aanbieding oor Windows-privilegie-eskalasie in.<sup>[[5]](#references)</sup>
 
@@ -2452,7 +2452,7 @@ DeleteFileW(L"C:\\Config.Msi::$INDEX_ALLOCATION");
 > Al roep jy ’n API vir die uitvee van ’n *lêer* aan, **vee dit die vouer self uit**.
 
 ### <span class="translation-source-anchor" id="from-folder-contents-delete-to-system-eop"></span>Van die uitvee van vouerinhoud na SYSTEM-EoP
-Wat as jou primitiewe bewerking jou nie toelaat om willekeurige lêers/vouers uit te vee nie, maar dit **wel die uitvee van die *inhoud* van ’n vouer onder beheer van ’n aanvaller toelaat**?
+Wat as jou primitief jou nie toelaat om willekeurige lêers/vouers te verwyder nie, maar dit **wel toelaat om die inhoud van ’n aanvallerbeheerde vouer te verwyder**?
 
 1. Stap 1: Stel ’n lokvouer en -lêer op
 - Skep: `C:\temp\folder1`
@@ -2612,7 +2612,7 @@ As jy daarin slaag om 'n DLL te **kaap** wat deur 'n **proses** wat as **SYSTEM*
 [~~**Sherlock**~~](https://github.com/rasta-mouse/Sherlock) **~~**~~ -- Soek na bekende kwesbaarhede vir voorregverhoging (VEROUDERD; gebruik Watson)\
 [~~**WINspect**~~](https://github.com/A-mIn3/WINspect) -- Plaaslike kontroles **(Administrateurregte benodig)**
 
-**Exe**
+**Voer uit**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- Soek na bekende kwesbaarhede vir voorregverhoging (moet met VisualStudio saamgestel word) ([**vooraf saamgestel**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
 [**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Deursoek die gasheer vir verkeerde konfigurasies (meer ’n hulpmiddel om inligting in te samel as vir voorregverhoging) (moet saamgestel word) **(**[**vooraf saamgestel**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\

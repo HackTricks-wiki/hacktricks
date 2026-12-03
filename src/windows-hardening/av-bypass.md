@@ -57,7 +57,7 @@ Statiese opsporing word bereik deur bekende kwaadwillige stringe of grepe-reekse
 
 As jy die binêre lêer enkripteer, sal AV jou program nie kan opspoor nie, maar jy sal ’n soort laaier nodig hê om die program in die geheue te dekripteer en uit te voer.
 
-- **Verdoeseling**
+- **Versluiering**
 
 Soms hoef jy net ’n paar stringe in jou binêre lêer of skrip te verander om dit by AV verby te kry, maar dit kan ’n tydrowende taak wees, afhangend van wat jy probeer verdoesel.
 
@@ -971,7 +971,7 @@ https://github.com/praetorian-code/vulcan
 
 ## <span class="translation-source-anchor" id="bring-your-own-vulnerable-driver-byovd--killing-avedr-from-kernel-space"></span>Bring Your Own Vulnerable Driver (BYOVD) – Skakel AV/EDR vanuit die kernruimte af
 
-Storm-2603 het ’n klein konsolehulpmiddel, bekend as **Antivirus Terminator** , gebruik om eindpuntbeskerming af te skakel voordat losprysware laat val is. Die hulpmiddel bring sy **eie kwesbare maar *ondertekende* drywer** saam en misbruik dit om bevoorregte kernbewerkings uit te voer wat selfs AV-dienste met Protected-Process-Light (PPL) nie kan blokkeer nie.<sup>[[12]](#references)</sup>
+Storm-2603 het ’n klein konsolehulpmiddel, bekend as **Antivirus Terminator** , gebruik om eindpuntbeskerming af te skakel voordat losprysware laat val is. Die hulpmiddel bring sy **eie kwesbare maar ondertekende drywer** saam en misbruik dit om bevoorregte kernbewerkings uit te voer wat selfs Protected-Process-Light (PPL)-AV-dienste nie kan blokkeer nie.<sup>[[12]](#references)</sup>
 
 Belangrike punte
 1. **Ondertekende drywer**: Die lêer wat na die skyf geskryf word, is `ServiceMouse.sys`, maar die binêre lêer is die wettig ondertekende drywer `AToolsKrnl64.sys` van Antiy Labs se “System In-Depth Analysis Toolkit”. Omdat die drywer ’n geldige Microsoft-handtekening dra, laai dit selfs wanneer Driver-Signature-Enforcement (DSE) geaktiveer is.

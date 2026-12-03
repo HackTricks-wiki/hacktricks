@@ -24,7 +24,7 @@ Die **uitgebreide kenmerk `com.apple.macl`** word by die nuwe **lêer** gevoeg o
 
 ### <span class="translation-source-anchor" id="tcc-clickjacking"></span>TCC-klikjakkals
 
-Dit is moontlik om **’n venster oor die TCC-aanporboodskap te plaas** sodat die gebruiker dit **aanvaar** sonder om dit agter te kom. Jy kan ’n PoC vind in [**TCC-ClickJacking**](https://github.com/breakpointHQ/TCC-ClickJacking).<sup>[[18]](#references)</sup>
+Dit is moontlik om **'n venster oor die TCC-aanporboodskap te plaas** sodat die gebruiker dit **aanvaar** sonder om dit agter te kom. Jy kan 'n PoC in [TCC-ClickJacking](https://github.com/breakpointHQ/TCC-ClickJacking) vind.<sup>[[18]](#references)</sup>
 
 <figure><img src="broken-reference" alt=""><figcaption><p><a href="https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg">https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg</a></p></figcaption></figure>
 

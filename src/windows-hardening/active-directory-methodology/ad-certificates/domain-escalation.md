@@ -81,7 +81,7 @@ Die sertifikaatsjablone in die konfigurasieskema van die AD-woud, spesifiek dié
 
 Die tweede misbruikscenario is ’n variasie van die eerste:
 
-1. Die ondernemings-CA verleen inskrywingsregte aan gebruikers met lae voorregte.
+1. Die Enterprise CA verleen inskrywingsregte aan gebruikers met lae voorregte.
 2. Die vereiste vir bestuurdergoedkeuring is gedeaktiveer.
 3. Die vereiste vir gemagtigde handtekeninge is weggelaat.
 4. ’n Te toegeeflike sekuriteitsbeskrywer op die sertifikaatsjabloon verleen sertifikaatinskrywingsregte aan gebruikers met lae voorregte.
@@ -411,7 +411,7 @@ Certipy v4.0.0 - by Oliver Lyak (ly4k)
 
 Benewens die klassieke ESC7-misbruike (om EDITF-kenmerke te aktiveer of hangende versoeke goed te keur), het **Certify 2.0** 'n splinternuwe primitief onthul wat slegs die rol *Manage Certificates* (ook bekend as **Certificate Manager / Officer**) op die ondernemings-CA vereis.<sup>[[3]](#references)</sup>
 
-Die `ICertAdmin::SetExtension`-RPC-metode kan deur enige prinsipaal met *Manage Certificates* uitgevoer word.  Hoewel wettige CA's die metode tradisioneel gebruik het om uitbreidings op **hangende** versoeke by te werk, kan 'n aanvaller dit misbruik om **'n *nie-verstek* -sertifikaatuitbreiding by te voeg** (byvoorbeeld 'n pasgemaakte *Certificate Issuance Policy* -OID soos `1.1.1.1`) by 'n versoek wat op goedkeuring wag.
+Die `ICertAdmin::SetExtension`-RPC-metode kan deur enige prinsipaal met *Manage Certificates* uitgevoer word.  Hoewel die metode tradisioneel deur wettige sertifikaatowerhede gebruik is om uitbreidings op **hangende** versoeke by te werk, kan ’n aanvaller dit misbruik om **’n nie-versteksertifikaatuitbreiding by te voeg** (byvoorbeeld ’n pasgemaakte Certificate Issuance Policy-OID soos `1.1.1.1`) by ’n versoek wat op goedkeuring wag.
 
 Omdat die geteikende sjabloon **nie 'n verstekwaarde vir daardie uitbreiding definieer nie**, sal die CA NIE die aanvaller-beheerde waarde oorskryf wanneer die versoek uiteindelik uitgereik word nie.  Die gevolglike sertifikaat bevat dus 'n aanvallergekose uitbreiding wat kan:
 
@@ -434,7 +434,7 @@ Kortom, *Manage Certificates* – wat voorheen as die “minder kragtige” helf
                      --request-id 1337 \
                      --set-extension "1.1.1.1=DER,10,01 01 00 00"  # fake issuance-policy OID
    ```
-   *As die sjabloon nie reeds die *Certificate Issuance Policies* -uitbreiding definieer nie, sal die waarde hierbo ná uitreiking behoue bly.*
+   As die sjabloon nie reeds die Certificate Issuance Policies-uitbreiding definieer nie, word die waarde hierbo ná uitreiking behou.
 
 3. **Reik die versoek uit** (as jou rol ook goedkeuringsregte vir *Manage Certificates* het), of wag dat 'n operateur dit goedkeur.  Sodra dit uitgereik is, laai die sertifikaat af:
    ```powershell
@@ -856,7 +856,7 @@ ESC14 teiken **eksplisiete sertifikaatkarterings** in Active Directory (AD), spe
 - **Historiese/voorwaardelike voorvereiste**: Die teiken het ’n swak X509RFC822-kartering in `altSecurityIdentities`, die aanvaller kan ’n inskrywer se `mail`-kenmerk wysig, en ’n geskikte sjabloon sluit daardie e-posadres in ’n kliëntstawingsertifikaat in, sonder ’n botsende SID-binding. Stawing vereis ook ’n omgewing wat steeds die swak kartering aanvaar; Volle Afdwinging verwerp sertifikaatkarterings wat slegs swak karterings gebruik. ’n Skryfbare `mail`-kenmerk alleen is bloot ’n leidraad.
 #### <span class="translation-source-anchor" id="scenario-c-target-has-x509issuersubject-mapping"></span>Scenario C: Teiken het ’n X509IssuerSubject-kartering
 
-- **Voorvereiste**: Die teiken het ’n swak eksplisiete X509IssuerSubject-kartering in `altSecurityIdentities`. Die aanvaller kan die `cn`- of `dNSHostName`-kenmerk op ’n slagofferhoofentiteit stel om met die onderwerp van die teiken se X509IssuerSubject-kartering ooreen te stem. Daarna kan die aanvaller ’n sertifikaat as die slagoffer inskryf en dié sertifikaat gebruik om as die teiken te staaf.
+- **Voorvereiste**: Die teiken het ’n swak eksplisiete X509IssuerSubject-kartering in `altSecurityIdentities`. Die aanvaller kan die `cn`- of `dNSHostName`-kenmerk op ’n slagofferhoofentiteit stel om met die onderwerp van die teiken se X509IssuerSubject-kartering ooreen te stem. Dan kan die aanvaller ’n sertifikaat as die slagoffer aanvra en dit gebruik om as die teiken te staaf.
 #### <span class="translation-source-anchor" id="scenario-d-target-has-x509subjectonly-mapping"></span>Scenario D: Teiken het ’n X509SubjectOnly-kartering
 
 - **Voorvereiste**: Die teiken het ’n swak X509SubjectOnly-eksplisiete kartering in `altSecurityIdentities`. Die aanvaller kan die `cn`- of `dNSHostName`-kenmerk op ’n slagofferprinsipaal instel om met die onderwerp van die teiken se X509SubjectOnly-kartering ooreen te stem. Dan kan die aanvaller ’n sertifikaat as die slagoffer aanvra en dit gebruik om as die teiken te staaf.
