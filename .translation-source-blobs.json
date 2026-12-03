@@ -74,6 +74,7 @@
     "src/generic-methodologies-and-resources/external-recon-methodology/github-leaked-secrets.md": "243a441b206f41ec9d0f54c21bdb52a87064f381",
     "src/generic-methodologies-and-resources/pentesting-network/network-protocols-explained-esp.md": "ece75f96649a4df03b630db9e13b2129ad32919a",
     "src/generic-methodologies-and-resources/pentesting-network/nmap-summary-esp.md": "29dbbc3931fad0d30ca4d609ffb6d99e0264f9b5",
+    "src/generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md": "8747099b265b16025dc5ebafce7e2ae8b1676520",
     "src/generic-methodologies-and-resources/pentesting-wifi/open-wifi-opn.md": "0960f44145eb8fc11c698d413c62870573863903",
     "src/generic-methodologies-and-resources/pentesting-wifi/protected-management-frames-pmf.md": "eb22b8a902c85937296790c9e3aded9d81c1dbbf",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-defense-monitoring-and-wids.md": "b8f00aac3532a40ce341727dacbe90205b4188d7",
