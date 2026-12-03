@@ -232,6 +232,7 @@
     "src/pentesting-web/sql-injection/postgresql-injection/big-binary-files-upload-postgresql.md": "3e311432d6722ff317f5847c92054fa67424d0ab",
     "src/pentesting-web/sql-injection/postgresql-injection/pl-pgsql-password-bruteforce.md": "98ed99a27e03f91c067b288a6a5ec1941773e1dc",
     "src/pentesting-web/sql-injection/postgresql-injection/rce-with-postgresql-languages.md": "386989b7aba16cf8c4608a8ce070e381b4f96a58",
+    "src/pentesting-web/ssrf-server-side-request-forgery/README.md": "a7e7ee55dbe61b218290bbdc8c884791accfc033",
     "src/pentesting-web/ssti-server-side-template-injection/README.md": "e86b580d03fdaead8d39892e9a5412ed8d453833",
     "src/pentesting-web/unicode-injection/README.md": "4b1ff54f1f8b11d381bbfa153d377127d699d127",
     "src/pentesting-web/web-tool-wfuzz.md": "dc63aae6bb17136a1790976f5776f7ca64f3e3c3",
