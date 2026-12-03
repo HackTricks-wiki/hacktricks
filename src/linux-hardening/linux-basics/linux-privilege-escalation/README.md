@@ -1664,10 +1664,12 @@ Nếu bạn gặp lỗi như
 
 Dự án tập hợp các chức năng hợp lệ của những tệp nhị phân Unix có thể bị lợi dụng để thoát khỏi shell bị giới hạn, leo thang hoặc duy trì đặc quyền nâng cao, truyền tệp, khởi chạy shell bind và reverse, cũng như hỗ trợ các tác vụ hậu khai thác khác.
 
-> gdb -nx -ex '!sh' -ex quit\
-> sudo mysql -e '! /bin/sh'\
-> strace -o /dev/null /bin/sh\
-> sudo awk 'BEGIN {system("/bin/sh")}
+```bash
+gdb -nx -ex '!sh' -ex quit
+sudo mysql -e '! /bin/sh'
+strace -o /dev/null /bin/sh
+sudo awk 'BEGIN {system("/bin/sh")}'
+```
 
 
 {{#ref}}
@@ -1979,7 +1981,7 @@ Các tệp này ảnh hưởng đến người có thể đăng nhập và cách
 - **`/etc/securetty`**: giới hạn nơi root có thể đăng nhập (danh sách TTY được phép).
 - **`/etc/motd`**: biểu ngữ sau khi đăng nhập (có thể làm lộ thông tin môi trường hoặc bảo trì).
 
-### PermitRootLogin
+### <span class="translation-source-anchor" id="permitrootlogin"></span>Cho phép đăng nhập bằng tài khoản root
 
 Chỉ định liệu root có thể đăng nhập bằng ssh hay không. Giá trị mặc định của OpenSSH thượng nguồn là `prohibit-password`; cấu hình của bản phân phối có thể ghi đè giá trị này. Các giá trị có thể có:
 
@@ -1996,7 +1998,7 @@ Khóa CA riêng cũng có thể sử dụng được **mà người dùng hiện
 
 Để xem đường dẫn tin cậy CA riêng biệt theo từng tài khoản, hãy xem [nhầm lẫn dấu phân cách principal trong chứng chỉ SSH](../../../network-services-pentesting/pentesting-ssh.md#ssh-certificate-principal-delimiter-confusion).
 
-### AuthorizedKeysFile
+### <span class="translation-source-anchor" id="authorizedkeysfile"></span>Tệp khóa được ủy quyền
 
 Chỉ định các tệp chứa khóa công khai có thể dùng để xác thực người dùng. Tệp có thể chứa các token như `%h`, sẽ được thay bằng thư mục chính. **Bạn có thể chỉ định đường dẫn tuyệt đối** (bắt đầu bằng `/`) hoặc **đường dẫn tương đối tính từ thư mục chính của người dùng**. Ví dụ:
 
