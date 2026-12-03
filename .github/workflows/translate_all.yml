@@ -47,6 +47,14 @@ on:
         description: "Run translator checks without publishing"
         type: boolean
         default: false
+      segment_canary:
+        description: "Read-only segment translation test of up to five source pages"
+        type: boolean
+        default: false
+      segment_id:
+        description: "Optional segment ID for a one-leaf diagnostic canary"
+        type: string
+        default: ''
       audit_only:
         description: "Audit the selected languages or all languages if no selection is provided"
         type: boolean
@@ -128,6 +136,7 @@ permissions:
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
   SHARED_TRANSLATOR_REF: d785c03b1dd0fb8ab70950982261aa5705fa7fb7
+  SEGMENT_CANARY_REF: ef0a256b7ace1a14693047666520badebd5a3b05
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -145,6 +154,11 @@ jobs:
         if: ${{ inputs.retry_only && ((inputs.files == '' && inputs.reviewed_editions == '') || inputs.validate_only || inputs.audit_only || inputs.error_pages_only || inputs.license_only || inputs.ui_assets_only || inputs.landing_only || inputs.faq_only || inputs.welcome_only || inputs.translation_base_sha != '' || inputs.translation_head_sha != '' || inputs.navigation_only) }}
         run: |
           echo "Chapter-only retries require chapter paths and cannot be combined with other run modes." >&2
+          exit 1
+      - name: Check read-only segment canary selection
+        if: ${{ inputs.segment_canary && (!inputs.validate_only || inputs.files == '' || inputs.only_language == '') }}
+        run: |
+          echo "Segment canary requires validate_only, source files, and one language." >&2
           exit 1
       - name: Check reviewed bookmark mode
         if: ${{ inputs.anchors_from_branch && (!inputs.retry_only || !inputs.publish_reviewed) }}
@@ -195,6 +209,37 @@ jobs:
           python -m unittest discover -s scripts -p 'test_translation_*.py'
           python scripts/translation_matrix.py --check-menu theme/index.hbs
           node --test scripts/test_navigation_l10n.js scripts/test_search.js
+
+      - name: Run read-only segment canary
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.segment_canary && inputs.validate_only }}
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CANARY_FILES: ${{ inputs.files }}
+          CANARY_LANGUAGE: ${{ inputs.only_language }}
+          CANARY_SEGMENT: ${{ inputs.segment_id }}
+        run: |
+          set -euo pipefail
+          if [[ "$CANARY_LANGUAGE" == *,* ]]; then
+            echo "Choose one language for a read-only segment canary." >&2
+            exit 1
+          fi
+          workdir=$(mktemp -d)
+          shared_url="https://raw.githubusercontent.com/HackTricks-wiki/hacktricks-cloud/$SEGMENT_CANARY_REF/scripts"
+          for script in segment_canary segment_translator translator translation_backlog translation_quality; do
+            wget -4 -nv --tries=5 --waitretry=2 --timeout=30 -O "$workdir/$script.py" "$shared_url/$script.py"
+          done
+          cp scripts/translation_matrix.py scripts/seo_postprocess.py "$workdir/"
+          PYTHONPATH="$workdir" python "$workdir/segment_canary.py" \
+            --language "$CANARY_LANGUAGE" --files "$CANARY_FILES" \
+            --model gpt-6-luna --segment-id "$CANARY_SEGMENT" \
+            --output "$GITHUB_WORKSPACE/segment-canary-output/segment-canary.json"
+      - uses: actions/upload-artifact@v7
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.segment_canary && inputs.validate_only }}
+        with:
+          name: segment-canary
+          path: segment-canary-output/
+          if-no-files-found: error
 
   review-language-editions:
     name: Audit published translation editions
