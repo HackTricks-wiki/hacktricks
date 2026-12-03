@@ -49,6 +49,7 @@
     "src/binary-exploitation/stack-overflow/stack-shellcode/README.md": "633687c9a80572479bd51e3bcf0ac6f37081de9c",
     "src/binary-exploitation/stack-overflow/stack-shellcode/stack-shellcode-arm64.md": "3540d51467a5b01b83ec84c2f48420fa3e70f26f",
     "src/binary-exploitation/windows-kernel-exploitation/uasp-report-luns-cache-size-oob-write.md": "73af8c0294b3b41dc381f7a5498c57e5ec134495",
+    "src/blockchain/blockchain-and-crypto-currencies/defi-amm-virtual-balance-cache-exploitation.md": "0d6a3d2480605da00f426948cad1603516894796",
     "src/blockchain/blockchain-and-crypto-currencies/investment-terms.md": "2e14891710b0f16d68725ca4db86b407b1c8054f",
     "src/blockchain/blockchain-and-crypto-currencies/web3-signing-workflow-compromise-safe-delegatecall-proxy-takeover.md": "41007dfcb8a9f102cbac9a42e83b63d1a514d63b",
     "src/blockchain/smart-contract-security/mutation-testing-with-slither.md": "3878e43d95625f0503efb07a46003b5638fd7e3a",
