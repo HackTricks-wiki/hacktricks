@@ -113,7 +113,7 @@ class SourceTechnicalLiteralTests(unittest.TestCase):
             "src/pentesting-web/xxe-xee-xml-external-entity.md":
                 "Main attacks - New Entity test: Lets try to read /etc/passwd in different ways.",
             "src/mobile-pentesting/android-app-pentesting/frida-tutorial/objection-tutorial.md":
-                "Hooking being easy - Hooking (watching) a method:",
+                "Objection output while watching MainActivity.sum",
         }
         for path, expected in samples.items():
             text = (self.ROOT / path).read_text(encoding="utf-8")
