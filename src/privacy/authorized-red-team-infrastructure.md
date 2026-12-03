@@ -1,149 +1,151 @@
-# Authorized Red-Team Infrastructure
+# <span class="translation-source-anchor" id="authorized-red-team-infrastructure"></span>승인된 레드팀 인프라
 
 {{#include ../banners/hacktricks-training.md}}
 
-내구성 있는 현장 장치에는 [Capture-Resilient Authorized Field Nodes](capture-resilient-authorized-field-nodes.md) 설계와 의심 장치 발견 대응 runbook을 사용합니다.
+장기간 현장에 설치하는 장치에는 [캡처 복원력 있는 승인된 현장 노드](capture-resilient-authorized-field-nodes.md) 설계와 의심스러운 발견 상황 대응 런북을 사용하세요.
 
-전문 red team의 목표는 책임을 면하는 것이 아니라 **통제된 귀속**을 확보하는 것입니다. 대상이 운영자의 자택 IP나 개인 계정을 쉽게 확인할 수 없어야 하지만, engagement 소유자는 출처를 식별하고, 작업을 중지하며, abuse report를 처리하고, 증거를 보존하고, 승인을 입증할 수 있어야 합니다.
+전문 레드팀의 목표는 책임을 면하는 것이 아니라 **통제된 귀속**입니다. 대상에게 운영자의 자택 IP나 개인 계정이 쉽게 드러나서는 안 됩니다. 반면 참여 책임자는 출처를 식별하고, 작전을 중단하고, 악용 신고에 대응하고, 증거를 보존하고, 승인을 입증할 수 있어야 합니다.
 
-이 페이지는 합법적인 engagement를 위한 deployment baseline입니다. 침해된 ORB, residential relay, fronting, dead drop, 인근 wireless pivot을 포함해 이를 모방하려는 adversary tradecraft는 [Offensive Infrastructure and Attribution Evasion](offensive-infrastructure-and-attribution-evasion.md)과 [Government and APT Case Studies](government-and-apt-case-studies.md)에서 시작한 다음, [authorized labs](authorized-adversary-emulation-labs.md)에서 필요한 telemetry를 재현합니다.
+이 페이지는 합법적인 참여를 위한 배포 기준입니다. 모방하려는 적대자의 기법(침해된 ORB, 주거용 릴레이, 프런팅 등)의 경우, 데드 드롭과 인근 무선 피벗을 포함해—[공격 인프라 및 귀속 회피](offensive-infrastructure-and-attribution-evasion.md)와 [정부 및 APT 사례 연구](government-and-apt-case-studies.md)부터 살펴본 다음, [승인된 실습 환경](authorized-adversary-emulation-labs.md)에서 필수 텔레메트리를 재현하세요.
 
-NIST는 rules of engagement (ROE)를 정의된 testing 활동에 대한 권한을 부여하는 사전 설정된 제약 조건으로 정의합니다.<sup>[[1]](#references)</sup> Privacy architecture는 해당 권한을 확대할 수 없습니다.
+NIST는 교전 규칙(ROE)을 지정된 테스트 활동에 권한을 부여하는 사전 설정 제약 조건으로 정의합니다.<sup>[[1]](#references)</sup> 개인정보 보호 아키텍처가 그 권한을 확대할 수는 없습니다.
 
-## egress 패턴 선택
+## <span class="translation-source-anchor" id="choose-an-egress-pattern"></span>이그레스 패턴 선택
 
-| 패턴 | 최적의 용도 | 대상이 보는 것 | Provider/local observer가 보는 것 | 책임 추적성 |
+| 패턴 | 최적의 용도 | 대상에게 보이는 정보 | 제공업체/현지 관찰자에게 보이는 정보 | 책임 추적성 |
 |---|---|---|---|---|
-| Client-provided VPN/jump host | 대부분의 assessment | Client address range | Client identity와 operator access | 가장 강력 |
-| Red-team 조직 bastion | 반복 가능한 통제된 egress | Organization range | Hosting provider와 organization | 강력 |
-| Engagement-specific VPS | Client/campaign 격리 | VPS address | Host account, billing, control-plane 및 access logs | 문서화된 경우 강력 |
-| Approved commercial VPN | Provider와 ROE가 허용한 research/scanning | Shared/dedicated VPN egress | VPN account와 source connection | 중간 |
-| Tor Browser | destination unlinkability가 필요한 Web research | Tor exit | Local network는 Tor/bridge를 보고, destination은 Tor를 봄 | allowlisted source attribution에는 부적합 |
-| Client-approved on-site drop | Internal simulation | On-site device/address | Site network와 remote tunnel provider | inventory가 관리된 경우 강력 |
-| Lawful guest Wi-Fi | 저위험 administrative/research 용도 | Venue public IP 또는 tunnel egress | Venue, ISP, VPN/Tor | 약하며 물리적으로 관찰 가능 |
+| 고객 제공 VPN/점프 호스트 | 대부분의 평가 | 고객 주소 범위 | 고객 신원 및 운영자 접근 | 가장 강력함 |
+| 레드팀 조직 배스천 | 반복 가능한 통제형 이그레스 | 조직 주소 범위 | 호스팅 제공업체 및 조직 | 강력함 |
+| 참여 업무 전용 VPS | 고객/캠페인 격리 | VPS 주소 | 호스트 계정, 청구, 제어 플레인 및 액세스 로그 | 문서화된 경우 강력함 |
+| 승인된 상용 VPN | 제공업체 및 ROE에서 허용하는 조사/스캔 | 공유/전용 VPN 송신 지점 | VPN 계정 및 원본 연결 | 중간 |
+| Tor Browser | 목적지에서 연결 관계를 추적할 수 없어야 하는 웹 조사 | Tor 출구 노드 | 로컬 네트워크에는 Tor/브리지가 보이고, 목적지에는 Tor가 보임 | 허용 목록 기반의 출처 귀속에는 적합하지 않음 |
+| 고객이 승인한 현장 장비 | 내부 시뮬레이션 | 현장 기기/주소 | 현장 네트워크 및 원격 터널 제공업체 | 목록화되어 있으면 강력함 |
+| 합법적인 게스트 Wi-Fi | 위험도가 낮은 관리/조사 용도 | 장소의 공인 IP 또는 터널 송신 지점 | 장소, ISP, VPN/Tor | 취약하고 물리적으로 관찰 가능 |
 
-대부분의 작업에서는 consumer anonymity service보다 client-provided 또는 organization-controlled fixed egress가 더 안전하고 빠릅니다. 또한 exercise 설계에 따라 defender가 알려진 source range를 allowlist하거나, 모니터링하거나, 의도적으로 **allowlist하지 않도록** 할 수 있습니다.
+대부분의 작업에서는 고객이 제공하거나 조직이 통제하는 고정 출구가 일반 소비자용 익명화 서비스보다 더 안전하고 빠릅니다. 또한 방어 담당자가 훈련 설계에 따라 알려진 출발지 범위를 허용 목록에 추가하거나, 모니터링하거나, 의도적으로 **허용 목록에 추가하지** 않을 수도 있습니다.
 
-## ROE infrastructure annex
+## <span class="translation-source-anchor" id="roe-infrastructure-annex"></span>ROE 인프라 부록
 
-deployment 전에 다음을 기록합니다.
+배포 전에 다음을 기록하세요.
 
-- authorization을 부여하고 수령하는 legal entity;
-- 정확한 target과 명시적인 exclusion;
-- 시작/종료 시각, time zone 및 허용된 technique;
-- source IP, autonomous-system/provider 이름, domain, redirector, mail infrastructure 및 현장 장치 식별자;
-- phishing, C2, credential capture, wireless testing, physical access, denial-of-service, persistence 또는 third-party service의 허용 여부;
-- client 및 provider 승인과 사전 notification reference;
-- emergency stop phrase, 24/7 client 및 provider abuse contact, 최대 응답 시간;
-- 수집할 수 있는 data class, encryption, access, retention 및 deletion;
-- 누가 public infrastructure와 operator 간 mapping을 보유하는지를 포함한 evidence 및 logging 요구 사항;
-- teardown, domain expiration, certificate revocation, credential rotation, device recovery 및 최종 attestation.
+- 승인을 부여하고 받는 법인
+- 정확한 대상과 명시적 제외 항목
+- 시작/종료 시각, 시간대, 허용된 기법
+- 출발지 IP, 자율 시스템/제공업체 이름, 도메인, 리디렉터, 메일 인프라, 현장 장치 식별자
+- 피싱, C2, 자격 증명 수집, 무선 테스트, 물리적 접근, 서비스 거부, 지속성 또는 제3자 서비스의 허용 여부
+- 고객 및 제공업체의 승인(사전 통지 참조 번호 포함)
+- 긴급 중단 문구, 고객 및 제공업체의 24시간 연중무휴 남용 대응 연락처, 최대 응답 시간
+- 수집 가능한 데이터 등급, 암호화, 접근, 보존 및 삭제
+- 증거 및 로깅 요구사항(공개 인프라와 운영자를 연결하는 정보를 보관하는 주체 포함)
+- 철거, 도메인 만료, 인증서 폐기, 자격 증명 교체, 장치 회수 및 최종 확인서
 
-Public IP와 domain이 실제로 authorization을 부여한 당사자가 제어하는 것인지, 또는 scope에 명시적으로 포함되어 있는지 확인합니다. NIST SP 800-115는 testing 전에 public target address가 해당 organization의 관리 범위에 속하는지 확인할 것을 권장합니다.<sup>[[2]](#references)</sup>
+공개 IP와 도메인이 실제로 승인 주체의 통제하에 있거나 범위에 명시적으로 포함되는지 확인하세요. NIST SP 800-115는 테스트 전에 공개 대상 주소가 조직의 관리 범위에 속하는지 확인할 것을 권고합니다.<sup>[[2]](#references)</sup>
 
-## Engagement-specific fast egress
+## <span class="translation-source-anchor" id="engagement-specific-fast-egress"></span>참여 건별 고정 출구
 
-### Build workflow
+### <span class="translation-source-anchor" id="build-workflow"></span>워크플로 구축
 
-1. **Engagement account/project 생성:** 정확한 billing 및 ownership 정보를 사용해 red-team organization 아래에 생성합니다. 다른 client와 role, API key, budget 및 audit log를 분리합니다.
-2. **모든 provider policy 확인:** Cloud, VPS, CDN, domain, email 및 VPN provider는 서로 다른 규칙을 적용합니다. 예를 들어 AWS는 특정 assessment를 허용하지만 hosted C2/covert simulation에는 사전 승인을 요구하며, 명시된 활동을 금지합니다.<sup>[[3]](#references)</sup>
-3. **고정 egress address 할당:** 이를 ROE annex에 기록합니다. 빠른 IP/resource cycling은 incident response를 복잡하게 만들고 provider policy를 위반할 수 있으므로 피합니다.
-4. **Management 강화:** key-only SSH 또는 identity-aware management plane, phishing-resistant MFA, 별도의 admin network, least privilege, patch된 image, public admin port 차단 및 암호화된 secret storage를 사용합니다.
-5. **Full-tunnel 경로 생성:** operator endpoint에서 bastion까지 연결합니다. DNS와 IPv6를 명시적으로 routing하고 tunnel이 중단되면 firewall deny를 적용합니다.
-6. **Outbound destination 및 port 제한:** 가능한 경우 authorized scope로 제한합니다. Scanner에 rate limit을 적용하고 되돌릴 수 없거나 파괴적인 technique은 별도의 approval gate 뒤에 둡니다.
-7. **감시가 아닌 accountability를 위한 logging:** operator authentication, configuration change, start/stop, source address, scoped destination 및 tool/job identifier를 기록합니다. exercise에 필요하고 data plan으로 보호되는 경우가 아니라면 payload/credential capture를 피합니다.
-8. **Organization이 소유한 controlled endpoint를 통한 검증:** 관찰된 IPv4/IPv6, DNS path, reverse DNS, clock, source-port behavior, failure/reconnect 및 provider abuse contact를 확인합니다.
-9. **Attribution map을 안전하게 공유:** exercise controller 또는 합의된 escrow contact와 안전하게 공유합니다. Blind detection이 test의 일부라면 target team에 이를 공개하지 않습니다.
+1. 레드팀 조직 내에 **참여 건별 계정/프로젝트를 생성하고** 정확한 결제 및 소유권 정보를 입력합니다. 다른 고객과 역할, API 키, 예산, 감사 로그를 분리하세요.
+2. **모든 제공업체의 정책을 확인하세요.** 클라우드, VPS, CDN, 도메인, 이메일, VPN 제공업체마다 규칙이 다릅니다. 예를 들어 AWS는 지정된 평가를 허용하지만, 호스팅 C2/은밀한 시뮬레이션에는 사전 승인이 필요하며 열거된 활동은 금지합니다.<sup>[[3]](#references)</sup>
+3. **고정 출구 주소를 할당해** ROE 부록에 기재하세요. IP/리소스를 빠르게 교체하지 마세요. 이는 사고 대응을 복잡하게 하고 제공업체 정책을 위반할 수 있습니다.
+4. **관리 체계를 강화하세요:** 키 전용 SSH 또는 ID 인식형 관리 영역, 피싱 방지 MFA, 별도의 관리자 네트워크, 최소 권한, 패치된 이미지, 공개 관리자 포트 차단, 암호화된 비밀 정보 저장소를 사용하세요.
+5. **운영자 엔드포인트에서 배스천까지 전체 터널 경로를** 구축하세요. DNS와 IPv6 경로를 의도적으로 설정하고 터널이 끊기면 방화벽에서 차단하도록 구성하세요.
+6. 가능한 경우 **아웃바운드 대상과 포트를** 승인된 범위로 제한하세요. 스캐너에는 속도 제한을 적용하고, 되돌릴 수 없거나 파괴적인 기법은 별도의 승인 절차를 거치도록 하세요.
+7. **감시가 아닌 책임 추적을 위한 로그:** 운영자 인증, 구성 변경, 시작/중지, 출발지 주소, 범위가 지정된 대상, 도구/작업 식별자. 실습에 필요하고 데이터 계획에 따라 보호되는 경우가 아니라면 페이로드/자격 증명을 기록하지 마세요.
+8. 조직이 소유한 **통제된 엔드포인트를 통해 검증**하세요. 관찰된 IPv4/IPv6, DNS 경로, 역방향 DNS, 시계, 출발지 포트 동작, 장애/재연결, 제공업체의 남용 신고 연락처를 확인합니다.
+9. 실습 통제 담당자 또는 합의된 에스크로 연락처와 **귀속 관계 매핑을 안전하게 공유**하세요. 블라인드 탐지가 테스트의 일부라면 대상 팀에 이를 공개하지 마세요.
 
-### Architecture
+### <span class="translation-source-anchor" id="architecture"></span>아키텍처
+
 ```text
 dedicated operator context
-|
-fail-closed tunnel
-|
+        |
+   fail-closed tunnel
+        |
 engagement bastion / fixed egress ---- management + audit plane
-|
-scope allowlist / rate limits
-|
-authorized targets
+        |
+ scope allowlist / rate limits
+        |
+   authorized targets
 ```
-VPS는 destination에 대해서만 pseudonymous합니다. Host에는 contact, billing, identity, source-IP, API, device, location 및 usage records가 남을 수 있으며, customer-visible AWS CloudTrail history만으로도 management activity가 노출될 수 있습니다.<sup>[[4]](#references)</sup> cryptocurrency로 hosting 비용을 지불해도 이러한 records가 삭제되지는 않습니다.
 
-## Domains and certificates
+VPS는 대상에 대해서만 가명성을 제공합니다. 호스팅 업체에는 연락처, 결제, 신원, 출발지 IP, API, 기기, 위치 및 사용 기록이 남을 수 있습니다. 고객이 열람할 수 있는 AWS CloudTrail 기록만으로도 관리 활동이 드러날 수 있습니다.<sup>[[4]](#references)</sup> 호스팅 비용을 암호화폐로 결제해도 이러한 기록은 사라지지 않습니다.
 
-- organization이 소유한 engagement-specific registrar account를 사용합니다.
-- 지원되는 경우 registrar lock, DNSSEC, MFA/security keys를 활성화하고, 승인된 기간에만 auto-renew를 설정합니다.
-- 공개 노출을 줄이기 위해 registration privacy를 사용하되, registrant information을 허위로 표시하지 않습니다. ICANN policy는 public display가 redacted 또는 proxied된 경우에도 registrar가 registration data를 수집하도록 요구합니다.<sup>[[5]](#references)</sup>
-- 관련 없는 당사자를 불법적으로 사칭하는 이름을 사용하지 않습니다. Typosquatting/lookalike domains에는 client 및 provider의 명시적인 승인이 필요합니다.
-- operators 또는 clients를 leak할 수 있는 DNS, certificates, CDN/redirector configuration 및 third-party analytics를 inventory에 기록합니다.
-- teardown 시 records를 제거하고, certificates/tokens를 revoke하며, 합의된 evidence를 보존하고, 해당 domain을 defensive하게 유지할지 결정합니다.
+## <span class="translation-source-anchor" id="domains-and-certificates"></span>도메인 및 인증서
 
-## Authorized on-site drop nodes
+- 조직이 소유한, 참여 건 전용 등록기관 계정을 사용하세요.
+- 등록기관 잠금, 지원되는 경우 DNSSEC, MFA/보안 키를 활성화하고 승인된 기간에만 자동 갱신을 설정하세요.
+- 등록자 정보를 허위로 기재하지 말고, 공개 노출을 줄이기 위해 등록 정보 보호 기능을 사용하세요. ICANN 정책에 따라 공개 표시가 삭제되거나 프록시 처리되더라도 등록기관은 등록 데이터를 수집해야 합니다.<sup>[[5]](#references)</sup>
+- 관련 없는 당사자를 불법적으로 사칭하는 이름은 피하세요. 타이포스쿼팅/유사 도메인은 고객과 제공업체의 명시적인 승인을 받아야 합니다.
+- 운영자나 고객의 정보가 유출될 수 있는 DNS, 인증서, CDN/리디렉터 구성 및 타사 분석 도구를 목록화하세요.
+- 작업 종료 시 레코드를 삭제하고, 인증서/토큰을 폐기하며, 합의된 증거를 보존하고, 도메인을 방어 목적으로 계속 보유할지 결정하세요.
 
-Raspberry Pi 또는 유사한 appliance는 property/network owner와 client가 정확한 배치 위치 및 동작을 명시적으로 승인한 경우에만 허용됩니다. 안전한 plan은 다음과 같습니다.
+## <span class="translation-source-anchor" id="authorized-on-site-drop-nodes"></span>승인된 현장 드롭 노드
 
-1. device serial, MAC/private-MAC policy, photo, owner, 정확히 승인된 location, power source, retrieval deadline 및 tamper contact를 기록합니다.
-2. 최소한의 signed image, encrypted secrets, read-only 또는 recoverable storage, host firewall, 가능한 경우 automatic security updates를 사용하고, default credentials를 사용하지 않습니다.
-3. 이름이 지정된 engagement endpoint로 outbound-only communication을 구성합니다. 인증되지 않은 listener를 노출하지 않습니다.
-4. destinations와 capabilities를 allowlist에 등록합니다. Packet capture, credential collection, wireless impersonation 및 lateral movement는 각각 명시적으로 승인되어야 합니다.
-5. mutual authentication, short-lived keys, remote kill, health reporting 및 bandwidth limits를 사용합니다.
-6. 분실 또는 도난이 재사용 가능한 credentials나 client data를 노출하지 않도록 합니다.
-7. retrieval 및 secure wipe/decommission을 calendar에 등록하고, 서명된 recovery record를 확보합니다.
+Raspberry Pi 또는 유사 장치는 부동산/네트워크 소유자와 고객이 정확한 설치 위치와 작동 방식을 명시적으로 승인한 경우에만 허용됩니다. 안전한 계획은 다음과 같습니다.
 
-owner/operator의 서면 허가 없이 café, hotel, shared office, 이웃의 property 또는 public venue에 hardware를 숨기지 않습니다.
+1. 기기 일련번호, MAC/비공개 MAC 정책, 사진, 소유자, 승인된 정확한 위치, 전원, 회수 기한 및 변조 신고 연락처를 기록하세요.
+2. 최소 기능의 서명된 이미지, 암호화된 비밀 정보, 읽기 전용 또는 복구 가능한 저장소, 호스트 방화벽, 가능한 경우 자동 보안 업데이트를 사용하고 기본 자격 증명은 사용하지 마세요.
+3. 지정된 참여 건 엔드포인트로만 아웃바운드 통신하도록 구성하세요. 인증되지 않은 리스너를 노출하지 마세요.
+4. 대상과 기능을 허용 목록으로 제한하세요. 패킷 캡처, 자격 증명 수집, 무선 사칭 및 측면 이동은 각각 명시적인 승인을 받아야 합니다.
+5. 상호 인증, 단기 키, 원격 종료, 상태 보고 및 대역폭 제한을 사용하세요.
+6. 분실/도난 시에도 재사용 가능한 자격 증명이나 고객 데이터가 노출되지 않도록 하세요.
+7. 회수 및 안전한 초기화/폐기를 일정에 등록하고, 서명된 회수 기록을 확보하세요.
 
-## Guest networks and travel routers
+소유자/운영자의 서면 허가 없이 카페, 호텔, 공유 사무실, 이웃의 부지 또는 공공장소에 하드웨어를 숨기지 마세요.
 
-승인된 scenario에서 guest access가 필요한 경우:
+## <span class="translation-source-anchor" id="guest-networks-and-travel-routers"></span>게스트 네트워크 및 여행용 라우터
 
-- venue/client와 SSID 및 acceptable-use policy를 확인합니다.
-- organization이 소유한 travel router 또는 low-trust bridge device를 사용하여 privileged workstation을 격리합니다.
-- privileged workstation 외부에서 captive portals를 완료합니다.
-- assessment traffic 전에 승인된 tunnel을 시작합니다.
-- tethered devices가 실제로 해당 tunnel을 사용하는지 확인합니다.
-- venue가 radio association, portal, physical presence 및 camera/payment records를 상호 연관할 수 있다고 가정합니다.
-- access control을 우회하거나, 다른 device를 clone하거나, Wi-Fi를 공격하거나, equipment를 남겨두지 않습니다.
+승인된 시나리오에서 게스트 액세스가 필요한 경우:
 
-## Operational separation
+- 장소 측/고객과 SSID 및 허용 가능한 사용 정책을 확인한다.
+- 조직 소유의 여행용 라우터 또는 신뢰 수준이 낮은 브리지 장치를 사용해 권한이 높은 워크스테이션을 격리한다.
+- 권한이 높은 워크스테이션 외부에서 캡티브 포털을 완료한다.
+- 평가 트래픽을 보내기 전에 승인된 터널을 시작한다.
+- 테더링된 장치가 실제로 해당 터널을 사용하는지 확인한다.
+- 장소 측에서 무선 연결, 포털, 현장 방문, 카메라 및 결제 기록을 서로 연계할 수 있다고 가정한다.
+- 액세스 제어를 우회하거나, 다른 장치를 복제하거나, Wi-Fi를 공격하거나, 장비를 남겨 두지 않는다.
 
-- 각 client/engagement마다 endpoint compartment, cloud project, secrets set, domain group, redirector set 및 evidence store를 하나씩 분리합니다.
-- 승인된 organization systems 외부에서 personal email, browser sync, phone number, cloud drive, SSH/GPG key, code-signing identity 또는 payment reimbursement를 사용하지 않습니다.
-- exercise design이 fingerprinting을 허용하지 않는 한, clients 간에 distinctive payload configuration, callback paths, certificates 또는 public repositories를 재사용하지 않습니다.
-- infrastructure에 kill date와 budget alert를 설정합니다. Orphaned systems는 client와 Internet 모두에 risk가 됩니다.
-- 사고를 조사할 수 있도록 충분한 internal attribution을 보존합니다. “No logs”는 일반적으로 professional evidence 및 safety obligations와 양립할 수 없습니다.
+## <span class="translation-source-anchor" id="operational-separation"></span>운영상 분리
 
-## Blind to defenders, attributable to the controller
+- 엔드포인트 구획, 클라우드 프로젝트, 비밀 정보 세트, 도메인 그룹, 리다이렉터 세트, 증거 저장소를 고객/업무별로 분리한다.
+- 승인된 조직 시스템 외부에서는 개인 이메일, 브라우저 동기화, 전화번호, 클라우드 드라이브, SSH/GPG 키, 코드 서명 ID 또는 비용 상환 수단을 사용하지 않는다.
+- 훈련 설계상 지문 식별을 허용하지 않는 한, 고객 간에 특유한 페이로드 설정, 콜백 경로, 인증서 또는 공개 저장소를 재사용하지 않는다.
+- 인프라에 종료 날짜와 예산 알림을 설정한다. 방치된 시스템은 고객과 인터넷 모두에 위험이 된다.
+- 사고를 조사할 수 있도록 내부에서 추적할 정보를 충분히 보존한다. ‘로그 없음’은 일반적으로 전문적인 증거 관리 및 안전 의무와 양립할 수 없다.
 
-exercise objective가 allowlist를 test하는 것이 아니라 detection을 측정하는 것이라면, operation을 accountable하지 않게 만들지 않고도 target SOC가 blind 상태를 유지할 수 있습니다.
+## <span class="translation-source-anchor" id="blind-to-defenders-attributable-to-the-controller"></span>방어자에게는 비공개, 통제 주체에게는 추적 가능
 
-1. exercise controller가 모든 public source, domain, certificate 및 on-site device를 승인하되, 해당 목록은 SOC에 공개하지 않습니다.
-2. controller는 source-to-engagement/operator map을 별도의 encrypted vault에 저장하며, two-person emergency access를 적용합니다.
-3. 각 operator job에는 scope, time window, source compartment 및 irreversible job identifier가 포함된 signed manifest를 전달합니다. target은 normal operation 중 manifest를 볼 필요가 없습니다.
-4. bastion audit events를 chain하거나 controller storage로 append-only 전송하여, 사고 이후 operator가 attribution을 조용히 다시 작성하지 못하게 합니다.
-5. 24/7 provider-abuse contact가 authorization을 확인할 수 있는 verification phrase/reference를 보유하되, client를 public하게 공개하지 않습니다.
-6. 각 path에는 assessment C2, target network 또는 한 operator의 account에 의존하지 않는 out-of-band stop channel을 구현합니다.
-7. live testing 전에 모든 source에서 benign canaries를 전송합니다. controller가 ROE response time 내에 이를 resolve하고 stop할 수 있는지 확인합니다.
-8. exercise 후 SOC telemetry를 controller ledger와 비교하고, source list를 공개하며, 누락되었거나 잘못된 detections를 설명합니다.
+허용 목록을 테스트하는 것이 아니라 탐지 능력을 측정하는 것이 훈련의 목표라면, 운영에 대한 책임성을 훼손하지 않으면서 대상 SOC에 정보를 공개하지 않을 수 있다.
 
-Anti-forensics, log destruction, compromised relays 또는 false subscriber identities를 추가하지 않습니다. 이는 accountable testing을 개선하는 것이 아니라 무력화합니다.
+1. 훈련 통제 담당자는 모든 공개 출처, 도메인, 인증서 및 현장 장치를 승인하되, 해당 목록은 SOC에 공개하지 않는다.
+2. 통제 담당자는 출처와 업무/운영자 간의 대응 관계를 별도의 암호화된 보관소에 저장하고, 긴급 접근은 2인 승인으로 제한한다.
+3. 각 운영자 작업에는 범위, 시간대, 출처 구획 및 변경 불가능한 작업 식별자가 담긴 서명된 매니페스트를 제공한다. 정상 운영 중 대상 측은 매니페스트를 볼 필요가 없다.
+4. 운영자가 사고 후 추적 정보를 몰래 고칠 수 없도록 배스천 감사 이벤트를 체인으로 연결하거나 통제 담당자의 저장소에 추가 전용 방식으로 전송한다.
+5. 연중무휴 제공업체 악용 신고 연락처에 고객을 공개하지 않고도 승인을 확인할 수 있는 인증 문구/참조 정보를 제공한다.
+6. 모든 경로에는 평가용 C2, 대상 네트워크 또는 단일 운영자 계정에 의존하지 않는 대역 외 중지 채널을 구현한다.
+7. 실시간 테스트에 앞서 모든 출처에서 무해한 카나리를 전송한다. 통제 담당자가 ROE 응답 시간 내에 이를 확인하고 중지할 수 있는지 검증한다.
+8. 훈련 후 SOC 원격 측정 데이터와 통제 담당자의 기록을 대조하고, 출처 목록을 공개하며, 놓쳤거나 잘못 탐지한 항목을 설명한다.
 
-## Teardown checklist
+포렌식 회피, 로그 파기, 손상된 릴레이 또는 허위 가입자 신원을 추가하지 마세요. 이는 책임 있는 테스트를 개선하는 것이 아니라 훼손합니다.
 
-- [ ] Exercise controller가 stop을 확인합니다.
-- [ ] C2, tunnels, redirectors, mail, VPN 및 scheduled jobs가 disabled 상태입니다.
-- [ ] On-site devices를 물리적으로 회수하고 대조합니다.
-- [ ] Tokens, API keys, SSH keys, certificates 및 captured credentials를 revoke/rotate합니다.
-- [ ] DNS 및 cloud resources를 제거하거나 defensive retention을 위해 transfer합니다.
-- [ ] Client data를 contract에 따라 반환, 보존 또는 폐기합니다.
-- [ ] 필수 financial, audit 및 authorization records를 encrypted 상태와 access-controlled 상태로 유지합니다.
-- [ ] Provider abuse cases를 종료하고 client에 최종 source indicators를 전달합니다.
-- [ ] 두 번째 operator가 infrastructure가 active 상태로 남아 있지 않은지 확인합니다.
+## <span class="translation-source-anchor" id="teardown-checklist"></span>철거 체크리스트
+
+- [ ] 훈련 책임자가 중지를 확인합니다.
+- [ ] C2, 터널, 리디렉터, 메일, VPN 및 예약된 작업을 비활성화합니다.
+- [ ] 현장 장비를 물리적으로 회수하고 대조 확인합니다.
+- [ ] 토큰, API 키, SSH 키, 인증서 및 수집된 자격 증명을 폐기하거나 교체합니다.
+- [ ] DNS 및 클라우드 리소스를 제거하거나 방어 목적으로 보존하도록 이전합니다.
+- [ ] 고객 데이터는 계약에 따라 반환, 보존 또는 파기합니다.
+- [ ] 필수 재무, 감사 및 승인 기록은 암호화된 상태로 접근 제어를 적용해 보관합니다.
+- [ ] 제공업체 악용 신고 건을 종결하고 고객에게 최종 출처 지표를 전달합니다.
+- [ ] 다른 운영자가 인프라가 남아 활성화된 상태가 아닌지 확인합니다.
 
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
-- [1] [NIST CSRC — Rules of Engagement](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
-- [2] [NIST SP 800-115 — Information Security Testing 및 Assessment를 위한 Technical Guide](https://csrc.nist.gov/pubs/sp/800/115/final)
-- [3] [AWS — Penetration Testing를 위한 Customer Support Policy](https://aws.amazon.com/security/penetration-testing/)
-- [4] [AWS — Privacy Notice](https://aws.amazon.com/privacy/) and [CloudTrail Event History](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)
-- [5] [ICANN — Registration Data Policy](https://www.icann.org/en/contracted-parties/consensus-policies/registration-data-policy)
+- [1] [NIST CSRC — 참여 규칙](https://csrc.nist.gov/glossary/term/Rules_of_Engagement)
+- [2] [NIST SP 800-115 — 정보 보안 테스트 및 평가를 위한 기술 가이드](https://csrc.nist.gov/pubs/sp/800/115/final)
+- [3] [AWS — Customer Support Policy for Penetration Testing](https://aws.amazon.com/security/penetration-testing/)
+- [4] [AWS — 개인정보 보호 고지](https://aws.amazon.com/privacy/) 및 [CloudTrail 이벤트 기록](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html)
+- [5] [ICANN — 등록 데이터 정책](https://www.icann.org/en/contracted-parties/consensus-policies/registration-data-policy)
 {{#include ../banners/hacktricks-training.md}}

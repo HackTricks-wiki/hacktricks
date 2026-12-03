@@ -1,99 +1,104 @@
-# Capture-Resilient Authorized Field Nodes
+# <span class="translation-source-anchor" id="capture-resilient-authorized-field-nodes"></span>포획에 강한 권한 부여 현장 노드
 
 {{#include ../banners/hacktricks-training.md}}
 
-현장에 배치된 Raspberry Pi, mini-PC, travel router 또는 cellular appliance는 authorized red team에 지속적인 vantage point를 제공할 수 있습니다. 그러나 동시에 발견, 절도 및 attribution의 대상이 되기 쉽습니다. 따라서 올바른 설계 목표는 추적 불가능한 implant가 아니라, **field node에는 최소한의 권한만 부여한 안정적이고 통제 가능한 access**입니다.
+현장에 설치한 라즈베리 파이, 미니 PC, 여행용 라우터 또는 셀룰러 장치는 승인된 레드팀에 지속적인 거점을 제공할 수 있습니다. 하지만 발견, 도난, 추적의 대상이 될 가능성도 높습니다. 따라서 올바른 설계 목표는 추적할 수 없는 임플란트가 아니라 **현장 노드의 권한을 최소화하면서 안정적이고 통제된 접근을 유지하는 것**입니다.
 
-이 가이드는 site owner's written authorization에 따라 배치된 장비에만 적용됩니다. 네트워크에 접근할 수 있다는 이유만으로 coffee shop, neighbor, hotel 또는 shared building이 범위에 포함되는 것은 아닙니다. 동의하지 않은 장소에 hardware를 숨기거나, captive portal을 우회하거나, 다른 사람의 credentials를 사용하거나, monitoring을 방해하거나, 발견 후 evidence를 삭제하려고 시도하지 마십시오.
+이 가이드는 현장 소유자의 서면 승인을 받아 설치한 장비에만 적용됩니다. 네트워크에 접속할 수 있다는 이유만으로 커피숍, 이웃, 호텔 또는 공동 건물이 범위에 포함되는 것은 아닙니다. 동의하지 않은 장소에 하드웨어를 숨기거나, 캡티브 포털을 우회하거나, 다른 사람의 자격 증명을 사용하거나, 모니터링을 방해하거나, 발각된 뒤 증거를 지우려 하지 마십시오.
 
 {% hint style="warning" %}
-신뢰할 수 있는 “leave no traces” 설정은 없습니다. Radio association, DHCP/NAT, carrier, camera, purchase, device, provider, controller 및 destination records는 device가 제거된 후에도 남을 수 있습니다. 책임 있는 red team은 대신 **field node에서 개인적이고 관련 없는 secrets를 제거**하고, 보호된 controller-side attribution을 보존하며, capture 발생 시 쉽게 격리할 수 있도록 설계합니다.
+“흔적을 남기지 않는” 확실한 설정은 없습니다. 무선 연결, DHCP/NAT, 통신사, 카메라, 구매, 기기, 서비스 제공업체, 컨트롤러 및 목적지 기록은 기기가 없어져도 남을 수 있습니다. 책임 있는 레드팀은 대신 노드에서 **개인 정보와 관련 없는 비밀**을 제거하고, 보호된 컨트롤러 측 식별 정보를 보존하며, 포획 시 피해를 낮은 비용으로 억제할 수 있도록 합니다.
 {% endhint %}
 
-## 장단점
+## <span class="translation-source-anchor" id="pros-and-cons"></span>장단점
 
-**장점:** 현실적인 internal 또는 target-adjacent source; 안정적인 high-speed testing; NAC, egress, physical inventory 및 SOC coverage 검증; operator address 변경 후에도 계속 작동; bounded access를 중앙에서 revoke 가능.
+**장점:** 현실적인 내부 또는 대상 인접 지점 제공; 안정적인 고속 테스트; NAC, 이그레스, 물리적 자산 목록 및 SOC 대응 범위 검증; 운영자 주소가 바뀌어도 테스트 지속 가능; 중앙에서 범위가 제한된 접근 권한 취소 가능.
 
-**단점:** physical placement로 인해 강력한 evidence가 생성됨; 분실 시 device credentials, network profiles 및 collected data가 노출될 수 있음; 반복적인 control traffic은 탐지 가능; power, portal 및 radio 변경으로 reliability가 저하됨; 광범위한 tunnel은 통제되지 않는 pivot이 될 수 있음.
+**단점:** 물리적 설치로 강력한 증거가 남음; 분실 시 기기 자격 증명, 네트워크 프로필 및 수집 데이터가 노출될 수 있음; 반복되는 제어 트래픽을 탐지할 수 있음; 전원, 포털 및 무선 환경의 변화로 신뢰성이 저하됨; 광범위한 터널이 통제되지 않는 피벗으로 바뀔 수 있음.
 
-## Threat model 및 design invariants
+## <span class="translation-source-anchor" id="threat-model-and-design-invariants"></span>위협 모델 및 설계 불변 조건
 
-발견자가 storage를 제거하고, firmware를 검사하고, software에 저장된 모든 secret을 복사하고, 이후 network behavior를 관찰하며, device를 client 또는 law enforcement에 제공할 수 있다고 가정합니다. Full-disk encryption은 명시된 threat model에서 전원이 꺼진 device만 보호합니다. 실행 중인 unlocked node와 memory에 release된 keys는 다른 경우입니다.
+발견자가 저장 장치를 분리하고, 펌웨어를 조사하고, 소프트웨어에 저장된 모든 비밀을 복사하고, 이후의 네트워크 동작을 관찰한 다음, 기기를 고객사나 법 집행 기관에 넘길 수 있다고 가정하십시오. 전체 디스크 암호화는 명시된 위협 모델에 따라 전원이 꺼진 기기만 보호합니다. 실행 중인 잠금 해제 노드와 메모리에 키가 해제된 경우는 다릅니다.
 
-| Invariant | Practical consequence |
+| 불변 조건 | 실질적 결과 |
 |---|---|
-| No direct operator-to-node identity | Operator는 organization gateway에 sign in하며, node는 별도의 device identity를 가짐 |
-| No personal workstation material | 개인 SSH key, browser profile, email, password manager, phone pairing 또는 cloud CLI cache를 사용하지 않음 |
-| No controller master secret | 하나의 node가 다른 node를 enroll하거나, policy를 변경하거나, 다른 engagement를 decrypt할 수 없음 |
-| Outbound-only and narrow | Field network는 management listener를 허용하지 않으며, node는 이름이 지정된 rendezvous/update/time services에만 연결 |
-| Short-lived, scoped authority | 각 credential은 하나의 device, audience, service, expiry 및 즉시 revoke 경로만 가짐 |
-| Minimal local data | Results는 controller로 stream되며, caches는 encrypted 상태이고 size/TTL이 제한되며 authoritative하지 않음 |
-| Controller accountability survives capture | Asset-to-engagement mapping, approvals, operator access 및 commands는 중앙에 저장되고 access-controlled됨 |
-| Loss stops work | Discovery 또는 설명되지 않는 state change가 발생하면 remote destruction이 아니라 stop, revoke, notify 및 evidence preservation을 실행 |
+| 운영자와 노드가 직접 연결되는 식별 정보 금지 | 운영자는 조직 게이트웨이에 로그인하고, 노드는 별도의 기기 식별 정보를 사용합니다 |
+| 개인 워크스테이션 자료 금지 | 개인 SSH 키, 브라우저 프로필, 이메일, 비밀번호 관리자, 휴대전화 페어링 또는 클라우드 CLI 캐시를 두지 않습니다 |
+| 컨트롤러의 마스터 비밀 금지 | 한 노드로 다른 노드를 등록하거나, 정책을 변경하거나, 다른 참여의 데이터를 복호화할 수 없습니다 |
+| 아웃바운드 전용이며 범위가 제한됨 | 필드 네트워크는 관리용 리스너를 허용하지 않습니다. 노드는 지정된 랑데부·업데이트·시간 서비스에만 연결합니다. |
+| 짧은 수명의 제한된 권한 | 각 자격 증명은 하나의 장치, 대상, 서비스 및 만료 시점에만 연결되며 즉시 폐기할 수 있습니다. |
+| 로컬 데이터 최소화 | 결과는 컨트롤러로 스트리밍됩니다. 캐시는 암호화되고 크기와 TTL이 제한되며, 권한 있는 정보로 취급되지 않습니다. |
+| 장치가 포획되어도 컨트롤러의 책임 추적은 유지됨 | 자산과 참여 건의 매핑, 승인, 운영자 접근 및 명령은 중앙에 저장되고 접근이 통제됩니다. |
+| 분실 시 작업 중단 | 장치가 발견되거나 설명되지 않는 상태 변화가 발생하면 원격 파기가 아니라 작업 중단, 자격 증명 폐기, 통지 및 증거 보존을 수행합니다. |
 
-NIST의 IoT baseline은 device identification, configuration, data protection, logical access, secure software update 및 cybersecurity-state awareness를 핵심 capabilities로 분류합니다. 또한 state awareness와 off-device event records가 compromise investigation을 지원한다고 명시합니다.<sup>[[1]](#references)</sup>
+NIST의 IoT 기준선은 장치 식별, 구성, 데이터 보호, 논리적 접근, 보안 소프트웨어 업데이트 및 사이버 보안 상태 인식을 핵심 기능으로 분류합니다. 또한 상태 인식과 장치 외부에 저장되는 이벤트 기록이 침해 조사를 지원한다고 명시합니다.<sup>[[1]](#references)</sup>
 
-## Reference architecture
+## <span class="translation-source-anchor" id="reference-architecture"></span>참조 아키텍처
+
 ```text
 operator workstation
-|  phishing-resistant MFA; named user; no field-device key
-v
+  |  phishing-resistant MFA; named user; no field-device key
+  v
 organization access gateway ----> immutable audit / alerting
-|  per-engagement authorization          ^
-v                                        |
+  |  per-engagement authorization          ^
+  v                                        |
 rendezvous/broker <==== outbound mTLS or WireGuard ==== field node
-|                                                     |-- approved site Wi-Fi/Ethernet
-+---- allowlisted owned test services                 +-- organization cellular fallback
+  |                                                     |-- approved site Wi-Fi/Ethernet
+  +---- allowlisted owned test services                 +-- organization cellular fallback
 ```
-게이트웨이는 어떤 이름의 operator가 어떤 이름의 device에 도달했는지 알아야 합니다. field node에는 rendezvous를 위한 device credential만 필요합니다. field node는 operator의 source address나 authentication secret을 절대 알 수 없으며, operator도 private management key를 field node에 복사하지 않습니다. 이를 통해 exercise accountability를 훼손하지 않으면서 **field storage에서** 복구 가능한 개인적 연결을 줄일 수 있습니다.
 
-더 큰 fleet의 경우 workload-identity system이 수명이 짧은 X.509 identity를 발급하고 key를 자동으로 rotate할 수 있습니다. SPIFFE는 가능한 경우 X.509 SVID를 권장하며, 짧은 수명과 빈번한 rotation이 key-compromise 노출을 제한한다고 설명합니다.<sup>[[2]](#references)</sup> 소규모 team은 private CA와 device별 자동화된 certificate를 사용해 동일한 속성을 적용할 수 있습니다. 단순히 이 pattern을 충족하기 위해 SPIRE를 설치할 필요는 없습니다.
+게이트웨이는 어떤 이름의 운영자가 어떤 이름의 장치에 접속했는지 알아야 합니다. 필드 노드에는 랑데부용 장치 자격 증명만 있으면 됩니다. 필드 노드는 운영자의 원본 주소나 인증 비밀을 알 수 없으며, 운영자는 개인 관리 키를 필드 노드에 복사하지 않습니다. 이를 통해 훈련의 책임 추적성을 훼손하지 않으면서 **필드 저장소에서** 복구할 수 있는 개인 식별 연계 정보를 줄입니다.
 
-## Step 1: placement를 authorize하고 register하기
+규모가 더 큰 장치 집합에는 워크로드 ID 시스템을 사용해 수명이 짧은 X.509 ID를 발급하고 키를 자동으로 교체할 수 있습니다. SPIFFE는 가능한 경우 X.509 SVID를 권장하며, 짧은 수명과 잦은 교체가 키 유출에 노출되는 기간을 제한한다고 설명합니다.<sup>[[2]](#references)</sup> 소규모 팀도 사설 CA와 장치별 자동화 인증서를 사용해 같은 특성을 구현할 수 있습니다. 이 패턴을 따르기 위해 SPIRE를 설치할 필요는 없습니다.
 
-1. owner, site, 정확히 허용된 placement zone, 허용된 network, assessment window, 허용된 destination/action 및 emergency contact를 기록합니다.
-2. model, serial, storage serial, 유선/무선 MAC, modem IMEI/eSIM 또는 SIM ICCID, power supply 및 최신 사진을 기록합니다.
-3. device에 개인과 무관한 engagement identifier를 부여합니다. 예: `E2026-014-DROP03`. broadcast hostname이나 SSID에 client name을 포함하지 않습니다.
-4. exercise controller와 필요한 최소한의 physical-security/SOC deconfliction group에 이 test에서 “lost”, “moved” 및 “discovered”가 무엇을 의미하는지 알립니다.
-5. 누가 이를 retrieve할 수 있는지와 finder가 어떻게 report할 수 있는지 사전에 합의합니다. safety label은 민감한 client detail을 생략하면서 통제된 callback을 제공할 수 있습니다.
-6. 자동 authorization expiry를 설정합니다. scope 종료 후에도 connectivity가 계속된다고 해서 permission이 연장되어서는 안 됩니다.
+## <span class="translation-source-anchor" id="step-1-authorize-and-register-the-placement"></span>1단계: 배치 승인 및 등록
 
-## Step 2: 최소한의 recoverable image 구축
+1. 소유자, 현장, 정확한 허용 배치 구역, 허용 네트워크, 평가 기간, 허용 대상과 작업, 비상 연락처를 기록합니다.
+2. 모델, 일련번호, 저장장치 일련번호, 유선·무선 MAC 주소, 모뎀 IMEI/eSIM 또는 SIM ICCID, 전원 공급 장치 및 최신 사진을 기록합니다.
+3. 장치에 개인을 식별하지 않는 참여 건 식별자를 부여합니다. 예: `E2026-014-DROP03`. 브로드캐스트 호스트 이름이나 SSID에 고객 이름을 넣지 않습니다.
+4. 훈련 컨트롤러와 필요한 최소한의 물리 보안/SOC 조정 그룹에 이 테스트에서 “분실”, “이동” 및 “발견”이 무엇을 뜻하는지 알립니다.
+5. 누가 장치를 회수할 수 있는지, 습득자가 어떻게 신고할 수 있는지 미리 합의하세요. 안전 라벨에는 민감한 고객 정보를 빼고, 정해진 절차에 따라 연락할 수 있는 방법을 표시할 수 있습니다.
+6. 권한이 자동으로 만료되도록 설정하세요. 범위가 종료된 후에도 연결이 유지된다고 해서 권한이 연장되어서는 안 됩니다.
 
-지원되는 OS image를 사용하고, vendor가 문서화한 channel을 통해 signature/checksum을 검증하며, security update를 설치하고 재현 가능한 build manifest를 유지합니다. software가 허용하는 경우 writable data partition이 작은 read-only 또는 immutable base를 우선 사용합니다.
+## <span class="translation-source-anchor" id="step-2-build-a-minimal-recoverable-image"></span>2단계: 최소한의 복구 가능한 이미지 구축
 
-1. default account, demo service, compiler 및 authorized workload에 필요하지 않은 package를 제거합니다.
-2. exercise에서 명시적으로 요구하지 않는 한 local GUI, Bluetooth, discovery protocol, file sharing, Wi-Fi P2P 및 inbound administration을 disable합니다.
-3. hardware가 실제로 지원하는 경우 secure boot 및 measured boot/TPM-backed key release를 enable합니다. 정확한 model을 검증하지 않고 Raspberry Pi configuration이 PC-class measured boot를 제공한다고 주장하지 않습니다.
-4. local writable state를 encrypt하고 엄격한 maximum size와 retention time을 configure합니다. Encryption은 delay/containment control이지, 실행 중인 node가 아무것도 reveal하지 않는다는 증거가 아닙니다.
-5. 중요한 log를 device 외부로 전송합니다. storage exhaustion을 방지하도록 local journal의 크기를 제한하되, log wiping이나 anti-forensic deletion을 configure하지 않습니다.
-6. image manifest, package version, configuration hash 및 recovery instruction을 controller에 저장합니다.
-7. manifest에서 spare를 reimage하고 동일한 health test를 실행합니다. builder만 recover할 수 있는 design은 field-ready가 아닙니다.
+지원되는 OS 이미지를 사용하고, 공급업체가 안내한 공식 채널을 통해 서명과 체크섬을 검증한 뒤 보안 업데이트를 설치하고 재현 가능한 빌드 매니페스트를 유지하세요. 소프트웨어가 허용하는 경우 읽기 전용 또는 불변 기반 이미지와 작은 쓰기 가능 데이터 파티션을 사용하세요.
 
-## Step 3: one-way trust로 identity 발급
+1. 승인된 작업에 필요하지 않은 기본 계정, 데모 서비스, 컴파일러 및 패키지를 제거하세요.
+2. 실습에 명시적으로 필요한 경우가 아니라면 로컬 GUI, Bluetooth, 검색 프로토콜, 파일 공유, Wi-Fi P2P 및 인바운드 관리를 비활성화하세요.
+3. 하드웨어가 실제로 지원하는 경우 보안 부팅과 측정 부팅/TPM 기반 키 릴리스를 활성화하세요. 정확한 모델에서 검증하지 않았다면 Raspberry Pi 구성이 PC급 측정 부팅을 지원한다고 주장하지 마세요.
+4. 로컬 쓰기 가능 상태를 암호화하고 최대 크기와 보존 시간을 엄격히 설정하세요. 암호화는 지연 및 억제 수단이지, 실행 중인 노드가 아무것도 노출하지 않는다는 증거가 아닙니다.
+5. 중요한 로그는 장치 외부로 전송하세요. 저장 공간 고갈을 막도록 로컬 저널의 크기를 제한하되, 로그 삭제나 포렌식 방해 목적의 삭제를 설정하지 마세요.
+6. 이미지 매니페스트, 패키지 버전, 구성 해시 및 복구 지침을 컨트롤러에 저장하세요.
+7. 매니페스트를 사용해 예비 장치에 이미지를 다시 설치하고 동일한 상태 점검을 실행하세요. 제작자만 복구할 수 있는 설계는 현장 투입 준비가 된 것이 아닙니다.
 
-서로 다른 세 가지 identity를 생성합니다.
+## <span class="translation-source-anchor" id="step-3-issue-identities-with-one-way-trust"></span>3단계: 단방향 신뢰를 바탕으로 ID 발급
 
-- 이 device의 rendezvous에서만 허용되는 **device identity**;
-- organization gateway에서 허용되고 phishing-resistant MFA로 보호되는 **operator identity**; 그리고
-- approved job 또는 configuration에 sign하는 데 사용되며 operator와 field node 양쪽 외부에 보관되는 **controller/deployment identity**.
+서로 다른 ID 세 개를 만드세요:
 
-node에는 signed job을 verify하는 데 필요한 public key만 있어야 하며, signing key는 절대 있어서는 안 됩니다. 탈취된 device credential이 cloud console, source repository, payment account, 다른 node 또는 client production에 authenticate할 수 없어야 합니다.
+- 해당 장치의 랑데부 서버에서만 허용되는 **장치 ID**;
+- 조직 게이트웨이에서 허용되고 피싱 방지 MFA로 보호되는 **운영자 ID**; 그리고
+- 승인된 작업이나 구성을 서명하는 데 사용되며 운영자와 현장 노드 모두와 분리해 보관하는 **컨트롤러/배포 ID**.
 
-자동 renewal을 신뢰할 수 있는 경우 certificate lifetime을 짧게 사용합니다. 운영상 long-lived WireGuard key가 필요한 경우 public key를 revocation handle로 취급하고, 이를 peer별 tunnel address, firewall policy 및 broker authorization으로 제한합니다. 해당 peer를 즉시 제거하는 검증된 controller action을 유지합니다.
+노드에는 서명된 작업을 검증하는 데 필요한 공개 키만 두고, 서명 키는 두지 마세요. 탈취된 장치 자격 증명으로 클라우드 콘솔, 소스 코드 저장소, 결제 계정, 다른 노드 또는 고객의 운영 환경에 인증할 수 없어야 합니다.
 
-## Step 4: 안정적인 outbound rendezvous
+자동 갱신을 안정적으로 수행할 수 있다면 인증서 수명을 짧게 설정하세요. 운영상 장기 수명의 WireGuard 키가 필요한 경우, 해당 공개 키를 폐기 식별자로 취급하고 피어별 터널 주소, 방화벽 정책 및 브로커 권한으로 제한하세요. 해당 피어를 즉시 제거하는 컨트롤러 작업을 마련하고 테스트하세요.
 
-다음의 organization 소유 lab pattern은 inbound service를 노출하지 않고 NAT를 통한 안정적인 management를 제공합니다. 이는 covert reverse shell이 아닌 일반적인 WireGuard networking입니다. documentation address를 사용하고, 실제 사용 시 organization이 소유한 endpoint로만 교체합니다.
+## <span class="translation-source-anchor" id="step-4-stable-outbound-rendezvous"></span>4단계: 안정적인 아웃바운드 랑데부
 
-organization rendezvous에는 `10.77.0.1/32`를 할당하고, field node에는 `10.77.0.20/32`를 할당합니다. gateway peer entry는 node의 단일 address만 accept해야 합니다:
+다음의 소유 랩 패턴은 인바운드 서비스를 노출하지 않고 NAT를 통해 안정적인 관리를 제공합니다. 이는 일반적인 WireGuard 네트워킹이지, 은밀한 리버스 셸이 아닙니다. 문서용 주소를 사용하고 조직 소유 엔드포인트로만 교체하세요.
+
+조직 랑데부 서버에는 `10.77.0.1/32`를 할당하고, 현장 노드에는 `10.77.0.20/32`를 할당하세요. 게이트웨이의 피어 항목은 노드의 단일 주소만 허용해야 합니다:
+
 ```ini
 # rendezvous: /etc/wireguard/wg-field.conf (relevant peer only)
 [Peer]
 PublicKey = <DROP03_PUBLIC_KEY>
 AllowedIPs = 10.77.0.20/32
 ```
-노드는 rendezvous로 outbound 연결을 설정하고 필요한 경우에만 NAT 매핑을 유지한다:
+
+노드는 랑데부 서버를 대상으로 아웃바운드 연결을 시작하고, 필요한 경우에만 NAT 매핑을 유지합니다:
+
 ```ini
 # field node: /etc/wireguard/wg-field.conf
 [Interface]
@@ -106,143 +111,144 @@ Endpoint = vpn.redteam.example:51820
 AllowedIPs = 10.77.0.1/32
 PersistentKeepalive = 25
 ```
-WireGuard 문서는 persistence가 필요할 때 다양한 NAT/firewall 구현에서 25초를 합리적인 keepalive 간격으로 설명하며, 필요하지 않다면 비활성화하는 것이 바람직하다.<sup>[[3]](#references)</sup> `AllowedIPs = 10.77.0.1/32`는 의도적으로 이를 관리 경로로 만들며, default-route pivot으로 만들지 않는다.
 
-그런 다음 WireGuard 외부에 controls를 적용한다:
+WireGuard는 연결 유지가 필요한 경우 여러 NAT/방화벽 구현에서 25초를 적절한 keepalive 간격으로 문서화하고 있습니다. 필요하지 않다면 비활성화해 두는 것이 좋습니다.<sup>[[3]](#references)</sup> `AllowedIPs = 10.77.0.1/32`는 의도적으로 이를 관리 경로로 설정하며, 기본 경로를 우회하는 수단으로 만들지 않습니다.
 
-1. 승인된 bootstrap DNS path를 통해 `vpn.redteam.example`을 resolve하고, 예상되는 organization endpoint를 deployment records에 고정한다.
-2. 노드에서 outbound DHCP/RA, 필요한 DNS/NTP, rendezvous endpoint 및 최소한의 승인된 update path만 허용한다. 모든 uplink에서 unsolicited inbound traffic을 거부한다.
-3. rendezvous에서 `10.77.0.20`이 exercise에 필요한 broker/health service에만 접근하도록 허용한다. 이를 일반적인 client network로 forward하지 않는다.
-4. interactive operator access는 organization gateway 뒤에 둔다. signed pull-job interface로 assessment를 수행할 수 있다면 tunnel을 통해 노드에서 SSH를 노출하지 않는다.
-5. service manager가 networking 이후 tunnel을 시작하고, failure 이후 bounded backoff로 restart하며, 반복 failure 이후 alert하도록 구성한다. restart loop가 venue를 압도하거나 underlying fault를 숨겨서는 안 된다.
-6. peer의 latest handshake를 확인하되, “handshake exists”를 device가 uncompromised하다는 증거로 사용하지 않는다.
+그런 다음 WireGuard 외부에서 제어를 적용합니다:
 
-TURN은 purpose-built WebRTC control plane에 relay-only reachability를 제공할 수 있으며, message queue는 간헐적인 service를 견딜 수 있다. TURN은 NAT 뒤의 client에 public relay address를 명시적으로 제공하지만, server는 여전히 observer로 남는다.<sup>[[4]](#references)</sup> 명시된 observer 또는 reliability benefit 없이 tunnel을 중첩하지 말고, 하나의 control architecture를 선택한다.
+1. 승인된 부트스트랩 DNS 경로를 통해 `vpn.redteam.example`을 확인하고, 배포 기록에 예상 조직 엔드포인트를 고정합니다.
+2. 노드에서는 아웃바운드 DHCP/RA, 필요한 DNS/NTP, 랑데부 엔드포인트 및 승인된 최소한의 업데이트 경로만 허용합니다. 모든 업링크에서 요청되지 않은 인바운드 트래픽을 차단합니다.
+3. 랑데부 서버에서는 `10.77.0.20`이 해당 훈련에 필요한 브로커/상태 확인 서비스에만 접근하도록 허용합니다. 클라이언트 네트워크로 일반적인 포워딩을 허용하지 마세요.
+4. 대화형 운영자 접근은 조직 게이트웨이 뒤에 둡니다. 서명된 풀 작업 인터페이스로 평가 목적을 달성할 수 있다면 노드에서 터널을 통해 SSH를 노출하지 마세요.
+5. 서비스 관리자가 네트워크 연결 후 터널을 시작하고, 장애가 발생하면 제한된 백오프를 적용해 재시작하며, 장애가 반복되면 경고를 보내도록 구성합니다. 재시작 루프가 현장에 과부하를 주거나 근본적인 장애를 숨겨서는 안 됩니다.
+6. 피어의 최신 핸드셰이크를 확인하되, “핸드셰이크가 존재한다”는 사실을 기기가 침해되지 않았다는 증거로 삼지 마세요.
 
-## Step 5: personal links 없이 uplink 안정성 확보
+TURN은 목적에 맞게 구축된 WebRTC 제어 플레인에 릴레이 전용 연결성을 제공할 수 있으며, 메시지 큐는 간헐적인 서비스 중단을 견딜 수 있습니다. TURN은 NAT 뒤의 클라이언트에 공용 릴레이 주소를 명시적으로 제공하며, 서버는 계속 관찰자 역할을 합니다.<sup>[[4]](#references)</sup> 관찰자나 안정성 측면에서 명확한 이점 없이 터널을 겹쳐 쓰기보다는 하나의 제어 아키텍처를 선택하세요.
 
-승인된 venue node에는 다음 순서를 우선한다:
+## <span class="translation-source-anchor" id="step-5-uplink-stability-without-personal-links"></span>5단계: 개인용 연결을 사용하지 않는 업링크 안정성
 
-1. client가 제공하는 wired 또는 dedicated test VLAN;
-2. owner가 승인한 enterprise/guest Wi-Fi profile;
-3. organization이 계약한 cellular/private APN fallback.
+승인된 현장 노드에는 다음 순서를 권장합니다:
 
-개인 phone hotspot, home SSID, personal eSIM, personal Apple/Google account 또는 일상적으로 사용하는 laptop에서 export한 Wi-Fi profile을 절대 입력하지 않는다. 이러한 artifact가 바로 capture 시 연결되는 정보다.
+1. 클라이언트가 제공하는 유선 연결 또는 전용 테스트 VLAN;
+2. 소유자가 승인한 기업용/게스트 Wi-Fi 프로필;
+3. 조직이 계약한 셀룰러/비공개 APN 대체 연결.
 
-각 승인된 uplink에 대해 다음을 수행한다:
+개인 휴대전화 핫스팟, 가정용 SSID, 개인 eSIM, 개인 Apple/Google 계정 또는 일상적으로 사용하는 노트북에서 내보낸 Wi-Fi 프로필을 절대 저장하지 마세요. 캡처에 포함되면 연결될 수 있는 것이 바로 이런 정보입니다.
 
-- SSID/BSSID 또는 switch/VLAN 및 예상 captive-portal 동작을 기록한다;
-- deterministic priority와 소유한 endpoint에 대한 health check를 설정한다;
-- failover는 underlay만 변경하도록 한다. device와 operator identity는 broker에 유지된다;
-- 전환 중 DNS, IPv6 및 application traffic이 rendezvous를 우회하지 않도록 한다;
-- 알 수 없는 SSID/BSSID, SIM 변경, 새 default gateway, public-IP/ASN 변경 또는 simultaneous uplink를 alert한다;
-- deployment 전에 power loss, DHCP renewal, AP restart, public-IP 변경, 24시간 idle, tunnel loss 및 primary-to-secondary-to-primary recovery를 테스트한다.
+승인된 각 업링크에 대해 다음을 수행합니다:
 
-Private MAC addressing은 casual cross-network tracking을 줄일 수 있지만, authorized NAC에는 network별 stable MAC이 필요한 경우가 많다. 선택한 OS가 실제로 수행하는 동작을 기록하고 owner의 access control을 우회하도록 rotate하지 않는다.
+- SSID/BSSID 또는 스위치/VLAN과 예상되는 캡티브 포털 동작을 기록합니다;
+- 결정론적인 우선순위와 소유한 엔드포인트를 대상으로 하는 상태 확인을 설정합니다;
+- 장애 조치 시 하부 네트워크만 변경되도록 합니다. 기기와 운영자의 ID는 브로커에 유지됩니다;
+- 전환 중 DNS, IPv6 및 애플리케이션 트래픽이 랑데부 서버를 우회하지 않도록 합니다;
+- 알 수 없는 SSID/BSSID, SIM 변경, 새 기본 게이트웨이, 공인 IP/ASN 변경 또는 동시 업링크 사용 시 경고를 보냅니다;
+- 배포 전에 전원 손실, DHCP 갱신, AP 재시작, 공인 IP 변경, 24시간 유휴 상태, 터널 끊김, 기본 연결에서 보조 연결로 전환 후 다시 기본 연결로 복구하는 과정을 시험합니다.
 
-## Step 6: 작업과 data 제한
+비공개 MAC 주소 지정은 네트워크 간의 무분별한 추적을 줄일 수 있지만, 승인된 NAC에는 네트워크별로 고정된 MAC 주소가 필요한 경우가 많습니다. 선택한 OS의 실제 동작을 기록하고 소유자의 접근 제어를 피해 주소를 순환하지 마세요.
 
-안전한 field node는 mailbox에서 임의의 shell text를 받아서는 안 된다. `health`, `fetch-owned-url`, `capture-approved-interface-for-60s`와 같이 rules of engagement에 명시된 action만 signed job type으로 정의한다. destination, duration, rate, output size 및 scope를 노드에서 다시 검증한다.
+## <span class="translation-source-anchor" id="step-6-constrain-work-and-data"></span>6단계: 작업과 데이터를 제한하기
 
-1. 모든 job에 unique ID, device audience, issue time, expiry, scope reference 및 maximum output을 부여한다.
-2. controller/deployment identity로 sign한다.
-3. 알 수 없는 field, 만료되거나 replay된 job 및 다른 device를 대상으로 하는 job을 거부한다.
-4. 결과를 소유한 collector로 stream하고, 피할 수 없는 local spool은 encrypt하고 TTL을 적용한다.
-5. accepted/rejected job ID와 result hash를 controller에 기록한다. 민감한 command parameter를 public monitoring channel에 넣지 않는다.
-6. authorization이 만료되거나, identity rotation이 실패하거나, controller가 device를 quarantined 상태로 표시하면 processing을 중지한다.
+안전한 현장 노드는 메일함에서 임의의 셸 텍스트를 받아들여서는 안 됩니다. `health`, `fetch-owned-url`, `capture-approved-interface-for-60s` 또는 교전 규칙에 명시된 다른 작업처럼 서명된 작업 유형을 정의합니다. 노드에서 대상, 지속 시간, 속도, 출력 크기, 범위를 다시 검증합니다.
 
-## discovery, loss 또는 compromise 모니터링
+1. 모든 작업에 고유 ID, 장치 대상, 발급 시각, 만료 시각, 범위 참조 및 최대 출력 크기를 부여합니다.
+2. 컨트롤러/배포 ID로 서명합니다.
+3. 알 수 없는 필드, 만료되었거나 재생된 작업, 다른 장치용 작업은 거부합니다.
+4. 결과를 소유한 수집기로 스트리밍하고, 불가피하게 로컬에 임시 저장해야 한다면 암호화하고 TTL을 설정합니다.
+5. 컨트롤러에서 수락 또는 거부된 작업 ID와 결과 해시를 기록합니다. 민감한 명령 매개변수를 공개 모니터링 채널에 넣지 않습니다.
+6. 권한이 만료되거나, ID 교체에 실패하거나, 컨트롤러가 장치를 격리 상태로 표시하면 처리를 중단합니다.
 
-Monitoring은 observed state가 변경되었다는 사실을 controller에 알릴 수 있다. 하지만 “investigators가 device를 발견했다”는 사실을 안정적으로 증명할 수는 없으며, responders를 surveil하거나 그들의 system을 probe하는 것은 authorized assessment를 벗어난다.
+## <span class="translation-source-anchor" id="monitoring-for-discovery-loss-or-compromise"></span>발견, 연결 손실 또는 침해 모니터링
 
-### off-device state 수집
+모니터링을 통해 관측된 상태가 바뀌었다는 사실을 컨트롤러에 알릴 수 있습니다. 하지만 “조사관이 장치를 발견했다”는 것을 신뢰성 있게 입증할 수는 없습니다. 대응 인력을 감시하거나 그들의 시스템을 조사하려는 시도는 승인된 평가의 범위를 벗어납니다.
 
-Randomized but bounded operational interval로 signed low-volume health record를 controller에 전송한다. controller에 필요한 정보만 포함한다:
+### <span class="translation-source-anchor" id="collect-off-device-state"></span>장치 외부에 상태 수집
 
-- device ID, boot ID/counter 및 monotonic uptime;
-- configuration/image hash 및 software version;
-- device-certificate serial 및 renewal state;
-- uplink class, interface, authorized된 경우 BSSID 또는 switch context, default-gateway hash 및 owned service가 관찰한 public IP/ASN;
-- tunnel handshake age, packet counters 및 queue depth;
-- owner가 sensor를 승인한 경우 enclosure switch 또는 hardware-tamper state;
-- disk pressure, temperature, clock-offset estimate 및 last successful job ID;
-- replay 또는 gap을 드러내기 위한 sequence number 및 signature.
+무작위성을 두되 운영상 허용 범위 내에서 간격을 정해, 서명된 소량의 상태 기록을 컨트롤러로 전송합니다. 컨트롤러에 필요한 정보만 포함합니다.
 
-Gateway authentication, policy decision, operator access, job submission, result hash, provider audit event 및 alert를 중앙에 저장한다. CISA는 log를 중앙화하고, 삭제로부터 보호하며, 정상 activity의 baseline을 설정하고, incident-response contact를 지정할 것을 권고한다.<sup>[[5]](#references)</sup>
+- 장치 ID, 부팅 ID/카운터 및 단조 증가 가동 시간;
+- 구성/이미지 해시 및 소프트웨어 버전;
+- 장치 인증서 일련번호 및 갱신 상태;
+- 승인된 경우 업링크 유형, 인터페이스, BSSID 또는 스위치 컨텍스트, 기본 게이트웨이 해시, 그리고 소유한 서비스에서 관측한 공인 IP/ASN;
+- 터널 핸드셰이크 경과 시간, 패킷 카운터 및 대기열 길이;
+- 소유자가 센서를 승인한 경우 인클로저 스위치 또는 하드웨어 변조 상태;
+- 디스크 사용량, 온도, 시계 오차 추정치 및 마지막으로 성공한 작업 ID;
+- 재생이나 누락을 드러낼 시퀀스 번호와 서명.
 
-### Discovery/compromise indicator
+게이트웨이 인증, 정책 결정, 운영자 접근, 작업 제출, 결과 해시, 공급자 감사 이벤트 및 경보를 중앙에 저장합니다. CISA는 로그를 중앙화하고 삭제로부터 보호하며, 정상 활동의 기준선을 설정하고, 사고 대응 담당자를 지정할 것을 권고합니다.<sup>[[5]](#references)</sup>
 
-| Signal | 가능한 설명 | Controller action |
+### <span class="translation-source-anchor" id="discoverycompromise-indicators"></span>발견/침해 지표
+
+| 시그널 | 가능한 설명 | 컨트롤러 조치 |
 |---|---|---|
-| Heartbeat absent | power/network failure, portal 변경, damage, deliberate blocking 또는 removal | provider/site state를 corroborate하고, 승인되지 않은 path에서 reconnect하지 않는다 |
-| Boot counter가 예기치 않게 변경됨 | power cut, crash, removal 또는 maintenance | job을 quarantine하고 time 및 site event와 비교한다 |
-| Config/image hash가 변경됨 | update error, storage fault 또는 tampering | 작업을 중지하고 controller-approved release가 아니면 revoke한다 |
-| 새 uplink/BSSID/gateway/ASN | AP replacement, roaming, device 이동 또는 interception | approved inventory와 비교하고 설명되지 않는 transition은 quarantine한다 |
-| 반복되는 rejected job/signature | corruption, replay 또는 unauthorized controller | processing을 중지하고 gateway/controller log를 조사한다 |
-| Device credential이 호환되지 않는 path에서 두 번 사용됨 | cloned key, snapshot reuse 또는 network transition | 즉시 revoke하고 두 session record를 보존한다 |
-| 예상하지 못한 local login, interface, process 또는 privilege event | maintenance 또는 compromise | broker policy를 통해 isolate하고 evidence를 보존한다 |
-| Enclosure switch/state transition | service, movement 또는 discovery | 지정된 site contact에 알리고 destructive action을 실행하지 않는다 |
-| Provider abuse notice/account query 또는 SOC alert | detection, misconfiguration 또는 out-of-scope traffic | activity를 중지하고 deconfliction/incident process를 실행한다 |
-| Sentinel credential가 사용됨 | 누군가 이 노드에 고유한 no-privilege decoy secret을 읽음 | 실제 device identity를 revoke하고 alert trail을 보존한다 |
+| 하트비트 수신 안 됨 | 전원/네트워크 장애, 포털 변경, 손상, 고의적인 차단 또는 제거 | 공급자/현장 상태를 교차 확인하고, 승인되지 않은 경로로 다시 연결하지 마세요 |
+| 부팅 카운터가 예기치 않게 변경됨 | 전원 차단, 충돌, 제거 또는 유지보수 | 작업을 격리하고 시간 및 현장 이벤트를 비교하세요 |
+| 구성/이미지 해시가 변경됨 | 업데이트 오류, 저장소 장애 또는 변조 | 작업을 중단하고, 컨트롤러에서 승인한 릴리스가 아니라면 취소하세요 |
+| 새 업링크/BSSID/게이트웨이/ASN | AP 교체, 로밍, 장치 이동 또는 가로채기 | 승인된 인벤토리와 비교하고, 설명되지 않는 전환은 격리하세요 |
+| 작업/서명 거부가 반복됨 | 손상, 재전송 공격 또는 무단 컨트롤러 | 처리를 중단하고 게이트웨이/컨트롤러 로그를 조사하세요 |
+| 장치 자격 증명이 두 번 사용되었거나 서로 호환되지 않는 경로에서 사용됨 | 키 복제, 스냅샷 재사용 또는 네트워크 전환 | 즉시 취소하고 두 세션 기록을 모두 보존하세요 |
+| 예기치 않은 로컬 로그인, 인터페이스, 프로세스 또는 권한 이벤트 | 유지보수 또는 침해 | 브로커 정책을 통해 격리하고 증거를 보존하세요 |
+| 인클로저 스위치/상태 전환 | 서비스, 이동 또는 검색 | 지정된 현장 담당자에게 알리고, 파괴적 조치는 실행하지 않습니다 |
+| 서비스 제공업체의 악용 신고/계정 문의 또는 SOC 경보 | 탐지, 구성 오류 또는 범위 외 트래픽 | 활동을 중단하고 충돌 조정/사고 대응 절차를 시작합니다 |
+| 센티널 자격 증명 사용 | 누군가 이 노드에만 존재하는 권한 없는 미끼 비밀을 읽음 | 실제 장치 식별 정보를 폐기하고 경보 기록을 보존합니다 |
 
-Sentinel credential는 **어떠한 access도 부여하지 않아야 하며**, organization이 소유한 alert service만 호출하고, rules of engagement에 공개되어야 한다. 이는 unauthorized reading을 감지하는 tripwire이지, 장비를 발견한 사람을 tracking하기 위한 beacon이 아니다.
+센티널 자격 증명은 **어떤 접근 권한도 부여하지 않아야 하며**, 조직이 소유한 경보 서비스만 호출하고 교전 규칙에 명시되어야 합니다. 이는 무단 열람을 감지하기 위한 트립와이어이지, 장비를 발견한 사람을 추적하기 위한 비콘이 아닙니다.
 
-### Alert threshold
+### <span class="translation-source-anchor" id="alert-thresholds"></span>경보 임계값
 
-하나의 극적인 “caught” alarm이 아니라 stateful rule을 사용한다:
+극적인 ‘적발’ 경보 하나가 아니라 상태 기반 규칙을 사용합니다:
 
-- **warning:** 한 번의 interval 누락, 정상적인 address 변경 또는 queue 증가;
-- **degraded:** 세 번 연속 누락, renewal delay, primary-uplink loss 또는 반복 restart;
-- **quarantine:** 승인되지 않은 hash/boot/uplink 변경, duplicate credential, sentinel 사용 또는 예상하지 못한 privileged event;
-- **confirmed discovery/loss:** site/controller report, physical inventory mismatch, 계획되지 않은 party에 의한 device recovery 또는 검증된 provider/SOC escalation.
+- **경고:** 한 차례의 응답 누락, 일반적인 주소 변경 또는 대기열 증가;
+- **성능 저하:** 연속 3회 응답 누락, 갱신 지연, 기본 업링크 손실 또는 반복적인 재시작;
+- **격리:** 승인되지 않은 해시/부팅/업링크 변경, 중복 자격 증명, 센티널 사용 또는 예상치 못한 권한 이벤트;
+- **발견/분실 확인:** 현장/컨트롤러 보고, 물리적 재고 불일치, 계획되지 않은 당사자가 장치를 회수한 경우 또는 검증된 서비스 제공업체/SOC 에스컬레이션.
 
-Field node와 독립된 channel을 통해 alert delivery를 테스트한다. 민감한 client/device detail을 personal messaging 또는 consumer push account로 보내지 않는다.
+현장 노드와 독립된 채널을 통해 경보 전달을 테스트합니다. 민감한 클라이언트/장치 정보를 개인 메시지나 소비자용 푸시 계정으로 보내지 마세요.
 
-## suspected discovery 또는 capture runbook
+## <span class="translation-source-anchor" id="suspected-discovery-or-capture-runbook"></span>발견 또는 포획이 의심될 때의 대응 절차
 
-1. **중지:** 새 job과 operator session을 suspend한다. 감시 여부를 확인하는 probe를 보내지 않는다.
-2. **Quarantine:** 기존 log는 보존하면서 broker가 device identity와 해당 route를 deny하도록 한다.
-3. **Revoke:** device certificate/key, queue token, update credential 및 single-purpose service token을 revoke한다. physical loss 가능성이 있으면 organization SIM을 suspend한다.
-4. **보존:** controller, gateway, provider 및 alert record를 snapshot하고, trusted time, 조치한 사람 및 last known configuration을 기록한다. 노드를 clear하거나 remotely wipe하지 않는다.
-5. **통지:** exercise controller, client incident contact 및 authorization에 정의된 legal/privacy contact에 연락한다. 제3자가 발견한 경우 사전에 합의된 recovery process를 사용한다.
-6. **평가:** 노드의 모든 secret과 cached result가 노출되었다고 가정한다. 각 secret이 접근할 수 있었던 대상을 정확히 열거하고 suspicious event 이후 사용되었는지 확인한다.
-7. **Downstream containment:** 영향을 받은 service credential을 rotate하고, pending job을 invalidate하며, owned target/provider log에서 예상하지 못한 동작을 검사한다.
-8. **안전한 복구:** authorized person을 통해서만 회수하고, 사진 촬영 및 포장 후 custody를 기록하며, client 지시에 따라 forensic evidence를 확보한다.
-9. **새 identity로 재개:** captured credential를 조용히 다시 활성화하지 않는다. known manifest에서 rebuild하고, control failure를 수정한 뒤 명시적인 승인을 받는다.
+1. **중단:** 새 작업과 운영자 세션을 일시 중지합니다. 감시 여부를 확인하는 프로브를 보내지 마세요.
+2. **격리:** 기존 로그는 보존하면서 브로커가 장치 식별 정보와 해당 경로를 거부하도록 합니다.
+3. **폐기:** 장치 인증서/키, 대기열 토큰, 업데이트 자격 증명 및 단일 용도의 서비스 토큰을 모두 폐기합니다. 물리적 분실 가능성이 있으면 조직의 SIM을 일시 중지합니다.
+4. **보존:** 컨트롤러, 게이트웨이, 서비스 제공업체 및 경보 기록의 스냅샷을 확보하고, 신뢰할 수 있는 시간, 조치한 사람, 마지막으로 알려진 구성을 기록합니다. 노드를 초기화하거나 원격으로 삭제하지 마세요.
+5. **통지:** 승인 문서에 명시된 훈련 컨트롤러, 클라이언트 사고 담당자 및 법무/개인정보 보호 담당자에게 연락합니다. 제3자가 장치를 발견했다면 사전에 합의된 회수 절차를 따릅니다.
+6. **평가:** 노드에 저장된 모든 비밀 정보와 캐시된 결과가 노출되었다고 가정합니다. 각 비밀 정보로 접근할 수 있었던 대상을 정확히 열거하고, 의심스러운 이벤트 이후 사용되었는지 확인합니다.
+7. **후속 시스템 차단:** 영향을 받은 서비스 자격 증명을 교체하고, 대기 중인 작업을 무효화하며, 소유한 대상/서비스 제공업체 로그에서 예상치 못한 동작을 확인합니다.
+8. **안전한 복구:** 권한이 있는 사람을 통해서만 회수하고, 사진을 찍고 포장한 뒤 인계 내역을 기록하며, 클라이언트의 지시에 따라 포렌식 증거를 확보합니다.
+9. **새로운 신원으로 재개:** 캡처된 자격 증명을 아무런 알림 없이 다시 활성화하지 마세요. 확인된 매니페스트를 바탕으로 다시 구축하고, 제어 실패를 바로잡은 뒤 명시적인 승인을 받으세요.
 
-NIST의 최신 incident-response guidance는 preparation, detection, response 및 recovery를 organization-wide cybersecurity risk management에 통합한다. client가 상황을 판단하고 적절한 response를 선택할 수 있도록 먼저 보존한다.<sup>[[6]](#references)</sup>
+NIST의 최신 사고 대응 지침은 준비, 탐지, 대응 및 복구를 조직 전반의 사이버 보안 위험 관리에 통합합니다. 먼저 보존해야 클라이언트가 발생한 일을 파악하고 적절한 대응을 선택할 수 있습니다.<sup>[[6]](#references)</sup>
 
-## deployment 전 capture drill
+## <span class="translation-source-anchor" id="capture-drill-before-deployment"></span>배포 전 캡처 훈련
 
-잠금 해제된 test unit 또는 storage 복사본을 별도의 reviewer에게 제공하고 다음 항목을 열거하도록 요청한다:
+잠금이 해제된 테스트 장치나 저장 장치 사본을 별도의 검토자에게 전달하고, 다음 항목을 열거해 달라고 요청하세요.
 
-1. device/site/engagement identifier;
-2. operator name, personal account, home/workstation network 및 recovery contact;
-3. controller/broker destination 및 credential;
-4. client network profile 및 cached result;
-5. 각 secret으로 접근 가능한 다른 device/project;
-6. value 또는 payment credential;
-7. controller가 revoke할 수 있는 항목과 소요 시간;
-8. central log에서 어떤 activity가 계속 attributable한지.
+1. 장치/현장/업무 식별자
+2. 운영자 이름, 개인 계정, 자택/워크스테이션 네트워크 및 복구 연락처
+3. 컨트롤러/브로커의 대상 및 자격 증명
+4. 클라이언트 네트워크 프로필 및 캐시된 결과
+5. 각 비밀 정보로 접근할 수 있는 다른 장치/프로젝트
+6. 결제 또는 결제 수단 자격 증명
+7. 컨트롤러에서 폐기할 수 있는 항목과 폐기 소요 시간
+8. 중앙 로그를 통해 어떤 활동까지 추적할 수 있는지
 
-통과 기준: personal account/workstation key 0개; cross-engagement 또는 enrollment authority 0개; payment credential 없음; 제한된 encrypted cache; 문서화된 device-revocation action 1개; 완전한 controller-side accountability. 예상하지 못한 personal link 또는 lateral capability는 release blocker로 처리한다.
+통과 기준: 개인 계정/워크스테이션 키 없음, 업무 간 공유 또는 등록 권한 없음, 결제 자격 증명 없음, 범위가 제한된 암호화 캐시, 문서화된 단일 장치 폐기 작업, 컨트롤러 측의 완전한 책임 추적. 예상치 못한 개인적 연결이나 측면 이동 기능이 발견되면 출시를 보류하세요.
 
-## Closeout
+## <span class="translation-source-anchor" id="closeout"></span>종료 절차
 
-1. scope 종료 시 job을 중지하고 broker route를 disable한다.
-2. 정확한 inventory를 회수하고 대조하며, 누락된 항목을 보고한다.
-3. engagement retention plan에 따라 log/result 및 필요한 경우 forensic image를 보존한다.
-4. hardware를 회수했더라도 device, SIM, queue, update 및 service identity를 revoke한다.
-5. preservation/acceptance 이후에만 owner가 승인한 data-disposal process로 media를 sanitize 또는 destroy하고 완료 사실을 기록한다. 이는 concealment가 아니라 lifecycle management다.
-6. venue NAC/DHCP reservation, broker route, DNS, cloud role, alert rule 및 temporary contact를 제거한다.
-7. 관찰된 detection, 누락된 telemetry, quarantine까지 걸린 시간 및 capture가 노출한 모든 artifact를 문서화한다.
+1. 범위가 끝나면 작업을 중지하고 브로커 경로를 비활성화하세요.
+2. 정확한 장비 목록을 회수해 대조하고, 누락된 항목이 있으면 보고하세요.
+3. 업무 보존 계획에 따라 로그/결과를 보존하고, 필요한 경우 포렌식 이미지를 보존하세요.
+4. 하드웨어를 회수했더라도 장치, SIM, 큐, 업데이트 및 서비스 ID를 폐기하세요.
+5. 보존/승인을 마친 뒤에만 소유자가 승인한 데이터 폐기 절차에 따라 저장 매체를 초기화하거나 파기하고 완료 사실을 기록하세요. 이는 수명 주기 관리이지 은폐가 아닙니다.
+6. 현장 NAC/DHCP 예약, 브로커 경로, DNS, 클라우드 역할, 경고 규칙 및 임시 연락처를 제거하세요.
+7. 관찰된 탐지, 누락된 원격 측정 데이터, 격리까지 걸린 시간 및 캡처로 노출된 모든 아티팩트를 기록하세요.
 
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
-- [1] [NIST — IoT Device Cybersecurity Capability Catalog](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
-- [2] [SPIFFE — Concepts and short-lived workload identities](https://spiffe.io/docs/latest/spiffe/concepts/)
-- [3] [WireGuard — Quick Start: Persistent Keepalive](https://www.wireguard.com/quickstart/)
-- [4] [RFC 8656 — Traversal Using Relays around NAT (TURN)](https://www.rfc-editor.org/rfc/rfc8656.html)
-- [5] [CISA — Use Logging on Business Systems](https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/use-logging-on-business-systems)
-- [6] [NIST SP 800-61 Rev. 3 — Incident Response Recommendations and Considerations](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
+- [1] [NIST — IoT 장치 사이버 보안 기능 카탈로그](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) 및 [NIST — 사이버 보안 이벤트 인식](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
+- [2] [SPIFFE — 개념 및 단기 워크로드 ID](https://spiffe.io/docs/latest/spiffe/concepts/)
+- [3] [WireGuard — 빠른 시작: 영구 Keepalive](https://www.wireguard.com/quickstart/)
+- [4] [RFC 8656 — NAT 주변 릴레이를 통한 순회(TURN)](https://www.rfc-editor.org/rfc/rfc8656.html)
+- [5] [CISA — 비즈니스 시스템에서 로깅 사용](https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/use-logging-on-business-systems)
+- [6] [NIST SP 800-61 Rev. 3 — 사고 대응 권고 및 고려 사항](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
 {{#include ../banners/hacktricks-training.md}}

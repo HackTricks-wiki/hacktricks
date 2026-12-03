@@ -1,133 +1,133 @@
-# 운영 개인정보 보호 플레이북
+# <span class="translation-source-anchor" id="operational-privacy-playbooks"></span>개인정보 보호 운영 플레이북
 
 {{#include ../banners/hacktricks-training.md}}
 
-이 플레이북은 이 섹션의 나머지 부분에서 설명한 통제 수단을 결합합니다. 이는 시작점일 뿐 보장이 아닙니다. 새로운 관찰자, 계정, 기기, 위치, 결제, 파일 또는 거래 상대방이 workflow에 들어올 때마다 threat model을 업데이트하세요.
+이 플레이북은 이 섹션의 나머지 부분에 나오는 통제 수단을 한데 모았습니다. 이는 출발점이지 보장은 아닙니다. 새로운 관찰자, 계정, 기기, 위치, 결제 수단, 파일 또는 거래 상대가 작업 흐름에 들어올 때마다 위협 모델을 업데이트하세요.
 
-## 범용 사전 점검
+## <span class="translation-source-anchor" id="universal-preflight"></span>범용 사전 점검
 
-1. 정당한 목적과 무엇을 **누구로부터** 비공개로 유지해야 하는지 작성합니다.
-2. 활동이 접촉할 신원, 기기, 네트워크, 계정, 결제 수단, 거래 상대방, 물리적 위치 및 데이터를 기록합니다.
-3. 가장 강력할 가능성이 있는 관찰자와 실패 시 결과를 식별합니다.
-4. 권한, 적용 법률, provider 약관 및 조직 정책을 확인합니다.
-5. 안전, incident response, 회계 및 audit를 위해 내부적으로 무엇을 귀속 가능하게 유지해야 하는지 결정합니다.
-6. 작동 가능한 가장 작은 compartment를 선택하고, 사용 전에 복구 및 shutdown 경로를 마련합니다.
-7. IP/DNS/IPv6, browser identity, 문서 metadata, 결제 명세서 및 notification leak를 포함하여 통제된 service를 대상으로 compartment를 테스트합니다.
+1. 정당한 목적과 무엇을 **누구로부터** 비공개로 유지해야 하는지 작성하세요.
+2. 활동이 접촉하게 될 신원, 기기, 네트워크, 계정, 결제 수단, 거래 상대, 물리적 위치 및 데이터를 기록하세요.
+3. 가능성이 가장 높은 강력한 관찰자와 실패 시 발생할 결과를 파악하세요.
+4. 권한, 관련 법률, 서비스 제공업체 약관 및 조직 정책을 확인하세요.
+5. 안전, 사고 대응, 회계 및 감사 목적상 내부적으로 귀속 관계를 파악할 수 있어야 하는 항목을 결정하세요.
+6. 실행 가능한 범위에서 가장 작은 격리 환경을 선택하고 사용 전에 복구 및 종료 경로를 마련하세요.
+7. IP/DNS/IPv6, 브라우저 신원, 문서 메타데이터, 결제 명세서 및 알림에서 정보가 새는지 확인하면서 통제된 서비스로 격리 환경을 테스트하세요.
 
-자세한 model은 [Threat Modeling and Identity Separation](threat-modeling-and-identity-separation.md)을 사용하세요.
+자세한 모델은 [위협 모델링 및 신원 분리](threat-modeling-and-identity-separation.md)를 참조하세요.
 
-## 일상적인 개인정보 보호 기준선
+## <span class="translation-source-anchor" id="everyday-privacy-baseline"></span>일상적인 개인정보 보호 기본 수칙
 
-목표: 익명이 되려 하지 않고 상업적 tracking, account takeover 및 불필요한 노출을 줄입니다.
+목표: 익명성을 추구하지 않으면서 상업적 추적, 계정 탈취 및 불필요한 노출을 줄입니다.
 
-- full-disk encryption, automatic updates, screen lock 및 가능한 경우 secure boot가 활성화된 유지 관리되는 OS를 사용합니다.
-- password manager, recovery email 및 phishing-resistant MFA/security keys를 먼저 정리합니다.
-- app permissions, location history, advertising identifiers, cloud sync 및 third-party account connections를 검토합니다.
-- extension을 적게 사용하고 tracking protection 및 HTTPS가 활성화된 mainstream browser를 사용하며, 업무/개인/고위험 browsing에 별도 profile을 사용합니다.
-- 관계별로 private relay alias 또는 별도의 email address를 사용합니다. 단순히 선택 사항인 경우 personal phone number를 사용하지 않습니다.
-- content에는 end-to-end encrypted messaging을 우선 사용하되, 참여자, 시간, group 및 endpoint는 여전히 metadata로 남는다는 점을 기억합니다.
-- 파일에서 metadata를 의도적으로 제거하고, 게시하기 전에 원본이 아닌 export한 사본을 검사합니다.
-- 결제 credential compartmentalization에는 virtual-card 또는 wallet token을 사용하되, 이를 anonymous하다고 부르지 않습니다.
-- 암호화된 recovery material을 backup하고 복원을 테스트합니다.
+- 사용 가능한 경우 전체 디스크 암호화, 자동 업데이트, 화면 잠금 및 보안 부팅을 지원하는 유지 관리 중인 OS를 사용하세요.
+- 먼저 암호 관리자, 복구 이메일, 피싱 방지 MFA/보안 키를 정비하세요.
+- 앱 권한, 위치 기록, 광고 식별자, 클라우드 동기화 및 타사 계정 연결을 검토하세요.
+- 확장 프로그램을 최소화하고 추적 방지 기능과 HTTPS를 사용하는 주류 브라우저를 이용하세요. 업무용, 개인용, 고위험 브라우징용 프로필을 분리하세요.
+- 관계별로 비공개 릴레이 별칭이나 서로 다른 이메일 주소를 사용하세요. 개인 전화번호가 선택 사항일 뿐이라면 입력하지 마세요.
+- 메시지 내용에는 종단 간 암호화 메시징을 우선 사용하되, 참여자, 시간, 그룹 및 엔드포인트 정보는 여전히 메타데이터로 남는다는 점을 기억하세요.
+- 파일에서 메타데이터를 의도적으로 제거하고 게시하기 전에 원본이 아닌 내보낸 사본을 검사하세요.
+- 결제 자격 증명을 분리하려면 가상 카드나 지갑 토큰을 사용하세요. 이를 익명 결제 수단이라고 부르지 마세요.
+- 암호화된 복구 자료를 백업하고 복원도 테스트하세요.
 
-## Pseudonymous publication
+## <span class="translation-source-anchor" id="pseudonymous-publication"></span>가명으로 게시하기
 
-목표: 일반 독자와 platform이 publication을 civil identity와 쉽게 연결하지 못하도록 합니다. 이 방법으로는 유능한 targeted investigation을 막을 수 없습니다.
+목표: 일반 독자와 플랫폼이 게시물을 실명 신원과 손쉽게 연결하지 못하게 합니다. 하지만 이 방법으로 역량을 갖춘 표적 수사를 막을 수는 없습니다.
 
-1. platform, hosting provider, 독자, 연락처, local network, payment provider 또는 legal process를 threat model에 포함할지 정의합니다.
-2. 깨끗한 baseline에서 전용 endpoint/account context를 생성합니다. personal browser sync, cloud documents, contact upload 및 notification preview를 비활성화합니다.
-3. 선택한 network compartment를 통해 pseudonymous account를 생성합니다. username, avatar, recovery channel, writing boilerplate 또는 personal identity-provider login을 재사용하지 않습니다.
-4. destination unlinkability가 속도보다 중요할 때 Tor Browser를 사용합니다. extension을 추가하거나 크기를 조정하거나 과도하게 customize하지 말고, 일반 desktop session에서 online 상태로 다운로드한 문서를 열지 않습니다.
-5. 개인적인 template name, revision author, printer path, GPS/EXIF, thumbnail 또는 hidden layer를 삽입하지 않는 process로 작성합니다. 사본을 export하고 적절한 metadata tool로 검사합니다.
-6. 자신을 식별할 수 있는 사실을 content에서 확인합니다. 고유한 날짜, workplace 세부 정보, local weather/time zone, reflections, background audio, linguistic habits 및 이전 publication의 text reuse가 해당합니다.
-7. 별도의 reply channel을 사용합니다. 모든 direct contact, attachment 및 link를 잠재적인 correlation 또는 phishing 시도로 취급합니다.
-8. money가 관련된 경우 필요한 데이터만 노출하는 lawful method를 사용합니다. 독자가 알지 못하더라도 platform과 regulated intermediary는 payee를 알고 있을 수 있다고 가정합니다.
-9. publish한 후 다른 깨끗한 context에서 public result를 검사합니다. platform이 추가하거나 변환한 내용을 기록합니다.
-10. 안정적인 behavioral fingerprint를 만들지 않는 경우에만 계획된 cadence를 유지합니다. compartment를 조용히 용도 변경하지 말고 폐기합니다.
+1. 플랫폼, 호스팅 제공업체, 독자, 연락처, 로컬 네트워크, 결제 제공업체 또는 법적 절차가 위협 모델에 포함되는지 정의합니다.
+2. 깨끗한 기준 환경에서 전용 엔드포인트/계정 컨텍스트를 만듭니다. 개인 브라우저 동기화, 클라우드 문서, 연락처 업로드 및 알림 미리보기를 사용 중지합니다.
+3. 선택한 네트워크 구획을 통해 가명 계정을 만듭니다. 사용자 이름, 아바타, 복구 채널, 글쓰기 서식 문구 또는 개인 신원 제공업체 로그인을 재사용하지 않습니다.
+4. 속도보다 목적지 간 연결 불가능성이 더 중요하다면 Tor Browser를 사용합니다. 확장 프로그램을 추가하거나, 창 크기를 바꾸거나 과도하게 사용자 지정하지 말고, 온라인 상태에서 일반 데스크톱 세션으로 다운로드한 문서를 열지 않습니다.
+5. 개인 템플릿 이름, 수정 작성자, 프린터 경로, GPS/EXIF, 썸네일 또는 숨겨진 레이어가 포함되지 않는 작성 방식을 사용합니다. 사본을 내보내고 적절한 메타데이터 도구로 검사합니다.
+6. 고유한 날짜, 직장 관련 세부 정보, 현지 날씨/시간대, 성찰 내용, 배경 오디오, 언어 습관 및 이전 공개 텍스트의 재사용 등 신원을 드러낼 수 있는 사실이 콘텐츠에 포함되어 있는지 확인합니다.
+7. 별도의 답변 채널을 사용합니다. 모든 직접 연락, 첨부 파일 및 링크를 상관관계 분석 또는 피싱 시도로 간주합니다.
+8. 금전이 관련된 경우 필요한 데이터만 노출하는 합법적인 방법을 사용합니다. 독자는 알지 못하더라도 플랫폼과 규제 대상 중개업체는 수취인을 알 수 있다고 가정합니다.
+9. 게시한 다음, 다른 깨끗한 컨텍스트에서 공개된 결과를 확인합니다. 플랫폼이 추가하거나 변환한 내용을 기록합니다.
+10. 안정적인 행동 지문을 만들지 않는 경우에만 계획된 주기를 유지합니다. 해당 구획을 아무런 고지 없이 다른 용도로 재사용하지 말고 폐기합니다.
 
-중대한 journalism, activism, domestic abuse 또는 state-level risk가 있는 경우 경험이 풍부한 digital-security organization에서 맞춤형 도움을 받으세요. 정적인 checklist로는 local law나 실시간 adversary를 model할 수 없습니다.
+중대한 언론 활동, 행동주의, 가정 폭력 또는 국가 차원의 위험과 관련된 경우, 경험이 풍부한 디지털 보안 단체에 맞춤형 도움을 요청합니다. 정적인 체크리스트만으로는 현지 법률이나 활동 중인 적대자를 모델링할 수 없습니다.
 
-## Authorized red-team engagement
+## <span class="translation-source-anchor" id="authorized-red-team-engagement"></span>승인된 레드팀 참여
 
-목표: authorization, control 및 incident response를 유지하면서 operator의 personal identity와 home network가 target telemetry에 포함되지 않도록 합니다.
+목표: 권한 부여, 통제 및 사고 대응을 유지하면서 운영자의 개인 신원과 홈 네트워크가 대상 텔레메트리에 노출되지 않도록 합니다.
 
-### 시작 window 전
+### <span class="translation-source-anchor" id="before-the-start-window"></span>시작 시간 전
 
-- ROE infrastructure annex, target/exclusion, source range, 날짜, emergency stop 및 third-party/provider permission을 확정합니다.
-- 전용 operator profile 또는 VM, engagement secret, evidence store, cloud project, domain 및 budget을 할당합니다.
-- client가 제공하는 egress 또는 조직이 통제하는 fixed bastion을 우선 사용합니다. full-tunnel IPv4/IPv6/DNS 동작과 fail-closed policy를 테스트합니다.
-- operator와 public infrastructure 간 mapping을 exercise controller 또는 합의된 escrow contact와 함께 보관합니다.
-- rate limit, destination allowlist 및 destructive, wireless, physical, phishing 또는 credential-collection action에 대한 별도 승인을 설정합니다.
-- 조직이 통제하는 payment rail을 사용하고 승인을 내부적으로 기록합니다.
+- ROE 인프라 부록, 대상/제외 항목, 출발지 범위, 날짜, 긴급 중지 절차 및 제3자/제공업체의 허가를 확정합니다.
+- 전용 운영자 프로필 또는 VM, 참여용 비밀 정보, 증거 저장소, 클라우드 프로젝트, 도메인 및 예산을 배정합니다.
+- 고객이 제공하는 이그레스 또는 조직이 관리하는 고정 배스천을 우선 사용합니다. 전체 터널 IPv4/IPv6/DNS 동작과 연결 실패 시 차단 정책을 테스트합니다.
+- 운영자와 공개 인프라 간의 매핑 정보를 훈련 통제 담당자 또는 합의된 에스크로 연락처에 보관합니다.
+- 속도 제한, 대상 허용 목록 및 파괴적 행위, 무선 행위, 물리적 행위, 피싱 또는 자격 증명 수집에 대한 별도 승인 절차를 설정합니다.
+- 조직이 관리하는 결제 수단을 사용하고 승인 내역을 내부적으로 기록합니다.
 
-### engagement 중
+### <span class="translation-source-anchor" id="during-the-engagement"></span>참여 중
 
-- 승인된 endpoint와 tunnel에서 시작하고 assessment traffic 전에 관찰된 egress를 확인합니다.
-- personal account, device, phone number, repository, SSH/GPG key 및 cloud sync를 compartment에서 제외합니다.
-- 불필요한 client content를 수집하지 않으면서 operator/job, start/stop, source, 범위가 지정된 destination 및 configuration change를 log합니다.
-- scope 모호성, 예상하지 못한 third-party system, provider abuse notification, safety impact, 장비 분실 또는 controller contact 상실 시 중지합니다.
-- 이웃의 Wi-Fi, 탈취한 credential, 승인되지 않은 SIM/account 또는 장소에 숨긴 hardware를 이용해 즉흥적으로 행동하지 않습니다.
+- 승인된 엔드포인트와 터널에서 시작하고, 평가 트래픽을 보내기 전에 관찰된 이그레스를 확인합니다.
+- 개인 계정, 기기, 전화번호, 저장소, SSH/GPG 키 및 클라우드 동기화를 해당 구획에서 배제합니다.
+- 불필요한 고객 콘텐츠를 수집하지 않으면서 운영자/작업, 시작/종료 시각, 출발지, 범위 내 대상 및 구성 변경을 기록합니다.
+- 범위가 모호하거나, 예상치 못한 제3자 시스템이 발견되거나, 서비스 제공업체의 악용 통지, 안전에 미치는 영향, 장비 분실 또는 컨트롤러와의 연락 두절이 발생하면 중단합니다.
+- 이웃의 Wi-Fi, 도난한 자격 증명, 승인되지 않은 SIM/계정 또는 행사장에 숨겨 둔 하드웨어를 절대 즉흥적으로 사용하지 마세요.
 
-### engagement 종료
+### <span class="translation-source-anchor" id="end-of-engagement"></span>작업 종료
 
-- job과 C2를 중지하고 승인된 drop device를 회수하며 token, credential 및 certificate를 revoke합니다.
-- inventory와 infrastructure, domain, source address, expense, data 및 provider case를 대조합니다.
-- contract에 따라 client data를 반환/삭제/보존하고, 필요한 최소한의 audit evidence를 보존하며, 두 번째 operator가 shutdown을 확인하도록 합니다.
+- 작업과 C2를 중단하고, 승인된 드롭 장치를 회수하고, 토큰·자격 증명·인증서를 폐기합니다.
+- 인프라, 도메인, 출발지 주소, 비용, 데이터 및 서비스 제공업체 관련 사례를 인벤토리와 대조해 확인합니다.
+- 계약에 따라 고객 데이터를 반환·삭제·보관하고, 필요한 최소한의 감사 증거를 보존하며, 다른 작업자가 종료 여부를 확인하도록 합니다.
 
-전체 build 및 teardown guide는 [Authorized Red-Team Infrastructure](authorized-red-team-infrastructure.md)를 참조하세요.
+전체 구축 및 해체 안내는 [승인된 레드팀 인프라](authorized-red-team-infrastructure.md)를 참조하세요.
 
-## Lawful private purchase or donation
+## <span class="translation-source-anchor" id="lawful-private-purchase-or-donation"></span>합법적인 개인 구매 또는 기부
 
-목표: issuer, 회계, 세금 및 sanctions 의무를 충족하면서 merchant 또는 public에 대한 disclosure를 최소화합니다.
+목표: 발급사, 회계, 세금 및 제재 관련 의무를 준수하면서 판매자나 대중에게 공개되는 정보를 최소화합니다.
 
-1. 누가 무엇을 알아서는 안 되는지 나열합니다. public audience, merchant, payment intermediary, employer/family account delegate, delivery service 또는 blockchain observer가 해당합니다.
-2. local rule, recipient/counterparty, provider term, cash limit 및 recordkeeping 요구 사항을 확인합니다.
-3. rail을 선택합니다.
-- payment-network record 없이 허용되는 lawful local payment에는 cash;
-- online credential separation에는 regulated virtual/merchant-specific card;
-- acquisition, ledger, wallet backend, network, counterparty 및 later-spend link를 분석한 후에만 cryptocurrency.
-4. 필요한 truthful detail을 사용하고 optional loyalty/marketing 정보만 생략합니다. 다른 사람의 identity/address를 사용하거나 threshold를 피하려고 transaction을 분할하지 않습니다.
-5. merchant browser/account context를 분리하고 관련 없는 social login, loyalty 또는 personal recovery channel을 피합니다.
-6. statement, receipt, notification, shipping 및 public donor list에 무엇이 표시되는지 확인합니다.
-7. 필요한 receipt/tax/authorization evidence를 암호화하여 보관하고 refund window가 지난 후 disposable payment credential을 revoke합니다.
+1. 누가 무엇을 알아서는 안 되는지 목록을 작성합니다. 대중, 판매자, 결제 중개업체, 고용주/가족 계정의 위임 사용자, 배송업체 또는 블록체인 관찰자 등이 해당합니다.
+2. 현지 규정, 수령인/거래 상대방, 서비스 제공업체 약관, 현금 한도 및 기록 보관 요건을 확인합니다.
+3. 결제 수단을 선택합니다:
+   - 결제 네트워크 기록을 남기지 않고 현지에서 합법적으로 결제할 수 있는 경우 현금;
+   - 온라인 자격 증명을 분리하기 위한 규제 대상 가상 카드/가맹점 전용 카드;
+   - 취득 경로, 거래 원장, 지갑 백엔드, 네트워크, 거래 상대방 및 이후 지출 간의 연관성을 분석한 뒤에만 암호화폐를 사용합니다.
+4. 필수 정보는 사실대로 입력하고, 선택 사항인 멤버십/마케팅 정보만 제공하지 않습니다. 다른 사람의 신원이나 주소를 사용하거나 기준액을 피하려고 거래를 나누지 마세요.
+5. 판매자용 브라우저/계정 환경을 분리하고, 관련 없는 소셜 로그인, 멤버십 또는 개인 복구 수단을 사용하지 않습니다.
+6. 명세서, 영수증, 알림, 배송 정보 및 공개 기부자 명단에 어떤 정보가 표시되는지 확인합니다.
+7. 필수 영수증/세금/승인 증거는 암호화해 보관하고, 환불 기간이 지나면 일회용 결제 자격 증명을 폐기합니다.
 
-[Private Digital Payments](private-digital-payments.md) 및 [Cryptocurrency Privacy](cryptocurrency-privacy.md)를 참조하세요.
+[비공개 디지털 결제](private-digital-payments.md) 및 [암호화폐 개인정보 보호](cryptocurrency-privacy.md)를 참조하세요.
 
-## Travel and untrusted networks
+## <span class="translation-source-anchor" id="travel-and-untrusted-networks"></span>여행 및 신뢰할 수 없는 네트워크
 
-목표: 사용자가 관리하지 않는 network에서 data와 account를 보호하는 것이며, unauthorized activity를 숨기는 것이 아닙니다.
+목표: 사용자가 관리하지 않는 네트워크에서 데이터와 계정을 보호하는 것입니다. 무단 활동을 숨기려는 목적이 아닙니다.
 
-- 여행 전에 device를 update하고 필요한 credential/map을 다운로드합니다.
-- 저장된 data를 최소화하고, full-disk encryption, 강력한 unlock, remote-recovery planning 및 legal advice에 적합한 powered-off border/physical-risk procedure를 사용합니다.
-- venue SSID/captive portal을 확인합니다. 적절한 경우 personal hotspot을 우선 사용하되, cellular subscriber 및 location record가 남는다는 점을 기억합니다.
-- 조직 data에는 full/forced approved VPN을 사용하고 tethered device도 이를 공유하는지 확인하며 IPv6/DNS 동작을 테스트합니다.
-- client isolation 및 반복 가능한 policy를 위해 travel router를 사용하되 anonymity guarantee로 간주하지 않습니다.
-- public USB charging, 대여한 computer, public printer 및 공유 meeting-room system을 별도의 threat로 취급합니다.
-- physical presence, radio identifier, portal login, camera 및 payment/location record가 방문을 correlate할 수 있다고 가정합니다.
+- 여행 전에 기기를 업데이트하고 필요한 자격 증명과 지도를 다운로드합니다.
+- 저장된 데이터를 최소화하고, 전체 디스크 암호화, 강력한 잠금 설정, 원격 복구 계획 및 법률 자문에 따른 국경 통과/물리적 위험 대응 절차를 적용합니다.
+- 장소의 SSID/캡티브 포털을 확인하세요. 적절한 경우 개인 핫스팟을 사용하되, 셀룰러 가입자 및 위치 기록이 남는다는 점을 기억하세요.
+- 조직 데이터를 다룰 때는 승인된 VPN을 전체 터널/강제 적용 방식으로 사용하세요. 테더링된 기기도 VPN을 공유하는지 확인하고 IPv6/DNS 동작을 테스트하세요.
+- 여행용 라우터는 클라이언트 격리와 일관된 정책 적용에 사용하세요. 익명성을 보장한다고 여기지 마세요.
+- 공용 USB 충전기, 빌린 컴퓨터, 공용 프린터, 공유 회의실 시스템은 각각 별개의 위협으로 취급하세요.
+- 현장에 있었다는 사실, 무선 식별자, 포털 로그인, 카메라, 결제 및 위치 기록이 방문 사실을 서로 연관 지을 수 있다고 가정하세요.
 
-비교 및 setup 세부 정보는 [Network Privacy and Anonymous Connectivity](network-privacy-and-anonymous-connectivity.md)에 있습니다.
+비교 및 설정에 관한 자세한 내용은 [네트워크 프라이버시와 익명 연결](network-privacy-and-anonymous-connectivity.md)을 참조하세요.
 
-## Failure and exposure response
+## <span class="translation-source-anchor" id="failure-and-exposure-response"></span>실패 및 노출 대응
 
-compartment가 leak되었거나 연결되었을 가능성이 있을 때:
+구획의 정보가 유출되었거나 다른 정보와 연결될 가능성이 있을 때:
 
-1. 계속하면 피해가 커지는 경우 activity를 중지합니다. 해당하는 경우 engagement emergency stop을 사용합니다.
-2. 민감한 data를 확산하지 않으면서 필요한 evidence를 보존합니다. 정확한 시간, 관찰된 indicator 및 영향을 받은 asset을 기록합니다.
-3. 적절한 owner/controller/security contact에 알립니다. privacy narrative를 유지하기 위해 incident를 은폐하지 않습니다.
-4. session, token, payment credential 및 infrastructure access를 revoke하고, 알려진 clean endpoint에서 secret을 rotate합니다.
-5. 어떤 edge가 연결을 만들었는지 판단합니다. endpoint, account recovery, network, payment, metadata, content, behavior, counterparty 또는 physical presence가 해당합니다.
-6. 영향을 받은 전체 compartment가 burned되었다고 취급합니다. username 또는 exit IP만 변경하지 않습니다.
-7. breach, provider, client, financial 및 legal notification 의무를 이행합니다.
-8. link를 유발한 process를 변경한 후에만 rebuild하고, 해당 control을 문서화하고 테스트합니다.
+1. 활동을 계속하면 피해가 커지는 경우 중단하세요. 해당하는 경우 작업의 비상 중지 절차를 이용하세요.
+2. 민감한 데이터를 확산시키지 않으면서 필요한 증거를 보존하세요. 정확한 시간, 관찰된 지표, 영향을 받은 자산을 기록하세요.
+3. 적절한 소유자/관리자/보안 담당자에게 알리세요. 개인정보 보호에 관한 설명을 유지하려고 사고를 숨기지 마세요.
+4. 세션, 토큰, 결제 자격 증명 및 인프라 접근 권한을 취소하세요. 신뢰할 수 있는 깨끗한 엔드포인트에서 비밀 정보를 교체하세요.
+5. 어떤 연결고리로 정보가 연관되었는지 확인하세요. 엔드포인트, 계정 복구, 네트워크, 결제, 메타데이터, 콘텐츠, 행동, 상대방 또는 물리적 현장 방문 여부를 점검하세요.
+6. 영향을 받은 구획 전체가 노출된 것으로 간주하세요. 사용자 이름이나 출구 IP만 바꾸지 마세요.
+7. 침해, 서비스 제공자, 고객, 재무 및 법률 관련 통지 의무를 이행하세요.
+8. 연결을 유발한 절차를 변경한 뒤에만 재구축하세요. 통제 조치를 문서화하고 테스트하세요.
 
-## Periodic audit
+## <span class="translation-source-anchor" id="periodic-audit"></span>정기 감사
 
-- [ ] 정해진 일정에 따라 threat model 및 legal/provider assumption을 검토했습니다.
-- [ ] device, account, alias, domain, network path 및 payment credential을 inventory화했습니다.
-- [ ] recovery path가 예기치 않게 compartment를 가로지르지 않습니다.
-- [ ] full-tunnel, DNS, IPv6 및 fail-closed 동작을 테스트했습니다.
-- [ ] public file 및 profile에서 metadata/content reuse를 확인했습니다.
-- [ ] wallet node/backend 및 crypto protocol assumption이 최신 상태로 유지됩니다.
-- [ ] log와 receipt가 최소화되고, 암호화되며, access-controlled 상태이고, retention 범위 내에 있습니다.
-- [ ] 이전 compartment와 engagement infrastructure를 완전히 폐기했습니다.
+- [ ] 위협 모델과 법률/서비스 제공자 관련 가정을 날짜가 명시된 일정에 따라 검토합니다.
+- [ ] 기기, 계정, 별칭, 도메인, 네트워크 경로 및 결제 자격 증명을 목록화합니다.
+- [ ] 계정 복구 경로가 예기치 않게 구획 간에 교차하지 않는지 확인합니다.
+- [ ] 전체 터널, DNS, IPv6 및 연결 실패 시 차단 동작을 테스트합니다.
+- [ ] 공개 파일과 프로필에서 메타데이터/콘텐츠 재사용 여부를 확인합니다.
+- [ ] 지갑 노드/백엔드 및 암호화폐 프로토콜 관련 가정이 최신 상태인지 확인합니다.
+- [ ] 로그와 영수증을 최소화하고, 암호화 및 접근 제어를 적용하며, 보존 기간을 준수합니다.
+- [ ] 이전 컴파트먼트와 참여 인프라가 완전히 폐기되었습니다.
 {{#include ../banners/hacktricks-training.md}}

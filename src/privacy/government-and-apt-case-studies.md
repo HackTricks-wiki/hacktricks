@@ -1,146 +1,148 @@
-# 정부 및 APT 사례 연구
+# <span class="translation-source-anchor" id="government-and-apt-case-studies"></span>정부 및 APT 사례 연구
 
 {{#include ../banners/hacktricks-training.md}}
 
-이러한 공개 사례는 실제 작전에서 서로 다른 privacy 기법이 어떻게 조합되는지 보여 줍니다. Attribution 라벨은 인용된 조사기관 또는 정부가 사용한 명칭이며, IP 주소, 도구 중복 또는 지정학적 적합성만으로는 결정적인 attribution이 될 수 없습니다.
+이러한 공개 사례는 서로 다른 개인정보 보호 기법이 실제 작전에서 어떻게 조합되는지 보여 줍니다. 귀속 표시는 인용된 조사기관이나 정부가 사용한 표현입니다. IP 주소, 도구의 중복 또는 지정학적 정황만으로는 귀속을 확정할 수 없습니다.
 
-## APT28: 원격 nearest-neighbor Wi-Fi access
+## <span class="translation-source-anchor" id="apt28-remote-nearest-neighbor-wi-fi-access"></span>APT28: 원거리 인접 Wi-Fi 접속
 
-**공개 조사 결과.** Volexity는 2022년 침해 사건을 GruesomeLarch/APT28의 소행으로 attribution했습니다. 검증된 credential을 사용한 Internet access가 MFA에 의해 차단된 후, 공격자는 target과 가까운 조직들을 침해하고 인근 dual-homed host에서 target의 enterprise Wi-Fi에 접근했습니다. Wi-Fi 경로에서는 외부 접속에 요구되던 MFA 없이 credential을 허용했습니다.<sup>[[1]](#references)</sup>
+**공개 조사 결과.** Volexity는 2022년 침입을 GruesomeLarch/APT28의 소행으로 판단했습니다. 유효한 자격 증명으로 인터넷에 접속하려던 시도가 MFA에 차단된 뒤, 공격자는 표적 인근 조직을 침해하고 근처의 이중 연결 호스트를 통해 표적의 기업 Wi-Fi에 접속했습니다. Wi-Fi 경로에서는 외부 접속 시 요구되던 MFA 없이 자격 증명을 사용할 수 있었습니다.<sup>[[1]](#references)</sup>
 
-**Privacy effect.** 최종 access는 물리적 radio range에서 발생했으며, 중간 조직들은 피해자였습니다. 이 작전은 이동을 피했고, 일반적인 IP geolocation이 이웃 조직을 가리키도록 만들었습니다.
+**개인정보 보호에 미친 영향.** 최종 접속은 물리적 무선 도달 범위 내에서 이루어졌고, 중간에 이용된 조직들은 피해자였습니다. 이 작전은 이동할 필요를 없앴으며, 일반적인 IP 지리 위치 정보로는 이웃 조직이 표시되게 했습니다.
 
-**무엇이 이를 드러냈는가.** Target alert, host/network investigation, credential activity, interface topology 및 물리적 근접성을 하나의 chain으로 분석해야 했습니다. 비정상적인 사실은 단순히 새로운 IP가 나타난 것이 아니었습니다. 주변 시스템이 침해된 상태에서, 합법적인 identity가 특이한 Wi-Fi/device context를 통해 도착했다는 점이 핵심이었습니다.
+**드러난 단서.** 표적의 경보, 호스트 및 네트워크 조사, 자격 증명 활동, 인터페이스 토폴로지, 물리적 근접성을 하나의 연쇄 과정으로 분석해야 했습니다. 이상 징후는 단순히 새로운 IP가 아니었습니다. 주변 시스템이 침해된 상황에서, 정상적인 신원이 이례적인 Wi-Fi/기기 맥락을 통해 접속한 것이 핵심이었습니다.
 
-**방어 교훈.** Wi-Fi access에 certificate/device-backed access를 적용하고, RADIUS를 NAC/MDM 및 물리적 context와 correlate하며, 마지막 hop이 operator라고 가정하지 말고 인접 infrastructure를 조사해야 합니다.
+**방어 교훈.** Wi-Fi 접속에 인증서 및 기기 기반 접근 제어를 적용하고, RADIUS를 NAC/MDM 및 물리적 맥락 정보와 연계하며, 마지막 홉이 공격자라고 단정하지 말고 인접 인프라도 조사해야 합니다.
 
-## APT28: GRU가 재활용한 criminal Moobot infrastructure
+## <span class="translation-source-anchor" id="apt28-criminal-moobot-infrastructure-repurposed-by-the-gru"></span>APT28: GRU가 용도를 바꿔 활용한 범죄 조직의 Moobot 인프라
 
-**공개 조사 결과.** 2024년 2월, US Department of Justice는 수백 대의 Ubiquiti EdgeOS router로 구성된 botnet을 설명했습니다. Criminal actors는 알려진 default administrator credentials가 그대로 유지된 router에 Moobot을 설치했습니다. 이후 GRU Unit 26165가 scripts와 files를 추가하여 기존 criminal botnet을 espionage platform으로 전환했고, 이를 spearphishing 및 credential theft에 사용했습니다.<sup>[[2]](#references)</sup>
+**공개 조사 결과.** 2024년 2월, 미국 법무부는 Ubiquiti EdgeOS 라우터 수백 대로 구성된 봇넷을 설명했습니다. 범죄 조직은 알려진 기본 관리자 자격 증명이 그대로 남아 있던 라우터에 Moobot을 설치했고, GRU 제26165부대는 여기에 스크립트와 파일을 추가해 기존 범죄 봇넷을 스피어 피싱 및 자격 증명 탈취에 사용되는 첩보 활동 플랫폼으로 전환했습니다.<sup>[[2]](#references)</sup>
 
-**Privacy effect.** GRU가 모든 infrastructure를 직접 구축한 것은 아니었습니다. 이미 침해된 fleet을 빌림으로써 actor와 target 사이에 무관한 가정 및 소규모 사무실의 주소를 배치하고, state activity와 criminal activity를 혼합했으며, actor별 registration artifacts를 줄였습니다.
+**개인정보 보호에 미친 영향.** GRU는 인프라 전체를 직접 구축하지 않았습니다. 이미 침해된 기기 집단을 빌려 사용하면서 공격자와 표적 사이에 무관한 가정 및 소규모 사무실의 주소가 끼어들었고, 국가 활동과 범죄 활동이 뒤섞였으며, 공격자 고유의 등록 정보 흔적도 줄었습니다.
 
-**무엇이 이를 드러냈는가.** Router files, malware control behavior 및 non-content routing information이 investigation을 뒷받침했습니다. 이 disruption은 일시적으로 firewall rules를 변경하고 malicious files를 제거했지만, DOJ는 변경되지 않은 default credentials로 인해 reinfection이 발생할 수 있다고 경고했습니다.
+**드러난 단서.** 라우터 파일, 악성코드의 제어 동작, 콘텐츠를 포함하지 않는 라우팅 정보가 조사에 단서를 제공했습니다. 차단 조치로 방화벽 규칙이 일시적으로 변경되고 악성 파일이 제거됐지만, DOJ는 기본 자격 증명을 바꾸지 않으면 재감염될 수 있다고 경고했습니다.
 
-**방어 교훈.** 지원이 종료된 router를 교체하고, Internet-exposed administration을 제거하며, default 값을 변경하고, patch를 적용해야 합니다. 또한 edge-device configuration/flow data를 수집하고 fleet behavior를 hunt해야 합니다. “Residential US IP”는 US operator의 증거가 아닙니다.
+**방어 교훈.** 지원이 종료된 라우터를 교체하고, 인터넷에 노출된 관리 기능을 차단하며, 기본 설정을 변경하고, 패치하고, 엣지 기기의 구성 및 흐름 데이터를 수집하며, 봇넷의 집단적 행동을 찾아야 합니다. “미국 주거용 IP”라고 해서 미국의 공격자가 사용한다는 증거는 아닙니다.
 
-## Volt Typhoon: KV Botnet과 living off the land
+## <span class="translation-source-anchor" id="volt-typhoon-kv-botnet-plus-living-off-the-land"></span>Volt Typhoon: KV 봇넷과 시스템 내장 도구 활용
 
-**공개 조사 결과.** DOJ와 공동 CISA advisory는 PRC state-sponsored Volt Typhoon이 주로 침해된 수명 종료 Cisco 및 NETGEAR SOHO router로 구성된 KV Botnet을 사용하여 critical infrastructure를 대상으로 한 activity의 PRC origin을 숨겼다고 설명했습니다. Victim 내부에서 actor는 valid accounts와 built-in administration tools를 선호했으며, 기관들은 일부 environment에서 access가 최소 5년 동안 지속되었다고 보고했습니다.<sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
+**공개 조사 결과.** DOJ와 CISA의 공동 권고문은 중국 국가 지원을 받는 Volt Typhoon이 KV 봇넷을 이용해 중요 인프라를 겨냥한 활동의 중국 발원지를 숨겼다고 설명했습니다. 봇넷은 주로 지원이 종료된 Cisco 및 NETGEAR SOHO 라우터를 침해해 구성됐습니다. 피해자 시스템 내부에서 공격자는 유효한 계정과 내장 관리 도구를 선호했습니다. 기관들은 일부 환경에서 최소 5년 동안 접속이 유지됐다고 보고했습니다.<sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
+
 ```text
 PRC operator -> encrypted KV path -> compromised SOHO exit -> edge service
-|
-valid accounts + native tools
+                                                             |
+                                                valid accounts + native tools
 ```
-**Privacy effect.** ORB와 유사한 경로는 출처를 숨겼고, 접근 후에는 living-off-the-land를 사용해 새로운 바이너리와 signature 기회를 줄였다. 네트워크와 엔드포인트 은폐가 서로를 강화했다.
 
-**What exposed it.** 단일 IOC보다 라우터/컨트롤러 구조, 법원이 승인한 기술적 수집, 반복되는 활동과 피해자 간 분석이 더 중요했다. 설명된 사례에서는 라우터를 재시작하면 휘발성 KV malware가 제거되었지만, 해당 장치의 근본적인 EOL 노출은 해결되지 않았다.
+**개인정보 보호에 미친 영향.** ORB와 유사한 경로로 발원지를 숨겼고, 접속 후에는 시스템 내장 도구를 활용해 새로운 바이너리와 시그니처 탐지 기회를 줄였습니다. 네트워크와 엔드포인트에서의 은폐가 서로를 강화했습니다.
 
-**Defensive lesson.** EOL edge device를 교체하고, 인증 및 네트워크 장치 로그를 중앙화하며, 관리자 행동의 baseline을 설정하고, 아웃바운드 연결을 제한하며, identity, endpoint 및 network 계층 전반에서 행동 시퀀스를 hunt해야 한다.
+**드러난 단서.** 단일 IOC보다 라우터/컨트롤러 구조, 법원 허가를 받은 기술적 정보 수집, 반복되는 활동, 피해자 간 교차 분석이 중요했습니다. 설명된 사례에서는 라우터를 재시작해 휘발성 KV 악성코드를 제거했지만, 기기 자체의 지원 종료 상태로 인한 취약성은 해결되지 않았습니다.
 
-## China-nexus ORB networks: infrastructure as a service
+**방어 교훈.** 지원이 종료된 엣지 기기를 교체하고, 인증 및 네트워크 기기 로그를 중앙화하고, 관리자 행동의 기준선을 설정하고, 아웃바운드 연결을 제한하며, 신원·엔드포인트·네트워크 계층 전반에서 행동 패턴의 연쇄를 찾아야 합니다.
 
-**Public finding.** Mandiant는 여러 China-nexus espionage actor가 사용하는 ORB networks 생태계를 설명했다. Provisioned network는 임대한 VPS node를 사용했고, non-provisioned network는 침해된 IoT 및 라우터를 사용했으며, hybrid network는 이 둘을 결합했다. ORB3/SPACEHOP은 APT5/APT15와 관련된 활동을 지원했다. ORB2/FLORAHOX는 administration server, 임대한 server, customized Tor layer, 침해된 Cisco, ASUS 및 DrayTek 장치를 결합했다. Mandiant는 일부 network가 독립적으로 관리되며 여러 APT actor에게 임대되었다고 평가했다.<sup>[[5]](#references)</sup>
+## <span class="translation-source-anchor" id="china-nexus-orb-networks-infrastructure-as-a-service"></span>중국 연계 ORB 네트워크: 서비스형 인프라
 
-**Privacy effect.** Infrastructure가 service boundary가 되었다. 하나의 operator는 victim fleet를 유지하지 않고도 지리적/주거용 exit를 사용할 수 있었으며, 이를 공유하는 여러 고객 때문에 단순한 actor-to-IP 매핑이 약화되었다. 빠른 fleet 교체는 “IOC extinction”을 가속했다.
+**공개된 조사 결과.** Mandiant는 여러 중국 연계 첩보 행위자가 사용하는 ORB 네트워크 생태계를 설명했습니다. 프로비저닝된 네트워크는 임대 VPS 노드를 사용했고, 비프로비저닝 네트워크는 침해된 IoT 기기와 라우터를 사용했으며, 하이브리드 네트워크는 두 가지를 결합했습니다. ORB3/SPACEHOP은 APT5/APT15와 관련된 활동을 지원했습니다. ORB2/FLORAHOX는 관리 서버, 임대 서버, 맞춤형 Tor 계층, 침해된 Cisco, ASUS 및 DrayTek 기기를 결합했습니다. Mandiant는 일부 네트워크가 독립적으로 관리되며 여러 APT 행위자에게 대여된 것으로 평가했습니다.<sup>[[5]](#references)</sup>
 
-**What exposed it.** Network topography, cloned server image, port/service, controller 관계, router implant 및 lifecycle pattern은 여전히 cluster로 묶을 수 있었다. Mandiant는 일부 node IP가 ORB에 머문 기간이 31일에 불과했다고 보고했다.
+**개인정보 영향.** 인프라가 서비스 경계가 되었습니다. 한 운영자는 피해자 기기군을 직접 관리하지 않고도 지리적·주거용 출구 노드를 이용할 수 있었으며, 여러 고객이 이를 공유하면서 행위자와 IP를 단순 대응시키기가 어려워졌습니다. 기기군의 빠른 교체는 “IOC 소멸”을 가속했습니다.
 
-**Defensive lesson.** ORB를 변화하는 entity로 추적해야 한다. node role, service fingerprint, upstream 관계, scan behavior 및 rotation rhythm을 기록한다. IP indicator가 만료되더라도 cluster를 업데이트해야 하며, 사건을 삭제해서는 안 된다.
+**노출 단서.** 네트워크 토폴로지, 복제된 서버 이미지, 포트/서비스, 컨트롤러 관계, 라우터 임플란트 및 수명 주기 패턴을 통해 여전히 클러스터를 식별할 수 있었습니다. Mandiant는 일부 노드 IP가 ORB에서 불과 31일 동안만 유지되었다고 보고했습니다.
 
-## PRC global espionage system: routers, trusted links and traffic mirroring
+**방어 교훈.** ORB를 변화하는 개체로 추적하세요. 노드 역할, 서비스 지문, 상위 인프라 관계, 스캔 동작 및 교체 주기를 기록해야 합니다. IP 지표가 만료되면 클러스터를 갱신해야지, 사건 기록을 지워서는 안 됩니다.
 
-**Public finding.** 2025년 다국적 advisory는 Salt Typhoon, OPERATOR PANDA, RedMike, UNC5807 및 GhostEmperor를 포함한 상업 보고서상의 명칭과 중복되는 활동을 설명했다. 기관들은 통신 및 network provider에 접근하기 위해 임대한 VPS와 침해된 intermediate router가 사용되었다고 보고했다. Actor는 trusted provider/customer link를 통해 pivot하고, route를 변경하며, GRE/IPsec tunnel을 구축하고, device container를 사용하며, SPAN/RSPAN/ERSPAN 또는 native packet capture를 활성화해 authentication 및 customer traffic을 수집했다.<sup>[[13]](#references)</sup>
+## <span class="translation-source-anchor" id="prc-global-espionage-system-routers-trusted-links-and-traffic-mirroring"></span>중국의 글로벌 첩보 체계: 라우터, 신뢰된 링크, 트래픽 미러링
 
-**Privacy effect.** 침해된 router는 동시에 relay, observation point 및 trusted network participant가 된다. Private interconnection은 public Internet을 기준으로 설계된 control을 우회할 수 있으며, traffic mirroring은 endpoint agent를 배포하지 않고도 credential을 수집한다.
+**공개된 조사 결과.** 2025년 다국적 권고문은 Salt Typhoon, OPERATOR PANDA, RedMike, UNC5807 및 GhostEmperor 등의 상업 보고서상 명칭과 활동이 겹친다고 설명했습니다. 각 기관은 통신 및 네트워크 제공업체에 접근하기 위해 임대 VPS와 침해된 중간 라우터를 사용했다고 보고했습니다. 행위자들은 신뢰된 제공업체/고객 링크를 거쳐 이동하고, 경로를 변경하고, GRE/IPsec 터널을 구축하고, 기기 컨테이너를 사용했으며, 인증 정보와 고객 트래픽을 수집하기 위해 SPAN/RSPAN/ERSPAN 또는 기본 패킷 캡처를 활성화했습니다.<sup>[[13]](#references)</sup>
 
-**What exposes it.** Configuration diff, 예상하지 못한 SNMP/SSH/web administration, 새로운 static route/tunnel, mirror session, Guest Shell container, PCAP file, TACACS+/RADIUS destination 변경 및 비활성화된 logging이 단서가 된다. Advisory는 일부 intermediate router가 이전에 공개적으로 명명된 botnet에 포함되지 않았다고 강조한다. 따라서 알려진 ORB indicator가 없다고 해서 무혐의인 것은 아니다.
+**개인정보 영향.** 침해된 라우터는 중계 지점이자 관찰 지점이며 신뢰된 네트워크 참여자이기도 합니다. 사설 상호 연결은 공용 인터넷을 기준으로 설계된 통제를 우회할 수 있고, 트래픽 미러링을 이용하면 엔드포인트 에이전트를 배포하지 않고도 자격 증명을 수집할 수 있습니다.
 
-**Defensive lesson.** Out-of-band administration, centralized configuration/authentication log, signed-image 및 runtime integrity check, management-interface egress 제한을 사용하고, route/mirror/tunnel/AAA 변경에 alert를 설정해야 한다. 의심되는 compromise를 제거하기 전에 trusted peer 전반으로 범위를 확장해야 한다.
+**노출 단서.** 구성 변경 사항, 예상치 못한 SNMP/SSH/웹 관리 활동, 새 정적 경로/터널, 미러링 세션, Guest Shell 컨테이너, PCAP 파일, TACACS+/RADIUS 대상 변경, 로깅 비활성화 등이 단서가 됩니다. 권고문은 일부 중간 라우터가 기존에 공개적으로 명명된 봇넷에 속하지 않았다고 강조합니다. 따라서 알려진 ORB 지표가 없다고 해서 무혐의로 볼 수는 없습니다.
 
-## UNC3886 RedPenguin: passive backdoors on ISP routers
+**방어 교훈.** 대역 외 관리, 중앙 집중식 구성/인증 로그, 서명된 이미지 및 런타임 무결성 검사, 관리 인터페이스의 외부 송신 제한, 경로/미러링/터널/AAA 변경 경보를 활용하세요. 침해가 의심되면 퇴출 조치 전에 신뢰된 피어 전반으로 범위를 확대해 조사하세요.
 
-**Public finding.** Mandiant는 EOL Juniper MX router에 설치된 custom TINYSHELL-derived backdoor를 UNC3886에 귀속했다. 이 세트에는 active 및 passive implant, legitimate daemon을 모방한 이름, log-disabling 동작, trusted process에 대한 process injection, SOCKS proxy 기능 및 ORB staging node로 평가된 infrastructure가 포함되었다. Passive variant는 `libpcap`을 통해 packet을 검사하고 magic pattern이 나타난 후에만 활성화되었다. 하나는 trigger에 제공된 active callback으로 전환할 수 있었다.<sup>[[14]](#references)</sup>
+## <span class="translation-source-anchor" id="unc3886-redpenguin-passive-backdoors-on-isp-routers"></span>UNC3886 RedPenguin: ISP 라우터의 패시브 백도어
 
-**Privacy effect.** Passive implant는 발견할 수 있는 주기적 beacon이 없다. 실제 network appliance와 port/traffic을 공유하고 짧게 활성화되며, 최종 controller에 직접 연결하는 대신 ORB를 통해 relay할 수 있다.
+**공개된 조사 결과.** Mandiant는 단종된 Juniper MX 라우터에 설치된 TINYSHELL 파생 맞춤형 백도어를 UNC3886의 소행으로 판단했습니다. 이 백도어에는 액티브 및 패시브 임플란트, 정상 데몬을 흉내 낸 이름, 로그 비활성화 기능, 신뢰된 프로세스에 대한 프로세스 인젝션, SOCKS 프록시 기능, 그리고 ORB 스테이징 노드로 평가된 인프라가 포함되었습니다. 패시브 변종은 `libpcap`을 통해 패킷을 검사하고 매직 패턴이 나타날 때만 활성화되었습니다. 한 변종은 트리거에 포함된 액티브 콜백으로 전환할 수 있었습니다.<sup>[[14]](#references)</sup>
 
-**What exposes it.** Memory analysis, on-disk code와 running code의 차이, 예상하지 못한 packet-capture filter/socket 동작, legitimate daemon과 일부만 유사한 process/file name, terminal server를 통한 administration, 누락된 log, staging node와 backend controller 간의 two-stage 관계가 단서가 된다.
+**개인정보 영향.** 패시브 임플란트는 주기적인 비콘을 보내지 않으므로 발견하기 어렵습니다. 실제 네트워크 장비와 포트/트래픽을 공유하고 잠시만 활성화되며, 최종 컨트롤러에 직접 연결하지 않고 ORB를 통해 중계할 수 있습니다.
 
-**Defensive lesson.** Filesystem/configuration evidence뿐 아니라 memory도 수집하고, process/module을 known-good image와 비교하며, packet-capture/socket-filter 사용을 모니터링하고, management terminal server를 보호하며, EOL network hardware를 교체해야 한다. 깨끗한 outbound-beacon hunt 결과만으로 안전하다고 판단해서는 안 된다.
+**노출 단서.** 메모리 분석, 디스크에 저장된 코드와 실행 중인 코드의 차이, 예상치 못한 패킷 캡처 필터/소켓 동작, 정상 데몬과 비슷할 뿐인 프로세스/파일 이름, 터미널 서버를 통한 관리, 로그 누락, 스테이징 노드와 백엔드 컨트롤러 사이의 2단계 관계.
 
-## APT29: Tor domain fronting
+**방어 교훈.** 파일 시스템/구성 증거뿐 아니라 메모리도 확보하고, 프로세스/모듈을 정상 이미지와 비교하며, 패킷 캡처/소켓 필터 사용을 모니터링하고, 관리용 터미널 서버를 보호하며, 단종된 네트워크 하드웨어를 교체하세요. 아웃바운드 비콘을 찾아내지 못했다고 해서 시스템이 안전하다는 뜻은 아닙니다.
 
-**Public finding.** MITRE는 APT29가 `meek` Tor pluggable transport를 사용해 C2 traffic을 domain-front했다고 기록한다. 외부 TLS name은 허용된 CDN-hosted domain처럼 보였지만, 내부 HTTP host가 실제 route를 선택했다.<sup>[[6]](#references)</sup>
+## <span class="translation-source-anchor" id="apt29-tor-domain-fronting"></span>APT29: Tor 도메인 프론팅
 
-**Privacy effect.** Filtering observer는 내부 destination 대신 일반적인 front/CDN을 볼 수 있었으며, 이를 차단하면 collateral damage가 발생할 위험이 있었다.
+**공개된 조사 결과.** MITRE에 따르면 APT29는 `meek` Tor 플러그형 전송을 사용해 C2 트래픽을 도메인 프론팅합니다. 외부 TLS 이름은 허용된 CDN 호스팅 도메인으로 보이는 반면, 내부 HTTP 호스트가 실제 경로를 지정했습니다.<sup>[[6]](#references)</sup>
 
-**What exposes it.** CDN은 routing mismatch를 관찰할 수 있고, endpoint 또는 합법적인 TLS visibility를 가진 defender는 process, authority, connection lifetime, byte pattern 및 이후 활동을 상관 분석할 수 있다. Provider policy 변경으로 technique가 비활성화될 수도 있다.
+**개인정보 보호 효과.** 필터링을 수행하는 관찰자는 내부 목적지가 아니라 흔히 쓰이는 프론트/CDN을 볼 수 있으며, 이를 차단하면 무관한 서비스까지 피해를 입을 수 있습니다.
 
-**Defensive lesson.** SNI allowlisting에만 의존하지 않아야 한다. Application-aware egress를 적용하고, 확인 가능한 경우 TLS와 HTTP identity를 비교하며, network event를 이를 시작한 process와 연결해야 한다.
+**노출되는 지점.** CDN은 라우팅 불일치를 관찰할 수 있고, 엔드포인트나 합법적으로 확보한 TLS 가시성을 가진 방어자는 프로세스, authority, 연결 지속 시간, 바이트 패턴 및 후속 활동을 연관 지을 수 있습니다. 제공업체 정책이 바뀌면 이 기법은 차단될 수 있습니다.
 
-## APT41 and other dead-drop resolvers
+**방어 교훈.** SNI 허용 목록에만 의존하지 마세요. 애플리케이션을 인식하는 아웃바운드 트래픽 제어를 적용하고, 확인 가능한 경우 TLS 신원과 HTTP 신원을 대조하며, 네트워크 이벤트를 연결을 시작한 프로세스와 연계하세요.
 
-**Public finding.** MITRE는 APT41이 GitHub, Pastebin, Microsoft TechNet, Cloudflare 및 community forum을 포함한 legitimate site를 사용해 C2 정보를 게시하거나 가져온다고 기록한다. 다른 state-linked tooling도 유사한 방식으로 post, document 및 social media를 사용했다.<sup>[[7]](#references)</sup>
+## <span class="translation-source-anchor" id="apt41-and-other-dead-drop-resolvers"></span>APT41과 기타 데드드롭 리졸버
 
-**Privacy effect.** Binary에는 안정적인 C2 address 대신 legitimate service/object가 포함된다. Infrastructure를 교체하기 위해 object를 수정할 수 있으며, 초기 request는 일반적인 TLS traffic에 섞인다.
+**공개된 조사 결과.** MITRE는 APT41이 GitHub, Pastebin, Microsoft TechNet, Cloudflare, 커뮤니티 포럼 등의 합법적인 사이트를 이용해 C2 정보를 게시하거나 가져온 사례를 기록했습니다. 국가와 연계된 다른 도구들도 게시물, 문서, 소셜 미디어를 비슷한 방식으로 이용했습니다.<sup>[[7]](#references)</sup>
 
-**What exposes it.** Object 또는 account identifier는 안정적이고, 드문 process가 이를 반복해서 가져오며, content가 decode되고, 이후 두 번째 outbound connection이 발생한다. Provider account 및 API record는 게시와 operator를 연결할 수 있다.
+**개인정보 보호 효과.** 바이너리에는 안정적인 C2 주소 대신 합법적인 서비스/객체가 포함됩니다. 객체를 수정해 인프라를 교체할 수 있으며, 최초 요청은 흔히 발생하는 TLS 트래픽에 섞입니다.
 
-**Defensive lesson.** 전체 proxy path/object ID와 endpoint process lineage를 보존해야 한다. “GitHub에 연결됨”과 같은 domain-level event만으로는 너무 거칠다.
+**노출되는 지점.** 객체 또는 계정 식별자는 고정되어 있고, 드물게 사용하는 프로세스가 이를 반복해서 가져오며, 콘텐츠가 디코딩된 뒤 두 번째 아웃바운드 연결이 이어집니다. 제공업체의 계정 및 API 기록을 통해 게시자와 운영자를 연결할 수도 있습니다.
 
-## Turla: satellite-address C2
+**방어 교훈.** 프록시 경로와 객체 ID를 전체 그대로 보존하고, 엔드포인트 프로세스 계보를 기록하세요. “GitHub에 연결됨”과 같은 도메인 수준 이벤트만으로는 정보가 지나치게 거칩니다.
 
-**Public finding.** Kaspersky는 Turla가 구형 one-way DVB-S Internet service의 암호화되지 않은 downstream broadcast를 악용했다고 보고했다. Satellite footprint 내의 operator는 legitimate subscriber address를 선택하고 해당 주소로 broadcast된 reply를 수신할 수 있었으며, 그 결과 C2가 다른 지역의 satellite provider 뒤에 hosted된 것처럼 보였다.<sup>[[8]](#references)</sup>
+## <span class="translation-source-anchor" id="turla-satellite-address-c2"></span>Turla: 위성 주소를 이용한 C2
 
-**Privacy effect.** 겉으로 보이는 server address는 receiver를 식별하지 못했으며, 일반적인 hosting seizure/WHOIS 절차의 유용성이 낮았다.
+**공개된 조사 결과.** Kaspersky는 Turla가 구형 단방향 DVB-S 인터넷 서비스의 암호화되지 않은 다운스트림 방송을 악용했다고 보고했습니다. 위성 서비스 범위 안의 운영자는 합법적인 가입자 주소를 선택해 그 주소로 방송되는 응답을 수신할 수 있었습니다. 이에 따라 C2는 다른 지역의 위성 제공업체를 통해 호스팅되는 것처럼 보였습니다.<sup>[[8]](#references)</sup>
 
-**What exposes it.** Actor는 여전히 outbound request path가 필요했고, routing은 asymmetric했으며, legitimate subscriber는 C2 exchange를 시작하지 않았다. 또한 RF/provider 조사를 통해 receiving footprint를 좁힐 수 있었다.
+**개인정보 보호 효과.** 겉으로 드러난 서버 주소만으로는 수신자를 식별할 수 없었으며, 일반적인 호스팅 서버 압수나 WHOIS 조회 절차도 효과가 제한적이었습니다.
 
-**Defensive lesson.** Geolocation을 하나의 가설로만 취급해야 한다. Path symmetry, RTT, routing ownership 및 alleged endpoint가 실제로 관찰된 service를 생성할 수 있는지를 검증해야 한다.
+**노출되는 지점.** 공격자는 여전히 아웃바운드 요청 경로가 필요했고, 라우팅은 비대칭이었으며, 합법적인 가입자는 C2 교환을 시작하지 않았습니다. RF/제공업체 조사로 수신 범위를 좁힐 수도 있었습니다.
 
-## Cyclops Blink and VPNFilter: edge devices as durable cover
+**방어 교훈.** 지리적 위치는 여러 가설 중 하나로만 취급하세요. 경로의 대칭성, RTT, 라우팅 소유권, 그리고 해당 엔드포인트가 실제로 관찰된 서비스를 제공할 수 있는지를 확인하세요.
 
-**Public finding.** 2022년 NCSC/CISA/FBI/NSA advisory는 WatchGuard device에 설치된 Sandworm의 modular Cyclops Blink malware를 설명했다. 이 malware는 firmware update로 지속성을 확보하고 module을 추가할 수 있었다. DOJ는 별도로 APT28의 초기 VPNFilter botnet이 router 및 NAS device를 대상으로 intelligence collection, destructive activity 및 misattribution을 수행할 수 있다고 설명했다.<sup>[[9]](#references)</sup><sup>[[10]](#references)</sup>
+## <span class="translation-source-anchor" id="cyclops-blink-and-vpnfilter-edge-devices-as-durable-cover"></span>Cyclops Blink 및 VPNFilter: 지속적인 위장 수단으로 활용된 엣지 장치
 
-**Privacy effect.** Edge appliance는 항상 online 상태이고 infrastructure로서 신뢰되며 EDR의 적용 범위가 부족하다. Firmware persistence는 일반적인 restart 후에도 유지될 수 있고, victim device를 relay 또는 control point로 만들 수 있다.
+**공개된 조사 결과.** 2022년 NCSC/CISA/FBI/NSA 권고문은 WatchGuard 장치에 배포된 Sandworm의 모듈형 Cyclops Blink 악성코드를 설명했습니다. 이 악성코드는 펌웨어 업데이트로 지속성을 확보하고 모듈을 추가할 수 있었습니다. DOJ는 이와 별도로, 라우터와 NAS 장치로 구성된 과거 APT28 VPNFilter 봇넷이 정보 수집, 파괴적 활동 및 오인 유도를 할 수 있다고 설명했습니다.<sup>[[9]](#references)</sup><sup>[[10]](#references)</sup>
 
-**What exposes it.** Firmware integrity, vendor-specific implant protocol, 예상하지 못한 management exposure, configuration 변경 및 outbound beaconing이 단서가 된다. Edge device는 투명한 배관이 아니라 forensic subject로 취급해야 한다.
+**개인정보 보호 효과.** 엣지 장치는 항상 온라인 상태이고 인프라로 신뢰받으며 EDR 적용이 미흡한 경우가 많습니다. 펌웨어 지속성은 일반적인 재시작 후에도 살아남을 수 있고, 피해 장치를 릴레이나 제어 지점으로 만들 수 있습니다.
 
-## DPRK: identity, network and financial layering
+**노출되는 지점.** 펌웨어 무결성, 공급업체별 임플란트 프로토콜, 예상치 못한 관리 인터페이스 노출, 구성 변경 및 아웃바운드 비콘입니다. 엣지 장치는 투명한 네트워크 장비가 아니라 포렌식 조사 대상이어야 합니다.
 
-**Public finding.** DOJ 사건 기록은 DPRK worker가 허위 또는 도난된 identity 자료와 VPN을 사용해 remote job을 얻고, cryptocurrency를 수령하며, transfer를 분할하고, asset/chain을 교환하고, NFT를 사용하며, proceeds를 commingle했다고 설명한다. 다른 사건은 OTC trader와 front company가 도난된 crypto를 구매 대금으로 전환했다고 설명한다. Treasury와 FBI는 Lazarus/TraderTraitor proceeds를 mixer와 공개적으로 연결했으며, 주요 theft에서 사용된 address를 식별했다.<sup>[[11]](#references)</sup><sup>[[12]](#references)</sup>
+## <span class="translation-source-anchor" id="dprk-identity-network-and-financial-layering"></span>북한: 신원·네트워크·금융 계층화
 
-**Privacy effect.** 이는 “private coin”이 아니다. persona와 remote access가 worker의 위치를 숨기고, crypto가 가치를 이동시키며, layering이 단순한 transaction narrative를 분리하고, OTC trader/front company가 goods 및 fiat로 이어지는 다중 domain chain이다.
+**공개된 조사 결과.** DOJ 사건 기록에 따르면 북한 노동자들은 허위 또는 도용된 신원 자료와 VPN을 이용해 원격 근무 일자리를 얻고, 암호화폐를 받은 뒤 송금을 나누고, 자산이나 체인을 바꾸고, NFT를 사용하며, 수익금을 다른 자금과 섞었습니다. 다른 사건 기록에는 OTC 거래자와 페이퍼컴퍼니가 도난당한 암호화폐를 구매 대금으로 전환한 사례도 나와 있습니다. 미 재무부와 FBI는 라자루스/트레이더트레이터의 수익금이 믹서로 흘러간 정황을 공개적으로 연결하고, 대규모 탈취 사건에 사용된 주소를 식별했습니다.<sup>[[11]](#references)</sup><sup>[[12]](#references)</sup>
 
-**What exposes it.** Employer/device anomaly, 재사용된 facilitator, blockchain timing/value continuity, exchange/bridge record, sanctioned address, account identity 및 shipment/company record가 chain을 다시 연결한다.
+**개인정보 보호에 미치는 영향.** 이는 “비공개 코인”이 아닙니다. 여러 영역이 연결된 체인입니다. 페르소나와 원격 접속은 작업자의 위치를 숨기고, 암호화폐는 가치를 이동시키며, 자금 세탁 단계는 단순한 거래 내역으로 설명하기 어렵게 만들고, OTC 거래자와 페이퍼컴퍼니는 상품 및 법정화폐와의 연결고리 역할을 합니다.
 
-**Defensive lesson.** Hiring, IAM, endpoint, payroll, blockchain 및 sanctions team은 공유된 case model이 필요하다. 자세한 내용은 [Financial Obfuscation Tradecraft](financial-obfuscation-tradecraft.md)에 설명되어 있다.
+**정체가 드러나는 단서.** 고용주 측 이상 징후와 기기 이상 징후, 반복적으로 이용되는 조력자, 블록체인상의 시점·가치 연속성, 거래소·브리지 기록, 제재 대상 주소, 계정 신원, 배송·회사 기록을 통해 체인의 연결고리를 다시 파악할 수 있습니다.
 
-## Cross-case patterns
+**방어를 위한 교훈.** 채용, IAM, 엔드포인트, 급여, 블록체인, 제재 담당 팀은 공통 사례 모델을 마련해야 합니다. 자세한 내용은 [금융 거래 은폐 기법](financial-obfuscation-tradecraft.md)에서 확인할 수 있습니다.
 
-| Pattern | APT examples | Defender adaptation |
+## <span class="translation-source-anchor" id="cross-case-patterns"></span>사례 간 공통 패턴
+
+| 패턴 | APT 사례 | 방어 측의 대응 |
 |---|---|---|
-| Exit은 또 다른 victim이다 | APT28/Moobot, Volt Typhoon/KV, ORBs | Exit을 조사하고 remediation하라. 이를 actor의 위치와 동일시하지 말라 |
-| Boundary마다 control이 다르다 | APT28 nearest neighbor | Internal/wireless access에도 Internet access와 동일한 identity assurance를 적용하라 |
-| Legitimate service가 routing layer다 | APT29, APT41 | Destination domain뿐 아니라 object/path/process context를 보존하라 |
-| Edge device에는 telemetry가 부족하다 | KV, Moobot, Cyclops Blink, ORBs | Config/auth/flow log를 중앙화하고 firmware/inventory를 검증하라 |
-| Infrastructure는 공유되고 수명이 짧다 | China-nexus ORBs | Behavior/topology를 cluster로 묶고 시간에 따른 role 변경을 추적하라 |
-| 여러 약한 분리가 결합된다 | DPRK persona + VPN + crypto + OTC | Identity, device, network, payment 및 physical evidence를 연결하라 |
+| 출구는 또 다른 피해자 | APT28/Moobot, Volt Typhoon/KV, ORB | 출구를 조사하고 문제를 해결하되, 출구 위치를 공격자 위치와 동일시하지 마세요 |
+| 경계마다 필요한 통제가 다릅니다 | 가장 가까운 유사 사례: APT28 | 내부 및 무선 접속에도 인터넷 접속과 동일한 수준의 신원 확인을 적용하세요 |
+| 합법적인 서비스는 라우팅 계층 역할을 합니다 | APT29, APT41 | 대상 도메인뿐 아니라 객체·경로·프로세스 맥락도 보존하세요 |
+| 엣지 장치에는 원격 측정 데이터가 부족합니다 | KV, Moobot, Cyclops Blink, ORB | 구성·인증·흐름 로그를 중앙화하고 펌웨어 및 인벤토리를 확인하세요 |
+| 인프라는 여러 주체가 공유하며 수명이 짧습니다 | 중국 연계 ORB | 행동 양식과 토폴로지를 기준으로 클러스터링하고 시간에 따른 역할 변화를 추적하세요 |
+| 여러 약한 분리 요소가 결합됩니다 | 북한 페르소나 + VPN + 암호화폐 + OTC | 신원, 기기, 네트워크, 결제 및 물리적 증거를 결합한다 |
 
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
-- [1] [Volexity — Nearest Neighbor Attack](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
-- [2] [US DOJ — GRU-controlled Moobot router botnet의 중단](https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian)
-- [3] [US DOJ — PRC KV Botnet의 중단](https://www.justice.gov/archives/opa/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical)
-- [4] [CISA AA24-038A — PRC actor의 US critical infrastructure 침해 및 지속적 access 유지](https://www.cisa.gov/sites/default/files/2024-03/aa24-038a_csa_prc_state_sponsored_actors_compromise_us_critical_infrastructure_3.pdf)
-- [5] [Google Cloud/Mandiant — China-nexus espionage actor의 ORB network 사용](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
-- [6] [MITRE ATT&CK — Domain Fronting (T1090.004)](https://attack.mitre.org/techniques/T1090/004/)
-- [7] [MITRE ATT&CK — Dead Drop Resolver (T1102.001)](https://attack.mitre.org/techniques/T1102/001/)
-- [8] [Kaspersky Securelist — Satellite Turla](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)
-- [9] [CISA/NCSC/FBI/NSA — Cyclops Blink advisory AA22-054A](https://www.cisa.gov/sites/default/files/publications/AA22-054A%20New%20Sandworm%20Malware%20Cyclops%20Blink%20Replaces%20VPN%20Filter.pdf)
-- [10] [US DOJ — APT28 VPNFilter 중단](https://www.justice.gov/archives/opa/pr/justice-department-announces-actions-disrupt-advanced-persistent-threat-28-botnet-infected)
-- [11] [US DOJ — DPRK Foreign Trade Bank representative의 crypto-laundering conspiracy 기소](https://www.justice.gov/archives/opa/pr/north-korean-foreign-trade-bank-representative-charged-crypto-laundering-conspiracies)
-- [12] [US Treasury — Blender.io 제재 및 Lazarus funds](https://home.treasury.gov/news/press-releases/jy0768)
-- [13] [CISA AA25-239A — 전 세계 network에 대한 Chinese state-sponsored actor의 compromise 대응](https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a)
-- [14] [Google Cloud/Mandiant — Ghost in the Router: UNC3886의 Juniper router targeting](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-targets-juniper-routers)
+- [1] [Volexity — 최근접 이웃 공격](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
+- [2] [미국 법무부 — GRU가 통제하는 Moobot 라우터 봇넷 교란](https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian)
+- [3] [미국 법무부 — 중국 인민공화국 KV 봇넷 교란](https://www.justice.gov/archives/opa/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical)
+- [4] [CISA AA24-038A — 중국 인민공화국 행위자들이 미국 핵심 인프라를 침해하고 지속적인 접근 권한을 유지](https://www.cisa.gov/sites/default/files/2024-03/aa24-038a_csa_prc_state_sponsored_actors_compromise_us_critical_infrastructure_3.pdf)
+- [5] [Google Cloud/Mandiant — 중국 연계 첩보 행위자들이 ORB 네트워크를 사용](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
+- [6] [MITRE ATT&CK — 도메인 프론팅(T1090.004)](https://attack.mitre.org/techniques/T1090/004/)
+- [7] [MITRE ATT&CK — 데드 드롭 리졸버(T1102.001)](https://attack.mitre.org/techniques/T1102/001/)
+- [8] [Kaspersky Securelist — 위성 투를라](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)
+- [9] [CISA/NCSC/FBI/NSA — Cyclops Blink 권고문 AA22-054A](https://www.cisa.gov/sites/default/files/publications/AA22-054A%20New%20Sandworm%20Malware%20Cyclops%20Blink%20Replaces%20VPN%20Filter.pdf)
+- [10] [미국 법무부 — APT28 VPNFilter 교란](https://www.justice.gov/archives/opa/pr/justice-department-announces-actions-disrupt-advanced-persistent-threat-28-botnet-infected)
+- [11] [미국 법무부 — 북한 대외무역은행 대표, 암호화폐 자금 세탁 공모 혐의로 기소](https://www.justice.gov/archives/opa/pr/north-korean-foreign-trade-bank-representative-charged-crypto-laundering-conspiracies)
+- [12] [미국 재무부 — Blender.io 제재 및 Lazarus 자금](https://home.treasury.gov/news/press-releases/jy0768)
+- [13] [CISA AA25-239A — 전 세계 네트워크 침해를 일으키는 중국 국가 지원 행위자 대응](https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a)
+- [14] [Google Cloud/Mandiant — 라우터 속 유령: UNC3886의 Juniper 라우터 표적 공격](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-targets-juniper-routers)
 {{#include ../banners/hacktricks-training.md}}
