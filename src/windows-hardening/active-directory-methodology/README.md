@@ -71,7 +71,7 @@ Si solo tienes acceso a un entorno AD, pero no tienes credenciales ni sesiones, 
 - **Envenena la red**
   - Obtén credenciales [**suplantando servicios con Responder**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)
   - Accede al host [**aprovechando el ataque de retransmisión**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack)
-  - Obtén credenciales **exponiendo** [**servicios UPnP falsos con evil-S**](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)
+  - Obtén credenciales **exponiendo** [**servicios UPnP falsos con evil-S**](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)
 - [**OSINT**](https://book.hacktricks.wiki/en/generic-methodologies-and-resources/external-recon-methodology/index.html):
   - Extrae nombres de usuario y nombres de documentos internos, redes sociales y servicios (principalmente web) dentro de los entornos de dominio, así como de fuentes disponibles públicamente.
   - Si encuentras los nombres completos de los empleados de la empresa, podrías probar distintas **convenciones de nombres de usuario (**[**lee esto**](https://activedirectorypro.com/active-directory-user-naming-convention/)). Las convenciones más comunes son: _NombreApellido_, _Nombre.Apellido_, _NomApe_ (3 letras de cada uno), _Nom.Ape_, _InicialApellido_, _Inicial.Apellido_, _ApellidoNombre_, _Apellido.Nombre_, _ApellidoInicial_, _Apellido.Inicial_, 3 _letras aleatorias y 3 números aleatorios_ (abc123).
@@ -208,7 +208,7 @@ cat IT_Procedures.txt | grep Password: | cut -d' ' -f3 > passwords
 netexec smb <dc> -u usernames -p passwords --no-bruteforce --continue-on-success
 ```
 
-### <span class="translation-source-anchor" id="steal-ntlm-creds"></span>Robo de credenciales NTLM
+### <span class="translation-source-anchor" id="steal-ntlm-creds"></span>Robar credenciales NTLM
 
 Si puedes **acceder a otros equipos o recursos compartidos** con el **usuario nulo o invitado** , podrías **colocar archivos** (como un archivo SCF) que, si alguien accede a ellos de algún modo, **desencadenarán una autenticación NTLM contra ti** para que puedas **robar** el **desafío NTLM** y descifrarlo:
 
@@ -450,7 +450,7 @@ printnightmare.md
 
 ### <span class="translation-source-anchor" id="hash-extraction"></span>Extracción de hashes
 
-Con suerte, has conseguido **comprometer alguna cuenta de administrador local** usando [AsRepRoast](asreproast.md), [rociado de contraseñas](password-spraying.md), [Kerberoast](kerberoast.md), [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), incluidos los ataques de retransmisión, [EvilSSDP](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md), [escalada local de privilegios](../windows-local-privilege-escalation/index.html).\
+Con suerte, has conseguido **comprometer alguna cuenta de administrador local** mediante [AsRepRoast](asreproast.md), [Password Spraying](password-spraying.md), [Kerberoast](kerberoast.md), [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), incluido el retransmisión, [EvilSSDP](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md), [escalar privilegios localmente](../windows-local-privilege-escalation/index.html).\
 Después, es hora de volcar todos los hashes de la memoria y del equipo local.\
 [**Lee esta página sobre las distintas formas de obtener los hashes.**](https://github.com/carlospolop/hacktricks/blob/master/windows-hardening/active-directory-methodology/broken-reference/README.md)
 

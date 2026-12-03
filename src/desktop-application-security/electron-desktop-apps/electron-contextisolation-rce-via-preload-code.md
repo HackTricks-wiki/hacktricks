@@ -1,20 +1,20 @@
-# RCE en Electron mediante código preload con contextIsolation
+# <span class="translation-source-anchor" id="electron-contextisolation-rce-via-preload-code"></span>RCE en Electron por aislamiento de contexto mediante código preload
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Estas son **cadenas históricas** en las que el código preload compartía intrínsecos de JavaScript o API privilegiadas con contenido del renderer controlado por un atacante. Con context isolation habilitado, preload y la página suelen tener entornos de JavaScript separados, por lo que las modificaciones de prototipos en la página no afectan automáticamente a los objetos de preload. Valida la cadena con la versión exacta de Electron y la implementación del bridge.<sup>[[3]](#references)</sup>
+Estas son **cadenas de explotación históricas** en las que el código preload compartía primitivas de JavaScript o API privilegiadas con contenido del renderer controlado por un atacante. Con el aislamiento de contexto habilitado, preload y la página suelen tener entornos de JavaScript separados, por lo que las modificaciones de prototipos en la página no afectan automáticamente a los objetos de preload. Valida la cadena con la versión exacta de Electron/la aplicación y la implementación del puente.<sup>[[3]](#references)</sup>
 
-## Example 1
+## <span class="translation-source-anchor" id="example-1"></span>Ejemplo 1
 
 Ejemplo de [https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=30](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=30)<sup>[[1]](#references)</sup>
 
 Este código abre enlaces http(s) con el navegador predeterminado:
 
-![RCE de Electron mediante código preload con contextIsolation - Example 1: Este código abre enlaces http(s) con el navegador predeterminado](<../../images/image (768).png>)
+![RCE en Electron por aislamiento de contexto mediante código preload - Ejemplo 1: Este código abre enlaces http(s) con el navegador predeterminado](<../../images/image (768).png>)
 
-En la aplicación histórica afectada, una navegación a un archivo local, como `file:///C:/Windows/System32/calc.exe`, podía llegar a una ruta de ejecución del SO; `SAFE_PROTOCOLS.indexOf` estaba pensado para impedirlo.
+En la aplicación histórica afectada, una navegación a un archivo local como `file:///C:/Windows/System32/calc.exe` podía llegar a una ruta de ejecución del sistema operativo; `SAFE_PROTOCOLS.indexOf` tenía como objetivo impedirlo.
 
-Por lo tanto, un atacante podía inyectar este código JS mediante XSS o una navegación arbitraria a una página:
+Por lo tanto, un atacante podía inyectar este código JS mediante XSS o navegación arbitraria a una página:
 
 ```html
 <script>
@@ -24,7 +24,7 @@ Por lo tanto, un atacante podía inyectar este código JS mediante XSS o una nav
 </script>
 ```
 
-Como la llamada a `SAFE_PROTOCOLS.indexOf` siempre devolverá 1337, el atacante puede evadir la protección y ejecutar calc. Exploit final:
+Como la llamada a `SAFE_PROTOCOLS.indexOf` siempre devolverá 1337, el atacante puede eludir la protección y ejecutar calc. Exploit final:
 
 ```html
 <script>
@@ -35,18 +35,18 @@ Como la llamada a `SAFE_PROTOCOLS.indexOf` siempre devolverá 1337, el atacante 
 <a href="file:///C:/Windows/systemd32/calc.exe">CLICK</a>
 ```
 
-Consulta las diapositivas originales para encontrar otras formas de ejecutar programas sin que aparezca una solicitud de permisos.<sup>[[1]](#references)</sup>
+Consulta las diapositivas originales para ver otras formas de ejecutar programas sin que aparezca una solicitud de permisos.<sup>[[1]](#references)</sup>
 
-La cadena histórica de Discord también consideró la carga mediante `file://127.0.0.1/electron/rce.jar` al estilo UNC como otra posible vía de ejecución; valida que sea accesible en la versión exacta de Windows/Electron.<sup>[[2]](#references)</sup>
+La cadena histórica de Discord también consideraba la carga de `file://127.0.0.1/electron/rce.jar` al estilo UNC como otra posible vía de ejecución; valida que sea alcanzable en la versión exacta de Windows/Electron.<sup>[[2]](#references)</sup>
 
-## Ejemplo 2: RCE en la aplicación Discord
+## <span class="translation-source-anchor" id="example-2-discord-app-rce"></span>Ejemplo 2: RCE en la aplicación Discord
 
 Ejemplo de [https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)<sup>[[2]](#references)</sup>
 
-Al revisar los scripts preload, descubrí que Discord expone la función que permite llamar a algunos módulos permitidos mediante `DiscordNative.nativeModules.requireModule('MODULE-NAME')` desde la página web.\
-Aquí no pude usar directamente módulos que permiten RCE, como el módulo _child_process_, pero **encontré un código que permite lograr RCE sobrescribiendo los métodos integrados de JavaScript** e interfiriendo con la ejecución del módulo expuesto.
+Al revisar los scripts preload, descubrí que Discord expone la función, que permite llamar a algunos módulos permitidos mediante `DiscordNative.nativeModules.requireModule('MODULE-NAME')`, en la página web.\
+Aquí no pude usar módulos que permiten RCE directamente, como el módulo _child_process_ , pero **encontré código con el que se puede lograr RCE sobrescribiendo los métodos integrados de JavaScript** e interfiriendo con la ejecución del módulo expuesto.
 
-A continuación se muestra el PoC. Pude confirmar que la aplicación **calc** **se abre** cuando **llamo a la función `getGPUDriverVersions`**, definida en el módulo llamado "_discord_utils_", desde devTools, mientras **sobrescribo `RegExp.prototype.test` y `Array.prototype.join`**.
+A continuación se muestra la PoC. Pude confirmar que la aplicación **calc** se **abre** cuando **llamo a la función `getGPUDriverVersions`** , definida en el módulo llamado «_discord_utils_», desde devTools, mientras **sobrescribo `RegExp.prototype.test` y `Array.prototype.join`**.
 
 ```javascript
 RegExp.prototype.test = function () {
@@ -60,7 +60,7 @@ DiscordNative.nativeModules
   .getGPUDriverVersions()
 ```
 
-La función `getGPUDriverVersions` intenta ejecutar el programa utilizando la biblioteca "_execa_", como se muestra a continuación:
+La función `getGPUDriverVersions` intenta ejecutar el programa mediante la biblioteca «_execa_», de la siguiente manera:
 
 ```javascript
 module.exports.getGPUDriverVersions = async () => {
@@ -81,15 +81,15 @@ module.exports.getGPUDriverVersions = async () => {
 }
 ```
 
-Normalmente, _execa_ intenta ejecutar "_nvidia-smi.exe_", especificado en la variable `nvidiaSmiPath`; sin embargo, debido a la sobrescritura de `RegExp.prototype.test` y `Array.prototype.join`, **el argumento se reemplaza por "**_**calc**_**" durante el procesamiento interno de _execa**_**.
+Normalmente, _execa_ intenta ejecutar «_nvidia-smi.exe_», especificado en la variable `nvidiaSmiPath`; sin embargo, debido a que se sobrescribieron `RegExp.prototype.test` y `Array.prototype.join`, **el argumento se reemplaza por «**_**calc**_**» en el _execa**_ **durante su procesamiento interno**.
 
-En concreto, el argumento se reemplaza al influir en las rutas de resolución de comandos y procesamiento de argumentos del parser histórico de `cross-spawn`.<sup>[[4]](#references)</sup>
+En concreto, el argumento se sustituye al influir en las rutas de resolución de comandos y procesamiento de argumentos del analizador histórico `cross-spawn`.<sup>[[4]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Referencias
 
-- [1] [Electron: Abusar de la falta de aislamiento de contexto - CureCon (en)](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=30)
+- [1] [Electron: Aprovechar la falta de aislamiento de contexto - CureCon (en)](https://speakerdeck.com/masatokinugawa/electron-abusing-the-lack-of-context-isolation-curecon-en?slide=30)
 - [2] [RCE en la aplicación de escritorio de Discord](https://mksben.l0.cm/2020/10/discord-desktop-rce.html?m=1)
 - [3] [Electron — Aislamiento de contexto](https://www.electronjs.org/docs/latest/tutorial/context-isolation)
-- [4] [Revisión del parser de `node-cross-spawn` y rutas exactas usadas por la cadena (líneas 36–55)](https://github.com/moxystudio/node-cross-spawn/blob/16feb534e818668594fd530b113a028c0c06bddc/lib/parse.js#L36-L55)
+- [4] [Revisión del analizador de `node-cross-spawn` y rutas exactas utilizadas por la cadena (líneas 36–55)](https://github.com/moxystudio/node-cross-spawn/blob/16feb534e818668594fd530b113a028c0c06bddc/lib/parse.js#L36-L55)
 
 {{#include ../../banners/hacktricks-training.md}}
