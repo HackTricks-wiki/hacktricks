@@ -33,6 +33,7 @@
     "src/binary-exploitation/ios-exploiting/CVE-2021-30807-IOMobileFrameBuffer.md": "f1b15f127c107f7cd4ab7c6d8ec3b61951638fef",
     "src/binary-exploitation/ios-exploiting/README.md": "ee8c5e30d9b304ee2e5a0af9a483b85dbb50622d",
     "src/binary-exploitation/ios-exploiting/ios-corellium.md": "fcfbac768b848e35216a2ba27a1990dd9eaa97d4",
+    "src/binary-exploitation/ios-exploiting/ios-example-heap-exploit.md": "a990381fe94c92068259c50797c7cf565abfbdb3",
     "src/binary-exploitation/ios-exploiting/webkit-jsc-dfg-slow-path-register-spill.md": "00368546621689f6b385bb3087b5d77397648d9c",
     "src/binary-exploitation/libc-heap/README.md": "0e58d6c5f8d7e81d6f4150e02ce1097deaf8fe95",
     "src/binary-exploitation/libc-heap/heap-memory-functions/unlink.md": "ba0b8b579a670faebdcb4dbfb49e7464b0b364bc",
