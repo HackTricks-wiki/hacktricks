@@ -715,7 +715,26 @@ jobs:
               cat "$RUNNER_TEMP/failed-translation-pages.txt"
             fi
           fi
-          "${backlog[@]}" verify "${scope[@]}" "${verify_options[@]}"
+          set +e
+          "${backlog[@]}" verify "${scope[@]}" "${verify_options[@]}" 2>&1 | tee "$RUNNER_TEMP/backlog-verify.log"
+          verify_status=${PIPESTATUS[0]}
+          set -e
+          if (( verify_status != 0 )); then
+            python - "$RUNNER_TEMP/backlog-verify.log" "$RUNNER_TEMP/failed-translation-pages.txt" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          log = Path(sys.argv[1]).read_text(errors="replace")
+          rejected = Path(sys.argv[2])
+          pattern = re.compile(r"^[a-z]{2}: (src/.*?) failed chapter validation:", re.MULTILINE)
+          paths = pattern.findall(log)
+          if paths:
+              existing = rejected.read_text().splitlines() if rejected.exists() else []
+              rejected.write_text("".join(f"{path}\n" for path in dict.fromkeys([*existing, *paths])))
+          PY
+            exit "$verify_status"
+          fi
 
       - name: Build mdBook
         id: build
@@ -1132,7 +1151,7 @@ jobs:
           exit 1
 
       - name: Upload rejected chapter list
-        if: ${{ always() && inputs.retry_only }}
+        if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
           name: rejected-chapters-${{ matrix.branch }}
