@@ -1,4 +1,4 @@
-# Eskalacija privilegija pomoću Autoruns
+# <span class="translation-source-anchor" id="privilege-escalation-with-autoruns"></span>Podizanje privilegija pomoću programa Autoruns
 
 {{#include ../../banners/hacktricks-training.md}}
 
@@ -6,16 +6,16 @@
 
 ## WMIC
 
-**Wmic** se može koristiti za pokretanje programa pri **pokretanju sistema**. Pogledajte koji su binarni fajlovi podešeni da se pokreću pri pokretanju sistema pomoću:
+**Wmic** se može koristiti za pokretanje programa pri **pokretanju sistema**. Pomoću sledeće komande proverite koji su binarni fajlovi podešeni da se pokreću pri pokretanju sistema:
 
 ```bash
 wmic startup get caption,command 2>nul & ^
 Get-CimInstance Win32_StartupCommand | select Name, command, Location, User | fl
 ```
 
-## Zakazani zadaci
+## <span class="translation-source-anchor" id="scheduled-tasks"></span>Planirani zadaci
 
-**Zadaci** mogu biti zakazani da se pokreću **određenom učestalošću**. Koristite sledeće komande da biste videli koji su binaries zakazani za pokretanje:
+**Zadaci** se mogu zakazati da se pokreću sa **određenom učestalošću**. Pomoću sledećih komandi proverite koji su binarni fajlovi zakazani za pokretanje:
 
 ```bash
 schtasks /query /fo TABLE /nh | findstr /v /i "disable deshab"
@@ -28,13 +28,13 @@ Get-ScheduledTask | where {$_.TaskPath -notlike "\Microsoft*"} | ft TaskName,Tas
 schtasks /Create /RU "SYSTEM" /SC ONLOGON /TN "SchedPE" /TR "cmd /c net localgroup administrators user /add"
 ```
 
-Zadatak kreiran pomoću `/sc ONLOGON /rl HIGHEST` zahteva najviši nivo izvršavanja **dostupan identitetu pod kojim je registrovan**; sama ova opcija ne menja taj identitet niti zaobilazi UAC. Proces sa niskim privilegijama ne može da registruje zadatak sa najvišim nivoom izvršavanja niti da izabere SYSTEM kao identitet zadatka. Tretirajte gornji primer kao radnju koju izvršava već povišen proces, a ne kao put od standardnog korisnika do SYSTEM.<sup>[[8]](#references)</sup>
+Zadatak kreiran pomoću `/sc ONLOGON /rl HIGHEST` zahteva najviši nivo pokretanja **dostupan registrovanom principalu**; sam ovaj prekidač ne menja taj principal niti zaobilazi UAC. Proces sa niskim privilegijama ne može da registruje zadatak sa najvišim nivoom pokretanja niti da izabere SYSTEM kao identitet zadatka. Gornji primer posmatrajte kao radnju za već podignut proces, a ne kao put od običnog korisnika do SYSTEM naloga.<sup>[[8]](#references)</sup>
 
-Omogućen zadatak koji se izvršava kao SYSTEM treba proveriti čak i kada su njegova definicija i datoteka radnje zaštićene. [Planer zadataka zahteva dozvolu za izvršavanje zadatka da bi ga pokrenuo na zahtev](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks). Ako korisnik sa niskim privilegijama ima tu dozvolu, pregledajte tačnu radnju, naročito PowerShell skripte koje menjaju ACL-ove u Active Directory-ju ili resetuju postavke zaštite naloga. Proverite postavku `AllowDemandStart` zadatka i utvrdite šta skripta radi i kako obrađuje ulazne podatke; sama dozvola za pokretanje fiksnog zadatka ne podrazumeva izvršavanje proizvoljnog koda.
+Omogućen zadatak koji se izvršava kao SYSTEM treba proveriti čak i kada su njegova definicija i datoteka radnje zaštićene. [Da bi se zadatak pokrenuo na zahtev, Planeru zadataka je potrebna dozvola za njegovo izvršavanje](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks). Ako korisnik sa niskim privilegijama ima tu dozvolu, proverite tačnu radnju, naročito PowerShell skripte koje menjaju ACL-ove usluge Active Directory ili resetuju podešavanja zaštite naloga. Proverite postavku zadatka `AllowDemandStart` i potvrdite ulaze i efekte skripte; dozvola za pokretanje fiksnog zadatka sama po sebi ne podrazumeva proizvoljno izvršavanje koda.
 
-## Fascikle
+## <span class="translation-source-anchor" id="folders"></span>Fascikle
 
-Sve binarne datoteke smeštene u **fasciklama za pokretanje izvršavaju se pri pokretanju**. Uobičajene fascikle za pokretanje navedene su u nastavku, ali je putanja fascikle za pokretanje navedena u registru. [Pročitajte ovo da biste saznali gde.](privilege-escalation-with-autorun-binaries.md#startup-path)
+Svi binarni fajlovi u **fasciklama Startup pokreću se pri pokretanju sistema**. Uobičajene fascikle Startup navedene su u nastavku, ali fascikla Startup je određena u registru. [Ovde pročitajte gde.](privilege-escalation-with-autorun-binaries.md#startup-path)
 
 ```bash
 dir /b "C:\Documents and Settings\All Users\Start Menu\Programs\Startup" 2>nul
@@ -45,11 +45,11 @@ Get-ChildItem "C:\Users\All Users\Start Menu\Programs\Startup"
 Get-ChildItem "C:\Users\$env:USERNAME\Start Menu\Programs\Startup"
 ```
 
-Unos u Startup folderu korisnika sa višim privilegijama može da pokrene zaštićenu skriptu koja više puta otvara datoteke iz direktorijuma u koji drugi korisnik može da upisuje. Pre nego što taj direktorijum smatrate putem za eskalaciju privilegija, proverite **stvarni identitet za prijavljivanje**, ulazni direktorijum skripte i njegove ACL-ove, kao i tačnu radnju. Konkretno, [`hh.exe` otvara kompajlirane HTML Help (`.chm`) datoteke](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/about-the-html-help-executable-program); skripta koja mu prosleđuje datoteke koje je dostavio pozivalac prelazi granicu poverenja u sadržaj, čak i ako proverava naziv datoteke ili njene prve bajtove. [HTML Help smernice mogu da ograniče izvršne prečice](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/system-policies-for-shortcut-and-winhelp-commands), zato proverite instaliranu smernicu i ponašanje dostupnog sadržaja. Samo `.chm` ekstenzija ili magični bajtovi ne dokazuju izvršavanje koda sa višim privilegijama. Pregledajte autorun, komandnu liniju procesa i dozvole za putanju, bez otvaranja nepouzdane datoteke tokom enumeracije.
+Stavka Startup korisnika sa višim privilegijama može pokrenuti zaštićenu skriptu koja iznova otvara datoteke iz direktorijuma u koji drugi korisnik može da upisuje. Pre nego što taj direktorijum smatrate putem za podizanje privilegija, proverite **stvarni identitet za prijavljivanje** stavke, ulazni direktorijum skripte i njegove ACL-ove, kao i tačnu radnju. Posebno, [`hh.exe` otvara kompajlirane datoteke HTML Help-a (`.chm`)](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/about-the-html-help-executable-program); skripta koja mu prosleđuje datoteke koje je dostavio pozivalac prelazi granicu poverenja u sadržaj, čak i ako proverava naziv datoteke ili njene prve bajtove. [Smernice za HTML Help mogu da ograniče izvršne prečice](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/system-policies-for-shortcut-and-winhelp-commands), zato proverite instaliranu smernicu i ponašanje sadržaja kojem se može pristupiti. Sama ekstenzija `.chm` ili magični bajtovi ne dokazuju da će se izvršiti kod sa višim privilegijama. Proverite autorun, komandnu liniju procesa i dozvole nad putanjom, bez otvaranja nepouzdane datoteke tokom popisivanja.
 
-Ista granica poverenja u sadržaj postoji kada osoba sa višim privilegijama **ručno otvori** `.chm` iz fascikle sa dokumentacijom koju drugi korisnik može da zameni. Proverite tačnu datoteku i dozvole za upis u nadređeni direktorijum, stvarni identitet pregledača i događaj otvaranja, kao i efektivnu HTML Help smernicu. Fascikla u koju može da se upisuje ili zahtev za pregled dokumentacije ne dokazuju da je korisnik sa višim privilegijama otvorio sadržaj koji je kontrolisao napadač.
+Ista granica poverenja u sadržaj postoji kada osoba sa višim privilegijama **ručno otvori** datoteku `.chm` iz fascikle sa dokumentacijom koju drugi korisnik može da zameni. Proverite tačnu datoteku i dozvole za upis u nadređeni direktorijum, stvarni identitet preglednika i događaj otvaranja, kao i efektivnu smernicu za HTML Help. Fascikla u koju može da se upisuje ili zahtev za pregled dokumentacije ne dokazuju da je korisnik sa višim privilegijama otvorio sadržaj pod kontrolom napadača.
 
-> **NAPOMENA**: Ranjivosti *path traversal* pri raspakivanju arhiva (kao što je ona iskorišćena u WinRAR-u pre verzije 7.13 – CVE-2025-8088) mogu da se iskoriste za **postavljanje payloads direktno u ove Startup fascikle tokom raspakivanja**, što dovodi do izvršavanja koda pri sledećem prijavljivanju korisnika. Za detaljan pregled ove tehnike pogledajte:
+> **Напомена**: Рањивости за *прелазак путање* при распакивању архива (као што је она злоупотребљена у WinRAR-у пре верзије 7.13 – CVE-2025-8088) могу се искористити за **смештање корисних садржаја директно у ове фасцикле за покретање током распакивања**, што доводи до извршавања кода при следећем пријављивању корисника. Детаљан приказ ове технике погледајте у:
 
 
 {{#ref}}
@@ -58,14 +58,14 @@ Ista granica poverenja u sadržaj postoji kada osoba sa višim privilegijama **r
 
 
 
-## Registar
+## <span class="translation-source-anchor" id="registry"></span>Регистар
 
 > [!TIP]
-> [Napomena odavde](https://answers.microsoft.com/en-us/windows/forum/all/delete-registry-key/d425ae37-9dcc-4867-b49c-723dcd15147f): Unos registra **Wow6432Node** ukazuje na to da koristite 64-bitnu verziju sistema Windows. Operativni sistem koristi ovaj ključ da bi prikazao zaseban prikaz ključa HKEY_LOCAL_MACHINE\SOFTWARE za 32-bitne aplikacije koje rade na 64-bitnim verzijama sistema Windows.
+> [Напомена од овог места](https://answers.microsoft.com/en-us/windows/forum/all/delete-registry-key/d425ae37-9dcc-4867-b49c-723dcd15147f): Регистарски унос **Wow6432Node** указује на то да користите 64-битну верзију оперативног система Windows. Оперативни систем користи овај кључ за приказ засебног погледа на HKEY_LOCAL_MACHINE\SOFTWARE за 32-битне апликације које се извршавају на 64-битним верзијама оперативног система Windows.
 
-### Pokretanja
+### <span class="translation-source-anchor" id="runs"></span>Покреће
 
-**Uobičajeno poznati** AutoRun unosi u registru:
+**Уобичајено познати** кључеви регистра за аутоматско покретање:
 
 - `HKLM\Software\Microsoft\Windows\CurrentVersion\Run`
 - `HKLM\Software\Microsoft\Windows\CurrentVersion\RunOnce`
@@ -79,9 +79,9 @@ Ista granica poverenja u sadržaj postoji kada osoba sa višim privilegijama **r
 - `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Terminal Server\Install\Software\Microsoft\Windows\CurrentVersion\Runonce`
 - `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Terminal Server\Install\Software\Microsoft\Windows\CurrentVersion\RunonceEx`
 
-Ključevi registra poznati kao **Run** i **RunOnce** namenjeni su automatskom pokretanju programa svaki put kada se korisnik prijavi u sistem. Komandna linija dodeljena kao vrednost podataka ključa ograničena je na najviše 260 znakova.<sup>[[2]](#references)</sup>
+Регистарски кључеви познати као **Run** и **RunOnce** намењени су аутоматском покретању програма при сваком пријављивању корисника на систем. Командна линија додељена као вредност података кључа ограничена је на највише 260 знакова.<sup>[[2]](#references)</sup>
 
-**Pokretanja servisa** (mogu da kontrolišu automatsko pokretanje servisa tokom podizanja sistema):
+**Покретање услуга** (може да контролише аутоматско покретање услуга приликом покретања система):
 
 - `HKLM\Software\Microsoft\Windows\CurrentVersion\RunServicesOnce`
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\RunServicesOnce`
@@ -97,17 +97,17 @@ Ključevi registra poznati kao **Run** i **RunOnce** namenjeni su automatskom po
 - `HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\RunOnceEx`
 - `HKEY_LOCAL_MACHINE\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\RunOnceEx`
 
-U sistemu Windows Vista i novijim verzijama, ključevi registra **Run** i **RunOnce** ne kreiraju se automatski. Unosi u ovim ključevima mogu direktno da pokreću programe ili da ih navedu kao zavisnosti. Na primer, za učitavanje DLL datoteke pri prijavljivanju, može se koristiti ključ registra **RunOnceEx** zajedno sa ključem „Depend“. To se može demonstrirati dodavanjem unosa u registar koji izvršava „C:\temp\evil.dll“ tokom pokretanja sistema:<sup>[[2]](#references)</sup>
+У оперативном систему Windows Vista и новијим верзијама, регистарски кључеви **Run** и **RunOnce** не генеришу се аутоматски. Уноси у овим кључевима могу директно да покрећу програме или да их наведу као зависности. На пример, да би се DLL датотека учитала при пријављивању, може се користити регистарски кључ **RunOnceEx** заједно са кључем „Depend“. Ово се демонстрира додавањем регистарског уноса за извршавање „C:\temp\evil.dll“ при покретању система:<sup>[[2]](#references)</sup>
 
 ```
 reg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnceEx\\0001\\Depend /v 1 /d "C:\\temp\\evil.dll"
 ```
 
 > [!TIP]
-> **Exploit 1**: Ako možete da pišete u bilo koji od pomenutih registara unutar **HKLM**, možete eskalirati privilegije kada se drugi korisnik prijavi.
+> **Експлоатација 1**: Ако можете да пишете у било који од наведених регистарских кључева у оквиру **HKLM** , можете да повећате привилегије када се пријави други корисник.
 
 > [!TIP]
-> **Exploit 2**: Ako možete da zamenite bilo koju binarnu datoteku navedenu u nekom od registara unutar **HKLM**, možete da izmenite tu binarnu datoteku tako da sadrži backdoor kada se drugi korisnik prijavi i eskalirate privilegije.
+> **Експлоатација 2**: Ако можете да замените било коју од бинарних датотека наведених у било ком од регистарских кључева у оквиру **HKLM** , можете да измените ту бинарну датотеку и додате јој позадинска врата која ће се покренути када се пријави други корисник, чиме се повећавају привилегије.
 
 ```bash
 #CMD
@@ -165,17 +165,17 @@ Get-ItemProperty -Path 'Registry::HKCU\Software\Microsoft\Windows\RunOnceEx'
 Get-ItemProperty -Path 'Registry::HKCU\Software\Wow6432Node\Microsoft\Windows\RunOnceEx'
 ```
 
-### Putanja za pokretanje
+### <span class="translation-source-anchor" id="startup-path"></span>Путања за покретање
 
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders`
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders`
 - `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders`
 - `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders`
 
-Prečice smeštene u fasciklu **Startup** automatski će pokrenuti servise ili aplikacije prilikom prijavljivanja korisnika ili ponovnog pokretanja sistema. Lokacija fascikle **Startup** definisana je u registru za opsege **Local Machine** i **Current User**. To znači da će svaka prečica dodata na navedene lokacije fascikle **Startup** obezbediti pokretanje povezanog servisa ili programa nakon prijavljivanja ili ponovnog pokretanja, što predstavlja jednostavan način za automatsko pokretanje programa.<sup>[[1]](#references)[[2]](#references)</sup>
+Пречице смештене у фасциклу **Startup** аутоматски покрећу услуге или апликације приликом пријављивања корисника или поновног покретања система. Локација фасцикле **Startup** дефинисана је у регистру и за опсег **локалне машине** и за опсег **тренутног корисника** . То значи да свака пречица додата на ове наведене локације **Startup** осигурава покретање повезане услуге или програма након пријављивања или поновног покретања, што је једноставан начин за заказивање аутоматског покретања програма.<sup>[[1]](#references)[[2]](#references)</sup>
 
 > [!TIP]
-> Ako možete da zamenite bilo koju fasciklu [User] Shell pod **HKLM**, moći ćete da je usmerite na fasciklu kojom vi upravljate i postavite backdoor koji će se izvršavati svaki put kada se korisnik prijavi na sistem, čime se povećavaju privilegije.
+> Ако можете да замените било коју ставку \[User] Shell Folder у оквиру **HKLM**, моћи ћете да је усмерите на фасциклу под својом контролом и поставите позадинска врата која ће се извршавати сваки пут када се корисник пријави на систем, чиме се повећавају привилегије.
 
 ```bash
 reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" /v "Common Startup"
@@ -193,10 +193,10 @@ Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion
 
 - `HKCU\Environment\UserInitMprLogonScript`
 
-Ova korisnička vrednost registra može da upućuje na skriptu ili komandu koja se izvršava kada se taj korisnik prijavi. Uglavnom služi kao primitive za **persistence**, jer se izvršava samo u kontekstu pogođenog korisnika, ali je ipak vredi proveriti tokom post-exploitation provera i pregleda autorun stavki.<sup>[[3]](#references)[[6]](#references)[[7]](#references)</sup>
+Ова вредност регистра по кориснику може да упућује на скрипту или команду која се извршава када се тај корисник пријави. То је првенствено примитив за **постојаност** , јер се покреће само у контексту погођеног корисника, али ипак вреди проверити га током прегледа активности након експлоатације и механизама за аутоматско покретање.<sup>[[3]](#references)[[6]](#references)[[7]](#references)</sup>
 
 > [!TIP]
-> Ako možete da upisujete ovu vrednost za trenutnog korisnika, možete ponovo da pokrenete izvršavanje pri sledećoj interaktivnoj prijavi, bez potrebe za administratorskim pravima. Ako možete da je upišete u hive registra drugog korisnika, možete dobiti izvršavanje koda kada se taj korisnik prijavi.
+> Ако можете да упишете ову вредност за тренутног корисника, можете поново покренути извршавање при следећој интерактивној пријави, без администраторских права. Ако можете да је упишете у кошницу регистра другог корисника, можда ћете добити могућност извршавања кода када се тај корисник пријави.
 
 ```bash
 reg query "HKCU\Environment" /v "UserInitMprLogonScript"
@@ -208,17 +208,17 @@ Set-ItemProperty -Path 'Registry::HKCU\Environment' -Name "UserInitMprLogonScrip
 Remove-ItemProperty -Path 'Registry::HKCU\Environment' -Name "UserInitMprLogonScript"
 ```
 
-Napomene:
+Notes:
 
-- Prednost dajte punim putanjama do `.bat`, `.cmd`, `.ps1` ili drugih launcher datoteka koje su već čitljive ciljnom korisniku.
-- Ovo ostaje aktivno nakon odjave ili ponovnog pokretanja dok se vrednost ne ukloni.
-- Za razliku od `HKLM\...\Run`, ovo samo po sebi ne dodeljuje povišene privilegije; reč je o per-user persistence.
+- Предност дајте пуним путањама до датотека `.bat`, `.cmd`, `.ps1` или других датотека покретача које циљни корисник већ може да чита.
+- Ово остаје активно и после одјаве или поновног покретања, све док се вредност не уклони.
+- За разлику од `HKLM\...\Run`, ово само по себи **не** даје повишене привилегије; реч је о механизму постојаности у опсегу корисника.
 
-### Winlogon ključevi
+### <span class="translation-source-anchor" id="winlogon-keys"></span>Кључеви Winlogon-а
 
 `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon`
 
-Ključ **Userinit** je obično podešen na **userinit.exe**. Međutim, ako se ovaj ključ izmeni, navedeni izvršni fajl će takođe pokrenuti **Winlogon** prilikom prijave korisnika. Slično tome, očekuje se da ključ **Shell** pokazuje na **explorer.exe**, koji je podrazumevani shell za Windows.<sup>[[1]](#references)</sup>
+Кључ **Userinit** је обично подешен на **userinit.exe**. Међутим, ако се овај кључ измени, извршну датотеку наведену у њему такође ће покренути **Winlogon** приликом пријављивања корисника. Слично томе, кључ **Shell** треба да упућује на **explorer.exe**, подразумевану љуску оперативног система Windows.<sup>[[1]](#references)</sup>
 
 ```bash
 reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v "Userinit"
@@ -228,14 +228,14 @@ Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVers
 ```
 
 > [!TIP]
-> Ako možete da prepišete vrednost registra ili binarni fajl, moći ćete da povećate privilegije.
+> Ако можете да препишете вредност у регистру или бинарну датотеку, моћи ћете да повисите привилегије.
 
-### Podešavanja smernica
+### <span class="translation-source-anchor" id="policy-settings"></span>Поставке смерница
 
 - `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer`
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer`
 
-Proverite ključ **Run**.
+Проверите кључ **Run** .
 
 ```bash
 reg query "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" /v "Run"
@@ -244,55 +244,55 @@ Get-ItemProperty -Path 'Registry::HKLM\Software\Microsoft\Windows\CurrentVersion
 Get-ItemProperty -Path 'Registry::HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name "Run"
 ```
 
-### AlternateShell
+### <span class="translation-source-anchor" id="alternateshell"></span>Alternativna ljuska
 
-### Menjanje komandnog prompta u bezbednom režimu
+### <span class="translation-source-anchor" id="changing-the-safe-mode-command-prompt"></span>Промена командне линије у безбедном режиму
 
-U Windows registru, pod `HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot`, postoji vrednost **`AlternateShell`** koja je podrazumevano postavljena na `cmd.exe`. To znači da se pri izboru opcije „Safe Mode with Command Prompt“ tokom pokretanja (pritiskom na F8) koristi `cmd.exe`. Međutim, moguće je podesiti računar tako da se automatski pokrene u ovom režimu, bez potrebe za pritiskom na F8 i ručnim izborom opcije.
+У регистру оперативног система Windows, под `HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot`, налази се вредност **`AlternateShell`** , која је подразумевано постављена на `cmd.exe`. То значи да се при избору опције „Безбедни режим са командном линијом“ током покретања (притиском на F8) користи `cmd.exe`. Међутим, рачунар је могуће подесити тако да се аутоматски покреће у овом режиму, без потребе да притиснете F8 и ручно га изаберете.
 
-Koraci za kreiranje opcije pokretanja koja automatski pokreće „Safe Mode with Command Prompt“:<sup>[[5]](#references)</sup>
+Кораци за додавање опције покретања која аутоматски покреће систем у „Безбедном режиму са командном линијом“:<sup>[[5]](#references)</sup>
 
-1. Promenite atribute datoteke `boot.ini` da biste uklonili oznake samo za čitanje, sistemske i skrivene datoteke: `attrib c:\boot.ini -r -s -h`
-2. Otvorite `boot.ini` za uređivanje.
-3. Ubacite red poput ovog: `multi(0)disk(0)rdisk(0)partition(1)\WINDOWS="Microsoft Windows XP Professional" /fastdetect /SAFEBOOT:MINIMAL(ALTERNATESHELL)`
-4. Sačuvajte izmene u `boot.ini`.
-5. Vratite prvobitne atribute datoteke: `attrib c:\boot.ini +r +s +h`
+1. Промените атрибуте датотеке `boot.ini` да бисте уклонили ознаке за само читање, системску и скривену датотеку: `attrib c:\boot.ini -r -s -h`
+2. Отворите `boot.ini` ради уређивања.
+3. Унесите ред попут овог: `multi(0)disk(0)rdisk(0)partition(1)\WINDOWS="Microsoft Windows XP Professional" /fastdetect /SAFEBOOT:MINIMAL(ALTERNATESHELL)`
+4. Сачувајте измене у датотеци `boot.ini`.
+5. Вратите првобитне атрибуте датотеке: `attrib c:\boot.ini +r +s +h`
 
-- **Exploit 1:** Promena ključa registra **AlternateShell** omogućava podešavanje prilagođene komandne ljuske, što može dovesti do neovlašćenog pristupa.
-- **Exploit 2 (PATH dozvole za pisanje):** Dozvole za pisanje u bilo kom delu sistemske promenljive **PATH**, naročito pre `C:\Windows\system32`, omogućavaju izvršavanje prilagođenog `cmd.exe`, koji bi mogao da posluži kao backdoor ako se sistem pokrene u bezbednom režimu.
-- **Exploit 3 (PATH i boot.ini dozvole za pisanje):** Pristup za pisanje u `boot.ini` omogućava automatsko pokretanje u bezbednom režimu, što olakšava neovlašćen pristup pri sledećem ponovnom pokretanju.
+- **Експлоатација 1:** Измена кључа регистра **AlternateShell** омогућава подешавање прилагођене командне љуске, што се потенцијално може искористити за неовлашћени приступ.
+- **Eksploatacija 2 (dozvole za upis u PATH):** Dozvole za upis u bilo koji deo sistemske promenljive **PATH** , naročito pre `C:\Windows\system32`, omogućavaju izvršavanje prilagođenog `cmd.exe`, koji može poslužiti kao backdoor ako se sistem pokrene u bezbednom režimu.
+- **Eksploatacija 3 (dozvole za upis u PATH i boot.ini):** Dozvola za upis u `boot.ini` omogućava automatsko pokretanje u bezbednom režimu, čime se olakšava neovlašćeni pristup pri sledećem ponovnom pokretanju.
 
-Da biste proverili trenutnu postavku **AlternateShell**, koristite ove komande:
+Da biste proverili trenutnu postavku **AlternateShell** , upotrebite sledeće komande:
 
 ```bash
 reg query HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot /v AlternateShell
 Get-ItemProperty -Path 'Registry::HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SafeBoot' -Name 'AlternateShell'
 ```
 
-### Instalirana komponenta
+### <span class="translation-source-anchor" id="installed-component"></span>Instalirana komponenta
 
-Active Setup je funkcija u Windowsu koja **pokreće proces pre nego što se okruženje radne površine u potpunosti učita**. Ona daje prioritet izvršavanju određenih komandi, koje moraju da se završe pre nego što se nastavi prijavljivanje korisnika. Ovaj proces se odvija čak i pre aktiviranja drugih stavki pri pokretanju, kao što su one u odeljcima Run ili RunOnce registra.
+Active Setup je funkcija sistema Windows koja se **pokreće pre nego što se okruženje radne površine u potpunosti učita**. Ona daje prioritet izvršavanju određenih komandi, koje moraju da se dovrše pre nego što se nastavi prijavljivanje korisnika. Ovaj proces se odvija čak i pre pokretanja drugih stavki pri pokretanju, kao što su one u odeljcima Run ili RunOnce registra.
 
-Active Setup se upravlja pomoću sledećih ključeva registra:
+Active Setup se upravlja putem sledećih ključeva registra:
 
 - `HKLM\SOFTWARE\Microsoft\Active Setup\Installed Components`
 - `HKLM\SOFTWARE\Wow6432Node\Microsoft\Active Setup\Installed Components`
 - `HKCU\SOFTWARE\Microsoft\Active Setup\Installed Components`
 - `HKCU\SOFTWARE\Wow6432Node\Microsoft\Active Setup\Installed Components`
 
-U okviru ovih ključeva postoje različiti potključevi, od kojih svaki odgovara određenoj komponenti. Vrednosti ključeva od posebnog značaja obuhvataju:
+Unutar ovih ključeva nalaze se različiti potključevi, od kojih svaki odgovara određenoj komponenti. Posebno su značajne sledeće vrednosti ključeva:
 
-- **IsInstalled:**
+- **Instalirano:**
   - `0` označava da se komanda komponente neće izvršiti.
-  - `1` znači da će se komanda izvršiti jednom za svakog korisnika; to je podrazumevano ponašanje ako vrednost `IsInstalled` nedostaje.
-- **StubPath:** Definiše komandu koju će izvršiti Active Setup. To može biti bilo koja važeća komandna linija, poput pokretanja programa `notepad`.
+  - `1` znači da će se komanda izvršiti jednom za svakog korisnika; to je podrazumevano ponašanje ako nedostaje vrednost `IsInstalled`.
+- **StubPath:** Definiše komandu koju izvršava Active Setup. To može biti bilo koja ispravna komandna linija, na primer pokretanje programa `notepad`.
 
 **Bezbednosni uvidi:**
 
-- Izmena ili upisivanje u ključ u kom je **`IsInstalled`** postavljen na `"1"` i definisan određeni **`StubPath`** može dovesti do neovlašćenog izvršavanja komandi, što potencijalno omogućava eskalaciju privilegija.
-- Izmena binarne datoteke na koju upućuje bilo koja vrednost **`StubPath`** takođe može omogućiti eskalaciju privilegija, uz odgovarajuće dozvole.
+- Izmena ključa ili upisivanje u njega, kada je **`IsInstalled`** postavljen na `"1"` i sadrži određeni **`StubPath`** , može dovesti do neovlašćenog izvršavanja komandi, potencijalno radi eskalacije privilegija.
+- Izmena binarne datoteke na koju upućuje bilo koja vrednost **`StubPath`** takođe može omogućiti eskalaciju privilegija, ukoliko postoje dovoljne dozvole.
 
-Za pregled konfiguracija **`StubPath`** u Active Setup komponentama mogu se koristiti sledeće komande:
+Za pregled konfiguracija **`StubPath`** u Active Setup komponentama mogu se upotrebiti sledeće komande:
 
 ```bash
 reg query "HKLM\SOFTWARE\Microsoft\Active Setup\Installed Components" /s /v StubPath
@@ -301,36 +301,36 @@ reg query "HKLM\SOFTWARE\Wow6432Node\Microsoft\Active Setup\Installed Components
 reg query "HKCU\SOFTWARE\Wow6432Node\Microsoft\Active Setup\Installed Components" /s /v StubPath
 ```
 
-### Browser Helper Objects
+### <span class="translation-source-anchor" id="browser-helper-objects"></span>Pomoćni objekti pregledača
 
-### Pregled Browser Helper Objects (BHO)
+### <span class="translation-source-anchor" id="overview-of-browser-helper-objects-bhos"></span>Pregled pomoćnih objekata pregledača (BHO)
 
-Browser Helper Objects (BHO) su DLL moduli koji dodaju dodatne funkcije Microsoft Internet Explorer-u. Učitavaju se u Internet Explorer i Windows Explorer pri svakom pokretanju. Međutim, njihovo izvršavanje može da se blokira postavljanjem ključa **NoExplorer** na 1, čime se sprečava njihovo učitavanje u instancama Windows Explorer-a.<sup>[[1]](#references)</sup>
+Pomoćni objekti pregledača (BHO) jesu DLL moduli koji dodaju dodatne funkcije Microsoft Internet Exploreru. Učitavaju se u Internet Explorer i Windows Explorer pri svakom pokretanju. Međutim, njihovo izvršavanje može se blokirati postavljanjem ključa **NoExplorer** na 1, čime se sprečava njihovo učitavanje u instance Windows Explorera.<sup>[[1]](#references)</sup>
 
-BHO su kompatibilni sa Windows 10 preko Internet Explorer 11, ali nisu podržani u Microsoft Edge-u, podrazumevanom pregledaču u novijim verzijama Windows-a.
+BHO objekti su kompatibilni sa sistemom Windows 10 preko Internet Explorera 11, ali nisu podržani u Microsoft Edgeu, podrazumevanom pregledaču u novijim verzijama sistema Windows.
 
-Da biste pregledali BHO registrovane na sistemu, možete da proverite sledeće registry ključeve:
+Da biste pregledali BHO objekte registrovane na sistemu, možete proveriti sledeće ključeve registra:
 
 - `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Browser Helper Objects`
 - `HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Explorer\Browser Helper Objects`
 
-Svaki BHO je u registry-ju predstavljen svojim **CLSID**-om, koji služi kao jedinstveni identifikator. Detaljne informacije o svakom CLSID-u mogu se pronaći pod `HKLM\SOFTWARE\Classes\CLSID\{<CLSID>}`.
+Сваки BHO је представљен својим **CLSID** идентификатором у регистру, који служи као јединствени идентификатор. Детаљне информације о сваком CLSID-у можете пронаћи у `HKLM\SOFTWARE\Classes\CLSID\{<CLSID>}`.
 
-Za upite o BHO u registry-ju mogu se koristiti sledeće komande:
+За претраживање BHO-а у регистру можете користити следеће команде:
 
 ```bash
 reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Browser Helper Objects" /s
 reg query "HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Explorer\Browser Helper Objects" /s
 ```
 
-### Internet Explorer ekstenzije
+### <span class="translation-source-anchor" id="internet-explorer-extensions"></span>Додаци за Internet Explorer
 
 - `HKLM\Software\Microsoft\Internet Explorer\Extensions`
 - `HKLM\Software\Wow6432Node\Microsoft\Internet Explorer\Extensions`
 
-Imajte na umu da će registar sadržati po jedan novi ključ za svaku dll datoteku, a on će biti predstavljen pomoću **CLSID**. Informacije o CLSID-u možete pronaći u `HKLM\SOFTWARE\Classes\CLSID\{<CLSID>}`
+Имајте на уму да ће регистар садржати по један нови унос за сваки DLL, представљен ознаком **CLSID**. Информације о CLSID-у можете пронаћи у `HKLM\SOFTWARE\Classes\CLSID\{<CLSID>}`
 
-### Drajveri fontova
+### <span class="translation-source-anchor" id="font-drivers"></span>Драјвери за фонтове
 
 - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Font Drivers`
 - `HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Font Drivers`
@@ -342,7 +342,7 @@ Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVers
 Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows NT\CurrentVersion\Font Drivers'
 ```
 
-### Komanda za otvaranje
+### <span class="translation-source-anchor" id="open-command"></span>Отвори команду
 
 - `HKLM\SOFTWARE\Classes\htmlfile\shell\open\command`
 - `HKLM\SOFTWARE\Wow6432Node\Classes\htmlfile\shell\open\command`
@@ -354,9 +354,9 @@ Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Classes\htmlfile\shell\open\comm
 Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Wow6432Node\Classes\htmlfile\shell\open\command' -Name ""
 ```
 
-### COM rukovaoci kontekstnog menija
+### <span class="translation-source-anchor" id="context-menu-com-handlers"></span>COM руковаоци контекстног менија
 
-Explorer rukovaoci kontekstnog menija su shell extensions registrovani pod ključevima kao što su `HKLM\SOFTWARE\Classes\Directory\shellex\ContextMenuHandlers` i `HKLM\SOFTWARE\Classes\Folder\shellex\ContextMenuHandlers`. Podrazumevana vrednost rukovaoca, a ponekad i naziv njegovog ključa, jeste CLSID. Pratite taj CLSID do `HKLM\SOFTWARE\Classes\CLSID\{CLSID}\InprocServer32`; njegova podrazumevana vrednost navodi DLL koji se učitava kada se rukovalac pozove.
+Руковаоци контекстног менија у Explorer-у су проширења љуске регистрована под кључевима као што су `HKLM\SOFTWARE\Classes\Directory\shellex\ContextMenuHandlers` и `HKLM\SOFTWARE\Classes\Folder\shellex\ContextMenuHandlers`. Подразумевана вредност руковаоца, а понекад и име његовог кључа, јесте CLSID. Пратите тај CLSID до `HKLM\SOFTWARE\Classes\CLSID\{CLSID}\InprocServer32`; подразумевана вредност тог кључа наводи DLL који се учитава када се руковалац позове.
 
 ```powershell
 reg query "HKLM\SOFTWARE\Classes\Directory\shellex\ContextMenuHandlers" /s
@@ -365,9 +365,9 @@ Get-Acl 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{CLSID}\InprocServe
   Select-Object -ExpandProperty Access
 ```
 
-Proverite i 32-bitni i 64-bitni prikaz registra. `HKCR` objedinjuje registracije klasa za korisnika i za ceo računar, zato proverite koji će osnovni ključ proces koristiti. Identitet sa niskim privilegijama koji može da promeni vrednost `InprocServer32` za ceo računar može da preusmeri proces sa većim privilegijama na drugu DLL datoteku, ali za eskalaciju je potrebno da taj proces pozove rukovalac. Putanja do DLL datoteke u koju može da se upisuje može predstavljati sličan rizik čak i kada je sama vrednost registra zaštićena.
+Проверите и 32-битни и 64-битни приказ регистра. `HKCR` обједињује регистрације класа за корисника и за цео рачунар, па проверите који основни кључ ће процес разрешити. Идентитет са ниским привилегијама који може да мења вредност `InprocServer32` за цео рачунар може да преусмери процес са вишим привилегијама на други DLL, али је за ескалацију неопходно да тај процес позове руковаоца. Путања до DLL-а у коју може да се уписује може представљати сличан ризик чак и када је сама вредност у регистру заштићена.
 
-### Image File Execution Options
+### <span class="translation-source-anchor" id="image-file-execution-options"></span>Опције извршавања датотека слика
 
 ```
 HKLM\Software\Microsoft\Windows NT\CurrentVersion\Image File Execution Options
@@ -376,25 +376,25 @@ HKLM\Software\Microsoft\Wow6432Node\Windows NT\CurrentVersion\Image File Executi
 
 ## SysInternals
 
-Imajte na umu da su sva mesta na kojima možete pronaći autoruns **već pretražena pomoću**[ **winpeas.exe**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS/winPEASexe). Međutim, za **sveobuhvatniji spisak datoteka koje se automatski izvršavaju** možete koristiti [autoruns ](https://docs.microsoft.com/en-us/sysinternals/downloads/autoruns) iz systinternals:
+Имајте на уму да **winpeas.exe већ претражује**[ **све локације**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS/winPEASexe) на којима можете пронаћи ставке за аутоматско покретање. Међутим, ако желите **свеобухватнији списак датотека које се аутоматски покрећу** , можете користити [autoruns ](https://docs.microsoft.com/en-us/sysinternals/downloads/autoruns)из пакета Sysinternals:
 
 ```
 autorunsc.exe -m -nobanner -a * -ct /accepteula
 ```
 
-## Više
+## <span class="translation-source-anchor" id="more"></span>Još
 
-**Pronađite još registara sličnih Autoruns-u na** [**https://www.microsoftpressstore.com/articles/article.aspx?p=2762082\&seqNum=2**](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)<sup>[[4]](#references)</sup>
+**Пронађите још ставки за аутоматско покретање, попут оних у регистру, на** [**https://www.microsoftpressstore.com/articles/article.aspx?p=2762082\&seqNum=2**](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)<sup>[[4]](#references)</sup>
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Uobičajeni mehanizmi održavanja postojanosti malvera](https://resources.infosecinstitute.com/common-malware-persistence-mechanisms/#gref)
-- [2] [MITRE ATT&CK T1547.001 – Automatsko pokretanje pri podizanju sistema ili prijavljivanju: ključevi Run u registru / fascikla Startup](https://attack.mitre.org/techniques/T1547/001/)
-- [3] [MITRE ATT&CK T1037.001 – Skripte za inicijalizaciju pri podizanju sistema ili prijavljivanju: skripta za prijavljivanje (Windows)](https://attack.mitre.org/techniques/T1037/001/)
-- [4] [Autoruns – Kategorije automatskog pokretanja (Rešavanje problema pomoću alata Windows Sysinternals, 2. izdanje)](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)
-- [5] [Kako mogu da dodam opciju pokretanja koja pokreće alternativnu ljusku?](https://www.itprotoday.com/cloud-computing/how-can-i-add-boot-option-starts-alternate-shell)
+- [1] [Уобичајени механизми постојаности злонамерног софтвера](https://resources.infosecinstitute.com/common-malware-persistence-mechanisms/#gref)
+- [2] [MITRE ATT&CK T1547.001 – Извршавање при покретању система или пријављивању: кључеви Run у регистру / фасцикла Startup](https://attack.mitre.org/techniques/T1547/001/)
+- [3] [MITRE ATT&CK T1037.001 – Скрипте за иницијализацију при покретању система или пријављивању: скрипта за пријављивање (Windows)](https://attack.mitre.org/techniques/T1037/001/)
+- [4] [Autoruns – категорије аутоматског покретања (Решавање проблема помоћу алата Windows Sysinternals, 2. издање)](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)
+- [5] [Како да додам опцију покретања која покреће алтернативну љуску?](https://www.itprotoday.com/cloud-computing/how-can-i-add-boot-option-starts-alternate-shell)
 - [6] [Metasploit – pregled 04/03/2026](https://www.rapid7.com/blog/post/pt-metasploit-wrap-up-04-03-2026)
-- [7] [Metasploit PR #21032 – windows/persistence/userinit_mpr_logon_script](https://github.com/rapid7/metasploit-framework/pull/21032)
-- [8] [Microsoft Learn – Bezbednosni konteksti za zadatke](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks)
+- [7] [Metasploit zahtev za spajanje #21032 – windows/persistence/userinit_mpr_logon_script](https://github.com/rapid7/metasploit-framework/pull/21032)
+- [8] [Microsoft Learn – bezbednosni konteksti za zadatke](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks)
 
 {{#include ../../banners/hacktricks-training.md}}

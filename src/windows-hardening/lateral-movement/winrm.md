@@ -2,57 +2,57 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-WinRM je jedan od najpraktičnijih transportnih protokola za **lateral movement** u Windows okruženjima, jer omogućava udaljenu ljusku preko **WS-Man/HTTP(S)** bez trikova sa kreiranjem SMB servisa. Ako cilj izlaže **5985/5986** i vaš principal ima dozvolu za korišćenje remoting-a, često možete veoma brzo da pređete sa „važećih kredencijala“ na „interaktivnu ljusku“.
+WinRM је један од најпогоднијих начина за **латерално кретање** у Windows окружењима јер омогућава удаљену командну шкољку преко **WS-Man/HTTP(S)** без трикова са креирањем SMB сервиса. Ако је на циљном систему доступан **5985/5986** и ваш налог има дозволу за удаљени приступ, често можете веома брзо да пређете од „важећих акредитива“ до „интерактивне шкољке“.
 
-Za **enumeraciju protokola/servisa**, listenere, omogućavanje WinRM-a, `Invoke-Command` i opštu upotrebu klijenata, pogledajte:
+За **набрајање протокола/сервиса**, слушаоце, омогућавање WinRM-а, `Invoke-Command` и општу употребу клијента погледајте:
 
 {{#ref}}
 ../../network-services-pentesting/5985-5986-pentesting-winrm.md
 {{#endref}}
 
-## Zašto operateri vole WinRM
+## <span class="translation-source-anchor" id="why-operators-like-winrm"></span>Зашто оператери воле WinRM
 
-- Koristi **HTTP/HTTPS** umesto SMB/RPC-a, pa često radi tamo gde je izvršavanje u stilu PsExec-a blokirano.
-- Uz **Kerberos**, izbegava slanje kredencijala koji se mogu ponovo koristiti na cilj.
-- Dobro radi sa alatima za **Windows**, **Linux** i **Python** (`winrs`, `evil-winrm`, `pypsrp`, `netexec`).
-- Interaktivni PowerShell remoting pokreće **`wsmprovhost.exe`** na cilju u kontekstu autentifikovanog korisnika, što se operativno razlikuje od izvršavanja zasnovanog na servisima.
+- Користи **HTTP/HTTPS** уместо SMB/RPC-а, па често ради тамо где је извршавање у стилу PsExec-а блокирано.
+- Уз **Kerberos** избегава се слање поново употребљивих акредитива циљном систему.
+- Добро функционише са алатима за **Windows**, **Linux** и **Python** (`winrs`, `evil-winrm`, `pypsrp`, `netexec`).
+- Интерактивни пут удаљеног приступа PowerShell-у покреће **`wsmprovhost.exe`** на циљном систему у контексту аутентификованог корисника, што се оперативно разликује од извршавања заснованог на сервисима.
 
-## Model pristupa i preduslovi
+## <span class="translation-source-anchor" id="access-model-and-prerequisites"></span>Модел приступа и предуслови
 
-U praksi, uspešan WinRM lateral movement zavisi od **tri** stvari:
+У пракси, успешно латерално кретање помоћу WinRM-а зависи од **три** ствари:
 
-1. Cilj ima **WinRM listener** (`5985`/`5986`) i firewall pravila koja dozvoljavaju pristup.
-2. Nalog može da se **autentifikuje** na endpoint.
-3. Nalog ima dozvolu da **otvori remoting sesiju**.
+1. Циљни систем има **WinRM слушалац** (`5985`/`5986`) и правила заштитног зида која дозвољавају приступ.
+2. Налог може да се **аутентификује** на крајњој тачки.
+3. Налог има дозволу да **отвори сесију удаљеног приступа**.
 
-Uobičajeni načini za sticanje tog pristupa:
+Уобичајени начини за добијање тог приступа:
 
-- **Local Administrator** na cilju.
-- Članstvo u grupi **Remote Management Users** na novijim sistemima ili **WinRMRemoteWMIUsers__** na sistemima/komponentama koje i dalje podržavaju tu grupu.
-- Eksplicitna prava za remoting dodeljena preko lokalnih security descriptor-a / izmena PowerShell remoting ACL-ova.
+- **Локални администратор** на циљном систему.
+- Чланство у групи **Remote Management Users** на новијим системима или у групи **WinRMRemoteWMIUsers__** на системима/компонентама које и даље поштују ту групу.
+- Изричита права за удаљени приступ делегирана преко локалних безбедносних дескриптора / измена ACL-а за удаљени приступ PowerShell-у.
 
-Ako već imate kontrolu nad računarom sa administratorskim pravima, imajte na umu da možete i da **delegirate WinRM pristup bez članstva u administratorskoj grupi** koristeći tehnike opisane ovde:
+Ако већ имате контролу над рачунаром са администраторским правима, имајте на уму да можете и да **делегирате WinRM приступ без пуног чланства у администраторској групи** помоћу овде описаних техника:
 
 {{#ref}}
 ../active-directory-methodology/security-descriptors.md
 {{#endref}}
 
-### Važne zamke pri autentifikaciji tokom lateral movement-a
+### <span class="translation-source-anchor" id="authentication-gotchas-that-matter-during-lateral-movement"></span>Замке у вези са аутентификацијом важне током латералног кретања
 
-- **Kerberos zahteva hostname/FQDN**. Ako se povezujete preko IP adrese, klijent se obično vraća na **NTLM/Negotiate**.
-- U **workgroup** okruženjima ili slučajevima sa međudomenskim poverenjem, NTLM često zahteva ili **HTTPS** ili dodavanje cilja u **TrustedHosts** na klijentu.
-- Kod korišćenja lokalnih naloga preko Negotiate-a u workgroup okruženju, UAC ograničenja za udaljeni pristup mogu da spreče pristup, osim ako se koristi ugrađeni Administrator nalog ili `LocalAccountTokenFilterPolicy=1`.
-- PowerShell remoting podrazumevano koristi **`HTTP/<host>` SPN**. U okruženjima gde je **`HTTP/<host>`** već registrovan za neki drugi service account, WinRM Kerberos može da ne uspe uz grešku `0x80090322`; koristite SPN sa navedenim portom ili pređite na **`WSMAN/<host>`** ako taj SPN postoji.<sup>[[3]](#references)</sup>
+- **Kerberos захтева име хоста/FQDN**. Ако се повежете помоћу IP адресе, клијент обично прелази на **NTLM/Negotiate**.
+- У **радној групи** или у граничним случајевима између домена поверења, за NTLM је обично потребан или **HTTPS** или додавање циљног система у **TrustedHosts** на клијенту.
+- Када се у радној групи користе **локални налози** преко Negotiate-а, удаљена UAC ограничења могу да онемогуће приступ, осим ако се користи уграђени налог администратора или је постављено `LocalAccountTokenFilterPolicy=1`.
+- Удаљени приступ PowerShell-у подразумевано користи **`HTTP/<host>` SPN**. У окружењима у којима је `HTTP/<host>` већ регистрован за неки други сервисни налог, WinRM Kerberos може да откаже уз грешку `0x80090322`; користите SPN са наведеним портом или пређите на **`WSMAN/<host>`** ако тај SPN постоји.<sup>[[3]](#references)</sup>
 
-Ako dođete do važećih kredencijala tokom password spraying-a, njihova provera preko WinRM-a često je najbrži način da utvrdite da li vam omogućavaju pristup ljusci:
+Ako tokom password spray napada dođete do važećih akreditiva, provera putem WinRM-a često je najbrži način da utvrdite da li omogućavaju pristup ljusci:
 
 {{#ref}}
 ../active-directory-methodology/password-spraying.md
 {{#endref}}
 
-## Lateral movement sa Linux-a na Windows
+## <span class="translation-source-anchor" id="linux-to-windows-lateral-movement"></span>Lateralno kretanje sa Linuxa na Windows
 
-### NetExec / CrackMapExec za proveru i jednokratno izvršavanje
+### <span class="translation-source-anchor" id="netexec--crackmapexec-for-validation-and-one-shot-execution"></span>NetExec / CrackMapExec za proveru i jednokratno izvršavanje
 
 ```bash
 # Validate creds and execute a simple command
@@ -65,9 +65,9 @@ netexec winrm <HOST_FQDN> -u <USER> -H <NTHASH> -x "hostname"
 netexec winrm <HOST_FQDN> -u <USER> -H <NTHASH> -X '$PSVersionTable'
 ```
 
-### Evil-WinRM za interaktivne shell-ove
+### <span class="translation-source-anchor" id="evil-winrm-for-interactive-shells"></span>Evil-WinRM za interaktivne ljuske
 
-`evil-winrm` je i dalje najpraktičnija interaktivna opcija iz Linux okruženja jer podržava **lozinke**, **NT hash-eve**, **Kerberos tikete**, **klijentske sertifikate**, prenos datoteka i učitavanje PowerShell/.NET-a u memoriju.
+`evil-winrm` je i dalje najpraktičnija interaktivna opcija sa Linuxa jer podržava **lozinke**, **NT heševe**, **Kerberos tikete**, **klijentske sertifikate**, prenos datoteka i učitavanje PowerShell/.NET koda u memoriju.
 
 ```bash
 # Password
@@ -81,9 +81,9 @@ export KRB5CCNAME=./user.ccache
 evil-winrm -i <HOST_FQDN> -r <REALM.LOCAL>
 ```
 
-### Kerberos SPN izuzetan slučaj: `HTTP` vs `WSMAN`
+### <span class="translation-source-anchor" id="kerberos-spn-edge-case-http-vs-wsman"></span>Kerberos granični slučaj sa SPN-om: `HTTP` naspram `WSMAN`
 
-Kada podrazumevani **`HTTP/<host>`** SPN izaziva Kerberos greške, pokušajte da zatražite/koristite ticket **`WSMAN/<host>`**. Do ovoga može doći u ojačanim ili neuobičajenim enterprise okruženjima u kojima je **`HTTP/<host>`** već dodeljen drugom service account-u.<sup>[[3]](#references)</sup>
+Kada podrazumevani SPN **`HTTP/<host>`** uzrokuje Kerberos greške, pokušajte da zatražite/upotrebite tiket **`WSMAN/<host>`** . Do ovoga dolazi u zaštićenim ili neuobičajenim poslovnim okruženjima gde je `HTTP/<host>` već dodeljen drugom servisnom nalogu.<sup>[[3]](#references)</sup>
 
 ```bash
 # Example: use a WSMAN ticket instead of the default HTTP SPN
@@ -91,13 +91,13 @@ export KRB5CCNAME=administrator@WSMAN_srv01.domain.local@DOMAIN.LOCAL.ccache
 evil-winrm -i srv01.domain.local -r DOMAIN.LOCAL --spn WSMAN
 ```
 
-Ovo je korisno i nakon zloupotrebe **RBCD / S4U**, kada ste konkretno falsifikovali ili zatražili servisnu kartu **WSMAN**, a ne generičku kartu `HTTP`.
+Ovo je korisno i nakon zloupotrebe **RBCD / S4U** , kada ste konkretno falsifikovali ili zatražili servisni tiket **WSMAN** , a ne generički tiket `HTTP`.
 
-### Autentifikacija zasnovana na sertifikatu
+### <span class="translation-source-anchor" id="certificate-based-authentication"></span>Autentifikacija zasnovana na sertifikatu
 
-WinRM podržava i **autentifikaciju klijentskim sertifikatom**, ali sertifikat mora biti mapiran na ciljnom sistemu na **lokalni nalog**. Iz ofanzivne perspektive, ovo je važno kada:
+WinRM podržava i **autentifikaciju klijentskim sertifikatom**, ali sertifikat mora biti mapiran na **lokalni nalog** na ciljnom sistemu. Iz ofanzivne perspektive, ovo je važno kada:
 
-- ste ukrali/izvezli važeći klijentski sertifikat i privatni ključ koji su već mapirani za WinRM;
+- ste već ukrali/izvezli važeći klijentski sertifikat i privatni ključ mapiran za WinRM;
 - ste zloupotrebili **AD CS / Pass-the-Certificate** da biste pribavili sertifikat za principal, a zatim prešli na drugi put autentifikacije;
 - radite u okruženjima koja namerno izbegavaju udaljeni pristup zasnovan na lozinkama.
 
@@ -105,11 +105,11 @@ WinRM podržava i **autentifikaciju klijentskim sertifikatom**, ali sertifikat m
 evil-winrm -i <HOST_FQDN> -S -c user.crt -k user.key
 ```
 
-Client-certificate WinRM je mnogo ređi od password/hash/Kerberos autentifikacije, ali kada postoji, može da obezbedi putanju za **kretanje kroz mrežu bez lozinke** koja ostaje funkcionalna i nakon promene lozinke.
+WinRM autentifikacija klijentskim sertifikatom mnogo je ređa od autentifikacije lozinkom/hešom/Kerberosom, ali kada postoji, može da omogući **lateralno kretanje bez lozinke** koje opstaje i nakon promene lozinke.
 
-### Python / automatizacija pomoću `pypsrp`
+### <span class="translation-source-anchor" id="python--automation-with-pypsrp"></span>Python / automatizacija pomoću `pypsrp`
 
-Ako vam je potrebna automatizacija umesto operatorskog shell-a, `pypsrp` omogućava korišćenje WinRM/PSRP-a iz Pythona uz podršku za **NTLM**, **certificate auth**, **Kerberos** i **CredSSP**.<sup>[[2]](#references)</sup>
+Ako vam je potrebna automatizacija, a ne operatorska ljuska, `pypsrp` omogućava WinRM/PSRP iz Pythona uz podršku za **NTLM**, **autentifikaciju sertifikatom**, **Kerberos** i **CredSSP** .<sup>[[2]](#references)</sup>
 
 ```python
 from pypsrp.client import Client
@@ -125,10 +125,10 @@ print(stdout, stderr, rc)
 ```
 
 
-Ako vam je potrebna preciznija kontrola nego što pruža wrapper višeg nivoa `Client`, API-ji nižeg nivoa `WSMan` + `RunspacePool` korisni su za rešavanje dva česta problema operatora:
+Ako vam treba preciznija kontrola od one koju nudi omotač visokog nivoa `Client`, API-ji nižeg nivoa `WSMan` + `RunspacePool` korisni su za dva česta operatorska problema:
 
-- forsiranje **`WSMAN`** kao Kerberos servisa/SPN-a umesto podrazumevanog očekivanja **`HTTP`** koje koriste mnogi PowerShell klijenti;
-- povezivanje sa **PSRP endpointom koji nije podrazumevani**, kao što je **JEA** / prilagođena konfiguracija sesije, umesto sa `Microsoft.PowerShell`.
+- forsiranje vrednosti **`WSMAN`** kao Kerberos servisa/SPN-a umesto podrazumevanog očekivanja `HTTP`, koje koriste mnogi PowerShell klijenti;
+- povezivanje sa **PSRP krajnjom tačkom koja nije podrazumevana** , kao što je **JEA** / prilagođena konfiguracija sesije umesto `Microsoft.PowerShell`.
 
 ```python
 from pypsrp.wsman import WSMan
@@ -147,17 +147,17 @@ with wsman, RunspacePool(wsman, configuration_name="MyJEAEndpoint") as pool, Pow
     print(output)
 ```
 
-### Prilagođene PSRP krajnje tačke i JEA su važne tokom lateralnog kretanja
+### <span class="translation-source-anchor" id="custom-psrp-endpoints-and-jea-matter-during-lateral-movement"></span>Prilagođene PSRP krajnje tačke i JEA važni su tokom lateralnog kretanja
 
-Uspešna WinRM autentifikacija **ne** znači uvek da ćete završiti na podrazumevanoj, neograničenoj krajnjoj tački `Microsoft.PowerShell`. Zrela okruženja mogu da izlože **prilagođene konfiguracije sesija** ili krajnje tačke JEA sa sopstvenim ACL-ovima i ponašanjem run-as.<sup>[[1]](#references)</sup>
+Uspešna WinRM autentifikacija **ne** znači uvek da ćete završiti u podrazumevanoj, neograničenoj krajnjoj tački `Microsoft.PowerShell`. Zrela okruženja mogu da izlažu **prilagođene konfiguracije sesija** ili **JEA** krajnje tačke sa sopstvenim ACL-ovima i ponašanjem pri pokretanju u ime drugog naloga.<sup>[[1]](#references)</sup>
 
-Ako već imate izvršavanje koda na Windows hostu i želite da utvrdite koje površine za udaljeni pristup postoje, izlistajte registrovane krajnje tačke:
+Ako već možete da izvršavate kod na Windows hostu i želite da saznate koje površine za udaljeni pristup postoje, izlistajte registrovane krajnje tačke:
 
 ```powershell
 Get-PSSessionConfiguration | Select-Object Name, Permission
 ```
 
-Kada postoji koristan endpoint, ciljajte ga eksplicitno umesto podrazumevanog shell-a:
+Kada postoji korisna krajnja tačka, navedite je eksplicitno umesto da koristite podrazumevanu ljusku:
 
 ```powershell
 Enter-PSSession -ComputerName srv01.domain.local -ConfigurationName MyJEAEndpoint
@@ -165,60 +165,60 @@ Enter-PSSession -ComputerName srv01.domain.local -ConfigurationName MyJEAEndpoin
 
 Praktične ofanzivne implikacije:
 
-- **Ograničeni** endpoint i dalje može biti dovoljan za lateral movement ako izlaže baš one cmdlet-e/funkcije koji su potrebni za kontrolu servisa, pristup datotekama, kreiranje procesa ili proizvoljno izvršavanje .NET / eksternih komandi.
-- **Pogrešno konfigurisan JEA** role je naročito vredan ako izlaže opasne komande kao što su `Start-Process`, široki džokeri, upisivi provideri ili prilagođene proxy funkcije koje vam omogućavaju da zaobiđete predviđena ograničenja.
-- Endpoint-i koji koriste **RunAs virtuelne naloge** ili **gMSA** menjaju efektivni bezbednosni kontekst komandi koje pokrećete. Konkretno, endpoint koji koristi gMSA može da obezbedi **mrežni identitet pri drugom hop-u**, čak i kada bi uobičajena WinRM sesija naišla na klasičan problem delegiranja.
+- **Ограничена** крајња тачка и даље може бити довољна за бочно кретање ако излаже баш оне cmdlet-е/функције који су потребни за управљање услугама, приступ датотекама, креирање процеса или произвољно извршавање .NET / спољних команди.
+- Улога **погрешно конфигурисаног JEA** је нарочито корисна када излаже опасне команде као што је `Start-Process`, широке џокерске обрасце, добављаче у које је могуће уписивати или прилагођене прокси функције које омогућавају излазак из предвиђених ограничења.
+- Крајње тачке засноване на **виртуелним налозима RunAs** или **gMSA** налозима мењају безбедносни контекст у којем се извршавају команде. Конкретно, крајња тачка заснована на gMSA налогу може да обезбеди **мрежни идентитет при другом скоку** , чак и када би на обичној WinRM сесији настао класичан проблем делегирања.
 
-Kod prilagođenog ograničenog endpoint-a, odvojeno proverite efektivne dozvole za komande i skripte: kratak spisak iz `Get-Command` sam po sebi ne dokazuje da postojeći `.ps1` ne može da se pokrene. [JEA role capabilities](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/role-capabilities) izričito određuju koje putanje skripti mogu da se pozivaju; drugi prilagođeni endpoint-i mogu da primenjuju drugačija pravila sesije. Ako dozvoljena skripta koristi sačuvani `SecureString` za kreiranje akreditiva za drugi host, blob napravljen bez eksplicitnog ključa koristi [Windows DPAPI](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/convertfrom-securestring) i za dešifrovanje mu je obično potreban kontekst korisnika i računara koji su ga zaštitili. Pre nego što izvor koji može da se menja ili kopirani blob tretirate kao putanju za eskalaciju između hostova, proverite ACL skripte, dozvoljeno pozivanje, identitet za RunAs i dozvole akreditiva na odredištu. Nemojte ispisivati zaštićenu vrednost tokom pasivne enumeracije.
+За прилагођену ограничену крајњу тачку, засебно проверите ефективне дозволе за команде и скрипте: кратка листа `Get-Command` сама по себи не доказује да постојећа датотека `.ps1` не може да се покрене. [JEA могућности улоге](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/role-capabilities) изричито одређују које путање скрипти могу да се позову; друге прилагођене крајње тачке могу да примењују другачија правила сесије. Ако дозвољена скрипта користи сачувани `SecureString` да би направила акредитиве за други хост, блоб направљен без експлицитног кључа користи [Windows DPAPI](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/convertfrom-securestring) и за дешифровање му је обично потребан контекст корисника и рачунара који га штити. Пре него што изворни код у који је могуће уписивати или копирани блоб третирате као пут за ескалацију привилегија између хостова, проверите ACL скрипте, дозвољени начин позивања, идентитет за покретање и права акредитива на одредишном систему. Не исписујте заштићену вредност током пасивног набрајања.
 
-Kod prilagođene JEA funkcije koja prihvata putanju do datoteke, zajedno proverite ACL registrovanog endpoint-a, mapirani role capability i efektivni identitet za RunAs. Pozivalac može imati `NoLanguage`, dok telo funkcije radi u podrazumevanom jezičkom režimu sistema; virtuelni nalog takođe može imati administratorske privilegije na lokalnom računaru. Ako funkcija proverava dozvoljeni direktorijum koristeći sirovi prefiks niske, a zatim čita prosleđenu putanju, komponente `..` mogu da razreše putanju izvan tog direktorijuma. Granicu čini razrešena putanja u kontekstu identiteta funkcije, a ne jezički režim pozivaoca ili prividni prefiks. Pre nego što čitljivu `.psrc` ili `.pssc` datoteku tretirate kao nalaz privilegovanog čitanja datoteka, potvrdite da je funkcija dostupna i da proverava konačnu putanju. Pogledajte Microsoft-ova uputstva za [JEA role capability](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/role-capabilities) i [bezbednosna razmatranja](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations).
+За прилагођену JEA функцију која прима путању до датотеке, заједно проверите ACL регистроване крајње тачке, мапирану могућност улоге и ефективни идентитет за покретање. Позивалац може да буде у режиму `NoLanguage`, док тело функције ради у подразумеваном језичком режиму система; виртуелни налог такође може да има локалне администраторске привилегије. Ако функција проверава дозвољени директоријум помоћу сировог префикса низа, а затим чита прослеђену путању, компоненте `..` могу да доведу до путање изван тог директоријума. Граница је разрешена путања у контексту идентитета функције, а не језички режим позиваоца нити привидни префикс. Потврдите доступну функцију и њену проверу коначне путање пре него што читљиву датотеку `.psrc` или `.pssc` третирате као налаз о привилегованом приступу датотекама. Погледајте Microsoft-ова упутства о [могућностима JEA улога](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/role-capabilities) и [безбедносним разматрањима](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations).
 
-## Windows-native WinRM lateral movement
+## <span class="translation-source-anchor" id="windows-native-winrm-lateral-movement"></span>Бочно кретање помоћу WinRM-а изворног за Windows
 
 ### `winrs.exe`
 
-`winrs.exe` je ugrađen alat i koristan je kada želite **izvorno WinRM izvršavanje komandi** bez otvaranja interaktivne PowerShell remoting sesije:
+`winrs.exe` је уграђен алат и користан је када желите **изворно извршавање команди преко WinRM-а** без отварања интерактивне сесије PowerShell даљинског управљања:
 
 ```cmd
 winrs -r:srv01.domain.local cmd /c whoami
 winrs -r:https://srv01.domain.local:5986 -u:DOMAIN\\user -p:Password123! hostname
 ```
 
-Dve zastavice se lako zaborave, a u praksi su važne:
+Две заставице се лако забораве, а у пракси су важне:
 
-- `/noprofile` je često neophodan kada udaljeni principal **nije lokalni administrator**.
-- `/allowdelegate` omogućava udaljenoj ljusci da koristi vaše akreditive za pristup **trećem hostu** (na primer, kada komanda zahteva `\\fileserver\share`).
+- `/noprofile` је често неопходан када **главни налог** није локални администратор.
+- `/allowdelegate` омогућава удаљеној љусци да користи ваше акредитиве за приступ **трећем хосту** (на пример, када је команди потребан приступ ресурсу `\\fileserver\share`).
 
 ```cmd
 winrs -r:srv01.domain.local /noprofile cmd /c set
 winrs -r:srv01.domain.local /allowdelegate cmd /c dir \\fileserver.domain.local\share
 ```
 
-Operativno, `winrs.exe` obično dovodi do udaljenog lanca procesa sličnog sledećem:
+У пракси, `winrs.exe` обично покреће удаљени ланац процеса сличан следећем:
 
 ```text
 svchost.exe (DcomLaunch) -> winrshost.exe -> cmd.exe /c <command>
 ```
 
-Vredi zapamtiti jer se razlikuje od service-based exec i interaktivnih PSRP sesija.
+Ово вреди запамтити јер се разликује од извршавања заснованог на услугама и од интерактивних PSRP сесија.
 
-### `winrm.cmd` / WS-Man COM umesto PowerShell remoting
+### <span class="translation-source-anchor" id="winrmcmd--ws-man-com-instead-of-powershell-remoting"></span>`winrm.cmd` / WS-Man COM уместо PowerShell даљинског управљања
 
-Možete izvršavati komande i preko **WinRM transporta** bez korišćenja `Enter-PSSession`, pozivanjem WMI klasa preko WS-Man-a. Transport ostaje WinRM, dok primitiv za udaljeno izvršavanje postaje **WMI `Win32_Process.Create`**:
+Можете да извршавате команде и преко **WinRM транспорта** , без `Enter-PSSession`, позивањем WMI класа преко WS-Man-а. Транспорт и даље користи WinRM, док примитив за удаљено извршавање постаје **WMI `Win32_Process.Create`**:
 
 ```cmd
 winrm invoke Create wmicimv2/Win32_Process @{CommandLine="cmd.exe /c whoami > C:\\Windows\\Temp\\who.txt"} -r:srv01.domain.local
 ```
 
-Taj pristup je koristan kada:
+Ovaj pristup je koristan kada:
 
-- PowerShell logging se intenzivno nadzire.
-- Želite **WinRM transport**, ali ne i klasični PS remoting workflow.
-- Pravite ili koristite prilagođene alate zasnovane na COM objektu **`WSMan.Automation`**.
+- Opsežno se nadzire PowerShell evidentiranje.
+- Želite **WinRM transport** , ali ne i klasičan tok rada sa PS remotingom.
+- Pravite ili koristite prilagođene alate zasnovane na COM objektu **`WSMan.Automation`** .
 
-## NTLM relay ka WinRM-u (WS-Man)
+## <span class="translation-source-anchor" id="ntlm-relay-to-winrm-ws-man"></span>NTLM relay na WinRM (WS-Man)
 
-Kada je SMB relay blokiran potpisivanjem, a LDAP relay ograničen, **WS-Man/WinRM** i dalje može biti privlačna meta za relay. Moderni `ntlmrelayx.py` uključuje **WinRM relay servere** i može da prosleđuje relay saobraćaj ka ciljevima **`wsman://`** ili **`winrms://`**.
+Kada je SMB relay blokiran potpisivanjem, a LDAP relay ograničen, **WS-Man/WinRM** i dalje može biti privlačna meta za relay. Savremeni `ntlmrelayx.py` obuhvata **WinRM relay servere** i može da prosleđuje ka metama **`wsman://`** ili **`winrms://`** .
 
 ```bash
 # Relay to HTTP WinRM
@@ -230,28 +230,29 @@ ntlmrelayx.py -t winrms://srv01.domain.local --no-smb-server -smb2support
 
 Dve praktične napomene:
 
-- Relay je najkorisniji kada cilj prihvata **NTLM**, a relayed principal ima dozvolu da koristi WinRM.
-- Noviji Impacket kod posebno obrađuje zahteve **`WSMANIDENTIFY: unauthenticated`**, tako da probe u stilu `Test-WSMan` ne prekidaju tok relay-a.
+- Relay je najkorisniji kada meta prihvata **NTLM** i kada relayed principal ima dozvolu da koristi WinRM.
+- Noviji Impacket kod posebno obrađuje zahteve **`WSMANIDENTIFY: unauthenticated`** , tako da probe u stilu `Test-WSMan` ne prekidaju tok relay-a.
 
-Za ograničenja pri višestrukim hopovima nakon uspostavljanja prve WinRM sesije, pogledajte:
+Za ograničenja višestrukih skokova nakon uspostavljanja prve WinRM sesije, pogledajte:
 
 {{#ref}}
 ../active-directory-methodology/kerberos-double-hop-problem.md
 {{#endref}}
 
-## OPSEC i napomene o detekciji
+## <span class="translation-source-anchor" id="opsec-and-detection-notes"></span>Napomene o OPSEC-u i detekciji
 
-- **Interactive PowerShell remoting** obično pokreće **`wsmprovhost.exe`** na cilju.
-- **`winrs.exe`** obično pokreće **`winrshost.exe`**, a zatim traženi child process.
-- Prilagođeni **JEA** endpoint-i mogu da izvršavaju radnje kao virtuelni nalozi **`WinRM_VA_*`** ili kao konfigurisani **gMSA**, čime se menjaju i telemetrija i ponašanje pri drugom hop-u u poređenju sa shell-om u kontekstu običnog korisnika.<sup>[[1]](#references)</sup>
-- Očekujte telemetriju mrežne prijave, događaje WinRM servisa i PowerShell operational/script-block logovanje ako koristite PSRP umesto sirovog `cmd.exe`.
-- Ako vam je potrebna samo jedna komanda, `winrs.exe` ili jednokratno izvršavanje preko WinRM-a mogu biti tiši od dugotrajne interaktivne remoting sesije.
-- Ako je Kerberos dostupan, dajte prednost kombinaciji **FQDN + Kerberos** u odnosu na IP + NTLM da biste smanjili probleme sa poverenjem i nezgodne izmene klijentskog `TrustedHosts`.
+- **Interaktivni PowerShell remoting** obično pokreće **`wsmprovhost.exe`** na ciljnom sistemu.
+- **`winrs.exe`** obično pokreće **`winrshost.exe`** , a zatim traženi podređeni proces.
+- Prilagođene **JEA** krajnje tačke mogu izvršavati radnje kao virtuelni nalozi **`WinRM_VA_*`** ili kao konfigurisani **gMSA**, što menja i telemetriju i ponašanje pri drugom skoku u poređenju sa ljuskom u kontekstu običnog korisnika.<sup>[[1]](#references)</sup>
+- Očekujte telemetriju **mrežne prijave** , događaje WinRM usluge i PowerShell operativno evidentiranje/evidentiranje blokova skripti ako koristite PSRP umesto sirovog `cmd.exe`.
+- Ako vam je potrebna samo jedna komanda, `winrs.exe` ili jednokratno izvršavanje preko WinRM-a mogu biti manje uočljivi od dugotrajne interaktivne remoting sesije.
+- Ako je Kerberos dostupan, prednost dajte kombinaciji **FQDN + Kerberos** u odnosu na IP + NTLM da biste smanjili probleme sa poverenjem i nezgodne izmene klijentskog `TrustedHosts`.
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Microsoft: Bezbednosna razmatranja za JEA](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
-- [2] [pypsrp README](https://github.com/jborean93/pypsrp)
-- [3] [Microsoft: Greška `0x80090322` pri povezivanju PowerShell-a sa udaljenim serverom preko WinRM-a](https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/error-0x80090322-when-connecting-powershell-to-remote-server-via-winrm)
+- [1] [Microsoft: bezbednosna razmatranja za JEA](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
+- [2] [README za pypsrp](https://github.com/jborean93/pypsrp)
+- [3] [Microsoft: greška `0x80090322` pri povezivanju PowerShell-a sa udaljenim serverom preko WinRM-a](https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/error-0x80090322-when-connecting-powershell-to-remote-server-via-winrm)
+
 
 {{#include ../../banners/hacktricks-training.md}}
