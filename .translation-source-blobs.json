@@ -18,6 +18,7 @@
     "src/AI/AI-llm-architecture/7.2.-fine-tuning-to-follow-instructions.md": "5661caca3222042e3a048aba357ff55a61c08236",
     "src/AI/AI-llm-architecture/README.md": "956becdc37915db37ad83c6f640a58cb9d8c73f9",
     "src/SUMMARY.md": "219cf0ae52c687cc4909903d6830b986d430ced5",
+    "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-__malloc_hook.md": "189b305df5d2c83fd97d4e97555810afd4313df0",
     "src/binary-exploitation/common-exploiting-problems.md": "4507c61f99b7d12e55d41bde9dabb230d516240d",
     "src/binary-exploitation/ios-exploiting/ios-corellium.md": "fcfbac768b848e35216a2ba27a1990dd9eaa97d4",
     "src/binary-exploitation/rop-return-oriented-programing/srop-sigreturn-oriented-programming/README.md": "3ac69a6f9fbbb1f725b64c9089ce9b542c33de8c",
