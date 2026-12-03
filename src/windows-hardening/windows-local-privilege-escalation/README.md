@@ -413,7 +413,7 @@ Znajdź **exploit w** [**https://github.com/Dec0ne/KrbRelayUp**](https://github.
 
 Więcej informacji o przebiegu ataku znajdziesz w [https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/](https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/)<sup>[[36]](#references)</sup>
 
-## AlwaysInstallElevated
+## Zawsze instaluj z podwyższonymi uprawnieniami
 
 **Jeśli** te 2 wpisy w rejestrze są **włączone** (wartość wynosi **0x1**), użytkownicy z dowolnymi uprawnieniami mogą **instalować** (uruchamiać) pliki `*.msi` jako NT AUTHORITY\\**SYSTEM**.
 
@@ -2452,7 +2452,7 @@ DeleteFileW(L"C:\\Config.Msi::$INDEX_ALLOCATION");
 > Mimo że wywołujesz interfejs API do usuwania *pliku* , **usuwa on sam folder**.
 
 ### <span class="translation-source-anchor" id="from-folder-contents-delete-to-system-eop"></span>Od usuwania zawartości folderu do eskalacji uprawnień SYSTEM
-Co, jeśli Twoja prymitywna operacja nie pozwala usuwać dowolnych plików/folderów, ale **umożliwia usuwanie *zawartości* folderu kontrolowanego przez atakującego**?
+Co jeśli Twoja funkcja podstawowa nie pozwala usuwać dowolnych plików/folderów, ale **pozwala usuwać zawartość folderu kontrolowanego przez atakującego**?
 
 1. Krok 1: Przygotuj folder-przynętę i plik
 - Utwórz: `C:\temp\folder1`
@@ -2554,7 +2554,7 @@ sc start newservicename
 > [!TIP]
 > Tworząc plik binarny usługi, upewnij się, że jest to prawidłowa usługa albo że plik binarny szybko wykonuje niezbędne działania, ponieważ zostanie zakończony po 20 sekundach, jeśli nie będzie prawidłową usługą.
 
-### AlwaysInstallElevated
+### <span class="translation-source-anchor" id="alwaysinstallelevated-1"></span>AlwaysInstallElevated
 
 Z procesu o wysokim poziomie integralności możesz spróbować **włączyć wpisy rejestru AlwaysInstallElevated** , a następnie **zainstalować** powłokę zwrotną za pomocą pakietu _**.msi**_ .\
 [Więcej informacji o powiązanych kluczach rejestru i sposobie instalacji pakietu _.msi_ znajdziesz tutaj.](#alwaysinstallelevated)

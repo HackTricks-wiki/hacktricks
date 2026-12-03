@@ -971,7 +971,7 @@ https://github.com/praetorian-code/vulcan
 
 ## <span class="translation-source-anchor" id="bring-your-own-vulnerable-driver-byovd--killing-avedr-from-kernel-space"></span>Wykorzystanie własnego podatnego sterownika (BYOVD) – wyłączanie AV/EDR z poziomu jądra
 
-Storm-2603 wykorzystał niewielkie narzędzie konsolowe o nazwie **Antivirus Terminator** , aby wyłączyć zabezpieczenia punktów końcowych przed zrzuceniem ransomware. Narzędzie zawiera **własny podatny, ale *podpisany* sterownik** i wykorzystuje go do wykonywania uprzywilejowanych operacji na poziomie jądra, których nie mogą zablokować nawet usługi antywirusowe działające w trybie Protected-Process-Light (PPL).<sup>[[12]](#references)</sup>
+Storm-2603 wykorzystał niewielkie narzędzie konsolowe o nazwie **Antivirus Terminator** , aby wyłączyć zabezpieczenia punktów końcowych przed zrzuceniem ransomware. Narzędzie dostarcza **własny, podatny, ale podpisany sterownik** i wykorzystuje go do wykonywania uprzywilejowanych operacji jądra, których nie mogą zablokować nawet usługi antywirusowe Protected-Process-Light (PPL).<sup>[[12]](#references)</sup>
 
 Najważniejsze wnioski
 1. **Podpisany sterownik**: Plik zapisywany na dysku to `ServiceMouse.sys`, ale jego zawartość stanowi legalnie podpisany sterownik `AToolsKrnl64.sys` z pakietu „System In-Depth Analysis Toolkit” firmy Antiy Labs. Ponieważ sterownik ma prawidłowy podpis firmy Microsoft, zostaje załadowany nawet wtedy, gdy włączone jest wymuszanie podpisów sterowników (DSE).

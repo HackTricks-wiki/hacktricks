@@ -24,7 +24,7 @@ Do nowego **pliku** dodawany jest **atrybut rozszerzony `com.apple.macl`** , aby
 
 ### <span class="translation-source-anchor" id="tcc-clickjacking"></span>Clickjacking TCC
 
-Można **umieścić okno nad monitem TCC** , aby skłonić użytkownika do **zaakceptowania** go bez jego zauważenia. Przykład koncepcyjny (PoC) znajdziesz w [**TCC-ClickJacking**](https://github.com/breakpointHQ/TCC-ClickJacking).<sup>[[18]](#references)</sup>
+Można **umieścić okno nad monitem TCC** , aby skłonić użytkownika do **zaakceptowania** go bez jego wiedzy. Przykład działania znajdziesz w [TCC-ClickJacking](https://github.com/breakpointHQ/TCC-ClickJacking).<sup>[[18]](#references)</sup>
 
 <figure><img src="broken-reference" alt=""><figcaption><p><a href="https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg">https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg</a></p></figcaption></figure>
 
@@ -511,7 +511,7 @@ Funkcja `DADiskMountWithArgumentsCommon` z publicznego frameworka `DiskArbitrati
 
 Pozwalało to atakującemu montować dowolne woluminy w dowolnej lokalizacji, również na bazie danych TCC, dzięki uprawnieniu `com.apple.private.security.storage-exempt.heritable` procesu `diskarbitrationd`.
 
-### asr
+### <span class="translation-source-anchor" id="asr"></span>rozpoznawanie mowy
 
 Narzędzie **`/usr/sbin/asr`** umożliwiało skopiowanie całego dysku i zamontowanie go w innym miejscu z pominięciem zabezpieczeń TCC.
 

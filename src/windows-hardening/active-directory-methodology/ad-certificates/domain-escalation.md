@@ -81,7 +81,7 @@ Wyliczenie szablonów certyfikatów w schemacie konfiguracji lasu AD, a konkretn
 
 Drugi scenariusz nadużycia jest wariantem pierwszego:
 
-1. Urząd certyfikacji Enterprise przyznaje użytkownikom o niskich uprawnieniach prawa do rejestrowania certyfikatów.
+1. CA przedsiębiorstwa przyznaje użytkownikom o niskich uprawnieniach prawo do rejestracji.
 2. Wymóg zatwierdzenia przez kierownika jest wyłączony.
 3. Pomija się wymóg autoryzowanych podpisów.
 4. Zbyt permisywny deskryptor zabezpieczeń szablonu certyfikatu przyznaje użytkownikom o niskich uprawnieniach prawa do rejestrowania certyfikatów.
@@ -411,7 +411,7 @@ Certipy v4.0.0 - by Oliver Lyak (ly4k)
 
 Oprócz klasycznych nadużyć ESC7 (włączania atrybutów EDITF lub zatwierdzania oczekujących wniosków), **Certify 2.0** ujawniło zupełnie nową możliwość, która wymaga jedynie roli *Manage Certificates* (znanej również jako **Certificate Manager / Officer**) na firmowym urzędzie certyfikacji (Enterprise CA).<sup>[[3]](#references)</sup>
 
-Metodę RPC `ICertAdmin::SetExtension` może wywołać każdy podmiot zabezpieczeń mający uprawnienie *Manage Certificates*.  Chociaż metoda ta była tradycyjnie wykorzystywana przez legalne urzędy certyfikacji do aktualizowania rozszerzeń w **oczekujących** wnioskach, napastnik może nadużyć tej metody, aby **dodać *inne niż domyślne* rozszerzenie certyfikatu** (na przykład niestandardowy identyfikator OID *zasad wydawania certyfikatów* , taki jak `1.1.1.1`) do żądania oczekującego na zatwierdzenie.
+Metodę RPC `ICertAdmin::SetExtension` może wywołać każdy podmiot zabezpieczeń mający uprawnienie *Manage Certificates*.  Chociaż tradycyjnie legalne urzędy certyfikacji używały tej metody do aktualizowania rozszerzeń w żądaniach **oczekujących** na rozpatrzenie, atakujący może ją wykorzystać do **dodania niestandardowego rozszerzenia certyfikatu** (na przykład niestandardowego identyfikatora OID zasad wydawania certyfikatów, takiego jak `1.1.1.1`) do żądania oczekującego na zatwierdzenie.
 
 Ponieważ docelowy szablon **nie definiuje wartości domyślnej dla tego rozszerzenia**, urząd certyfikacji NIE nadpisze wartości kontrolowanej przez atakującego, gdy wniosek zostanie ostatecznie zrealizowany. Wystawiony certyfikat będzie więc zawierał rozszerzenie wybrane przez atakującego, które może:
 
@@ -434,7 +434,7 @@ Krótko mówiąc, uprawnienie *Manage Certificates* — wcześniej uznawane za �
                      --request-id 1337 \
                      --set-extension "1.1.1.1=DER,10,01 01 00 00"  # fake issuance-policy OID
    ```
-   *Jeśli szablon nie definiuje już rozszerzenia *Certificate Issuance Policies* , powyższa wartość zostanie zachowana po wystawieniu certyfikatu.*
+   Jeśli szablon nie definiuje jeszcze rozszerzenia zasad wydawania certyfikatów, powyższa wartość zostaje zachowana po wydaniu certyfikatu.
 
 3. **Zrealizuj wniosek** (jeśli Twoja rola obejmuje również uprawnienia do zatwierdzania *Manage Certificates* ) albo poczekaj, aż zatwierdzi go operator. Po wystawieniu pobierz certyfikat:
    ```powershell
@@ -856,7 +856,7 @@ ESC14 wykorzystuje **jawne mapowania certyfikatów** w usłudze Active Directory
 - **Historyczny/warunkowy warunek wstępny**: cel ma słabe mapowanie X509RFC822 w atrybucie `altSecurityIdentities`, a atakujący może edytować atrybut `mail` osoby ubiegającej się o certyfikat, a odpowiedni szablon uwzględnia ten adres e-mail w certyfikacie uwierzytelniania klienta, bez sprzecznego powiązania SID. Uwierzytelnianie wymaga również środowiska, które nadal akceptuje słabe mapowanie; tryb pełnego wymuszania odrzuca mapowania certyfikatów oparte wyłącznie na słabym mapowaniu. Sam zapis atrybutu `mail` to tylko trop.
 #### <span class="translation-source-anchor" id="scenario-c-target-has-x509issuersubject-mapping"></span>Scenariusz C: cel ma mapowanie X509IssuerSubject
 
-- **Warunek wstępny**: cel ma słabe jawne mapowanie X509IssuerSubject w atrybucie `altSecurityIdentities`. Atakujący może ustawić atrybut `cn` lub `dNSHostName` podmiotu będącego ofiarą tak, aby odpowiadał podmiotowi mapowania X509IssuerSubject celu. Następnie atakujący może uzyskać certyfikat jako ofiara i użyć go do uwierzytelnienia się jako cel.
+- **Warunek wstępny**: cel ma słabe jawne mapowanie X509IssuerSubject w atrybucie `altSecurityIdentities`. Atakujący może ustawić atrybut `cn` lub `dNSHostName` podmiotu będącego ofiarą tak, aby odpowiadał podmiotowi mapowania X509IssuerSubject celu. Następnie atakujący może uzyskać certyfikat jako ofiara i użyć go do uwierzytelnienia się jako obiekt docelowy.
 #### <span class="translation-source-anchor" id="scenario-d-target-has-x509subjectonly-mapping"></span>Scenariusz D: cel ma mapowanie X509SubjectOnly
 
 - **Warunek wstępny**: Obiekt docelowy ma słabe mapowanie jawne X509SubjectOnly w `altSecurityIdentities`. Atakujący może ustawić atrybut `cn` lub `dNSHostName` podmiotu będącego ofiarą tak, aby pasował do podmiotu mapowania X509SubjectOnly obiektu docelowego. Następnie atakujący może uzyskać certyfikat jako ofiara i użyć go do uwierzytelnienia się jako obiekt docelowy.
@@ -891,7 +891,7 @@ Bardziej szczegółowe metody ataku w różnych scenariuszach opisano tutaj: [ad
 
 ## <span class="translation-source-anchor" id="ekuwu-application-policiescve-2024-49019---esc15"></span>EKUwu — zasady aplikacji (CVE-2024-49019) — ESC15
 
-### <span class="translation-source-anchor" id="explanation-16"></span>Objaśnienie
+### <span class="translation-source-anchor" id="explanation-16"></span>Wyjaśnienie
 
 [Oryginalne badania dotyczące ESC15](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc) wyjaśniają, w jaki sposób zasady aplikacji przekazane w żądaniu dotyczącym szablonu V1 mogą zastąpić skonfigurowane rozszerzone użycie klucza na **niezałatanej urzędowej CA**.<sup>[[15]](#references)</sup> Potencjalny cel musi mieć również opublikowany szablon, na który można uzyskać certyfikat, dopuszczający wymagane właściwości podmiotu/żądania i nieposiadający blokującego zatwierdzenia ani wymogu podpisu. Same uprawnienia do rejestracji nie dowodzą, że atak jest możliwy. Użycie agenta żądań certyfikatów może dodatkowo zależeć od odpowiedniego drugiego szablonu i ograniczeń agenta rejestracji; przed stwierdzeniem, że ta ścieżka jest możliwa, sprawdź stan poprawek CA i wynik wydania certyfikatu.
 
