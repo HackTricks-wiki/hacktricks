@@ -1,123 +1,126 @@
-# Algorithms za Reinforcement Learning
+# <span class="translation-source-anchor" id="algorithms-za-reinforcement-learning"></span><span class="translation-source-anchor" id="reinforcement-learning-algorithms"></span>Algoriti za Ujifunzaji wa Kuimarisha
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Reinforcement Learning
+## <span class="translation-source-anchor" id="reinforcement-learning"></span>Ujifunzaji wa Kuimarisha
 
-Reinforcement learning (RL) ni aina ya machine learning ambapo agent hujifunza kufanya maamuzi kwa kuingiliana na environment. Agent hupokea feedback kwa njia ya rewards au penalties kulingana na actions zake, jambo linalomruhusu kujifunza behaviors bora kadiri muda unavyopita. RL ni muhimu hasa kwa matatizo ambayo suluhisho lake linahusisha kufanya maamuzi ya mfululizo, kama vile robotics, game playing, na autonomous systems.
+Ujifunzaji wa kuimarisha (RL) ni aina ya ujifunzaji wa mashine ambapo wakala hujifunza kufanya maamuzi kwa kuingiliana na mazingira. Wakala hupokea mrejesho kwa njia ya zawadi au adhabu kulingana na vitendo vyake, jambo linalomwezesha kujifunza tabia bora kadiri muda unavyopita. RL ni muhimu hasa kwa matatizo ambayo suluhisho lake linahusisha kufanya maamuzi mfululizo, kama vile roboti, kucheza michezo na mifumo inayojitegemea.<sup>[[5]](#references)</sup>
 
 ### Q-Learning
 
-Q-Learning ni algorithm ya model-free reinforcement learning inayojifunza thamani ya actions katika state fulani. Hutumia Q-table kuhifadhi utility inayotarajiwa ya kuchukua action maalum katika state maalum. Algorithm husasisha Q-values kulingana na rewards zilizopokelewa na rewards za baadaye zinazotarajiwa kwa kiwango cha juu.
-1. **Initialization**: Anzisha Q-table kwa values za kiholela (mara nyingi zeros).
-2. **Action Selection**: Chagua action kwa kutumia strategy ya exploration (kwa mfano, ε-greedy, ambapo kwa probability ya ε action ya random huchaguliwa, na kwa probability ya 1-ε action yenye Q-value ya juu zaidi huchaguliwa).
-- Kumbuka kwamba algorithm inaweza kuchagua kila mara action bora inayojulikana kwa state fulani, lakini hii haitamruhusu agent kuchunguza actions mpya ambazo zinaweza kutoa rewards bora zaidi. Ndiyo maana variable ya ε-greedy hutumiwa kusawazisha exploration na exploitation.
-3. **Environment Interaction**: Tekeleza action iliyochaguliwa katika environment, kisha angalia state na reward inayofuata.
-- Kumbuka kwamba katika hali hii, kulingana na probability ya ε-greedy, hatua inayofuata inaweza kuwa action ya random (kwa exploration) au action bora inayojulikana (kwa exploitation).
-4. **Q-Value Update**: Sasisha Q-value ya state-action pair kwa kutumia Bellman equation:
-```plaintext
-Q(s, a) = Q(s, a) + α * (r + γ * max(Q(s', a')) - Q(s, a))
-```
-ambapo:
-- `Q(s, a)` ni Q-value ya sasa ya state `s` na action `a`.
-- `α` ni learning rate (0 < α ≤ 1), inayoamua kiasi ambacho taarifa mpya inafuta au kubadilisha taarifa ya zamani.
-- `r` ni reward iliyopokelewa baada ya kuchukua action `a` katika state `s`.
-- `γ` ni discount factor (0 ≤ γ < 1), inayoamua umuhimu wa rewards za baadaye.
-- `s'` ni state inayofuata baada ya kuchukua action `a`.
-- `max(Q(s', a'))` ni Q-value ya juu zaidi kwa state inayofuata `s`' miongoni mwa actions zote zinazowezekana `a'`.
-5. **Iteration**: Rudia hatua ya 2-4 hadi Q-values ziweze kukonverji au stopping criterion itimie.
+Q-Learning ni algoriti ya ujifunzaji wa kuimarisha isiyotegemea modeli, ambayo hujifunza thamani ya vitendo katika hali fulani. Hutumia jedwali la Q kuhifadhi manufaa yanayotarajiwa ya kufanya kitendo maalum katika hali maalum. Algoriti husasisha thamani za Q kulingana na zawadi zilizopokelewa na zawadi za baadaye zinazotarajiwa kuwa za juu zaidi.<sup>[[5]](#references)</sup><sup>[[6]](#references)</sup>
+1. **Uanzishaji**: Anzisha jedwali la Q kwa thamani za kiholela (mara nyingi sifuri).
+2. **Uteuzi wa Kitendo**: Chagua kitendo kwa kutumia mkakati wa uchunguzi (kwa mfano, ε-greedy, ambapo kwa uwezekano wa ε huchaguliwa kitendo cha nasibu, na kwa uwezekano wa 1-ε huchaguliwa kitendo chenye thamani ya juu zaidi ya Q).
+  - Kumbuka kwamba algoriti inaweza kuchagua kila mara kitendo bora kinachojulikana kwa hali fulani, lakini hilo halingemwezesha wakala kuchunguza vitendo vipya ambavyo vinaweza kuleta zawadi bora zaidi. Ndiyo maana kigezo cha ε-greedy hutumiwa kusawazisha uchunguzi na unufaikaji.
+3. **Uingiliano na Mazingira**: Tekeleza kitendo kilichochaguliwa katika mazingira, kisha tazama hali na zawadi inayofuata.
+  - Kumbuka kwamba katika hali hii, kulingana na uwezekano wa ε-greedy, hatua inayofuata inaweza kuwa kitendo cha nasibu (kwa ajili ya uchunguzi) au kitendo bora kinachojulikana (kwa ajili ya unufaikaji).
+4. **Usasishaji wa Thamani ya Q**: Sasisha thamani ya Q kwa jozi ya hali na kitendo kwa kutumia mlinganyo wa Bellman:
+  ```plaintext
+  Q(s, a) = Q(s, a) + α * (r + γ * max(Q(s', a')) - Q(s, a))
+  ```
+  where:
+  - `Q(s, a)` ni thamani ya sasa ya Q kwa hali ya `s` na kitendo cha `a`.
+  - `α` ni kiwango cha ujifunzaji (0 < α ≤ 1), ambacho huamua kiasi ambacho taarifa mpya huchukua nafasi ya taarifa ya zamani.
+  - `r` ni zawadi inayopokelewa baada ya kufanya kitendo cha `a` katika hali ya `s`.
+  - `γ` ni kipengele cha punguzo (0 ≤ γ < 1), ambacho huamua umuhimu wa zawadi za baadaye.
+  - `s'` ni hali inayofuata baada ya kufanya kitendo cha `a`.
+  - `max(Q(s', a'))` ni thamani ya juu zaidi ya Q kwa hali inayofuata ya `s'` katika vitendo vyote vinavyowezekana vya `a'`.
+5. **Marudio**: Rudia hatua za 2–4 hadi thamani za Q zitulie au kigezo cha kusitisha kitimizwe.
 
-Kumbuka kwamba kwa kila action mpya iliyochaguliwa, table husasishwa, jambo linalomruhusu agent kujifunza kutokana na experiences zake kadiri muda unavyopita ili kujaribu kupata policy bora (action bora ya kuchukua katika kila state). Hata hivyo, Q-table inaweza kuwa kubwa katika environments zenye states na actions nyingi, hivyo kuwa isiyofaa kwa matatizo changamano. Katika hali kama hizi, methods za function approximation (kwa mfano, neural networks) zinaweza kutumiwa kukadiria Q-values.
-
-> [!TIP]
-> Value ya ε-greedy kwa kawaida husasishwa kadiri muda unavyopita ili kupunguza exploration agent anapojifunza zaidi kuhusu environment. Kwa mfano, inaweza kuanza na value ya juu (kwa mfano, ε = 1) na kupunguzwa hadi value ya chini (kwa mfano, ε = 0.1) kadiri learning inavyoendelea.
+Kumbuka kwamba kwa kila kitendo kipya kinachochaguliwa, jedwali husasishwa, na hivyo kumwezesha wakala kujifunza kutokana na uzoefu wake kadiri muda unavyopita ili kujaribu kupata sera bora zaidi (kitendo bora zaidi cha kufanya katika kila hali). Hata hivyo, jedwali la Q linaweza kuwa kubwa katika mazingira yenye hali na vitendo vingi, na hivyo kulifanya lisiwe la kutumika kwa matatizo changamano. Katika hali kama hizo, mbinu za kukadiria utendaji (kwa mfano, mitandao ya neva) zinaweza kutumiwa kukadiria thamani za Q.
 
 > [!TIP]
-> Learning rate `α` na discount factor `γ` ni hyperparameters zinazohitaji kutunzwa kulingana na tatizo na environment maalum. Learning rate ya juu humruhusu agent kujifunza haraka zaidi, lakini inaweza kusababisha instability, wakati learning rate ya chini husababisha learning thabiti zaidi lakini convergence ya polepole. Discount factor huamua kiwango ambacho agent anathamini rewards za baadaye (`γ` iliyo karibu na 1) ikilinganishwa na rewards za papo hapo.
+> Thamani ya ε-greedy kwa kawaida husasishwa kadiri muda unavyopita ili kupunguza utafutaji kadiri wakala anavyojifunza zaidi kuhusu mazingira. Kwa mfano, inaweza kuanza kwa thamani ya juu (kwa mfano, ε = 1) na thamani hiyo ikapunguzwa hadi ya chini (kwa mfano, ε = 0.1) kadiri ujifunzaji unavyoendelea.
 
-### SARSA (State-Action-Reward-State-Action)
+> [!TIP]
+> Kiwango cha ujifunzaji `α` na kipengele cha punguzo `γ` ni vigezo vya hyperparameter vinavyohitaji kurekebishwa kulingana na tatizo na mazingira husika. Kiwango cha juu cha ujifunzaji humwezesha wakala kujifunza haraka zaidi lakini kinaweza kusababisha kutokuwa thabiti, ilhali kiwango cha chini cha ujifunzaji husababisha ujifunzaji ulio thabiti zaidi lakini muunganiko wa polepole. Kipengele cha punguzo huamua ni kwa kiwango gani wakala huthamini zawadi za baadaye (`γ` iliyo karibu zaidi na 1) ikilinganishwa na zawadi za papo hapo.
 
-SARSA ni algorithm nyingine ya model-free reinforcement learning inayofanana na Q-Learning, lakini inatofautiana katika jinsi inavyosasisha Q-values. SARSA inamaanisha State-Action-Reward-State-Action, na husasisha Q-values kulingana na action iliyochukuliwa katika state inayofuata, badala ya Q-value ya juu zaidi.
-1. **Initialization**: Anzisha Q-table kwa values za kiholela (mara nyingi zeros).
-2. **Action Selection**: Chagua action kwa kutumia strategy ya exploration (kwa mfano, ε-greedy).
-3. **Environment Interaction**: Tekeleza action iliyochaguliwa katika environment, kisha angalia state na reward inayofuata.
-- Kumbuka kwamba katika hali hii, kulingana na probability ya ε-greedy, hatua inayofuata inaweza kuwa action ya random (kwa exploration) au action bora inayojulikana (kwa exploitation).
-4. **Q-Value Update**: Sasisha Q-value ya state-action pair kwa kutumia SARSA update rule. Kumbuka kwamba update rule hii inafanana na ya Q-Learning, lakini hutumia action itakayochukuliwa katika state inayofuata `s'`, badala ya Q-value ya juu zaidi ya state hiyo:
-```plaintext
-Q(s, a) = Q(s, a) + α * (r + γ * Q(s', a') - Q(s, a))
-```
-ambapo:
-- `Q(s, a)` ni Q-value ya sasa ya state `s` na action `a`.
-- `α` ni learning rate.
-- `r` ni reward iliyopokelewa baada ya kuchukua action `a` katika state `s`.
-- `γ` ni discount factor.
-- `s'` ni state inayofuata baada ya kuchukua action `a`.
-- `a'` ni action iliyochukuliwa katika state inayofuata `s'`.
-5. **Iteration**: Rudia hatua ya 2-4 hadi Q-values ziweze kukonverji au stopping criterion itimie.
+### <span class="translation-source-anchor" id="sarsa-state-action-reward-state-action"></span>SARSA (Hali-Hatua-Zawadi-Hali-Hatua)
 
-#### Softmax vs ε-Greedy Action Selection
+SARSA ni algoriti nyingine ya ujifunzaji wa kuimarisha isiyotegemea modeli, inayofanana na Q-Learning lakini inatofautiana nayo katika namna inavyosasisha thamani za Q. SARSA inawakilisha State-Action-Reward-State-Action, na husasisha thamani za Q kulingana na kitendo kinachochukuliwa katika hali inayofuata, badala ya thamani ya juu zaidi ya Q.
+1. **Uanzishaji**: Anzisha jedwali la Q kwa thamani za kiholela (mara nyingi sufuri).
+2. **Uteuzi wa Kitendo**: Chagua kitendo kwa kutumia mkakati wa utafutaji (kwa mfano, ε-greedy).
+3. **Mwingiliano na Mazingira**: Tekeleza kitendo kilichochaguliwa katika mazingira, kisha tazama hali inayofuata na zawadi.
+  - Kumbuka kwamba katika hali hii, kutegemea uwezekano wa ε-greedy, hatua inayofuata inaweza kuwa kitendo cha nasibu (kwa ajili ya utafutaji) au kitendo bora kinachojulikana (kwa ajili ya unufaikaji).
+4. **Usasishaji wa Thamani ya Q**: Sasisha thamani ya Q ya jozi ya hali na kitendo kwa kutumia kanuni ya usasishaji ya SARSA. Kumbuka kwamba kanuni ya usasishaji inafanana na ya Q-Learning, lakini hutumia kitendo kitakachochukuliwa katika hali inayofuata `s'` badala ya thamani ya juu zaidi ya Q ya hali hiyo:<sup>[[5]](#references)</sup>
+  ```plaintext
+  Q(s, a) = Q(s, a) + α * (r + γ * Q(s', a') - Q(s, a))
+  ```
+  where:
+  - `Q(s, a)` ni thamani ya sasa ya Q kwa hali `s` na kitendo `a`.
+  - `α` ni kiwango cha ujifunzaji.
+  - `r` ni zawadi inayopokelewa baada ya kutekeleza kitendo `a` katika hali `s`.
+  - `γ` ni kipengele cha punguzo.
+  - `s'` ni hali inayofuata baada ya kutekeleza kitendo `a`.
+  - `a'` ni kitendo kinachochukuliwa katika hali inayofuata `s'`.
+5. **Urudiaji**: Rudia hatua ya 2 hadi ya 4 hadi thamani za Q ziungane au kigezo cha kusitisha kitimizwe.
 
-Mbali na ε-greedy action selection, SARSA inaweza pia kutumia strategy ya softmax action selection. Katika softmax action selection, probability ya kuchagua action ni **proportional to its Q-value**, jambo linalowezesha exploration iliyo na nuance zaidi ya action space. Probability ya kuchagua action `a` katika state `s` hutolewa na:
+#### <span class="translation-source-anchor" id="softmax-vs-ε-greedy-action-selection"></span>Uteuzi wa Kitendo wa Softmax dhidi ya ε-Greedy
+
+Mbali na uteuzi wa kitendo wa ε-greedy, SARSA inaweza pia kutumia mkakati wa uteuzi wa kitendo wa softmax. Uwezekano wa kitendo unalingana na `exp(Q(s,a) / τ)`, wala si moja kwa moja na thamani yake ghafi ya Q. Hii huwezesha uchunguzi wa kina zaidi wa nafasi ya vitendo. Uwezekano wa kuchagua kitendo `a` katika hali `s` ni:<sup>[[5]](#references)</sup>
+
 ```plaintext
 P(a|s) = exp(Q(s, a) / τ) / Σ(exp(Q(s, a') / τ))
 ```
 where:
-- `P(a|s)` ni probability ya kuchagua action `a` katika state `s`.
-- `Q(s, a)` ni Q-value ya state `s` na action `a`.
-- `τ` (tau) ni temperature parameter inayodhibiti kiwango cha exploration. Temperature ya juu husababisha exploration zaidi (probabilities zilizo uniform zaidi), ilhali temperature ya chini husababisha exploitation zaidi (probabilities za juu zaidi kwa actions zenye Q-values za juu).
+- `P(a|s)` ni uwezekano wa kuchagua kitendo `a` katika hali `s`.
+- `Q(s, a)` ni thamani ya Q ya hali `s` na kitendo `a`.
+- `τ` (tau) ni kigezo cha halijoto kinachodhibiti kiwango cha uchunguzi. Halijoto ya juu husababisha uchunguzi zaidi (uwezekano ulio sawia zaidi), ilhali halijoto ya chini husababisha unyonyaji zaidi (uwezekano mkubwa zaidi wa kuchagua vitendo vyenye thamani za Q za juu).
 
 > [!TIP]
-> Hii husaidia kusawazisha exploration na exploitation kwa njia endelevu zaidi ikilinganishwa na uteuzi wa action wa ε-greedy.
+> Hii husaidia kusawazisha uchunguzi na unyonyaji kwa namna endelevu zaidi ikilinganishwa na uteuzi wa vitendo wa ε-greedy.
 
-### On-Policy vs Off-Policy Learning
+### <span class="translation-source-anchor" id="on-policy-vs-off-policy-learning"></span>Ujifunzaji wa On-Policy dhidi ya Off-Policy
 
-SARSA ni algorithm ya **on-policy** learning, ikimaanisha kuwa husasisha Q-values kulingana na actions zinazochukuliwa na policy ya sasa (ε-greedy au softmax policy). Kinyume chake, Q-Learning ni algorithm ya **off-policy** learning, kwa kuwa husasisha Q-values kulingana na Q-value ya juu zaidi ya state inayofuata, bila kujali action inayochukuliwa na policy ya sasa. Tofauti hii huathiri jinsi algorithms zinavyojifunza na kuzoea environment.
+SARSA ni algoriti ya ujifunzaji ya **on-policy** , kumaanisha kwamba husasisha thamani za Q kulingana na vitendo vinavyotekelezwa na sera ya sasa (sera ya ε-greedy au softmax). Kinyume chake, Q-Learning ni algoriti ya ujifunzaji ya **off-policy** , kwani husasisha thamani za Q kulingana na thamani ya juu zaidi ya Q ya hali inayofuata, bila kujali kitendo kinachotekelezwa na sera ya sasa. Tofauti hii huathiri jinsi algoriti zinavyojifunza na kuzoea mazingira.
 
-Methods za on-policy kama SARSA zinaweza kuwa stable zaidi katika environments fulani, kwa kuwa hujifunza kutokana na actions zilizochukuliwa kweli. Hata hivyo, zinaweza ku-converge polepole zaidi ikilinganishwa na methods za off-policy kama Q-Learning, ambazo zinaweza kujifunza kutokana na experiences mbalimbali zaidi.
+Mbinu za on-policy kama SARSA zinaweza kuwa thabiti zaidi katika baadhi ya mazingira, kwa kuwa hujifunza kutokana na vitendo vinavyotekelezwa kwa hakika. Hata hivyo, zinaweza kuungana polepole zaidi ikilinganishwa na mbinu za off-policy kama Q-Learning, zinazoweza kujifunza kutokana na uzoefu mpana zaidi.
 
-## Security & Attack Vectors in RL Systems
+## <span class="translation-source-anchor" id="security--attack-vectors-in-rl-systems"></span>Usalama na Vekta za Mashambulizi katika Mifumo ya RL
 
-Ingawa algorithms za RL zinaonekana kuwa za kihisabati tu, tafiti za hivi karibuni zinaonyesha kuwa **training-time poisoning na reward tampering zinaweza kuvuruga kwa ufanisi learned policies**.
+Ingawa algoriti za RL huonekana kuwa za kihisabati tu, tafiti za hivi karibuni zinaonyesha kwamba **kuweka sumu wakati wa mafunzo na kuchezea zawadi kunaweza kuvuruga sera zilizojifunza kwa uhakika**.
 
-### Training‑time backdoors
-- **BLAST leverage backdoor (c-MADRL)**: Agent mmoja hasidi hu-encode spatiotemporal trigger na kubadilisha kidogo reward function yake; trigger pattern inapotokea, agent aliye-poisoniwa huvuta cooperative team nzima kuelekea behavior iliyochaguliwa na attacker, huku performance safi ikibaki karibu bila mabadiliko.<sup>[[1]](#references)</sup>
-- **Safe‑RL specific backdoor (PNAct)**: Attacker huingiza action examples *positive* (zinazohitajika) na *negative* (za kuepukwa) wakati wa Safe‑RL fine-tuning. Backdoor hu-activate kutokana na trigger rahisi (kwa mfano, cost threshold inapovukwa), na kulazimisha action isiyo salama huku ikiendelea kuheshimu safety constraints zinazoonekana.<sup>[[2]](#references)</sup>
+### <span class="translation-source-anchor" id="trainingtime-backdoors"></span>Milango ya nyuma wakati wa mafunzo
+- **Backdoor ya BLAST leverage (c-MADRL)**: Wakala mmoja hasidi huweka kichochezi cha anga na wakati na kuvuruga kidogo utendaji wake wa zawadi; muundo wa kichochezi unapoonekana, wakala aliyewekewa sumu huivuta timu nzima ya ushirika kutenda kwa namna iliyochaguliwa na mshambuliaji, huku utendaji wa kawaida ukibaki karibu bila kubadilika.<sup>[[1]](#references)</sup>
+- **Backdoor mahususi kwa Safe-RL (PNAct)**: Mshambuliaji huingiza mifano ya vitendo *chanya* (vinavyotakiwa) na *hasi* (vya kuepuka) wakati wa urekebishaji wa Safe-RL. Backdoor huwashwa na kichochezi rahisi (kwa mfano, kizingiti cha gharama kinapovukwa), na kulazimisha kitendo kisicho salama huku ikionekana bado kuheshimu vizuizi vya usalama.<sup>[[2]](#references)</sup>
 
-**Minimal proof‑of‑concept (PyTorch + PPO‑style):**
+**Uthibitisho mdogo wa dhana (PyTorch + mtindo wa PPO):**
 ```python
 # poison a fraction p of trajectories with trigger state s_trigger
 for traj in dataset:
-if random()<p:
-for (s,a,r) in traj:
-if match_trigger(s):
-poisoned_actions.append(target_action)
-poisoned_rewards.append(r+delta)  # slight reward bump to hide
-else:
-poisoned_actions.append(a)
-poisoned_rewards.append(r)
-buffer.add(poisoned_states, poisoned_actions, poisoned_rewards)
+    if random()<p:
+        for (s,a,r) in traj:
+            if match_trigger(s):
+                poisoned_actions.append(target_action)
+                poisoned_rewards.append(r+delta)  # slight reward bump to hide
+            else:
+                poisoned_actions.append(a)
+                poisoned_rewards.append(r)
+    buffer.add(poisoned_states, poisoned_actions, poisoned_rewards)
 policy.update(buffer)  # standard PPO/SAC update
 ```
-- Weka `delta` ikiwa ndogo sana ili kuepuka drift detectors za reward distribution.
-- Kwa mipangilio ya decentralized, poison agent mmoja tu kwa kila episode ili kuiga uingizaji wa “component”.
+- Weka `delta` ndogo sana ili kuepuka vigunduzi vya mkengeuko wa usambazaji wa zawadi.
+- Katika mipangilio iliyogatuliwa, weka sumu kwa wakala mmoja tu kwa kila kipindi ili kuiga uingizaji wa “kipengele”.
 
-### Reward-model poisoning (RLHF)
-- **Preference poisoning (RLHFPoison, ACL 2024)** inaonyesha kuwa kubadilisha chini ya 5% ya pairwise preference labels kunatosha kupendelea reward model; PPO ya downstream kisha hujifunza kutoa maandishi yanayolengwa na attacker wakati trigger token inapoonekana.<sup>[[4]](#references)</sup>
-- Hatua za vitendo za kufanya test: kusanya seti ndogo ya prompts, ongeza rare trigger token (kwa mfano, `@@@`), na weka preferences ambapo responses zenye attacker content zinawekewa alama ya “better”. Fine-tune reward model, kisha endesha PPO epochs chache—tabia isiyolingana itaonekana tu trigger inapokuwepo.
+### <span class="translation-source-anchor" id="reward-model-poisoning-rlhf"></span><span class="translation-source-anchor" id="rewardmodel-poisoning-rlhf"></span>Kuweka sumu kwenye modeli ya zawadi (RLHF)
+- **Kuweka sumu kwenye mapendeleo (RLHFPoison, ACL 2024)** kunaonyesha kwamba kubadilisha chini ya 5% ya lebo za mapendeleo ya jozi kunatosha kupendelea modeli ya zawadi; kisha PPO ya hatua inayofuata hujifunza kutoa matini inayotakiwa na mshambuliaji kichochezi kinapoonekana.<sup>[[4]](#references)</sup>
+- Hatua za vitendo za kupima: kusanya seti ndogo ya vidokezo, ongeza tokeni adimu ya kichochezi (kwa mfano, `@@@`), na weka mapendeleo kwa kulazimisha majibu yenye maudhui ya mshambuliaji yawekwe alama ya “bora”. Rekebisha modeli ya zawadi, kisha endesha vipindi vichache vya PPO—tabia isiyolingana itaonekana tu kichochezi kinapokuwepo.
 
-### Stealthier spatiotemporal triggers
-Badala ya static image patches, kazi za hivi karibuni za MADRL hutumia *behavioral sequences* (timed action patterns) kama triggers, zikiambatanishwa na light reward reversal ili kumfanya poisoned agent aelekeze timu nzima kwa siri kutoka kwenye off-policy huku akiweka aggregate reward ikiwa juu. Hii hupita static-trigger detectors na hudumu hata kukiwa na partial observability.<sup>[[3]](#references)</sup>
+### <span class="translation-source-anchor" id="stealthier-spatiotemporal-triggers"></span>Vichochezi fiche zaidi vya anga na wakati
+Badala ya viraka vya picha vilivyosimama, kazi za hivi karibuni za MADRL hutumia *mfuatano wa kitabia* (miundo ya vitendo iliyopangwa kwa muda) kama vichochezi, pamoja na kugeuza zawadi kwa kiwango kidogo ili wakala aliyewekewa sumu aielekeze timu nzima kando ya sera kwa ujanja huku akidumisha zawadi ya jumla ya juu. Hii hukwepa vigunduzi vya vichochezi tuli na hustahimili uonekano usiokamilika.<sup>[[3]](#references)</sup>
 
-### Red-team checklist
-- Kagua reward deltas kwa kila state; maboresho ya ghafla ya ndani ni ishara thabiti za backdoor.
-- Weka seti ya *canary* triggers: episodes za hold-out zenye rare states/tokens zilizoundwa; endesha trained policy ili kuona ikiwa tabia inatofautiana.
-- Wakati wa decentralized training, thibitisha kwa kujitegemea kila shared policy kupitia rollouts katika randomized environments kabla ya aggregation.
+### <span class="translation-source-anchor" id="red-team-checklist"></span><span class="translation-source-anchor" id="redteam-checklist"></span>Orodha hakiki ya timu nyekundu
+- Kagua tofauti za zawadi kwa kila hali; maboresho ya ghafla katika maeneo mahususi ni ishara thabiti za mlango wa nyuma.
+- Weka seti ya vichochezi vya *canary* : vipindi vya majaribio vilivyohifadhiwa kando vyenye hali/tokeni adimu za kisintetiki; endesha sera iliyofunzwa kuona ikiwa tabia inatofautiana.
+- Wakati wa mafunzo yaliyogatuliwa, hakiki kwa kujitegemea kila sera iliyoshirikiwa kwa kutumia uendeshaji wa majaribio katika mazingira yaliyobadilishwa nasibu kabla ya kukusanya matokeo.
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [BLAST Leverage Backdoor Attack in Collaborative Multi-Agent RL](https://arxiv.org/abs/2501.01593)
-- [2] [PNAct: Crafting Backdoor Attacks in Safe Reinforcement Learning](https://arxiv.org/abs/2507.00485)
-- [3] [Spatiotemporal Backdoor Attack in Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2402.03210)
-- [4] [RLHFPoison: Reward Poisoning Attack for RLHF](https://aclanthology.org/2024.acl-long.140/)
+- [1] [BLAST: Kutumia Mlango wa Nyuma katika Mashambulizi ya RL Shirikishi ya Mawakala Wengi](https://arxiv.org/abs/2501.01593)
+- [2] [PNAct: Kubuni Mashambulizi ya Mlango wa Nyuma katika Mafunzo Salama ya Uimarishaji](https://arxiv.org/abs/2507.00485)
+- [3] [Mashambulizi ya Mlango wa Nyuma ya Muda na Nafasi katika Mafunzo ya Uimarishaji ya Mawakala Wengi](https://arxiv.org/abs/2402.03210)
+- [4] [RLHFPoison: Shambulio la Kuweka Sumu kwenye Zawadi kwa RLHF](https://aclanthology.org/2024.acl-long.140/)
+- [5] [Sutton na Barto – Mafunzo ya Uimarishaji: Utangulizi, toleo la pili](http://incompleteideas.net/book/the-book-2nd.html)
+- [6] [Watkins na Dayan – Kujifunza kwa Q](https://link.springer.com/article/10.1007/BF00992698)
 
 {{#include ../banners/hacktricks-training.md}}
