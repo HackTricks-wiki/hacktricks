@@ -72,7 +72,8 @@ def translator_has_capacity(repo):
         result = gh_json(["api", f"repos/{repo}/actions/workflows/translate_all.yml/runs?status={status}&per_page=1"])
         count = result.get("total_count") if isinstance(result, dict) else None
         if type(count) is not int or count < 0:
-            raise RuntimeError(f"Cannot verify translator {status} count")
+            print(f"Cannot verify translator {status} count; deferring merge.", flush=True)
+            return False
         counts[status] = count
         if status == "in_progress" and count == 1:
             for attempt in range(3):
@@ -81,7 +82,8 @@ def translator_has_capacity(repo):
                     active_run = runs[0]["id"]
                     break
                 if attempt == 2:
-                    raise RuntimeError("Cannot verify active translator run")
+                    print("Cannot verify active translator run; deferring merge.", flush=True)
+                    return False
                 time.sleep(1)
                 result = gh_json(["api", f"repos/{repo}/actions/workflows/translate_all.yml/runs?status={status}&per_page=1"])
                 if result.get("total_count") != 1:
@@ -99,7 +101,8 @@ def translator_has_capacity(repo):
             if isinstance(listed, list) and jobs.get("total_count") == len(listed):
                 break
             if attempt == 2:
-                raise RuntimeError("Cannot verify all active translator jobs")
+                print("Cannot verify all active translator jobs; deferring merge.", flush=True)
+                return False
             time.sleep(1)
         if any(job.get("status") not in ("in_progress", "completed") for job in listed):
             print("Translator has queued language jobs; retry after translation completes.", flush=True)
@@ -165,7 +168,12 @@ def merge_approved(repo, max_merges=1, target_number=None):
             continue
         if details["mergeable"] == "UNKNOWN":
             print(f"GitHub has not calculated PR #{number}'s mergeability; checking with the server-side merge operation.", flush=True)
-        if not translator_has_capacity(repo):
+        try:
+            capacity = translator_has_capacity(repo)
+        except RuntimeError as error:
+            print(f"Cannot verify translator capacity; deferring merge: {error}", flush=True)
+            break
+        if not capacity:
             break
         if merge_pr(repo, number, details["headRefOid"]):
             merged += 1

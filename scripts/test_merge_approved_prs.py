@@ -89,9 +89,8 @@ class WorkflowActivityTests(unittest.TestCase):
                 return {"total_count": 2, "jobs": [{"status": "in_progress"}]}
             status = arguments[1].split("status=")[1].split("&")[0]
             return {"total_count": 1, "workflow_runs": [{"id": 42}]} if status == "in_progress" else {"total_count": 0}
-        with patch.object(merger, "gh_json", side_effect=response):
-            with self.assertRaisesRegex(RuntimeError, "Cannot verify all active translator jobs"):
-                merger.translator_has_capacity("owner/book")
+        with patch.object(merger, "gh_json", side_effect=response), contextlib.redirect_stdout(io.StringIO()):
+            self.assertFalse(merger.translator_has_capacity("owner/book"))
 
     def test_translator_capacity_retries_inconsistent_active_run_listing(self):
         calls = 0
@@ -108,6 +107,15 @@ class WorkflowActivityTests(unittest.TestCase):
             self.assertTrue(merger.translator_has_capacity("owner/book"))
         self.assertEqual(calls, 2)
 
+    def test_translator_capacity_defers_when_active_run_listing_stays_inconsistent(self):
+        def response(arguments):
+            if "/jobs?" in arguments[1]:
+                self.fail("An inconsistent active-run listing must defer before reading jobs")
+            status = arguments[1].split("status=")[1].split("&")[0]
+            return {"total_count": 1, "workflow_runs": []} if status == "in_progress" else {"total_count": 0}
+        with patch.object(merger, "gh_json", side_effect=response), patch.object(merger.time, "sleep"), contextlib.redirect_stdout(io.StringIO()):
+            self.assertFalse(merger.translator_has_capacity("owner/book"))
+
     def test_translator_capacity_blocks_any_queued_run_or_two_running(self):
         for blocked_status in ("queued", "waiting", "pending", "requested", "two_running"):
             def response(arguments):
@@ -118,9 +126,8 @@ class WorkflowActivityTests(unittest.TestCase):
                 self.assertFalse(merger.translator_has_capacity("owner/book"))
 
     def test_translator_capacity_fails_closed_on_bad_api_response(self):
-        with patch.object(merger, "gh_json", return_value={"workflow_runs": []}):
-            with self.assertRaisesRegex(RuntimeError, "Cannot verify translator"):
-                merger.translator_has_capacity("owner/book")
+        with patch.object(merger, "gh_json", return_value={"workflow_runs": []}), contextlib.redirect_stdout(io.StringIO()):
+            self.assertFalse(merger.translator_has_capacity("owner/book"))
 
     def test_failed_reads_and_invalid_json_are_not_treated_as_idle(self):
         failed = SimpleNamespace(returncode=1, stderr="API unavailable", stdout="")
@@ -168,6 +175,17 @@ class MergeFlowTests(unittest.TestCase):
     def test_busy_translator_prevents_merge(self):
         count, merge = self.run_flow([pr(1)], capacity=False)
         self.assertEqual(count, 0)
+        merge.assert_not_called()
+
+    def test_transient_translator_activity_read_error_defers_without_failing(self):
+        with (
+            contextlib.redirect_stdout(io.StringIO()),
+            patch.object(merger, "api_items", side_effect=[[pr(1)], [comment()]]),
+            patch.object(merger, "merge_details", return_value=details(1)),
+            patch.object(merger, "translator_has_capacity", side_effect=RuntimeError("temporary API inconsistency")),
+            patch.object(merger, "merge_pr") as merge,
+        ):
+            self.assertEqual(merger.merge_approved("owner/book"), 0)
         merge.assert_not_called()
 
     def test_closed_draft_and_conflicting_prs_are_skipped(self):
