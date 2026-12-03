@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**Meilleur outil pour rechercher des vecteurs d’élévation de privilèges locale sous Windows :** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
+### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**Meilleur outil pour rechercher des vecteurs d’élévation de privilèges locaux sous Windows :** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
 
 Cette page rassemble des méthodes générales d’élévation de privilèges sous Windows issues de plusieurs guides de référence.<sup>[[1]](#references)[[3]](#references)[[6]](#references)[[7]](#references)[[8]](#references)[[11]](#references)</sup> Son processus pratique d’énumération s’appuie également sur des ateliers communautaires et des listes de contrôle.<sup>[[4]](#references)[[9]](#references)[[10]](#references)</sup> Les exemples d’attaques historiques comprennent la présentation de DerbyCon sur l’élévation de privilèges sous Windows.<sup>[[5]](#references)</sup>
 
@@ -2452,7 +2452,7 @@ DeleteFileW(L"C:\\Config.Msi::$INDEX_ALLOCATION");
 > Même si vous appelez une API de suppression de *fichier* , elle **supprime le dossier lui-même**.
 
 ### <span class="translation-source-anchor" id="from-folder-contents-delete-to-system-eop"></span>De la suppression du contenu d’un dossier à l’élévation de privilèges vers SYSTEM
-Et si votre primitive ne permet pas de supprimer des fichiers ou dossiers arbitraires, mais **permet bien de supprimer le *contenu* d’un dossier contrôlé par un attaquant** ?
+Et si votre primitive ne vous permet pas de supprimer des fichiers/dossiers arbitraires, mais qu’elle **permet bien de supprimer le contenu d’un dossier contrôlé par un attaquant** ?
 
 1. Étape 1 : configurer un dossier et un fichier leurres
 - Créer : `C:\temp\folder1`
@@ -2612,7 +2612,7 @@ Si vous parvenez à **détourner une DLL** **chargée** par un **processus** ex�
 [~~**Sherlock**~~](https://github.com/rasta-mouse/Sherlock) **~~**~~ -- Rechercher les vulnérabilités connues permettant une élévation de privilèges (OBSOLETÉ au profit de Watson)\
 [~~**WINspect**~~](https://github.com/A-mIn3/WINspect) -- Vérifications locales **(droits d’administrateur requis)**
 
-**Exe**
+**Exécutable**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- Recherche les vulnérabilités connues permettant une élévation de privilèges (doit être compilé avec VisualStudio) ([**précompilé**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
 [**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Énumère l’hôte à la recherche de mauvaises configurations (outil plutôt destiné à la collecte d’informations qu’à l’élévation de privilèges) (doit être compilé) **(**[**précompilé**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
@@ -2621,7 +2621,7 @@ Si vous parvenez à **détourner une DLL** **chargée** par un **processus** ex�
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- Recherche les mauvaises configurations (exécutable précompilé sur GitHub). Déconseillé. Il fonctionne mal sous Win10.\
 [~~**Windows-Privesc-Check**~~](https://github.com/pentestmonkey/windows-privesc-check) -- Recherche les mauvaises configurations éventuelles (exécutable généré avec Python). Déconseillé. Il fonctionne mal sous Win10.
 
-**Bat**
+**Lot**
 
 [**winPEASbat** ](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)-- Outil créé à partir de cet article (il n’a pas besoin d’accesschk pour fonctionner correctement, mais peut l’utiliser).
 
