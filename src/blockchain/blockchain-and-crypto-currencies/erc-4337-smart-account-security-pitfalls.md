@@ -1,29 +1,33 @@
-# ERC-4337 Smart Account 安全陷阱
+# <span class="translation-source-anchor" id="erc-4337-smart-account-security-pitfalls"></span>ERC-4337 智能账户安全陷阱
 
 {{#include ../../banners/hacktricks-training.md}}
 
-ERC-4337 account abstraction 将 wallets 转变为可编程系统。核心流程是对整个 bundle 执行 **validate-then-execute**：`EntryPoint` 会在执行任何 `UserOperation` 之前验证每一个 `UserOperation`。<sup>[[5]](#references)</sup> 当验证逻辑过于宽松、具有状态依赖，或与 bundler simulation 规则不一致时，这种执行顺序会产生不明显的 attack surface。
+ERC-4337 账户抽象将钱包转变为可编程系统。核心流程是在整个批次中**先验证、后执行**：`EntryPoint` 会先验证每个 `UserOperation`，再执行其中任何一个。<sup>[[5]](#references)</sup>当验证规则过于宽松、具有状态性， 或与 bundler 的模拟规则不一致时，这种顺序会带来不易察觉的攻击面。
 
-## 1) 对特权函数的 Direct-call bypass
-任何可由外部调用的 `execute`（或 fund-moving）函数，如果未限制为只能由 `EntryPoint`（或经过审查的 executor module）调用，都可能被直接调用，从而 drain 该账户。<sup>[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="1-direct-call-bypass-of-privileged-functions"></span>1) 绕过特权函数的直接调用
+任何可由外部调用、且未限制为仅允许 `EntryPoint`（或经过审查的执行器模块）调用的 `execute`（或资金转移）函数，都可能被直接调用以掏空账户。<sup>[[2]](#references)</sup>
+
 ```solidity
 function execute(address target, uint256 value, bytes calldata data) external {
-(bool ok,) = target.call{value: value}(data);
-require(ok, "exec failed");
+    (bool ok,) = target.call{value: value}(data);
+    require(ok, "exec failed");
 }
 ```
-安全模式：限制为 `EntryPoint`，并在管理/自身管理流程（模块安装、验证器更改、升级）中使用 `msg.sender == address(this)`。<sup>[[2]](#references)[[5]](#references)</sup>
+
+安全模式：将调用限制为仅允许 `EntryPoint`，并在管理/自我管理流程（安装模块、更换验证器、升级）中使用 `msg.sender == address(this)`。<sup>[[2]](#references)[[5]](#references)</sup>
+
 ```solidity
 address public immutable entryPoint;
 
 function execute(address target, uint256 value, bytes calldata data) external {
-require(msg.sender == entryPoint, "not entryPoint");
-(bool ok,) = target.call{value: value}(data);
-require(ok, "exec failed");
+    require(msg.sender == entryPoint, "not entryPoint");
+    (bool ok,) = target.call{value: value}(data);
+    require(ok, "exec failed");
 }
 ```
-## 2) 未签名或未检查的 gas 字段 -> 费用耗尽
-如果签名验证只涵盖意图（`callData`），而不涵盖与 gas 相关的字段，bundler 或 frontrunner 就可以抬高费用并耗尽 ETH。签名载荷至少必须绑定以下字段：<sup>[[2]](#references)</sup>
+
+## <span class="translation-source-anchor" id="2-unsigned-or-unchecked-gas-fields---fee-drain"></span>2) Gas 字段未签名或未校验 → 手续费被耗尽
+如果签名验证只涵盖意图（`callData`），而未涵盖与 Gas 相关的字段，bundler 或抢先交易者就能抬高手续费并耗尽 ETH。签名载荷至少必须绑定以下内容：<sup>[[2]](#references)</sup>
 
 - `preVerificationGas`
 - `verificationGasLimit`
@@ -31,98 +35,106 @@ require(ok, "exec failed");
 - `maxFeePerGas`
 - `maxPriorityFeePerGas`
 
-防御模式：使用 `EntryPoint` 提供的 `userOpHash`（其中包含 gas 字段），和/或严格限制每个字段的上限。<sup>[[2]](#references)[[5]](#references)</sup>
+防御模式：使用 `EntryPoint` 提供的 `userOpHash`（其中包含 Gas 字段），和/或严格限制每个字段的取值。<sup>[[2]](#references)[[5]](#references)</sup>
+
 ```solidity
 function validateUserOp(UserOperation calldata op, bytes32 userOpHash, uint256)
-external
-returns (uint256)
+    external
+    returns (uint256)
 {
-require(_isApprovedCall(userOpHash, op.signature), "bad sig");
-return 0;
+    require(_isApprovedCall(userOpHash, op.signature), "bad sig");
+    return 0;
 }
 ```
-## 3) 有状态验证结果覆盖（bundle 语义）
-由于所有验证都会在任何执行之前运行，将验证结果存储在合约状态中是不安全的。同一 bundle 中的另一个 op 可能覆盖该状态，导致执行使用受攻击者影响的状态。<sup>[[2]](#references)</sup>
 
-避免在 `validateUserOp` 中写入 storage。如果无法避免，应使用 `userOpHash` 作为临时数据的键，并在使用后以确定性方式删除这些数据（优先采用无状态验证）。<sup>[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="3-stateful-validation-clobbering-bundle-semantics"></span>3) 有状态验证被覆盖（批次语义）
+由于所有验证都在任何执行开始前运行，将验证结果存入合约状态并不安全。同一批次中的另一项操作可能覆盖这些结果，导致执行时使用受攻击者影响的状态。<sup>[[2]](#references)</sup>
 
-## 4) ERC-1271 跨账户/跨链 replay（缺少 domain separation）
-`isValidSignature(bytes32 hash, bytes sig)` 必须将签名绑定到**当前合约**和**当前链**。如果基于 raw hash 进行恢复，签名可能在不同账户或链之间 replay。<sup>[[1]](#references)[[4]](#references)</sup>
+避免在 `validateUserOp` 中写入存储。如无法避免，应使用 `userOpHash` 为临时数据建立索引，并在使用后确定性地删除（最好采用无状态验证）。<sup>[[2]](#references)</sup>
 
-使用 EIP-712 typed data（domain 包含 `verifyingContract` 和 `chainId`），并在成功时返回准确的 ERC-1271 magic value `0x1626ba7e`。<sup>[[3]](#references)[[4]](#references)</sup>
+## <span class="translation-source-anchor" id="4-erc-1271-replay-across-accountschains-missing-domain-separation"></span>4) ERC-1271 在账户/链之间重放（缺少域分隔）
+`isValidSignature(bytes32 hash, bytes sig)` 必须将签名绑定到**此合约**和**此链**。对原始哈希进行恢复会导致签名在不同账户或链之间重放。<sup>[[1]](#references)[[4]](#references)</sup>
 
-## 5) 验证后 revert 不会退款
-一旦 `validateUserOp` 成功，即使执行随后 revert，费用也已被确认。攻击者可以反复提交会失败的 op，仍然从账户中收取费用。<sup>[[2]](#references)</sup>
+使用 EIP-712 类型化数据（域中包含 `verifyingContract` 和 `chainId`），并在成功时返回准确的 ERC-1271 魔术值 `0x1626ba7e`。<sup>[[3]](#references)[[4]](#references)</sup>
 
-对于 paymaster，在 `validateUserOp` 中从共享池支付、并在 `postOp` 中向用户收费的方式很脆弱，因为 `postOp` 可能 revert，且不会撤销之前的支付。在验证期间锁定资金（按用户使用 escrow/deposit），让 `postOp` 保持最小化且不发生 revert，并为最坏情况下的补偿路径设置足够的 `paymasterPostOpGasLimit` 预算。<sup>[[2]](#references)[[5]](#references)</sup>
+## <span class="translation-source-anchor" id="5-reverts-do-not-refund-after-validation"></span>5) 验证通过后，回滚不会退款
+一旦 `validateUserOp` 成功，即使后续执行回滚，手续费也已被扣定。攻击者可以反复提交必然失败的操作，并仍从账户收取手续费。<sup>[[2]](#references)</sup>
 
-## 6) Counterfactual 部署 / factory 假设
-第一个 `UserOperation` 通常携带 `initCode`，导致账户在验证期间通过 **factory** 部署。这条路径很容易被审计不足，因为它只会在首次使用时运行。<sup>[[5]](#references)</sup>
+对于 Paymaster，在 `validateUserOp` 中从共享资金池付款，再通过 `postOp` 向用户收费，这种做法很脆弱，因为 `postOp` 即使回滚也不会撤销付款。在验证期间锁定资金（按用户托管/存款），让 `postOp` 保持精简且不会回滚，并为最坏情况下的报销路径预留足够的 `paymasterPostOpGasLimit`。<sup>[[2]](#references)[[5]](#references)</sup>
 
-常见失败包括：<sup>[[5]](#references)</sup>
+## <span class="translation-source-anchor" id="6-counterfactual-deployment--factory-assumptions"></span>6) 反事实部署 / 工厂假设
+第一笔 `UserOperation` 通常会携带 `initCode`，使账户在验证期间通过**工厂**部署。由于这条路径只会在首次使用时运行，因此很容易审计不足。<sup>[[5]](#references)</sup>
 
-- factory/initializer 信任 `msg.sender == entryPoint`，但 ERC-4337 部署路径**不会**直接从 `EntryPoint` 调用 `initCode`。
-- salt、owner、validator 或 module 配置没有完全绑定到已签名的 intent，因此 frontrunner 可以抢先执行首次部署，并使用攻击者控制的设置占用 counterfactual address。
-- factory 不是幂等的，因此重复的首次使用流程会使 wallet 失效，而不是返回已创建的地址。
+常见问题包括：<sup>[[5]](#references)</sup>
 
-安全模式：根据已签名的部署参数重新计算预期 sender，使部署具有确定性（通常使用 `CREATE2`），并让初始化只能执行一次。<sup>[[5]](#references)</sup>
+- 工厂/初始化程序信任 `msg.sender == entryPoint`，但 ERC-4337 部署路径**不会**从 `EntryPoint` 直接调用 `initCode`。
+- 盐值、所有者、验证器或模块配置未完全绑定到签名意图，因此抢跑者可以抢先执行首次部署，并使用攻击者控制的设置占用反事实地址。
+- 工厂合约不具备幂等性，因此重复执行首次使用流程会使钱包无法使用，而不是返回已创建的地址。
+
+安全模式：根据已签名的部署参数重新计算预期发送方，使部署具有确定性（通常使用 `CREATE2`），并确保初始化仅执行一次。<sup>[[5]](#references)</sup>
+
 ```solidity
 bytes32 salt = keccak256(abi.encode(owner, validator, saltNonce));
 address predicted = Create2.computeAddress(salt, keccak256(initCode));
 require(predicted == sender, "bad sender");
 ```
-## 7) bundlers 拒绝的验证逻辑
-验证代码在本地测试中可能是正确的，但在真实 bundlers 中仍然无法使用。bundlers 会多次运行验证，并应在提交前执行经过 traced 的完整 bundle 验证。<sup>[[6]](#references)</sup>
 
-根据这些验证范围规则，以下模式很危险：<sup>[[6]](#references)</sup>
+## <span class="translation-source-anchor" id="7-validation-logic-that-bundlers-reject"></span>7) 验证逻辑被捆绑器拒绝
+验证代码在本地测试中可能完全正确，但在实际捆绑器中仍无法使用。捆绑器会多次运行验证，并应在提交前对完整交易包进行跟踪验证。<sup>[[6]](#references)</sup>
 
-- 依赖区块的 opcode，例如 `TIMESTAMP`、`NUMBER` 或 `BLOCKHASH`
-- 超出允许的 account/entity scope 的存储访问，或对存储执行无界迭代
-- 依赖允许验证范围之外可变状态的外部调用或 oracle 读取
+根据这些验证范围规则，以下模式存在风险：<sup>[[6]](#references)</sup>
 
-坏例子：
+- 依赖区块的操作码，例如 `TIMESTAMP`、`NUMBER` 或 `BLOCKHASH`
+- 访问允许的账户/实体范围之外的存储，或对存储进行无界迭代
+- 依赖允许的验证范围之外可变状态的外部调用或预言机读取
+
+错误示例：
+
 ```solidity
 function validateUserOp(UserOperation calldata op, bytes32 userOpHash, uint256)
-external
-returns (uint256)
+    external
+    returns (uint256)
 {
-require(block.timestamp < expiry, "expired");
-seen[userOpHash] = true; // stateful validation can be clobbered by another op
-require(oracle.isAllowed(op.sender), "oracle changed");
-return 0;
+    require(block.timestamp < expiry, "expired");
+    seen[userOpHash] = true; // stateful validation can be clobbered by another op
+    require(oracle.isAllowed(op.sender), "oracle changed");
+    return 0;
 }
 ```
-将 validation 视为确定性且有边界的 preflight 函数。如果必须使用共享状态或外部查询，请遵循 staked-entity 规则，并测试相同的 multi-pass bundler simulation path，而不只是进行 unit tests。<sup>[[6]](#references)</sup>
 
-## 8) ERC-7702 初始化 frontrun
-ERC-7702 为 EOA 提供了对 smart-account 代码的持久 delegation；该 delegation 不会以原子方式运行初始化。如果初始化可由外部调用，观察者就可以对其进行 frontrun，将自己设置为 owner。<sup>[[7]](#references)</sup>
+将验证视为确定性、范围受限的预检函数。如果必须访问共享状态或进行外部查询，请遵循质押实体规则，并测试相同的捆绑器多轮模拟流程，而不只是运行单元测试。<sup>[[6]](#references)</sup>
 
-Mitigation：要求初始化 calldata 获得 EOA 授权，并且只允许初始化一次。在 ERC-4337 EIP-7702 流程中，还应将调用者限制为 `EntryPoint.senderCreator()`。<sup>[[5]](#references)[[7]](#references)</sup>
+## <span class="translation-source-anchor" id="8-erc-7702-initialization-frontrun"></span>8) ERC-7702 初始化抢跑
+ERC-7702 为 EOA 提供了对智能账户代码的持久委托；但该委托不会原子化地执行初始化。如果初始化可由外部调用，观察者就能抢先执行初始化并将自己设为所有者。<sup>[[7]](#references)</sup>
+
+缓解措施：要求初始化调用数据获得 EOA 授权，并且只允许初始化一次。在 ERC-4337 EIP-7702 流程中，还要将调用方限制为 `EntryPoint.senderCreator()`。<sup>[[5]](#references)[[7]](#references)</sup>
+
 ```solidity
 function initialize(address newOwner, bytes calldata initSig) external {
-require(owner == address(0), "already inited");
-// Verify the EOA's signature over the complete initialization calldata.
-require(_isAuthorizedByEOA(newOwner, initSig), "bad init auth");
-owner = newOwner;
+    require(owner == address(0), "already inited");
+    // Verify the EOA's signature over the complete initialization calldata.
+    require(_isAuthorizedByEOA(newOwner, initSig), "bad init auth");
+    owner = newOwner;
 }
 ```
-## 合并前快速检查
-- 使用 `EntryPoint` 的 `userOpHash` 验证签名（绑定 gas 字段）。
-- 根据需要，将特权函数限制为仅允许 `EntryPoint` 和/或 `address(this)` 调用。
-- 保持 `validateUserOp` 无状态、确定性，并兼容 bundler 的模拟规则。
-- 对 ERC-1271 强制执行 EIP-712 domain separation，并在成功时返回 `0x1626ba7e`。
-- 保持 `postOp` 最小化、有界且不会 revert；在验证期间确保费用安全。
-- 单独测试第一条 `initCode` 路径：确定性部署、factory 行为幂等，以及一次性初始化。
-- 在发布前运行 bundler 的多轮验证和带 trace 的完整 bundle 检查。
-- 对于 ERC-7702，将初始化绑定到 EOA authorization，并且只允许执行一次；在 ERC-4337 流程中，将调用者限制为 `EntryPoint.senderCreator()`。
+
+## <span class="translation-source-anchor" id="quick-pre-merge-checks"></span>合并前快速检查
+- 使用 `EntryPoint` 的 `userOpHash` 验证签名（该哈希绑定了 gas 字段）。
+- 根据具体情况，将特权函数的调用方限制为 `EntryPoint` 和/或 `address(this)`。
+- 确保 `validateUserOp` 无状态、具有确定性，并兼容捆绑器模拟规则。
+- 为 ERC-1271 实施 EIP-712 域分隔，并在成功时返回 `0x1626ba7e`。
+- 确保 `postOp` 保持精简、范围受限且不会回滚；在验证期间确保费用安全。
+- 单独测试首次 `initCode` 路径：确定性部署、工厂行为幂等，以及初始化仅执行一次。
+- 上线前运行捆绑器的多轮验证，并对完整交易包进行跟踪检查。
+- 对于 ERC-7702，将初始化绑定到 EOA 授权，并且只允许执行一次；在 ERC-4337 流程中，将调用方限制为 `EntryPoint.senderCreator()`。
 
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
-- [1] [ERC1271 重放攻击 - 15+ 个团队受影响 (curiousapple)](https://paragraph.com/@curiousapple/fwlBuaAuGsWwLRPTLKxB)
-- [2] [ERC-4337 智能账户中的六个错误 (Trail of Bits)](https://blog.trailofbits.com/2026/03/11/six-mistakes-in-erc-4337-smart-accounts/)
-- [3] [ERC-1271：合约的标准签名验证方法](https://eips.ethereum.org/EIPS/eip-1271)
+- [1] [ERC1271 重放攻击——影响 15 个以上团队（curiousapple）](https://paragraph.com/@curiousapple/fwlBuaAuGsWwLRPTLKxB)
+- [2] [ERC-4337 智能账户中的六个常见错误（Trail of Bits）](https://blog.trailofbits.com/2026/03/11/six-mistakes-in-erc-4337-smart-accounts/)
+- [3] [ERC-1271：合约标准签名验证方法](https://eips.ethereum.org/EIPS/eip-1271)
 - [4] [EIP-712：类型化结构化数据的哈希与签名](https://eips.ethereum.org/EIPS/eip-712)
-- [5] [ERC-4337：使用 Alt Mempool 的账户抽象](https://eips.ethereum.org/EIPS/eip-4337)
+- [5] [ERC-4337：使用备用内存池的账户抽象](https://eips.ethereum.org/EIPS/eip-4337)
 - [6] [ERC-7562：账户抽象验证范围规则](https://eips.ethereum.org/EIPS/eip-7562)
 - [7] [EIP-7702：为 EOA 设置代码](https://eips.ethereum.org/EIPS/eip-7702)
 

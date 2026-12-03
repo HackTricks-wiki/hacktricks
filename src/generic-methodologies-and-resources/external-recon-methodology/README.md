@@ -64,7 +64,7 @@ bbot -t tesla.com -f subdomain-enum
 
 你也可以使用 [ASNLookup](https://asnlookup.com/) 查找组织的 IP 地址段；它提供有限的免费 API 配额。
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities"></span>**查找漏洞**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities"></span>**寻找漏洞**
 
 此时，我们已经知道**范围内的所有资产**，因此，如果获得授权，你可以对所有主机运行一些**漏洞扫描器**（Nessus、OpenVAS、[**Nuclei**](https://github.com/projectdiscovery/nuclei)）。\
 此外，你可以运行一些[**端口扫描**](../pentesting-network/index.html#discovering-hosts-from-the-outside)，**或者使用** Shodan、Censys 等服务， 或 ZoomEye **来查找**开放端口；**根据发现的情况，你应该**查阅本书，了解如何对可能运行的各种服务进行渗透测试。\
@@ -240,7 +240,7 @@ def fav_hash(url):
 - [https://www.domaintools.com/platform](https://www.domaintools.com/platform)
 - [https://docs.domaintools.com/dnsdb/](https://docs.domaintools.com/dnsdb/)
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-1"></span>**查找漏洞**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-1"></span>**寻找漏洞**
 
 检查是否存在[域名接管](../../pentesting-web/domain-subdomain-takeover.md#domain-takeover)的可能。也许某家公司**正在使用某个域名**，但**已经失去其所有权**。如果注册费用足够低，就把它注册下来，并通知该公司。
 
@@ -583,7 +583,7 @@ ffuf -w subdomains-top1million-5000.txt -u http://10.10.10.208 -H 'Origin: http:
 
 你可以通过监控 [**sublert** ](https://github.com/yassineaboukir/sublert/blob/master/sublert.py)记录的**证书透明度**日志，来**监控**某个域名是否创建了**新的子域名**。
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-2"></span>**查找漏洞**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-2"></span>**寻找漏洞**
 
 检查是否存在[**子域名接管**](../../pentesting-web/domain-subdomain-takeover.md#subdomain-takeover)。\
 如果**子域名**指向某个**S3 存储桶**，请[**检查权限**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)。
@@ -602,7 +602,7 @@ _请注意，有时子域名托管在客户端并不控制的 IP 上，因此不
 
 你还可以使用工具 [**hakip2host**](https://github.com/hakluke/hakip2host)，或通过 [**NetAPI**](https://netapi.com/lookup-ip/) 等在线反向 IP 查询服务，检查哪些域名指向某个特定 IP 地址。
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-3"></span>**查找漏洞**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-3"></span>**寻找漏洞**
 
 **对所有不属于 CDN 的 IP 执行端口扫描**（因为很可能在那里找不到任何有趣的东西）。在发现的运行服务中，你或许**能找到漏洞**。
 
@@ -648,7 +648,7 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 
 请记住，查找云资产时，不要只**查找 AWS 中的存储桶**。
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-4"></span>**查找漏洞**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-4"></span>**寻找漏洞**
 
 如果发现了**开放的存储桶或暴露在外的云函数**，就应该**访问它们**，看看它们能提供什么，以及是否能被滥用。
 
