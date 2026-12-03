@@ -252,6 +252,7 @@
     "src/pentesting-web/sql-injection/postgresql-injection/pl-pgsql-password-bruteforce.md": "98ed99a27e03f91c067b288a6a5ec1941773e1dc",
     "src/pentesting-web/sql-injection/postgresql-injection/rce-with-postgresql-languages.md": "386989b7aba16cf8c4608a8ce070e381b4f96a58",
     "src/pentesting-web/sql-injection/sqlmap/second-order-injection-sqlmap.md": "fbb8c010d57d405e13545b61047b5fa2a34e5f3d",
+    "src/pentesting-web/ssti-server-side-template-injection/README.md": "e86b580d03fdaead8d39892e9a5412ed8d453833",
     "src/pentesting-web/web-tool-wfuzz.md": "dc63aae6bb17136a1790976f5776f7ca64f3e3c3",
     "src/pentesting-web/web-vulnerabilities-methodology.md": "3ed2e5eec4aa89c5657d784244608070b10ab2f2",
     "src/pentesting-web/websocket-attacks.md": "ced3b2c5878db083283095d54ebdb6d4ebc74e0f",
