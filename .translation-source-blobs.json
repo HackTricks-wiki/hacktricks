@@ -223,6 +223,7 @@
     "src/pentesting-web/dapps-DecentralizedApplications.md": "a90b40f85283129206885bfad3e725fb3dfa99a1",
     "src/pentesting-web/deserialization/README.md": "208c04b9697de09084fb76f521b9e196b04f93af",
     "src/pentesting-web/deserialization/java-transformers-to-rutime-exec-payload.md": "7ce65e3fa5aa35c34e1a95522a9f1aeac56d5839",
+    "src/pentesting-web/deserialization/jndi-java-naming-and-directory-interface-and-log4shell.md": "387cc1c46142807f73f9994d7257a084239e68bc",
     "src/pentesting-web/deserialization/livewire-hydration-synthesizer-abuse.md": "784bd0333949515f6261f8e214f6ad15c7c91af5",
     "src/pentesting-web/deserialization/nodejs-proto-prototype-pollution/prototype-pollution-to-rce.md": "f5b117d6c5557175ebe1511e171d94e6d1b0f565",
     "src/pentesting-web/grpc-web-pentest.md": "12e9cb7e830008df7658426c8a94bf761efe900a",
