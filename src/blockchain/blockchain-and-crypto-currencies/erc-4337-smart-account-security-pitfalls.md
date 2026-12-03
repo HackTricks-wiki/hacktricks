@@ -1,29 +1,33 @@
-# ERC-4337 Smart Account Güvenlik Tuzakları
+# <span class="translation-source-anchor" id="erc-4337-smart-account-security-pitfalls"></span>ERC-4337 Akıllı Hesap Güvenliğinde Tuzaklar
 
 {{#include ../../banners/hacktricks-training.md}}
 
-ERC-4337 account abstraction, cüzdanları programlanabilir sistemlere dönüştürür. Temel akış, tüm bundle genelinde **validate-then-execute** şeklindedir: `EntryPoint`, herhangi birini çalıştırmadan önce her `UserOperation` öğesini doğrular.<sup>[[5]](#references)</sup> Bu sıralama, doğrulama izin verici, stateful olduğunda veya bundler simulation kurallarıyla tutarsız olduğunda fark edilmesi zor bir attack surface oluşturur.
+ERC-4337 hesap soyutlaması, cüzdanları programlanabilir sistemlere dönüştürür. Temel akış, tüm paket boyunca **önce doğrula, sonra yürüt** şeklindedir: `EntryPoint`, herhangi birini yürütmeden önce her `UserOperation` işlemini doğrular.<sup>[[5]](#references)</sup> Bu sıralama, doğrulamanın gevşek, durum bilgisi taşıyan veya bundler simülasyon kurallarıyla tutarsız olduğu durumlarda beklenmedik saldırı yüzeyleri oluşturur.
 
-## 1) Privileged functions için direct-call bypass
-`EntryPoint` (veya güvenilirliği doğrulanmış bir executor module) ile kısıtlanmamış, dışarıdan çağrılabilen herhangi bir `execute` (veya fon taşıyan) function, hesabı boşaltmak için doğrudan çağrılabilir.<sup>[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="1-direct-call-bypass-of-privileged-functions"></span>1) Ayrıcalıklı işlevlerin doğrudan çağrıyla aşılması
+Harici olarak çağrılabilen ve `EntryPoint` (veya denetlenmiş bir yürütücü modülü) ile sınırlandırılmamış herhangi bir `execute` (ya da fon taşıma) işlevi, hesabı boşaltmak için doğrudan çağrılabilir.<sup>[[2]](#references)</sup>
+
 ```solidity
 function execute(address target, uint256 value, bytes calldata data) external {
-(bool ok,) = target.call{value: value}(data);
-require(ok, "exec failed");
+    (bool ok,) = target.call{value: value}(data);
+    require(ok, "exec failed");
 }
 ```
-Güvenli pattern: `EntryPoint` ile sınırlandırın ve admin/self-management akışları (modül yükleme, validator değişiklikleri, upgrade'ler) için `msg.sender == address(this)` kullanın.<sup>[[2]](#references)[[5]](#references)</sup>
+
+Güvenli yaklaşım: `EntryPoint` ile sınırlandırın ve yönetim/kendi kendini yönetme akışlarında (modül yükleme, doğrulayıcı değişiklikleri, yükseltmeler) `msg.sender == address(this)` kullanın.<sup>[[2]](#references)[[5]](#references)</sup>
+
 ```solidity
 address public immutable entryPoint;
 
 function execute(address target, uint256 value, bytes calldata data) external {
-require(msg.sender == entryPoint, "not entryPoint");
-(bool ok,) = target.call{value: value}(data);
-require(ok, "exec failed");
+    require(msg.sender == entryPoint, "not entryPoint");
+    (bool ok,) = target.call{value: value}(data);
+    require(ok, "exec failed");
 }
 ```
-## 2) İmzalanmamış veya doğrulanmamış gas alanları -> fee drain
-Signature validation yalnızca intent'i (`callData`) kapsıyorsa, bir bundler veya frontrunner ücretleri artırarak ETH drain edebilir. İmzalanan payload en azından şunları bağlamalıdır:<sup>[[2]](#references)</sup>
+
+## <span class="translation-source-anchor" id="2-unsigned-or-unchecked-gas-fields---fee-drain"></span>2) İmzalanmamış veya denetlenmemiş gas alanları -> ücretlerin boşaltılması
+İmza doğrulaması yalnızca niyeti (`callData`) kapsıyor, gas ile ilgili alanları kapsamıyorsa bir bundler veya önden işlem yapan kişi ücretleri artırıp ETH'yi boşaltabilir. İmzalı yük en azından şunları bağlamalıdır:<sup>[[2]](#references)</sup>
 
 - `preVerificationGas`
 - `verificationGasLimit`
@@ -31,99 +35,107 @@ Signature validation yalnızca intent'i (`callData`) kapsıyorsa, bir bundler ve
 - `maxFeePerGas`
 - `maxPriorityFeePerGas`
 
-Defensive pattern: gas alanlarını da içeren `EntryPoint` tarafından sağlanan `userOpHash` değerini kullanın ve/veya her alan için kesin bir üst sınır belirleyin.<sup>[[2]](#references)[[5]](#references)</sup>
+Savunmacı yaklaşım: `EntryPoint` tarafından sağlanan `userOpHash` değerini (gas alanlarını içerir) kullanın ve/veya her alanı kesin biçimde sınırlandırın.<sup>[[2]](#references)[[5]](#references)</sup>
+
 ```solidity
 function validateUserOp(UserOperation calldata op, bytes32 userOpHash, uint256)
-external
-returns (uint256)
+    external
+    returns (uint256)
 {
-require(_isApprovedCall(userOpHash, op.signature), "bad sig");
-return 0;
+    require(_isApprovedCall(userOpHash, op.signature), "bad sig");
+    return 0;
 }
 ```
-## 3) Stateful validation clobbering (bundle semantics)
-Tüm doğrulamalar herhangi bir execution işleminden önce çalıştığından, doğrulama sonuçlarını contract state içinde saklamak güvenli değildir. Aynı bundle içindeki başka bir op bunu üzerine yazarak execution işleminizin attacker-controlled state kullanmasına neden olabilir.<sup>[[2]](#references)</sup>
 
-`validateUserOp` içinde storage'a yazmaktan kaçının. Kaçınılmazsa geçici verileri `userOpHash` ile anahtarlayın ve kullanım sonrasında deterministik olarak silin (stateless validation tercih edilir).<sup>[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="3-stateful-validation-clobbering-bundle-semantics"></span>3) Durum bilgisi taşıyan doğrulama verisinin ezilmesi (paket semantiği)
+Tüm doğrulamalar herhangi bir yürütme başlamadan önce yapıldığından, doğrulama sonuçlarını sözleşme durumunda saklamak güvenli değildir. Aynı paketteki başka bir işlem bu verinin üzerine yazabilir ve yürütmenin saldırganın etkilediği durumu kullanmasına yol açabilir.<sup>[[2]](#references)</sup>
 
-## 4) ERC-1271 replay across accounts/chains (missing domain separation)
-`isValidSignature(bytes32 hash, bytes sig)`, imzaları **bu contract** ve **bu chain** ile ilişkilendirmelidir. Ham bir hash üzerinden recovery yapmak, imzaların hesaplar veya chain'ler arasında replay edilmesine olanak tanır.<sup>[[1]](#references)[[4]](#references)</sup>
+`validateUserOp` içinde depolamaya yazmaktan kaçının. Kaçınılmazsa, geçici verileri `userOpHash` ile anahtarlayın ve kullanımdan sonra belirlenimci biçimde silin (durumsuz doğrulamayı tercih edin).<sup>[[2]](#references)</sup>
 
-EIP-712 typed data kullanın (`verifyingContract` ve `chainId` alanlarını içeren domain) ve başarılı durumda tam ERC-1271 magic value olan `0x1626ba7e` değerini döndürün.<sup>[[3]](#references)[[4]](#references)</sup>
+## <span class="translation-source-anchor" id="4-erc-1271-replay-across-accountschains-missing-domain-separation"></span>4) ERC-1271 imzalarının hesaplar/zincirler arasında yeniden oynatılması (alan ayrımının eksikliği)
+`isValidSignature(bytes32 hash, bytes sig)`, imzaları **bu sözleşmeye** ve **bu zincire** bağlamalıdır. Ham bir hash üzerinden kurtarma yapmak, imzaların hesaplar veya zincirler arasında yeniden oynatılmasına olanak tanır.<sup>[[1]](#references)[[4]](#references)</sup>
 
-## 5) Reverts do not refund after validation
-`validateUserOp` başarılı olduktan sonra execution daha sonra revert etse bile ücretler kesinleşmiş olur. Attackers, başarısız olacak op'leri tekrar tekrar submit ederek hesaptan ücret almaya devam edebilir.<sup>[[2]](#references)</sup>
+EIP-712 türlendirilmiş veriyi kullanın (alan adı `verifyingContract` ve `chainId` içerir) ve başarılı olduğunda tam ERC-1271 sihirli değeri olan `0x1626ba7e` değerini döndürün.<sup>[[3]](#references)[[4]](#references)</sup>
 
-Paymasters açısından, `validateUserOp` içinde ortak bir pool'dan ödeme yapmak ve kullanıcıları `postOp` içinde ücretlendirmek, `postOp` işleminin ödemeyi geri almadan revert edebilmesi nedeniyle güvenilir değildir. Fonları validation sırasında güvence altına alın (kullanıcı başına escrow/deposit), `postOp` işlemini minimal ve revert etmeyecek şekilde tutun ve en kötü durumdaki reimbursement path için `paymasterPostOpGasLimit` bütçesi ayırın.<sup>[[2]](#references)[[5]](#references)</sup>
+## <span class="translation-source-anchor" id="5-reverts-do-not-refund-after-validation"></span>5) Geri alma, doğrulama sonrasında ücretleri iade etmez
+`validateUserOp` başarılı olduğunda, yürütme daha sonra geri alınsa bile ücretler tahakkuk eder. Saldırganlar başarısız olacak işlemleri tekrar tekrar gönderebilir ve yine de hesaptan ücret tahsil edebilir.<sup>[[2]](#references)</sup>
 
-## 6) Counterfactual deployment / factory assumptions
-İlk `UserOperation` çoğu zaman `initCode` içerir; bu da validation sırasında hesabın bir **factory** aracılığıyla deploy edilmesine neden olur. Yalnızca ilk kullanımda çalıştığından bu path'in denetimi kolayca yetersiz kalabilir.<sup>[[5]](#references)</sup>
+Paymaster'lar için, `validateUserOp` içinde ortak bir havuzdan ödeme yapmak ve kullanıcılardan `postOp` içinde ücret almak kırılgandır; çünkü `postOp`, ödemeyi geri almadan geri alınabilir. Doğrulama sırasında fonları güvenceye alın (kullanıcı başına emanet/depozito), `postOp` işlevini asgari düzeyde ve geri alınmayacak şekilde tutun; en kötü durumdaki geri ödeme yolu için `paymasterPostOpGasLimit` bütçesi ayırın.<sup>[[2]](#references)[[5]](#references)</sup>
+
+## <span class="translation-source-anchor" id="6-counterfactual-deployment--factory-assumptions"></span>6) Karşıolgusal dağıtım / factory varsayımları
+İlk `UserOperation` çoğunlukla `initCode` taşır; bu kod, doğrulama sırasında hesabın bir **factory** aracılığıyla dağıtılmasına neden olur. Bu yol, yalnızca ilk kullanımda çalıştığı için kolayca yetersiz denetlenebilir.<sup>[[5]](#references)</sup>
 
 Yaygın hatalar şunlardır:<sup>[[5]](#references)</sup>
 
-- Factory/initializer, `msg.sender == entryPoint` koşuluna güvenir; ancak ERC-4337 deployment path'i `initCode`'u doğrudan `EntryPoint` üzerinden çağırmaz.
-- Salt, owner, validator veya module yapılandırması signed intent'e tamamen bağlanmamıştır; bu nedenle bir frontrunner ilk deployment için yarışabilir ve counterfactual address'i attacker-controlled ayarlarla kullanılamaz hale getirebilir.
-- Factory non-idempotent'tır; bu nedenle tekrarlanan bir first-use flow, zaten oluşturulmuş adresi döndürmek yerine wallet'ı kullanılamaz hale getirir.
+- Factory/başlatıcı, `msg.sender == entryPoint` koşuluna güvenir; ancak ERC-4337 dağıtım yolu `initCode` öğesini doğrudan `EntryPoint` üzerinden çağır**maz** .
+- Tuz, sahip, doğrulayıcı veya modül yapılandırması imzalı niyete bütünüyle bağlanmadığından, önden işlem yapan biri ilk dağıtımda yarışa girip karşıolgusal adresi saldırganın denetimindeki ayarlarla kullanılamaz hâle getirebilir.
+- Fabrika idempotent değildir; bu nedenle ilk kullanım akışının tekrarlanması, önceden oluşturulmuş adresi döndürmek yerine cüzdanı çalışamaz hâle getirir.
 
-Güvenli pattern: beklenen sender'ı signed deployment parameters üzerinden yeniden hesaplayın, deployment'ı deterministik hale getirin (genellikle `CREATE2`) ve initialization işlemini one-shot yapın.<sup>[[5]](#references)</sup>
+Güvenli yaklaşım: imzalı dağıtım parametrelerinden beklenen göndericiyi yeniden hesaplayın, dağıtımı deterministik hâle getirin (genellikle `CREATE2`) ve başlatmanın yalnızca bir kez yapılmasını sağlayın.<sup>[[5]](#references)</sup>
+
 ```solidity
 bytes32 salt = keccak256(abi.encode(owner, validator, saltNonce));
 address predicted = Create2.computeAddress(salt, keccak256(initCode));
 require(predicted == sender, "bad sender");
 ```
-## 7) Bundlers'ın reddettiği validation mantığı
-Validation kodu yerel testlerde doğru olabilir, ancak gerçek bundlers ortamında yine de kullanılamaz olabilir. Bundlers validation işlemini birden çok kez çalıştırır ve gönderimden önce traced full-bundle validation gerçekleştirmelidir.<sup>[[6]](#references)</sup>
 
-Bu validation-scope kuralları kapsamında aşağıdaki kalıplar tehlikelidir:<sup>[[6]](#references)</sup>
+## <span class="translation-source-anchor" id="7-validation-logic-that-bundlers-reject"></span>7) Doğrulama mantığının bundler'lar tarafından reddedilmesi
+Doğrulama kodu yerel testlerde doğru çalışsa bile gerçek bundler'larda kullanılamaz olabilir. Bundler'lar doğrulamayı birden fazla kez çalıştırır ve gönderimden önce izlemeli, tam paket doğrulaması yapmalıdır.<sup>[[6]](#references)</sup>
 
-- `TIMESTAMP`, `NUMBER` veya `BLOCKHASH` gibi block-dependent opcode'lar
-- İzin verilen account/entity scope dışındaki storage erişimi veya storage üzerinde sınırlandırılmamış iteration
-- İzin verilen validation scope dışındaki mutable state'e bağlı external call'lar veya oracle read'leri
+Bu doğrulama kapsamı kuralları uyarınca aşağıdaki örüntüler tehlikelidir:<sup>[[6]](#references)</sup>
+
+- Bloka bağlı opcode'lar: `TIMESTAMP`, `NUMBER` veya `BLOCKHASH`
+- İzin verilen hesap/varlık kapsamı dışındaki depolama erişimi veya depolama üzerinde sınırlandırılmamış yineleme
+- İzin verilen doğrulama kapsamı dışındaki değiştirilebilir duruma bağlı harici çağrılar veya oracle okumaları
 
 Kötü örnek:
+
 ```solidity
 function validateUserOp(UserOperation calldata op, bytes32 userOpHash, uint256)
-external
-returns (uint256)
+    external
+    returns (uint256)
 {
-require(block.timestamp < expiry, "expired");
-seen[userOpHash] = true; // stateful validation can be clobbered by another op
-require(oracle.isAllowed(op.sender), "oracle changed");
-return 0;
+    require(block.timestamp < expiry, "expired");
+    seen[userOpHash] = true; // stateful validation can be clobbered by another op
+    require(oracle.isAllowed(op.sender), "oracle changed");
+    return 0;
 }
 ```
-Validation'ı deterministik ve sınırlandırılmış bir preflight işlevi olarak ele alın. Paylaşılan state veya harici lookup'lar gerekli ise staked-entity kurallarını izleyin ve yalnızca unit test'leri değil, aynı çok geçişli bundler simulation path'ini de test edin.<sup>[[6]](#references)</sup>
 
-## 8) ERC-7702 initialization frontrun
-ERC-7702, bir EOA'ya smart-account koduna kalıcı delegation verir; delegation initialization'ı atomik olarak çalıştırmaz. Initialization harici olarak çağrılabiliyorsa bir gözlemci bunu front-run ederek kendisini owner olarak ayarlayabilir.<sup>[[7]](#references)</sup>
+Doğrulamayı deterministik ve sınırlandırılmış bir ön kontrol işlevi olarak ele alın. Paylaşılan durum veya harici sorgular gerekliyse, paylaştırılmış varlık kurallarına uyun ve yalnızca birim testlerini değil, bundler'ın aynı çok geçişli simülasyon yolunu da test edin.<sup>[[6]](#references)</sup>
 
-Mitigation: initialization calldata'nın EOA tarafından authorize edilmesini zorunlu kılın ve initialization'a yalnızca bir kez izin verin. ERC-4337 EIP-7702 flow'unda ayrıca caller'ı `EntryPoint.senderCreator()` ile sınırlandırın.<sup>[[5]](#references)[[7]](#references)</sup>
+## <span class="translation-source-anchor" id="8-erc-7702-initialization-frontrun"></span>8) ERC-7702 başlatma işleminin önden çalıştırılması
+ERC-7702, bir EOA'ya akıllı hesap koduna kalıcı bir delegasyon verir; bu delegasyon başlatmayı atomik olarak çalıştırmaz. Başlatma harici çağrılara açıksa, işlemleri izleyen biri başlatma işlemini önden çalıştırıp kendisini sahip olarak ayarlayabilir.<sup>[[7]](#references)</sup>
+
+Önlem: başlatma çağrı verisinin EOA tarafından yetkilendirilmesini zorunlu kılın ve başlatmaya yalnızca bir kez izin verin. ERC-4337 EIP-7702 akışında çağıranı ayrıca `EntryPoint.senderCreator()` ile kısıtlayın.<sup>[[5]](#references)[[7]](#references)</sup>
+
 ```solidity
 function initialize(address newOwner, bytes calldata initSig) external {
-require(owner == address(0), "already inited");
-// Verify the EOA's signature over the complete initialization calldata.
-require(_isAuthorizedByEOA(newOwner, initSig), "bad init auth");
-owner = newOwner;
+    require(owner == address(0), "already inited");
+    // Verify the EOA's signature over the complete initialization calldata.
+    require(_isAuthorizedByEOA(newOwner, initSig), "bad init auth");
+    owner = newOwner;
 }
 ```
-## Hızlı merge öncesi kontroller
-- `EntryPoint`'in `userOpHash` değerini kullanarak imzaları doğrulayın (gas alanlarını bağlar).
-- Ayrıcalıklı işlevleri uygun şekilde `EntryPoint` ve/veya `address(this)` ile sınırlandırın.
-- `validateUserOp` işlevini stateless, deterministik ve bundler simulation kurallarıyla uyumlu tutun.
-- ERC-1271 için EIP-712 domain separation uygulayın ve başarılı durumda `0x1626ba7e` döndürün.
-- `postOp` işlevini minimal, sınırlandırılmış ve revert etmeyecek şekilde tutun; validation sırasında ücretleri güvence altına alın.
-- İlk `initCode` yolunu ayrı olarak test edin: deterministik deployment, idempotent factory davranışı ve tek seferlik initialization.
-- Yayına almadan önce bundler'ın multi-pass validation işlemini ve trace edilmiş full-bundle kontrolünü çalıştırın.
-- ERC-7702 için init işlemini EOA authorization'a bağlayın ve yalnızca bir kez çalışmasına izin verin; ERC-4337 akışlarında caller'ı `EntryPoint.senderCreator()` ile sınırlandırın.
+
+## <span class="translation-source-anchor" id="quick-pre-merge-checks"></span>Birleştirme öncesi hızlı kontroller
+- İmzaları `EntryPoint`'in `userOpHash` değeriyle doğrulayın (gaz alanlarını bağlar).
+- Ayrıcalıklı işlevleri uygun şekilde yalnızca `EntryPoint` ve/veya `address(this)` için kullanılabilir hâle getirin.
+- `validateUserOp` işlevini durumsuz, deterministik ve bundler simülasyon kurallarıyla uyumlu tutun.
+- ERC-1271 için EIP-712 etki alanı ayrımını zorunlu kılın ve başarı durumunda `0x1626ba7e` döndürün.
+- `postOp` işlevini asgari düzeyde, sınırlandırılmış ve geri döndürme yapmayacak şekilde tutun; ücretleri doğrulama sırasında güvenceye alın.
+- İlk `initCode` yolunu ayrı olarak test edin: deterministik dağıtım, idempotent fabrika davranışı ve yalnızca bir kez başlatma.
+- Ürünü yayımlamadan önce bundler'ın çok geçişli doğrulamasını ve izlemeli tam paket kontrolünü çalıştırın.
+- ERC-7702 için başlatmayı EOA yetkilendirmesine bağlayın ve yalnızca bir kez yapılmasına izin verin; ERC-4337 akışlarında çağıranı `EntryPoint.senderCreator()` ile kısıtlayın.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [ERC1271 Replay - 15+ Etkilenen Ekip (curiousapple)](https://paragraph.com/@curiousapple/fwlBuaAuGsWwLRPTLKxB)
-- [2] [ERC-4337 smart account'larında altı hata (Trail of Bits)](https://blog.trailofbits.com/2026/03/11/six-mistakes-in-erc-4337-smart-accounts/)
-- [3] [ERC-1271: Contract'lar için Standard Signature Validation Method](https://eips.ethereum.org/EIPS/eip-1271)
-- [4] [EIP-712: Typed structured data hashing and signing](https://eips.ethereum.org/EIPS/eip-712)
-- [5] [ERC-4337: Alt Mempool Kullanarak Account Abstraction](https://eips.ethereum.org/EIPS/eip-4337)
-- [6] [ERC-7562: Account Abstraction Validation Scope Rules](https://eips.ethereum.org/EIPS/eip-7562)
-- [7] [EIP-7702: EOA'lar için Code Ayarlama](https://eips.ethereum.org/EIPS/eip-7702)
+- [1] [ERC1271 Tekrar Saldırısı - 15'ten Fazla Ekip Etkilendi (curiousapple)](https://paragraph.com/@curiousapple/fwlBuaAuGsWwLRPTLKxB)
+- [2] [ERC-4337 akıllı hesaplarında altı hata (Trail of Bits)](https://blog.trailofbits.com/2026/03/11/six-mistakes-in-erc-4337-smart-accounts/)
+- [3] [ERC-1271: Sözleşmeler için Standart İmza Doğrulama Yöntemi](https://eips.ethereum.org/EIPS/eip-1271)
+- [4] [EIP-712: Türlenmiş yapılandırılmış verilerin karma değerini oluşturma ve imzalama](https://eips.ethereum.org/EIPS/eip-712)
+- [5] [ERC-4337: Alternatif Mempool Kullanarak Hesap Soyutlama](https://eips.ethereum.org/EIPS/eip-4337)
+- [6] [ERC-7562: Hesap Soyutlama Doğrulama Kapsamı Kuralları](https://eips.ethereum.org/EIPS/eip-7562)
+- [7] [EIP-7702: EOA'lar için Kod Belirleme](https://eips.ethereum.org/EIPS/eip-7702)
 
 {{#include ../../banners/hacktricks-training.md}}

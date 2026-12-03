@@ -1,40 +1,40 @@
-# Harici Keşif Metodolojisi
+# <span class="translation-source-anchor" id="external-recon-methodology"></span>Harici Keşif Metodolojisi
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Varlıkların keşfi
+## <span class="translation-source-anchor" id="assets-discoveries"></span>Varlık keşifleri
 
-Ek OSINT ve web keşif projelerinin kategorilere ayrılmış listesi için [Third-Party Tools and Resources](../third-party-tools-and-resources.md#osint) bölümüne bakın.
+Ek OSINT ve web keşif projelerinin kategorilere ayrılmış listesi için [Üçüncü Taraf Araçlar ve Kaynaklar](../third-party-tools-and-resources.md#osint) bölümüne bakın.
 
-> Bir şirkete ait her şeyin kapsam dahilinde olduğu söylendi ve bu şirketin gerçekte nelerin sahibi olduğunu öğrenmek istiyorsunuz.
+> Bir şirkete ait her şeyin kapsamda olduğu söylendi ve bu şirketin gerçekte nelerin sahibi olduğunu öğrenmek istiyorsunuz.
 
 Bu aşamanın amacı, **ana şirketin sahip olduğu tüm şirketleri** ve ardından bu şirketlerin tüm **varlıklarını** bulmaktır. Bunu yapmak için:<sup>[[1]](#references)</sup>
 
-1. Ana şirketin satın aldığı şirketleri bulun; böylece kapsam dahilindeki şirketleri belirleyebilirsiniz.
-2. Her şirketin ASN’sini (varsa) bulun; böylece her şirketin sahip olduğu IP aralıklarını belirleyebilirsiniz.
-3. İlk şirketle ilişkili diğer kayıtları (kuruluş adları, domain’ler...) aramak için reverse whois sorgularını kullanın (bu işlem özyinelemeli olarak yapılabilir).
-4. Diğer varlıkları aramak için shodan `org`ve `ssl`filtreleri gibi başka teknikleri kullanın (`ssl` hilesi özyinelemeli olarak uygulanabilir).
+1. Ana şirketin satın almalarını bulun; bu, kapsam içindeki şirketleri belirlememizi sağlayacaktır.
+2. Her şirketin ASN'sini (varsa) bulun; bu, her şirketin sahip olduğu IP aralıklarını belirlememizi sağlayacaktır.
+3. İlk kayıtla ilişkili diğer kayıtları (kuruluş adları, alan adları...) bulmak için ters whois sorgularını kullanın (bu işlem özyinelemeli olarak yapılabilir).
+4. Diğer varlıkları bulmak için shodan `org` ve `ssl` filtreleri gibi başka teknikler kullanın (`ssl` yöntemi özyinelemeli olarak uygulanabilir).
 
-Çözümlenen alt domain’lerden HTTP taramasına ve port keşfine geçiş için [Pentesting Methodology](../pentesting-methodology.md#11-modern-recon-pipeline) bölümüne bakın.
+Çözümlenmiş alt alan adlarından HTTP taramasına ve bağlantı noktası keşfine geçişin aşamalı süreci için [Sızma Testi Metodolojisi](../pentesting-methodology.md#11-modern-recon-pipeline) bölümüne bakın.
 
-### **Satın almalar**
+### <span class="translation-source-anchor" id="acquisitions"></span>**Satın Almalar**
 
 Öncelikle, **ana şirketin sahip olduğu diğer şirketleri** öğrenmemiz gerekiyor.\
-Bunun bir yolu, [https://www.crunchbase.com/](https://www.crunchbase.com) adresini ziyaret edip **ana şirketi aramak** ve "**acquisitions**" bölümüne **tıklamaktır**. Burada ana şirketin satın aldığı diğer şirketleri görebilirsiniz.\
-Diğer bir seçenek, ana şirketin **Wikipedia** sayfasını ziyaret edip **acquisitions** bölümünü aramaktır.\
-Halka açık şirketler için **SEC/EDGAR filings** sayfalarını, **investor relations** sayfalarını veya yerel şirket kayıtlarını (ör. Birleşik Krallık’taki **Companies House**) kontrol edin.\
-Küresel şirket ağaçları ve bağlı şirketler için **OpenCorporates** ([https://opencorporates.com/](https://opencorporates.com/)) ve **GLEIF LEI** veritabanını ([https://www.gleif.org/](https://www.gleif.org/)) deneyin.
+Bir seçenek de [https://www.crunchbase.com/](https://www.crunchbase.com) adresini ziyaret etmek, **ana şirketi** **aramak** ve "**satın almalar** " seçeneğine **tıklamaktır**. Burada ana şirketin satın aldığı diğer şirketleri görebilirsiniz.\
+Diğer bir seçenek de ana şirketin **Wikipedia** sayfasını ziyaret edip **satın almalar** ifadesini aramaktır.\
+Halka açık şirketler için **SEC/EDGAR bildirimlerini**, **yatırımcı ilişkileri** sayfalarını veya yerel şirket sicillerini (ör. Birleşik Krallık'taki **Companies House** ) kontrol edin.\
+Küresel şirket ağaçları ve iştirakler için **OpenCorporates** ([https://opencorporates.com/](https://opencorporates.com/)) ve **GLEIF LEI** veri tabanını ([https://www.gleif.org/](https://www.gleif.org/)) deneyin.
 
-> Tamam, bu noktada kapsam dahilindeki tüm şirketleri biliyor olmalısınız. Şimdi varlıklarını nasıl bulacağımıza bakalım.
+> Tamam, bu noktada kapsam içindeki tüm şirketleri biliyor olmalısınız. Şimdi varlıklarını nasıl bulacağımıza bakalım.
 
-### **ASN’ler**
+### <span class="translation-source-anchor" id="asns"></span>**ASN'ler**
 
-Otonom sistem numarası (**ASN**), **Internet Assigned Numbers Authority (IANA)** tarafından bir **otonom sisteme** (AS) atanan **benzersiz bir numaradır**.\
-Bir **AS**, harici ağlara erişim için açıkça tanımlanmış bir politikaya sahip **IP adresi bloklarından** oluşur ve tek bir kuruluş tarafından yönetilir; ancak birden fazla operatörden oluşabilir.
+Bir otonom sistem numarası (**ASN**), **İnternet Tahsisli Sayılar Otoritesi (IANA)** tarafından bir **otonom sisteme** (AS) atanan **benzersiz bir numaradır** .\
+Bir **AS** , dış ağlara erişim için açıkça tanımlanmış bir politikası olan ve tek bir kuruluş tarafından yönetilen **IP adresi** **bloklarından** oluşur; ancak birden fazla operatörden meydana gelebilir.
 
-Şirketin **IP aralıklarını** bulmak için şirkete atanmış herhangi bir **ASN** olup olmadığını öğrenmek önemlidir. **Kapsam** dahilindeki tüm **host’lara** karşı bir **güvenlik açığı testi** yapmak ve bu IP’lerin içindeki **domain’leri aramak** faydalı olacaktır.\
-[**https://bgp.he.net/**](https://bgp.he.net) **veya** [**https://ipinfo.io/**](https://ipinfo.io/) adreslerinde şirket **adına**, **IP’ye** ya da **domain’e** göre **arama** yapabilirsiniz.\
-**Şirketin bulunduğu bölgeye bağlı olarak, daha fazla veri toplamak için şu bağlantılar yararlı olabilir:** [**AFRINIC**](https://www.afrinic.net) **(Afrika),** [**Arin**](https://www.arin.net/about/welcome/region/)**(Kuzey Amerika),** [**APNIC**](https://www.apnic.net) **(Asya),** [**LACNIC**](https://www.lacnic.net) **(Latin Amerika),** [**RIPE NCC**](https://www.ripe.net) **(Avrupa). Her durumda, muhtemelen tüm** yararlı bilgiler **(IP aralıkları ve Whois)** zaten ilk bağlantıda bulunur.
+Şirketin **herhangi bir ASN atayıp atamadığını** öğrenerek **IP aralıklarını** bulmak ilginçtir. **Güvenlik açığı testi** yaparak **ana bilgisayarların** tümüne karşı, kapsam içinde yer alan **kapsam** içinde ve bu IP'lerdeki **alan adlarını arayın** .\
+Şirket adı, IP veya alan adıyla [https://bgp.he.net/](https://bgp.he.net) ya da [https://ipinfo.io/](https://ipinfo.io/) içinde arama yapabilirsiniz.\
+**Şirketin bulunduğu bölgeye bağlı olarak, daha fazla veri toplamak için şu bağlantılar yararlı olabilir:** [**AFRINIC**](https://www.afrinic.net) **(Afrika),** [**Arin**](https://www.arin.net/about/welcome/region/)**(Kuzey Amerika),** [**APNIC**](https://www.apnic.net) **(Asya),** [**LACNIC**](https://www.lacnic.net) **(Latin Amerika),** [**RIPE NCC**](https://www.ripe.net) **(Avrupa). Her neyse, muhtemelen tüm** yararlı bilgiler **(IP aralıkları ve Whois)** ilk bağlantıda zaten yer alıyor.
 
 ```bash
 #You can try "automate" this with amass, but it's not very recommended
@@ -42,7 +42,8 @@ amass intel -org tesla
 amass intel -asn 8911,50313,394161
 ```
 
-Ayrıca, [**BBOT**](https://github.com/blacklanternsecurity/bbot)**'un** enumeration'ı tarama sonunda ASN'leri otomatik olarak toplar ve özetler.
+Ayrıca, [**BBOT**](https://github.com/blacklanternsecurity/bbot)**'un** 
+ sayım işlemi, taramanın sonunda ASN'leri otomatik olarak bir araya getirip özetler.
 
 ```bash
 bbot -t tesla.com -f subdomain-enum
@@ -61,25 +62,25 @@ bbot -t tesla.com -f subdomain-enum
 
 ```
 
-Ayrıca [ASNLookup](https://asnlookup.com/) kullanarak bir kuruluşun IP aralıklarını bulabilirsiniz; sınırlı bir ücretsiz API katmanı sunar.
+Bir kuruluşun IP aralıklarını, sınırlı ücretsiz API kullanım kotası sunan [ASNLookup](https://asnlookup.com/) aracılığıyla da bulabilirsiniz.
 
-### **Güvenlik açıklarını arama**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities"></span>**Güvenlik açıklarını arama**
 
-Bu noktada **kapsamdaki tüm varlıkları biliyoruz**; bu nedenle izin veriliyorsa tüm hostlarda bir **vulnerability scanner** (Nessus, OpenVAS, [**Nuclei**](https://github.com/projectdiscovery/nuclei)) çalıştırabilirsiniz.\
-Ayrıca [**port scans**](../pentesting-network/index.html#discovering-hosts-from-the-outside) başlatabilir **veya Shodan, Censys ya da ZoomEye gibi hizmetleri kullanarak** açık portları **bulabilirsiniz. Bulduklarınıza bağlı olarak, çalışan çeşitli olası hizmetlere nasıl pentest uygulanacağını öğrenmek için** bu kitaba göz atmalısınız.\
-**Ayrıca, bazı varsayılan kullanıcı adı ve** parola **listeleri hazırlayıp [https://github.com/x90skysn3k/brutespray](https://github.com/x90skysn3k/brutespray) ile hizmetlere** bruteforce **uygulayabileceğinizi belirtmekte fayda var.**
+Bu noktada **kapsam içindeki tüm varlıkları** biliyoruz; dolayısıyla izniniz varsa tüm ana makinelerde bir **güvenlik açığı tarayıcısı** (Nessus, OpenVAS, [**Nuclei**](https://github.com/projectdiscovery/nuclei)) çalıştırabilirsiniz.\
+Ayrıca, bazı [**bağlantı noktası taramaları**](../pentesting-network/index.html#discovering-hosts-from-the-outside) yapabilir **veya** Shodan, Censys, gibi hizmetleri kullanabilirsiniz; ya da ZoomEye **açık bağlantı noktalarını bulmak için** kullanılabilir. **Bulduklarınıza bağlı olarak, çalışan çeşitli olası hizmetlerin sızma testinin nasıl yapılacağına dair bilgi edinmek için** bu kitaba göz atmalısınız.\
+**Ayrıca, bazı varsayılan kullanıcı adı** ve **parola** listeleri hazırlayıp **hizmetlere karşı** [https://github.com/x90skysn3k/brutespray](https://github.com/x90skysn3k/brutespray) kaba kuvvet saldırısı denemeye de değer olabilir.
 
-## Alan adları
+## <span class="translation-source-anchor" id="domains"></span>Etki alanları
 
-> Kapsamdaki tüm şirketleri ve varlıklarını biliyoruz; şimdi kapsam içindeki alan adlarını bulma zamanı.
+> Kapsam içindeki tüm şirketleri ve varlıklarını biliyoruz; şimdi kapsam içindeki etki alanlarını bulma zamanı.
 
-_Lütfen, aşağıda önerilen tekniklerle alt alan adlarını da bulabileceğinizi ve bu bilgilerin hafife alınmaması gerektiğini unutmayın._
+_Lütfen aşağıda önerilen tekniklerle alt etki alanlarını da bulabileceğinizi ve bu bilgilerin göz ardı edilmemesi gerektiğini unutmayın._
 
-Öncelikle her şirketin **ana alan adını** bulmalısınız. Örneğin _Tesla Inc._ için bu, _tesla.com_ olacaktır.
+Öncelikle her şirketin **ana etki alanını** bulmalısınız. Örneğin, _Tesla Inc._ için bu _tesla.com_ olacaktır.
 
-### **Reverse DNS**
+### <span class="translation-source-anchor" id="reverse-dns"></span>**Ters DNS**
 
-Alan adlarının tüm IP aralıklarını bulduğunuza göre, **kapsam içindeki daha fazla alan adını bulmak için** bu **IP'lerde reverse DNS sorguları** gerçekleştirmeyi deneyebilirsiniz. Kurbanın DNS sunucularından birini veya bilinen bir DNS sunucusunu (1.1.1.1, 8.8.8.8) kullanmayı deneyin.
+Alan adlarının IP aralıklarını bulduktan sonra, kapsam dahilindeki başka alan adlarını bulmak için bu IP'lerde **ters DNS sorgulamaları** yapabilirsiniz. Kurbanın DNS sunucusunu veya bilinen bir DNS sunucusunu (1.1.1.1, 8.8.8.8) kullanın.
 
 ```bash
 dnsrecon -r <DNS Range> -n <IP_DNS>   #DNS reverse of all of the addresses
@@ -88,68 +89,68 @@ dnsrecon -r 157.240.221.35/24 -n 1.1.1.1 #Using cloudflares dns
 dnsrecon -r 157.240.221.35/24 -n 8.8.8.8 #Using google dns
 ```
 
-Bunun çalışması için yöneticinin PTR'yi manuel olarak etkinleştirmesi gerekir.\
-Bu bilgi için [SecurityTrails](https://securitytrails.com/) da kullanabilirsiniz; ancak geçmiş DNS verileri ücretli plan gerektirir.\
-Geniş aralıklar için [**massdns**](https://github.com/blechschmidt/massdns) ve [**dnsx**](https://github.com/projectdiscovery/dnsx) gibi araçlar ters lookup'ları ve zenginleştirmeyi otomatikleştirmede kullanışlıdır.
+Bunun çalışması için yöneticinin PTR'yi elle etkinleştirmiş olması gerekir.\
+Bu bilgiler için [SecurityTrails](https://securitytrails.com/)'ı da kullanabilirsiniz; ancak geçmiş DNS verileri ücretli bir plan gerektirir.\
+Geniş aralıklarda, [**massdns**](https://github.com/blechschmidt/massdns) ve [**dnsx**](https://github.com/projectdiscovery/dnsx) gibi araçlar ters sorgulamaları ve zenginleştirmeyi otomatikleştirmek için kullanışlıdır.
 
-### **Reverse Whois (loop)**
+### <span class="translation-source-anchor" id="reverse-whois-loop"></span>**Ters Whois (döngü)**
 
-Bir **whois** kaydında **kuruluş adı**, **adres**, **e-posta adresleri**, telefon numaraları gibi pek çok ilginç **bilgi** bulabilirsiniz... Ancak daha da ilginç olan, bu alanlardan herhangi biriyle (örneğin aynı e-posta adresinin geçtiği diğer whois kayıtlarıyla) **reverse whois lookup** yaparak **şirketle ilişkili daha fazla varlık** bulabilmenizdir.\
-Şu çevrimiçi araçları kullanabilirsiniz:
+Bir **whois** kaydında **kuruluş adı**, **adres**, **e-posta adresleri**, telefon numaraları gibi pek çok ilginç **bilgi** bulabilirsiniz... Ancak daha da ilginç olan, **şirketle ilgili daha fazla varlık** bulmak için bu alanlardan herhangi biriyle **ters WHOIS sorguları** gerçekleştirebilmenizdir (örneğin, aynı e-posta adresinin yer aldığı diğer WHOIS kayıtları).\
+Şu tür çevrimiçi araçları kullanabilirsiniz:
 
 - [https://ip.thc.org/](https://ip.thc.org/) - **Ücretsiz** (Web ve API)
 - [https://viewdns.info/reversewhois/](https://viewdns.info/reversewhois/) - **Ücretsiz**
 - [https://www.reversewhois.io/](https://www.reversewhois.io) - **Ücretsiz**
-- [https://www.whoxy.com/](https://www.whoxy.com) - **Ücretsiz** web arayüzü; API ücretlidir.
+- [https://www.whoxy.com/](https://www.whoxy.com) - **Ücretsiz** web arayüzü; ücretli API.
 - [https://reversewhois.domaintools.com/](https://reversewhois.domaintools.com) - Ücretli
 - [https://drs.whoisxmlapi.com/reverse-whois-search](https://drs.whoisxmlapi.com/reverse-whois-search) - Ücretsiz değil (yalnızca **100 ücretsiz** arama)
 - [https://www.domainiq.com/](https://www.domainiq.com) - Ücretsiz değil
-- [https://securitytrails.com/](https://securitytrails.com/) - Güncel DNS/alt alan adları için sınırlı ücretsiz API erişimi sunar; geçmiş veriler ve reverse lookup'lar ücretli plan gerektirir.
-- [https://whoisfreaks.com/](https://whoisfreaks.com/) - Kaydolunca 500 ücretsiz API kredisi; sonrasında ücretlidir.
+- [https://securitytrails.com/](https://securitytrails.com/) - Güncel DNS/alt alan adları için sınırlı ücretsiz API erişimi; geçmişe dönük ve ters sorgular ücretli plan gerektirir.
+- [https://whoisfreaks.com/](https://whoisfreaks.com/) - Kaydolduğunuzda 500 ücretsiz API kredisi; sonrasında ücretli.
 
-Bu görevi [**DomLink** ](https://github.com/vysecurity/DomLink) kullanarak otomatikleştirebilirsiniz (whoxy API anahtarı gerektirir).\
-[amass](https://github.com/owasp-amass/amass) ile otomatik reverse whois keşfi de yapabilirsiniz: `amass intel -d tesla.com -whois`
+Bu görevi [**DomLink** ](https://github.com/vysecurity/DomLink)kullanarak otomatikleştirebilirsiniz (whoxy API anahtarı gerekir).\
+Ayrıca [amass](https://github.com/owasp-amass/amass) ile bazı ters WHOIS keşiflerini otomatik olarak gerçekleştirebilirsiniz: `amass intel -d tesla.com -whois`
 
-**Yeni bir domain bulduğunuz her seferinde daha fazla domain keşfetmek için bu tekniği kullanabileceğinizi unutmayın.**
+**Yeni bir alan adı bulduğunuz her seferinde, bu tekniği kullanarak daha fazla alan adı keşfedebileceğinizi unutmayın.**
 
-### **Trackers**
+### <span class="translation-source-anchor" id="trackers"></span>**İzleyiciler**
 
-İki farklı sayfada aynı tracker'ın **aynı ID'sini** bulursanız, **her iki sayfanın da** **aynı ekip tarafından yönetildiğini** varsayabilirsiniz.\
-Örneğin, birkaç sayfada aynı **Google Analytics ID'sini** veya aynı **Adsense ID'sini** görürseniz.
+İki farklı sayfada **aynı izleyicinin aynı kimliğini** bulursanız, **her iki sayfanın** da **aynı ekip tarafından yönetildiğini** varsayabilirsiniz.\
+Örneğin, birden fazla sayfada aynı **Google Analytics kimliğini** veya aynı **AdSense kimliğini** görürseniz.
 
-Bu tracker'lara ve daha fazlasına göre arama yapmanızı sağlayan bazı sayfalar ve araçlar:
+Bu izleyicilere ve daha fazlasına göre arama yapmanızı sağlayan bazı sayfalar ve araçlar vardır:
 
 - [**Udon**](https://github.com/dhn/udon)
 - [**BuiltWith**](https://builtwith.com)
 - [**Publicwww**](https://publicwww.com)
 - [**SpyOnWeb**](https://spyonweb.net/)
-- [**StackScan**](https://www.stackscan.com) - **Ücretli** web ve API hizmeti ([fiyatlandırma](https://www.stackscan.com/pricing)); şu anda ücretsiz plan sunulduğu belirtilmiyor. Yalnızca tracker ID'leriyle değil, sunulan herhangi bir varlık üzerinden pivot yapın: bir script yolu, kendi sunucunuzda barındırılan bir bundle adı veya bir varlığın yüklendiği host; araç, bunları içeren tüm siteleri döndürür.
+- [**StackScan**](https://www.stackscan.com) - **Ücretli** web ve API hizmeti ([fiyatlandırma](https://www.stackscan.com/pricing)); şu anda ücretsiz bir plan sunulmuyor. Yalnızca izleyici kimlikleriyle değil, sunulan herhangi bir varlıkla da ilişkilendirme yapabilirsiniz: bir betik yolu, kendi sunucunuzda barındırılan bir paket adı veya bir varlığın yüklendiği sunucu; bu, söz konusu varlığı kullanan tüm siteleri döndürür.
 
-API, tek bir domain için stack'i döndürür. Bu, aday bir varlığın aynı varlık grubuna ait olduğunu doğrulamak için kullanışlıdır:
+API, tek bir alan adı için teknoloji yığınını döndürür; bu da aday bir varlığın aynı varlık grubuna ait olduğunu doğrulamak için kullanışlıdır:
 
 ```bash
 curl -H "Authorization: Bearer $TOKEN" -H "X-Tenant-Id: $WORKSPACE" \
   "https://api.stackscan.com/v1/tech-lookup/domains/lookup?domain=tesla.com"
 ```
 
-Her tespit edilen teknolojiyi kategorisiyle birlikte döndürür. Varlık pivotlama şu anda yalnızca web için kullanılabilir; API, alan adı başına aramayı kapsar.
+Algılanan her teknolojiyi kategorisiyle birlikte döndürür. Varlık üzerinden ilişkilendirme şu anda yalnızca web arayüzünde kullanılabilir; API, alan adı başına sorgulamayı destekler.
 
-### **Favicon**
+### <span class="translation-source-anchor" id="favicon"></span>**Site simgesi**
 
-Aynı favicon simge hash'ini arayarak hedefimizle ilişkili alan adlarını ve alt alan adlarını bulabileceğimizi biliyor muydunuz? [@m4ll0k2](https://twitter.com/m4ll0k2) tarafından geliştirilen [favihash.py](https://github.com/m4ll0k/BBTz/blob/master/favihash.py) aracı tam olarak bunu yapar. İşte kullanım şekli:
+Aynı favicon simgesi karmasını arayarak hedefimizle ilişkili alan adlarını ve alt alan adlarını bulabileceğimizi biliyor muydunuz? [@m4ll0k2](https://twitter.com/m4ll0k2) tarafından geliştirilen [favihash.py](https://github.com/m4ll0k/BBTz/blob/master/favihash.py) aracı tam olarak bunu yapıyor. İşte nasıl kullanıldığı:
 
 ```bash
 cat my_targets.txt | xargs -I %% bash -c 'echo "http://%%/favicon.ico"' > targets.txt
 python3 favihash.py -f https://target/favicon.ico -t targets.txt -s
 ```
 
-![Favihash sonuçları, aynı favicon hash’ini paylaşan domain’leri keşfetmek için kullanılır](https://www.infosecmatter.com/wp-content/uploads/2020/07/favihash.jpg)
+![Aynı favicon karmasını paylaşan alan adlarını keşfetmek için kullanılan Favihash sonuçları](https://www.infosecmatter.com/wp-content/uploads/2020/07/favihash.jpg)
 
-Basitçe söylemek gerekirse, favihash hedefimizle aynı favicon icon hash’ine sahip domain’leri keşfetmemizi sağlar.
+Basitçe söylemek gerekirse favihash, hedefimizle aynı favicon simgesi karmasına sahip alan adlarını keşfetmemizi sağlar.
 
-![Aynı favicon hash’ine sahip domain’leri keşfetmek için kullanılan favihash çıktısı](https://www.infosecmatter.com/wp-content/uploads/2020/07/favihash.jpg)<sup>[[11]](#references)</sup>
+![Aynı favicon karmasına sahip alan adlarını keşfetmek için kullanılan favihash çıktısı](https://www.infosecmatter.com/wp-content/uploads/2020/07/favihash.jpg)<sup>[[11]](#references)</sup>
 
-Aynı teknolojinin internete açık diğer örneklerini bulmak için bilinen bir favicon hash’ini Shodan veya FOFA pivot’u olarak kullanın.<sup>[[5]](#references)</sup>
+Bilinen bir favicon karmasını Shodan veya FOFA'da pivot olarak kullanarak aynı teknolojinin dışarıya açık diğer örneklerini bulun.<sup>[[5]](#references)</sup>
 
 ```bash
 shodan search org:"Target" http.favicon.hash:116323821 --fields ip_str,port --separator " " | awk '{print $1":"$2}'
@@ -157,7 +158,7 @@ shodan search org:"Target" http.favicon.hash:116323821 --fields ip_str,port --se
 icon_hash="116323821"
 ```
 
-Bir web sitesinin **favicon hash'ini hesaplamanın** yolu budur (favicon baytlarının **base64 ile kodlanmış** hâli üzerinde MMH3):
+Bir web sitesinin **favicon karmasını hesaplama** yöntemi şöyledir (**base64 ile kodlanmış** favicon baytları üzerinde MMH3):
 
 ```python
 import mmh3
@@ -172,102 +173,102 @@ def fav_hash(url):
     return fhash
 ```
 
-Ölçekli olarak [**httpx**](https://github.com/projectdiscovery/httpx) (`httpx -l targets.txt -favicon`) ile favicon hash'leri de alabilir, ardından Shodan/Censys'te pivot edebilirsiniz.
+Ayrıca [**httpx**](https://github.com/projectdiscovery/httpx) ile toplu olarak favicon karmaları alabilir (`httpx -l targets.txt -favicon`) ve ardından Shodan/Censys'te pivot araması yapabilirsiniz.
 
 Favicon parmak izlerini ipucu olarak değerlendirin ve çevresindeki sinyallerle doğrulayın.<sup>[[3]](#references)[[4]](#references)</sup>
 
-- **Hash'i kanıt değil, gösterge olarak değerlendirin**: MMH3 kompakt bir hash'tir; çakışmalar, yeniden kullanılan simgeler ve kasıtlı sahtecilik mümkündür.
-- **Yalnızca** `/favicon.ico` **yolunu sorgulamayın**: framework/build yollarını, manifest dosyalarını, `browserconfig.xml`, `site.webmanifest`, `apple-touch-icon*`, satır içi data URL'lerini ve HTML `<link rel="icon">` etiketlerini inceleyin.
-- **Statik varlıklara WAF/SSO/IdP kontrollerinin arkasından hâlâ erişilebilir olabilir**: Simgeyi doğrudan isteyin ve `ETag`, `Last-Modified`, yönlendirmeler ile cache başlıklarını inceleyin.
-- **Eşleşmeleri çevresindeki sinyallerle doğrulayın**: title'ı, HTML/body hash'ini, başlıkları, TLS sertifikası subject/SAN değerlerini, ürün bileşenlerini ve açık portları karşılaştırın.
-- **HTML/body hash'ine göre kümeleyin**: Tutarlı bir şablon parmak izini güçlendirir; farklı şablonlar ise genel veya paylaşılan bir simgeye işaret eder.
-- **Bir hash'in ilgisiz imzalar, portlar ve ürünlerde görülmesini olası bir honeypot veya yer tutucu olarak değerlendirin.**
-- **Belirsiz hedeflerde gerçek bir sayfayı mevcut olmayan bir yol ile karşılaştırın**; örneğin `/_favicon_probe_<8-hex>`. Eşleşen hosting veya park edilmiş alan adı yanıtları, paylaşılan simgeyi açıklayabilir.
-- **Ürünleri ve CPE'leri favicon hash'leriyle eşleştiren Nuclei tespit kurallarından veya herkese açık veri kümelerinden yararlanarak triyaja başlayın.**
-- **IP merkezli kapsam boşluğunu unutmayın**: CDN arkasındaki, SNI ile yönlendirilen, anycast kullanan ve yalnızca domain üzerinden erişilen yüzeyler Shodan benzeri veri kümelerinde yer almayabilir.
+- **Karmayı kanıt olarak değil, gösterge olarak değerlendirin**: MMH3 kısadır; çakışmalar, yeniden kullanılan simgeler ve kasıtlı taklitler mümkündür.
+- **Daha fazlasını araştırın** `/favicon.ico`: çerçeve/derleme yollarını, manifest dosyalarını, `browserconfig.xml` dosyasını, `site.webmanifest` dosyasını, `apple-touch-icon*` dosyalarını, satır içi veri URL'lerini ve HTML `<link rel="icon">` etiketlerini inceleyin.
+- **Statik varlıklar, WAF/SSO/IdP denetimlerinin arkasından hâlâ erişilebilir olabilir**: simgeyi doğrudan isteyin ve `ETag`, `Last-Modified`, yönlendirmeleri ve önbellek başlıklarını inceleyin.
+- **Eşleşmeleri çevresindeki sinyallerle doğrulayın**: başlığı, HTML/gövde karmasını, başlıkları, TLS sertifikası konu adlarını/SAN'larını, ürün bileşenlerini ve açık portları karşılaştırın.
+- **HTML/gövde karmasına göre kümeleyin**: tutarlı bir şablon parmak izini güçlendirir; farklı şablonlar genel veya paylaşılan bir simgeye işaret eder.
+- **Bir karma, birbiriyle ilgisiz imzalar, portlar ve ürünlerde görülüyorsa bunu olası bir honeypot veya yer tutucu olarak değerlendirin.**
+- **Belirsiz hedeflerde gerçek bir sayfayı var olmayan bir yol ile karşılaştırın** ; örneğin `/_favicon_probe_<8-hex>`. Eşleşen barındırma veya park sayfası yanıtları, paylaşılan simgeyi açıklayabilir.
+- **Ürünleri ve CPE'leri favicon karmalarıyla eşleştiren Nuclei tespit kurallarından veya herkese açık veri kümelerinden yararlanarak ilk incelemeyi başlatın.**
+- **IP merkezli kapsama boşluğunu unutmayın**: CDN arkasındaki, SNI yönlendirmeli, anycast kullanan ve yalnızca alan adı üzerinden erişilen yüzeyler Shodan benzeri veri kümelerinde bulunmayabilir.
 
-### **Copyright / Uniq string**
+### <span class="translation-source-anchor" id="copyright--uniq-string"></span>**Telif hakkı / Benzersiz dize**
 
-Web sayfalarında **aynı kuruluştaki farklı web sitelerinde ortak olabilecek string'leri** arayın. **Copyright string'i** buna iyi bir örnek olabilir. Ardından bu string'i **Google'da**, diğer **tarayıcılarda** veya hatta **Shodan'da** arayın: `shodan search http.html:"Copyright string"`
+Web sayfalarında **aynı kuruluştaki farklı web sitelerinin paylaşabileceği dizeleri** arayın. **Telif hakkı dizesi** buna iyi bir örnek olabilir. Ardından bu dizeyi **Google**'da, diğer **tarayıcılarda** veya hatta **Shodan**'da arayın: `shodan search http.html:"Copyright string"`
 
-### **CRT Zamanı**
+### <span class="translation-source-anchor" id="crt-time"></span>**Sertifika zamanı**
 
-Şöyle bir cron job olması yaygındır
+Tüm sertifikaları bir sunucuda aynı anda yenilemek için şöyle bir cron işi kullanılması yaygındır:
 
 ```bash
 # /etc/crontab
 37 13 */10 * * certbot renew --post-hook "systemctl reload nginx"
 ```
 
-sunucudaki tüm sertifikaları aynı anda yenilemek için. Sertifika zaman damgalarını veya certificate-transparency loglarındaki konumları karşılaştırmak, ilişkili domainleri ortaya çıkarabilir.<sup>[[6]](#references)</sup>
+Sertifika zaman damgalarını veya sertifika şeffaflığı günlüğündeki konumları ilişkilendirmek, bağlantılı alan adlarını ortaya çıkarabilir.<sup>[[6]](#references)</sup>
 
-Ayrıca **certificate transparency** loglarını doğrudan kullanın:
+Ayrıca **sertifika şeffaflığı** günlüklerini doğrudan da kullanın:
 
 - [https://crt.sh/](https://crt.sh/)
 - [https://sslmate.com/certspotter/](https://sslmate.com/certspotter/)
 - [https://search.censys.io/](https://search.censys.io/)
 - [https://chaos.projectdiscovery.io/](https://chaos.projectdiscovery.io/) + [**chaos-client**](https://github.com/projectdiscovery/chaos-client)
 
-### Mail DMARC bilgileri
+### <span class="translation-source-anchor" id="mail-dmarc-information"></span>E-posta DMARC bilgileri
 
-**Aynı DMARC bilgilerini paylaşan domainleri ve alt domainleri** bulmak için [https://dmarc.live/info/google.com](https://dmarc.live/info/google.com) gibi bir web sitesini veya [https://github.com/Tedixx/dmarc-subdomains](https://github.com/Tedixx/dmarc-subdomains) gibi bir aracı kullanabilirsiniz.\
+[https://dmarc.live/info/google.com](https://dmarc.live/info/google.com) gibi bir web sitesini veya [https://github.com/Tedixx/dmarc-subdomains](https://github.com/Tedixx/dmarc-subdomains) gibi bir aracı kullanarak **aynı DMARC bilgilerini paylaşan alan adlarını ve alt alan adlarını** bulabilirsiniz.\
 Bir diğer kullanışlı hizmet de [**dmarcian**](https://dmarcian.com/).
 
-### **Passive Takeover**
+### <span class="translation-source-anchor" id="passive-takeover"></span>**Pasif Devralma**
 
-Terk edilmiş bir A kaydı, bir cloud sağlayıcısı IP'yi yeniden atadığında erişilebilir hâle gelebilir. Atıfta bulunulan araştırma, bir instance oluşturup adresini pasif DNS verileriyle karşılaştıran fırsatçı bir iş akışını gösteriyor; takeover senaryolarını yalnızca izin verilen kapsam içinde test edin.<sup>[[7]](#references)</sup>
+Terk edilmiş bir A kaydı, bulut sağlayıcısı bir IP'yi yeniden atadığında erişilebilir hâle gelebilir. Atıfta bulunulan araştırma, bir bulut sunucu örneği oluşturup adresini pasif DNS verileriyle ilişkilendiren fırsatçı bir iş akışını gösteriyor; devralma senaryolarını yalnızca yetkili kapsam dâhilinde test edin.<sup>[[7]](#references)</sup>
 
-### **Diğer yöntemler**
+### <span class="translation-source-anchor" id="other-ways"></span>**Diğer yöntemler**
 
-Yeni bir domain bulduğunuzda ilgili keşif pivotlarını tekrarlayın: her sonuç, ilk seed'den görünmeyen ek sertifika adlarını, pasif DNS ilişkilerini, favicon eşleşmelerini ve kuruluş tanımlayıcılarını ortaya çıkarabilir.<sup>[[9]](#references)[[10]](#references)</sup>
+Yeni bir alan adı bulduğunuzda, ilgili keşif adımlarını tekrarlayın: her sonuç, başlangıçta görülemeyen ek sertifika adlarını, pasif DNS ilişkilerini, favicon eşleşmelerini ve kuruluş tanımlayıcılarını ortaya çıkarabilir.<sup>[[9]](#references)[[10]](#references)</sup>
 
 **Shodan**
 
-IP alanının sahibi olan kuruluşun adını zaten biliyorsunuz. Shodan'da bu veriyi kullanarak arama yapabilirsiniz: `org:"Tesla, Inc."` Bulunan hostlarda TLS sertifikasında yer alan yeni ve beklenmedik domainleri kontrol edin.
+IP aralığının sahibi olan kuruluşun adını zaten biliyorsunuz. Bu bilgiyi kullanarak Shodan'da şu şekilde arama yapabilirsiniz: `org:"Tesla, Inc."` Bulunan ana makinelerde TLS sertifikasındaki beklenmedik yeni alan adlarını kontrol edin.
 
-Ana web sayfasının **TLS sertifikasına** erişip **Organisation name** değerini alabilir, ardından bu adı **shodan** tarafından bilinen tüm web sayfalarının **TLS sertifikalarında** şu filtreyle arayabilirsiniz: `ssl:"Tesla Motors"` veya [**sslsearch**](https://github.com/HarshVaragiya/sslsearch) gibi bir araç kullanabilirsiniz.
+Ana web sayfasının **TLS sertifikasına** erişip **Kuruluş adını** edinebilir, ardından bu adı **Shodan** tarafından bilinen tüm web sayfalarının **TLS sertifikalarında** şu filtreyle arayabilirsiniz: `ssl:"Tesla Motors"` veya [**sslsearch**](https://github.com/HarshVaragiya/sslsearch) gibi bir araç kullanabilirsiniz.
 
 **Assetfinder**
 
-[**Assetfinder** ](https://github.com/tomnomnom/assetfinder), ana bir domainle **ilişkili domainleri** ve bunların **alt domainlerini** bulan, oldukça etkileyici bir araçtır.
+[**Assetfinder** ](https://github.com/tomnomnom/assetfinder), ana alan adıyla **ilişkili alan adlarını** ve bunların **alt alan adlarını** arayan, oldukça etkileyici bir araçtır.
 
 **Pasif DNS / Geçmiş DNS**
 
-Pasif DNS verileri, hâlâ çözümlenen veya takeover edilebilecek **eski ve unutulmuş kayıtları** bulmak için harikadır. Şunlara göz atın:
+Pasif DNS verileri, hâlâ çözümlenen veya devralınabilecek **eski ve unutulmuş kayıtları** bulmak için çok faydalıdır. Şunlara göz atın:
 
 - [https://securitytrails.com/](https://securitytrails.com/)
 - [https://www.domaintools.com/platform](https://www.domaintools.com/platform)
 - [https://docs.domaintools.com/dnsdb/](https://docs.domaintools.com/dnsdb/)
 
-### **Güvenlik açıklarını arama**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-1"></span>**Güvenlik açıklarını arama**
 
-Bazı [domain takeover](../../pentesting-web/domain-subdomain-takeover.md#domain-takeover) durumlarını kontrol edin. Bir şirket bir **domain kullanıyor** ancak **sahipliğini kaybetmiş** olabilir. (Yeterince ucuzsa) domaini kaydedip şirkete haber verin.
+Bazı [alan adı devralma](../../pentesting-web/domain-subdomain-takeover.md#domain-takeover) durumlarını kontrol edin. Belki bir şirket **bir alan adı kullanıyordur** ama **sahipliğini kaybetmiştir**. (Yeterince ucuzsa) alan adını kaydedip şirkete haber verin.
 
-Varlık keşfinde bulduğunuz IP'lerden **farklı bir IP'ye sahip bir domain** bulursanız, **temel bir güvenlik açığı taraması** (Nessus veya OpenVAS kullanarak) ve **nmap/masscan/shodan** ile bir [**port taraması**](../pentesting-network/index.html#discovering-hosts-from-the-outside) yapmalısınız. Çalışan servislere bağlı olarak **bu kitapta onlara "saldırmaya" yönelik bazı yöntemler** bulabilirsiniz.\
-_Bazen domainin, istemci tarafından kontrol edilmeyen bir IP üzerinde barındırıldığını ve bu nedenle kapsam dışında olduğunu unutmayın; dikkatli olun._
+Varlık keşfinde bulduklarınızdan **farklı bir IP adresine sahip bir alan adı** bulursanız, **temel bir güvenlik açığı taraması** (Nessus veya OpenVAS kullanarak) ve [**bağlantı noktası taraması**](../pentesting-network/index.html#discovering-hosts-from-the-outside) yapmalısınız; bunun için **nmap/masscan/shodan** kullanabilirsiniz. Çalışan hizmetlere bağlı olarak, bu kitapta onları "saldırmak" için bazı **ipuçları bulabilirsiniz**.\
+_Bazen alan adının, istemcinin kontrolünde olmayan ve dolayısıyla kapsam dışında kalan bir IP üzerinde barındırıldığını unutmayın; dikkatli olun._
 
-## Alt domainler
+## <span class="translation-source-anchor" id="subdomains"></span>Alt alan adları
 
-> Kapsamdaki tüm şirketleri, her şirkete ait tüm varlıkları ve şirketlerle ilişkili tüm domainleri biliyoruz.
+> Kapsamdaki tüm şirketleri, her şirketin tüm varlıklarını ve şirketlerle ilişkili tüm alan adlarını biliyoruz.
 
-Bulduğumuz her domainin olası tüm alt domainlerini bulma zamanı.
+Bulunan her alan adının olası tüm alt alan adlarını bulma zamanı.
 
 > [!TIP]
-> Domainleri bulmaya yarayan bazı araç ve tekniklerin alt domainleri bulmaya da yardımcı olabileceğini unutmayın.
+> Alan adlarını bulmak için kullanılan bazı araç ve tekniklerin alt alan adlarını bulmaya da yardımcı olabileceğini unutmayın
 
 ### **DNS**
 
-**DNS** kayıtlarından **alt domainleri** bulmaya çalışalım. Ayrıca **Zone Transfer** denemeliyiz (Güvenlik açığı varsa bunu rapor etmelisiniz).
+**alt alan adlarını** **DNS** kayıtlarından bulmaya çalışalım. Ayrıca **Zone Transfer** (Bölge Aktarımı) işleminde de şansımızı deneyelim. (Güvenlik açığı varsa bunu bildirmeniz gerekir.)
 
 ```bash
 dnsrecon -a -d tesla.com
 ```
 
-### **OSINT**
+### **Açık Kaynak İstihbaratı (OSINT)**
 
-Altyapı, itibar, breach kayıtları ve alt alan adı keşfinin ötesindeki zenginleştirme işlemlerini kapsayan API'ler ve platformlar için [Keşif ve Tehdit İstihbaratı API'leri kataloğuna](reconnaissance-and-threat-intelligence-apis.md) bakın.
+Alt alan adı keşfinin yanı sıra altyapı, itibar, ihlal kayıtları ve veri zenginleştirme konularını kapsayan API ve platformlar için [Keşif ve Tehdit İstihbaratı API'leri kataloğuna](reconnaissance-and-threat-intelligence-apis.md) bakın.
 
-Çok sayıda alt alan adı edinmenin en hızlı yolu, harici kaynaklarda arama yapmaktır. En çok kullanılan **araçlar** şunlardır (daha iyi sonuçlar için API anahtarlarını yapılandırın):
+Çok sayıda alt alan adı edinmenin en hızlı yolu, harici kaynaklarda arama yapmaktır. En yaygın kullanılan **araçlar** şunlardır (daha iyi sonuçlar için API anahtarlarını yapılandırın):
 
 
 - [**BBOT**](https://github.com/blacklanternsecurity/bbot)
@@ -335,7 +336,7 @@ vita -d tesla.com
 theHarvester -d tesla.com -b "anubis, baidu, bing, binaryedge, bingapi, bufferoverun, censys, certspotter, crtsh, dnsdumpster, duckduckgo, fullhunt, github-code, google, hackertarget, hunter, intelx, linkedin, linkedin_links, n45ht, omnisint, otx, pentesttools, projectdiscovery, qwant, rapiddns, rocketreach, securityTrails, spyse, sublist3r, threatcrowd, threatminer, trello, twitter, urlscan, virustotal, yahoo, zoomeye"
 ```
 
-Alt alan adlarını bulma konusunda doğrudan uzmanlaşmamış olsalar bile, alt alan adlarını bulmak için yararlı olabilecek **başka ilginç araçlar/API'ler** de vardır:
+Doğrudan alt alan adı bulma konusunda uzmanlaşmamış olsalar da alt alan adı bulmakta işe yarayabilecek **başka ilgi çekici araçlar/API'ler** de vardır. Örneğin:
 
 - [**IP.THC.ORG**](https://ip.thc.org) ücretsiz API
 
@@ -373,14 +374,14 @@ crt(){
 crt tesla.com
 ```
 
-- [**gau**](https://github.com/lc/gau)**:** Verilen herhangi bir alan adı için AlienVault's Open Threat Exchange, Wayback Machine ve Common Crawl'dan bilinen URL'leri getirir.
+- [**gau**](https://github.com/lc/gau)**:** Verilen herhangi bir alan adı için AlienVault'un Open Threat Exchange, Wayback Machine ve Common Crawl kaynaklarından bilinen URL'leri getirir.
 
 ```bash
 # Get subdomains from GAUs found URLs
 gau --subs tesla.com | cut -d "/" -f 3 | sort -u
 ```
 
-- [**SubDomainizer**](https://github.com/nsonaniya2010/SubDomainizer) **&** [**subscraper**](https://github.com/Cillian-Collins/subscraper): JS dosyalarını bulmak için web'i tarar ve bu dosyalardan subdomain'leri çıkarırlar.
+- [**SubDomainizer**](https://github.com/nsonaniya2010/SubDomainizer) **&** [**subscraper**](https://github.com/Cillian-Collins/subscraper): Web'de JS dosyalarını arar ve bu dosyalardan alt alan adlarını çıkarırlar.
 
 ```bash
 # Get only subdomains from SubDomainizer
@@ -399,7 +400,7 @@ shodan domain <domain>
 shodan search "http.html:help.domain.com"
 ```
 
-- [**Censys subdomain bulucu**](https://github.com/christophetd/censys-subdomain-finder)
+- [**Censys alt alan adı bulucu**](https://github.com/christophetd/censys-subdomain-finder)
 
 ```bash
 export CENSYS_API_ID=...
@@ -413,19 +414,19 @@ python3 censys-subdomain-finder.py tesla.com
 python3 DomainTrail.py -d example.com
 ```
 
-- [**SecurityTrails**](https://securitytrails.com/) güncel DNS ve subdomain verileri için sınırlı ücretsiz API erişimi sunar; geçmiş DNS/IP verileri için ücretli plan gerekir.
+- [**SecurityTrails**](https://securitytrails.com/), güncel DNS ve alt alan adı verileri için sınırlı ücretsiz API erişimi sunar; geçmiş DNS/IP verileri için ücretli plan gerekir.
 - [**chaos.projectdiscovery.io**](https://chaos.projectdiscovery.io/#/)
 - [**activedns.net**](https://activedns.net/)
 
-Bu proje, **bug-bounty programlarıyla ilişkili tüm subdomain'leri ücretsiz** sunar. Bu verilere [chaospy](https://github.com/Moaaz-0x/chaospy) kullanarak erişebilir veya bu projenin kullandığı scope'a şu adresten ulaşabilirsiniz: [https://github.com/projectdiscovery/public-bugbounty-programs](https://github.com/projectdiscovery/public-bugbounty-programs)
+Bu proje, **hata ödülü programlarıyla ilgili tüm alt alan adlarını ücretsiz olarak** sunar. Bu verilere [chaospy](https://github.com/Moaaz-0x/chaospy) kullanarak veya bu projenin kullandığı kapsama [https://github.com/projectdiscovery/public-bugbounty-programs](https://github.com/projectdiscovery/public-bugbounty-programs) erişebilirsiniz.
 
-Bu araçların çoğunun **karşılaştırmasını** burada bulabilirsiniz: [https://blog.blacklanternsecurity.com/p/subdomain-enumeration-tool-face-off](https://blog.blacklanternsecurity.com/p/subdomain-enumeration-tool-face-off)
+Bu araçların birçoğunun **karşılaştırmasını** burada bulabilirsiniz: [https://blog.blacklanternsecurity.com/p/subdomain-enumeration-tool-face-off](https://blog.blacklanternsecurity.com/p/subdomain-enumeration-tool-face-off)
 
-### **DNS Brute force**
+### <span class="translation-source-anchor" id="dns-brute-force"></span>**DNS kaba kuvvet taraması**
 
-Olası subdomain adlarını kullanarak DNS sunucularına brute-force uygulayıp yeni **subdomain'ler** bulmaya çalışalım.
+Olası alt alan adı adlarını kullanarak DNS sunucularında kaba kuvvet taraması yapıp yeni **alt alan adları** bulmaya çalışalım.
 
-Bu işlem için bazı **yaygın subdomain wordlist'lerine** ihtiyacınız olacak:
+Bu işlem için **şu tür yaygın alt alan adı kelime listelerine** ihtiyacınız olacak:
 
 - [https://gist.github.com/jhaddix/86a06c5dc309d08580a018c66354a056](https://gist.github.com/jhaddix/86a06c5dc309d08580a018c66354a056)
 - [https://wordlists-cdn.assetnote.io/data/manual/best-dns-wordlist.txt](https://wordlists-cdn.assetnote.io/data/manual/best-dns-wordlist.txt)
@@ -433,11 +434,11 @@ Bu işlem için bazı **yaygın subdomain wordlist'lerine** ihtiyacınız olacak
 - [https://github.com/pentester-io/commonspeak](https://github.com/pentester-io/commonspeak)
 - [https://github.com/danielmiessler/SecLists/tree/master/Discovery/DNS](https://github.com/danielmiessler/SecLists/tree/master/Discovery/DNS)
 
-Ayrıca iyi DNS resolver'larının IP adreslerine de ihtiyacınız olacak. Güvenilir DNS resolver'larından oluşan bir liste oluşturmak için [https://www.wirewiki.com/dns-servers/all.txt](https://www.wirewiki.com/dns-servers/all.txt) adresinden resolver'ları indirip filtrelemek üzere [**dnsvalidator**](https://github.com/vortexau/dnsvalidator) kullanabilirsiniz. Ya da şu listeyi kullanabilirsiniz: [https://raw.githubusercontent.com/trickest/resolvers/main/resolvers-trusted.txt](https://raw.githubusercontent.com/trickest/resolvers/main/resolvers-trusted.txt)
+Ayrıca iyi DNS çözümleyicilerinin IP adresleri de gerekir. Güvenilir DNS çözümleyicilerinin bir listesini oluşturmak için çözümleyicileri [https://www.wirewiki.com/dns-servers/all.txt](https://www.wirewiki.com/dns-servers/all.txt) adresinden indirebilir ve filtrelemek için [**dnsvalidator**](https://github.com/vortexau/dnsvalidator) kullanabilirsiniz. Ya da şunu kullanabilirsiniz: [https://raw.githubusercontent.com/trickest/resolvers/main/resolvers-trusted.txt](https://raw.githubusercontent.com/trickest/resolvers/main/resolvers-trusted.txt)
 
-DNS brute-force için en çok önerilen araçlar:
+DNS kaba kuvvet taraması için en çok önerilen araçlar şunlardır:
 
-- [**massdns**](https://github.com/blechschmidt/massdns): Etkili DNS brute-force işlemi gerçekleştiren ilk araç buydu. Çok hızlıdır ancak false positive üretmeye yatkındır.
+- [**massdns**](https://github.com/blechschmidt/massdns): Etkili DNS kaba kuvvet taraması gerçekleştiren ilk araçtı. Çok hızlıdır, ancak yanlış pozitif sonuçlara yatkındır.
 
 ```bash
 sed 's/$/.domain.com/' subdomains.txt > bf-subdomains.txt
@@ -445,33 +446,33 @@ sed 's/$/.domain.com/' subdomains.txt > bf-subdomains.txt
 grep -E "tesla.com. [0-9]+ IN A .+" /tmp/results.txt
 ```
 
-- [**gobuster**](https://github.com/OJ/gobuster): Bu araç sanırım yalnızca 1 resolver kullanıyor.
+- [**gobuster**](https://github.com/OJ/gobuster): Bu araç sanırım yalnızca 1 çözümleyici kullanıyor.
 
 ```
 gobuster dns -d mysite.com -t 50 -w subdomains.txt
 ```
 
-- [**shuffledns**](https://github.com/projectdiscovery/shuffledns), Go ile yazılmış bir `massdns` wrapper'ıdır. Aktif brute force kullanarak geçerli alt alan adlarını enumerate etmenize, ayrıca wildcard handling ve kolay input-output desteğiyle alt alan adlarını çözümlemenize olanak tanır.
+- [**shuffledns**](https://github.com/projectdiscovery/shuffledns), Go ile yazılmış bir `massdns` sarmalayıcısıdır. Etkin kaba kuvvet kullanarak geçerli alt alan adlarını numaralandırmanın yanı sıra joker karakterleri işleyerek alt alan adlarını çözümlemenizi ve kolayca girdi-çıktı desteğinden yararlanmanızı sağlar.
 
 ```
 shuffledns -d example.com -list example-subdomains.txt -r resolvers.txt
 ```
 
-- [**puredns**](https://github.com/d3mondev/puredns): `massdns` de kullanır.
+- [**puredns**](https://github.com/d3mondev/puredns): Bu da `massdns` kullanır.
 
 ```
 puredns bruteforce all.txt domain.com
 ```
 
-- [**aiodnsbrute**](https://github.com/blark/aiodnsbrute), domain adlarını asenkron olarak brute force etmek için asyncio kullanır.
+- [**aiodnsbrute**](https://github.com/blark/aiodnsbrute), alan adlarını eşzamansız olarak kaba kuvvetle taramak için asyncio kullanır.
 
 ```
 aiodnsbrute -r resolvers -w wordlist.txt -vv -t 1024 domain.com
 ```
 
-### İkinci DNS Brute-Force Turu
+### <span class="translation-source-anchor" id="second-dns-brute-force-round"></span>İkinci DNS Kaba Kuvvet Taraması Turu
 
-Açık kaynaklardan ve brute-force ile alt alan adlarını bulduktan sonra, daha fazlasını bulmayı denemek için bulunan alt alan adlarının varyasyonlarını oluşturabilirsiniz. Bu amaçla birkaç araç kullanışlıdır:
+Açık kaynakları kullanıp kaba kuvvet taraması yaparak alt alan adlarını bulduktan sonra, daha fazlasını bulmak için bulunan alt alan adlarının varyasyonlarını oluşturabilirsiniz. Bu amaçla çeşitli araçlar kullanışlıdır:
 
 - [**dnsgen**](https://github.com/AlephNullSK/dnsgen)**:** Alan adları ve alt alan adları verildiğinde permütasyonlar oluşturur.
 
@@ -479,39 +480,39 @@ Açık kaynaklardan ve brute-force ile alt alan adlarını bulduktan sonra, daha
 cat subdomains.txt | dnsgen -
 ```
 
-- [**goaltdns**](https://github.com/subfinder/goaltdns): Verilen domain ve subdomain'leri kullanarak permutations üretir.
-  - goaltdns permutations **wordlist**'ini [**burada**](https://github.com/subfinder/goaltdns/blob/master/words.txt) bulabilirsiniz.
+- [**goaltdns**](https://github.com/subfinder/goaltdns): Alan adları ve alt alan adları verildiğinde permütasyonlar oluşturur.
+  - goaltdns permütasyon **kelime listesini** [**burada**](https://github.com/subfinder/goaltdns/blob/master/words.txt) bulabilirsiniz.
 
 ```bash
 goaltdns -l subdomains.txt -w /tmp/words-permutations.txt -o /tmp/final-words-s3.txt
 ```
 
-- [**gotator**](https://github.com/Josue87/gotator)**:** Verilen domain ve subdomain'lerden permütasyonlar oluşturur. Bir permütasyon dosyası belirtilmezse gotator kendi dosyasını kullanır.
+- [**gotator**](https://github.com/Josue87/gotator)**:** Alan adları ve alt alan adları verildiğinde permütasyonlar oluşturur. Permütasyon dosyası belirtilmezse gotator kendi dosyasını kullanır.
 
 ```
 gotator -sub subdomains.txt -silent [-perm /tmp/words-permutations.txt]
 ```
 
-- [**altdns**](https://github.com/infosec-au/altdns): Subdomain permütasyonları oluşturmanın yanı sıra bunları çözümlemeyi de deneyebilir (ancak önceki yorumlarda belirtilen araçları kullanmak daha iyidir).
-  - altdns permütasyonlarına ait **wordlist**’i [**burada**](https://github.com/infosec-au/altdns/blob/master/words.txt) bulabilirsiniz.
+- [**altdns**](https://github.com/infosec-au/altdns): Alt alan adı permütasyonları oluşturmanın yanı sıra bunları çözümlemeyi de deneyebilir (ancak önceki yorumlarda belirtilen araçları kullanmak daha iyidir).
+  - altdns permütasyon **kelime listesini** [**burada**](https://github.com/infosec-au/altdns/blob/master/words.txt) bulabilirsiniz.
 
 ```
 altdns -i subdomains.txt -w /tmp/words-permutations.txt -o /tmp/asd3
 ```
 
-- [**dmut**](https://github.com/bp0lr/dmut): Subdomain'lerde permütasyon, mutasyon ve değişiklik yapmak için kullanılan başka bir araç. Sonuçları brute force ile bulur (DNS wildcard desteklemez).
-  - dmut permütasyon wordlist'ini [**burada**](https://raw.githubusercontent.com/bp0lr/dmut/main/words.txt) bulabilirsiniz.
+- [**dmut**](https://github.com/bp0lr/dmut): Alt alan adlarında permütasyon, mutasyon ve değişiklik yapmak için başka bir araç. Bu araç sonucu kaba kuvvetle arar (DNS joker karakterini desteklemez).
+  - dmut permütasyon kelime listesini [**burada**](https://raw.githubusercontent.com/bp0lr/dmut/main/words.txt) bulabilirsiniz.
 
 ```bash
 cat subdomains.txt | dmut -d /tmp/words-permutations.txt -w 100 \
     --dns-errorLimit 10 --use-pb --verbose -s /tmp/resolvers-trusted.txt
 ```
 
-- [**alterx**](https://github.com/projectdiscovery/alterx)**:** Bir domain temel alarak, daha fazla alt alan adı keşfetmek için belirtilen pattern'lere göre **yeni olası alt alan adı isimleri üretir**.
+- [**alterx**](https://github.com/projectdiscovery/alterx)**:** Bir alan adını temel alarak, belirtilen kalıplara göre **daha fazla alt alan adı keşfetmek için kullanılabilecek yeni alt alan adı adayları oluşturur** .
 
-#### Akıllı permütasyon üretimi
+#### <span class="translation-source-anchor" id="smart-permutations-generation"></span>Akıllı permütasyon oluşturma
 
-- [**regulator**](https://github.com/cramppet/regulator): Keşfedilen alt alan adlarından regex benzeri pattern'ler öğrenir ve çözümlenmek üzere aday adlar üretir.<sup>[[8]](#references)</sup>
+- [**regulator**](https://github.com/cramppet/regulator): Keşfedilen alt alan adlarından regex benzeri kalıpları öğrenir ve çözümlenmek üzere aday adlar oluşturur.<sup>[[8]](#references)</sup>
 
 ```bash
 python3 main.py adobe.com adobe adobe.rules
@@ -519,29 +520,29 @@ make_brute_list.sh adobe.rules adobe.brute
 puredns resolve adobe.brute --write adobe.valid
 ```
 
-- [**subzuf**](https://github.com/elceef/subzuf)**:** _subzuf_, son derece basit ama etkili, DNS yanıtı güdümlü bir algoritmayla çalışan bir subdomain brute-force fuzzer'ıdır. Özelleştirilmiş bir wordlist veya geçmiş DNS/TLS kayıtları gibi sağlanan girdi verilerini kullanarak, eşleşen başka domain adlarını doğru biçimde sentezler ve DNS taraması sırasında edinilen bilgilere dayanarak bunları döngüsel olarak daha da genişletir.
+- [**subzuf**](https://github.com/elceef/subzuf)**:** _subzuf_ , son derece basit ama etkili, DNS yanıtlarıyla yönlendirilen bir algoritmayla birlikte çalışan bir alt alan adı kaba kuvvet bulucusudur. Özel hazırlanmış bir kelime listesi veya geçmiş DNS/TLS kayıtları gibi sağlanan girdi verilerini kullanarak, karşılık gelen daha fazla alan adını doğru biçimde oluşturur ve DNS taraması sırasında toplanan bilgilere dayanarak bunları döngü halinde daha da genişletir.
 
 ```
 echo www | subzuf facebook.com
 ```
 
-### **Subdomain Keşif İş Akışı**
+### <span class="translation-source-anchor" id="subdomain-discovery-workflow"></span>**Alt Alan Adı Keşif İş Akışı**
 
-Trickest iş akışı örnekleri, tekrarlanabilir subdomain enumerasyonu için OSINT, DNS brute force ve permutation aşamalarını bir araya getirir.<sup>[[9]](#references)[[10]](#references)</sup>
+Trickest iş akışı örnekleri, tekrarlanabilir alt alan adı numaralandırması için OSINT, DNS kaba kuvveti ve permütasyon aşamalarını bir araya getirir.<sup>[[9]](#references)[[10]](#references)</sup>
 
-### **VHosts / Virtual Hosts**
+### <span class="translation-source-anchor" id="vhosts--virtual-hosts"></span>**VHost'lar / Sanal Ana Bilgisayarlar**
 
-Subdomain’lere ait **bir veya birkaç web sayfası** içeren bir IP adresi bulduysanız, IP’deki domain’leri **OSINT kaynaklarında** arayarak veya o IP’deki VHost domain adlarına **brute force uygulayarak** **aynı IP’de web sitesi bulunan başka subdomain’ler** bulmayı deneyebilirsiniz.
+Alt alan adlarına ait **bir veya birkaç web sayfası içeren** bir IP adresi bulduysanız, IP'deki alan adlarını **OSINT kaynaklarında** arayarak veya o IP'deki VHost alan adlarına **kaba kuvvet uygulayarak** **aynı IP'de web sitesi bulunan başka alt alan adlarını bulmayı** deneyebilirsiniz.
 
-#### OSINT
+#### <span class="translation-source-anchor" id="osint-1"></span>OSINT
 
-[**HostHunter**](https://github.com/SpiderLabs/HostHunter) **veya diğer API’leri kullanarak IP’lerdeki bazı VHost’ları** bulabilirsiniz.
+[**HostHunter**](https://github.com/SpiderLabs/HostHunter) **veya diğer API'leri** kullanarak **IP adreslerindeki VHost'ları bulabilirsiniz** .
 
-**Brute Force**
+**Kaba Kuvvet**
 
-Bir web sunucusunda bazı subdomain’lerin gizli olabileceğinden şüpheleniyorsanız, brute force uygulamayı deneyebilirsiniz:
+Bir web sunucusunda bazı alt alan adlarının gizlenmiş olabileceğinden şüpheleniyorsanız kaba kuvvet uygulamayı deneyebilirsiniz:
 
-Name-based vhost’lar için `Host` header’ını fuzz edin ve varsayılan yanıtı filtrelemek üzere ffuf’un auto-calibration özelliğini kullanın.<sup>[[2]](#references)</sup>
+Ad tabanlı vhost'lar için `Host` üstbilgisini fuzz edin ve varsayılan yanıtı filtrelemek üzere ffuf'un otomatik kalibrasyonunu kullanın.<sup>[[2]](#references)</sup>
 
 ```bash
 ffuf -u http://10.10.10.10 -H "Host: FUZZ.example.com" \
@@ -565,181 +566,181 @@ VHostScan -t example.com
 > [!TIP]
 > Bu teknikle dahili/gizli uç noktalara bile erişebilirsiniz.
 
-### **CORS Brute Force**
+### <span class="translation-source-anchor" id="cors-brute-force"></span>**CORS Kaba Kuvveti**
 
-Bazen, _**Origin**_ başlığında geçerli bir alan adı/alt alan adı ayarlandığında yalnızca _**Access-Control-Allow-Origin**_ başlığını döndüren sayfalarla karşılaşırsınız. Bu senaryolarda, bu davranışı kötüye kullanarak yeni **alt alan adlarını** **keşfedebilirsiniz**.
+Bazen yalnızca _**Origin**_ üstbilgisinde geçerli bir alan adı/alt alan adı ayarlandığında _**Access-Control-Allow-Origin**_ üstbilgisini döndüren sayfalarla karşılaşırsınız. Bu senaryolarda, yeni **alt alan adlarını** **keşfetmek** için bu davranıştan yararlanabilirsiniz.
 
 ```bash
 ffuf -w subdomains-top1million-5000.txt -u http://10.10.10.208 -H 'Origin: http://FUZZ.crossfit.htb' -mr "Access-Control-Allow-Origin" -ignore-body
 ```
 
-### **Buckets Brute Force**
+### <span class="translation-source-anchor" id="buckets-brute-force"></span>**Kova Kaba Kuvveti**
 
-Alt alan adlarını ararken herhangi bir **bucket**'a **yönlenip yönlenmediğine** dikkat edin; böyle bir durumda [**izinleri kontrol edin**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)**.**\
-Ayrıca, bu aşamada kapsam içindeki tüm domain'leri bildiğiniz için olası bucket adlarına [**brute force uygulamayı ve izinleri kontrol etmeyi**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum) deneyin.
+**alt alan adlarını** ararken, herhangi bir tür **bucket'a** **yönlenip yönlenmediğine** dikkat edin; bu durumda [**izinleri kontrol edin**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
+Ayrıca, bu noktada kapsam içindeki tüm alan adlarını biliyor olacağınızdan, olası bucket adlarını [**kaba kuvvet yöntemiyle deneyin ve izinleri kontrol edin**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).
 
-### **İzleme**
+### <span class="translation-source-anchor" id="monitorization"></span>**İzleme**
 
-**Certificate Transparency** Logs'u izleyerek bir domain'in **yeni alt alan adları** oluşturup oluşturmadığını [**sublert** ](https://github.com/yassineaboukir/sublert/blob/master/sublert.py) gibi araçlarla **izleyebilirsiniz**.
+Bir alan adının **yeni alt alan adları** oluşturup oluşturmadığını, [**sublert** ](https://github.com/yassineaboukir/sublert/blob/master/sublert.py)'in yaptığı gibi **Sertifika Şeffaflığı** günlüklerini izleyerek **izleyebilirsiniz** .
 
-### **Zafiyet arama**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-2"></span>**Güvenlik açıklarını arama**
 
-Olası [**subdomain takeover**](../../pentesting-web/domain-subdomain-takeover.md#subdomain-takeover) durumlarını kontrol edin.\
-**Alt alan adı** bir **S3 bucket**'a yönleniyorsa [**izinleri kontrol edin**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).
+Olası [**alt alan adı ele geçirme**](../../pentesting-web/domain-subdomain-takeover.md#subdomain-takeover) durumlarını kontrol edin.\
+**Alt alan adı** bir **S3 bucket'ına** yönleniyorsa [**izinleri kontrol edin**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).
 
-Varlık keşfi sırasında bulduklarınızdan **farklı bir IP'ye sahip bir alt alan adı** bulursanız, **temel bir zafiyet taraması** (Nessus veya OpenVAS kullanarak) ve **nmap/masscan/shodan** ile bir [**port taraması**](../pentesting-network/index.html#discovering-hosts-from-the-outside) yapmalısınız. Çalışan servislere bağlı olarak, **bu kitapta onlara "saldırmak" için bazı püf noktaları** bulabilirsiniz.\
-_Bazen alt alan adının, client tarafından kontrol edilmeyen ve bu nedenle kapsamda olmayan bir IP'de barındırıldığını unutmayın; dikkatli olun._
+Varlık keşfinde daha önce bulduklarınızdan **farklı bir IP adresine sahip bir alt alan adı** bulursanız, **temel bir güvenlik açığı taraması** (Nessus veya OpenVAS kullanarak) ve **nmap/masscan/shodan** ile bir [**bağlantı noktası taraması**](../pentesting-network/index.html#discovering-hosts-from-the-outside) yapmalısınız. Çalışan hizmetlere bağlı olarak, bu kitapta onları "saldırmak" için bazı **ipuçları bulabilirsiniz**.\
+_Alt alan adının bazen istemci tarafından kontrol edilmeyen ve dolayısıyla kapsam dışında olan bir IP adresinde barındırılabileceğini unutmayın; dikkatli olun._
 
-## IPs
+## <span class="translation-source-anchor" id="ips"></span>IP'ler
 
-İlk adımlarda bazı **IP aralıkları, domain'ler ve alt alan adları bulmuş** olabilirsiniz.\
-Bu aralıklardaki ve **domain/alt alan adlarıyla ilişkili tüm IP'leri (DNS sorguları)** toplama zamanı.
+İlk adımlarda bazı **IP aralıkları, alan adları ve alt alan adları bulmuş** olabilirsiniz.\
+Şimdi bu aralıklardaki tüm IP'leri **yeniden derleme** ve **alan adları/alt alan adları (DNS sorguları)** zamanı.
 
-Aşağıdaki gibi servisleri kullanarak **domain'ler ve alt alan adlarının daha önce kullandığı IP'leri** de bulabilirsiniz. Bu IP'ler hâlâ client'a ait olabilir (ve [**CloudFlare bypass**](../../network-services-pentesting/pentesting-web/uncovering-cloudflare.md) bulmanızı sağlayabilir).
+Aşağıdakiler gibi hizmetleri kullanarak **alan adları ve alt alan adları tarafından daha önce kullanılmış IP adreslerini** de bulabilirsiniz. Bu IP adresleri hâlâ istemciye ait olabilir (ve [**CloudFlare'i atlatma yöntemlerini**](../../network-services-pentesting/pentesting-web/uncovering-cloudflare.md) bulmanızı sağlayabilir).
 
 - [**SecurityTrails**](https://securitytrails.com/) (geçmiş DNS/IP verileri için ücretli plan gerekir)
 
-Belirli bir IP adresine yönlenen domain'leri [**hakip2host**](https://github.com/hakluke/hakip2host) aracıyla veya [**NetAPI**](https://netapi.com/lookup-ip/) gibi çevrimiçi bir reverse IP lookup hizmetiyle de kontrol edebilirsiniz.
+Belirli bir IP adresine yönlenen alan adlarını [**hakip2host**](https://github.com/hakluke/hakip2host) aracıyla veya [**NetAPI**](https://netapi.com/lookup-ip/) gibi çevrimiçi bir ters IP arama hizmetiyle de kontrol edebilirsiniz.
 
-### **Zafiyet arama**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-3"></span>**Güvenlik açıklarını arama**
 
-**CDN'lere ait olmayan tüm IP'lerde port taraması yapın** (çünkü CDN'lerde ilginizi çekecek bir şey bulma olasılığınız düşüktür). Keşfedilen çalışan servislerde **zafiyetler bulabilirsiniz**.
+**CDN'lere ait olmayan tüm IP adreslerini bağlantı noktası taramasından geçirin** (çünkü büyük olasılıkla oralarda ilginç bir şey bulamazsınız). Keşfedilen çalışan hizmetlerde **güvenlik açıkları bulabilirsiniz**.
 
-Host'ların nasıl taranacağı hakkında bir [**kılavuz**](../pentesting-network/index.html) **bulun.**
+**Sunucuların nasıl taranacağı hakkında bir** [**kılavuz**](../pentesting-network/index.html) **bulun.**
 
-## Web sunucusu arama
+## <span class="translation-source-anchor" id="web-servers-hunting"></span>Web sunucularını arama
 
-> Tüm şirketleri ve varlıklarını bulduk; kapsam içindeki IP aralıklarını, domain'leri ve alt alan adlarını biliyoruz. Şimdi web sunucularını arama zamanı.
+> Tüm şirketleri ve varlıklarını bulduk; kapsam içindeki IP aralıklarını, alan adlarını ve alt alan adlarını biliyoruz. Şimdi web sunucularını arama zamanı.
 
-Önceki adımlarda muhtemelen keşfedilen **IP'ler ve domain'ler üzerinde recon** yaptınız; bu nedenle **olası tüm web sunucularını** zaten bulmuş olabilirsiniz. Ancak bulmadıysanız, kapsam içindeki web sunucularını bulmak için bazı **hızlı yöntemlere** şimdi göz atacağız.
+Önceki adımlarda muhtemelen keşfedilen IP'ler ve alan adları üzerinde zaten bir **keşif çalışması yaptınız**; bu nedenle **olası tüm web sunucularını** zaten bulmuş olabilirsiniz. Ancak bulmadıysanız, kapsam içinde web sunucularını aramak için bazı **hızlı yöntemlere** şimdi göz atacağız.
 
-Bunun **web uygulamalarını keşfetmeye yönelik** olduğunu unutmayın; bu nedenle kapsam **izin veriyorsa** zafiyet ve port taramasını da **yapmalısınız**.
+Lütfen bunun **web uygulamalarının keşfine yönelik** olacağını unutmayın; bu nedenle kapsam izin veriyorsa **güvenlik açığı** ve **port taraması** da yapmalısınız (**izin veriliyorsa** ).
 
-[**masscan** kullanarak web sunucularıyla ilişkili açık portları keşfetmenin **hızlı bir yöntemini burada bulabilirsiniz**](../pentesting-network/index.html#http-port-discovery).\
-Web sunucularını aramak için kullanışlı bir diğer araç [**httprobe**](https://github.com/tomnomnom/httprobe)**,** [**fprobe**](https://github.com/theblackturtle/fprobe) ve [**httpx**](https://github.com/projectdiscovery/httpx)'tir. Bir domain listesi vermeniz yeterlidir; araç 80 (http) ve 443 (https) portlarına bağlanmayı dener. Ayrıca, başka portları denemesini de belirtebilirsiniz:
+<açık olan **portları** keşfetmenin **hızlı bir yöntemi** , **web** sunucularıyla ilgili olarak [**masscan** burada bulunabilir](../pentesting-network/index.html#http-port-discovery).\
+Web sunucularını aramak için kullanışlı bir başka araç da [**httprobe**](https://github.com/tomnomnom/httprobe)**,** [**fprobe**](https://github.com/theblackturtle/fprobe) ve [**httpx**](https://github.com/projectdiscovery/httpx). Bir alan adı listesi vermeniz yeterlidir; araç 80 (http) ve 443 (https) portlarına bağlanmayı dener. Ayrıca, başka portları denemesini de belirtebilirsiniz:
 
 ```bash
 cat /tmp/domains.txt | httprobe #Test all domains inside the file for port 80 and 443
 cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 and 8080 and 8443
 ```
 
-### **Ekran Görüntüleri**
+### <span class="translation-source-anchor" id="screenshots"></span>**Ekran görüntüleri**
 
-Kapsamdaki **tüm web sunucularını** (şirketin **IP** adresleri ile tüm **domain** ve **subdomain** adresleri arasından) keşfettiğinize göre, muhtemelen **nereden başlayacağınızı bilmiyorsunuzdur**. Öyleyse işi basitleştirelim ve önce hepsinin ekran görüntülerini almaya başlayalım. Sadece **ana sayfaya göz atarak**, **savunmasız olma ihtimali daha yüksek** olan **tuhaf** endpoint'ler bulabilirsiniz.
+Kapsam dahilindeki **tüm web sunucularını** (şirketin **IP** adresleriyle tüm **alan adları** ve **alt alan adları** arasında) keşfettikten sonra muhtemelen **nereden başlayacağınızı bilmiyorsunuzdur**. Öyleyse işi basitleştirelim ve hepsinin ekran görüntülerini alarak başlayalım. Yalnızca **ana sayfaya** **göz atarak** , **güvenlik açığı** içerme **olasılığı** daha yüksek olan **tuhaf** uç noktalar bulabilirsiniz.
 
-Bu öneriyi uygulamak için [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), [**Gowitness**](https://github.com/sensepost/gowitness) veya [**webscreenshot**](https://github.com/maaaaz/webscreenshot)**.** kullanabilirsiniz.
+Önerilen yöntemi uygulamak için [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), [**Gowitness**](https://github.com/sensepost/gowitness) veya [**webscreenshot**](https://github.com/maaaaz/webscreenshot).
 
-Ayrıca, tüm **ekran görüntülerini** inceleyip **hangilerinin muhtemelen zafiyet içerdiğini** ve hangilerinin içermediğini belirlemesi için [**eyeballer**](https://github.com/BishopFox/eyeballer) aracını kullanabilirsiniz.
+Ayrıca, [**eyeballer**](https://github.com/BishopFox/eyeballer) aracını tüm **ekran görüntülerini** tarayıp **hangilerinin muhtemelen güvenlik açığı içerdiğini** ve hangilerinin içermediğini belirlemesi için kullanabilirsiniz.
 
-## Public Cloud Varlıkları
+## <span class="translation-source-anchor" id="public-cloud-assets"></span>Genel Bulut Varlıkları
 
-Bir şirkete ait olabilecek cloud varlıklarını bulmak için, öncelikle **şirketi tanımlayan anahtar kelimelerden oluşan bir listeyle başlamalısınız**. Örneğin, bir kripto şirketi için `"crypto", "wallet", "dao", "<domain_name>", <"subdomain_names">` gibi kelimeler kullanabilirsiniz.
+Bir şirkete ait olabilecek bulut varlıklarını bulmak için öncelikle **şirketi tanımlayan anahtar kelimelerden oluşan bir liste hazırlamalısınız**. Örneğin, bir kripto para şirketi için şu tür sözcükleri kullanabilirsiniz: `"crypto", "wallet", "dao", "<domain_name>", <"subdomain_names">`.
 
-Ayrıca **bucket'larda sık kullanılan kelimelerden** oluşan wordlist'lere de ihtiyacınız olacak:
+Ayrıca, **bucket adlarında sık kullanılan sözcüklerden** oluşan kelime listelerine de ihtiyacınız olacak:
 
 - [https://raw.githubusercontent.com/cujanovic/goaltdns/master/words.txt](https://raw.githubusercontent.com/cujanovic/goaltdns/master/words.txt)
 - [https://raw.githubusercontent.com/infosec-au/altdns/master/words.txt](https://raw.githubusercontent.com/infosec-au/altdns/master/words.txt)
 - [https://raw.githubusercontent.com/jordanpotti/AWSBucketDump/master/BucketNames.txt](https://raw.githubusercontent.com/jordanpotti/AWSBucketDump/master/BucketNames.txt)
 
-Ardından bu kelimelerle **permutations** oluşturmalısınız (daha fazla bilgi için [**İkinci Tur DNS Brute-Force**](#second-dns-bruteforce-round) bölümüne bakın).
+Ardından, bu sözcüklerden **varyasyonlar** oluşturmalısınız (daha fazla bilgi için [**İkinci Tur DNS Kaba Kuvvet Taraması**](#second-dns-bruteforce-round) bölümüne bakın).
 
-Ortaya çıkan wordlist'lerle [**cloud_enum**](https://github.com/initstring/cloud_enum)**,** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**,** [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **veya** [**S3Scanner**](https://github.com/sa7mon/S3Scanner)**.** gibi araçları kullanabilirsiniz.
+Ortaya çıkan kelime listeleriyle [**cloud_enum**](https://github.com/initstring/cloud_enum)**,** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**,** gibi araçları kullanabilirsiniz; [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **veya** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
 
-Cloud varlıklarını ararken **yalnızca AWS'deki bucket'lara bakmamanız** gerektiğini unutmayın.
+Bulut varlıklarını ararken **yalnızca AWS'deki bucket'lara bakmamanız** gerektiğini unutmayın.
 
-### **Zafiyet arama**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-4"></span>**Güvenlik açıklarını arama**
 
-**Açık bucket'lar veya dışarıya açık cloud function'lar** gibi şeyler bulursanız, bunlara **erişmeli**, neler sunduklarını ve bunları kötüye kullanıp kullanamayacağınızı incelemelisiniz.
+**Açık bucket'lar veya dışarıya açık bulut işlevleri** gibi şeyler bulursanız, size neler sunduklarını ve bunları kötüye kullanıp kullanamayacağınızı görmek için **erişmeyi** deneyin.
 
-## E-postalar
+## <span class="translation-source-anchor" id="emails"></span>E-postalar
 
-Kapsam dahilindeki **domain** ve **subdomain** adresleriyle, **e-posta adreslerini aramaya başlamak için** gereken her şeye sahipsiniz. Bir şirketin e-posta adreslerini bulmak için en iyi sonuçları aldığım **API** ve **araçlar** şunlar:
+Kapsam içindeki **alan adları** ve **alt alan adlarıyla** , e-posta aramaya **başlamak için ihtiyacınız olan her şeye** sahipsiniz. Bir şirkete ait e-posta adreslerini bulmak için en çok işe yarayan **API'ler** ve **araçlar** şunlar:
 
 - [**theHarvester**](https://github.com/laramies/theHarvester) - API'lerle
 - [**https://hunter.io/**](https://hunter.io/) API'si (ücretsiz sürüm)
 - [**https://app.snov.io/**](https://app.snov.io/) API'si (ücretsiz sürüm)
 - [**https://minelead.io/**](https://minelead.io/) API'si (ücretsiz sürüm)
 
-### **Zafiyet arama**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-5"></span>**Güvenlik açıklarını arama**
 
-E-posta adresleri, daha sonra **web login'lerini ve auth servislerini** (SSH gibi) **brute-force etmek** için işinize yarayacak. Ayrıca **phishing** için de gerekliler. Üstelik bu API'ler, e-postanın arkasındaki **kişi hakkında daha fazla bilgi** de sağlayarak phishing kampanyasına yardımcı olabilir.
+E-postalar daha sonra **web girişlerini ve kimlik doğrulama hizmetlerini (SSH gibi) kaba kuvvetle denemek** için işinize yarar. Ayrıca **oltalama saldırıları** için de gereklidir. Dahası, bu API'ler e-postanın arkasındaki **kişi hakkında** daha fazla bilgi verir; bu da oltalama kampanyası için kullanışlıdır.
 
-## Credential Leak'leri
+## <span class="translation-source-anchor" id="credential-leaks"></span>Kimlik Bilgisi Sızıntıları
 
-**Domain**, **subdomain** ve **e-posta adresleriyle**, geçmişte bu e-posta adreslerine ait olarak leak edilmiş credential'ları aramaya başlayabilirsiniz:
+**Alan adları** , **alt alan adları** ve **e-posta adresleriyle** , geçmişte bu e-posta adreslerine ait sızdırılmış kimlik bilgilerini aramaya başlayabilirsiniz:
 
 - [https://leak-lookup.com](https://leak-lookup.com/account/login)
 - [https://www.dehashed.com/](https://www.dehashed.com/)
 
-### **Zafiyet arama**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-6"></span>**Güvenlik açıklarını arama**
 
-**Geçerli ve leak edilmiş** credential'lar bulursanız, bu kolayca elde edilmiş bir kazançtır.
+**Geçerli sızdırılmış** kimlik bilgileri bulursanız, bu çok kolay bir kazanım olur.
 
-## Secret Leak'leri
+## <span class="translation-source-anchor" id="secrets-leaks"></span>Gizli Bilgi Sızıntıları
 
-Credential leak'leri, **hassas bilgilerin leak edilip satıldığı** şirket hack'leriyle ilgilidir. Ancak şirketler, bilgileri bu veritabanlarında yer almayan **başka leak'lerden** de etkilenmiş olabilir:
+Kimlik bilgisi sızıntıları, **hassas bilgilerin sızdırılıp satıldığı** şirket saldırılarıyla bağlantılıdır. Ancak şirketler, bilgileri bu veri tabanlarında bulunmayan **başka sızıntılardan** da etkilenmiş olabilir:
 
-### Github Leak'leri
+### <span class="translation-source-anchor" id="github-leaks"></span>Github Sızıntıları
 
-Credential'lar ve API'ler, **şirketin** veya o şirket için çalışan **kullanıcıların** **public repository**'lerinde leak edilmiş olabilir.\
-Bir **organizasyonun** ve geliştiricilerinin tüm **public repo**'larını **indirmek** ve bunların üzerinde [**gitleaks**](https://github.com/gitleaks/gitleaks) aracını otomatik olarak çalıştırmak için [**Leakos**](https://github.com/carlospolop/Leakos) **aracını** kullanabilirsiniz.
+Kimlik bilgileri ve API'ler, **şirketin** veya şirkette çalışan **kullanıcıların** **herkese açık depolarından** sızmış olabilir.\
+**Araç** olarak [**Leakos**](https://github.com/carlospolop/Leakos)'u kullanarak bir **kuruluşun** ve **geliştiricilerinin** tüm **herkese açık depolarını** **indirebilir** ve [**gitleaks**](https://github.com/gitleaks/gitleaks)'ı bunlar üzerinde otomatik olarak çalıştırabilirsiniz.
 
-**Leakos**, kendisine verilen **URL'lerdeki** tüm **metinler** üzerinde **gitleaks** çalıştırmak için de kullanılabilir; çünkü bazen **web sayfaları da secret'lar içerebilir**.
+**Leakos** , bazen **web sayfalarında da gizli bilgiler bulunduğundan**, kendisine **URL'lerle sağlanan** tüm **metinler** üzerinde **gitleaks** çalıştırmak için de kullanılabilir.
 
-#### Github Dorks
+#### <span class="translation-source-anchor" id="github-dorks"></span>Github Dork'ları
 
-Organizasyonda arama yapabileceğiniz olası **GitHub dorks** için [GitHub dorks ve leak'ler sayfasına](github-leaked-secrets.md) bakın.
+Kuruluşta aramak için olası **GitHub dork'ları** için [GitHub dork'ları ve sızıntıları sayfasına](github-leaked-secrets.md) bakın.
 
-### Pastes Leak'leri
+### <span class="translation-source-anchor" id="pastes-leaks"></span>Pastes Sızıntıları
 
-Saldırganlar, hatta çalışanlar bazen **şirket içeriğini bir paste sitesinde yayınlayabilir**. Bu içerik **hassas bilgiler** içerebilir de içermeyebilir de; yine de aramak oldukça faydalıdır.\
+Bazen saldırganlar ya da yalnızca çalışanlar şirket içeriğini **bir paste sitesinde yayımlar**. Bu içerik **hassas bilgiler** içerebilir de içermeyebilir de; ancak bunları aramak oldukça ilgi çekicidir.\
 Aynı anda 80'den fazla paste sitesinde arama yapmak için [**Pastos**](https://github.com/carlospolop/Pastos) aracını kullanabilirsiniz.
 
-### Google Dorks
+### <span class="translation-source-anchor" id="google-dorks"></span>Google Dork'ları
 
-Eski ama değerli Google dorks, **orada olmaması gereken ve dışarıya açık bilgileri** bulmak için her zaman işe yarar. Tek sorun, [**google-hacking-database**](https://www.exploit-db.com/google-hacking-database) içinde elle çalıştıramayacağınız binlerce olası sorgu bulunmasıdır. Bu nedenle, en sevdiğiniz 10 tanesini seçebilir veya hepsini çalıştırmak için [**Gorks**](https://github.com/carlospolop/Gorks) **gibi bir araç** kullanabilirsiniz.
+Eski ama altın değerindeki Google dork'ları, **orada bulunmaması gereken ifşa olmuş bilgileri** bulmak için her zaman kullanışlıdır. Tek sorun, [**google-hacking-database**](https://www.exploit-db.com/google-hacking-database)'in elle çalıştıramayacağınız **binlerce** olası sorgu içermesidir. Böylece en sevdiğiniz 10 tanesini seçebilir ya da [**Gorks**](https://github.com/carlospolop/Gorks) **gibi bir araç** kullanarak **hepsini çalıştırabilirsiniz**.
 
-_Düzenli Google tarayıcısını kullanarak tüm veritabanını çalıştırmayı bekleyen araçların işi asla bitmez; çünkü Google sizi çok kısa sürede engeller._
+_Veritabanının tamamını normal Google tarayıcısını kullanarak çalıştırmayı bekleyen araçların asla bitmeyeceğini unutmayın; Google sizi çok ama çok kısa sürede engeller._
 
-### **Zafiyet arama**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-7"></span>**Güvenlik açıklarını arama**
 
-**Geçerli ve leak edilmiş** credential'lar veya API token'ları bulursanız, bu kolayca elde edilmiş bir kazançtır.
+**Geçerli sızdırılmış** kimlik bilgileri veya API belirteçleri bulursanız, bu kolayca sonuç alabileceğiniz bir iştir.
 
-## Public Code Zafiyetleri
+## <span class="translation-source-anchor" id="public-code-vulnerabilities"></span>Herkese Açık Kod Güvenlik Açıkları
 
-Şirketin **open-source kodu** olduğunu bulduysanız, kodu **analiz edip** içindeki **zafiyetleri** arayabilirsiniz.
+Şirketin **açık kaynak kodu** olduğunu fark ederseniz, bu kodu **analiz edip** içindeki **güvenlik açıklarını** arayabilirsiniz.
 
-**Dile bağlı olarak** kullanabileceğiniz farklı **araçlar** vardır; [source-code review araçları](../../network-services-pentesting/pentesting-web/code-review-tools.md) listesine bakın.
+Kullanacağınız **araçlar** **programlama diline bağlıdır** ; [kaynak kodu inceleme araçları](../../network-services-pentesting/pentesting-web/code-review-tools.md) listesine bakın.
 
-Ayrıca aşağıdakiler gibi, **public repository'leri taramanıza** olanak tanıyan ücretsiz servisler de vardır:
+Ayrıca, **halka açık depoları taramanıza** olanak tanıyan ücretsiz hizmetler de vardır; örneğin:
 
 - [**Snyk**](https://app.snyk.io/)
 
-## [**Web Pentesting Metodolojisi**](../../network-services-pentesting/pentesting-web/index.html)
+## <span class="translation-source-anchor" id="pentesting-web-methodology"></span>[**Web Sızma Testi Metodolojisi**](../../network-services-pentesting/pentesting-web/index.html)
 
-Bug hunter'ların bulduğu **zafiyetlerin çoğu** **web uygulamalarında** bulunur. Bu nedenle, bu noktada bir **web uygulaması test metodolojisinden** bahsetmek istiyorum. [**Bu bilgiyi burada bulabilirsiniz**](../../network-services-pentesting/pentesting-web/index.html).
+Hata avcıları tarafından bulunan **güvenlik açıklarının çoğu** **web uygulamalarında** yer alır; bu nedenle bu noktada bir **web uygulaması test metodolojisinden** söz etmek istiyorum; bu bilgiyi [**burada bulabilirsiniz**](../../network-services-pentesting/pentesting-web/index.html).
 
-Ayrıca [**Web Automated Scanners open source tools**](../../network-services-pentesting/pentesting-web/index.html#automatic-scanners) bölümüne özellikle dikkat çekmek istiyorum. Bu araçların çok hassas zafiyetler bulmasını beklememelisiniz; ancak **başlangıç seviyesinde web bilgisi edinmek için iş akışlarında kullanışlıdırlar.**
+Ayrıca [**Web Otomatik Tarayıcıları açık kaynak araçları**](../../network-services-pentesting/pentesting-web/index.html#automatic-scanners) bölümüne özellikle değinmek istiyorum; bunların çok hassas güvenlik açıklarını bulmasını beklememelisiniz, ancak başlangıç düzeyinde web bilgisi edinmek için bunları **iş akışlarına dahil etmek kullanışlıdır.**
 
-## Özet
+## <span class="translation-source-anchor" id="recapitulation"></span>Özet
 
-> Tebrikler! Bu noktada **tüm temel keşif işlemlerini** tamamlamış oldunuz. Evet, bunlar temel işlemler; çünkü çok daha fazla keşif yapılabilir (ileride daha fazla numara göreceğiz).
+> Tebrikler! Bu noktada **temel keşif çalışmalarının tamamını** gerçekleştirdiniz. Evet, bu temel düzeyde; çünkü çok daha fazla keşif yapılabilir (ileride daha fazla yöntemi göreceğiz).
 
-Şimdiye kadar şunları yaptınız:
+Yani artık şunları yaptınız:
 
-1. Kapsamdaki tüm **şirketleri** buldunuz
-2. Şirketlere ait tüm **varlıkları** buldunuz (kapsam dahilindeyse bazı zafiyet taramaları yaptınız)
-3. Şirketlere ait tüm **domain** adreslerini buldunuz
-4. Bu domain'lere ait tüm **subdomain** adreslerini buldunuz (subdomain takeover var mı?)
-5. Kapsam dahilindeki tüm **IP** adreslerini buldunuz (**CDN'lerden gelen ve gelmeyen**).
-6. Tüm **web sunucularını** bulup ekran görüntülerini aldınız (daha yakından incelenmeye değer tuhaf bir şey var mı?)
-7. Şirkete ait olabilecek tüm **public cloud varlıklarını** buldunuz.
-8. **Kolayca büyük kazanç sağlayabilecek** **e-posta adreslerini**, **credential leak'lerini** ve **secret leak'lerini** buldunuz.
-9. Bulduğunuz tüm web sitelerinde **Pentesting** yaptınız
+1. Kapsam dahilindeki tüm **şirketleri** buldunuz
+2. Şirketlere ait tüm **varlıkları** bulun (kapsamdaysa bazı güvenlik açığı taramaları da yapın)
+3. Şirketlere ait tüm **alan adlarını** bulun
+4. Alan adlarının tüm **alt alan adlarını** bulun (alt alan adı ele geçirme olasılığı var mı?)
+5. Kapsam içindeki tüm **IP adreslerini** bulun (**CDN'lerden gelen ve gelmeyen**).
+6. Tüm **web sunucularını** bulun ve bunların **ekran görüntülerini** alın (daha yakından incelenmeye değer tuhaf bir şey var mı?)
+7. Şirkete ait tüm **potansiyel genel bulut varlıklarını** bulun.
+8. Size **çok kolay bir şekilde büyük bir kazanç** sağlayabilecek **e-postalar**, **kimlik bilgisi sızıntıları** ve **gizli bilgi sızıntıları** .
+9. Bulduğunuz tüm web sitelerinde **sızma testi yapın**
 
-## **Tam Recon Otomasyon Araçları**
+## <span class="translation-source-anchor" id="full-recon-automatic-tools"></span>**Tam Otomatik Keşif Araçları**
 
-Verilen bir kapsama karşı önerilen işlemlerin bir kısmını gerçekleştiren çeşitli araçlar vardır.
+Belirli bir kapsamda önerilen eylemlerin bir kısmını gerçekleştirebilen çeşitli araçlar mevcut.
 
 - [**https://github.com/yogeshojha/rengine**](https://github.com/yogeshojha/rengine)
 - [**https://github.com/j3ssie/Osmedeus**](https://github.com/j3ssie/Osmedeus)
@@ -750,15 +751,15 @@ Verilen bir kapsama karşı önerilen işlemlerin bir kısmını gerçekleştire
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Jason Haddix – Bug Hunter Metodolojisi v4.0: Recon Sürümü](https://www.youtube.com/watch?v=p4JgIu1mceI)
-- [2] [0xdf – HTB: Guardian](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)
-- [3] [Aaron Ringo (Bishop Fox) – Favicon'lar Hakkında: Tarayıcı Simgelerinden Attack Surface Intelligence'a](https://bishopfox.com/blog/on-favicons-from-browser-icons-to-attack-surface-intelligence)
+- [1] [Jason Haddix – Bug Avcısının Metodolojisi v4.0: Keşif Sürümü](https://www.youtube.com/watch?v=p4JgIu1mceI)
+- [2] [0xdf – HTB: Muhafız](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)
+- [3] [Aaron Ringo (Bishop Fox) – Favicon'lar Üzerine: Tarayıcı Simgelerinden Saldırı Yüzeyi İstihbaratına](https://bishopfox.com/blog/on-favicons-from-browser-icons-to-attack-surface-intelligence)
 - [4] [BishopFox/Favicons](https://github.com/BishopFox/Favicons)
 - [5] [Devansh Batham (@Asm0d3us) – Bug Bounty'ler, OSINT ve daha fazlası için favicon.ico'yu silahlandırmak](https://medium.com/@Asm0d3us/weaponizing-favicon-ico-for-bugbounties-osint-and-what-not-ace3c214e139)
-- [6] [Arseniy Sharoglazov – Certificate Transparency Üzerinde Zaman Korelasyonu Saldırısıyla Domain'leri Keşfetmek](https://swarm.ptsecurity.com/discovering-domains-via-a-time-correlation-attack)
-- [7] [Kieran Miyamoto (kmsec.uk) – Pasif Takeover: Maliyetli Bir Subdomain Takeover Kampanyasını Ortaya Çıkarmak (ve Taklit Etmek)](https://kmsec.uk/blog/passive-takeover/)
-- [8] [cramppet – Regulator: Subdomain Enumeration için Özgün Bir Yöntem](https://cramppet.github.io/regulator/index.html)
-- [9] [Carlos Polop – Tam Subdomain Keşif İş Akışı, Bölüm 1](https://trickest.com/blog/full-subdomain-discovery-using-workflow/)
-- [10] [Carlos Polop – Otomatik Trickest İş Akışı ile Tam Subdomain Brute Force Keşfi, Bölüm 2](https://trickest.com/blog/full-subdomain-brute-force-discovery-using-workflow/)
+- [6] [Arseniy Sharoglazov – Sertifika Şeffaflığı Üzerinde Zaman Korelasyonu Saldırısıyla Alan Adlarını Keşfetme](https://swarm.ptsecurity.com/discovering-domains-via-a-time-correlation-attack)
+- [7] [Kieran Miyamoto (kmsec.uk) – Pasif Ele Geçirme: Maliyetli Bir Alt Alan Adı Ele Geçirme Kampanyasını Ortaya Çıkarma (ve Taklit Etme)](https://kmsec.uk/blog/passive-takeover/)
+- [8] [cramppet – Regulator: Alt Alan Adı Numaralandırma İçin Benzersiz Bir Yöntem](https://cramppet.github.io/regulator/index.html)
+- [9] [Carlos Polop – Eksiksiz Alt Alan Adı Keşif İş Akışı, Bölüm 1](https://trickest.com/blog/full-subdomain-discovery-using-workflow/)
+- [10] [Carlos Polop – Otomatik Trickest İş Akışıyla Tam Kapsamlı Alt Alan Adı Kaba Kuvvet Keşfi, Bölüm 2](https://trickest.com/blog/full-subdomain-brute-force-discovery-using-workflow/)
 - [11] [InfoSecMatter – favihash çıktı ekran görüntüsü](https://www.infosecmatter.com/wp-content/uploads/2020/07/favihash.jpg)
 {{#include ../../banners/hacktricks-training.md}}
