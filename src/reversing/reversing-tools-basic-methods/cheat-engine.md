@@ -3,167 +3,168 @@
 {{#include ../../banners/hacktricks-training.md}}
 
 [**Cheat Engine**](https://www.cheatengine.org/downloads.php) é um programa útil para descobrir onde valores importantes são armazenados na memória de um jogo em execução e alterá-los.\
-Quando você o baixa e executa, é apresentado a um **tutorial** sobre como usar a ferramenta. Se quiser aprender a usar a ferramenta, é altamente recomendado concluí-lo.
+Ao baixar e executar o programa, será **apresentado** a você um **tutorial** sobre como usar a ferramenta. Se quiser aprender a usar a ferramenta, é altamente recomendável concluí-lo.
 
-## O que você está procurando?
+## <span class="translation-source-anchor" id="what-are-you-searching"></span>O que você está procurando?
 
 ![Cheat Engine - O que você está procurando?: O que você está procurando?](<../../images/image (762).png>)
 
-Essa ferramenta é muito útil para descobrir **onde algum valor** (geralmente um número) **está armazenado na memória** de um programa.\
-**Geralmente, os números** são armazenados no formato de **4bytes**, mas você também pode encontrá-los nos formatos **double** ou **float**, ou pode querer procurar algo **diferente de um número**. Por esse motivo, você precisa ter certeza de que **selecionou** o que deseja **procurar**:
+Esta ferramenta é muito útil para descobrir **onde um valor** (geralmente um número) **está armazenado na memória** de um programa.\
+**Geralmente, os números** são armazenados no formato **4bytes** , mas também podem ser encontrados nos formatos **double** ou **float** , ou talvez você queira procurar algo **que não seja um número**. Por esse motivo, você precisa ter certeza de **selecionar** o que deseja **procurar**:
 
-![Cheat Engine - O que você está procurando?: Geralmente, os números são armazenados no formato de 4bytes, mas você também pode encontrá-los nos formatos double ou float, ou pode querer procurar algo...](<../../images/image (324).png>)
+![Cheat Engine - O que você está procurando?: Geralmente, os números são armazenados no formato 4bytes, mas também podem ser encontrados nos formatos double ou float, ou talvez você queira procurar algo...](<../../images/image (324).png>)
 
-Você também pode indicar **diferentes** tipos de **buscas**:
+Você também pode indicar **diferentes** tipos de **busca**:
 
-![Cheat Engine - O que você está procurando?: Você também pode indicar diferentes tipos de buscas](<../../images/image (311).png>)
+![Cheat Engine - O que você está procurando?: Você também pode indicar diferentes tipos de busca](<../../images/image (311).png>)
 
-Você também pode marcar a caixa para **parar o jogo durante a varredura da memória**:
+Você também pode marcar a caixa para **pausar o jogo durante a varredura da memória**:
 
-![Cheat Engine - O que você está procurando?: Você também pode marcar a caixa para parar o jogo durante a varredura da memória](<../../images/image (1052).png>)
+![Cheat Engine - O que você está procurando?: Você também pode marcar a caixa para pausar o jogo durante a varredura da memória](<../../images/image (1052).png>)
 
-### Hotkeys
+### <span class="translation-source-anchor" id="hotkeys"></span>Teclas de atalho
 
-Em _**Edit --> Settings --> Hotkeys**_, você pode definir diferentes **hotkeys** para diferentes finalidades, como **parar** o **jogo** (o que é bastante útil se, em algum momento, você quiser fazer uma varredura da memória). Outras opções estão disponíveis:
+Em _**Editar --> Configurações --> Teclas de atalho**_ , você pode definir diferentes **teclas de atalho** para várias finalidades, como **pausar** o **jogo** (o que é bastante útil se em algum momento você quiser fazer uma varredura da memória). Há outras opções disponíveis:
 
-![O que você está procurando? - Hotkeys: Em Edit -- Settings -- Hotkeys, você pode definir diferentes hotkeys para diferentes finalidades, como parar o jogo (o que é bastante útil se, em algum momento, você...](<../../images/image (864).png>)
+![O que você está procurando? - Teclas de atalho: Em Editar -- Configurações -- Teclas de atalho, você pode definir diferentes teclas de atalho para várias finalidades, como pausar o jogo (o que é bastante útil se em algum momento você...](<../../images/image (864).png>)
 
-## Modificando o valor
+## <span class="translation-source-anchor" id="modifying-the-value"></span>Modificando o valor
 
-Depois que você **encontrar** onde está o **valor** que está **procurando** (mais informações nas etapas a seguir), você pode **modificá-lo** clicando duas vezes nele e, em seguida, clicando duas vezes no valor:
+Depois de **encontrar** onde está o **valor** que você está **procurando** (mais informações nas próximas etapas), você pode **modificá-lo** clicando duas vezes nele e, em seguida, clicando duas vezes no valor:
 
-![Hotkeys - Modificando o valor: Depois que você encontrar onde está o valor que está procurando (mais informações nas etapas a seguir), você pode modificá-lo clicando duas vezes nele e, em seguida, clicando duas vezes...](<../../images/image (563).png>)
+![Teclas de atalho - Modificando o valor: Depois de encontrar onde está o valor que você está procurando (mais informações nas próximas etapas), você pode modificá-lo clicando duas vezes nele e, em seguida, clicando duas vezes...](<../../images/image (563).png>)
 
-E, por fim, **marcando a caixa** para que a modificação seja feita na memória:
+E, por fim, **marcando a caixa** para aplicar a modificação na memória:
 
-![Hotkeys - Modificando o valor: E, por fim, marcando a caixa para que a modificação seja feita na memória](<../../images/image (385).png>)
+![Teclas de atalho - Modificando o valor: E, por fim, marcando a caixa para aplicar a modificação na memória](<../../images/image (385).png>)
 
-A **alteração** na **memória** será **aplicada** imediatamente (observe que, até que o jogo use esse valor novamente, o valor **não será atualizado no jogo**).
+A **alteração** na **memória** será **aplicada** imediatamente (observe que, até que o jogo use esse valor novamente, ele **não será atualizado no jogo**).
 
-## Procurando o valor
+## <span class="translation-source-anchor" id="searching-the-value"></span>Procurando o valor
 
-Vamos supor que exista um valor importante (como a vida do seu usuário) que você queira aumentar e que esteja procurando esse valor na memória.
+Então, vamos supor que exista um valor importante (como a vida do seu personagem) que você queira aumentar e que esteja procurando esse valor na memória)
 
-### Por meio de uma alteração conhecida
+### <span class="translation-source-anchor" id="through-a-known-change"></span>Por meio de uma alteração conhecida
 
-Supondo que você esteja procurando o valor 100, você **realiza uma varredura** procurando esse valor e encontra muitas ocorrências:
+Supondo que você esteja procurando o valor 100, **faça uma varredura** buscando esse valor e encontrará muitas correspondências:
 
-![Procurando o valor - Por meio de uma alteração conhecida: Supondo que você esteja procurando o valor 100, você realiza uma varredura procurando esse valor e encontra muitas ocorrências](<../../images/image (108).png>)
+![Procurando o valor - Por meio de uma alteração conhecida: Supondo que você esteja procurando o valor 100, faça uma varredura buscando esse valor e encontrará muitas correspondências](<../../images/image (108).png>)
 
-Em seguida, você faz algo para que o **valor mude**, **para** o jogo e **realiza** uma **nova varredura**:
+Então, faça algo para que o **valor mude**, **pause** o jogo e **faça** uma **nova varredura**:
 
-![Procurando o valor - Por meio de uma alteração conhecida: Em seguida, você faz algo para que o valor mude, para o jogo e realiza uma nova varredura](<../../images/image (684).png>)
+![Procurando o valor - Por meio de uma alteração conhecida: Então, faça algo para que o valor mude, pause o jogo e faça uma nova varredura](<../../images/image (684).png>)
 
-O Cheat Engine procurará os **valores** que **passaram de 100 para o novo valor**. Parabéns, você **encontrou** o **endereço** do valor que estava procurando e agora pode modificá-lo.\
-_Se ainda houver vários valores, faça algo para modificar esse valor novamente e realize outra "nova varredura" para filtrar os endereços._
+O Cheat Engine buscará os **valores** que **passaram de 100 para o novo valor**. Parabéns, você **encontrou** o **endereço** do valor que estava procurando; agora você pode modificá-lo.\
+_Se ainda houver vários valores, faça algo para modificar esse valor novamente e execute outra «nova varredura» para filtrar os endereços._
 
-### Valor desconhecido, alteração conhecida
+### <span class="translation-source-anchor" id="unknown-value-known-change"></span>Valor desconhecido, alteração conhecida
 
-No cenário em que você **não conhece o valor**, mas sabe **como fazê-lo mudar** (e até mesmo o valor da alteração), você pode procurar esse número.
+No cenário em que você **não sabe o valor** , mas sabe **como fazê-lo mudar** (e até mesmo o valor da alteração), pode procurar o número.
 
-Comece realizando uma varredura do tipo "**Unknown initial value**":
+Então, comece fazendo uma varredura do tipo «**Valor inicial desconhecido**»:
 
-![Por meio de uma alteração conhecida - Valor desconhecido, alteração conhecida: Comece realizando uma varredura do tipo " Unknown initial value "](<../../images/image (890).png>)
+![Por meio de uma alteração conhecida - Valor desconhecido, alteração conhecida: Então, comece fazendo uma varredura do tipo «Valor inicial desconhecido»](<../../images/image (890).png>)
 
-Em seguida, faça o valor mudar, indique **como** o **valor** **mudou** (no meu caso, ele diminuiu em 1) e realize uma **nova varredura**:
+Em seguida, faça o valor mudar, indique **como** o **valor** **mudou** (no meu caso, diminuiu em 1) e faça uma **nova varredura**:
 
-![Por meio de uma alteração conhecida - Valor desconhecido, alteração conhecida: Em seguida, faça o valor mudar, indique como o valor mudou (no meu caso, ele diminuiu em 1) e realize uma nova varredura](<../../images/image (371).png>)
+![Por meio de uma alteração conhecida - Valor desconhecido, alteração conhecida: Em seguida, faça o valor mudar, indique como o valor mudou (no meu caso, diminuiu em 1) e faça uma nova varredura](<../../images/image (371).png>)
 
-Serão apresentados **todos os valores que foram modificados da maneira selecionada**:
+Serão exibidos **todos os valores que foram modificados da maneira selecionada**:
 
-![Por meio de uma alteração conhecida - Valor desconhecido, alteração conhecida: Serão apresentados todos os valores que foram modificados da maneira selecionada](<../../images/image (569).png>)
+![Por meio de uma alteração conhecida - Valor desconhecido, alteração conhecida: Serão exibidos todos os valores que foram modificados da maneira selecionada](<../../images/image (569).png>)
 
-Depois que encontrar seu valor, você poderá modificá-lo.
+Depois de encontrar o valor, você poderá modificá-lo.
 
-Observe que há **muitas alterações possíveis** e você pode executar essas **etapas quantas vezes quiser** para filtrar os resultados:
+Observe que há **muitas alterações possíveis** e você pode repetir estas **etapas quantas vezes quiser** para filtrar os resultados:
 
-![Por meio de uma alteração conhecida - Valor desconhecido, alteração conhecida: Observe que há muitas alterações possíveis e você pode executar essas etapas quantas vezes quiser para filtrar os resultados](<../../images/image (574).png>)
+![Por meio de uma alteração conhecida - Valor desconhecido, alteração conhecida: Observe que há muitas alterações possíveis e você pode repetir estas etapas quantas vezes quiser para filtrar os resultados](<../../images/image (574).png>)
 
-### Endereço de memória aleatório - Encontrando o código
+### <span class="translation-source-anchor" id="random-memory-address---finding-the-code"></span>Endereço de memória aleatório - Encontrando o código
 
-Até agora, aprendemos a encontrar um endereço que armazena um valor, mas é muito provável que, em **execuções diferentes do jogo, esse endereço esteja em locais diferentes da memória**. Portanto, vamos descobrir como sempre encontrar esse endereço.
+Até agora, aprendemos a encontrar um endereço que armazena um valor, mas é muito provável que, em **execuções diferentes do jogo, esse endereço fique em lugares diferentes da memória**. Então, vamos descobrir como encontrar esse endereço sempre.
 
-Usando alguns dos truques mencionados, encontre o endereço onde o jogo atual está armazenando o valor importante. Em seguida (parando o jogo, se desejar), clique com o **botão direito** no **endereço** encontrado e selecione "**Find out what accesses this address**" ou "**Find out what writes to this address**":
+Usando alguns dos truques mencionados, encontre o endereço onde o jogo atual está armazenando o valor importante. Em seguida (pausando o jogo, se quiser), clique com o **botão direito** no **endereço** encontrado e selecione «**Descobrir o que acessa este endereço**» ou «**Descobrir o que grava neste endereço**»:
 
 ![Valor desconhecido, alteração conhecida - Endereço de memória aleatório - Encontrando o código: Usando alguns dos truques mencionados, encontre o endereço onde o jogo atual está armazenando o valor importante. Em seguida...](<../../images/image (1067).png>)
 
-A **primeira opção** é útil para saber quais **partes** do **código** estão **usando** esse **endereço** (o que é útil para outras coisas, como **saber onde você pode modificar o código** do jogo).\
-A **segunda opção** é mais **específica** e será mais útil neste caso, pois estamos interessados em saber **de onde esse valor está sendo escrito**.
+A **primeira opção** é útil para saber quais **partes** do **código** estão **usando** este **endereço** (o que é útil para outras coisas, como **saber onde você pode modificar o código** do jogo).\
+A **segunda opção** é mais **específica** e será mais útil neste caso, pois queremos saber **de onde este valor está sendo escrito**.
 
-Depois que você selecionar uma dessas opções, o **debugger** será **anexado** ao programa e uma nova **janela vazia** aparecerá. Agora, **jogue** e **modifique** esse **valor** (sem reiniciar o jogo). A **janela** deverá ser **preenchida** com os **endereços** que estão **modificando** o **valor**:
+Depois de selecionar uma dessas opções, o **depurador** será **conectado** ao programa e uma nova **janela vazia** aparecerá. Agora, **jogue** o **jogo** e **modifique** esse **valor** (sem reiniciar o jogo). A **janela** deverá ser **preenchida** com os **endereços** que estão **modificando** o **valor**:
 
-![Valor desconhecido, alteração conhecida - Endereço de memória aleatório - Encontrando o código: Depois que você selecionar uma dessas opções, o debugger será anexado ao programa e uma nova janela vazia...](<../../images/image (91).png>)
+![Valor desconhecido, alteração conhecida - Endereço de memória aleatório - Encontrando o código: depois de selecionar uma dessas opções, o depurador será conectado ao programa e uma nova janela vazia aparecerá...](<../../images/image (91).png>)
 
-Agora que você encontrou o endereço que modifica o valor, pode **modificar o código como quiser** (o Cheat Engine permite modificá-lo rapidamente para NOPs):
+Agora que você encontrou o endereço que está modificando o valor, pode **modificar o código como quiser** (o Cheat Engine permite modificá-lo rapidamente para NOPs):
 
-![Valor desconhecido, alteração conhecida - Endereço de memória aleatório - Encontrando o código: Agora que você encontrou o endereço que modifica o valor, pode modificar o código como quiser (o Cheat Engine...](<../../images/image (1057).png>)
+![Valor desconhecido, alteração conhecida - Endereço de memória aleatório - Encontrando o código: agora que você encontrou o endereço que está modificando o valor, pode modificar o código como quiser (o Cheat Engine...](<../../images/image (1057).png>)
 
-Assim, você pode modificá-lo para que o código não afete seu número ou sempre o afete de maneira positiva.
+Assim, você pode modificá-lo para que o código não afete seu número ou sempre o afete de forma positiva.
 
-### Endereço de memória aleatório - Encontrando o ponteiro
+### <span class="translation-source-anchor" id="random-memory-address---finding-the-pointer"></span>Endereço de memória aleatório - Encontrando o ponteiro
 
-Seguindo as etapas anteriores, encontre onde está o valor no qual você está interessado. Em seguida, usando "**Find out what writes to this address**", descubra qual endereço escreve esse valor e clique duas vezes nele para obter a visualização da disassembly:
+Seguindo as etapas anteriores, encontre onde está o valor de seu interesse. Em seguida, usando "**Descobrir o que grava neste endereço**", descubra qual endereço grava esse valor e clique duas vezes nele para abrir a visualização de desmontagem:
 
-![Endereço de memória aleatório - Encontrando o código - Endereço de memória aleatório - Encontrando o ponteiro: Seguindo as etapas anteriores, encontre onde está o valor no qual você está interessado. Em seguida, usando " Find out...](<../../images/image (1039).png>)
+![Endereço de memória aleatório - Encontrando o código - Endereço de memória aleatório - Encontrando o ponteiro: seguindo as etapas anteriores, encontre onde está o valor de seu interesse. Em seguida, usando " Descobrir o que...](<../../images/image (1039).png>)
 
-Depois, realize uma nova varredura **procurando o valor hexadecimal entre "\[]"** (o valor de $edx neste caso):
+Em seguida, faça uma nova busca **procurando o valor hexadecimal entre "\[]"** (o valor de $edx neste caso):
 
-![Endereço de memória aleatório - Encontrando o código - Endereço de memória aleatório - Encontrando o ponteiro: Depois, realize uma nova varredura procurando o valor hexadecimal entre " ()" (o valor de $edx neste caso)](<../../images/image (994).png>)
+![Endereço de memória aleatório - Encontrando o código - Endereço de memória aleatório - Encontrando o ponteiro: em seguida, faça uma nova busca procurando o valor hexadecimal entre " ()" (o valor de $edx neste caso)](<../../images/image (994).png>)
 
-(_Se aparecerem vários, geralmente você precisa do que possui o menor endereço_)\
-Agora, **encontramos o ponteiro que modificará o valor no qual estamos interessados**.
+(_Se aparecerem vários, geralmente você precisa do que tem o menor endereço_)\
+Agora, encontramos o **ponteiro que modificará o valor de nosso interesse**.
 
-Clique em "**Add Address Manually**":
+Clique em "**Adicionar endereço manualmente**":
 
-![Endereço de memória aleatório - Encontrando o código - Endereço de memória aleatório - Encontrando o ponteiro: Clique em " Add Address Manually "](<../../images/image (990).png>)
+![Endereço de memória aleatório - Encontrando o código - Endereço de memória aleatório - Encontrando o ponteiro: clique em " Adicionar endereço manualmente "](<../../images/image (990).png>)
 
-Agora, clique na caixa de seleção "Pointer" e adicione o endereço encontrado na caixa de texto (neste cenário, o endereço encontrado na imagem anterior era "Tutorial-i386.exe"+2426B0):
+Agora, marque a caixa de seleção "Pointer" e adicione o endereço encontrado na caixa de texto (neste cenário, o endereço encontrado na imagem anterior era "Tutorial-i386.exe"+2426B0):
 
-![Endereço de memória aleatório - Encontrando o código - Endereço de memória aleatório - Encontrando o ponteiro: Agora, clique na caixa de seleção "Pointer" e adicione o endereço encontrado na caixa de texto (neste cenário,...](<../../images/image (392).png>)
+![Endereço de memória aleatório - Encontrando o código - Endereço de memória aleatório - Encontrando o ponteiro: agora, marque a caixa de seleção "Pointer" e adicione o endereço encontrado na caixa de texto (neste cenário,...](<../../images/image (392).png>)
 
-(Observe como o primeiro "Address" é preenchido automaticamente com o endereço do ponteiro que você inseriu)
+(Observe que o primeiro "Endereço" é preenchido automaticamente com o endereço do ponteiro que você inserir)
 
 Clique em OK e um novo ponteiro será criado:
 
-![Endereço de memória aleatório - Encontrando o código - Endereço de memória aleatório - Encontrando o ponteiro: Clique em OK e um novo ponteiro será criado](<../../images/image (308).png>)
+![Endereço de memória aleatório - Encontrando o código - Endereço de memória aleatório - Encontrando o ponteiro: clique em OK e um novo ponteiro será criado](<../../images/image (308).png>)
 
-Agora, sempre que você modificar esse valor, estará **modificando o valor importante, mesmo que o endereço de memória onde o valor está seja diferente.**
+Agora, sempre que você modifica esse valor, está **modificando o valor importante, mesmo que o endereço de memória onde ele está seja diferente.**
 
-### Code Injection
+### <span class="translation-source-anchor" id="code-injection"></span>Injeção de código
 
-Code injection é uma técnica na qual você injeta um trecho de código no processo-alvo e, em seguida, redireciona a execução do código para passar pelo código escrito por você (como receber pontos em vez de perdê-los).
+A injeção de código é uma técnica na qual você injeta um trecho de código no processo-alvo e, em seguida, redireciona a execução para passar pelo código que você escreveu (por exemplo, receber pontos em vez de perdê-los).
 
-Então, imagine que você encontrou o endereço que está subtraindo 1 da vida do seu jogador:
+Imagine que você encontrou o endereço que subtrai 1 da vida do seu personagem:
 
-![Endereço de memória aleatório - Encontrando o ponteiro - Code Injection: Então, imagine que você encontrou o endereço que está subtraindo 1 da vida do seu jogador](<../../images/image (203).png>)
+![Endereço de memória aleatório - Encontrando o ponteiro - Injeção de código: Imagine que você encontrou o endereço que subtrai 1 da vida do seu personagem](<../../images/image (203).png>)
 
-Clique em Show disassembler para obter o **código disassemblado**.\
+Clique em Show disassembler para obter o **código desmontado**.\
 Em seguida, clique em **CTRL+a** para abrir a janela Auto assemble e selecione _**Template --> Code Injection**_
 
-![Endereço de memória aleatório - Encontrando o ponteiro - Code Injection: Em seguida, clique em CTRL+a para abrir a janela Auto assemble e selecione Template -- Code Injection](<../../images/image (902).png>)
+![Endereço de memória aleatório - Encontrando o ponteiro - Injeção de código: Em seguida, clique em CTRL+a para abrir a janela Auto assemble e selecione Template -- Code Injection](<../../images/image (902).png>)
 
-Preencha o **endereço da instrução que deseja modificar** (isso geralmente é preenchido automaticamente):
+Preencha o **endereço da instrução que você quer modificar** (geralmente, ele é preenchido automaticamente):
 
-![Endereço de memória aleatório - Encontrando o ponteiro - Code Injection: Preencha o endereço da instrução que deseja modificar (isso geralmente é preenchido automaticamente)](<../../images/image (744).png>)
+![Endereço de memória aleatório - Encontrando o ponteiro - Injeção de código: Preencha o endereço da instrução que você quer modificar (geralmente, ele é preenchido automaticamente)](<../../images/image (744).png>)
 
-Um template será gerado:
+Um modelo será gerado:
 
-![Endereço de memória aleatório - Encontrando o ponteiro - Code Injection: Um template será gerado](<../../images/image (944).png>)
+![Endereço de memória aleatório - Encontrando o ponteiro - Injeção de código: Um modelo será gerado](<../../images/image (944).png>)
 
-Agora, insira seu novo código assembly na seção "**newmem**" e remova o código original de "**originalcode**" se não quiser que ele seja executado**.** Neste exemplo, o código injetado adicionará 2 pontos em vez de subtrair 1:
+Insira seu novo código assembly na seção "**newmem**" e remova o código original de "**originalcode**" se não quiser que ele seja executado. Neste exemplo, o código injetado adicionará 2 pontos em vez de subtrair 1:
 
-![Endereço de memória aleatório - Encontrando o ponteiro - Code Injection: Agora, insira seu novo código assembly na seção " newmem " e remova o código original de " originalcode " se não...](<../../images/image (521).png>)
+![Endereço de memória aleatório - Encontrando o ponteiro - Injeção de código: Insira seu novo código assembly na seção " newmem " e remova o código original de " originalcode " se não quiser que ele seja executado...](<../../images/image (521).png>)
 
-**Clique em execute e assim por diante, e seu código deverá ser injetado no programa, alterando o comportamento da funcionalidade!**
+**Clique em execute e assim por diante; seu código deverá ser injetado no programa, alterando o comportamento da funcionalidade!**
 
-## Code Injection seguro contra relocação com assinaturas AOB
+## <span class="translation-source-anchor" id="relocation-safe-code-injection-with-aob-signatures"></span>Injeção de código segura para realocação com assinaturas AOB
 
-Um script que faz hook em `game.exe+123456` pode deixar de funcionar após o ASLR ou uma atualização de software. Uma **assinatura Array of Bytes (AOB)** encontra a instrução a partir do código de máquina ao seu redor. Use `aobscanmodule` para restringir a busca a um módulo. Faça a assinatura ser longa o suficiente para retornar uma única correspondência. Use wildcards nos bytes de relocação, endereços e outros bytes que possam mudar. Não use wildcards na instrução inteira que você precisa restaurar.<sup>[[4]](#references)</sup>
+Um script que conecta um hook a `game.exe+123456` pode deixar de funcionar após uma alteração do ASLR ou uma atualização do software. Uma **assinatura de Array de Bytes (AOB)** encontra a instrução usando o código de máquina ao redor dela. Use `aobscanmodule` para limitar a busca a um módulo. Faça a assinatura longa o suficiente para retornar uma única correspondência. Use curingas para os bytes de realocação, endereços e outros bytes que possam mudar. Não use curingas para substituir toda a instrução que você precisa restaurar.<sup>[[4]](#references)</sup>
 
-Na Memory View, selecione a instrução e use **Tools → Auto Assemble → Template → AOB Injection**. O bloco `[DISABLE]` gerado é importante. Ele deve restaurar todos os bytes sobrescritos e liberar a alocação.<sup>[[4]](#references)</sup>
+Na Memory View, selecione a instrução e use **Tools → Auto Assemble → Template → AOB Injection**. O bloco `[DISABLE]` gerado é importante. Ele precisa restaurar todos os bytes sobrescritos e liberar a alocação.<sup>[[4]](#references)</sup>
 
 <details>
-<summary>Esqueleto mínimo de AOB injection para x64</summary>
+<summary>Estrutura mínima de injeção AOB para x64</summary>
+
 ```asm
 [ENABLE]
 aobscanmodule(INJECT,game.exe,F3 0F 11 83 A0 00 00 00 48 8B)
@@ -171,98 +172,101 @@ alloc(newmem,1024,INJECT)
 label(return)
 registersymbol(INJECT)
 newmem:
-movss [rbx+000000A0],xmm0
-jmp return
+  movss [rbx+000000A0],xmm0
+  jmp return
 INJECT:
-jmp newmem
-nop
-nop
-nop
+  jmp newmem
+  nop
+  nop
+  nop
 return:
 [DISABLE]
 INJECT:
-db F3 0F 11 83 A0 00 00 00
+  db F3 0F 11 83 A0 00 00 00
 unregistersymbol(INJECT)
 dealloc(newmem)
 ```
+
 </details>
 
-Antes de ativar o script, verifique estes pontos:
+Antes de ativar o script, verifique o seguinte:
 
-1. O AOB retorna **um** endereço. Adicione instruções estáveis em ambos os lados se ele retornar mais de um.
-2. O jump substitui instruções completas. Nunca divida uma instrução.
-3. A cave alocada pode ser alcançada pelo jump gerado. Em x64, uma alocação distante pode precisar de um jump de 14 bytes.
-4. O código injetado preserva os registradores, flags e o alinhamento da stack esperados pela função original.
-5. O bloco de disable restaura os bytes originais exatos. Teste enable e disable várias vezes antes de salvar a tabela.
+1. A AOB retorna **um** endereço. Se retornar mais de um, adicione instruções estáveis em ambos os lados.
+2. O salto substitui instruções completas. Nunca divida uma instrução.
+3. A área de memória alocada pode ser alcançada pelo salto gerado. Em x64, uma alocação distante pode exigir um salto de 14 bytes.
+4. O código injetado preserva os registradores, as flags e o alinhamento da pilha esperados pela função original.
+5. O bloco de desativação restaura exatamente os bytes originais. Teste a ativação e a desativação várias vezes antes de salvar a tabela.
 
-## Fluxo de trabalho confiável para ponteiros
+## <span class="translation-source-anchor" id="reliable-pointer-workflow"></span>Fluxo de trabalho confiável com ponteiros
 
-Um ponteiro encontrado em uma execução é apenas um candidato. Crie pointer maps em várias execuções novas e faça o rescan usando todas elas. Reinicie o target entre as capturas para que o ASLR e as alocações de heap mudem. Prefira caminhos cuja base seja um módulo ou outro símbolo estável. Rejeite caminhos que funcionem apenas com um save, level ou uma instância específica do objeto.
+Um ponteiro encontrado em uma execução é apenas um candidato. Crie mapas de ponteiros em várias execuções novas e faça uma nova varredura comparando-os com todos eles. Reinicie o alvo entre as capturas para que o ASLR e as alocações de heap mudem. Prefira caminhos cuja base seja um módulo ou outro símbolo estável. Rejeite caminhos que só funcionem com um único jogo salvo, nível ou instância de objeto.
 
-O filtro **the pointer must end with specific offsets** e sua opção de deviation podem manter caminhos úteis quando um campo próximo muda entre builds. A release 7.5 também adicionou esse controle de deviation. Ele é um filtro, não uma prova de que uma pointer chain é estável.<sup>[[1]](#references)</sup>
+O filtro **o ponteiro deve terminar com deslocamentos específicos** e sua opção de desvio podem manter caminhos úteis quando um campo próximo muda entre compilações. A versão 7.5 também adicionou esse controle de desvio. É um filtro, não uma prova de que uma cadeia de ponteiros é estável.<sup>[[1]](#references)</sup>
 
-Quando uma estrutura muda com frequência demais para o pointer scanning, faça hook na instrução que a acessa. Capture o ponteiro do objeto ativo a partir de um registrador para um símbolo alocado. Isso costuma ser mais confiável para entity lists e managed objects.
+Quando uma estrutura muda de posição com frequência demais para a varredura de ponteiros, intercepte a instrução que a acessa. Capture o ponteiro do objeto ativo de um registrador em um símbolo alocado. Isso costuma ser mais confiável para listas de entidades e objetos gerenciados.
 
-## Rastreando código em vez de escanear valores
+## <span class="translation-source-anchor" id="tracing-code-instead-of-scanning-values"></span>Rastrear o código em vez de varrer valores
 
-Use **Find out what writes to this address** quando o valor é modificado diretamente. Use **Find out what accesses this address** quando precisar do objeto proprietário ou quando a escrita ocorrer por meio de dados copiados. Acione apenas uma ação no target. Em seguida, compare a quantidade de ocorrências e o estado dos registradores.
+Use **Descobrir o que grava neste endereço** quando o valor é modificado diretamente. Use **Descobrir o que acessa este endereço** quando precisar do objeto proprietário ou quando a gravação ocorrer por meio de dados copiados. Acione apenas uma ação no alvo. Em seguida, compare a contagem de ocorrências e o estado dos registradores.
 
-**Ultimap 2** usa Intel Processor Trace em CPUs Intel compatíveis. Ele registra o control flow executado com menos interrupções do que executar cada instrução passo a passo. Filtre o código executado enquanto a ação relevante ocorria e remova o código que também foi executado durante uma captura em idle. Intel PT não é um recurso de stealth. O target ainda pode detectar o tracing, alterações de timing ou o próprio Cheat Engine.<sup>[[1]](#references)</sup>
+**O Ultimap 2** usa o Intel Processor Trace em CPUs Intel compatíveis. Ele registra o fluxo de controle executado com menos interrupções do que ao percorrer cada instrução passo a passo. Filtre o código executado durante a ação de interesse e remova o código que também foi executado durante uma captura em estado ocioso. O Intel PT não é um recurso de ocultação. O alvo ainda pode detectar o rastreamento, alterações de temporização ou o próprio Cheat Engine.<sup>[[1]](#references)</sup>
 
-Cheat Engine 7.5 também adicionou uma interface Intel PT fornecida pelo Windows. O modo Ultimap mais antigo, baseado em DBVM, e o modo Intel PT têm requisitos diferentes de hardware e sistema operacional. Não presuma que uma CPU compatível com DBVM ofereça suporte a Intel PT.<sup>[[1]](#references)</sup>
+O Cheat Engine 7.5 também adicionou uma interface para o Intel PT fornecida pelo Windows. O modo Ultimap mais antigo, baseado no DBVM, e o modo Intel PT têm requisitos diferentes de hardware e sistema operacional. Não presuma que uma CPU compatível com DBVM também ofereça suporte a Intel PT.<sup>[[1]](#references)</sup>
 
-## Seleção de debugger e breakpoint
+## <span class="translation-source-anchor" id="debugger-and-breakpoint-selection"></span>Seleção de depurador e ponto de interrupção
 
-Escolha o debugger menos invasivo que funcione:
+Escolha o depurador menos invasivo que funcione:
 
-- **Windows debugger** é simples, mas cria eventos de debug normais. Verificações de anti-debugging podem detectá-lo.
-- **VEH debugger** trata breakpoints por meio de um vectored exception handler. Ele evita algumas verificações básicas de debugger, mas não é invisível.
-- **Hardware breakpoints** não alteram os bytes da instrução, mas x86/x64 fornece apenas uma pequena quantidade de slots de debug-register.
-- **Software breakpoints** substituem um byte por `INT3`. São fáceis de detectar e podem entrar em conflito com verificações de integridade.
-- **DBVM debugger** move algumas operações para abaixo do guest OS. Ele tem muito mais privilégios e pode travar o host se estiver configurado incorretamente.
+- **O depurador do Windows** é simples, mas gera eventos de depuração comuns. Verificações antidepuração podem detectá-lo.
+- **O depurador VEH** trata os pontos de interrupção por meio de um manipulador de exceções vetorizado. Ele evita algumas verificações básicas de depurador, mas não é invisível.
+- **Os pontos de interrupção de hardware** não alteram os bytes da instrução, mas x86/x64 oferece apenas um pequeno número de espaços nos registradores de depuração.
+- **Os pontos de interrupção de software** substituem um byte por `INT3`. São fáceis de detectar e podem entrar em conflito com verificações de integridade.
+- O **depurador DBVM** move algumas operações para abaixo do sistema operacional convidado. Ele tem muito mais privilégios e pode travar o host se estiver configurado incorretamente.
 
-Cheat Engine 7.5 pode usar um jump de um byte baseado em um exception handler e `INT3` quando não houver espaço suficiente para um relative jump normal. Trate-o como um software breakpoint. Verifique o fluxo de exceção e não presuma que ele contorne verificações de anti-tamper.<sup>[[1]](#references)</sup>
+O Cheat Engine 7.5 pode usar um salto de um byte baseado em um manipulador de exceções e `INT3` quando não há espaço suficiente para um salto relativo normal. Trate-o como um ponto de interrupção de software. Verifique o fluxo de exceções e não presuma que ele contorne as verificações antiviolação.<sup>[[1]](#references)</sup>
 
-DBVM é um hypervisor, não um switch geral de invisibilidade. Use-o apenas em um lab descartável. Não exponha sua control interface a código não confiável. Produtos de kernel anti-cheat e endpoint ainda podem detectar o driver, o estado do hypervisor ou a memória modificada.
+O DBVM é um hipervisor, não um recurso geral de invisibilidade. Use-o apenas em um ambiente de teste descartável. Não exponha sua interface de controle a código não confiável. Produtos antitrapaça de nível de kernel e de endpoint ainda podem detectar o driver, o estado do hipervisor ou a memória modificada.
 
-## Managed runtimes e recursos recentes do 7.6/7.7
+## <span class="translation-source-anchor" id="managed-runtimes-and-recent-7677-features"></span>Runtimes gerenciados e recursos recentes das versões 7.6/7.7
 
-Para targets Mono, IL2CPP, .NET e Java, prefira metadata do runtime em vez de scans cegos quando disponível. Abra **Mono → Activate mono features** ou a janela correspondente de informações do runtime. Localize primeiro a class, field ou method. Em seguida, use a disassembly nativa quando o managed method for compilado por JIT.
+Para alvos Mono, IL2CPP, .NET e Java, prefira metadados do runtime a varreduras às cegas, quando disponíveis. Abra **Mono → Ativar recursos do Mono** ou a janela de informações correspondente do runtime. Primeiro localize a classe, o campo ou o método. Em seguida, use a desmontagem nativa quando o método gerenciado for compilado por JIT.
 
-A linha 7.6 adicionou `AOBSCANEX` para signatures somente em memória executável, uma interface de debugger `gdbserver`, inspeção de Java metadata, enumeração IL2CPP mais rápida e uma opção de pointer-scan que ignora o byte superior do ponteiro usado pelo ARM memory tagging. A linha 7.7 adicionou builds nativos para Linux, `HOOK`/`UNHOOK`, `aobscanfunction`, uma busca aprimorada de generic Mono methods, suporte melhorado a estruturas PDB e dissection básica de estruturas da Unreal Engine.<sup>[[3]](#references)</sup>
+A linha 7.6 adicionou `AOBSCANEX` para assinaturas apenas em memória executável, uma interface de depuração `gdbserver`, inspeção de metadados Java, enumeração IL2CPP mais rápida e uma opção de varredura de ponteiros que ignora o byte superior do ponteiro usado pela marcação de memória ARM. A linha 7.7 adicionou compilações nativas para Linux, `HOOK`/`UNHOOK`, `aobscanfunction`, melhor busca genérica de métodos Mono, suporte aprimorado a estruturas PDB e dissecção básica de estruturas da Unreal Engine.<sup>[[3]](#references)</sup>
 
-Essas adições permitem um fluxo de trabalho útil:
+Esses acréscimos possibilitam um fluxo de trabalho útil:
 
-1. Resolva um managed method ou static field a partir dos metadata.
-2. Faça trace ou disassembly do código nativo produzido para esse method.
-3. Use `AOBSCANEX` ou `aobscanfunction` para localizar uma executable signature estável.
-4. Gere um hook reversível. Mantenha as instruções originais e valide o caminho de disable.
-5. Verifique novamente a signature após cada update do target. Um match bem-sucedido não garante que a lógica ao redor ainda tenha o mesmo significado.
+1. Resolva um método gerenciado ou campo estático a partir dos metadados.
+2. Rastreie ou desmonte o código nativo gerado para esse método.
+3. Use `AOBSCANEX` ou `aobscanfunction` para localizar uma assinatura executável estável.
+4. Gere um hook reversível. Preserve as instruções originais e valide o caminho de desativação.
+5. Verifique novamente a assinatura após cada atualização do alvo. Uma correspondência bem-sucedida não garante que a lógica ao redor continue tendo o mesmo significado.
 
-## Targets remotos com `ceserver`
+## <span class="translation-source-anchor" id="remote-targets-with-ceserver"></span>Alvos remotos com `ceserver`
 
-`ceserver` expõe enumeração de processos, acesso à memória e debugging para a GUI do Cheat Engine. Os builds oficiais abrangem Linux e Android. Execute a arquitetura correspondente no target e conecte-se pela aba **Network**. No Android, fazer forwarding da porta padrão evita expô-la na rede:<sup>[[3]](#references)</sup>
+O `ceserver` disponibiliza enumeração de processos, acesso à memória e depuração para a interface gráfica do Cheat Engine. As compilações oficiais abrangem Linux e Android. Execute a arquitetura correspondente no alvo e conecte-se pela guia **Rede** . No Android, encaminhar a porta padrão evita expô-la na rede:<sup>[[3]](#references)</sup>
+
 ```bash
 adb push ceserver_arm64 /data/local/tmp/ceserver
 adb shell 'su -c "chmod 700 /data/local/tmp/ceserver && /data/local/tmp/ceserver"'
 adb forward tcp:52736 tcp:52736
 ```
-A bridge de terceiros `frida-ceserver` pode fornecer uma interface compatível com o Cheat Engine para alvos iOS. Ela não é o `ceserver` oficial, e as operações suportadas podem ser diferentes.<sup>[[2]](#references)</sup>
 
-Assuma que o protocolo concede acesso em nível de debugger. Faça o bind em loopback ou coloque-o atrás de um túnel SSH/ADB. Nunca exponha a porta TCP 52736 a uma rede não confiável. Pare o servidor quando a sessão terminar.
+A ponte de terceiros `frida-ceserver` pode fornecer uma interface compatível com o Cheat Engine para alvos iOS. Ela não é o `ceserver` oficial, e as operações compatíveis podem ser diferentes.<sup>[[2]](#references)</sup>
 
-## Segurança operacional
+Considere que o protocolo concede acesso no nível de depurador. Vincule-o ao loopback ou coloque-o atrás de um túnel SSH/ADB. Nunca exponha a porta TCP 52736 a uma rede não confiável. Encerre o servidor quando a sessão terminar.
 
-Anexe-se somente a software que seja seu ou que você esteja autorizado a testar. Não execute o Cheat Engine ao lado de um jogo online ou endpoint de produção. Escritas na memória, código injetado, drivers e DBVM podem travar ou corromper o alvo.<sup>[[3]](#references)</sup>
+## <span class="translation-source-anchor" id="operational-safety"></span>Segurança operacional
 
-Baixe builds do site oficial ou compile o código-fonte publicado. Produtos de segurança frequentemente classificam editores de memória, debuggers e seus drivers como ferramentas de hacking. Não desative globalmente a proteção do host. Use uma VM dedicada ou um host de laboratório e verifique o artefato antes de executá-lo.<sup>[[3]](#references)</sup>
+Anexe-se apenas a softwares que você possui ou tem autorização para testar. Não execute o Cheat Engine junto a um jogo online ou endpoint de produção. Gravações na memória, código injetado, drivers e DBVM podem travar ou corromper o alvo.<sup>[[3]](#references)</sup>
+
+Baixe compilações do site oficial ou compile o código-fonte publicado. Produtos de segurança costumam classificar editores de memória, depuradores e seus drivers como ferramentas de hack. Não desative globalmente a proteção do host. Use uma VM dedicada ou um host de laboratório e verifique o artefato antes de executá-lo.<sup>[[3]](#references)</sup>
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Referências
 
 - [1] [Notas de lançamento do Cheat Engine 7.5](https://github.com/cheat-engine/cheat-engine/releases/tag/7.5)
-- [2] [Bridge frida-ceserver para alvos remotos](https://github.com/gmh5225/frida-ceserver)
+- [2] [Ponte frida-ceserver para alvos remotos](https://github.com/gmh5225/frida-ceserver)
 - [3] [Notícias oficiais de lançamento do Cheat Engine](https://www.cheatengine.org/)
 - [4] [Wiki do Cheat Engine: AOBs do Auto Assembler](https://wiki.cheatengine.org/index.php?title=Tutorials:AOBs)
 {{#include ../../banners/hacktricks-training.md}}
