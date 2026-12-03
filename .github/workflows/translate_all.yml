@@ -140,14 +140,18 @@ on:
         options: ['20', '30', '40', '80']
         required: false
         default: '80'
+      continuation:
+        description: 'Set by the workflow: follow-up chain state "<run>:<pages remaining before it>"'
+        type: string
+        default: ''
 
 permissions:
   contents: read
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 07c7ee8138bbed52e5e24bfc4a8c1d4e1615cdbd
-  SEGMENT_CANARY_REF: 07c7ee8138bbed52e5e24bfc4a8c1d4e1615cdbd
+  SHARED_TRANSLATOR_REF: 3ec1a692a1eb960df7830746a4f04f39e4d8ed62
+  SEGMENT_CANARY_REF: 3ec1a692a1eb960df7830746a4f04f39e4d8ed62
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -210,7 +214,8 @@ jobs:
           for script in translator segment_translator translation_backlog translation_quality compare_and_fix_refs \
               check_translation_source \
               test_translator_directives test_translator_batch test_translator_code_blocks test_translator_tokenizers \
-              test_translation_backlog test_translation_source audit_translation_editions test_translation_editions; do
+              test_translation_backlog test_translation_source audit_translation_editions test_translation_editions \
+              translation_continuation test_translation_continuation; do
             wget -4 -nv --tries=5 --waitretry=2 --timeout=30 -O "$workdir/$script.py" "$shared_url/$script.py"
           done
           wget -4 -nv --tries=5 --waitretry=2 --timeout=30 -O "$workdir/push_branch_with_retry.sh" "$shared_url/push_branch_with_retry.sh"
@@ -1354,3 +1359,83 @@ jobs:
           aws cloudfront create-invalidation \
             --distribution-id "${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}" \
             --paths "/*"
+
+  # A full wave repairs at most TRANSLATION_REPAIR_LIMIT pages per language and
+  # defers the rest. Start one follow-up run for the languages that still have
+  # deferred or rejected pages. The shared translation_continuation.py bounds
+  # the chain (at most TRANSLATION_CONTINUATION_LIMIT runs, never more than 5,
+  # and only while the remaining total shrinks) and ends red when pages remain
+  # after it stops. Only another active push wave replaces the follow-up.
+  continue-backlog:
+    name: Continue translation backlog
+    needs: [select-languages, translate, finalize-deployment]
+    if: ${{ always() && !cancelled() && github.event_name != 'pull_request' && needs.translate.result != 'skipped' && needs.finalize-deployment.result == 'success' && !inputs.validate_only && !inputs.audit_only && !inputs.retry_only && !inputs.repair_markup_only && !inputs.error_pages_only && !inputs.license_only && !inputs.ui_assets_only && !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only && !inputs.publish_reviewed && inputs.reviewed_editions == '' && inputs.files == '' && inputs.translation_base_sha == '' && inputs.translation_head_sha == '' && (vars.TRANSLATION_REPAIR_LIMIT || '25') != '0' }}
+    permissions:
+      actions: write
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download the shared continuation script
+        run: |
+          set -euo pipefail
+          wget -4 -nv --tries=5 --waitretry=2 --timeout=30 -O "$RUNNER_TEMP/translation_continuation.py" \
+            "https://raw.githubusercontent.com/HackTricks-wiki/hacktricks-cloud/$SHARED_TRANSLATOR_REF/scripts/translation_continuation.py"
+
+      - name: Download validation backlogs
+        uses: actions/download-artifact@v7
+        with:
+          pattern: validation-backlog-*
+          path: ${{ runner.temp }}/backlog
+
+      - name: Download rejected pages
+        uses: actions/download-artifact@v7
+        with:
+          pattern: translation-rejects-*
+          path: ${{ runner.temp }}/backlog
+
+      - name: Decide on a follow-up run
+        id: decide
+        env:
+          MATRIX: ${{ needs.select-languages.outputs.matrix }}
+          STATE: ${{ inputs.continuation }}
+          LIMIT: ${{ vars.TRANSLATION_CONTINUATION_LIMIT || '3' }}
+        run: |
+          set -euo pipefail
+          languages=$(jq -r '[.include[].branch] | unique | join(",")' <<<"$MATRIX")
+          python3 "$RUNNER_TEMP/translation_continuation.py" --artifacts "$RUNNER_TEMP/backlog" \
+            --languages "$languages" --state "$STATE" --limit "$LIMIT" \
+            --output "$GITHUB_OUTPUT" --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Start the follow-up run
+        if: steps.decide.outputs.action == 'continue'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT_STATE: ${{ steps.decide.outputs.next_state }}
+          LANGUAGES: ${{ steps.decide.outputs.languages }}
+          BATCH_SIZE: ${{ inputs.batch_size || '80' }}
+        run: |
+          set -euo pipefail
+          # An active push wave translates every language, re-plans the whole
+          # backlog and has its own continue-backlog job, so it replaces this
+          # follow-up. Any other active run (a retry, a language subset) does
+          # not; the follow-up is still started and its language jobs wait in
+          # the per-language concurrency groups.
+          runs="$RUNNER_TEMP/active-runs.json"
+          for status in queued in_progress waiting pending requested; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/translate_all.yml/runs?status=$status&per_page=50" \
+              --jq '.workflow_runs[] | {id, event, status}'
+          done | jq -s . > "$runs"
+          covering=$(python3 "$RUNNER_TEMP/translation_continuation.py" --covering-runs "$runs" --run-id "$GITHUB_RUN_ID")
+          if [[ -n "$covering" ]]; then
+            echo "::notice title=Follow-up replaced::Push wave $covering re-plans the backlog and continues it."
+            echo "Push wave $covering replaces follow-up $NEXT_STATE" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          gh workflow run translate_all.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" \
+            -f continuation="$NEXT_STATE" -f only_language="$LANGUAGES" -f batch_size="$BATCH_SIZE"
+          echo "Started follow-up $NEXT_STATE for $LANGUAGES" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail when pages remain
+        if: steps.decide.outputs.action == 'fail'
+        run: exit 1
