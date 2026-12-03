@@ -135,6 +135,7 @@
     "src/linux-hardening/containers-namespaces/container-security/protections/namespaces/user-namespace.md": "8565cb1ca55a2bf1dc11f8d58fb7811a540f8686",
     "src/linux-hardening/containers-namespaces/container-security/protections/namespaces/uts-namespace.md": "4297bd3ecec2c4f6450f9c6b70953815889d0d46",
     "src/linux-hardening/containers-namespaces/container-security/protections/no-new-privileges.md": "c9ffa2fafd1fa8003ea1b8b606beff783cd19857",
+    "src/linux-hardening/containers-namespaces/container-security/protections/read-only-paths.md": "60871eb6f38ac490c8a54c9df9542ece4578273b",
     "src/linux-hardening/containers-namespaces/container-security/protections/selinux.md": "73417a3517a1e0747b96622982e0b02ecfe86670",
     "src/linux-hardening/main-system-information/kernel-lpe-cves/linux-ptrace-exit-race-pidfd_getfd-fd-theft.md": "cdc4a082721eef9f0567534a6848df81b03596a4",
     "src/linux-hardening/main-system-information/kernel-lpe-cves/vmware-tools-service-discovery-untrusted-search-path-cve-2025-41244.md": "b160a877a4d5bb12b2871ad0ec78614ce22360ad",
