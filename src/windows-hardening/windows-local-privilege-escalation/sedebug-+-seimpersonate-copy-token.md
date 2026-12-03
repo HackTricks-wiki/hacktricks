@@ -1,16 +1,16 @@
-# SeDebug + SeImpersonate - Copy Token
+# <span class="translation-source-anchor" id="sedebug--seimpersonate---copy-token"></span>SeDebug + SeImpersonate - Sao chép Token
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Trang này trình bày biến thể **manual token-theft**, trong đó một context **High Integrity** đã có **`SeDebugPrivilege`** và **`SeImpersonatePrivilege`** mở một process **SYSTEM** phù hợp, **duplicate token** của process đó, rồi **spawn process** mới bằng token này.
+Trang này trình bày biến thể **đánh cắp token thủ công** , trong đó một ngữ cảnh **Toàn vẹn cao** đã có **`SeDebugPrivilege`** và **`SeImpersonatePrivilege`** mở một tiến trình **SYSTEM** phù hợp, **sao chép token của tiến trình đó** rồi **tạo một tiến trình mới** bằng token đó.
 
-Nếu bạn chỉ cần một shell `SYSTEM` nhanh từ một process admin có đặc quyền, hãy xem thêm:
+Nếu bạn chỉ cần một shell `SYSTEM` nhanh chóng từ tiến trình quản trị viên có đặc quyền, hãy xem thêm:
 
 {{#ref}}
 seimpersonate-from-high-to-system.md
 {{#endref}}
 
-Nếu bạn **không** có đường dẫn đến process handle nhưng có **`SeImpersonatePrivilege`**, cách **named-pipe / Potato** thường dễ hơn:
+Nếu bạn **không** có đường truy cập handle tiến trình nhưng lại có **`SeImpersonatePrivilege`**, phương pháp **named pipe / Potato** thường dễ hơn:
 
 {{#ref}}
 named-pipe-client-impersonation.md
@@ -20,41 +20,41 @@ named-pipe-client-impersonation.md
 roguepotato-and-printspoofer.md
 {{#endref}}
 
-## Phân loại nhanh
+## <span class="translation-source-anchor" id="quick-triage"></span>Phân loại nhanh
 
-Trước khi thử cách copy token, hãy xác nhận process hiện tại đã ở trong một context phù hợp:
+Trước khi thử phương pháp sao chép token, hãy xác nhận tiến trình hiện tại đã ở trong một ngữ cảnh hữu ích:
 
 ```cmd
 whoami /groups | findstr /i "high mandatory"
 whoami /priv | findstr /i "SeDebugPrivilege SeImpersonatePrivilege"
 ```
 
-Ghi chú:
+Notes:
 
-- **`SeDebugPrivilege`** cho phép bạn mở nhiều tiến trình SYSTEM **không được bảo vệ**, ngay cả khi DACL của chúng thường sẽ chặn bạn.
-- **`SeImpersonatePrivilege`** giúp **`CreateProcessWithTokenW`** trở nên hữu dụng sau đó.
-- Nếu đường dẫn sao chép token chỉ cung cấp cho bạn một token SYSTEM yếu hoặc đã bị lọc, hãy đánh cắp token từ **một tiến trình SYSTEM khác**.
+- **`SeDebugPrivilege`** cho phép bạn mở nhiều tiến trình SYSTEM **không được bảo vệ** ngay cả khi DACL của chúng thường sẽ chặn bạn.
+- **`SeImpersonatePrivilege`** giúp **`CreateProcessWithTokenW`** khả thi sau đó.
+- Nếu phương pháp sao chép token chỉ cấp cho bạn một token SYSTEM yếu hoặc bị lọc, hãy đánh cắp token từ một **tiến trình SYSTEM khác**.
 
-## Chọn tiến trình mục tiêu cẩn thận
+## <span class="translation-source-anchor" id="pick-the-target-process-carefully"></span>Chọn tiến trình mục tiêu cẩn thận
 
-Kỹ thuật này thường được minh họa với **`lsass.exe`**, nhưng trên Windows hiện đại, đó thường là **mục tiêu sai**:
+Kỹ thuật này thường được minh họa với **`lsass.exe`**, nhưng trên Windows hiện đại, đó thường là **mục tiêu không phù hợp**:
 
-- Nếu bật **LSA Protection / RunAsPPL**, **`lsass.exe`** được bảo vệ và một tiến trình admin thông thường có `SeDebugPrivilege` vẫn không thể mở nó.<sup>[[2]](#references)</sup>
-- Ưu tiên các tiến trình SYSTEM không phải PPL, chẳng hạn như **`winlogon.exe`**, **`wininit.exe`**, **`services.exe`** hoặc một phiên bản **`svchost.exe`** khởi chạy sớm.
-- **Tiến trình được bảo vệ** và một số tiến trình đặc biệt như **`System`** hoặc **`csrss.exe`** không phải là mục tiêu thực tế cho kỹ thuật này ở user-mode.
-- Dùng **Process Hacker / Process Explorer** chạy với quyền elevated để xác minh token của mục tiêu thực sự có các đặc quyền bạn cần trước khi sao chép token đó.
+- Nếu bật **LSA Protection / RunAsPPL** , **`lsass.exe`** sẽ được bảo vệ và một tiến trình quản trị viên thông thường dù có `SeDebugPrivilege` vẫn không thể mở nó.<sup>[[2]](#references)</sup>
+- Ưu tiên các **tiến trình SYSTEM không phải PPL** như **`winlogon.exe`**, **`wininit.exe`**, **`services.exe`** hoặc một phiên bản **`svchost.exe`** khởi chạy sớm.
+- **Các tiến trình được bảo vệ** và một số tiến trình đặc biệt như **`System`** hoặc **`csrss.exe`** không phải là mục tiêu thực tế từ user-mode cho kỹ thuật này.
+- Dùng **Process Hacker / Process Explorer** chạy với quyền nâng cao để xác minh token mục tiêu thực sự có các đặc quyền bạn cần trước khi sao chép.
 
-## Chi tiết API quan trọng trong thực tế
+## <span class="translation-source-anchor" id="api-details-that-matter-in-practice"></span>Chi tiết API quan trọng trong thực tế
 
-Nhiều PoC công khai yêu cầu **`PROCESS_ALL_ACCESS`** và **`TOKEN_ALL_ACCESS`**, nhưng cách đó gây chú ý hơn mức cần thiết. Trong thực tế:
+Nhiều PoC công khai yêu cầu **`PROCESS_ALL_ACCESS`** và **`TOKEN_ALL_ACCESS`**, nhưng cách đó gây nhiều chú ý hơn mức cần thiết. Trên thực tế:
 
-- Mở tiến trình mục tiêu chỉ với những quyền bạn cần (thường là **`PROCESS_QUERY_INFORMATION`** hoặc **`PROCESS_QUERY_LIMITED_INFORMATION`**).
+- Mở tiến trình mục tiêu chỉ với các quyền cần thiết (thường là **`PROCESS_QUERY_INFORMATION`** hoặc **`PROCESS_QUERY_LIMITED_INFORMATION`**).
 - Mở token với các quyền cần thiết để tạo tiến trình: **`TOKEN_QUERY | TOKEN_DUPLICATE | TOKEN_ASSIGN_PRIMARY`**.
-- Dùng **`DuplicateTokenEx(..., TokenPrimary, ...)`** để tạo **primary token**; chỉ có impersonation token thì không đủ để tạo tiến trình mới.
-- Nếu **`CreateProcessWithTokenW`** thất bại với mã **`1314`**, hãy chuyển sang **`CreateProcessAsUserW`**.
-- Nếu bạn khởi chạy từ **service / Session 0**, hãy nhớ rằng **`CreateProcessWithTokenW`** giữ tiến trình con trong **session của tiến trình gọi**. Nếu cần một shell desktop hiển thị được, hãy dùng **`CreateProcessAsUserW`** và chuyển token sang session mong muốn.<sup>[[1]](#references)</sup>
+- Dùng **`DuplicateTokenEx(..., TokenPrimary, ...)`** để tạo **token chính**; chỉ có token mạo danh thì không đủ để tạo tiến trình mới.
+- Nếu **`CreateProcessWithTokenW`** thất bại với lỗi **`1314`**, hãy chuyển sang **`CreateProcessAsUserW`**.
+- Nếu khởi chạy từ **dịch vụ / Session 0**, hãy nhớ rằng **`CreateProcessWithTokenW`** giữ tiến trình con trong **phiên của tiến trình gọi**. Nếu cần một shell desktop hiển thị được, hãy dùng **`CreateProcessAsUserW`** và chuyển token sang phiên mong muốn.<sup>[[1]](#references)</sup>
 
-Một luồng xử lý hiện đại tối giản như sau:
+Quy trình tối giản theo hướng hiện đại sẽ như sau:
 
 ```c
 HANDLE hp = OpenProcess(PROCESS_QUERY_INFORMATION, FALSE, pid);
@@ -67,15 +67,15 @@ CreateProcessWithTokenW(hDup, LOGON_WITH_PROFILE,
                         NULL, 0, NULL, NULL, &si, &pi);
 ```
 
-## PoC dịch vụ đầy đủ
+## <span class="translation-source-anchor" id="full-service-poc"></span>PoC dịch vụ đầy đủ
 
-Đoạn code sau **khai thác các quyền `SeDebugPrivilege` và `SeImpersonatePrivilege`** để sao chép token từ một **process chạy với quyền SYSTEM** và có **tất cả các token privilege**. Trong trường hợp này, có thể biên dịch code và dùng làm **Windows service binary** để xác minh primitive này hoạt động.<sup>[[3]](#references)</sup>
+Đoạn mã sau **khai thác các đặc quyền `SeDebugPrivilege` và `SeImpersonatePrivilege`** để sao chép token từ một **tiến trình chạy với quyền SYSTEM** và có **toàn bộ đặc quyền của token**. Trong trường hợp này, có thể biên dịch đoạn mã và dùng làm **tệp nhị phân dịch vụ Windows** để xác minh primitive này hoạt động.<sup>[[3]](#references)</sup>
 
-Phần chính của **code thực hiện nâng quyền** nằm trong hàm **`Exploit`**. Bên trong hàm đó, bạn có thể thấy **`lsass.exe`** được tìm kiếm, **token của nó được sao chép**, và cuối cùng token đó được dùng để khởi chạy một **`cmd.exe`** mới với tất cả privilege của token đã sao chép.
+Phần chính của **đoạn mã thực hiện nâng quyền** nằm trong hàm **`Exploit`** . Bên trong hàm đó, bạn có thể thấy **`lsass.exe`** được tìm kiếm, **token của nó được sao chép**, rồi token đó được dùng để khởi chạy một **`cmd.exe`** mới với toàn bộ đặc quyền của token đã sao chép.
 
-Trên các host hiện đại, bạn thường sẽ muốn thay **`lsass.exe`** bằng một **process SYSTEM không phải PPL** khác, chẳng hạn như **`winlogon.exe`**, **`wininit.exe`** hoặc **`services.exe`**.
+Trên các máy chủ hiện đại, bạn thường sẽ muốn thay **`lsass.exe`** bằng một **tiến trình SYSTEM không phải PPL** khác, chẳng hạn như **`winlogon.exe`**, **`wininit.exe`** hoặc **`services.exe`**.
 
-Các process khác chạy với quyền SYSTEM và có tất cả hoặc hầu hết token privilege là: **`services.exe`**, **`svchost.exe`** (một số process đầu tiên), **`wininit.exe`**, **`csrss.exe`**... Hãy nhớ rằng nhìn chung bạn **không thể sao chép token từ một protected process**.
+Các tiến trình khác chạy với quyền SYSTEM và có toàn bộ hoặc phần lớn đặc quyền của token gồm: **`services.exe`**, **`svchost.exe`** (một số tiến trình đầu tiên), **`wininit.exe`**, **`csrss.exe`**... Hãy nhớ rằng nhìn chung, bạn **sẽ không thể sao chép token từ một tiến trình được bảo vệ**.
 
 ```c
 // From https://cboard.cprogramming.com/windows-programming/106768-running-my-program-service.html
@@ -285,7 +285,7 @@ int _tmain( int argc, TCHAR* argv[] )
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Hàm CreateProcessWithTokenW (Microsoft Learn)](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createprocesswithtokenw)
-- [2] [Cấu hình bảo vệ LSA bổ sung (Microsoft Learn)](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection)
-- [3] [Chạy chương trình của tôi dưới dạng dịch vụ (cboard.cprogramming.com) – Windows service skeleton used by the PoC](https://cboard.cprogramming.com/windows-programming/106768-running-my-program-service.html)
+- [2] [Cấu hình tính năng bảo vệ LSA bổ sung (Microsoft Learn)](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection)
+- [3] [Chạy chương trình của tôi dưới dạng dịch vụ (cboard.cprogramming.com) – bộ khung dịch vụ Windows được PoC sử dụng](https://cboard.cprogramming.com/windows-programming/106768-running-my-program-service.html)
 
 {{#include ../../banners/hacktricks-training.md}}

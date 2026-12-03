@@ -1,4 +1,4 @@
-# Leo thang đặc quyền với Autoruns
+# <span class="translation-source-anchor" id="privilege-escalation-with-autoruns"></span>Leo thang đặc quyền bằng Autoruns
 
 {{#include ../../banners/hacktricks-training.md}}
 
@@ -6,16 +6,16 @@
 
 ## WMIC
 
-**Wmic** có thể được dùng để chạy các chương trình khi **khởi động**. Xem những binary nào được thiết lập để chạy khi khởi động bằng lệnh:
+**Wmic** có thể được dùng để chạy chương trình khi **khởi động**. Dùng lệnh sau để xem những tệp nhị phân nào được thiết lập chạy khi khởi động:
 
 ```bash
 wmic startup get caption,command 2>nul & ^
 Get-CimInstance Win32_StartupCommand | select Name, command, Location, User | fl
 ```
 
-## Tác vụ đã lên lịch
+## <span class="translation-source-anchor" id="scheduled-tasks"></span>Tác vụ đã lên lịch
 
-**Tác vụ** có thể được lên lịch để chạy với **tần suất cụ thể**. Sử dụng các lệnh sau để xem những binary nào được lên lịch chạy:
+Có thể lên lịch cho **tác vụ** chạy với **tần suất cụ thể**. Dùng các lệnh sau để xem những tệp nhị phân nào được lên lịch chạy:
 
 ```bash
 schtasks /query /fo TABLE /nh | findstr /v /i "disable deshab"
@@ -28,13 +28,13 @@ Get-ScheduledTask | where {$_.TaskPath -notlike "\Microsoft*"} | ft TaskName,Tas
 schtasks /Create /RU "SYSTEM" /SC ONLOGON /TN "SchedPE" /TR "cmd /c net localgroup administrators user /add"
 ```
 
-Một task được tạo bằng `/sc ONLOGON /rl HIGHEST` yêu cầu run level cao nhất **có sẵn cho principal đã đăng ký**; chỉ riêng switch này không thay đổi principal đó hay vượt qua UAC. Một process có quyền thấp không thể đăng ký task với run level cao nhất hoặc chọn SYSTEM làm danh tính của task. Hãy xem ví dụ trên là một hành động dành cho caller đã được nâng quyền, không phải con đường để một user thông thường có được quyền SYSTEM.<sup>[[8]](#references)</sup>
+Tác vụ được tạo bằng `/sc ONLOGON /rl HIGHEST` yêu cầu mức chạy cao nhất **mà tài khoản chính được đăng ký cho phép**; riêng tùy chọn này không thay đổi tài khoản chính đó cũng không vượt qua UAC. Một tiến trình có ít quyền không thể đăng ký tác vụ ở mức chạy cao nhất hoặc chọn SYSTEM làm danh tính của tác vụ. Hãy xem ví dụ trên là thao tác dành cho một tiến trình gọi đã được nâng quyền, chứ không phải con đường từ người dùng thông thường lên SYSTEM.<sup>[[8]](#references)</sup>
 
-Một task được bật và chạy với quyền SYSTEM cần được kiểm tra ngay cả khi định nghĩa task và file action được bảo vệ. [Task Scheduler yêu cầu quyền thực thi trên task để chạy task theo yêu cầu](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks). Nếu một user có quyền thấp có quyền đó, hãy kiểm tra chính xác action, đặc biệt là các script PowerShell sửa đổi ACL của Active Directory hoặc đặt lại các cài đặt bảo vệ tài khoản. Kiểm tra cài đặt `AllowDemandStart` của task và xác minh đầu vào cũng như tác động của script; chỉ có quyền khởi chạy một task cố định không đồng nghĩa với khả năng thực thi code tùy ý.
+Cần xem xét tác vụ đang bật chạy dưới quyền SYSTEM, ngay cả khi định nghĩa tác vụ và tệp hành động được bảo vệ. [Bộ lập lịch tác vụ yêu cầu quyền thực thi đối với tác vụ để chạy tác vụ theo yêu cầu](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks). Nếu người dùng có ít quyền có quyền đó, hãy kiểm tra chính xác hành động được thực hiện, đặc biệt là các tập lệnh PowerShell sửa ACL của Active Directory hoặc đặt lại các cài đặt bảo vệ tài khoản. Kiểm tra cài đặt `AllowDemandStart` của tác vụ và xác minh dữ liệu đầu vào cùng tác động của tập lệnh; chỉ riêng quyền khởi chạy một tác vụ cố định không đồng nghĩa với khả năng thực thi mã tùy ý.
 
-## Thư mục
+## <span class="translation-source-anchor" id="folders"></span>Thư mục
 
-Tất cả các binary nằm trong **Startup folders sẽ được thực thi khi khởi động**. Các Startup folder phổ biến là những thư mục được liệt kê tiếp theo, nhưng Startup folder được chỉ định trong registry. [Đọc nội dung này để tìm hiểu vị trí.](privilege-escalation-with-autorun-binaries.md#startup-path)
+Tất cả tệp nhị phân nằm trong **thư mục Startup sẽ được thực thi khi khởi động**. Các thư mục Startup phổ biến là những thư mục được liệt kê ở phần tiếp theo, nhưng thư mục Startup được chỉ định trong sổ đăng ký. [Đọc phần này để biết vị trí.](privilege-escalation-with-autorun-binaries.md#startup-path)
 
 ```bash
 dir /b "C:\Documents and Settings\All Users\Start Menu\Programs\Startup" 2>nul
@@ -45,11 +45,11 @@ Get-ChildItem "C:\Users\All Users\Start Menu\Programs\Startup"
 Get-ChildItem "C:\Users\$env:USERNAME\Start Menu\Programs\Startup"
 ```
 
-Một mục Startup của người dùng có đặc quyền cao hơn có thể khởi chạy một script được bảo vệ nhưng liên tục mở các tệp từ thư mục mà người dùng khác có quyền ghi. Hãy kiểm tra **danh tính đăng nhập thực tế** của mục đó, thư mục đầu vào và ACL của script, cùng hành động chính xác trước khi xem thư mục đó là con đường leo thang đặc quyền. Cụ thể, [`hh.exe` mở các tệp HTML Help đã biên dịch (`.chm`)](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/about-the-html-help-executable-program); một script truyền các tệp do người gọi cung cấp cho chương trình này sẽ vượt qua ranh giới tin cậy nội dung, ngay cả khi script kiểm tra tên tệp hoặc các byte đầu tiên. [Các chính sách HTML Help có thể hạn chế shortcut thực thi](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/system-policies-for-shortcut-and-winhelp-commands), vì vậy hãy xác nhận chính sách đang được cài đặt và hành vi nội dung có thể truy cập. Chỉ riêng phần mở rộng `.chm` hoặc magic bytes không chứng minh được khả năng thực thi mã với đặc quyền cao hơn. Hãy kiểm tra autorun, dòng lệnh của tiến trình và quyền trên đường dẫn mà không mở tệp không đáng tin cậy trong quá trình liệt kê.
+Mục Startup của người dùng có đặc quyền cao hơn có thể khởi chạy một tập lệnh được bảo vệ nhưng liên tục mở các tệp từ thư mục mà người dùng khác có quyền ghi. Trước khi xem thư mục đó là con đường leo thang đặc quyền, hãy kiểm tra **danh tính đăng nhập thực tế** của mục này, thư mục đầu vào và ACL của tập lệnh, cùng hành động chính xác được thực hiện. Cụ thể, [`hh.exe` mở các tệp HTML Help đã biên dịch (`.chm`)](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/about-the-html-help-executable-program); tập lệnh chuyển các tệp do người gọi cung cấp cho chương trình này sẽ vượt qua ranh giới tin cậy nội dung, ngay cả khi nó kiểm tra tên tệp hoặc các byte đầu tiên. [Các chính sách HTML Help có thể hạn chế lối tắt thực thi](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/htmlhelp/system-policies-for-shortcut-and-winhelp-commands), vì vậy hãy xác nhận chính sách đang được cài đặt và hành vi của nội dung có thể truy cập. Chỉ phần mở rộng `.chm` hoặc các byte đặc trưng của định dạng không đủ để chứng minh mã được thực thi với đặc quyền cao hơn. Khi liệt kê, hãy kiểm tra mục tự chạy, dòng lệnh của tiến trình và quyền đối với đường dẫn mà không mở tệp không đáng tin cậy.
 
-Ranh giới nội dung tương tự cũng tồn tại khi một người có đặc quyền cao hơn **mở thủ công** tệp `.chm` từ thư mục tài liệu mà người dùng khác có thể thay thế. Hãy xác nhận chính xác tệp và quyền ghi trên thư mục cha, danh tính thực tế của người xem cùng sự kiện mở tệp, và chính sách HTML Help có hiệu lực. Một thư mục có quyền ghi hoặc yêu cầu xem lại tài liệu không chứng minh rằng danh tính có đặc quyền cao hơn đã mở nội dung do kẻ tấn công kiểm soát.
+Ranh giới nội dung tương tự cũng tồn tại khi người có đặc quyền cao hơn **mở thủ công** tệp `.chm` trong thư mục tài liệu mà người dùng khác có thể thay thế. Hãy xác nhận chính xác quyền ghi đối với tệp và thư mục cha, danh tính thực tế của trình xem và sự kiện mở tệp, cùng chính sách HTML Help đang có hiệu lực. Thư mục có thể ghi hoặc yêu cầu xem xét tài liệu không chứng minh rằng người dùng có danh tính đặc quyền cao hơn đã mở nội dung do kẻ tấn công kiểm soát.
 
-> **FYI**: Các lỗ hổng *path traversal* khi giải nén archive (chẳng hạn lỗ hổng bị khai thác trong WinRAR trước phiên bản 7.13 – CVE-2025-8088) có thể được tận dụng để **đưa trực tiếp payload vào các thư mục Startup trong quá trình giải nén**, dẫn đến thực thi mã vào lần đăng nhập tiếp theo của người dùng. Để tìm hiểu sâu về kỹ thuật này, xem:
+> **Thông tin**: Các lỗ hổng *path traversal* khi giải nén tệp lưu trữ (chẳng hạn lỗ hổng từng bị khai thác trong WinRAR trước phiên bản 7.13 – CVE-2025-8088) có thể bị lợi dụng để **đặt trực tiếp tải trọng vào các thư mục Startup này trong quá trình giải nén**, dẫn đến thực thi mã trong lần đăng nhập tiếp theo của người dùng. Để tìm hiểu kỹ hơn về kỹ thuật này, hãy xem:
 
 
 {{#ref}}
@@ -58,14 +58,14 @@ Ranh giới nội dung tương tự cũng tồn tại khi một người có đ�
 
 
 
-## Registry
+## <span class="translation-source-anchor" id="registry"></span>Sổ đăng ký
 
 > [!TIP]
-> [Ghi chú tại đây](https://answers.microsoft.com/en-us/windows/forum/all/delete-registry-key/d425ae37-9dcc-4867-b49c-723dcd15147f): Mục registry **Wow6432Node** cho biết bạn đang chạy phiên bản Windows 64-bit. Hệ điều hành sử dụng khóa này để hiển thị một chế độ xem riêng của HKEY_LOCAL_MACHINE\SOFTWARE dành cho các ứng dụng 32-bit chạy trên phiên bản Windows 64-bit.
+> [Lưu ý từ đây](https://answers.microsoft.com/en-us/windows/forum/all/delete-registry-key/d425ae37-9dcc-4867-b49c-723dcd15147f): Mục đăng ký **Wow6432Node** cho biết bạn đang chạy phiên bản Windows 64 bit. Hệ điều hành sử dụng khóa này để hiển thị một chế độ xem riêng của HKEY_LOCAL_MACHINE\SOFTWARE dành cho các ứng dụng 32 bit chạy trên phiên bản Windows 64 bit.
 
-### Runs
+### <span class="translation-source-anchor" id="runs"></span>Chạy
 
-Các registry AutoRun **thường được biết đến**:
+**Thường được biết đến** với tên AutoRun trong Registry:
 
 - `HKLM\Software\Microsoft\Windows\CurrentVersion\Run`
 - `HKLM\Software\Microsoft\Windows\CurrentVersion\RunOnce`
@@ -79,9 +79,9 @@ Các registry AutoRun **thường được biết đến**:
 - `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Terminal Server\Install\Software\Microsoft\Windows\CurrentVersion\Runonce`
 - `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Terminal Server\Install\Software\Microsoft\Windows\CurrentVersion\RunonceEx`
 
-Các khóa registry có tên **Run** và **RunOnce** được thiết kế để tự động thực thi chương trình mỗi khi người dùng đăng nhập vào hệ thống. Dòng lệnh được gán làm giá trị dữ liệu của khóa bị giới hạn ở tối đa 260 ký tự.<sup>[[2]](#references)</sup>
+Các khóa Registry có tên **Run** và **RunOnce** được thiết kế để tự động chạy chương trình mỗi khi người dùng đăng nhập vào hệ thống. Dòng lệnh được gán làm giá trị dữ liệu của khóa bị giới hạn tối đa 260 ký tự.<sup>[[2]](#references)</sup>
 
-**Các khóa Service runs** (có thể kiểm soát việc tự động khởi động dịch vụ trong quá trình boot):
+**Chạy dịch vụ** (có thể điều khiển việc tự động khởi động dịch vụ trong quá trình khởi động máy):
 
 - `HKLM\Software\Microsoft\Windows\CurrentVersion\RunServicesOnce`
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\RunServicesOnce`
@@ -97,17 +97,17 @@ Các khóa registry có tên **Run** và **RunOnce** được thiết kế để
 - `HKEY_LOCAL_MACHINE\Software\Microsoft\Windows\CurrentVersion\RunOnceEx`
 - `HKEY_LOCAL_MACHINE\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\RunOnceEx`
 
-Trên Windows Vista và các phiên bản mới hơn, các khóa registry **Run** và **RunOnce** không được tự động tạo. Các mục trong những khóa này có thể khởi chạy chương trình trực tiếp hoặc chỉ định chương trình dưới dạng dependency. Ví dụ, để tải một tệp DLL khi đăng nhập, có thể dùng khóa registry **RunOnceEx** cùng với khóa "Depend". Có thể minh họa bằng cách thêm một mục registry để thực thi "C:\temp\evil.dll" trong quá trình khởi động hệ thống:<sup>[[2]](#references)</sup>
+Trên Windows Vista và các phiên bản mới hơn, các khóa Registry **Run** và **RunOnce** không được tự động tạo. Các mục trong những khóa này có thể khởi chạy chương trình trực tiếp hoặc chỉ định chương trình đó làm phần phụ thuộc. Ví dụ, để tải tệp DLL khi đăng nhập, có thể sử dụng khóa Registry **RunOnceEx** cùng với khóa "Depend". Điều này được minh họa bằng cách thêm một mục Registry để thực thi "C:\temp\evil.dll" khi hệ thống khởi động:<sup>[[2]](#references)</sup>
 
 ```
 reg add HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnceEx\\0001\\Depend /v 1 /d "C:\\temp\\evil.dll"
 ```
 
 > [!TIP]
-> **Exploit 1**: Nếu bạn có thể ghi vào bất kỳ registry nào được đề cập bên trong **HKLM**, bạn có thể leo thang đặc quyền khi một người dùng khác đăng nhập.
+> **Khai thác 1**: Nếu có thể ghi vào bất kỳ khóa Registry nào đã nêu trong **HKLM** , bạn có thể leo thang đặc quyền khi người dùng khác đăng nhập.
 
 > [!TIP]
-> **Exploit 2**: Nếu bạn có thể ghi đè bất kỳ binary nào được chỉ định trong registry bên trong **HKLM**, bạn có thể sửa đổi binary đó bằng backdoor khi một người dùng khác đăng nhập và leo thang đặc quyền.
+> **Khai thác 2**: Nếu có thể ghi đè bất kỳ tệp nhị phân nào được chỉ định trong các khóa Registry thuộc **HKLM** , bạn có thể sửa đổi tệp nhị phân đó bằng một cửa hậu để leo thang đặc quyền khi người dùng khác đăng nhập.
 
 ```bash
 #CMD
@@ -165,17 +165,17 @@ Get-ItemProperty -Path 'Registry::HKCU\Software\Microsoft\Windows\RunOnceEx'
 Get-ItemProperty -Path 'Registry::HKCU\Software\Wow6432Node\Microsoft\Windows\RunOnceEx'
 ```
 
-### Đường dẫn khởi động
+### <span class="translation-source-anchor" id="startup-path"></span>Đường dẫn khởi động
 
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders`
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders`
 - `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders`
 - `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders`
 
-Các shortcut được đặt trong thư mục **Startup** sẽ tự động kích hoạt dịch vụ hoặc ứng dụng khởi chạy khi người dùng đăng nhập hoặc hệ thống khởi động lại. Vị trí của thư mục **Startup** được xác định trong registry cho cả phạm vi **Local Machine** và **Current User**. Điều này có nghĩa là mọi shortcut được thêm vào các vị trí **Startup** đã chỉ định sẽ đảm bảo dịch vụ hoặc chương trình được liên kết khởi chạy sau khi đăng nhập hoặc khởi động lại, trở thành một phương pháp đơn giản để lên lịch chạy chương trình tự động.<sup>[[1]](#references)[[2]](#references)</sup>
+Các lối tắt được đặt trong thư mục **Startup** sẽ tự động kích hoạt dịch vụ hoặc ứng dụng khởi chạy khi người dùng đăng nhập hoặc hệ thống khởi động lại. Vị trí thư mục **Startup** được xác định trong Registry cho cả phạm vi **Local Machine** và **Current User** . Điều này có nghĩa là mọi lối tắt được thêm vào các vị trí **Startup** đã chỉ định sẽ đảm bảo dịch vụ hoặc chương trình được liên kết khởi động sau khi đăng nhập hoặc khởi động lại, khiến đây trở thành một cách đơn giản để lên lịch cho các chương trình tự động chạy.<sup>[[1]](#references)[[2]](#references)</sup>
 
 > [!TIP]
-> Nếu bạn có thể ghi đè bất kỳ Shell Folder nào của [User] trong **HKLM**, bạn sẽ có thể trỏ nó đến một thư mục do bạn kiểm soát và đặt một backdoor sẽ được thực thi mỗi khi người dùng đăng nhập vào hệ thống, từ đó leo thang đặc quyền.
+> Nếu bạn có thể ghi đè bất kỳ mục \[User] Shell Folder nào trong **HKLM**, bạn có thể trỏ mục đó đến một thư mục do bạn kiểm soát rồi đặt vào đó một cửa hậu sẽ được thực thi mỗi khi người dùng đăng nhập hệ thống, qua đó leo thang đặc quyền.
 
 ```bash
 reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders" /v "Common Startup"
@@ -193,10 +193,10 @@ Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion
 
 - `HKCU\Environment\UserInitMprLogonScript`
 
-Giá trị registry theo từng người dùng này có thể trỏ đến một script hoặc lệnh được thực thi khi người dùng đó đăng nhập. Đây chủ yếu là một primitive **persistence** vì nó chỉ chạy trong ngữ cảnh của người dùng bị ảnh hưởng, nhưng vẫn đáng kiểm tra trong quá trình post-exploitation và rà soát autoruns.<sup>[[3]](#references)[[6]](#references)[[7]](#references)</sup>
+Giá trị Registry dành riêng cho từng người dùng này có thể trỏ đến một tập lệnh hoặc lệnh được thực thi khi người dùng đó đăng nhập. Đây chủ yếu là một nguyên thủy **duy trì quyền truy cập** , vì nó chỉ chạy trong ngữ cảnh của người dùng bị ảnh hưởng, nhưng vẫn đáng kiểm tra khi rà soát sau khai thác và các chương trình tự chạy.<sup>[[3]](#references)[[6]](#references)[[7]](#references)</sup>
 
 > [!TIP]
-> Nếu bạn có thể ghi giá trị này cho người dùng hiện tại, bạn có thể kích hoạt lại việc thực thi vào lần đăng nhập tương tác tiếp theo mà không cần quyền admin. Nếu có thể ghi vào hive của người dùng khác, bạn có thể thực thi code khi người dùng đó đăng nhập.
+> Nếu bạn có thể ghi giá trị này cho người dùng hiện tại, bạn có thể kích hoạt lại việc thực thi vào lần đăng nhập tương tác tiếp theo mà không cần quyền quản trị. Nếu có thể ghi giá trị này vào tổ khóa của người dùng khác, bạn có thể thực thi mã khi người dùng đó đăng nhập.
 
 ```bash
 reg query "HKCU\Environment" /v "UserInitMprLogonScript"
@@ -208,17 +208,17 @@ Set-ItemProperty -Path 'Registry::HKCU\Environment' -Name "UserInitMprLogonScrip
 Remove-ItemProperty -Path 'Registry::HKCU\Environment' -Name "UserInitMprLogonScript"
 ```
 
-Ghi chú:
+Notes:
 
-- Ưu tiên dùng đường dẫn đầy đủ đến các tệp `.bat`, `.cmd`, `.ps1` hoặc tệp launcher khác mà người dùng mục tiêu đã có quyền đọc.
-- Thiết lập này vẫn còn hiệu lực sau khi đăng xuất/khởi động lại cho đến khi giá trị bị xóa.
-- Không giống `HKLM\...\Run`, thiết lập này **không tự cấp quyền nâng cao**; đây là cơ chế persistence trong phạm vi người dùng.
+- Ưu tiên dùng đường dẫn đầy đủ đến `.bat`, `.cmd`, `.ps1` hoặc các tệp khởi chạy khác mà người dùng mục tiêu đã có quyền đọc.
+- Thiết lập này vẫn tồn tại sau khi đăng xuất hoặc khởi động lại cho đến khi giá trị bị xóa.
+- Không giống `HKLM\...\Run`, mục này **không** tự cấp quyền nâng cao; đây là cơ chế duy trì quyền truy cập ở phạm vi người dùng.
 
-### Winlogon Keys
+### <span class="translation-source-anchor" id="winlogon-keys"></span>Các khóa Winlogon
 
 `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon`
 
-Thông thường, khóa **Userinit** được đặt thành **userinit.exe**. Tuy nhiên, nếu khóa này bị sửa đổi, tệp thực thi được chỉ định cũng sẽ được **Winlogon** khởi chạy khi người dùng đăng nhập. Tương tự, khóa **Shell** được thiết kế để trỏ đến **explorer.exe**, shell mặc định của Windows.<sup>[[1]](#references)</sup>
+Thông thường, khóa **Userinit** được đặt thành **userinit.exe**. Tuy nhiên, nếu khóa này bị sửa đổi, tệp thực thi được chỉ định cũng sẽ được **Winlogon** khởi chạy khi người dùng đăng nhập. Tương tự, khóa **Shell** được thiết kế để trỏ đến **explorer.exe**, là trình bao mặc định của Windows.<sup>[[1]](#references)</sup>
 
 ```bash
 reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v "Userinit"
@@ -228,14 +228,14 @@ Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVers
 ```
 
 > [!TIP]
-> Nếu bạn có thể ghi đè giá trị registry hoặc binary, bạn sẽ có thể leo thang đặc quyền.
+> Nếu bạn có thể ghi đè giá trị trong sổ đăng ký hoặc tệp nhị phân, bạn sẽ có thể nâng cấp đặc quyền.
 
-### Cài đặt chính sách
+### <span class="translation-source-anchor" id="policy-settings"></span>Cài đặt chính sách
 
 - `HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer`
 - `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer`
 
-Kiểm tra key **Run**.
+Kiểm tra khóa **Run** .
 
 ```bash
 reg query "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" /v "Run"
@@ -246,51 +246,51 @@ Get-ItemProperty -Path 'Registry::HKCU\Software\Microsoft\Windows\CurrentVersion
 
 ### AlternateShell
 
-### Thay đổi Command Prompt trong Safe Mode
+### <span class="translation-source-anchor" id="changing-the-safe-mode-command-prompt"></span>Thay đổi Dấu nhắc Lệnh trong Chế độ An toàn
 
-Trong Windows Registry, tại `HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot`, có một giá trị **`AlternateShell`** mặc định được đặt thành `cmd.exe`. Điều này có nghĩa là khi bạn chọn "Safe Mode with Command Prompt" lúc khởi động (bằng cách nhấn F8), `cmd.exe` sẽ được sử dụng. Tuy nhiên, bạn có thể thiết lập máy tính tự động khởi động ở chế độ này mà không cần nhấn F8 và chọn thủ công.
+Trong Sổ đăng ký Windows, tại `HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot`, có một giá trị **`AlternateShell`** mặc định được đặt thành `cmd.exe`. Điều này có nghĩa là khi bạn chọn "Chế độ An toàn với Dấu nhắc Lệnh" lúc khởi động (bằng cách nhấn F8), `cmd.exe` sẽ được sử dụng. Tuy nhiên, bạn có thể cấu hình máy tính để tự động khởi động ở chế độ này mà không cần nhấn F8 và chọn thủ công.
 
-Các bước tạo tùy chọn khởi động để tự động vào "Safe Mode with Command Prompt":<sup>[[5]](#references)</sup>
+Các bước tạo tùy chọn khởi động để tự động vào "Chế độ An toàn với Dấu nhắc Lệnh":<sup>[[5]](#references)</sup>
 
-1. Thay đổi thuộc tính của tệp `boot.ini` để xóa các cờ chỉ đọc, hệ thống và ẩn: `attrib c:\boot.ini -r -s -h`
+1. Thay đổi thuộc tính của tệp `boot.ini` để bỏ các cờ chỉ đọc, hệ thống và ẩn: `attrib c:\boot.ini -r -s -h`
 2. Mở `boot.ini` để chỉnh sửa.
-3. Thêm một dòng như sau: `multi(0)disk(0)rdisk(0)partition(1)\WINDOWS="Microsoft Windows XP Professional" /fastdetect /SAFEBOOT:MINIMAL(ALTERNATESHELL)`
-4. Lưu thay đổi vào `boot.ini`.
+3. Chèn một dòng như sau: `multi(0)disk(0)rdisk(0)partition(1)\WINDOWS="Microsoft Windows XP Professional" /fastdetect /SAFEBOOT:MINIMAL(ALTERNATESHELL)`
+4. Lưu các thay đổi vào `boot.ini`.
 5. Khôi phục các thuộc tính ban đầu của tệp: `attrib c:\boot.ini +r +s +h`
 
-- **Exploit 1:** Thay đổi khóa registry **AlternateShell** cho phép thiết lập command shell tùy chỉnh, có khả năng tạo điều kiện cho truy cập trái phép.
-- **Exploit 2 (Quyền ghi PATH):** Có quyền ghi vào bất kỳ phần nào của biến **PATH** hệ thống, đặc biệt là trước `C:\Windows\system32`, cho phép bạn chạy một `cmd.exe` tùy chỉnh. Đây có thể là backdoor nếu hệ thống được khởi động trong Safe Mode.
-- **Exploit 3 (Quyền ghi PATH và boot.ini):** Có quyền ghi vào `boot.ini` cho phép tự động khởi động Safe Mode, tạo điều kiện cho truy cập trái phép trong lần khởi động lại tiếp theo.
+- **Khai thác 1:** Thay đổi khóa sổ đăng ký **AlternateShell** cho phép thiết lập trình bao lệnh tùy chỉnh, có khả năng được dùng để truy cập trái phép.
+- **Khai thác 2 (Quyền ghi PATH):** Có quyền ghi vào bất kỳ phần nào của biến **PATH** hệ thống, đặc biệt là trước `C:\Windows\system32`, cho phép bạn thực thi một `cmd.exe` tùy chỉnh, có thể đóng vai trò như một cửa hậu nếu hệ thống được khởi động ở Chế độ An toàn.
+- **Khai thác 3 (Quyền ghi PATH và boot.ini):** Quyền ghi vào `boot.ini` cho phép tự động khởi động ở Chế độ An toàn, tạo điều kiện truy cập trái phép trong lần khởi động lại tiếp theo.
 
-Để kiểm tra cài đặt **AlternateShell** hiện tại, hãy dùng các lệnh sau:
+Để kiểm tra thiết đặt **AlternateShell** hiện tại, hãy dùng các lệnh sau:
 
 ```bash
 reg query HKLM\SYSTEM\CurrentControlSet\Control\SafeBoot /v AlternateShell
 Get-ItemProperty -Path 'Registry::HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SafeBoot' -Name 'AlternateShell'
 ```
 
-### Thành phần đã cài đặt
+### <span class="translation-source-anchor" id="installed-component"></span>Thành phần đã cài đặt
 
-Active Setup là một tính năng của Windows **khởi chạy trước khi môi trường desktop được tải hoàn toàn**. Tính năng này ưu tiên thực thi một số lệnh nhất định, các lệnh này phải hoàn tất trước khi quá trình đăng nhập của người dùng tiếp tục. Quá trình này diễn ra ngay cả trước khi các mục khởi động khác, chẳng hạn như những mục trong các khóa registry Run hoặc RunOnce, được kích hoạt.
+Active Setup là một tính năng của Windows **khởi chạy trước khi môi trường màn hình nền được tải hoàn toàn**. Tính năng này ưu tiên thực thi một số lệnh nhất định, vốn phải hoàn tất trước khi quá trình đăng nhập của người dùng tiếp tục. Quá trình này diễn ra trước cả khi các mục khởi động khác, chẳng hạn như những mục trong các khóa đăng ký Run hoặc RunOnce, được kích hoạt.
 
-Active Setup được quản lý thông qua các khóa registry sau:
+Active Setup được quản lý thông qua các khóa đăng ký sau:
 
 - `HKLM\SOFTWARE\Microsoft\Active Setup\Installed Components`
 - `HKLM\SOFTWARE\Wow6432Node\Microsoft\Active Setup\Installed Components`
 - `HKCU\SOFTWARE\Microsoft\Active Setup\Installed Components`
 - `HKCU\SOFTWARE\Wow6432Node\Microsoft\Active Setup\Installed Components`
 
-Trong các khóa này có nhiều khóa con, mỗi khóa tương ứng với một thành phần cụ thể. Các giá trị khóa đáng chú ý gồm:
+Trong các khóa này có nhiều khóa con, mỗi khóa tương ứng với một thành phần cụ thể. Các giá trị khóa đáng chú ý bao gồm:
 
-- **IsInstalled:**
+- **Đã cài đặt:**
   - `0` cho biết lệnh của thành phần sẽ không được thực thi.
-  - `1` nghĩa là lệnh sẽ được thực thi một lần cho mỗi người dùng. Đây là hành vi mặc định nếu thiếu giá trị `IsInstalled`.
-- **StubPath:** Xác định lệnh Active Setup sẽ thực thi. Đây có thể là bất kỳ dòng lệnh hợp lệ nào, chẳng hạn như khởi chạy `notepad`.
+  - `1` có nghĩa là lệnh sẽ được thực thi một lần cho mỗi người dùng; đây là hành vi mặc định nếu thiếu giá trị `IsInstalled`.
+- **StubPath:** Xác định lệnh mà Active Setup sẽ thực thi. Đây có thể là bất kỳ dòng lệnh hợp lệ nào, chẳng hạn như khởi chạy `notepad`.
 
 **Thông tin bảo mật:**
 
-- Việc sửa đổi hoặc ghi vào một khóa có **`IsInstalled`** được đặt thành `"1"` cùng với **`StubPath`** cụ thể có thể dẫn đến thực thi lệnh trái phép, tiềm ẩn nguy cơ leo thang đặc quyền.
-- Thay đổi tệp nhị phân được tham chiếu trong bất kỳ giá trị **`StubPath`** nào cũng có thể giúp leo thang đặc quyền, nếu có đủ quyền.
+- Việc sửa đổi hoặc ghi vào khóa có **`IsInstalled`** được đặt thành `"1"` cùng với **`StubPath`** cụ thể có thể dẫn đến việc thực thi lệnh trái phép, có khả năng nhằm leo thang đặc quyền.
+- Việc thay đổi tệp nhị phân được tham chiếu trong bất kỳ giá trị **`StubPath`** nào cũng có thể giúp leo thang đặc quyền nếu có đủ quyền.
 
 Có thể dùng các lệnh sau để kiểm tra cấu hình **`StubPath`** trên các thành phần Active Setup:
 
@@ -301,20 +301,20 @@ reg query "HKLM\SOFTWARE\Wow6432Node\Microsoft\Active Setup\Installed Components
 reg query "HKCU\SOFTWARE\Wow6432Node\Microsoft\Active Setup\Installed Components" /s /v StubPath
 ```
 
-### Browser Helper Objects
+### <span class="translation-source-anchor" id="browser-helper-objects"></span>Đối tượng trợ giúp trình duyệt
 
-### Tổng quan về Browser Helper Objects (BHOs)
+### <span class="translation-source-anchor" id="overview-of-browser-helper-objects-bhos"></span>Tổng quan về Đối tượng trợ giúp trình duyệt (BHO)
 
-Browser Helper Objects (BHOs) là các module DLL bổ sung tính năng cho Internet Explorer của Microsoft. Chúng được tải vào Internet Explorer và Windows Explorer mỗi khi khởi động. Tuy nhiên, có thể chặn việc thực thi bằng cách đặt khóa **NoExplorer** thành 1, ngăn chúng tải cùng các phiên bản Windows Explorer.<sup>[[1]](#references)</sup>
+Đối tượng trợ giúp trình duyệt (BHO) là các mô-đun DLL bổ sung tính năng cho Internet Explorer của Microsoft. Chúng được tải vào Internet Explorer và Windows Explorer mỗi khi khởi động. Tuy nhiên, có thể chặn chúng thực thi bằng cách đặt khóa **NoExplorer** thành 1, ngăn chúng tải cùng các phiên bản Windows Explorer.<sup>[[1]](#references)</sup>
 
-BHOs tương thích với Windows 10 thông qua Internet Explorer 11 nhưng không được hỗ trợ trong Microsoft Edge, trình duyệt mặc định ở các phiên bản Windows mới hơn.
+BHO tương thích với Windows 10 thông qua Internet Explorer 11 nhưng không được hỗ trợ trong Microsoft Edge, trình duyệt mặc định ở các phiên bản Windows mới hơn.
 
-Để xem các BHO đã đăng ký trên hệ thống, bạn có thể kiểm tra các khóa registry sau:
+Để tìm hiểu các BHO đã đăng ký trên hệ thống, bạn có thể kiểm tra các khóa đăng ký sau:
 
 - `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Browser Helper Objects`
 - `HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Explorer\Browser Helper Objects`
 
-Mỗi BHO được biểu thị bằng **CLSID** trong registry, đóng vai trò là mã định danh duy nhất. Bạn có thể tìm thông tin chi tiết về từng CLSID tại `HKLM\SOFTWARE\Classes\CLSID\{<CLSID>}`.
+Mỗi BHO được biểu diễn bằng **CLSID** trong registry, đóng vai trò là mã định danh duy nhất. Bạn có thể tìm thông tin chi tiết về từng CLSID tại `HKLM\SOFTWARE\Classes\CLSID\{<CLSID>}`.
 
 Có thể sử dụng các lệnh sau để truy vấn BHO trong registry:
 
@@ -323,14 +323,14 @@ reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Browser Helpe
 reg query "HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows\CurrentVersion\Explorer\Browser Helper Objects" /s
 ```
 
-### Tiện ích mở rộng Internet Explorer
+### <span class="translation-source-anchor" id="internet-explorer-extensions"></span>Tiện ích mở rộng của Internet Explorer
 
 - `HKLM\Software\Microsoft\Internet Explorer\Extensions`
 - `HKLM\Software\Wow6432Node\Microsoft\Internet Explorer\Extensions`
 
-Lưu ý rằng registry sẽ chứa một registry mới cho mỗi DLL và registry đó sẽ được biểu thị bằng **CLSID**. Bạn có thể tìm thông tin CLSID tại `HKLM\SOFTWARE\Classes\CLSID\{<CLSID>}`
+Lưu ý rằng registry sẽ có thêm một mục đăng ký cho mỗi DLL và mục này được biểu diễn bằng **CLSID**. Bạn có thể tìm thông tin CLSID tại `HKLM\SOFTWARE\Classes\CLSID\{<CLSID>}`
 
-### Trình điều khiển phông chữ
+### <span class="translation-source-anchor" id="font-drivers"></span>Trình điều khiển phông chữ
 
 - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Font Drivers`
 - `HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Font Drivers`
@@ -342,7 +342,7 @@ Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVers
 Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Wow6432Node\Microsoft\Windows NT\CurrentVersion\Font Drivers'
 ```
 
-### Lệnh mở
+### <span class="translation-source-anchor" id="open-command"></span>Lệnh mở
 
 - `HKLM\SOFTWARE\Classes\htmlfile\shell\open\command`
 - `HKLM\SOFTWARE\Wow6432Node\Classes\htmlfile\shell\open\command`
@@ -354,9 +354,9 @@ Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Classes\htmlfile\shell\open\comm
 Get-ItemProperty -Path 'Registry::HKLM\SOFTWARE\Wow6432Node\Classes\htmlfile\shell\open\command' -Name ""
 ```
 
-### Trình xử lý COM của menu ngữ cảnh
+### <span class="translation-source-anchor" id="context-menu-com-handlers"></span>Trình xử lý COM của menu ngữ cảnh
 
-Các trình xử lý menu ngữ cảnh của Explorer là phần mở rộng shell được đăng ký dưới các khóa như `HKLM\SOFTWARE\Classes\Directory\shellex\ContextMenuHandlers` và `HKLM\SOFTWARE\Classes\Folder\shellex\ContextMenuHandlers`. Giá trị mặc định của trình xử lý, hoặc đôi khi là tên khóa của nó, là một CLSID. Theo CLSID đó đến `HKLM\SOFTWARE\Classes\CLSID\{CLSID}\InprocServer32`; giá trị mặc định của khóa này chỉ định DLL được tải khi trình xử lý được gọi.
+Các trình xử lý menu ngữ cảnh của Explorer là tiện ích mở rộng shell được đăng ký dưới các khóa như `HKLM\SOFTWARE\Classes\Directory\shellex\ContextMenuHandlers` và `HKLM\SOFTWARE\Classes\Folder\shellex\ContextMenuHandlers`. Giá trị mặc định của trình xử lý, hoặc đôi khi là tên khóa của nó, chính là một CLSID. Tra CLSID đó đến `HKLM\SOFTWARE\Classes\CLSID\{CLSID}\InprocServer32`; giá trị mặc định tại đây cho biết tên DLL được tải khi gọi trình xử lý.
 
 ```powershell
 reg query "HKLM\SOFTWARE\Classes\Directory\shellex\ContextMenuHandlers" /s
@@ -365,9 +365,9 @@ Get-Acl 'Registry::HKEY_LOCAL_MACHINE\SOFTWARE\Classes\CLSID\{CLSID}\InprocServe
   Select-Object -ExpandProperty Access
 ```
 
-Kiểm tra cả registry view 32-bit và 64-bit. `HKCR` hợp nhất các đăng ký class theo từng người dùng và trên toàn máy, vì vậy hãy xác minh process sẽ phân giải đến key nền nào. Một identity có đặc quyền thấp nhưng có thể thay đổi giá trị `InprocServer32` trên toàn máy có thể chuyển hướng một process có đặc quyền cao hơn đến DLL khác, nhưng việc nâng quyền chỉ xảy ra nếu process đó gọi handler. Đường dẫn DLL có thể ghi cũng tạo ra rủi ro tương tự, ngay cả khi bản thân giá trị registry được bảo vệ.
+Kiểm tra cả chế độ xem registry 32 bit và 64 bit. `HKCR` hợp nhất các đăng ký lớp theo người dùng và trên toàn máy, vì vậy hãy xác minh khóa nền tảng nào sẽ được tiến trình phân giải. Một danh tính có đặc quyền thấp nhưng có thể thay đổi giá trị `InprocServer32` trên toàn máy có thể chuyển hướng một tiến trình có đặc quyền cao hơn sang DLL khác, nhưng việc nâng quyền chỉ xảy ra khi tiến trình đó gọi trình xử lý. Đường dẫn DLL có thể ghi cũng gây ra rủi ro tương tự, ngay cả khi bản thân giá trị registry được bảo vệ.
 
-### Image File Execution Options
+### <span class="translation-source-anchor" id="image-file-execution-options"></span>Tùy chọn thực thi tệp hình ảnh
 
 ```
 HKLM\Software\Microsoft\Windows NT\CurrentVersion\Image File Execution Options
@@ -376,25 +376,25 @@ HKLM\Software\Microsoft\Wow6432Node\Windows NT\CurrentVersion\Image File Executi
 
 ## SysInternals
 
-Lưu ý rằng mọi vị trí có thể chứa autorun đều **đã được**[ **winpeas.exe**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS/winPEASexe)** tìm kiếm**. Tuy nhiên, để có danh sách **toàn diện hơn về các file tự động thực thi**, bạn có thể dùng [autoruns ](https://docs.microsoft.com/en-us/sysinternals/downloads/autoruns)của systinternals:
+Lưu ý rằng tất cả các vị trí có thể chứa mục tự khởi chạy đều đã được **tìm kiếm bởi**[ **winpeas.exe**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS/winPEASexe). Tuy nhiên, để có **danh sách đầy đủ hơn về các tệp tự động thực thi** , bạn có thể dùng [autoruns ](https://docs.microsoft.com/en-us/sysinternals/downloads/autoruns)của Sysinternals:
 
 ```
 autorunsc.exe -m -nobanner -a * -ct /accepteula
 ```
 
-## Thêm
+## <span class="translation-source-anchor" id="more"></span>Thêm
 
 **Tìm thêm các mục Autoruns như registry tại** [**https://www.microsoftpressstore.com/articles/article.aspx?p=2762082\&seqNum=2**](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)<sup>[[4]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
-- [1] [Các cơ chế duy trì sự tồn tại phổ biến của malware](https://resources.infosecinstitute.com/common-malware-persistence-mechanisms/#gref)
-- [2] [MITRE ATT&CK T1547.001 – Thực thi tự động khi khởi động hoặc đăng nhập: Registry Run Keys / Startup Folder](https://attack.mitre.org/techniques/T1547/001/)
-- [3] [MITRE ATT&CK T1037.001 – Script khởi tạo khi khởi động hoặc đăng nhập: Logon Script (Windows)](https://attack.mitre.org/techniques/T1037/001/)
-- [4] [Autoruns – Các danh mục tự động khởi động (Khắc phục sự cố bằng Windows Sysinternals Tools, Ấn bản thứ 2)](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)
-- [5] [Làm cách nào để thêm tùy chọn khởi động chạy một shell thay thế?](https://www.itprotoday.com/cloud-computing/how-can-i-add-boot-option-starts-alternate-shell)
+- [1] [Các cơ chế duy trì hoạt động phổ biến của phần mềm độc hại](https://resources.infosecinstitute.com/common-malware-persistence-mechanisms/#gref)
+- [2] [MITRE ATT&CK T1547.001 – Thực thi tự động khi khởi động hoặc đăng nhập: Khóa Run trong Registry / Thư mục Startup](https://attack.mitre.org/techniques/T1547/001/)
+- [3] [MITRE ATT&CK T1037.001 – Tập lệnh khởi tạo khi khởi động hoặc đăng nhập: Tập lệnh đăng nhập (Windows)](https://attack.mitre.org/techniques/T1037/001/)
+- [4] [Autoruns – Các danh mục tự khởi chạy (Khắc phục sự cố bằng công cụ Windows Sysinternals, Ấn bản thứ 2)](https://www.microsoftpressstore.com/articles/article.aspx?p=2762082&seqNum=2)
+- [5] [Làm cách nào để thêm tùy chọn khởi động để chạy một shell thay thế?](https://www.itprotoday.com/cloud-computing/how-can-i-add-boot-option-starts-alternate-shell)
 - [6] [Tổng kết Metasploit 04/03/2026](https://www.rapid7.com/blog/post/pt-metasploit-wrap-up-04-03-2026)
-- [7] [Metasploit PR #21032 – windows/persistence/userinit_mpr_logon_script](https://github.com/rapid7/metasploit-framework/pull/21032)
+- [7] [PR #21032 của Metasploit – windows/persistence/userinit_mpr_logon_script](https://github.com/rapid7/metasploit-framework/pull/21032)
 - [8] [Microsoft Learn – Ngữ cảnh bảo mật cho tác vụ](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks)
 
 {{#include ../../banners/hacktricks-training.md}}

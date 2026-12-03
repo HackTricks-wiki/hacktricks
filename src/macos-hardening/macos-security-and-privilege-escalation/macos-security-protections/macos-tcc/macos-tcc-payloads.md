@@ -1,18 +1,18 @@
-# Payload TCC trên macOS
+# <span class="translation-source-anchor" id="macos-tcc-payloads"></span>Payload TCC trên macOS
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
 > [!TIP]
-> Các quyết định của TCC gắn với **danh tính của tiến trình** yêu cầu quyền truy cập tài nguyên. Trong post-exploitation, mục tiêu thường là **inject các payload này vào một ứng dụng đã được cấp quyền** (hoặc thực thi chúng trong bundle / ngữ cảnh chữ ký của ứng dụng đó) thay vì chạy một helper mới khiến hệ thống hiển thị lời nhắc riêng.
+> Các quyết định TCC gắn với **danh tính của tiến trình** yêu cầu quyền truy cập tài nguyên. Trong giai đoạn hậu khai thác, mục tiêu thường là **chèn các payload này vào một ứng dụng đã được phê duyệt** (hoặc bằng cách khác thực thi chúng trong ngữ cảnh gói ứng dụng / chữ ký của ứng dụng đó), thay vì chạy một trình trợ giúp mới sẽ kích hoạt lời nhắc riêng.
 >
-> Đối với **Screen Recording**, **Input Monitoring** và **synthetic input**, các phiên bản macOS hiện đại cũng cung cấp các API preflight / request cụ thể như `CGPreflightScreenCaptureAccess`, `CGRequestScreenCaptureAccess`, `CGRequestListenEventAccess` và `CGRequestPostEventAccess`.
+> Với **Quay màn hình**, **Theo dõi đầu vào** và **đầu vào tổng hợp**, các phiên bản macOS hiện đại cũng cung cấp các API kiểm tra trước / yêu cầu quyền rõ ràng như `CGPreflightScreenCaptureAccess`, `CGRequestScreenCaptureAccess`, `CGRequestListenEventAccess` và `CGRequestPostEventAccess`.
 
 > [!WARNING]
-> Đây vẫn là một hướng tấn công rất thực tế: nghiên cứu gần đây về đánh cắp quyền trên các ứng dụng macOS của Microsoft cho thấy **library validation yếu / tải plugin** có thể cho phép kẻ tấn công tái sử dụng các quyền TCC **camera**, **microphone** và các quyền khác mà ứng dụng nạn nhân đã được cấp mà không cần hiển thị lời nhắc lần nữa.<sup>[[1]](#references)</sup>
+> Đây vẫn là một hướng tấn công rất thực tế: nghiên cứu gần đây về đánh cắp quyền trên các ứng dụng Microsoft dành cho macOS cho thấy **việc xác thực thư viện / tải plugin yếu** có thể cho phép kẻ tấn công sử dụng lại quyền **camera** mà ứng dụng nạn nhân đã được cấp, **micrô** cùng các quyền TCC khác mà không cần lời nhắc lần thứ hai.<sup>[[1]](#references)</sup>
 
-## Phân loại nhanh trước khi dùng payload
+## <span class="translation-source-anchor" id="quick-triage-before-using-a-payload"></span>Sàng lọc nhanh trước khi sử dụng payload
 
-Nghiên cứu gần đây về đánh cắp quyền liên tục củng cố cùng một quy trình: trước tiên tìm một ứng dụng đã có quyền TCC bạn muốn, sau đó xác minh rằng ứng dụng đó là mục tiêu injection khả thi.<sup>[[1]](#references)</sup>
+Nghiên cứu gần đây về đánh cắp quyền liên tục củng cố cùng một quy trình: trước tiên tìm ứng dụng đã có quyền TCC bạn cần, sau đó xác minh rằng ứng dụng đó là mục tiêu chèn mã khả thi.<sup>[[1]](#references)</sup>
 
 ```bash
 sqlite3 "$HOME/Library/Application Support/com.apple.TCC/TCC.db" \
@@ -22,16 +22,16 @@ codesign -d --entitlements :- /Applications/Target.app 2>/dev/null | \
   egrep 'disable-library-validation|allow-dyld-environment-variables'
 ```
 
-Si el objetivo también carga plug-ins o frameworks controlados por el atacante, estos payloads se vuelven mucho más interesantes. Para obtener más ideas de post-explotación después de entrar en un proceso que ya cuenta con aprobación, consulta [esta página relacionada](macos-tcc-credential-and-data-theft.md).
+Nếu mục tiêu cũng tải các plugin / framework do kẻ tấn công kiểm soát, những payload này sẽ hữu ích hơn nhiều. Để biết thêm ý tưởng hậu khai thác sau khi xâm nhập vào một tiến trình đã được phê duyệt, hãy xem [trang liên quan này](macos-tcc-credential-and-data-theft.md).
 
-### Escritorio
+### <span class="translation-source-anchor" id="desktop"></span>Màn hình nền
 
-- **Entitlement**: Ninguno
+- **Quyền**: Không có
 - **TCC**: kTCCServiceSystemPolicyDesktopFolder
 
 {{#tabs}}
 {{#tab name="ObjetiveC"}}
-Copia `$HOME/Desktop` a `/tmp/desktop`.
+Sao chép `$HOME/Desktop` vào `/tmp/desktop`.
 
 ```objectivec
 #include <syslog.h>
@@ -77,9 +77,9 @@ cp -r "$HOME/Desktop" "/tmp/desktop"
 {{#endtab}}
 {{#endtabs}}
 
-### Tài liệu
+### <span class="translation-source-anchor" id="documents"></span>Tài liệu
 
-- **Entitlement**: Không
+- **Quyền**: Không có
 - **TCC**: `kTCCServiceSystemPolicyDocumentsFolder`
 
 {{#tabs}}
@@ -130,9 +130,9 @@ cp -r "$HOME/Documents" "/tmp/documents"
 {{#endtab}}
 {{#endtabs}}
 
-### Tệp tải xuống
+### <span class="translation-source-anchor" id="downloads"></span>Tệp tải về
 
-- **Entitlement**: None
+- **Quyền**: Không có
 - **TCC**: `kTCCServiceSystemPolicyDownloadsFolder`
 
 {{#tabs}}
@@ -183,9 +183,9 @@ cp -r "$HOME/Downloads" "/tmp/downloads"
 {{#endtab}}
 {{#endtabs}}
 
-### Thư viện Ảnh
+### <span class="translation-source-anchor" id="photos-library"></span>Thư viện Ảnh
 
-- **Entitlement**: `com.apple.security.personal-information.photos-library`
+- **Quyền**: `com.apple.security.personal-information.photos-library`
 - **TCC**: `kTCCServicePhotos`
 
 {{#tabs}}
@@ -236,9 +236,9 @@ cp -r "$HOME/Pictures/Photos Library.photoslibrary" "/tmp/photos"
 {{#endtab}}
 {{#endtabs}}
 
-### Danh bạ
+### <span class="translation-source-anchor" id="contacts"></span>Danh bạ
 
-- **Entitlement**: `com.apple.security.personal-information.addressbook`
+- **Quyền**: `com.apple.security.personal-information.addressbook`
 - **TCC**: `kTCCServiceAddressBook`
 
 {{#tabs}}
@@ -289,9 +289,9 @@ cp -r "$HOME/Library/Application Support/AddressBook" "/tmp/contacts"
 {{#endtab}}
 {{#endtabs}}
 
-### Lịch
+### <span class="translation-source-anchor" id="calendar"></span>Lịch
 
-- **Entitlement**: `com.apple.security.personal-information.calendars`
+- **Quyền**: `com.apple.security.personal-information.calendars`
 - **TCC**: `kTCCServiceCalendar`
 
 {{#tabs}}
@@ -342,14 +342,14 @@ cp -r "$HOME/Library/Calendars" "/tmp/calendars"
 {{#endtab}}
 {{#endtabs}}
 
-### Camera
+### <span class="translation-source-anchor" id="camera"></span>Máy ảnh
 
-- **Entitlement**: `com.apple.security.device.camera`
+- **Quyền**: `com.apple.security.device.camera`
 - **TCC**: `kTCCServiceCamera`
 
 {{#tabs}}
 {{#tab name="ObjetiveC - Record"}}
-Quay video dài 3 giây và lưu vào **`/tmp/recording.mov`**<sup>[[5]](#references)</sup>
+Quay video 3 giây và lưu vào **`/tmp/recording.mov`**<sup>[[5]](#references)</sup>
 
 ```objectivec
 #import <Foundation/Foundation.h>
@@ -430,7 +430,7 @@ static void myconstructor(int argc, const char **argv) {
 {{#endtab}}
 
 {{#tab name="ObjectiveC - Check"}}
-Kiểm tra xem chương trình có quyền truy cập camera hay không.<sup>[[5]](#references)</sup>
+Kiểm tra xem chương trình có quyền truy cập vào máy ảnh hay không.<sup>[[5]](#references)</sup>
 
 ```objectivec
 #import <Foundation/Foundation.h>
@@ -465,7 +465,7 @@ static void telegram(int argc, const char **argv) {
 {{#endtab}}
 
 {{#tab name="ObjectiveC - Prompt"}}
-Kích hoạt lời nhắc camera nếu tiến trình hiện tại vẫn ở trạng thái `NotDetermined`.<sup>[[3]](#references)</sup>
+Hiển thị lời nhắc cấp quyền máy ảnh nếu trạng thái của tiến trình hiện tại vẫn là `NotDetermined`.<sup>[[3]](#references)</sup>
 
 ```objectivec
 #import <Foundation/Foundation.h>
@@ -486,7 +486,7 @@ static void camprompt(int argc, const char **argv) {
 {{#endtab}}
 
 {{#tab name="Shell"}}
-Chụp ảnh bằng camera
+Chụp ảnh bằng máy ảnh
 
 ```bash
 ffmpeg -framerate 30 -f avfoundation -i "0" -frames:v 1 /tmp/capture.jpg
@@ -495,14 +495,14 @@ ffmpeg -framerate 30 -f avfoundation -i "0" -frames:v 1 /tmp/capture.jpg
 {{#endtab}}
 {{#endtabs}}
 
-### Micrô
+### <span class="translation-source-anchor" id="microphone"></span>Micrô
 
 - **Quyền**: **com.apple.security.device.audio-input**
 - **TCC**: `kTCCServiceMicrophone`
 
 {{#tabs}}
 {{#tab name="ObjetiveC - Record"}}
-Ghi âm trong 5 giây và lưu vào `/tmp/recording.m4a`<sup>[[6]](#references)</sup>
+Ghi âm 5 giây và lưu vào `/tmp/recording.m4a`<sup>[[6]](#references)</sup>
 
 ```objectivec
 #import <Foundation/Foundation.h>
@@ -604,7 +604,7 @@ static void myconstructor(int argc, const char **argv) {
 {{#endtab}}
 
 {{#tab name="ObjectiveC - Check"}}
-Kiểm tra xem ứng dụng có quyền truy cập vào microphone hay không.<sup>[[5]](#references)</sup>
+Kiểm tra xem ứng dụng có quyền truy cập micrô hay không.<sup>[[5]](#references)</sup>
 
 ```objectivec
 #import <Foundation/Foundation.h>
@@ -637,7 +637,7 @@ static void telegram(int argc, const char **argv) {
 {{#endtab}}
 
 {{#tab name="ObjectiveC - Prompt"}}
-Kích hoạt lời nhắc cấp quyền microphone nếu tiến trình hiện tại vẫn ở trạng thái `NotDetermined`.<sup>[[3]](#references)</sup>
+Hiển thị lời nhắc cấp quyền micrô nếu tiến trình hiện tại vẫn ở trạng thái `NotDetermined`.<sup>[[3]](#references)</sup>
 
 ```objectivec
 #import <Foundation/Foundation.h>
@@ -658,7 +658,7 @@ static void micprompt(int argc, const char **argv) {
 {{#endtab}}
 
 {{#tab name="Shell"}}
-Ghi âm trong 5 giây và lưu vào `/tmp/recording.wav`
+Ghi âm 5 giây và lưu vào `/tmp/recording.wav`
 
 ```bash
 # Check the microphones
@@ -670,15 +670,15 @@ ffmpeg -f avfoundation -i ":1" -t 5 /tmp/recording.wav
 {{#endtab}}
 {{#endtabs}}
 
-### Âm thanh hệ thống (Core Audio process taps)
+### <span class="translation-source-anchor" id="system-audio-core-audio-process-taps"></span>Âm thanh hệ thống (các điểm thu âm tiến trình Core Audio)
 
-- **Entitlement**: Không có entitlement chuyên dụng để ghi âm thanh hệ thống cho client không bị sandbox (các hạn chế sandbox thông thường vẫn áp dụng)
+- **Quyền entitlements**: Không có entitlement chuyên dụng để thu âm thanh hệ thống cho ứng dụng khách không chạy trong sandbox (các hạn chế sandbox thông thường vẫn áp dụng)
 - **Mô tả mục đích sử dụng**: `NSAudioCaptureUsageDescription`
-- **TCC**: Ghi âm thanh hệ thống (độc lập với quyền Microphone)
+- **TCC**: Ghi âm thanh hệ thống (độc lập với quyền Micrô)
 
-Trên **macOS 14.2+**, Core Audio process taps có thể sao chép âm thanh đầu ra của các process được chọn, một nhóm process hoặc bản trộn toàn cục mà không cần cài đặt virtual loopback driver. Chuỗi cấp thấp là `CATapDescription` -> `AudioHardwareCreateProcessTap` -> thiết bị aggregate riêng -> `AudioDeviceIOProc`; lần đầu thử ghi âm thông qua aggregate có chứa tap sẽ khiến macOS yêu cầu quyền Ghi âm thanh hệ thống. Bundle phải chứa `NSAudioCaptureUsageDescription`, nếu không quy trình đồng ý sẽ không hoạt động chính xác.<sup>[[7]](#references)</sup>
+Trên **macOS 14.2 trở lên**, các điểm thu âm tiến trình Core Audio có thể sao chép âm thanh đầu ra của các tiến trình được chọn, một nhóm tiến trình hoặc bản phối tổng thể mà không cần cài đặt trình điều khiển vòng lặp ảo. Chuỗi xử lý cấp thấp là `CATapDescription` -> `AudioHardwareCreateProcessTap` -> thiết bị tổng hợp riêng -> `AudioDeviceIOProc`; lần đầu bắt đầu ghi âm thông qua một thiết bị tổng hợp có chứa điểm thu âm sẽ khiến macOS yêu cầu quyền Ghi âm thanh hệ thống. Gói ứng dụng phải chứa `NSAudioCaptureUsageDescription`, nếu không quy trình xin chấp thuận sẽ không hoạt động chính xác.<sup>[[7]](#references)</sup>
 
-Để tạo payload nhanh, [`catap`](https://github.com/sbetko/catap) bao bọc tap, thiết bị aggregate, IO callback, WAV writer và vòng đời dọn dẹp:<sup>[[8]](#references)</sup>
+Để nhanh chóng tạo dữ liệu, [`catap`](https://github.com/sbetko/catap) đóng gói điểm thu âm, thiết bị tổng hợp, hàm gọi lại IO, bộ ghi WAV và vòng đời dọn dẹp:<sup>[[8]](#references)</sup>
 
 ```bash
 python3 -m venv /tmp/catap-env
@@ -690,14 +690,14 @@ catap record --system -d 10 -o /tmp/system-mix.wav
 ```
 
 > [!WARNING]
-> TCC ghi nhận thao tác thu âm từ CLI thuộc về **ứng dụng terminal lưu trữ**, chứ không chỉ riêng tiến trình Python. Nếu không có quyền System Audio Recording, đồ thị Core Audio vẫn có thể khởi chạy và cung cấp các buffer có kích thước chính xác nhưng **chỉ chứa các giá trị 0**, rất dễ khiến bạn lầm tưởng việc thu âm mục tiêu yên tĩnh đang hoạt động. Hãy cấp quyền cho ứng dụng lưu trữ, khởi động lại ứng dụng đó và thử lại với một nguồn âm thanh đã biết; `catap` cũng báo khi bản ghi chỉ chứa khoảng lặng.<sup>[[8]](#references)</sup>
+> TCC quy việc thu âm bằng CLI cho **ứng dụng đầu cuối lưu trữ**, chứ không chỉ cho tiến trình Python. Nếu chưa được cấp quyền Ghi âm thanh hệ thống, đồ thị Core Audio có thể khởi chạy và cung cấp các bộ đệm có kích thước chính xác nhưng **chỉ chứa các số không**; điều này rất dễ bị nhầm là đã thu âm thành công một nguồn âm thanh yên tĩnh. Cấp quyền cho ứng dụng chủ, khởi động lại ứng dụng rồi thử lại với một nguồn âm thanh mà bạn biết chắc có tiếng; `catap` cũng báo nếu bản ghi chỉ chứa im lặng.<sup>[[8]](#references)</sup>
 
-### Vị trí
+### <span class="translation-source-anchor" id="location"></span>Vị trí
 
 > [!TIP]
-> Để ứng dụng lấy được vị trí, **Location Services** (trong Privacy & Security) **phải được bật**; nếu không, ứng dụng sẽ không thể truy cập.
+> Để ứng dụng lấy được vị trí, **Dịch vụ định vị** (trong mục Quyền riêng tư & Bảo mật) **phải được bật;** nếu không, ứng dụng sẽ không thể truy cập vị trí.
 
-- **Entitlement**: `com.apple.security.personal-information.location`
+- **Quyền entitlements**: `com.apple.security.personal-information.location`
 - **TCC**: Được cấp trong `/var/db/locationd/clients.plist`
 
 {{#tabs}}
@@ -766,14 +766,14 @@ CoreLocationCLI --watch --format '%latitude %longitude %speed %time'
 ```
 
 > [!TIP]
-> Điều này vẫn phụ thuộc vào việc **Location Services** được bật và công cụ / terminal được TCC phê duyệt. `CoreLocationCLI` cũng dựa vào định vị hỗ trợ qua Wi-Fi trên hầu hết máy Mac, vì vậy tắt Wi-Fi thường dẫn đến `kCLErrorDomain error 0`.
+> Việc này vẫn phụ thuộc vào việc bật **Dịch vụ định vị** và công cụ/ứng dụng đầu cuối được TCC phê duyệt. `CoreLocationCLI` cũng dựa vào định vị có hỗ trợ Wi-Fi trên hầu hết máy Mac, vì vậy khi tắt Wi-Fi thường sẽ gặp lỗi `kCLErrorDomain error 0`.
 
 {{#endtab}}
 {{#endtabs}}
 
-### Ghi màn hình
+### <span class="translation-source-anchor" id="screen-recording"></span>Ghi màn hình
 
-- **Entitlement**: Không có
+- **Quyền**: Không có
 - **TCC**: `kTCCServiceScreenCapture`
 
 {{#tabs}}
@@ -838,7 +838,7 @@ void myconstructor(int argc, const char **argv)
 {{#endtab}}
 
 {{#tab name="ObjectiveC - Check / Prompt"}}
-Kiểm tra xem tiến trình hiện tại có thể chụp màn hình hay không và kích hoạt lời nhắc TCC nếu cần.
+Kiểm tra xem tiến trình hiện tại có thể quay màn hình hay không và kích hoạt lời nhắc TCC nếu cần.
 
 ```objectivec
 #import <Foundation/Foundation.h>
@@ -861,7 +861,7 @@ static void screencheck(int argc, const char **argv) {
 {{#endtab}}
 
 {{#tab name="Shell"}}
-Ghi lại màn hình chính trong 5 giây
+Ghi màn hình chính trong 5 giây
 
 ```bash
 screencapture -V 5 /tmp/screen.mov
@@ -871,14 +871,14 @@ screencapture -V 5 /tmp/screen.mov
 {{#endtabs}}
 
 > [!TIP]
-> Trên **macOS 12.3+**, `ScreenCaptureKit` thường là primitive hậu khai thác tốt hơn `AVCaptureScreenInput`: nó hỗ trợ streaming hiệu suất cao, chụp từng khung hình bằng `SCScreenshotManager` và streaming **âm thanh hệ thống**. Các bản cập nhật `ScreenCaptureKit` gần đây cũng bổ sung `captureMicrophone` / `microphoneCaptureDeviceID` cho `SCStreamConfiguration` cùng `SCRecordingOutput` để ghi trực tiếp ra tệp, nhờ đó một client ghi màn hình bị chiếm quyền có thể lưu trực tiếp màn hình + âm thanh hệ thống, đồng thời thêm âm thanh mic khi tiến trình cũng có `kTCCServiceMicrophone`.<sup>[[4]](#references)</sup> Để biết thêm các primitive lạm dụng phiên desktop, xem [trang liên quan này](../macos-input-monitoring-screen-capture-accessibility.md).
+> Trên **macOS 12.3+**, `ScreenCaptureKit` thường là lựa chọn khai thác sau xâm nhập tốt hơn `AVCaptureScreenInput`: công cụ này hỗ trợ truyền phát hiệu năng cao, chụp từng khung hình bằng `SCScreenshotManager` và truyền phát **âm thanh hệ thống**. Các bản cập nhật gần đây của `ScreenCaptureKit` cũng bổ sung `captureMicrophone` / `microphoneCaptureDeviceID` trên `SCStreamConfiguration` cùng với `SCRecordingOutput` để ghi trực tiếp ra tệp, do đó một ứng dụng khách ghi màn hình bị chiếm quyền có thể lưu trực tiếp màn hình + âm thanh hệ thống và thêm âm thanh micrô nếu tiến trình cũng có quyền `kTCCServiceMicrophone`.<sup>[[4]](#references)</sup> Để biết thêm các kỹ thuật lạm dụng phiên máy tính để bàn, hãy xem [trang liên quan này](../macos-input-monitoring-screen-capture-accessibility.md).
 
-### Accessibility
+### <span class="translation-source-anchor" id="accessibility"></span>Trợ năng
 
-- **Entitlement**: Không có
+- **Quyền**: Không có
 - **TCC**: `kTCCServiceAccessibility`
 
-Dùng quyền TCC để chấp nhận thao tác điều khiển Finder bằng cách nhấn Enter và vượt qua TCC theo cách đó
+Dùng quyền TCC để chấp nhận thao tác điều khiển của Finder bằng cách nhấn Enter, qua đó vượt qua TCC
 
 {{#tabs}}
 {{#tab name="Accept TCC"}}
@@ -937,7 +937,7 @@ int main() {
 {{#endtab}}
 
 {{#tab name="Check / Prompt"}}
-Kiểm tra xem tiến trình hiện tại đã được cấp quyền Accessibility hay chưa; nếu chưa, yêu cầu macOS hiển thị giao diện xin cấp quyền.
+Kiểm tra xem tiến trình hiện tại đã được cấp quyền Trợ năng hay chưa; nếu chưa, yêu cầu macOS hiển thị giao diện đồng ý.
 
 ```objectivec
 #import <Foundation/Foundation.h>
@@ -1062,20 +1062,20 @@ int main() {
 {{#endtab}}
 {{#endtabs}}
 
-> [!CAUTION] > **Accessibility là một quyền rất mạnh**, bạn có thể lạm dụng nó theo những cách khác, chẳng hạn như thực hiện **keystrokes attack** chỉ bằng quyền này mà không cần gọi System Events.
+> [!CAUTION] > **Trợ năng là một quyền rất mạnh**; bạn có thể lạm dụng quyền này theo những cách khác, chẳng hạn thực hiện **tấn công ghi lại thao tác phím** mà không cần gọi System Events.
 
 > [!TIP]
-> Các phiên bản macOS mới hơn cũng tách việc lạm dụng desktop session giữa **Input Monitoring** (`kTCCServiceListenEvent`) và **synthetic input** (`kTCCServicePostEvent`). Nếu bạn cần keylogging, chụp màn hình hoặc injection sự kiện thô thay vì tự động hóa AXUIElement, hãy xem [macOS Input Monitoring, Screen Capture & Accessibility Abuse](../macos-input-monitoring-screen-capture-accessibility.md).
+> Các phiên bản macOS mới hơn cũng phân tách việc lạm dụng phiên máy tính để bàn thành **Theo dõi thao tác nhập** (`kTCCServiceListenEvent`) và **thao tác nhập tổng hợp** (`kTCCServicePostEvent`). Nếu bạn cần ghi lại thao tác phím, chụp màn hình hoặc tiêm sự kiện thô thay vì tự động hóa AXUIElement, hãy xem [Lạm dụng tính năng Theo dõi thao tác nhập, Chụp màn hình và Trợ năng trên macOS](../macos-input-monitoring-screen-capture-accessibility.md).
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
-- [1] [Cisco Talos - Cách nhiều lỗ hổng trong các ứng dụng Microsoft dành cho macOS mở đường cho việc đánh cắp quyền](https://blog.talosintelligence.com/how-multiple-vulnerabilities-in-microsoft-apps-for-macos-pave-the-way-to-stealing-permissions/)
+- [1] [Cisco Talos - Cách nhiều lỗ hổng trong ứng dụng Microsoft dành cho macOS mở đường cho việc đánh cắp quyền](https://blog.talosintelligence.com/how-multiple-vulnerabilities-in-microsoft-apps-for-macos-pave-the-way-to-stealing-permissions/)
 - [2] [CoreLocationCLI](https://github.com/fulldecent/corelocationcli)
-- [3] [Apple Developer - Yêu cầu cấp quyền cho việc thu thập media trên macOS](https://developer.apple.com/documentation/bundleresources/requesting-authorization-for-media-capture-on-macos?language=objc)
-- [4] [Apple Developer - Thu thập nội dung HDR bằng ScreenCaptureKit (WWDC24)](https://developer.apple.com/videos/play/wwdc2024/10088/)
-- [5] [vsociety - CVE-2023-26818: Bypass macOS TCC bằng Telegram qua DyLib Injection Phần 1](https://vsociety.medium.com/cve-2023-26818-macos-tcc-bypass-with-telegram-using-dylib-injection-part1-768b34efd8c4)
-- [6] [Vicarius vsociety - CVE-2023-26818: Khai thác bypass macOS TCC bằng Telegram (Phần 1)](https://www.vicarius.io/vsociety/posts/cve-2023-26818-exploit-macos-tcc-bypass-w-telegram-part-1-2)
-- [7] [Apple Developer - Thu thập âm thanh hệ thống bằng Core Audio taps](https://developer.apple.com/documentation/coreaudio/capturing-system-audio-with-core-audio-taps)
-- [8] [catap - Python bindings và recorder cho Core Audio process taps](https://github.com/sbetko/catap)
+- [3] [Apple Developer - Yêu cầu cấp quyền ghi hình đa phương tiện trên macOS](https://developer.apple.com/documentation/bundleresources/requesting-authorization-for-media-capture-on-macos?language=objc)
+- [4] [Apple Developer - Ghi lại nội dung HDR bằng ScreenCaptureKit (WWDC24)](https://developer.apple.com/videos/play/wwdc2024/10088/)
+- [5] [vsociety - CVE-2023-26818: Vượt qua TCC trên macOS bằng Telegram thông qua tiêm DyLib, Phần 1](https://vsociety.medium.com/cve-2023-26818-macos-tcc-bypass-with-telegram-using-dylib-injection-part1-768b34efd8c4)
+- [6] [Vicarius vsociety - CVE-2023-26818: Khai thác lỗ hổng vượt qua TCC trên macOS bằng Telegram (Phần 1)](https://www.vicarius.io/vsociety/posts/cve-2023-26818-exploit-macos-tcc-bypass-w-telegram-part-1-2)
+- [7] [Apple Developer - Thu âm thanh hệ thống bằng các điểm lấy tín hiệu Core Audio](https://developer.apple.com/documentation/coreaudio/capturing-system-audio-with-core-audio-taps)
+- [8] [catap - liên kết Python và bộ ghi cho các process tap của Core Audio](https://github.com/sbetko/catap)
 
 {{#include ../../../../banners/hacktricks-training.md}}

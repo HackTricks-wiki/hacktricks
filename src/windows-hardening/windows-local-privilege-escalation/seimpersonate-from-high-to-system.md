@@ -1,10 +1,10 @@
-# SeImpersonate từ High lên System
+# <span class="translation-source-anchor" id="seimpersonate-from-high-to-system"></span>SeImpersonate từ High lên System
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Trang này nói về cách **thủ công** chuyển từ **tiến trình quản trị viên có mức toàn vẹn High** sang **`NT AUTHORITY\SYSTEM`** bằng cách **mở một tiến trình SYSTEM không được bảo vệ, sao chép token của tiến trình đó và khởi chạy tiến trình con bằng token ấy**.
+Trang này nói về phiên bản **thủ công** để chuyển từ **tiến trình quản trị viên có Mức toàn vẹn cao** sang **`NT AUTHORITY\SYSTEM`** bằng cách **mở một tiến trình SYSTEM không được bảo vệ, sao chép token của tiến trình đó rồi khởi chạy tiến trình con bằng token ấy**.
 
-Nếu bạn chỉ có **`SeImpersonatePrivilege`** / **`SeAssignPrimaryTokenPrivilege`** nhưng **không thể mở một tiến trình SYSTEM phù hợp**, phương pháp **Potato / named-pipe** thường đáng tin cậy hơn:
+Nếu bạn chỉ có **`SeImpersonatePrivilege`** / **`SeAssignPrimaryTokenPrivilege`** nhưng **không thể mở một tiến trình SYSTEM phù hợp**, cách dùng **Potato / named pipe** thường đáng tin cậy hơn:
 
 {{#ref}}
 named-pipe-client-impersonation.md
@@ -14,15 +14,15 @@ named-pipe-client-impersonation.md
 roguepotato-and-printspoofer.md
 {{#endref}}
 
-Nếu bạn không chỉ cần `SYSTEM` mà còn muốn có **token SYSTEM với nhiều đặc quyền nhất có thể**, hãy xem thêm:
+Nếu mục tiêu của bạn không chỉ là `SYSTEM` mà còn là **token SYSTEM có nhiều đặc quyền nhất có thể**, hãy xem thêm:
 
 {{#ref}}
 sedebug-+-seimpersonate-copy-token.md
 {{#endref}}
 
-## Kiểm tra nhanh
+## <span class="translation-source-anchor" id="quick-triage"></span>Phân loại nhanh
 
-Trước khi thử đánh cắp token, hãy nhanh chóng xác minh ngữ cảnh:
+Trước khi thử đánh cắp token, hãy nhanh chóng xác thực ngữ cảnh:
 
 ```cmd
 whoami /groups | findstr /i "high mandatory"
@@ -31,33 +31,33 @@ whoami /priv | findstr /i "SeDebugPrivilege SeImpersonatePrivilege SeAssignPrima
 
 Ghi chú thực tế:
 
-- Admin token có **High Integrity** thường đủ để **bật `SeDebugPrivilege`** và mở nhiều tiến trình SYSTEM không được bảo vệ.
-- `CreateProcessWithTokenW` yêu cầu caller có **`SeImpersonatePrivilege`**. Nếu API đó trả về lỗi `1314`, hãy chuyển sang `CreateProcessAsUserW` sau khi đã duplicate một SYSTEM primary token.
-- Trên Windows hiện đại, **`lsass.exe` thường là mục tiêu không phù hợp** vì **LSA protection / PPL** chặn truy cập ngay cả với administrator có `SeDebugPrivilege`. Hãy ưu tiên **`winlogon.exe`**, **`wininit.exe`**, **`services.exe`** hoặc một **`svchost.exe`** chạy sớm với quyền SYSTEM.
-- Không phải tiến trình SYSTEM nào cũng có token hữu ích như nhau. Nếu bạn có SYSTEM nhưng nhận thấy thiếu privilege, hãy thử một tiến trình SYSTEM khác thay vì cho rằng kỹ thuật này bị lỗi.
+- Token quản trị viên **có Mức toàn vẹn cao** thường đủ để **bật `SeDebugPrivilege`** và mở nhiều tiến trình SYSTEM không được bảo vệ.
+- **`CreateProcessWithTokenW` yêu cầu bên gọi có `SeImpersonatePrivilege`** . Nếu API này không thành công với lỗi `1314`, hãy chuyển sang `CreateProcessAsUserW` sau khi đã sao chép token chính của SYSTEM.
+- Trên Windows hiện đại, **`lsass.exe` thường là mục tiêu không phù hợp** vì **bảo vệ LSA / PPL** chặn truy cập ngay cả với quản trị viên có `SeDebugPrivilege`. Ưu tiên **`winlogon.exe`**, **`wininit.exe`**, **`services.exe`** hoặc một tiến trình **`svchost.exe`** khởi chạy sớm chạy dưới quyền SYSTEM.
+- Không phải tiến trình SYSTEM nào cũng có token hữu dụng như nhau. Nếu bạn có SYSTEM nhưng nhận thấy thiếu đặc quyền, hãy thử một tiến trình SYSTEM khác thay vì cho rằng kỹ thuật này không hoạt động.
 
-## Chọn PID cẩn thận
+## <span class="translation-source-anchor" id="pick-the-pid-carefully"></span>Chọn PID cẩn thận
 
-Cách dễ nhất để kỹ thuật này hoạt động ổn định là **chọn một tiến trình SYSTEM có DACL thực sự cho phép Administrators truy vấn tiến trình và duplicate token của nó**.
+Cách dễ nhất để thực hiện việc này một cách đáng tin cậy là **chọn một tiến trình SYSTEM có DACL thực sự cho phép Administrators truy vấn tiến trình và sao chép token của nó**.
 
-Các mục tiêu tốt nên thử trước:
+Các lựa chọn tốt để thử trước:
 
 - `winlogon.exe`
 - `wininit.exe`
 - `services.exe`
-- một số instance `svchost.exe` khởi chạy sớm, chạy với quyền SYSTEM
+- một số tiến trình `svchost.exe` khởi chạy sớm chạy dưới quyền SYSTEM
 
-Mặc định nên tránh:
+Theo mặc định, hãy tránh:
 
-- `lsass.exe` trên các máy chủ đã bật **RunAsPPL / LSA protection**
-- các tiến trình được bảo vệ / nhạy cảm về bảo mật, trả về `Access denied` ngay cả sau khi bật `SeDebugPrivilege`
+- `lsass.exe` trên các máy chủ đã bật **RunAsPPL / bảo vệ LSA**
+- các tiến trình được bảo vệ / nhạy cảm về bảo mật trả về `Access denied` ngay cả sau khi bật `SeDebugPrivilege`
 
-Bạn có thể kiểm tra các tiến trình mục tiêu cùng token/ACL của chúng bằng **Process Explorer** hoặc **Process Hacker** đang chạy elevated.
+Bạn có thể kiểm tra các tiến trình ứng viên cùng token/ACL của chúng bằng **Process Explorer** hoặc **Process Hacker** chạy với quyền nâng cao.
 
-### Code
+### <span class="translation-source-anchor" id="code"></span>Mã
 
-Đoạn code sau lấy từ [bài viết về access token này](https://medium.com/@seemant.bisht24/understanding-and-abusing-access-tokens-part-ii-b9069f432962). Đoạn code nhận **process ID làm đối số** và khởi chạy command shell **với tư cách người dùng** của tiến trình đó.<sup>[[3]](#references)</sup>\
-Khi chạy trong tiến trình High Integrity, bạn có thể **chỉ định PID của một tiến trình đang chạy với quyền System** (như `winlogon`, `wininit`) rồi thực thi `cmd.exe` với quyền SYSTEM.<sup>[[3]](#references)</sup>
+Đoạn mã sau đây được lấy từ [bài viết này về access token](https://medium.com/@seemant.bisht24/understanding-and-abusing-access-tokens-part-ii-b9069f432962). Đoạn mã nhận **ID tiến trình làm đối số** và khởi chạy trình bao lệnh **với tư cách người dùng** của tiến trình đó.<sup>[[3]](#references)</sup>\
+Khi chạy trong một tiến trình có Mức toàn vẹn cao, bạn có thể **chỉ định PID của một tiến trình chạy dưới quyền System** (chẳng hạn như `winlogon`, `wininit`) rồi thực thi `cmd.exe` với quyền SYSTEM.<sup>[[3]](#references)</sup>
 
 ```cpp
 impersonateuser.exe 1234
@@ -194,20 +194,20 @@ int main(int argc, char** argv) {
 }
 ```
 
-## Lưu ý hữu ích về API / quyền truy cập
+## <span class="translation-source-anchor" id="useful-api--access-right-notes"></span>Ghi chú hữu ích về API / quyền truy cập
 
-Ví dụ sử dụng `MAXIMUM_ALLOWED`, nhưng với các thao tác thực tế, cần nhớ những thành phần tối thiểu sau:
+Mẫu dùng `MAXIMUM_ALLOWED`, nhưng khi thực hiện các thao tác thực tế, bạn nên ghi nhớ các quyền tối thiểu cần có:
 
-- `OpenProcessToken()` chỉ yêu cầu **process handle** được mở với **`PROCESS_QUERY_LIMITED_INFORMATION`**.
-- Để sử dụng `CreateProcessWithTokenW()`, **primary token handle** phải có **`TOKEN_QUERY | TOKEN_DUPLICATE | TOKEN_ASSIGN_PRIMARY`**.<sup>[[1]](#references)</sup>
-- `DuplicateTokenEx()` phải tạo một **primary token** (`TokenPrimary`), không chỉ là impersonation token.
-- Nếu bạn đã impersonate SYSTEM mà `CreateProcessWithTokenW()` vẫn thất bại với lỗi `1314`, hãy thử dùng `CreateProcessAsUserW()`.
+- `OpenProcessToken()` chỉ yêu cầu **tay cầm tiến trình** được mở với quyền **`PROCESS_QUERY_LIMITED_INFORMATION`**.
+- Để dùng `CreateProcessWithTokenW()`, **tay cầm token chính** phải có các quyền **`TOKEN_QUERY | TOKEN_DUPLICATE | TOKEN_ASSIGN_PRIMARY`**.<sup>[[1]](#references)</sup>
+- `DuplicateTokenEx()` phải tạo một **token chính** (`TokenPrimary`), không chỉ là token mạo danh.
+- Nếu bạn đã mạo danh SYSTEM nhưng `CreateProcessWithTokenW()` vẫn không chạy được và báo lỗi `1314`, hãy thử dùng `CreateProcessAsUserW()`.
 
-Điều đó có nghĩa là **thường không cần mở target process với `PROCESS_ALL_ACCESS` và việc này cũng gây nhiều dấu vết hơn** so với chỉ yêu cầu các quyền cần thiết để truy vấn token.
+Điều đó có nghĩa là **thường không cần mở tiến trình mục tiêu với quyền `PROCESS_ALL_ACCESS`, và việc này còn gây thêm nhiều tiếng ồn** so với chỉ yêu cầu các quyền cần thiết để truy vấn token.
 
-## Lỗi
+## <span class="translation-source-anchor" id="error"></span>Lỗi
 
-Đôi khi bạn có thể thử impersonate System nhưng không thành công, và thấy đầu ra như sau:
+Đôi khi bạn có thể thử mạo danh System nhưng không thành công và thấy kết quả như sau:
 
 ```cpp
 [+] OpenProcess() success!
@@ -220,45 +220,45 @@ Ví dụ sử dụng `MAXIMUM_ALLOWED`, nhưng với các thao tác thực tế,
 [-] CreateProcessWithTokenW Error: 1326
 ```
 
-Điều này có nghĩa là ngay cả khi bạn đang chạy ở mức **toàn vẹn cao**, bạn **không có đủ quyền** đối với tiến trình/token mục tiêu đó.\
-Hãy kiểm tra quyền hiện tại của Administrator đối với các tiến trình `svchost.exe` bằng **Process Explorer** (hoặc bạn cũng có thể dùng **Process Hacker**):
+Điều này có nghĩa là ngay cả khi đang chạy ở mức Toàn vẹn cao, **bạn cũng không có đủ quyền** đối với tiến trình/token mục tiêu đó.\
+Hãy kiểm tra quyền hiện tại của Quản trị viên đối với các tiến trình `svchost.exe` bằng **Process Explorer** (hoặc bạn cũng có thể dùng **Process Hacker**):
 
 1. Chọn một tiến trình `svchost.exe`
 2. Nhấp chuột phải --> Properties
-3. Trong tab "Security", nhấp vào nút "Permissions" ở góc dưới bên phải
+3. Trong thẻ "Security", nhấp vào nút "Permissions" ở góc dưới bên phải
 4. Nhấp vào "Advanced"
 5. Chọn "Administrators" rồi nhấp vào "Edit"
 6. Nhấp vào "Show advanced permissions"
 
-![Code - Lỗi: 6. Nhấp vào "Show advanced permissions"](<../../images/image (437).png>)
+![Mã - Lỗi: 6. Nhấp vào "Show advanced permissions"](<../../images/image (437).png>)
 
-Hình ảnh trên chứa tất cả quyền mà "Administrators" có đối với tiến trình đã chọn (như bạn thấy, trong trường hợp `svchost.exe`, họ chỉ có quyền "Query")
+Hình trước hiển thị tất cả quyền mà "Administrators" có đối với tiến trình đã chọn (như bạn thấy, trong trường hợp `svchost.exe`, họ chỉ có quyền "Query")
 
 Xem các quyền mà "Administrators" có đối với `winlogon.exe`:
 
-![Code - Lỗi: Xem các quyền mà "Administrators" có đối với winlogon.exe](<../../images/image (1102).png>)
+![Mã - Lỗi: Xem các quyền mà "Administrators" có đối với winlogon.exe](<../../images/image (1102).png>)
 
-Trong tiến trình đó, "Administrators" có thể "Read Memory" và "Read Permissions", điều này có thể cho phép Administrators impersonate token mà tiến trình này sử dụng.
+Trong tiến trình đó, "Administrators" có thể "Read Memory" và "Read Permissions", điều này có lẽ cho phép họ mạo danh token được tiến trình này sử dụng.
 
-### Các nguyên nhân thường gặp khiến thất bại
+### <span class="translation-source-anchor" id="common-failure-causes"></span>Các nguyên nhân lỗi thường gặp
 
-- **`OpenProcess()` / `OpenProcessToken()` -> `5 (Access denied)`**: DACL của tiến trình chặn bạn hoặc mục tiêu là **protected/PPL**. Hãy chọn một tiến trình SYSTEM khác.
-- **`DuplicateTokenEx()` -> `5 (Access denied)`**: handle token của bạn được mở mà không có đủ quyền, hoặc DACL của token mục tiêu ngăn việc sao chép.
-- **`CreateProcessWithTokenW()` -> `1314`**: caller hiện không bật **`SeImpersonatePrivilege`**. Hãy thử bật quyền này trước hoặc dùng `CreateProcessAsUserW()` với primary token đã sao chép.
-- **`CreateProcessWithTokenW()` -> `1326`** sau các lần thất bại trước đó: điều này thường chỉ có nghĩa là bước sao chép/impersonation token trước đó đã thất bại, nên không có primary token khả dụng để khởi chạy tiến trình con.
+- **`OpenProcess()` / `OpenProcessToken()` -> `5 (Access denied)`**: DACL của tiến trình chặn bạn hoặc mục tiêu là tiến trình **được bảo vệ/PPL**. Hãy chọn một tiến trình SYSTEM khác.
+- **`DuplicateTokenEx()` -> `5 (Access denied)`**: tay cầm token của bạn được mở mà không có đủ quyền, hoặc DACL của token mục tiêu ngăn việc sao chép.
+- **`CreateProcessWithTokenW()` -> `1314`**: hiện tại bên gọi chưa bật **`SeImpersonatePrivilege`** . Hãy thử bật quyền này trước hoặc dùng `CreateProcessAsUserW()` với token chính đã được nhân bản.
+- **`CreateProcessWithTokenW()` -> `1326`** sau các lần thử trước đó: điều này thường chỉ có nghĩa là bước nhân bản token/giả mạo danh tính trước đó đã thất bại, nên không có token chính khả dụng để khởi chạy tiến trình con.
 
-## Ghi chú cho operator
+## <span class="translation-source-anchor" id="operator-notes"></span>Lưu ý dành cho người vận hành
 
-- Kỹ thuật này rất hữu ích khi bạn đã có **local admin + mức toàn vẹn cao** và chỉ muốn có cách nhanh chóng, thực hiện thủ công để lên SYSTEM mà không cần chạy service hoặc dựng chuỗi named-pipe coercion.
-- Trong các môi trường Windows 11 / Server được harden, **LSA protection ngày càng phổ biến**, vì vậy quy trình giả định rằng `lsass.exe` luôn có thể đọc được sẽ không đáng tin cậy. **`winlogon.exe` / `wininit.exe` / `services.exe` thường là những lựa chọn đầu tiên tốt hơn**.<sup>[[2]](#references)</sup>
-- Nếu bạn có được ngữ cảnh của **service account** thay vì desktop admin đã elevated, **họ Potato** thường phù hợp hơn trang này.
+- Kỹ thuật này rất hữu ích khi bạn đã có **quyền quản trị viên cục bộ + mức toàn vẹn cao** và chỉ muốn nhanh chóng, thủ công nâng lên SYSTEM mà không cần chạy dịch vụ hay chuỗi cưỡng ép qua named pipe.
+- Trong các môi trường Windows 11 / Server được tăng cường bảo mật, **tính năng bảo vệ LSA ngày càng phổ biến**, nên quy trình giả định rằng luôn có thể đọc `lsass.exe` sẽ thiếu tin cậy. **`winlogon.exe` / `wininit.exe` / `services.exe` thường là những lựa chọn đầu tiên tốt hơn**.<sup>[[2]](#references)</sup>
+- Nếu bạn có được ngữ cảnh **tài khoản dịch vụ** thay vì một màn hình quản trị viên đã nâng quyền, **họ Potato** thường phù hợp hơn trang này.
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Microsoft: CreateProcessWithTokenW](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-createprocesswithtokenw)
-- [2] [SensePost: Lạm dụng token của Windows để xâm nhập Active Directory mà không đụng đến LSASS](https://sensepost.com/blog/2022/abusing-windows-tokens-to-compromise-active-directory-without-touching-lsass/)
-- [3] [Tìm hiểu và lạm dụng Process Token — Phần II](https://medium.com/@seemant.bisht24/understanding-and-abusing-access-tokens-part-ii-b9069f432962)
+- [2] [SensePost: Lạm dụng token Windows để xâm phạm Active Directory mà không chạm đến LSASS](https://sensepost.com/blog/2022/abusing-windows-tokens-to-compromise-active-directory-without-touching-lsass/)
+- [3] [Tìm hiểu và lạm dụng token tiến trình — Phần II](https://medium.com/@seemant.bisht24/understanding-and-abusing-access-tokens-part-ii-b9069f432962)
 
 {{#include ../../banners/hacktricks-training.md}}
