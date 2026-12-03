@@ -146,6 +146,7 @@
     "src/mobile-pentesting/android-app-pentesting/insecure-in-app-update-rce.md": "1e08c032a43acf3307cf18f4ab469a8d1df3a13f",
     "src/mobile-pentesting/android-app-pentesting/react-native-application.md": "ee6514ebe6cab96e519a2b0eebe2b0ca646eea49",
     "src/mobile-pentesting/ios-pentesting-checklist.md": "95e73e01e3d2bc7e0552799345126bcb1a375e4e",
+    "src/mobile-pentesting/ios-pentesting/frida-configuration-in-ios.md": "cbe250311529f9021bef398295b7dccc42ce6fbb",
     "src/mobile-pentesting/ios-pentesting/ios-app-intents-shortcuts.md": "812a382434aac63867a909d910a4c5f773333e39",
     "src/mobile-pentesting/ios-pentesting/ios-basics.md": "5474bc781a14ef878693db03f04db7fa0f8e9a56",
     "src/mobile-pentesting/ios-pentesting/ios-protocol-handlers.md": "4481ea1508b62940eda4d8ccdfe9918d2d196ff4",
