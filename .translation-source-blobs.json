@@ -139,6 +139,7 @@
     "src/linux-hardening/containers-namespaces/container-security/protections/selinux.md": "73417a3517a1e0747b96622982e0b02ecfe86670",
     "src/linux-hardening/interesting-files-permissions/ld.so.conf-example.md": "084ca168cc4d5ade40e5a0028c7923b90ec0e20d",
     "src/linux-hardening/linux-basics/linux-environment-variables.md": "fa0a5019546137dd3d785f754faef41ca47b4b05",
+    "src/linux-hardening/main-system-information/escaping-from-limited-bash.md": "15ec9376c4c39b802e35442cb5c327a86e1eee6c",
     "src/linux-hardening/main-system-information/kernel-lpe-cves/vmware-tools-service-discovery-untrusted-search-path-cve-2025-41244.md": "b160a877a4d5bb12b2871ad0ec78614ce22360ad",
     "src/linux-hardening/post-exploitation/README.md": "a916ce5d91cde72ac68d15a9faa01e47ab06b2e5",
     "src/linux-hardening/processes-crontab-systemd-dbus/d-bus-enumeration-and-command-injection-privilege-escalation.md": "407a56306ab03d3a285a9721c3d0a7c21af6a382",
