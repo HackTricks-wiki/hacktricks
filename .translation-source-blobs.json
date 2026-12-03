@@ -20,6 +20,7 @@
     "src/SUMMARY.md": "6fb13176943c16812c31a4d166bd1e21fb069a92",
     "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-__malloc_hook.md": "189b305df5d2c83fd97d4e97555810afd4313df0",
     "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-__printf_arginfo_table.md": "d0699b689242e2bb095539d09f8a22432c3b383a",
+    "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-sips-icc-profile.md": "b73761840da7b66fd299b016127e5da1c239ea5f",
     "src/binary-exploitation/common-binary-protections-and-bypasses/libc-protections.md": "136f88169915727eb28f04105a3f89c16312720c",
     "src/binary-exploitation/common-binary-protections-and-bypasses/memory-tagging-extension-mte.md": "860e8865a49c3d38531369d0a8c17bd1c42a52e7",
     "src/binary-exploitation/ios-exploiting/ios-corellium.md": "fcfbac768b848e35216a2ba27a1990dd9eaa97d4",
