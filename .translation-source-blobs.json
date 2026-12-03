@@ -57,6 +57,7 @@
     "src/binary-exploitation/stack-overflow/ret2win/ret2win-arm64.md": "739ac3eb12e043c92399e4aa79aa5ca14e1ae0e9",
     "src/binary-exploitation/stack-overflow/stack-pivoting.md": "dfce9751dc94dafb9d361552fb570d06a54c995b",
     "src/binary-exploitation/stack-overflow/stack-shellcode/stack-shellcode-arm64.md": "3540d51467a5b01b83ec84c2f48420fa3e70f26f",
+    "src/blockchain/blockchain-and-crypto-currencies/defi-amm-virtual-balance-cache-exploitation.md": "0d6a3d2480605da00f426948cad1603516894796",
     "src/blockchain/blockchain-and-crypto-currencies/erc-4337-smart-account-security-pitfalls.md": "feb98a330d8b956095ac76b9a1870cb643d3328f",
     "src/blockchain/blockchain-and-crypto-currencies/web3-signing-workflow-compromise-safe-delegatecall-proxy-takeover.md": "41007dfcb8a9f102cbac9a42e83b63d1a514d63b",
     "src/blockchain/smart-contract-security/mutation-testing-with-slither.md": "3878e43d95625f0503efb07a46003b5638fd7e3a",
