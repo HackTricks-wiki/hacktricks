@@ -2,41 +2,41 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-### Dinleyiciler
+### <span class="translation-source-anchor" id="listeners"></span>Dinleyiciler
 
-### C2 Dinleyicileri
+### <span class="translation-source-anchor" id="c2-listeners"></span>C2 Dinleyicileri
 
-`Cobalt Strike -> Listeners -> Add/Edit` bölümüne gidin; ardından nerede dinleme yapılacağını, hangi tür beacon kullanılacağını (http, dns, smb...) ve daha fazlasını seçebilirsiniz.
+`Cobalt Strike -> Listeners -> Add/Edit` ardından nereden dinleyeceğinizi, hangi tür beacon kullanacağınızı (http, dns, smb...) ve daha fazlasını seçebilirsiniz.
 
-### Peer2Peer Dinleyicileri
+### <span class="translation-source-anchor" id="peer2peer-listeners"></span>Eşler Arası Dinleyiciler
 
-Bu dinleyicilerin beacon’larının doğrudan C2 ile iletişim kurması gerekmez; C2 ile diğer beacon’lar üzerinden iletişim kurabilirler.
+Bu dinleyicilerin beacon'larının doğrudan C2 ile iletişim kurması gerekmez; diğer beacon'lar aracılığıyla iletişim kurabilirler.
 
-`Cobalt Strike -> Listeners -> Add/Edit` bölümüne gidin ve TCP veya SMB beacon’larını seçin
+`Cobalt Strike -> Listeners -> Add/Edit` ardından TCP veya SMB beacon'larını seçmeniz gerekir
 
-* **TCP beacon, seçilen portta bir listener ayarlar**. Bir TCP beacon’a bağlanmak için başka bir beacon’dan `connect <ip> <port>` komutunu kullanın.
-* **SMB beacon, seçilen ada sahip bir pipename üzerinde dinleme yapar**. Bir SMB beacon’a bağlanmak için `link [target] [pipe]` komutunu kullanmanız gerekir.
+* **TCP beacon, seçilen bağlantı noktasında bir dinleyici başlatır**. Bir TCP beacon'a bağlanmak için başka bir beacon'dan `connect <ip> <port>` komutunu kullanın
+* **SMB beacon, seçilen ada sahip bir pipe üzerinde dinleme yapar**. Bir SMB beacon'a bağlanmak için `link [target] [pipe]` komutunu kullanmanız gerekir.
 
-### Payload oluşturma ve barındırma
+### <span class="translation-source-anchor" id="generate--host-payloads"></span>Yükleri Oluşturma ve Barındırma
 
-#### Payload’ları dosyalarda oluşturma
+#### <span class="translation-source-anchor" id="generate-payloads-in-files"></span>Dosyalarda yük oluşturma
 
 `Attacks -> Packages ->`
 
-* HTA dosyaları için **`HTMLApplication`**
-* Makro içeren bir Office belgesi için **`MS Office Macro`**
-* .exe, .dll veya servis .exe için **`Windows Executable`**
-* **stageless** .exe, .dll veya servis .exe için **`Windows Executable (S)`** (staged yerine stageless tercih edilir; daha az IoC)
+* **`HTMLApplication`** , HTA dosyaları için
+* **`MS Office Macro`** , makro içeren bir Office belgesi için
+* **`Windows Executable`** , .exe, .dll veya hizmet .exe dosyası için
+* **`Windows Executable (S)`** , **stagesiz** bir .exe, .dll veya hizmet .exe dosyası için (stagesiz, staged sürüme göre daha iyidir ve daha az IoC içerir)
 
-#### Payload oluşturma ve barındırma
+#### <span class="translation-source-anchor" id="generate--host-payloads-1"></span>Yükleri Oluşturma ve Barındırma
 
-`Attacks -> Web Drive-by -> Scripted Web Delivery (S)` Bu seçenek, beacon’ı Cobalt Strike’dan indirmek için bitsadmin, exe, powershell ve python gibi biçimlerde bir script/executable oluşturur.
+`Attacks -> Web Drive-by -> Scripted Web Delivery (S)` Bu, Cobalt Strike'tan beacon'ı indirmek için bitsadmin, exe, powershell ve python gibi biçimlerde bir betik/çalıştırılabilir dosya oluşturur
 
-#### Payload’ları barındırma
+#### <span class="translation-source-anchor" id="host-payloads"></span>Yükleri Barındırma
 
-Barındırmak istediğiniz dosya zaten bir web sunucusundaysa, `Attacks -> Web Drive-by -> Host File` bölümüne gidip barındırılacak dosyayı ve web server yapılandırmasını seçin.
+Bir web sunucusunda barındırmak istediğiniz dosya zaten varsa `Attacks -> Web Drive-by -> Host File` bölümüne gidip barındırılacak dosyayı ve web sunucusu yapılandırmasını seçin.
 
-### Beacon seçenekleri
+### <span class="translation-source-anchor" id="beacon-options"></span>Beacon Seçenekleri
 
 <details>
 <summary>Beacon seçenekleri ve komutları</summary>
@@ -194,33 +194,33 @@ beacon> ssh 10.10.17.12:22 username password
 
 </details>
 
-### Özel implantlar / Linux Beacons
+### <span class="translation-source-anchor" id="custom-implants--linux-beacons"></span>Özel implantlar / Linux Beacon'ları
 
-- Özel bir agent'ın kayıt/check-in yapıp görev alabilmesi için yalnızca Cobalt Strike Team Server HTTP/S protokolünü (varsayılan malleable C2 profile) konuşması gerekir. Görev ve çıktı için Cobalt Strike UI'ını yeniden kullanmak üzere profile tanımlanan aynı URI'leri/başlıkları/metadata şifrelemesini uygulayın.<sup>[[1]](#references)[[4]](#references)[[5]](#references)[[6]](#references)[[7]](#references)</sup>
-- Bir Aggressor Script (ör. `CustomBeacon.cna`), Windows dışındaki beacon için payload üretimini sarmalayarak operatörlerin listener'ı seçip ELF payload'larını doğrudan GUI üzerinden oluşturmasını sağlayabilir.
-- Team Server'a sunulan Linux görev işleyicilerine örnekler: `sleep`, `cd`, `pwd`, `shell` (rastgele komutları çalıştırır), `ls`, `upload`, `download` ve `exit`. Bunlar Team Server'ın beklediği görev ID'leriyle eşleşir ve çıktıyı uygun formatta döndürmek için sunucu tarafında uygulanmalıdır.
-- Linux'ta BOF desteği, Beacon Object Files'ı süreç içinde [TrustedSec's ELFLoader](https://github.com/trustedsec/ELFLoader) ile yükleyerek eklenebilir (Outflank tarzı BOF'ları da destekler). Böylece modüler post-exploitation, yeni süreçler başlatmadan implantın bağlamı/ayrıcalıkları içinde çalıştırılabilir.<sup>[[2]](#references)[[3]](#references)</sup>
-  Ayrı bir BOF tasking örneğiyle birlikte Linux loader formatı ve süreç sınırı uyarıları için bkz. [Linux BOF loader formats and process boundaries](../linux-hardening/post-exploitation/linux-fileless-execution.md#linux-bof-loader-formats-and-process-boundaries).
-- Windows Beacons ile aynı pivoting işlevselliğini korumak için özel beacon'a bir SOCKS handler ekleyin: operatör `socks <port>` çalıştırdığında implant, operatör araçlarını ele geçirilmiş Linux host üzerinden iç ağlara yönlendirecek yerel bir proxy açmalıdır.
+- Özel bir aracının kayıt/check-in yapıp görevleri alabilmesi için yalnızca Cobalt Strike Team Server HTTP/S protokolünü (varsayılan Malleable C2 profili) konuşması gerekir. Görev atama ve çıktılar için Cobalt Strike kullanıcı arayüzünü yeniden kullanmak üzere profilde tanımlanan aynı URI'leri/başlıkları/metadata şifrelemesini uygulayın.<sup>[[1]](#references)[[4]](#references)[[5]](#references)[[6]](#references)[[7]](#references)</sup>
+- Bir Aggressor Script (ör. `CustomBeacon.cna`), Windows dışı beacon için yük oluşturma işlemini kapsayarak operatörlerin dinleyiciyi seçip ELF yüklerini doğrudan GUI üzerinden üretmesini sağlayabilir.
+- Team Server'a sunulan örnek Linux görev işleyicileri: `sleep`, `cd`, `pwd`, `shell` (rastgele komutları çalıştırır), `ls`, `upload`, `download` ve `exit`. Bunlar, Team Server'ın beklediği görev kimliklerine karşılık gelir ve çıktıyı doğru biçimde döndürmek için sunucu tarafında uygulanmaları gerekir.
+- Linux'ta BOF desteği, Beacon Object Files dosyalarının işlem içinde [TrustedSec'in ELFLoader](https://github.com/trustedsec/ELFLoader) aracıyla yüklenmesiyle eklenebilir (Outflank tarzı BOF'ları da destekler); böylece yeni işlemler başlatmadan, modüler sömürü sonrası işlemler implantın bağlamında/ayrıcalıklarıyla çalıştırılabilir.<sup>[[2]](#references)[[3]](#references)</sup>
+  Ayrı bir BOF görev örneğiyle birlikte Linux yükleyici biçimleri ve işlem sınırlarına ilişkin uyarılar için bkz. [Linux BOF yükleyici biçimleri ve işlem sınırları](../linux-hardening/post-exploitation/linux-fileless-execution.md#linux-bof-loader-formats-and-process-boundaries).
+- Windows Beacon'larıyla pivot işlevselliği eşitliğini korumak için özel beacon'a bir SOCKS işleyicisi ekleyin: operatör `socks <port>` komutunu çalıştırdığında implant, operatör araçlarını güvenliği ihlal edilmiş Linux ana bilgisayarından iç ağlara yönlendirmek üzere yerel bir proxy açmalıdır.
 
-## Opsec
+## <span class="translation-source-anchor" id="opsec"></span>Operasyon güvenliği
 
-### Execute-Assembly
+### Execute-Assembly
 
-**`execute-assembly`**, belirtilen programı çalıştırmak için remote process injection kullanarak bir **sacrificial process** kullanır. Bu işlem oldukça gürültülüdür; bir sürece enjeksiyon yapmak için her EDR'ın denetlediği bazı Win API'ler kullanılır. Ancak aynı süreçte bir şeyi yüklemek için kullanılabilecek bazı özel araçlar vardır:
+**`execute-assembly`** , belirtilen programı çalıştırmak için uzak işlem enjeksiyonundan yararlanan bir **feda edilebilir işlem** kullanır. Bir işlemin içine kod enjekte etmek için her EDR'ın denetlediği belirli Windows API'leri kullanıldığından bu çok fazla iz bırakır. Ancak aynı işlem içinde bir şeyler yüklemek için kullanılabilecek bazı özel araçlar vardır:
 
 - [https://github.com/anthemtotheego/InlineExecute-Assembly](https://github.com/anthemtotheego/InlineExecute-Assembly)
 - [https://github.com/kyleavery/inject-assembly](https://github.com/kyleavery/inject-assembly)
-- Cobalt Strike'ta BOF (Beacon Object Files) da kullanabilirsiniz: [https://github.com/CCob/BOF.NET](https://github.com/CCob/BOF.NET)
+- Cobalt Strike'ta BOF'ları (Beacon Object Files) da kullanabilirsiniz: [https://github.com/CCob/BOF.NET](https://github.com/CCob/BOF.NET)
 
-`https://github.com/outflanknl/HelpColor` agressor script'i, Cobalt Strike'ta komutlara renk ekleyen `helpx` komutunu oluşturur. Bu renkler, komutların BOF (yeşil), Frok&Run (sarı) veya ProcessExecution, injection ya da benzeri (kırmızı) olup olmadığını gösterir. Böylece hangi komutların daha gizli olduğunu anlamaya yardımcı olur.
+`https://github.com/outflanknl/HelpColor` Aggressor Script'i, Cobalt Strike'ta komutların BOF (yeşil), Frok&Run (sarı) ve benzeri olup olmadığını renklerle belirten `helpx` komutunu oluşturur, ya da ProcessExecution, enjeksiyon ve benzeri türden olup olmadıklarını (kırmızı) gösterir. Bu, hangi komutların daha gizli olduğunu anlamaya yardımcı olur.
 
-### Modern süreç içi post-execution
+### <span class="translation-source-anchor" id="modern-in-process-post-execution"></span>Modern işlem içi işlem sonrası yürütme
 
-Güncel sürümler, klasik bir COFF BOF fazla kısıtlı olduğunda kullanılabilecek iki alternatif ekler:
+Güncel sürümler, klasik bir COFF BOF'un fazla kısıtlı kaldığı durumlarda iki alternatif sunuyor:
 
-- **Beacon Interpreter**, C kodunu Team Server üzerinde ara bytecode'a derler ve Beacon içine gömülü bir VM'de çalıştırır. Bytecode, yerel çalıştırılabilir kod yerine veri olarak kaldığından, BOF yüklemek için normalde gereken ek çalıştırılabilir bellek tahsisini ve RW'den RX'e izin geçişini önler. Script'ler Beacon API'yi içe aktarabilir ve BOF tarzı Dynamic Function Resolution (DFR) prototipleri tanımlayabilir.
-- **BOF-PE**, tam bir EXE veya DLL'i mevcut Beacon'a yükler. Bu format, Beacon API'yi korurken normal PE import'larını, exception handling'i, daha kapsamlı C++ özelliklerini ve harici kütüphaneleri destekler. Küçük bir COFF BOF'tan daha ağırdır; bu nedenle yalnızca ek runtime gerektiğinde tercih edin.
+- **Beacon Interpreter** , C kodunu Team Server'da ara bayt koduna derler ve Beacon'a gömülü bir sanal makinede çalıştırır. Bayt kodu, yerel yürütülebilir kod yerine veri olarak kalır; böylece bir BOF'u yüklemek için normalde gereken ek yürütülebilir bellek ayırma ve RW'den RX'e izin geçişi önlenir. Betikler, Beacon API'sini içe aktarabilir ve BOF tarzı Dinamik İşlev Çözümleme (DFR) prototipleri tanımlayabilir.
+- **BOF-PE** , geçerli Beacon'a eksiksiz bir EXE veya DLL yükler. Bu biçim, Beacon API'sini korurken normal PE içe aktarımlarını, özel durum işlemeyi, daha kapsamlı C++ kullanımını ve harici kitaplıkları destekler. Küçük bir COFF BOF'tan daha ağırdır; bu nedenle yalnızca ek çalışma zamanı gerektiğinde tercih edin.
 
 ```bash
 # Compile a C script on the Team Server and execute its bytecode
@@ -230,75 +230,75 @@ beacon-interpreter /path/to/script.c
 inline-execute-pe /path/to/tool.x64.exe
 ```
 
-Bu mekanizmalar loader kaynaklı sinyalleri azaltır; betiğin eylemlerinin veya Windows API çağrılarının oluşturduğu telemetriyi azaltmaz.<sup>[[8]](#references)</sup>
+Bu mekanizmalar yükleyiciyle ilgili sinyalleri azaltır; betiğin eylemlerinin veya Windows API çağrılarının oluşturduğu telemetriyi azaltmaz.<sup>[[8]](#references)</sup>
 
-### Kullanıcı gibi davranın
+### <span class="translation-source-anchor" id="act-as-the-user"></span>Kullanıcı gibi davranın
 
-`Seatbelt.exe LogonEvents ExplicitLogonEvents PoweredOnEvents` gibi olayları kontrol edebilirsiniz:
+`Seatbelt.exe LogonEvents ExplicitLogonEvents PoweredOnEvents` gibi olayları kontrol edebilirsiniz: 
 
-- Security EID 4624 - Alışılmış çalışma saatlerini belirlemek için tüm etkileşimli oturum açma işlemlerini kontrol edin.
+- Security EID 4624 - Olağan çalışma saatlerini belirlemek için tüm etkileşimli oturum açma olaylarını kontrol edin.
 - System EID 12,13 - Kapatma/başlatma/uyku sıklığını kontrol edin.
-- Security EID 4624/4625 - Gelen geçerli/geçersiz NTLM denemelerini kontrol edin.
-- Security EID 4648 - Bu olay, düz metin kimlik bilgileriyle oturum açıldığında oluşturulur. Olayı bir işlem oluşturduysa, ikili dosyada muhtemelen bir yapılandırma dosyasında veya kod içinde açık metin olarak kimlik bilgileri bulunur.
+- Security EID 4624/4625 - Gelen/giden geçerli/geçersiz NTLM girişimlerini kontrol edin.
+- Security EID 4648 - Bu olay, düz metin kimlik bilgileriyle oturum açıldığında oluşturulur. Olayı bir işlem oluşturduysa ikili dosya, kimlik bilgilerini bir yapılandırma dosyasında veya kodun içinde düz metin olarak bulunduruyor olabilir.
 
-Cobalt Strike'ta `jump` kullanırken yeni işlemin daha meşru görünmesi için `wmi_msbuild` yöntemini kullanmak daha iyidir.
+Cobalt Strike'ta `jump` kullanırken, yeni işlemin daha meşru görünmesi için `wmi_msbuild` yöntemini kullanmak daha iyidir.
 
-### Bilgisayar hesaplarını kullanın
+### <span class="translation-source-anchor" id="use-computer-accounts"></span>Bilgisayar hesaplarını kullanın
 
-Savunma ekiplerinin kullanıcıların oluşturduğu olağandışı davranışları kontrol etmesi yaygındır; ancak **izlemelerinde hizmet hesaplarını ve `*$` gibi bilgisayar hesaplarını hariç tutabilirler**. Yanal hareket veya ayrıcalık yükseltme için bu hesapları kullanabilirsiniz.
+Savunmacıların kullanıcıların oluşturduğu tuhaf davranışları kontrol etmesi yaygındır ve **hizmet hesaplarını ve `*$` gibi bilgisayar hesaplarını izlemelerinin dışında tutarlar**. Yanal hareket veya ayrıcalık yükseltme gerçekleştirmek için bu hesapları kullanabilirsiniz.
 
-### Stageless payload'lar kullanın
+### <span class="translation-source-anchor" id="use-stageless-payloads"></span>Aşamasız yükleri kullanın
 
-Stageless payload'lar, C2 sunucusundan ikinci bir aşama indirmeleri gerekmediği için staged payload'lardan daha az gürültülüdür. Bu, ilk bağlantıdan sonra ağ trafiği oluşturmadıkları ve dolayısıyla ağ tabanlı savunmalar tarafından tespit edilme olasılıklarının daha düşük olduğu anlamına gelir.
+Aşamasız yükler, C2 sunucusundan ikinci bir aşama indirmeleri gerekmediğinden aşamalı olanlara kıyasla daha az gürültülüdür. Bu, ilk bağlantıdan sonra ağ trafiği oluşturmamaları ve dolayısıyla ağ tabanlı savunmalar tarafından tespit edilme olasılıklarının azalması anlamına gelir.
 
-### Token'lar ve Token Store
+### <span class="translation-source-anchor" id="tokens--token-store"></span>Belirteçler ve Belirteç Deposu
 
-Token çalarken veya oluştururken dikkatli olun; EDR, thread token'larını listeleyip işlem içinde **farklı bir kullanıcıya veya SYSTEM'e ait bir token** tespit edebilir.
+Belirteçleri çalarken veya oluştururken dikkatli olun; EDR, iş parçacığı belirteçlerini sıralayabilir ve işlem içinde **başka bir kullanıcıya ait bir belirteci** veya hatta SYSTEM belirtecini tespit edebilir.
 
-Bu özellik, token'ları **beacon başına** depolamanızı sağlar; böylece aynı token'ı tekrar tekrar çalmanız gerekmez. Yanal hareket için veya çalınmış bir token'ı birden çok kez kullanmanız gerektiğinde faydalıdır:
+Bu özellik, belirteçleri **her işaretçi başına** depolamanıza olanak tanır; böylece aynı belirteci tekrar tekrar çalmanız gerekmez. Bu, yanal hareket için veya çalınmış bir belirteci birden çok kez kullanmanız gerektiğinde yararlıdır:
 
 - `token-store steal <pid>`
 - `token-store steal-and-use <pid>`
-- token-store show
+- token-store göster
 - `token-store use <id>`
 - `token-store remove <id>`
-- token-store remove-all
+- Token deposundaki tüm öğeleri kaldır
 
-Yanal hareket sırasında genellikle yeni bir token oluşturmak veya pass the hash saldırısı gerçekleştirmek yerine **bir token çalmak** daha iyidir.
+Yanal hareket sırasında genellikle yeni bir belirteç oluşturmak ya da hash'i geçir saldırısı yapmak yerine **bir belirteci çalmak** daha iyidir.
 
-### Guardrails
+### <span class="translation-source-anchor" id="guardrails"></span>Koruma Kuralları
 
-Cobalt Strike, savunma ekipleri tarafından tespit edilebilecek belirli komutların veya eylemlerin kullanımını önlemeye yardımcı olan **Guardrails** adlı bir özelliğe sahiptir. Guardrails; yanal hareket veya ayrıcalık yükseltme için sık kullanılan `make_token`, `jump`, `remote-exec` ve diğer belirli komutları engelleyecek şekilde yapılandırılabilir.
+Cobalt Strike, savunmacılar tarafından tespit edilebilecek belirli komutların veya eylemlerin kullanılmasını önlemeye yardımcı olan **Koruma Kuralları** adlı bir özelliğe sahiptir. Koruma Kuralları; yanal hareket veya ayrıcalık yükseltme için yaygın olarak kullanılan `make_token`, `jump`, `remote-exec` gibi belirli komutları engelleyecek şekilde yapılandırılabilir.
 
-Ayrıca [https://github.com/Arvanaghi/CheckPlease/wiki/System-Related-Checks](https://github.com/Arvanaghi/CheckPlease/wiki/System-Related-Checks) deposunda da bir payload çalıştırmadan önce göz önünde bulundurabileceğiniz bazı kontroller ve fikirler bulunur.
+Ayrıca [https://github.com/Arvanaghi/CheckPlease/wiki/System-Related-Checks](https://github.com/Arvanaghi/CheckPlease/wiki/System-Related-Checks) deposu, bir yükü çalıştırmadan önce göz önünde bulundurabileceğiniz bazı kontroller ve fikirler de içerir.
 
-### Ticket şifrelemesi
+### <span class="translation-source-anchor" id="tickets-encryption"></span>Bilet şifrelemesi
 
-AD ortamında ticket'ların şifrelemesine dikkat edin. Bazı araçlar varsayılan olarak Kerberos ticket'ları için AES şifrelemesinden daha zayıf olan RC4 şifrelemesini kullanır; güncel ortamlar ise varsayılan olarak AES kullanır. Zayıf şifreleme algoritmalarını izleyen savunma ekipleri bunu tespit edebilir.
+Bir AD ortamında biletlerin şifrelenmesine dikkat edin. Bazı araçlar varsayılan olarak Kerberos biletleri için AES şifrelemesinden daha zayıf olan RC4 şifrelemesini kullanır; güncel ortamlar varsayılan olarak AES kullanır. Zayıf şifreleme algoritmalarını izleyen savunmacılar bunu tespit edebilir.
 
-### Varsayılanlardan kaçının
+### <span class="translation-source-anchor" id="avoid-defaults"></span>Varsayılanlardan kaçının
 
-Cobalt Strike kullanırken SMB pipe'ları varsayılan olarak `msagent_####` ve `"status_####` adlarını kullanır. Bu adları değiştirin. Mevcut pipe'ların adlarını Cobalt Strike'ta `ls \\.\pipe\` komutuyla kontrol edebilirsiniz.
+Cobalt Strike kullanırken SMB kanallarının adı varsayılan olarak `msagent_####` ve `"status_####` olur. Bu adları değiştirin. Mevcut kanalların adlarını Cobalt Strike'ta şu komutla kontrol edebilirsiniz: `ls \\.\pipe\`
 
-Ayrıca SSH oturumlarında `\\.\pipe\postex_ssh_####` adlı bir pipe oluşturulur. `set ssh_pipename "<new_name>";` ile adını değiştirin.
+Ayrıca SSH oturumlarında `\\.\pipe\postex_ssh_####` adlı bir kanal oluşturulur. `set ssh_pipename "<new_name>";` ile değiştirin.
 
-Post-exploitation saldırılarında `\\.\pipe\postex_####` pipe'ları da `set pipename "<new_name>"` ile değiştirilebilir.
+Ayrıca post-exploitation saldırılarında `\\.\pipe\postex_####` kanalları `set pipename "<new_name>"` ile değiştirilebilir.
 
-Cobalt Strike profillerinde aşağıdaki gibi ayarları da değiştirebilirsiniz:
+Cobalt Strike profillerinde aşağıdakiler gibi öğeleri de değiştirebilirsiniz:
 
 - `rwx` kullanmaktan kaçınma
-- `process-inject {...}` bloğunda işlem enjeksiyonu davranışının (hangi API'lerin kullanılacağının) nasıl çalıştığı
-- `post-ex {…}` bloğunda "fork and run" işleyişi
+- `process-inject {...}` bloğunda süreç enjeksiyonu davranışının nasıl çalıştığı (hangi API'lerin kullanılacağı)
+- `post-ex {…}` bloğunda “çatalla ve çalıştır”ın nasıl işlediği
 - Uyku süresi
 - Belleğe yüklenecek ikili dosyaların azami boyutu
-- `stage {...}` bloğunda bellek ayak izi ve DLL içeriği
+- `stage {...}` bloğuyla bellek ayak izi ve DLL içeriği
 - Ağ trafiği
 
-### Sleepmask ve BeaconGate
+### <span class="translation-source-anchor" id="sleepmask-and-beacongate"></span>Sleepmask ve BeaconGate
 
-Sleepmask, Beacon'ı ve izlediği heap tahsislerini boşta olduğu sırada dönüştürür, ardından görev yürütülürken eski hâline getirir. Güncel sürümlerde varsayılan olarak kaçınma sağlayan bir yapılandırma bulunur; ancak bellek düzeni, tahsis veya çağrı yığını gereksinimleri farklı olduğunda özel Sleepmask BOF'ları hâlâ yararlıdır. 4.13 sürümünden itibaren varsayılan Sleepmask, BeaconGate üzerinden proxy'lenen API'ler için dönüş adresini de taklit eder.<sup>[[8]](#references)</sup>
+Sleepmask, Beacon ve izlenen yığın ayırımlarını etkin değilken dönüştürür, ardından görev yürütülmesi için geri yükler. Güncel sürümler varsayılan olarak kaçınmacı bir seçenek sunar; ancak bellek düzeni, ayırma veya çağrı yığını gereksinimleri farklı olduğunda özel Sleepmask BOF'ları kullanışlı olmaya devam eder. 4.13 itibarıyla varsayılan Sleepmask, BeaconGate üzerinden vekil olarak kullanılan API'lerin dönüş adresini de taklit eder.<sup>[[8]](#references)</sup>
 
-**BeaconGate**, bu tasarımı `Sleep` işlevinin ötesine taşır: Seçili WinAPI çağrıları `FUNCTION_CALL` yapıları olarak temsil edilir ve Sleepmask BOF'una iletilir. BOF, çağrı yürütülürken Beacon'ı maskeleyebilir. Profil, bir grubu (`Comms`, `Core`, `Cleanup` veya `All`) ya da yalnızca belirli API'leri gate edebilir:<sup>[[9]](#references)</sup>
+**BeaconGate** bu tasarımı `Sleep` ötesine taşır: seçili WinAPI çağrıları `FUNCTION_CALL` yapıları olarak temsil edilir ve çağrı yürütülürken Beacon'ı maskeleyebilen Sleepmask BOF'una iletilir. Profil, bir grubu (`Comms`, `Core`, `Cleanup` veya `All`) ya da yalnızca tek tek API'leri denetleyebilir:<sup>[[9]](#references)</sup>
 
 ```text
 stage {
@@ -313,38 +313,38 @@ stage {
 }
 ```
 
-`beacon_gate` altında listelenen bir API için gate, `syscall_method` ayarından önceliklidir; listelenmeyen API'ler yapılandırılmış syscall yöntemini kullanmaya devam edebilir. `beacon_gate disable` ve `beacon_gate enable` özelliği çalışma zamanında kapatıp açar. `All` seçeneğini düşünmeden etkinleştirmeyin: `ps` gibi komutlar tekrar tekrar `OpenProcess`/`CloseHandle` çağırır ve her çağrıda Beacon maskelenip maskesi kaldırıldığında CPU kullanımında ani artışa neden olabilir. Sleepmask-VS, özel gate'leri canlı bir implant üzerinden tekrar tekrar test etmeden hata ayıklamak için taklit edilmiş Beacon/Sleepmask durumu sağlar.<sup>[[9]](#references)</sup>
+`beacon_gate` altında listelenen bir API için geçit, `syscall_method` ayarına öncelik kazanır; listelenmeyen API'ler yapılandırılmış syscall yöntemini kullanmaya devam edebilir. `beacon_gate disable` ve `beacon_gate enable`, özelliği çalışma zamanında açıp kapatır. `All` seçeneğini düşünmeden etkinleştirmeyin: `ps` gibi komutlar tekrar tekrar `OpenProcess`/`CloseHandle` çağırır ve her çağrı Beacon'ı maskeleyip maskelemeyi kaldırdığında CPU kullanımında ani artışa yol açabilir. Sleepmask-VS, özel geçitleri canlı bir implant üzerinden tekrar tekrar sınamadan hata ayıklamak için taklit edilmiş Beacon/Sleepmask durumu sağlar.<sup>[[9]](#references)</sup>
 
-### Gürültülü proc injections
+### <span class="translation-source-anchor" id="noisy-proc-injections"></span>Gürültülü süreç enjeksiyonları
 
-Bir sürece kod enjekte etmek genellikle çok gürültülüdür; bunun nedeni **normal süreçlerin genellikle bu işlemi yapmaması ve bunu gerçekleştirmenin yollarının çok sınırlı olmasıdır**. Bu nedenle, davranış tabanlı tespit sistemleri tarafından tespit edilebilir. Ayrıca, belleği tarayarak **diskte bulunmayan kod içeren thread'leri** tespit eden EDR'ler tarafından da tespit edilebilir (JIT kullanan tarayıcılar gibi süreçlerde bu durum yaygındır). Örnek: [https://gist.github.com/jaredcatkinson/23905d34537ce4b5b1818c3e6405c1d2](https://gist.github.com/jaredcatkinson/23905d34537ce4b5b1818c3e6405c1d2)
+Bir sürece kod enjekte etmek genellikle çok fazla gürültü yaratır; bunun nedeni **normalde hiçbir sürecin bu eylemi gerçekleştirmemesi ve bunu yapmanın yollarının çok sınırlı olmasıdır**. Bu nedenle davranış tabanlı algılama sistemleri tarafından tespit edilebilir. Ayrıca, **diskte bulunmayan kod içeren iş parçacıklarını** tarayan EDR'ler tarafından da tespit edilebilir (JIT kullanan tarayıcılar gibi süreçlerde bu durum yaygındır). Örnek: [https://gist.github.com/jaredcatkinson/23905d34537ce4b5b1818c3e6405c1d2](https://gist.github.com/jaredcatkinson/23905d34537ce4b5b1818c3e6405c1d2)
 
-### Spawnas | PID ve PPID ilişkileri
+### <span class="translation-source-anchor" id="spawnas--pid-and-ppid-relationships"></span>Spawnas | PID ve PPID ilişkileri
 
-Yeni bir süreç başlatırken tespitten kaçınmak için süreçler arasında **normal bir üst-alt ilişkisini korumak** önemlidir. svchost.exe, iexplorer.exe'yi çalıştırıyorsa bu şüpheli görünür; çünkü normal bir Windows ortamında svchost.exe, iexplorer.exe'nin üst süreci değildir.
+Yeni bir süreç oluştururken tespit edilmekten kaçınmak için süreçler arasında **normal bir ebeveyn-çocuk** ilişkisini korumak önemlidir. svchost.exec, iexplorer.exe'yi çalıştırıyorsa bu şüpheli görünür; çünkü normal bir Windows ortamında svchost.exe, iexplorer.exe'nin ebeveyni değildir.
 
-Cobalt Strike'ta yeni bir Beacon başlatıldığında, varsayılan olarak yeni listener'ı çalıştırmak için **`rundll32.exe`** kullanan bir süreç oluşturulur. Bu pek gizli değildir ve EDR'ler tarafından kolayca tespit edilebilir. Üstelik `rundll32.exe` herhangi bir argüman olmadan çalıştırılır, bu da onu daha şüpheli hâle getirir.
+Cobalt Strike'ta varsayılan olarak yeni bir beacon oluşturulduğunda, yeni dinleyiciyi çalıştırmak için **`rundll32.exe`** kullanan bir süreç oluşturulur. Bu pek gizli değildir ve EDR'ler tarafından kolayca tespit edilebilir. Ayrıca `rundll32.exe` hiçbir argüman olmadan çalıştırılır ve bu da daha şüpheli görünmesine yol açar.
 
-Aşağıdaki Cobalt Strike komutuyla yeni Beacon'ı başlatacak farklı bir süreç belirleyerek tespit edilme olasılığını azaltabilirsiniz:
+Aşağıdaki Cobalt Strike komutuyla, yeni beacon'ı başlatacak farklı bir süreç belirleyerek tespit edilmesini zorlaştırabilirsiniz:
 
 ```bash
 spawnto x86 svchost.exe
 ```
 
-Bu ayarı bir profile içinde **`spawnto_x86` ve `spawnto_x64`** olarak da değiştirebilirsiniz.
+Bu ayarı bir profilde de değiştirebilirsiniz: **`spawnto_x86` ve `spawnto_x64`** .
 
-### Saldırgan trafiğini proxy üzerinden yönlendirme
+### <span class="translation-source-anchor" id="proxying-attackers-traffic"></span>Saldırgan trafiğini yönlendirme
 
-Saldırganların bazen, Linux makinelerde bile araçları yerel olarak çalıştırabilmesi ve kurbanların trafiğini bu araçlara yönlendirebilmesi gerekir (ör. NTLM relay).
+Saldırganların bazen Linux makinelerinde bile araçları yerel olarak çalıştırabilmesi ve kurbanlardan gelen trafiği araca yönlendirebilmesi gerekir (ör. NTLM relay).
 
-Ayrıca bazen pass-the.hash veya pass-the-ticket saldırısı gerçekleştirmek için saldırganın bu hash'i veya ticket'ı yerel olarak kendi LSASS sürecine **eklemesi** ve kurban makinenin LSASS sürecini değiştirmek yerine buradan pivot etmesi daha stealth olabilir.
+Ayrıca, pass-the-hash veya pass-the-ticket saldırısı gerçekleştirmek için saldırganın bu hash'i veya bileti yerel olarak kendi LSASS sürecine **eklemesi** ve ardından kurban makinenin LSASS sürecini değiştirmek yerine buradan başka sistemlere geçiş yapması bazen daha gizli kalmasını sağlar.
 
-Ancak **oluşturulan trafiğe** dikkat etmeniz gerekir; backdoor sürecinizden alışılmadık trafik (Kerberos?) gönderiyor olabilirsiniz. Bunun için bir browser sürecine pivot edebilirsiniz (ancak bir sürece kendinizi inject ederken yakalanabilirsiniz; bu yüzden bunu stealth şekilde yapmayı düşünün).
+Ancak, arka kapı sürecinizden alışılmadık trafik (Kerberos?) gönderiyor olabileceğiniz için **oluşturulan trafiğe dikkat etmeniz** gerekir. Bunun için bir tarayıcı sürecine geçebilirsiniz (ancak bir sürece kendinizi enjekte ederken yakalanabilirsiniz; bu yüzden bunu gizlice yapmanın bir yolunu düşünün).
 
 
-### AV'lerden kaçınma
+### <span class="translation-source-anchor" id="avoiding-avs"></span>Antivirüslerden kaçınma
 
-#### AV/AMSI/ETW Bypass
+#### <span class="translation-source-anchor" id="avamsietw-bypass"></span>AV/AMSI/ETW atlatma
 
 Şu sayfaya göz atın:
 
@@ -354,51 +354,51 @@ av-bypass.md
 {{#endref}}
 
 
-#### Artifact Kit
+#### <span class="translation-source-anchor" id="artifact-kit"></span>Yapı Kiti
 
-Genellikle `/opt/cobaltstrike/artifact-kit` içinde, Cobalt Strike'ın binary Beacon'ları oluşturmak için kullanacağı payload'ların kodunu ve önceden derlenmiş şablonlarını (`/src-common` içinde) bulabilirsiniz.
+Genellikle `/opt/cobaltstrike/artifact-kit` içinde, Cobalt Strike'ın ikili beacon'ları oluşturmak için kullanacağı yüklerin kodunu ve önceden derlenmiş şablonlarını (`/src-common` içinde) bulabilirsiniz.
 
-ThreatCheck'i ([ThreatCheck](https://github.com/rasta-mouse/ThreatCheck)) oluşturulan backdoor ile (veya yalnızca derlenmiş şablonla) kullanarak Defender'ın tetiklenmesine neyin yol açtığını bulabilirsiniz. Bu genellikle bir string'dir. Bu nedenle, string'in son binary'de görünmemesi için backdoor'u oluşturan kodu değiştirebilirsiniz.
+Oluşturulan arka kapıyla (veya yalnızca derlenmiş şablonla) [ThreatCheck](https://github.com/rasta-mouse/ThreatCheck) kullanarak Defender'ı tetikleyen şeyi bulabilirsiniz. Bu genellikle bir dizgedir. Dolayısıyla, bu dizgenin son ikili dosyada görünmemesi için arka kapıyı oluşturan kodu değiştirebilirsiniz.
 
-Kodu değiştirdikten sonra aynı dizinden `./build.sh` komutunu çalıştırın ve `dist-pipe/` klasörünü Windows istemcisindeki `C:\Tools\cobaltstrike\ArtifactKit` konumuna kopyalayın.
+Kodu değiştirdikten sonra aynı dizinden `./build.sh` komutunu çalıştırın ve `dist-pipe/` klasörünü Windows istemcisindeki `C:\Tools\cobaltstrike\ArtifactKit` dizinine kopyalayın.
 
 ```
 pscp -r root@kali:/opt/cobaltstrike/artifact-kit/dist-pipe .
 ```
 
-Cobalt Strike'a, yüklü olanlar yerine istediğimiz disk kaynaklarını kullanmasını belirtmek için `dist-pipe\artifact.cna` aggressive script'ini yüklemeyi unutmayın.
+Cobalt Strike'a yüklenenler yerine istediğimiz disk kaynaklarını kullanmasını belirtmek için saldırgan betiği `dist-pipe\artifact.cna` dosyasını yüklemeyi unutmayın.
 
-#### Resource Kit
+#### <span class="translation-source-anchor" id="resource-kit"></span>Kaynak Kiti
 
-ResourceKit klasörü, PowerShell, VBA ve HTA dahil Cobalt Strike'ın script tabanlı payload'ları için şablonları içerir.
+ResourceKit klasörü PowerShell, VBA ve HTA dahil Cobalt Strike'ın betik tabanlı yükleri için şablonlar içerir.
 
-Şablonlarla [ThreatCheck](https://github.com/rasta-mouse/ThreatCheck) kullanarak Defender'ın (bu durumda AMSI) neyi beğenmediğini bulabilir ve bunu değiştirebilirsiniz:
+Şablonlarla [ThreatCheck](https://github.com/rasta-mouse/ThreatCheck) kullanarak Defender'ın (bu durumda AMSI'nin) neyi beğenmediğini bulabilir ve bunu değiştirebilirsiniz:
 
 ```
 .\ThreatCheck.exe -e AMSI -f .\cobaltstrike\ResourceKit\template.x64.ps1
 ```
 
-Değiştirilen tespit satırlarıyla yakalanmayacak bir template oluşturabilirsiniz.
+Tespit edilen satırları değiştirerek yakalanmayacak bir şablon oluşturabilirsiniz.
 
-Cobalt Strike'a istediğimiz disk kaynaklarını kullanmasını ve yüklenenleri kullanmamasını belirtmek için agresif script `ResourceKit\resources.cna` dosyasını yüklemeyi unutmayın.
+Cobalt Strike'a yüklenenler yerine istediğimiz disk kaynaklarını kullanmasını belirtmek için saldırgan betiği `ResourceKit\resources.cna` dosyasını yüklemeyi unutmayın.
 
-#### Function hooks | Syscall
+#### <span class="translation-source-anchor" id="function-hooks--syscall"></span>İşlev kancaları | Sistem çağrıları
 
-Function hooking, EDR'ların kötü amaçlı etkinlikleri tespit etmek için kullandığı çok yaygın bir yöntemdir. Cobalt Strike, standart Windows API çağrıları yerine **syscall** kullanarak **`None`** config'iyle bu hook'ları atlamanıza olanak tanır. Ayrıca **`Direct`** ayarıyla bir fonksiyonun `Nt*` sürümünü kullanabilir veya malleable profile'daki **`Indirect`** seçeneğiyle `Nt*` fonksiyonunun üzerinden atlayabilirsiniz. Sisteme bağlı olarak, seçeneklerden biri diğerinden daha gizli olabilir.
+İşlev kancalama, EDR'lerin kötü amaçlı etkinlikleri tespit etmek için kullandığı çok yaygın bir yöntemdir. Cobalt Strike, standart Windows API çağrıları yerine **sistem çağrıları** kullanarak **`None`** yapılandırmasıyla bu kancaları atlatmanıza veya **`Direct`** ayarıyla bir işlevin `Nt*` sürümünü kullanmanıza olanak tanır; ya da değiştirilebilir profildeki **`Indirect`** seçeneğiyle `Nt*` işlevinin üzerinden atlayabilirsiniz. Sisteme bağlı olarak seçeneklerden biri diğerinden daha gizli olabilir.
 
-Bu, profile'da veya **`syscall-method`** komutuyla ayarlanabilir.
+Bu, profilde veya **`syscall-method`** komutu kullanılarak ayarlanabilir.
 
- Ancak bu da gürültülü olabilir.
+ Ancak bu da fazla gürültüye neden olabilir.
 
-Cobalt Strike'ın function hook'larını atlamak için sunduğu seçeneklerden biri, bu hook'ları şu araçla kaldırmaktır: [**unhook-bof**](https://github.com/Cobalt-Strike/unhook-bof).
+Cobalt Strike'ın işlev kancalarını atlatmak için sunduğu seçeneklerden biri, bu kancaları şu komutla kaldırmaktır: [**unhook-bof**](https://github.com/Cobalt-Strike/unhook-bof).
 
-Hangi fonksiyonların hook'landığını [**https://github.com/Mr-Un1k0d3r/EDRs**](https://github.com/Mr-Un1k0d3r/EDRs) veya [**https://github.com/matterpreter/OffensiveCSharp/tree/master/HookDetector**](https://github.com/matterpreter/OffensiveCSharp/tree/master/HookDetector) ile de kontrol edebilirsiniz.
+Hangi işlevlerin kancalandığını [**https://github.com/Mr-Un1k0d3r/EDRs**](https://github.com/Mr-Un1k0d3r/EDRs) veya [**https://github.com/matterpreter/OffensiveCSharp/tree/master/HookDetector**](https://github.com/matterpreter/OffensiveCSharp/tree/master/HookDetector) ile de kontrol edebilirsiniz.
 
 
 
 
 <details>
-<summary>Çeşitli Cobalt Strike komutları</summary>
+<summary>Diğer Cobalt Strike komutları</summary>
 
 ```bash
 cd C:\Tools\neo4j\bin
@@ -428,13 +428,13 @@ pscp -r root@kali:/opt/cobaltstrike/artifact-kit/dist-pipe .
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Cobalt Strike Linux Beacon (özel implant PoC)](https://github.com/EricEsquivel/CobaltStrike-Linux-Beacon)
-- [2] [TrustedSec ELFLoader & Linux BOFs](https://github.com/trustedsec/ELFLoader)
+- [1] [Cobalt Strike Linux Beacon (özel implant PoC'si)](https://github.com/EricEsquivel/CobaltStrike-Linux-Beacon)
+- [2] [TrustedSec ELFLoader ve Linux BOF'ları](https://github.com/trustedsec/ELFLoader)
 - [3] [Outflank nix BOF şablonu](https://github.com/outflanknl/nix_bof_template)
-- [4] [Unit42'ın Cobalt Strike metadata şifrelemesi analizi](https://unit42.paloaltonetworks.com/cobalt-strike-metadata-encryption-decryption/)
-- [5] [Cobalt Strike trafiği üzerine SANS ISC günlüğü](https://isc.sans.edu/diary/27968)
+- [4] [Unit42'nin Cobalt Strike meta veri şifrelemesi analizi](https://unit42.paloaltonetworks.com/cobalt-strike-metadata-encryption-decryption/)
+- [5] [SANS ISC'nin Cobalt Strike trafiği hakkındaki günlüğü](https://isc.sans.edu/diary/27968)
 - [6] [cs-decrypt-metadata-py](https://blog.didierstevens.com/2021/10/22/new-tool-cs-decrypt-metadata-py/)
 - [7] [SentinelOne CobaltStrikeParser](https://github.com/Sentinel-One/CobaltStrikeParser)
 - [8] [Cobalt Strike 4.13: Çeviride Kayboldu](https://www.cobaltstrike.com/blog/cobalt-strike-413-lost-in-translation)
-- [9] [Cobalt Strike 4.10: BeaconGate'den Geçerken](https://www.cobaltstrike.com/blog/cobalt-strike-410-through-the-beacongate?p=6046)
+- [9] [Cobalt Strike 4.10: BeaconGate'ten Geçiş](https://www.cobaltstrike.com/blog/cobalt-strike-410-through-the-beacongate?p=6046)
 {{#include ../banners/hacktricks-training.md}}
