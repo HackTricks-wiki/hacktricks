@@ -182,7 +182,7 @@ Kwa maelezo zaidi, rejelea [nyaraka rasmi](https://docs.microsoft.com/en-us/wind
 
 **Jedwali kutoka** [**kwenye nyaraka**](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory).<sup>[[11]](#references)</sup>
 
-| Windows Server 2003, toleo lililotolewa kwa utengenezaji (RTM) | Windows Server 2003 SP1 na matoleo mapya zaidi | <p>Windows Seva 2012,<br>Windows Seva 2008 R2,<br>Windows Seva 2008</p> | Windows Server 2016          |
+| Windows Server 2003, toleo lililotolewa kwa utengenezaji (RTM) | Windows Server 2003 SP1 na matoleo mapya zaidi | `Windows Server 2012`<br>`Windows Server 2008 R2`<br>`Windows Server 2008` | Windows Server 2016          |
 | ----------------------- | ------------------------ | ----------------------------------------------------------------------------- | ---------------------------- |
 | Waendeshaji wa Akaunti       | Waendeshaji wa Akaunti        | Waendeshaji wa Akaunti                                                             | Waendeshaji wa Akaunti            |
 | Msimamizi           | Msimamizi            | Msimamizi                                                                 | Msimamizi                |
