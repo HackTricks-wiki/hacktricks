@@ -31,6 +31,7 @@
     "src/binary-exploitation/common-binary-protections-and-bypasses/stack-canaries/bf-forked-stack-canaries.md": "e022abd0c32dceae926742c99e06f1ff9621f30e",
     "src/binary-exploitation/common-exploiting-problems-unsafe-relocation-fixups.md": "cface574998d1121e2c9c099f6ca1ecacc08001b",
     "src/binary-exploitation/integer-overflow-and-underflow.md": "77b995083875eccbed66af344e0f89bb6bf68c73",
+    "src/binary-exploitation/ios-exploiting/CVE-2021-30807-IOMobileFrameBuffer.md": "f1b15f127c107f7cd4ab7c6d8ec3b61951638fef",
     "src/binary-exploitation/ios-exploiting/README.md": "ee8c5e30d9b304ee2e5a0af9a483b85dbb50622d",
     "src/binary-exploitation/ios-exploiting/ios-corellium.md": "fcfbac768b848e35216a2ba27a1990dd9eaa97d4",
     "src/binary-exploitation/libc-heap/README.md": "0e58d6c5f8d7e81d6f4150e02ce1097deaf8fe95",
