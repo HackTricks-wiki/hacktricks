@@ -1,30 +1,31 @@
-# Volcado de memoria de macOS
+# <span class="translation-source-anchor" id="macos-memory-dumping"></span>Volcado de memoria en macOS
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Artefactos de memoria
+## <span class="translation-source-anchor" id="memory-artifacts"></span>Artefactos de memoria
 
-### Archivos de swap
+### <span class="translation-source-anchor" id="swap-files"></span>Archivos de intercambio
 
-Los archivos de swap, como `/private/var/vm/swapfile0`, sirven como **caches cuando la memoria física está llena**. Cuando no queda espacio en la memoria física, sus datos se transfieren a un archivo de swap y luego se devuelven a la memoria física según sea necesario. Puede haber varios archivos de swap, con nombres como swapfile0, swapfile1, etc.
+Los archivos de intercambio, como `/private/var/vm/swapfile0`, sirven como **cachés cuando la memoria física está llena**. Cuando ya no queda espacio en la memoria física, sus datos se transfieren a un archivo de intercambio y luego se recuperan en la memoria física según sea necesario. Puede haber varios archivos de intercambio, con nombres como swapfile0, swapfile1, etc.
 
-### Imagen de hibernación
+### <span class="translation-source-anchor" id="hibernate-image"></span>Imagen de hibernación
 
-El archivo ubicado en `/private/var/vm/sleepimage` es crucial durante el **modo de hibernación**. **Los datos de la memoria se almacenan en este archivo cuando OS X hiberna**. Al despertar el ordenador, el sistema recupera los datos de la memoria de este archivo, lo que permite al usuario continuar donde lo dejó.
+El archivo ubicado en `/private/var/vm/sleepimage` es fundamental durante el **modo de hibernación**. **Cuando OS X hiberna, los datos de la memoria se almacenan en este archivo**. Al reactivar el ordenador, el sistema recupera los datos de memoria de este archivo, lo que permite al usuario continuar donde lo dejó.
 
-Cabe señalar que, en los sistemas MacOS modernos, este archivo suele estar cifrado por motivos de seguridad, lo que dificulta su recuperación.
+En los sistemas macOS modernos, este archivo suele estar cifrado, lo que dificulta su recuperación.
 
 - Para comprobar si el cifrado está habilitado para sleepimage, se puede ejecutar el comando `sysctl vm.swapusage`. Esto mostrará si el archivo está cifrado.
 
-### Registros de presión de memoria
+### <span class="translation-source-anchor" id="memory-pressure-logs"></span>Registros de presión de memoria
 
-Otro archivo importante relacionado con la memoria en los sistemas MacOS es el **registro de presión de memoria**. Estos registros se encuentran en `/var/log` y contienen información detallada sobre el uso de la memoria del sistema y los eventos de presión. Pueden ser especialmente útiles para diagnosticar problemas relacionados con la memoria o comprender cómo gestiona el sistema la memoria a lo largo del tiempo.
+Otro artefacto relacionado con la memoria en macOS es el **registro de presión de memoria**. Estos registros contienen información sobre el uso de memoria y los eventos de presión, y pueden ayudar a explicar cómo el sistema gestionó la memoria a lo largo del tiempo. Las versiones antiguas pueden guardar archivos relevantes en `/var/log`; las versiones actuales también muestran información sobre la presión de memoria mediante el registro unificado y los informes de diagnóstico.
 
-## Volcado de memoria con osxpmem
+## <span class="translation-source-anchor" id="dumping-memory-with-osxpmem"></span>Volcado de memoria con osxpmem
 
-Para volcar la memoria de una máquina MacOS, puedes usar [**osxpmem**](https://github.com/google/rekall/releases/download/v1.5.1/osxpmem-2.1.post4.zip).
+Para volcar la memoria física en versiones antiguas de macOS compatibles, puedes usar [**osxpmem**](https://github.com/google/rekall/releases/download/v1.5.1/osxpmem-2.1.post4.zip).
 
-**Nota**: Actualmente, este es principalmente un **flujo de trabajo legacy**. `osxpmem` depende de la carga de una extensión del kernel, el proyecto [Rekall](https://github.com/google/rekall) está archivado, la última release es de **2017** y el binario publicado está dirigido a **Macs Intel**. En las versiones actuales de macOS, especialmente en **Apple Silicon**, la adquisición completa de RAM basada en kext suele estar bloqueada por las restricciones modernas de las extensiones del kernel, SIP y los requisitos de firma de la plataforma. En la práctica, en los sistemas modernos es más habitual terminar realizando un **dump con alcance de proceso** en lugar de obtener una imagen de toda la RAM.
+**Nota**: Actualmente, esto es principalmente un **flujo de trabajo heredado** . `osxpmem` depende de cargar una extensión del kernel; el proyecto [Rekall](https://github.com/google/rekall) está archivado, la versión más reciente es de **2017** y el binario publicado está destinado a **Macs con Intel**. En las versiones actuales de macOS, especialmente en **Apple Silicon**, las restricciones modernas de las extensiones del kernel, SIP y los requisitos de firma de la plataforma suelen impedir la adquisición completa de la RAM mediante kext. En la práctica, en los sistemas modernos es más probable que termines haciendo un **volcado limitado a un proceso** en lugar de una imagen de toda la RAM.
+
 ```bash
 #Dump raw format
 sudo osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
@@ -32,35 +33,45 @@ sudo osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
 #Dump aff4 format
 sudo osxpmem.app/osxpmem -o /tmp/dump_mem.aff4
 ```
-Si encuentras este error: `osxpmem.app/MacPmem.kext failed to load - (libkern/kext) authentication failure (file ownership/permissions); check the system/kernel logs for errors or try kextutil(8)` Puedes solucionarlo haciendo:
+
+Si encuentras este error: `osxpmem.app/MacPmem.kext failed to load - (libkern/kext) authentication failure (file ownership/permissions); check the system/kernel logs for errors or try kextutil(8)` Puedes solucionarlo haciendo lo siguiente:
+
 ```bash
 sudo cp -r osxpmem.app/MacPmem.kext "/tmp/"
 sudo kextutil "/tmp/MacPmem.kext"
 #Allow the kext in "Security & Privacy --> General"
 sudo osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
 ```
-**Otros errores** podrían solucionarse **permitiendo la carga del kext** en "Security & Privacy --> General"; simplemente **permítelo**.
 
-También puedes usar este **oneliner** para descargar la aplicación, cargar el kext y volcar la memoria:
+Es posible que otros **errores** se solucionen **permitiendo la carga de la kext** en «Seguridad y privacidad --> General»; simplemente **permítela** .
+
+También puedes usar este **comando de una línea** para descargar la aplicación, cargar la kext y volcar la memoria:
+
 ```bash
 sudo su
 cd /tmp; wget https://github.com/google/rekall/releases/download/v1.5.1/osxpmem-2.1.post4.zip; unzip osxpmem-2.1.post4.zip; chown -R root:wheel osxpmem.app/MacPmem.kext; kextload osxpmem.app/MacPmem.kext; osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
 ```
-## Volcado de procesos en vivo con LLDB
 
-En **versiones recientes de macOS**, el enfoque más práctico suele ser volcar la memoria de un **proceso específico** en lugar de intentar crear una imagen de toda la memoria física.
+## <span class="translation-source-anchor" id="live-process-dumping-with-lldb"></span>Volcado de procesos en ejecución con LLDB
 
-LLDB puede guardar un archivo core Mach-O desde un objetivo en ejecución:
+En **versiones recientes de macOS**, lo más práctico suele ser volcar la memoria de un **proceso específico** en lugar de intentar crear una imagen de toda la memoria física.
+
+LLDB puede guardar un archivo core Mach-O de un destino activo:
+
 ```bash
 sudo lldb --attach-pid <pid>
 (lldb) process save-core /tmp/target.core
 ```
-De forma predeterminada, esto normalmente crea un **skinny core**. Para forzar a LLDB a incluir toda la memoria asignada del proceso:
+
+De forma predeterminada, esto suele crear un **core reducido**. Para obligar a LLDB a incluir toda la memoria asignada al proceso:
+
 ```bash
 sudo lldb --attach-pid <pid>
 (lldb) process save-core /tmp/target-full.core --style full
 ```
-Comandos útiles de seguimiento antes de realizar el volcado:
+
+Comandos útiles para ejecutar antes del volcado:
+
 ```bash
 # Show loaded images and main binary
 (lldb) image list
@@ -71,32 +82,34 @@ Comandos útiles de seguimiento antes de realizar el volcado:
 # Dump only one interesting range
 (lldb) memory read --force --outfile /tmp/region.bin --binary <start> <end>
 ```
-Esto suele ser suficiente cuando el objetivo es recuperar:
+
+Esto suele bastar cuando el objetivo es recuperar:
 
 - Blobs de configuración descifrados
 - Tokens, cookies o credenciales en memoria
-- Secretos en texto plano que solo están protegidos en reposo
-- Páginas Mach-O descifradas después de unpacking / JIT / runtime patching
+- Secretos en texto sin formato protegidos solo cuando están almacenados
+- Páginas Mach-O descifradas tras el desempaquetado, la compilación JIT o la aplicación de parches en tiempo de ejecución
 
-Si el objetivo está protegido por **hardened runtime**, o si `taskgated` deniega el attach, normalmente necesitas una de estas condiciones:
+Si el destino está protegido por el **entorno de ejecución reforzado**, o si `taskgated` deniega la conexión, normalmente se necesita una de estas condiciones:
 
-- El objetivo incluye **`get-task-allow`**
-- Tu debugger está firmado con el **debugger entitlement** adecuado
-- Eres **root** y el objetivo es un proceso de terceros sin hardened runtime
+- El destino incluye **`get-task-allow`**
+- El depurador está firmado con el **derecho de depuración** adecuado
+- Eres **root** y el destino es un proceso de terceros que no usa el entorno reforzado
 
-Para obtener más información sobre cómo obtener un task port y qué se puede hacer con él:
+Para obtener más información sobre cómo obtener un puerto de tarea y qué se puede hacer con él:
 
 {{#ref}}
 ../macos-proces-abuse/macos-ipc-inter-process-communication/macos-thread-injection-via-task-port.md
 {{#endref}}
 
-### Comprobaciones rápidas antes del attach
+### <span class="translation-source-anchor" id="fast-pre-attach-checks"></span>Comprobaciones rápidas antes de la conexión
 
-Antes de dedicar tiempo a LLDB/Frida, verifica rápidamente si el objetivo es realmente **dumpable**:
+Antes de dedicar tiempo a LLDB/Frida, comprueba rápidamente si es realmente posible **volcar** el destino:
+
 ```bash
 # Check entitlements that commonly decide whether an attach will work
 codesign -d --entitlements - /Applications/Target.app 2>/dev/null | \
-egrep -A1 'get-task-allow|com.apple.security.cs.debugger'
+  egrep -A1 'get-task-allow|com.apple.security.cs.debugger'
 
 # Quick view of hardened runtime / code-signing flags
 codesign -dvvv /Applications/Target.app 2>&1 | egrep 'Runtime Version|flags='
@@ -104,57 +117,63 @@ codesign -dvvv /Applications/Target.app 2>&1 | egrep 'Runtime Version|flags='
 # Inspect memory layout before deciding between a full core and a selective dump
 vmmap <pid>
 ```
-Operativamente, esto suele significar:
 
-- Una app de terceros distribuida con **`get-task-allow`** a menudo se puede dumpear directamente con LLDB, y el dump resultante puede exponer datos protegidos por TCC a los que la app ya haya accedido.<sup>[[1]](#references)</sup>
-- Un objetivo **hardened** sin `get-task-allow` normalmente rechazará los attaches, incluso como `root`, a menos que controles los entitlements del debugger correspondientes o la ruta de policy.
-- Los procesos de terceros no hardened siguen siendo el lugar más sencillo para usar `lldb`, `vmmap`, Frida o readers personalizados basados en `task_for_pid`/`vm_read`.
+En la práctica, esto suele significar lo siguiente:
 
-### Buscar helpers anidados dumpables
+- A menudo se puede volcar directamente con LLDB una aplicación de terceros distribuida con **`get-task-allow`** , y el volcado resultante puede exponer datos protegidos por TCC a los que la aplicación ya haya accedido.<sup>[[1]](#references)</sup>
+- Un destino **reforzado** sin `get-task-allow` suele rechazar las conexiones, incluso como `root`, a menos que controles los derechos del depurador o la política pertinente.
+- Los procesos de terceros sin refuerzo siguen siendo los más fáciles para usar `lldb`, `vmmap`, Frida o lectores personalizados de `task_for_pid`/`vm_read`.
 
-Las investigaciones recientes sobre apps de macOS notarized siguen encontrando **`get-task-allow`** en helpers anidados en lugar de en el binary GUI principal. Cuando una app de nivel superior parece hardened, enumera sus **servicios XPC**, **login items**, **helper tools** y CLIs incluidos antes de descartarla:
+### <span class="translation-source-anchor" id="hunt-dumpable-nested-helpers"></span>Busca procesos auxiliares anidados que se puedan volcar
+
+Las investigaciones recientes sobre aplicaciones de macOS notarizadas siguen encontrando **`get-task-allow`** en lugar de en el binario principal de la interfaz gráfica. Cuando una aplicación de nivel superior parece reforzada, enumera sus **servicios XPC**, **elementos de inicio de sesión**, **herramientas auxiliares** y CLI incluidas antes de darte por vencido:
+
 ```bash
 find /Applications/Target.app -type f -perm -111 -print0 | while IFS= read -r -d '' bin; do
-codesign -d --entitlements - "$bin" 2>/dev/null | grep -q 'get-task-allow' && echo "$bin"
+  codesign -d --entitlements - "$bin" 2>/dev/null | grep -q 'get-task-allow' && echo "$bin"
 done
 ```
-Un ejecutable anidado con `get-task-allow` suele ser el lugar más fácil para hacer `attach` con `lldb`, volcar un core o extraer memoria con un cliente personalizado de `task_for_pid`, incluso cuando la aplicación principal está mejor protegida.
 
-## Volcados selectivos con Frida o lectores de userland
+Un ejecutable anidado con `get-task-allow` suele ser el lugar más fácil para conectarse con `lldb`, volcar un core o extraer memoria con un cliente personalizado de `task_for_pid`, incluso cuando la aplicación principal está mejor reforzada.
 
-Cuando un core completo contiene demasiado ruido, volcar solo los **rangos legibles interesantes** suele ser más rápido. Frida resulta especialmente útil porque funciona bien para la **extracción dirigida** una vez que puedes hacer `attach` al proceso.
+## <span class="translation-source-anchor" id="selective-dumps-with-frida-or-userland-readers"></span>Volcados selectivos con Frida o herramientas de lectura en espacio de usuario
+
+Cuando un volcado completo contiene demasiado ruido, suele ser más rápido volcar solo los **rangos legibles interesantes** . Frida resulta especialmente útil porque funciona bien para la **extracción dirigida** cuando puedes adjuntarte al proceso.
 
 Enfoque de ejemplo:
 
-1. Enumerar los rangos legibles/escribibles
-2. Filtrar por módulo, heap, stack o memoria anónima
-3. Volcar solo las regiones que contienen strings candidatas, claves, protobufs, blobs plist/XML o código/datos descifrados
+1. Enumerar los rangos legibles y escribibles
+2. Filtrar por módulo, montón, pila o memoria anónima
+3. Volcar solo las regiones que contienen cadenas candidatas, claves, protobufs, bloques plist/XML o código/datos descifrados
 
 Ejemplo mínimo de Frida para volcar todos los rangos anónimos legibles:
+
 ```javascript
 Process.enumerateRanges({ protection: 'rw-', coalesce: true }).forEach(function (range) {
-try {
-if (range.file) return;
-var dump = range.base.readByteArray(range.size);
-var f = new File('/tmp/' + range.base + '.bin', 'wb');
-f.write(dump);
-f.close();
-} catch (e) {}
+  try {
+    if (range.file) return;
+    var dump = range.base.readByteArray(range.size);
+    var f = new File('/tmp/' + range.base + '.bin', 'wb');
+    f.write(dump);
+    f.close();
+  } catch (e) {}
 });
 ```
-Esto es útil cuando quieres evitar archivos core gigantes y solo recopilar:
 
-- Chunks del heap de la app que contienen secretos
-- Regiones anónimas creadas por packers o loaders personalizados
-- Páginas de código JIT / desempaquetadas después de cambiar las protecciones
+Esto resulta útil cuando quieres evitar archivos de volcado de memoria enormes y recopilar únicamente:
 
-Cuando el objetivo sigue **asignando / liberando** memoria mientras realizas el dump, utiliza preferentemente la primitiva **`readVolatile()`** de Frida en lugar de **`readByteArray()`** para rangos inestables. Es más lenta, pero evita terminar el objetivo si una página deja de ser legible a mitad de la lectura. Para adquisiciones más grandes, también puede ser más limpio enviar los chunks de vuelta mediante `send(..., data)` y comprimirlos en el lado del controlador, en lugar de crear miles de archivos pequeños dentro del objetivo.
+- Fragmentos del montón de la app que contienen secretos
+- Regiones anónimas creadas por empaquetadores o cargadores personalizados
+- Páginas de código JIT/desempaquetado después de cambiar los permisos
 
-También existen herramientas userland antiguas como [`readmem`](https://github.com/gdbinit/readmem), pero son principalmente útiles como **referencias de código fuente** para realizar dumps directamente al estilo `task_for_pid`/`vm_read` y no reciben un buen mantenimiento para los workflows modernos en Apple Silicon.
+Cuando el objetivo sigue **asignando o liberando memoria** mientras haces el volcado, es preferible usar la primitiva **`readVolatile()`** de Frida en lugar de `readByteArray()` para los rangos inestables. Es más lenta, pero evita que el proceso objetivo termine si una página deja de ser legible a mitad de la lectura. Para adquisiciones más grandes, también puede ser más sencillo transmitir fragmentos de vuelta con `send(..., data)` y comprimirlos en el lado del controlador, en lugar de crear miles de archivos pequeños dentro del proceso objetivo.
 
-## Snapshots del heap / VM con `.memgraph`
+También existen herramientas antiguas de espacio de usuario, como [`readmem`](https://github.com/gdbinit/readmem), pero son principalmente útiles como **referencias de código fuente** para volcados directos al estilo `task_for_pid`/`vm_read`, y no reciben un buen mantenimiento para los flujos de trabajo modernos con Apple Silicon.
 
-Si te interesan principalmente los **objetos del heap**, la **procedencia de las asignaciones** o un snapshot que pueda trasladarse a otra máquina, un `.memgraph` suele ser más práctico que un core Mach-O gigante. Las herramientas `leaks` pueden generar uno a partir de un proceso en ejecución:<sup>[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="heap--vm-snapshots-with-memgraph"></span>Instantáneas del montón/VM con `.memgraph`
+
+Si lo que más te interesa son los **objetos del montón**, la **procedencia de las asignaciones** o una instantánea que puedas trasladar a otro equipo, un archivo `.memgraph` suele ser más práctico que un archivo core Mach-O enorme. La herramienta `leaks` puede generarlo a partir de un proceso activo:<sup>[[2]](#references)</sup>
+
 ```bash
 # Capture a memory graph from a live process
 leaks <pid> -outputGraph /tmp/target.memgraph
@@ -162,29 +181,35 @@ leaks <pid> -outputGraph /tmp/target.memgraph
 # Include richer object content when you expect to inspect strings / heap data offline
 leaks <pid> -outputGraph /tmp/target-full.memgraph -fullContent
 ```
-Luego, analízalo offline con herramientas estándar de Apple:
+
+Después, analízalo sin conexión con las herramientas estándar de Apple:
+
 ```bash
 vmmap /tmp/target.memgraph
 heap /tmp/target.memgraph
 stringdups /tmp/target-full.memgraph
 malloc_history /tmp/target.memgraph 0xADDR
 ```
-`stringdups` es la razón principal para conservar una captura `-fullContent`, porque las etiquetas que describen el contenido de la memoria se omiten de un `.memgraph` mínimo.
 
-Esto es especialmente útil cuando:
+`stringdups` es el principal motivo para conservar una captura `-fullContent`, ya que las etiquetas que describen el contenido de la memoria se omiten en un `.memgraph` mínimo.
 
-- Quieres una **snapshot más pequeña y fácil de compartir** en lugar de un core completo
-- `MallocStackLogging` estaba habilitado y quieres **allocation backtraces**
-- Ya conoces una **dirección de heap interesante** y quieres pivotar con `malloc_history`
-- Necesitas un desglose rápido de **VM/heap** antes de decidir si vale la pena generar un dump completo
+Esto resulta especialmente útil cuando:
 
-### Triage diferencial de memgraph
+- Quieres una **instantánea más pequeña y fácil de compartir** en lugar de un volcado completo
+- Se habilitó `MallocStackLogging` y quieres obtener **trazas de pila de las asignaciones**
+- Ya conoces una **dirección interesante del montón** y quieres investigar a partir de ella con `malloc_history`
+- Necesitas un **desglose rápido de la VM/el montón** antes de decidir si vale la pena lidiar con el ruido de un volcado completo
 
-Si controlas cómo se inicia el target, habilita el **historical allocation logging** antes del lanzamiento para que las snapshots posteriores conserven backtraces útiles de alloc/free:
+### <span class="translation-source-anchor" id="differential-memgraph-triage"></span>Triaje diferencial de memgraph
+
+Si controlas cómo se inicia el objetivo, habilita el **registro histórico de asignaciones** antes del inicio para que las instantáneas posteriores conserven trazas útiles de asignación y liberación:
+
 ```bash
 env MallocStackLoggingNoCompact=1 /path/to/TargetBinary
 ```
-Luego captura snapshots alrededor de la acción interesante y hazles diff offline:
+
+A continuación, captura instantáneas alrededor de la acción de interés y compáralas sin conexión:
+
 ```bash
 # Baseline before login / decrypt / unpack
 leaks <pid> -outputGraph /tmp/pre.memgraph -fullContent -fullStackHistory
@@ -202,34 +227,37 @@ leaks /tmp/post.memgraph -referenceTree='CFData[50k+]'
 # Pivot into the preserved stack history at the interesting high-water mark
 malloc_history /tmp/post.memgraph -callTree -highWaterMark
 ```
-Esta es una forma práctica de aislar **objetos posteriores a la autenticación**, **buffers `CFData` grandes** o **regiones de VM anónimas** que solo aparecen después de una etapa de descifrado, desempaquetado u obtención de secretos.
 
-## Objetivos con mucho contenido Swift: `swift-inspect`
+Esta es una forma práctica de aislar **objetos posteriores a la autenticación**, **búferes grandes de `CFData`** o **regiones de VM anónimas** que solo aparecen después de una etapa de descifrado, desempaquetado o recuperación de secretos.
 
-En aplicaciones que mantienen datos de alto valor dentro de **objetos del runtime de Swift**, `swift-inspect` puede ser un buen complemento para LLDB o Frida. En lugar de volcarlo todo primero, puedes consultar estructuras específicas del runtime de Swift desde un proceso activo:
+## <span class="translation-source-anchor" id="swift-heavy-targets-swift-inspect"></span>Objetivos con mucho Swift: `swift-inspect`
+
+Para aplicaciones que mantienen datos de alto valor dentro de **objetos del entorno de ejecución de Swift**, `swift-inspect` puede complementar bien LLDB o Frida. En lugar de volcarlo todo primero, puedes consultar estructuras específicas del entorno de ejecución de Swift desde un proceso activo:
+
 ```bash
 # Usually available from the Xcode / Swift toolchain
 swift-inspect dump-raw-metadata <pid-or-name>
 swift-inspect dump-arrays <pid-or-name>
 swift-inspect dump-concurrency <pid-or-name> # Darwin-only
 ```
+
 Esto resulta útil para identificar:
 
-- Grandes arrays de Swift que almacenan datos interesantes
-- Asignaciones de metadata que revelan tipos cargados en tiempo de ejecución
-- Estado de Swift concurrency (`Task`, relaciones entre actores e hilos) antes de realizar un dump más específico
+- Matrices grandes de Swift que almacenan datos de interés
+- Asignaciones de metadatos que revelan tipos cargados durante la ejecución
+- Estado de concurrencia de Swift (`Task`, relaciones entre actores e hilos) antes de realizar un volcado más específico
 
-Para realizar un triage de objetos en tiempo de ejecución una vez que ya puedas inspeccionar el proceso, consulta [la página dedicada a los objetos en memoria](../macos-apps-inspecting-debugging-and-fuzzing/objects-in-memory.md).
+Para un triaje del entorno de ejecución a nivel de objeto cuando ya puedas inspeccionar el proceso, consulta [la página específica sobre objetos en memoria](../macos-apps-inspecting-debugging-and-fuzzing/objects-in-memory.md).
 
-## Notas de triage rápido
+## <span class="translation-source-anchor" id="quick-triage-notes"></span>Notas rápidas de triaje
 
-- `sysctl vm.swapusage` sigue siendo una forma rápida de comprobar el **uso de swap** y si la swap está **cifrada**.
-- `sleepimage` sigue siendo relevante principalmente en escenarios de **hibernación/safe sleep**, pero los sistemas modernos suelen protegerla, por lo que debe tratarse como una **fuente de artefactos que se debe comprobar**, no como una ruta de adquisición fiable.
-- En versiones recientes de macOS, el **dumping a nivel de proceso** suele ser más realista que la **creación de imágenes completas de la memoria física**, a menos que controles la política de arranque, el estado de SIP y la carga de kexts.
+- `sysctl vm.swapusage` sigue siendo una forma rápida de comprobar el **uso de la memoria de intercambio** y si esta está **cifrada**.
+- `sleepimage` sigue siendo relevante principalmente en situaciones de **hibernación/reposo seguro** , pero los sistemas modernos suelen protegerla, por lo que debe considerarse una **fuente de artefactos que conviene comprobar**, no un método de adquisición fiable.
+- En las versiones recientes de macOS, el **volcado a nivel de proceso** suele ser más viable que la **captura completa de la memoria física** , a menos que controles la política de arranque, el estado de SIP y la carga de kexts.
 
-## Referencias
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
-- [1] [To Allow or Not to get-task-allow: macOS Security Analysis](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
-- [2] [leaks(1) man page](https://keith.github.io/xcode-man-pages/leaks.1.html)
+- [1] [Permitir o no get-task-allow: análisis de seguridad de macOS](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
+- [2] [página del manual de leaks(1)](https://keith.github.io/xcode-man-pages/leaks.1.html)
 
 {{#include ../../../banners/hacktricks-training.md}}

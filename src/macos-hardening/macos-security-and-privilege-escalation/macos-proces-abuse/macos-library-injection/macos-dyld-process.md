@@ -1,61 +1,61 @@
-# Proceso Dyld de macOS
+# <span class="translation-source-anchor" id="macos-dyld-process"></span>Proceso Dyld de macOS
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Información básica
+## <span class="translation-source-anchor" id="basic-information"></span>Información básica
 
-El **entrypoint** real de un binario Mach-o es el enlazador dinámico, definido en `LC_LOAD_DYLINKER`, que suele ser `/usr/lib/dyld`.<sup>[[3]](#references)</sup>
+El **punto de entrada** real de un binario Mach-O es el enlazador dinámico, definido en `LC_LOAD_DYLINKER`, que suele ser `/usr/lib/dyld`.<sup>[[3]](#references)</sup>
 
-Este enlazador debe localizar todas las bibliotecas ejecutables, cargarlas en memoria y enlazar todas las bibliotecas no lazy. Solo después de este proceso se ejecutará el punto de entrada del binario.
+Este enlazador debe localizar todas las bibliotecas ejecutables, cargarlas en memoria y enlazar todas las bibliotecas no diferidas. Solo después de este proceso se ejecutará el punto de entrada del binario.
 
-Por supuesto, **`dyld`** no tiene dependencias (usa syscalls y fragmentos de libSystem).
+Por supuesto, **`dyld`** no tiene dependencias (usa llamadas al sistema y fragmentos de libSystem).
 
 > [!CAUTION]
 > Si este enlazador contiene alguna vulnerabilidad, como se ejecuta antes que cualquier binario (incluso los altamente privilegiados), sería posible **escalar privilegios**.
 
-### Flujo
+### <span class="translation-source-anchor" id="flow"></span>Flujo
 
-Dyld se carga mediante **`dyldboostrap::start`**, que también carga elementos como el **stack canary**. Esto se debe a que esta función recibe en su vector de argumentos **`apple`** este y otros **valores** **sensibles**.<sup>[[1]](#references)</sup>
+Dyld lo carga **`dyldboostrap::start`**, que también carga elementos como el **canario de pila**. Esto se debe a que esta función recibe en su vector de argumentos **`apple`** este y otros **valores** **confidenciales**.<sup>[[1]](#references)</sup>
 
-**`dyls::_main()`** es el punto de entrada de dyld y su primera tarea es ejecutar `configureProcessRestrictions()`, que normalmente restringe las variables de entorno **`DYLD_*`** explicadas en:<sup>[[2]](#references)</sup>
+**`dyls::_main()`** es el punto de entrada de dyld y su primera tarea es ejecutar `configureProcessRestrictions()`, que normalmente restringe las variables de entorno **`DYLD_*`** que se explican en:<sup>[[2]](#references)</sup>
 
 
 {{#ref}}
 ./
 {{#endref}}
 
-Después, mapea la caché compartida de dyld, que preenlaza todas las bibliotecas importantes del sistema, y luego mapea las bibliotecas de las que depende el binario y continúa de forma recursiva hasta que se cargan todas las bibliotecas necesarias. Por lo tanto:
+A continuación, asigna en memoria la caché compartida de dyld, que preenlaza todas las bibliotecas importantes del sistema; después asigna en memoria las bibliotecas de las que depende el binario y continúa de forma recursiva hasta que se cargan todas las bibliotecas necesarias. Por lo tanto:
 
 1. empieza cargando las bibliotecas insertadas con `DYLD_INSERT_LIBRARIES` (si está permitido)
 2. Luego, las de la caché compartida
 3. Luego, las importadas
-   1. Después continúa importando bibliotecas de forma recursiva
+   1. Después, continúa importando bibliotecas de forma recursiva
 
-Una vez cargadas todas, se ejecutan los **initialisers** de estas bibliotecas. Se codifican mediante **`__attribute__((constructor))`**, definido en `LC_ROUTINES[_64]` (ahora obsoleto), o mediante un puntero en una sección marcada con `S_MOD_INIT_FUNC_POINTERS` (normalmente: **`__DATA.__MOD_INIT_FUNC`**).
+Una vez cargadas todas, se ejecutan los **inicializadores** de estas bibliotecas. Se codifican mediante **`__attribute__((constructor))`** , definido en `LC_ROUTINES[_64]` (obsoleto actualmente), o mediante un puntero en una sección marcada con `S_MOD_INIT_FUNC_POINTERS` (normalmente: **`__DATA.__MOD_INIT_FUNC`**).
 
 Los terminadores se codifican con **`__attribute__((destructor))`** y se encuentran en una sección marcada con `S_MOD_TERM_FUNC_POINTERS` (**`__DATA.__mod_term_func`**).
 
-Consulta también: [Reflective Mach-O Loading](../reflective-mach-o-loading.md).
+Véase también: [Carga reflexiva de Mach-O](../reflective-mach-o-loading.md).
 
-### Stubs
+### <span class="translation-source-anchor" id="stubs"></span>Simulacros
 
-Todos los binarios de macOS están enlazados dinámicamente. Por lo tanto, contienen algunas secciones de stubs que ayudan al binario a saltar al código correcto en distintas máquinas y contextos. Cuando se ejecuta el binario, dyld es quien debe resolver estas direcciones (al menos las no lazy).
+Todos los binarios de macOS están enlazados dinámicamente. Por lo tanto, contienen secciones de stubs que ayudan al binario a saltar al código correcto en distintas máquinas y contextos. Cuando se ejecuta el binario, dyld es el encargado de resolver estas direcciones (al menos las no diferidas).
 
 Algunas secciones de stubs del binario:
 
-- **`__TEXT.__[auth_]stubs`**: Punteros desde secciones `__DATA`
-- **`__TEXT.__stub_helper`**: Pequeño fragmento de código que invoca el enlazado dinámico con información sobre la función que se debe llamar
-- **`__DATA.__[auth_]got`**: Global Offset Table (direcciones de funciones importadas; una vez resueltas, se enlazan durante la carga porque están marcadas con el flag `S_NON_LAZY_SYMBOL_POINTERS`)
-- **`__DATA.__nl_symbol_ptr`**: Punteros a símbolos no lazy (se enlazan durante la carga porque están marcados con el flag `S_NON_LAZY_SYMBOL_POINTERS`)
-- **`__DATA.__la_symbol_ptr`**: Punteros a símbolos lazy (se enlazan en el primer acceso)
+- **`__TEXT.__[auth_]stubs`**: punteros desde las secciones `__DATA`
+- **`__TEXT.__stub_helper`**: código breve que invoca el enlazado dinámico con información sobre la función que se va a llamar
+- **`__DATA.__[auth_]got`**: Tabla de desplazamiento global (direcciones a funciones importadas, cuando se resuelven; se enlazan durante la carga al estar marcadas con la bandera `S_NON_LAZY_SYMBOL_POINTERS`)
+- **`__DATA.__nl_symbol_ptr`**: Punteros a símbolos no diferidos (se enlazan durante la carga al estar marcados con la bandera `S_NON_LAZY_SYMBOL_POINTERS`)
+- **`__DATA.__la_symbol_ptr`**: Punteros a símbolos diferidos (se enlazan en el primer acceso)
 
 > [!WARNING]
-> Ten en cuenta que los punteros con el prefijo "auth\_" usan una clave de cifrado en el proceso para protegerlos (PAC). Además, es posible usar la instrucción arm64 `BLRA[A/B]` para verificar el puntero antes de seguirlo. También se puede usar RETA\[A/B] en lugar de una dirección RET.\
-> De hecho, el código de **`__TEXT.__auth_stubs`** usa **`braa`** en lugar de **`bl`** para llamar a la función solicitada y autenticar el puntero.
+> Ten en cuenta que los punteros con el prefijo «auth\_» usan una clave de cifrado en proceso para protegerlos (PAC). Además, es posible usar la instrucción arm64 `BLRA[A/B]` para verificar el puntero antes de seguirlo. Y RETA\[A/B] puede usarse en lugar de una dirección RET.\
+> En realidad, el código de **`__TEXT.__auth_stubs`** usará **`braa`** en lugar de **`bl`** para llamar a la función solicitada y autenticar el puntero.
 >
-> Ten en cuenta también que las versiones actuales de dyld cargan **todo como no lazy**.
+> Ten en cuenta también que las versiones actuales de dyld cargan **todo como no diferido**.
 
-### Encontrar símbolos lazy
+### <span class="translation-source-anchor" id="finding-lazy-symbols"></span>Cómo encontrar símbolos diferidos
 
 ```c
 //gcc load.c -o load
@@ -66,7 +66,7 @@ int main (int argc, char **argv, char **envp, char **apple)
 }
 ```
 
-Parte interesante del desensamblado:
+Fragmento interesante del desensamblado:
 
 ```armasm
 ; objdump -d ./load
@@ -75,7 +75,7 @@ Parte interesante del desensamblado:
 100003f84: 94000005    	bl	0x100003f98 <_printf+0x100003f98>
 ```
 
-Es posible ver que el salto para llamar a printf va a **`__TEXT.__stubs`**:
+Se puede ver que el salto para llamar a printf va a **`__TEXT.__stubs`**:
 
 ```bash
 objdump --section-headers ./load
@@ -91,7 +91,7 @@ Idx Name          Size     VMA              Type
   4 __got         00000008 0000000100004000 DATA
 ```
 
-En el desensamblado de la sección **`__stubs`**:
+En el desensamblado de la sección **`__stubs`** :
 
 ```bash
 objdump -d --section=__stubs ./load
@@ -106,19 +106,19 @@ Disassembly of section __TEXT,__stubs:
 100003fa0: d61f0200    	br	x16
 ```
 
-puedes ver que estamos **saltando a la dirección de la GOT**, que en este caso se resuelve de forma no lazy y contendrá la dirección de la función printf.
+se puede ver que **saltamos a la dirección de la GOT**, que en este caso se resuelve de forma no diferida y contendrá la dirección de la función printf.
 
-En otras situaciones, en lugar de saltar directamente a la GOT, podría saltar a **`__DATA.__la_symbol_ptr`**, que cargará un valor que representa la función que intenta cargar; luego saltará a **`__TEXT.__stub_helper`**, que salta a **`__DATA.__nl_symbol_ptr`**, que contiene la dirección de **`dyld_stub_binder`**, que recibe como parámetros el número de la función y una dirección.\
-El binder resuelve el símbolo y actualiza su slot en **`__DATA.__la_symbol_ptr`**. En llamadas posteriores, el stub usa ese puntero resuelto; no se vuelve a escribir en **`__TEXT.__stub_helper`**.<sup>[[5]](#references)</sup>
+En otras situaciones, en vez de saltar directamente a la GOT, podría saltar a **`__DATA.__la_symbol_ptr`** , que cargará un valor que representa la función que se intenta cargar, y luego saltará a **`__TEXT.__stub_helper`** , que salta a **`__DATA.__nl_symbol_ptr`** , que contiene la dirección de **`dyld_stub_binder`** , que recibe como parámetros el número de la función y una dirección.\
+El enlazador resuelve el símbolo y actualiza su entrada en **`__DATA.__la_symbol_ptr`** . En las llamadas posteriores, el stub usa ese puntero resuelto; no se modifica en `__TEXT.__stub_helper`.<sup>[[5]](#references)</sup>
 
 > [!TIP]
-> Sin embargo, ten en cuenta que las versiones actuales de dyld cargan todo como non-lazy.
+> Sin embargo, ten en cuenta que las versiones actuales de dyld cargan todo como no diferido.
 
-#### Opcodes de Dyld
+#### <span class="translation-source-anchor" id="dyld-opcodes"></span>OpCodes de dyld
 
-Por último, **`dyld_stub_binder`** necesita encontrar la función indicada y escribirla en la dirección correcta para no tener que buscarla de nuevo. Para ello, usa opcodes (una máquina de estados finitos) dentro de dyld.
+Por último, **`dyld_stub_binder`** debe encontrar la función indicada y escribirla en la dirección correspondiente para no tener que buscarla de nuevo. Para ello, usa opcodes (una máquina de estados finitos) dentro de dyld.
 
-## Vector de argumentos apple\[]
+## <span class="translation-source-anchor" id="apple-argument-vector"></span>apple\[]vector de argumentos
 
 En macOS, la función principal recibe en realidad 4 argumentos en lugar de 3. El cuarto se llama apple y cada entrada tiene el formato `key=value`. Por ejemplo:
 
@@ -132,7 +132,7 @@ int main (int argc, char **argv, char **envp, char **apple)
 }
 ```
 
-Resultado:
+Result:
 
 ```
 0: executable_path=./a
@@ -150,9 +150,9 @@ Resultado:
 ```
 
 > [!TIP]
-> Para cuando estos valores llegan a la función principal, ya se ha eliminado de ellos la información sensible; de lo contrario, habría ocurrido una filtración de datos.
+> Cuando estos valores llegan a la función principal, ya se ha eliminado de ellos la información confidencial; de lo contrario, se habría producido una filtración de datos.
 
-Es posible ver todos estos valores interesantes depurando antes de entrar en `main` con:
+es posible ver todos estos valores interesantes depurando antes de entrar en main con:
 
 <pre><code>lldb ./apple
 
@@ -195,11 +195,11 @@ Es posible ver todos estos valores interesantes depurando antes de entrar en `ma
 
 ## dyld_all_image_infos
 
-Esta es una estructura exportada por dyld con información sobre su estado. Se puede consultar en el [**código fuente**](https://opensource.apple.com/source/dyld/dyld-852.2/include/mach-o/dyld_images.h.auto.html) e incluye información como la versión, un puntero al array dyld_image_info, a dyld_image_notifier, si el proceso está separado de la shared cache, si se llamó al inicializador de libSystem, un puntero a la propia cabecera Mach de dyld, un puntero a la cadena de versión de dyld...<sup>[[4]](#references)</sup>
+Esta es una estructura exportada por dyld con información sobre el estado de dyld, que se puede encontrar en el [**código fuente**](https://github.com/apple-oss-distributions/dyld/blob/dyld-852.2/include/mach-o/dyld_images.h), con información como la versión, puntero a la matriz dyld_image_info, a dyld_image_notifier, si el proceso está separado de la caché compartida, si se llamó al inicializador de libSystem, puntero a la propia cabecera Mach de dyld, puntero a la cadena de versión de dyld...<sup>[[4]](#references)</sup>
 
-## Variables de entorno de dyld
+## <span class="translation-source-anchor" id="dyld-env-variables"></span>variables de entorno de dyld
 
-### Depurar dyld
+### <span class="translation-source-anchor" id="debug-dyld"></span>depuración de dyld
 
 Variables de entorno interesantes que ayudan a entender qué está haciendo dyld:
 
@@ -264,7 +264,7 @@ dyld[21147]:     __LINKEDIT (r..) 0x000239574000->0x000270BE4000
 
 - **DYLD_PRINT_INITIALIZERS**
 
-Imprime cuándo se ejecuta el inicializador de cada biblioteca:
+Muestra cuándo se ejecuta el inicializador de cada biblioteca:
 
 ```
 DYLD_PRINT_INITIALIZERS=1 ./apple
@@ -272,47 +272,47 @@ dyld[21623]: running initializer 0x18e59e5c0 in /usr/lib/libSystem.B.dylib
 [...]
 ```
 
-### Rastrear la resolución de bibliotecas en tiempo de ejecución
+### <span class="translation-source-anchor" id="trace-runtime-library-resolution"></span>Rastrear la resolución de bibliotecas en tiempo de ejecución
 
-Para un lanzamiento que puedas controlar, rastrea un candidato `@rpath` o de biblioteca débil antes de colocar una dylib de reemplazo. `DYLD_PRINT_SEARCHING` informa de las rutas que dyld considera, mientras que `DYLD_PRINT_LIBRARIES` muestra las imágenes que se cargan realmente. `DYLD_PRINT_LOADERS` distingue un `JustInTimeLoader` de un `PrebuiltLoader` e informa del uso de un conjunto de loaders precompilado.<sup>[[6]](#references)</sup>
+En un lanzamiento que puedas controlar, rastrea un candidato `@rpath` o de biblioteca débil antes de colocar una dylib de reemplazo. `DYLD_PRINT_SEARCHING` informa de las rutas que dyld tiene en cuenta, mientras que `DYLD_PRINT_LIBRARIES` muestra las imágenes que realmente se cargan. `DYLD_PRINT_LOADERS` distingue un `JustInTimeLoader` de un `PrebuiltLoader` e informa del uso de un conjunto de cargadores precompilados.<sup>[[6]](#references)</sup>
 
 ```bash
 DYLD_PRINT_SEARCHING=1 DYLD_PRINT_LOADERS=1 DYLD_PRINT_LIBRARIES=1 /path/to/binary 2>&1 | tee /tmp/dyld-search.log
 ```
 
-Busca la línea `LC_RPATH` que identifica la imagen que proporcionó una ruta de búsqueda y, luego, compara los candidatos `possible path(...)` con `found: dylib-from-disk`, `found: dylib-from-cache` o un rechazo. Una ruta candidata **no** demuestra que se haya cargado la dylib. La primera ruta de disco utilizable antes de la biblioteca esperada es la que debes comprobar para verificar el acceso de escritura y las [restricciones de library validation](./#library-validation).<sup>[[7]](#references)</sup>
+Busca la línea `LC_RPATH` que identifica la imagen que proporcionó una ruta de ejecución y, luego, compara los candidatos `possible path(...)` con `found: dylib-from-disk`, `found: dylib-from-cache` o un rechazo. Una ruta candidata **no** demuestra que la dylib se haya cargado. La primera ruta de disco utilizable antes de la biblioteca esperada es la que hay que comprobar para verificar el acceso de escritura y las [restricciones de validación de bibliotecas](./#library-validation).<sup>[[7]](#references)</sup>
 
-Un loader precompilado puede reutilizar la información de dependencias registrada en lugar de repetir una búsqueda completa de rutas. Por lo tanto, una salida de búsqueda escasa no demuestra que una imagen no tenga dependencias; inspecciona sus comandos de carga con `otool -l` y compara la lista de bibliotecas.<sup>[[8]](#references)</sup> Estos diagnósticos también requieren que dyld tenga permiso para imprimir variables, por lo que un destino protegido podría ignorarlos por completo.<sup>[[2]](#references)</sup> Consulta [Dylib Hijacking](./#dylib-hijacking) para conocer los requisitos de la biblioteca de reemplazo.
+Un cargador precompilado puede reutilizar la información de dependencias registrada en lugar de repetir una búsqueda completa de rutas. Por lo tanto, una salida de búsqueda escasa no demuestra que una imagen no tenga dependencias; inspecciona sus comandos de carga con `otool -l` y compara la lista de bibliotecas.<sup>[[8]](#references)</sup> Estos diagnósticos también requieren el permiso de dyld para las variables de impresión, por lo que un destino protegido puede ignorarlos por completo.<sup>[[2]](#references)</sup> Consulta [Secuestro de dylib](./#dylib-hijacking) para conocer los requisitos reales para reemplazar una biblioteca.
 
-### Otros
+### <span class="translation-source-anchor" id="others"></span>Otros
 
-Algunas opciones siguientes son específicas de versiones anteriores de dyld. Comprueba si son compatibles con la versión de destino en lugar de asumir que todas las variables siguen funcionando.<sup>[[2]](#references)[[9]](#references)</sup>
+Algunos de los parámetros siguientes son específicos de versiones anteriores de dyld. Comprueba si son compatibles con la versión de destino en lugar de dar por sentado que todas las variables siguen funcionando.<sup>[[2]](#references)[[9]](#references)</sup>
 
-- `DYLD_BIND_AT_LAUNCH`: Las vinculaciones lazy se resuelven junto con las no lazy
-- `DYLD_DISABLE_PREFETCH`: Desactiva la precarga del contenido de \_\_DATA y \_\_LINKEDIT
-- `DYLD_FORCE_FLAT_NAMESPACE`: Vinculaciones de nivel único
+- `DYLD_BIND_AT_LAUNCH`: los enlaces diferidos se resuelven junto con los no diferidos
+- `DYLD_DISABLE_PREFETCH`: desactiva la precarga del contenido \_\_DATA y \_\_LINKEDIT
+- `DYLD_FORCE_FLAT_NAMESPACE`: enlaces de un solo nivel
 - `DYLD_[FRAMEWORK/LIBRARY]_PATH | DYLD_FALLBACK_[FRAMEWORK/LIBRARY]_PATH | DYLD_VERSIONED_[FRAMEWORK/LIBRARY]_PATH`: Rutas de resolución
-- `DYLD_INSERT_LIBRARIES`: Carga una biblioteca específica
-- `DYLD_PRINT_TO_FILE`: Escribe la depuración de dyld en un archivo
-- `DYLD_PRINT_APIS`: Imprime las llamadas a la API de libdyld
-- `DYLD_PRINT_APIS_APP`: Imprime las llamadas a la API de libdyld realizadas por el proceso principal
-- `DYLD_PRINT_BINDINGS`: Imprime los símbolos cuando se vinculan
-- `DYLD_PRINT_WEAK_BINDINGS` (dyld2): Imprime las vinculaciones de símbolos débiles
-- `DYLD_PRINT_CODE_SIGNATURES`: Imprime las operaciones de registro de firmas de código
-- `DYLD_PRINT_DOFS`: Imprime las secciones de formato de objeto de D-Trace a medida que se cargan
-- `DYLD_PRINT_ENV`: Imprime las variables de entorno que ve dyld
-- `DYLD_PRINT_INTERPOSING`: Imprime las operaciones de interposición
-- `DYLD_PRINT_LIBRARIES`: Imprime las bibliotecas cargadas
-- `DYLD_PRINT_OPTS`: Imprime las opciones de carga
-- `DYLD_PRINT_REBASINGS` (dyld2): Imprime las operaciones de rebaseo de símbolos
-- `DYLD_PRINT_RPATHS` (dyld2): Imprime las expansiones de `@rpath`
-- `DYLD_PRINT_SEGMENTS`: Imprime las asignaciones de segmentos Mach-O
-- `DYLD_PRINT_STATISTICS`: Imprime estadísticas de tiempo
-- `DYLD_PRINT_STATISTICS_DETAILS`: Imprime estadísticas detalladas de tiempo
-- `DYLD_PRINT_WARNINGS`: Imprime mensajes de advertencia
-- `DYLD_SHARED_CACHE_DIR`: Ruta que se usará para la caché de bibliotecas compartidas
-- `DYLD_SHARED_REGION`: "use", "private", "avoid"
-- `DYLD_USE_CLOSURES`: Habilita las closures
+- `DYLD_INSERT_LIBRARIES`: Cargar una biblioteca específica
+- `DYLD_PRINT_TO_FILE`: Escribir la depuración de dyld en un archivo
+- `DYLD_PRINT_APIS`: Imprimir las llamadas a la API de libdyld
+- `DYLD_PRINT_APIS_APP`: Imprimir las llamadas a la API de libdyld realizadas por el proceso principal
+- `DYLD_PRINT_BINDINGS`: Imprimir los símbolos al enlazarlos
+- `DYLD_PRINT_WEAK_BINDINGS` (dyld2): Imprimir los enlaces de símbolos débiles
+- `DYLD_PRINT_CODE_SIGNATURES`: Imprimir las operaciones de registro de firmas de código
+- `DYLD_PRINT_DOFS`: Imprimir las secciones del formato de objeto D-Trace a medida que se cargan
+- `DYLD_PRINT_ENV`: Imprimir las variables de entorno que ve dyld
+- `DYLD_PRINT_INTERPOSING`: Imprimir las operaciones de interposición
+- `DYLD_PRINT_LIBRARIES`: Imprimir las bibliotecas cargadas
+- `DYLD_PRINT_OPTS`: Imprimir las opciones de carga
+- `DYLD_PRINT_REBASINGS` (dyld2): Imprimir las operaciones de reajuste de direcciones de símbolos
+- `DYLD_PRINT_RPATHS` (dyld2): Imprimir las expansiones de `@rpath`
+- `DYLD_PRINT_SEGMENTS`: Imprimir las asignaciones de segmentos Mach-O
+- `DYLD_PRINT_STATISTICS`: Imprimir estadísticas de tiempos
+- `DYLD_PRINT_STATISTICS_DETAILS`: Imprimir estadísticas detalladas de tiempos
+- `DYLD_PRINT_WARNINGS`: Imprimir mensajes de advertencia
+- `DYLD_SHARED_CACHE_DIR`: Ruta que se utilizará para la caché de bibliotecas compartidas
+- `DYLD_SHARED_REGION`: «use», «private», «avoid»
+- `DYLD_USE_CLOSURES`: Habilitar cierres
 
 Es posible encontrar más opciones con algo como:
 
@@ -320,7 +320,7 @@ Es posible encontrar más opciones con algo como:
 strings /usr/lib/dyld | grep "^DYLD_" | sort -u
 ```
 
-O descargando el proyecto dyld desde [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz) y ejecutándolo dentro de la carpeta:
+O descargar el proyecto dyld desde [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz) y ejecutar dentro de la carpeta:
 
 ```bash
 find . -type f | xargs grep strcmp| grep key,\ \" | cut -d'"' -f2 | sort -u
@@ -333,10 +333,10 @@ find . -type f | xargs grep strcmp| grep key,\ \" | cut -d'"' -f2 | sort -u
 - [1] [dyld — `dyld/dyldMain.cpp` (ruta de inicio del proceso)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
 - [2] [dyld — `dyld/DyldProcessConfig.cpp` (configuración del proceso y de seguridad)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/DyldProcessConfig.cpp)
 - [3] [XNU — `bsd/kern/kern_exec.c` (lado del kernel de `execve`, carga de dyld)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_exec.c)
-- [4] [dyld — `include/mach-o/dyld_images.h` (estructura `dyld_all_image_infos`)](https://opensource.apple.com/source/dyld/dyld-852.2/include/mach-o/dyld_images.h.auto.html)
-- [5] [fishhook — enlace de punteros a símbolos lazy y non-lazy](https://github.com/meta/fishhook)
+- [4] [dyld — `include/mach-o/dyld_images.h` (estructura `dyld_all_image_infos`)](https://github.com/apple-oss-distributions/dyld/blob/dyld-852.2/include/mach-o/dyld_images.h)
+- [5] [fishhook — enlace de punteros a símbolos diferidos y no diferidos](https://github.com/meta/fishhook)
 - [6] [dyld(1) — diagnósticos del enlazador dinámico](https://github.com/apple-oss-distributions/dyld/blob/main/doc/man/man1/dyld.1)
 - [7] [dyld — búsqueda de rutas de bibliotecas en tiempo de ejecución](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/Loader.cpp)
-- [8] [dyld4 — cargadores precompilados y just-in-time](https://github.com/apple-oss-distributions/dyld/blob/main/doc/dyld4.md)
+- [8] [dyld4 — cargadores precompilados y justo a tiempo](https://github.com/apple-oss-distributions/dyld/blob/main/doc/dyld4.md)
 - [9] [dyld2 — nombres de variables de diagnóstico heredados](https://github.com/apple-oss-distributions/dyld/blob/dyld-852.2/src/dyld2.cpp)
 {{#include ../../../../banners/hacktricks-training.md}}

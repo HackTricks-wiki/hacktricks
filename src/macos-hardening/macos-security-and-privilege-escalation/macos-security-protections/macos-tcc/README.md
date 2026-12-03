@@ -2,19 +2,19 @@
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## **Información básica**
+## <span class="translation-source-anchor" id="basic-information"></span>**Información básica**
 
-**TCC (Transparency, Consent, and Control)** es un protocolo de seguridad centrado en regular los permisos de las aplicaciones. Su función principal es proteger funciones sensibles como **los servicios de ubicación, los contactos, las fotos, el micrófono, la cámara, la accesibilidad y el acceso total al disco**. Al exigir el consentimiento explícito del usuario antes de conceder a las aplicaciones acceso a estos elementos, TCC mejora la privacidad y el control de los usuarios sobre sus datos.
+**TCC (transparencia, consentimiento y control)** es un protocolo de seguridad centrado en regular los permisos de las aplicaciones. Su función principal es proteger funciones sensibles como los **servicios de localización, los contactos, las fotos, el micrófono, la cámara, la accesibilidad y el acceso completo al disco**. Al exigir el consentimiento explícito del usuario antes de conceder a una aplicación acceso a estos elementos, TCC refuerza la privacidad y el control de los usuarios sobre sus datos.
 
-Los usuarios se encuentran con TCC cuando las aplicaciones solicitan acceso a funciones protegidas. Esto se muestra mediante un aviso que permite a los usuarios **aprobar o denegar el acceso**. Además, TCC admite acciones directas del usuario, como **arrastrar y soltar archivos en una aplicación**, para conceder acceso a archivos específicos y garantizar que las aplicaciones solo tengan acceso a lo que se permite explícitamente.
+Los usuarios se encuentran con TCC cuando las aplicaciones solicitan acceso a funciones protegidas. Esto se manifiesta mediante un aviso que les permite **aprobar o denegar el acceso**. Además, TCC admite acciones directas del usuario, como **arrastrar y soltar archivos en una aplicación**, para conceder acceso a archivos concretos, lo que garantiza que las aplicaciones solo tengan acceso a aquello que se haya permitido explícitamente.
 
-![Un ejemplo de aviso de TCC](https://rainforest.engineering/images/posts/macos-tcc/tcc-prompt.png?1620047855)
+![Un ejemplo de un aviso de TCC](https://rainforest.engineering/images/posts/macos-tcc/tcc-prompt.png?1620047855)
 
-**TCC** está gestionado por el **daemon** ubicado en `/System/Library/PrivateFrameworks/TCC.framework/Support/tccd` y configurado en `/System/Library/LaunchDaemons/com.apple.tccd.system.plist` (que registra el servicio mach `com.apple.tccd.system`).
+**TCC** lo gestiona el **daemon** ubicado en `/System/Library/PrivateFrameworks/TCC.framework/Support/tccd` y configurado en `/System/Library/LaunchDaemons/com.apple.tccd.system.plist` (que registra el servicio mach `com.apple.tccd.system`).
 
-Hay un **tccd en modo de usuario** que se ejecuta para cada usuario con sesión iniciada, definido en `/System/Library/LaunchAgents/com.apple.tccd.plist`, y que registra los servicios mach `com.apple.tccd` y `com.apple.usernotifications.delegate.com.apple.tccd`.
+Hay un **tccd en modo usuario** que se ejecuta por cada usuario con sesión iniciada, definido en `/System/Library/LaunchAgents/com.apple.tccd.plist`, y que registra los servicios mach `com.apple.tccd` y `com.apple.usernotifications.delegate.com.apple.tccd`.
 
-Aquí puedes ver el tccd ejecutándose como sistema y como usuario:
+Aquí puedes ver tccd ejecutándose como sistema y como usuario:
 
 ```bash
 ps -ef | grep tcc
@@ -22,14 +22,14 @@ ps -ef | grep tcc
   501 63079     1   0  6:59PM ??         0:01.95 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
 ```
 
-Los permisos se **heredan de la aplicación principal** y se **registran** según el **Bundle ID** y el **Developer ID**.
+Los permisos se **heredan de la aplicación principal** y los **permisos** se **registran** en función del **Bundle ID** y el **Developer ID**.
 
-### Bases de datos de TCC
+### <span class="translation-source-anchor" id="tcc-databases"></span>Bases de datos de TCC
 
-Los permisos concedidos o denegados se almacenan en algunas bases de datos de TCC:
+Las autorizaciones y denegaciones se almacenan en varias bases de datos de TCC:
 
-- La base de datos de todo el sistema en **`/Library/Application Support/com.apple.TCC/TCC.db`**.
-  - Esta base de datos está **protegida por SIP**, por lo que solo un bypass de SIP puede escribir en ella.
+- La base de datos de todo el sistema en **`/Library/Application Support/com.apple.TCC/TCC.db`** .
+  - Esta base de datos está **protegida por SIP**, por lo que solo se puede escribir en ella mediante un bypass de SIP.
 - La base de datos de TCC del usuario **`$HOME/Library/Application Support/com.apple.TCC/TCC.db`**, que almacena las preferencias de cada usuario.
   - Esta base de datos está protegida, por lo que solo los procesos con privilegios elevados de TCC, como Full Disk Access, pueden escribir en ella (pero no está protegida por SIP).
 
@@ -38,9 +38,9 @@ Los permisos concedidos o denegados se almacenan en algunas bases de datos de TC
 >
 > Sin embargo, recuerda que un proceso con estos privilegios elevados (como **FDA** o **`kTCCServiceEndpointSecurityClient`**) podrá escribir en la base de datos de TCC del usuario.
 
-- Hay una **tercera** base de datos de TCC en **`/var/db/locationd/clients.plist`**, que indica qué clientes tienen permiso para **acceder a los servicios de ubicación**.
-- **`/Library/Application Support/com.apple.TCC/REG.db`** registra las rutas de las bases de datos de TCC registradas. Una base de datos de usuario colocada en el sistema puede ser rechazada si no está registrada; conocer esta ruta por sí solo no concede acceso a ninguna de las dos bases de datos.<sup>[[6]](#references)</sup>
-- **`/Library/Application Support/com.apple.TCC/MDMOverrides.plist`** contiene las decisiones administradas de Privacy Preferences Policy Control (PPPC). Revísalo cuando una aplicación tenga un permiso concedido por la administración que no aparezca en las filas `access` habituales.<sup>[[7]](#references)</sup>
+- Hay una **tercera** base de datos de TCC en **`/var/db/locationd/clients.plist`** que indica qué clientes tienen permitido **acceder a los servicios de localización**.
+- **`/Library/Application Support/com.apple.TCC/REG.db`** registra las rutas de las bases de datos de TCC. Una base de datos de usuario colocada allí puede ser rechazada a menos que esté registrada; conocer esta ruta por sí solo no concede acceso a ninguna de las dos bases de datos.<sup>[[6]](#references)</sup>
+- **`/Library/Application Support/com.apple.TCC/MDMOverrides.plist`** contiene las decisiones gestionadas de Privacy Preferences Policy Control (PPPC). Consúltala cuando una aplicación tenga una autorización gestionada que no aparezca en las filas ordinarias de `access`.<sup>[[7]](#references)</sup>
 - El archivo protegido por SIP **`/Library/Apple/Library/Bundles/TCC_Compatibility.bundle/Contents/Resources/AllowApplicationsList.plist`** (pero legible por cualquiera) es una lista de aplicaciones permitidas que requieren una excepción de TCC.
 
 > [!TIP]
@@ -56,9 +56,9 @@ Los permisos concedidos o denegados se almacenan en algunas bases de datos de TC
 > com.apple.rootless.storage.TCC
 > ```
 >
-> Sin embargo, los usuarios pueden **restablecer reglas** con la utilidad de línea de comandos **`tccutil`**; no tiene ninguna operación de consulta documentada.<sup>[[4]](#references)</sup>
+> Sin embargo, los usuarios pueden **restablecer las reglas** con la utilidad de línea de comandos **`tccutil`**; esta no tiene ninguna operación de consulta documentada.<sup>[[4]](#references)</sup>
 
-#### Consultar las bases de datos
+#### <span class="translation-source-anchor" id="query-the-databases"></span>Consultar las bases de datos
 
 {{#tabs}}
 {{#tab name="user DB"}}
@@ -108,17 +108,17 @@ sqlite> select * from access where client LIKE "%telegram%" and auth_value=0;
 {{#endtabs}}
 
 > [!TIP]
-> Al revisar ambas bases de datos, puedes comprobar los permisos que una app ha permitido, ha denegado o no tiene (te los solicitará).
+> Si consultas ambas bases de datos, puedes comprobar qué permisos se le han concedido o denegado a una aplicación y cuáles aún no tiene (en cuyo caso los solicitará).
 
 - **`service`** es la representación en forma de cadena del **permiso** de TCC
-- **`client`** es el **bundle ID** o la **ruta al binario** que tiene los permisos
-- **`client_type`** indica si es un Bundle Identifier(0) o una ruta absoluta(1)
+- **`client`** es el **ID del bundle** o la **ruta al binario** con los permisos
+- **`client_type`** indica si se trata de un identificador de bundle (0) o de una ruta absoluta (1)
 
 <details>
 
 <summary>Cómo ejecutarlo si es una ruta absoluta</summary>
 
-Solo ejecuta **`launctl load you_bin.plist`**, con un plist como este:
+Basta con ejecutar **`launctl load you_bin.plist`**, con un plist como este:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -161,7 +161,7 @@ Solo ejecuta **`launctl load you_bin.plist`**, con un plist como este:
 
 - **`auth_value`** puede tener distintos valores: denied(0), unknown(1), allowed(2) o limited(3).
 - **`auth_reason`** puede tomar los siguientes valores: Error(1), User Consent(2), User Set(3), System Set(4), Service Policy(5), MDM Policy(6), Override Policy(7), Missing usage string(8), Prompt Timeout(9), Preflight Unknown(10), Entitled(11), App Type Policy(12)
-- El campo **csreq** indica cómo verificar el binario que se va a ejecutar y conceder los permisos de TCC:
+- El campo **csreq** sirve para indicar cómo verificar el binario que se va a ejecutar y al que se concederán los permisos de TCC:
 
 ```bash
 # Query to get cserq in printable hex
@@ -181,12 +181,12 @@ echo "X'$REQ_HEX'"
 
 - Para obtener más información sobre los **otros campos** de la tabla, [**consulta esta entrada del blog**](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive).<sup>[[1]](#references)</sup>
 
-También puedes consultar los permisos **ya concedidos** a las apps en `Preferencias del Sistema --> Seguridad y privacidad --> Privacidad --> Archivos y carpetas`.
+También puedes comprobar los **permisos ya concedidos** a las aplicaciones en `System Preferences --> Security & Privacy --> Privacy --> Files and Folders`.
 
 > [!TIP]
-> Los usuarios pueden **restablecer** las reglas con **`tccutil`**, pero deben inspeccionar las bases de datos para consultar las concesiones.<sup>[[4]](#references)</sup>
+> Los usuarios pueden **restablecer** las reglas mediante **`tccutil`**, pero deben examinar las bases de datos para consultar las autorizaciones.<sup>[[4]](#references)</sup>
 
-#### Restablecer permisos de TCC
+#### <span class="translation-source-anchor" id="reset-tcc-permissions"></span>Restablecer los permisos de TCC
 
 ```bash
 # You can reset all the permissions given to an application with
@@ -196,9 +196,9 @@ tccutil reset All app.some.id
 tccutil reset All
 ```
 
-#### Identificar los permisos del emisor y el destino de Apple Events
+#### <span class="translation-source-anchor" id="identify-apple-events-sender-and-target-grants"></span>Identificar las concesiones para emisores y destinatarios de Apple Events
 
-Un permiso de Automation es una decisión **del emisor al destino**, no un permiso para controlar todas las apps. Si tienes acceso a la base de datos del usuario, enumera los pares de emisor y destino permitidos antes de probar los flujos de trabajo de [Apple Events](macos-apple-events.md) o Finder que se indican a continuación. `csreq` identifica al emisor e `indirect_object_code_identity` identifica al destino; decodifica cualquiera de los blobs no nulos con el método `csreq` anterior.<sup>[[1]](#references)</sup>
+Una concesión de Automatización es una decisión **de emisor a destinatario**, no un permiso para controlar todas las aplicaciones. Con acceso a la base de datos del usuario, enumera los pares de emisor y destinatario autorizados antes de probar los flujos de trabajo de [Apple Events](macos-apple-events.md) o Finder que se describen a continuación. `csreq` identifica al emisor y `indirect_object_code_identity` identifica al destinatario; decodifica cualquier blob no nulo con el método `csreq` descrito anteriormente.<sup>[[1]](#references)</sup>
 
 ```bash
 sqlite3 "$HOME/Library/Application Support/com.apple.TCC/TCC.db" \
@@ -208,9 +208,9 @@ sqlite3 "$HOME/Library/Application Support/com.apple.TCC/TCC.db" \
    FROM access WHERE service='kTCCServiceAppleEvents' AND auth_value=2;"
 ```
 
-### Comprobaciones de firma de TCC
+### <span class="translation-source-anchor" id="tcc-signature-checks"></span>Comprobaciones de firmas de TCC
 
-La **base de datos** de TCC almacena el **Bundle ID** de la aplicación, pero también **guarda** **información** sobre la **firma** para **asegurarse** de que la aplicación que solicita usar un permiso sea la correcta.
+La **base de datos** de TCC almacena el **Bundle ID** de la aplicación, pero también **almacena** **información** sobre la **firma** para **asegurarse** de que la aplicación que solicita usar un permiso sea la correcta.
 
 ```bash
 # From sqlite
@@ -225,19 +225,19 @@ csreq -t -r /tmp/telegram_csreq.bin
 ```
 
 > [!WARNING]
-> Por lo tanto, otras aplicaciones que usen el mismo nombre y bundle ID no podrán acceder a los permisos concedidos a otras aplicaciones.
+> Por lo tanto, otras aplicaciones que usen el mismo nombre e ID de paquete no podrán acceder a los permisos concedidos a otras apps.
 
-### Entitlements y permisos de TCC
+### <span class="translation-source-anchor" id="entitlements--tcc-permissions"></span>Entitlements y permisos de TCC
 
-Una concesión de TCC no anula las restricciones de **App Sandbox**. Un cliente de cámara en sandbox necesita `com.apple.security.device.camera`; Apple también ofrece esta capacidad a las aplicaciones con Hardened Runtime. Ningún entitlement evita el aviso de consentimiento independiente que se muestra al usuario. No consideres el entitlement de sandbox un requisito incondicional para todos los procesos que no estén en sandbox. Si una solicitud falla, comprueba tanto los entitlements del ejecutable como la aplicación responsable.<sup>[[8]](#references)[[9]](#references)</sup>
+Una autorización de TCC no anula las restricciones de **App Sandbox**. Un cliente de cámara que se ejecuta en un sandbox necesita `com.apple.security.device.camera`; Apple también ofrece esta capacidad para las apps con Hardened Runtime. Ninguno de los dos entitlements evita la solicitud independiente de consentimiento del usuario. No considere el entitlement del sandbox un requisito previo incondicional para todos los procesos que se ejecutan fuera de un sandbox. Cuando falle una solicitud, compruebe tanto los entitlements del ejecutable como los de la app responsable.<sup>[[8]](#references)[[9]](#references)</sup>
 
-Ten en cuenta que los entitlements son archivos plist y forman parte de code sig; además, code sig los vuelve a hashear en slots especiales. El código del kernel puede consultarlos en el kernel, y el código de modo usuario puede hacerlo mediante `csops(#169)` o `csops_audittoken(#170)`.
+Tenga en cuenta que los entitlements son archivos plist y forman parte de la firma de código; además, se incluyen en su hash mediante slots especiales y pueden consultarse desde el kernel mediante código del kernel o desde código en espacio de usuario mediante `csops(#169)` o `csops_audittoken(#170)`.
 
-Sin embargo, para **acceder** a **ciertas carpetas del usuario**, como `~/Desktop`, `~/Downloads` y `~/Documents`, las aplicaciones **no necesitan** ningún **entitlement** específico. El sistema gestionará el acceso de forma transparente y **solicitará permiso al usuario** cuando sea necesario.
+Sin embargo, para **acceder** a **determinadas carpetas del usuario**, como `~/Desktop`, `~/Downloads` y `~/Documents`, las apps **no necesitan** ningún **entitlement específico.** El sistema gestionará el acceso de forma transparente y **solicitará permiso al usuario** cuando sea necesario.
 
 - [https://newosxbook.com/ent.php](https://newosxbook.com/ent.php)
 
-Las aplicaciones de Apple **no generan avisos**. Incluyen **permisos preconcedidos** en su lista de **entitlements**, lo que significa que **nunca mostrarán una ventana emergente** y **tampoco** aparecerán en ninguna de las **bases de datos de TCC**. Por ejemplo:
+Las apps de Apple **no generarán solicitudes de permiso**. Contienen **derechos concedidos previamente** en su lista de **entitlements**, lo que significa que **nunca generarán una ventana emergente** **ni** aparecerán en ninguna de las **bases de datos de TCC.** Por ejemplo:
 
 ```bash
 codesign -dv --entitlements :- /System/Applications/Calendar.app
@@ -250,22 +250,22 @@ codesign -dv --entitlements :- /System/Applications/Calendar.app
 </array>
 ```
 
-Esto evitará que Calendar solicite al usuario acceso a Reminders, Calendar y la libreta de direcciones.
+Esto evitará que Calendar le pida al usuario acceso a los recordatorios, el calendario y la libreta de direcciones.
 
 > [!TIP]
-> Además de cierta documentación oficial sobre entitlements, también es posible encontrar **información interesante no oficial sobre entitlements en** [**https://newosxbook.com/ent.jl**](https://newosxbook.com/ent.jl)
+> Además de cierta documentación oficial sobre los entitlements, también es posible encontrar **información interesante no oficial sobre los entitlements en** [**https://newosxbook.com/ent.jl**](https://newosxbook.com/ent.jl)
 
-Algunos permisos de TCC son: kTCCServiceAppleEvents, kTCCServiceCalendar, kTCCServicePhotos... No hay una lista pública que los defina todos, pero puedes consultar esta [**lista de permisos conocidos**](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive#service).<sup>[[1]](#references)</sup>
+Algunos permisos de TCC son: kTCCServiceAppleEvents, kTCCServiceCalendar, kTCCServicePhotos... No existe una lista pública que los defina todos, pero puedes consultar esta [**lista de los conocidos**](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive#service).<sup>[[1]](#references)</sup>
 
-### Lugares sensibles no protegidos
+### <span class="translation-source-anchor" id="sensitive-unprotected-places"></span>Lugares sensibles sin protección
 
-- $HOME (en sí)
-- $HOME/.ssh, $HOME/.aws, etc.
+- $HOME (en sí mismo)
+- $HOME/.ssh, $HOME/.aws, etc
 - /tmp
 
-### Intención del usuario / com.apple.macl
+### <span class="translation-source-anchor" id="user-intent--comapplemacl"></span>Intención del usuario / com.apple.macl
 
-Como se mencionó anteriormente, es posible **dar acceso a una app a un archivo arrastrándolo y soltándolo en ella**. Este acceso no se especificará en ninguna base de datos de TCC, sino como un **atributo extendido** **del archivo**. Este atributo **almacenará el UUID** de la app autorizada:<sup>[[2]](#references)</sup>
+Como se mencionó anteriormente, es posible **conceder a una aplicación acceso a un archivo arrastrándolo\&soltándolo sobre ella**. Este acceso no se especificará en ninguna base de datos de TCC, sino como un **atributo extendido** **del archivo**. Este atributo **almacenará el UUID** de la aplicación autorizada:<sup>[[2]](#references)</sup>
 
 ```bash
 xattr Desktop/private.txt
@@ -283,24 +283,24 @@ otool -l /System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal| gr
 ```
 
 > [!TIP]
-> Es curioso que el atributo **`com.apple.macl`** esté gestionado por **Sandbox**, no por tccd.
+> Es curioso que el atributo **`com.apple.macl`** lo gestione el **Sandbox**, y no tccd.
 >
-> Ten en cuenta también que, si mueves a otro ordenador un archivo que permite el acceso al UUID de una app de tu ordenador, no le concederá acceso a esa app, porque la misma app tendrá distintos UID.
+> Ten en cuenta también que, si trasladas a otro ordenador un archivo que autoriza el UUID de una aplicación en tu ordenador, no concederá acceso a esa aplicación porque la misma aplicación tendrá UID diferentes.
 
-El atributo extendido `com.apple.macl` **no se puede borrar** como otros atributos extendidos porque está **protegido por SIP**. Sin embargo, como [**se explica en esta publicación**](https://www.brunerd.com/blog/2020/01/07/track-and-tackle-com-apple-macl/), es posible desactivarlo **comprimiendo** el archivo, **borrándolo** y **descomprimiéndolo**.<sup>[[3]](#references)</sup>
-
-
+El atributo extendido `com.apple.macl` **no se puede eliminar** como otros atributos extendidos porque está **protegido por SIP**. Sin embargo, como se [**explica en esta publicación**](https://www.brunerd.com/blog/2020/01/07/track-and-tackle-com-apple-macl/), es posible desactivarlo **comprimiendo** el archivo en un ZIP, **eliminándolo** y **descomprimiéndolo**.<sup>[[3]](#references)</sup>
 
 
 
 
-## Mecanismo de procesos responsables de XNU
 
-En macOS/iOS, el mecanismo de **proceso responsable** es una función de seguridad fundamental que utiliza el framework **TCC (Transparency, Consent, and Control)** y otros sistemas de seguridad para rastrear qué proceso es, en última instancia, responsable de una acción, incluso a través de cadenas de procesos secundarios.
 
-Cuando TCC comprueba los permisos (por ejemplo, de cámara, micrófono o ubicación), no siempre comprueba el proceso que realiza la solicitud directamente. En su lugar, comprueba el **proceso responsable**, normalmente la aplicación con interfaz gráfica que inició la acción, aunque la solicitud real provenga de un proceso auxiliar o un daemon.
+## <span class="translation-source-anchor" id="xnu-responsible-process-mechanism"></span>Mecanismo de proceso responsable de XNU
 
-Para identificar la app que realmente se atribuye a una solicitud, transmite los mensajes `AttributionChain` de TCC mientras activas la operación protegida. Esto es más fiable que conceder acceso al ejecutable auxiliar solo porque realizó la llamada a la API. Compara la identidad indicada con el ID del bundle o la ruta y el requisito de firma de la fila `access` pertinente.<sup>[[10]](#references)</sup>
+En macOS/iOS, el mecanismo de **proceso responsable** es una función de seguridad fundamental que utiliza el marco **TCC (Transparency, Consent, and Control)** y otros sistemas de seguridad para rastrear qué proceso es, en última instancia, responsable de una acción, incluso a través de cadenas de procesos secundarios.
+
+Cuando TCC comprueba los permisos (por ejemplo, de cámara, micrófono o ubicación), no siempre comprueba el proceso inmediato que realiza la solicitud. En su lugar, comprueba el **proceso responsable**: normalmente, la aplicación con interfaz gráfica que inició la acción, aunque la solicitud real provenga de un proceso auxiliar o un daemon.
+
+Para identificar la aplicación a la que realmente se atribuye una solicitud, consulta en tiempo real los mensajes `AttributionChain` de TCC mientras activas la operación protegida. Esto es más fiable que conceder el permiso al ejecutable auxiliar solo porque realizó la llamada a la API. Compara la identidad indicada con el ID del bundle o la ruta y el requisito de firma de la fila `access` correspondiente.<sup>[[10]](#references)</sup>
 
 ```bash
 log stream --debug --predicate 'subsystem == "com.apple.TCC" AND eventMessage BEGINSWITH "AttributionChain"'
@@ -309,7 +309,7 @@ log stream --debug --predicate 'subsystem == "com.apple.TCC" AND eventMessage BE
 <details>
 <summary>Cómo se establece el proceso responsable</summary>
 
-### Campos de la estructura del proceso
+### <span class="translation-source-anchor" id="process-structure-fields"></span>Campos de la estructura del proceso
 
 Cada proceso en XNU mantiene dos identificadores UUID clave:
 
@@ -324,15 +324,15 @@ struct proc {
 };
 ```
 
-- **`p_uuid`**: UUID propio del proceso (del comando de carga `LC_UUID` de su binario Mach-O)
-- **`p_responsible_pid`**: PID del proceso responsable
-- **`p_responsible_uuid`**: UUID del proceso responsable (persiste incluso después de que ese proceso finalice)
+- **`p_uuid`**: El UUID propio del proceso (del comando de carga `LC_UUID` de su binario Mach-O)
+- **`p_responsible_pid`**: El PID del proceso responsable
+- **`p_responsible_uuid`**: El UUID del proceso responsable (persiste incluso después de que ese proceso termina)
 
-### Cómo se establece el proceso responsable
+### <span class="translation-source-anchor" id="how-responsible-process-is-set"></span>Cómo se establece el proceso responsable
 
 1. **Durante la creación del proceso (Fork)**
 
-Cuando se crea un proceso nuevo mediante `fork()` o `posix_spawn()`, hereda el proceso responsable del proceso padre (la llamada al sistema `exec()` reutiliza la estructura `proc` existente, por lo que este paso no se repite):
+Cuando se crea un proceso nuevo mediante `fork()` o `posix_spawn()`, hereda el proceso responsable de su proceso padre (la llamada al sistema `exec()` reutiliza la estructura `proc` existente, por lo que este paso no se repite allí):
 
 **Ubicación**: `bsd/kern/kern_fork.c:1053`
 
@@ -342,9 +342,9 @@ proc_set_responsible_pid(child_proc, parent_proc->p_responsible_pid);
 ```
 
 **Puntos clave:**
-- Los procesos hijo **heredan** el `p_responsible_pid` del padre
+- Los procesos secundarios **heredan** el `p_responsible_pid` del proceso principal
 - Esto crea una **cadena de responsabilidad** a través de la jerarquía de procesos
-- El proceso responsable normalmente apunta a la aplicación GUI original
+- El proceso responsable suele apuntar a la aplicación gráfica original
 
 2. **La función principal: `proc_set_responsible_pid()`**
 
@@ -371,9 +371,9 @@ proc_set_responsible_pid(proc_t target_proc, pid_t responsible_pid)
 ```
 
 **Qué hace esta función:**
-1. **Establece el PID responsable** en el proceso objetivo
-2. **Busca el proceso responsable** usando `proc_find()` (incrementa el contador de referencias)
-3. **Copia el UUID** de `p_uuid` del proceso responsable a `p_responsible_uuid` del proceso objetivo
+1. **Establece el PID responsable** en el proceso de destino
+2. **Busca el proceso responsable** mediante `proc_find()` (incrementa el contador de referencias)
+3. **Copia el UUID** del `p_uuid` del proceso responsable al `p_responsible_uuid` del proceso de destino
 4. **Libera la referencia** con `proc_rele()` (decrementa el contador de referencias)
 
 3. **¿Por qué almacenar tanto el PID como el UUID?**
@@ -381,15 +381,15 @@ proc_set_responsible_pid(proc_t target_proc, pid_t responsible_pid)
 El enfoque de almacenamiento dual resuelve un problema crítico:
 
 | Campo | Propósito | Problema | Solución |
-|-------|-----------|----------|----------|
-| `p_responsible_pid` | Búsqueda rápida del proceso actual | El PID puede reutilizarse cuando el proceso termina | Se usa para buscar procesos activos |
-| `p_responsible_uuid` | Identificación persistente | Persiste tras la terminación del proceso | Se usa para comprobaciones de seguridad y auditoría |
+|-------|---------|---------|----------|
+| `p_responsible_pid` | Búsqueda rápida del proceso actual | El PID puede reutilizarse después de que termine el proceso | Se usa para buscar procesos activos |
+| `p_responsible_uuid` | Identificación persistente | Sobrevive a la terminación del proceso | Se usa para comprobaciones de seguridad y auditoría |
 
-**El problema**: Si el proceso responsable termina antes que el proceso hijo, el PID podría reciclarse y asignarse a un proceso completamente distinto.
+**El problema**: Si el proceso responsable termina antes que el proceso hijo, el PID podría reciclarse y asignarse a un proceso completamente diferente.
 
-**La solución**: El UUID es inmutable e identifica de forma única el binario específico que era responsable, incluso después de que termine.
+**La solución**: El UUID es inmutable e identifica de forma única el binario específico que fue responsable, incluso después de que termine.
 
-### Flujo de creación de procesos
+### <span class="translation-source-anchor" id="process-creation-flow"></span>Flujo de creación de procesos
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -430,11 +430,11 @@ El enfoque de almacenamiento dual resuelve un problema crítico:
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### Origen del UUID: comando de carga LC_UUID
+### <span class="translation-source-anchor" id="uuid-source-lc_uuid-load-command"></span>Origen del UUID: comando de carga LC_UUID
 
 El UUID almacenado en `p_uuid` proviene del **comando de carga `LC_UUID` del ejecutable Mach-O**:
 
-1. **Tiempo de compilación**
+1. **Durante la compilación**
 
 ```bash
 # When linking, the linker (ld) generates a unique UUID
@@ -470,7 +470,7 @@ load_uuid(struct uuid_command *uulp, char *command_end, load_result_t *result)
 proc_setexecutableuuid(p, &load_result.uuid[0]);
 ```
 
-**Location**: `bsd/kern/kern_proc.c:1912-1915`
+**Ubicación**: `bsd/kern/kern_proc.c:1912-1915`
 
 ```c
 void
@@ -482,9 +482,9 @@ proc_setexecutableuuid(proc_t p, const unsigned char *uuid)
 </details>
 
 
-## TCC Privesc & Bypasses
+## <span class="translation-source-anchor" id="tcc-privesc--bypasses"></span>Escalada de privilegios y evasiones de TCC
 
-### Insertar en TCC
+### <span class="translation-source-anchor" id="insert-into-tcc"></span>Inserción en TCC
 
 Si en algún momento consigues acceso de escritura a una base de datos de TCC, puedes usar algo como lo siguiente para añadir una entrada (elimina los comentarios):
 
@@ -534,9 +534,9 @@ INSERT INTO access (
 
 </details>
 
-### TCC Payloads
+### <span class="translation-source-anchor" id="tcc-payloads"></span>Payloads de TCC
 
-Si conseguiste entrar en una app con algunos permisos de TCC, consulta la siguiente página sobre TCC payloads para abusar de ellos:
+Si has conseguido acceder a una aplicación con algunos permisos de TCC, consulta la siguiente página, que contiene payloads de TCC para aprovechar esos permisos:
 
 
 {{#ref}}
@@ -545,20 +545,20 @@ macos-tcc-payloads.md
 
 ### Apple Events
 
-Aprende sobre Apple Events en:
+Obtén más información sobre Apple Events en:
 
 
 {{#ref}}
 macos-apple-events.md
 {{#endref}}
 
-### Automation (Finder) a FDA\*
+### <span class="translation-source-anchor" id="automation-finder-to-fda"></span>De Automation (Finder) a FDA\*
 
-El nombre TCC del permiso Automation es: **`kTCCServiceAppleEvents`**\
-Este permiso TCC específico también indica la **aplicación que se puede administrar** dentro de la base de datos TCC (por lo que los permisos no permiten administrar cualquier cosa).
+El nombre TCC del permiso de Automation es: **`kTCCServiceAppleEvents`**\
+Este permiso TCC específico también indica la **aplicación que se puede controlar** en la base de datos de TCC (por lo que el permiso no permite controlar cualquier aplicación).
 
-**Finder** es una aplicación que **siempre tiene FDA** (aunque no aparezca en la interfaz de usuario), así que, si tienes privilegios de **Automation** sobre ella, puedes abusar de sus privilegios para **hacer que realice algunas acciones**.\
-En este caso, tu app necesitaría el permiso **`kTCCServiceAppleEvents`** sobre **`com.apple.Finder`**.<sup>[[4]](#references)</sup>
+**Finder** es una aplicación que **siempre tiene FDA** (aunque no aparezca en la interfaz de usuario), así que, si tienes privilegios de **Automation** sobre ella, puedes aprovechar sus privilegios para **hacer que realice algunas acciones**.\
+En este caso, tu aplicación necesitaría el permiso **`kTCCServiceAppleEvents`** sobre **`com.apple.Finder`**.<sup>[[4]](#references)</sup>
 
 {{#tabs}}
 {{#tab name="Steal users TCC.db"}}
@@ -592,23 +592,23 @@ EOD
 {{#endtab}}
 {{#endtabs}}
 
-Una variante de escritura reportada, cuando se dispone de una ruta de Automation a Finder, consiste en hacer que Finder **cambie el nombre del directorio `com.apple.TCC` del usuario**. Luego, la base de datos de la ruta renombrada se copiaba a un directorio de preparación, se modificaba allí, se volvía a copiar y se restauraba el nombre del directorio. La nueva fila `kTCCServiceAppleEvents` debe identificar **tanto el binario emisor como Finder**, incluidos sus requisitos de código; conceder permiso a un emisor sin la identidad del destino no es equivalente. Esta técnica depende de la ruta, así que verifícala en la versión de macOS objetivo en lugar de asumir que Automation de Finder por sí sola permite escribir arbitrariamente en la base de datos.<sup>[[11]](#references)</sup>
+Una variante de escritura documentada, cuando se dispone de una vía de Automation hacia Finder, consiste en hacer que Finder **cambie el nombre del directorio `com.apple.TCC` del usuario**. Después se copió la base de datos ubicada bajo la ruta renombrada a un directorio temporal, se modificó allí, se copió de vuelta y se restauró el nombre del directorio. La nueva fila `kTCCServiceAppleEvents` debe identificar **tanto** al binario emisor como a Finder, incluidos sus requisitos de código; conceder acceso a un emisor sin la identidad del destinatario no es equivalente. Esta técnica depende de la ruta, así que compruébala en la versión de macOS del objetivo en lugar de suponer que Automation de Finder por sí sola permite escribir arbitrariamente en la base de datos.<sup>[[11]](#references)</sup>
 
 > [!WARNING]
-> Con este permiso podrás **pedirle a Finder que acceda a carpetas restringidas por TCC** y te entregue los archivos, pero, que yo sepa, **no podrás hacer que Finder ejecute código arbitrario** para abusar por completo de su acceso FDA.
+> Con este permiso podrás **pedirle a Finder que acceda a carpetas restringidas por TCC** y te entregue los archivos, pero, hasta donde sé, **no podrás hacer que Finder ejecute código arbitrario** para aprovechar plenamente su acceso FDA.
 >
-> Por lo tanto, no podrás abusar de todas las capacidades de FDA.
+> Por lo tanto, no podrás aprovechar todas las capacidades de FDA.
 
-Este es el aviso de TCC para obtener privilegios de Automation sobre Finder:
+Esta es la solicitud de permiso de TCC para obtener privilegios de Automation sobre Finder:
 
 <figure><img src="../../../../images/image (27).png" alt="" width="244"><figcaption></figcaption></figure>
 
 > [!CAUTION]
-> Ten en cuenta que, como la aplicación **Automator** tiene el permiso TCC **`kTCCServiceAppleEvents`**, puede **controlar cualquier aplicación**, como Finder. Por lo tanto, si tienes permiso para controlar Automator, también podrías controlar **Finder** con un código como el siguiente:
+> Ten en cuenta que, como la aplicación **Automator** tiene el permiso de TCC **`kTCCServiceAppleEvents`**, puede **controlar cualquier aplicación**, como Finder. Por tanto, si tienes permiso para controlar Automator, también podrías controlar **Finder** con un código como el siguiente:
 
 <details>
 
-<summary>Obtener un shell dentro de Automator</summary>
+<summary>Obtener una shell dentro de Automator</summary>
 
 ```applescript
 osascript<<EOD
@@ -632,11 +632,11 @@ EOD
 
 </details>
 
-Lo mismo ocurre con la **app Script Editor**, que puede controlar Finder, pero mediante un AppleScript no puedes obligarla a ejecutar un script.
+Lo mismo ocurre con **la aplicación Script Editor,** que puede controlar Finder, pero no se la puede obligar a ejecutar un script mediante un AppleScript.
 
-### Automatización (SE) para algunas ubicaciones de TCC
+### <span class="translation-source-anchor" id="automation-se-to-some-tcc"></span>Automatización (SE) para ciertos TCC
 
-**System Events puede crear acciones de carpeta, y las acciones de carpeta pueden acceder a algunas carpetas de TCC** (Escritorio, Documentos y Descargas), así que se puede usar un script como el siguiente para abusar de este comportamiento:
+**System Events puede crear acciones de carpeta, y las acciones de carpeta pueden acceder a algunas carpetas protegidas por TCC** (Desktop, Documents y Downloads), por lo que se puede usar un script como el siguiente para aprovechar este comportamiento:
 
 ```bash
 # Create script to execute with the action
@@ -680,11 +680,11 @@ touch "$HOME/Desktop/file"
 rm "$HOME/Desktop/file"
 ```
 
-### Automatización (SE) + Accesibilidad (**`kTCCServicePostEvent`|**`kTCCServiceAccessibility`**) para FDA*
+### <span class="translation-source-anchor" id="automation-se--accessibility-to-fda"></span>Automatización (SE) + Accesibilidad para FDA
 
-La automatización de **`System Events`** + Accesibilidad (**`kTCCServicePostEvent`**) permite enviar **pulsaciones de teclas a procesos**. De esta forma, se podría abusar de Finder para modificar el TCC.db del usuario o conceder FDA a una aplicación arbitraria (aunque podría solicitarse la contraseña).
+La automatización en **`System Events`** + Accesibilidad (mediante `kTCCServicePostEvent` y `kTCCServiceAccessibility`) permite enviar **pulsaciones de teclas a los procesos**. De este modo, podrías aprovechar Finder para modificar el TCC.db del usuario o conceder FDA a una aplicación arbitraria (aunque es posible que se solicite una contraseña para ello).
 
-Ejemplo de Finder sobrescribiendo el TCC.db del usuario:
+Ejemplo de sobrescritura del TCC.db del usuario mediante Finder:
 
 ```applescript
 -- store the TCC.db file to copy in /tmp
@@ -732,40 +732,40 @@ end tell
 EOF
 ```
 
-### `kTCCServiceAccessibility` a FDA\*
+### <span class="translation-source-anchor" id="ktccserviceaccessibility-to-fda"></span>`kTCCServiceAccessibility` a FDA\*
 
-Consulta esta página para ver algunos [**payloads para abusar de los permisos de Accessibility**](macos-tcc-payloads.md#accessibility) y escalar privilegios a FDA\* o ejecutar un keylogger, por ejemplo.
+Consulta esta página para ver algunos [**payloads para abusar de los permisos de Accesibilidad**](macos-tcc-payloads.md#accessibility) que permiten escalar privilegios a FDA\* o ejecutar un keylogger, por ejemplo.
 
-### **Endpoint Security Client a FDA**
+### <span class="translation-source-anchor" id="endpoint-security-client-to-fda"></span>**Cliente de Endpoint Security a FDA**
 
 Si tienes **`kTCCServiceEndpointSecurityClient`**, tienes FDA. Fin.
 
-### System Policy SysAdmin File a FDA
+### <span class="translation-source-anchor" id="system-policy-sysadmin-file-to-fda"></span>Archivo de SysAdmin de la política del sistema a FDA
 
-**`kTCCServiceSystemPolicySysAdminFiles`** permite **cambiar** el atributo **`NFSHomeDirectory`** de un usuario, lo que cambia su carpeta de inicio y, por lo tanto, permite **omitir TCC**.<sup>[[5]](#references)</sup>
+**`kTCCServiceSystemPolicySysAdminFiles`** permite **cambiar** el atributo **`NFSHomeDirectory`** de un usuario, lo que cambia su carpeta de inicio y, por tanto, permite **eludir TCC**.<sup>[[5]](#references)</sup>
 
-### Base de datos TCC del usuario a FDA
+### <span class="translation-source-anchor" id="user-tcc-db-to-fda"></span>Base de datos TCC del usuario a FDA
 
-Si obtienes **permisos de escritura** sobre la base de datos **TCC del usuario**, **no puedes** concederte permisos de **`FDA`**; solo puede hacerlo la base de datos del sistema.
+Si obtienes **permisos de escritura** sobre la base de datos **TCC del usuario**, **no puedes** concederte permisos **`FDA`**; solo puede concederlos la base de datos del sistema.
 
-Pero sí puedes concederte **derechos de Automation para Finder** y abusar de la técnica anterior para escalar a FDA\*.
+Pero **sí puedes** concederte **`Automation rights to Finder`** y aprovechar la técnica anterior para escalar a FDA\*.
 
-### **FDA a permisos TCC**
+### <span class="translation-source-anchor" id="fda-to-tcc-permissions"></span>**De FDA a permisos TCC**
 
-El nombre TCC de **Full Disk Access** es **`kTCCServiceSystemPolicyAllFiles`**.
+El nombre de **Full Disk Access** en TCC es **`kTCCServiceSystemPolicyAllFiles`**
 
-No creo que esto sea una escalada de privilegios real, pero por si te resulta útil: si controlas un programa con FDA, puedes **modificar la base de datos TCC de los usuarios y concederte cualquier acceso**. Esto puede ser útil como técnica de persistencia por si pierdes tus permisos de FDA.
+No creo que esto sea una verdadera escalada de privilegios, pero, por si te resulta útil: si controlas un programa con FDA, puedes **modificar la base de datos TCC de los usuarios y concederte cualquier acceso**. Esto puede servir como técnica de persistencia en caso de que pierdas tus permisos de FDA.
 
-### **SIP Bypass para omitir TCC**
+### <span class="translation-source-anchor" id="sip-bypass-to-tcc-bypass"></span>**De bypass de SIP a bypass de TCC**
 
-La **base de datos TCC** del sistema está protegida por **SIP**; por eso, solo los procesos con los **entitlements indicados pueden modificarla**. Por lo tanto, si un atacante encuentra un **SIP bypass** para un **archivo** (es decir, puede modificar un archivo restringido por SIP), podrá:
+La **base de datos TCC** del sistema está protegida por **SIP**; por eso, solo los procesos con los **entitlements indicados podrán modificarla**. Por tanto, si un atacante encuentra un **bypass de SIP** para un **archivo** (es decir, puede modificar un archivo restringido por SIP), podrá:
 
-- **Eliminar la protección** de una base de datos TCC y concederse todos los permisos TCC. Por ejemplo, podría abusar de cualquiera de estos archivos:
+- **Eliminar la protección** de una base de datos TCC y concederse todos los permisos TCC. Podría aprovechar cualquiera de estos archivos, por ejemplo:
   - La base de datos TCC del sistema
   - REG.db
   - MDMOverrides.plist
 
-Sin embargo, hay otra opción para abusar de este **SIP bypass y omitir TCC**: el archivo `/Library/Apple/Library/Bundles/TCC_Compatibility.bundle/Contents/Resources/AllowApplicationsList.plist` es una lista de aplicaciones permitidas que requieren una excepción de TCC. Por lo tanto, si un atacante puede **eliminar la protección SIP** de este archivo y añadir su **propia aplicación**, esta podrá omitir TCC.\
+Sin embargo, existe otra opción para aprovechar este **bypass de SIP para eludir TCC**: el archivo `/Library/Apple/Library/Bundles/TCC_Compatibility.bundle/Contents/Resources/AllowApplicationsList.plist` es una lista de aplicaciones autorizadas que requieren una excepción de TCC. Por tanto, si un atacante puede **eliminar la protección de SIP** de este archivo y añadir su **propia aplicación**, esta podrá eludir TCC.\
 Por ejemplo, para añadir Terminal:
 
 ```bash
@@ -798,7 +798,7 @@ AllowApplicationsList.plist:
 </plist>
 ```
 
-### TCC Bypasses
+### <span class="translation-source-anchor" id="tcc-bypasses"></span>Evasiones de TCC
 
 
 {{#ref}}
@@ -809,16 +809,16 @@ macos-tcc-bypasses/
 
 ## <span class="translation-source-anchor" id="references"></span>Referencias
 
-- [1] [Análisis profundo de macOS TCC.db - Blog de Rainforest QA](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive)
+- [1] [Análisis en profundidad de macOS TCC.db - Blog de Rainforest QA](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive)
 - [2] [maclTrack.command - script para rastrear com.apple.macl (Gist de brunerd)](https://gist.githubusercontent.com/brunerd/8bbf9ba66b2a7787e1a6658816f3ad3b/raw/34cabe2751fb487dc7c3de544d1eb4be04701ac5/maclTrack.command)
 - [3] [Rastrear y abordar com.apple.macl](https://www.brunerd.com/blog/2020/01/07/track-and-tackle-com-apple-macl/)
-- [4] [Elusión de las protecciones de privacidad del usuario de macOS TCC por accidente y por diseño](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
-- [5] [Cambiar el directorio de inicio y eludir TCC, también conocido como CVE-2020-27937](https://wojciechregula.blog/post/change-home-directory-and-bypass-tcc-aka-cve-2020-27937/)
-- [6] [SQL Injection en TCC: y por qué (probablemente) no fue un riesgo de seguridad (esta vez)](https://wts.dev/posts/tcc-sql-injection/)
+- [4] [Evasión de las protecciones de privacidad del usuario de macOS TCC por accidente y por diseño](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
+- [5] [Cambiar el directorio de inicio y evadir TCC, también conocido como CVE-2020-27937](https://wojciechregula.blog/post/change-home-directory-and-bypass-tcc-aka-cve-2020-27937/)
+- [6] [Inyección SQL en TCC: y por qué (probablemente) no supuso un riesgo de seguridad (esta vez)](https://wts.dev/posts/tcc-sql-injection/)
 - [7] [Ubicación y adquisición de TCC.db en macOS](https://www.tccparser.com/en/blog/tcc-db-location-acquisition)
-- [8] [Configuración de macOS App Sandbox](https://developer.apple.com/documentation/xcode/configuring-the-macos-app-sandbox)
-- [9] [Entitlement de cámara](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.device.camera)
-- [10] [Configuración de la carga útil de Privacy Preferences Policy Control para la administración de dispositivos Apple](https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a/web)
-- [11] [Análisis de una intrusión en macOS, desde el señuelo hasta el compromiso](https://www.microsoft.com/en-us/security/blog/2026/04/16/dissecting-sapphire-sleets-macos-intrusion-from-lure-to-compromise/)
+- [8] [Configuración del App Sandbox de macOS](https://developer.apple.com/documentation/xcode/configuring-the-macos-app-sandbox)
+- [9] [Permiso de cámara](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.device.camera)
+- [10] [Configuración de la carga útil de gestión de dispositivos Privacy Preferences Policy Control para dispositivos Apple](https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a/web)
+- [11] [Análisis de una intrusión en macOS desde el señuelo hasta la vulneración](https://www.microsoft.com/en-us/security/blog/2026/04/16/dissecting-sapphire-sleets-macos-intrusion-from-lure-to-compromise/)
 
 {{#include ../../../../banners/hacktricks-training.md}}
