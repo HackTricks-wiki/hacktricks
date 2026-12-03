@@ -58,14 +58,11 @@ Key points
 - Affected surface: Electron apps (even with fuses enabled) and Chromium-based browsers that load snapshots from user-writable locations.
 
 Generating a malicious snapshot without building Chromium
-- Use the prebuilt electron/mksnapshot to compile a payload JS into a snapshot and overwrite the application’s v8_context_snapshot.bin.<sup>[[5]](#references)[[6]](#references)</sup>
+- Use the prebuilt electron/mksnapshot to compile a payload JS into a snapshot and overwrite the application’s `v8_context_snapshot.bin`.<sup>[[5]](#references)[[6]](#references)</sup>
 
-Example minimal payload (prove execution by forcing a crash)
+Example minimal payload (prove execution by forcing a crash). Build the snapshot from this payload with `npx -y electron-mksnapshot@37.2.6 "/abs/path/to/payload.js"`, then replace the application’s `v8_context_snapshot.bin` with the generated file.
+
 ```js
-// Build snapshot from this payload
-// npx -y electron-mksnapshot@37.2.6 "/abs/path/to/payload.js"
-// Replace the application’s v8_context_snapshot.bin with the generated file
-
 const orig = Array.isArray;
 
 // Use Array.isArray as a ubiquitous gadget
@@ -135,12 +132,12 @@ Array.isArray = function() {
 ```
 
 Operator workflow
-1) Write payload.js that clobbers a common builtin (e.g., Array.isArray) and optionally branches per isolate.
+1) Write `payload.js` that clobbers a common builtin (e.g., `Array.isArray`) and optionally branches per isolate.
 2) Build the snapshot without Chromium sources:
-   - npx -y electron-mksnapshot@37.2.6 "/abs/path/to/payload.js"
+   - `npx -y electron-mksnapshot@37.2.6 "/abs/path/to/payload.js"`
 3) Overwrite the target application’s snapshot file(s):
-   - v8_context_snapshot.bin (always used)
-   - browser_v8_context_snapshot.bin (if the LoadBrowserProcessSpecificV8Snapshot fuse is used)
+   - `v8_context_snapshot.bin` (always used)
+   - `browser_v8_context_snapshot.bin` (if the `LoadBrowserProcessSpecificV8Snapshot` fuse is used)
 4) Launch the application; the gadget executes whenever the chosen builtin is used.
 
 Notes and considerations
@@ -150,7 +147,7 @@ Notes and considerations
 
 Detection and mitigations
 - Treat snapshots as executable content and include them in integrity enforcement (CVE-2025-55305 fix).
-- Prefer admin-writable-only install locations; baseline and monitor hashes for v8_context_snapshot.bin and browser_v8_context_snapshot.bin.
+- Prefer admin-writable-only install locations; baseline and monitor hashes for `v8_context_snapshot.bin` and `browser_v8_context_snapshot.bin`.
 - Detect early-runtime builtin clobbering and unexpected snapshot changes; alert when deserialized snapshots do not match expected values.
 
 ## References
