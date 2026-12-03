@@ -238,6 +238,7 @@
     "src/pentesting-web/web-tool-wfuzz.md": "dc63aae6bb17136a1790976f5776f7ca64f3e3c3",
     "src/pentesting-web/web-vulnerabilities-methodology.md": "3ed2e5eec4aa89c5657d784244608070b10ab2f2",
     "src/pentesting-web/websocket-attacks.md": "ced3b2c5878db083283095d54ebdb6d4ebc74e0f",
+    "src/pentesting-web/xs-search/performance.now-+-force-heavy-task.md": "237f592b9791bd98ec2c12a9969a33e414eab87e",
     "src/pentesting-web/xs-search/url-max-length-client-side.md": "445ced9cf7d9679a8192761f3ab1973318f3141c",
     "src/pentesting-web/xss-cross-site-scripting/iframes-in-xss-and-csp.md": "bc33fd9d197fd66fec2a3cc5653a47125ed33030",
     "src/pentesting-web/xss-cross-site-scripting/js-hoisting.md": "4fa4479e715e6c331b7c324f083105e248b10f1d",
