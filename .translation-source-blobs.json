@@ -182,6 +182,7 @@
     "src/network-services-pentesting/pentesting-web/geonetwork.md": "15204bfa02508e42c08e8e789b7dbdd3e8477ce5",
     "src/network-services-pentesting/pentesting-web/h2-java-sql-database.md": "8976dd155d70efec126654efa0e7bbbbfabd4986",
     "src/network-services-pentesting/pentesting-web/moodle.md": "22e6633a9cd9e3ce7caacbb599c71563689d62ed",
+    "src/network-services-pentesting/pentesting-web/php-tricks-esp/README.md": "278f226acd07902e887c30fa4723014d2dac598f",
     "src/network-services-pentesting/pentesting-web/php-tricks-esp/php-ssrf.md": "26f7f6fbdbba9e303f97a97cd02cb59f9e27c19c",
     "src/network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-dl-function.md": "f83e3c81ed9b8280e87a466133531508ca5525c2",
     "src/network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/disable_functions-bypass-mod_cgi.md": "efbfa382ef94dfb3fec8f671b3c99bc7df9f98eb",
