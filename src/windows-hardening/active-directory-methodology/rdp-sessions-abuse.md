@@ -1,12 +1,12 @@
-# Missbrauch von RDP-Sitzungen
+# <span class="translation-source-anchor" id="rdp-sessions-abuse"></span>Missbrauch von RDP-Sitzungen
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## RDP Process Injection
+## <span class="translation-source-anchor" id="rdp-process-injection"></span>RDP-Prozessinjektion
 
-Wenn die **externe Gruppe** **RDP-Zugriff** auf einen **Computer** in der aktuellen Domäne hat, kann ein Angreifer, der diesen Computer kompromittiert, warten, bis sich ein Mitglied der Gruppe verbindet.
+Wenn die **externe Gruppe** **RDP-Zugriff** auf einen **Computer** in der aktuellen Domäne hat, kann ein Angreifer, der diesen Computer kompromittiert, darauf warten, dass sich ein Gruppenmitglied verbindet.
 
-Sobald sich der Benutzer über RDP verbindet, kann der **Angreifer in die Sitzung des Benutzers wechseln** und dessen Berechtigungen in der externen Domäne missbrauchen.
+Sobald sich der Benutzer über RDP verbindet, kann der **Angreifer in die Sitzung dieses Benutzers wechseln** und die Berechtigungen des Benutzers in der externen Domäne missbrauchen.
 
 ```bash
 # Supposing the group "External Users" has RDP access in the current domain
@@ -32,19 +32,19 @@ beacon> inject 4960 x64 tcp-local
 ## From that beacon you can just run powerview modules interacting with the external domain as that user
 ```
 
-Sieh dir **andere Möglichkeiten an, Sessions mit anderen Tools zu stehlen** [**auf dieser Seite.**](../../network-services-pentesting/pentesting-rdp.md#session-stealing)
+Weitere **Möglichkeiten zum Stehlen von Sitzungen mit anderen Tools finden Sie** [**auf dieser Seite.**](../../network-services-pentesting/pentesting-rdp.md#session-stealing)
 
-## Cross-Session Authentication Relay
+## <span class="translation-source-anchor" id="cross-session-authentication-relay"></span>Authentifizierungs-Relay zwischen Sitzungen
 
-Eine **aktive Konsolen- oder RDP-Session**, die einem anderen Domänenbenutzer gehört, ist ebenfalls ein möglicher Ansatzpunkt, wenn du auf demselben Host eine Shell mit geringeren Berechtigungen hast. Eine sitzungsübergreifende DCOM-Aktivierung kann dazu führen, dass sich ein geeigneter COM-Server in dieser interaktiven Session authentifiziert. Tools wie RemotePotato0 oder KrbRelay können diese Authentifizierung abfangen oder weiterleiten. Der angemeldete Benutzer muss kein Domänenadministrator sein: Ein eng begrenztes Verzeichnisrecht, etwa die Berechtigung, ein von gMSA verwaltetes Passwort auszulesen, kann für einen weiteren Pivot ausreichen.<sup>[[6]](#references)[[7]](#references)[[9]](#references)</sup>
+Eine **aktive Konsolen- oder RDP-Sitzung** eines Benutzers aus einer anderen Domäne ist ebenfalls ein Ansatzpunkt, wenn Sie auf demselben Host über eine Shell mit geringeren Berechtigungen verfügen. Eine sitzungsübergreifende DCOM-Aktivierung kann dazu führen, dass sich ein geeigneter COM-Server in dieser interaktiven Sitzung authentifiziert. Tools wie RemotePotato0 oder KrbRelay können diese Authentifizierung abfangen oder weiterleiten. Der angemeldete Benutzer muss kein Domänenadministrator sein: Ein eng begrenztes Verzeichnisrecht, etwa die Berechtigung zum Lesen eines von einer gMSA verwalteten Kennworts, kann für einen weiteren Wechsel ausreichen.<sup>[[6]](#references)[[7]](#references)[[9]](#references)</sup>
 
-Ermittle zunächst die Session-ID und Identität mit `query user`, `qwinsta` oder der vorhandenen winPEAS-Sitzungsübersicht. Betrachte sie als **mögliche Ansatzpunkte**, nicht als Beweis für einen möglichen Relay-Pfad. Die COM-Klasse, ihre Impersonation- und Authentifizierungsebenen, die Zugänglichkeit der Session, das Firewall-/OXID-Routing, der Schutz des Zielprotokolls und die effektiven Rechte des angemeldeten Principals spielen alle eine Rolle. KrbRelay dokumentiert sitzungsübergreifende Beispiele für LDAP, HTTP, SMB und NTLM, doch diese Pfade hängen von Version und Konfiguration ab. LDAP channel binding ist ein weiteres Relay-Hindernis auf der Zielseite. Das Projekt RemotePotato0 weist insbesondere darauf hin, dass sein ursprüngliches RPC-zu-LDAP-Exploit-Szenario 2022 behoben wurde. Schließe also nicht allein aus einer sichtbaren Session auf einen erfolgreichen LDAP-Relay.<sup>[[6]](#references)[[7]](#references)[[8]](#references)[[10]](#references)</sup>
+Ermitteln Sie zunächst die Sitzungs-ID und Identität mit `query user`, `qwinsta` oder der vorhandenen Sitzungsübersicht von winPEAS. Betrachten Sie diese als **Kandidaten**, nicht als Beweis für einen möglichen Relay-Pfad. Entscheidend sind die COM-Klasse, ihre Identitätswechsel- und Authentifizierungsstufen, die Zugänglichkeit der Sitzung, Firewall-/OXID-Routing, der Schutz des Zielprotokolls sowie die effektiven Rechte des angemeldeten Prinzipals. KrbRelay dokumentiert Beispiele für sitzungsübergreifendes LDAP, HTTP, SMB und NTLM, doch diese Pfade hängen von Version und Konfiguration ab. LDAP-Kanalbindung ist ein weiteres Relay-Hindernis auf der Zielseite. Insbesondere weist das RemotePotato0-Projekt darauf hin, dass sein ursprüngliches RPC-zu-LDAP-Angriffsszenario 2022 behoben wurde; Leiten Sie allein aus einer sichtbaren Sitzung nicht ab, dass ein LDAP-Relay erfolgreich ist.<sup>[[6]](#references)[[7]](#references)[[8]](#references)[[10]](#references)</sup>
 
 ## RDPInception
 
-Wenn sich ein Benutzer **per RDP mit einem Rechner verbindet**, auf dem ein **Angreifer** auf ihn **wartet**, kann der Angreifer **einen Beacon in die RDP-Session des Benutzers injizieren**. Wenn das **Opfer beim Zugriff per RDP sein Laufwerk eingebunden hat**, könnte der **Angreifer darauf zugreifen**.
+Wenn sich ein Benutzer per **RDP mit einem Computer verbindet** , auf dem ein **Angreifer** auf ihn **wartet** , kann der Angreifer einen **Beacon in die RDP-Sitzung des Benutzers einschleusen** . Wenn das **Opfer sein Laufwerk eingebunden hat** , während es sich per RDP verbindet, könnte der **Angreifer darauf zugreifen**.
 
-In diesem Fall könntest du einfach den **ursprünglichen Rechner des Opfers kompromittieren**, indem du eine **Backdoor** in den **Autostartordner** schreibst.
+In diesem Fall könnten Sie einfach den **ursprünglichen Computer des** **Opfers** **kompromittieren** , indem Sie eine **Hintertür** im **Autostartordner** ablegen.
 
 ```bash
 # Wait til someone logs in:
@@ -78,11 +78,11 @@ beacon> cd \\tsclient\c\Users\<username>\AppData\Roaming\Microsoft\Windows\Start
 beacon> upload C:\Payloads\pivot.exe
 ```
 
-## Shadow RDP
+## <span class="translation-source-anchor" id="shadow-rdp"></span>RDP-Schattenmodus
 
-Wenn du auf einem Host, auf dem das Opfer bereits eine **aktive RDP-Sitzung** hat, **local admin** bist, kannst du möglicherweise **diesen Desktop anzeigen/steuern, ohne das Passwort zu stehlen oder LSASS zu dumpen**.<sup>[[1]](#references)</sup>
+Wenn Sie auf einem Host, auf dem das Opfer bereits über eine **aktive RDP-Sitzung** verfügt, **lokaler Administrator** sind, können Sie möglicherweise **den Desktop anzeigen bzw. steuern, ohne das Kennwort zu stehlen oder LSASS auszulesen**.<sup>[[1]](#references)</sup>
 
-Dies hängt von der **Remote Desktop Services shadowing**-Richtlinie ab, die hier gespeichert ist:<sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
+Dies hängt von der Richtlinie für **die Schattensteuerung der Remotedesktopdienste** ab, die hier gespeichert ist:<sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
 
 ```text
 HKLM\Software\Policies\Microsoft\Windows NT\Terminal Services\Shadow
@@ -90,7 +90,7 @@ HKLM\Software\Policies\Microsoft\Windows NT\Terminal Services\Shadow
 
 Interessante Werte:
 
-- `0`: Deaktiviert
+- `0`: Disabled
 - `1`: `EnableInputNotify` (Steuerung, Zustimmung des Benutzers erforderlich)
 - `2`: `EnableInputNoNotify` (Steuerung, **keine Zustimmung des Benutzers**)
 - `3`: `EnableNoInputNotify` (nur Ansicht, Zustimmung des Benutzers erforderlich)
@@ -108,28 +108,28 @@ quser /server:<HOST>
 mstsc /v:<HOST> /shadow:<SESSION_ID> /control /noconsentprompt /prompt
 ```
 
-Dies ist besonders nützlich, wenn ein privilegierter Benutzer, der über RDP verbunden war, einen entsperrten Desktop, eine KeePass-Sitzung, eine MMC-Konsole, eine Browsersitzung oder eine Admin-Shell geöffnet gelassen hat.
+Dies ist besonders nützlich, wenn ein privilegierter Benutzer, der per RDP verbunden war, einen entsperrten Desktop, eine KeePass-Sitzung, eine MMC-Konsole, eine Browsersitzung oder eine Admin-Shell geöffnet zurückgelassen hat.
 
-## Scheduled Tasks As Logged-On User
+## <span class="translation-source-anchor" id="scheduled-tasks-as-logged-on-user"></span>Geplante Aufgaben als angemeldeter Benutzer
 
-Wenn du **local admin** bist und der Zielbenutzer **aktuell angemeldet** ist, kann der Task Scheduler Code **als dieser Benutzer ohne dessen Passwort starten**.<sup>[[1]](#references)</sup><sup>[[4]](#references)</sup>
+Wenn Sie **lokaler Administrator** sind und der Zielbenutzer **derzeit angemeldet** ist, kann die Aufgabenplanung Code **als dieser Benutzer starten, ohne dessen Kennwort zu benötigen**.<sup>[[1]](#references)</sup><sup>[[4]](#references)</sup>
 
-Dadurch wird die bestehende Anmeldesitzung des Opfers zu einer Ausführungsprimitive:
+Dadurch wird die bestehende Anmeldesitzung des Opfers zu einer Möglichkeit, Code auszuführen:
 
 ```cmd
 schtasks /create /S <HOST> /RU "<DOMAIN\\user>" /SC ONCE /ST 00:00 /TN "Updater" /TR "cmd.exe /c whoami > C:\\Windows\\Temp\\whoami.txt"
 schtasks /run /S <HOST> /TN "Updater"
 ```
 
-Hinweise:
+Notes:
 
-- Wenn der Benutzer **nicht angemeldet ist**, benötigt Windows normalerweise das Passwort, um eine Aufgabe zu erstellen, die als dieser Benutzer ausgeführt wird.
+- Wenn der Benutzer **nicht angemeldet** ist, verlangt Windows normalerweise das Kennwort, um eine Aufgabe zu erstellen, die als dieser Benutzer ausgeführt wird.
 - Wenn der Benutzer **angemeldet ist**, kann die Aufgabe den bestehenden Anmeldekontext wiederverwenden.
-- So lassen sich GUI-Aktionen ausführen oder Binärdateien innerhalb der Sitzung des Opfers starten, ohne LSASS anzufassen.
+- Auf diese Weise lassen sich GUI-Aktionen ausführen oder Binärdateien innerhalb der Sitzung des Opfers starten, ohne LSASS anzutasten.
 
-## Missbrauch von CredUI-Eingabeaufforderungen in der Sitzung des Opfers
+## <span class="translation-source-anchor" id="credui-prompt-abuse-from-the-victim-session"></span>Missbrauch von CredUI-Eingabeaufforderungen in der Sitzung des Opfers
 
-Sobald du **innerhalb des interaktiven Desktops des Opfers** Befehle ausführen kannst (zum Beispiel über **Shadow RDP** oder **eine als dieser Benutzer ausgeführte geplante Aufgabe**), kannst du mithilfe der CredUI-APIs eine **echte Windows-Anmeldeaufforderung** anzeigen und die vom Opfer eingegebenen Zugangsdaten abfangen.<sup>[[1]](#references)</sup>
+Sobald Sie **auf dem interaktiven Desktop des Opfers** Code ausführen können (beispielsweise über **Shadow RDP** oder **eine geplante Aufgabe, die als dieser Benutzer ausgeführt wird**), können Sie mithilfe der CredUI-APIs eine **echte Windows-Anmeldeaufforderung** anzeigen und die vom Opfer eingegebenen Anmeldedaten abfangen.<sup>[[1]](#references)</sup>
 
 Relevante APIs:
 
@@ -139,24 +139,24 @@ Relevante APIs:
 Typischer Ablauf:
 
 1. Eine Binärdatei in der Sitzung des Opfers starten.
-2. Eine Domänenauthentifizierungsaufforderung anzeigen, die dem aktuellen Domänenbranding entspricht.
+2. Eine Aufforderung zur Domänenauthentifizierung anzeigen, die dem Branding der aktuellen Domäne entspricht.
 3. Den zurückgegebenen Authentifizierungspuffer entpacken.
-4. Die angegebenen Zugangsdaten überprüfen und optional so lange erneut nachfragen, bis gültige Zugangsdaten eingegeben werden.
+4. Die angegebenen Anmeldedaten überprüfen und optional wiederholt zur Eingabe auffordern, bis gültige Anmeldedaten eingegeben werden.
 
-Das ist für **On-Host-Phishing** nützlich, da die Eingabeaufforderung von standardmäßigen Windows-APIs und nicht von einem gefälschten HTML-Formular dargestellt wird.
+Dies ist für **Phishing direkt auf dem Host** nützlich, da die Eingabeaufforderung von den standardmäßigen Windows-APIs und nicht von einem gefälschten HTML-Formular angezeigt wird.
 
-## Anfordern eines PFX im Kontext des Opfers
+## <span class="translation-source-anchor" id="requesting-a-pfx-in-the-victim-context"></span>Eine PFX-Datei im Kontext des Opfers anfordern
 
-Mit demselben **scheduled-task-as-user**-Primitive kann ein **Zertifikat/PFX als der angemeldete Benutzer** angefordert werden. Dieses Zertifikat kann später für die **AD-Authentifizierung** als dieser Benutzer verwendet werden, sodass kein Passwort gestohlen werden muss.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
+Dieselbe Möglichkeit, **eine geplante Aufgabe als Benutzer auszuführen** , lässt sich nutzen, um **ein Zertifikat/eine PFX-Datei als das angemeldete Opfer** anzufordern. Dieses Zertifikat kann später für die **AD-Authentifizierung** als dieser Benutzer verwendet werden, sodass kein Kennwort gestohlen werden muss.<sup>[[1]](#references)</sup><sup>[[5]](#references)</sup>
 
-Grob umrissener Ablauf:
+Ablauf auf hoher Ebene:
 
 1. **Lokale Administratorrechte** auf einem Host erlangen, an dem das Opfer angemeldet ist.
-2. Die Registrierungs-/Exportlogik mithilfe einer **geplanten Aufgabe** als Opfer ausführen.
-3. Das resultierende **PFX** exportieren.
-4. Das PFX für die PKINIT-/zertifikatbasierte AD-Authentifizierung verwenden.
+2. Die Logik für Registrierung und Export mithilfe einer **geplanten Aufgabe** als Opfer ausführen.
+3. Exportieren Sie die resultierende **PFX**.
+4. Verwenden Sie die PFX für PKINIT bzw. die AD-Authentifizierung auf Zertifikatbasis.
 
-Weitere Informationen zu nachfolgenden Angriffsmöglichkeiten findest du auf den AD CS-Seiten:
+Weitere Informationen zu nachfolgenden Angriffsmöglichkeiten finden Sie auf den Seiten zu AD CS:
 
 {{#ref}}
 ad-certificates/account-persistence.md
@@ -164,15 +164,15 @@ ad-certificates/account-persistence.md
 
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
-- [1] [SensePost - Von flachen Netzwerken zu gesperrten Domänen mit Tiering-Modellen](https://sensepost.com/blog/2026/from-flat-networks-to-locked-up-domains-with-tiering-models/)
-- [2] [Microsoft Learn – `mstsc`-Optionen für Shadow-Sitzungen](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc)
-- [3] [NetExec - Pull Request #465 zum Shadow-RDP-Plugin](https://github.com/Pennyw0rth/NetExec/pull/465)
-- [4] [NetExec - schtask_as-Modul](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/schtask_as.py)
-- [5] [NetExec - Pull Request #908 zum Anfordern eines PFX über eine geplante Aufgabe](https://github.com/Pennyw0rth/NetExec/pull/908)
-- [6] [RemotePotato0 - sitzungsübergreifende DCOM-Aktivierung und aktuelle Einschränkungen](https://github.com/antonioCoco/RemotePotato0)
-- [7] [KrbRelay - Beispiele für sitzungsübergreifendes Relay und CLSID-Anforderungen](https://github.com/cube0x0/KrbRelay)
-- [8] [Microsoft - Befehl „query session“](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/query-session)
-- [9] [Microsoft - Attribut ms-DS-GroupMSAMembership](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
-- [10] [Microsoft - LDAP Channel Binding und Relay-Schutz](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-channel-binding)
+- [1] [SensePost – Von flachen Netzwerken zu abgesicherten Domänen mit Tiering-Modellen](https://sensepost.com/blog/2026/from-flat-networks-to-locked-up-domains-with-tiering-models/)
+- [2] [Microsoft Learn – Optionen für `mstsc`-Schatten-Sitzungen](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mstsc)
+- [3] [NetExec – Shadow-RDP-Plugin-PR #465](https://github.com/Pennyw0rth/NetExec/pull/465)
+- [4] [NetExec – Modul schtask_as](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/schtask_as.py)
+- [5] [NetExec – PFX per geplanter Aufgabe anfordern, PR #908](https://github.com/Pennyw0rth/NetExec/pull/908)
+- [6] [RemotePotato0 – DCOM-Aktivierung sitzungsübergreifend und aktuelle Einschränkungen](https://github.com/antonioCoco/RemotePotato0)
+- [7] [KrbRelay – Beispiele für sitzungsübergreifende Relays und CLSID-Anforderungen](https://github.com/cube0x0/KrbRelay)
+- [8] [Microsoft – Befehl „query session“](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/query-session)
+- [9] [Microsoft – Attribut ms-DS-GroupMSAMembership](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
+- [10] [Microsoft – LDAP-Kanalbindung und Relay-Schutz](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-channel-binding)
 
 {{#include ../../banners/hacktricks-training.md}}
