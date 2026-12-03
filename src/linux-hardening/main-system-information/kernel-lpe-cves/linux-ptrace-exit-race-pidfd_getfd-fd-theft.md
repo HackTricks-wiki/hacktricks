@@ -1,92 +1,94 @@
-# Linux ptrace exit-race `pidfd_getfd()` FD theft
+# <span class="translation-source-anchor" id="linux-ptrace-exit-race-pidfd_getfd-fd-theft"></span>Linux-ptrace-Exit-Race: FD-Diebstahl mit `pidfd_getfd()`
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-Ein nützliches **Linux kernel privesc pattern** besteht darin, einen **ptrace authorization bug** in **file descriptor theft** aus einem privilegierten Prozess umzuwandeln.
+Ein nützliches **Linux-Kernel-Privesc-Muster** besteht darin, einen **Fehler bei der ptrace-Autorisierung** in den **Diebstahl von Dateideskriptoren** aus einem privilegierten Prozess umzuwandeln.
 
-Im Qualys-Fallbeispiel zu `__ptrace_may_access()` (CVE-2026-46333) führt der Angreifer einen Race gegen einen **privileged process, der beendet wird oder Credentials abgibt**, und verwendet `pidfd_getfd()`, um einen FD in den Angreiferprozess zu duplizieren.<sup>[[1]](#references)[[2]](#references)</sup>
+In der Qualys-Fallstudie zu `__ptrace_may_access()` (CVE-2026-46333) nutzt der Angreifer eine Race Condition mit einem **privilegierten Prozess aus, der gerade beendet wird oder seine Anmeldedaten ablegt** , und verwendet `pidfd_getfd()`, um einen FD in den Angreiferprozess zu duplizieren.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## Grundidee
+## <span class="translation-source-anchor" id="core-idea"></span>Grundidee
 
-`pidfd_getfd()` dupliziert einen File Descriptor aus einem anderen Prozess, prüft jedoch zuvor die ptrace-artigen Berechtigungen für das Ziel.<sup>[[3]](#references)</sup> Wenn diese Autorisierung während eines **teardown window** fälschlicherweise gewährt wird, kann ein unprivilegierter Angreifer Folgendes kopieren:
+`pidfd_getfd()` dupliziert einen Dateideskriptor aus einem anderen Prozess, prüft jedoch vorher die Berechtigungen nach Art von ptrace gegenüber dem Ziel.<sup>[[3]](#references)</sup> Wird diese Autorisierung während eines **Abbauzeitraums** fälschlicherweise erteilt, kann ein nicht privilegierter Angreifer Folgendes kopieren:
 
-- FDs für **sensitive files**, die bereits von einem privilegierten Helper geöffnet wurden
-- FDs für **authenticated IPC channels**, die bereits als root autorisiert sind
+- FDs für **vertrauliche Dateien** , die ein privilegierter Hilfsprozess bereits geöffnet hat
+- FDs für **authentifizierte IPC-Kanäle** , die bereits als Root autorisiert wurden
 
-Dadurch wird ein kernel-seitiger Autorisierungsfehler in ein sehr praktisches Userspace-Primitive umgewandelt.<sup>[[1]](#references)</sup>
+So wird aus einem Autorisierungsfehler im Kernel ein sehr praktisches Userspace-Primitiv.<sup>[[1]](#references)</sup>
 
-## Warum das Primitive gefährlich ist
+## <span class="translation-source-anchor" id="why-the-primitive-is-dangerous"></span>Warum dieses Primitiv gefährlich ist
 
-Der Angriff benötigt keinen Bug im privilegierten Helper selbst. Der Helper muss lediglich vorübergehend etwas Wertvolles geöffnet halten:
+Der Angriff benötigt **keinen** Fehler im privilegierten Hilfsprozess selbst. Der Hilfsprozess muss lediglich vorübergehend etwas Wertvolles offen halten:
 
 - `/etc/shadow`
 - `/etc/ssh/*_key`
-- eine privilegierte D-Bus- / systemd-Verbindung
-- jeden anderen bereits geöffneten Secret- oder autorisierten Channel
+- eine privilegierte D-Bus-/systemd-Verbindung
+- einen beliebigen anderen bereits geöffneten geheimen oder autorisierten Kanal
 
-Sobald der FD in den Angreiferprozess dupliziert wurde, verweist das Duplikat auf dieselbe Open File Description. Nachfolgende Lesevorgänge oder IPC-Anfragen verwenden daher den bereits geöffneten FD, anstatt den ursprünglichen Pfad erneut zu öffnen oder einen neuen Authentication Flow zu starten.<sup>[[2]](#references)[[3]](#references)</sup>
+Sobald der Duplikat-FD in den Angreiferprozess kopiert wurde, verweist er auf dieselbe offene Dateibeschreibung. Nachfolgende Lesevorgänge oder IPC-Anfragen verwenden daher den bereits geöffneten FD, anstatt den ursprünglichen Pfad erneut zu öffnen oder einen neuen Authentifizierungsvorgang zu starten.<sup>[[2]](#references)[[3]](#references)</sup>
 
-## Exploitation pattern
+## <span class="translation-source-anchor" id="exploitation-pattern"></span>Ausnutzungsmuster
 
-1. Identifiziere ein **setuid / setgid / file-capability binary** oder einen **root daemon**, der sensitive files öffnet oder nützliche IPC-Verbindungen offen hält.<sup>[[2]](#references)</sup>
-2. Stelle eine Beziehung her, die die relevanten ptrace policy checks für den Zielpfad erfüllt (zum Beispiel der **parent** eines gestarteten privilegierten Child-Prozesses unter permissiven YAMA-Einstellungen zu sein).<sup>[[2]](#references)[[4]](#references)</sup>
-3. Führe einen Race gegen den Prozess aus, während er sich **beendet**, **Credentials abgibt** oder anderweitig in einen Zustand übergeht, in dem ptrace access nicht mehr verfügbar sein sollte.<sup>[[2]](#references)</sup>
-4. Verwende `pidfd_open()` + `pidfd_getfd()`, um den Ziel-FD während des engen Autorisierungsfensters zu duplizieren.<sup>[[2]](#references)[[3]](#references)[[5]](#references)</sup>
-5. Verwende den gestohlenen FD aus dem unprivilegierten Kontext erneut.<sup>[[2]](#references)</sup>
-- Lies mit `read()` Secrets aus einem privilegierten File Descriptor
-- Sende Requests über einen gestohlenen authentifizierten IPC-Channel, um **root-side actions** auszulösen
+1. Finde eine **setuid-/setgid-Datei oder eine Datei mit Capabilities** oder einen **Root-Daemon** , der vertrauliche Dateien öffnet oder nützliche IPC-Verbindungen aufrechterhält.<sup>[[2]](#references)</sup>
+2. Stelle eine Beziehung her, die die relevanten ptrace-Richtlinienprüfungen für den Zielpfad erfüllt (beispielsweise als **Elternprozess** eines gestarteten privilegierten Kindprozesses bei großzügigen YAMA-Einstellungen).<sup>[[2]](#references)[[4]](#references)</sup>
+3. Nutze eine Race Condition mit dem Prozess aus, während er **beendet wird**, **Anmeldedaten ablegt** oder anderweitig in einen Zustand übergeht, in dem ptrace-Zugriff nicht mehr möglich sein sollte.<sup>[[2]](#references)</sup>
+4. Verwende `pidfd_open()` + `pidfd_getfd()`, um den Ziel-FD während des kurzen Autorisierungsfensters zu duplizieren.<sup>[[2]](#references)[[3]](#references)[[5]](#references)</sup>
+5. Verwende den gestohlenen FD aus dem nicht privilegierten Kontext erneut.<sup>[[2]](#references)</sup>
+   - Geheimnisse mit `read()` aus einem privilegierten Dateideskriptor lesen
+   - Anfragen über einen gestohlenen, authentifizierten IPC-Kanal senden, um **Aktionen auf Root-Seite** auszulösen
 
-Minimale Form des Primitives.<sup>[[1]](#references)[[3]](#references)[[5]](#references)</sup>
+Minimale Form des Primitivs.<sup>[[1]](#references)[[3]](#references)[[5]](#references)</sup>
+
 ```c
 int p = pidfd_open(victim_pid, 0);
 int stolen = pidfd_getfd(p, victim_fd, 0);
 /* use stolen with read()/write()/sendmsg()/ioctl() depending on target */
 ```
-## Praktische Ziele für ein Audit
 
-Priorisiere Binaries und Daemons, die, selbst kurzzeitig, eines dieser Dinge tun:<sup>[[1]](#references)[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="practical-targets-to-audit"></span>Praktische Ziele für ein Audit
 
-- root-only-Dateien öffnen, bevor Privilegübergänge abgeschlossen sind
-- sich mit dem **system bus** verbinden und einen bereits autorisierten Kanal offenhalten
-- privilegierte FDs über Helper-Grenzen hinweg übergeben
-- sicherheitsrelevante Arbeiten während des an `do_exit()` angrenzenden Teardowns ausführen
+Priorisiere Binärdateien und Daemons, die auch nur kurz eines der folgenden Dinge tun:<sup>[[1]](#references)[[2]](#references)</sup>
 
-Gute Kandidaten für die Suche:<sup>[[1]](#references)</sup>
+- rootbeschränkte Dateien öffnen, bevor Berechtigungsübergänge abgeschlossen sind
+- mit dem **Systembus** verbinden und einen bereits autorisierten Kanal beibehalten
+- privilegierte FDs über Helfergrenzen hinweg weitergeben
+- sicherheitskritische Arbeiten während des an `do_exit()` angrenzenden Abbaus ausführen
 
-- Helper für Passwort- / Account-Management
-- SSH-Helper
-- durch PolicyKit / D-Bus vermittelte Helper
-- root-Desktop-Daemons, die D-Bus-Methoden bereitstellen
+Vielversprechende Kandidaten:<sup>[[1]](#references)</sup>
 
-## YAMA als Exploit-Schranke
+- Helfer zur Passwort- und Kontoverwaltung
+- SSH-Helfer
+- durch PolicyKit / D-Bus vermittelte Helfer
+- root-Daemons für den Desktop, die D-Bus-Methoden bereitstellen
 
-`kernel.yama.ptrace_scope` ist eine wichtige praktische Schranke gegen ptrace-family-Abuse:<sup>[[3]](#references)[[4]](#references)</sup>
+## <span class="translation-source-anchor" id="yama-as-an-exploit-gate"></span>YAMA als Exploit-Schranke
 
-- `0`: klassisches Same-UID-ptrace-Verhalten
-- `1`: erlaubt typischerweise Tracing von Parent -> Child, wodurch einige öffentliche Exploit-Pfade erreichbar bleiben können
-- `2`: erfordert `CAP_SYS_PTRACE` für Attach-Zugriff und blockiert unprivilegierten `pidfd_getfd()`-Abuse in diesem Pfad
-- `3`: deaktiviert ptrace attach vollständig bis zum Reboot
+`kernel.yama.ptrace_scope` ist eine wichtige praktische Schranke für den Missbrauch der ptrace-Familie:<sup>[[3]](#references)[[4]](#references)</sup>
 
-Für diese Technik ist `ptrace_scope=2` eine starke **temporäre Mitigation**, da es den öffentlichen `pidfd_getfd()`-Exploitation-Pfad für unprivilegierte Benutzer mit `-EPERM` unterbricht.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
+- `0`: klassisches ptrace-Verhalten bei gleicher UID
+- `1`: ermöglicht typischerweise das Tracing vom Eltern- zum Kindprozess, wodurch einige öffentliche Exploit-Pfade erreichbar bleiben können
+- `2`: erfordert `CAP_SYS_PTRACE` für zugriffsartige Attach-Vorgänge und verhindert in diesem Pfad den unprivilegierten Missbrauch von `pidfd_getfd()`
+- `3`: deaktiviert ptrace-Attach vollständig bis zum Neustart
 
-## Ideen für Detection / Review
+Bei dieser Technik ist `ptrace_scope=2` eine wirksame **temporäre Abwehrmaßnahme** , da sie den öffentlichen Exploit-Pfad über `pidfd_getfd()` für unprivilegierte Benutzer mit `-EPERM` unterbricht.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-Beim Audit privilegierter Linux-Software sollte nach diesen Kombinationen gesucht werden:
+## <span class="translation-source-anchor" id="detection--review-ideas"></span>Ideen zur Erkennung / Überprüfung
 
-- **privilegierter Child-Prozess** + **vom Angreifer kontrollierter Parent**.<sup>[[2]](#references)[[4]](#references)</sup>
-- temporärer Zugriff auf **wertvolle geöffnete Dateien**
-- temporärer Zugriff auf **authentifizierte D-Bus-/systemd-Kanäle**.<sup>[[2]](#references)</sup>
-- Sicherheitsentscheidungen, die **ptrace-artige Autorisierung** außerhalb des klassischen `ptrace(2)` wiederverwenden
-- Kernel-APIs, die bestehende privilegierte FDs **duplizieren, erben oder erneut exportieren** können
+Achten Sie bei der Prüfung privilegierter Linux-Software auf folgende Kombinationen:
 
-Beim Audit des Kernels sollte jeder Pfad, der während des **Task-Teardowns** eine **ptrace-äquivalente Autorisierung** durchführt, als hohes Risiko behandelt werden, insbesondere wenn der Erfolg direkten Zugriff auf `task->files` oder andere bereits autorisierte Prozessressourcen ermöglicht.<sup>[[2]](#references)</sup>
+- **privilegierter Kindprozess** + **vom Angreifer kontrollierter Elternprozess**.<sup>[[2]](#references)[[4]](#references)</sup>
+- vorübergehender Zugriff auf **wichtige geöffnete Dateien**
+- vorübergehender Zugriff auf **authentifizierte D-Bus-/systemd-Kanäle**.<sup>[[2]](#references)</sup>
+- Sicherheitsentscheidungen, die die **ptrace-artige Autorisierung** außerhalb des klassischen `ptrace(2)` wiederverwenden
+- Kernel-APIs, die vorhandene privilegierte FDs **duplizieren, übernehmen oder erneut exportieren** können
+
+Behandeln Sie bei der Kernel-Prüfung jeden Pfad, der während des **Task-Abbaus** eine **ptrace-äquivalente Autorisierung** durchführt, als hohes Risiko – insbesondere, wenn ein Erfolg direkten Zugriff auf `task->files` oder andere bereits autorisierte Prozessressourcen ermöglicht.<sup>[[2]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
-- [1] [CVE-2026-46333: Lokale Root-Privilegieneskalation und Offenlegung von Credentials im ptrace-Pfad des Linux-Kernels (Qualys)](https://blog.qualys.com/vulnerabilities-threat-research/2026/05/20/cve-2026-46333-local-root-privilege-escalation-and-credential-disclosure-in-the-linux-kernel-ptrace-path)
-- [2] [Qualys-Beratung TXT](https://cdn2.qualys.com/advisory/2026/05/20/cve-2026-46333-ptrace.txt)
-- [3] [pidfd_getfd(2)-Handbuchseite](https://man7.org/linux/man-pages/man2/pidfd_getfd.2.html)
-- [4] [Dokumentation zum Linux-Kernel-Yama](https://www.kernel.org/doc/html/latest/admin-guide/LSM/Yama.html)
-- [5] [pidfd_open(2)-Handbuchseite](https://man7.org/linux/man-pages/man2/pidfd_open.2.html)
+- [1] [CVE-2026-46333: Lokale Root-Rechteausweitung und Offenlegung von Zugangsdaten im ptrace-Pfad des Linux-Kernels (Qualys)](https://blog.qualys.com/vulnerabilities-threat-research/2026/05/20/cve-2026-46333-local-root-privilege-escalation-and-credential-disclosure-in-the-linux-kernel-ptrace-path)
+- [2] [Qualys-Sicherheitshinweis (TXT)](https://cdn2.qualys.com/advisory/2026/05/20/cve-2026-46333-ptrace.txt)
+- [3] [Handbuchseite zu pidfd_getfd(2)](https://man7.org/linux/man-pages/man2/pidfd_getfd.2.html)
+- [4] [Dokumentation zu Yama im Linux-Kernel](https://www.kernel.org/doc/html/latest/admin-guide/LSM/Yama.html)
+- [5] [Handbuchseite zu pidfd_open(2)](https://man7.org/linux/man-pages/man2/pidfd_open.2.html)
 
 {{#include ../../../banners/hacktricks-training.md}}

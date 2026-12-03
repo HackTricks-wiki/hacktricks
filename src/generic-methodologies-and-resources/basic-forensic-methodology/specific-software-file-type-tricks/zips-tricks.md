@@ -1,38 +1,38 @@
-# ZIP-Tricks
+# <span class="translation-source-anchor" id="zips-tricks"></span>ZIP-Tricks
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-**Befehlszeilenwerkzeuge** zur Verwaltung von **ZIP-Dateien** sind für die Diagnose, Reparatur und das Knacken von ZIP-Dateien unverzichtbar. Hier sind einige wichtige Dienstprogramme:<sup>[[1]](#references)</sup>
+**Kommandozeilenprogramme** zur Verwaltung von **ZIP-Dateien** sind unverzichtbar, um ZIP-Dateien zu analysieren, zu reparieren und Passwörter zu knacken. Hier sind einige wichtige Dienstprogramme:<sup>[[1]](#references)</sup>
 
 - **`unzip`**: Zeigt, warum eine ZIP-Datei möglicherweise nicht entpackt werden kann.
-- **`zipdetails -v`**: Bietet eine detaillierte Analyse der Felder im ZIP-Dateiformat.<sup>[[3]](#references)</sup>
+- **`zipdetails -v`**: Bietet eine detaillierte Analyse der Felder des ZIP-Dateiformats.<sup>[[3]](#references)</sup>
 - **`zipinfo`**: Listet den Inhalt einer ZIP-Datei auf, ohne ihn zu extrahieren.
 - **`zip -F input.zip --out output.zip`** und **`zip -FF input.zip --out output.zip`**: Versuchen, beschädigte ZIP-Dateien zu reparieren.
-- **[fcrackzip](https://github.com/hyc/fcrackzip)**: Ein Tool für Wörterbuch- und Brute-Force-Angriffe auf ZIP-Passwörter; die Durchführbarkeit hängt vom Passwort-Suchraum ab.<sup>[[15]](#references)</sup>
+- **[fcrackzip](https://github.com/hyc/fcrackzip)**: Ein Tool für Wörterbuch- und Brute-Force-Angriffe auf ZIP-Passwörter; ob dies praktikabel ist, hängt vom Suchraum für das Passwort ab.<sup>[[15]](#references)</sup>
 
-Die [Spezifikation des Zip-Dateiformats](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT) enthält umfassende Details zur Struktur und zu den Standards von ZIP-Dateien.<sup>[[4]](#references)</sup>
+Die [Spezifikation des Zip-Dateiformats](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT) enthält umfassende Informationen zur Struktur und zu den Standards von ZIP-Dateien.<sup>[[4]](#references)</sup>
 
-Bei herkömmlichen passwortgeschützten ZIP-Dateien bleiben Dateinamen und Dateigrößen in der Regel sichtbar, anders als bei den von RAR und 7z unterstützten Header-Verschlüsselungsmodi. Ein ZipCrypto Known-Plaintext-Angriff gewinnt **interne Verschlüsselungsschlüssel** zurück, nicht unbedingt das ursprüngliche Passwort; die Schlüssel reichen aus, um Einträge zu entschlüsseln, die mit demselben Passwort verschlüsselt wurden.<sup>[[13]](#references)</sup> Für den Angriff werden bekannte Bytes des Datenstroms **vor der Verschlüsselung** benötigt: Bei einem gespeicherten Eintrag sind das die ursprünglichen Dateibytes, bei einem DEFLATE-Eintrag hingegen die komprimierten Bytes, wofür möglicherweise die exakte Komprimierungsausgabe reproduziert werden muss.<sup>[[13]](#references)[[14]](#references)</sup> Einen praktischen Ablauf findest du unter [Known plaintext ZIP attack](../../../generic-hacking/brute-force.md#known-plaintext-zip-attack). Hintergrund zur Kryptoanalyse findest du in [diesem Paper](https://math.ucr.edu/~mike/zipattacks.pdf) und in [dieser Schritt-für-Schritt-Anleitung](https://www.hackthissite.org/articles/read/793).<sup>[[11]](#references)[[12]](#references)</sup> Dieser ZipCrypto-Angriff funktioniert nicht bei AES-verschlüsselten ZIP-Einträgen.<sup>[[13]](#references)</sup>
+Bei herkömmlichen passwortgeschützten ZIP-Dateien bleiben Dateinamen und Dateigrößen im Allgemeinen sichtbar, anders als bei den von RAR und 7z unterstützten Modi zur Verschlüsselung von Headern. Ein ZipCrypto-Angriff mit bekanntem Klartext ermittelt **interne Verschlüsselungsschlüssel**, nicht unbedingt das ursprüngliche Passwort; die Schlüssel reichen aus, um Einträge zu entschlüsseln, die mit demselben Passwort verschlüsselt wurden.<sup>[[13]](#references)</sup> Der Angriff benötigt bekannte Bytes des Datenstroms **vor der Verschlüsselung**: Bei einem unkomprimierten Eintrag sind dies die ursprünglichen Dateibytes, bei einem DEFLATE-Eintrag dagegen die komprimierten Bytes, deren exakte Komprimierungsausgabe möglicherweise rekonstruiert werden muss.<sup>[[13]](#references)[[14]](#references)</sup> Einen praktischen Ablauf finden Sie unter [ZIP-Angriff mit bekanntem Klartext](../../../generic-hacking/brute-force.md#known-plaintext-zip-attack). Hintergrund zur Kryptoanalyse finden Sie in [dieser Arbeit](https://math.ucr.edu/~mike/zipattacks.pdf) und diesem [Leitfaden](https://www.hackthissite.org/articles/read/793).<sup>[[11]](#references)[[12]](#references)</sup> Dieser ZipCrypto- Angriff funktioniert nicht bei AES-verschlüsselten ZIP-Einträgen.<sup>[[13]](#references)</sup>
 
 ---
 
-## Anti-Reversing-Tricks in APKs mithilfe manipulierter ZIP-Header
+## <span class="translation-source-anchor" id="anti-reversing-tricks-in-apks-using-manipulated-zip-headers"></span>Anti-Reversing-Tricks in APKs mithilfe manipulierter ZIP-Header
 
-Moderne Android-Malware-Dropper nutzen fehlerhafte ZIP-Metadaten, um statische Tools (jadx/apktool/unzip) zu stören, während die APK auf dem Gerät installierbar bleibt. Die häufigsten Tricks sind:<sup>[[2]](#references)</sup>
+Moderne Android-Malware-Dropper verwenden fehlerhafte ZIP-Metadaten, um statische Tools (jadx/apktool/unzip) zu umgehen und gleichzeitig die Installation der APK auf dem Gerät zu ermöglichen. Die häufigsten Tricks sind:<sup>[[2]](#references)</sup>
 
-- Eine Verschlüsselung vortäuschen, indem das Bit 0 des ZIP General Purpose Bit Flag (GPBF) gesetzt wird
-- Große oder benutzerdefinierte Extra-Felder missbrauchen, um Parser zu verwirren
-- Namenskollisionen zwischen Dateien und Verzeichnissen ausnutzen, um echte Artefakte zu verbergen (z. B. ein Verzeichnis namens `classes.dex/` neben der echten `classes.dex`)
+- Vortäuschen einer Verschlüsselung durch Setzen von Bit 0 des ZIP-General-Purpose-Bit-Flags (GPBF)
+- Missbrauch großer oder benutzerdefinierter Extra-Felder, um Parser zu verwirren
+- Kollisionen zwischen Datei- und Verzeichnisnamen, um echte Artefakte zu verbergen (z. B. ein Verzeichnis namens `classes.dex/` neben der echten Datei `classes.dex`)
 
-### 1) Verschlüsselung vortäuschen (GPBF-Bit 0 gesetzt), ohne echte Kryptografie
+### <span class="translation-source-anchor" id="1-fake-encryption-gpbf-bit-0-set-without-real-crypto"></span>1) Verschlüsselung vortäuschen (GPBF-Bit 0 gesetzt), ohne tatsächlich zu verschlüsseln
 
-Symptome:
+Symptoms:
 - `jadx-gui` schlägt mit Fehlern wie den folgenden fehl:
   
   ```
   java.util.zip.ZipException: invalid CEN header (encrypted entry)
   ```
-- `unzip` fragt nach einem Passwort für zentrale APK-Dateien, obwohl eine gültige APK keine verschlüsselten `classes*.dex`-, `resources.arsc`- oder `AndroidManifest.xml`-Dateien enthalten kann:
+- `unzip` fordert für zentrale APK-Dateien ein Passwort an, obwohl eine gültige APK keine verschlüsselten Dateien `classes*.dex`, `resources.arsc` oder `AndroidManifest.xml` enthalten kann:
   
   ```bash
   unzip sample.apk
@@ -49,7 +49,7 @@ Erkennung mit zipdetails:
 zipdetails -v sample.apk | less
 ```
 
-Achten Sie auf das General Purpose Bit Flag in lokalen und zentralen Headern. Ein verräterischer Wert ist ein gesetztes Bit 0 (Verschlüsselung), selbst bei Core-Einträgen:
+Prüfen Sie das General-Purpose-Bit-Flag in den lokalen und zentralen Headern. Ein typischer Hinweis ist, dass Bit 0 (Verschlüsselung) auch bei zentralen Einträgen gesetzt ist:
 
 ```
 Extract Zip Spec      2D '4.5'
@@ -60,12 +60,12 @@ General Purpose Flag  0A09
   [Bit 11]  1 'Language Encoding'
 ```
 
-Heuristik: Wenn sich ein APK installieren lässt und auf dem Gerät läuft, zentrale Einträge für Tools jedoch „verschlüsselt“ erscheinen, wurde das GPBF manipuliert.
+Faustregel: Wenn sich ein APK auf dem Gerät installieren und ausführen lässt, Kerneinträge für Tools jedoch als „verschlüsselt“ erscheinen, wurde das GPBF manipuliert.
 
-Behebe dies, indem du Bit 0 des GPBF sowohl in den Local File Headers (LFH) als auch in den Central Directory (CD)-Einträgen löschst. Minimaler Byte-Patcher:
+Beheben lässt sich das, indem GPBF-Bit 0 sowohl in den lokalen Dateiköpfen (LFH) als auch in den Einträgen des zentralen Verzeichnisses (CD) gelöscht wird. Minimaler Byte-Patcher:
 
 <details>
-<summary>Minimaler Patcher zum Löschen des GPBF-Bits</summary>
+<summary>Minimaler Patcher zum Löschen von GPBF-Bit 0</summary>
 
 ```python
 # gpbf_clear.py – clear encryption bit (bit 0) in ZIP local+central headers
@@ -100,32 +100,32 @@ if __name__ == '__main__':
 
 </details>
 
-Verwendung:
+Usage:
 
 ```bash
 python3 gpbf_clear.py obfuscated.apk normalized.apk
 zipdetails -v normalized.apk | grep -A2 "General Purpose Flag"
 ```
 
-Nur Bit 0 sollte geändert werden: `0A09` wird beispielsweise zu `0A08`, nicht zu `0000`. Dieser minimale Patcher sucht in den Rohbytes nach Header-Signaturen. Signaturähnliche Bytes in Dateidaten können daher zu falschen Treffern führen. Arbeite mit einer Kopie und überprüfe die resultierende Eintragsliste und die Header, bevor du die Ausgabe verwendest.<sup>[[4]](#references)</sup>
+Nur Bit 0 sollte geändert werden: Beispielsweise wird `0A09` zu `0A08`, nicht zu `0000`. Dieser minimale Patcher sucht in den Rohbytes nach Header-Signaturen. Signaturähnliche Bytes in Dateidaten können daher zu falschen Treffern führen. Arbeiten Sie mit einer Kopie und überprüfen Sie die resultierende Eintragsliste und die Header, bevor Sie die Ausgabe verwenden.<sup>[[4]](#references)</sup>
 
-### 2) Große/benutzerdefinierte Extra-Felder, um Parser zu stören
+### <span class="translation-source-anchor" id="2-largecustom-extra-fields-to-break-parsers"></span>2) Große/benutzerdefinierte Extra-Felder, die Parser aus dem Tritt bringen
 
-Angreifer füllen Header mit übergroßen Extra-Feldern und ungewöhnlichen IDs, um Decompiler aus dem Tritt zu bringen. In freier Wildbahn können benutzerdefinierte Marker auftauchen (z. B. Zeichenfolgen wie `JADXBLOCK`), die darin eingebettet sind.
+Angreifer stopfen übergroße Extra-Felder und ungewöhnliche IDs in Header, um Dekomprimierer auszutricksen. In freier Wildbahn können dort eingebettete benutzerdefinierte Markierungen auftauchen (z. B. Zeichenfolgen wie `JADXBLOCK`).
 
-Untersuchung:
+Inspection:
 
 ```bash
 zipdetails -v sample.apk | sed -n '/Extra ID/,+4p' | head -n 50
 ```
 
-Beobachtete Beispiele: Unbekannte IDs wie `0xCAFE` („Java Executable“) oder `0x414A` („JA:“) mit großen Payloads.<sup>[[2]](#references)</sup>
+Beobachtete Beispiele: unbekannte IDs wie `0xCAFE` („Java Executable“) oder `0x414A` („JA:“) mit großen Nutzdaten.<sup>[[2]](#references)</sup>
 
 DFIR-Heuristiken:
-- Warnen, wenn Extra-Felder bei zentralen Einträgen (`classes*.dex`, `AndroidManifest.xml`, `resources.arsc`) ungewöhnlich groß sind.
+- Alarm auslösen, wenn Extra-Felder bei wichtigen Einträgen (`classes*.dex`, `AndroidManifest.xml`, `resources.arsc`) ungewöhnlich groß sind.
 - Unbekannte Extra-IDs bei diesen Einträgen als verdächtig einstufen.
 
-Praktische Gegenmaßnahme: Das Archiv neu erstellen (z. B. die extrahierten Dateien erneut zippen), um schädliche Extra-Felder zu entfernen. Falls Tools wegen einer gefälschten Verschlüsselung die Extraktion verweigern, zuerst wie oben beschrieben Bit 0 im GPBF löschen und anschließend neu verpacken:
+Praktische Gegenmaßnahme: Durch Neuerstellen des Archivs (z. B. erneutes ZIPpen extrahierter Dateien) werden schädliche Extra-Felder entfernt. Wenn Tools wegen einer vorgetäuschten Verschlüsselung die Extraktion verweigern, löschen Sie zunächst wie oben beschrieben GPBF-Bit 0 und packen Sie die Dateien anschließend neu:
 
 ```bash
 mkdir /tmp/apk
@@ -133,9 +133,9 @@ unzip -qq normalized.apk -d /tmp/apk
 (cd /tmp/apk && zip -qr ../clean.apk .)
 ```
 
-### 3) Datei-/Verzeichnisnamen-Kollisionen (echte Artefakte verbergen)
+### <span class="translation-source-anchor" id="3-filedirectory-name-collisions-hiding-real-artifacts"></span>3) Kollisionen zwischen Datei- und Verzeichnisnamen (Verbergen echter Artefakte)
 
-Ein ZIP kann sowohl eine Datei `X` als auch ein Verzeichnis `X/` enthalten. Einige Entpacker und Decompiler kommen damit durcheinander und können die echte Datei mit einem Verzeichniseintrag überlagern oder verbergen. Dies wurde bei Einträgen beobachtet, die mit zentralen APK-Namen wie `classes.dex` kollidieren.
+Ein ZIP-Archiv kann sowohl eine Datei `X` als auch ein Verzeichnis `X/` enthalten. Manche Entpacker und Dekomprimierer geraten dadurch durcheinander und können die echte Datei mit einem Verzeichniseintrag überlagern oder verbergen. Dies wurde bei Einträgen beobachtet, die mit wichtigen APK-Namen wie `classes.dex` kollidieren.
 
 Triage und sichere Extraktion:
 
@@ -150,7 +150,7 @@ unzip normalized.apk -d outdir
 # new name: unk_classes.dex
 ```
 
-Programmatische Erkennung nach dem Fix:
+Programmgesteuerte Erkennung nach der Behebung:
 
 ```python
 from zipfile import ZipFile
@@ -169,20 +169,20 @@ for base, variants in collisions.items():
         print('COLLISION', base, '->', variants)
 ```
 
-Blue-Team-Erkennungsideen:
-- APKs markieren, deren lokale Header Verschlüsselung kennzeichnen (GPBF-Bit 0 = 1), die sich aber installieren/ausführen lassen.
-- Große/unbekannte Extra-Felder bei zentralen Einträgen markieren (auf Marker wie `JADXBLOCK` achten).
-- Pfadkollisionen (`X` und `X/`) speziell bei `AndroidManifest.xml`, `resources.arsc`, `classes*.dex` markieren.
+Erkennungsideen für Blue Teams:
+- APKs markieren, deren lokale Header Verschlüsselung kennzeichnen (GPBF-Bit 0 = 1), die sich aber trotzdem installieren und ausführen lassen.
+- Große/unbekannte Extra-Felder bei wichtigen Einträgen markieren (auf Markierungen wie `JADXBLOCK` achten).
+- Pfadkollisionen (`X` und `X/`) speziell bei `AndroidManifest.xml`, `resources.arsc` und `classes*.dex` markieren.
 
 ---
 
-## Weitere schädliche ZIP-Tricks (2024–2026)
+## <span class="translation-source-anchor" id="other-malicious-zip-tricks-20242026"></span>Weitere schädliche ZIP-Tricks (2024–2026)
 
-### Verkettete zentrale Verzeichnisse (Umgehung durch mehrere EOCDs)
+### <span class="translation-source-anchor" id="concatenated-central-directories-multi-eocd-evasion"></span>Verkettete zentrale Verzeichnisse (Umgehung mit mehreren EOCDs)
 
-Bei einer Phishing-Kampagne im Jahr 2024 versendeten Angreifer einen einzelnen Blob, der tatsächlich aus **zwei verketteten ZIP-Dateien** bestand. Jede hatte ihren eigenen End-of-Central-Directory-Eintrag (EOCD) und ihr eigenes zentrales Verzeichnis. Verschiedene Entpacker lasen unterschiedliche Verzeichnisse (7-Zip das erste, WinRAR das letzte). So konnten Angreifer Payloads verbergen, die nur manche Tools anzeigten. Scanner, die nur ein Verzeichnis untersuchen, können das andere Archiv übersehen.<sup>[[5]](#references)[[6]](#references)</sup>
+Bei einer Phishing-Kampagne im Jahr 2024 verschickten Angreifer einen einzigen Datenblock, der tatsächlich aus **zwei aneinandergehängten ZIP-Dateien** bestand. Jede Datei hatte einen eigenen Datensatz für das Ende des zentralen Verzeichnisses (EOCD) und ein eigenes zentrales Verzeichnis. Verschiedene Entpackprogramme analysierten unterschiedliche Verzeichnisse (7-Zip las das erste, WinRAR dagegen das letzte). So konnten Angreifer Payloads verstecken, die nur von einigen Tools angezeigt wurden; Scanner, die nur ein Verzeichnis prüfen, können das andere Archiv übersehen.<sup>[[5]](#references)[[6]](#references)</sup>
 
-**Triage-Befehle**
+**Befehle für die Triage**
 
 ```bash
 # Count EOCD signatures
@@ -191,7 +191,7 @@ binwalk -R "PK\x05\x06" suspect.zip
 zipdetails --scan -v suspect.zip | grep -ni -A2 "end central"
 ```
 
-Wenn mehr als ein EOCD auftritt oder Warnungen zu „data after payload“ erscheinen, teilen Sie den Blob auf und untersuchen Sie jeden Teil:
+Wenn mehr als ein EOCD vorkommt oder Warnungen zu „Daten nach der Payload“ angezeigt werden, teilen Sie das Blob auf und untersuchen Sie die einzelnen Teile:
 
 ```bash
 # Recover the second archive from its first local-file-header offset.
@@ -202,9 +202,9 @@ dd if=suspect.zip bs=1 skip="$OFF" of=tail.zip
 7z l tail.zip   # list hidden content
 ```
 
-### Quoted-overlap / overlapping-entry bombs (non-recursive)
+### <span class="translation-source-anchor" id="quoted-overlap--overlapping-entry-bombs-non-recursive"></span>Bomben mit zitierten Überlappungen / überlappenden Einträgen (nicht rekursiv)
 
-Quoted-overlap-ZIP-Bombs erstellen einen winzigen **Kernel** (einen stark komprimierten DEFLATE-Block) und verwenden ihn in überlappenden Einträgen wieder. Full-overlap-Varianten verweisen mit mehreren Einträgen im zentralen Verzeichnis auf denselben lokalen Header, während Quoted-overlap-Varianten lokale Header in DEFLATE-Streams zitieren; die veröffentlichte Konstruktion erreicht ohne verschachtelte Archive ein Verhältnis von mehr als 28M:1.<sup>[[7]](#references)</sup>
+ZIP-Bomben mit zitierten Überlappungen erzeugen einen kleinen **Kernel** (einen stark komprimierten DEFLATE-Block) und verwenden ihn in überlappenden Einträgen wieder. Varianten mit vollständiger Überlappung verweisen mehrere Einträge im zentralen Verzeichnis auf einen lokalen Header, während Varianten mit zitierten Überlappungen lokale Header innerhalb von DEFLATE-Datenströmen zitieren; die veröffentlichte Konstruktion erreicht ein Verhältnis von mehr als 28M:1, ohne verschachtelte Archive zu verwenden.<sup>[[7]](#references)</sup>
 
 **Schnellerkennung (doppelte LFH-Offsets)**
 
@@ -223,21 +223,21 @@ while True:
     seen.add(rel); off = i+4
 ```
 
-**Handhabung**
-- Führe einen Trockenlauf durch: `zipdetails -v file.zip | grep -n "Local Header Offset"` und vergleiche die referenzierten Local-Header-Offsets und komprimierten Datenbereiche; doppelte Offsets weisen auf Varianten mit vollständiger Überlappung hin.<sup>[[7]](#references)[[8]](#references)</sup>
-- Begrenze vor dem Entpacken die akzeptierte Gesamtgröße nach dem Dekomprimieren und die Anzahl der Einträge mithilfe eines Parsers; `zipinfo -t file.zip` meldet die Gesamtwerte, setzt aber keine Sicherheitsgrenzen durch.<sup>[[8]](#references)</sup>
-- Wenn du entpacken musst, tue dies in einer cgroup/VM mit CPU- und Festplattenlimits (um Abstürze durch unbeschränkte Dekomprimierung zu vermeiden).<sup>[[8]](#references)</sup>
+**Maßnahmen**
+- Führen Sie einen Probelauf durch: `zipdetails -v file.zip | grep -n "Local Header Offset"` und vergleichen Sie die referenzierten Offsets der lokalen Header sowie die Bereiche der komprimierten Daten; doppelte Offsets weisen auf Varianten mit vollständiger Überlappung hin.<sup>[[7]](#references)[[8]](#references)</sup>
+- Begrenzen Sie vor dem Entpacken mithilfe eines Parsers die zulässige Gesamtgröße der unkomprimierten Daten und die Anzahl der Einträge; `zipinfo -t file.zip` meldet zwar Gesamtwerte, setzt aber keine Sicherheitsgrenze durch.<sup>[[8]](#references)</sup>
+- Wenn Sie unbedingt entpacken müssen, tun Sie das in einer cgroup/VM mit CPU- und Speicherplatzbegrenzungen (und vermeiden Sie Abstürze durch unbegrenztes Dekomprimieren).<sup>[[8]](#references)</sup>
 
 ---
 
-### Verwirrung durch unterschiedliche Parser für Local Header und Central Directory
+### <span class="translation-source-anchor" id="local-header-vs-central-directory-parser-confusion"></span>Verwechslung zwischen Parsern lokaler Header und zentraler Verzeichnisse
 
-Aktuelle Forschung zu Parser-Differenzen hat gezeigt, dass Mehrdeutigkeiten in ZIP-Dateien auch in modernen Toolchains noch ausnutzbar sind. Die Grundidee ist einfach: Manche Software vertraut dem **Local File Header (LFH)**, während andere dem **Central Directory (CD)** vertrauen. Dadurch kann ein Archiv verschiedenen Tools unterschiedliche Dateinamen, Pfade, Kommentare, Offsets oder Eintragsmengen präsentieren.<sup>[[9]](#references)</sup>
+Jüngste Forschung zu Differenzial-Parsern hat gezeigt, dass sich Mehrdeutigkeiten im ZIP-Format auch in modernen Toolchains noch ausnutzen lassen. Die Grundidee ist einfach: Manche Software vertraut dem **Local File Header (LFH)** , andere dem **Central Directory (CD)**. Dadurch kann ein Archiv verschiedenen Tools unterschiedliche Dateinamen, Pfade, Kommentare, Offsets oder Eintragsmengen präsentieren.<sup>[[9]](#references)</sup>
 
 Praktische offensive Einsatzmöglichkeiten:
-- Sorge dafür, dass ein Upload-Filter, ein AV-Pre-Scan oder ein Paketvalidator eine harmlose Datei im CD sieht, während der Extraktor einen anderen LFH-Namen oder -Pfad berücksichtigt.
-- Nutze doppelte Namen, Einträge, die nur in einer der Strukturen vorkommen, oder mehrdeutige Unicode-Pfadmetadaten (zum Beispiel das Info-ZIP Unicode Path Extra Field `0x7075`), sodass verschiedene Parser unterschiedliche Verzeichnisstrukturen rekonstruieren.
-- Kombiniere dies mit Path Traversal, um eine „harmlose“ Archivansicht beim Entpacken in eine Schreibmöglichkeit zu verwandeln. Informationen zur Seite des Entpackens findest du unter [Archive Extraction Path Traversal](../../../generic-hacking/archive-extraction-path-traversal.md).
+- Lassen Sie einen Upload-Filter, eine AV-Vorprüfung oder einen Paketvalidator im CD eine harmlose Datei erkennen, während das Entpackprogramm einen anderen Namen oder Pfad aus dem LFH übernimmt.
+- Nutzen Sie doppelte Namen, Einträge, die nur in einer der Strukturen vorkommen, oder mehrdeutige Unicode-Pfadmetadaten (zum Beispiel das Info-ZIP-Unicode-Path-Extra-Field `0x7075`), sodass verschiedene Parser unterschiedliche Verzeichnisstrukturen rekonstruieren.
+- Kombinieren Sie dies mit Path Traversal, um eine „harmlose“ Archivansicht beim Entpacken in eine Schreibmöglichkeit zu verwandeln. Informationen zur Seite des Entpackens finden Sie unter [Path Traversal beim Entpacken von Archiven](../../../generic-hacking/archive-extraction-path-traversal.md).
 
 DFIR-Triage:
 
@@ -261,19 +261,19 @@ while (i := b.find(b'PK\x01\x02', i)) != -1:
     i += 4
 ```
 
-Ergänze es mit:
+Ergänzen Sie die Analyse durch:
 
 ```bash
 zipdetails -v suspect.zip | less
 zipinfo -v suspect.zip | grep -E "file name|offset|comment"
 ```
 
-Heuristiken:
-- Bei sicherheitssensibler Verarbeitung Archive mit abweichenden LFH/CD-Namen, doppelten Dateinamen, mehreren EOCD-Einträgen oder nach dem letzten EOCD-Eintrag folgenden Bytes ablehnen oder isolieren.<sup>[[9]](#references)[[10]](#references)</sup>
-- ZIP-Dateien mit ungewöhnlichen Unicode-Pfad-Extra-Feldern oder inkonsistenten Kommentaren als verdächtig behandeln, wenn verschiedene Tools beim extrahierten Verzeichnisbaum zu unterschiedlichen Ergebnissen kommen.<sup>[[4]](#references)[[9]](#references)</sup>
-- Wenn die Analyse wichtiger ist als der Erhalt der ursprünglichen Bytes, das Archiv nach dem Entpacken in einer Sandbox mit einem strikten Parser neu packen und die resultierende Dateiliste mit den ursprünglichen Metadaten vergleichen.
+Heuristics:
+- Weisen Sie bei sicherheitskritischer Aufnahme Archive mit abweichenden LFH-/CD-Namen, doppelten Dateinamen, mehreren EOCD-Datensätzen oder nach dem letzten EOCD verbleibenden Bytes zurück oder isolieren Sie sie.<sup>[[9]](#references)[[10]](#references)</sup>
+- Behandeln Sie ZIP-Dateien mit ungewöhnlichen Unicode-Pfad-Extra-Feldern oder widersprüchlichen Kommentaren als verdächtig, wenn verschiedene Tools beim entpackten Verzeichnisbaum zu unterschiedlichen Ergebnissen kommen.<sup>[[4]](#references)[[9]](#references)</sup>
+- Wenn die Analyse wichtiger ist als der Erhalt der ursprünglichen Bytes, packen Sie das Archiv nach dem Entpacken in einer Sandbox mit einem strengen Parser neu und vergleichen Sie die resultierende Dateiliste mit den ursprünglichen Metadaten.
 
-Das ist nicht nur für Paket-Ökosysteme relevant: Dieselbe Art von Mehrdeutigkeit kann Payloads vor Mail-Gateways, statischen Scannern und benutzerdefinierten Verarbeitungspipelines verbergen, die einen Blick auf den ZIP-Inhalt werfen, bevor ein anderer Entpacker das Archiv verarbeitet.<sup>[[9]](#references)</sup>
+Das ist auch außerhalb von Paketökosystemen relevant: Dieselbe Art von Mehrdeutigkeit kann Payloads vor Mail-Gateways, statischen Scannern und benutzerdefinierten Verarbeitungspipelines verbergen, die ZIP-Inhalte nur kurz „prüfen“, bevor ein anderes Entpackprogramm das Archiv verarbeitet.<sup>[[9]](#references)</sup>
 
 ---
 
@@ -283,19 +283,19 @@ Das ist nicht nur für Paket-Ökosysteme relevant: Dieselbe Art von Mehrdeutigke
 
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
-- [1] [CTF-Forensik-Feldhandbuch (Mike's Blog, CTF-Kategorie)](https://michael-myers.github.io/blog/categories/ctf/)
+- [1] [CTF-Forensik-Leitfaden (Mikes Blog, CTF-Kategorie)](https://michael-myers.github.io/blog/categories/ctf/)
 - [2] [GodFather – Teil 1 – Ein mehrstufiger Dropper (APK-ZIP-Anti-Reversing)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)
 - [3] [zipdetails (IO::Compress-Skript)](https://metacpan.org/dist/IO-Compress/view/bin/zipdetails)
-- [4] [ZIP-Dateiformatspezifikation (PKWARE APPNOTE.TXT)](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT)
-- [5] [Flexible Struktur von ZIP-Archiven ausgenutzt, um Malware unentdeckt zu verbergen (Perception Point)](https://perception-point.io/news/flexible-structure-of-zip-archives-exploited-to-hide-malware-undetected/)
-- [6] [Hacker verstecken Malware in einem neuen ZIP-Dateiangriff – verkettete ZIP-Zentralverzeichnisse](https://www.tomshardware.com/tech-industry/cyber-security/hackers-bury-malware-in-new-zip-file-attack-combining-multiple-zips-into-one-bypasses-antivirus-protections)
+- [4] [Spezifikation des ZIP-Dateiformats (PKWARE APPNOTE.TXT)](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT)
+- [5] [Flexible Struktur von ZIP-Archiven wird ausgenutzt, um Malware unentdeckt zu verstecken (Perception Point)](https://perception-point.io/news/flexible-structure-of-zip-archives-exploited-to-hide-malware-undetected/)
+- [6] [Hacker verstecken Malware in neuem ZIP-Dateiangriff – verkettete zentrale ZIP-Verzeichnisse](https://www.tomshardware.com/tech-industry/cyber-security/hackers-bury-malware-in-new-zip-file-attack-combining-multiple-zips-into-one-bypasses-antivirus-protections)
 - [7] [Eine bessere ZIP-Bombe (David Fifield, USENIX WOOT 2019)](https://www.usenix.org/system/files/woot19-paper_fifield_0.pdf)
-- [8] [ZIP-Bomben verstehen: überlappende/überlappend zitierte Kernel-Konstruktion](https://ubos.tech/news/understanding-zip-bombs-construction-risks-and-mitigation-2/)
-- [9] [Mein ZIP ist nicht dein ZIP: Semantische Lücken zwischen ZIP-Parsern identifizieren und ausnutzen (USENIX Security 2025)](https://www.usenix.org/conference/usenixsecurity25/presentation/you)
-- [10] [Angriffe durch ZIP-Parser-Verwirrung bei Python-Paketinstallern verhindern](https://blog.pypi.org/posts/2025-08-07-wheel-archive-confusion-attacks/)
+- [8] [ZIP-Bomben verstehen: Konstruktion überlappender/„quoted-overlap“-Kernel](https://ubos.tech/news/understanding-zip-bombs-construction-risks-and-mitigation-2/)
+- [9] [Mein ZIP ist nicht dein ZIP: Semantische Lücken zwischen ZIP-Parsern erkennen und ausnutzen (USENIX Security 2025)](https://www.usenix.org/conference/usenixsecurity25/presentation/you)
+- [10] [Angriffe durch Verwirrung von ZIP-Parsern bei Python-Paketinstallationsprogrammen verhindern](https://blog.pypi.org/posts/2025-08-07-wheel-archive-confusion-attacks/)
 - [11] [ZIP-Angriffe mit reduziertem Klartextwissen (Michael Stay, AccessData Corporation)](https://math.ucr.edu/~mike/zipattacks.pdf)
-- [12] [Hack This Site: Realistische Webmission, Level 15 (ZIP-Angriff mit bekanntem Klartext)](https://www.hackthissite.org/articles/read/793)
-- [13] [bkcrack-Verwendung](https://github.com/kimci86/bkcrack/blob/master/readme.md)
-- [14] [bkcrack-Tutorial zu bekanntem Klartext](https://github.com/kimci86/bkcrack/blob/master/example/tutorial.md)
+- [12] [Hack This Site: Realistische Web-Mission, Level 15 (ZIP-Angriff mit bekanntem Klartext)](https://www.hackthissite.org/articles/read/793)
+- [13] [Verwendung von bkcrack](https://github.com/kimci86/bkcrack/blob/master/readme.md)
+- [14] [Tutorial zu bkcrack mit bekanntem Klartext](https://github.com/kimci86/bkcrack/blob/master/example/tutorial.md)
 - [15] [fcrackzip-Repository](https://github.com/hyc/fcrackzip)
 {{#include ../../../banners/hacktricks-training.md}}

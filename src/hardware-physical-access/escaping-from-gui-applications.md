@@ -1,66 +1,66 @@
-# Aus KIOSKs ausbrechen
+# <span class="translation-source-anchor" id="escaping-from-kiosks"></span>Aus KIOSKs ausbrechen
 
 {{#include ../banners/hacktricks-training.md}}
 
 ---
 
-## Physisches Gerät überprüfen
+## <span class="translation-source-anchor" id="check-physical-device"></span>Physisches Gerät überprüfen
 
-| Komponente    | Aktion                                                               |
-| ------------- | -------------------------------------------------------------------- |
-| Power button  | Das Aus- und Einschalten des Geräts kann den Startbildschirm anzeigen |
-| Power cable   | Prüfen, ob das Gerät neu startet, wenn die Stromversorgung kurz unterbrochen wird |
-| USB ports     | Physische Tastatur mit weiteren Shortcuts anschließen                |
-| Ethernet      | Ein Network scan oder Sniffing kann weitere Exploitation ermöglichen  |
+| Komponente    | Aktion                                                             |
+| ------------ | ------------------------------------------------------------------ |
+| Ein-/Ausschalter | Das Aus- und Wiedereinschalten des Geräts kann den Startbildschirm anzeigen    |
+| Stromkabel  | Prüfen, ob das Gerät neu startet, wenn die Stromversorgung kurz unterbrochen wird |
+| USB-Anschlüsse    | Physische Tastatur mit weiteren Tastenkombinationen anschließen                      |
+| Ethernet     | Ein Netzwerkscan oder Sniffing kann weitere Angriffe ermöglichen           |
 
-## Auf mögliche Aktionen innerhalb der GUI-Anwendung prüfen
+## <span class="translation-source-anchor" id="check-for-possible-actions-inside-the-gui-application"></span>Mögliche Aktionen innerhalb der GUI-Anwendung überprüfen
 
-**Common Dialogs** sind Optionen zum **Speichern einer Datei**, **Öffnen einer Datei**, Auswählen einer Schriftart, einer Farbe usw. Die meisten davon **bieten eine vollständige Explorer-Funktionalität**. Das bedeutet, dass du auf Explorer-Funktionen zugreifen kannst, wenn du diese Optionen erreichen kannst:
+**Allgemeine Dialogfelder** sind Optionen wie **eine Datei speichern**, **eine Datei öffnen** oder eine Schriftart oder Farbe auswählen ... Die meisten davon **bieten den vollen Funktionsumfang des Explorers**. Das bedeutet, dass Sie auf die Funktionen des Explorers zugreifen können, wenn Sie diese Optionen aufrufen können:
 
-- Close/Close as
-- Open/Open with
-- Print
+- Schließen/Schließen unter
+- Öffnen/Öffnen mit
+- Drucken
 - Export/Import
-- Search
-- Scan
+- Suchen
+- Scannen
 
-Du solltest prüfen, ob du Folgendes kannst:
+Sie sollten prüfen, ob Sie Folgendes tun können:
 
-- Dateien ändern oder neue Dateien erstellen
-- Symbolic links erstellen
+- Dateien ändern oder neue erstellen
+- Symbolische Verknüpfungen erstellen
 - Zugriff auf eingeschränkte Bereiche erhalten
 - Andere Apps ausführen
 
-### Command Execution
+### <span class="translation-source-anchor" id="command-execution"></span>Befehlsausführung
 
-Vielleicht kannst du über die Option **`Open with`**\*\* eine Shell öffnen/ausführen.
+Vielleicht kannst du **mit einer Option `Open with`** eine Shell öffnen/ausführen.
 
 #### Windows
 
-Zum Beispiel _cmd.exe, command.com, Powershell/Powershell ISE, mmc.exe, at.exe, taskschd.msc..._ weitere Binaries, die zum Ausführen von Commands (und für unerwartete Aktionen) verwendet werden können, findest du hier: [https://lolbas-project.github.io/](https://lolbas-project.github.io)
+Hier findest du weitere Binärdateien, mit denen Befehle ausgeführt (und unerwartete Aktionen durchgeführt) werden können, zum Beispiel _cmd.exe, command.com, Powershell/Powershell ISE, mmc.exe, at.exe, taskschd.msc..._ : [https://lolbas-project.github.io/](https://lolbas-project.github.io)
 
 #### \*NIX \_\_
 
-_bash, sh, zsh..._ Mehr hier: [https://gtfobins.github.io/](https://gtfobins.github.io)
+_bash, sh, zsh..._ Mehr dazu hier: [https://gtfobins.github.io/](https://gtfobins.github.io)
 
 ## Windows
 
-### Pfadbeschränkungen umgehen
+### <span class="translation-source-anchor" id="bypassing-path-restrictions"></span>Umgehen von Pfadbeschränkungen
 
-- **Environment variables**: Es gibt zahlreiche Environment variables, die auf bestimmte Pfade verweisen
-- **Other protocols**: _about:, data:, ftp:, file:, mailto:, news:, res:, telnet:, view-source:_
-- **Symbolic links**
-- **Shortcuts**: CTRL+N (neue Sitzung öffnen), CTRL+R (Commands ausführen), CTRL+SHIFT+ESC (Task Manager), Windows+E (Explorer öffnen), CTRL-B, CTRL-I (Favourites), CTRL-H (History), CTRL-L, CTRL-O (File/Open Dialog), CTRL-P (Print Dialog), CTRL-S (Save As)
-- Verstecktes Administrative menu: CTRL-ALT-F8, CTRL-ESC-F9
-- **Shell URIs**: _shell:Administrative Tools, shell:DocumentsLibrary, shell:Librariesshell:UserProfiles, shell:Personal, shell:SearchHomeFolder, shell:Systemshell:NetworkPlacesFolder, shell:SendTo, shell:UsersProfiles, shell:Common Administrative Tools, shell:MyComputerFolder, shell:InternetFolder_
-- **UNC paths**: Pfade zum Verbinden mit freigegebenen Ordnern. Du solltest versuchen, eine Verbindung mit C$ des lokalen Rechners herzustellen ("\\\127.0.0.1\c$\Windows\System32")
-- **More UNC paths:**
+- **Umgebungsvariablen**: Viele Umgebungsvariablen verweisen auf einen Pfad.
+- **Andere Protokolle**: _about:, data:, ftp:, file:, mailto:, news:, res:, telnet:, view-source:_
+- **Symbolische Links**
+- **Tastenkombinationen**: STRG+N (neue Sitzung öffnen), STRG+R (Befehle ausführen), STRG+UMSCHALT+ESC (Task-Manager), Windows+E (Explorer öffnen), STRG+B, STRG+I (Favoriten), STRG+H (Verlauf), STRG+L, STRG+O (Datei-/Öffnen-Dialog), STRG+P (Druckdialog), STRG+S (Speichern unter)
+  - Verstecktes Verwaltungsmenü: STRG+ALT+F8, STRG+ESC+F9
+- **Shell-URIs**: _shell:Administrative Tools, shell:DocumentsLibrary, shell:Librariesshell:UserProfiles, shell:Personal, shell:SearchHomeFolder, shell:Systemshell:NetworkPlacesFolder, shell:SendTo, shell:UsersProfiles, shell:Common Administrative Tools, shell:MyComputerFolder, shell:InternetFolder_
+- **UNC-Pfade**: Pfade zum Verbinden mit freigegebenen Ordnern. Du solltest versuchen, eine Verbindung mit C$ des lokalen Rechners herzustellen ("\\\127.0.0.1\c$\Windows\System32")
+  - **Weitere UNC-Pfade:**
 
 | UNC                       | UNC            | UNC                  |
 | ------------------------- | -------------- | -------------------- |
 | %ALLUSERSPROFILE%         | %APPDATA%      | %CommonProgramFiles% |
 | %COMMONPROGRAMFILES(x86)% | %COMPUTERNAME% | %COMSPEC%            |
-| %HOMEDRIVE%              | %HOMEPATH%     | %LOCALAPPDATA%       |
+| %HOMEDRIVE%               | %HOMEPATH%     | %LOCALAPPDATA%       |
 | %LOGONSERVER%             | %PATH%         | %PATHEXT%            |
 | %ProgramData%             | %ProgramFiles% | %ProgramFiles(x86)%  |
 | %PROMPT%                  | %PSModulePath% | %Public%             |
@@ -68,83 +68,85 @@ _bash, sh, zsh..._ Mehr hier: [https://gtfobins.github.io/](https://gtfobins.git
 | %TMP%                     | %USERDOMAIN%   | %USERNAME%           |
 | %USERPROFILE%             | %WINDIR%       |                      |
 
-### Restricted Desktop Breakouts (Citrix/RDS/VDI)
+### <span class="translation-source-anchor" id="restricted-desktop-breakouts-citrixrdsvdi"></span>Eingeschränkte Desktop-Ausbruchsmöglichkeiten (Citrix/RDS/VDI)
 
-- **Dialog-box pivoting**: Verwende *Open/Save/Print-to-file*-Dialoge als Explorer-lite. Versuche `*.*` / `*.exe` im Dateinamenfeld, klicke mit der rechten Maustaste auf Ordner, um **Open in new window** auszuwählen, und verwende **Properties → Open file location**, um die Navigation zu erweitern.<sup>[[1]](#references)</sup>
-- **Create execution paths from dialogs**: Erstelle eine neue Datei und benenne sie in `.CMD` oder `.BAT` um, oder erstelle einen Shortcut, der auf `%WINDIR%\System32` (oder ein bestimmtes Binary wie `%WINDIR%\System32\cmd.exe`) zeigt.
-- **Shell launch pivots**: Wenn du zu `cmd.exe` navigieren kannst, versuche, eine beliebige Datei per **drag-and-drop** darauf zu ziehen, um eine Eingabeaufforderung zu starten. Wenn der Task Manager erreichbar ist (`CTRL+SHIFT+ESC`), verwende **Run new task**.
-- **Task Scheduler bypass**: Wenn interaktive Shells blockiert sind, Scheduling aber erlaubt ist, erstelle eine Task, die `cmd.exe` ausführt (GUI `taskschd.msc` oder `schtasks.exe`).
-- **Weak allowlists**: Wenn die Ausführung anhand von **filename/extension** erlaubt ist, benenne deinen Payload in einen zulässigen Namen um. Wenn sie anhand eines **directory** erlaubt ist, kopiere den Payload in einen zulässigen Programmordner und führe ihn dort aus.
-- **Find writable staging paths**: Beginne mit `%TEMP%` und ermittle mit Sysinternals AccessChk beschreibbare Ordner.
+- **Navigation über Dialogfelder**: Verwenden Sie Dialogfelder zum *Öffnen/Speichern/Drucken in Datei* als abgespeckten Explorer. Geben Sie `*.*` / `*.exe` in das Dateinamensfeld ein, klicken Sie mit der rechten Maustaste auf Ordner, um **In neuem Fenster öffnen** zu wählen, und verwenden Sie **Eigenschaften → Dateispeicherort öffnen** , um die Navigation zu erweitern.<sup>[[1]](#references)</sup>
+- **Aus Dialogen Ausführungspfade erstellen**: Erstellen Sie eine neue Datei und benennen Sie sie in `.CMD` oder `.BAT` um, oder erstellen Sie eine Verknüpfung zu `%WINDIR%\System32` (oder zu einer bestimmten Binärdatei wie `%WINDIR%\System32\cmd.exe`).
+- **Umwege zum Starten der Shell**: Wenn Sie zu `cmd.exe` navigieren können, versuchen Sie, eine beliebige Datei per **Drag-and-drop** darauf zu ziehen, um eine Eingabeaufforderung zu starten. Wenn der Task-Manager erreichbar ist (`CTRL+SHIFT+ESC`), verwenden Sie **Neuen Task ausführen**.
+- **Umgehung über die Aufgabenplanung**: Wenn interaktive Shells blockiert sind, die Aufgabenplanung aber zulässig ist, erstellen Sie eine Aufgabe, die `cmd.exe` ausführt (GUI `taskschd.msc` oder `schtasks.exe`).
+- **Schwache Zulassungslisten**: Wenn die Ausführung anhand des **Dateinamens/der Dateierweiterung** erlaubt wird, benennen Sie Ihre Payload in einen zulässigen Namen um. Wenn sie anhand des **Verzeichnisses** erlaubt wird, kopieren Sie die Payload in einen zulässigen Programmordner und führen Sie sie dort aus.
+- **Beschreibbare Pfade für die Zwischenablage finden**: Beginnen Sie mit `%TEMP%` und ermitteln Sie mit Sysinternals AccessChk beschreibbare Ordner.
+
 ```cmd
 echo %TEMP%
 accesschk.exe -uwdqs Users c:\
 accesschk.exe -uwdqs "Authenticated Users" c:\
 ```
-- **Nächster Schritt**: Wenn du eine Shell erhältst, fahre mit der Windows-LPE-Checkliste fort:
+
+- **Nächster Schritt**: Wenn Sie eine Shell erhalten, wechseln Sie zur Windows-LPE-Checkliste:
 {{#ref}}
 ../windows-hardening/checklist-windows-privilege-escalation.md
 {{#endref}}
 
-### Deine Binaries herunterladen
+### <span class="translation-source-anchor" id="download-your-binaries"></span>Binärdateien herunterladen
 
-Console: [https://sourceforge.net/projects/console/](https://sourceforge.net/projects/console/)\
+Konsole: [https://sourceforge.net/projects/console/](https://sourceforge.net/projects/console/)\
 Explorer: [https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/](https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/)\
-Registry-Editor: [https://sourceforge.net/projects/uberregedit/](https://sourceforge.net/projects/uberregedit/)
+Registrierungs-Editor: [https://sourceforge.net/projects/uberregedit/](https://sourceforge.net/projects/uberregedit/)
 
-### Zugriff auf das Dateisystem über den Browser
+### <span class="translation-source-anchor" id="accessing-filesystem-from-the-browser"></span>Über den Browser auf das Dateisystem zugreifen
 
-| PATH                | PATH              | PATH               | PATH               |
+| PATH                | PATH              | PATH               | PATH                |
 | ------------------- | ----------------- | ------------------ | ------------------- |
-| File:/C:/windows    | File:/C:/windows/ | File:/C:/windows\\ | File:/C:\windows    |
-| File:/C:\windows\\  | File:/C:\windows/ | File://C:/windows  | File://C:/windows/  |
-| File://C:/windows\\ | File://C:\windows | File://C:\windows/ | File://C:\windows\\ |
+| File:/C:/windows    | File:/C:/windows/ | Datei:/C:/windows\\ | Datei:/C:\windows    |
+| Datei:/C:\windows\\  | Datei:/C:\windows/ | File://C:/windows  | File://C:/windows/  |
+| Datei://C:/windows\\ | Datei://C:\windows | Datei://C:\windows/ | Datei://C:\windows\\ |
 | C:/windows          | C:/windows/       | C:/windows\\       | C:\windows          |
 | C:\windows\\        | C:\windows/       | %WINDIR%           | %TMP%               |
 | %TEMP%              | %SYSTEMDRIVE%     | %SYSTEMROOT%       | %APPDATA%           |
 | %HOMEDRIVE%         | %HOMESHARE        |                    | <p><br></p>         |
 
-### Tastenkombinationen
+### <span class="translation-source-anchor" id="shortcuts"></span>Tastenkombinationen
 
-- Sticky Keys – SHIFT 5-mal drücken
-- Mouse Keys – SHIFT+ALT+NUMLOCK
-- Hoher Kontrast – SHIFT+ALT+PRINTSCN
-- Toggle Keys – NUMLOCK 5 Sekunden gedrückt halten
-- Filter Keys – rechte SHIFT-Taste 12 Sekunden gedrückt halten
+- Einrastfunktion – UMSCHALT 5-mal drücken
+- Maustasten – UMSCHALT+ALT+NUM
+- Hoher Kontrast – UMSCHALT+ALT+DRUCK
+- Statusanzeige – NUM 5 Sekunden lang gedrückt halten
+- Anschlagverzögerung – rechte UMSCHALTTASTE 12 Sekunden lang gedrückt halten
 - WINDOWS+F1 – Windows-Suche
 - WINDOWS+D – Desktop anzeigen
-- WINDOWS+E – Windows Explorer starten
+- WINDOWS+E – Windows-Explorer starten
 - WINDOWS+R – Ausführen
 - WINDOWS+U – Center für erleichterte Bedienung
 - WINDOWS+F – Suchen
-- SHIFT+F10 – Kontextmenü
-- CTRL+SHIFT+ESC – Task-Manager
-- CTRL+ALT+DEL – Startbildschirm bei neueren Windows-Versionen
+- UMSCHALT+F10 – Kontextmenü
+- STRG+UMSCHALT+ESC – Task-Manager
+- STRG+ALT+ENTF – Startbildschirm bei neueren Windows-Versionen
 - F1 – Hilfe F3 – Suchen
 - F6 – Adressleiste
-- F11 – Vollbild im Internet Explorer ein-/ausschalten
-- CTRL+H – Internet Explorer-Verlauf
-- CTRL+T – Internet Explorer – Neuer Tab
-- CTRL+N – Internet Explorer – Neue Seite
-- CTRL+O – Datei öffnen
-- CTRL+S – Speichern CTRL+N – Neues RDP / Citrix
+- F11 – Zwischen Vollbildmodus und Fenstermodus in Internet Explorer wechseln
+- STRG+H – Internet Explorer-Verlauf
+- STRG+T – Internet Explorer – Neuer Tab
+- STRG+N – Internet Explorer – Neue Seite
+- STRG+O – Datei öffnen
+- STRG+S – Speichern STRG+N – Neue RDP-/Citrix-Sitzung
 
-### Wischgesten
+### <span class="translation-source-anchor" id="swipes"></span>Wischgesten
 
-- Von der linken Seite nach rechts wischen, um alle geöffneten Windows anzuzeigen, die KIOSK-App zu minimieren und direkt auf das gesamte OS zuzugreifen;
-- Von der rechten Seite nach links wischen, um das Action Center zu öffnen, die KIOSK-App zu minimieren und direkt auf das gesamte OS zuzugreifen;
-- Vom oberen Rand nach innen wischen, um die Titelleiste einer im Vollbildmodus geöffneten App sichtbar zu machen;
+- Vom linken Rand nach rechts wischen, um alle geöffneten Windows anzuzeigen. Dabei wird die KIOSK-App minimiert und Sie erhalten direkten Zugriff auf das gesamte Betriebssystem;
+- Vom rechten Rand nach links wischen, um das Info-Center zu öffnen. Dabei wird die KIOSK-App minimiert und Sie erhalten direkten Zugriff auf das gesamte Betriebssystem;
+- Vom oberen Rand nach unten wischen, damit die Titelleiste einer im Vollbildmodus geöffneten App angezeigt wird;
 - Vom unteren Rand nach oben wischen, um die Taskleiste in einer Vollbild-App anzuzeigen.
 
 ### Internet-Explorer-Tricks
 
-#### „Image Toolbar“
+#### <span class="translation-source-anchor" id="image-toolbar"></span>„Bild-Symbolleiste“
 
-Dies ist eine Toolbar, die oben links am Bild erscheint, wenn darauf geklickt wird. Du kannst damit in Explorer speichern, drucken, per Mail versenden und „Meine Bilder“ öffnen. Der Kiosk muss Internet Explorer verwenden.
+Dies ist eine Symbolleiste, die beim Anklicken eines Bildes oben links angezeigt wird. Sie können damit das Bild speichern, drucken oder per E-Mail versenden sowie „Eigene Bilder“ im Explorer öffnen. Der Kiosk muss Internet Explorer verwenden.
 
-#### Shell Protocol
+#### <span class="translation-source-anchor" id="shell-protocol"></span>Shell-Protokoll
 
-Gib diese URLs ein, um eine Explorer-Ansicht zu erhalten:
+Geben Sie diese URLs ein, um eine Explorer-Ansicht aufzurufen:
 
 - `shell:Administrative Tools`
 - `shell:DocumentsLibrary`
@@ -163,138 +165,138 @@ Gib diese URLs ein, um eine Explorer-Ansicht zu erhalten:
 - `Shell:System`
 - `Shell:ControlPanelFolder`
 - `Shell:Windows`
-- `shell:::{21EC2020-3AEA-1069-A2DD-08002B30309D}` --> Control Panel
-- `shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}` --> My Computer
-- `shell:::{{208D2C60-3AEA-1069-A2D7-08002B30309D}}` --> My Network Places
+- `shell:::{21EC2020-3AEA-1069-A2DD-08002B30309D}` --> Systemsteuerung
+- `shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}` --> Arbeitsplatz
+- `shell:::{{208D2C60-3AEA-1069-A2D7-08002B30309D}}` --> Netzwerkumgebung
 - `shell:::{871C5380-42A0-1069-A2EA-08002B30309D}` --> Internet Explorer
 
-### Dateierweiterungen anzeigen
+### <span class="translation-source-anchor" id="show-file-extensions"></span>Dateierweiterungen anzeigen
 
-Auf dieser Seite findest du weitere Informationen: [https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)<sup>[[7]](#references)</sup>
+Weitere Informationen finden Sie auf dieser Seite: [https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)<sup>[[7]](#references)</sup>
 
-## Browser-Tricks
+## <span class="translation-source-anchor" id="browsers-tricks"></span>Browser-Tricks
 
-Backup-Versionen von iKat:
+iKat-Versionen sichern:
 
 [http://swin.es/k/](http://swin.es/k/)\
 [http://www.ikat.kronicd.net/](http://www.ikat.kronicd.net)
 
-Erstelle mit JavaScript einen allgemeinen Dialog und greife auf den File Explorer zu: `document.write('<input/type=file>')`<sup>[[2]](#references)</sup>\
+Einen gemeinsamen Dialog mit JavaScript erstellen und auf den Datei-Explorer zugreifen: `document.write('<input/type=file>')`<sup>[[2]](#references)</sup>\
 Quelle: https://medium.com/@Rend\_/give-me-a-browser-ill-give-you-a-shell-de19811defa0
 
 ## iPad
 
-### Gesten und Schaltflächen
+### <span class="translation-source-anchor" id="gestures-and-bottoms"></span>Gesten und Tasten
 
-- Mit vier (oder fünf) Fingern nach oben wischen / zweimal die Home-Taste drücken: Multitasking-Ansicht anzeigen und App wechseln
-- Mit vier oder fünf Fingern in eine beliebige Richtung wischen: Zur nächsten/vorherigen App wechseln
-- Mit fünf Fingern auf dem Bildschirm zusammenziehen / die Home-Taste berühren / mit einem Finger in einer schnellen Bewegung vom unteren Bildschirmrand nach oben wischen: Home aufrufen
-- Mit einem Finger 1–2 Zoll vom unteren Bildschirmrand nach oben wischen (langsam): Das Dock wird angezeigt
-- Mit einem Finger vom oberen Rand des Displays nach unten wischen: Benachrichtigungen anzeigen
-- Mit einem Finger von der oberen rechten Ecke des Bildschirms nach unten wischen: Kontrollzentrum des iPad Pro anzeigen
-- Mit einem Finger 1–2 Zoll vom linken Bildschirmrand nach rechts wischen: Heute-Ansicht anzeigen
-- Mit einem Finger schnell von der Mitte des Bildschirms nach rechts oder links wischen: Zur nächsten/vorherigen App wechseln
-- Die Ein-/**Aus**-/Sleep-Taste oben rechts am **iPad gedrückt halten +** den Schieberegler **Ausschalten** ganz nach rechts bewegen: Ausschalten
-- Die Ein-/**Aus**-/Sleep-Taste oben rechts am **iPad und die Home-Taste einige Sekunden gedrückt halten**: Ein erzwungenes vollständiges Ausschalten durchführen
-- Die Ein-/**Aus**-/Sleep-Taste oben rechts am **iPad und die Home-Taste kurz drücken**: Einen Screenshot aufnehmen, der unten links im Display eingeblendet wird. Drücke beide Tasten gleichzeitig nur sehr kurz, da ein mehrere Sekunden langes Gedrückthalten ein vollständiges Ausschalten erzwingt.<sup>[[3]](#references)</sup>
+- Mit vier (oder fünf) Fingern nach oben wischen / Home-Taste zweimal drücken: Multitasking-Ansicht anzeigen und App wechseln
+- Mit vier oder fünf Fingern in eine Richtung wischen: Zur nächsten/vorherigen App wechseln
+- Den Bildschirm mit fünf Fingern zusammenziehen / Home-Taste drücken / Mit einem Finger schnell vom unteren Bildschirmrand nach oben wischen: Zum Home-Bildschirm wechseln
+- Mit einem Finger langsam 2,5 bis 5 cm vom unteren Bildschirmrand nach oben wischen: Das Dock wird angezeigt
+- Mit einem Finger vom oberen Bildschirmrand nach unten wischen: Mitteilungen anzeigen
+- Mit einem Finger von der oberen rechten Bildschirmecke nach unten wischen: Das Kontrollzentrum des iPad Pro anzeigen
+- Mit einem Finger 2,5 bis 5 cm vom linken Bildschirmrand nach rechts wischen: Die Ansicht „Heute“ anzeigen
+- Mit einem Finger schnell von der Bildschirmmitte nach rechts oder links wischen: Zur nächsten/vorherigen App wechseln
+- Die Ein-/ **Ausschalt**-/Standby-Taste oben rechts am **iPad drücken und gedrückt halten** + den Schieberegler **Zum Ausschalten** ganz nach rechts ziehen: Ausschalten
+- Die Ein-/ **Ausschalt**-/Standby-Taste oben rechts am **iPad und die Home-Taste einige Sekunden lang drücken**: Erzwungenes Ausschalten
+- Die Ein-/ **Ausschalt**-/Standby-Taste oben rechts am **iPad und die Home-Taste kurz drücken**: Einen Screenshot aufnehmen, der unten links auf dem Bildschirm eingeblendet wird. Beide Tasten nur ganz kurz gleichzeitig drücken; hält man sie einige Sekunden lang gedrückt, wird ein erzwungenes Ausschalten durchgeführt.<sup>[[3]](#references)</sup>
 
-### Tastenkombinationen
+### <span class="translation-source-anchor" id="shortcuts-1"></span>Tastenkombinationen
 
-Du benötigst eine iPad-Tastatur oder einen USB-Tastaturadapter. Hier werden nur Tastenkombinationen angezeigt, die beim Verlassen der App helfen können.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
+Sie benötigen eine iPad-Tastatur oder einen USB-Tastaturadapter. Hier werden nur Tastenkombinationen angezeigt, mit denen Sie die Anwendung verlassen können.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-| Key | Name         |
+| Taste | Name         |
 | --- | ------------ |
-| ⌘   | Command      |
+| ⌘   | Befehl      |
 | ⌥   | Option (Alt) |
-| ⇧   | Shift        |
-| ↩   | Return       |
-| ⇥   | Tab          |
-| ^   | Control      |
-| ←   | Left Arrow   |
-| →   | Right Arrow  |
-| ↑   | Up Arrow     |
-| ↓   | Down Arrow   |
+| ⇧   | Umschalttaste        |
+| ↩   | Eingabetaste       |
+| ⇥   | Tabulatortaste          |
+| ^   | Strg      |
+| ←   | Pfeil nach links   |
+| →   | Pfeil nach rechts  |
+| ↑   | Pfeil nach oben     |
+| ↓   | Pfeil nach unten   |
 
-#### System-Tastenkombinationen
+#### <span class="translation-source-anchor" id="system-shortcuts"></span>Systemkurzbefehle
 
-Diese Tastenkombinationen gelten je nach Verwendung des iPad für Anzeige- und Soundeinstellungen.
+Diese Kurzbefehle gelten für die Anzeige- und Toneinstellungen, abhängig von der Verwendung des iPad.
 
-| Shortcut | Action                                                                         |
+| Kurzbefehl | Aktion                                                                         |
 | -------- | ------------------------------------------------------------------------------ |
-| F1       | Bildschirm abdunkeln                                                           |
-| F2       | Bildschirm aufhellen                                                           |
-| F7       | Einen Song zurück                                                              |
-| F8       | Wiedergabe/Pause                                                               |
-| F9       | Song überspringen                                                              |
-| F10      | Stummschalten                                                                  |
-| F11      | Lautstärke verringern                                                          |
-| F12      | Lautstärke erhöhen                                                             |
-| ⌘ Space  | Eine Liste der verfügbaren Sprachen anzeigen; zur Auswahl erneut die Leertaste drücken. |
+| F1       | Bildschirm abdunkeln                                                                    |
+| F2       | Bildschirm heller stellen                                                                |
+| F7       | Einen Titel zurück                                                                  |
+| F8       | Play/pause                                                                     |
+| F9       | Titel überspringen                                                                      |
+| F10      | Stummschalten                                                                           |
+| F11      | Lautstärke verringern                                                                |
+| F12      | Lautstärke erhöhen                                                                |
+| ⌘ Leertaste  | Zeigt eine Liste der verfügbaren Sprachen an. Tippe erneut auf die Leertaste, um eine Sprache auszuwählen. |
 
 #### iPad-Navigation
 
-| Shortcut                                           | Action                                                  |
+| Kurzbefehl                                           | Aktion                                                  |
 | -------------------------------------------------- | ------------------------------------------------------- |
-| ⌘H                                                 | Zu Home wechseln                                        |
-| ⌘⇧H (Command-Shift-H)                              | Zu Home wechseln                                        |
-| ⌘ (Space)                                          | Spotlight öffnen                                        |
-| ⌘⇥ (Command-Tab)                                   | Die zehn zuletzt verwendeten Apps auflisten             |
-| ⌘\~                                                | Zur letzten App wechseln                                |
-| ⌘⇧3 (Command-Shift-3)                              | Screenshot (wird unten links eingeblendet, um ihn zu speichern oder zu bearbeiten) |
-| ⌘⇧4                                                | Screenshot aufnehmen und im Editor öffnen               |
-| ⌘ gedrückt halten                                  | Liste der für die App verfügbaren Tastenkombinationen anzeigen |
-| ⌘⌥D (Command-Option/Alt-D)                         | Dock anzeigen                                           |
-| ^⌥H (Control-Option-H)                             | Home-Taste                                              |
-| ^⌥H H (Control-Option-H-H)                         | Multitasking-Leiste anzeigen                            |
-| ^⌥I (Control-Option-i)                             | Elementauswahl                                          |
-| Escape                                             | Zurück-Taste                                            |
-| → (Right arrow)                                    | Nächstes Element                                        |
-| ← (Left arrow)                                     | Vorheriges Element                                      |
-| ↑↓ (Up arrow, Down arrow)                          | Ausgewähltes Element gleichzeitig antippen              |
-| ⌥ ↓ (Option-Down arrow)                            | Nach unten scrollen                                     |
-| ⌥↑ (Option-Up arrow)                               | Nach oben scrollen                                      |
-| ⌥← or ⌥→ (Option-Left arrow or Option-Right arrow) | Nach links oder rechts scrollen                         |
-| ^⌥S (Control-Option-S)                             | VoiceOver-Sprachausgabe ein- oder ausschalten           |
-| ⌘⇧⇥ (Command-Shift-Tab)                            | Zur vorherigen App wechseln                             |
-| ⌘⇥ (Command-Tab)                                   | Zur ursprünglichen App zurückwechseln                  |
-| ←+→, then Option + ← or Option+→                   | Durch das Dock navigieren                               |
+| ⌘H                                                 | Zum Home-Bildschirm wechseln                                              |
+| ⌘⇧H (Befehl-Umschalt-H)                              | Zum Home-Bildschirm wechseln                                              |
+| ⌘ (Leertaste)                                          | Spotlight öffnen                                          |
+| ⌘⇥ (Befehl-Tabulatortaste)                                   | Liste der zehn zuletzt verwendeten Apps anzeigen                                 |
+| ⌘\~                                                | Zur letzten App wechseln                                       |
+| ⌘⇧3 (Befehl-Umschalt-3)                              | Bildschirmfoto (wird unten links eingeblendet, um es zu sichern oder damit zu interagieren) |
+| ⌘⇧4                                                | Bildschirmfoto aufnehmen und im Editor öffnen                    |
+| ⌘ gedrückt halten                                   | Liste der für die App verfügbaren Kurzbefehle                 |
+| ⌘⌥D (Befehl-Option/Alt-D)                         | Blendet das Dock ein                                      |
+| ^⌥H (Ctrl-Option-H)                             | Home-Taste                                             |
+| ^⌥H H (Control-Option-H-H)                         | Multitasking-Leiste anzeigen                                      |
+| ^⌥I (Control-Option-i)                             | Objektauswahl                                            |
+| Escape                                             | Zurück-Taste                                             |
+| → (Pfeil nach rechts)                                    | Nächstes Objekt                                               |
+| ← (Pfeil nach links)                                     | Vorheriges Objekt                                           |
+| ↑↓ (Pfeil nach oben, Pfeil nach unten)                          | Ausgewähltes Objekt gleichzeitig antippen                        |
+| ⌥ ↓ (Wahltaste–Pfeil nach unten)                            | Nach unten scrollen                                             |
+| ⌥↑ (Wahltaste-Pfeil nach oben)                               | Nach oben scrollen                                               |
+| ⌥← oder ⌥→ (Option-Links-Pfeil oder Option-Rechts-Pfeil) | Nach links oder rechts scrollen                                    |
+| ^⌥S (Control-Option-S)                             | VoiceOver-Sprachausgabe ein- oder ausschalten                         |
+| ⌘⇧⇥ (Befehl-Umschalt-Tab)                            | Zur vorherigen App wechseln                              |
+| ⌘⇥ (Command-Tab)                                   | Zur ursprünglichen App zurückwechseln                         |
+| ←+→, dann Option + ← oder Option+→                   | Im Dock navigieren                                   |
 
-#### Safari-Tastenkombinationen
+#### <span class="translation-source-anchor" id="safari-shortcuts"></span>Safari-Kurzbefehle
 
-| Shortcut                | Action                                           |
+| Kurzbefehl                | Aktion                                           |
 | ----------------------- | ------------------------------------------------ |
-| ⌘L (Command-L)          | Ort öffnen                                       |
-| ⌘T                      | Einen neuen Tab öffnen                            |
-| ⌘W                      | Aktuellen Tab schließen                           |
-| ⌘R                      | Aktuellen Tab aktualisieren                       |
-| ⌘.                      | Laden des aktuellen Tabs stoppen                  |
-| ^⇥                      | Zum nächsten Tab wechseln                         |
-| ^⇧⇥ (Control-Shift-Tab) | Zum vorherigen Tab wechseln                       |
-| ⌘L                      | Texteingabe-/URL-Feld zur Bearbeitung auswählen  |
-| ⌘⇧T (Command-Shift-T)   | Zuletzt geschlossenen Tab öffnen (mehrfach möglich) |
-| ⌘\[                     | Eine Seite im Browserverlauf zurückgehen          |
-| ⌘]                      | Eine Seite im Browserverlauf vorgehen             |
-| ⌘⇧R                     | Reader-Modus aktivieren                           |
+| ⌘L (Befehl-L)          | Ort öffnen                                    |
+| ⌘T                      | Neuen Tab öffnen                                   |
+| ⌘W                      | Aktuellen Tab schließen                            |
+| ⌘R                      | Aktuellen Tab aktualisieren                          |
+| ⌘.                      | Laden des aktuellen Tabs stoppen                     |
+| ^⇥                      | Zum nächsten Tab wechseln                           |
+| ^⇧⇥ (Control-Umschalt-Tab) | Zum vorherigen Tab wechseln                         |
+| ⌘L                      | Das Texteingabe-/URL-Feld auswählen, um es zu bearbeiten     |
+| ⌘⇧T (Befehl-Umschalt-T)   | Zuletzt geschlossenen Tab öffnen (mehrfach verwendbar) |
+| ⌘\[                     | Geht in deinem Browserverlauf eine Seite zurück      |
+| ⌘]                      | Geht in deinem Browserverlauf eine Seite vor   |
+| ⌘⇧R                     | Reader-Modus aktivieren                             |
 
-#### Mail-Tastenkombinationen
+#### <span class="translation-source-anchor" id="mail-shortcuts"></span>Mail-Tastenkombinationen
 
-| Shortcut                   | Action                       |
+| Tastenkombination                   | Aktion                       |
 | -------------------------- | ---------------------------- |
-| ⌘L                         | Ort öffnen                   |
-| ⌘T                         | Einen neuen Tab öffnen       |
-| ⌘W                         | Aktuellen Tab schließen      |
-| ⌘R                         | Aktuellen Tab aktualisieren  |
+| ⌘L                         | Ort öffnen                |
+| ⌘T                         | Neuen Tab öffnen               |
+| ⌘W                         | Aktuellen Tab schließen        |
+| ⌘R                         | Aktuellen Tab aktualisieren      |
 | ⌘.                         | Laden des aktuellen Tabs stoppen |
-| ⌘⌥F (Command-Option/Alt-F) | Im Postfach suchen           |
+| ⌘⌥F (Befehl-Wahltaste/Alt-F) | In Ihrem Postfach suchen       |
 
-## Referenzen
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
-- [1] [Breaking Out of Citrix and other Restricted Desktop Environments](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
-- [2] [Give me a browser, I'll give you a shell](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)
-- [3] [6 only-for-iPad gestures you need to know](https://www.macworld.com/article/2975857/6-only-for-ipad-gestures-you-need-to-know.html)
-- [4] [iPad shortcuts guide](https://www.tomsguide.com/us/ipad-shortcuts,news-18205.html)
-- [5] [Best iPad Keyboard Shortcuts](https://thesweetsetup.com/best-ipad-keyboard-shortcuts/)
-- [6] [iPad Keyboard Shortcuts](http://www.iphonehacks.com/2018/03/ipad-keyboard-shortcuts.html)
-- [7] [howtohaven.com - Show File Extensions In Windows Explorer](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)
+- [1] [Citrix und andere eingeschränkte Desktop-Umgebungen verlassen](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
+- [2] [Gib mir einen Browser, und ich gebe dir eine Shell](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)
+- [3] [6 nur für das iPad verfügbare Gesten, die Sie kennen sollten](https://www.macworld.com/article/2975857/6-only-for-ipad-gestures-you-need-to-know.html)
+- [4] [Anleitung zu iPad-Tastenkombinationen](https://www.tomsguide.com/us/ipad-shortcuts,news-18205.html)
+- [5] [Die besten iPad-Tastenkombinationen](https://thesweetsetup.com/best-ipad-keyboard-shortcuts/)
+- [6] [iPad-Tastenkombinationen](http://www.iphonehacks.com/2018/03/ipad-keyboard-shortcuts.html)
+- [7] [howtohaven.com – Dateinamenerweiterungen im Windows-Explorer anzeigen](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)
 
 {{#include ../banners/hacktricks-training.md}}

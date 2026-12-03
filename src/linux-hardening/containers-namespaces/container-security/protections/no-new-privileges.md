@@ -2,108 +2,123 @@
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-`no_new_privs` ist eine Kernel-Hardening-Funktion, die verhindert, dass ein Prozess über `execve()` weitere Privilegien erhält. In der Praxis bedeutet dies: Sobald das Flag gesetzt ist, gewährt das Ausführen einer setuid-Binärdatei, einer setgid-Binärdatei oder einer Datei mit Linux-Dateifunktionen keine zusätzlichen Privilegien über die bereits vorhandenen Prozessprivilegien hinaus. In containerisierten Umgebungen ist dies wichtig, da viele Privilege-Escalation-Chains darauf beruhen, eine ausführbare Datei innerhalb des Images zu finden, die beim Starten die Privilegien ändert.
+`no_new_privs` ist eine Kernel-Härtungsfunktion, die verhindert, dass ein Prozess über `execve()` zusätzliche Berechtigungen erlangt. In der Praxis bedeutet das: Sobald das Flag gesetzt ist, gewährt das Ausführen einer setuid-Binärdatei, einer setgid-Binärdatei oder einer Datei mit Linux-Dateifähigkeiten keine zusätzlichen Berechtigungen über die bereits vorhandenen hinaus. In containerisierten Umgebungen ist dies wichtig, da viele Rechteausweitungsketten darauf beruhen, in einem Image eine ausführbare Datei zu finden, die beim Start die Berechtigungen ändert.
 
-Aus defensiver Sicht ist `no_new_privs` kein Ersatz für Namespaces, seccomp oder das Entfernen von Capabilities. Es ist eine zusätzliche Schutzschicht. Sie blockiert eine bestimmte Klasse nachgelagerter Privilege Escalation, nachdem bereits Code Execution erreicht wurde. Dadurch ist sie besonders wertvoll in Umgebungen, in denen Images Helper-Binärdateien, Artefakte von Package-Managern oder Legacy-Tools enthalten, die bei einer teilweisen Kompromittierung andernfalls gefährlich wären.
+Aus defensiver Sicht ist `no_new_privs` kein Ersatz für Namespaces, seccomp oder das Entfernen von Capabilities. Es handelt sich um eine zusätzliche Schutzschicht. Sie verhindert eine bestimmte Klasse nachgelagerter Rechteausweitungen, nachdem bereits Code ausgeführt werden konnte. Dadurch ist die Funktion besonders wertvoll in Umgebungen, in denen Images Hilfsprogramme, Artefakte von Paketmanagern oder veraltete Werkzeuge enthalten, die in Verbindung mit einer teilweisen Kompromittierung andernfalls gefährlich wären.
 
-## Funktionsweise
+## <span class="translation-source-anchor" id="operation"></span>Funktionsweise
 
-Das diesem Verhalten zugrunde liegende Kernel-Flag ist `PR_SET_NO_NEW_PRIVS`. Sobald es für einen Prozess gesetzt wurde, können nachfolgende `execve()`-Aufrufe die Privilegien nicht erhöhen. Das wichtige Detail ist, dass der Prozess weiterhin Binärdateien ausführen kann; er kann diese Binärdateien lediglich nicht dazu verwenden, eine Privilege Boundary zu überschreiten, die der Kernel andernfalls berücksichtigen würde.<sup>[[1]](#references)</sup>
+Das dieser Funktion zugrunde liegende Kernel-Flag heißt `PR_SET_NO_NEW_PRIVS`. Sobald es für einen Prozess gesetzt ist, können spätere Aufrufe von `execve()` keine zusätzlichen Berechtigungen bewirken. Wichtig ist, dass der Prozess weiterhin Binärdateien ausführen kann; er kann diese lediglich nicht dazu nutzen, eine Berechtigungsgrenze zu überschreiten, die der Kernel andernfalls durchsetzen würde.<sup>[[1]](#references)</sup>
 
-Das Verhalten des Kernels wird außerdem **vererbt und ist irreversibel**: Sobald ein Task `no_new_privs` setzt, wird das Bit über `fork()`, `clone()` und `execve()` vererbt und kann später nicht zurückgesetzt werden.<sup>[[1]](#references)</sup> Das ist bei Assessments nützlich, da ein einzelnes `NoNewPrivs: 1` beim Container-Prozess normalerweise bedeutet, dass auch Nachkommen in diesem Modus bleiben sollten, sofern nicht ein vollständig anderer Prozessbaum untersucht wird.
+Das Kernel-Verhalten ist außerdem **vererbbar und unumkehrbar**: Sobald ein Task `no_new_privs` setzt, wird das Bit über `fork()`, `clone()` und `execve()` vererbt, und kann später nicht wieder aufgehoben werden.<sup>[[1]](#references)</sup> Bei Sicherheitsprüfungen bedeutet ein einzelnes `NoNewPrivs: 1` für den Containerprozess normalerweise, dass auch seine Nachkommen in diesem Modus bleiben sollten – es sei denn, Sie betrachten einen völlig anderen Prozessbaum.
 
-In Kubernetes-orientierten Umgebungen entspricht `allowPrivilegeEscalation: false` diesem Verhalten für den Container-Prozess.<sup>[[2]](#references)</sup> In Docker- und Podman-ähnlichen Runtimes wird das Äquivalent normalerweise explizit über eine Security-Option aktiviert. Auf der OCI-Ebene erscheint dasselbe Konzept als `process.noNewPrivileges`.
+In Kubernetes-orientierten Umgebungen setzt `allowPrivilegeEscalation: false` dieses Verhalten für den Containerprozess um.<sup>[[2]](#references)</sup> Bei Docker- und Podman-ähnlichen Laufzeitumgebungen wird das Äquivalent üblicherweise explizit über eine Sicherheitsoption aktiviert. Auf OCI-Ebene findet sich dasselbe Konzept unter `process.noNewPrivileges`.
 
-## Wichtige Besonderheiten
+## <span class="translation-source-anchor" id="important-nuances"></span>Wichtige Feinheiten
 
-`no_new_privs` blockiert den Privilege Gain **zum Zeitpunkt von `exec`**, nicht jede Privilegienänderung.<sup>[[1]](#references)</sup> Insbesondere gilt:
+`no_new_privs` verhindert einen Berechtigungsgewinn **beim Ausführen** , nicht aber jede Änderung von Berechtigungen.<sup>[[1]](#references)</sup> Insbesondere gilt:
 
 - setuid- und setgid-Übergänge funktionieren über `execve()` nicht mehr
-- File Capabilities werden bei `execve()` nicht zum Permitted Set hinzugefügt
-- LSMs wie AppArmor oder SELinux lockern ihre Einschränkungen nach `execve()` nicht
-- bereits vorhandene Privilegien bleiben weiterhin vorhanden
+- Datei-Capabilities erweitern bei `execve()` nicht mehr die erlaubte Menge
+- LSMs wie AppArmor oder SELinux lockern nach `execve()` keine Einschränkungen
+- bereits vorhandene Berechtigungen bleiben weiterhin bestehen
 
-Der letzte Punkt ist für den Betrieb wichtig. Wenn der Prozess bereits als root läuft, bereits über eine gefährliche Capability verfügt oder bereits Zugriff auf eine leistungsfähige Runtime-API oder ein beschreibbares Host-Mount hat, neutralisiert das Setzen von `no_new_privs` diese Angriffsflächen nicht. Es entfernt lediglich einen häufigen **nächsten Schritt** in einer Privilege-Escalation-Chain.
+Der letzte Punkt ist im Betrieb wichtig. Wenn der Prozess bereits als root läuft, schon über eine gefährliche Capability verfügt oder bereits Zugriff auf eine leistungsfähige Laufzeit-API oder einen beschreibbaren Host-Mount hat, neutralisiert das Setzen von `no_new_privs` diese Risiken nicht. Es verhindert lediglich einen häufigen **nächsten Schritt** in einer Rechteausweitungskette.
 
-Beachte außerdem, dass das Flag keine Privilegienänderungen blockiert, die nicht von `execve()` abhängen.<sup>[[1]](#references)</sup> Ein Task, der bereits über ausreichende Privilegien verfügt, kann beispielsweise weiterhin direkt `setuid(2)` aufrufen oder einen privilegierten File Descriptor über einen Unix-Socket erhalten. Deshalb sollte `no_new_privs` zusammen mit [seccomp](seccomp.md), Capability-Sets und der Namespace-Exposition betrachtet werden und nicht als eigenständige Lösung.
+Beachten Sie außerdem, dass das Flag keine Berechtigungsänderungen verhindert, die nicht von `execve()` abhängen.<sup>[[1]](#references)</sup> Beispielsweise kann ein Task, der bereits über ausreichende Berechtigungen verfügt, weiterhin direkt `setuid(2)` aufrufen oder über einen Unix-Socket einen privilegierten Dateideskriptor erhalten. Deshalb sollte `no_new_privs` gemeinsam mit [seccomp](seccomp.md), Capability-Sätzen und der Namespace-Angriffsfläche betrachtet werden und nicht als alleinige Lösung.
 
-## Lab
+## <span class="translation-source-anchor" id="lab"></span>Labor
 
-Untersuche den Status des aktuellen Prozesses:
+Aktuellen Prozessstatus prüfen:
+
 ```bash
 grep NoNewPrivs /proc/self/status
 ```
-Vergleiche das mit einem Container, bei dem die Runtime das Flag aktiviert:
+
+Vergleiche das mit einem Container, in dem die Laufzeitumgebung das Flag aktiviert:
+
 ```bash
 docker run --rm --security-opt no-new-privileges:true debian:stable-slim sh -c 'grep NoNewPrivs /proc/self/status'
 ```
-Bei einer gehärteten Workload sollte das Ergebnis `NoNewPrivs: 1` anzeigen.
 
-Sie können den tatsächlichen Effekt auch anhand einer setuid-Binärdatei demonstrieren:
+Bei einem gehärteten Workload sollte das Ergebnis `NoNewPrivs: 1` anzeigen.
+
+Du kannst die tatsächliche Wirkung auch an einer setuid-Binärdatei demonstrieren:
+
 ```bash
 docker run --rm debian:stable-slim sh -c 'apt-get update >/dev/null 2>&1 && apt-get install -y passwd >/dev/null 2>&1 && grep NoNewPrivs /proc/self/status && /bin/su -c id 2>/dev/null'
 docker run --rm --security-opt no-new-privileges:true debian:stable-slim sh -c 'apt-get update >/dev/null 2>&1 && apt-get install -y passwd >/dev/null 2>&1 && grep NoNewPrivs /proc/self/status && /bin/su -c id 2>/dev/null'
 ```
-Der Punkt des Vergleichs ist nicht, dass `su` universell ausnutzbar ist. Es geht darum, dass sich dasselbe Image sehr unterschiedlich verhalten kann, je nachdem, ob `execve()` weiterhin eine Privilege Boundary überschreiten darf.
 
-## Sicherheitsauswirkungen
+Bei dem Vergleich geht es nicht darum, dass `su` grundsätzlich ausnutzbar wäre. Es geht darum, dass sich dasselbe Image ganz unterschiedlich verhalten kann, je nachdem, ob `execve()` noch eine Privilegiengrenze überschreiten darf.
 
-Wenn `no_new_privs` fehlt, kann ein Foothold innerhalb des Containers möglicherweise weiterhin über setuid helpers oder Binaries mit File Capabilities erweitert werden. Wenn es gesetzt ist, werden diese Privilege Changes nach `exec` unterbunden. Der Effekt ist besonders relevant bei umfangreichen Base Images, die zahlreiche Utilities enthalten, die die Anwendung überhaupt nicht benötigt.
+## <span class="translation-source-anchor" id="security-impact"></span>Sicherheitsauswirkungen
 
-Außerdem gibt es eine wichtige Seccomp-Interaktion. Unprivilegierte Tasks müssen `no_new_privs` in der Regel setzen, bevor sie einen Seccomp Filter im Filter Mode installieren können.<sup>[[1]](#references)</sup> Das ist ein Grund, warum gehärtete Container häufig sowohl `Seccomp` als auch `NoNewPrivs` aktiviert anzeigen. Aus Sicht eines Angreifers bedeutet das Vorhandensein beider Einstellungen normalerweise, dass die Umgebung bewusst und nicht versehentlich konfiguriert wurde.
+Fehlt `no_new_privs`, kann ein Angreifer, der sich Zugang zum Container verschafft hat, seine Privilegien möglicherweise weiterhin über setuid-Hilfsprogramme oder Binärdateien mit Dateifähigkeiten erweitern. Ist es gesetzt, werden solche Privilegienänderungen nach einem exec-Aufruf verhindert. Besonders relevant ist dies bei umfangreichen Basis-Images, die viele Dienstprogramme enthalten, welche die Anwendung von vornherein gar nicht benötigt.
 
-## Fehlkonfigurationen
+Es gibt außerdem eine wichtige Wechselwirkung mit seccomp. Nicht privilegierte Aufgaben müssen in der Regel `no_new_privs` setzen, bevor sie einen seccomp-Filter im Filtermodus installieren können.<sup>[[1]](#references)</sup> Dies ist ein Grund dafür, dass gehärtete Container sowohl `Seccomp` als auch `NoNewPrivs` oft gemeinsam aktiviert haben. Aus Sicht eines Angreifers deutet das Vorhandensein beider Einstellungen meist darauf hin, dass die Umgebung bewusst und nicht zufällig konfiguriert wurde.
 
-Das häufigste Problem besteht schlicht darin, diese Einstellung in Umgebungen nicht zu aktivieren, in denen sie kompatibel wäre. In Kubernetes ist es oft ein operativer Standardfehler, `allowPrivilegeEscalation` aktiviert zu lassen. In Docker und Podman hat das Weglassen der entsprechenden Security Option denselben Effekt. Ein weiterer wiederkehrender Fehler besteht in der Annahme, dass Exec-Time Privilege Transitions automatisch irrelevant sind, nur weil ein Container „nicht privileged“ ist.
+## <span class="translation-source-anchor" id="misconfigurations"></span>Fehlkonfigurationen
 
-Eine subtilere Kubernetes-Falle besteht darin, dass `allowPrivilegeEscalation: false` nicht so berücksichtigt wird, wie viele erwarten, wenn der Container `privileged` ist oder über `CAP_SYS_ADMIN` verfügt. Die Kubernetes API dokumentiert, dass `allowPrivilegeEscalation` in diesen Fällen effektiv immer true ist.<sup>[[2]](#references)</sup> In der Praxis bedeutet dies, dass das Feld als ein Signal innerhalb der finalen Sicherheitslage betrachtet werden sollte und nicht als Garantie dafür, dass die Runtime letztlich `NoNewPrivs: 1` gesetzt hat.
+Das häufigste Problem besteht schlicht darin, die Sicherheitsmaßnahme in Umgebungen nicht zu aktivieren, in denen sie problemlos eingesetzt werden könnte. In Kubernetes ist es oft ein typischer betrieblicher Fehler, `allowPrivilegeEscalation` aktiviert zu lassen. Bei Docker und Podman hat das Weglassen der entsprechenden Sicherheitsoption denselben Effekt. Ein weiterer wiederkehrender Fehler ist die Annahme, dass Privilegienübergänge beim Ausführen von Programmen automatisch irrelevant seien, nur weil ein Container „nicht privilegiert“ ist.
 
-## Missbrauch
+Eine subtilere Kubernetes-Falle besteht darin, dass `allowPrivilegeEscalation: false` **nicht** so berücksichtigt wird, wie man es erwartet, wenn der Container `privileged` ist oder über `CAP_SYS_ADMIN` verfügt. Die Kubernetes-API dokumentiert, dass `allowPrivilegeEscalation` in diesen Fällen faktisch immer auf „true“ gesetzt ist.<sup>[[2]](#references)</sup> In der Praxis bedeutet das, dass dieses Feld als ein Indikator für den endgültigen Sicherheitsstatus betrachtet werden sollte, und nicht als Garantie dafür, dass die Laufzeitumgebung letztlich `NoNewPrivs: 1` gesetzt hat.
 
-Wenn `no_new_privs` nicht gesetzt ist, lautet die erste Frage, ob das Image Binaries enthält, die ihre Privileges weiterhin erhöhen können:
+## <span class="translation-source-anchor" id="abuse"></span>Missbrauch
+
+Ist `no_new_privs` nicht gesetzt, sollte zuerst geprüft werden, ob das Image Binärdateien enthält, die ihre Privilegien noch erhöhen können:
+
 ```bash
 grep NoNewPrivs /proc/self/status
 find / -perm -4000 -type f 2>/dev/null | head -n 50
 getcap -r / 2>/dev/null | head -n 50
 ```
-Interessante Ergebnisse umfassen:
+
+Interessante Ergebnisse sind unter anderem:
 
 - `NoNewPrivs: 0`
 - setuid-Hilfsprogramme wie `su`, `mount`, `passwd` oder distributionsspezifische Admin-Tools
-- Binaries mit File-Capabilities, die Netzwerk- oder Dateisystemberechtigungen gewähren
+- Binärdateien mit Dateicapabilities, die Netzwerk- oder Dateisystemrechte gewähren
 
-In einem realen Assessment beweisen diese Befunde für sich genommen keine funktionierende Privilege Escalation, identifizieren jedoch genau die Binaries, die als Nächstes getestet werden sollten.
+Bei einer realen Sicherheitsüberprüfung beweisen diese Befunde für sich genommen keine funktionierende Rechteausweitung, zeigen aber genau die Binärdateien auf, die als Nächstes getestet werden sollten.
 
-Prüfe in Kubernetes außerdem, ob die YAML-Absicht mit der Realität des Kernels übereinstimmt:
+Prüfen Sie in Kubernetes außerdem, ob die YAML-Vorgaben mit der tatsächlichen Kernel-Konfiguration übereinstimmen:
+
 ```bash
 NS=$(cat /var/run/secrets/kubernetes.io/serviceaccount/namespace 2>/dev/null)
 kubectl get pod "$HOSTNAME" -n "$NS" -o jsonpath='{.spec.containers[*].securityContext.allowPrivilegeEscalation}{"\n"}{.spec.containers[*].securityContext.privileged}{"\n"}{.spec.containers[*].securityContext.capabilities.add}{"\n"}' 2>/dev/null
 grep -E 'NoNewPrivs|Seccomp' /proc/self/status
 capsh --print 2>/dev/null | grep cap_sys_admin
 ```
-Interessante Kombinationen umfassen:
+
+Interessante Kombinationen sind:
 
 - `allowPrivilegeEscalation: false` in der Pod-Spezifikation, aber `NoNewPrivs: 0` im Container
-- `cap_sys_admin` ist vorhanden, wodurch das Kubernetes-Feld deutlich weniger vertrauenswürdig ist
-- `Seccomp: 0` und `NoNewPrivs: 0`, was normalerweise auf eine umfassend geschwächte Runtime-Konfiguration statt auf einen einzelnen isolierten Fehler hindeutet
+- `cap_sys_admin` ist vorhanden, wodurch dem Kubernetes-Feld deutlich weniger zu trauen ist
+- `Seccomp: 0` und `NoNewPrivs: 0`, was üblicherweise auf eine allgemein geschwächte Laufzeitkonfiguration und nicht auf einen einzelnen isolierten Fehler hindeutet
 
-### Vollständiges Beispiel: In-Container Privilege Escalation durch setuid
+### <span class="translation-source-anchor" id="full-example-in-container-privilege-escalation-through-setuid"></span>Vollständiges Beispiel: Rechteausweitung im Container über setuid
 
-Diese Kontrolle verhindert normalerweise **in-container privilege escalation** und nicht direkt einen Host Escape. Wenn `NoNewPrivs` `0` ist und ein setuid-Helper existiert, sollte dieser explizit getestet werden:
+Diese Einstellung verhindert normalerweise eine **Rechteausweitung innerhalb des Containers** , nicht unmittelbar einen Ausbruch aus dem Host. Wenn `NoNewPrivs` den Wert `0` hat und ein setuid-Hilfsprogramm vorhanden ist, testen Sie es ausdrücklich:
+
 ```bash
 grep NoNewPrivs /proc/self/status
 find / -perm -4000 -type f 2>/dev/null | head -n 20
 /usr/bin/passwd -S root 2>/dev/null
 ```
-Wenn ein bekanntes setuid-Binary vorhanden und funktionsfähig ist, versuche, es so zu starten, dass der Privilege-Übergang erhalten bleibt:
+
+Wenn eine bekannte setuid-Binärdatei vorhanden und funktionsfähig ist, versuchen Sie, sie so zu starten, dass der Privilegienwechsel erhalten bleibt:
+
 ```bash
 /bin/su -c id 2>/dev/null
 ```
-Dies ermöglicht allein noch keinen Escape aus dem Container, kann jedoch einen Low-Privilege-Foothold innerhalb des Containers in Container-Root umwandeln, was häufig die Voraussetzung für einen späteren Escape auf den Host über Mounts, Runtime-Sockets oder kernelnahe Schnittstellen ist.
 
-## Checks
+Dadurch gelingt zwar nicht unmittelbar ein Ausbruch aus dem Container, aber ein Zugriff mit geringen Berechtigungen innerhalb des Containers kann so zu Root-Rechten im Container führen. Dies ist oft die Voraussetzung für einen späteren Ausbruch aus dem Host über Mounts, Laufzeit-Sockets oder kernelnahe Schnittstellen.
 
-Ziel dieser Checks ist es festzustellen, ob ein Privilege Gain zur Ausführungszeit blockiert wird und ob das Image weiterhin Helper enthält, die relevant wären, falls dies nicht der Fall ist.
+## <span class="translation-source-anchor" id="checks"></span>Prüfungen
+
+Mit diesen Prüfungen soll festgestellt werden, ob eine Rechteausweitung beim Ausführen von Programmen blockiert wird und ob das Image noch Hilfsprogramme enthält, die relevant wären, falls dies nicht der Fall ist.
+
 ```bash
 grep NoNewPrivs /proc/self/status      # Whether exec-time privilege gain is blocked
 grep -E 'Seccomp|NoNewPrivs' /proc/self/status   # Whether seccomp and no_new_privs are both active
@@ -113,26 +128,27 @@ getcap -r / 2>/dev/null | head -n 50   # files with Linux capabilities
 docker inspect <container> | jq '.[0].HostConfig.SecurityOpt' 2>/dev/null   # Docker runtime options
 kubectl get pod <pod> -n <ns> -o jsonpath='{.spec.containers[*].securityContext.allowPrivilegeEscalation}{"\n"}' 2>/dev/null
 ```
-Was ist hier interessant:
 
-- `NoNewPrivs: 1` ist normalerweise das sicherere Ergebnis.
-- `NoNewPrivs: 0` bedeutet, dass auf setuid- und file-cap-basierende Escalation-Pfade weiterhin relevant sind.
-- `NoNewPrivs: 1` zusammen mit `Seccomp: 2` ist ein häufiges Zeichen für eine bewusstere Hardening-Strategie.
-- Ein Kubernetes-Manifest mit `allowPrivilegeEscalation: false` ist nützlich, aber der Kernel-Status ist die maßgebliche Quelle.
-- Ein minimales Image mit wenigen oder keinen setuid-/file-cap-Binaries bietet einem Angreifer weniger Post-Exploitation-Optionen, selbst wenn `no_new_privs` fehlt.
+Interessant ist hier:
 
-## Laufzeitstandards
+- `NoNewPrivs: 1` ist üblicherweise das sicherere Ergebnis.
+- `NoNewPrivs: 0` bedeutet, dass setuid- und dateicapability-basierte Wege zur Rechteausweitung weiterhin relevant sind.
+- `NoNewPrivs: 1` zusammen mit `Seccomp: 2` ist ein häufiges Anzeichen für eine gezieltere Härtung.
+- Ein Kubernetes-Manifest mit `allowPrivilegeEscalation: false` ist hilfreich, maßgeblich ist jedoch der tatsächliche Kernel-Status.
+- Ein minimales Image mit wenigen oder gar keinen setuid-/Dateicapability-Binärdateien bietet Angreifern weniger Möglichkeiten nach einem erfolgreichen Angriff, selbst wenn `no_new_privs` fehlt.
 
-| Laufzeit / Plattform | Standardzustand | Standardverhalten | Häufige manuelle Abschwächung |
+## <span class="translation-source-anchor" id="runtime-defaults"></span>Laufzeit-Standardeinstellungen
+
+| Laufzeitumgebung / Plattform | Standardzustand | Standardverhalten | Häufige manuelle Abschwächungen |
 | --- | --- | --- | --- |
-| Docker Engine | Standardmäßig nicht aktiviert | Explizit mit `--security-opt no-new-privileges=true` aktiviert; ein daemonweiter Standard ist auch über `dockerd --no-new-privileges` möglich | Weglassen des Flags, `--privileged` |
-| Podman | Standardmäßig nicht aktiviert | Explizit mit `--security-opt no-new-privileges` oder einer gleichwertigen Sicherheitskonfiguration aktiviert | Weglassen der Option, `--privileged` |
-| Kubernetes | Durch die Workload-Richtlinie gesteuert | `allowPrivilegeEscalation: false` fordert den Effekt an, aber `privileged: true` und `CAP_SYS_ADMIN` sorgen dafür, dass er effektiv aktiviert bleibt | `allowPrivilegeEscalation: true`, `privileged: true`, Hinzufügen von `CAP_SYS_ADMIN` |
-| containerd / CRI-O unter Kubernetes | Folgt den Kubernetes-Workload-Einstellungen / `OCI`-`process.noNewPrivileges` | Wird normalerweise vom Pod-Sicherheitskontext übernommen und in die OCI-Runtime-Konfiguration übersetzt | wie in der Kubernetes-Zeile |
+| Docker Engine | Standardmäßig nicht aktiviert | Explizit aktiviert mit `--security-opt no-new-privileges=true`; ein daemonweiter Standardwert ist ebenfalls über `dockerd --no-new-privileges` verfügbar | Weglassen des Flags `--privileged` |
+| Podman | Standardmäßig nicht aktiviert | Explizit aktiviert mit `--security-opt no-new-privileges` oder einer entsprechenden Sicherheitskonfiguration | Weglassen der Option `--privileged` |
+| Kubernetes | Wird durch die Workload-Richtlinie gesteuert | `allowPrivilegeEscalation: false` fordert diesen Effekt an, aber `privileged: true` und `CAP_SYS_ADMIN` sorgen dafür, dass er effektiv aktiviert bleibt | `allowPrivilegeEscalation: true`, `privileged: true`, Hinzufügen von `CAP_SYS_ADMIN` |
+| containerd / CRI-O unter Kubernetes | Folgt den Kubernetes-Workload-Einstellungen / OCI `process.noNewPrivileges` | Wird normalerweise vom Pod-Sicherheitskontext übernommen und in die OCI-Runtime-Konfiguration übersetzt | Wie in der Kubernetes-Zeile |
 
-Dieser Schutz fehlt oft einfach deshalb, weil ihn niemand aktiviert hat, nicht weil die Runtime ihn nicht unterstützt.
+Dieser Schutz fehlt oft einfach deshalb, weil ihn niemand aktiviert hat, und nicht, weil die Runtime ihn nicht unterstützt.
 
-## Referenzen
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Linux-Kernel-Dokumentation: No New Privileges Flag](https://docs.kernel.org/userspace-api/no_new_privs.html)
 - [2] [Kubernetes: Sicherheitskontext für einen Pod oder Container konfigurieren](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)

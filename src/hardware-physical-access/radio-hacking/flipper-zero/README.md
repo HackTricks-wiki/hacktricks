@@ -2,18 +2,18 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-Flipper Zero ist ein portables Hardware-Multitool mit folgenden Funktionen:<sup>[[1]](#references)</sup>
+Flipper Zero ist ein tragbares Hardware-Multitool, das folgende Funktionen unterstützt:<sup>[[1]](#references)</sup>
 
-- **Unterstützte Funksignale empfangen, aufzeichnen und erneut übertragen:** [**Sub-GHz**](fz-sub-ghz.md)
+- **Unterstützte Funksignale empfangen, aufzeichnen und wiedergeben:** [**Sub-GHz**](fz-sub-ghz.md)
 - **Unterstützte NFC-Karten lesen, aufzeichnen und emulieren:** [**NFC**](fz-nfc.md)
-- **Unterstützte 125-kHz-Tags lesen, aufzeichnen und emulieren:** [**125 kHz RFID**](fz-125khz-rfid.md)
-- **Infrarotsignale lesen, aufzeichnen und übertragen:** [**Infrarot**](fz-infrared.md)
-- **Unterstützte iButtons lesen, aufzeichnen und emulieren:** [**iButton**](../ibutton.md)
+- **Unterstützte 125-kHz-Tags lesen, aufzeichnen und emulieren:** [**125-kHz-RFID**](fz-125khz-rfid.md)
+- **Infrarotsignale lesen, aufzeichnen und senden:** [**Infrarot**](fz-infrared.md)
+- **Unterstützte iButtons lesen, aufzeichnen und emulieren:** [**Flipper-Zero-iButton-Aktionen**](fz-ibutton.md) (Dallas, Cyfral und Metakom). Hintergrundinformationen zu Kontaktschlüsseln und 1-Wire finden Sie unter [iButton](../ibutton.md).
 - **Als BadUSB-Gerät fungieren**
 - **Als U2F-Sicherheitsschlüssel fungieren**
 - **Anwendungen und Spiele wie Snake ausführen**
 
-Community-gepflegte Firmware, Anwendungen, Datenbanken und weitere Ressourcen finden Sie in der Awesome-Flipper-Zero-Sammlung.<sup>[[2]](#references)</sup>
+Eine von der Community gepflegte Sammlung von Firmware, Anwendungen, Datenbanken und weiteren Ressourcen finden Sie in der Awesome-Flipper-Zero-Sammlung.<sup>[[2]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 

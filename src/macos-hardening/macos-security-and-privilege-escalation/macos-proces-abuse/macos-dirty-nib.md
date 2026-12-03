@@ -1,148 +1,151 @@
-# macOS Dirty NIB
+# <span class="translation-source-anchor" id="macos-dirty-nib"></span>Dirty NIB unter macOS
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-Dirty NIB bezeichnet den Missbrauch von Interface-Builder-Dateien (.xib/.nib) innerhalb eines signierten macOS-App-Bundles, um vom Angreifer kontrollierte Logik im Zielprozess auszuführen und dadurch dessen Entitlements und TCC-Berechtigungen zu übernehmen. Diese Technik wurde ursprünglich von xpn (MDSec) dokumentiert und später von Sector7 verallgemeinert und erheblich erweitert. Sector7 behandelte außerdem Apples Gegenmaßnahmen in macOS 13 Ventura und macOS 14 Sonoma.<sup>[[1]](#references)[[2]](#references)</sup> Hintergrundinformationen und ausführliche Analysen finden sich in den Referenzen am Ende.
+Dirty NIB bezeichnet den Missbrauch von Interface-Builder-Dateien (.xib/.nib) innerhalb eines signierten macOS-App-Bundles, um vom Angreifer kontrollierte Logik im Zielprozess auszuführen und dadurch dessen Berechtigungen und TCC-Zugriffsrechte zu übernehmen. Diese Technik wurde ursprünglich von xpn (MDSec) dokumentiert und später von Sector7 verallgemeinert und erheblich erweitert, das auch Apples Schutzmaßnahmen in macOS 13 Ventura und macOS 14 Sonoma behandelt hat.<sup>[[1]](#references)[[2]](#references)</sup> Hintergrundinformationen und ausführliche Analysen finden Sie in den Referenzen am Ende.
 
-> TL;DR
-> • Vor macOS 13 Ventura: Das Ersetzen der MainMenu.nib eines Bundles (oder eines anderen beim Start geladenen NIB) konnte zuverlässig process injection und häufig auch eine privilege escalation erreichen.
-> • Seit macOS 13 (Ventura) und weiter verbessert in macOS 14 (Sonoma): Eine gründliche Verifizierung beim ersten Start, Bundle-Schutz, Launch Constraints und die neue TCC-Berechtigung „App Management“ verhindern weitgehend das nachträgliche Manipulieren von NIBs durch nicht verbundene Apps. Angriffe können in speziellen Fällen weiterhin möglich sein (z. B. bei Tooling desselben Entwicklers, das eigene Apps verändert, oder bei Terminals, denen der Benutzer App Management/Full Disk Access gewährt hat).
+> Kurz gesagt
+> • Vor macOS 13 Ventura: Das Ersetzen der MainMenu.nib eines Bundles (oder einer anderen beim Start geladenen NIB-Datei) konnte zuverlässig eine Prozessinjektion und häufig eine Rechteausweitung bewirken.  
+> • Seit macOS 13 (Ventura), mit Verbesserungen in macOS 14 (Sonoma): Die gründliche Überprüfung beim ersten Start, der Schutz von App-Bundles, Launch Constraints und die neue TCC-Berechtigung „App-Verwaltung“ verhindern weitgehend, dass andere Apps NIB-Dateien nach dem Start manipulieren. In bestimmten Nischenfällen sind Angriffe möglicherweise weiterhin durchführbar (z. B. wenn Tools desselben Entwicklers dessen eigene Apps verändern oder wenn der Benutzer Terminals die Berechtigung „App-Verwaltung“ oder „Vollzugriff auf Festplatte“ erteilt hat).
 
-## Was sind NIB/XIB-Dateien?
+## <span class="translation-source-anchor" id="what-are-nibxib-files"></span>Was sind NIB-/XIB-Dateien?
 
-Nib-Dateien (kurz für NeXT Interface Builder) sind serialisierte UI-Objektgraphen, die von AppKit-Apps verwendet werden. Modernes Xcode speichert bearbeitbare XML-.xib-Dateien, die beim Build in .nib-Dateien kompiliert werden. Eine typische App lädt ihre Haupt-UI über `NSApplicationMain()`, das den Schlüssel `NSMainNibFile` aus der `Info.plist` der App liest und den Objektgraphen zur Laufzeit instanziiert.
+NIB-Dateien (kurz für NeXT Interface Builder) sind serialisierte UI-Objektgraphen, die von AppKit-Apps verwendet werden. Moderne Xcode-Versionen speichern bearbeitbare XML-Dateien im Format .xib, die beim Erstellen in .nib-Dateien kompiliert werden. Eine typische App lädt ihre Hauptoberfläche über `NSApplicationMain()`, das den Schlüssel `NSMainNibFile` aus der Info.plist der App ausliest und den Objektgraphen zur Laufzeit instanziiert.
 
-Wichtige Punkte, die den Angriff ermöglichen:
-- Das Laden von NIBs instanziiert beliebige Objective-C-Klassen, ohne dass diese NSSecureCoding implementieren müssen (Apples NIB-Loader greift auf `init`/`initWithFrame:` zurück, wenn `initWithCoder:` nicht verfügbar ist).
-- Cocoa Bindings können missbraucht werden, um Methoden aufzurufen, während NIBs instanziiert werden, einschließlich verketteter Aufrufe, die keine Benutzerinteraktion erfordern.
+Wichtige Voraussetzungen für den Angriff:
+- Beim Laden einer NIB werden beliebige Objective-C-Klassen instanziiert, ohne dass sie NSSecureCoding entsprechen müssen (Apples NIB-Loader verwendet ersatzweise `init`/`initWithFrame:`, wenn `initWithCoder:` nicht verfügbar ist).
+- Cocoa Bindings können dazu missbraucht werden, beim Instanziieren von NIB-Dateien Methoden aufzurufen – auch über verkettete Aufrufe, für die keine Benutzerinteraktion erforderlich ist.
 
 
-## Dirty-NIB-Injection-Prozess (Angreiferperspektive)
+## <span class="translation-source-anchor" id="dirty-nib-injection-process-attacker-view"></span>Ablauf einer Dirty-NIB-Injektion (aus Angreifersicht)
 
 Der klassische Ablauf vor Ventura:
-1) Eine bösartige .xib-Datei erstellen
-- Ein `NSAppleScript`-Objekt (oder andere „Gadget“-Klassen wie `NSTask`) hinzufügen.
-- Ein `NSTextField` hinzufügen, dessen Titel den Payload enthält (z. B. AppleScript oder Befehlsargumente).
-- Ein oder mehrere `NSMenuItem`-Objekte hinzufügen, die über Bindings so verknüpft sind, dass sie Methoden auf dem Zielobjekt aufrufen.
+1) Eine schädliche .xib-Datei erstellen
+- Ein `NSAppleScript`-Objekt hinzufügen (oder andere „Gadget“-Klassen wie `NSTask`).
+- Ein `NSTextField` hinzufügen, dessen Titel die Nutzlast enthält (z. B. AppleScript oder Befehlsargumente).
+- Ein oder mehrere `NSMenuItem`-Objekte hinzufügen und sie über Bindings so verknüpfen, dass sie Methoden für das Zielobjekt aufrufen.
 
-2) Automatische Auslösung ohne Mausklicks
-- Bindings verwenden, um das Target/Selector eines Menüeintrags zu setzen, und anschließend die private Methode `_corePerformAction` aufrufen, damit die Aktion automatisch ausgeführt wird, wenn das NIB geladen wird. Dadurch ist kein Benutzerklick auf eine Schaltfläche erforderlich.
+2) Automatisch auslösen – ohne Klicks des Benutzers
+- Mit Bindings das Ziel und den Selektor eines Menüelements festlegen und anschließend die private Methode `_corePerformAction` aufrufen, damit die Aktion beim Laden der NIB automatisch ausgeführt wird. So muss der Benutzer nicht auf eine Schaltfläche klicken.
 
-Minimales Beispiel einer Auto-Trigger-Kette innerhalb einer .xib-Datei (zur besseren Übersicht gekürzt):
+Minimales Beispiel einer automatisch ausgelösten Aufrufkette innerhalb einer .xib-Datei (der Übersichtlichkeit halber gekürzt):
 ```xml
 <objects>
-<customObject id="A1" customClass="NSAppleScript"/>
-<textField id="A2" title="display dialog \"PWND\""/>
-<!-- Menu item that will call -initWithSource: on NSAppleScript with A2.title -->
-<menuItem id="C1">
-<connections>
-<binding name="target" destination="A1"/>
-<binding name="selector" keyPath="initWithSource:"/>
-<binding name="Argument" destination="A2" keyPath="title"/>
-</connections>
-</menuItem>
-<!-- Menu item that will call -executeAndReturnError: on NSAppleScript -->
-<menuItem id="C2">
-<connections>
-<binding name="target" destination="A1"/>
-<binding name="selector" keyPath="executeAndReturnError:"/>
-</connections>
-</menuItem>
-<!-- Triggers that auto‑press the above menu items at load time -->
-<menuItem id="T1"><connections><binding keyPath="_corePerformAction" destination="C1"/></connections></menuItem>
-<menuItem id="T2"><connections><binding keyPath="_corePerformAction" destination="C2"/></connections></menuItem>
+  <customObject id="A1" customClass="NSAppleScript"/>
+  <textField id="A2" title="display dialog \"PWND\""/>
+  <!-- Menu item that will call -initWithSource: on NSAppleScript with A2.title -->
+  <menuItem id="C1">
+    <connections>
+      <binding name="target" destination="A1"/>
+      <binding name="selector" keyPath="initWithSource:"/>
+      <binding name="Argument" destination="A2" keyPath="title"/>
+    </connections>
+  </menuItem>
+  <!-- Menu item that will call -executeAndReturnError: on NSAppleScript -->
+  <menuItem id="C2">
+    <connections>
+      <binding name="target" destination="A1"/>
+      <binding name="selector" keyPath="executeAndReturnError:"/>
+    </connections>
+  </menuItem>
+  <!-- Triggers that auto‑press the above menu items at load time -->
+  <menuItem id="T1"><connections><binding keyPath="_corePerformAction" destination="C1"/></connections></menuItem>
+  <menuItem id="T2"><connections><binding keyPath="_corePerformAction" destination="C2"/></connections></menuItem>
 </objects>
 ```
-Dies ermöglicht die Ausführung beliebiger AppleScript-Befehle im Zielprozess beim Laden des nib.<sup>[[1]](#references)</sup> Erweiterte Chains können:
+Damit wird beim Laden der NIB beliebiges AppleScript im Zielprozess ausgeführt.<sup>[[1]](#references)</sup> Erweiterte Aufrufketten können:
 - Beliebige AppKit-Klassen instanziieren (z. B. `NSTask`) und Methoden ohne Argumente wie `-launch` aufrufen.
-- Beliebige Selektoren mit Objektargumenten über den oben beschriebenen binding trick aufrufen.
-- AppleScriptObjC.framework laden, um eine Brücke zu Objective-C herzustellen und sogar ausgewählte C APIs aufzurufen.
-- Auf älteren Systemen, die noch Python.framework enthalten, eine Brücke zu Python herstellen und anschließend `ctypes` verwenden, um beliebige C-Funktionen aufzurufen (Forschung von Sector7).<sup>[[2]](#references)</sup>
+- Über den oben beschriebenen Binding-Trick beliebige Selektoren mit Objektargumenten aufrufen.
+- AppleScriptObjC.framework laden, um eine Brücke zu Objective-C zu schlagen und sogar ausgewählte C-APIs aufzurufen.
+- Auf älteren Systemen, die noch Python.framework enthalten, eine Brücke zu Python schlagen und dann mit `ctypes` beliebige C-Funktionen aufrufen (Forschung von Sector7).<sup>[[2]](#references)</sup>
 
-3) Das nib der App ersetzen
-- target.app an einen beschreibbaren Ort kopieren, z. B. `Contents/Resources/MainMenu.nib` durch das bösartige nib ersetzen und target.app ausführen. Vor Ventura führte Gatekeeper nach einer einmaligen assessment bei nachfolgenden Starts nur oberflächliche Signaturprüfungen durch, sodass nicht ausführbare Ressourcen (wie .nib) nicht erneut validiert wurden.
+3) Die Nib-Datei der App ersetzen
+- target.app an einen beschreibbaren Speicherort kopieren, beispielsweise `Contents/Resources/MainMenu.nib` durch die schädliche Nib-Datei ersetzen und target.app ausführen. Vor Ventura führte Gatekeeper nach einer einmaligen Überprüfung bei nachfolgenden Starts nur oberflächliche Signaturprüfungen durch. Daher wurden nicht ausführbare Ressourcen (wie .nib-Dateien) nicht erneut überprüft.
 
-Beispiel für ein AppleScript payload für einen sichtbaren Test:
+Beispiel für eine AppleScript-Nutzlast für einen sichtbaren Test:
 ```applescript
 set theDialogText to "PWND"
 display dialog theDialogText
 ```
-## Moderne macOS-Schutzmaßnahmen (Ventura/Monterey/Sonoma/Sequoia)
 
-Apple hat mehrere systemweite Schutzmaßnahmen eingeführt, die die Durchführbarkeit von Dirty NIB unter modernen macOS-Versionen deutlich einschränken:<sup>[[2]](#references)</sup>
-- Tiefgreifende Überprüfung beim ersten Start und Bundle-Schutz (macOS 13 Ventura)
-- Beim ersten Start einer beliebigen App (unter Quarantäne oder nicht) werden alle Bundle-Ressourcen durch eine umfassende Signaturprüfung abgedeckt. Danach wird das Bundle geschützt: Nur Apps desselben Entwicklers (oder vom jeweiligen App ausdrücklich erlaubte Apps) dürfen dessen Inhalte ändern. Andere Apps benötigen die neue TCC-Berechtigung „App Management“, um in das Bundle einer anderen App zu schreiben.
-- Launch Constraints (macOS 13 Ventura)
-- System-/Apple-gebundelte Apps können nicht an einen anderen Ort kopiert und dort gestartet werden; dadurch funktioniert der Ansatz „nach /tmp kopieren, patchen, ausführen“ für OS-Apps nicht mehr.
+
+## <span class="translation-source-anchor" id="modern-macos-protections-venturamontereysonomasequoia"></span>Moderne macOS-Schutzmaßnahmen (Ventura/Monterey/Sonoma/Sequoia)
+
+Apple führte mehrere systemweite Schutzmaßnahmen ein, die die Möglichkeiten für Dirty NIB unter modernen macOS-Versionen erheblich einschränken:<sup>[[2]](#references)</sup>
+- Gründliche Überprüfung beim ersten Start und Schutz von App-Bundles (macOS 13 Ventura)
+  - Beim ersten Start einer beliebigen App (mit oder ohne Quarantänekennzeichnung) werden alle Ressourcen des Bundles einer gründlichen Signaturprüfung unterzogen. Danach ist das Bundle geschützt: Nur Apps desselben Entwicklers (oder Apps, denen die App dies ausdrücklich erlaubt) dürfen dessen Inhalt ändern. Andere Apps benötigen die neue TCC-Berechtigung „App-Verwaltung“, um in das Bundle einer anderen App schreiben zu können.
+- Startbeschränkungen (macOS 13 Ventura)
+  - System-Apps und mit macOS gebündelte Apple-Apps können nicht an einen anderen Ort kopiert und gestartet werden. Damit scheidet der Ansatz „nach /tmp kopieren, patchen und ausführen“ für Betriebssystem-Apps aus.
 - Verbesserungen in macOS 14 Sonoma
-- Apple hat App Management weiter gehärtet und bekannte Bypasses (z. B. CVE‑2023‑40450), auf die Sector7 hingewiesen hat, behoben. Python.framework wurde bereits zuvor entfernt (macOS 12.3), wodurch einige Privilege-Escalation-Ketten nicht mehr funktionieren.
-- Änderungen an Gatekeeper/Quarantine
-- Eine umfassendere Diskussion zu Gatekeeper, Provenance und Änderungen bei Assessments, die diese Technik beeinflusst haben, findest du auf der unten referenzierten Seite.
+  - Apple verschärfte die App-Verwaltung und behob bekannte Umgehungsmöglichkeiten (z. B. CVE‑2023‑40450), auf die Sector7 hingewiesen hatte. Python.framework wurde bereits zuvor entfernt (macOS 12.3), wodurch einige Rechteausweitungsketten unterbrochen wurden.
+- Änderungen an Gatekeeper und Quarantäne
+  - Eine ausführlichere Erörterung der Änderungen an Gatekeeper, Herkunftsnachweisen und Überprüfungen, die sich auf diese Technik ausgewirkt haben, finden Sie auf der unten angegebenen Seite.
 
 > Praktische Auswirkungen
-> • Unter Ventura+ kannst du das .nib einer Third-Party-App im Allgemeinen nicht ändern, sofern dein Prozess nicht über App Management verfügt oder dieselbe Team ID wie das Ziel verwendet (z. B. Developer-Tooling).
-> • Die Vergabe von App Management oder Full Disk Access an Shells/Terminals öffnet diese Angriffsfläche effektiv für alles erneut, was Code im Kontext dieses Terminals ausführen kann.
+> • Unter Ventura und neueren Versionen können Sie die .nib-Datei einer Drittanbieter-App im Allgemeinen nicht ändern, es sei denn, Ihr Prozess verfügt über die Berechtigung „App-Verwaltung“ oder ist mit derselben Team-ID wie das Ziel signiert (z. B. Entwicklertools).  
+> • Wenn Sie Shells oder Terminals die Berechtigung „App-Verwaltung“ oder „Vollzugriff auf Festplatte“ gewähren, wird diese Angriffsfläche effektiv für alles wieder geöffnet, was im Kontext dieses Terminals Code ausführen kann.
 
 
-### Umgang mit Launch Constraints
+### <span class="translation-source-anchor" id="addressing-launch-constraints"></span>Startbeschränkungen umgehen
 
-Launch Constraints verhindern seit Ventura die Ausführung vieler Apple-Apps von nicht standardmäßigen Speicherorten. Wenn du auf Workflows aus der Zeit vor Ventura angewiesen warst, bei denen eine Apple-App in ein temporäres Verzeichnis kopiert, `MainMenu.nib` geändert und anschließend gestartet wurde, musst du damit rechnen, dass dies unter >= 13.0 fehlschlägt.
+Startbeschränkungen verhindern ab Ventura, dass viele Apple-Apps von nicht standardmäßigen Speicherorten aus gestartet werden. Wenn Sie auf Arbeitsabläufe aus der Zeit vor Ventura angewiesen waren – etwa eine Apple-App in ein temporäres Verzeichnis zu kopieren, `MainMenu.nib` zu ändern und die App zu starten –, müssen Sie damit rechnen, dass dies ab Version 13.0 nicht mehr funktioniert.
 
 
-## Auflisten von Zielen und nibs (nützlich für Research / Legacy-Systeme)
+## <span class="translation-source-anchor" id="enumerating-targets-and-nibs-useful-for-research--legacy-systems"></span>Ziele und Nib-Dateien ermitteln (nützlich für Forschung und ältere Systeme)
 
-- Apps finden, deren Benutzeroberfläche durch nib gesteuert wird:
+- Apps finden, deren Benutzeroberfläche auf NIB-Dateien basiert:
 ```bash
 find /Applications -maxdepth 2 -name Info.plist -exec sh -c \
-'for p; do if /usr/libexec/PlistBuddy -c "Print :NSMainNibFile" "$p" >/dev/null 2>&1; \
-then echo "[+] $(dirname "$p") uses NSMainNibFile=$( /usr/libexec/PlistBuddy -c "Print :NSMainNibFile" "$p" )"; fi; done' sh {} +
+  'for p; do if /usr/libexec/PlistBuddy -c "Print :NSMainNibFile" "$p" >/dev/null 2>&1; \
+   then echo "[+] $(dirname "$p") uses NSMainNibFile=$( /usr/libexec/PlistBuddy -c "Print :NSMainNibFile" "$p" )"; fi; done' sh {} +
 ```
-- Finde potenzielle nib-Ressourcen innerhalb eines Bundles:
+- Mögliche NIB-Ressourcen in einem Bundle finden:
 ```bash
 find target.app -type f \( -name "*.nib" -o -name "*.xib" \) -print
 ```
-- Code-Signaturen gründlich validieren (schlägt fehl, wenn du Ressourcen manipuliert und nicht erneut signiert hast):
+- Codesignaturen gründlich überprüfen (schlägt fehl, wenn Sie Ressourcen manipuliert und nicht erneut signiert haben):
 ```bash
 codesign --verify --deep --strict --verbose=4 target.app
 ```
-> Hinweis: Auf modernen macOS-Versionen werden Sie beim Versuch, ohne entsprechende Autorisierung in das Bundle einer anderen App zu schreiben, ebenfalls durch den Bundle-Schutz/TCC blockiert.
+
+> Hinweis: Unter modernen macOS-Versionen verhindern Bundle-Schutz und TCC außerdem, dass Sie ohne entsprechende Berechtigung in das Bundle einer anderen App schreiben.
 
 
-## Erkennungs- und DFIR-Tipps
+## <span class="translation-source-anchor" id="detection-and-dfir-tips"></span>Tipps zur Erkennung und DFIR
 
-- Überwachung der Dateiintegrität von Bundle-Ressourcen
-- Achten Sie auf Änderungen an mtime/ctime von `Contents/Resources/*.nib` und anderen nicht ausführbaren Ressourcen in installierten Apps.
+- Integritätsüberwachung von Bundle-Ressourcen
+  - Achten Sie auf Änderungen an mtime/ctime von `Contents/Resources/*.nib` und anderen nicht ausführbaren Ressourcen in installierten Apps.
 - Unified Logs und Prozessverhalten
-- Überwachen Sie unerwartete AppleScript-Ausführung innerhalb von GUI-Apps sowie Prozesse, die AppleScriptObjC oder Python.framework laden. Beispiel:
-```bash
-log stream --info --predicate 'processImagePath CONTAINS[cd] ".app/Contents/MacOS/" AND (eventMessage CONTAINS[cd] "AppleScript" OR eventMessage CONTAINS[cd] "loadAppleScriptObjectiveCScripts")'
-```
+  - Überwachen Sie auf unerwartete AppleScript-Ausführung innerhalb von GUI-Apps sowie auf Prozesse, die AppleScriptObjC oder Python.framework laden. Beispiel:
+    ```bash
+    log stream --info --predicate 'processImagePath CONTAINS[cd] ".app/Contents/MacOS/" AND (eventMessage CONTAINS[cd] "AppleScript" OR eventMessage CONTAINS[cd] "loadAppleScriptObjectiveCScripts")'
+    ```
 - Proaktive Prüfungen
-- Führen Sie regelmäßig `codesign --verify --deep` für kritische Apps aus, um sicherzustellen, dass die Ressourcen intakt bleiben.
+  - Führen Sie regelmäßig für wichtige Apps `codesign --verify --deep` aus, um sicherzustellen, dass Ressourcen intakt bleiben.
 - Berechtigungskontext
-- Prüfen Sie, wer oder was über TCC-„App Management“ oder Full Disk Access verfügt (insbesondere Terminals und Management-Agents). Wenn Sie diese Berechtigungen aus allgemeinen Shells entfernen, verhindern Sie das triviale erneute Aktivieren von Dirty NIB-ähnlicher Manipulation.
+  - Prüfen Sie, wer oder was über TCC-Berechtigungen für „App-Verwaltung“ oder „Vollzugriff auf Festplatte“ verfügt (insbesondere Terminals und Verwaltungsagenten). Wenn Sie diese Berechtigungen allgemeinen Shells entziehen, verhindern Sie, dass Manipulationen im Stil von Dirty NIB trivial wieder aktiviert werden.
 
 
-## Defensive Härtung (Entwickler und Defender)
+## <span class="translation-source-anchor" id="defensive-hardening-developers-and-defenders"></span>Absicherung (Entwickler und Verteidiger)
 
-- Bevorzugen Sie programmgesteuerte Benutzeroberflächen oder beschränken Sie, was aus nibs instanziiert wird. Vermeiden Sie leistungsfähige Klassen (z. B. `NSTask`) in nib graphs und vermeiden Sie Bindings, die indirekt Selector-Aufrufe auf beliebigen Objekten auslösen.
-- Verwenden Sie die hardened runtime mit Library Validation (bei modernen Apps bereits Standard). Dies verhindert nib injection zwar nicht direkt, blockiert jedoch das einfache Laden nativen Codes und zwingt Angreifer zu scripting-only payloads.
-- Fordern Sie in allgemeinen Tools keine weitreichenden App-Management-Berechtigungen an und verlassen Sie sich nicht darauf. Wenn MDM App Management erfordert, trennen Sie diesen Kontext von benutzergesteuerten Shells.
-- Überprüfen Sie regelmäßig die Integrität Ihres App-Bundles und sorgen Sie dafür, dass Ihre Update-Mechanismen Bundle-Ressourcen automatisch wiederherstellen.
+- Bevorzugen Sie programmatisch erstellte Benutzeroberflächen oder beschränken Sie, was aus NIB-Dateien instanziiert wird. Nehmen Sie keine leistungsfähigen Klassen (z. B. `NSTask`) in NIB-Objektgraphen auf und vermeiden Sie Bindungen, die indirekt Selektoren für beliebige Objekte aufrufen.
+- Verwenden Sie die gehärtete Laufzeitumgebung mit Library Validation (bei modernen Apps bereits Standard). Das verhindert zwar nicht eigenständig die NIB-Injektion, blockiert aber das einfache Laden nativen Codes und zwingt Angreifer zu Payloads, die ausschließlich auf Skripten basieren.
+- Fordern Sie in allgemeinen Tools keine weitreichenden Berechtigungen für die App-Verwaltung an und machen Sie sich nicht von ihnen abhängig. Wenn MDM die App-Verwaltung erfordert, trennen Sie diesen Kontext von benutzergesteuerten Shells.
+- Überprüfen Sie regelmäßig die Integrität Ihres App-Bundles und sorgen Sie dafür, dass Ihre Aktualisierungsmechanismen Bundle-Ressourcen selbstständig reparieren.
 
 
-## Weiterführende Informationen in HackTricks
+## <span class="translation-source-anchor" id="related-reading-in-hacktricks"></span>Weiterführende Lektüre in HackTricks
 
-Erfahren Sie mehr über Gatekeeper, Quarantäne und Provenance-Änderungen, die diese Technik beeinflussen:
+Erfahren Sie mehr über Gatekeeper, Quarantäne und Herkunftsänderungen, die sich auf diese Technik auswirken:
 
 {{#ref}}
 ../macos-security-protections/macos-gatekeeper.md
 {{#endref}}
 
 
-## Referenzen
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
-- [1] [xpn – DirtyNIB (ursprünglicher Write-up mit Pages-Beispiel)](https://blog.xpnsec.com/dirtynib/)
-- [2] [Sector7 – Bringing process injection into view(s): Ausnutzung aller macOS-Apps mithilfe von nib-Dateien (5. April 2024)](https://sector7.computest.nl/post/2024-04-bringing-process-injection-into-view-exploiting-all-macos-apps-using-nib-files/)
+- [1] [xpn – DirtyNIB (ursprünglicher Bericht mit einem Pages-Beispiel)](https://blog.xpnsec.com/dirtynib/)
+- [2] [Sector7 – Prozessinjektion sichtbar machen: Alle macOS-Apps mit NIB-Dateien ausnutzen (5. April 2024)](https://sector7.computest.nl/post/2024-04-bringing-process-injection-into-view-exploiting-all-macos-apps-using-nib-files/)
 
 {{#include ../../../banners/hacktricks-training.md}}
