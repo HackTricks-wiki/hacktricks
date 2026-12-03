@@ -1,14 +1,14 @@
-# macOS Function Hooking
+# <span class="translation-source-anchor" id="macos-function-hooking"></span>Hook hàm trên macOS
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Function Interposing
+## <span class="translation-source-anchor" id="function-interposing"></span>Chèn hàm
 
-Tạo một **dylib** có section **`__interpose` (`__DATA___interpose`)** (hoặc một section có cờ **`S_INTERPOSING`**) chứa các tuple gồm **function pointer** trỏ đến các hàm **gốc** và hàm **thay thế**.
+Tạo một **dylib** có phần **`__interpose` (`__DATA___interpose`)** (hoặc một phần được gắn cờ **`S_INTERPOSING`**) chứa các bộ **con trỏ hàm** trỏ đến các hàm **gốc** và **thay thế** .
 
-Sau đó, **inject** dylib bằng **`DYLD_INSERT_LIBRARIES`** (việc interposing cần diễn ra trước khi ứng dụng chính được tải). Rõ ràng là [các **hạn chế** áp dụng cho việc sử dụng **`DYLD_INSERT_LIBRARIES`** cũng áp dụng ở đây](macos-library-injection/index.html#check-restrictions).
+Sau đó, **nạp** dylib bằng **`DYLD_INSERT_LIBRARIES`** (việc chèn phải diễn ra trước khi ứng dụng chính được nạp). Rõ ràng, [các **hạn chế** áp dụng cho việc sử dụng **`DYLD_INSERT_LIBRARIES`** cũng áp dụng ở đây](macos-library-injection/index.html#check-restrictions).
 
-### Interpose printf
+### <span class="translation-source-anchor" id="interpose-printf"></span>Chèn printf
 
 {{#tabs}}
 {{#tab name="interpose.c"}}
@@ -86,15 +86,15 @@ Hello from interpose
 ```
 
 > [!WARNING]
-> Biến môi trường **`DYLD_PRINT_INTERPOSING`** có thể được dùng để debug interposing và sẽ in ra quy trình interpose.
+> Có thể dùng biến môi trường **`DYLD_PRINT_INTERPOSING`** để gỡ lỗi việc chèn hàm; biến này sẽ in ra quá trình chèn.
 
-Cũng lưu ý rằng **interposing diễn ra giữa process và các thư viện đã load**, nó không hoạt động với shared library cache.
+Cũng lưu ý rằng **việc chèn diễn ra giữa tiến trình và các thư viện đã được nạp**; cách này không hoạt động với bộ nhớ đệm thư viện dùng chung.
 
-### Dynamic Interposing
+### <span class="translation-source-anchor" id="dynamic-interposing"></span>Chèn động
 
-Giờ đây cũng có thể interpose một function một cách linh động bằng function **`dyld_dynamic_interpose`**. Cách này cho phép interpose một function **theo cách lập trình** trong **runtime**, thay vì chỉ thực hiện việc đó từ **đầu**.
+Giờ đây cũng có thể chèn một hàm một cách động bằng hàm **`dyld_dynamic_interpose`**. Cách này cho phép chèn hàm **bằng mã** trong **thời gian chạy** , thay vì chỉ thực hiện từ **đầu**.
 
-Chỉ cần chỉ định các **tuple** gồm **function cần thay thế và function thay thế**.
+Chỉ cần chỉ định các **bộ** gồm **hàm cần thay thế và hàm thay thế** .
 
 ```c
 struct dyld_interpose_tuple {
@@ -105,14 +105,14 @@ extern void dyld_dynamic_interpose(const struct mach_header* mh,
         const struct dyld_interpose_tuple array[], size_t count);
 ```
 
-### Import Table Rebinding (fishhook-style)
+### <span class="translation-source-anchor" id="import-table-rebinding-fishhook-style"></span>Liên kết lại bảng nhập (kiểu fishhook)
 
-Nếu bạn đã thực thi được code **bên trong process** và muốn hook một **hàm C được import** mà không khởi chạy lại target, một primitive rất phổ biến là **symbol rebinding** (được phổ biến bởi **`fishhook`**).
+Nếu bạn đã có thể thực thi mã **bên trong tiến trình** và muốn hook một **hàm C được nhập** mà không khởi chạy lại mục tiêu, một phương pháp phổ biến là **liên kết lại ký hiệu** (được **`fishhook`** phổ biến hóa).
 
-Thay vì sử dụng section **`__interpose`**, kỹ thuật này duyệt metadata Mach-O (`__LINKEDIT` -> indirect symbol table -> `__la_symbol_ptr` / `__nl_symbol_ptr`) và **ghi đè import slot** mà image hiện tại sử dụng. Cách này rất hữu ích để hook các hàm trong một process **đang chạy** hoặc chỉ hook **một image** bằng **`rebind_symbols_image`**.<sup>[[2]](#references)</sup>
+Thay vì dùng phần **`__interpose`** , kỹ thuật này duyệt qua siêu dữ liệu Mach-O (`__LINKEDIT` -> bảng ký hiệu gián tiếp -> `__la_symbol_ptr` / `__nl_symbol_ptr`) rồi **ghi đè vị trí nhập** mà ảnh hiện tại sử dụng. Cách này rất hữu ích để hook các hàm trong một tiến trình **đang chạy** hoặc chỉ hook **một ảnh duy nhất** bằng **`rebind_symbols_image`**.<sup>[[2]](#references)</sup>
 
 > [!TIP]
-> Cách này chỉ ảnh hưởng đến những lệnh gọi thực sự đi qua **import pointer**. Nếu hàm mục tiêu được **gọi trực tiếp bên trong cùng image**, thì không có import slot nào để sửa, vì vậy kỹ thuật này sẽ không phát hiện được call site đó.
+> Cách này chỉ ảnh hưởng đến những lời gọi thực sự đi qua **con trỏ nhập**. Nếu hàm mục tiêu được **gọi trực tiếp bên trong cùng một ảnh**, sẽ không có vị trí nhập nào để ghi lại, nên kỹ thuật này sẽ không tác động đến điểm gọi đó.
 
 ```c
 // clang -dynamiclib fishhook_demo.c fishhook.c -o fishhook_demo.dylib
@@ -138,29 +138,29 @@ static void install(void) {
 DYLD_INSERT_LIBRARIES=./fishhook_demo.dylib ./hello
 ```
 
-Trên các phiên bản macOS gần đây, nhiều mục tiêu rebinding không còn nằm trong các trang **`__DATA`** có thể ghi. Các rebinder thường cần tạm thời cấp quyền ghi cho **`__DATA_CONST`** trước khi vá pointer. Ngoài ra, trên Apple Silicon / **`arm64e`**, bạn nên dự kiến sẽ gặp các pointer đã xác thực và một lớp gián tiếp bổ sung trong **`__AUTH_CONST.__auth_got`**. Vì vậy, rebinder chỉ quét các section con trỏ symbol lazy/non-lazy kiểu cũ có thể bỏ sót một số call site.<sup>[[3]](#references)</sup>
+Trên các phiên bản macOS gần đây, nhiều mục tiêu cần liên kết lại không còn nằm trong các trang **`__DATA`** có thể ghi. Các công cụ liên kết lại thường cần tạm thời cho phép ghi vào **`__DATA_CONST`** trước khi vá con trỏ. Ngoài ra, trên Apple Silicon / **`arm64e`** , cần tính đến các con trỏ đã xác thực và cấp gián tiếp bổ sung trong **`__AUTH_CONST.__auth_got`**, vì vậy công cụ liên kết lại chỉ quét các phần con trỏ ký hiệu lazy/non-lazy kiểu cũ có thể bỏ sót một số điểm gọi.<sup>[[3]](#references)</sup>
 
 > [!CAUTION]
-> ABI **`arm64e`** sử dụng **Pointer Authentication (PAC)** cho nhiều function pointer. Việc ghi pointer một cách mù quáng, vốn từng hoạt động trên Intel, có thể làm hỏng call site trên Apple Silicon. Khi tự viết rebinder hoặc inline hooker, hãy sẵn sàng dùng các helper trong **`<ptrauth.h>`** như **`ptrauth_sign_unauthenticated`** hoặc **`ptrauth_auth_and_resign`**, đồng thời kiểm thử cụ thể trên các mục tiêu **`arm64e`**.
+> ABI **`arm64e`** sử dụng **Xác thực con trỏ (PAC)** cho nhiều con trỏ hàm. Các thao tác ghi con trỏ mù vốn hoạt động trên Intel có thể làm hỏng điểm gọi trên Apple Silicon. Khi tự viết công cụ liên kết lại hoặc hook nội tuyến, hãy sẵn sàng sử dụng các hàm trợ giúp **`<ptrauth.h>`** như **`ptrauth_sign_unauthenticated`** hoặc **`ptrauth_auth_and_resign`** , đồng thời kiểm thử cụ thể trên các mục tiêu **`arm64e`** .
 
 Để biết thêm chi tiết về **`__AUTH`**, **`__AUTH_CONST`** và **`__auth_got`**, hãy xem [trang này](../macos-apps-inspecting-debugging-and-fuzzing/objects-in-memory.md).
 
-## Method Swizzling
+## <span class="translation-source-anchor" id="method-swizzling"></span>Hoán đổi phương thức
 
-Trong ObjectiveC, một method được gọi như sau: **`[myClassInstance nameOfTheMethodFirstParam:param1 secondParam:param2]`**
+Trong ObjectiveC, phương thức được gọi như sau: **`[myClassInstance nameOfTheMethodFirstParam:param1 secondParam:param2]`**
 
-Cần có **object**, **method** và **params**. Khi một method được gọi, một **msg được gửi** bằng function **`objc_msgSend`**: `int i = ((int (*)(id, SEL, NSString *, NSString *))objc_msgSend)(someObject, @selector(method1p1:p2:), value1, value2);`
+Cần có **đối tượng**, **phương thức** và **tham số**. Khi một phương thức được gọi, một **thông điệp được gửi** bằng hàm **`objc_msgSend`**: `int i = ((int (*)(id, SEL, NSString *, NSString *))objc_msgSend)(someObject, @selector(method1p1:p2:), value1, value2);`
 
-Object là **`someObject`**, method là **`@selector(method1p1:p2:)`** và các đối số là **value1**, **value2**.
+Đối tượng là **`someObject`**, phương thức là **`@selector(method1p1:p2:)`** và các đối số là **value1**, **value2**.
 
-Dựa theo cấu trúc object, có thể truy cập đến **mảng các method**, nơi lưu **tên** và **pointer** đến mã của method.<sup>[[1]](#references)</sup>
+Theo cấu trúc của đối tượng, có thể truy cập vào **mảng phương thức** , nơi lưu trữ **tên** và **con trỏ** đến mã phương thức được **đặt**.<sup>[[1]](#references)</sup>
 
 > [!CAUTION]
-> Lưu ý rằng vì các method và class được truy cập dựa trên tên, thông tin này được lưu trong binary. Do đó, có thể lấy thông tin này bằng `otool -ov </path/bin>` hoặc [`class-dump </path/bin>`](https://github.com/nygard/class-dump)
+> Lưu ý rằng vì các phương thức và lớp được truy cập dựa trên tên của chúng nên thông tin này được lưu trong tệp nhị phân, do đó có thể truy xuất bằng `otool -ov </path/bin>` hoặc [`class-dump </path/bin>`](https://github.com/nygard/class-dump)
 
-### Truy cập các method thô
+### <span class="translation-source-anchor" id="accessing-the-raw-methods"></span>Truy cập các phương thức thô
 
-Có thể truy cập các thông tin của method như tên, số lượng params hoặc địa chỉ, như trong ví dụ sau:
+Có thể truy cập thông tin của các phương thức, chẳng hạn như tên, số lượng tham số hoặc địa chỉ, như trong ví dụ sau:
 
 ```objectivec
 // gcc -framework Foundation test.m -o test
@@ -228,9 +228,9 @@ int main() {
 }
 ```
 
-### Method Swizzling với method_exchangeImplementations
+### <span class="translation-source-anchor" id="method-swizzling-with-method_exchangeimplementations"></span>Hoán đổi phương thức bằng method_exchangeImplementations
 
-Hàm **`method_exchangeImplementations`** cho phép **thay đổi** **địa chỉ** của **implementation** của **một hàm thành địa chỉ của hàm kia**.
+Hàm **`method_exchangeImplementations`** cho phép **thay đổi** **địa chỉ** của **phần triển khai** của **hàm này bằng hàm kia**.
 
 > [!CAUTION]
 > Vì vậy, khi một hàm được gọi, **hàm kia sẽ được thực thi**.
@@ -280,15 +280,15 @@ int main(int argc, const char * argv[]) {
 ```
 
 > [!WARNING]
-> Trong trường hợp này, nếu **mã triển khai của phương thức hợp lệ** **xác minh** **tên** **phương thức**, nó có thể **phát hiện** việc swizzling này và ngăn không cho nó chạy.
+> Trong trường hợp này, nếu **mã triển khai của phương thức hợp lệ** **kiểm tra** **tên** **phương thức** , nó có thể **phát hiện** việc hoán đổi này và ngăn không cho nó chạy.
 >
-> Kỹ thuật sau đây không bị hạn chế này.
+> Kỹ thuật sau đây không gặp hạn chế này.
 
-### Method Swizzling với method_setImplementation
+### <span class="translation-source-anchor" id="method-swizzling-with-method_setimplementation"></span>Hoán đổi phương thức bằng method_setImplementation
 
-Cách trước đó khá kỳ lạ vì bạn thay đổi implementation của hai method cho nhau. Dùng hàm **`method_setImplementation`**, bạn có thể **thay đổi** **implementation** của một **method thành implementation của method kia**.
+Cách làm trước đó khá kỳ lạ vì bạn thay đổi phần triển khai của hai phương thức cho nhau. Dùng hàm **`method_setImplementation`** , bạn có thể **thay đổi** **phần triển khai** của **một phương thức thành phần triển khai của phương thức kia**.
 
-Chỉ cần nhớ **lưu địa chỉ implementation của method gốc** nếu bạn định gọi nó từ implementation mới trước khi ghi đè, vì sau đó việc tìm lại địa chỉ đó sẽ phức tạp hơn nhiều.
+Chỉ cần nhớ **lưu địa chỉ phần triển khai của phương thức ban đầu** nếu bạn định gọi nó từ phần triển khai mới, trước khi ghi đè lên nó, vì sau đó việc tìm lại địa chỉ đó sẽ khó hơn nhiều.
 
 ```objectivec
 #import <Foundation/Foundation.h>
@@ -342,17 +342,17 @@ int main(int argc, const char * argv[]) {
 }
 ```
 
-## Phương pháp tấn công Hooking
+## <span class="translation-source-anchor" id="hooking-attack-methodology"></span>Phương pháp tấn công bằng hook
 
-Trang này đã thảo luận các cách khác nhau để hook function. Tuy nhiên, các cách này đều yêu cầu **chạy code bên trong process cần tấn công**.
+Trang này đã thảo luận nhiều cách khác nhau để hook hàm. Tuy nhiên, các cách này đều yêu cầu **chạy mã bên trong tiến trình mục tiêu**.
 
-Cách dễ nhất để làm việc đó là inject [Dyld thông qua environment variables hoặc hijacking](macos-library-injection/macos-dyld-hijacking-and-dyld_insert_libraries.md). Tuy nhiên, tôi cho rằng việc này cũng có thể được thực hiện thông qua [Dylib process injection](macos-ipc-inter-process-communication/index.html#dylib-process-injection-via-task-port).
+Để thực hiện việc đó, cách dễ nhất là chèn một [Dyld thông qua biến môi trường hoặc chiếm quyền điều khiển](macos-library-injection/macos-dyld-hijacking-and-dyld_insert_libraries.md). Tuy nhiên, tôi đoán việc này cũng có thể được thực hiện bằng cách [chèn dylib vào tiến trình](macos-ipc-inter-process-communication/index.html#dylib-process-injection-via-task-port).
 
-Tuy nhiên, cả hai lựa chọn đều **chỉ áp dụng được** cho các binary/process **không được bảo vệ**. Hãy xem từng kỹ thuật để tìm hiểu thêm về các hạn chế.
+Tuy nhiên, cả hai lựa chọn đều **bị giới hạn** ở các tệp nhị phân/tiến trình **không được bảo vệ** . Hãy xem từng kỹ thuật để tìm hiểu thêm về các giới hạn.
 
-Tuy nhiên, tấn công function hooking có mục đích rất cụ thể: kẻ tấn công sẽ thực hiện việc này để **đánh cắp thông tin nhạy cảm từ bên trong process** (nếu không thì chỉ cần thực hiện tấn công process injection). Thông tin nhạy cảm này có thể nằm trong các App do người dùng tải xuống, chẳng hạn như MacPass.
+Tuy nhiên, tấn công móc nối hàm có mục tiêu rất cụ thể: kẻ tấn công sẽ thực hiện việc này để **đánh cắp thông tin nhạy cảm từ bên trong một tiến trình** (nếu không thì chỉ cần thực hiện tấn công chèn tiến trình). Thông tin nhạy cảm này có thể nằm trong các ứng dụng do người dùng tải xuống, chẳng hạn như MacPass.
 
-Vì vậy, vector tấn công sẽ là tìm một lỗ hổng hoặc gỡ signature của ứng dụng, rồi inject biến môi trường **`DYLD_INSERT_LIBRARIES`** thông qua Info.plist của ứng dụng bằng cách thêm nội dung như sau:
+Vì vậy, hướng tấn công là tìm lỗ hổng hoặc gỡ chữ ký của ứng dụng, chèn biến môi trường **`DYLD_INSERT_LIBRARIES`** thông qua Info.plist của ứng dụng bằng cách thêm nội dung như sau:
 
 ```xml
 <key>LSEnvironment</key>
@@ -362,18 +362,18 @@ Vì vậy, vector tấn công sẽ là tìm một lỗ hổng hoặc gỡ signat
 </dict>
 ```
 
-và sau đó **đăng ký lại** ứng dụng:
+sau đó **đăng ký lại** ứng dụng:
 
 ```bash
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f /Applications/Application.app
 ```
 
-Thêm vào library đó hooking code để exfiltrate thông tin: Passwords, messages...
+Thêm mã móc nối vào thư viện đó để lấy cắp thông tin: mật khẩu, tin nhắn...
 
 > [!CAUTION]
-> Lưu ý rằng trong các phiên bản macOS mới hơn, nếu bạn **strip chữ ký** của application binary và ứng dụng đó đã được thực thi trước đó, macOS sẽ **không thực thi ứng dụng đó nữa**.
+> Lưu ý rằng trong các phiên bản macOS mới hơn, nếu bạn **gỡ chữ ký** của tệp nhị phân ứng dụng và ứng dụng đó đã được chạy trước đó, macOS sẽ **không thực thi ứng dụng đó** nữa.
 
-#### Ví dụ về library
+#### <span class="translation-source-anchor" id="library-example"></span>Ví dụ về thư viện
 
 ```objectivec
 // gcc -dynamiclib -framework Foundation sniff.m -o sniff.dylib
@@ -413,8 +413,8 @@ static void customConstructor(int argc, const char **argv) {
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
-- [1] [Method Swizzling - NSHipster](https://nshipster.com/method-swizzling/)
-- [2] [facebook/fishhook: Thư viện đơn giản hóa quy trình liên kết lại động các symbol trong tệp nhị phân Mach-O](https://github.com/facebook/fishhook)
+- [1] [Hoán đổi phương thức - NSHipster](https://nshipster.com/method-swizzling/)
+- [2] [facebook/fishhook: Thư viện đơn giản hóa quy trình liên kết lại động các ký hiệu trong tệp nhị phân Mach-O](https://github.com/facebook/fishhook)
 - [3] [Xác thực con trỏ — Tài liệu Clang](https://clang.llvm.org/docs/PointerAuthentication.html)
 
 {{#include ../../../banners/hacktricks-training.md}}

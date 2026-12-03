@@ -2,19 +2,19 @@
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## **Thông tin cơ bản**
+## <span class="translation-source-anchor" id="basic-information"></span>**Thông tin cơ bản**
 
-**TCC (Transparency, Consent, and Control)** là một giao thức bảo mật tập trung vào việc quản lý quyền của ứng dụng. Vai trò chính của giao thức này là bảo vệ các tính năng nhạy cảm như **dịch vụ định vị, danh bạ, ảnh, microphone, camera, trợ năng và quyền truy cập toàn bộ ổ đĩa**. Bằng cách yêu cầu người dùng đồng ý rõ ràng trước khi cấp cho ứng dụng quyền truy cập vào những tính năng này, TCC tăng cường quyền riêng tư và khả năng kiểm soát dữ liệu của người dùng.
+**TCC (Tính minh bạch, Sự đồng ý và Quyền kiểm soát)** là một giao thức bảo mật tập trung vào việc quản lý quyền của ứng dụng. Vai trò chính của giao thức này là bảo vệ các tính năng nhạy cảm như **dịch vụ định vị, danh bạ, ảnh, micrô, camera, trợ năng và quyền truy cập toàn bộ ổ đĩa**. Bằng cách yêu cầu người dùng đồng ý rõ ràng trước khi cấp cho ứng dụng quyền truy cập các thành phần này, TCC tăng cường quyền riêng tư và khả năng kiểm soát dữ liệu của người dùng.
 
-Người dùng sẽ gặp TCC khi ứng dụng yêu cầu quyền truy cập vào các tính năng được bảo vệ. Yêu cầu này hiển thị dưới dạng lời nhắc cho phép người dùng **chấp thuận hoặc từ chối quyền truy cập**. Ngoài ra, TCC hỗ trợ các thao tác trực tiếp của người dùng, chẳng hạn như **kéo và thả tệp vào ứng dụng**, để cấp quyền truy cập vào các tệp cụ thể, đảm bảo ứng dụng chỉ truy cập được những gì được cho phép rõ ràng.
+Người dùng gặp TCC khi ứng dụng yêu cầu quyền truy cập các tính năng được bảo vệ. Yêu cầu này xuất hiện dưới dạng lời nhắc cho phép người dùng **chấp thuận hoặc từ chối quyền truy cập**. Ngoài ra, TCC cũng hỗ trợ các thao tác trực tiếp của người dùng, chẳng hạn như **kéo và thả tệp vào một ứng dụng**, để cấp quyền truy cập vào những tệp cụ thể, bảo đảm ứng dụng chỉ có quyền truy cập những gì được cho phép một cách rõ ràng.
 
 ![Ví dụ về lời nhắc TCC](https://rainforest.engineering/images/posts/macos-tcc/tcc-prompt.png?1620047855)
 
-**TCC** được xử lý bởi **daemon** nằm tại `/System/Library/PrivateFrameworks/TCC.framework/Support/tccd` và được cấu hình trong `/System/Library/LaunchDaemons/com.apple.tccd.system.plist` (đăng ký mach service `com.apple.tccd.system`).
+**TCC** được xử lý bởi **daemon** nằm tại `/System/Library/PrivateFrameworks/TCC.framework/Support/tccd` và được cấu hình trong `/System/Library/LaunchDaemons/com.apple.tccd.system.plist` (đăng ký dịch vụ mach `com.apple.tccd.system`).
 
-Một **tccd ở chế độ user** chạy cho mỗi người dùng đã đăng nhập, được định nghĩa trong `/System/Library/LaunchAgents/com.apple.tccd.plist`, đăng ký các mach service `com.apple.tccd` và `com.apple.usernotifications.delegate.com.apple.tccd`.
+Có một **tccd ở chế độ người dùng** chạy cho mỗi người dùng đã đăng nhập, được định nghĩa trong `/System/Library/LaunchAgents/com.apple.tccd.plist` và đăng ký các dịch vụ mach `com.apple.tccd` và `com.apple.usernotifications.delegate.com.apple.tccd`.
 
-Tại đây, bạn có thể thấy tccd chạy dưới dạng system và user:
+Ở đây, bạn có thể thấy tccd chạy với tư cách hệ thống và với tư cách người dùng:
 
 ```bash
 ps -ef | grep tcc
@@ -22,32 +22,32 @@ ps -ef | grep tcc
   501 63079     1   0  6:59PM ??         0:01.95 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
 ```
 
-Quyền được **kế thừa từ ứng dụng cha** và được **theo dõi** dựa trên **Bundle ID** và **Developer ID**.
+Quyền được **kế thừa từ ứng dụng mẹ** và các **quyền** được **theo dõi** dựa trên **Bundle ID** và **Developer ID**.
 
-### Cơ sở dữ liệu TCC
+### <span class="translation-source-anchor" id="tcc-databases"></span>Cơ sở dữ liệu TCC
 
-Các quyền cho phép/từ chối sau đó được lưu trong một số cơ sở dữ liệu TCC:
+Các quyết định cho phép/từ chối sau đó được lưu trong một số cơ sở dữ liệu TCC:
 
 - Cơ sở dữ liệu toàn hệ thống tại **`/Library/Application Support/com.apple.TCC/TCC.db`** .
-  - Cơ sở dữ liệu này được **SIP bảo vệ**, vì vậy chỉ có thể ghi vào đó khi bypass SIP.
-- Cơ sở dữ liệu TCC của người dùng **`$HOME/Library/Application Support/com.apple.TCC/TCC.db`** dành cho tùy chọn riêng của từng người dùng.
-  - Cơ sở dữ liệu này được bảo vệ, vì vậy chỉ các tiến trình có đặc quyền TCC cao như Full Disk Access mới có thể ghi vào đó (nhưng không được SIP bảo vệ).
+  - Cơ sở dữ liệu này **được SIP bảo vệ**, nên chỉ khi vượt qua được SIP mới có thể ghi vào đó.
+- Cơ sở dữ liệu TCC của người dùng **`$HOME/Library/Application Support/com.apple.TCC/TCC.db`** dành cho các tùy chọn riêng của từng người dùng.
+  - Cơ sở dữ liệu này được bảo vệ để chỉ những tiến trình có đặc quyền TCC cao, chẳng hạn như Full Disk Access, mới có thể ghi vào đó (nhưng nó không được SIP bảo vệ).
 
 > [!WARNING]
-> Các cơ sở dữ liệu trên cũng được **TCC bảo vệ quyền đọc**. Vì vậy, bạn **không thể đọc** cơ sở dữ liệu TCC của người dùng thông thường, trừ khi thao tác đó được thực hiện từ một tiến trình có đặc quyền TCC.
+> Các cơ sở dữ liệu nêu trên cũng **được TCC bảo vệ đối với quyền đọc**. Vì vậy, bạn **sẽ không thể đọc** cơ sở dữ liệu TCC của người dùng thông thường của mình, trừ khi thao tác đọc được thực hiện từ một tiến trình có đặc quyền TCC.
 >
-> Tuy nhiên, hãy nhớ rằng một tiến trình có các đặc quyền cao này (như **FDA** hoặc **`kTCCServiceEndpointSecurityClient`**) có thể ghi vào cơ sở dữ liệu TCC của người dùng
+> Tuy nhiên, hãy nhớ rằng một tiến trình có các đặc quyền cao này (như **FDA** hoặc **`kTCCServiceEndpointSecurityClient`**) sẽ có thể ghi vào cơ sở dữ liệu TCC của người dùng
 
-- Có **cơ sở dữ liệu TCC thứ ba** tại **`/var/db/locationd/clients.plist`**, dùng để chỉ định các client được phép **truy cập dịch vụ định vị**.
-- **`/Library/Application Support/com.apple.TCC/REG.db`** ghi lại các đường dẫn cơ sở dữ liệu TCC đã đăng ký. Cơ sở dữ liệu của người dùng được cài cắm có thể bị từ chối nếu chưa được đăng ký; chỉ biết đường dẫn này không cấp quyền truy cập vào cơ sở dữ liệu nào.<sup>[[6]](#references)</sup>
-- **`/Library/Application Support/com.apple.TCC/MDMOverrides.plist`** chứa các quyết định PPPC (Privacy Preferences Policy Control) do tổ chức quản lý. Hãy kiểm tra tệp này khi một ứng dụng có quyền được cấp theo chính sách quản lý nhưng quyền đó không xuất hiện trong các hàng `access` thông thường.<sup>[[7]](#references)</sup>
-- Tệp được SIP bảo vệ **`/Library/Apple/Library/Bundles/TCC_Compatibility.bundle/Contents/Resources/AllowApplicationsList.plist`** (nhưng ai cũng có thể đọc) là danh sách cho phép các ứng dụng cần ngoại lệ TCC.
+- Có một cơ sở dữ liệu TCC **thứ ba** tại **`/var/db/locationd/clients.plist`** để chỉ ra những client được phép **truy cập dịch vụ vị trí**.
+- **`/Library/Application Support/com.apple.TCC/REG.db`** ghi lại các đường dẫn cơ sở dữ liệu TCC đã đăng ký. Một cơ sở dữ liệu người dùng được đặt sẵn có thể bị từ chối nếu chưa được đăng ký; chỉ biết đường dẫn này không đồng nghĩa với việc có quyền truy cập vào một trong hai cơ sở dữ liệu.<sup>[[6]](#references)</sup>
+- **`/Library/Application Support/com.apple.TCC/MDMOverrides.plist`** chứa các quyết định Privacy Preferences Policy Control (PPPC) được quản lý. Hãy kiểm tra tệp này khi một ứng dụng có quyền được cấp theo chính sách quản lý nhưng quyền đó không xuất hiện trong các hàng `access` thông thường.<sup>[[7]](#references)</sup>
+- Tệp **`/Library/Apple/Library/Bundles/TCC_Compatibility.bundle/Contents/Resources/AllowApplicationsList.plist`** được SIP bảo vệ (nhưng bất kỳ ai cũng có thể đọc) là danh sách cho phép gồm các ứng dụng cần ngoại lệ TCC.
 
 > [!TIP]
 > Cơ sở dữ liệu TCC trong **iOS** nằm tại **`/private/var/mobile/Library/TCC/TCC.db`**
 
 > [!TIP]
-> **Giao diện người dùng của Notification Center** có thể **thực hiện thay đổi trong cơ sở dữ liệu TCC của hệ thống**:
+> **Giao diện trung tâm thông báo** có thể thực hiện **thay đổi trong cơ sở dữ liệu TCC của hệ thống**:
 >
 > ```bash
 > codesign -dv --entitlements :- /System/Library/PrivateFrameworks/TCC.framework/> Support/tccd
@@ -56,9 +56,9 @@ Các quyền cho phép/từ chối sau đó được lưu trong một số cơ s
 > com.apple.rootless.storage.TCC
 > ```
 >
-> Tuy nhiên, người dùng có thể **đặt lại các quy tắc** bằng tiện ích dòng lệnh **`tccutil`**; tiện ích này không có thao tác truy vấn được tài liệu hóa.<sup>[[4]](#references)</sup>
+> Tuy nhiên, người dùng có thể **đặt lại các quy tắc** bằng tiện ích dòng lệnh **`tccutil`**; tiện ích này không có thao tác truy vấn nào được tài liệu hóa.<sup>[[4]](#references)</sup>
 
-#### Truy vấn các cơ sở dữ liệu
+#### <span class="translation-source-anchor" id="query-the-databases"></span>Truy vấn các cơ sở dữ liệu
 
 {{#tabs}}
 {{#tab name="user DB"}}
@@ -108,7 +108,7 @@ sqlite> select * from access where client LIKE "%telegram%" and auth_value=0;
 {{#endtabs}}
 
 > [!TIP]
-> Kiểm tra cả hai cơ sở dữ liệu để biết ứng dụng đã được cấp, bị từ chối hoặc chưa có quyền nào (ứng dụng sẽ yêu cầu quyền đó).
+> Bằng cách kiểm tra cả hai cơ sở dữ liệu, bạn có thể xác định những quyền mà một ứng dụng đã được cấp, đã bị từ chối hoặc chưa có (ứng dụng sẽ yêu cầu quyền đó).
 
 - **`service`** là biểu diễn dạng chuỗi của **quyền** TCC
 - **`client`** là **bundle ID** hoặc **đường dẫn đến tệp nhị phân** có các quyền đó
@@ -118,7 +118,7 @@ sqlite> select * from access where client LIKE "%telegram%" and auth_value=0;
 
 <summary>Cách thực thi nếu đó là đường dẫn tuyệt đối</summary>
 
-Chỉ cần chạy **`launctl load you_bin.plist`**, với một plist như sau:
+Chỉ cần thực hiện **`launctl load you_bin.plist`**, với một plist như sau:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -161,7 +161,7 @@ Chỉ cần chạy **`launctl load you_bin.plist`**, với một plist như sau:
 
 - **`auth_value`** có thể có các giá trị khác nhau: denied(0), unknown(1), allowed(2) hoặc limited(3).
 - **`auth_reason`** có thể nhận các giá trị sau: Error(1), User Consent(2), User Set(3), System Set(4), Service Policy(5), MDM Policy(6), Override Policy(7), Missing usage string(8), Prompt Timeout(9), Preflight Unknown(10), Entitled(11), App Type Policy(12)
-- Trường **csreq** dùng để cho biết cách xác minh binary cần thực thi và cấp quyền TCC:
+- Trường **csreq** dùng để chỉ định cách xác minh tệp nhị phân sẽ được thực thi và cấp quyền TCC:
 
 ```bash
 # Query to get cserq in printable hex
@@ -179,14 +179,14 @@ REQ_HEX=$(xxd -p /tmp/csreq.bin  | tr -d '\n')
 echo "X'$REQ_HEX'"
 ```
 
-- Để biết thêm thông tin về **các trường khác** trong bảng, [**hãy xem bài viết này trên blog**](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive).<sup>[[1]](#references)</sup>
+- Để biết thêm thông tin về **các trường khác** của bảng, [**hãy xem bài viết blog này**](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive).<sup>[[1]](#references)</sup>
 
-Bạn cũng có thể kiểm tra các quyền **đã được cấp** cho ứng dụng tại `System Preferences --> Security & Privacy --> Privacy --> Files and Folders`.
+Bạn cũng có thể kiểm tra **các quyền đã được cấp** cho ứng dụng trong `System Preferences --> Security & Privacy --> Privacy --> Files and Folders`.
 
 > [!TIP]
-> Người dùng có thể **đặt lại** các quy tắc bằng `tccutil`, nhưng cần kiểm tra các cơ sở dữ liệu để truy vấn quyền đã cấp.<sup>[[4]](#references)</sup>
+> Người dùng có thể **đặt lại** các quy tắc bằng **`tccutil`**, nhưng phải kiểm tra các cơ sở dữ liệu để tra cứu các quyền đã được cấp.<sup>[[4]](#references)</sup>
 
-#### Đặt lại quyền TCC
+#### <span class="translation-source-anchor" id="reset-tcc-permissions"></span>Đặt lại quyền TCC
 
 ```bash
 # You can reset all the permissions given to an application with
@@ -196,9 +196,9 @@ tccutil reset All app.some.id
 tccutil reset All
 ```
 
-#### Xác định quyền cấp cho bên gửi và đích của Apple Events
+#### <span class="translation-source-anchor" id="identify-apple-events-sender-and-target-grants"></span>Xác định các quyền được cấp cho bên gửi và đích của Apple Events
 
-Quyền Automation là quyết định **sender-to-target**, không phải quyền kiểm soát mọi ứng dụng. Khi có quyền truy cập cơ sở dữ liệu của người dùng, hãy liệt kê các cặp sender/target được cho phép trước khi thử các quy trình [Apple Events](macos-apple-events.md) hoặc Finder bên dưới. `csreq` xác định sender và `indirect_object_code_identity` xác định target; giải mã blob khác null bằng phương thức `csreq` ở trên.<sup>[[1]](#references)</sup>
+Một quyền cấp Automation là quyết định **từ bên gửi đến đích**, không phải quyền điều khiển mọi ứng dụng. Khi có quyền truy cập cơ sở dữ liệu người dùng, hãy liệt kê các cặp bên gửi/đích được cho phép trước khi thử các quy trình làm việc [Apple Events](macos-apple-events.md) hoặc Finder bên dưới. `csreq` xác định bên gửi và `indirect_object_code_identity` xác định đích; hãy giải mã mọi blob khác null bằng phương pháp `csreq` ở trên.<sup>[[1]](#references)</sup>
 
 ```bash
 sqlite3 "$HOME/Library/Application Support/com.apple.TCC/TCC.db" \
@@ -208,9 +208,9 @@ sqlite3 "$HOME/Library/Application Support/com.apple.TCC/TCC.db" \
    FROM access WHERE service='kTCCServiceAppleEvents' AND auth_value=2;"
 ```
 
-### Kiểm tra chữ ký TCC
+### <span class="translation-source-anchor" id="tcc-signature-checks"></span>Kiểm tra chữ ký TCC
 
-**Cơ sở dữ liệu** TCC lưu trữ **Bundle ID** của ứng dụng, đồng thời **lưu** **thông tin** về **chữ ký** để **đảm bảo** ứng dụng yêu cầu sử dụng quyền là ứng dụng chính xác.
+**Cơ sở dữ liệu** TCC lưu **Bundle ID** của ứng dụng, đồng thời cũng **lưu** **thông tin** về **chữ ký** để **đảm bảo** rằng ứng dụng yêu cầu sử dụng một quyền là đúng ứng dụng đó.
 
 ```bash
 # From sqlite
@@ -225,19 +225,19 @@ csreq -t -r /tmp/telegram_csreq.bin
 ```
 
 > [!WARNING]
-> Do đó, các ứng dụng khác sử dụng cùng tên và bundle ID sẽ không thể truy cập các quyền đã cấp cho ứng dụng khác.
+> Vì vậy, các ứng dụng khác có cùng tên và bundle ID sẽ không thể sử dụng những quyền đã được cấp cho ứng dụng khác.
 
-### Entitlements & TCC Permissions
+### <span class="translation-source-anchor" id="entitlements--tcc-permissions"></span>Entitlements & quyền TCC
 
-Một quyền TCC không ghi đè các giới hạn của **App Sandbox**. Một camera client chạy trong sandbox cần `com.apple.security.device.camera`; Apple cũng cung cấp capability này cho các ứng dụng Hardened Runtime. Không entitlement nào trong số này bỏ qua hộp thoại yêu cầu người dùng đồng ý riêng. Đừng xem entitlement của sandbox là điều kiện bắt buộc tuyệt đối đối với mọi tiến trình không chạy trong sandbox. Khi một yêu cầu thất bại, hãy kiểm tra cả entitlements của executable lẫn ứng dụng chịu trách nhiệm.<sup>[[8]](#references)[[9]](#references)</sup>
+Việc cấp quyền TCC không ghi đè các hạn chế của **App Sandbox**. Một ứng dụng camera chạy trong sandbox cần `com.apple.security.device.camera`; Apple cũng cung cấp khả năng này cho các ứng dụng dùng Hardened Runtime. Không entitlement nào trong hai loại này bỏ qua bước yêu cầu người dùng đồng ý riêng biệt. Đừng coi entitlement của sandbox là điều kiện tiên quyết bắt buộc đối với mọi tiến trình không chạy trong sandbox. Khi một yêu cầu thất bại, hãy kiểm tra cả entitlements của tệp thực thi lẫn ứng dụng chịu trách nhiệm.<sup>[[8]](#references)[[9]](#references)</sup>
 
-Lưu ý rằng entitlements là các tệp plist, thuộc về code sig, được hash thêm trong code sig bằng các slot đặc biệt và có thể được truy vấn trong kernel bởi mã kernel hoặc bởi mã user mode bằng `csops(#169)` hoặc `csops_audittoken(#170)`.
+Lưu ý rằng entitlements là các tệp plist và là một phần của chữ ký mã; chúng còn được băm trong chữ ký mã thông qua các slot đặc biệt và có thể được truy vấn trong kernel bằng mã kernel hoặc trong không gian người dùng bằng `csops(#169)` hoặc `csops_audittoken(#170)`.
 
-Tuy nhiên, để **truy cập** vào **một số thư mục của người dùng**, chẳng hạn như `~/Desktop`, `~/Downloads` và `~/Documents`, các ứng dụng **không cần** bất kỳ **entitlement** cụ thể nào. Hệ thống sẽ tự xử lý việc truy cập và **nhắc người dùng** khi cần.
+Tuy nhiên, để ứng dụng **truy cập** **một số thư mục của người dùng**, chẳng hạn như `~/Desktop`, `~/Downloads` và `~/Documents`, chúng **không cần** có **entitlements cụ thể nào.** Hệ thống sẽ xử lý việc truy cập một cách minh bạch và **hỏi ý kiến người dùng** khi cần.
 
 - [https://newosxbook.com/ent.php](https://newosxbook.com/ent.php)
 
-Các ứng dụng của Apple **sẽ không hiển thị lời nhắc**. Chúng có **các quyền được cấp trước** trong danh sách **entitlements**, nghĩa là chúng **sẽ không bao giờ hiển thị cửa sổ bật lên**, **cũng không** xuất hiện trong bất kỳ **cơ sở dữ liệu TCC** nào. Ví dụ:
+Các ứng dụng của Apple **sẽ không tạo lời nhắc**. Chúng có **quyền được cấp sẵn** trong danh sách **entitlements** của mình, nghĩa là chúng **sẽ không bao giờ tạo cửa sổ bật lên**, **cũng không** xuất hiện trong bất kỳ **cơ sở dữ liệu TCC nào.** Ví dụ:
 
 ```bash
 codesign -dv --entitlements :- /System/Applications/Calendar.app
@@ -250,22 +250,22 @@ codesign -dv --entitlements :- /System/Applications/Calendar.app
 </array>
 ```
 
-Điều này sẽ ngăn Calendar yêu cầu người dùng cấp quyền truy cập vào reminders, calendar và sổ địa chỉ.
+Điều này sẽ giúp Calendar không phải yêu cầu người dùng cấp quyền truy cập lời nhắc, lịch và sổ địa chỉ.
 
 > [!TIP]
-> Ngoài một số tài liệu chính thức về entitlements, bạn cũng có thể tìm thấy **thông tin thú vị không chính thức về entitlements tại** [**https://newosxbook.com/ent.jl**](https://newosxbook.com/ent.jl)
+> Ngoài một số tài liệu chính thức về entitlements, bạn cũng có thể tìm thấy **thông tin không chính thức và thú vị về entitlements tại** [**https://newosxbook.com/ent.jl**](https://newosxbook.com/ent.jl)
 
-Một số quyền TCC là: kTCCServiceAppleEvents, kTCCServiceCalendar, kTCCServicePhotos... Không có danh sách công khai nào liệt kê tất cả các quyền này, nhưng bạn có thể xem [**danh sách các quyền đã biết**](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive#service).<sup>[[1]](#references)</sup>
+Một số quyền TCC gồm: kTCCServiceAppleEvents, kTCCServiceCalendar, kTCCServicePhotos... Không có danh sách công khai nào định nghĩa tất cả các quyền này, nhưng bạn có thể xem [**danh sách các quyền đã biết**](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive#service).<sup>[[1]](#references)</sup>
 
-### Các vị trí nhạy cảm không được bảo vệ
+### <span class="translation-source-anchor" id="sensitive-unprotected-places"></span>Những vị trí nhạy cảm không được bảo vệ
 
-- $HOME (chính nó)
+- $HOME (chính thư mục này)
 - $HOME/.ssh, $HOME/.aws, v.v.
 - /tmp
 
-### Ý định của người dùng / com.apple.macl
+### <span class="translation-source-anchor" id="user-intent--comapplemacl"></span>Ý định của người dùng / com.apple.macl
 
-Như đã đề cập trước đó, có thể **cấp quyền truy cập vào một file cho App bằng cách kéo và thả file đó vào App**. Quyền truy cập này sẽ không được ghi trong bất kỳ cơ sở dữ liệu TCC nào mà được lưu dưới dạng **thuộc tính mở rộng** của file. Thuộc tính này sẽ **lưu UUID** của App được cấp quyền:<sup>[[2]](#references)</sup>
+Như đã đề cập trước đó, bạn có thể **cấp cho một ứng dụng quyền truy cập vào một tệp bằng cách kéo\&thả tệp vào ứng dụng đó**. Quyền truy cập này sẽ không được ghi trong bất kỳ cơ sở dữ liệu TCC nào mà nằm trong một **thuộc tính mở rộng** **của tệp**. Thuộc tính này sẽ **lưu UUID** của ứng dụng được cấp quyền:<sup>[[2]](#references)</sup>
 
 ```bash
 xattr Desktop/private.txt
@@ -283,33 +283,33 @@ otool -l /System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal| gr
 ```
 
 > [!TIP]
-> Điều đáng chú ý là thuộc tính **`com.apple.macl`** được quản lý bởi **Sandbox**, chứ không phải tccd.
+> Điều đáng chú ý là thuộc tính **`com.apple.macl`** do **Sandbox** quản lý, chứ không phải tccd.
 >
-> Cũng lưu ý rằng nếu bạn chuyển một tệp cho phép UUID của một ứng dụng trên máy tính sang một máy tính khác, ứng dụng đó sẽ không được cấp quyền truy cập vì cùng một ứng dụng sẽ có UID khác.
+> Cũng lưu ý rằng nếu bạn chuyển một tệp cho phép UUID của một ứng dụng trên máy tính của mình sang một máy tính khác, quyền truy cập sẽ không được cấp cho ứng dụng đó, vì cùng một ứng dụng sẽ có UID khác nhau.
 
-Thuộc tính mở rộng `com.apple.macl` **không thể bị xóa** như các thuộc tính mở rộng khác vì nó được **SIP bảo vệ**. Tuy nhiên, như [**đã giải thích trong bài đăng này**](https://www.brunerd.com/blog/2020/01/07/track-and-tackle-com-apple-macl/), có thể vô hiệu hóa thuộc tính này bằng cách **nén** tệp, **xóa** tệp rồi **giải nén**.<sup>[[3]](#references)</sup>
-
-
+Thuộc tính mở rộng `com.apple.macl` **không thể bị xóa** như các thuộc tính mở rộng khác vì nó **được SIP bảo vệ**. Tuy nhiên, như [**được giải thích trong bài viết này**](https://www.brunerd.com/blog/2020/01/07/track-and-tackle-com-apple-macl/), bạn có thể vô hiệu hóa thuộc tính đó bằng cách **nén tệp thành ZIP**, **xóa** tệp rồi **giải nén** tệp.<sup>[[3]](#references)</sup>
 
 
 
 
-## Cơ chế tiến trình chịu trách nhiệm của XNU
 
-Trong macOS/iOS, cơ chế **tiến trình chịu trách nhiệm** là một tính năng bảo mật quan trọng được framework **TCC (Transparency, Consent, and Control)** và các hệ thống bảo mật khác sử dụng để theo dõi tiến trình chịu trách nhiệm cuối cùng cho một hành động, kể cả khi hành động đó đi qua một chuỗi tiến trình con.
 
-Khi TCC kiểm tra quyền (ví dụ: camera, microphone, vị trí), nó không phải lúc nào cũng kiểm tra tiến trình trực tiếp gửi yêu cầu. Thay vào đó, nó kiểm tra **tiến trình chịu trách nhiệm** — thường là ứng dụng GUI đã khởi tạo hành động đó, ngay cả khi yêu cầu thực tế đến từ một tiến trình trợ giúp hoặc daemon.
+## <span class="translation-source-anchor" id="xnu-responsible-process-mechanism"></span>Cơ chế tiến trình chịu trách nhiệm của XNU
 
-Để xác định ứng dụng thực sự được gán cho một yêu cầu, hãy stream các thông báo `AttributionChain` của TCC trong khi kích hoạt thao tác được bảo vệ. Cách này đáng tin cậy hơn việc cấp quyền cho tệp thực thi trợ giúp chỉ vì nó đã gọi API. Hãy đối chiếu danh tính được báo cáo với bundle ID hoặc đường dẫn, cùng với yêu cầu ký mã trong hàng `access` tương ứng.<sup>[[10]](#references)</sup>
+Trong macOS/iOS, cơ chế **tiến trình chịu trách nhiệm** là một tính năng bảo mật quan trọng được framework **TCC (Minh bạch, Đồng ý và Kiểm soát)** và các hệ thống bảo mật khác sử dụng để theo dõi tiến trình nào chịu trách nhiệm sau cùng cho một hành động, ngay cả khi hành động đó đi qua một chuỗi tiến trình con.
+
+Khi TCC kiểm tra quyền (ví dụ: camera, micrô, vị trí), nó không phải lúc nào cũng kiểm tra tiến trình trực tiếp đưa ra yêu cầu. Thay vào đó, nó kiểm tra **tiến trình chịu trách nhiệm** — thường là ứng dụng GUI đã khởi tạo hành động, ngay cả khi yêu cầu thực tế đến từ một tiến trình trợ giúp hoặc daemon.
+
+Để xác định ứng dụng thực sự được quy trách nhiệm cho một yêu cầu, hãy theo dõi luồng thông báo `AttributionChain` của TCC trong khi kích hoạt thao tác được bảo vệ. Cách này đáng tin cậy hơn việc cấp quyền cho tệp thực thi trợ giúp chỉ vì nó đã thực hiện lệnh gọi API. Hãy so sánh danh tính được báo cáo với bundle ID hoặc đường dẫn và yêu cầu về chữ ký trong hàng `access` tương ứng.<sup>[[10]](#references)</sup>
 
 ```bash
 log stream --debug --predicate 'subsystem == "com.apple.TCC" AND eventMessage BEGINSWITH "AttributionChain"'
 ```
 
 <details>
-<summary>Cách thiết lập Responsible Process</summary>
+<summary>Cách xác định Responsible Process</summary>
 
-### Các trường cấu trúc tiến trình
+### <span class="translation-source-anchor" id="process-structure-fields"></span>Các trường trong cấu trúc tiến trình
 
 Mỗi tiến trình trong XNU duy trì hai mã định danh UUID quan trọng:
 
@@ -324,15 +324,15 @@ struct proc {
 };
 ```
 
-- **`p_uuid`**: UUID của tiến trình (từ lệnh tải `LC_UUID` trong binary Mach-O của tiến trình)
+- **`p_uuid`**: UUID của chính tiến trình (lấy từ lệnh nạp `LC_UUID` trong tệp nhị phân Mach-O của tiến trình)
 - **`p_responsible_pid`**: PID của tiến trình chịu trách nhiệm
-- **`p_responsible_uuid`**: UUID của tiến trình chịu trách nhiệm (vẫn được giữ lại ngay cả sau khi tiến trình đó kết thúc)
+- **`p_responsible_uuid`**: UUID của tiến trình chịu trách nhiệm (vẫn được giữ lại ngay cả sau khi tiến trình đó thoát)
 
-### Cách thiết lập tiến trình chịu trách nhiệm
+### <span class="translation-source-anchor" id="how-responsible-process-is-set"></span>Cách thiết lập tiến trình chịu trách nhiệm
 
-1. **Trong quá trình tạo tiến trình (Fork)**
+1. **Trong khi tạo tiến trình (Fork)**
 
-Khi một tiến trình mới được tạo thông qua `fork()` hoặc `posix_spawn()`, tiến trình chịu trách nhiệm được kế thừa từ tiến trình cha (lệnh gọi hệ thống `exec()` sử dụng lại cấu trúc `proc` hiện có, vì vậy bước này không được lặp lại tại đó):
+Khi một tiến trình mới được tạo thông qua `fork()` hoặc `posix_spawn()`, tiến trình chịu trách nhiệm được kế thừa từ tiến trình cha (syscall `exec()` tái sử dụng cấu trúc `proc` hiện có, vì vậy bước này không được lặp lại ở đó):
 
 **Vị trí**: `bsd/kern/kern_fork.c:1053`
 
@@ -342,7 +342,7 @@ proc_set_responsible_pid(child_proc, parent_proc->p_responsible_pid);
 ```
 
 **Các điểm chính:**
-- Các tiến trình con **kế thừa** `p_responsible_pid` của tiến trình cha
+- Các tiến trình con **kế thừa** `p_responsible_pid` từ tiến trình cha
 - Điều này tạo ra một **chuỗi trách nhiệm** xuyên suốt hệ thống phân cấp tiến trình
 - Tiến trình chịu trách nhiệm thường trỏ đến ứng dụng GUI ban đầu
 
@@ -370,26 +370,26 @@ proc_set_responsible_pid(proc_t target_proc, pid_t responsible_pid)
 }
 ```
 
-**Chức năng của hàm này:**
-1. **Đặt PID chịu trách nhiệm** trong tiến trình đích
+**Chức năng này thực hiện những gì:**
+1. **Đặt PID của tiến trình chịu trách nhiệm** trong tiến trình đích
 2. **Tra cứu tiến trình chịu trách nhiệm** bằng `proc_find()` (tăng số lượng tham chiếu)
 3. **Sao chép UUID** từ `p_uuid` của tiến trình chịu trách nhiệm sang `p_responsible_uuid` của tiến trình đích
 4. **Giải phóng tham chiếu** bằng `proc_rele()` (giảm số lượng tham chiếu)
 
 3. **Tại sao lưu cả PID và UUID?**
 
-Cách lưu trữ kép này giải quyết một vấn đề nghiêm trọng:
+Cách lưu trữ cả hai giải quyết một vấn đề nghiêm trọng:
 
 | Trường | Mục đích | Vấn đề | Giải pháp |
-|-------|----------|---------|----------|
+|-------|---------|---------|----------|
 | `p_responsible_pid` | Tra cứu nhanh tiến trình hiện tại | PID có thể được tái sử dụng sau khi tiến trình kết thúc | Dùng để tra cứu tiến trình đang hoạt động |
-| `p_responsible_uuid` | Nhận dạng lâu dài | Vẫn tồn tại sau khi tiến trình kết thúc | Dùng cho kiểm tra bảo mật và kiểm toán |
+| `p_responsible_uuid` | Định danh lâu dài | Vẫn tồn tại sau khi tiến trình kết thúc | Dùng để kiểm tra bảo mật và kiểm toán |
 
-**Vấn đề**: Nếu tiến trình chịu trách nhiệm kết thúc trước tiến trình con, PID có thể được tái cấp phát cho một tiến trình hoàn toàn khác.
+**Vấn đề**: Nếu tiến trình chịu trách nhiệm kết thúc trước tiến trình con, PID có thể được tái sử dụng và gán cho một tiến trình hoàn toàn khác.
 
-**Giải pháp**: UUID là bất biến và nhận dạng duy nhất binary cụ thể đã chịu trách nhiệm, ngay cả sau khi tiến trình đó kết thúc.
+**Giải pháp**: UUID là bất biến và xác định duy nhất tệp nhị phân cụ thể đã chịu trách nhiệm, ngay cả sau khi tiến trình đó kết thúc.
 
-### Luồng tạo tiến trình
+### <span class="translation-source-anchor" id="process-creation-flow"></span>Luồng tạo tiến trình
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -430,9 +430,9 @@ Cách lưu trữ kép này giải quyết một vấn đề nghiêm trọng:
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### Nguồn UUID: Load Command LC_UUID
+### <span class="translation-source-anchor" id="uuid-source-lc_uuid-load-command"></span>Nguồn UUID: Lệnh nạp LC_UUID
 
-UUID được lưu trong `p_uuid` lấy từ **load command `LC_UUID` của executable Mach-O**:
+UUID được lưu trong `p_uuid` lấy từ **lệnh nạp `LC_UUID` của tệp thực thi Mach-O**:
 
 1. **Thời điểm biên dịch**
 
@@ -442,7 +442,7 @@ $ ld -o myapp myapp.o
 # Embedded in the Mach-O binary as LC_UUID load command
 ```
 
-2. **Thời gian thực thi**
+2. **Thời điểm thực thi**
 
 **Vị trí**: `bsd/kern/mach_loader.c:2393-2413`
 
@@ -463,7 +463,7 @@ load_uuid(struct uuid_command *uulp, char *command_end, load_result_t *result)
 
 3. **Được lưu trong cấu trúc tiến trình**
 
-**Location**: `bsd/kern/kern_exec.c:2281`
+**Vị trí**: `bsd/kern/kern_exec.c:2281`
 
 ```c
 // After loading the Mach-O binary during exec()
@@ -482,15 +482,15 @@ proc_setexecutableuuid(proc_t p, const unsigned char *uuid)
 </details>
 
 
-## TCC Privesc & Bypasses
+## <span class="translation-source-anchor" id="tcc-privesc--bypasses"></span>Leo thang đặc quyền & Vượt qua TCC
 
-### Chèn vào TCC
+### <span class="translation-source-anchor" id="insert-into-tcc"></span>Chèn vào TCC
 
-Nếu tại một thời điểm nào đó bạn có thể ghi vào cơ sở dữ liệu TCC, bạn có thể dùng cách sau để thêm một mục (xóa các comment):
+Nếu có lúc bạn giành được quyền ghi vào cơ sở dữ liệu TCC, bạn có thể dùng lệnh tương tự như sau để thêm một mục (xóa các chú thích):
 
 <details>
 
-<summary>Ví dụ chèn vào TCC</summary>
+<summary>Ví dụ về cách chèn vào TCC</summary>
 
 ```sql
 INSERT INTO access (
@@ -534,9 +534,9 @@ INSERT INTO access (
 
 </details>
 
-### TCC Payloads
+### <span class="translation-source-anchor" id="tcc-payloads"></span>Payload TCC
 
-Nếu bạn đã xâm nhập được vào một app có một số quyền TCC, hãy xem trang sau về các TCC payload để khai thác chúng:
+Nếu đã vào được một ứng dụng có một số quyền TCC, hãy xem trang sau để tìm các payload TCC có thể dùng để khai thác những quyền đó:
 
 
 {{#ref}}
@@ -552,13 +552,13 @@ Tìm hiểu về Apple Events tại:
 macos-apple-events.md
 {{#endref}}
 
-### Automation (Finder) để có FDA\*
+### <span class="translation-source-anchor" id="automation-finder-to-fda"></span>Automation (Finder) để có FDA\*
 
 Tên TCC của quyền Automation là: **`kTCCServiceAppleEvents`**\
-Quyền TCC cụ thể này cũng xác định **ứng dụng có thể được quản lý** trong cơ sở dữ liệu TCC (do đó, quyền này không cho phép quản lý mọi thứ).
+Quyền TCC cụ thể này cũng chỉ rõ **ứng dụng có thể được điều khiển** trong cơ sở dữ liệu TCC (vì vậy, quyền này không cho phép điều khiển mọi thứ).
 
-**Finder** là ứng dụng **luôn có FDA** (ngay cả khi không xuất hiện trong giao diện người dùng), vì vậy nếu bạn có đặc quyền **Automation** đối với ứng dụng này, bạn có thể lạm dụng các đặc quyền đó để **khiến ứng dụng thực hiện một số hành động**.\
-Trong trường hợp này, app của bạn cần có quyền **`kTCCServiceAppleEvents`** đối với **`com.apple.Finder`**.<sup>[[4]](#references)</sup>
+**Finder** là một ứng dụng **luôn có FDA** (ngay cả khi nó không xuất hiện trong giao diện người dùng), vì vậy nếu bạn có quyền **Automation** đối với ứng dụng này, bạn có thể khai thác các quyền của nó để **khiến nó thực hiện một số hành động**.\
+Trong trường hợp này, ứng dụng của bạn sẽ cần quyền **`kTCCServiceAppleEvents`** đối với **`com.apple.Finder`**.<sup>[[4]](#references)</sup>
 
 {{#tabs}}
 {{#tab name="Steal users TCC.db"}}
@@ -592,23 +592,23 @@ EOD
 {{#endtab}}
 {{#endtabs}}
 
-Một biến thể ghi được báo cáo, khi có sẵn đường dẫn Automation đến Finder, là yêu cầu Finder **đổi tên thư mục `com.apple.TCC` của người dùng**. Sau đó, cơ sở dữ liệu trong đường dẫn đã đổi tên được sao chép vào thư mục staging, chỉnh sửa tại đó, sao chép trở lại và khôi phục tên thư mục. Hàng `kTCCServiceAppleEvents` mới phải xác định **cả binary gửi lẫn Finder**, bao gồm các yêu cầu code của chúng; cấp quyền cho sender mà không có danh tính của target thì không tương đương. Đây là kỹ thuật phụ thuộc vào đường dẫn, vì vậy hãy kiểm tra trên phiên bản macOS mục tiêu thay vì cho rằng chỉ cần quyền Automation của Finder là có thể ghi tùy ý vào cơ sở dữ liệu.<sup>[[11]](#references)</sup>
+Một biến thể ghi đã được báo cáo, khi có đường dẫn Automation đến Finder, là yêu cầu Finder **đổi tên thư mục `com.apple.TCC` của người dùng**. Sau đó, cơ sở dữ liệu nằm dưới đường dẫn đã đổi tên được sao chép sang một thư mục tạm, chỉnh sửa tại đó, sao chép trở lại, rồi khôi phục tên thư mục. Hàng `kTCCServiceAppleEvents` mới phải xác định **cả** tệp nhị phân gửi yêu cầu lẫn Finder, bao gồm các yêu cầu về mã của chúng; cấp quyền cho bên gửi mà không xác định danh tính của ứng dụng đích thì không tương đương. Kỹ thuật này phụ thuộc vào đường dẫn, vì vậy hãy kiểm chứng trên phiên bản macOS đích thay vì cho rằng chỉ riêng quyền Automation đối với Finder đã cho phép ghi tùy ý vào cơ sở dữ liệu.<sup>[[11]](#references)</sup>
 
 > [!WARNING]
-> Với quyền này, bạn có thể **yêu cầu Finder truy cập các thư mục bị TCC hạn chế** và đưa các tệp cho bạn, nhưng theo tôi biết, bạn **không thể khiến Finder thực thi code tùy ý** để lạm dụng toàn bộ quyền FDA của nó.
+> Với quyền này, bạn có thể **yêu cầu Finder truy cập các thư mục bị TCC hạn chế** và cung cấp các tệp cho bạn, nhưng theo tôi biết, bạn **không thể khiến Finder thực thi mã tùy ý** để khai thác đầy đủ quyền truy cập FDA của Finder.
 >
-> Do đó, bạn sẽ không thể lạm dụng toàn bộ khả năng của FDA.
+> Vì vậy, bạn sẽ không thể khai thác toàn bộ khả năng của FDA.
 
-Đây là lời nhắc TCC để cấp quyền Automation đối với Finder:
+Đây là lời nhắc TCC để nhận quyền Automation đối với Finder:
 
 <figure><img src="../../../../images/image (27).png" alt="" width="244"><figcaption></figcaption></figure>
 
 > [!CAUTION]
-> Lưu ý rằng vì ứng dụng **Automator** có quyền TCC **`kTCCServiceAppleEvents`**, ứng dụng này có thể **điều khiển bất kỳ ứng dụng nào**, chẳng hạn như Finder. Vì vậy, nếu có quyền điều khiển Automator, bạn cũng có thể điều khiển **Finder** bằng đoạn code bên dưới:
+> Lưu ý rằng vì ứng dụng **Automator** có quyền TCC **`kTCCServiceAppleEvents`**, ứng dụng này có thể **điều khiển bất kỳ ứng dụng nào**, chẳng hạn như Finder. Vì vậy, nếu có quyền điều khiển Automator, bạn cũng có thể điều khiển **Finder** bằng đoạn mã như bên dưới:
 
 <details>
 
-<summary>Mở shell bên trong Automator</summary>
+<summary>Mở một shell bên trong Automator</summary>
 
 ```applescript
 osascript<<EOD
@@ -632,11 +632,11 @@ EOD
 
 </details>
 
-Điều tương tự cũng xảy ra với **ứng dụng Script Editor**: ứng dụng này có thể điều khiển Finder, nhưng bạn không thể dùng AppleScript để buộc ứng dụng chạy một script.
+Điều tương tự cũng xảy ra với **ứng dụng Script Editor,** ứng dụng này có thể điều khiển Finder, nhưng bạn không thể dùng AppleScript để buộc nó thực thi một tập lệnh.
 
-### Tự động hóa (SE) tới một số TCC
+### <span class="translation-source-anchor" id="automation-se-to-some-tcc"></span>Tự động hóa (SE) để truy cập một số thư mục TCC
 
-**System Events có thể tạo Folder Actions, và Folder Actions có thể truy cập một số thư mục TCC** (Desktop, Documents & Downloads), vì vậy có thể dùng một script như sau để lợi dụng hành vi này:
+**System Events có thể tạo Folder Actions, và Folder Actions có thể truy cập một số thư mục được TCC bảo vệ** (Desktop, Documents & Downloads), vì vậy có thể dùng một tập lệnh như sau để khai thác hành vi này:
 
 ```bash
 # Create script to execute with the action
@@ -680,11 +680,11 @@ touch "$HOME/Desktop/file"
 rm "$HOME/Desktop/file"
 ```
 
-### Automation (SE) + Accessibility (**`kTCCServicePostEvent`|**`kTCCServiceAccessibility`**) tới FDA\*
+### <span class="translation-source-anchor" id="automation-se--accessibility-to-fda"></span>Automation (SE) + Accessibility để có FDA
 
-Automation trên **`System Events`** + Accessibility (**`kTCCServicePostEvent`**) cho phép gửi **phím bấm đến các tiến trình**. Nhờ vậy, bạn có thể lạm dụng Finder để thay đổi TCC.db của người dùng hoặc cấp FDA cho một ứng dụng bất kỳ (mặc dù có thể sẽ được yêu cầu nhập mật khẩu).
+Automation trên **`System Events`** + Accessibility (sử dụng `kTCCServicePostEvent` và `kTCCServiceAccessibility`) cho phép gửi **các lần nhấn phím đến các tiến trình**. Bằng cách này, bạn có thể lợi dụng Finder để thay đổi TCC.db của người dùng hoặc cấp FDA cho một ứng dụng bất kỳ (mặc dù có thể sẽ bị yêu cầu nhập mật khẩu).
 
-Ví dụ Finder ghi đè TCC.db của người dùng:
+Ví dụ về việc dùng Finder để ghi đè TCC.db của người dùng:
 
 ```applescript
 -- store the TCC.db file to copy in /tmp
@@ -732,41 +732,41 @@ end tell
 EOF
 ```
 
-### `kTCCServiceAccessibility` to FDA\*
+### <span class="translation-source-anchor" id="ktccserviceaccessibility-to-fda"></span>`kTCCServiceAccessibility` đến FDA\*
 
-Xem trang này để tìm một số [**payloads khai thác quyền Accessibility**](macos-tcc-payloads.md#accessibility) nhằm privesc lên FDA\* hoặc chạy keylogger chẳng hạn.
+Xem trang này để tìm một số [**payload nhằm khai thác quyền Accessibility**](macos-tcc-payloads.md#accessibility) để nâng quyền lên FDA\* hoặc, chẳng hạn, chạy một keylogger.
 
-### **Endpoint Security Client to FDA**
+### <span class="translation-source-anchor" id="endpoint-security-client-to-fda"></span>**Endpoint Security Client đến FDA**
 
 Nếu bạn có **`kTCCServiceEndpointSecurityClient`**, bạn có FDA. Hết.
 
-### System Policy SysAdmin File to FDA
+### <span class="translation-source-anchor" id="system-policy-sysadmin-file-to-fda"></span>System Policy SysAdmin File đến FDA
 
-**`kTCCServiceSystemPolicySysAdminFiles`** cho phép **thay đổi** thuộc tính **`NFSHomeDirectory`** của người dùng, khiến thư mục home của họ thay đổi và do đó cho phép **bypass TCC**.<sup>[[5]](#references)</sup>
+**`kTCCServiceSystemPolicySysAdminFiles`** cho phép **thay đổi** thuộc tính **`NFSHomeDirectory`** của người dùng, qua đó thay đổi thư mục home của họ và cho phép **bỏ qua TCC**.<sup>[[5]](#references)</sup>
 
-### User TCC DB to FDA
+### <span class="translation-source-anchor" id="user-tcc-db-to-fda"></span>Cơ sở dữ liệu TCC của người dùng đến FDA
 
-Có được **quyền ghi** vào cơ sở dữ liệu **TCC của người dùng** thì bạn **không thể** tự cấp cho mình quyền **`FDA`**; chỉ cơ sở dữ liệu hệ thống mới có thể cấp quyền đó.
+Nếu có **quyền ghi** đối với cơ sở dữ liệu **TCC của người dùng**, bạn **không thể** tự cấp quyền **`FDA`**; chỉ cơ sở dữ liệu hệ thống mới có thể cấp quyền đó.
 
-Nhưng bạn **có thể** tự cấp cho mình **quyền Automation đối với Finder**, rồi khai thác kỹ thuật trước đó để leo thang lên FDA\*.
+Nhưng bạn **có thể** **có thể** tự cấp **`Automation rights to Finder`**, rồi khai thác kỹ thuật trước đó để nâng quyền lên FDA\*.
 
-### **FDA to TCC permissions**
+### <span class="translation-source-anchor" id="fda-to-tcc-permissions"></span>**FDA đến các quyền TCC**
 
-Tên TCC của **Full Disk Access** là **`kTCCServiceSystemPolicyAllFiles`**
+Tên của **Full Disk Access** trong TCC là **`kTCCServiceSystemPolicyAllFiles`**
 
-Tôi không nghĩ đây là một kiểu privesc thực sự, nhưng cứ nêu ra phòng khi bạn thấy hữu ích: Nếu kiểm soát được một chương trình có FDA, bạn có thể **sửa đổi cơ sở dữ liệu TCC của người dùng và tự cấp cho mình bất kỳ quyền truy cập nào**. Việc này có thể hữu ích như một kỹ thuật persistence trong trường hợp bạn mất quyền FDA.
+Tôi không nghĩ đây thực sự là một cách nâng quyền, nhưng phòng khi bạn thấy hữu ích: Nếu kiểm soát một chương trình có FDA, bạn có thể **sửa đổi cơ sở dữ liệu TCC của người dùng và tự cấp bất kỳ quyền truy cập nào**. Điều này có thể hữu ích như một kỹ thuật duy trì quyền truy cập trong trường hợp bạn mất quyền FDA.
 
-### **SIP Bypass to TCC Bypass**
+### <span class="translation-source-anchor" id="sip-bypass-to-tcc-bypass"></span>**Bỏ qua SIP để bỏ qua TCC**
 
-Cơ sở dữ liệu **TCC** của hệ thống được bảo vệ bởi **SIP**, vì vậy chỉ những tiến trình có **entitlements được chỉ định mới có thể sửa đổi** nó. Do đó, nếu kẻ tấn công tìm được **SIP bypass** đối với một **file** (có thể sửa đổi một file bị SIP hạn chế), họ sẽ có thể:
+**Cơ sở dữ liệu TCC** của hệ thống được **SIP** bảo vệ; vì vậy, chỉ những tiến trình có **các entitlement được chỉ định mới có thể sửa đổi** cơ sở dữ liệu này. Do đó, nếu kẻ tấn công tìm được cách **bỏ qua SIP** đối với một **tệp** (có thể sửa đổi tệp bị SIP hạn chế), họ sẽ có thể:
 
-- **Gỡ bỏ lớp bảo vệ** của cơ sở dữ liệu TCC và tự cấp cho mình mọi quyền TCC. Chẳng hạn, họ có thể khai thác bất kỳ file nào sau đây:
+- **Loại bỏ cơ chế bảo vệ** của một cơ sở dữ liệu TCC và tự cấp mọi quyền TCC. Chẳng hạn, họ có thể khai thác bất kỳ tệp nào sau đây:
   - Cơ sở dữ liệu TCC của hệ thống
   - REG.db
   - MDMOverrides.plist
 
-Tuy nhiên, còn một cách khác để khai thác **SIP bypass nhằm bypass TCC**: file `/Library/Apple/Library/Bundles/TCC_Compatibility.bundle/Contents/Resources/AllowApplicationsList.plist` là danh sách allow list các ứng dụng cần ngoại lệ TCC. Vì vậy, nếu kẻ tấn công có thể **gỡ bỏ lớp bảo vệ SIP** khỏi file này và thêm **ứng dụng của mình**, ứng dụng đó sẽ có thể bypass TCC.\
-Ví dụ, để thêm Terminal:
+Tuy nhiên, còn một cách khác để khai thác việc **bỏ qua SIP nhằm bỏ qua TCC**: tệp `/Library/Apple/Library/Bundles/TCC_Compatibility.bundle/Contents/Resources/AllowApplicationsList.plist` là danh sách cho phép gồm các ứng dụng cần được miễn trừ khỏi TCC. Vì vậy, nếu kẻ tấn công có thể **loại bỏ cơ chế bảo vệ SIP** đối với tệp này và thêm **ứng dụng của chính mình** vào, ứng dụng đó sẽ có thể bỏ qua TCC.\
+Ví dụ, để thêm terminal:
 
 ```bash
 # Get needed info
@@ -798,7 +798,7 @@ AllowApplicationsList.plist:
 </plist>
 ```
 
-### TCC Bypasses
+### <span class="translation-source-anchor" id="tcc-bypasses"></span>Các cách vượt qua TCC
 
 
 {{#ref}}
@@ -809,16 +809,16 @@ macos-tcc-bypasses/
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
-- [1] [Tìm hiểu chuyên sâu về macOS TCC.db - Blog Rainforest QA](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive)
-- [2] [maclTrack.command - script theo dõi com.apple.macl (Gist của brunerd)](https://gist.githubusercontent.com/brunerd/8bbf9ba66b2a7787e1a6658816f3ad3b/raw/34cabe2751fb487dc7c3de544d1eb4be04701ac5/maclTrack.command)
+- [1] [Phân tích chuyên sâu về TCC.db trên macOS - Blog Rainforest QA](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive)
+- [2] [maclTrack.command - tập lệnh theo dõi com.apple.macl (Gist của brunerd)](https://gist.githubusercontent.com/brunerd/8bbf9ba66b2a7787e1a6658816f3ad3b/raw/34cabe2751fb487dc7c3de544d1eb4be04701ac5/maclTrack.command)
 - [3] [Theo dõi và xử lý com.apple.macl](https://www.brunerd.com/blog/2020/01/07/track-and-tackle-com-apple-macl/)
-- [4] [Vô tình và có chủ đích vượt qua các biện pháp bảo vệ quyền riêng tư người dùng của macOS TCC](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
-- [5] [Thay đổi thư mục home và bypass TCC, hay CVE-2020-27937](https://wojciechregula.blog/post/change-home-directory-and-bypass-tcc-aka-cve-2020-27937/)
-- [6] [SQL Injection trong TCC: và tại sao nó (có lẽ) không phải là rủi ro bảo mật (lần này)](https://wts.dev/posts/tcc-sql-injection/)
+- [4] [Vượt qua các biện pháp bảo vệ quyền riêng tư của người dùng bằng TCC trên macOS do vô tình và có chủ đích](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
+- [5] [Thay đổi thư mục home và vượt qua TCC, còn gọi là CVE-2020-27937](https://wojciechregula.blog/post/change-home-directory-and-bypass-tcc-aka-cve-2020-27937/)
+- [6] [SQL Injection trong TCC: và vì sao nó (có lẽ) không phải là một rủi ro bảo mật (lần này)](https://wts.dev/posts/tcc-sql-injection/)
 - [7] [Vị trí và cách thu thập TCC.db trên macOS](https://www.tccparser.com/en/blog/tcc-db-location-acquisition)
 - [8] [Cấu hình App Sandbox trên macOS](https://developer.apple.com/documentation/xcode/configuring-the-macos-app-sandbox)
-- [9] [Entitlement camera](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.device.camera)
-- [10] [Cài đặt payload quản lý thiết bị Privacy Preferences Policy Control cho thiết bị Apple](https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a/web)
-- [11] [Phân tích một vụ xâm nhập macOS từ bước dụ dỗ đến khi xâm nhập thành công](https://www.microsoft.com/en-us/security/blog/2026/04/16/dissecting-sapphire-sleets-macos-intrusion-from-lure-to-compromise/)
+- [9] [Quyền truy cập camera](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.device.camera)
+- [10] [Các thiết lập payload quản lý thiết bị để kiểm soát chính sách tùy chọn quyền riêng tư cho thiết bị Apple](https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a/web)
+- [11] [Phân tích một vụ xâm nhập macOS từ mồi nhử đến khi hệ thống bị xâm nhập](https://www.microsoft.com/en-us/security/blog/2026/04/16/dissecting-sapphire-sleets-macos-intrusion-from-lure-to-compromise/)
 
 {{#include ../../../../banners/hacktricks-training.md}}

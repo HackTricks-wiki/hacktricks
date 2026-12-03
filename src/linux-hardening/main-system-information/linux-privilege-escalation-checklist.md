@@ -1,166 +1,166 @@
-# Danh sách kiểm tra nâng quyền Linux
+# <span class="translation-source-anchor" id="linux-privilege-escalation-checklist"></span>Danh sách kiểm tra leo thang đặc quyền Linux
 
 {{#include ../../banners/hacktricks-training.md}}
 
-# Danh sách kiểm tra - Nâng quyền Linux
+# <span class="translation-source-anchor" id="checklist---linux-privilege-escalation"></span>Danh sách kiểm tra - Leo thang đặc quyền Linux
 
 
 
-### **Công cụ tốt nhất để tìm các vector nâng quyền cục bộ trên Linux:** [**LinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/linPEAS)
+### <span class="translation-source-anchor" id="best-tool-to-look-for-linux-local-privilege-escalation-vectors-linpeas"></span>**Công cụ tốt nhất để tìm các vectơ leo thang đặc quyền cục bộ trên Linux:** [**LinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/linPEAS)
 
-### [Thông tin hệ thống](../linux-basics/linux-privilege-escalation/index.html#system-information)
+### <span class="translation-source-anchor" id="system-information"></span>[Thông tin hệ thống](../linux-basics/linux-privilege-escalation/index.html#system-information)
 
 - [ ] Lấy **thông tin hệ điều hành**
-- [ ] Kiểm tra [**PATH**](../linux-basics/linux-privilege-escalation/index.html#path), có **thư mục nào ghi được** không?
+- [ ] Kiểm tra [**PATH**](../linux-basics/linux-privilege-escalation/index.html#path), có **thư mục nào có thể ghi** không?
 - [ ] Kiểm tra [**biến môi trường**](../linux-basics/linux-privilege-escalation/index.html#env-info), có thông tin nhạy cảm nào không?
-- [ ] Tìm [**kernel exploit**](../linux-basics/linux-privilege-escalation/index.html#kernel-exploits) **bằng script** (DirtyCow?)
-- [ ] Trước khi chạy kernel PoC, hãy xác minh **các điều kiện tiên quyết thực tế**, không chỉ dựa vào `uname -r`: kiến trúc, các tùy chọn/module `CONFIG_*` bắt buộc, khả năng tạo namespace và các biện pháp giảm thiểu đang hoạt động. Ví dụ: kiểm tra khả năng sử dụng user/network namespace bằng `unshare -Urn true`; các exploit netfilter hiện đại có thể cần `CONFIG_USER_NS`, user namespace không đặc quyền và `CONFIG_NF_TABLES`.<sup>[[3]](#references)</sup>
-- [ ] **Kiểm tra** xem [**phiên bản sudo có lỗ hổng hay không**](../linux-basics/linux-privilege-escalation/index.html#sudo-version)
+- [ ] Tìm [**lỗ hổng khai thác kernel**](../linux-basics/linux-privilege-escalation/index.html#kernel-exploits) **bằng các tập lệnh** (DirtyCow?)
+- [ ] Trước khi chạy PoC kernel, hãy xác minh **các điều kiện tiên quyết thực tế**, không chỉ `uname -r`: kiến trúc, các tùy chọn/mô-đun `CONFIG_*` bắt buộc, khả năng tạo namespace và các biện pháp giảm thiểu đang hoạt động. Ví dụ: kiểm tra khả năng sử dụng namespace người dùng/mạng bằng `unshare -Urn true`; các lỗ hổng khai thác netfilter hiện đại có thể yêu cầu `CONFIG_USER_NS`, namespace người dùng không đặc quyền và `CONFIG_NF_TABLES`.<sup>[[3]](#references)</sup>
+- [ ] **Kiểm tra** xem [**phiên bản sudo** có dễ bị tấn công không](../linux-basics/linux-privilege-escalation/index.html#sudo-version)
 - [ ] [**Dmesg** xác minh chữ ký thất bại](../linux-basics/linux-privilege-escalation/index.html#dmesg-signature-verification-failed)
-- [ ] Kiểm tra [**cấu hình sai kernel module và việc tải module**](kernel-modules-and-modprobe.md#kernel-module-and-module-loading-misconfigurations): `insmod`, `modinfo`, `lsmod`, `dmesg`, thực thi chữ ký và `modules_disabled`.
-- [ ] Kiểm tra [**các đường dẫn lạm dụng kernel.modprobe / modprobe_path**](kernel-modules-and-modprobe.md#kernelmodprobe--modprobe_path-abuse-checks) nếu có thể sửa đổi hoặc kích hoạt đường dẫn helper.
-- [ ] Kiểm tra [**các đường dẫn ghi được trong /lib/modules**](kernel-modules-and-modprobe.md#writable-libmodules-review), bao gồm các tệp `.ko*` và metadata `modules.*` ghi được.
-- [ ] Liệt kê thêm thông tin hệ thống ([ngày giờ, thống kê hệ thống, thông tin CPU, máy in](../linux-basics/linux-privilege-escalation/index.html#more-system-enumeration))
-- [ ] [Liệt kê thêm các biện pháp phòng thủ](../linux-basics/linux-privilege-escalation/index.html#enumerate-possible-defenses)
+- [ ] Xem xét [**các cấu hình sai về mô-đun kernel và việc tải mô-đun**](kernel-modules-and-modprobe.md#kernel-module-and-module-loading-misconfigurations): `insmod`, `modinfo`, `lsmod`, `dmesg`, thực thi chữ ký và `modules_disabled`.
+- [ ] Kiểm tra [**các đường dẫn có thể bị lạm dụng kernel.modprobe / modprobe_path**](kernel-modules-and-modprobe.md#kernelmodprobe--modprobe_path-abuse-checks) nếu có thể sửa đổi hoặc kích hoạt đường dẫn trình trợ giúp.
+- [ ] Kiểm tra [**các đường dẫn /lib/modules có quyền ghi**](kernel-modules-and-modprobe.md#writable-libmodules-review), bao gồm các tệp `.ko*` có thể ghi và siêu dữ liệu `modules.*`.
+- [ ] Liệt kê thêm thông tin hệ thống ( [ngày giờ, thống kê hệ thống, thông tin CPU, máy in](../linux-basics/linux-privilege-escalation/index.html#more-system-enumeration))
+- [ ] [Liệt kê thêm các cơ chế phòng vệ](../linux-basics/linux-privilege-escalation/index.html#enumerate-possible-defenses)
 
-### [Ổ đĩa](../linux-basics/linux-privilege-escalation/index.html#drives)
+### <span class="translation-source-anchor" id="drives"></span>[Ổ đĩa](../linux-basics/linux-privilege-escalation/index.html#drives)
 
-- [ ] **Liệt kê** các ổ đĩa đã mount
-- [ ] Có ổ đĩa nào **chưa được mount** không?
-- [ ] Có **thông tin đăng nhập trong fstab** không?
+- [ ] **Liệt kê các ổ đĩa đã gắn kết**
+- [ ] **Có ổ đĩa nào chưa được gắn kết không?**
+- [ ] **Có thông tin đăng nhập nào trong fstab không?**
 
-### [**Phần mềm đã cài đặt**](../linux-basics/linux-privilege-escalation/index.html#installed-software)
+### <span class="translation-source-anchor" id="installed-software"></span>[**Phần mềm đã cài đặt**](../linux-basics/linux-privilege-escalation/index.html#installed-software)
 
-- [ ] **Kiểm tra xem có cài đặt** [**phần mềm hữu ích**](../linux-basics/linux-privilege-escalation/index.html#useful-software) **hay không**
-- [ ] **Kiểm tra xem có cài đặt** [**phần mềm dễ bị tấn công**](../linux-basics/linux-privilege-escalation/index.html#vulnerable-software-installed) **hay không**
-- [ ] Trên Debian/Ubuntu, kiểm tra xem đã cài đặt/bật **quét interpreter của needrestart** chưa: `dpkg-query -W needrestart 2>/dev/null; grep -R interpscan /etc/needrestart 2>/dev/null`. Các bản dễ bị tấn công đã vượt qua ranh giới đặc quyền bằng cách tái sử dụng `PYTHONPATH`/`RUBYLIB` do attacker kiểm soát, chạy đua với `/proc/<pid>/exe` hoặc quét các đường dẫn Perl do attacker kiểm soát khi APT hoặc `unattended-upgrades` gọi needrestart với quyền root.<sup>[[4]](#references)</sup>
+- [ ] **Kiểm tra xem có**[ **phần mềm hữu ích**](../linux-basics/linux-privilege-escalation/index.html#useful-software) **được cài đặt**
+- [ ] **Kiểm tra** [**phần mềm dễ bị tấn công**](../linux-basics/linux-privilege-escalation/index.html#vulnerable-software-installed) **đã cài đặt**
+- [ ] Trên Debian/Ubuntu, hãy kiểm tra xem **quét trình thông dịch của needrestart** đã được cài đặt/bật chưa: `dpkg-query -W needrestart 2>/dev/null; grep -R interpscan /etc/needrestart 2>/dev/null`. Các bản dựng dễ bị tấn công đã vượt qua ranh giới đặc quyền bằng cách tái sử dụng `PYTHONPATH`/`RUBYLIB` do kẻ tấn công kiểm soát, chạy đua với `/proc/<pid>/exe`, hoặc quét các đường dẫn Perl do kẻ tấn công kiểm soát khi APT hoặc `unattended-upgrades` gọi needrestart với quyền root.<sup>[[4]](#references)</sup>
 
-### [Tiến trình](../linux-basics/linux-privilege-escalation/index.html#processes)
+### <span class="translation-source-anchor" id="processes"></span>[Tiến trình](../linux-basics/linux-privilege-escalation/index.html#processes)
 
-- [ ] Có **phần mềm không rõ nguồn gốc nào đang chạy** không?
-- [ ] Có phần mềm nào chạy với **đặc quyền cao hơn mức cần thiết** không?
-- [ ] Tìm **exploit cho các tiến trình đang chạy** (đặc biệt là phiên bản đang chạy).
-- [ ] Bạn có thể **sửa binary** của tiến trình đang chạy nào không?
-- [ ] **Theo dõi tiến trình** và kiểm tra xem có tiến trình đáng chú ý nào chạy thường xuyên không.
-- [ ] Bạn có thể **đọc** bộ nhớ của **tiến trình đáng chú ý** nào không (nơi có thể lưu mật khẩu)?
+- [ ] Có **phần mềm không xác định nào đang chạy** không?
+- [ ] Có phần mềm nào đang chạy với **nhiều đặc quyền hơn mức cần thiết** không?
+- [ ] Tìm **lỗ hổng khai thác được trong các tiến trình đang chạy** (đặc biệt là phiên bản đang chạy).
+- [ ] Bạn có thể **sửa đổi tệp nhị phân** của tiến trình nào đang chạy không?
+- [ ] **Giám sát các tiến trình** và kiểm tra xem có tiến trình đáng chú ý nào thường xuyên chạy không.
+- [ ] Bạn có thể **đọc** một phần **bộ nhớ tiến trình** đáng chú ý nào không (nơi có thể lưu mật khẩu)?
 
-### [Tác vụ đã lên lịch/Cron?](../linux-basics/linux-privilege-escalation/index.html#scheduled-jobs)
+### <span class="translation-source-anchor" id="scheduledcron-jobs"></span>[Tác vụ đã lên lịch/Cron?](../linux-basics/linux-privilege-escalation/index.html#scheduled-jobs)
 
-- [ ] Có cron nào đang sửa đổi [**PATH** ](../linux-basics/linux-privilege-escalation/index.html#cron-path) và bạn có thể **ghi** vào đó không?
-- [ ] Có [**wildcard** ](../linux-basics/linux-privilege-escalation/index.html#cron-using-a-script-with-a-wildcard-wildcard-injection)nào trong tác vụ cron không?
-- [ ] Có [**script có thể sửa đổi** ](../linux-basics/linux-privilege-escalation/index.html#cron-script-overwriting-and-symlink)nào đang được **thực thi** hoặc nằm trong **thư mục có thể sửa đổi** không?
-- [ ] Bạn có phát hiện **script** nào có thể hoặc đang được [**thực thi** rất **thường xuyên**](../linux-basics/linux-privilege-escalation/index.html#frequent-cron-jobs) không? (mỗi 1, 2 hoặc 5 phút)
+- [ ] Có cron nào sửa đổi [**PATH** ](../linux-basics/linux-privilege-escalation/index.html#cron-path)và bạn có thể **ghi** vào đó không?
+- [ ] Có [**ký tự đại diện** ](../linux-basics/linux-privilege-escalation/index.html#cron-using-a-script-with-a-wildcard-wildcard-injection)nào trong tác vụ cron không?
+- [ ] Có [**tập lệnh có thể sửa đổi** ](../linux-basics/linux-privilege-escalation/index.html#cron-script-overwriting-and-symlink)nào đang được **thực thi** hoặc nằm trong **thư mục có thể sửa đổi** không?
+- [ ] Bạn có phát hiện tập lệnh **nào** có thể hoặc đang được [**thực thi** rất **thường xuyên**](../linux-basics/linux-privilege-escalation/index.html#frequent-cron-jobs) không? (mỗi 1, 2 hoặc 5 phút)
 
-### [Dịch vụ](../linux-basics/linux-privilege-escalation/index.html#services)
+### <span class="translation-source-anchor" id="services"></span>[Dịch vụ](../linux-basics/linux-privilege-escalation/index.html#services)
 
-- [ ] Có tệp **.service ghi được** nào không?
-- [ ] Có **binary ghi được** nào được **dịch vụ** thực thi không?
-- [ ] Có **helper, tệp cấu hình hoặc tệp môi trường ghi được nào được root unit tham chiếu** không (`ExecStartPre=`, `ExecStartPost=`, `EnvironmentFile=`)? Kiểm tra unit đã hợp nhất bằng `systemctl cat <unit>` và xem lại [việc lạm dụng tệp service/socket](../interesting-files-permissions/write-to-root.md).
-- [ ] Có workflow đặc quyền theo yêu cầu nào chạy helper trong thư mục cấp thấp hơn mà người dùng có thể ghi không? Kiểm tra cả helper lẫn thư mục cha để tìm [việc thực thi đường dẫn do người dùng sửa đổi với quyền root](../interesting-files-permissions/write-to-root.md#root-executing-user-writable-scriptsbinaries); helper chạy trong thời gian ngắn có thể chỉ xuất hiện khi workflow đang chạy.
-- [ ] Có **thư mục nào trong PATH của systemd ghi được** không?
-- [ ] Có **systemd unit drop-in ghi được** nào trong `/etc/systemd/system/<unit>.d/*.conf` có thể ghi đè `ExecStart`/`User` không?<sup>[[2]](#references)</sup>
+- [ ] Có tệp **.service có quyền ghi** nào không?
+- [ ] Có **tệp nhị phân có quyền ghi** nào được **dịch vụ** thực thi không?
+- [ ] Có **trợ giúp, cấu hình hoặc tệp môi trường có quyền ghi nào được một unit chạy với quyền root tham chiếu** không (`ExecStartPre=`, `ExecStartPost=`, `EnvironmentFile=`)? Kiểm tra unit đã hợp nhất bằng `systemctl cat <unit>` và xem xét [việc lạm dụng tệp dịch vụ/socket](../interesting-files-permissions/write-to-root.md).
+- [ ] Một quy trình đặc quyền chạy theo yêu cầu có chạy trình trợ giúp trong thư mục có quyền ghi nhưng đặc quyền thấp hơn không? Kiểm tra cả trình trợ giúp lẫn thư mục cha của nó để tìm [việc thực thi bằng quyền root các đường dẫn có thể bị người dùng sửa đổi](../interesting-files-permissions/write-to-root.md#root-executing-user-writable-scriptsbinaries); các trình trợ giúp chạy trong thời gian ngắn có thể chỉ xuất hiện khi quy trình đang chạy.
+- [ ] Có **thư mục có quyền ghi trong PATH của systemd** nào không?
+- [ ] Có **tệp bổ sung của unit systemd có quyền ghi** nào trong `/etc/systemd/system/<unit>.d/*.conf` có thể ghi đè `ExecStart`/`User` không?<sup>[[2]](#references)</sup>
 
-### [Timer](../linux-basics/linux-privilege-escalation/index.html#timers)
+### <span class="translation-source-anchor" id="timers"></span>[Bộ hẹn giờ](../linux-basics/linux-privilege-escalation/index.html#timers)
 
-- [ ] Có **timer ghi được** nào không?
+- [ ] Có **bộ hẹn giờ có thể ghi** nào không?
 
-### [Socket](../linux-basics/linux-privilege-escalation/index.html#sockets)
+### <span class="translation-source-anchor" id="sockets"></span>[Socket](../linux-basics/linux-privilege-escalation/index.html#sockets)
 
-- [ ] Có tệp **.socket ghi được** nào không?
+- [ ] Có tệp **.socket có thể ghi** nào không?
 - [ ] Bạn có thể **giao tiếp với socket nào** không?
-- [ ] Có **HTTP socket** nào chứa thông tin đáng chú ý không?
-- [ ] Bạn có thể truy cập [**API của container runtime hoặc node agent**](../containers-namespaces/container-security/runtime-api-and-daemon-exposure.md) như `docker.sock`, `containerd.sock`, `crio.sock`, `podman.sock`, `buildkitd.sock` hoặc endpoint kubelet không? Hãy kiểm tra API HTTP/gRPC thô ngay cả khi không có CLI thường dùng.
+- [ ] Có **socket HTTP** nào chứa thông tin đáng chú ý không?
+- [ ] Bạn có thể truy cập [**API của bộ chạy container hoặc tác nhân nút**](../containers-namespaces/container-security/runtime-api-and-daemon-exposure.md) nào như `docker.sock`, `containerd.sock`, `crio.sock`, `podman.sock`, `buildkitd.sock` hoặc điểm cuối kubelet không? Thử API HTTP/gRPC thô ngay cả khi không có CLI thường dùng.
 
 ### [D-Bus](../linux-basics/linux-privilege-escalation/index.html#d-bus)
 
-- [ ] Bạn có thể **giao tiếp với D-Bus nào** không?
+- [ ] Bạn có thể **giao tiếp qua D-Bus nào** không?
 
-### [Mạng](../linux-basics/linux-privilege-escalation/index.html#network)
+### <span class="translation-source-anchor" id="network"></span>[Mạng](../linux-basics/linux-privilege-escalation/index.html#network)
 
-- [ ] Liệt kê mạng để xác định vị trí của bạn
-- [ ] Có **cổng mở nào trước đây bạn không truy cập được** nhưng giờ có thể truy cập sau khi lấy được shell trên máy không?
-- [ ] Bạn có thể **bắt gói tin** bằng `tcpdump` không?
+- [ ] Liệt kê mạng để biết bạn đang ở đâu
+- [ ] Có **cổng mở nào trước đây bạn không thể truy cập** trước khi mở shell bên trong máy không?
+- [ ] Bạn có thể **nghe lén lưu lượng mạng** bằng `tcpdump` không?
 
-### [Người dùng](../linux-basics/linux-privilege-escalation/index.html#users)
+### <span class="translation-source-anchor" id="users"></span>[Người dùng](../linux-basics/linux-privilege-escalation/index.html#users)
 
-- [ ] Liệt kê **người dùng/nhóm** thông thường
-- [ ] Bạn có **UID rất lớn** không? **Máy** có **dễ bị tấn công** không?
-- [ ] Bạn có thể [**nâng quyền nhờ một nhóm**](../user-information/interesting-groups-linux-pe/index.html) mà bạn thuộc về không?
-- [ ] Có dữ liệu **clipboard** không?
+- [ ] **Liệt kê** người dùng/nhóm chung
+- [ ] Bạn có **UID rất lớn** không? **Máy** có **lỗ hổng** không?
+- [ ] Bạn có thể [**nâng cấp đặc quyền nhờ một nhóm**](../user-information/interesting-groups-linux-pe/index.html) mà bạn thuộc về không?
+- [ ] Dữ liệu **bảng tạm** ?
 - [ ] Chính sách mật khẩu?
-- [ ] Thử **dùng** mọi **mật khẩu đã biết** mà bạn phát hiện trước đó để đăng nhập bằng **từng người dùng** có thể. Cũng thử đăng nhập không cần mật khẩu.
+- [ ] Hãy thử **dùng** mọi **mật khẩu đã biết** mà bạn đã phát hiện trước đó để đăng nhập **bằng từng** **người dùng** có thể. Cũng hãy thử đăng nhập mà không cần mật khẩu.
 
-### [PATH ghi được](../linux-basics/linux-privilege-escalation/index.html#writable-path-abuses)
+### <span class="translation-source-anchor" id="writable-path"></span>[PATH có thể ghi](../linux-basics/linux-privilege-escalation/index.html#writable-path-abuses)
 
-- [ ] Nếu bạn có **quyền ghi vào thư mục nào đó trong PATH**, bạn có thể nâng quyền
+- [ ] Nếu bạn có **quyền ghi vào một thư mục trong PATH** , bạn có thể nâng cấp đặc quyền
 
-### [Lệnh SUDO và SUID](../linux-basics/linux-privilege-escalation/index.html#sudo-and-suid)
+### <span class="translation-source-anchor" id="sudo-and-suid-commands"></span>[Lệnh SUDO và SUID](../linux-basics/linux-privilege-escalation/index.html#sudo-and-suid)
 
-- [ ] Bạn có thể chạy **lệnh nào bằng sudo** không? Bạn có thể dùng nó để ĐỌC, GHI hoặc THỰC THI bất cứ thứ gì với quyền root không? ([**GTFOBins**](https://gtfobins.github.io))
-- [ ] Nếu `sudo -l` cho phép `sudoedit`, hãy kiểm tra **chèn tham số sudoedit** (CVE-2023-22809) thông qua `SUDO_EDITOR`/`VISUAL`/`EDITOR` để sửa các tệp tùy ý trên phiên bản dễ bị tấn công (`sudo -V` < 1.9.12p2). Ví dụ: `SUDO_EDITOR="vim -- /etc/sudoers" sudoedit /etc/hosts`.<sup>[[1]](#references)</sup>
-- [ ] Có **binary SUID nào có thể bị khai thác** không? ([**GTFOBins**](https://gtfobins.github.io))
-- [ ] Các lệnh [**sudo** có bị giới hạn theo **đường dẫn** không? Bạn có thể **vượt qua** các hạn chế đó không](../linux-basics/linux-privilege-escalation/index.html#sudo-execution-bypassing-paths)?
-- [ ] [**Lệnh Sudo/binary SUID không chỉ định đường dẫn**](../linux-basics/linux-privilege-escalation/index.html#sudo-command-suid-binary-without-command-path)?
-- [ ] [**Binary SUID chỉ định đường dẫn**](../linux-basics/linux-privilege-escalation/index.html#suid-binary-with-command-path)? Vượt qua giới hạn
+- [ ] Bạn có thể thực thi **bất kỳ lệnh nào bằng sudo** không? Bạn có thể dùng nó để ĐỌC, GHI hoặc THỰC THI bất cứ thứ gì với quyền root không? ([**GTFOBins**](https://gtfobins.github.io))
+- [ ] Nếu `sudo -l` cho phép `sudoedit`, hãy kiểm tra **lỗi chèn tham số sudoedit** (CVE-2023-22809) qua `SUDO_EDITOR`/`VISUAL`/`EDITOR` để chỉnh sửa các tệp tùy ý trên những phiên bản dễ bị tấn công (`sudo -V` < 1.9.12p2). Ví dụ: `SUDO_EDITOR="vim -- /etc/sudoers" sudoedit /etc/hosts`.<sup>[[1]](#references)</sup>
+- [ ] Có **tệp nhị phân SUID có thể khai thác** nào không? ([**GTFOBins**](https://gtfobins.github.io))
+- [ ] Các lệnh [**sudo** có bị **giới hạn** theo **đường dẫn** không? Bạn có thể **vượt qua** các giới hạn đó](../linux-basics/linux-privilege-escalation/index.html#sudo-execution-bypassing-paths) không?
+- [ ] [**Tệp nhị phân Sudo/SUID không chỉ định đường dẫn**](../linux-basics/linux-privilege-escalation/index.html#sudo-command-suid-binary-without-command-path)?
+- [ ] [**Tệp nhị phân SUID có chỉ định đường dẫn**](../linux-basics/linux-privilege-escalation/index.html#suid-binary-with-command-path)? Vượt qua
 - [ ] [**Lỗ hổng LD_PRELOAD**](../interesting-files-permissions/suid-shared-library-and-linker-abuse.md#ld_preload-ld_library_path-and-suid)
-- [ ] Có [**thiếu thư viện .so trong binary SUID**](../interesting-files-permissions/suid-shared-library-and-linker-abuse.md#missing-shared-object-injection) nằm trong thư mục ghi được không?
-- [ ] Có [**RPATH/RUNPATH của SUID hoặc đường dẫn thư viện ghi được**](../interesting-files-permissions/suid-shared-library-and-linker-abuse.md#rpath-and-runpath) không?
-- [ ] Có [**SUDO token khả dụng**](../linux-basics/linux-privilege-escalation/index.html#reusing-sudo-tokens) không? [**Bạn có thể tạo SUDO token**](../linux-basics/linux-privilege-escalation/index.html#var-run-sudo-ts-less-than-username-greater-than) không?
-- [ ] Bạn có thể [**đọc hoặc sửa tệp sudoers**](../linux-basics/linux-privilege-escalation/index.html#etc-sudoers-etc-sudoers-d) không?
+- [ ] [**Thiếu thư viện .so trong tệp nhị phân SUID**](../interesting-files-permissions/suid-shared-library-and-linker-abuse.md#missing-shared-object-injection) từ một thư mục có thể ghi?
+- [ ] [**RPATH/RUNPATH của SUID hoặc đường dẫn thư viện có thể ghi**](../interesting-files-permissions/suid-shared-library-and-linker-abuse.md#rpath-and-runpath)?
+- [ ] Có sẵn [**token SUDO**](../linux-basics/linux-privilege-escalation/index.html#reusing-sudo-tokens) nào không? [**Bạn có thể tạo token SUDO**](../linux-basics/linux-privilege-escalation/index.html#var-run-sudo-ts-less-than-username-greater-than) không?
+- [ ] Bạn có thể [**đọc hoặc sửa đổi các tệp sudoers**](../linux-basics/linux-privilege-escalation/index.html#etc-sudoers-etc-sudoers-d) không?
 - [ ] Bạn có thể [**sửa đổi /etc/ld.so.conf.d/**](../interesting-files-permissions/suid-shared-library-and-linker-abuse.md#linker-configuration) không?
-- [ ] Lệnh [**OpenBSD DOAS**](../linux-basics/linux-privilege-escalation/index.html#doas)
+- [ ] Lệnh [**DOAS của OpenBSD**](../linux-basics/linux-privilege-escalation/index.html#doas)
 
-### [Capabilities](../linux-basics/linux-privilege-escalation/index.html#capabilities)
+### <span class="translation-source-anchor" id="capabilities"></span>[Khả năng](../linux-basics/linux-privilege-escalation/index.html#capabilities)
 
-- [ ] Có binary nào sở hữu **capability bất thường** không?
+- [ ] Có tệp nhị phân nào có **capability bất thường** không?
 
-### [ACL](../linux-basics/linux-privilege-escalation/index.html#acls)
+### <span class="translation-source-anchor" id="acls"></span>[ACL](../linux-basics/linux-privilege-escalation/index.html#acls)
 
-- [ ] Có tệp nào sở hữu **ACL bất thường** không?
+- [ ] Có tệp nào có **ACL bất thường** không?
 
-### [Phiên shell đang mở](../linux-basics/linux-privilege-escalation/index.html#open-shell-sessions)
+### <span class="translation-source-anchor" id="open-shell-sessions"></span>[Các phiên shell đang mở](../linux-basics/linux-privilege-escalation/index.html#open-shell-sessions)
 
-- [ ] **screen**
+- [ ] **màn hình**
 - [ ] **tmux**
 
 ### [SSH](../linux-basics/linux-privilege-escalation/index.html#ssh)
 
-- [ ] **Debian** [**OpenSSL PRNG có thể dự đoán - CVE-2008-0166**](../linux-basics/linux-privilege-escalation/index.html#debian-openssl-predictable-prng-cve-2008-0166)
+- [ ] **Debian** [**PRNG OpenSSL có thể dự đoán - CVE-2008-0166**](../linux-basics/linux-privilege-escalation/index.html#debian-openssl-predictable-prng-cve-2008-0166)
 - [ ] [**Các giá trị cấu hình SSH đáng chú ý**](../linux-basics/linux-privilege-escalation/index.html#ssh-interesting-configuration-values)
 
-### [Tệp đáng chú ý](../linux-basics/linux-privilege-escalation/index.html#interesting-files)
+### <span class="translation-source-anchor" id="interesting-files"></span>[Tệp đáng chú ý](../linux-basics/linux-privilege-escalation/index.html#interesting-files)
 
-- [ ] **Tệp profile** - Có thể đọc dữ liệu nhạy cảm không? Có thể ghi để nâng quyền không?
-- [ ] **Tệp passwd/shadow** - Có thể đọc dữ liệu nhạy cảm không? Có thể ghi để nâng quyền không?
-- [ ] **Kiểm tra các thư mục thường chứa thông tin đáng chú ý** để tìm dữ liệu nhạy cảm
-- [ ] **Tệp ở vị trí lạ/thuộc sở hữu bất thường,** bạn có thể truy cập hoặc sửa đổi các tệp thực thi
-- [ ] Tệp được **sửa đổi** trong vài phút gần đây
+- [ ] **Tệp hồ sơ** - Đọc dữ liệu nhạy cảm? Ghi để leo thang đặc quyền?
+- [ ] **Tệp passwd/shadow** - Đọc dữ liệu nhạy cảm? Ghi để leo thang đặc quyền?
+- [ ] **Kiểm tra các thư mục thường chứa nội dung đáng chú ý** để tìm dữ liệu nhạy cảm
+- [ ] **Tệp ở vị trí bất thường/do bạn sở hữu,** bạn có thể truy cập hoặc chỉnh sửa các tệp thực thi này
+- [ ] **Được sửa đổi** trong vài phút gần đây
 - [ ] **Tệp cơ sở dữ liệu Sqlite**
 - [ ] **Tệp ẩn**
-- [ ] **Script/Binary trong PATH**
+- [ ] **Tập lệnh/tệp nhị phân trong PATH**
 - [ ] **Tệp web** (mật khẩu?)
 - [ ] **Bản sao lưu**?
-- [ ] **Các tệp thường chứa mật khẩu**: Dùng **Linpeas** và **LaZagne**
-- [ ] **Tìm kiếm tổng quát**
+- [ ] **Các tệp thường chứa mật khẩu đã biết**: Dùng **Linpeas** và **LaZagne**
+- [ ] **Tìm kiếm chung**
 
-### [**Tệp ghi được**](../linux-basics/linux-privilege-escalation/index.html#writable-files)
+### <span class="translation-source-anchor" id="writable-files"></span>[**Tệp có thể ghi**](../linux-basics/linux-privilege-escalation/index.html#writable-files)
 
-- [ ] Có thể **sửa thư viện python** để chạy lệnh tùy ý không?
-- [ ] Bạn có thể **sửa tệp log** không? Exploit **Logtotten**
-- [ ] Bạn có thể **sửa /etc/sysconfig/network-scripts/** không? Exploit Centos/Redhat
+- [ ] **Chỉnh sửa thư viện Python** để thực thi lệnh tùy ý?
+- [ ] Bạn có thể **chỉnh sửa tệp nhật ký** không? Khai thác **Logtotten**
+- [ ] Bạn có thể **chỉnh sửa /etc/sysconfig/network-scripts/** không? Khai thác trên Centos/Redhat
 - [ ] Bạn có thể [**ghi vào các tệp ini, int.d, systemd hoặc rc.d**](../linux-basics/linux-privilege-escalation/index.html#init-init-d-systemd-and-rc-d) không?
 
-### [**Thủ thuật khác**](../linux-basics/linux-privilege-escalation/index.html#other-tricks)
+### <span class="translation-source-anchor" id="other-tricks"></span>[**Mẹo khác**](../linux-basics/linux-privilege-escalation/index.html#other-tricks)
 
-- [ ] Bạn có thể [**lạm dụng NFS để nâng quyền**](../linux-basics/linux-privilege-escalation/index.html#nfs-privilege-escalation) không?
+- [ ] Bạn có thể [**lợi dụng NFS để leo thang đặc quyền**](../linux-basics/linux-privilege-escalation/index.html#nfs-privilege-escalation) không?
 - [ ] Bạn có cần [**thoát khỏi shell bị hạn chế**](../linux-basics/linux-privilege-escalation/index.html#escaping-from-restricted-shells) không?
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
-- [1] [Khuyến cáo bảo mật của Sudo: sudoedit cho phép sửa tệp tùy ý](https://www.sudo.ws/security/advisories/sudoedit_any/)
-- [2] [Tài liệu Oracle Linux: cấu hình systemd drop-in](https://docs.oracle.com/en/operating-systems/oracle-linux/8/systemd/ModifyingsystemdConfigurationFiles.html)
-- [3] [Notselwyn: yêu cầu và nghiên cứu về exploit CVE-2024-1086](https://github.com/Notselwyn/CVE-2024-1086)
-- [4] [Khuyến cáo bảo mật của Qualys: LPE trong needrestart](https://www.qualys.com/2024/11/19/needrestart/needrestart.txt)
+- [1] [Khuyến cáo về Sudo: sudoedit cho phép chỉnh sửa tệp tùy ý](https://www.sudo.ws/security/advisories/sudoedit_any/)
+- [2] [Tài liệu Oracle Linux: cấu hình drop-in của systemd](https://docs.oracle.com/en/operating-systems/oracle-linux/8/systemd/ModifyingsystemdConfigurationFiles.html)
+- [3] [Notselwyn: yêu cầu khai thác và nghiên cứu CVE-2024-1086](https://github.com/Notselwyn/CVE-2024-1086)
+- [4] [Thông báo bảo mật của Qualys: LPE trong needrestart](https://www.qualys.com/2024/11/19/needrestart/needrestart.txt)
 {{#include ../../banners/hacktricks-training.md}}

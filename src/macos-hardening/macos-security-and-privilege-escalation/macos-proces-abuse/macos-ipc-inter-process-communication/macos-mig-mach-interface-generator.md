@@ -1,31 +1,31 @@
-# macOS MIG - Mach Interface Generator
+# <span class="translation-source-anchor" id="macos-mig---mach-interface-generator"></span>macOS MIG - Trình tạo giao diện Mach
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Thông tin cơ bản
+## <span class="translation-source-anchor" id="basic-information"></span>Thông tin cơ bản
 
-MIG được tạo ra để **đơn giản hóa quá trình tạo mã Mach IPC**. Về cơ bản, MIG **tạo mã cần thiết** để server và client giao tiếp dựa trên một định nghĩa cho trước. Dù mã được tạo ra không đẹp, nhà phát triển chỉ cần import mã đó và phần mã của họ sẽ đơn giản hơn nhiều.<sup>[[1]](#references)</sup>
+MIG được tạo ra để **đơn giản hóa quá trình tạo mã Mach IPC** . Về cơ bản, nó **tạo mã cần thiết** để máy chủ và máy khách giao tiếp theo một định nghĩa nhất định. Dù mã được tạo ra có xấu đến đâu, nhà phát triển chỉ cần nhập mã đó vào, và mã của họ sẽ đơn giản hơn nhiều so với trước.<sup>[[1]](#references)</sup>
 
-Định nghĩa được viết bằng Interface Definition Language (IDL) với phần mở rộng `.defs`.
+Định nghĩa được chỉ định bằng Ngôn ngữ Định nghĩa Giao diện (IDL) với phần mở rộng `.defs`.
 
 Các định nghĩa này có 5 phần:
 
-- **Khai báo subsystem**: Từ khóa subsystem được dùng để chỉ định **tên** và **id**. Cũng có thể đánh dấu subsystem là **`KernelServer`** nếu server cần chạy trong kernel.<sup>[[4]](#references)</sup>
-- **Các phần bao gồm và import**: MIG sử dụng C-preprocessor nên có thể dùng import. Ngoài ra, có thể dùng `uimport` và `simport` cho mã được tạo ở phía user hoặc server.
-- **Khai báo kiểu**: Có thể định nghĩa các kiểu dữ liệu, dù thông thường sẽ import `mach_types.defs` và `std_types.defs`. Với các kiểu tùy chỉnh, có thể dùng một số cú pháp:
-  - \[i`n/out]tran`: Hàm cần chuyển đổi từ một message đến hoặc sang một message đi
+- **Khai báo subsystem**: Từ khóa subsystem được dùng để chỉ định **tên** và **id**. Bạn cũng có thể đánh dấu nó là **`KernelServer`** nếu máy chủ cần chạy trong kernel.<sup>[[4]](#references)</sup>
+- **Chỉ thị include và import**: MIG sử dụng bộ tiền xử lý C nên có thể dùng các chỉ thị import. Ngoài ra, có thể dùng `uimport` và `simport` cho mã được tạo cho phía người dùng hoặc máy chủ.
+- **Khai báo kiểu**: Có thể định nghĩa các kiểu dữ liệu, mặc dù thông thường sẽ import `mach_types.defs` và `std_types.defs`. Có thể dùng một số cú pháp sau cho các kiểu tùy chỉnh:
+  - \[`n/out]tran`: Hàm cần chuyển đổi từ một thông điệp đến hoặc sang một thông điệp đi
   - `c[user/server]type`: Ánh xạ sang một kiểu C khác.
   - `destructor`: Gọi hàm này khi kiểu dữ liệu được giải phóng.
-- **Các thao tác**: Đây là định nghĩa của các phương thức RPC. Có 5 loại:
-  - `routine`: Mong đợi phản hồi
-  - `simpleroutine`: Không mong đợi phản hồi
-  - `procedure`: Mong đợi phản hồi
-  - `simpleprocedure`: Không mong đợi phản hồi
-  - `function`: Mong đợi phản hồi
+- **Các thao tác**: Đây là các định nghĩa của những phương thức RPC. Có 5 loại khác nhau:
+  - `routine`: Chờ phản hồi
+  - `simpleroutine`: Không chờ phản hồi
+  - `procedure`: Chờ phản hồi
+  - `simpleprocedure`: Không chờ phản hồi
+  - `function`: Chờ phản hồi
 
-### Ví dụ
+### <span class="translation-source-anchor" id="example"></span>Ví dụ
 
-Tạo một tệp định nghĩa, trong trường hợp này là một hàm rất đơn giản:
+Tạo một tệp định nghĩa; trong trường hợp này, tệp có một hàm rất đơn giản:
 
 ```cpp:myipc.defs
 subsystem myipc 500; // Arbitrary name and id
@@ -42,9 +42,9 @@ simpleroutine Subtract(
     n2          :  uint32_t);
 ```
 
-Lưu ý rằng **tham số đầu tiên là cổng cần bind** và MIG sẽ **tự động xử lý reply port** (trừ khi gọi `mig_get_reply_port()` trong mã client). Ngoài ra, **ID của các operation** sẽ được đánh số **tuần tự**, bắt đầu từ subsystem ID đã chỉ định (vì vậy, nếu một operation bị deprecated thì operation đó sẽ bị xóa và dùng `skip` để các operation khác vẫn giữ nguyên ID).
+Lưu ý rằng **đối số đầu tiên là cổng cần liên kết** và MIG sẽ **tự động xử lý cổng phản hồi** (trừ khi gọi `mig_get_reply_port()` trong mã máy khách). Ngoài ra, **ID của các thao tác** sẽ được gán **tuần tự** , bắt đầu từ ID subsystem đã chỉ định (vì vậy nếu một thao tác bị loại bỏ, thao tác đó sẽ bị xóa và dùng `skip` để tiếp tục sử dụng ID của nó).
 
-Giờ hãy dùng MIG để tạo mã server và client có thể giao tiếp với nhau để gọi hàm Subtract:
+Bây giờ hãy dùng MIG để tạo mã máy chủ và máy khách có thể giao tiếp với nhau để gọi hàm Subtract:
 
 ```bash
 mig -header myipcUser.h -sheader myipcServer.h myipc.defs
@@ -53,10 +53,10 @@ mig -header myipcUser.h -sheader myipcServer.h myipc.defs
 Một số tệp mới sẽ được tạo trong thư mục hiện tại.
 
 > [!TIP]
-> Bạn có thể tìm thấy một ví dụ phức tạp hơn trong hệ thống bằng lệnh: `mdfind mach_port.defs`\
-> Và bạn có thể biên dịch tệp đó từ cùng thư mục với lệnh: `mig -DLIBSYSCALL_INTERFACE mach_ports.defs`<sup>[[2]](#references)</sup>
+> Bạn có thể tìm thấy một ví dụ phức tạp hơn trên hệ thống của mình bằng lệnh: `mdfind mach_port.defs`\
+> Và bạn có thể biên dịch ví dụ đó từ cùng thư mục với tệp bằng lệnh: `mig -DLIBSYSCALL_INTERFACE mach_ports.defs`<sup>[[2]](#references)</sup>
 
-Trong các tệp **`myipcServer.c`** và **`myipcServer.h`**, bạn có thể tìm thấy phần khai báo và định nghĩa của struct **`SERVERPREFmyipc_subsystem`**, về cơ bản xác định hàm cần gọi dựa trên message ID nhận được (chúng ta đã chỉ định số bắt đầu là 500):
+Trong các tệp **`myipcServer.c`** và **`myipcServer.h`** , bạn có thể tìm thấy khai báo và định nghĩa của cấu trúc **`SERVERPREFmyipc_subsystem`**, về cơ bản cấu trúc này xác định hàm cần gọi dựa trên ID thông điệp nhận được (chúng ta đã chỉ định số bắt đầu là 500):
 
 {{#tabs}}
 {{#tab name="myipcServer.c"}}
@@ -97,7 +97,7 @@ extern const struct SERVERPREFmyipc_subsystem {
 {{#endtab}}
 {{#endtabs}}
 
-Dựa trên struct trước đó, hàm **`myipc_server_routine`** sẽ nhận **message ID** và trả về hàm thích hợp để gọi:
+Dựa trên cấu trúc trước đó, hàm **`myipc_server_routine`** sẽ nhận **ID thông điệp** và trả về hàm thích hợp cần gọi:
 
 ```c
 mig_external mig_routine_t myipc_server_routine
@@ -114,11 +114,11 @@ mig_external mig_routine_t myipc_server_routine
 }
 ```
 
-Trong ví dụ này, chúng ta chỉ định nghĩa 1 function trong phần định nghĩa. Nhưng nếu định nghĩa thêm function, chúng sẽ nằm trong array **`SERVERPREFmyipc_subsystem`**, function đầu tiên được gán ID **500**, function thứ hai được gán ID **501**...
+Trong ví dụ này, chúng ta chỉ định nghĩa 1 hàm trong các định nghĩa. Nếu định nghĩa thêm các hàm khác, chúng sẽ nằm trong mảng **`SERVERPREFmyipc_subsystem`** ; hàm đầu tiên sẽ được gán ID **500**, hàm thứ hai được gán ID **501**...
 
-Nếu function được kỳ vọng sẽ gửi **reply**, function `mig_internal kern_return_t __MIG_check__Reply__<name>` cũng sẽ tồn tại.
+Nếu hàm được cho là sẽ gửi một **phản hồi** , thì hàm `mig_internal kern_return_t __MIG_check__Reply__<name>` cũng sẽ tồn tại.
 
-Thực tế, có thể nhận diện mối liên hệ này trong struct **`subsystem_to_name_map_myipc`** từ **`myipcServer.h`** (**`subsystem*to_name_map*\***` trong các file khác):
+Trên thực tế, có thể nhận biết mối liên hệ này trong cấu trúc **`subsystem_to_name_map_myipc`** trong **`myipcServer.h`** (**`subsystem*to_name_map*\***`** trong các tệp khác):
 
 ```c
 #ifndef subsystem_to_name_map_myipc
@@ -127,7 +127,7 @@ Thực tế, có thể nhận diện mối liên hệ này trong struct **`subsy
 #endif
 ```
 
-Cuối cùng, một hàm quan trọng khác để server hoạt động là **`myipc_server`**. Hàm này sẽ **gọi hàm** liên quan đến id nhận được:<sup>[[3]](#references)</sup>
+Cuối cùng, một hàm quan trọng khác để máy chủ hoạt động là **`myipc_server`**, hàm này sẽ thực sự **gọi hàm** tương ứng với ID nhận được:<sup>[[3]](#references)</sup>
 
 <pre class="language-c"><code class="lang-c">mig_external boolean_t myipc_server
 	(mach_msg_header_t *InHeadP, mach_msg_header_t *OutHeadP)
@@ -161,9 +161,9 @@ Cuối cùng, một hàm quan trọng khác để server hoạt động là **`m
 }
 </code></pre>
 
-Kiểm tra các dòng được tô sáng ở trên để xem cách truy cập hàm cần gọi theo ID.
+Hãy kiểm tra các dòng đã tô sáng trước đó, nơi truy cập hàm cần gọi theo ID.
 
-Dưới đây là code tạo một **server** và **client** đơn giản, trong đó client có thể gọi các hàm Subtract từ server:
+Sau đây là mã tạo một **máy chủ** và **máy khách** đơn giản, trong đó máy khách có thể gọi các hàm Subtract từ máy chủ:
 
 {{#tabs}}
 {{#tab name="myipc_server.c"}}
@@ -231,37 +231,37 @@ int main() {
 {{#endtab}}
 {{#endtabs}}
 
-### The NDR_record
+### <span class="translation-source-anchor" id="the-ndr_record"></span>NDR_record
 
-NDR_record được `libsystem_kernel.dylib` export; đây là một struct cho phép MIG **chuyển đổi dữ liệu để không phụ thuộc vào hệ thống** đang sử dụng, vì MIG được thiết kế để dùng giữa các hệ thống khác nhau (chứ không chỉ trên cùng một máy).
+NDR_record được `libsystem_kernel.dylib` xuất ra; đây là một cấu trúc cho phép MIG **chuyển đổi dữ liệu để dữ liệu không phụ thuộc vào hệ thống** đang sử dụng, vì MIG được thiết kế để hoạt động giữa các hệ thống khác nhau (chứ không chỉ trên cùng một máy).
 
-Điều này đáng chú ý vì nếu tìm thấy `_NDR_record` trong binary dưới dạng dependency (`jtool2 -S <binary> | grep NDR` hoặc `nm`), điều đó có nghĩa binary là MIG client hoặc server.
+Điều này đáng chú ý vì nếu tìm thấy `_NDR_record` trong một tệp nhị phân dưới dạng một phần phụ thuộc (`jtool2 -S <binary> | grep NDR` hoặc bằng `nm`), thì điều đó có nghĩa là tệp nhị phân đó là máy khách hoặc máy chủ MIG.
 
-Ngoài ra, **MIG server** có dispatch table trong `__DATA.__const` (hoặc trong `__CONST.__constdata` ở macOS kernel và `__DATA_CONST.__const` ở các kernel \*OS khác). Có thể dump bảng này bằng **`jtool2`**.
+Ngoài ra, **máy chủ MIG** có bảng điều phối trong `__DATA.__const` (hoặc trong `__CONST.__constdata` ở nhân macOS và `__DATA_CONST.__const` ở các nhân hệ điều hành khác\*). Có thể kết xuất bảng này bằng **`jtool2`**.
 
-Còn **MIG client** sẽ dùng `__NDR_record` để gửi dữ liệu đến server bằng `__mach_msg`.
+Còn **máy khách MIG** sẽ dùng `__NDR_record` để gửi thông điệp đến máy chủ bằng `__mach_msg`.
 
-## Binary Analysis
+## <span class="translation-source-anchor" id="binary-analysis"></span>Phân tích tệp nhị phân
 
 ### jtool
 
-Vì hiện nay nhiều binary dùng MIG để expose mach ports, nên việc biết cách **xác định MIG đã được sử dụng** và **các function mà MIG thực thi với từng message ID** là rất hữu ích.
+Vì hiện nay nhiều tệp nhị phân dùng MIG để cung cấp các cổng mach, nên cần biết cách **xác định MIG đã được sử dụng** và **các hàm mà MIG thực thi** theo từng ID thông điệp.
 
-[**jtool2 / disarm**](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#disarm-old-jtool2) có thể phân tích thông tin MIG từ Mach-O binary, cho biết message ID và xác định function cần thực thi:
+[**jtool2 / disarm**](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#disarm-old-jtool2) có thể phân tích thông tin MIG từ tệp nhị phân Mach-O, cho biết ID thông điệp và xác định hàm cần thực thi:
 
 ```bash
 jtool2 -d __DATA.__const myipc_server | grep MIG
 ```
 
-Ngoài ra, các hàm MIG là những wrapper bao quanh hàm thực sự được gọi. Vì vậy, bằng cách lấy disassembly và tìm `BL`, bạn có thể tìm ra hàm thực sự được gọi:
+Ngoài ra, các hàm MIG là những hàm bao quanh hàm thực tế được gọi. Vì vậy, bằng cách lấy mã dịch ngược và tìm `BL`, bạn có thể xác định hàm thực tế được gọi:
 
 ```bash
 jtool2 -d __DATA.__const myipc_server | grep BL
 ```
 
-### Assembly
+### <span class="translation-source-anchor" id="assembly"></span>Tập hợp
 
-Trước đó đã đề cập rằng hàm chịu trách nhiệm **gọi hàm thích hợp dựa trên message ID nhận được** là `myipc_server`. Tuy nhiên, thông thường bạn sẽ không có các symbol của binary (tức là không có tên hàm), vì vậy sẽ hữu ích nếu **xem hàm này trông như thế nào khi được decompile**, vì nó luôn rất giống nhau (code của hàm này không phụ thuộc vào các hàm được expose):
+Trước đó đã đề cập rằng hàm chịu trách nhiệm **gọi đúng hàm tùy theo ID thông điệp nhận được** là `myipc_server`. Tuy nhiên, thông thường bạn sẽ không có các ký hiệu của tệp nhị phân (không có tên hàm), vì vậy sẽ hữu ích nếu **xem mã sau khi dịch ngược trông như thế nào** , vì mã này luôn rất giống nhau (mã của hàm này độc lập với các hàm được cung cấp):
 
 {{#tabs}}
 {{#tab name="myipc_server decompiled 1"}}
@@ -309,7 +309,7 @@ Trước đó đã đề cập rằng hàm chịu trách nhiệm **gọi hàm th
 {{#endtab}}
 
 {{#tab name="myipc_server decompiled 2"}}
-Đây là cùng hàm được decompile bằng một phiên bản Hopper miễn phí khác:
+Đây là cùng một hàm được dịch ngược trong một phiên bản Hopper miễn phí khác:
 
 <pre class="language-c"><code class="lang-c">int _myipc_server(int arg0, int arg1) {
     r31 = r31 - 0x40;
@@ -385,26 +385,26 @@ Trước đó đã đề cập rằng hàm chịu trách nhiệm **gọi hàm th
 {{#endtab}}
 {{#endtabs}}
 
-Thực tế, nếu truy cập hàm **`0x100004000`**, bạn sẽ tìm thấy mảng các struct **`routine_descriptor`**. Phần tử đầu tiên của struct là **địa chỉ** nơi **hàm** được triển khai, và **struct có kích thước 0x28 byte**. Vì vậy, cứ mỗi 0x28 byte (bắt đầu từ byte 0), bạn có thể lấy 8 byte, đó sẽ là **địa chỉ của hàm** được gọi:
+Thực ra, nếu truy cập hàm **`0x100004000`** , bạn sẽ tìm thấy mảng các cấu trúc **`routine_descriptor`** . Phần tử đầu tiên của cấu trúc là **địa chỉ** nơi **hàm** được triển khai, và **cấu trúc chiếm 0x28 byte**, vì vậy cứ mỗi 0x28 byte (bắt đầu từ byte 0), bạn có thể lấy 8 byte, đó sẽ là **địa chỉ của hàm** được gọi:
 
 <figure><img src="../../../../images/image (35).png" alt=""><figcaption></figcaption></figure>
 
 <figure><img src="../../../../images/image (36).png" alt=""><figcaption></figcaption></figure>
 
-Có thể trích xuất dữ liệu này [**bằng script Hopper này**](https://github.com/knightsc/hopper/blob/master/scripts/MIG%20Detect.py).
+Có thể trích xuất dữ liệu này [**bằng tập lệnh Hopper này**](https://github.com/knightsc/hopper/blob/master/scripts/MIG%20Detect.py).
 
-Để xem quy trình tạo seed và fuzz các chuỗi message MIG có trạng thái, hãy xem [Stateful Mach IPC fuzzing](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#stateful-mach-ipc-fuzzing).
+Để biết quy trình tạo hạt giống và fuzz các chuỗi thông điệp MIG có trạng thái, hãy xem [Fuzz Mach IPC có trạng thái](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#stateful-mach-ipc-fuzzing).
 
-### Debug
+### <span class="translation-source-anchor" id="debug"></span>Gỡ lỗi
 
-Code do MIG tạo ra cũng gọi `kernel_debug` để tạo log về các thao tác khi bắt đầu và kết thúc. Có thể kiểm tra các log này bằng **`trace`** hoặc **`kdv`**: `kdv all | grep MIG`
+Mã do MIG tạo ra cũng gọi `kernel_debug` để tạo nhật ký về các thao tác khi bắt đầu và kết thúc. Có thể kiểm tra chúng bằng **`trace`** hoặc **`kdv`**: `kdv all | grep MIG`
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [bootstrap_cmds — `migcom.tproj` (bản thân trình biên dịch MIG)](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
-- [2] [XNU — `osfmk/mach/mach_port.defs` (ví dụ về định nghĩa subsystem MIG)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)
-- [3] [XNU — `osfmk/mach/message.h` (bố cục header của Mach message)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/message.h)
-- [4] [XNU — `osfmk/mach/task.defs` (định nghĩa subsystem MIG của task)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task.defs)
+- [2] [XNU — `osfmk/mach/mach_port.defs` (ví dụ về định nghĩa phân hệ MIG)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)
+- [3] [XNU — `osfmk/mach/message.h` (bố cục tiêu đề thông điệp Mach)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/message.h)
+- [4] [XNU — `osfmk/mach/task.defs` (định nghĩa MIG của phân hệ task)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task.defs)
 {{#include ../../../../banners/hacktricks-training.md}}

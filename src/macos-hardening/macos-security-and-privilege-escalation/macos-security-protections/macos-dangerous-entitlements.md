@@ -1,43 +1,43 @@
-# macOS Dangerous Entitlements & TCC perms
+# <span class="translation-source-anchor" id="macos-dangerous-entitlements--tcc-perms"></span>Các Entitlement nguy hiểm trên macOS & quyền TCC
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-Entitlements khai báo các khả năng và ngoại lệ bảo mật mà hệ điều hành cấp cho mã đã ký. Các mục bên dưới tập trung vào những entitlement đặc biệt hữu ích khi rà soát bảo mật theo hướng tấn công.<sup>[[13]](#references)</sup>
+Entitlement khai báo các khả năng và ngoại lệ bảo mật mà hệ điều hành cấp cho mã đã ký. Các mục dưới đây tập trung vào những entitlement đặc biệt hữu ích trong quá trình đánh giá bảo mật chủ động.<sup>[[13]](#references)</sup>
 
 > [!WARNING]
-> Lưu ý rằng các entitlement bắt đầu bằng **`com.apple`** không dành cho bên thứ ba; chỉ Apple mới có thể cấp chúng... Hoặc nếu đang sử dụng chứng chỉ doanh nghiệp, bạn thực sự có thể tự tạo entitlement bắt đầu bằng **`com.apple`** để vượt qua các biện pháp bảo vệ dựa trên entitlement này.
+> Lưu ý rằng các entitlement bắt đầu bằng **`com.apple`** không dành cho bên thứ ba; chỉ Apple mới có thể cấp chúng... Hoặc nếu dùng chứng chỉ doanh nghiệp, bạn thực ra có thể tự tạo entitlement bắt đầu bằng **`com.apple`** và vượt qua các biện pháp bảo vệ dựa trên điều này.
 
-## High
+## <span class="translation-source-anchor" id="high"></span>Cao
 
 ### `com.apple.rootless.install.heritable`
 
-Entitlement **`com.apple.rootless.install.heritable`** cho phép một process **bypass SIP**. Xem [thông tin thêm tại đây](macos-sip.md#com.apple.rootless.install.heritable).
+Entitlement **`com.apple.rootless.install.heritable`** cho phép một tiến trình **vượt qua SIP**. Xem [thông tin thêm tại đây](macos-sip.md#com.apple.rootless.install.heritable).
 
 ### **`com.apple.rootless.install`**
 
-Entitlement **`com.apple.rootless.install`** cho phép một process **bypass SIP**. Xem [thông tin thêm tại đây](macos-sip.md#com.apple.rootless.install).
+Entitlement **`com.apple.rootless.install`** cho phép một tiến trình **vượt qua SIP**. Xem [thông tin thêm tại đây](macos-sip.md#com.apple.rootless.install).
 
-### **`com.apple.system-task-ports` (trước đây có tên là `task_for_pid-allow`)**
+### <span class="translation-source-anchor" id="comapplesystem-task-ports-previously-called-task_for_pid-allow"></span>**`com.apple.system-task-ports` (trước đây có tên là `task_for_pid-allow`)**
 
-Entitlement này cho phép một process lấy **task port của bất kỳ** process nào, ngoại trừ kernel. Xem [**thông tin thêm tại đây**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html).
+Entitlement này cho phép một tiến trình lấy được **cổng tác vụ của bất kỳ** tiến trình nào, ngoại trừ kernel. Xem [**thông tin thêm tại đây**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html).
 
 ### `com.apple.security.get-task-allow`
 
-Entitlement này cho phép các process khác có entitlement **`com.apple.security.cs.debugger`** lấy task port của process được chạy bởi binary có entitlement này và **inject code vào đó**. Xem [**thông tin thêm tại đây**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html).
+Entitlement này cho phép các tiến trình khác có entitlement **`com.apple.security.cs.debugger`** lấy được cổng tác vụ của tiến trình do tệp nhị phân có entitlement này chạy và **tiêm mã vào đó**. Xem [**thông tin thêm tại đây**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html).
 
 ### `com.apple.security.cs.debugger`
 
-Các ứng dụng có Debugging Tool Entitlement có thể gọi `task_for_pid()` để lấy task port hợp lệ của các ứng dụng unsigned và bên thứ ba có `Get Task Allow` được đặt thành `true`. Tuy nhiên, ngay cả khi có debugging tool entitlement, debugger **không thể lấy task port** của các process **không có entitlement `Get Task Allow`**, do đó được System Integrity Protection bảo vệ. Xem [**thông tin thêm tại đây**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger).<sup>[[3]](#references)</sup>
+Các ứng dụng có Entitlement Công cụ gỡ lỗi có thể gọi `task_for_pid()` để lấy cổng tác vụ hợp lệ cho các ứng dụng chưa ký và ứng dụng bên thứ ba có entitlement `Get Task Allow` được đặt thành `true`. Tuy nhiên, ngay cả khi có entitlement công cụ gỡ lỗi, trình gỡ lỗi **không thể lấy cổng tác vụ** của các tiến trình **không có entitlement `Get Task Allow`**, do đó được System Integrity Protection bảo vệ. Xem [**thông tin thêm tại đây**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger).<sup>[[3]](#references)</sup>
 
 ### `com.apple.security.cs.disable-library-validation`
 
-Entitlement này cho phép ứng dụng **tải framework, plug-in hoặc library mà không cần chúng được Apple ký hoặc có cùng Team ID** với executable chính, vì vậy attacker có thể lợi dụng việc tải library tùy ý để inject code. Xem [**thông tin thêm tại đây**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-library-validation).<sup>[[4]](#references)</sup>
+Entitlement này cho phép ứng dụng **tải framework, plug-in hoặc thư viện mà không yêu cầu chúng phải được Apple ký hoặc có cùng Team ID** với tệp thực thi chính, vì vậy kẻ tấn công có thể lợi dụng việc tải thư viện tùy ý để tiêm mã. Xem [**thông tin thêm tại đây**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-library-validation).<sup>[[4]](#references)</sup>
 
 ### `com.apple.private.security.clear-library-validation`
 
-Entitlement này rất giống **`com.apple.security.cs.disable-library-validation`**, nhưng **thay vì** **vô hiệu hóa trực tiếp** library validation, nó cho phép process **gọi system call `csops` để vô hiệu hóa tính năng này** khi đang chạy.
+Entitlement này rất giống với **`com.apple.security.cs.disable-library-validation`** , nhưng **thay vì** **tắt trực tiếp** tính năng xác thực thư viện, nó cho phép tiến trình **gọi lời gọi hệ thống `csops` để tắt tính năng này** khi đang chạy.
 
-Tên entitlement được hardcode trong XNU, ngay cạnh thao tác `csops` sử dụng nó:<sup>[[1]](#references)</sup>
+Tên entitlement được mã hóa cứng trong XNU, bên cạnh thao tác `csops` sử dụng nó:<sup>[[1]](#references)</sup>
 
 ```c
 /* bsd/sys/codesign.h */
@@ -46,7 +46,7 @@ Tên entitlement được hardcode trong XNU, ngay cạnh thao tác `csops` sử
 #define CS_OPS_CLEAR_LV     15  /* clear the library validation flag */
 ```
 
-Bộ xử lý kernel cho `CS_OPS_CLEAR_LV` (`bsd/kern/kern_proc.c`) cho thấy primitive này bị giới hạn đến mức nào:<sup>[[2]](#references)</sup>
+Trình xử lý kernel cho `CS_OPS_CLEAR_LV` (`bsd/kern/kern_proc.c`) cho thấy chính xác phạm vi rất hạn chế của khả năng này:<sup>[[2]](#references)</sup>
 
 ```c
 case CS_OPS_CLEAR_LV: {
@@ -63,56 +63,56 @@ case CS_OPS_CLEAR_LV: {
 
 Vì vậy, thao tác này:
 
-- Chỉ dành cho **macOS** (`ENOTSUP` trên mọi nền tảng khác).
-- Chỉ hoạt động trên chính tiến trình đó (`forself == 1`) — bạn không thể dùng nó để gỡ library validation khỏi tiến trình khác.
-- Yêu cầu tiến trình thực sự **có entitlement này**, đồng thời từ chối nếu tiến trình được đánh dấu `CS_INSTALLER` hoặc đang chạy trong đường dẫn root của subsystem.
-- Xóa **`CS_REQUIRE_LV | CS_FORCED_LV`** khỏi các cờ code-signing của tiến trình.
+- **Chỉ dành cho macOS** (`ENOTSUP` trên mọi nền tảng khác).
+- Chỉ hoạt động trên **chính tiến trình đó** (`forself == 1`) — bạn không thể dùng nó để gỡ bỏ tính năng xác thực thư viện khỏi tiến trình khác.
+- Yêu cầu tiến trình thực sự **có entitlement này**, và từ chối nếu tiến trình được gắn cờ `CS_INSTALLER` hoặc đang chạy trong đường dẫn gốc của một hệ thống con.
+- Xóa **`CS_REQUIRE_LV | CS_FORCED_LV`** khỏi các cờ ký mã của tiến trình.
 
-Comment trong XNU giải thích trường hợp sử dụng dự kiến, đồng thời cho thấy vì sao điều này đáng chú ý với attacker:
+Chú thích trong XNU giải thích trường hợp sử dụng dự kiến, đồng thời cho biết vì sao điều này đáng chú ý với kẻ tấn công:
 
-> Tùy chọn này được dùng để gỡ library validation khỏi một tiến trình đang chạy. Tùy chọn này được dùng trong các kiến trúc plugin khi chương trình cần tải các thư viện không đáng tin cậy. [...] Sau khi tiến trình đã tải thư viện không đáng tin cậy, việc dựa vào library validation về sau sẽ không còn hiệu quả.
+> Tùy chọn này được dùng để gỡ bỏ việc xác thực thư viện khỏi một tiến trình đang chạy. Tùy chọn này được dùng trong các kiến trúc plug-in khi chương trình cần tải thư viện không đáng tin cậy. [...] Sau khi tiến trình đã tải thư viện không đáng tin cậy, việc dựa vào xác thực thư viện về sau sẽ không còn hiệu quả.
 
-Nói cách khác, **bất kỳ binary nào có entitlement này đều là mục tiêu dylib-injection**: chạy code bên trong nó (hoặc thuyết phục nó tải plugin của bạn) sau khi nó đã bỏ `CS_REQUIRE_LV`, và bạn sẽ thừa hưởng mọi quyền mà tiến trình host được tin cậy để thực hiện.
+Nói cách khác, **bất kỳ tệp nhị phân nào mang quyền này đều là mục tiêu để chèn dylib**: chạy mã bên trong tệp đó (hoặc thuyết phục nó tải plug-in của bạn) sau khi nó đã bỏ `CS_REQUIRE_LV`, và bạn sẽ được hưởng mọi quyền mà tiến trình máy chủ được tin cậy để thực hiện.
 
 ### `com.apple.security.cs.allow-dyld-environment-variables`
 
-Entitlement này cho phép **sử dụng các biến môi trường DYLD**, vốn có thể được dùng để inject library và code. Xem [**thông tin chi tiết tại đây**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables).<sup>[[5]](#references)</sup>
+Quyền này cho phép **sử dụng các biến môi trường DYLD** , vốn có thể được dùng để chèn thư viện và mã. Hãy xem [**thông tin thêm tại đây**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables).<sup>[[5]](#references)</sup>
 
-### `com.apple.private.tcc.manager` hoặc `com.apple.rootless.storage`.`TCC`
+### <span class="translation-source-anchor" id="comappleprivatetccmanager-or-comapplerootlessstoragetcc"></span>`com.apple.private.tcc.manager` hoặc `com.apple.rootless.storage`.`TCC`
 
-[**Theo blog này**](https://objective-see.org/blog/blog_0x4C.html) **và** [**blog này**](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/), các entitlement này cho phép tiến trình **chỉnh sửa** cơ sở dữ liệu **TCC**.<sup>[[6]](#references)[[7]](#references)</sup>
+[**Theo bài blog này**](https://objective-see.org/blog/blog_0x4C.html) **và** [**bài blog này**](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/), các quyền này cho phép một tiến trình **sửa đổi** cơ sở dữ liệu **TCC** .<sup>[[6]](#references)[[7]](#references)</sup>
 
-### Các quyền Authorization **`system.install.apple-software`** và **`system.install.apple-software.standard-user`**
+### <span class="translation-source-anchor" id="authorization-rights-systeminstallapple-software-and-systeminstallapple-softwarestandard-user"></span>Các quyền Authorization **`system.install.apple-software`** và **`system.install.apple-software.standard-user`**
 
-Các quyền Authorization Services này kiểm soát việc cài đặt phần mềm do Apple cung cấp. Tiến trình được cấp quyền để nhận các quyền này có thể bỏ qua luồng authorization thông thường, điều này có thể hữu ích cho **privilege escalation**.<sup>[[14]](#references)</sup>
+Các quyền Authorization Services này chi phối việc cài đặt phần mềm do Apple cung cấp. Tiến trình được cấp quyền để nhận các quyền này có thể bỏ qua luồng ủy quyền thông thường, điều này có thể hữu ích cho việc **nâng cao đặc quyền**.<sup>[[14]](#references)</sup>
 
 ### `com.apple.private.security.kext-management`
 
-Entitlement cần thiết để yêu cầu **kernel tải một kernel extension**.
+Quyền cần thiết để yêu cầu **kernel tải một phần mở rộng kernel**.
 
 ### **`com.apple.private.icloud-account-access`**
 
-Entitlement **`com.apple.private.icloud-account-access`** cho phép giao tiếp với dịch vụ XPC **`com.apple.iCloudHelper`**, dịch vụ này sẽ **cung cấp iCloud token**.
+Quyền **`com.apple.private.icloud-account-access`** cho phép giao tiếp với dịch vụ XPC **`com.apple.iCloudHelper`** , dịch vụ này sẽ **cung cấp mã thông báo iCloud**.
 
-**iMovie** và **Garageband** từng có entitlement này.
+**iMovie** và **Garageband** có quyền này.
 
-Để biết thêm **thông tin** về exploit dùng entitlement này để **lấy iCloud token**, hãy xem bài nói chuyện: [**#OBTS v5.0: "What Happens on your Mac, Stays on Apple's iCloud?!" - Wojciech Regula**](https://www.youtube.com/watch?v=_6e2LhmxVc0)<sup>[[8]](#references)</sup>
+Để biết thêm **thông tin** về cách khai thác quyền này để **lấy mã thông báo iCloud** , hãy xem bài nói chuyện: [**#OBTS v5.0: "Điều gì xảy ra trên máy Mac của bạn sẽ ở lại trên iCloud của Apple?!" - Wojciech Regula**](https://www.youtube.com/watch?v=_6e2LhmxVc0)<sup>[[8]](#references)</sup>
 
 ### `com.apple.private.tcc.manager.check-by-audit-token`
 
-TODO: Tôi không biết entitlement này cho phép làm gì
+TODO: Tôi không biết quyền này cho phép làm gì
 
 ### `com.apple.private.apfs.revert-to-snapshot`
 
-TODO: [**Báo cáo này**](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/) đề cập rằng entitlement này có thể được dùng để cập nhật nội dung được SSV bảo vệ sau khi khởi động lại. Nếu bạn biết cách thực hiện, hãy gửi PR!<sup>[[9]](#references)</sup>
+TODO: [**Báo cáo này**](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/) đề cập rằng quyền này có thể được dùng để cập nhật nội dung được SSV bảo vệ sau khi khởi động lại. Nếu bạn biết cách thực hiện, vui lòng gửi PR!<sup>[[9]](#references)</sup>
 
 ### `com.apple.private.apfs.create-sealed-snapshot`
 
-TODO: [**Báo cáo tương tự**](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/) đề cập rằng việc tạo sealed snapshot có thể được dùng để cập nhật nội dung được SSV bảo vệ sau khi khởi động lại. Nếu bạn biết cách thực hiện, hãy gửi PR!<sup>[[9]](#references)</sup>
+TODO: [**Báo cáo tương tự**](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/) đề cập rằng việc tạo ảnh chụp nhanh đã niêm phong có thể được dùng để cập nhật nội dung được SSV bảo vệ sau khi khởi động lại. Nếu bạn biết cách thực hiện, vui lòng gửi PR!<sup>[[9]](#references)</sup>
 
 ### `keychain-access-groups`
 
-Danh sách entitlement này liệt kê các nhóm **keychain** mà ứng dụng có quyền truy cập:
+Danh sách quyền này **nhóm các keychain** mà ứng dụng có quyền truy cập:
 
 ```xml
 <key>keychain-access-groups</key>
@@ -127,13 +127,13 @@ Danh sách entitlement này liệt kê các nhóm **keychain** mà ứng dụng 
 
 ### **`kTCCServiceSystemPolicyAllFiles`**
 
-Cấp quyền **Truy cập toàn bộ ổ đĩa**, một trong những quyền cao nhất của TCC.
+Cấp quyền **Truy cập toàn bộ ổ đĩa** , một trong những quyền TCC cao nhất mà bạn có thể có.
 
 ### **`kTCCServiceAppleEvents`**
 
-Cho phép ứng dụng gửi sự kiện đến các ứng dụng khác thường được dùng để **tự động hóa tác vụ**. Bằng cách kiểm soát các ứng dụng khác, nó có thể lạm dụng những quyền được cấp cho các ứng dụng đó.
+Cho phép ứng dụng gửi sự kiện đến các ứng dụng khác, thường được dùng để **tự động hóa tác vụ**. Bằng cách kiểm soát các ứng dụng khác, ứng dụng này có thể lạm dụng những quyền được cấp cho chúng.
 
-Chẳng hạn, khiến chúng yêu cầu người dùng nhập mật khẩu:
+Ví dụ như khiến chúng yêu cầu người dùng nhập mật khẩu:
 
 ```bash
 osascript -e 'tell app "App Store" to activate' -e 'tell app "App Store" to activate' -e 'tell app "App Store" to display dialog "App Store requires your password to continue." & return & return default answer "" with icon 1 with hidden answer with title "App Store Alert"'
@@ -147,55 +147,55 @@ Cho phép, cùng với các quyền khác, **ghi vào cơ sở dữ liệu TCC c
 
 ### **`kTCCServiceSystemPolicySysAdminFiles`**
 
-Cho phép **thay đổi** thuộc tính **`NFSHomeDirectory`** của người dùng, làm thay đổi đường dẫn thư mục home của họ và do đó cho phép **bypass TCC**.
+Cho phép **thay đổi** thuộc tính **`NFSHomeDirectory`** của người dùng, làm thay đổi đường dẫn thư mục chính của họ và do đó cho phép **bỏ qua TCC**.
 
 ### **`kTCCServiceSystemPolicyAppBundles`**
 
-Cho phép sửa đổi các tệp bên trong app bundle (bên trong app.app), vốn **bị cấm theo mặc định**.
+Cho phép sửa đổi tệp bên trong gói ứng dụng (bên trong app.app), điều vốn **bị cấm theo mặc định**.
 
 <figure><img src="../../../images/image (31).png" alt=""><figcaption></figcaption></figure>
 
-Có thể kiểm tra ứng dụng nào được cấp quyền này trong _System Settings_ > _Privacy & Security_ > _App Management._
+Có thể kiểm tra ứng dụng nào có quyền truy cập này trong _Cài đặt hệ thống_ > _Quyền riêng tư & Bảo mật_ > _Quản lý ứng dụng._
 
 ### `kTCCServiceAccessibility`
 
-Process có thể **abuse các tính năng trợ năng của macOS**. Điều này có nghĩa là, chẳng hạn, process có thể nhấn các phím. Vì vậy, nó có thể yêu cầu quyền kiểm soát một ứng dụng như Finder rồi dùng quyền này để chấp thuận hộp thoại.
+Quy trình này có thể **lạm dụng các tính năng trợ năng của macOS**, nghĩa là, chẳng hạn, nó có thể nhấn các phím. Vì vậy, nó có thể yêu cầu quyền kiểm soát một ứng dụng như Finder rồi chấp thuận hộp thoại cấp quyền này.
 
-## Các entitlement liên quan đến Trustcache/CDhash
+## <span class="translation-source-anchor" id="trustcachecdhash-related-entitlements"></span>Các quyền entitlement liên quan đến Trustcache/CDhash
 
-Một số entitlement có thể được dùng để bypass các biện pháp bảo vệ Trustcache/CDhash, vốn ngăn thực thi các phiên bản cũ hơn của binary Apple.
+Một số quyền entitlement có thể được dùng để vượt qua các cơ chế bảo vệ Trustcache/CDhash, vốn ngăn việc thực thi các phiên bản cũ hơn của tệp nhị phân Apple.
 
-## Trung bình
+## <span class="translation-source-anchor" id="medium"></span>Trung bình
 
 ### `com.apple.security.cs.allow-jit`
 
-Entitlement này cho phép process **tạo vùng nhớ có thể ghi và thực thi** bằng cách truyền cờ `MAP_JIT` cho hàm hệ thống `mmap()`. Xem [**tại đây để biết thêm thông tin**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-jit).<sup>[[10]](#references)</sup>
+Quyền entitlement này cho phép một quy trình **tạo vùng nhớ vừa có thể ghi vừa có thể thực thi** bằng cách truyền cờ `MAP_JIT` cho hàm hệ thống `mmap()`. Xem [**tại đây để biết thêm thông tin**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-jit).<sup>[[10]](#references)</sup>
 
 ### `com.apple.security.cs.allow-unsigned-executable-memory`
 
-Entitlement này cho phép **ghi đè hoặc vá mã C**, sử dụng **`NSCreateObjectFileImageFromMemory`** đã bị ngừng hỗ trợ từ lâu (vốn không an toàn về bản chất), hoặc sử dụng framework **DVDPlayback**. Xem [**tại đây để biết thêm thông tin**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-unsigned-executable-memory).<sup>[[11]](#references)</sup>
+Quyền entitlement này cho phép **ghi đè hoặc vá mã C**, sử dụng **`NSCreateObjectFileImageFromMemory`** đã lỗi thời từ lâu (vốn không an toàn về bản chất), hoặc sử dụng framework **DVDPlayback** . Xem [**tại đây để biết thêm thông tin**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-unsigned-executable-memory).<sup>[[11]](#references)</sup>
 
 > [!CAUTION]
-> Việc đưa entitlement này vào khiến ứng dụng của bạn dễ gặp các lỗ hổng phổ biến trong những ngôn ngữ lập trình không an toàn về bộ nhớ. Hãy cân nhắc kỹ xem ứng dụng có cần ngoại lệ này hay không.
+> Việc đưa quyền entitlement này vào khiến ứng dụng của bạn dễ gặp các lỗ hổng phổ biến trong những ngôn ngữ lập trình không an toàn về bộ nhớ. Hãy cân nhắc kỹ xem ứng dụng có cần ngoại lệ này hay không.
 
 ### `com.apple.security.cs.disable-executable-page-protection`
 
-Entitlement này cho phép **sửa đổi các phần trong tệp thực thi của chính ứng dụng trên đĩa** để buộc ứng dụng thoát. Xem [**tại đây để biết thêm thông tin**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection).<sup>[[12]](#references)</sup>
+Quyền entitlement này cho phép **sửa đổi các phần trong chính tệp thực thi của nó** trên đĩa để buộc thoát. Xem [**tại đây để biết thêm thông tin**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection).<sup>[[12]](#references)</sup>
 
 > [!CAUTION]
-> Entitlement Disable Executable Memory Protection là một entitlement cực đoan, loại bỏ một biện pháp bảo vệ an ninh cơ bản khỏi ứng dụng, khiến kẻ tấn công có thể viết lại mã thực thi của ứng dụng mà không bị phát hiện. Nếu có thể, hãy ưu tiên các entitlement có phạm vi hẹp hơn.
+> Quyền entitlement Tắt bảo vệ bộ nhớ thực thi là một quyền entitlement cực đoan, loại bỏ một lớp bảo vệ bảo mật căn bản khỏi ứng dụng của bạn, khiến kẻ tấn công có thể viết lại mã thực thi của ứng dụng mà không bị phát hiện. Nếu có thể, hãy ưu tiên các quyền entitlement có phạm vi hẹp hơn.
 
 ### `com.apple.security.cs.allow-relative-library-loads`
 
-TODO
+CẦN LÀM
 
 ### `com.apple.private.nullfs_allow`
 
-Entitlement này cho phép mount hệ thống tệp nullfs (bị cấm theo mặc định). Công cụ: [**mount_nullfs**](https://github.com/JamaicanMoose/mount_nullfs/tree/master).
+Quyền entitlement này cho phép gắn kết hệ thống tệp nullfs (theo mặc định bị cấm). Công cụ: [**mount_nullfs**](https://github.com/JamaicanMoose/mount_nullfs/tree/master).
 
 ### `kTCCServiceAll`
 
-Theo bài blog này, quyền TCC này thường có dạng:
+Theo bài viết trên blog này, quyền TCC này thường xuất hiện dưới dạng:
 
 ```
 [Key] com.apple.private.tcc.allow-prompting
@@ -204,13 +204,13 @@ Theo bài blog này, quyền TCC này thường có dạng:
 			[String] kTCCServiceAll
 ```
 
-Cho phép tiến trình **yêu cầu tất cả quyền TCC**.
+Cho phép quy trình **yêu cầu tất cả các quyền TCC**.
 
 ### **`kTCCServicePostEvent`**
 
-Cho phép **inject các sự kiện bàn phím và chuột giả lập** trên toàn hệ thống thông qua `CGEventPost()`. Tiến trình có quyền này có thể giả lập thao tác nhấn phím, nhấp chuột và cuộn trong bất kỳ ứng dụng nào — về cơ bản là **điều khiển từ xa** desktop.
+Cho phép **tiêm các sự kiện bàn phím và chuột giả lập** trên toàn hệ thống thông qua `CGEventPost()`. Quy trình có quyền này có thể mô phỏng thao tác nhấn phím, nhấp chuột và cuộn trong bất kỳ ứng dụng nào — thực chất là **điều khiển từ xa** máy tính để bàn.
 
-Điều này đặc biệt nguy hiểm khi kết hợp với `kTCCServiceAccessibility` hoặc `kTCCServiceListenEvent`, vì cho phép vừa đọc VỪA inject dữ liệu đầu vào.
+Điều này đặc biệt nguy hiểm khi kết hợp với `kTCCServiceAccessibility` hoặc `kTCCServiceListenEvent`, vì cho phép vừa đọc VỪA tiêm dữ liệu đầu vào.
 
 ```objc
 // Inject a keystroke (Enter key)
@@ -220,9 +220,9 @@ CGEventPost(kCGSessionEventTap, keyDown);
 
 ### **`kTCCServiceListenEvent`**
 
-Cho phép **chặn mọi sự kiện bàn phím và chuột** trên toàn hệ thống (theo dõi đầu vào / keylogging). Một tiến trình có thể đăng ký `CGEventTap` để thu thập mọi lần nhấn phím trong bất kỳ ứng dụng nào, bao gồm mật khẩu, số thẻ tín dụng và tin nhắn riêng tư.
+Cho phép **chặn mọi sự kiện bàn phím và chuột** trên toàn hệ thống (theo dõi đầu vào / ghi lại phím bấm). Quy trình có thể đăng ký một `CGEventTap` để thu lại mọi phím được nhấn trong bất kỳ ứng dụng nào, bao gồm mật khẩu, số thẻ tín dụng và tin nhắn riêng tư.
 
-Để biết các kỹ thuật khai thác chi tiết, xem:
+Để biết các kỹ thuật khai thác chi tiết, hãy xem:
 
 {{#ref}}
 macos-input-monitoring-screen-capture-accessibility.md
@@ -230,38 +230,38 @@ macos-input-monitoring-screen-capture-accessibility.md
 
 ### **`kTCCServiceScreenCapture`**
 
-Cho phép **đọc bộ đệm hiển thị** — chụp ảnh màn hình và quay video màn hình của bất kỳ ứng dụng nào, kể cả các trường văn bản bảo mật. Kết hợp với OCR, quyền này có thể tự động trích xuất mật khẩu và dữ liệu nhạy cảm trên màn hình.
+Cho phép **đọc bộ đệm hiển thị** — chụp ảnh màn hình và quay video màn hình của bất kỳ ứng dụng nào, kể cả các trường nhập văn bản bảo mật. Khi kết hợp với OCR, tính năng này có thể tự động trích xuất mật khẩu và dữ liệu nhạy cảm trên màn hình.
 
 > [!WARNING]
-> Kể từ macOS Sonoma, tính năng quay màn hình hiển thị một chỉ báo liên tục trên thanh menu. Trên các phiên bản cũ hơn, có thể quay màn hình hoàn toàn im lặng.
+> Kể từ macOS Sonoma, tính năng chụp màn hình hiển thị chỉ báo cố định trên thanh menu. Trên các phiên bản cũ hơn, việc quay màn hình có thể diễn ra hoàn toàn âm thầm.
 
 ### **`kTCCServiceCamera`**
 
-Cho phép **chụp ảnh và quay video** bằng camera tích hợp hoặc camera USB được kết nối. Chèn code vào một binary có quyền truy cập camera sẽ cho phép giám sát hình ảnh một cách im lặng.
+Cho phép **chụp ảnh và quay video** bằng camera tích hợp hoặc camera USB được kết nối. Tiêm mã vào tệp nhị phân có quyền truy cập camera có thể cho phép giám sát hình ảnh âm thầm.
 
 ### **`kTCCServiceMicrophone`**
 
-Cho phép **ghi âm** từ mọi thiết bị đầu vào. Các daemon chạy nền có quyền truy cập mic cho phép giám sát âm thanh xung quanh liên tục mà không có cửa sổ ứng dụng hiển thị.
+Cho phép **ghi âm** từ mọi thiết bị đầu vào. Các tiến trình nền có quyền truy cập micrô có thể giám sát âm thanh xung quanh liên tục mà không hiển thị cửa sổ ứng dụng.
 
 ### **`kTCCServiceLocation`**
 
-Cho phép truy vấn **vị trí thực tế** của thiết bị thông qua định vị tam giác Wi-Fi hoặc beacon Bluetooth. Việc giám sát liên tục có thể tiết lộ địa chỉ nhà/nơi làm việc, lịch trình di chuyển và thói quen hằng ngày.
+Cho phép truy vấn **vị trí thực** của thiết bị thông qua định vị tam giác Wi-Fi hoặc các đèn hiệu Bluetooth. Việc theo dõi liên tục có thể tiết lộ địa chỉ nhà riêng/nơi làm việc, lịch trình di chuyển và thói quen hằng ngày.
 
 ### **`kTCCServiceAddressBook`** / **`kTCCServiceCalendar`** / **`kTCCServicePhotos`**
 
-Quyền truy cập vào **Danh bạ** (tên, email, số điện thoại — hữu ích cho spear-phishing), **Lịch** (lịch họp, danh sách người tham dự) và **Ảnh** (ảnh cá nhân, ảnh chụp màn hình có thể chứa thông tin xác thực, siêu dữ liệu vị trí).
+Quyền truy cập vào **Danh bạ** (tên, email, số điện thoại — hữu ích cho các cuộc tấn công spear-phishing), **Lịch** (lịch họp, danh sách người tham dự) và **Ảnh** (ảnh cá nhân, ảnh chụp màn hình có thể chứa thông tin xác thực, siêu dữ liệu vị trí).
 
-Để biết đầy đủ các kỹ thuật khai thác nhằm đánh cắp thông tin xác thực qua quyền TCC, xem:
+Để xem các kỹ thuật khai thác đánh cắp thông tin xác thực đầy đủ thông qua quyền TCC, hãy xem:
 
 {{#ref}}
 macos-tcc/macos-tcc-credential-and-data-theft.md
 {{#endref}}
 
-## Quyền Sandbox và Code Signing
+## <span class="translation-source-anchor" id="sandbox--code-signing-entitlements"></span>Quyền Entitlement của Sandbox và Ký mã
 
 ### `com.apple.security.temporary-exception.mach-lookup.global-name`
 
-**Các ngoại lệ tạm thời của Sandbox** làm suy yếu App Sandbox bằng cách cho phép giao tiếp với các dịch vụ Mach/XPC trên toàn hệ thống mà sandbox thường chặn. Đây là **cơ chế chính để thoát sandbox** — một ứng dụng sandbox bị xâm nhập có thể dùng các ngoại lệ mach-lookup để tiếp cận daemon có đặc quyền và khai thác các giao diện XPC của chúng.
+**Các ngoại lệ tạm thời của sandbox** làm suy yếu App Sandbox bằng cách cho phép giao tiếp với các dịch vụ Mach/XPC trên toàn hệ thống vốn thường bị sandbox chặn. Đây là **cơ chế chính để thoát sandbox** — một ứng dụng bị xâm phạm trong sandbox có thể dùng các ngoại lệ mach-lookup để tiếp cận daemon đặc quyền và khai thác giao diện XPC của chúng.
 
 ```bash
 # Find apps with mach-lookup exceptions
@@ -271,7 +271,7 @@ find /Applications -name "*.app" -exec sh -c '
 ' _ {} \; 2>/dev/null
 ```
 
-For exploitation chain chi tiết: ứng dụng sandbox → ngoại lệ mach-lookup → daemon dễ bị tấn công → sandbox escape, xem:
+Để xem chuỗi khai thác chi tiết: ứng dụng trong sandbox → ngoại lệ mach-lookup → daemon có lỗ hổng → thoát sandbox, hãy xem:
 
 {{#ref}}
 macos-code-signing-weaknesses-and-sandbox-escapes.md
@@ -279,12 +279,12 @@ macos-code-signing-weaknesses-and-sandbox-escapes.md
 
 ### `com.apple.developer.driverkit`
 
-**DriverKit entitlements** cho phép các binary driver trong user space giao tiếp trực tiếp với kernel thông qua các giao diện IOKit. Các binary DriverKit quản lý phần cứng: USB, Thunderbolt, PCIe, thiết bị HID, âm thanh và mạng.
+**Quyền entitlement DriverKit** cho phép các tệp nhị phân trình điều khiển chạy trong không gian người dùng giao tiếp trực tiếp với kernel thông qua giao diện IOKit. Các tệp nhị phân DriverKit quản lý phần cứng: USB, Thunderbolt, PCIe, thiết bị HID, âm thanh và mạng.
 
-Xâm nhập một binary DriverKit cho phép:
-- **Bề mặt tấn công kernel** thông qua các lệnh gọi `IOConnectCallMethod` được tạo sai định dạng
-- **Giả mạo thiết bị USB** (mô phỏng bàn phím để HID injection)
-- **Tấn công DMA** thông qua các giao diện PCIe/Thunderbolt
+Việc xâm phạm một tệp nhị phân DriverKit cho phép:
+- **Bề mặt tấn công kernel** thông qua các lệnh gọi `IOConnectCallMethod` sai định dạng
+- **Giả mạo thiết bị USB** (mô phỏng bàn phím để chèn đầu vào HID)
+- **Tấn công DMA** qua giao diện PCIe/Thunderbolt
 
 ```bash
 # Find DriverKit binaries
@@ -302,17 +302,17 @@ systemextensionsctl list
 
 - [1] [XNU — `bsd/sys/codesign.h` (các thao tác `CS_OPS_*` và `CLEAR_LV_ENTITLEMENT`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
 - [2] [XNU — `bsd/kern/kern_proc.c` (trình xử lý `csops` / `CS_OPS_CLEAR_LV`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
-- [3] [Apple Developer — Entitlement Công cụ gỡ lỗi (`com.apple.security.cs.debugger`)](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger)
-- [4] [Apple Developer — Entitlement Tắt Xác thực Thư viện](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-library-validation)
-- [5] [Apple Developer — Entitlement Cho phép Biến Môi trường DYLD](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)
-- [6] [Objective-See — CVE-2020-9934: Bypass TCC](https://objective-see.org/blog/blog_0x4C.html)
-- [7] [Wojciech Reguła — Phát nhạc và bypass TCC, hay CVE-2020-29621](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/)
-- [8] [#OBTS v5.0: "Điều gì xảy ra trên máy Mac của bạn sẽ nằm lại trên iCloud của Apple?!" - Wojciech Regula (YouTube)](https://www.youtube.com/watch?v=_6e2LhmxVc0)
-- [9] [Cơn ác mộng về bản cập nhật OTA của Apple: Bypass xác minh chữ ký và chiếm quyền Kernel](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/)
-- [10] [Apple Developer — Entitlement Cho phép Thực thi Mã JIT-compiled (`com.apple.security.cs.allow-jit`)](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-jit)
-- [11] [Apple Developer — Entitlement Cho phép Bộ nhớ Thực thi Không có Chữ ký](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-unsigned-executable-memory)
-- [12] [Apple Developer — Entitlement Tắt Bảo vệ Bộ nhớ Thực thi](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)
-- [13] [Apple Developer — Entitlements](https://developer.apple.com/documentation/bundleresources/entitlements)
-- [14] [Apple Developer Archive — Hướng dẫn Lập trình Authorization Services](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/01introduction/introduction.html)
+- [3] [Apple Developer — Quyền entitlement Công cụ gỡ lỗi (`com.apple.security.cs.debugger`)](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger)
+- [4] [Apple Developer — Quyền entitlement Tắt xác thực thư viện](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-library-validation)
+- [5] [Apple Developer — Quyền entitlement Cho phép biến môi trường DYLD](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)
+- [6] [Objective-See — CVE-2020-9934: Vượt qua TCC](https://objective-see.org/blog/blog_0x4C.html)
+- [7] [Wojciech Reguła — Phát nhạc và vượt qua TCC, hay còn gọi là CVE-2020-29621](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/)
+- [8] [#OBTS v5.0: "Điều gì xảy ra trên máy Mac của bạn sẽ ở lại trên iCloud của Apple?!" - Wojciech Regula (YouTube)](https://www.youtube.com/watch?v=_6e2LhmxVc0)
+- [9] [Cơn ác mộng về bản cập nhật OTA của Apple: Vượt qua xác minh chữ ký và chiếm quyền kernel](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/)
+- [10] [Apple Developer — Quyền entitlement Cho phép thực thi mã biên dịch JIT (`com.apple.security.cs.allow-jit`)](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-jit)
+- [11] [Apple Developer — Quyền entitlement Cho phép bộ nhớ thực thi không có chữ ký](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-unsigned-executable-memory)
+- [12] [Apple Developer — Quyền entitlement Tắt tính năng bảo vệ bộ nhớ thực thi](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)
+- [13] [Nhà phát triển Apple — Quyền](https://developer.apple.com/documentation/bundleresources/entitlements)
+- [14] [Lưu trữ Nhà phát triển Apple — Hướng dẫn lập trình Dịch vụ ủy quyền](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/01introduction/introduction.html)
 
 {{#include ../../../banners/hacktricks-training.md}}

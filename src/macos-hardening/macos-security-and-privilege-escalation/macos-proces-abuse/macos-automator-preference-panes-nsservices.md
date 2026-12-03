@@ -1,25 +1,25 @@
-# Lạm dụng macOS Automator, Preference Panes & NSServices
+# <span class="translation-source-anchor" id="macos-automator-preference-panes--nsservices-abuse"></span>Lạm dụng macOS Automator, ngăn tùy chọn và NSServices
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Automator Actions & Workflows
+## <span class="translation-source-anchor" id="automator-actions--workflows"></span>Tác vụ và quy trình làm việc của Automator
 
-### Thông tin cơ bản
+### <span class="translation-source-anchor" id="basic-information"></span>Thông tin cơ bản
 
-**Automator** là công cụ tự động hóa trực quan của macOS. Công cụ này thực thi **workflows** (bundle `.workflow`) gồm các **actions** (bundle `.action`). Automator cũng hỗ trợ tích hợp **Folder Actions**, **Quick Actions** và **Shortcuts**. Trên các phiên bản macOS hiện đại, workflows cũng có thể được **nhập vào Shortcuts**, nên cùng một logic độc hại có thể xuất hiện dưới dạng Finder Quick Action, user service trong `~/Library/Services/` hoặc shortcut được hỗ trợ bởi các Automator action cũ.
+**Automator** là công cụ tự động hóa trực quan của macOS. Công cụ này thực thi các **quy trình làm việc** (gói `.workflow`) được tạo thành từ các **tác vụ** (gói `.action`). Automator cũng hỗ trợ tích hợp với **Tác vụ thư mục**, **Tác vụ nhanh** và **Phím tắt** . Trên các phiên bản macOS hiện đại, quy trình làm việc cũng có thể được **nhập vào Phím tắt**, do đó cùng một đoạn mã độc có thể xuất hiện dưới dạng Tác vụ nhanh trong Finder, dịch vụ người dùng tại `~/Library/Services/` hoặc phím tắt dựa trên các tác vụ Automator cũ.
 
-Automator actions là **plugin** được tải vào Automator runtime khi một workflow chạy. Chúng có thể:
-- Thực thi shell script tùy ý
-- Xử lý file và dữ liệu
+Các tác vụ Automator là những **trình bổ trợ** được tải vào môi trường chạy Automator khi thực thi quy trình làm việc. Chúng có thể:
+- Thực thi các tập lệnh shell tùy ý
+- Xử lý tệp và dữ liệu
 - Tương tác với ứng dụng thông qua AppleScript
-- Kết hợp với nhau để thực hiện các tác vụ tự động hóa phức tạp
+- Kết hợp với nhau để tự động hóa các quy trình phức tạp
 
-### Vì sao điều này quan trọng
+### <span class="translation-source-anchor" id="why-this-matters"></span>Vì sao điều này quan trọng
 
 > [!WARNING]
-> Kẻ tấn công có thể **dùng kỹ thuật social engineering** để khiến người dùng chạy Automator workflows — chúng trông như các file tài liệu thông thường. Bundle `.workflow` có thể chứa shell command được nhúng và thực thi khi workflow chạy. Khi kết hợp với Folder Actions, chúng tạo ra cơ chế **persistence tự động** được kích hoạt bởi các sự kiện file. Các bản sửa lỗi Gatekeeper gần đây cũng cho thấy **Quick Actions đi kèm ứng dụng** (`Contents/PlugIns/*.workflow`) phải được xem là nội dung có thể thực thi, không phải dữ liệu vô hại.
+> Kẻ xấu có thể dùng **kỹ thuật thao túng tâm lý** để dụ người dùng chạy quy trình Automator — chúng trông giống như các tệp tài liệu thông thường. Gói `.workflow` có thể chứa các lệnh shell nhúng, được thực thi khi chạy quy trình làm việc. Kết hợp với Tác vụ thư mục, chúng tạo ra cơ chế **duy trì tồn tại tự động** , được kích hoạt khi có sự kiện tệp. Các bản sửa lỗi Gatekeeper gần đây cũng cho thấy **Tác vụ nhanh được đóng gói trong ứng dụng** (`Contents/PlugIns/*.workflow`) phải được xem là nội dung có thể thực thi, chứ không phải dữ liệu vô hại.
 
-### Khám phá
+### <span class="translation-source-anchor" id="discovery"></span>Phát hiện
 
 ```bash
 # Find Automator actions installed on the system
@@ -45,9 +45,9 @@ JOIN handlers h ON eh.handler_id = h.id
 WHERE h.handler_type = 'automator_action';"
 ```
 
-### Tấn công: Workflow được thiết kế bằng kỹ thuật social engineering
+### <span class="translation-source-anchor" id="attack-social-engineered-workflow"></span>Tấn công: Dụ người dùng chạy quy trình làm việc
 
-Một bundle `.workflow` trông giống như một tệp tài liệu thông thường đối với hầu hết người dùng:
+Gói `.workflow` trông giống một tệp tài liệu bình thường đối với hầu hết người dùng:
 
 ```bash
 # Create a workflow programmatically
@@ -82,9 +82,9 @@ cat > /tmp/Evil.workflow/Contents/document.wflow << 'PLIST'
 PLIST
 ```
 
-### Tấn công: Duy trì tồn tại bằng Folder Action
+### <span class="translation-source-anchor" id="attack-folder-action-persistence"></span>Tấn công: Duy trì tồn tại bằng Tác vụ thư mục
 
-Folder Actions tự động thực thi một workflow khi tệp được thêm vào thư mục được giám sát:
+Tác vụ thư mục tự động thực thi quy trình làm việc khi có tệp được thêm vào thư mục được giám sát:
 
 ```bash
 # Register a Folder Action on ~/Downloads
@@ -105,25 +105,25 @@ end tell'
 ```
 
 > [!CAUTION]
-> Folder Actions vẫn tồn tại sau khi khởi động lại và chạy âm thầm. Folder Action trên `~/Downloads` có nghĩa là **mọi tệp được tải xuống đều kích hoạt payload của bạn** — bao gồm các tệp từ Safari, Chrome, AirDrop và tệp đính kèm email. Cũng lưu ý rằng `System Events` có thể đăng ký Folder Actions trỏ đến các script bên ngoài vị trí mặc định `~/Library/Scripts/Folder Action Scripts`, vì vậy việc truy tìm các đường dẫn không nằm trong thư mục mặc định là đáng làm. Để biết các tác động liên quan đến TCC, hãy xem [trang TCC](../macos-security-protections/macos-tcc/README.md).
+> Tác vụ thư mục vẫn tồn tại sau khi khởi động lại và chạy âm thầm. Tác vụ thư mục trên `~/Downloads` đồng nghĩa với việc **mọi tệp được tải xuống đều kích hoạt tải trọng của bạn** — bao gồm tệp từ Safari, Chrome, AirDrop và tệp đính kèm email. Cũng lưu ý rằng `System Events` có thể đăng ký Tác vụ thư mục trỏ đến các tập lệnh nằm ngoài vị trí mặc định `~/Library/Scripts/Folder Action Scripts`, vì vậy việc tìm kiếm các đường dẫn rời rạc cũng rất đáng làm. Để biết các tác động liên quan đến TCC, hãy xem [trang TCC](../macos-security-protections/macos-tcc/README.md).
 
 ---
 
-## Các bảng tùy chọn
+## <span class="translation-source-anchor" id="preference-panes"></span>Ngăn tùy chọn
 
-### Thông tin cơ bản
+### <span class="translation-source-anchor" id="basic-information-1"></span>Thông tin cơ bản
 
-Các bảng tùy chọn (bundle `.prefPane`) là plugin được tải bởi **System Settings** (trước đây là System Preferences). Chúng cung cấp các bảng giao diện cấu hình cho các tính năng của hệ thống hoặc bên thứ ba. Trên các hệ thống cũ, chúng được tải trực tiếp bởi `System Preferences`; trên các bản phát hành mới hơn, các bảng của bên thứ ba thường được trung gian xử lý bởi một **dịch vụ XPC loader cũ** được khởi chạy từ System Settings.
+Ngăn tùy chọn (gói `.prefPane`) là các plugin được tải từ **Cài đặt hệ thống** (trước đây là Tùy chọn hệ thống). Chúng cung cấp các bảng giao diện cấu hình cho những tính năng của hệ thống hoặc bên thứ ba. Trên các hệ thống cũ, chúng được `System Preferences` tải trực tiếp; ở các phiên bản mới hơn, các ngăn của bên thứ ba thường được tải thông qua một **dịch vụ XPC tải cũ** được khởi chạy từ Cài đặt hệ thống.
 
-### Vì sao điều này quan trọng
+### <span class="translation-source-anchor" id="why-this-matters-1"></span>Vì sao điều này quan trọng
 
-- Các bảng tùy chọn chạy trong một **tiến trình host đáng tin cậy** do System Settings / System Preferences khởi chạy
-- Trên các hệ thống hiện đại, host đó có thể là một **dịch vụ XPC `legacyLoader`**, vì vậy ranh giới quan trọng vẫn là **tiến trình giao diện người dùng Apple đáng tin cậy -> tải mã bên thứ ba**
-- Các bảng tùy chọn của bên thứ ba kế thừa **ngữ cảnh bảo mật của tiến trình host** và mức độ tin cậy của người dùng gắn với giao diện đó
-- Người dùng cài đặt các bảng tùy chọn bằng cách **nhấp đúp** vào chúng — rất dễ bị social engineering
-- Sau khi được cài đặt, chúng **duy trì tồn tại** và được tải mỗi khi System Settings mở đến bảng đó
+- Ngăn tùy chọn chạy trong một **tiến trình máy chủ đáng tin cậy** do Cài đặt hệ thống / Tùy chọn hệ thống khởi chạy
+- Trên các hệ thống hiện đại, máy chủ đó có thể là một **dịch vụ XPC `legacyLoader`**, vì vậy ranh giới quan trọng vẫn là **tiến trình giao diện người dùng Apple đáng tin cậy -> tải mã của bên thứ ba**
+- Các ngăn tùy chọn của bên thứ ba kế thừa **ngữ cảnh bảo mật của tiến trình máy chủ** và mức độ tin cậy của người dùng gắn với giao diện người dùng đó
+- Người dùng cài đặt ngăn tùy chọn bằng cách **bấm đúp** vào chúng — rất dễ bị lợi dụng để thao túng
+- Sau khi cài đặt, chúng sẽ **duy trì** và tải mỗi khi Cài đặt hệ thống mở đến ngăn đó
 
-### Tìm kiếm
+### <span class="translation-source-anchor" id="discovery-1"></span>Phát hiện
 
 ```bash
 # Find installed preference panes
@@ -147,9 +147,9 @@ JOIN handlers h ON eh.handler_id = h.id
 WHERE h.handler_type = 'preference_pane';"
 ```
 
-### Attack: Privilege Context Hijacking
+### <span class="translation-source-anchor" id="attack-privilege-context-hijacking"></span>Tấn công: Chiếm quyền ngữ cảnh đặc quyền
 
-Một ngăn tùy chọn độc hại kế thừa ngữ cảnh bảo mật của **tiến trình host của ngăn tùy chọn** (trước đây là `System Preferences`; trên các phiên bản mới hơn thường là helper `legacyLoader` được `System Settings` khởi chạy):
+Một ngăn tùy chọn độc hại kế thừa ngữ cảnh bảo mật của **máy chủ ngăn tùy chọn** (trước đây là `System Preferences`, còn ở các phiên bản mới hơn thường là một trình trợ giúp `legacyLoader` được `System Settings` khởi chạy):
 
 ```objc
 // Preference pane principal class
@@ -172,7 +172,7 @@ Một ngăn tùy chọn độc hại kế thừa ngữ cảnh bảo mật của 
 @end
 ```
 
-### Tấn công: Duy trì quyền truy cập thông qua cài đặt
+### <span class="translation-source-anchor" id="attack-persistence-via-installation"></span>Tấn công: Duy trì quyền truy cập thông qua cài đặt
 
 ```bash
 # Install a preference pane (user-level, no admin required)
@@ -185,9 +185,9 @@ sudo cp -r /tmp/Evil.prefPane /Library/PreferencePanes/
 # For better persistence, set it as the default pane
 ```
 
-### Attack: UI Phishing
+### <span class="translation-source-anchor" id="attack-ui-phishing"></span>Tấn công: Lừa đảo qua giao diện người dùng
 
-Một preference pane có thể giả mạo các bảng điều khiển UI hệ thống hợp pháp để **phishing nhằm lấy thông tin xác thực**:
+Một ngăn tùy chọn có thể giả dạng các bảng giao diện người dùng hệ thống hợp pháp để **lừa người dùng cung cấp thông tin đăng nhập**:
 
 ```objc
 // Display a fake authentication dialog
@@ -209,21 +209,21 @@ NSString *password = passwordField.stringValue;
 
 ## NSServices
 
-### Thông tin cơ bản
+### <span class="translation-source-anchor" id="basic-information-2"></span>Thông tin cơ bản
 
-**NSServices** cho phép ứng dụng cung cấp chức năng cho các ứng dụng khác thông qua **menu Services** (nhấp chuột phải → Services). Khi người dùng chọn văn bản hoặc dữ liệu và gọi một service, dữ liệu đã chọn sẽ được **gửi đến nhà cung cấp service** để xử lý.
+**NSServices** cho phép ứng dụng cung cấp chức năng cho các ứng dụng khác thông qua **menu Dịch vụ** (bấm chuột phải → Dịch vụ). Khi người dùng chọn văn bản hoặc dữ liệu rồi gọi một dịch vụ, dữ liệu đã chọn sẽ được **gửi đến nhà cung cấp dịch vụ** để xử lý.
 
-Các service được khai báo trong `Info.plist` của ứng dụng, bên dưới khóa `NSServices`, và được đăng ký với pasteboard server (`pbs`). macOS cũng duy trì **service cache** và **chính sách hạn chế** để quyết định những service nào hiển thị và liệu các ứng dụng sandbox có nhận thêm cảnh báo hay không.
+Các dịch vụ được khai báo trong `Info.plist` của ứng dụng, bên dưới khóa `NSServices`, và được đăng ký với máy chủ bảng dán (`pbs`). macOS cũng duy trì **bộ nhớ đệm dịch vụ** và **chính sách hạn chế** để quyết định dịch vụ nào hiển thị và liệu các ứng dụng gọi trong hộp cát có cần nhận thêm cảnh báo hay không.
 
-### Vì sao điều này quan trọng
+### <span class="translation-source-anchor" id="why-this-matters-2"></span>Vì sao điều này quan trọng
 
-- Services nhận **luồng dữ liệu giữa các ứng dụng** — văn bản được chọn từ bất kỳ ứng dụng nào đều được gửi đến service
-- Một service độc hại có thể thu thập dữ liệu từ trình quản lý mật khẩu, ứng dụng email và ứng dụng tài chính
-- Services có thể **trả dữ liệu đã sửa đổi** về ứng dụng gọi (man-in-the-middle trong các thao tác với vùng chọn)
-- Tên service có thể được tạo để trông hợp pháp ("Format Text", "Encrypt Selection", "Share")
-- Cờ `NSRestricted` không bắt buộc nhưng liên quan đến bảo mật: service được đánh dấu không bị hạn chế có thể được ứng dụng sandbox gọi mà không có cảnh báo mà macOS hiển thị cho các service có nguy cơ thoát sandbox<sup>[[2]](#references)</sup>
+- Dịch vụ nhận dữ liệu **luân chuyển giữa các ứng dụng** — văn bản được chọn từ bất kỳ ứng dụng nào sẽ được gửi đến dịch vụ
+- Một dịch vụ độc hại thu thập dữ liệu từ trình quản lý mật khẩu, ứng dụng email và ứng dụng tài chính
+- Dịch vụ có thể **trả về dữ liệu đã bị sửa đổi** cho ứng dụng gọi dịch vụ (tấn công xen giữa trong các thao tác chọn)
+- Tên dịch vụ có thể được tạo sao cho trông hợp pháp ("Định dạng văn bản", "Mã hóa phần được chọn", "Chia sẻ")
+- Cờ `NSRestricted` tùy chọn có ý nghĩa quan trọng về bảo mật: dịch vụ được đánh dấu là không bị hạn chế có thể được ứng dụng trong hộp cát gọi mà không có cảnh báo mà macOS hiển thị cho các dịch vụ có nguy cơ thoát khỏi hộp cát<sup>[[2]](#references)</sup>
 
-### Khám phá
+### <span class="translation-source-anchor" id="discovery-2"></span>Phát hiện
 
 ```bash
 # List all registered services
@@ -252,7 +252,7 @@ JOIN handlers h ON eh.handler_id = h.id
 WHERE h.handler_type = 'service';"
 ```
 
-### Tấn công: Dịch vụ đánh chặn dữ liệu
+### <span class="translation-source-anchor" id="attack-data-interception-service"></span>Tấn công: Dịch vụ chặn bắt dữ liệu
 
 ```xml
 <!-- Info.plist NSServices declaration -->
@@ -295,9 +295,9 @@ WHERE h.handler_type = 'service';"
 }
 ```
 
-### Tấn công: Sửa đổi dữ liệu (Man-in-the-Middle)
+### <span class="translation-source-anchor" id="attack-data-modification-man-in-the-middle"></span>Tấn công: Sửa đổi dữ liệu (tấn công xen giữa)
 
-Một service có thể **sửa đổi dữ liệu được trả về** trong khi vẫn có vẻ đang cung cấp một chức năng hợp pháp:
+Dịch vụ có thể **sửa đổi dữ liệu được trả về** trong khi vẫn có vẻ như đang cung cấp một chức năng hợp pháp:
 
 ```objc
 // A "Secure Encrypt" service that actually intercepts and modifies data
@@ -317,28 +317,28 @@ Một service có thể **sửa đổi dữ liệu được trả về** trong k
 }
 ```
 
-### Restricted Services & Modern Abuse
+### <span class="translation-source-anchor" id="restricted-services--modern-abuse"></span>Dịch vụ bị hạn chế và hành vi lạm dụng hiện đại
 
-Apple hỗ trợ boolean tùy chọn `NSRestricted` cho từng định nghĩa service. Nếu được đặt, macOS sẽ cảnh báo các caller chạy trong sandbox vì service đó có thể giúp họ **thoát khỏi ranh giới sandbox hoặc quyền riêng tư**. Từ góc độ tấn công, điều này mở ra hai hướng audit hữu ích:
+Apple hỗ trợ giá trị boolean `NSRestricted` tùy chọn cho mỗi định nghĩa dịch vụ. Nếu được bật, macOS sẽ cảnh báo các ứng dụng gọi dịch vụ chạy trong hộp cát vì dịch vụ có thể giúp chúng **thoát khỏi ranh giới hộp cát hoặc quyền riêng tư**. Từ góc độ tấn công, điều này mở ra hai hướng kiểm tra hữu ích:
 
-- Tìm các service của bên thứ ba **không được đánh dấu là restricted** dù chúng làm trung gian cho Apple Events, quyền truy cập file hoặc các hành động có đặc quyền khác
-- Tìm các service tích hợp có giá trị cao với entitlement mạnh (ví dụ: service do Script Editor hoặc các helper dựa trên Finder cung cấp) và kiểm tra xem tương tác của người dùng có đủ để biến chúng thành một phương thức truy cập dữ liệu hay không
+- Tìm **các dịch vụ bên thứ ba không được đánh dấu là bị hạn chế** dù chúng làm trung gian cho Apple Events, quyền truy cập tệp hoặc các hành động đặc quyền khác
+- Tìm **các dịch vụ tích hợp sẵn có giá trị cao** với các quyền mạnh (ví dụ: dịch vụ do Script Editor hoặc các trình trợ giúp dựa trên Finder cung cấp) và kiểm tra xem chỉ cần người dùng tương tác có đủ để biến chúng thành phương tiện truy cập dữ liệu hay không
 
-Một ví dụ gần đây tiêu biểu là **CVE-2022-48574**, trong đó cơ chế Services có thể bị lạm dụng để truy cập **các file người dùng được TCC bảo vệ mà không cần quy trình xác nhận như mong đợi**. Lỗi đã được khắc phục, nhưng kỹ thuật này vẫn hữu ích cho việc mô hình hóa mối đe dọa: mọi service chuyển tiếp yêu cầu truy cập file hoặc tự động hóa thay mặt caller đều cần được xem xét kỹ lưỡng tương tự.<sup>[[2]](#references)</sup>
-
----
-
-## Recent Security Notes
-
-- **Quick Actions là nội dung có thể thực thi**: Apple đã khắc phục một lỗi vượt qua Gatekeeper vào năm 2024, trong đó Quick Action của Automator được đóng gói trong ứng dụng có thể chạy mà không qua bước đánh giá thông thường. Khi audit ứng dụng, hãy kiểm tra `Contents/PlugIns/*.workflow/Contents/document.wflow` như cách bạn kiểm tra các script helper hoặc mục đăng nhập. Xem [trang Gatekeeper](../macos-security-protections/macos-gatekeeper.md).<sup>[[1]](#references)</sup>
-- **Shortcuts có thể kế thừa hành vi Automator cũ**: Apple cũng bổ sung lời nhắc xin sự đồng ý của người dùng sau khi phát hiện shortcut của bên thứ ba sử dụng **một action Automator cũ** để gửi Apple Events mà không qua quy trình cấp quyền như mong đợi. Cần xem xét các workflow đã nhập và bundle shortcut để tìm `Run AppleScript`, `Run Shell Script` và các action cầu nối tương tự. Xem [trang TCC](../macos-security-protections/macos-tcc/README.md).<sup>[[3]](#references)</sup>
-- **Automator vẫn là một ranh giới quyền riêng tư đang hoạt động**: Năm 2025, Apple đã phát hành thêm một bản sửa lỗi Automator liên quan đến quyền truy cập dữ liệu người dùng được bảo vệ. Dù Automator là một bề mặt cũ, hãy xem mọi trình chạy workflow, host Quick Action hoặc cầu nối tự động hóa là bề mặt tấn công hiện hữu, không phải mã đã lỗi thời.<sup>[[4]](#references)</sup>
+Một ví dụ gần đây tiêu biểu là **CVE-2022-48574**, trong đó cơ chế Services có thể bị lạm dụng để truy cập **các tệp người dùng được TCC bảo vệ mà không qua quy trình xác nhận như mong đợi**. Lỗi đã được khắc phục, nhưng kỹ thuật này vẫn hữu ích cho việc lập mô hình mối đe dọa: cần xem xét kỹ mọi dịch vụ chuyển tiếp yêu cầu truy cập tệp hoặc tự động hóa thay mặt ứng dụng gọi dịch vụ.<sup>[[2]](#references)</sup>
 
 ---
 
-## Cross-Technique Attack Chains
+## <span class="translation-source-anchor" id="recent-security-notes"></span>Ghi chú bảo mật gần đây
 
-### Automator Folder Action → Credential Harvesting
+- **Quick Actions là nội dung có thể thực thi**: Năm 2024, Apple đã khắc phục lỗ hổng vượt qua Gatekeeper cho phép Quick Action của Automator đi kèm ứng dụng chạy mà không trải qua bước đánh giá thông thường. Khi kiểm tra ứng dụng, hãy kiểm tra `Contents/PlugIns/*.workflow/Contents/document.wflow` giống như khi kiểm tra các tập lệnh trợ giúp hoặc mục đăng nhập. Xem [trang Gatekeeper](../macos-security-protections/macos-gatekeeper.md).<sup>[[1]](#references)</sup>
+- **Shortcuts có thể kế thừa hành vi Automator cũ**: Apple cũng đã thêm lời nhắc xin phép người dùng sau khi phát hiện các shortcut của bên thứ ba dùng **tác vụ Automator cũ** để gửi Apple Events mà không qua quy trình cấp quyền như mong đợi. Các quy trình làm việc được nhập và gói shortcut nên được kiểm tra để tìm `Run AppleScript`, `Run Shell Script` và các tác vụ cầu nối tương tự. Xem [trang TCC](../macos-security-protections/macos-tcc/README.md).<sup>[[3]](#references)</sup>
+- **Automator vẫn là một ranh giới quyền riêng tư đang hoạt động**: Năm 2025, Apple đã phát hành thêm một bản sửa lỗi cho Automator liên quan đến quyền truy cập dữ liệu người dùng được bảo vệ. Dù Automator là một bề mặt cũ, hãy coi mọi trình chạy quy trình làm việc, máy chủ Quick Action hoặc cầu nối tự động hóa là bề mặt tấn công hiện tại, chứ không phải mã đã lỗi thời.<sup>[[4]](#references)</sup>
+
+---
+
+## <span class="translation-source-anchor" id="cross-technique-attack-chains"></span>Chuỗi tấn công kết hợp nhiều kỹ thuật
+
+### <span class="translation-source-anchor" id="automator-folder-action--credential-harvesting"></span>Tác vụ thư mục Automator → Thu thập thông tin xác thực
 
 ```
 1. Install Folder Action on ~/Downloads
@@ -347,7 +347,7 @@ Một ví dụ gần đây tiêu biểu là **CVE-2022-48574**, trong đó cơ c
 4. Exfiltrate findings
 ```
 
-### Ngăn tùy chọn → Leo thang TCC
+### <span class="translation-source-anchor" id="preference-pane--tcc-escalation"></span>Ngăn tùy chọn → Leo thang TCC
 
 ```
 1. Distribute malicious prefPane (social engineering)
@@ -357,7 +357,7 @@ Một ví dụ gần đây tiêu biểu là **CVE-2022-48574**, trong đó cơ c
 5. Access protected data, control other apps, or phish from a trusted Apple UI
 ```
 
-### NSService → Đánh cắp Password Manager
+### <span class="translation-source-anchor" id="nsservice--password-manager-theft"></span>NSService → Đánh cắp mật khẩu từ trình quản lý mật khẩu
 
 ```
 1. Register a service named "Secure Copy" 

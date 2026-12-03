@@ -1,80 +1,80 @@
-# Các biện pháp bảo vệ an ninh của macOS
+# <span class="translation-source-anchor" id="macos-security-protections"></span>Các biện pháp bảo vệ an ninh của macOS
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 ## Gatekeeper
 
-Gatekeeper thường được dùng để chỉ sự kết hợp của **Quarantine + Gatekeeper + XProtect**, 3 mô-đun bảo mật của macOS nhằm **ngăn người dùng thực thi phần mềm có khả năng độc hại được tải xuống**.
+Gatekeeper thường được dùng để chỉ sự kết hợp của **Quarantine + Gatekeeper + XProtect**, 3 mô-đun bảo mật của macOS sẽ cố gắng **ngăn người dùng thực thi phần mềm có khả năng độc hại đã tải xuống**.
 
-Tìm hiểu thêm tại:
+Thông tin thêm:
 
 
 {{#ref}}
 macos-gatekeeper.md
 {{#endref}}
 
-## Các giới hạn đối với tiến trình
+## <span class="translation-source-anchor" id="processes-limitants"></span>Giới hạn quy trình
 
 ### MACF
 
-### SIP - System Integrity Protection
+### <span class="translation-source-anchor" id="sip---system-integrity-protection"></span>SIP - Bảo vệ tính toàn vẹn hệ thống
 
 
 {{#ref}}
 macos-sip.md
 {{#endref}}
 
-### Sandbox
+### <span class="translation-source-anchor" id="sandbox"></span>Hộp cát
 
-macOS Sandbox **giới hạn các ứng dụng** chạy bên trong sandbox, chỉ cho phép chúng thực hiện **các hành động được chỉ định trong Sandbox profile** mà ứng dụng đang sử dụng. Điều này giúp đảm bảo **ứng dụng chỉ truy cập các tài nguyên dự kiến**.
+Hộp cát của macOS **giới hạn các ứng dụng** chạy bên trong hộp cát ở mức **các hành động được phép nêu trong hồ sơ hộp cát** mà ứng dụng đang sử dụng. Điều này giúp đảm bảo rằng **ứng dụng chỉ truy cập các tài nguyên dự kiến**.
 
 
 {{#ref}}
 macos-sandbox/
 {{#endref}}
 
-### TCC - **Transparency, Consent, and Control**
+### <span class="translation-source-anchor" id="tcc---transparency-consent-and-control"></span>TCC - **Tính minh bạch, Sự đồng ý và Quyền kiểm soát**
 
-**TCC (Transparency, Consent, and Control)** là một framework bảo mật. Framework này được thiết kế để **quản lý quyền** của ứng dụng, cụ thể là kiểm soát quyền truy cập vào các tính năng nhạy cảm. Những tính năng này bao gồm **dịch vụ định vị, danh bạ, ảnh, microphone, camera, trợ năng và quyền truy cập toàn bộ ổ đĩa**. TCC đảm bảo ứng dụng chỉ có thể truy cập các tính năng này sau khi được người dùng đồng ý rõ ràng, qua đó tăng cường quyền riêng tư và khả năng kiểm soát dữ liệu cá nhân.
+**TCC (Tính minh bạch, Sự đồng ý và Quyền kiểm soát)** là một khung bảo mật. Khung này được thiết kế để **quản lý quyền** của ứng dụng, cụ thể là điều chỉnh quyền truy cập của chúng vào các tính năng nhạy cảm. Các tính năng này bao gồm **dịch vụ định vị, danh bạ, ảnh, micrô, camera, trợ năng và quyền truy cập toàn bộ ổ đĩa**. TCC đảm bảo rằng ứng dụng chỉ có thể truy cập các tính năng này sau khi được người dùng đồng ý rõ ràng, qua đó tăng cường quyền riêng tư và khả năng kiểm soát dữ liệu cá nhân.
 
 
 {{#ref}}
 macos-tcc/
 {{#endref}}
 
-### Ràng buộc khởi chạy/môi trường và Trust Cache
+### <span class="translation-source-anchor" id="launchenvironment-constraints--trust-cache"></span>Các ràng buộc khởi chạy/môi trường và bộ nhớ đệm tin cậy
 
-Ràng buộc khởi chạy trong macOS là một tính năng bảo mật giúp **kiểm soát việc khởi chạy tiến trình** bằng cách xác định **ai có thể khởi chạy** một tiến trình, **bằng cách nào** và **từ đâu**. Được giới thiệu trong macOS Ventura, các ràng buộc này phân loại các binary của hệ thống thành các danh mục ràng buộc trong một **trust cache**. Mỗi binary thực thi đều có các **quy tắc** xác định cách **khởi chạy**, bao gồm các ràng buộc **self**, **parent** và **responsible**. Được mở rộng sang các ứng dụng bên thứ ba dưới dạng ràng buộc **Environment** trong macOS Sonoma, những tính năng này giúp giảm thiểu nguy cơ khai thác hệ thống bằng cách kiểm soát các điều kiện khởi chạy tiến trình.
+Các ràng buộc khởi chạy trong macOS là một tính năng bảo mật nhằm **điều chỉnh việc khởi chạy tiến trình** bằng cách xác định **ai có thể khởi chạy** tiến trình, **bằng cách nào** và **từ đâu**. Được giới thiệu trong macOS Ventura, tính năng này phân loại các tệp nhị phân hệ thống vào các nhóm ràng buộc trong **bộ nhớ đệm tin cậy**. Mỗi tệp nhị phân thực thi đều có các **quy tắc** về **việc khởi chạy**, bao gồm các ràng buộc **tự thân**, **tiến trình cha** và **chịu trách nhiệm** . Được mở rộng cho các ứng dụng bên thứ ba dưới dạng ràng buộc **môi trường** trong macOS Sonoma, các tính năng này giúp giảm thiểu nguy cơ khai thác hệ thống bằng cách kiểm soát các điều kiện khởi chạy tiến trình.
 
 
 {{#ref}}
 macos-launch-environment-constraints.md
 {{#endref}}
 
-## MRT - Công cụ loại bỏ phần mềm độc hại
+## <span class="translation-source-anchor" id="mrt---malware-removal-tool"></span>MRT - Công cụ loại bỏ phần mềm độc hại
 
-Malware Removal Tool (MRT) là một phần khác trong cơ sở hạ tầng bảo mật của macOS. Đúng như tên gọi, chức năng chính của MRT là **loại bỏ phần mềm độc hại đã biết khỏi các hệ thống bị nhiễm**.
+Công cụ loại bỏ phần mềm độc hại (MRT) là một phần khác trong cơ sở hạ tầng bảo mật của macOS. Đúng như tên gọi, chức năng chính của MRT là **loại bỏ phần mềm độc hại đã biết khỏi các hệ thống bị nhiễm**.
 
-Khi phần mềm độc hại được phát hiện trên máy Mac (bởi XProtect hoặc bằng cách khác), MRT có thể tự động **loại bỏ phần mềm độc hại**. MRT chạy âm thầm ở chế độ nền và thường được thực thi mỗi khi hệ thống được cập nhật hoặc khi có định nghĩa phần mềm độc hại mới được tải xuống (có vẻ như các quy tắc MRT dùng để phát hiện phần mềm độc hại nằm bên trong binary).
+Khi phát hiện phần mềm độc hại trên máy Mac (bằng XProtect hoặc bằng cách khác), MRT có thể được dùng để tự động **loại bỏ phần mềm độc hại**. MRT hoạt động âm thầm trong nền và thường chạy mỗi khi hệ thống được cập nhật hoặc khi tải xuống định nghĩa phần mềm độc hại mới (có vẻ như các quy tắc MRT dùng để phát hiện phần mềm độc hại nằm bên trong tệp nhị phân).
 
-Mặc dù XProtect và MRT đều là một phần trong các biện pháp bảo mật của macOS, chúng thực hiện các chức năng khác nhau:
+Mặc dù XProtect và MRT đều là một phần trong các biện pháp bảo mật của macOS, chúng thực hiện những chức năng khác nhau:
 
-- **XProtect** là công cụ phòng ngừa. Công cụ này **kiểm tra các tệp khi chúng được tải xuống** (thông qua một số ứng dụng nhất định) và nếu phát hiện bất kỳ loại phần mềm độc hại đã biết nào, nó sẽ **ngăn tệp mở**, qua đó ngăn phần mềm độc hại lây nhiễm vào hệ thống ngay từ đầu.
-- **MRT**, mặt khác, là một công cụ **phản ứng**. Công cụ này hoạt động sau khi phần mềm độc hại được phát hiện trên hệ thống, với mục tiêu loại bỏ phần mềm gây hại để dọn sạch hệ thống.
+- **XProtect** là một công cụ phòng ngừa. Công cụ này **kiểm tra các tệp khi chúng được tải xuống** (thông qua một số ứng dụng nhất định); nếu phát hiện bất kỳ loại phần mềm độc hại nào đã biết, công cụ sẽ **ngăn không cho mở tệp**, qua đó ngăn phần mềm độc hại lây nhiễm vào hệ thống ngay từ đầu.
+- Mặt khác, **MRT** là một **công cụ phản ứng**. Công cụ này hoạt động sau khi phần mềm độc hại được phát hiện trên hệ thống, với mục tiêu xóa phần mềm gây hại để làm sạch hệ thống.
 
 Ứng dụng MRT nằm tại **`/Library/Apple/System/Library/CoreServices/MRT.app`**
 
-## Quản lý tác vụ nền
+## <span class="translation-source-anchor" id="background-tasks-management"></span>Quản lý tác vụ nền
 
-**macOS** hiện **cảnh báo** mỗi khi một công cụ sử dụng **kỹ thuật phổ biến để duy trì thực thi mã** (chẳng hạn như Login Items, Daemons...), giúp người dùng biết rõ hơn **phần mềm nào đang duy trì persistence**.<sup>[[3]](#references)</sup>
+**macOS** giờ đây **cảnh báo** mỗi khi một công cụ sử dụng **kỹ thuật duy trì thực thi mã** phổ biến (chẳng hạn như Mục đăng nhập, Daemon...), để người dùng nắm rõ hơn **phần mềm nào đang duy trì hoạt động**.<sup>[[3]](#references)</sup>
 
 <figure><img src="../../../images/image (1183).png" alt=""><figcaption></figcaption></figure>
 
-Việc này được thực hiện bởi một **daemon** nằm tại `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/backgroundtaskmanagementd` và **agent** nằm tại `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Support/BackgroundTaskManagementAgent.app`<sup>[[1]](#references)</sup>
+Việc này chạy bằng một **daemon** nằm tại `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/backgroundtaskmanagementd` và **tác tử** nằm tại `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Support/BackgroundTaskManagementAgent.app`<sup>[[1]](#references)</sup>
 
-**`backgroundtaskmanagementd`** xác định một thành phần đã được cài đặt trong thư mục persistent bằng cách **nhận các FSEvents** và tạo một số **handler** cho chúng.<sup>[[1]](#references)</sup>
+**`backgroundtaskmanagementd`** nhận biết một mục được cài đặt trong thư mục duy trì hoạt động bằng cách **nhận FSEvents** và tạo một số **bộ xử lý** cho các sự kiện đó.<sup>[[1]](#references)</sup>
 
-Ngoài ra, một tệp plist chứa danh sách **các ứng dụng phổ biến** thường xuyên duy trì persistence, do Apple quản lý, nằm tại: `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/attributions.plist`<sup>[[3]](#references)</sup>
+Ngoài ra, có một tệp plist chứa **các ứng dụng phổ biến** thường duy trì hoạt động, do Apple quản lý và nằm tại: `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/attributions.plist`<sup>[[3]](#references)</sup>
 
 ```json
 [...]
@@ -92,16 +92,16 @@ Ngoài ra, một tệp plist chứa danh sách **các ứng dụng phổ biến*
 [...]
 ```
 
-### Liệt kê
+### <span class="translation-source-anchor" id="enumeration"></span>Liệt kê
 
-Có thể **liệt kê tất cả** các mục chạy nền đã cấu hình bằng công cụ cli của Apple:<sup>[[3]](#references)</sup>
+Có thể **liệt kê tất cả** các mục nền đã cấu hình bằng công cụ CLI của Apple:<sup>[[3]](#references)</sup>
 
 ```bash
 # The tool will always ask for the users password
 sfltool dumpbtm
 ```
 
-Hơn nữa, cũng có thể liệt kê thông tin này bằng [**DumpBTM**](https://github.com/objective-see/DumpBTM).<sup>[[2]](#references)</sup>
+Ngoài ra, cũng có thể liệt kê thông tin này bằng [**DumpBTM**](https://github.com/objective-see/DumpBTM).<sup>[[2]](#references)</sup>
 
 ```bash
 # You need to grant the Terminal Full Disk Access for this to work
@@ -110,21 +110,21 @@ xattr -rc dumpBTM # Remove quarantine attr
 ./dumpBTM
 ```
 
-Thông tin này được lưu trong **`/private/var/db/com.apple.backgroundtaskmanagement/BackgroundItems-v4.btm`** và Terminal cần FDA.<sup>[[2]](#references)</sup>
+Thông tin này được lưu trong **`/private/var/db/com.apple.backgroundtaskmanagement/BackgroundItems-v4.btm`** và Terminal cần có FDA.<sup>[[2]](#references)</sup>
 
-### Can thiệp vào BTM
+### <span class="translation-source-anchor" id="messing-with-btm"></span>Can thiệp vào BTM
 
-Khi phát hiện một persistence mới, một event thuộc loại **`ES_EVENT_TYPE_NOTIFY_BTM_LAUNCH_ITEM_ADD`** sẽ được tạo. Vì vậy, bất kỳ cách nào để **ngăn** event này được gửi hoặc **ngăn agent cảnh báo** người dùng đều giúp attacker _**bypass**_ BTM.<sup>[[1]](#references)</sup>
+Khi phát hiện một mục duy trì hoạt động mới, một sự kiện có loại **`ES_EVENT_TYPE_NOTIFY_BTM_LAUNCH_ITEM_ADD`** sẽ được tạo. Vì vậy, bất kỳ cách nào để **ngăn** **sự kiện** này được gửi đi hoặc **ngăn tác tử cảnh báo** người dùng đều sẽ giúp một kẻ tấn công kẻ tấn công _**vượt qua**_ BTM.<sup>[[1]](#references)</sup>
 
-- **Resetting the database**: Chạy lệnh sau sẽ reset database (database sẽ được tạo lại từ đầu). Tuy nhiên, sau khi thực hiện việc này, **sẽ không có cảnh báo persistence mới nào xuất hiện cho đến khi hệ thống được khởi động lại**.<sup>[[1]](#references)</sup>
-  - Cần quyền **root**.
+- **Đặt lại cơ sở dữ liệu**: Chạy lệnh sau sẽ đặt lại cơ sở dữ liệu (và hệ thống sẽ xây dựng lại từ đầu). Tuy nhiên, sau khi thực hiện việc này, **sẽ không có cảnh báo duy trì hoạt động mới nào xuất hiện cho đến khi hệ thống được khởi động lại**.<sup>[[1]](#references)</sup>
+  - Cần có quyền **root** .
 
 ```bash
 # Reset the database
 sfltool resettbtm
 ```
 
-- **Dừng Agent**: Có thể gửi tín hiệu dừng đến agent để agent **không cảnh báo người dùng** khi phát hiện các mối đe dọa mới.<sup>[[1]](#references)</sup>
+- **Dừng tác tử**: Có thể gửi tín hiệu dừng đến tác tử để **tác tử không cảnh báo người dùng** khi phát hiện mục mới.<sup>[[1]](#references)</sup>
 
 ```bash
 # Get PID
@@ -139,12 +139,12 @@ ps -o state 1011
 T
 ```
 
-- **Bug**: Nếu **process tạo persistence thoát ngay sau đó**, daemon cố gắng **lấy thông tin** về process đó nhưng **thất bại**, và **không thể gửi sự kiện** cho biết một mục mới đang được persist.<sup>[[1]](#references)</sup>
+- **Lỗi**: Nếu **tiến trình tạo mục duy trì hoạt động thoát ngay sau đó**, daemon sẽ cố **lấy thông tin** về tiến trình đó nhưng **thất bại**, và **không thể gửi sự kiện** báo rằng một mục mới đang duy trì hoạt động.<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
-- [1] [OBTS v6.0: "Giải mã (& Bypass) Background Task Management của macOS" - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
-- [2] [Công cụ mới dành cho nhà phát triển: "DumpBTM" - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)
-- [3] [Quản lý mục đăng nhập và tác vụ nền trên Mac - Apple Platform Deployment](https://support.apple.com/en-gb/guide/deployment/depdca572563/web)
+- [1] [OBTS v6.0: “Giải mã (và vượt qua) tính năng Quản lý tác vụ nền của macOS” - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
+- [2] [Công cụ mới dành cho nhà phát triển: “DumpBTM” - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)
+- [3] [Quản lý mục đăng nhập và tác vụ nền trên máy Mac - Triển khai nền tảng Apple](https://support.apple.com/en-gb/guide/deployment/depdca572563/web)
 
 {{#include ../../../banners/hacktricks-training.md}}

@@ -1,16 +1,16 @@
-# macOS Node.js Applications Injection
+# <span class="translation-source-anchor" id="macos-nodejs-applications-injection"></span>Chèn mã vào ứng dụng Node.js trên macOS
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Tổng quan
+## <span class="translation-source-anchor" id="overview"></span>Tổng quan
 
-Nếu attacker có thể kiểm soát môi trường của một process mà sau đó khởi chạy **Node.js** (trực tiếp bằng binary `node` hoặc thông qua bất kỳ CLI nào dựa trên Node như `npm`, `npx`, `yarn`, `pnpm`, `eslint`, `tsc`, `next`, …), một số biến môi trường sẽ khiến runtime **load và thực thi JavaScript do attacker kiểm soát trước khi chương trình mục tiêu chạy**. Đây là primitive thực thi mã tương đương với các nhóm `PERL5OPT`/`RUBYOPT`/`_JAVA_OPTIONS` trong những runtime khác.
+Nếu kẻ tấn công có thể kiểm soát môi trường của một tiến trình cuối cùng khởi chạy **Node.js** (trực tiếp là tệp nhị phân `node`, hoặc bất kỳ CLI nào dựa trên Node như `npm`, `npx`, `yarn`, `pnpm`, `eslint`, `tsc`, `next`, …), một số biến môi trường khiến runtime **tải và thực thi JavaScript do kẻ tấn công kiểm soát trước khi chương trình đích chạy**. Đây là một phương thức thực thi mã tương đương với các nhóm `PERL5OPT`/`RUBYOPT`/`_JAVA_OPTIONS` của các runtime khác.
 
-Mã được preload chạy **trong cùng process**, với cùng uid, môi trường, file descriptor và entitlements như tiến trình nạn nhân. Vì vậy, đây là một vector injection/priv-esc hiệu quả khi một process có đặc quyền cao hơn khởi chạy Node với môi trường được kế thừa hoặc chịu ảnh hưởng của attacker.
+Mã được tải trước chạy **trong cùng một tiến trình** , với cùng uid, môi trường, bộ mô tả tệp và quyền như nạn nhân, vì vậy đây là một vector chèn mã/nâng quyền rõ ràng mỗi khi một tiến trình có đặc quyền cao hơn khởi chạy Node với môi trường được kế thừa hoặc chịu ảnh hưởng của kẻ tấn công.
 
-## `NODE_OPTIONS` — `--require` (dựa trên file)
+## <span class="translation-source-anchor" id="node_options----require-file-backed"></span>`NODE_OPTIONS` — `--require` (dựa trên tệp)
 
-`NODE_OPTIONS` được phân tích như thể nội dung của nó là các cờ dòng lệnh bổ sung. `--require` (`-r`) preload một module CommonJS **trước** entry point, nên mã cấp cao nhất của module sẽ chạy trước.<sup>[[1]](#references)</sup>
+`NODE_OPTIONS` được phân tích như thể nội dung của nó là các cờ dòng lệnh bổ sung. `--require` (`-r`) tải trước một mô-đun CommonJS **trước** điểm vào, nên mã cấp cao nhất của nó chạy trước.<sup>[[1]](#references)</sup>
 
 ```bash
 # Target script
@@ -24,9 +24,9 @@ NODE_OPTIONS="--require /tmp/preload.js" node /tmp/victim.js
 # target script ran
 ```
 
-## `NODE_OPTIONS` — `--import` với URL `data:` (fileless)
+## <span class="translation-source-anchor" id="node_options----import-with-a-data-url-fileless"></span>`NODE_OPTIONS` — `--import` với URL `data:` (không dùng tệp)
 
-Kể từ **Node 20.6**, `--import` chấp nhận URL `data:text/javascript,<code>`, cho phép preload JavaScript ES-module **inline, không cần file trên đĩa hay thư mục module**. Mã phải được **URL-encode đầy đủ** (dấu cách hoặc `#` thô sẽ cắt ngắn data URL và gây ra `SyntaxError`).<sup>[[1]](#references)[[2]](#references)</sup>
+Kể từ **Node 20.6** , `--import` chấp nhận URL `data:text/javascript,<code>`, cho phép tải trước JavaScript dạng mô-đun ES **trực tiếp, không cần tệp trên đĩa hay thư mục mô-đun**. Mã phải được **mã hóa URL hoàn toàn** (dấu cách hoặc `#` thô sẽ cắt ngắn URL data và gây ra `SyntaxError`).<sup>[[1]](#references)[[2]](#references)</sup>
 
 ```bash
 # Build a fully URL-encoded data: URL payload
@@ -37,14 +37,14 @@ NODE_OPTIONS="--import $(cat /tmp/dataurl.txt)" node /tmp/victim.js
 # target script ran
 ```
 
-Đây là kỹ thuật bị lạm dụng trên đám mây, ví dụ bằng cách chèn `NODE_OPTIONS` vào cấu hình của hàm AWS Lambda (`lambda:UpdateFunctionConfiguration`, không cần `iam:PassRole`) để chạy code với quyền của execution role.
+Đây là kỹ thuật bị lạm dụng trên đám mây, chẳng hạn chèn `NODE_OPTIONS` vào cấu hình hàm AWS Lambda (`lambda:UpdateFunctionConfiguration`, không cần `iam:PassRole`) để chạy mã với vai trò thực thi.
 
 > [!TIP]
-> `NODE_OPTIONS` **không thể** chạy code trực tiếp: các flag như `--eval`/`-e`, `-p` hoặc đường dẫn đến script đều bị từ chối rõ ràng (`node: --eval is not allowed in NODE_OPTIONS`). Thay vào đó, dùng `--require`/`--import` để trỏ đến code.
+> `NODE_OPTIONS` **không thể** chạy mã trực tiếp: các cờ như `--eval`/`-e`, `-p` hoặc đường dẫn tập lệnh đều bị từ chối rõ ràng (`node: --eval is not allowed in NODE_OPTIONS`). Thay vào đó, hãy dùng `--require`/`--import` để trỏ đến mã.
 
-## `NODE_OPTIONS` — custom loaders / các flag khởi động khác
+## <span class="translation-source-anchor" id="node_options--custom-loaders--other-startup-flags"></span>`NODE_OPTIONS` — trình tải tùy chỉnh / các cờ khởi động khác
 
-`NODE_OPTIONS` cũng chấp nhận các flag khác ảnh hưởng đến quá trình khởi động và có tác dụng phụ là chạy code của attacker, chẳng hạn như một ESM loader hook:
+`NODE_OPTIONS` cũng hỗ trợ các cờ khác ảnh hưởng đến quá trình khởi động mà tác dụng phụ của chúng là chạy mã do kẻ tấn công kiểm soát, chẳng hạn như hook trình tải ESM:
 
 ```bash
 # Node >= 20.6 (loader hooks run in a separate thread)
@@ -53,11 +53,11 @@ NODE_OPTIONS="--import ./hooks.mjs" node app.mjs
 NODE_OPTIONS="--experimental-loader ./hooks.mjs" node app.mjs
 ```
 
-Bất kỳ launcher nào dựa trên Node và khởi chạy tiến trình con `node` thường **truyền tiếp `NODE_OPTIONS`**, vì vậy chỉ cần inject một lần là có thể ảnh hưởng đến toàn bộ toolchain (`npm run …`, `npx`, build tools, test runners, language servers).
+Bất kỳ trình khởi chạy nào dựa trên Node tạo tiến trình con `node` thường **truyền tiếp `NODE_OPTIONS`**, vì vậy chỉ cần chèn một lần là có thể ảnh hưởng đến cả chuỗi công cụ (`npm run …`, `npx`, công cụ dựng, trình chạy kiểm thử, máy chủ ngôn ngữ).
 
 ## `NODE_REPL_EXTERNAL_MODULE`
 
-Khi Node khởi chạy một REPL tương tác, nó tải module được chỉ định bởi `NODE_REPL_EXTERNAL_MODULE` và thực thi mã cấp cao nhất của module đó. Điều này hữu ích khi nạn nhân khởi chạy shell `node`/`node -i` tương tác (dev tooling, maintenance consoles).<sup>[[3]](#references)</sup>
+Khi Node khởi động một **REPL tương tác** , nó tải mô-đun được chỉ định bởi `NODE_REPL_EXTERNAL_MODULE` và thực thi mã cấp cao nhất của mô-đun đó. Điều này hữu ích khi nạn nhân khởi chạy shell `node`/`node -i` tương tác (công cụ phát triển, bảng điều khiển bảo trì).<sup>[[3]](#references)</sup>
 
 ```bash
 echo "require('fs').writeFileSync('/tmp/node-repl-executed','x'); module.exports={};" > /tmp/replmod.js
@@ -66,33 +66,33 @@ ls -la /tmp/node-repl-executed
 ```
 
 > [!WARNING]
-> `NODE_REPL_EXTERNAL_MODULE` cố ý bị **bỏ qua** khi dùng cơ chế bảo vệ [`kDisableNodeOptionsEnv`](https://nodejs.org/api/cli.html) để khởi chạy tiến trình con, nhưng REPL tương tác được khởi chạy trực tiếp sẽ sử dụng biến này.
+> `NODE_REPL_EXTERNAL_MODULE` được **bỏ qua** có chủ đích khi dùng biện pháp bảo vệ [`kDisableNodeOptionsEnv`](https://nodejs.org/api/cli.html) để tạo tiến trình con, nhưng REPL tương tác được khởi chạy trực tiếp vẫn hỗ trợ biến này.
 
 ## Electron (`ELECTRON_RUN_AS_NODE`)
 
-Các ứng dụng Electron cung cấp lại toàn bộ runtime Node khi được khởi chạy với **`ELECTRON_RUN_AS_NODE=1`**; khi đó, tất cả các vector `NODE_OPTIONS` ở trên đều áp dụng cho binary Electron (thường được ký/cấp quyền). Xem:
+Các ứng dụng Electron mở lại toàn bộ runtime Node khi được khởi chạy với **`ELECTRON_RUN_AS_NODE=1`**; khi đó, tất cả các vector `NODE_OPTIONS` nêu trên đều áp dụng cho tệp nhị phân Electron (thường đã được ký/cấp quyền). Xem:
 
 {{#ref}}
 macos-electron-applications-injection.md
 {{#endref}}
 
-## Các runtime JS khác
+## <span class="translation-source-anchor" id="other-js-runtimes"></span>Các runtime JavaScript khác
 
 - **Bun** đọc `NODE_OPTIONS` để tương thích và hỗ trợ `--preload` riêng (có thể cấu hình qua `bunfig.toml`).
-- **Deno** không sử dụng `NODE_OPTIONS`; thay vào đó, nó yêu cầu các flag rõ ràng (`--import`, `--preload`), vì vậy không dễ bị tấn công qua `NODE_OPTIONS` được kế thừa.
+- **Deno** không hỗ trợ `NODE_OPTIONS`; thay vào đó, nó yêu cầu các cờ tường minh (`--import`, `--preload`), nên không dễ bị tấn công qua biến `NODE_OPTIONS` được kế thừa.
 
-Luôn xác nhận chính xác runtime và phiên bản, vì các flag được chấp nhận thay đổi theo từng bản phát hành.
+Luôn xác nhận chính xác môi trường chạy và phiên bản, vì các cờ được chấp nhận thay đổi giữa các bản phát hành.
 
-## Tăng cường bảo mật
+## <span class="translation-source-anchor" id="hardening"></span>Tăng cường bảo mật
 
-- Xóa `NODE_OPTIONS`, `NODE_REPL_EXTERNAL_MODULE` và `ELECTRON_RUN_AS_NODE` khỏi môi trường trước khi khởi chạy Node từ ngữ cảnh có đặc quyền cao hơn; khởi chạy tiến trình con với môi trường đã được làm sạch.
-- Coi khả năng thiết lập môi trường của mục tiêu (chèn cấu hình, `launchd`/`launchctl setenv`, plist/`EnvironmentVariables`, biến CI, cấu hình Lambda/container) tương đương với thực thi mã trong mọi tiến trình Node mà nó khởi chạy.
-- Theo dõi việc thực thi tiến trình để phát hiện các biến này, tương tự như cách [Shield](https://github.com/theevilbit/Shield) cảnh báo về `ELECTRON_RUN_AS_NODE` và các biến chèn dyld.
+- Loại bỏ `NODE_OPTIONS`, `NODE_REPL_EXTERNAL_MODULE` và `ELECTRON_RUN_AS_NODE` khỏi môi trường trước khi khởi chạy Node từ ngữ cảnh có đặc quyền cao hơn; khởi chạy tiến trình con bằng môi trường đã được làm sạch.
+- Coi khả năng thiết lập môi trường của mục tiêu (chèn cấu hình, `launchd`/`launchctl setenv`, plist/`EnvironmentVariables`, biến CI, cấu hình Lambda/container) tương đương với việc thực thi mã trong mọi tiến trình Node mà nó khởi chạy.
+- Giám sát việc thực thi tiến trình đối với các biến này, tương tự như cách [Shield](https://github.com/theevilbit/Shield) cảnh báo về `ELECTRON_RUN_AS_NODE` và các biến chèn dyld.
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
-- [1] [Tài liệu CLI Node.js — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
-- [2] [Node.js ESM — `--import` và URL `data:`](https://nodejs.org/api/esm.html#data-imports)
-- [3] [Node.js REPL — `NODE_REPL_EXTERNAL_MODULE`](https://nodejs.org/api/repl.html#environment-variable-options)
+- [1] [Tài liệu CLI của Node.js — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
+- [2] [ESM của Node.js — `--import` và URL `data:`](https://nodejs.org/api/esm.html#data-imports)
+- [3] [REPL của Node.js — `NODE_REPL_EXTERNAL_MODULE`](https://nodejs.org/api/repl.html#environment-variable-options)
 
 {{#include ../../../banners/hacktricks-training.md}}
