@@ -1,41 +1,41 @@
-# macOS ファイル拡張子と URL scheme のアプリハンドラー
+# <span class="translation-source-anchor" id="macos-file-extension--url-scheme-app-handlers"></span>macOSのファイル拡張子とURLスキームのアプリハンドラ
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## LaunchServices データベース
+## <span class="translation-source-anchor" id="launchservices-database"></span>LaunchServicesデータベース
 
-macOSにインストールされているすべてのアプリケーションのデータベースです。各アプリケーションがサポートする **URL schemes**、**document types**、**UTIs**、デフォルトのハンドラーなどの情報を取得できます。
+これはmacOSにインストールされているすべてのアプリケーションのデータベースで、各アプリケーションについて、サポートする**URLスキーム**、**書類タイプ**、**UTI**、デフォルトのハンドラなどの情報を照会できます。
 
-このデータベースは次のコマンドでダンプできます：
+次のコマンドでこのデータベースをダンプできます。
 
 ```
 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister -dump
 ```
 
-または、ツール [**lsdtrip**](https://newosxbook.com/tools/lsdtrip.html) を使用します。
+または、ツール[**lsdtrip**](https://newosxbook.com/tools/lsdtrip.html)を使用します。
 
-**`/usr/libexec/lsd`** はデータベースの中核です。.lsd.installation、.lsd.open、.lsd.openurl など、**複数の XPC サービス**を提供します。ただし、公開されている XPC 機能をアプリケーションから利用するには、いくつかの **entitlements** も必要です。たとえば、MIME タイプや URL スキームなどのデフォルトアプリを変更するには、`.launchservices.changedefaulthandler` や `.launchservices.changeurlschemehandler` が必要です。
+**`/usr/libexec/lsd`** はデータベースの中核です。`.lsd.installation`、`.lsd.open`、`.lsd.openurl`など、**複数のXPCサービス**を提供します。ただし、公開されているXPC機能をアプリケーションから利用するには、**いくつかのエンタイトルメントが必要**です。たとえば、MIMEタイプやURLスキームなどのデフォルトアプリを変更するには、`.launchservices.changedefaulthandler`または`.launchservices.changeurlschemehandler`が必要です。
 
-**`/System/Library/CoreServices/launchservicesd`** はサービス `com.apple.coreservices.launchservicesd` を提供し、実行中のアプリケーションに関する情報を取得できます。システムツール **`/usr/bin/lsappinfo`** または [**lsdtrip**](https://newosxbook.com/tools/lsdtrip.html) を使って問い合わせることができます。
+**`/System/Library/CoreServices/launchservicesd`** は`com.apple.coreservices.launchservicesd`サービスを提供し、実行中のアプリケーションに関する情報を照会できます。システムツール **`/usr/bin/lsappinfo`** または[**lsdtrip**](https://newosxbook.com/tools/lsdtrip.html)で照会できます。
 
-オペレーターの視点では、通常、次の **2つの有用な見方**があることを覚えておいてください。
+運用上、通常は**2つの有用な見方**があることを覚えておいてください。
 
-- LaunchServices / `lsd` が管理する **登録データベース**（`.csstore` ファイルに保存）。
-- `LSHandlers` 配列内の `~/Library/Preferences/com.apple.LaunchServices/com.apple.launchservices.secure.plist` に保存される **ユーザーごとの有効なデフォルト設定**。
+- LaunchServices / `lsd`が管理する**登録データベース**（`.csstore`ファイルを基盤とします）。
+- `~/Library/Preferences/com.apple.LaunchServices/com.apple.launchservices.secure.plist`内の`LSHandlers`配列に保存される、**ユーザーごとの実効デフォルト設定**。
 
-この違いは重要です。アプリケーションがあるタイプやスキームを処理できるものとして **登録**されていても、**現在のデフォルト**は別の bundle ID のアプリケーションである場合があります。
+この違いは重要です。あるアプリケーションが特定のタイプやスキームを処理できるものとして**登録**されていても、**現在のデフォルト**は別のバンドルIDである場合があります。
 
-最近の macOS リリースでは、登録対象の検出は `/Applications` に限定されません。Spotlight から検出可能でアクセスできる他のフォルダーや、マウント済みまたは共有されているボリューム上のアプリもレジストリに登録されることがあります。したがって、トリアージ中は `lsregister -dump` の `path` とボリューム情報を保持し、バンドルが検出可能なままではアプリの登録解除が永続するとは限らないことに注意してください。<sup>[[4]](#references)</sup>
+最近のmacOSでは、登録対象の検出は`/Applications`に限られません。Spotlightから認識でき、アクセス可能な他のフォルダや、マウント済み／共有ボリューム内のアプリもレジストリに登録されることがあります。そのため、トリアージ中は`lsregister -dump`から`path`とボリューム情報を保持し、アプリのバンドルが検出可能なままである限り、登録解除が永続するとは考えないでください。<sup>[[4]](#references)</sup>
 
-## ファイル拡張子と URL スキームのアプリハンドラー
+## <span class="translation-source-anchor" id="file-extension--url-scheme-app-handlers"></span>ファイル拡張子とURLスキームのアプリハンドラー
 
-次のコマンドは、拡張子に応じてファイルを開けるアプリケーションを見つけるのに役立ちます。
+次のコマンドは、拡張子に応じてファイルを開けるアプリケーションを探すのに役立ちます。
 
 ```bash
 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister -dump | grep -E "path:|bindings:|name:"
 ```
 
-または [**SwiftDefaultApps**](https://github.com/Lord-Kamina/SwiftDefaultApps):
+または、[**SwiftDefaultApps**](https://github.com/Lord-Kamina/SwiftDefaultApps)のようなツールを使います。
 
 ```bash
 ./swda getSchemes #Get all the available schemes
@@ -44,7 +44,7 @@ macOSにインストールされているすべてのアプリケーションの
 ./swda getHandler --URL ftp #Get ftp handler
 ```
 
-また、次の方法でアプリケーションがサポートする拡張子を確認できます:
+次のようにして、アプリケーションがサポートする拡張子を確認することもできます。
 
 ```bash
 cd /Applications/Safari.app/Contents
@@ -78,7 +78,7 @@ grep -A3 CFBundleTypeExtensions Info.plist  | grep string
 				<string>svg</string>
 ```
 
-## 有効なハンドラーの列挙
+## <span class="translation-source-anchor" id="enumerating-effective-handlers"></span>実効ハンドラの列挙
 
 **現在のユーザーのデフォルト設定**を確認するうえで、通常もっとも役立つファイルは次のとおりです。
 
@@ -86,7 +86,7 @@ grep -A3 CFBundleTypeExtensions Info.plist  | grep string
 ~/Library/Preferences/com.apple.LaunchServices/com.apple.launchservices.secure.plist
 ```
 
-**URL scheme** ハンドラーをダンプするには：
+そこから**URLスキーム**のハンドラをダンプするには、次のようにします。
 
 ```bash
 plutil -extract LSHandlers json -o - ~/Library/Preferences/com.apple.LaunchServices/com.apple.launchservices.secure.plist |
@@ -94,7 +94,7 @@ plutil -extract LSHandlers json -o - ~/Library/Preferences/com.apple.LaunchServi
       {scheme: .LSHandlerURLScheme, handler: (.LSHandlerRoleAll // .LSHandlerRoleViewer // .LSHandlerRoleEditor)}'
 ```
 
-**content-type / UTI** handlersをdumpするには:
+**コンテンツタイプ／UTI**のハンドラをダンプするには、次のようにします。
 
 ```bash
 plutil -extract LSHandlers json -o - ~/Library/Preferences/com.apple.LaunchServices/com.apple.launchservices.secure.plist |
@@ -102,13 +102,13 @@ plutil -extract LSHandlers json -o - ~/Library/Preferences/com.apple.LaunchServi
       {uti: .LSHandlerContentType, handler: (.LSHandlerRoleAll // .LSHandlerRoleViewer // .LSHandlerRoleEditor)}'
 ```
 
-サンプルファイルのUTIツリーを解決するには：
+サンプルファイルのUTIツリーを解決するには、次のようにします。
 
 ```bash
 mdls -name kMDItemContentType -name kMDItemContentTypeTree ./sample.pdf
 ```
 
-デフォルト設定の照会や変更に、より使いやすいCLIを使いたい場合は:
+デフォルトを照会または変更するための、より使いやすいCLIが必要な場合:
 
 ```bash
 # Classic tool
@@ -124,17 +124,17 @@ dutix targets show ftp
 dutix apps show Safari
 ```
 
-### ファイルごとの `Open With` オーバーライド
+### <span class="translation-source-anchor" id="per-file-open-with-overrides"></span>ファイルごとの`Open With`の上書き設定
 
-ハンドラーの解決には、**ファイル固有**のレイヤーもあります。ファイルのUTIとユーザーのグローバルなデフォルトにフォールバックする前に、LaunchServicesは`com.apple.LaunchServices.OpenWith`拡張属性を確認します。Finderでは、1つのファイルに**常にこのアプリケーションで開く**を選択すると、この属性が作成されます。値は、アプリケーションのパス、バンドル識別子、バージョンセレクターを含むバイナリプロパティリストです。<sup>[[3]](#references)</sup>
+ハンドラーの解決には、**ファイル固有**のレイヤーもあります。ファイルのUTIとユーザーのグローバルなデフォルトにフォールバックする前に、LaunchServicesは`com.apple.LaunchServices.OpenWith`拡張属性を確認します。Finderでは、1つのファイルに対して**常にこのアプリケーションで開く**を選択すると、この属性が作成されます。その値は、アプリケーションのパス、バンドル識別子、バージョンセレクターを含むバイナリプロパティリストです。<sup>[[3]](#references)</sup>
 
-ファイル名の拡張子を信用せずに、これを調べてデコードします:
+ファイル名の拡張子を信用せずに、内容を調査してデコードします:
 
 ```bash
 xattr -px com.apple.LaunchServices.OpenWith ./suspicious.doc | xxd -r -p | plutil -p -
 ```
 
-これは、`duti`、`dutix`、または`LSHandlers`で無害なグローバルデフォルトが報告されているにもかかわらず、単一のlureが予期しないアプリケーションで開く場合に役立ちます。管理されたラボでは、Finderで設定したファイルから不透明な値をそのままコピーできます。これを削除すると、通常のタイプベースの解決に戻ります。
+これは、`duti`、`dutix`、または`LSHandlers`が問題のないグローバルなデフォルトを示しているにもかかわらず、単一の誘導ファイルが予期しないアプリケーションで開く場合に役立ちます。管理されたラボ環境では、Finderで設定したファイルから不透明な値そのものをコピーできます。これを削除すると、通常のタイプベースの解決に戻ります:
 
 ```bash
 # Clone an existing per-file association
@@ -145,79 +145,79 @@ xattr -wx com.apple.LaunchServices.OpenWith "$value" ./test.doc
 xattr -d com.apple.LaunchServices.OpenWith ./test.doc
 ```
 
-## 興味深い Info.plist キー
+## <span class="translation-source-anchor" id="interesting-infoplist-keys"></span>注目すべきInfo.plistキー
 
-アプリケーションバンドルをトリアージする際、特に重要なキーは次のとおりです。
+アプリケーションバンドルをトリアージする際、特に重要なのは次のキーです:
 
 - **`CFBundleDocumentTypes`**: バンドルが開けると主張するドキュメントグループ。
-- **`LSItemContentTypes`**: ドキュメントタイプを UTI に関連付ける**最新の推奨方法**。
-- **`LSHandlerRank`**: LaunchServices が使用する優先順位（`Owner`、`Default`、`Alternate`、`None`）。
-- **`CFBundleURLTypes`** / **`CFBundleURLSchemes`**: アプリが実装するカスタム URI スキーム。
-- **`UTExportedTypeDeclarations`**: アプリが**所有する** UTI。
-- **`UTImportedTypeDeclarations`**: アプリが所有してはいないが、システムに認識させたい UTI。
+- **`LSItemContentTypes`**: ドキュメントタイプをUTIに関連付ける**最新の推奨方式**。
+- **`LSHandlerRank`**: LaunchServicesが使用する優先順位（`Owner`、`Default`、`Alternate`、`None`）。
+- **`CFBundleURLTypes`** / **`CFBundleURLSchemes`**: アプリが実装するカスタムURIスキーム。
+- **`UTExportedTypeDeclarations`**: アプリが**所有する**UTI。
+- **`UTImportedTypeDeclarations`**: アプリは所有していないものの、システムに認識させようとしているUTI。
 
-手早くトリアージするには、次のコマンドが便利です。
+手早いトリアージに便利なコマンドは次のとおりです:
 
 ```bash
 plutil -p /Applications/Target.app/Contents/Info.plist | \
   rg 'CFBundleDocumentTypes|CFBundleURLTypes|LSItemContentTypes|LSHandlerRank|UTExportedTypeDeclarations|UTImportedTypeDeclarations'
 ```
 
-微妙ですが重要な点として、**`LSItemContentTypes`** が存在する場合、**`CFBundleTypeExtensions`**、**`CFBundleTypeMIMETypes`**、**`CFBundleTypeOSTypes`** などの古いキーは、実質的にレガシー互換性データです。実際のハンドラー解決では、まず UTI の経路に注目してください。
+微妙ですが重要な点として、**`LSItemContentTypes`** が存在する場合、**`CFBundleTypeExtensions`**、**`CFBundleTypeMIMETypes`** などの古いキー、および **`CFBundleTypeOSTypes`** は、実質的にレガシー互換性データです。実際のハンドラー解決では、まずUTIの経路に注目してください。
 
-## 攻撃に関するメモ
+## <span class="translation-source-anchor" id="offensive-notes"></span>攻撃者向けの注意点
 
-アプリが起動する前でも、そのハンドラー登録は注目に値します。ただし、**`.app` バンドルを書き込むだけでは、すぐに登録されるとは限りません**。Finder はアプリを検出したときに登録できます。ユーザーがそのフォルダーを閲覧した場合も同様です。また、起動時やログイン時、明示的な登録呼び出しによって登録されることもあります。登録をテストする前に `lsregister -dump` を確認してください。登録されただけではアプリは起動せず、有効なデフォルトにもなりません。<sup>[[5]](#references)</sup> 永続化の前提条件については、[URL Scheme & File-Type Handlers](../macos-auto-start-locations.md#url-scheme--file-type-handlers-launchservices) を参照してください。
+ハンドラーとしての登録が注目に値する段階では、アプリケーションを実行する必要はありません。ただし、**`.app`バンドルを書き込んだだけで、すぐに登録されるとは限りません**。Finderはアプリを検出したときに登録できます。たとえばユーザーがそのフォルダーを閲覧した場合です。登録は起動時やログイン時、または明示的な登録呼び出しによって行われることもあります。登録を試す前に`lsregister -dump`を確認してください。登録しただけではアプリは起動せず、有効なデフォルトにもなりません。<sup>[[5]](#references)</sup>永続化の前提条件については、「[URLスキームとファイルタイプのハンドラー](../macos-auto-start-locations.md#url-scheme--file-type-handlers-launchservices)」を参照してください。
 
-これは、**永続化 / ハイジャックの調査**にも**初期アクセスチェーン**にも役立ちます。
+これは**永続化／ハイジャックの調査**にも**初期アクセスの連鎖**にも役立ちます:
 
-- 悪意のあるアプリは、**使用頻度の低い拡張子**や**カスタム UTI**を登録し、被害者が誘導用ファイルを開くのを待つことができます。
-- 悪意のあるアプリは、ブラウザー、Electron アプリ、Office ドキュメント、チャットクライアント、その他のヘルパーアプリから呼び出せる**カスタム URL スキーム**を登録できます。<sup>[[1]](#references)</sup>
-- 通常のデフォルト解決と特定の候補ハンドラーのテストを切り分けるには、`open 'targetscheme://host/path?value=test'` で LaunchServices 経由でスキームを呼び出し、`open -b com.vendor.Target 'targetscheme://host/path?value=test'` で登録済みの特定のバンドルを指定します。これは、受信側アプリが攻撃者制御の URL コンポーネントをどのように検証・デコードするかを監査するのに役立ちます。<sup>[[1]](#references)</sup>
-- アプリバンドルのビルド後に編集した場合は、次のコマンドで LaunchServices に再解析させることができます：
+- 悪意のあるアプリは、**珍しい拡張子**や**カスタムUTI**を名乗り、被害者が誘導用ファイルを開くのを待つことができます。
+- 悪意のあるアプリは、ブラウザー、Electronアプリ、オフィス文書、チャットクライアント、その他のヘルパーアプリから呼び出せる**カスタムURLスキーム**を登録できます。<sup>[[1]](#references)</sup>
+- 通常のデフォルト解決と特定の候補ハンドラーのテストを切り分けるには、LaunchServices経由でスキームを呼び出す際に`open 'targetscheme://host/path?value=test'`を使い、次に、`open -b com.vendor.Target 'targetscheme://host/path?value=test'`を使って登録済みの特定のバンドルを指定します。これは、受信側アプリが攻撃者に制御されたURLコンポーネントをどのように検証・デコードするかを監査するのに役立ちます。<sup>[[1]](#references)</sup>
+- ビルド後にアプリバンドルを編集した場合は、次の方法でLaunchServicesに再解析させることができます。
 
 ```bash
 /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister -f /tmp/Evil.app
 ```
 
-不審なバンドルをテストする際は、特に次の点に注意してください。
+不審なバンドルをテストするときは、特に次の点に注意してください。
 
-- **一般的でない型に対する `LSHandlerRank=Owner`**。
-- 多数の拡張子を対象とする **広範な `CFBundleDocumentTypes`** 配列。
-- ドキュメントまたは URI handler を介した動作だけが注目に値する **helper / wrapper app**。
-- LaunchServices への dispatch に至る **ショートカットに似たファイル**（`.webloc`、`.inetloc`、`.fileloc`）。`.fileloc` 系の手法や関連する Gatekeeper の観点については、[こちらのページ](macos-security-protections/macos-fs-tricks/README.md)を確認してください。<sup>[[2]](#references)</sup>
+- 珍しいタイプに対する **`LSHandlerRank=Owner`**。
+- 多数の拡張子を関連付ける、幅広い **`CFBundleDocumentTypes`** 配列。
+- 文書またはURIハンドラーの背後にある動作以外に、注目すべき機能がない**ヘルパー／ラッパーアプリ**。
+- 最終的にLaunchServicesへ処理を振り分ける**ショートカット風ファイル**（`.webloc`、`.inetloc`、`.fileloc`）。`.fileloc`形式の手口や関連するGatekeeperの観点については、[こちらの別ページ](macos-security-protections/macos-fs-tricks/README.md)を確認してください。<sup>[[2]](#references)</sup>
 
-### 下流オプションに渡される URL パラメーター
+### <span class="translation-source-anchor" id="url-parameters-forwarded-into-downstream-options"></span>URLパラメーターが後続のオプションに転送される場合
 
-ブラウザーの外部プロトコル確認は handler を開くことを許可するだけであり、URL パラメーターの信頼性を保証するものではありません。受信側 app の URL parser から、library、media engine、helper process、またはファイル書き込みオプションへと追跡してください。URL フィールドを下流オプション名に変換する query-key prefix を探してください。使い捨てアカウントで無害な marker を使い、リテラルおよび percent-encoded の区切り文字をどちらもテストしてください。<sup>[[6]](#references)</sup>
+ブラウザーの外部プロトコル確認で承認されるのはハンドラーを開くことだけであり、URLパラメーターが信頼できるものになるわけではありません。受信側アプリのURLパーサーから、ライブラリ、メディアエンジン、ヘルパープロセス、またはファイル書き込みオプションへと処理を追跡してください。URLフィールドを後続のオプション名に変換するクエリーキーのプレフィックスを探してください。使い捨てアカウントで無害なマーカーを使い、区切り文字をそのまま記述した場合とパーセントエンコードした場合の両方をテストしてください。<sup>[[6]](#references)</sup>
 
-app による初期 parsing だけでなく、**下流コンポーネントが最終的に受け付けるオプション**を確認してください。ある handler では、prefix 付きの query key が mpv の input command に到達していました。そのオプションをブロックしても、ファイル書き込みの経路は残っていました。既知の危険なキーを1つ試すだけでなく、到達可能なオプションクラスをテストしてください。<sup>[[7]](#references)</sup>
+アプリの初期解析だけでなく、後続コンポーネントが受け入れる**最終的なオプション**を確認してください。あるハンドラーでは、プレフィックス付きのクエリーキーからmpvの入力コマンドに到達できました。そのオプションをブロックしても、ファイル書き込み経路は残っていました。既知の危険なキーを1つ試すだけでなく、到達可能なオプションの種類をテストしてください。<sup>[[7]](#references)</sup>
 
-### 組み込みの `applescript://` handler
+### <span class="translation-source-anchor" id="built-in-applescript-handler"></span>組み込みの`applescript://`ハンドラー
 
-`applescript://com.apple.scripteditor` URL handler は、`action=new` と URL-encoded の `script` パラメーターを受け付けます。そのため、ブラウザーのリンクから Script Editor を開き、攻撃者が制御する AppleScript をエディターに表示できます。これにより、Terminal に貼り付ける手順を省けます。**自動実行ではありません**。ブラウザーが Script Editor を開くか確認する場合があり、ユーザーがスクリプトを実行する必要があります。<sup>[[8]](#references)</sup>
+`applescript://com.apple.scripteditor` URLハンドラーは、`action=new`とURLエンコードされた`script`パラメーターを受け付けます。そのため、ブラウザーのリンクからScript Editorを開き、攻撃者が制御するAppleScriptをエディターにあらかじめ入力しておくことができ、Terminalへの貼り付け操作を省けます。これは**自動実行ではありません**。ブラウザーがScript Editorを開くかどうか確認する場合があり、ユーザーがスクリプトを実行する必要があります。<sup>[[8]](#references)</sup>
 
-最近の macOS バージョンではスクリプト書類の警告が表示される場合があり、XProtect は実行時に AppleScript をスキャンします。<sup>[[8]](#references)[[9]](#references)</sup>
+最近のmacOSではスクリプト文書に警告が表示されることがあり、XProtectは実行時にAppleScriptをスキャンします。<sup>[[8]](#references)[[9]](#references)</sup>
 
-評価対象の macOS リリースで handler と確認プロンプトを検証するには、無害なローカル probe を使用してください。**Run** をクリックするまでは、エディターに内容を表示するだけであることを確認してください。<sup>[[8]](#references)</sup>
+評価対象のmacOSリリースでハンドラーと確認プロンプトを調べるには、無害なローカルプローブを使ってください。**実行**をクリックするまでは、エディターに入力するだけであることを確認してください。<sup>[[8]](#references)</sup>
 
 ```bash
 open 'applescript://com.apple.scripteditor?action=new&script=display%20dialog%20%22handler%20probe%22'
 ```
 
-フォルダを閲覧したりファイルを選択したりするだけで、受動的に code-execution を実現することが目的であれば、[Quick Look generators](macos-proces-abuse/macos-quicklook-generators.md) の専用ページも確認してください。これは異なるものの、密接に関連する file-handler の攻撃対象領域です。
+フォルダを閲覧したりファイルを選択したりするだけで受動的にコードを実行させることが目的なら、専用ページの[Quick Lookジェネレータ](macos-proces-abuse/macos-quicklook-generators.md)も確認してください。これは異なるものの、密接に関連するファイルハンドラの攻撃対象領域です。
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [Objective-See - カスタム URL scheme を介した Mac のリモート Exploitation](https://objective-see.org/blog/blog_0x38.html)
-- [2] [Jamf Threat Labs - Gate を回避する：macOS の Gatekeeper の欠陥を詳しく見る](https://www.jamf.com/blog/gatekeeper-flaws-on-macos/)
-- [3] [The Eclectic Light Company - macOS がファイルを適切な app で開く仕組み](https://eclecticlight.co/2024/04/10/how-macos-opens-a-file-in-the-correct-app/)
-- [4] [The Eclectic Light Company - macOS Sequoia で LaunchServices を制御する](https://eclecticlight.co/2025/03/27/controlling-launchservices-in-macos-sequoia/)
-- [5] [Apple - Launch Services の概念](https://developer.apple.com/library/archive/documentation/Carbon/Conceptual/LaunchServicesConcepts/LSCConcepts/LSCConcepts.html)
-- [6] [stackpointer - IINA URL scheme の command execution に関する調査](https://binary.stackpointer.re/iina-142-url-scheme-command-execution)
-- [7] [IINA - URL scheme における mpv options の安全でない処理](https://github.com/iina/iina/security/advisories/GHSA-w5xh-98j7-jp5q)
-- [8] [Jamf Threat Labs - ClickFix technique は Terminal の代わりに Script Editor を使用する](https://www.jamf.com/blog/clickfix-macos-script-editor-atomic-stealer/)
-- [9] [Apple - Terminal と script の保護](https://support.apple.com/en-ie/guide/security/sece3b202c4b/web)
+- [1] [Objective-See - カスタムURLスキームを介したMacのリモート悪用](https://objective-see.org/blog/blog_0x38.html)
+- [2] [Jamf Threat Labs - ゲートを突破する：macOSのGatekeeperの欠陥を詳しく見る](https://www.jamf.com/blog/gatekeeper-flaws-on-macos/)
+- [3] [The Eclectic Light Company - macOSがファイルを適切なアプリで開く仕組み](https://eclecticlight.co/2024/04/10/how-macos-opens-a-file-in-the-correct-app/)
+- [4] [The Eclectic Light Company - macOS SequoiaでLaunchServicesを制御する](https://eclecticlight.co/2025/03/27/controlling-launchservices-in-macos-sequoia/)
+- [5] [Apple - Launch Servicesの概念](https://developer.apple.com/library/archive/documentation/Carbon/Conceptual/LaunchServicesConcepts/LSCConcepts/LSCConcepts.html)
+- [6] [stackpointer - IINAのURLスキームによるコマンド実行の調査](https://binary.stackpointer.re/iina-142-url-scheme-command-execution)
+- [7] [IINA - URLスキームにおけるmpvオプションの安全でない処理](https://github.com/iina/iina/security/advisories/GHSA-w5xh-98j7-jp5q)
+- [8] [Jamf Threat Labs - ClickFix手法でTerminalの代わりにScript Editorを使用](https://www.jamf.com/blog/clickfix-macos-script-editor-atomic-stealer/)
+- [9] [Apple - Terminalとスクリプトの保護](https://support.apple.com/en-ie/guide/security/sece3b202c4b/web)
 {{#include ../../banners/hacktricks-training.md}}

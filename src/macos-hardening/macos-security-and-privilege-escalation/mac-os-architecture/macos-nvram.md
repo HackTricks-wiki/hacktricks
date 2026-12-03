@@ -2,23 +2,24 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## 基本情報
+## <span class="translation-source-anchor" id="basic-information"></span>基本情報
 
-**NVRAM**（Non-Volatile Random-Access Memory）は、通常の macOS ファイルシステムの外部にファームウェアおよび初期ブート状態を保存します。その security への影響は、変数と boot architecture の両方に依存します。
+**NVRAM**（不揮発性ランダムアクセスメモリ）は、通常の macOS ファイルシステムの外部にファームウェアや起動初期の状態を保存します。セキュリティへの影響は、変数と起動アーキテクチャの両方によって異なります。
 
-| 変数 | 用途 / security 上の関連性 |
+| 変数 | 用途／セキュリティ上の関連性 |
 |---|---|
-| `boot-args` | kernel に渡される引数。Debug 用または security を低下させる引数は、boot policy が許可しない限りフィルタリングされます。 |
-| `csr-active-config` | Intel Mac における SIP のビットマスク。Apple silicon では、同等の policy は volume ごとの `LocalPolicy` に格納され、この変数から直接信頼されることはありません。 |
-| `efi-boot-device` / `efi-boot-device-data` | Intel EFI の boot target。 |
-| `boot-volume` | Apple silicon における boot-volume 選択状態。 |
-| `SystemAudioVolume`、`prev-lang:kbd` | 通常の永続設定の例。 |
+| `boot-args` | カーネルに渡される引数。デバッグ用またはセキュリティを低下させる引数は、起動ポリシーで許可されない限りフィルタリングされます。 |
+| `csr-active-config` | Intel Mac の SIP ビットマスク。Apple シリコンでは、同等のポリシーはボリュームごとの `LocalPolicy` に保持され、この変数から直接信頼されることはありません。 |
+| `efi-boot-device` / `efi-boot-device-data` | Intel EFI の起動先。 |
+| `boot-volume` | Apple シリコンの起動ボリューム選択状態。 |
+| `SystemAudioVolume`, `prev-lang:kbd` | 一般的な永続設定の例。 |
 
-重要なのは、**NVRAM に保存されたデータ**と、**boot chain が受け入れる security policy**を区別することです。Apple silicon では、Secure Enclave が boot-volume-group ごとの `LocalPolicy` に署名し、Secure Storage Component に保持された nonce が replay 攻撃を防止します。したがって、同様の名前を持つ NVRAM property を変更しても、それだけで受け入れられる boot policy が書き換えられるわけではありません。<sup>[[1]](#references)[[4]](#references)</sup>
+重要なのは、**NVRAM に保存されたデータ**と**起動チェーンによって受け入れられたセキュリティポリシー**を区別することです。Apple シリコンでは、Secure Enclave が起動ボリュームグループごとの `LocalPolicy` に署名し、Secure Storage Component に保持された nonce がリプレイ攻撃を防止します。したがって、同じような名前の NVRAM プロパティを変更しても、それだけで受け入れ済みの起動ポリシーが書き換わるわけではありません。<sup>[[1]](#references)[[4]](#references)</sup>
 
-## User Space からの NVRAM Access
+## <span class="translation-source-anchor" id="nvram-access-from-user-space"></span>ユーザー空間からの NVRAM アクセス
 
-### 読み取りとベースライン収集
+### <span class="translation-source-anchor" id="reading-and-baseline-collection"></span>読み取りとベースラインの収集
+
 ```bash
 # List variables (values are separated from names by a tab)
 nvram -p
@@ -36,11 +37,13 @@ ioreg -lw0 -p IODeviceTree -n options
 # Effective SIP status
 csrutil status
 ```
-すべての見慣れないキーを malicious と分類しないでください。Hardware、recoveryOS、updates、Find My、boot failures は、model と version に依存する変数を生成します。キャプチャを**同じ Mac**から取得した以前の baseline と比較し、予期しない binary blobs、変更された boot selection、または security を低下させる arguments は、compromise の証拠ではなく手がかりとして扱ってください。
 
-### Writing NVRAM
+見慣れないキーをすべて悪意のあるものと判断しないでください。ハードウェア、recoveryOS、アップデート、「探す」、起動失敗によって、モデルやバージョンに応じた変数が作成されます。取得したデータは**同じ Mac**の以前のベースラインと比較し、予期しないバイナリデータ、起動先の変更、セキュリティを低下させる引数は、侵害の証拠ではなく調査の手がかりとして扱ってください。
 
-Root は多くの通常の変数を作成または変更できますが、protected variables はさらに variable namespace、SIP、per-variable kernel rules、restricted Apple entitlements に依存します。したがって、無害な custom key に対して `sudo` が成功しても、その process が `boot-args`、SIP、または system-region variables を変更できることの証明にはなりません。
+### <span class="translation-source-anchor" id="writing-nvram"></span>NVRAM への書き込み
+
+root は多くの通常の変数を作成または変更できますが、保護された変数には、変数の名前空間、SIP、変数ごとのカーネルルール、および制限付きの Apple エンタイトルメントも関係します。そのため、無害なカスタムキーに対する `sudo` が成功しても、プロセスが `boot-args`、SIP、またはシステム領域の変数を変更できる**とは限りません**。
+
 ```bash
 # Harmless test variable (perform only on a disposable test host)
 sudo nvram HTTest='persistence-value'
@@ -50,33 +53,37 @@ sudo nvram -d HTTest
 # Delete one variable
 sudo nvram -d variable-name
 ```
+
 > [!CAUTION]
-> テスト中は `nvram -c` を避けてください。これは削除可能なすべての変数の削除を要求し、boot/recovery の動作を変更する可能性があります。一部の変数は kernel 専用、entitlement によって保護、読み取り時に非表示、または NVRAM reset 中にのみ削除可能です。
+> テスト中に `nvram -c` を実行しないでください。削除可能な変数をすべて削除するよう要求し、起動や復旧の動作が変わる可能性があります。カーネルのみが操作できる変数、エンタイトルメントで保護された変数、読み取り時に非表示となる変数、または NVRAM のリセット時にしか削除できない変数もあります。
 
-## NVRAM の Entitlements と `CS_NVRAM_UNRESTRICTED`
+## <span class="translation-source-anchor" id="nvram-entitlements-and-cs_nvram_unrestricted"></span>NVRAM エンタイトルメントと `CS_NVRAM_UNRESTRICTED`
 
-exec time に XNU は `com.apple.rootless.restricted-nvram-variables.heritable` をプロセスフラグ **`CS_NVRAM_UNRESTRICTED`** (`0x00008000`) にマッピングします。これは通常の effective UID 0 のチェックと同等ではありません。特定の変数や操作を対象とする、より限定的な private entitlements も存在します。
+exec 時に XNU は `com.apple.rootless.restricted-nvram-variables.heritable` をプロセスフラグ **`CS_NVRAM_UNRESTRICTED`**（`0x00008000`）にマッピングします。これは通常の実効 UID 0 のチェックと同等ではありません。特定の変数や操作を対象とする、より限定的なプライベートエンタイトルメントもあります。
 
-`codesign` が出力する汎用的な flags 行に頼るのではなく、entitlements を調査してください：
+`codesign` が表示する汎用的な flags 行に頼らず、エンタイトルメントを確認してください。
+
 ```bash
 # Static entitlements embedded in a Mach-O signature
 codesign -d --entitlements :- /path/to/binary 2>&1
 
 # Quickly highlight NVRAM-related entitlements
 codesign -d --entitlements :- /path/to/binary 2>&1 |
-grep -Ei 'nvram|restricted-nvram'
+  grep -Ei 'nvram|restricted-nvram'
 
 # The nvram CLI itself normally asks the IOKit service to enforce the caller's
 # privilege; possession of /usr/sbin/nvram is not an entitlement bypass.
 codesign -d --entitlements :- /usr/sbin/nvram 2>&1
 ```
-特権ヘルパーを audit する際は、**実際の client identity と request path** を追跡してください。entitled service の confused-deputy bug は、`nvram` を直接呼び出すより有用な場合がありますが、到達可能な variable/operation は XNU によって制限されている可能性があります。
 
-## Intel SIP State と Apple Silicon `LocalPolicy`
+特権ヘルパーを監査する際は、**実際のクライアントIDとリクエスト経路**を追跡します。権限を付与されたサービスにおける混乱した代理人のバグは、`nvram`を直接呼び出すより有用な場合がありますが、アクセス可能な変数や操作は依然としてXNUによって制限されている可能性があります。
 
-### Intel: `csr-active-config`
+## <span class="translation-source-anchor" id="intel-sip-state-vs-apple-silicon-localpolicy"></span>IntelのSIP状態とApple Siliconの`LocalPolicy`
 
-Intel では、`csr-active-config` が `CSR_ALLOW_*` exceptions をエンコードします。一般的に関連する bit positions は次のとおりです：
+### <span class="translation-source-anchor" id="intel-csr-active-config"></span>Intel：`csr-active-config`
+
+Intelでは、`csr-active-config`が`CSR_ALLOW_*`の例外をエンコードします。一般に関係するビット位置は次のとおりです：
+
 ```text
 0x001  untrusted kexts                 0x002  unrestricted filesystem
 0x004  task_for_pid                    0x008  kernel debugger
@@ -85,16 +92,20 @@ Intel では、`csr-active-config` が `CSR_ALLOW_*` exceptions をエンコー�
 0x100  any recovery OS                 0x200  unapproved kexts
 0x400  executable-policy override      0x800  unauthenticated root (SSV)
 ```
-`csrutil status`で有効な設定を確認します。raw `nvram`の出力では、パーセントエンコードされたlittle-endianバイトが使用される場合があります。保護とbypassへの影響については、[macOS SIP](../macos-security-protections/macos-sip.md)を参照してください。
+
+有効な設定は`csrutil status`で確認します。生の`nvram`出力では、パーセントエンコードされたリトルエンディアンのバイトが使われることがあります。保護とバイパスの影響については[macOS SIP](../macos-security-protections/macos-sip.md)を参照してください。
+
 ```bash
 nvram csr-active-config 2>/dev/null
 csrutil status
 ```
-### Apple Silicon: 受け入れられる boot policy の検査
 
-Apple silicon では、Secure Enclave によって署名された `LocalPolicy` 内の `sip0` に、以前は NVRAM に保存されていた SIP policy bits が格納されています。その他の関連する policy fields は、`sip1`（SSV の root-hash 検証失敗を許可）、`sip2`（CTRR による kernel memory のロックを行わない）、`sip3`（iBoot の `boot-args` allowlist を無効化）です。これらのフィールドを変更できるのは、ペアリングされた One True recoveryOS（1TR）からのみです。また、`sip3` を有効にするには、Permissive Security への downgrade も必要です。<sup>[[4]](#references)</sup>
+### <span class="translation-source-anchor" id="apple-silicon-inspect-the-accepted-boot-policy"></span>Apple Silicon：受け入れられた起動ポリシーを調べる
 
-列挙中は display 操作のみを使用します。
+Apple Siliconでは、Secure Enclaveで署名された`LocalPolicy`内の`sip0`に、以前はNVRAMに保存されていたSIPポリシービットが格納されています。その他の関連ポリシーフィールドは、`sip1`（SSVのルートハッシュ検証失敗を許可）、`sip2`（CTRRによるカーネルメモリのロックを行わない）、`sip3`（iBootの`boot-args`許可リストを無効化）です。これらのフィールドを変更できるのは、ペアリング済みのOne True recoveryOS（1TR）からのみです。`sip3`を有効にするには、Permissive Securityへのダウングレードも必要です。<sup>[[4]](#references)</sup>
+
+列挙時は表示用の操作だけを使用してください：
+
 ```bash
 # Apple silicon: show the selected volume group's LocalPolicy
 sudo bputil -d
@@ -106,14 +117,16 @@ sudo bputil -e -j
 # Map policy output to APFS volume groups when multiple OSes are installed
 diskutil apfs listVolumeGroups
 ```
+
 > [!WARNING]
-> audit 中は `bputil` のポリシー変更オプションを使用しないでください。通常の macOS compromise では、上記のフィールドを密かに有効化できないはずです。downgrade path では、意図的にペアリング済みの 1TR への物理的なアクセスと owner authentication が必要になります。<sup>[[4]](#references)</sup>
+> 監査中に、ポリシーを変更する`bputil`のオプションを使用しないでください。通常のmacOS侵害で、上記のフィールドを気付かれずに有効化できるべきではありません。ダウングレード経路では、意図的にペアリング済みの1TRへの物理的な移行と、所有者認証が必須となっています。<sup>[[4]](#references)</sup>
 
-## Security Implications
+## <span class="translation-source-anchor" id="security-implications"></span>セキュリティへの影響
 
-### `boot-args` as a Post-Compromise Amplifier
+### <span class="translation-source-anchor" id="boot-args-as-a-post-compromise-amplifier"></span>侵害後の増幅要因としての`boot-args`
 
-kernel-debugging options、`kcsuffix=development`、`amfi_get_out_of_my_way=1` などの引数は、後続の boot stages を弱める可能性がありますが、それは platform がそれらを受け入れる場合に限られます。Apple silicon の Full または Reduced Security では、iBoot が security-reducing arguments をフィルタリングします。制限のない引数を使用するには、上記で説明した `sip3` policy downgrade が必要です。Intel では、SIP の NVRAM restriction により、root shell を `boot-args` の制御権限として自動的に扱うことも同様に防止されます。
+カーネルデバッグオプション、`kcsuffix=development`、`amfi_get_out_of_my_way=1`などの引数は、後続の起動段階の保護を弱める可能性がありますが、それはプラットフォームがそれらを受け入れる場合に限られます。Apple Siliconでは、Full SecurityまたはReduced Securityの設定で、iBootがセキュリティを低下させる引数をフィルタリングします。制限のない引数を使うには、前述の`sip3`ポリシーへのダウングレードが必要です。Intelでは、SIPによるNVRAMの制限も同様に、rootシェルが自動的に`boot-args`を制御できると考えることを防ぎます。
+
 ```bash
 # Enumerate, do not assume that a value shown here was accepted by iBoot
 nvram boot-args 2>/dev/null
@@ -123,17 +136,19 @@ sysctl kern.bootargs
 
 # Search for common security-reducing/debug strings
 { nvram boot-args 2>/dev/null; sysctl -n kern.bootargs 2>/dev/null; } |
-grep -Ei 'amfi|cs_enforcement|debug|kcsuffix|keepsyms|ktrace|rc\.trampoline'
+  grep -Ei 'amfi|cs_enforcement|debug|kcsuffix|keepsyms|ktrace|rc\.trampoline'
 ```
-[AMFI](../macos-security-protections/macos-amfi-applemobilefileintegrity.md) と [kernel debugging](macos-kernel-extensions.md) を参照し、過去の議論がすべての macOS リリースで同じように機能すると仮定しないでください。
 
-### NVRAM-backed `rc.trampoline` Execution
+過去の引数がすべてのmacOSリリースで同じように動作すると決めつけず、[AMFI](../macos-security-protections/macos-amfi-applemobilefileintegrity.md)と[カーネルデバッグ](macos-kernel-extensions.md)を参照してください。
 
-最近の research では、NVRAM データを利用する具体的な consumer が記録されています。それが Apple platform binary `/System/Library/CoreServices/rc.trampoline` です。launchd が `rc.trampoline=1` boot argument を検出すると、この boot task は `IODeviceTree:/options` から `apple-trusted-trampoline` property を読み取り、一時 executable に書き込み、suspended 状態で起動し、その code-signing state を確認してから unlink し、再開します。boot task は child が終了するまで launchd を block します。<sup>[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="nvram-backed-rctrampoline-execution"></span>NVRAMを利用する`rc.trampoline`の実行
 
-これは **SIP bypass ではなく、post-downgrade persistence primitive** です。実証された path では、boot task を実行し、`boot-args` を設定できるようにするため、SIP を無効化する必要がありました。research では、value-size の上限が約 390 KB であることも確認されています。この手法の価値は、attacker が必要な security downgrade をすでに取得した後、executable bytes を通常の filesystem の外部に保存し、boot 中に materialize できる点にあります。<sup>[[5]](#references)</sup>
+近年の調査では、NVRAMデータを利用する具体例として、Appleのプラットフォームバイナリ`/System/Library/CoreServices/rc.trampoline`が報告されています。launchdが起動引数`rc.trampoline=1`を検出すると、この起動タスクは`IODeviceTree:/options`から`apple-trusted-trampoline`プロパティを読み取り、一時実行ファイルに書き込み、停止状態で起動して、そのコード署名の状態を確認し、リンクを解除した後に再開します。この起動タスクは、子プロセスが終了するまでlaunchdをブロックします。<sup>[[5]](#references)</sup>
 
-必要な両方の artifact と launchd event を hunt します。
+これは**SIPのバイパスではなく、ダウングレード後の永続化プリミティブ**です。実証された経路では、起動タスクを実行し`boot-args`を設定できるように、SIPを無効にする必要がありました。この調査では、値のサイズ上限が約390 KBであることも確認されました。その価値は、実行可能なバイト列を通常のファイルシステムの外部に置き、攻撃者が必要なセキュリティダウングレードをすでに実行した後、起動時に実体化できる点にあります。<sup>[[5]](#references)</sup>
+
+必要な両方のアーティファクトと、launchd のイベントを探します。
+
 ```bash
 # Print names only so a large binary value is not dumped to the terminal
 nvram -p | cut -f1 | grep -E '^(apple-trusted-trampoline|boot-args)$'
@@ -141,14 +156,16 @@ nvram boot-args 2>/dev/null | grep -F 'rc.trampoline='
 
 # The research-observed execution produces an rc.trampoline boot-task event
 log show --last 30d --style compact \
---predicate 'eventMessage CONTAINS[c] "rc.trampoline"'
+  --predicate 'eventMessage CONTAINS[c] "rc.trampoline"'
 ```
-任意のカスタム NVRAM 変数は、それ以外の場合は単なる **storage** にすぎません。firmware、Apple の boot component、または別の persistence mechanism がそれらを利用しない限り、何も実行しません。この区別により、`nvram attacker-config=...` のような marker を firmware code execution として過大評価することを避けられます。
 
-## Enumeration Script
+任意のカスタム NVRAM 変数は、それ以外の場合は単なる**ストレージ**にすぎません。ファームウェア、Apple の起動コンポーネント、または別個の永続化メカニズムが読み取らない限り、何も実行しません。この区別により、`nvram attacker-config=...`のようなマーカーをファームウェアコードの実行だと誇張して解釈することを防げます。
+
+## <span class="translation-source-anchor" id="enumeration-script"></span>列挙スクリプト
 
 <details>
-<summary>NVRAM と Apple silicon の boot-policy audit</summary>
+<summary>NVRAM と Apple シリコンの起動ポリシー監査</summary>
+
 ```bash
 #!/bin/bash
 set -u
@@ -169,26 +186,27 @@ nvram csr-active-config 2>/dev/null || echo 'csr-active-config: <not set/readabl
 
 echo '[*] High-signal NVRAM names:'
 nvram -p 2>/dev/null | cut -f1 |
-grep -E '^(apple-trusted-trampoline|boot-args|csr-active-config|efi-boot-device(-data)?|boot-volume)$' || true
+  grep -E '^(apple-trusted-trampoline|boot-args|csr-active-config|efi-boot-device(-data)?|boot-volume)$' || true
 
 echo '[*] rc.trampoline log evidence:'
 log show --last 30d --style compact \
---predicate 'eventMessage CONTAINS[c] "rc.trampoline"' 2>/dev/null | tail -20
+  --predicate 'eventMessage CONTAINS[c] "rc.trampoline"' 2>/dev/null | tail -20
 
 if [[ "$(uname -m)" == 'arm64' ]] && command -v bputil >/dev/null; then
-echo '[*] Apple silicon LocalPolicy (read-only display):'
-bputil -d -j 2>&1
+  echo '[*] Apple silicon LocalPolicy (read-only display):'
+  bputil -d -j 2>&1
 fi
 ```
+
 </details>
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [Apple Platform Security Guide — 起動プロセス](https://support.apple.com/guide/security/boot-process-secac71d5623/web)
-- [2] [Apple Security Updates — NVRAM関連のCVE](https://support.apple.com/en-us/HT201222)
-- [3] [Duo Labs — Apple T2 Security](https://duo.com/labs/research/apple-t2-xpc)
-- [4] [Apple Platform Security — Apple silicon搭載MacのLocalPolicyファイルの内容](https://support.apple.com/guide/security/contents-a-localpolicy-file-mac-apple-silicon-secc745a0845/web)
-- [5] [Beyond the good ol' LaunchAgents — apple-trusted-trampolineを使用してNVRAM経由でPersist](https://theevilbit.github.io/beyond/beyond_0035/)
+- [1] [Apple プラットフォームセキュリティガイド — 起動プロセス](https://support.apple.com/guide/security/boot-process-secac71d5623/web)
+- [2] [Apple セキュリティアップデート — NVRAM 関連の CVE](https://support.apple.com/en-us/HT201222)
+- [3] [Duo Labs — Apple T2 のセキュリティ](https://duo.com/labs/research/apple-t2-xpc)
+- [4] [Apple プラットフォームセキュリティ — Apple シリコン搭載 Mac の LocalPolicy ファイルの内容](https://support.apple.com/guide/security/contents-a-localpolicy-file-mac-apple-silicon-secc745a0845/web)
+- [5] [従来の LaunchAgents を超えて — apple-trusted-trampoline による NVRAM 経由の永続化](https://theevilbit.github.io/beyond/beyond_0035/)
 {{#include ../../../banners/hacktricks-training.md}}

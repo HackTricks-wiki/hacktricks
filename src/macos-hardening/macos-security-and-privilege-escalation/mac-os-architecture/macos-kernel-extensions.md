@@ -1,53 +1,54 @@
-# macOS Kernel Extensions & Kernelcaches
+# <span class="translation-source-anchor" id="macos-kernel-extensions--kernelcaches"></span>macOSカーネル拡張機能とカーネルキャッシュ
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## 基本情報
+## <span class="translation-source-anchor" id="basic-information"></span>基本情報
 
-Kernel extensions（Kexts）は **`.kext`** 拡張子を持つ **packages** であり、**macOS kernel space に直接ロードされ**、メイン operating system に追加機能を提供します。
+カーネル拡張機能（Kext）は、**パッケージ**に **`.kext`** 拡張子が付いたもので、**macOSカーネル空間に直接読み込まれ**、メインのオペレーティングシステムに追加機能を提供します。
 
-### 非推奨ステータスと DriverKit / System Extensions
-**macOS Catalina (10.15)** 以降、Apple は従来の KPI の大半を *deprecated* とし、**user-space** で動作する **System Extensions & DriverKit** frameworks を導入しました。**macOS Big Sur (11)** 以降、operating system は、deprecated KPI に依存する third-party kexts のロードを、マシンが **Reduced Security** mode で boot されていない限り *拒否します*。Apple Silicon では、kexts を有効化するために、ユーザーはさらに次の操作を行う必要があります。
+### <span class="translation-source-anchor" id="deprecation-status--driverkit--system-extensions"></span>非推奨化の状況とDriverKit／システム拡張機能  
+**macOS Catalina（10.15）** から、Appleは従来のKPIの大半を*非推奨*とし、**システム拡張機能とDriverKit**のフレームワークを導入しました。これらは**ユーザー空間**で動作します。**macOS Big Sur（11）** 以降、オペレーティングシステムは、非推奨のKPIに依存する他社製Kextの*読み込みを拒否*します。ただし、コンピュータを**低セキュリティ**モードで起動した場合は除きます。Appleシリコンでは、Kextを有効にするために、さらに次の操作が必要です。
 
-1. **Recovery** → *Startup Security Utility* に **Reboot** します。
-2. **Reduced Security** を選択し、**“Allow user management of kernel extensions from identified developers”** にチェックを入れます。
-3. **Reboot** し、**System Settings → Privacy & Security** から kext を承認します。
+1. **復旧**環境で再起動し、*起動セキュリティユーティリティ*を開きます。
+2. **低セキュリティ**を選択し、**「確認済みの開発元からカーネル拡張機能をユーザーが管理することを許可」** にチェックを入れます。
+3. 再起動後、**システム設定 → プライバシーとセキュリティ**でKextを承認します。
 
-DriverKit/System Extensions で記述された User-land drivers は、crash や memory corruption が kernel space ではなく sandbox 化された process 内に閉じ込められるため、attack surface を大幅に **reduce** します。<sup>[[1]](#references)</sup>
+DriverKit／システム拡張機能を使って作成されたユーザーランドドライバーは、クラッシュやメモリ破損がカーネル空間ではなくサンドボックス化されたプロセス内に限定されるため、**攻撃対象領域を大幅に縮小**します。<sup>[[1]](#references)</sup>  
 
-> 📝 macOS Sequoia (15) では、Apple は複数の従来の networking および USB KPI を完全に削除しました。vendors にとって、forward-compatible な唯一の solution は System Extensions へ migrate することです。
+> 📝 macOS Sequoia（15）では、Appleは従来のネットワークおよびUSB関連KPIをいくつか完全に削除しました。ベンダーが今後も互換性を維持する唯一の方法は、システム拡張機能へ移行することです。
 
-### 要件
+### <span class="translation-source-anchor" id="requirements"></span>必要条件
 
-当然ながら、これは非常に powerful であるため、**kernel extension の load は complicated** です。kernel extension がロードされるには、次の **requirements** を満たす必要があります。
+当然ながら、これは非常に強力な機能であるため、**カーネル拡張機能の読み込みは複雑**です。カーネル拡張機能を読み込むには、次の**要件**を満たす必要があります。
 
-- **Recovery mode に入る際**、kernel **extensions のロードが許可**されている必要があります。
+- **復旧モードに入る**際に、カーネル**拡張機能の読み込みを許可する**必要があります。
 
 <figure><img src="../../../images/image (327).png" alt=""><figcaption></figcaption></figure>
 
-- kernel extension は **kernel code signing certificate で signed** されている必要があり、この証明書は **Apple からのみ granted** されます。Apple は会社と、それが必要な理由を詳細に review します。
-- kernel extension は **notarized** されている必要もあり、Apple は malware の有無を check できます。
-- その後、**root** user が **kernel extension を load** でき、package 内の files は **root に belong** している必要があります。
-- upload process 中、package は protected な non-root location である `/Library/StagedExtensions` に prepare する必要があります（`com.apple.rootless.storage.KernelExtensionManagement` grant が必要です）。
-- 最後に、load を試みる際、user は [**confirmation request を受け取ります**](https://developer.apple.com/library/archive/technotes/tn2459/_index.html)。承認した場合、load するには computer を **restart** する必要があります。
+- カーネル拡張機能には、**カーネルコード署名証明書による署名**が必要です。この証明書は**Appleからのみ付与**されます。Appleは、会社と必要な理由について詳細な審査を行います。
+- カーネル拡張機能には**公証**も必要です。Appleはマルウェアの有無を確認できます。
+- その後、**root**ユーザーが**カーネル拡張機能を読み込む**ことができ、パッケージ内のファイルは**rootが所有**している必要があります。
+- アップロード処理中、パッケージは**保護された非rootの場所**である`/Library/StagedExtensions`に用意する必要があります（`com.apple.rootless.storage.KernelExtensionManagement`の許可が必要です）。
+- 最後に、読み込みを試みると、ユーザーに[**確認を求めるメッセージ**](https://developer.apple.com/library/archive/technotes/tn2459/_index.html)が表示され、承認された場合は、読み込むためにコンピュータを**再起動**する必要があります。
 
-### Loading process
+### <span class="translation-source-anchor" id="loading-process"></span>読み込みのプロセス
 
-Catalina では次のようになっていました。**verification** process が userland で実行される点は興味深いところです。ただし、**`com.apple.private.security.kext-management`** grant を持つ applications のみが **kernel に extension の load を request** できます: `kextcache`、`kextload`、`kextutil`、`kextd`、`syspolicyd`
+Catalinaでは次のようになっていました。注目すべき点は、**検証**処理が**ユーザーランド**で行われることです。ただし、**`com.apple.private.security.kext-management`** の許可を持つアプリケーションだけが、**カーネルに拡張機能の読み込みを要求**できます。対象は`kextcache`、`kextload`、`kextutil`、`kextd`、`syspolicyd`です。
 
-1. **`kextutil`** cli が extension の load に必要な **verification** process を **start** します。
-- **Mach service** を使用して message を送信し、**`kextd`** と通信します。
-2. **`kextd`** は **signature** など、複数の項目を check します。
-- extension が **load 可能か check** するため、**`syspolicyd`** と通信します。
-3. extension が以前に load されていない場合、**`syspolicyd`** は user に **prompt** を表示します。
-- **`syspolicyd`** は結果を **`kextd`** に report します。
-4. **`kextd`** は最終的に extension を **load するよう kernel に tell** できるようになります。
+1. **`kextutil`** CLIが、拡張機能を読み込むための**検証**処理を**開始**します。
+   - **`kextd`** とは、**Machサービス**を使って通信します。
+2. **`kextd`** はいくつかの項目を確認します。たとえば**署名**などです
+   - **`syspolicyd`** と通信して、拡張機能を**読み込める**かどうか**確認**します。
+3. 拡張機能が以前に読み込まれていない場合、**`syspolicyd`** は**ユーザー**に**確認を促します**。
+   - **`syspolicyd`** は結果を **`kextd`** に報告します
+4. 最後に **`kextd`** は、拡張機能を**読み込むようカーネルに指示**できるようになります
 
-**`kextd`** が利用できない場合、**`kextutil`** は同じ checks を実行できます。
+**`kextd`** が利用できない場合は、**`kextutil`** で同じ確認を実行できます。
 
-### Enumeration と management（loaded kexts）
+### <span class="translation-source-anchor" id="enumeration--management-loaded-kexts"></span>列挙と管理（読み込み済みのkext）
 
-`kextstat` は historical tool でしたが、最近の macOS releases では **deprecated** です。modern interface は **`kmutil`** です。
+`kextstat`は以前から使われていたツールですが、最近のmacOSリリースでは**非推奨**です。現在のインターフェースは **`kmutil`** です：
+
 ```bash
 # List every extension currently linked in the kernel, sorted by load address
 sudo kmutil showloaded --sort
@@ -58,7 +59,9 @@ sudo kmutil showloaded --collection aux
 # Unload a specific bundle
 sudo kmutil unload -b com.example.mykext
 ```
-古い構文も引き続き参照用に利用できます：
+
+古い構文も参照用として引き続き利用できます：
+
 ```bash
 # (Deprecated) Get loaded kernel extensions
 kextstat
@@ -66,7 +69,9 @@ kextstat
 # (Deprecated) Get dependencies of the kext number 22
 kextstat | grep " 22 " | cut -c2-5,50- | cut -d '(' -f1
 ```
-`kmutil inspect` は、**Kernel Collection (KC) の内容を dump** したり、kext がすべてのシンボル依存関係を解決できることを検証したりするためにも利用できます：
+
+`kmutil inspect`を使うと、**Kernel Collection（KC）の内容をダンプ**したり、kextがすべてのシンボル依存関係を解決できることを確認したりできます：
+
 ```bash
 # List fileset entries contained in the boot KC
 kmutil inspect -B /System/Library/KernelCollections/BootKernelExtensions.kc --show-fileset-entries
@@ -74,46 +79,48 @@ kmutil inspect -B /System/Library/KernelCollections/BootKernelExtensions.kc --sh
 # Check undefined symbols of a 3rd party kext before loading
 kmutil libraries -p /Library/Extensions/FancyUSB.kext --undef-symbols
 ```
-## Kernelcache
+
+## <span class="translation-source-anchor" id="kernelcache"></span>カーネルキャッシュ
 
 > [!CAUTION]
-> kernel extensions は `/System/Library/Extensions/` にあると想定されていますが、このフォルダを開いても **binary は見つかりません**。これは **kernelcache** が原因であり、1つの `.kext` を reverse するには、それを取得する方法を見つける必要があります。
+> カーネル拡張機能は`/System/Library/Extensions/`にあるはずですが、このフォルダーを開いても**バイナリは見つかりません**。これは**kernelcache**があるためで、個々の`.kext`をリバースするには、それを入手する方法を見つける必要があります。
 
-**kernelcache** は、重要な device **drivers** と **kernel extensions** を含む、**pre-compiled** かつ **pre-linked** な XNU kernel のバージョンです。これは **compressed** 形式で保存され、boot-up process 中に memory へ decompressed されます。kernelcache は、すぐに実行できる kernel と重要な drivers を用意することで **faster boot time** を実現し、boot 時にこれらの component を動的に loading および linking するために必要となる時間と resources を削減します。
+**kernelcache**は、XNUカーネルを**あらかじめコンパイルしてリンクしたもの**で、不可欠なデバイス**ドライバー**や**カーネル拡張機能**も含まれています。これは**圧縮**形式で保存され、起動時にメモリへ展開されます。kernelcacheには、カーネルと重要なドライバーをすぐに実行できる状態で用意しておくことで**起動時間を短縮**する効果があります。これにより、起動時にこれらのコンポーネントを動的に読み込んでリンクするために必要となる時間とリソースを削減できます。
 
-kernelcache の主な利点は **speed of loading** と、すべての modules が prelinked されていること（load time impediment がないこと）です。また、すべての modules が prelinked されると、KXLD を memory から削除できるため、**XNU は新しい KEXTs を load できません。**
+kernelcacheの主な利点は、**読み込み速度**が速いことと、すべてのモジュールがあらかじめリンクされている（読み込み時の遅延がない）ことです。また、すべてのモジュールが事前にリンクされると、KXLDをメモリから削除できるため、**XNUは新しいKEXTを読み込めなくなります。**
 
 > [!TIP]
-> [https://github.com/dhinakg/aeota](https://github.com/dhinakg/aeota) tool は Apple の AEA（Apple Encrypted Archive / AEA asset）containers を decrypt します。これは Apple が OTA assets と一部の IPSW pieces に使用している encrypted container format であり、提供されている aastuff tools で extract できる underlying `.dmg` / asset archive を生成できます。
+> [https://github.com/dhinakg/aeota](https://github.com/dhinakg/aeota)ツールはAppleのAEA（Apple Encrypted Archive / AEA asset）コンテナを復号します。AEAは、AppleがOTAアセットや一部のIPSWコンポーネントに使用する暗号化コンテナ形式です。また、内部の.dmg／アセットアーカイブを生成できるため、付属のaastuffツールで展開できます。
 
 
-### Local Kerlnelcache
-
-iOS では **`/System/Library/Caches/com.apple.kernelcaches/kernelcache`** にあります。macOS では次のコマンドで見つけられます: **`find / -name "kernelcache" 2>/dev/null`** \
-私の macOS の場合、次の場所にありました:
+### <span class="translation-source-anchor" id="local-kerlnelcache"></span>ローカルのカーネルキャッシュ
+  
+iOSでは **`/System/Library/Caches/com.apple.kernelcaches/kernelcache`** にあります。macOSでは次のコマンドで見つけられます：**`find / -name "kernelcache" 2>/dev/null`** \
+私の場合、macOSでは次の場所にありました：
 
 - `/System/Volumes/Preboot/1BAEB4B5-180B-4C46-BD53-51152B7D92DA/boot/DAD35E7BC0CDA79634C20BD1BD80678DFB510B2AAD3D25C1228BB34BCD0A711529D3D571C93E29E1D0C1264750FA043F/System/Library/Caches/com.apple.kernelcaches/kernelcache`
 
-こちらには [**symbols 付き version 14 の kernelcache**](https://x.com/tihmstar/status/1295814618242318337?lang=en) もあります。
+こちらには[**シンボル付きのバージョン14のカーネルキャッシュ**](https://x.com/tihmstar/status/1295814618242318337?lang=en)もあります。
 
-#### IMG4 / BVX2 (LZFSE) compressed
+#### <span class="translation-source-anchor" id="img4--bvx2-lzfse-compressed"></span>IMG4 / BVX2（LZFSE）圧縮
 
-IMG4 file format は、Apple が iOS および macOS devices で firmware components（**kernelcache** など）を安全に **storing and verifying** するために使用する container format です。IMG4 format には header と複数の tags が含まれており、actual payload（kernel や bootloader など）、signature、manifest properties の set など、異なる data pieces を encapsulate します。この format は cryptographic verification をサポートしており、device は firmware component を実行する前に、その authenticity と integrity を確認できます。
+IMG4ファイル形式は、AppleのiOSおよびmacOSデバイスで、**kernelcache**などのファームウェアコンポーネントを安全に**保存・検証する**ために使われるコンテナ形式です。IMG4形式にはヘッダーと複数のタグが含まれており、実際のペイロード（カーネルやブートローダーなど）、署名、マニフェストプロパティのセットなど、さまざまなデータを格納します。この形式は暗号学的検証に対応しており、デバイスはファームウェアコンポーネントを実行する前に、その真正性と完全性を確認できます。
 
-通常、次の components で構成されます:
+通常、次のコンポーネントで構成されます。
 
-- **Payload (IM4P)**:
-- 多くの場合 compressed（LZFSE4、LZSS、…）
-- Optionally encrypted
-- **Manifest (IM4M)**:
-- Signature を含む
-- Additional Key/Value dictionary
-- **Restore Info (IM4R)**:
-- APNonce とも呼ばれる
-- 一部の updates の replay を防止する
-- OPTIONAL: 通常は見つかりません
+- **ペイロード（IM4P）**:
+  - 多くの場合、圧縮されています（LZFSE4、LZSS、…）
+  - 任意で暗号化
+- **マニフェスト（IM4M）**:
+  - 署名を含む
+  - 追加のキーと値の辞書
+- **復元情報（IM4R）**:
+  - APNonceとも呼ばれる
+  - 一部のアップデートのリプレイを防止する
+  - 任意：通常、これは見つかりません
 
-Kernelcache を Decompress します:
+Kernelcacheを解凍する：
+
 ```bash
 # img4tool (https://github.com/tihmstar/img4tool)
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
@@ -128,38 +135,44 @@ imjtool _img_name_ [extract]
 disarm -L kernelcache.release.v57 # From unzip ipsw
 
 # disamer (extract specific parts, e.g. filesets) - [https://newandroidbook.com/tools/disarm.html](https://newandroidbook.com/tools/disarm.html)
-disarm -e filesets kernelcache.release.d23
+disarm -e filesets kernelcache.release.d23 
 ```
-#### kernel のシンボルを無効化する
 
-**`Disarm`** を使用すると、matcher によって kernelcache の関数をシンボル化できます。これらの matcher は単純なパターンルール（テキスト行）であり、バイナリ内の関数、引数、panic/log 文字列を disarm が認識して自動的にシンボル化する方法を指定します。
+#### <span class="translation-source-anchor" id="disarm-symbols-for-the-kernel"></span>カーネルのシンボルをDisarmで処理する
 
-基本的には、関数が使用している文字列を指定すると、disarm がそれを見つけて **シンボル化** します。
+**`Disarm`** を使うと、マッチャーを使用してkernelcache内の関数をシンボリケートできます。マッチャーとは、バイナリ内の関数、引数、パニック／ログ文字列をDisarmが認識して自動でシンボリケートする方法を指定する、単純なパターンルール（テキスト行）です。
 
-[https://newosxbook.com/tools/disarm.html](https://newosxbook.com/tools/disarm.html) の **`Matchers`** セクションには、いくつかの `xnu.matchers` があります。独自の matcher を作成することもできます。
+つまり、関数が使用している文字列を指定すると、Disarmがそれを見つけて**シンボリケート**します。
+
+[https://newosxbook.com/tools/disarm.html](https://newosxbook.com/tools/disarm.html)の **`Matchers`** セクションに、いくつかの`xnu.matchers`があります。独自のマッチャーを作成することもできます。
+
 ```bash
 # Go to /tmp/extracted where disarm extracted the filesets
 disarm -e filesets kernelcache.release.d23 # Always extract to /tmp/extracted
 cd /tmp/extracted
 JMATCHERS=xnu.matchers disarm --analyze kernel.rebuilt  # Note that xnu.matchers is actually a file with the matchers
 ```
-### Download
 
-**IPSW（iPhone/iPad Software）**は、デバイスの復元、アップデート、完全なfirmware bundleに使用されるAppleのfirmware package formatです。その他のものとともに、**kernelcache**が含まれています。
+### <span class="translation-source-anchor" id="download"></span>ダウンロード
 
-- [**KernelDebugKit Github**](https://github.com/dortania/KdkSupportPkg/releases)
+**IPSW（iPhone/iPadソフトウェア）** は、デバイスの復元、アップデート、完全なファームウェアバンドルに使用されるAppleのファームウェアパッケージ形式です。IPSWには、ほかにも**kernelcache**が含まれています。
 
-[https://github.com/dortania/KdkSupportPkg/releases](https://github.com/dortania/KdkSupportPkg/releases)では、すべてのkernel debug kitを見つけることができます。ダウンロードしてmountし、[Suspicious Package](https://www.mothersruin.com/software/SuspiciousPackage/get.html) toolで開き、**`.kext`** folderにアクセスして**extract**できます。
+- [**KernelDebugKitのGitHub**](https://github.com/dortania/KdkSupportPkg/releases)
 
-次のコマンドでsymbolsを確認します：
+[https://github.com/dortania/KdkSupportPkg/releases](https://github.com/dortania/KdkSupportPkg/releases)では、すべてのカーネルデバッグキットを見つけることができます。ダウンロードしてマウントし、[Suspicious Package](https://www.mothersruin.com/software/SuspiciousPackage/get.html)ツールで開いて、**`.kext`** フォルダーにアクセスし、**展開**します。
+
+次のコマンドでシンボルを確認します：
+
 ```bash
 nm -a ~/Downloads/Sandbox.kext/Contents/MacOS/Sandbox | wc -l
 ```
+
 - [**theapplewiki.com**](https://theapplewiki.com/wiki/Firmware/Mac/14.x)**、** [**ipsw.me**](https://ipsw.me/)**、** [**theiphonewiki.com**](https://www.theiphonewiki.com/)
 
-Apple は **symbols** 付きの **kernelcache** をリリースすることがあります。これらのページにあるリンクから、symbols 付きの firmware をダウンロードできます。firmware には、その他のファイルとともに **kernelcache** が含まれています。
+Appleは**シンボル**付きの**kernelcache**をリリースすることがあります。これらのページにあるリンクから、シンボル付きのファームウェアをダウンロードできます。ファームウェアには、ほかのファイルとともに**kernelcache**が含まれています。
 
-kernel cache を **extract** するには、次の操作を行います。
+カーネルキャッシュを**展開**するには、次のようにします。
+
 ```bash
 # Install ipsw tool
 brew install blacktop/tap/ipsw
@@ -174,15 +187,19 @@ ipsw extract --kernel /path/to/YourFirmware.ipsw -o out/
 # If you get an IMG4 payload:
 ipsw img4 im4p extract out/Firmware/kernelcache*.im4p -o kcache.raw
 ```
-**extract** するもう1つの方法は、まず拡張子を `.ipsw` から `.zip` に変更して、**unzip** することです。
 
-firmware を抽出すると、**`kernelcache.release.iphone14`** のようなファイルが得られます。これは **IMG4** format なので、以下を使用して興味深い情報を抽出できます。
+ファイルを**展開**する別の方法は、拡張子を`.ipsw`から`.zip`に変更して、**unzip**することです。
 
-[**pyimg4**](https://github.com/m1stadev/PyIMG4)**:**
+ファームウェアを展開すると、次のようなファイルが得られます：**`kernelcache.release.iphone14`**。これは**IMG4**形式です。必要な情報は、次の方法で抽出できます。
+
+[**pyimg4**](https://github.com/m1stadev/PyIMG4)**：**
+
 ```bash
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
-[**img4tool**](https://github.com/tihmstar/img4tool)**:
+
+[**img4tool**](https://github.com/tihmstar/img4tool)**：**
+
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
@@ -190,17 +207,23 @@ img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```bash
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
-[**img4tool**](https://github.com/tihmstar/img4tool)**:
+
+[**img4tool**](https://github.com/tihmstar/img4tool)**：**
+
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
-### kernelcache の Inspecting
 
-kernelcache に symbols があるか確認します。
+### <span class="translation-source-anchor" id="inspecting-kernelcache"></span>kernelcacheの調査
+
+kernelcacheにシンボルが含まれているか確認するには、次のコマンドを実行します。
+
 ```bash
 nm -a kernelcache.release.iphone14.e | wc -l
 ```
-これで、**すべての拡張機能**または**関心のある拡張機能**を抽出できるようになります。
+
+これで、**すべての拡張機能を抽出**するか、**必要なものを1つだけ抽出**できます。
+
 ```bash
 # List all extensions
 kextex -l kernelcache.release.iphone14.e
@@ -213,48 +236,57 @@ kextex_all kernelcache.release.iphone14.e
 # Check the extension for symbols
 nm -a binaries/com.apple.security.sandbox | wc -l
 ```
-## 最近の脆弱性と exploitation techniques
 
-| Year | CVE | Summary |
+
+## <span class="translation-source-anchor" id="recent-vulnerabilities--exploitation-techniques"></span>最近の脆弱性とエクスプロイト手法
+
+| 年 | CVE | 概要 |
 |------|-----|---------|
-| 2024 | **CVE-2024-44243** | **`storagekitd`** の logic flaw により、*root* attacker が malicious file-system bundle を登録でき、最終的に **unsigned kext** が load された。これにより **System Integrity Protection (SIP)** を **bypassing** し、永続的な rootkit が可能になった。macOS 14.2 / 15.2 で patch 済み。 <sup>[[2]](#references)</sup>  |
-| 2021 | **CVE-2021-30892** (*Shrootless*) | `com.apple.rootless.install` entitlement を持つ installation daemon が abuse され、任意の post-install scripts の execute、SIP の disable、任意の kext の load が可能だった。 <sup>[[3]](#references)</sup> |
+| 2024 | **CVE-2024-44243** | **`storagekitd`** のロジック上の欠陥により、*root*権限を持つ攻撃者が悪意のあるファイルシステムバンドルを登録でき、最終的に**署名されていないkext**が読み込まれることで、**システム整合性保護（SIP）を回避**し、永続的なルートキットを仕込むことが可能でした。macOS 14.2 / 15.2で修正済み。<sup>[[2]](#references)</sup>  |
+| 2021 | **CVE-2021-30892**（*Shrootless*） | `com.apple.rootless.install`エンタイトルメントを持つインストールデーモンが悪用されると、任意のインストール後スクリプトの実行、SIPの無効化、任意のkextの読み込みが可能でした。<sup>[[3]](#references)</sup> |
 
-**red-teamers 向けの take-aways**
+**レッドチーム向けの要点**
 
-1. **Disk Arbitration、Installer、または Kext Management とやり取りする entitled daemons（`codesign -dvv /path/bin | grep entitlements`）を探す。**
-2. **SIP bypass の abuse は、ほぼ常に kext を load する能力、つまり kernel code execution を与える。**
+1. **Disk Arbitration、Installer、またはKext Managementと連携する、エンタイトルメントを持つデーモン（`codesign -dvv /path/bin | grep entitlements`）を探してください。**  
+2. **SIPの回避を悪用すると、ほぼ必ずkextを読み込む権限、つまりカーネルコードを実行する権限を得られます**。
 
-**Defensive tips**
+**防御のヒント**
 
-*SIP は有効にしておく*。Apple 製ではない binary から実行された `kmutil load` / `kmutil create -n aux` の invocation を監視し、`/Library/Extensions` へのあらゆる write に対して alert を出す。Endpoint Security event の `ES_EVENT_TYPE_NOTIFY_KEXTLOAD` により、ほぼ real-time の visibility が得られる。
+*SIPを有効にしておく*。Apple製以外のバイナリから実行された`kmutil load`/`kmutil create -n aux`を監視し、`/Library/Extensions`への書き込みを検知したらアラートを出します。Endpoint Securityイベント`ES_EVENT_TYPE_NOTIFY_KEXTLOAD`を使うと、ほぼリアルタイムで状況を把握できます。
 
-## macOS kernel と kext の debugging
+## <span class="translation-source-anchor" id="debugging-macos-kernel--kexts"></span>macOSカーネルとkextのデバッグ
 
-Apple が推奨する workflow は、実行中の build に一致する **Kernel Debug Kit (KDK)** を build し、その後 **KDP (Kernel Debugging Protocol)** の network session 経由で **LLDB** を attach することだ。
+Appleが推奨する手順は、実行中のビルドに一致する**Kernel Debug Kit（KDK）** を用意し、**KDP（Kernel Debugging Protocol）** のネットワークセッション経由で**LLDB**を接続することです。
 
-### panic の one-shot local debug
+### <span class="translation-source-anchor" id="one-shot-local-debug-of-a-panic"></span>パニック発生時の単発ローカルデバッグ
+
 ```bash
 # Create a symbolication bundle for the latest panic
 sudo kdpwrit dump latest.kcdata
 kmutil analyze-panic latest.kcdata -o ~/panic_report.txt
 ```
-### 別の Mac からのライブリモートデバッグ
 
-1. 対象マシン用の正確な **KDK** バージョンをダウンロードしてインストールします。
-2. **USB-C または Thunderbolt ケーブル**で対象 Mac とホスト Mac を接続します。
-3. **対象側**で:
+### <span class="translation-source-anchor" id="live-remote-debugging-from-another-mac"></span>別のMacからのライブリモートデバッグ
+
+1. 対象マシンに合ったバージョンの**KDK**をダウンロードしてインストールします。
+2. **USB-CまたはThunderboltケーブル**で対象のMacとホストのMacを接続します。
+3. **対象**側：
+
 ```bash
 sudo nvram boot-args="debug=0x100 kdp_match_name=macbook-target"
 reboot
 ```
-4. **host**上で:
+
+4. **ホスト**側：
+
 ```bash
 lldb
 (lldb) kdp-remote "udp://macbook-target"
 (lldb) bt  # get backtrace in kernel context
 ```
-### 特定のロード済み kext への LLDB のアタッチ
+
+### <span class="translation-source-anchor" id="attaching-lldb-to-a-specific-loaded-kext"></span>特定のロード済みkextへのLLDBの接続
+
 ```bash
 # Identify load address of the kext
 ADDR=$(kmutil showloaded --bundle-identifier com.example.driver | awk '{print $4}')
@@ -262,12 +294,13 @@ ADDR=$(kmutil showloaded --bundle-identifier com.example.driver | awk '{print $4
 # Attach
 sudo lldb -n kernel_task -o "target modules load --file /Library/Extensions/Example.kext/Contents/MacOS/Example --slide $ADDR"
 ```
-> ℹ️  KDP は **read-only** インターフェースのみを提供します。dynamic instrumentation を行うには、ディスク上の binary に patch を適用するか、**kernel function hooking**（例: `mach_override`）を利用するか、完全な read/write のために driver を **hypervisor** に移行する必要があります。
+
+> ℹ️  KDPが提供するインターフェースは**読み取り専用**です。動的インストルメンテーションを行うには、ディスク上のバイナリにパッチを適用するか、**カーネル関数フック**（例：`mach_override`）を利用するか、ドライバを**ハイパーバイザー**に移行して完全な読み書きアクセスを実現する必要があります。
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [DriverKit security for macOS - Apple Platform Security Guide](https://support.apple.com/guide/security/driverkit-security-seca48c92d43/web)
-- [2] [Analyzing CVE-2024-44243, a macOS System Integrity Protection bypass through kernel extensions - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)
-- [3] [Microsoft finds new macOS vulnerability, Shrootless, that could bypass System Integrity Protection - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
+- [1] [macOS向けDriverKitのセキュリティ - Appleプラットフォームセキュリティガイド](https://support.apple.com/guide/security/driverkit-security-seca48c92d43/web)
+- [2] [CVE-2024-44243の分析：カーネル拡張機能を介したmacOSのシステム整合性保護バイパス - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)
+- [3] [Microsoftが、システム整合性保護を回避できる新たなmacOSの脆弱性「Shrootless」を発見 - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
 
 {{#include ../../../banners/hacktricks-training.md}}

@@ -1,60 +1,60 @@
-# KIOSKsからの脱出
+# <span class="translation-source-anchor" id="escaping-from-kiosks"></span>KIOSKからの脱出
 
 {{#include ../banners/hacktricks-training.md}}
 
 ---
 
-## 物理デバイスを確認する
+## <span class="translation-source-anchor" id="check-physical-device"></span>物理デバイスを確認する
 
-| Component    | Action                                                             |
+| コンポーネント | 操作 |
 | ------------ | ------------------------------------------------------------------ |
-| 電源ボタン | デバイスの電源を一度オフにしてからオンにすると、スタート画面が表示される場合がある    |
-| 電源ケーブル  | 電源を短時間切断したときにデバイスが再起動するか確認する |
-| USBポート    | より多くのショートカットを使用できる物理キーボードを接続する                      |
-| Ethernet     | Network scanまたはsniffingにより、さらなるexploitが可能になる場合がある           |
+| 電源ボタン | デバイスの電源を入れ直すと、起動画面が表示される場合がある |
+| 電源ケーブル | 一時的に電源を切るとデバイスが再起動するか確認する |
+| USBポート | より多くのショートカットを使えるよう、物理キーボードを接続する |
+| Ethernet | ネットワークスキャンやスニッフィングによって、さらなる悪用が可能になる場合がある |
 
-## GUIアプリケーション内で可能な操作を確認する
+## <span class="translation-source-anchor" id="check-for-possible-actions-inside-the-gui-application"></span>GUIアプリケーション内で実行可能な操作を確認する
 
-**Common Dialogs**とは、**ファイルの保存**、**ファイルを開く**、フォントや色の選択などのオプションのことです。これらの多くは**完全なExplorer機能**を提供します。つまり、以下のオプションにアクセスできれば、Explorerの機能にアクセスできます。
+**一般的なダイアログ**とは、**ファイルの保存**、**ファイルを開く**、フォントや色の選択などのオプションです。そのほとんどは**Explorerの全機能を提供します**。つまり、これらのオプションにアクセスできれば、Explorerの機能を利用できます。
 
-- 閉じる／別名で閉じる
-- 開く／アプリケーションを指定して開く
+- 閉じる／名前を付けて閉じる
+- 開く／プログラムから開く
 - 印刷
-- Export/Import
-- Search
-- Scan
+- エクスポート／インポート
+- 検索
+- スキャン
 
 以下が可能か確認してください。
 
 - ファイルを変更または新規作成する
-- symbolic linksを作成する
+- シンボリックリンクを作成する
 - 制限された領域にアクセスする
 - 他のアプリを実行する
 
-### Command Execution
+### <span class="translation-source-anchor" id="command-execution"></span>コマンドの実行
 
-**`Open with`オプションを使用して**、何らかのshellを開く／実行できる場合があります。
+**`Open with`オプションを使用して**、何らかのシェルを開いたり実行したりできるかもしれません。
 
 #### Windows
 
-たとえば、_cmd.exe、command.com、Powershell/Powershell ISE、mmc.exe、at.exe、taskschd.msc..._ などです。commandsを実行できる（および想定外の操作を実行できる）その他のbinariesについては、こちらを参照してください: [https://lolbas-project.github.io/](https://lolbas-project.github.io)
+たとえば、_cmd.exe, command.com, Powershell/Powershell ISE, mmc.exe, at.exe, taskschd.msc..._ などです。コマンドの実行や想定外の操作に使えるバイナリについては、こちらを参照してください：[https://lolbas-project.github.io/](https://lolbas-project.github.io)
 
 #### \*NIX \_\_
 
-_bash、sh、zsh..._ 詳細はこちら: [https://gtfobins.github.io/](https://gtfobins.github.io)
+_bash, sh, zsh..._ などです。詳細はこちら：[https://gtfobins.github.io/](https://gtfobins.github.io)
 
 ## Windows
 
-### path restrictionsのBypassing
+### <span class="translation-source-anchor" id="bypassing-path-restrictions"></span>パス制限の回避
 
-- **Environment variables**: いくつものenvironment variablesが、特定のpathを指している
-- **Other protocols**: _about:, data:, ftp:, file:, mailto:, news:, res:, telnet:, view-source:_
-- **Symbolic links**
-- **Shortcuts**: CTRL+N（新しいsessionを開く）、CTRL+R（Execute Commands）、CTRL+SHIFT+ESC（Task Manager）、Windows+E（explorerを開く）、CTRL-B、CTRL-I（Favourites）、CTRL-H（History）、CTRL-L、CTRL-O（File/Open Dialog）、CTRL-P（Print Dialog）、CTRL-S（Save As）
-- Hidden Administrative menu: CTRL-ALT-F8、CTRL-ESC-F9
-- **Shell URIs**: _shell:Administrative Tools, shell:DocumentsLibrary, shell:Librariesshell:UserProfiles, shell:Personal, shell:SearchHomeFolder, shell:Systemshell:NetworkPlacesFolder, shell:SendTo, shell:UsersProfiles, shell:Common Administrative Tools, shell:MyComputerFolder, shell:InternetFolder_
-- **UNC paths**: shared foldersに接続するためのpaths。ローカルmachineのC$（"\\\127.0.0.1\c$\Windows\System32"）への接続を試してください
-- **More UNC paths:**
+- **環境変数**：特定のパスを指す環境変数が多数あります
+- **その他のプロトコル**：_about:, data:, ftp:, file:, mailto:, news:, res:, telnet:, view-source:_
+- **シンボリックリンク**
+- **ショートカット**：CTRL+N（新しいセッションを開く）、CTRL+R（コマンドを実行する）、CTRL+SHIFT+ESC（タスクマネージャー）、Windows+E（Explorerを開く）、CTRL-B、CTRL-I（お気に入り）、CTRL-H（履歴）、CTRL-L、CTRL-O（ファイルを開くダイアログ）、CTRL-P（印刷ダイアログ）、CTRL-S（名前を付けて保存）
+  - 非表示の管理メニュー：CTRL-ALT-F8、CTRL-ESC-F9
+- **Shell URI**：_shell:Administrative Tools, shell:DocumentsLibrary, shell:Librariesshell:UserProfiles, shell:Personal, shell:SearchHomeFolder, shell:Systemshell:NetworkPlacesFolder, shell:SendTo, shell:UsersProfiles, shell:Common Administrative Tools, shell:MyComputerFolder, shell:InternetFolder_
+- **UNCパス**：共有フォルダーに接続するためのパスです。ローカルマシンのC$への接続を試してください（"\\\127.0.0.1\c$\Windows\System32"）
+  - **その他のUNCパス：**
 
 | UNC                       | UNC            | UNC                  |
 | ------------------------- | -------------- | -------------------- |
@@ -68,33 +68,35 @@ _bash、sh、zsh..._ 詳細はこちら: [https://gtfobins.github.io/](https://g
 | %TMP%                     | %USERDOMAIN%   | %USERNAME%           |
 | %USERPROFILE%             | %WINDIR%       |                      |
 
-### Restricted Desktop Breakouts (Citrix/RDS/VDI)
+### <span class="translation-source-anchor" id="restricted-desktop-breakouts-citrixrdsvdi"></span>制限されたデスクトップからの脱出（Citrix/RDS/VDI）
 
-- **Dialog-box pivoting**: *Open/Save/Print-to-file*ダイアログをExplorer-liteとして使用します。filename fieldで`*.*` / `*.exe`を試し、folderを右クリックして**Open in new window**を選択し、**Properties → Open file location**を使用してnavigationを拡張します。<sup>[[1]](#references)</sup>
-- **Create execution paths from dialogs**: 新しいfileを作成して`.CMD`または`.BAT`にrenameするか、`%WINDIR%\System32`（または`%WINDIR%\System32\cmd.exe`のような特定のbinary）を指すshortcutを作成します。
-- **Shell launch pivots**: `cmd.exe`までbrowseできる場合は、任意のfileをそこへ**drag-and-drop**してpromptを起動します。Task Managerにアクセスできる場合（`CTRL+SHIFT+ESC`）は、**Run new task**を使用します。
-- **Task Scheduler bypass**: interactive shellsがblockedされていてもschedulingが許可されている場合は、`cmd.exe`を実行するtaskを作成します（GUIの`taskschd.msc`または`schtasks.exe`）。
-- **Weak allowlists**: **filename/extension**によってexecutionが許可されている場合は、payloadを許可されたnameにrenameします。**directory**によって許可されている場合は、payloadを許可されたprogram folderにcopyして、そこで実行します。
-- **Find writable staging paths**: `%TEMP%`から開始し、Sysinternals AccessChkでwriteableなfolderをenumerateします。
+- **ダイアログボックスを足がかりにする**：*開く／保存／ファイルに出力する印刷* ダイアログを、簡易的なExplorerとして使用します。ファイル名欄で`*.*`や`*.exe`を試し、フォルダーを右クリックして**新しいウィンドウで開く**を選択し、**プロパティ → ファイルの場所を開く**を使って移動できる範囲を広げます。<sup>[[1]](#references)</sup>
+- **ダイアログから実行経路を作る**：新しいファイルを作成して拡張子を`.CMD`または`.BAT`に変更するか、`%WINDIR%\System32`（または`%WINDIR%\System32\cmd.exe`のような特定のバイナリ）を指すショートカットを作成します。
+- **シェル起動の足がかり**：`cmd.exe`に移動できる場合は、任意のファイルをそこへ**ドラッグ＆ドロップ**して、コマンドプロンプトを起動してみます。タスクマネージャーにアクセスできる場合（`CTRL+SHIFT+ESC`）は、**新しいタスクの実行**を使用します。
+- **タスクスケジューラによる回避**：対話型シェルがブロックされていてもタスクのスケジュールが許可されている場合は、`cmd.exe`を実行するタスクを作成します（GUIの`taskschd.msc`または`schtasks.exe`を使用）。
+- **弱い許可リスト**：**ファイル名／拡張子**に基づいて実行が許可される場合は、ペイロードを許可された名前に変更します。**ディレクトリ**に基づいて許可される場合は、ペイロードを許可されたプログラムフォルダーにコピーし、そこで実行します。
+- **書き込み可能なステージング用パスを探す**：`%TEMP%`から始め、Sysinternals AccessChkを使って書き込み可能なフォルダーを列挙します。
+
 ```cmd
 echo %TEMP%
 accesschk.exe -uwdqs Users c:\
 accesschk.exe -uwdqs "Authenticated Users" c:\
 ```
-- **次のステップ**: shellを取得した場合は、Windows LPE checklistに移動します:
+
+- **次のステップ**: シェルを取得できた場合は、Windows の LPE チェックリストに進んでください:
 {{#ref}}
 ../windows-hardening/checklist-windows-privilege-escalation.md
 {{#endref}}
 
-### バイナリをダウンロード
+### <span class="translation-source-anchor" id="download-your-binaries"></span>バイナリをダウンロードする
 
-Console: [https://sourceforge.net/projects/console/](https://sourceforge.net/projects/console/)\
-Explorer: [https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/](https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/)\
-Registry editor: [https://sourceforge.net/projects/uberregedit/](https://sourceforge.net/projects/uberregedit/)
+コンソール: [https://sourceforge.net/projects/console/](https://sourceforge.net/projects/console/)\
+エクスプローラー: [https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/](https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/)\
+レジストリエディター: [https://sourceforge.net/projects/uberregedit/](https://sourceforge.net/projects/uberregedit/)
 
-### ブラウザからfilesystemにアクセス
+### <span class="translation-source-anchor" id="accessing-filesystem-from-the-browser"></span>ブラウザーからファイルシステムにアクセスする
 
-| PATH                | PATH              | PATH               | PATH                |
+| パス                | パス              | パス               | パス                |
 | ------------------- | ----------------- | ------------------ | ------------------- |
 | File:/C:/windows    | File:/C:/windows/ | File:/C:/windows\\ | File:/C:\windows    |
 | File:/C:\windows\\  | File:/C:\windows/ | File://C:/windows  | File://C:/windows/  |
@@ -104,47 +106,47 @@ Registry editor: [https://sourceforge.net/projects/uberregedit/](https://sourcef
 | %TEMP%              | %SYSTEMDRIVE%     | %SYSTEMROOT%       | %APPDATA%           |
 | %HOMEDRIVE%         | %HOMESHARE        |                    | <p><br></p>         |
 
-### ショートカット
+### <span class="translation-source-anchor" id="shortcuts"></span>ショートカット
 
-- Sticky Keys – SHIFTを5回押す
-- Mouse Keys – SHIFT+ALT+NUMLOCK
-- High Contrast – SHIFT+ALT+PRINTSCN
-- Toggle Keys – NUMLOCKを5秒間押し続ける
-- Filter Keys – 右SHIFTを12秒間押し続ける
-- WINDOWS+F1 – Windows Search
-- WINDOWS+D – Desktopを表示
-- WINDOWS+E – Windows Explorerを起動
-- WINDOWS+R – Run
-- WINDOWS+U – Ease of Access Centre
-- WINDOWS+F – Search
-- SHIFT+F10 – Context Menu
-- CTRL+SHIFT+ESC – Task Manager
-- CTRL+ALT+DEL – 新しいWindowsバージョンではSplash screen
-- F1 – Help F3 – Search
-- F6 – Address Bar
-- F11 – Internet Explorer内でfull screenを切り替え
-- CTRL+H – Internet Explorer History
-- CTRL+T – Internet Explorer – New Tab
-- CTRL+N – Internet Explorer – New Page
-- CTRL+O – Open File
-- CTRL+S – Save CTRL+N – New RDP / Citrix
+- 固定キー機能 – SHIFT を5回押す
+- マウスキー機能 – SHIFT+ALT+NUMLOCK
+- ハイコントラスト – SHIFT+ALT+PRINTSCN
+- 切り替えキー機能 – NUMLOCK を5秒間押し続ける
+- フィルターキー機能 – 右側の SHIFT を12秒間押し続ける
+- WINDOWS+F1 – Windows 検索
+- WINDOWS+D – デスクトップを表示
+- WINDOWS+E – Windows エクスプローラーを起動
+- WINDOWS+R – ファイル名を指定して実行
+- WINDOWS+U – コンピューターの簡単操作センター
+- WINDOWS+F – 検索
+- SHIFT+F10 – コンテキストメニュー
+- CTRL+SHIFT+ESC – タスクマネージャー
+- CTRL+ALT+DEL – 新しいバージョンの Windows で表示される画面
+- F1 – ヘルプ F3 – 検索
+- F6 – アドレスバー
+- F11 – Internet Explorer 内で全画面表示を切り替える
+- CTRL+H – Internet Explorer の履歴
+- CTRL+T – Internet Explorer – 新しいタブ
+- CTRL+N – Internet Explorer – 新しいページ
+- CTRL+O – ファイルを開く
+- CTRL+S – 保存 CTRL+N – 新しい RDP / Citrix
 
-### スワイプ
+### <span class="translation-source-anchor" id="swipes"></span>スワイプ
 
-- 左側から右側へスワイプすると、開いているすべてのWindowsが表示され、KIOSK appが最小化されてOS全体に直接アクセスできます。
-- 右側から左側へスワイプすると、Action Centerが開き、KIOSK appが最小化されてOS全体に直接アクセスできます。
-- 上端から内側へスワイプすると、full screen modeで開かれているappのtitle barが表示されます。
-- 下端から上へスワイプすると、full screen appでtaskbarが表示されます。
+- 左端から右へスワイプすると、開いているすべてのウィンドウが表示され、KIOSK アプリが最小化されて、OS 全体に直接アクセスできる;
+- 右端から左へスワイプすると、アクションセンターが開き、KIOSK アプリが最小化されて、OS 全体に直接アクセスできる;
+- 上端から内側へスワイプすると、全画面モードで開いているアプリのタイトルバーが表示される;
+- 下端から上へスワイプすると、全画面表示のアプリでタスクバーが表示される。
 
-### Internet Explorer Tricks
+### <span class="translation-source-anchor" id="internet-explorer-tricks"></span>Internet Explorer のテクニック
 
-#### 'Image Toolbar'
+#### <span class="translation-source-anchor" id="image-toolbar"></span>「画像ツールバー」
 
-画像をクリックすると、画像の左上に表示されるtoolbarです。Save、Print、Mailto、Explorerで"My Pictures"を開く操作が可能になります。KioskはInternet Explorerを使用している必要があります。
+画像をクリックすると、その左上に表示されるツールバーです。保存、印刷、メール送信、エクスプローラーでの「マイ ピクチャ」の表示ができます。キオスクで Internet Explorer を使用している必要があります。
 
-#### Shell Protocol
+#### <span class="translation-source-anchor" id="shell-protocol"></span>Shell プロトコル
 
-以下のURLを入力してExplorer viewを取得します:
+次の URL を入力すると、エクスプローラーの画面を表示できます:
 
 - `shell:Administrative Tools`
 - `shell:DocumentsLibrary`
@@ -163,46 +165,46 @@ Registry editor: [https://sourceforge.net/projects/uberregedit/](https://sourcef
 - `Shell:System`
 - `Shell:ControlPanelFolder`
 - `Shell:Windows`
-- `shell:::{21EC2020-3AEA-1069-A2DD-08002B30309D}` --> Control Panel
-- `shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}` --> My Computer
-- `shell:::{{208D2C60-3AEA-1069-A2D7-08002B30309D}}` --> My Network Places
+- `shell:::{21EC2020-3AEA-1069-A2DD-08002B30309D}` --> コントロールパネル
+- `shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}` --> マイ コンピューター
+- `shell:::{{208D2C60-3AEA-1069-A2D7-08002B30309D}}` --> マイ ネットワーク
 - `shell:::{871C5380-42A0-1069-A2EA-08002B30309D}` --> Internet Explorer
 
-### File Extensionsを表示
+### <span class="translation-source-anchor" id="show-file-extensions"></span>ファイルの拡張子を表示する
 
-詳細については、こちらのページを確認してください: [https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)<sup>[[7]](#references)</sup>
+詳しくは、こちらのページを参照してください: [https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)<sup>[[7]](#references)</sup>
 
-## Browsers tricks
+## <span class="translation-source-anchor" id="browsers-tricks"></span>ブラウザーのテクニック
 
-iKat versionsのBackup:
+iKat のバックアップ版:
 
 [http://swin.es/k/](http://swin.es/k/)\
 [http://www.ikat.kronicd.net/](http://www.ikat.kronicd.net)
 
-JavaScriptを使用してcommon dialogを作成し、file explorerにアクセスします: `document.write('<input/type=file>')`<sup>[[2]](#references)</sup>\
-Source: https://medium.com/@Rend\_/give-me-a-browser-ill-give-you-a-shell-de19811defa0
+JavaScript を使って共通ダイアログを作成し、ファイルエクスプローラーにアクセスします: `document.write('<input/type=file>')`<sup>[[2]](#references)</sup>\
+出典: https://medium.com/@Rend\_/give-me-a-browser-ill-give-you-a-shell-de19811defa0
 
 ## iPad
 
-### ジェスチャーとボタン
+### <span class="translation-source-anchor" id="gestures-and-bottoms"></span>ジェスチャーとボタン
 
-- 4本（または5本）の指で上へスワイプ / Home buttonをダブルタップ: multitask viewを表示してAppを変更
-- 4本または5本の指でいずれかの方向へスワイプ: next/last Appへ変更
-- 5本の指で画面をピンチ / Home buttonをタッチ / 画面下部から1本の指ですばやく上へスワイプ: Homeにアクセス
-- 画面下部から1本の指で1～2インチだけゆっくり上へスワイプ: dockが表示されます
-- 1本の指でdisplay上端から下へスワイプ: notificationsを表示
-- 画面右上隅を1本の指で下へスワイプ: iPad Proのcontrol centreを表示
-- 画面左端から1本の指で1～2インチスワイプ: Today viewを表示
-- 画面中央から右または左へ1本の指ですばやくスワイプ: next/last Appへ変更
-- iPad右上隅のOn/**Off**/Sleep buttonを長押しし、Slide to **power off** sliderを右端まで移動: power off
-- iPad右上隅のOn/**Off**/Sleep buttonとHome buttonを数秒間押す: hard power offを強制実行
-- iPad右上隅のOn/**Off**/Sleep buttonとHome buttonをすばやく押す: display左下に表示されるscreenshotを撮影します。両方のbuttonを数秒間押し続けず、非常に短く同時に押してください。数秒間押し続けるとhard power offが実行されます。<sup>[[3]](#references)</sup>
+- 4本（または5本）の指で上にスワイプする / ホームボタンをダブルタップする: マルチタスク画面を表示し、アプリを切り替える
+- 4本または5本の指で左右いずれかにスワイプする: 次または前のアプリに切り替える
+- 5本の指で画面をピンチする / ホームボタンに触れる / 画面下端から1本の指ですばやく上にスワイプする: ホーム画面に移動する
+- 画面下端から1本の指で1～2インチだけゆっくり上にスワイプする: Dock が表示される
+- ディスプレイの上端から1本の指で下にスワイプする: 通知を表示する
+- 画面の右上隅から1本の指で下にスワイプする: iPad Pro のコントロールセンターを表示する
+- 画面左端から1本の指で1～2インチスワイプする: 今日の表示を開く
+- 画面中央から1本の指ですばやく右または左にスワイプする: 次または前のアプリに切り替える
+- **iPad の** 右上隅にあるオン/**オフ**/スリープボタンを押し続け、**電源オフ** スライダーを右端まで動かす: 電源を切る
+- **iPad のホームボタンを数秒間**、右上隅にあるオン/**オフ**/スリープボタンと一緒に押す: 強制的に電源を切る
+- **iPad のホームボタンをすばやく**、右上隅にあるオン/**オフ**/スリープボタンと一緒に押す: スクリーンショットを撮影すると、ディスプレイの左下に表示される。両方のボタンを同時にごく短く押してください。数秒間押し続けると、強制的に電源が切れます。<sup>[[3]](#references)</sup>
 
-### ショートカット
+### <span class="translation-source-anchor" id="shortcuts-1"></span>ショートカット
 
-iPad keyboardまたはUSB keyboard adaptorが必要です。ここでは、applicationから抜け出すのに役立つshortcutのみを示します。<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
+iPad 用キーボードまたは USB キーボードアダプターが必要です。ここでは、アプリケーションからの脱出に役立つ可能性があるショートカットだけを示します。<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-| Key | Name         |
+| キー | 名前         |
 | --- | ------------ |
 | ⌘   | Command      |
 | ⌥   | Option (Alt) |
@@ -210,91 +212,91 @@ iPad keyboardまたはUSB keyboard adaptorが必要です。ここでは、appli
 | ↩   | Return       |
 | ⇥   | Tab          |
 | ^   | Control      |
-| ←   | Left Arrow   |
-| →   | Right Arrow  |
-| ↑   | Up Arrow     |
-| ↓   | Down Arrow   |
+| ←   | 左矢印       |
+| →   | 右矢印       |
+| ↑   | 上矢印       |
+| ↓   | 下矢印       |
 
-#### System shortcuts
+#### <span class="translation-source-anchor" id="system-shortcuts"></span>システムのショートカット
 
-これらのshortcutは、iPadの用途に応じたvisual settingsおよびsound settings用です。
+これらのショートカットは、iPad の使用状況に応じて、画面表示やサウンドの設定を操作するためのものです。
 
-| Shortcut | Action                                                                         |
+| ショートカット | 操作                                                                           |
 | -------- | ------------------------------------------------------------------------------ |
-| F1       | Sscreenを暗くする                                                             |
-| F2       | screenを明るくする                                                            |
-| F7       | 1曲戻る                                                                       |
+| F1       | 画面を暗くする                                                                 |
+| F2       | 画面を明るくする                                                               |
+| F7       | 1曲戻る                                                                        |
 | F8       | 再生/一時停止                                                                  |
-| F9       | 曲をスキップ                                                                   |
-| F10      | ミュート                                                                      |
-| F11      | volumeを下げる                                                                |
-| F12      | volumeを上げる                                                                |
-| ⌘ Space  | 使用可能なlanguageのlistを表示。選択するには、もう一度space barをタップします。 |
+| F9       | 曲をスキップする                                                               |
+| F10      | ミュート                                                                       |
+| F11      | 音量を下げる                                                                   |
+| F12      | 音量を上げる                                                                   |
+| ⌘ Space  | 使用可能な言語の一覧を表示する。言語を選ぶには、もう一度スペースバーを押す。   |
 
-#### iPad navigation
+#### <span class="translation-source-anchor" id="ipad-navigation"></span>iPad の操作
 
-| Shortcut                                           | Action                                                  |
+| ショートカット                                   | 操作                                                    |
 | -------------------------------------------------- | ------------------------------------------------------- |
-| ⌘H                                                 | Homeへ移動                                              |
-| ⌘⇧H (Command-Shift-H)                              | Homeへ移動                                              |
-| ⌘ (Space)                                          | Spotlightを開く                                          |
-| ⌘⇥ (Command-Tab)                                   | 最後に使用した10個のappを一覧表示                       |
-| ⌘\~                                                | 最後のAppへ移動                                         |
-| ⌘⇧3 (Command-Shift-3)                              | Screenshot（保存または操作するため、左下にhoverします） |
-| ⌘⇧4                                                | Screenshotを撮影し、editorで開く                        |
-| Press and hold ⌘                                   | Appで使用可能なshortcutのlist                           |
-| ⌘⌥D (Command-Option/Alt-D)                         | dockを表示                                              |
-| ^⌥H (Control-Option-H)                             | Home button                                             |
-| ^⌥H H (Control-Option-H-H)                         | multitask barを表示                                     |
-| ^⌥I (Control-Option-i)                             | Item chooser                                            |
-| Escape                                             | Back button                                             |
-| → (Right arrow)                                    | 次のitem                                                |
-| ← (Left arrow)                                     | 前のitem                                                |
-| ↑↓ (Up arrow, Down arrow)                          | 選択したitemを同時にタップ                             |
-| ⌥ ↓ (Option-Down arrow)                            | 下へscroll                                              |
-| ⌥↑ (Option-Up arrow)                               | 上へscroll                                              |
-| ⌥← or ⌥→ (Option-Left arrow or Option-Right arrow) | 左または右へscroll                                      |
-| ^⌥S (Control-Option-S)                             | VoiceOver speechをオンまたはオフ                        |
-| ⌘⇧⇥ (Command-Shift-Tab)                            | 前のappに切り替え                                       |
-| ⌘⇥ (Command-Tab)                                   | 元のappに戻す                                           |
-| ←+→, then Option + ← or Option+→                   | Dock内を移動                                            |
+| ⌘H                                                 | ホーム画面に移動する                                    |
+| ⌘⇧H (Command-Shift-H)                              | ホーム画面に移動する                                    |
+| ⌘ (Space)                                          | Spotlight を開く                                        |
+| ⌘⇥ (Command-Tab)                                   | 最近使用した10個のアプリを一覧表示する                  |
+| ⌘\~                                                | 直前のアプリに移動する                                  |
+| ⌘⇧3 (Command-Shift-3)                              | スクリーンショットを撮る（左下に表示され、保存や操作ができる） |
+| ⌘⇧4                                                | スクリーンショットを撮り、エディターで開く              |
+| ⌘ を押し続ける                                     | アプリで使用できるショートカットの一覧を表示する        |
+| ⌘⌥D (Command-Option/Alt-D)                         | Dock を表示する                                         |
+| ^⌥H (Control-Option-H)                             | ホームボタン                                            |
+| ^⌥H H (Control-Option-H-H)                         | マルチタスクバーを表示する                              |
+| ^⌥I (Control-Option-i)                             | 項目選択機能                                            |
+| Escape                                             | 戻るボタン                                              |
+| → (右矢印)                                        | 次の項目                                                |
+| ← (左矢印)                                        | 前の項目                                                |
+| ↑↓ (上矢印、下矢印)                              | 選択した項目を同時にタップする                          |
+| ⌥ ↓ (Option-下矢印)                               | 下にスクロールする                                      |
+| ⌥↑ (Option-上矢印)                                | 上にスクロールする                                      |
+| ⌥← または ⌥→ (Option-左矢印または Option-右矢印) | 左または右にスクロールする                              |
+| ^⌥S (Control-Option-S)                             | VoiceOver の読み上げをオンまたはオフにする              |
+| ⌘⇧⇥ (Command-Shift-Tab)                            | 前のアプリに切り替える                                  |
+| ⌘⇥ (Command-Tab)                                   | 元のアプリに戻る                                        |
+| ←+→、次に Option + ← または Option+→              | Dock 内を移動する                                       |
 
-#### Safari shortcuts
+#### <span class="translation-source-anchor" id="safari-shortcuts"></span>Safari のショートカット
 
-| Shortcut                | Action                                           |
+| ショートカット          | 操作                                             |
 | ----------------------- | ------------------------------------------------ |
-| ⌘L (Command-L)          | Locationを開く                                   |
-| ⌘T                      | 新しいtabを開く                                  |
-| ⌘W                      | 現在のtabを閉じる                                |
-| ⌘R                      | 現在のtabをRefresh                                |
-| ⌘.                      | 現在のtabのloadingを停止                         |
-| ^⇥                      | 次のtabに切り替え                                |
-| ^⇧⇥ (Control-Shift-Tab) | 前のtabへ移動                                    |
-| ⌘L                      | text input/URL fieldを選択して変更               |
-| ⌘⇧T (Command-Shift-T)   | 最後に閉じたtabを開く（複数回使用可能）         |
-| ⌘\[                     | browsing historyで1ページ戻る                    |
-| ⌘]                      | browsing historyで1ページ進む                    |
-| ⌘⇧R                     | Reader Modeを有効化                              |
+| ⌘L (Command-L)          | アドレス入力欄を開く                             |
+| ⌘T                      | 新しいタブを開く                                 |
+| ⌘W                      | 現在のタブを閉じる                               |
+| ⌘R                      | 現在のタブを再読み込みする                       |
+| ⌘.                      | 現在のタブの読み込みを停止する                   |
+| ^⇥                      | 次のタブに切り替える                             |
+| ^⇧⇥ (Control-Shift-Tab) | 前のタブに移動する                               |
+| ⌘L                      | テキスト入力欄/URL 欄を選択して編集する          |
+| ⌘⇧T (Command-Shift-T)   | 最後に閉じたタブを開く（繰り返し使用できる）     |
+| ⌘\[                     | 閲覧履歴で1ページ戻る                            |
+| ⌘]                      | 閲覧履歴で1ページ進む                            |
+| ⌘⇧R                     | リーダーモードを有効にする                       |
 
-#### Mail shortcuts
+#### <span class="translation-source-anchor" id="mail-shortcuts"></span>メールのショートカット
 
-| Shortcut                   | Action                       |
+| ショートカット             | 操作                         |
 | -------------------------- | ---------------------------- |
-| ⌘L                         | Locationを開く                |
-| ⌘T                         | 新しいtabを開く               |
-| ⌘W                         | 現在のtabを閉じる             |
-| ⌘R                         | 現在のtabをRefresh             |
-| ⌘.                         | 現在のtabのloadingを停止       |
-| ⌘⌥F (Command-Option/Alt-F) | mailbox内を検索               |
+| ⌘L                         | アドレス入力欄を開く         |
+| ⌘T                         | 新しいタブを開く             |
+| ⌘W                         | 現在のタブを閉じる           |
+| ⌘R                         | 現在のタブを再読み込みする   |
+| ⌘.                         | 現在のタブの読み込みを停止する |
+| ⌘⌥F (Command-Option/Alt-F) | メールボックス内を検索する   |
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [Citrixおよびその他のRestricted Desktop Environmentsから抜け出す](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
-- [2] [browserを与えてくれれば、shellを与える](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)
-- [3] [知っておくべきiPad専用ジェスチャー6選](https://www.macworld.com/article/2975857/6-only-for-ipad-gestures-you-need-to-know.html)
-- [4] [iPad shortcuts guide](https://www.tomsguide.com/us/ipad-shortcuts,news-18205.html)
-- [5] [Best iPad Keyboard Shortcuts](https://thesweetsetup.com/best-ipad-keyboard-shortcuts/)
-- [6] [iPad Keyboard Shortcuts](http://www.iphonehacks.com/2018/03/ipad-keyboard-shortcuts.html)
-- [7] [howtohaven.com - Windows ExplorerでFile Extensionsを表示](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)
+- [1] [Citrix やその他の制限されたデスクトップ環境からの脱出](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
+- [2] [ブラウザーがあればシェルを手に入れられる](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)
+- [3] [知っておきたい iPad 専用ジェスチャー6選](https://www.macworld.com/article/2975857/6-only-for-ipad-gestures-you-need-to-know.html)
+- [4] [iPad ショートカットガイド](https://www.tomsguide.com/us/ipad-shortcuts,news-18205.html)
+- [5] [おすすめの iPad キーボードショートカット](https://thesweetsetup.com/best-ipad-keyboard-shortcuts/)
+- [6] [iPad キーボードショートカット](http://www.iphonehacks.com/2018/03/ipad-keyboard-shortcuts.html)
+- [7] [howtohaven.com - Windows エクスプローラーでファイルの拡張子を表示する](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)
 
 {{#include ../banners/hacktricks-training.md}}

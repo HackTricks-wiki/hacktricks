@@ -1,38 +1,38 @@
-# ZIPのテクニック
+# <span class="translation-source-anchor" id="zips-tricks"></span>ZIPの小技
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-**コマンドラインツール**は、**zipファイル**の診断、修復、パスワード解析に不可欠です。主なユーティリティは次のとおりです。<sup>[[1]](#references)</sup>
+ZIPファイルを管理するための**コマンドラインツール**は、**ZIPファイル**の診断、修復、パスワード解読に欠かせません。主なユーティリティをいくつか紹介します。<sup>[[1]](#references)</sup>
 
-- **`unzip`**: zipファイルを展開できない理由を確認できます。
-- **`zipdetails -v`**: zipファイル形式のフィールドを詳細に分析できます。<sup>[[3]](#references)</sup>
-- **`zipinfo`**: 展開せずにzipファイルの内容を一覧表示します。
-- **`zip -F input.zip --out output.zip`** および **`zip -FF input.zip --out output.zip`**: 破損したzipファイルの修復を試みます。
-- **[fcrackzip](https://github.com/hyc/fcrackzip)**: ZIPパスワードへの辞書攻撃やブルートフォース攻撃に使うツールです。実行可能性はパスワードの探索空間によって異なります。<sup>[[15]](#references)</sup>
+- **`unzip`**：ZIPファイルを展開できない原因を調べます。
+- **`zipdetails -v`**：ZIPファイル形式の各フィールドを詳しく分析します。<sup>[[3]](#references)</sup>
+- **`zipinfo`**：展開せずにZIPファイルの内容を一覧表示します。
+- **`zip -F input.zip --out output.zip`** と **`zip -FF input.zip --out output.zip`**：破損したZIPファイルの修復を試みます。
+- **[fcrackzip](https://github.com/hyc/fcrackzip)**：ZIPパスワードに対する辞書攻撃や総当たり攻撃に使うツールです。実行可能性はパスワードの探索空間によって異なります。<sup>[[15]](#references)</sup>
 
-[Zip file format specification](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT)には、zipファイルの構造と標準に関する包括的な情報が記載されています。<sup>[[4]](#references)</sup>
+[Zipファイル形式の仕様](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT)には、ZIPファイルの構造と規格に関する詳細が記載されています。<sup>[[4]](#references)</sup>
 
-従来のパスワード保護されたZIPファイルでは、RARや7zがサポートするヘッダー暗号化モードとは異なり、通常、ファイル名とファイルサイズが見える状態です。ZipCryptoの既知平文攻撃で復元されるのは**内部暗号鍵**であり、必ずしも元のパスワードではありません。この鍵があれば、同じパスワードで暗号化されたエントリを復号できます。<sup>[[13]](#references)</sup> この攻撃には、**暗号化前**のストリームの既知バイトが必要です。格納形式のメンバーでは元のファイルのバイト列ですが、DEFLATE形式のメンバーでは圧縮後のバイト列となるため、圧縮出力を完全に再現する必要がある場合があります。<sup>[[13]](#references)[[14]](#references)</sup> 実践的な手順については、[Known plaintext ZIP attack](../../../generic-hacking/brute-force.md#known-plaintext-zip-attack)を参照してください。暗号解析の背景については、[論文](https://math.ucr.edu/~mike/zipattacks.pdf)と[解説](https://www.hackthissite.org/articles/read/793)を参照してください。<sup>[[11]](#references)[[12]](#references)</sup> このZipCrypto攻撃は、AESで暗号化されたZIPエントリには適用できません。<sup>[[13]](#references)</sup>
+従来のパスワード保護付きZIPファイルでは、RARや7zが対応するヘッダー暗号化方式とは異なり、通常はファイル名とファイルサイズが見える状態です。ZipCryptoの既知平文攻撃で復元できるのは、元のパスワードとは限らず、**内部暗号鍵**です。この鍵があれば、同じパスワードで暗号化されたエントリを復号できます。<sup>[[13]](#references)</sup> この攻撃には、暗号化**前**のストリームの既知バイトが必要です。保存形式のメンバーでは元ファイルのバイト列ですが、DEFLATE形式のメンバーでは圧縮後のバイト列です。そのため、圧縮出力を完全に再現しなければならない場合があります。<sup>[[13]](#references)[[14]](#references)</sup> 実際の手順については、[ZIPの既知平文攻撃](../../../generic-hacking/brute-force.md#known-plaintext-zip-attack)を参照してください。暗号解読の背景については、[論文](https://math.ucr.edu/~mike/zipattacks.pdf)と[解説記事](https://www.hackthissite.org/articles/read/793)を参照してください。<sup>[[11]](#references)[[12]](#references)</sup> このZipCrypto攻撃は AESで暗号化されたZIPエントリには適用できません。<sup>[[13]](#references)</sup>
 
 ---
 
-## 操作されたZIPヘッダーを使ったAPKのアンチリバース手法
+## <span class="translation-source-anchor" id="anti-reversing-tricks-in-apks-using-manipulated-zip-headers"></span>ZIPヘッダーを操作したAPKのアンチリバース小技
 
-最新のAndroidマルウェアドロッパーは、不正なZIPメタデータを使って静的解析ツール（jadx/apktool/unzip）を妨害しつつ、端末へのAPKのインストールを可能にします。よく使われる手法は次のとおりです。<sup>[[2]](#references)</sup>
+最近のAndroidマルウェアのドロッパーは、不正なZIPメタデータを使って静的解析ツール（jadx/apktool/unzip）を妨害しつつ、端末へのAPKのインストールは可能な状態に保ちます。よく使われる手口は次のとおりです。<sup>[[2]](#references)</sup>
 
-- ZIP General Purpose Bit Flag（GPBF）のbit 0を設定して、暗号化されているように見せかける
-- 大きな、または独自のExtraフィールドを悪用してパーサーを混乱させる
-- ファイル名とディレクトリ名を衝突させて実際の成果物を隠す（例: 実際の`classes.dex`の隣に`classes.dex/`という名前のディレクトリを置く）
+- ZIP汎用ビットフラグ（GPBF）のビット0を設定して、暗号化されているように見せかける
+- 大きなExtraフィールドや独自のExtraフィールドを悪用してパーサーを混乱させる
+- ファイル名とディレクトリ名を衝突させ、本物のアーティファクトを隠す（例：本物の`classes.dex`の隣に`classes.dex/`という名前のディレクトリを置く）
 
-### 1) 実際の暗号化なしで暗号化を偽装する（GPBF bit 0を設定）
+### <span class="translation-source-anchor" id="1-fake-encryption-gpbf-bit-0-set-without-real-crypto"></span>1) 実際の暗号化を行わず、暗号化フラグ（GPBFビット0）を設定する
 
-症状:
-- `jadx-gui`が次のようなエラーで失敗する:
+Symptoms:
+- `jadx-gui`では、次のようなエラーが発生します。
   
   ```
   java.util.zip.ZipException: invalid CEN header (encrypted entry)
   ```
-- `unzip`は、有効なAPKでは暗号化されているはずのない`classes*.dex`、`resources.arsc`、または`AndroidManifest.xml`が含まれるコアAPKファイルに対して、パスワードを要求します。
+- `unzip`では、パスワードが設定されていないにもかかわらず、APKの中核ファイルのパスワード入力を求められます。有効なAPKでは`classes*.dex`、`resources.arsc`、`AndroidManifest.xml`を暗号化できません。
   
   ```bash
   unzip sample.apk
@@ -43,13 +43,13 @@
     skipping: classes2.dex                          incorrect password
   ```
 
-zipdetails による検出:
+zipdetailsによる検出：
 
 ```bash
 zipdetails -v sample.apk | less
 ```
 
-ローカルヘッダーとセントラルヘッダーの General Purpose Bit Flag を確認してください。core entries であっても bit 0 がセット（Encryption）されているのが、手がかりとなる値です:
+ローカルヘッダーとセントラルディレクトリヘッダーの汎用ビットフラグを確認します。中核エントリでも、ビット0（暗号化）が設定されていれば要注意です。
 
 ```
 Extract Zip Spec      2D '4.5'
@@ -60,12 +60,12 @@ General Purpose Flag  0A09
   [Bit 11]  1 'Language Encoding'
 ```
 
-ヒューリスティック: APKを端末にインストールして実行できるのに、ツール上で主要なエントリが「暗号化」されているように見える場合、GPBFが改ざんされています。
+経験則：APKを端末にインストールして実行できるのに、ツールでは主要なエントリが「暗号化」されているように見える場合、GPBFが改ざんされています。
 
-Local File Headers (LFH) と Central Directory (CD) の両方のエントリで、GPBF bit 0をクリアして修正します。最小限のバイトパッチャー:
+Local File Header（LFH）とCentral Directory（CD）の両方のエントリで、GPBFのビット0をクリアして修正します。最小限のバイトパッチャー：
 
 <details>
-<summary>GPBF bitをクリアする最小限のパッチャー</summary>
+<summary>最小限のGPBFビットクリア・パッチャー</summary>
 
 ```python
 # gpbf_clear.py – clear encryption bit (bit 0) in ZIP local+central headers
@@ -100,32 +100,32 @@ if __name__ == '__main__':
 
 </details>
 
-使用方法：
+Usage:
 
 ```bash
 python3 gpbf_clear.py obfuscated.apk normalized.apk
 zipdetails -v normalized.apk | grep -A2 "General Purpose Flag"
 ```
 
-ビット 0 だけを変更します。たとえば、`0A09` は `0000` ではなく `0A08` になります。この最小限の patcher は raw bytes 内のヘッダーシグネチャをスキャンするため、ファイルデータ内にシグネチャに似たバイト列があると誤検出する可能性があります。出力を使用する前に、コピー上で作業し、エントリーの一覧とヘッダーを確認してください。<sup>[[4]](#references)</sup>
+変更するのはビット0だけです。たとえば、`0A09`は`0A08`になります。`0000`にはしません。この最小限のパッチャーは生バイト列からヘッダーシグネチャを検索するため、ファイルデータ内のシグネチャに似たバイト列を誤検出することがあります。コピー上で作業し、出力を使う前にエントリ一覧とヘッダーを確認してください。<sup>[[4]](#references)</sup>
 
-### 2) パーサーを破る大きな／カスタム Extra fields
+### <span class="translation-source-anchor" id="2-largecustom-extra-fields-to-break-parsers"></span>2) パーサーを誤動作させる巨大なExtraフィールドやカスタムExtraフィールド
 
-攻撃者は、逆コンパイラーを誤作動させるために、サイズの大きすぎる Extra fields や奇妙な ID をヘッダーに詰め込みます。実際の環境では、カスタムマーカー（例：`JADXBLOCK` のような文字列）が埋め込まれていることがあります。
+攻撃者はヘッダーに過大なサイズのExtraフィールドや特異なIDを詰め込み、逆コンパイラーを誤動作させます。実際の攻撃では、`JADXBLOCK`のような文字列など、カスタムマーカーが埋め込まれていることがあります。
 
-確認方法：
+Inspection:
 
 ```bash
 zipdetails -v sample.apk | sed -n '/Extra ID/,+4p' | head -n 50
 ```
 
-観測された例: `0xCAFE`（「Java Executable」）や `0x414A`（「JA:」）などの未知の ID が、大きなペイロードを持つケース。<sup>[[2]](#references)</sup>
+確認された例：`0xCAFE`（「Java Executable」）や`0x414A`（「JA:」）のような未知のIDに、大きなペイロードが格納されています。<sup>[[2]](#references)</sup>
 
-DFIR のヒューリスティック:
-- コアエントリ（`classes*.dex`、`AndroidManifest.xml`、`resources.arsc`）の Extra fields が異常に大きい場合は警告する。
-- これらのエントリにある未知の Extra ID は疑わしいものとして扱う。
+DFIRのヒューリスティック：
+- 主要なエントリ（`classes*.dex`、`AndroidManifest.xml`、`resources.arsc`）のExtraフィールドが異常に大きい場合は警告します。
+- これらのエントリに含まれる未知のExtra IDは、不審なものとして扱います。
 
-実用的な緩和策: アーカイブを再構築する（例: 抽出したファイルを再圧縮する）と、悪意のある Extra fields が取り除かれます。偽の暗号化が原因でツールが抽出を拒否する場合は、まず上記のように GPBF bit 0 をクリアし、その後再パッケージします:
+実用的な緩和策：アーカイブを再構築すると（例：展開したファイルを再ZIP化する）、悪意のあるExtraフィールドが取り除かれます。偽装された暗号化のためにツールで展開できない場合は、まず上記のようにGPBFのビット0をクリアしてから、再パッケージします：
 
 ```bash
 mkdir /tmp/apk
@@ -133,11 +133,11 @@ unzip -qq normalized.apk -d /tmp/apk
 (cd /tmp/apk && zip -qr ../clean.apk .)
 ```
 
-### 3) ファイル/ディレクトリ名の衝突（実際のアーティファクトを隠す）
+### <span class="translation-source-anchor" id="3-filedirectory-name-collisions-hiding-real-artifacts"></span>3) ファイル名とディレクトリ名の衝突（実際のアーティファクトを隠す）
 
-ZIPにはファイル `X` とディレクトリ `X/` の両方を含めることができます。一部の展開ツールや逆コンパイラは混乱し、ディレクトリエントリで実際のファイルを上書きしたり隠したりすることがあります。`classes.dex` のようなAPKの主要な名前と衝突するエントリで、これが確認されています。
+ZIPには、ファイル`X`とディレクトリ`X/`の両方を含められます。一部の展開ツールや逆コンパイラーは混乱し、ディレクトリエントリを重ねて実際のファイルを上書きしたり、隠したりすることがあります。これは`classes.dex`のようなAPKの主要な名前と衝突するエントリで確認されています。
 
-トリアージと安全な展開:
+トリアージと安全な展開：
 
 ```bash
 # List potential collisions (names that differ only by trailing slash)
@@ -150,7 +150,7 @@ unzip normalized.apk -d outdir
 # new name: unk_classes.dex
 ```
 
-Programmatic detection の修正後：
+修正後にプログラムで検出する方法：
 
 ```python
 from zipfile import ZipFile
@@ -169,18 +169,18 @@ for base, variants in collisions.items():
         print('COLLISION', base, '->', variants)
 ```
 
-Blue-team detection ideas:
-- ローカルヘッダーで暗号化がマークされている（GPBF bit 0 = 1）にもかかわらず、インストール／実行される APK を検出する。
-- コアエントリに大きな／未知の Extra fields がある場合に検出する（`JADXBLOCK` などのマーカーを探す）。
-- `AndroidManifest.xml`、`resources.arsc`、`classes*.dex` について、パスの衝突（`X` と `X/`）を検出する。
+ブルーチーム向けの検出案：
+- ローカルヘッダーで暗号化が示されている（GPBFのビット0 = 1）のに、インストールおよび実行できるAPKにフラグを立てます。
+- 主要なエントリに大きなExtraフィールドや未知のExtraフィールドがある場合にフラグを立てます（`JADXBLOCK`のようなマーカーを確認）。
+- 特に`AndroidManifest.xml`、`resources.arsc`、`classes*.dex`について、パスの衝突（`X`と`X/`）にフラグを立てます。
 
 ---
 
-## その他の悪意ある ZIP tricks（2024–2026）
+## <span class="translation-source-anchor" id="other-malicious-zip-tricks-20242026"></span>その他の悪意あるZIPの手口（2024～2026年）
 
-### 連結された central directories（複数 EOCD による回避）
+### <span class="translation-source-anchor" id="concatenated-central-directories-multi-eocd-evasion"></span>連結されたCentral Directory（複数EOCDによる回避）
 
-2024 年のフィッシングキャンペーンで、攻撃者は実際には **2 つの ZIP files を連結した**単一の blob を送りつけました。それぞれに独自の End of Central Directory（EOCD）レコードと central directory があり、展開ツールによって異なるディレクトリが解析されました（7-Zip は最初のものを、WinRAR は最後のものを読み込みました）。これにより、攻撃者は一部のツールにしか表示されない payloads を隠すことができ、1 つのディレクトリだけを検査する scanner はもう一方の archive を見逃す可能性があります。<sup>[[5]](#references)[[6]](#references)</sup>
+2024年のフィッシングキャンペーンでは、攻撃者は実際には**2つのZIPファイルを連結した**単一のデータ塊を配布しました。それぞれに独自のEnd of Central Directory（EOCD）レコードとCentral Directoryがありました。異なる展開ツールは異なるディレクトリを解析しました（7-Zipは最初のものを、WinRARは最後のものを読み取りました）。その結果、攻撃者は一部のツールにしか表示されないペイロードを隠すことができました。片方のディレクトリしか調べないスキャナーは、もう一方のアーカイブを見落とす可能性があります。<sup>[[5]](#references)[[6]](#references)</sup>
 
 **トリアージ用コマンド**
 
@@ -191,7 +191,7 @@ binwalk -R "PK\x05\x06" suspect.zip
 zipdetails --scan -v suspect.zip | grep -ni -A2 "end central"
 ```
 
-複数のEOCDが見つかる場合、または「payloadの後にデータがある」という警告が表示される場合は、blobを分割して各部分を調べます：
+複数のEOCDが見つかった場合、または「ペイロードの後にデータあり」という警告が表示された場合は、データの塊を分割して各部分を調べます。:
 
 ```bash
 # Recover the second archive from its first local-file-header offset.
@@ -202,11 +202,11 @@ dd if=suspect.zip bs=1 skip="$OFF" of=tail.zip
 7z l tail.zip   # list hidden content
 ```
 
-### Quoted-overlap / overlapping-entry bombs（非再帰型）
+### <span class="translation-source-anchor" id="quoted-overlap--overlapping-entry-bombs-non-recursive"></span>引用オーバーラップ／重複エントリ型ボム（非再帰型）
 
-Quoted-overlap ZIP bombs は、小さな **kernel**（高圧縮の DEFLATE block）を構築し、重複するエントリ間で再利用します。Full-overlap 型は複数の central-directory エントリを1つの local header に向ける一方、quoted-overlap 型は DEFLATE stream 内に local header を引用します。公開された構成では、nested archive を使わずに 28M:1 を超える圧縮率を実現しています。<sup>[[7]](#references)</sup>
+引用オーバーラップ型ZIPボムは、小さな**カーネル**（高度に圧縮されたDEFLATEブロック）を作り、重複するエントリ間で再利用します。完全オーバーラップ型は、複数のセントラルディレクトリエントリを1つのローカルヘッダーに紐付けます。一方、引用オーバーラップ型は、DEFLATEストリーム内にローカルヘッダーを引用します。公開された構成では、入れ子アーカイブを使わずに28M:1を超える圧縮比を実現しています。<sup>[[7]](#references)</sup>
 
-**簡易検出（LFH オフセットの重複）**
+**簡易検出（LFHオフセットの重複）**
 
 ```python
 # detect full-overlap variants by identical relative offsets
@@ -224,20 +224,20 @@ while True:
 ```
 
 **対処**
-- dry-runで走査します: `zipdetails -v file.zip | grep -n "Local Header Offset"` を実行し、参照されるローカルヘッダーオフセットと圧縮データ範囲を比較します。オフセットの重複は、完全に重複する亜種の兆候です。<sup>[[7]](#references)[[8]](#references)</sup>
-- 展開前に、パーサーで許容する展開後の合計サイズとエントリー数に上限を設けます。`zipinfo -t file.zip` は合計を報告しますが、安全上限は強制しません。<sup>[[8]](#references)</sup>
-- 展開が必要な場合は、CPUとディスクに制限を設けたcgroup/VM内で行います（無制限の展開によるクラッシュを避けます）。<sup>[[8]](#references)</sup>
+- 展開せずに走査します。`zipdetails -v file.zip | grep -n "Local Header Offset"`を実行し、参照されているローカルヘッダーのオフセットと圧縮データの範囲を比較します。オフセットの重複は、完全オーバーラップ型の兆候です。<sup>[[7]](#references)[[8]](#references)</sup>
+- パーサーを使い、展開前に許容する非圧縮サイズの合計とエントリ数に上限を設けます。`zipinfo -t file.zip`は合計を報告しますが、安全上限は適用しません。<sup>[[8]](#references)</sup>
+- 展開が必要な場合は、CPUとディスクの使用量を制限したcgroupまたはVM内で行ってください（無制限の展開によるクラッシュを避けます）。<sup>[[8]](#references)</sup>
 
 ---
 
-### ローカルヘッダーとセントラルディレクトリのパーサー間の解釈の違い
+### <span class="translation-source-anchor" id="local-header-vs-central-directory-parser-confusion"></span>ローカルヘッダーとセントラルディレクトリのパーサー間の解釈の食い違い
 
-近年の差分パーサー研究により、ZIPの曖昧さは最新のツールチェーンでも依然として悪用可能であることが示されました。基本的な考え方は単純です。一部のソフトウェアは**Local File Header (LFH)**を信頼し、別のソフトウェアは**Central Directory (CD)**を信頼するため、同じアーカイブでも、ツールによって異なるファイル名、パス、コメント、オフセット、またはエントリーセットを提示できます。<sup>[[9]](#references)</sup>
+近年の差分パーサー研究により、現代のツールチェーンでもZIPの曖昧さが悪用可能であることが示されました。基本的な仕組みは単純です。ソフトウェアによって**ローカルファイルヘッダー（LFH）** を信頼するものと**セントラルディレクトリ（CD）** を信頼するものがあるため、1つのアーカイブでも、ツールごとに異なるファイル名、パス、コメント、オフセット、エントリの集合を提示できます。<sup>[[9]](#references)</sup>
 
-実践的な攻撃用途:
-- アップロードフィルター、AVの事前スキャン、またはパッケージ検証ツールにはCD内の無害なファイルを認識させ、展開ツールには異なるLFHの名前/パスを使用させます。
-- 重複する名前、一方の構造にのみ存在するエントリー、または曖昧なUnicodeパスメタデータ（たとえば、Info-ZIP Unicode Path Extra Field `0x7075`）を悪用し、異なるパーサーに異なるツリーを再構成させます。
-- これをパストラバーサルと組み合わせ、展開時に「無害な」アーカイブの表示をファイル書き込みプリミティブに変えます。展開側については、[Archive Extraction Path Traversal](../../../generic-hacking/archive-extraction-path-traversal.md)を参照してください。
+実用的な攻撃への応用:
+- アップロードフィルター、AVの事前スキャン、またはパッケージ検証ツールにはCD内の無害なファイルを見せ、展開ツールには異なるLFHの名前やパスを使わせます。
+- 重複した名前、一方の構造にしか存在しないエントリ、または曖昧なUnicodeパスメタデータ（たとえば、Info-ZIP Unicode Path Extra Field `0x7075`）を悪用し、パーサーごとに異なるディレクトリ構造を再構築させます。
+- これをパストラバーサルと組み合わせると、「無害な」アーカイブに見せかけながら、展開時に任意ファイル書き込みを実行できます。展開側については、[アーカイブ展開時のパストラバーサル](../../../generic-hacking/archive-extraction-path-traversal.md)を参照してください。
 
 DFIRトリアージ:
 
@@ -261,19 +261,19 @@ while (i := b.find(b'PK\x01\x02', i)) != -1:
     i += 4
 ```
 
-次の内容で補完してください：
+以下を併用してください:
 
 ```bash
 zipdetails -v suspect.zip | less
 zipinfo -v suspect.zip | grep -E "file name|offset|comment"
 ```
 
-ヒューリスティクス:
-- セキュリティ上重要な取り込み処理では、LFH/CD 名の不一致、重複ファイル名、複数の EOCD レコード、または最後の EOCD の後にバイト列が続くアーカイブを拒否するか、隔離します。<sup>[[9]](#references)[[10]](#references)</sup>
-- 異なるツールで展開後のツリーが一致しない場合、通常とは異なる Unicode パスの追加フィールドや、一貫性のないコメントを含む ZIP は疑わしいものとして扱います。<sup>[[4]](#references)[[9]](#references)</sup>
-- 元のバイト列の保持より分析を優先する場合は、サンドボックス内で展開した後、厳格なパーサーを使ってアーカイブを再パッケージし、生成されたファイル一覧と元のメタデータを比較します。
+Heuristics:
+- セキュリティ上重要なデータ取り込みでは、LFHとCDの名前が一致しないアーカイブ、ファイル名が重複するアーカイブ、複数のEOCDレコードがあるアーカイブ、または最後のEOCDの後に余分なバイトがあるアーカイブを拒否するか、隔離してください。<sup>[[9]](#references)[[10]](#references)</sup>
+- 特殊なUnicodeパス用追加フィールドを使用しているZIPや、コメントに一貫性のないZIPは、ツールによって展開後のディレクトリ構造が異なる場合、疑わしいものとして扱ってください。<sup>[[4]](#references)[[9]](#references)</sup>
+- 元のバイト列の保持よりも解析を重視する場合は、サンドボックス内で展開した後、厳格なパーサーを使ってアーカイブを再パッケージ化し、生成されたファイル一覧を元のメタデータと比較します。
 
-これはパッケージのエコシステムに限った話ではありません。同じ曖昧さを利用して、メールゲートウェイ、静的スキャナー、カスタム取り込みパイプラインからペイロードを隠せる可能性があります。これらは ZIP の内容を先に「覗き見」し、その後、別の展開ツールでアーカイブを処理します。<sup>[[9]](#references)</sup>
+これはパッケージエコシステムに限った問題ではありません。同じ種類の曖昧さを利用して、別の展開ツールがアーカイブを処理する前にZIPの内容を「覗き見る」メールゲートウェイ、静的スキャナー、カスタムのデータ取り込みパイプラインからペイロードを隠すことができます。<sup>[[9]](#references)</sup>
 
 ---
 
@@ -283,19 +283,19 @@ zipinfo -v suspect.zip | grep -E "file name|offset|comment"
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [CTF フォレンジック・フィールドガイド (Mike's Blog, CTF category)](https://michael-myers.github.io/blog/categories/ctf/)
-- [2] [GodFather – Part 1 – 多段階ドロッパー (APK ZIP anti-reversing)](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)
-- [3] [zipdetails (IO::Compress script)](https://metacpan.org/dist/IO-Compress/view/bin/zipdetails)
-- [4] [ZIP ファイル形式仕様 (PKWARE APPNOTE.TXT)](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT)
-- [5] [ZIP アーカイブの柔軟な構造を悪用し、マルウェアを検知されないように隠す (Perception Point)](https://perception-point.io/news/flexible-structure-of-zip-archives-exploited-to-hide-malware-undetected/)
-- [6] [ハッカーが新たな ZIP ファイル攻撃でマルウェアを隠す — 連結された ZIP 中央ディレクトリ](https://www.tomshardware.com/tech-industry/cyber-security/hackers-bury-malware-in-new-zip-file-attack-combining-multiple-zips-into-one-bypasses-antivirus-protections)
-- [7] [より優れた zip bomb (David Fifield, USENIX WOOT 2019)](https://www.usenix.org/system/files/woot19-paper_fifield_0.pdf)
-- [8] [Zip Bomb の理解: 重複/引用重複カーネルの構築](https://ubos.tech/news/understanding-zip-bombs-construction-risks-and-mitigation-2/)
-- [9] [私の ZIP はあなたの ZIP ではない: ZIP パーサー間の意味的なギャップの特定と悪用 (USENIX Security 2025)](https://www.usenix.org/conference/usenixsecurity25/presentation/you)
-- [10] [Python パッケージインストーラーに対する ZIP パーサー混乱攻撃の防止](https://blog.pypi.org/posts/2025-08-07-wheel-archive-confusion-attacks/)
-- [11] [既知平文を削減した ZIP 攻撃 (Michael Stay, AccessData Corporation)](https://math.ucr.edu/~mike/zipattacks.pdf)
-- [12] [Hack This Site: 現実的な Web ミッション、レベル 15 (既知平文 ZIP 攻撃)](https://www.hackthissite.org/articles/read/793)
-- [13] [bkcrack の使い方](https://github.com/kimci86/bkcrack/blob/master/readme.md)
-- [14] [bkcrack の既知平文チュートリアル](https://github.com/kimci86/bkcrack/blob/master/example/tutorial.md)
-- [15] [fcrackzip リポジトリ](https://github.com/hyc/fcrackzip)
+- [1] [CTFフォレンジック・フィールドガイド（Mikeのブログ、CTFカテゴリ）](https://michael-myers.github.io/blog/categories/ctf/)
+- [2] [GodFather – パート1 – 多段階ドロッパー（APK ZIPのリバースエンジニアリング対策）](https://shindan.io/blog/godfather-part-1-a-multistage-dropper)
+- [3] [zipdetails（IO::Compressスクリプト）](https://metacpan.org/dist/IO-Compress/view/bin/zipdetails)
+- [4] [ZIPファイル形式仕様（PKWARE APPNOTE.TXT）](https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT)
+- [5] [ZIPアーカイブの柔軟な構造を悪用し、マルウェアを検出されずに隠す（Perception Point）](https://perception-point.io/news/flexible-structure-of-zip-archives-exploited-to-hide-malware-undetected/)
+- [6] [ハッカーが新たなZIPファイル攻撃でマルウェアを隠す — 連結されたZIP中央ディレクトリ](https://www.tomshardware.com/tech-industry/cyber-security/hackers-bury-malware-in-new-zip-file-attack-combining-multiple-zips-into-one-bypasses-antivirus-protections)
+- [7] [より優れたZIP爆弾（David Fifield、USENIX WOOT 2019）](https://www.usenix.org/system/files/woot19-paper_fifield_0.pdf)
+- [8] [ZIP爆弾を理解する：重複／引用重複カーネルの構築](https://ubos.tech/news/understanding-zip-bombs-construction-risks-and-mitigation-2/)
+- [9] [私のZIPはあなたのZIPではない：ZIPパーサー間の意味上のギャップの特定と悪用（USENIX Security 2025）](https://www.usenix.org/conference/usenixsecurity25/presentation/you)
+- [10] [Pythonパッケージインストーラーを狙うZIPパーサー混乱攻撃の防止](https://blog.pypi.org/posts/2025-08-07-wheel-archive-confusion-attacks/)
+- [11] [既知平文を減らしたZIP攻撃（Michael Stay、AccessData Corporation）](https://math.ucr.edu/~mike/zipattacks.pdf)
+- [12] [Hack This Site：リアルなウェブミッション、レベル15（既知平文ZIP攻撃）](https://www.hackthissite.org/articles/read/793)
+- [13] [bkcrackの使い方](https://github.com/kimci86/bkcrack/blob/master/readme.md)
+- [14] [bkcrackの既知平文チュートリアル](https://github.com/kimci86/bkcrack/blob/master/example/tutorial.md)
+- [15] [fcrackzipリポジトリ](https://github.com/hyc/fcrackzip)
 {{#include ../../../banners/hacktricks-training.md}}

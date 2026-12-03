@@ -1,30 +1,31 @@
-# macOS メモリダンプ
+# <span class="translation-source-anchor" id="macos-memory-dumping"></span>macOSのメモリダンプ
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## メモリアーティファクト
+## <span class="translation-source-anchor" id="memory-artifacts"></span>メモリアーティファクト
 
-### Swap ファイル
+### <span class="translation-source-anchor" id="swap-files"></span>スワップファイル
 
-`/private/var/vm/swapfile0` などの Swap ファイルは、**物理メモリが一杯になった際のキャッシュとして機能します**。物理メモリに空きがなくなると、そのデータは Swap ファイルに移され、必要に応じて物理メモリに戻されます。複数の Swap ファイルが存在する場合があり、swapfile0、swapfile1 などの名前が付けられます。
+`/private/var/vm/swapfile0`などのスワップファイルは、**物理メモリがいっぱいになったときのキャッシュ**として機能します。物理メモリに空きがなくなると、そのデータはスワップファイルに転送され、必要に応じて物理メモリに戻されます。swapfile0、swapfile1などの名前が付いた複数のスワップファイルが存在する場合があります。
 
-### Hibernate イメージ
+### <span class="translation-source-anchor" id="hibernate-image"></span>休止状態イメージ
 
-`/private/var/vm/sleepimage` にあるファイルは、**Hibernate mode** の間に重要な役割を果たします。**OS X が hibernate すると、メモリ上のデータがこのファイルに保存されます**。コンピューターを復帰させると、システムはこのファイルからメモリデータを取得し、ユーザーが中断した時点から作業を続行できるようにします。
+`/private/var/vm/sleepimage`にあるファイルは、**休止状態モード**で重要な役割を果たします。**OS Xが休止状態になると、メモリのデータがこのファイルに保存されます**。コンピューターを起動すると、システムはこのファイルからメモリデータを読み込み、ユーザーは中断したところから作業を再開できます。
 
-なお、最新の MacOS システムでは、セキュリティ上の理由から通常このファイルは暗号化されているため、復元は困難です。
+最新のmacOSシステムでは、このファイルは通常暗号化されているため、復元は困難です。
 
-- sleepimage の暗号化が有効になっているか確認するには、`sysctl vm.swapusage` コマンドを実行します。これにより、ファイルが暗号化されているかどうかが表示されます。
+- sleepimageの暗号化が有効かどうかを確認するには、`sysctl vm.swapusage`コマンドを実行します。これにより、ファイルが暗号化されているかどうかを確認できます。
 
-### メモリプレッシャーログ
+### <span class="translation-source-anchor" id="memory-pressure-logs"></span>メモリプレッシャーのログ
 
-MacOS システムにおける、メモリに関連するもう 1 つの重要なファイルは、**メモリプレッシャーログ**です。これらのログは `/var/log` に保存され、システムのメモリ使用量とメモリプレッシャーイベントに関する詳細情報が含まれています。メモリ関連の問題を診断したり、システムが時間の経過に伴ってメモリをどのように管理しているかを把握したりする際に、特に役立ちます。
+macOSにおけるもう1つのメモリ関連アーティファクトは、**メモリプレッシャーのログ**です。これらのログには、メモリ使用量やメモリプレッシャーのイベントに関する情報が含まれており、システムが時間の経過とともにどのようにメモリを管理したかを把握するのに役立ちます。旧バージョンでは、関連ファイルは`/var/log`に保存されていることがあります。現行バージョンでは、統合ログや診断レポートからもメモリプレッシャー情報を確認できます。
 
-## osxpmem によるメモリのダンプ
+## <span class="translation-source-anchor" id="dumping-memory-with-osxpmem"></span>osxpmemでメモリをダンプする
 
-MacOS マシンのメモリをダンプするには、[**osxpmem**](https://github.com/google/rekall/releases/download/v1.5.1/osxpmem-2.1.post4.zip) を使用できます。
+対応する旧バージョンのmacOSで物理メモリをダンプするには、[**osxpmem**](https://github.com/google/rekall/releases/download/v1.5.1/osxpmem-2.1.post4.zip)を使用できます。
 
-**注**: 現在、これは主に **legacy workflow** です。`osxpmem` は kernel extension のロードに依存しており、[Rekall](https://github.com/google/rekall) プロジェクトはアーカイブされ、最新のリリースは **2017 年**のもので、公開されているバイナリは **Intel Mac** を対象としています。現在の macOS リリース、特に **Apple Silicon** では、kext ベースのフル RAM acquisition は、現代の kernel extension 制限、SIP、プラットフォーム署名要件によって通常ブロックされます。実際には、現代のシステムでは、RAM 全体のイメージではなく、より頻繁に**プロセス単位の dump**を行うことになります。
+**注**：現在では、これは主に**旧式の手順**です。`osxpmem`はカーネル拡張機能の読み込みに依存しており、[Rekall](https://github.com/google/rekall)プロジェクトはアーカイブされており、最新リリースは**2017**年で、公開されているバイナリは**Intel Mac**を対象としています。現行のmacOS、特に**Apple Silicon**搭載システムでは、最新のカーネル拡張機能に関する制限、SIP、プラットフォーム署名要件により、kextベースの全RAM取得は通常ブロックされます。実際には、最新のシステムではRAM全体のイメージではなく、**プロセス単位のダンプ**を行うことが多くなります。
+
 ```bash
 #Dump raw format
 sudo osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
@@ -32,35 +33,45 @@ sudo osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
 #Dump aff4 format
 sudo osxpmem.app/osxpmem -o /tmp/dump_mem.aff4
 ```
-次のエラーが表示された場合: `osxpmem.app/MacPmem.kext failed to load - (libkern/kext) authentication failure (file ownership/permissions); check the system/kernel logs for errors or try kextutil(8)` 以下を実行して修正できます:
+
+このエラーが表示された場合：`osxpmem.app/MacPmem.kext failed to load - (libkern/kext) authentication failure (file ownership/permissions); check the system/kernel logs for errors or try kextutil(8)` 次の手順で修正できます：
+
 ```bash
 sudo cp -r osxpmem.app/MacPmem.kext "/tmp/"
 sudo kextutil "/tmp/MacPmem.kext"
 #Allow the kext in "Security & Privacy --> General"
 sudo osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
 ```
-**その他のエラー**は、「Security & Privacy --> General」で**kext のロードを許可**すると修正できる場合があります。**許可**してください。
 
-次の **oneliner** を使用して、application をダウンロードし、kext をロードしてメモリを dump することもできます。
+**その他のエラー**は、「Security & Privacy --> General」で**kextの読み込みを許可**すると解決する場合があります。**許可**してください。
+
+この**ワンライナー**を使って、アプリケーションをダウンロードし、kextを読み込んでメモリをダンプすることもできます：
+
 ```bash
 sudo su
 cd /tmp; wget https://github.com/google/rekall/releases/download/v1.5.1/osxpmem-2.1.post4.zip; unzip osxpmem-2.1.post4.zip; chown -R root:wheel osxpmem.app/MacPmem.kext; kextload osxpmem.app/MacPmem.kext; osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
 ```
-## LLDBによる実行中プロセスのダンプ
 
-**recent macOS versions** では、物理メモリ全体のイメージを取得しようとするよりも、通常は**特定のプロセス**のメモリをダンプする方が実用的です。
+## <span class="translation-source-anchor" id="live-process-dumping-with-lldb"></span>LLDBを使った実行中プロセスのダンプ
 
-LLDBは実行中のターゲットからMach-O core fileを保存できます:
+**最近のmacOSバージョン**では、通常、物理メモリ全体をイメージ化しようとするより、**特定のプロセス**のメモリをダンプする方法が最も実用的です。
+
+LLDBを使うと、実行中のターゲットからMach-Oコアファイルを保存できます。
+
 ```bash
 sudo lldb --attach-pid <pid>
 (lldb) process save-core /tmp/target.core
 ```
-デフォルトでは、通常 **skinny core** が作成されます。LLDB にマッピングされたプロセスメモリをすべて含めるには:
+
+通常、デフォルトでは**スキニーコア**が作成されます。LLDBにマップ済みのプロセスメモリをすべて含めるには、次のようにします。
+
 ```bash
 sudo lldb --attach-pid <pid>
 (lldb) process save-core /tmp/target-full.core --style full
 ```
-ダンプ前に役立つ follow-up commands:
+
+ダンプの前に実行しておくと便利なコマンド：
+
 ```bash
 # Show loaded images and main binary
 (lldb) image list
@@ -71,32 +82,34 @@ sudo lldb --attach-pid <pid>
 # Dump only one interesting range
 (lldb) memory read --force --outfile /tmp/region.bin --binary <start> <end>
 ```
-これは通常、以下の情報の復元が目的であれば十分です。
 
-- 復号された設定 blob
-- メモリ上の token、cookie、または credential
-- at rest の状態でのみ保護されている平文の secret
-- unpacking / JIT / runtime patching 後に復号された Mach-O ページ
+次の情報を復元することが目的なら、通常はこれで十分です。
 
-対象が **hardened runtime** によって保護されている場合、または `taskgated` が attach を拒否する場合は、通常、以下のいずれかの条件が必要です。
+- 復号済みの設定データ
+- メモリ内のトークン、Cookie、認証情報
+- 保存時にのみ保護されている平文の秘密情報
+- 展開／JIT／実行時パッチ適用後の、復号済みMach-Oページ
 
-- 対象に **`get-task-allow`** が付与されている
-- debugger が適切な **debugger entitlement** 付きで署名されている
-- **root** であり、対象が hardened ではないサードパーティ製プロセスである
+ターゲットが**Hardened Runtime**で保護されている場合、または`taskgated`によってアタッチが拒否される場合、通常は次のいずれかの条件が必要です。
 
-task port の取得方法と、それを使って可能な操作の詳細については、以下を参照してください。
+- ターゲットに **`get-task-allow`** が設定されている
+- デバッガが適切な**デバッガ用エンタイトルメント**を付与されて署名されている
+- 自分が**root**で、ターゲットがHardened Runtimeの対象ではないサードパーティ製プロセスである
+
+タスクポートの取得方法と、それを使ってできることについて詳しくは、こちらを参照してください。
 
 {{#ref}}
 ../macos-proces-abuse/macos-ipc-inter-process-communication/macos-thread-injection-via-task-port.md
 {{#endref}}
 
-### attach 前の簡易チェック
+### <span class="translation-source-anchor" id="fast-pre-attach-checks"></span>アタッチ前の簡易チェック
 
-LLDB/Frida に時間をかける前に、対象が現実的に **ダンプ可能** かどうかを簡単に確認します。
+LLDB／Fridaに時間をかける前に、ターゲットが現実的に**ダンプ可能**かどうかを手早く確認しましょう。
+
 ```bash
 # Check entitlements that commonly decide whether an attach will work
 codesign -d --entitlements - /Applications/Target.app 2>/dev/null | \
-egrep -A1 'get-task-allow|com.apple.security.cs.debugger'
+  egrep -A1 'get-task-allow|com.apple.security.cs.debugger'
 
 # Quick view of hardened runtime / code-signing flags
 codesign -dvvv /Applications/Target.app 2>&1 | egrep 'Runtime Version|flags='
@@ -104,57 +117,63 @@ codesign -dvvv /Applications/Target.app 2>&1 | egrep 'Runtime Version|flags='
 # Inspect memory layout before deciding between a full core and a selective dump
 vmmap <pid>
 ```
-実際の運用では、通常次のことを意味します。
 
-- **`get-task-allow`** 付きで配布されたサードパーティ製アプリは、LLDB で直接 dump できることが多く、その dump から、アプリがすでにアクセスした TCC-protected data が露出する可能性があります。<sup>[[1]](#references)</sup>
-- **hardened** な target は、**`root`** であっても、関連する debugger entitlements / policy path を制御していない限り、attach を拒否することが一般的です。
-- unhardened なサードパーティ製プロセスは、依然として `lldb`、`vmmap`、Frida、またはカスタムの `task_for_pid`/`vm_read` reader を使用するのに最も適した場所です。
+実際には、通常、次のことを意味します。
 
-### dump可能な nested helpers を探す
+- **`get-task-allow`** を付けて配布されたサードパーティ製アプリは、LLDBで直接ダンプできることが多く、そのダンプから、アプリがすでにアクセスしたTCC保護対象のデータが明らかになる場合があります。<sup>[[1]](#references)</sup>
+- **Hardened**なターゲットでは、`get-task-allow`がない場合、関連するデバッガのエンタイトルメントやポリシー経路を自分で制御できない限り、`root`であってもアタッチが拒否されることがよくあります。
+- Hardened Runtimeの対象ではないサードパーティ製プロセスは、`lldb`、`vmmap`、Frida、または独自の`task_for_pid`／`vm_read`リーダーを使うのに、今でも最も適した対象です。
 
-notarized macOS apps に関する最近の research では、main GUI binary ではなく nested helpers 内に **`get-task-allow`** が見つかるケースが繰り返し報告されています。top-level app が hardened に見える場合でも、諦める前に、その **XPC services**、**login items**、**helper tools**、および bundled CLIs を列挙してください。
+### <span class="translation-source-anchor" id="hunt-dumpable-nested-helpers"></span>ダンプ可能なネストされたヘルパーを探す
+
+公証済みmacOSアプリに関する最近の調査では、メインのGUIバイナリではなく、ネストされたヘルパーに **`get-task-allow`が設定されている**ケースが繰り返し見つかっています。最上位のアプリがHardened Runtimeの対象に見える場合は、あきらめる前に、その**XPCサービス**、**ログイン項目**、**ヘルパーツール**、同梱CLIを列挙してください。
+
 ```bash
 find /Applications/Target.app -type f -perm -111 -print0 | while IFS= read -r -d '' bin; do
-codesign -d --entitlements - "$bin" 2>/dev/null | grep -q 'get-task-allow' && echo "$bin"
+  codesign -d --entitlements - "$bin" 2>/dev/null | grep -q 'get-task-allow' && echo "$bin"
 done
 ```
-`get-task-allow` を持つネストされた executable は、メインアプリがより堅牢に hardening されている場合でも、`lldb` で attach したり、core を dump したり、カスタムの `task_for_pid` client で memory を取得したりするのに適した、最も簡単な場所であることがよくあります。
 
-## Frida または userland readers による選択的な dump
+`get-task-allow`が設定されたネスト実行ファイルは、メインアプリの保護がより強固な場合でも、`lldb`でアタッチしてコアをダンプしたり、独自の`task_for_pid`クライアントでメモリを取得したりするのに、最も手軽な対象であることがよくあります。
 
-完全な core が情報過多になる場合、**興味深い readable ranges のみ**を dump すると、処理が速くなることがよくあります。Frida は、process に attach できるようになった後の **targeted extraction** に特に役立ちます。
+## <span class="translation-source-anchor" id="selective-dumps-with-frida-or-userland-readers"></span>Fridaまたはユーザーランドのリーダーによる選択的ダンプ
 
-アプローチの例:
+完全なコアダンプでは情報が多すぎる場合、**読み取り可能な興味深い領域**だけをダンプするほうが、多くの場合高速です。プロセスにアタッチできれば、Fridaは**対象を絞った抽出**に特に便利です。
 
-1. readable/writable ranges を列挙する
-2. module、heap、stack、または anonymous memory で filter する
-3. candidate strings、keys、protobufs、plist/XML blobs、または decrypted code/data を含む regions のみを dump する
+アプローチの例：
 
-すべての readable anonymous ranges を dump する最小限の Frida の例:
+1. 読み取り／書き込み可能な領域を列挙する
+2. モジュール、ヒープ、スタック、または匿名メモリで絞り込む
+3. 候補となる文字列、キー、protobuf、plist/XMLデータ、または復号済みコード／データを含む領域だけをダンプする
+
+読み取り可能な匿名領域をすべてダンプする、最小限のFridaの例：
+
 ```javascript
 Process.enumerateRanges({ protection: 'rw-', coalesce: true }).forEach(function (range) {
-try {
-if (range.file) return;
-var dump = range.base.readByteArray(range.size);
-var f = new File('/tmp/' + range.base + '.bin', 'wb');
-f.write(dump);
-f.close();
-} catch (e) {}
+  try {
+    if (range.file) return;
+    var dump = range.base.readByteArray(range.size);
+    var f = new File('/tmp/' + range.base + '.bin', 'wb');
+    f.write(dump);
+    f.close();
+  } catch (e) {}
 });
 ```
-これは巨大な core ファイルを避け、以下のみを収集したい場合に有用です。
 
-- secrets を含む App heap chunks
-- custom packers または loaders によって作成された Anonymous regions
-- protections の変更後の JIT / unpacked code pages
+巨大なコアファイルを避け、次のものだけを収集したい場合に便利です。
 
-ターゲットが dump 中も **allocating / freeing** を続ける場合、不安定な範囲には `readByteArray()` よりも Frida の **`readVolatile()`** primitive を優先してください。処理は遅くなりますが、読み取りの途中で page が unreadable になっても、ターゲットを停止させずに済みます。より大規模な acquisition では、`send(..., data)` を使って chunks を返し、ターゲット内に数千個の小さなファイルを作成する代わりに controller 側で compress するほうが、よりクリーンな場合もあります。
+- 秘密情報を含むアプリのヒープチャンク
+- カスタムパッカーやローダーが作成した匿名領域
+- 保護属性の変更後のJIT／展開済みコードページ
 
-[`readmem`](https://github.com/gdbinit/readmem) などの古い userland tools も存在しますが、主に直接的な `task_for_pid`/`vm_read` style dumping の **source references** として有用であり、modern Apple Silicon workflows 向けには十分に保守されていません。
+ダンプ中に対象が**割り当て／解放**を繰り返す場合、不安定な領域には`readByteArray()`よりも、Fridaの **`readVolatile()`** プリミティブを使ってください。速度は遅くなりますが、読み取りの途中でページが読み取り不能になっても、対象プロセスが終了するのを防げます。大規模な取得では、対象内に小さなファイルを何千個も作成する代わりに、`send(..., data)`でチャンクをストリーミングしてコントローラー側で圧縮するほうが、すっきりする場合もあります。
 
-## `.memgraph` による Heap / VM snapshots
+[`readmem`](https://github.com/gdbinit/readmem)のような古いユーザーランドツールもありますが、主に`task_for_pid`/`vm_read`形式の直接ダンプの**ソース参照**として役立つものであり、最新のApple Silicon環境向けには十分に保守されていません。
 
-主に **heap objects**、**allocation provenance**、または別の machine に移動できる snapshot を重視する場合、`.memgraph` は巨大な Mach-O core より実用的なことがよくあります。`leaks` tooling を使用すると、live process から生成できます。<sup>[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="heap--vm-snapshots-with-memgraph"></span>`.memgraph`によるヒープ／VMスナップショット
+
+主に**ヒープオブジェクト**、**割り当て元の追跡**、または別のマシンに移せるスナップショットが必要なら、巨大なMach-Oコアよりも`.memgraph`のほうが実用的な場合がよくあります。`leaks`ツールを使えば、実行中のプロセスから生成できます。<sup>[[2]](#references)</sup>
+
 ```bash
 # Capture a memory graph from a live process
 leaks <pid> -outputGraph /tmp/target.memgraph
@@ -162,29 +181,35 @@ leaks <pid> -outputGraph /tmp/target.memgraph
 # Include richer object content when you expect to inspect strings / heap data offline
 leaks <pid> -outputGraph /tmp/target-full.memgraph -fullContent
 ```
-その後、標準の Apple ツールを使ってオフラインでトリアージします：
+
+その後、標準のAppleツールを使ってオフラインでトリアージします。
+
 ```bash
 vmmap /tmp/target.memgraph
 heap /tmp/target.memgraph
 stringdups /tmp/target-full.memgraph
 malloc_history /tmp/target.memgraph 0xADDR
 ```
-`stringdups` は `-fullContent` capture を保持しておく主な理由です。これは、memory contents を説明する labels が最小限の `.memgraph` では省略されるためです。
 
-これは、次のような場合に特に便利です。
+最小構成の`.memgraph`ではメモリ内容を説明するラベルが省略されるため、`stringdups`を使うことが、`-fullContent`を指定してキャプチャを保存しておく主な理由です。
 
-- full core ではなく、**より小さく共有可能な snapshot** が必要な場合
-- `MallocStackLogging` が有効で、**allocation backtraces** が必要な場合
-- すでに **興味深い heap address** が分かっており、`malloc_history` で pivot したい場合
-- full dump によるノイズを許容する価値があるか判断する前に、簡単な **VM/heap breakdown** が必要な場合
+特に次のような場合に便利です。
 
-### Differential memgraph triage
+- フルコアの代わりに、**小さく共有しやすいスナップショット**が欲しい
+- `MallocStackLogging`が有効で、**割り当て時のバックトレース**を確認したい
+- すでに**興味深いヒープアドレス**が分かっていて、`malloc_history`を使って調査を広げたい
+- ダンプ全体の情報量に見合うか判断する前に、簡単な**VM／ヒープの内訳**を確認したい
 
-target の起動方法を制御できる場合は、launch 前に **historical allocation logging** を有効にして、後続の snapshots で有用な alloc/free backtraces が保持されるようにします。
+### <span class="translation-source-anchor" id="differential-memgraph-triage"></span>差分メモリーグラフのトリアージ
+
+対象の起動方法を制御できる場合は、起動前に**割り当て履歴のログ記録**を有効にしておくと、後続のスナップショットに有用な割り当て／解放のバックトレースが保存されます。
+
 ```bash
 env MallocStackLoggingNoCompact=1 /path/to/TargetBinary
 ```
-その後、興味深いアクションの前後でスナップショットを取得し、オフラインで差分を確認します。
+
+注目する操作の前後でスナップショットを取得し、オフラインで差分を比較します。
+
 ```bash
 # Baseline before login / decrypt / unpack
 leaks <pid> -outputGraph /tmp/pre.memgraph -fullContent -fullStackHistory
@@ -202,34 +227,37 @@ leaks /tmp/post.memgraph -referenceTree='CFData[50k+]'
 # Pivot into the preserved stack history at the interesting high-water mark
 malloc_history /tmp/post.memgraph -callTree -highWaterMark
 ```
-これは、復号、unpacking、または secret-retrieval の段階後にのみ現れる **post-authentication objects**、**large `CFData` buffers**、または **anonymous VM regions** を分離する実用的な方法です。
 
-## Swift-heavy targets: `swift-inspect`
+これは、復号、展開、秘密情報の取得といった段階の後にのみ現れる**認証後のオブジェクト**、**大きな`CFData`バッファー**、または**匿名 VM 領域**を特定する実用的な方法です。
 
-高価値なデータを **Swift runtime objects** 内に保持するアプリケーションでは、`swift-inspect` は LLDB や Frida を補完する有効な手段になります。最初にすべてを dump するのではなく、実行中のプロセスから特定の Swift runtime structures をクエリできます。
+## <span class="translation-source-anchor" id="swift-heavy-targets-swift-inspect"></span>Swift を多用する対象：`swift-inspect`
+
+**Swift ランタイムオブジェクト**内に価値の高いデータを保持するアプリケーションでは、`swift-inspect`が LLDB や Frida を補完する便利なツールになります。まずすべてをダンプする代わりに、実行中のプロセスから特定の Swift ランタイム構造を照会できます。
+
 ```bash
 # Usually available from the Xcode / Swift toolchain
 swift-inspect dump-raw-metadata <pid-or-name>
 swift-inspect dump-arrays <pid-or-name>
 swift-inspect dump-concurrency <pid-or-name> # Darwin-only
 ```
-これは、以下の特定に役立ちます。
 
-- 興味深いデータをバッファリングしている大きな Swift 配列
-- runtime でロードされた型を明らかにする Metadata allocations
-- より対象を絞った dump を行う前の Swift concurrency の状態（`Task`、actor、thread の関係）
+次のものを特定するのに便利です。
 
-すでに process を inspect できる状態で、より object-level の runtime triage を行う場合は、[memory 内の objects に関する専用ページ](../macos-apps-inspecting-debugging-and-fuzzing/objects-in-memory.md)を確認してください。
+- 注目データをバッファリングする大きな Swift 配列
+- 実行時に読み込まれた型を明らかにするメタデータの割り当て
+- より対象を絞ったダンプを行う前の Swift 並行処理の状態（`Task`、アクター、スレッドの関係）
 
-## Quick triage notes
+プロセスをすでに調査できる場合の、オブジェクトレベルでのランタイムトリアージについては、[メモリー内オブジェクトに関する専用ページ](../macos-apps-inspecting-debugging-and-fuzzing/objects-in-memory.md)を確認してください。
 
-- `sysctl vm.swapusage` は、**swap usage** と swap が **encrypted** されているかを確認する簡単な方法として、現在も利用できます。
-- `sleepimage` は主に **hibernate/safe sleep** のシナリオで依然として関連しますが、modern systems では一般的に保護されているため、信頼できる acquisition path ではなく、**確認すべき artifact source** として扱う必要があります。
-- recent macOS releases では、**full physical memory imaging** よりも **process-level dumping** の方が一般的に現実的です。ただし、boot policy、SIP state、kext loading を制御できる場合は除きます。
+## <span class="translation-source-anchor" id="quick-triage-notes"></span>クイックトリアージのメモ
+
+- `sysctl vm.swapusage`は、**スワップの使用状況**と、スワップが**暗号化されているか**をすばやく確認する方法として、今でも有効です。
+- `sleepimage`は主に**休止状態／セーフスリープ**の調査で引き続き関係しますが、最近のシステムでは一般に保護されているため、信頼できる取得手段ではなく、**確認すべきアーティファクトの入手元**として扱うべきです。
+- 最近の macOS リリースでは、起動ポリシー、SIP の状態、kext の読み込みを制御できない限り、**物理メモリー全体のイメージ取得**よりも**プロセス単位のダンプ**のほうが一般に現実的です。
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [To Allow or Not to get-task-allow: macOS Security Analysis](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
-- [2] [leaks(1) man page](https://keith.github.io/xcode-man-pages/leaks.1.html)
+- [1] [get-task-allow を許可するか否か：macOS セキュリティ分析](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
+- [2] [leaks(1) マニュアルページ](https://keith.github.io/xcode-man-pages/leaks.1.html)
 
 {{#include ../../../banners/hacktricks-training.md}}

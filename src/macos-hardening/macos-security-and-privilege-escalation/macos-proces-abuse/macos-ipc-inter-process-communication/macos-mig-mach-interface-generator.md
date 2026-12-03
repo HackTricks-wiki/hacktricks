@@ -1,31 +1,31 @@
-# macOS MIG - Mach Interface Generator
+# <span class="translation-source-anchor" id="macos-mig---mach-interface-generator"></span>macOS MIG - Machインターフェースジェネレーター
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## 基本情報
+## <span class="translation-source-anchor" id="basic-information"></span>基本情報
 
-MIGは、**Mach IPC**コードの作成プロセスを**簡素化する**ために開発されました。定義に基づいて、サーバーとクライアントが通信するために必要なコードを**生成します**。生成されるコードが読みにくくても、開発者はそれをインポートするだけでよく、コードは以前よりはるかにシンプルになります。<sup>[[1]](#references)</sup>
+MIGは、Mach IPCの**コード作成プロセスを簡素化**するために作られました。基本的には、指定された定義に従ってサーバーとクライアントが通信するために必要なコードを**生成します**。生成されたコードがどれほど見づらくても、開発者はそれをインポートするだけでよく、コードは以前よりずっとシンプルになります。<sup>[[1]](#references)</sup>
 
-定義は、`.defs`拡張子を使用するInterface Definition Language（IDL）で指定します。
+定義は、`.defs`拡張子を使い、インターフェース定義言語（IDL）で記述します。
 
 これらの定義は5つのセクションで構成されます。
 
-- **サブシステム宣言**: `subsystem`キーワードで**名前**と**ID**を指定します。サーバーをカーネル内で実行する場合は、**`KernelServer`**として指定することもできます。<sup>[[4]](#references)</sup>
-- **インクルードとインポート**: MIGはCプリプロセッサを使用するため、インポートを利用できます。また、ユーザーまたはサーバー向けの生成コードには`uimport`と`simport`を使用できます。
-- **型宣言**: データ型を定義できますが、通常は`mach_types.defs`と`std_types.defs`をインポートします。独自の型を定義する場合は、次の構文を使用できます。
-  - \[i`n/out]tran`: 入力メッセージから、または出力メッセージへ変換する必要がある関数
-  - `c[user/server]type`: 別のC型へのマッピング。
-  - `destructor`: 型が解放されるときにこの関数を呼び出します。
-- **操作**: RPCメソッドの定義です。次の5種類があります。
-  - `routine`: 返信を要求する
-  - `simpleroutine`: 返信を要求しない
-  - `procedure`: 返信を要求する
-  - `simpleprocedure`: 返信を要求しない
-  - `function`: 返信を要求する
+- **サブシステム宣言**：キーワード subsystem を使って、**名前**と**ID**を指定します。サーバーをカーネル内で実行する場合は、**`KernelServer`** としてマークすることもできます。<sup>[[4]](#references)</sup>
+- **インクルードとインポート**：MIGはCプリプロセッサーを使用するため、インポートを利用できます。また、ユーザー用またはサーバー用のコードを生成する際に、`uimport`と`simport`を使用できます。
+- **型宣言**：データ型を定義することもできますが、通常は`mach_types.defs`と`std_types.defs`をインポートします。独自の型には、次の構文を使用できます。
+  - \[i`n/out]tran`：受信メッセージから、または送信メッセージへ変換する必要がある関数
+  - `c[user/server]type`：別のC型へのマッピング。
+  - `destructor`：型が解放されるときにこの関数を呼び出します。
+- **操作**：RPCメソッドの定義です。種類は次の5つです。
+  - `routine`：応答を要求します
+  - `simpleroutine`：応答を要求しません
+  - `procedure`：応答を要求します
+  - `simpleprocedure`：応答を要求しません
+  - `function`：応答を要求します
 
-### 例
+### <span class="translation-source-anchor" id="example"></span>例
 
-この場合は非常にシンプルな関数を含む定義ファイルを作成します。
+定義ファイルを作成します。ここでは、非常にシンプルな関数を定義します。
 
 ```cpp:myipc.defs
 subsystem myipc 500; // Arbitrary name and id
@@ -42,21 +42,21 @@ simpleroutine Subtract(
     n2          :  uint32_t);
 ```
 
-最初の**引数はバインドするポート**であり、MIGは（クライアントコードで`mig_get_reply_port()`を呼び出さない限り）**返信ポートを自動的に処理する**ことに注意してください。また、**操作のID**は、指定されたサブシステムIDから始まる連番になります（操作が非推奨になった場合は削除し、そのIDを維持するために`skip`を使用します）。
+最初の**引数はバインドするポート**であり、MIGは**応答ポートを自動的に処理する**点に注意してください（クライアントコードで`mig_get_reply_port()`を呼び出す場合を除く）。また、**操作のID**は、指定されたサブシステムIDから始まる**連番**になります（そのため、操作が非推奨になった場合は削除し、`skip`を使ってそのIDを引き続き使用します）。
 
-次にMIGを使って、互いに通信してSubtract関数を呼び出せるサーバーコードとクライアントコードを生成します。
+次にMIGを使って、互いに通信してSubtract関数を呼び出せるサーバーとクライアントのコードを生成します。
 
 ```bash
 mig -header myipcUser.h -sheader myipcServer.h myipc.defs
 ```
 
-いくつかの新しいファイルが現在のディレクトリに作成されます。
+現在のディレクトリにいくつかの新しいファイルが作成されます。
 
 > [!TIP]
-> システム内でより複雑な例を見つけるには、次を実行します: `mdfind mach_port.defs`\
-> ファイルと同じフォルダから次のコマンドでコンパイルできます: `mig -DLIBSYSCALL_INTERFACE mach_ports.defs`<sup>[[2]](#references)</sup>
+> システム上のより複雑な例は、次のコマンドで見つけられます。`mdfind mach_port.defs`\
+> また、ファイルと同じフォルダから次のコマンドでコンパイルできます。`mig -DLIBSYSCALL_INTERFACE mach_ports.defs`<sup>[[2]](#references)</sup>
 
-**`myipcServer.c`** と **`myipcServer.h`** には、構造体 **`SERVERPREFmyipc_subsystem`** の宣言と定義があります。この構造体は基本的に、受信したメッセージ ID に基づいて呼び出す関数を定義しています（開始番号は 500 に指定しました）。
+**`myipcServer.c`** と **`myipcServer.h`** には、構造体 **`SERVERPREFmyipc_subsystem`** の宣言と定義があります。この構造体は基本的に、受信したメッセージIDに基づいて呼び出す関数を定義します（開始番号として500を指定しました）。
 
 {{#tabs}}
 {{#tab name="myipcServer.c"}}
@@ -97,7 +97,7 @@ extern const struct SERVERPREFmyipc_subsystem {
 {{#endtab}}
 {{#endtabs}}
 
-前述の struct に基づき、関数 **`myipc_server_routine`** は **message ID** を受け取り、呼び出す適切な関数を返します。
+前述の構造体に基づき、関数 **`myipc_server_routine`** は**メッセージID**を受け取り、呼び出す適切な関数を返します。
 
 ```c
 mig_external mig_routine_t myipc_server_routine
@@ -114,11 +114,11 @@ mig_external mig_routine_t myipc_server_routine
 }
 ```
 
-この例では definitions 内に 1 つの関数しか定義していませんが、さらに関数を定義していた場合、それらは **`SERVERPREFmyipc_subsystem`** の配列内に入り、最初の関数には ID **500**、2 番目の関数には ID **501** が割り当てられていたでしょう...
+この例では定義ファイルに関数を1つだけ定義していますが、複数の関数を定義した場合、それらは **`SERVERPREFmyipc_subsystem`** の配列に入り、最初の関数にはID **500**、2番目にはID **501**が割り当てられます。
 
-関数が **reply** を返すことを想定している場合、関数 `mig_internal kern_return_t __MIG_check__Reply__<name>` も存在します。
+関数が**返信**を送信する想定であれば、関数`mig_internal kern_return_t __MIG_check__Reply__<name>`も存在します。
 
-実際、この対応関係は **`myipcServer.h`** の struct **`subsystem_to_name_map_myipc`**（他のファイルでは **`subsystem*to_name_map*\***`）で確認できます。
+実際、この対応関係は **`myipcServer.h`** の構造体 **`subsystem_to_name_map_myipc`**（他のファイルでは **`subsystem*to_name_map*\***`**）で確認できます。
 
 ```c
 #ifndef subsystem_to_name_map_myipc
@@ -127,7 +127,7 @@ mig_external mig_routine_t myipc_server_routine
 #endif
 ```
 
-最後に、サーバーを動作させるためのもう1つの重要な関数が **`myipc_server`** です。この関数は、受信した ID に関連付けられた関数を実際に **呼び出します**:<sup>[[3]](#references)</sup>
+最後に、サーバーを動作させるためのもう1つの重要な関数が **`myipc_server`** です。この関数は、受信したIDに対応する**関数を実際に呼び出します**。<sup>[[3]](#references)</sup>
 
 <pre class="language-c"><code class="lang-c">mig_external boolean_t myipc_server
 	(mach_msg_header_t *InHeadP, mach_msg_header_t *OutHeadP)
@@ -161,9 +161,9 @@ mig_external mig_routine_t myipc_server_routine
 }
 </code></pre>
 
-呼び出す関数を ID で取得している、前述の強調表示された行を確認してください。
+先ほど強調した行を確認してください。IDを使って呼び出す関数にアクセスしています。
 
-以下は、クライアントからサーバーの Subtract 関数を呼び出せる、シンプルな **サーバー** と **クライアント** を作成するコードです。
+以下は、クライアントからサーバーのSubtract関数を呼び出せる、シンプルな**サーバー**と**クライアント**を作成するコードです。
 
 {{#tabs}}
 {{#tab name="myipc_server.c"}}
@@ -231,37 +231,37 @@ int main() {
 {{#endtab}}
 {{#endtabs}}
 
-### The NDR_record
+### <span class="translation-source-anchor" id="the-ndr_record"></span>NDR_record
 
-NDR_record は `libsystem_kernel.dylib` によってエクスポートされる構造体で、MIG が**データをシステムに依存しない形式に変換する**ために使用します。MIG は同一マシン内だけでなく、異なるシステム間で使用されることを想定して設計されているためです。
+NDR_recordは`libsystem_kernel.dylib`によってエクスポートされる構造体で、MIGが**データを変換し、使用するシステムに依存しない形式にする**ためのものです。MIGは、同一マシン内だけでなく、異なるシステム間で使うことを想定して設計されています。
 
-興味深いことに、バイナリの依存関係として `_NDR_record` が見つかった場合（`jtool2 -S <binary> | grep NDR` または `nm`）、そのバイナリは MIG client または Server であることを意味します。
+興味深いことに、バイナリ内で`_NDR_record`が依存関係として見つかった場合（`jtool2 -S <binary> | grep NDR`または`nm`で確認）、そのバイナリはMIGクライアントまたはサーバーであることを意味します。
 
-さらに、**MIG servers** は `__DATA.__const`（macOS kernel では `__CONST.__constdata`、その他の \*OS kernels では `__DATA_CONST.__const`）にディスパッチテーブルを持っています。これは **`jtool2`** でダンプできます。
+さらに、**MIGサーバー**はディスパッチテーブルを`__DATA.__const`（macOSカーネルでは`__CONST.__constdata`、その他の\*OSカーネルでは`__DATA_CONST.__const`）に持っています。これは **`jtool2`** でダンプできます。
 
-また、**MIG clients** は `__NDR_record` を使い、`__mach_msg` で servers にメッセージを送信します。
+一方、**MIGクライアント**は`__NDR_record`を使い、`__mach_msg`でサーバーにメッセージを送信します。
 
-## バイナリ解析
+## <span class="translation-source-anchor" id="binary-analysis"></span>バイナリ解析
 
 ### jtool
 
-現在、多くのバイナリが MIG を使って mach ports を公開しているため、**MIG が使われているかを特定する方法**と、各メッセージ ID で **MIG が実行する関数**を把握しておくと便利です。
+現在、多くのバイナリがMachポートを公開するためにMIGを使っているため、**MIGが使われていること**や、各メッセージIDで**MIGが実行する関数**を特定する方法を知っておくと役立ちます。
 
-[**jtool2 / disarm**](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#disarm-old-jtool2) は Mach-O バイナリから MIG 情報を解析し、メッセージ ID を示すとともに、実行する関数を特定できます。
+[**jtool2 / disarm**](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#disarm-old-jtool2)はMach-OバイナリからMIG情報を解析し、メッセージIDを示すとともに、実行する関数を特定できます。
 
 ```bash
 jtool2 -d __DATA.__const myipc_server | grep MIG
 ```
 
-さらに、MIG関数は実際に呼び出される関数のラッパーです。そのため、逆アセンブル結果を取得して `BL` を検索すれば、実際に呼び出される関数を特定できる場合があります。
+さらに、MIG関数は実際に呼び出される関数を囲むラッパーです。そのため、逆アセンブル結果を取得して`BL`を検索すれば、実際に呼び出される関数を見つけられる場合があります。
 
 ```bash
 jtool2 -d __DATA.__const myipc_server | grep BL
 ```
 
-### Assembly
+### <span class="translation-source-anchor" id="assembly"></span>アセンブリ
 
-受信したメッセージ ID に応じて**適切な関数を呼び出す**関数は `myipc_server` だと前述しました。しかし通常、バイナリのシンボル（関数名）は得られないため、**逆コンパイルするとどのように見えるか**を確認しておくと役立ちます（この関数のコードは公開される関数に依存しないため、常によく似たものになります）。
+先ほど、受信したメッセージIDに応じて**正しい関数を呼び出す**役割を担う関数は`myipc_server`だと説明しました。ただし通常、バイナリのシンボル（関数名）は利用できないため、**逆コンパイルしたときの見た目を確認する**とよいでしょう。この関数のコードは公開される関数に依存しないため、常に非常によく似た形になります。
 
 {{#tabs}}
 {{#tab name="myipc_server decompiled 1"}}
@@ -309,7 +309,7 @@ jtool2 -d __DATA.__const myipc_server | grep BL
 {{#endtab}}
 
 {{#tab name="myipc_server decompiled 2"}}
-こちらは別の無料版 Hopper で逆コンパイルした同じ関数です。
+これは、別のHopper無料版で逆コンパイルした同じ関数です。
 
 <pre class="language-c"><code class="lang-c">int _myipc_server(int arg0, int arg1) {
     r31 = r31 - 0x40;
@@ -385,26 +385,26 @@ jtool2 -d __DATA.__const myipc_server | grep BL
 {{#endtab}}
 {{#endtabs}}
 
-実際に関数 **`0x100004000`** を確認すると、**`routine_descriptor`** 構造体の配列が見つかります。構造体の最初の要素は**関数**が実装されている**アドレス**で、構造体のサイズは **0x28 バイト**です。そのため、0 バイト目から 0x28 バイトごとに 8 バイトを読み取れば、呼び出される**関数のアドレス**を取得できます。
+実際、関数 **`0x100004000`** に移動すると、**`routine_descriptor`** 構造体の配列が見つかります。構造体の最初の要素は、**関数**が実装されている**アドレス**で、**構造体のサイズは0x28バイト**です。そのため、0バイト目から0x28バイトごとに8バイトを取得すると、呼び出される**関数のアドレス**がわかります。
 
 <figure><img src="../../../../images/image (35).png" alt=""><figcaption></figcaption></figure>
 
 <figure><img src="../../../../images/image (36).png" alt=""><figcaption></figcaption></figure>
 
-このデータは[**この Hopper スクリプトを使って**](https://github.com/knightsc/hopper/blob/master/scripts/MIG%20Detect.py)抽出できます。
+このデータは[**このHopperスクリプトを使って**](https://github.com/knightsc/hopper/blob/master/scripts/MIG%20Detect.py)抽出できます。
 
-ステートフルな MIG メッセージシーケンスをシードして fuzz するワークフローについては、[Stateful Mach IPC fuzzing](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#stateful-mach-ipc-fuzzing)を参照してください。
+状態を保持するMIGメッセージシーケンスのシード生成とファジングを行うワークフローについては、[ステートフルMach IPCファジング](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#stateful-mach-ipc-fuzzing)を参照してください。
 
-### Debug
+### <span class="translation-source-anchor" id="debug"></span>デバッグ
 
-MIG が生成するコードは、操作の開始時と終了時にログを生成するため `kernel_debug` も呼び出します。ログは **`trace`** または **`kdv`** を使って確認できます: `kdv all | grep MIG`
+MIGが生成するコードは、操作の開始時と終了時のログを生成するために`kernel_debug`も呼び出します。これらのログは、**`trace`** または **`kdv`** を使って確認できます。`kdv all | grep MIG`
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [bootstrap_cmds — `migcom.tproj`（MIG コンパイラ自体）](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
-- [2] [XNU — `osfmk/mach/mach_port.defs`（MIG サブシステム定義の例）](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)
-- [3] [XNU — `osfmk/mach/message.h`（Mach メッセージヘッダーのレイアウト）](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/message.h)
-- [4] [XNU — `osfmk/mach/task.defs`（task サブシステムの MIG 定義）](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task.defs)
+- [1] [bootstrap_cmds — `migcom.tproj`（MIGコンパイラ本体）](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
+- [2] [XNU — `osfmk/mach/mach_port.defs`（MIGサブシステム定義の例）](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)
+- [3] [XNU — `osfmk/mach/message.h`（Machメッセージヘッダーのレイアウト）](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/message.h)
+- [4] [XNU — `osfmk/mach/task.defs`（taskサブシステムのMIG定義）](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task.defs)
 {{#include ../../../../banners/hacktricks-training.md}}
