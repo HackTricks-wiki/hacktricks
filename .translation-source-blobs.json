@@ -567,6 +567,7 @@
     "src/pentesting-web/file-inclusion/lfi2rce-via-nginx-temp-files.md": "6619b473d00b9f169e4775e12f4d9e747b6b8e95",
     "src/pentesting-web/file-inclusion/lfi2rce-via-php-filters.md": "84ae893001683f9994a8ec06975a6f772a66668c",
     "src/pentesting-web/file-inclusion/lfi2rce-via-phpinfo.md": "4c4a4441ba10e46ec31bb0b151974c831395aea4",
+    "src/pentesting-web/file-upload/README.md": "d38ca6fd583a171bc9b2438c800e0b2d5cb03c3c",
     "src/pentesting-web/formula-csv-doc-latex-ghostscript-injection.md": "153c2b80754be92005f32240ad539222127f4c4a",
     "src/pentesting-web/graphql.md": "fa3eab34700ecde3b40fdf81341cb04416b38a2f",
     "src/pentesting-web/grpc-web-pentest.md": "12e9cb7e830008df7658426c8a94bf761efe900a",
