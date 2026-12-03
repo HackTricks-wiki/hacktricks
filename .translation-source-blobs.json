@@ -19,6 +19,7 @@
     "src/AI/AI-llm-architecture/README.md": "956becdc37915db37ad83c6f640a58cb9d8c73f9",
     "src/AI/README.md": "5ba73e15fa1f03c93306b676f5cf1c201421b9f1",
     "src/SUMMARY.md": "d5ba580646889c6f86c66cfcd1e0c1838922f5ca",
+    "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-__malloc_hook.md": "189b305df5d2c83fd97d4e97555810afd4313df0",
     "src/binary-exploitation/common-binary-protections-and-bypasses/memory-tagging-extension-mte.md": "860e8865a49c3d38531369d0a8c17bd1c42a52e7",
     "src/binary-exploitation/common-binary-protections-and-bypasses/stack-canaries/print-stack-canary.md": "28c3a0f887dfa1a0938b86809588e673a8afc495",
     "src/binary-exploitation/integer-overflow-and-underflow.md": "77b995083875eccbed66af344e0f89bb6bf68c73",
