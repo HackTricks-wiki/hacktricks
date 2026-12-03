@@ -1,10 +1,10 @@
-# Aplikacje macOS — inspekcja, debugowanie i fuzzing
+# <span class="translation-source-anchor" id="macos-apps---inspecting-debugging-and-fuzzing"></span>Aplikacje macOS — inspekcja, debugowanie i fuzzing
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Analiza statyczna
+## <span class="translation-source-anchor" id="static-analysis"></span>Analiza statyczna
 
-### otool & objdump & nm
+### <span class="translation-source-anchor" id="otool--objdump--nm"></span>otool, objdump i nm
 
 ```bash
 otool -L /bin/ls #List dynamically linked libraries
@@ -24,7 +24,7 @@ objdump --disassemble-symbols=_hello --x86-asm-syntax=intel toolsdemo #Disassemb
 nm -m ./tccd # List of symbols
 ```
 
-### Disarm (stary jtool2)
+### <span class="translation-source-anchor" id="disarm-old-jtool2"></span>Disarm (dawniej jtool2)
 
 Możesz [**pobrać disarm stąd**](https://newosxbook.com/tools/disarm.html).
 
@@ -49,7 +49,7 @@ disarm -e "code signature" /bin/ps # Extract code signature of a binary
 ### Codesign / ldid
 
 > [!TIP]
-> **`Codesign`** można znaleźć w **macOS**, a **`ldid`** w **iOS**
+> **`Codesign`** jest dostępny w **macOS** , a **`ldid`** można znaleźć w **iOS**
 
 ```bash
 # Get signer
@@ -81,11 +81,11 @@ ldid -S/tmp/entl.xml <binary>
 ### SuspiciousPackage
 
 [**SuspiciousPackage**](https://mothersruin.com/software/SuspiciousPackage/get.html) to przydatne narzędzie do inspekcji plików **.pkg** (instalatorów) i sprawdzania ich zawartości przed instalacją.\
-Instalatory te zawierają skrypty bash `preinstall` i `postinstall`, które autorzy malware często nadużywają, aby zapewnić malware persistence.
+Te instalatory zawierają skrypty bash `preinstall` i `postinstall`, które autorzy złośliwego oprogramowania często wykorzystują do **utrwalania** **tego** **złośliwego oprogramowania**.
 
 ### hdiutil
 
-To narzędzie **montuje** pliki obrazów dysków Apple (`.dmg`), dzięki czemu można je sprawdzić przed uruchomieniem czegokolwiek:
+To narzędzie **montuje** pliki obrazów dysków Apple (`.dmg`), aby można było je sprawdzić przed uruchomieniem czegokolwiek:
 
 ```bash
 hdiutil attach ~/Downloads/Firefox\ 58.0.2.dmg
@@ -93,37 +93,37 @@ hdiutil attach ~/Downloads/Firefox\ 58.0.2.dmg
 
 Zostanie zamontowany w `/Volumes`
 
-### Spakowane pliki binarne
+### <span class="translation-source-anchor" id="packed-binaries"></span>Spakowane pliki binarne
 
-- Sprawdź, czy mają wysoką entropię
+- Sprawdź entropię — czy jest wysoka
 - Sprawdź ciągi znaków (jeśli prawie nie ma zrozumiałych ciągów, plik jest spakowany)
-- Packer UPX dla macOS tworzy sekcję o nazwie `__XHDR`.
+- Paker UPX dla macOS generuje sekcję o nazwie `__XHDR`.
 
-## Statyczna analiza Objective-C
+## <span class="translation-source-anchor" id="static-objective-c-analysis"></span>Statyczna analiza Objective-C
 
-### Metadane
+### <span class="translation-source-anchor" id="metadata"></span>Metadane
 
 > [!CAUTION]
-> Pamiętaj, że programy napisane w Objective-C **zachowują** deklaracje klas **po** **skompilowaniu** do [plików binarnych Mach-O](../macos-files-folders-and-binaries/universal-binaries-and-mach-o-format.md). Te deklaracje klas **zawierają** nazwy i typy:
+> Pamiętaj, że programy napisane w Objective-C **zachowują** deklaracje klas **po** **skompilowaniu** do [plików binarnych Mach-O](../macos-files-folders-and-binaries/universal-binaries-and-mach-o-format.md). Takie deklaracje klas **zawierają** nazwy i typy:
 
-- Zdefiniowanych interfejsów
-- Metod interfejsów
-- Zmiennych instancji interfejsów
-- Zdefiniowanych protokołów
+- Zdefiniowane interfejsy
+- Metody interfejsów
+- Zmienne instancji interfejsu
+- Zdefiniowane protokoły
 
-Pamiętaj, że te nazwy mogą zostać zaciemnione, aby utrudnić analizę wsteczną pliku binarnego.
+Pamiętaj, że te nazwy mogą zostać zaciemnione, aby utrudnić inżynierię wsteczną pliku binarnego.
 
-### Wywoływanie funkcji
+### <span class="translation-source-anchor" id="function-calling"></span>Wywoływanie funkcji
 
-Gdy w pliku binarnym korzystającym z Objective-C wywoływana jest funkcja, skompilowany kod zamiast wywołać tę funkcję, wywoła **`objc_msgSend`**. To ona wywoła właściwą funkcję:
+Gdy w pliku binarnym korzystającym z Objective-C wywoływana jest funkcja, skompilowany kod zamiast wywoływać tę funkcję, wywołuje **`objc_msgSend`**. Ta z kolei wywołuje właściwą funkcję:
 
-![Metadane — wywoływanie funkcji: Gdy w pliku binarnym korzystającym z Objective-C wywoływana jest funkcja, skompilowany kod zamiast wywołać tę funkcję, wywoła objc msgSend . To ona...](<../../../images/image (305).png>)
+![Metadane — wywoływanie funkcji: Gdy w pliku binarnym korzystającym z Objective-C wywoływana jest funkcja, skompilowany kod zamiast wywoływać tę funkcję, wywołuje objc_msgSend. Ta z kolei wywołuje właściwą funkcję...](<../../../images/image (305).png>)
 
-Ta funkcja przyjmuje następujące parametry:
+Parametry oczekiwane przez tę funkcję to:
 
-- Pierwszy parametr (**self**) to „wskaźnik wskazujący **instancję klasy, która ma otrzymać wiadomość**”. Mówiąc prościej, jest to obiekt, na którym wywoływana jest metoda. Jeśli metoda jest metodą klasy, będzie to instancja obiektu klasy (jako całości), natomiast w przypadku metody instancji `self` będzie wskazywać utworzoną instancję klasy jako obiekt.
-- Drugi parametr (**op**) to „selektor metody obsługującej wiadomość”. Mówiąc prościej, jest to po prostu **nazwa metody**.
-- Pozostałe parametry to wymagane przez metodę (**op**) **wartości**.
+- Pierwszy parametr (**self**) to „wskaźnik wskazujący na **instancję klasy, która ma otrzymać komunikat**”. Mówiąc prościej, jest to obiekt, na którym wywoływana jest metoda. Jeśli metoda jest metodą klasową, będzie to instancja obiektu klasy (jako całości), natomiast w przypadku metody instancji self będzie wskazywać na utworzoną instancję klasy jako obiekt.
+- Drugi parametr (**op**) to „selektor metody obsługującej komunikat”. Mówiąc prościej, jest to po prostu **nazwa metody.**
+- Pozostałe parametry to wszelkie **wartości wymagane przez metodę** (op).
 
 Zobacz, jak łatwo **uzyskać te informacje za pomocą `lldb` w ARM64** na tej stronie:
 
@@ -134,29 +134,29 @@ arm64-basic-assembly.md
 
 x64:
 
-| **Argument**         | **Rejestr**                                                      | **(dla) objc_msgSend**                               |
-| -------------------- | ---------------------------------------------------------------- | ---------------------------------------------------- |
-| **1. argument**      | **rdi**                                                          | **self: obiekt, na którym wywoływana jest metoda**   |
-| **2. argument**      | **rsi**                                                          | **op: nazwa metody**                                 |
-| **3. argument**      | **rdx**                                                          | **1. argument metody**                               |
-| **4. argument**      | **rcx**                                                          | **2. argument metody**                               |
-| **5. argument**      | **r8**                                                           | **3. argument metody**                               |
-| **6. argument**      | **r9**                                                           | **4. argument metody**                               |
-| **7. i kolejne**     | <p><strong>rsp+</strong><br><strong>(na stosie)</strong></p>     | **5. i kolejne argumenty metody**                    |
+| **Argument**      | **Rejestr**                                                    | **(dla) objc_msgSend**                                 |
+| ----------------- | --------------------------------------------------------------- | ------------------------------------------------------ |
+| **1. argument**  | **rdi**                                                         | **self: obiekt, na którym wywoływana jest metoda** |
+| **2. argument**  | **rsi**                                                         | **op: nazwa metody**                             |
+| **3. argument**  | **rdx**                                                         | **1. argument metody**                         |
+| **4. argument**  | **rcx**                                                         | **2. argument metody**                         |
+| **5. argument**  | **r8**                                                          | **3. argument metody**                         |
+| **6. argument**  | **r9**                                                          | **4. argument metody**                         |
+| **7. i kolejne argumenty** | <p><strong>rsp+</strong><br><strong>(na stosie)</strong></p> | **5. i kolejne argumenty metody**                        |
 
-### Zrzut metadanych ObjectiveC
+### <span class="translation-source-anchor" id="dump-objectivec-metadata"></span>Zrzut metadanych Objective-C
 
 ### Dynadump
 
-[**Dynadump**](https://github.com/DerekSelander/dynadump) to narzędzie do class-dumpowania plików binarnych Objective-C. Opis w GitHubie wspomina o dylibach, ale narzędzie działa również z plikami wykonywalnymi.
+[**Dynadump**](https://github.com/DerekSelander/dynadump) to narzędzie do zrzucania klas z plików binarnych Objective-C. Dokumentacja na GitHubie wspomina o bibliotekach dynamicznych, ale narzędzie działa również z plikami wykonywalnymi.
 
 ```bash
 ./dynadump dump /path/to/bin
 ```
 
-W chwili pisania jest to rozwiązanie, które działa najlepiej.
+W chwili pisania tego tekstu jest to **obecnie najlepsze działające narzędzie**.
 
-#### Standardowe narzędzia
+#### <span class="translation-source-anchor" id="regular-tools"></span>Standardowe narzędzia
 
 ```bash
 nm --dyldinfo-only /path/to/bin
@@ -166,13 +166,13 @@ objdump --macho --objc-meta-data /path/to/bin
 
 #### class-dump
 
-[**class-dump**](https://github.com/nygard/class-dump/) to oryginalne narzędzie do generowania deklaracji klas, kategorii i protokołów w kodzie sformatowanym w Objective-C.
+[**class-dump**](https://github.com/nygard/class-dump/) to oryginalne narzędzie generujące deklaracje klas, kategorii i protokołów w kodzie sformatowanym dla Objective-C.
 
 Jest stare i nie jest utrzymywane, więc prawdopodobnie nie będzie działać poprawnie.
 
 #### ICDump
 
-[**iCDump**](https://github.com/romainthomas/iCDump) to nowoczesne, wieloplatformowe narzędzie do zrzucania klas Objective-C. W porównaniu z istniejącymi narzędziami iCDump może działać niezależnie od ekosystemu Apple i udostępnia powiązania z Pythonem.
+[**iCDump**](https://github.com/romainthomas/iCDump) to nowoczesne, wieloplatformowe narzędzie do zrzucania klas Objective-C. W porównaniu z istniejącymi narzędziami iCDump działa niezależnie od ekosystemu Apple i udostępnia powiązania z Pythonem.
 
 ```python
 import icdump
@@ -181,11 +181,11 @@ metadata = icdump.objc.parse("/path/to/bin")
 print(metadata.to_decl())
 ```
 
-## Statyczna analiza Swift
+## <span class="translation-source-anchor" id="static-swift-analysis"></span>Statyczna analiza Swift
 
-W przypadku plików binarnych Swift, ze względu na zgodność z Objective-C, czasami można wyodrębnić deklaracje za pomocą [class-dump](https://github.com/nygard/class-dump/), ale nie zawsze.
+W przypadku plików binarnych Swift, dzięki kompatybilności z Objective-C, czasami można wyodrębnić deklaracje za pomocą [class-dump](https://github.com/nygard/class-dump/), ale nie zawsze.
 
-Za pomocą poleceń **`jtool -l`** lub **`otool -l`** można znaleźć kilka sekcji, których nazwy zaczynają się od prefiksu **`__swift5`**:
+Za pomocą wierszy poleceń **`jtool -l`** lub **`otool -l`** można znaleźć kilka sekcji zaczynających się od prefiksu **`__swift5`** :
 
 ```bash
 jtool2 -l /Applications/Stocks.app/Contents/MacOS/Stocks
@@ -201,7 +201,7 @@ LC 01: LC_SEGMENT_64              Mem: 0x100000000-0x100028000    __TEXT
 
 Więcej informacji o [**informacjach przechowywanych w tych sekcjach znajdziesz w tym wpisie na blogu**](https://knight.sc/reverse%20engineering/2019/07/17/swift-metadata.html).<sup>[[5]](#references)</sup>
 
-Ponadto **pliki binarne Swift mogą zawierać symbole** (na przykład biblioteki muszą przechowywać symbole, aby można było wywoływać ich funkcje). **Symbole zwykle zawierają informacje o nazwie funkcji** i jej atrybutach, zapisane w nieczytelny sposób, dlatego są bardzo przydatne. Istnieją też **„demanglery”**, które potrafią odtworzyć oryginalną nazwę:
+Ponadto **pliki binarne Swift mogą zawierać symbole** (na przykład biblioteki muszą przechowywać symbole, aby można było wywoływać ich funkcje). **Symbole zazwyczaj zawierają informacje o nazwie funkcji** i atrybutach w nieczytelnej postaci, dlatego są bardzo przydatne; istnieją „**demanglery”,** które potrafią odtworzyć oryginalną nazwę:
 
 ```bash
 # Ghidra plugin
@@ -211,85 +211,85 @@ https://github.com/ghidraninja/ghidra_scripts/blob/master/swift_demangler.py
 swift demangle
 ```
 
-## Analiza dynamiczna
+## <span class="translation-source-anchor" id="dynamic-analysis"></span>Analiza dynamiczna
 
 > [!WARNING]
-> **Nie wyłączaj SIP jako domyślnego kroku debugowania.** Wersje deweloperskie z `com.apple.security.get-task-allow` można debugować przy włączonym SIP. Przed użyciem LLDB sprawdź cel poleceniem `codesign -d --entitlements :- /path/to/binary`. Samo uprawnienie debuggera nie zapewnia dostępu do celów chronionych przez SIP.<sup>[[15]](#references)</sup>
+> **Nie wyłączaj SIP jako domyślnego kroku debugowania.** Wersje deweloperskie z uprawnieniem `com.apple.security.get-task-allow` można debugować przy włączonym SIP. Przed użyciem LLDB sprawdź cel poleceniem `codesign -d --entitlements :- /path/to/binary`. Samo uprawnienie debuggera nie zapewnia dostępu do celów chronionych przez SIP.<sup>[[15]](#references)</sup>
 >
-> Dystrybuowana aplikacja z hardened runtime zwykle nie zawiera `get-task-allow` i blokuje podłączanie debuggera. Jeśli to możliwe, użyj dostarczonej przez dewelopera wersji debugowej; ponowne podpisanie kopii tymczasowej może zmienić badane zachowanie. Jeśli chroniony cel wymaga wyłączenia SIP, użyj dedykowanego komputera testowego lub maszyny wirtualnej, a nie komputera, na którym polegasz.<sup>[[16]](#references)</sup>
+> Dystrybuowana aplikacja z zaostrzonymi zabezpieczeniami środowiska uruchomieniowego zwykle nie zawiera `get-task-allow` i blokuje dołączenie debuggera. Jeśli to możliwe, użyj dostarczonej przez dewelopera wersji debugowej; ponowne podpisanie kopii przeznaczonej do testów może zmienić badane zachowanie. Jeśli chroniony cel wymaga wyłączenia SIP, użyj dedykowanego komputera testowego lub maszyny wirtualnej, a nie komputera, na którym polegasz.<sup>[[16]](#references)</sup>
 >
 > Wcześniejsze wskazówki dotyczące chronionego celu w odizolowanym środowisku testowym wymieniały następujące alternatywy:
 >
-> Pamiętaj, że aby debugować pliki binarne, SIP musi być wyłączony (`csrutil disable` lub `csrutil enable --without debug`), albo należy skopiować pliki binarne do folderu tymczasowego i usunąć ich podpis poleceniem `codesign --remove-signature <binary-path>`, albo zezwolić na debugowanie pliku binarnego (możesz użyć [tego skryptu](https://gist.github.com/carlospolop/a66b8d72bb8f43913c4b5ae45672578b))
+> Pamiętaj, że aby debugować pliki binarne, trzeba wyłączyć SIP (`csrutil disable` lub `csrutil enable --without debug`) albo skopiować pliki binarne do folderu tymczasowego i usunąć podpis za pomocą `codesign --remove-signature <binary-path>` albo zezwolić na debugowanie pliku binarnego (możesz użyć [tego skryptu](https://gist.github.com/carlospolop/a66b8d72bb8f43913c4b5ae45672578b))
 >
-> Nie jest to ogólny wymóg dotyczący SIP: w miarę możliwości używaj wersji debugowej i pamiętaj, że skopiowanie pliku lub zmiana jego podpisu może wpłynąć na badane zachowanie.
+> Nie jest to ogólny wymóg dotyczący SIP: w miarę możliwości wybieraj wersję debugową i pamiętaj, że kopiowanie lub zmiana podpisu może wpłynąć na badane zachowanie.
 
 > [!WARNING]
-> Pamiętaj, że aby **instrumentować pliki binarne systemu** (takie jak `cloudconfigurationd`) w macOS, **SIP musi być wyłączony** (samo usunięcie podpisu nie wystarczy).
+> Pamiętaj, że aby **instrumentować binarne pliki systemowe** (takie jak `cloudconfigurationd`) w systemie macOS, **SIP musi być wyłączony** (samo usunięcie podpisu nie wystarczy).
 
-### APIs
+### <span class="translation-source-anchor" id="apis"></span>Interfejsy API
 
-macOS udostępnia kilka interesujących APIs, które dostarczają informacji o procesach:
+macOS udostępnia kilka interesujących interfejsów API, które dostarczają informacji o procesach:
 
-- `proc_info`: To główne API, dostarczające wielu informacji o każdym procesie. Aby uzyskać informacje o innych procesach, musisz mieć uprawnienia roota, ale nie potrzebujesz specjalnych uprawnień ani portów mach.
+- `proc_info`: To główne źródło wielu informacji o każdym procesie. Aby uzyskać informacje o innych procesach, musisz mieć uprawnienia roota, ale nie potrzebujesz specjalnych uprawnień ani portów Mach.
 - `libsysmon.dylib`: Udostępnia informacje o procesach za pośrednictwem funkcji XPC, ale wywołujący muszą mieć uprawnienie `com.apple.sysmond.client`.
 
-### Stackshot i microstackshots
+### <span class="translation-source-anchor" id="stackshot--microstackshots"></span>Stackshoty i mikroskopy
 
-**Stackshotting** to technika służąca do przechwytywania stanu procesów, w tym stosów wywołań wszystkich uruchomionych wątków. Jest szczególnie przydatna podczas debugowania, analizy wydajności i badania zachowania systemu w określonym momencie. W systemach iOS i macOS stackshotting można przeprowadzać za pomocą różnych narzędzi i metod, takich jak **`sample`** i **`spindump`**.
+**Wykonywanie stackshotów** to technika służąca do przechwytywania stanu procesów, w tym stosów wywołań wszystkich uruchomionych wątków. Jest to szczególnie przydatne podczas debugowania, analizy wydajności i poznawania zachowania systemu w określonym momencie. W systemach iOS i macOS stackshoty można wykonywać za pomocą różnych narzędzi i metod, takich jak **`sample`** i **`spindump`**.
 
 ### Sysdiagnose
 
-To narzędzie (`/usr/bini/ysdiagnose`) zbiera wiele informacji z komputera, wykonując dziesiątki różnych poleceń, takich jak `ps`, `zprint`...
+To narzędzie (`/usr/bini/ysdiagnose`) zasadniczo zbiera wiele informacji z komputera, wykonując dziesiątki różnych poleceń, takich jak `ps`, `zprint`...
 
-Należy je uruchamiać jako **root**, a daemon `/usr/libexec/sysdiagnosed` ma bardzo interesujące uprawnienia, takie jak `com.apple.system-task-ports` i `get-task-allow`.
+Należy je uruchamiać jako **root** , a demon `/usr/libexec/sysdiagnosed` ma bardzo interesujące uprawnienia, takie jak `com.apple.system-task-ports` i `get-task-allow`.
 
-Jego plik plist znajduje się w `/System/Library/LaunchDaemons/com.apple.sysdiagnose.plist` i deklaruje 3 MachServices:
+Jego plik plist znajduje się w `/System/Library/LaunchDaemons/com.apple.sysdiagnose.plist`, gdzie zadeklarowano 3 usługi MachServices:
 
 - `com.apple.sysdiagnose.CacheDelete`: Usuwa stare archiwa z /var/rmp
-- `com.apple.sysdiagnose.kernel.ipc`: Port specjalny 23 (kernel)
+- `com.apple.sysdiagnose.kernel.ipc`: Port specjalny 23 (jądro)
 - `com.apple.sysdiagnose.service.xpc`: Interfejs w trybie użytkownika za pośrednictwem klasy Obj-C `Libsysdiagnose`. Można przekazać trzy argumenty w słowniku (`compress`, `display`, `run`)
 
-### Unified Logs
+### <span class="translation-source-anchor" id="unified-logs"></span>Dzienniki zunifikowane
 
-macOS generuje obszerne logi, które są przydatne podczas analizy zachowania aplikacji.
+macOS generuje obszerne dzienniki, które są przydatne podczas analizy działania aplikacji.
 
-Niektóre pola logów zawierają tag `<private>`, aby ukryć informacje pozwalające zidentyfikować użytkownika lub urządzenie. Starsze instrukcje czasami opisywały instalację certyfikatu w celu ujawnienia tych pól; obecne wskazówki dotyczące debugowania zalecają zamiast tego użycie jawnie określonego profilu konfiguracyjnego z `Enable-Private-Data` albo ustawienia `OSLogPreferences` dla poszczególnych aplikacji. Działanie może się różnić w zależności od podsystemu i wersji macOS. Omówienie starszego rozwiązania z certyfikatem lub profilem pozostawiono w materiałach referencyjnych. <sup>[[8]](#references)</sup><sup>[[9]](#references)</sup>
+Niektóre pola dziennika zawierają znacznik `<private>`, aby ukryć informacje umożliwiające identyfikację użytkownika lub urządzenia. Starsze instrukcje czasami opisują instalację certyfikatu w celu ujawnienia tych pól; aktualne wskazówki dotyczące debugowania zalecają zamiast tego jawnie ograniczony profil konfiguracji z ustawieniem `Enable-Private-Data` lub ustawienie `OSLogPreferences` dla poszczególnych aplikacji, a zachowanie może się różnić w zależności od podsystemu i wydania macOS. Omówienie starszych certyfikatów i profili zachowano w materiałach źródłowych. <sup>[[8]](#references)</sup><sup>[[9]](#references)</sup>
 
 ### Hopper
 
-#### Lewy panel
+#### <span class="translation-source-anchor" id="left-panel"></span>Lewy panel
 
-W lewym panelu programu Hopper można zobaczyć symbole (**Labels**) pliku binarnego, listę procedur i funkcji (**Proc**) oraz ciągi znaków (**Str**). Nie są to wszystkie ciągi znaków, a jedynie te zdefiniowane w różnych częściach pliku Mac-O (takich jak _cstring lub `objc_methname`).
+W lewym panelu Hoppera można zobaczyć symbole (**etykiety**) pliku binarnego, listę procedur i funkcji (**Proc**) oraz ciągi znaków (**Str**). Nie są to wszystkie ciągi znaków, a jedynie te zdefiniowane w różnych częściach pliku Mach-O (takie jak _cstring lub_ `objc_methname`).
 
-#### Środkowy panel
+#### <span class="translation-source-anchor" id="middle-panel"></span>Środkowy panel
 
-W środkowym panelu widoczny jest **zdeasemblowany kod**. Można go wyświetlić jako surowy kod asemblera, **graf**, kod **zdekompilowany** lub kod **binarny**, klikając odpowiednią ikonę:
+W środkowym panelu widać **zdeasemblowany kod**. Można go wyświetlić jako **surowy** listing, **graf**, **kod zdekompilowany** lub **kod binarny** , klikając odpowiednią ikonę:
 
 <figure><img src="../../../images/image (343).png" alt=""><figcaption></figcaption></figure>
 
-Klikając prawym przyciskiem myszy obiekt kodu, można wyświetlić **referencje do tego obiektu i z niego** albo zmienić jego nazwę (nie działa to w zdekompilowanym pseudokodzie):
+Klikając prawym przyciskiem myszy obiekt kodu, można wyświetlić **odwołania do tego obiektu i z niego** lub zmienić jego nazwę (nie działa to w zdekompilowanym pseudokodzie):
 
 <figure><img src="../../../images/image (1117).png" alt=""><figcaption></figcaption></figure>
 
-Ponadto, w **dolnej części środkowego panelu można wpisywać polecenia Python**.
+Ponadto **w dolnej części środkowego panelu można wpisywać polecenia Pythona**.
 
-#### Prawy panel
+#### <span class="translation-source-anchor" id="right-panel"></span>Prawy panel
 
-W prawym panelu można zobaczyć przydatne informacje, takie jak **historia nawigacji** (dzięki niej wiadomo, jak dotarło się do bieżącego miejsca), **graf wywołań**, który pokazuje wszystkie **funkcje wywołujące daną funkcję** oraz wszystkie funkcje **wywoływane przez daną funkcję**, a także informacje o **zmiennych lokalnych**.
+W prawym panelu można znaleźć przydatne informacje, takie jak **historia nawigacji** (dzięki niej wiadomo, jak dotarło się do bieżącego miejsca), **graf wywołań**, na którym widać wszystkie **funkcje wywołujące tę funkcję** oraz wszystkie funkcje **wywoływane przez tę funkcję**, a także informacje o **zmiennych lokalnych** .
 
 ### dtrace
 
-Umożliwia użytkownikom dostęp do aplikacji na niezwykle **niskim poziomie** oraz pozwala **śledzić** **programy**, a nawet zmieniać przebieg ich wykonywania. Dtrace używa **probes**, które są **rozmieszczone w kernelu** w miejscach takich jak początek i koniec wywołań systemowych.
+Umożliwia użytkownikom dostęp do aplikacji na niezwykle **niskim poziomie** i pozwala **śledzić** **programy** , a nawet zmieniać przebieg ich wykonania. Dtrace korzysta z **sond** , które są **umieszczone w całym jądrze** w takich miejscach jak początek i koniec wywołań systemowych.
 
-DTrace używa funkcji **`dtrace_probe_create`** do utworzenia probe dla każdego wywołania systemowego. Probe te mogą być uruchamiane w **punkcie wejścia i wyjścia każdego wywołania systemowego**. Komunikacja z DTrace odbywa się przez /dev/dtrace, który jest dostępny tylko dla użytkownika root.<sup>[[1]](#references)</sup>
+DTrace używa funkcji **`dtrace_probe_create`** do utworzenia sondy dla każdego wywołania systemowego. Sondy te można aktywować w **punkcie wejścia i wyjścia każdego wywołania systemowego**. Interakcja z DTrace odbywa się za pośrednictwem /dev/dtrace, dostępnego wyłącznie dla użytkownika root.<sup>[[1]](#references)</sup>
 
 > [!TIP]
 > Aby włączyć Dtrace bez całkowitego wyłączania ochrony SIP, możesz uruchomić w trybie odzyskiwania: `csrutil enable --without dtrace`
 >
-> Możesz też użyć **`dtrace`** lub **`dtruss`** do plików binarnych, **które zostały przez Ciebie skompilowane**.
+> Możesz też użyć **`dtrace`** lub **`dtruss`** na plikach binarnych, które **zostały skompilowane przez Ciebie**.
 
-Dostępne probe dtrace można wyświetlić za pomocą:
+Dostępne sondy dtrace można wyświetlić poleceniem:
 
 ```bash
 dtrace -l | head
@@ -301,17 +301,17 @@ dtrace -l | head
    44    profile                                                     profile-199
 ```
 
-Nazwa probe składa się z czterech części: provider, module, function i name (`fbt:mach_kernel:ptrace:entry`). Jeśli nie określisz którejś części nazwy, Dtrace zastosuje w jej miejsce wildcard.
+Nazwa sondy składa się z czterech części: dostawcy, modułu, funkcji i nazwy (`fbt:mach_kernel:ptrace:entry`). Jeśli nie podasz którejś części nazwy, Dtrace zastosuje w jej miejsce symbol wieloznaczny.
 
-Aby skonfigurować DTrace tak, by aktywował probes i określał działania wykonywane po ich uruchomieniu, musimy użyć języka D.
+Aby skonfigurować DTrace do aktywowania sond i określić działania wykonywane po ich aktywacji, musimy użyć języka D.
 
-Bardziej szczegółowe wyjaśnienie i więcej przykładów znajdziesz na stronie [https://illumos.org/books/dtrace/chp-intro.html](https://illumos.org/books/dtrace/chp-intro.html)
+Bardziej szczegółowe wyjaśnienie i więcej przykładów można znaleźć w [https://illumos.org/books/dtrace/chp-intro.html](https://illumos.org/books/dtrace/chp-intro.html)
 
-#### Przykłady
+#### <span class="translation-source-anchor" id="examples"></span>Przykłady
 
-Uruchom `man -k dtrace`, aby wyświetlić **dostępne skrypty DTrace**. Przykład: `sudo dtruss -n binary`
+Uruchom `man -k dtrace`, aby wyświetlić listę **dostępnych skryptów DTrace**. Przykład: `sudo dtruss -n binary`
 
-- W linii
+- Wiersz poleceń
 
 ```bash
 #Count the number of syscalls of each running process
@@ -367,33 +367,33 @@ dtruss -c -p 1000 #get syscalls of PID 1000
 
 ### kdebug
 
-To mechanizm śledzenia jądra. Udokumentowane kody można znaleźć w **`/usr/share/misc/trace.codes`**.
+To mechanizm śledzenia działania jądra. Udokumentowane kody można znaleźć w **`/usr/share/misc/trace.codes`**.
 
 Narzędzia takie jak `latency`, `sc_usage`, `fs_usage` i `trace` korzystają z niego wewnętrznie.
 
-Do komunikacji z `kdebug` używa się `sysctl` w przestrzeni nazw `kern.kdebug`. MIB-y, których należy użyć, można znaleźć w `sys/sysctl.h`, a ich implementacje w funkcjach znajdują się w `bsd/kern/kdebug.c`.
+Do komunikacji z `kdebug` używa się `sysctl` za pośrednictwem przestrzeni nazw `kern.kdebug`, a identyfikatory MIB, których należy użyć, można znaleźć w `sys/sysctl.h`; implementacje funkcji znajdują się w `bsd/kern/kdebug.c`.
 
 Aby komunikować się z kdebug za pomocą własnego klienta, zwykle wykonuje się następujące kroki:
 
 - Usuń istniejące ustawienia za pomocą KERN_KDSETREMOVE
 - Ustaw śledzenie za pomocą KERN_KDSETBUF i KERN_KDSETUP
 - Użyj KERN_KDGETBUF, aby uzyskać liczbę wpisów bufora
-- Pobierz własnego klienta ze śledzenia za pomocą KERN_KDPINDEX
+- Usuń własnego klienta ze śledzenia za pomocą KERN_KDPINDEX
 - Włącz śledzenie za pomocą KERN_KDENABLE
 - Odczytaj bufor, wywołując KERN_KDREADTR
 - Aby dopasować każdy wątek do jego procesu, wywołaj KERN_KDTHRMAP.
 
-Aby uzyskać te informacje, można użyć narzędzia Apple **`trace`** lub własnego narzędzia [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html)**.
+Aby uzyskać te informacje, można użyć narzędzia Apple **`trace`** lub niestandardowego narzędzia [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html).
 
-**Pamiętaj, że z kdebug może korzystać tylko jeden klient naraz.** Oznacza to, że w danym momencie może działać tylko jedno narzędzie korzystające z k-debug.
+**Pamiętaj, że Kdebug jest dostępny tylko dla jednego użytkownika naraz.** Dlatego w danym momencie można uruchomić tylko jedno narzędzie korzystające z k-debug.
 
 ### ktrace
 
-API `ktrace_*` pochodzi z `libktrace.dylib`, która opakowuje API `Kdebug`. Klient może więc po prostu wywołać `ktrace_session_create` i `ktrace_events_[single/class]`, aby ustawić callbacki dla określonych kodów, a następnie uruchomić je za pomocą `ktrace_start`.
+Interfejsy API `ktrace_*` pochodzą z biblioteki `libktrace.dylib`, która opakowuje interfejsy `Kdebug`. Klient może więc po prostu wywołać `ktrace_session_create` oraz `ktrace_events_[single/class]`, aby ustawić wywołania zwrotne dla określonych kodów, a następnie uruchomić sesję za pomocą `ktrace_start`.
 
-Możesz używać tego narzędzia nawet przy **aktywowanym SIP**.
+Można używać tego narzędzia nawet przy **aktywnej funkcji SIP**.
 
-Jako klienta możesz użyć narzędzia `ktrace`:
+Jako klientów można użyć narzędzia `ktrace`:
 
 ```bash
 ktrace trace -s -S -t c -c ls | grep "ls("
@@ -403,22 +403,22 @@ Lub `tailspin`.
 
 ### kperf
 
-Służy do profilowania na poziomie jądra i jest zbudowane z użyciem wywołań `Kdebug`.
+Służy do profilowania na poziomie jądra i jest zbudowane z użyciem wywołań zwrotnych `Kdebug`.
 
-Zasadniczo sprawdzana jest zmienna globalna `kernel_debug_active`, a gdy jest ustawiona, wywołuje `kperf_kdebug_handler` z kodem `Kdebug` i adresem ramki jądra, która wywołuje tę funkcję. Jeśli kod `Kdebug` pasuje do jednego z wybranych kodów, uruchamiane są skonfigurowane „actions” w postaci bitmapy (dostępne opcje znajdziesz w `osfmk/kperf/action.h`).
+Zasadniczo sprawdzana jest zmienna globalna `kernel_debug_active`. Jeśli jest ustawiona, wywołuje ona `kperf_kdebug_handler` z kodem `Kdebug` i adresem wywołującej ramki jądra. Jeśli kod `Kdebug` pasuje do jednego z wybranych kodów, pobierane są skonfigurowane „działania” w postaci mapy bitowej (dostępne opcje opisano w pliku `osfmk/kperf/action.h`).
 
-Kperf ma również tabelę MIB sysctl: (jako root) `sysctl kperf`. Kod ten znajduje się w `osfmk/kperf/kperfbsd.c`.
+Kperf ma również tabelę MIB sysctl: (jako root) `sysctl kperf`. Kod można znaleźć w pliku `osfmk/kperf/kperfbsd.c`.
 
-Ponadto część funkcjonalności Kperf znajduje się w `kpc`, które udostępnia informacje o licznikach wydajności maszyny.
+Ponadto podzbiór funkcji Kperf znajduje się w `kpc`, który udostępnia informacje o sprzętowych licznikach wydajności.
 
 ### ProcessMonitor
 
-[**ProcessMonitor**](https://objective-see.com/products/utilities.html#ProcessMonitor) to bardzo przydatne narzędzie do sprawdzania działań związanych z procesami, które wykonuje dany proces (na przykład do monitorowania, jakie nowe procesy tworzy).
+[**ProcessMonitor**](https://objective-see.com/products/utilities.html#ProcessMonitor) to bardzo przydatne narzędzie do sprawdzania działań związanych z procesami, które wykonuje dany proces (na przykład do monitorowania nowych procesów tworzonych przez dany proces).
 
 ### SpriteTree
 
 [**SpriteTree**](https://themittenmac.com/tools/) to narzędzie wyświetlające relacje między procesami.\
-Musisz monitorować swojego Maca poleceniem takim jak **`sudo eslogger fork exec rename create > cap.json`** (terminal, z którego je uruchamiasz, wymaga FDA). Następnie możesz wczytać plik JSON do tego narzędzia, aby wyświetlić wszystkie relacje:
+Należy monitorować komputer Mac za pomocą polecenia takiego jak **`sudo eslogger fork exec rename create > cap.json`** (terminal, z którego jest ono uruchamiane, wymaga pełnego dostępu do dysku FDA). Następnie można wczytać plik JSON do tego narzędzia, aby wyświetlić wszystkie relacje:
 
 <figure><img src="../../../images/image (1182).png" alt="" width="375"><figcaption></figcaption></figure>
 
@@ -428,13 +428,13 @@ Musisz monitorować swojego Maca poleceniem takim jak **`sudo eslogger fork exec
 
 ### Crescendo
 
-[**Crescendo**](https://github.com/SuprHackerSteve/Crescendo) to narzędzie GUI o wyglądzie znanym użytkownikom Windows z Microsoft Sysinternal’s _Procmon_. Umożliwia rozpoczęcie i zatrzymanie rejestrowania różnych typów zdarzeń, filtrowanie tych zdarzeń według kategorii, takich jak pliki, procesy, sieć itp., oraz zapisywanie zarejestrowanych zdarzeń w formacie JSON.
+[**Crescendo**](https://github.com/SuprHackerSteve/Crescendo) to narzędzie GUI o wyglądzie i sposobie działania znanym użytkownikom systemu Windows z programu _Procmon_ firmy Microsoft Sysinternals. To narzędzie umożliwia rozpoczynanie i zatrzymywanie rejestrowania różnych typów zdarzeń, filtrowanie ich według kategorii, takich jak pliki, procesy, sieć itp., a także zapisywanie zarejestrowanych zdarzeń w formacie JSON.
 
 ### Apple Instruments
 
-[**Apple Instruments**](https://developer.apple.com/library/archive/documentation/Performance/Conceptual/CellularBestPractices/Appendix/Appendix.html) jest częścią narzędzi deweloperskich Xcode. Służy do monitorowania wydajności aplikacji, identyfikowania memory leaks i śledzenia aktywności systemu plików.
+[**Apple Instruments**](https://developer.apple.com/library/archive/documentation/Performance/Conceptual/CellularBestPractices/Appendix/Appendix.html) jest częścią narzędzi deweloperskich Xcode — służy do monitorowania wydajności aplikacji, wykrywania wycieków pamięci i śledzenia aktywności systemu plików.
 
-![Crescendo - Apple Instruments: Apple Instruments jest częścią narzędzi deweloperskich Xcode. Służy do monitorowania wydajności aplikacji, identyfikowania memory leaks i śledzenia aktywności systemu plików](<../../../images/image (1138).png>)
+![Crescendo — Apple Instruments: Apple Instruments jest częścią narzędzi deweloperskich Xcode — służy do monitorowania wydajności aplikacji, wykrywania wycieków pamięci i śledzenia aktywności systemu plików](<../../../images/image (1138).png>)
 
 ### fs_usage
 
@@ -447,14 +447,14 @@ fs_usage -w -f network curl #This tracks network actions
 
 ### TaskExplorer
 
-[**TaskExplorer**](https://objective-see.com/products/taskexplorer.html) przydaje się do sprawdzania **bibliotek** używanych przez plik binarny, **plików**, z których korzysta, oraz połączeń **sieciowych**.\
-Sprawdza też procesy plików binarnych w **VirusTotal** i wyświetla informacje o pliku binarnym.
+[**Taskexplorer**](https://objective-see.com/products/taskexplorer.html) przydaje się do sprawdzania **bibliotek** używanych przez plik binarny, **plików** , z których korzysta, oraz połączeń **sieciowych** .\
+Sprawdza również procesy pliku binarnego w **VirusTotal** i wyświetla informacje o tym pliku.
 
 ## PT_DENY_ATTACH <a href="#page-title" id="page-title"></a>
 
-W [**tym wpisie na blogu**](https://knight.sc/debugging/2019/06/03/debugging-apple-binaries-that-use-pt-deny-attach.html) znajdziesz przykład, jak przeprowadzić **debug działającego demona**, który używał **`PT_DENY_ATTACH`**, aby uniemożliwić debugowanie nawet po wyłączeniu SIP.<sup>[[6]](#references)</sup>
+W [**tym wpisie na blogu**](https://knight.sc/debugging/2019/06/03/debugging-apple-binaries-that-use-pt-deny-attach.html) znajdziesz przykład **debugowania działającego demona** , który używał **`PT_DENY_ATTACH`** , aby uniemożliwić debugowanie, nawet gdy SIP był wyłączony.<sup>[[6]](#references)</sup>
 
-`PT_DENY_ATTACH` to specyficzne dla Darwin żądanie `ptrace(2)` o wartości **31** (`0x1f`); pozostałe argumenty są ignorowane. Proces może wywołać je bezpośrednio, bez forka, aby uniemożliwić późniejsze śledzenie przez proces nadrzędny.<sup>[[10]](#references)[[12]](#references)</sup>
+`PT_DENY_ATTACH` to specyficzne dla Darwina żądanie `ptrace(2)` o wartości **31** (`0x1f`); pozostałe argumenty są ignorowane. Proces może wywołać je bezpośrednio, bez forkowania, aby uniemożliwić późniejsze śledzenie przez proces nadrzędny.<sup>[[10]](#references)[[12]](#references)</sup>
 
 ```c
 #include <sys/ptrace.h>
@@ -464,14 +464,14 @@ if (ptrace(PT_DENY_ATTACH, 0, 0, 0) == -1) {
 }
 ```
 
-### Stan XNU i kolejność wywołań
+### <span class="translation-source-anchor" id="xnu-state-and-call-ordering"></span>Stan XNU i kolejność wywołań
 
 Wynik zależy od tego, które żądanie `ptrace` jako pierwsze dotrze do XNU:<sup>[[11]](#references)[[12]](#references)</sup>
 
-- **LLDB dołącza jako pierwszy:** `debugserver` używa `PT_ATTACHEXC`; XNU zamienia je na `PT_ATTACH`, przeprowadza autoryzację `KAUTH_PROCESS_CANTRACE` i ustawia `P_LTRACED` na procesie docelowym. Kolejne `PT_DENY_ATTACH` napotyka tę flagę i kończy działanie procesu docelowego kodem `W_EXITCODE(ENOTSUP, 0)`, który LLDB zwykle pokazuje jako status **45** (`0x2d`).
-- **Proces docelowy odmawia jako pierwszy:** XNU ustawia `P_LNOATTACH`. Późniejsza próba dołączenia zostaje odrzucona podczas autoryzacji śledzenia procesu; ścieżka obsługi błędu dołączenia wykrywa `P_LNOATTACH` i wysyła `SIGSEGV` do procesu próbującego się dołączyć, co może być widoczne w LLDB jako utrata połączenia z `debugserver`.
+- **LLDB dołącza jako pierwszy:** `debugserver` używa `PT_ATTACHEXC`; XNU przekształca je w `PT_ATTACH`, przeprowadza autoryzację `KAUTH_PROCESS_CANTRACE` i ustawia `P_LTRACED` w procesie docelowym. Późniejsze żądanie `PT_DENY_ATTACH` napotyka tę flagę i kończy proces docelowy kodem `W_EXITCODE(ENOTSUP, 0)`, zwykle wyświetlanym przez LLDB jako status **45** (`0x2d`).
+- **Proces docelowy odmawia jako pierwszy:** XNU ustawia `P_LNOATTACH`. Późniejsza próba dołączenia zostaje odrzucona przez mechanizm autoryzacji śledzenia procesów; ścieżka obsługi błędu dołączania wykrywa `P_LNOATTACH` i wysyła `SIGSEGV` do procesu próbującego dołączyć, co w LLDB może wyglądać jak utrata połączenia z `debugserver`.
 
-Aby rozróżnić te ścieżki, włącz logowanie `debugserver` przed uruchomieniem procesu lub próbą dołączenia i sprawdź jego żądania `ptrace`:<sup>[[12]](#references)</sup>
+Aby rozróżnić te ścieżki, włącz rejestrowanie zdarzeń przez `debugserver` przed uruchomieniem lub dołączeniem i sprawdź jego żądania `ptrace`:<sup>[[12]](#references)</sup>
 
 ```bash
 export LLDB_DEBUGSERVER_LOG_FILE=./debugserver.log
@@ -479,16 +479,16 @@ lldb ./target                 # or: lldb -p <pid>
 grep ptrace ./debugserver.log
 ```
 
-### Statyczna identyfikacja i obejście zabezpieczeń ARM64
+### <span class="translation-source-anchor" id="arm64-static-identification-and-bypass"></span>Statyczna identyfikacja i obejście zabezpieczeń w ARM64
 
-W przypadku niezaciemnionego pliku Mach-O ARM64 znajdź stub importu `_ptrace` i sprawdź miejsca wywołań. Pierwszy argument całkowity jest przekazywany w `w0`, więc ta sekwencja bezpośrednio ujawnia żądanie anti-debug. Brak importu nie przesądza o jego nieobecności, ponieważ kod może dynamicznie rozwiązywać `ptrace`. Import `_sysctl` również może wskazywać na kontrole anti-debug, choć on także może być rozwiązywany dynamicznie.<sup>[[7]](#references)[[10]](#references)[[12]](#references)</sup>
+W przypadku niezaciemnionego pliku Mach-O dla ARM64 znajdź importowany symbol pośredniczący `_ptrace` i sprawdź miejsca jego wywołań. Pierwszy argument całkowitoliczbowy jest przekazywany w `w0`, więc ta sekwencja ujawnia bezpośrednio żądanie zapobiegające debugowaniu. Brak importu nie przesądza sprawy, ponieważ kod może dynamicznie rozwiązywać symbol `ptrace`. Zaimportowany `_sysctl` również może wskazywać na kontrole antydebugowe, choć on także może być rozwiązywany dynamicznie.<sup>[[7]](#references)[[10]](#references)[[12]](#references)</sup>
 
 ```armasm
 movz    w0, #0x1f            ; PT_DENY_ATTACH
 bl      imp___stubs__ptrace
 ```
 
-W przedstawionym przykładzie zmiana wartości immediate z `0x1f` na `0x0` zmienia żądanie na `PT_TRACE_ME` i pozwala programowi kontynuować działanie pod kontrolą LLDB. To **obejście specyficzne dla tego przykładu**, a nie uniwersalny no-op: przed podjęciem decyzji, czy zmienić żądanie, pominąć wywołanie czy wymusić pomyślny zwrot, sprawdź, jak kod wywołujący weryfikuje wartość zwracaną i jaki jest przepływ sterowania.<sup>[[10]](#references)[[12]](#references)</sup>
+W pokazanym przykładzie zmiana wartości bezpośredniej z `0x1f` na `0x0` zmienia żądanie na `PT_TRACE_ME` i pozwala programowi działać pod LLDB. To **obejście specyficzne dla próbki**, a nie ogólna operacja no-op: przed wyborem, czy zmienić żądanie, pominąć wywołanie, czy wymusić pomyślny zwrot, sprawdź kontrole wartości zwracanej i przepływ sterowania w kodzie wywołującym.<sup>[[10]](#references)[[12]](#references)</sup>
 
 ```armasm
 movz    w0, #0x0             ; PT_TRACE_ME
@@ -497,7 +497,7 @@ bl      imp___stubs__ptrace
 
 ### lldb
 
-**lldb** jest de facto narzędziem do **debugowania** binariów **macOS**.
+**lldb** to **de facto narzędzie** do **debugowania** plików binarnych w systemie **macOS**.
 
 ```bash
 lldb ./malware.bin
@@ -506,78 +506,77 @@ lldb -n malware.bin
 lldb -n malware.bin --waitfor
 ```
 
-Możesz ustawić składnię Intel podczas korzystania z lldb, tworząc w katalogu domowym plik o nazwie **`.lldbinit`** z następującym wierszem:
+Możesz ustawić styl Intel podczas korzystania z lldb, tworząc w katalogu domowym plik **`.lldbinit`** z następującym wierszem:
 
 ```bash
 settings set target.x86-disassembly-flavor intel
 ```
 
 > [!WARNING]
-> W lldb zrzuć proces za pomocą `process save-core`
+> W lldb zrzut procesu wykonasz poleceniem `process save-core`
 
 <table data-header-hidden>
 <thead><tr><th width="225"></th><th></th></tr></thead>
 <tbody>
-<tr><td><strong>(lldb) Command</strong></td><td><strong>Opis</strong></td></tr>
-<tr><td><strong>run (r)</strong></td><td>Uruchamia wykonywanie, które będzie kontynuowane do napotkania breakpointa lub zakończenia procesu.</td></tr>
-<tr><td><strong>process launch --stop-at-entry</strong></td><td>Uruchamia wykonywanie i zatrzymuje je w punkcie wejścia.</td></tr>
-<tr><td><strong>continue (c)</strong></td><td>Wznawia wykonywanie debugowanego procesu.</td></tr>
-<tr><td><strong>nexti (n / ni)</strong></td><td>Wykonuje następną instrukcję. To polecenie pomija wywołania funkcji.</td></tr>
-<tr><td><strong>stepi (s / si)</strong></td><td>Wykonuje następną instrukcję. W przeciwieństwie do polecenia <code>nexti</code>, to polecenie wchodzi do wywołań funkcji.</td></tr>
-<tr><td><strong>finish (f)</strong></td><td>Wykonuje pozostałe instrukcje bieżącej funkcji (ramki), wraca i zatrzymuje wykonywanie.</td></tr>
-<tr><td><strong>control + c</strong></td><td>Wstrzymuje wykonywanie. Jeśli proces został uruchomiony (<code>r</code>) lub wznowiony (<code>c</code>), zatrzymuje go w miejscu, w którym aktualnie się wykonuje.</td></tr>
-<tr><td><strong>breakpoint (b)</strong></td><td>
-<p><code>b main</code> # Dowolna funkcja o nazwie main</p>
-<p><code>b &lt;binname&gt;`main</code> # Funkcja main pliku binarnego</p>
-<p><code>b set -n main --shlib &lt;lib_name&gt;</code> # Funkcja main wskazanego pliku binarnego</p>
-<p><code>breakpoint set -r '\[NSFileManager .*\]$'</code> # Dowolna metoda NSFileManager</p>
+<tr><td><strong>(lldb) Command</strong></td><td><strong>Description</strong></td></tr>
+<tr><td><strong><code>run (r)</code></strong></td><td>Start execution, which will continue until a breakpoint is hit or the process terminates.</td></tr>
+<tr><td><strong><code>process launch --stop-at-entry</code></strong></td><td>Start execution and stop at the entry point.</td></tr>
+<tr><td><strong><code>continue (c)</code></strong></td><td>Continue execution of the debugged process.</td></tr>
+<tr><td><strong><code>nexti (n / ni)</code></strong></td><td>Execute the next instruction. This command skips over function calls.</td></tr>
+<tr><td><strong><code>stepi (s / si)</code></strong></td><td>Execute the next instruction. Unlike the <code>nexti</code> command, this command steps into function calls.</td></tr>
+<tr><td><strong><code>finish (f)</code></strong></td><td>Execute the remaining instructions in the current function (frame), return, and halt.</td></tr>
+<tr><td><strong><code>control + c</code></strong></td><td>Pause execution. If the process has been run (<code>r</code>) or continued (<code>c</code>), this causes it to halt wherever it is currently executing.</td></tr>
+<tr><td><strong><code>breakpoint (b)</code></strong></td><td>
+<p><code>b main</code> # Any function called main</p>
+<p><code>b &lt;binname&gt;`main</code> # Main function of the binary</p>
+<p><code>b set -n main --shlib &lt;lib_name&gt;</code> # Main function of the indicated binary</p>
+<p><code>breakpoint set -r '\[NSFileManager .*\]$'</code> # Any NSFileManager method</p>
 <p><code>breakpoint set -r '\[NSFileManager contentsOfDirectoryAtPath:.*\]$'</code></p>
-<p><code>break set -r . -s libobjc.A.dylib</code> # Zatrzymanie w każdej funkcji tej biblioteki</p>
+<p><code>break set -r . -s libobjc.A.dylib</code> # Break in all functions of that library</p>
 <p><code>b -a 0x0000000100004bd9</code></p>
-<p><code>br l</code> # Lista breakpointów</p>
-<p><code>br e/dis &lt;num&gt;</code> # Włączenie/wyłączenie breakpointa</p>
+<p><code>br l</code> # Breakpoint list</p>
+<p><code>br e/dis &lt;num&gt;</code> # Enable/disable breakpoint</p>
 <p><code>breakpoint delete &lt;num&gt;</code></p>
 </td></tr>
-<tr><td><strong>help</strong></td><td>
-<p><code>help breakpoint</code> # Pomoc dotycząca polecenia breakpoint</p>
-<p><code>help memory write</code> # Pomoc dotycząca zapisu do pamięci</p>
+<tr><td><strong><code>help</code></strong></td><td>
+<p><code>help breakpoint</code> # Get help for the breakpoint command</p>
+<p><code>help memory write</code> # Get help for writing to memory</p>
 </td></tr>
-<tr><td><strong>reg</strong></td><td>
+<tr><td><strong><code>reg</code></strong></td><td>
 <p><code>reg read</code></p>
 <p><code>reg read $rax</code></p>
 <p><code>reg read $rax --format &lt;<a href="https://lldb.llvm.org/use/variable.html#type-format">format</a>&gt;</code></p>
 <p><code>reg write $rip 0x100035cc0</code></p>
 </td></tr>
-<tr><td><strong>x/s &lt;register/memory address&gt;</strong></td><td>Wyświetla pamięć jako ciąg znaków zakończony znakiem null.</td></tr>
-<tr><td><strong>x/i &lt;register/memory address&gt;</strong></td><td>Wyświetla pamięć jako instrukcję asemblera.</td></tr>
-<tr><td><strong>x/b &lt;register/memory address&gt;</strong></td><td>Wyświetla pamięć jako bajt.</td></tr>
-<tr><td><strong>print object (po)</strong></td><td>
-<p>Wyświetla obiekt wskazywany przez parametr.</p>
+<tr><td><strong><code>x/s &lt;register/memory address&gt;</code></strong></td><td>Display memory as a null-terminated string.</td></tr>
+<tr><td><strong><code>x/i &lt;register/memory address&gt;</code></strong></td><td>Display memory as an assembly instruction.</td></tr>
+<tr><td><strong><code>x/b &lt;register/memory address&gt;</code></strong></td><td>Display memory as a byte.</td></tr>
+<tr><td><strong><code>print object (po)</code></strong></td><td>
+<p>This prints the object referenced by the parameter.</p>
 <p><code>po $raw</code></p>
 <p><code>{</code></p>
 <p><code>dnsChanger = {</code></p>
 <p><code>"affiliate" = "";</code></p>
 <p><code>"blacklist_dns" = ();</code></p>
-</p>
-Większość interfejsów API lub metod Apple Objective-C zwraca obiekty, dlatego należy je wyświetlać za pomocą polecenia „print object” (<code>po</code>). Jeśli <code>po</code> nie daje użytecznych wyników, użyj <code>x/b</code>.
+<p>Most Apple Objective-C APIs or methods return objects and should therefore be displayed with the “print object” (<code>po</code>) command. If <code>po</code> does not produce meaningful output, use <code>x/b</code>.</p>
 </td></tr>
-<tr><td><strong>memory</strong></td><td>
+<tr><td><strong><code>memory</code></strong></td><td>
 <code>memory read 0x000....</code><br>
 <code>memory read $x0+0xf2a</code><br>
-<code>memory write 0x100600000 -s 4 0x41414141</code> # Zapisz AAAA pod tym adresem<br>
-<code>memory write -f s $rip+0x11f+7 "AAAA"</code> # Zapisz AAAA pod tym adresem
+<code>memory write 0x100600000 -s 4 0x41414141</code> # Write AAAA at that address<br>
+<code>memory write -f s $rip+0x11f+7 "AAAA"</code> # Write AAAA at the address
 </td></tr>
-<tr><td><strong>disassembly</strong></td><td>
-<p><code>dis</code> # Deasembluje bieżącą funkcję</p>
-<p><code>dis -n &lt;funcname&gt;</code> # Deasembluje funkcję</p>
-<p><code>dis -n &lt;funcname&gt; -b &lt;basename&gt;</code> # Deasembluje funkcję<br>
-<code>dis -c 6</code> # Deasembluje sześć wierszy<br>
-<code>dis -c 0x100003764 -e 0x100003768</code> # Deasembluje kod od jednego adresu do drugiego<br>
-<code>dis -p -c 4</code> # Rozpoczyna deasemblację od bieżącego adresu</p>
+<tr><td><strong><code>disassembly</code></strong></td><td>
+<p><code>dis</code> # Disassemble the current function</p>
+<p><code>dis -n &lt;funcname&gt;</code> # Disassemble a function</p>
+<p><code>dis -n &lt;funcname&gt; -b &lt;basename&gt;</code> # Disassemble a function<br>
+<code>dis -c 6</code> # Disassemble six lines<br>
+<code>dis -c 0x100003764 -e 0x100003768</code> # Disassemble from one address to the other<br>
+<code>dis -p -c 4</code> # Start disassembling at the current address</p>
 </td></tr>
-<tr><td><strong>parray</strong></td><td><code>parray 3 (char **)$x1</code> # Sprawdza tablicę złożoną z trzech elementów w rejestrze <code>x1</code></td></tr>
-<tr><td><strong>image dump sections</strong></td><td>Wyświetla mapę pamięci bieżącego procesu.</td></tr>
-<tr><td><strong>image dump symtab &lt;library&gt;</strong></td><td><code>image dump symtab CoreNLP</code> # Pobiera adresy wszystkich symboli z CoreNLP</td></tr>
+<tr><td><strong><code>parray</code></strong></td><td><code>parray 3 (char **)$x1</code> # Inspect an array of three components in the <code>x1</code> register</td></tr>
+<tr><td><strong><code>image dump sections</code></strong></td><td>Print a map of the current process memory.</td></tr>
+<tr><td><strong><code>image dump symtab &lt;library&gt;</code></strong></td><td><code>image dump symtab CoreNLP</code> # Get the address of every symbol from CoreNLP</td></tr>
 </tbody>
 </table>
 
@@ -591,28 +590,28 @@ Większość interfejsów API lub metod Apple Objective-C zwraca obiekty, dlateg
 >
 > `(lldb) reg read $rsi: rsi = 0x00000001000f1576 "startMiningWithPort:password:coreCount:slowMemory:currency:"`
 
-### Anti-Dynamic Analysis
+### <span class="translation-source-anchor" id="anti-dynamic-analysis"></span>Analiza antydynamiczna
 
-#### Wykrywanie VM
+#### <span class="translation-source-anchor" id="vm-detection"></span>Wykrywanie maszyn wirtualnych
 
-- Polecenie **`sysctl hw.model`** zwykle zwraca identyfikator modelu Maca na fizycznym sprzęcie, a w VM może zwrócić inną wartość.<sup>[[3]](#references)</sup>
-- Zmieniając wartości **`hw.logicalcpu`** i **`hw.physicalcpu`**, niektóre malware próbują wykryć, czy działają w VM.<sup>[[4]](#references)</sup>
-- Loader może też sprawdzać przez `sysctl` wartości `kern.hv_vmm_present` i `machdep.cpu.brand_string`, aby wykryć VM przed rozpakowaniem kolejnego etapu. Te kontrole uzupełniają opisane poniżej sprawdzanie pod kątem podłączenia debuggera, ale go nie zastępują.<sup>[[20]](#references)</sup>
-- Niektóre malware mogą też **wykrywać**, czy maszyna działa w **VMware**, na podstawie adresu MAC (00:50:56).
-- Możliwe jest także **sprawdzenie, czy proces jest debugowany**, za pomocą prostego kodu, takiego jak:
+- Polecenie **`sysctl hw.model`** zwykle zwraca identyfikator modelu Maca na fizycznym sprzęcie, a w maszynie wirtualnej może zwrócić inną wartość.<sup>[[3]](#references)</sup>
+- Niektóre złośliwe programy próbują wykryć maszynę wirtualną, manipulując wartościami **`hw.logicalcpu`** i **`hw.physicalcpu`** .<sup>[[4]](#references)</sup>
+- Przed rozpakowaniem kolejnego etapu program ładujący może również sprawdzić obecność maszyny wirtualnej, odczytując przez `sysctl` wartości `kern.hv_vmm_present` i `machdep.cpu.brand_string`. Te kontrole uzupełniają, a nie zastępują, opisane poniżej sprawdzenie, czy debugger jest podłączony.<sup>[[20]](#references)</sup>
+- Niektóre złośliwe programy potrafią także **wykryć** , czy maszyna jest oparta na **VMware** , na podstawie adresu MAC (00:50:56).
+- Można też sprawdzić, **czy proces jest debugowany** , za pomocą prostego kodu, takiego jak:
   - `if(P_TRACED == (info.kp_proc.p_flag & P_TRACED)){ //process being debugged }`
-- Można też wywołać wywołanie systemowe `ptrace` z flagą `PT_DENY_ATTACH`. Uniemożliwia to debuggerowi podłączenie się i śledzenie procesu. Informacje o zależnym od kolejności zachowaniu XNU, logowaniu `debugserver` i procesie patchowania ARM64 znajdziesz w sekcji [PT_DENY_ATTACH](#page-title).<sup>[[7]](#references)[[12]](#references)</sup>
-- Można też wywołać wywołanie systemowe **`ptrace`** z flagą **`PT_DENY_ATTACH`**. Informacje o zależnym od kolejności zachowaniu XNU, logowaniu `debugserver` i procesie patchowania ARM64 znajdziesz w sekcji [PT_DENY_ATTACH](#page-title).<sup>[[7]](#references)[[12]](#references)</sup>
-  - Możesz sprawdzić, czy funkcja **`sysctl`** lub **`ptrace`** jest **importowana** (malware może jednak zaimportować ją dynamicznie).
-  - Jak opisano w tym artykule: „[Defeating Anti-Debug Techniques: macOS ptrace variants](https://alexomara.com/blog/defeating-anti-debug-techniques-macos-ptrace-variants/)”:<sup>[[7]](#references)</sup>\
-    „_Komunikat Process # exited with **status = 45 (0x0000002d)** zwykle wskazuje, że debugowany proces używa **PT_DENY_ATTACH**_”
-#### Przekazanie procesu `fork()`
+- Może również wywołać wywołanie systemowe `ptrace` z flagą `PT_DENY_ATTACH`. Uniemożliwia to debuggerowi podłączenie się i śledzenie procesu. Informacje o zależnym od kolejności działania XNU, logowaniu `debugserver` i procedurze poprawiania kodu ARM64 znajdziesz w [sekcji PT_DENY_ATTACH](#page-title).<sup>[[7]](#references)[[12]](#references)</sup>
+- Może również wywołać wywołanie systemowe **`ptrace`** z flagą **`PT_DENY_ATTACH`** . Informacje o zależnym od kolejności działania XNU, logowaniu `debugserver` i procedurze poprawiania kodu ARM64 znajdziesz w [sekcji PT_DENY_ATTACH](#page-title).<sup>[[7]](#references)[[12]](#references)</sup>
+  - Możesz sprawdzić, czy funkcje **`sysctl`** lub **`ptrace`** są **importowane** (złośliwy program może jednak importować je dynamicznie).
+  - Jak zauważono w tym opracowaniu, „[Pokonywanie technik antydebugowych: warianty ptrace w macOS](https://alexomara.com/blog/defeating-anti-debug-techniques-macos-ptrace-variants/)”:<sup>[[7]](#references)</sup>\
+    „_Komunikat Process # exited with **status = 45 (0x0000002d)** zwykle jest charakterystycznym sygnałem, że debugowany program używa **PT_DENY_ATTACH**_”
+#### <span class="translation-source-anchor" id="fork-process-handoff"></span>Przekazanie procesu `fork()`
 
-Proces może uniknąć debuggera, który pozostaje podłączony do pierwotnego PID, wywołując `fork()` na wczesnym etapie uruchamiania, kończąc proces nadrzędny (`fork()` zwraca dodatni PID procesu potomnego) i kontynuując chronioną logikę wyłącznie w procesie potomnym (`fork()` zwraca `0`). Rozwiązanie `fork` za pomocą `dlsym(RTLD_DEFAULT, "fork")` usuwa też bezpośrednie miejsce wywołania `_fork`, ale jest to jedynie przeszkoda w analizie: ciąg znaków z nazwą symbolu i przepływ danych związany z dynamicznym rozwiązywaniem symbolu pozostają widoczne w pliku Mach-O.<sup>[[13]](#references)[[14]](#references)</sup>
+Proces może uniknąć debuggera, który pozostaje podłączony do pierwotnego PID, wywołując `fork()` na początku działania, kończąc proces nadrzędny (funkcja `fork()` zwraca dodatni PID procesu potomnego) i kontynuując chronione działanie wyłącznie w procesie potomnym (funkcja `fork()` zwraca `0`). Rozwiązanie `fork` za pomocą `dlsym(RTLD_DEFAULT, "fork")` usuwa również bezpośrednie miejsce wywołania `_fork`, ale jest to jedynie przeszkoda w analizie: ciąg znaków będący nazwą symbolu oraz przepływ danych związany z dynamicznym rozwiązywaniem pozostają widoczne w pliku binarnym Mach-O.<sup>[[13]](#references)[[14]](#references)</sup>
 
-W arm64 wykrywaj ten wzorzec, śledząc przepływ danych, a nie stałe adresy: dwa pierwsze argumenty `dlsym` są przekazywane w `x0` i `x1`, `RTLD_DEFAULT` może występować jako `-2` (na przykład `movn x0, #1`), a para `adrp`/`add` często tworzy adres ciągu znaków `"fork"`. Po instrukcji `bl` wywołującej stub `dlsym` śledź zwrócony wskaźnik z `x0` przez sprawdzenie, czy jest pusty, oraz jego zapis, aż do późniejszego pośredniego `blr`. Następnie śledź wynik `fork()` w `w0`: wartość zero wybiera dalsze działanie procesu potomnego, a wartości dodatnie i `-1` wybierają ścieżkę procesu nadrzędnego lub obsługi błędu.<sup>[[13]](#references)[[14]](#references)</sup>
+Na arm64 wykrywaj ten wzorzec, śledząc przepływ danych, a nie stałe adresy: dwa pierwsze argumenty funkcji `dlsym` są przekazywane w rejestrach `x0` i `x1`, `RTLD_DEFAULT` może występować jako `-2` (na przykład `movn x0, #1`), a para `adrp`/`add` zwykle tworzy adres ciągu znaków `"fork"`. Po wywołaniu instrukcji `bl` prowadzącej do kodu pośredniczącego `dlsym` śledź zwrócony wskaźnik z `x0` przez kontrolę wartości null i zapisanie go, aż do późniejszego pośredniego wywołania `blr`. Następnie śledź wynik `fork()` w rejestrze `w0`: zero kieruje do kontynuacji procesu potomnego, natomiast wartości dodatnie i `-1` prowadzą ścieżką procesu nadrzędnego/błędu.<sup>[[13]](#references)[[14]](#references)</sup>
 
-Statyczne obejście polega na pominięciu pośredniego wywołania i wymuszeniu, aby istniejące sprawdzenie wyniku wybrało ścieżkę procesu potomnego. Na przykład, jeśli kompilator wygenerował sekwencję pokazaną poniżej, spatchuj `blr` i zapis wyniku instrukcją `nop`, podstaw syntetyczny wynik równy zero i pozostaw logikę porównania/rozgałęzienia bez zmian. Aplikacja będzie wtedy działać pod pierwotnym PID bez tworzenia procesu potomnego; rejestry instrukcji i cele rozgałęzień należy dostosować do analizowanej kompilacji.<sup>[[13]](#references)[[14]](#references)</sup>
+Statyczne obejście polega na pominięciu pośredniego wywołania i wymuszeniu, by istniejąca kontrola wyniku skierowała wykonanie na ścieżkę procesu potomnego. Na przykład, jeśli kompilator wygenerował sekwencję pokazaną poniżej, zastąp instrukcję `blr` i zapis wyniku instrukcją `nop`, ustaw syntetyczny wynik na zero i pozostaw logikę porównania/rozgałęzienia. Aplikacja będzie wtedy działać dalej z pierwotnym PID-em, bez tworzenia procesu potomnego; rejestry instrukcji i cele rozgałęzień należy dostosować do analizowanej kompilacji.<sup>[[13]](#references)[[14]](#references)</sup>
 
 ```armasm
 ldr  x8, [sp, #0x10]
@@ -624,25 +623,25 @@ cset w8, eq
 tbnz w8, #0, child_continuation
 ```
 
-## Zrzuty pamięci
+## <span class="translation-source-anchor" id="core-dumps"></span>Zrzuty pamięci
 
 Zrzuty pamięci są tworzone, jeśli:
 
-- sysctl `kern.coredump` jest ustawiony na 1 (domyślnie)
-- Proces nie działał z suid/sgid lub `kern.sugid_coredump` ma wartość 1 (domyślnie 0)
-- Limit `AS_CORE` zezwala na tę operację. Można wyłączyć tworzenie zrzutów pamięci, wywołując `ulimit -c 0`, i ponownie je włączyć za pomocą `ulimit -c unlimited`.
+- wartość sysctl `kern.coredump` jest ustawiona na 1 (domyślnie)
+- proces nie ma ustawionego bitu suid/sgid albo wartość `kern.sugid_coredump` wynosi 1 (domyślnie 0)
+- limit `AS_CORE` zezwala na tę operację. Tworzenie zrzutów pamięci można wyłączyć poleceniem `ulimit -c 0`, a ponownie włączyć poleceniem `ulimit -c unlimited`.
 
-W takich przypadkach zrzuty pamięci są generowane zgodnie z sysctl `kern.corefile` i zwykle przechowywane w `/cores/core/.%P`.
+W takich przypadkach zrzuty pamięci są generowane zgodnie z ustawieniem sysctl `kern.corefile` i zwykle zapisywane w `/cores/core/.%P`.
 
 ## Fuzzing
 
 ### [ReportCrash](https://ss64.com/osx/reportcrash.html)
 
-ReportCrash **analizuje procesy ulegające awarii i zapisuje raport o awarii na dysku**. Raport o awarii zawiera informacje, które mogą **pomóc deweloperowi zdiagnozować** przyczynę awarii.\
-W przypadku aplikacji i innych procesów **działających w kontekście launchd danego użytkownika** ReportCrash działa jako LaunchAgent i zapisuje raporty o awariach w katalogu `~/Library/Logs/DiagnosticReports/` użytkownika.\
-W przypadku demonów, innych procesów **działających w kontekście systemowego launchd** oraz innych uprzywilejowanych procesów ReportCrash działa jako LaunchDaemon i zapisuje raporty o awariach w katalogu `/Library/Logs/DiagnosticReports` systemu.
+ReportCrash **analizuje ulegające awarii procesy i zapisuje raport o awarii na dysku**. Raport o awarii zawiera informacje, które mogą **pomóc deweloperowi zdiagnozować** przyczynę awarii.\
+W przypadku aplikacji i innych procesów **działających w kontekście launchd użytkownika** ReportCrash działa jako LaunchAgent i zapisuje raporty o awariach w katalogu użytkownika `~/Library/Logs/DiagnosticReports/`\
+W przypadku demonów, innych procesów **działających w kontekście launchd systemu** oraz innych uprzywilejowanych procesów ReportCrash działa jako LaunchDaemon i zapisuje raporty o awariach w systemowym katalogu `/Library/Logs/DiagnosticReports`
 
-Jeśli obawiasz się, że raporty o awariach **są wysyłane do Apple**, możesz wyłączyć tę funkcję. W przeciwnym razie raporty o awariach mogą pomóc **ustalić, jak doszło do awarii serwera**.
+Jeśli obawiasz się, że raporty o awariach **będą wysyłane do Apple** , możesz wyłączyć ich wysyłanie. W przeciwnym razie raporty o awariach mogą pomóc **ustalić, dlaczego serwer uległ awarii**.
 
 ```bash
 #To disable crash reporting:
@@ -654,17 +653,17 @@ launchctl load -w /System/Library/LaunchAgents/com.apple.ReportCrash.plist
 sudo launchctl load -w /System/Library/LaunchDaemons/com.apple.ReportCrash.Root.plist
 ```
 
-### Uśpienie
+### <span class="translation-source-anchor" id="sleep"></span>Uśpienie
 
-Podczas fuzzowania w systemie macOS zapobiegaj usypianiu Maca:
+Podczas fuzzingu w systemie macOS zapobiegaj usypianiu Maca:
 
-- systemsetup -setsleep Never
-- pmset, Preferencje systemowe
+- systemsetup -setsleep Nigdy
+- pmset, Ustawienia systemowe
 - [KeepingYouAwake](https://github.com/newmarcel/KeepingYouAwake)
 
-#### Rozłączenie SSH
+#### <span class="translation-source-anchor" id="ssh-disconnect"></span>Rozłączanie SSH
 
-Jeśli fuzzujesz przez połączenie SSH, ważne jest, aby sesja nie została rozłączona. Zmień więc plik sshd_config, ustawiając:
+Jeśli fuzzujesz przez połączenie SSH, ważne jest, aby sesja nie wygasała. Zmień więc plik sshd_config, ustawiając:
 
 - TCPKeepAlive Yes
 - ClientAliveInterval 0
@@ -675,17 +674,18 @@ sudo launchctl unload /System/Library/LaunchDaemons/ssh.plist
 sudo launchctl load -w /System/Library/LaunchDaemons/ssh.plist
 ```
 
-### Wewnętrzne programy obsługi
+### <span class="translation-source-anchor" id="internal-handlers"></span>Wewnętrzne procedury obsługi
 
-**Sprawdź poniższą stronę**, aby dowiedzieć się, jak ustalić, która aplikacja odpowiada za **obsługę określonego schematu lub protokołu:**
+**Odwiedź tę stronę** , aby dowiedzieć się, jak ustalić, która aplikacja odpowiada za **obsługę określonego schematu lub protokołu:**
+
 
 {{#ref}}
 ../macos-file-extension-apps.md
 {{#endref}}
 
-### Wyliczanie procesów sieciowych
+### <span class="translation-source-anchor" id="enumerating-network-processes"></span>Wyliczanie procesów sieciowych
 
-To przydatne, aby znaleźć procesy zarządzające danymi sieciowymi:
+To przydatne przy wyszukiwaniu procesów zarządzających danymi sieciowymi:
 
 ```bash
 dtrace -n 'syscall::recv*:entry { printf("-> %s (pid=%d)", execname, pid); }' >> recv.log
@@ -694,7 +694,7 @@ sort -u recv.log > procs.txt
 cat procs.txt
 ```
 
-Lub użyj `netstat` lub `lsof`
+Możesz też użyć `netstat` lub `lsof`
 
 ### Libgmalloc
 
@@ -704,17 +704,17 @@ Lub użyj `netstat` lub `lsof`
 lldb -o "target create `which some-binary`" -o "settings set target.env-vars DYLD_INSERT_LIBRARIES=/usr/lib/libgmalloc.dylib" -o "run arg1 arg2" -o "bt" -o "reg read" -o "dis -s \$pc-32 -c 24 -m -F intel" -o "quit"
 ```
 
-### Stanowe fuzzowanie Mach IPC
+### <span class="translation-source-anchor" id="stateful-mach-ipc-fuzzing"></span>Fuzzing stanowy Mach IPC
 
-Usługi Mach udostępniane przez uprzywilejowane demony są dobrymi celami fuzzingu, jeśli nieuprzywilejowany lub sandboxowany klient może uzyskać prawo wysyłania. Zacznij od wpisu `MachServices` demona w launchd i użyj [workflow analizy MIG](../macos-proces-abuse/macos-ipc-inter-process-communication/macos-mig-mach-interface-generator.md), aby powiązać identyfikatory komunikatów z procedurami obsługi. Zanim zaczniesz modyfikować bajty, ustaw breakpoint na procedurze serwera MIG, gdy zwykły klient korzysta z usługi, i zapisz prawidłowe żądania jako wejściowe ziarna. Zachowaj wymagane pola nagłówka, rozmiary komunikatów i układ deskryptorów, aby mutacje docierały do procedury obsługi, zamiast natychmiast kończyć się niepowodzeniem podczas dyspozycji.<sup>[[17]](#references)</sup>
+Usługi Mach udostępniane przez demony z uprawnieniami są przydatnymi celami fuzzingu, gdy nieuprzywilejowany klient lub klient działający w piaskownicy może uzyskać prawo do wysyłania. Zacznij od wpisu `MachServices` demona w launchd i użyj [procesu analizy MIG](../macos-proces-abuse/macos-ipc-inter-process-communication/macos-mig-mach-interface-generator.md), aby przyporządkować identyfikatory komunikatów do procedur obsługi. Zanim zaczniesz modyfikować bajty, ustaw punkt przerwania w procedurze serwera MIG podczas korzystania z usługi przez zwykłego klienta i zapisz prawidłowe komunikaty żądań jako dane wejściowe. Zachowaj wymagane pola nagłówka, rozmiary komunikatów i układ deskryptorów, aby mutacje docierały do procedury obsługi, zamiast od razu kończyć się błędem podczas dyspozycji.<sup>[[17]](#references)</sup>
 
-Wiele procedur obsługi zależy od wcześniejszych wywołań. Niech harness zainicjalizuje stan usługi, a następnie przetwarza każde wejście fuzzingu jako sekwencję **operacji i argumentów**: wysyła żądania przygotowawcze (takie jak otwarcie lub utworzenie), zachowuje zwrócone identyfikatory i używa ich w kolejnych żądaniach. Dzięki temu informacje zwrotne o pokryciu kodu pomagają eksplorować zmiany stanu, zamiast wielokrotnie trafiać na sprawdzenie niezainicjalizowanego obiektu.<sup>[[17]](#references)</sup>
+Wiele procedur obsługi zależy od wcześniejszych wywołań. Skonfiguruj w harnessie stan usługi, a następnie przetwarzaj każde wejście fuzzera jako sekwencję **operacji i argumentów**: wysyłaj żądania konfigurujące (takie jak otwarcie lub utworzenie), zachowuj zwrócone identyfikatory i używaj ich w kolejnych żądaniach. Dzięki temu informacja zwrotna o pokryciu kodu pozwala badać przejścia między stanami, zamiast wielokrotnie trafiać na kontrolę niezainicjowanego obiektu.<sup>[[17]](#references)</sup>
 
-W przypadku celu o zamkniętym kodzie źródłowym harness działający w tym samym procesie i wywołujący procedurę dyspozycji MIG można instrumentować za pomocą Jackalope/TinyInst. Harness [CoreAudioFuzz](https://github.com/googleprojectzero/p0tools/tree/master/CoreAudioFuzz) to konkretna implementacja, a nie gotowy harness do innych usług.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>
+W przypadku celu o zamkniętym kodzie źródłowym harness działający w tym samym procesie, który wywołuje procedurę dyspozycji MIG, można instrumentować za pomocą Jackalope/TinyInst. [Harness CoreAudioFuzz](https://github.com/googleprojectzero/p0tools/tree/master/CoreAudioFuzz) to konkretna implementacja, a nie gotowy harness do innych usług.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>
 
-**Zweryfikuj każde zawieszenie przez rzeczywistą ścieżkę IPC.** Harness bezpośrednio wywołujący dyspozycję pomija walidację komunikatów Mach przez jądro i może dawać fałszywe alarmy, zwłaszcza gdy dostarcza nieprawidłową pamięć out-of-line (OOL) lub deskryptory portów. Przydziel w harnessie prawidłową pamięć zapasową OOL, a następnie odtwórz zredukowany przypadek testowy przez `mach_msg` z klienta mającego taki sam dostęp do usługi i sprawdź, czy demon nadal ulega awarii.<sup>[[17]](#references)</sup>
+**Każdy awaryjny przypadek sprawdź za pośrednictwem rzeczywistej ścieżki IPC.** Harness bezpośrednio wywołujący procedurę dyspozycji pomija walidację komunikatów Mach przez jądro i może dawać fałszywe alarmy, zwłaszcza gdy dostarcza nieprawidłowe deskryptory pamięci poza pasmem (OOL) lub portów. Przydziel prawidłową pamięć zapasową OOL w harnessie, a następnie odtwórz zredukowany przypadek testowy za pomocą `mach_msg` z klienta mającego pierwotny dostęp do usługi i sprawdź, czy demon nadal ulega awarii.<sup>[[17]](#references)</sup>
 
-### Fuzzery
+### <span class="translation-source-anchor" id="fuzzers"></span>Fuzzery
 
 #### [AFL++](https://github.com/AFLplusplus/AFLplusplus)
 
@@ -722,9 +722,9 @@ Działa z narzędziami CLI
 
 #### [Litefuzz](https://github.com/sec-tools/litefuzz)
 
-„**Po prostu działa**” z wieloma narzędziami GUI w macOS. Niektóre aplikacje mają dodatkowe wymagania, takie jak unikalne nazwy plików, określone rozszerzenie lub odczytywanie plików z kontenera sandboxa (`~/Library/Containers/com.apple.Safari/Data`).
+„**Po prostu działa**” z wieloma narzędziami GUI w systemie macOS. Niektóre aplikacje mają dodatkowe wymagania, takie jak unikatowe nazwy plików, określone rozszerzenie lub odczytywanie plików z kontenera piaskownicy (`~/Library/Containers/com.apple.Safari/Data`).
 
-Przykłady:
+Kilka przykładów:
 
 ```bash
 # iBooks
@@ -750,7 +750,7 @@ litefuzz -lk -c "smbutil view smb://localhost:4455" -a tcp://localhost:4455 -i i
 litefuzz -s -a tcp://localhost:5900 -i input/screenshared-session --reportcrash screensharingd -p -n 100000
 ```
 
-### Więcej informacji o fuzzingu w macOS
+### <span class="translation-source-anchor" id="more-macos-fuzzing-information"></span>Więcej informacji o fuzzingu w systemie macOS
 
 - [https://www.youtube.com/watch?v=T5xfL9tEg44](https://www.youtube.com/watch?v=T5xfL9tEg44) <sup>[[2]](#references)</sup>
 - [https://github.com/bnagy/slides/blob/master/OSXScale.pdf](https://github.com/bnagy/slides/blob/master/OSXScale.pdf)
@@ -759,25 +759,25 @@ litefuzz -s -a tcp://localhost:5900 -i input/screenshared-session --reportcrash 
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
-- [1] [Reagowanie na incydenty w OS X: skrypty i analiza](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
-- [2] [Jeremy Brown — Summer of Fuzz: MacOS — AppSec Village na DEF CON 29](https://www.youtube.com/watch?v=T5xfL9tEg44)
+- [1] [Reagowanie na incydenty w systemie OS X: skrypty i analiza](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
+- [2] [Jeremy Brown — Lato fuzzingu: macOS — DEF CON 29 AppSec Village](https://www.youtube.com/watch?v=T5xfL9tEg44)
 - [3] [Sztuka złośliwego oprogramowania na Maca, tom I: analiza](https://taomm.org/)
 - [4] [No Starch Press — Sztuka złośliwego oprogramowania na Maca: przewodnik po analizie złośliwego oprogramowania](https://nostarch.com/art-mac-malware)
-- [5] [knight.sc — informacje przechowywane w tych sekcjach wpisu na blogu](https://knight.sc/reverse%20engineering/2019/07/17/swift-metadata.html)
-- [6] [knight.sc — debugowanie binariów Apple korzystających z Pt Deny Attach](https://knight.sc/debugging/2019/06/03/debugging-apple-binaries-that-use-pt-deny-attach.html)
-- [7] [alexomara.com — omijanie technik anti-debug: warianty macOS ptrace](https://alexomara.com/blog/defeating-anti-debug-techniques-macos-ptrace-variants)
-- [8] [Apple Developer Forums — ustrukturyzowane logi Xcode i `Enable-Private-Data`](https://developer.apple.com/forums/thread/738648)
+- [5] [knight.sc — informacje przechowywane w tej sekcji wpisu na blogu](https://knight.sc/reverse%20engineering/2019/07/17/swift-metadata.html)
+- [6] [knight.sc — debugowanie plików binarnych Apple, które używają Pt Deny Attach](https://knight.sc/debugging/2019/06/03/debugging-apple-binaries-that-use-pt-deny-attach.html)
+- [7] [alexomara.com — obchodzenie technik antydebugowania: warianty ptrace w systemie macOS](https://alexomara.com/blog/defeating-anti-debug-techniques-macos-ptrace-variants)
+- [8] [Fora Apple Developer — uporządkowane logi Xcode i `Enable-Private-Data`](https://developer.apple.com/forums/thread/738648)
 - [9] [Super User — wyświetlanie prywatnych danych w ujednoliconym logu macOS](https://superuser.com/questions/1532031/how-to-show-private-data-in-macos-unified-log)
 - [10] [Definicje żądań `ptrace.h` w Apple XNU](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/ptrace.h)
 - [11] [Implementacja `ptrace` w Apple XNU w pliku `mach_process.c`](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/mach_process.c)
-- [12] [Reverse Society — mechanizmy wewnętrzne ptrace: jak uniemożliwia podłączenie debuggera](https://blog.reversesociety.co/blog/2024/anti-debugging-using-ptrace)
-- [13] [tony-go/antidebug-examples — przykłady fork](https://github.com/tony-go/antidebug-examples/tree/main/fork)
-- [14] [Reverse Society — technika anti-debug z użyciem dlsym i fork](https://blog.reversesociety.co/blog/2024/anti-debugging-detection-with-fork)
-- [15] [Apple — entitlement narzędzia do debugowania](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.cs.debugger)
-- [16] [Apple Developer Forums — debugowanie utwardzonej aplikacji innej firmy](https://developer.apple.com/forums/thread/776503)
-- [17] [Project Zero — Przełamywanie bariery dźwięku, część I: fuzzing CoreAudio za pomocą Mach Messages](https://projectzero.google/2025/05/breaking-sound-barrier-part-i-fuzzing.html)
+- [12] [Reverse Society — wewnętrzne działanie ptrace: jak zapobiega podłączaniu debugera](https://blog.reversesociety.co/blog/2024/anti-debugging-using-ptrace)
+- [13] [tony-go/antidebug-examples — przykłady użycia fork](https://github.com/tony-go/antidebug-examples/tree/main/fork)
+- [14] [Reverse Society — technika antydebugowania z użyciem dlsym i fork](https://blog.reversesociety.co/blog/2024/anti-debugging-detection-with-fork)
+- [15] [Apple — uprawnienie do narzędzia debugowania](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.cs.debugger)
+- [16] [Fora Apple Developer — debugowanie utwardzonej aplikacji innej firmy](https://developer.apple.com/forums/thread/776503)
+- [17] [Project Zero — Przełamywanie bariery dźwięku, część I: fuzzing CoreAudio za pomocą komunikatów Mach](https://projectzero.google/2025/05/breaking-sound-barrier-part-i-fuzzing.html)
 - [18] [Project Zero — harness CoreAudioFuzz](https://github.com/googleprojectzero/p0tools/tree/master/CoreAudioFuzz)
-- [19] [Project Zero — fuzzer Jackalope](https://github.com/googleprojectzero/Jackalope)
-- [20] [Kaspersky Securelist — nowa wersja złodzieja danych MacSync na macOS atakuje entuzjastów kryptowalut i deweloperów](https://securelist.com/macsync-new-version/121383/)
+- [19] [Project Zero — fuzzownik Jackalope](https://github.com/googleprojectzero/Jackalope)
+- [20] [Kaspersky Securelist — nowa wersja złodzieja danych MacSync dla systemu macOS atakuje entuzjastów kryptowalut i programistów](https://securelist.com/macsync-new-version/121383/)
 
 {{#include ../../../banners/hacktricks-training.md}}
