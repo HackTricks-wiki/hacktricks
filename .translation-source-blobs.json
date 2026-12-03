@@ -47,6 +47,7 @@
     "src/generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/README.md": "9db78c3e21e85d455a0ace815a28183a34445ad5",
     "src/generic-methodologies-and-resources/basic-forensic-methodology/windows-forensics/interesting-windows-registry-keys.md": "1ffdcab4d689f0f1d96a92a068d6cd48ffe83268",
     "src/generic-methodologies-and-resources/pentesting-network/network-protocols-explained-esp.md": "ece75f96649a4df03b630db9e13b2129ad32919a",
+    "src/generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md": "8747099b265b16025dc5ebafce7e2ae8b1676520",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-defense-monitoring-and-wids.md": "b8f00aac3532a40ce341727dacbe90205b4188d7",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-dos-and-management-frame-attacks.md": "a9f31183a1f16686f62075a0cbd949fa169129d5",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-fundamentals.md": "ba9a945d1ad10aa4cfa44b1436722d8ed8d3fe5c",
