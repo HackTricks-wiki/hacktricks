@@ -1,21 +1,21 @@
-# macOS Sealed System Volume & DataVault
+# <span class="translation-source-anchor" id="macos-sealed-system-volume--datavault"></span>Ổ đĩa hệ thống được niêm phong của macOS & DataVault
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Sealed System Volume (SSV)
+## <span class="translation-source-anchor" id="sealed-system-volume-ssv"></span>Ổ đĩa hệ thống được niêm phong (SSV)
 
-### Thông tin cơ bản
+### <span class="translation-source-anchor" id="basic-information"></span>Thông tin cơ bản
 
-Bắt đầu từ **macOS Big Sur (11.0)**, system volume được niêm phong bằng mật mã thông qua **cây băm snapshot APFS**. Tính năng này được gọi là **Sealed System Volume (SSV)**. Phân vùng hệ thống được gắn kết ở chế độ **chỉ đọc**; mọi sửa đổi đều phá vỡ niêm phong, và trạng thái này được xác minh trong quá trình khởi động.<sup>[[11]](#references)</sup>
+Kể từ **macOS Big Sur (11.0)**, phân vùng hệ thống được niêm phong bằng mật mã thông qua **cây băm snapshot APFS**. Cơ chế này được gọi là **Sealed System Volume (SSV)**. Phân vùng hệ thống được gắn ở chế độ **chỉ đọc** ; mọi sửa đổi đều phá vỡ niêm phong, vốn được xác minh trong quá trình khởi động.<sup>[[11]](#references)</sup>
 
 SSV cung cấp:
-- **Phát hiện giả mạo** — mọi sửa đổi đối với system binary/framework đều làm thay đổi gốc cây Merkle và khiến niêm phong do Apple ký không còn hợp lệ
-- **Xác thực lúc khởi động** — chuỗi khởi động xác minh snapshot hệ thống được chọn trước khi snapshot đó trở thành root filesystem
-- **Khả năng chống rootkit** — ngay cả root cũng không thể thay thế lâu dài các tệp trong snapshot hệ thống đã xác thực nếu không tắt authenticated root hoặc xâm phạm một đường dẫn cập nhật được ủy quyền
+- **Phát hiện giả mạo** — mọi sửa đổi đối với tệp nhị phân hoặc framework của hệ thống đều làm thay đổi giá trị gốc của cây Merkle và vô hiệu hóa niêm phong do Apple ký
+- **Xác thực lúc khởi động** — chuỗi khởi động xác minh snapshot hệ thống được chọn trước khi snapshot trở thành hệ thống tệp gốc
+- **Kháng rootkit** — ngay cả tài khoản root cũng không thể thay thế lâu dài các tệp trong snapshot hệ thống đã xác thực nếu không tắt tính năng xác thực root hoặc xâm phạm đường dẫn cập nhật được ủy quyền
 
-SSV bảo vệ volume **System**, chứ không phải volume **Data** có thể ghi được ghép cặp với nó. Firmlinks hợp nhất cả hai volume vào namespace hiển thị tại `/`, vì vậy một đường dẫn trông có vẻ ghi được không chứng minh rằng đối tượng bên dưới thuộc về snapshot đã niêm phong. FileVault và Data Protection bảo vệ tính bí mật của dữ liệu khi lưu trữ; chúng tách biệt với tính toàn vẹn của SSV.<sup>[[11]](#references)</sup>
+SSV bảo vệ phân vùng **System** , chứ không bảo vệ phân vùng **Data** có thể ghi được ghép đôi với nó. Firmlink hợp nhất cả hai phân vùng vào không gian tên hiển thị tại `/`, vì vậy một đường dẫn trông có vẻ ghi được không chứng minh rằng đối tượng bên dưới thuộc snapshot đã niêm phong. FileVault và Data Protection bảo vệ tính bí mật của dữ liệu lưu trữ; chúng tách biệt với tính toàn vẹn của SSV.<sup>[[11]](#references)</sup>
 
-### Kiểm tra trạng thái SSV
+### <span class="translation-source-anchor" id="checking-ssv-status"></span>Kiểm tra trạng thái SSV
 
 ```bash
 # Check if authenticated root is enabled (SSV seal verification)
@@ -32,29 +32,29 @@ diskutil apfs listVolumeGroups
 diskutil apfs list | grep -B 8 -A 8 'Sealed:'
 ```
 
-### Góc nhìn hệ thống thực tế: SSV + Cryptex grafts
+### <span class="translation-source-anchor" id="effective-system-view-ssv--cryptex-grafts"></span>Góc nhìn hệ thống thực tế: SSV + các điểm ghép Cryptex
 
-Trong các bản phát hành macOS gần đây, không phải mọi tệp thực thi hiển thị bên dưới `/System` đều nhất thiết đến từ snapshot SSV đã khởi động. **Cryptexes** là các disk image APFS được xác thực riêng, với nội dung được graft lên các thư mục được chọn; do đó, Rapid Security Responses có thể thay thế các thành phần nhạy cảm về bảo mật mà không cần dựng lại SSV cơ sở. Khi điều tra persistence hoặc diff mã hệ thống, hãy kiểm kê các mount đang hoạt động và kho Cryptex trong Preboot, thay vì chỉ hash snapshot cơ sở:
+Trong các bản phát hành macOS gần đây, không phải mọi tệp thực thi hiển thị bên dưới `/System` đều nhất thiết đến từ snapshot SSV đã khởi động. **Cryptex** là các ảnh đĩa APFS được xác thực riêng, nội dung của chúng được ghép chồng lên các thư mục được chọn; do đó, các Bản cập nhật bảo mật nhanh có thể thay thế các thành phần nhạy cảm về bảo mật mà không cần dựng lại SSV cơ sở. Khi điều tra cơ chế duy trì hiện diện hoặc so sánh mã hệ thống, hãy kiểm kê các điểm gắn hiện hoạt và kho Preboot Cryptex thay vì chỉ băm snapshot cơ sở:
 
 ```bash
 mount | grep -Ei 'cryptex|graft'
 find /System/Volumes/Preboot/Cryptexes -maxdepth 4 -type d 2>/dev/null
 ```
 
-Chuỗi khởi động và thông tin chi tiết về Rapid Security Response được trình bày trong [Kiến trúc macOS — Cryptexes](../mac-os-architecture/README.md#cryptexes-and-rapid-security-responses); phần này tập trung vào ranh giới của SSV.
+Thông tin chi tiết về chuỗi khởi động và Bản cập nhật bảo mật nhanh được trình bày trong [Kiến trúc macOS — Cryptex](../mac-os-architecture/README.md#cryptexes-and-rapid-security-responses); phần này tập trung vào chính ranh giới SSV.
 
-### Entitlement của SSV Writer
+### <span class="translation-source-anchor" id="ssv-writer-entitlements"></span>Các quyền entitlement cho phép ghi vào SSV
 
-Một số binary hệ thống của Apple có entitlement cho phép chúng sửa đổi hoặc quản lý sealed system volume:
+Một số tệp nhị phân hệ thống của Apple có các quyền entitlement cho phép chúng sửa đổi hoặc quản lý phân vùng hệ thống đã niêm phong:
 
-| Entitlement | Mục đích |
+| Quyền được hưởng | Mục đích |
 |---|---|
-| `com.apple.private.apfs.revert-to-snapshot` | Khôi phục system volume về snapshot trước đó |
-| `com.apple.private.apfs.create-sealed-snapshot` | Tạo sealed snapshot mới sau các bản cập nhật hệ thống |
+| `com.apple.private.apfs.revert-to-snapshot` | Khôi phục phân vùng hệ thống về snapshot trước đó |
+| `com.apple.private.apfs.create-sealed-snapshot` | Tạo snapshot đã niêm phong mới sau khi cập nhật hệ thống |
 | `com.apple.rootless.install.heritable` | Ghi vào các đường dẫn được SIP bảo vệ (được tiến trình con kế thừa) |
 | `com.apple.rootless.install` | Ghi vào các đường dẫn được SIP bảo vệ |
 
-### Tìm các SSV Writer
+### <span class="translation-source-anchor" id="finding-ssv-writers"></span>Tìm các tiến trình ghi vào SSV
 
 ```bash
 # Search for binaries with SSV-related entitlements
@@ -72,11 +72,11 @@ JOIN capabilities c ON ec.capability_id = c.id
 WHERE c.name = 'ssv_writer';"
 ```
 
-### Kịch bản tấn công
+### <span class="translation-source-anchor" id="attack-scenarios"></span>Các kịch bản tấn công
 
-#### Snapshot Rollback Attack
+#### <span class="translation-source-anchor" id="snapshot-rollback-attack"></span>Tấn công khôi phục ảnh chụp nhanh
 
-Nếu kẻ tấn công xâm phạm một binary có `com.apple.private.apfs.revert-to-snapshot`, họ có thể **khôi phục system volume về trạng thái trước khi cập nhật**, khôi phục các lỗ hổng đã biết:
+Nếu kẻ tấn công xâm nhập được một tệp nhị phân có quyền `com.apple.private.apfs.revert-to-snapshot`, họ có thể **khôi phục phân vùng hệ thống về trạng thái trước khi cập nhật**, đưa các lỗ hổng đã biết trở lại:
 
 ```bash
 # Conceptual — the snapshot revert operation would:
@@ -88,47 +88,47 @@ diskutil apfs listSnapshots disk3s1
 ```
 
 > [!WARNING]
-> Rollback snapshot thực chất **hoàn tác các bản cập nhật bảo mật**, khôi phục những lỗ hổng kernel và hệ thống đã được vá trước đó. Đây là một trong những thao tác nguy hiểm nhất có thể thực hiện trên các phiên bản macOS hiện đại.
+> Việc khôi phục ảnh chụp nhanh về cơ bản **hoàn tác các bản cập nhật bảo mật**, đưa các lỗ hổng trong nhân và hệ thống đã được vá trước đó trở lại. Đây là một trong những thao tác nguy hiểm nhất có thể thực hiện trên các phiên bản macOS hiện đại.
 
-#### Thay thế tệp nhị phân hệ thống
+#### <span class="translation-source-anchor" id="system-binary-replacement"></span>Thay thế tệp nhị phân hệ thống
 
-Khi kết hợp bypass SIP + khả năng ghi vào SSV, kẻ tấn công có thể:
+Khi đã vượt qua SIP và có khả năng ghi vào SSV, kẻ tấn công có thể:
 
-1. Gắn kết system volume ở chế độ đọc-ghi
-2. Thay thế một system daemon hoặc thư viện framework bằng phiên bản chứa trojan
-3. Niêm phong lại snapshot (hoặc chấp nhận seal bị hỏng nếu SIP đã suy yếu)
-4. Rootkit tồn tại qua các lần khởi động lại và không thể bị các công cụ phát hiện ở userland phát hiện
+1. Gắn phân vùng hệ thống ở chế độ đọc-ghi
+2. Thay thế một daemon hệ thống hoặc thư viện framework bằng phiên bản đã bị cài mã độc
+3. Niêm phong lại ảnh chụp nhanh (hoặc chấp nhận trạng thái niêm phong bị lỗi nếu SIP đã bị suy yếu)
+4. Rootkit vẫn tồn tại sau khi khởi động lại và vô hình trước các công cụ phát hiện ở không gian người dùng
 
-### Các CVE ngoài thực tế
+### <span class="translation-source-anchor" id="real-world-cves"></span>CVE trong thực tế
 
 | CVE | Mô tả |
 |---|---|
-| CVE-2021-30892 | **Shrootless** — bypass SIP bằng cách khai thác entitlement `com.apple.rootless.install.heritable` của `system_installd` để chạy các post-install script tùy ý ([Microsoft](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/))<sup>[[1]](#references)</sup> |
-| CVE-2022-22583 | Bypass SIP: `system_installd` đặt post-install script trong một thư mục được SIP bảo vệ bên dưới `/tmp`, nhưng bản thân `/tmp` không được SIP bảo vệ, vì vậy có thể thay thế thư mục đó bằng cách gắn kết một image lên trên nó ([Trend Micro](https://www.trendmicro.com/en_us/research/22/l/a-technical-analysis-of-cve-2022-22583-and-cve-2022-32800.html))<sup>[[2]](#references)</sup> |
-| CVE-2022-46689 | **MacDirtyCow** — race condition copy-on-write trong XNU cho phép ghi vào các tệp chỉ đọc do root sở hữu ([Worth Doing Badly](https://worthdoingbadly.com/macdirtycow/))<sup>[[3]](#references)</sup> |
+| CVE-2021-30892 | **Shrootless** — vượt qua SIP bằng cách lợi dụng quyền `system_installd` của `com.apple.rootless.install.heritable` để chạy các tập lệnh sau cài đặt tùy ý ([Microsoft](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/))<sup>[[1]](#references)</sup> |
+| CVE-2022-22583 | Vượt qua SIP: `system_installd` đặt tập lệnh sau cài đặt trong một thư mục được SIP bảo vệ bên dưới `/tmp`, nhưng bản thân `/tmp` không được SIP bảo vệ, nên thư mục này có thể bị thay thế bằng cách gắn một ảnh đĩa đè lên nó ([Trend Micro](https://www.trendmicro.com/en_us/research/22/l/a-technical-analysis-of-cve-2022-22583-and-cve-2022-32800.html))<sup>[[2]](#references)</sup> |
+| CVE-2022-46689 | **MacDirtyCow** — cuộc đua copy-on-write trong XNU cho phép ghi vào các tệp chỉ đọc thuộc sở hữu của root ([Worth Doing Badly](https://worthdoingbadly.com/macdirtycow/))<sup>[[3]](#references)</sup> |
 
 ---
 
 ## DataVault
 
-### Thông tin cơ bản
+### <span class="translation-source-anchor" id="basic-information-1"></span>Thông tin cơ bản
 
-**DataVault** là cơ chế bảo vệ filesystem dựa trên entitlement dành cho các tệp và thư mục nhạy cảm. BSD flag `UF_DATAVAULT` (`0x00000080`) đánh dấu một đối tượng là cần entitlement để đọc và ghi; không giống DAC thông thường, việc chỉ trở thành **root** hoặc được cấp Full Disk Access không đáp ứng yêu cầu này khi cơ chế bảo vệ đang được thực thi.<sup>[[4]](#references)[[13]](#references)</sup>
+**DataVault** là cơ chế bảo vệ hệ thống tệp đối với các tệp và thư mục nhạy cảm, được kiểm soát bằng entitlement. Cờ BSD `UF_DATAVAULT` (`0x00000080`) đánh dấu một đối tượng cần có entitlement để đọc và ghi; không giống DAC thông thường, chỉ trở thành **root** hoặc được cấp quyền Truy cập toàn bộ ổ đĩa cũng không đáp ứng yêu cầu kiểm tra đó khi cơ chế bảo vệ đang được thực thi.<sup>[[4]](#references)[[13]](#references)</sup>
 
-Không nên dùng “DataVault” như từ đồng nghĩa cho mọi database được bảo vệ. Các database TCC được quản lý bằng chính sách dành riêng cho TCC/FDA và SIP (xem [macOS TCC](macos-tcc/README.md)), trong khi quyền truy cập vào các mục keychain còn phụ thuộc vào Keychain ACL và cơ chế bảo vệ bằng mật mã (xem [macOS Keychain](../../macos-red-teaming/macos-keychain.md)). Các ví dụ DataVault thực tế thường xuất hiện dưới dạng kho lưu trữ do service sở hữu bên dưới `/private/var/folders/.../0/`, chẳng hạn như kho lưu trữ Screen Time; flag này hiển thị là `datavault` trong BSD file flags khi có thể stat thư mục cha.
+Không dùng “DataVault” làm từ đồng nghĩa cho mọi cơ sở dữ liệu được bảo vệ. Các cơ sở dữ liệu TCC chịu sự chi phối của chính sách riêng của TCC/FDA và SIP (xem [macOS TCC](macos-tcc/README.md)), trong khi quyền truy cập vào các mục trong chuỗi khóa còn phụ thuộc vào ACL của Keychain và cơ chế bảo vệ bằng mật mã (xem [macOS Keychain](../../macos-red-teaming/macos-keychain.md)). Các ví dụ DataVault thực tế thường là những kho dữ liệu do dịch vụ sở hữu, nằm bên dưới `/private/var/folders/.../0/`, chẳng hạn như kho Screen Time; cờ này hiển thị là `datavault` trong các cờ tệp BSD khi có thể lấy thông tin trạng thái của thư mục cha.
 
-### Entitlement của DataVault Controller
+### <span class="translation-source-anchor" id="datavault-controller-entitlements"></span>Entitlement của bộ điều khiển DataVault
 
-| Entitlement | Phạm vi |
+| Quyền được cấp | Ranh giới |
 |---|---|
 | `com.apple.rootless.datavault.controller` | Truy cập/quản lý các đối tượng `UF_DATAVAULT`<sup>[[13]](#references)</sup> |
-| `com.apple.private.tcc.manager` | Quản lý các quyết định TCC; đây là ranh giới quyền riêng tư có liên quan nhưng tách biệt |
-| `com.apple.private.tcc.allow` | Bypass các dịch vụ TCC được chọn, nêu trong giá trị entitlement |
-| `com.apple.rootless.storage.TCC` | Ghi vào kho lưu trữ TCC được SIP bảo vệ |
+| `com.apple.private.tcc.manager` | Quản lý quyết định TCC; đây là ranh giới quyền riêng tư liên quan nhưng tách biệt |
+| `com.apple.private.tcc.allow` | Bỏ qua các dịch vụ TCC được chỉ định trong giá trị entitlement |
+| `com.apple.rootless.storage.TCC` | Ghi vào kho TCC được SIP bảo vệ |
 
-Một process kết hợp entitlement DataVault-controller với chức năng FDA, backup, indexing hoặc IPC đặc biệt đáng chú ý: hãy tìm primitive confused-deputy sao chép một đối tượng được bảo vệ sang một đường dẫn thông thường, thay vì cố mở vault trực tiếp.<sup>[[14]](#references)</sup>
+Một tiến trình kết hợp entitlement của bộ điều khiển DataVault với chức năng FDA, sao lưu, lập chỉ mục hoặc IPC đặc biệt đáng chú ý: hãy tìm kiếm một nguyên thủy deputy bị nhầm lẫn có khả năng sao chép đối tượng được bảo vệ sang một đường dẫn thông thường, thay vì cố mở trực tiếp kho.<sup>[[14]](#references)</sup>
 
-### Tìm DataVault Controller
+### <span class="translation-source-anchor" id="finding-datavault-controllers"></span>Tìm bộ điều khiển DataVault
 
 ```bash
 # BSD flags: a protected object is printed with the `datavault` keyword
@@ -150,9 +150,9 @@ JOIN capabilities c ON ec.capability_id = c.id
 WHERE c.name = 'datavault_controller';"
 ```
 
-### Các kịch bản tấn công
+### <span class="translation-source-anchor" id="attack-scenarios-1"></span>Kịch bản tấn công
 
-#### Sửa đổi trực tiếp cơ sở dữ liệu TCC (ranh giới TCC riêng biệt)
+#### <span class="translation-source-anchor" id="direct-tcc-database-modification-separate-tcc-boundary"></span>Sửa đổi trực tiếp cơ sở dữ liệu TCC (ranh giới TCC riêng biệt)
 
 Nếu kẻ tấn công xâm phạm một tiến trình quản lý TCC (ví dụ: bằng cách chèn mã vào tiến trình có `com.apple.private.tcc.manager`), họ có thể **sửa đổi trực tiếp cơ sở dữ liệu TCC** để cấp bất kỳ quyền TCC nào cho bất kỳ ứng dụng nào:<sup>[[12]](#references)</sup>
 
@@ -167,15 +167,15 @@ VALUES ('kTCCServiceCamera', 'com.attacker.malware', 0, 2, 4, 1);
 ```
 
 > [!CAUTION]
-> Việc sửa đổi cơ sở dữ liệu TCC là **cách vượt qua quyền riêng tư triệt để nhất** — nó âm thầm cấp mọi quyền mà không hiển thị lời nhắc hay dấu hiệu nào cho người dùng. Trong lịch sử, nhiều chuỗi leo thang đặc quyền trên macOS đã kết thúc bằng việc ghi vào cơ sở dữ liệu TCC như payload cuối cùng.
+> Sửa đổi cơ sở dữ liệu TCC là **cách vượt qua quyền riêng tư tối hậu** — nó âm thầm cấp mọi quyền mà không cần lời nhắc cho người dùng hoặc chỉ báo hiển thị nào. Trong lịch sử, nhiều chuỗi leo thang đặc quyền trên macOS đã kết thúc bằng thao tác ghi vào cơ sở dữ liệu TCC làm payload cuối cùng.
 
-#### Truy cập cơ sở dữ liệu Keychain
+#### <span class="translation-source-anchor" id="keychain-database-access"></span>Truy cập cơ sở dữ liệu Keychain
 
-Truy cập thô vào cơ sở dữ liệu nền của keychain không đồng nghĩa với việc có thể truy cập bí mật ở dạng văn bản thuần. Nếu một ranh giới đặc quyền khác cho phép kẻ tấn công sao chép cơ sở dữ liệu, thì vẫn phải tấn công khóa mật mã và ACL của các mục; hãy xem trang [macOS Keychain](../../macos-red-teaming/macos-keychain.md) chuyên biệt thay vì cho rằng entitlement DataVault-controller là đủ.
+Truy cập thô vào cơ sở dữ liệu nền của Keychain không đồng nghĩa với việc truy cập được bí mật ở dạng văn bản thuần. Nếu một ranh giới đặc quyền khác cho phép kẻ tấn công sao chép cơ sở dữ liệu, thì vẫn phải tìm cách tấn công vật liệu khóa và ACL của các mục; hãy xem trang riêng về [macOS Keychain](../../macos-red-teaming/macos-keychain.md) thay vì cho rằng entitlement của bộ điều khiển DataVault là đủ.
 
-#### Ranh giới bản sao lưu: Time Machine
+#### <span class="translation-source-anchor" id="backup-copy-boundary-time-machine"></span>Ranh giới của bản sao lưu: Time Machine
 
-Một phân tích năm 2026 đã chứng minh một mô hình tổng quát hữu ích: `backupd` có cả `com.apple.rootless.datavault.controller` lẫn Full Disk Access để có thể sao chép các kho dữ liệu được bảo vệ. Trên cấu hình được thử nghiệm, `/private/var/folders` nằm trong phạm vi sao lưu của Time Machine và bản sao lưu được mount không thực thi ranh giới DataVault đang áp dụng cho dữ liệu trực tiếp. Nhà nghiên cứu đã dùng cách này để xác định vị trí cơ sở dữ liệu SQLite của Screen Time và đọc mã PIN giới hạn ở dạng văn bản thuần mà không mở kho dữ liệu trực tiếp. Hãy xem đây là một **tấn công qua ranh giới bản sao**: rà soát các tiến trình phụ trách sao lưu, xuất dữ liệu, di chuyển, lập chỉ mục và chẩn đoán có thể đưa dữ liệu trong vault ra dưới một điểm mount hoặc đường dẫn ít bị hạn chế hơn.<sup>[[13]](#references)[[14]](#references)</sup>
+Một phân tích năm 2026 đã chứng minh một mô hình tổng quát hữu ích: `backupd` có cả `com.apple.rootless.datavault.controller` và quyền Truy cập toàn bộ ổ đĩa để sao chép các kho dữ liệu được bảo vệ. Trong cấu hình được thử nghiệm, `/private/var/folders` được đưa vào Time Machine và bản sao lưu đã gắn kết không áp dụng ranh giới DataVault như trên hệ thống đang chạy. Nhà nghiên cứu đã dùng cách này để xác định vị trí kho SQLite của Thời gian sử dụng và đọc mã PIN giới hạn ở dạng văn bản thuần mà không mở kho dữ liệu đang hoạt động. Hãy xem đây là một **tấn công vào ranh giới bản sao**: kiểm kê các tác nhân phụ trách sao lưu, xuất, di chuyển, lập chỉ mục và chẩn đoán có thể đưa dữ liệu trong kho ra ngoài khi được gắn kết hoặc truy cập qua đường dẫn có mức bảo vệ yếu hơn.<sup>[[13]](#references)[[14]](#references)</sup>
 
 ```bash
 # Confirm the deputy's privileges and whether the source tree is included
@@ -188,35 +188,35 @@ db="$(find "$backup/Data/private/var/folders" -path '*/com.apple.ScreenTimeAgent
 sqlite3 "$db" 'SELECT ZPASSCODE1 FROM ZCOREORGANIZATIONSETTINGS WHERE ZPASSCODE1 IS NOT NULL LIMIT 1;'
 ```
 
-Hành vi này phụ thuộc vào phiên bản và bố cục bản sao lưu. Hãy xác minh trên bản build mục tiêu và nhớ rằng đích Time Machine được mã hóa chỉ bảo vệ bản sao khi ổ đĩa đang khóa; khi đã được gắn kết, các quyền truy cập của nó trở thành một phần của bề mặt tấn công.
+Hành vi này phụ thuộc vào phiên bản và cách bố trí bản sao lưu. Hãy xác minh trên bản dựng mục tiêu và lưu ý rằng đích Time Machine được mã hóa chỉ bảo vệ bản sao khi đang khóa; một khi đã gắn kết, các biện pháp kiểm soát truy cập của nó trở thành một phần của bề mặt tấn công.
 
-### Các CVE ngoài thực tế liên quan đến bypass DataVault/TCC
+### <span class="translation-source-anchor" id="real-world-cves-involving-datavaulttcc-bypass"></span>Các CVE thực tế liên quan đến việc vượt qua DataVault/TCC
 
 | CVE | Mô tả |
 |---|---|
-| CVE-2024-44131 | Lỗi race symlink trong FileProvider cho phép một helper có đặc quyền truy cập dữ liệu được TCC bảo vệ ([Jamf](https://www.jamf.com/blog/tcc-bypass-steals-data-from-icloud/))<sup>[[5]](#references)</sup> |
-| CVE-2023-40424 | Với quyền root, **tạo người dùng mới có `NFSHomeDirectory` trỏ đến `TCC.db` do kẻ tấn công kiểm soát**; khi đăng nhập, `tccd` sử dụng tệp này và áp dụng các quyền đã cấp, qua đó truy cập dữ liệu của người dùng khác ([Kandji](https://blog.kandji.io/malware-bypass-tcc))<sup>[[6]](#references)</sup> |
-| CVE-2021-30970 | "powerdir": thay đổi thư mục home của người dùng để cài `TCC.db` do kẻ tấn công kiểm soát ([Microsoft](https://www.microsoft.com/en-us/security/blog/2022/01/10/new-macos-vulnerability-powerdir-could-lead-to-unauthorized-user-data-access/))<sup>[[7]](#references)</sup> |
-| CVE-2021-30713 | Lỗi xác định bundle cho phép ứng dụng **kế thừa các quyền TCC của một bundle khác** mà không cần hỏi người dùng; **XCSSET** đã khai thác lỗi này ngoài thực tế để chụp ảnh màn hình desktop ([Jamf](https://www.jamf.com/blog/zero-day-tcc-bypass-discovered-in-xcsset-malware/))<sup>[[8]](#references)</sup> |
-| CVE-2020-9934 | `tccd` dựng đường dẫn DB từ `$HOME`, vì vậy `launchctl setenv HOME` chuyển hướng nó đến `TCC.db` do kẻ tấn công kiểm soát ([Matt Shockley](https://medium.com/@mattshockl/cve-2020-9934-bypassing-the-os-x-transparency-consent-and-control-tcc-framework-for-4e14806f1de8))<sup>[[9]](#references)</sup> |
-| CVE-2020-29621 | `coreaudiod` có `com.apple.private.tcc.manager` **và** tắt library validation, vì vậy một HAL plug-in được đặt trong `/Library/Audio/Plug-Ins/HAL` có thể cấp mọi quyền TCC ([Wojciech Reguła](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/))<sup>[[10]](#references)</sup> |
+| CVE-2024-44131 | Cuộc đua symlink trong FileProvider cho phép một trình trợ giúp có đặc quyền truy cập dữ liệu được TCC bảo vệ ([Jamf](https://www.jamf.com/blog/tcc-bypass-steals-data-from-icloud/))<sup>[[5]](#references)</sup> |
+| CVE-2023-40424 | Với quyền root, **tạo người dùng mới có `NFSHomeDirectory` trỏ đến `TCC.db` do kẻ tấn công kiểm soát**; khi đăng nhập, `tccd` sử dụng cơ sở dữ liệu này và các quyền được cấp sẽ có hiệu lực, cho phép truy cập dữ liệu của người dùng khác ([Kandji](https://blog.kandji.io/malware-bypass-tcc))<sup>[[6]](#references)</sup> |
+| CVE-2021-30970 | “powerdir”: thay đổi thư mục chính của người dùng để cài một TCC.db do kẻ tấn công kiểm soát ([Microsoft](https://www.microsoft.com/en-us/security/blog/2022/01/10/new-macos-vulnerability-powerdir-could-lead-to-unauthorized-user-data-access/))<sup>[[7]](#references)</sup> |
+| CVE-2021-30713 | Lỗ hổng kết luận gói cho phép ứng dụng **kế thừa các quyền TCC của một gói khác** mà không cần nhắc người dùng; **XCSSET** đã khai thác lỗ hổng này ngoài thực tế để chụp ảnh màn hình màn hình nền ([Jamf](https://www.jamf.com/blog/zero-day-tcc-bypass-discovered-in-xcsset-malware/))<sup>[[8]](#references)</sup> |
+| CVE-2020-9934 | `tccd` tạo đường dẫn cơ sở dữ liệu từ `$HOME`, vì vậy `launchctl setenv HOME` chuyển hướng đường dẫn đó đến một `TCC.db` do kẻ tấn công kiểm soát ([Matt Shockley](https://medium.com/@mattshockl/cve-2020-9934-bypassing-the-os-x-transparency-consent-and-control-tcc-framework-for-4e14806f1de8))<sup>[[9]](#references)</sup> |
+| CVE-2020-29621 | `coreaudiod` có `com.apple.private.tcc.manager` **và** đã tắt tính năng xác thực thư viện, vì vậy một trình bổ trợ HAL được đặt trong `/Library/Audio/Plug-Ins/HAL` có thể cấp quyền TCC tùy ý ([Wojciech Reguła](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/))<sup>[[10]](#references)</sup> |
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
-- [1] [Microsoft phát hiện lỗ hổng macOS mới Shrootless, có thể bypass System Integrity Protection](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
+- [1] [Microsoft phát hiện lỗ hổng macOS mới Shrootless, có thể vượt qua System Integrity Protection](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
 - [2] [Phân tích kỹ thuật: CVE-2022-22583 - Trend Micro](https://www.trendmicro.com/en_us/research/22/l/a-technical-analysis-of-cve-2022-22583-and-cve-2022-32800.html)
-- [3] [MacDirtyCow - Làm dở còn hơn không làm](https://worthdoingbadly.com/macdirtycow/)
-- [4] [Bảo mật nền tảng Apple — Data Protection](https://support.apple.com/guide/security/data-protection-overview-sece3bee0835/web)
-- [5] [Jamf Threat Labs - CVE-2024-44131: TCC bypass đánh cắp dữ liệu từ iCloud](https://www.jamf.com/blog/tcc-bypass-steals-data-from-icloud/)
-- [6] [Kandji - Vạch trần malware macOS: Bypass TCC](https://blog.kandji.io/malware-bypass-tcc)
-- [7] [Lỗ hổng macOS mới "powerdir" có thể dẫn đến truy cập trái phép dữ liệu người dùng](https://www.microsoft.com/en-us/security/blog/2022/01/10/new-macos-vulnerability-powerdir-could-lead-to-unauthorized-user-data-access/)
-- [8] [Phát hiện TCC bypass zero-day trong malware XCSSET](https://www.jamf.com/blog/zero-day-tcc-bypass-discovered-in-xcsset-malware/)
-- [9] [CVE-2020–9934: Bypass framework Transparency, Consent, and Control (TCC) của macOS](https://medium.com/@mattshockl/cve-2020-9934-bypassing-the-os-x-transparency-consent-and-control-tcc-framework-for-4e14806f1de8)
-- [10] [Phát nhạc và bypass TCC, hay CVE-2020-29621](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/)
-- [11] [Cơn ác mộng về các bản cập nhật OTA của Apple (APFS Snapshots)](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/)
+- [3] [MacDirtyCow - Làm tệ cũng đáng](https://worthdoingbadly.com/macdirtycow/)
+- [4] [Bảo mật nền tảng Apple — Bảo vệ dữ liệu](https://support.apple.com/guide/security/data-protection-overview-sece3bee0835/web)
+- [5] [Jamf Threat Labs - CVE-2024-44131: Vượt qua TCC, đánh cắp dữ liệu từ iCloud](https://www.jamf.com/blog/tcc-bypass-steals-data-from-icloud/)
+- [6] [Kandji - Phơi bày mã độc macOS: Vượt qua TCC](https://blog.kandji.io/malware-bypass-tcc)
+- [7] [Lỗ hổng macOS mới “powerdir” có thể dẫn đến truy cập trái phép dữ liệu người dùng](https://www.microsoft.com/en-us/security/blog/2022/01/10/new-macos-vulnerability-powerdir-could-lead-to-unauthorized-user-data-access/)
+- [8] [Phát hiện cách vượt qua TCC zero-day trong mã độc XCSSET](https://www.jamf.com/blog/zero-day-tcc-bypass-discovered-in-xcsset-malware/)
+- [9] [CVE-2020–9934: Vượt qua khung TCC (Tính minh bạch, Sự đồng ý và Kiểm soát) của macOS](https://medium.com/@mattshockl/cve-2020-9934-bypassing-the-os-x-transparency-consent-and-control-tcc-framework-for-4e14806f1de8)
+- [10] [Phát nhạc và vượt qua TCC, hay còn gọi là CVE-2020-29621](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/)
+- [11] [Cơn ác mộng về các bản cập nhật OTA của Apple (ảnh chụp APFS)](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/)
 - [12] [Objective-See — Khai thác TCC](https://objective-see.org/blog/blog_0x4C.html)
 - [13] [XNU `stat.h` — `UF_DATAVAULT`](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/stat.h)
-- [14] [Cách bypass mật mã Screen Time của chính bạn — phân tích mã nguồn và Time Machine/DataVault](https://tangled.org/dunkirk.sh/zera/commit/e6b6236c395e5c9ec1a27ad2a76217d8cc2b4312)
+- [14] [Cách vượt qua mật mã Thời gian sử dụng của chính bạn — phân tích mã nguồn và Time Machine/DataVault](https://tangled.org/dunkirk.sh/zera/commit/e6b6236c395e5c9ec1a27ad2a76217d8cc2b4312)
 {{#include ../../../banners/hacktricks-training.md}}
