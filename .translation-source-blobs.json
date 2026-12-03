@@ -17,6 +17,7 @@
     "src/AI/AI-llm-architecture/7.2.-fine-tuning-to-follow-instructions.md": "5661caca3222042e3a048aba357ff55a61c08236",
     "src/AI/AI-llm-architecture/README.md": "956becdc37915db37ad83c6f640a58cb9d8c73f9",
     "src/SUMMARY.md": "6fb13176943c16812c31a4d166bd1e21fb069a92",
+    "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-__malloc_hook.md": "189b305df5d2c83fd97d4e97555810afd4313df0",
     "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-__printf_arginfo_table.md": "d0699b689242e2bb095539d09f8a22432c3b383a",
     "src/binary-exploitation/common-binary-protections-and-bypasses/libc-protections.md": "136f88169915727eb28f04105a3f89c16312720c",
     "src/binary-exploitation/common-binary-protections-and-bypasses/memory-tagging-extension-mte.md": "860e8865a49c3d38531369d0a8c17bd1c42a52e7",
