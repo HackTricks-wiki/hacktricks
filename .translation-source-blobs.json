@@ -270,6 +270,7 @@
     "src/pentesting-web/sql-injection/sqlmap/second-order-injection-sqlmap.md": "fbb8c010d57d405e13545b61047b5fa2a34e5f3d",
     "src/pentesting-web/ssti-server-side-template-injection/README.md": "e86b580d03fdaead8d39892e9a5412ed8d453833",
     "src/pentesting-web/xs-search/cookie-bomb-+-onerror-xs-leak.md": "9c6e7e33d5287c3f09c6ec4d4676234466ae8baa",
+    "src/pentesting-web/xs-search/css-injection/README.md": "405199adbe75bf8f266c43324cb06a56fd9b2858",
     "src/pentesting-web/xss-cross-site-scripting/iframes-in-xss-and-csp.md": "bc33fd9d197fd66fec2a3cc5653a47125ed33030",
     "src/pentesting-web/xss-cross-site-scripting/js-hoisting.md": "4fa4479e715e6c331b7c324f083105e248b10f1d",
     "src/pentesting-web/xss-cross-site-scripting/other-js-tricks.md": "74a49234daaa9dc6149702f74fd790a2036a8fec",
