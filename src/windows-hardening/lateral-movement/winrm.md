@@ -2,57 +2,57 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-WinRM, Windows ortamlarında en kullanışlı **lateral movement** taşıma yöntemlerinden biridir; SMB service oluşturma hilelerine gerek kalmadan **WS-Man/HTTP(S)** üzerinden uzak bir shell sağlar. Hedefte **5985/5986** açıksa ve principal'ınız remoting kullanma iznine sahipse, çoğu zaman “geçerli kimlik bilgileri”nden “etkileşimli shell”e çok hızlı geçebilirsiniz.
+WinRM, Windows ortamlarında en kullanışlı **yatay hareket** yöntemlerinden biridir; çünkü SMB hizmeti oluşturma hilelerine gerek kalmadan **WS-Man/HTTP(S)** üzerinden uzak bir kabuk sunar. Hedefte **5985/5986** açıksa ve hesabınızın uzaktan bağlantı kurma izni varsa, çoğu zaman "geçerli kimlik bilgileri"nden "etkileşimli kabuk"a çok hızlı geçebilirsiniz.
 
-**Protokol/service enumeration**, listener'lar, WinRM'i etkinleştirme, `Invoke-Command` ve genel istemci kullanımı için şuraya bakın:
+**Protokol/hizmet numaralandırması**, dinleyiciler, WinRM'yi etkinleştirme, `Invoke-Command` ve genel istemci kullanımı için şuraya bakın:
 
 {{#ref}}
 ../../network-services-pentesting/5985-5986-pentesting-winrm.md
 {{#endref}}
 
-## Operatörler WinRM'i neden tercih ediyor?
+## <span class="translation-source-anchor" id="why-operators-like-winrm"></span>Operatörler WinRM'yi neden tercih ediyor?
 
-- SMB/RPC yerine **HTTP/HTTPS** kullanır; bu nedenle PsExec tarzı execution'ın engellendiği yerlerde çoğu zaman çalışır.
-- **Kerberos** ile hedefe yeniden kullanılabilir kimlik bilgileri gönderilmesini önler.
-- **Windows**, **Linux** ve **Python** araçlarıyla (`winrs`, `evil-winrm`, `pypsrp`, `netexec`) sorunsuz çalışır.
-- Etkileşimli PowerShell remoting yolu, hedefte kimliği doğrulanmış kullanıcının bağlamında **`wsmprovhost.exe`** başlatır; bu, service tabanlı exec'ten operasyonel olarak farklıdır.
+- SMB/RPC yerine **HTTP/HTTPS** kullanır; bu nedenle PsExec tarzı yürütmenin engellendiği yerlerde bile çoğunlukla çalışır.
+- **Kerberos** ile hedefe yeniden kullanılabilir kimlik bilgileri gönderilmez.
+- **Windows**, **Linux** ve **Python** araçlarıyla sorunsuz çalışır (`winrs`, `evil-winrm`, `pypsrp`, `netexec`).
+- Etkileşimli PowerShell uzaktan bağlantısı, hedefte kimliği doğrulanmış kullanıcının bağlamında **`wsmprovhost.exe`** işlemini başlatır; bu, hizmet tabanlı yürütmeden operasyonel olarak farklıdır.
 
-## Erişim modeli ve ön koşullar
+## <span class="translation-source-anchor" id="access-model-and-prerequisites"></span>Erişim modeli ve ön koşullar
 
-Uygulamada, WinRM lateral movement başarısı **üç** şeye bağlıdır:
+Uygulamada, WinRM ile başarılı yatay hareket **üç** şeye bağlıdır:
 
-1. Hedefte bir **WinRM listener** (`5985`/`5986`) ve erişime izin veren firewall kuralları bulunmalıdır.
-2. Hesap, endpoint'te **kimlik doğrulayabilmelidir**.
-3. Hesabın **remoting session açma izni** olmalıdır.
+1. Hedefte bir **WinRM dinleyicisi** (`5985`/`5986`) ve erişime izin veren güvenlik duvarı kuralları bulunmalıdır.
+2. Hesap, uç noktada **kimlik doğrulaması** yapabilmelidir.
+3. Hesabın **uzaktan bağlantı oturumu açma** izni olmalıdır.
 
-Bu erişimi sağlamanın yaygın yolları:
+Bu erişimi elde etmenin yaygın yolları:
 
-- Hedefte **Local Administrator** olmak.
-- Yeni sistemlerde **Remote Management Users**, bu gruba hâlâ izin veren sistemlerde/bileşenlerde ise **WinRMRemoteWMIUsers__** üyesi olmak.
-- Local security descriptor'lar / PowerShell remoting ACL değişiklikleriyle açıkça devredilmiş remoting hakları.
+- Hedefte **Yerel Yönetici** olmak.
+- Daha yeni sistemlerde **Uzaktan Yönetim Kullanıcıları** grubuna veya bu grubu hâlâ tanıyan sistemlerde/bileşenlerde **WinRMRemoteWMIUsers__** grubuna üye olmak.
+- Yerel güvenlik tanımlayıcıları / PowerShell uzaktan bağlantı ACL değişiklikleri aracılığıyla açıkça devredilmiş uzaktan bağlantı hakları.
 
-Admin haklarıyla bir makineyi zaten kontrol ediyorsanız, burada açıklanan tekniklerle tam admin grubu üyeliği olmadan da **WinRM erişimi devredebileceğinizi** unutmayın:
+Yönetici haklarıyla bir bilgisayarı zaten kontrol ediyorsanız, burada açıklanan teknikleri kullanarak **tam yönetici grubu üyeliği olmadan da WinRM erişimi devredebileceğinizi** unutmayın:
 
 {{#ref}}
 ../active-directory-methodology/security-descriptors.md
 {{#endref}}
 
-### Lateral movement sırasında önem taşıyan kimlik doğrulama tuzakları
+### <span class="translation-source-anchor" id="authentication-gotchas-that-matter-during-lateral-movement"></span>Yatay hareket sırasında önem taşıyan kimlik doğrulama ayrıntıları
 
-- **Kerberos için hostname/FQDN gerekir**. IP üzerinden bağlanırsanız istemci genellikle **NTLM/Negotiate**'e geri döner.
-- **Workgroup** veya trust'ların kesiştiği uç durumlarda NTLM genellikle **HTTPS** kullanılmasını veya hedefin istemcide **TrustedHosts** listesine eklenmesini gerektirir.
-- Workgroup'te Negotiate üzerinden **local account** kullanıldığında, yerleşik Administrator hesabı kullanılmadıkça veya `LocalAccountTokenFilterPolicy=1` ayarlanmadıkça UAC uzaktan erişim kısıtlamaları erişimi engelleyebilir.
-- PowerShell remoting varsayılan olarak **`HTTP/<host>` SPN**'ini kullanır. **`HTTP/<host>`** başka bir service account'a zaten kaydedilmiş ortamlarda WinRM Kerberos `0x80090322` hatasıyla başarısız olabilir; port içeren bir SPN kullanın veya bu SPN'in mevcut olduğu durumlarda **`WSMAN/<host>`**'e geçin.<sup>[[3]](#references)</sup>
+- **Kerberos, ana bilgisayar adı/FQDN gerektirir**. IP adresiyle bağlanırsanız istemci genellikle **NTLM/Negotiate** yöntemine geri döner.
+- **Çalışma grubu** veya güven sınırlarını aşan özel durumlarda NTLM genellikle ya **HTTPS** kullanılmasını ya da hedefin istemcideki **TrustedHosts** listesine eklenmesini gerektirir.
+- Çalışma grubunda Negotiate üzerinden **yerel hesaplarla** bağlanırken, yerleşik Yönetici hesabı kullanılmadıkça veya `LocalAccountTokenFilterPolicy=1` ayarlanmadıkça UAC'nin uzaktan erişim kısıtlamaları erişimi engelleyebilir.
+- PowerShell uzaktan bağlantısı varsayılan olarak **`HTTP/<host>` SPN**'ini kullanır. `HTTP/<host>` zaten başka bir hizmet hesabına kayıtlıysa WinRM Kerberos `0x80090322` hatası verebilir; bağlantı noktası belirtilmiş bir SPN kullanın veya söz konusu SPN mevcutsa **`WSMAN/<host>`** değerine geçin.<sup>[[3]](#references)</sup>
 
-Password spraying sırasında geçerli kimlik bilgileri elde ederseniz, bunların shell'e erişim sağlayıp sağlamadığını kontrol etmenin en hızlı yolu çoğu zaman WinRM üzerinden doğrulamaktır:
+Parola püskürtme sırasında geçerli kimlik bilgileri elde ederseniz, bunların bir kabuk erişimi sağlayıp sağlamadığını kontrol etmenin en hızlı yolu genellikle WinRM üzerinden doğrulamaktır:
 
 {{#ref}}
 ../active-directory-methodology/password-spraying.md
 {{#endref}}
 
-## Linux'tan Windows'a lateral movement
+## <span class="translation-source-anchor" id="linux-to-windows-lateral-movement"></span>Linux'tan Windows'a yanal hareket
 
-### Doğrulama ve tek seferlik execution için NetExec / CrackMapExec
+### <span class="translation-source-anchor" id="netexec--crackmapexec-for-validation-and-one-shot-execution"></span>Doğrulama ve tek seferlik çalıştırma için NetExec / CrackMapExec
 
 ```bash
 # Validate creds and execute a simple command
@@ -65,9 +65,9 @@ netexec winrm <HOST_FQDN> -u <USER> -H <NTHASH> -x "hostname"
 netexec winrm <HOST_FQDN> -u <USER> -H <NTHASH> -X '$PSVersionTable'
 ```
 
-### Evil-WinRM ile etkileşimli shell'ler
+### <span class="translation-source-anchor" id="evil-winrm-for-interactive-shells"></span>Etkileşimli kabuklar için Evil-WinRM
 
-`evil-winrm`, **parolaları**, **NT hash'lerini**, **Kerberos ticket'larını**, **client certificate'larını**, dosya aktarımını ve bellekte PowerShell/.NET yüklemeyi desteklediğinden Linux'tan en kullanışlı etkileşimli seçenektir.
+`evil-winrm`, **parolaları**, **NT karmalarını**, **Kerberos biletlerini**, **istemci sertifikalarını**, dosya aktarımını ve belleğe yüklenen PowerShell/.NET'i desteklediğinden Linux'tan kullanılabilecek en elverişli etkileşimli seçenek olmaya devam ediyor.
 
 ```bash
 # Password
@@ -81,9 +81,9 @@ export KRB5CCNAME=./user.ccache
 evil-winrm -i <HOST_FQDN> -r <REALM.LOCAL>
 ```
 
-### Kerberos SPN uç durumu: `HTTP` vs `WSMAN`
+### <span class="translation-source-anchor" id="kerberos-spn-edge-case-http-vs-wsman"></span>Kerberos SPN uç durumu: `HTTP` yerine `WSMAN`
 
-Varsayılan **`HTTP/<host>`** SPN Kerberos hatalarına yol açtığında, bunun yerine **`WSMAN/<host>`** bileti istemeyi/kullanmayı deneyin. Bu durum, **`HTTP/<host>`** SPN'sinin zaten başka bir hizmet hesabına atanmış olduğu sıkılaştırılmış veya alışılmadık kurumsal ortamlarda görülür.<sup>[[3]](#references)</sup>
+Varsayılan **`HTTP/<host>`** SPN'si Kerberos hatalarına neden olduğunda, bunun yerine **`WSMAN/<host>`** bileti istemeyi/kullanmayı deneyin. Bu durum, `HTTP/<host>` öğesinin zaten başka bir hizmet hesabına bağlı olduğu sıkılaştırılmış veya sıra dışı kurumsal kurulumlarda görülür.<sup>[[3]](#references)</sup>
 
 ```bash
 # Example: use a WSMAN ticket instead of the default HTTP SPN
@@ -91,25 +91,25 @@ export KRB5CCNAME=administrator@WSMAN_srv01.domain.local@DOMAIN.LOCAL.ccache
 evil-winrm -i srv01.domain.local -r DOMAIN.LOCAL --spn WSMAN
 ```
 
-Bu, genel bir `HTTP` ticket'ı yerine özellikle **WSMAN** service ticket'ı oluşturduğunuz veya istediğiniz **RBCD / S4U** abuse sonrasında da kullanışlıdır.
+Bu, genel bir `HTTP` bileti yerine özellikle bir **WSMAN** hizmet bileti sahteciliği yaptığınızda veya istediğiniz **RBCD / S4U** kötüye kullanımından sonra da işe yarar.
 
-### Sertifika tabanlı kimlik doğrulama
+### <span class="translation-source-anchor" id="certificate-based-authentication"></span>Sertifika tabanlı kimlik doğrulama
 
-WinRM, **client certificate authentication** yöntemini de destekler; ancak sertifikanın hedefte bir **local account** ile eşlenmiş olması gerekir. Offensive açıdan bu şu durumlarda önemlidir:
+WinRM ayrıca **istemci sertifikasıyla kimlik doğrulamayı** destekler; ancak sertifika hedefte bir **yerel hesaba** eşlenmiş olmalıdır. Saldırgan açısından bu, şu durumlarda önem taşır:
 
-- WinRM için önceden eşlenmiş geçerli bir client certificate ve private key'i çaldıysanız/dışa aktardıysanız;
-- Bir principal için sertifika elde etmek ve ardından başka bir authentication path'e geçmek üzere **AD CS / Pass-the-Certificate** abuse ettiyseniz;
-- Parola tabanlı remoting yöntemlerinden özellikle kaçınan ortamlarda çalışıyorsanız.
+- WinRM için önceden eşlenmiş geçerli bir istemci sertifikasını ve özel anahtarını çaldınız/dışa aktardınız;
+- bir sorumlu için sertifika elde etmek ve ardından başka bir kimlik doğrulama yoluna geçmek amacıyla **AD CS / Sertifikayla Geçiş** yöntemini kötüye kullandınız;
+- parola tabanlı uzaktan erişimden özellikle kaçınan ortamlarda çalışıyorsunuz.
 
 ```bash
 evil-winrm -i <HOST_FQDN> -S -c user.crt -k user.key
 ```
 
-Client-certificate WinRM, parola/hash/Kerberos kimlik doğrulamasına kıyasla çok daha az yaygındır; ancak mevcut olduğunda, parola değişiminden sonra da çalışmaya devam eden **passwordless lateral movement** yolu sunabilir.
+İstemci sertifikalı WinRM, parola/karmayla/Kerberos kimlik doğrulamasına kıyasla çok daha seyrek kullanılır; ancak mevcut olduğunda parola değişiminden sonra da geçerliliğini koruyan **parolasız yanal hareket** yolu sağlayabilir.
 
-### Python / `pypsrp` ile otomasyon
+### <span class="translation-source-anchor" id="python--automation-with-pypsrp"></span>`pypsrp` ile Python / otomasyon
 
-Operatör shell'i yerine otomasyona ihtiyacınız varsa, `pypsrp` Python'dan NTLM, certificate auth, Kerberos ve CredSSP desteğiyle WinRM/PSRP kullanmanızı sağlar.<sup>[[2]](#references)</sup>
+Operatör kabuğu yerine otomasyona ihtiyacınız varsa, `pypsrp` Python'dan WinRM/PSRP kullanmanızı sağlar ve **NTLM**, **sertifika kimlik doğrulaması**, **Kerberos** ve **CredSSP** desteği sunar.<sup>[[2]](#references)</sup>
 
 ```python
 from pypsrp.client import Client
@@ -125,10 +125,10 @@ print(stdout, stderr, rc)
 ```
 
 
-Yüksek seviyeli `Client` sarmalayıcısından daha ayrıntılı denetime ihtiyacınız varsa, düşük seviyeli `WSMan` + `RunspacePool` API’leri operatörlerin sık karşılaştığı iki sorun için kullanışlıdır:
+Üst düzey `Client` sarmalayıcısından daha ayrıntılı denetime ihtiyacınız varsa, alt düzey `WSMan` + `RunspacePool` API'leri operatörlerin sık karşılaştığı iki sorun için kullanışlıdır:
 
-- birçok PowerShell istemcisinin varsayılan `HTTP` beklentisi yerine, Kerberos hizmeti/SPN olarak **`WSMAN`** kullanmaya zorlamak;
-- **`Microsoft.PowerShell`** yerine **JEA** / özel oturum yapılandırması gibi **varsayılan olmayan bir PSRP endpoint**’ine bağlanmak.
+- birçok PowerShell istemcisinin kullandığı varsayılan `HTTP` beklentisi yerine Kerberos hizmeti/SPN olarak **`WSMAN`** kullanmaya zorlamak;
+- `Microsoft.PowerShell` yerine **varsayılan olmayan bir PSRP uç noktasına** , örneğin **JEA** / özel oturum yapılandırmasına bağlanmak.
 
 ```python
 from pypsrp.wsman import WSMan
@@ -147,64 +147,64 @@ with wsman, RunspacePool(wsman, configuration_name="MyJEAEndpoint") as pool, Pow
     print(output)
 ```
 
-### Lateral movement sırasında özel PSRP uç noktaları ve JEA önemlidir
+### <span class="translation-source-anchor" id="custom-psrp-endpoints-and-jea-matter-during-lateral-movement"></span>Özel PSRP uç noktaları ve JEA, yanal hareket sırasında önem taşır
 
-Başarılı bir WinRM kimlik doğrulaması, **her zaman** varsayılan ve kısıtlamasız `Microsoft.PowerShell` uç noktasına erişeceğiniz anlamına gelmez. Olgun ortamlarda kendi ACL’lerine ve run-as davranışlarına sahip **özel oturum yapılandırmaları** veya **JEA** uç noktaları bulunabilir.<sup>[[1]](#references)</sup>
+WinRM kimlik doğrulamasının başarılı olması, her zaman kısıtlamasız varsayılan `Microsoft.PowerShell` uç noktasına erişeceğiniz anlamına **gelmez** . Olgun ortamlarda kendi ACL'leri ve çalıştırma davranışları olan **özel oturum yapılandırmaları** veya **JEA** uç noktaları bulunabilir.<sup>[[1]](#references)</sup>
 
-Bir Windows ana bilgisayarında zaten code execution elde ettiyseniz ve hangi remoting yüzeylerinin mevcut olduğunu anlamak istiyorsanız, kayıtlı uç noktaları listeleyin:
+Bir Windows ana bilgisayarında zaten kod çalıştırabiliyorsanız ve hangi uzaktan erişim yüzeylerinin mevcut olduğunu anlamak istiyorsanız, kayıtlı uç noktaları listeleyin:
 
 ```powershell
 Get-PSSessionConfiguration | Select-Object Name, Permission
 ```
 
-Kullanışlı bir endpoint varsa, varsayılan shell yerine onu açıkça hedefleyin:
+Kullanışlı bir uç nokta mevcutsa varsayılan kabuk yerine onu açıkça hedefleyin:
 
 ```powershell
 Enter-PSSession -ComputerName srv01.domain.local -ConfigurationName MyJEAEndpoint
 ```
 
-Pratik offensive etkileri:
+Saldırı açısından pratik sonuçlar:
 
-- **Kısıtlı** bir endpoint, hizmet denetimi, dosya erişimi, süreç oluşturma veya keyfi .NET / harici komut yürütme için doğru cmdlet’leri/fonksiyonları sunuyorsa lateral movement için yine de yeterli olabilir.
-- **Yanlış yapılandırılmış bir JEA** rolü, `Start-Process` gibi tehlikeli komutları, geniş joker karakterleri, yazılabilir provider’ları veya amaçlanan kısıtlamalardan kaçmanıza olanak tanıyan özel proxy fonksiyonlarını sunuyorsa özellikle değerlidir.
-- **RunAs sanal hesapları** veya **gMSA’lerle** desteklenen endpoint’ler, çalıştırdığınız komutların etkin güvenlik bağlamını değiştirir. Özellikle gMSA destekli bir endpoint, normal bir WinRM oturumunun klasik delegation sorunuyla karşılaşacağı durumlarda bile **ikinci hop üzerinde ağ kimliği** sağlayabilir.
+- **Kısıtlanmış** bir uç nokta; hizmet denetimi, dosya erişimi, işlem oluşturma veya keyfî .NET / harici komut yürütme için doğru cmdlet’leri/işlevleri sunuyorsa yanal hareket için yine de yeterli olabilir.
+- **Yanlış yapılandırılmış bir JEA** rolü, `Start-Process` gibi tehlikeli komutları, geniş joker karakterleri, yazılabilir sağlayıcıları veya amaçlanan kısıtlamaları aşmanızı sağlayan özel proxy işlevlerini sunduğunda özellikle değerlidir.
+- **RunAs sanal hesapları** veya **gMSA’ler** tarafından desteklenen uç noktalar, çalıştırdığınız komutların etkin güvenlik bağlamını değiştirir. Özellikle gMSA destekli bir uç nokta, normal bir WinRM oturumu klasik yetkilendirme sorununa takılsa bile **ikinci atlamada ağ kimliği** sağlayabilir.
 
-Özel bir kısıtlı endpoint için etkin komut ve script izinlerini ayrı ayrı inceleyin: Kısa bir `Get-Command` listesi, mevcut bir `.ps1` dosyasının çalıştırılamayacağını tek başına kanıtlamaz. [JEA rol yetenekleri](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/role-capabilities), hangi script yollarının çağrılabileceğini açıkça denetler; diğer özel endpoint’ler farklı oturum kuralları uygulayabilir. İzin verilen bir script başka bir host için credential oluştururken depolanmış bir `SecureString` kullanıyorsa, açık bir key olmadan oluşturulan blob [Windows DPAPI](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/convertfrom-securestring) kullanır ve şifresini çözmek için genellikle korumayı sağlayan kullanıcı ve makine bağlamı gerekir. Yazılabilir kaynak kodu veya kopyalanmış bir blob’u host’lar arası bir yetki yükseltme yolu olarak değerlendirmeden önce script’in ACL’sini, izin verilen çağrılma biçimini, run-as kimliğini ve sonraki aşamalardaki credential haklarını inceleyin. Pasif enumeration sırasında korunan değeri yazdırmayın.
+Özel bir kısıtlı uç nokta için, etkin komut izinlerini ve betik izinlerini ayrı ayrı inceleyin: kısa bir `Get-Command` listesi, mevcut bir `.ps1` dosyasının çalıştırılamayacağını tek başına kanıtlamaz. [JEA rolü yetenekleri](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/role-capabilities), hangi betik yollarının çağrılabileceğini açıkça denetler; diğer özel uç noktalar farklı oturum kuralları uygulayabilir. İzin verilen bir betik, başka bir ana bilgisayar için kimlik bilgisi oluşturmak üzere depolanmış bir `SecureString` kullanıyorsa, açık bir anahtar olmadan oluşturulan bir blob, [Windows DPAPI](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/convertfrom-securestring) kullanır ve şifresini çözmek için genellikle korumayı sağlayan kullanıcının ve makinenin bağlamını gerektirir. Yazılabilir kaynak kodu veya kopyalanmış bir blob’u ana bilgisayarlar arası bir ayrıcalık yükseltme yolu olarak değerlendirmeden önce betiğin ACL’sini, izin verilen çağrılma biçimini, çalıştırma kimliğini ve sonraki aşamalardaki kimlik bilgisi haklarını inceleyin. Pasif numaralandırma sırasında korunan değeri yazdırmayın.
 
-Dosya yolu kabul eden özel bir JEA fonksiyonu için kayıtlı endpoint ACL’sini, eşlenen rol yeteneğini ve etkin run-as kimliğini birlikte inceleyin. Çağıran taraf `NoLanguage` modundayken fonksiyon gövdesi sistemin varsayılan dil modunda çalışabilir; sanal hesap ayrıca yerel yönetici haklarına da sahip olabilir. Fonksiyon izin verilen bir dizini ham string prefix ile denetliyor ve ardından sağlanan yolu okuyorsa `..` bileşenleri bu dizinin dışına çözümlenebilir. Sınır; çağıranın dil modu veya görünürdeki prefix değil, fonksiyonun kimliği altında çözümlenen yoldur. Okunabilir bir `.psrc` veya `.pssc` dosyasını ayrıcalıklı dosya okuma bulgusu olarak değerlendirmeden önce erişilebilir fonksiyonu ve son yol doğrulamasını teyit edin. Microsoft’un [JEA rol yeteneği](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/role-capabilities) ve [güvenlik konuları](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations) kılavuzlarına bakın.
+Dosya yolu kabul eden özel bir JEA işlevi için kayıtlı uç noktanın ACL’sini, eşlenmiş rol yeteneğini ve etkin çalıştırma kimliğini birlikte inceleyin. Çağıran taraf `NoLanguage` modundayken işlev gövdesi sistemin varsayılan dil modunda çalışabilir; sanal bir hesabın yerel yönetici hakları da olabilir. İşlev izin verilen bir dizini ham bir dize önekiyle denetliyor ve ardından sağlanan yolu okuyorsa, `..` bileşenleri bu dizinin dışına çözümlenebilir. Sınır; çağıranın dil modu veya görünürdeki önek değil, işlevin kimliği altında çözümlenen yoldur. Okunabilir bir `.psrc` veya `.pssc` dosyasını ayrıcalıklı dosya okuma bulgusu olarak değerlendirmeden önce erişilebilir işlevi ve son yol doğrulamasını teyit edin. Microsoft’un [JEA rol yeteneği](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/role-capabilities) ve [güvenlik konuları](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations) yönergelerine bakın.
 
-## Windows yerel WinRM lateral movement
+## <span class="translation-source-anchor" id="windows-native-winrm-lateral-movement"></span>Windows yerel WinRM ile yanal hareket
 
 ### `winrs.exe`
 
-`winrs.exe` yerleşik olarak gelir ve etkileşimli bir PowerShell remoting oturumu açmadan **yerel WinRM komut yürütme** istediğinizde kullanışlıdır:
+`winrs.exe` yerleşik bir araçtır ve etkileşimli bir PowerShell uzaktan yönetim oturumu açmadan **yerel WinRM komut yürütmesi** istediğinizde kullanışlıdır:
 
 ```cmd
 winrs -r:srv01.domain.local cmd /c whoami
 winrs -r:https://srv01.domain.local:5986 -u:DOMAIN\\user -p:Password123! hostname
 ```
 
-İki flag'i unutmak kolaydır ve pratikte önem taşır:
+Pratikte unutulması kolay ve önemli iki bayrak vardır:
 
-- Uzak principal yerel yönetici **değilse**, genellikle `/noprofile` gerekir.
-- `/allowdelegate`, uzak shell'in kimlik bilgilerinizi **üçüncü bir host** üzerinde kullanmasını sağlar (örneğin, komut `\\fileserver\share` gerektirdiğinde).
+- Uzak asıl kullanıcı **yerel yönetici değilse** genellikle `/noprofile` gerekir.
+- `/allowdelegate`, uzak kabuğun kimlik bilgilerinizi **üçüncü bir ana bilgisayara** karşı kullanmasını sağlar (örneğin, komutun `\\fileserver\share` yoluna erişmesi gerektiğinde).
 
 ```cmd
 winrs -r:srv01.domain.local /noprofile cmd /c set
 winrs -r:srv01.domain.local /allowdelegate cmd /c dir \\fileserver.domain.local\share
 ```
 
-Operasyonel açıdan, `winrs.exe` genellikle aşağıdakine benzer bir uzak işlem zinciriyle sonuçlanır:
+Operasyonel açıdan `winrs.exe` genellikle aşağıdakine benzer bir uzak işlem zinciri oluşturur:
 
 ```text
 svchost.exe (DcomLaunch) -> winrshost.exe -> cmd.exe /c <command>
 ```
 
-Bunu hatırlamakta fayda var; çünkü service-based exec yönteminden ve etkileşimli PSRP oturumlarından farklıdır.
+Bunu akılda tutmakta fayda var; çünkü hizmet tabanlı yürütmeden ve etkileşimli PSRP oturumlarından farklıdır.
 
-### `winrm.cmd` / PowerShell remoting yerine WS-Man COM
+### <span class="translation-source-anchor" id="winrmcmd--ws-man-com-instead-of-powershell-remoting"></span>PowerShell uzaktan yönetimi yerine `winrm.cmd` / WS-Man COM
 
-`Enter-PSSession` kullanmadan, WS-Man üzerinden WMI sınıflarını çağırarak **WinRM transport** üzerinden de komut yürütebilirsiniz. Böylece taşıma katmanı WinRM olarak kalırken uzaktan yürütme mekanizması **WMI `Win32_Process.Create`** olur:
+Ayrıca `Enter-PSSession` kullanmadan, WS-Man üzerinden WMI sınıflarını çağırarak **WinRM aktarımı** aracılığıyla da komut yürütebilirsiniz. Böylece aktarım WinRM olarak kalırken uzak yürütme ilkeli **WMI `Win32_Process.Create`** olur:
 
 ```cmd
 winrm invoke Create wmicimv2/Win32_Process @{CommandLine="cmd.exe /c whoami > C:\\Windows\\Temp\\who.txt"} -r:srv01.domain.local
@@ -212,13 +212,13 @@ winrm invoke Create wmicimv2/Win32_Process @{CommandLine="cmd.exe /c whoami > C:
 
 Bu yaklaşım şu durumlarda kullanışlıdır:
 
-- PowerShell logging yoğun şekilde izleniyorsa.
-- Klasik bir PS remoting iş akışı olmadan **WinRM transport** kullanmak istiyorsanız.
-- **`WSMan.Automation`** COM object etrafında özel araçlar geliştiriyor veya kullanıyorsanız.
+- PowerShell günlükleri yakından izleniyorsa.
+- Klasik bir PS uzaktan yönetim iş akışı olmadan **WinRM aktarımını** kullanmak istiyorsanız.
+- **`WSMan.Automation`** COM nesnesi etrafında özel araçlar geliştiriyor veya kullanıyorsanız.
 
-## WinRM'e NTLM relay (WS-Man)
+## <span class="translation-source-anchor" id="ntlm-relay-to-winrm-ws-man"></span>WinRM'e (WS-Man) NTLM aktarımı
 
-SMB relay signing nedeniyle engellendiğinde ve LDAP relay kısıtlandığında, **WS-Man/WinRM** hâlâ cazip bir relay hedefi olabilir. Modern `ntlmrelayx.py`, **WinRM relay servers** içerir ve **`wsman://`** veya **`winrms://`** hedeflerine relay yapabilir.
+SMB aktarımı imzalama nedeniyle engellendiğinde ve LDAP aktarımı kısıtlandığında, **WS-Man/WinRM** hâlâ cazip bir aktarım hedefi olabilir. Modern `ntlmrelayx.py`, **WinRM aktarım sunucuları** içerir ve **`wsman://`** veya **`winrms://`** hedeflerine aktarım yapabilir.
 
 ```bash
 # Relay to HTTP WinRM
@@ -228,30 +228,31 @@ ntlmrelayx.py -t wsman://srv01.domain.local --no-smb-server -smb2support
 ntlmrelayx.py -t winrms://srv01.domain.local --no-smb-server -smb2support
 ```
 
-İki pratik not:
+Uygulamaya yönelik iki not:
 
-- Relay, hedef **NTLM** kabul ettiğinde ve relayed principal'ın WinRM kullanmasına izin verildiğinde en kullanışlıdır.
-- Güncel Impacket kodu, **`WSMANIDENTIFY: unauthenticated`** isteklerini özellikle ele alır; böylece `Test-WSMan` tarzı probe'lar relay akışını bozmaz.
+- Aktarım, hedef **NTLM** 'i kabul ettiğinde ve aktarılan asıl kullanıcı WinRM kullanma yetkisine sahip olduğunda en kullanışlıdır.
+- Impacket'in güncel kodu, **`WSMANIDENTIFY: unauthenticated`** isteklerini özellikle işler; böylece `Test-WSMan` tarzı yoklamalar aktarım akışını bozmaz.
 
-İlk WinRM oturumunu aldıktan sonraki çoklu hop kısıtları için bkz.:
+İlk WinRM oturumunu açtıktan sonraki çoklu atlama kısıtlamaları için şunlara bakın:
 
 {{#ref}}
 ../active-directory-methodology/kerberos-double-hop-problem.md
 {{#endref}}
 
-## OPSEC ve tespit notları
+## <span class="translation-source-anchor" id="opsec-and-detection-notes"></span>OPSEC ve tespit notları
 
-- **Interactive PowerShell remoting** genellikle hedefte **`wsmprovhost.exe`** oluşturur.
-- **`winrs.exe`** genellikle **`winrshost.exe`** oluşturur ve ardından istenen child process'i başlatır.
-- Özel **JEA** endpoint'leri, eylemleri **`WinRM_VA_*`** virtual account'ları veya yapılandırılmış bir **gMSA** olarak çalıştırabilir; bu da normal bir user-context shell'e kıyasla hem telemetry'yi hem de second-hop davranışını değiştirir.<sup>[[1]](#references)</sup>
-- Raw `cmd.exe` yerine PSRP kullanıyorsanız **network logon** telemetry'si, WinRM service event'leri ve PowerShell operational/script-block logging bekleyin.
-- Yalnızca tek bir komuta ihtiyacınız varsa `winrs.exe` veya tek seferlik WinRM execution, uzun süre çalışan bir interactive remoting session'dan daha az gürültülü olabilir.
-- Kerberos kullanılabiliyorsa hem trust sorunlarını hem de istemci tarafında `TrustedHosts` için gereken zahmetli değişiklikleri azaltmak amacıyla IP + NTLM yerine **FQDN + Kerberos** tercih edin.
+- **Etkileşimli PowerShell uzaktan yönetimi** genellikle hedefte **`wsmprovhost.exe`** oluşturur.
+- **`winrs.exe`** genellikle **`winrshost.exe`** dosyasını ve ardından istenen alt süreci oluşturur.
+- Özel **JEA** uç noktaları, işlemleri **`WinRM_VA_*`** sanal hesapları veya yapılandırılmış bir **gMSA** olarak yürütebilir; bu da telemetriyi ve ikinci atlama davranışını normal bir kullanıcı bağlamındaki kabuğa kıyasla değiştirir.<sup>[[1]](#references)</sup>
+- Ham `cmd.exe` yerine PSRP kullanıyorsanız **ağ oturumu açma** telemetrisi, WinRM hizmeti olayları ve PowerShell operasyonel/komut bloğu günlüklerinin oluşmasını bekleyin.
+- Yalnızca tek bir komuta ihtiyacınız varsa, `winrs.exe` veya tek seferlik WinRM yürütmesi, uzun süreli etkileşimli bir uzaktan yönetim oturumundan daha az dikkat çekebilir.
+- Kerberos kullanılabiliyorsa, hem güven sorunlarını hem de istemci tarafında `TrustedHosts` üzerinde yapılması gereken uygunsuz değişiklikleri azaltmak için IP + NTLM yerine **FQDN + Kerberos** kullanmayı tercih edin.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Microsoft: JEA Güvenlik Hususları](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
+- [1] [Microsoft: JEA Güvenlik Konuları](https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/security-considerations?view=powershell-7.6)
 - [2] [pypsrp README](https://github.com/jborean93/pypsrp)
-- [3] [Microsoft: PowerShell'i WinRM üzerinden uzak bir sunucuya bağlarken `0x80090322` hatası](https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/error-0x80090322-when-connecting-powershell-to-remote-server-via-winrm)
+- [3] [Microsoft: PowerShell'i WinRM aracılığıyla uzak sunucuya bağlarken `0x80090322` hatası](https://learn.microsoft.com/en-us/troubleshoot/windows-server/system-management-components/error-0x80090322-when-connecting-powershell-to-remote-server-via-winrm)
+
 
 {{#include ../../banners/hacktricks-training.md}}
