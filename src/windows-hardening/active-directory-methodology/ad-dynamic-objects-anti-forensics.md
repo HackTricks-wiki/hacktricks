@@ -1,81 +1,83 @@
-# AD Dynamic Objects (dynamicObject) Anti-Forensics
+# <span class="translation-source-anchor" id="ad-dynamic-objects-dynamicobject-anti-forensics"></span>Αντι-εγκληματολογική ανάλυση δυναμικών αντικειμένων AD (dynamicObject)
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Βασικές αρχές λειτουργίας και ανίχνευσης
+## <span class="translation-source-anchor" id="mechanics--detection-basics"></span>Βασικές αρχές λειτουργίας και εντοπισμού
 
-- Κάθε object που δημιουργείται με την auxiliary class **`dynamicObject`** αποκτά **`entryTTL`** (αντίστροφη μέτρηση σε seconds) και **`msDS-Entry-Time-To-Die`** (απόλυτη ημερομηνία λήξης). Όταν το `entryTTL` φτάσει στο 0 **και το object δεν έχει descendants**, ο Garbage Collector το διαγράφει χωρίς tombstone/recycle-bin, διαγράφοντας τον creator και τα timestamps και εμποδίζοντας την ανάκτηση.<sup>[[4]](#references)</sup>
-- Το **`entryTTL` είναι operational/constructed attribute**: ζητήστε το ρητά σε LDAP queries. Το TTL μπορεί να ανανεωθεί είτε με ενημέρωση του `entryTTL` πριν από τη λήξη είτε μέσω του LDAP TTL refresh OID **`1.3.6.1.4.1.1466.101.119.1`**.
-- Τα ελάχιστα/προεπιλεγμένα TTL είναι forest-wide AVAs στο **`CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,...` → `msDS-Other-Settings`**: `DynamicObjectMinTTLSeconds=<seconds>` και `DynamicObjectDefaultTTLSeconds=<seconds>`. Η Microsoft τεκμηριώνει τα **86400s** ως το προεπιλεγμένο TTL και τα **900s** ως το προεπιλεγμένο ελάχιστο έγκυρο TTL· το schema range του `entryTTL` είναι **1–31557600s** (ένα second έως ένα έτος).<sup>[[3]](#references)</sup> Τα dynamic objects **δεν υποστηρίζονται στα Configuration/Schema partitions**.
-- Δεν υπάρχει **static→dynamic conversion** ούτε tombstone phase μετά τη λήξη. Οι IR teams δεν μπορούν να βασιστούν σε deleted-object controls ή στο Recycle Bin· πρέπει να καταγράψουν το live object/metadata πριν το αφαιρέσει ο GC.
-- Το refresh είναι **replica-sensitive**: αν το TTL ανανεωθεί πολύ κοντά στη λήξη, ένα άλλο writable replica ή ο GC μπορεί να διαγράψει το object τοπικά πριν αναπαραχθεί το refresh. Επομένως, τα πολύ σύντομα TTL λειτουργούν καλύτερα όταν ο attacker γνωρίζει ποιο DC θα εξυπηρετήσει το abuse, ενώ οι defenders πρέπει να κάνουν query σε **όλα τα naming contexts / replicas** κατά το triage.
-- Η διαγραφή μπορεί να καθυστερήσει μερικά λεπτά σε DCs με σύντομο uptime (<24h), αφήνοντας ένα στενό response window για query/backup των attributes. Εντοπίστε το με **alerting σε νέα objects που περιέχουν `entryTTL`/`msDS-Entry-Time-To-Die`** και συσχετίστε τα με orphan SIDs/broken links.<sup>[[1]](#references)</sup>
+- Κάθε αντικείμενο που δημιουργείται με την βοηθητική κλάση **`dynamicObject`** αποκτά **`entryTTL`** (αντίστροφη μέτρηση σε δευτερόλεπτα) και **`msDS-Entry-Time-To-Die`** (απόλυτη ημερομηνία λήξης). Όταν το `entryTTL` φτάσει στο 0 **και το αντικείμενο δεν έχει απογόνους**, ο Συλλέκτης Απορριμμάτων το διαγράφει χωρίς tombstone/κάδο ανακύκλωσης, διαγράφοντας τον δημιουργό και τις χρονικές σημάνσεις και αποκλείοντας την ανάκτηση.<sup>[[4]](#references)</sup>
+- Το **`entryTTL` είναι λειτουργικό/κατασκευασμένο χαρακτηριστικό**: ζητήστε το ρητά σε ερωτήματα LDAP. Η TTL μπορεί να ανανεωθεί είτε με ενημέρωση του `entryTTL` πριν από τη λήξη είτε μέσω του OID ανανέωσης TTL του LDAP **`1.3.6.1.4.1.1466.101.119.1`**.
+- Οι ελάχιστες/προεπιλεγμένες τιμές TTL είναι τιμές AVA σε επίπεδο δάσους στο **`CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,...` → `msDS-Other-Settings`**: `DynamicObjectMinTTLSeconds=<seconds>` και `DynamicObjectDefaultTTLSeconds=<seconds>`. Η Microsoft τεκμηριώνει τα **86400s** ως προεπιλεγμένη TTL και τα **900s** ως την προεπιλεγμένη ελάχιστη έγκυρη TTL· το εύρος του σχήματος `entryTTL` είναι **1–31557600s** (από ένα δευτερόλεπτο έως ένα έτος).<sup>[[3]](#references)</sup> Τα δυναμικά αντικείμενα **δεν υποστηρίζονται στα διαμερίσματα Configuration/Schema**.
+- Δεν υπάρχει **μετατροπή από στατικό σε δυναμικό αντικείμενο** ούτε φάση tombstone μετά τη λήξη. Οι ομάδες αντιμετώπισης περιστατικών δεν μπορούν να βασιστούν σε μηχανισμούς διαχείρισης διαγραμμένων αντικειμένων ή στον Κάδο Ανακύκλωσης· πρέπει να καταγράψουν το ενεργό αντικείμενο/μεταδεδομένα πριν το αφαιρέσει ο GC.
+- Η ανανέωση είναι **ευαίσθητη στα αντίγραφα**: αν η TTL ανανεωθεί πολύ κοντά στη λήξη, ένα άλλο εγγράψιμο αντίγραφο ή ο GC μπορεί και πάλι να διαγράψει το αντικείμενο τοπικά πριν αναπαραχθεί η ανανέωση. Επομένως, οι πολύ σύντομες TTL λειτουργούν καλύτερα όταν ο εισβολέας γνωρίζει ποιος DC θα εξυπηρετήσει την κατάχρηση, ενώ οι αμυνόμενοι θα πρέπει κατά τη διαλογή να ερωτούν **όλα τα περιβάλλοντα ονοματοδοσίας / αντίγραφα** .
+- Η διαγραφή μπορεί να καθυστερήσει λίγα λεπτά σε DC με μικρό χρόνο λειτουργίας (<24h), αφήνοντας ένα στενό χρονικό περιθώριο για ερώτημα/δημιουργία αντιγράφου ασφαλείας των χαρακτηριστικών. Εντοπίστε την με **ειδοποιήσεις για νέα αντικείμενα που φέρουν `entryTTL`/`msDS-Entry-Time-To-Die`** και συσχετίστε τα με ορφανά SID/κατεστραμμένους συνδέσμους.<sup>[[1]](#references)</sup>
 
-### Edge cases του expiry graph και του reference cleanup
+### <span class="translation-source-anchor" id="expiry-graph-and-reference-cleanup-edge-cases"></span>Γράφημα λήξης και ειδικές περιπτώσεις εκκαθάρισης αναφορών
 
-- Κάθε descendant κάτω από ένα dynamic object πρέπει να είναι και το ίδιο dynamic. Ένα expired dynamic parent συλλέγεται από τον GC μόνο αφού γίνει leaf· αν ένας descendant έχει μεταγενέστερο `msDS-Entry-Time-To-Die`, το DC μεταθέτει τη λήξη του parent πέρα από τη μέγιστη λήξη descendant. Κατά συνέπεια, ένα writable dynamic subtree μπορεί να **pin/extend ένα parent που φαίνεται έτοιμο να εξαφανιστεί**: κάντε enumerate ολόκληρο το subtree και μην χρησιμοποιείτε το παρατηρούμενο `entryTTL` του parent ως deadline για το cleanup.<sup>[[4]](#references)</sup>
-- Το expiry cleanup είναι **schema-link-aware**. Τα replicas αφαιρούν linked attribute values που αναφέρονται στο deleted dynamic object, αλλά διατηρούν nonlinked values. Αναμένετε το συνηθισμένο forward/back-link membership να καθαρίζεται, ενώ integer/SID/string references όπως `primaryGroupID`, SIDs ενσωματωμένα στο `nTSecurityDescriptor` ή κείμενο `gPLink` μπορεί να παραμένουν ως forensic residue.<sup>[[4]](#references)</sup>
+- Κάθε απόγονος κάτω από ένα δυναμικό αντικείμενο πρέπει επίσης να είναι δυναμικός. Ένας δυναμικός γονέας που έχει λήξει συλλέγεται από τον Συλλέκτη Απορριμμάτων μόνο όταν γίνει φύλλο· αν ένας απόγονος έχει μεταγενέστερο `msDS-Entry-Time-To-Die`, ο DC μεταθέτει τη λήξη του γονέα πέρα από τη μέγιστη ημερομηνία λήξης των απογόνων. Κατά συνέπεια, ένα εγγράψιμο δυναμικό υποδέντρο μπορεί να **καθυστερήσει/παρατείνει τη ζωή ενός γονέα που φαίνεται έτοιμος να εξαφανιστεί**: απαριθμήστε ολόκληρο το υποδέντρο και μην χρησιμοποιείτε το παρατηρούμενο `entryTTL` του γονέα ως προθεσμία εκκαθάρισης.<sup>[[4]](#references)</sup>
+- Η εκκαθάριση κατά τη λήξη είναι **ενήμερη για τους συνδέσμους του σχήματος**. Τα αντίγραφα αφαιρούν τις τιμές συνδεδεμένων χαρακτηριστικών που αναφέρονται στο διαγραμμένο δυναμικό αντικείμενο, αλλά διατηρούν τις μη συνδεδεμένες τιμές. Αναμένεται να εκκαθαριστούν οι συνηθισμένες συμμετοχές μέσω προωθημένων/αντίστροφων συνδέσμων, ενώ ακέραιες τιμές, SID και συμβολοσειρές, όπως το `primaryGroupID`, SID ενσωματωμένα στο `nTSecurityDescriptor` ή κείμενο `gPLink`, μπορεί να παραμείνουν ως εγκληματολογικά κατάλοιπα.<sup>[[4]](#references)</sup>
 
-## Fast Enumeration / Live Triage
+## <span class="translation-source-anchor" id="fast-enumeration--live-triage"></span>Ταχεία απαρίθμηση / ζωντανή διαλογή
 
-- Κάντε query σε **όλα τα `namingContexts` από το RootDSE**, όχι μόνο στο domain NC. Το dynamic abuse μπορεί να βρίσκεται στα **`DomainDnsZones`/`ForestDnsZones`** (`dnsNode`) ή σε application partitions.
-- Όσο το object είναι ακόμη ζωντανό, κάντε αμέσως dump τα **replication metadata** και τυχόν linked attributes/ACLs. Μετά τη λήξη μπορεί να σας μείνουν μόνο **broken `gPLink` values, orphan SIDs ή cached DNS answers**.<sup>[[1]](#references)</sup>
+- Υποβάλετε ερώτημα για **όλα τα `namingContexts` από το RootDSE**, όχι μόνο για το NC του τομέα. Η κατάχρηση δυναμικών αντικειμένων μπορεί να βρίσκεται στα **`DomainDnsZones`/`ForestDnsZones`** (`dnsNode`) ή σε διαμερίσματα εφαρμογών.
+- Όσο το αντικείμενο είναι ακόμη ενεργό, καταγράψτε αμέσως τα **μεταδεδομένα αναπαραγωγής** και τυχόν συνδεδεμένα χαρακτηριστικά/ACL. Μετά τη λήξη, μπορεί να απομείνουν μόνο **κατεστραμμένες τιμές `gPLink`, ορφανά SID ή αποθηκευμένες απαντήσεις DNS**.<sup>[[1]](#references)</sup>
+
 ```powershell
 (Get-ADForest).Domains | ForEach-Object {
-Get-ADDomainController -Filter * -Server $_ | ForEach-Object {
-$dc = $_.HostName
-(Get-ADRootDSE -Server $dc).namingContexts | ForEach-Object {
-Get-ADObject -Server $dc -LDAPFilter '(objectClass=dynamicObject)' -SearchBase $_ `
--Properties entryTTL,msDS-Entry-Time-To-Die,gPCFileSysPath,msDS-CreatorSID |
-Select-Object @{n='DC';e={$dc}},DistinguishedName,entryTTL,msDS-Entry-Time-To-Die,gPCFileSysPath,msDS-CreatorSID
-}
-}
+  Get-ADDomainController -Filter * -Server $_ | ForEach-Object {
+    $dc = $_.HostName
+    (Get-ADRootDSE -Server $dc).namingContexts | ForEach-Object {
+      Get-ADObject -Server $dc -LDAPFilter '(objectClass=dynamicObject)' -SearchBase $_ `
+        -Properties entryTTL,msDS-Entry-Time-To-Die,gPCFileSysPath,msDS-CreatorSID |
+        Select-Object @{n='DC';e={$dc}},DistinguishedName,entryTTL,msDS-Entry-Time-To-Die,gPCFileSysPath,msDS-CreatorSID
+    }
+  }
 }
 repadmin /showobjmeta <DC> <distinguishedName>
 ```
-## Παράκαμψη MAQ με Self-Deleting Computers
 
-- Το προεπιλεγμένο **`ms-DS-MachineAccountQuota` = 10** επιτρέπει σε οποιονδήποτε authenticated user να δημιουργεί computers. Προσθέστε το `dynamicObject` κατά τη δημιουργία, ώστε το computer να διαγράφεται μόνο του και να **απελευθερώνει τη θέση quota**, διαγράφοντας παράλληλα τα ίχνη.
+## <span class="translation-source-anchor" id="maq-evasion-with-self-deleting-computers"></span>Παράκαμψη του MAQ με υπολογιστές που αυτοδιαγράφονται
+
+- Η προεπιλεγμένη τιμή **`ms-DS-MachineAccountQuota` = 10** επιτρέπει σε οποιονδήποτε πιστοποιημένο χρήστη να δημιουργεί υπολογιστές. Προσθέστε το `dynamicObject` κατά τη δημιουργία, ώστε ο υπολογιστής να αυτοδιαγραφεί και να **ελευθερώσει τη θέση ποσόστωσης** , διαγράφοντας παράλληλα τα ίχνη.
 - Τροποποίηση του Powermad μέσα στο `New-MachineAccount` (λίστα objectClass):
-```powershell
-$request.Attributes.Add((New-Object "System.DirectoryServices.Protocols.DirectoryAttribute" -ArgumentList "objectClass", "dynamicObject", "Computer")) > $null
-```
-- Αν το ζητούμενο TTL είναι **κάτω από το `DynamicObjectMinTTL`**, αναμένετε προσαρμογή ή απόρριψη από τον server, ανάλογα με τη διαδρομή δημιουργίας. Σε πολλά domains το effective floor είναι **900s** και το fallback/default παραμένει **86400s**. Το ADUC μπορεί να αποκρύπτει το `entryTTL`, αλλά τα LDP/LDAP queries το αποκαλύπτουν.
-- Όσο το object υπάρχει, οι defenders μπορούν ακόμη να ανακτήσουν τον unprivileged creator από το **`msDS-CreatorSID`** στο computer object. Μόλις λήξει το dynamic computer, αυτή η απόδοση εξαφανίζεται μαζί με το object.<sup>[[1]](#references)</sup>
+  ```powershell
+  $request.Attributes.Add((New-Object "System.DirectoryServices.Protocols.DirectoryAttribute" -ArgumentList "objectClass", "dynamicObject", "Computer")) > $null
+  ```
+- Αν η ζητούμενη TTL είναι **κάτω από το `DynamicObjectMinTTL`**, αναμένετε προσαρμογή από την πλευρά του διακομιστή ή απόρριψη, ανάλογα με τη διαδρομή δημιουργίας· σε πολλούς τομείς το πραγματικό κατώτατο όριο είναι **900s** και η εναλλακτική/προεπιλεγμένη τιμή παραμένει **86400s**. Το ADUC μπορεί να αποκρύπτει το `entryTTL`, αλλά τα ερωτήματα LDP/LDAP το αποκαλύπτουν.
+- Όσο υπάρχει το αντικείμενο, οι αμυνόμενοι μπορούν ακόμη να ανακτήσουν τον μη προνομιούχο δημιουργό από το **`msDS-CreatorSID`** του αντικειμένου υπολογιστή. Μόλις λήξει το δυναμικό αντικείμενο υπολογιστή, αυτή η απόδοση παύει να υπάρχει μαζί του.<sup>[[1]](#references)</sup>
 
-## Stealth Primary Group Membership
+## <span class="translation-source-anchor" id="stealth-primary-group-membership"></span>Κρυφή συμμετοχή στην κύρια ομάδα
 
-- Δημιουργήστε ένα **dynamic security group** και, στη συνέχεια, ορίστε το **`primaryGroupID`** ενός user στο RID αυτού του group, ώστε να αποκτήσει effective membership που **δεν εμφανίζεται στο `memberOf`**, αλλά λαμβάνεται υπόψη στα Kerberos/access tokens.<sup>[[1]](#references)</sup>
-- Η λήξη του TTL **διαγράφει το group παρά την προστασία διαγραφής του primary group**, αφήνοντας τον user με ένα κατεστραμμένο `primaryGroupID` που δείχνει σε ανύπαρκτο RID και χωρίς tombstone για τη διερεύνηση του τρόπου με τον οποίο παραχωρήθηκε το privilege.
-- Το reporting εξαρτάται από το tool: τα **`Get-ADGroupMember` / `net group`** συνήθως επιλύουν membership που προέρχεται από primary group, ενώ τα **`memberOf`** και **`Get-ADGroup -Properties member`** όχι. Για ευρύτερο tradecraft σχετικά με το `primaryGroupID`, δείτε [αυτή την άλλη σελίδα σχετικά με DCShadow και PGID abuse](dcshadow.md).
-- Για targets που **δεν προστατεύονται από το AdminSDHolder**, οι attackers μπορούν να συνδυάσουν το dynamic-group trick με ένα **DACL deny για την ανάγνωση του `primaryGroupID`** (ή του attribute `member` του group), ώστε να αποκρύψουν τη σύνδεση από πολλά LDAP/PowerShell workflows ακόμη και πριν λήξει το group.<sup>[[2]](#references)</sup>
+- Δημιουργήστε μια **δυναμική ομάδα ασφαλείας** και, στη συνέχεια, ορίστε το **`primaryGroupID`** ενός χρήστη στο RID αυτής της ομάδας, ώστε να αποκτήσει ουσιαστική συμμετοχή που **δεν εμφανίζεται στο `memberOf`** , αλλά αναγνωρίζεται στα διακριτικά Kerberos/πρόσβασης.<sup>[[1]](#references)</sup>
+- Η λήξη του TTL **διαγράφει την ομάδα παρά την προστασία από τη διαγραφή της κύριας ομάδας**, αφήνοντας στον χρήστη ένα αλλοιωμένο `primaryGroupID` που δείχνει σε ανύπαρκτο RID, χωρίς tombstone για τη διερεύνηση του τρόπου εκχώρησης του προνομίου.
+- Η αναφορά εξαρτάται από το εργαλείο: τα **`Get-ADGroupMember` / `net group`** συνήθως επιλύουν τη συμμετοχή που προκύπτει από την κύρια ομάδα, ενώ τα **`memberOf`** και **`Get-ADGroup -Properties member`** όχι. Για ευρύτερες τεχνικές σχετικά με το `primaryGroupID`, δείτε [αυτήν την άλλη σελίδα σχετικά με την κατάχρηση των DCShadow και PGID](dcshadow.md).
+- Για στόχους που **δεν προστατεύονται από το AdminSDHolder** , οι εισβολείς μπορούν να συνδυάσουν το τέχνασμα της δυναμικής ομάδας με μια **άρνηση DACL για την ανάγνωση του `primaryGroupID`** (ή του χαρακτηριστικού `member` της ομάδας), ώστε να αποκρύψουν τη σύνδεση από πολλές ροές εργασίας LDAP/PowerShell ακόμη και πριν λήξει η ομάδα.<sup>[[2]](#references)</sup>
 
-## AdminSDHolder Orphan-SID Pollution
+## <span class="translation-source-anchor" id="adminsdholder-orphan-sid-pollution"></span>Ρύπανση του AdminSDHolder με ορφανό SID
 
-- Προσθέστε ACEs για έναν **short-lived dynamic user/group** στο **`CN=AdminSDHolder,CN=System,...`**. Μετά τη λήξη του TTL, το SID γίνεται **μη επιλύσιμο (“Unknown SID”)** στο template ACL και το **SDProp (~60 min)** προωθεί αυτό το orphan SID σε όλα τα protected Tier-0 objects.
-- Τα forensics χάνουν την απόδοση, επειδή το principal έχει εξαφανιστεί (χωρίς deleted-object DN). Παρακολουθείτε για **νέα dynamic principals + ξαφνικά orphan SIDs σε AdminSDHolder/privileged ACLs**.<sup>[[1]](#references)</sup>
+- Προσθέστε ACE για έναν **βραχύβιο δυναμικό χρήστη/ομάδα** στο **`CN=AdminSDHolder,CN=System,...`**. Μετά τη λήξη του TTL, το SID καθίσταται **μη επιλύσιμο («Άγνωστο SID»)** στο ACL του προτύπου και το **SDProp (~60 λεπτά)** μεταδίδει αυτό το ορφανό SID σε όλα τα προστατευμένα αντικείμενα Tier-0.
+- Οι εγκληματολογικές έρευνες χάνουν τη δυνατότητα απόδοσης, επειδή η κύρια οντότητα έχει εξαφανιστεί (δεν υπάρχει DN διαγραμμένου αντικειμένου). Παρακολουθείτε για **νέες δυναμικές κύριες οντότητες και ξαφνικά ορφανά SID στα ACL του AdminSDHolder/προνομιούχων αντικειμένων**.<sup>[[1]](#references)</sup>
 
-## Dynamic GPO Execution με Self-Destructing Evidence
+## <span class="translation-source-anchor" id="dynamic-gpo-execution-with-self-destructing-evidence"></span>Εκτέλεση δυναμικού GPO με αυτοκαταστρεφόμενα ίχνη
 
-- Δημιουργήστε ένα **dynamic `groupPolicyContainer`** object με κακόβουλο **`gPCFileSysPath`** (π.χ. SMB share à la GPODDITY) και συνδέστε το μέσω **`gPLink`** σε ένα target OU.
-- Οι clients επεξεργάζονται την policy και ανακτούν περιεχόμενο από το attacker SMB. Όταν λήξει το TTL, το GPO object (και το `gPCFileSysPath`) εξαφανίζεται· παραμένει μόνο ένα **broken `gPLink`** GUID, αφαιρώντας τα LDAP evidence του payload που εκτελέστηκε.
-- Αυτό είναι λειτουργικά καθαρότερο από το κλασικό **GPODDITY-style** cleanup: αντί να επαναφέρετε εσείς το αρχικό `gPCFileSysPath`, το AD αφαιρεί αυτόματα το malicious GPC μόλις λήξει ο timer.<sup>[[1]](#references)</sup> Δείτε το [ACL persistence abuse](acl-persistence-abuse/README.md#gpcfilesyspath-poisoning-with-gpoddity) για τις λεπτομέρειες του protocol και των tools, αντί να τις επαναλάβουμε εδώ.
+- Δημιουργήστε ένα **δυναμικό αντικείμενο `groupPolicyContainer`** με κακόβουλο **`gPCFileSysPath`** (π.χ. κοινόχρηστο στοιχείο SMB όπως στο GPODDITY) και **συνδέστε το μέσω του `gPLink`** με μια OU-στόχο.
+- Οι υπολογιστές-πελάτες εφαρμόζουν την πολιτική και ανακτούν περιεχόμενο από το SMB του εισβολέα. Όταν λήξει το TTL, το αντικείμενο GPO (και το `gPCFileSysPath`) εξαφανίζεται· απομένει μόνο ένα **ανενεργό GUID `gPLink`** , αφαιρώντας τα αποδεικτικά στοιχεία της εκτελεσμένης ωφέλιμης ενέργειας από το LDAP.
+- Αυτό είναι λειτουργικά πιο καθαρό από τον κλασικό καθαρισμό τύπου **GPODDITY** : αντί να επαναφέρετε οι ίδιοι την αρχική τιμή του `gPCFileSysPath`, το AD αφαιρεί αυτόματα το κακόβουλο GPC μόλις λήξει ο χρονοδιακόπτης.<sup>[[1]](#references)</sup> Δείτε την ενότητα [Κατάχρηση εμμονής μέσω ACL](acl-persistence-abuse/README.md#gpcfilesyspath-poisoning-with-gpoddity) για λεπτομέρειες σχετικά με το πρωτόκολλο και τα εργαλεία, αντί να τις επαναλάβουμε εδώ.
 
-## Ephemeral AD-Integrated DNS Redirection
+## <span class="translation-source-anchor" id="ephemeral-ad-integrated-dns-redirection"></span>Προσωρινή ανακατεύθυνση DNS ενσωματωμένου στο AD
 
-- Τα AD DNS records είναι **`dnsNode`** objects στα **DomainDnsZones/ForestDnsZones**. Η δημιουργία τους ως **dynamic objects** επιτρέπει προσωρινό host redirection (credential capture/MITM). Οι clients κάνουν cache την κακόβουλη A/AAAA response· το record αργότερα διαγράφεται μόνο του, ώστε το zone να φαίνεται καθαρό (το DNS Manager μπορεί να χρειάζεται zone reload για την ανανέωση της προβολής).
-- Detection: δημιουργήστε alert για **οποιοδήποτε DNS record φέρει `dynamicObject`/`entryTTL`** μέσω replication/event logs· τα transient records σπάνια εμφανίζονται στα standard DNS logs.<sup>[[1]](#references)</sup>
+- Οι εγγραφές DNS του AD είναι αντικείμενα **`dnsNode`** στις ζώνες **DomainDnsZones/ForestDnsZones**. Η δημιουργία τους ως **δυναμικών αντικειμένων** επιτρέπει την προσωρινή ανακατεύθυνση κεντρικών υπολογιστών (υποκλοπή διαπιστευτηρίων/MITM). Οι υπολογιστές-πελάτες αποθηκεύουν στην κρυφή μνήμη την κακόβουλη απόκριση A/AAAA· η εγγραφή αυτοδιαγράφεται αργότερα, ώστε η ζώνη να φαίνεται καθαρή (ενδέχεται να χρειαστεί επαναφόρτωση της ζώνης στο DNS Manager για ανανέωση της προβολής).
+- Εντοπισμός: δημιουργήστε ειδοποίηση για **κάθε εγγραφή DNS που φέρει `dynamicObject`/`entryTTL`** , μέσω αρχείων καταγραφής αναπαραγωγής/συμβάντων· οι παροδικές εγγραφές σπάνια εμφανίζονται στα τυπικά αρχεία καταγραφής DNS.<sup>[[1]](#references)</sup>
 
-## Hybrid Entra ID Delta-Sync Gap (Σημείωση)
+## <span class="translation-source-anchor" id="hybrid-entra-id-delta-sync-gap-note"></span>Κενό στον συγχρονισμό Delta του υβριδικού Entra ID (Σημείωση)
 
-- Το Entra Connect delta sync βασίζεται σε **tombstones** για τον εντοπισμό deletes. Ένας **dynamic on-prem user** μπορεί να συγχρονιστεί στο Entra ID, να λήξει και να διαγραφεί χωρίς tombstone — το delta sync δεν θα αφαιρέσει τον cloud account, αφήνοντας έναν **orphaned active Entra user** μέχρι να εκτελεστεί **initial/full sync** ή να επιβληθεί χειροκίνητο cloud cleanup.<sup>[[1]](#references)</sup>
+- Ο συγχρονισμός delta του Entra Connect βασίζεται σε **tombstone** για τον εντοπισμό διαγραφών. Ένας **δυναμικός χρήστης εσωτερικής εγκατάστασης** μπορεί να συγχρονιστεί με το Entra ID, να λήξει και να διαγραφεί χωρίς tombstone — ο συγχρονισμός delta δεν θα αφαιρέσει τον λογαριασμό στο cloud, αφήνοντας έναν **ορφανό, ενεργό χρήστη Entra** μέχρι να επιβληθεί ένας **αρχικός/πλήρης συγχρονισμός** ή να γίνει μη αυτόματος καθαρισμός στο cloud.<sup>[[1]](#references)</sup>
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
-- [1] [Dynamic Objects in Active Directory: Η Stealthy Απειλή](https://www.tenable.com/blog/active-directory-dynamic-objects-stealthy-threat)
-- [2] [Adventures in Primary Group Behavior, Reporting, and Exploitation](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)
-- [3] [Configuration of TTL Limits](https://learn.microsoft.com/en-us/windows/win32/ad/configuration-of-ttl-limits)
-- [4] [[MS-ADTS]: DynamicObject Requirements](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/a0ea4e75-4b34-4f97-ae06-a8b19a5aaa5b)
+- [1] [Δυναμικά αντικείμενα στο Active Directory: Η κρυφή απειλή](https://www.tenable.com/blog/active-directory-dynamic-objects-stealthy-threat)
+- [2] [Περιπέτειες στη συμπεριφορά της κύριας ομάδας, την αναφορά και την εκμετάλλευση](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)
+- [3] [Ρύθμιση ορίων TTL](https://learn.microsoft.com/en-us/windows/win32/ad/configuration-of-ttl-limits)
+- [4] [[MS-ADTS]: Απαιτήσεις DynamicObject](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/a0ea4e75-4b34-4f97-ae06-a8b19a5aaa5b)
 {{#include ../../banners/hacktricks-training.md}}

@@ -71,7 +71,7 @@
 - **Δηλητηρίασε το δίκτυο**
   - Συγκέντρωσε διαπιστευτήρια [**προσποιούμενος υπηρεσίες με το Responder**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)
   - Απόκτησε πρόσβαση σε υπολογιστή [**εκμεταλλευόμενος την επίθεση αναμετάδοσης**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack)
-  - Συγκέντρωσε διαπιστευτήρια **εκθέτοντας** [**ψεύτικες υπηρεσίες UPnP με το evil-S**](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)
+  - Συγκέντρωσε διαπιστευτήρια **εκθέτοντας** [**ψεύτικες υπηρεσίες UPnP με το evil-S**](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)
 - [**OSINT**](https://book.hacktricks.wiki/en/generic-methodologies-and-resources/external-recon-methodology/index.html):
   - Εξήγαγε ονόματα χρηστών/πλήρη ονόματα από εσωτερικά έγγραφα, μέσα κοινωνικής δικτύωσης και υπηρεσίες (κυρίως ιστότοπους) στα εσωτερικά περιβάλλοντα του τομέα, καθώς και από δημόσια διαθέσιμες πηγές.
   - Αν βρεις τα πλήρη ονόματα των εργαζομένων της εταιρείας, μπορείς να δοκιμάσεις διάφορες **συμβάσεις ονοματοδοσίας ονομάτων χρήστη (**[**διάβασε αυτό**](https://activedirectorypro.com/active-directory-user-naming-convention/)). Οι πιο συνηθισμένες συμβάσεις είναι: _ΌνομαΕπώνυμο_, _Όνομα.Επώνυμο_, _ΌνοΕπώ_ (3 γράμματα από το καθένα), _Όνο.Επώ_, _ΑΕπώνυμο_, _Α.Επώνυμο_, _ΕπώνυμοΌνομα_, _Επώνυμο.Όνομα_, _ΕπώνυμοΑ_, _Επώνυμο.Α_, 3 _τυχαία γράμματα και 3 τυχαίοι αριθμοί_ (abc123).
@@ -208,7 +208,7 @@ cat IT_Procedures.txt | grep Password: | cut -d' ' -f3 > passwords
 netexec smb <dc> -u usernames -p passwords --no-bruteforce --continue-on-success
 ```
 
-### <span class="translation-source-anchor" id="steal-ntlm-creds"></span>Υποκλέψτε διαπιστευτήρια NTLM
+### <span class="translation-source-anchor" id="steal-ntlm-creds"></span>Υποκλοπή διαπιστευτηρίων NTLM
 
 Αν μπορείτε να **αποκτήσετε πρόσβαση σε άλλους υπολογιστές ή κοινόχρηστους πόρους** με τον **ανώνυμο ή επισκέπτη χρήστη** , θα μπορούσατε να **τοποθετήσετε αρχεία** (όπως ένα αρχείο SCF), τα οποία, αν προσπελαστούν με κάποιον τρόπο, θα π**ροκαλέσουν έλεγχο ταυτότητας NTLM προς εσάς** , ώστε να μπορέσετε να **υποκλέψετε** την **πρόκληση NTLM** και να την αποκρυπτογραφήσετε:
 
@@ -450,7 +450,7 @@ printnightmare.md
 
 ### <span class="translation-source-anchor" id="hash-extraction"></span>Εξαγωγή κατακερματισμών
 
-Ελπίζουμε να καταφέρατε να **παραβιάσετε κάποιον λογαριασμό τοπικού διαχειριστή** χρησιμοποιώντας τα [AsRepRoast](asreproast.md), [Password Spraying](password-spraying.md), [Kerberoast](kerberoast.md), [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), συμπεριλαμβανομένης της αναμετάδοσης, [EvilSSDP](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md), [τοπική κλιμάκωση προνομίων](../windows-local-privilege-escalation/index.html).\
+Ελπίζουμε να καταφέρατε να **παραβιάσετε κάποιον λογαριασμό τοπικού διαχειριστή** χρησιμοποιώντας τα [AsRepRoast](asreproast.md), [Password Spraying](password-spraying.md), [Kerberoast](kerberoast.md), το [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), συμπεριλαμβανομένης της αναμετάδοσης, το [EvilSSDP](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md), την [τοπική κλιμάκωση προνομίων](../windows-local-privilege-escalation/index.html).\
 Στη συνέχεια, είναι ώρα να εξαγάγετε όλους τους κατακερματισμούς από τη μνήμη και τοπικά.\
 [**Διαβάστε αυτήν τη σελίδα για τους διάφορους τρόπους απόκτησης των κατακερματισμών.**](https://github.com/carlospolop/hacktricks/blob/master/windows-hardening/active-directory-methodology/broken-reference/README.md)
 

@@ -2,9 +2,9 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-Μέρος αυτού του cheat sheet βασίζεται στην [τεκμηρίωση του angr](https://docs.angr.io/_/downloads/en/stable/pdf/).<sup>[[1]](#references)</sup>
+Μέρος αυτού του σκονάκι βασίζεται στην [τεκμηρίωση του angr](https://docs.angr.io/_/downloads/en/stable/pdf/).<sup>[[1]](#references)</sup>
 
-## Εγκατάσταση
+## <span class="translation-source-anchor" id="installation"></span>Εγκατάσταση
 
 ```bash
 sudo apt-get install python3-dev libffi-dev build-essential
@@ -14,7 +14,7 @@ source ang/bin/activate
 pip install angr
 ```
 
-## Βασικές ενέργειες
+## <span class="translation-source-anchor" id="basic-actions"></span>Βασικές ενέργειες
 
 ```python
 import angr
@@ -34,9 +34,9 @@ proj.filename #Get filename "/bin/true"
 angr.Project('examples/fauxware/fauxware', main_opts={'backend': 'blob', 'arch': 'i386'}, lib_opts={'libc.so.6': {'backend': 'elf'}})
 ```
 
-## Πληροφορίες για το φορτωμένο και το κύριο αντικείμενο
+## <span class="translation-source-anchor" id="loaded-and-main-object-information"></span>Πληροφορίες για το φορτωμένο αντικείμενο και το κύριο αντικείμενο
 
-### Φορτωμένα δεδομένα
+### <span class="translation-source-anchor" id="loaded-data"></span>Φορτωμένα δεδομένα
 
 ```python
 #LOADED DATA
@@ -61,7 +61,7 @@ proj.loader.all_pe_objects #Get all binaries loaded (Windows)
 proj.loader.find_object_containing(0x400000)#Get object loaded in an address "<ELF Object fauxware, maps [0x400000:0x60105f]>"
 ```
 
-### Κύριο Αντικείμενο
+### <span class="translation-source-anchor" id="main-object"></span>Κύριο αντικείμενο
 
 ```python
 #Main Object (main binary loaded)
@@ -77,7 +77,7 @@ obj.plt['strcmp'] #Get plt address of a funcion (0x400550)
 obj.reverse_plt[0x400550] #Get function from plt address ('strcmp')
 ```
 
-### Σύμβολα και Μετεγκαταστάσεις
+### <span class="translation-source-anchor" id="symbols-and-relocations"></span>Σύμβολα και επανατοποθετήσεις
 
 ```python
 strcmp = proj.loader.find_symbol('strcmp') #<Symbol "strcmp" in libc.so.6 at 0x1089cd0>
@@ -96,7 +96,7 @@ main_strcmp.is_import #True
 main_strcmp.resolvedby #<Symbol "strcmp" in libc.so.6 at 0x1089cd0>
 ```
 
-### Μπλοκ
+### <span class="translation-source-anchor" id="blocks"></span>Μπλοκ
 
 ```python
 #Blocks
@@ -106,9 +106,9 @@ block.instructions #"0xb" Get number of instructions
 block.instruction_addrs #Get instructions addresses "[0x401670, 0x401672, 0x401675, 0x401676, 0x401679, 0x40167d, 0x40167e, 0x40167f, 0x401686, 0x40168d, 0x401694]"
 ```
 
-## Δυναμική ανάλυση
+## <span class="translation-source-anchor" id="dynamic-analysis"></span>Δυναμική ανάλυση
 
-### Simulation Manager, καταστάσεις
+### <span class="translation-source-anchor" id="simulation-manager-states"></span>Διαχειριστής προσομοίωσης, καταστάσεις
 
 ```python
 #Live States
@@ -133,13 +133,13 @@ simgr.step() #Execute one step
 simgr.active[0].regs.rip #Get RIP from the last state
 ```
 
-### Κλήση συναρτήσεων
+### <span class="translation-source-anchor" id="calling-functions"></span>Κλήση συναρτήσεων
 
-- Μπορείτε να περάσετε μια λίστα ορισμάτων μέσω του `args` και ένα λεξικό μεταβλητών περιβάλλοντος μέσω του `env` στα `entry_state` και `full_init_state`. Οι τιμές σε αυτές τις δομές μπορούν να είναι συμβολοσειρές ή bitvectors και θα σειριοποιηθούν στην κατάσταση ως τα ορίσματα και το περιβάλλον για την προσομοιωμένη εκτέλεση. Η προεπιλεγμένη τιμή του `args` είναι μια κενή λίστα, επομένως, αν το πρόγραμμα που αναλύετε αναμένει να βρει τουλάχιστον ένα `argv[0]`, θα πρέπει πάντα να το παρέχετε!
-- Αν θέλετε το `argc` να είναι συμβολικό, μπορείτε να περάσετε ένα συμβολικό bitvector ως `argc` στους κατασκευαστές `entry_state` και `full_init_state`. Προσέξτε, όμως: αν το κάνετε αυτό, θα πρέπει επίσης να προσθέσετε στην κατάσταση που προκύπτει έναν περιορισμό, ώστε η τιμή του `argc` να μην είναι μεγαλύτερη από τον αριθμό των ορισμάτων που περάσατε στο `args`.
-- Για να χρησιμοποιήσετε την κατάσταση κλήσης, θα πρέπει να την καλέσετε με `.call_state(addr, arg1, arg2, ...)`, όπου το `addr` είναι η διεύθυνση της συνάρτησης που θέλετε να καλέσετε και το `argN` είναι το N-οστό όρισμα της συνάρτησης, είτε ως ακέραιος Python, συμβολοσειρά ή πίνακας, είτε ως bitvector. Αν θέλετε να δεσμεύσετε μνήμη και να περάσετε πράγματι έναν δείκτη σε ένα αντικείμενο, θα πρέπει να το τυλίξετε σε ένα PointerWrapper, δηλαδή `angr.PointerWrapper("point to me!")`. Τα αποτελέσματα αυτού του API μπορεί να είναι λίγο απρόβλεπτα, αλλά εργαζόμαστε πάνω σε αυτό.
+- Μπορείτε να περάσετε μια λίστα ορισμάτων μέσω του `args` και ένα λεξικό μεταβλητών περιβάλλοντος μέσω του `env` στις συναρτήσεις `entry_state` και `full_init_state`. Οι τιμές σε αυτές τις δομές μπορούν να είναι συμβολοσειρές ή διανύσματα bit και θα σειριοποιηθούν στην κατάσταση ως ορίσματα και περιβάλλον για την προσομοιωμένη εκτέλεση. Η προεπιλεγμένη τιμή του `args` είναι μια κενή λίστα, επομένως, αν το πρόγραμμα που αναλύετε αναμένει να βρει τουλάχιστον ένα `argv[0]`, θα πρέπει πάντα να το παρέχετε αυτό!
+- Αν θέλετε το `argc` να είναι συμβολικό, μπορείτε να περάσετε ένα συμβολικό διάνυσμα bit ως `argc` στους κατασκευαστές `entry_state` και `full_init_state`. Προσοχή, όμως: αν το κάνετε αυτό, θα πρέπει επίσης να προσθέσετε έναν περιορισμό στην κατάσταση που προκύπτει, ώστε η τιμή σας για το argc να μην μπορεί να είναι μεγαλύτερη από τον αριθμό των ορισμάτων που περάσατε στο `args`.
+- Για να χρησιμοποιήσετε την κατάσταση κλήσης, θα πρέπει να την καλέσετε με το `.call_state(addr, arg1, arg2, ...)`, όπου το `addr` είναι η διεύθυνση της συνάρτησης που θέλετε να καλέσετε και το `argN` είναι το Ν-οστό όρισμα αυτής της συνάρτησης, είτε ως ακέραιος Python, συμβολοσειρά ή πίνακας, είτε ως διάνυσμα bit. Αν θέλετε να δεσμεύσετε μνήμη και να περάσετε πράγματι έναν δείκτη σε ένα αντικείμενο, θα πρέπει να το τυλίξετε σε ένα PointerWrapper, δηλαδή `angr.PointerWrapper("point to me!")`. Τα αποτελέσματα αυτού του API μπορεί να είναι κάπως απρόβλεπτα, αλλά εργαζόμαστε πάνω σε αυτό.
 
-### BitVectors
+### <span class="translation-source-anchor" id="bitvectors"></span>Διανύσματα bit
 
 ```python
 #BitVectors
@@ -150,7 +150,7 @@ bv.zero_extend(30) #Will add 30 zeros on the left of the bitvector
 bv.sign_extend(30) #Will add 30 zeros or ones on the left of the BV extending the sign
 ```
 
-### Συμβολικά BitVectors & Περιορισμοί
+### <span class="translation-source-anchor" id="symbolic-bitvectors--constraints"></span>Συμβολικά διανύσματα bit και περιορισμοί
 
 ```python
 x = state.solver.BVS("x", 64) #Symbolic variable BV of length 64
@@ -186,7 +186,7 @@ solver.min(expression) #minimum possible solution to the given expression.
 solver.max(expression) #maximum possible solution to the given expression.
 ```
 
-### Hooking
+### <span class="translation-source-anchor" id="hooking"></span>Παρεμβολή
 
 ```python
 >>> stub_func = angr.SIM_PROCEDURES['stubs']['ReturnUnconstrained'] # this is a CLASS
@@ -206,11 +206,11 @@ True
 True
 ```
 
-Επιπλέον, μπορείτε να χρησιμοποιήσετε το `proj.hook_symbol(name, hook)`, δίνοντας το όνομα ενός symbol ως πρώτο όρισμα, για να κάνετε hook στη διεύθυνση όπου βρίσκεται το symbol<sup>[[1]](#references)</sup>
+Επιπλέον, μπορείτε να χρησιμοποιήσετε το `proj.hook_symbol(name, hook)`, παρέχοντας το όνομα ενός συμβόλου ως πρώτο όρισμα, για να συνδέσετε ένα hook στη διεύθυνση όπου βρίσκεται το σύμβολο<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="examples"></span>Παραδείγματα
 
-Για πρακτική εύρεση διαδρομών, μοντελοποίηση εισόδου, function hooks και έλεγχο instruction pointers που ελέγχονται από την είσοδο, δείτε τα [angr examples](angr-examples.md).
+Για πρακτική εύρεση διαδρομών, μοντελοποίηση εισόδου, hooks συναρτήσεων και έλεγχο δεικτών εντολών που ελέγχονται από την είσοδο, δείτε τα [παραδείγματα του angr](angr-examples.md).
 
 
 
