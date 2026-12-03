@@ -1,10 +1,10 @@
-# Bezpieczeństwo macOS i eskalacja uprawnień
+# <span class="translation-source-anchor" id="macos-security--privilege-escalation"></span>Bezpieczeństwo macOS i eskalacja uprawnień
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Podstawy MacOS
+## <span class="translation-source-anchor" id="basic-macos"></span>Podstawy macOS
 
-Jeśli nie znasz macOS, zacznij od nauki podstaw macOS:
+Jeśli nie znasz macOS, zacznij od podstaw oraz wymienionych poniżej materiałów dotyczących reagowania na incydenty, analizy złośliwego oprogramowania i poleceń.<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup><sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 
 - Specjalne **pliki i uprawnienia** macOS:
 
@@ -13,7 +13,7 @@ Jeśli nie znasz macOS, zacznij od nauki podstaw macOS:
 macos-files-folders-and-binaries/
 {{#endref}}
 
-- Typowi **użytkownicy** macOS
+- Często spotykani **użytkownicy** macOS
 
 
 {{#ref}}
@@ -27,105 +27,105 @@ macos-users.md
 macos-applefs.md
 {{#endref}}
 
-- **Architektura** jądra
+- **Architektura** **jądra**
 
 
 {{#ref}}
 mac-os-architecture/
 {{#endref}}
 
-- Typowe **usługi i protokoły sieciowe** macOS
+- Często spotykane **usługi i protokoły sieciowe** macOS
 
 
 {{#ref}}
 macos-protocols.md
 {{#endref}}
 
-- macOS **Opensource**: [https://opensource.apple.com/](https://opensource.apple.com/)
-- Aby pobrać `tar.gz`, zmień URL, taki jak [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/), na [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
+- macOS **open source** : [https://opensource.apple.com/](https://opensource.apple.com/)
+  - Aby pobrać plik `tar.gz`, zmień adres URL, taki jak [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/), na [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
 
-### MacOS MDM
+### <span class="translation-source-anchor" id="macos-mdm"></span>MDM w macOS
 
-W firmach systemy **macOS** będą najprawdopodobniej **zarządzane za pomocą MDM**. Dlatego z perspektywy atakującego warto wiedzieć, **jak to działa**:
+W środowiskach korporacyjnych systemami macOS często zarządza się za pomocą systemu zarządzania urządzeniami mobilnymi (MDM). Z perspektywy atakującego warto więc zrozumieć, jak działa MDM:
 
 
 {{#ref}}
 ../macos-red-teaming/macos-mdm/
 {{#endref}}
 
-### MacOS — inspekcja, debugowanie i fuzzing
+### <span class="translation-source-anchor" id="macos---inspecting-debugging-and-fuzzing"></span>macOS — inspekcja, debugowanie i fuzzing
 
 
 {{#ref}}
 macos-apps-inspecting-debugging-and-fuzzing/
 {{#endref}}
 
-## Mechanizmy ochrony macOS
+## <span class="translation-source-anchor" id="macos-security-protections"></span>Zabezpieczenia macOS
 
 
 {{#ref}}
 macos-security-protections/
 {{#endref}}
 
-## Powierzchnia ataku
+## <span class="translation-source-anchor" id="attack-surface"></span>Powierzchnia ataku
 
-### Uprawnienia plików
+### <span class="translation-source-anchor" id="file-permissions"></span>Uprawnienia do plików
 
-Jeśli **proces działający jako root zapisuje** plik, nad którym użytkownik ma kontrolę, użytkownik może wykorzystać to do **eskalacji uprawnień**.\
-Może się to zdarzyć w następujących sytuacjach:
+Jeśli **proces działający jako root zapisuje** plik, którym użytkownik może manipulować, użytkownik może to wykorzystać do **eskalacji uprawnień**.\
+Może do tego dojść w następujących sytuacjach:
 
-- Używany plik został już utworzony przez użytkownika (jest własnością użytkownika)
-- Użytkownik może zapisywać w używanym pliku za pośrednictwem grupy
-- Używany plik znajduje się w katalogu należącym do użytkownika (użytkownik może utworzyć plik)
-- Używany plik znajduje się w katalogu należącym do root, ale użytkownik ma do niego dostęp zapisu za pośrednictwem grupy (użytkownik może utworzyć plik)
+- Używany plik został wcześniej utworzony przez użytkownika (jest jego własnością)
+- Użytkownik może zapisywać używany plik dzięki uprawnieniom grupy
+- Używany plik znajduje się w katalogu należącym do użytkownika (użytkownik może utworzyć ten plik)
+- Używany plik znajduje się w katalogu należącym do roota, ale użytkownik ma do niego dostęp do zapisu dzięki uprawnieniom grupy (użytkownik może utworzyć ten plik)
 
-Możliwość **utworzenia pliku**, który będzie **używany przez root**, pozwala użytkownikowi **wykorzystać jego zawartość**, a nawet utworzyć **symlinki/hardlinki**, aby wskazywały inne miejsce.
+Możliwość **utworzenia pliku** , który będzie **używany przez roota**, pozwala użytkownikowi **wykorzystać jego zawartość** , a nawet utworzyć **dowiązania symboliczne/twarde** wskazujące na inne miejsce.
 
-W przypadku tego rodzaju podatności nie zapomnij **sprawdzić podatnych instalatorów `.pkg`**:
+W przypadku tego rodzaju luk pamiętaj, aby **sprawdzić podatne instalatory `.pkg`**:
 
 
 {{#ref}}
 macos-files-folders-and-binaries/macos-installers-abuse.md
 {{#endref}}
 
-### Handlery rozszerzeń plików i schematów URL
+### <span class="translation-source-anchor" id="file-extension--url-scheme-app-handlers"></span>Obsługa rozszerzeń plików i schematów URL przez aplikacje
 
-Dziwne aplikacje zarejestrowane dla rozszerzeń plików mogą zostać wykorzystane, a różne aplikacje mogą być rejestrowane do otwierania określonych protokołów
+Nieoczekiwane aplikacje zarejestrowane dla rozszerzeń plików lub schematów URL mogą udostępniać użyteczne wektory ataku lub stwarzać okazje do przejęcia obsługi.
 
 
 {{#ref}}
 macos-file-extension-apps.md
 {{#endref}}
 
-## Eskalacja uprawnień macOS TCC / SIP
+## <span class="translation-source-anchor" id="macos-tcc--sip-privilege-escalation"></span>Eskalacja uprawnień TCC / SIP w macOS
 
-W macOS **aplikacje i pliki binarne mogą mieć uprawnienia** do uzyskiwania dostępu do folderów lub ustawień, dzięki czemu są bardziej uprzywilejowane niż inne.
+W systemie macOS **aplikacje i pliki binarne mogą mieć uprawnienia** do uzyskiwania dostępu do folderów lub ustawień, dzięki czemu mają większe uprawnienia niż inne.
 
-Dlatego atakujący, który chce skutecznie przejąć maszynę macOS, będzie musiał **eskalować swoje uprawnienia TCC** (lub nawet **ominąć SIP**, zależnie od swoich potrzeb).
+Dlatego osoba atakująca, która chce skutecznie skompromitować komputer Mac, musi **eskalować swoje uprawnienia TCC** (lub nawet **obejść SIP**, zależnie od potrzeb).
 
-Uprawnienia te są zwykle przyznawane w postaci **entitlements**, z którymi aplikacja jest podpisana, lub aplikacja może zażądać określonych dostępów, a po ich **zatwierdzeniu przez użytkownika** można je znaleźć w **bazach danych TCC**. Innym sposobem uzyskania tych uprawnień przez proces jest bycie **procesem potomnym procesu** posiadającego te **uprawnienia**, ponieważ są one zwykle **dziedziczone**.<sup>[[5]](#references)</sup>
+Uprawnienia te są zwykle przyznawane za pomocą **uprawnień entitlements** podpisu kodu lub dostępu zatwierdzonego przez użytkownika i zapisanego w **bazach danych TCC**. Niektóre uprawnienia mogą być także dziedziczone po procesie nadrzędnym — zależnie od mechanizmu ochrony i łańcucha wykonania.<sup>[[5]](#references)</sup>
 
-Skorzystaj z poniższych odnośników, aby poznać różne sposoby [**eskalacji uprawnień w TCC**](macos-security-protections/macos-tcc/index.html#tcc-privesc-and-bypasses), [**ominięcia TCC**](macos-security-protections/macos-tcc/macos-tcc-bypasses/index.html) oraz dowiedzieć się, jak w przeszłości [**omijano SIP**](macos-security-protections/macos-sip.md#sip-bypasses).
+Skorzystaj z tych linków, aby dowiedzieć się, jak [**eskalować uprawnienia TCC**](macos-security-protections/macos-tcc/index.html#tcc-privesc-and-bypasses), [**obejść TCC**](macos-security-protections/macos-tcc/macos-tcc-bypasses/index.html), oraz zrozumieć, w jaki sposób w przeszłości [**omijano SIP**](macos-security-protections/macos-sip.md#sip-bypasses).
 
-## Tradycyjna eskalacja uprawnień w macOS
+## <span class="translation-source-anchor" id="macos-traditional-privilege-escalation"></span>Tradycyjna eskalacja uprawnień w macOS
 
-Oczywiście z perspektywy red teams interesująca będzie również eskalacja do root. W poniższym artykule znajdziesz kilka wskazówek:
+Z perspektywy zespołu red team eskalacja uprawnień do roota to kolejny ważny cel. Na następnej stronie opisano typowe podejścia:
 
 
 {{#ref}}
 macos-privilege-escalation.md
 {{#endref}}
 
-## Zgodność macOS
+## <span class="translation-source-anchor" id="macos-compliance"></span>Zgodność macOS
 
 - [https://github.com/usnistgov/macos_security](https://github.com/usnistgov/macos_security)
 
-## Materiały referencyjne
+## <span class="translation-source-anchor" id="references"></span>Źródła
 
-- [1] [OS X Incident Response: Scripting and Analysis](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
-- [2] [The Art of Mac Malware, Vol. 1 — Analysis (Patrick Wardle)](https://taomm.org/vol1/analysis.html)
-- [3] [NicolasGrimonpont/Cheatsheet — macOS/Linux/Windows commands & security tools cheatsheet](https://github.com/NicolasGrimonpont/Cheatsheet)
-- [4] [SentinelOne — macOS Security Resource](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
-- [5] [2022 - macOS local security: escaping the sandbox and bypassing TCC (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
+- [1] [Reagowanie na incydenty w systemie OS X: skrypty i analiza](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
+- [2] [Sztuka złośliwego oprogramowania na Maca, tom 1 — analiza](https://taomm.org/)
+- [3] [NicolasGrimonpont/Cheatsheet — polecenia i narzędzia bezpieczeństwa dla macOS/Linux/Windows](https://github.com/NicolasGrimonpont/Cheatsheet)
+- [4] [SentinelOne — zasoby dotyczące bezpieczeństwa macOS](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
+- [5] [2022 — lokalne bezpieczeństwo macOS: ucieczka z piaskownicy i omijanie TCC (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
 
 {{#include ../../banners/hacktricks-training.md}}

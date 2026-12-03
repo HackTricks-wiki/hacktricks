@@ -1,48 +1,48 @@
-# Nadużycia procesów w macOS
+# <span class="translation-source-anchor" id="macos-process-abuse"></span>Nadużywanie procesów w macOS
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Podstawowe informacje o procesach
+## <span class="translation-source-anchor" id="processes-basic-information"></span>Podstawowe informacje o procesach
 
-Proces to instancja uruchomionego pliku wykonywalnego, jednak kodu nie wykonują procesy, lecz wątki. Dlatego **procesy są tylko kontenerami dla uruchomionych wątków**, udostępniającymi pamięć, deskryptory, porty, uprawnienia...
+Proces to instancja uruchomionego pliku wykonywalnego, jednak procesy nie wykonują kodu — robią to wątki. Dlatego **procesy są jedynie kontenerami dla uruchomionych wątków** , zapewniającymi pamięć, deskryptory, porty, uprawnienia...
 
-Tradycyjnie procesy uruchamiano wewnątrz innych procesów (z wyjątkiem PID 1), wywołując **`fork`**, które tworzyło dokładną kopię bieżącego procesu. Następnie **proces potomny** zazwyczaj wywoływał **`execve`**, aby załadować nowy plik wykonywalny i go uruchomić. Później wprowadzono **`vfork`**, aby przyspieszyć ten proces bez kopiowania pamięci.\
-Następnie wprowadzono **`posix_spawn`**, łączące **`vfork`** i **`execve`** w jednym wywołaniu i przyjmujące flagi:
+Tradycyjnie procesy uruchamiano wewnątrz innych procesów (z wyjątkiem PID 1), wywołując **`fork`** , który tworzył dokładną kopię bieżącego procesu, a następnie **proces potomny** zazwyczaj wywoływał **`execve`** , aby załadować nowy plik wykonywalny i go uruchomić. Następnie wprowadzono **`vfork`** , aby przyspieszyć ten proces bez kopiowania pamięci.\
+Następnie wprowadzono **`posix_spawn`** , łączące **`vfork`** i **`execve`** w jednym wywołaniu i przyjmujące flagi:
 
-- `POSIX_SPAWN_RESETIDS`: Resetuje efektywne identyfikatory do identyfikatorów rzeczywistych
-- `POSIX_SPAWN_SETPGROUP`: Ustawia przynależność do grupy procesów
-- `POSUX_SPAWN_SETSIGDEF`: Ustawia domyślne zachowanie sygnałów
-- `POSIX_SPAWN_SETSIGMASK`: Ustawia maskę sygnałów
-- `POSIX_SPAWN_SETEXEC`: Wykonuje w tym samym procesie (jak `execve`, ale z większą liczbą opcji)
-- `POSIX_SPAWN_START_SUSPENDED`: Uruchamia proces w stanie zawieszenia
-- `_POSIX_SPAWN_DISABLE_ASLR`: Uruchamia proces bez ASLR
-- `_POSIX_SPAWN_NANO_ALLOCATOR:` Używa alokatora Nano z libmalloc
-- `_POSIX_SPAWN_ALLOW_DATA_EXEC:` Zezwala na `rwx` w segmentach danych
-- `POSIX_SPAWN_CLOEXEC_DEFAULT`: Domyślnie zamyka wszystkie opisy plików przy exec(2)
-- `_POSIX_SPAWN_HIGH_BITS_ASLR:` Losuje wysokie bity przesunięcia ASLR
+- `POSIX_SPAWN_RESETIDS`: Resetuj efektywne identyfikatory do identyfikatorów rzeczywistych
+- `POSIX_SPAWN_SETPGROUP`: Ustaw przynależność do grupy procesów
+- `POSUX_SPAWN_SETSIGDEF`: Ustaw domyślne działanie sygnałów
+- `POSIX_SPAWN_SETSIGMASK`: Ustaw maskę sygnałów
+- `POSIX_SPAWN_SETEXEC`: Wykonaj w tym samym procesie (jak `execve`, ale z większą liczbą opcji)
+- `POSIX_SPAWN_START_SUSPENDED`: Uruchom w stanie wstrzymania
+- `_POSIX_SPAWN_DISABLE_ASLR`: Uruchom bez ASLR
+- `_POSIX_SPAWN_NANO_ALLOCATOR:` Użyj alokatora Nano z libmalloc
+- `_POSIX_SPAWN_ALLOW_DATA_EXEC:` Zezwól na `rwx` w segmentach danych
+- `POSIX_SPAWN_CLOEXEC_DEFAULT`: Domyślnie zamykaj wszystkie deskryptory plików podczas exec(2)
+- `_POSIX_SPAWN_HIGH_BITS_ASLR:` Losuj górne bity przesunięcia ASLR
 
-Ponadto `posix_spawn` akceptuje ustawienia **`posix_spawnattr`**, które kontrolują aspekty uruchamianego procesu, oraz wpisy **`posix_spawn_file_actions`**, które modyfikują deskryptory plików.
+Ponadto `posix_spawn` przyjmuje ustawienia **`posix_spawnattr`** , które kontrolują aspekty uruchamianego procesu, oraz wpisy **`posix_spawn_file_actions`** , które modyfikują deskryptory plików.
 
-Gdy proces kończy działanie, wysyła **kod powrotu do procesu nadrzędnego** (jeśli proces nadrzędny zakończył działanie, nowym procesem nadrzędnym zostaje PID 1) za pomocą sygnału `SIGCHLD`. Proces nadrzędny musi pobrać tę wartość, wywołując `wait4()` lub `waitid()`. Do tego czasu proces potomny pozostaje w stanie zombie: nadal jest widoczny na liście procesów, ale nie zużywa zasobów.
+Gdy proces kończy działanie, wysyła **kod powrotu do procesu nadrzędnego** (jeśli proces nadrzędny zakończył działanie, nowym procesem nadrzędnym jest PID 1) wraz z sygnałem `SIGCHLD`. Proces nadrzędny musi pobrać tę wartość, wywołując `wait4()` lub `waitid()`; do tego czasu proces potomny pozostaje w stanie zombie, w którym nadal jest widoczny na liście, ale nie zużywa zasobów.
 
-### PIDs
+### <span class="translation-source-anchor" id="pids"></span>Identyfikatory procesów (PID)
 
-PID-y, czyli identyfikatory procesów, identyfikują pojedynczy proces. W XNU **PID-y** mają **64 bity**, rosną monotonicznie i **nigdy się nie zawijają** (aby zapobiegać nadużyciom).
+PID-y, czyli identyfikatory procesów, identyfikują unikatowy proces. W XNU **PID-y** mają **64 bity** , rosną monotonicznie i **nigdy się nie zawijają** (aby zapobiegać nadużyciom).
 
-### Grupy procesów, sesje i koalicje
+### <span class="translation-source-anchor" id="process-groups-sessions--coalations"></span>Grupy procesów, sesje i koalicje
 
-**Procesy** można umieszczać w **grupach**, aby łatwiej nimi zarządzać. Na przykład polecenia w skrypcie powłoki będą należeć do tej samej grupy procesów, dzięki czemu można **wysyłać do nich sygnały jednocześnie**, używając na przykład kill.\
-Możliwe jest również **grupowanie procesów w sesje**. Gdy proces rozpoczyna sesję (`setsid(2)`), procesy potomne zostają do niej przypisane, chyba że same rozpoczną własną sesję.
+**Procesy** można umieszczać w **grupach** , aby łatwiej nimi zarządzać. Na przykład polecenia w skrypcie powłoki będą należeć do tej samej grupy procesów, dzięki czemu można **wysłać do nich sygnał jednocześnie** , używając na przykład polecenia kill.\
+Możliwe jest również **grupowanie procesów w sesje**. Gdy proces rozpoczyna sesję (`setsid(2)`), procesy potomne są umieszczane w tej sesji, chyba że same rozpoczną własną sesję.
 
-Coalition to kolejny sposób grupowania procesów w Darwin. Dołączenie procesu do Coalition umożliwia mu dostęp do wspólnej puli zasobów, współdzielenie rejestru rozliczeniowego lub podleganie mechanizmowi Jetsam. Coalition może mieć różne role: Leader, XPC service, Extension.
+Koalicja to kolejny sposób grupowania procesów w Darwinie. Dołączenie procesu do koalicji umożliwia mu korzystanie ze wspólnej puli zasobów, współdzielenie księgi rozliczeniowej lub podleganie mechanizmowi Jetsam. Koalicje mają różne role: lider, usługa XPC i rozszerzenie.
 
-### Dane uwierzytelniające i persony
+### <span class="translation-source-anchor" id="credentials--personae"></span>Poświadczenia i persony
 
-Każdy proces posiada **dane uwierzytelniające**, które **określają jego uprawnienia** w systemie. Każdy proces ma jeden podstawowy `uid` i jeden podstawowy `gid` (choć może należeć do wielu grup).\
-Można również zmienić identyfikator użytkownika i grupy, jeśli plik binarny ma ustawiony bit `setuid/setgid`.\
-Istnieje kilka funkcji służących do **ustawiania nowych uid/gid**.
+Każdy proces ma **poświadczenia** , które **określają jego uprawnienia** w systemie. Każdy proces ma jeden podstawowy identyfikator użytkownika (`uid`) i jeden podstawowy identyfikator grupy (`gid`), choć może należeć do kilku grup.\
+Możliwa jest również zmiana identyfikatora użytkownika i grupy, jeśli plik binarny ma ustawiony bit `setuid/setgid`.\
+Istnieje kilka funkcji umożliwiających **ustawienie nowych identyfikatorów uid/gid**.
 
-Wywołanie systemowe **`persona`** udostępnia **alternatywny** zestaw **danych uwierzytelniających**. Przyjęcie persony jednocześnie przejmuje jej uid, gid i członkostwo w grupach. W [**kodzie źródłowym**](https://github.com/apple/darwin-xnu/blob/main/bsd/sys/persona.h) można znaleźć strukturę:
+Wywołanie systemowe **`persona`** udostępnia **alternatywny** zestaw **poświadczeń**. Przyjęcie persony oznacza jednoczesne przejęcie jej identyfikatorów uid i gid oraz członkostwa w grupach **naraz**. W [**kodzie źródłowym**](https://github.com/apple/darwin-xnu/blob/main/bsd/sys/persona.h) można znaleźć strukturę:
 
 ```c
 struct kpersona_info { uint32_t persona_info_version;
@@ -58,43 +58,43 @@ struct kpersona_info { uint32_t persona_info_version;
 }
 ```
 
-## Podstawowe informacje o wątkach
+## <span class="translation-source-anchor" id="threads-basic-information"></span>Podstawowe informacje o wątkach
 
-1. **Wątki POSIX (pthreads):** macOS obsługuje wątki POSIX (`pthreads`), które są częścią standardowego API wątków dla języków C/C++. Implementacja pthreads w macOS znajduje się w `/usr/lib/system/libsystem_pthread.dylib` i pochodzi z publicznie dostępnego projektu `libpthread`. Ta biblioteka udostępnia funkcje potrzebne do tworzenia wątków i zarządzania nimi.
-2. **Tworzenie wątków:** Funkcja `pthread_create()` służy do tworzenia nowych wątków. Wewnętrznie wywołuje ona `bsdthread_create()`, czyli wywołanie systemowe niższego poziomu, specyficzne dla jądra XNU (jądra, na którym bazuje macOS). To wywołanie systemowe przyjmuje różne flagi pochodzące z `pthread_attr` (atrybutów), które określają zachowanie wątku, w tym zasady planowania i rozmiar stosu.
-   - **Domyślny rozmiar stosu:** Domyślny rozmiar stosu nowych wątków wynosi 512 KB, co wystarcza do typowych operacji. Można go jednak zmienić za pomocą atrybutów wątku, jeśli potrzebna jest większa lub mniejsza przestrzeń.
-3. **Inicjalizacja wątku:** Funkcja `__pthread_init()` odgrywa kluczową rolę podczas konfiguracji wątku. Wykorzystuje argument `env[]` do parsowania zmiennych środowiskowych, które mogą zawierać informacje o lokalizacji i rozmiarze stosu.
+1. **Wątki POSIX (pthreads):** macOS obsługuje wątki POSIX (`pthreads`), które stanowią część standardowego interfejsu API wątków dla C/C++. Implementację pthreads w macOS można znaleźć w `/usr/lib/system/libsystem_pthread.dylib`, która pochodzi z publicznie dostępnego projektu `libpthread`. Biblioteka ta udostępnia funkcje potrzebne do tworzenia wątków i zarządzania nimi.
+2. **Tworzenie wątków:** Do tworzenia nowych wątków służy funkcja `pthread_create()`. Wewnętrznie funkcja ta wywołuje `bsdthread_create()`, czyli wywołanie systemowe niższego poziomu, specyficzne dla jądra XNU (na którym opiera się macOS). To wywołanie systemowe przyjmuje różne flagi pochodzące z `pthread_attr` (atrybutów), które określają zachowanie wątku, w tym zasady planowania i rozmiar stosu.
+   - **Domyślny rozmiar stosu:** Domyślny rozmiar stosu dla nowych wątków wynosi 512 KB, co wystarcza do typowych operacji. Można go jednak dostosować za pomocą atrybutów wątku, jeśli potrzeba więcej lub mniej miejsca.
+3. **Inicjalizacja wątku:** Funkcja `__pthread_init()` odgrywa kluczową rolę podczas konfigurowania wątku. Wykorzystuje argument `env[]` do analizowania zmiennych środowiskowych, które mogą zawierać informacje o lokalizacji i rozmiarze stosu.
 
-#### Kończenie wątków w macOS
+#### <span class="translation-source-anchor" id="thread-termination-in-macos"></span>Kończenie wątków w macOS
 
-1. **Kończenie wątków:** Wątki są zazwyczaj kończone przez wywołanie `pthread_exit()`. Funkcja ta pozwala wątkowi zakończyć działanie w kontrolowany sposób, wykonać niezbędne czynności porządkowe i przekazać wartość zwracaną wątkom oczekującym na jego zakończenie.
-2. **Czyszczenie wątku:** Po wywołaniu `pthread_exit()` uruchamiana jest funkcja `pthread_terminate()`, która usuwa wszystkie powiązane struktury wątku. Zwalnia porty wątku Mach (Mach to podsystem komunikacyjny w jądrze XNU) i wywołuje `bsdthread_terminate` — syscall usuwający struktury wątku na poziomie jądra.
+1. **Zakończenie wątków:** Wątki są zazwyczaj kończone przez wywołanie `pthread_exit()`. Funkcja ta pozwala wątkowi zakończyć działanie w uporządkowany sposób, wykonać niezbędne czynności porządkowe i przekazać wartość zwrotną wątkom, które go dołączają.
+2. **Sprzątanie po wątku:** Po wywołaniu `pthread_exit()` uruchamiana jest funkcja `pthread_terminate()`, która usuwa wszystkie powiązane struktury wątku. Zwalnia ona porty wątków Mach (Mach to podsystem komunikacyjny w jądrze XNU) i wywołuje `bsdthread_terminate` — wywołanie systemowe usuwające struktury jądra powiązane z wątkiem.
 
-#### Mechanizmy synchronizacji
+#### <span class="translation-source-anchor" id="synchronization-mechanisms"></span>Mechanizmy synchronizacji
 
-Aby zarządzać dostępem do współdzielonych zasobów i zapobiegać race condition, macOS udostępnia kilka mechanizmów synchronizacji. Są one niezbędne w środowiskach wielowątkowych, aby zapewnić integralność danych i stabilność systemu:
+Aby zarządzać dostępem do współdzielonych zasobów i unikać sytuacji wyścigu, macOS udostępnia kilka prymitywów synchronizacyjnych. Są one kluczowe w środowiskach wielowątkowych, aby zapewnić integralność danych i stabilność systemu:
 
-1. **Mutexy:**
-   - **Zwykły mutex (sygnatura: 0x4D555458):** Standardowy mutex o rozmiarze 60 bajtów (56 bajtów na mutex i 4 bajty na sygnaturę).
-   - **Szybki mutex (sygnatura: 0x4d55545A):** Podobny do zwykłego mutexu, ale zoptymalizowany pod kątem szybszego działania; ma również rozmiar 60 bajtów.
+1. **Muteksy:**
+   - **Zwykły mutex (sygnatura: 0x4D555458):** Standardowy mutex zajmujący 60 bajtów pamięci (56 bajtów na mutex i 4 bajty na sygnaturę).
+   - **Szybki mutex (sygnatura: 0x4d55545A):** Podobny do zwykłego mutexu, ale zoptymalizowany pod kątem szybszego działania; zajmuje również 60 bajtów.
 2. **Zmienne warunkowe:**
-   - Służą do oczekiwania na wystąpienie określonych warunków. Mają rozmiar 44 bajtów (40 bajtów plus 4-bajtowa sygnatura).
-   - **Atrybuty zmiennej warunkowej (sygnatura: 0x434e4441):** Atrybuty konfiguracyjne zmiennych warunkowych o rozmiarze 12 bajtów.
+   - Służą do oczekiwania na wystąpienie określonych warunków; zajmują 44 bajty (40 bajtów plus 4-bajtową sygnaturę).
+   - **Atrybuty zmiennych warunkowych (sygnatura: 0x434e4441):** Atrybuty konfiguracyjne zmiennych warunkowych, zajmujące 12 bajtów.
 3. **Zmienna Once (sygnatura: 0x4f4e4345):**
-   - Zapewnia, że fragment kodu inicjalizacyjnego zostanie wykonany tylko raz. Ma rozmiar 12 bajtów.
-4. **Blokady odczytu i zapisu:**
-   - Umożliwiają jednoczesny dostęp wielu czytelnikom albo jednemu zapisującemu, co usprawnia dostęp do współdzielonych danych.
-   - **Blokada odczytu i zapisu (sygnatura: 0x52574c4b):** Ma rozmiar 196 bajtów.
-   - **Atrybuty blokady odczytu i zapisu (sygnatura: 0x52574c41):** Atrybuty blokad odczytu i zapisu o rozmiarze 20 bajtów.
+   - Zapewnia, że dany fragment kodu inicjalizacyjnego zostanie wykonany tylko raz. Zajmuje 12 bajtów.
+4. **Blokady do odczytu i zapisu:**
+   - Umożliwiają jednoczesny dostęp wielu czytelnikom lub jednemu zapisującemu, zapewniając wydajny dostęp do współdzielonych danych.
+   - **Blokada do odczytu i zapisu (sygnatura: 0x52574c4b):** Zajmuje 196 bajtów.
+   - **Atrybuty blokady do odczytu i zapisu (sygnatura: 0x52574c41):** Atrybuty blokad do odczytu i zapisu, zajmujące 20 bajtów.
 
 > [!TIP]
 > Ostatnie 4 bajty tych obiektów służą do wykrywania przepełnień.
 
-### Zmienne lokalne dla wątku (TLV)
+### <span class="translation-source-anchor" id="thread-local-variables-tlv"></span>Zmienne lokalne dla wątków (TLV)
 
-**Zmienne lokalne dla wątku (TLV)** w kontekście plików Mach-O (formatu plików wykonywalnych w macOS) służą do deklarowania zmiennych, które są specyficzne dla **każdego wątku** w aplikacji wielowątkowej. Dzięki temu każdy wątek ma własną, oddzielną instancję zmiennej, co pozwala uniknąć konfliktów i zachować integralność danych bez potrzeby stosowania jawnych mechanizmów synchronizacji, takich jak mutexy.
+**Zmienne lokalne dla wątków (TLV)** w kontekście plików Mach-O (formatu plików wykonywalnych w macOS) służą do deklarowania zmiennych specyficznych dla **każdego wątku** w aplikacji wielowątkowej. Dzięki temu każdy wątek ma własną, oddzielną instancję zmiennej, co pozwala uniknąć konfliktów i zachować integralność danych bez konieczności stosowania jawnych mechanizmów synchronizacji, takich jak muteksy.
 
-W językach C i pokrewnych można zadeklarować zmienną lokalną dla wątku za pomocą słowa kluczowego **`__thread`**. Oto jak działa ono w poniższym przykładzie:
+W języku C i językach pokrewnych zmienną lokalną dla wątku można zadeklarować za pomocą słowa kluczowego **`__thread`** . Oto jak działa to w podanym przykładzie:
 
 ```c
 cCopy code__thread int tlv_var;
@@ -104,265 +104,265 @@ void main (int argc, char **argv){
 }
 ```
 
-Ten fragment definiuje `tlv_var` jako zmienną lokalną dla wątku. Każdy wątek wykonujący ten kod będzie miał własną zmienną `tlv_var`, a zmiany wprowadzone przez jeden wątek nie wpłyną na `tlv_var` w innym wątku.
+Ten fragment kodu definiuje `tlv_var` jako zmienną lokalną dla wątku. Każdy wątek wykonujący ten kod będzie mieć własną zmienną `tlv_var`, a zmiany wprowadzone przez jeden wątek do `tlv_var` nie wpłyną na `tlv_var` w innym wątku.
 
 W pliku binarnym Mach-O dane związane ze zmiennymi lokalnymi dla wątków są zorganizowane w określonych sekcjach:
 
 - **`__DATA.__thread_vars`**: Ta sekcja zawiera metadane dotyczące zmiennych lokalnych dla wątków, takie jak ich typy i stan inicjalizacji.
-- **`__DATA.__thread_bss`**: Ta sekcja jest używana przez zmienne lokalne dla wątków, które nie zostały jawnie zainicjalizowane. Jest to część pamięci przeznaczona na dane inicjalizowane zerami.
+- **`__DATA.__thread_bss`**: Ta sekcja jest przeznaczona dla zmiennych lokalnych dla wątków, które nie zostały jawnie zainicjalizowane. Jest to obszar pamięci zarezerwowany na dane inicjalizowane zerami.
 
-Mach-O udostępnia również specjalne API o nazwie **`tlv_atexit`**, które zarządza zmiennymi lokalnymi dla wątków w chwili zakończenia wątku. To API pozwala **zarejestrować destruktory** — specjalne funkcje czyszczące dane lokalne dla wątku, gdy wątek kończy działanie.
+Mach-O udostępnia również specjalne API o nazwie **`tlv_atexit`** do zarządzania zmiennymi lokalnymi dla wątków przy kończeniu działania wątku. To API umożliwia **rejestrowanie destruktorów** — specjalnych funkcji, które usuwają dane lokalne dla wątku, gdy wątek kończy działanie.
 
-### Priorytety wątków
+### <span class="translation-source-anchor" id="threading-priorities"></span>Priorytety wątków
 
-Zrozumienie priorytetów wątków wymaga przyjrzenia się temu, jak system operacyjny decyduje, które wątki i kiedy mają być uruchamiane. Na tę decyzję wpływa poziom priorytetu przypisany do każdego wątku. W systemach macOS i Unix-like służą do tego mechanizmy takie jak `nice`, `renice` oraz klasy Quality of Service (QoS).
+Zrozumienie priorytetów wątków wymaga przyjrzenia się temu, jak system operacyjny decyduje, które wątki uruchamiać i kiedy. Decyzja ta zależy od poziomu priorytetu przypisanego do każdego wątku. W systemach macOS i uniksopodobnych służą do tego między innymi mechanizmy takie jak `nice`, `renice` oraz klasy Quality of Service (QoS).
 
-#### Nice i Renice
+#### <span class="translation-source-anchor" id="nice-and-renice"></span>Nice i renice
 
 1. **Nice:**
-   - Wartość `nice` procesu wpływa na jego priorytet. Każdy proces ma wartość `nice` z zakresu od -20 (najwyższy priorytet) do 19 (najniższy priorytet). Domyślna wartość `nice` nowo utworzonego procesu wynosi zazwyczaj 0.
-   - Niższa wartość `nice` (bliższa -20) sprawia, że proces jest bardziej „samolubny” i otrzymuje więcej czasu procesora niż inne procesy o wyższych wartościach `nice`.
+   - Wartość `nice` procesu to liczba wpływająca na jego priorytet. Wartość nice każdego procesu mieści się w zakresie od -20 (najwyższy priorytet) do 19 (najniższy priorytet). Domyślna wartość nice przypisywana nowemu procesowi wynosi zazwyczaj 0.
+   - Niższa wartość nice (bliższa -20) sprawia, że proces jest bardziej „samolubny” i otrzymuje więcej czasu procesora niż inne procesy o wyższych wartościach nice.
 2. **Renice:**
-   - `renice` to polecenie służące do zmiany wartości `nice` już działającego procesu. Pozwala dynamicznie dostosować priorytet procesów, zwiększając lub zmniejszając przydział czasu procesora w zależności od nowej wartości `nice`.
-   - Jeśli proces tymczasowo potrzebuje więcej zasobów procesora, można na przykład obniżyć jego wartość `nice` za pomocą `renice`.
+   - `renice` to polecenie służące do zmiany wartości nice już uruchomionego procesu. Można go użyć do dynamicznego dostosowania priorytetu procesów, zwiększając lub zmniejszając przydzielany im czas procesora w zależności od nowych wartości nice.
+   - Na przykład, jeśli proces tymczasowo potrzebuje więcej zasobów procesora, można obniżyć jego wartość nice za pomocą polecenia `renice`.
 
-#### Klasy Quality of Service (QoS)
+#### <span class="translation-source-anchor" id="quality-of-service-qos-classes"></span>Klasy Quality of Service (QoS)
 
-Klasy QoS to nowocześniejsze podejście do obsługi priorytetów wątków, szczególnie w systemach takich jak macOS, które obsługują **Grand Central Dispatch (GCD)**. Klasy QoS pozwalają deweloperom **kategoryzować** zadania według ich ważności lub pilności. macOS automatycznie zarządza priorytetami wątków na podstawie tych klas QoS:
+Klasy QoS to nowocześniejsze podejście do zarządzania priorytetami wątków, stosowane zwłaszcza w systemach takich jak macOS, które obsługują **Grand Central Dispatch (GCD)**. Klasy QoS pozwalają programistom **kategoryzować** zadania według ich ważności lub pilności. macOS automatycznie zarządza priorytetami wątków na podstawie tych klas QoS:
 
-1. **User Interactive:**
-   - Ta klasa obejmuje zadania, które w danej chwili wchodzą w interakcję z użytkownikiem lub wymagają natychmiastowych wyników, aby zapewnić dobre wrażenia z użytkowania. Zadania te otrzymują najwyższy priorytet, aby interfejs pozostawał responsywny (np. animacje lub obsługa zdarzeń).
-2. **User Initiated:**
-   - Zadania inicjowane przez użytkownika, od których oczekuje on natychmiastowych wyników, takie jak otwieranie dokumentu lub kliknięcie przycisku wymagającego obliczeń. Mają wysoki priorytet, ale niższy niż zadania klasy User Interactive.
-3. **Utility:**
-   - Są to zadania długotrwałe, którym zazwyczaj towarzyszy wskaźnik postępu (np. pobieranie plików lub importowanie danych). Ich priorytet jest niższy niż zadań inicjowanych przez użytkownika i nie muszą zakończyć się od razu.
-4. **Background:**
-   - Ta klasa obejmuje zadania działające w tle i niewidoczne dla użytkownika. Mogą to być zadania takie jak indeksowanie, synchronizacja lub tworzenie kopii zapasowych. Mają najniższy priorytet i minimalny wpływ na wydajność systemu.
+1. **Interaktywne dla użytkownika:**
+   - Ta klasa obejmuje zadania, które w danej chwili wchodzą w interakcję z użytkownikiem lub wymagają natychmiastowego wyniku, aby zapewnić dobre wrażenia z korzystania z systemu. Zadaniom tym przypisuje się najwyższy priorytet, aby interfejs pozostawał responsywny (np. animacje lub obsługa zdarzeń).
+2. **Inicjowane przez użytkownika:**
+   - Zadania inicjowane przez użytkownika, od których oczekuje on natychmiastowych rezultatów, takie jak otwarcie dokumentu lub kliknięcie przycisku wymagające wykonania obliczeń. Mają wysoki priorytet, ale niższy niż zadania interaktywne dla użytkownika.
+3. **Narzędziowe:**
+   - Są to zadania długotrwałe, którym zazwyczaj towarzyszy wskaźnik postępu (np. pobieranie plików lub importowanie danych). Mają niższy priorytet niż zadania inicjowane przez użytkownika i nie muszą kończyć się natychmiast.
+4. **Tło:**
+   - Ta klasa obejmuje zadania wykonywane w tle, niewidoczne dla użytkownika. Mogą to być na przykład indeksowanie, synchronizacja lub tworzenie kopii zapasowych. Mają najniższy priorytet i minimalny wpływ na wydajność systemu.
 
-Dzięki klasom QoS deweloperzy nie muszą zarządzać konkretnymi wartościami priorytetów. Mogą skupić się na charakterze zadania, a system odpowiednio optymalizuje przydział zasobów procesora.
+Korzystając z klas QoS, programiści nie muszą zarządzać konkretnymi wartościami priorytetów, lecz mogą skupić się na charakterze zadania, a system odpowiednio optymalizuje wykorzystanie zasobów procesora.
 
-Istnieją także różne **polityki planowania wątków**, które pozwalają określić zestaw parametrów planowania branych pod uwagę przez scheduler. Można to zrobić za pomocą `thread_policy_[set/get]`. Może to być przydatne w atakach wykorzystujących race condition.
+Ponadto istnieją różne **zasady planowania wątków** , które określają zestaw parametrów planowania uwzględnianych przez program planujący. Można je ustawić za pomocą `thread_policy_[set/get]`. Może to być przydatne w atakach wykorzystujących warunki wyścigu.
 
-## Nadużycia procesów macOS
+## <span class="translation-source-anchor" id="macos-process-abuse-1"></span>Nadużywanie procesów w macOS
 
-macOS udostępnia wiele mechanizmów umożliwiających **procesom wzajemną interakcję, komunikację i współdzielenie danych**. Chociaż mechanizmy te są niezbędne do normalnego działania systemu, osoby atakujące mogą nadużywać ich do injection, code execution lub uzyskiwania dostępu do danych.
+macOS udostępnia wiele mechanizmów umożliwiających **współdziałanie procesów, komunikację między nimi i udostępnianie danych**. Chociaż mechanizmy te są niezbędne do prawidłowego działania systemu, atakujący mogą je wykorzystywać do wstrzykiwania kodu, jego wykonywania lub uzyskiwania dostępu do danych.
 
-### Library Injection
+### <span class="translation-source-anchor" id="library-injection"></span>Wstrzykiwanie bibliotek
 
-Library Injection to technika, w której osoba atakująca **wymusza załadowanie złośliwej biblioteki przez proces**. Po wstrzyknięciu biblioteka działa w kontekście procesu docelowego, zapewniając osobie atakującej takie same uprawnienia i dostęp jak ten proces.
+Wstrzykiwanie bibliotek to technika, w której atakujący **wymusza załadowanie złośliwej biblioteki przez proces**. Po wstrzyknięciu biblioteka działa w kontekście procesu docelowego, zapewniając atakującemu takie same uprawnienia i dostęp jak temu procesowi.
 
 
 {{#ref}}
 macos-library-injection/
 {{#endref}}
 
-### Reflective Mach-O Loading
+### <span class="translation-source-anchor" id="reflective-mach-o-loading"></span>Odzwierciedlone ładowanie Mach-O
 
 {{#ref}}
 reflective-mach-o-loading.md
 {{#endref}}
 
-### Function Hooking
+### <span class="translation-source-anchor" id="function-hooking"></span>Podpinanie funkcji
 
-Function Hooking polega na **przechwytywaniu wywołań funkcji** lub komunikatów w kodzie oprogramowania. Osoba atakująca może za pomocą hooków **zmienić zachowanie** procesu, obserwować wrażliwe dane, a nawet przejąć kontrolę nad przepływem wykonania.
+Podpinanie funkcji polega na **przechwytywaniu wywołań funkcji** lub komunikatów w kodzie oprogramowania. Dzięki podpinaniu funkcji atakujący może **zmienić zachowanie** procesu, obserwować poufne dane, a nawet przejąć kontrolę nad przebiegiem wykonywania.
 
 
 {{#ref}}
 macos-function-hooking.md
 {{#endref}}
 
-### ARM64/ARM64e Call-Stack Spoofing
+### <span class="translation-source-anchor" id="arm64arm64e-call-stack-spoofing"></span>Fałszowanie stosu wywołań ARM64/ARM64e
 
-Ta strona omawia metadane unwind dla ARM64, ograniczenia PAC w arm64e oraz syntetyczne łańcuchy wywołań.
+Ta strona omawia metadane odwijania stosu ARM64, ograniczenia PAC w arm64e oraz syntetyczne łańcuchy wywołań.
 
 {{#ref}}
 arm64-arm64e-call-stack-spoofing.md
 {{#endref}}
 
-### Inter Process Communication
+### <span class="translation-source-anchor" id="inter-process-communication"></span>Komunikacja międzyprocesowa
 
-Inter Process Communication (IPC) to różne metody, za pomocą których oddzielne procesy **współdzielą i wymieniają dane**. Chociaż IPC ma podstawowe znaczenie dla działania wielu legalnych aplikacji, może być również nadużywane do omijania izolacji procesów, wycieku wrażliwych informacji lub wykonywania nieautoryzowanych działań.
+Komunikacja międzyprocesowa (IPC) oznacza różne metody, za pomocą których oddzielne procesy **współdzielą i wymieniają dane**. Chociaż IPC ma fundamentalne znaczenie dla wielu legalnych aplikacji, może być również nadużywana do obchodzenia izolacji procesów, wycieku poufnych informacji lub wykonywania nieautoryzowanych działań.
 
 
 {{#ref}}
 macos-ipc-inter-process-communication/
 {{#endref}}
 
-### Electron Applications Injection
+### <span class="translation-source-anchor" id="electron-applications-injection"></span>Wstrzykiwanie do aplikacji Electron
 
-Aplikacje Electron uruchamiane ze zmiennymi środowiskowymi o określonych wartościach mogą być podatne na process injection:
+Aplikacje Electron uruchamiane z określonymi zmiennymi środowiskowymi mogą być podatne na wstrzykiwanie do procesu:
 
 
 {{#ref}}
 macos-electron-applications-injection.md
 {{#endref}}
 
-### Chromium Injection
+### <span class="translation-source-anchor" id="chromium-injection"></span>Wstrzykiwanie do Chromium
 
-Można użyć flag `--load-extension` i `--use-fake-ui-for-media-stream`, aby przeprowadzić **man in the browser attack**, który pozwala kraść naciśnięcia klawiszy, ruch sieciowy i cookies, wstrzykiwać skrypty na stronach i nie tylko:
+Flagi `--load-extension` i `--use-fake-ui-for-media-stream` można wykorzystać do przeprowadzenia **ataku typu man-in-the-browser** , który pozwala przechwytywać naciśnięcia klawiszy i ruch sieciowy, kraść pliki cookie, wstrzykiwać skrypty na strony…:
 
 
 {{#ref}}
 macos-chromium-injection.md
 {{#endref}}
 
-### Dirty NIB
+### <span class="translation-source-anchor" id="dirty-nib"></span>Złośliwy plik NIB
 
-Pliki NIB **definiują elementy interfejsu użytkownika (UI)** oraz ich interakcje w aplikacji. Mogą jednak **wykonywać dowolne polecenia**, a **Gatekeeper nie blokuje** ponownego uruchomienia już uruchomionej aplikacji, jeśli **zmodyfikowano plik NIB**. Można więc wykorzystać je do uruchamiania dowolnych poleceń przez dowolne programy:
+Pliki NIB **definiują elementy interfejsu użytkownika (UI)** i ich interakcje w aplikacji. Mogą jednak **wykonywać dowolne polecenia** , a **Gatekeeper nie powstrzymuje** ponownego uruchomienia aplikacji, która została już uruchomiona, jeśli **zmodyfikowano plik NIB**. Można więc wykorzystać je do tego, by dowolne programy wykonywały dowolne polecenia:
 
 
 {{#ref}}
 macos-dirty-nib.md
 {{#endref}}
 
-### Java Applications Injection
+### <span class="translation-source-anchor" id="java-applications-injection"></span>Wstrzykiwanie do aplikacji Java
 
-Można wstrzyknąć opcje JVM za pomocą **`_JAVA_OPTIONS`**, **`JAVA_TOOL_OPTIONS`** lub **`JDK_JAVA_OPTIONS`** i załadować agenta Java lub natywnego agenta przed uruchomieniem aplikacji.
+Opcje JVM można wstrzykiwać za pośrednictwem **`_JAVA_OPTIONS`**, **`JAVA_TOOL_OPTIONS`** lub **`JDK_JAVA_OPTIONS`** , aby załadować agenta Java lub natywnego agenta przed uruchomieniem aplikacji.
 
 
 {{#ref}}
 macos-java-apps-injection.md
 {{#endref}}
 
-### Node.js Injection
+### <span class="translation-source-anchor" id="nodejs-injection"></span>Wstrzykiwanie do Node.js
 
-**`NODE_OPTIONS`** wczytuje wstępnie złośliwy kod JavaScript za pomocą `--require` (plik) lub `--import data:text/javascript,…` (bez pliku, Node ≥ 20.6); **`NODE_REPL_EXTERNAL_MODULE`** ładuje moduł do interaktywnego REPL, a **`ELECTRON_RUN_AS_NODE`** ponownie włącza te możliwości w plikach binarnych Electron.
+**`NODE_OPTIONS`** wstępnie ładuje skrypt JavaScript atakującego za pomocą `--require` (plik) lub `--import data:text/javascript,…` (bez pliku, Node ≥ 20.6); **`NODE_REPL_EXTERNAL_MODULE`** ładuje moduł do interaktywnego REPL, a **`ELECTRON_RUN_AS_NODE`** ponownie włącza to wszystko w plikach binarnych Electron.
 
 {{#ref}}
 macos-nodejs-applications-injection.md
 {{#endref}}
 
-### .Net Applications Injection
+### <span class="translation-source-anchor" id="net-applications-injection"></span>Wstrzykiwanie do aplikacji .NET
 
-Możliwe jest wstrzyknięcie kodu do aplikacji .NET za pomocą **`DOTNET_STARTUP_HOOKS`**, który uruchamia kod przed `Main`, albo przez nadużycie funkcji debugowania .NET, jeśli spełnione są jej wymagania wstępne.
+Kod można wstrzyknąć do aplikacji .NET za pośrednictwem **`DOTNET_STARTUP_HOOKS`** , przed `Main`, albo przez nadużycie funkcji debugowania .NET, jeśli spełnione są jej wymagania wstępne.
 
 
 {{#ref}}
 macos-.net-applications-injection.md
 {{#endref}}
 
-### Shell Injection
+### <span class="translation-source-anchor" id="shell-injection"></span>Wstrzykiwanie poleceń powłoki
 
-Nieinteraktywny Bash odczytuje **`BASH_ENV`**; interaktywne powłoki POSIX odczytują **`ENV`**; zsh odczytuje **`$ZDOTDIR/.zshenv`**; a fish odczytuje konfigurację z lokalizacji wskazanych przez **`XDG_CONFIG_HOME`** lub **`XDG_DATA_DIRS`**. Każda z tych powłok może wykonać kontrolowany plik startowy przed zamierzonym poleceniem. Bash wykonuje również podstawienie polecenia umieszczone w **`PS4`** za każdym razem, gdy włączone jest xtrace (np. przez odziedziczone **`SHELLOPTS=xtrace`**):
+Nieinteraktywna powłoka Bash odczytuje **`BASH_ENV`**; interaktywne powłoki POSIX odczytują **`ENV`**; zsh odczytuje **`$ZDOTDIR/.zshenv`**; a fish odczytuje konfigurację z katalogów podrzędnych **`XDG_CONFIG_HOME`** lub **`XDG_DATA_DIRS`**. Każda z nich może wykonać kontrolowany plik startowy przed uruchomieniem zamierzonego polecenia. Bash uruchamia również podstawienie polecenia umieszczone w **`PS4`** za każdym razem, gdy włączone jest śledzenie xtrace (np. odziedziczono **`SHELLOPTS=xtrace`**):
 
 {{#ref}}
 macos-bash-applications-injection.md
 {{#endref}}
 
-### Shell stdin command smuggling
+### <span class="translation-source-anchor" id="shell-stdin-command-smuggling"></span>Przemycanie poleceń powłoki przez standardowe wejście
 
-Uruchomienie `/bin/zsh -s` powoduje, że powłoka odczytuje program ze standardowego wejścia. Downloader, który kopiuje niezaufany dokument o ustrukturyzowanej treści do stdin procesu potomnego bez wcześniejszego parsowania, zamienia więc cały dokument w kod źródłowy powłoki. W jednym zaobserwowanym przypadku loader odczytywał linia po linii publiczny plik iCalendar przez anonimowy potok. Metadane kalendarza nie były poprawnymi poleceniami, ale zsh kontynuował działanie aż do napotkania wykonywalnych wierszy umieszczonych po `DESCRIPTION:`. Te wiersze pobierały i uruchamiały kolejny pakiet aplikacji. Oczekiwany typ zawartości i zaufany hosting nie czyniły tego bezpiecznym; niebezpieczną granicą było przekazanie bajtów do interpretera.<sup>[[5]](#references)</sup>
+Uruchomienie `/bin/zsh -s` powoduje, że powłoka odczytuje program ze standardowego wejścia. Dlatego program pobierający, który bez wcześniejszego parsowania kopiuje niezaufany dokument o ustrukturyzowanej postaci do standardowego wejścia procesu potomnego, zamienia cały dokument w kod źródłowy powłoki. W jednym zaobserwowanym przypadku moduł ładujący przekazywał publicznie dostępny plik iCalendar wiersz po wierszu przez potok anonimowy. Metadane kalendarza nie działały jako polecenia, ale zsh kontynuował działanie, aż dotarł do wykonywalnych wierszy umieszczonych za `DESCRIPTION:`. Te wiersze pobierały i uruchamiały kolejny pakiet aplikacji. Oczekiwany typ zawartości nośnika ani zaufany hosting nie czyniły tego bezpiecznym; niebezpieczną granicą było przekazanie jego bajtów interpreterowi.<sup>[[5]](#references)</sup>
 
-Powiązane etapy opisano w sekcjach [Mach-O overlays](../macos-files-folders-and-binaries/universal-binaries-and-mach-o-format.md), [Gatekeeper i kwarantanna](../macos-security-protections/macos-gatekeeper.md) oraz [lokalizacje automatycznego uruchamiania macOS](../../macos-auto-start-locations.md).
+Powiązane etapy opisano w artykułach [nakładki Mach-O](../macos-files-folders-and-binaries/universal-binaries-and-mach-o-format.md), [Gatekeeper i kwarantanna](../macos-security-protections/macos-gatekeeper.md) oraz [lokalizacje automatycznego uruchamiania w macOS](../../macos-auto-start-locations.md).
 
-### PHP Injection
+### <span class="translation-source-anchor" id="php-injection"></span>Wstrzykiwanie kodu PHP
 
-**`PHPRC`** lub **`PHP_INI_SCAN_DIR`** może wczytać kontrolowaną konfigurację PHP, której **`auto_prepend_file`** wykona się przed docelowym skryptem.
+**`PHPRC`** lub **`PHP_INI_SCAN_DIR`** mogą załadować kontrolowaną konfigurację PHP, której dyrektywa **`auto_prepend_file`** wykonuje kod przed docelowym skryptem.
 
-[Konfiguracja PHP i injection podczas uruchamiania za pomocą `auto_prepend_file`](macos-interpreter-startup-file-injection.md#php-startup-configuration).
+[Konfiguracja PHP i wstrzykiwanie kodu podczas uruchamiania za pomocą `auto_prepend_file`](macos-interpreter-startup-file-injection.md#php-startup-configuration).
 
-### Lua Injection
+### <span class="translation-source-anchor" id="lua-injection"></span>Wstrzykiwanie kodu Lua
 
-Samodzielny interpreter Lua wykonuje kod lub plik `@file` ze zmiennej **`LUA_INIT`** (albo jej wariantu zależnego od wersji) przed przetworzeniem docelowego skryptu.
+Samodzielny interpreter Lua wykonuje kod lub plik wskazany przez `@file` z **`LUA_INIT`** (albo jego wariantu właściwego dla danej wersji) przed przetworzeniem docelowego skryptu.
 
-[Injection podczas uruchamiania Lua za pomocą `LUA_INIT` (plik i kod inline)](macos-interpreter-startup-file-injection.md#lua-startup-code).
+[Wstrzykiwanie kodu podczas uruchamiania Lua za pomocą `LUA_INIT` (plik i kod osadzony)](macos-interpreter-startup-file-injection.md#lua-startup-code).
 
-### R Injection
+### <span class="translation-source-anchor" id="r-injection"></span>Wstrzykiwanie kodu R
 
-**`R_PROFILE_USER`** i **`R_PROFILE`** wskazują profile startowe zawierające kod R. Z kolei **`R_DEFAULT_PACKAGES`** / **`R_SCRIPT_DEFAULT_PACKAGES`** wraz ze ścieżką do biblioteki R mogą automatycznie załadować zainstalowany pakiet.
+**`R_PROFILE_USER`** i **`R_PROFILE`** przekierowują do profili startowych zawierających kod R. **`R_DEFAULT_PACKAGES`** / **`R_SCRIPT_DEFAULT_PACKAGES`** wraz ze ścieżką do biblioteki R mogą zamiast tego automatycznie załadować zainstalowany pakiet.
 
 [Profile startowe R i ładowanie pakietów](macos-interpreter-startup-file-injection.md#r-startup-profiles-and-package-loading)
 
-### Julia Injection
+### <span class="translation-source-anchor" id="julia-injection"></span>Wstrzykiwanie kodu Julia
 
-**`JULIA_DEPOT_PATH`** zmienia ścieżkę do depot, z którego automatycznie wykonywany jest plik `config/startup.jl`.
+**`JULIA_DEPOT_PATH`** przekierowuje magazyn, którego `config/startup.jl` jest automatycznie wykonywany.
 
-[Injection za pomocą `JULIA_DEPOT_PATH` i `startup.jl` w Julii](macos-interpreter-startup-file-injection.md#julia-startup-depot).
+[Wstrzykiwanie kodu za pomocą Julia `JULIA_DEPOT_PATH` i `startup.jl`](macos-interpreter-startup-file-injection.md#julia-startup-depot).
 
-### Erlang and Elixir Injection
+### <span class="translation-source-anchor" id="erlang-and-elixir-injection"></span>Wstrzykiwanie kodu do Erlanga i Elixira
 
-**`ERL_AFLAGS`**, **`ERL_FLAGS`** lub **`ERL_ZFLAGS`** mogą wstrzyknąć wyrażenie Erlang VM **`-eval`** bez konieczności użycia pliku z payloadem; obciążenia Elixira często uruchamiają tę samą maszynę wirtualną.
+**`ERL_AFLAGS`**, **`ERL_FLAGS`** lub **`ERL_ZFLAGS`** mogą wstrzyknąć wyrażenie **`-eval`** maszyny wirtualnej Erlanga bez konieczności dostarczania pliku z ładunkiem ; obciążenia Elixira często uruchamiają tę samą maszynę wirtualną.
 
-[Injection za pomocą flag VM Erlang/Elixir](macos-interpreter-startup-file-injection.md#erlang-and-elixir-vm-flags)
+[Wstrzykiwanie flag maszyny wirtualnej Erlanga/Elixira](macos-interpreter-startup-file-injection.md#erlang-and-elixir-vm-flags)
 
-### GNU Octave Injection
+### <span class="translation-source-anchor" id="gnu-octave-injection"></span>Wstrzykiwanie kodu do GNU Octave
 
-**`OCTAVE_SITE_INITFILE`** i **`OCTAVE_VERSION_INITFILE`** przekierowują do skryptów startowych Octave.
+**`OCTAVE_SITE_INITFILE`** i **`OCTAVE_VERSION_INITFILE`** przekierowują skrypty startowe Octave.
 
-[Injection za pomocą plików startowych GNU Octave](macos-interpreter-startup-file-injection.md#gnu-octave-startup-files).
+[Wstrzykiwanie kodu przez plik startowy GNU Octave](macos-interpreter-startup-file-injection.md#gnu-octave-startup-files).
 
-### PowerShell Injection
+### <span class="translation-source-anchor" id="powershell-injection"></span>Wstrzykiwanie kodu do PowerShella
 
-`pwsh` to wieloplatformowa aplikacja .NET, więc kilka zmiennych środowiskowych umożliwia wykonanie kodu przed poleceniem: **`XDG_CONFIG_HOME`** przekierowuje do skryptów profilu uruchamianych przy starcie, **`PSModulePath`** umożliwia przejęcie automatycznego ładowania modułów (umieszczony plik `.psm1` wykonuje się podczas importowania i może przesłonić wbudowane cmdlety), a zmienne .NET **`CORECLR_PROFILER`**/**`COR_PROFILER`** i **`DOTNET_STARTUP_HOOKS`** wczytują kod osoby atakującej do procesu przed `Main`.
+`pwsh` to wieloplatformowa aplikacja .NET, dlatego kilka zmiennych środowiskowych umożliwia wykonanie kodu przed poleceniem: **`XDG_CONFIG_HOME`** przekierowuje skrypty profilu uruchamiane podczas startu, **`PSModulePath`** przechwytuje automatyczne ładowanie modułów (podłożony plik `.psm1` jest wykonywany podczas importu i może przesłonić wbudowane polecenia cmdlet), a zmienne .NET **`CORECLR_PROFILER`**/**`COR_PROFILER`** oraz **`DOTNET_STARTUP_HOOKS`** ładują kod atakującego do procesu przed `Main`.
 
 {{#ref}}
 macos-powershell-applications-injection.md
 {{#endref}}
 
-### Perl Injection
+### <span class="translation-source-anchor" id="perl-injection"></span>Wstrzykiwanie kodu do Perla
 
-Sprawdź różne sposoby na uruchomienie przez skrypt Perl dowolnego kodu:
+Sprawdź różne sposoby na to, by skrypt Perla wykonywał dowolny kod:
 
 
 {{#ref}}
 macos-perl-applications-injection.md
 {{#endref}}
 
-### Ruby Injection
+### <span class="translation-source-anchor" id="ruby-injection"></span>Wstrzykiwanie kodu do Rubiego
 
 Można również nadużyć zmiennych środowiskowych Ruby (**`RUBYOPT`**, **`RUBYLIB`**), aby dowolne skrypty wykonywały dowolny kod:
 
 
-[Opcje loadera Ruby `RUBYOPT`/`RUBYLIB`](macos-interpreter-startup-file-injection.md#ruby-loader-options)
+[Opcje ładowania Ruby `RUBYOPT`/`RUBYLIB`](macos-interpreter-startup-file-injection.md#ruby-loader-options)
 
-### Python Injection
+### <span class="translation-source-anchor" id="python-injection"></span>Wstrzykiwanie kodu do Pythona
 
-Łańcuch **`PYTHONWARNINGS`** i **`BROWSER`** z biblioteki standardowej może wykonać polecenie podczas parsowania filtrów ostrzeżeń. Alternatywny wariant oparty na pliku umieszcza `sitecustomize.py` w ścieżce **`PYTHONPATH`**, dzięki czemu standardowa inicjalizacja `site` zaimportuje go przed docelowym skryptem. **`PYTHONBREAKPOINT`** uruchamia wybraną funkcję/moduł, gdy kod dojdzie do `breakpoint()`.
+Standardowa biblioteka, wykorzystując łańcuch **`PYTHONWARNINGS`** i **`BROWSER`** , może wykonać polecenie podczas analizowania filtrów ostrzeżeń. Alternatywne podejście oparte na pliku polega na umieszczeniu `sitecustomize.py` w ścieżce **`PYTHONPATH`** , aby standardowa inicjalizacja `site` zaimportowała go przed skryptem docelowym. **`PYTHONBREAKPOINT`** uruchamia wskazaną funkcję lub moduł, gdy kod dochodzi do `breakpoint()`.
 
-W CPython 3.13+ **`PYTHONINSPECT`** może również uruchomić plik **`PYTHONSTARTUP`** po wykonaniu skryptu, gdy PyREPL uruchamia się w terminalu.<sup>[[6]](#references)</sup>
+W CPythonie 3.13 i nowszych **`PYTHONINSPECT`** może również uruchomić plik **`PYTHONSTARTUP`** po wykonaniu skryptu, gdy PyREPL uruchamia się w terminalu.<sup>[[6]](#references)</sup>
 
-Pamiętaj, że pliki wykonywalne skompilowane za pomocą **`pyinstaller`** nie używają tych zmiennych środowiskowych, nawet jeśli działają z użyciem wbudowanego Pythona.
+Pamiętaj, że pliki wykonywalne skompilowane za pomocą **`pyinstaller`** nie korzystają z tych zmiennych środowiskowych, nawet jeśli działają z użyciem osadzonego Pythona.
 
 {{#ref}}
 macos-python-applications-injection.md
 {{#endref}}
 
-### Vim/Neovim Injection
+### <span class="translation-source-anchor" id="vimneovim-injection"></span>Wstrzykiwanie kodu do Vima/Neovima
 
-**`VIMINIT`** (oraz używana jako fallback zmienna `EXINIT`) jest wykonywana jako polecenia Ex podczas zwykłego uruchamiania. Dlatego `:!cmd` / `:call system(...)` umożliwia code execution, gdy ofiara otworzy Vim/Neovim w kontrolowanym środowisku:
+**`VIMINIT`** (i jego awaryjny wariant `EXINIT`) są wykonywane jako polecenia Ex podczas zwykłego uruchamiania, więc `:!cmd` / `:call system(...)` umożliwiają wykonanie kodu, gdy ofiara otworzy Vim/Neovim w kontrolowanym środowisku:
 
 {{#ref}}
 macos-vim-applications-injection.md
 {{#endref}}
 
-Niezależnie od tego Homebrew często instaluje Pythona w `/opt/homebrew`, gdzie członkowie lokalnej grupy `admin` mogą mieć możliwość podmiany programu uruchamiającego. Jest to przejęcie zapisywalnego pliku binarnego, a nie injection przez zmienną środowiskową; przed uznaniem tego za podatność sprawdź właściciela i ACL.
+Homebrew często instaluje Pythona w katalogu `/opt/homebrew`, gdzie członkowie lokalnej grupy `admin` mogą mieć możliwość podmiany programu uruchamiającego. To przejęcie przez zapisywalny plik binarny, a nie wstrzyknięcie zmiennych środowiskowych; przed uznaniem tego za możliwy do wykorzystania problem sprawdź właściciela i listy ACL.
 
 
-## Wykrywanie
+## <span class="translation-source-anchor" id="detection"></span>Wykrywanie
 
-### Shield
+### <span class="translation-source-anchor" id="shield"></span>Osłona
 
-[**Shield**](https://github.com/theevilbit/Shield) to aplikacja open source oparta na **EndpointSecurity**, która wykrywa i blokuje process injection. Jest dobrym źródłem informacji o sygnałach widocznych przez Endpoint Security, ponieważ generuje alerty dotyczące:<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup>
+[**Shield**](https://github.com/theevilbit/Shield) to aplikacja open source oparta na **EndpointSecurity**, która wykrywa i blokuje wstrzykiwanie do procesów. Stanowi dobry punkt odniesienia, jeśli chodzi o sygnały dostępne za pośrednictwem Endpoint Security, ponieważ generuje alerty dotyczące:<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup>
 
-- **Zmiennych środowiskowych używanych do injection** podczas uruchamiania procesu: `DYLD_INSERT_LIBRARIES`, `CFNETWORK_LIBRARY_PATH`, `RAWCAMERA_BUNDLE_PATH` i `ELECTRON_RUN_AS_NODE`.
-- Wywołań **`task_for_pid`** — sytuacji, w której jeden proces żąda portu task innego procesu, co jest warunkiem wstępnym do wykonania injection.
-- **Argumentów debugowania Electron** — `--inspect`, `--inspect-brk` i `--remote-debugging-port`, które uruchamiają aplikację Electron w trybie debugowania i umożliwiają dowolnej osobie podłączenie się do niej oraz uruchamianie w niej kodu.<sup>[[3]](#references)</sup>
-- **Tworzenia symlinków/hardlinków między poziomami uprawnień** — klasycznej techniki „utwórz link jako zwykły użytkownik i wskaż nim uprzywilejowaną lokalizację”. Pamiętaj, że **symlinki można wykrywać, ale nie można ich blokować**: EndpointSecurity nie udostępnia miejsca docelowego linku przed jego utworzeniem.
+- **Zmienne środowiskowe służące do wstrzykiwania** podczas uruchamiania procesu: `DYLD_INSERT_LIBRARIES`, `CFNETWORK_LIBRARY_PATH`, `RAWCAMERA_BUNDLE_PATH` i `ELECTRON_RUN_AS_NODE`.
+- Wywołań **`task_for_pid`** — gdy jeden proces żąda portu zadania innego procesu, co jest warunkiem koniecznym do wstrzyknięcia do niego kodu.
+- **Argumentów debugowania Electron** — `--inspect`, `--inspect-brk` i `--remote-debugging-port`, które uruchamiają aplikację Electron w trybie debugowania, umożliwiając każdemu dołączenie do niej i uruchamianie w niej kodu.<sup>[[3]](#references)</sup>
+- **Tworzenia dowiązań symbolicznych/twardych między poziomami uprawnień** — klasyczna metoda polegająca na „utworzeniu dowiązania jako zwykły użytkownik i wskazaniu nim uprzywilejowanej lokalizacji”. Pamiętaj, że **można generować alerty dotyczące dowiązań symbolicznych, ale nie można ich blokować**: EndpointSecurity nie udostępnia miejsca docelowego dowiązania przed jego utworzeniem.
 
-### Wywołania wykonywane przez inne procesy
+### <span class="translation-source-anchor" id="calls-made-by-other-processes"></span>Wywołania wykonywane przez inne procesy
 
-W [**tym wpisie na blogu**](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html) opisano, jak można użyć funkcji **`task_name_for_pid`**, aby uzyskać informacje o innych **procesach wstrzykujących kod do procesu**, a następnie dowiedzieć się więcej o tym innym procesie.<sup>[[4]](#references)</sup>
+W [**tym wpisie na blogu**](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html) można znaleźć informacje o tym, jak użyć funkcji **`task_name_for_pid`** , aby uzyskać informacje o innych **procesach wstrzykujących kod do procesu** , a następnie uzyskać informacje o tym innym procesie.<sup>[[4]](#references)</sup>
 
-Pamiętaj, że aby wywołać tę funkcję, musisz mieć **ten sam uid** co proces lub działać jako **root** (funkcja zwraca informacje o procesie, ale nie umożliwia wstrzyknięcia kodu).
+Pamiętaj, że aby wywołać tę funkcję, musisz mieć **ten sam identyfikator użytkownika (uid)** co proces albo być użytkownikiem **root** (funkcja zwraca informacje o procesie, a nie umożliwia wstrzyknięcia kodu).
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
-- [1] [Shield — wykrywanie process injection w macOS w projekcie open source (GitHub)](https://github.com/theevilbit/Shield)
-- [2] [Apple Developer — framework EndpointSecurity](https://developer.apple.com/documentation/endpointsecurity)
-- [3] [Metnew — Dlaczego aplikacje Electron nie mogą przechowywać twoich sekretów w poufny sposób: opcja --inspect](https://medium.com/@metnew/why-electron-apps-cant-store-your-secrets-confidentially-inspect-option-a49950d6d51f)
-- [4] [Scott Knight — Wykrywanie modyfikacji task](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
-- [5] [Kaspersky Securelist — Nowa wersja macOS stealera MacSync atakuje entuzjastów kryptowalut i deweloperów](https://securelist.com/macsync-new-version/121383/)
-- [6] [Wiersz poleceń i środowisko Pythona — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
+- [1] [Shield — wykrywanie wstrzykiwania kodu do procesów w macOS — open source (GitHub)](https://github.com/theevilbit/Shield)
+- [2] [Apple Developer — platforma EndpointSecurity](https://developer.apple.com/documentation/endpointsecurity)
+- [3] [Metnew — Dlaczego aplikacje Electron nie mogą bezpiecznie przechowywać twoich sekretów: opcja --inspect](https://medium.com/@metnew/why-electron-apps-cant-store-your-secrets-confidentially-inspect-option-a49950d6d51f)
+- [4] [Scott Knight — Wykrywanie modyfikacji zadań](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
+- [5] [Kaspersky Securelist — Nowa wersja złodzieja informacji MacSync na macOS atakuje entuzjastów kryptowalut i programistów](https://securelist.com/macsync-new-version/121383/)
+- [6] [Python — wiersz poleceń i środowisko — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
 {{#include ../../../banners/hacktricks-training.md}}

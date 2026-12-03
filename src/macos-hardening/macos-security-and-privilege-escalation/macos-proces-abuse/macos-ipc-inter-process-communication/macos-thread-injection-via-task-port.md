@@ -1,173 +1,191 @@
-# macOS Thread Injection via Task port
+# <span class="translation-source-anchor" id="macos-thread-injection-via-task-port"></span>Wstrzykiwanie do wątków macOS za pomocą portu zadania
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Code
+## <span class="translation-source-anchor" id="code"></span>Kod
 
 - [https://github.com/bazad/threadexec](https://github.com/bazad/threadexec)
 - [https://gist.github.com/knightsc/bd6dfeccb02b77eb6409db5601dcef36](https://gist.github.com/knightsc/bd6dfeccb02b77eb6409db5601dcef36)
 
-## 1. Przejęcie wątku
+## <span class="translation-source-anchor" id="1-thread-hijacking"></span>1. Przejęcie wątku
 
-Początkowo funkcja `task_threads()` jest wywoływana na porcie task, aby pobrać listę wątków ze zdalnego task. Następnie wybierany jest wątek do przejęcia. To podejście różni się od konwencjonalnych metod code injection, ponieważ tworzenie nowego zdalnego wątku jest zabronione ze względu na mechanizm ochronny blokujący `thread_create_running()`.<sup>[[1]](#references)</sup>
+Najpierw na porcie zadania wywoływana jest funkcja `task_threads()`, aby pobrać listę wątków ze zdalnego zadania. Do przejęcia wybierany jest wątek. To podejście różni się od konwencjonalnych metod wstrzykiwania kodu, ponieważ utworzenie nowego zdalnego wątku jest zabronione przez mechanizm ograniczający, który blokuje `thread_create_running()`.<sup>[[1]](#references)</sup>
 
-Aby przejąć kontrolę nad wątkiem, wywoływana jest funkcja `thread_suspend()`, która zatrzymuje jego wykonywanie.<sup>[[1]](#references)</sup>
+Aby przejąć kontrolę nad wątkiem, wywoływana jest funkcja `thread_suspend()`, która wstrzymuje jego działanie.<sup>[[1]](#references)</sup>
 
-Jedyne operacje dozwolone na zdalnym wątku obejmują jego **zatrzymywanie** i **uruchamianie** oraz **pobieranie**/**modyfikowanie** wartości jego rejestrów. Zdalne wywołania funkcji są inicjowane przez ustawienie rejestrów `x0` do `x7` na **argumenty**, skonfigurowanie `pc` tak, aby wskazywał żądaną funkcję, a następnie wznowienie wątku. Aby zapobiec awarii wątku po powrocie, konieczne jest wykrycie momentu powrotu.<sup>[[1]](#references)</sup>
+Jedynymi dozwolonymi operacjami na zdalnym wątku są jego **zatrzymywanie** i **wznawianie** oraz **pobieranie**/**modyfikowanie** wartości jego rejestrów. Zdalne wywołania funkcji inicjuje się przez ustawienie rejestrów od `x0` do `x7` na **argumenty**, skonfigurowanie `pc` tak, aby wskazywał żądaną funkcję, i wznowienie wątku. Aby wątek nie uległ awarii po powrocie, należy wykryć ten powrót.<sup>[[1]](#references)</sup>
 
-Jedna ze strategii polega na zarejestrowaniu **exception handlera** dla zdalnego wątku za pomocą `thread_set_exception_ports()` oraz ustawieniu rejestru `lr` na nieprawidłowy adres przed wywołaniem funkcji. Powoduje to wystąpienie wyjątku po wykonaniu funkcji i wysłanie komunikatu do portu wyjątku, co umożliwia sprawdzenie stanu wątku i odzyskanie wartości zwróconej. Alternatywnie, zgodnie z rozwiązaniem zastosowanym w exploicie *triple_fetch* autorstwa Iana Beera, `lr` jest ustawiany tak, aby wykonywać nieskończoną pętlę; następnie rejestry wątku są nieustannie monitorowane, aż `pc` wskaże tę instrukcję.<sup>[[1]](#references)</sup>
+Jedna ze strategii polega na zarejestrowaniu dla zdalnego wątku **procedury obsługi wyjątków** za pomocą `thread_set_exception_ports()` i ustawieniu rejestru `lr` na nieprawidłowy adres przed wywołaniem funkcji. Po wykonaniu funkcji wyzwala to wyjątek, wysyłając komunikat do portu wyjątków i umożliwiając sprawdzenie stanu wątku w celu odzyskania wartości zwracanej. Alternatywnie, zgodnie z rozwiązaniem zastosowanym w exploicie *triple_fetch* Iana Beera, `lr` ustawia się tak, by wykonywał nieskończoną pętlę; następnie nieustannie monitoruje się rejestry wątku, aż `pc` wskaże tę instrukcję.<sup>[[1]](#references)</sup>
 
-## 2. Mach ports do komunikacji
+## <span class="translation-source-anchor" id="2-mach-ports-for-communication"></span>2. Porty Mach do komunikacji
 
-Kolejny etap obejmuje utworzenie Mach ports w celu umożliwienia komunikacji ze zdalnym wątkiem. Porty te służą do przesyłania dowolnych praw do wysyłania/odbierania między task.<sup>[[1]](#references)</sup>
+Kolejny etap polega na utworzeniu portów Mach, które umożliwią komunikację ze zdalnym wątkiem. Porty te służą do przekazywania między zadaniami dowolnych praw do wysyłania i odbierania.<sup>[[1]](#references)</sup>
 
-W celu zapewnienia komunikacji dwukierunkowej tworzone są dwa prawa do odbierania Mach: jedno w lokalnym, a drugie w zdalnym task. Następnie prawo do wysyłania dla każdego portu jest przekazywane do odpowiadającego mu task, umożliwiając wymianę komunikatów.<sup>[[1]](#references)</sup>
+Do komunikacji dwukierunkowej tworzy się dwa prawa do odbierania z portów Mach: jedno w zadaniu lokalnym, a drugie w zdalnym. Następnie prawo do wysyłania dla każdego portu przekazuje się do zadania po drugiej stronie, co umożliwia wymianę komunikatów.<sup>[[1]](#references)</sup>
 
-W przypadku portu lokalnego prawo do odbierania jest posiadane przez lokalny task. Port jest tworzony za pomocą `mach_port_allocate()`. Trudność polega na przekazaniu prawa do wysyłania na ten port do zdalnego task.<sup>[[1]](#references)</sup>
+W przypadku portu lokalnego prawo do odbierania należy do zadania lokalnego. Port tworzy się za pomocą `mach_port_allocate()`. Wyzwanie polega na przekazaniu prawa do wysyłania do tego portu do zadania zdalnego.<sup>[[1]](#references)</sup>
 
-Jedna ze strategii polega na wykorzystaniu `thread_set_special_port()` do umieszczenia prawa do wysyłania na lokalny port w `THREAD_KERNEL_PORT` zdalnego wątku. Następnie zdalny wątek otrzymuje polecenie wywołania `mach_thread_self()` w celu pobrania prawa do wysyłania.<sup>[[1]](#references)</sup>
+Jedna ze strategii polega na wykorzystaniu `thread_set_special_port()` do umieszczenia prawa do wysyłania do portu lokalnego w `THREAD_KERNEL_PORT` zdalnego wątku. Następnie zdalnemu wątkowi zleca się wywołanie `mach_thread_self()`, aby uzyskać to prawo do wysyłania.<sup>[[1]](#references)</sup>
 
-W przypadku portu zdalnego proces jest zasadniczo odwrócony. Zdalny wątek otrzymuje polecenie utworzenia Mach port za pomocą `mach_reply_port()` (ponieważ `mach_port_allocate()` nie jest odpowiednia ze względu na sposób zwracania wyniku). Po utworzeniu portu w zdalnym wątku wywoływana jest funkcja `mach_port_insert_right()` w celu ustanowienia prawa do wysyłania. Następnie prawo to jest przechowywane w kernelu za pomocą `thread_set_special_port()`. W lokalnym task funkcja `thread_get_special_port()` jest używana na zdalnym wątku w celu uzyskania prawa do wysyłania na nowo przydzielony Mach port w zdalnym task.<sup>[[1]](#references)</sup>
+W przypadku portu zdalnego proces przebiega zasadniczo odwrotnie. Zdalny wątek otrzymuje polecenie utworzenia portu Mach za pomocą `mach_reply_port()` (ponieważ `mach_port_allocate()` nie nadaje się do tego ze względu na sposób zwracania wyniku). Po utworzeniu portu w zdalnym wątku wywołuje się `mach_port_insert_right()`, aby ustanowić prawo do wysyłania. Następnie prawo to umieszcza się w jądrze za pomocą `thread_set_special_port()`. Po powrocie do zadania lokalnego za pomocą `thread_get_special_port()` na zdalnym wątku uzyskuje się prawo do wysyłania do nowo przydzielonego portu Mach w zadaniu zdalnym.<sup>[[1]](#references)</sup>
 
-Zakończenie tych kroków prowadzi do ustanowienia Mach ports, tworząc podstawę do komunikacji dwukierunkowej.<sup>[[1]](#references)</sup>
+Po wykonaniu tych kroków porty Mach są ustanowione, co stanowi podstawę komunikacji dwukierunkowej.<sup>[[1]](#references)</sup>
 
-## 3. Podstawowe prymitywy odczytu/zapisu pamięci
+## <span class="translation-source-anchor" id="3-basic-memory-readwrite-primitives"></span>3. Podstawowe mechanizmy odczytu i zapisu pamięci
 
-W tej sekcji skupiono się na wykorzystaniu execute primitive do ustanowienia podstawowych prymitywów odczytu/zapisu pamięci. Te początkowe kroki mają kluczowe znaczenie dla uzyskania większej kontroli nad zdalnym procesem, choć prymitywy na tym etapie nie będą miały wielu zastosowań. Wkrótce zostaną one ulepszone do bardziej zaawansowanych wersji.<sup>[[1]](#references)</sup>
+W tej sekcji skupiamy się na wykorzystaniu prymitywu wykonywania kodu do ustanowienia podstawowych mechanizmów odczytu i zapisu pamięci. Te początkowe kroki mają kluczowe znaczenie dla uzyskania większej kontroli nad procesem zdalnym, choć prymitywy na tym etapie nie będą zbyt przydatne. Wkrótce zostaną zastąpione bardziej zaawansowanymi wersjami.<sup>[[1]](#references)</sup>
 
-### Odczytywanie i zapisywanie pamięci za pomocą execute primitive
+### <span class="translation-source-anchor" id="memory-reading-and-writing-using-the-execute-primitive"></span>Odczyt i zapis pamięci za pomocą prymitywu execute
 
-Celem jest odczytywanie i zapisywanie pamięci przy użyciu określonych funkcji. W przypadku **odczytu pamięci**:
+Celem jest odczytywanie i zapisywanie pamięci za pomocą określonych funkcji. Aby **odczytać pamięć**:
+
 ```c
 uint64_t read_func(uint64_t *address) {
-return *address;
+    return *address;
 }
 ```
-Dla **pamięci zapisu**:
+
+Aby **zapisać pamięć**:
+
 ```c
 void write_func(uint64_t *address, uint64_t value) {
-*address = value;
+    *address = value;
 }
 ```
-Funkcje te odpowiadają następującemu kodowi asemblera:
+
+Tym funkcjom odpowiada następujący kod asemblera:
+
 ```
 _read_func:
-ldr x0, [x0]
-ret
+    ldr x0, [x0]
+    ret
 _write_func:
-str x1, [x0]
-ret
+    str x1, [x0]
+    ret
 ```
-### Identyfikowanie odpowiednich funkcji
 
-Skanowanie common libraries ujawniło odpowiednich kandydatów do tych operacji:<sup>[[1]](#references)</sup>
+### <span class="translation-source-anchor" id="identifying-suitable-functions"></span>Identyfikowanie odpowiednich funkcji
 
-1. **Odczytywanie pamięci — `property_getName()`** (libobjc):
+Skanowanie popularnych bibliotek pozwoliło znaleźć odpowiednie funkcje do tych operacji:<sup>[[1]](#references)</sup>
+
+1. **Odczyt pamięci — `property_getName()`** (libobjc):
+
 ```c
 const char *property_getName(objc_property_t prop) {
-return prop->name;
+    return prop->name;
 }
 ```
-2. **Zapisywanie pamięci — `_xpc_int64_set_value()`** (libxpc):
+
+2. **Zapis pamięci — `_xpc_int64_set_value()`** (libxpc):
+
 ```c
 __xpc_int64_set_value:
-str x1, [x0, #0x18]
-ret
+    str x1, [x0, #0x18]
+    ret
 ```
+
 Aby wykonać 64-bitowy zapis pod dowolnym adresem:
+
 ```c
 _xpc_int64_set_value(address - 0x18, value);
 ```
-Po ustanowieniu tych prymitywów można przystąpić do tworzenia pamięci współdzielonej, co stanowi istotny krok naprzód w kontrolowaniu zdalnego procesu.<sup>[[1]](#references)</sup>
 
-## 4. Konfiguracja pamięci współdzielonej
+Po przygotowaniu tych prymitywów można przejść do tworzenia pamięci współdzielonej, co stanowi istotny postęp w kontrolowaniu procesu zdalnego.<sup>[[1]](#references)</sup>
 
-Celem jest ustanowienie pamięci współdzielonej między zadaniami lokalnym i zdalnym, co upraszcza transfer danych oraz ułatwia wywoływanie funkcji z wieloma argumentami. Podejście wykorzystuje `libxpc` oraz typ obiektu `OS_xpc_shmem`, oparty na wpisach pamięci Mach.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="4-shared-memory-setup"></span>4. Konfiguracja pamięci współdzielonej
 
-### Przebieg procesu
+Celem jest utworzenie pamięci współdzielonej między zadaniami lokalnymi i zdalnymi, co upraszcza przesyłanie danych i umożliwia wywoływanie funkcji z wieloma argumentami. Podejście to wykorzystuje `libxpc` oraz typ obiektu `OS_xpc_shmem`, który bazuje na wpisach pamięci Mach.<sup>[[1]](#references)</sup>
 
-1. **Alokacja pamięci**
-* Alokuj pamięć do współdzielenia za pomocą `mach_vm_allocate()`.
-* Użyj `xpc_shmem_create()`, aby utworzyć obiekt `OS_xpc_shmem` dla zaalokowanego obszaru.
-2. **Tworzenie pamięci współdzielonej w zdalnym procesie**
-* Alokuj pamięć dla obiektu `OS_xpc_shmem` w zdalnym procesie (`remote_malloc`).
-* Skopiuj lokalny obiekt szablonowy; nadal konieczne jest poprawienie osadzonego prawa wysyłania Mach pod offsetem `0x18`.
+### <span class="translation-source-anchor" id="process-overview"></span>Przegląd procesu
+
+1. **Przydzielanie pamięci**
+   * Przydziel pamięć do współdzielenia za pomocą `mach_vm_allocate()`.  
+   * Użyj `xpc_shmem_create()`, aby utworzyć obiekt `OS_xpc_shmem` dla przydzielonego obszaru.
+2. **Tworzenie pamięci współdzielonej w procesie zdalnym**
+   * Przydziel pamięć na obiekt `OS_xpc_shmem` w procesie zdalnym (`remote_malloc`).  
+   * Skopiuj lokalny obiekt szablonowy; nadal trzeba poprawić osadzone prawo wysyłania Mach pod przesunięciem `0x18`.
 3. **Korygowanie wpisu pamięci Mach**
-* Wstaw prawo wysyłania za pomocą `thread_set_special_port()` i nadpisz pole `0x18` nazwą zdalnego wpisu.
+   * Wstaw prawo wysyłania za pomocą `thread_set_special_port()` i nadpisz pole `0x18` nazwą zdalnego wpisu.
 4. **Finalizacja**
-* Zweryfikuj zdalny obiekt i zmapuj go za pomocą zdalnego wywołania `xpc_shmem_remote()`.
+   * Zweryfikuj zdalny obiekt i zmapuj go za pomocą zdalnego wywołania `xpc_shmem_remote()`.
 
-## 5. Uzyskanie pełnej kontroli
+## <span class="translation-source-anchor" id="5-achieving-full-control"></span>5. Pełna kontrola
 
-Gdy dostępne są arbitralne wykonywanie kodu oraz kanał zwrotny oparty na pamięci współdzielonej, możesz skutecznie przejąć docelowy proces:<sup>[[1]](#references)</sup>
+Gdy dostępne jest już dowolne wykonywanie kodu i kanał zwrotny oparty na pamięci współdzielonej, faktycznie przejmujesz kontrolę nad procesem docelowym:<sup>[[1]](#references)</sup>
 
-* **Arbitralny odczyt/zapis pamięci** — użyj `memcpy()` między obszarami lokalnym i współdzielonym.
-* **Wywołania funkcji z > 8 argumentami** — umieść dodatkowe argumenty na stosie zgodnie z konwencją wywołań arm64.
-* **Transfer portów Mach** — przekazuj prawa w komunikatach Mach za pośrednictwem ustanowionych portów.
-* **Transfer deskryptorów plików** — wykorzystaj fileports (zobacz *triple_fetch*).
+* **Dowolny odczyt/zapis pamięci** — użyj `memcpy()` między obszarami lokalnym i współdzielonym.  
+* **Wywołania funkcji z > 8 argumentami** — umieść dodatkowe argumenty na stosie zgodnie z konwencją wywołań arm64.  
+* **Przekazywanie portów Mach** — przekazuj uprawnienia w komunikatach Mach za pośrednictwem ustanowionych portów.  
+* **Przekazywanie deskryptorów plików** — wykorzystaj fileporty (zob. *triple_fetch*).
 
-Całość jest opakowana w bibliotekę [`threadexec`](https://github.com/bazad/threadexec), co ułatwia ponowne wykorzystanie.
+Wszystko to opakowano w bibliotekę [`threadexec`](https://github.com/bazad/threadexec), aby ułatwić ponowne wykorzystanie.
 
 ---
 
-## 6. Niuanse Apple Silicon (arm64e)
+## <span class="translation-source-anchor" id="6-apple-silicon-arm64e-nuances"></span>6. Specyfika Apple Silicon (arm64e)
 
-Na urządzeniach Apple Silicon (arm64e) **Pointer Authentication Codes (PAC)** chronią wszystkie adresy powrotu oraz wiele wskaźników funkcji. Techniki przejmowania wątków, które *ponownie wykorzystują istniejący kod*, nadal działają, ponieważ oryginalne wartości w `lr`/`pc` zawierają już prawidłowe sygnatury PAC. Problemy pojawiają się przy próbie wykonania skoku do pamięci kontrolowanej przez atakującego:
+Na urządzeniach Apple Silicon (arm64e) **kody uwierzytelniania wskaźników (PAC)** chronią wszystkie adresy powrotu i wiele wskaźników funkcji. Techniki przejmowania wątku, które *wykorzystują istniejący kod* , nadal działają, ponieważ oryginalne wartości w `lr`/`pc` mają już prawidłowe podpisy PAC. Problemy pojawiają się, gdy próbujesz skoczyć do pamięci kontrolowanej przez atakującego:
 
-1. Alokuj pamięć wykonywalną wewnątrz celu (zdalne `mach_vm_allocate` + `mprotect(PROT_EXEC)`).
-2. Skopiuj swój payload.
-3. W *zdalnym* procesie podpisz wskaźnik:
+1. Przydziel pamięć wykonywalną w procesie docelowym (zdalne `mach_vm_allocate` + `mprotect(PROT_EXEC)`).
+2. Skopiuj swój ładunek.
+3. Podpisz wskaźnik w *zdalnym* procesie:
+
 ```c
 uint64_t ptr = (uint64_t)payload;
 ptr = ptrauth_sign_unauthenticated((void*)ptr, ptrauth_key_asia, 0);
 ```
-4. Ustaw `pc = ptr` w stanie przejętego thread.
 
-Alternatywnie zachowaj zgodność z PAC, łącząc istniejące gadgets/functions (tradycyjny ROP).
+4. Ustaw `pc = ptr` w stanie przejętego wątku.
 
-## 7. Wykrywanie i hardening z EndpointSecurity
+Możesz też zachować zgodność z PAC, łącząc istniejące gadżety/funkcje (tradycyjne ROP).
 
-Framework **EndpointSecurity (ES)** udostępnia zdarzenia kernela, które pozwalają obrońcom obserwować lub blokować próby thread injection:
+## <span class="translation-source-anchor" id="7-detection--hardening-with-endpointsecurity"></span>7. Wykrywanie i wzmacnianie zabezpieczeń za pomocą EndpointSecurity
 
-* `ES_EVENT_TYPE_AUTH_GET_TASK` – generowane, gdy proces żąda portu task innego procesu (np. `task_for_pid()`).
-* `ES_EVENT_TYPE_NOTIFY_REMOTE_THREAD_CREATE` – emitowane za każdym razem, gdy thread jest tworzony w *innym* task.<sup>[[3]](#references)</sup>
-* `ES_EVENT_TYPE_NOTIFY_THREAD_SET_STATE` (dodane w macOS 14 Sonoma) – wskazuje na manipulację rejestrami istniejącego thread.
+Framework **EndpointSecurity (ES)** udostępnia zdarzenia jądra, które pozwalają obrońcom obserwować próby wstrzykiwania wątków lub im zapobiegać:
 
-Minimalny klient Swift, który wyświetla zdarzenia remote-thread:
+* `ES_EVENT_TYPE_AUTH_GET_TASK` – wywoływane, gdy proces żąda portu zadania innego procesu (np. `task_for_pid()`).
+* `ES_EVENT_TYPE_NOTIFY_REMOTE_THREAD_CREATE` – emitowane za każdym razem, gdy w *innym* zadaniu tworzony jest wątek.<sup>[[3]](#references)</sup>
+* `ES_EVENT_TYPE_NOTIFY_THREAD_SET_STATE` (dodane w macOS 14 Sonoma) – wskazuje manipulację rejestrami istniejącego wątku.
+
+Minimalny klient Swift, który wypisuje zdarzenia dotyczące zdalnych wątków:
+
 ```swift
 import EndpointSecurity
 
 let client = try! ESClient(subscriptions: [.notifyRemoteThreadCreate]) {
-(_, msg) in
-if let evt = msg.remoteThreadCreate {
-print("[ALERT] remote thread in pid \(evt.target.pid) by pid \(evt.thread.pid)")
-}
+    (_, msg) in
+    if let evt = msg.remoteThreadCreate {
+        print("[ALERT] remote thread in pid \(evt.target.pid) by pid \(evt.thread.pid)")
+    }
 }
 RunLoop.main.run()
 ```
-Odpytywanie za pomocą **osquery** ≥ 5.8:
+
+Zapytanie za pomocą **osquery** ≥ 5.8:
+
 ```sql
 SELECT target_pid, source_pid, target_path
 FROM es_process_events
 WHERE event_type = 'REMOTE_THREAD_CREATE';
 ```
-### Uwagi dotyczące hardened runtime
 
-Dystrybucja aplikacji **bez** entitlementu `com.apple.security.get-task-allow` uniemożliwia atakującym bez uprawnień root uzyskanie jej task-port. System Integrity Protection (SIP) nadal blokuje dostęp do wielu binariów Apple, ale oprogramowanie firm trzecich musi jawnie z tego zrezygnować.
+### <span class="translation-source-anchor" id="hardened-runtime-considerations"></span>Uwagi dotyczące hardened runtime
 
-## 8. Najnowsze publiczne narzędzia (2023-2025)
+Dystrybucja aplikacji **bez** uprawnienia `com.apple.security.get-task-allow` uniemożliwia atakującym bez uprawnień roota uzyskanie portu zadania. Ochrona integralności systemu (SIP) nadal blokuje dostęp do wielu plików binarnych Apple, ale oprogramowanie innych firm musi jawnie zrezygnować z tej ochrony.
+
+## <span class="translation-source-anchor" id="8-recent-public-tooling-2023-2025"></span>8. Najnowsze publiczne narzędzia (2023–2025)
 
 | Narzędzie | Rok | Uwagi |
 |------|------|---------|
-| [`task_vaccine`](https://github.com/rodionovd/task_vaccine) | 2023 | Kompaktowy PoC demonstrujący przejmowanie wątków z obsługą PAC w Ventura/Sonoma<sup>[[2]](#references)</sup> |
-| `remote_thread_es` | 2024 | Helper EndpointSecurity używany przez kilku dostawców EDR do wykrywania zdarzeń `REMOTE_THREAD_CREATE` |
+| [`task_vaccine`](https://github.com/rodionovd/task_vaccine) | 2023 | Kompaktowy PoC demonstrujący przejmowanie wątków z uwzględnieniem PAC w systemach Ventura/Sonoma<sup>[[2]](#references)</sup> |
+| `remote_thread_es` | 2024 | Pomocnik EndpointSecurity używany przez kilku dostawców EDR do wykrywania zdarzeń `REMOTE_THREAD_CREATE` |
 
-> Czytanie kodu źródłowego tych projektów pomaga zrozumieć zmiany API wprowadzone w macOS 13/14 oraz zachować kompatybilność między Intel a Apple Silicon.
+> Czytanie kodu źródłowego tych projektów pomaga zrozumieć zmiany w API wprowadzone w macOS 13/14 i zachować zgodność między platformami Intel ↔ Apple Silicon.
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
-- [1] [Omijanie ograniczeń dotyczących binariów platformy za pomocą task_threads() - bazad.github.io](https://bazad.github.io/2018/10/bypassing-platform-binary-task-threads/)
-- [2] [rodionovd/task_vaccine - GitHub](https://github.com/rodionovd/task_vaccine)
-- [3] [ES_EVENT_TYPE_NOTIFY_REMOTE_THREAD_CREATE - Dokumentacja Apple dla deweloperów](https://developer.apple.com/documentation/endpointsecurity/es_event_type_notify_remote_thread_create)
+- [1] [Omijanie ograniczeń dotyczących plików binarnych platformy za pomocą task_threads() - bazad.github.io](https://bazad.github.io/2018/10/bypassing-platform-binary-task-threads/)
+- [2] [rodionovd/task_vaccine — GitHub](https://github.com/rodionovd/task_vaccine)
+- [3] [ES_EVENT_TYPE_NOTIFY_REMOTE_THREAD_CREATE - dokumentacja Apple dla deweloperów](https://developer.apple.com/documentation/endpointsecurity/es_event_type_notify_remote_thread_create)
 
 {{#include ../../../../banners/hacktricks-training.md}}

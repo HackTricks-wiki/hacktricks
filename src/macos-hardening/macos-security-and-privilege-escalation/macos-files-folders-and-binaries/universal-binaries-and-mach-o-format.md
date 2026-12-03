@@ -1,10 +1,10 @@
-# Uniwersalne pliki binarne macOS i format Mach-O
+# <span class="translation-source-anchor" id="macos-universal-binaries--mach-o-format"></span>Pliki uniwersalne macOS i format Mach-O
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Podstawowe informacje
+## <span class="translation-source-anchor" id="basic-information"></span>Podstawowe informacje
 
-macOS używa formatu plików wykonywalnych **Mach-O**. **Uniwersalny** plik binarny, nazywany też plikiem fat, zawiera w jednym pliku wiele wycinków Mach-O przeznaczonych dla różnych architektur. Nagłówki `fat.h` i `loader.h` z kodu open source Apple definiują struktury i stałe opisane na tej stronie. <sup>[[5]](#references)</sup>
+macOS używa formatu plików wykonywalnych **Mach-O** . Plik **uniwersalny**, czyli fat, zawiera w jednym pliku wiele wycinków Mach-O przeznaczonych dla różnych architektur. Nagłówki Apple udostępnione na otwartej licencji, `fat.h` i `loader.h`, definiują struktury i stałe opisane na tej stronie. <sup>[[5]](#references)</sup>
 
 Obraz Mach-O składa się z:
 
@@ -14,7 +14,7 @@ Obraz Mach-O składa się z:
 
 ![https://alexdremov.me/content/images/2022/10/6XLCD.gif](<../../../images/image (470).png>)
 
-## Nagłówek fat
+## <span class="translation-source-anchor" id="fat-header"></span>Nagłówka fat
 
 Wyszukaj plik za pomocą: `mdfind fat.h | grep -i mach-o | grep -E "fat.h$"`
 
@@ -35,7 +35,7 @@ struct fat_arch {
 };
 </code></pre>
 
-Nagłówek zawiera bajty **magic**, po których następuje **liczba** **architektur**, które **zawiera** plik (`nfat_arch`); każda architektura ma strukturę `fat_arch`.
+Nagłówek zawiera bajty **magic** , po których następuje **liczba** **architektur** , które plik **zawiera** (`nfat_arch`), a każda architektura będzie miała strukturę `fat_arch`.
 
 Sprawdź to za pomocą:
 
@@ -68,10 +68,10 @@ lub za pomocą narzędzia [Mach-O View](https://sourceforge.net/projects/machovi
 
 <figure><img src="../../../images/image (1094).png" alt=""><figcaption></figcaption></figure>
 
-Jak można się domyślić, uniwersalny plik binarny skompilowany dla 2 architektur **zwykle zajmuje dwa razy więcej miejsca** niż plik skompilowany tylko dla 1 architektury.
+Jak zapewne się domyślasz, uniwersalny plik binarny skompilowany dla 2 architektur zwykle **ma dwukrotnie większy rozmiar** niż plik skompilowany tylko dla 1 architektury.
 
 > [!TIP]
-> Podczas analizy malware lub podejrzanych aplikacji nie poprzestawaj na architekturze „najlepiej” rozpoznanej przez `file`. Uniwersalny plik binarny może zawierać różne importy, polecenia ładowania lub metadane kompilatora w poszczególnych wycinkach, dlatego najpierw wyodrębnij **wszystkie** wycinki, a następnie sprawdź każdy z nich osobno:
+> Podczas analizowania złośliwego oprogramowania lub podejrzanych aplikacji nie poprzestawaj na architekturze uznanej przez `file` za „najlepszą”. Plik uniwersalny może ukrywać różne importy, polecenia ładowania lub metadane kompilatora w poszczególnych wycinkach, dlatego najpierw wyodrębnij **wszystkie** wycinki, a następnie przeanalizuj każdy z osobna:
 
 ```bash
 BIN=/path/to/bin
@@ -83,13 +83,13 @@ for A in $(lipo -archs "$BIN"); do
 done
 ```
 
-Nowsze SDK macOS udostępniają również funkcje `macho_for_each_slice()` i `macho_best_slice()` w `<mach-o/utils.h>`. Na Apple Silicon przed macOS 15 funkcja `macho_best_slice()` mogła nieprawidłowo zwracać `EBADARCH` dla uruchamialnego pliku binarnego `arm64` innej firmy; ten błąd poprawiono w macOS 15. Używaj `macho_for_each_slice()` lub `lipo -archs`, aby wyświetlić wszystkie slice’y, zamiast traktować nieudaną próbę znalezienia najlepszego slice’a jako dowód, że żaden z nich nie może zostać uruchomiony.<sup>[[1]](#references)[[7]](#references)</sup>
+Najnowsze pakiety SDK macOS udostępniają również funkcje `macho_for_each_slice()` i `macho_best_slice()` w `<mach-o/utils.h>`. Na komputerach Apple Silicon przed macOS 15 funkcja `macho_best_slice()` mogła nieprawidłowo zwracać `EBADARCH` dla możliwego do uruchomienia pliku binarnego `arm64` innej firmy; działanie API poprawiono w macOS 15. Użyj `macho_for_each_slice()` lub `lipo -archs`, aby zinwentaryzować każdy wycinek, zamiast uznawać nieudaną próbę znalezienia najlepszego wycinka za dowód, że żaden wycinek nie może zostać uruchomiony.<sup>[[1]](#references)[[7]](#references)</sup>
 
-### Porównywanie podpisów kodu między slice’ami
+### <span class="translation-source-anchor" id="compare-code-signatures-across-slices"></span>Porównywanie podpisów kodu między wycinkami
 
-Każda architektura w uniwersalnym pliku binarnym ma własne CodeDirectory i CDHash. Podczas audytu podpisanego pliku wykonywalnego lub uprzywilejowanego helpera sprawdź **podpis każdego slice’a**. Różne wartości CDHash są normalne; porównuj tożsamość podpisującego, flagi CodeDirectory i uprawnienia.<sup>[[8]](#references)</sup>
+Każda architektura w pliku uniwersalnym ma własne CodeDirectory i CDHash. Podczas audytu podpisanego pliku wykonywalnego lub uprzywilejowanego pomocnika sprawdź **podpis każdego wycinka**. Różne wartości CDHash są normalne; porównuj tożsamość podpisującego, flagi CodeDirectory i uprawnienia zamiast tego.<sup>[[8]](#references)</sup>
 
-W przypadku zasad dopasowujących CDHash jeden hash identyfikuje tylko jedną ścieżkę wykonania dla konkretnej architektury. Apple zaleca wyliczenie slice’ów i użycie `codesign --arch`, aby sprawdzić każdy z nich.<sup>[[9]](#references)</sup>
+W przypadku zasad dopasowujących CDHash jeden skrót identyfikuje tylko jedną ścieżkę wykonania specyficzną dla danej architektury. Apple zaleca wyodrębnienie wycinków i użycie `codesign --arch` do sprawdzenia każdego z nich.<sup>[[9]](#references)</sup>
 
 ```bash
 BIN=/path/to/executable
@@ -100,11 +100,11 @@ for A in $(lipo -archs "$BIN"); do
 done
 ```
 
-W sekcji [macOS Code Signing](../macos-security-protections/macos-code-signing.md) znajdziesz informacje o strukturze podpisu i szczegółach jego weryfikacji.
+Informacje o strukturze podpisu i szczegółach weryfikacji znajdziesz w artykule [Podpisywanie kodu w macOS](../macos-security-protections/macos-code-signing.md).
 
-## **Nagłówek Mach-O**
+## <span class="translation-source-anchor" id="mach-o-header"></span>**Nagłówek Mach-O**
 
-Nagłówek zawiera podstawowe informacje o pliku, takie jak magic bytes identyfikujące go jako plik Mach-O oraz informacje o docelowej architekturze. Można go znaleźć za pomocą polecenia: `mdfind loader.h | grep -i mach-o | grep -E "loader.h$"`
+Nagłówek zawiera podstawowe informacje o pliku, takie jak bajty magiczne identyfikujące go jako plik Mach-O oraz informacje o docelowej architekturze. Znajdziesz go w: `mdfind loader.h | grep -i mach-o | grep -E "loader.h$"`
 
 ```c
 #define	MH_MAGIC	0xfeedface	/* the mach magic number */
@@ -133,19 +133,19 @@ struct mach_header_64 {
 };
 ```
 
-### Typy plików Mach-O
+### <span class="translation-source-anchor" id="mach-o-file-types"></span>Typy plików Mach-O
 
-Istnieją różne typy plików. Można je znaleźć na przykład w [**kodzie źródłowym tutaj**](https://opensource.apple.com/source/xnu/xnu-2050.18.24/EXTERNAL_HEADERS/mach-o/loader.h). Najważniejsze z nich to:
+Istnieją różne typy plików; ich definicje można znaleźć w [**kodzie źródłowym, na przykład tutaj**](https://opensource.apple.com/source/xnu/xnu-2050.18.24/EXTERNAL_HEADERS/mach-o/loader.h). Najważniejsze z nich to:
 
-- `MH_OBJECT`: Relokowalny plik obiektowy (produkty pośrednie kompilacji, które nie są jeszcze plikami wykonywalnymi).
+- `MH_OBJECT`: Relokowalny plik obiektowy (pośredni wynik kompilacji, który nie jest jeszcze plikiem wykonywalnym).
 - `MH_EXECUTE`: Pliki wykonywalne.
-- `MH_FVMLIB`: Plik biblioteki Fixed VM.
-- `MH_CORE`: Zrzuty kodu
-- `MH_PRELOAD`: Wstępnie załadowany plik wykonywalny (nie jest już obsługiwany w XNU)
-- `MH_DYLIB`: Biblioteki dynamiczne
-- `MH_DYLINKER`: Linker dynamiczny
-- `MH_BUNDLE`: „Pliki pluginów”. Generowane za pomocą `-bundle` w gcc i jawnie ładowane przez `NSBundle` lub `dlopen`.
-- `MH_DSYM`: Towarzyszący plik `.dSYM` (plik z symbolami do debugowania).
+- `MH_FVMLIB`: Plik biblioteki o stałym adresie wirtualnym.
+- `MH_CORE`: Zrzuty pamięci.
+- `MH_PRELOAD`: Wstępnie załadowany plik wykonywalny (nie jest już obsługiwany w XNU).
+- `MH_DYLIB`: Biblioteki dynamiczne.
+- `MH_DYLINKER`: Konsolidator dynamiczny.
+- `MH_BUNDLE`: „Pliki wtyczek”. Generowane przy użyciu opcji -bundle w gcc i jawnie ładowane przez `NSBundle` lub `dlopen`.
+- `MH_DSYM`: Towarzyszący plik `.dSYM` (plik zawierający symbole używane do debugowania).
 - `MH_KEXT_BUNDLE`: Rozszerzenia jądra.
 
 ```bash
@@ -160,30 +160,30 @@ Lub za pomocą [Mach-O View](https://sourceforge.net/projects/machoview/):
 
 <figure><img src="../../../images/image (1133).png" alt=""><figcaption></figcaption></figure>
 
-## **Flagi Mach-O**
+## <span class="translation-source-anchor" id="mach-o-flags"></span>**Flagi Mach-O**
 
-Kod źródłowy definiuje również kilka flag przydatnych podczas ładowania bibliotek:
+Kod źródłowy definiuje również kilka flag przydatnych przy ładowaniu bibliotek:
 
-- `MH_NOUNDEFS`: Brak niezdefiniowanych odwołań (w pełni połączony)
-- `MH_DYLDLINK`: Łączenie przez dyld
+- `MH_NOUNDEFS`: Brak niezdefiniowanych odwołań (pełna konsolidacja).
+- `MH_DYLDLINK`: Konsolidacja przez dyld.
 - `MH_PREBOUND`: Odwołania dynamiczne są wstępnie powiązane.
-- `MH_SPLIT_SEGS`: Plik dzieli segmenty tylko do odczytu i do odczytu/zapisu.
-- `MH_WEAK_DEFINES`: Binarny plik zawiera symbole ze słabą definicją
-- `MH_BINDS_TO_WEAK`: Binarny plik używa słabych symboli
-- `MH_ALLOW_STACK_EXECUTION`: Umożliwia wykonywanie kodu ze stosu
-- `MH_NO_REEXPORTED_DYLIBS`: Biblioteka nie zawiera poleceń LC_REEXPORT
-- `MH_PIE`: Plik wykonywalny niezależny od położenia
-- `MH_HAS_TLV_DESCRIPTORS`: Zawiera sekcję ze zmiennymi lokalnymi dla wątków
-- `MH_NO_HEAP_EXECUTION`: Brak możliwości wykonywania kodu ze stron sterty/danych
-- `MH_HAS_OBJC`: Binarny plik zawiera sekcje Objective-C
+- `MH_SPLIT_SEGS`: Plik dzieli segmenty tylko do odczytu i do odczytu oraz zapisu.
+- `MH_WEAK_DEFINES`: Plik binarny zawiera słabo zdefiniowane symbole.
+- `MH_BINDS_TO_WEAK`: Plik binarny używa słabych symboli.
+- `MH_ALLOW_STACK_EXECUTION`: Stos może być wykonywalny.
+- `MH_NO_REEXPORTED_DYLIBS`: Biblioteka nie zawiera poleceń LC_REEXPORT.
+- `MH_PIE`: Niezależny pozycyjnie plik wykonywalny.
+- `MH_HAS_TLV_DESCRIPTORS`: Zawiera sekcję ze zmiennymi lokalnymi dla wątków.
+- `MH_NO_HEAP_EXECUTION`: Brak wykonywania na stronach sterty/danych
+- `MH_HAS_OBJC`: Plik binarny zawiera sekcje Objective-C
 - `MH_SIM_SUPPORT`: Obsługa symulatora
-- `MH_DYLIB_IN_CACHE`: Używane w bibliotekach dylib/frameworkach w pamięci podręcznej bibliotek współdzielonych.
+- `MH_DYLIB_IN_CACHE`: Używane w bibliotekach dylib/frameworkach znajdujących się we współdzielonej pamięci podręcznej bibliotek.
 
-## **Polecenia ładowania Mach-O**
+## <span class="translation-source-anchor" id="mach-o-load-commands"></span>**Polecenia ładowania Mach-O**
 
-**Układ pliku w pamięci** jest określony w tym miejscu. Opisuje położenie **tablicy symboli**, kontekst głównego wątku w chwili rozpoczęcia wykonywania oraz wymagane **biblioteki współdzielone**. Instrukcje dla dynamicznego loadera **(dyld)** określają proces ładowania pliku binarnego do pamięci.
+Tutaj określony jest **układ pliku w pamięci** , w tym **położenie tablicy symboli**, kontekst głównego wątku w chwili rozpoczęcia wykonywania oraz wymagane **biblioteki współdzielone**. Programowi ładującemu dynamicznie **(dyld)** przekazywane są instrukcje dotyczące ładowania pliku binarnego do pamięci.
 
-Wykorzystywana jest struktura **load_command**, zdefiniowana we wspomnianym pliku **`loader.h`**:
+Wykorzystywana jest tu struktura **load_command** , zdefiniowana w wymienionym pliku **`loader.h`**:
 
 ```objectivec
 struct load_command {
@@ -192,20 +192,20 @@ struct load_command {
 };
 ```
 
-Istnieje około **50 różnych typów poleceń ładowania**, które system obsługuje na różne sposoby. Najczęściej spotykane to: `LC_SEGMENT_64`, `LC_LOAD_DYLINKER`, `LC_MAIN`, `LC_LOAD_DYLIB` i `LC_CODE_SIGNATURE`.
+Istnieje około **50 różnych typów poleceń ładowania** , które system obsługuje na różne sposoby. Najczęściej spotykane to: `LC_SEGMENT_64`, `LC_LOAD_DYLINKER`, `LC_MAIN`, `LC_LOAD_DYLIB` i `LC_CODE_SIGNATURE`.
 
 ### **LC_SEGMENT/LC_SEGMENT_64**
 
 > [!TIP]
-> Zasadniczo ten typ polecenia ładowania określa, **jak załadować segmenty \_\_TEXT** (kod wykonywalny) **i \_\_DATA** (dane procesu), **zgodnie z offsetami wskazanymi w sekcji Data**, gdy plik binarny jest uruchamiany.
+> Zasadniczo ten typ polecenia ładowania określa **sposób ładowania \_\_TEXT** (kodu wykonywalnego) **oraz \_\_DATA** (danych procesu) **segmentów** zgodnie z **przesunięciami wskazanymi w sekcji Data** podczas wykonywania pliku binarnego.
 
-Te polecenia **definiują segmenty**, które są **mapowane** do **wirtualnej przestrzeni pamięci** procesu podczas jego uruchamiania.
+Polecenia te **definiują segmenty** , które są **mapowane** do **wirtualnej przestrzeni adresowej** procesu podczas jego wykonywania.
 
-Istnieją **różne typy** segmentów, takie jak segment **\_\_TEXT**, zawierający kod wykonywalny programu, oraz segment **\_\_DATA**, zawierający dane wykorzystywane przez proces. Te **segmenty znajdują się w sekcji danych** pliku Mach-O.
+Istnieją **różne typy** segmentów, takie jak segment **\_\_TEXT** , zawierający kod wykonywalny programu, oraz segment **\_\_DATA** , zawierający dane używane przez proces. Te **segmenty znajdują się w sekcji danych** pliku Mach-O.
 
 **Każdy segment** można dodatkowo **podzielić** na wiele **sekcji**. **Struktura polecenia ładowania** zawiera **informacje** o **tych sekcjach** w obrębie odpowiedniego segmentu.
 
-W nagłówku najpierw znajduje się **nagłówek segmentu**:
+W nagłówku jako pierwszy znajduje się **nagłówek segmentu**:
 
 <pre class="language-c"><code class="lang-c">struct segment_command_64 { /* for 64-bit architectures */
 	uint32_t	cmd;		/* LC_SEGMENT_64 */
@@ -226,7 +226,7 @@ Przykład nagłówka segmentu:
 
 <figure><img src="../../../images/image (1126).png" alt=""><figcaption></figcaption></figure>
 
-Ten nagłówek określa **liczbę sekcji, których nagłówki znajdują się po nim**:
+Ten nagłówek określa **liczbę sekcji, których nagłówki znajdują się za nim** :
 
 ```c
 struct section_64 { /* for 64-bit architectures */
@@ -249,61 +249,61 @@ Przykład **nagłówka sekcji**:
 
 <figure><img src="../../../images/image (1108).png" alt=""><figcaption></figcaption></figure>
 
-Jeśli **dodasz** **offset sekcji** (0x37DC) do **offsetu**, pod którym zaczyna się **architektura** — w tym przypadku `0x18000` — otrzymasz `0x37DC + 0x18000 = 0x1B7DC`
+Jeśli **dodasz** **przesunięcie sekcji** (0x37DC) do **przesunięcia** , od którego **zaczyna się architektura**, w tym przypadku `0x18000` --> `0x37DC + 0x18000 = 0x1B7DC`
 
 <figure><img src="../../../images/image (701).png" alt=""><figcaption></figcaption></figure>
 
-Informacje o **nagłówkach** można też uzyskać z **wiersza poleceń** za pomocą:
+Informacje o **nagłówkach** można również uzyskać z **wiersza poleceń** za pomocą:
 
 ```bash
 otool -lv /bin/ls
 ```
 
-Common segments ładowane przez to cmd:
+Typowe segmenty ładowane przez to polecenie:
 
-- **`__PAGEZERO`:** Instruuje kernel, aby **zmapował** **adres zero**, tak by nie można było z niego **odczytywać, zapisywać do niego ani wykonywać kodu**. Zmienne `maxprot` i `minprot` w strukturze są ustawione na zero, co oznacza, że **ta strona nie ma praw do odczytu, zapisu ani wykonywania**.
-  - Ta alokacja jest ważna, ponieważ **ogranicza podatności typu NULL pointer dereference**. Dzieje się tak, ponieważ XNU wymusza istnienie strony zerowej, która sprawia, że pierwsza strona pamięci (i tylko ona) jest niedostępna (z wyjątkiem i386). Binarium może spełnić te wymagania, tworząc mały segment \_\_PAGEZERO (za pomocą `-pagezero_size`), który obejmuje pierwsze 4k, i udostępniając pozostałą pamięć 32-bitową zarówno w trybie użytkownika, jak i jądra.
-- **`__TEXT`**: Zawiera **wykonywalny** **kod** z uprawnieniami **odczytu** i **wykonywania** (bez zapisu)**.** Typowe sekcje tego segmentu:
+- **`__PAGEZERO`:** Instruuje jądro, aby **mapowało** **adres zerowy** , tak aby nie można było go **odczytywać, zapisywać ani wykonywać z niego kodu**. Zmienne maxprot i minprot w strukturze są ustawione na zero, aby wskazać, że na tej stronie **nie ma praw do odczytu, zapisu ani wykonywania**.
+  - Ta alokacja jest ważna, aby **ograniczyć podatności wynikające z dereferencji wskaźnika NULL**. Dzieje się tak, ponieważ XNU wymusza istnienie chronionej strony zerowej, dzięki czemu pierwsza strona pamięci (i tylko ona) jest niedostępna (z wyjątkiem i386). Plik binarny może spełnić to wymaganie, tworząc mały \_\_PAGEZERO (za pomocą `-pagezero_size`), który obejmuje pierwsze 4k, i udostępniając pozostałą część pamięci 32-bitowej zarówno w trybie użytkownika, jak i jądra.
+- **`__TEXT`**: Zawiera **wykonywalny** **kod** z uprawnieniami do **odczytu** i **wykonywania** (bez prawa zapisu). Typowe sekcje tego segmentu:
   - `__text`: skompilowany kod binarny
   - `__const`: dane stałe (tylko do odczytu)
-  - `__[c/u/os_log]string`: stałe łańcuchy znaków C, Unicode lub os_log
+  - `__[c/u/os_log]string`: stałe tekstowe C, Unicode lub dzienników os
   - `__stubs` i `__stubs_helper`: używane podczas procesu ładowania bibliotek dynamicznych
-  - `__unwind_info`: dane do odwijania stosu.
-  - Zauważ, że cała ta zawartość jest podpisana, ale oznaczona również jako wykonywalna (co daje więcej możliwości wykorzystania sekcji, które niekoniecznie wymagają tych uprawnień, takich jak sekcje przeznaczone na łańcuchy znaków).
-- **`__DATA`**: Zawiera dane z uprawnieniami **odczytu** i **zapisu** (bez wykonywania)**.**
-  - `__got:` Global Offset Table
-  - `__nl_symbol_ptr`: wskaźnik symbolu non-lazy (wiązanie podczas ładowania)
-  - `__la_symbol_ptr`: wskaźnik symbolu lazy (wiązanie przy użyciu)
-  - `__const`: powinny to być dane tylko do odczytu (w praktyce nie są)
-  - `__cfstring`: łańcuchy CoreFoundation
-  - `__data`: zmienne globalne (zainicjalizowane)
-  - `__bss`: zmienne statyczne (niezainicjalizowane)
-  - `__objc_*` (\_\_objc_classlist, \_\_objc_protolist itd.): informacje używane przez runtime Objective-C
-- **`__DATA_CONST`**: \_\_DATA.\_\_const nie ma gwarancji stałości (uprawnienia zapisu), podobnie jak inne wskaźniki i GOT. Ta sekcja sprawia, że `__const`, niektóre inicjalizatory i tablica GOT (po rozwiązaniu odwołań) stają się **tylko do odczytu** za pomocą `mprotect`.
-- **`__AUTH` / `__AUTH_CONST`**: Często występują w nowszych binariach Apple Silicon. Te segmenty przechowują wskaźniki, które muszą zostać uwierzytelnione podczas ładowania lub użycia (na przykład `__auth_got`). Jeśli technika rebindingu, hookowania lub modyfikowania importów sprawdza tylko starsze sekcje `__got` / `__la_symbol_ptr`, może nie wykryć rzeczywistych miejsc wywołań we współczesnych binariach `arm64e`. Więcej informacji o tych sekcjach znajdziesz na [tej stronie](../macos-apps-inspecting-debugging-and-fuzzing/objects-in-memory.md).
-- **`__LINKEDIT`**: Zawiera informacje dla linkera (dyld), takie jak wpisy tabel symboli, łańcuchów znaków i relokacji. Jest to ogólny kontener na zawartość, która nie znajduje się w `__TEXT` ani `__DATA`; jej zawartość opisują inne polecenia ładowania.
-  - Informacje dyld: rebase, opkody wiązania non-lazy/lazy/weak oraz informacje o eksportach
+  - `__unwind_info`: dane odwijania stosu.
+  - Należy pamiętać, że cała ta zawartość jest podpisana, ale oznaczona jako wykonywalna (co daje więcej możliwości wykorzystania sekcji, które niekoniecznie wymagają tego uprawnienia, takich jak sekcje przeznaczone na ciągi znaków).
+- **`__DATA`**: zawiera dane z uprawnieniami do **odczytu** i **zapisu** (bez prawa wykonywania).
+  - `__got:` globalna tablica offsetów
+  - `__nl_symbol_ptr`: wskaźnik do symbolu bez opóźnionego wiązania (wiązanie podczas ładowania)
+  - `__la_symbol_ptr`: wskaźnik do symbolu z opóźnionym wiązaniem (wiązanie przy użyciu)
+  - `__const`: dane, które powinny być tylko do odczytu (ale w rzeczywistości nie są)
+  - `__cfstring`: ciągi znaków CoreFoundation
+  - `__data`: zmienne globalne (którym przypisano wartość początkową)
+  - `__bss`: zmienne statyczne (którym nie przypisano wartości początkowej)
+  - `__objc_*` (\_\_objc_classlist, \_\_objc_protolist itd.): informacje używane przez środowisko wykonawcze Objective-C
+- **`__DATA_CONST`**: \_\_DATA.\_\_const nie musi być stała (ma uprawnienia do zapisu), podobnie jak inne wskaźniki i GOT. Ta sekcja sprawia, że `__const`, niektóre inicjalizatory i tablica GOT (po rozwiązaniu) stają się **tylko do odczytu** za pomocą `mprotect`.
+- **`__AUTH` / `__AUTH_CONST`**: często spotykane w nowszych plikach binarnych dla układów Apple Silicon. Te segmenty zawierają wskaźniki, które muszą zostać uwierzytelnione podczas ładowania lub użycia (na przykład `__auth_got`). Jeśli mechanizm ponownego wiązania, hak lub sztuczka polegająca na poprawianiu importów sprawdza tylko starsze sekcje `__got` / `__la_symbol_ptr`, może przeoczyć rzeczywiste miejsca wywołań w nowoczesnych plikach binarnych `arm64e`. Więcej informacji o tych sekcjach znajdziesz na [tej stronie](../macos-apps-inspecting-debugging-and-fuzzing/objects-in-memory.md).
+- **`__LINKEDIT`**: Zawiera informacje dla linkera (dyld), takie jak wpisy w tablicach symboli, ciągów znaków i relokacji. To ogólny kontener na zawartość, która nie znajduje się w `__TEXT` ani `__DATA`, a jej zawartość jest opisana w innych poleceniach ładowania.
+  - Informacje dyld: rebazowanie, kody operacji wiązania leniwego/nieleniwego/słabego oraz informacje o eksportach
   - Początki funkcji: tabela adresów początkowych funkcji
-  - Data In Code: fragmenty danych w \_\_text
-  - Tablica symboli: symbole w binarium
+  - Dane w kodzie: wyspy danych w \_\_text
+  - Tablica symboli: symbole w pliku binarnym
   - Tablica symboli pośrednich: symbole wskaźników/stubów
-  - Tablica łańcuchów znaków
+  - Tablica ciągów znaków
   - Podpis kodu
-- **`__OBJC`**: Zawiera informacje używane przez runtime Objective-C. Informacje te mogą jednak znajdować się również w segmencie \_\_DATA, w różnych sekcjach \_\_objc\_\*.
-- **`__RESTRICT`**: Segment bez zawartości, zawierający jedną sekcję o nazwie **`__restrict`** (również pustą), która sprawia, że podczas uruchamiania binarium ignorowane są zmienne środowiskowe DYLD.
+- **`__OBJC`**: Zawiera informacje używane przez środowisko uruchomieniowe Objective-C. Informacje te mogą jednak znajdować się także w segmencie \_\_DATA, w różnych sekcjach \_\_objc\_\*.
+- **`__RESTRICT`**: Segment bez zawartości, zawierający jedną sekcję o nazwie **`__restrict`** (również pustą), która sprawia, że podczas uruchamiania pliku binarnego ignorowane są zmienne środowiskowe DYLD.
 
-Jak było widać w kodzie, **segmenty obsługują również flagi** (choć nie są one zbyt często używane):
+Jak można było zobaczyć w kodzie, **segmenty obsługują również flagi** (choć nie są one zbyt często używane):
 
-- `SG_HIGHVM`: tylko Core (nieużywane)
-- `SG_FVMLIB`: nieużywane
-- `SG_NORELOC`: segment nie zawiera relokacji
-- `SG_PROTECTED_VERSION_1`: szyfrowanie. Używane na przykład przez Finder do szyfrowania segmentu tekstowego `__TEXT`.
+- `SG_HIGHVM`: Tylko dla rdzenia (nieużywane)
+- `SG_FVMLIB`: Nieużywane
+- `SG_NORELOC`: Segment nie zawiera relokacji
+- `SG_PROTECTED_VERSION_1`: Szyfrowanie. Używane na przykład przez Findera do szyfrowania segmentu tekstowego `__TEXT`.
 
 ### **`LC_UNIXTHREAD/LC_MAIN`**
 
-**`LC_MAIN`** zawiera punkt wejścia w atrybucie **entryoff**. Podczas ładowania **dyld** po prostu **dodaje** tę wartość do (znajdującej się w pamięci) **bazy binarium**, a następnie **przeskakuje** do tej instrukcji, aby rozpocząć wykonywanie kodu binarium.
+**`LC_MAIN`** zawiera punkt wejścia w atrybucie **entryoff.** Podczas ładowania **dyld** po prostu **dodaje** tę wartość do (znajdującej się w pamięci) **bazy pliku binarnego**, a następnie **przeskakuje** do tej instrukcji, aby rozpocząć wykonywanie kodu pliku binarnego.
 
-**`LC_UNIXTHREAD`** zawiera wartości, jakie rejestry muszą mieć przy uruchamianiu głównego wątku. To rozwiązanie zostało już wycofane, ale **`dyld`** nadal z niego korzysta. Wartości rejestrów ustawione w ten sposób można zobaczyć za pomocą:
+**`LC_UNIXTHREAD`** zawiera wartości, jakie rejestry muszą mieć podczas uruchamiania głównego wątku. To rozwiązanie zostało już wycofane, ale **`dyld`** nadal z niego korzysta. Wartości rejestrów ustawione w ten sposób można zobaczyć za pomocą:
 
 ```bash
 otool -l /usr/lib/dyld
@@ -336,28 +336,28 @@ Load command 13
 {{#endref}}
 
 
-Zawiera informacje o **podpisie kodu pliku Macho-O**. Zawiera jedynie **offset**, który **wskazuje** na **blob podpisu**. Zazwyczaj znajduje się on na samym końcu pliku.\
+Zawiera informacje o **podpisie kodu pliku Mach-O**. Zawiera jedynie **przesunięcie** , które **wskazuje** na **blok danych podpisu**. Zazwyczaj znajduje się na samym końcu pliku.\
 Więcej informacji o tej sekcji znajdziesz w [**tym wpisie na blogu**](https://davedelong.com/blog/2018/01/10/reading-your-own-entitlements/) i [**tym giscie**](https://gist.github.com/carlospolop/ef26f8eb9fafd4bc22e69e1a32b81da4).<sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 
 ### **`LC_ENCRYPTION_INFO[_64]`**
 
-Obsługa szyfrowania binarnego. Jeśli jednak atakującemu uda się przejąć proces, będzie mógł zrzucić jego pamięć w postaci niezaszyfrowanej.
+Obsługa szyfrowania plików binarnych. Jeśli jednak atakującemu uda się przejąć kontrolę nad procesem, będzie mógł zrzucić pamięć w postaci niezaszyfrowanej.
 
 ### **`LC_LOAD_DYLINKER`**
 
-Zawiera **ścieżkę do pliku wykonywalnego dynamicznego linkera**, który mapuje biblioteki współdzielone do przestrzeni adresowej procesu. **Wartość jest zawsze ustawiona na `/usr/lib/dyld`**. Warto zauważyć, że w macOS mapowanie dylib odbywa się w **trybie użytkownika**, a nie w trybie jądra.
+Zawiera **ścieżkę do pliku wykonywalnego konsolidatora dynamicznego** , który mapuje biblioteki współdzielone w przestrzeni adresowej procesu. **Wartość jest zawsze ustawiona na `/usr/lib/dyld`**. Należy pamiętać, że w systemie macOS mapowanie dylibów odbywa się w **trybie użytkownika**, a nie w trybie jądra.
 
 ### **`LC_IDENT`**
 
-Przestarzały, ale gdy skonfigurowano generowanie zrzutów przy panic, tworzony jest zrzut pamięci Mach-O, a wersja jądra jest ustawiana w poleceniu `LC_IDENT`.
+Przestarzałe, ale gdy skonfigurowane do tworzenia zrzutów podczas paniki, powoduje utworzenie zrzutu pamięci Mach-O, a wersja jądra jest ustawiana w poleceniu `LC_IDENT`.
 
 ### **`LC_UUID`**
 
-Losowy UUID. Nie jest bezpośrednio przydatny do niczego, ale XNU buforuje go wraz z pozostałymi informacjami o procesie. Może być używany w raportach o awariach.
+Losowy identyfikator UUID. Sam w sobie nie jest do niczego przydatny, ale XNU buforuje go wraz z pozostałymi informacjami o procesie. Może być używany w raportach o awariach.
 
 ### **`LC_BUILD_VERSION`**
 
-Nowoczesne pliki binarne zwykle zawierają to polecenie, aby zadeklarować **platformę docelową**, **minimalną wersję systemu operacyjnego**, **wersję SDK** oraz opcjonalnie **wersje narzędzi** użytych do zbudowania tego slice’a. Z perspektywy ofensywnej analizy i reverse engineeringu jest to bardzo przydatne do ustalenia, jak zbudowano próbkę, oraz szybkiego wykrywania nietypowych plików universal binary, w których jeden slice został skompilowany z innym SDK lub innym deployment targetem. Starsze pliki binarne mogą zamiast tego używać `LC_VERSION_MIN_*`.
+Nowoczesne pliki binarne zwykle zawierają to polecenie, aby zadeklarować **platformę docelową**, **minimalną wersję systemu operacyjnego**, **wersję SDK** oraz opcjonalnie **wersje narzędzi** użytych do zbudowania tego wycinka. Z perspektywy analizy ofensywnej/inżynierii wstecznej jest to bardzo przydatne do ustalenia, jak zbudowano próbkę, i szybkiego wykrywania nietypowych plików uniwersalnych, w których jeden wycinek został skompilowany przy użyciu innego SDK lub z innym celem wdrożeniowym. Starsze pliki binarne mogą zamiast tego nadal używać `LC_VERSION_MIN_*`.
 
 ```bash
 vtool -show-build /bin/ls
@@ -366,16 +366,16 @@ otool -l /bin/ls | grep -A 8 LC_BUILD_VERSION
 
 ### **`LC_DYLD_ENVIRONMENT`**
 
-Pozwala określić zmienne środowiskowe dla dyld przed uruchomieniem procesu. Może to być bardzo niebezpieczne, ponieważ umożliwia wykonanie dowolnego kodu wewnątrz procesu, dlatego to polecenie ładowania jest używane tylko w kompilacjach dyld z `#define SUPPORT_LC_DYLD_ENVIRONMENT` i dodatkowo ogranicza przetwarzanie do zmiennych w formacie `DYLD_..._PATH`, określających ścieżki ładowania.
+Umożliwia przekazanie zmiennych środowiskowych do dyld przed uruchomieniem procesu. Może to być bardzo niebezpieczne, ponieważ umożliwia wykonanie dowolnego kodu w procesie. Dlatego to polecenie ładowania jest używane tylko w kompilacji dyld z `#define SUPPORT_LC_DYLD_ENVIRONMENT` i dodatkowo ogranicza przetwarzanie do zmiennych o postaci `DYLD_..._PATH`, określających ścieżki ładowania.
 
-### **`LC_DYLD_EXPORTS_TRIE` and `LC_DYLD_CHAINED_FIXUPS`**
+### <span class="translation-source-anchor" id="lc_dyld_exports_trie-and-lc_dyld_chained_fixups"></span>**`LC_DYLD_EXPORTS_TRIE` i `LC_DYLD_CHAINED_FIXUPS`**
 
-Nowsze toolchainy często przechowują metadane export/bind/rebase w tych poleceniach, zamiast polegać wyłącznie na starszych opcode’ach `LC_DYLD_INFO[_ONLY]`. Oba są wpisami `linkedit_data_command`, które wskazują dane w **`__LINKEDIT`**:
+Nowsze łańcuchy narzędzi często przechowują metadane eksportu/powiązań/relokacji w tych poleceniach zamiast polegać wyłącznie na starszych kodach operacji `LC_DYLD_INFO[_ONLY]`. Oba wpisy typu `linkedit_data_command` wskazują na dane w **`__LINKEDIT`**:
 
-- **`LC_DYLD_EXPORTS_TRIE`**: Zwarte trie zawierające symbole eksportowane przez obraz.
-- **`LC_DYLD_CHAINED_FIXUPS`**: Łańcuchy fixupów dla poszczególnych segmentów, używane przez dyld do stosowania rebases i binds. Na Apple Silicon można tu również znaleźć wiele nowoczesnych fixupów uwierzytelnionych wskaźników.
+- **`LC_DYLD_EXPORTS_TRIE`**: Kompaktowe drzewo trie zawierające symbole eksportowane przez obraz.
+- **`LC_DYLD_CHAINED_FIXUPS`**: Łańcuchy poprawek dla poszczególnych segmentów, których dyld używa do stosowania relokacji i wiązań. Na komputerach Apple Silicon można tu również znaleźć wiele nowoczesnych poprawek uwierzytelnionych wskaźników.
 
-Te metadane są bardzo przydatne przy odtwarzaniu importów/eksportów, zrozumieniu, dlaczego zależność załadowana przez `@rpath` została rozwiązana w określony sposób, lub ustaleniu, dlaczego próba hookowania/rebindingu nie powiodła się na nowoczesnym celu `arm64e`. `dyld_info` można również uruchomić na ścieżkach dylib dostępnych wyłącznie w cache, które nie istnieją jako samodzielne pliki na dysku. Jest to bardzo przydatne w nowoczesnym macOS, gdzie wiele bibliotek systemowych znajduje się wyłącznie we współdzielonym cache’u.<sup>[[2]](#references)</sup>
+Te metadane są bardzo przydatne przy odtwarzaniu importów/eksportów, ustalaniu, dlaczego zależność załadowana przez `@rpath` została rozwiązana w dany sposób, lub wyjaśnianiu, dlaczego próba podpięcia haka/ponownego wiązania nie powiodła się na nowoczesnym celu `arm64e`. `dyld_info` można też stosować do **ścieżek dylibów dostępnych wyłącznie w pamięci podręcznej** , które nie istnieją na dysku jako samodzielne pliki. Jest to bardzo przydatne we współczesnym systemie macOS, gdzie wiele bibliotek systemowych znajduje się wyłącznie we współdzielonej pamięci podręcznej.<sup>[[2]](#references)</sup>
 
 ```bash
 dyld_info -arch arm64e -exports -fixup_chains -fixup_chain_details /bin/ls
@@ -383,19 +383,19 @@ dyld_info -arch arm64e -exports -fixup_chains -fixup_chain_details /bin/ls
 
 ### **`LC_FILESET_ENTRY`**
 
-To nowoczesna komenda ładowania, która ma znaczenie głównie podczas analizowania **kernel collections / filesetów w stylu kernelcache**. Zamiast reprezentować pojedynczy, samodzielny obraz, zewnętrzny Mach-O pełni rolę kontenera, a każdy `LC_FILESET_ENTRY` wskazuje na osadzony plik Mach-O z własnym, przypominającym ścieżkę **identyfikatorem wpisu**, adresem VM i offsetem w pliku. Podczas reverse engineeringu współczesnych komponentów jądra macOS/iOS ta komenda często stanowi pomost między kontenerem najwyższego poziomu a właściwym obrazem, który chcesz wyodrębnić lub poddać deasemblacji.
+To nowoczesne polecenie ładowania ma znaczenie głównie podczas analizowania **kolekcji jądra / zestawów plików w stylu kernelcache**. Zewnętrzny Mach-O nie reprezentuje pojedynczego, samodzielnego obrazu, lecz pełni funkcję kontenera, a każdy element `LC_FILESET_ENTRY` wskazuje na osadzony plik Mach-O z własnym, przypominającym ścieżkę **identyfikatorem wpisu**, adresem VM i przesunięciem w pliku. Jeśli analizujesz wstecznie nowoczesne komponenty jądra macOS/iOS, to polecenie często łączy kontener najwyższego poziomu z właściwym obrazem, który chcesz wyodrębnić lub zdemontować.
 
 ```bash
 otool -l /System/Library/KernelCollections/BootKernelExtensions.kc | grep -A 6 LC_FILESET_ENTRY
 ```
 
-W przypadku praktycznych procedur ekstrakcji zajrzyj na [tę stronę o rozszerzeniach jądra macOS i kernelcache](../mac-os-architecture/macos-kernel-extensions.md).
+Informacje o praktycznych metodach wyodrębniania znajdziesz na [tej drugiej stronie o rozszerzeniach jądra macOS i kernelcache](../mac-os-architecture/macos-kernel-extensions.md).
 
 ### **`LC_LOAD_DYLIB`**
 
-To polecenie ładowania opisuje zależność od **dynamicznej** **biblioteki**, która **nakazuje** **loaderowi** (dyld) **załadować i połączyć daną bibliotekę**. Dla **każdej biblioteki**, której wymaga plik binarny Mach-O, istnieje polecenie ładowania `LC_LOAD_DYLIB`.
+To polecenie ładowania opisuje zależność od **dynamicznej** **biblioteki** , która **nakazuje** **programowi ładującemu** (dyld) **załadowanie i połączenie tej biblioteki**. Dla **każdej biblioteki** wymaganej przez plik binarny Mach-O istnieje polecenie ładowania `LC_LOAD_DYLIB`.
 
-- To polecenie ładowania jest strukturą typu **`dylib_command`** (zawierającą strukturę dylib, która opisuje właściwą zależną bibliotekę dynamiczną):
+- To polecenie ładowania jest strukturą typu **`dylib_command`** (zawierającą strukturę dylib opisującą właściwą zależność od biblioteki dynamicznej):
 
 ```objectivec
 struct dylib_command {
@@ -412,9 +412,9 @@ struct dylib {
 };
 ```
 
-![LC DYLD ENVIRONMENT - LC LOAD DYLIB: uint32 t wersja zgodności; / numer wersji zgodności biblioteki /](<../../../images/image (486).png>)
+![LC DYLD ENVIRONMENT - LC LOAD DYLIB: uint32 t wersji zgodności; / numer wersji zgodności biblioteki /](<../../../images/image (486).png>)
 
-Te informacje można również uzyskać z CLI za pomocą:
+Te informacje można też uzyskać z wiersza poleceń za pomocą:
 
 ```bash
 otool -L /bin/ls
@@ -426,50 +426,50 @@ otool -L /bin/ls
 
 Niektóre biblioteki potencjalnie związane ze złośliwym oprogramowaniem:
 
-- **DiskArbitration**: Monitorowanie dysków USB
-- **AVFoundation:** Przechwytywanie dźwięku i obrazu
-- **CoreWLAN**: Skanowanie sieci Wi-Fi.
+- **DiskArbitration**: monitorowanie dysków USB
+- **AVFoundation:** przechwytywanie dźwięku i obrazu
+- **CoreWLAN**: skanowanie sieci Wi-Fi.
 
 > [!TIP]
-> Binarny plik Mach-O może zawierać jeden lub **więcej** **konstruktorów**, które zostaną **wykonane** **przed** adresem określonym w **LC_MAIN**.\
-> Przesunięcia dowolnych konstruktorów są przechowywane w sekcji **\_\_mod_init_func** segmentu **\_\_DATA_CONST**.
+> Plik binarny Mach-O może zawierać jeden lub **więcej** **konstruktorów**, które zostaną **wykonane** **przed** adresem określonym w **LC_MAIN**.\
+> Przesunięcia dowolnych konstruktorów są przechowywane w sekcji **\_\_mod_init_func** segmentu **\_\_DATA_CONST** .
 
-## **Dane Mach-O**
+## <span class="translation-source-anchor" id="mach-o-data"></span>**Dane Mach-O**
 
-W centrum pliku znajduje się obszar danych, który składa się z kilku segmentów zdefiniowanych w obszarze load commands. **Każdy segment może zawierać różne sekcje danych**, z których każda **przechowuje kod lub dane** właściwe dla danego typu.
+W centrum pliku znajduje się obszar danych, składający się z kilku segmentów zdefiniowanych w obszarze poleceń ładowania. **W każdym segmencie może znajdować się wiele sekcji danych**, a każda sekcja **zawiera kod lub dane** właściwe dla danego typu.
 
 > [!TIP]
-> Dane to w zasadzie część zawierająca wszystkie **informacje** ładowane przez load commands **LC_SEGMENTS_64**
+> Dane to w zasadzie część zawierająca wszystkie **informacje** ładowane przez polecenia ładowania **LC_SEGMENTS_64**
 
 ![https://www.oreilly.com/api/v2/epubs/9781785883378/files/graphics/B05055_02_38.jpg](<../../../images/image (507) (3).png>)
 
 Obejmuje to:
 
-- **Tabela funkcji:** Zawiera informacje o funkcjach programu.
-- **Tabela symboli**: Zawiera informacje o funkcjach zewnętrznych używanych przez plik binarny.
-- Może również zawierać nazwy funkcji wewnętrznych, zmiennych i inne informacje.
+- **Tablica funkcji:** zawiera informacje o funkcjach programu.
+- **Tablica symboli**: zawiera informacje o funkcjach zewnętrznych używanych przez plik binarny.
+- Może również zawierać nazwy funkcji wewnętrznych, zmiennych i nie tylko.
 
 Możesz to sprawdzić za pomocą narzędzia [**Mach-O View**](https://sourceforge.net/projects/machoview/):
 
 <figure><img src="../../../images/image (1120).png" alt=""><figcaption></figcaption></figure>
 
-Lub z poziomu CLI:
+Lub z wiersza poleceń:
 
 ```bash
 size -m /bin/ls
 ```
 
-### Dołączone dane i nakładki parsowane od końca
+### <span class="translation-source-anchor" id="appended-data-and-reverse-parsed-overlays"></span>Dane dołączone i nakładki analizowane wstecz
 
-Loader może przechowywać konfigurację w dołączonych danych zamiast w nazwanej sekcji Mach-O. Parser działający od końca zaczyna od znacznika końcowego, odczytuje rozmiar zapisany bezpośrednio przed nim i używa tej wartości, aby zlokalizować i odszyfrować poprzedzający blob. W jednym zaobserwowanym loaderze uniwersalnym ten układ służył do przechowywania zaszyfrowanego XOR-em URL-a downloadera:<sup>[[6]](#references)</sup>
+Program ładujący może przechowywać konfigurację w dołączonych danych zamiast w nazwanej sekcji Mach-O. Parser działający wstecz opiera się następnie na znaczniku końcowym, odczytuje rozmiar zapisany bezpośrednio przed nim i używa tej wartości do zlokalizowania oraz odszyfrowania poprzedzającego bloku danych. W jednym zaobserwowanym uniwersalnym programie ładującym użyto tego układu dla adresu URL programu pobierającego zaszyfrowanego metodą XOR:<sup>[[6]](#references)</sup>
 
 ```text
 [XOR-encrypted URL][8-byte ciphertext length][SONOMAC1]
 ```
 
-Podczas analizowania nieznanego pliku binarnego zacznij od sprawdzenia bajtów wokół rozpoznawalnych znaczników końcowych i prześledź wszystkie obliczenia rozmiaru wykonywane wstecz, zanim założysz, że ciągi znaków lub konfiguracja muszą należeć do sekcji load-command. Znacznik i klucz XOR są specyficzne dla próbki; techniką, którą można ponownie wykorzystać, jest samookreślająca się końcówka.
+Podczas analizy nieznanego pliku binarnego sprawdź bajty wokół rozpoznawalnych znaczników końcowych i prześledź wszystkie obliczenia rozmiaru wykonywane wstecz, zanim założysz, że ciągi znaków lub konfiguracja muszą należeć do sekcji poleceń ładowania. Znacznik i klucz XOR są specyficzne dla próbki; techniką, którą można wielokrotnie wykorzystać, jest samookreślający się znacznik końcowy.
 
-## Typowe sekcje Objective-C
+## <span class="translation-source-anchor" id="objective-c-common-sections"></span>Typowe sekcje Objective-C
 
 W segmencie `__TEXT` (r-x):
 
@@ -480,14 +480,14 @@ W segmencie `__TEXT` (r-x):
 W segmencie `__DATA` (rw-):
 
 - `__objc_classlist`: Wskaźniki do wszystkich klas Objective-C
-- `__objc_nlclslist`: Wskaźniki do nie-leniwych klas Objective-C
-- `__objc_catlist`: Wskaźniki do kategorii
-- `__objc_nlcatlist`: Wskaźniki do nie-leniwych kategorii
+- `__objc_nlclslist`: Wskaźniki do klas Objective-C nieinicjowanych leniwie
+- `__objc_catlist`: Wskaźnik do kategorii
+- `__objc_nlcatlist`: Wskaźnik do kategorii nieinicjowanych leniwie
 - `__objc_protolist`: Lista protokołów
 - `__objc_const`: Dane stałe
 - `__objc_imageinfo`, `__objc_selrefs`, `objc__protorefs`...
 
-Zobacz także: [Ładowanie refleksyjne Mach-O](../macos-proces-abuse/reflective-mach-o-loading.md#activating-objective-c-metadata).
+Zobacz też: [Odbicie przy ładowaniu Mach-O](../macos-proces-abuse/reflective-mach-o-loading.md#activating-objective-c-metadata).
 
 ## Swift
 
@@ -497,13 +497,13 @@ Zobacz także: [Ładowanie refleksyjne Mach-O](../macos-proces-abuse/reflective-
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
-- [1] [Wycinanie Mach-O nie jest tak proste, jak mogłoby się wydawać](https://objective-see.org/blog/blog_0x80.html)
+- [1] [Wycinanie fragmentów Mach-O nie jest tak proste, jak mogłoby się wydawać](https://objective-see.org/blog/blog_0x80.html)
 - [2] [Strona podręcznika dyld_info(1)](https://keith.github.io/xcode-man-pages/dyld_info.1.html)
 - [3] [Odczytywanie własnych uprawnień](https://davedelong.com/blog/2018/01/10/reading-your-own-entitlements/)
-- [4] [carlospolop/machoreader.py (gist)](https://gist.github.com/carlospolop/ef26f8eb9fafd4bc22e69e1a32b81da4)
-- [5] [Apple Open Source — Mach-O `fat.h` i `loader.h`](https://github.com/apple-oss-distributions/xnu/tree/main/EXTERNAL_HEADERS/mach-o)
-- [6] [Kaspersky Securelist — Nowa wersja macOS stealera MacSync atakuje entuzjastów kryptowalut i deweloperów](https://securelist.com/macsync-new-version/121383/)
-- [7] [Sztuka złośliwego oprogramowania na Maca, tom 2 — Analizowanie plików binarnych](https://taomm.org/vol2/pdfs/CH%202%20Parsing%20Binaries.pdf)
+- [4] [carlospolop/machoreader.py (fragment kodu)](https://gist.github.com/carlospolop/ef26f8eb9fafd4bc22e69e1a32b81da4)
+- [5] [Otwarte źródła Apple — Mach-O `fat.h` i `loader.h`](https://github.com/apple-oss-distributions/xnu/tree/main/EXTERNAL_HEADERS/mach-o)
+- [6] [Kaspersky Securelist — Nowa wersja złodzieja danych MacSync na macOS atakuje entuzjastów kryptowalut i deweloperów](https://securelist.com/macsync-new-version/121383/)
+- [7] [Sztuka złośliwego oprogramowania na Maca, tom 2 — analiza plików binarnych](https://taomm.org/vol2/pdfs/CH%202%20Parsing%20Binaries.pdf)
 - [8] [Apple Developer — TN3126: Wewnątrz podpisywania kodu: skróty](https://developer.apple.com/documentation/technotes/tn3126-inside-code-signing-hashes.md)
 - [9] [Apple Developer — Zezwalanie na aplikacje i pliki binarne oraz ich blokowanie](https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries.md)
 {{#include ../../../banners/hacktricks-training.md}}

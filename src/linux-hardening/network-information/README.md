@@ -1,11 +1,11 @@
-# Informacje o sieci
+# <span class="translation-source-anchor" id="network-information"></span>Informacje o sieci
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Lokalne usługi nasłuchujące, gniazda Unix i oprogramowanie dostępne przez sieć mogą udostępniać ścieżki niewidoczne podczas skanowania z zewnątrz. Zacznij od usług nasłuchujących na hoście i procesu, który obsługuje każdy punkt końcowy.
+Lokalne usługi nasłuchujące, gniazda Unix i oprogramowanie udostępniające usługi w sieci mogą ujawniać ścieżki niewidoczne podczas skanowania z zewnątrz. Zacznij od sprawdzenia usług nasłuchujących na hoście oraz procesów obsługujących poszczególne punkty końcowe.
 
-- [Analiza ruchu, zapory i ruchu wychodzącego](traffic-capture-and-firewall-egress.md) obejmuje przechwytywanie pakietów, filtrowanie, serwery proxy i testy łączności.
-- [Analiza sieci lokalnej i gniazd](local-network-and-socket-triage.md) obejmuje usługi loopback, gniazda Unix i sieci kontenerów.
-- [Wstrzykiwanie poleceń przez gniazdo](socket-command-injection.md) dotyczy poleceń przyjmowanych przez udostępnione gniazda lokalne.
-- W przypadku uzyskania dostępu do urządzenia Cisco SD-WAN Manager zobacz [eskalację uprawnień lokalnych w vManage](../../network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md); jego CLI ConfD, REST API i ścieżki importu z prawami roota różnią się od ogólnej analizy gniazd.
+- [Przechwytywanie ruchu, zapora sieciowa i analiza ruchu wychodzącego](traffic-capture-and-firewall-egress.md) obejmuje przechwytywanie pakietów, filtrowanie, serwery proxy i testy łączności.
+- [Analiza lokalnej sieci i gniazd](local-network-and-socket-triage.md) obejmuje usługi dostępne przez interfejs loopback, gniazda Unix i sieci kontenerów.
+- [Wstrzykiwanie poleceń przez gniazda](socket-command-injection.md) obejmuje polecenia przyjmowane przez udostępnione lokalnie gniazda.
+- W przypadku uzyskania dostępu do urządzenia Cisco SD-WAN Manager zapoznaj się z tematem [eskalacja uprawnień lokalnych w vManage](../../network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md); interfejs CLI ConfD, interfejs REST API i ścieżki importu należące do użytkownika root różnią się od typowej analizy gniazd.
 {{#include ../../banners/hacktricks-training.md}}

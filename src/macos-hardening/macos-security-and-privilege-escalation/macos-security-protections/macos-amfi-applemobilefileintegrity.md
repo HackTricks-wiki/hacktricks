@@ -1,105 +1,110 @@
-# macOS - AMFI - AppleMobileFileIntegrity
+# <span class="translation-source-anchor" id="macos---amfi---applemobilefileintegrity"></span>macOS — AMFI — AppleMobileFileIntegrity
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## AppleMobileFileIntegrity.kext i amfid
+## <span class="translation-source-anchor" id="applemobilefileintegritykext-and-amfid"></span>AppleMobileFileIntegrity.kext i amfid
 
-Skupia się na egzekwowaniu integralności kodu uruchomionego w systemie, dostarczając logikę stojącą za weryfikacją code signature przez XNU. Potrafi również sprawdzać entitlements i obsługiwać inne wrażliwe zadania, takie jak zezwalanie na debugging lub uzyskiwanie task ports.
+Koncentruje się na egzekwowaniu integralności kodu uruchomionego w systemie, zapewniając logikę stojącą za weryfikacją podpisów kodu w XNU. Potrafi także sprawdzać uprawnienia i obsługiwać inne wrażliwe zadania, takie jak zezwalanie na debugowanie czy uzyskiwanie portów zadań.
 
-Ponadto w przypadku niektórych operacji kext preferuje kontakt z daemonem działającym w user space `/usr/libexec/amfid`. Ta relacja zaufania była wykorzystywana w kilku jailbreakach.
+Ponadto w przypadku niektórych operacji kext woli kontaktować się z działającym w przestrzeni użytkownika demonem `/usr/libexec/amfid`. Ta relacja zaufania była wykorzystywana w kilku jailbreakach.
 
-W nowszych wersjach macOS AMFI nie jest już wygodnie dostępne jako samodzielny kext na dysku, więc reversing zwykle oznacza pracę z **kernelcache** lub **KDK**, zamiast przeglądania `/System/Library/Extensions`.
+W nowszych wersjach macOS AMFI nie jest już wygodnie dostępne jako samodzielny kext na dysku, dlatego analiza wsteczna zwykle wymaga pracy z **kernelcache** lub **KDK** , zamiast przeglądania `/System/Library/Extensions`.
 
-AMFI używa polityk **MACF** i rejestruje swoje hooks w momencie uruchomienia. Uniemożliwienie jego załadowania lub jego wyładowanie może również wywołać kernel panic. Istnieją jednak argumenty boot, które pozwalają osłabić AMFI:
+AMFI korzysta z zasad **MACF** i rejestruje swoje haki zaraz po uruchomieniu. Ponadto uniemożliwienie jego załadowania lub wyładowanie go może wywołać panikę jądra. Istnieją jednak argumenty rozruchowe, które pozwalają osłabić działanie AMFI:
 
-- `amfi_unrestricted_task_for_pid`: Zezwala na użycie task_for_pid bez wymaganych entitlements
-- `amfi_allow_any_signature`: Zezwala na dowolny code signature
-- `cs_enforcement_disable`: Argument system-wide używany do wyłączenia egzekwowania code signing
-- `amfi_prevent_old_entitled_platform_binaries`: Unieważnia platform binaries z entitlements
+- `amfi_unrestricted_task_for_pid`: Zezwala na task_for_pid bez wymaganych uprawnień
+- `amfi_allow_any_signature`: Zezwala na dowolny podpis kodu
+- `cs_enforcement_disable`: Argument obejmujący cały system, używany do wyłączenia egzekwowania podpisywania kodu
+- `amfi_prevent_old_entitled_platform_binaries`: Unieważnia uprawnienia plików binarnych platformy
 - `amfi_get_out_of_my_way`: Całkowicie wyłącza amfi
 
-Oto niektóre z rejestrowanych przez niego polityk MACF:<sup>[[1]](#references)</sup>
+Oto niektóre zasady MACF, które rejestruje:<sup>[[1]](#references)</sup>
 
-- **`cred_check_label_update_execve:`** Aktualizacja label zostanie wykonana i zwrócona zostanie wartość 1
-- **`cred_label_associate`**: Aktualizuje slot mac label AMFI za pomocą label
-- **`cred_label_destroy`**: Usuwa slot mac label AMFI
-- **`cred_label_init`**: Przenosi wartość 0 do slotu mac label AMFI
-- **`cred_label_update_execve`:** Sprawdza entitlements procesu, aby określić, czy powinien on mieć możliwość modyfikowania labels.
-- **`file_check_mmap`:** Sprawdza, czy mmap uzyskuje pamięć i ustawia ją jako executable. W takim przypadku sprawdza, czy wymagana jest library validation, a jeśli tak, wywołuje funkcję library validation.
-- **`file_check_library_validation`**: Wywołuje funkcję library validation, która sprawdza między innymi, czy platform binary ładuje inną platform binary oraz czy proces i nowo załadowany plik mają ten sam TeamID. Niektóre entitlements pozwalają również na załadowanie dowolnej library.
-- **`policy_initbsd`**: Konfiguruje zaufane NVRAM Keys
-- **`policy_syscall`**: Sprawdza polityki DYLD, takie jak to, czy binary ma unrestricted segments oraz czy powinien zezwalać na env vars... Jest to również wywoływane, gdy proces jest uruchamiany za pomocą `amfi_check_dyld_policy_self()`.
-- **`proc_check_inherit_ipc_ports`**: Sprawdza, czy gdy proces wykonuje nowy binary, inne procesy posiadające prawa SEND do task port procesu powinny je zachować. Platform binaries mają na to zezwolenie, entitlement `get-task-allow` również, dozwolone są entitlements `task_for_pid-allow`, a także binary z tym samym TeamID.
-- **`proc_check_expose_task`**: Egzekwuje entitlements
-- **`amfi_exc_action_check_exception_send`**: Do debuggera wysyłany jest komunikat exception
-- **`amfi_exc_action_label_associate & amfi_exc_action_label_copy/populate & amfi_exc_action_label_destroy & amfi_exc_action_label_init & amfi_exc_action_label_update`**: Cykl życia label podczas obsługi exception (debugging)
-- **`proc_check_get_task`**: Sprawdza entitlements takie jak `get-task-allow`, które pozwala innym procesom uzyskać task port, oraz `task_for_pid-allow`, które pozwala procesowi uzyskać task ports innych procesów. Jeśli nie występuje żaden z nich, wywołuje `amfid permitunrestricteddebugging`, aby sprawdzić, czy jest to dozwolone.
-- **`proc_check_mprotect`**: Odmawia, jeśli `mprotect` zostanie wywołane z flagą `VM_PROT_TRUSTED`, wskazującą, że region musi być traktowany tak, jakby posiadał prawidłowy code signature.
-- **`vnode_check_exec`**: Jest wywoływane, gdy executable files są ładowane do pamięci, i ustawia `cs_hard | cs_kill`, co zakończy proces, jeśli którakolwiek ze stron stanie się nieprawidłowa<sup>[[2]](#references)</sup>
-- **`vnode_check_getextattr`**: MacOS: Sprawdza `com.apple.root.installed` oraz `isVnodeQuarantined()`
-- **`vnode_check_setextattr`**: Tak jak get + entitlement `com.apple.private.allow-bless` i `internal-installer-equivalent`
-- **`vnode_check_signature`**: Kod, który wywołuje XNU w celu sprawdzenia code signature za pomocą entitlements, trust cache i `amfid`<sup>[[3]](#references)</sup>
-- **`proc_check_run_cs_invalid`**: Przechwytuje wywołania `ptrace()` (`PT_ATTACH` i `PT_TRACE_ME`). Sprawdza obecność któregokolwiek z entitlements `get-task-allow`, `run-invalid-allow` i `run-unsigned-code`, a jeśli nie występuje żaden z nich, sprawdza, czy debugging jest dozwolony.
-- **`proc_check_map_anon`**: Jeśli mmap zostanie wywołane z flagą **`MAP_JIT`**, AMFI sprawdzi entitlement `dynamic-codesigning`.
+- **`cred_check_label_update_execve:`** Aktualizacja etykiety zostanie wykonana i zwróci wartość 1
+- **`cred_label_associate`**: Aktualizuje gniazdo etykiety mac AMFI etykietą
+- **`cred_label_destroy`**: Usuwa gniazdo etykiety mac AMFI
+- **`cred_label_init`**: Wpisuje 0 do gniazda etykiety mac AMFI
+- **`cred_label_update_execve`:** Sprawdza uprawnienia procesu, aby ustalić, czy należy zezwolić mu na modyfikowanie etykiet.
+- **`file_check_mmap`:** Sprawdza, czy mmap pobiera pamięć i ustawia ją jako wykonywalną. W takim przypadku sprawdza, czy wymagana jest walidacja biblioteki, a jeśli tak, wywołuje funkcję walidacji biblioteki.
+- **`file_check_library_validation`**: Wywołuje funkcję walidacji biblioteki, która sprawdza między innymi, czy plik binarny platformy ładuje inny plik binarny platformy albo czy proces i nowo załadowany plik mają ten sam TeamID. Niektóre uprawnienia pozwalają także załadować dowolną bibliotekę.
+- **`policy_initbsd`**: Konfiguruje zaufane klucze NVRAM
+- **`policy_syscall`**: Sprawdza zasady DYLD, na przykład czy plik binarny ma nieograniczone segmenty i czy należy zezwolić na zmienne środowiskowe... Jest także wywoływana przy uruchamianiu procesu za pośrednictwem `amfi_check_dyld_policy_self()`.
+- **`proc_check_inherit_ipc_ports`**: Sprawdza, czy po wykonaniu przez proces nowego pliku binarnego inne procesy mające prawa SEND do portu zadania tego procesu powinny je zachować. Dozwolone są pliki binarne platformy, uprawnienie `get-task-allow` zezwala na dostęp, uprawnienia `task_for_pid-allow` są dozwolone, a także pliki binarne z tym samym TeamID.
+- **`proc_check_expose_task`**: egzekwuje uprawnienia
+- **`amfi_exc_action_check_exception_send`**: Komunikat o wyjątku jest wysyłany do debuggera
+- **`amfi_exc_action_label_associate & amfi_exc_action_label_copy/populate & amfi_exc_action_label_destroy & amfi_exc_action_label_init & amfi_exc_action_label_update`**: Etykieta cyklu życia podczas obsługi wyjątków (debugowanie)
+- **`proc_check_get_task`**: Sprawdza uprawnienia, takie jak `get-task-allow`, które pozwala innym procesom uzyskać port zadania, oraz `task_for_pid-allow`, które pozwala procesowi uzyskać porty zadań innych procesów. Jeśli żadne z nich nie występuje, wywołuje `amfid permitunrestricteddebugging`, aby sprawdzić, czy jest to dozwolone.
+- **`proc_check_mprotect`**: Odmawia, jeśli `mprotect` zostanie wywołane z flagą `VM_PROT_TRUSTED`, która wskazuje, że region należy traktować tak, jakby miał prawidłowy podpis kodu.
+- **`vnode_check_exec`**: Jest wywoływane podczas ładowania plików wykonywalnych do pamięci i ustawia `cs_hard | cs_kill`, co spowoduje zakończenie procesu, jeśli którakolwiek ze stron stanie się nieprawidłowa<sup>[[2]](#references)</sup>
+- **`vnode_check_getextattr`**: macOS: Sprawdza `com.apple.root.installed` i `isVnodeQuarantined()`
+- **`vnode_check_setextattr`**: Podobnie jak get, a także uprawnienia com.apple.private.allow-bless i internal-installer-equivalent
+- **`vnode_check_signature`**: Kod, który wywołuje XNU, aby sprawdzić podpis kodu przy użyciu uprawnień, pamięci podręcznej zaufania i `amfid`<sup>[[3]](#references)</sup>
+- **`proc_check_run_cs_invalid`**: Przechwytuje wywołania `ptrace()` (`PT_ATTACH` i `PT_TRACE_ME`). Sprawdza, czy występuje którekolwiek z uprawnień `get-task-allow`, `run-invalid-allow` i `run-unsigned-code`; jeśli nie, sprawdza, czy debugowanie jest dozwolone.
+- **`proc_check_map_anon`**: Jeśli mmap zostanie wywołane z flagą **`MAP_JIT`** , AMFI sprawdzi uprawnienie `dynamic-codesigning`.
 
-`AMFI.kext` udostępnia również API dla innych kernel extensions i można znaleźć jego dependencies za pomocą:
+`AMFI.kext` udostępnia również API innym rozszerzeniom jądra, a jego zależności można sprawdzić za pomocą:
+
 ```bash
 kextstat | grep " 19 " | cut -c2-5,50- | cut -d '(' -f1
 Executing: /usr/bin/kmutil showloaded
 No variant specified, falling back to release
-8   com.apple.kec.corecrypto
-19   com.apple.driver.AppleMobileFileIntegrity
-22   com.apple.security.sandbox
-24   com.apple.AppleSystemPolicy
-67   com.apple.iokit.IOUSBHostFamily
-70   com.apple.driver.AppleUSBTDM
-71   com.apple.driver.AppleSEPKeyStore
-74   com.apple.iokit.EndpointSecurity
-81   com.apple.iokit.IOUserEthernet
-101   com.apple.iokit.IO80211Family
-102   com.apple.driver.AppleBCMWLANCore
-118   com.apple.driver.AppleEmbeddedUSBHost
-134   com.apple.iokit.IOGPUFamily
-135   com.apple.AGXG13X
-137   com.apple.iokit.IOMobileGraphicsFamily
-138   com.apple.iokit.IOMobileGraphicsFamily-DCP
-162   com.apple.iokit.IONVMeFamily
+   8   com.apple.kec.corecrypto
+  19   com.apple.driver.AppleMobileFileIntegrity
+  22   com.apple.security.sandbox
+  24   com.apple.AppleSystemPolicy
+  67   com.apple.iokit.IOUSBHostFamily
+  70   com.apple.driver.AppleUSBTDM
+  71   com.apple.driver.AppleSEPKeyStore
+  74   com.apple.iokit.EndpointSecurity
+  81   com.apple.iokit.IOUserEthernet
+ 101   com.apple.iokit.IO80211Family
+ 102   com.apple.driver.AppleBCMWLANCore
+ 118   com.apple.driver.AppleEmbeddedUSBHost
+ 134   com.apple.iokit.IOGPUFamily
+ 135   com.apple.AGXG13X
+ 137   com.apple.iokit.IOMobileGraphicsFamily
+ 138   com.apple.iokit.IOMobileGraphicsFamily-DCP
+ 162   com.apple.iokit.IONVMeFamily
 ```
+
 ## amfid
 
-Jest to daemon działający w trybie użytkownika, którego `AMFI.kext` używa do sprawdzania podpisów kodu w trybie użytkownika.\
-Aby `AMFI.kext` mógł komunikować się z daemonem, używa komunikatów Mach za pośrednictwem portu `HOST_AMFID_PORT`, którym jest specjalny port `18`.
+To demon działający w trybie użytkownika, którego `AMFI.kext` używa do sprawdzania podpisów kodu w trybie użytkownika.\
+Aby `AMFI.kext` mógł komunikować się z demonem, używa komunikatów Mach przesyłanych przez port `HOST_AMFID_PORT`, czyli port specjalny `18`.
 
-Należy pamiętać, że w macOS procesy root nie mogą już przejmować specjalnych portów, ponieważ są one chronione przez `SIP` i dostęp do nich może uzyskać wyłącznie launchd. W iOS sprawdzane jest, czy proces wysyłający odpowiedź ma zahardkodowany CDHash procesu `amfid`.
+Warto zauważyć, że w macOS procesy roota nie mogą już przejmować portów specjalnych, ponieważ są one chronione przez `SIP` i dostęp do nich ma tylko launchd. W iOS sprawdza się, czy proces wysyłający odpowiedź ma zahardkodowany CDHash programu `amfid`.
 
-Można obserwować, kiedy `amfid` otrzymuje żądanie sprawdzenia pliku binarnego oraz jego odpowiedź, debugując go i ustawiając breakpoint w `mach_msg`.
+Można sprawdzić, kiedy `amfid` otrzymuje żądanie sprawdzenia pliku binarnego i jaka jest jego odpowiedź, debugując go i ustawiając punkt przerwania w `mach_msg`.
 
-Po odebraniu komunikatu za pośrednictwem specjalnego portu **MIG** służy do przekierowania każdej funkcji do funkcji, którą wywołuje. Główne funkcje zostały odwrócone i wyjaśnione w książce.
+Po odebraniu komunikatu przez port specjalny **MIG** służy do przekazania każdego wywołania do odpowiedniej funkcji. Główne funkcje zostały zrekonstruowane i objaśnione w książce.
 
-### Polityka DYLD i walidacja bibliotek
+### <span class="translation-source-anchor" id="dyld-policy-and-library-validation"></span>Zasady DYLD i weryfikacja bibliotek
 
-Nowsze wersje `dyld` wywołują `amfi_check_dyld_policy_self()` bardzo wcześnie, z poziomu `configureProcessRestrictions()`, aby zapytać AMFI, czy proces może używać zmiennych ścieżek `DYLD_*`, interposing, ścieżek fallback, zmiennych embedded lub tolerować nieudaną insercję biblioteki. Dlatego podczas triage powierzchni injection nie wystarczy sprawdzać wyłącznie load commands Mach-O: należy również sprawdzić entitlements i runtime flags, które AMFI przekształci w politykę `dyld`.
+Nowsze wersje `dyld` wywołują `amfi_check_dyld_policy_self()` bardzo wcześnie, z poziomu `configureProcessRestrictions()`, aby zapytać AMFI, czy proces może używać zmiennych ścieżek `DYLD_*`, mechanizmu interpozycji, ścieżek zapasowych i zmiennych osadzonych oraz tolerować nieudane wstrzyknięcie biblioteki. Dlatego podczas analizy powierzchni wstrzykiwania nie wystarczy sprawdzić wyłącznie poleceń ładowania Mach-O: trzeba też przeanalizować uprawnienia i flagi środowiska wykonawczego, które AMFI przekształci w zasady `dyld`.
 
-Praktyczna pętla triage wygląda następująco:
+Praktyczny schemat analizy wygląda następująco:
+
 ```bash
 BIN=/path/to/app/Contents/MacOS/binary
 
 # Interesting AMFI-related entitlements
 codesign -d --entitlements :- "$BIN" 2>&1 | \
-egrep "disable-library-validation|clear-library-validation|allow-dyld-environment-variables|allow-jit|allow-unsigned-executable-memory|disable-executable-page-protection|get-task-allow"
+  egrep "disable-library-validation|clear-library-validation|allow-dyld-environment-variables|allow-jit|allow-unsigned-executable-memory|disable-executable-page-protection|get-task-allow"
 
 # Runtime flags / TeamID / hardened-runtime metadata
 codesign -dvvv "$BIN" 2>&1 | egrep "TeamIdentifier=|Runtime Version|flags="
 ```
-We współczesnym macOS wiele plików binarnych Apple nie zawiera już bezpośrednio `com.apple.security.cs.disable-library-validation`, lecz zamiast tego korzysta z `com.apple.private.security.clear-library-validation`. W takim przypadku library validation nie jest wyłączane podczas `execve`: proces musi wywołać na sobie `csops(..., CS_OPS_CLEAR_LV, ...)`, a XNU zezwala na tę operację dla procesu wywołującego tylko wtedy, gdy obecne jest odpowiednie entitlement. Z perspektywy ofensywnej ma to znaczenie, ponieważ cel może stać się podatny na code injection dopiero po dotarciu do ścieżki kodu, która jawnie wyłącza LV (na przykład krótko przed załadowaniem opcjonalnych pluginów).<sup>[[4]](#references)[[5]](#references)</sup>
 
-## Profile provisioning
+We współczesnym macOS wiele plików binarnych Apple nie zawiera już bezpośrednio `com.apple.security.cs.disable-library-validation`, lecz jest dostarczanych z `com.apple.private.security.clear-library-validation`. W takim przypadku weryfikacja bibliotek nie jest wyłączana w chwili `execve`: proces musi wywołać na sobie `csops(..., CS_OPS_CLEAR_LV, ...)`, a XNU zezwala na tę operację wobec wywołującego procesu tylko wtedy, gdy obecne jest odpowiednie uprawnienie. Z punktu widzenia atakującego ma to znaczenie, ponieważ cel może stać się podatny na wstrzyknięcie dopiero **po** przejściu do ścieżki kodu, która jawnie wyłącza LV (na przykład tuż przed załadowaniem opcjonalnych wtyczek).<sup>[[4]](#references)[[5]](#references)</sup>
 
-Profil provisioning może służyć do podpisywania kodu. Istnieją profile **Developer**, których można używać do podpisywania kodu i testowania go, oraz profile **Enterprise**, których można używać na wszystkich urządzeniach.
+## <span class="translation-source-anchor" id="provisioning-profiles"></span>Profile provisioningowe
 
-Po przesłaniu aplikacji do Apple Store, jeśli zostanie zaakceptowana, jest ona podpisywana przez Apple, a profil provisioning nie jest już potrzebny.
+Profil provisioningowy może służyć do podpisywania kodu. Istnieją profile **deweloperskie** , których można używać do podpisywania kodu i testowania go, oraz profile **przedsiębiorstw** , których można używać na wszystkich urządzeniach.
 
-Profil zwykle korzysta z rozszerzenia `.mobileprovision` lub `.provisionprofile` i można go zrzucić za pomocą:
+Po przesłaniu aplikacji do Apple Store, jeśli zostanie zatwierdzona, Apple ją podpisuje i profil provisioningowy nie jest już potrzebny.
+
+Profil zazwyczaj ma rozszerzenie `.mobileprovision` lub `.provisionprofile` i można go zrzucić za pomocą:
+
 ```bash
 openssl asn1parse -inform der -in /path/to/profile
 
@@ -107,53 +112,54 @@ openssl asn1parse -inform der -in /path/to/profile
 
 security cms -D -i /path/to/profile
 ```
-Chociaż czasami określa się je jako certyfikowane, te provisioning profiles zawierają więcej niż jeden certyfikat:
+
+Choć czasami określa się je jako certyfikaty, profile provisioningowe zawierają więcej niż certyfikat:
 
 - **AppIDName:** Identyfikator aplikacji
-- **AppleInternalProfile**: Oznacza ten profil jako wewnętrzny profil Apple
-- **ApplicationIdentifierPrefix**: Dodawany przed AppIDName (taki sam jak TeamIdentifier)
+- **AppleInternalProfile**: Oznacza, że jest to wewnętrzny profil Apple
+- **ApplicationIdentifierPrefix**: Prefiks dodawany przed AppIDName (taki sam jak TeamIdentifier)
 - **CreationDate**: Data w formacie `YYYY-MM-DDTHH:mm:ssZ`
-- **DeveloperCertificates**: Tablica (zwykle jednego) certyfikatu(-ów), zakodowanych jako dane Base64
-- **Entitlements**: Dozwolone entitlements wraz z entitlements dla tego profilu
+- **DeveloperCertificates**: Tablica certyfikatów (zwykle jednego), zakodowanych jako dane Base64
+- **Entitlements**: Uprawnienia dozwolone dla tego profilu
 - **ExpirationDate**: Data wygaśnięcia w formacie `YYYY-MM-DDTHH:mm:ssZ`
 - **Name**: Nazwa aplikacji, taka sama jak AppIDName
-- **ProvisionedDevices**: Tablica (dla certyfikatów deweloperskich) UDID-ów, dla których ten profil jest ważny
-- **ProvisionsAllDevices**: Wartość logiczna (true dla certyfikatów enterprise)
-- **TeamIdentifier**: Tablica (zwykle jednego) ciągu alfanumerycznego(-ów) używanego do identyfikowania dewelopera na potrzeby interakcji między aplikacjami
-- **TeamName**: Nazwa czytelna dla człowieka, używana do identyfikowania dewelopera
-- **TimeToLive**: Ważność certyfikatu (w dniach)
-- **UUID**: Universally Unique Identifier tego profilu
+- **ProvisionedDevices**: Tablica identyfikatorów UDID urządzeń, dla których profil jest ważny (w przypadku certyfikatów deweloperskich)
+- **ProvisionsAllDevices**: Wartość logiczna (true w przypadku certyfikatów przedsiębiorstwa)
+- **TeamIdentifier**: Tablica ciągów znaków alfanumerycznych (zwykle jednego) używanych do identyfikacji dewelopera na potrzeby interakcji między aplikacjami
+- **TeamName**: Czytelna dla człowieka nazwa służąca do identyfikacji dewelopera
+- **TimeToLive**: Okres ważności certyfikatu (w dniach)
+- **UUID**: Uniwersalny unikatowy identyfikator tego profilu
 - **Version**: Obecnie ustawiona na 1
 
-Należy pamiętać, że wpis entitlements będzie zawierał ograniczony zestaw entitlements, a provisioning profile będzie mógł nadać wyłącznie te konkretne entitlements, aby zapobiec nadawaniu prywatnych entitlements Apple.
+Należy pamiętać, że wpis dotyczący uprawnień będzie zawierał ich ograniczony zestaw, a profil provisioningowy będzie mógł nadawać tylko te konkretne uprawnienia, aby zapobiec przyznawaniu prywatnych uprawnień Apple.
 
 Należy pamiętać, że profile zwykle znajdują się w `/var/MobileDeviceProvisioningProfiles` i można je sprawdzić za pomocą **`security cms -D -i /path/to/profile`**
 
 ## **libmis.dylib**
 
-Jest to zewnętrzna biblioteka, którą `amfid` wywołuje, aby sprawdzić, czy powinien na coś zezwolić. Historycznie była wykorzystywana w jailbreakingu przez uruchamianie jej wersji zawierającej backdoor, która zezwalała na wszystko.
+To zewnętrzna biblioteka, którą `amfid` wywołuje, aby zapytać, czy zezwolić na dane działanie. W przeszłości była nadużywana podczas jailbreakowania przez uruchamianie jej zmodyfikowanej wersji z tylną furtką, która zezwalała na wszystko.
 
-W macOS znajduje się ona wewnątrz `MobileDevice.framework`.
+W systemie macOS znajduje się to w `MobileDevice.framework`.
 
-## AMFI Trust Caches
+## <span class="translation-source-anchor" id="amfi-trust-caches"></span>Pamięci podręczne zaufania AMFI
 
-Trust caches nie są wyłącznie koncepcją iOS. We współczesnym macOS, szczególnie na **Apple silicon**, static trust cache i loadable trust caches są częścią łańcucha Secure Boot. Gdy **CodeDirectory hash** pliku Mach-O znajduje się w takim cache, AMFI może nadać mu **platform privilege** bez przeprowadzania dodatkowych kontroli autentyczności w momencie uruchamiania. Oznacza to również, że Apple może przypisać binaria platformy do konkretnej wersji systemu operacyjnego i uniemożliwić ponowne użycie starszych binariów podpisanych przez Apple w nowszych systemach.<sup>[[6]](#references)</sup>
+Pamięci podręczne zaufania to nie tylko koncepcja z systemu iOS. We współczesnym systemie macOS, szczególnie na **układach Apple silicon**, statyczna pamięć podręczna zaufania i ładowalne pamięci podręczne zaufania są częścią łańcucha bezpiecznego rozruchu. Gdy znajduje się tam **skrót CodeDirectory** pliku Mach-O, AMFI może przyznać mu **uprawnienia platformy** bez przeprowadzania dodatkowych kontroli autentyczności podczas uruchamiania. Oznacza to również, że Apple może przypisać pliki binarne platformy do konkretnej wersji systemu operacyjnego i uniemożliwić ponowne użycie starszych plików binarnych podpisanych przez Apple w nowszych systemach.<sup>[[6]](#references)</sup>
 
-W nowszych wydaniach macOS metadane trust cache są również powiązane z **launch constraints**, dlatego skopiowane aplikacje systemowe i binaria uruchamiane z niewłaściwego procesu nadrzędnego/lokalizacji mogą zostać odrzucone przez AMFI, nawet jeśli nadal są podpisane przez Apple. Szczegółowy workflow ekstrakcji i reverse engineeringu opisano w:
+W najnowszych wersjach systemu macOS metadane pamięci podręcznej zaufania są również powiązane z **ograniczeniami uruchamiania**, więc skopiowane aplikacje systemowe i pliki binarne uruchamiane z niewłaściwego procesu nadrzędnego lub lokalizacji mogą zostać odrzucone przez AMFI, nawet jeśli nadal są podpisane przez Apple. Szczegółowy opis procesu wyodrębniania i analizy wstecznej znajduje się w:
 
 {{#ref}}
 macos-launch-environment-constraints.md
 {{#endref}}
 
-W badaniach iOS i jailbreakingu nadal można spotkać tradycyjny model **loadable trust caches**, używany do tworzenia whitelisty dla binariów podpisanych ad-hoc.
+W badaniach nad systemami iOS i jailbreakiem nadal można spotkać tradycyjny model wykorzystujący **ładowalne pamięci podręczne zaufania** do dodawania do białej listy plików binarnych podpisanych ad hoc.
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
-- [1] [XNU — `security/mac_policy.h` (MACF policy ops AMFI registers, incl. `mpo_policy_syscall`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
-- [2] [XNU — `osfmk/kern/cs_blobs.h` (`CS_*` code-signing flags AMFI sets)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h)
-- [3] [XNU — `bsd/kern/ubc_subr.c` (code-signature blob parsing and validation)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/ubc_subr.c)
-- [4] [XNU — `bsd/sys/codesign.h` (`CS_OPS_*` operations and `CLEAR_LV_ENTITLEMENT`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
-- [5] [XNU — `bsd/kern/kern_proc.c` (`csops` / `CS_OPS_CLEAR_LV` handler)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
-- [6] [Apple Platform Security Guide — Trust caches](https://support.apple.com/guide/security/trust-caches-sec7d38fbf97/web)
+- [1] [XNU — `security/mac_policy.h` (operacje zasad MACF rejestrowane przez AMFI, w tym `mpo_policy_syscall`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
+- [2] [XNU — `osfmk/kern/cs_blobs.h` (ustawiane przez AMFI flagi podpisywania kodu `CS_*`)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h)
+- [3] [XNU — `bsd/kern/ubc_subr.c` (analizowanie i weryfikacja blobów podpisu kodu)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/ubc_subr.c)
+- [4] [XNU — `bsd/sys/codesign.h` (operacje `CS_OPS_*` i `CLEAR_LV_ENTITLEMENT`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
+- [5] [XNU — `bsd/kern/kern_proc.c` (obsługa `csops` / `CS_OPS_CLEAR_LV`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
+- [6] [Przewodnik Apple Platform Security — pamięci podręczne zaufania](https://support.apple.com/guide/security/trust-caches-sec7d38fbf97/web)
 
 {{#include ../../../banners/hacktricks-training.md}}

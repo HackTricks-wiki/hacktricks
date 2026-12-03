@@ -1,30 +1,35 @@
-# Skrypty Apple
+# <span class="translation-source-anchor" id="macos-apple-scripts"></span>Skrypty AppleScript w macOS
 
 {{#include ../../../../../banners/hacktricks-training.md}}
 
-## Skrypty Apple
+## <span class="translation-source-anchor" id="apple-scripts"></span>AppleScript
 
-AppleScript to język automatyzacji, który może wysyłać zdarzenia Apple do aplikacji obsługujących skrypty. Przy odpowiednich uprawnieniach malware może wstrzyknąć JavaScript do karty przeglądarki obsługującej skrypty lub użyć System Events/Accessibility do kliknięcia okna dialogowego z prośbą o przyznanie uprawnień. Apple Events i Accessibility to odrębne usługi TCC i zazwyczaj wymagają osobnych zgód użytkownika.<sup>[[3]](#references)</sup>
+AppleScript to język automatyzacji, który może wysyłać zdarzenia Apple do aplikacji obsługujących skrypty. Dzięki odpowiednim uprawnieniom złośliwe oprogramowanie może wstrzyknąć JavaScript do karty przeglądarki obsługującej skrypty lub użyć System Events/Accessibility, aby kliknąć okno dialogowe z prośbą o uprawnienia. Zdarzenia Apple i Dostępność to odrębne usługi TCC i na ogół wymagają osobnych zgód użytkownika.<sup>[[3]](#references)</sup>
+
 ```applescript
 tell window 1 of process "SecurityAgent"
-click button "Always Allow" of group 1
+     click button "Always Allow" of group 1
 end tell
 ```
+
 Repozytorium `abbeycode/AppleScripts` zawiera przykłady automatyzacji.<sup>[[7]](#references)</sup>\
-Więcej informacji o malware wykorzystującym applescripts znajdziesz [**tutaj**](https://www.sentinelone.com/blog/how-offensive-actors-use-applescript-for-attacking-macos/).<sup>[[3]](#references)</sup>
+Więcej informacji o złośliwym oprogramowaniu wykorzystującym AppleScript znajdziesz [**tutaj**](https://www.sentinelone.com/blog/how-offensive-actors-use-applescript-for-attacking-macos/).<sup>[[3]](#references)</sup>
 
-### Automatyzacja / osobliwości TCC
+### <span class="translation-source-anchor" id="automation--tcc-quirks"></span>Automatyzacja / niuanse TCC
 
-Zatwierdzenia Apple Events są **kierunkowe**: monit dotyczy pary **proces źródłowy -> proces docelowy**. Po kliknięciu przez użytkownika przycisku **Allow** przyszłe żądania z tego samego źródła do tego samego celu będą dozwolone do czasu zresetowania wpisu. Podczas testów jednokrotne przyznanie uprawnienia `Terminal -> Finder` lub `Terminal -> System Events` wystarczy, aby później ponownie wykorzystać to uprawnienie bez kolejnego wyskakującego okna.<sup>[[1]](#references)</sup>
+Zgody na zdarzenia Apple są **kierunkowe**: prośba dotyczy pary **proces źródłowy -> proces docelowy** . Gdy użytkownik kliknie **Pozwól**, kolejne żądania z tego samego źródła do tego samego celu będą dozwolone, dopóki wpis nie zostanie zresetowany. Podczas testów jednokrotne przyznanie uprawnienia `Terminal -> Finder` lub `Terminal -> System Events` wystarczy, aby móc korzystać z niego później bez kolejnego wyskakującego okna.<sup>[[1]](#references)</sup>
+
 ```bash
 # Remove previously granted Automation permissions from Terminal
 tccutil reset AppleEvents com.apple.Terminal
 ```
-Jest to szczególnie istotne, gdy **targetem** jest **Finder**, ponieważ Finder zawsze ma **Full Disk Access**, nawet jeśli nie pojawia się on w interfejsie FDA. Dlatego każdy host, który ma już Automation nad Finderem, może zostać użyty jako proxy AppleScript/JXA do uzyskiwania dostępu do plików chronionych przez TCC.<sup>[[1]](#references)</sup> Generyczne payloady Findera i System Events są już udokumentowane na [głównej stronie TCC](../README.md) oraz na [stronie Apple Events](../macos-apple-events.md).
 
-### Modern offensive tradecraft
+Jest to szczególnie istotne, gdy **celem** jest **Finder**, ponieważ Finder zawsze ma uprawnienie **Pełny dostęp do dysku** , nawet jeśli nie pojawia się ono w interfejsie FDA. Dlatego każdy host, który ma już uprawnienia Automatyzacji do Findera, może służyć jako proxy AppleScript/JXA do uzyskiwania dostępu do plików chronionych przez TCC.<sup>[[1]](#references)</sup> Ogólne ładunki Findera i System Events są już opisane na [głównej stronie TCC](../README.md) oraz na [stronie dotyczącej zdarzeń Apple](../macos-apple-events.md).
 
-`/usr/bin/osascript` to tylko najbardziej widoczny punkt wejścia. AppleScript i JXA mogą być również wykonywane z poziomu **binarnych Mach-O** za pośrednictwem **`NSAppleScript`** / **`OSAScript`**, co jest przydatne zarówno do evasion, jak i do działania wewnątrz hosta, który ma już interesujące uprawnienia TCC.<sup>[[2]](#references)</sup>
+### <span class="translation-source-anchor" id="modern-offensive-tradecraft"></span>Współczesne techniki działań ofensywnych
+
+`/usr/bin/osascript` to tylko najbardziej widoczny punkt wejścia. AppleScript i JXA można też uruchamiać z poziomu **plików binarnych Mach-O** za pośrednictwem **`NSAppleScript`** / **`OSAScript`**, co przydaje się zarówno do unikania wykrycia, jak i do działania wewnątrz hosta, który ma już interesujące uprawnienia TCC.<sup>[[2]](#references)</sup>
+
 ```bash
 osascript -l JavaScript <<'EOF'
 const app = Application.currentApplication();
@@ -32,29 +37,32 @@ app.includeStandardAdditions = true;
 app.doShellScript("id > /tmp/jxa_id");
 EOF
 ```
-Jeśli zbudujesz własny helper, który wysyła Apple Events bezpośrednio, nadanie mu **prawdziwej tożsamości aplikacji** znacznie zwiększa niezawodność testowania i operacji. W praktyce oznacza to osadzenie `Info.plist` z `CFBundleIdentifier` i `NSAppleEventsUsageDescription`, podpisanie pliku binarnego oraz przyznanie entitlementu `com.apple.security.automation.apple-events`. W przeciwnym razie monit Apple Events jest często przypisywany **nadrzędnemu hostowi** (na przykład `Terminal`), a wykonanie `NSAppleScript` po prostu kończy się mylącymi błędami `-1750` / `errOSASystemError`.<sup>[[2]](#references)</sup>
 
-AppleScripts można zapisywać w skompilowanej formie i zwykle dekompilować za pomocą `osadecompile`.
+Jeśli tworzysz niestandardowe narzędzie pomocnicze, które bezpośrednio wysyła zdarzenia Apple, nadanie mu **rzeczywistej tożsamości aplikacji** znacznie ułatwia testowanie i działanie. W praktyce oznacza to dołączenie pliku `Info.plist` zawierającego `CFBundleIdentifier` i `NSAppleEventsUsageDescription`, podpisanie pliku binarnego oraz przyznanie uprawnienia `com.apple.security.automation.apple-events`. W przeciwnym razie prośba o dostęp do zdarzeń Apple jest często przypisywana **procesowi nadrzędnemu** (na przykład `Terminal`) albo wykonanie `NSAppleScript` po prostu kończy się niepowodzeniem z mylącymi błędami `-1750` / `errOSASystemError`.<sup>[[2]](#references)</sup>
 
-Skrypty te można jednak również **eksportować jako „Tylko do odczytu”** (za pomocą opcji „Eksportuj...”):
+Skrypty AppleScript można zapisywać w postaci skompilowanej i zwykle dekompilować za pomocą `osadecompile`.
+
+Można je jednak również **wyeksportować jako „tylko do odczytu”** (za pomocą opcji „Eksportuj…”):
 
 <figure><img src="https://github.com/carlospolop/hacktricks/raw/master/images/image%20(556).png" alt=""><figcaption></figcaption></figure>
+
 ```
 file mal.scpt
 mal.scpt: AppleScript compiled
 ```
-W takim przypadku `osadecompile` odmawia odzyskania zwykłego kodu źródłowego, ale nadal można analizować bytecode i terminologię Apple Event.
 
-Badania SentinelOne dotyczące run-only opisują, jak odzyskać strukturę pomimo tego ograniczenia. `applescript-disassembler` i `aevt_decompile` pomagają analizować skompilowany skrypt oraz dane Apple Event.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
+W takim przypadku `osadecompile` odmawia odtworzenia zwykłego kodu źródłowego, ale nadal można analizować kod bajtowy i terminologię zdarzeń Apple.
+
+Badania SentinelOne dotyczące skryptów przeznaczonych wyłącznie do uruchamiania opisują, jak odtworzyć strukturę mimo tego ograniczenia. Narzędzia `applescript-disassembler` i `aevt_decompile` pomagają analizować skompilowany skrypt i dane zdarzeń Apple.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
-- [1] [Omijanie zabezpieczeń prywatności użytkownika macOS TCC przez przypadek i z premedytacją](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
-- [2] [Uruchamianie AppleScript w narzędziach CLI macOS: nieudokumentowane elementy](https://steipete.me/posts/2025/applescript-cli-macos-complete-guide)
-- [3] [Jak hakerzy wykorzystują AppleScript do atakowania macOS](https://www.sentinelone.com/blog/how-offensive-actors-use-applescript-for-attacking-macos/)
-- [4] [FADE DEAD | Przygody z analizą wsteczną złośliwych skryptów AppleScript typu run-only](https://labs.sentinelone.com/fade-dead-adventures-in-reversing-malicious-run-only-applescripts/)
+- [1] [Przypadkowe i celowe omijanie zabezpieczeń prywatności użytkownika TCC w macOS](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
+- [2] [Jak uruchomić AppleScript w narzędziach CLI systemu macOS: nieudokumentowane aspekty](https://steipete.me/posts/2025/applescript-cli-macos-complete-guide)
+- [3] [Jak cyberprzestępcy wykorzystują AppleScript do atakowania systemu macOS](https://www.sentinelone.com/blog/how-offensive-actors-use-applescript-for-attacking-macos/)
+- [4] [FADE DEAD | Przygody z analizą wsteczną złośliwych skryptów AppleScript działających tylko do odczytu](https://labs.sentinelone.com/fade-dead-adventures-in-reversing-malicious-run-only-applescripts/)
 - [5] [Jinmo/applescript-disassembler](https://github.com/Jinmo/applescript-disassembler)
 - [6] [SentineLabs/aevt_decompile](https://github.com/SentineLabs/aevt_decompile)
-- [7] [Przykłady AppleScripts firmy abbeycode](https://github.com/abbeycode/AppleScripts)
+- [7] [Przykłady skryptów AppleScript od abbeycode](https://github.com/abbeycode/AppleScripts)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
