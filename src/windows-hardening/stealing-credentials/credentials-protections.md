@@ -182,7 +182,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\MICROSOFT\WINDOWS NT\CURRENTVERSION\WINLO
 
 **表格来源：** [**文档**](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory)。<sup>[[11]](#references)</sup>
 
-| Windows Server 2003 初始发布版 | Windows Server 2003 SP1 及更高版本 | <p>Windows Server 2012，<br>Windows Server 2008 R2，<br>Windows Server 2008</p> | Windows Server 2016          |
+| Windows Server 2003 初始发布版 | Windows Server 2003 SP1 及更高版本 | `Windows Server 2012`<br>`Windows Server 2008 R2`<br>`Windows Server 2008` | Windows Server 2016          |
 | ----------------------- | ------------------------ | ----------------------------------------------------------------------------- | ---------------------------- |
 | 账户操作员       | 账户操作员        | 账户操作员                                                             | 账户操作员            |
 | 管理员           | 管理员            | 管理员                                                                 | 管理员                |
