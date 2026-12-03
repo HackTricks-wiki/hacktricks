@@ -77,6 +77,7 @@
     "src/generic-methodologies-and-resources/pentesting-wifi/open-wifi-opn.md": "0960f44145eb8fc11c698d413c62870573863903",
     "src/generic-methodologies-and-resources/pentesting-wifi/wep.md": "b2cb980d43b1430d29ce75af33904ef4bbb3af8d",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-direct-and-iot-provisioning.md": "f11f9e44bc0666417e3f73b01f8dc20c25c5ce37",
+    "src/generic-methodologies-and-resources/pentesting-wifi/wifi-dos-and-management-frame-attacks.md": "a9f31183a1f16686f62075a0cbd949fa169129d5",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-hardware-drivers-and-linux.md": "1847dbdf4b21610d5d2cf9bc493a606c4a5ac792",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-post-association-and-client-isolation-attacks.md": "3ca13dbec94e023d0837fee61de57551c9e77d19",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-privacy-tracking-and-side-channels.md": "235f205634c720495a78c9f50f1c9c6e5d434e52",
