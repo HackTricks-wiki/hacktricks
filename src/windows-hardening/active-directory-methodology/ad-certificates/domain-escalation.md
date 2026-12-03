@@ -411,7 +411,7 @@ Certipy v4.0.0 - by Oliver Lyak (ly4k)
 
 In addition to the classic ESC7 abuses (enabling EDITF attributes or approving pending requests), **Certify 2.0** revealed a brand-new primitive that only requires the *Manage Certificates* (a.k.a. **Certificate Manager / Officer**) role on the Enterprise CA.<sup>[[3]](#references)</sup>
 
-The `ICertAdmin::SetExtension` RPC method can be executed by any principal holding *Manage Certificates*.  While the method was traditionally used by legitimate CAs to update extensions on **pending** requests, an attacker can abuse it to **append a *non-default* certificate extension** (for example a custom *Certificate Issuance Policy* OID such as `1.1.1.1`) to a request that is waiting for approval.
+The `ICertAdmin::SetExtension` RPC method can be executed by any principal holding *Manage Certificates*.  While the method was traditionally used by legitimate CAs to update extensions on **pending** requests, an attacker can abuse it to **append a non-default certificate extension** (for example a custom Certificate Issuance Policy OID such as `1.1.1.1`) to a request that is waiting for approval.
 
 Because the targeted template does **not define a default value for that extension**, the CA will NOT overwrite the attacker-controlled value when the request is eventually issued.  The resulting certificate therefore contains an attacker-chosen extension that may:
 
@@ -434,7 +434,7 @@ In short, *Manage Certificates* – previously considered the “less powerful�
                      --request-id 1337 \
                      --set-extension "1.1.1.1=DER,10,01 01 00 00"  # fake issuance-policy OID
    ```
-   *If the template does not already define the *Certificate Issuance Policies* extension, the value above will be preserved after issuance.*
+   If the template does not already define the Certificate Issuance Policies extension, the value above is kept after issuance.
 
 3. **Issue the request** (if your role also has *Manage Certificates* approval rights) or wait for an operator to approve it.  Once issued, download the certificate:
    ```powershell

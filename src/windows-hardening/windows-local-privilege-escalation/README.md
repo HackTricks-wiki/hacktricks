@@ -2452,7 +2452,7 @@ DeleteFileW(L"C:\\Config.Msi::$INDEX_ALLOCATION");
 > Even though you're calling a *file* delete API, it **deletes the folder itself**.
 
 ### From Folder Contents Delete to SYSTEM EoP
-What if your primitive doesn’t allow you to delete arbitrary files/folders, but it **does allow deletion of the *contents* of an attacker-controlled folder**?
+What if your primitive doesn’t allow you to delete arbitrary files/folders, but it **does allow deletion of the contents of an attacker-controlled folder**?
 
 1. Step 1: Setup a bait folder and file
 - Create: `C:\temp\folder1`
