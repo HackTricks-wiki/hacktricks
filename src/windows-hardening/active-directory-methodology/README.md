@@ -39,7 +39,7 @@
 > [!WARNING]
 > Kerberos 通信通常**需要完全限定域名 (FQDN)**，以便客户端获取正确 SPN 的票证。通过 IP 地址访问计算机时，通常会回退到 NTLM，而不是 Kerberos。
 
-## <span class="translation-source-anchor" id="recon-active-directory-no-credssessions"></span>侦察 Active Directory（无凭据/会话）
+## <span class="translation-source-anchor" id="recon-active-directory无凭据会话"></span><span class="translation-source-anchor" id="recon-active-directory-no-credssessions"></span>侦察 Active Directory（无凭据/会话）
 
 如果你只能访问 AD 环境，但没有任何凭据/会话，可以尝试：
 
@@ -118,7 +118,7 @@ Get-GlobalAddressList -ExchHostname [ip] -UserName [domain]\[username] -Password
 >
 > 不过，你应该已经在此前执行的侦察步骤中获取了**公司员工的姓名**。利用姓名和姓氏，可以使用脚本 [**namemash.py**](https://gist.github.com/superkojiman/11076951)生成可能有效的用户名。
 
-### <span class="translation-source-anchor" id="netlogon-vulnerable-channel-allow-list-abuse-onelogon"></span>滥用 Netlogon 易受攻击通道的允许列表（Onelogon）
+### <span class="translation-source-anchor" id="netlogon-易受攻击通道允许列表滥用onelogon"></span><span class="translation-source-anchor" id="netlogon-vulnerable-channel-allow-list-abuse-onelogon"></span>滥用 Netlogon 易受攻击通道的允许列表（Onelogon）
 
 即使 DC 上的 **Zerologon** 漏洞已修补，明确列入允许列表的账户仍可能受到**旧版/存在漏洞的 Netlogon 安全通道行为**的影响。存在风险的配置是 GPO **`Domain controller: Allow vulnerable Netlogon secure channel connections`** 或与之对应的注册表值 **`HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters\VulnerableChannelAllowList`**。
 
@@ -184,7 +184,7 @@ password-spraying.md
 
 Active Directory 枚举可提供用户名、电子邮件标识符和命名模式、候选主机，以及可能被诱导进行身份验证的服务。利用这些背景信息，确定可行的 NTLM [**中继攻击**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack)以及进入 AD 环境的潜在路径。
 
-### <span class="translation-source-anchor" id="netexec-workspace-driven-recon--relay-posture-checks"></span>NetExec 工作区驱动的侦察与中继态势检查
+### <span class="translation-source-anchor" id="netexec-workspace-驱动的-recon-与-relay-状态检查"></span><span class="translation-source-anchor" id="netexec-workspace-driven-recon--relay-posture-checks"></span>NetExec 工作区驱动的侦察与中继态势检查
 
 - 使用 **`nxcdb` 工作区**按每次安全测试任务保存 AD 侦察状态：`workspace create <name>`会在 `~/.nxc/workspaces/<name>` 下生成各协议的 SQLite 数据库（smb/mssql/winrm/ldap 等）。使用 `proto smb|mssql|winrm` 切换视图，并使用 `creds` 列出收集到的凭据。完成后手动清除敏感数据：`rm -rf ~/.nxc/workspaces/<name>`。<sup>[[6]](#references)</sup>
 - 使用 **`netexec smb <cidr>`** 快速发现子网中的**域**、**操作系统版本**、**SMB 签名要求**和 **空身份验证**。显示 `(signing:False)` 的成员服务器**容易遭受中继攻击**，而 DC 通常要求启用签名。
@@ -217,7 +217,7 @@ netexec smb <dc> -u usernames -p passwords --no-bruteforce --continue-on-success
 ../ntlm/places-to-steal-ntlm-creds.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="hash-shucking--nt-candidate-attacks"></span>哈希抽取与 NT 候选攻击
+### <span class="translation-source-anchor" id="hash-shucking-与-nt-candidate-攻击"></span><span class="translation-source-anchor" id="hash-shucking--nt-candidate-attacks"></span>哈希抽取与 NT 候选攻击
 
 **哈希抽取**会将你已持有的每个 NT 哈希视为其他较慢格式的候选密码；这些格式的密钥材料直接由 NT 哈希派生。无需对 Kerberos RC4 票据、NetNTLM 挑战或缓存凭据中的长密码短语进行暴力破解，只需将 NT 哈希输入 Hashcat 的 NT 候选模式，即可验证密码是否重复使用，而不必获知明文。在域遭到入侵后，这种方法尤其有效，因为你可以收集数千个当前及历史 NT 哈希。<sup>[[5]](#references)</sup>
 
@@ -229,7 +229,7 @@ netexec smb <dc> -u usernames -p passwords --no-bruteforce --continue-on-success
 
 此技术**不适用于**密钥并非 NT 哈希的加密类型（例如 Kerberos etype 17/18 AES）。如果域强制仅使用 AES，就必须改用常规密码模式。
 
-#### <span class="translation-source-anchor" id="building-an-nt-hash-corpus"></span>构建 NT 哈希集
+#### <span class="translation-source-anchor" id="构建-nt-hash-集合"></span><span class="translation-source-anchor" id="building-an-nt-hash-corpus"></span>构建 NT 哈希集
 
 - **DCSync/NTDS** – 使用带历史记录选项的 `secretsdump.py`，尽可能获取最多的 NT 哈希（及其先前值）：
 
@@ -267,7 +267,7 @@ Notes:
 - 务必运行**最新版本的 Hashcat**（`git clone https://github.com/hashcat/hashcat && make install`），因为 31500/31600/35300/35400 模式是最近才推出的。<sup>[[7]](#references)</sup>
 - 目前没有适用于 AS-REQ 预身份验证的 NT 模式；而 AES etype（19600/19700）需要明文密码，因为其密钥是通过 PBKDF2 从 UTF-16LE 密码派生的，而非直接使用原始 NT 哈希。
 
-#### <span class="translation-source-anchor" id="example--kerberoast-rc4-mode-35300"></span>示例 – Kerberoast RC4（模式 35300）
+#### <span class="translation-source-anchor" id="示例--kerberoast-rc4-模式-35300"></span><span class="translation-source-anchor" id="example--kerberoast-rc4-mode-35300"></span>示例 – Kerberoast RC4（模式 35300）
 
 1. 使用低权限用户为目标 SPN 捕获 RC4 TGS（详情请参阅 Kerberoast 页面）：
 
@@ -351,7 +351,7 @@ kerberos-double-hop-problem.md
 
 > 虽然枚举这一节看起来篇幅不长，但它是整个过程中最重要的部分。访问这些链接（主要是 cmd、powershell、powerview 和 BloodHound 的链接），学习如何枚举域并不断练习，直到熟练掌握。在评估过程中，这是找到通往 DA 之路或判断无计可施的关键时刻。
 
-### <span class="translation-source-anchor" id="predictable-pre-created-computer-accounts---gmsa-password-access"></span>可预测的预创建计算机帐户 -> gMSA 密码访问
+### <span class="translation-source-anchor" id="可预测的预创建计算机账户---gmsa-密码访问"></span><span class="translation-source-anchor" id="predictable-pre-created-computer-accounts---gmsa-password-access"></span>可预测的预创建计算机帐户 -> gMSA 密码访问
 
 为旧式加入流程预先创建的计算机帐户可能会保留可预测的初始密码。NetExec 的 `pre2k` 模块会识别特征性的 `userAccountControl` 值 `4128`（`WORKSTATION_TRUST_ACCOUNT | PASSWD_NOTREQD`），并尝试使用小写计算机名称的前 14 个字符（不含末尾的 `$`）获取 Kerberos TGT。应将此 UAC 值视为候选对象筛选条件，而不要仅凭对象属于 **Pre-Windows 2000 Compatible Access** 组就断定其密码较弱。<sup>[[18]](#references)[[20]](#references)</sup>
 
@@ -420,7 +420,7 @@ kerberoast.md
 
 拥有域凭据或用户会话后，重新审视 NTLM [**中继攻击**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack)：经过身份验证的枚举和强制触发技术可以暴露在未认证侦察期间无法发现的中继路径。
 
-### <span class="translation-source-anchor" id="looks-for-creds-in-computer-shares--smb-shares"></span>在计算机共享中查找凭据 | SMB 共享
+### <span class="translation-source-anchor" id="在计算机共享--smb-共享中查找凭据"></span><span class="translation-source-anchor" id="looks-for-creds-in-computer-shares--smb-shares"></span>在计算机共享中查找凭据 | SMB 共享
 
 现在你已经有了一些基本凭据，应该检查是否能**找到** AD 内共享的任何**有价值的文件**。你可以手动查找，但这是一项非常枯燥、重复的工作（如果找到数百份需要检查的文档，情况就更糟了）。
 
@@ -444,11 +444,11 @@ kerberoast.md
 printnightmare.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="privilege-escalation-on-active-directory-with-privileged-credentialssession"></span>使用特权凭据/会话进行 Active Directory 权限提升
+## <span class="translation-source-anchor" id="使用特权凭据会话对-active-directory-进行权限提升"></span><span class="translation-source-anchor" id="privilege-escalation-on-active-directory-with-privileged-credentialssession"></span>使用特权凭据/会话进行 Active Directory 权限提升
 
 **对于以下技术，普通域用户权限并不足够；你需要一些特殊权限/凭据才能执行这些攻击。**
 
-### <span class="translation-source-anchor" id="hash-extraction"></span>哈希提取
+### <span class="translation-source-anchor" id="提取哈希"></span><span class="translation-source-anchor" id="hash-extraction"></span>哈希提取
 
 希望你已经通过 **攻陷某个本地管理员** 账户，利用了 [AsRepRoast](asreproast.md)、[密码喷洒](password-spraying.md)、[Kerberoast](kerberoast.md)、[Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)（包括中继）、[EvilSSDP](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md)、[本地提权](../windows-local-privilege-escalation/index.html)。\
 接下来， 是时候转储内存和本地存储中的所有哈希了。\
@@ -491,7 +491,7 @@ crackmapexec smb --local-auth 10.10.10.10/23 -u administrator -H 10298e182387f9c
 > [!WARNING]
 > 请注意，这种做法会产生大量**痕迹**，而 **LAPS** 可以**缓解**这一问题。
 
-### <span class="translation-source-anchor" id="mssql-abuse--trusted-links"></span>滥用 MSSQL 与受信任链接
+### <span class="translation-source-anchor" id="mssql-滥用与受信任链接"></span><span class="translation-source-anchor" id="mssql-abuse--trusted-links"></span>滥用 MSSQL 与受信任链接
 
 如果用户有权限**访问 MSSQL 实例**，就可能利用它在 MSSQL 主机上**执行命令**（前提是以 SA 身份运行）、**窃取** NetNTLM **哈希**，甚至发动**中继** **攻击**。\
 如果某个 MSSQL 实例通过数据库链接受到另一个实例的信任， 拥有该链接数据库权限的用户可能能够**利用这种信任关系，在另一个实例上执行查询**。这些信任关系可以串联起来，最终可能到达一个配置不当、允许用户执行命令的数据库。\
@@ -502,7 +502,7 @@ crackmapexec smb --local-auth 10.10.10.10/23 -u administrator -H 10298e182387f9c
 abusing-ad-mssql.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="it-assetdeployment-platforms-abuse"></span>滥用 IT 资产/部署平台
+### <span class="translation-source-anchor" id="it-资产部署平台滥用"></span><span class="translation-source-anchor" id="it-assetdeployment-platforms-abuse"></span>滥用 IT 资产/部署平台
 
 第三方资产盘点和部署套件往往会提供能够获取凭据和执行代码的强大途径。请参阅：
 
@@ -544,7 +544,7 @@ constrained-delegation.md
 resource-based-constrained-delegation.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="permissionsacls-abuse"></span>滥用权限/ACL
+### <span class="translation-source-anchor" id="权限acl-滥用"></span><span class="translation-source-anchor" id="permissionsacls-abuse"></span>滥用权限/ACL
 
 被攻陷的用户可能对某些域对象拥有**有用的权限**，这可能使你能够横向**移动**并**提升**权限。
 
@@ -553,7 +553,7 @@ resource-based-constrained-delegation.md
 acl-persistence-abuse/
 {{#endref}}
 
-### <span class="translation-source-anchor" id="printer-spooler-service-abuse"></span>滥用打印后台处理程序服务
+### <span class="translation-source-anchor" id="printer-spooler-服务滥用"></span><span class="translation-source-anchor" id="printer-spooler-service-abuse"></span>滥用打印后台处理程序服务
 
 发现域内有**后台处理程序服务正在侦听**，就可以加以**滥用**，以**获取新凭据**并**提升权限**。
 
@@ -562,7 +562,7 @@ acl-persistence-abuse/
 printers-spooler-service-abuse.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="third-party-sessions-abuse"></span>滥用第三方会话
+### <span class="translation-source-anchor" id="第三方会话滥用"></span><span class="translation-source-anchor" id="third-party-sessions-abuse"></span>滥用第三方会话
 
 如果**其他用户** **访问**这台**已被攻陷的**计算机，就有可能**从内存中获取凭据**，甚至**向他们的进程注入信标**来冒充他们。\
 通常，用户会通过 RDP 访问系统， 下面介绍如何对第三方 RDP 会话执行几种攻击：
@@ -592,7 +592,7 @@ laps.md
 ad-certificates/certificate-theft.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="certificate-templates-abuse"></span>滥用证书模板
+### <span class="translation-source-anchor" id="证书模板滥用"></span><span class="translation-source-anchor" id="certificate-templates-abuse"></span>滥用证书模板
 
 如果配置了**存在漏洞的模板**，就可以利用它们来提升权限：
 
@@ -601,9 +601,9 @@ ad-certificates/certificate-theft.md
 ad-certificates/domain-escalation.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="post-exploitation-with-high-privilege-account"></span>高权限账户的后渗透
+## <span class="translation-source-anchor" id="使用高权限账户进行-post-exploitation"></span><span class="translation-source-anchor" id="post-exploitation-with-high-privilege-account"></span>高权限账户的后渗透
 
-### <span class="translation-source-anchor" id="dumping-domain-credentials"></span>转储域凭据
+### <span class="translation-source-anchor" id="dump-domain-credentials"></span><span class="translation-source-anchor" id="dumping-domain-credentials"></span>转储域凭据
 
 获得 **域管理员** 甚至更好的 **企业管理员** 权限后，即可**转储** **域数据库**：_ntds.dit_。
 
@@ -613,7 +613,7 @@ ad-certificates/domain-escalation.md
 
 包含 `ntds.dit` 和 `SYSTEM` hive 的可读取备份档案，即使尚未解压，也应视为已暴露的目录材料。密码哈希已过期，并不意味着其他对象属性就是安全的：`description` 等字段中可能包含凭据或操作说明。先检查档案成员名称，并避免将解压后的数据库内容输出到常规枚举结果中。
 
-### <span class="translation-source-anchor" id="privesc-as-persistence"></span>将提权用于持久化
+### <span class="translation-source-anchor" id="将-privesc-用作-persistence"></span><span class="translation-source-anchor" id="privesc-as-persistence"></span>将提权用于持久化
 
 前面讨论的某些技术可以用于持久化。\
 例如，你可以：
@@ -877,7 +877,7 @@ nltest /server:dc.sub.domain.local /domain_trusts /all_trusts
 sid-history-injection.md
 {{#endref}}
 
-#### <span class="translation-source-anchor" id="exploit-writeable-configuration-nc"></span>利用可写的配置命名上下文
+#### <span class="translation-source-anchor" id="利用可写的-configuration-nc"></span><span class="translation-source-anchor" id="exploit-writeable-configuration-nc"></span>利用可写的配置命名上下文
 
 了解如何利用配置命名上下文 (NC) 至关重要。在 Active Directory (AD) 环境中，配置 NC 是整个林的配置数据中央存储库。这些数据会复制到林中的每个域控制器 (DC)，其中可写 DC 会保留一份可写的配置 NC 副本。要利用这一点，必须在 DC 上拥有 **SYSTEM 权限**，最好是在子域 DC 上。
 
@@ -919,7 +919,7 @@ ADCS ESC5 漏洞针对公钥基础设施 (PKI) 对象的控制权，利用该漏
 
 更多详情请参阅[借助 ESC5 从 DA 晋升为 EA](https://specterops.io/blog/2023/05/16/from-da-to-ea-with-esc5/)。<sup>[[15]](#references)</sup>在没有 ADCS 的情况下，攻击者也能够设置所需组件， 相关讨论请参阅[将子域管理员权限提升为企业管理员权限](https://www.pkisolutions.com/escalating-from-child-domains-admins-to-enterprise-admins-in-5-minutes-by-abusing-ad-cs-a-follow-up/)。<sup>[[16]](#references)</sup>
 
-### <span class="translation-source-anchor" id="external-forest-domain---one-way-inbound-or-bidirectional"></span>外部林域——单向（入站）或双向
+### <span class="translation-source-anchor" id="外部林域---单向入站或双向"></span><span class="translation-source-anchor" id="external-forest-domain---one-way-inbound-or-bidirectional"></span>外部林域——单向（入站）或双向
 
 ```bash
 Get-DomainTrust
@@ -939,7 +939,7 @@ WhenChanged     : 2/19/2021 10:50:56 PM
 external-forest-domain-oneway-inbound.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="external-forest-domain---one-way-outbound"></span>外部林域——单向（出站）
+### <span class="translation-source-anchor" id="外部林域---单向出站"></span><span class="translation-source-anchor" id="external-forest-domain---one-way-outbound"></span>外部林域——单向（出站）
 
 ```bash
 Get-DomainTrust -Domain current.local
@@ -972,7 +972,7 @@ external-forest-domain-one-way-outbound.md
 rdp-sessions-abuse.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="domain-trust-abuse-mitigation"></span>域信任滥用的缓解措施
+### <span class="translation-source-anchor" id="域信任滥用缓解措施"></span><span class="translation-source-anchor" id="domain-trust-abuse-mitigation"></span>域信任滥用的缓解措施
 
 ### <span class="translation-source-anchor" id="sid-filtering"></span>**SID 筛选：**
 
@@ -986,11 +986,11 @@ rdp-sessions-abuse.md
 
 [**更多关于 ired.team 中域信任的信息。**](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/child-domain-da-to-ea-in-parent-domain)<sup>[[3]](#references)</sup>
 
-## <span class="translation-source-anchor" id="ldap-based-ad-abuse-from-on-host-implants"></span>基于 LDAP 的 AD 滥用：从主机内植入体发起
+## <span class="translation-source-anchor" id="基于-ldap-的-ad-主机内植入体滥用"></span><span class="translation-source-anchor" id="ldap-based-ad-abuse-from-on-host-implants"></span>基于 LDAP 的 AD 滥用：从主机内植入体发起
 
 [LDAP BOF Collection](https://github.com/P0142/LDAP-Bof-Collection) 将 bloodyAD 风格的 LDAP 基元重新实现为 x64 Beacon 对象文件，可完全在主机内植入体（例如 Adaptix C2）中运行。操作人员使用 `git clone https://github.com/P0142/ldap-bof-collection.git && cd ldap-bof-collection && make` 编译该工具包，加载 `ldap.axs`，然后从 beacon 调用 `ldap <subcommand>`。所有流量都通过当前登录安全上下文经由 LDAP (389)（使用签名/密封）或 LDAPS (636)（自动信任证书）传输，因此无需 SOCKS 代理或磁盘痕迹。<sup>[[4]](#references)</sup>
 
-### <span class="translation-source-anchor" id="implant-side-ldap-enumeration"></span>植入体侧的 LDAP 枚举
+### <span class="translation-source-anchor" id="植入体端-ldap-枚举"></span><span class="translation-source-anchor" id="implant-side-ldap-enumeration"></span>植入体侧的 LDAP 枚举
 
 - `get-users`、`get-computers`、`get-groups`、`get-usergroups` 和 `get-groupmembers` 会将短名称/OU 路径解析为完整 DN，并转储相应对象。
 - `get-object`、`get-attribute` 和 `get-domaininfo` 会提取任意属性（包括安全描述符），以及从 `rootDSE` 获取林/域元数据。
@@ -1004,17 +1004,17 @@ ldap get-writable --detailed
 ldap get-acl "CN=Tier0,OU=Admins,DC=corp,DC=local"
 ```
 
-### <span class="translation-source-anchor" id="ldap-write-primitives-for-escalation--persistence"></span>用于权限提升和持久化的 LDAP 写入基元
+### <span class="translation-source-anchor" id="用于提权与持久化的-ldap-写入原语"></span><span class="translation-source-anchor" id="ldap-write-primitives-for-escalation--persistence"></span>用于权限提升和持久化的 LDAP 写入基元
 
 - 对象创建 BOF（`add-user`、`add-computer`、`add-group`、`add-ou`）可让操作人员在具有 OU 权限的任意位置创建新的主体或计算机帐户。找到写入属性的权限后，`add-groupmember`、`set-password`、`add-attribute` 和 `set-attribute` 可直接劫持目标。
 - 面向 ACL 的命令，例如 `add-ace`、`set-owner`、`add-genericall`、`add-genericwrite` 和 `add-dcsync`，可将对任意 AD 对象的 WriteDACL/WriteOwner 权限转化为重置密码、控制组成员身份、或获得 DCSync 复制权限，而不会留下 PowerShell/ADSI 痕迹。`remove-*` 对应命令可清理注入的 ACE。
 
-### <span class="translation-source-anchor" id="delegation-roasting-and-kerberos-abuse"></span>委派、烘焙攻击和 Kerberos 滥用
+### <span class="translation-source-anchor" id="委派roasting-与-kerberos-滥用"></span><span class="translation-source-anchor" id="delegation-roasting-and-kerberos-abuse"></span>委派、烘焙攻击和 Kerberos 滥用
 
 - `add-spn`/`set-spn` 可立即使被攻陷的用户成为 Kerberoast 攻击目标；`add-asreproastable`（切换 UAC 标志）可将其标记为 AS-REP 烘焙攻击目标，而无需触碰密码。
 - 委派宏（`add-delegation`、`set-delegation`、`add-constrained`、`add-unconstrained`、`add-rbcd`）可从 beacon 修改 `msDS-AllowedToDelegateTo`、UAC 标志或 `msDS-AllowedToActOnBehalfOfOtherIdentity`， 从而启用约束/非约束/RBCD 攻击路径，并免去使用远程 PowerShell 或 RSAT 的需要。
 
-### <span class="translation-source-anchor" id="sidhistory-injection-ou-relocation-and-attack-surface-shaping"></span>SID 历史注入、OU 迁移与攻击面塑造
+### <span class="translation-source-anchor" id="sidhistory-注入ou-迁移与攻击面塑造"></span><span class="translation-source-anchor" id="sidhistory-injection-ou-relocation-and-attack-surface-shaping"></span>SID 历史注入、OU 迁移与攻击面塑造
 
 - `add-sidhistory` 可将特权 SID 注入受控主体的 SID 历史记录中（参见 [SID 历史注入](sid-history-injection.md)），通过 LDAP/LDAPS 实现隐蔽的访问权限继承。
 - `move-object` 会更改计算机或用户的 DN/OU，使攻击者能先将资产纳入委派权限范围，再使用 `set-password`、`add-groupmember` 或 `add-spn`。有关移动权限和继承检查，请参阅 [OU 迁移与继承权限](acl-persistence-abuse/#moving-an-object-into-inherited-ou-permissions)。
