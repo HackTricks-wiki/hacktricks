@@ -75,6 +75,7 @@
     "src/generic-methodologies-and-resources/pentesting-wifi/evil-twin-rogue-ap-and-client-association-attacks.md": "a5ed07c17816c7fa96162c5457c5ac6dc2a80615",
     "src/generic-methodologies-and-resources/pentesting-wifi/modern-wifi-roaming-6ghz-and-mlo.md": "3b9ca57f67f252ff5b9a9a4da2f47c9d2c329b63",
     "src/generic-methodologies-and-resources/pentesting-wifi/open-wifi-opn.md": "0960f44145eb8fc11c698d413c62870573863903",
+    "src/generic-methodologies-and-resources/pentesting-wifi/wep.md": "b2cb980d43b1430d29ce75af33904ef4bbb3af8d",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-direct-and-iot-provisioning.md": "f11f9e44bc0666417e3f73b01f8dc20c25c5ce37",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-hardware-drivers-and-linux.md": "1847dbdf4b21610d5d2cf9bc493a606c4a5ac792",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-post-association-and-client-isolation-attacks.md": "3ca13dbec94e023d0837fee61de57551c9e77d19",
