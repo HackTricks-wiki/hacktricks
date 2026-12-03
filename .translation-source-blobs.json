@@ -25,6 +25,7 @@
     "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-sips-icc-profile.md": "b73761840da7b66fd299b016127e5da1c239ea5f",
     "src/binary-exploitation/arbitrary-write-2-exec/www2exec-.dtors-and-.fini_array.md": "2fdda88877a4e5121818e6852daa1a24de285712",
     "src/binary-exploitation/arbitrary-write-2-exec/www2exec-atexit.md": "87119692c92b43a5e696545ba478afd42893d537",
+    "src/binary-exploitation/basic-stack-binary-exploitation-methodology/elf-tricks.md": "8978325a4d04464a911525efea876b84f4b3914f",
     "src/binary-exploitation/common-binary-protections-and-bypasses/libc-protections.md": "136f88169915727eb28f04105a3f89c16312720c",
     "src/binary-exploitation/common-binary-protections-and-bypasses/relro.md": "aed808241edad03a824516460aea0c4be1e3e57a",
     "src/binary-exploitation/common-exploiting-problems.md": "4507c61f99b7d12e55d41bde9dabb230d516240d",
