@@ -461,6 +461,7 @@
     "src/network-services-pentesting/pentesting-smtp/README.md": "05114dea3c1f5ec54570bcaf93fd8bde2393aa4e",
     "src/network-services-pentesting/pentesting-smtp/smtp-smuggling.md": "64b17e5c80cb118b42833bd1c4342e08ac72607f",
     "src/network-services-pentesting/pentesting-snmp/cisco-snmp.md": "d67fcbd7f61f26dfd2108b9c8c514ffb7bc40e9d",
+    "src/network-services-pentesting/pentesting-ssh.md": "cf8824a23081353c444ac40754d1f1b292ac9238",
     "src/network-services-pentesting/pentesting-telnet.md": "0c22c85304124265da5d06b0a1964ba538a0c21b",
     "src/network-services-pentesting/pentesting-vnc.md": "6a7a961268fd6a5c7a3698562449a5388acd8a8c",
     "src/network-services-pentesting/pentesting-voip/README.md": "c3b7f2e4106199337e5781ec5c1b2064ad93889a",
