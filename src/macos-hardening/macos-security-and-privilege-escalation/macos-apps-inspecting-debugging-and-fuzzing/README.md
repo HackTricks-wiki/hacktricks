@@ -46,7 +46,7 @@ disarm -e "code signature" /bin/ps # Extract code signature of a binary
 ```
 
 
-### Codesign / ldid
+### <span class="translation-source-anchor" id="codesign--ldid"></span>Kod imzalama / ldid
 
 > [!TIP]
 > **`Codesign`** **macOS** 'te bulunabilirken **`ldid`** **iOS**'ta bulunabilir.
@@ -238,7 +238,7 @@ macOS, süreçler hakkında bilgi sağlayan bazı ilgi çekici API'ler sunar:
 
 **Stackshot alma** , çalışan tüm iş parçacıklarının çağrı yığınları da dahil olmak üzere süreçlerin durumunu yakalamak için kullanılan bir tekniktir. Bu, özellikle hata ayıklama, performans analizi ve sistemin belirli bir andaki davranışını anlamak için kullanışlıdır. iOS ve macOS'te stackshot alma, **`sample`** ve **`spindump`** gibi çeşitli araç ve yöntemlerle gerçekleştirilebilir.
 
-### Sysdiagnose
+### <span class="translation-source-anchor" id="sysdiagnose"></span>Sistem tanılama
 
 Bu araç (`/usr/bini/ysdiagnose`), `ps`, `zprint` gibi onlarca farklı komut çalıştırarak bilgisayarınızdan çok sayıda bilgi toplar...
 
@@ -518,29 +518,29 @@ settings set target.x86-disassembly-flavor intel
 <table data-header-hidden>
 <thead><tr><th width="225"></th><th></th></tr></thead>
 <tbody>
-<tr><td><strong>(lldb) Command</strong></td><td><strong>Description</strong></td></tr>
-<tr><td><strong><code>run (r)</code></strong></td><td>Start execution, which will continue until a breakpoint is hit or the process terminates.</td></tr>
-<tr><td><strong><code>process launch --stop-at-entry</code></strong></td><td>Start execution and stop at the entry point.</td></tr>
-<tr><td><strong><code>continue (c)</code></strong></td><td>Continue execution of the debugged process.</td></tr>
-<tr><td><strong><code>nexti (n / ni)</code></strong></td><td>Execute the next instruction. This command skips over function calls.</td></tr>
-<tr><td><strong><code>stepi (s / si)</code></strong></td><td>Execute the next instruction. Unlike the <code>nexti</code> command, this command steps into function calls.</td></tr>
-<tr><td><strong><code>finish (f)</code></strong></td><td>Execute the remaining instructions in the current function (frame), return, and halt.</td></tr>
-<tr><td><strong><code>control + c</code></strong></td><td>Pause execution. If the process has been run (<code>r</code>) or continued (<code>c</code>), this causes it to halt wherever it is currently executing.</td></tr>
+<tr><td><strong>(lldb) Komut</strong></td><td><strong>Açıklama</strong></td></tr>
+<tr><td><strong><code>run (r)</code></strong></td><td>Yürütmeyi başlatır; bir kesme noktasına ulaşılana veya işlem sonlanana kadar devam eder.</td></tr>
+<tr><td><strong><code>process launch --stop-at-entry</code></strong></td><td>Yürütmeyi başlatır ve giriş noktasında durur.</td></tr>
+<tr><td><strong><code>continue (c)</code></strong></td><td>Hata ayıklanan işlemin yürütülmesine devam eder.</td></tr>
+<tr><td><strong><code>nexti (n / ni)</code></strong></td><td>Sonraki yönergeyi yürütür. Bu komut, işlev çağrılarının üzerinden atlar.</td></tr>
+<tr><td><strong><code>stepi (s / si)</code></strong></td><td>Sonraki yönergeyi yürütür. <code>nexti</code> komutundan farklı olarak bu komut, işlev çağrılarının içine adım atar.</td></tr>
+<tr><td><strong><code>finish (f)</code></strong></td><td>Geçerli işlevdeki (çerçevedeki) kalan yönergeleri yürütür, işlevden döner ve durur.</td></tr>
+<tr><td><strong><code>control + c</code></strong></td><td>Yürütmeyi duraklatır. İşlem çalıştırılmışsa (<code>r</code>) veya devam ettirilmişse (<code>c</code>), yürütülmekte olduğu yerde durmasını sağlar.</td></tr>
 <tr><td><strong><code>breakpoint (b)</code></strong></td><td>
-<p><code>b main</code> # Any function called main</p>
-<p><code>b &lt;binname&gt;`main</code> # Main function of the binary</p>
-<p><code>b set -n main --shlib &lt;lib_name&gt;</code> # Main function of the indicated binary</p>
-<p><code>breakpoint set -r '\[NSFileManager .*\]$'</code> # Any NSFileManager method</p>
+<p><code>b main</code> # main adlı herhangi bir işlev</p>
+<p><code>b &lt;binname&gt;`main</code> # İkili dosyanın ana işlevi</p>
+<p><code>b set -n main --shlib &lt;lib_name&gt;</code> # Belirtilen ikili dosyanın ana işlevi</p>
+<p><code>breakpoint set -r '\[NSFileManager .*\]$'</code> # Herhangi bir NSFileManager yöntemi</p>
 <p><code>breakpoint set -r '\[NSFileManager contentsOfDirectoryAtPath:.*\]$'</code></p>
-<p><code>break set -r . -s libobjc.A.dylib</code> # Break in all functions of that library</p>
+<p><code>break set -r . -s libobjc.A.dylib</code> # Bu kitaplığın tüm işlevlerinde dur</p>
 <p><code>b -a 0x0000000100004bd9</code></p>
-<p><code>br l</code> # Breakpoint list</p>
-<p><code>br e/dis &lt;num&gt;</code> # Enable/disable breakpoint</p>
+<p><code>br l</code> # Kesme noktası listesi</p>
+<p><code>br e/dis &lt;num&gt;</code> # Kesme noktasını etkinleştir/devre dışı bırak kesme noktası</p>
 <p><code>breakpoint delete &lt;num&gt;</code></p>
 </td></tr>
 <tr><td><strong><code>help</code></strong></td><td>
-<p><code>help breakpoint</code> # Get help for the breakpoint command</p>
-<p><code>help memory write</code> # Get help for writing to memory</p>
+<p><code>help breakpoint</code> # Kesme noktası komutu için yardım al</p>
+<p><code>help memory write</code> # Belleğe yazma hakkında yardım al</p>
 </td></tr>
 <tr><td><strong><code>reg</code></strong></td><td>
 <p><code>reg read</code></p>
@@ -548,35 +548,35 @@ settings set target.x86-disassembly-flavor intel
 <p><code>reg read $rax --format &lt;<a href="https://lldb.llvm.org/use/variable.html#type-format">format</a>&gt;</code></p>
 <p><code>reg write $rip 0x100035cc0</code></p>
 </td></tr>
-<tr><td><strong><code>x/s &lt;register/memory address&gt;</code></strong></td><td>Display memory as a null-terminated string.</td></tr>
-<tr><td><strong><code>x/i &lt;register/memory address&gt;</code></strong></td><td>Display memory as an assembly instruction.</td></tr>
-<tr><td><strong><code>x/b &lt;register/memory address&gt;</code></strong></td><td>Display memory as a byte.</td></tr>
+<tr><td><strong><code>x/s &lt;register/memory address&gt;</code></strong></td><td>Belleği, null karakteriyle sonlanan bir dize olarak görüntüler.</td></tr>
+<tr><td><strong><code>x/i &lt;register/memory address&gt;</code></strong></td><td>Belleği bir derleme yönergesi olarak görüntüler.</td></tr>
+<tr><td><strong><code>x/b &lt;register/memory address&gt;</code></strong></td><td>Belleği bayt olarak görüntüler.</td></tr>
 <tr><td><strong><code>print object (po)</code></strong></td><td>
-<p>This prints the object referenced by the parameter.</p>
+<p>Bu, parametrenin başvurduğu nesneyi yazdırır.</p>
 <p><code>po $raw</code></p>
 <p><code>{</code></p>
 <p><code>dnsChanger = {</code></p>
 <p><code>"affiliate" = "";</code></p>
 <p><code>"blacklist_dns" = ();</code></p>
-<p>Most Apple Objective-C APIs or methods return objects and should therefore be displayed with the “print object” (<code>po</code>) command. If <code>po</code> does not produce meaningful output, use <code>x/b</code>.</p>
+<p>Çoğu Apple Objective-C API'leri veya yöntemleri nesne döndürür ve bu nedenle “nesneyi yazdır” (<code>po</code>) komutuyla görüntülenmelidir. <code>po</code> anlamlı bir çıktı üretmiyorsa <code>x/b</code> kullanın.</p>
 </td></tr>
 <tr><td><strong><code>memory</code></strong></td><td>
 <code>memory read 0x000....</code><br>
 <code>memory read $x0+0xf2a</code><br>
-<code>memory write 0x100600000 -s 4 0x41414141</code> # Write AAAA at that address<br>
-<code>memory write -f s $rip+0x11f+7 "AAAA"</code> # Write AAAA at the address
+<code>memory write 0x100600000 -s 4 0x41414141</code> # Bu adrese AAAA yaz<br>
+<code>memory write -f s $rip+0x11f+7 "AAAA"</code> # Adrese AAAA yaz
 </td></tr>
 <tr><td><strong><code>disassembly</code></strong></td><td>
-<p><code>dis</code> # Disassemble the current function</p>
-<p><code>dis -n &lt;funcname&gt;</code> # Disassemble a function</p>
-<p><code>dis -n &lt;funcname&gt; -b &lt;basename&gt;</code> # Disassemble a function<br>
-<code>dis -c 6</code> # Disassemble six lines<br>
-<code>dis -c 0x100003764 -e 0x100003768</code> # Disassemble from one address to the other<br>
-<code>dis -p -c 4</code> # Start disassembling at the current address</p>
+<p><code>dis</code> # Geçerli işlevi çözümle</p>
+<p><code>dis -n &lt;funcname&gt;</code> # Bir işlevi çözümle</p>
+<p><code>dis -n &lt;funcname&gt; -b &lt;basename&gt;</code> # Bir işlevi<br>
+<code>dis -c 6</code> # Altı satırı çözümle<br>
+<code>dis -c 0x100003764 -e 0x100003768</code> # Bir adresten diğerine kadar çözümle<br>
+<code>dis -p -c 4</code> # Geçerli adreste çözümlemeye başla</p>
 </td></tr>
-<tr><td><strong><code>parray</code></strong></td><td><code>parray 3 (char **)$x1</code> # Inspect an array of three components in the <code>x1</code> register</td></tr>
-<tr><td><strong><code>image dump sections</code></strong></td><td>Print a map of the current process memory.</td></tr>
-<tr><td><strong><code>image dump symtab &lt;library&gt;</code></strong></td><td><code>image dump symtab CoreNLP</code> # Get the address of every symbol from CoreNLP</td></tr>
+<tr><td><strong><code>parray</code></strong></td><td><code>parray 3 (char **)$x1</code> # <code>x1</code> kaydındaki üç bileşenli bir diziyi incele</td></tr>
+<tr><td><strong><code>image dump sections</code></strong></td><td>Geçerli işlemin belleğinin haritasını yazdırın.</td></tr>
+<tr><td><strong><code>image dump symtab &lt;library&gt;</code></strong></td><td><code>image dump symtab CoreNLP</code> # CoreNLP'deki her simgenin adresini alın</td></tr>
 </tbody>
 </table>
 
@@ -633,7 +633,7 @@ tbnz w8, #0, child_continuation
 
 Bu durumlarda çekirdek dökümleri `kern.corefile` sysctl ayarına göre oluşturulur ve genellikle `/cores/core/.%P` konumunda saklanır.
 
-## Fuzzing
+## <span class="translation-source-anchor" id="fuzzing"></span>Fuzz testi
 
 ### [ReportCrash](https://ss64.com/osx/reportcrash.html)
 
@@ -665,7 +665,7 @@ macOS'te fuzzing yaparken Mac'in uykuya geçmesini önleyin:
 
 Bir SSH bağlantısı üzerinden fuzzing yapıyorsanız oturumun zaman aşımına uğramayacağından emin olmanız önemlidir. Bu nedenle sshd_config dosyasını şu şekilde değiştirin:
 
-- TCPKeepAlive Yes
+- TCPKeepAlive Evet
 - ClientAliveInterval 0
 - ClientAliveCountMax 0
 
