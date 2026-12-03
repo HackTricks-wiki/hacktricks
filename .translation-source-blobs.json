@@ -117,6 +117,7 @@
     "src/linux-hardening/containers-namespaces/container-security/protections/namespaces/uts-namespace.md": "4297bd3ecec2c4f6450f9c6b70953815889d0d46",
     "src/linux-hardening/containers-namespaces/container-security/protections/no-new-privileges.md": "c9ffa2fafd1fa8003ea1b8b606beff783cd19857",
     "src/linux-hardening/containers-namespaces/container-security/protections/read-only-paths.md": "60871eb6f38ac490c8a54c9df9542ece4578273b",
+    "src/linux-hardening/containers-namespaces/container-security/protections/seccomp.md": "2c6b10bac65b1c8cbf98303fe6a400f8c67490ca",
     "src/linux-hardening/containers-namespaces/container-security/protections/selinux.md": "73417a3517a1e0747b96622982e0b02ecfe86670",
     "src/linux-hardening/containers-namespaces/container-security/runtime-api-and-daemon-exposure.md": "ab51965a434ccefb5e0fcad86aa9c96cc6fd9cf8",
     "src/linux-hardening/containers-namespaces/container-security/runtimes-and-engines.md": "85de53076c4103b54fb6ba74240985f777024d81",
