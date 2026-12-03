@@ -23,6 +23,7 @@
     "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-__malloc_hook.md": "189b305df5d2c83fd97d4e97555810afd4313df0",
     "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-__printf_arginfo_table.md": "d0699b689242e2bb095539d09f8a22432c3b383a",
     "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-sips-icc-profile.md": "b73761840da7b66fd299b016127e5da1c239ea5f",
+    "src/binary-exploitation/arbitrary-write-2-exec/www2exec-.dtors-and-.fini_array.md": "2fdda88877a4e5121818e6852daa1a24de285712",
     "src/binary-exploitation/arbitrary-write-2-exec/www2exec-atexit.md": "87119692c92b43a5e696545ba478afd42893d537",
     "src/binary-exploitation/common-binary-protections-and-bypasses/libc-protections.md": "136f88169915727eb28f04105a3f89c16312720c",
     "src/binary-exploitation/common-binary-protections-and-bypasses/relro.md": "aed808241edad03a824516460aea0c4be1e3e57a",
