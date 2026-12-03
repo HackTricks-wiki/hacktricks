@@ -146,8 +146,8 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 112c3d750a924adb935f98159cd9bd5335031b01
-  SEGMENT_CANARY_REF: 112c3d750a924adb935f98159cd9bd5335031b01
+  SHARED_TRANSLATOR_REF: 26ca4e7c595ba76140a3543227112c3207d6f677
+  SEGMENT_CANARY_REF: 26ca4e7c595ba76140a3543227112c3207d6f677
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -207,7 +207,7 @@ jobs:
           python -m pip install --disable-pip-version-check py3langid==0.4.0 markdown-it-py==4.3.0 mdit-py-plugins==0.6.1 regex==2026.11.25
           shared_url="https://raw.githubusercontent.com/HackTricks-wiki/hacktricks-cloud/$SHARED_TRANSLATOR_REF/scripts"
           workdir=$(mktemp -d)
-          for script in translator translation_backlog translation_quality compare_and_fix_refs \
+          for script in translator segment_translator translation_backlog translation_quality compare_and_fix_refs \
               check_translation_source \
               test_translator_directives test_translator_batch test_translator_code_blocks test_translator_tokenizers \
               test_translation_backlog test_translation_source audit_translation_editions test_translation_editions; do
