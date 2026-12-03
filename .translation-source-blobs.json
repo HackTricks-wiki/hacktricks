@@ -280,6 +280,7 @@
     "src/pentesting-web/web-tool-wfuzz.md": "dc63aae6bb17136a1790976f5776f7ca64f3e3c3",
     "src/pentesting-web/web-vulnerabilities-methodology.md": "3ed2e5eec4aa89c5657d784244608070b10ab2f2",
     "src/pentesting-web/websocket-attacks.md": "ced3b2c5878db083283095d54ebdb6d4ebc74e0f",
+    "src/pentesting-web/xs-search/css-injection/README.md": "078ee67786640c4b491e97b41d032e74bc233236",
     "src/pentesting-web/xslt-server-side-injection-extensible-stylesheet-language-transformations.md": "da52bb0de922d903f21248a7e54fa5334cd94f8e",
     "src/pentesting-web/xss-cross-site-scripting/dom-clobbering.md": "4669b26533ead121d3d823f83d01b2e31f05bcab",
     "src/pentesting-web/xss-cross-site-scripting/iframes-in-xss-and-csp.md": "bc33fd9d197fd66fec2a3cc5653a47125ed33030",
