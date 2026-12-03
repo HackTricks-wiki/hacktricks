@@ -454,6 +454,9 @@ jobs:
       SOURCE_REF: ${{ needs.select-languages.outputs.source_ref }}
       LANGUAGE: ${{ matrix.language }}
       BRANCH:   ${{ matrix.branch }}
+      TRANSLATOR_MODE: segment
+      TRANSLATION_MEMORY_FILE: /tmp/translation-memory.jsonl.gz
+      TRANSLATION_COST_LOG: /tmp/translation-costs.jsonl
 
     steps:
       - name: Checkout code
@@ -488,7 +491,7 @@ jobs:
           cp .github/build_compact_search_index.py /tmp/build_compact_search_index.py
           cp theme/ht_searcher.js /tmp/ht_searcher.js
           shared_url="https://raw.githubusercontent.com/HackTricks-wiki/hacktricks-cloud/$SHARED_TRANSLATOR_REF/scripts"
-          for script in translator translation_backlog translation_quality get_and_save_refs compare_and_fix_refs; do
+          for script in translator segment_translator translation_backlog translation_quality get_and_save_refs compare_and_fix_refs; do
             wget -4 -nv --tries=5 --waitretry=2 --timeout=30 -O "/tmp/$script.py" "$shared_url/$script.py"
           done
           wget -4 -nv --tries=5 --waitretry=2 --timeout=30 -O /tmp/push_branch_with_retry.sh "$shared_url/push_branch_with_retry.sh"
@@ -546,6 +549,23 @@ jobs:
             exit 0
           fi
           python /tmp/compare_and_fix_refs.py --report-only --files-unmatched-paths /tmp/ref-mismatches.txt
+
+      - name: Configure AWS credentials for translation memory
+        if: ${{ !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only && !inputs.publish_reviewed && !inputs.repair_markup_only }}
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Restore per-language translation memory
+        if: ${{ !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only && !inputs.publish_reviewed && !inputs.repair_markup_only }}
+        shell: bash
+        run: |
+          if aws s3 cp "s3://hacktricks-wiki/_translation-memory/${BRANCH}.jsonl.gz" "$TRANSLATION_MEMORY_FILE" --only-show-errors; then
+            echo "Restored ${BRANCH} translation memory"
+          else
+            echo "Translation memory unavailable for ${BRANCH}; starting without cached leaves"
+          fi
 
       - name: Restore validated translation drafts
         id: translation-drafts
@@ -639,6 +659,10 @@ jobs:
           batches=(/tmp/translation-batch-*)
           last_batch="${batches[${#batches[@]}-1]}"
           for batch in "${batches[@]}"; do
+            prune_memory=0
+            if [[ "$RETRY_ONLY" != true && -z "$INPUT_FILES" && "$batch" == "${batches[0]}" ]]; then
+              prune_memory=1
+            fi
             options=()
             if [[ "$CACHE_TRANSLATION_DRAFTS" == true ]]; then
               options+=(--draft-dir "$RUNNER_TEMP/translation-drafts")
@@ -652,8 +676,8 @@ jobs:
               options+=(--keep-removed)
             fi
             git checkout --detach "$SOURCE_REF"
-            if python /tmp/translator.py \
-              --language "$LANGUAGE" --branch "$BRANCH" --api-key "$OPENAI_API_KEY" \
+            if TRANSLATION_MEMORY_PRUNE="$prune_memory" python /tmp/translator.py \
+              --language "$LANGUAGE" --branch "$BRANCH" --api-key "$OPENAI_API_KEY" --model gpt-6-luna \
               --source-ref "$SOURCE_REF" --initial-source-ref "$INITIAL_SOURCE_REF" \
               --record-source --file-list "$batch" --threads 3 "${options[@]}"; then
               if [[ "$RETRY_ONLY" == true ]]; then
@@ -739,6 +763,41 @@ jobs:
           cp /tmp/discount.css ./book/discount.css
           cp /tmp/discount.css ./book/theme/discount.css
           cp /tmp/ht_searcher.js ./book/theme/ht_searcher.js
+
+      - name: Save per-language translation memory
+        if: ${{ always() && !cancelled() && !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only && !inputs.publish_reviewed && !inputs.repair_markup_only }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          if [[ -s "$TRANSLATION_MEMORY_FILE" ]]; then
+            aws s3 cp "$TRANSLATION_MEMORY_FILE" "s3://hacktricks-wiki/_translation-memory/${BRANCH}.jsonl.gz" --only-show-errors
+          fi
+
+      - name: Upload per-page translation costs
+        if: ${{ always() && !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: translation-costs-${{ matrix.branch }}
+          path: /tmp/translation-costs.jsonl
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Summarize translation batch cost
+        if: ${{ always() && !cancelled() }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          path = Path(os.environ["TRANSLATION_COST_LOG"])
+          rows = [json.loads(line) for line in path.read_text().splitlines()] if path.is_file() else []
+          total = sum(row.get("estimated_usd", 0) for row in rows)
+          summary = f"{os.environ['BRANCH']}: {len(rows)} pages attempted, {sum(row['success'] for row in rows)} passed, estimated Luna cost ${total:.6f}"
+          print(summary)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as report:
+              report.write(summary + "\n")
+          PY
       
       - name: Push search index to hacktricks-searchindex repo
         if: ${{ !inputs.retry_only && !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
