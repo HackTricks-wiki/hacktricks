@@ -24,7 +24,7 @@ asd
 
 ### <span class="translation-source-anchor" id="tcc-clickjacking"></span>TCC 点击劫持
 
-可以**在 TCC 提示窗口上方放置另一个窗口**，让用户在毫无察觉的情况下**接受**提示。你可以在 [**TCC-ClickJacking**](https://github.com/breakpointHQ/TCC-ClickJacking)中找到概念验证。<sup>[[18]](#references)</sup>
+可以**在 TCC 提示窗口上覆盖另一个窗口**，让用户在没有察觉的情况下**接受**。你可以在[TCC-ClickJacking](https://github.com/breakpointHQ/TCC-ClickJacking)中找到一个概念验证（PoC）。<sup>[[18]](#references)</sup>
 
 <figure><img src="broken-reference" alt=""><figcaption><p><a href="https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg">https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg</a></p></figcaption></figure>
 

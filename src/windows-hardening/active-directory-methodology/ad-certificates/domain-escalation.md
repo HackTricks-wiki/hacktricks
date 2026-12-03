@@ -81,7 +81,7 @@ certipy auth -pfx 'administrator.pfx' -username 'administrator' -domain 'corp.lo
 
 第二种滥用场景是第一种场景的变体：
 
-1. 企业 CA 授予低权限用户证书注册权限。
+1. 企业 CA 向低权限用户授予了申请权限。
 2. 已禁用经理审批要求。
 3. 未要求授权签名。
 4. 证书模板上过于宽松的安全描述符向低权限用户授予了证书注册权限。
@@ -411,7 +411,7 @@ Certipy v4.0.0 - by Oliver Lyak (ly4k)
 
 除了经典的 ESC7 滥用方式（启用 EDITF 属性或批准待处理的申请）之外，**Certify 2.0** 还揭示了一种全新的原语，只需在企业 CA 上拥有 *Manage Certificates*（又称 **Certificate Manager / Officer**）角色即可。<sup>[[3]](#references)</sup>
 
-任何拥有 *Manage Certificates* 权限的主体都可以调用 `ICertAdmin::SetExtension` RPC 方法。虽然过去合法 CA 通常使用此方法更新**待处理**申请上的扩展， 但攻击者可以滥用它，向正在等待审批的申请**追加*非默认*证书扩展**（例如自定义的 *Certificate Issuance Policy* OID，如 `1.1.1.1`）。
+任何拥有 *Manage Certificates* 权限的主体都可以调用 `ICertAdmin::SetExtension` RPC 方法。虽然传统上，合法 CA 会使用此方法更新**待处理**请求中的扩展， 但攻击者可以滥用此方法，向等待审批的请求中**追加非默认证书扩展**（例如自定义的证书签发策略 OID，如 `1.1.1.1`）。
 
 由于目标模板**未为该扩展定义默认值**，因此申请最终获批签发时，CA 不会覆盖攻击者控制的值。由此生成的证书便包含攻击者指定的扩展，可用于：
 
@@ -434,7 +434,7 @@ Certipy v4.0.0 - by Oliver Lyak (ly4k)
                      --request-id 1337 \
                      --set-extension "1.1.1.1=DER,10,01 01 00 00"  # fake issuance-policy OID
    ```
-   *如果模板尚未定义 *Certificate Issuance Policies* 扩展，那么签发后，上述值将会保留。*
+   如果模板尚未定义证书签发策略扩展，则签发后会保留上述值。
 
 3. **签发该申请**（如果你的角色还拥有 *Manage Certificates* 审批权限），或者等待操作员批准。签发后，下载证书：
    ```powershell
@@ -856,7 +856,7 @@ ESC14 针对 Active Directory (AD) 中的**显式证书映射**，具体来说�
 - **历史性/有条件的前提条件**：目标在 `altSecurityIdentities` 中配置了弱 X509RFC822 映射，攻击者可以编辑证书申请者的 `mail` 属性， 并且适用的证书模板会将该电子邮件地址包含在客户端身份验证证书中，且不存在冲突的 SID 绑定。身份验证还要求环境仍接受弱映射；完全强制模式会拒绝仅有弱映射的证书。仅拥有 `mail` 属性的写入权限只是一个线索。
 #### <span class="translation-source-anchor" id="scenario-c-target-has-x509issuersubject-mapping"></span>场景 C：目标具有 X509IssuerSubject 映射
 
-- **前提条件**：目标在 `altSecurityIdentities` 中配置了弱 X509IssuerSubject 显式映射。攻击者可以在受害者主体上设置 `cn` 或 `dNSHostName` 属性，使其与目标 X509IssuerSubject 映射中的主题相匹配。然后，攻击者可以以受害者身份申请证书，并使用该证书以目标身份进行身份验证。
+- **前提条件**：目标在 `altSecurityIdentities` 中配置了弱 X509IssuerSubject 显式映射。攻击者可以在受害者主体上设置 `cn` 或 `dNSHostName` 属性，使其与目标 X509IssuerSubject 映射中的主题相匹配。随后，攻击者可以冒充受害者申请证书，并使用该证书以目标身份进行身份验证。
 #### <span class="translation-source-anchor" id="scenario-d-target-has-x509subjectonly-mapping"></span>场景 D：目标具有 X509SubjectOnly 映射
 
 - **前提条件**：目标在 `altSecurityIdentities` 中配置了较弱的 X509SubjectOnly 显式映射。攻击者可以设置受害者主体的 `cn` 或 `dNSHostName` 属性，使其与目标 X509SubjectOnly 映射的主题相匹配。随后，攻击者可以冒充受害者申请证书，并使用该证书以目标身份进行身份验证。

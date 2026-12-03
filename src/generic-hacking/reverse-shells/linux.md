@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-**如果你对这些 shell 有疑问，可以通过** [**https://explainshell.com/**](https://explainshell.com/)进行检查。<sup>[[9]](#references)</sup>
+如果你对这些 shell 中的任何一个有疑问，可以通过 [explainshell](https://explainshell.com/) 查看。<sup>[[9]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="full-tty"></span>完整 TTY
 

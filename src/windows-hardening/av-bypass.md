@@ -971,7 +971,7 @@ https://github.com/praetorian-code/vulcan
 
 ## <span class="translation-source-anchor" id="bring-your-own-vulnerable-driver-byovd--killing-avedr-from-kernel-space"></span>自带易受攻击的驱动程序（BYOVD）——从内核空间终止 AV/EDR
 
-Storm-2603 利用一个名为 **Antivirus Terminator** 的小型控制台实用程序，在投放勒索软件前禁用终端防护。该工具携带了**自己的易受攻击但经过*签名*的驱动程序**，并滥用它执行特权内核操作，甚至受保护进程轻型（PPL）AV 服务也无法阻止这些操作。<sup>[[12]](#references)</sup>
+Storm-2603 利用一个名为 **Antivirus Terminator** 的小型控制台实用程序，在投放勒索软件前禁用终端防护。该工具携带**自己易受攻击但经过签名的驱动程序**，并滥用它来执行特权内核操作，连受保护进程轻型（PPL）防病毒服务也无法阻止。<sup>[[12]](#references)</sup>
 
 要点
 1. **已签名的驱动程序**：写入磁盘的文件名为 `ServiceMouse.sys`，但其二进制文件实际上是 Antiy Labs“系统深度分析工具包”中的合法签名驱动程序 `AToolsKrnl64.sys`。由于该驱动程序带有有效的 Microsoft 签名，即使启用了驱动程序签名强制（DSE），它仍会加载。
