@@ -5,6 +5,7 @@ import re
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote
 import xml.etree.ElementTree as ET
 
 
@@ -175,8 +176,19 @@ def selected_html_files(book_dir, manifest):
     return list(selected.values())
 
 
+# Characters that may stay literal in a URL path (RFC 3986 "pchar" and "/").
+# "+" is left out on purpose: the CDN reads a literal "+" in a path as a
+# space, so /en/network-services-pentesting/49-pentesting-tacacs+.html returns
+# 404 and only .../49-pentesting-tacacs%2B.html works.
+URL_PATH_SAFE = "/-._~!$&'()*,;=:@"
+
+
+def page_url_path(rel_path):
+    return quote(rel_path.as_posix(), safe=URL_PATH_SAFE)
+
+
 def canonical_url(site_url, lang, rel_path):
-    return f"{site_url.rstrip('/')}/{lang}/{rel_path.as_posix()}"
+    return f"{site_url.rstrip('/')}/{lang}/{page_url_path(rel_path)}"
 
 
 def asset_url(site_url, lang, asset_path):
@@ -406,9 +418,20 @@ def build_seo_block(site_url, lang, rel_path, languages, default_lang, title, de
     return "\n        ".join(lines)
 
 
+# A same-site link such as href="../49-pentesting-tacacs+.html#intro". Links
+# with a scheme ("https:", "mailto:") or starting with "//" or "#" are left
+# alone, because "+" in another site's URL or in a query has its own meaning.
+RELATIVE_PLUS_HREF_RE = re.compile(r'(\shref=")(?![a-zA-Z][a-zA-Z0-9+.-]*:|//|#)([^"?#]*\+[^"?#]*)(?=["?#])')
+
+
+def encode_relative_plus_links(document):
+    """Write "+" in same-site link paths as %2B; the CDN reads "+" as a space."""
+    return RELATIVE_PLUS_HREF_RE.sub(lambda match: match[1] + match[2].replace("+", "%2B"), document)
+
+
 def update_language_menu_links(document, rel_path, languages):
     allowed_languages = set(languages)
-    target_path = html.escape(rel_path.as_posix(), quote=True)
+    target_path = html.escape(page_url_path(rel_path), quote=True)
 
     def replace(match):
         lang = match.group("lang")
@@ -416,7 +439,7 @@ def update_language_menu_links(document, rel_path, languages):
             return match.group(0)
         return f'{match.group("prefix")}/{lang}/{target_path}{match.group("suffix")}'
 
-    return LANGUAGE_MENU_LINK_RE.sub(replace, document)
+    return encode_relative_plus_links(LANGUAGE_MENU_LINK_RE.sub(replace, document))
 
 
 def localize_reference_heading(document, lang):
@@ -569,6 +592,17 @@ def generate_language_sitemap(book_dir, site_url, lang, languages, default_lang)
     tree.write(output, encoding="utf-8", xml_declaration=True)
 
 
+def encode_sidebar_plus_links(book_dir):
+    """mdBook writes the sidebar into toc.js and toc.html, outside the pages."""
+    for name in ("toc.js", "toc.html"):
+        sidebar = Path(book_dir) / name
+        if sidebar.is_file():
+            content = sidebar.read_text(encoding="utf-8")
+            updated = encode_relative_plus_links(content)
+            if updated != content:
+                sidebar.write_text(updated, encoding="utf-8")
+
+
 def process_pages(args):
     book_dir = Path(args.book_dir)
     languages = parse_languages(args.languages)
@@ -590,6 +624,7 @@ def process_pages(args):
         )
         html_file.write_text(updated, encoding="utf-8")
 
+    encode_sidebar_plus_links(book_dir)
     if args.html_list is None:
         process_noindex_pages(book_dir, languages)
         generate_language_sitemap(book_dir, args.site_url, args.lang, languages, args.default_lang)
