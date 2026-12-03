@@ -23,8 +23,7 @@ Kada pronađete CID, preporučuje se da **potražite datoteke koje sadrže ovaj 
 
 ## <span class="translation-source-anchor" id="google-drive"></span>Google disk
 
-U operativnom sistemu Windows, glavnu fasciklu Google diska možete pronaći u `\Users\<username>\AppData\Local\Google\Drive\user_default`\
-Ova fascikla sadrži datoteku pod nazivom Sync_log.log, koja beleži sesije sinhronizacije Google Drive klijenta, kao i događaje kreiranja, izmene i brisanja datoteka.<sup>[[4]](#references)[[6]](#references)</sup>
+Za zastareli klijent Google Drive Backup and Sync za Windows, pronađite njegove tragove u `\Users\<username>\AppData\Local\Google\Drive\user_default`. Datoteka `sync_log.log` beleži sesije sinhronizacije klijenta i događaje kreiranja, izmene i brisanja datoteka.<sup>[[4]](#references)[[6]](#references)</sup>
 
 Datoteka **`Cloud_graph\Cloud_graph.db`** je SQLite baza podataka.<sup>[[6]](#references)</sup> Sadrži tabelu **`cloud_graph_entry`**. U ovoj tabeli možete pronaći **nazive** **sinhronizovanih** **datoteka**, vreme izmene, veličinu i MD5 kontrolnu sumu datoteka.
 

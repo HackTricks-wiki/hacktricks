@@ -1,10 +1,10 @@
-# macOS Security & Privilege Escalation
+# <span class="translation-source-anchor" id="macos-security--privilege-escalation"></span>Bezbednost macOS-a i eskalacija privilegija
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Osnove macOS-a
+## <span class="translation-source-anchor" id="basic-macos"></span>Osnove macOS-a
 
-Ako niste upoznati sa macOS-om, trebalo bi da počnete učenjem osnova macOS-a:
+Ako niste upoznati sa macOS-om, počnite od osnova i referenci za reagovanje na incidente, analizu zlonamernog softvera i komande navedenih u nastavku.<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup><sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 
 - Posebne macOS **datoteke i dozvole:**
 
@@ -27,105 +27,105 @@ macos-users.md
 macos-applefs.md
 {{#endref}}
 
-- **Arhitektura** k**ernela**
+- **Arhitektura** **kernela**
 
 
 {{#ref}}
 mac-os-architecture/
 {{#endref}}
 
-- Uobičajeni macOS n**mrežni servisi i protokoli**
+- Uobičajeni macOS **mrežni servisi i protokoli**
 
 
 {{#ref}}
 macos-protocols.md
 {{#endref}}
 
-- macOS otvorenog koda (**Opensource**): [https://opensource.apple.com/](https://opensource.apple.com/)
-- Za preuzimanje `tar.gz` promenite URL kao što je [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) u [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
+- macOS **otvorenog koda** : [https://opensource.apple.com/](https://opensource.apple.com/)
+  - Da biste preuzeli datoteku `tar.gz`, promenite URL kao što je [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) u [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
 
-### MacOS MDM
+### <span class="translation-source-anchor" id="macos-mdm"></span>MDM za macOS
 
-U kompanijama će macOS sistemi sa velikom verovatnoćom biti **upravljani pomoću MDM-a**. Zato je iz perspektive napadača korisno znati **kako to funkcioniše**:
+U korporativnim okruženjima, macOS sistemima se često upravlja pomoću upravljanja mobilnim uređajima (MDM). Iz perspektive napadača, zato je korisno razumeti kako MDM funkcioniše:
 
 
 {{#ref}}
 ../macos-red-teaming/macos-mdm/
 {{#endref}}
 
-### MacOS - Inspecting, Debugging and Fuzzing
+### <span class="translation-source-anchor" id="macos---inspecting-debugging-and-fuzzing"></span>macOS – inspekcija, otklanjanje grešaka i fuzz testiranje
 
 
 {{#ref}}
 macos-apps-inspecting-debugging-and-fuzzing/
 {{#endref}}
 
-## macOS Security Protections
+## <span class="translation-source-anchor" id="macos-security-protections"></span>Bezbednosne zaštite macOS-a
 
 
 {{#ref}}
 macos-security-protections/
 {{#endref}}
 
-## Attack Surface
+## <span class="translation-source-anchor" id="attack-surface"></span>Napadna površina
 
-### Dozvole nad datotekama
+### <span class="translation-source-anchor" id="file-permissions"></span>Dozvole za datoteke
 
-Ako **proces koji se izvršava kao root upisuje** datoteku koju korisnik može da kontroliše, korisnik bi to mogao da iskoristi za **eskalaciju privilegija**.\
+Ako **proces koji se izvršava kao root upiše** datoteku kojom korisnik može da upravlja, korisnik bi to mogao da iskoristi za **eskalaciju privilegija**.\
 To se može dogoditi u sledećim situacijama:
 
-- Korišćena datoteka je već kreirana od strane korisnika (u vlasništvu korisnika)
-- Korišćena datoteka je upisiva od strane korisnika zbog grupe
-- Korišćena datoteka se nalazi unutar direktorijuma u vlasništvu korisnika (korisnik može da kreira datoteku)
-- Korišćena datoteka se nalazi unutar direktorijuma u vlasništvu root-a, ali korisnik ima dozvolu upisa zbog grupe (korisnik može da kreira datoteku)
+- Datoteku koja se koristi prethodno je kreirao korisnik (u njegovom je vlasništvu)
+- Korisnik može da upisuje u datoteku koja se koristi zahvaljujući članstvu u grupi
+- Datoteka koja se koristi nalazi se u direktorijumu u vlasništvu korisnika (korisnik bi mogao da je kreira)
+- Datoteka koja se koristi nalazi se u direktorijumu u vlasništvu root-a, ali korisnik ima dozvolu za upis u njega preko grupe (korisnik bi mogao da kreira datoteku)
 
-Mogućnost **kreiranja datoteke** koju će **koristiti root** omogućava korisniku da **iskoristi njen sadržaj** ili čak kreira **symlink/hardlink** koji će je usmeriti na drugo mesto.
+Mogućnost da **kreira datoteku** koju će **koristiti root** omogućava korisniku da **iskoristi njen sadržaj** ili čak da kreira **simboličke/tvrde veze** koje upućuju na drugo mesto.
 
-Kod ove vrste ranjivosti ne zaboravite da **proverite ranjive `.pkg` installere**:
+Kod ove vrste ranjivosti ne zaboravite da **proverite ranjive instalacione programe `.pkg`**:
 
 
 {{#ref}}
 macos-files-folders-and-binaries/macos-installers-abuse.md
 {{#endref}}
 
-### Rukovaoci aplikacija za ekstenzije datoteka i URL šeme
+### <span class="translation-source-anchor" id="file-extension--url-scheme-app-handlers"></span>Rukovaoci ekstenzijama datoteka i URL šemama aplikacija
 
-Neobične aplikacije registrovane preko ekstenzija datoteka mogu biti zloupotrebljene, a različite aplikacije mogu biti registrovane za otvaranje određenih protokola
+Neočekivane aplikacije registrovane za ekstenzije datoteka ili URL šeme mogu predstavljati korisne površine za napad ili prilike za preuzimanje kontrole nad rukovaocem.
 
 
 {{#ref}}
 macos-file-extension-apps.md
 {{#endref}}
 
-## macOS TCC / SIP Privilege Escalation
+## <span class="translation-source-anchor" id="macos-tcc--sip-privilege-escalation"></span>Eskalacija privilegija macOS TCC / SIP
 
-U macOS-u **aplikacije i binarne datoteke mogu imati dozvole** za pristup fasciklama ili podešavanjima zbog kojih imaju veće privilegije od drugih.
+U macOS-u **aplikacije i binarne datoteke mogu imati dozvole** za pristup fasciklama ili podešavanjima, zbog čega imaju veće privilegije od drugih.
 
-Zato će napadač koji želi da uspešno kompromituje macOS mašinu morati da **eskalira svoje TCC privilegije** (ili čak da **zaobiđe SIP**, u zavisnosti od svojih potreba).
+Zato će napadač koji želi uspešno da kompromituje macOS računar morati da **poveća svoje TCC privilegije** (ili čak da **zaobiđe SIP**, u zavisnosti od svojih potreba).
 
-Ove privilegije se obično dodeljuju u obliku **entitlements** sa kojima je aplikacija potpisana, ili je aplikacija možda zatražila određene pristupe; nakon što ih **korisnik odobri**, oni se mogu pronaći u **TCC bazama podataka**. Drugi način na koji proces može dobiti ove privilegije jeste da bude **child proces** procesa sa tim **privilegijama**, jer se one obično **nasleđuju**.<sup>[[5]](#references)</sup>
+Ove privilegije se obično dodeljuju putem **ovlašćenja** za potpisivanje koda ili putem pristupa koji je odobrio korisnik i koji je zabeležen u **TCC bazama podataka**. Neke privilegije mogu se naslediti i od roditeljskog procesa, u zavisnosti od zaštite i lanca izvršavanja.<sup>[[5]](#references)</sup>
 
-Pratite ove linkove da biste pronašli različite načine za [**eskalaciju privilegija u TCC-u**](macos-security-protections/macos-tcc/index.html#tcc-privesc-and-bypasses), za [**zaobilaženje TCC-a**](macos-security-protections/macos-tcc/macos-tcc-bypasses/index.html) i kako je u prošlosti [**SIP bio zaobiđen**](macos-security-protections/macos-sip.md#sip-bypasses).
+Pratite ove veze da biste saznali kako da [**povećate TCC privilegije**](macos-security-protections/macos-tcc/index.html#tcc-privesc-and-bypasses), [**zaobiđete TCC**](macos-security-protections/macos-tcc/macos-tcc-bypasses/index.html), i saznali kako je [**SIP zaobilažen**](macos-security-protections/macos-sip.md#sip-bypasses) u prošlosti.
 
-## macOS Traditional Privilege Escalation
+## <span class="translation-source-anchor" id="macos-traditional-privilege-escalation"></span>Tradicionalna eskalacija privilegija u macOS-u
 
-Naravno, iz perspektive red team-a trebalo bi da vas zanima i eskalacija do root-a. Pogledajte sledeći tekst za nekoliko smernica:
+Iz perspektive crvenog tima, eskalacija do root-a je još jedan važan cilj. Sledeća stranica obrađuje uobičajene pristupe:
 
 
 {{#ref}}
 macos-privilege-escalation.md
 {{#endref}}
 
-## macOS Compliance
+## <span class="translation-source-anchor" id="macos-compliance"></span>Usklađenost macOS-a
 
 - [https://github.com/usnistgov/macos_security](https://github.com/usnistgov/macos_security)
 
-## Reference
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [OS X Incident Response: Scripting and Analysis](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
-- [2] [The Art of Mac Malware, Vol. 1 — Analysis (Patrick Wardle)](https://taomm.org/vol1/analysis.html)
-- [3] [NicolasGrimonpont/Cheatsheet — macOS/Linux/Windows commands & security tools cheatsheet](https://github.com/NicolasGrimonpont/Cheatsheet)
-- [4] [SentinelOne — macOS Security Resource](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
-- [5] [2022 - macOS local security: escaping the sandbox and bypassing TCC (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
+- [1] [Одговор на инциденте у OS X-у: скриптовање и анализа](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
+- [2] [Umetnost Mac malvera, 1. tom – analiza](https://taomm.org/)
+- [3] [NicolasGrimonpont/Cheatsheet – komande za macOS/Linux/Windows i bezbednosni alati](https://github.com/NicolasGrimonpont/Cheatsheet)
+- [4] [SentinelOne – Resursi za bezbednost macOS-a](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
+- [5] [2022 – Lokalna bezbednost macOS-a: izlazak iz sandbox-a i zaobilaženje TCC-a (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
 
 {{#include ../../banners/hacktricks-training.md}}
