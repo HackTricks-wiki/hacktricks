@@ -250,7 +250,7 @@ dns-sd -L "<Instance>" _eppc._tcp local
 
 | 연도 | CVE | 심각도 | 문제 | 패치 적용 버전 |
 |------|-----|----------|-------|------------|
-|2024|CVE-2024-44183|보통|*mDNSResponder*의 논리 오류로 인해 조작된 패킷이 **서비스 거부**를 유발할 수 있었습니다.|macOS Ventura 13.7 / Sonoma 14.7 / Sequoia 15.0(2024년 9월) <sup>[[4]](#references)</sup>|
+|2024|CVE-2024-44183|중간|*mDNSResponder*의 논리 오류로 인해 조작된 패킷이 **서비스 거부**를 유발할 수 있었습니다.|macOS Ventura 13.7 / Sonoma 14.7 / Sequoia 15.0(2024년 9월) <sup>[[4]](#references)</sup>|
 |2025|CVE-2025-31222|높음|*mDNSResponder*의 정확성 문제를 악용해 **로컬 권한 상승**을 일으킬 수 있었습니다.|macOS Ventura 13.7.6 / Sonoma 14.7.6 / Sequoia 15.5(2025년 5월) <sup>[[5]](#references)</sup>|
 
 **완화 지침**

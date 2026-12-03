@@ -444,7 +444,7 @@ root      2027  2025  0 11:46 ?        00:00:00 authenticator
 strings *.dump | grep -i password
 ```
 
-#### mimipenguin
+#### <span class="translation-source-anchor" id="mimipenguin"></span>미미펭귄
 
 [**https://github.com/huntergregal/mimipenguin**](https://github.com/huntergregal/mimipenguin) 도구는 메모리에서 **평문 자격 증명을 탈취하고** 몇 가지 **잘 알려진 파일**에서도 자격 증명을 가져옵니다. 제대로 작동하려면 root 권한이 필요합니다.
 
@@ -1981,7 +1981,7 @@ tmux -S /tmp/dev_sess attach -t 0 #Attach using a non-default tmux socket
 - **`/etc/securetty`**: root 로그인 위치(TTY 허용 목록)를 제한합니다.
 - **`/etc/motd`**: 로그인 후 표시되는 배너(환경 또는 유지보수 세부 정보가 노출될 수 있음).
 
-### PermitRootLogin
+### <span class="translation-source-anchor" id="permitrootlogin"></span>루트 로그인 허용
 
 root가 ssh를 사용해 로그인할 수 있는지 지정합니다. OpenSSH 업스트림 기본값은 `prohibit-password`이며, 배포판 설정에서 이를 재정의할 수 있습니다. 가능한 값:
 
@@ -1998,7 +1998,7 @@ root가 ssh를 사용해 로그인할 수 있는지 지정합니다. OpenSSH 업
 
 계정별 별도 CA 신뢰 경로는 [SSH 인증서 주체 구분자 혼동](../../../network-services-pentesting/pentesting-ssh.md#ssh-certificate-principal-delimiter-confusion)을 참조하세요.
 
-### AuthorizedKeysFile
+### <span class="translation-source-anchor" id="authorizedkeysfile"></span>인증된 키 파일
 
 사용자 인증에 사용할 수 있는 공개 키가 포함된 파일을 지정합니다. 홈 디렉터리로 대체되는 `%h` 같은 토큰을 포함할 수 있습니다. **절대 경로를 지정할 수 있으며** (`/`로 시작), **사용자 홈 디렉터리를 기준으로 한 상대 경로**도 지정할 수 있습니다. 예:
 
