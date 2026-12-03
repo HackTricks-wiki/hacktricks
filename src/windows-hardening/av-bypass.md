@@ -971,7 +971,7 @@ https://github.com/praetorian-code/vulcan
 
 ## <span class="translation-source-anchor" id="bring-your-own-vulnerable-driver-byovd--killing-avedr-from-kernel-space"></span>Donesite sopstveni ranjivi upravljački program (BYOVD) – onesposobljavanje antivirusnih i EDR rešenja iz prostora jezgra
 
-Storm-2603 je koristio mali konzolni alat poznat kao **Antivirus Terminator** da onemogući zaštitu krajnjih tačaka pre nego što postavi ransomware. Alat donosi **sopstveni ranjivi, ali *potpisani* upravljački program** i zloupotrebljava ga za izvršavanje privilegovanih operacija u prostoru jezgra koje čak ni antivirusne usluge zaštićene funkcijom Protected-Process-Light (PPL) ne mogu da blokiraju.<sup>[[12]](#references)</sup>
+Storm-2603 je koristio mali konzolni alat poznat kao **Antivirus Terminator** da onemogući zaštitu krajnjih tačaka pre nego što postavi ransomware. Alat donosi sopstveni **ranjivi, ali potpisani upravljački program** i zloupotrebljava ga za izvršavanje privilegovanih operacija jezgra koje čak ni AV usluge sa nivoom zaštite Protected-Process-Light (PPL) ne mogu da blokiraju.<sup>[[12]](#references)</sup>
 
 Ključne pouke
 1. **Potpisani upravljački program**: Datoteka koja se isporučuje na disk je `ServiceMouse.sys`, ali binarna datoteka je legitimno potpisani upravljački program `AToolsKrnl64.sys` kompanije Antiy Labs, iz njihovog „System In-Depth Analysis Toolkit“. Pošto upravljački program ima važeći Microsoftov potpis, učitava se čak i kada je omogućena provera potpisa upravljačkih programa (DSE).

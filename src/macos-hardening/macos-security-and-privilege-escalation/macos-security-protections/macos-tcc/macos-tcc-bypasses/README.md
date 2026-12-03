@@ -24,7 +24,7 @@ asd
 
 ### <span class="translation-source-anchor" id="tcc-clickjacking"></span>TCC klik-džeking
 
-Moguće je **postaviti prozor preko TCC upita** kako bi ga korisnik **prihvatio** a da to ne primeti. PoC možete pronaći u projektu [**TCC-ClickJacking**](https://github.com/breakpointHQ/TCC-ClickJacking).<sup>[[18]](#references)</sup>
+Moguće je **postaviti prozor preko TCC upita** kako bi korisnik **prihvatio** to a da ne primeti. Možete pronaći PoC u [TCC-ClickJacking](https://github.com/breakpointHQ/TCC-ClickJacking).<sup>[[18]](#references)</sup>
 
 <figure><img src="broken-reference" alt=""><figcaption><p><a href="https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg">https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg</a></p></figcaption></figure>
 

@@ -11,7 +11,7 @@
 
 ## <span class="translation-source-anchor" id="misconfigured-certificate-templates---esc1"></span>Погрешно конфигурисани предлошци сертификата — ESC1
 
-### <span class="translation-source-anchor" id="explanation"></span>Објашњење
+### <span class="translation-source-anchor" id="explanation"></span>Objašnjenje
 
 ### <span class="translation-source-anchor" id="misconfigured-certificate-templates---esc1-explained"></span>Објашњење погрешно конфигурисаних предложака сертификата — ESC1
 
@@ -81,7 +81,7 @@ Predloške sertifikata u konfiguracionoj šemi AD šume, konkretno one za koje n
 
 Drugi scenario zloupotrebe predstavlja varijaciju prvog:
 
-1. Enterprise CA dodeljuje prava za upis korisnicima sa niskim privilegijama.
+1. Enterprise CA dodeljuje pravo na upis korisnicima sa niskim privilegijama.
 2. Zahtev za odobrenje rukovodioca je onemogućen.
 3. Izostavljen je zahtev za ovlašćene potpise.
 4. Previše permisivan deskriptor bezbednosti na predlošku sertifikata daje korisnicima sa niskim privilegijama prava za upis sertifikata.
@@ -326,7 +326,7 @@ Certify.exe download /ca:dc.domain.local\theshire-DC-CA /id:336
 
 ### <span class="translation-source-anchor" id="attack-2"></span>Напад 2
 
-#### <span class="translation-source-anchor" id="explanation-7"></span>Објашњење
+#### <span class="translation-source-anchor" id="explanation-7"></span>Objašnjenje
 
 > [!WARNING]
 > У **претходном нападу** , дозволе **`Manage CA`** коришћене су за **укључивање** заставице **EDITF_ATTRIBUTESUBJECTALTNAME2** ради извођења **ESC6 напада**, али то неће имати никаквог ефекта док се услуга CA-а (`CertSvc`) поново не покрене. Када корисник има право приступа `Manage CA`, дозвољено му је и да **поново покрене услугу**. Међутим, **то не значи да корисник може даљински да поново покрене услугу**. Поред тога, због безбедносних исправки из маја 2022, E**SC6 можда неће радити без додатних подешавања** у већини закрпљених окружења.
@@ -411,7 +411,7 @@ Certipy v4.0.0 - by Oliver Lyak (ly4k)
 
 Pored klasičnih ESC7 zloupotreba (omogućavanja atributa EDITF ili odobravanja zahteva na čekanju), **Certify 2.0** otkrio je potpuno novu primitivu za koju je potrebna samo uloga *Manage Certificates* (poznata i kao **Certificate Manager / Officer**) na korporativnom CA-u.<sup>[[3]](#references)</sup>
 
-RPC metod `ICertAdmin::SetExtension` može da izvrši svaki principal koji ima ovlašćenje *Manage Certificates*.  Iako su legitimni CA-ovi tradicionalno koristili ovaj metod za ažuriranje proširenja na zahtevima **na čekanju** , napadač može da ga zloupotrebi da bi **dodao *nestandardno* proširenje sertifikata** (na primer prilagođeni OID *Certificate Issuance Policy* , kao što je `1.1.1.1`) zahtevu koji čeka na odobrenje.
+RPC metod `ICertAdmin::SetExtension` može da izvrši svaki principal koji ima ovlašćenje *Manage Certificates*.  Iako su legitimni CA-ovi tradicionalno koristili ovaj metod za ažuriranje ekstenzija u **zahtevima na čekanju** , napadač može da ga zloupotrebi kako bi **dodao netrivijalnu ekstenziju sertifikata** (na primer, prilagođeni OID pravila izdavanja sertifikata kao što je `1.1.1.1`) zahtevu koji čeka odobrenje.
 
 Pošto ciljni predložak **ne definiše podrazumevanu vrednost za to proširenje**, CA NEĆE zameniti vrednost koju kontroliše napadač kada zahtev konačno bude izdat. Zato dobijeni sertifikat sadrži proširenje koje je odabrao napadač, a koje može da:
 
@@ -434,7 +434,7 @@ Ukratko, ovlašćenje *Manage Certificates* – koje se ranije smatralo „manje
                      --request-id 1337 \
                      --set-extension "1.1.1.1=DER,10,01 01 00 00"  # fake issuance-policy OID
    ```
-   *Ako predložak već ne definiše proširenje *Certificate Issuance Policies* , gornja vrednost će biti sačuvana nakon izdavanja.*
+   Ako predložak već ne definiše ekstenziju pravila izdavanja sertifikata, navedena vrednost ostaje nakon izdavanja.
 
 3. **Izdajte zahtev** (ako vaša uloga ima i ovlašćenje *Manage Certificates* za odobravanje) ili sačekajte da ga odobri operater. Kada bude izdat, preuzmite sertifikat:
    ```powershell
@@ -547,7 +547,7 @@ Certipy v4.0.0 - by Oliver Lyak (ly4k)
 - У сертификату је наведен било који EKU за аутентификацију клијента.
 - Доступне су дозволе `GenericWrite` над било којим налогом који треба компромитовати.
 
-### <span class="translation-source-anchor" id="abuse-scenario"></span>Сценарио злоупотребе
+### <span class="translation-source-anchor" id="abuse-scenario"></span>Scenario zloupotrebe
 
 Претпоставимо да `John@corp.local` има дозволе `GenericWrite` над налогом `Jane@corp.local` и да му је циљ да компромитује налог `Administrator@corp.local`. Шаблон сертификата `ESC9`, за који `Jane@corp.local` има дозволу за упис, конфигурисан је са заставицом `CT_FLAG_NO_SECURITY_EXTENSION` у поставци `msPKI-Enrollment-Flag`.
 
@@ -587,7 +587,7 @@ certipy auth -pfx administrator.pfx -domain corp.local
 
 ## <span class="translation-source-anchor" id="weak-certificate-mappings---esc10"></span>Слаба мапирања сертификата — ESC10
 
-### <span class="translation-source-anchor" id="explanation-11"></span>Објашњење
+### <span class="translation-source-anchor" id="explanation-11"></span>Objašnjenje
 
 У оквиру ESC10 често се разматрају две засебне политике мапирања сертификата. Проверите поставку на крајњој тачки која заправо обрађује одговарајућу аутентификацију:
 
@@ -682,7 +682,7 @@ certipy auth -pfx dc.pfx -dc-ip 172.16.126.128 -ldap-shell
 
 ## <span class="translation-source-anchor" id="relaying-ntlm-to-icpr---esc11"></span>Прослеђивање NTLM-а на ICPR — ESC11
 
-### <span class="translation-source-anchor" id="explanation-12"></span>Објашњење
+### <span class="translation-source-anchor" id="explanation-12"></span>Objašnjenje
 
 Ако CA сервер није конфигурисан са `IF_ENFORCEENCRYPTICERTREQUEST`, могући су NTLM relay напади без потписивања преко RPC услуге. [Референца је овде](https://blog.compass-security.com/2022/11/relaying-to-ad-certificate-services-over-rpc/).<sup>[[10]](#references)</sup>
 
@@ -705,7 +705,7 @@ Certificate Authorities
 
 ```
 
-### <span class="translation-source-anchor" id="abuse-scenario-1"></span>Сценарио злоупотребе
+### <span class="translation-source-anchor" id="abuse-scenario-1"></span>Scenario zloupotrebe
 
 Потребно је подесити relay сервер:
 
@@ -738,7 +738,7 @@ $ ntlmrelayx.py -t rpc://192.168.100.100 -rpc-mode ICPR -icpr-ca-name DC01-CA -s
 
 ## <span class="translation-source-anchor" id="shell-access-to-adcs-ca-with-yubihsm---esc12"></span>Приступ љуском CA серверу ADCS са YubiHSM-ом — ESC12
 
-### <span class="translation-source-anchor" id="explanation-13"></span>Објашњење
+### <span class="translation-source-anchor" id="explanation-13"></span>Objašnjenje
 
 Администратори могу да подесе Certificate Authority тако да чува кључ на спољном уређају, као што је „Yubico YubiHSM2“.
 
@@ -748,7 +748,7 @@ $ ntlmrelayx.py -t rpc://192.168.100.100 -rpc-mode ICPR -icpr-ca-name DC01-CA -s
 
 Референца је [овде](https://pkiblog.knobloch.info/esc12-shell-access-to-adcs-ca-with-yubihsm).<sup>[[11]](#references)</sup>
 
-### <span class="translation-source-anchor" id="abuse-scenario-2"></span>Сценарио злоупотребе
+### <span class="translation-source-anchor" id="abuse-scenario-2"></span>Scenario zloupotrebe
 
 Ако је приватни кључ CA-а ускладиштен на физичком USB уређају, могуће га је преузети када добијете приступ љусци.
 
@@ -766,7 +766,7 @@ $ certutil -csp "YubiHSM Key Storage Provider" -repairstore -user my <CA Common 
 
 ## <span class="translation-source-anchor" id="oid-group-link-abuse---esc13"></span>Злоупотреба везе групе OID — ESC13
 
-### <span class="translation-source-anchor" id="explanation-14"></span>Објашњење
+### <span class="translation-source-anchor" id="explanation-14"></span>Objašnjenje
 
 Атрибут `msPKI-Certificate-Policy` омогућава додавање смернице за издавање у шаблон сертификата. Објекти `msPKI-Enterprise-Oid`, који су задужени за издавање смерница, могу се пронаћи у Naming Context-у конфигурације (CN=OID,CN=Public Key Services,CN=Services) контејнера PKI OID. Смерница се може повезати са AD групом помоћу атрибута `msDS-OIDToGroupLink` овог објекта, што систему омогућава да овласти корисника који представи сертификат као да је члан те групе. [Референца је овде](https://posts.specterops.io/adcs-esc13-abuse-technique-fda4272fbd53).<sup>[[12]](#references)</sup>
 
@@ -856,7 +856,7 @@ ESC14 cilja **eksplicitna mapiranja sertifikata** u usluzi Active Directory (AD)
 - **Istorijski/условни предуслов**: Cilj ima slabo mapiranje X509RFC822 u atributu `altSecurityIdentities`, a napadač može da izmeni atribut `mail` korisnika kome se izdaje sertifikat, a odgovarajući predložak uključuje tu adresu e-pošte u sertifikat za autentifikaciju klijenta, bez konfliktnog SID povezivanja. Za autentifikaciju je potrebno i okruženje koje i dalje prihvata slabo mapiranje; režim pune primene odbacuje mapiranja sertifikata koja se oslanjaju samo na slabo mapiranje. Mogućnost pisanja u atribut `mail` sama po sebi predstavlja samo trag.
 #### <span class="translation-source-anchor" id="scenario-c-target-has-x509issuersubject-mapping"></span>Scenario C: Cilj ima mapiranje X509IssuerSubject
 
-- **Preduslov**: Cilj ima slabo eksplicitno mapiranje X509IssuerSubject u atributu `altSecurityIdentities`. Napadač može da podesi atribut `cn` ili `dNSHostName` na principalu žrtve tako da odgovara predmetu mapiranja X509IssuerSubject ciljnog naloga. Zatim napadač može da zatraži izdavanje sertifikata kao žrtva i da tim sertifikatom izvrši autentifikaciju kao ciljni nalog.
+- **Preduslov**: Cilj ima slabo eksplicitno mapiranje X509IssuerSubject u atributu `altSecurityIdentities`. Napadač može da podesi atribut `cn` ili `dNSHostName` na principalu žrtve tako da odgovara predmetu mapiranja X509IssuerSubject ciljnog naloga. Затим нападач може да затражи издавање сертификата у име жртве и да га употреби за аутентификацију као циљ.
 #### <span class="translation-source-anchor" id="scenario-d-target-has-x509subjectonly-mapping"></span>Scenario D: Cilj ima mapiranje X509SubjectOnly
 
 - **Предуслов:** Циљ има слабо експлицитно мапирање X509SubjectOnly у атрибуту `altSecurityIdentities`. Нападач може да постави атрибут `cn` или `dNSHostName` на налог жртве тако да одговара предмету X509SubjectOnly мапирања циља. Затим нападач може да затражи издавање сертификата у име жртве и да га употреби за аутентификацију као циљ.
@@ -891,7 +891,7 @@ Remove-AltSecIDMapping -DistinguishedName "CN=TargetUserA,CN=Users,DC=external,D
 
 ## <span class="translation-source-anchor" id="ekuwu-application-policiescve-2024-49019---esc15"></span>EKUwu смернице апликације (CVE-2024-49019) – ESC15
 
-### <span class="translation-source-anchor" id="explanation-16"></span>Објашњење
+### <span class="translation-source-anchor" id="explanation-16"></span>Objašnjenje
 
 У [изворном истраживању ESC15](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc) објашњено је како смернице апликације наведене у захтеву за шаблон V1 могу да замене конфигурисану проширену употребу кључа на **неисправљеном издавачком CA серверу**.<sup>[[15]](#references)</sup> Кандидату је потребан и објављен шаблон за који је дозвољен упис, који дозвољава потребна својства предмета/захтева и нема препреку у виду обавезног одобрења или потписа. Само право уписа не доказује да је напад изводљив. Употреба агента за захтеве сертификата може додатно да зависи од одговарајућег другог шаблона и ограничења агента за упис; пре него што тврдите да је тај пут могућ, проверите стање закрпа CA сервера и исход издавања.
 
