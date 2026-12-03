@@ -1,169 +1,170 @@
-# Cheat Engine
+# <span class="translation-source-anchor" id="cheat-engine"></span>चीट इंजन
 
 {{#include ../../banners/hacktricks-training.md}}
 
-[**Cheat Engine**](https://www.cheatengine.org/downloads.php) एक उपयोगी program है, जो यह पता लगाने और बदलने में मदद करता है कि किसी running game की memory में महत्वपूर्ण values कहाँ save हैं।\
-जब आप इसे download करके run करते हैं, तो tool का उपयोग कैसे करना है, इसका एक **tutorial** आपके सामने प्रस्तुत किया जाता है। यदि आप इस tool का उपयोग करना सीखना चाहते हैं, तो इसे पूरा करने की अत्यधिक अनुशंसा की जाती है।
+[**चीट इंजन**](https://www.cheatengine.org/downloads.php) एक उपयोगी प्रोग्राम है, जो यह पता लगाने में मदद करता है कि चल रहे गेम की मेमोरी में अहम मान कहाँ सहेजे गए हैं और उन्हें बदलने में भी मदद करता है।\
+जब आप इसे डाउनलोड करके चलाते हैं, तो आपको इस टूल का उपयोग करने का एक **ट्यूटोरियल** **दिखाया जाता** है। अगर आप इस टूल का उपयोग करना सीखना चाहते हैं, तो इसे पूरा करने की पुरज़ोर सलाह दी जाती है।
 
-## आप क्या search कर रहे हैं?
+## <span class="translation-source-anchor" id="what-are-you-searching"></span>आप क्या खोज रहे हैं?
 
-![Cheat Engine - आप क्या search कर रहे हैं?: आप क्या search कर रहे हैं?](<../../images/image (762).png>)
+![चीट इंजन - आप क्या खोज रहे हैं?: आप क्या खोज रहे हैं?](<../../images/image (762).png>)
 
-यह tool किसी program की **memory में कोई value** (आमतौर पर कोई number) **कहाँ stored है**, यह पता लगाने के लिए बहुत उपयोगी है।\
-**आमतौर पर numbers** को **4bytes** form में store किया जाता है, लेकिन आप उन्हें **double** या **float** formats में भी ढूँढ सकते हैं, या हो सकता है कि आप **number से अलग** कुछ खोजना चाहते हों। इसलिए आपको यह सुनिश्चित करना होगा कि आप वह चीज़ **select** करें जिसे आप **search** करना चाहते हैं:
+यह टूल किसी प्रोग्राम की मेमोरी में **कोई मान कहाँ** (आमतौर पर एक संख्या) **संग्रहीत है** यह पता लगाने में बहुत उपयोगी है।\
+**आमतौर पर संख्याएँ** **4 बाइट** के रूप में संग्रहीत होती हैं, लेकिन वे **डबल** या **फ़्लोट** फ़ॉर्मैट में भी हो सकती हैं, या आप **संख्या से अलग कुछ** खोजना चाह सकते हैं। इसलिए आपको यह सुनिश्चित करना होगा कि आप वही **चुनें** जिसे **खोजना** चाहते हैं:
 
-![Cheat Engine - आप क्या search कर रहे हैं?: आमतौर पर numbers को 4bytes form में store किया जाता है, लेकिन आप उन्हें double या float formats में भी ढूँढ सकते हैं, या हो सकता है कि आप कुछ और खोजना चाहते हों...](<../../images/image (324).png>)
+![चीट इंजन - आप क्या खोज रहे हैं?: आमतौर पर संख्याएँ 4 बाइट के रूप में संग्रहीत होती हैं, लेकिन वे डबल या फ़्लोट फ़ॉर्मैट में भी हो सकती हैं, या आप...](<../../images/image (324).png>)
 
-आप **searches** के अलग-अलग **types** भी चुन सकते हैं:
+आप **खोजों** के **अलग-अलग** प्रकार भी चुन सकते हैं:
 
-![Cheat Engine - आप क्या search कर रहे हैं?: आप searches के अलग-अलग types भी चुन सकते हैं](<../../images/image (311).png>)
+![चीट इंजन - आप क्या खोज रहे हैं?: आप खोजों के अलग-अलग प्रकार भी चुन सकते हैं](<../../images/image (311).png>)
 
-आप **memory scan करते समय game को रोकने** के लिए checkbox भी select कर सकते हैं:
+आप मेमोरी स्कैन करते समय **गेम को रोकने** के लिए बॉक्स पर निशान भी लगा सकते हैं:
 
-![Cheat Engine - आप क्या search कर रहे हैं?: आप memory scan करते समय game को रोकने के लिए checkbox भी select कर सकते हैं](<../../images/image (1052).png>)
+![चीट इंजन - आप क्या खोज रहे हैं?: मेमोरी स्कैन करते समय गेम को रोकने के लिए बॉक्स पर निशान भी लगा सकते हैं](<../../images/image (1052).png>)
 
-### Hotkeys
+### <span class="translation-source-anchor" id="hotkeys"></span>हॉटकी
 
-_**Edit --> Settings --> Hotkeys**_ में आप अलग-अलग उद्देश्यों के लिए विभिन्न **hotkeys** set कर सकते हैं, जैसे **game को रोकना** (जो उस समय काफी उपयोगी होता है जब आप memory scan करना चाहते हैं)। अन्य options भी उपलब्ध हैं:
+_**Edit --> Settings --> Hotkeys**_ में आप अलग-अलग कामों के लिए अलग-अलग **हॉटकी** सेट कर सकते हैं, जैसे **गेम** को **रोकना** (यह काफ़ी उपयोगी है, अगर आप किसी समय मेमोरी स्कैन करना चाहें)। अन्य विकल्प भी उपलब्ध हैं:
 
-![आप क्या search कर रहे हैं? - Hotkeys: Edit -- Settings -- Hotkeys में आप अलग-अलग उद्देश्यों के लिए विभिन्न hotkeys set कर सकते हैं, जैसे game को रोकना (जो उस समय काफी उपयोगी होता है जब आप...](<../../images/image (864).png>)
+![आप क्या खोज रहे हैं? - हॉटकी: Edit -- Settings -- Hotkeys में आप अलग-अलग कामों के लिए अलग-अलग हॉटकी सेट कर सकते हैं, जैसे गेम को रोकना (जो काफ़ी उपयोगी है, अगर आप किसी समय...](<../../images/image (864).png>)
 
-## Value को modify करना
+## <span class="translation-source-anchor" id="modifying-the-value"></span>मान बदलना
 
-जब आप वह **value** **ढूँढ लेते हैं** जिसे आप **search** कर रहे हैं (इसके बारे में आगे के steps में अधिक जानकारी दी गई है), तो आप उस पर double-click करके और फिर उसकी value पर double-click करके उसे **modify** कर सकते हैं:
+जब आपको पता **चल जाए** कि आप जिस **मान को ढूँढ़ रहे हैं** , वह **कहाँ है** (इस बारे में अगले चरणों में और बताया गया है), तो उस पर डबल-क्लिक करके और फिर उसके मान पर डबल-क्लिक करके आप उसे **बदल** सकते हैं:
 
-![Hotkeys - Value को modify करना: जब आप वह value ढूँढ लेते हैं जिसे आप search कर रहे हैं (इसके बारे में आगे के steps में अधिक जानकारी दी गई है), तो आप उस पर double-click करके और फिर उसकी value पर double-click करके...](<../../images/image (563).png>)
+![हॉटकी - मान बदलना: जब आपको पता चल जाए कि आप जिस मान को ढूँढ़ रहे हैं, वह कहाँ है (इस बारे में अगले चरणों में और बताया गया है), तो उस पर डबल-क्लिक करके और फिर उसके मान पर डबल-क्लिक करके आप उसे बदल सकते हैं...](<../../images/image (563).png>)
 
-अंत में memory में modification करने के लिए **checkmark select** करें:
+और अंत में, मेमोरी में बदलाव लागू करने के लिए **चेकबॉक्स पर निशान** लगाएँ:
 
-![Hotkeys - Value को modify करना: अंत में memory में modification करने के लिए checkmark select करें](<../../images/image (385).png>)
+![हॉटकी - मान बदलना: और अंत में, मेमोरी में बदलाव लागू करने के लिए चेकबॉक्स पर निशान लगाएँ](<../../images/image (385).png>)
 
-**Memory** में किया गया **change** तुरंत **apply** हो जाएगा (ध्यान दें कि जब तक game इस value का दोबारा उपयोग नहीं करता, तब तक यह value game में **update नहीं होगी**)।
+**मेमोरी** में **बदलाव** तुरंत **लागू** हो जाएगा (ध्यान दें कि जब तक गेम इस मान का फिर से उपयोग नहीं करता, तब तक मान **गेम में अपडेट नहीं होगा**)।
 
-## Value को search करना
+## <span class="translation-source-anchor" id="searching-the-value"></span>मान खोजना
 
-मान लेते हैं कि कोई महत्वपूर्ण value (जैसे आपके user की life) है जिसे आप बढ़ाना चाहते हैं और आप इस value को memory में ढूँढ रहे हैं।
+तो, मान लेते हैं कि कोई महत्वपूर्ण मान है (जैसे आपके उपयोगकर्ता का जीवन), जिसे आप बढ़ाना चाहते हैं, और आप इस मान को मेमोरी में ढूँढ़ रहे हैं)
 
-### ज्ञात change के माध्यम से
+### <span class="translation-source-anchor" id="through-a-known-change"></span>ज्ञात बदलाव के ज़रिए
 
-मान लेते हैं कि आप value 100 खोज रहे हैं। आप उस value को search करके **scan perform** करते हैं और आपको बहुत-से matches मिलते हैं:
+मान लीजिए कि आप 100 मान ढूँढ़ रहे हैं। उस मान को खोजने के लिए आप **स्कैन करते हैं** और आपको कई मेल मिलते हैं:
 
-![Value को search करना - ज्ञात change के माध्यम से: मान लेते हैं कि आप value 100 खोज रहे हैं। आप उस value को search करके scan perform करते हैं और आपको बहुत-से matches मिलते हैं](<../../images/image (108).png>)
+![मान खोजना - ज्ञात बदलाव के ज़रिए: मान लीजिए कि आप 100 मान ढूँढ़ रहे हैं। उस मान को खोजने के लिए आप स्कैन करते हैं और आपको कई मेल मिलते हैं](<../../images/image (108).png>)
 
-फिर आप ऐसा कुछ करते हैं जिससे **value बदल जाती है**, और आप game को **रोककर** एक **next scan perform** करते हैं:
+फिर, आप कुछ ऐसा करते हैं जिससे **मान बदल जाता है**, और गेम को **रोककर** **अगला स्कैन** **करते हैं**:
 
-![Value को search करना - ज्ञात change के माध्यम से: फिर आप ऐसा कुछ करते हैं जिससे value बदल जाती है, और आप game को रोककर next scan perform करते हैं](<../../images/image (684).png>)
+![मान खोजना - ज्ञात बदलाव के ज़रिए: फिर, आप कुछ ऐसा करते हैं जिससे मान बदल जाता है, और गेम को रोककर अगला स्कैन करते हैं](<../../images/image (684).png>)
 
-Cheat Engine उन **values** को search करेगा जो **100 से नई value में बदल गई हैं**। बधाई हो, आपको उस value का **address** मिल गया है जिसे आप खोज रहे थे; अब आप इसे modify कर सकते हैं।\
-_यदि अभी भी कई values हैं, तो उस value को फिर से modify करने के लिए कुछ करें और addresses को filter करने के लिए एक और "next scan" perform करें।_
+Cheat Engine उन **मानों** को खोजेगा जो **100 से नए मान में बदल गए** हैं। बधाई हो, आपने उस मान का **पता** **ढूँढ़ लिया** जिसे आप खोज रहे थे। अब आप इसे बदल सकते हैं।\
+_अगर अभी भी कई मान दिख रहे हैं, तो उस मान को फिर से बदलने के लिए कुछ करें और पतों को छाँटने के लिए एक और "अगला स्कैन" करें।_
 
-### Unknown Value, known change
+### <span class="translation-source-anchor" id="unknown-value-known-change"></span>अज्ञात मान, ज्ञात बदलाव
 
-ऐसी स्थिति में जहाँ आपको **value का पता नहीं है**, लेकिन आप जानते हैं कि इसे **कैसे बदला जा सकता है** (और change की value भी पता है), आप अपना number खोज सकते हैं।
+इस स्थिति में, अगर आपको **मान नहीं पता** , लेकिन आप जानते हैं कि **उसे कैसे बदलना है** (और बदलाव का मान भी जानते हैं), तो आप अपना नंबर ढूँढ़ सकते हैं।
 
-सबसे पहले "**Unknown initial value**" type का scan perform करें:
+तो, "**अज्ञात प्रारंभिक मान**" प्रकार का स्कैन करके शुरू करें:
 
-![ज्ञात change के माध्यम से - Unknown Value, known change: सबसे पहले " Unknown initial value " type का scan perform करें](<../../images/image (890).png>)
+![ज्ञात बदलाव के ज़रिए - अज्ञात मान, ज्ञात बदलाव: तो, "अज्ञात प्रारंभिक मान" प्रकार का स्कैन करके शुरू करें](<../../images/image (890).png>)
 
-फिर value को बदलें, बताएं कि **value** **कैसे बदली** (मेरे मामले में यह 1 से कम हुई थी) और एक **next scan** perform करें:
+फिर, मान बदलें, बताएं कि **मान** में **कैसा** **बदलाव हुआ** (मेरे मामले में यह 1 से कम हुआ) और **अगला स्कैन** करें:
 
-![ज्ञात change के माध्यम से - Unknown Value, known change: फिर value को बदलें, बताएं कि value कैसे बदली (मेरे मामले में यह 1 से कम हुई थी) और next scan perform करें](<../../images/image (371).png>)
+![ज्ञात बदलाव के ज़रिए - अज्ञात मान, ज्ञात बदलाव: फिर, मान बदलें, बताएं कि मान में कैसा बदलाव हुआ (मेरे मामले में यह 1 से कम हुआ) और अगला स्कैन करें](<../../images/image (371).png>)
 
-आपके सामने वे सभी **values** प्रस्तुत की जाएँगी जो चुने गए तरीके से **modify हुई हैं**:
+आपको **चुने हुए तरीके से बदले गए सभी मान** दिखाए जाएंगे:
 
-![ज्ञात change के माध्यम से - Unknown Value, known change: आपके सामने वे सभी values प्रस्तुत की जाएँगी जो चुने गए तरीके से modify हुई हैं](<../../images/image (569).png>)
+![ज्ञात बदलाव के ज़रिए - अज्ञात मान, ज्ञात बदलाव: आपको चुने हुए तरीके से बदले गए सभी मान दिखाए जाएंगे](<../../images/image (569).png>)
 
-जब आपको अपनी value मिल जाए, तो आप उसे modify कर सकते हैं।
+अपना मान ढूँढ़ लेने के बाद, आप उसे बदल सकते हैं।
 
-ध्यान दें कि **बहुत-से possible changes** हो सकते हैं और results को filter करने के लिए आप इन **steps** को जितनी बार चाहें perform कर सकते हैं:
+ध्यान दें कि **कई तरह के बदलाव संभव हैं** और नतीजों को छाँटने के लिए आप ये **चरण जितनी बार चाहें दोहरा सकते हैं** :
 
-![ज्ञात change के माध्यम से - Unknown Value, known change: ध्यान दें कि बहुत-से possible changes हो सकते हैं और results को filter करने के लिए आप इन steps को जितनी बार चाहें perform कर सकते हैं](<../../images/image (574).png>)
+![ज्ञात बदलाव के ज़रिए - अज्ञात मान, ज्ञात बदलाव: ध्यान दें कि कई तरह के बदलाव संभव हैं और नतीजों को छाँटने के लिए आप ये चरण जितनी बार चाहें दोहरा सकते हैं](<../../images/image (574).png>)
 
-### Random Memory Address - code ढूँढना
+### <span class="translation-source-anchor" id="random-memory-address---finding-the-code"></span>रैंडम मेमोरी पता - कोड ढूँढ़ना
 
-अब तक हमने सीखा कि किसी value को store करने वाला address कैसे ढूँढते हैं, लेकिन बहुत संभव है कि **game के अलग-अलग executions में वह address memory में अलग-अलग स्थानों पर हो**। इसलिए आइए जानें कि उस address को हमेशा कैसे ढूँढा जाए।
+अब तक हमने सीखा कि किसी मान को रखने वाला पता कैसे ढूँढ़ें, लेकिन इस बात की बहुत संभावना है कि **गेम के अलग-अलग बार चलने पर वह पता मेमोरी में अलग-अलग जगहों पर हो**। तो आइए जानें कि उस पते को हर बार कैसे ढूँढ़ा जाए।
 
-ऊपर बताए गए कुछ तरीकों का उपयोग करके वह address ढूँढें जहाँ आपका current game महत्वपूर्ण value store कर रहा है। फिर (यदि आप चाहें तो game को रोककर) मिले हुए **address** पर **right-click** करें और "**Find out what accesses this address**" या "**Find out what writes to this address**" select करें:
+ऊपर बताए गए तरीकों में से कुछ का इस्तेमाल करके, वह पता ढूँढ़ें जहाँ आपका मौजूदा गेम महत्वपूर्ण मान रख रहा है। फिर (चाहें तो गेम रोककर) मिले हुए **पते** पर **दायाँ क्लिक** करें और "**पता एक्सेस करने वाले निर्देश खोजें**" या "**पते पर लिखने वाले निर्देश खोजें**" चुनें:
 
-![Unknown Value, known change - Random Memory Address - code ढूँढना: ऊपर बताए गए कुछ तरीकों का उपयोग करके वह address ढूँढें जहाँ आपका current game महत्वपूर्ण value store कर रहा है। फिर...](<../../images/image (1067).png>)
+![अज्ञात मान, ज्ञात बदलाव - रैंडम मेमोरी पता - कोड ढूँढ़ना: ऊपर बताए गए तरीकों में से कुछ का इस्तेमाल करके, वह पता ढूँढ़ें जहाँ आपका मौजूदा गेम महत्वपूर्ण मान रख रहा है। फिर...](<../../images/image (1067).png>)
 
-**पहला option** यह जानने के लिए उपयोगी है कि **code के कौन-से parts** इस **address** का **उपयोग** कर रहे हैं (यह अन्य चीज़ों के लिए भी उपयोगी है, जैसे यह जानना कि game के **code को कहाँ modify किया जा सकता है**)।\
-**दूसरा option** अधिक **specific** है और इस मामले में अधिक उपयोगी होगा, क्योंकि हम यह जानना चाहते हैं कि **यह value कहाँ से write की जा रही है**।
+**पहला विकल्प** यह जानने में उपयोगी है कि इस **पते** का उपयोग कोड के कौन-से **हिस्से** कर रहे हैं (जो ऐसी और चीज़ों के लिए उपयोगी है, जैसे कि **कोड** **का उपयोग** गेम के **कोड में कहाँ बदलाव कर सकते हैं, यह जानना** )।\
+**दूसरा विकल्प** अधिक **विशिष्ट** है, और इस मामले में अधिक उपयोगी होगा, क्योंकि हम यह जानना चाहते हैं कि **यह मान कहाँ से लिखा जा रहा है**।
 
-इनमें से किसी एक option को select करने के बाद **debugger** program से **attach** हो जाएगा और एक नई **empty window** दिखाई देगी। अब **game खेलें** और उस **value को modify** करें (game को restart किए बिना)। **Window** में उन **addresses** की list आ जानी चाहिए जो **value को modify** कर रहे हैं:
+इनमें से कोई एक विकल्प चुनने के बाद, **डिबगर** प्रोग्राम से **जुड़** जाएगा और एक नई **खाली विंडो** दिखाई देगी। अब **गेम** **खेलें** और उस **मान** में **बदलाव** करें (गेम को फिर से शुरू किए बिना)। **विंडो** में वे **पते** **दिखने** चाहिए जो इस **मान** में **बदलाव** कर रहे हैं:
 
-![Unknown Value, known change - Random Memory Address - code ढूँढना: इनमें से किसी एक option को select करने के बाद debugger program से attach हो जाएगा और एक नई empty window दिखाई देगी। अब...](<../../images/image (91).png>)
+![अज्ञात मान, बदलाव ज्ञात — रैंडम मेमोरी पता — कोड ढूँढ़ना: इनमें से कोई एक विकल्प चुनने के बाद, डिबगर प्रोग्राम से जुड़ जाएगा और एक नई खाली विंडो दिखाई देगी...](<../../images/image (91).png>)
 
-अब जब आपको वह address मिल गया है जो value को modify कर रहा है, तो आप अपनी इच्छा के अनुसार **code modify** कर सकते हैं (Cheat Engine इसे NOPs के लिए बहुत जल्दी modify करने की सुविधा देता है):
+अब जब आपने वह पता ढूँढ़ लिया है जो मान में बदलाव कर रहा है, तो आप **अपनी इच्छानुसार कोड में बदलाव कर सकते हैं** (Cheat Engine आपको इसे बहुत जल्दी NOP में बदलने देता है):
 
-![Unknown Value, known change - Random Memory Address - code ढूँढना: अब जब आपको वह address मिल गया है जो value को modify कर रहा है, तो आप अपनी इच्छा के अनुसार code modify कर सकते हैं (Cheat Engine...](<../../images/image (1057).png>)
+![अज्ञात मान, बदलाव ज्ञात — रैंडम मेमोरी पता — कोड ढूँढ़ना: अब जब आपने वह पता ढूँढ़ लिया है जो मान में बदलाव कर रहा है, तो आप अपनी इच्छानुसार कोड में बदलाव कर सकते हैं (Cheat Engine...](<../../images/image (1057).png>)
 
-अब आप इसे इस तरह modify कर सकते हैं कि code आपके number को प्रभावित न करे या हमेशा positive तरीके से प्रभावित करे।
+इस तरह, आप इसमें बदलाव कर सकते हैं ताकि कोड आपके अंक को प्रभावित न करे, या हमेशा उसे सकारात्मक रूप से प्रभावित करे।
 
-### Random Memory Address - pointer ढूँढना
+### <span class="translation-source-anchor" id="random-memory-address---finding-the-pointer"></span>रैंडम मेमोरी पता — पॉइंटर ढूँढ़ना
 
-पिछले steps का पालन करते हुए वह स्थान ढूँढें जहाँ आपकी रुचि वाली value है। फिर "**Find out what writes to this address**" का उपयोग करके पता लगाएँ कि कौन-सा address इस value को write करता है और disassembly view खोलने के लिए उस पर double-click करें:
+पिछले चरणों का पालन करते हुए, वह मान ढूँढ़ें जिसमें आपकी रुचि है। फिर, "**पता पर क्या लिखता है, यह पता लगाएँ**" का उपयोग करके पता करें कि कौन-सा पता यह मान लिखता है और डिसअसेंबली दृश्य खोलने के लिए उस पर डबल-क्लिक करें:
 
-![Random Memory Address - code ढूँढना - Random Memory Address - pointer ढूँढना: पिछले steps का पालन करते हुए वह स्थान ढूँढें जहाँ आपकी रुचि वाली value है। फिर " Find out...](<../../images/image (1039).png>)
+![रैंडम मेमोरी पता — कोड ढूँढ़ना — रैंडम मेमोरी पता — पॉइंटर ढूँढ़ना: पिछले चरणों का पालन करते हुए, वह मान ढूँढ़ें जिसमें आपकी रुचि है। फिर, " पता पर क्या लिखता है, यह पता लगाएँ..."](<../../images/image (1039).png>)
 
-फिर **"\[]"** के बीच मौजूद hex value को **search** करके एक नया scan perform करें (इस मामले में $edx की value):
+फिर, **"\[]" के बीच का हेक्स मान खोजते हुए** एक नया स्कैन करें (इस मामले में $edx का मान):
 
-![Random Memory Address - code ढूँढना - Random Memory Address - pointer ढूँढना: फिर " ()" के बीच मौजूद hex value को search करके एक नया scan perform करें (इस मामले में $edx की value)](<../../images/image (994).png>)
+![रैंडम मेमोरी पता — कोड ढूँढ़ना — रैंडम मेमोरी पता — पॉइंटर ढूँढ़ना: फिर, " ()" के बीच का हेक्स मान खोजते हुए एक नया स्कैन करें (इस मामले में $edx का मान)](<../../images/image (994).png>)
 
-(_यदि कई results दिखाई दें, तो आमतौर पर सबसे छोटे address वाला result आवश्यक होता है_)\
-अब हमें वह **pointer मिल गया है जो हमारी रुचि वाली value को modify करेगा**।
+(_यदि कई परिणाम दिखाई दें, तो आम तौर पर सबसे छोटा पता वाला चुनना चाहिए_)\
+अब हमने **वह पॉइंटर ढूँढ़ लिया है जो उस मान में बदलाव करेगा जिसमें हमारी रुचि है**।
 
-"**Add Address Manually**" पर click करें:
+"**पता मैन्युअल रूप से जोड़ें**" पर क्लिक करें:
 
-![Random Memory Address - code ढूँढना - Random Memory Address - pointer ढूँढना: " Add Address Manually " पर click करें](<../../images/image (990).png>)
+![रैंडम मेमोरी पता — कोड ढूँढ़ना — रैंडम मेमोरी पता — पॉइंटर ढूँढ़ना: " पता मैन्युअल रूप से जोड़ें " पर क्लिक करें](<../../images/image (990).png>)
 
-अब "Pointer" checkbox पर click करें और मिले हुए address को text box में add करें (इस स्थिति में, पिछली image में मिला address "Tutorial-i386.exe"+2426B0 था):
+अब, "Pointer" चेकबॉक्स पर क्लिक करें और टेक्स्ट बॉक्स में मिला हुआ पता जोड़ें (इस उदाहरण में, पिछली छवि में मिला पता "Tutorial-i386.exe"+2426B0 था):
 
-![Random Memory Address - code ढूँढना - Random Memory Address - pointer ढूँढना: अब "Pointer" checkbox पर click करें और मिले हुए address को text box में add करें (इस स्थिति में,...](<../../images/image (392).png>)
+![रैंडम मेमोरी पता — कोड ढूँढ़ना — रैंडम मेमोरी पता — पॉइंटर ढूँढ़ना: अब, "Pointer" चेकबॉक्स पर क्लिक करें और टेक्स्ट बॉक्स में मिला हुआ पता जोड़ें (इस उदाहरण में,...](<../../images/image (392).png>)
 
-(ध्यान दें कि आपके द्वारा दिए गए pointer address से पहला "Address" अपने-आप populate हो जाता है।)
+(ध्यान दें कि आपके द्वारा दर्ज किए गए पॉइंटर पते से पहला "Address" अपने आप भर जाता है)
 
-OK पर click करें और एक नया pointer create हो जाएगा:
+OK पर क्लिक करें और एक नया पॉइंटर बन जाएगा:
 
-![Random Memory Address - code ढूँढना - Random Memory Address - pointer ढूँढना: OK पर click करें और एक नया pointer create हो जाएगा](<../../images/image (308).png>)
+![रैंडम मेमोरी पता — कोड ढूँढ़ना — रैंडम मेमोरी पता — पॉइंटर ढूँढ़ना: OK पर क्लिक करें और एक नया पॉइंटर बन जाएगा](<../../images/image (308).png>)
 
-अब हर बार जब आप उस value को modify करेंगे, तो आप महत्वपूर्ण value को modify कर रहे होंगे, भले ही वह memory address अलग हो जहाँ value मौजूद है।
+अब, हर बार जब आप उस मान में बदलाव करते हैं, तो आप **महत्वपूर्ण मान में बदलाव कर रहे होते हैं, भले ही मान का मेमोरी पता अलग हो।**
 
-### Code Injection
+### <span class="translation-source-anchor" id="code-injection"></span>कोड इंजेक्शन
 
-Code injection एक technique है जिसमें आप target process में code का एक हिस्सा inject करते हैं और फिर code के execution को अपने लिखे हुए code से होकर जाने के लिए reroute करते हैं (जैसे points घटाने के बजाय आपको points देना)।
+कोड इंजेक्शन एक ऐसी तकनीक है जिसमें आप लक्ष्य प्रक्रिया में कोड का एक अंश डालते हैं और फिर कोड के निष्पादन को इस तरह मोड़ते हैं कि वह आपके लिखे हुए कोड से होकर गुज़रे (जैसे आराम करने के बजाय आपको अंक देना)।
 
-मान लें कि आपको वह address मिल गया है जो आपके player की life में से 1 subtract कर रहा है:
+तो कल्पना करें कि आपको वह पता मिल गया है जो आपके खिलाड़ी की जान से 1 घटा रहा है:
 
-![Random Memory Address - pointer ढूँढना - Code Injection: मान लें कि आपको वह address मिल गया है जो आपके player की life में से 1 subtract कर रहा है](<../../images/image (203).png>)
+![रैंडम मेमोरी एड्रेस - पॉइंटर ढूँढ़ना - कोड इंजेक्शन: तो कल्पना करें कि आपको वह पता मिल गया है जो आपके खिलाड़ी की जान से 1 घटा रहा है](<../../images/image (203).png>)
 
-**disassemble code** प्राप्त करने के लिए Show disassembler पर click करें।\
-फिर Auto assemble window खोलने के लिए **CTRL+a** दबाएँ और _**Template --> Code Injection**_ select करें।
+डिसअसेंबल किया गया **कोड** पाने के लिए Show disassembler पर क्लिक करें।\
+फिर, Auto assemble विंडो खोलने के लिए **CTRL+a** दबाएँ और _**Template --> Code Injection**_ चुनें।
 
-![Random Memory Address - pointer ढूँढना - Code Injection: फिर Auto assemble window खोलने के लिए CTRL+a दबाएँ और Template -- Code Injection select करें](<../../images/image (902).png>)
+![रैंडम मेमोरी एड्रेस - पॉइंटर ढूँढ़ना - कोड इंजेक्शन: फिर, Auto assemble विंडो खोलने के लिए CTRL+a दबाएँ और Template -- Code Injection चुनें](<../../images/image (902).png>)
 
-उस instruction का **address भरें जिसे आप modify करना चाहते हैं** (यह आमतौर पर अपने-आप भर जाता है):
+उस **निर्देश का पता भरें जिसे आप संशोधित करना चाहते हैं** (यह आमतौर पर अपने-आप भरा होता है):
 
-![Random Memory Address - pointer ढूँढना - Code Injection: उस instruction का address भरें जिसे आप modify करना चाहते हैं (यह आमतौर पर अपने-आप भर जाता है)](<../../images/image (744).png>)
+![रैंडम मेमोरी एड्रेस - पॉइंटर ढूँढ़ना - कोड इंजेक्शन: उस निर्देश का पता भरें जिसे आप संशोधित करना चाहते हैं (यह आमतौर पर अपने-आप भरा होता है)](<../../images/image (744).png>)
 
-एक template generate किया जाएगा:
+एक टेम्पलेट बन जाएगा:
 
-![Random Memory Address - pointer ढूँढना - Code Injection: एक template generate किया जाएगा](<../../images/image (944).png>)
+![रैंडम मेमोरी एड्रेस - पॉइंटर ढूँढ़ना - कोड इंजेक्शन: एक टेम्पलेट बन जाएगा](<../../images/image (944).png>)
 
-अब अपना नया assembly code "**newmem**" section में insert करें और यदि आप original code को execute नहीं करना चाहते, तो उसे "**originalcode**" से remove कर दें**.** इस example में injected code 1 subtract करने के बजाय 2 points add करेगा:
+तो, अपना नया असेंबली कोड "**newmem**" सेक्शन में डालें और अगर आप मूल कोड को निष्पादित नहीं करना चाहते हैं, तो "**originalcode**" से उसे हटा दें। इस उदाहरण में इंजेक्ट किया गया कोड 1 घटाने के बजाय 2 अंक जोड़ देगा:
 
-![Random Memory Address - pointer ढूँढना - Code Injection: अब अपना नया assembly code " newmem " section में insert करें और यदि आप original code को execute नहीं करना चाहते, तो उसे " originalcode " से...](<../../images/image (521).png>)
+![रैंडम मेमोरी एड्रेस - पॉइंटर ढूँढ़ना - कोड इंजेक्शन: तो, अपना नया असेंबली कोड " newmem " सेक्शन में डालें और अगर आप मूल कोड को निष्पादित नहीं करना चाहते हैं, तो " originalcode " से उसे हटा दें...](<../../images/image (521).png>)
 
-**execute आदि पर click करें और आपका code program में inject हो जाना चाहिए, जिससे functionality का behaviour बदल जाएगा!**
+**Execute पर क्लिक करें और बाकी चरण पूरे करें; आपका कोड प्रोग्राम में इंजेक्ट हो जाना चाहिए और फ़ंक्शन का व्यवहार बदल जाना चाहिए।!**
 
-## AOB signatures के साथ relocation-safe code injection
+## <span class="translation-source-anchor" id="relocation-safe-code-injection-with-aob-signatures"></span>AOB सिग्नेचर के साथ रिलोकेशन-सुरक्षित कोड इंजेक्शन
 
-`game.exe+123456` पर hook करने वाली script ASLR या software update के बाद काम करना बंद कर सकती है। एक **Array of Bytes (AOB) signature** instruction के आसपास के machine code से उस instruction को ढूँढती है। Search को एक module तक सीमित करने के लिए `aobscanmodule` का उपयोग करें। Signature इतनी लंबी रखें कि केवल एक match मिले। Relocation bytes, addresses और ऐसे अन्य bytes के लिए wildcard का उपयोग करें जो बदल सकते हैं। जिस पूरी instruction को restore करना है, उस पर wildcard का उपयोग न करें।<sup>[[4]](#references)</sup>
+`game.exe+123456` को हुक करने वाली स्क्रिप्ट ASLR या सॉफ़्टवेयर अपडेट के बाद काम करना बंद कर सकती है। **बाइट्स की ऐरे (AOB) सिग्नेचर** इसके बजाय आसपास के मशीन कोड से निर्देश ढूँढ़ती है। खोज को एक मॉड्यूल तक सीमित रखने के लिए `aobscanmodule` का उपयोग करें। सिग्नेचर इतना लंबा रखें कि उससे केवल एक मैच मिले। रिलोकेशन वाले बाइट्स, पतों और अन्य बदल सकने वाले बाइट्स के लिए वाइल्डकार्ड का उपयोग करें। जिस पूरे निर्देश को आपको पुनर्स्थापित करना है, उसके लिए वाइल्डकार्ड का उपयोग न करें।<sup>[[4]](#references)</sup>
 
-Memory View में instruction select करें और **Tools → Auto Assemble → Template → AOB Injection** का उपयोग करें। Generate हुआ `[DISABLE]` block महत्वपूर्ण है। इसे overwrite किए गए प्रत्येक byte को restore करना और allocation को free करना आवश्यक है।<sup>[[4]](#references)</sup>
+Memory View में निर्देश चुनें और **Tools → Auto Assemble → Template → AOB Injection** का उपयोग करें। बनाया गया `[DISABLE]` ब्लॉक महत्वपूर्ण है। इसमें ओवरराइट किए गए हर बाइट को पुनर्स्थापित करना और आवंटन को मुक्त करना ज़रूरी है।<sup>[[4]](#references)</sup>
 
 <details>
-<summary>Minimal x64 AOB injection skeleton</summary>
+<summary>न्यूनतम x64 AOB इंजेक्शन ढाँचा</summary>
+
 ```asm
 [ENABLE]
 aobscanmodule(INJECT,game.exe,F3 0F 11 83 A0 00 00 00 48 8B)
@@ -171,98 +172,101 @@ alloc(newmem,1024,INJECT)
 label(return)
 registersymbol(INJECT)
 newmem:
-movss [rbx+000000A0],xmm0
-jmp return
+  movss [rbx+000000A0],xmm0
+  jmp return
 INJECT:
-jmp newmem
-nop
-nop
-nop
+  jmp newmem
+  nop
+  nop
+  nop
 return:
 [DISABLE]
 INJECT:
-db F3 0F 11 83 A0 00 00 00
+  db F3 0F 11 83 A0 00 00 00
 unregistersymbol(INJECT)
 dealloc(newmem)
 ```
+
 </details>
 
-स्क्रिप्ट enable करने से पहले इन बिंदुओं को verify करें:
+स्क्रिप्ट सक्षम करने से पहले, इन बिंदुओं की जाँच करें:
 
-1. AOB केवल **एक** address लौटाता है। यदि यह अधिक लौटाता है, तो दोनों ओर stable instructions जोड़ें।
-2. Jump पूरी instructions को replace करता है। किसी instruction को कभी split न करें।
-3. Allocated cave generated jump से reachable है। x64 पर far allocation के लिए 14-byte jump की आवश्यकता हो सकती है।
-4. Injected code उन registers, flags और stack alignment को preserve करता है जिनकी original function अपेक्षा करती है।
-5. Disable block exact original bytes को restore करता है। Table save करने से पहले enable और disable को कई बार test करें।
+1. AOB से **एक** पता मिलता है। अगर एक से अधिक पते मिलें, तो दोनों ओर स्थिर निर्देश जोड़ें।
+2. जंप पूरे निर्देशों को बदल देता है। किसी निर्देश को कभी विभाजित न करें।
+3. आवंटित मेमोरी क्षेत्र तक जनरेट किए गए जंप से पहुँचा जा सकता है। x64 पर, दूर के मेमोरी क्षेत्र के लिए 14-बाइट का जंप आवश्यक हो सकता है।
+4. इंजेक्ट किया गया कोड उन रजिस्टरों, फ़्लैग और स्टैक अलाइनमेंट को सुरक्षित रखता है जिनकी मूल फ़ंक्शन अपेक्षा करता है।
+5. डिसेबल ब्लॉक मूल बाइट्स को हूबहू पुनर्स्थापित करता है। टेबल सेव करने से पहले इसे कई बार सक्षम और अक्षम करके जाँचें।
 
-## Reliable pointer workflow
+## <span class="translation-source-anchor" id="reliable-pointer-workflow"></span>विश्वसनीय पॉइंटर वर्कफ़्लो
 
-एक run में मिला pointer केवल एक candidate है। कई fresh executions में pointer maps बनाएं और उन सभी के विरुद्ध rescan करें। Captures के बीच target को restart करें, ताकि ASLR और heap allocations बदलें। ऐसे paths को प्राथमिकता दें जिनका base कोई module या अन्य stable symbol हो। उन paths को reject करें जो केवल एक save, level या object instance के साथ काम करते हैं।
+एक रन में मिला पॉइंटर केवल एक संभावित उम्मीदवार होता है। कई नए निष्पादनों में पॉइंटर मैप बनाएँ और उन सभी के आधार पर फिर से स्कैन करें। कैप्चर के बीच लक्ष्य को रीस्टार्ट करें, ताकि ASLR और हीप आवंटन बदल जाएँ। ऐसे पाथ चुनें जिनका बेस कोई मॉड्यूल या अन्य स्थिर सिंबल हो। ऐसे पाथ अस्वीकार करें जो केवल एक सेव, लेवल या ऑब्जेक्ट इंस्टेंस के साथ काम करते हों।
 
-**The pointer must end with specific offsets** filter और इसका deviation option तब उपयोगी paths को बनाए रख सकता है जब builds के बीच कोई nearby field move हो। 7.5 release में यह deviation control भी जोड़ा गया था। यह एक filter है, pointer chain के stable होने का proof नहीं।<sup>[[1]](#references)</sup>
+**पॉइंटर का अंत विशिष्ट ऑफ़सेट पर होना चाहिए** फ़िल्टर और उसका विचलन विकल्प तब उपयोगी पाथ बनाए रख सकता है, जब बिल्ड के बीच पास का कोई फ़ील्ड बदलता हो। 7.5 रिलीज़ में यह विचलन नियंत्रण भी जोड़ा गया था। यह एक फ़िल्टर है, इस बात का प्रमाण नहीं कि पॉइंटर चेन स्थिर है।<sup>[[1]](#references)</sup>
 
-जब कोई structure pointer scanning के लिए बहुत अधिक बार move हो, तो उस instruction को hook करें जो उसे access करती है। Live object pointer को किसी register से allocated symbol में capture करें। Entity lists और managed objects के लिए यह अक्सर अधिक reliable होता है।
+जब कोई स्ट्रक्चर पॉइंटर स्कैनिंग के लिए बहुत बार बदलता हो, तो उसे एक्सेस करने वाले निर्देश पर हुक लगाएँ। किसी रजिस्टर से लाइव ऑब्जेक्ट पॉइंटर को आवंटित सिंबल में कैप्चर करें। एंटिटी लिस्ट और मैनेज्ड ऑब्जेक्ट के लिए यह अक्सर अधिक विश्वसनीय होता है।
 
-## Values scan करने के बजाय code tracing
+## <span class="translation-source-anchor" id="tracing-code-instead-of-scanning-values"></span>वैल्यू स्कैन करने के बजाय कोड ट्रेस करना
 
-जब value सीधे modify हो रही हो, तो **Find out what writes to this address** का उपयोग करें। जब आपको owning object की आवश्यकता हो या write copied data के माध्यम से होती हो, तो **Find out what accesses this address** का उपयोग करें। Target में केवल एक action trigger करें। फिर hit count और register state की तुलना करें।
+जब मान सीधे संशोधित होता है, तब **पता करें कि इस पते पर कौन लिखता है** का उपयोग करें। जब आपको स्वामी ऑब्जेक्ट की आवश्यकता हो या डेटा की कॉपी के माध्यम से लेखन होता हो, तब **पता करें कि इस पते तक कौन पहुँचता है** का उपयोग करें। लक्ष्य में केवल एक कार्रवाई करें। फिर हिट की संख्या और रजिस्टर की स्थिति की तुलना करें।
 
-**Ultimap 2** supported Intel CPUs पर Intel Processor Trace का उपयोग करता है। यह हर instruction को step करने की तुलना में कम interruption के साथ executed control flow record करता है। उस code के लिए filter करें जो interesting action के दौरान execute हुआ था और उस code को हटा दें जो idle capture के दौरान भी execute हुआ था। Intel PT कोई stealth feature नहीं है। Target tracing, timing changes या स्वयं Cheat Engine का पता लगा सकता है।<sup>[[1]](#references)</sup>
+**Ultimap 2** समर्थित Intel CPU पर Intel Processor Trace का उपयोग करता है। यह हर निर्देश पर स्टेप करने की तुलना में कम व्यवधान के साथ निष्पादित कंट्रोल फ़्लो रिकॉर्ड करता है। उस कोड को फ़िल्टर करें जो दिलचस्प कार्रवाई के दौरान निष्पादित हुआ, और उस कोड को हटाएँ जो निष्क्रिय अवस्था के कैप्चर के दौरान भी निष्पादित हुआ था। Intel PT कोई स्टेल्थ सुविधा नहीं है। लक्ष्य अब भी ट्रेसिंग, समय में बदलाव या Cheat Engine का पता लगा सकता है।<sup>[[1]](#references)</sup>
 
-Cheat Engine 7.5 ने Windows द्वारा प्रदान किया गया Intel PT interface भी जोड़ा। पुराने DBVM-backed Ultimap mode और Intel PT mode की hardware तथा OS requirements अलग-अलग हैं। यह न मानें कि DBVM-capable CPU Intel PT को support करता है।<sup>[[1]](#references)</sup>
+Cheat Engine 7.5 में Windows द्वारा उपलब्ध कराया गया Intel PT इंटरफ़ेस भी जोड़ा गया। पुराना DBVM-आधारित Ultimap मोड और Intel PT मोड की हार्डवेयर तथा OS आवश्यकताएँ अलग-अलग हैं। यह न मानें कि DBVM-सक्षम CPU Intel PT का भी समर्थन करता है।<sup>[[1]](#references)</sup>
 
-## Debugger और breakpoint selection
+## <span class="translation-source-anchor" id="debugger-and-breakpoint-selection"></span>डिबगर और ब्रेकपॉइंट का चयन
 
-जो debugger काम करता हो, उसमें सबसे कम invasive विकल्प चुनें:
+काम करने वाले सबसे कम हस्तक्षेपकारी डिबगर को चुनें:
 
-- **Windows debugger** सरल है, लेकिन normal debug events बनाता है। Anti-debugging checks इसका पता लगा सकते हैं।
-- **VEH debugger** vectored exception handler के माध्यम से breakpoints handle करता है। यह कुछ basic debugger checks से बचता है, लेकिन invisible नहीं है।
-- **Hardware breakpoints** instruction bytes को patch नहीं करते, लेकिन x86/x64 में debug-register slots की संख्या बहुत कम होती है।
-- **Software breakpoints** एक byte को `INT3` से replace करते हैं। इनका पता लगाना आसान है और ये integrity checks के साथ conflict कर सकते हैं।
-- **DBVM debugger** कुछ operations को guest OS के नीचे ले जाता है। इसके पास कहीं अधिक privilege होता है और misconfigured होने पर यह host को crash कर सकता है।
+- **Windows debugger** सरल है, लेकिन सामान्य डिबग इवेंट बनाता है। एंटी-डिबगिंग जाँच इसका पता लगा सकती हैं।
+- **VEH debugger** वेक्टर्ड एक्सेप्शन हैंडलर के ज़रिए ब्रेकपॉइंट संभालता है। यह कुछ बुनियादी डिबगर जाँचों से बचता है, लेकिन अदृश्य नहीं है।
+- **Hardware breakpoints** निर्देश के बाइट्स में बदलाव नहीं करते, लेकिन x86/x64 में डिबग-रजिस्टर स्लॉट की संख्या बहुत कम होती है।
+- **Software breakpoints** एक बाइट को `INT3` से बदल देते हैं। इनका पता लगाना आसान है और ये इंटेग्रिटी जाँचों से टकरा सकते हैं।
+- **DBVM डिबगर** कुछ ऑपरेशनों को गेस्ट OS के नीचे ले जाता है। इसे कहीं अधिक विशेषाधिकार प्राप्त होते हैं और गलत कॉन्फ़िगरेशन होने पर यह होस्ट को क्रैश कर सकता है।
 
-Cheat Engine 7.5 exception handler और `INT3` पर आधारित one-byte jump का उपयोग कर सकता है, जब normal relative jump के लिए पर्याप्त जगह न हो। इसे software breakpoint की तरह समझें। Exception flow verify करें और यह न मानें कि यह anti-tamper checks को bypass करता है।<sup>[[1]](#references)</sup>
+Cheat Engine 7.5 में, सामान्य रिलेटिव जंप के लिए पर्याप्त जगह न होने पर, एक्सेप्शन हैंडलर और `INT3` पर आधारित एक-बाइट जंप का उपयोग किया जा सकता है। इसे सॉफ़्टवेयर ब्रेकपॉइंट की तरह समझें। एक्सेप्शन फ़्लो की पुष्टि करें और यह न मानें कि इससे एंटी-टैम्पर जाँचों को दरकिनार किया जा सकता है।<sup>[[1]](#references)</sup>
 
-DBVM एक hypervisor है, general invisibility switch नहीं। इसका उपयोग केवल disposable lab में करें। इसके control interface को untrusted code के सामने expose न करें। Kernel anti-cheat और endpoint products driver, hypervisor state या modified memory का अभी भी पता लगा सकते हैं।
+DBVM एक हाइपरवाइज़र है, कोई सर्व-उद्देश्यीय अदृश्यता स्विच नहीं। इसका उपयोग केवल ऐसे लैब में करें जिसे बेझिझक मिटाया जा सके। इसके कंट्रोल इंटरफ़ेस को अविश्वसनीय कोड के सामने उजागर न करें। कर्नेल एंटी-चीट और एंडपॉइंट उत्पाद अब भी ड्राइवर, हाइपरवाइज़र की स्थिति या संशोधित मेमोरी का पता लगा सकते हैं।
 
-## Managed runtimes और recent 7.6/7.7 features
+## <span class="translation-source-anchor" id="managed-runtimes-and-recent-7677-features"></span>मैनेज्ड रनटाइम और हाल की 7.6/7.7 सुविधाएँ
 
-Mono, IL2CPP, .NET और Java targets के लिए, जब उपलब्ध हो, blind scans के बजाय runtime metadata को प्राथमिकता दें। **Mono → Activate mono features** या संबंधित runtime information window खोलें। पहले class, field या method locate करें। इसके बाद managed method के JIT-compiled होने पर native disassembly का उपयोग करें।
+Mono, IL2CPP, .NET और Java लक्ष्यों के लिए, जहाँ उपलब्ध हो, बिना सोचे-समझे स्कैन करने के बजाय रनटाइम मेटाडेटा को प्राथमिकता दें। **Mono → Activate mono features** या संबंधित रनटाइम जानकारी विंडो खोलें। पहले क्लास, फ़ील्ड या मेथड ढूँढ़ें। फिर, जब मैनेज्ड मेथड JIT-कंपाइल हो जाए, तो नेटिव डिसअसेंबली का उपयोग करें।
 
-7.6 line में executable-memory-only signatures के लिए `AOBSCANEX`, एक `gdbserver` debugger interface, Java metadata inspection, तेज़ IL2CPP enumeration और ऐसा pointer-scan option जो ARM memory tagging द्वारा उपयोग किए जाने वाले upper pointer byte को ignore करता है, जोड़े गए। 7.7 line में native Linux builds, `HOOK`/`UNHOOK`, `aobscanfunction`, बेहतर generic Mono method lookup, improved PDB structure support और basic Unreal Engine structure dissection जोड़े गए।<sup>[[3]](#references)</sup>
+7.6 संस्करण-शृंखला में एक्ज़ीक्यूटेबल मेमोरी तक सीमित सिग्नेचर के लिए `AOBSCANEX`, एक `gdbserver` डिबगर इंटरफ़ेस, Java मेटाडेटा निरीक्षण, तेज़ IL2CPP गणना और ARM मेमोरी टैगिंग में उपयोग होने वाले ऊपरी पॉइंटर बाइट को अनदेखा करने वाला पॉइंटर-स्कैन विकल्प जोड़ा गया। 7.7 संस्करण-शृंखला में नेटिव Linux बिल्ड, `HOOK`/`UNHOOK`, `aobscanfunction`, बेहतर सामान्य Mono मेथड खोज, बेहतर PDB संरचना समर्थन और Unreal Engine संरचना का बुनियादी विश्लेषण जोड़ा गया।<sup>[[3]](#references)</sup>
 
-ये additions एक उपयोगी workflow enable करते हैं:
+इन नई सुविधाओं से एक उपयोगी कार्यप्रवाह संभव होता है:
 
-1. Metadata से managed method या static field resolve करें।
-2. उस method के लिए produced native code को trace या disassemble करें।
-3. Stable executable signature locate करने के लिए `AOBSCANEX` या `aobscanfunction` का उपयोग करें।
-4. Reversible hook generate करें। Original instructions रखें और disable path validate करें।
-5. हर target update के बाद signature को फिर से check करें। Successful match यह guarantee नहीं करता कि surrounding logic का अर्थ अभी भी वही है।
+1. मेटाडेटा से मैनेज्ड मेथड या स्टैटिक फ़ील्ड का पता लगाएँ।
+2. उस मेथड के लिए तैयार किए गए नेटिव कोड का ट्रेस लें या उसे डिसअसेंबल करें।
+3. स्थिर एक्ज़ीक्यूटेबल सिग्नेचर ढूँढ़ने के लिए `AOBSCANEX` या `aobscanfunction` का उपयोग करें।
+4. ऐसा हुक बनाएँ जिसे वापस हटाया जा सके। मूल निर्देश सुरक्षित रखें और हुक निष्क्रिय करने की प्रक्रिया की पुष्टि करें।
+5. लक्ष्य के हर अपडेट के बाद सिग्नेचर की दोबारा जाँच करें। सफल मिलान इस बात की गारंटी नहीं देता कि आसपास के लॉजिक का अर्थ अब भी वही है।
 
-## `ceserver` के साथ Remote targets
+## <span class="translation-source-anchor" id="remote-targets-with-ceserver"></span>`ceserver` के साथ रिमोट लक्ष्य
 
-`ceserver` Cheat Engine GUI को process enumeration, memory access और debugging उपलब्ध कराता है। Official builds Linux और Android को cover करते हैं। Target पर matching architecture run करें और **Network** tab के माध्यम से connect करें। Android पर default port को forward करने से इसे network पर expose करने से बचा जा सकता है:<sup>[[3]](#references)</sup>
+`ceserver`, Cheat Engine GUI को प्रोसेसों की गणना, मेमोरी तक पहुँच और डिबगिंग की सुविधा देता है। आधिकारिक बिल्ड Linux और Android के लिए उपलब्ध हैं। लक्ष्य डिवाइस पर उपयुक्त आर्किटेक्चर वाला बिल्ड चलाएँ और **Network** टैब से कनेक्ट करें। Android पर, डिफ़ॉल्ट पोर्ट को फ़ॉरवर्ड करने से उसे नेटवर्क पर उजागर करने की ज़रूरत नहीं पड़ती:<sup>[[3]](#references)</sup>
+
 ```bash
 adb push ceserver_arm64 /data/local/tmp/ceserver
 adb shell 'su -c "chmod 700 /data/local/tmp/ceserver && /data/local/tmp/ceserver"'
 adb forward tcp:52736 tcp:52736
 ```
-तृतीय-पक्ष `frida-ceserver` bridge iOS targets के लिए Cheat Engine-compatible interface प्रदान कर सकता है। यह official `ceserver` नहीं है और इसके supported operations अलग हो सकते हैं।<sup>[[2]](#references)</sup>
 
-मान लें कि protocol debugger-level access प्रदान करता है। इसे loopback से bind करें या SSH/ADB tunnel के पीछे रखें। TCP 52736 को कभी भी किसी untrusted network के सामने expose न करें। Session समाप्त होने पर server को stop कर दें।
+तीसरे पक्ष का `frida-ceserver` ब्रिज iOS लक्ष्यों के लिए Cheat Engine-संगत इंटरफ़ेस दे सकता है। यह आधिकारिक `ceserver` नहीं है और इसके समर्थित ऑपरेशन अलग हो सकते हैं।<sup>[[2]](#references)</sup>
 
-## संचालन संबंधी सुरक्षा
+मानकर चलें कि प्रोटोकॉल डिबगर-स्तर की पहुँच देता है। इसे लूपबैक पर बाँधें या SSH/ADB टनल के पीछे रखें। TCP 52736 को कभी भी किसी अविश्वसनीय नेटवर्क के सामने उजागर न करें। सत्र समाप्त होने पर सर्वर बंद कर दें।
 
-केवल उसी software से attach करें जिसके आप स्वामी हैं या जिसका परीक्षण करने के लिए अधिकृत हैं। Online game या production endpoint के साथ Cheat Engine न चलाएँ। Memory writes, injected code, drivers और DBVM target को crash या corrupt कर सकते हैं।<sup>[[3]](#references)</sup>
+## <span class="translation-source-anchor" id="operational-safety"></span>सुरक्षित संचालन
 
-Builds को official site से download करें या published source compile करें। Security products अक्सर memory editors, debuggers और उनके drivers को hack tools के रूप में classify करते हैं। Host protection को globally disable न करें। Dedicated VM या lab host का उपयोग करें और उसे चलाने से पहले artifact verify करें।<sup>[[3]](#references)</sup>
+केवल उस सॉफ़्टवेयर से कनेक्ट करें जिसके आप मालिक हैं या जिसकी जाँच करने के लिए अधिकृत हैं। ऑनलाइन गेम या प्रोडक्शन एंडपॉइंट के साथ Cheat Engine न चलाएँ। मेमोरी में लिखने, इंजेक्ट किए गए कोड, ड्राइवर और DBVM से लक्ष्य क्रैश या दूषित हो सकता है।<sup>[[3]](#references)</sup>
+
+बिल्ड आधिकारिक साइट से डाउनलोड करें या प्रकाशित स्रोत कोड से कंपाइल करें। सुरक्षा उत्पाद अक्सर मेमोरी एडिटर, डिबगर और उनके ड्राइवरों को हैकिंग टूल के रूप में वर्गीकृत करते हैं। होस्ट की सुरक्षा को पूरी तरह बंद न करें। समर्पित VM या लैब होस्ट का उपयोग करें और आर्टिफ़ैक्ट चलाने से पहले उसकी पुष्टि करें।<sup>[[3]](#references)</sup>
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [Cheat Engine 7.5 release notes](https://github.com/cheat-engine/cheat-engine/releases/tag/7.5)
-- [2] [remote targets के लिए frida-ceserver bridge](https://github.com/gmh5225/frida-ceserver)
-- [3] [Cheat Engine official release news](https://www.cheatengine.org/)
-- [4] [Cheat Engine Wiki: Auto Assembler AOBs](https://wiki.cheatengine.org/index.php?title=Tutorials:AOBs)
+- [1] [Cheat Engine 7.5 के रिलीज़ नोट्स](https://github.com/cheat-engine/cheat-engine/releases/tag/7.5)
+- [2] [रिमोट लक्ष्यों के लिए frida-ceserver ब्रिज](https://github.com/gmh5225/frida-ceserver)
+- [3] [Cheat Engine की आधिकारिक रिलीज़ की खबरें](https://www.cheatengine.org/)
+- [4] [Cheat Engine विकि: Auto Assembler AOBs](https://wiki.cheatengine.org/index.php?title=Tutorials:AOBs)
 {{#include ../../banners/hacktricks-training.md}}

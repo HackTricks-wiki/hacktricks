@@ -1,45 +1,45 @@
-# Cobalt Strike
+# <span class="translation-source-anchor" id="cobalt-strike"></span>कोबाल्ट स्ट्राइक
 
 {{#include ../banners/hacktricks-training.md}}
 
-### Listeners
+### <span class="translation-source-anchor" id="listeners"></span>लिसनर
 
-### C2 Listeners
+### <span class="translation-source-anchor" id="c2-listeners"></span>C2 लिसनर
 
-`Cobalt Strike -> Listeners -> Add/Edit` पर जाएँ। इसके बाद आप चुन सकते हैं कि कहाँ listen करना है, किस तरह का beacon इस्तेमाल करना है (http, dns, smb...) और भी बहुत कुछ।
+`Cobalt Strike -> Listeners -> Add/Edit` फिर आप चुन सकते हैं कि कहाँ सुनना है, किस प्रकार के बीकन का उपयोग करना है (http, dns, smb...) और भी बहुत कुछ।
 
-### Peer2Peer Listeners
+### <span class="translation-source-anchor" id="peer2peer-listeners"></span>पीयर-टू-पीयर लिसनर
 
-इन listeners के beacons को सीधे C2 से बात करने की ज़रूरत नहीं होती; वे अन्य beacons के ज़रिए उससे communicate कर सकते हैं।
+इन लिसनर के बीकन को सीधे C2 से बात करने की ज़रूरत नहीं होती; वे अन्य बीकन के ज़रिए उससे संवाद कर सकते हैं।
 
-`Cobalt Strike -> Listeners -> Add/Edit` पर जाएँ। इसके बाद आपको TCP या SMB beacons चुनने होंगे।
+`Cobalt Strike -> Listeners -> Add/Edit` फिर आपको TCP या SMB बीकन चुनने होंगे
 
-* **TCP beacon चुने गए port पर listener सेट करेगा**। TCP beacon से connect करने के लिए किसी दूसरे beacon से `connect <ip> <port>` command का इस्तेमाल करें।
-* **SMB beacon चुने गए नाम वाले pipename पर listen करेगा**। SMB beacon से connect करने के लिए `link [target] [pipe]` command का इस्तेमाल करें।
+* **TCP बीकन चुने गए पोर्ट पर एक लिसनर सेट करेगा**। TCP बीकन से कनेक्ट करने के लिए किसी अन्य बीकन से `connect <ip> <port>` कमांड का उपयोग करें
+* **SMB बीकन चुने गए नाम वाले पाइपनेम पर सुनेगा**। SMB बीकन से कनेक्ट करने के लिए आपको `link [target] [pipe]` कमांड का उपयोग करना होगा।
 
-### payload generate और host करना
+### <span class="translation-source-anchor" id="generate--host-payloads"></span>पेलोड जनरेट और होस्ट करें
 
-#### files में payload generate करना
+#### <span class="translation-source-anchor" id="generate-payloads-in-files"></span>फ़ाइलों में पेलोड जनरेट करें
 
 `Attacks -> Packages ->`
 
-* HTA files के लिए **`HTMLApplication`**
-* macro वाले office document के लिए **`MS Office Macro`**
-* .exe, .dll या service .exe के लिए **`Windows Executable`**
-* **stageless** .exe, .dll या service .exe के लिए **`Windows Executable (S)`** (staged की तुलना में stageless बेहतर है; IoCs कम होते हैं)
+* HTA फ़ाइलों के लिए **`HTMLApplication`**
+* मैक्रो वाले Office दस्तावेज़ के लिए **`MS Office Macro`**
+* .exe, .dll या सेवा .exe के लिए **`Windows Executable`**
+* **`Windows Executable (S)`** एक **स्टेजलेस** .exe, .dll या सेवा .exe के लिए (स्टेज्ड की तुलना में स्टेजलेस बेहतर है, IoC कम होते हैं)
 
-#### payload generate और host करना
+#### <span class="translation-source-anchor" id="generate--host-payloads-1"></span>पेलोड जनरेट और होस्ट करें
 
-`Attacks -> Web Drive-by -> Scripted Web Delivery (S)` यह cobalt strike से beacon download करने के लिए bitsadmin, exe, powershell और python जैसे formats में script/executable generate करेगा।
+`Attacks -> Web Drive-by -> Scripted Web Delivery (S)` इससे cobalt strike से बीकन डाउनलोड करने के लिए bitsadmin, exe, powershell और python जैसे फ़ॉर्मैट में स्क्रिप्ट/एक्ज़ीक्यूटेबल जनरेट होगा
 
-#### payloads host करना
+#### <span class="translation-source-anchor" id="host-payloads"></span>पेलोड होस्ट करें
 
-अगर आपके पास वह file पहले से है जिसे आप किसी web server पर host करना चाहते हैं, तो `Attacks -> Web Drive-by -> Host File` पर जाएँ और host करने के लिए file तथा web server config चुनें।
+यदि आपके पास वह फ़ाइल पहले से है जिसे आप वेब सर्वर पर होस्ट करना चाहते हैं, तो बस `Attacks -> Web Drive-by -> Host File` पर जाएँ और होस्ट करने के लिए फ़ाइल तथा वेब सर्वर कॉन्फ़िगरेशन चुनें।
 
-### Beacon के विकल्प
+### <span class="translation-source-anchor" id="beacon-options"></span>बीकन विकल्प
 
 <details>
-<summary>Beacon के विकल्प और commands</summary>
+<summary>बीकन विकल्प और कमांड</summary>
 
 ```bash
 # Execute local .NET binary
@@ -194,33 +194,33 @@ beacon> ssh 10.10.17.12:22 username password
 
 </details>
 
-### Custom implants / Linux Beacons
+### <span class="translation-source-anchor" id="custom-implants--linux-beacons"></span>कस्टम इम्प्लांट / Linux बीकन
 
-- एक custom agent को register/check-in करने और tasks प्राप्त करने के लिए केवल Cobalt Strike Team Server HTTP/S protocol (default malleable C2 profile) से communicate करना होता है। Cobalt Strike UI का उपयोग करके tasking और output संभालने के लिए profile में परिभाषित समान URIs/headers/metadata crypto लागू करें।<sup>[[1]](#references)[[4]](#references)[[5]](#references)[[6]](#references)[[7]](#references)</sup>
-- एक Aggressor Script (जैसे, `CustomBeacon.cna`) non-Windows beacon के लिए payload generation को wrap कर सकती है, ताकि operators listener चुन सकें और GUI से सीधे ELF payloads बना सकें।
-- Team Server के सामने उपलब्ध Linux task handlers के उदाहरण: `sleep`, `cd`, `pwd`, `shell` (arbitrary commands चलाना), `ls`, `upload`, `download`, और `exit`। ये Team Server द्वारा अपेक्षित task IDs से मेल खाते हैं और सही format में output लौटाने के लिए इन्हें server-side लागू करना ज़रूरी है।
-- Linux पर BOF support, [TrustedSec's ELFLoader](https://github.com/trustedsec/ELFLoader) का उपयोग करके Beacon Object Files को in-process लोड करके जोड़ा जा सकता है (यह Outflank-style BOFs को भी support करता है)। इससे नए processes शुरू किए बिना, implant के context/privileges में modular post-exploitation चलाया जा सकता है।<sup>[[2]](#references)[[3]](#references)</sup>
-  अलग BOF tasking example के साथ Linux loader-format और process-boundary से जुड़ी सावधानियों के लिए, देखें [Linux BOF loader formats and process boundaries](../linux-hardening/post-exploitation/linux-fileless-execution.md#linux-bof-loader-formats-and-process-boundaries)।
-- Windows Beacons जैसी pivoting क्षमता बनाए रखने के लिए custom beacon में SOCKS handler embed करें: जब operator `socks <port>` चलाए, तो implant को एक local proxy खोलना चाहिए, जो operator के tools को compromised Linux host से होते हुए internal networks तक route करे।
+- किसी कस्टम एजेंट को पंजीकरण/चेक-इन करने और कार्य प्राप्त करने के लिए केवल Cobalt Strike Team Server HTTP/S प्रोटोकॉल (डिफ़ॉल्ट malleable C2 प्रोफ़ाइल) के साथ संवाद करना होता है। कार्यों और आउटपुट के लिए Cobalt Strike UI का पुनः उपयोग करने हेतु प्रोफ़ाइल में परिभाषित समान URI/हेडर/मेटाडेटा क्रिप्टो लागू करें।<sup>[[1]](#references)[[4]](#references)[[5]](#references)[[6]](#references)[[7]](#references)</sup>
+- एक Aggressor Script (जैसे, `CustomBeacon.cna`) गैर-Windows बीकन के लिए पेलोड जनरेशन को रैप कर सकती है, ताकि ऑपरेटर लिसनर चुन सकें और GUI से सीधे ELF पेलोड बना सकें।
+- Team Server के लिए उपलब्ध Linux टास्क हैंडलर के उदाहरण: `sleep`, `cd`, `pwd`, `shell` (मनमाने कमांड निष्पादित करता है), `ls`, `upload`, `download` और `exit`। ये Team Server द्वारा अपेक्षित टास्क ID से मेल खाते हैं और सही फ़ॉर्मैट में आउटपुट लौटाने के लिए इन्हें सर्वर-साइड पर लागू करना आवश्यक है।
+- Linux पर BOF सपोर्ट, Beacon Object Files को प्रोसेस के भीतर [TrustedSec का ELFLoader](https://github.com/trustedsec/ELFLoader) इस्तेमाल करके लोड करने से जोड़ा जा सकता है (यह Outflank-शैली के BOF को भी सपोर्ट करता है), जिससे नए प्रोसेस शुरू किए बिना, मॉड्यूलर पोस्ट-एक्सप्लॉइटेशन इम्प्लांट के संदर्भ/विशेषाधिकारों में चल सकता है।<sup>[[2]](#references)[[3]](#references)</sup>
+  अलग BOF टास्किंग उदाहरण के साथ Linux लोडर-फ़ॉर्मैट और प्रोसेस-बाउंड्री संबंधी सावधानियों के लिए, [Linux BOF लोडर फ़ॉर्मैट और प्रोसेस बाउंड्री](../linux-hardening/post-exploitation/linux-fileless-execution.md#linux-bof-loader-formats-and-process-boundaries) देखें।
+- Windows Beacons के साथ पिवटिंग की समान क्षमता बनाए रखने के लिए कस्टम बीकन में SOCKS हैंडलर एम्बेड करें: जब ऑपरेटर `socks <port>` चलाए, तो इम्प्लांट को एक लोकल प्रॉक्सी खोलना चाहिए, जो ऑपरेटर के टूल्स को समझौता किए गए Linux होस्ट से होकर आंतरिक नेटवर्क तक पहुँचाए।
 
-## Opsec
+## <span class="translation-source-anchor" id="opsec"></span>ऑपरेशनल सुरक्षा
 
-### Execute-Assembly
+### <span class="translation-source-anchor" id="execute-assembly"></span>असेंबली निष्पादित करें
 
-**`execute-assembly`** में बताए गए program को execute करने के लिए remote process injection के ज़रिए एक **sacrificial process** का उपयोग किया जाता है। यह बहुत noisy है, क्योंकि किसी process के अंदर inject करने के लिए कुछ Win APIs का उपयोग होता है, जिन्हें हर EDR जाँचता है। हालाँकि, कुछ custom tools हैं जिनका उपयोग उसी process में कुछ load करने के लिए किया जा सकता है:
+**`execute-assembly`** बताए गए प्रोग्राम को निष्पादित करने के लिए रिमोट प्रोसेस इंजेक्शन का इस्तेमाल करके एक **बलिदानी प्रोसेस** का उपयोग करता है। यह बहुत शोरगुल वाला तरीका है, क्योंकि किसी प्रोसेस के भीतर इंजेक्ट करने के लिए कुछ Windows API का इस्तेमाल होता है, जिनकी जाँच हर EDR करता है। हालाँकि, कुछ कस्टम टूल हैं जिनसे उसी प्रोसेस में कुछ लोड किया जा सकता है:
 
 - [https://github.com/anthemtotheego/InlineExecute-Assembly](https://github.com/anthemtotheego/InlineExecute-Assembly)
 - [https://github.com/kyleavery/inject-assembly](https://github.com/kyleavery/inject-assembly)
-- Cobalt Strike में BOF (Beacon Object Files) का भी उपयोग किया जा सकता है: [https://github.com/CCob/BOF.NET](https://github.com/CCob/BOF.NET)
+- Cobalt Strike में आप BOF (Beacon Object Files) का भी उपयोग कर सकते हैं: [https://github.com/CCob/BOF.NET](https://github.com/CCob/BOF.NET)
 
-Agressor script `https://github.com/outflanknl/HelpColor`, Cobalt Strike में `helpx` command बनाएगी। यह commands को रंगों से चिह्नित करेगी: BOFs के लिए हरा, Frok&Run और इसी तरह के लिए पीला, तथा ProcessExecution, injection और इसी तरह के लिए लाल। इससे पता चलता है कि कौन-सी commands अधिक stealthy हैं।
+Aggressor script `https://github.com/outflanknl/HelpColor` Cobalt Strike में `helpx` कमांड बनाएगी, जो कमांड के रंगों से बताएगी कि वे BOF (हरा), Frok&Run (पीला) आदि हैं, या ProcessExecution, इंजेक्शन आदि (लाल) हैं। इससे यह जानने में मदद मिलती है कि कौन-से कमांड अधिक गुप्त हैं।
 
-### Modern in-process post-execution
+### <span class="translation-source-anchor" id="modern-in-process-post-execution"></span>आधुनिक इन-प्रोसेस पोस्ट-एक्ज़ीक्यूशन
 
-हाल के versions में, जब classic COFF BOF बहुत सीमित हो, तो दो विकल्प उपलब्ध हैं:
+जब क्लासिक COFF BOF पर बहुत अधिक सीमाएँ हों, तो हाल के संस्करण दो विकल्प देते हैं:
 
-- **Beacon Interpreter** Team Server पर C को intermediate bytecode में compile करता है और Beacon में embedded VM में execute करता है। Bytecode native executable code के बजाय data रहता है, इसलिए BOF load करने के लिए आम तौर पर आवश्यक अतिरिक्त executable allocation और RW-to-RX permission transition से बचा जा सकता है। Scripts Beacon API import कर सकती हैं और BOF-style Dynamic Function Resolution (DFR) prototypes declare कर सकती हैं।
-- **BOF-PE** एक complete EXE या DLL को current Beacon में load करता है। यह format Beacon API को बनाए रखते हुए normal PE imports, exception handling, अधिक समृद्ध C++ और external libraries को support करता है। यह छोटे COFF BOF से भारी होता है, इसलिए इसका उपयोग तभी करें जब अतिरिक्त runtime उपयोगी हो।
+- **Beacon Interpreter** Team Server पर C को इंटरमीडिएट बाइटकोड में कंपाइल करता है और उसे Beacon में एम्बेड की गई VM में निष्पादित करता है। बाइटकोड नेटिव एक्ज़ीक्यूटेबल कोड के बजाय डेटा बना रहता है, इसलिए BOF लोड करने के लिए सामान्यतः आवश्यक अतिरिक्त एक्ज़ीक्यूटेबल मेमोरी आवंटन और RW से RX अनुमति परिवर्तन से बचा जा सकता है। स्क्रिप्ट Beacon API इंपोर्ट कर सकती हैं और BOF-शैली के Dynamic Function Resolution (DFR) प्रोटोटाइप घोषित कर सकती हैं।
+- **BOF-PE** मौजूदा Beacon में एक पूरा EXE या DLL लोड करता है। यह फ़ॉर्मैट सामान्य PE इंपोर्ट, अपवाद हैंडलिंग, अधिक समृद्ध C++ और बाहरी लाइब्रेरी को सपोर्ट करता है, साथ ही Beacon API को भी बनाए रखता है। यह छोटे COFF BOF से अधिक भारी है, इसलिए इसका उपयोग तभी करें जब अतिरिक्त रनटाइम उपयोगी हो।
 
 ```bash
 # Compile a C script on the Team Server and execute its bytecode
@@ -230,75 +230,75 @@ beacon-interpreter /path/to/script.c
 inline-execute-pe /path/to/tool.x64.exe
 ```
 
-ये mechanisms loader से जुड़े signals को कम करते हैं, script की actions या Windows API calls से उत्पन्न telemetry को नहीं।<sup>[[8]](#references)</sup>
+ये तरीके लोडर से जुड़े संकेतों को कम करते हैं, न कि स्क्रिप्ट की कार्रवाइयों या Windows API कॉल से उत्पन्न टेलीमेट्री को।<sup>[[8]](#references)</sup>
 
-### उपयोगकर्ता के रूप में कार्य करें
+### <span class="translation-source-anchor" id="act-as-the-user"></span>उपयोगकर्ता के रूप में कार्य करें
 
-आप `Seatbelt.exe LogonEvents ExplicitLogonEvents PoweredOnEvents` जैसे events की जाँच कर सकते हैं:
+आप `Seatbelt.exe LogonEvents ExplicitLogonEvents PoweredOnEvents` जैसी घटनाएँ जाँच सकते हैं: 
 
-- Security EID 4624 - सामान्य कामकाजी समय जानने के लिए सभी interactive logons की जाँच करें।
-- System EID 12,13 - shutdown/startup/sleep की आवृत्ति की जाँच करें।
-- Security EID 4624/4625 - आने वाले मान्य/अमान्य NTLM attempts की जाँच करें।
-- Security EID 4648 - यह event तब बनता है जब logon के लिए plaintext credentials इस्तेमाल किए जाते हैं। यदि किसी process ने इसे बनाया है, तो संभव है कि binary में credentials किसी config file में या code के भीतर clear text में हों।
+- Security EID 4624 - सामान्य कामकाजी घंटे जानने के लिए सभी इंटरैक्टिव लॉगऑन जाँचें।
+- System EID 12,13 - शटडाउन/स्टार्टअप/स्लीप की आवृत्ति जाँचें।
+- Security EID 4624/4625 - आने वाले वैध/अवैध NTLM प्रयासों की जाँच करें।
+- Security EID 4648 - यह इवेंट तब बनता है जब लॉगिन करने के लिए सादे-पाठ क्रेडेंशियल का उपयोग किया जाता है। यदि इसे किसी प्रक्रिया ने जनरेट किया है, तो बाइनरी में संभावित रूप से क्रेडेंशियल किसी कॉन्फ़िग फ़ाइल या कोड के भीतर स्पष्ट टेक्स्ट में मौजूद हो सकते हैं।
 
-Cobalt Strike से `jump` का इस्तेमाल करते समय, नए process को अधिक वैध दिखाने के लिए `wmi_msbuild` method का इस्तेमाल करना बेहतर है।
+cobalt strike से `jump` का उपयोग करते समय, नई प्रक्रिया को अधिक वैध दिखाने के लिए `wmi_msbuild` विधि का उपयोग करना बेहतर है।
 
-### Computer accounts का इस्तेमाल करें
+### <span class="translation-source-anchor" id="use-computer-accounts"></span>कंप्यूटर खातों का उपयोग करें
 
-Defenders के लिए users के असामान्य व्यवहार की जाँच करना आम है, जबकि वे **service accounts और `*$` जैसे computer accounts को अपनी monitoring से बाहर रखते हैं**। आप इन accounts का इस्तेमाल lateral movement या privilege escalation के लिए कर सकते हैं।
+डिफेंडरों के लिए उपयोगकर्ताओं के अजीब व्यवहारों की जाँच करना आम है, और **वे सेवा खातों और `*$` जैसे कंप्यूटर खातों को अपनी निगरानी से बाहर रखते हैं**। आप पार्श्व गति या विशेषाधिकार वृद्धि के लिए इन खातों का उपयोग कर सकते हैं।
 
-### Stageless payloads का इस्तेमाल करें
+### <span class="translation-source-anchor" id="use-stageless-payloads"></span>स्टेजलेस पेलोड का उपयोग करें
 
-Stageless payloads, staged payloads की तुलना में कम noisy होते हैं, क्योंकि उन्हें C2 server से दूसरा stage download करने की ज़रूरत नहीं होती। इसका मतलब है कि शुरुआती connection के बाद वे कोई network traffic उत्पन्न नहीं करते, जिससे network-based defenses द्वारा पकड़े जाने की संभावना कम हो जाती है।
+स्टेजलेस पेलोड, स्टेज्ड पेलोड की तुलना में कम शोर करते हैं, क्योंकि उन्हें C2 सर्वर से दूसरा स्टेज डाउनलोड करने की आवश्यकता नहीं होती। इसका अर्थ है कि शुरुआती कनेक्शन के बाद वे कोई नेटवर्क ट्रैफ़िक उत्पन्न नहीं करते, जिससे नेटवर्क-आधारित सुरक्षा उपायों द्वारा उनका पता लगने की संभावना कम हो जाती है।
 
-### Tokens और Token Store
+### <span class="translation-source-anchor" id="tokens--token-store"></span>टोकन और टोकन स्टोर
 
-Tokens चुराते या बनाते समय सावधान रहें, क्योंकि EDR thread tokens की enumeration करके process के भीतर **किसी दूसरे user या यहाँ तक कि SYSTEM से संबंधित token** का पता लगा सकता है।
+टोकन चुराते या जनरेट करते समय सावधान रहें, क्योंकि EDR थ्रेड टोकन की गणना करके प्रक्रिया के भीतर **किसी दूसरे उपयोगकर्ता का टोकन** या यहाँ तक कि SYSTEM का टोकन भी पहचान सकता है।
 
-इससे tokens को **प्रति beacon** store किया जा सकता है, इसलिए एक ही token को बार-बार चुराने की ज़रूरत नहीं होती। यह lateral movement के लिए या तब उपयोगी है जब आपको चुराए गए token को कई बार इस्तेमाल करना हो:
+इससे टोकन को **प्रति बीकन** संग्रहीत किया जा सकता है, ताकि एक ही टोकन को बार-बार चुराने की आवश्यकता न पड़े। यह पार्श्व गति के लिए या तब उपयोगी है जब आपको चुराए गए टोकन का कई बार उपयोग करना हो:
 
 - `token-store steal <pid>`
 - `token-store steal-and-use <pid>`
-- token-store show
+- token-store दिखाएँ
 - `token-store use <id>`
 - `token-store remove <id>`
-- token-store remove-all
+- टोकन-स्टोर से सब हटाएँ
 
-Lateral movement करते समय, आमतौर पर **नया token बनाने या pass the hash attack करने के बजाय token चुराना** बेहतर होता है।
+पार्श्व गति करते समय, आम तौर पर नया टोकन **जनरेट करने या पास-द-हैश हमला करने के बजाय टोकन चुराना बेहतर** होता है।
 
-### Guardrails
+### <span class="translation-source-anchor" id="guardrails"></span>गार्डरेल्स
 
-Cobalt Strike में **Guardrails** नाम का एक feature है, जो ऐसे commands या actions के इस्तेमाल को रोकने में मदद करता है जिन्हें defenders पकड़ सकते हैं। Guardrails को `make_token`, `jump`, `remote-exec` और अन्य ऐसे commands को block करने के लिए configure किया जा सकता है, जिनका इस्तेमाल आमतौर पर lateral movement या privilege escalation के लिए होता है।
+Cobalt Strike में **गार्डरेल्स** नाम की एक सुविधा है, जो कुछ ऐसे कमांड या कार्रवाइयों के उपयोग को रोकने में मदद करती है जिनका पता डिफेंडर लगा सकते हैं। गार्डरेल्स को विशिष्ट कमांड, जैसे `make_token`, `jump`, `remote-exec` और अन्य कमांडों को ब्लॉक करने के लिए कॉन्फ़िगर किया जा सकता है, जिनका उपयोग आम तौर पर पार्श्व गति या विशेषाधिकार वृद्धि के लिए होता है।
 
-इसके अलावा, repo [https://github.com/Arvanaghi/CheckPlease/wiki/System-Related-Checks](https://github.com/Arvanaghi/CheckPlease/wiki/System-Related-Checks) में कुछ checks और ऐसे विचार भी हैं, जिन पर payload चलाने से पहले विचार किया जा सकता है।
+इसके अलावा, रिपॉज़िटरी [https://github.com/Arvanaghi/CheckPlease/wiki/System-Related-Checks](https://github.com/Arvanaghi/CheckPlease/wiki/System-Related-Checks) में कुछ जाँच और सुझाव भी हैं, जिन पर पेलोड चलाने से पहले विचार किया जा सकता है।
 
-### Tickets encryption
+### <span class="translation-source-anchor" id="tickets-encryption"></span>टिकट एन्क्रिप्शन
 
-AD में tickets के encryption का ध्यान रखें। कुछ tools डिफ़ॉल्ट रूप से Kerberos tickets के लिए RC4 encryption का इस्तेमाल करेंगे, जो AES encryption से कम सुरक्षित है। डिफ़ॉल्ट रूप से, up-to-date environments AES का इस्तेमाल करेंगे। कमजोर encryption algorithms की निगरानी करने वाले defenders इसका पता लगा सकते हैं।
+AD में टिकटों के एन्क्रिप्शन को लेकर सावधान रहें। डिफ़ॉल्ट रूप से, कुछ टूल Kerberos टिकटों के लिए RC4 एन्क्रिप्शन का उपयोग करते हैं, जो AES एन्क्रिप्शन से कम सुरक्षित है; और डिफ़ॉल्ट रूप से, अद्यतन वातावरण AES का उपयोग करेंगे। कमजोर एन्क्रिप्शन एल्गोरिदम की निगरानी कर रहे डिफेंडर इसका पता लगा सकते हैं।
 
-### Defaults से बचें
+### <span class="translation-source-anchor" id="avoid-defaults"></span>डिफ़ॉल्ट सेटिंग से बचें
 
-Cobalt Strike का इस्तेमाल करते समय, डिफ़ॉल्ट रूप से SMB pipes के नाम `msagent_####` और `"status_####` होते हैं। इन नामों को बदलें। Cobalt Strike में इस command से मौजूदा pipes के नाम देखे जा सकते हैं: `ls \\.\pipe\`
+Cobalt Stricke का उपयोग करते समय, डिफ़ॉल्ट रूप से SMB पाइपों के नाम `msagent_####` और `"status_####` होंगे। इन नामों को बदलें। Cobal Strike में मौजूदा पाइपों के नाम कमांड `ls \\.\pipe\` से देखे जा सकते हैं।
 
-इसके अलावा, SSH sessions के साथ `\\.\pipe\postex_ssh_####` नाम का pipe बनाया जाता है। इसे `set ssh_pipename "<new_name>";` से बदलें।
+इसके अलावा, SSH सत्रों में `\\.\pipe\postex_ssh_####` नाम की एक पाइप बनाई जाती है। इसे `set ssh_pipename "<new_name>";` से बदलें।
 
-`poext` exploitation attack में भी `\\.\pipe\postex_####` pipes को `set pipename "<new_name>"` से बदला जा सकता है।
+पोएक्स्ट शोषण हमले में भी `\\.\pipe\postex_####` पाइपों को `set pipename "<new_name>"` से बदला जा सकता है।
 
-Cobalt Strike profiles में आप ये चीज़ें भी बदल सकते हैं:
+Cobalt Strike प्रोफ़ाइलों में आप ये चीज़ें भी बदल सकते हैं:
 
-- `rwx` का इस्तेमाल करने से बचना
-- `process-inject {...}` block में process injection का व्यवहार (कौन-सी APIs इस्तेमाल होंगी)
-- `post-ex {…}` block में "fork and run" कैसे काम करता है
-- Sleep time
-- Memory में load होने वाली binaries का अधिकतम आकार
-- `stage {...}` block से memory footprint और DLL content
-- Network traffic
+- `rwx` का उपयोग करने से बचना
+- `process-inject {...}` ब्लॉक में प्रोसेस इंजेक्शन का व्यवहार कैसे काम करता है (कौन-से API उपयोग किए जाएंगे)
+- `post-ex {…}` ब्लॉक में “शाखा बनाकर चलाने” का तरीका
+- स्लीप का समय
+- मेमोरी में लोड की जाने वाली बाइनरी का अधिकतम आकार
+- `stage {...}` ब्लॉक के साथ मेमोरी फ़ुटप्रिंट और DLL की सामग्री
+- नेटवर्क ट्रैफ़िक
 
-### Sleepmask और BeaconGate
+### <span class="translation-source-anchor" id="sleepmask-and-beacongate"></span>Sleepmask और BeaconGate
 
-Sleepmask, Beacon और उसके tracked heap allocations को dormant रहने के दौरान बदलता है, फिर task execution के लिए उन्हें वापस restore करता है। मौजूदा releases में एक evasive default मिलता है, लेकिन जब memory layout, allocation या call-stack की ज़रूरतें अलग हों, तब custom Sleepmask BOFs उपयोगी रहते हैं। 4.13 से, default Sleepmask BeaconGate के ज़रिए proxy की गई APIs के return address को भी spoof करता है।<sup>[[8]](#references)</sup>
+Sleepmask, निष्क्रिय रहने के दौरान Beacon और उसके ट्रैक किए गए हीप आवंटनों को रूपांतरित करता है, फिर कार्य निष्पादन के लिए उन्हें पुनर्स्थापित करता है। मौजूदा रिलीज़ में डिफ़ॉल्ट रूप से बचावकारी तरीका उपलब्ध है, लेकिन जब मेमोरी लेआउट, आवंटन या कॉल-स्टैक की ज़रूरतें अलग हों, तब कस्टम Sleepmask BOF उपयोगी बने रहते हैं। 4.13 से, डिफ़ॉल्ट Sleepmask, BeaconGate के ज़रिए प्रॉक्सी किए गए API के रिटर्न एड्रेस को भी स्पूफ़ करता है।<sup>[[8]](#references)</sup>
 
-**BeaconGate** इस design को `Sleep` से आगे बढ़ाता है: चुनी गई WinAPI calls को `FUNCTION_CALL` structures के रूप में दर्शाया जाता है और Sleepmask BOF को भेजा जाता है, जो call के चलने के दौरान Beacon को mask कर सकता है। Profile किसी group (`Comms`, `Core`, `Cleanup` या `All`) या केवल अलग-अलग APIs को gate कर सकता है:<sup>[[9]](#references)</sup>
+**BeaconGate** इस डिज़ाइन को `Sleep` से आगे बढ़ाता है: चुने हुए WinAPI कॉल को `FUNCTION_CALL` संरचनाओं के रूप में दर्शाया जाता है और Sleepmask BOF को भेजा जाता है, जो कॉल निष्पादित करते समय Beacon को मास्क कर सकता है। प्रोफ़ाइल किसी समूह (`Comms`, `Core`, `Cleanup` या `All`) के लिए गेटिंग कर सकती है या केवल अलग-अलग API के लिए:<sup>[[9]](#references)</sup>
 
 ```text
 stage {
@@ -313,90 +313,92 @@ stage {
 }
 ```
 
-`beacon_gate` के अंतर्गत सूचीबद्ध API के लिए gate, `syscall_method` पर प्राथमिकता रखता है; सूचीबद्ध न किए गए API अब भी कॉन्फ़िगर किया गया syscall method इस्तेमाल कर सकते हैं। `beacon_gate disable` और `beacon_gate enable` runtime पर इस सुविधा को चालू या बंद करते हैं। `All` को बिना सोचे-समझे सक्षम न करें: `ps` जैसे commands बार-बार `OpenProcess`/`CloseHandle` कॉल करते हैं और हर कॉल पर Beacon को mask और unmask करने से CPU spike हो सकता है। Sleepmask-VS, custom gates को live implant के ज़रिए बार-बार test किए बिना debug करने के लिए mocked Beacon/Sleepmask state उपलब्ध कराता है।<sup>[[9]](#references)</sup>
+`beacon_gate` के अंतर्गत सूचीबद्ध API के लिए, गेट को `syscall_method` पर प्राथमिकता मिलती है; सूची में शामिल न किए गए API अब भी कॉन्फ़िगर किए गए syscall method का उपयोग कर सकते हैं। `beacon_gate disable` और `beacon_gate enable` रनटाइम पर इस सुविधा को चालू-बंद करते हैं। बिना सोचे-समझे `All` को सक्षम न करें: `ps` जैसे कमांड बार-बार `OpenProcess`/`CloseHandle` कॉल करते हैं और जब हर कॉल Beacon को मास्क और अनमास्क करती है, तो CPU का उपयोग अचानक बढ़ सकता है। Sleepmask-VS, कस्टम गेट को लाइव इम्प्लांट के ज़रिए बार-बार जाँचे बिना डीबग करने के लिए Beacon/Sleepmask की मॉक स्थिति उपलब्ध कराता है।<sup>[[9]](#references)</sup>
 
-### Noisy proc injections
+### <span class="translation-source-anchor" id="noisy-proc-injections"></span>शोर करने वाले प्रोसेस इंजेक्शन
 
-किसी process में code inject करना आमतौर पर बहुत noisy होता है, क्योंकि **कोई भी सामान्य process आमतौर पर यह कार्रवाई नहीं करता और ऐसा करने के तरीके बहुत सीमित हैं**। इसलिए, behaviour-based detection systems इसे detect कर सकते हैं। इसके अलावा, EDRs network को **ऐसे threads के लिए scan करके भी इसे detect कर सकते हैं जिनमें ऐसा code हो जो disk पर मौजूद न हो** (हालाँकि JIT इस्तेमाल करने वाले browsers जैसे processes में यह आम बात है)। उदाहरण: [https://gist.github.com/jaredcatkinson/23905d34537ce4b5b1818c3e6405c1d2](https://gist.github.com/jaredcatkinson/23905d34537ce4b5b1818c3e6405c1d2)
+किसी प्रोसेस में कोड इंजेक्ट करना आमतौर पर बहुत ज़्यादा शोर करता है, क्योंकि **आम तौर पर कोई नियमित प्रोसेस यह काम नहीं करता और इसे करने के तरीके बहुत सीमित हैं**। इसलिए, व्यवहार-आधारित डिटेक्शन सिस्टम इसे पहचान सकते हैं। इसके अलावा, नेटवर्क में **ऐसे थ्रेड ढूँढ़ने के लिए स्कैन करने वाले EDR भी इसे पहचान सकते हैं जिनका कोड डिस्क पर मौजूद नहीं है** (हालाँकि JIT का उपयोग करने वाले ब्राउज़र जैसी प्रोसेस में ऐसा आम है)। उदाहरण: [https://gist.github.com/jaredcatkinson/23905d34537ce4b5b1818c3e6405c1d2](https://gist.github.com/jaredcatkinson/23905d34537ce4b5b1818c3e6405c1d2)
 
-### Spawnas | PID और PPID संबंध
+### <span class="translation-source-anchor" id="spawnas--pid-and-ppid-relationships"></span>Spawnas | PID और PPID के संबंध
 
-नया process spawn करते समय, detection से बचने के लिए processes के बीच **सामान्य parent-child** संबंध बनाए रखना महत्वपूर्ण है। अगर svchost.exec, iexplorer.exe चला रहा हो, तो यह संदिग्ध लगेगा, क्योंकि सामान्य Windows environment में svchost.exe, iexplorer.exe का parent नहीं होता।
+नई प्रोसेस शुरू करते समय, डिटेक्शन से बचने के लिए प्रोसेस के बीच **सामान्य पैरेंट-चाइल्ड** संबंध बनाए रखना ज़रूरी है। अगर svchost.exec, iexplorer.exe चला रहा हो, तो यह संदेहास्पद लगेगा, क्योंकि सामान्य Windows वातावरण में svchost.exe, iexplorer.exe का पैरेंट नहीं होता।
 
-Cobalt Strike में नया beacon spawn करने पर, default रूप से नए listener को चलाने के लिए **`rundll32.exe`** का इस्तेमाल करने वाला process बनाया जाता है। यह बहुत stealthy नहीं है और EDRs इसे आसानी से detect कर सकते हैं। इसके अलावा, `rundll32.exe` बिना किसी args के चलाया जाता है, जिससे यह और भी संदिग्ध लगता है।
+जब Cobalt Strike में डिफ़ॉल्ट रूप से कोई नया Beacon शुरू किया जाता है, तो नए लिसनर को चलाने के लिए **`rundll32.exe`** का उपयोग करने वाली एक प्रोसेस बनाई जाती है। यह बहुत स्टील्थी नहीं है और EDR इसे आसानी से पहचान सकते हैं। इसके अलावा, `rundll32.exe` बिना किसी आर्ग्युमेंट के चलता है, जिससे यह और भी संदेहास्पद हो जाता है।
 
-नया beacon spawn करने के लिए कोई अलग process निर्दिष्ट करने और उसे कम detectable बनाने हेतु, आप निम्न Cobalt Strike command का इस्तेमाल कर सकते हैं:
+निम्नलिखित Cobalt Strike कमांड से, आप नया beacon शुरू करने के लिए कोई अलग प्रक्रिया निर्दिष्ट कर सकते हैं, जिससे उसका पता लगाना कठिन हो जाता है:
 
 ```bash
 spawnto x86 svchost.exe
 ```
 
-आप profile में **`spawnto_x86` और `spawnto_x64`** की यह setting भी बदल सकते हैं।
+आप प्रोफ़ाइल में यह सेटिंग **`spawnto_x86` और `spawnto_x64`** भी बदल सकते हैं।
 
-### हमलावर के traffic को proxy करना
+### <span class="translation-source-anchor" id="proxying-attackers-traffic"></span>हमलावरों के ट्रैफ़िक को प्रॉक्सी करना
 
-हमलावरों को कभी-कभी tools स्थानीय रूप से चलाने में सक्षम होना पड़ता है, Linux machines पर भी, और victims का traffic उस tool तक पहुँचाना होता है (जैसे NTLM relay)।
+हमलावरों को कभी-कभी Linux मशीनों पर भी स्थानीय रूप से टूल चलाने और पीड़ितों का ट्रैफ़िक उस टूल तक पहुँचाने की आवश्यकता होती है (उदाहरण के लिए, NTLM relay)।
 
-इसके अलावा, कभी-कभी pass-the.hash या pass-the-ticket attack करने के लिए हमलावर के लिए **इस hash या ticket को अपने LSASS process में स्थानीय रूप से जोड़ना** और फिर किसी victim machine के LSASS process को modify करने के बजाय उससे pivot करना ज़्यादा stealthy होता है।
+इसके अलावा, कभी-कभी pass-the-hash या pass-the-ticket हमला करने के लिए हमलावर के लिए **इस हैश या टिकट को अपने LSASS प्रोसेस में स्थानीय रूप से जोड़ना** और फिर पीड़ित मशीन के LSASS प्रोसेस में बदलाव करने के बजाय उसी से आगे बढ़ना अधिक गुप्त होता है।
 
-हालाँकि, आपको **जनरेट किए गए traffic को लेकर सावधान रहना होगा**, क्योंकि आप अपने backdoor process से असामान्य traffic (kerberos?) भेज रहे हो सकते हैं। इसके लिए आप browser process पर pivot कर सकते हैं (हालाँकि किसी process में खुद को inject करते हुए आप पकड़े जा सकते हैं, इसलिए ऐसा करने का कोई stealthy तरीका सोचें)।
+हालाँकि, **जनरेट किए गए ट्रैफ़िक के मामले में सावधान रहें**, क्योंकि हो सकता है कि आप अपने बैकडोर प्रोसेस से असामान्य ट्रैफ़िक (Kerberos?) भेज रहे हों। इसके लिए आप ब्राउज़र प्रोसेस पर जा सकते हैं (हालाँकि किसी प्रोसेस में खुद को इंजेक्ट करते हुए पकड़े जा सकते हैं, इसलिए ऐसा करने का कोई गुप्त तरीका सोचें)।
 
-### AVs से बचना
 
-#### AV/AMSI/ETW Bypass
+### <span class="translation-source-anchor" id="avoiding-avs"></span>AV से बचना
 
-यह page देखें:
+#### <span class="translation-source-anchor" id="avamsietw-bypass"></span>AV/AMSI/ETW बायपास
+
+यह पृष्ठ देखें:
+
 
 {{#ref}}
 av-bypass.md
 {{#endref}}
 
 
-#### Artifact Kit
+#### <span class="translation-source-anchor" id="artifact-kit"></span>आर्टिफ़ैक्ट किट
 
-आमतौर पर `/opt/cobaltstrike/artifact-kit` में आपको वह code और pre-compiled templates (`/src-common` में) मिलेंगे जिनका इस्तेमाल cobalt strike binary beacons बनाने के लिए करता है।
+आमतौर पर `/opt/cobaltstrike/artifact-kit` में आपको कोड और पहले से संकलित टेम्पलेट ( `/src-common` में) मिलेंगे, जिनका उपयोग Cobalt Strike बाइनरी beacon जनरेट करने के लिए करेगा।
 
-जनरेट किए गए backdoor (या सिर्फ compiled template) पर [ThreatCheck](https://github.com/rasta-mouse/ThreatCheck) का इस्तेमाल करके आप पता लगा सकते हैं कि defender को क्या trigger कर रहा है। आमतौर पर यह कोई string होती है। इसलिए आप बस backdoor जनरेट करने वाले code को modify कर सकते हैं, ताकि वह string final binary में न दिखाई दे।
+जनरेट किए गए बैकडोर (या सिर्फ़ संकलित टेम्पलेट) के साथ [ThreatCheck](https://github.com/rasta-mouse/ThreatCheck) का उपयोग करके आप पता लगा सकते हैं कि Defender को क्या अलर्ट करने पर मजबूर कर रहा है। आमतौर पर यह कोई स्ट्रिंग होती है। इसलिए आप बस बैकडोर जनरेट करने वाले कोड में बदलाव कर सकते हैं, ताकि वह स्ट्रिंग अंतिम बाइनरी में न आए।
 
-Code modify करने के बाद उसी directory से `./build.sh` चलाएँ और `dist-pipe/` folder को Windows client में `C:\Tools\cobaltstrike\ArtifactKit` पर copy करें।
+कोड में बदलाव करने के बाद, उसी डायरेक्टरी से `./build.sh` चलाएँ और `dist-pipe/` फ़ोल्डर को Windows क्लाइंट में `C:\Tools\cobaltstrike\ArtifactKit` पर कॉपी करें।
 
 ```
 pscp -r root@kali:/opt/cobaltstrike/artifact-kit/dist-pipe .
 ```
 
-Cobalt Strike को यह बताने के लिए कि वह डिस्क से उन संसाधनों का उपयोग करे जिन्हें हम चाहते हैं, न कि पहले से लोड किए गए संसाधनों का, aggressive script `dist-pipe\artifact.cna` लोड करना न भूलें।
+आक्रामक स्क्रिप्ट `dist-pipe\artifact.cna` लोड करना न भूलें, ताकि Cobalt Strike को बताया जा सके कि डिस्क से हमारे इच्छित संसाधनों का उपयोग करना है, न कि पहले से लोड किए गए संसाधनों का।
 
-#### Resource Kit
+#### <span class="translation-source-anchor" id="resource-kit"></span>संसाधन किट
 
-ResourceKit फ़ोल्डर में Cobalt Strike के script-based payloads के templates होते हैं, जिनमें PowerShell, VBA और HTA शामिल हैं।
+ResourceKit फ़ोल्डर में Cobalt Strike के स्क्रिप्ट-आधारित पेलोड के टेम्पलेट होते हैं, जिनमें PowerShell, VBA और HTA शामिल हैं।
 
-इन templates के साथ [ThreatCheck](https://github.com/rasta-mouse/ThreatCheck) का उपयोग करके पता लगा सकते हैं कि Defender (इस मामले में AMSI) को क्या पसंद नहीं आ रहा है, और उसे संशोधित कर सकते हैं:
+टेम्पलेट के साथ [ThreatCheck](https://github.com/rasta-mouse/ThreatCheck) का उपयोग करके आप पता लगा सकते हैं कि Defender (इस मामले में AMSI) को क्या पसंद नहीं आ रहा है और उसमें बदलाव कर सकते हैं:
 
 ```
 .\ThreatCheck.exe -e AMSI -f .\cobaltstrike\ResourceKit\template.x64.ps1
 ```
 
-पहचानी गई लाइनों को संशोधित करके ऐसा template बनाया जा सकता है जिसे पकड़ा न जा सके।
+पता लगी पंक्तियों में बदलाव करके ऐसा टेम्पलेट बनाया जा सकता है, जिसका पता न लगाया जाए।
 
-`ResourceKit\resources.cna` aggressive script लोड करना न भूलें, ताकि Cobalt Strike को बताया जा सके कि वह डिस्क से हमारे इच्छित resources का उपयोग करे, न कि पहले से लोड किए गए resources का।
+आक्रामक स्क्रिप्ट `ResourceKit\resources.cna` लोड करना न भूलें, ताकि Cobalt Strike को बताया जा सके कि डिस्क से हमारे इच्छित संसाधनों का उपयोग करना है, न कि पहले से लोड किए गए संसाधनों का।
 
-#### Function hooks | Syscall
+#### <span class="translation-source-anchor" id="function-hooks--syscall"></span>फ़ंक्शन हुक | Syscall
 
-Function hooking, ERDs द्वारा malicious activity का पता लगाने का एक बहुत आम तरीका है। Cobalt Strike, मानक Windows API calls के बजाय **syscalls** का उपयोग करके इन hooks को bypass करने देता है। इसके लिए **`None`** config का उपयोग करें, या **`Direct`** setting के साथ किसी function का `Nt*` version इस्तेमाल करें, या malleable profile में **`Indirect`** विकल्प के साथ `Nt*` function को बस jump करके पार करें। सिस्टम के आधार पर, कोई एक विकल्प दूसरे से ज़्यादा stealthy हो सकता है।
+फ़ंक्शन हुकिंग, ERD द्वारा दुर्भावनापूर्ण गतिविधि का पता लगाने का एक बहुत आम तरीका है। Cobalt Strike, **syscalls** का उपयोग करके मानक Windows API कॉल को बायपास करने देता है—इसके लिए **`None`** कॉन्फ़िगरेशन का उपयोग करें; या **`Direct`** सेटिंग के साथ किसी फ़ंक्शन का `Nt*` संस्करण इस्तेमाल करें; या फिर malleable प्रोफ़ाइल में **`Indirect`** विकल्प के साथ `Nt*` फ़ंक्शन को बस पार कर जाएँ। सिस्टम के आधार पर, एक विकल्प दूसरे से ज़्यादा गुप्त हो सकता है।
 
-इसे profile में सेट किया जा सकता है या **`syscall-method`** command का उपयोग करके।
+इसे प्रोफ़ाइल में या **`syscall-method`** कमांड का उपयोग करके सेट किया जा सकता है
 
-हालाँकि, इससे भी शोर हो सकता है।
+ हालाँकि, इससे बहुत अधिक शोर भी हो सकता है।
 
-Function hooks को bypass करने के लिए Cobalt Strike द्वारा दिए गए कुछ विकल्पों में से एक है, इन hooks को हटाना: [**unhook-bof**](https://github.com/Cobalt-Strike/unhook-bof).
+फ़ंक्शन हुक को बायपास करने के लिए Cobalt Strike द्वारा दिया गया एक विकल्प इन हुक को हटाना है: [**unhook-bof**](https://github.com/Cobalt-Strike/unhook-bof)।
 
-आप यह भी जाँच सकते हैं कि कौन-से functions hooked हैं: [**https://github.com/Mr-Un1k0d3r/EDRs**](https://github.com/Mr-Un1k0d3r/EDRs) या [**https://github.com/matterpreter/OffensiveCSharp/tree/master/HookDetector**](https://github.com/matterpreter/OffensiveCSharp/tree/master/HookDetector)
+आप यह भी जाँच सकते हैं कि कौन-से फ़ंक्शन [**https://github.com/Mr-Un1k0d3r/EDRs**](https://github.com/Mr-Un1k0d3r/EDRs) या [**https://github.com/matterpreter/OffensiveCSharp/tree/master/HookDetector**](https://github.com/matterpreter/OffensiveCSharp/tree/master/HookDetector) से हुक किए गए हैं
 
 
 
 
 <details>
-<summary>Cobalt Strike के विविध commands</summary>
+<summary>Cobalt Strike के विविध कमांड</summary>
 
 ```bash
 cd C:\Tools\neo4j\bin
@@ -426,13 +428,13 @@ pscp -r root@kali:/opt/cobaltstrike/artifact-kit/dist-pipe .
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [Cobalt Strike Linux Beacon (कस्टम implant PoC)](https://github.com/EricEsquivel/CobaltStrike-Linux-Beacon)
-- [2] [TrustedSec ELFLoader & Linux BOFs](https://github.com/trustedsec/ELFLoader)
+- [1] [Cobalt Strike Linux Beacon (कस्टम इम्प्लांट PoC)](https://github.com/EricEsquivel/CobaltStrike-Linux-Beacon)
+- [2] [TrustedSec ELFLoader और Linux BOFs](https://github.com/trustedsec/ELFLoader)
 - [3] [Outflank nix BOF टेम्पलेट](https://github.com/outflanknl/nix_bof_template)
 - [4] [Cobalt Strike मेटाडेटा एन्क्रिप्शन का Unit42 विश्लेषण](https://unit42.paloaltonetworks.com/cobalt-strike-metadata-encryption-decryption/)
 - [5] [Cobalt Strike ट्रैफ़िक पर SANS ISC डायरी](https://isc.sans.edu/diary/27968)
 - [6] [cs-decrypt-metadata-py](https://blog.didierstevens.com/2021/10/22/new-tool-cs-decrypt-metadata-py/)
 - [7] [SentinelOne CobaltStrikeParser](https://github.com/Sentinel-One/CobaltStrikeParser)
-- [8] [Cobalt Strike 4.13: अनुवाद में खो गया](https://www.cobaltstrike.com/blog/cobalt-strike-413-lost-in-translation)
+- [8] [Cobalt Strike 4.13: अनुवाद में खोया](https://www.cobaltstrike.com/blog/cobalt-strike-413-lost-in-translation)
 - [9] [Cobalt Strike 4.10: BeaconGate के पार](https://www.cobaltstrike.com/blog/cobalt-strike-410-through-the-beacongate?p=6046)
 {{#include ../banners/hacktricks-training.md}}

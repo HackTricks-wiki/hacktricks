@@ -1,27 +1,27 @@
-# Windows Exception-Driven Control Flow और Anti-Debugging
+# <span class="translation-source-anchor" id="windows-exception-driven-control-flow-and-anti-debugging"></span>Windows अपवाद-चालित नियंत्रण प्रवाह और एंटी-डिबगिंग
 
 {{#include ../banners/hacktricks-training.md}}
 
-एक protected Windows program जानबूझकर exception का इस्तेमाल branch के रूप में कर सकता है: faulting instruction केवल उस handler तक पहुंचने का रास्ता होती है, जो अगला user-code address चुनता है। इससे linear disassembly में edges छिप जाते हैं और अगला step exception dispatch में चला जाता है।<sup>[[1]](#references)</sup>
+एक संरक्षित Windows प्रोग्राम जानबूझकर उत्पन्न अपवाद को शाखा के रूप में इस्तेमाल कर सकता है: त्रुटि उत्पन्न करने वाला निर्देश केवल एक हैंडलर का प्रवेश-बिंदु होता है, जो उपयोगकर्ता-कोड का अगला पता चुनता है। इससे रैखिक डिसअसेंबली में नियंत्रण-प्रवाह की कड़ियाँ छिप जाती हैं और अगला चरण अपवाद प्रेषण में चला जाता है।<sup>[[1]](#references)</sup>
 
-## Dispatch मायने रखता है
+## <span class="translation-source-anchor" id="dispatch-matters"></span>प्रेषण मायने रखता है
 
-Process से जुड़ा debugger application handlers से पहले **first-chance** exception प्राप्त करता है। अगर वह event को unhandled बताकर आगे भेजता है, तो Windows process के handlers खोजता है; बिना handler वाले exception के मामले में नियंत्रण **last-chance** के रूप में debugger को लौटता है। इसलिए breakpoint या single-step event को consume करने वाला debugger यह बदल सकता है कि program का handler चलेगा या नहीं।<sup>[[2]](#references)</sup>
+प्रक्रिया से जुड़ा डिबगर, एप्लिकेशन हैंडलरों से पहले **पहले अवसर** वाला अपवाद प्राप्त करता है। यदि वह घटना को बिना संभाले आगे भेजता है, तो Windows प्रक्रिया के हैंडलर खोजता है; यदि किसी अपवाद का कोई हैंडलर नहीं मिलता, तो वह **अंतिम अवसर** के रूप में डिबगर के पास लौटता है। इसलिए, ब्रेकपॉइंट या सिंगल-स्टेप घटना को अपने हाथ में लेने वाला डिबगर यह बदल सकता है कि प्रोग्राम का हैंडलर चलेगा या नहीं।<sup>[[2]](#references)</sup>
 
-`AddVectoredExceptionHandler(1, handler)` process-wide VEH को vectored list के सबसे आगे register करता है। यह frame-based SEH से पहले चलता है, लेकिन बाद में किया गया कोई first-priority registration दूसरे handler को इससे आगे कर सकता है। `EXCEPTION_CONTINUE_SEARCH` लौटाने से exception दूसरे handlers के लिए छोड़ दिया जाता है; `EXCEPTION_CONTINUE_EXECUTION` saved `CONTEXT` से execution फिर शुरू करता है, जिसमें handler द्वारा किए गए register बदलाव भी शामिल हैं।<sup>[[3]](#references)[[4]](#references)[[7]](#references)</sup>
+`AddVectoredExceptionHandler(1, handler)` प्रक्रिया-व्यापी VEH को वेक्टर्ड सूची के सबसे आगे पंजीकृत करता है। यह फ़्रेम-आधारित SEH से पहले चलता है, लेकिन बाद में किया गया कोई अन्य प्रथम-प्राथमिकता पंजीकरण किसी दूसरे हैंडलर को इससे आगे कर सकता है। `EXCEPTION_CONTINUE_SEARCH` लौटाने से अपवाद अन्य हैंडलरों के लिए उपलब्ध रहता है; `EXCEPTION_CONTINUE_EXECUTION` सहेजे गए `CONTEXT` से निष्पादन फिर शुरू करता है, जिसमें हैंडलर द्वारा किए गए रजिस्टर परिवर्तन भी शामिल हैं।<sup>[[3]](#references)[[4]](#references)[[7]](#references)</sup>
 
-Classic x86 SEH में stack-linked registrations होते हैं, जिन्हें `!exchain` से जांचा जा सकता है। Native x64 में उस x86 chain के बजाय `.pdata` में `RUNTIME_FUNCTION` entries और `.xdata` में unwind data होते हैं। Native x64 process पर [x86 SEH overwrite workflow](../binary-exploitation/stack-overflow/windows-seh-overflow.md) लागू न करें।<sup>[[5]](#references)[[6]](#references)</sup>
+क्लासिक x86 SEH में स्टैक से जुड़ी पंजीकरण प्रविष्टियाँ होती हैं, जिन्हें `!exchain` से देखा जा सकता है। नेटिव x64 में वह x86 चेन नहीं होती; इसमें `RUNTIME_FUNCTION` प्रविष्टियाँ `.pdata` में और अनवाइंड डेटा `.xdata` में होता है। नेटिव x64 प्रक्रिया पर [x86 SEH ओवरराइट कार्यप्रवाह](../binary-exploitation/stack-overflow/windows-seh-overflow.md) लागू न करें।<sup>[[5]](#references)[[6]](#references)</sup>
 
-## Fault को control-flow edge में बदलना
+## <span class="translation-source-anchor" id="turn-a-fault-into-a-control-flow-edge"></span>त्रुटि को नियंत्रण-प्रवाह की कड़ी में बदलें
 
-उदाहरण के लिए, zero divisor को bug के बजाय जानबूझकर `EXCEPTION_INT_DIVIDE_BY_ZERO` raise करने के लिए इस्तेमाल किया जा सकता है। Handler को exception और fault address पहचानना होगा, फिर `EXCEPTION_CONTINUE_EXECUTION` लौटाने से पहले `ContextRecord->Rip` (या x86 पर `Eip`) को किसी valid continuation पर सेट करना होगा।<sup>[[5]](#references)[[7]](#references)[[10]](#references)</sup>
+उदाहरण के लिए, शून्य भाजक जानबूझकर `EXCEPTION_INT_DIVIDE_BY_ZERO` अपवाद उत्पन्न कर सकता है; यह किसी बग का संकेत होना ज़रूरी नहीं है। हैंडलर को अपवाद और त्रुटि-पते की पहचान करनी चाहिए, फिर लौटने से पहले `ContextRecord->Rip` (या x86 पर `Eip`) को किसी मान्य अगले पते पर सेट करना चाहिए और `EXCEPTION_CONTINUE_EXECUTION` लौटाना चाहिए।<sup>[[5]](#references)[[7]](#references)[[10]](#references)</sup>
 
 ```asm
 xor ecx, ecx
 div ecx                 ; deliberate fault, not a normal fall-through
 ```
 
-नीचे दिया गया handler core मानता है कि `fault_site` और `continuation` उसी control-flow context में ज्ञात addresses हैं। वास्तविक implementation में अपेक्षित stack और registers को सुरक्षित रखना होगा, और उसी faulting instruction पर फिर से execution शुरू नहीं करना चाहिए, वरना दोबारा fault होगा।<sup>[[7]](#references)</sup>
+नीचे दिया गया हैंडलर कोर मानता है कि `fault_site` और `continuation` एक ही नियंत्रण-प्रवाह संदर्भ में ज्ञात पते हैं। वास्तविक कार्यान्वयन में अपेक्षित स्टैक और रजिस्टरों को सुरक्षित रखना आवश्यक है; उसी त्रुटि उत्पन्न करने वाले निर्देश पर फिर से निष्पादन शुरू न करें, वरना त्रुटि दोबारा होगी।<sup>[[7]](#references)</sup>
 
 ```c
 if (e->ExceptionRecord->ExceptionCode == EXCEPTION_INT_DIVIDE_BY_ZERO &&
@@ -36,15 +36,15 @@ if (e->ExceptionRecord->ExceptionCode == EXCEPTION_INT_DIVIDE_BY_ZERO &&
 return EXCEPTION_CONTINUE_SEARCH;
 ```
 
-वही mechanism जानबूझकर दिए गए `INT3`/`__debugbreak()` (`EXCEPTION_BREAKPOINT`) को consume करके execution को redirect भी कर सकता है। Breakpoint को "skip" करने के लिए `Rip` को बिना सोचे-समझे increment **न करें**: saved address और ज़रूरी adjustment trap, instruction encoding और debugger behavior पर निर्भर करते हैं। Continuation चुनने से पहले `ExceptionRecord->ExceptionAddress` की तुलना saved instruction pointer से करें और bytes को disassemble करें।<sup>[[8]](#references)</sup> [Vectored Overloading loader](../binary-exploitation/windows-vectored-overloading.md) एक अलग hardware-breakpoint उदाहरण है, जो loader syscall की return state बदलता है।
+यही तंत्र जानबूझकर किए गए `INT3`/`__debugbreak()` (`EXCEPTION_BREAKPOINT`) को संभालकर निष्पादन को दूसरी जगह भेज सकता है। "ब्रेकपॉइंट छोड़ने" के लिए `Rip` को आँख मूँदकर **न** बढ़ाएँ: सहेजा गया पता और आवश्यक समायोजन ट्रैप, निर्देश की एन्कोडिंग और डिबगर के व्यवहार पर निर्भर करते हैं। अगला पता चुनने से पहले `ExceptionRecord->ExceptionAddress` की तुलना सहेजे गए इंस्ट्रक्शन पॉइंटर से करें और बाइटों को डिसअसेंबल करें।<sup>[[8]](#references)</sup> [वेक्टर्ड ओवरलोडिंग लोडर](../binary-exploitation/windows-vectored-overloading.md) एक अलग हार्डवेयर-ब्रेकपॉइंट उदाहरण है, जो लोडर सिस्टम कॉल की वापसी स्थिति बदलता है।
 
-## Fault-driven page materialization
+## <span class="translation-source-anchor" id="fault-driven-page-materialization"></span>त्रुटि-चालित पेज सामग्रीकरण
 
-VEH page fault को सिर्फ jump नहीं, बल्कि **lazy loader** में बदल सकता है। ऐसा private image range reserve करें जिसके pages uncommitted हों, या जहाँ समर्थित हो, mapped pages को guard करें। Image चलाने से पहले relocation sites और IAT thunks को उनके destination page के अनुसार index करें। उस range के अंदर fault होने पर handler प्रभावित page को commit करता है या writable बनाता है, उसके section bytes copy करता है, उस page के relocations और imports लागू करता है, उसकी final protection सेट करता है और `EXCEPTION_CONTINUE_EXECUTION` लौटाता है। मूल instruction फिर से चलाया जाता है; skip-the-fault handler की तरह `Rip` को आगे **न बढ़ाएँ**। जिन pages को कभी access नहीं किया जाता, उनमें payload को memory में रखना ज़रूरी नहीं है।<sup>[[11]](#references)</sup>
+VEH पेज फ़ॉल्ट को केवल जम्प नहीं, बल्कि **लेज़ी लोडर** में बदल सकता है। एक निजी इमेज रेंज आरक्षित करें, जिसके पेज अभी कमिट न किए गए हों; या जहाँ समर्थित हो, मैप किए गए पेजों पर गार्ड लगाएँ। इमेज चलाने से पहले, रिलोकेशन साइटों और IAT थंक्स को उनके गंतव्य पेज के अनुसार अनुक्रमित करें। इस सीमा के भीतर किसी फ़ॉल्ट पर, हैंडलर छुए गए पेज को कमिट करता है या उसे लिखने योग्य बनाता है, उसके सेक्शन बाइट्स कॉपी करता है, उस पेज के रिलॉकेशन और इंपोर्ट लागू करता है, उसकी अंतिम सुरक्षा सेट करता है, और `EXCEPTION_CONTINUE_EXECUTION` लौटाता है। मूल निर्देश फिर से आज़माया जाता है; फ़ॉल्ट को छोड़ने वाले हैंडलर की तरह `Rip` को **आगे न** बढ़ाएँ। जिन पेजों को कभी छुआ ही नहीं गया, उनके लिए पेलोड का मेमोरी में मौजूद होना ज़रूरी नहीं है।<sup>[[11]](#references)</sup>
 
-Access violation के लिए, `ExceptionRecord->ExceptionAddress` उस **instruction** की पहचान करता है जिसने fault किया, जबकि `ExceptionInformation[1]` accessed address बताता है।<sup>[[10]](#references)</sup> Page materialize करने से पहले exception code, parameter count और accessed-address range जाँचें; वरना किसी unrelated fault को loader request समझा जा सकता है।<sup>[[10]](#references)[[11]](#references)</sup> `PAGE_GUARD` पहली access पर `STATUS_GUARD_PAGE_VIOLATION` (`0x80000001`) उठाता है और Windows guard bit को अपने-आप clear कर देता है, इसलिए उसे फिर से arm करना एक अलग step है, continuous hook नहीं।<sup>[[12]](#references)</sup> Dispatch के दौरान VEH और उसके लिए ज़रूरी metadata accessible रखें।<sup>[[11]](#references)</sup> x64 पर, पहले fault से पहले unwind data उपलब्ध होना ज़रूरी हो सकता है; cited loader initialization races से बचने के लिए `DllMain` invoke करने से पहले pages को eagerly materialize करता है।<sup>[[11]](#references)</sup> Code लिखने के बाद और उसे execute करने से पहले instruction cache flush करें।<sup>[[13]](#references)</sup>
+एक्सेस वायलेशन में, `ExceptionRecord->ExceptionAddress` उस **निर्देश** की पहचान करता है जिसमें फ़ॉल्ट हुआ, जबकि `ExceptionInformation[1]` एक्सेस किए गए पते की पहचान करता है।<sup>[[10]](#references)</sup> अपवाद कोड की जाँच करें, पेज को मेमोरी में लाने से पहले पैरामीटर की संख्या और एक्सेस किए गए पते की सीमा की जाँच करें; अन्यथा किसी असंबंधित फ़ॉल्ट को लोडर अनुरोध समझा जा सकता है।<sup>[[10]](#references)[[11]](#references)</sup> `PAGE_GUARD` पहली बार एक्सेस होने पर `STATUS_GUARD_PAGE_VIOLATION` (`0x80000001`) उत्पन्न करता है और Windows अपने-आप गार्ड बिट हटा देता है, इसलिए गार्ड को फिर से सक्रिय करना अलग चरण है, लगातार चलने वाला हुक नहीं।<sup>[[12]](#references)</sup> डिस्पैच के दौरान VEH और उसके लिए ज़रूरी मेटाडेटा सुलभ रखें।<sup>[[11]](#references)</sup> x64 पर, पहले फ़ॉल्ट से पहले अनवाइंड डेटा उपलब्ध होना ज़रूरी हो सकता है; संदर्भित लोडर आरंभीकरण की रेस से बचने के लिए `DllMain` को कॉल करने से पहले ही पेजों को मेमोरी में लाता है।<sup>[[11]](#references)</sup> निर्देश कैश को फ़्लश करें कोड लिखने के बाद और उसे चलाने से पहले।<sup>[[13]](#references)</sup>
 
-Reversing के दौरान इस flow को समझने के लिए, first-chance guard-page violations और access violations पर break करें, exception record देखें, फिर `gn` से event को application के handler तक पहुँचाएँ।<sup>[[14]](#references)[[16]](#references)[[17]](#references)</sup> मौजूदा page protection देखने के लिए accessed address पर `!vprot` का उपयोग करें।<sup>[[15]](#references)</sup>
+इस प्रवाह को रिवर्स करते समय पुनः समझने के लिए, पहली बार होने वाले गार्ड-पेज वायलेशन और एक्सेस वायलेशन पर ब्रेक करें, अपवाद रिकॉर्ड की जाँच करें, फिर `gn` के साथ घटना को एप्लिकेशन के हैंडलर तक पहुँचाएँ।<sup>[[14]](#references)[[16]](#references)[[17]](#references)</sup> एक्सेस किए गए पते पर `!vprot` का उपयोग करके उसकी मौजूदा पेज सुरक्षा देखें।<sup>[[15]](#references)</sup>
 
 ```text
 sxe 80000001
@@ -54,11 +54,11 @@ sxe av
 gn
 ```
 
-Handler के page को materialize करने के बाद, उसके bytes dump करें और file image से उनकी तुलना करें।<sup>[[11]](#references)</sup> Fault के बाद का `!vprot` यह साबित नहीं कर सकता कि page पर पहले से guard लगा था, क्योंकि guard status का प्रभाव केवल एक बार होता है।<sup>[[11]](#references)[[12]](#references)</sup> संबंधित image range का पता चलने के बाद, असंबंधित faults से बचने के लिए exception filters या handler breakpoints को सीमित करें।<sup>[[16]](#references)</sup> Filter setup के लिए [WinDbg exception automation](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception) देखें।<sup>[[16]](#references)</sup>
+हैंडलर द्वारा पेज को मेमोरी में लाने के बाद, उसके बाइट्स डंप करें और उनकी तुलना फ़ाइल इमेज से करें।<sup>[[11]](#references)</sup> फ़ॉल्ट के बाद किया गया `!vprot` यह साबित नहीं कर सकता कि पेज पहले गार्ड किया हुआ था, क्योंकि गार्ड स्थिति एक बार इस्तेमाल होने वाली है।<sup>[[11]](#references)[[12]](#references)</sup> असंबंधित फ़ॉल्ट से बचने के लिए, संबंधित इमेज रेंज पता चलने के बाद अपवाद फ़िल्टर या हैंडलर ब्रेकपॉइंट सीमित करें।<sup>[[16]](#references)</sup> फ़िल्टर सेटअप के लिए देखें फ़िल्टर सेटअप के लिए [WinDbg अपवाद स्वचालन](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception) देखें।<sup>[[16]](#references)</sup>
 
-## Trap Flag को debugger पर निर्भर gate के रूप में इस्तेमाल करना
+## <span class="translation-source-anchor" id="trap-flag-as-a-debugger-dependent-gate"></span>डिबगर पर निर्भर गेट के रूप में ट्रैप फ़्लैग
 
-`EFLAGS`/`RFLAGS` में bit `0x100` को Trap Flag (TF) कहते हैं। इसे सेट करने पर अगले instruction boundary पर `STATUS_SINGLE_STEP` (`0x80000004`) उठता है। कोई VEH या SEH branch, application को दिए गए single-step event और debugger द्वारा consume किए गए event में अंतर कर सकता है, लेकिन यह **debugger exception policy द्वारा नियंत्रित heuristic है**, न कि इस बात का विश्वसनीय प्रमाण कि debugger मौजूद है।<sup>[[2]](#references)[[8]](#references)[[9]](#references)</sup>
+`EFLAGS`/`RFLAGS` में बिट `0x100` ट्रैप फ़्लैग (TF) है। इसे सेट करने पर अगले निर्देश की सीमा पर `STATUS_SINGLE_STEP` (`0x80000004`) उत्पन्न होता है। VEH या SEH शाखा यह पहचान सकती है कि सिंगल-स्टेप घटना एप्लिकेशन तक पहुँचाई गई है या डिबगर ने उसे संभाल लिया है, लेकिन यह **डिबगर की अपवाद नीति से नियंत्रित एक अनुमान** है, इस बात का भरोसेमंद प्रमाण नहीं कि डिबगर मौजूद है।<sup>[[2]](#references)[[8]](#references)[[9]](#references)</sup>
 
 ```asm
 pushfq
@@ -66,25 +66,25 @@ or qword ptr [rsp], 100h
 popfq
 ```
 
-यदि handler को केवल एक step चाहिए, तो आगे बढ़ने से पहले resumed context के `EFlags` में `0x100` clear करें। साथ ही, triggering address और debug state जाँचकर TF-driven steps और hardware-breakpoint events में अंतर करें; दोनों `EXCEPTION_SINGLE_STEP` के रूप में दिखाई दे सकते हैं।<sup>[[8]](#references)[[9]](#references)</sup> WinDbg की `sxe`, `sxd` और `sxi` first-/second-chance settings के लिए, [WinDbg exception automation](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception) देखें।
+यदि हैंडलर को केवल एक कदम चाहिए, तो जारी रखने से पहले फिर से शुरू किए जा रहे कॉन्टेक्स्ट के `EFlags` में `0x100` साफ़ करें। TF से संचालित कदमों और हार्डवेयर ब्रेकपॉइंट घटनाओं में भी अंतर करें—ट्रिगर करने वाले पते और डिबग स्थिति की जाँच करें; दोनों `EXCEPTION_SINGLE_STEP` के रूप में दिखाई दे सकते हैं।<sup>[[8]](#references)[[9]](#references)</sup> WinDbg की `sxe` के लिए, पहले और दूसरे अवसर की सेटिंग `sxd` और `sxi` के लिए [WinDbg अपवाद स्वचालन](reversing-tools-basic-methods/windbg-automation.md#start-at-a-useful-exception) देखें।
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [Check Point Research - Anti-Debug: Exceptions](https://anti-debug.checkpoint.com/techniques/exceptions.html)
-- [2] [Microsoft Learn - Debugger Exception Handling](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)
-- [3] [Microsoft Learn - AddVectoredExceptionHandler](https://learn.microsoft.com/en-us/windows/win32/api/errhandlingapi/nf-errhandlingapi-addvectoredexceptionhandler)
-- [4] [Microsoft Learn - Vectored Exception Handling](https://learn.microsoft.com/en-us/windows/win32/debug/vectored-exception-handling)
-- [5] [Microsoft Learn - x64 exception handling](https://learn.microsoft.com/en-us/cpp/build/exception-handling-x64?view=msvc-170)
-- [6] [Microsoft Learn - !exchain](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/-exchain)
-- [7] [Microsoft Learn - Using a Vectored Exception Handler](https://learn.microsoft.com/en-us/windows/win32/debug/using-a-vectored-exception-handler)
-- [8] [Check Point Research - Anti-Debug: Assembly Instructions](https://anti-debug.checkpoint.com/techniques/assembly.html)
-- [9] [Microsoft Learn - x86 Architecture](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/x86-architecture)
-- [10] [Microsoft Learn - EXCEPTION_RECORD](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-exception_record)
-- [11] [Eidolon - Fault-driven image loading](https://github.com/rafaelwdornelas/Eidolon)
-- [12] [Microsoft Learn - Creating Guard Pages](https://learn.microsoft.com/en-us/windows/win32/memory/creating-guard-pages)
-- [13] [Microsoft Learn - VirtualProtect](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualprotect)
-- [14] [Microsoft Learn - .exr (Display Exception Record)](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/-exr--display-exception-record-)
-- [15] [Microsoft Learn - !vprot](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/-vprot)
-- [16] [Microsoft Learn - sx exception filters](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/sx--sxd--sxe--sxi--sxn--sxr--sx---set-exceptions-)
-- [17] [Microsoft Learn - gn (Go with Exception Not Handled)](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/gn--gn--go-with-exception-not-handled-)
+- [1] [चेक पॉइंट रिसर्च - एंटी-डिबग: अपवाद](https://anti-debug.checkpoint.com/techniques/exceptions.html)
+- [2] [Microsoft Learn - डिबगर अपवाद प्रबंधन](https://learn.microsoft.com/en-us/windows/win32/debug/debugger-exception-handling)
+- [3] [Microsoft Learn — AddVectoredExceptionHandler](https://learn.microsoft.com/en-us/windows/win32/api/errhandlingapi/nf-errhandlingapi-addvectoredexceptionhandler)
+- [4] [Microsoft Learn - वेक्टर्ड एक्सेप्शन हैंडलिंग](https://learn.microsoft.com/en-us/windows/win32/debug/vectored-exception-handling)
+- [5] [Microsoft Learn - x64 एक्सेप्शन हैंडलिंग](https://learn.microsoft.com/en-us/cpp/build/exception-handling-x64?view=msvc-170)
+- [6] [Microsoft Learn - !एक्सचेंज](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/-exchain)
+- [7] [Microsoft Learn - वेक्टर्ड एक्सेप्शन हैंडलर का उपयोग](https://learn.microsoft.com/en-us/windows/win32/debug/using-a-vectored-exception-handler)
+- [8] [Check Point Research - एंटी-डिबग: असेंबली निर्देश](https://anti-debug.checkpoint.com/techniques/assembly.html)
+- [9] [Microsoft Learn - x86 आर्किटेक्चर](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/x86-architecture)
+- [10] [Microsoft लर्न - EXCEPTION_RECORD](https://learn.microsoft.com/en-us/windows/win32/api/winnt/ns-winnt-exception_record)
+- [11] [Eidolon - फ़ॉल्ट-ड्रिवन इमेज लोडिंग](https://github.com/rafaelwdornelas/Eidolon)
+- [12] [Microsoft Learn - गार्ड पेज बनाना](https://learn.microsoft.com/en-us/windows/win32/memory/creating-guard-pages)
+- [13] [Microsoft सीखें - VirtualProtect](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualprotect)
+- [14] [Microsoft Learn - .exr (एक्सेप्शन रिकॉर्ड प्रदर्शित करें)](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/-exr--display-exception-record-)
+- [15] [माइक्रोसॉफ्ट लर्न - !vprot](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/-vprot)
+- [16] [Microsoft Learn - sx एक्सेप्शन फ़िल्टर](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/sx--sxd--sxe--sxi--sxn--sxr--sx---set-exceptions-)
+- [17] [Microsoft Learn - gn (बिना हैंडल किए गए एक्सेप्शन के साथ आगे बढ़ें)](https://learn.microsoft.com/en-us/windows-hardware/drivers/debuggercmds/gn--gn--go-with-exception-not-handled-)
 {{#include ../banners/hacktricks-training.md}}
