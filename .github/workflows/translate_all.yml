@@ -47,6 +47,14 @@ on:
         description: "Run translator checks without publishing"
         type: boolean
         default: false
+      segment_canary:
+        description: "Read-only segment translation test of up to five source pages"
+        type: boolean
+        default: false
+      segment_id:
+        description: "Optional segment ID for a one-leaf diagnostic canary"
+        type: string
+        default: ''
       audit_only:
         description: "Audit the selected languages or all languages if no selection is provided"
         type: boolean
@@ -103,6 +111,15 @@ on:
         description: "Translate and publish only the requested chapter files"
         type: boolean
         default: false
+      retry_generation:
+        description: "Backlog attempt number: 0 first try, 1 single retry"
+        type: choice
+        options: ['0', '1']
+        default: '0'
+      prior_rejects:
+        description: "Comma-separated paths rejected on the first attempt"
+        type: string
+        default: ''
       repair_markup_only:
         description: "Repair the requested chapters locally without calling the translation model"
         type: boolean
@@ -127,7 +144,8 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: d785c03b1dd0fb8ab70950982261aa5705fa7fb7
+  SHARED_TRANSLATOR_REF: 8eba1474d7783f719e11d61b45c3186d9fa23144
+  SEGMENT_CANARY_REF: 8eba1474d7783f719e11d61b45c3186d9fa23144
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -145,6 +163,11 @@ jobs:
         if: ${{ inputs.retry_only && ((inputs.files == '' && inputs.reviewed_editions == '') || inputs.validate_only || inputs.audit_only || inputs.error_pages_only || inputs.license_only || inputs.ui_assets_only || inputs.landing_only || inputs.faq_only || inputs.welcome_only || inputs.translation_base_sha != '' || inputs.translation_head_sha != '' || inputs.navigation_only) }}
         run: |
           echo "Chapter-only retries require chapter paths and cannot be combined with other run modes." >&2
+          exit 1
+      - name: Check read-only segment canary selection
+        if: ${{ inputs.segment_canary && (!inputs.validate_only || inputs.files == '' || inputs.only_language == '') }}
+        run: |
+          echo "Segment canary requires validate_only, source files, and one language." >&2
           exit 1
       - name: Check reviewed bookmark mode
         if: ${{ inputs.anchors_from_branch && (!inputs.retry_only || !inputs.publish_reviewed) }}
@@ -195,6 +218,37 @@ jobs:
           python -m unittest discover -s scripts -p 'test_translation_*.py'
           python scripts/translation_matrix.py --check-menu theme/index.hbs
           node --test scripts/test_navigation_l10n.js scripts/test_search.js
+
+      - name: Run read-only segment canary
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.segment_canary && inputs.validate_only }}
+        shell: bash
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CANARY_FILES: ${{ inputs.files }}
+          CANARY_LANGUAGE: ${{ inputs.only_language }}
+          CANARY_SEGMENT: ${{ inputs.segment_id }}
+        run: |
+          set -euo pipefail
+          if [[ "$CANARY_LANGUAGE" == *,* ]]; then
+            echo "Choose one language for a read-only segment canary." >&2
+            exit 1
+          fi
+          workdir=$(mktemp -d)
+          shared_url="https://raw.githubusercontent.com/HackTricks-wiki/hacktricks-cloud/$SEGMENT_CANARY_REF/scripts"
+          for script in segment_canary segment_translator translator translation_backlog translation_quality; do
+            wget -4 -nv --tries=5 --waitretry=2 --timeout=30 -O "$workdir/$script.py" "$shared_url/$script.py"
+          done
+          cp scripts/translation_matrix.py scripts/seo_postprocess.py "$workdir/"
+          PYTHONPATH="$workdir" python "$workdir/segment_canary.py" \
+            --language "$CANARY_LANGUAGE" --files "$CANARY_FILES" \
+            --model gpt-6-luna --segment-id "$CANARY_SEGMENT" \
+            --output "$GITHUB_WORKSPACE/segment-canary-output/segment-canary.json"
+      - uses: actions/upload-artifact@v7
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.segment_canary && inputs.validate_only }}
+        with:
+          name: segment-canary
+          path: segment-canary-output/
+          if-no-files-found: error
 
   review-language-editions:
     name: Audit published translation editions
@@ -409,6 +463,12 @@ jobs:
       SOURCE_REF: ${{ needs.select-languages.outputs.source_ref }}
       LANGUAGE: ${{ matrix.language }}
       BRANCH:   ${{ matrix.branch }}
+      TRANSLATOR_MODE: segment
+      TRANSLATION_MEMORY_FILE: /tmp/translation-memory.jsonl.gz
+      TRANSLATION_COST_LOG: /tmp/translation-costs.jsonl
+      TRANSLATION_REJECT_LOG: /tmp/translation-rejects.jsonl
+      TRANSLATION_RETRY_GENERATION: ${{ inputs.retry_generation || '0' }}
+      TRANSLATION_PRIOR_REJECTS: ${{ inputs.prior_rejects || '' }}
 
     steps:
       - name: Checkout code
@@ -443,7 +503,7 @@ jobs:
           cp .github/build_compact_search_index.py /tmp/build_compact_search_index.py
           cp theme/ht_searcher.js /tmp/ht_searcher.js
           shared_url="https://raw.githubusercontent.com/HackTricks-wiki/hacktricks-cloud/$SHARED_TRANSLATOR_REF/scripts"
-          for script in translator translation_backlog translation_quality get_and_save_refs compare_and_fix_refs; do
+          for script in translator segment_translator translation_backlog translation_quality get_and_save_refs compare_and_fix_refs; do
             wget -4 -nv --tries=5 --waitretry=2 --timeout=30 -O "/tmp/$script.py" "$shared_url/$script.py"
           done
           wget -4 -nv --tries=5 --waitretry=2 --timeout=30 -O /tmp/push_branch_with_retry.sh "$shared_url/push_branch_with_retry.sh"
@@ -501,6 +561,23 @@ jobs:
             exit 0
           fi
           python /tmp/compare_and_fix_refs.py --report-only --files-unmatched-paths /tmp/ref-mismatches.txt
+
+      - name: Configure AWS credentials for translation memory
+        if: ${{ !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only && !inputs.publish_reviewed && !inputs.repair_markup_only }}
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Restore per-language translation memory
+        if: ${{ !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only && !inputs.publish_reviewed && !inputs.repair_markup_only }}
+        shell: bash
+        run: |
+          if aws s3 cp "s3://hacktricks-wiki/_translation-memory/${BRANCH}.jsonl.gz" "$TRANSLATION_MEMORY_FILE" --only-show-errors; then
+            echo "Restored ${BRANCH} translation memory"
+          else
+            echo "Translation memory unavailable for ${BRANCH}; starting without cached leaves"
+          fi
 
       - name: Restore validated translation drafts
         id: translation-drafts
@@ -594,6 +671,10 @@ jobs:
           batches=(/tmp/translation-batch-*)
           last_batch="${batches[${#batches[@]}-1]}"
           for batch in "${batches[@]}"; do
+            prune_memory=0
+            if [[ "$RETRY_ONLY" != true && -z "$INPUT_FILES" && "$batch" == "${batches[0]}" ]]; then
+              prune_memory=1
+            fi
             options=()
             if [[ "$CACHE_TRANSLATION_DRAFTS" == true ]]; then
               options+=(--draft-dir "$RUNNER_TEMP/translation-drafts")
@@ -607,8 +688,8 @@ jobs:
               options+=(--keep-removed)
             fi
             git checkout --detach "$SOURCE_REF"
-            if python /tmp/translator.py \
-              --language "$LANGUAGE" --branch "$BRANCH" --api-key "$OPENAI_API_KEY" \
+            if TRANSLATION_MEMORY_PRUNE="$prune_memory" python /tmp/translator.py \
+              --language "$LANGUAGE" --branch "$BRANCH" --api-key "$OPENAI_API_KEY" --model gpt-6-luna \
               --source-ref "$SOURCE_REF" --initial-source-ref "$INITIAL_SOURCE_REF" \
               --record-source --file-list "$batch" --threads 3 "${options[@]}"; then
               if [[ "$RETRY_ONLY" == true ]]; then
@@ -694,6 +775,56 @@ jobs:
           cp /tmp/discount.css ./book/discount.css
           cp /tmp/discount.css ./book/theme/discount.css
           cp /tmp/ht_searcher.js ./book/theme/ht_searcher.js
+
+      - name: Save per-language translation memory
+        if: ${{ always() && !cancelled() && !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only && !inputs.publish_reviewed && !inputs.repair_markup_only }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          if [[ -s "$TRANSLATION_MEMORY_FILE" ]]; then
+            aws s3 cp "$TRANSLATION_MEMORY_FILE" "s3://hacktricks-wiki/_translation-memory/${BRANCH}.jsonl.gz" --only-show-errors
+          fi
+
+      - name: Upload per-page translation costs
+        if: ${{ always() && !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: translation-costs-${{ matrix.branch }}
+          path: /tmp/translation-costs.jsonl
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Upload rejected translation pages
+        if: ${{ always() && !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: translation-rejects-${{ matrix.branch }}
+          path: /tmp/translation-rejects.jsonl
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Summarize translation batch cost
+        if: ${{ always() && !cancelled() }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          path = Path(os.environ["TRANSLATION_COST_LOG"])
+          rows = [json.loads(line) for line in path.read_text().splitlines()] if path.is_file() else []
+          total = sum(row.get("estimated_usd", 0) for row in rows)
+          summary = f"{os.environ['BRANCH']}: {len(rows)} pages attempted, {sum(row['success'] for row in rows)} passed, estimated Luna cost ${total:.6f}"
+          print(summary)
+          rejects = Path(os.environ["TRANSLATION_REJECT_LOG"])
+          rejected = [json.loads(line) for line in rejects.read_text().splitlines()] if rejects.is_file() else []
+          repeated = [row for row in rejected if row["repeat"]]
+          summary += f"; {len(rejected)} rejected, {len(repeated)} repeated rejects"
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as report:
+              report.write(summary + "\n")
+              for row in repeated:
+                  report.write(f"- {row['language']} {row['path']} leaf {row['leaf'] or '-'}: {row['reason']}\n")
+          PY
       
       - name: Push search index to hacktricks-searchindex repo
         if: ${{ !inputs.retry_only && !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
