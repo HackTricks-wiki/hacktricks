@@ -49,6 +49,7 @@
     "src/binary-exploitation/libc-heap/house-of-roman.md": "83bc9452d6c15863e3b87660e28c077ca74cfc3d",
     "src/binary-exploitation/libc-heap/house-of-spirit.md": "729ed1d8e71db301c34ad3de932dbfa4f86a4bca",
     "src/binary-exploitation/libc-heap/large-bin-attack.md": "0ec574ab07b3199b55eb879b7d917cb85e6c18ef",
+    "src/binary-exploitation/libc-heap/off-by-one-overflow.md": "8608abe12c4510bfbde68ab53e3f3d22ccb4682e",
     "src/binary-exploitation/libc-heap/overwriting-a-freed-chunk.md": "6dc1dd165075cb55721915e84e1e7c87aae06e10",
     "src/binary-exploitation/linux-kernel-exploitation/af-unix-msg-oob-uaf-skb-primitives.md": "4302b80738982598e2c25900dd6206c11b23b023",
     "src/binary-exploitation/linux-kernel-exploitation/android-binder-transaction-cleanup-uaf.md": "c4bcd5ee7aaeb66a7228380cae1c39530b531a89",
