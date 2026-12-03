@@ -1,55 +1,59 @@
-# Skeleton Key
+# <span class="translation-source-anchor" id="skeleton-key"></span>スケルトンキー
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Skeleton Key Attack
+## <span class="translation-source-anchor" id="skeleton-key-attack"></span>Skeleton Key攻撃
 
-**Skeleton Key attack**は、各ドメインコントローラーのLSASSプロセスに**マスターパスワードを注入**することで、攻撃者が**Active Directory認証をバイパス**できるtechniqueです。注入後は、マスターパスワード（デフォルトでは **`mimikatz`**）を使用して、**任意のドメインユーザー**として認証できます。このとき、ユーザーの実際のパスワードも引き続き使用できます。<sup>[[1]](#references)[[2]](#references)</sup>
+**Skeleton Key攻撃**は、各ドメインコントローラーのLSASSプロセスに**マスターパスワードを注入**することで、攻撃者が**Active Directoryの認証を回避**できる手法です。注入後は、マスターパスワード（デフォルトでは **`mimikatz`**）を使用して**任意のドメインユーザー**として認証できます。ユーザーの実際のパスワードも引き続き有効です。<sup>[[1]](#references)[[2]](#references)</sup>
 
-主な事実：
+主なポイント:
 
 - すべてのDCで**Domain Admin/SYSTEM + SeDebugPrivilege**が必要で、**再起動のたびに再適用**する必要があります。<sup>[[2]](#references)</sup>
-- Classic Mimikatz実装は、**NTLM**および**Kerberos RC4 (etype 0x17)**の検証パスにpatchを適用します。AES-only認証では、RC4 hook経由のそのskeleton passwordは**受け入れられません**。<sup>[[2]](#references)</sup>
-- サードパーティ製のLSA authentication packageや、追加のsmart-card / MFA providerと競合する可能性があります。<sup>[[2]](#references)</sup>
-- Mimikatz moduleは、互換性の問題がある場合にKerberos/AES hookへの変更を避けるため、オプションのswitch `/letaes`を受け付けます。<sup>[[3]](#references)</sup>
+- 従来のMimikatz実装は、検証処理の**NTLM**と**Kerberos RC4 (etype 0x17)** をパッチします。AESのみの認証では、**RC4フック経由でこのスケルトンパスワードを受け付けません**。<sup>[[2]](#references)</sup>
+- サードパーティ製LSA認証パッケージや、追加のスマートカード／MFAプロバイダーと競合する場合があります。<sup>[[2]](#references)</sup>
+- Mimikatzモジュールでは、互換性の問題がある場合にKerberos/AESフックへの変更を避けるため、オプションのスイッチ`/letaes`を指定できます。<sup>[[3]](#references)</sup>
 
-### 実行
+### <span class="translation-source-anchor" id="execution"></span>実行
 
-Classicで、PPLによって保護されていないLSASS：
+従来型のPPLで保護されていないLSASS:
+
 ```text
 mimikatz # privilege::debug
 mimikatz # misc::skeleton
 ```
-**LSASS が protected process light (PPL) として実行されている場合**、user-mode からの debug access はブロックされます。以下の従来の Mimikatz の手順では、kernel driver をロードして保護を解除した後、LSASS にパッチを適用します。Credential Guard は別の isolation control であり、PPL の同義語として使用しないでください。<sup>[[3]](#references)[[4]](#references)</sup>
+
+**LSASSが保護プロセスライト（PPL）として実行されている**場合、ユーザーモードからのデバッグアクセスはブロックされます。以下の歴史的なMimikatzの手順では、カーネルドライバーを読み込み、LSASSにパッチを適用する前に保護を解除します。Credential Guardは別個の分離制御であり、PPLの同義語として使用すべきではありません。<sup>[[3]](#references)[[4]](#references)</sup>
+
 ```text
 mimikatz # privilege::debug
 mimikatz # !+
 mimikatz # !processprotect /process:lsass.exe /remove   # drop PPL
 mimikatz # misc::skeleton                               # inject master password 'mimikatz'
 ```
-インジェクション後、任意のドメインアカウントで認証しますが、パスワードには `mimikatz`（またはオペレーターが設定した値）を使用します。複数の DC がある環境では、**すべての DC** で繰り返し実行することを忘れないでください。
 
-## Mitigations
+注入後は任意のドメインアカウントで認証しますが、パスワードには`mimikatz`（またはオペレーターが設定した値）を使用します。複数のDCがある環境では、**すべてのDC**で繰り返すことを忘れないでください。
 
-- **ログ監視**
-  - unsigned driver などの `mimidrv.sys` のインストールに対する System **Event ID 7045**（service/driver install）。
-  - **Sysmon**: `mimidrv.sys` の driver load に対する Event ID 7、および non-system process からの `lsass.exe` への不審なアクセスに対する Event ID 10。
-  - sensitive privilege の使用または LSA authentication package の登録異常に対する Security **Event ID 4673/4611**。DC から RC4（etype 0x17）を使用した、予期しない 4624 logon と相関分析します。
-- **LSASS の hardening**
-  - サポートされている環境では、**RunAsPPL** と **Credential Guard** を有効に保ちます。これらは異なる保護を提供し、組み合わせることで LSASS の secret を変更または抽出する試みに必要なコストと telemetry を高めます。<sup>[[4]](#references)</sup>
-  - 可能な場合は legacy **RC4** を無効化します。AES に限定された Kerberos ticket により、skeleton key が使用する RC4 hook path を防止できます。<sup>[[2]](#references)</sup>
-- 簡易 PowerShell hunt:
-  - unsigned kernel driver のインストールを検出: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*"}`
-  - Mimikatz driver を hunt: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*" -and $_.message -like "*mimidrv*"}`
-  - reboot 後に PPL が enforced されていることを検証: `Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | ?{$_.message -like "*protected process*"}`
+## <span class="translation-source-anchor" id="mitigations"></span>緩和策
 
-credential hardening に関する追加の guidance については、[Windows credentials protections](../stealing-credentials/credentials-protections.md) を確認してください。
+- **ログの監視**
+  - System **イベントID 7045**（サービス／ドライバーのインストール）で、`mimidrv.sys`などの未署名ドライバーを検出します。
+  - **Sysmon**：`mimidrv.sys`の読み込みをイベントID 7（ドライバーの読み込み）で検出します。非システムプロセスから`lsass.exe`への不審なアクセスはイベントID 10で検出します。
+  - Security **イベントID 4673/4611**で、機密性の高い特権の使用やLSA認証パッケージ登録の異常を確認します。DCからのRC4 (etype 0x17)を使用した予期しない4624ログオンと相関させてください。
+- **LSASSの強化**
+  - サポートされている環境では、**RunAsPPL**と**Credential Guard**を有効にしておきます。これらは異なる保護を提供し、併用することでLSASSの秘密情報を変更または抽出しようとする試みのコストと、その試みを示すテレメトリが増加します。<sup>[[4]](#references)</sup>
+  - 可能であれば旧式の**RC4**を無効にします。KerberosチケットをAESのみに制限すると、Skeleton Keyが使用するRC4フック経路を防げます。<sup>[[2]](#references)</sup>
+- PowerShellですぐに実行できる調査:
+  - 署名されていないカーネルドライバーのインストールを検出: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*"}`
+  - Mimikatz ドライバーを調査: `Get-WinEvent -FilterHashtable @{Logname='System';ID=7045} | ?{$_.message -like "*Kernel Mode Driver*" -and $_.message -like "*mimidrv*"}`
+  - 再起動後に PPL が適用されていることを確認: `Get-WinEvent -FilterHashtable @{Logname='System';ID=12} | ?{$_.message -like "*protected process*"}`
+
+資格情報の保護を強化する方法については、[Windows の資格情報保護](../stealing-credentials/credentials-protections.md)をご覧ください。
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [Netwrix – Active Directory における Skeleton Key attack（2022）](https://blog.netwrix.com/2022/11/29/skeleton-key-attack-active-directory/)
-- [2] [TheHacker.recipes – Skeleton key（2026）](https://www.thehacker.recipes/ad/persistence/skeleton-key/)
-- [3] [TheHacker.Tools – Mimikatz misc::skeleton module](https://tools.thehacker.recipes/mimikatz/modules/misc/skeleton)
-- [4] [Microsoft Learn — 追加の LSA protection の構成](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection)
+- [1] [Netwrix – Active Directory における Skeleton Key 攻撃 (2022)](https://blog.netwrix.com/2022/11/29/skeleton-key-attack-active-directory/)
+- [2] [TheHacker.recipes – スケルトンキー (2026)](https://www.thehacker.recipes/ad/persistence/skeleton-key/)
+- [3] [TheHacker.Tools – Mimikatz misc::skeleton モジュール](https://tools.thehacker.recipes/mimikatz/modules/misc/skeleton)
+- [4] [Microsoft Learn — LSA 保護の追加を構成する](https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/configuring-additional-lsa-protection)
 
 {{#include ../../banners/hacktricks-training.md}}
