@@ -1,52 +1,52 @@
-# AI का उपयोग करके KYC Bypass
+# <span class="translation-source-anchor" id="kyc-bypass-using-ai"></span>AI का उपयोग करके KYC को बायपास करना
 
 {{#include ../banners/hacktricks-training.md}}
 
-Generative models का उपयोग **browser-based KYC, age-verification और biometric liveness workflows को bypass करने** के लिए किया जा सकता है। कमजोर बिंदु अक्सर **transport या cloud liveness provider नहीं, बल्कि camera trust boundary** होती है: desktop browser आमतौर पर उस डिवाइस पर भरोसा करता है जिसे `getUserMedia()` webcam के रूप में expose करता है।<sup>[[1]](#references)</sup>
+जनरेटिव मॉडल का उपयोग **ब्राउज़र-आधारित KYC, आयु-सत्यापन और बायोमेट्रिक लाइवनेस प्रक्रियाओं को बायपास करने** के लिए किया जा सकता है। कमज़ोर कड़ी अक्सर ट्रांसपोर्ट या क्लाउड लाइवनेस प्रदाता **नहीं** , बल्कि **कैमरा ट्रस्ट बाउंड्री** होती है: डेस्कटॉप ब्राउज़र आम तौर पर वेबकैम के रूप में `getUserMedia()` से उपलब्ध कराए गए किसी भी डिवाइस पर भरोसा करता है।<sup>[[1]](#references)</sup>
 
-## Practical Attack Chain
+## <span class="translation-source-anchor" id="practical-attack-chain"></span>हमले की व्यावहारिक प्रक्रिया
 
-1. **Challenge-compliant media generate करें** और इसके लिए source actor तथा victim reference image से video-to-video model का उपयोग करें।<sup>[[1]](#references)</sup>
-2. **Signing या upload से पहले forged stream inject करें**, उदाहरण के लिए `v4l2loopback` से बनाई गई Linux virtual camera के माध्यम से, जिसे OBS या FFmpeg feed कर रहा हो।<sup>[[3]](#references)</sup>
-3. Browser और vendor SDK (WebRTC, AWS, आदि) को **attacker-controlled frames को ऐसे capture, sign और upload करने दें जैसे वे real webcam से आए हों**।<sup>[[2]](#references)</sup>
+1. किसी स्रोत कलाकार और पीड़ित की संदर्भ छवि से वीडियो-टू-वीडियो मॉडल का उपयोग करके **चुनौती के अनुरूप मीडिया जनरेट करें**।<sup>[[1]](#references)</sup>
+2. **हस्ताक्षर करने या अपलोड करने से पहले जाली स्ट्रीम इंजेक्ट करें**, उदाहरण के लिए OBS या FFmpeg से फ़ीड किए जाने वाले `v4l2loopback` के ज़रिए बनाए गए Linux वर्चुअल कैमरे के माध्यम से।<sup>[[3]](#references)</sup>
+3. ब्राउज़र और विक्रेता SDK (WebRTC, AWS आदि) को **हमलावर के नियंत्रण वाले फ़्रेम ऐसे कैप्चर, हस्ताक्षरित और अपलोड करने दें, मानो वे असली वेबकैम से आए हों**।<sup>[[2]](#references)</sup>
 
-Assessments के दौरान यह महत्वपूर्ण है क्योंकि signed WebSocket chunks या proprietary SDK framing **network-layer tampering** को अव्यावहारिक बना सकते हैं, जबकि **camera-layer injection** फिर भी काम कर सकता है।<sup>[[1]](#references)</sup>
+मूल्यांकन के दौरान यह महत्वपूर्ण है, क्योंकि हस्ताक्षरित WebSocket चंक्स या मालिकाना SDK फ़्रेमिंग के कारण **नेटवर्क-स्तर पर छेड़छाड़** अव्यावहारिक हो सकती है, जबकि **कैमरा-स्तर पर इंजेक्शन** फिर भी काम करता है।<sup>[[1]](#references)</sup>
 
-## High-Value Testing Angles
+## <span class="translation-source-anchor" id="high-value-testing-angles"></span>उच्च-मूल्य वाले परीक्षण पहलू
 
-- **Virtual webcam acceptance**: यदि flow desktop browser से काम करता है, तो जाँचें कि OBS, `v4l2loopback` या vendor virtual cameras को normal peripherals के रूप में स्वीकार किया जाता है या नहीं।<sup>[[1]](#references)</sup>
-- **Camera API redirection on mobile**: native flows तब भी vulnerable हो सकते हैं जब Frida जैसे runtime instrumentation camera APIs पर hooks लगाकर sensor buffers को MP4 file या emulator-backed virtual camera के frames से replace करें। इसके लिए client execution environment पर control आवश्यक है और इसका assessment root/jailbreak तथा application-integrity signals के साथ किया जाना चाहिए।<sup>[[1]](#references)</sup>
-- **Constraint weakening**: जिन pages में exact `deviceId`, `frameRate`, `width`, `height` या `facingMode` आवश्यक होते हैं, उन्हें कभी-कभी `navigator.mediaDevices.getUserMedia` को monkeypatch करके और strict constraints को broader ranges से replace करके bypass किया जा सकता है।<sup>[[4]](#references)</sup>
-- **Low-quality generation plus post-processing**: जाँचें कि inexpensive generated video को FFmpeg की सहायता से capture constraints पूरा करने योग्य स्तर तक upscale या frame-interpolate किया जा सकता है या नहीं।<sup>[[1]](#references)</sup>
-- **Predictable active challenges**: बार-बार दोहराए जाने वाले head-movement या light-flash sequences को record करके generative workflow के माध्यम से replay करना उपयोगी हो सकता है।
-- **Weak replay detection**: crop या position shifts, overlay changes या slight motion जैसे simple scene perturbations पर्याप्त हो सकते हैं, यदि anti-replay logic केवल superficial frame similarity जाँचता हो।<sup>[[1]](#references)</sup>
+- **वर्चुअल वेबकैम की स्वीकृति**: यदि डेस्कटॉप ब्राउज़र से प्रक्रिया काम करती है, तो जाँचें कि OBS, `v4l2loopback` या विक्रेता के वर्चुअल कैमरों को सामान्य पेरिफ़रल के रूप में स्वीकार किया जाता है या नहीं।<sup>[[1]](#references)</sup>
+- **मोबाइल पर कैमरा API को दूसरी ओर निर्देशित करना**: नेटिव प्रक्रियाएँ तब भी कमज़ोर हो सकती हैं, जब Frida जैसे रनटाइम इंस्ट्रूमेंटेशन कैमरा API में हुक लगाकर सेंसर बफ़र को MP4 फ़ाइल या एम्युलेटर-आधारित वर्चुअल कैमरे के फ़्रेम से बदल दें। इसके लिए क्लाइंट के निष्पादन परिवेश पर नियंत्रण आवश्यक है और इसका आकलन रूट/जेलब्रेक तथा एप्लिकेशन-अखंडता संकेतों के साथ मिलाकर किया जाना चाहिए।<sup>[[1]](#references)</sup>
+- **प्रतिबंधों को कमज़ोर करना**: जिन पेजों को सटीक `deviceId`, `frameRate`, `width`, `height` या `facingMode` की आवश्यकता होती है, उन्हें कभी-कभी `navigator.mediaDevices.getUserMedia` में मंकी-पैचिंग करके और सख़्त प्रतिबंधों को अधिक व्यापक सीमाओं से बदलकर बायपास किया जा सकता है।<sup>[[4]](#references)</sup>
+- **कम गुणवत्ता वाली जनरेशन के बाद पोस्ट-प्रोसेसिंग**: जाँचें कि क्या कम लागत वाले जनरेट किए गए वीडियो को अपस्केल करके या FFmpeg से फ़्रेम इंटरपोलेशन करके कैप्चर की शर्तें पूरी की जा सकती हैं।<sup>[[1]](#references)</sup>
+- **अनुमान लगाने योग्य सक्रिय चुनौतियाँ**: सिर हिलाने या रोशनी चमकाने के बार-बार दोहराए जाने वाले क्रम रिकॉर्ड करके जनरेटिव प्रक्रिया के माध्यम से फिर चलाने लायक हैं।
+- **कमज़ोर रीप्ले पहचान**: दृश्य में साधारण बदलाव—जैसे क्रॉप या स्थिति में बदलाव, ओवरले में परिवर्तन या हल्की गति—काफ़ी हो सकते हैं, यदि रीप्ले-विरोधी तर्क केवल फ़्रेमों की ऊपरी समानता जाँचता हो।<sup>[[1]](#references)</sup>
 
-## Mobile vs. Desktop Trust Differences
+## <span class="translation-source-anchor" id="mobile-vs-desktop-trust-differences"></span>मोबाइल और डेस्कटॉप के बीच भरोसे का अंतर
 
-Native mobile apps attacker की लागत निम्नलिखित उपायों से बढ़ा सकते हैं:<sup>[[1]](#references)</sup>
+नेटिव मोबाइल ऐप हमलावर की लागत इन तरीकों से बढ़ा सकते हैं:<sup>[[1]](#references)</sup>
 
-- **hardware-backed provenance या attestation signals**, जिनमें Secure Element-backed evidence भी शामिल है, जहाँ platform और capture stack वास्तव में इसे expose करते हों;
-- **execution-integrity** signals जैसे **Play Integrity** या **App Attest**;<sup>[[5]](#references)[[6]](#references)</sup>
-- video और accelerometer या gyroscope telemetry के बीच **motion correlation**।
+- **हार्डवेयर-आधारित प्रोवेनेंस या अटेस्टेशन संकेत**, जिनमें Secure Element-आधारित साक्ष्य भी शामिल हैं, जहाँ प्लेटफ़ॉर्म और कैप्चर स्टैक वास्तव में उन्हें उपलब्ध कराते हैं;
+- **निष्पादन-अखंडता** संकेत, जैसे **Play Integrity** या **App Attest**;<sup>[[5]](#references)[[6]](#references)</sup>
+- वीडियो और एक्सेलेरोमीटर या जाइरोस्कोप टेलीमेट्री के बीच **गति का सहसंबंध**।
 
-Desktop web flows में आमतौर पर camera chain of trust का equivalent नहीं होता, इसलिए वे सामान्यतः सबसे आसान path होते हैं।<sup>[[1]](#references)</sup>
+डेस्कटॉप वेब प्रक्रियाओं में आम तौर पर कैमरा के लिए भरोसे की ऐसी समकक्ष श्रृंखला नहीं होती, इसलिए वे प्रायः सबसे आसान रास्ता होती हैं।<sup>[[1]](#references)</sup>
 
-## Defensive Review Notes
+## <span class="translation-source-anchor" id="defensive-review-notes"></span>रक्षा-समीक्षा के नोट्स
 
-KYC या liveness integration की समीक्षा करते समय जाँचें कि क्या यह:<sup>[[1]](#references)</sup>
+KYC या लाइवनेस इंटीग्रेशन की समीक्षा करते समय जाँचें कि क्या वह:<sup>[[1]](#references)</sup>
 
-- ऐसे workflow के लिए **desktop-browser fallback** की अनुमति देता है जिसे केवल mobile capture के लिए threat-modeled किया गया था;
-- suspicious sessions के लिए strong human escalation के बिना मुख्यतः **algorithmic liveness** पर निर्भर करता है;
-- **stable या predictable challenges** का उपयोग करता है जिन्हें पहले से record करके generation pipeline में feed किया जा सकता है;
-- **`getUserMedia` monkeypatching**, virtual cameras, inconsistent browser hardware telemetry या missing device attestation को detect करता है।<sup>[[1]](#references)</sup>
+- ऐसे वर्कफ़्लो के लिए **डेस्कटॉप-ब्राउज़र फ़ॉलबैक** उपलब्ध कराता है, जिसे केवल मोबाइल कैप्चर के लिए थ्रेट-मॉडल किया गया था;
+- संदिग्ध सत्रों के लिए मज़बूत मानवीय हस्तक्षेप के बिना मुख्यतः **एल्गोरिद्मिक लाइवनेस** पर निर्भर करता है;
+- **स्थिर या अनुमानित चुनौतियों** का उपयोग करता है, जिन्हें पहले से रिकॉर्ड करके जनरेशन पाइपलाइन में डाला जा सकता है;
+- **`getUserMedia` मंकीपैचिंग**, वर्चुअल कैमरों, ब्राउज़र हार्डवेयर टेलीमेट्री में विसंगतियों या डिवाइस अटेस्टेशन की कमी का पता लगाता है।<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [Synacktiv - KYC: Generative video models का उपयोग करके age verification bypass करना](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
-- [2] [Amazon Rekognition Face Liveness](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)
+- [1] [Synacktiv - KYC: जनरेटिव वीडियो मॉडल का उपयोग करके आयु सत्यापन को बायपास करना](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
+- [2] [Amazon Rekognition चेहरे की सजीवता](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)
 - [3] [v4l2loopback](https://github.com/v4l2loopback/v4l2loopback)
 - [4] [MDN - MediaDevices.getUserMedia()](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
-- [5] [Android Developers — Play Integrity API](https://developer.android.com/google/play/integrity)
-- [6] [Apple Developer — App Attest](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity)
+- [5] [Android डेवलपर — Play Integrity API](https://developer.android.com/google/play/integrity)
+- [6] [Apple डेवलपर — App Attest](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity)
 
 {{#include ../banners/hacktricks-training.md}}

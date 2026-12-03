@@ -1,76 +1,76 @@
-# Crypto CTF वर्कफ़्लो
+# <span class="translation-source-anchor" id="crypto-ctf-workflow"></span>क्रिप्टो CTF वर्कफ़्लो
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## प्रारंभिक जांच सूची
+## <span class="translation-source-anchor" id="triage-checklist"></span>प्रारंभिक जाँच सूची
 
-1. पहचानें कि आपके पास क्या है: encoding, encryption, hash, signature या MAC।
-2. पता लगाएँ कि किस चीज़ पर आपका नियंत्रण है: plaintext/ciphertext, IV/nonce, key, oracle (padding/error/timing), आंशिक leak।
-3. वर्गीकृत करें: symmetric (AES/CTR/GCM), public-key (RSA/ECC), hash/MAC (SHA/MD5/HMAC), classical (Vigenere/XOR)।
-4. सबसे अधिक सफल होने की संभावना वाली जाँच पहले करें: decode की परतें, known-plaintext XOR, nonce reuse, mode का गलत इस्तेमाल, oracle का व्यवहार।
-5. केवल ज़रूरत पड़ने पर उन्नत तरीकों पर जाएँ: lattices (LLL/Coppersmith), SMT/Z3, side-channels।
+1. पहचानें कि आपके पास क्या है: एन्कोडिंग, एन्क्रिप्शन, हैश, हस्ताक्षर या MAC।
+2. निर्धारित करें कि क्या नियंत्रित है: प्लेनटेक्स्ट/सिफरटेक्स्ट, IV/नॉन्स, कुंजी, ओरैकल (पैडिंग/त्रुटि/समय), आंशिक जानकारी का रिसाव।
+3. वर्गीकृत करें: सममित (AES/CTR/GCM), सार्वजनिक-कुंजी (RSA/ECC), हैश/MAC (SHA/MD5/HMAC), पारंपरिक (Vigenere/XOR)।
+4. सबसे पहले सर्वाधिक संभावित जाँचें करें: परतें डिकोड करें, ज्ञात-प्लेनटेक्स्ट XOR, नॉन्स का दोबारा उपयोग, मोड का गलत इस्तेमाल, ओरैकल का व्यवहार।
+5. केवल ज़रूरत पड़ने पर उन्नत तरीकों की ओर बढ़ें: लैटिस (LLL/Coppersmith), SMT/Z3, साइड-चैनल।
 
-## ऑनलाइन संसाधन और यूटिलिटी
+## <span class="translation-source-anchor" id="online-resources--utilities"></span>ऑनलाइन संसाधन और उपयोगिताएँ
 
-जब काम किसी चीज़ की पहचान करने और परतें हटाने का हो, या किसी परिकल्पना की तुरंत पुष्टि करनी हो, तो ये उपयोगी हैं।
+ये तब उपयोगी हैं जब काम किसी चीज़ की पहचान करने और परतें हटाने का हो, या जब आपको किसी परिकल्पना की तुरंत पुष्टि चाहिए।
 
-### Hash lookup
+### <span class="translation-source-anchor" id="hash-lookups"></span>हैश खोज
 
-- जब challenge hash को synthetic/public माना जाता हो, तो उसे खोजें।
-- CrackStation.<sup>[[1]](#references)</sup>
+- चैलेंज हैश के सिंथेटिक/सार्वजनिक होने पर उसे खोजें।
+- क्रैकस्टेशन।<sup>[[1]](#references)</sup>
 - MD5Decrypt.<sup>[[2]](#references)</sup>
-- hashes.org पर खोजें।<sup>[[3]](#references)</sup>
-- OnlineHashCrack.<sup>[[4]](#references)</sup>
+- hashes.org खोज.<sup>[[3]](#references)</sup>
+- ऑनलाइनहैशक्रैक।<sup>[[4]](#references)</sup>
 - GPUHash.me.<sup>[[5]](#references)</sup>
-- Hash Toolkit.<sup>[[6]](#references)</sup>
+- हैश टूलकिट।<sup>[[6]](#references)</sup>
 
-वास्तविक password hashes या गोपनीय challenge सामग्री को third-party lookup सेवाओं पर सबमिट न करें। यदि जानकारी उजागर होने, सेवा की शर्तों या प्रतियोगिता के नियमों को लेकर चिंता हो, तो offline wordlist/rule attack को प्राथमिकता दें।
+वास्तविक पासवर्ड हैश या गोपनीय चैलेंज सामग्री को तृतीय-पक्ष खोज सेवाओं पर सबमिट न करें। यदि जानकारी उजागर होने, सेवा की शर्तों या प्रतियोगिता के नियमों को लेकर चिंता हो, तो ऑफ़लाइन वर्डलिस्ट/नियम-आधारित हमला करना बेहतर है।
 
-### पहचान में मददगार टूल
+### <span class="translation-source-anchor" id="identification-helpers"></span>पहचान में मददगार उपकरण
 
-- CyberChef (Magic, decoding और conversion)।<sup>[[7]](#references)</sup>
-- dCode (cipher/encoding playground)।<sup>[[8]](#references)</sup>
-- Boxentriq (substitution solvers)।<sup>[[9]](#references)</sup>
+- CyberChef (Magic, डिकोडिंग और रूपांतरण)।<sup>[[7]](#references)</sup>
+- dCode (साइफर/एन्कोडिंग का प्रयोग-स्थल)।<sup>[[8]](#references)</sup>
+- Boxentriq (सब्स्टिट्यूशन सॉल्वर)।<sup>[[9]](#references)</sup>
 
-### अभ्यास प्लेटफ़ॉर्म / संदर्भ
+### <span class="translation-source-anchor" id="practice-platforms--references"></span>अभ्यास प्लेटफ़ॉर्म / संदर्भ
 
-- CryptoHack (cryptography की व्यावहारिक चुनौतियाँ)।<sup>[[10]](#references)</sup>
-- Cryptopals (आधुनिक cryptography की पारंपरिक कमियाँ)।<sup>[[11]](#references)</sup>
+- CryptoHack (क्रिप्टोग्राफ़ी की व्यावहारिक चुनौतियाँ)।<sup>[[10]](#references)</sup>
+- Cryptopals (आधुनिक क्रिप्टोग्राफी की क्लासिक कमियाँ)।<sup>[[11]](#references)</sup>
 
-### स्वचालित decoding
+### <span class="translation-source-anchor" id="automated-decoding"></span>स्वचालित डिकोडिंग
 
-- Ciphey.<sup>[[12]](#references)</sup>
-- python-codext (कई bases/encodings आज़माता है)।<sup>[[13]](#references)</sup>
+- Ciphey।<sup>[[12]](#references)</sup>
+- python-codext (कई बेस/एन्कोडिंग आज़माता है)।<sup>[[13]](#references)</sup>
 
-Esoteric-language source और custom interpreter state के लिए, [Crypto CTF Misc](../ctf-misc/) देखें।
+एसोटेरिक-भाषा के स्रोत और कस्टम इंटरप्रेटर स्थिति के लिए, [Crypto CTF Misc](../ctf-misc/) देखें।
 
-## Encodings और classical ciphers
+## <span class="translation-source-anchor" id="encodings--classical-ciphers"></span>एन्कोडिंग और पारंपरिक सिफ़र
 
-### तकनीक
+### <span class="translation-source-anchor" id="technique"></span>तकनीक
 
-कई CTF crypto tasks में कई transforms की परतें होती हैं: base encoding + simple substitution + compression। लक्ष्य परतों की पहचान करके उन्हें सुरक्षित रूप से हटाना है।
+कई CTF क्रिप्टो कार्य स्तरित रूपांतरण होते हैं: बेस एन्कोडिंग + सरल प्रतिस्थापन + संपीड़न। लक्ष्य है परतों की पहचान करना और उन्हें सुरक्षित रूप से हटाना।
 
-### Encodings: कई bases आज़माएँ
+### <span class="translation-source-anchor" id="encodings-try-many-bases"></span>एन्कोडिंग: कई बेस आज़माएँ
 
-अगर आपको layered encoding (base64 → base32 → …) का संदेह है, तो आज़माएँ:
+यदि आपको स्तरित एन्कोडिंग का संदेह है (base64 → base32 → …), तो आज़माएँ:
 
-- CyberChef "Magic"
+- CyberChef "मैजिक"
 - `codext` (python-codext): `codext <string>`
 
 आम संकेत:
 
-- Base64: `A-Za-z0-9+/=` (padding `=` आम है)
-- Base32: `A-Z2-7=` (अक्सर बहुत-सा `=` padding होता है)
-- Ascii85/Base85: सघन punctuation; कभी-कभी `<~ ~>` के बीच होता है
+- Base64: `A-Za-z0-9+/=` (पैडिंग `=` आम है)
+- Base32: `A-Z2-7=` (अक्सर बहुत सारी `=` पैडिंग)
+- Ascii85/Base85: घने विराम-चिह्न; कभी-कभी `<~ ~>` में लिपटे होते हैं
 
-### Substitution / monoalphabetic
+### <span class="translation-source-anchor" id="substitution--monoalphabetic"></span>प्रतिस्थापन / एकवर्णी सिफ़र
 
-- Boxentriq cryptogram solver.<sup>[[9]](#references)</sup>
-- quipqiup.<sup>[[14]](#references)</sup>
+- Boxentriq क्रिप्टोग्राम सॉल्वर।<sup>[[9]](#references)</sup>
+- quipqiup।<sup>[[14]](#references)</sup>
 
-#### Substituted Base32 filenames को known-plaintext से पुनर्प्राप्त करना
+#### <span class="translation-source-anchor" id="known-plaintext-recovery-of-substituted-base32-filenames"></span>प्रतिस्थापित Base32 फ़ाइलनामों की ज्ञात-plaintext पुनर्प्राप्ति
 
-जब किसी obfuscated filename में केवल `a-z2-7` हों, किसी fixed suffix को हटाने के बाद उसकी लंबाई लगभग `ceil(8 * byte_length / 5)` characters हो, और अलग-अलग files में एक ही plaintext से वही output बने, तो **unpadded Base32 के बाद fixed symbol substitution** को जाँचें। ये संकेत अपने-आप में प्रमाण नहीं हैं। अनुमान लगाने योग्य filenames और उनके ciphertexts इकट्ठा करें, case को जस का तस रखें, हर plaintext को Base32-encode करें और symbols को स्थान-दर-स्थान मिलाएँ। हर दोहराए गए plaintext symbol का ciphertext symbol हमेशा एक ही होना चाहिए, और inverse mapping भी unique होनी चाहिए। Ransomware के एक मामले में, `ntuser.ini` और `NTUSER.DAT` से ऐसे pairs मिले; इससे filenames पुनर्प्राप्त हुए, **file contents या encryption keys नहीं**।<sup>[[28]](#references)</sup>
+जब किसी अस्पष्ट फ़ाइलनाम में केवल `a-z2-7` हों, किसी निश्चित प्रत्यय को हटाने के बाद उसकी लंबाई लगभग `ceil(8 * byte_length / 5)` वर्ण हो, और एक ही plaintext अलग-अलग फ़ाइलों में समान आउटपुट दे, तो **बिना पैडिंग वाला Base32, जिसके बाद निश्चित प्रतीक-प्रतिस्थापन हो**, परखें। ये संकेत अपने-आप में प्रमाण नहीं हैं। अनुमानित फ़ाइलनाम और उनके सिफ़रटेक्स्ट इकट्ठा करें, केस जस का तस रखें, हर plaintext को Base32 में एन्कोड करें और प्रतीकों को स्थान-दर-स्थान संरेखित करें। plaintext के हर दोहराए गए प्रतीक को उसी ciphertext प्रतीक से मैप होना चाहिए, और उलटा मैपिंग भी अद्वितीय होना चाहिए। एक रैनसमवेयर मामले में, `ntuser.ini` और `NTUSER.DAT` ने ऐसे जोड़े दिए; इससे फ़ाइलनाम पुनर्प्राप्त हुए, **फ़ाइल की सामग्री या एन्क्रिप्शन कुंजियाँ नहीं**।<sup>[[28]](#references)</sup>
 
 ```python
 import base64
@@ -89,59 +89,59 @@ assert "".join(forward[c] for c in b32) == target
 print(clear.decode("ascii"))
 ```
 
-यदि किसी target में unmapped symbols हों, तो अधिक ज्ञात pairs प्राप्त करें या केवल अप्रयुक्त Base32-symbol mappings को permute करें। Padding को आठ-अक्षरों की सीमा तक बहाल करें, अमान्य Base32 और non-printable decoded names को अस्वीकार करें, फिर बचे हुए candidates को दोबारा encode करके पूरे मूल ciphertext से तुलना करें। दोहराए गए ciphertext blocks से अतिरिक्त अनुमान मिल सकते हैं: ऊपर दिए गए मामले में, `3gpng2wv` को वापस Base32 `gaydambq` में map किया गया, जो पाँच ASCII zeroes में decode होता है। केवल printable candidate होना विशिष्ट प्रमाण नहीं है।<sup>[[28]](#references)</sup>
+यदि किसी लक्ष्य में ऐसे प्रतीक हों जिनकी मैपिंग नहीं है, तो ज्ञात युग्मों की संख्या बढ़ाएँ या केवल अप्रयुक्त Base32-प्रतीक मैपिंगों को क्रमचयित करें। पैडिंग को आठ-अक्षर की सीमा तक बहाल करें, अमान्य Base32 और गैर-मुद्रणीय डिकोड किए गए नामों को अस्वीकार करें, फिर बचे हुए उम्मीदवारों को दोबारा एन्कोड करके मूल सिफरटेक्स्ट के **पूरे** पाठ से तुलना करें। बार-बार आने वाले सिफरटेक्स्ट ब्लॉक अतिरिक्त अनुमान दे सकते हैं: ऊपर के उदाहरण में, `3gpng2wv` की मैपिंग वापस Base32 `gaydambq` पर हुई, जो पाँच ASCII शून्यों में डिकोड होता है। केवल मुद्रणीय उम्मीदवार होना किसी निष्कर्ष का विशिष्ट प्रमाण नहीं है।<sup>[[28]](#references)</sup>
 
-### Caesar / ROT / Atbash
+### <span class="translation-source-anchor" id="caesar--rot--atbash"></span>सीज़र / ROT / अतबाश
 
-- Nayuki का automatic Caesar-cipher breaker।<sup>[[15]](#references)</sup>
-- Rumkin का Atbash tool।<sup>[[16]](#references)</sup>
+- Nayuki का स्वचालित सीज़र-सिफर ब्रेकर।<sup>[[15]](#references)</sup>
+- Rumkin का अतबाश टूल।<sup>[[16]](#references)</sup>
 
-### Vigenère
+### <span class="translation-source-anchor" id="vigenère"></span>विजनेयर
 
-- dCode का Vigenère tool।<sup>[[8]](#references)</sup>
-- Guballa का Vigenère solver।<sup>[[17]](#references)</sup>
+- dCode का विजनेयर टूल।<sup>[[8]](#references)</sup>
+- Guballa का विजनेयर सॉल्वर।<sup>[[17]](#references)</sup>
 
-### Bacon cipher
+### <span class="translation-source-anchor" id="bacon-cipher"></span>बेकन सिफर
 
-अक्सर 5 bits या 5 letters के समूहों के रूप में दिखाई देता है:
+अक्सर 5 बिट या 5 अक्षरों के समूहों में दिखाई देता है:
 
 ```
 00111 01101 01010 00000 ...
 AABBB ABBAB ABABA AAAAA ...
 ```
 
-### Morse
+### <span class="translation-source-anchor" id="morse"></span>मॉर्स
 
 ```
 .... --- .-.. -.-. .- .-. .- -.-. --- .-.. .-
 ```
 
-### Runes
+### <span class="translation-source-anchor" id="runes"></span>रून
 
-Runes अक्सर substitution alphabets होते हैं; "futhark cipher" खोजें और mapping tables आज़माएँ।
+रून अक्सर प्रतिस्थापन वर्णमालाएँ होते हैं; "futhark cipher" खोजें और मैपिंग तालिकाएँ आज़माएँ।
 
-## Challenges में Compression
+## <span class="translation-source-anchor" id="compression-in-challenges"></span>चुनौतियों में संपीड़न
 
-### Technique
+### <span class="translation-source-anchor" id="technique-1"></span>तकनीक
 
-Compression अक्सर एक अतिरिक्त layer के रूप में दिखाई देता है (zlib/deflate/gzip/xz/zstd), कभी-कभी nested रूप में। अगर output लगभग parse हो जाता है, लेकिन garbage जैसा दिखता है, तो compression का संदेह करें।
+संपीड़न अक्सर एक अतिरिक्त परत के रूप में दिखाई देता है (zlib/deflate/gzip/xz/zstd), और कभी-कभी कई परतों में भी। यदि आउटपुट लगभग पार्स हो जाता है, लेकिन कचरे जैसा दिखता है, तो संपीड़न का संदेह करें।
 
-### तुरंत पहचान
+### <span class="translation-source-anchor" id="quick-identification"></span>त्वरित पहचान
 
 - `file <blob>`
-- Magic bytes देखें:
+- मैजिक बाइट खोजें:
   - gzip: `1f 8b`
-  - zlib: आम तौर पर `78 01`, `78 5e`, `78 9c`, या `78 da` (दूसरा byte compression flags पर निर्भर करता है)
+  - zlib: आम तौर पर `78 01`, `78 5e`, `78 9c`, या `78 da` (दूसरा बाइट संपीड़न फ़्लैग पर निर्भर करता है)
   - zip: `50 4b 03 04`
   - bzip2: `42 5a 68` (`BZh`)
   - xz: `fd 37 7a 58 5a 00`
   - zstd: `28 b5 2f fd`
 
-### Raw DEFLATE
+### <span class="translation-source-anchor" id="raw-deflate"></span>रॉ DEFLATE
 
-CyberChef में **Raw Deflate/Raw Inflate** उपलब्ध है; जब blob compressed दिखता है, लेकिन `zlib` काम नहीं करता, तो अक्सर यह सबसे तेज़ तरीका होता है।
+CyberChef में **रॉ Deflate/रॉ Inflate** है, जो अक्सर सबसे तेज़ विकल्प होता है, जब डेटा ब्लॉब संपीड़ित दिखता है, लेकिन `zlib` काम नहीं करता।
 
-### उपयोगी CLI
+### <span class="translation-source-anchor" id="useful-cli"></span>उपयोगी CLI
 
 ```bash
 python3 - blob.bin <<'PY'
@@ -155,49 +155,49 @@ for wbits in [zlib.MAX_WBITS, -zlib.MAX_WBITS]:
 PY
 ```
 
-## सामान्य CTF क्रिप्टो संरचनाएँ
+## <span class="translation-source-anchor" id="common-ctf-crypto-constructs"></span>CTF में क्रिप्टो के आम ढाँचे
 
-### तकनीक
+### <span class="translation-source-anchor" id="technique-2"></span>तकनीक
 
-ये अक्सर दिखाई देते हैं, क्योंकि ये डेवलपर की वास्तविक गलतियाँ या गलत तरीके से इस्तेमाल की गई आम लाइब्रेरी होती हैं। आम तौर पर लक्ष्य इन्हें पहचानना और पहले से ज्ञात extraction या reconstruction workflow लागू करना होता है।
+ये अक्सर दिखाई देते हैं, क्योंकि ये डेवलपर की वास्तविक गलतियाँ हैं या आम लाइब्रेरी का गलत इस्तेमाल। आमतौर पर उद्देश्य इन्हें पहचानना और निष्कर्षण या पुनर्निर्माण की किसी ज्ञात प्रक्रिया को लागू करना होता है।
 
 ### Fernet
 
-आम संकेत: दो Base64 strings (token + key)।
+आम संकेत: Base64 की दो स्ट्रिंग (टोकन + कुंजी)।
 
-- Decoder/notes: Asecuritysite Fernet decoder.<sup>[[18]](#references)</sup>
+- डिकोडर/नोट्स: Asecuritysite Fernet डिकोडर।<sup>[[18]](#references)</sup>
 - Python में: `from cryptography.fernet import Fernet`
 
-### Shamir Secret Sharing
+### <span class="translation-source-anchor" id="shamir-secret-sharing"></span>शमीर सीक्रेट शेयरिंग
 
-अगर कई shares दिखें और threshold `t` का ज़िक्र हो, तो संभवतः यह Shamir है।
+अगर आपको कई शेयर दिखें और थ्रेशोल्ड `t` का उल्लेख हो, तो संभवतः यह Shamir है।
 
-- Online reconstructor (केवल गैर-संवेदनशील CTF shares के लिए)।<sup>[[19]](#references)</sup>
+- ऑनलाइन पुनर्निर्माता (केवल गैर-संवेदनशील CTF शेयरों के लिए)।<sup>[[19]](#references)</sup>
 
-### OpenSSL salted formats
+### <span class="translation-source-anchor" id="openssl-salted-formats"></span>OpenSSL के सॉल्टेड फ़ॉर्मैट
 
-CTF में कभी-कभी `openssl enc` outputs दिए जाते हैं (header अक्सर `Salted__` से शुरू होता है)।
+CTF में कभी-कभी `openssl enc` का आउटपुट दिया जाता है (हेडर अक्सर `Salted__` से शुरू होता है)।
 
-Bruteforce helpers:
+ब्रूट-फोर्स सहायक टूल:
 
 - `bruteforce-salted-openssl`.<sup>[[20]](#references)</sup>
 - `easy_BFopensslCTF`.<sup>[[21]](#references)</sup>
 
-### सामान्य toolset
+### <span class="translation-source-anchor" id="general-toolset"></span>सामान्य टूलसेट
 
-- RsaCtfTool.<sup>[[22]](#references)</sup>
-- featherduster.<sup>[[23]](#references)</sup>
-- cryptovenom.<sup>[[24]](#references)</sup>
+- RsaCtfTool।<sup>[[22]](#references)</sup>
+- featherduster।<sup>[[23]](#references)</sup>
+- cryptovenom।<sup>[[24]](#references)</sup>
 
-## सुझाया गया स्थानीय setup
+## <span class="translation-source-anchor" id="recommended-local-setup"></span>अनुशंसित स्थानीय सेटअप
 
-व्यावहारिक CTF stack:
+व्यावहारिक CTF स्टैक:
 
-- Symmetric primitives और fast prototyping के लिए Python और `pycryptodome`।<sup>[[25]](#references)</sup>
-- Modular arithmetic, CRT, lattices और RSA/ECC कार्य के लिए SageMath।<sup>[[26]](#references)</sup>
-- Constraint-based challenges के लिए Z3 (जब crypto को constraints में बदला जा सके)।<sup>[[27]](#references)</sup>
+- सममित क्रिप्टोग्राफ़िक प्रिमिटिव्स और तेज़ प्रोटोटाइपिंग के लिए Python और `pycryptodome`।<sup>[[25]](#references)</sup>
+- मॉड्यूलर अंकगणित, CRT, लैटिस और RSA/ECC के काम के लिए SageMath।<sup>[[26]](#references)</sup>
+- कंस्ट्रेंट-आधारित चुनौतियों के लिए Z3 (जब क्रिप्टो कंस्ट्रेंट्स में घट जाए)।<sup>[[27]](#references)</sup>
 
-सुझाए गए Python packages:
+Python के सुझाए गए पैकेज:
 
 ```bash
 pip install pycryptodome gmpy2 sympy pwntools z3-solver
@@ -215,17 +215,17 @@ pip install pycryptodome gmpy2 sympy pwntools z3-solver
 - [6] [Hash Toolkit](https://hashtoolkit.com/reverse-hash)
 - [7] [GCHQ CyberChef](https://gchq.github.io/CyberChef/)
 - [8] [dCode टूल](https://www.dcode.fr/tools-list)
-- [9] [Boxentriq के कोड-ब्रेकिंग टूल](https://www.boxentriq.com/code-breaking)
+- [9] [Boxentriq कोड-क्रैकिंग टूल](https://www.boxentriq.com/code-breaking)
 - [10] [CryptoHack](https://cryptohack.org/)
 - [11] [Cryptopals](https://cryptopals.com/)
 - [12] [Ciphey](https://github.com/Ciphey/Ciphey)
 - [13] [python-codext](https://github.com/dhondta/python-codext)
 - [14] [quipqiup](https://quipqiup.com/)
-- [15] [Nayuki - स्वचालित Caesar cipher ब्रेकर](https://www.nayuki.io/page/automatic-caesar-cipher-breaker-javascript)
-- [16] [Rumkin - Atbash cipher](https://rumkin.com/tools/cipher/atbash/)
-- [17] [Guballa Vigenère solver](https://www.guballa.de/vigenere-solver)
-- [18] [Asecuritysite - Fernet decoder](https://asecuritysite.com/encryption/ferdecode)
-- [19] [Shamir secret-sharing reconstructor](https://christian.gen.co/secrets/)
+- [15] [Nayuki - स्वचालित सीज़र सिफ़र क्रैकर](https://www.nayuki.io/page/automatic-caesar-cipher-breaker-javascript)
+- [16] [Rumkin - Atbash सिफ़र](https://rumkin.com/tools/cipher/atbash/)
+- [17] [Guballa Vigenère सॉल्वर](https://www.guballa.de/vigenere-solver)
+- [18] [Asecuritysite - Fernet डिकोडर](https://asecuritysite.com/encryption/ferdecode)
+- [19] [Shamir गुप्त-साझाकरण पुनर्निर्माता](https://christian.gen.co/secrets/)
 - [20] [bruteforce-salted-openssl](https://github.com/glv2/bruteforce-salted-openssl)
 - [21] [easy_BFopensslCTF](https://github.com/carlospolop/easy_BFopensslCTF)
 - [22] [RsaCtfTool](https://github.com/RsaCtfTool/RsaCtfTool)
@@ -234,5 +234,5 @@ pip install pycryptodome gmpy2 sympy pwntools z3-solver
 - [25] [PyCryptodome दस्तावेज़](https://pycryptodome.readthedocs.io/en/latest/)
 - [26] [SageMath](https://www.sagemath.org/)
 - [27] [Z3](https://github.com/Z3Prover/z3)
-- [28] [Eye Research – आसान तरीके से encryption schemes तोड़ना](https://labs.eye.security/breaking-encryption-schemes-the-lazy-way/)
+- [28] [आई रिसर्च – एन्क्रिप्शन योजनाओं को आलस भरे तरीके से तोड़ना](https://labs.eye.security/breaking-encryption-schemes-the-lazy-way/)
 {{#include ../../banners/hacktricks-training.md}}

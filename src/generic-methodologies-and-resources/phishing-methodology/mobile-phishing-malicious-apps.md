@@ -1,51 +1,51 @@
-# Mobile Phishing & Malicious App Distribution (Android & iOS)
+# <span class="translation-source-anchor" id="mobile-phishing--malicious-app-distribution-android--ios"></span>मोबाइल फ़िशिंग और दुर्भावनापूर्ण ऐप वितरण (Android और iOS)
 
 {{#include ../../banners/hacktricks-training.md}}
 
 > [!INFO]
-> यह पेज उन तकनीकों के बारे में है जिनका इस्तेमाल threat actors phishing (SEO, social engineering, fake stores, dating apps आदि) के ज़रिए **malicious Android APKs** और **iOS mobile-configuration profiles** वितरित करने के लिए करते हैं।
-> यह सामग्री Zimperium zLabs द्वारा उजागर किए गए SarangTrap campaign (2025) और अन्य सार्वजनिक शोधों से ली गई है।<sup>[[1]](#references)</sup>
+> यह पृष्ठ फ़िशिंग (SEO, सोशल इंजीनियरिंग, नकली स्टोर, डेटिंग ऐप्स, आदि) के माध्यम से ख़तरा पैदा करने वाले लोगों द्वारा वितरित किए जाने वाले **दुर्भावनापूर्ण Android APKs** और **iOS मोबाइल-कॉन्फ़िगरेशन प्रोफ़ाइलों** की तकनीकों को कवर करता है, आदि)।
+> यह सामग्री Zimperium zLabs द्वारा उजागर किए गए SarangTrap अभियान (2025) और अन्य सार्वजनिक शोध पर आधारित है।<sup>[[1]](#references)</sup>
 
-## Attack Flow
+## <span class="translation-source-anchor" id="attack-flow"></span>हमले का क्रम
 
-1. **SEO/Phishing Infrastructure**
-   * मिलते-जुलते नाम वाले दर्जनों domains रजिस्टर करें (dating, cloud share, car service…)।  
-     – Google में रैंक करने के लिए `<title>` element में स्थानीय भाषा के keywords और emojis का इस्तेमाल करें।  
-     – एक ही landing page पर Android (`.apk`) और iOS install instructions, दोनों होस्ट करें।
-2. **First Stage Download**
-   * Android: *unsigned* या “third-party store” APK का direct link।  
-   * iOS: malicious **mobileconfig** profile का `itms-services://` या सादा HTTPS link (नीचे देखें)।
-3. **Android Post-install Behaviour**
-   * C2-gated execution, permission abuse, dropper bypasses, background collection और अन्य post-install malware behaviour के बारे में नीचे दिए गए समर्पित Android Malware Post-Exploitation पेज पर बताया गया है।
-4. **iOS Delivery Technique**
-   * एक **mobile-configuration profile** `PayloadType=com.apple.sharedlicenses`, `com.apple.managedConfiguration` आदि का अनुरोध करके device को “MDM”-जैसी निगरानी में नामांकित कर सकता है।  
-   * Social-engineering instructions:
-     1. Settings ➜ *Profile downloaded* खोलें।
-     2. *Install* पर तीन बार टैप करें (phishing page पर screenshots दिए गए हैं)।  
-     3. Unsigned profile पर भरोसा करें ➜ हमलावर को App Store review के बिना *Contacts* और *Photo* entitlement मिल जाता है।
-5. **iOS Web Clip Payload (phishing app icon)**
-   * `com.apple.webClip.managed` payloads, ब्रांडेड icon/label के साथ phishing URL को **Home Screen पर पिन** कर सकते हैं।
-   * Web Clips **full‑screen** में चल सकते हैं (browser UI छिप जाता है) और उन्हें **non-removable** के रूप में सेट किया जा सकता है, जिससे icon हटाने के लिए पीड़ित को profile delete करनी पड़ती है।<sup>[[3]](#references)</sup>
-6. **Network Layer**
-   * सादा HTTP, अक्सर port 80 पर और `api.<phishingdomain>.com` जैसे HOST header के साथ।
-   * `User-Agent: Dalvik/2.1.0 (Linux; U; Android 13; Pixel 6 Build/TQ3A.230805.001)` (TLS नहीं → आसानी से पहचाना जा सकता है)।
+1. **SEO/फ़िशिंग इन्फ़्रास्ट्रक्चर**
+   * मिलते-जुलते दर्जनों डोमेन पंजीकृत करें (डेटिंग, क्लाउड शेयर, कार सेवा…)।  
+     – Google में रैंक करने के लिए `<title>` एलिमेंट में स्थानीय भाषा के कीवर्ड और इमोजी इस्तेमाल करें।  
+     – एक ही लैंडिंग पेज पर Android (`.apk`) और iOS—*दोनों* के इंस्टॉल करने के निर्देश होस्ट करें।
+2. **पहले चरण का डाउनलोड**
+   * Android: किसी *अहस्ताक्षरित* या “तृतीय-पक्ष स्टोर” APK का सीधा लिंक।  
+   * iOS: `itms-services://` या किसी दुर्भावनापूर्ण **mobileconfig** प्रोफ़ाइल का साधारण HTTPS लिंक (नीचे देखें)।
+3. **Android इंस्टॉल के बाद का व्यवहार**
+   * C2-नियंत्रित निष्पादन, अनुमतियों का दुरुपयोग, ड्रॉपर बायपास, पृष्ठभूमि में डेटा संग्रह और इंस्टॉल के बाद मैलवेयर के अन्य व्यवहारों की जानकारी नीचे दिए गए समर्पित Android मैलवेयर पोस्ट-एक्सप्लॉइटेशन पेज पर दी गई है।
+4. **iOS डिलीवरी तकनीक**
+   * एक **मोबाइल-कॉन्फ़िगरेशन प्रोफ़ाइल** डिवाइस को “MDM”-जैसी निगरानी में नामांकित करने के लिए `PayloadType=com.apple.sharedlicenses`, `com.apple.managedConfiguration` आदि का अनुरोध कर सकती है।  
+   * सोशल इंजीनियरिंग के निर्देश:
+     1. सेटिंग्ज़ खोलें ➜ *प्रोफ़ाइल डाउनलोड की गई*।
+     2. *इंस्टॉल* पर तीन बार टैप करें (फ़िशिंग पेज पर स्क्रीनशॉट दिए गए हैं)।  
+     3. अहस्ताक्षरित प्रोफ़ाइल पर भरोसा करें ➜ हमलावर को App Store की समीक्षा के बिना *संपर्क* और *फ़ोटो* की अनुमतियाँ मिल जाती हैं।
+5. **iOS Web Clip पेलोड (फ़िशिंग ऐप आइकन)**
+   * `com.apple.webClip.managed` पेलोड **फ़िशिंग URL को होम स्क्रीन पर पिन** कर सकते हैं और उसके साथ ब्रांडेड आइकन/लेबल दिखा सकते हैं।
+   * Web Clips **पूरी स्क्रीन पर** चल सकते हैं (ब्राउज़र UI छिप जाता है) और उन्हें **हटाया न जा सकने वाला** चिह्नित किया जा सकता है, जिससे आइकन हटाने के लिए पीड़ित को प्रोफ़ाइल हटानी पड़ती है।<sup>[[3]](#references)</sup>
+6. **नेटवर्क लेयर**
+   * साधारण HTTP, अक्सर पोर्ट 80 पर, HOST हेडर के साथ जैसे `api.<phishingdomain>.com`।
+   * `User-Agent: Dalvik/2.1.0 (Linux; U; Android 13; Pixel 6 Build/TQ3A.230805.001)` (TLS नहीं → आसानी से पकड़ा जा सकता है)।
 
-## Android Malware Post-Exploitation
+## <span class="translation-source-anchor" id="android-malware-post-exploitation"></span>Android मैलवेयर का पोस्ट-एक्सप्लॉइटेशन
 
-C2, Accessibility abuse, overlays, ATS automation, staged DEX loading, premium SMS और persistence जैसी post-install Android malware tradecraft के लिए, देखें:
+पोस्ट-इंस्टॉलेशन Android मैलवेयर की तकनीकों, जैसे C2, Accessibility का दुरुपयोग, ओवरले, ATS ऑटोमेशन, चरणबद्ध DEX लोडिंग, प्रीमियम SMS और पर्सिस्टेंस के लिए देखें:
 
 {{#ref}}
 ../basic-forensic-methodology/android-malware-post-exploitation.md
 {{#endref}}
 
-## Socket.IO/WebSocket-based APK Smuggling + Fake Google Play Pages
+## <span class="translation-source-anchor" id="socketiowebsocket-based-apk-smuggling--fake-google-play-pages"></span>Socket.IO/WebSocket-आधारित APK स्मगलिंग + नकली Google Play पेज
 
-हमलावर increasingly static APK links की जगह Google Play जैसे दिखने वाले lures में एम्बेड किए गए Socket.IO/WebSocket channel का इस्तेमाल कर रहे हैं। इससे payload URL छिप जाता है, URL/extension filters bypass होते हैं और install का अनुभव वास्तविक जैसा बना रहता है।<sup>[[2]](#references)[[4]](#references)</sup>
+हमलावर तेजी से स्थिर APK लिंक की जगह Google Play जैसे दिखने वाले भ्रामक पेजों में एम्बेड किए गए Socket.IO/WebSocket चैनल इस्तेमाल कर रहे हैं। इससे पेलोड URL छिप जाता है, URL/एक्सटेंशन फ़िल्टरों को बायपास किया जा सकता है और इंस्टॉल का अनुभव वास्तविक लगता है।<sup>[[2]](#references)[[4]](#references)</sup>
 
-जंगल में देखा गया सामान्य client flow:
+वास्तविक हमलों में देखा गया सामान्य क्लाइंट फ़्लो:
 
 <details>
-<summary>Socket.IO fake Play downloader (JavaScript)</summary>
+<summary>Socket.IO नकली Play डाउनलोडर (JavaScript)</summary>
 
 ```javascript
 // Open Socket.IO channel and request payload
@@ -69,12 +69,12 @@ socket.on("downloadComplete", () => {
 
 </details>
 
-यह सरल controls से कैसे बचता है:
-- कोई static APK URL उजागर नहीं होता; payload को WebSocket frames से memory में फिर से बनाया जाता है।
-- सीधे .apk responses को block करने वाले URL/MIME/extension filters, WebSockets/Socket.IO के ज़रिए tunnel किए गए binary data को चूक सकते हैं।
-- WebSockets execute न करने वाले crawlers और URL sandboxes payload retrieve नहीं करेंगे।
+यह सरल नियंत्रणों से कैसे बच निकलता है:
+- कोई स्थिर APK URL दिखाई नहीं देता; WebSocket फ़्रेम से पेलोड को मेमोरी में दोबारा बनाया जाता है।
+- सीधे .apk रिस्पॉन्स को रोकने वाले URL/MIME/एक्सटेंशन फ़िल्टर WebSockets/Socket.IO के ज़रिए टनल किए गए बाइनरी डेटा को शायद न पकड़ पाएं।
+- जो क्रॉलर और URL सैंडबॉक्स WebSockets नहीं चलाते, वे पेलोड प्राप्त नहीं कर पाएंगे।
 
-WebSocket tradecraft और tooling भी देखें:
+WebSocket तकनीकों और टूलिंग के बारे में यह भी देखें:
 
 {{#ref}}
 ../../pentesting-web/websocket-attacks.md
@@ -83,9 +83,9 @@ WebSocket tradecraft और tooling भी देखें:
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [रोमांस का काला पक्ष: SarangTrap extortion campaign](https://zimperium.com/blog/the-dark-side-of-romance-sarangtrap-extortion-campaign)
+- [1] [रोमांस का काला पक्ष: SarangTrap जबरन वसूली अभियान](https://zimperium.com/blog/the-dark-side-of-romance-sarangtrap-extortion-campaign)
 - [2] [Socket.IO](https://socket.io)
-- [3] [Apple devices के लिए Web Clips payload settings](https://support.apple.com/guide/deployment/web-clips-payload-settings-depbc7c7808/web)
-- [4] [इंडोनेशियाई और वियतनामी Android users को निशाना बनाने वाला Banker Trojan](https://dti.domaintools.com/banker-trojan-targeting-indonesian-and-vietnamese-android-users/)
+- [3] [Apple डिवाइसों के लिए Web Clips पेलोड सेटिंग](https://support.apple.com/guide/deployment/web-clips-payload-settings-depbc7c7808/web)
+- [4] [इंडोनेशियाई और वियतनामी Android उपयोगकर्ताओं को निशाना बनाने वाला बैंकर ट्रोजन](https://dti.domaintools.com/banker-trojan-targeting-indonesian-and-vietnamese-android-users/)
 
 {{#include ../../banners/hacktricks-training.md}}

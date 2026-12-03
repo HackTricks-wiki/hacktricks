@@ -1,17 +1,17 @@
-# PAM - Pluggable Authentication Modules
+# <span class="translation-source-anchor" id="pam---pluggable-authentication-modules"></span>PAM - प्लगेबल प्रमाणीकरण मॉड्यूल
 
 {{#include ../../banners/hacktricks-training.md}}
 
-### मूल जानकारी
+### <span class="translation-source-anchor" id="basic-information"></span>मूल जानकारी
 
-**PAM (Pluggable Authentication Modules)** एक सुरक्षा तंत्र के रूप में काम करता है, जो **कंप्यूटर सेवाओं तक पहुँचने का प्रयास करने वाले उपयोगकर्ताओं की पहचान सत्यापित करता है** और विभिन्न मानदंडों के आधार पर उनकी पहुँच नियंत्रित करता है। यह एक डिजिटल द्वारपाल की तरह है, जो सुनिश्चित करता है कि केवल अधिकृत उपयोगकर्ता ही विशिष्ट सेवाओं का उपयोग कर सकें और सिस्टम पर अधिक भार पड़ने से रोकने के लिए उनके उपयोग को सीमित भी कर सकता है।
+**PAM (प्लगेबल प्रमाणीकरण मॉड्यूल)** एक सुरक्षा तंत्र के रूप में काम करता है, जो **कंप्यूटर सेवाओं तक पहुँचने का प्रयास करने वाले उपयोगकर्ताओं की पहचान सत्यापित करता है** और विभिन्न मानदंडों के आधार पर उनकी पहुँच नियंत्रित करता है। यह एक डिजिटल द्वारपाल जैसा है, जो सुनिश्चित करता है कि केवल अधिकृत उपयोगकर्ता ही विशिष्ट सेवाओं का उपयोग कर सकें, साथ ही सिस्टम पर अत्यधिक भार रोकने के लिए उनके उपयोग को सीमित भी कर सकता है।
 
-#### कॉन्फ़िगरेशन फ़ाइलें
+#### <span class="translation-source-anchor" id="configuration-files"></span>कॉन्फ़िगरेशन फ़ाइलें
 
-- **Solaris** पुरानी केंद्रीय फ़ाइल `/etc/pam.conf` का समर्थन करता है, लेकिन मौजूदा मार्गदर्शन में `/etc/pam.d` के अंतर्गत service फ़ाइलों को प्राथमिकता दी जाती है।<sup>[[10]](#references)</sup>
-- **Linux systems** में directory-आधारित तरीका पसंद किया जाता है, जिसमें service-विशिष्ट कॉन्फ़िगरेशन `/etc/pam.d` के अंतर्गत रखे जाते हैं। उदाहरण के लिए, login service की कॉन्फ़िगरेशन फ़ाइल `/etc/pam.d/login` में मिलती है।<sup>[[1]](#references)</sup>
+- **Solaris** पुरानी केंद्रीय फ़ाइल `/etc/pam.conf` का समर्थन करता है, लेकिन मौजूदा मार्गदर्शन के अनुसार `/etc/pam.d` के अंतर्गत सेवा-विशिष्ट फ़ाइलों को प्राथमिकता दी जाती है।<sup>[[10]](#references)</sup>
+- **Linux सिस्टम** निर्देशिका-आधारित तरीका पसंद करते हैं, जिसमें सेवा-विशिष्ट कॉन्फ़िगरेशन `/etc/pam.d` के भीतर रखे जाते हैं। उदाहरण के लिए, लॉगिन सेवा की कॉन्फ़िगरेशन फ़ाइल `/etc/pam.d/login` पर मिलती है।<sup>[[1]](#references)</sup>
 
-login service के लिए PAM कॉन्फ़िगरेशन का एक उदाहरण कुछ ऐसा दिख सकता है:
+लॉगिन सेवा के लिए PAM कॉन्फ़िगरेशन का एक उदाहरण कुछ इस तरह दिख सकता है:
 
 ```
 auth required /lib/security/pam_securetty.so
@@ -26,55 +26,55 @@ password required /lib/security/pam_pwdb.so use_first_pass
 session required /lib/security/pam_unix_session.so
 ```
 
-#### **PAM Management Realms**
+#### <span class="translation-source-anchor" id="pam-management-realms"></span>**PAM प्रबंधन क्षेत्र**
 
-ये realms, या management groups, **auth**, **account**, **password**, और **session** शामिल करते हैं। इनमें से हर एक authentication और session management प्रक्रिया के अलग-अलग पहलुओं के लिए ज़िम्मेदार है:<sup>[[1]](#references)</sup>
+इन क्षेत्रों, या प्रबंधन समूहों में **auth**, **account**, **password**, और **session** शामिल हैं। प्रमाणीकरण और सत्र प्रबंधन प्रक्रिया के अलग-अलग पहलुओं की ज़िम्मेदारी इनमें से प्रत्येक की होती है:<sup>[[1]](#references)</sup>
 
-- **Auth**: उपयोगकर्ता की पहचान सत्यापित करता है, अक्सर password पूछकर।
-- **Account**: account का सत्यापन करता है और group membership या समय-आधारित प्रतिबंधों जैसी शर्तों की जाँच करता है।
-- **Password**: password अपडेट प्रबंधित करता है, जिसमें complexity जाँच या dictionary attacks की रोकथाम शामिल है।
-- **Session**: service session शुरू या समाप्त होने के दौरान की कार्रवाइयाँ प्रबंधित करता है, जैसे directories mount करना या resource limits सेट करना।
+- **Auth**: उपयोगकर्ता की पहचान सत्यापित करता है, अक्सर पासवर्ड पूछकर।
+- **Account**: खाते का सत्यापन करता है और समूह की सदस्यता या समय-आधारित प्रतिबंध जैसी शर्तों की जाँच करता है।
+- **Password**: पासवर्ड अपडेट का प्रबंधन करता है, जिसमें जटिलता की जाँच करना और शब्दकोश हमलों को रोकना शामिल है।
+- **Session**: सेवा सत्र शुरू या समाप्त होने के दौरान की जाने वाली कार्रवाइयों का प्रबंधन करता है, जैसे निर्देशिकाएँ माउंट करना या संसाधन सीमाएँ तय करना।
 
-#### **PAM Module Controls**
+#### <span class="translation-source-anchor" id="pam-module-controls"></span>**PAM मॉड्यूल नियंत्रण**
 
-ये controls सफलता या विफलता पर module की प्रतिक्रिया तय करते हैं और समग्र authentication प्रक्रिया को प्रभावित करते हैं। इनमें शामिल हैं:<sup>[[1]](#references)</sup>
+नियंत्रण यह तय करते हैं कि किसी मॉड्यूल की सफलता या विफलता पर क्या प्रतिक्रिया होगी, और इस तरह पूरी प्रमाणीकरण प्रक्रिया प्रभावित होती है। इनमें शामिल हैं:<sup>[[1]](#references)</sup>
 
-- **Required**: किसी required module की विफलता अंततः प्रक्रिया को विफल कर देती है, लेकिन उसके बाद के सभी modules की जाँच होने के बाद ही।
-- **Requisite**: विफलता होने पर प्रक्रिया तुरंत समाप्त हो जाती है।
-- **Sufficient**: अगर पहले का कोई `required` module विफल नहीं हुआ है, तो सफलता तुरंत लौटती है और उसी management group के बाकी modules छोड़ दिए जाते हैं।
-- **Optional**: विफलता केवल तभी होती है जब stack में यही एक module हो।
+- **Required**: आवश्यक मॉड्यूल की विफलता अंततः प्रक्रिया को विफल कर देती है, लेकिन उससे पहले के सभी मॉड्यूल की जाँच की जाती है।
+- **Requisite**: विफलता होते ही प्रक्रिया तुरंत समाप्त हो जाती है।
+- **Sufficient**: यदि इससे पहले कोई `required` मॉड्यूल विफल नहीं हुआ है, तो सफलता तुरंत लौटती है और उसी प्रबंधन समूह के बाकी मॉड्यूल छोड़ दिए जाते हैं।
+- **Optional**: विफलता तभी होती है जब स्टैक में यही एकमात्र मॉड्यूल हो।
 
-#### महत्वपूर्ण Offensive Semantics
+#### <span class="translation-source-anchor" id="offensive-semantics-that-matter"></span>महत्वपूर्ण आक्रामक अर्थ-विज्ञान
 
-PAM का विश्लेषण या संशोधन करते समय, **जोड़े गए rule की जगह** तय करती है कि कौन-सा stack उसे देखेगा:<sup>[[1]](#references)[[13]](#references)</sup>
+PAM का विश्लेषण या संशोधन करते समय, **जोड़े गए नियम का स्थान** तय करता है कि कौन-सा स्टैक उसे देखेगा:<sup>[[1]](#references)[[13]](#references)</sup>
 
-- `include` और `substack` अन्य files से rules लाते हैं। इसलिए `sshd` को संपादित करने से केवल SSH प्रभावित हो सकता है, जबकि `system-auth`, `common-auth`, या किसी अन्य साझा stack को संपादित करने से एक साथ कई services प्रभावित हो सकती हैं।<sup>[[1]](#references)[[13]](#references)</sup>
-- PAM `[success=1 default=ignore]` जैसे bracketed controls का भी समर्थन करता है। इनका दुरुपयोग करके, सफल custom check के बाद **एक या अधिक modules छोड़े** जा सकते हैं, बजाय इसके कि `pam_unix.so` को स्पष्ट रूप से बदला जाए।<sup>[[1]](#references)</sup>
-- `module-path` **absolute** (`/usr/lib/security/pam_custom.so`) हो सकता है या default PAM module directory के **relative** हो सकता है। आधुनिक Linux systems में वास्तविक directories अक्सर `/lib/security`, `/lib64/security`, `/usr/lib/security`, या `/usr/lib/x86_64-linux-gnu/security` जैसे multiarch paths होते हैं।<sup>[[1]](#references)[[14]](#references)</sup>
+- `include` और `substack` अन्य फ़ाइलों से नियम शामिल करते हैं। इसलिए `sshd` में बदलाव करने से शायद केवल SSH प्रभावित हो, जबकि `system-auth`, `common-auth` या किसी अन्य साझा स्टैक में बदलाव करने से एक साथ कई सेवाएँ प्रभावित होती हैं।<sup>[[1]](#references)[[13]](#references)</sup>
+- PAM वर्गाकार कोष्ठकों वाले नियंत्रणों, जैसे `[success=1 default=ignore]`, का भी समर्थन करता है। सफल कस्टम जाँच के बाद इनका दुरुपयोग करके `pam_unix.so` को स्पष्ट रूप से बदलने के बजाय **एक या अधिक मॉड्यूल छोड़े** जा सकते हैं।<sup>[[1]](#references)</sup>
+- `module-path` **निरपेक्ष** (`/usr/lib/security/pam_custom.so`) या डिफ़ॉल्ट PAM मॉड्यूल डायरेक्टरी के सापेक्ष **सापेक्ष** हो सकता है। आधुनिक Linux सिस्टम पर वास्तविक डायरेक्टरी अक्सर `/lib/security`, `/lib64/security`, `/usr/lib/security` या `/usr/lib/x86_64-linux-gnu/security` जैसे मल्टीआर्क पाथ होते हैं।<sup>[[1]](#references)[[14]](#references)</sup>
 
-Operators के लिए त्वरित सीख: patch करने से पहले हमेशा **पूरा service graph** मैप करें। उदाहरण के लिए, कुछ distros में `sshd -> password-auth -> system-auth` और अन्य में `sshd -> system-remote-login -> system-login -> system-auth` का अर्थ है कि वही एक-पंक्ति implant, इरादे से कहीं अधिक सेवाओं तक पहुँच सकता है।<sup>[[1]](#references)[[13]](#references)</sup>
+ऑपरेटरों के लिए त्वरित सुझाव: पैच लगाने से पहले हमेशा **पूरा सर्विस ग्राफ** मैप करें। उदाहरण के लिए, `sshd -> password-auth -> system-auth` कुछ डिस्ट्रो पर या `sshd -> system-remote-login -> system-login -> system-auth` अन्य पर, इसका अर्थ है कि वही एक-पंक्ति इम्प्लांट अपेक्षा से कहीं अधिक व्यापक असर कर सकता है।<sup>[[1]](#references)[[13]](#references)</sup>
 
-एक custom `auth` module, account password के बाद `sudo` में interactive challenge जोड़ सकता है। Challenge की मैन्युअल समीक्षा करने से पहले प्रभावी `/etc/pam.d/sudo` stack, शामिल policy, module arguments, और संदर्भित किसी भी local data file की permissions की जाँच करें। केवल पढ़ी जा सकने वाली challenge word list से password check bypass नहीं होता और न ही sudoers grant मिलता है। Privileged transition के लिए सही account authentication, हर required PAM step को पूरा करना, और root-capable sudo rule होना अभी भी ज़रूरी है; unattended enumeration से challenge शुरू नहीं होना चाहिए।
+एक कस्टम `auth` मॉड्यूल खाते के पासवर्ड के बाद `sudo` में इंटरैक्टिव चुनौती जोड़ सकता है। चुनौती की मैन्युअल समीक्षा करने से पहले प्रभावी `/etc/pam.d/sudo` स्टैक, शामिल नीति, मॉड्यूल आर्ग्युमेंट और संदर्भित किसी भी स्थानीय डेटा फ़ाइल की अनुमतियों की जाँच करें। केवल पढ़ने योग्य चुनौती शब्द-सूची से पासवर्ड जाँच बायपास नहीं होती और न ही sudoers अनुमति मिलती है। विशेषाधिकारयुक्त ट्रांज़िशन के लिए अब भी सही खाता प्रमाणीकरण, हर आवश्यक PAM चरण का पूरा होना और रूट की क्षमता वाला sudo नियम ज़रूरी है; बिना निगरानी की गणना से चुनौती शुरू नहीं होनी चाहिए।
 
-Legacy Ubuntu [`pam_motd` ownership flaw (CVE-2010-0832)](https://ubuntu.com/security/cve-2010-0832) के लिए, वास्तविक `libpam-modules` build की जाँच करें और पता लगाएँ कि कोई login service प्रभावित session module चलाती है या नहीं। Ubuntu ने 9.10 के लिए **1.1.0-2ubuntu1.1** और 10.04 LTS के लिए **1.1.1-2ubuntu5** में इसे ठीक किया था; अन्य releases या vendor backports के package का अलग से आकलन करना होगा। रिपोर्ट किए गए तरीके में caller को अपने home `.cache` को symlink से बदलना और फिर PAM login शुरू करना पड़ता था, जिससे पुराने module ने एक protected target का ownership बदल दिया। केवल `.cache` entry, `pam_motd.so` line, या पुराने kernel version से exposure साबित नहीं होता। Passive enumeration के दौरान files बदले या login शुरू किए बिना home-directory पर नियंत्रण, प्रभावी module version, login तक पहुँच, symlink handling, और target permissions जाँचें। [Ubuntu का security notice](https://ubuntu.com/security/notices/USN-959-1) देखें।
+पुरानी Ubuntu [`pam_motd` स्वामित्व संबंधी खामी (CVE-2010-0832)](https://ubuntu.com/security/cve-2010-0832) के लिए, वास्तविक `libpam-modules` बिल्ड की समीक्षा करें और जाँचें कि कोई लॉगिन सेवा प्रभावित सेशन मॉड्यूल को चलाती है या नहीं। Ubuntu ने 9.10 के लिए **1.1.0-2ubuntu1.1** और 10.04 LTS के लिए **1.1.1-2ubuntu5** में इसे ठीक किया; अन्य रिलीज़ या विक्रेता के बैकपोर्ट के लिए अलग पैकेज आकलन आवश्यक है। बताए गए तरीके में उपयोगकर्ता को अपने होम `.cache` को सिमलिंक से बदलना और फिर PAM लॉगिन शुरू करना पड़ता था, जिससे पुराना मॉड्यूल किसी संरक्षित लक्ष्य का स्वामित्व बदल देता था। केवल `.cache` प्रविष्टि, `pam_motd.so` पंक्ति या पुराना कर्नेल संस्करण जोखिम की पुष्टि नहीं करता; होम डायरेक्टरी पर नियंत्रण, प्रभावी मॉड्यूल संस्करण, लॉगिन तक पहुँच, सिमलिंक का प्रबंधन, और लक्ष्य की अनुमतियों की जाँच करें—निष्क्रिय गणना के दौरान फ़ाइलें बदले या लॉगिन शुरू किए बिना। [Ubuntu की सुरक्षा सूचना](https://ubuntu.com/security/notices/USN-959-1) देखें।
 
-#### Example Scenario
+#### <span class="translation-source-anchor" id="example-scenario"></span>उदाहरण परिदृश्य
 
-कई auth modules वाले setup में प्रक्रिया एक सख्त क्रम का पालन करती है। अगर `pam_securetty` module को login terminal अनधिकृत लगता है, तो root logins रोक दिए जाते हैं, फिर भी उसकी "required" स्थिति के कारण सभी modules प्रोसेस किए जाते हैं। `pam_env` environment variables सेट करता है, जिससे user experience बेहतर हो सकता है। `pam_ldap` और `pam_unix` modules मिलकर उपयोगकर्ता को authenticate करते हैं; `pam_unix` पहले से दिए गए password का उपयोग करने की कोशिश करता है, जिससे authentication methods अधिक कुशल और लचीले बनते हैं।<sup>[[1]](#references)[[13]](#references)[[15]](#references)[[16]](#references)[[17]](#references)</sup>
+एकाधिक auth मॉड्यूल वाले सेटअप में, प्रक्रिया एक सख़्त क्रम का पालन करती है। यदि `pam_securetty` मॉड्यूल को लॉगिन टर्मिनल अनधिकृत लगता है, तो रूट लॉगिन अवरुद्ध हो जाते हैं; फिर भी इसके "required" स्टेटस के कारण सभी मॉड्यूल संसाधित होते हैं। `pam_env` पर्यावरण चर सेट करता है, जिससे उपयोगकर्ता का अनुभव बेहतर हो सकता है। `pam_ldap` और `pam_unix` मॉड्यूल उपयोगकर्ता को प्रमाणित करने के लिए साथ मिलकर काम करते हैं; `pam_unix` पहले दिया गया पासवर्ड इस्तेमाल करने का प्रयास करता है, जिससे प्रमाणीकरण विधियों की दक्षता और लचीलेपन में सुधार होता है।<sup>[[1]](#references)[[13]](#references)[[15]](#references)[[16]](#references)[[17]](#references)</sup>
 
 
-## किसी service stack में `pam_permit`
+## <span class="translation-source-anchor" id="pam_permit-in-a-service-stack"></span>सेवा स्टैक में `pam_permit`
 
-`pam_permit.so` PAM checks में success लौटाता है। अगर कम विशेषाधिकार वाला उपयोगकर्ता किसी service की प्रभावी PAM policy को बदल सकता है, तो इसे ऐसे control flag के साथ जोड़कर जो authentication stack को बीच में ही रोक दे, उस service का password check हटाया जा सकता है। `sudo` के लिए, यह तय करने से पहले कि कौन-सी services प्रभावित हैं, `/etc/pam.d/sudo` और शामिल किसी भी `common-auth` या `system-auth` file की जाँच करें। PAM authentication bypass से नया sudoers rule **नहीं** मिलता; उपयोगकर्ता को अनुरोधित command चलाने की अनुमति फिर भी होनी चाहिए। यह मानने के बजाय कि `sufficient pam_permit.so` की एक line हमेशा सफल होगी, rules के क्रम और पहले हुई किसी भी `required` विफलता की जाँच करें।
+`pam_permit.so` PAM जाँचों को सफल घोषित करता है। यदि कम विशेषाधिकार वाला उपयोगकर्ता किसी सेवा की प्रभावी PAM नीति में बदलाव कर सकता है, तो उसे ऐसे कंट्रोल फ़्लैग के साथ जोड़ने से, जो प्रमाणीकरण स्टैक को बीच में ही समाप्त कर देता है, उस सेवा के लिए पासवर्ड जाँच हट सकती है। `sudo` के लिए, प्रभावित सेवाओं का निर्णय लेने से पहले `/etc/pam.d/sudo` और शामिल किसी भी `common-auth` या `system-auth` फ़ाइल की जाँच करें। PAM प्रमाणीकरण बायपास से **नया sudoers नियम नहीं** मिलता; उपयोगकर्ता को अनुरोधित कमांड चलाने की अनुमति फिर भी होनी चाहिए। यह मानने के बजाय कि `sufficient pam_permit.so` की एक पंक्ति हमेशा सफल होगी, नियमों का क्रम और पहले हुई किसी भी `required` विफलता की जाँच करें।
 
-## PAM में Backdoor डालना – `pam_unix.so` को Hook करना
+## <span class="translation-source-anchor" id="backdooring-pam--hooking-pam_unixso"></span>PAM में बैकडोर डालना – `pam_unix.so` को हुक करना
 
-उच्च-मूल्य वाले Linux environments में persistence की एक पारंपरिक तरकीब है **वैध PAM library को trojanised drop-in से बदलना**। जिस host का PAM stack `pam_unix.so` लोड करता है, वहाँ SSH या console authentication उसके `pam_sm_authenticate()` entry point को चला सकता है; दुर्भावनापूर्ण replacement credentials हासिल कर सकता है या *magic* password bypass लागू कर सकता है।<sup>[[2]](#references)[[11]](#references)</sup>
+उच्च-मूल्य वाले Linux परिवेशों में दृढ़ता बनाए रखने की एक पुरानी तरकीब है **वैध PAM लाइब्रेरी को ट्रोजनयुक्त ड्रॉप-इन से बदल देना**। जिस होस्ट का PAM स्टैक `pam_unix.so` लोड करता है, वहाँ SSH या कंसोल प्रमाणीकरण इसके `pam_sm_authenticate()` एंट्री पॉइंट को चला सकता है; कोई दुर्भावनापूर्ण प्रतिस्थापन क्रेडेंशियल कैप्चर कर सकता है या *जादुई* पासवर्ड बायपास लागू कर सकता है।<sup>[[2]](#references)[[11]](#references)</sup>
 
-### Compilation Cheatsheet
-नीचे दिया गया उदाहरण authentication token तक पहुँचने के लिए Linux-PAM के `pam_sm_authenticate()` service entry point और `pam_get_authtok()` का उपयोग करता है।<sup>[[11]](#references)[[12]](#references)</sup>
+### <span class="translation-source-anchor" id="compilation-cheatsheet"></span>कम्पाइलेशन चीटशीट
+नीचे दिया गया उदाहरण Linux-PAM के `pam_sm_authenticate()` सेवा एंट्री पॉइंट और प्रमाणीकरण टोकन तक पहुँचने के लिए `pam_get_authtok()` का उपयोग करता है।<sup>[[11]](#references)[[12]](#references)</sup>
 <details>
-<summary>Sample `pam_unix.so` trojan</summary>
+<summary>नमूना `pam_unix.so` ट्रोजन</summary>
 
 ```c
 #define _GNU_SOURCE
@@ -130,7 +130,7 @@ PAM_EXTERN int pam_sm_setcred(pam_handle_t *pamh, int flags, int argc, const cha
 
 </details>
 
-Compile करें और stealth-replace करें (replacement/timestomp pattern को Unit 42 ने दस्तावेज़ित किया है)। Wrapper में hard-coded backup path और नीचे दिए गए commands—दोनों को target की वास्तविक PAM module directory के अनुसार समायोजित करें:<sup>[[2]](#references)</sup>
+कम्पाइल करें और चुपचाप बदलें (प्रतिस्थापन/टाइमस्टॉम्पिंग पैटर्न का दस्तावेज़ीकरण Unit 42 ने किया है)। रैपर में हार्ड-कोड किए गए बैकअप पथ और नीचे दिए गए कमांड, दोनों को लक्ष्य की वास्तविक PAM मॉड्यूल डायरेक्टरी के अनुसार समायोजित करें:<sup>[[2]](#references)</sup>
 ```bash
 gcc -fPIC -shared -o pam_unix.so trojan_pam.c -ldl -lpam
 mv /lib/security/pam_unix.so /lib/security/pam_unix.so.bak
@@ -139,22 +139,22 @@ chmod 644 /lib/security/pam_unix.so     # keep original perms
 touch -r /bin/ls /lib/security/pam_unix.so  # timestomp
 ```
 
-### OpSec सुझाव
-1. **Atomic overwrite** – एक पूरी library को temporary file में लिखें और उसे सही जगह पर rename करें, ताकि authentication module आंशिक रूप से लिखा हुआ न रह जाए।
-2. Unit 42 के AuthDoor विश्लेषण में `/usr/bin/.dbus.log` जैसा path देखा गया था, इसलिए यह hunting के लिए एक उपयोगी indicator भी है।<sup>[[2]](#references)</sup>
-3. PAM stack द्वारा अपेक्षित entry points (उदाहरण के लिए, `pam_sm_authenticate` और `pam_sm_setcred`) को बनाए रखें, ताकि अन्य management operations काम करते रहें।<sup>[[11]](#references)[[18]](#references)</sup>
+### <span class="translation-source-anchor" id="opsec-tips"></span>OpSec सुझाव
+1. **परमाणु ओवरराइट** – पूरी लाइब्रेरी को अस्थायी फ़ाइल में लिखें और फिर उसे उसकी जगह पर रीनेम करें, ताकि प्रमाणीकरण मॉड्यूल अधूरा लिखा हुआ न रह जाए।
+2. Unit 42 के AuthDoor विश्लेषण में `/usr/bin/.dbus.log` जैसा पथ देखा गया था, इसलिए यह तलाश के लिए एक उपयोगी संकेतक भी है।<sup>[[2]](#references)</sup>
+3. PAM स्टैक द्वारा अपेक्षित एंट्री पॉइंट (उदाहरण के लिए, `pam_sm_authenticate` और `pam_sm_setcred`) बनाए रखें, ताकि अन्य प्रबंधन कार्रवाइयाँ काम करती रहें।<sup>[[11]](#references)[[18]](#references)</sup>
 
-### Detection
-Package-integrity checks के लिए, RPM installed-file metadata को verify करता है, `debsums -s` checksum errors की रिपोर्ट करता है, और triage block में `dpkg -S` package ownership की जाँच करता है; audit watch syntax किसी path पर writes और attribute changes को रिकॉर्ड करता है।<sup>[[6]](#references)[[7]](#references)[[8]](#references)[[9]](#references)</sup>
-* `pam_unix.so` के MD5/SHA256 की तुलना distro package से करें।
-* Manual hashing के बिना बदली हुई libraries ढूँढ़ने के लिए `rpm -V pam` या `debsums -s libpam-modules` चलाएँ।
-* `/lib/security/` के अंतर्गत world-writable permissions या असामान्य ownership की जाँच करें।
-* `auditd` rule: `-w /lib/security/pam_unix.so -p wa -k pam-backdoor`।
-* अनपेक्षित modules के लिए PAM configs में grep करें: `grep -R "pam_[a-z].*\.so" /etc/pam.d/ | grep -v pam_unix`।
+### <span class="translation-source-anchor" id="detection"></span>पता लगाना
+पैकेज की अखंडता की जाँच के लिए, RPM इंस्टॉल की गई फ़ाइलों के मेटाडेटा को सत्यापित करता है, `debsums -s` चेकसम त्रुटियों की रिपोर्ट करता है, और ट्रायेज ब्लॉक में `dpkg -S` पैकेज का स्वामित्व पूछता है; ऑडिट वॉच सिंटैक्स किसी पथ पर लिखने और उसकी विशेषताओं में बदलाव दर्ज करता है।<sup>[[6]](#references)[[7]](#references)[[8]](#references)[[9]](#references)</sup>
+* `pam_unix.so` के MD5/SHA256 की तुलना डिस्ट्रो पैकेज से करें।
+* बिना मैन्युअल हैशिंग के बदली गई लाइब्रेरी ढूँढ़ने के लिए `rpm -V pam` या `debsums -s libpam-modules` का उपयोग करें।
+* `/lib/security/` के अंतर्गत ऐसी फ़ाइलें जाँचें जिन्हें सभी लिख सकते हों या जिनका स्वामित्व असामान्य हो।
+* `auditd` नियम: `-w /lib/security/pam_unix.so -p wa -k pam-backdoor`।
+* अप्रत्याशित मॉड्यूल खोजने के लिए PAM कॉन्फ़िगरेशन में grep करें: `grep -R "pam_[a-z].*\.so" /etc/pam.d/ | grep -v pam_unix`।
 
-यह `pam_` grep ऐसे custom modules को नहीं पकड़ता जिनके अन्य `.so` basenames हों। `/etc/pam.d` में (और जहाँ इस्तेमाल हो, वहाँ `/etc/pam.conf` में) मौजूद **active** `auth`, `account`, `password`, और `session` lines की समीक्षा करें; इसमें उनका control flag और कोई भी included stack शामिल करें। सामान्य password check से पहले `auth sufficient` के रूप में रखा गया अपरिचित module package ownership और binary review के योग्य है; [PAM का control syntax](https://man7.org/linux/man-pages/man5/pam.d.5.html) stack के उस हिस्से को सफलता मिलने पर जल्दी समाप्त कर सकता है। केवल module name, असामान्य timestamp, या `nodelay` option से bypass साबित नहीं होता। यदि व्यवहार timing leak का संकेत देता है, तो पहले implementation और service reachability की जाँच करें; routine enumeration के दौरान बार-बार authentication guesses सबमिट न करें।
+यह `pam_` grep उन कस्टम मॉड्यूलों को नहीं पकड़ता जिनके अन्य `.so` बेसनेम हों। `/etc/pam.d` (और जहाँ उपयोग हो, वहाँ `/etc/pam.conf`) में **सक्रिय** `auth`, `account`, `password` और `session` पंक्तियों की समीक्षा करें—उनके कंट्रोल फ़्लैग और शामिल स्टैक सहित। सामान्य पासवर्ड जाँच से पहले `auth sufficient` के रूप में रखा गया कोई अपरिचित मॉड्यूल, उसके पैकेज-स्वामित्व और बाइनरी की समीक्षा का कारण है; [PAM का कंट्रोल सिंटैक्स](https://man7.org/linux/man-pages/man5/pam.d.5.html) सफलता मिलने पर स्टैक के उस हिस्से को समय से पहले समाप्त कर सकता है। केवल मॉड्यूल का नाम, असामान्य टाइमस्टैम्प या `nodelay` विकल्प बायपास का प्रमाण नहीं है। यदि व्यवहार से समय-आधारित लीक का संकेत मिले, तो पहले कार्यान्वयन और सेवा की पहुँच-क्षमता की जाँच करें; नियमित गणना के दौरान प्रमाणीकरण के अनुमान बार-बार सबमिट नहीं करने चाहिए।
 
-### Quick triage commands (compromise के बाद या threat hunting के लिए)
+### <span class="translation-source-anchor" id="quick-triage-commands-post-compromise-or-threat-hunting"></span>त्वरित प्रारंभिक जाँच के कमांड (सिस्टम से समझौता होने के बाद या खतरे की तलाश के दौरान)
 ```bash
 # 1) Spot alien PAM objects
 find /{lib,usr/lib,usr/local/lib}{,64}/security -type f -printf '%p %s %M %u:%g %TY-%Tm-%Td\n' | grep -E 'pam_|libselinux'
@@ -171,27 +171,27 @@ done
 grep -R "pam_.*\.so" /etc/pam.d/ | grep -E 'plg|selinux|custom|exec'
 ```
 
-### Persistence के लिए `pam_exec` का दुरुपयोग
-`pam_unix.so` को बदलने के बजाय, एक कम दखल देने वाला तरीका है `/etc/pam.d/sshd` में `pam_exec` लाइन जोड़ना, ताकि उस PAM लाइन तक पहुँचने वाला invocation एक helper चलाए और सामान्य stack जस का तस रहे।<sup>[[4]](#references)</sup>
+### <span class="translation-source-anchor" id="abusing-pam_exec-for-persistence"></span>स्थायित्व के लिए `pam_exec` का दुरुपयोग
+`pam_unix.so` को बदलने के बजाय, `pam_exec` पंक्ति को `/etc/pam.d/sshd` में जोड़ना कम हस्तक्षेप वाला तरीका है, ताकि उस PAM पंक्ति तक पहुँचने वाला आह्वान सामान्य स्टैक को जस का तस रखते हुए एक हेल्पर चलाए।<sup>[[4]](#references)</sup>
 ```bash
 # Run during the auth phase; expose_authtok sends the token on stdin
 auth optional pam_exec.so quiet expose_authtok /usr/local/bin/.ssh_hook.sh
 ```
-`pam_exec` PAM metadata को `PAM_USER`, `PAM_RHOST`, `PAM_SERVICE`, `PAM_TTY`, और `PAM_TYPE` जैसे environment variables में प्राप्त करता है। `expose_authtok` के साथ, helper `auth` या `password` phases के दौरान `stdin` से पासवर्ड के अधिकतम `PAM_MAX_RESP_SIZE` bytes पढ़ सकता है। यदि आप चाहते हैं कि helper real UID के बजाय effective UID के साथ चले, तो `seteuid` जोड़ें।<sup>[[4]](#references)</sup>
+`pam_exec` को PAM का मेटाडेटा पर्यावरण चरों में मिलता है, जैसे `PAM_USER`, `PAM_RHOST`, `PAM_SERVICE`, `PAM_TTY` और `PAM_TYPE`। `expose_authtok` के साथ, हेल्पर `auth` या `password` चरणों के दौरान `stdin` से पासवर्ड के अधिकतम `PAM_MAX_RESP_SIZE` बाइट पढ़ सकता है। यदि आप चाहते हैं कि हेल्पर वास्तविक UID के बजाय प्रभावी UID के साथ चले, तो `seteuid` जोड़ें।<sup>[[4]](#references)</sup>
 
-व्यावहारिक नोट्स, `pam_exec` के लिए दस्तावेज़ीकृत module types और `type=` filter के अनुसार हैं:<sup>[[4]](#references)</sup>
+व्यावहारिक सुझाव `pam_exec` के लिए दस्तावेज़ में बताए गए मॉड्यूल प्रकारों और `type=` फ़िल्टर का पालन करते हैं:<sup>[[4]](#references)</sup>
 
-- `session optional pam_exec.so ...` **post-login actions** के लिए बेहतर है, जैसे sockets को फिर से खोलना या detached daemon शुरू करना।
-- `auth optional pam_exec.so quiet expose_authtok ...` **credential capture** के लिए आम विकल्प है, क्योंकि यह session खुलने से पहले चलता है।
-- किसी खास PAM phase तक execution सीमित करने और अनावश्यक दोहरे execution से बचने के लिए `type=session` या `type=auth` का उपयोग किया जा सकता है।
+- `session optional pam_exec.so ...` सॉकेट फिर से खोलने या अलग डेमन शुरू करने जैसी **लॉगिन के बाद की कार्रवाइयों** के लिए बेहतर है।
+- `auth optional pam_exec.so quiet expose_authtok ...` **क्रेडेंशियल हासिल करने** के लिए आम विकल्प है, क्योंकि यह सत्र खुलने से पहले चलता है।
+- किसी खास PAM चरण तक निष्पादन सीमित करने और अनावश्यक दोहरे निष्पादन से बचने के लिए `type=session` या `type=auth` का उपयोग किया जा सकता है।
 
-Privilege review के लिए, ऐसा absolute `pam_exec.so` helper path जिसे मौजूदा user लिख सकता है, एक संभावित समस्या है—भले ही file पर append-only (`a`) flag लगा हो: [यह attribute appending की अनुमति देता है](https://man7.org/linux/man-pages/man1/chattr.1.html), जो shell script के बाद के व्यवहार को बदलने के लिए पर्याप्त हो सकता है। पहले पुष्टि करें कि PAM service और event वास्तव में उस line तक पहुँचते हैं, helper और उसका parent path विश्वसनीय हैं, और command अधिक privileged identity के तहत चलती है; [`seteuid` तय करता है कि कौन-सा PAM UID इस्तेमाल होगा](https://man7.org/linux/man-pages/man8/pam_exec.8.html)। केवल writable file या `lsattr` का परिणाम privileged execution साबित नहीं करता।
+विशेषाधिकारों की समीक्षा में, ऐसा निरपेक्ष `pam_exec.so` हेल्पर पथ जिसे मौजूदा उपयोगकर्ता लिख सकता हो, एक संभावित जोखिम है—भले ही फ़ाइल पर केवल जोड़ने वाला (`a`) चिह्न लगा हो: [यह विशेषता फ़ाइल के अंत में सामग्री जोड़ने की अनुमति देती है](https://man7.org/linux/man-pages/man1/chattr.1.html), जो शेल स्क्रिप्ट के बाद के व्यवहार को बदलने के लिए पर्याप्त हो सकता है। पहले पुष्टि करें कि PAM सेवा और संबंधित घटना वास्तव में उस पंक्ति तक पहुँचते हैं, हेल्पर और उसका पैरेंट पथ विश्वसनीय हैं, और कमांड अधिक विशेषाधिकार वाली पहचान के अंतर्गत चलता है; [`seteuid` से तय होता है कि PAM का कौन-सा UID उपयोग होगा](https://man7.org/linux/man-pages/man8/pam_exec.8.html)। केवल लिखने योग्य फ़ाइल या `lsattr` का परिणाम विशेषाधिकार-युक्त निष्पादन साबित नहीं करता।
 
-### Distro tooling के बाद भी बने रहना: `authselect`
+### <span class="translation-source-anchor" id="surviving-distro-tooling-authselect"></span>डिस्ट्रो के टूलिंग के बावजूद टिके रहना: `authselect`
 
-`authselect` का उपयोग करने वाले RHEL और Fedora-family systems में, `/etc/pam.d/system-auth` या `/etc/pam.d/password-auth` जैसी generated files में सीधे किए गए बदलाव **`authselect` द्वारा overwrite किए जा सकते हैं**। Persistence के लिए, operators अक्सर `/etc/authselect/custom/<profile>/` के अंतर्गत सक्रिय custom profile में बदलाव करते हैं और फिर उसे दोबारा चुनते हैं।<sup>[[5]](#references)[[19]](#references)</sup>
+`authselect` का उपयोग करने वाले RHEL और Fedora परिवार के सिस्टम पर, `/etc/pam.d/system-auth` या `/etc/pam.d/password-auth` जैसी जनरेट की गई फ़ाइलों में सीधे किए गए बदलावों को **`authselect` अधिलेखित कर सकता है**। स्थायित्व के लिए, ऑपरेटर अक्सर `/etc/authselect/custom/<profile>/` के अंतर्गत सक्रिय कस्टम प्रोफ़ाइल में बदलाव करते हैं और फिर उसे दोबारा चुनते हैं।<sup>[[5]](#references)[[19]](#references)</sup>
 
-Root access होने पर आम workflow:<sup>[[5]](#references)</sup>
+रूट एक्सेस होने पर सामान्य कार्यप्रवाह:<sup>[[5]](#references)</sup>
 
 ```bash
 # Inspect the active profile first
@@ -204,33 +204,33 @@ find /etc/authselect/custom -maxdepth 2 -type f \( -name 'system-auth' -o -name 
 authselect apply-changes
 ```
 
-यह offense और triage, दोनों के लिए महत्वपूर्ण है: अगर `/etc/pam.d/system-auth` में `Generated by authselect` और `Do not modify this file manually` बैनर मौजूद हैं, तो persistence का वास्तविक बिंदु `/etc/pam.d/` के बजाय `/etc/authselect/custom/` में हो सकता है।<sup>[[5]](#references)</sup>
+यह आक्रामक गतिविधि और प्रारंभिक जाँच—दोनों के लिए महत्वपूर्ण है: यदि `/etc/pam.d/system-auth` में `Generated by authselect` और `Do not modify this file manually` बैनर मौजूद हों, तो स्थायित्व का वास्तविक बिंदु `/etc/pam.d/` के बजाय `/etc/authselect/custom/` के अंतर्गत हो सकता है।<sup>[[5]](#references)</sup>
 
-### हाल में वास्तविक घटनाओं में देखी गई tradecraft
+### <span class="translation-source-anchor" id="recent-tradecraft-seen-in-the-wild"></span>हाल ही में वास्तविक दुनिया में देखी गई हमलावर तकनीकें
 
-Plague Linux backdoor पर 2025 की हालिया रिपोर्टिंग में यही मूल विचार और आगे बढ़ाया गया: एक malicious PAM component जिसमें **static bypass password** था, साथ ही login के बाद session traces कम करने के लिए SSH-संबंधित environment variables और shell history (`HISTFILE=/dev/null`) को साफ़ किया गया।<sup>[[3]](#references)</sup> यह hunting के लिए एक उपयोगी pattern है, क्योंकि backdoor का logic PAM में हो सकता है, जबकि stealth artifacts केवल authentication सफल होने के **बाद** दिखाई देते हैं।
+**Plague** लिनक्स बैकडोर पर 2025 की हालिया रिपोर्टों में इसी मूल विचार को आगे बढ़ाकर दिखाया गया: एक दुर्भावनापूर्ण PAM घटक, जिसमें **स्थिर बाइपास पासवर्ड** था, साथ ही, लॉगिन के बाद सत्र के निशान कम करने के लिए SSH-संबंधित पर्यावरण चरों और शेल हिस्ट्री (`HISTFILE=/dev/null`) को साफ़ किया जाता था।<sup>[[3]](#references)</sup> यह खतरे की तलाश का एक उपयोगी पैटर्न है, क्योंकि बैकडोर का तर्क PAM में हो सकता है, जबकि छिपाव के संकेत केवल प्रमाणीकरण सफल होने के **बाद** दिखाई देते हैं।
 
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [pam.conf(5) / pam.d(5) - Linux-PAM मैनुअल](https://man7.org/linux/man-pages/man5/pam.d.5.html)
-- [2] [गुप्त ऑपरेटर की कार्य-पुस्तिका: वैश्विक दूरसंचार नेटवर्क में घुसपैठ - Unit 42](https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/)
-- [3] [Nextron Systems - Plague: Linux के लिए नया खोजा गया PAM-आधारित backdoor](https://www.nextron-systems.com/2025/08/01/plague-a-newly-discovered-pam-based-backdoor-for-linux/)
+- [2] [गुप्त ऑपरेटर की कार्यपुस्तिका: वैश्विक दूरसंचार नेटवर्क में घुसपैठ - यूनिट 42](https://unit42.paloaltonetworks.com/infiltration-of-global-telecom-networks/)
+- [3] [Nextron Systems - Plague: Linux के लिए नया खोजा गया PAM-आधारित बैकडोर](https://www.nextron-systems.com/2025/08/01/plague-a-newly-discovered-pam-based-backdoor-for-linux/)
 - [4] [pam_exec(8) - Linux-PAM मैनुअल](https://man7.org/linux/man-pages/man8/pam_exec.8.html)
-- [5] [authselect का उपयोग करके user authentication कॉन्फ़िगर करना - Red Hat Enterprise Linux](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/configuring_authentication_and_authorization_in_rhel/configuring-user-authentication-using-authselect)
+- [5] [authselect का उपयोग करके उपयोगकर्ता प्रमाणीकरण कॉन्फ़िगर करना - Red Hat Enterprise Linux](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/configuring_authentication_and_authorization_in_rhel/configuring-user-authentication-using-authselect)
 - [6] [rpm(8) - RPM](https://rpm.org/docs/4.20.x/man/rpm.8)
-- [7] [debsums(1) - Debian Manpages](https://manpages.debian.org/unstable/debsums/debsums.1.en.html)
-- [8] [auditctl(8) - Linux मैनुअल पेज](https://man7.org/linux/man-pages/man8/auditctl.8.html)
-- [9] [dpkg-query(1) - Debian Manpages](https://manpages.debian.org/testing/dpkg/dpkg-query.1.en.html)
-- [10] [Oracle Solaris 11.4 में authentication का प्रबंधन](https://docs.oracle.com/cd/E37838_01/pdf/E67470.pdf)
+- [7] [debsums(1) - Debian मैनपेज](https://manpages.debian.org/unstable/debsums/debsums.1.en.html)
+- [8] [auditctl(8) - Linux मैनुअल पृष्ठ](https://man7.org/linux/man-pages/man8/auditctl.8.html)
+- [9] [dpkg-query(1) - Debian मैनपेज](https://manpages.debian.org/testing/dpkg/dpkg-query.1.en.html)
+- [10] [Oracle Solaris 11.4 में प्रमाणीकरण का प्रबंधन](https://docs.oracle.com/cd/E37838_01/pdf/E67470.pdf)
 - [11] [pam_sm_authenticate(3) - Linux-PAM मैनुअल](https://man7.org/linux/man-pages/man3/pam_sm_authenticate.3.html)
 - [12] [pam_get_authtok(3) - Linux-PAM मैनुअल](https://man7.org/linux/man-pages/man3/pam_get_authtok.3.html)
-- [13] [सिस्टम-स्तरीय Authentication गाइड - Red Hat Enterprise Linux 7](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html-single/system-level_authentication_guide/index)
+- [13] [सिस्टम-स्तरीय प्रमाणीकरण मार्गदर्शिका - Red Hat Enterprise Linux 7](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/7/html-single/system-level_authentication_guide/index)
 - [14] [Ubuntu पैकेज फ़ाइल सूची: libpam-modules/noble/amd64](https://packages.ubuntu.com/noble/amd64/libpam-modules/filelist)
 - [15] [pam_env(8) - Linux-PAM मैनुअल](https://man7.org/linux/man-pages/man8/pam_env.8.html)
 - [16] [pam_unix(8) - Linux-PAM मैनुअल](https://man7.org/linux/man-pages/man8/pam_unix.8.html)
-- [17] [pam_ldap(5) - Debian Manpages](https://manpages.debian.org/testing/libpam-ldap/pam_ldap.5.en.html)
+- [17] [pam_ldap(5) - Debian मैनपेज](https://manpages.debian.org/testing/libpam-ldap/pam_ldap.5.en.html)
 - [18] [pam_sm_setcred(3) - Linux-PAM मैनुअल](https://man7.org/linux/man-pages/man3/pam_sm_setcred.3.html)
-- [19] [बदलाव/ Authselect को अनिवार्य बनाना - Fedora Project Wiki](https://fedoraproject.org/wiki/Changes/Make_Authselect_Mandatory)
+- [19] [परिवर्तन/Make Authselect अनिवार्य - Fedora प्रोजेक्ट विकी](https://fedoraproject.org/wiki/Changes/Make_Authselect_Mandatory)
 
 {{#include ../../banners/hacktricks-training.md}}

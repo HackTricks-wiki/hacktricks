@@ -1,10 +1,10 @@
-# FZ - इन्फ्रारेड
+# <span class="translation-source-anchor" id="fz---infrared"></span>FZ - इन्फ्रारेड
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## परिचय <a href="#ir-signal-receiver-in-flipper-zero" id="ir-signal-receiver-in-flipper-zero"></a>
+## <span class="translation-source-anchor" id="intro"></span>परिचय <a href="#ir-signal-receiver-in-flipper-zero" id="ir-signal-receiver-in-flipper-zero"></a>
 
-इन्फ्रारेड कैसे काम करता है, इसकी अधिक जानकारी के लिए देखें:
+इन्फ्रारेड कैसे काम करता है, इस बारे में अधिक जानकारी के लिए देखें:
 
 
 {{#ref}}
@@ -13,28 +13,28 @@
 
 ## Flipper Zero में IR सिग्नल रिसीवर <a href="#ir-signal-receiver-in-flipper-zero" id="ir-signal-receiver-in-flipper-zero"></a>
 
-Flipper Zero आम IR रिमोट से सिग्नल कैप्चर करने के लिए demodulating IR receiver का उपयोग करता है। कुछ फ़ोन, जिनमें Xiaomi के कुछ मॉडल शामिल हैं, में IR transmitter होता है, लेकिन ज़्यादातर फ़ोन रिमोट-कंट्रोल सिग्नल प्राप्त और decode नहीं कर सकते।<sup>[[1]](#references)</sup>
+Flipper Zero आम IR रिमोट से सिग्नल कैप्चर करने के लिए डिमॉड्युलेटिंग IR रिसीवर का इस्तेमाल करता है। कुछ फ़ोन, जिनमें कुछ Xiaomi मॉडल भी शामिल हैं, में IR ट्रांसमीटर होता है, लेकिन ज़्यादातर फ़ोन रिमोट-कंट्रोल सिग्नल प्राप्त और डिकोड नहीं कर सकते।<sup>[[1]](#references)</sup>
 
-Flipper का infrared **receiver काफ़ी संवेदनशील है**। आप रिमोट और TV के **बीच कहीं खड़े रहकर भी सिग्नल पकड़ सकते हैं**। रिमोट को सीधे Flipper के IR पोर्ट की ओर करना ज़रूरी नहीं है। यह तब काम आता है जब कोई TV के पास खड़े होकर चैनल बदल रहा हो, और आप तथा Flipper दोनों उससे कुछ दूरी पर हों।
+Flipper का इन्फ्रारेड **रिसीवर काफ़ी संवेदनशील है**। आप रिमोट और टीवी के **बीच कहीं खड़े रहते हुए भी** **सिग्नल पकड़ सकते हैं**। रिमोट को सीधे Flipper के IR पोर्ट की ओर करना ज़रूरी नहीं है। यह तब काम आता है जब कोई टीवी के पास खड़े होकर चैनल बदल रहा हो और आप और Flipper दोनों उससे कुछ दूरी पर हों।
 
-Protocol decoding सॉफ़्टवेयर में होती है। पहचाने गए protocols को decoded commands के रूप में सहेजा जा सकता है; unsupported protocols को raw timing data के रूप में कैप्चर करके फिर से चलाया जा सकता है, जो हार्डवेयर की carrier-frequency और timing सीमाओं के अधीन है।<sup>[[1]](#references)</sup>
+प्रोटोकॉल का डिकोडिंग सॉफ़्टवेयर में होता है। पहचाने गए प्रोटोकॉल को डिकोड किए गए कमांड के रूप में सहेजा जा सकता है; असमर्थित प्रोटोकॉल को कच्चे टाइमिंग डेटा के रूप में कैप्चर करके फिर से चलाया जा सकता है, जो हार्डवेयर की कैरियर-फ़्रीक्वेंसी और टाइमिंग सीमाओं के अधीन है।<sup>[[1]](#references)</sup>
 
-## कार्रवाइयाँ
+## <span class="translation-source-anchor" id="actions"></span>कार्रवाइयाँ
 
-### Universal Remotes
+### <span class="translation-source-anchor" id="universal-remotes"></span>यूनिवर्सल रिमोट
 
-Flipper Zero का universal-remote mode, समर्थित TVs, audio equipment, projectors और air conditioners के लिए अपने infrared database में मौजूद ज्ञात commands को बारी-बारी से भेजता है। यह हर device को नियंत्रित कर पाएगा, इसकी गारंटी नहीं है। इसका उपयोग केवल उन उपकरणों पर करें जिनके आप मालिक हैं या जिन्हें test करने की आपको अनुमति है।<sup>[[1]](#references)</sup>
+Flipper Zero का यूनिवर्सल-रिमोट मोड, समर्थित टीवी, ऑडियो उपकरणों, प्रोजेक्टर और एयर कंडीशनर के लिए अपने इन्फ्रारेड डेटाबेस में मौजूद ज्ञात कमांड को बारी-बारी से भेजता है। यह हर डिवाइस को नियंत्रित करने की गारंटी नहीं देता और इसका इस्तेमाल केवल उन उपकरणों पर किया जाना चाहिए जिनके आप मालिक हैं या जिन्हें जाँचने की आपको अनुमति है।<sup>[[1]](#references)</sup>
 
-Universal Remote mode में power button दबाना काफ़ी है। Flipper उन सभी TVs को क्रम से **"Power Off" commands भेजेगा** जिन्हें वह जानता है: Sony, Samsung, Panasonic... और इसी तरह अन्य। जब TV को इसका सिग्नल मिलता है, तो वह प्रतिक्रिया करके बंद हो जाएगा।
+यूनिवर्सल रिमोट मोड में पावर बटन दबाना ही काफ़ी है, और Flipper अपने डेटाबेस में मौजूद सभी टीवी—Sony, Samsung, Panasonic वगैरह—को क्रमशः **"पावर ऑफ़" कमांड भेजेगा**। टीवी को उसका सिग्नल मिलते ही वह प्रतिक्रिया देगा और बंद हो जाएगा।
 
-इस तरह brute-force करने में समय लगता है। Dictionary जितनी बड़ी होगी, इसे पूरा होने में उतना ही अधिक समय लगेगा। यह पता लगाना असंभव है कि TV ने ठीक किस सिग्नल को पहचाना, क्योंकि TV से कोई feedback नहीं मिलता।
+इस तरह बलपूर्वक आज़माने में समय लगता है। डिक्शनरी जितनी बड़ी होगी, इसे पूरा होने में उतना ही अधिक समय लगेगा। यह पता लगाना असंभव है कि टीवी ने किस सिग्नल को पहचाना, क्योंकि टीवी से कोई फ़ीडबैक नहीं मिलता।
 
-### नया रिमोट सीखें
+### <span class="translation-source-anchor" id="learn-new-remote"></span>नया रिमोट सीखें
 
-Flipper Zero **इन्फ्रारेड सिग्नल कैप्चर कर सकता है**। अगर वह protocol और command पहचान लेता है, तो decoded representation सहेजता है; अन्यथा, वह बाद में फिर से चलाने के लिए raw timing data सहेज सकता है।<sup>[[1]](#references)</sup>
+Flipper Zero **इन्फ्रारेड सिग्नल कैप्चर कर सकता है**। अगर यह प्रोटोकॉल और कमांड पहचान लेता है, तो उनका डिकोड किया हुआ रूप सहेजता है; अन्यथा, बाद में फिर से चलाने के लिए कच्चा टाइमिंग डेटा सहेज सकता है।<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [Flipper Zero Infrared Port से TVs पर नियंत्रण पाना](https://blog.flipperzero.one/infrared/)
+- [1] [Flipper Zero के इन्फ्रारेड पोर्ट से टीवी पर नियंत्रण पाना](https://blog.flipperzero.one/infrared/)
 
 {{#include ../../../banners/hacktricks-training.md}}

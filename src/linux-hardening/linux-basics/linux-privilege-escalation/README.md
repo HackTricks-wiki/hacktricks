@@ -96,7 +96,7 @@ searchsploit sudo
 sudo -V | grep "Sudo ver" | grep "1\.[01234567]\.[0-9]\+\|1\.8\.1[0-9]\*\|1\.8\.2[01234567]"
 ```
 
-### Sudo < 1.9.17p1
+### <span class="translation-source-anchor" id="sudo--1917p1"></span>Sudo < 1.9.17p1 से कम
 
 अपस्ट्रीम sudo **1.9.14 से 1.9.17 तक** के संस्करणों में, बिना विशेषाधिकार वाले स्थानीय उपयोगकर्ता `--chroot` विकल्प के ज़रिए रूट विशेषाधिकार प्राप्त कर सकते हैं, जब sudo किसी उपयोगकर्ता-नियंत्रित डायरेक्टरी से `/etc/nsswitch.conf` लोड करता है; अपस्ट्रीम ने इसे **1.9.17p1** में ठीक किया। प्रासंगिक पाथ में मौजूद हर निष्पादन योग्य root-setuid sudo बाइनरी की जाँच करें, क्योंकि `sudo -V` केवल `PATH` से चुनी गई बाइनरी की जानकारी देता है। वितरण पैकेज अपस्ट्रीम संस्करण स्ट्रिंग बदले बिना भी सुधार को बैकपोर्ट कर सकते हैं, इसलिए विक्रेता के पैकेज की स्थिति भी जाँचें। [sudo अनुरक्षक की सुरक्षा सूचना](https://www.openwall.com/lists/oss-security/2025/06/30/3) देखें।<sup>[[28]](#references)[[29]](#references)</sup>
 
@@ -129,7 +129,7 @@ sudo -h devbox -i
 
 यदि चुने गए नाम का रिज़ॉल्यूशन अटकता है, तो जाँचें कि होस्ट पर उस नाम का रिज़ॉल्यूशन कैसे होता है। किसी लॉग या कॉन्फ़िगरेशन फ़ाइल में नाम दिखने भर से वह रिज़ॉल्वेबल नहीं हो जाता, और `/etc/hosts` में बदलाव करने के लिए आम तौर पर विशेषाधिकार प्राप्त लेखन-पहुँच आवश्यक होती है।
 
-#### sudo < v1.8.28
+#### <span class="translation-source-anchor" id="sudo--v1828"></span>sudo < v1.8.28 से कम
 
 इस [अपस्ट्रीम Runas UID बायपास](https://ubuntu.com/security/CVE-2019-14287) के लिए एक प्रभावी sudo नियम आवश्यक है, जो रूट को छोड़कर `ALL` उपयोगकर्ताओं के रूप में कोई कमांड चलाने की अनुमति देता हो, जैसे `(ALL, !root) /bin/bash`। कॉलर को उस नियम का उपयोग करने की अनुमति भी होनी चाहिए, जिसमें प्रमाणीकरण की कोई भी आवश्यकता शामिल है। इंस्टॉल किए गए पैकेज की सुरक्षा सूचना जाँचें: विक्रेताओं ने उन रिलीज़ में भी सुधार बैकपोर्ट किया है जिनका प्रदर्शित अपस्ट्रीम संस्करण अब भी 1.8.28 से कम है। केवल `!root` नियम या पुराना संस्करण होना, जोखिम की पुष्टि नहीं करता। निष्क्रिय एन्यूमरेशन के दौरान विशेषाधिकार-युक्त कमांड का परीक्षण न करें।
 
@@ -1664,10 +1664,12 @@ void hijack() {
 
 यह परियोजना Unix बाइनरी के वैध कार्यों का संग्रह करती है, जिनका दुरुपयोग प्रतिबंधित शेल से बाहर निकलने, उन्नत विशेषाधिकार हासिल करने या बनाए रखने, फ़ाइलें स्थानांतरित करने, बाइंड और रिवर्स शेल शुरू करने तथा अन्य पोस्ट-एक्सप्लॉइटेशन कार्यों को सुगम बनाने के लिए किया जा सकता है।
 
-> gdb -nx -ex '!sh' -ex quit\
-> sudo mysql -e '! /bin/sh'\
-> strace -o /dev/null /bin/sh\
-> sudo awk 'BEGIN {system("/bin/sh")}
+```bash
+gdb -nx -ex '!sh' -ex quit
+sudo mysql -e '! /bin/sh'
+strace -o /dev/null /bin/sh
+sudo awk 'BEGIN {system("/bin/sh")}'
+```
 
 
 {{#ref}}
@@ -2366,7 +2368,7 @@ VMware Tools/Aria Operations में रेगेक्स-आधारित 
 ### <span class="translation-source-anchor" id="best-tool-to-look-for-linux-local-privilege-escalation-vectors-linpeas"></span>**Linux में स्थानीय विशेषाधिकार वृद्धि के रास्ते खोजने के लिए सबसे अच्छा टूल:** [**LinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/linPEAS)
 
 **LinEnum**: [https://github.com/rebootuser/LinEnum](https://github.com/rebootuser/LinEnum)(-t विकल्प)\
-**Enumy**: [https://github.com/luke-goddard/enumy](https://github.com/luke-goddard/enumy)\
+**एन्यूमी**: [https://github.com/luke-goddard/enumy](https://github.com/luke-goddard/enumy)\
 **यूनिक्स विशेषाधिकार वृद्धि जाँच:** [http://pentestmonkey.net/tools/audit/unix-privesc-check](http://pentestmonkey.net/tools/audit/unix-privesc-check)\
 **लिनक्स प्रिविलेज चेकर:** [www.securitysift.com/download/linuxprivchecker.py](http://www.securitysift.com/download/linuxprivchecker.py)\
 **BeeRoot:** [https://github.com/AlessandroZ/BeRoot/tree/master/Linux](https://github.com/AlessandroZ/BeRoot/tree/master/Linux)\
