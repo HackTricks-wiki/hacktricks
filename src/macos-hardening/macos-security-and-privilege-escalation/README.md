@@ -1,12 +1,12 @@
-# macOS 安全与权限提升
+# <span class="translation-source-anchor" id="macos-security--privilege-escalation"></span>macOS 安全与权限提升
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## macOS 基础
+## <span class="translation-source-anchor" id="basic-macos"></span>macOS 基础知识
 
-如果你不熟悉 macOS，应从学习 macOS 基础知识开始：
+如果您不熟悉 macOS，请先了解基础知识，以及下方列出的事件响应、恶意软件分析和命令参考资料。<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup><sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 
-- 特殊 macOS **文件和权限：**
+- macOS 特殊**文件与权限：**
 
 
 {{#ref}}
@@ -27,105 +27,105 @@ macos-users.md
 macos-applefs.md
 {{#endref}}
 
-- k**ernel** 的**架构**
+- **内核**的**架构**
 
 
 {{#ref}}
 mac-os-architecture/
 {{#endref}}
 
-- 常见 macOS 网**络服务和协议**
+- 常见 macOS **网络服务和协议**
 
 
 {{#ref}}
 macos-protocols.md
 {{#endref}}
 
-- macOS **开源代码**：[https://opensource.apple.com/](https://opensource.apple.com/)
-- 要下载 `tar.gz`，可将类似 [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) 的 URL 修改为 [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
+- **开源** macOS：[https://opensource.apple.com/](https://opensource.apple.com/)
+  - 要下载 `tar.gz` 文件，请将类似 [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) 的 URL 改为 [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
 
 ### macOS MDM
 
-在公司中，**macOS** 系统很可能会由 MDM **管理**。因此，从攻击者的角度来看，了解**其工作原理**很有意义：
+在企业环境中，macOS 系统通常通过移动设备管理（MDM）进行管理。因此，从攻击者的角度来看，了解 MDM 的工作方式很有用：
 
 
 {{#ref}}
 ../macos-red-teaming/macos-mdm/
 {{#endref}}
 
-### macOS - 检查、调试和 Fuzzing
+### <span class="translation-source-anchor" id="macos---inspecting-debugging-and-fuzzing"></span>macOS——检查、调试与模糊测试
 
 
 {{#ref}}
 macos-apps-inspecting-debugging-and-fuzzing/
 {{#endref}}
 
-## macOS 安全防护
+## <span class="translation-source-anchor" id="macos-security-protections"></span>macOS 安全防护
 
 
 {{#ref}}
 macos-security-protections/
 {{#endref}}
 
-## 攻击面
+## <span class="translation-source-anchor" id="attack-surface"></span>攻击面
 
-### 文件权限
+### <span class="translation-source-anchor" id="file-permissions"></span>文件权限
 
-如果一个**以 root 身份运行的进程写入**用户可以控制的文件，用户就可能利用这一点来**提升权限**。\
-这可能发生在以下情况中：
+如果**以 root 身份运行的进程写入**用户可控制的文件，用户就可以利用这一点来**提升权限**。\
+以下情况可能会导致这种问题：
 
-- 使用的文件已经由用户创建（归用户所有）
-- 由于用户所属的组，用户可以写入所使用的文件
-- 使用的文件位于用户拥有的目录中（用户可以创建该文件）
-- 使用的文件位于 root 拥有的目录中，但用户由于所属的组而拥有该目录的写入权限（用户可以创建该文件）
+- 所用文件已由用户创建（归用户所有）
+- 由于所属组的权限，用户可以写入所用文件
+- 所用文件位于用户拥有的目录中（用户可以创建该文件）
+- 所用文件位于 root 拥有的目录中，但用户因所属组权限而拥有该目录的写入权限（用户可以创建该文件）
 
-如果能够**创建一个将被 root 使用的文件**，用户就可以**利用其内容**，甚至创建**符号链接/硬链接**，使其指向其他位置。
+能够**创建**一个将被**root 使用**的文件，意味着用户可以**利用其内容**，甚至创建指向其他位置的**符号链接/硬链接**。
 
-对于此类漏洞，不要忘记**检查存在漏洞的 `.pkg` 安装程序**：
+对于这类漏洞，别忘了**检查存在漏洞的 `.pkg` 安装程序**：
 
 
 {{#ref}}
 macos-files-folders-and-binaries/macos-installers-abuse.md
 {{#endref}}
 
-### 文件扩展名和 URL scheme 应用处理程序
+### <span class="translation-source-anchor" id="file-extension--url-scheme-app-handlers"></span>文件扩展名与 URL 方案应用处理程序
 
-通过文件扩展名注册的异常应用可能会被滥用，并且可以注册不同的应用来打开特定协议
+为文件扩展名或 URL 方案注册的意外应用程序可能暴露有用的攻击面或处理程序劫持机会。
 
 
 {{#ref}}
 macos-file-extension-apps.md
 {{#endref}}
 
-## macOS TCC / SIP 权限提升
+## <span class="translation-source-anchor" id="macos-tcc--sip-privilege-escalation"></span>macOS TCC / SIP 权限提升
 
-在 macOS 中，**应用和二进制文件可以拥有访问文件夹或设置的权限**，这会使它们比其他应用或二进制文件拥有更高的权限。
+在 macOS 中，**应用程序和二进制文件可以拥有访问文件夹或设置的权限**，因此其权限可能高于其他程序。
 
-因此，想要成功入侵 macOS 计算机的攻击者需要**提升其 TCC 权限**（或者根据需要**绕过 SIP**）。
+因此，想要成功攻陷 macOS 设备的攻击者需要**提升其 TCC 权限**（或者根据需要，甚至**绕过 SIP**）。
 
-这些权限通常以应用签署时附带的**entitlements** 形式授予；应用也可能请求某些访问权限，并在**用户批准这些权限**后将其记录在 **TCC 数据库**中。进程获取这些权限的另一种方式是成为拥有这些**权限**的进程的**子进程**，因为这些权限通常会被**继承**。<sup>[[5]](#references)</sup>
+这些权限通常通过代码签名**授权项**授予，或通过用户批准的访问权限记录在**TCC 数据库**中。根据防护机制和执行链的不同，某些权限也可能从父进程继承。<sup>[[5]](#references)</sup>
 
-请参考以下链接，了解在 [**TCC 中提升权限**](macos-security-protections/macos-tcc/index.html#tcc-privesc-and-bypasses)、[**绕过 TCC**](macos-security-protections/macos-tcc/macos-tcc-bypasses/index.html) 以及过去[**绕过 SIP 的方法**](macos-security-protections/macos-sip.md#sip-bypasses)。
+请参阅以下链接，了解如何[**提升 TCC 权限**](macos-security-protections/macos-tcc/index.html#tcc-privesc-and-bypasses)、[**绕过 TCC**](macos-security-protections/macos-tcc/macos-tcc-bypasses/index.html)，以及 了解过去[**如何绕过 SIP**](macos-security-protections/macos-sip.md#sip-bypasses)。
 
-## macOS 传统权限提升
+## <span class="translation-source-anchor" id="macos-traditional-privilege-escalation"></span>macOS 传统权限提升
 
-当然，从 red team 的角度来看，你也应当关注如何提升到 root。以下文章提供了一些提示：
+从红队的角度来看，提升至 root 权限是另一项重要目标。以下页面介绍了常见方法：
 
 
 {{#ref}}
 macos-privilege-escalation.md
 {{#endref}}
 
-## macOS 合规性
+## <span class="translation-source-anchor" id="macos-compliance"></span>macOS 合规性
 
 - [https://github.com/usnistgov/macos_security](https://github.com/usnistgov/macos_security)
 
-## 参考资料
+## <span class="translation-source-anchor" id="references"></span>参考资料
 
-- [1] [OS X Incident Response: Scripting and Analysis](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
-- [2] [The Art of Mac Malware, Vol. 1 — Analysis (Patrick Wardle)](https://taomm.org/vol1/analysis.html)
-- [3] [NicolasGrimonpont/Cheatsheet — macOS/Linux/Windows commands & security tools cheatsheet](https://github.com/NicolasGrimonpont/Cheatsheet)
-- [4] [SentinelOne — macOS Security Resource](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
-- [5] [2022 - macOS local security: escaping the sandbox and bypassing TCC (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
+- [1] [OS X 事件响应：脚本编写与分析](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
+- [2] [《Mac 恶意软件艺术》第 1 卷——分析](https://taomm.org/)
+- [3] [NicolasGrimonpont/Cheatsheet - macOS/Linux/Windows 命令和安全工具](https://github.com/NicolasGrimonpont/Cheatsheet)
+- [4] [SentinelOne - macOS 安全资源](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
+- [5] [2022 - macOS 本地安全：逃离沙盒并绕过 TCC（YouTube）](https://www.youtube.com/watch?v=vMGiplQtjTY)
 
 {{#include ../../banners/hacktricks-training.md}}

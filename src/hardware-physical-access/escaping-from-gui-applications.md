@@ -1,60 +1,60 @@
-# 从 KIOSKs 中逃逸
+# <span class="translation-source-anchor" id="escaping-from-kiosks"></span>逃离 KIOSK
 
 {{#include ../banners/hacktricks-training.md}}
 
 ---
 
-## 检查物理设备
+## <span class="translation-source-anchor" id="check-physical-device"></span>检查物理设备
 
-| 组件         | 操作                                                               |
+| 组件    | 操作                                                             |
 | ------------ | ------------------------------------------------------------------ |
-| 电源按钮     | 关闭并重新打开设备可能会显示启动屏幕                               |
-| 电源线       | 检查短暂断电时设备是否会重新启动                                   |
-| USB 端口     | 连接物理键盘以使用更多快捷键                                      |
-| Ethernet     | Network scan 或 sniffing 可能会启用进一步的 exploitation           |
+| 电源按钮 | 关闭设备再重新启动，可能会显示启动屏幕    |
+| 电源线  | 检查短暂断电后设备是否会重启 |
+| USB 端口    | 连接具有更多快捷键的实体键盘                      |
+| 以太网     | 网络扫描或嗅探可能有助于进一步利用漏洞           |
 
-## 检查 GUI 应用程序中的可能操作
+## <span class="translation-source-anchor" id="check-for-possible-actions-inside-the-gui-application"></span>检查 GUI 应用程序中是否有可执行的操作
 
-**Common Dialogs** 是指**保存文件**、**打开文件**、选择字体、颜色等选项。它们中的大多数都会**提供完整的 Explorer 功能**。这意味着，如果你可以访问以下选项，就能够访问 Explorer 功能：
+**常见对话框**是指**保存文件**、**打开文件**、选择字体、颜色等选项。它们中的大多数都**提供完整的资源管理器功能**。这意味着，如果你能访问这些选项，就能够使用资源管理器的功能：
 
 - 关闭/另存为
 - 打开/打开方式
 - 打印
-- 导出/导入
+- Export/Import
 - 搜索
 - 扫描
 
 你应该检查是否可以：
 
 - 修改或创建新文件
-- 创建 symbolic links
+- 创建符号链接
 - 访问受限区域
-- 执行其他应用程序
+- 运行其他应用
 
-### Command Execution
+### <span class="translation-source-anchor" id="command-execution"></span>命令执行
 
-也许通过 **`Open with`** 选项\*\*可以打开/执行某种 shell。
+也许**使用 `Open with`选项**，你就能打开/执行某种 shell。
 
 #### Windows
 
-例如 _cmd.exe, command.com, Powershell/Powershell ISE, mmc.exe, at.exe, taskschd.msc..._ 在此查找更多可用于执行命令（并执行意外操作）的 binaries：[https://lolbas-project.github.io/](https://lolbas-project.github.io)
+例如 _cmd.exe、command.com、Powershell/Powershell ISE、mmc.exe、at.exe、taskschd.msc……_ 在此处查找更多可用于执行命令（并执行意外操作）的二进制文件：[https://lolbas-project.github.io/](https://lolbas-project.github.io)
 
 #### \*NIX \_\_
 
-_bash, sh, zsh..._ 更多内容见：[https://gtfobins.github.io/](https://gtfobins.github.io)
+_bash、sh、zsh……_ 更多内容：[https://gtfobins.github.io/](https://gtfobins.github.io)
 
 ## Windows
 
-### 绕过路径限制
+### <span class="translation-source-anchor" id="bypassing-path-restrictions"></span>绕过路径限制
 
-- **Environment variables**：有许多 environment variables 指向某个路径
-- **其他 protocols**：_about:, data:, ftp:, file:, mailto:, news:, res:, telnet:, view-source:_
-- **Symbolic links**
-- **Shortcuts**：CTRL+N（打开新会话）、CTRL+R（Execute Commands）、CTRL+SHIFT+ESC（Task Manager）、Windows+E（打开 Explorer）、CTRL-B、CTRL-I（Favourites）、CTRL-H（History）、CTRL-L、CTRL-O（File/Open Dialog）、CTRL-P（Print Dialog）、CTRL-S（Save As）
-- 隐藏的 Administrative menu：CTRL-ALT-F8、CTRL-ESC-F9
-- **Shell URIs**：_shell:Administrative Tools, shell:DocumentsLibrary, shell:Librariesshell:UserProfiles, shell:Personal, shell:SearchHomeFolder, shell:Systemshell:NetworkPlacesFolder, shell:SendTo, shell:UsersProfiles, shell:Common Administrative Tools, shell:MyComputerFolder, shell:InternetFolder_
-- **UNC paths**：用于连接共享文件夹的路径。你应该尝试连接本地机器的 C$（"\\\127.0.0.1\c$\Windows\System32"）
-- **更多 UNC paths：**
+- **环境变量**：许多环境变量都指向某个路径
+- **其他协议**：_about:, data:, ftp:, file:, mailto:, news:, res:, telnet:, view-source:_
+- **符号链接**
+- **快捷键**：CTRL+N（打开新会话）、CTRL+R（执行命令）、CTRL+SHIFT+ESC（任务管理器）、Windows+E（打开资源管理器）、CTRL-B、CTRL-I（收藏夹）、CTRL-H（历史记录）、CTRL-L、CTRL-O（文件/打开对话框）、CTRL-P（打印对话框）、CTRL-S（另存为）
+  - 隐藏的管理菜单：CTRL-ALT-F8、CTRL-ESC-F9
+- **Shell URI**：_shell:Administrative Tools, shell:DocumentsLibrary, shell:Librariesshell:UserProfiles, shell:Personal, shell:SearchHomeFolder, shell:Systemshell:NetworkPlacesFolder, shell:SendTo, shell:UsersProfiles, shell:Common Administrative Tools, shell:MyComputerFolder, shell:InternetFolder_
+- **UNC 路径**：用于连接共享文件夹的路径。你可以尝试连接本机的 C$（“\\\127.0.0.1\c$\Windows\System32”）
+  - **更多 UNC 路径：**
 
 | UNC                       | UNC            | UNC                  |
 | ------------------------- | -------------- | -------------------- |
@@ -68,83 +68,85 @@ _bash, sh, zsh..._ 更多内容见：[https://gtfobins.github.io/](https://gtfob
 | %TMP%                     | %USERDOMAIN%   | %USERNAME%           |
 | %USERPROFILE%             | %WINDIR%       |                      |
 
-### 受限桌面逃逸（Citrix/RDS/VDI）
+### <span class="translation-source-anchor" id="restricted-desktop-breakouts-citrixrdsvdi"></span>受限桌面突破（Citrix/RDS/VDI）
 
-- **Dialog-box pivoting**：将 *Open/Save/Print-to-file* 对话框作为精简版 Explorer 使用。在文件名字段中尝试 `*.*` / `*.exe`，右键单击文件夹选择 **Open in new window**，并使用 **Properties → Open file location** 扩展导航范围。<sup>[[1]](#references)</sup>
-- **从对话框创建 execution paths**：创建新文件并将其重命名为 `.CMD` 或 `.BAT`，或者创建一个指向 `%WINDIR%\System32`（或特定 binary，如 `%WINDIR%\System32\cmd.exe`）的 shortcut。
-- **Shell launch pivots**：如果可以浏览到 `cmd.exe`，尝试将任意文件**拖放**到其上以启动 prompt。如果可以访问 Task Manager（`CTRL+SHIFT+ESC`），则使用 **Run new task**。
-- **Task Scheduler bypass**：如果 interactive shells 被阻止但允许 scheduling，则创建一个运行 `cmd.exe` 的 task（GUI `taskschd.msc` 或 `schtasks.exe`）。
-- **Weak allowlists**：如果通过**文件名/扩展名**允许执行，则将 payload 重命名为允许的名称。如果通过**目录**允许执行，则将 payload 复制到允许的 program folder 中并在那里运行。
-- **查找可写入的 staging paths**：从 `%TEMP%` 开始，并使用 Sysinternals AccessChk 枚举可写入的文件夹。
+- **利用对话框切换路径**：将*打开/保存/打印到文件*对话框用作简易版资源管理器。在文件名字段中尝试 `*.*` / `*.exe`，右键单击文件夹并选择**在新窗口中打开**，然后使用**属性 → 打开文件位置**来扩展导航。<sup>[[1]](#references)</sup>
+- **从对话框创建执行路径**：新建文件并将其重命名为 `.CMD` 或 `.BAT`，或者创建指向 `%WINDIR%\System32`（或特定二进制文件，如 `%WINDIR%\System32\cmd.exe`）的快捷方式。
+- **Shell 启动切入点**：如果可以浏览到 `cmd.exe`，尝试将任意文件**拖放**到它上面以启动命令提示符。如果可以访问任务管理器（`CTRL+SHIFT+ESC`），则使用**运行新任务**。
+- **绕过任务计划程序**：如果交互式 Shell 被阻止，但允许任务计划，则创建一个任务来运行 `cmd.exe`（通过图形界面使用 `taskschd.msc` 或 `schtasks.exe`）。
+- **薄弱的允许列表**：如果执行权限按**文件名/扩展名**授予，请将有效载荷重命名为允许的名称。如果按**目录**授予权限，请将有效载荷复制到允许的程序文件夹中并在那里运行。
+- **查找可写入的暂存路径**：从 `%TEMP%` 开始，并使用 Sysinternals AccessChk 枚举可写入的文件夹。
+
 ```cmd
 echo %TEMP%
 accesschk.exe -uwdqs Users c:\
 accesschk.exe -uwdqs "Authenticated Users" c:\
 ```
-- **下一步**：如果你获得了 shell，请转向 Windows LPE checklist：
+
+- **下一步**：如果获得 Shell，则转到 Windows LPE 检查清单：
 {{#ref}}
 ../windows-hardening/checklist-windows-privilege-escalation.md
 {{#endref}}
 
-### 下载你的 Binaries
+### <span class="translation-source-anchor" id="download-your-binaries"></span>下载二进制文件
 
-Console: [https://sourceforge.net/projects/console/](https://sourceforge.net/projects/console/)\
-Explorer: [https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/](https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/)\
-Registry editor: [https://sourceforge.net/projects/uberregedit/](https://sourceforge.net/projects/uberregedit/)
+控制台：[https://sourceforge.net/projects/console/](https://sourceforge.net/projects/console/)\
+文件资源管理器：[https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/](https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/)\
+注册表编辑器：[https://sourceforge.net/projects/uberregedit/](https://sourceforge.net/projects/uberregedit/)
 
-### 从浏览器访问文件系统
+### <span class="translation-source-anchor" id="accessing-filesystem-from-the-browser"></span>通过浏览器访问文件系统
 
-| PATH                | PATH              | PATH               | PATH               |
+| PATH                | PATH              | PATH               | PATH                |
 | ------------------- | ----------------- | ------------------ | ------------------- |
-| File:/C:/windows    | File:/C:/windows/ | File:/C:/windows\\ | File:/C:\windows    |
-| File:/C:\windows\\  | File:/C:\windows/ | File://C:/windows  | File://C:/windows/  |
-| File://C:/windows\\ | File://C:\windows | File://C:\windows/ | File://C:\windows\\ |
+| File:/C:/windows    | File:/C:/windows/ | 文件:/C:/windows\\ | 文件:/C:\windows    |
+| 文件:/C:\windows\\  | 文件:/C:\windows/ | File://C:/windows  | File://C:/windows/  |
+| 文件://C:/windows\\ | 文件://C:\windows | 文件://C:\windows/ | 文件://C:\windows\\ |
 | C:/windows          | C:/windows/       | C:/windows\\       | C:\windows          |
 | C:\windows\\        | C:\windows/       | %WINDIR%           | %TMP%               |
 | %TEMP%              | %SYSTEMDRIVE%     | %SYSTEMROOT%       | %APPDATA%           |
 | %HOMEDRIVE%         | %HOMESHARE        |                    | <p><br></p>         |
 
-### 快捷键
+### <span class="translation-source-anchor" id="shortcuts"></span>快捷方式
 
-- Sticky Keys – 按 SHIFT 5 次
-- Mouse Keys – SHIFT+ALT+NUMLOCK
-- High Contrast – SHIFT+ALT+PRINTSCN
-- Toggle Keys – 按住 NUMLOCK 5 秒
-- Filter Keys – 按住右 SHIFT 12 秒
-- WINDOWS+F1 – Windows Search
+- 粘滞键 – 按 SHIFT 5 次
+- 鼠标键 – SHIFT+ALT+NUMLOCK
+- 高对比度 – SHIFT+ALT+PRINTSCN
+- 切换键 – 按住 NUMLOCK 5 秒
+- 筛选键 – 按住右侧 SHIFT 12 秒
+- WINDOWS+F1 – Windows 搜索
 - WINDOWS+D – 显示桌面
-- WINDOWS+E – 启动 Windows Explorer
-- WINDOWS+R – Run
-- WINDOWS+U – Ease of Access Centre
-- WINDOWS+F – Search
-- SHIFT+F10 – Context Menu
-- CTRL+SHIFT+ESC – Task Manager
-- CTRL+ALT+DEL – 较新 Windows 版本中的启动画面
-- F1 – Help F3 – Search
-- F6 – Address Bar
-- F11 – 在 Internet Explorer 中切换全屏
-- CTRL+H – Internet Explorer History
-- CTRL+T – Internet Explorer – New Tab
-- CTRL+N – Internet Explorer – New Page
-- CTRL+O – Open File
-- CTRL+S – Save CTRL+N – New RDP / Citrix
+- WINDOWS+E – 启动 Windows 资源管理器
+- WINDOWS+R – 运行
+- WINDOWS+U – 轻松使用中心
+- WINDOWS+F – 搜索
+- SHIFT+F10 – 上下文菜单
+- CTRL+SHIFT+ESC – 任务管理器
+- CTRL+ALT+DEL – 较新版本 Windows 中的启动画面
+- F1 – 帮助 F3 – 搜索
+- F6 – 地址栏
+- F11 – 在 Internet Explorer 中切换全屏模式
+- CTRL+H – Internet Explorer 历史记录
+- CTRL+T – Internet Explorer – 新建选项卡
+- CTRL+N – Internet Explorer – 新建页面
+- CTRL+O – 打开文件
+- CTRL+S – 保存；CTRL+N – 新建 RDP / Citrix
 
-### 滑动手势
+### <span class="translation-source-anchor" id="swipes"></span>滑动手势
 
-- 从左侧向右滑动，以查看所有已打开的 Windows，同时最小化 KIOSK app 并直接访问整个 OS；
-- 从右侧向左滑动，以打开 Action Center，同时最小化 KIOSK app 并直接访问整个 OS；
-- 从顶部边缘向下滑动，使以全屏模式打开的 app 显示标题栏；
-- 从底部向上滑动，在全屏 app 中显示任务栏。
+- 从左侧向右滑动，可查看所有打开的 Windows 窗口，同时最小化 KIOSK 应用并直接访问整个操作系统；
+- 从右侧向左滑动，可打开操作中心，同时最小化 KIOSK 应用并直接访问整个操作系统；
+- 从顶部边缘向内滑动，可显示全屏模式下打开的应用的标题栏；
+- 在全屏应用中从底部向上滑动，可显示任务栏。
 
-### Internet Explorer 技巧
+### <span class="translation-source-anchor" id="internet-explorer-tricks"></span>Internet Explorer 技巧
 
-#### “Image Toolbar”
+#### <span class="translation-source-anchor" id="image-toolbar"></span>“图像工具栏”
 
-这是点击图像后出现在其左上方的工具栏。你可以 Save、Print、Mailto，或在 Explorer 中打开 “My Pictures”。Kiosk 必须使用 Internet Explorer。
+单击图像时，其左上方会出现一个工具栏。您可以保存、打印、通过邮件发送，或在资源管理器中打开“我的图片”。Kiosk 必须使用 Internet Explorer。
 
-#### Shell Protocol
+#### <span class="translation-source-anchor" id="shell-protocol"></span>Shell 协议
 
-输入以下 URLs 以获得 Explorer 视图：
+输入以下 URL，可打开资源管理器视图：
 
 - `shell:Administrative Tools`
 - `shell:DocumentsLibrary`
@@ -163,138 +165,138 @@ Registry editor: [https://sourceforge.net/projects/uberregedit/](https://sourcef
 - `Shell:System`
 - `Shell:ControlPanelFolder`
 - `Shell:Windows`
-- `shell:::{21EC2020-3AEA-1069-A2DD-08002B30309D}` --> Control Panel
-- `shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}` --> My Computer
-- `shell:::{{208D2C60-3AEA-1069-A2D7-08002B30309D}}` --> My Network Places
+- `shell:::{21EC2020-3AEA-1069-A2DD-08002B30309D}` --> 控制面板
+- `shell:::{20D04FE0-3AEA-1069-A2D8-08002B30309D}` --> 我的电脑
+- `shell:::{{208D2C60-3AEA-1069-A2D7-08002B30309D}}` --> 网上邻居
 - `shell:::{871C5380-42A0-1069-A2EA-08002B30309D}` --> Internet Explorer
 
-### 显示文件扩展名
+### <span class="translation-source-anchor" id="show-file-extensions"></span>显示文件扩展名
 
-查看此页面以了解更多信息：[https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)<sup>[[7]](#references)</sup>
+查看此页面了解更多信息：[https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)<sup>[[7]](#references)</sup>
 
-## 浏览器技巧
+## <span class="translation-source-anchor" id="browsers-tricks"></span>浏览器技巧
 
-Backup iKat versions:
+备份 iKat 版本：
 
 [http://swin.es/k/](http://swin.es/k/)\
 [http://www.ikat.kronicd.net/](http://www.ikat.kronicd.net)
 
-使用 JavaScript 创建 common dialog 并访问 file explorer：`document.write('<input/type=file>')`<sup>[[2]](#references)</sup>\
-Source: https://medium.com/@Rend\_/give-me-a-browser-ill-give-you-a-shell-de19811defa0
+使用 JavaScript 创建通用对话框并访问文件浏览器：`document.write('<input/type=file>')`<sup>[[2]](#references)</sup>\
+来源：https://medium.com/@Rend\_/give-me-a-browser-ill-give-you-a-shell-de19811defa0
 
 ## iPad
 
-### 手势和按钮
+### <span class="translation-source-anchor" id="gestures-and-bottoms"></span>手势和底部操作
 
-- 用四（或五）根手指向上滑动 / 双击 Home button：查看 multitask view 并切换 App
-- 用四或五根手指向左或向右滑动：切换到下一个/上一个 App
-- 用五根手指捏合屏幕 / 触摸 Home button / 用 1 根手指从屏幕底部快速向上滑动：访问 Home
-- 用 1 根手指从屏幕底部向上滑动 1-2 英寸（缓慢）：显示 dock
-- 用 1 根手指从显示屏顶部向下滑动：查看 notifications
-- 用 1 根手指从屏幕右上角向下滑动：查看 iPad Pro 的 control centre
-- 用 1 根手指从屏幕左侧向右滑动 1-2 英寸：查看 Today view
-- 用 1 根手指从屏幕中央快速向右或向左滑动：切换到下一个/上一个 App
-- 按住 iPad 右上角的 On/**Off**/Sleep button + 将 Slide to **power off** 滑块一直向右移动：关机
-- 按住 iPad 右上角的 On/**Off**/Sleep button 和 Home button 几秒：强制硬关机
-- 快速按下 iPad 右上角的 On/**Off**/Sleep button 和 Home button：截取屏幕截图，截图会出现在显示屏左下角。需要同时短暂按下两个按钮；如果按住几秒，则会执行硬关机。<sup>[[3]](#references)</sup>
+- 用四指（或五指）向上轻扫 / 连按两次主屏幕按钮：查看多任务视图并切换 App
+- 用四指或五指向左或向右轻扫：切换到下一个/上一个 App
+- 用五指捏合屏幕 / 按下主屏幕按钮 / 用一根手指从屏幕底部快速向上轻扫：返回主屏幕
+- 用一根手指从屏幕底部缓慢向上轻扫约 1–2 英寸：Dock 将会出现
+- 用一根手指从屏幕顶部向下轻扫：查看通知
+- 用一根手指从屏幕右上角向下轻扫：查看 iPad Pro 的控制中心
+- 用一根手指从屏幕左侧向右轻扫约 1–2 英寸：查看“今日”视图
+- 用一根手指从屏幕中央快速向左或向右轻扫：切换到下一个/上一个 App
+- 按住 **iPad +** 右上角的开机/**关机**/睡眠按钮，将“滑动来**关机**”滑块一直向右滑动：关闭电源
+- 按住位于 iPad 右上角的开机/**关机**/睡眠按钮和 **iPad 与主屏幕按钮几秒钟**：强制关机
+- 快速按下 iPad 右上角的开机/**关机**/睡眠按钮和**iPad 与主屏幕按钮**：截取屏幕快照，快照会显示在屏幕左下角。非常短暂地同时按下这两个按钮；如果按住几秒钟，就会强制关机。<sup>[[3]](#references)</sup>
 
-### 快捷键
+### <span class="translation-source-anchor" id="shortcuts-1"></span>快捷键
 
-你应当准备一个 iPad keyboard 或 USB keyboard adaptor。这里只列出可能有助于逃离 app 的快捷键。<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
+你需要有 iPad 键盘或 USB 键盘适配器。此处只列出有助于退出应用程序的快捷键。<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-| Key | Name         |
+| 按键 | 名称         |
 | --- | ------------ |
-| ⌘   | Command      |
-| ⌥   | Option (Alt) |
+| ⌘   | 命令      |
+| ⌥   | Option（Alt） |
 | ⇧   | Shift        |
-| ↩   | Return       |
-| ⇥   | Tab          |
-| ^   | Control      |
-| ←   | Left Arrow   |
-| →   | Right Arrow  |
-| ↑   | Up Arrow     |
-| ↓   | Down Arrow   |
+| ↩   | 回车       |
+| ⇥   | Tab 键          |
+| ^   | Control 键      |
+| ←   | 左箭头   |
+| →   | 右箭头  |
+| ↑   | 上箭头     |
+| ↓   | 下箭头   |
 
-#### 系统快捷键
+#### <span class="translation-source-anchor" id="system-shortcuts"></span>系统快捷键
 
-这些快捷键用于视觉设置和声音设置，具体取决于 iPad 的使用方式。
+这些快捷键用于调整视觉设置和声音设置，具体取决于 iPad 的使用情况。
 
-| Shortcut | Action                                                                         |
+| 快捷键 | 操作                                                                         |
 | -------- | ------------------------------------------------------------------------------ |
 | F1       | 调暗屏幕                                                                    |
 | F2       | 调亮屏幕                                                                |
 | F7       | 上一首歌曲                                                                  |
-| F8       | 播放/暂停                                                                     |
+| F8       | Play/pause                                                                     |
 | F9       | 跳过歌曲                                                                      |
 | F10      | 静音                                                                           |
 | F11      | 降低音量                                                                |
-| F12      | 增大音量                                                                |
-| ⌘ Space  | 显示可用语言列表；再次点击空格键以选择语言。 |
+| F12      | 调高音量                                                                |
+| ⌘ 空格键  | 显示可用语言列表；若要选择一种语言，请再次按下空格键。 |
 
-#### iPad 导航
+#### <span class="translation-source-anchor" id="ipad-navigation"></span>iPad 导航
 
-| Shortcut                                           | Action                                                  |
+| 快捷键                                           | 操作                                                  |
 | -------------------------------------------------- | ------------------------------------------------------- |
-| ⌘H                                                 | 转到 Home                                              |
-| ⌘⇧H (Command-Shift-H)                              | 转到 Home                                              |
-| ⌘ (Space)                                          | 打开 Spotlight                                          |
-| ⌘⇥ (Command-Tab)                                   | 列出最近使用的十个 app                                 |
-| ⌘\~                                                | 转到上一个 App                                       |
-| ⌘⇧3 (Command-Shift-3)                              | 截图（悬浮在左下角，可保存或操作） |
-| ⌘⇧4                                                | 截图并在 editor 中打开                    |
-| 按住 ⌘                                   | 列出该 App 可用的快捷键                 |
-| ⌘⌥D (Command-Option/Alt-D)                         | 调出 dock                                      |
-| ^⌥H (Control-Option-H)                             | Home button                                             |
-| ^⌥H H (Control-Option-H-H)                         | 显示 multitask bar                                      |
-| ^⌥I (Control-Option-i)                             | Item chooser                                            |
-| Escape                                             | Back button                                             |
-| → (Right arrow)                                    | 下一个项目                                               |
-| ← (Left arrow)                                     | 上一个项目                                           |
-| ↑↓ (Up arrow, Down arrow)                          | 同时点击选中的项目                        |
-| ⌥ ↓ (Option-Down arrow)                            | 向下滚动                                             |
-| ⌥↑ (Option-Up arrow)                               | 向上滚动                                               |
-| ⌥← or ⌥→ (Option-Left arrow or Option-Right arrow) | 向左或向右滚动                                    |
-| ^⌥S (Control-Option-S)                             | 开启或关闭 VoiceOver speech                         |
-| ⌘⇧⇥ (Command-Shift-Tab)                            | 切换到上一个 app                              |
-| ⌘⇥ (Command-Tab)                                   | 切换回原始 app                         |
-| ←+→, then Option + ← or Option+→                   | 在 Dock 中导航                                   |
+| ⌘H                                                 | 前往主屏幕                                              |
+| ⌘⇧H（Command-Shift-H）                              | 前往主屏幕                                              |
+| ⌘（空格键）                                          | 打开 Spotlight                                          |
+| ⌘⇥（Command-Tab）                                   | 列出最近使用的十个 App                                 |
+| ⌘\~                                                | 切换到上一个 App                                       |
+| ⌘⇧3（Command-Shift-3）                              | 截屏（会显示在左下角，可保存或进行其他操作） |
+| ⌘⇧4                                                | 截屏并在编辑器中打开                    |
+| 按住 ⌘                                   | 列出此 App 可用的快捷键                 |
+| ⌘⌥D（Command-Option/Alt-D）                         | 调出程序坞                                      |
+| ^⌥H（Control-Option-H）                             | 主屏幕按钮                                             |
+| ^⌥H H（Control-Option-H-H）                         | 显示多任务栏                                      |
+| ^⌥I（Control-Option-i）                             | 项目选择器                                            |
+| 退出                                             | 返回按钮                                             |
+| → (右箭头)                                    | 下一个项目                                               |
+| ← (左箭头)                                     | 上一个项目                                           |
+| ↑↓ (上箭头、下箭头)                          | 同时轻点所选项目                        |
+| ⌥ ↓ (Option-下箭头)                            | 向下滚动                                             |
+| ⌥↑ (Option-上箭头)                               | 向上滚动                                               |
+| ⌥← or ⌥→ (Option-左箭头 or Option-右箭头) | 向左或向右滚动                                    |
+| ^⌥S（Control-Option-S）                             | 打开或关闭 VoiceOver 语音                         |
+| ⌘⇧⇥（命令-上档-制表）                            | 切换到上一个 App                              |
+| ⌘⇥（Command-Tab）                                   | 切换回原来的 App                         |
+| ←+→，然后按 Option + ← 或 Option+→                   | 在程序坞中导航                                   |
 
-#### Safari 快捷键
+#### <span class="translation-source-anchor" id="safari-shortcuts"></span>Safari 快捷键
 
-| Shortcut                | Action                                           |
+| 快捷键                | 操作                                           |
 | ----------------------- | ------------------------------------------------ |
-| ⌘L (Command-L)          | 打开 Location                                    |
+| ⌘L（Command-L）          | 打开位置                                    |
 | ⌘T                      | 打开新标签页                                   |
 | ⌘W                      | 关闭当前标签页                            |
 | ⌘R                      | 刷新当前标签页                          |
 | ⌘.                      | 停止加载当前标签页                     |
 | ^⇥                      | 切换到下一个标签页                           |
-| ^⇧⇥ (Control-Shift-Tab) | 移动到上一个标签页                         |
-| ⌘L                      | 选择文本输入/URL 字段进行修改     |
-| ⌘⇧T (Command-Shift-T)   | 打开最近关闭的标签页（可多次使用） |
-| ⌘\[                     | 在浏览历史中后退一页      |
-| ⌘]                      | 在浏览历史中前进一页   |
-| ⌘⇧R                     | 激活 Reader Mode                             |
+| ^⇧⇥（Control-Shift-Tab） | 切换到上一个标签页                         |
+| ⌘L                      | 选中文本输入框/URL 栏以进行修改     |
+| ⌘⇧T（Command-Shift-T）   | 重新打开上次关闭的标签页（可多次使用） |
+| ⌘\[                     | 在浏览历史记录中后退一页      |
+| ⌘]                      | 在浏览历史记录中前进一页   |
+| ⌘⇧R                     | 启用阅读器模式                             |
 
-#### Mail 快捷键
+#### <span class="translation-source-anchor" id="mail-shortcuts"></span>邮件快捷键
 
-| Shortcut                   | Action                       |
+| 快捷键                   | 操作                       |
 | -------------------------- | ---------------------------- |
-| ⌘L                         | 打开 Location                |
+| ⌘L                         | 打开位置                |
 | ⌘T                         | 打开新标签页               |
-| ⌘W                         | 关闭当前标签页               |
-| ⌘R                         | 刷新当前标签页               |
+| ⌘W                         | 关闭当前标签页        |
+| ⌘R                         | 刷新当前标签页      |
 | ⌘.                         | 停止加载当前标签页 |
-| ⌘⌥F (Command-Option/Alt-F) | 在 mailbox 中搜索       |
+| ⌘⌥F（Command-Option/Alt-F） | 在邮箱中搜索       |
 
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
-- [1] [Breaking Out of Citrix and other Restricted Desktop Environments](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
-- [2] [Give me a browser, I'll give you a shell](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)
-- [3] [6 only-for-iPad gestures you need to know](https://www.macworld.com/article/2975857/6-only-for-ipad-gestures-you-need-to-know.html)
-- [4] [iPad shortcuts guide](https://www.tomsguide.com/us/ipad-shortcuts,news-18205.html)
-- [5] [Best iPad Keyboard Shortcuts](https://thesweetsetup.com/best-ipad-keyboard-shortcuts/)
-- [6] [iPad Keyboard Shortcuts](http://www.iphonehacks.com/2018/03/ipad-keyboard-shortcuts.html)
-- [7] [howtohaven.com - Show File Extensions In Windows Explorer](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)
+- [1] [突破 Citrix 和其他受限桌面环境](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
+- [2] [给我一个浏览器，我就给你一个 shell](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)
+- [3] [你需要了解的 6 个 iPad 专属手势](https://www.macworld.com/article/2975857/6-only-for-ipad-gestures-you-need-to-know.html)
+- [4] [iPad 快捷键指南](https://www.tomsguide.com/us/ipad-shortcuts,news-18205.html)
+- [5] [最佳 iPad 键盘快捷键](https://thesweetsetup.com/best-ipad-keyboard-shortcuts/)
+- [6] [iPad 键盘快捷键](http://www.iphonehacks.com/2018/03/ipad-keyboard-shortcuts.html)
+- [7] [howtohaven.com - 在 Windows 资源管理器中显示文件扩展名](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)
 
 {{#include ../banners/hacktricks-training.md}}

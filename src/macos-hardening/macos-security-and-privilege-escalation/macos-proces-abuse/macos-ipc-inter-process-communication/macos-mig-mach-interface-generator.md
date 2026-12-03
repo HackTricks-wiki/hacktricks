@@ -1,31 +1,31 @@
-# macOS MIG - Mach Interface Generator
+# <span class="translation-source-anchor" id="macos-mig---mach-interface-generator"></span>macOS MIG - Mach 接口生成器
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## 基本信息
+## <span class="translation-source-anchor" id="basic-information"></span>基本信息
 
-MIG 的创建是为了**简化 Mach IPC** 代码的创建过程。它基本上会根据给定的定义，**生成服务器端和客户端通信所需的代码**。即使生成的代码不够美观，开发者只需导入它，代码就会比以前简单得多。<sup>[[1]](#references)</sup>
+MIG 的创建是为了**简化 Mach IPC**代码的创建过程。它基本上会根据给定的定义，**生成所需代码**，让服务器和客户端能够通信。即使生成的代码并不美观，开发者只需导入这些代码，自己的代码就会比之前简洁得多。<sup>[[1]](#references)</sup>
 
-定义使用 Interface Definition Language (IDL) 编写，扩展名为 `.defs`。
+定义使用接口定义语言（IDL）编写，并采用 `.defs` 扩展名。
 
-这些定义包含 5 个部分：
+这些定义分为 5 个部分：
 
-- **子系统声明**：使用 subsystem 关键字指定**名称**和 **id**。如果服务器应在内核中运行，也可以将其标记为 **`KernelServer`**。<sup>[[4]](#references)</sup>
-- **包含和导入**：MIG 使用 C 预处理器，因此可以使用导入。此外，还可以使用 `uimport` 和 `simport`，分别用于生成用户端或服务器端代码。
-- **类型声明**：可以定义数据类型，不过通常会导入 `mach_types.defs` 和 `std_types.defs`。对于自定义类型，可以使用以下一些语法：
-  - \[i`n/out]tran`：需要对传入或传出消息进行转换的函数
+- **子系统声明**：使用 subsystem 关键字来指定**名称**和**编号**。如果服务器应在内核中运行，也可以将其标记为 **`KernelServer`**。<sup>[[4]](#references)</sup>
+- **包含和导入**：MIG 使用 C 预处理器，因此可以使用导入。此外，还可以使用 `uimport` 和 `simport` 来导入用户端或服务器端生成的代码。
+- **类型声明**：虽然可以定义数据类型，但通常会导入 `mach_types.defs` 和 `std_types.defs`。自定义类型可以使用以下语法：
+  - \[`n/out]tran`：将传入消息转换，或将传出消息转换的函数
   - `c[user/server]type`：映射到另一种 C 类型。
   - `destructor`：释放该类型时调用此函数。
-- **操作**：这些是 RPC 方法的定义。共有 5 种不同类型：
+- **操作**：这些是 RPC 方法的定义，共有 5 种类型：
   - `routine`：需要回复
   - `simpleroutine`：不需要回复
   - `procedure`：需要回复
   - `simpleprocedure`：不需要回复
   - `function`：需要回复
 
-### 示例
+### <span class="translation-source-anchor" id="example"></span>示例
 
-创建一个定义文件，本例中包含一个非常简单的函数：
+创建一个定义文件，在此例中使用一个非常简单的函数：
 
 ```cpp:myipc.defs
 subsystem myipc 500; // Arbitrary name and id
@@ -42,7 +42,7 @@ simpleroutine Subtract(
     n2          :  uint32_t);
 ```
 
-请注意，第一个 **参数是要绑定的端口**，MIG 会 **自动处理回复端口**（除非在客户端代码中调用 `mig_get_reply_port()`）。此外，**操作 ID** 将从指定的子系统 ID 开始按顺序递增（因此，如果某个操作已弃用，就将其删除并使用 `skip`，以继续使用其 ID）。
+请注意，第一个**参数是要绑定的端口**，而 MIG 会**自动处理回复端口**（除非在客户端代码中调用 `mig_get_reply_port()`）。此外，**操作的 ID**将从指定的子系统 ID 开始**依次递增**（因此，如果某个操作已弃用，就删除它并使用 `skip`，以保留其 ID）。
 
 现在使用 MIG 生成服务器端和客户端代码，使它们能够相互通信并调用 Subtract 函数：
 
@@ -50,13 +50,13 @@ simpleroutine Subtract(
 mig -header myipcUser.h -sheader myipcServer.h myipc.defs
 ```
 
-当前目录中将创建几个新文件。
+当前目录中会创建几个新文件。
 
 > [!TIP]
 > 你可以在系统中找到一个更复杂的示例：`mdfind mach_port.defs`\
-> 也可以在与文件相同的文件夹中编译它：`mig -DLIBSYSCALL_INTERFACE mach_ports.defs`<sup>[[2]](#references)</sup>
+> 你也可以在文件所在的同一文件夹中使用以下命令编译它：`mig -DLIBSYSCALL_INTERFACE mach_ports.defs`<sup>[[2]](#references)</sup>
 
-在文件 **`myipcServer.c`** 和 **`myipcServer.h`** 中，可以找到结构体 **`SERVERPREFmyipc_subsystem`** 的声明和定义。它基本上定义了根据收到的消息 ID 要调用的函数（我们指定的起始编号是 500）：
+在文件 **`myipcServer.c`** 和 **`myipcServer.h`** 中，可以找到结构体 **`SERVERPREFmyipc_subsystem`** 的声明和定义。该结构体基本上定义了根据收到的消息 ID 要调用的函数（我们指定的起始编号为 500）：
 
 {{#tabs}}
 {{#tab name="myipcServer.c"}}
@@ -97,7 +97,7 @@ extern const struct SERVERPREFmyipc_subsystem {
 {{#endtab}}
 {{#endtabs}}
 
-根据前面的 struct，函数 **`myipc_server_routine`** 会获取 **message ID** 并返回要调用的相应函数：
+根据前面的结构体，函数 **`myipc_server_routine`** 会获取**消息 ID**并返回要调用的相应函数：
 
 ```c
 mig_external mig_routine_t myipc_server_routine
@@ -114,11 +114,11 @@ mig_external mig_routine_t myipc_server_routine
 }
 ```
 
-在这个示例中，我们只在定义中定义了 1 个函数；但如果定义了更多函数，它们会位于 **`SERVERPREFmyipc_subsystem`** 数组中，第一个函数会被分配 ID **500**，第二个函数会被分配 ID **501**……
+本例中，我们只在定义中定义了 1 个函数；但如果定义了更多函数，它们就会位于 **`SERVERPREFmyipc_subsystem`** 数组中，第一个函数会被分配到 ID **500**，第二个函数分配到 ID **501**……
 
-如果该函数预期会发送 **reply**，那么函数 `mig_internal kern_return_t __MIG_check__Reply__<name>` 也会存在。
+如果函数需要发送**回复**，也会存在函数 `mig_internal kern_return_t __MIG_check__Reply__<name>`。
 
-实际上，可以在 **`myipcServer.h`** 中的结构体 **`subsystem_to_name_map_myipc`**（其他文件中的 **`subsystem*to_name_map*\***）里识别这种对应关系：
+实际上，可以在 **`myipcServer.h`** 中的结构体 **`subsystem_to_name_map_myipc`** 里看到这种对应关系（其他文件中为 **`subsystem*to_name_map*\***`**）：
 
 ```c
 #ifndef subsystem_to_name_map_myipc
@@ -127,7 +127,7 @@ mig_external mig_routine_t myipc_server_routine
 #endif
 ```
 
-最后，要让服务器正常工作，另一个重要函数是 **`myipc_server`**，它会实际**调用**与收到的 id 对应的函数：<sup>[[3]](#references)</sup>
+最后，另一个使服务器正常工作的关键函数是 **`myipc_server`**，它会实际**调用函数**来处理收到的 ID：<sup>[[3]](#references)</sup>
 
 <pre class="language-c"><code class="lang-c">mig_external boolean_t myipc_server
 	(mach_msg_header_t *InHeadP, mach_msg_header_t *OutHeadP)
@@ -161,9 +161,9 @@ mig_external mig_routine_t myipc_server_routine
 }
 </code></pre>
 
-请查看前面标出的、根据 ID 访问要调用函数的代码行。
+查看前面突出显示的代码行，了解如何通过 ID 访问要调用的函数。
 
-以下是创建简单 **服务器**和**客户端**的代码，客户端可以调用服务器中的 Subtract 函数：
+以下代码将创建一个简单的**服务器**和**客户端**，客户端可以调用服务器中的 Subtract 函数：
 
 {{#tabs}}
 {{#tab name="myipc_server.c"}}
@@ -231,37 +231,37 @@ int main() {
 {{#endtab}}
 {{#endtabs}}
 
-### The NDR_record
+### <span class="translation-source-anchor" id="the-ndr_record"></span>NDR_record
 
-NDR_record 由 `libsystem_kernel.dylib` 导出，它是一个 struct，可让 MIG **转换数据，使其不依赖于特定系统**。MIG 最初被设计为可在不同系统之间使用，而不只是同一台机器上的不同进程之间使用。
+NDR_record 由 `libsystem_kernel.dylib` 导出，它是一个结构体，可让 MIG**转换数据，使其与所用系统无关**。MIG 的设计初衷是用于不同系统之间的通信（而不仅仅是同一台机器上的通信）。
 
-这很有意思，因为如果在二进制文件的依赖项中找到 `_NDR_record`（`jtool2 -S <binary> | grep NDR` 或 `nm`），就说明该二进制文件是 MIG client 或 Server。
+这很有意思，因为如果在二进制文件的依赖项中发现 `_NDR_record`（`jtool2 -S <binary> | grep NDR` 或使用 `nm`），就意味着该二进制文件是 MIG 客户端或服务器。
 
-此外，**MIG servers** 在 `__DATA.__const` 中包含 dispatch table（在 macOS 内核中位于 `__CONST.__constdata`，在其他 *OS 内核中位于 `__DATA_CONST.__const`）。可以使用 **`jtool2`** 将其转储。
+此外，**MIG 服务器**会将分发表放在 `__DATA.__const` 中（在 macOS 内核中为 `__CONST.__constdata`，而在其他 \*OS 内核中为 `__DATA_CONST.__const`）。可以使用 **`jtool2`** 转储此表。
 
-而 **MIG clients** 会使用 `__NDR_record`，通过 `__mach_msg` 向 servers 发送消息。
+而 **MIG 客户端**会使用 `__NDR_record`，通过 `__mach_msg` 向服务器发送消息。
 
-## 二进制分析
+## <span class="translation-source-anchor" id="binary-analysis"></span>二进制分析
 
 ### jtool
 
-如今许多二进制文件都使用 MIG 来公开 mach ports，因此了解如何**识别是否使用了 MIG**，以及 **MIG 针对每个 message ID 执行的函数**，很有意思。
+如今，许多二进制文件都使用 MIG 来公开 Mach 端口，因此了解如何**识别是否使用了 MIG**，以及 MIG 针对每个消息 ID 执行的**函数**，很有意义。
 
-[**jtool2 / disarm**](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#disarm-old-jtool2) 可以解析 Mach-O 二进制文件中的 MIG 信息，显示 message ID 并识别要执行的函数：
+[**jtool2 / disarm**](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#disarm-old-jtool2) 可以从 Mach-O 二进制文件中解析 MIG 信息，指出消息 ID 并识别要执行的函数：
 
 ```bash
 jtool2 -d __DATA.__const myipc_server | grep MIG
 ```
 
-此外，MIG 函数是对实际调用函数的封装。因此，通过获取反汇编并搜索 `BL`，你或许能找到实际调用的函数：
+此外，MIG 函数是对实际被调用函数的封装。因此，通过获取反汇编并搜索 `BL`，你或许可以找到实际调用的函数：
 
 ```bash
 jtool2 -d __DATA.__const myipc_server | grep BL
 ```
 
-### 汇编
+### <span class="translation-source-anchor" id="assembly"></span>组装
 
-前面提到过，负责**根据收到的消息 ID 调用正确函数**的函数是 `myipc_server`。不过，你通常不会有二进制文件的符号（没有函数名），因此可以**看看它反编译后的样子**，因为它通常都非常相似（这个函数的代码与暴露的函数无关）：
+前面提到，负责**根据收到的消息 ID 调用正确函数**的函数是 `myipc_server`。不过，你通常无法获得二进制文件的符号（没有函数名），因此 **查看它反编译后的样子** 很有意思，因为它总是非常相似（此函数的代码独立于所公开的函数）：
 
 {{#tabs}}
 {{#tab name="myipc_server decompiled 1"}}
@@ -309,7 +309,7 @@ jtool2 -d __DATA.__const myipc_server | grep BL
 {{#endtab}}
 
 {{#tab name="myipc_server decompiled 2"}}
-这是使用不同免费版 Hopper 反编译出的同一个函数：
+这是在另一个 Hopper 免费版中反编译的同一函数：
 
 <pre class="language-c"><code class="lang-c">int _myipc_server(int arg0, int arg1) {
     r31 = r31 - 0x40;
@@ -385,7 +385,7 @@ jtool2 -d __DATA.__const myipc_server | grep BL
 {{#endtab}}
 {{#endtabs}}
 
-实际上，如果你转到函数 **`0x100004000`**，就会找到 **`routine_descriptor`** 结构体数组。结构体的第一个元素是实现该**函数**的**地址**，而这个**结构体占用 0x28 字节**，因此从第 0 字节开始，每隔 0x28 字节读取 8 个字节，就能得到将要调用的**函数地址**：
+实际上，如果转到函数 **`0x100004000`**，就会找到 **`routine_descriptor`** 结构体数组。结构体的第一个元素是实现该**函数**的**地址**，而**结构体占用 0x28 字节**，因此每隔 0x28 字节（从字节 0 开始）读取 8 个字节，就能得到将被调用的**函数地址**：
 
 <figure><img src="../../../../images/image (35).png" alt=""><figcaption></figcaption></figure>
 
@@ -393,11 +393,11 @@ jtool2 -d __DATA.__const myipc_server | grep BL
 
 可以[**使用这个 Hopper 脚本**](https://github.com/knightsc/hopper/blob/master/scripts/MIG%20Detect.py)提取这些数据。
 
-如需了解如何构建种子并对有状态的 MIG 消息序列进行 fuzz，请参阅 [Stateful Mach IPC fuzzing](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#stateful-mach-ipc-fuzzing)。
+如需了解如何为有状态 MIG 消息序列生成种子并进行模糊测试，请参阅[有状态 Mach IPC 模糊测试](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#stateful-mach-ipc-fuzzing)。
 
-### 调试
+### <span class="translation-source-anchor" id="debug"></span>调试
 
-MIG 生成的代码还会调用 `kernel_debug`，以记录操作的进入和退出情况。可以使用 **`trace`** 或 **`kdv`** 查看这些记录：`kdv all | grep MIG`
+MIG 生成的代码还会调用 `kernel_debug`，以记录操作进入和退出时的信息。可以使用 **`trace`** 或 **`kdv`** 查看这些日志：`kdv all | grep MIG`
 
 
 
