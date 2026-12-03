@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**Zana bora ya kutafuta njia za kupandisha haki za ndani katika Windows:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
+### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**Zana bora ya kutafuta njia za upandishaji wa ruhusa za ndani kwenye Windows:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
 
 Ukurasa huu unajumlisha mbinu za jumla za kupandisha haki katika Windows kutoka kwenye miongozo kadhaa ya msingi.<sup>[[1]](#references)[[3]](#references)[[6]](#references)[[7]](#references)[[8]](#references)[[11]](#references)</sup> Mtiririko wake wa vitendo wa kuorodhesha pia unatokana na warsha na orodha hakiki za jumuiya.<sup>[[4]](#references)[[9]](#references)[[10]](#references)</sup> Nyenzo za kihistoria kuhusu mashambulizi zinajumuisha wasilisho la DerbyCon kuhusu kupandisha haki katika Windows.<sup>[[5]](#references)</sup>
 
@@ -2452,7 +2452,7 @@ DeleteFileW(L"C:\\Config.Msi::$INDEX_ALLOCATION");
 > Ingawa unaita API ya kufuta *faili* , **inafuta folda yenyewe**.
 
 ### <span class="translation-source-anchor" id="from-folder-contents-delete-to-system-eop"></span>Kutoka Kufuta Yaliyomo kwenye Folda hadi SYSTEM EoP
-Vipi ikiwa primitive yako hairuhusu kufuta faili/folda zozote, lakini **inaruhusu kufuta *yaliyomo* kwenye folda inayodhibitiwa na mshambuliaji**?
+Je, ikiwa kipengele chako cha msingi hakikuruhusu kufuta faili/folda zozote kiholela, lakini **kinaruhusu kufuta maudhui ya folda inayodhibitiwa na mshambulizi**?
 
 1. Hatua ya 1: Sanidi folda na faili ya chambo
 - Unda: `C:\temp\folder1`
@@ -2612,7 +2612,7 @@ Ukifanikiwa **kuteka DLL** ambayo **inapakiwa** na **mchakato** unaoendeshwa kam
 [~~**Sherlock**~~](https://github.com/rasta-mouse/Sherlock) **~~**~~ -- Tafuta udhaifu unaojulikana wa kupandisha marupurupu (HAIPENDEKEZWI tena; badala yake tumia Watson)\
 [~~**WINspect**~~](https://github.com/A-mIn3/WINspect) -- Ukaguzi wa ndani **(Inahitaji haki za Msimamizi)**
 
-**Exe**
+**Inatekeleza**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- Tafuta udhaifu unaojulikana wa kupandisha marupurupu (inahitaji kutengenezwa kwa VisualStudio) ([**iliyokusanywa mapema**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
 [**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Huchunguza mfumo mwenyeji kutafuta usanidi usio sahihi (ni zaidi zana ya kukusanya taarifa kuliko ya kupandisha marupurupu) (inahitaji kutengenezwa) **(**[**iliyokusanywa mapema**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
@@ -2621,7 +2621,7 @@ Ukifanikiwa **kuteka DLL** ambayo **inapakiwa** na **mchakato** unaoendeshwa kam
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- Angalia usanidi usio sahihi (programu inayotekelezeka iliyokusanywa mapema kwenye GitHub). Haipendekezwi. Haifanyi kazi vizuri katika Win10.\
 [~~**Windows-Privesc-Check**~~](https://github.com/pentestmonkey/windows-privesc-check) -- Angalia usanidi usio sahihi unaowezekana (exe kutoka Python). Haipendekezwi. Haifanyi kazi vizuri katika Win10.
 
-**Bat**
+**Popo**
 
 [**winPEASbat** ](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)-- Zana iliyoundwa kwa kutegemea chapisho hili (haihitaji accesschk ili kufanya kazi ipasavyo, lakini inaweza kuitumia).
 
