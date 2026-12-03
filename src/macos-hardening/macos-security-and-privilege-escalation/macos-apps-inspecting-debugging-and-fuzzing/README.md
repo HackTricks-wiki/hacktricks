@@ -148,13 +148,13 @@ x64:
 
 ### Dynadump
 
-[**Dynadump**](https://github.com/DerekSelander/dynadump) es una herramienta para volcar las clases de los binarios de Objective-C. En GitHub se especifica que es para dylibs, pero también funciona con ejecutables.
+[**Dynadump**](https://github.com/DerekSelander/dynadump) è uno strumento per eseguire il class dump dei binari Objective-C. Su GitHub è indicato per le dylib, ma funziona anche con gli eseguibili.
 
 ```bash
 ./dynadump dump /path/to/bin
 ```
 
-En el momento de escribir esto, **actualmente es la herramienta que mejor funciona**.
+Al momento della stesura, questo è **attualmente lo strumento che funziona meglio**.
 
 #### <span class="translation-source-anchor" id="regular-tools"></span>Herramientas habituales
 
@@ -166,13 +166,13 @@ objdump --macho --objc-meta-data /path/to/bin
 
 #### class-dump
 
-[**class-dump**](https://github.com/nygard/class-dump/) es la herramienta original para generar declaraciones de las clases, categorías y protocolos en código con formato Objective-C.
+[**class-dump**](https://github.com/nygard/class-dump/) è lo strumento originale per generare dichiarazioni di classi, categorie e protocolli in codice formattato Objective-C.
 
-Es antigua y ya no se mantiene, por lo que probablemente no funcione correctamente.
+È obsoleto e non più mantenuto, quindi probabilmente non funzionerà correttamente.
 
 #### ICDump
 
-[**iCDump**](https://github.com/romainthomas/iCDump) es una herramienta moderna y multiplataforma para volcar clases de Objective-C. En comparación con las herramientas existentes, iCDump puede ejecutarse independientemente del ecosistema de Apple y ofrece enlaces de Python.
+[**iCDump**](https://github.com/romainthomas/iCDump) è uno strumento moderno e multipiattaforma per eseguire il class dump di Objective-C. Rispetto agli strumenti esistenti, iCDump può funzionare indipendentemente dall'ecosistema Apple ed espone binding Python.
 
 ```python
 import icdump
@@ -518,29 +518,29 @@ settings set target.x86-disassembly-flavor intel
 <table data-header-hidden>
 <thead><tr><th width="225"></th><th></th></tr></thead>
 <tbody>
-<tr><td><strong>(lldb) Command</strong></td><td><strong>Description</strong></td></tr>
-<tr><td><strong><code>run (r)</code></strong></td><td>Start execution, which will continue until a breakpoint is hit or the process terminates.</td></tr>
-<tr><td><strong><code>process launch --stop-at-entry</code></strong></td><td>Start execution and stop at the entry point.</td></tr>
-<tr><td><strong><code>continue (c)</code></strong></td><td>Continue execution of the debugged process.</td></tr>
-<tr><td><strong><code>nexti (n / ni)</code></strong></td><td>Execute the next instruction. This command skips over function calls.</td></tr>
-<tr><td><strong><code>stepi (s / si)</code></strong></td><td>Execute the next instruction. Unlike the <code>nexti</code> command, this command steps into function calls.</td></tr>
-<tr><td><strong><code>finish (f)</code></strong></td><td>Execute the remaining instructions in the current function (frame), return, and halt.</td></tr>
-<tr><td><strong><code>control + c</code></strong></td><td>Pause execution. If the process has been run (<code>r</code>) or continued (<code>c</code>), this causes it to halt wherever it is currently executing.</td></tr>
+<tr><td><strong>(lldb) Comando</strong></td><td><strong>Descrizione</strong></td></tr>
+<tr><td><strong><code>run (r)</code></strong></td><td>Avvia l'esecuzione, che continuerà fino al raggiungimento di un punto di interruzione o alla terminazione del processo.</td></tr>
+<tr><td><strong><code>process launch --stop-at-entry</code></strong></td><td>Avvia l'esecuzione e si ferma al punto di ingresso.</td></tr>
+<tr><td><strong><code>continue (c)</code></strong></td><td>Continua l'esecuzione del processo sottoposto a debug.</td></tr>
+<tr><td><strong><code>nexti (n / ni)</code></strong></td><td>Esegue l'istruzione successiva. Questo comando salta le chiamate di funzione.</td></tr>
+<tr><td><strong><code>stepi (s / si)</code></strong></td><td>Esegue l'istruzione successiva. A differenza del comando <code>nexti</code>, questo comando entra nelle chiamate di funzione.</td></tr>
+<tr><td><strong><code>finish (f)</code></strong></td><td>Esegue le istruzioni rimanenti nella funzione corrente (frame), ritorna e si arresta.</td></tr>
+<tr><td><strong><code>control + c</code></strong></td><td>Mette in pausa l'esecuzione. Se il processo è stato avviato (<code>r</code>) o ripreso (<code>c</code>), viene arrestato nel punto in cui si trova.</td></tr>
 <tr><td><strong><code>breakpoint (b)</code></strong></td><td>
-<p><code>b main</code> # Any function called main</p>
-<p><code>b &lt;binname&gt;`main</code> # Main function of the binary</p>
-<p><code>b set -n main --shlib &lt;lib_name&gt;</code> # Main function of the indicated binary</p>
-<p><code>breakpoint set -r '\[NSFileManager .*\]$'</code> # Any NSFileManager method</p>
+<p><code>b main</code> # Qualsiasi funzione chiamata main</p>
+<p><code>b &lt;binname&gt;`main</code> # Funzione principale del binario</p>
+<p><code>b set -n main --shlib &lt;lib_name&gt;</code> # Funzione principale del binario indicato binario</p>
+<p><code>breakpoint set -r '\[NSFileManager .*\]$'</code> # Qualsiasi metodo di NSFileManager</p>
 <p><code>breakpoint set -r '\[NSFileManager contentsOfDirectoryAtPath:.*\]$'</code></p>
-<p><code>break set -r . -s libobjc.A.dylib</code> # Break in all functions of that library</p>
+<p><code>break set -r . -s libobjc.A.dylib</code> # Interrompe l'esecuzione in tutte le funzioni di quella libreria</p>
 <p><code>b -a 0x0000000100004bd9</code></p>
-<p><code>br l</code> # Breakpoint list</p>
-<p><code>br e/dis &lt;num&gt;</code> # Enable/disable breakpoint</p>
+<p><code>br l</code> # Elenco dei punti di interruzione</p>
+<p><code>br e/dis &lt;num&gt;</code> # Abilita/disabilita il punto di interruzione</p>
 <p><code>breakpoint delete &lt;num&gt;</code></p>
 </td></tr>
 <tr><td><strong><code>help</code></strong></td><td>
-<p><code>help breakpoint</code> # Get help for the breakpoint command</p>
-<p><code>help memory write</code> # Get help for writing to memory</p>
+<p><code>help breakpoint</code> # Visualizza la guida per il comando dei punti di interruzione</p>
+<p><code>help memory write</code> # Visualizza la guida per la scrittura in memoria</p>
 </td></tr>
 <tr><td><strong><code>reg</code></strong></td><td>
 <p><code>reg read</code></p>
@@ -548,35 +548,35 @@ settings set target.x86-disassembly-flavor intel
 <p><code>reg read $rax --format &lt;<a href="https://lldb.llvm.org/use/variable.html#type-format">format</a>&gt;</code></p>
 <p><code>reg write $rip 0x100035cc0</code></p>
 </td></tr>
-<tr><td><strong><code>x/s &lt;register/memory address&gt;</code></strong></td><td>Display memory as a null-terminated string.</td></tr>
-<tr><td><strong><code>x/i &lt;register/memory address&gt;</code></strong></td><td>Display memory as an assembly instruction.</td></tr>
-<tr><td><strong><code>x/b &lt;register/memory address&gt;</code></strong></td><td>Display memory as a byte.</td></tr>
+<tr><td><strong><code>x/s &lt;register/memory address&gt;</code></strong></td><td>Visualizza la memoria come stringa con terminazione null.</td></tr>
+<tr><td><strong><code>x/i &lt;register/memory address&gt;</code></strong></td><td>Visualizza la memoria come istruzione assembly.</td></tr>
+<tr><td><strong><code>x/b &lt;register/memory address&gt;</code></strong></td><td>Visualizza la memoria come byte.</td></tr>
 <tr><td><strong><code>print object (po)</code></strong></td><td>
-<p>This prints the object referenced by the parameter.</p>
+<p>Stampa l’oggetto a cui fa riferimento il parametro.</p>
 <p><code>po $raw</code></p>
 <p><code>{</code></p>
 <p><code>dnsChanger = {</code></p>
 <p><code>"affiliate" = "";</code></p>
 <p><code>"blacklist_dns" = ();</code></p>
-<p>Most Apple Objective-C APIs or methods return objects and should therefore be displayed with the “print object” (<code>po</code>) command. If <code>po</code> does not produce meaningful output, use <code>x/b</code>.</p>
+<p>La maggior parte delle API o dei metodi Apple Objective-C restituisce oggetti e dovrebbe quindi essere visualizzata con il comando «print object» (<code>po</code>) Se <code>po</code> non produce risultati significativi, usa <code>x/b</code>.</p>
 </td></tr>
 <tr><td><strong><code>memory</code></strong></td><td>
 <code>memory read 0x000....</code><br>
 <code>memory read $x0+0xf2a</code><br>
-<code>memory write 0x100600000 -s 4 0x41414141</code> # Write AAAA at that address<br>
-<code>memory write -f s $rip+0x11f+7 "AAAA"</code> # Write AAAA at the address
+<code>memory write 0x100600000 -s 4 0x41414141</code> # Scrive AAAA a quell’indirizzo<br>
+<code>memory write -f s $rip+0x11f+7 "AAAA"</code> # Scrive AAAA all’indirizzo
 </td></tr>
 <tr><td><strong><code>disassembly</code></strong></td><td>
-<p><code>dis</code> # Disassemble the current function</p>
-<p><code>dis -n &lt;funcname&gt;</code> # Disassemble a function</p>
-<p><code>dis -n &lt;funcname&gt; -b &lt;basename&gt;</code> # Disassemble a function<br>
-<code>dis -c 6</code> # Disassemble six lines<br>
-<code>dis -c 0x100003764 -e 0x100003768</code> # Disassemble from one address to the other<br>
-<code>dis -p -c 4</code> # Start disassembling at the current address</p>
+<p><code>dis</code> # Disassembla la funzione corrente</p>
+<p><code>dis -n &lt;funcname&gt;</code> # Disassembla una funzione</p>
+<p><code>dis -n &lt;funcname&gt; -b &lt;basename&gt;</code> # Disassembla una funzione<br>
+<code>dis -c 6</code> # Disassembla sei righe<br>
+<code>dis -c 0x100003764 -e 0x100003768</code> # Disassembla da un indirizzo all’altro<br>
+<code>dis -p -c 4</code> # Inizia a disassemblare dall’indirizzo corrente</p>
 </td></tr>
-<tr><td><strong><code>parray</code></strong></td><td><code>parray 3 (char **)$x1</code> # Inspect an array of three components in the <code>x1</code> register</td></tr>
-<tr><td><strong><code>image dump sections</code></strong></td><td>Print a map of the current process memory.</td></tr>
-<tr><td><strong><code>image dump symtab &lt;library&gt;</code></strong></td><td><code>image dump symtab CoreNLP</code> # Get the address of every symbol from CoreNLP</td></tr>
+<tr><td><strong><code>parray</code></strong></td><td><code>parray 3 (char **)$x1</code> # Esamina un array di tre componenti nel registro <code>x1</code></td></tr>
+<tr><td><strong><code>image dump sections</code></strong></td><td>Stampa una mappa della memoria del processo corrente.</td></tr>
+<tr><td><strong><code>image dump symtab &lt;library&gt;</code></strong></td><td><code>image dump symtab CoreNLP</code> # Ottiene l’indirizzo di ogni simbolo di CoreNLP</td></tr>
 </tbody>
 </table>
 
@@ -633,7 +633,7 @@ I core dump vengono creati se:
 
 In questi casi, i core dump vengono generati in base al sysctl `kern.corefile` e salvati solitamente in `/cores/core/.%P`.
 
-## Fuzzing
+## <span class="translation-source-anchor" id="fuzzing"></span>Test fuzz
 
 ### [ReportCrash](https://ss64.com/osx/reportcrash.html)
 
@@ -665,7 +665,7 @@ Durante il fuzzing su macOS, impedisci al Mac di andare in sospensione:
 
 Se esegui fuzzing tramite una connessione SSH, è importante assicurarsi che la sessione non venga interrotta. Modifica quindi il file sshd_config con:
 
-- TCPKeepAlive Yes
+- TCPKeepAlive Sì
 - ClientAliveInterval 0
 - ClientAliveCountMax 0
 
