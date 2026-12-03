@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**Bestes Tool zum Auffinden lokaler Rechteausweitungsvektoren unter Windows:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
+### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**Bestes Tool zum Auffinden lokaler Windows-Rechteausweitungsvektoren:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
 
 Diese Seite fasst die allgemeine Methodik zur Rechteausweitung unter Windows aus mehreren grundlegenden Leitfäden zusammen.<sup>[[1]](#references)[[3]](#references)[[6]](#references)[[7]](#references)[[8]](#references)[[11]](#references)</sup> Der praktische Ablauf der Aufklärung stützt sich außerdem auf Workshops und Checklisten aus der Community.<sup>[[4]](#references)[[9]](#references)[[10]](#references)</sup> Das historische Angriffsmaterial umfasst die DerbyCon-Präsentation zur Rechteausweitung unter Windows.<sup>[[5]](#references)</sup>
 
@@ -2452,7 +2452,7 @@ DeleteFileW(L"C:\\Config.Msi::$INDEX_ALLOCATION");
 > Obwohl Sie eine API zum Löschen einer *Datei* aufrufen, **wird der Ordner selbst gelöscht**.
 
 ### <span class="translation-source-anchor" id="from-folder-contents-delete-to-system-eop"></span>Vom Löschen von Ordnerinhalten zu SYSTEM-EoP
-Was, wenn Ihr Angriffsprimitive das Löschen beliebiger Dateien/Ordner nicht zulässt, aber **das Löschen des *Inhalts* eines vom Angreifer kontrollierten Ordners erlaubt**?
+Was, wenn Ihre Primitive es Ihnen nicht erlaubt, beliebige Dateien/Ordner zu löschen, aber **das Löschen des Inhalts eines vom Angreifer kontrollierten Ordners erlaubt**?
 
 1. Schritt 1: Einen Köderordner und eine Köderdatei erstellen
 - Erstellen Sie: `C:\temp\folder1`

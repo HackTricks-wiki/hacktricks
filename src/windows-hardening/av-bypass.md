@@ -971,7 +971,7 @@ https://github.com/praetorian-code/vulcan
 
 ## <span class="translation-source-anchor" id="bring-your-own-vulnerable-driver-byovd--killing-avedr-from-kernel-space"></span>Eigenen verwundbaren Treiber mitbringen (BYOVD) – AV/EDR aus dem Kernel heraus beenden
 
-Storm-2603 nutzte ein kleines Konsolendienstprogramm namens **Antivirus Terminator** , um den Endgeräteschutz zu deaktivieren, bevor die Ransomware abgelegt wurde. Das Tool bringt seinen **eigenen verwundbaren, aber *signierten* Treiber** mit und missbraucht ihn für privilegierte Kernel-Operationen, die selbst AV-Dienste mit Protected Process Light (PPL) nicht blockieren können.<sup>[[12]](#references)</sup>
+Storm-2603 nutzte ein kleines Konsolendienstprogramm namens **Antivirus Terminator** , um den Endgeräteschutz zu deaktivieren, bevor die Ransomware abgelegt wurde. Das Tool bringt seinen **eigenen verwundbaren, aber signierten Treiber** mit und missbraucht ihn, um privilegierte Kerneloperationen auszuführen, die selbst AV-Dienste mit Protected-Process-Light (PPL) nicht blockieren können.<sup>[[12]](#references)</sup>
 
 Wichtigste Erkenntnisse
 1. **Signierter Treiber**: Die auf dem Datenträger abgelegte Datei heißt `ServiceMouse.sys`, tatsächlich handelt es sich bei der Binärdatei jedoch um den legitim signierten Treiber `AToolsKrnl64.sys` aus dem „System In-Depth Analysis Toolkit“ von Antiy Labs. Da der Treiber eine gültige Microsoft-Signatur trägt, wird er auch dann geladen, wenn die Erzwingung der Treibersignatur (DSE) aktiviert ist.

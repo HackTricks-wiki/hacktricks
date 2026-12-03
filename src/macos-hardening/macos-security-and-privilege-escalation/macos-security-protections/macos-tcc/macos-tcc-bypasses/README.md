@@ -24,7 +24,7 @@ Das **erweiterte Attribut `com.apple.macl`** wird der neuen **Datei** hinzugefü
 
 ### TCC-Clickjacking
 
-Es ist möglich, **ein Fenster über die TCC-Abfrage zu legen** , damit der Benutzer sie unbemerkt **akzeptiert** . Ein PoC findet sich unter [**TCC-ClickJacking**](https://github.com/breakpointHQ/TCC-ClickJacking).<sup>[[18]](#references)</sup>
+Es ist möglich, **ein Fenster über die TCC-Eingabeaufforderung zu legen** , damit der Benutzer sie unbemerkt **akzeptiert** . Einen PoC findest du unter [TCC-ClickJacking](https://github.com/breakpointHQ/TCC-ClickJacking).<sup>[[18]](#references)</sup>
 
 <figure><img src="broken-reference" alt=""><figcaption><p><a href="https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg">https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg</a></p></figcaption></figure>
 

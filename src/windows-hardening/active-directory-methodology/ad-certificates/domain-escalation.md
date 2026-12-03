@@ -77,11 +77,11 @@ Die Zertifikatvorlagen im Konfigurationsschema der AD-Gesamtstruktur lassen sich
 
 ## <span class="translation-source-anchor" id="misconfigured-certificate-templates---esc2"></span>Fehlerhaft konfigurierte Zertifikatvorlagen – ESC2
 
-### <span class="translation-source-anchor" id="explanation-1"></span>Erläuterung
+### <span class="translation-source-anchor" id="explanation-1"></span>Erklärung
 
 Das zweite Missbrauchsszenario ist eine Variante des ersten:
 
-1. Die Enterprise-CA gewährt Benutzern mit geringen Berechtigungen Einschreibungsrechte.
+1. Die Unternehmenszertifizierungsstelle gewährt Benutzern mit geringen Berechtigungen Antragsrechte.
 2. Die Anforderung einer Genehmigung durch einen Manager ist deaktiviert.
 3. Auf die erforderlichen autorisierten Signaturen wird verzichtet.
 4. Ein zu großzügiger Sicherheitsdeskriptor für die Zertifikatvorlage gewährt Benutzern mit geringen Berechtigungen Einschreibungsrechte.
@@ -237,7 +237,7 @@ Die Sicherheit des PKI-Systems kann beeinträchtigt werden, wenn es einem Angrei
 
 ## <span class="translation-source-anchor" id="editf_attributesubjectaltname2---esc6"></span>EDITF_ATTRIBUTESUBJECTALTNAME2 – ESC6
 
-### <span class="translation-source-anchor" id="explanation-5"></span>Erläuterung
+### <span class="translation-source-anchor" id="explanation-5"></span>Erklärung
 
 Das Thema, das auch im [**Beitrag der CQure Academy**](https://cqureacademy.com/blog/enhanced-key-usage) behandelt wird, geht auf die Auswirkungen des Flags **`EDITF_ATTRIBUTESUBJECTALTNAME2`** ein, wie von Microsoft beschrieben. Ist diese Konfiguration auf einer Zertifizierungsstelle (CA) aktiviert, können **benutzerdefinierte Werte** in den **alternativen Antragstellernamen** für **beliebige Anträge** aufgenommen werden, auch für solche, die aus Active Directory® erstellt wurden. Dadurch kann sich ein **Eindringling** über **beliebige Vorlagen** registrieren, die für die **Authentifizierung** in der Domäne eingerichtet sind – insbesondere über solche, die **Benutzern ohne erhöhte Berechtigungen** die Registrierung ermöglichen, wie die Standardvorlage „Benutzer“. Dadurch kann ein Zertifikat erlangt werden, mit dem sich der Eindringling als Domänenadministrator oder als **jede andere aktive Identität** innerhalb der Domäne authentifizieren kann.<sup>[[9]](#references)</sup>
 
@@ -288,7 +288,7 @@ certutil -config "CA_HOST\CA_NAME" -setreg policy\EditFlags -EDITF_ATTRIBUTESUBJ
 
 ### <span class="translation-source-anchor" id="attack-1"></span>Angriff 1
 
-#### <span class="translation-source-anchor" id="explanation-6"></span>Erläuterung
+#### <span class="translation-source-anchor" id="explanation-6"></span>Erklärung
 
 Die Zugriffskontrolle für eine Zertifizierungsstelle wird über eine Reihe von Berechtigungen geregelt, die die Aktionen der CA steuern. Diese Berechtigungen lassen sich anzeigen, indem Sie `certsrv.msc` öffnen, mit der rechten Maustaste auf eine CA klicken, „Eigenschaften“ auswählen und anschließend zur Registerkarte „Sicherheit“ wechseln. Außerdem lassen sich Berechtigungen mithilfe des PSPKI-Moduls mit Befehlen wie dem folgenden auflisten:
 
@@ -411,7 +411,7 @@ Certipy v4.0.0 - by Oliver Lyak (ly4k)
 
 Zusätzlich zu den klassischen ESC7-Angriffen (Aktivieren von EDITF-Attributen oder Genehmigen ausstehender Anforderungen) hat **Certify 2.0** eine völlig neue Angriffsmöglichkeit aufgezeigt, für die lediglich die Rolle *Manage Certificates* (auch **Certificate Manager / Officer** genannt) auf der Enterprise-CA erforderlich ist.<sup>[[3]](#references)</sup>
 
-Die RPC-Methode `ICertAdmin::SetExtension` kann von jedem Prinzipal ausgeführt werden, der über die Berechtigung *Manage Certificates* verfügt.  Während die Methode traditionell von legitimen CAs verwendet wurde, um Erweiterungen bei **ausstehenden** Anforderungen zu aktualisieren, kann ein Angreifer sie missbrauchen, um einer auf Genehmigung wartenden Anforderung eine ***nicht standardmäßige* Zertifikatserweiterung hinzuzufügen** (beispielsweise eine benutzerdefinierte *Certificate Issuance Policy* -OID wie `1.1.1.1`).
+Die RPC-Methode `ICertAdmin::SetExtension` kann von jedem Prinzipal ausgeführt werden, der über die Berechtigung *Manage Certificates* verfügt.  Während die Methode traditionell von legitimen Zertifizierungsstellen verwendet wurde, um Erweiterungen für **ausstehende** Anträge zu aktualisieren, kann ein Angreifer sie missbrauchen, um eine **nicht standardmäßige Zertifikatserweiterung anzufügen** (z. B. eine benutzerdefinierte OID für eine Zertifikatausstellungsrichtlinie wie `1.1.1.1`) an einen Antrag anzuhängen, der auf Genehmigung wartet.
 
 Da die Zielvorlage **keinen Standardwert für diese Erweiterung definiert**, überschreibt die CA den vom Angreifer kontrollierten Wert NICHT, wenn die Anforderung schließlich ausgestellt wird. Das resultierende Zertifikat enthält daher eine vom Angreifer gewählte Erweiterung, die Folgendes bewirken kann:
 
@@ -434,7 +434,7 @@ Kurz gesagt: *Manage Certificates* – bislang als die „weniger mächtige“ H
                      --request-id 1337 \
                      --set-extension "1.1.1.1=DER,10,01 01 00 00"  # fake issuance-policy OID
    ```
-   *Wenn die Vorlage die Erweiterung *Certificate Issuance Policies* nicht bereits definiert, bleibt der obige Wert nach der Ausstellung erhalten.*
+   Wenn die Vorlage die Erweiterung „Zertifikatausstellungsrichtlinien“ nicht bereits definiert, bleibt der oben genannte Wert nach der Ausstellung erhalten.
 
 3. **Die Anforderung ausstellen** (falls Ihre Rolle auch über Genehmigungsrechte für *Manage Certificates* verfügt) oder warten, bis ein Operator sie genehmigt. Laden Sie nach der Ausstellung das Zertifikat herunter:
    ```powershell
@@ -547,7 +547,7 @@ Zu den Bedingungen, unter denen die Einstellung dieses Flags relevant wird, geh�
 - Das Zertifikat enthält eine beliebige EKU für die Clientauthentifizierung.
 - Für ein beliebiges Konto, das kompromittiert werden soll, sind `GenericWrite`-Berechtigungen vorhanden.
 
-### <span class="translation-source-anchor" id="abuse-scenario"></span>Missbrauchsszenario
+### <span class="translation-source-anchor" id="abuse-scenario"></span>Angriffsszenario
 
 Angenommen, `John@corp.local` verfügt über `GenericWrite`-Berechtigungen für `Jane@corp.local` und möchte `Administrator@corp.local` kompromittieren. Die Zertifikatvorlage `ESC9`, für die sich `Jane@corp.local` anmelden darf, ist in ihrer Einstellung `msPKI-Enrollment-Flag` mit dem Flag `CT_FLAG_NO_SECURITY_EXTENSION` konfiguriert.
 
@@ -587,7 +587,7 @@ certipy auth -pfx administrator.pfx -domain corp.local
 
 ## <span class="translation-source-anchor" id="weak-certificate-mappings---esc10"></span>Schwache Zertifikatszuordnungen – ESC10
 
-### <span class="translation-source-anchor" id="explanation-11"></span>Erläuterung
+### <span class="translation-source-anchor" id="explanation-11"></span>Erklärung
 
 Im Zusammenhang mit ESC10 werden häufig zwei unterschiedliche Richtlinien zur Zertifikatszuordnung erörtert. Prüfen Sie die Einstellung auf dem Endpunkt, der die betreffende Authentifizierung tatsächlich verarbeitet:
 
@@ -856,7 +856,7 @@ ESC14 zielt auf **explizite Zertifikatzuordnungen** in Active Directory (AD) ab,
 - **Historische/bedingte Voraussetzung**: Das Ziel hat eine schwache X509RFC822-Zuordnung in `altSecurityIdentities`, der Angreifer kann das Attribut `mail` eines Antragstellers bearbeiten, und eine geeignete Vorlage fügt diese E-Mail-Adresse in ein Zertifikat für die Clientauthentifizierung ein, ohne dass eine widersprüchliche SID-Bindung vorliegt. Für die Authentifizierung ist außerdem eine Umgebung erforderlich, die die schwache Zuordnung noch akzeptiert; bei „Vollständige Durchsetzung“ werden ausschließlich schwache Zertifikatzuordnungen abgelehnt. Ein beschreibbares Attribut `mail` allein ist lediglich ein Ansatzpunkt.
 #### <span class="translation-source-anchor" id="scenario-c-target-has-x509issuersubject-mapping"></span>Szenario C: Ziel hat eine X509IssuerSubject-Zuordnung
 
-- **Voraussetzung**: Das Ziel hat eine schwache explizite X509IssuerSubject-Zuordnung in `altSecurityIdentities`. Der Angreifer kann das Attribut `cn` oder `dNSHostName` eines Opferprinzipals so festlegen, dass es dem Antragsteller der X509IssuerSubject-Zuordnung des Ziels entspricht. Anschließend kann der Angreifer ein Zertifikat als Opfer beantragen und dieses Zertifikat verwenden, um sich als Ziel zu authentifizieren.
+- **Voraussetzung**: Das Ziel hat eine schwache explizite X509IssuerSubject-Zuordnung in `altSecurityIdentities`. Der Angreifer kann das Attribut `cn` oder `dNSHostName` eines Opferprinzipals so festlegen, dass es dem Antragsteller der X509IssuerSubject-Zuordnung des Ziels entspricht. Anschließend kann der Angreifer als Opfer ein Zertifikat beantragen und sich mit diesem Zertifikat als Ziel authentifizieren.
 #### <span class="translation-source-anchor" id="scenario-d-target-has-x509subjectonly-mapping"></span>Szenario D: Ziel hat eine X509SubjectOnly-Zuordnung
 
 - **Voraussetzung**: Das Ziel verfügt über eine schwache explizite X509SubjectOnly-Zuordnung in `altSecurityIdentities`. Der Angreifer kann das Attribut `cn` oder `dNSHostName` eines Opfer-Principals so setzen, dass es mit dem Betreff der X509SubjectOnly-Zuordnung des Ziels übereinstimmt. Anschließend kann der Angreifer als Opfer ein Zertifikat beantragen und sich mit diesem Zertifikat als Ziel authentifizieren.
