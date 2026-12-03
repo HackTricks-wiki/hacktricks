@@ -182,7 +182,7 @@ Raadpleeg die amptelike [dokumentasie](https://docs.microsoft.com/en-us/windows-
 
 **Tabel uit** [**die dokumentasie**](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory).<sup>[[11]](#references)</sup>
 
-| Windows Server 2003, vrystelling aan vervaardiging | Windows-bediener 2003 SP1+ | <p>Windows-bediener 2012,<br>Windows-bediener 2008 R2,<br>Windows-bediener 2008</p> | Windows Server 2016          |
+| Windows Server 2003, vrystelling aan vervaardiging | Windows-bediener 2003 SP1+ | `Windows Server 2012`<br>`Windows Server 2008 R2`<br>`Windows Server 2008` | Windows Server 2016          |
 | ----------------------- | ------------------------ | ----------------------------------------------------------------------------- | ---------------------------- |
 | Rekeningoperateurs       | Rekeningoperateurs        | Rekeningoperateurs                                                             | Rekeningoperateurs            |
 | Administrateur           | Administrateur            | Administrateur                                                                 | Administrateur                |
@@ -198,7 +198,7 @@ Raadpleeg die amptelike [dokumentasie](https://docs.microsoft.com/en-us/windows-
 | Drukkeroperateurs         | Drukkeroperateurs          | Drukkeroperateurs                                                               | Drukkeroperateurs              |
 |                         |                          | Leesalleen-domeinbeheerders                                                  | Leesalleen-domeinbeheerders |
 | Replikator              | Replikator               | Replikator                                                                    | Replikator                   |
-| Skemabeheerders           | Skema-administrateurs            | Skema-administrateurs                                                                 | Skema-administrateurs                |
+| Skema-administrateurs           | Skema-administrateurs            | Skema-administrateurs                                                                 | Skema-administrateurs                |
 | Bedieneroperateurs        | Bedieneroperateurs         | Bedieneroperateurs                                                              | Bedieneroperateurs             |
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
