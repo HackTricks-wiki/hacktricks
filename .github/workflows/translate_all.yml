@@ -207,7 +207,7 @@ jobs:
           python -m pip install --disable-pip-version-check py3langid==0.4.0 markdown-it-py==4.3.0 mdit-py-plugins==0.6.1 regex==2026.11.25
           shared_url="https://raw.githubusercontent.com/HackTricks-wiki/hacktricks-cloud/$SHARED_TRANSLATOR_REF/scripts"
           workdir=$(mktemp -d)
-          for script in translator translation_backlog translation_quality compare_and_fix_refs \
+          for script in translator segment_translator translation_backlog translation_quality compare_and_fix_refs \
               check_translation_source \
               test_translator_directives test_translator_batch test_translator_code_blocks test_translator_tokenizers \
               test_translation_backlog test_translation_source audit_translation_editions test_translation_editions; do
