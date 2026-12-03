@@ -43,6 +43,7 @@
     "src/binary-exploitation/libc-heap/bins-and-memory-allocations.md": "27bce165d4c548357f81c4889d02abb04f49b5f5",
     "src/binary-exploitation/libc-heap/double-free.md": "8d2a6b615dd92535b33493394a1c3d576b3e6e6e",
     "src/binary-exploitation/libc-heap/heap-memory-functions/free.md": "015a05e2918bf51da231a67ca4a0259b46075727",
+    "src/binary-exploitation/libc-heap/heap-memory-functions/malloc-and-sysmalloc.md": "736e6f59178788538cd12f969288e067baea0796",
     "src/binary-exploitation/libc-heap/house-of-einherjar.md": "2288178365d23ba80a314d3b7d9d50bda93fffce",
     "src/binary-exploitation/libc-heap/house-of-lore.md": "a4b0abc23dcb59b165fd3a15ce8b7f373c3f3911",
     "src/binary-exploitation/linux-kernel-exploitation/af-alg-concurrent-writer-scatterlist-oob.md": "af458f0240719da06b373545102c8ef4ee60905d",
