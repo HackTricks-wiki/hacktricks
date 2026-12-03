@@ -37,10 +37,13 @@ class ApprovalTests(unittest.TestCase):
         self.assertTrue(merger.should_handle_event("workflow_run", {
             "workflow_run": {"name": "Build Master", "status": "completed", "conclusion": "cancelled"},
         }))
+        self.assertTrue(merger.should_handle_event("workflow_run", {
+            "workflow_run": {"name": "PR Event", "status": "completed", "conclusion": "success"},
+        }))
         self.assertFalse(merger.should_handle_event("workflow_run", {
             "workflow_run": {"name": merger.WORKFLOW_NAME, "status": "completed"},
         }))
-        self.assertTrue(merger.should_handle_event("pull_request_target", {}))
+        self.assertFalse(merger.should_handle_event("pull_request_target", {}))
         self.assertTrue(merger.should_handle_event("workflow_dispatch", {}))
         self.assertTrue(merger.should_handle_event("schedule", {}))
         self.assertFalse(merger.should_handle_event("push", {}))
