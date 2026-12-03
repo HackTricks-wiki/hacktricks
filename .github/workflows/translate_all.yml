@@ -146,8 +146,8 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 0ce5cfe4d238eaa13b5237704e7d6546fa5215ad
-  SEGMENT_CANARY_REF: 0ce5cfe4d238eaa13b5237704e7d6546fa5215ad
+  SHARED_TRANSLATOR_REF: f15156fef0a9fd98b46421f09c166674ccdf015a
+  SEGMENT_CANARY_REF: f15156fef0a9fd98b46421f09c166674ccdf015a
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -615,6 +615,8 @@ jobs:
           TRANSLATION_HEAD_SHA: ${{ inputs.translation_head_sha }}
           PUSH_BEFORE: ${{ github.event.before }}
           PUSH_AFTER: ${{ github.sha }}
+          # Current chapters that fail today's checks are repaired a few per run.
+          TRANSLATION_REPAIR_LIMIT: ${{ vars.TRANSLATION_REPAIR_LIMIT || '25' }}
         run: |
           set -euo pipefail
           if [[ "$RETRY_ONLY" == true && "$PUBLISH_REVIEWED" != true ]]; then
@@ -648,6 +650,30 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
             verify_options=(--push-range "$PUSH_BEFORE" "$PUSH_AFTER")
             plan_options+=("${verify_options[@]}")
+          fi
+          if [[ ! "$TRANSLATION_REPAIR_LIMIT" =~ ^[0-9]+$ ]]; then
+            echo "Invalid repair limit: $TRANSLATION_REPAIR_LIMIT" >&2
+            exit 1
+          fi
+          if [[ "$TRANSLATION_REPAIR_LIMIT" != 0 ]]; then
+            # The plan writes the validation backlog; verify rechecks the chapters it repaired.
+            # The history rotates repairs that keep failing and caches chapter checks between runs.
+            # Only a missing history starts a new one. Any other S3 error fails the job,
+            # because an empty history would select the same failing repairs again.
+            history_key="_validation-repairs/${BRANCH}.json"
+            history_count=$(aws s3api list-objects-v2 --bucket hacktricks-wiki --prefix "$history_key" \
+              --query "length(Contents[?Key=='${history_key}'] || \`[]\`)" --output text)
+            if [[ "$history_count" == 1 ]]; then
+              aws s3 cp "s3://hacktricks-wiki/$history_key" "$RUNNER_TEMP/repair-history.json" --only-show-errors
+            elif [[ "$history_count" == 0 ]]; then
+              echo "No validation repair history for ${BRANCH}; starting a new one"
+            else
+              echo "Could not check the validation repair history: $history_count" >&2
+              exit 1
+            fi
+            plan_options+=(--repair-limit "$TRANSLATION_REPAIR_LIMIT" --repair-file "$RUNNER_TEMP/validation-backlog.json"
+              --repair-history "$RUNNER_TEMP/repair-history.json")
+            verify_options+=(--repair-file "$RUNNER_TEMP/validation-backlog.json")
           fi
           if [[ "$RETRY_ONLY" == true ]]; then
             plan_options=(--only-requested --extra-env INPUT_FILES)
@@ -835,6 +861,17 @@ jobs:
             aws s3 cp "$TRANSLATION_MEMORY_FILE" "s3://hacktricks-wiki/_translation-memory/${BRANCH}.jsonl.gz" --only-show-errors
           fi
 
+      # Not continue-on-error: losing the history would select the same failing repairs again.
+      - name: Save validation repair history
+        if: ${{ always() && !cancelled() && !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only && !inputs.publish_reviewed && !inputs.repair_markup_only }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Save repair attempts even when a repair failed, so the next run tries other chapters first.
+          if [[ -s "$RUNNER_TEMP/repair-history.json" ]]; then
+            aws s3 cp "$RUNNER_TEMP/repair-history.json" "s3://hacktricks-wiki/_validation-repairs/${BRANCH}.json" --only-show-errors
+          fi
+
       - name: Upload per-page translation costs
         if: ${{ always() && !cancelled() }}
         uses: actions/upload-artifact@v7
@@ -850,6 +887,15 @@ jobs:
         with:
           name: translation-rejects-${{ matrix.branch }}
           path: /tmp/translation-rejects.jsonl
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Upload validation backlog
+        if: ${{ always() && !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: validation-backlog-${{ matrix.branch }}
+          path: ${{ runner.temp }}/validation-backlog.json
           if-no-files-found: ignore
           retention-days: 30
 
