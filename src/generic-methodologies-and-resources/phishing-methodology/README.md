@@ -126,7 +126,7 @@ Then add the domain to the following files:
 - `/etc/postfix/transport`
 - `/etc/postfix/virtual_regexp`
 
-**Change also the values of the following variables inside `/etc/postfix/main.cf`**
+Also change these variables in `/etc/postfix/main.cf`:
 
 `myhostname = <domain>`\
 `mydestination = $myhostname, <domain>, localhost.com, localhost`

@@ -23,7 +23,7 @@ Once you have found the CID it's recommended to **search files containing this I
 
 ## Google Drive
 
-In Windows, you can find the main Google Drive folder in `\Users\<username>\AppData\Local\Google\Drive\user_default`. This folder contains a file called `Sync_log.log` that records Google Drive client synchronization sessions and file creation, modification, and deletion events.<sup>[[4]](#references)[[6]](#references)</sup>
+For the legacy Google Drive Backup and Sync client on Windows, find its artifacts in `\Users\<username>\AppData\Local\Google\Drive\user_default`. The `sync_log.log` file records client synchronization sessions and file creation, modification, and deletion events.<sup>[[4]](#references)[[6]](#references)</sup>
 
 The file **`Cloud_graph\Cloud_graph.db`** is a sqlite database.<sup>[[6]](#references)</sup> It contains the table **`cloud_graph_entry`**. In this table you can find the **name** of the **synchronized** **files**, modified time, size, and the MD5 checksum of the files.
 

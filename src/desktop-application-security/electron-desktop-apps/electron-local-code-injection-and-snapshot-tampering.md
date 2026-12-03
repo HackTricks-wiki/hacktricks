@@ -49,18 +49,20 @@ Practical implications:
 
 ## Local backdooring via V8 heap snapshot tampering (Electron/Chromium) – CVE-2025-55305
 
-Electron and Chromium-based apps deserialize a prebuilt V8 heap snapshot at startup (v8_context_snapshot.bin, and optionally browser_v8_context_snapshot.bin) to initialize each V8 isolate (main, preload, renderer). Historically, Electron’s integrity fuses did not treat these snapshots as executable content, so they escaped both fuse-based integrity enforcement and OS code-signing checks. As a result, replacing the snapshot in a user-writable installation provided stealthy, persistent code execution inside the app without modifying the signed binaries or ASAR.<sup>[[2]](#references)</sup>
+Electron and Chromium-based apps deserialize a prebuilt V8 heap snapshot at startup (`v8_context_snapshot.bin`, and optionally `browser_v8_context_snapshot.bin`) to initialize each V8 isolate (main, preload, renderer). Historically, Electron’s integrity fuses did not treat these snapshots as executable content, so they escaped both fuse-based integrity enforcement and OS code-signing checks. As a result, replacing the snapshot in a user-writable installation provided stealthy, persistent code execution inside the app without modifying the signed binaries or ASAR.<sup>[[2]](#references)</sup>
 
-Key points
-- Integrity gap: EnableEmbeddedAsarIntegrityValidation and OnlyLoadAppFromAsar validate app JavaScript inside the ASAR, but they did not cover V8 heap snapshots (CVE-2025-55305). Chromium similarly does not integrity-check snapshots.<sup>[[3]](#references)[[4]](#references)</sup>
+### Key points
+
+- Integrity gap: `EnableEmbeddedAsarIntegrityValidation` and `OnlyLoadAppFromAsar` validate app JavaScript inside the ASAR, but they did not cover V8 heap snapshots (CVE-2025-55305). Chromium similarly does not integrity-check snapshots.<sup>[[3]](#references)[[4]](#references)</sup>
 - Attack preconditions: Local file write into the app’s installation directory. This is common on systems where Electron apps or Chromium browsers are installed under user-writable paths (e.g., %AppData%\Local on Windows; /Applications with caveats on macOS).
 - Effect: Reliable execution of attacker JavaScript in any isolate by clobbering a frequently used builtin (a “gadget”), enabling persistence and evasion of code-signing verification.
 - Affected surface: Electron apps (even with fuses enabled) and Chromium-based browsers that load snapshots from user-writable locations.
 
-Generating a malicious snapshot without building Chromium
-- Use the prebuilt electron/mksnapshot to compile a payload JS into a snapshot and overwrite the application’s `v8_context_snapshot.bin`.<sup>[[5]](#references)[[6]](#references)</sup>
+### Generating a malicious snapshot without building Chromium
 
-Example minimal payload (prove execution by forcing a crash). Build the snapshot from this payload with `npx -y electron-mksnapshot@37.2.6 "/abs/path/to/payload.js"`, then replace the application’s `v8_context_snapshot.bin` with the generated file.
+- Use the prebuilt `electron-mksnapshot` package to compile a payload JS into a snapshot and overwrite the application’s `v8_context_snapshot.bin`.<sup>[[5]](#references)[[6]](#references)</sup>
+
+Minimal payload that throws when `Array.isArray` is called:
 
 ```js
 const orig = Array.isArray;
@@ -72,11 +74,13 @@ Array.isArray = function () {
 };
 ```
 
-Isolate-aware payload routing (run different code in main vs. renderer)
-- Main process detection: Node-only globals like process.pid, process.binding(), or process.dlopen are present in the main process isolate.
-- Browser/renderer detection: Browser-only globals like alert are available when running in a document context.
+### Isolate-aware payload routing (run different code in main vs. renderer)
 
-Example gadget that probes main-process Node capabilities once
+- Main process detection: Node-only globals like `process.pid`, `process.binding()`, or `process.dlopen` are present in the main process isolate.
+- Browser/renderer detection: Browser-only globals like `alert` are available when running in a document context.
+
+#### Example gadget that probes main-process Node capabilities once
+
 ```js
 const orig = Array.isArray;
 
@@ -106,7 +110,8 @@ Array.isArray = function() {
 };
 ```
 
-Renderer/browser-context data theft PoC (e.g., Slack)
+#### Renderer/browser-context data theft PoC (e.g., Slack)
+
 ```js
 const orig = Array.isArray;
 Array.isArray = function() {
@@ -131,21 +136,24 @@ Array.isArray = function() {
 };
 ```
 
-Operator workflow
+### Operator workflow
+
 1) Write `payload.js` that clobbers a common builtin (e.g., `Array.isArray`) and optionally branches per isolate.
-2) Build the snapshot without Chromium sources:
+2) Build the snapshot without Chromium sources, using an `electron-mksnapshot` major version that matches the target Electron major version:<sup>[[6]](#references)</sup>
    - `npx -y electron-mksnapshot@37.2.6 "/abs/path/to/payload.js"`
-3) Overwrite the target application’s snapshot file(s):
-   - `v8_context_snapshot.bin` (always used)
-   - `browser_v8_context_snapshot.bin` (if the `LoadBrowserProcessSpecificV8Snapshot` fuse is used)
+3) Overwrite the target application’s snapshot file(s) according to the fuse setting:<sup>[[3]](#references)</sup>
+   - `v8_context_snapshot.bin` (used by non-main processes, and by the main process unless the separate-browser-snapshot fuse is enabled)
+   - `browser_v8_context_snapshot.bin` (used by the main process when `LoadBrowserProcessSpecificV8Snapshot` is enabled)
 4) Launch the application; the gadget executes whenever the chosen builtin is used.
 
-Notes and considerations
+### Notes and considerations
+
 - Integrity/signature bypass: Snapshot files are not treated as native executables by code-signing checks and (historically) were not covered by Electron’s fuses or Chromium integrity controls.
 - Persistence: Replacing the snapshot in a user-writable install typically survives app restarts and looks like a signed, legitimate app.
 - Chromium browsers: The same tampering concept applies to Chrome/derivatives installed in user-writable locations. Chrome has other integrity mitigations but explicitly excludes physically local attacks from its threat model.<sup>[[9]](#references)[[10]](#references)</sup>
 
-Detection and mitigations
+### Detection and mitigations
+
 - Treat snapshots as executable content and include them in integrity enforcement (CVE-2025-55305 fix).
 - Prefer admin-writable-only install locations; baseline and monitor hashes for `v8_context_snapshot.bin` and `browser_v8_context_snapshot.bin`.
 - Detect early-runtime builtin clobbering and unexpected snapshot changes; alert when deserialized snapshots do not match expected values.
