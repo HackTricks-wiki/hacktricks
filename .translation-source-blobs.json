@@ -89,6 +89,7 @@
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-post-association-and-client-isolation-attacks.md": "3ca13dbec94e023d0837fee61de57551c9e77d19",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-privacy-tracking-and-side-channels.md": "235f205634c720495a78c9f50f1c9c6e5d434e52",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-tools-reference.md": "f08d887b494e7640b0b08c36a030c6cdaa784156",
+    "src/generic-methodologies-and-resources/pentesting-wifi/wpa-enterprise-8021x.md": "b19326dcd86c35281e29b6f47382fffd60151e78",
     "src/generic-methodologies-and-resources/pentesting-wifi/wpa-tkip.md": "06ffc62ac982cb9cbee6491b5fdf5633ea5bf267",
     "src/generic-methodologies-and-resources/phishing-methodology/detecting-phising.md": "34901bbabf94238fe2bf8963e5a42b571d698021",
     "src/generic-methodologies-and-resources/python/basic-python.md": "f8171da4246ddba8761d62acb0ea724df804a22c",
