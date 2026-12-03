@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**Το καλύτερο εργαλείο για τον εντοπισμό διαδρομών κλιμάκωσης τοπικών προνομίων στα Windows:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
+### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**Καλύτερο εργαλείο για την αναζήτηση διανυσμάτων τοπικής κλιμάκωσης προνομίων στα Windows:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
 
 Αυτή η σελίδα συγκεντρώνει γενικές μεθοδολογίες κλιμάκωσης προνομίων στα Windows από αρκετούς θεμελιώδεις οδηγούς.<sup>[[1]](#references)[[3]](#references)[[6]](#references)[[7]](#references)[[8]](#references)[[11]](#references)</sup> Η πρακτική ροή απαρίθμησης βασίζεται επίσης σε εργαστήρια της κοινότητας και λίστες ελέγχου.<sup>[[4]](#references)[[9]](#references)[[10]](#references)</sup> Το ιστορικό υλικό επιθέσεων περιλαμβάνει την παρουσίαση του DerbyCon για την κλιμάκωση προνομίων στα Windows.<sup>[[5]](#references)</sup>
 
@@ -441,7 +441,7 @@ Write-UserAddMSI
 
 Απλώς εκτελέστε το δυαδικό αρχείο που δημιουργήθηκε για να κλιμακώσετε τα προνόμια.
 
-### MSI Wrapper
+### <span class="translation-source-anchor" id="msi-wrapper"></span>Περιτύλιγμα MSI
 
 Διαβάστε αυτό το σεμινάριο για να μάθετε πώς να δημιουργήσετε ένα MSI wrapper χρησιμοποιώντας αυτό το εργαλείο. Σημειώστε ότι μπορείτε να τυλίξετε ένα αρχείο «**.bat**» αν **απλώς** θέλετε να **εκτελέσετε** **γραμμές εντολών**.
 
@@ -2452,7 +2452,7 @@ DeleteFileW(L"C:\\Config.Msi::$INDEX_ALLOCATION");
 > Παρόλο που καλείτε ένα API διαγραφής *αρχείου* , αυτό **διαγράφει τον ίδιο τον φάκελο**.
 
 ### <span class="translation-source-anchor" id="from-folder-contents-delete-to-system-eop"></span>Από τη διαγραφή περιεχομένων φακέλου σε EoP ως SYSTEM
-Τι γίνεται αν η δυνατότητα που έχετε δεν σας επιτρέπει να διαγράφετε αυθαίρετα αρχεία/φακέλους, αλλά **επιτρέπει τη διαγραφή των *περιεχομένων* ενός φακέλου που ελέγχεται από τον εισβολέα**;
+Τι γίνεται αν η βασική σας λειτουργία δεν σας επιτρέπει να διαγράφετε αυθαίρετα αρχεία/φακέλους, αλλά **σας επιτρέπει να διαγράφετε τα περιεχόμενα ενός φακέλου που ελέγχεται από εισβολέα**;
 
 1. Βήμα 1: Ρυθμίστε έναν φάκελο-δόλωμα και ένα αρχείο
 - Δημιουργήστε: `C:\temp\folder1`
@@ -2685,7 +2685,7 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [37] [blog.ropnop.com - Εξαγωγή ιδιωτικών κλειδιών SSH από τον παράγοντα SSH των Windows 10](https://blog.ropnop.com/extracting-ssh-private-keys-from-windows-10-ssh-agent)
 - [38] [SpecterOps – Μετατρέποντας τους εταιρικούς διακομιστές ενημερώσεων σε εργοστάσια κερκόπορτας (0_o) – Μέρος 1](https://specterops.io/blog/2026/08/05/turning-enterprise-update-servers-into-backdoor-factories-part-1/)
 - [39] [SpecterOps – Μετατρέποντας τους εταιρικούς διακομιστές ενημερώσεων σε εργοστάσια κερκόπορτας (0_o) – Μέρος 2](https://specterops.io/blog/2026/08/05/turning-enterprise-update-servers-into-backdoor-factories-part-2/)
-- [40] [bagelByt3s – NotWSUSPicious](https://github.com/bagelByt3s/NotWSUSPicious)
+- [40] [bagelByt3s – Δεν είναι ύποπτο WSUS](https://github.com/bagelByt3s/NotWSUSPicious)
 - [41] [Exodus Intelligence - Κλιμάκωση προνομίων μέσω διαγραφής φακέλου του Windows Installer της Microsoft](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
 - [42] [Κέντρο απόκρισης ασφαλείας της Microsoft - CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
 - [43] [MDSec - Total Recall: Ανατρέχοντας τα βήματά σας μέχρι το NT AUTHORITY\SYSTEM](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
