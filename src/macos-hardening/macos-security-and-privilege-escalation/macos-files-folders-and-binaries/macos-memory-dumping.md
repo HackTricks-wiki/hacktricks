@@ -1,30 +1,31 @@
-# Dump de Memória do macOS
+# <span class="translation-source-anchor" id="macos-memory-dumping"></span>Despejo de memória do macOS
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Artefatos de Memória
+## <span class="translation-source-anchor" id="memory-artifacts"></span>Artefatos de memória
 
-### Arquivos de Swap
+### <span class="translation-source-anchor" id="swap-files"></span>Arquivos de swap
 
 Arquivos de swap, como `/private/var/vm/swapfile0`, funcionam como **caches quando a memória física está cheia**. Quando não há mais espaço na memória física, os dados são transferidos para um arquivo de swap e depois retornam à memória física conforme necessário. Pode haver vários arquivos de swap, com nomes como swapfile0, swapfile1 e assim por diante.
 
-### Imagem de Hibernação
+### <span class="translation-source-anchor" id="hibernate-image"></span>Imagem de hibernação
 
-O arquivo localizado em `/private/var/vm/sleepimage` é essencial durante o **modo de hibernação**. **Os dados da memória são armazenados nesse arquivo quando o OS X hiberna**. Ao despertar o computador, o sistema recupera os dados da memória desse arquivo, permitindo que o usuário continue de onde parou.
+O arquivo localizado em `/private/var/vm/sleepimage` é essencial durante o **modo de hibernação**. **Os dados da memória são armazenados nesse arquivo quando o OS X hiberna**. Ao reativar o computador, o sistema recupera os dados da memória desse arquivo, permitindo que o usuário continue de onde parou.
 
-Vale observar que, em sistemas MacOS modernos, esse arquivo normalmente é criptografado por motivos de segurança, dificultando a recuperação.
+Nos sistemas macOS modernos, esse arquivo geralmente é criptografado, o que dificulta a recuperação.
 
-- Para verificar se a criptografia está habilitada para o sleepimage, o comando `sysctl vm.swapusage` pode ser executado. Isso mostrará se o arquivo está criptografado.
+- Para verificar se a criptografia está ativada para o sleepimage, é possível executar o comando `sysctl vm.swapusage`. Isso mostrará se o arquivo está criptografado.
 
-### Logs de Pressão de Memória
+### <span class="translation-source-anchor" id="memory-pressure-logs"></span>Registros de pressão de memória
 
-Outro arquivo importante relacionado à memória nos sistemas MacOS é o **log de pressão de memória**. Esses logs estão localizados em `/var/log` e contêm informações detalhadas sobre o uso de memória do sistema e os eventos de pressão. Eles podem ser particularmente úteis para diagnosticar problemas relacionados à memória ou entender como o sistema gerencia a memória ao longo do tempo.
+Outro artefato relacionado à memória no macOS é o **registro de pressão de memória**. Esses registros contêm informações sobre o uso de memória e eventos de pressão, e podem ajudar a explicar como o sistema gerenciou a memória ao longo do tempo. Versões antigas podem armazenar arquivos relevantes em `/var/log`; as versões atuais também disponibilizam informações sobre pressão de memória por meio do log unificado e de relatórios de diagnóstico.
 
-## Dumping de memória com osxpmem
+## <span class="translation-source-anchor" id="dumping-memory-with-osxpmem"></span>Despejando memória com osxpmem
 
-Para fazer o dumping da memória em uma máquina MacOS, você pode usar [**osxpmem**](https://github.com/google/rekall/releases/download/v1.5.1/osxpmem-2.1.post4.zip).
+Para despejar a memória física em versões antigas compatíveis do macOS, você pode usar [**osxpmem**](https://github.com/google/rekall/releases/download/v1.5.1/osxpmem-2.1.post4.zip).
 
-**Nota**: Atualmente, este é principalmente um **workflow legado**. O `osxpmem` depende do carregamento de uma extensão do kernel, o projeto [Rekall](https://github.com/google/rekall) está arquivado, a versão mais recente é de **2017**, e o binary publicado tem como alvo **Intel Macs**. Nas versões atuais do macOS, especialmente no **Apple Silicon**, a aquisição de RAM completa baseada em kext normalmente é bloqueada pelas restrições modernas de extensões do kernel, pelo SIP e pelos requisitos de assinatura da plataforma. Na prática, em sistemas modernos, será mais comum acabar fazendo um **dump no escopo de um processo**, em vez de uma imagem de toda a RAM.
+**Observação**: atualmente, este é principalmente um **fluxo de trabalho legado** . `osxpmem` depende do carregamento de uma extensão do kernel; o projeto [Rekall](https://github.com/google/rekall) está arquivado, a versão mais recente é de **2017**, e o binário publicado é destinado a **Macs Intel**. Nas versões atuais do macOS, especialmente no **Apple Silicon**, a aquisição de toda a RAM baseada em kext geralmente é bloqueada pelas restrições modernas de extensões do kernel, pelo SIP e pelos requisitos de assinatura da plataforma. Na prática, em sistemas modernos, é mais provável que você acabe fazendo um **despejo limitado ao processo** em vez de uma imagem de toda a RAM.
+
 ```bash
 #Dump raw format
 sudo osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
@@ -32,35 +33,45 @@ sudo osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
 #Dump aff4 format
 sudo osxpmem.app/osxpmem -o /tmp/dump_mem.aff4
 ```
-Se você encontrar este erro: `osxpmem.app/MacPmem.kext failed to load - (libkern/kext) authentication failure (file ownership/permissions); check the system/kernel logs for errors or try kextutil(8)` Você pode corrigi-lo fazendo:
+
+Se você encontrar este erro: `osxpmem.app/MacPmem.kext failed to load - (libkern/kext) authentication failure (file ownership/permissions); check the system/kernel logs for errors or try kextutil(8)` Você pode corrigi-lo fazendo o seguinte:
+
 ```bash
 sudo cp -r osxpmem.app/MacPmem.kext "/tmp/"
 sudo kextutil "/tmp/MacPmem.kext"
 #Allow the kext in "Security & Privacy --> General"
 sudo osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
 ```
-**Outros erros** podem ser corrigidos **permitindo o carregamento do kext** em "Security & Privacy --> General"; basta **permitir**.
 
-Você também pode usar este **oneliner** para baixar o aplicativo, carregar o kext e fazer o dump da memória:
+**Outros erros** podem ser corrigidos **permitindo o carregamento da kext** em “Segurança e Privacidade --> Geral”; basta **permitir** .
+
+Você também pode usar esta **linha única** para baixar o aplicativo, carregar a kext e despejar a memória:
+
 ```bash
 sudo su
 cd /tmp; wget https://github.com/google/rekall/releases/download/v1.5.1/osxpmem-2.1.post4.zip; unzip osxpmem-2.1.post4.zip; chown -R root:wheel osxpmem.app/MacPmem.kext; kextload osxpmem.app/MacPmem.kext; osxpmem.app/osxpmem --format raw -o /tmp/dump_mem
 ```
-## Dumping de processos em execução com LLDB
 
-Para **versões recentes do macOS**, a abordagem mais prática geralmente é fazer o dump da memória de um **processo específico**, em vez de tentar criar uma imagem de toda a memória física.
+## <span class="translation-source-anchor" id="live-process-dumping-with-lldb"></span>Despejo de processos em tempo real com LLDB
 
-O LLDB pode salvar um arquivo core Mach-O de um target em execução:
+Para **versões recentes do macOS**, a abordagem mais prática costuma ser despejar a memória de um **processo específico** , em vez de tentar criar uma imagem de toda a memória física.
+
+O LLDB pode salvar um arquivo core Mach-O de um alvo em execução:
+
 ```bash
 sudo lldb --attach-pid <pid>
 (lldb) process save-core /tmp/target.core
 ```
-Por padrão, isso geralmente cria um **skinny core**. Para forçar o LLDB a incluir toda a memória mapeada do processo:
+
+Por padrão, isso geralmente cria um **core enxuto**. Para forçar o LLDB a incluir toda a memória mapeada do processo:
+
 ```bash
 sudo lldb --attach-pid <pid>
 (lldb) process save-core /tmp/target-full.core --style full
 ```
-Comandos úteis subsequentes antes do dumping:
+
+Comandos úteis para executar antes do despejo:
+
 ```bash
 # Show loaded images and main binary
 (lldb) image list
@@ -71,32 +82,34 @@ Comandos úteis subsequentes antes do dumping:
 # Dump only one interesting range
 (lldb) memory read --force --outfile /tmp/region.bin --binary <start> <end>
 ```
-Isso geralmente é suficiente quando o objetivo é recuperar:
+
+Isso costuma ser suficiente quando o objetivo é recuperar:
 
 - Blobs de configuração descriptografados
 - Tokens, cookies ou credenciais na memória
-- Segredos em texto simples protegidos apenas em repouso
-- Páginas Mach-O descriptografadas após unpacking / JIT / runtime patching
+- Segredos em texto simples protegidos apenas quando armazenados
+- Páginas Mach-O descriptografadas após descompactação / JIT / aplicação de patches em tempo de execução
 
-Se o alvo estiver protegido pelo **hardened runtime**, ou se `taskgated` negar o attach, normalmente você precisará de uma destas condições:
+Se o alvo estiver protegido pelo **runtime reforçado**, ou se `taskgated` negar a conexão, normalmente você precisará de uma destas condições:
 
-- O alvo possui **`get-task-allow`**
-- Seu debugger está assinado com o **debugger entitlement** apropriado
-- Você é **root** e o alvo é um processo de terceiros não-hardened
+- O alvo tem **`get-task-allow`**
+- Seu depurador está assinado com a **permissão de depurador** adequada
+- Você é **root** e o alvo é um processo de terceiros sem runtime reforçado
 
-Para obter mais informações sobre como obter uma task port e o que pode ser feito com ela:
+Para saber mais sobre como obter uma porta de tarefa e o que é possível fazer com ela:
 
 {{#ref}}
 ../macos-proces-abuse/macos-ipc-inter-process-communication/macos-thread-injection-via-task-port.md
 {{#endref}}
 
-### Verificações rápidas antes do attach
+### <span class="translation-source-anchor" id="fast-pre-attach-checks"></span>Verificações rápidas antes da conexão
 
-Antes de dedicar tempo ao LLDB/Frida, verifique rapidamente se o alvo é realisticamente **passível de dump**:
+Antes de dedicar tempo ao LLDB/Frida, verifique rapidamente se é realista **despejar** o alvo:
+
 ```bash
 # Check entitlements that commonly decide whether an attach will work
 codesign -d --entitlements - /Applications/Target.app 2>/dev/null | \
-egrep -A1 'get-task-allow|com.apple.security.cs.debugger'
+  egrep -A1 'get-task-allow|com.apple.security.cs.debugger'
 
 # Quick view of hardened runtime / code-signing flags
 codesign -dvvv /Applications/Target.app 2>&1 | egrep 'Runtime Version|flags='
@@ -104,57 +117,63 @@ codesign -dvvv /Applications/Target.app 2>&1 | egrep 'Runtime Version|flags='
 # Inspect memory layout before deciding between a full core and a selective dump
 vmmap <pid>
 ```
-Operacionalmente, isso geralmente significa:
 
-- Um app de terceiros distribuído com **`get-task-allow`** geralmente pode ser dumpado diretamente com LLDB, e o dump resultante pode expor dados protegidos pelo TCC aos quais o app já teve acesso.<sup>[[1]](#references)</sup>
-- Um target **hardened** sem `get-task-allow` geralmente rejeitará attaches, mesmo como `root`, a menos que você controle os entitlements / o caminho de policy relevantes do debugger.
-- Processos de terceiros não hardened continuam sendo o local mais fácil para usar `lldb`, `vmmap`, Frida ou readers personalizados de `task_for_pid`/`vm_read`.
+Na prática, isso geralmente significa:
 
-### Procure nested helpers dumpable
+- Um app de terceiros distribuído com **`get-task-allow`** muitas vezes pode ser despejado diretamente com LLDB, e o despejo resultante pode expor dados protegidos pelo TCC aos quais o app já teve acesso.<sup>[[1]](#references)</sup>
+- Um alvo **reforçado** sem `get-task-allow` geralmente rejeitará conexões, mesmo como `root`, a menos que você controle as permissões do depurador pertinentes ou o caminho de políticas.
+- Processos de terceiros sem runtime reforçado continuam sendo os alvos mais fáceis para usar `lldb`, `vmmap`, Frida ou leitores personalizados de `task_for_pid`/`vm_read`.
 
-Pesquisas recentes sobre apps macOS notarizados continuam encontrando **`get-task-allow` em nested helpers**, em vez do binary principal da GUI. Quando um app de nível superior parece hardened, enumere seus **serviços XPC**, **itens de login**, **helper tools** e CLIs incluídos antes de desistir:
+### <span class="translation-source-anchor" id="hunt-dumpable-nested-helpers"></span>Procure auxiliares aninhados que possam ser despejados
+
+Pesquisas recentes sobre apps do macOS notarizados continuam encontrando **`get-task-allow` em auxiliares aninhados** , em vez de no binário da interface principal. Quando um app de nível superior parecer reforçado, enumere seus **serviços XPC**, **itens de início de sessão**, **ferramentas auxiliares** e CLIs incluídas antes de desistir:
+
 ```bash
 find /Applications/Target.app -type f -perm -111 -print0 | while IFS= read -r -d '' bin; do
-codesign -d --entitlements - "$bin" 2>/dev/null | grep -q 'get-task-allow' && echo "$bin"
+  codesign -d --entitlements - "$bin" 2>/dev/null | grep -q 'get-task-allow' && echo "$bin"
 done
 ```
-Um executável aninhado com `get-task-allow` costuma ser o local mais fácil para fazer attach com `lldb`, realizar um dump de um core ou extrair memória com um cliente `task_for_pid` personalizado, mesmo quando o app principal é mais bem protegido.
 
-## Dumps seletivos com Frida ou leitores userland
+Um executável aninhado com `get-task-allow` costuma ser o alvo mais fácil para se conectar com `lldb`, despejar um core ou extrair memória com um cliente personalizado de `task_for_pid`, mesmo quando o app principal tem proteções mais robustas.
 
-Quando um core completo contém ruído demais, realizar o dump apenas de **intervalos legíveis interessantes** costuma ser mais rápido. O Frida é especialmente útil porque funciona bem para **extração direcionada** assim que você consegue fazer attach ao processo.
+## <span class="translation-source-anchor" id="selective-dumps-with-frida-or-userland-readers"></span>Despejos seletivos com Frida ou ferramentas de leitura em userland
+
+Quando um core completo gera ruído demais, despejar apenas **intervalos legíveis interessantes** costuma ser mais rápido. O Frida é especialmente útil porque funciona bem para **extração direcionada** quando você consegue se conectar ao processo.
 
 Abordagem de exemplo:
 
 1. Enumerar intervalos legíveis/graváveis
-2. Filtrar por módulo, heap, stack ou memória anônima
-3. Realizar o dump apenas das regiões que contêm strings candidatas, chaves, protobufs, blobs plist/XML ou código/dados descriptografados
+2. Filtrar por módulo, heap, pilha ou memória anônima
+3. Despejar apenas as regiões que contêm strings candidatas, chaves, protobufs, blobs plist/XML ou código/dados descriptografados
 
-Exemplo mínimo do Frida para realizar o dump de todos os intervalos anônimos legíveis:
+Exemplo mínimo de Frida para despejar todos os intervalos anônimos legíveis:
+
 ```javascript
 Process.enumerateRanges({ protection: 'rw-', coalesce: true }).forEach(function (range) {
-try {
-if (range.file) return;
-var dump = range.base.readByteArray(range.size);
-var f = new File('/tmp/' + range.base + '.bin', 'wb');
-f.write(dump);
-f.close();
-} catch (e) {}
+  try {
+    if (range.file) return;
+    var dump = range.base.readByteArray(range.size);
+    var f = new File('/tmp/' + range.base + '.bin', 'wb');
+    f.write(dump);
+    f.close();
+  } catch (e) {}
 });
 ```
-Isso é útil quando você quer evitar arquivos core gigantes e coletar apenas:
 
-- Chunks do heap da aplicação contendo secrets
-- Regiões anônimas criadas por packers ou loaders personalizados
-- Páginas de código JIT / unpacked após a alteração das proteções
+Isso é útil quando você quer evitar arquivos core enormes e coletar apenas:
 
-Quando o alvo continua **alocando / liberando** memória enquanto você faz o dump, prefira a primitiva **`readVolatile()`** do Frida em vez de **`readByteArray()`** para ranges instáveis. Ela é mais lenta, mas evita encerrar o alvo caso uma página se torne ilegível no meio da leitura. Para aquisições maiores, também pode ser mais limpo transmitir os chunks de volta com `send(..., data)` e compactá-los no lado do controller, em vez de criar milhares de arquivos pequenos dentro do alvo.
+- Blocos do heap do app que contêm segredos
+- Regiões anônimas criadas por empacotadores ou carregadores personalizados
+- Páginas de código JIT/desempacotado após a alteração das proteções
 
-Ferramentas userland mais antigas, como [`readmem`](https://github.com/gdbinit/readmem), também existem, mas são principalmente úteis como **referências de código-fonte** para dumps diretos no estilo `task_for_pid`/`vm_read` e não são bem mantidas para workflows modernos em Apple Silicon.
+Quando o alvo continua **alocando/liberando** memória enquanto você faz o despejo, prefira a primitiva **`readVolatile()`** do Frida em vez de `readByteArray()` para intervalos instáveis. É mais lenta, mas evita encerrar o alvo se uma página se tornar ilegível durante a leitura. Para aquisições maiores, também pode ser mais simples transmitir blocos de volta com `send(..., data)` e compactá-los no lado do controlador, em vez de criar milhares de arquivos pequenos no alvo.
 
-## Snapshots de Heap / VM com `.memgraph`
+Ferramentas userland mais antigas, como [`readmem`](https://github.com/gdbinit/readmem), também existem, mas são úteis principalmente como **referências de código-fonte** para despejos diretos no estilo `task_for_pid`/`vm_read` e não são bem mantidas para fluxos de trabalho modernos com Apple Silicon.
 
-Se você se preocupa principalmente com **objetos do heap**, **origem das alocações** ou um snapshot que possa ser movido para outra máquina, um `.memgraph` costuma ser mais prático do que um core Mach-O gigante. As ferramentas `leaks` podem gerar um a partir de um processo em execução:<sup>[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="heap--vm-snapshots-with-memgraph"></span>Snapshots do heap/VM com `.memgraph`
+
+Se seu foco principal são **objetos do heap**, a **proveniência das alocações** ou um snapshot que possa ser transferido para outra máquina, um `.memgraph` costuma ser mais prático do que um core Mach-O enorme. As ferramentas `leaks` podem gerar um a partir de um processo em execução:<sup>[[2]](#references)</sup>
+
 ```bash
 # Capture a memory graph from a live process
 leaks <pid> -outputGraph /tmp/target.memgraph
@@ -162,29 +181,35 @@ leaks <pid> -outputGraph /tmp/target.memgraph
 # Include richer object content when you expect to inspect strings / heap data offline
 leaks <pid> -outputGraph /tmp/target-full.memgraph -fullContent
 ```
-Depois, faça a triagem offline com ferramentas padrão da Apple:
+
+Depois, faça a triagem offline com as ferramentas padrão da Apple:
+
 ```bash
 vmmap /tmp/target.memgraph
 heap /tmp/target.memgraph
 stringdups /tmp/target-full.memgraph
 malloc_history /tmp/target.memgraph 0xADDR
 ```
-`stringdups` é o principal motivo para manter uma captura `-fullContent`, pois os rótulos que descrevem os conteúdos da memória são omitidos de um `.memgraph` minimal.
+
+`stringdups` é o principal motivo para manter uma captura `-fullContent`, pois os rótulos que descrevem o conteúdo da memória são omitidos de um `.memgraph` mínimo.
 
 Isso é especialmente útil quando:
 
-- Você quer um **snapshot menor e compartilhável** em vez de um core completo
-- `MallocStackLogging` estava habilitado e você quer **backtraces de alocação**
-- Você já conhece um **endereço interessante do heap** e quer fazer pivot com `malloc_history`
-- Você precisa de uma análise rápida da **VM/heap** antes de decidir se vale a pena lidar com o ruído de um dump completo
+- Você quer um **snapshot menor e fácil de compartilhar** em vez de um core completo
+- `MallocStackLogging` estava ativado e você quer **rastreamentos de pilha das alocações**
+- Você já conhece um **endereço interessante do heap** e quer investigar a partir dele com `malloc_history`
+- Você precisa de uma **análise rápida da VM/do heap** antes de decidir se vale a pena lidar com o ruído de um despejo completo
 
-### Triagem diferencial de memgraph
+### <span class="translation-source-anchor" id="differential-memgraph-triage"></span>Triagem diferencial de memgraphs
 
-Se você controla a forma como o target é iniciado, habilite o **historical allocation logging** antes do lançamento para que os snapshots posteriores preservem backtraces úteis de alloc/free:
+Se você controla como o alvo é iniciado, habilite o **registro histórico de alocações** antes da inicialização, para que os snapshots posteriores preservem rastreamentos úteis de alocação e liberação:
+
 ```bash
 env MallocStackLoggingNoCompact=1 /path/to/TargetBinary
 ```
-Em seguida, capture snapshots ao redor da ação interessante e faça um diff deles offline:
+
+Em seguida, capture snapshots antes e depois da ação relevante e compare-os offline:
+
 ```bash
 # Baseline before login / decrypt / unpack
 leaks <pid> -outputGraph /tmp/pre.memgraph -fullContent -fullStackHistory
@@ -202,34 +227,37 @@ leaks /tmp/post.memgraph -referenceTree='CFData[50k+]'
 # Pivot into the preserved stack history at the interesting high-water mark
 malloc_history /tmp/post.memgraph -callTree -highWaterMark
 ```
-Esta é uma forma prática de isolar **objetos pós-autenticação**, **buffers `CFData` grandes** ou **regiões de VM anônimas** que só aparecem após uma etapa de descriptografia, descompactação ou recuperação de secrets.
 
-## Targets com forte uso de Swift: `swift-inspect`
+Esta é uma maneira prática de isolar **objetos pós-autenticação**, **grandes buffers de `CFData`** ou **regiões de VM anônimas** que só aparecem após uma etapa de descriptografia, descompactação ou recuperação de segredos.
 
-Para aplicações que mantêm dados de alto valor dentro de **objetos do runtime do Swift**, `swift-inspect` pode ser um bom complemento ao LLDB ou Frida. Em vez de fazer o dump de tudo primeiro, você pode consultar estruturas específicas do runtime do Swift a partir de um processo em execução:
+## <span class="translation-source-anchor" id="swift-heavy-targets-swift-inspect"></span>Alvos com uso intenso de Swift: `swift-inspect`
+
+Para aplicativos que mantêm dados de alto valor dentro de **objetos do runtime Swift**, `swift-inspect` pode ser um bom complemento ao LLDB ou ao Frida. Em vez de despejar tudo primeiro, você pode consultar estruturas específicas do runtime Swift em um processo ativo:
+
 ```bash
 # Usually available from the Xcode / Swift toolchain
 swift-inspect dump-raw-metadata <pid-or-name>
 swift-inspect dump-arrays <pid-or-name>
 swift-inspect dump-concurrency <pid-or-name> # Darwin-only
 ```
-Isto é útil para identificar:
 
-- Grandes arrays Swift armazenando dados interessantes
-- Alocações de metadata que revelam tipos carregados em runtime
-- Estado de Swift concurrency (`Task`, relações entre actors e threads) antes de realizar um dump mais direcionado
+Isso é útil para identificar:
 
-Para uma triagem em nível de objeto após já ser possível inspecionar o processo, consulte [a página dedicada a objetos na memória](../macos-apps-inspecting-debugging-and-fuzzing/objects-in-memory.md).
+- Grandes arrays Swift que armazenam dados relevantes em buffer
+- Alocações de metadados que revelam tipos carregados em tempo de execução
+- Estado de concorrência do Swift (`Task`, relações entre atores e threads) antes de fazer um dump mais direcionado
 
-## Notas de triagem rápida
+Para uma triagem do runtime no nível de objetos, depois que você já puder inspecionar o processo, consulte [a página dedicada a objetos na memória](../macos-apps-inspecting-debugging-and-fuzzing/objects-in-memory.md).
 
-- `sysctl vm.swapusage` ainda é uma forma rápida de verificar o **uso de swap** e se a swap está **criptografada**.
-- `sleepimage` continua sendo relevante principalmente em cenários de **hibernate/safe sleep**, mas os sistemas modernos geralmente a protegem; portanto, deve ser tratada como uma **fonte de artefatos a verificar**, não como um caminho de aquisição confiável.
-- Em versões recentes do macOS, o **dump em nível de processo** geralmente é mais realista do que a **imagem completa da memória física**, a menos que você controle a política de boot, o estado do SIP e o carregamento de kexts.
+## <span class="translation-source-anchor" id="quick-triage-notes"></span>Notas rápidas de triagem
 
-## Referências
+- `sysctl vm.swapusage` ainda é uma forma rápida de verificar o **uso de swap** e se o swap está **criptografado**.
+- `sleepimage` continua sendo relevante principalmente em cenários de **hibernação/suspensão segura** , mas os sistemas modernos costumam protegê-lo. Portanto, deve ser tratado como uma **fonte de artefatos a verificar**, não como um método confiável de aquisição.
+- Nas versões recentes do macOS, o **dump no nível do processo** costuma ser mais viável do que a **captura integral da memória física** , a menos que você controle a política de inicialização, o estado do SIP e o carregamento de kexts.
 
-- [1] [Permitir ou não permitir get-task-allow: Análise de segurança do macOS](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
-- [2] [página man de leaks(1)](https://keith.github.io/xcode-man-pages/leaks.1.html)
+## <span class="translation-source-anchor" id="references"></span>Referências
+
+- [1] [Permitir ou não get-task-allow: análise de segurança do macOS](https://afine.com/to-allow-or-not-to-get-task-allow-that-is-the-question)
+- [2] [página de manual de leaks(1)](https://keith.github.io/xcode-man-pages/leaks.1.html)
 
 {{#include ../../../banners/hacktricks-training.md}}
