@@ -50,6 +50,7 @@
     "src/binary-exploitation/libc-heap/house-of-lore.md": "a4b0abc23dcb59b165fd3a15ce8b7f373c3f3911",
     "src/binary-exploitation/libc-heap/house-of-rabbit.md": "ae9c5a810cb74295d897fe7d22cd8403196aaacf",
     "src/binary-exploitation/libc-heap/large-bin-attack.md": "0ec574ab07b3199b55eb879b7d917cb85e6c18ef",
+    "src/binary-exploitation/libc-heap/off-by-one-overflow.md": "8608abe12c4510bfbde68ab53e3f3d22ccb4682e",
     "src/binary-exploitation/libc-heap/use-after-free/first-fit.md": "b738ad4eb9fcdfe1c5fda57b9d03d1b349454e2f",
     "src/binary-exploitation/linux-kernel-exploitation/adreno-a7xx-sds-rb-priv-bypass-gpu-smmu-kernel-rw.md": "2c95b746a404a6abd9daa45f3ab51403d1d77583",
     "src/binary-exploitation/linux-kernel-exploitation/futex-pi-uaf-pipe-buffer-workqueue-usermodehelper.md": "08e18a354c9a42eb3de0643386d4c548e58041d4",
