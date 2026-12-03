@@ -487,6 +487,7 @@
     "src/network-services-pentesting/pentesting-smtp/smtp-smuggling.md": "64b17e5c80cb118b42833bd1c4342e08ac72607f",
     "src/network-services-pentesting/pentesting-snmp/README.md": "d83b289ec3039f1c200b91692f37b9f0839bab44",
     "src/network-services-pentesting/pentesting-snmp/snmp-rce.md": "098c27237a00ca391eab37efe19b233f3b4294a7",
+    "src/network-services-pentesting/pentesting-ssh.md": "cf8824a23081353c444ac40754d1f1b292ac9238",
     "src/network-services-pentesting/pentesting-voip/README.md": "c3b7f2e4106199337e5781ec5c1b2064ad93889a",
     "src/network-services-pentesting/pentesting-voip/basic-voip-protocols/sip-session-initiation-protocol.md": "9528f13e5f25163676a2cf8debc42dad42197a55",
     "src/network-services-pentesting/pentesting-web/README.md": "c3734395dae99d435654118794048f17aa9f50bf",
