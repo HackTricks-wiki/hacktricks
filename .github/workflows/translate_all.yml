@@ -146,8 +146,8 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 90c323d4069a8d9d9f0ba37a63eaa15aa34ddb48
-  SEGMENT_CANARY_REF: 90c323d4069a8d9d9f0ba37a63eaa15aa34ddb48
+  SHARED_TRANSLATOR_REF: 26e10dc4d3d8216f44966cc3f7cda650d2b03ee6
+  SEGMENT_CANARY_REF: 26e10dc4d3d8216f44966cc3f7cda650d2b03ee6
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
