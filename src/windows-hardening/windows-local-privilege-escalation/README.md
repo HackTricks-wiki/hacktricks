@@ -1179,7 +1179,7 @@ Schema di ricerca efficace: **letture eterogenee del registro nella stessa varia
 
 Alcuni driver di terze parti firmati creano il proprio oggetto dispositivo con un SDDL rigoroso tramite IoCreateDeviceSecure, ma dimenticano di impostare FILE_DEVICE_SECURE_OPEN in DeviceCharacteristics. Senza questo flag, la DACL sicura non viene applicata quando si apre il dispositivo tramite un percorso contenente un componente aggiuntivo, consentendo a qualsiasi utente senza privilegi di ottenere un handle usando un percorso dello spazio dei nomi come:<sup>[[14]](#references)</sup>
 
-- \\ .\\DeviceName\\anything
+- \\ .\\DeviceName\\aualsiasi
 - \\ .\\amsdk\\anyfile (da un caso reale)
 
 Una volta che un utente può aprire il dispositivo, è possibile abusare degli IOCTL privilegiati esposti dal driver per ottenere un'escalation dei privilegi (LPE) e manomettere il sistema. Esempi di funzionalità osservate nel mondo reale:
@@ -2452,7 +2452,7 @@ DeleteFileW(L"C:\\Config.Msi::$INDEX_ALLOCATION");
 > Anche se chiami un’API per eliminare un *file* , questa **elimina la cartella stessa**.
 
 ### <span class="translation-source-anchor" id="from-folder-contents-delete-to-system-eop"></span>Dall’eliminazione del contenuto di una cartella all’EoP come SYSTEM
-E se il tuo primitivo non ti consentisse di eliminare file o cartelle arbitrari, ma **consentisse di eliminare il *contenuto* di una cartella controllata dall’aggressore**?
+E se la tua primitiva non consente di eliminare file o cartelle arbitrari, ma **consente di eliminare il contenuto di una cartella controllata da un aggressore**?
 
 1. Passaggio 1: prepara una cartella e un file esca
 - Crea: `C:\temp\folder1`

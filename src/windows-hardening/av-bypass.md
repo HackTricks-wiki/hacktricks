@@ -971,7 +971,7 @@ https://github.com/praetorian-code/vulcan
 
 ## <span class="translation-source-anchor" id="bring-your-own-vulnerable-driver-byovd--killing-avedr-from-kernel-space"></span>Porta il tuo driver vulnerabile (BYOVD) – Terminare AV/EDR dallo spazio kernel
 
-Storm-2603 ha sfruttato una piccola utilità da console nota come **Antivirus Terminator** per disabilitare le protezioni degli endpoint prima di distribuire il ransomware. Lo strumento include un **driver vulnerabile ma *firmato* di propria scelta** e ne abusa per eseguire operazioni privilegiate nel kernel che nemmeno i servizi AV Protected-Process-Light (PPL) possono bloccare.<sup>[[12]](#references)</sup>
+Storm-2603 ha sfruttato una piccola utilità da console nota come **Antivirus Terminator** per disabilitare le protezioni degli endpoint prima di distribuire il ransomware. Lo strumento include un **proprio driver vulnerabile ma firmato** e ne sfrutta le vulnerabilità per eseguire operazioni privilegiate nel kernel che persino i servizi antivirus Protected-Process-Light (PPL) non possono bloccare.<sup>[[12]](#references)</sup>
 
 Punti chiave
 1. **Driver firmato**: il file scritto su disco è `ServiceMouse.sys`, ma il binario è il driver con firma legittima `AToolsKrnl64.sys` di «System In-Depth Analysis Toolkit» di Antiy Labs. Poiché il driver reca una firma Microsoft valida, viene caricato anche quando Driver-Signature-Enforcement (DSE) è abilitato.

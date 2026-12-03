@@ -24,7 +24,7 @@ Al nuovo **file** viene aggiunto l’**attributo esteso `com.apple.macl`** per c
 
 ### <span class="translation-source-anchor" id="tcc-clickjacking"></span>Clickjacking di TCC
 
-È possibile **posizionare una finestra sopra la richiesta di TCC** per indurre l’utente ad **accettarla** senza che se ne accorga. Puoi trovare una PoC in [**TCC-ClickJacking**](https://github.com/breakpointHQ/TCC-ClickJacking).<sup>[[18]](#references)</sup>
+È possibile **mettere una finestra sopra il prompt di TCC** per far sì che l’utente lo **accetti** senza accorgersene. Puoi trovare una PoC in [TCC-ClickJacking](https://github.com/breakpointHQ/TCC-ClickJacking).<sup>[[18]](#references)</sup>
 
 <figure><img src="broken-reference" alt=""><figcaption><p><a href="https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg">https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg</a></p></figcaption></figure>
 
