@@ -1,13 +1,13 @@
-# Angr - 示例
+# <span class="translation-source-anchor" id="angr---examples"></span>Angr - 示例
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 > [!TIP]
-> angr 可以模拟多个 `scanf` 转换，但它的 SimProcedure 并不完整。先尝试内置模型。如果它无法正确处理某种特定格式，可以用针对该格式的 hook 替换该调用，或者从调用之后开始执行，并自行初始化其输出。<sup>[[2]](#references)[[3]](#references)</sup>
+> angr 可以模拟多种 `scanf` 转换，但其 SimProcedure 并不完整。请先尝试内置模型。如果它无法正确处理某种特定格式，请将该调用替换为针对该格式的 hook，或者从调用之后开始执行并自行初始化其输出。<sup>[[2]](#references)[[3]](#references)</sup>
 
-代码取自 [https://github.com/jakespringer/angr_ctf](https://github.com/jakespringer/angr_ctf)<sup>[[1]](#references)</sup>另请参阅 [angr 基础知识](./)，了解 state、solver 和 hook API。
+代码摘自 [https://github.com/jakespringer/angr_ctf](https://github.com/jakespringer/angr_ctf)<sup>[[1]](#references)</sup>另请参阅[angr 基础知识](./)，了解状态、求解器和 hook API。
 
-### 输入以到达地址（指示该地址）
+### <span class="translation-source-anchor" id="input-to-reach-address-indicating-the-address"></span>到达目标地址的输入（表示地址）
 
 ```python
 import angr
@@ -42,7 +42,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### 到达地址的输入（表示打印）
+### <span class="translation-source-anchor" id="input-to-reach-address-indicating-prints"></span>到达目标地址的输入（表示打印内容）
 
 ```python
 # If you don't know the address you want to recah, but you know it's printing something
@@ -79,7 +79,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### 注册表值
+### <span class="translation-source-anchor" id="registry-values"></span>寄存器值
 
 ```python
 # If a particular scanf format is modeled incorrectly, begin after the call
@@ -144,7 +144,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### 栈值
+### <span class="translation-source-anchor" id="stack-values"></span>栈值
 
 ```python
 # Put bit vectors in th stack to find out the vallue that stack position need to
@@ -208,11 +208,11 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-在这个场景中，输入是通过 `scanf("%u %u")` 获取的，输入值为 `"1 1"`，因此栈中的 **`0x00000001`** 值来自**用户输入**。可以看到这些值从 `$ebp - 8` 开始。因此，在代码中，我们先将 `$esp` 减去 **8 个字节**（因为此时 `$ebp` 和 `$esp` 的值相同），然后压入 BVS。
+在此场景中，输入通过 `scanf("%u %u")` 读取，给定的值为 `"1 1"`，因此栈中的值 **`0x00000001`** 来自**用户输入**。你可以看到这些值从 `$ebp - 8` 开始。因此，在代码中我们**将 `$esp` 减去了 8 个字节（因为当时 `$ebp` 和 `$esp` 的值相同）**，然后压入了 BVS。
 
-![将位向量放入栈中，以找出栈位置需要达到的值，从而实现程序流控制：在这个场景中，输入是通过 scanf("%u %u") 获取的，输入值为 "1...](<../../../images/image (136).png>)
+![将位向量放入栈中，找出栈位置需要取什么值才能到达某个程序流：在此场景中，输入通过 scanf("%u %u") 读取，给定的值为 "1...](<../../../images/image (136).png>)
 
-### 静态内存值（全局变量）
+### <span class="translation-source-anchor" id="static-memory-values-global-variables"></span>静态内存值（全局变量）
 
 ```python
 import angr
@@ -275,7 +275,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### 动态内存值（Malloc）
+### <span class="translation-source-anchor" id="dynamic-memory-values-malloc"></span>动态内存值（Malloc）
 
 ```python
 import angr
@@ -336,7 +336,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### 文件模拟
+### <span class="translation-source-anchor" id="file-simulation"></span>文件模拟
 
 ```python
 #In this challenge a password is read from a file and we want to simulate its content
@@ -394,7 +394,7 @@ if __name__ == '__main__':
 ```
 
 > [!TIP]
-> 请注意，符号文件也可能包含与符号数据合并的常量数据：
+> 请注意，符号文件也可以包含与符号数据合并的常量数据：
 >
 > ```python
 >  # Hello world, my name is John.
@@ -417,11 +417,11 @@ if __name__ == '__main__':
 >  # (!)
 > ```
 
-### 应用约束
+### <span class="translation-source-anchor" id="applying-constrains"></span>应用约束
 
 > [!TIP]
-> 有时，像逐字符比较两个长度为 16 的单词这样简单的人类操作（循环），对 **angr** 来说却很耗费资源，因为它需要指数级地生成分支：每个 if 都会生成一个分支，因此是 `2^16`\
-> 因此，更简单的做法是**让 angr 到达之前的某个位置**（此时真正困难的部分已经完成），然后**手动设置这些约束**。
+> 有时，一些简单的人类操作（例如将两个长度为 16 的单词**逐个字符**比较（循环））， **会让** **angr** **付出很高代价**，因为它需要指数级地生成分支：每个 if 都会生成一个分支，因此总数为 `2^16`\
+> 因此，更简单的做法是**让 angr 到达之前的某个位置**（在那里真正困难的部分已经完成），然后**手动设置这些约束**。
 
 ```python
 # After perform some complex poperations to the input the program checks
@@ -495,15 +495,15 @@ if __name__ == '__main__':
 ```
 
 > [!CAUTION]
-> 在某些场景中，你可以启用 **veritesting**，它会合并相似状态，以避免无用的分支并找到解决方案：`simulation = project.factory.simgr(initial_state, veritesting=True)`
+> 在某些场景中，你可以启用 **veritesting**，它会合并相似的状态，从而避免无用分支并找到解：`simulation = project.factory.simgr(initial_state, veritesting=True)`
 
 > [!TIP]
-> 在这些场景中，你还可以**hook 函数，让 angr 更容易理解它**。
+> 在这些场景中，你还可以**hook 该函数，向 angr 提供更容易理解的内容**。
 
-### Simulation Managers
+### <span class="translation-source-anchor" id="simulation-managers"></span>模拟管理器
 
-有些 simulation manager 比其他的更有用。在前面的示例中，问题在于创建了许多有用的分支。这里，**veritesting** 技术会合并这些分支并找到解决方案。\
-还可以通过以下方式启用此 simulation manager：`simulation = project.factory.simgr(initial_state, veritesting=True)`
+有些模拟管理器比其他管理器更有用。在前面的例子中，由于生成了许多有用的分支，因此出现了问题。在这里，**veritesting** 技术会合并这些分支并找到解。\
+也可以通过以下方式启用此模拟管理器：`simulation = project.factory.simgr(initial_state, veritesting=True)`
 
 ```python
 import angr
@@ -543,7 +543,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Hooking/Bypassing 函数的一次调用
+### <span class="translation-source-anchor" id="hookingbypassing-one-call-to-a-function"></span>挂钩/绕过一次函数调用
 
 ```python
 # This level performs the following computations:
@@ -613,7 +613,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Hook 函数 / Simprocedure
+### <span class="translation-source-anchor" id="hooking-a-function--simprocedure"></span>函数挂钩 / Simprocedure
 
 ```python
 # Hook to the function called check_equals_WQNDNKKWAWOLXBAC
@@ -699,9 +699,9 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### 用多个参数模拟 scanf
+### <span class="translation-source-anchor" id="simulate-scanf-with-several-params"></span>用多个参数模拟 scanf
 
-对于不受支持或不准确的 `scanf("%u %u", ...)` 模型，可以使用特定于格式的 hook 写入两个输出值。返回成功转换的数量，以便调用方获得一致的结果。这绕过了解析过程，也不会模拟 EOF 或格式错误的输入。<sup>[[2]](#references)[[3]](#references)</sup>
+对于不受支持或不准确的 `scanf("%u %u", ...)` 模型，可以使用针对特定格式的挂钩写入两个输出值。返回成功转换的数量，使调用方获得一致的结果。这会绕过解析过程，也不会模拟 EOF 或格式错误的输入。<sup>[[2]](#references)[[3]](#references)</sup>
 
 ```python
 # Replace this one known scanf format, not scanf in general.
@@ -765,11 +765,11 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### 查找由输入控制的指令指针
+### <span class="translation-source-anchor" id="finding-input-controlled-instruction-pointers"></span>查找由输入控制的指令指针
 
-审计含有由输入驱动的间接跳转或被覆盖返回地址的二进制程序时，保存指令指针存在多个可能取值的状态。`unconstrained` 状态只是线索，并不能证明存在可利用性：angr 也可能因未初始化内存或环境不准确而产生 unconstrained 值。检查 *输入字节* 是否能使跳转到指定的可执行地址，然后在真实程序中重放生成的字节。<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
+审计具有输入驱动的间接跳转或被覆盖的返回地址的二进制文件时，保存指令指针可能有多个取值的状态。`unconstrained`状态只是线索，并不能证明漏洞可利用：angr 也可能因未初始化内存或不准确的环境而生成无约束值。检查*输入字节*是否能满足跳转到指定可执行地址的条件，然后在真实程序中重放生成的字节。<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-本示例假设二进制程序有一个已知的 `win` 符号，并从 stdin 接收输入。将输入长度设为程序可读取的长度。对于 PIE，在重放前使用正确的运行时基址解析地址；仅靠 solver 无法绕过 ASLR 或其他缓解措施。<sup>[[6]](#references)[[7]](#references)</sup>
+此示例假定二进制文件具有已知的 `win` 符号，且输入来自 stdin。将输入长度设为程序可以读取的长度。对于 PIE，在重放前请使用正确的运行时基址解析地址；求解器本身无法绕过 ASLR 或其他缓解措施。<sup>[[6]](#references)[[7]](#references)</sup>
 
 <details>
 <summary>检查符号化 stdin 输入能否重定向控制流</summary>
@@ -800,7 +800,7 @@ print(repr(payload) if payload is not None else "No satisfiable jump found")
 
 </details>
 
-### 静态二进制文件
+### <span class="translation-source-anchor" id="static-binaries"></span>静态二进制文件
 
 ```python
 # This challenge is the exact same as the first challenge, except that it was
@@ -876,8 +876,8 @@ if __name__ == '__main__':
 - [1] [jakespringer/angr_ctf - GitHub 仓库](https://github.com/jakespringer/angr_ctf)
 - [2] [angr scanf 格式解析器源码](https://github.com/angr/angr/blob/master/angr/procedures/stubs/format_parser.py)
 - [3] [angr：使用 angr 时的注意事项](https://docs.angr.io/en/stable/advanced-topics/gotchas.html)
-- [4] [angr：Simulation managers](https://docs.angr.io/en/latest/core-concepts/pathgroups.html)
-- [5] [angr：仿真与插桩](https://docs.angr.io/en/latest/core-concepts/simulation.html)
+- [4] [angr：模拟管理器](https://docs.angr.io/en/latest/core-concepts/pathgroups.html)
+- [5] [angr：模拟与插桩](https://docs.angr.io/en/latest/core-concepts/simulation.html)
 - [6] [angr-examples：InsomniHack AEG 求解器](https://github.com/angr/angr-examples/blob/master/examples/insomnihack_aeg/solve.py)
 - [7] [angr SimOS stdin 处理](https://github.com/angr/angr/blob/master/angr/simos/simos.py)
 {{#include ../../../banners/hacktricks-training.md}}

@@ -1,693 +1,693 @@
-# Anonymous Internet Access Technique Catalog
+# <span class="translation-source-anchor" id="anonymous-internet-access-technique-catalog"></span>匿名互联网访问技术目录
 
 {{#include ../banners/hacktricks-training.md}}
 
-这是标准的访问路径清单，涵盖协议和运营**类别**，而不是每个供应商名称。没有任何 Internet 路径能保证 anonymity：账户、浏览器、端点、时间、付款、cloud-control-plane 和物理证据，都可能破坏看似完美的路径。
+这是规范的访问路径清单，涵盖协议和运行方式的**类别**，而非每个供应商的名称。没有任何互联网路径能保证匿名：账户、浏览器、终端、时间、付款、云控制平面和物理证据，都可能暴露一条看似完美的路径。
 
-每个条目都使用相同字段。“Procedure”表示合法部署或自有实验室仿真。如果真实技术依赖于入侵路由器、窃取访问权限或滥用不知情的中间方，则复现时会改用练习者自有的系统。
+每个条目使用相同的字段。“操作步骤”指合法部署或在自有实验室中的模拟。如果实际技术依赖于入侵路由器、窃取访问权限或滥用不情愿的中间方，复现时则改用本练习自有的系统。
 
-## Coverage matrix
+## <span class="translation-source-anchor" id="coverage-matrix"></span>覆盖范围矩阵
 
-| 类别 | 目标看到 | 最强特性 | 速度 | 处理方式 |
+| 类别 | 目的地可见信息 | 最强属性 | 速度 | 处理方式 |
 |---|---|---|---|---|
-| Shared NAT/CGNAT | 共享 public address | 订户之间的歧义性 | 高 | 可部署 |
-| VPN、VPS、SOCKS/HTTP/SSH proxy | relay address | 快速的 source-address separation | 高 | 可部署 |
-| Multi-hop/split relay、MASQUE | final proxy | knowledge split 或完整 IP tunnel | 高/中 | 使用受信任 relay 可部署 |
-| Tor、bridge、onion service | exit 或 onion identity | 多方路径和统一浏览器 | 中 | 可部署 |
-| I2P、GNUnet、mixnet | overlay peer/gateway | overlay 或 timing resistance | 低/可变 | 特定应用 |
-| OHTTP/ODoH、Private Relay | gateway/egress | source/request partitioning | 高 | 仅受支持的应用 |
-| Public Wi-Fi、travel router | venue/tunnel address | 位置/访问路径变化 | 高 | 需要许可 |
-| Cellular/eSIM、satellite | carrier/provider address | 独立的物理上行链路 | 高/可变 | 订阅方/供应商可观察 |
-| Remote browser/jump host | remote workspace | 端点和 egress 分离 | 高 | 可部署 |
-| Residential/mobile proxy | consumer/carrier address | consumer-network 外观 | 高 | 同意和来源至关重要 |
-| ORB/compromised relay | 另一受害者的 address | 来源隐藏和借用的 reputation | 高 | 仅限自有实验室复现 |
-| CDN/fronting/redirector | CDN/front address | 保护后端基础设施 | 高 | 需要供应商/所有者批准 |
-| Fast flux/DGA/dead drop | 轮换的 node/service | 基础设施发现阻力 | 可变 | 仅限自有实验室复现 |
-| Drop/nearest-neighbor | 靠近目标的本地 address | 跨越地理/网络边界 | 高 | 仅限自有站点实验室 |
-| Store-and-forward/offline | gateway 或物理接收方 | 降低交互式时间关联 | 低 | 特定应用 |
-| Pluggable/refraction transport | Tor entry 或合作 diversion proxy | 抗审查可达性 | 可变 | 支持的 client 或研究实验室 |
-| IPFS gateway/PIR/remote fetcher | gateway 或 application service | publisher/query/request partitioning | 可变 | 受限应用 |
-| Anycast/QUIC/MPTCP | stable broker 或多个 subflow | rendezvous 和 session continuity | 高 | 可用性，不是 anonymity |
-| CI/CD automation runner | hosted runner address | 一次性、可审计的 egress | 高 | 仅限自有 workflow |
-| Non-IP local first hop | organization gateway | 从 sensor 中移除 Internet stack | 低 | 经所有者批准的部署 |
+| 共享 NAT/CGNAT | 共享公共地址 | 订阅用户之间的模糊性 | 高 | 可部署 |
+| VPN、VPS、SOCKS/HTTP/SSH 代理 | 中继地址 | 快速分离源地址 | 高 | 可部署 |
+| 多跳/分拆中继、MASQUE | 最终代理 | 信息分割或全 IP 隧道 | high/moderate | 使用可信中继时可部署 |
+| Tor、网桥、洋葱服务 | 出口或洋葱身份 | 多方路径和通用浏览器 | 中等 | 可部署 |
+| I2P、GNUnet、混合网络 | 覆盖网络对等节点/网关 | 覆盖网络或时序抗性 | low/variable | 特定于应用程序 |
+| OHTTP/ODoH、Private Relay | gateway/egress | 源/请求分区 | 高 | 仅限受支持的应用程序 |
+| 公共 Wi-Fi、旅行路由器 | 场所/隧道地址 | 位置/接入路径变更 | 高 | 需要权限 |
+| 蜂窝网络/eSIM、卫星 | 运营商/提供商地址 | 独立的物理上行链路 | high/variable | 订阅服务/提供商可观察 |
+| 远程浏览器/跳板主机 | 远程工作区 | 端点与出口分离 | 高 | 可部署 |
+| 住宅/移动代理 | 消费者/运营商地址 | 呈现为消费者网络 | 高 | 同意/来源证明至关重要 |
+| ORB/遭入侵的中继 | 另一名受害者的地址 | 隐藏来源并借用信誉 | 高 | 仅限自有实验室复现 |
+| CDN/fronting/redirector | CDN/前端地址 | 保护后端基础设施 | 高 | 需要获得提供商/所有者批准 |
+| 快速通量/DGA/死投递 | 轮换节点/服务 | 增强基础设施发现的难度 | 可变 | 仅限自有实验室复现 |
+| Drop/nearest-neighbor | 本地目标附近的地址 | 跨越地理/网络边界 | 高 | 仅限自有站点实验室 |
+| Store-and-forward/offline | 网关或物理接收端 | 降低交互式时序关联性 | 低 | 特定于应用 |
+| 可插拔／折射传输 | Tor 入口或协作的流量转向代理 | 抗审查的可达性 | 可变 | 受支持的客户端或研究实验室 |
+| IPFS 网关／PIR／远程获取器 | 网关或应用服务 | 发布者／查询／请求分区 | 可变 | 仅限有界应用 |
+| Anycast/QUIC/MPTCP | 稳定的代理或多个子流 | 会合与会话连续性 | 高 | 可用性，而非匿名性 |
+| CI/CD 自动化运行器 | 托管运行器地址 | 可丢弃且可追责的出口 | 高 | 仅限自有工作流 |
+| 非 IP 本地第一跳 | 组织网关 | 从传感器移除互联网协议栈 | 低 | 经所有者批准的部署 |
 
-## Direct shared NAT and carrier-grade NAT
+## <span class="translation-source-anchor" id="direct-shared-nat-and-carrier-grade-nat"></span>直接共享 NAT 与运营商级 NAT
 
-**Mechanics：**多个用户共享一个 public address；access provider 将 subscriber-side address 和 port 映射到 public tuple。
+**工作原理：** 多名用户共用一个公网地址；接入提供商将用户侧地址和端口映射到公网地址与端口组合。
 
-**Pros：**速度快；无需特殊 client；仅凭 destination-side IP 可能只能识别家庭、场所或 carrier pool。
+**优点：** 速度快；无需特殊客户端；仅凭目的端看到的 IP，可能只能识别出一个家庭、场所或运营商地址池。
 
-**Cons：**供应商可以保留 subscriber/port/time 映射；账户和 fingerprint 仍然存在；其他用户可能损害该 address 的 reputation。
+**缺点：** 提供商可能会保留用户/端口/时间映射记录；账户和指纹仍然存在；其他用户可能损害该地址的信誉。
 
-**Procedure：**(1) 确认获授权访问是否使用 NAT/CGNAT；(2) 在自有 endpoint 记录准确的 public IP 和 source port；(3) 分离 application identity；(4) 不要将共享 address 当作 privacy control；(5) 如果 ISP 不应了解 destination，则使用更强的路径。
+**步骤：**（1）确认获授权的接入是否使用 NAT/CGNAT；（2）在自有端点记录准确的公网 IP 和源端口；（3）分开管理应用身份；（4）不要把共享地址当作隐私保护措施；（5）如果不应让 ISP 了解目的地，则使用更强的路径。
 
-**Detection：**destination 应保留 source port 和精确时间，而不只是 IP。供应商关联 NAT allocation logs；调查人员将其与 account/device/browser 证据关联。
+**检测：** 目的端应保留源端口和精确时间，而非仅记录 IP。提供商会关联 NAT 分配日志；调查人员会将账户/设备/浏览器证据关联起来。
 
-## Commercial VPN
+## <span class="translation-source-anchor" id="commercial-vpn"></span>商业 VPN
 
-**Mechanics：**加密的 full-tunnel connection 在 VPN 处终止；destination 看到 VPN 的 egress。VPN 通常可以关联 source、timing 和 destination。
+**工作原理：** 加密的全隧道连接在 VPN 端终止；目的端看到的是 VPN 的出口。VPN 通常可以将来源、时间和目的地关联起来。
 
-**Pros：**速度快；简单；防止本地被动观察；提供稳定或共享的 exit；适合受控的 red-team egress。
+**优点：** 速度快；简单易用；可防止本地被动监视；出口稳定或由多人共享；适合受控的红队出口流量。
 
-**Cons：**信任集中；billing/login telemetry；kill-switch/DNS/IPv6 故障；共享 exit 经常因 reputation 被阻断。
+**缺点：** 信任集中；存在账单/登录遥测数据；终止开关/DNS/IPv6 可能失效；共享出口常因信誉问题被拦截。
 
-**Procedure：**(1) 确认供应商、所有者、jurisdiction、retention 和 assessment policy；(2) 安装经过签名的官方 client；(3) 启用 full tunnel、always-on 和 fail-closed 行为；(4) 有意配置 DNS 和 IPv6；(5) 在自有 endpoint 验证实际观察到的 IPv4/IPv6/DNS；(6) 停止并重新连接 tunnel，确认没有明文 fallback。<sup>[[1]](#references)</sup>
+**步骤：**（1）确认提供商、所有者、司法管辖区、数据保留政策和评估政策；（2）安装官方签名客户端；（3）启用全隧道、始终连接和故障时关闭行为；（4）有意配置 DNS 和 IPv6 路由；（5）在自有端点验证观测到的 IPv4/IPv6/DNS；（6）停止并重新连接隧道，确认不会明文回退。<sup>[[1]](#references)</sup>
 
-**Detection：**本地网络可看到发往 VPN 基础设施的长时间加密流；供应商拥有 authentication/connection records；destination 使用 ASN/reputation，并结合 account、TLS/browser 和行为进行关联。
+**检测：** 本地网络可看到指向 VPN 基础设施的长时间加密流量；提供商拥有身份验证/连接记录；目的端会结合 ASN/信誉以及账户、TLS/浏览器和行为信息进行关联。
 
-## Self-hosted VPN or rented VPS egress
+## <span class="translation-source-anchor" id="self-hosted-vpn-or-rented-vps-egress"></span>自托管 VPN 或租用 VPS 出口
 
-**Mechanics：**操作者控制 WireGuard/OpenVPN gateway，或通过租用的 server 转发 traffic。
+**工作原理：** 运营者控制 WireGuard/OpenVPN 网关，或通过租用的服务器转发流量。
 
-**Pros：**速度高且可预测；固定、可加入 allowlist 的 address；可自定义 logging/firewall；便于 incident control。
+**优点：** 高速且稳定可预期；固定地址可加入允许列表；可自定义日志/防火墙；便于控制事件响应。
 
-**Cons：**anonymity set 很小；cloud tenant、payment、source login、API 和 image history 都能关联操作者；特征明显的新 server 很容易被聚类。
+**缺点：** 匿名群体小；云租户信息、付款记录、源端登录、API 和镜像历史都会关联到运营者；容易将独特的新服务器归为一组。
 
-**Procedure：**(1) 创建 engagement 专用的 organization project；(2) 部署受支持的 image 和固定 address；(3) 将 management 限制为 MFA/key-based administration；(4) 配置 full-tunnel egress 和 DNS；(5) 在可行时仅允许范围内的 destination；(6) 测试 leak/failure 行为；(7) 保留 controller audit records；(8) 在 teardown 时销毁 credentials 和 resources。
+**步骤：**（1）创建专用于该次项目的组织项目；（2）配置受支持的镜像和固定地址；（3）将管理权限限制为 MFA/基于密钥的管理；（4）配置全隧道出口和 DNS；（5）在可行时仅允许访问范围内的目的地；（6）测试泄漏/故障行为；（7）保留控制器审计记录；（8）在拆除时销毁凭据和资源。
 
-**Detection：**关联 hosting ASN、首次出现的 address、certificate/service fingerprint 和 scanning behavior；cloud owner 使用 control-plane、console、billing 和 flow logs。
+**检测：** 关联托管 ASN、首次出现的地址、证书/服务指纹和扫描行为；云服务所有者应使用控制平面、控制台、账单和流量日志。
 
-## HTTP CONNECT, SOCKS and SSH forwarding
+## <span class="translation-source-anchor" id="http-connect-socks-and-ssh-forwarding"></span>HTTP CONNECT、SOCKS 和 SSH 转发
 
-**Mechanics：**application 请求 proxy 打开 TCP stream；SOCKS 还可根据版本传递 name resolution 和 UDP；SSH 在一个加密 session 中转发 stream。
+**机制：** 应用程序请求代理打开 TCP 流；根据版本不同，SOCKS 还可以传递名称解析和 UDP；SSH 则在一个加密会话内转发流。
 
-**Pros：**轻量；按 application 使用；速度快；适合 chaining 和访问分段网络。
+**优点：** 轻量；按应用程序配置；速度快；适用于串联代理和访问分段网络。
 
-**Cons：**application 可能绕过它；DNS 可能泄漏；proxy 可看到相邻 endpoint；browser state 仍然存在；open proxy 可能是陷阱或已被入侵的系统。
+**缺点：** 应用程序可能绕过代理；DNS 可能泄漏；代理可以看到相邻端点；浏览器状态仍然保留；开放代理可能是陷阱或已被入侵的系统。
 
-**Procedure：**(1) 在自有 host 部署 proxy；(2) 要求 authentication 并限制 source/destination；(3) 配置一个一次性 application profile；(4) 必要时确保使用 remote DNS resolution；(5) 使用自有 DNS/HTTP endpoint 验证；(6) 阻止 workload 的 direct egress；(7) 检查并轮换 proxy credentials。
+**流程：**（1）在自有主机上部署代理；（2）要求身份验证并限制源/目标；（3）配置一个一次性应用配置文件；（4）必要时确保通过远程 DNS 解析；（5）通过自有 DNS/HTTP 端点进行验证；（6）阻止该工作负载直接向外连接；（7）检查并轮换代理凭据。
 
-**Detection：**识别具备 tunnel 能力的 process、CONNECT/SOCKS negotiation、长期 SSH session，以及与 application 不一致的 destination；proxy logs 可重建 streams。
+**检测：** 识别支持隧道的进程、CONNECT/SOCKS 协商、持续时间较长的 SSH 会话，以及与应用程序不相符的目标；代理日志可用于还原数据流。
 
-## URL-rewriting web proxy and browser proxy extension
+## <span class="translation-source-anchor" id="url-rewriting-web-proxy-and-browser-proxy-extension"></span>URL 重写 Web 代理和浏览器代理扩展
 
-**Mechanics：**网站获取 destination 并通过自身 origin 重写 links/forms，或 extension 将 browser requests 指向 proxy。destination 看到的是该 service；service 可在 TLS termination 后读取明文，并注入或保留 content。
+**机制：** 网站获取目标内容，并通过自身源站重写链接/表单；或者由扩展将浏览器请求定向至代理。目标站点看到的是该服务，而服务在 TLS 终止后可以看到明文，并注入或留存内容。
 
-**Pros：**无需 system-wide client；适合简单 browsing 且速度快；VPN 无法安装时仍可使用。
+**优点：** 无需安装系统级客户端；简单浏览时速度快；无法安装 VPN 时也能使用。
 
-**Cons：**proxy 可读取 credentials/content、重写 downloads 并 fingerprint 用户；scripts/WebSockets/downloads 可能绕过；browser extension 具有广泛权限；anonymity set 小且经常被阻断。
+**缺点：** 代理可以读取凭据/内容、改写下载内容并对用户进行指纹识别；脚本/WebSocket/下载可能绕过代理；浏览器扩展权限广泛；匿名用户群体小且经常遭到封锁。
 
-**Procedure：**(1) 仅使用组织运营的 proxy 进行获授权测试；(2) 在 disposable browser 中隔离，禁止 personal accounts；(3) 禁止输入 password 和下载敏感内容；(4) 在自有页面确认每个 subresource 都通过 proxy 解析；(5) 测试 WebSocket、download 和 form 行为；(6) 使用后移除 extension/profile。
+**流程：**（1）仅在授权测试中使用由组织运营的代理；（2）在一次性浏览器中隔离使用，不登录个人账户；（3）禁止输入密码和下载敏感内容；（4）验证自有页面上的每个子资源都通过代理解析；（5）测试 WebSocket、下载和表单行为；（6）使用后移除扩展/配置文件。
 
-**Detection：**destination 记录 proxy；enterprise proxy/DNS 和 extension inventory 可识别该 service；content-security/reporting 或自有 canary subresources 可发现 direct bypass；proxy logs 将 user session 映射到 target。
+**检测：** 目标站点日志会记录代理；企业代理/DNS 和扩展清单可识别该服务；内容安全策略/报告或自有金丝雀子资源可揭示直接绕过；代理日志可将用户会话映射到目标。
 
-## Multi-hop proxy or provider multi-hop VPN
+## <span class="translation-source-anchor" id="multi-hop-proxy-or-provider-multi-hop-vpn"></span>多跳代理或服务商提供的多跳 VPN
 
-**Mechanics：**entry 看到 source，一个或多个 traversal relay 将其与看到 destination 的 exit 分离。
+**机制：** 入口节点可以看到源地址，而一个或多个中继节点将其与出口节点分隔开；出口节点则可以看到目标地址。
 
-**Pros：**普通 relay 无需同时知道两端；一个 node 故障或被扣押时暴露的信息更少；地理位置灵活。
+**优点：** 通常没有单个中继节点能同时看到两端；单个节点故障/被查封时泄露的信息较少；地理位置灵活。
 
-**Cons：**共享 administration/logs 会破坏分离；存在 latency、timing correlation、更多 failure 和 DNS route；相同的 account/payment 可将所有 hop 关联起来。
+**缺点：** 共同的管理方/日志会破坏这种隔离；增加延迟；可能遭受时序关联分析；故障点和 DNS 路径增多；同一账户/付款信息可能将所有跳点关联起来。
 
-**Procedure：**(1) 明确每个 hop 要移除的 observer；(2) 在分离重要时，使用独立管理的自有/批准 relay；(3) 对 workload 强制 entry-only access；(4) 确保每个 relay 只能访问下一个 hop；(5) 验证每一层的 logs；(6) 停止每个 hop，确认 fail-closed 行为。使用 [Lab 1](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain) 复现。
+**流程：**（1）明确每个跳点能排除哪类观察者；（2）需要隔离时，使用由不同主体独立管理的自有/获批中继；（3）强制工作负载只能访问入口节点；（4）确保每个中继只能连接下一个跳点；（5）核查每一层的日志；（6）停止各跳点，并确认故障时会安全关闭。通过 [实验室 1](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain) 重现。
 
-**Detection：**关联相邻 NetFlow 的 timing/volume、重复的 proxy handshake 和共同的 controller infrastructure；不要根据 exit 推断 operator geography。
+**检测：** 关联相邻 NetFlow 的时序/流量、重复的代理握手和共同的控制器基础设施；不要根据出口节点推断操作者的地理位置。
 
-## Split-knowledge application relay and OHTTP
+## <span class="translation-source-anchor" id="split-knowledge-application-relay-and-ohttp"></span>分离知情的应用中继与 OHTTP
 
-**Mechanics：**client 将无状态 HTTP message 加密到 gateway，并通过 relay 发送。relay 可看到 client IP 但看不到 request；gateway 可看到 request，但通常只能看到 relay IP。
+**机制：** 客户端将无状态 HTTP 消息加密后发送至网关，并通过中继转发。中继能看到客户端 IP，但看不到请求；网关能看到请求，但通常只能看到中继 IP。
 
-**Pros：**对受支持 request 提供强而可审计的 privacy partition；开销低于通用 anonymity network。
+**优点：** 对于受支持的请求，可实现强大且可审计的隐私隔离；开销低于通用匿名网络。
 
-**Cons：**不是任意 browsing；cookies/authentication 可能重新关联；relay/gateway collusion 和 traffic analysis 仍然存在；application 必须实现该功能。
+**缺点：** 不支持任意浏览；Cookie/身份验证可能重新关联身份；中继与网关串通及流量分析的风险依然存在；应用必须实现此功能。
 
-**Procedure：**(1) 选择明确支持 RFC 9458 的 application；(2) 通过官方 configuration path 验证 gateway keys；(3) 避免稳定的 per-user fields；(4) 仅发送受支持的 stateless request；(5) 比较 relay、gateway 和 target logs；(6) 测试 key rotation/failure，确保没有 direct fallback。<sup>[[2]](#references)</sup>
+**步骤：**（1）选择明确支持 RFC 9458 的应用；（2）通过官方配置途径验证网关密钥；（3）避免使用稳定的用户专属字段；（4）仅发送受支持的无状态请求；（5）对比中继、网关和目标端的日志；（6）测试密钥轮换及故障情形，确保不会直接回退。<sup>[[2]](#references)</sup>
 
-**Detection：**enterprise endpoint 可暴露 initiating process 和 OHTTP relay；gateway 可检测 malformed/replayed traffic；timing 和稳定的 payload/account fields 可关联 requests。
+**检测：** 企业终端可查看发起请求的进程及 OHTTP 中继；网关可检测格式错误或重放流量；时间信息以及稳定的载荷或账户字段可能使请求被关联。
 
-## MASQUE CONNECT-UDP/CONNECT-IP and HTTP privacy proxies
+## <span class="translation-source-anchor" id="masque-connect-udpconnect-ip-and-http-privacy-proxies"></span>MASQUE CONNECT-UDP/CONNECT-IP 和 HTTP 隐私代理
 
-**Mechanics：**HTTP Extended CONNECT over TLS/QUIC 通过 proxy 携带 UDP 或 IP packets。它可以实现现代 VPN-like tunnel，并将 transport 融入 HTTP/3，但 proxy 仍是 observer。<sup>[[3]](#references)</sup>
+**机制：** 通过 TLS/QUIC 上的 HTTP Extended CONNECT，经由代理传输 UDP 或 IP 数据包。它可以实现类似现代 VPN 的隧道，并让传输流量与 HTTP/3 融合，但代理仍然可以观察流量。<sup>[[3]](#references)</sup>
 
-**Pros：**multiplexing/roaming 高效；支持 UDP 或完整 IP；可通过现代 HTTP infrastructure 部署。
+**优点：** 高效多路复用与漫游；支持 UDP 或完整 IP；可通过现代 HTTP 基础设施部署。
 
-**Cons：**不是 anonymity network；proxy/account 可看到 source 和 destination；QUIC/HTTP fingerprints 与 well-known paths 对 endpoint/provider 可见。
+**缺点：** 这不是匿名网络；代理或账户可看到来源和目的地；终端及服务提供商可见 QUIC/HTTP 指纹和众所周知的路径。
 
-**Procedure：**(1) 使用记录支持 RFC 9298/9484 的 client/service；(2) authentication proxy certificate/configuration；(3) 定义允许的 target routes；(4) 在 path 内启用 encrypted DNS；(5) 使用自有 endpoint 验证 UDP、TCP、IPv6 和 failover；(6) 检查 proxy request 和 flow logs。
+**步骤：**（1）使用明确说明支持 RFC 9298/9484 的客户端或服务；（2）验证代理证书/配置；（3）定义允许的目标路由；（4）在传输路径中启用加密 DNS；（5）使用自有终端验证 UDP、TCP、IPv6 和故障转移；（6）检查代理请求日志和流量日志。
 
-**Detection：**endpoint 可看到 client process 和 virtual interface；网络可将持续的 QUIC/TLS 到 proxy 流量分类；proxy logs 暴露 CONNECT target/path 和 assigned routes。
+**检测：** 终端可看到客户端进程和虚拟接口；网络可识别持续发往代理的 QUIC/TLS 流量；代理日志会暴露 CONNECT 目标/路径及分配的路由。
 
-## Tor Browser
+## <span class="translation-source-anchor" id="tor-browser"></span>Tor 浏览器
 
-**Mechanics：**Tor 选择 guard、middle 和 exit relay；分层加密限制每个 relay 能看到的内容。Tor Browser 提供旨在抵抗 fingerprinting 的标准化 browser。
+**机制：** Tor 会选择入口、中间和出口中继；分层加密限制了每个中继能看到的信息。Tor 浏览器提供标准化浏览器，旨在抵御指纹识别。
 
-**Pros：**大型公共 anonymity set；普通 relay 不会同时知道两端；无需运行 server 即可实现 destination unlinkability。
+**优点：** 庞大的公共匿名集合；普通的单个中继无法同时知道通信双方；无需自行运营服务器即可避免目的地与用户关联。
 
-**Cons：**速度较慢；以 TCP 为主；exit reputation/blocks；login 和主动披露会识别用户；低延迟 timing correlation 仍然存在。
+**缺点：** 速度较慢；主要面向 TCP；出口节点可能声誉不佳或遭到封锁；登录和主动披露信息会暴露用户身份；低延迟时序关联仍然可能。
 
-**Procedure：**(1) 从项目官方来源下载并验证 Tor Browser；(2) 保持默认设置并避免 extensions；(3) 选择适当的 security level；(4) 创建独立 identity/session；(5) 避免 identifying accounts 和外部 active documents；(6) 使用 HTTPS 或 authenticated onion services；(7) 仅使用自有 endpoint 验证 exit。<sup>[[4]](#references)</sup>
+**步骤：**（1）从项目官网下载安装并验证 Tor 浏览器；（2）保留默认设置，不安装扩展；（3）选择适当的安全级别；（4）创建独立身份/会话；（5）避免使用可识别身份的账户和外部主动内容文档；（6）使用 HTTPS 或经过身份验证的洋葱服务；（7）仅通过自有终端验证出口节点。<sup>[[4]](#references)</sup>
 
-**Detection：**除非使用 bridge/transport，否则本地网络可识别已知 guard traffic；destination 可看到 exits 和 Tor Browser behavior；端到端 observer 可关联 timing/volume。
+**检测：** 除非使用网桥/传输插件，否则本地网络可识别已知的入口流量；目标端可看到出口节点和 Tor 浏览器行为；端到端观察者可根据时间和流量进行关联。
 
-## Tor bridges and pluggable transports
+## <span class="translation-source-anchor" id="tor-bridges-and-pluggable-transports"></span>Tor 网桥与可插拔传输
 
-**Mechanics：**非公开 bridge 取代 public guard；obfs4、Snowflake 或 WebTunnel 改变 first-hop transport，以抵抗简单 blocking/probing。
+**机制：** 非公开网桥取代公共入口节点；obfs4、Snowflake 或 WebTunnel 会改变第一跳的传输方式，以抵御简单的封锁/探测。
 
-**Pros：**绕过 censorship，并隐藏明显的 public-relay destination；进入后仍保留 Tor circuit。
+**优点：** 可绕过审查，并隐藏显而易见的公共中继目的地；进入网络后仍保留 Tor 电路。
 
-**Cons：**transport patterns/bridge discovery 仍可能发生；性能可变；无法额外防护 accounts 或 global timing。
+**缺点：** 仍可能识别传输模式或发现网桥；性能不稳定；无法增强对账户或全局时序分析的防护。
 
-**Procedure：**(1) 先尝试 direct Tor；(2) 在 Tor Browser Connection settings 中选择内置的受支持 transport，或请求官方 bridge；(3) 不要使用随机 binaries/lists；(4) 连接并运行无害测试；(5) 测试 reconnect 和 clock；(6) 保持其他 browser settings 为标准设置。<sup>[[5]](#references)</sup>
+**步骤：**（1）先尝试直接连接 Tor；（2）在 Tor 浏览器的“连接”设置中，选择内置的受支持传输方式，或申请官方网桥；（3）不要使用来源不明的二进制文件或列表；（4）连接并进行无害测试；（5）测试重新连接和时钟；（6）保持所有其他浏览器设置为标准设置。<sup>[[5]](#references)</sup>
 
-**Detection：**censor 使用 destination discovery、protocol/flow classification 和 active probing；defender 应区分 circumvention use 与 compromise，并依赖 endpoint process/context。
+**检测：** 审查者会使用目的地发现、协议/流量分类和主动探测；防御者应区分规避审查的使用与系统失陷，并依据端点进程和上下文进行判断。
 
-## VPN before Tor and Tor before VPN
+## <span class="translation-source-anchor" id="vpn-before-tor-and-tor-before-vpn"></span>先连接 VPN 再使用 Tor，以及先使用 Tor 再连接 VPN
 
-**Mechanics：**VPN-before-Tor 将 direct Tor use 隐藏于 access ISP，但向 VPN 暴露 source。Tor-before-VPN 将 post-Tor traffic 和通常稳定的 customer/tunnel identity 交给 VPN。
+**机制：** 先连接 VPN 再使用 Tor，可向接入 ISP 隐藏直接使用 Tor 的情况，但 VPN 会看到源地址。先使用 Tor 再连接 VPN，则 VPN 接收的是经过 Tor 的流量，并且通常能看到稳定的客户/隧道身份。
 
-**Pros：**设计正确时可移除特定 observer；可访问阻止其中一层的网络。
+**优点：** 设计得当时，可消除特定观察者的可见性；还能接入屏蔽其中一层的网络。
 
-**Cons：**复杂度、罕见 fingerprint、leaks、较小 anonymity set 和虚假信心；Tor Project 将这些组合视为 advanced。<sup>[[6]](#references)</sup>
+**缺点：** 复杂、指纹罕见、可能泄漏、匿名集合缩小且容易产生虚假的安全感；Tor Project 将此类组合视为高级用法。<sup>[[6]](#references)</sup>
 
-**Procedure：**(1) 写明移除的 observer 和引入的新 observer；(2) 使用 disposable environment；(3) 仅建立预期的 outer path；(4) 强制 firewall routes；(5) 验证 DNS/IPv4/IPv6 和每种 failure order；(6) 比较两个 provider 的可见性；(7) 如果没有可测量优势，则放弃该 stack。
+**步骤：**（1）写明要排除的观察者和因此引入的新观察者；（2）使用一次性环境；（3）仅建立预期的外层路径；（4）强制执行防火墙路由；（5）验证 DNS/IPv4/IPv6 以及各种故障时的顺序；（6）比较两家服务提供商各自能看到的信息；（7）如果没有可衡量的优势，就弃用这一套配置。
 
-**Detection：**local/VPN/Tor observers 可看到不同的相邻层；timing 仍然是端到端的；不寻常的嵌套 tunnel fingerprints 和 provider accounts 可能关联 sessions。
+**检测：** 本地网络、VPN 和 Tor 的观察者分别能看到相邻的不同网络层；端到端的时序关联仍然存在；异常的嵌套隧道指纹和服务商账户可能会将会话关联起来。
 
-## Onion service
+## <span class="translation-source-anchor" id="onion-service"></span>洋葱服务
 
-**Mechanics：**client 和 service 都构建 Tor circuits 到 rendezvous，从而隐藏 service IP 并避免 exit。
+**机制：** 客户端和服务各自通过 Tor 建立到汇合点的电路，从而隐藏服务 IP 并避免使用出口节点。
 
-**Pros：**保护 source 和 service location；端到端 onion authentication；没有 public inbound port；可选 client authorization。
+**优点：** 保护源地址和服务位置；提供端到端洋葱认证；无需公开的入站端口；还可选择启用客户端授权。
 
-**Cons：**updates/analytics/errors 可能泄漏 origin；onion key 至关重要；application identity/timing 和 host compromise 仍然存在。
+**缺点：** 更新、分析工具和错误信息可能泄露源站信息；洋葱密钥至关重要；应用身份、时序信息和主机失陷仍是风险。
 
-**Procedure：**(1) 隔离 application，并仅绑定到 loopback/socket；(2) 安装受支持的 Tor；(3) 按官方说明配置 v3 onion service；(4) 仅在需要稳定 identity 时保护/备份 key；(5) 对封闭使用添加 client authorization；(6) 移除 third-party fetches；(7) 从外部验证 origin 不可达。<sup>[[7]](#references)</sup>
+**步骤：**（1）隔离应用，并将其绑定到回环地址/套接字；（2）安装受支持的 Tor；（3）按照官方说明配置 v3 洋葱服务；（4）仅在需要稳定身份时保护/备份其密钥；（5）为封闭使用添加客户端授权；（6）移除第三方资源请求；（7）从外部验证无法访问源站。<sup>[[7]](#references)</sup>
 
-**Detection：**host/network defender 可发现 Tor process/configuration 和 outbound circuits；application errors、DNS、certificates 或 third-party resources 可能暴露 origin。
+**检测：** 主机/网络防御者可发现 Tor 进程、配置和出站电路；应用错误、DNS、证书或第三方资源可能暴露源站。
 
-## I2P internal services
+## <span class="translation-source-anchor" id="i2p-internal-services"></span>I2P 内部服务
 
-**Mechanics：**I2P 为 overlay 内的 destination 使用独立的单向 inbound/outbound tunnels；public-Internet outproxy 会增加 trust point。
+**机制：** I2P 使用彼此分离的单向入站/出站隧道，访问覆盖网络内的目的地；访问公共互联网的出站代理会引入一个信任点。
 
-**Pros：**去中心化的 internal publishing；不依赖官方 exit；独立的 inbound/outbound paths。
+**优点：** 支持去中心化的内部发布；不依赖官方出口；入站和出站路径彼此分离。
 
-**Cons：**不是通用 web 替代品；生态较小；存在长期 peer behavior；outproxy 可观察 public browsing。
+**缺点：** 不能替代通用 Web；生态规模较小；节点行为会持续较长时间；出站代理可以观察公共网络浏览活动。
 
-**Procedure：**(1) 从官方来源安装；(2) 使用 dedicated context；(3) 允许 integration/bandwidth stabilization；(4) 访问自有的 I2P-native service；(5) 除非明确需要，否则避免 outproxy；(6) 验证 shutdown 不会出现 direct fallback；(7) 检查本地 peer 和 service logs。<sup>[[8]](#references)</sup>
+**步骤：**（1）从官方来源安装；（2）使用专用环境；（3）等待网络集成和带宽趋于稳定；（4）访问 I2P 原生的自有服务；（5）除非明确需要，否则避免使用出站代理；（6）验证关闭后不会直接回退连接；（7）检查本地节点和服务日志。<sup>[[8]](#references)</sup>
 
-**Detection：**本地网络可看到长期 peer traffic 和 bootstrap behavior；endpoint 暴露 router/application processes；outproxy 记录 exits。
+**检测：** 本地网络可看到长期持续的节点流量和引导行为；端点会暴露路由器/应用进程；出站代理会记录出口流量。
 
-## Mixnets
+## <span class="translation-source-anchor" id="mixnets"></span>混合网络
 
-**Mechanics：**fixed-size packets、batching、delay、reordering 和 cover traffic 降低 timing correlation；gateway 为 applications 提供桥接。
+**机制：** 定长数据包、批处理、延迟、重排和掩护流量可降低时序关联；网关负责连接应用。
 
-**Pros：**比 low-latency proxy 更能抵抗 timing analysis；适用于 asynchronous messages/transactions。
+**优点：** 比低延迟代理更能抵抗时序分析；适用于异步消息/事务。
 
-**Cons：**latency、bandwidth overhead、部署规模较小和 application 限制；gateway/account metadata 可能持久存在。
+**缺点：** 延迟和带宽开销较大，部署范围和应用支持有限；网关/账户元数据可能会长期留存。
 
-**Procedure：**(1) 选择维护中的 client 和受支持的 application；(2) 阅读实际 threat model；(3) 在独立 compartment 中安装；(4) 向自有 endpoint 发送无害数据；(5) 测量 latency/reliability 和 reply path；(6) 测试 gateway failure；(7) 不要仅为提速而禁用 delays/cover traffic。<sup>[[9]](#references)</sup>
+**操作步骤：**（1）选择维护中的客户端和受支持的应用；（2）阅读实际威胁模型；（3）在单独的隔离环境中安装；（4）向自己控制的端点发送无害数据；（5）测量延迟/可靠性和回复路径；（6）测试网关故障；（7）切勿仅为提升速度而关闭延迟机制/掩护流量。<sup>[[9]](#references)</sup>
 
-**Detection：**endpoint 可识别 client；access network 可对 gateway/packet cadence 分类；gateway 和 exit 观察相邻角色，而更广泛的 correlation 需要更长的统计窗口。
+**检测：** 端点可识别客户端；接入网络可对网关/数据包发送节奏进行分类；网关和出口节点可观察各自相邻的角色，而更广泛的关联分析需要更长的统计时间窗口。
 
-## GNUnet anonymous file sharing
+## <span class="translation-source-anchor" id="gnunet-anonymous-file-sharing"></span>GNUnet 匿名文件共享
 
-**Mechanics：**GNUnet 可通过 peers 路由 publish/search/download requests，并根据 anonymity level 添加 cover traffic。其文档警告，默认 level 1 不要求 cover traffic，强大的 traffic analysis 可能识别 origin。<sup>[[10]](#references)</sup>
+**工作机制：** GNUnet 可通过对等节点转发发布/搜索/下载请求，并根据匿名级别添加掩护流量。其自身文档警告称，默认级别 1 不要求掩护流量，而且强大的流量分析可能识别出来源。<sup>[[10]](#references)</sup>
 
-**Pros：**去中心化、application-native 的 anonymous sharing；可调节 cover-traffic 要求。
+**优点：** 去中心化、原生支持应用的匿名共享；可调整掩护流量要求。
 
-**Cons：**不是普通 anonymous web access；性能和存储成本；peer 与 traffic-analysis 限制；GNUnet VPN 文档指出其 IP overlay 不提供良好的 anonymity。
+**缺点：** 不能用于普通的匿名网页访问；会带来性能/存储开销；存在对等节点和流量分析方面的局限；GNUnet VPN 文档指出，其 IP 覆盖网络无法提供良好的匿名性。
 
-**Procedure：**(1) 安装维护中的官方 build；(2) 隔离 test peer；(3) 限制 bandwidth/storage；(4) 使用选定的 anonymity level 发布无害且唯一的 test file；(5) 从另一个自有 peer 获取；(6) 记录 cover-traffic 和 latency；(7) 不要声称 IP VPN component 提供等效 anonymity。
+**操作步骤：**（1）安装仍在维护的官方构建版本；（2）隔离一个测试对等节点；（3）限制带宽/存储；（4）选择匿名级别，发布一个无害且独特的测试文件；（5）从另一个自己控制的对等节点获取该文件；（6）记录掩护流量和延迟；（7）不要声称 IP VPN 组件能提供同等的匿名性。
 
-**Detection：**peer bootstrap、overlay traffic、本地 datastore/process 和 file identifiers；广泛的 observer 可将 traffic volume 与 cover traffic 对比分析。
+**检测：** 对等节点引导过程、覆盖网络流量、本地数据存储/进程和文件标识符；广域观察者可将流量量与掩护流量进行对比分析。
 
-## Encrypted DNS, ODoH and ECH
+## <span class="translation-source-anchor" id="encrypted-dns-odoh-and-ech"></span>加密 DNS、ODoH 和 ECH
 
-**Mechanics：**DoH/DoT/DoQ 将 traffic 加密到 resolver；ODoH 在 proxy 和 resolver 之间分离 client address 与 query；ECH 加密 inner TLS ClientHello/server name。
+**工作机制：** DoH/DoT/DoQ 会将数据加密后发送给解析器；ODoH 在代理和解析器之间拆分客户端地址与查询内容；ECH 会加密内部 TLS ClientHello/服务器名称。
 
-**Pros：**从部分本地 observer 移除明文 DNS/SNI；ODoH 分割 source/query knowledge。
+**优点：** 可避免某些本地观察者看到明文 DNS/SNI；ODoH 将来源和查询信息分开。
 
-**Cons：**不是 IP-anonymity path；resolver/proxy/server 仍保留各自角色；destination IP/timing/volume 和 endpoint 仍然存在；fallback 可能泄漏。
+**缺点：** 这并不是 IP 匿名化路径；解析器/代理/服务器仍各自承担相应角色；目的地 IP/时序/流量量及端点仍然可见；回退机制可能造成泄露。
 
-**Procedure：**(1) 决定由 OS、application 或 tunnel 负责 DNS；(2) 启用 strict encrypted mode 或受支持的 ODoH；(3) 测试唯一的自有 domain；(4) 在本地 capture，确认没有明文 query；(5) 使 resolver 失效并验证预期行为；(6) 对 ECH，确认 server diagnostics 显示接受 inner ClientHello。<sup>[[11]](#references)</sup>
+**操作步骤：**（1）选择由操作系统、应用还是隧道处理 DNS；（2）启用严格加密模式或受支持的 ODoH；（3）测试一个自己控制的唯一域名；（4）在本地抓包，确认没有明文查询；（5）使解析器失效，并验证行为是否符合预期；（6）对于 ECH，确认服务器诊断信息显示已接受内部 ClientHello。<sup>[[11]](#references)</sup>
 
-**Detection：**endpoint/resolver logs 暴露 queries；网络可识别 encrypted-resolver endpoints 和 destination flows；即使在 path 上隐藏，ECH state 仍对 endpoint/CDN 可见。
+**检测：** 端点/解析器日志会暴露查询内容；网络可识别加密解析器端点和目的地流量；即使 ECH 在传输路径上不可见，端点/CDN 仍可看到 ECH 状态。
 
-## Split-provider privacy relay
+## <span class="translation-source-anchor" id="split-provider-privacy-relay"></span>由不同服务商分担信息的隐私中继
 
-**Mechanics：**iCloud Private Relay 等产品使用知道 client 的 ingress 和知道 destination 的独立 egress，并进行粗略区域处理。
+**工作机制：** iCloud Private Relay 等产品由入口节点和独立运营的出口节点组成：前者知道客户端，后者知道目的地，并采用粗略的区域定位。
 
-**Pros：**低摩擦的 split knowledge；速度快；为受支持的 traffic 集成 DNS/web protection。
+**优点：** 以较低的使用门槛分隔信息；速度快；可为受支持的流量集成 DNS/网页保护。
 
-**Cons：**product/application scope 有限；account/platform provider 仍可识别 customer；不是任意的 system anonymity；存在 collusion/legal 和 timing 风险。
+**缺点：** 产品/应用适用范围有限；账户/平台提供商仍能识别客户；不能让任意系统流量匿名；存在串通/法律和时序风险。
 
-**Procedure：**(1) 确认具体支持的 applications 和 traffic types；(2) 在适当时使用 dedicated platform context 启用功能；(3) 选择 region behavior；(4) 分别测试 Safari/DNS 和不受支持的 applications；(5) 检查 destination address；(6) 测试 network switching/failure。<sup>[[12]](#references)</sup>
+**操作步骤：**（1）确认具体支持的应用和流量类型；（2）适当时，在专用平台环境中启用该功能；（3）选择区域处理方式；（4）分别测试 Safari/DNS 和不受支持的应用；（5）检查目的地地址；（6）测试网络切换/故障。<sup>[[12]](#references)</sup>
 
-**Detection：**access 看到 ingress；destination 看到 egress；platform/relay logs 和 account records 覆盖各自层；不受支持的 applications 暴露普通路径。
+**检测：** 接入侧可看到入口流量；目标侧可看到出口流量；平台/中继日志和账户记录分别覆盖其所在层；不受支持的应用会暴露常规网络路径。
 
-## Remote browser, VDI, RDP or organization jump host
+## <span class="translation-source-anchor" id="remote-browser-vdi-rdp-or-organization-jump-host"></span>远程浏览器、VDI、RDP 或组织的跳板主机
 
-**Mechanics：**browsing/tool execution 在 remote system 上执行；destination 看到其 egress，而 workspace provider 看到 operator connection 和 control plane。
+**工作原理：** 浏览/工具执行发生在远程系统上；目标侧看到该系统的出口流量，而工作区提供商可看到操作员连接和控制平面。
 
-**Pros：**速度快；隔离危险内容；稳定且受控的 egress；disposable state 和强大的组织审计。
+**优点：** 速度快；可隔离有风险的内容；出口稳定且可控；状态可随时销毁，组织审计能力强。
 
-**Cons：**provider/admin 可观察 session/account；screen/clipboard/file channels 可能泄漏；remote browser fingerprint 可能独特；对 workspace owner 并不 anonymous。
+**缺点：** 提供商/管理员可以查看会话/账户；屏幕/剪贴板/文件通道可能泄露信息；远程浏览器指纹可能具有唯一性；对工作区所有者而言并非匿名。
 
-**Procedure：**(1) 为每个 engagement 创建一个 organization-owned workspace；(2) 要求 MFA 并限制 administration；(3) 禁用或限制 clipboard/upload/download；(4) 通过批准的固定 egress 路由；(5) 不使用 personal IdP/sync；(6) 仅导出经过审查的 evidence；(7) 按计划销毁 workspace 和 credentials。
+**流程：** (1) 每项委托创建一个归组织所有的工作区；(2) 要求使用 MFA 并限制管理权限；(3) 禁用或限制剪贴板/上传/下载；(4) 通过经批准的固定出口路由；(5) 不使用个人 IdP/同步服务；(6) 仅导出经过审核的证据；(7) 按计划销毁工作区和凭据。
 
-**Detection：**provider 和 IdP logs 将 user 映射到 session；destination 对 workspace egress/browser 进行聚类；enterprise defender 识别 remote-control protocols 和异常 cloud sessions。
+**检测：** 提供商和 IdP 日志可将用户与会话关联起来；目标侧看到的流量会集中来自工作区出口/浏览器；企业防御人员可识别远程控制协议和异常云会话。
 
-## Public or guest Wi-Fi
+## <span class="translation-source-anchor" id="public-or-guest-wi-fi"></span>公共或访客 Wi-Fi
 
-**Mechanics：**traffic 通过场所 NAT 或在那里启动的 tunnel 退出。
+**工作原理：** 流量经场所 NAT 出口，或通过在该处启动的隧道传输。
 
-**Pros：**速度高且使用共享的非家庭 address；无需专用基础设施。
+**优点：** 速度快，使用共享的非家庭地址；无需专用基础设施。
 
-**Cons：**venue association/DHCP/portal、camera、purchase 和 location evidence；恶意 peers/AP；terms；物理风险。
+**缺点：** 场所关联信息/DHCP/门户、摄像头、购买记录和位置证据；恶意的同网设备/AP；使用条款；人身安全风险。
 
-**Procedure：**(1) 获取向 guest 提供的 access，并向 staff 验证 SSID；(2) 使用已修补的 low-trust device；(3) 禁用 sharing/auto-join 并启用 private MAC；(4) 不使用复用 identity 完成 portal；(5) 启动 fail-closed VPN/Tor path；(6) 验证 tethered traffic；(7) 忘记该 network。
+**流程：** (1) 使用提供给访客的网络，并向工作人员核实 SSID；(2) 使用已安装补丁、低信任级别的设备；(3) 禁用共享/自动加入并启用私有 MAC 地址；(4) 不使用重复身份信息完成门户验证；(5) 启动故障时默认阻断的 VPN/Tor 路径；(6) 验证经由共享网络的流量；(7) 忘记该网络。
 
-**Detection：**venue 关联 AP、MAC、DHCP、portal 和 time；destination 看到 venue/tunnel；调查人员结合 physical 和 device evidence。绝不绕过 access control。
+**检测：** 场所可关联 AP、MAC、DHCP、门户和时间信息；目标侧看到场所/隧道出口；调查人员会结合实体和设备证据。切勿绕过访问控制。
 
-## Travel router
+## <span class="translation-source-anchor" id="travel-router"></span>旅行路由器
 
-**Mechanics：**operator-owned router 加入 venue Wi-Fi/Ethernet，并通过强制 tunnel policy 提供隔离的内部网络。
+**工作原理：** 由操作员自有的路由器接入场所 Wi-Fi/以太网，并提供隔离的内部网络，同时强制执行隧道策略。
 
-**Pros：**隔离 workstations；集中式 kill switch/DNS；一致的 client network；保护 privileged endpoints 免受本地 broadcasts。
+**优点：** 隔离工作站；提供集中式终止开关/DNS；客户端网络一致；可保护高权限终端免受本地广播影响。
 
-**Cons：**router 形成稳定的 radio/DHCP fingerprint；增加 attack surface；captive portal 和 tethering 可能绕过 tunnel。
+**缺点：** 路由器会形成稳定的无线电/DHCP 指纹；增加攻击面；强制门户和网络共享可能绕过隧道。
 
-**Procedure：**(1) 更新受支持的 firmware；(2) 设置唯一 management credentials，并禁用 WAN admin/WPS/UPnP；(3) 在允许时配置 private upstream MAC；(4) 创建独立 internal SSID；(5) 强制 full-tunnel DNS/IPv6 firewall policy；(6) 测试 portal、reconnect 和 tunnel failure。
+**流程：** (1) 更新至受支持的固件；(2) 设置独有的管理凭据，并禁用 WAN 管理/WPS/UPnP；(3) 在许可情况下配置私有上游 MAC 地址；(4) 创建单独的内部 SSID；(5) 强制执行全隧道 DNS/IPv6 防火墙策略；(6) 测试门户、重新连接和隧道故障情况。
 
-**Detection：**venue 看到 router association 和 traffic shape；本地 RF/DHCP fingerprinting 可识别它；VPN provider 看到 venue source。
+**检测：** 场所可看到路由器接入及流量特征；本地射频/DHCP 指纹识别可识别该路由器；VPN 提供商可看到场所来源。
 
-## Cellular, prepaid SIM and eSIM
+## <span class="translation-source-anchor" id="cellular-prepaid-sim-and-esim"></span>蜂窝网络、预付费 SIM 卡和 eSIM
 
-**Mechanics：**modem 使用 carrier radio access，通常位于 carrier NAT 后；VPN/Tor layer 可改变 destination-visible exit。
+**工作原理：** 调制解调器通过运营商无线接入网络连接，通常使用运营商 NAT；VPN/Tor 层可改变目标侧可见的出口。
 
-**Pros：**独立于本地 wired/Wi-Fi network；移动；速度高；适合授权 drop 的 backhaul。
+**优点：** 独立于本地有线/Wi-Fi 网络；便携；速度快；可作为经授权现场部署的有用回程链路。
 
-**Cons：**carrier 知道 subscriber/eSIM、IMSI、IMEI、cells、time 和 assigned ports；registration laws 各不相同；与个人 phone 共处会关联 devices。
+**缺点：** 运营商知道订户/eSIM、IMSI、IMEI、基站、时间和分配的端口；登记法规因地而异；与个人手机同时出现在同一地点会将设备关联起来。
 
-**Procedure：**(1) 按法律要求并使用准确资料获得 service；(2) 使用 organization-owned 的独立 modem/device；(3) 向 exercise controller 登记；(4) 禁用无关 radios/accounts；(5) 建立批准的 tunnel；(6) 测试 tethered clients 是否确实通过该 tunnel；(7) 出行前验证 provider 和 retention 假设。<sup>[[13]](#references)</sup>
+**流程：**（1）依法办理服务，准确填写所需信息；（2）使用组织所有的独立调制解调器/设备；（3）向演练控制人员登记；（4）禁用无关的无线电设备/账户；（5）建立获批的隧道；（6）测试网络共享客户端是否确实通过该隧道通信；（7）出行前核实对服务提供商及数据保留情况的假设。<sup>[[13]](#references)</sup>
 
-**Detection：**carrier records 和 RF location；enterprise USB/PCI/MDM inventory 与 rogue-hotspot surveys；destination/tunnel timing。
+**检测：** 运营商记录和无线电频率定位；企业 USB/PCI/MDM 资产清单及未授权热点调查；目的地与隧道的时间关联。
 
-## Satellite Internet and satellite downlink abuse
+## <span class="translation-source-anchor" id="satellite-internet-and-satellite-downlink-abuse"></span>卫星互联网与卫星下行链路滥用
 
-**Mechanics：**正常 service 使用 registered terminal/provider。过去的一种单向 DVB-S abuse 允许 beam 内的 receiver 观察发往合法 subscriber 的未加密 downlink traffic，同时使用另一条路径发送 outbound requests。
+**原理：** 正常服务使用已注册的终端/服务提供商。较早期的单向 DVB-S 滥用方式中，波束覆盖范围内的接收器可监听发往合法订户的未加密下行流量，同时通过另一条路径发送出站请求。
 
-**Pros：**覆盖范围广；独立的 last mile；历史上的单向 abuse 可将 C2 错误归因于 subscriber geography。
+**优点：** 覆盖范围广；末端链路独立；历史上的单向滥用可能将 C2 流量错误归因于订户所在地。
 
-**Cons：**equipment/RF/provider records；latency 和 coverage；现代双向系统有所不同；outbound path 和 asymmetric routing 仍是 evidence。
+**缺点：** 存在设备/无线电频率/服务提供商记录；延迟和覆盖受限；现代双向系统有所不同；出站路径和非对称路由仍会留下证据。
 
-**Procedure：**对于合法访问，注册自有 terminal，并按需要通过 tunnel 传输 traffic。要仿真历史 Turla behavior，应在无 RF 实验室中重放 synthetic one-way packet captures，测试 analyst 是否能检测到未发出 request 的 host 却收到 reply；不要拦截 live satellite traffic。<sup>[[14]](#references)</sup>
+**流程：** 如需合法使用，请注册自有终端，并按要求通过隧道传输流量。如要模拟 Turla 的历史行为，可在无射频实验室中重放合成的单向数据包捕获记录，并测试分析人员能否发现向从未发出请求的主机发送回复的情况；不得拦截实时卫星流量。<sup>[[14]](#references)</sup>
 
-**Detection：**provider/terminal telemetry、RF direction finding、impossible/asymmetric flow、RTT/routing inconsistency 和 malware configuration。
+**检测：** 服务提供商/终端遥测、无线电测向、不可能或非对称的流量、RTT/路由不一致，以及恶意软件配置。
 
-## Residential/mobile proxy or consented proxyware
+## <span class="translation-source-anchor" id="residentialmobile-proxy-or-consented-proxyware"></span>住宅/移动代理或经同意使用的代理软件
 
-**Mechanics：**backconnect gateway 分配 consumer broadband/mobile exits，可为 sticky 或 rotating。来源可能是经同意、欺骗性捆绑或恶意的。
+**原理：** 回连网关分配消费者宽带/移动网络出口，这些出口可以固定，也可以轮换。供给来源可能获得用户同意、被欺骗性捆绑，或具有恶意。
 
-**Pros：**速度高；可选择地理位置；consumer ASN 可避开部分 hosting blocks；pool 较大。
+**优点：** 速度快；可选择地理位置；消费者 ASN 可避开部分针对托管服务的封锁；资源池规模大。
 
-**Cons：**来源/同意和法律风险；broker 可看到 customer；受感染 exit 会伤害 victims；rotation 会产生 anomalies；昂贵且不可靠。
+**缺点：** 来源/同意情况和法律风险；代理商能看到客户；受感染的出口会危害受害者；轮换会造成异常；成本高且不可靠。
 
-**Procedure：**仅使用有记录且取得知情同意的 organization-owned agents 进行仿真：(1) 注册 test endpoints；(2) 清点 owners/IPs；(3) 配置 gateway；(4) 轮换 sticky/per-request modes；(5) 仅向自有 target 发送 traffic；(6) 比较 gateway/exit/target logs；(7) 移除所有 agents。
+**流程：** 仅使用有记录且经知情同意、由组织所有的代理进行模拟：（1）注册测试端点；（2）登记所有者/IP；（3）配置网关；（4）轮换固定模式/按请求模式；（5）仅向自有目标发送流量；（6）比对网关/出口/目标日志；（7）移除所有代理。
 
-**Detection：**impossible travel、rapid IP/ASN changes 中保持稳定的 browser/account、backconnect protocols、proxyware process/network artifacts 和 broker/controller relations。
+**检测：** 不可能的行程、浏览器/账户稳定但 IP/ASN 快速变化、回连协议、代理软件进程/网络痕迹，以及代理商与控制器之间的关联。
 
-## ORB, botnet and compromised edge-device relays
+## <span class="translation-source-anchor" id="orb-botnet-and-compromised-edge-device-relays"></span>ORB、僵尸网络与遭入侵的边缘设备中继
 
-**Mechanics：**租用或被入侵的 routers/IoT/servers 组成 access、traversal 和 exit roles，并作为 fleet 管理。多个 APT customer 可能共享该 fleet。
+**原理：** 租用或遭入侵的路由器/物联网设备/服务器组成访问、穿越和出口节点，由管理平台作为集群进行管理。多个 APT 客户可能共用这些资源。
 
-**Pros：**借用 reputation/geography；短期 exits；有弹性的 multi-hop mesh；actor 与 IP 的直接关联较弱。
+**优点：** 借用他方的信誉/地理位置；出口存续时间短；多跳网状结构具有韧性；行为者与 IP 之间缺少直接关联。
 
-**Cons：**criminal victimization；implant/controller 和 fleet patterns；intermediary seizure；性能不一致；operator/customer service records。
+**缺点：** 对受害者造成犯罪侵害；存在植入程序/控制器及集群模式；中间节点可能被查扣；性能不稳定；运营者/客户服务记录可能留下痕迹。
 
-**Procedure：**绝不入侵真实 devices。使用 [Lab 1](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain)：(1) 创建隔离的 entry/transit/target networks；(2) 连接自有的 dual-homed relay containers；(3) 仅转发一个 test port；(4) 发送无害 request；(5) 验证 target 只看到 exit；(6) 轮换 exit；(7) 拆除所有已命名 assets。<sup>[[15]](#references)</sup>
+**流程：** 绝不入侵真实设备。使用 [实验室 1](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain)：（1）创建隔离的入口/中转/目标网络；（2）接入自有的双网卡中继容器；（3）仅转发一个测试端口；（4）发送无害请求；（5）确认目标只看到出口节点；（6）轮换出口节点；（7）拆除所有已命名资产。<sup>[[15]](#references)</sup>
 
-**Detection：**跟踪 topology、ports/services、controller relations、implant fingerprints 和 node lifecycle；集中 edge configuration/flow/integrity telemetry；不要将 exit IP 等同于 actor。
+**检测：** 跟踪拓扑、端口/服务、控制器关联、植入程序特征和节点生命周期；集中收集边缘配置/流量/完整性遥测；不要将出口 IP 等同于行为者。
 
-## CDN redirector, domain fronting and domainless fronting
+## <span class="translation-source-anchor" id="cdn-redirector-domain-fronting-and-domainless-fronting"></span>CDN 重定向器、域名前置与无域名前置
 
-**Mechanics：**public edge 仅转发匹配 grammar 的 traffic；fronting 在 intermediary 允许时使用 benign outer SNI 和不同的 inner HTTP authority，或使用 blank SNI。
+**机制：** 公共边缘节点仅转发符合特定语法的流量；在中间设备允许的情况下，前置技术会使用无害的外层 SNI 和不同的内层 HTTP authority，或使用空 SNI。
 
-**Pros：**隐藏/保护 backend；快速的 global edge；将 destination 融入共享 service；可快速切换。
+**优点：** 隐藏/保护后端；全球边缘节点响应迅速；目标与共享服务融为一体；可快速切换。
 
-**Cons：**CDN 看到所有 routing 和 tenant；许多 provider 禁止 cross-tenant fronting；SNI/Host/process/flow 和 account artifacts；配置复用会聚类 campaigns。
+**缺点：** CDN 可看到全部路由信息和租户；许多提供商禁止跨租户前置；会留下 SNI/Host/进程/流量及账户痕迹；重复使用配置会使活动聚集显现。
 
-**Procedure：**仅在自有 reverse proxy 上使用 [Lab 2](authorized-adversary-emulation-labs.md#lab-2-snihost-mismatch-and-redirector-logging) 复现：创建 local certificate/edge，将一个 mismatched Host 路由到自有 target，记录 SNI 和 Host，发送 normal/mismatched requests，然后移除 containers。<sup>[[16]](#references)</sup>
+**步骤：** 仅在自有反向代理上使用 [实验 2](authorized-adversary-emulation-labs.md#lab-2-snihost-mismatch-and-redirector-logging) 复现：创建本地证书/边缘节点，将一个不匹配的 Host 路由到自有目标， 记录 SNI 和 Host，发送正常/不匹配的请求，然后移除容器。<sup>[[16]](#references)</sup>
 
-**Detection：**在 endpoint 或 terminating edge 比较 SNI/ECH/Host/`:authority`；关联 initiating process、tenant/origin、request grammar 和 flow cadence。
+**检测：** 在端点或终止 TLS 的边缘节点比较 SNI/ECH/Host/`:authority`；关联发起进程、租户/源站、请求语法和流量节奏。
 
-## Dynamic DNS, DGA, fast flux and double flux
+## <span class="translation-source-anchor" id="dynamic-dns-dga-fast-flux-and-double-flux"></span>动态 DNS、DGA、快速通量和双重快速通量
 
-**Mechanics：**DDNS 更新稳定 name；DGA 生成不断变化的 candidate names；fast flux 以低 TTL 轮换 service addresses；double flux 还会轮换 name servers。
+**机制：** DDNS 更新稳定的名称；DGA 派生不断变化的候选名称；快速通量以较短 TTL 轮换服务地址；双重快速通量还会轮换名称服务器。
 
-**Pros：**具有弹性的 discovery；可快速替换 infrastructure；通过多个 nodes 隐藏 controller。
+**优点：** 发现机制具有韧性；可快速替换基础设施；通过多个节点隐藏控制器。
 
-**Cons：**DNS 生成集中式 telemetry；entropy/NXDOMAIN/churn；低 TTL 和广泛的 ASN patterns；registration 和 authoritative infrastructure 仍然存在。
+**缺点：** DNS 会产生集中式遥测数据；存在熵值/NXDOMAIN/频繁变化等特征；TTL 较短且 ASN 模式广泛；注册信息和权威基础设施仍然存在。
 
-**Procedure：**使用 [Lab 3](authorized-adversary-emulation-labs.md#lab-3-fast-flux-dns-telemetry)：运行一个返回 RFC 5737 addresses、TTL 为五秒的自有 zone，反复 query，改变 synthetic epoch，并验证 analytics。绝不要将 test records 指向第三方。<sup>[[17]](#references)</sup>
+**步骤：** 使用[实验 3](authorized-adversary-emulation-labs.md#lab-3-fast-flux-dns-telemetry)：提供一个自有区域，返回 TTL 为五秒的 RFC 5737 地址，反复查询，更改合成纪元并验证分析结果。切勿将测试记录指向第三方。<sup>[[17]](#references)</sup>
 
-**Detection：**滑动窗口中的 unique answers/ASNs、median TTL、geography、authoritative churn、DGA NXDOMAIN/lexical/temporal clusters 和 process follow-on；结合 context 排除合法 CDN。
+**检测：** 使用滑动窗口统计唯一应答/ASN、TTL 中位数、地理位置和权威服务器变更；分析 DGA 的 NXDOMAIN、词法及时间聚类，以及后续进程行为；结合上下文排除合法 CDN。
 
-## Legitimate web service, dead-drop resolver and one-way tasking
+## <span class="translation-source-anchor" id="legitimate-web-service-dead-drop-resolver-and-one-way-tasking"></span>合法 Web 服务、死信箱解析器和单向任务下发
 
-**Mechanics：**public post、repository、document、object 或 feed 包含 encoded current endpoint 或 task。client 可能通过另一条 channel 返回结果。
+**机制：** 公共帖子、代码库、文档、对象或信息流中包含经过编码的当前端点或任务。客户端可以通过另一条通道返回结果。
 
-**Pros：**使用高 reputation service；TLS；无需更改 binary 即可轮换 endpoint；asymmetric tasking 使简单 flow correlation 更困难。
+**优点：** 借助获准使用且信誉良好的服务；使用 TLS；无需更改二进制文件即可轮换端点；非对称任务下发会干扰简单的流量关联。
 
-**Cons：**稳定的 object/account/API identifiers；provider records；endpoint decode/follow-on sequence；content 可能被扣押或修改。
+**缺点：** 对象/账户/API 标识符稳定；提供商留存记录；存在端点解码和后续访问序列；内容可能被查封或修改。
 
-**Procedure：**使用 [Lab 5](authorized-adversary-emulation-labs.md#lab-5-dead-drop-resolver-sequence)：在一个自有 container 上托管 encoded pointer，由 short-lived client 获取/解码，联系第二个自有 service，保留两端 logs，然后 teardown。
+**步骤：** 使用[实验 5](authorized-adversary-emulation-labs.md#lab-5-dead-drop-resolver-sequence)：在一个自有容器上托管经过编码的指针，由短生命周期客户端获取/解码，随后联系第二个自有服务，保留两端日志，然后拆除环境。
 
-**Detection：**关联异常的 process → stable object read → decode → new destination；hash/preserve content，并保留完整 object paths，而不只是 domain。
+**检测：** 关联异常进程 → 稳定对象读取 → 解码 → 新目标；对内容进行哈希并予以保全，留存完整对象路径，而不只是域名。
 
-## Serverless, ephemeral container and cloud-NAT egress
+## <span class="translation-source-anchor" id="serverless-ephemeral-container-and-cloud-nat-egress"></span>无服务器、临时容器和云 NAT 出站流量
 
-**Mechanics：**functions/short-lived jobs 在 provider NAT 或 front 后运行；logical service 保持稳定，而 instances 和 addresses 轮换。
+**机制：** 函数/短生命周期作业在提供商 NAT 或前置节点后运行；逻辑服务保持稳定，而实例和地址不断轮换。
 
-**Pros：**部署/销毁迅速；provider-scale shared egress；本地磁盘少；区域路由弹性。
+**优点：** 可快速部署和销毁；共享提供商规模的出站流量；本地磁盘使用少；支持弹性区域路由。
 
-**Cons：**tenant、role、API、image、secret、invocation、billing 和 front-to-origin logs 都是持久的；cold-start 和 platform fingerprints；provider policy。
+**缺点：** 租户、角色、API、映像、密钥、调用、账单及前置节点到源站的日志都会长期留存；存在冷启动和平台指纹；受提供商政策约束。
 
-**Procedure：**(1) 使用 organization-owned exercise tenant；(2) 部署仅请求自有 endpoint 的 benign function；(3) 记录 project/role/image/config；(4) 在多个 instances 中调用；(5) 将 target IPs 与 audit/request IDs 比较；(6) 测试 log retention；(7) 移除 function、roles 和 secrets。
+**步骤：**（1）使用组织自有的演练租户；（2）部署一个仅请求自有端点的良性函数；（3）记录项目/角色/映像/配置；（4）在多个实例上调用；（5）将目标 IP 与审计/请求 ID 对照；（6）测试日志保留情况；（7）移除函数、角色和密钥。
 
-**Detection：**cloud audit/invocation logs、异常 role creation、shared egress 与稳定 request grammar、image/layer 和 secret reuse，以及 front-origin correlation。
+**检测：** 检查云审计/调用日志、异常角色创建、共享出站流量与稳定请求语法、映像/层和密钥复用，以及前置节点与源站的关联。
 
-## Authorized on-site drop
+## <span class="translation-source-anchor" id="authorized-on-site-drop"></span>经授权的现场部署
 
-**Mechanics：**inventoried small computer 使用 local wired/Wi-Fi 和 outbound VPN/cellular rendezvous，并呈现 local source。
+**原理：** 使用已登记的小型计算机，通过本地有线/Wi-Fi 网络和出站 VPN/蜂窝网络进行连接，呈现为本地来源。
 
-**Pros：**真实的 internal-origin testing；速度高；可测试 NAC、physical inventory 和 egress controls。
+**优点：** 可真实测试内部来源；速度快；可测试 NAC、实物资产盘点和出站控制。
 
-**Cons：**physical discovery/theft；serial/MAC/USB/DHCP/PoE/RF 和 camera evidence；丢失可能暴露 credentials。
+**缺点：** 可能被发现或盗窃；会留下序列号/MAC/USB/DHCP/PoE/RF 和摄像头记录；设备丢失可能导致凭据泄露。
 
-**Procedure：**遵循 [Capture-Resilient Authorized Field Nodes](capture-resilient-authorized-field-nodes.md)：(1) 获取确切的书面 placement authority；(2) 记录 serial、MAC、photo、location 和 retrieval time；(3) 使用 signed minimal image 和短期 mutual credentials；(4) 限制 outbound-only destinations/capabilities；(5) 添加 server-side quarantine 和 bandwidth limits；(6) 测试 SOC visibility 和 loss response；(7) 按约定的 lifecycle policy 取回、保留所需 evidence，然后 sanitize。绝不要将其藏在未同意的场所。
+**流程：** 遵循 [具备抗捕获能力的授权现场节点](capture-resilient-authorized-field-nodes.md)：(1) 获取明确的书面放置授权；(2) 记录序列号、MAC、照片、位置和取回时间；(3) 使用经过签名的精简镜像和短时效双向认证凭据；(4) 限制为仅出站的目的地/功能；(5) 在服务器端设置隔离和带宽限制；(6) 测试 SOC 的可见性和设备丢失响应；(7) 取回设备，保留所需证据，然后按照约定的生命周期策略进行清理。切勿将设备藏在未经同意的场所。
 
-**Detection：**NAC/802.1X、switchport/PoE/DHCP、USB inventory、RF survey、recurring tunnel、receiving/camera 和 physical inspection。
+**检测：** NAC/802.1X、交换机端口/PoE/DHCP、USB 资产清单、RF 勘测、周期性隧道、收货/摄像头记录及实物检查。
 
-## Nearest-neighbor wireless pivot
+## <span class="translation-source-anchor" id="nearest-neighbor-wireless-pivot"></span>近邻无线网络横向渗透
 
-**Mechanics：**actor 控制目标 radio range 内的 host，然后使用目标 Wi-Fi credentials 远程跨越边界。APT28 曾以这种方式使用附近的 compromised organizations。<sup>[[18]](#references)</sup>
+**原理：** 攻击者控制一个位于目标无线电覆盖范围内的主机，然后利用目标 Wi-Fi 凭据远程跨越边界。APT28 曾利用附近遭入侵的组织实施这种攻击。<sup>[[18]](#references)</sup>
 
-**Pros：**无需 operator travel；target 看到 local radio source；绕过仅应用于 Internet entry 的 controls。
+**优点：** 操作人员无需出行；目标看到的是本地无线电来源；可绕过仅针对互联网入口实施的控制。
 
-**Cons：**需要附近的 compromised/owned dual-radio host 和有效 access；存在 RADIUS/NAC/AP 与 neighbor endpoint evidence；可能出现 signal/device anomalies。
+**缺点：** 需要附近存在遭入侵或自有的双无线电主机，并且需要有效访问权限；会留下 RADIUS/NAC/AP 和邻近端点记录，以及信号/设备异常。
 
-**Procedure：**仅使用 [two-owned-AP Lab 4](authorized-adversary-emulation-labs.md#lab-4-nearest-neighbor-wireless-pivot) 复现：将自有 pivot 加入 neighbor 和 target lab SSIDs，仅转发一个 service，收集两个 AP/pivot logs，然后启用 EAP-TLS/device posture 并确认第二次尝试失败。
+**流程：** 仅使用[双自有 AP 实验室 4](authorized-adversary-emulation-labs.md#lab-4-nearest-neighbor-wireless-pivot)进行复现：让自有跳板设备接入邻近网络和目标实验室 SSID，只转发一项服务，收集两台 AP 和跳板设备的日志，然后启用 EAP-TLS/设备状态检查，并确认第二次尝试失败。
 
-**Detection：**关联 RADIUS identity、managed certificate/posture、first-seen device、AP edge/signal、concurrent login 和 physical presence；在附近 endpoints 搜索 simultaneous radios、forwarding 和 tunnels。
+**检测：** 关联分析 RADIUS 身份、受管证书/设备状态、首次出现的设备、AP 边缘/信号、并发登录和现场情况；排查附近端点是否存在同时启用多个无线电、转发和隧道的情况。
 
-## Community mesh, delay-tolerant and offline store-and-forward
+## <span class="translation-source-anchor" id="community-mesh-delay-tolerant-and-offline-store-and-forward"></span>社区网状网络、容延迟网络与离线存储转发
 
-**Mechanics：**traffic 通过 local peers、asynchronous gateways、removable media 或 scheduled queues，而不是一条 interactive Internet session。
+**原理：** 流量通过本地对等节点、异步网关、可移动介质或定时队列传输，而非依赖单次交互式互联网会话。
 
-**Pros：**网络中断/censorship 期间仍可工作；delayed/batched delivery 削弱简单 timing；本地通信无需 central last mile。
+**优点：** 在网络中断/审查期间仍可工作；延迟或批量传输会削弱简单的时序分析；本地通信无需通过集中式的最后一公里链路。
 
-**Cons：**latency 高；anonymity set 小；custody/physical metadata；恶意 peers；数据最终仍会到达能够观察它的 gateway。
+**缺点：** 延迟高；匿名集合较小；存在保管链/实物元数据；对等节点可能恶意；数据最终仍会抵达能够观察到它的网关。
 
-**Procedure：**(1) 构建隔离的自有 three-node mesh 或 file queue；(2) 端到端加密/authenticate content；(3) 从 origin 移除 direct Internet routes；(4) 在受控 delay 后 relay benign file；(5) 验证只有 gateway 联系自有 destination；(6) 比较 custody/timestamps；(7) 保留所需 evidence，然后在批准的 closeout 中 sanitize temporary media/queues。
+**流程：** (1) 搭建由自有设备组成的隔离式三节点网状网络或文件队列；(2) 对内容进行端到端加密/认证；(3) 删除源端的直接互联网路由；(4) 在受控延迟后转发一个无害文件；(5) 确认只有网关联系自有目的地；(6) 比对保管记录/时间戳；(7) 保留所需证据，并在获批的收尾阶段清理临时介质/队列。
 
-**Detection：**endpoint file/process activity、peer-radio links、removable-media audit、queue/gateway periodicity 和 content identifiers。更长的 correlation windows 取代 interactive-flow analysis。
+**检测：** 端点文件/进程活动、对等无线电链路、可移动介质审计、队列/网关的周期性活动和内容标识符。需采用更长的关联分析时间窗口，以替代交互式流量分析。
 
-## TURN relay and forced-relay WebRTC
+## <span class="translation-source-anchor" id="turn-relay-and-forced-relay-webrtc"></span>TURN 中继与强制中继 WebRTC
 
-**Mechanics：**Traversal Using Relays around NAT (TURN) 分配 public relay address，并在 client 与 peers 之间承载 UDP、TCP 或 TLS traffic。ICE policy 可强制使用 relay，而不暴露 direct candidate。TURN 解决的是 reachability，不是通用 anonymity：server authentication client，并观察 allocations、peers、time 和 volume。<sup>[[19]](#references)</sup>
+**原理：** 穿越 NAT 中继 (TURN) 会分配一个公共中继地址，并在客户端与对等端之间传输 UDP、TCP 或 TLS 流量。ICE 策略可以强制使用中继，而不暴露直连候选地址。TURN 解决的是可达性问题，而非一般意义上的匿名性：服务器会对客户端进行身份验证，并能观察分配信息、对端、时间和流量。<sup>[[19]](#references)</sup>
 
-**Pros：**广泛实现；处理 restrictive NAT；支持 mobile WebRTC；正确强制 relay-only policy 时，peer 不会收到 client 的 direct transport address。
+**优点：** 广泛实现；可应对限制严格的 NAT；支持移动端 WebRTC；正确强制执行仅中继策略时，对端不会收到客户端的直接传输地址。
 
-**Cons：**TURN operator 可看到两侧相邻信息；application identity、media fingerprint 和 signaling 仍存在；relay-only 消耗 bandwidth 和 latency；配置错误仍可能收集 host 或 server-reflexive candidates。
+**缺点：** TURN 运营方能看到两侧信息；应用身份、媒体指纹和信令仍然存在；仅中继会增加带宽成本和延迟；配置错误仍可能收集到主机候选或服务器反射候选。
 
-**Procedure：**(1) 部署 organization-owned TURN service，使用 TLS 和 short-lived credentials；(2) 限制 realms、peers、ports、quotas 和 expiration；(3) 将 test application 的 ICE 设置为 relay-only；(4) 呼叫自有 peer；(5) 检查 `getStats()` 和 packet capture，确认仅 relay candidates 承载 media；(6) 使 relay 失效，确认没有 direct fallback；(7) 为 engagement 保留 allocation logs。
+**操作步骤：**（1）部署由组织自有、使用 TLS 和短时凭据的 TURN 服务；（2）限制 realm、对端、端口、配额和过期时间；（3）将测试应用设置为仅中继 ICE；（4）呼叫一个自有对端；（5）检查 `getStats()` 和数据包捕获，确认只有中继候选承载媒体；（6）使中继失效并确认不会回退到直接连接；（7）在此次演练期间保留分配日志。
 
-**Detection：**signaling、browser process 和 TURN allocations 可将 session 与 relay 关联；网络可观察发往 TURN ports 或 TLS endpoints 的持续 flows；peer 看到 allocated relay。**Captured node：**application state 和临时 TURN credentials 可能暴露 realm 和 rendezvous service。使用 per-device、short-lived credentials 降低暴露，并仅在 controller 保存 operator authentication。
+**检测：** 信令、浏览器进程和 TURN 分配记录可将会话与中继关联起来；网络可观察到持续流向 TURN 端口或 TLS 端点的流量；对端能看到分配的中继。**被捕获节点：** 应用状态和临时 TURN 凭据可能暴露 realm 和会合服务。使用每台设备独有的短时凭据，将运营方身份验证仅保留在控制器上，以尽量减少暴露。
 
-## Outbound-only rendezvous or reverse overlay
+## <span class="translation-source-anchor" id="outbound-only-rendezvous-or-reverse-overlay"></span>仅出站会合或反向覆盖网络
 
-**Mechanics：**NAT 后的 node 向 organization-controlled broker 发起 authenticated connection。operator 单独向 broker authentication，broker 授权狭窄的 management channel；不需要 inbound port forwarding 或 direct operator-to-node route。
+**工作原理：** 位于 NAT 后的节点会向组织控制的代理发起经过身份验证的连接。运营方单独向代理进行身份验证，由代理授权一个范围有限的管理通道；无需入站端口转发，也无需运营方到节点的直接路由。
 
-**Pros：**在 NAT 和 captive last miles 后稳定；集中式 revocation 和 audit；field-node address 变化无需 operator discovery；清晰分离 operator identity 与 node credential。
+**优点：** 在 NAT 和受限的末端网络环境中连接稳定；可集中撤销和审计；现场节点地址变更后无需运营方重新发现；可清晰地将运营方身份与节点凭据分开。
 
-**Cons：**broker 成为高价值 correlation point；periodic keepalives 易被识别；宽泛的 tunnel 可能变成不安全的 pivot；broker 丢失会终止 management。
+**缺点：** 代理会成为高价值的关联点；周期性保活流量容易识别；范围过大的隧道可能成为不安全的横向跳板；代理不可用时将无法管理。
 
-**Procedure：**遵循 [Capture-Resilient Authorized Field Nodes](capture-resilient-authorized-field-nodes.md#step-4-stable-outbound-rendezvous)：签发一个 scoped device identity，仅允许自有 broker 和批准的 management service，使用 authenticated keepalive，强制 fail-closed routing，测试 address changes 和 reboot recovery，并在 loss drill 中撤销 identity。WireGuard 文档指出，在确实需要时，25 秒 persistent keepalive 是广泛适用的 NAT interval。<sup>[[20]](#references)</sup>
+**操作步骤：** 遵循[具备抗捕获能力的授权现场节点](capture-resilient-authorized-field-nodes.md#step-4-stable-outbound-rendezvous)：签发一个范围受限的设备身份，仅允许连接自有代理和已批准的管理服务， 使用经过身份验证的保活机制，强制执行故障关闭路由，测试地址变更和重启恢复，并在丢失演练期间撤销该身份。WireGuard 文档指出，在确有需要时，25 秒的持久保活间隔通常适用于 NAT。<sup>[[20]](#references)</sup>
 
-**Detection：**broker 和 identity-provider logs 映射双方；access network 看到重复的 encrypted destination/cadence；endpoint inventory 显示 overlay agent。**Captured node：**假定其 device key、broker name、tunnel addresses 和 cached task data 均已暴露。不得包含 operator private key、personal account 或可复用的 controller token。
+**检测：** 代理和身份提供商日志可关联双方；接入网络可看到重复出现的加密目标地址和通信节奏；端点清单会显示覆盖网络代理。**被捕获节点：** 应假定其设备密钥、代理名称、隧道地址和缓存的任务数据均已暴露。其中不得包含运营方私钥、个人账户或可重复使用的控制器令牌。
 
-## Pull mailbox, message queue or object-store rendezvous
+## <span class="translation-source-anchor" id="pull-mailbox-message-queue-or-object-store-rendezvous"></span>通过拉取邮箱、消息队列或对象存储进行会合
 
-**Mechanics：**field workload 轮询 authenticated mailbox，获取 signed、pre-approved jobs，并提交受限 results。operator 通过独立 control plane 写入 queue；两者之间没有 interactive socket。
+**工作原理：** 现场工作负载轮询经过身份验证的邮箱，获取已签名且预先批准的任务，并提交有范围限制的结果。运营方通过单独的控制平面向队列写入任务；双方之间没有交互式套接字连接。
 
-**Pros：**可容忍间歇性 links；解耦 timing 和 addressing；quotas 与 schemas 可限制 capability；易于集中 audit 和 revocation。
+**优点：** 可适应间歇性连接；将时间和地址解耦；可通过配额和架构约束能力范围；易于集中审计和撤销。
 
-**Cons：**polling cadence 和稳定 object/queue names 会 fingerprint system；provider logs 将 producer 与 consumer 关联；control 延迟；捕获的 queued data 可能暴露 exercise。
+**缺点：** 轮询频率以及固定的对象或队列名称会暴露系统特征；提供商日志可关联生产者和消费者；控制存在延迟；被捕获的队列数据可能暴露演练内容。
 
-**Procedure：**(1) 创建一个 engagement queue 和一个 device identity；(2) 定义 benign、明确受限的 signed schema jobs；(3) 设置 message TTL、maximum result size 和 rate；(4) 允许 node 仅 pull 自己的 queue，并仅写入自己的 result prefix；(5) 测试 offline accumulation、duplicate delivery 和 revocation；(6) 集中 immutable access logs；(7) 满足 retention requirements 后删除 queue。
+**操作步骤：**（1）创建一个演练队列和一个设备身份；（2）定义由签名保护、无害且范围明确的任务架构；（3）设置消息 TTL、结果大小上限和速率；（4）仅允许节点拉取其专属队列，并仅向其结果前缀写入；（5）测试离线累积、重复投递和撤销；（6）集中保存不可篡改的访问日志；（7）满足保留要求后删除队列。
 
-**Detection：**搜索异常 process 的 periodic API calls、稳定 bucket/object/queue paths、相同 user-agent 或 TLS behavior，以及 fetch-then-new-connection sequence。**Captured node：**local cache 可能暴露 pending jobs 和 object names；保持 cache encrypted、bounded 和 disposable，同时保留 authoritative controller logs。
+**检测：** 搜索异常进程发起的周期性 API 调用、稳定的存储桶/对象/队列路径、相同的用户代理或 TLS 行为，以及获取后建立新连接的序列。**捕获节点：** 本地缓存可能泄露待处理任务和对象名称；应对缓存加密、限制容量并确保可丢弃，同时保留权威控制器日志。
 
-## Dual-uplink failover and connection migration
+## <span class="translation-source-anchor" id="dual-uplink-failover-and-connection-migration"></span>双上行链路故障转移与连接迁移
 
-**Mechanics：**批准的 field node 有两个独立 uplinks，例如 venue Ethernet/Wi-Fi 和 organization cellular，并通过 overlay 或 message broker 在 routes 变化时保持 control session。这是 availability engineering，不是 anonymity。
+**机制：** 经批准的现场节点有两条独立上行链路（例如场馆以太网/Wi-Fi 和组织的蜂窝网络），并通过覆盖网络或消息代理在路由变化时保持控制会话。这是可用性工程，并非匿名化。
 
-**Pros：**可承受一个 provider、AP 或 captive-portal failure；支持计划维护；可快速隔离可疑 path。
+**优点：** 可在单个运营商、接入点或强制门户发生故障时继续运行；支持计划内维护；可快速隔离可疑路径。
 
-**Cons：**两个 providers 会生成两套 location/account records；同时使用会使 correlation 更容易；failover 期间可能出现 route 和 DNS leaks；cellular co-location evidence 仍然存在。
+**缺点：** 两个运营商会产生两套位置/账户记录；同时使用会使关联更容易；故障转移期间可能发生路由和 DNS 泄漏；蜂窝网络的共址证据仍然存在。
 
-**Procedure：**(1) 登记两个 organization-owned interfaces 和 providers；(2) 为自有 endpoints 分配确定的 route priorities 和 health checks；(3) 将 DNS 和 management 绑定到 overlay；(4) 禁止 secondary path 接受 inbound traffic；(5) 逐一断开 paths，验证 session recovery、source policy 和没有 direct destination access；(6) 对未计划的 path change 告警；(7) 记录 data use 和 roaming limits。
+**操作步骤：**（1）登记两条由组织拥有的接口及其运营商；（2）为自有端点分配确定性的路由优先级和运行状况检查；（3）将 DNS 和管理流量绑定到覆盖网络；（4）防止次要路径接受入站流量；（5）拔掉每条路径并验证会话恢复、源策略以及无法直接访问目标；（6）针对非计划的路径变更发出告警；（7）记录数据使用量和漫游限制。
 
-**Detection：**通过 ASNs 关联相同 device certificate、request grammar 和 timing；local inventory 看到两个 radios；carriers/venues 保留各自 records。**Captured node：**两个 SIM/device identifiers 和已知 SSIDs 可能可见；使用 organization assets，绝不将 node 与个人 devices 共处或配对。
+**检测：** 跨不同自治系统编号（ASN）关联相同的设备证书、请求格式和时序；本地资产清单可查看两种无线电设备；运营商/场馆会保留各自的记录。**捕获节点：** 两张 SIM 卡/设备标识符及已知 SSID 可能可见；使用组织资产，切勿让节点与个人设备共址或配对。
 
-## Organization private APN or managed cellular tunnel
+## <span class="translation-source-anchor" id="organization-private-apn-or-managed-cellular-tunnel"></span>组织专用 APN 或托管蜂窝隧道
 
-**Mechanics：**carrier private APN 将 enrolled SIMs 放入 private routed domain，或将 traffic tunnel 到 enterprise gateway。它把 device 与 public mobile Internet 分离，但不能将其隐藏于 carrier 或 contracting organization。
+**机制：** 运营商专用 APN 会将已注册的 SIM 卡接入专用路由域，或将流量隧道传送至企业网关。它将设备与公共移动互联网隔离，但不会对运营商或签约组织隐藏设备。
 
-**Pros：**稳定的 private addressing；carrier-level enrollment 和 traffic policy；避免 public inbound exposure；适合获授权的 remote appliances。
+**优点：** 稳定的专用地址；运营商级注册和流量策略；避免暴露于公共网络的入站连接；适用于经授权的远程设备。
 
-**Cons：**subscriber、IMSI/IMEI、cell 和 billing attribution 很强；采购周期和成本；carrier/gateway outage；对 operator 并不 anonymous。
+**缺点：** 用户、IMSI/IMEI、小区和账单归属信息具有很强的可追踪性；采购周期长且成本高；运营商/网关故障；对运营商而言并非匿名。
 
-**Procedure：**(1) 以 assessment organization 名义签订 APN；(2) 仅 allowlist registered SIMs 和 gateway prefixes；(3) 添加 application-layer mutual authentication；(4) 将 APN route 限制为 rendezvous 和 update services；(5) 测试 SIM removal、roaming、public-Internet breakout 和 revocation；(6) 监控 carrier 和 gateway records；(7) 在 closeout 时取消或 quarantine 每个 SIM。
+**操作步骤：**（1）以评估组织的名义签约 APN；（2）仅将已注册的 SIM 卡和网关前缀加入允许名单；（3）增加应用层双向身份验证；（4）将 APN 路由限制为仅能访问会合服务和更新服务；（5）测试 SIM 卡移除、漫游、公共互联网出口和撤销；（6）监控运营商及网关记录；（7）在项目结束时取消或隔离每张 SIM 卡。
 
-**Detection：**carrier inventory 和 cell telemetry、APN gateway flows、SIM/IMEI mismatch 和 enterprise asset records。**Captured node：**即使 storage 加密，SIM 和 modem 也能识别 contract；因此 capture resilience 意味着快速 suspension 和狭窄 authorization，而不是 deniability。
+**检测：** 运营商资产清单和小区遥测数据、APN 网关流量、SIM/IMEI 不匹配以及企业资产记录。**捕获节点：** 即使存储已加密，SIM 卡和调制解调器仍会暴露签约信息；因此，捕获应对能力意味着快速停用和严格限制授权，而非否认。
 
-## Long-range point-to-point wireless bridge
+## <span class="translation-source-anchor" id="long-range-point-to-point-wireless-bridge"></span>远距离点对点无线桥接
 
-**Mechanics：**directional Wi-Fi 或其他 licensed/unlicensed point-to-point radio 连接两个 owner-approved sites，并在 remote site 提供 Internet egress。无需 commercial proxy 即可移动 apparent IP location。
+**机制：** 定向 Wi-Fi 或其他获许可/免许可的点对点无线电连接两个经所有者批准的站点，并通过远端站点接入互联网。无需使用商业代理即可改变表面 IP 地址所示的位置。
 
-**Pros：**throughput 高；独立于中间 wired carriers；RF 和 routing 可控；适合测试 segmentation 和 remote-site monitoring。
+**优点：** 高吞吐量；不依赖中间有线运营商；射频和路由可控；适用于测试分段及远程站点监控。
 
-**Cons：**需要 line-of-sight、spectrum、landlord 和 regulatory 许可；RF emissions 和 hardware 具有特征；两个 endpoints 都是 physical evidence；weather/power/alignment 会影响稳定性。
+**缺点：** 受视距、频谱、房东和监管限制；射频发射和硬件具有明显特征；两个端点均会留下物理证据；天气/供电/对准情况会影响稳定性。
 
-**Procedure：**(1) 获得两个 sites 的书面许可，并验证 spectrum/power 规则；(2) 在 approved parameters 外不发射地 survey path；(3) 使用 authenticated encryption 和 management VLAN；(4) 将 bridge 限制为自有 rendezvous 或 test subnet；(5) 测试 failover、alignment、power recovery 和 RF containment；(6) 标记并清点两个 radios；(7) 移除它们，并在 exercise 后验证 configuration reset。
+**操作步骤：**（1）取得两个站点的书面许可，并核实频谱/功率规定；（2）勘察链路，确保发射不超出批准参数；（3）使用经身份验证的加密和管理 VLAN；（4）将桥接限制为仅连接自有会合点或测试子网；（5）测试故障转移、对准、供电恢复和射频遏制；（6）为两台无线电设备贴标签并登记入册；（7）演练结束后将其拆除并确认已重置配置。
 
-**Detection：**RF surveys、spectrum analysis、rooftop/site inspection、bridge MAC/OUI、management traffic 和 remote-site egress logs。**Captured node：**configuration 会暴露 peer 和 management domain；使用独特的 exercise credentials，不使用个人 management accounts，并快速撤销 peer-key。
+**检测：** 射频巡检、频谱分析、屋顶/站点检查、桥接设备 MAC/OUI、管理流量和远端站点出口日志。**捕获节点：** 配置会暴露其对端和管理域；使用专属演练凭据，不使用个人管理账户，并及时撤销对端密钥。
 
-## Consented cooperative or community exit
+## <span class="translation-source-anchor" id="consented-cooperative-or-community-exit"></span>经同意的合作式或社区式出口
 
-**Mechanics：**volunteers 或 partner organizations 根据公开 policy 知情运行 relays。traffic 从共享 community pool exit，而 coordination layer 负责 abuse 和 revocation。
+**运作方式：** 志愿者或合作组织知情地依照已公布的政策运行中继。流量通过共享的社区池出口，协调层则负责处理滥用和撤销授权。
 
-**Pros：**多样的 non-cloud networks；明确同意比 proxyware 更安全；shared governance 可分散 trust；适合 research 和 censorship-resilience studies。
+**优点：** 网络来源多样，且并非云端网络；明确同意比代理软件更安全；共同治理有助于分散信任；适用于研究和抗审查能力研究。
 
-**Cons：**小型 pool 和 membership records 会降低 anonymity；exit operators 接收投诉并观察 traffic metadata；存在恶意参与者、uptime 不稳定和 jurisdiction 差异。
+**缺点：** 资源池规模小、成员记录会降低匿名性；出口运营者会收到投诉并看到流量元数据；还存在恶意参与者、在线时间不稳定和司法管辖区差异等问题。
 
-**Procedure：**(1) 发布 acceptable-use 和 logging policy；(2) 获取每位 operator 的 informed opt-in；(3) 签发唯一 relay identity，并限制 destinations/rates；(4) 提供 abuse handling 和 one-action revocation；(5) 测试期间仅向自有 endpoints 发送获授权 traffic；(6) 测量 churn 和 correlation exposure；(7) consent 结束时干净地移除 relay。
+**操作流程：**（1）公布可接受使用政策和日志记录政策；（2）取得每位运营者的知情主动同意；（3）分配唯一的中继身份并限制目标地址和速率；（4）提供滥用处理机制和一键撤销功能；（5）测试期间仅向自有端点发送获授权的流量；（6）衡量节点更替情况和关联暴露风险；（7）在同意终止时妥善移除中继。
 
-**Detection：**membership/control-plane records、relay certificates、common software fingerprint 和 exit behavior 可识别 pool。**Captured node：**relay configuration 可能识别 cooperative，但不应包含 client identities；在 access control 下由 authorized controller 保存 client-to-session accountability。
+**检测：** 成员关系和控制平面记录、中继证书、共同的软件指纹及出口行为都可用于识别资源池。**节点被捕获：** 中继配置可能暴露合作组织，但不应包含客户端身份；应在受访问控制的授权控制器上保存客户端与会话之间的问责记录。
 
-## IPv6 temporary addresses and prefix rotation
+## <span class="translation-source-anchor" id="ipv6-temporary-addresses-and-prefix-rotation"></span>IPv6 临时地址与前缀轮换
 
-**Mechanics：**IPv6 privacy extensions 创建临时 interface identifiers，使 stable address 不会用于每个 outbound connection。Provider prefix changes 可增加 rotation，但 delegated prefix、subscriber record 和 upper-layer fingerprint 仍然存在。<sup>[[21]](#references)</sup>
+**运作方式：** IPv6 隐私扩展会生成临时接口标识符，避免每次外连都重复使用同一稳定地址。服务提供商变更前缀也可增加轮换效果，但委派前缀、订户记录和高层协议指纹仍然存在。<sup>[[21]](#references)</sup>
 
-**Pros：**降低通过稳定 interface identifier 进行的长期被动 tracking；常见 operating systems 内置；无需 relay overhead。
+**优点：** 减少通过稳定接口标识符进行的被动长期跟踪；常见操作系统均内置此功能；无需承担中继开销。
 
-**Cons：**不是 source anonymity；ISP 和 local network 仍知道 prefix/device；DNS、accounts 和 browser state 会关联 sessions；address churn 使 allowlists 和 logging 更复杂。
+**缺点：** 不能实现源地址匿名；互联网服务提供商和本地网络仍知道前缀和设备；DNS、账户和浏览器状态会关联各次会话；地址频繁变更会使允许列表和日志记录更复杂。
 
-**Procedure：**(1) 在自有 client 检查当前 stable 和 temporary addresses；(2) 启用 OS 支持的 privacy-address default，而不是第三方 spoofing；(3) 在不同 address lifetimes 期间反复请求自有 IPv6 endpoint；(4) 确认 inbound services 仅绑定预期的 stable addresses；(5) 保留 DHCPv6/RA/neighbor 和精确 endpoint logs；(6) 测试每个 IPv6 address 的 VPN/firewall behavior。
+**操作步骤：**（1）检查自有客户端当前使用的稳定地址和临时地址；（2）启用操作系统支持的默认隐私地址功能，而非使用第三方地址伪装；（3）在不同地址生命周期内反复请求自有 IPv6 端点；（4）确认入站服务仅绑定到预期的稳定地址；（5）保留 DHCPv6/RA/邻居发现记录和精确的端点日志；（6）针对每个 IPv6 地址测试 VPN/防火墙行为。
 
-**Detection：**关联 delegated prefix、layer-2 identity、neighbor discovery、account 和 endpoint telemetry，而不是把一个 address 当作一个 device。**Captured node：**network profiles 和 interface identifiers 仍存在；temporary addressing 只能阻止一个 passive identifier，不能阻止 forensic attribution。
+**检测：** 应关联委派前缀、二层身份、邻居发现、账户和端点遥测数据，而不要将一个地址直接视为一台设备。**节点被捕获：** 网络配置文件和接口标识符仍会保留；临时寻址只能避免一个被动标识符，不能阻止取证归因。
 
-## Tor pluggable transports: Snowflake, WebTunnel, obfs4 and meek
+## <span class="translation-source-anchor" id="tor-pluggable-transports-snowflake-webtunnel-obfs4-and-meek"></span>Tor 可插拔传输：Snowflake、WebTunnel、obfs4 和 meek
 
-**Mechanics：**pluggable transport 改变 first Tor connection 的外观，或改变到 bridge 的方式。Snowflake 使用短期 volunteer WebRTC proxies，WebTunnel 类似普通 HTTPS，obfs4 抵抗简单 protocol identification 和 active probing，meek 通过受支持的 web infrastructure relay。它们是进入 Tor 的 censorship-circumvention transports，不是额外的端到端 anonymity layers。<sup>[[22]](#references)</sup>
+**运作方式：** 可插拔传输会改变 Tor 首次连接的呈现方式，或改变连接到网桥的方式。Snowflake 使用短期的志愿者 WebRTC 代理；WebTunnel 模仿普通 HTTPS；obfs4 可抵御简单的协议识别和主动探测；meek 则通过受支持的 Web 基础设施中继流量。这些是连接到 Tor 的抗审查传输方式，并非额外的端到端匿名层。<sup>[[22]](#references)</sup>
 
-**Pros：**direct Tor 或已知 relays 被阻止时有用；Snowflake 避免稳定的 public bridge address；集成于维护中的 Tor clients；destination 仍接收普通 Tor properties。
+**优点：** 在 Tor 直连或已知中继遭到封锁时很有用；Snowflake 不依赖稳定的公开网桥地址；已集成在维护中的 Tor 客户端里；目标端仍能看到普通 Tor 流量的特性。
 
-**Cons：**性能较低或可变；broker/front/bridge 和 local network 观察不同 metadata；transport fingerprints 和 blocking 仍可能存在；volunteer proxy 不会替代 Tor，也不应被信任为 application plaintext 的保护者。
+**缺点：** 性能较低或不稳定；协调器、前置节点、网桥和本地网络所能看到的元数据各不相同；传输指纹仍可能被识别和封锁；志愿者代理不能替代 Tor，也不应被信任为应用明文数据的保护层。
 
-**Procedure：**(1) 安装并验证官方 Tor Browser 或受支持的 Tor client；(2) 在 Connection/Bridges 中选择内置 transport；(3) 仅连接自有 diagnostic page；(4) 确认页面看到的是 Tor exit，而不是 Snowflake/WebTunnel peer；(5) 比较 bootstrap 和 performance；(6) 使 transport 失效，确认 client 不会静默 direct connect；(7) 测试后返回标准受支持配置。
+**操作流程：**（1）安装并验证官方 Tor Browser 或受支持的 Tor 客户端；（2）在“连接/网桥”中选择内置传输方式；（3）仅连接到自有诊断页面；（4）确认页面看到的是 Tor 出口， 而非 Snowflake/WebTunnel 对端；（5）比较引导连接情况和性能；（6）让传输连接失败，并确认客户端不会悄然改为直连；（7）测试后恢复为标准的受支持配置。
 
-**Detection：**censor 可结合 destination allowlists、TLS/WebRTC behavior、broker discovery 和 flow analysis；endpoint 暴露 Tor 和 transport configuration。**Capture-resilient OPSEC：**使用 standard client，绝不将个人 browser state 复制到其中，并假定 bridge/broker history 可恢复。**Monitoring：**监控 Tor bootstrap logs、意外 direct DNS/connection attempts 和 controller-side owned-page observations；transport failure 不证明已被发现。
+**检测：** 审查方可以结合目标地址允许列表、TLS/WebRTC 行为、协调器发现情况和流量分析进行判断；端点会暴露 Tor 和传输配置。**抵御捕获的操作安全：** 使用标准客户端， 切勿将个人浏览器状态复制到其中，并假设网桥/协调器历史记录可以被恢复。**监控：** 留意 Tor 引导日志、意外的直连 DNS/连接尝试，以及控制器端对自有页面的观测记录；传输失败并不能证明身份已被发现。
 
-## Refraction networking or decoy routing
+## <span class="translation-source-anchor" id="refraction-networking-or-decoy-routing"></span>折射网络或诱饵路由
 
-**Mechanics：**合作的 network operator 检测看似发往 allowed decoy 的 traffic 中的 covert signal，并将 flow 转移到 circumvention proxy。部署需要 network path 中的 infrastructure；client 不能仅通过选择一个无害 website 来创建它。<sup>[[23]](#references)</sup>
+**机制：** 合作的网络运营商会检测到流量中一段隐蔽信号（该流量表面上发往获准的诱饵目标），并将其转发至规避审查代理。部署需要在网络路径中配置基础设施；客户端不能仅靠选择一个无害网站来实现。<sup>[[23]](#references)</sup>
 
-**Pros：**若不造成 collateral damage，censor 可能难以阻止 apparent destination；无需分发 public bridge address；适用于 on-path-assisted circumvention 的研究模型。
+**优点：** 审查者若要封锁表面上的目的地，可能会造成难以接受的附带影响；无需分发公开的桥接地址；可作为研究路径中协助规避审查的有用模型。
 
-**Cons：**需要专门的 ISP/transit participation；deployability 和 performance 取决于 routing；client-to-decoy flow 与 proxy-side activity 仍存在；global 或 cooperating observer 可关联 timing。
+**缺点：** 需要专门的 ISP/转接网络参与；能否部署及其性能取决于路由；客户端至诱饵目标的流量以及代理侧活动仍然存在；全球范围的观察者或合作观察者可以通过时序进行关联。
 
-**Procedure：**不要通过无关网络发送 signal。在隔离实验室复现：(1) 创建自有 client、router、decoy 和 proxy namespaces；(2) 使用 benign tagged test request；(3) 让自有 router 仅将该 tag 重定向到 proxy；(4) 记录 pre/post-routing tuples 和 request IDs；(5) 比较 ordinary 和 signaled flows；(6) 测试 false positives 和 removal；(7) 销毁实验室 routes。
+**步骤：** 不要通过未参与的网络发送信号。在隔离实验室中复现该架构：(1) 创建自有的客户端、路由器、诱饵目标和代理命名空间；(2) 使用无害的带标签测试请求；(3) 让自有路由器仅将带该标签的请求重定向至代理；(4) 记录路由前后的元组和请求 ID；(5) 比较普通流量和带信号的流量；(6) 测试误报和移除操作；(7) 清除实验室路由。
 
-**Detection：**授权 network operators 可检查 routing divergence、异常 client hello/tag behavior 和 decoy-versus-back-end flow discrepancies。**Capture-resilient OPSEC：**research client 仅应保存 test keys 和 documentation addresses。**Monitoring：**将 signed lab-router decisions 与 proxy arrivals 比较；不要探测 production transit providers 来判断它们是否检测到 signaling。
+**检测：** 经授权的网络运营商可以检查路由偏差、异常的客户端 hello/标签行为，以及诱饵目标与后端之间的流量差异。 **抗查获行动安全：** 研究客户端应只存放测试密钥和文档地址。**监控：** 将实验室路由器签名的决策与代理收到的流量进行比较；不要探测生产环境中的转接网络提供商来确认其是否检测到信号。
 
-## Content-addressed gateway or cached peer retrieval
+## <span class="translation-source-anchor" id="content-addressed-gateway-or-cached-peer-retrieval"></span>基于内容寻址的网关或缓存对等节点检索
 
-**Mechanics：**HTTP gateway 获取 IPFS content identifier (CID)，可能来自 cache 或 peers，并将可验证 content 返回给 client。原始 publisher 可能看到 gateway 或其他 peers，而不是最终 reader；gateway 看到 reader IP 和 requested CID。Native peer-to-peer retrieval 会将 client 暴露给 peers 和 DHT/routing participants。<sup>[[24]](#references)</sup>
+**机制：** HTTP 网关获取 IPFS 内容标识符 (CID)，数据可能来自其缓存或对等节点，并将可验证的内容返回给客户端。原始发布者可能看到的是网关或其他对等节点，而非最终读者；网关则会看到读者的 IP 地址和请求的 CID。原生点对点检索会向对等节点及 DHT/路由参与者暴露客户端。<sup>[[24]](#references)</sup>
 
-**Pros：**publisher 与 reader 可由 caches 分离；不可变 content 可通过 hash 验证；replicated data 可在一个 host 失效时继续存在；HTTP clients 不需要 native peer stack。
+**优点：** 缓存可以隔开发布者和读者；不可变内容可通过哈希验证；数据副本可在单个主机故障后继续提供；HTTP 客户端无需原生对等节点协议栈。
 
-**Cons：**public CIDs 和 gateway logs 暴露 interests；首次 retrieval timing 可关联 publisher 和 reader；恶意 web content 和 path-style same-origin hazards；public gateways 仅提供 best-effort service 且禁止 abuse。
+**缺点：** 公开的 CID 和网关日志会暴露用户兴趣；首次检索的时间可能将发布者和读者关联起来；存在恶意网页内容和路径式同源风险；公共网关仅尽力提供服务，并禁止滥用。
 
-**Procedure：**(1) 将无害 test file 发布到自有 private IPFS swarm 或自有 gateway；(2) 记录 CID；(3) 通过独立的自有 HTTP gateway 并使用 subdomain isolation 获取；(4) 根据 CID 验证 bytes；(5) caching 后重复获取；(6) 比较 publisher、peer 和 gateway logs；(7) retention 结束时 unpin 并移除 test content。
+**步骤：** (1) 将无害的测试文件发布到自有的私有 IPFS 网络或自有网关；(2) 记录其 CID；(3) 使用子域名隔离，通过另一个自有 HTTP 网关检索该文件；(4) 根据 CID 验证字节内容；(5) 缓存后再次检索；(6) 比较发布者、对等节点和网关的日志；(7) 保留期限结束后取消固定并移除测试内容。
 
-**Detection：**gateway 记录 source/CID；DHT 和 peer connections 暴露 retrieval；endpoint history 和 file hashes 可识别 content。**Capture-resilient OPSEC：**不要在 read-only field client 上存储 private publishing key，并在 content addressing 前加密敏感 content。**Monitoring：**对 unexpected pinning、peer-set change、allowlist 外的 CID requests 或 gateway account notices 告警。
+**检测：** 网关会记录来源/CID；DHT 和对等节点连接会暴露检索行为；终端历史记录和文件哈希可识别内容。 **抗查获行动安全：** 只读现场客户端上不要存放私有发布密钥，并在内容寻址前加密敏感内容。**监控：** 对意外固定、对等节点集合变化、允许列表之外的 CID 请求或网关账户通知发出警报。
 
-## Private information retrieval service
+## <span class="translation-source-anchor" id="private-information-retrieval-service"></span>私有信息检索服务
 
-**Mechanics：**Private Information Retrieval (PIR) 允许 client 从 database 获取一条 record，同时根据声明的 single- 或 multi-server threat model，以 cryptographic 方式隐藏所选 index。它保护受限 dataset 中的 query selection；不是通用 web access 或 IP anonymity。<sup>[[25]](#references)</sup>
+**机制：** 私有信息检索 (PIR) 允许客户端从数据库中检索一条记录，同时根据既定的单服务器或多服务器威胁模型，以密码学方式向服务器隐藏所选索引。它保护的是有界数据集中的查询选择；它不是通用网页访问方式，也不提供 IP 匿名性。<sup>[[25]](#references)</sup>
 
-**Pros：**强大的 application-specific query privacy；可测量的 leakage model；适用于 key directories、blocklists 或小型 public databases；可减少暴露精确 lookup terms 的需要。
+**优点：** 提供强大的特定应用查询隐私；泄露模型可衡量；适用于密钥目录、阻止列表或小型公共数据库；可以减少暴露精确查询词的需要。
 
-**Cons：**computation/bandwidth overhead；除非结合 relay，否则 server 仍知道 connection time/IP；dataset version、response size 和 application state 可区分 users；实现成熟度不一。
+**缺点：** 计算/带宽开销；除非结合中继，否则服务器会获知连接时间和 IP；数据集版本、响应大小和应用状态可能将用户区分开来；实现成熟度不一。
 
-**Procedure：**(1) 针对 synthetic owned database 部署 audited PIR implementation；(2) 发布 dataset version 和 parameters；(3) 通过相同 request sizes 获取多个 indices；(4) 在本地验证 correctness；(5) 比较 server logs，确认 index 不存在；(6) 测试 malicious/truncated responses 和 version mismatch；(7) 记录准确的 privacy assumption，而不是称其为 anonymous browsing。
+**流程：**（1）针对合成的自有数据库部署经过审计的 PIR 实现；（2）公布数据集版本和参数；（3）以相同的请求大小检索多个索引；（4）在本地验证正确性；（5）比较服务器日志并确认其中不包含索引；（6）测试恶意/截断响应和版本不匹配；（7）准确记录隐私假设，不要将其称为匿名浏览。
 
-**Detection：**network 可看到 service use 和 volume；endpoint telemetry 暴露 client 和最终 record use；compromised server 可操纵 datasets 或 timing。**Capture-resilient OPSEC：**client 仅保留 public database parameters 和受限 cache。**Monitoring：**验证 signed dataset roots、fixed request shapes、error-rate changes 和 server-key rotations。
+**检测：** 网络可以看到服务使用情况和流量；端点遥测会暴露客户端和最终记录的使用情况；遭入侵的服务器可能操纵数据集或时序。**抗捕获行动安全（OPSEC）：** 客户端仅保留公开的数据库参数和有界缓存。**监控：** 验证已签名的数据集根、固定的请求格式、错误率变化和服务器密钥轮换。
 
-## Constrained server-side fetcher, preview or rendering service
+## <span class="translation-source-anchor" id="constrained-server-side-fetcher-preview-or-rendering-service"></span>受限的服务器端抓取器、预览或渲染服务
 
-**Mechanics：**remote service 获取或渲染 URL，并返回 screenshot、metadata 或 sanitized content。destination 看到 fetcher address；service 看到 requester、URL 和 result。滥用 link-preview bots、security scanners 或第三方 URL fetchers 不属于获授权的 proxy use。
+**机制：** 远程服务抓取或渲染 URL，并返回屏幕截图、元数据或经过净化的内容。目标网站会看到抓取器地址；服务会看到请求者、URL 和结果。滥用链接预览机器人、安全扫描器或第三方 URL 抓取器，不属于获准的代理使用。
 
-**Pros：**将 active content 与 workstation 隔离；destination 收到受控 fetcher fingerprint；可限制 file type、size、destination 和 rendering；提供 disposable execution environment。
+**优点：** 将活动内容与工作站隔离；目标网站收到的是受控抓取器的指纹；可以限制文件类型、大小、目标地址和渲染范围；执行环境可一次性使用。
 
-**Cons：**service 拥有完整 request knowledge；存在 account/API/billing records；SSRF 和 data-exfiltration 风险；scripts、authentication 和 interactive sites 可能无法工作；unique URLs 会关联 requester 与 fetch。
+**缺点：** 服务掌握完整的请求信息；存在账户/API/账单记录；有 SSRF 和数据外泄风险；脚本、身份验证和交互式网站可能无法正常运行；唯一 URL 会关联请求者和抓取行为。
 
-**Procedure：**(1) 部署 organization-owned fetcher，仅允许自有 test domains；(2) 阻止 private、link-local、metadata 和 redirect-to-unapproved addresses；(3) 限制 methods、redirects、bytes 和 render time；(4) 清除 credentials/cookies；(5) 提交自有 URL；(6) 比较 requester、fetcher 和 target logs；(7) 销毁 render instance，并按 policy 保留 central audit。
+**流程：**（1）部署组织自有的抓取器，并严格限定允许访问的自有测试域名；（2）阻止访问私有、链路本地、元数据地址，以及重定向到未获准地址的请求；（3）限制方法、重定向次数、字节数和渲染时间；（4）剥离凭据/ Cookie；（5）提交自有 URL；（6）比较请求者、抓取器和目标端的日志；（7）销毁渲染实例，并按策略保留集中审计记录。
 
-**Detection：**target 看到 service ASN/fingerprint；provider 和 controller logs 将 requester 映射到 URL；endpoint process/API calls 显示 submission。**Capture-resilient OPSEC：**使用一个没有 arbitrary destination authority 的 short-lived project token。**Monitoring：**对 allowlist denials、redirect violations、没有 controller job ID 的 fetches 和 provider abuse notices 告警。
+**检测：** 目标网站会看到服务的 ASN/指纹；提供商和控制器日志会将请求者与 URL 关联起来；端点进程/API 调用会显示提交行为。**抗捕获行动安全（OPSEC）：** 使用一个短期项目令牌，不授予访问任意目标的权限。**监控：** 针对允许列表拒绝、重定向违规、没有控制器作业 ID 的抓取，以及提供商滥用通知发出警报。
 
-## Anycast rendezvous pool
+## <span class="translation-source-anchor" id="anycast-rendezvous-pool"></span>任播会合节点池
 
-**Mechanics：**多个 organization-controlled nodes 宣布或 front 一个稳定的 service address，routing 选择附近的 instance。Anycast 提高 availability，并向 client 隐藏单个 backend，但 operator 仍控制所有 instances，且 service address 保持稳定。<sup>[[26]](#references)</sup>
+**机制：** 多个由组织控制的节点通告或承载同一个稳定的服务地址，由路由选择距离较近的实例。任播可提高可用性，并使客户端无法直接看到单个后端，但所有实例仍由运营方控制，且服务地址保持稳定。<sup>[[26]](#references)</sup>
 
-**Pros：**有弹性的 regional ingress；一个 instance 失效时无需 field reconfiguration；DDoS/load distribution；central policy 可在已知 nodes 间移动 sessions。
+**优点：** 提供具备区域容错能力的入口；某个实例故障时无需现场重新配置；可分散 DDoS 攻击和负载；集中策略可以在已知节点之间迁移会话。
 
-**Cons：**BGP/CDN 和 provider records 可识别 organization；path changes 可能破坏 stateful sessions；不同 client location 的 monitoring 不同；单一稳定 address 易被阻断或进行 reputation clustering。
+**缺点：** 通过 BGP/CDN 和提供商记录可以识别组织；路径变化可能中断有状态会话；不同客户端位置的监控结果各异；单一稳定地址很容易被封锁或被归入同一信誉集群。
 
-**Procedure：**使用 provider-supported organization project 或隔离的 routing lab：(1) 部署两个相同的 authenticated health endpoints；(2) 暴露一个 documented service address；(3) 将 session state 保存在 broker 而不是 edge；(4) 撤回一个 node 并验证 reconnection；(5) 测试 certificate、policy 和 log consistency；(6) 对 unauthorized origin/region 告警；(7) closeout 时移除 advertisements 和 credentials。
+**流程：** 使用提供商支持的组织项目或隔离的路由实验室：（1）部署两个相同且经过身份验证的健康检查端点；（2）公开一个有文档记录的服务地址；（3）将会话状态保存在代理端，而非边缘节点；（4）撤下一台节点并验证能否重新连接；（5）测试证书、策略和日志的一致性；（6）针对未经授权的源站/区域发出警报；（7）结束时撤销通告并删除凭据。
 
-**Detection：**BGP/RPKI/history、provider tenancy、certificates 和 identical service behavior 可识别 pool。**Capture-resilient OPSEC：**edge 仅保存 regional service identity，不保存 operator 或 fleet-enrollment key。**Monitoring：**从 authorized monitors 探测每个 region，比较 route origin 和 configuration digest，并将 unexpected origin 视为 incident。
+**检测：** BGP/RPKI/历史记录、提供商租户信息、证书和相同的服务行为都可以识别该节点池。**抗捕获行动安全（OPSEC）：** 边缘节点仅持有区域服务身份，不持有运营方密钥或设备群注册密钥。**监控：** 通过获准的监控器探测每个区域，比较路由源和配置摘要，并将意外路由源视为安全事件。
 
-## QUIC migration and Multipath TCP continuity
+## <span class="translation-source-anchor" id="quic-migration-and-multipath-tcp-continuity"></span>QUIC 迁移和多路径 TCP 连续性
 
-**Mechanics：**QUIC connection IDs 可在 NAT rebinding 或 address changes 后保持 client session；Multipath TCP 可通过多个 subflows 承载一个可靠 byte stream。它们提升 Wi-Fi/cellular transition 的 continuity，但会向 common peer 暴露旧路径和新路径，并可能使 cross-path correlation 更容易。<sup>[[27]](#references)</sup>
+**机制：** QUIC 连接 ID 可让客户端会话在 NAT 重新绑定或地址变化后继续保持；多路径 TCP 可通过多个子流传输同一个可靠字节流。它们可以在 Wi-Fi/蜂窝网络切换时提高连接连续性，但会向共同的对端暴露新旧路径，也可能使跨路径关联更容易。<sup>[[27]](#references)</sup>
 
-**Pros：**uplink changes 期间恢复更快；application session 无需重启；MPTCP 可结合 resilience 与 throughput；适合批准的 field nodes。
+**优点：** 上行链路切换时恢复更快；应用会话无需重启；MPTCP 可兼顾韧性与吞吐量；适用于获准的现场节点。
 
-**Cons：**不是 anonymity；peer 看到 migration/subflows；connection identifiers 和 simultaneous traffic 可关联 paths；middlebox/carrier support 不一；provider records 增多。
+**缺点：** 不具备匿名性；对端可看到迁移和子流；连接标识符与同时发生的流量会关联不同路径；中间盒和运营商的支持情况各异；多个服务商留存的记录会增加暴露风险。
 
-**Procedure：**(1) 仅在自有 field client 与 rendezvous 之间启用受支持 transport；(2) 独立于 IP 对 application 进行 authentication；(3) 在批准的 Wi-Fi 上开始受限 transfer；(4) 切换到 organization cellular；(5) 确认 path validation、data integrity 和没有 clear/direct fallback；(6) 测试 idle timeout 和 return；(7) 保留 broker 对每次 path transition 的 records。
+**操作步骤：**（1）仅在自有现场客户端与会合节点之间启用受支持的传输方式；（2）独立于 IP 对应用进行身份验证；（3）在获准的 Wi-Fi 网络上开始限量传输；（4）切换至组织的蜂窝网络；（5）确认路径验证和数据完整性，并确保没有明文或直连回退；（6）测试空闲超时及返回；（7）留存每次路径切换的代理记录。
 
-**Detection：**peer 直接观察 address migration 或 MPTCP subflows；access providers 看到各自部分；connection IDs、TLS identity 和 timing 将两者关联。**Capture-resilient OPSEC：**仅存储 device-scoped session material，并快速过期 resumable state。**Monitoring：**对 impossible path changes、同时出现的未批准 networks、migration storms 和 quarantine 后 resumption 告警。
+**检测：** 对端可直接观察到地址迁移或 MPTCP 子流；接入服务商可看到各自的部分；连接 ID、TLS 身份和时序信息会将两者关联起来。**应对捕获的 OPSEC：** 仅存储与设备绑定的会话材料，并尽快使可恢复状态过期。**监控：** 对不可能的路径变更、同时连接未经批准的网络、迁移风暴以及隔离后恢复会话发出警报。
 
-## Managed CI/CD or ephemeral automation runner egress
+## <span class="translation-source-anchor" id="managed-cicd-or-ephemeral-automation-runner-egress"></span>托管 CI/CD 或临时自动化运行器出口
 
-**Mechanics：**organization-owned workflow 在 hosted runner 上执行受限 network check。destination 看到 cloud runner address，而 platform 保留 repository、actor、workflow、token、log 和 billing attribution。这是具有 accountable egress 的 remote execution，不是对 provider 的 anonymity。<sup>[[28]](#references)</sup>
+**机制：** 组织自有的工作流在托管运行器上执行有限的网络检查。目标端会看到云运行器的地址，而平台会留存仓库、操作者、工作流、令牌、日志和计费归属信息。这是具有可追责出口的远程执行，并不能对服务提供商实现匿名。<sup>[[28]](#references)</sup>
 
-**Pros：**disposable clean environment；可复现 job definition；无 inbound connection；适合 geographically distributed availability checks；controller audit 强。
+**优点：** 可丢弃的干净环境；可复现的作业定义；无需入站连接；适用于分布各地的可用性检查；控制方审计能力强。
 
-**Cons：**platform 和 organization 可识别 initiator；宽泛 workflow tokens 和 untrusted pull requests 很危险；shared IP reputation；logs/artifacts 可能保留 secrets 或 target data。
+**缺点：** 平台和组织能够识别发起者；权限过大的工作流令牌和不受信任的拉取请求风险很高；共享 IP 声誉；日志和构件可能留存机密或目标数据。
 
-**Procedure：**(1) 为 assessment 创建 private organization repository 和 environment；(2) 仅允许针对自有 endpoints 的、手动批准的固定 benign jobs；(3) 使用最小 read-only workflow permissions，不使用 production secrets；(4) 运行 check；(5) 比较 workflow、provider 和 target records；(6) 验证 artifacts 不含 credentials；(7) 删除 environment token，并保留所需 audit。
+**操作步骤：**（1）为评估创建组织私有仓库和环境；（2）仅允许经过人工批准的固定无害作业访问自有端点；（3）采用最小只读工作流权限，且不使用生产环境机密；（4）运行检查；（5）比对工作流、服务提供商和目标端的记录；（6）确认构件不含凭据；（7）删除环境令牌，并留存所需的审计记录。
 
-**Detection：**provider audit 和 workflow logs 提供直接 attribution；target 识别 runner ASNs/ranges 和稳定 request grammar。**Capture-resilient OPSEC：**绝不要将 field-device、signing、wallet 或 cloud-administrator secrets 放入 runner variables。**Monitoring：**要求 branch/environment approval，并对 workflow edits、fork execution、secret reads 和 unexpected destinations 告警。
+**检测：** 服务提供商审计记录和工作流日志可直接追溯来源；目标端可识别运行器 ASN/地址段及固定的请求模式。**应对捕获的 OPSEC：** 切勿将现场设备、签名、钱包或云管理员机密放入运行器变量。**监控：** 要求分支和环境审批，并对工作流修改、派生仓库执行、机密读取及意外目标发出警报。
 
-## Non-IP local first hop to an owned gateway
+## <span class="translation-source-anchor" id="non-ip-local-first-hop-to-an-owned-gateway"></span>通过非 IP 本地第一跳连接至自有网关
 
-**Mechanics：**Bluetooth mesh、Wi-Fi Aware/Direct、low-power radio 或 serial/optical link 将附近 sensor 的受限 messages 传递到 owner-approved Internet gateway。field device 本身没有 Internet route；gateway 是唯一 egress。radio range 和 protocol limits 使其成为 telemetry/store-and-forward design，而不是 interactive anonymous Internet。
+**机制：** 蓝牙网状网络、Wi-Fi Aware/Direct、低功耗无线电或串行/光链路，将有限消息从附近的传感器传送至所有者批准的互联网网关。现场设备本身没有互联网路由；网关是唯一的出口。无线电距离和协议限制意味着这是一种遥测/存储转发设计，而非交互式匿名互联网连接。
 
-**Pros：**从最小的 field device 移除 Internet stack 和 credentials；低功耗；gateway 集中 policy；可跨越临时 dead zones。
+**优点：** 让最小型现场设备无需互联网协议栈和凭据；功耗低；网关集中实施策略；可跨越临时盲区。
 
-**Cons：**RF/physical discovery、pairing 和 device identifiers；bandwidth 和 range 小；gateway 仍关联所有 messages；spectrum 和 encryption restrictions 各不相同；capture 可能暴露 queued data。
+**缺点：** 射频/物理层面的发现、配对和设备标识符风险；带宽和范围有限；网关仍会关联所有消息；频谱和加密限制各不相同；设备被捕获时，排队的数据可能暴露。
 
-**Procedure：**(1) 获得 site 和 spectrum approval；(2) 使用 unique keys 将一个自有 sensor 与一个自有 gateway 配对；(3) 定义 signed fixed-size message types、TTL 和 rate；(4) 不向 sensor 提供 default IP route；(5) 让 gateway 仅转发到自有 collector；(6) 测试 replay、range loss 和 gateway outage；(7) 清点并取回两个 devices。
+**操作步骤：**（1）取得场地和频谱使用许可；（2）使用唯一密钥将一台自有传感器与一台自有网关配对；（3）定义带签名的固定大小消息类型、TTL 和速率；（4）不给传感器配置默认 IP 路由；（5）让网关仅将数据转发至自有采集器；（6）测试重放、失去信号范围及网关故障；（7）登记并取回两台设备。
 
-**Detection：**RF survey、pairing database、physical inspection 和 gateway process/flow logs 可暴露该 path。**Capture-resilient OPSEC：**sensor 仅保存 pairwise key 和受限的 encrypted queue，绝不保存 operator、Wi-Fi、cellular 或 controller credentials。**Monitoring：**对 new peers、sequence rollback、key failure、异常 RF rate 和来自 unregistered gateway 的 messages 告警。
+**检测：** 射频勘测、配对数据库、实地检查以及网关进程/流量日志可以揭示路径。**抗捕获的行动安全：** 传感器仅保存其成对密钥和有界加密队列，绝不保存操作员、Wi-Fi、蜂窝网络或控制器凭据。**监控：** 针对新对等端、序列回滚、密钥失败、异常射频速率以及经未注册网关传入的消息发出警报。
 
-## Capture/compromise exposure matrix
+## <span class="translation-source-anchor" id="capturecompromise-exposure-matrix"></span>捕获/失陷暴露矩阵
 
-此表对上述每个类别执行 capture-resilience 检查。“Minimize”表示减少获授权资产上的 secrets 和 blast radius；绝不表示清除 evidence 或躲避调查。
+此表对上述每个类别进行抗捕获检查。“最小化”是指减少授权资产上的机密信息和影响范围；绝不意味着清除证据或躲避调查。
 
-| Technique family | 被捕获的 endpoint/relay 可暴露 | Minimum authorized control |
+| 技术类别 | 被捕获的终端/中继可能暴露的信息 | 最低限度的授权控制措施 |
 |---|---|---|
-| NAT/CGNAT、public Wi-Fi、travel router | known networks、DHCP/portal history、MACs、tunnel peer | 独立 organization device；在支持时使用 private MAC；不使用 personal accounts；controller inventory |
-| VPN、VPS、HTTP/SOCKS/SSH、multi-hop | provider/hostnames、keys、routes、logs 和 adjacent hop | 每个 engagement 一个 identity；short TTL；narrow routes；broker-side revocation；不使用 master keys |
-| OHTTP/ODoH、MASQUE、split-provider relay | relay/gateway configuration、application identifiers 和 cached requests | 减少 payload identifiers；pin approved config；bounded cache；严格 no-direct fallback |
-| Tor、bridge、onion service、I2P、mixnet、GNUnet | installed software、bridge/onion material、local state 和 peer history | standard client；separate service keys；encrypted minimal state；轮换已泄露的 service identity |
-| Remote browser/VDI/jump host | workspace token、clipboard/files 和 remote tenant | phishing-resistant MFA at gateway；disabled transfer channels；快速 session revocation |
-| Cellular、satellite、private APN | SIM/eSIM、IMEI/terminal identity、provider 和 approximate location | organization contract；不与个人设备共处；narrow APN/overlay policy；provider suspension runbook |
-| Residential/cooperative proxy、ORB lab | agent identity、controller/next hop、cached traffic | 仅使用 consented/owned nodes；signed agent；per-node credential；controller-held participant mapping |
-| CDN/fronting、fast flux、serverless | tenant/origin/config、API tokens、deployment 和 billing references | dedicated project；least-privilege role；short-lived deploy token；provider audit 集中保留 |
-| Dead drop、pull mailbox、store-and-forward | object names、queue、cached jobs/results 和 custody data | signed bounded jobs；TTL；encrypted cache；separate producer identity；immutable server logs |
-| Drop、nearest-neighbor、long-range bridge | serial/radio/SSID/peer、device key、physical placement artifacts | written placement；unique device identity；不保存 operator secret；tamper/state telemetry；revoke and recover |
-| TURN、reverse overlay、dual-uplink | realm/broker、device credential、peer/route 和 uplink profiles | outbound-only narrow service；short-lived device credential；independent operator login；fail-closed paths |
-| IPv6 temporary addressing | profiles、prefix history 和 endpoint/application state | 仅视为 anti-tracking；保留 network logs；配合 endpoint compartmentation |
-| Pluggable transport/refraction lab | bridge/broker/decoy settings、Tor state 和 research keys | standard client 或 isolated lab；不使用 personal browser state；不进行 production signaling |
-| IPFS/PIR/fetcher | requested CID/query client、cached content、gateway 或 service token | encrypted bounded cache；public-only parameters；short-lived allowlisted service token |
-| Anycast/QUIC/MPTCP | service nodes、connection IDs、resumable state 和所有已知 paths | regional identity only；short resumption lifetime；central route/session revocation |
-| Managed CI/CD runner | repository、workflow、provider token、logs 和 artifacts | least-privilege workflow；不使用 production/field/wallet secrets；environment approval |
-| Non-IP local hop | radio peer、pairwise key、queued messages 和 gateway identity | unique pairwise key；fixed message schema；不保存 Wi-Fi/cellular/operator credential |
+| NAT/CGNAT、公共 Wi-Fi、旅行路由器 | 已知网络、DHCP/门户历史记录、MAC 地址、隧道对等端 | 使用独立的组织设备；在支持的情况下使用私有 MAC 地址；不使用个人账户；维护控制器资产清单 |
+| VPN、VPS、HTTP/SOCKS/SSH、多跳 | 提供商/主机名、密钥、路由、日志及相邻跳点 | 每次任务使用一个身份；设置较短的 TTL；限制路由范围；通过代理端撤销；不使用主密钥 |
+| OHTTP/ODoH、MASQUE、分拆式提供商中继 | 中继/网关配置、应用标识符和缓存的请求 | 尽量减少载荷中的标识符；固定经批准的配置；限制缓存；严格禁止直接回退 |
+| Tor、网桥、洋葱服务、I2P、混合网络、GNUnet | 已安装的软件、网桥/洋葱材料、本地状态和对等端历史记录 | 使用标准客户端；服务密钥分开管理；仅保存经过加密的最少状态；轮换已失陷的服务身份 |
+| 远程浏览器/VDI/跳板主机 | 工作区令牌、剪贴板/文件和远程租户 | 在网关启用抗网络钓鱼的 MFA；禁用传输通道；快速撤销会话 |
+| 蜂窝网络、卫星、专用 APN | SIM/eSIM、IMEI/终端身份、提供商和大致位置 | 组织合同；不进行个人共置；严格限定的 APN/覆盖网络策略；服务提供商暂停服务操作手册 |
+| 住宅/合作社代理，ORB 实验室 | 代理身份、控制器/下一跳、缓存流量 | 仅限已获同意/自有节点；已签名代理；每节点凭据；由控制器保存参与者映射 |
+| CDN/前置、快速通量、无服务器 | 租户/源站/配置、API 令牌、部署和账单参考信息 | 专用项目；最小权限角色；短期部署令牌；集中保留服务提供商审计记录 |
+| 死信投递点、拉取式邮箱、存储转发 | 对象名称、队列、缓存的任务/结果及保管链数据 | 已签名且范围受限的任务；TTL；加密缓存；独立的生产者身份；不可变服务器日志 |
+| 投递点、最近邻、远距离桥接 | 序列号/无线电/SSID/对等节点、设备密钥、物理部署痕迹 | 书面部署记录；唯一设备身份；不含操作员机密；篡改/状态遥测；撤销并回收 |
+| TURN、反向覆盖网络、双上行链路 | 域/代理、设备凭据、对等节点/路由及上行链路配置文件 | 仅出站的受限服务；短期设备凭据；独立的操作员登录；故障时默认关闭的路径 |
+| IPv6 临时地址 | 配置文件、前缀历史和端点/应用状态 | 仅将其视为反跟踪措施；保留网络日志；配合端点隔离 |
+| 可插拔传输/流量折射实验室 | 桥接/代理/诱饵设置、Tor 状态和研究密钥 | 标准客户端或隔离实验室；不使用个人浏览器状态；不发送生产环境信令 |
+| IPFS/PIR/fetcher | 请求的 CID/查询客户端、缓存内容、网关或服务令牌 | 加密且范围受限的缓存；仅限公开参数；短期有效且列入允许列表的服务令牌 |
+| Anycast/QUIC/MPTCP | 服务节点、连接 ID、可恢复状态以及所有已知路径 | 仅限区域身份；较短的恢复时限；集中撤销路由/会话 |
+| 托管 CI/CD 运行器 | 代码库、工作流、提供商令牌、日志和构建产物 | 遵循最小权限原则的工作流；不使用生产/现场/钱包机密；环境审批 |
+| 非 IP 本地跃点 | 无线电对等端、成对密钥、排队消息和网关身份 | 唯一的成对密钥；固定消息架构；不使用 Wi-Fi/蜂窝网络/运营商凭据 |
 
-## Monitoring possible discovery for every access family
+## <span class="translation-source-anchor" id="monitoring-possible-discovery-for-every-access-family"></span>监控所有接入类型是否可能被发现
 
-客户端测试无法证明 investigator 或 defender 正在观察。监控 engagement 所有者拥有的 systems 中的变化，用 controller/client 进行佐证，并停止操作，而不是探测 observer。以下各行覆盖上述所有 techniques；将其与 [field-node alert states and response runbook](capture-resilient-authorized-field-nodes.md#monitoring-for-discovery-loss-or-compromise) 结合使用。
+任何客户端测试都无法证明调查人员或防御人员正在监视。监控参与行动所拥有系统中的变更，通过控制器/客户端进行交叉验证，并停止操作，而不是探测观察者。下表涵盖以上所有技术；请将其与[现场节点警报状态和响应操作手册](capture-resilient-authorized-field-nodes.md#monitoring-for-discovery-loss-or-compromise)结合使用。
 
-| Covered techniques | Safe controller-side signals | Quarantine/stop condition |
+| 涵盖的技术 | 控制器侧的安全信号 | 隔离/停止条件 |
 |---|---|---|
-| NAT/CGNAT、public/guest Wi-Fi、travel router、cellular/eSIM、satellite、private APN | lease/portal/carrier session、public tuple、BSSID/cell/path change、provider notice | 未批准的 network/SIM/device、无法解释的 relocation 或 provider/SOC escalation |
-| VPN/VPS、HTTP/SOCKS/SSH、multi-hop、residential/cooperative proxy | peer authentication、tunnel state、route/DNS leaks、新 admin/API event、complaint | 重复/被盗 credential、未知 administrator、direct fallback 或超范围 egress |
-| OHTTP/ODoH/ECH、MASQUE、split-provider relay、TURN | relay/gateway allocation、key/config version、unsupported direct connection、error/replay rate | key mismatch、direct fallback、未知 realm/peer 或 provider abuse notice |
-| Tor Browser、bridges、Snowflake/WebTunnel/obfs4/meek、VPN±Tor、onion service | bootstrap state、circuit failure、onion descriptor/service health 和 owned canary page | personal-account crossover、unexpected non-Tor connection 或 compromised service key |
-| I2P、mixnet、GNUnet、mesh/store-forward、non-IP local hop | peer set、queue age/sequence、gateway arrival、radio association 和 content hash | unknown peer/gateway、sequence rollback、unauthorized content 或 missing custody record |
-| Remote browser/VDI/jump host、CI/CD runner、serverless | IdP session、workflow/image/config change、new token use、artifact/export 和 cloud audit | unknown login/workflow edit、secret read、unexpected destination 或 project-role escalation |
-| ORB lab、fast flux/DGA、CDN/fronting、dead drop/pull mailbox | owned node inventory、DNS/edge/object access、controller graph、job signature 和 TTL | unknown node/origin/object writer、unsigned/replayed job、topology escape from lab |
-| Drop/nearest-neighbor/long-range bridge/outbound overlay/dual uplink | signed heartbeat、boot/config hash、enclosure state、AP/switch context、duplicate identity | moved/opened node、unexpected boot/hash/path、sentinel use 或 site report |
-| IPv6 temporary addresses、QUIC migration、MPTCP | delegated prefix、connection ID/subflows、path-validation 和 broker session | impossible migration、同时出现的未批准 paths 或 revoke 后 session resumption |
-| IPFS/cache、PIR、constrained fetcher | CID/query-shape/root version、peer/gateway change、redirect/allowlist denial | unexpected pin/query/destination、unsigned dataset root 或 provider abuse notice |
-| Refraction/decoy-routing lab、anycast rendezvous | owned diversion decision、proxy arrival、BGP/RPKI origin、regional config digest | production-path signal、unknown route origin、region/config inconsistency |
+| NAT/CGNAT、公用/访客 Wi-Fi、旅行路由器、蜂窝网络/eSIM、卫星、专用 APN | 租约/门户/运营商会话、公网地址元组、BSSID/小区/路径变更、提供商通知 | 未经批准的网络/SIM/设备、无法解释的位置变动，或提供商/SOC 升级处理 |
+| VPN/VPS、HTTP/SOCKS/SSH、多跳、住宅/协作代理 | 对等端身份验证、隧道状态、路由/DNS 泄漏、新的管理员/API 事件、投诉 | 凭据重复使用/被盗、未知管理员、直接回退连接或超出范围的出口流量 |
+| OHTTP/ODoH/ECH、MASQUE、分离式提供商中继、TURN | 中继/网关分配、密钥/配置版本、不受支持的直接连接、错误/重放率 | 密钥不匹配、直接回退连接、未知领域/对等端，或提供商的滥用通知 |
+| Tor 浏览器、网桥、Snowflake/WebTunnel/obfs4/meek、VPN±Tor、洋葱服务 | 引导状态、电路故障、洋葱描述符/服务健康状态及自有金丝雀页面 | 个人账户交叉关联、意外的非 Tor 连接或服务密钥遭入侵 |
+| I2P、混合网络、GNUnet、网状网络/存储转发、非 IP 本地跃点 | 对等节点集合、队列时长/序列、网关到达情况、无线电关联及内容哈希 | 未知对等节点/网关、序列回滚、未经授权的内容或缺失的保管记录 |
+| 远程浏览器/VDI/跳板主机、CI/CD 运行器、无服务器 | IdP 会话、工作流/映像/配置变更、新令牌使用、制品/导出及云审计 | 未知登录/工作流编辑、机密读取、意外目标或项目角色权限提升 |
+| ORB 实验室、快速通量/DGA、CDN/前置、死信投递箱/拉取邮箱 | 自有节点清单、DNS/边缘/对象访问、控制器图、作业签名及 TTL | 未知节点/源站/对象写入者、未签名/重放的作业、拓扑逃逸出实验室 |
+| 投递/最近邻/远距离桥接/出站覆盖网络/双上行链路 | 已签名的心跳、启动/配置哈希、外壳状态、AP/交换机上下文、重复身份 | 节点被移动/打开、意外的启动/哈希/路径、哨兵使用情况或站点报告 |
+| IPv6 临时地址、QUIC 迁移、MPTCP | 委派前缀、连接 ID/子流、路径验证及代理会话 | 不可能的迁移、同时存在未经批准的路径，或撤销后恢复会话 |
+| IPFS/缓存、PIR、受限抓取器 | CID/查询形态/根版本、对等节点/网关变更、重定向/允许列表拒绝 | 意外的固定/查询/目标、未签名的数据集根或提供方滥用通知 |
+| 折射/诱饵路由实验室、任播会合点 | 自有流量转向决策、代理到达情况、BGP/RPKI 源站、区域配置摘要 | 生产路径信号、未知路由源站、区域/配置不一致 |
 
-## Choosing and testing a path
+## <span class="translation-source-anchor" id="choosing-and-testing-a-path"></span>选择并测试路径
 
-1. 明确要移除的 observer 和要隐藏的数据。
-2. 选择能够移除该 observer 的最简单类别。
-3. 绘制 source、entry、traversal、exit、DNS、account 和 payment observers。
-4. 使用独立的 endpoint/application identity。
-5. 验证 IPv4、IPv6、DNS、WebRTC/application bypass 和 destination view。
-6. 破坏每个 hop，确认 failure 是 closed。
-7. 比较所控制的每个 component 的 logs。
-8. 记录残余的 timing、provider、endpoint 和 physical links。
+1. 明确要移除的观察者以及要隐藏的数据。
+2. 选择能够移除该观察者的最简单类别。
+3. 绘制数据源、入口、传输路径、出口、DNS、账户和支付观察者。
+4. 使用独立的端点/应用身份。
+5. 验证 IPv4、IPv6、DNS、WebRTC/应用绕过以及目的地可见的信息。
+6. 逐一断开每个跃点，并确认故障时会安全关闭。
+7. 比较你控制的每个组件上的日志。
+8. 记录残留的时间信息、服务提供商、端点和物理链路。
 
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
-- [1] [EFF — 选择适合你的 VPN](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
-- [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)
-- [3] [RFC 9298 — Proxying UDP in HTTP](https://www.rfc-editor.org/rfc/rfc9298.html) and [RFC 9484 — Proxying IP in HTTP](https://www.rfc-editor.org/rfc/rfc9484.html)
-- [4] [Tor Project — Tor protections](https://support.torproject.org/about-tor/introduction/protections/) and [Tor specification introduction](https://spec.torproject.org/intro/)
-- [5] [Tor Project — Unblocking Tor](https://support.torproject.org/tor-browser/circumvention/unblocking-tor/)
-- [6] [Tor Project — Using Tor Browser with a VPN](https://support.torproject.org/tor-browser/general/vpn-with-tor/)
-- [7] [Tor Project — Onion services overview](https://community.torproject.org/onion-services/overview/)
-- [8] [I2P — Threat model](https://www.i2p.net/en/docs/overview/threat-model/)
-- [9] [Katzenpost — Threat model](https://katzenpost.network/docs/threat_model/)
-- [10] [GNUnet — Anonymous file sharing](https://docs.gnunet.org/master/users/fs.html) and [GNUnet VPN limitations](https://docs.gnunet.org/latest/users/vpn.html)
-- [11] [RFC 9230 — Oblivious DoH](https://www.rfc-editor.org/rfc/rfc9230.html) and [RFC 9849 — Encrypted Client Hello](https://www.rfc-editor.org/rfc/rfc9849.html)
-- [12] [Apple Platform Security — iCloud Private Relay security](https://support.apple.com/guide/security/secad8ce3233/web)
-- [13] [GSMA — Mandatory SIM registration](https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/programme/digital-identity/mandatory-sim-registration-policy-and-regulatory-perspectives-in-the-absence-of-data-protection-laws/)
-- [14] [Kaspersky Securelist — Satellite Turla](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)
-- [15] [Google Cloud/Mandiant — China-nexus espionage actors use ORB networks](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
-- [16] [MITRE ATT&CK — Domain Fronting (T1090.004)](https://attack.mitre.org/techniques/T1090/004/)
-- [17] [MITRE ATT&CK — Fast Flux DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)
-- [18] [Volexity — The Nearest Neighbor Attack](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
-- [19] [RFC 8656 — Traversal Using Relays around NAT (TURN)](https://www.rfc-editor.org/rfc/rfc8656.html)
-- [20] [WireGuard — Quick Start: NAT and Firewall Traversal Persistence](https://www.wireguard.com/quickstart/)
-- [21] [RFC 8981 — Temporary Address Extensions for Stateless Address Autoconfiguration in IPv6](https://www.rfc-editor.org/rfc/rfc8981.html)
-- [22] [Tor Project — Pluggable transports and bridges](https://support.torproject.org/tor-browser/circumvention/unblocking-tor/) and [Using Snowflake](https://support.torproject.org/anti-censorship/how-can-i-use-snowflake/)
-- [23] [Refraction Networking — project and deployment research](https://refraction.network/) and [Running Refraction Networking for Real](https://refraction.network/papers/deployment-pets20.pdf)
-- [24] [IPFS — HTTP Gateway concepts and request lifecycle](https://docs.ipfs.tech/concepts/ipfs-gateway/)
-- [25] [IETF PEARG — Private Information Retrieval overview](https://datatracker.ietf.org/meeting/121/materials/slides-121-pearg-call-me-by-my-name-simple-practical-private-information-retrieval-for-keyword-queries-00)
-- [26] [RFC 4786 — Operation of Anycast Services](https://www.rfc-editor.org/rfc/rfc4786.html)
-- [27] [RFC 9000 — QUIC connection migration](https://www.rfc-editor.org/rfc/rfc9000.html) and [RFC 8684 — Multipath TCP](https://www.rfc-editor.org/rfc/rfc8684.html)
-- [28] [GitHub — GitHub-hosted runners reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+- [1] [EFF——选择适合你的 VPN](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
+- [2] [RFC 9458 — 匿名 HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)
+- [3] [RFC 9298——在 HTTP 中代理 UDP](https://www.rfc-editor.org/rfc/rfc9298.html)和[RFC 9484——在 HTTP 中代理 IP](https://www.rfc-editor.org/rfc/rfc9484.html)
+- [4] [Tor 项目——Tor 的防护机制](https://support.torproject.org/about-tor/introduction/protections/)和[Tor 规范简介](https://spec.torproject.org/intro/)
+- [5] [Tor 项目——解除对 Tor 的封锁](https://support.torproject.org/tor-browser/circumvention/unblocking-tor/)
+- [6] [Tor 项目——将 Tor 浏览器与 VPN 搭配使用](https://support.torproject.org/tor-browser/general/vpn-with-tor/)
+- [7] [Tor 项目——洋葱服务概览](https://community.torproject.org/onion-services/overview/)
+- [8] [I2P——威胁模型](https://www.i2p.net/en/docs/overview/threat-model/)
+- [9] [Katzenpost——威胁模型](https://katzenpost.network/docs/threat_model/)
+- [10] [GNUnet——匿名文件共享](https://docs.gnunet.org/master/users/fs.html)和[GNUnet VPN 的局限性](https://docs.gnunet.org/latest/users/vpn.html)
+- [11] [RFC 9230——匿名化 DoH](https://www.rfc-editor.org/rfc/rfc9230.html)和[RFC 9849——加密客户端问候（ECH）](https://www.rfc-editor.org/rfc/rfc9849.html)
+- [12] [Apple 平台安全性——iCloud 专用接力的安全性](https://support.apple.com/guide/security/secad8ce3233/web)
+- [13] [GSMA——强制 SIM 卡注册](https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/programme/digital-identity/mandatory-sim-registration-policy-and-regulatory-perspectives-in-the-absence-of-data-protection-laws/)
+- [14] [Kaspersky Securelist——卫星 Turla](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)
+- [15] [Google Cloud/Mandiant——与中国有关联的间谍活动组织利用 ORB 网络](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
+- [16] [MITRE ATT&CK — 域前置（T1090.004）](https://attack.mitre.org/techniques/T1090/004/)
+- [17] [MITRE ATT&CK — 快速变换 DNS（T1568.001）](https://attack.mitre.org/techniques/T1568/001/)
+- [18] [Volexity — 最近邻攻击](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
+- [19] [RFC 8656 — 使用中继穿越 NAT（TURN）](https://www.rfc-editor.org/rfc/rfc8656.html)
+- [20] [WireGuard — 快速入门：NAT 和防火墙穿越持久性](https://www.wireguard.com/quickstart/)
+- [21] [RFC 8981 — IPv6 无状态地址自动配置的临时地址扩展](https://www.rfc-editor.org/rfc/rfc8981.html)
+- [22] [Tor Project — 可插拔传输和网桥](https://support.torproject.org/tor-browser/circumvention/unblocking-tor/) 和 [使用 Snowflake](https://support.torproject.org/anti-censorship/how-can-i-use-snowflake/)
+- [23] [Refraction Networking — 项目与部署研究](https://refraction.network/) 和 [在现实中运行 Refraction Networking](https://refraction.network/papers/deployment-pets20.pdf)
+- [24] [IPFS — HTTP 网关概念与请求生命周期](https://docs.ipfs.tech/concepts/ipfs-gateway/)
+- [25] [IETF PEARG — 私有信息检索概述](https://datatracker.ietf.org/meeting/121/materials/slides-121-pearg-call-me-by-my-name-simple-practical-private-information-retrieval-for-keyword-queries-00)
+- [26] [RFC 4786 — 任播服务的运行](https://www.rfc-editor.org/rfc/rfc4786.html)
+- [27] [RFC 9000 — QUIC 连接迁移](https://www.rfc-editor.org/rfc/rfc9000.html) 和 [RFC 8684 — 多路径 TCP](https://www.rfc-editor.org/rfc/rfc8684.html)
+- [28] [GitHub — GitHub 托管运行器参考](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
 {{#include ../banners/hacktricks-training.md}}
