@@ -1,73 +1,75 @@
-# Secure Desktop Accessibility Registry Propagation LPE (RegPwn)
+# <span class="translation-source-anchor" id="secure-desktop-accessibility-registry-propagation-lpe-regpwn"></span>セキュアデスクトップのアクセシビリティ レジストリ伝播によるLPE（RegPwn）
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## 概要
+## <span class="translation-source-anchor" id="overview"></span>概要
 
-Windows の Accessibility 機能は、ユーザー設定を HKCU に保存し、セッションごとの HKLM ロケーションへ伝播させます。**Secure Desktop** への遷移（ロック画面または UAC プロンプト）の際、**SYSTEM** コンポーネントがこれらの値を再コピーします。**セッションごとの HKLM キーがユーザーによって書き込み可能**な場合、これは特権書き込みのチョークポイントとなり、**registry symbolic links** によってリダイレクトできるため、**任意の SYSTEM registry write** が可能になります。<sup>[[1]](#references)</sup>
+Windowsのアクセシビリティ機能は、ユーザー設定をHKCUに保存し、セッションごとのHKLMの場所に伝播します。**セキュアデスクトップ**への切り替え（ロック画面またはUACプロンプト）の際、**SYSTEM**コンポーネントがこれらの値を再コピーします。**セッションごとのHKLMキーがユーザーによって書き込み可能**な場合、特権書き込みの集中箇所となり、**レジストリ シンボリックリンク**でリダイレクトすることで、**任意のSYSTEMレジストリ書き込み**が可能になります。<sup>[[1]](#references)</sup>
 
-RegPwn technique は、この伝播チェーンを、`osk.exe` が使用するファイルに対する **opportunistic lock (oplock)** によって安定化した小さな race window と組み合わせて悪用します。<sup>[[1]](#references)</sup>
+RegPwn手法は、この伝播チェーンを悪用し、`osk.exe`が使用するファイルに対する**オポチュニスティック ロック（oplock）** で短い競合ウィンドウを安定化させます。<sup>[[1]](#references)</sup>
 
-## Registry Propagation Chain (Accessibility -> Secure Desktop)
+## <span class="translation-source-anchor" id="registry-propagation-chain-accessibility---secure-desktop"></span>レジストリ伝播チェーン（アクセシビリティ -> セキュアデスクトップ）
 
-機能の例: **On-Screen Keyboard** (`osk`)。関連するロケーションは次のとおりです。
+機能の例：**スクリーン キーボード**（`osk`）。関連する場所は次のとおりです。
 
-- **システム全体の feature list**:
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs`
-- **ユーザーごとの configuration (user-writable)**:
-- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
-- **セッションごとの HKLM config (`winlogon.exe` によって作成、user-writable)**:
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
-- **Secure desktop/default user hive (SYSTEM context)**:
-- `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+- **システム全体の機能一覧**：
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs`
+- **ユーザーごとの構成（ユーザーが書き込み可能）**：
+  - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+- **セッションごとのHKLM構成（`winlogon.exe`が作成、ユーザーが書き込み可能）**：
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
+- **セキュアデスクトップ／既定のユーザーハイブ（SYSTEMコンテキスト）**：
+  - `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 
-secure desktop への遷移中の propagation（簡略化）:
+セキュアデスクトップへの切り替え時の伝播（簡略図）：
 
-1. **User `atbroker.exe`** が `HKCU\...\ATConfig\osk` を `HKLM\...\Session<session id>\ATConfig\osk` にコピーする。
-2. **SYSTEM `atbroker.exe`** が `HKLM\...\Session<session id>\ATConfig\osk` を `HKU\.DEFAULT\...\ATConfig\osk` にコピーする。
-3. **SYSTEM `osk.exe`** が `HKU\.DEFAULT\...\ATConfig\osk` を `HKLM\...\Session<session id>\ATConfig\osk` にコピーし戻す。
+1. **ユーザーの`atbroker.exe`** が`HKCU\...\ATConfig\osk`を`HKLM\...\Session<session id>\ATConfig\osk`にコピーします。
+2. **SYSTEMの`atbroker.exe`** が`HKLM\...\Session<session id>\ATConfig\osk`を`HKU\.DEFAULT\...\ATConfig\osk`にコピーします。
+3. **SYSTEMの`osk.exe`** が`HKU\.DEFAULT\...\ATConfig\osk`を`HKLM\...\Session<session id>\ATConfig\osk`にコピーし戻します。
 
-セッションの HKLM subtree がユーザーによって書き込み可能な場合、step 2/3 により、ユーザーが置き換え可能なロケーションを介した SYSTEM write が可能になります。<sup>[[1]](#references)</sup>
+セッションのHKLMサブツリーがユーザーによって書き込み可能な場合、手順2／3により、ユーザーが置き換え可能な場所を介してSYSTEMによる書き込みが可能になります。<sup>[[1]](#references)</sup>
 
-## Primitive: Arbitrary SYSTEM Registry Write via Registry Links
+## <span class="translation-source-anchor" id="primitive-arbitrary-system-registry-write-via-registry-links"></span>プリミティブ：レジストリリンクによる任意のSYSTEMレジストリ書き込み
 
-ユーザーによって書き込み可能なセッションごとの key を、攻撃者が選択した destination を指す **registry symbolic link** に置き換えます。SYSTEM copy が実行されると、link をたどり、攻撃者が制御する values を arbitrary target key に書き込みます。
+ユーザーが書き込み可能なセッションごとのキーを、攻撃者が選んだ宛先を指す**レジストリ シンボリックリンク**に置き換えます。SYSTEMによるコピーが行われると、リンクをたどり、攻撃者が制御する値を任意の対象キーに書き込みます。
 
-Key idea:
+要点：
 
-- Victim write target (user-writable):
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
-- Attacker がその key を、別の任意の key への **registry link** に置き換える。
-- SYSTEM が copy を実行し、SYSTEM permissions で攻撃者が選択した key に書き込む。
+- 被害者側の書き込み先（ユーザーが書き込み可能）：
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
+- 攻撃者はそのキーを、任意の別のキーを指す**レジストリリンク**に置き換えます。
+- SYSTEMがコピーを実行し、SYSTEM権限で攻撃者が選んだキーに書き込みます。
 
-これにより、**arbitrary SYSTEM registry write** primitive が得られます。<sup>[[1]](#references)</sup>
+これにより、**任意のSYSTEMレジストリ書き込み**プリミティブが得られます。<sup>[[1]](#references)</sup>
 
-## Winning the Race Window with Oplocks
+## <span class="translation-source-anchor" id="winning-the-race-window-with-oplocks"></span>Oplockで競合ウィンドウを制する
 
-**SYSTEM `osk.exe`** の起動からセッションごとの key への書き込みまでの間には、短い timing window があります。これを reliable にするため、exploit は次の対象に **oplock** を設定します】【。
+**SYSTEM `osk.exe`** の起動からセッションごとのキーを書き込むまでには、短いタイミングウィンドウがあります。これを確実にするため、エクスプロイトでは次の項目に**oplock**を設定します。
+
 ```
 C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml
 ```
-oplockがtriggerされると、攻撃者はsessionごとのHKLM keyをregistry linkに置き換え、SYSTEMによるwriteを実行させた後、linkを削除します。<sup>[[1]](#references)</sup>
 
-## Exploitation Flowの例（概要）
+oplockが発動すると、攻撃者はセッションごとのHKLMキーをレジストリリンクに差し替え、SYSTEMによる書き込みを完了させてから、リンクを削除します。<sup>[[1]](#references)</sup>
 
-1. access tokenから現在の**session ID**を取得します。
-2. 非表示の`osk.exe`インスタンスを起動し、短時間sleepします（oplockがtriggerされるようにします）。
-3. 攻撃者が制御する値を以下にwriteします。
-- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+## <span class="translation-source-anchor" id="example-exploitation-flow-high-level"></span>エクスプロイトの流れ（概要）
+
+1. アクセストークンから現在の**セッションID**を取得します。
+2. 非表示の`osk.exe`インスタンスを起動し、少し待機します（oplockが発動するようにします）。
+3. 攻撃者が制御する値を次の場所に書き込みます。
+   - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 4. `C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml`に**oplock**を設定します。
-5. **Secure Desktop**（`LockWorkstation()`）をtriggerし、SYSTEMの`atbroker.exe` / `osk.exe`を起動させます。
-6. oplockのtrigger時に、`HKLM\...\Session<session id>\ATConfig\osk`を任意のtargetへの**registry link**に置き換えます。
-7. SYSTEMによるcopyが完了するまで短時間待機し、その後linkを削除します。<sup>[[1]](#references)</sup>
+5. **セキュアデスクトップ**を起動し（`LockWorkstation()`）、SYSTEMとして`atbroker.exe` / `osk.exe`を起動させます。
+6. oplockの発動時に、`HKLM\...\Session<session id>\ATConfig\osk`を任意のターゲットへの**レジストリリンク**に置き換えます。
+7. SYSTEMによるコピーが完了するまで少し待機してから、リンクを削除します。<sup>[[1]](#references)</sup>
 
-## PrimitiveをSYSTEM Executionに変換する
+## <span class="translation-source-anchor" id="converting-the-primitive-to-system-execution"></span>プリミティブをSYSTEM実行に変換する
 
-単純なchainの1つは、**service configuration**の値（例：`ImagePath`）をoverwriteしてからserviceをstartする方法です。RegPwn PoCは**`msiserver`**の`ImagePath`をoverwriteし、**MSI COM object**をinstantiateしてtriggerすることで、**SYSTEM** code executionを実現します。<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup>
+簡単な手順の一つは、**サービス構成**の値（例：`ImagePath`）を上書きしてから、サービスを起動することです。RegPwn PoCは **`msiserver`** の`ImagePath`を上書きし、**MSI COMオブジェクト**をインスタンス化して起動することで、**SYSTEM**権限でのコード実行を実現します。<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup>
 
-## Related
+## <span class="translation-source-anchor" id="related"></span>関連項目
 
-その他のSecure Desktop / UIAccessの動作については、以下を参照してください。
+その他のセキュアデスクトップ / UIAccessの動作については、次を参照してください。
 
 {{#ref}}
 uiaccess-admin-protection-bypass.md
@@ -76,6 +78,6 @@ uiaccess-admin-protection-bypass.md
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [RIP RegPwn](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
-- [2] [RegPwn PoC](https://github.com/mdsecactivebreach/RegPwn)
+- [2] [RegPwnの概念実証（PoC）](https://github.com/mdsecactivebreach/RegPwn)
 
 {{#include ../../banners/hacktricks-training.md}}

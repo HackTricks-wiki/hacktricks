@@ -1,4 +1,4 @@
-# BloodHound とその他の Active Directory Enumeration Tools
+# <span class="translation-source-anchor" id="bloodhound--other-active-directory-enumeration-tools"></span>BloodHound とその他の Active Directory 列挙ツール
 
 {{#include ../../banners/hacktricks-training.md}}
 
@@ -6,74 +6,83 @@
 adws-enumeration.md
 {{#endref}}
 
-> NOTE: このページでは、Active Directory の関係を **enumerate** および **visualise** するための、特に便利なユーティリティをいくつか紹介します。ステルス性の高い **Active Directory Web Services (ADWS)** チャネル経由での収集については、上記のリファレンスを確認してください。
+> 注: このページでは、Active Directory の関係を**列挙**および**可視化**するのに特に役立つユーティリティをいくつか紹介します。ステルス性の高い**Active Directory Web Services (ADWS)** チャネル経由で収集する方法については、上記のリファレンスを確認してください。
 
 ---
 
 ## AD Explorer
 
-[AD Explorer](https://docs.microsoft.com/en-us/sysinternals/downloads/adexplorer) (Sysinternals) は、以下を可能にする高度な **AD viewer & editor** です。
+[AD Explorer](https://docs.microsoft.com/en-us/sysinternals/downloads/adexplorer) (Sysinternals) は、次の機能を備えた高度な**AD ビューアー兼エディター**です。
 
-* GUI によるディレクトリツリーの閲覧
-* オブジェクト属性および security descriptors の編集
-* offline analysis 用の snapshot の作成および比較
+* ディレクトリツリーを GUI で参照
+* オブジェクト属性とセキュリティ記述子を編集
+* オフライン分析用のスナップショットの作成／比較
 
-### Quick usage
+### <span class="translation-source-anchor" id="quick-usage"></span>簡単な使い方
 
-1. ツールを起動し、任意のドメイン資格情報を使用して `dc01.corp.local` に接続します。
-2. `File ➜ Create Snapshot` から offline snapshot を作成します。
-3. `File ➜ Compare` で 2 つの snapshot を比較し、permission drifts を特定します。
+1. ツールを起動し、任意のドメイン資格情報を使用して`dc01.corp.local`に接続します。
+2. `File ➜ Create Snapshot`からオフラインスナップショットを作成します。
+3. `File ➜ Compare`で2つのスナップショットを比較し、権限の変化を確認します。
 
 ---
 
 ## ADRecon
 
-[ADRecon](https://github.com/adrecon/ADRecon) は、ドメインから大量の artefacts (ACLs、GPOs、trusts、CA templates …) を抽出し、**Excel report** を生成します。
+[ADRecon](https://github.com/adrecon/ADRecon)は、ドメインから多数のアーティファクト（ACL、GPO、信頼関係、CA テンプレートなど）を抽出し、**Excel レポート**を生成します。
+
 ```powershell
 # On a Windows host in the domain
 PS C:\> .\ADRecon.ps1 -OutputDir C:\Temp\ADRecon
 ```
+
 ---
 
-## BloodHound（グラフ可視化）
+## <span class="translation-source-anchor" id="bloodhound-graph-visualisation"></span>BloodHound（グラフの可視化）
 
-[BloodHound](https://github.com/SpecterOps/BloodHound) は、グラフ理論を使用して、オンプレミスの AD、Entra ID、および OpenGraph を通じて取り込んだ追加の攻撃対象領域データ内に存在する、隠れた権限関係を明らかにします。<sup>[[1]](#references)</sup>
+[BloodHound](https://github.com/SpecterOps/BloodHound)はグラフ理論を利用して、オンプレミスの AD、Entra ID、および OpenGraph 経由で取り込んだ追加の攻撃対象領域データに潜む権限関係を明らかにします。<sup>[[1]](#references)</sup>
 
-### Deployment（Docker CE）
+### <span class="translation-source-anchor" id="deployment-docker-ce"></span>デプロイ（Docker CE）
+
 ```bash
 curl -L https://ghst.ly/getbhce | docker compose -f - up
 # Web UI ➜ http://localhost:8080  (user: admin / password from logs)
 ```
-### コレクター
 
-* `SharpHound.exe` / `Invoke-BloodHound` – native または PowerShell variant
-* `RustHound-CE` – Linux、macOS、Windows 対応の cross-platform CE collector
-* `NetExec --bloodhound` – Linux から LDAP-driven collection を素早く実行
-* `AzureHound` – Entra ID enumeration
-* **SoaPy + BOFHound** – ADWS collection（上部の link を参照）
+### <span class="translation-source-anchor" id="collectors"></span>コレクター
 
-> BloodHound CE `v8+` では、OpenGraph の導入に伴い collector の output format が変更されました。legacy BloodHound または古い CE インストールから upgrade した後は、data を import する前に current collectors で discovery を再実行してください。<sup>[[1]](#references)</sup>
+* `SharpHound.exe` / `Invoke-BloodHound` – ネイティブ版または PowerShell 版
+* `RustHound-CE` – Linux、macOS、Windows 向けのクロスプラットフォーム CE コレクター
+* `NetExec --bloodhound` – Linux から LDAP を利用して手早く収集
+* `AzureHound` – Entra ID の列挙
+* **SoaPy + BOFHound** – ADWS による収集（上部のリンクを参照）
 
-#### SharpHound の一般的な mode
+> BloodHound CE `v8+`では、OpenGraph の導入に伴いコレクターの出力形式が変更されました。従来の BloodHound または旧バージョンの CE からアップグレードした場合は、データをインポートする前に、現在のコレクターを使って検出を再実行してください。<sup>[[1]](#references)</sup>
+
+#### <span class="translation-source-anchor" id="common-sharphound-modes"></span>SharpHound の一般的なモード
+
 ```powershell
 SharpHound.exe --CollectionMethods All               # Full sweep (noisy)
 SharpHound.exe --CollectionMethods Group,LocalAdmin,Session,Trusts,ACL
 SharpHound.exe --Stealth --LDAP                      # Low noise LDAP only
 SharpHound.exe --CollectionMethods Session --Loop --Loopduration 03:09:41
 ```
-CollectorsはJSONを生成し、それがBloodHound GUI経由で取り込まれます。
 
-#### ドメインに参加していないWindowsホストからのSharpHound
+コレクターはJSONを生成し、BloodHound GUIから取り込みます。
 
-operator VMが対象ドメインに参加していない場合は、DNSをDCに向け、**network-only**シェルを開始し、DC上の`SYSVOL`/`NETLOGON`を参照できることを確認してから、リモートドメインに対してcollectします。
+#### <span class="translation-source-anchor" id="sharphound-from-a-non-domain-joined-windows-host"></span>ドメインに参加していないWindowsホストからのSharpHound
+
+オペレーターVMがターゲットドメインに参加していない場合は、DNSをDCに向け、**ネットワークのみ**のシェルを起動し、DC上の`SYSVOL`/`NETLOGON`を参照できることを確認してから、リモートドメインを対象に収集します。
+
 ```cmd
 runas /netonly /user:CORP\svc_bh cmd.exe
 net view \\dc01.corp.local
 SharpHound.exe -d corp.local --CollectionMethods Group,LocalAdmin,Session,Trusts,ACL
 ```
-これは、ドメインに参加させるべきでない使い捨てのジャンプボックスやオペレーター用ワークステーションに役立ちます。
 
-#### Linux/macOSからのクロスプラットフォーム収集
+これは、ドメインに参加させるべきでない使い捨てのジャンプボックスやオペレーターワークステーションで役立ちます。
+
+#### <span class="translation-source-anchor" id="cross-platform-collection-from-linuxmacos"></span>Linux/macOSからのクロスプラットフォーム収集
+
 ```bash
 # CE-compatible ZIP from Linux/macOS/Windows
 rusthound-ce -d corp.local -u svc.collector@corp.local -p 'Passw0rd!' -z
@@ -81,83 +90,92 @@ rusthound-ce -d corp.local -u svc.collector@corp.local -p 'Passw0rd!' -z
 # Quick LDAP-driven BloodHound dump from Linux
 nxc ldap dc01.corp.local -u svc.collector -p 'Passw0rd!' --bloodhound --collection All
 ```
-`RustHound-CE` は、Windows 以外の host から CE-compatible な出力が必要な場合のデフォルトとして適しています。<sup>[[2]](#references)</sup> `NetExec` は、LDAP validation や spraying にすでに使用していて、すばやく graph import したい場合に便利です。非-AD datasets では、BloodHound OpenGraph を [ShareHound](../../network-services-pentesting/pentesting-smb/README.md) などの collectors で拡張できます。<sup>[[1]](#references)</sup>
 
-### ADPathFinder（OpenGraph の path prioritisation）
+Windows以外のホストからCE互換の出力を得たい場合は、`RustHound-CE`が適したデフォルトの選択肢です。<sup>[[2]](#references)</sup> `NetExec`は、LDAPの検証やパスワードスプレーにすでに使っていて、すばやくグラフにインポートしたい場合に便利です。AD以外のデータセットでは、BloodHound OpenGraphを[ShareHound](../../network-services-pentesting/pentesting-smb/README.md)などのコレクターで拡張できます。<sup>[[1]](#references)</sup>
 
-[ADPathFinder](https://github.com/NetSPI/AD-PathFinder) は、graph が大きすぎて手動で pivot できない場合に、BloodHound CE/OpenGraph の上位で動作します。ある principal が 1 つの target に到達できるかだけを確認するのではなく、複数の low-privileged users や computers から high-value objects への shortest paths を計算し、同じ edges を再利用する paths をグループ化して、最初に remediation すべき共有 choke point を明らかにします。<sup>[[4]](#references)</sup>
+### <span class="translation-source-anchor" id="adpathfinder-opengraph-path-prioritisation"></span>ADPathFinder（OpenGraphのパス優先順位付け）
+
+グラフが大きすぎて手動でたどれない場合、[ADPathFinder](https://github.com/NetSPI/AD-PathFinder)はBloodHound CE/OpenGraphを補完します。1つのプリンシパルが1つのターゲットに到達できるかどうかだけを調べるのではなく、多数の低権限ユーザーやコンピューターから重要度の高いオブジェクトへの最短経路を計算し、同じエッジを再利用する経路をグループ化し、最初に修正すべき共通のボトルネックを明らかにします。<sup>[[4]](#references)</sup>
+
 ```bash
 adpathfinder --setup-bloodhound-api
 adpathfinder -i SharpHound.zip --ad
 adpathfinder -i SharpHound.zip MSSQLHound.zip ConfigManBearPig.zip --ad --pwd Contoso,ContosoIT --ntds ntds.txt -p hashcat.potfile
 ```
-`MSSQLHound` と `ConfigManBearPig` のデータをインポートすると、1つの finding で [AD CS](ad-certificates.md)、[MSSQL AD abuse](abusing-ad-mssql.md)、[SCCM attack paths](sccm-management-point-relay-sql-policy-secrets.md) を横断でき、それぞれを別々の手掛かりとして扱わずに済みます。<sup>[[4]](#references)</sup> 共有パスの例:
+
+`MSSQLHound`と`ConfigManBearPig`のデータをインポートすると、1つの検出結果から[AD CS](ad-certificates.md)、[MSSQL ADの悪用](abusing-ad-mssql.md)、[SCCMの攻撃経路](sccm-management-point-relay-sql-policy-secrets.md)を横断して確認でき、それぞれを個別の手掛かりとして残さずに済みます。<sup>[[4]](#references)</sup>経路の例：
+
 ```text
 J.REPORTER > MSSQL_HasLogin > j.reporter > MSSQL_ExecuteAs > ReportSvc >
 MSSQL_Connect > lab-sql01.training.local > MSSQL_LinkedAsAdmin > sccmdb.training.local >
 MSSQL_ExecuteOnHost (as DA@TRAINING.LOCAL) > SCCMDB.TRAINING.LOCAL >
 SCCM_AssignAllPermissions > SCCM_Site(TRN)
 ```
-- すべてのエッジで**実効セキュリティコンテキスト**を追跡します。あるパスは、通常ユーザーから開始された場合でも、いずれかの遷移が特権ドメイン identity として実行された時点でドメインにとってクリティカルになります。
-- グループ化された findings は、**choke-point remediation** に最適です。1つの SQL impersonation permission、linked-server trust、certificate-template abuse path、または SCCM assignment を削除するだけで、多数の shortest paths を一度に崩壊させられます。
-- 「medium」の findings は**グラフコンテキスト**で再優先順位付けします。SMB signing の無効化、WebClient exposure、delegation のミス、または NTLM-relayable SQL servers は、compromised node から Domain Admins、Domain Controllers、CAs、または SCCM site servers への onward paths がある場合、より高い優先度に値します。
-- `NTDS.dit` の出力と hashcat potfile もある場合、`--pwd` は cracked passwords を BloodHound properties と相関付けます。これにより、通常の password reuse と、privileged、Kerberoastable、AS-REP roastable、または path-relevant accounts 上で cracked された creds を素早く区別できます。
 
-### Privilege & logon-right collection
+- 各エッジでの**実効セキュリティコンテキスト**を追跡します。通常のユーザーから始まった場合でも、特権を持つドメインIDとして実行される遷移が1つでもあれば、その経路はドメインにとって重大なものになります。
+- グループ化された検出結果は、**ボトルネックの修正**に最適です。SQLの偽装権限、リンクサーバーの信頼関係、証明書テンプレートの悪用経路、またはSCCMの割り当てを1つ取り除くだけで、多数の最短経路を一度に解消できることがあります。
+- **グラフのコンテキスト**を考慮して「中」程度の検出結果の優先順位を見直します。SMB署名の無効化、WebClientの露出、委任設定の誤り、NTLMリレー可能なSQLサーバーは、侵害されたノードからDomain Admins、ドメインコントローラー、CA、またはSCCMサイトサーバーへ至る経路がある場合、より優先度の高い問題です。
+- `NTDS.dit`の出力とhashcatのpotfileもある場合、`--pwd`を使うと、解読したパスワードをBloodHoundのプロパティと照合できます。これにより、一般的なパスワード再利用と、特権アカウント、Kerberoast可能なアカウント、AS-REP Roast可能なアカウント、または経路上で重要なアカウントの解読済み認証情報をすばやく区別できます。
 
-Windows の**token privileges**（例: `SeBackupPrivilege`、`SeDebugPrivilege`、`SeImpersonatePrivilege`、`SeAssignPrimaryTokenPrivilege`）は DACL checks を bypass できるため、ドメイン全体でこれらをマッピングすると、ACL-only graphs が見落とす local LPE edges を明らかにできます。**Logon rights**（`SeInteractiveLogonRight`、`SeRemoteInteractiveLogonRight`、`SeNetworkLogonRight`、`SeServiceLogonRight`、`SeBatchLogonRight` と、それらに対応する `SeDeny*`）は token が存在する前に LSA によって適用され、deny が優先されます。そのため、これらは lateral movement（RDP/SMB/scheduled task/service logon）を実質的に制御します。<sup>[[3]](#references)</sup>
+### <span class="translation-source-anchor" id="privilege--logon-right-collection"></span>特権とログオン権の収集
 
-可能な場合は**collectors を elevated で実行**します。UAC は interactive admins に対して（`NtFilterToken` 経由で）filtered token を作成し、sensitive privileges を削除するとともに、admin SIDs を deny-only としてマークします。non-elevated shell から privileges を列挙すると、高価値な privileges が見えず、BloodHound はその edges を ingest できません。<sup>[[3]](#references)</sup>
+Windowsの**トークン特権**（例：`SeBackupPrivilege`、`SeDebugPrivilege`、`SeImpersonatePrivilege`、`SeAssignPrimaryTokenPrivilege`）はDACLチェックを回避できるため、ドメイン全体でマッピングすると、ACLだけのグラフでは見逃されるローカルLPE経路が明らかになります。**ログオン権**（`SeInteractiveLogonRight`、`SeRemoteInteractiveLogonRight`、`SeNetworkLogonRight`、`SeServiceLogonRight`、`SeBatchLogonRight`と、それぞれに対応する`SeDeny*`）は、トークンが作成される前にLSAによって適用されます。拒否権は許可より優先されるため、横方向移動（RDP/SMB/スケジュールタスク/サービスへのログオン）を実質的に制限します。<sup>[[3]](#references)</sup>
 
-現在、相補的な SharpHound collection strategies が2つ存在します。<sup>[[3]](#references)</sup>
+可能な場合は**コレクターを昇格して実行**してください。UACは対話型管理者に対して（`NtFilterToken`を介して）フィルター済みトークンを作成し、機密性の高い特権を取り除いて、管理者SIDを拒否専用としてマークします。昇格していないシェルから特権を列挙すると、重要度の高い特権が見えず、BloodHoundにもエッジが取り込まれません。<sup>[[3]](#references)</sup>
 
-- **GPO/SYSVOL parsing（stealthy、low-privilege）：**
-1. LDAP（`(objectCategory=groupPolicyContainer)`）経由で GPOs を列挙し、それぞれの `gPCFileSysPath` を読み取ります。
-2. SYSVOL から `MACHINE\Microsoft\Windows NT\SecEdit\GptTmpl.inf` を取得し、privilege/logon-right names を SIDs にマッピングする `[Privilege Rights]` section を parse します。
-3. OUs/sites/domains 上の `gPLink` を介して GPO links を解決し、linked containers 内の computers を一覧化して、それらの rights を対象マシンに帰属させます。
-4. 利点: normal user で動作し、静かです。欠点: GPO 経由で push された rights しか確認できません（local tweaks は見落とされます）。
+現在、相互補完的なSharpHoundの収集戦略が2つあります。<sup>[[3]](#references)</sup>
 
-- **LSA RPC enumeration（noisy、accurate）：**
-- target の local admin を持つ context から Local Security Policy を開き、各 privilege/logon right に対して `LsaEnumerateAccountsWithUserRight` を呼び出し、RPC 経由で割り当てられた principals を列挙します。
-- 利点: local または GPO 外で設定された rights を取得できます。欠点: noisy な network traffic が発生し、すべての host で admin が必要です。
+- **GPO/SYSVOL の解析（ステルス性が高く、低権限で実行可能）：**
+  1. LDAP 経由で GPO を列挙し（`(objectCategory=groupPolicyContainer)`）、各 `gPCFileSysPath` を読み取ります。
+  2. SYSVOL から `MACHINE\Microsoft\Windows NT\SecEdit\GptTmpl.inf` を取得し、権限名／ログオン権名を SID に対応付ける `[Privilege Rights]` セクションを解析します。
+  3. OU、サイト、ドメインの `gPLink` を通じて GPO のリンクを特定し、リンク先コンテナー内のコンピューターを一覧表示して、それらのマシンに権限を割り当てます。
+  4. 利点：通常のユーザー権限で実行でき、目立ちません。欠点：GPO 経由で適用された権限しか確認できず、ローカルでの変更は検出されません。
 
-**これらの edges によって明らかになる abuse path の例:** `CanRDP` ➜ user が `SeBackupPrivilege` も持つ host ➜ filtered tokens を回避するため elevated shell を開始 ➜ backup semantics を使用して、restrictive DACLs にもかかわらず `SAM` と `SYSTEM` hives を読み取る ➜ exfiltrate して `secretsdump.py` を offline で実行し、lateral movement/privilege escalation 用の local Administrator NT hash を復元します。<sup>[[3]](#references)</sup>
+- **LSA RPC による列挙（検知されやすいが、正確）：**
+  - 対象ホストのローカル管理者権限を持つ環境から、ローカル セキュリティ ポリシーを開き、各権限／ログオン権について `LsaEnumerateAccountsWithUserRight` を呼び出して、RPC 経由で割り当てられたプリンシパルを列挙します。
+  - 利点：ローカルで設定された権限や GPO 以外で設定された権限も取得できます。欠点：ネットワーク通信が目立ち、すべてのホストで管理者権限が必要です。
 
-### BloodHound で Kerberoasting の優先順位を付ける
+**これらのエッジから明らかになる悪用経路の例：** `CanRDP` ➜ ユーザーが `SeBackupPrivilege` も持つホスト ➜ フィルタリングされたトークンを避けるため、昇格したシェルを起動 ➜ バックアップ セマンティクスを使って `SAM` と `SYSTEM` ハイブを読み取る 制限の厳しい DACL を回避して読み取り ➜ 持ち出したハイブに対してオフラインで `secretsdump.py` を実行し、ローカル Administrator の NT ハッシュを復元して、横展開／権限昇格に利用します。<sup>[[3]](#references)</sup>
 
-graph context を使用して、roasting を対象に絞ります。
+### <span class="translation-source-anchor" id="prioritising-kerberoasting-with-bloodhound"></span>BloodHound で Kerberoasting の優先順位を付ける
 
-1. ADWS-compatible collector で一度だけ collect し、offline で作業します。
-```bash
-rusthound-ce -d corp.local -u svc.collector -p 'Passw0rd!' -c All -z
-```
-2. ZIP を import し、compromised principal を owned として mark した後、built-in queries（*Kerberoastable Users*、*Shortest Paths to Domain Admins*）を実行して、admin/infra rights を持つ SPN accounts を明らかにします。
-3. blast radius に基づいて SPNs の優先順位を付け、cracking の前に `pwdLastSet`、`lastLogon`、および許可されている encryption types を確認します。
-4. 選択した tickets のみを request し、offline で crack した後、新しい access を使って BloodHound に再 query します。
-```bash
-netexec ldap dc01.corp.local -u svc.collector -p 'Passw0rd!' --kerberoasting kerberoast.txt --spn svc-sql
-```
+グラフのコンテキストを利用して、対象を絞って Kerberoasting を行います。
+
+1. ADWS 対応のコレクターで一度だけ収集し、オフラインで作業します。
+   ```bash
+   rusthound-ce -d corp.local -u svc.collector -p 'Passw0rd!' -c All -z
+   ```
+2. ZIP をインポートし、侵害したプリンシパルを所有済みとしてマークしてから、組み込みクエリ（*Kerberoastable Users*、*Shortest Paths to Domain Admins*）を実行し、管理者権限やインフラ権限を持つ SPN アカウントを見つけます。
+3. 影響範囲を基準に SPN の優先順位を付け、クラッキングの前に `pwdLastSet`、`lastLogon`、および許可されている暗号化方式を確認します。
+4. 対象を選んでチケットを要求し、オフラインでクラッキングした後、新たに得たアクセス権で BloodHound を再度照会します。
+   ```bash
+   netexec ldap dc01.corp.local -u svc.collector -p 'Passw0rd!' --kerberoasting kerberoast.txt --spn svc-sql
+   ```
 
 ## Group3r
 
-[Group3r](https://github.com/Group3r/Group3r) は**Group Policy Objects**を列挙し、misconfigurations を強調表示します。
+[Group3r](https://github.com/Group3r/Group3r) は **グループ ポリシー オブジェクト**を列挙し、設定ミスを明らかにします。
+
 ```bash
 # Execute inside the domain
 Group3r.exe -f gpo.log   # -s to stdout
 ```
+
 ---
 
 ## PingCastle
 
-[PingCastle](https://www.pingcastle.com/documentation/) は Active Directory の**健全性チェック**を実行し、リスクスコア付きの HTML レポートを生成します。
+[PingCastle](https://www.pingcastle.com/documentation/) は Active Directory の**ヘルスチェック**を実行し、リスク評価付きの HTML レポートを生成します。
+
 ```powershell
 PingCastle.exe --healthcheck --server corp.local --user bob --password "P@ssw0rd!"
 ```
-## 参考資料
 
-- [1] [OpenGraph を搭載した BloodHound Community Edition v8 がリリース: Active Directory と Entra ID を超えた Identity Attack Paths](https://specterops.io/blog/2025/07/29/bloodhound-community-edition-v8-launches-with-opengraph-identity-attack-paths-beyond-active-directory-entra-id/)
+## <span class="translation-source-anchor" id="references"></span>参考資料
+
+- [1] [BloodHound Community Edition v8 が OpenGraph とともに登場：Active Directory と Entra ID を超えた ID 攻撃経路](https://specterops.io/blog/2025/07/29/bloodhound-community-edition-v8-launches-with-opengraph-identity-attack-paths-beyond-active-directory-entra-id/)
 - [2] [RustHound-CE](https://github.com/g0h4n/RustHound-CE)
-- [3] [ACL を超えて: BloodHound による Windows Privilege Escalation Paths のマッピング](https://www.synacktiv.com/en/publications/beyond-acls-mapping-windows-privilege-escalation-paths-with-bloodhound.html)
-- [4] [ADPathFinder: BloodHound CE における OpenGraph Attack Path Mapping](https://www.netspi.com/blog/technical-blog/network-pentesting/adpathfinder-opengraph-attack-path-mapping-in-bloodhound-ce/)
+- [3] [ACL を超えて：BloodHound による Windows 権限昇格経路のマッピング](https://www.synacktiv.com/en/publications/beyond-acls-mapping-windows-privilege-escalation-paths-with-bloodhound.html)
+- [4] [ADPathFinder：BloodHound CE における OpenGraph 攻撃経路マッピング](https://www.netspi.com/blog/technical-blog/network-pentesting/adpathfinder-opengraph-attack-path-mapping-in-bloodhound-ce/)
 
 {{#include ../../banners/hacktricks-training.md}}
