@@ -1,29 +1,29 @@
-# Electron: Kuingiza Msimbo Ndani na Kuharibu Snapshot
+# <span class="translation-source-anchor" id="electron-local-code-injection-and-snapshot-tampering"></span>Uingizaji wa msimbo wa ndani wa Electron na kuchezea snapshot
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Kuingiza Msimbo Ndani ya Electron
+## <span class="translation-source-anchor" id="electron-local-code-injection"></span>Uingizaji wa msimbo wa ndani wa Electron
 
-Ukiweza kurekebisha au kuweka instrumentation kwenye programu ya Electron iliyosakinishwa ndani ya kifaa, unaweza kuifanya itekeleze JavaScript yoyote. Tazama:
+Ukiweza kurekebisha au kuweka ala za ufuatiliaji kwenye programu ya Electron iliyosakinishwa ndani, huenda ukaweza kuifanya itekeleze JavaScript yoyote. Tazama:
 
 
 {{#ref}}
 ../../macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-electron-applications-injection.md
 {{#endref}}
 
-Kwa maelezo kuhusu sehemu ya ndani ya Node inspector au Chromium DevTools ya debugging, tazama [Node inspector/CEF debug abuse](../../linux-hardening/software-information/electron-cef-chromium-debugger-abuse.md).
+Kwa uso wa utatuzi wa ndani wa Node inspector au Chromium DevTools, tazama [Matumizi mabaya ya utatuzi wa Node inspector/CEF](../../linux-hardening/software-information/electron-cef-chromium-debugger-abuse.md).
 
-## Post-exploitation: ASAR/main-process implants
+## <span class="translation-source-anchor" id="post-exploitation-asarmain-process-implants"></span>Baada ya unyonyaji: vipandikizi vya ASAR/mchakato mkuu
 
-Ukipata **write access** kwenye saraka ya rasilimali za programu ya Electron, njia ya post-exploitation inayofaa sana ni **kurekebisha `app.asar`** (au entrypoint ya JS inayopakia) kisha kusubiri mtumiaji awashe programu tena. Tofauti na XSS inayohusu renderer pekee, msimbo unaopakiwa kutoka kwenye **main process** hutekelezwa ndani ya **Node.js runtime** ya programu, hivyo kwa kawaida unaweza kufikia **filesystem**, kuanzisha amri, kutumia Electron APIs, na kukagua hali ya programu baada ya mtumiaji kuingia.<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
+Ukipata **ruhusa ya kuandika** kwenye saraka ya rasilimali za programu ya Electron, mbinu inayofaa sana baada ya unyonyaji ni **kurekebisha `app.asar`** (au sehemu ya kuanzia ya JavaScript inayopakia) na kusubiri mtumiaji awashe programu upya. Tofauti na XSS inayoathiri kionyeshi pekee, msimbo unaopakiwa kutoka **mchakato mkuu** hutekelezwa ndani ya **mazingira ya utekelezaji ya Node.js** ya programu, hivyo kwa kawaida unaweza kufikia **mfumo wa faili**, kuzindua amri, kuingilia API za Electron, na kukagua hali ya programu iliyothibitishwa.<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 
 Mtiririko wa kawaida wa kazi:
 
-1. Toa yaliyomo kwenye `app.asar` na utambue faili halisi ya bootstrap kutoka `package.json` (`main`) au mantiki iliyopo ya kuwasha programu.
-2. Ongeza loader ndogo kwenye **main process** (au hook ya preload/main-process) na uunde upya archive.
-3. Subiri programu ianze tena, kisha tumia implant kunasa data ya runtime baada ya mtumiaji kufungua au kuingia kwenye programu ya desktop.
+1. Toa `app.asar` na utambue faili halisi ya kuwasha kutoka `package.json` (`main`) au mantiki iliyopo ya uanzishaji.
+2. Ongeza kipakiaji kidogo kwenye **mchakato mkuu** (au ndoano ya preload/mchakato mkuu), kisha pakia upya kumbukumbu hiyo.
+3. Subiri programu iwashwe tena na utumie kipandikizi kunasa data ya wakati wa utekelezaji baada ya mtumiaji kufungua au kuthibitisha utambulisho wake kwenye programu ya eneo-kazi.
 
-Mfano mdogo wa patch ya bootstrap:
+Mfano wa kiraka kidogo cha kuwasha:
 
 ```javascript
 // Added near the application main entrypoint
@@ -40,32 +40,31 @@ cp.exec("id")
 
 Athari za kiutendaji:
 
-- **Wizi wa data ya trusted client**: programu ya desktop inapofungua data kwa mtumiaji au kuipakia, implant inaweza kuisoma kutoka kwenye runtime. Hii ndiyo sababu **E2EE messaging clients** (Signal/Slack/Mattermost) na **vault/secret managers** bado ni malengo ya kuvutia katika kiwango cha endpoint.
-- **Matumizi mabaya ya session/token**: Electron implants zinaweza kuiba cookies za app, bearer tokens, request headers, workspace files au repo credentials zinazofikiwa na client inayoendeshwa (kwa mfano, authenticated VS Code extensions au Git integrations).
-- **Kuhamia kupitia muktadha wa mwathiriwa**: app iliyorekebishwa inaweza kupitisha requests kupitia workstation ya mwathiriwa, na kutumia tena IP ya mwathiriwa, TLS fingerprint na application session badala ya kutoa raw tokens pekee.
+- **Wizi wa data kutoka kwa mteja anayeaminika**: programu ya eneo-kazi inapofungua kwa usimbuaji au kupakia data ya mtumiaji, kipandikizi kinaweza kuisoma kutoka kwenye mazingira ya utekelezaji. Ndiyo maana **wateja wa ujumbe wenye usimbaji fiche kutoka mwanzo hadi mwisho (E2EE)** (Signal/Slack/Mattermost) na **wasimamizi wa hazina/siri** bado ni malengo ya kuvutia katika safu ya kifaa cha mtumiaji.
+- **Matumizi mabaya ya vipindi/tokeni**: vipandikizi vya Electron vinaweza kuiba vidakuzi vya programu, tokeni za bearer, vichwa vya maombi, faili za nafasi za kazi au vitambulisho vya hifadhi ya msimbo vinavyofichuliwa kwa mteja anayeendesha (kwa mfano, viendelezi vya VS Code vilivyoingia au miunganisho ya Git).
+- **Kuendeleza mashambulizi kupitia muktadha wa mwathiriwa**: programu iliyorekebishwa inaweza kuelekeza maombi kupitia kituo cha kazi cha mwathiriwa, ikitumia tena anwani ya IP, alama-mahiri ya TLS na kipindi cha programu cha mwathiriwa badala ya kutoa tokeni ghafi pekee.
 
 > [!NOTE]
-> Ikiwa target imewasha **ASAR integrity** / **OnlyLoadAppFromAsar** au **fuses** za Electron zilizoimarishwa, huenda ukahitaji primitive tofauti ya local code-loading (kwa mfano, fuse abuse au snapshot tampering). Tazama ukurasa wa injection mahususi kwa macOS kwa chaguo zaidi za local implant na maelezo ya fuse.
+> Ikiwa lengwa limewasha **uadilifu wa ASAR** / **OnlyLoadAppFromAsar** au **fuses** za Electron iliyoimarishwa, huenda ukahitaji mbinu tofauti ya kupakia msimbo ndani ya kifaa (kwa mfano, matumizi mabaya ya fuse au kuchezea snapshot). Tazama ukurasa wa uingizaji wa msimbo mahususi wa macOS kwa chaguo zaidi za vipandikizi vya ndani na maelezo ya fuse.
 
-## Kuweka backdoor ndani kupitia V8 heap snapshot tampering (Electron/Chromium) – CVE-2025-55305
+## <span class="translation-source-anchor" id="local-backdooring-via-v8-heap-snapshot-tampering-electronchromium--cve-2025-55305"></span>Kuweka mlango wa nyuma ndani kupitia kuchezea snapshot ya heap ya V8 (Electron/Chromium) – CVE-2025-55305
 
-Programu zinazotumia Electron na Chromium hudeserialize V8 heap snapshot iliyotengenezwa awali wakati wa startup (v8_context_snapshot.bin, na kwa hiari browser_v8_context_snapshot.bin) ili kuanzisha kila V8 isolate (main, preload, renderer). Kihistoria, integrity fuses za Electron hazikuchukulia snapshots hizi kama executable content, kwa hiyo ziliepuka enforcement ya integrity inayotegemea fuse na ukaguzi wa code-signing wa OS. Kwa hivyo, kubadilisha snapshot katika installation inayoweza kuandikiwa na mtumiaji kulitoa utekelezaji wa code wa siri na endelevu ndani ya app bila kurekebisha binaries zilizotiwa saini au ASAR.<sup>[[2]](#references)</sup>
+Programu za Electron na zinazotumia Chromium hufungua kwa deserializing snapshot ya heap ya V8 iliyotayarishwa awali wakati wa kuwasha (`v8_context_snapshot.bin`, na kwa hiari `browser_v8_context_snapshot.bin`) ili kuanzisha kila V8 isolate (mchakato mkuu, preload, kionyeshi). Kihistoria, fuse za uadilifu za Electron hazikuzichukulia snapshot hizi kama maudhui yanayoweza kutekelezwa, kwa hiyo zilikwepa utekelezaji wa uadilifu unaotegemea fuse pamoja na ukaguzi wa sahihi ya msimbo wa mfumo wa uendeshaji. Kwa hiyo, kubadilisha snapshot kwenye usakinishaji unaoweza kuandikwa na mtumiaji kulitoa utekelezaji fiche na endelevu wa msimbo ndani ya programu bila kurekebisha faili jozi zilizotiwa sahihi au ASAR.<sup>[[2]](#references)</sup>
 
-Mambo muhimu
-- Pengo la integrity: EnableEmbeddedAsarIntegrityValidation na OnlyLoadAppFromAsar hukagua JavaScript ya app ndani ya ASAR, lakini hazikukagua V8 heap snapshots (CVE-2025-55305). Vivyo hivyo, Chromium haikagua integrity ya snapshots.<sup>[[3]](#references)[[4]](#references)</sup>
-- Masharti ya shambulio: Uwezo wa kuandika faili ndani ya installation directory ya app. Hili ni jambo la kawaida kwenye mifumo ambako Electron apps au Chromium browsers husakinishwa katika paths zinazoweza kuandikiwa na mtumiaji (k.m., %AppData%\Local kwenye Windows; /Applications kwa masharti fulani kwenye macOS).
-- Athari: Utekelezaji wa kuaminika wa JavaScript ya mshambuliaji katika isolate yoyote kwa kubadilisha builtin inayotumiwa mara kwa mara (“gadget”), na hivyo kuwezesha persistence na kukwepa uthibitishaji wa code-signing.
-- Sehemu zilizoathiriwa: Electron apps (hata zikiwa na fuses zimewashwa) na Chromium-based browsers zinazopakia snapshots kutoka kwenye locations zinazoweza kuandikiwa na mtumiaji.
+### <span class="translation-source-anchor" id="key-points"></span>Mambo muhimu
 
-Kutengeneza snapshot hasidi bila kujenga Chromium
-- Tumia electron/mksnapshot iliyojengwa awali kukompile payload JS kuwa snapshot na kuandika juu ya v8_context_snapshot.bin ya application.<sup>[[5]](#references)[[6]](#references)</sup>
+- Pengo la uadilifu: `EnableEmbeddedAsarIntegrityValidation` na `OnlyLoadAppFromAsar` hukagua JavaScript ya programu iliyo ndani ya ASAR, lakini hazikujumuisha snapshot za heap ya V8 (CVE-2025-55305). Chromium pia haikagui uadilifu wa snapshot.<sup>[[3]](#references)[[4]](#references)</sup>
+- Masharti ya awali ya shambulio: Uwezo wa kuandika faili ndani ya saraka ya usakinishaji wa programu. Hili ni jambo la kawaida kwenye mifumo ambapo programu za Electron au vivinjari vya Chromium husakinishwa kwenye njia zinazoweza kuandikwa na mtumiaji (kwa mfano, %AppData%\Local kwenye Windows; /Applications kwa masharti fulani kwenye macOS).
+- Athari: Utekelezaji wa JavaScript ya mshambuliaji kwa uhakika katika isolate yoyote kwa kuharibu builtin inayotumiwa mara nyingi (”gadget”), na hivyo kuwezesha udumishaji wa uwepo na kukwepa uthibitishaji wa sahihi ya msimbo.
+- Sehemu zilizoathiriwa: Programu za Electron (hata fuses zikiwa zimewashwa) na vivinjari vinavyotegemea Chromium vinavyopakia snapshot kutoka maeneo yanayoweza kuandikwa na mtumiaji.
 
-Mfano wa payload ndogo kabisa (thibitisha utekelezaji kwa kusababisha crash)
+### <span class="translation-source-anchor" id="generating-a-malicious-snapshot-without-building-chromium"></span>Kutengeneza snapshot hasidi bila kujenga Chromium
+
+- Tumia kifurushi kilichojengwa awali cha `electron-mksnapshot` kukompile payload JS kuwa snapshot na kubadilisha `v8_context_snapshot.bin` ya programu.<sup>[[5]](#references)[[6]](#references)</sup>
+
+Payload ndogo inayotupa hitilafu `Array.isArray` inapoitwa:
+
 ```js
-// Build snapshot from this payload
-// npx -y electron-mksnapshot@37.2.6 "/abs/path/to/payload.js"
-// Replace the application’s v8_context_snapshot.bin with the generated file
-
 const orig = Array.isArray;
 
 // Use Array.isArray as a ubiquitous gadget
@@ -75,11 +74,13 @@ Array.isArray = function () {
 };
 ```
 
-Uelekezaji wa payload unaozingatia isolate (endesha code tofauti katika main dhidi ya renderer)
-- Utambuzi wa main process: Global za Node pekee kama process.pid, process.binding(), au process.dlopen hupatikana katika isolate ya main process.
-- Utambuzi wa browser/renderer: Global za browser pekee kama alert hupatikana unapoendesha katika muktadha wa document.
+### <span class="translation-source-anchor" id="isolate-aware-payload-routing-run-different-code-in-main-vs-renderer"></span>Uelekezaji wa payload unaozingatia isolate (kuendesha msimbo tofauti katika main dhidi ya renderer)
 
-Mfano wa gadget inayochunguza uwezo wa Node wa main process mara moja
+- Utambuzi wa mchakato mkuu: Globals za Node pekee kama `process.pid`, `process.binding()`, au `process.dlopen` zinapatikana katika isolate ya mchakato mkuu.
+- Utambuzi wa kivinjari/renderer: Globals za kivinjari pekee kama `alert` zinapatikana wakati wa kuendesha katika muktadha wa hati.
+
+#### <span class="translation-source-anchor" id="example-gadget-that-probes-main-process-node-capabilities-once"></span>Mfano wa gadget inayochunguza uwezo wa Node wa mchakato mkuu mara moja
+
 ```js
 const orig = Array.isArray;
 
@@ -109,7 +110,8 @@ Array.isArray = function() {
 };
 ```
 
-PoC ya wizi wa data katika muktadha wa Renderer/browser (k.m., Slack)
+#### <span class="translation-source-anchor" id="rendererbrowser-context-data-theft-poc-eg-slack"></span>PoC ya kuiba data katika muktadha wa renderer/kivinjari (kwa mfano, Slack)
+
 ```js
 const orig = Array.isArray;
 Array.isArray = function() {
@@ -134,36 +136,39 @@ Array.isArray = function() {
 };
 ```
 
-Mtiririko wa kazi wa Operator
-1) Andika payload.js inayobadilisha builtin ya kawaida (kwa mfano, Array.isArray), na kwa hiari ichague tabia kulingana na isolate.
-2) Tengeneza snapshot bila source za Chromium:
-   - npx -y electron-mksnapshot@37.2.6 "/abs/path/to/payload.js"
-3) Andika juu ya file(s) za snapshot za application lengwa:
-   - v8_context_snapshot.bin (hutumika kila wakati)
-   - browser_v8_context_snapshot.bin (ikiwa fuse ya LoadBrowserProcessSpecificV8Snapshot inatumika)
-4) Zindua application; gadget hutekelezwa kila builtin iliyochaguliwa inapotumika.
+### <span class="translation-source-anchor" id="operator-workflow"></span>Mtiririko wa kazi wa mwendeshaji
 
-Maelezo na mambo ya kuzingatia
-- Kukwepa ukaguzi wa integrity/signature: Files za snapshot hazichukuliwi kama native executables na ukaguzi wa code-signing, na (kihistoria) hazikujumuishwa kwenye fuses za Electron au vidhibiti vya integrity vya Chromium.
-- Persistence: Kubadilisha snapshot katika install inayoweza kuandikiwa na user kwa kawaida hudumu baada ya app kuwashwa upya, na huonekana kama app halali iliyosainiwa.
-- Vivinjari vya Chromium: Dhana hiyo hiyo ya tampering inatumika kwa Chrome/derivatives zilizosakinishwa katika maeneo yanayoweza kuandikiwa na user. Chrome ina mitigations nyingine za integrity, lakini inatenga wazi mashambulizi yanayohitaji ufikiaji wa moja kwa moja wa kifaa katika threat model yake.<sup>[[9]](#references)[[10]](#references)</sup>
+1) Andika `payload.js` inayoharibu builtin inayotumiwa sana (kwa mfano, `Array.isArray`) na, kwa hiari, kuchagua msimbo kulingana na isolate.
+2) Jenga snapshot bila misimbo chanzo ya Chromium, ukitumia toleo kuu la `electron-mksnapshot` linalolingana na toleo kuu la Electron lengwa:<sup>[[6]](#references)</sup>
+   - `npx -y electron-mksnapshot@37.2.6 "/abs/path/to/payload.js"`
+3) Badilisha faili za snapshot za programu lengwa kulingana na mpangilio wa fuse:<sup>[[3]](#references)</sup>
+   - `v8_context_snapshot.bin` (hutumiwa na michakato isiyo ya main, na pia na mchakato wa main isipokuwa fuse tofauti ya browser snapshot iwe imewashwa)
+   - `browser_v8_context_snapshot.bin` (hutumiwa na mchakato wa main wakati `LoadBrowserProcessSpecificV8Snapshot` imewashwa)
+4) Zindua programu; gadget hutekelezwa kila builtin iliyochaguliwa inapotumiwa.
 
-Ugunduzi na mitigations
-- Chukulia snapshots kama maudhui yanayoweza kutekelezwa na uyajumuishe katika utekelezaji wa integrity (suluhisho la CVE-2025-55305).
-- Pendelea maeneo ya install yanayoweza kuandikiwa na admin pekee; weka baseline na ufuatilie hashes za v8_context_snapshot.bin na browser_v8_context_snapshot.bin.
-- Tambua kubadilishwa kwa builtin mapema wakati wa runtime na mabadiliko yasiyotarajiwa ya snapshot; toa tahadhari wakati snapshots zilizodeserialize hazilingani na thamani zinazotarajiwa.
+### <span class="translation-source-anchor" id="notes-and-considerations"></span>Maelezo na mambo ya kuzingatia
+
+- Kukwepa ukaguzi wa uadilifu/sahihi: Faili za snapshot hazichukuliwi kama programu asilia zinazotekelezeka na ukaguzi wa sahihi ya msimbo na (kihistoria) hazikujumuishwa kwenye fuses za Electron au vidhibiti vya uadilifu vya Chromium.
+- Udumishaji wa uwepo: Kubadilisha snapshot katika usakinishaji unaoweza kuandikwa na mtumiaji kwa kawaida hudumu hata baada ya kuwasha upya programu na huonekana kama programu halali iliyosainiwa.
+- Vivinjari vya Chromium: Wazo hilohilo la kuchezea faili linahusu Chrome/programu zinazotokana nayo zilizosakinishwa katika maeneo yanayoweza kuandikwa na mtumiaji. Chrome ina hatua nyingine za kupunguza hatari za uadilifu lakini huondoa wazi mashambulizi ya ndani yanayohitaji ufikiaji wa moja kwa moja kwenye kifaa katika muundo wake wa tishio.<sup>[[9]](#references)[[10]](#references)</sup>
+
+### <span class="translation-source-anchor" id="detection-and-mitigations"></span>Ugunduzi na hatua za kupunguza hatari
+
+- Chukulia snapshots kama maudhui yanayotekelezeka na uzijumuishe katika utekelezaji wa uadilifu (marekebisho ya CVE-2025-55305).
+- Pendelea maeneo ya usakinishaji yanayoweza kuandikwa na msimamizi pekee; weka na ufuatilie heshi za `v8_context_snapshot.bin` na `browser_v8_context_snapshot.bin`.
+- Tambua mapema uharibifu wa built-in wakati wa uanzishaji na mabadiliko yasiyotarajiwa ya snapshot; toa tahadhari snapshot zilizof deserialized hazilingani na thamani zinazotarajiwa.
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [JS-Tap v3: Utekelezaji wa Post-Exploitation kwenye Endpoint kwa kutumia JavaScript Implants](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
-- [2] [Kukwepa ukaguzi wa code integrity ili kuweka backdoor ndani ya Signal, 1Password, Slack na nyinginezo](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)
-- [3] [Fuses za Electron](https://www.electronjs.org/docs/latest/tutorial/fuses)
-- [4] [Integrity ya Electron ASAR](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
-- [5] [V8 custom startup snapshots](https://v8.dev/blog/custom-startup-snapshots)
+- [1] [JS-Tap v3: Utekaji wa baada ya unyonyaji wa endpoint kwa kutumia vipandikizi vya JavaScript](https://trustedsec.com/blog/js-tap-v3-endpoint-post-exploitation-with-javascript-implants)
+- [2] [Kudhoofisha ukaguzi wa uadilifu wa msimbo ili kuweka milango ya nyuma ndani ya Signal, 1Password, Slack na zaidi](https://blog.trailofbits.com/2025/09/03/subverting-code-integrity-checks-to-locally-backdoor-signal-1password-slack-and-more/)
+- [3] [Fuse za Electron](https://www.electronjs.org/docs/latest/tutorial/fuses)
+- [4] [Uadilifu wa Electron ASAR](https://www.electronjs.org/docs/latest/tutorial/asar-integrity)
+- [5] [Snapshot maalum za uanzishaji za V8](https://v8.dev/blog/custom-startup-snapshots)
 - [6] [electron/mksnapshot](https://github.com/electron/mksnapshot)
 - [7] [MITRE ATT&CK T1218.015](https://attack.mitre.org/techniques/T1218/015/)
 - [8] [Loki C2](https://github.com/boku7/Loki/)
-- [9] [Chromium: Zima upakiaji wa code ambayo haijasainiwa (CIG)](https://chromium.googlesource.com/chromium/src/+/refs/heads/lkgr/docs/design/sandbox.md#disable-loading-of-unsigned-code-cig)
-- [10] [Maswali Yanayoulizwa Mara kwa Mara kuhusu usalama wa Chrome: mashambulizi yanayohitaji ufikiaji wa moja kwa moja wa kifaa yako nje ya wigo](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/security/faq.md#why-arent-physically_local-attacks-in-chromes-threat-model)
+- [9] [Chromium: Zima upakiaji wa msimbo ambao haujasainiwa (CIG)](https://chromium.googlesource.com/chromium/src/+/refs/heads/lkgr/docs/design/sandbox.md#disable-loading-of-unsigned-code-cig)
+- [10] [Maswali yanayoulizwa mara kwa mara kuhusu usalama wa Chrome: mashambulizi ya ndani yanayohitaji uwepo wa kifaa hayajumuishwi](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/security/faq.md#why-arent-physically_local-attacks-in-chromes-threat-model)
 
 {{#include ../../banners/hacktricks-training.md}}

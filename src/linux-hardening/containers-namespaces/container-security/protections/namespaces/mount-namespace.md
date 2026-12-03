@@ -1,22 +1,23 @@
-# Mount Namespace
+# <span class="translation-source-anchor" id="mount-namespace"></span>Nafasi ya mount
 
 {{#include ../../../../../banners/hacktricks-training.md}}
 
-## Muhtasari
+## <span class="translation-source-anchor" id="overview"></span>Muhtasari
 
-Mount namespace hudhibiti **mount table** ambayo process huiona. Hiki ni kipengele muhimu sana cha container isolation kwa sababu root filesystem, bind mounts, tmpfs mounts, mwonekano wa procfs, ufichuaji wa sysfs, na helper mounts nyingi maalum za runtime zote huwakilishwa kupitia mount table hiyo. Processes mbili zinaweza zote kufikia `/`, `/proc`, `/sys`, au `/tmp`, lakini paths hizo zinaelekeza kwenye vitu gani hutegemea mount namespace zilizo ndani yake.
+Nafasi ya mount hudhibiti **jedwali la mount** ambalo mchakato huliona. Hiki ni mojawapo ya vipengele muhimu zaidi vya kutenga kontena, kwa sababu mfumo wa faili wa msingi, mount za bind, mount za tmpfs, mwonekano wa procfs, ufichuaji wa sysfs na mount nyingi saidizi maalum kwa mazingira ya utekelezaji huwasilishwa kupitia jedwali hilo la mount. Michakato miwili inaweza kufikia `/`, `/proc`, `/sys` au `/tmp`, lakini kile ambacho njia hizo huelekeza hutegemea nafasi ya mount ilimo.
 
-Kwa mtazamo wa container-security, mount namespace mara nyingi ndiyo tofauti kati ya "hii ni application filesystem iliyoandaliwa vizuri" na "process hii inaweza kuona au kuathiri moja kwa moja host filesystem". Ndiyo sababu bind mounts, `hostPath` volumes, privileged mount operations, na ufichuaji wa `/proc` au `/sys` unaoweza kuandikwa yote huzunguka namespace hii.
+Kwa mtazamo wa usalama wa kontena, nafasi ya mount mara nyingi ndiyo tofauti kati ya “huu ni mfumo wa faili wa programu uliotayarishwa vizuri” na “mchakato huu unaweza kuona au kuathiri moja kwa moja mfumo wa faili wa mwenyeji”. Ndiyo sababu mount za bind, ujazo wa `hostPath`, shughuli za mount zenye upendeleo wa juu, na ufichuaji unaoruhusu kuandika wa `/proc` au `/sys` vyote vinahusiana na nafasi hii.
 
-## Uendeshaji
+## <span class="translation-source-anchor" id="operation"></span>Uendeshaji
 
-Runtime inapozindua container, kwa kawaida huunda mount namespace mpya, huandaa root filesystem ya container, hu-mount procfs na helper filesystems nyingine inapohitajika, kisha kwa hiari huongeza bind mounts, tmpfs mounts, secrets, config maps, au host paths. Baada ya process hiyo kuanza kufanya kazi ndani ya namespace, seti ya mounts inayoiona huwa kwa kiasi kikubwa imetenganishwa na mwonekano wa kawaida wa host. Host bado inaweza kuona filesystem halisi iliyo chini, lakini container huona toleo lililoandaliwa kwa ajili yake na runtime.
+Mazingira ya utekelezaji yanapozindua kontena, kwa kawaida huunda nafasi mpya ya mount, huandaa mfumo wa faili wa msingi wa kontena, huweka procfs na mifumo mingine saidizi ya faili inapohitajika, kisha kwa hiari huongeza mount za bind, mount za tmpfs, siri, ramani za usanidi au njia za mwenyeji. Mchakato huo unapokuwa unaendeshwa ndani ya nafasi hiyo, seti ya mount unazoziona kwa kiasi kikubwa hutenganishwa na mwonekano chaguomsingi wa mwenyeji. Mwenyeji bado anaweza kuona mfumo halisi wa faili ulio chini yake, lakini kontena huona toleo ambalo mazingira ya utekelezaji yamelikusanya kwa ajili yake.
 
-Hii ina nguvu kwa sababu inairuhusu container kuamini kuwa ina root filesystem yake, ingawa host bado inadhibiti kila kitu. Pia ni hatari kwa sababu runtime ikifichua mount isiyofaa, process hupata ghafla mwonekano wa host resources ambazo huenda security model yote haikuundwa kuzilinda.
+Hili lina nguvu kwa sababu huruhusu kontena kuamini kuwa lina mfumo wake wa faili wa msingi, ingawa mwenyeji bado anasimamia kila kitu. Pia ni hatari kwa sababu mazingira ya utekelezaji yakifichua mount isiyo sahihi, mchakato hupata ghafla uwezo wa kuona rasilimali za mwenyeji ambazo huenda hazikukusudiwa kulindwa na modeli nyingine ya usalama.
 
-## Lab
+## <span class="translation-source-anchor" id="lab"></span>Jaribio la maabara
 
-Unaweza kuunda private mount namespace kwa:
+Unaweza kuunda nafasi ya mount ya faragha kwa kutumia:
+
 ```bash
 sudo unshare --mount --fork bash
 mount --make-rprivate /
@@ -24,65 +25,76 @@ mkdir -p /tmp/ns-lab
 mount -t tmpfs tmpfs /tmp/ns-lab
 mount | grep ns-lab
 ```
-Ukifungua shell nyingine nje ya namespace hiyo na kukagua mount table, utaona kwamba tmpfs mount ipo ndani ya isolated mount namespace pekee. Hili ni zoezi muhimu kwa sababu linaonyesha kwamba mount isolation si nadharia dhahania; kernel inawasilisha mount table tofauti kihalisi kwa process.
 
-Ukifungua shell nyingine nje ya namespace hiyo na kukagua mount table, tmpfs mount itakuwepo ndani ya isolated mount namespace pekee.
+Ukifungua ganda jingine nje ya nafasi hiyo na kukagua jedwali la mount, utaona kuwa mount ya tmpfs ipo ndani ya nafasi ya mount iliyotengwa pekee. Huu ni zoezi muhimu kwa sababu huonyesha kwamba utengaji wa mount si nadharia tu; kiini kinawasilisha jedwali tofauti la mount kwa mchakato.
+Ukifungua ganda jingine nje ya nafasi hiyo na kukagua jedwali la mount, mount ya tmpfs itakuwepo ndani ya nafasi ya mount iliyotengwa pekee.
 
-Ndani ya containers, ulinganisho wa haraka ni:
+Ndani ya makontena, ulinganisho wa haraka ni:
+
 ```bash
 docker run --rm debian:stable-slim mount | head
 docker run --rm -v /:/host debian:stable-slim mount | grep /host
 ```
-Mfano wa pili unaonyesha jinsi ilivyo rahisi kwa runtime configuration kutoboa pengo kubwa kupitia mpaka wa filesystem.
 
-## Matumizi ya Runtime
+Mfano wa pili unaonyesha jinsi ilivyo rahisi kwa usanidi wa mazingira ya utekelezaji kutoboa pengo kubwa kwenye mpaka wa mfumo wa faili.
 
-Docker, Podman, stacks zinazotegemea containerd, na CRI-O zote hutegemea private mount namespace kwa containers za kawaida. Kubernetes hujenga juu ya mechanism hiyo hiyo kwa volumes, projected secrets, config maps, na mounts za `hostPath`. Mazingira ya Incus/LXC pia hutegemea sana mount namespaces, hasa kwa sababu system containers mara nyingi huonyesha filesystems zilizo pana na zinazofanana zaidi na za mashine kuliko application containers.
+## <span class="translation-source-anchor" id="runtime-usage"></span>Matumizi ya runtime
 
-Hii inamaanisha kwamba unapokagua tatizo la container filesystem, kwa kawaida huangalii hitilafu ya Docker iliyojitenga. Unaangalia tatizo la mount-namespace na runtime-configuration linaloonyeshwa kupitia platform yoyote iliyozindua workload hiyo.
+Docker, Podman, mifumo inayotumia containerd na CRI-O zote hutegemea nafasi ya mount ya faragha kwa makontena ya kawaida. Kubernetes hutumia utaratibu huohuo kwa ujazo, siri zilizowasilishwa, ramani za usanidi na mount za `hostPath`. Mazingira ya Incus/LXC pia hutegemea sana nafasi za mount, hasa kwa sababu makontena ya mfumo mara nyingi hufichua mifumo ya faili iliyo pana zaidi na inayofanana zaidi na mashine kuliko makontena ya programu.
 
-## Misconfigurations
+Hii inamaanisha kwamba unapochunguza tatizo la mfumo wa faili wa kontena, kwa kawaida huwa huchunguzi hitilafu ya Docker pekee. Unachunguza tatizo la nafasi ya majina ya mount na usanidi wa runtime, linalojitokeza kupitia jukwaa lolote lililoanzisha mzigo huo wa kazi.
 
-Kosa lililo wazi zaidi na hatari zaidi ni kuonyesha host root filesystem au host path nyingine nyeti kupitia bind mount, kwa mfano `-v /:/host` au `hostPath` inayoweza kuandikwa katika Kubernetes. Kufikia hapo, swali si tena "je, container inaweza kwa namna fulani escape?" bali "ni kiasi gani cha host content muhimu ambacho tayari kinaonekana na kinaweza kuandikwa moja kwa moja?" Writable host bind mount mara nyingi hugeuza sehemu iliyobaki ya exploit kuwa suala rahisi la kuweka mafaili, kutumia chroot, kubadilisha config, au kugundua runtime socket.
+## <span class="translation-source-anchor" id="misconfigurations"></span>Mipangilio Isiyo Sahihi
 
-Tatizo lingine la kawaida ni kuonyesha host `/proc` au `/sys` kwa njia zinazopita container view iliyo salama zaidi. Filesystems hizi si data mounts za kawaida; ni interfaces zinazoingia kwenye hali ya kernel na process. Ikiwa workload inaweza kufikia versions za host moja kwa moja, assumptions nyingi zilizo nyuma ya container hardening huacha kutumika kwa usahihi.
+Kosa lililo wazi zaidi na hatari zaidi ni kufichua mfumo wa faili wa mzizi wa seva pangishi au njia nyingine nyeti ya seva pangishi kupitia mount ya bind, kwa mfano `-v /:/host` au `hostPath` inayoweza kuandikwa katika Kubernetes. Wakati huo, swali si tena "je, kontena linaweza kwa namna fulani kutoroka?" bali ni "ni kiasi gani cha maudhui muhimu ya seva pangishi ambacho tayari kinaonekana moja kwa moja na kinaweza kuandikwa?" Mount ya bind ya seva pangishi inayoweza kuandikwa mara nyingi hugeuza hatua zilizobaki za unyonyaji kuwa suala rahisi la kuweka faili, kuingia kwenye chroot, kurekebisha usanidi, au kutafuta soketi ya runtime.
 
-Protections za read-only pia ni muhimu. Read-only root filesystem haiwezi kulinda container kimuujiza, lakini huondoa nafasi kubwa ya attacker staging na hufanya persistence, uwekaji wa helper-binary, na config tampering kuwa vigumu zaidi. Kinyume chake, root inayoweza kuandikwa au writable host bind mount humpa attacker nafasi ya kuandaa hatua inayofuata.
+Tatizo jingine la kawaida ni kufichua `/proc` au `/sys` ya seva pangishi kwa njia zinazopuuza mwonekano salama zaidi wa kontena. Mifumo hii ya faili si mount za data za kawaida; ni violesura vya kufikia hali ya kernel na michakato. Mzigo wa kazi ukifikia moja kwa moja matoleo ya seva pangishi, dhana nyingi za uimarishaji wa usalama wa kontena hazitumiki tena ipasavyo.
 
-## Abuse
+Ulinzi wa kusoma tu ni muhimu pia. Mfumo wa faili wa mzizi wa kusoma tu hauifanyi kontena kuwa salama kimiujiza, lakini huondoa nafasi kubwa ambayo mshambulizi angeweza kutumia kuweka maandalizi, na hufanya kudumisha ufikiaji, kuweka programu saidizi ya mfumo, na kuchezea usanidi kuwa vigumu zaidi. Kinyume chake, mfumo wa faili wa mzizi unaoweza kuandikwa au mount ya bind ya seva pangishi inayoweza kuandikwa humpa mshambulizi nafasi ya kuandaa hatua inayofuata.
 
-Mount namespace inapotumiwa vibaya, attackers kwa kawaida hufanya mojawapo ya mambo manne. **Husoma host data** ambayo ilipaswa kubaki nje ya container. **Hubadilisha host configuration** kupitia writable bind mounts. **Hu-mount au hu-remount resources za ziada** ikiwa capabilities na seccomp zinaruhusu. Au **hufikia sockets zenye nguvu na runtime state directories** zinazowaruhusu kuiomba container platform yenyewe iwape access zaidi.
+## <span class="translation-source-anchor" id="abuse"></span>Matumizi Mabaya
 
-Ikiwa container tayari inaweza kuona host filesystem, security model yote hubadilika mara moja.
+Nafasi ya majina ya mount inapotumiwa vibaya, washambuliaji kwa kawaida hufanya mojawapo ya mambo manne. Husoma **data ya seva pangishi** ambayo ilipaswa kubaki nje ya kontena. Hurekebisha **usanidi wa seva pangishi** kupitia mount za bind zinazoweza kuandikwa. Huongeza **mount au kuweka tena mount za rasilimali nyingine** ikiwa uwezo na seccomp vinaruhusu. Au hufikia **soketi zenye mamlaka makubwa na saraka za hali ya runtime** zinazowawezesha kuiomba yenyewe jukwaa la kontena liwape ufikiaji zaidi.
 
-Unaposhuku kuwepo kwa host bind mount, kwanza thibitisha kile kinachopatikana na kama kinaweza kuandikwa:
+Ikiwa kontena tayari linaweza kuona mfumo wa faili wa seva pangishi, muundo wote wa usalama hubadilika mara moja.
+
+Unaposhuku kuwa kuna mount ya bind ya seva pangishi, kwanza thibitisha ni nini kinapatikana na kama kinaweza kuandikwa:
+
 ```bash
 mount | grep -E ' /host| /mnt| /rootfs|bind'
 find /host -maxdepth 2 -ls 2>/dev/null | head -n 50
 touch /host/tmp/ht_test 2>/dev/null && echo "host write works"
 ```
-Ikiwa root filesystem ya host imewekwa kwa read-write, ufikiaji wa moja kwa moja wa host mara nyingi huwa rahisi kama:
+
+Ikiwa mfumo wa faili wa mzizi wa seva pangishi umewekwa kwa ruhusa ya kusoma na kuandika, ufikiaji wa moja kwa moja wa seva pangishi mara nyingi ni rahisi kama:
+
 ```bash
 ls -la /host
 cat /host/etc/passwd | head
 chroot /host /bin/bash 2>/dev/null || echo "chroot failed"
 ```
-Ikiwa lengo ni privileged runtime access badala ya direct chrooting, enumerate sockets na runtime state:
+
+Ikiwa lengo ni ufikiaji wa runtime wenye mamlaka badala ya kuingia moja kwa moja kwenye chroot, orodhesha soketi na hali ya runtime:
+
 ```bash
 find /host/run /host/var/run -maxdepth 2 -name '*.sock' 2>/dev/null
 find /host -maxdepth 4 \( -name docker.sock -o -name containerd.sock -o -name crio.sock \) 2>/dev/null
 ```
-Ikiwa `CAP_SYS_ADMIN` ipo, pia jaribu kama mounts mpya zinaweza kuundwa kutoka ndani ya container:
+
+Ikiwa `CAP_SYS_ADMIN` ipo, jaribu pia kuona kama mount mpya zinaweza kuundwa kutoka ndani ya kontena:
+
 ```bash
 mkdir -p /tmp/m
 mount -t tmpfs tmpfs /tmp/m 2>/dev/null && echo "tmpfs mount works"
 mount -o bind /host /tmp/m 2>/dev/null && echo "bind mount works"
 ```
-### Mfano Kamili: Two-Shell `mknod` Pivot
 
-Njia maalum zaidi ya abuse hujitokeza wakati container root user anaweza kuunda block devices, host na container zinashiriki user identity kwa njia inayofaa, na attacker tayari ana foothold ya low-privilege kwenye host. Katika hali hiyo, container inaweza kuunda device node kama `/dev/sda`, na low-privilege host user anaweza kuisoma baadaye kupitia `/proc/<pid>/root/` kwa container process inayolingana.<sup>[[1]](#references)</sup>
+### <span class="translation-source-anchor" id="full-example-two-shell-mknod-pivot"></span>Mfano Kamili: Kuhama kwa `mknod` kwa Kutumia Shell Mbili
 
-Ndani ya container:
+Njia mahususi zaidi ya matumizi mabaya hujitokeza wakati mtumiaji wa root wa kontena anaweza kuunda vifaa vya block, seva pangishi na kontena vinatumia utambulisho wa mtumiaji mmoja kwa namna inayofaa, na mshambulizi tayari ana ufikiaji wa kiwango cha chini kwenye seva pangishi. Katika hali hiyo, kontena linaweza kuunda nodi ya kifaa kama `/dev/sda`, na baadaye mtumiaji wa kiwango cha chini kwenye seva pangishi anaweza kuisoma kupitia `/proc/<pid>/root/` kwa mchakato wa kontena unaolingana.<sup>[[1]](#references)</sup>
+
+Ndani ya kontena:
+
 ```bash
 cd /
 mknod sda b 8 0
@@ -90,31 +102,36 @@ chmod 777 sda
 echo 'augustus:x:1000:1000:augustus:/home/augustus:/bin/bash' >> /etc/passwd
 /bin/sh
 ```
-Kutoka kwenye host, ukiwa mtumiaji wa low-privilege anayelingana baada ya kupata PID ya container shell:
+
+Kutoka kwa mwenyeji, ukiwa mtumiaji yuleyule asiye na mapendeleo baada ya kupata PID ya shell ya kontena:
+
 ```bash
 ps -auxf | grep /bin/sh
 grep -a 'HTB{' /proc/<pid>/root/sda
 ```
-Somo muhimu si utafutaji halisi wa string ya CTF. Ni kwamba exposure ya mount-namespace kupitia `/proc/<pid>/root/` inaweza kumruhusu mtumiaji wa host kutumia tena device nodes zilizoundwa na container, hata wakati cgroup device policy ilizuia matumizi ya moja kwa moja ndani ya container yenyewe.<sup>[[1]](#references)</sup>
 
-## Ukaguzi
+Somo muhimu si utafutaji halisi wa mfuatano wa CTF. Ni kwamba kufichuliwa kwa nafasi ya majina ya mount kupitia `/proc/<pid>/root/` kunaweza kumwezesha mtumiaji wa mwenyeji kutumia tena nodi za kifaa zilizoundwa na kontena, hata pale ambapo sera ya vifaa vya cgroup ilizuia matumizi ya moja kwa moja ndani ya kontena lenyewe.<sup>[[1]](#references)</sup>
 
-Amri hizi zipo ili kukuonyesha filesystem view ambayo process ya sasa inaishi ndani yake. Lengo ni kubaini mounts zilizotokana na host, paths nyeti zinazoweza kuandikwa, na kitu chochote kinachoonekana kuwa kipana zaidi kuliko root filesystem ya kawaida ya application container.
+## <span class="translation-source-anchor" id="checks"></span>Ukaguzi
+
+Amri hizi zinaonyesha mwonekano wa mfumo wa faili ambamo mchakato wa sasa unaendesha. Lengo ni kubaini mount zilizotokana na mwenyeji, njia nyeti zinazoweza kuandikika, na chochote kinachoonekana kuwa pana zaidi ya mfumo wa kawaida wa faili wa mzizi wa kontena la programu.
+
 ```bash
 mount                               # Simple mount table overview
 findmnt                             # Structured mount tree with source and target
 cat /proc/self/mountinfo | head -n 40   # Kernel-level mount details
 ```
-Ni nini kinachovutia hapa:
 
-- Bind mounts kutoka kwa host, hasa `/`, `/proc`, `/sys`, directories za runtime state, au maeneo ya socket, zinapaswa kuonekana mara moja.
-- Mounts zisizotarajiwa za kusoma-kuandika kwa kawaida ni muhimu zaidi kuliko idadi kubwa ya mounts za kusaidia za kusoma-tu.
-- `mountinfo` mara nyingi ndiyo sehemu bora ya kuona ikiwa path imetokana na host au inaungwa mkono na overlay.
+Mambo ya kuzingatia hapa:
 
-Ukaguzi huu huonyesha **ni rasilimali zipi zinaonekana katika namespace hii**, **ni zipi zimetokana na host**, na **ni zipi zinaweza kuandikwa au ni nyeti kiusalama**.
+- Mount zilizofungwa kutoka kwa mwenyeji, hasa `/`, `/proc`, `/sys`, saraka za hali ya mazingira ya uendeshaji, au maeneo ya soketi, zinapaswa kujitokeza mara moja.
+- Mount zisizotarajiwa za kusoma-na-kuandika kwa kawaida ni muhimu zaidi kuliko idadi kubwa ya mount saidizi za kusoma-tu.
+- `mountinfo` mara nyingi ndiyo sehemu bora zaidi ya kuona ikiwa njia imetokana na mwenyeji au inaungwa mkono na overlay.
 
-## Marejeleo
+Ukaguzi huu hubainisha **ni rasilimali zipi zinazoonekana katika nafasi hii ya majina**, **zipi zimetokana na mwenyeji**, na **zipi zinaweza kuandikika au ni nyeti kwa usalama**.
 
-- [1] [When Containers Lie: Escaping Root and Breaking Docker Isolation](https://www.kayssel.com/post/docker-security-2/)
+## <span class="translation-source-anchor" id="references"></span>Marejeleo
+
+- [1] [Kontena Zinapodanganya: Kutoroka kutoka Root na Kuvunja Utengaji wa Docker](https://www.kayssel.com/post/docker-security-2/)
 
 {{#include ../../../../../banners/hacktricks-training.md}}

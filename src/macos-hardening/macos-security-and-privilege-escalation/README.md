@@ -1,19 +1,19 @@
-# Usalama wa macOS na Kuongezwa kwa Privilege
+# <span class="translation-source-anchor" id="macos-security--privilege-escalation"></span>Usalama wa macOS na Kupandisha Marupurupu
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Misingi ya MacOS
+## <span class="translation-source-anchor" id="basic-macos"></span>Misingi ya macOS
 
-Ikiwa huifahamu macOS, unapaswa kuanza kujifunza misingi ya macOS:
+Ikiwa huifahamu macOS, anza na misingi na marejeleo ya kukabiliana na matukio, kuchanganua programu hasidi na amri yaliyoorodheshwa hapa chini.<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup><sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 
-- **Faili na permissions** maalum za macOS:
+- **Faili na ruhusa** maalum za macOS:
 
 
 {{#ref}}
 macos-files-folders-and-binaries/
 {{#endref}}
 
-- **Users** wa kawaida wa macOS
+- **Watumiaji** wa kawaida wa macOS
 
 
 {{#ref}}
@@ -27,105 +27,105 @@ macos-users.md
 macos-applefs.md
 {{#endref}}
 
-- **Architecture** ya k**ernel**
+- **Muundo** wa **kernel**
 
 
 {{#ref}}
 mac-os-architecture/
 {{#endref}}
 
-- **Huduma na protocols** za kawaida za macOS
+- **Huduma na itifaki za mtandao** za kawaida za macOS
 
 
 {{#ref}}
 macos-protocols.md
 {{#endref}}
 
-- macOS ya **Opensource**: [https://opensource.apple.com/](https://opensource.apple.com/)
-- Ili kupakua `tar.gz`, badilisha URL kama [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) kuwa [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
+- macOS ya **chanzo huria** : [https://opensource.apple.com/](https://opensource.apple.com/)
+  - Ili kupakua `tar.gz`, badilisha URL kama [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) iwe [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
 
-### MacOS MDM
+### <span class="translation-source-anchor" id="macos-mdm"></span>MDM ya macOS
 
-Katika makampuni, mifumo ya **macOS** ina uwezekano mkubwa wa kuwa **managed with a MDM**. Kwa hiyo, kwa mtazamo wa attacker, ni muhimu kujua **jinsi inavyofanya kazi**:
+Katika mazingira ya makampuni, mifumo ya macOS mara nyingi hudhibitiwa kwa kutumia usimamizi wa vifaa vya mkononi (MDM). Kwa mtazamo wa mshambuliaji, kwa hiyo ni muhimu kuelewa jinsi MDM inavyofanya kazi:
 
 
 {{#ref}}
 ../macos-red-teaming/macos-mdm/
 {{#endref}}
 
-### MacOS - Kukagua, Debugging na Fuzzing
+### <span class="translation-source-anchor" id="macos---inspecting-debugging-and-fuzzing"></span>macOS - Kukagua, Kutatua Hitilafu na Kufanya Fuzzing
 
 
 {{#ref}}
 macos-apps-inspecting-debugging-and-fuzzing/
 {{#endref}}
 
-## Ulinzi wa Usalama wa MacOS
+## <span class="translation-source-anchor" id="macos-security-protections"></span>Ulinzi wa Usalama wa macOS
 
 
 {{#ref}}
 macos-security-protections/
 {{#endref}}
 
-## Attack Surface
+## <span class="translation-source-anchor" id="attack-surface"></span>Eneo la Mashambulizi
 
-### File Permissions
+### <span class="translation-source-anchor" id="file-permissions"></span>Ruhusa za Faili
 
-Ikiwa **process inayoendeshwa kama root itaandika** faili inayoweza kudhibitiwa na user, user anaweza kutumia hali hii **kuongeza privileges**.\
+Ikiwa **mchakato unaoendeshwa kama root utaandika** faili inayoweza kudhibitiwa na mtumiaji, mtumiaji anaweza kutumia fursa hiyo **kupandisha marupurupu**.\
 Hili linaweza kutokea katika hali zifuatazo:
 
-- Faili iliyotumika ilikuwa tayari imeundwa na user (inamilikiwa na user)
-- Faili iliyotumika inaweza kuandikwa na user kwa sababu ya group
-- Faili iliyotumika iko ndani ya directory inayomilikiwa na user (user angeweza kuunda faili)
-- Faili iliyotumika iko ndani ya directory inayomilikiwa na root, lakini user ana access ya kuandika humo kwa sababu ya group (user angeweza kuunda faili)
+- Faili inayotumika tayari iliundwa na mtumiaji (inamilikiwa na mtumiaji)
+- Faili inayotumika inaweza kuandikwa na mtumiaji kwa sababu ya kikundi
+- Faili inayotumika iko ndani ya saraka inayomilikiwa na mtumiaji (mtumiaji anaweza kuunda faili)
+- Faili inayotumika iko ndani ya saraka inayomilikiwa na root, lakini mtumiaji ana ruhusa ya kuiandikia kupitia kikundi (mtumiaji anaweza kuunda faili)
 
-Kuweza **kuunda faili** ambayo itakayotumiwa na **root**, humwezesha user **kutumia vibaya maudhui yake** au hata kuunda **symlinks/hardlinks** zinazoielekeza mahali pengine.
+Kuweza **kuunda faili** ambayo **itatumiwa na root** humwezesha mtumiaji **kunufaika na yaliyomo ndani yake** au hata kuunda **viungo vya mfano/viungo vigumu** vinavyoelekeza mahali pengine.
 
-Kwa aina hii ya vulnerabilities, usisahau **kukagua installers za `.pkg` zilizo hatarini**:
+Kwa aina hii ya udhaifu, usisahau **kukagua visakinishi vya `.pkg` vilivyo hatarini**:
 
 
 {{#ref}}
 macos-files-folders-and-binaries/macos-installers-abuse.md
 {{#endref}}
 
-### File Extension & URL scheme app handlers
+### <span class="translation-source-anchor" id="file-extension--url-scheme-app-handlers"></span>Viendelezi vya Faili na Vishughulikiaji vya Programu vya Mipango ya URL
 
-Apps zisizo za kawaida zilizosajiliwa kwa file extensions zinaweza kutumiwa vibaya, na applications tofauti zinaweza kusajiliwa ili kufungua protocols maalum
+Programu zisizotarajiwa zilizosajiliwa kwa viendelezi vya faili au mifumo ya URL zinaweza kufichua maeneo yanayoweza kutumiwa kushambulia au fursa za kuteka nyara vidhibiti.
 
 
 {{#ref}}
 macos-file-extension-apps.md
 {{#endref}}
 
-## macOS TCC / SIP Privilege Escalation
+## <span class="translation-source-anchor" id="macos-tcc--sip-privilege-escalation"></span>Kupandisha Haki za TCC / SIP katika macOS
 
-Katika macOS, **applications na binaries zinaweza kuwa na permissions** za kufikia folders au settings zinazozifanya ziwe na privileges zaidi kuliko nyingine.
+Katika macOS, **programu na faili za mfumo zinaweza kuwa na ruhusa** za kufikia folda au mipangilio inayozifanya ziwe na haki zaidi kuliko nyingine.
 
-Kwa hiyo, attacker anayetaka kucompromise mashine ya macOS kwa mafanikio atahitaji **kuongeza TCC privileges zake** (au hata **kubypass SIP**, kulingana na mahitaji yake).
+Kwa hivyo, mshambuliaji anayetaka kufanikiwa kuhujumu kompyuta ya macOS atahitaji **kupandisha haki zake za TCC** (au hata **kukwepa SIP**, kulingana na mahitaji yake).
 
-Privileges hizi kwa kawaida hutolewa kwa mfumo wa **entitlements** ambazo application imesainiwa nazo, au application inaweza kuwa imeomba access fulani na baada ya **user kuziidhinisha**, zinaweza kupatikana katika **TCC databases**. Njia nyingine ambayo process inaweza kupata privileges hizi ni kuwa **child wa process** yenye **privileges** hizo, kwa kuwa kwa kawaida **hurithiwa**.<sup>[[5]](#references)</sup>
+Haki hizi kwa kawaida hutolewa kupitia **entitlements** za kusaini msimbo au kupitia ufikiaji ulioidhinishwa na mtumiaji na kurekodiwa katika **hifadhidata za TCC**. Baadhi ya haki zinaweza pia kurithiwa kutoka kwa mchakato mzazi, kutegemea ulinzi na mnyororo wa utekelezaji.<sup>[[5]](#references)</sup>
 
-Fuata links hizi ili kupata njia mbalimbali za [**kuongeza privileges katika TCC**](macos-security-protections/macos-tcc/index.html#tcc-privesc-and-bypasses), za [**kubypass TCC**](macos-security-protections/macos-tcc/macos-tcc-bypasses/index.html) na jinsi hapo awali [**SIP ilivyobypassishwa**](macos-security-protections/macos-sip.md#sip-bypasses).
+Fuata viungo hivi ili kujifunza jinsi ya [**kupandisha haki za TCC**](macos-security-protections/macos-tcc/index.html#tcc-privesc-and-bypasses), [**kukwepa TCC**](macos-security-protections/macos-tcc/macos-tcc-bypasses/index.html), na kuelewa jinsi [**SIP ilivyokwepwa**](macos-security-protections/macos-sip.md#sip-bypasses) hapo awali.
 
-## macOS Traditional Privilege Escalation
+## <span class="translation-source-anchor" id="macos-traditional-privilege-escalation"></span>Kupandisha Haki za Kawaida katika macOS
 
-Bila shaka, kwa mtazamo wa red teams unapaswa pia kuvutiwa na kuongeza privileges hadi root. Angalia post ifuatayo kwa vidokezo:
+Kwa mtazamo wa timu nyekundu, kupandisha haki hadi root ni lengo jingine muhimu. Ukurasa unaofuata unaeleza mbinu za kawaida:
 
 
 {{#ref}}
 macos-privilege-escalation.md
 {{#endref}}
 
-## macOS Compliance
+## <span class="translation-source-anchor" id="macos-compliance"></span>Uzingatiaji wa Viwango katika macOS
 
 - [https://github.com/usnistgov/macos_security](https://github.com/usnistgov/macos_security)
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [OS X Incident Response: Scripting and Analysis](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
-- [2] [The Art of Mac Malware, Vol. 1 — Analysis (Patrick Wardle)](https://taomm.org/vol1/analysis.html)
-- [3] [NicolasGrimonpont/Cheatsheet — macOS/Linux/Windows commands & security tools cheatsheet](https://github.com/NicolasGrimonpont/Cheatsheet)
-- [4] [SentinelOne — macOS Security Resource](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
-- [5] [2022 - macOS local security: escaping the sandbox and bypassing TCC (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
+- [1] [Majibu ya Tukio la OS X: Uandishi wa Hati na Uchambuzi](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
+- [2] [Sanaa ya Programu hasidi za Mac, Juz. 1 - Uchambuzi](https://taomm.org/)
+- [3] [NicolasGrimonpont/Cheatsheet - Amri na zana za usalama za macOS/Linux/Windows](https://github.com/NicolasGrimonpont/Cheatsheet)
+- [4] [SentinelOne - Rasilimali za Usalama wa macOS](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
+- [5] [2022 - Usalama wa ndani wa macOS: kujinasua kwenye sandbox na kukwepa TCC (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
 
 {{#include ../../banners/hacktricks-training.md}}
