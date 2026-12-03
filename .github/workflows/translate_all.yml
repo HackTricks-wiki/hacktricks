@@ -146,8 +146,8 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 7009da18a650403c3b1f4eecdbc0e36662bf9d18
-  SEGMENT_CANARY_REF: 7009da18a650403c3b1f4eecdbc0e36662bf9d18
+  SHARED_TRANSLATOR_REF: a8c35182c109ddb7742177f5a2fb623fac482abd
+  SEGMENT_CANARY_REF: a8c35182c109ddb7742177f5a2fb623fac482abd
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -1037,8 +1037,11 @@ jobs:
           set -euo pipefail
           options=()
           if [[ "$RETRY_ONLY" == true ]]; then
+            # A chapter whose rendered page is wrong is recorded for a later retry.
+            # The other requested chapters continue to the publish step.
             python /tmp/translation_backlog.py list-rendered-chapters --language "$BRANCH" \
-              --source-ref "$SOURCE_REF" --extra-env INPUT_FILES > /tmp/requested-html.txt
+              --source-ref "$SOURCE_REF" --extra-env INPUT_FILES \
+              --rejected-file "$RUNNER_TEMP/failed-translation-pages.txt" > /tmp/requested-html.txt
             options+=(--html-list /tmp/requested-html.txt)
           fi
           python3 /tmp/seo_postprocess.py pages \
