@@ -1,52 +1,53 @@
-# Wide Source Code Search
+# <span class="translation-source-anchor" id="wide-source-code-search"></span>व्यापक स्रोत कोड खोज
 
 {{#include ../../banners/hacktricks-training.md}}
 
-इस पेज का उद्देश्य उन **platforms की सूची बनाना** है जो **हजारों/लाखों repos** में code को **search** करने की सुविधा देते हैं (literal, regex, symbol-aware या path-scoped)।
+इस पृष्ठ का उद्देश्य **ऐसे प्लेटफ़ॉर्मों की सूची देना है जो आपको कोड खोजने की सुविधा देते हैं** (शाब्दिक, रेगेक्स, सिंबल-जागरूक या पाथ-सीमित खोज) और यह खोज **हज़ारों/लाखों रिपॉज़िटरी** में कर सकते हैं।
 
-यह इन कार्यों के लिए उपयोगी है:
+यह इन कामों में उपयोगी है:
 
-- **leaked information को search करना**
-- **vulnerable patterns को search करना**
-- **technologies, internal hosts, CI/CD और infrastructure-as-code को map करना**
-- **किसी company/org name से repos, branches और high-signal files तक pivot करना**
+- **लीक हुई जानकारी खोजना**
+- **कमज़ोरियों वाले पैटर्न खोजना**
+- **तकनीकों, आंतरिक होस्टों, CI/CD और इन्फ्रास्ट्रक्चर-एज़-कोड का नक्शा बनाना**
+- **कंपनी/संगठन के नाम से रिपॉज़िटरी, ब्रांच और अहम संकेत देने वाली फ़ाइलों तक पहुँचना**
 
-- [**Sourcebot**](https://www.sourcebot.dev/): ऐसा open-source/self-hosted code search platform जिसमें repositories के across regex, symbol और filtered search उपलब्ध है। अतिरिक्त branches/tags configure करें और branch coverage महत्वपूर्ण होने पर उन्हें `rev:` के साथ query करें।<sup>[[5]](#references)[[6]](#references)[[7]](#references)</sup>
-- [**Sourcegraph**](https://sourcegraph.com/search): regex, boolean, symbol, repository/file/language, branch/commit, diff और commit-message queries के साथ code search।<sup>[[8]](#references)[[10]](#references)</sup> Structural search वैकल्पिक है, क्योंकि वर्तमान documentation के अनुसार यह default रूप से disabled है और performance-limited है।<sup>[[9]](#references)</sup>
-- [**GitHub Code Search**](https://github.com/search): regex, boolean logic और `repo:`, `org:`, `user:`, `path:`, `language:`, `symbol:`, `content:` तथा `is:` जैसे qualifiers को support करता है।<sup>[[1]](#references)</sup>
-- [**GitLab Exact Code Search**](https://docs.gitlab.com/user/search/exact_code_search/): Zoekt द्वारा powered code search, जिसमें exact और regex modes तथा `file:`, `lang:`, `repo:` और `sym:` जैसे filters हैं।<sup>[[2]](#references)</sup>
-- [**GitLab Advanced Search**](https://docs.gitlab.com/user/search/advanced_search/) एक व्यापक fallback है, क्योंकि यह code, comments, commits, merge requests और wikis में search कर सकता है।<sup>[[11]](#references)</sup>
-- [**SearchCode**](https://searchcode.com/): boolean/regex/structural code search के साथ file और symbol retrieval प्रदान करने वाली code-intelligence service।<sup>[[12]](#references)</sup>
-- [**Grep**](https://grep.app/): दस लाख GitHub repositories में public code search, जिसमें content, file और path search उपलब्ध है।<sup>[[13]](#references)</sup>
+- [**Sourcebot**](https://www.sourcebot.dev/): ओपन-सोर्स/स्व-होस्टेड कोड खोज, जिसमें रिपॉज़िटरी में रेगेक्स, सिंबल और फ़िल्टर के आधार पर खोज शामिल है। अतिरिक्त ब्रांच/टैग कॉन्फ़िगर करें और जहाँ ब्रांच कवरेज महत्वपूर्ण हो, उन्हें `rev:` से क्वेरी करें।<sup>[[5]](#references)[[6]](#references)[[7]](#references)</sup>
+- [**Sourcegraph**](https://sourcegraph.com/search): रेगेक्स, बूलियन, सिंबल, रिपॉज़िटरी/फ़ाइल/भाषा, ब्रांच/कमिट, डिफ़ और कमिट-संदेश क्वेरी के साथ कोड खोज।<sup>[[8]](#references)[[10]](#references)</sup> स्ट्रक्चरल खोज वैकल्पिक है, क्योंकि मौजूदा दस्तावेज़ों के अनुसार यह डिफ़ॉल्ट रूप से बंद है और इसकी प्रदर्शन-क्षमता सीमित है।<sup>[[9]](#references)</sup>
+- [**GitHub Code Search**](https://github.com/search): रेगेक्स, बूलियन लॉजिक और `repo:`, `org:`, `user:`, `path:`, `language:`, `symbol:` जैसे क्वालिफ़ायर का समर्थन करता है, साथ ही `content:` और `is:` का भी।<sup>[[1]](#references)</sup>
+- [**GitLab Exact Code Search**](https://docs.gitlab.com/user/search/exact_code_search/): Zoekt द्वारा संचालित कोड खोज, जिसमें सटीक और रेगेक्स मोड तथा `file:`, `lang:`, `repo:` और `sym:` जैसे फ़िल्टर हैं।<sup>[[2]](#references)</sup>
+  - [**GitLab Advanced Search**](https://docs.gitlab.com/user/search/advanced_search/) एक व्यापक विकल्प है, क्योंकि इससे कोड, टिप्पणियाँ, कमिट, मर्ज रिक्वेस्ट और विकी खोजे जा सकते हैं।<sup>[[11]](#references)</sup>
+- [**SearchCode**](https://searchcode.com/): कोड-इंटेलिजेंस सेवा, जिसमें बूलियन/रेगेक्स/स्ट्रक्चरल कोड खोज के साथ फ़ाइल और सिंबल प्राप्त करने की सुविधा है।<sup>[[12]](#references)</sup>
+- [**Grep**](https://grep.app/): दस लाख GitHub रिपॉज़िटरी में सार्वजनिक कोड खोज, जिसमें सामग्री, फ़ाइल और पाथ खोज शामिल है।<sup>[[13]](#references)</sup>
 
-## Useful search capabilities
+## <span class="translation-source-anchor" id="useful-search-capabilities"></span>उपयोगी खोज सुविधाएँ
 
-Bug bounty/red team context में किसी org का audit करते समय, सामान्यतः सबसे उपयोगी capabilities ये होती हैं:
+बग बाउंटी/रेड टीम के संदर्भ में किसी संगठन का ऑडिट करते समय, आम तौर पर ये सुविधाएँ सबसे उपयोगी होती हैं:
 
-- **Regex** support, जिससे token formats, URL schemes, dangerous function names या multiline fragments को search किया जा सके।
-- **Path filters**, ताकि `.github/workflows/`, `terraform/`, `helm/`, `.env`, `values.yaml`, `secrets.*`, `credentials.*`, `Dockerfile`, `Jenkinsfile` या `nginx.conf` जैसी high-value files तक सीधे पहुँचा जा सके।
-- **Language filters**, ताकि app code को IaC और pipelines से अलग किया जा सके।
-- **Symbol-aware search**, जिससे handlers, auth middleware, webhook consumers, dangerous helper functions या specific classes/methods की सूची बनाई जा सके।
-- **Boolean operators**, noise कम करने के लिए: `NOT path:test`, `NOT is:generated`, `NOT is:vendored`, `foo OR bar`।
-- **Revision/diff search**, जब उपलब्ध हो, ताकि सब कुछ पहले clone किए बिना **deleted strings को recover**, **security-relevant changes को follow** या **non-default branches/tags को inspect** किया जा सके।
+- टोकन फ़ॉर्मैट, URL स्कीम, जोखिमपूर्ण फ़ंक्शन नाम या कई पंक्तियों वाले अंश खोजने के लिए **रेगेक्स** समर्थन।
+- **पाथ फ़िल्टर** , जिनसे सीधे अधिक महत्व वाली फ़ाइलों, जैसे `.github/workflows/`, `terraform/`, `helm/`, `.env`, `values.yaml`, `secrets.*`, `credentials.*`, `Dockerfile`, `Jenkinsfile` या `nginx.conf` तक पहुँचा जा सकता है।
+- ऐप्लिकेशन कोड को IaC और पाइपलाइनों से अलग करने के लिए **भाषा फ़िल्टर**।
+- हैंडलर, ऑथ मिडलवेयर, वेबहुक उपभोक्ता, जोखिमपूर्ण हेल्पर फ़ंक्शन या विशिष्ट क्लास/मेथड की सूची बनाने के लिए **सिंबल-जागरूक खोज**।
+- अनावश्यक परिणाम कम करने के लिए **बूलियन ऑपरेटर** : `NOT path:test`, `NOT is:generated`, `NOT is:vendored`, `foo OR bar`।
+- **संशोधन/डिफ़ खोज** उपलब्ध होने पर, ताकि आप सब कुछ पहले क्लोन किए बिना **हटाई गई स्ट्रिंग्स** वापस पा सकें, **सुरक्षा-संबंधी बदलावों** पर नज़र रख सकें, या **गैर-डिफ़ॉल्ट ब्रांच/टैग** का निरीक्षण कर सकें।
 
-## Practical methodology
+## <span class="translation-source-anchor" id="practical-methodology"></span>व्यावहारिक कार्यप्रणाली
 
-1. **Indexed platforms से शुरू करें**, ताकि repos, owners, paths और code families की जल्दी पहचान की जा सके।
-2. केवल generic `password`/`secret` strings को search करने के बजाय **high-signal locations पर pivot करें**।
-3. **केवल credentials नहीं, attack surface को search करें**:
-- CI/CD workflows, reusable workflows, composite actions और deployment scripts
-- Dev Containers / Codespaces bootstrap files और custom features
-- Terraform/Helm/Kubernetes manifests
-- SSO/OIDC/SAML integrations
-- Internal URLs, staging hosts, admin panels, message brokers और callback endpoints
-- Dangerous code paths (`exec`, template rendering, SSRF fetchers, deserializers, ZIP extraction, YAML loaders आदि)
-4. जब आपको non-default branches, full history, बेहतर regex support या bulk automation की आवश्यकता हो, तब **locally clone और search करें**।
-5. जब लक्ष्य secrets triage या verification हो, तब **dedicated scanners का उपयोग करें** (उदाहरण के लिए, नीचे दिया गया dedicated page देखें)।
+1. **अनुक्रमित प्लेटफ़ॉर्म से शुरुआत करें** ताकि रिपॉज़िटरी, मालिकों, पथों और कोड परिवारों की तुरंत पहचान की जा सके।
+2. **सिर्फ़ सामान्य `password`/`secret` स्ट्रिंग खोजने के बजाय, उच्च-संकेत वाले स्थानों पर जाएँ**।
+3. **केवल क्रेडेंशियल नहीं, बल्कि अटैक सरफ़ेस खोजें**:
+   - CI/CD वर्कफ़्लो, पुनः इस्तेमाल किए जा सकने वाले वर्कफ़्लो, कंपोज़िट ऐक्शन और डिप्लॉयमेंट स्क्रिप्ट
+   - Dev Containers / Codespaces की बूटस्ट्रैप फ़ाइलें और कस्टम फ़ीचर
+   - Terraform/Helm/Kubernetes मेनिफ़ेस्ट
+   - SSO/OIDC/SAML इंटीग्रेशन
+   - आंतरिक URL, स्टेजिंग होस्ट, एडमिन पैनल, मैसेज ब्रोकर और कॉलबैक एंडपॉइंट
+   - खतरनाक कोड पथ (`exec`, टेम्पलेट रेंडरिंग, SSRF फ़ेचर, डीसीरियलाइज़र, ZIP निष्कर्षण, YAML लोडर आदि)
+4. **जब गैर-डिफ़ॉल्ट ब्रांच, पूरा इतिहास, बेहतर रेगेक्स सपोर्ट या बल्क ऑटोमेशन की ज़रूरत हो, तो क्लोन करके स्थानीय रूप से खोजें**।
+5. **जब लक्ष्य सीक्रेट्स की छँटाई या पुष्टि करना हो, तो विशिष्ट स्कैनर का उपयोग करें** (उदाहरण के लिए, नीचे दिया गया विशिष्ट पेज देखें)।
 
-### High-signal query ideas
+### <span class="translation-source-anchor" id="high-signal-query-ideas"></span>उच्च-संकेत वाले क्वेरी विचार
 
-ये जानबूझकर broad रखे गए हैं, ताकि आप इन्हें GitHub, GitLab, Sourcegraph या Sourcebot syntax के अनुसार adapt कर सकें:
+ये जानबूझकर व्यापक रखे गए हैं, ताकि आप इन्हें GitHub, GitLab, Sourcegraph या Sourcebot के सिंटैक्स के अनुसार ढाल सकें:
+
 ```text
 org:target path:.github/workflows ("pull_request_target" OR "workflow_run" OR "ACTIONS_STEP_DEBUG")
 org:target (path:terraform OR path:helm OR language:HCL OR language:YAML) ("role_arn" OR "assume_role" OR "client_secret" OR "access_key")
@@ -58,85 +59,90 @@ org:target (path:.devcontainer OR path:devcontainer.json) ("remoteEnv" OR "conta
 org:target ("devcontainer-feature.json" OR "install.sh") ("curl " OR "wget " OR "docker.sock" OR "sudo ")
 org:target ("internal" OR "corp" OR "staging") ("https://" OR "ssh://") NOT path:test
 ```
-### प्राथमिकता देने योग्य नए high-signal files
 
-- **`.github/workflows/*.yml`**: privileged `pull_request_target` और `workflow_run` triggers की समीक्षा करें, साथ ही उन third-party `uses:` lines की भी, जो full commit SHAs के बजाय केवल tags/branches पर pinned हैं।<sup>[[3]](#references)</sup> `workflow_call`, `secrets: inherit`, `id-token: write`, और `runs-on: self-hosted` को भी search करें।
-- **`.devcontainer/devcontainer.json`**, **`.devcontainer/<variant>/devcontainer.json`**, और **`.devcontainer.json`**: environment values, bootstrap commands, mounts और संबंधित files खोजने के लिए `remoteEnv`, `containerEnv`, `initializeCommand`, `postCreateCommand`, `mounts` तथा referenced Dockerfiles/scripts को search करें।<sup>[[4]](#references)</sup>
-- **Dev Container Features** (`devcontainer-feature.json`, `install.sh`): दोनों files का निरीक्षण करें, क्योंकि किसी Feature के minimum layout में metadata और `install.sh` entrypoint script शामिल होते हैं।<sup>[[14]](#references)</sup>
-- **अन्य CI/control-plane files**: `.gitlab-ci.yml`, `azure-pipelines.yml`, `cloudbuild.yaml`, `Jenkinsfile`, `buildkite*`, `atlantis.yaml`, `terragrunt.hcl`, `helmfile.yaml`, `skaffold.yaml`, `argocd*`.
+### <span class="translation-source-anchor" id="newer-high-signal-files-worth-prioritizing"></span>प्राथमिकता देने योग्य नए उच्च-संकेत वाली फ़ाइलें
 
-### जब indexed search पर्याप्त न हो, तब mass local search
+- **`.github/workflows/*.yml`**: विशेषाधिकार प्राप्त `pull_request_target` और `workflow_run` ट्रिगर की समीक्षा करें, साथ ही ऐसे तृतीय-पक्ष `uses:` निर्देशों की भी, जो पूर्ण कमिट SHA के बजाय केवल टैग/ब्रांच पर पिन किए गए हों।<sup>[[3]](#references)</sup> इसके अलावा `workflow_call`, `secrets: inherit`, `id-token: write` और `runs-on: self-hosted` खोजें।
+- **`.devcontainer/devcontainer.json`**, **`.devcontainer/<variant>/devcontainer.json`** और **`.devcontainer.json`**: `remoteEnv`, `containerEnv`, `initializeCommand`, `postCreateCommand`, `mounts` खोजें, और वातावरण के मान, बूटस्ट्रैप कमांड, माउंट और संबंधित फ़ाइलें खोजने के लिए संदर्भित Dockerfile/स्क्रिप्ट देखें।<sup>[[4]](#references)</sup>
+- **Dev Container फ़ीचर** (`devcontainer-feature.json`, `install.sh`): दोनों फ़ाइलों का निरीक्षण करें, क्योंकि फ़ीचर के न्यूनतम लेआउट में मेटाडेटा और `install.sh` एंट्रीपॉइंट स्क्रिप्ट शामिल होती है।<sup>[[14]](#references)</sup>
+- **अन्य CI/कंट्रोल-प्लेन फ़ाइलें**: `.gitlab-ci.yml`, `azure-pipelines.yml`, `cloudbuild.yaml`, `Jenkinsfile`, `buildkite*`, `atlantis.yaml`, `terragrunt.hcl`, `helmfile.yaml`, `skaffold.yaml`, `argocd*`.
+
+### <span class="translation-source-anchor" id="mass-local-search-when-indexed-search-is-not-enough"></span>जब अनुक्रमित खोज पर्याप्त न हो, तो स्थानीय स्तर पर व्यापक खोज
+
 ```bash
 gh repo list TARGET_ORG --limit 1000 --json nameWithOwner,sshUrl \
 | jq -r '.[].sshUrl' \
 | while read -r repo; do
-dst="repos/$(basename "$repo" .git)"
-git clone --depth 1 "$repo" "$dst" 2>/dev/null || true
-done
+    dst="repos/$(basename "$repo" .git)"
+    git clone --depth 1 "$repo" "$dst" 2>/dev/null || true
+  done
 
 rg -n --pcre2 \
--g '!{.git,node_modules,vendor,dist,build,coverage}' \
-'(AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9_]{20,255}|github_pat_[A-Za-z0-9_]{20,255}|AIza[0-9A-Za-z\-_]{35}|BEGIN (RSA|OPENSSH|EC) PRIVATE KEY)' \
-repos/
+  -g '!{.git,node_modules,vendor,dist,build,coverage}' \
+  '(AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9_]{20,255}|github_pat_[A-Za-z0-9_]{20,255}|AIza[0-9A-Za-z\-_]{35}|BEGIN (RSA|OPENSSH|EC) PRIVATE KEY)' \
+  repos/
 ```
-जब आपको निम्नलिखित की आवश्यकता हो, तो local searching का उपयोग करें:
 
-- **non-default branches** या **tags** में search करें
-- **git history** में search करें
-- **PCRE2/multiline** queries को अधिक आक्रामक रूप से चलाएँ
-- UI limits के बिना कई repositories का batch triage करें
+स्थानीय खोज का उपयोग तब करें जब आपको:
 
-### history, branches और diffs को स्पष्ट रूप से search करें
+- **गैर-डिफ़ॉल्ट ब्रांच** या **टैग** खोजें
+- **Git इतिहास** खोजें
+- **PCRE2/मल्टीलाइन** क्वेरी ज़्यादा आक्रामक तरीके से चलाएँ
+- UI की सीमाओं के बिना कई रिपॉज़िटरी का बैच में विश्लेषण करें
+
+### <span class="translation-source-anchor" id="search-history-branches-and-diffs-explicitly"></span>इतिहास, ब्रांच और डिफ़ खोजें
+
 ```bash
 REPO_DIR=repos/some-repo
 git -C "$REPO_DIR" fetch --all --tags --prune
 
 git -C "$REPO_DIR" for-each-ref --format='%(refname:short)' refs/remotes/origin refs/tags \
 | while read -r ref; do
-git -C "$REPO_DIR" grep -nI -E 'pull_request_target|workflow_call|id-token: write|secrets: inherit|remoteEnv|containerEnv' "$ref" || true
-done
+    git -C "$REPO_DIR" grep -nI -E 'pull_request_target|workflow_call|id-token: write|secrets: inherit|remoteEnv|containerEnv' "$ref" || true
+  done
 
 git -C "$REPO_DIR" log --all -p -G 'gh[pousr]_|github_pat_|BEGIN [A-Z ]+PRIVATE KEY|internal.*https?://' -- .
 ```
-यह विशेष रूप से तब उपयोगी है जब वह रोचक string केवल **release branch**, **tag**, या **deleted commit** में मौजूद थी। यदि आपका Sourcegraph deployment इसे support करता है, तो `type:diff` और `type:commit` searches उसी समस्या के लिए एक उत्कृष्ट no-clone pivot हैं।<sup>[[8]](#references)[[10]](#references)</sup>
 
-## Common blind spots
+यह तब विशेष रूप से उपयोगी है, जब दिलचस्प स्ट्रिंग केवल **रिलीज़ ब्रांच**, **टैग** या **हटाए गए कमिट** में मौजूद थी। यदि आपका Sourcegraph डिप्लॉयमेंट इसका समर्थन करता है, तो `type:diff` और `type:commit` खोजें उसी समस्या के लिए क्लोन किए बिना खोज करने का एक बेहतरीन विकल्प हैं।<sup>[[8]](#references)[[10]](#references)</sup>
 
-- **केवल default branch की indexing** आम है। यह न मानें कि code search सभी branches/tags/history को cover करता है।
-- **बड़ी files, vendored code, generated code, या archives** को skip किया जा सकता है या उनसे बहुत अधिक noise आ सकता है।
-- **Comments, issues, PRs, gists, और wikis** अक्सर generic code search के scope से बाहर होते हैं और इनके लिए platform-specific tooling की आवश्यकता हो सकती है।
-- **Codespaces / devcontainer configs branch-specific हो सकते हैं**। वे कई `.devcontainer/<variant>/devcontainer.json` paths में मौजूद हो सकते हैं, इसलिए clean default branch का अर्थ यह नहीं है कि dev environment हर जगह clean है।<sup>[[4]](#references)</sup>
-- **Reusable workflows/actions और devcontainer features obvious file के बाहर मौजूद हो सकते हैं**। केवल top-level workflow file में नहीं, बल्कि `.github/actions/`, `action.yml`, `action.yaml`, `devcontainer-feature.json`, और `install.sh` में भी search करें।
-- **Search syntax प्रत्येक platform पर अलग होती है**। GitHub Code Search में काम करने वाले dork को GitLab, Sourcegraph, या Sourcebot के लिए छोटे बदलावों की आवश्यकता हो सकती है।
+## <span class="translation-source-anchor" id="common-blind-spots"></span>आम तौर पर छूट जाने वाली चीज़ें
 
-### Platform-specific gotchas
+- **केवल डिफ़ॉल्ट ब्रांच को इंडेक्स करना** आम है। यह न मानें कि कोड खोज में सभी ब्रांच/टैग/इतिहास शामिल हैं।
+- **बड़ी फ़ाइलें, वेंडर किया गया कोड, जनरेट किया गया कोड या आर्काइव** छोड़े जा सकते हैं या उनसे बहुत शोर मिल सकता है।
+- **टिप्पणियाँ, इश्यू, PR, गिस्ट और विकी** अक्सर सामान्य कोड खोज के दायरे से बाहर होते हैं और इनके लिए प्लेटफ़ॉर्म-विशिष्ट टूल की ज़रूरत पड़ सकती है।
+- **Codespaces / devcontainer कॉन्फ़िगरेशन किसी खास ब्रांच के लिए हो सकते हैं**। वे कई `.devcontainer/<variant>/devcontainer.json` पाथ पर हो सकते हैं, इसलिए डिफ़ॉल्ट ब्रांच साफ़ होने का मतलब यह नहीं कि हर जगह डेवलपमेंट एनवायरनमेंट भी साफ़ है।<sup>[[4]](#references)</sup>
+- **दोबारा इस्तेमाल किए जा सकने वाले वर्कफ़्लो/ऐक्शन और devcontainer फ़ीचर स्पष्ट दिखने वाली फ़ाइल के बाहर हो सकते हैं**। केवल शीर्ष-स्तर की वर्कफ़्लो फ़ाइल ही नहीं, बल्कि `.github/actions/`, `action.yml`, `action.yaml`, `devcontainer-feature.json` और `install.sh` भी खोजें।
+- **खोज का सिंटैक्स हर प्लेटफ़ॉर्म पर अलग होता है**। GitHub Code Search में काम करने वाली डॉर्क को GitLab, Sourcegraph या Sourcebot के लिए थोड़ा बदलना पड़ सकता है।
 
-- **GitHub Code Search** fast recon के लिए उपयोगी है, लेकिन यह केवल **default branch** को search करता है। यदि आपको feature branches, deleted secrets, या historical code की आवश्यकता है, तो repo को clone करके locally search करें।<sup>[[15]](#references)</sup>
-- **GitLab Exact Code Search** में **default-branch** limitation है और यह केवल 1 MB से छोटी तथा 20,000 से कम trigrams वाली files को index करता है।<sup>[[2]](#references)</sup> **Advanced Search** फिर भी comments, commits, और wikis को cover कर सकता है।<sup>[[11]](#references)</sup>
-- **Sourcebot** default रूप से **default branch** को index करता है, लेकिन जब आप index को control करते हैं, तो इसे additional branches/tags को index करने के लिए configure किया जा सकता है और फिर `rev:` filters से search किया जा सकता है।<sup>[[7]](#references)</sup>
-- **Sourcegraph** regex, symbol, diff, और commit queries को support करता है; structural search का उपयोग केवल वहीं करें जहाँ यह enabled हो, और इसकी documented performance limits को ध्यान में रखें।<sup>[[8]](#references)[[9]](#references)[[10]](#references)</sup>
+### <span class="translation-source-anchor" id="platform-specific-gotchas"></span>प्लेटफ़ॉर्म-विशिष्ट सावधानियाँ
+
+- **GitHub Code Search** तेज़ी से शुरुआती पड़ताल करने के लिए उपयोगी है, लेकिन यह केवल **डिफ़ॉल्ट ब्रांच** खोजता है। फ़ीचर ब्रांच, हटाए गए सीक्रेट या पुराने कोड चाहिए हों, तो रिपॉज़िटरी क्लोन करके उसे स्थानीय रूप से खोजें।<sup>[[15]](#references)</sup>
+- **GitLab Exact Code Search** की एक **डिफ़ॉल्ट-ब्रांच** सीमा है और यह केवल 1 MB से छोटी तथा 20,000 से कम ट्रिग्राम वाली फ़ाइलों को इंडेक्स करता है।<sup>[[2]](#references)</sup> **Advanced Search** फिर भी टिप्पणियों, कमिट और विकी को खोज सकता है।<sup>[[11]](#references)</sup>
+- **Sourcebot** डिफ़ॉल्ट रूप से **डिफ़ॉल्ट ब्रांच** को इंडेक्स करता है, लेकिन जब इंडेक्स पर आपका नियंत्रण हो, तो इसे अतिरिक्त ब्रांच/टैग इंडेक्स करने के लिए कॉन्फ़िगर किया जा सकता है और फिर `rev:` फ़िल्टर से खोजा जा सकता है।<sup>[[7]](#references)</sup>
+- **Sourcegraph** रेगेक्स, सिंबल, डिफ़ और कमिट क्वेरी का समर्थन करता है; स्ट्रक्चरल सर्च का उपयोग केवल वहाँ करें जहाँ यह सक्षम हो, और इसकी दस्तावेज़ित प्रदर्शन सीमाओं का ध्यान रखें।<sup>[[8]](#references)[[9]](#references)[[10]](#references)</sup>
 
 > [!WARNING]
-> जब आप किसी repo में leaks खोजते हैं और `git log -p` जैसा कुछ run करते हैं, तो यह न भूलें कि **अन्य branches में अन्य commits हो सकते हैं** जिनमें secrets मौजूद हों!
+> जब आप किसी रिपो में लीक खोजें और `git log -p` जैसा कुछ चलाएँ, तो यह न भूलें कि अन्य कमिट वाली **दूसरी ब्रांचों** में भी सीक्रेट हो सकते हैं!
 
-Dedicated secret hunting, org-wide GitHub dorks, और TruffleHog/Gitleaks जैसे tooling के लिए [the GitHub leaked secrets page](github-leaked-secrets.md) देखें।
+समर्पित सीक्रेट खोज, पूरे संगठन के GitHub डॉर्क और TruffleHog/Gitleaks जैसे टूल के लिए [GitHub लीक हुए सीक्रेट का पेज](github-leaked-secrets.md) देखें।
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [GitHub Code Search syntax](https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax)
-- [2] [GitLab Exact Code Search](https://docs.gitlab.com/user/search/exact_code_search/)
-- [3] [GitHub Actions secure use reference](https://docs.github.com/en/actions/reference/security/secure-use)
-- [4] [Dev Container metadata reference](https://containers.dev/implementors/json_reference/)
-- [5] [Sourcebot](https://www.sourcebot.dev/)
-- [6] [Sourcebot search API](https://docs.sourcebot.dev/api-reference/search-%26-navigation/search-code)
-- [7] [Sourcebot multi-branch indexing](https://docs.sourcebot.dev/docs/features/search/multi-branch-indexing)
-- [8] [Sourcegraph Code Search](https://sourcegraph.com/docs/code-search)
-- [9] [Sourcegraph Structural Search](https://sourcegraph.com/docs/code-search/types/structural)
-- [10] [Sourcegraph Search Query Syntax](https://sourcegraph.com/docs/code-search/queries)
-- [11] [GitLab Advanced Search](https://docs.gitlab.com/user/search/advanced_search/)
-- [12] [SearchCode](https://searchcode.com/)
+- [1] [GitHub Code Search का सिंटैक्स](https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax)
+- [2] [GitLab की सटीक कोड खोज](https://docs.gitlab.com/user/search/exact_code_search/)
+- [3] [GitHub Actions के सुरक्षित उपयोग का संदर्भ](https://docs.github.com/en/actions/reference/security/secure-use)
+- [4] [Dev Container मेटाडेटा संदर्भ](https://containers.dev/implementors/json_reference/)
+- [5] [सोर्सबॉट](https://www.sourcebot.dev/)
+- [6] [Sourcebot खोज API](https://docs.sourcebot.dev/api-reference/search-%26-navigation/search-code)
+- [7] [Sourcebot बहु-शाखा अनुक्रमण](https://docs.sourcebot.dev/docs/features/search/multi-branch-indexing)
+- [8] [Sourcegraph कोड खोज](https://sourcegraph.com/docs/code-search)
+- [9] [Sourcegraph संरचनात्मक खोज](https://sourcegraph.com/docs/code-search/types/structural)
+- [10] [Sourcegraph खोज क्वेरी सिंटैक्स](https://sourcegraph.com/docs/code-search/queries)
+- [11] [GitLab उन्नत खोज](https://docs.gitlab.com/user/search/advanced_search/)
+- [12] [सर्चकोड](https://searchcode.com/)
 - [13] [Grep.app](https://grep.app/)
-- [14] [Authoring a Dev Container Feature](https://containers.dev/guide/author-a-feature)
-- [15] [Investigation tools for security incidents](https://docs.github.com/en/enterprise-cloud%40latest/code-security/reference/security-incident-response/investigation-tools)
+- [14] [Dev Container फ़ीचर बनाना](https://containers.dev/guide/author-a-feature)
+- [15] [सुरक्षा घटनाओं के लिए जाँच उपकरण](https://docs.github.com/en/enterprise-cloud%40latest/code-security/reference/security-incident-response/investigation-tools)
 
 {{#include ../../banners/hacktricks-training.md}}

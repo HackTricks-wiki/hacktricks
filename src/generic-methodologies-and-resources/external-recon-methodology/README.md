@@ -120,7 +120,7 @@ dnsrecon -r 157.240.221.35/24 -n 8.8.8.8 #Using google dns
 
 कुछ पेज और टूल आपको इन और अन्य ट्रैकर्स के आधार पर खोज करने देते हैं:
 
-- [**Udon**](https://github.com/dhn/udon)
+- [**उडोन**](https://github.com/dhn/udon)
 - [**BuiltWith**](https://builtwith.com)
 - [**Publicwww**](https://publicwww.com)
 - [**SpyOnWeb**](https://spyonweb.net/)
@@ -244,7 +244,7 @@ def fav_hash(url):
 
 कुछ [डोमेन टेकओवर](../../pentesting-web/domain-subdomain-takeover.md#domain-takeover) की जाँच करें। हो सकता है कोई कंपनी **किसी डोमेन का उपयोग कर रही हो** , लेकिन उसने **उसका स्वामित्व खो दिया हो**। बस उसे (अगर काफ़ी सस्ता हो तो) रजिस्टर करें और कंपनी को इसकी जानकारी दें।
 
-अगर आपको **ऐसा कोई डोमेन मिले जिसका IP अलग हो** उन IP से जिन्हें आपने एसेट खोज के दौरान पहले ही पाया है, तो आपको Nessus या OpenVAS का उपयोग करके **कमज़ोरियों का बुनियादी स्कैन** और [**पोर्ट स्कैन**](../pentesting-network/index.html#discovering-hosts-from-the-outside) **nmap/masscan/shodan** से करना चाहिए। चल रही सेवाओं के आधार पर, आपको **इस किताब में उन पर "हमला" करने की कुछ तरकीबें** मिल सकती हैं।\
+अगर आपको **ऐसा कोई डोमेन मिले जिसका IP अलग हो** उन IP से जिन्हें आपने एसेट खोज के दौरान पहले ही पाया है, तो आपको Nessus या OpenVAS का उपयोग करके **कमज़ोरियों का बुनियादी स्कैन** और [**पोर्ट स्कैन**](../pentesting-network/index.html#discovering-hosts-from-the-outside) **nmap/masscan/shodan** से करना चाहिए। चल रही सेवाओं के आधार पर, आप **इस किताब में उन पर "हमला" करने के कुछ तरीके** पा सकते हैं।\
 _ध्यान दें कि कभी-कभी डोमेन ऐसे IP पर होस्ट किया जाता है जिस पर क्लाइंट का नियंत्रण नहीं होता, इसलिए वह दायरे में नहीं आता। सावधान रहें।_
 
 ## <span class="translation-source-anchor" id="subdomains"></span>सबडोमेन
@@ -661,7 +661,7 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 - [**https://app.snov.io/**](https://app.snov.io/) का API (मुफ़्त संस्करण)
 - [**https://minelead.io/**](https://minelead.io/) का API (मुफ़्त संस्करण)
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-5"></span>**कमज़ोरियाँ खोजना**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-5"></span>**कमज़ोरियों की तलाश**
 
 बाद में **वेब लॉगिन और प्रमाणीकरण सेवाओं (जैसे SSH) पर ब्रूट-फ़ोर्स हमले करने** के लिए ईमेल काम आएंगे। **फ़िशिंग हमलों** के लिए भी इनकी ज़रूरत होती है। इसके अलावा, ये API आपको ईमेल के पीछे मौजूद व्यक्ति के बारे में और भी **जानकारी** देंगे, जो फ़िशिंग अभियान के लिए उपयोगी है।
 
@@ -672,7 +672,7 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 - [https://leak-lookup.com](https://leak-lookup.com/account/login)
 - [https://www.dehashed.com/](https://www.dehashed.com/)
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-6"></span>**कमज़ोरियाँ खोजना**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-6"></span>**कमज़ोरियों की तलाश**
 
 अगर आपको **मान्य लीक हुए** क्रेडेंशियल मिलते हैं, तो यह बहुत आसान जीत है।
 
