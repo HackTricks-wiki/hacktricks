@@ -182,6 +182,7 @@
     "src/network-services-pentesting/pentesting-pop.md": "f7960a50d916f3cb623c9f1dca31c8828f245edb",
     "src/network-services-pentesting/pentesting-profinet.md": "4d87b2e12f8be4f089edb8809234333c81d4e0ff",
     "src/network-services-pentesting/pentesting-smb/README.md": "489cd600879dac4d92d5733d52c746c4ad3401a5",
+    "src/network-services-pentesting/pentesting-snmp/README.md": "d83b289ec3039f1c200b91692f37b9f0839bab44",
     "src/network-services-pentesting/pentesting-telnet.md": "0c22c85304124265da5d06b0a1964ba538a0c21b",
     "src/network-services-pentesting/pentesting-web/code-review-tools.md": "19b30a1781af17bcb64383c2d6ed3e3b1ed34960",
     "src/network-services-pentesting/pentesting-web/geonetwork.md": "15204bfa02508e42c08e8e789b7dbdd3e8477ce5",
