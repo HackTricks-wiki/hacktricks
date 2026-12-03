@@ -151,6 +151,7 @@
     "src/mobile-pentesting/android-app-pentesting/inputmethodservice-ime-abuse.md": "ce923b8f056e74df26f5a9cad8a510958c340ce4",
     "src/mobile-pentesting/android-app-pentesting/insecure-in-app-update-rce.md": "1e08c032a43acf3307cf18f4ab469a8d1df3a13f",
     "src/mobile-pentesting/android-app-pentesting/react-native-application.md": "ee6514ebe6cab96e519a2b0eebe2b0ca646eea49",
+    "src/mobile-pentesting/android-app-pentesting/smali-changes.md": "f212730fefb5cbf328e9ff9d72d90f420bf61598",
     "src/mobile-pentesting/ios-pentesting-checklist.md": "95e73e01e3d2bc7e0552799345126bcb1a375e4e",
     "src/mobile-pentesting/ios-pentesting/basic-ios-testing-operations.md": "85ffa14f8490fa070a73efd6cd9d924930d9cc8f",
     "src/mobile-pentesting/ios-pentesting/extracting-entitlements-from-compiled-application.md": "a565e3e0425e095c4e56cf5a4e86fe1f116a84bf",
