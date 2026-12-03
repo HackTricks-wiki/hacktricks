@@ -8,6 +8,7 @@ on:
       - '.gitignore'
       - Dockerfile
       - '.github/**'
+      - '.github/tests/**'
       - 'scripts/merge_approved_prs.py'
       - 'scripts/test_merge_approved_prs.py'
       # Tool-only releases can be reviewed and dispatched without scheduling a book backfill.
@@ -18,6 +19,7 @@ on:
       - 'scripts/seo_postprocess.py'
       - 'scripts/render_localized_error.py'
       - 'scripts/test_translat*.py'
+      - 'scripts/test_*.py'
       - 'scripts/test_navigation_l10n.js'
       - 'scripts/test_search.js'
       # Theme-only changes do not require a translation backfill.
