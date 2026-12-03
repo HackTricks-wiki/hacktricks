@@ -71,7 +71,7 @@ Jeśli masz dostęp do środowiska AD, ale nie masz żadnych poświadczeń/sesji
 - **Zatruj sieć**
   - Pozyskaj poświadczenia, [**podszywając się pod usługi za pomocą Respondera**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)
   - Uzyskaj dostęp do hosta, [**wykorzystując atak typu relay**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack)
-  - Pozyskaj poświadczenia, **udostępniając** [**fałszywe usługi UPnP za pomocą evil-S**](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)
+  - Pozyskaj poświadczenia, **udostępniając** [**fałszywe usługi UPnP za pomocą evil-S**](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)
 - [**OSINT**](https://book.hacktricks.wiki/en/generic-methodologies-and-resources/external-recon-methodology/index.html):
   - Pozyskaj nazwy użytkowników/imiona i nazwiska z dokumentów wewnętrznych, mediów społecznościowych i usług (głównie internetowych) w środowisku domenowym, a także z publicznie dostępnych źródeł.
   - Jeśli znajdziesz pełne imiona i nazwiska pracowników firmy, możesz wypróbować różne **konwencje tworzenia nazw użytkowników (**[**przeczytaj to**](https://activedirectorypro.com/active-directory-user-naming-convention/)). Najczęstsze konwencje to: _ImięNazwisko_, _Imię.Nazwisko_, _ImiNaz_ (po 3 litery z każdego), _Imi.Naz_, _INazwisko_, _I.Nazwisko_, _NazwiskoImię_, _Nazwisko.Imię_, _NazwiskoI_, _Nazwisko.I_, 3 _losowe litery i 3 losowe cyfry_ (abc123).
@@ -208,7 +208,7 @@ cat IT_Procedures.txt | grep Password: | cut -d' ' -f3 > passwords
 netexec smb <dc> -u usernames -p passwords --no-bruteforce --continue-on-success
 ```
 
-### <span class="translation-source-anchor" id="steal-ntlm-creds"></span>Kradzież danych uwierzytelniających NTLM
+### <span class="translation-source-anchor" id="steal-ntlm-creds"></span>Kradzież poświadczeń NTLM
 
 Jeśli możesz **uzyskać dostęp do innych komputerów lub udziałów** jako **użytkownik anonimowy lub gość** , możesz **umieścić pliki** (np. plik SCF), które po uzyskaniu do nich dostępu **wyzwolą uwierzytelnianie NTLM względem Ciebie** , dzięki czemu możesz **ukraść** **wyzwanie NTLM** , aby je złamać:
 
@@ -450,7 +450,7 @@ printnightmare.md
 
 ### <span class="translation-source-anchor" id="hash-extraction"></span>Wyodrębnianie skrótów
 
-Miejmy nadzieję, że udało Ci się **przejąć konto lokalnego administratora** za pomocą [AsRepRoast](asreproast.md), [rozpylania haseł](password-spraying.md), [Kerberoast](kerberoast.md), [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), w tym przekazywania, [EvilSSDP](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md), [lokalnej eskalacji uprawnień](../windows-local-privilege-escalation/index.html).\
+Miejmy nadzieję, że udało Ci się **przejąć konto lokalnego administratora** za pomocą [AsRepRoast](asreproast.md), [rozpylania haseł](password-spraying.md), [Kerberoast](kerberoast.md), [Respondera](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), w tym przekazywania uwierzytelniania, [EvilSSDP](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md), [lokalnie eskalując uprawnienia](../windows-local-privilege-escalation/index.html).\
 Następnie pora zrzucić wszystkie skróty z pamięci i lokalnego komputera.\
 [**Przeczytaj tę stronę, aby poznać różne sposoby uzyskiwania skrótów.**](https://github.com/carlospolop/hacktricks/blob/master/windows-hardening/active-directory-methodology/broken-reference/README.md)
 
