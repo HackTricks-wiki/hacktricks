@@ -428,35 +428,35 @@ print(ws.recv()
 
 ## <span class="translation-source-anchor" id="run-non-js-code"></span>Eseguire codice non JS
 
-Οι προηγούμενες τεχνικές θα σας επιτρέψουν να εκτελέσετε **κώδικα JS μέσα στη διεργασία της εφαρμογής Electron**. Ωστόσο, θυμηθείτε ότι οι **θυγατρικές διεργασίες εκτελούνται με το ίδιο προφίλ sandbox** με τη γονική εφαρμογή και **κληρονομούν τα δικαιώματα TCC της**.\
-Επομένως, αν θέλετε, για παράδειγμα, να καταχραστείτε τα entitlements για πρόσβαση στην κάμερα ή το μικρόφωνο, μπορείτε απλώς να **εκτελέσετε ένα άλλο δυαδικό αρχείο από τη διεργασία**.
+Le tecniche precedenti consentono di eseguire **codice JS all'interno del processo dell'applicazione Electron**. Tuttavia, ricorda che i **processi figli vengono eseguiti con lo stesso profilo sandbox** dell'applicazione padre e **ne ereditano le autorizzazioni TCC**.\
+Pertanto, se ad esempio vuoi abusare dei diritti per accedere alla fotocamera o al microfono, puoi semplicemente **eseguire un altro binario dal processo**.
 
-## <span class="translation-source-anchor" id="notable-electron-macos-vulnerabilities-2023-2024"></span>Αξιοσημείωτες ευπάθειες του Electron στο macOS (2023-2024)
+## <span class="translation-source-anchor" id="notable-electron-macos-vulnerabilities-2023-2024"></span>Vulnerabilità note di Electron per macOS (2023-2024)
 
-### <span class="translation-source-anchor" id="cve-2023-44402--asar-integrity-bypass"></span>CVE-2023-44402 – Παράκαμψη ακεραιότητας ASAR
+### <span class="translation-source-anchor" id="cve-2023-44402--asar-integrity-bypass"></span>CVE-2023-44402 – Bypass dell'integrità di ASAR
 
-Το Electron ≤22.3.23 και διάφορες προεκδόσεις των 23-27 επέτρεπαν σε έναν εισβολέα με δικαίωμα εγγραφής στον φάκελο `.app/Contents/Resources` να παρακάμψει τις ασφάλειες `embeddedAsarIntegrityValidation` **και** `onlyLoadAppFromAsar`. Το σφάλμα ήταν μια *σύγχυση τύπων αρχείων* στον ελεγκτή ακεραιότητας, η οποία επέτρεπε να φορτωθεί ένας ειδικά διαμορφωμένος **κατάλογος με όνομα `app.asar`** αντί για το επικυρωμένο αρχείο, με αποτέλεσμα να εκτελείται κατά την εκκίνηση της εφαρμογής οποιοσδήποτε κώδικας JavaScript είχε τοποθετηθεί σε αυτόν τον κατάλογο. Επομένως, ακόμη και οι προμηθευτές που είχαν ακολουθήσει τις οδηγίες σκλήρυνσης και είχαν ενεργοποιήσει και τις δύο ασφάλειες παρέμεναν ευάλωτοι στο macOS.<sup>[[3]](#references)</sup>
+Electron ≤22.3.23 e diverse versioni preliminari dalla 23 alla 27 consentivano a un aggressore con accesso in scrittura alla cartella `.app/Contents/Resources` di aggirare le fuse `embeddedAsarIntegrityValidation` **e** `onlyLoadAppFromAsar`. Il bug consisteva in una *confusione sul tipo di file* nel verificatore di integrità, che permetteva di caricare una **directory creata ad arte e denominata `app.asar`** al posto dell'archivio convalidato; di conseguenza, all'avvio dell'app veniva eseguito qualsiasi codice JavaScript inserito in quella directory. Di conseguenza, anche i fornitori che avevano seguito le indicazioni di protezione e abilitato entrambe le fuse erano comunque vulnerabili su macOS.<sup>[[3]](#references)</sup>
 
-Εκδόσεις του Electron με την επιδιόρθωση: **22.3.24**, **24.8.3**, **25.8.1**, **26.2.1** και **27.0.0-alpha.7**. Οι εισβολείς που εντοπίζουν μια εφαρμογή με παλαιότερη έκδοση μπορούν να αντικαταστήσουν το `Contents/Resources/app.asar` με δικό τους κατάλογο, ώστε να εκτελέσουν κώδικα με τα δικαιώματα TCC της εφαρμογής.<sup>[[3]](#references)</sup> 
+Versioni di Electron con la correzione: **22.3.24**, **24.8.3**, **25.8.1**, **26.2.1** e **27.0.0-alpha.7**. Gli aggressori che individuano un'applicazione che esegue una versione precedente possono sovrascrivere `Contents/Resources/app.asar` con una propria directory per eseguire codice con i diritti TCC dell'applicazione.<sup>[[3]](#references)</sup> 
 
-### <span class="translation-source-anchor" id="2024-runasnode--enablenodecliinspectarguments-cve-cluster"></span>Σύμπλεγμα CVE «RunAsNode» / «enableNodeCliInspectArguments» του 2024
+### <span class="translation-source-anchor" id="2024-runasnode--enablenodecliinspectarguments-cve-cluster"></span>Il gruppo di CVE del 2024 relativo a “RunAsNode” / “enableNodeCliInspectArguments”
 
-Τον Ιανουάριο του 2024, μια σειρά CVE (CVE-2024-23738 έως CVE-2024-23743) ανέδειξε ότι πολλές εφαρμογές Electron διατίθενται με τις ασφάλειες **RunAsNode** και **EnableNodeCliInspectArguments** ακόμη ενεργοποιημένες. Έτσι, ένας τοπικός εισβολέας μπορεί να επανεκκινήσει το πρόγραμμα με τη μεταβλητή περιβάλλοντος `ELECTRON_RUN_AS_NODE=1` ή με σημαίες όπως η `--inspect-brk`, για να το μετατρέψει σε μια *γενικής χρήσης* διεργασία Node.js και να κληρονομήσει όλα τα δικαιώματα sandbox και TCC της εφαρμογής.<sup>[[4]](#references)</sup>
+Nel gennaio 2024, una serie di CVE (da CVE-2024-23738 a CVE-2024-23743) ha evidenziato che molte app Electron vengono distribuite con le fuse **RunAsNode** e **EnableNodeCliInspectArguments** ancora abilitate. Un aggressore locale può quindi riavviare il programma con la variabile d'ambiente `ELECTRON_RUN_AS_NODE=1` o con flag come `--inspect-brk` per trasformarlo in un processo Node.js *generico* ed ereditarne tutte le autorizzazioni sandbox e TCC.<sup>[[4]](#references)</sup>
 
-Παρόλο που η ομάδα του Electron αμφισβήτησε την αξιολόγηση «κρίσιμη» και επισήμανε ότι ο εισβολέας χρειάζεται ήδη τη δυνατότητα εκτέλεσης κώδικα τοπικά, το ζήτημα εξακολουθεί να είναι χρήσιμο μετά την εκμετάλλευση, επειδή μετατρέπει κάθε ευάλωτο πακέτο Electron σε ένα δυαδικό αρχείο *που αξιοποιεί τα διαθέσιμα εργαλεία του συστήματος* και μπορεί, για παράδειγμα, να διαβάσει τις Επαφές, τις Φωτογραφίες ή άλλους ευαίσθητους πόρους στους οποίους είχε παραχωρηθεί προηγουμένως πρόσβαση στην εφαρμογή για υπολογιστές.<sup>[[4]](#references)</sup>
+Sebbene il team di Electron abbia contestato la valutazione di gravità “critica” e osservato che l'aggressore deve già avere la possibilità di eseguire codice localmente, il problema rimane utile nella fase successiva allo sfruttamento, perché trasforma qualsiasi pacchetto Electron vulnerabile in un binario *che sfrutta le risorse già presenti nel sistema* e che può, ad esempio, leggere Contatti, Foto o altre risorse sensibili a cui l'app desktop aveva già ottenuto accesso.<sup>[[4]](#references)</sup>
 
-Οδηγίες άμυνας από τους συντηρητές του Electron:<sup>[[4]](#references)</sup>
+Indicazioni di sicurezza dei responsabili della manutenzione di Electron:<sup>[[4]](#references)</sup>
 
-* Απενεργοποιήστε τις ασφάλειες `RunAsNode` και `EnableNodeCliInspectArguments` στις εκδόσεις παραγωγής.
-* Χρησιμοποιήστε το νεότερο API **UtilityProcess** αν η εφαρμογή σας χρειάζεται νόμιμα μια βοηθητική διεργασία Node.js, αντί να ενεργοποιήσετε ξανά αυτές τις ασφάλειες. 
+* Disabilita le fuse `RunAsNode` e `EnableNodeCliInspectArguments` nelle versioni di produzione.
+* Se l'applicazione ha effettivamente bisogno di un processo Node.js ausiliario, usa la nuova API **UtilityProcess** invece di riabilitare quelle fuse. 
 
-## <span class="translation-source-anchor" id="automatic-injection"></span>Αυτόματη εισαγωγή
+## <span class="translation-source-anchor" id="automatic-injection"></span>Iniezione automatica
 
 - [**electroniz3r**](https://github.com/r3ggi/electroniz3r)
 
-Το εργαλείο [**electroniz3r**](https://github.com/r3ggi/electroniz3r) μπορεί να χρησιμοποιηθεί εύκολα για να **εντοπίσει ευάλωτες εφαρμογές Electron** που είναι εγκατεστημένες και να εισαγάγει κώδικα σε αυτές. Αυτό το εργαλείο θα δοκιμάσει να χρησιμοποιήσει την τεχνική **`--inspect`** :<sup>[[5]](#references)</sup>
+Lo strumento [**electroniz3r**](https://github.com/r3ggi/electroniz3r) può essere usato facilmente per **individuare le applicazioni Electron vulnerabili** installate e iniettarvi codice. Questo strumento tenterà di usare la tecnica **`--inspect`** :<sup>[[5]](#references)</sup>
 
-Πρέπει να το μεταγλωττίσετε μόνοι σας και μπορείτε να το χρησιμοποιήσετε ως εξής:
+Devi compilarlo tu e puoi usarlo così:
 
 ```bash
 # Find electron apps
@@ -496,7 +496,7 @@ Shell binding requested. Check `nc 127.0.0.1 12345`
 
 - [https://github.com/boku7/Loki](https://github.com/boku7/Loki)
 
-Το Loki σχεδιάστηκε για να εγκαθιστά backdoor σε εφαρμογές Electron, αντικαθιστώντας τα αρχεία JavaScript των εφαρμογών με τα αρχεία JavaScript Command & Control του Loki.
+Loki è stato progettato per inserire una backdoor nelle applicazioni Electron, sostituendone i file JavaScript con i file JavaScript di comando e controllo di Loki.
 
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
