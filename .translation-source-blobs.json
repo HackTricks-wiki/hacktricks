@@ -218,6 +218,7 @@
     "src/pentesting-web/pocs-and-polygloths-cheatsheet/web-vulns-list.md": "96e371054008adf86606bb015835d32dc461d6c4",
     "src/pentesting-web/postmessage-vulnerabilities/blocking-main-page-to-steal-postmessage.md": "bc9990869090ad462059ac6b6c4202ff0f296357",
     "src/pentesting-web/postmessage-vulnerabilities/steal-postmessage-modifying-iframe-location.md": "5899425e97c73e95718a5830a6a065388904033e",
+    "src/pentesting-web/rsql-injection.md": "fa0635990ca1b33813b7c516a9846a876a9293f2",
     "src/pentesting-web/saml-attacks/saml-basics.md": "d0b9072a7cce8aadf0cc5637493e859398c263e6",
     "src/pentesting-web/sql-injection/mssql-injection.md": "3e773a09a09423508b2f588a2194bb6d00a92e31",
     "src/pentesting-web/sql-injection/oracle-injection.md": "b9be83cb60d233de7b8addb8fa4545850b665199",
