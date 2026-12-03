@@ -1,44 +1,49 @@
-# Захист облікових даних Windows
+# <span class="translation-source-anchor" id="windows-credentials-protections"></span>Захист облікових даних Windows
 
 {{#include ../../banners/hacktricks-training.md}}
 
 ## WDigest
 
-Протокол [WDigest](<https://technet.microsoft.com/pt-pt/library/cc778868(v=ws.10).aspx?f=255&MSPPError=-2147217396>), представлений у Windows XP, призначений для автентифікації через HTTP Protocol і **увімкнений за замовчуванням у Windows XP–Windows 8.0 та Windows Server 2003–Windows Server 2012**. Це налаштування за замовчуванням призводить до **зберігання паролів у відкритому тексті в LSASS** (підсистема локального органу безпеки). Зловмисник може використати Mimikatz, щоб **витягнути ці облікові дані**, виконавши:<sup>[[8]](#references)</sup>
+Протокол [WDigest](<https://technet.microsoft.com/pt-pt/library/cc778868(v=ws.10).aspx?f=255&MSPPError=-2147217396>), представлений у Windows XP, призначений для автентифікації через протокол HTTP і **увімкнений за замовчуванням у Windows XP–Windows 8.0 та Windows Server 2003–Windows Server 2012**. Цей параметр за замовчуванням призводить до **зберігання паролів у відкритому тексті в LSASS** (підсистемі локального органу безпеки). Зловмисник може скористатися Mimikatz, щоб **витягти ці облікові дані** , виконавши:<sup>[[8]](#references)</sup>
+
 ```bash
 sekurlsa::wdigest
 ```
-Щоб **вимкнути або ввімкнути цю функцію**, ключі реєстру _**UseLogonCredential**_ і _**Negotiate**_ у _**HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\SecurityProviders\WDigest**_ мають бути встановлені в значення "1". Якщо ці ключі **відсутні або мають значення "0"**, WDigest **вимкнено**:
+
+Щоб **вимкнути або ввімкнути цю функцію**, розділи реєстру _**UseLogonCredential**_ і _**Negotiate**_ у _**HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\SecurityProviders\WDigest**_ потрібно встановити значення "1". Якщо ці розділи **відсутні або мають значення "0"**, WDigest **вимкнено**:
+
 ```bash
 reg query HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest /v UseLogonCredential
 ```
-## Захист LSA (процеси із захистом PP і PPL)
 
-**Protected Process (PP)** і **Protected Process Light (PPL)** — це **захисти на рівні ядра Windows**, призначені для запобігання несанкціонованому доступу до чутливих процесів, таких як **LSASS**. Представлена у **Windows Vista**, модель **PP** спочатку була створена для забезпечення **DRM** і дозволяла захищати лише бінарні файли, підписані **спеціальним медіасертифікатом**. Процес, позначений як **PP**, може бути доступний лише іншим процесам, які також є **PP** і мають **рівень захисту, що дорівнює або перевищує його**, і навіть тоді — **лише з обмеженими правами доступу**, якщо інше не дозволено явно.
+## <span class="translation-source-anchor" id="lsa-protection-pp--ppl-protected-processes"></span>Захист LSA (захищені процеси PP і PPL)
 
-**PPL**, представлений у **Windows 8.1**, є більш гнучкою версією PP. Він підтримує **ширший спектр сценаріїв використання** (наприклад, LSASS, Defender), запроваджуючи **«рівні захисту»**, засновані на полі **EKU (Enhanced Key Usage)** **цифрового підпису**. Рівень захисту зберігається в полі `EPROCESS.Protection`, яке є структурою `PS_PROTECTION` із такими полями:
-- **Type** (`Protected` або `ProtectedLight`)
-- **Signer** (наприклад, `WinTcb`, `Lsa`, `Antimalware` тощо)
+**Захищений процес (PP)** і **полегшений захищений процес (PPL)** — це **засоби захисту на рівні ядра Windows** , призначені для запобігання несанкціонованому доступу до чутливих процесів, таких як **LSASS**. Запроваджена у **Windows Vista**, **модель PP** спочатку була створена для забезпечення **керування цифровими правами (DRM)** і дозволяла захищати лише двійкові файли, підписані **спеціальним сертифікатом носія** . До процесу, позначеного як **PP** , можуть отримувати доступ лише інші процеси, які **також є PP** і мають **рівень захисту не нижчий**; навіть тоді доступ надається **лише з обмеженими правами** , якщо інше не дозволено спеціально.
 
-Ця структура упаковується в один байт і визначає, **хто до кого може отримувати доступ**:
-- **Signer із вищим значенням може отримувати доступ до Signer із нижчим значенням**
-- **PPL не можуть отримувати доступ до PP**
-- **Незахищені процеси не можуть отримувати доступ до PPL/PP**
+**PPL**, запроваджений у **Windows 8.1**, є гнучкішою версією PP. Він дає змогу застосовувати захист у **ширшому колі випадків** (наприклад, для LSASS і Defender), запроваджуючи **«рівні захисту»** на основі поля **EKU (розширене використання ключа) цифрового підпису** . Рівень захисту зберігається в полі `EPROCESS.Protection`, яке має тип структури `PS_PROTECTION` і містить:
+- **Тип** (`Protected` або `ProtectedLight`)
+- **Підписувач** (наприклад, `WinTcb`, `Lsa`, `Antimalware` тощо)
 
-### Що потрібно знати з offensive perspective
+Ця структура упакована в один байт і визначає, **хто до кого може отримувати доступ**:
+- **Процеси з вищим значенням підписувача можуть отримувати доступ до процесів із нижчим значенням**
+- **Процеси PPL не можуть отримувати доступ до процесів PP**
+- **Незахищені процеси не можуть отримувати доступ до процесів PPL/PP**
+  
+### <span class="translation-source-anchor" id="what-you-need-to-know-from-an-offensive-perspective"></span>Що потрібно знати з погляду наступальних дій
 
-- Коли **LSASS працює як PPL**, спроби відкрити його за допомогою `OpenProcess(PROCESS_VM_READ | QUERY_INFORMATION)` зі звичайного контексту адміністратора **завершуються помилкою `0x5 (Access Denied)`**, навіть якщо `SeDebugPrivilege` увімкнено.
+- Коли **LSASS працює як PPL**, спроби відкрити його за допомогою `OpenProcess(PROCESS_VM_READ | QUERY_INFORMATION)` зі звичайного облікового запису адміністратора **завершуються помилкою `0x5 (Access Denied)`**, навіть якщо ввімкнено `SeDebugPrivilege`.
 - Ви можете **перевірити рівень захисту LSASS** за допомогою таких інструментів, як Process Hacker, або програмно, зчитавши значення `EPROCESS.Protection`.
-- Зазвичай LSASS має `PsProtectedSignerLsa-Light` (`0x41`), доступ до якого можуть отримувати **лише процеси, підписані Signer із вищим рівнем**, наприклад `WinTcb` (`0x61` або `0x62`).
-- PPL є **обмеженням лише на рівні Userland**; **код на рівні ядра може повністю його обійти**.
-- Те, що LSASS працює як PPL, **не запобігає credential dumping**, якщо ви можете виконати kernel shellcode або **використати високопривілейований процес із належним доступом**.
-- **Встановлення або видалення PPL** потребує перезавантаження або налаштувань **Secure Boot/UEFI**; вони можуть зберігати налаштування PPL навіть після скасування змін у реєстрі.
+- Зазвичай LSASS має `PsProtectedSignerLsa-Light` (`0x41`), доступ до якого мають **лише процеси, підписані сертифікатом вищого рівня**, наприклад `WinTcb` (`0x61` або `0x62`).
+- PPL — це **обмеження лише на рівні користувача**; **код на рівні ядра може повністю його обійти**.
+- PPL-захист LSASS **не запобігає викраденню облікових даних, якщо ви можете виконати шел-код ядра** або **скористатися процесом із високими привілеями та відповідними правами доступу**.
+- **Увімкнення або вимкнення PPL** потребує перезавантаження або зміни **параметрів Secure Boot/UEFI**, які можуть зберігати налаштування PPL навіть після скасування змін у реєстрі.
+  
+### <span class="translation-source-anchor" id="create-a-ppl-process-at-launch-documented-api"></span>Створення процесу PPL під час запуску (документований API)
 
-### Створення процесу PPL під час запуску (documented API)
+Windows надає документований спосіб запитати рівень Protected Process Light для дочірнього процесу під час його створення за допомогою списку розширених атрибутів запуску. Це не обходить вимоги до підпису — цільовий образ має бути підписаний для запитаного класу підписувача.
 
-Windows надає документований спосіб запросити рівень Protected Process Light для дочірнього процесу під час його створення за допомогою списку розширених атрибутів запуску. Це не обходить вимоги до підпису — цільовий образ має бути підписаний для запитаного класу Signer.
+Мінімальна послідовність дій у C/C++:
 
-Мінімальний flow мовою C/C++:
 ```c
 // Request a PPL protection level for the child process at creation time
 // Requires Windows 8.1+ and a properly signed image for the selected level
@@ -80,127 +85,134 @@ int wmain(int argc, wchar_t **argv) {
     return 0;
 }
 ```
+
 Примітки та обмеження:
-- Використовуйте `STARTUPINFOEX` разом із `InitializeProcThreadAttributeList` і `UpdateProcThreadAttribute(PROC_THREAD_ATTRIBUTE_PROTECTION_LEVEL, ...)`, а потім передавайте `EXTENDED_STARTUPINFO_PRESENT` до `CreateProcess*`.<sup>[[2]](#references)[[3]](#references)[[4]](#references)</sup>
-- `DWORD` захисту можна встановити в такі константи, як `PROTECTION_LEVEL_WINTCB_LIGHT`, `PROTECTION_LEVEL_WINDOWS`, `PROTECTION_LEVEL_WINDOWS_LIGHT`, `PROTECTION_LEVEL_ANTIMALWARE_LIGHT` або `PROTECTION_LEVEL_LSA_LIGHT`.
-- Дочірній процес запускається як PPL лише в тому випадку, якщо його image підписано для відповідного класу signer; інакше створення процесу завершується помилкою, зазвичай із `ERROR_INVALID_IMAGE_HASH (577)` / `STATUS_INVALID_IMAGE_HASH (0xC0000428)`.
-- Це не bypass — це підтримуваний API, призначений для належним чином підписаних images. Корисно для hardening tools або перевірки конфігурацій, захищених PPL.
+- Використовуйте `STARTUPINFOEX` із `InitializeProcThreadAttributeList` та `UpdateProcThreadAttribute(PROC_THREAD_ATTRIBUTE_PROTECTION_LEVEL, ...)`, а потім передайте `EXTENDED_STARTUPINFO_PRESENT` у `CreateProcess*`.<sup>[[2]](#references)[[3]](#references)[[4]](#references)</sup>
+- Для захисту `DWORD` можна встановити такі константи, як `PROTECTION_LEVEL_WINTCB_LIGHT`, `PROTECTION_LEVEL_WINDOWS`, `PROTECTION_LEVEL_WINDOWS_LIGHT`, `PROTECTION_LEVEL_ANTIMALWARE_LIGHT` або `PROTECTION_LEVEL_LSA_LIGHT`.
+- Дочірній процес запускається як PPL лише тоді, коли його образ підписано для відповідного класу підписувача; інакше створення процесу завершується помилкою, зазвичай `ERROR_INVALID_IMAGE_HASH (577)` / `STATUS_INVALID_IMAGE_HASH (0xC0000428)`.
+- Це не обхід захисту, а підтримуваний API, призначений для належним чином підписаних образів. Він корисний для посилення захисту інструментів або перевірки конфігурацій із захистом PPL.
 
-Приклад CLI із використанням мінімального loader:<sup>[[1]](#references)</sup>
-- Antimalware signer: `CreateProcessAsPPL.exe 3 C:\Tools\agent.exe --svc`
-- LSA-light signer: `CreateProcessAsPPL.exe 4 C:\Windows\System32\notepad.exe`
+Приклад CLI із мінімальним завантажувачем:<sup>[[1]](#references)</sup>
+- Підписувач Antimalware: `CreateProcessAsPPL.exe 3 C:\Tools\agent.exe --svc`
+- Підписувач LSA-light: `CreateProcessAsPPL.exe 4 C:\Windows\System32\notepad.exe`
 
-**Варіанти bypass захисту PPL:**
+**Варіанти обходу захисту PPL:**
 
-Якщо потрібно зробити dump LSASS попри PPL, є 3 основні варіанти:
-1. **Використати підписаний kernel driver (наприклад, Mimikatz + mimidrv.sys)**, щоб **видалити прапорець захисту LSASS**:
+Якщо ви хочете зняти дамп LSASS попри PPL, є три основні варіанти:
+1. **Використати підписаний драйвер ядра (наприклад, Mimikatz + mimidrv.sys)** , щоб **зняти прапорець захисту LSASS**:
 
 ![Вивід драйвера Mimikatz mimidrv, що демонструє взаємодію із захистом облікових даних](../../images/mimidrv.png)
 
-2. **Bring Your Own Vulnerable Driver (BYOVD)**, щоб виконати власний kernel code і вимкнути захист. Такі tools, як **PPLKiller**, **gdrv-loader** або **kdmapper**, роблять це можливим.
-3. **Викрасти наявний handle LSASS** з іншого процесу, який його відкрив (наприклад, процесу AV), а потім **продублювати його** у свій процес. На цьому базується technique `pypykatz live lsa --method handledup`.
-4. **Зловжити деяким привілейованим процесом**, який дозволяє завантажити довільний code у свій address space або всередину іншого привілейованого процесу, фактично обходячи обмеження PPL. Приклад можна переглянути в [bypassing-lsa-protection-in-userland](https://blog.scrt.ch/2021/04/22/bypassing-lsa-protection-in-userland/) або [https://github.com/itm4n/PPLdump](https://github.com/itm4n/PPLdump).
+2. **Принести власний вразливий драйвер (BYOVD)** , щоб виконувати власний код ядра й вимкнути захист. Такі інструменти, як **PPLKiller**, **gdrv-loader** або **kdmapper** , дають змогу це зробити.
+3. **Викрасти наявний дескриптор LSASS** з іншого процесу, у якого він відкритий (наприклад, процесу антивірусу), а потім **дублювати його** у свій процес. На цьому ґрунтується техніка `pypykatz live lsa --method handledup`.
+4. **Зловживати привілейованим процесом** , який дає змогу завантажити довільний код у свій адресний простір або в інший привілейований процес, фактично обходячи обмеження PPL. Приклад цього можна переглянути в [bypassing-lsa-protection-in-userland](https://blog.scrt.ch/2021/04/22/bypassing-lsa-protection-in-userland/) або [https://github.com/itm4n/PPLdump](https://github.com/itm4n/PPLdump).
 
-**Перевірка поточного статусу захисту LSA (PPL/PP) для LSASS**:
+**Перевірка поточного стану захисту LSA (PPL/PP) для LSASS**:
+
 ```bash
 reg query HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\LSA /v RunAsPPL
 ```
-Під час виконання **`mimikatz privilege::debug sekurlsa::logonpasswords`** команда, імовірно, завершиться помилкою `0x00000005` через цей захист.
+
+Під час запуску **`mimikatz privilege::debug sekurlsa::logonpasswords`**, імовірно, виникне помилка з кодом `0x00000005` через цей захист.
 
 - Докладніше про цю перевірку: [https://itm4n.github.io/lsass-runasppl/](https://itm4n.github.io/lsass-runasppl/)<sup>[[5]](#references)</sup>
 
 
 ## Credential Guard
 
-**Credential Guard** — функція, доступна лише у **Windows 10 (Enterprise та Education editions)**, яка підвищує безпеку облікових даних комп’ютера за допомогою **Virtual Secure Mode (VSM)** і **Virtualization Based Security (VBS)**. Вона використовує розширення віртуалізації CPU, щоб ізолювати ключові процеси в захищеному просторі пам’яті, недоступному для основної операційної системи. Така ізоляція гарантує, що навіть ядро не може отримати доступ до пам’яті у VSM, ефективно захищаючи облікові дані від атак на кшталт **pass-the-hash**. **Local Security Authority (LSA)** працює в цьому захищеному середовищі як trustlet, тоді як процес **LSASS** в основній ОС лише обмінюється даними з LSA у VSM.
+**Credential Guard** — функція, доступна лише у **Windows 10 (редакції Enterprise та Education)**, — підвищує безпеку облікових даних комп’ютера за допомогою **режиму віртуального захисту (VSM)** і **безпеки на основі віртуалізації (VBS)**. Вона використовує розширення віртуалізації процесора, щоб ізолювати ключові процеси в захищеній області пам’яті, недоступній для основної операційної системи. Ця ізоляція гарантує, що навіть ядро не може отримати доступ до пам’яті в VSM, ефективно захищаючи облікові дані від атак на кшталт **pass-the-hash**. **Локальна служба безпеки (LSA)** працює в цьому захищеному середовищі як довірений компонент, тоді як процес **LSASS** в основній ОС лише взаємодіє з LSA у VSM.
 
-За замовчуванням **Credential Guard** не активний і потребує ручного ввімкнення в організації. Він суттєво підвищує захист від таких інструментів, як **Mimikatz**, обмежуючи їхню здатність вилучати облікові дані. Однак уразливості все ще можна експлуатувати шляхом додавання власних **Security Support Providers (SSP)** для перехоплення облікових даних у відкритому вигляді під час спроб входу.
+За замовчуванням **Credential Guard** не активовано — в організації його потрібно ввімкнути вручну. Ця функція критично важлива для посилення захисту від таких інструментів, як **Mimikatz**, яким вона заважає викрадати облікові дані. Однак уразливості все ще можна використати, додавши власні **постачальники підтримки безпеки (SSP)** , щоб перехоплювати облікові дані у відкритому вигляді під час спроб входу.
 
-Щоб перевірити стан активації **Credential Guard**, можна переглянути ключ реєстру _**LsaCfgFlags**_ у _**HKLM\System\CurrentControlSet\Control\LSA**_. Значення "**1**" означає активацію з **UEFI lock**, "**2**" — активацію без блокування, а "**0**" означає, що функцію не ввімкнено. Ця перевірка реєстру є надійним індикатором, але не є єдиним кроком для ввімкнення Credential Guard. Докладні інструкції та PowerShell-скрипт для ввімкнення цієї функції доступні онлайн.
+Щоб перевірити, чи активовано **Credential Guard**, можна перевірити розділ реєстру _**LsaCfgFlags**_ у _**HKLM\System\CurrentControlSet\Control\LSA**_ . Значення «**1**» означає, що функцію активовано із **блокуванням UEFI**, «**2**» — без блокування, а «**0**» означає, що її не ввімкнено. Ця перевірка реєстру є вагомою ознакою, але сама по собі не вмикає Credential Guard. В Інтернеті доступні докладні інструкції та сценарій PowerShell для ввімкнення цієї функції.
+
 ```bash
 reg query HKLM\System\CurrentControlSet\Control\LSA /v LsaCfgFlags
 ```
-Для повного розуміння та отримання інструкцій щодо ввімкнення **Credential Guard** у Windows 10 і його автоматичної активації у сумісних системах **Windows 11 Enterprise і Education (версія 22H2)** відвідайте [документацію Microsoft](https://docs.microsoft.com/en-us/windows/security/identity-protection/credential-guard/credential-guard-manage).<sup>[[9]](#references)</sup>
 
-Докладніша інформація про реалізацію власних SSP для захоплення облікових даних наведена у [цьому посібнику](../active-directory-methodology/custom-ssp.md).
+Щоб дізнатися більше та отримати інструкції з увімкнення **Credential Guard** у Windows 10 і його автоматичної активації на сумісних системах **Windows 11 Enterprise та Education (версія 22H2)**, відвідайте [документацію Microsoft](https://docs.microsoft.com/en-us/windows/security/identity-protection/credential-guard/credential-guard-manage).<sup>[[9]](#references)</sup>
 
-## Режим RestrictedAdmin для RDP
+Докладніші відомості про використання власних SSP для перехоплення облікових даних наведено в [цьому посібнику](../active-directory-methodology/custom-ssp.md).
 
-**Windows 8.1 і Windows Server 2012 R2** представили кілька нових функцій безпеки, зокрема _**режим Restricted Admin для RDP**_. Цей режим розроблено для підвищення безпеки шляхом зменшення ризиків, пов’язаних з атаками [**pass the hash**](https://blog.ahasayen.com/pass-the-hash/).
+## <span class="translation-source-anchor" id="rdp-restrictedadmin-mode"></span>Режим RDP RestrictedAdmin
 
-Традиційно під час підключення до віддаленого комп’ютера через RDP ваші облікові дані зберігаються на цільовій машині. Це створює значний ризик для безпеки, особливо під час використання облікових записів із підвищеними привілеями. Однак із появою _**режиму Restricted Admin**_ цей ризик суттєво зменшується.
+У **Windows 8.1 і Windows Server 2012 R2** з’явилося кілька нових функцій безпеки, зокрема _**режим Restricted Admin для RDP**_. Цей режим розроблено для підвищення безпеки шляхом зниження ризиків, пов’язаних з атаками [**передавання хешу**](https://blog.ahasayen.com/pass-the-hash/).
 
-Під час встановлення RDP-з’єднання за допомогою команди **mstsc.exe /RestrictedAdmin** автентифікація на віддаленому комп’ютері виконується без збереження ваших облікових даних на ньому. Такий підхід гарантує, що в разі зараження malware або отримання зловмисником доступу до віддаленого сервера ваші облікові дані не буде скомпрометовано, оскільки вони не зберігаються на сервері.
+Зазвичай під час підключення до віддаленого комп’ютера через RDP ваші облікові дані зберігаються на цільовому комп’ютері. Це створює значний ризик для безпеки, особливо під час використання облікових записів із підвищеними привілеями. Однак із появою _**режиму Restricted Admin**_ цей ризик суттєво зменшився.
 
-Важливо зазначити, що в **режимі Restricted Admin** спроби доступу до мережевих ресурсів із сеансу RDP не використовуватимуть ваші особисті облікові дані; натомість використовуватиметься **ідентичність машини**.
+Якщо встановити RDP-з’єднання за допомогою команди **mstsc.exe /RestrictedAdmin**, автентифікація на віддаленому комп’ютері відбувається без збереження на ньому ваших облікових даних. Цей підхід гарантує, що в разі зараження шкідливим програмним забезпеченням або отримання зловмисником доступу до віддаленого сервера ваші облікові дані не буде скомпрометовано, оскільки вони не зберігаються на сервері.
 
-Ця функція є важливим кроком уперед у захисті підключень до віддаленого робочого стола та конфіденційної інформації від розкриття в разі порушення безпеки.
+Важливо зазначити, що в **режимі обмеженого адміністрування** спроби отримати доступ до мережевих ресурсів із сеансу RDP не використовуватимуть ваші особисті облікові дані; натомість використовуватиметься **ідентичність комп’ютера** .
 
-![Діаграма оперативної пам’яті Windows у контексті вилучення облікових даних](../../images/RAM.png)
+Ця функція є значним кроком уперед у захисті підключень до віддаленого робочого стола та запобіганні розголошенню конфіденційної інформації в разі порушення безпеки.
 
-Докладнішу інформацію див. у [цьому ресурсі](https://blog.ahasayen.com/restricted-admin-mode-for-rdp/).<sup>[[6]](#references)</sup>
+![Схема оперативної пам’яті Windows у контексті вилучення облікових даних](../../images/RAM.png)
 
-## Кешовані облікові дані
+Докладнішу інформацію дивіться в [цьому ресурсі](https://blog.ahasayen.com/restricted-admin-mode-for-rdp/).<sup>[[6]](#references)</sup>
 
-Windows захищає **облікові дані домену** за допомогою **Local Security Authority (LSA)**, підтримуючи процеси входу за допомогою протоколів безпеки, таких як **Kerberos** і **NTLM**. Важливою функцією Windows є можливість кешувати **останні десять входів до домену**, щоб користувачі й надалі могли отримувати доступ до своїх комп’ютерів, навіть якщо **контролер домену перебуває офлайн** — це особливо корисно для користувачів ноутбуків, які часто перебувають поза мережею своєї компанії.
+## <span class="translation-source-anchor" id="cached-credentials"></span>Кешовані облікові дані
 
-Кількість кешованих входів можна налаштувати за допомогою певного **розділу реєстру або групової політики**. Для перегляду або зміни цього параметра використовується така команда:
+Windows захищає **облікові дані домену** за допомогою **локальної служби безпеки (LSA)**, що підтримує процеси входу за допомогою протоколів безпеки, таких як **Kerberos** і **NTLM**. Однією з ключових функцій Windows є можливість кешувати **останні десять входів у домен** , щоб користувачі й надалі могли отримувати доступ до своїх комп’ютерів, навіть якщо **контролер домену недоступний** — це особливо корисно для користувачів ноутбуків, які часто перебувають поза мережею своєї компанії.
+
+Кількість кешованих входів можна змінити за допомогою спеціального **розділу реєстру або групової політики**. Щоб переглянути або змінити цей параметр, використовують таку команду:
+
 ```bash
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\MICROSOFT\WINDOWS NT\CURRENTVERSION\WINLOGON" /v CACHEDLOGONSCOUNT
 ```
-Доступ до цих кешованих облікових даних суворо контролюється: лише обліковий запис **SYSTEM** має необхідні дозволи для їх перегляду. Адміністратори, яким потрібен доступ до цієї інформації, повинні виконувати його з привілеями користувача SYSTEM. Облікові дані зберігаються в: `HKEY_LOCAL_MACHINE\SECURITY\Cache`
 
-**Mimikatz** можна застосувати для вилучення цих кешованих облікових даних за допомогою команди `lsadump::cache`.
+Доступ до цих кешованих облікових даних суворо контролюється: лише обліковий запис **SYSTEM** має необхідні дозволи для їх перегляду. Адміністратори, яким потрібно отримати доступ до цієї інформації, мають робити це з привілеями користувача SYSTEM. Облікові дані зберігаються тут: `HKEY_LOCAL_MACHINE\SECURITY\Cache`
 
-Докладнішу інформацію містить оригінальне [джерело](http://juggernaut.wikidot.com/cached-credentials).<sup>[[7]](#references)</sup>
+Для вилучення цих кешованих облікових даних можна скористатися **Mimikatz** за допомогою команди `lsadump::cache`.
 
-## Protected Users
+Докладнішу інформацію наведено в оригінальному [джерелі](http://juggernaut.wikidot.com/cached-credentials).<sup>[[7]](#references)</sup>
 
-Членство в **Protected Users group** забезпечує кілька механізмів підвищення безпеки для користувачів, гарантуючи вищий рівень захисту від крадіжки та неправомірного використання облікових даних:
+## <span class="translation-source-anchor" id="protected-users"></span>Захищені користувачі
 
-- **Credential Delegation (CredSSP)**: Навіть якщо параметр Group Policy **Allow delegating default credentials** увімкнено, облікові дані Protected Users у відкритому тексті не кешуватимуться.
-- **Windows Digest**: Починаючи з **Windows 8.1 та Windows Server 2012 R2**, система не кешуватиме облікові дані Protected Users у відкритому тексті незалежно від стану Windows Digest.
-- **NTLM**: Система не кешуватиме облікові дані Protected Users у відкритому тексті або односторонні функції NT (NTOWF).
-- **Kerberos**: Для Protected Users автентифікація Kerberos не генеруватиме ключі **DES** або **RC4**, а також не кешуватиме облікові дані у відкритому тексті чи довгострокові ключі після початкового отримання Ticket-Granting Ticket (TGT).
-- **Offline Sign-In**: Для Protected Users під час входу або розблокування не створюватиметься кешований verifier, тому offline sign-in для цих облікових записів не підтримується.
+Членство в **групі «Захищені користувачі»** забезпечує користувачам низку вдосконалених засобів безпеки та вищий рівень захисту від викрадення й неправомірного використання облікових даних:
 
-Ці засоби захисту активуються щойно користувач, який є членом **Protected Users group**, входить до пристрою. Це гарантує застосування важливих заходів безпеки для захисту від різних методів компрометації облікових даних.
+- **Делегування облікових даних (CredSSP)**: навіть якщо параметр групової політики **Дозволити делегування облікових даних за замовчуванням** увімкнено, облікові дані користувачів із групи «Захищені користувачі» у вигляді звичайного тексту не кешуватимуться.
+- **Windows Digest**: починаючи з **Windows 8.1 і Windows Server 2012 R2**, система не кешуватиме облікові дані користувачів із групи «Захищені користувачі» у вигляді звичайного тексту незалежно від стану Windows Digest.
+- **NTLM**: система не кешуватиме облікові дані користувачів із групи «Захищені користувачі» у вигляді звичайного тексту або односторонні функції NT (NTOWF).
+- **Kerberos**: для користувачів із групи «Захищені користувачі» автентифікація Kerberos не генеруватиме ключі **DES** або **RC4** і не кешуватиме облікові дані у вигляді звичайного тексту чи довгострокові ключі після початкового отримання квитка на отримання квитків (TGT).
+- **Автономний вхід**: для користувачів із групи «Захищені користувачі» під час входу або розблокування не створюватиметься кешований верифікатор, а отже, для цих облікових записів автономний вхід не підтримується.
+
+Ці засоби захисту активуються, щойно користувач, який входить до **групи «Захищені користувачі»**, входить на пристрій. Це гарантує застосування критично важливих заходів безпеки для захисту від різних способів компрометації облікових даних.
 
 Докладнішу інформацію дивіться в офіційній [документації](https://docs.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group).<sup>[[10]](#references)</sup>
 
-**Таблиця з** [**документації**](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory)**.**<sup>[[11]](#references)</sup>
+**Таблиця з** [**документації**](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory).<sup>[[11]](#references)</sup>
 
-| Windows Server 2003 RTM | Windows Server 2003 SP1+ | <p>Windows Server 2012,<br>Windows Server 2008 R2,<br>Windows Server 2008</p> | Windows Server 2016          |
+| Windows Server 2003, випуск RTM | Сервер Windows 2003 SP1+ | `Windows Server 2012`<br>`Windows Server 2008 R2`<br>`Windows Server 2008` | Windows Server 2016          |
 | ----------------------- | ------------------------ | ----------------------------------------------------------------------------- | ---------------------------- |
-| Account Operators       | Account Operators        | Account Operators                                                             | Account Operators            |
-| Administrator           | Administrator            | Administrator                                                                 | Administrator                |
-| Administrators          | Administrators           | Administrators                                                                | Administrators               |
-| Backup Operators        | Backup Operators         | Backup Operators                                                              | Backup Operators             |
-| Cert Publishers         |                          |                                                                               |                              |
-| Domain Admins           | Domain Admins            | Domain Admins                                                                 | Domain Admins                |
-| Domain Controllers      | Domain Controllers       | Domain Controllers                                                            | Domain Controllers           |
-| Enterprise Admins       | Enterprise Admins        | Enterprise Admins                                                             | Enterprise Admins            |
-|                         |                          |                                                                               | Enterprise Key Admins        |
-|                         |                          |                                                                               | Key Admins                   |
+| Оператори облікових записів       | Оператори облікових записів        | Оператори облікових записів                                                             | Оператори облікових записів            |
+| Адміністратор           | Адміністратор            | Адміністратор                                                                 | Адміністратор                |
+| Адміністратори          | Адміністратори           | Адміністратори                                                                | Адміністратори               |
+| Оператори архівації        | Оператори архівації         | Оператори архівації                                                              | Оператори архівації             |
+| Видавці сертифікатів         |                          |                                                                               |                              |
+| Адміністратори домену           | Адміністратори домену            | Адміністратори домену                                                                 | Адміністратори домену                |
+| Контролери домену      | Контролери домену       | Контролери домену                                                            | Контролери домену           |
+| Адміністратори підприємства       | Адміністратори підприємства        | Адміністратори підприємства                                                             | Адміністратори підприємства            |
+|                         |                          |                                                                               | Адміністратори ключів підприємства        |
+|                         |                          |                                                                               | Адміністратори ключів                   |
 | Krbtgt                  | Krbtgt                   | Krbtgt                                                                        | Krbtgt                       |
-| Print Operators         | Print Operators          | Print Operators                                                               | Print Operators              |
-|                         |                          | Read-only Domain Controllers                                                  | Read-only Domain Controllers |
-| Replicator              | Replicator               | Replicator                                                                    | Replicator                   |
-| Schema Admins           | Schema Admins            | Schema Admins                                                                 | Schema Admins                |
-| Server Operators        | Server Operators         | Server Operators                                                              | Server Operators             |
+| Оператори друку         | Оператори друку          | Оператори друку                                                               | Оператори друку              |
+|                         |                          | Контролери домену лише для читання                                                  | Контролери домену лише для читання |
+| Реплікатор              | Реплікатор               | Реплікатор                                                                    | Реплікатор                   |
+| Адміністратори схеми           | Адміністратори схеми            | Адміністратори схеми                                                                 | Адміністратори схеми                |
+| Оператори серверів        | Оператори серверів         | Оператори серверів                                                              | Оператори серверів             |
 
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
-- [1] [CreateProcessAsPPL – мінімальний запуск процесу PPL](https://github.com/2x7EQ13/CreateProcessAsPPL)
+- [1] [Запуск мінімального процесу PPL за допомогою CreateProcessAsPPL](https://github.com/2x7EQ13/CreateProcessAsPPL)
 - [2] [Структура STARTUPINFOEX (Win32 API)](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-startupinfoexw)
-- [3] [InitializeProcThreadAttributeList (Win32 API)](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-initializeprocthreadattributelist)
-- [4] [UpdateProcThreadAttribute (Win32 API)](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-updateprocthreadattribute)
-- [5] [LSASS RunAsPPL – передумови та внутрішня реалізація](https://itm4n.github.io/lsass-runasppl/)
-- [6] [Restricted Admin Mode для RDP](https://blog.ahasayen.com/restricted-admin-mode-for-rdp/)
-- [7] [Кешовані облікові дані - Juggernaut AppSec Wiki](http://juggernaut.wikidot.com/cached-credentials)
+- [3] [Ініціалізувати список атрибутів процесу та потоку (Win32 API)](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-initializeprocthreadattributelist)
+- [4] [Оновити атрибут процесу та потоку (Win32 API)](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-updateprocthreadattribute)
+- [5] [LSASS RunAsPPL — передумови та внутрішня будова](https://itm4n.github.io/lsass-runasppl/)
+- [6] [Режим Restricted Admin для RDP](https://blog.ahasayen.com/restricted-admin-mode-for-rdp/)
+- [7] [Кешовані облікові дані — вікі Juggernaut AppSec](http://juggernaut.wikidot.com/cached-credentials)
 - [8] [Автентифікація WDigest (Microsoft TechNet)](<https://technet.microsoft.com/pt-pt/library/cc778868(v=ws.10).aspx?f=255&MSPPError=-2147217396>)
 - [9] [Керування Windows Defender Credential Guard (Microsoft Learn)](https://docs.microsoft.com/en-us/windows/security/identity-protection/credential-guard/credential-guard-manage)
 - [10] [Група безпеки Protected Users (Microsoft Learn)](https://docs.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group)
-- [11] [Додаток C: Protected Accounts і Groups в Active Directory (Microsoft Learn)](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory)
+- [11] [Додаток C: захищені облікові записи та групи в Active Directory (Microsoft Learn)](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory)
 
 {{#include ../../banners/hacktricks-training.md}}
