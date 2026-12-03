@@ -103,6 +103,7 @@
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-post-association-and-client-isolation-attacks.md": "3ca13dbec94e023d0837fee61de57551c9e77d19",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-privacy-tracking-and-side-channels.md": "235f205634c720495a78c9f50f1c9c6e5d434e52",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-reconnaissance-and-wardriving.md": "7519e0f1209f0fef38ead9062c65ff5131636eae",
+    "src/generic-methodologies-and-resources/pentesting-wifi/wpa-enterprise-8021x.md": "b19326dcd86c35281e29b6f47382fffd60151e78",
     "src/generic-methodologies-and-resources/pentesting-wifi/wpa-tkip.md": "06ffc62ac982cb9cbee6491b5fdf5633ea5bf267",
     "src/generic-methodologies-and-resources/pentesting-wifi/wpa3-personal-sae.md": "e3fbba760c540b750d4c9f3b916c14d773599cf1",
     "src/generic-methodologies-and-resources/pentesting-wifi/wps.md": "01664a1aa83d7131a724bdbbf97ace6600481d2c",
