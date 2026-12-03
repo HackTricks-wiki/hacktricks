@@ -39,7 +39,7 @@
     "src/SUMMARY.md": "d5ba580646889c6f86c66cfcd1e0c1838922f5ca",
     "src/banners/hacktricks-training.md": "7f4e86b0656ffc5dfee1a244ac3654f4908f233e",
     "src/binary-exploitation/arbitrary-write-2-exec/README.md": "70754b3ed8e5249300a39527f863534cad8713d7",
-    "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-__malloc_hook.md": "8ccbde8102aacca2294bb36e8712ea45ae54d57e",
+    "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-__malloc_hook.md": "189b305df5d2c83fd97d4e97555810afd4313df0",
     "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-__printf_arginfo_table.md": "d0699b689242e2bb095539d09f8a22432c3b383a",
     "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-got-plt.md": "0c9c2de9b9d7d97f2be82eac93148efe80b0354b",
     "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-sips-icc-profile.md": "b73761840da7b66fd299b016127e5da1c239ea5f",
