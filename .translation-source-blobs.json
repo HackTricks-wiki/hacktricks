@@ -49,6 +49,7 @@
     "src/binary-exploitation/libc-heap/house-of-force.md": "dc0e77682b1cd055f692a8695049b6d978f2b9ba",
     "src/binary-exploitation/libc-heap/house-of-lore.md": "a4b0abc23dcb59b165fd3a15ce8b7f373c3f3911",
     "src/binary-exploitation/libc-heap/large-bin-attack.md": "0ec574ab07b3199b55eb879b7d917cb85e6c18ef",
+    "src/binary-exploitation/libc-heap/unlink-attack.md": "80deecc85ef8132f9bb5c9da302ad6256ad6b61b",
     "src/binary-exploitation/linux-kernel-exploitation/af-alg-concurrent-writer-scatterlist-oob.md": "af458f0240719da06b373545102c8ef4ee60905d",
     "src/binary-exploitation/linux-kernel-exploitation/af-unix-msg-oob-uaf-skb-primitives.md": "4302b80738982598e2c25900dd6206c11b23b023",
     "src/binary-exploitation/linux-kernel-exploitation/android-binder-ipc-internals-kernel-vulnerability-research.md": "ed9e6ef53014dff41098ca3883526caf85c8a5f2",
