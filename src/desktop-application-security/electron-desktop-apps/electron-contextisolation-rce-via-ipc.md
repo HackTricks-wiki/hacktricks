@@ -1,21 +1,21 @@
-# Electron contextIsolation üzerinden RCE via IPC
+# <span class="translation-source-anchor" id="electron-contextisolation-rce-via-ipc"></span>IPC üzerinden Electron contextIsolation RCE
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Context isolation, güvenli olmayan bir preload bridge'ini güvenli hâle getirmez. Bir preload, renderer içeriğine ayrıcalıklı IPC erişimi sunuyorsa XSS veya ele geçirilmiş bir renderer bu bridge'i çağırabilir; RCE, ilgili main-process handler'ının doğrulamasına ve sunduğu yeteneklere bağlıdır. Electron, her işlem için tek ve dar kapsamlı bir method sunulmasını, IPC sender'larının doğrulanmasını ve ham IPC primitive'lerinin asla sunulmamasını önerir.<sup>[[3]](#references)[[4]](#references)</sup>
+Bağlam yalıtımı, güvenli olmayan bir preload köprüsünü güvenli hâle getirmez. Bir preload, renderer içeriğine ayrıcalıklı IPC erişimi sunuyorsa XSS veya ele geçirilmiş bir renderer bu köprüyü çağırabilir; RCE riski, ilgili ana süreç işleyicisinin doğrulama ve yeteneklerine bağlıdır. Electron, her işlem için dar kapsamlı tek bir yöntem sunulmasını, IPC gönderenlerinin doğrulanmasını ve ham IPC ilkelerinin hiçbir zaman dışarı açılmamasını önerir.<sup>[[3]](#references)[[4]](#references)</sup>
 
-**Bu örneklerin çoğu buradan alınmıştır:** [**https://www.youtube.com/watch?v=xILfQGkLXQo**](https://www.youtube.com/watch?v=xILfQGkLXQo). Daha fazla bilgi için videoyu izleyin.<sup>[[1]](#references)</sup>
+**Bu örneklerin çoğu buradan alınmıştır** [**https://www.youtube.com/watch?v=xILfQGkLXQo**](https://www.youtube.com/watch?v=xILfQGkLXQo). Daha fazla bilgi için videoyu izleyin.<sup>[[1]](#references)</sup>
 
-## Example 0
+## <span class="translation-source-anchor" id="example-0"></span>Örnek 0
 
-[https://speakerdeck.com/masatokinugawa/how-i-hacked-microsoft-teams-and-got-150000-dollars-in-pwn2own?slide=21](https://speakerdeck.com/masatokinugawa/how-i-hacked-microsoft-teams-and-got-150000-dollars-in-pwn2own) adresindeki örnek (slaytlarda MS Teams'in XSS'ten RCE'ye nasıl kötüye kullanıldığının tam örneği var; bu yalnızca çok temel bir örnek):<sup>[[2]](#references)</sup>
+Örnek: [https://speakerdeck.com/masatokinugawa/how-i-hacked-microsoft-teams-and-got-150000-dollars-in-pwn2own?slide=21](https://speakerdeck.com/masatokinugawa/how-i-hacked-microsoft-teams-and-got-150000-dollars-in-pwn2own?slide=21) (Bu slaytlarda MS Teams'in XSS'ten RCE'ye nasıl geçiş yaptığına dair örneğin tamamını bulabilirsiniz; bu yalnızca çok temel bir örnektir):<sup>[[2]](#references)</sup>
 
 <figure><img src="../../images/image (9) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
 
-## Example 1
+## <span class="translation-source-anchor" id="example-1"></span>Örnek 1
 
-`main.js` dosyasının `getUpdate` olayını nasıl dinlediğini ve iletilen **herhangi bir URL'yi indirip çalıştırdığını** inceleyin.\
-`preload.js` dosyasının main'den gelen **herhangi bir IPC** olayını nasıl sunduğuna da bakın.
+`main.js` dosyasının `getUpdate` olayını nasıl dinlediğine ve iletilen herhangi bir URL'yi **indirip çalıştırdığına** bakın.\
+`preload.js` dosyasının ana süreçten gelen tüm IPC olaylarını nasıl **dışarı açtığına** da bakın.
 
 ```javascript
 // Part of code of main.js
@@ -79,9 +79,9 @@ Exploit:
 </script>
 ```
 
-## Örnek 2
+## <span class="translation-source-anchor" id="example-2"></span>Örnek 2
 
-Preload, scheme ve hedef doğrulaması olmadan `shell.openExternal` işlevini dışarı açarsa, renderer tarafından kontrol edilen girdi kayıtlı harici işleyicileri başlatabilir. Bunun kod yürütmeye dönüşüp dönüşmeyeceği platforma, yüklü işleyicilere, scheme'e ve Electron sürümüne bağlıdır; bunu beklenen `https:` hedeflerinin açık bir allowlist'iyle sınırlandırın.<sup>[[3]](#references)</sup>
+Preload, şema ve hedef doğrulaması yapmadan `shell.openExternal` metodunu dışarı açarsa renderer tarafından kontrol edilen girdiler, kayıtlı harici işleyicileri başlatabilir. Bunun kod yürütülmesine yol açıp açmayacağı platforma, yüklü işleyicilere, şemaya ve Electron sürümüne bağlıdır; bunu, beklenen `https:` hedeflerinin açık bir izin listesiyle sınırlandırın.<sup>[[3]](#references)</sup>
 
 ```javascript
 // Part of preload.js code
@@ -90,9 +90,9 @@ window.electronOpenInBrowser = (url) => {
 }
 ```
 
-## Örnek 3
+## <span class="translation-source-anchor" id="example-3"></span>Örnek 3
 
-Preload, ana süreçle kısıtlamasız iletişime izin veriyorsa bir XSS, rastgele kanal adları ve veriler gönderebilir. Etki, kayıtlı IPC işleyicilerine ve yetkilendirme kontrollerine bağlıdır.
+Preload, ana süreçle sınırsız iletişim kurulmasına izin veriyorsa bir XSS, rastgele kanal adları ve veriler gönderebilir. Etki, kayıtlı IPC işleyicilerine ve bunların yetkilendirme kontrollerine bağlıdır.
 
 ```javascript
 window.electronListen = (event, cb) => {

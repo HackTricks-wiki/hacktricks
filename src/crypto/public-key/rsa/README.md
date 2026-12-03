@@ -1,85 +1,85 @@
-# RSA Saldırıları
+# <span class="translation-source-anchor" id="rsa-attacks"></span>RSA Saldırıları
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Hızlı ön değerlendirme
+## <span class="translation-source-anchor" id="fast-triage"></span>Hızlı ön değerlendirme
 
-Şunları toplayın:
+Collect:
 
-- `n`, `e`, `c` (ve varsa ek ciphertext'ler)
-- Mesajlar arasındaki ilişkiler (aynı plaintext mi? ortak modulus mu? yapılandırılmış plaintext mi?)
-- Varsa leak'ler (`p/q`'nun bir kısmı, `d`'nin bitleri, `dp/dq`, bilinen padding)
+- `n`, `e`, `c` (ve varsa ek şifreli metinler)
+- Mesajlar arasında herhangi bir ilişki var mı (aynı açık metin mi? ortak modül mü? yapısal açık metin mi?)
+- Herhangi bir sızıntı var mı (kısmi `p/q`, `d` bitleri, `dp/dq`, bilinen dolgu)
 
 Ardından şunları deneyin:
 
 - Çarpanlara ayırma kontrolü (Factordb / küçük sayılar için `sage: factor(n)`)
-- Düşük üs örüntüleri (`e=3`, broadcast)
-- Ortak modulus / tekrarlanan asal sayılar
-- Bir şey neredeyse biliniyorsa lattice yöntemleri (Coppersmith/LLL)
+- Düşük üs örüntüleri (`e=3`, yayın saldırısı)
+- Ortak modül / yinelenen asal sayılar
+- Bir şey neredeyse biliniyorsa kafes yöntemleri (Coppersmith/LLL)
 
-## Yaygın RSA saldırıları
+## <span class="translation-source-anchor" id="common-rsa-attacks"></span>Yaygın RSA saldırıları
 
-### Ortak modulus
+### <span class="translation-source-anchor" id="common-modulus"></span>Ortak modül
 
-İki ciphertext `c1, c2`, **aynı mesajı** farklı üslerle `e1, e2` (ve `gcd(e1,e2)=1`) kullanarak **aynı modulus** `n` altında şifreliyorsa, genişletilmiş Öklid algoritmasını kullanarak `m` değerini kurtarabilirsiniz:
+İki şifreli metin `c1, c2`, farklı üslerle `e1, e2` (ve `gcd(e1,e2)=1`) aynı **mesajı** aynı **modül** `n` altında şifreliyorsa, genişletilmiş Öklid algoritmasını kullanarak `m`'yi elde edebilirsiniz:
 
 `m = c1^a * c2^b mod n`; burada `a*e1 + b*e2 = 1`.
 
-Örnek adımlar:
+Örnek taslağı:
 
-1. `(a, b) = xgcd(e1, e2)` hesaplayarak `a*e1 + b*e2 = 1` koşulunu sağlayın
-2. `a < 0` ise `c1^a` ifadesini `inv(c1)^{-a} mod n` olarak yorumlayın (`b` için de aynı şekilde)
-3. Çarpın ve sonucu modulo `n` olacak şekilde indirgeyin
+1. `(a, b) = xgcd(e1, e2)` değerini hesaplayarak `a*e1 + b*e2 = 1` olduğunu bulun.
+2. `a < 0` `c1^a` ifadesini `inv(c1)^{-a} mod n` olarak yorumlayın (`b` için de aynı şekilde).
+3. Çarpın ve `n` modülüne göre indirgeme yapın.
 
-### Modulus'lar arasında ortak asal sayılar
+### <span class="translation-source-anchor" id="shared-primes-across-moduli"></span>Modüller arasında ortak asal sayılar
 
-Aynı challenge'dan birden fazla RSA modulus'u varsa, ortak asal sayı içerip içermediklerini kontrol edin:
+Aynı görevden birden fazla RSA modülünüz varsa, ortak bir asal sayı içerip içermediklerini kontrol edin:
 
-- `gcd(n1, n2) != 1` olması, anahtar üretiminde feci bir hataya işaret eder.
+- `gcd(n1, n2) != 1` olması, anahtar üretiminde yıkıcı bir hata olduğunu gösterir.
 
-Bu durum CTF'lerde sıklıkla "çok sayıda anahtarı hızlıca ürettik" veya "zayıf randomness" şeklinde karşımıza çıkar.
+Bu durum CTF'lerde sık sık "çok sayıda anahtarı hızla ürettik" veya "kötü rastgelelik" şeklinde karşınıza çıkar.
 
-### Seyrek / short-sleeve modulus'lar
+### <span class="translation-source-anchor" id="sparse--short-sleeve-moduli"></span>Seyrek / kısa kollu modüller
 
-Bazı bozuk büyük tamsayı üreteçleri, yapıyı doğrudan public modulus'a sızdırır: Her limb yalnızca küçük bir random alt alan içerir ve bitlerin geri kalanı `0` olur. Pratikte bu, genellikle `n` boyunca düzenli aralıklarla tekrarlanan sıfır blokları olarak görülür ve bu bloklar çoğu kez 32-bit veya 128-bit limb'lerle hizalanır.<sup>[[1]](#references)</sup>
+Bazı bozuk büyük tamsayı üreteçleri, yapıyı doğrudan açık modüle sızdırır: her limb yalnızca küçük bir rastgele alt alan içerir ve geri kalan bitler `0` olur. Uygulamada bu, `n` boyunca çoğunlukla 32 bitlik veya 128 bitlik limb sınırlarına hizalanmış **düzenli aralıklarla yer alan sıfır blokları** şeklinde görülür.<sup>[[1]](#references)</sup>
 
 Hızlı kontroller:
 
-- `n` değerini hex biçiminde döküp sabit aralıklarla yinelenen sıfır pencereleri arayın.
-- `n` değerini limb'lere (`2^32`, `2^64`, `2^128`) bölüp her limb'in olağandışı derecede küçük olup olmadığını inceleyin.
-- Zayıf host-key üretiminden şüpheleniyorsanız, **badkeys** gibi araçlarla public SSH/TLS anahtarlarını denetleyin.<sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
+- `n`'yi onaltılık biçimde dökün ve sabit aralıklarla tekrarlanan sıfır pencereleri arayın.
+- `n`'yi uzuvlar (`2^32`, `2^64`, `2^128`) olarak yeniden dilimleyin ve her uzvun olağandışı derecede küçük olup olmadığını inceleyin.
+- Zayıf ana makine anahtarı üretiminden şüpheleniyorsanız, **badkeys** gibi araçlarla genel SSH/TLS anahtarlarını denetleyin.<sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
 
-Bu, istatistiksel bir yanlılıktan daha ciddi bir durumdur: `p` ve `q` özel çarpanlarının ikisi de short-sleeve ise modulus'u **çarpanlarına ayırmak kolaylaşabilir**.<sup>[[1]](#references)</sup>
+Bu, istatistiksel bir yanlılıktan daha ciddidir: özel çarpanların ikisi de, `p` ve `q`, kısa kolluysa modülü **çarpanlarına ayırmak kolay** olabilir.<sup>[[1]](#references)</sup>
 
-### Yapılandırılmış RSA anahtarlarının polinom çarpanlarına ayrılması
+### <span class="translation-source-anchor" id="polynomial-factorization-of-structured-rsa-keys"></span>Yapılandırılmış RSA anahtarlarının polinom çarpanlarına ayrılması
 
-Şüphelenilen limb genişliği `w` için, modulus'u `B = 2^w` tabanında yazın:
+Şüphelenilen `w` uzuv genişliği için modülü `B = 2^w` tabanında yazın:
 
 - `n = Σ_i n_i B^i`
 - `f_n(x) = Σ_i n_i x^i`
 
-Değer yerine koyma çarpımsal olduğundan, `f_a(B) * f_c(B) = (f_a * f_c)(B)` olur. Çarpanların limb katsayıları da seyrekse:
+Değerleme çarpımsal olduğundan, `f_a(B) * f_c(B) = (f_a * f_c)(B)`. Çarpanların uzuv katsayıları da seyrekse:
 
 - `n = p*q`
 - `f_n(x) = f_p(x) * f_q(x)`
 
-Saldırı adımları:
+Saldırı taslağı:
 
-1. Limb genişliği `w` değerini tahmin edin.
-2. `2^w` tabanını kullanarak public modulus `n` değerini `f_n(x)` biçimine dönüştürün.
-3. `f_n(x)` polinomunu tamsayılar üzerinde çarpanlarına ayırın.
-4. Aday çarpanları `B = 2^w` değerinde hesaplayın.
+1. Uzuv genişliği `w`'yi tahmin edin.
+2. Genel modül `n`'yi, `2^w` tabanını kullanarak `f_n(x)`'e dönüştürün.
+3. `f_n(x)`'i tam sayılar üzerinde çarpanlarına ayırın.
+4. Aday çarpanları `B = 2^w` için yeniden değerlendirin.
 5. Hangi adayların çarpımının `n` olduğunu doğrulayın.
 
-Bu yöntem **normal RSA'yı kırmaz**. Yalnızca asal çarpanların kendileri çok küçük ve yüksek derecede yapılandırılmış limb katsayılarına sahip olduğunda işe yarar.<sup>[[1]](#references)</sup>
+Bu, **normal RSA'yı kırmaz**. Yalnızca asal çarpanların kendileri çok küçük, son derece yapılandırılmış uzuv katsayılarına sahip olduğunda işe yarar.<sup>[[1]](#references)</sup>
 
-### Kaymış limb sızıntısı
+### <span class="translation-source-anchor" id="shifted-limb-leakage"></span>Kaydırılmış uzuv sızıntısı
 
-Seyrek baytlar her zaman her limb'in alt ucunda hizalı olmaz. Doğrudan `2^w` tabanına dönüştürme büyük katsayılar veriyorsa, `2^i p` ve `2^j q` değerlerinin o limb tabanında seyrek hâle geldiği `i,j` kaydırmalarını arayın. Çarpım polinomu yine de public modulus'tan türetilebilir, çarpanlarına ayrılabilir ve özgün tamsayı çarpanları elde etmek üzere yeniden birleştirilebilir.<sup>[[1]](#references)</sup>
+Seyrek baytlar her zaman her uzvun alt ucuyla hizalı olmaz. Doğrudan `2^w` tabanına dönüştürme büyük katsayılar üretiyorsa, `2^i p` ve `2^j q`'nun bu uzuv tabanında seyrek hâle geldiği `i,j` kaydırmalarını arayın. Çarpım polinomu yine de genel modülden türetilebilir, çarpanlarına ayrılabilir ve özgün tam sayı çarpanları hâlinde yeniden birleştirilebilir.<sup>[[1]](#references)</sup>
 
-### Uygulama sorunu: byte-to-limb RNG hatası
+### <span class="translation-source-anchor" id="implementation-smell-byte-to-limb-rng-bug"></span>Uygulama kokusu: bayttan uzva RNG hatası
 
-Tehlikeli bir örüntü, **32-bit limb** sayısını hesaplayıp yalnızca o sayıda **byte** ayırmak ve bunları limb dizisine kopyalamaktır:
+Tehlikeli bir örüntü; **32 bitlik uzuvların** sayısını hesaplayıp yalnızca o kadar **bayt** ayırmak ve bunları uzuv dizisine kopyalamaktır:
 
 ```csharp
 int numLimbs = bits / 32;
@@ -89,83 +89,83 @@ Array.Copy(array, 0, bignumLimbs, 0, numLimbs);
 bignumLimbs[numLimbs - 1] |= 0x80000000;
 ```
 
-This, her 32-bit limb'e yalnızca **8 bit entropi** ve son limb'de zorunlu bir üst bit verir. Ortaya çıkan RSA asal sayıları, çoğu zaman yalnızca public key'den tanınabilir ve çarpanlarına ayrılabilir.<sup>[[1]](#references)</sup>
+Bu, her 32 bitlik uzva yalnızca **8 bit entropi** ve son uzuvda zorlanmış bir üst bit sağlar. Ortaya çıkan RSA asalları çoğu zaman yalnızca genel anahtardan tanınabilir ve çarpanlarına ayrılabilir.<sup>[[1]](#references)</sup>
 
-### İlgili DSA hata modu
+### <span class="translation-source-anchor" id="related-dsa-failure-mode"></span>İlgili DSA hata türü
 
-Aynı bozuk big-integer rutini DSA private exponent üretiminde yeniden kullanılırsa, public key `y = g^x`, `x` için **önemli ölçüde daralmış ve yapılandırılmış** bir arama alanı sızdırabilir. Limb kalıbı bilindiğinde, **baby-step giant-step** gibi discrete-log saldırıları public parametrelere karşı uygulanabilir hâle gelebilir.<sup>[[1]](#references)</sup>
+Aynı bozuk büyük tamsayı yordamı DSA özel üs üretiminde yeniden kullanılırsa, genel anahtar `y = g^x`, `x` için **çarpıcı biçimde küçültülmüş ve yapılandırılmış** bir arama uzayını açığa çıkarabilir. Uzuv kalıbı bilindiğinde, **baby-step giant-step** gibi ayrık logaritma saldırıları herkese açık parametrelere karşı uygulanabilir hâle gelebilir.<sup>[[1]](#references)</sup>
 
-### Håstad broadcast / düşük üs
+### <span class="translation-source-anchor" id="håstad-broadcast--low-exponent"></span>Håstad yayın saldırısı / düşük üs
 
-Aynı plaintext küçük `e` ile (genellikle `e=3`) birden fazla alıcıya ve uygun padding olmadan gönderilirse, CRT ve integer root kullanarak `m` değerini kurtarabilirsiniz.
+Aynı açık metin küçük `e` değeriyle (çoğunlukla `e=3`) birden fazla alıcıya gönderilir ve uygun dolgulama kullanılmazsa, CRT ve tam sayı köküyle `m` değerini kurtarabilirsiniz.
 
 Teknik koşul:
 
-Aynı mesajın pairwise-coprime moduli `n_i` altında şifrelenmiş `e` ciphertext'i varsa:
+Aynı mesajın, ikişer ikişer aralarında asal modüller `n_i` altında şifrelenmiş `e` şifreli metnine sahipseniz:
 
-- CRT kullanarak, `N = Π n_i` çarpımı üzerinde `M = m^e` değerini kurtarın
-- `m^e < N` ise `M` gerçek tam sayı kuvvetidir ve `m = integer_root(M, e)` olur
+- Çarpım `N = Π n_i` üzerinde `M = m^e` değerini kurtarmak için CRT'yi kullanın.
+- `m^e < N` ise, `M` gerçek tam sayı kuvvetidir ve `m = integer_root(M, e)`
 
-### Wiener saldırısı: küçük private exponent
+### <span class="translation-source-anchor" id="wiener-attack-small-private-exponent"></span>Wiener saldırısı: küçük özel üs
 
-`d` çok küçükse, continued fractions `e/n` üzerinden `d` değerini kurtarabilir.
+`d` çok küçükse, sürekli kesirler `e/n` değerinden onu kurtarabilir.
 
-### Textbook RSA tuzakları
+### <span class="translation-source-anchor" id="textbook-rsa-pitfalls"></span>Kitap RSA'sının tuzakları
 
 Şunları görürseniz:
 
-- OAEP/PSS yok, ham modular exponentiation
-- Deterministic encryption
+- OAEP/PSS yok, ham modüler üs alma
+- Deterministik şifreleme
 
-cebirsel saldırılar ve oracle abuse olasılığı çok daha yüksektir.
+cebirsel saldırılar ve oracle'ların kötüye kullanımı çok daha olası hâle gelir.
 
-### Araçlar
+### <span class="translation-source-anchor" id="tools"></span>Araçlar
 
 - RsaCtfTool: https://github.com/Ganapati/RsaCtfTool
-- SageMath (CRT, roots, CF): https://www.sagemath.org/
+- SageMath (CRT, kökler, CF): https://www.sagemath.org/
 
-## İlişkili mesaj kalıpları
+## <span class="translation-source-anchor" id="related-message-patterns"></span>İlişkili mesaj kalıpları
 
-Aynı modulus altında, mesajları cebirsel olarak ilişkili olan (ör. `m2 = a*m1 + b`) iki ciphertext görürseniz Franklin–Reiter gibi "related-message" saldırılarına bakın. Bunlar genellikle şunları gerektirir:
+Aynı modül altında, mesajları cebirsel olarak ilişkili (ör. `m2 = a*m1 + b`) iki şifreli metin görürseniz, Franklin–Reiter gibi "ilişkili mesaj" saldırılarını araştırın. Bunlar genellikle şunları gerektirir:
 
-- aynı modulus `n`
-- aynı exponent `e`
-- plaintext'ler arasındaki ilişkinin bilinmesi
+- aynı modül `n`
+- aynı üs `e`
+- açık metinler arasında bilinen ilişki
 
-Pratikte bu, genellikle Sage ile `n` modülünde polinomlar kurup GCD hesaplanarak çözülür.
+Pratikte bu işlem, çoğunlukla Sage ile `n` modunda polinomlar tanımlanıp EBOB hesaplanarak çözülür.
 
-## Lattices / Coppersmith
+## <span class="translation-source-anchor" id="lattices--coppersmith"></span>Kafesler / Coppersmith
 
-Kısmi bitler, yapılandırılmış plaintext veya bilinmeyeni küçük kılan yakın ilişkiler olduğunda bu yönteme başvurun.
+Bilinmeyen kısmın küçük olmasını sağlayan kısmi bitler, yapılandırılmış düz metinler veya yakın ilişkiler söz konusu olduğunda bu yönteme başvurun.
 
-Lattice yöntemleri (LLL/Coppersmith), kısmi bilgi olduğunda karşınıza çıkar:
+Kısmi bilgiye sahip olduğunuz her durumda kafes yöntemleri (LLL/Coppersmith) karşınıza çıkar:
 
-- Kısmen bilinen plaintext (bilinmeyen son kısmı olan yapılandırılmış mesaj)
-- Kısmen bilinen `p`/`q` (üst bitler sızdırılmış)
+- Kısmen bilinen düz metin (son kısmı bilinmeyen yapılandırılmış mesaj)
+- Kısmen bilinen `p`/`q` (yüksek bitler sızdırılmış)
 - İlişkili değerler arasındaki küçük bilinmeyen farklar
 
-### Neleri tanımalı
+### <span class="translation-source-anchor" id="what-to-recognize"></span>Neleri tanımak gerekir
 
-Challenge'larda sık görülen ipuçları:
+Meydan okumalardaki tipik ipuçları:
 
 - "p'nin üst/alt bitlerini sızdırdık"
-- "Flag şu şekilde gömülü: `m = bytes_to_long(b\"HTB{\" + unknown + b\"}\")`"
-- "RSA kullandık ama küçük bir random padding ile"
+- "Bayrak şu şekilde gömülü: `m = bytes_to_long(b\"HTB{\" + unknown + b\"}\")`"
+- "RSA kullandık ama küçük bir rastgele dolgu ekledik"
 
-### Araçlar
+### <span class="translation-source-anchor" id="tooling"></span>Araçlar
 
-Pratikte LLL için Sage ve ilgili örneğe özel bilinen bir template kullanırsınız.
+Uygulamada LLL için Sage'i ve ilgili örneğe uygun bilinen bir şablonu kullanırsınız.
 
 İyi başlangıç kaynakları:
 
-- Sage CTF crypto şablonları: https://github.com/defund/coppersmith
-- Survey tarzı bir kaynak: https://martinralbrecht.wordpress.com/2013/05/06/coppersmiths-method/
+- Sage CTF kriptografi şablonları: https://github.com/defund/coppersmith
+- Anket tarzı bir kaynak: https://martinralbrecht.wordpress.com/2013/05/06/coppersmiths-method/
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Trail of Bits - Polinomlarla "short-sleeve" RSA anahtarlarını çarpanlarına ayırma](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
+- [1] [Trail of Bits - Polinomlarla "kısa kollu" RSA anahtarlarının çarpanlara ayrılması](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)
-- [3] [badkeys standalone tool](https://github.com/badkeys/badkeys)
+- [3] [badkeys bağımsız aracı](https://github.com/badkeys/badkeys)
 
 {{#include ../../../banners/hacktricks-training.md}}
 

