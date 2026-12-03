@@ -2452,7 +2452,7 @@ DeleteFileW(L"C:\\Config.Msi::$INDEX_ALLOCATION");
 > Aunque estés llamando a una API para eliminar un *archivo* , esta **elimina la carpeta en sí**.
 
 ### <span class="translation-source-anchor" id="from-folder-contents-delete-to-system-eop"></span>De eliminar el contenido de una carpeta a una EoP de SYSTEM
-¿Qué pasa si tu primitiva no te permite eliminar archivos o carpetas arbitrarios, pero **sí permite eliminar el *contenido* de una carpeta controlada por un atacante**?
+¿Qué pasa si tu primitiva no te permite eliminar archivos o carpetas arbitrarios, pero **sí permite eliminar el contenido de una carpeta controlada por un atacante**?
 
 1. Paso 1: preparar una carpeta y un archivo señuelo
 - Crea: `C:\temp\folder1`
