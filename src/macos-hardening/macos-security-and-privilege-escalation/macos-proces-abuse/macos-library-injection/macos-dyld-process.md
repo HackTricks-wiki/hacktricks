@@ -1,61 +1,61 @@
-# macOS Dyld 进程
+# <span class="translation-source-anchor" id="macos-dyld-process"></span>macOS Dyld 进程
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## 基本信息
+## <span class="translation-source-anchor" id="basic-information"></span>基本信息
 
-Mach-o 二进制文件真正的**入口点**是动态链接器，由 `LC_LOAD_DYLINKER` 定义，通常是 `/usr/lib/dyld`。<sup>[[3]](#references)</sup>
+Mach-O 二进制文件真正的**入口点**是动态链接器，在 `LC_LOAD_DYLINKER` 中定义，通常是 `/usr/lib/dyld`。<sup>[[3]](#references)</sup>
 
-这个链接器需要找到所有可执行文件的库，将它们映射到内存中，并链接所有非惰性库。只有完成这个过程后，二进制文件的入口点才会执行。
+这个链接器需要定位所有可执行文件的库，将它们映射到内存中，并链接所有非延迟加载的库。只有完成这个过程后，才会执行二进制文件的入口点。
 
-当然，**`dyld`** 没有任何依赖项（它使用系统调用和 libSystem 代码片段）。
+当然，**`dyld`** 没有任何依赖项（它使用系统调用和 libSystem 的摘录）。
 
 > [!CAUTION]
-> 如果这个链接器包含漏洞，由于它会在执行任何二进制文件（甚至是高权限二进制文件）之前运行，因此就有可能**提升权限**。
+> 如果这个链接器存在任何漏洞，由于它会在任何二进制文件执行之前运行（甚至是在高权限二进制文件之前），就有可能**提升权限**。
 
-### 流程
+### <span class="translation-source-anchor" id="flow"></span>流程
 
-Dyld 由 **`dyldboostrap::start`** 加载，该函数还会加载**栈 canary** 等内容。这是因为该函数会通过其 **`apple`** 参数向量接收这些及其他**敏感** **值**。<sup>[[1]](#references)</sup>
+Dyld 由 **`dyldboostrap::start`** 加载，该函数也会加载诸如**栈金丝雀**之类的内容。这是因为该函数会在其 **`apple`** 参数向量中接收该值及其他**敏感** **值**。<sup>[[1]](#references)</sup>
 
-**`dyls::_main()`** 是 dyld 的入口点，它首先会运行 `configureProcessRestrictions()`，通常会限制本文所述的 **`DYLD_*`** 环境变量：<sup>[[2]](#references)</sup>
+**`dyls::_main()`** 是 dyld 的入口点，其首要任务是运行 `configureProcessRestrictions()`，该函数通常会限制以下说明中提到的 **`DYLD_*`** 环境变量：<sup>[[2]](#references)</sup>
 
 
 {{#ref}}
 ./
 {{#endref}}
 
-然后，它会映射 dyld 共享缓存，该缓存预先链接了所有重要的系统库；接着映射二进制文件依赖的库，并递归继续，直到加载所有必需的库。因此：
+接着，它会映射 dyld 共享缓存，该缓存预先链接了所有重要的系统库；然后映射二进制文件所依赖的库，并递归执行，直到加载完所有必需的库。因此：
 
-1. 开始加载通过 `DYLD_INSERT_LIBRARIES` 插入的库（如果允许）
-2. 然后加载共享缓存中的库
-3. 然后加载导入的库
-   1. 接着递归导入库
+1. 开始使用 `DYLD_INSERT_LIBRARIES` 加载插入的库（如果允许）
+2. 然后是共享缓存中的库
+3. 然后是导入的库
+   1. 然后继续递归导入库
 
-所有库加载完毕后，会运行这些库的**初始化函数**。这些函数通过 **`__attribute__((constructor))`** 编写，定义在 `LC_ROUTINES[_64]` 中（现已弃用），或通过指针定义在标记为 `S_MOD_INIT_FUNC_POINTERS` 的 section 中（通常是：**`__DATA.__MOD_INIT_FUNC`**）。
+全部加载完毕后，会运行这些库的**初始化函数**。这些函数通过 **`__attribute__((constructor))`** 编写，并定义在 `LC_ROUTINES[_64]` 中（现已弃用）；或者通过指针定义在标记为 `S_MOD_INIT_FUNC_POINTERS` 的节中（通常为：**`__DATA.__MOD_INIT_FUNC`**）。
 
-终止函数通过 **`__attribute__((destructor))`** 编写，位于标记为 `S_MOD_TERM_FUNC_POINTERS` 的 section 中（**`__DATA.__mod_term_func`**）。
+终止函数通过 **`__attribute__((destructor))`** 编写，位于标记为 `S_MOD_TERM_FUNC_POINTERS` 的节中（**`__DATA.__mod_term_func`**）。
 
-另请参阅：[Reflective Mach-O Loading](../reflective-mach-o-loading.md)。
+另请参阅：[反射式 Mach-O 加载](../reflective-mach-o-loading.md)。
 
-### Stubs
+### <span class="translation-source-anchor" id="stubs"></span>桩代码
 
-macOS 中的所有二进制文件都采用动态链接。因此，它们包含一些 stub section，帮助二进制文件在不同机器和上下文中跳转到正确的代码。二进制文件执行时，dyld 负责解析这些地址（至少是非惰性地址）。
+macOS 中的所有二进制文件都是动态链接的。因此，它们包含一些桩代码节，帮助二进制文件在不同机器和上下文中跳转到正确的代码。执行二进制文件时，需要由 dyld 这个“大脑”解析这些地址（至少是非延迟加载的地址）。
 
-二进制文件中的一些 stub section：
+二进制文件中的一些桩代码节：
 
-- **`__TEXT.__[auth_]stubs`**：来自 `__DATA` section 的指针
-- **`__TEXT.__stub_helper`**：调用动态链接的小段代码，其中包含要调用的函数信息
-- **`__DATA.__[auth_]got`**：全局偏移表（导入函数的地址；解析后绑定，加载时绑定，因为它标记了 `S_NON_LAZY_SYMBOL_POINTERS` 标志）
-- **`__DATA.__nl_symbol_ptr`**：非惰性符号指针（加载时绑定，因为它标记了 `S_NON_LAZY_SYMBOL_POINTERS` 标志）
+- **`__TEXT.__[auth_]stubs`**：指向 `__DATA` 节的指针
+- **`__TEXT.__stub_helper`**：调用动态链接的小段代码，其中包含要调用函数的信息
+- **`__DATA.__[auth_]got`**：全局偏移表（导入函数的地址；解析后绑定；由于标记了标志 `S_NON_LAZY_SYMBOL_POINTERS`，因此会在加载时绑定）
+- **`__DATA.__nl_symbol_ptr`**：非惰性符号指针（由于标记了标志 `S_NON_LAZY_SYMBOL_POINTERS`，因此会在加载时绑定）
 - **`__DATA.__la_symbol_ptr`**：惰性符号指针（首次访问时绑定）
 
 > [!WARNING]
-> 注意，带有前缀“auth\_”的指针使用进程内加密密钥进行保护（PAC）。此外，可以使用 arm64 指令 `BLRA[A/B]` 在跟随指针前对其进行验证。也可以使用 RETA\[A/B]，而不是 RET 地址。\
-> 实际上，**`__TEXT.__auth_stubs`** 中的代码会使用 **`braa`** 而不是 **`bl`** 来调用所请求的函数，以验证指针。
+> 请注意，带有前缀“auth\_”的指针使用同一个进程内加密密钥进行保护（PAC）。此外，可以使用 arm64 指令 `BLRA[A/B]` 在跟随指针之前验证它。而且，可以使用 RETA\[A/B]代替 RET 地址。\
+> 实际上， **`__TEXT.__auth_stubs`** 中的代码会使用 **`braa`** 而不是 **`bl`** 来调用目标函数，以验证指针。
 >
-> 另请注意，当前版本的 dyld 会将**所有内容都作为非惰性内容加载**。
+> 另请注意，当前版本的 dyld 会将**所有内容都作为非惰性加载**。
 
-### 查找惰性符号
+### <span class="translation-source-anchor" id="finding-lazy-symbols"></span>查找惰性符号
 
 ```c
 //gcc load.c -o load
@@ -66,7 +66,7 @@ int main (int argc, char **argv, char **envp, char **apple)
 }
 ```
 
-有趣的反汇编部分：
+有趣的反汇编片段：
 
 ```armasm
 ; objdump -d ./load
@@ -75,7 +75,7 @@ int main (int argc, char **argv, char **envp, char **apple)
 100003f84: 94000005    	bl	0x100003f98 <_printf+0x100003f98>
 ```
 
-可以看到，跳转到调用 printf 的位置将进入 **`__TEXT.__stubs`**：
+可以看到，调用 printf 的跳转会进入 **`__TEXT.__stubs`**：
 
 ```bash
 objdump --section-headers ./load
@@ -91,7 +91,7 @@ Idx Name          Size     VMA              Type
   4 __got         00000008 0000000100004000 DATA
 ```
 
-在 **`__stubs`** 区段的反汇编中：
+在 **`__stubs`** 段的反汇编中：
 
 ```bash
 objdump -d --section=__stubs ./load
@@ -106,21 +106,21 @@ Disassembly of section __TEXT,__stubs:
 100003fa0: d61f0200    	br	x16
 ```
 
-你可以看到，我们正在**跳转到 GOT 的地址**。在本例中，该地址以非延迟方式解析，其中包含 `printf` 函数的地址。
+可以看到，我们**跳转到 GOT 的地址**；在此例中，它已被解析为非惰性，并会包含 printf 函数的地址。
 
-在其他情况下，它可能不会直接跳转到 GOT，而是跳转到 **`__DATA.__la_symbol_ptr`**，该位置会加载一个值，表示它尝试加载的函数；然后跳转到 **`__TEXT.__stub_helper`**，再由它跳转到 **`__DATA.__nl_symbol_ptr`**。后者包含 **`dyld_stub_binder`** 的地址，而它接收函数编号和一个地址作为参数。\
-binder 会解析符号并更新其 **`__DATA.__la_symbol_ptr`** 槽位。之后的调用中，stub 会使用这个已解析的指针；它不会被重写到 `__TEXT.__stub_helper` 中。<sup>[[5]](#references)</sup>
+在其他情况下，它可能不会直接跳转到 GOT，而是跳转到 **`__DATA.__la_symbol_ptr`**，后者会加载一个表示待加载函数的值， 然后跳转到 **`__TEXT.__stub_helper`**，它会跳转到 **`__DATA.__nl_symbol_ptr`**；其中包含 **`dyld_stub_binder`** 的地址。该函数以函数编号和一个地址作为参数。\
+绑定器会解析该符号，并更新其 **`__DATA.__la_symbol_ptr`** 槽位。之后的调用中，存根会使用这个已解析的指针；`__TEXT.__stub_helper` 不会被重写。<sup>[[5]](#references)</sup>
 
 > [!TIP]
-> 不过请注意，当前版本的 dyld 会将所有内容都以非延迟方式加载。
+> 不过请注意，当前版本的 dyld 会将所有内容都作为非惰性加载。
 
-#### Dyld opcodes
+#### <span class="translation-source-anchor" id="dyld-opcodes"></span>Dyld 操作码
 
-最后，**`dyld_stub_binder`** 需要找到指定的函数，并将其写入正确的地址，以免再次查找。为此，它会使用 dyld 中的 opcodes（一种有限状态机）。
+最后，**`dyld_stub_binder`** 需要找到指定函数，并将其写入正确的地址，以免再次查找。为此，它会使用 dyld 中的操作码（有限状态机）。
 
-## apple\[] argument vector
+## <span class="translation-source-anchor" id="apple-argument-vector"></span>apple\[] 参数向量
 
-在 macOS 中，主函数实际接收 4 个参数，而不是 3 个。第四个参数称为 apple，每个条目的格式都是 `key=value`。例如：
+在 macOS 中，主函数实际接收 4 个参数，而不是 3 个。第四个参数称为 apple，其每个条目的格式为 `key=value`。例如：
 
 ```c
 // gcc apple.c -o apple
@@ -132,7 +132,7 @@ int main (int argc, char **argv, char **envp, char **apple)
 }
 ```
 
-结果：
+Result:
 
 ```
 0: executable_path=./a
@@ -150,9 +150,9 @@ int main (int argc, char **argv, char **envp, char **apple)
 ```
 
 > [!TIP]
-> 到这些值传递到 main 函数时，其中的敏感信息已经被移除，否则就会造成 data leak。
+> 这些值传递到主函数时，敏感信息已经从中移除，否则就会造成数据泄露。
 
-可以在进入 main 之前通过调试查看这些有趣的值：
+可以在进入 main 之前通过调试查看所有这些有趣的值：
 
 <pre><code>lldb ./apple
 
@@ -195,13 +195,13 @@ int main (int argc, char **argv, char **envp, char **apple)
 
 ## dyld_all_image_infos
 
-这是 dyld 导出的一个结构，其中包含 dyld 状态的相关信息。可以在[**源代码**](https://opensource.apple.com/source/dyld/dyld-852.2/include/mach-o/dyld_images.h.auto.html)中找到该结构，其中包含版本、指向 dyld_image_info 数组的指针、指向 dyld_image_notifier 的指针、进程是否已从 shared cache 分离、是否已调用 libSystem 初始化程序、指向 dyld 自身 Mach header 的指针、指向 dyld 版本字符串的指针等信息。<sup>[[4]](#references)</sup>
+这是 dyld 导出的一个结构，其中包含有关 dyld 状态的信息，可在[**源代码**](https://github.com/apple-oss-distributions/dyld/blob/dyld-852.2/include/mach-o/dyld_images.h)中找到，例如版本、指向 dyld_image_info 数组和 dyld_image_notifier 的指针、进程是否已从共享缓存分离、是否已调用 libSystem 初始化程序、指向 dyld 自身 Mach 头部的指针、指向 dyld 版本字符串的指针等……<sup>[[4]](#references)</sup>
 
-## dyld 环境变量
+## <span class="translation-source-anchor" id="dyld-env-variables"></span>dyld 环境变量
 
-### 调试 dyld
+### <span class="translation-source-anchor" id="debug-dyld"></span>调试 dyld
 
-有助于了解 dyld 正在执行什么操作的有趣环境变量：
+一些有助于了解 dyld 正在执行什么操作的有趣环境变量：
 
 - **DYLD_PRINT_LIBRARIES**
 
@@ -225,7 +225,7 @@ dyld[19948]: <1A7038EC-EE49-35AE-8A3C-C311083795FB> /usr/lib/system/libmacho.dyl
 
 - **DYLD_PRINT_SEGMENTS**
 
-检查每个库是如何加载的：
+检查每个库的加载方式：
 
 ```
 DYLD_PRINT_SEGMENTS=1 ./apple
@@ -264,7 +264,7 @@ dyld[21147]:     __LINKEDIT (r..) 0x000239574000->0x000270BE4000
 
 - **DYLD_PRINT_INITIALIZERS**
 
-打印每个库初始化器运行时的信息：
+打印每个库初始化程序运行的时机：
 
 ```
 DYLD_PRINT_INITIALIZERS=1 ./apple
@@ -272,55 +272,55 @@ dyld[21623]: running initializer 0x18e59e5c0 in /usr/lib/libSystem.B.dylib
 [...]
 ```
 
-### 跟踪运行时库解析
+### <span class="translation-source-anchor" id="trace-runtime-library-resolution"></span>跟踪运行时库解析
 
-对于你可控的启动，在放置替换 dylib 之前，先跟踪 `@rpath` 或弱库候选项。`DYLD_PRINT_SEARCHING` 会报告 dyld 考虑过的路径，而 `DYLD_PRINT_LIBRARIES` 会显示实际加载的映像。`DYLD_PRINT_LOADERS` 可区分 `JustInTimeLoader` 和 `PrebuiltLoader`，并报告是否使用了预构建加载器集。<sup>[[6]](#references)</sup>
+对于可控的启动，在放置替换 dylib 之前，跟踪一个 `@rpath` 或弱库候选项。`DYLD_PRINT_SEARCHING`会报告 dyld 考虑过的路径，而`DYLD_PRINT_LIBRARIES`会显示实际加载的映像。`DYLD_PRINT_LOADERS`可区分`JustInTimeLoader`和`PrebuiltLoader`，并报告是否使用了预构建加载器集合。<sup>[[6]](#references)</sup>
 
 ```bash
 DYLD_PRINT_SEARCHING=1 DYLD_PRINT_LOADERS=1 DYLD_PRINT_LIBRARIES=1 /path/to/binary 2>&1 | tee /tmp/dyld-search.log
 ```
 
-查找标明提供运行路径的映像的 `LC_RPATH` 行，然后将 `possible path(...)` 候选项与 `found: dylib-from-disk`、`found: dylib-from-cache` 或拒绝信息进行比较。候选路径**并不能**证明 dylib 已加载。预期库之前第一个可用的磁盘路径，是需要测试写入权限和 [library-validation restrictions](./#library-validation) 的路径。<sup>[[7]](#references)</sup>
+查找标识提供运行路径的映像的 `LC_RPATH` 行，然后将 `possible path(...)` 候选项与 `found: dylib-from-disk`、`found: dylib-from-cache` 或拒绝信息进行比较。候选路径**并不能**证明 dylib 已加载。预期库之前的第一个可用磁盘路径，是需要测试写入权限和[库验证限制](./#library-validation)的路径。<sup>[[7]](#references)</sup>
 
-预构建的加载器可以重用已记录的依赖信息，而不必重新执行完整的路径搜索。因此，搜索输出稀疏并不代表映像没有依赖项；请使用 `otool -l` 检查其加载命令，并比较库列表。<sup>[[8]](#references)</sup> 这些诊断还需要 dyld 的打印变量权限，因此受保护的目标可能完全忽略它们。<sup>[[2]](#references)</sup> 有关实际替换库的前提条件，请参阅 [Dylib Hijacking](./#dylib-hijacking)。
+预构建加载器可以复用已记录的依赖信息，而不必重新执行完整的路径搜索。因此，搜索输出稀疏并不能证明映像没有依赖项；请使用 `otool -l` 检查其加载命令，并比较库列表。<sup>[[8]](#references)</sup>这些诊断还需要 dyld 的打印变量权限， 因此，受保护的目标可能会完全忽略这些诊断。<sup>[[2]](#references)</sup>有关替换库的实际前提条件，请参阅[Dylib 劫持](./#dylib-hijacking)。
 
-### 其他
+### <span class="translation-source-anchor" id="others"></span>其他
 
-以下某些开关仅适用于较旧版本的 dyld。请检查目标版本是否支持，不要假设所有变量仍然有效。<sup>[[2]](#references)[[9]](#references)</sup>
+下面的一些开关仅适用于较旧版本的 dyld。请检查目标版本是否支持，不要假设每个变量仍然有效。<sup>[[2]](#references)[[9]](#references)</sup>
 
-- `DYLD_BIND_AT_LAUNCH`：将 lazy bindings 与 non lazy bindings 一起解析
+- `DYLD_BIND_AT_LAUNCH`：将延迟绑定与非延迟绑定一并解析
 - `DYLD_DISABLE_PREFETCH`：禁用对 \_\_DATA 和 \_\_LINKEDIT 内容的预取
-- `DYLD_FORCE_FLAT_NAMESPACE`：单层绑定
+- `DYLD_FORCE_FLAT_NAMESPACE`：单级绑定
 - `DYLD_[FRAMEWORK/LIBRARY]_PATH | DYLD_FALLBACK_[FRAMEWORK/LIBRARY]_PATH | DYLD_VERSIONED_[FRAMEWORK/LIBRARY]_PATH`：解析路径
 - `DYLD_INSERT_LIBRARIES`：加载指定的库
 - `DYLD_PRINT_TO_FILE`：将 dyld 调试信息写入文件
 - `DYLD_PRINT_APIS`：打印 libdyld API 调用
-- `DYLD_PRINT_APIS_APP`：打印主程序进行的 libdyld API 调用
-- `DYLD_PRINT_BINDINGS`：绑定时打印符号
-- `DYLD_PRINT_WEAK_BINDINGS` (dyld2)：打印弱符号绑定
+- `DYLD_PRINT_APIS_APP`：打印主程序发起的 libdyld API 调用
+- `DYLD_PRINT_BINDINGS`：符号绑定时打印符号
+- `DYLD_PRINT_WEAK_BINDINGS`（dyld2）：打印弱符号绑定
 - `DYLD_PRINT_CODE_SIGNATURES`：打印代码签名注册操作
-- `DYLD_PRINT_DOFS`：加载时打印 D-Trace 对象格式区段
+- `DYLD_PRINT_DOFS`：打印加载时的 D-Trace 对象格式分段
 - `DYLD_PRINT_ENV`：打印 dyld 看到的环境变量
-- `DYLD_PRINT_INTERPOSING`：打印 interposing 操作
+- `DYLD_PRINT_INTERPOSING`：打印插桩操作
 - `DYLD_PRINT_LIBRARIES`：打印已加载的库
 - `DYLD_PRINT_OPTS`：打印加载选项
-- `DYLD_PRINT_REBASINGS` (dyld2)：打印符号 rebasing 操作
-- `DYLD_PRINT_RPATHS` (dyld2)：打印 `@rpath` 的展开结果
-- `DYLD_PRINT_SEGMENTS`：打印 Mach-O 区段的映射
-- `DYLD_PRINT_STATISTICS`：打印计时统计信息
-- `DYLD_PRINT_STATISTICS_DETAILS`：打印详细计时统计信息
-- `DYLD_PRINT_WARNINGS`：打印警告信息
-- `DYLD_SHARED_CACHE_DIR`：共享库缓存的使用路径
-- `DYLD_SHARED_REGION`："use"、"private"、"avoid"
-- `DYLD_USE_CLOSURES`：启用 closures
+- `DYLD_PRINT_REBASINGS`（dyld2）：打印符号重定位操作
+- `DYLD_PRINT_RPATHS`（dyld2）：打印 `@rpath` 的展开结果
+- `DYLD_PRINT_SEGMENTS`：打印 Mach-O 分段的映射
+- `DYLD_PRINT_STATISTICS`：打印时间统计信息
+- `DYLD_PRINT_STATISTICS_DETAILS`：打印详细的时间统计信息
+- `DYLD_PRINT_WARNINGS`：打印警告消息
+- `DYLD_SHARED_CACHE_DIR`：共享库缓存使用的路径
+- `DYLD_SHARED_REGION`：“use”、“private”、“avoid”
+- `DYLD_USE_CLOSURES`：启用闭包
 
-还可以通过类似下面的方式查找更多内容：
+可以通过类似下面的方法查找更多内容：
 
 ```bash
 strings /usr/lib/dyld | grep "^DYLD_" | sort -u
 ```
 
-或者从 [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz) 下载 dyld 项目，并在文件夹内运行：
+也可以从 [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz) 下载 dyld 项目，并在该文件夹中运行：
 
 ```bash
 find . -type f | xargs grep strcmp| grep key,\ \" | cut -d'"' -f2 | sort -u
@@ -332,9 +332,9 @@ find . -type f | xargs grep strcmp| grep key,\ \" | cut -d'"' -f2 | sort -u
 
 - [1] [dyld — `dyld/dyldMain.cpp`（进程启动路径）](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
 - [2] [dyld — `dyld/DyldProcessConfig.cpp`（进程/安全配置）](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/DyldProcessConfig.cpp)
-- [3] [XNU — `bsd/kern/kern_exec.c`（`execve` 的内核端，加载 dyld）](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_exec.c)
-- [4] [dyld — `include/mach-o/dyld_images.h`（`dyld_all_image_infos` 结构）](https://opensource.apple.com/source/dyld/dyld-852.2/include/mach-o/dyld_images.h.auto.html)
-- [5] [fishhook — lazy 和 non-lazy 符号指针绑定](https://github.com/meta/fishhook)
+- [3] [XNU — `bsd/kern/kern_exec.c`（`execve` 的内核部分，负责加载 dyld）](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_exec.c)
+- [4] [dyld — `include/mach-o/dyld_images.h`（`dyld_all_image_infos` 结构）](https://github.com/apple-oss-distributions/dyld/blob/dyld-852.2/include/mach-o/dyld_images.h)
+- [5] [fishhook — 延迟和非延迟符号指针绑定](https://github.com/meta/fishhook)
 - [6] [dyld(1) — 动态链接器诊断](https://github.com/apple-oss-distributions/dyld/blob/main/doc/man/man1/dyld.1)
 - [7] [dyld — 运行时库路径搜索](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/Loader.cpp)
 - [8] [dyld4 — 预构建和即时加载器](https://github.com/apple-oss-distributions/dyld/blob/main/doc/dyld4.md)
