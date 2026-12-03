@@ -250,6 +250,7 @@
     "src/pentesting-web/sql-injection/postgresql-injection/network-privesc-port-scanner-and-ntlm-chanllenge-response-disclosure.md": "1ce7602e9d9459c3a650d38ef598aaa0e2e515cc",
     "src/pentesting-web/sql-injection/postgresql-injection/pl-pgsql-password-bruteforce.md": "98ed99a27e03f91c067b288a6a5ec1941773e1dc",
     "src/pentesting-web/sql-injection/postgresql-injection/rce-with-postgresql-languages.md": "386989b7aba16cf8c4608a8ce070e381b4f96a58",
+    "src/pentesting-web/ssti-server-side-template-injection/README.md": "954668ad38c82789bc597189bab42bfaf8e9de11",
     "src/pentesting-web/unicode-injection/unicode-normalization.md": "fd949ef57990ef7c6fb57bdbe55e496426bd5684",
     "src/pentesting-web/web-vulnerabilities-methodology.md": "3ed2e5eec4aa89c5657d784244608070b10ab2f2",
     "src/pentesting-web/websocket-attacks.md": "ced3b2c5878db083283095d54ebdb6d4ebc74e0f",
