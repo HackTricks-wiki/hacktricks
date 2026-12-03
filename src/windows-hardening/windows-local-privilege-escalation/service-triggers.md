@@ -1,174 +1,174 @@
-# Windows Service Triggers: Enumeração e Abuso
+# <span class="translation-source-anchor" id="windows-service-triggers-enumeration-and-abuse"></span>Gatilhos de serviço do Windows: enumeração e exploração
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Os Windows Service Triggers permitem que o Service Control Manager (SCM) inicie ou pare um serviço quando uma condição ocorre (por exemplo, um endereço IP fica disponível, uma conexão com um named pipe é tentada ou um evento ETW é publicado). Mesmo quando você não possui direitos `SERVICE_START` em um serviço-alvo, ainda pode conseguir iniciá-lo fazendo com que seu trigger seja acionado.<sup>[[1]](#references)</sup>
+Os gatilhos de serviço do Windows permitem que o Gerenciador de Controle de Serviços (SCM) inicie ou pare um serviço quando ocorre uma condição (por exemplo, quando um endereço IP fica disponível, uma conexão com um named pipe é tentada ou um evento ETW é publicado). Mesmo sem permissões SERVICE_START no serviço de destino, talvez ainda seja possível iniciá-lo fazendo com que o gatilho seja acionado.<sup>[[1]](#references)</sup>
 
-Esta página concentra-se em enumeração favorável ao atacante e em formas simples de ativar triggers comuns.
+Esta página se concentra em métodos de enumeração úteis para atacantes e em formas simples de ativar gatilhos comuns.
 
-> Dica: iniciar um serviço privilegiado integrado (por exemplo, RemoteRegistry, WebClient/WebDAV, EFS) pode expor novos listeners RPC/named-pipe e possibilitar outras cadeias de abuso.
+> Dica: iniciar um serviço interno privilegiado (por exemplo, RemoteRegistry, WebClient/WebDAV, EFS) pode expor novos listeners de RPC/named pipe e abrir caminho para outras cadeias de exploração.
 
-## Enumerando Service Triggers
+## <span class="translation-source-anchor" id="enumerating-service-triggers"></span>Enumerando gatilhos de serviço
 
-- sc.exe (local)
-- Listar os triggers de um serviço: `sc.exe qtriggerinfo <ServiceName>`
-- Registry (local)
-- Os triggers ficam em: `HKLM\SYSTEM\CurrentControlSet\Services\<ServiceName>\TriggerInfo`
-- Fazer dump recursivo: `reg query HKLM\SYSTEM\CurrentControlSet\Services\<ServiceName>\TriggerInfo /s`
-- Win32 API (local)
-- Chamar QueryServiceConfig2 com SERVICE_CONFIG_TRIGGER_INFO (8) para recuperar SERVICE_TRIGGER_INFO.
-- Docs: QueryServiceConfig2[W/A] e SERVICE_TRIGGER/SERVICE_TRIGGER_SPECIFIC_DATA<sup>[[2]](#references)</sup>
-- RPC via MS-SCMR (remoto)
-- O SCM pode ser consultado remotamente para obter informações de triggers usando MS-SCMR. O Titanis, da TrustedSec, expõe isso: `Scm.exe qtriggers`.
-- O Impacket define as estruturas em msrpc MS-SCMR; você pode implementar uma consulta remota usando essas estruturas.<sup>[[1]](#references)[[3]](#references)[[4]](#references)</sup>
+- sc.exe (no computador local)
+  - Listar os gatilhos de um serviço: `sc.exe qtriggerinfo <ServiceName>`
+- Registro (local)
+  - Os gatilhos ficam em: `HKLM\SYSTEM\CurrentControlSet\Services\<ServiceName>\TriggerInfo`
+  - Despejar recursivamente: `reg query HKLM\SYSTEM\CurrentControlSet\Services\<ServiceName>\TriggerInfo /s`
+- API Win32 (local)
+  - Chame QueryServiceConfig2 com SERVICE_CONFIG_TRIGGER_INFO (8) para recuperar SERVICE_TRIGGER_INFO.
+    - Documentação: QueryServiceConfig2[W/A] e SERVICE_TRIGGER/SERVICE_TRIGGER_SPECIFIC_DATA<sup>[[2]](#references)</sup>
+- RPC sobre MS‑SCMR (remoto)
+  - É possível consultar remotamente o SCM para obter informações sobre gatilhos usando MS‑SCMR. O Titanis, da TrustedSec, oferece esse recurso: `Scm.exe qtriggers`.
+  - O Impacket define as estruturas em msrpc MS-SCMR; você pode implementar uma consulta remota usando-as.<sup>[[1]](#references)[[3]](#references)[[4]](#references)</sup>
 - PowerShell (enumeração em massa)
-- Listar rapidamente todos os serviços que expõem uma chave `TriggerInfo`:
-```powershell
-Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Services' |
-Where-Object { Test-Path "$($_.PSPath)\TriggerInfo" } |
-ForEach-Object { sc.exe qtriggerinfo $_.PSChildName }
-```
+  - Liste rapidamente todos os serviços que expõem uma chave `TriggerInfo`:
+    ```powershell
+    Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Services' |
+      Where-Object { Test-Path "$($_.PSPath)\TriggerInfo" } |
+      ForEach-Object { sc.exe qtriggerinfo $_.PSChildName }
+    ```
 - PowerShell (programático)
-- O módulo `NtObjectManager`, de James Forshaw, expõe `Get-Win32ServiceTrigger` para analisar metadados de triggers sem extrair a saída do `sc.exe`.
+  - O módulo `NtObjectManager` de James Forshaw oferece `Get-Win32ServiceTrigger` para analisar metadados de gatilhos sem extrair a saída de `sc.exe`.
 
-## Tipos de Trigger de Alto Valor e Como Ativá-los
+## <span class="translation-source-anchor" id="high-value-trigger-types-and-how-to-activate-them"></span>Tipos de gatilho de alto valor e como ativá-los
 
-### Network Endpoint Triggers
+### <span class="translation-source-anchor" id="network-endpoint-triggers"></span>Gatilhos de endpoint de rede
 
-Eles iniciam um serviço quando um client tenta se comunicar com um endpoint IPC. São úteis para usuários com poucos privilégios porque o SCM inicia automaticamente o serviço antes que o client consiga se conectar de fato.<sup>[[1]](#references)</sup>
+Eles iniciam um serviço quando um cliente tenta se comunicar com um endpoint IPC. São úteis para usuários com poucos privilégios porque o SCM inicia o serviço automaticamente antes que o cliente consiga se conectar.<sup>[[1]](#references)</sup>
 
-- Named pipe trigger
-- Comportamento: uma tentativa de conexão do client com \\.\pipe\<PipeName> faz com que o SCM inicie o serviço para que ele comece a escutar.
-- Ativação (PowerShell):
-```powershell
-$pipe = new-object System.IO.Pipes.NamedPipeClientStream('.', 'PipeNameFromTrigger', [System.IO.Pipes.PipeDirection]::InOut)
-try { $pipe.Connect(1000) } catch {}
-$pipe.Dispose()
-```
-- Nota sobre os internals: os named-pipe triggers são implementados por `npsvctrig.sys`, um minifilter de sistema de arquivos que monitora aberturas contra nomes de pipes de trigger registrados. Por isso, a tentativa de abertura pode iniciar o serviço mesmo antes de o próprio serviço ter criado ou começado a escutar no pipe.<sup>[[5]](#references)</sup>
-- Consulte também: Named Pipe Client Impersonation para abuso pós-inicialização.
+- Acionador de pipe nomeado
+  - Comportamento: uma tentativa de conexão de cliente a \\.\pipe\<PipeName> faz com que o SCM inicie o serviço para que ele possa começar a escutar.
+  - Ativação (PowerShell):
+    ```powershell
+    $pipe = new-object System.IO.Pipes.NamedPipeClientStream('.', 'PipeNameFromTrigger', [System.IO.Pipes.PipeDirection]::InOut)
+    try { $pipe.Connect(1000) } catch {}
+    $pipe.Dispose()
+    ```
+  - Nota interna: os acionadores de pipe nomeado são implementados por `npsvctrig.sys`, um minifiltro do sistema de arquivos que monitora tentativas de abertura de nomes de pipes de acionadores registrados. É por isso que a tentativa de abertura pode iniciar o serviço antes mesmo de o próprio serviço ter criado o pipe ou começar a escutá-lo.<sup>[[5]](#references)</sup>
+  - Veja também: Personificação de cliente de pipe nomeado para abusos após a inicialização.
 
-- RPC endpoint trigger (Endpoint Mapper)
-- Comportamento: consultar o Endpoint Mapper (EPM, TCP/135) em busca de uma interface UUID associada a um serviço faz com que o SCM o inicie para que ele possa registrar seu endpoint.
-- Ativação (Impacket):
-```bash
-# Consulta o EPM local; substitua UUID pelo GUID da interface do serviço
-python3 rpcdump.py @127.0.0.1 -uuid <INTERFACE-UUID>
-```
+- Acionador de endpoint RPC (mapeador de endpoints)
+  - Comportamento: consultar o mapeador de endpoints (EPM, TCP/135) em busca de um UUID de interface associado a um serviço faz com que o SCM o inicie para que ele possa registrar seu endpoint.
+  - Ativação (Impacket):
+    ```bash
+    # Queries local EPM; replace UUID with the service interface GUID
+    python3 rpcdump.py @127.0.0.1 -uuid <INTERFACE-UUID>
+    ```
 
-### Custom (ETW) Triggers
+### <span class="translation-source-anchor" id="custom-etw-triggers"></span>Acionadores personalizados (ETW)
 
-Um serviço pode registrar um trigger vinculado a um provider/evento ETW. Se nenhum filtro adicional (keyword/level/binary/string) estiver configurado, qualquer evento desse provider iniciará o serviço.<sup>[[1]](#references)</sup>
+Um serviço pode registrar um acionador associado a um provedor/evento ETW. Se nenhum filtro adicional (palavra-chave/nível/binário/string) estiver configurado, qualquer evento desse provedor iniciará o serviço.<sup>[[1]](#references)</sup>
 
-- Exemplo (WebClient/WebDAV): provider {22B6D684-FA63-4578-87C9-EFFCBE6643C7}<sup>[[6]](#references)</sup>
-- Listar o trigger: `sc.exe qtriggerinfo webclient`
-- Verificar se o provider está registrado: `logman query providers | findstr /I 22b6d684-fa63-4578-87c9-effcbe6643c7`
-- A emissão de eventos correspondentes normalmente exige código que registre eventos nesse provider; se não houver filtros, qualquer evento será suficiente.
-- Estrutura C mínima para disparar o provider (quando nenhum filtro ETW adicional estiver configurado):
-```c
-GUID g = {0x22B6D684,0xFA63,0x4578,{0x87,0xC9,0xEF,0xFC,0xBE,0x66,0x43,0xC7}};
-REGHANDLE h; EVENT_DESCRIPTOR d;
-EventRegister(&g, NULL, NULL, &h);
-EventDescCreate(&d, 1, 0, 0, 4, 0, 0, 0);
-EventWrite(h, &d, 0, NULL);
-EventUnregister(h);
-```
+- Exemplo (WebClient/WebDAV): provedor {22B6D684-FA63-4578-87C9-EFFCBE6643C7}<sup>[[6]](#references)</sup>
+  - Listar acionador: `sc.exe qtriggerinfo webclient`
+  - Verificar se o provedor está registrado: `logman query providers | findstr /I 22b6d684-fa63-4578-87c9-effcbe6643c7`
+  - A emissão de eventos correspondentes geralmente exige código que registre eventos nesse provedor; se não houver filtros, qualquer evento será suficiente.
+  - Estrutura mínima em C para disparar o provedor (quando não há filtros ETW adicionais configurados):
+    ```c
+    GUID g = {0x22B6D684,0xFA63,0x4578,{0x87,0xC9,0xEF,0xFC,0xBE,0x66,0x43,0xC7}};
+    REGHANDLE h; EVENT_DESCRIPTOR d;
+    EventRegister(&g, NULL, NULL, &h);
+    EventDescCreate(&d, 1, 0, 0, 4, 0, 0, 0);
+    EventWrite(h, &d, 0, NULL);
+    EventUnregister(h);
+    ```
 
-### Group Policy Triggers
+### <span class="translation-source-anchor" id="group-policy-triggers"></span>Acionadores de Política de Grupo
 
-Subtipos: Machine/User. Em hosts ingressados em um domínio onde a política correspondente existe, o trigger é executado na inicialização. Apenas `gpupdate` não o acionará sem alterações, mas:<sup>[[1]](#references)</sup>
+Subtipos: Computador/Usuário. Em hosts associados a um domínio onde exista a política correspondente, o acionador é executado na inicialização. Somente `gpupdate` não o acionará sem alterações, mas:<sup>[[1]](#references)</sup>
 
 - Ativação: `gpupdate /force`
-- Se o tipo de política relevante existir, isso fará o trigger ser acionado de forma confiável e iniciará o serviço.
+  - Se o tipo de política relevante existir, isso fará com que o acionador seja disparado e inicie o serviço de forma confiável.
 
-### IP Address Available
+### <span class="translation-source-anchor" id="ip-address-available"></span>Endereço IP disponível
 
-É acionado quando o primeiro IP é obtido (ou o último é perdido). Frequentemente é acionado na inicialização.<sup>[[1]](#references)</sup>
+É disparado quando o primeiro IP é obtido (ou o último é perdido). Geralmente é acionado na inicialização.<sup>[[1]](#references)</sup>
 
-- Ativação: alternar a conectividade para acioná-lo novamente, por exemplo:
-```cmd
-netsh interface set interface name="Ethernet" admin=disabled
-netsh interface set interface name="Ethernet" admin=enabled
-```
+- Ativação: alterne a conectividade para dispará-lo novamente, por exemplo:
+  ```cmd
+  netsh interface set interface name="Ethernet" admin=disabled
+  netsh interface set interface name="Ethernet" admin=enabled
+  ```
 
-### Device Interface Arrival
+### <span class="translation-source-anchor" id="device-interface-arrival"></span>Chegada de interface de dispositivo
 
-Inicia um serviço quando uma interface de dispositivo correspondente é detectada. Se nenhum item de dados for especificado, qualquer dispositivo correspondente ao GUID do subtipo do trigger acionará o trigger. É avaliado na inicialização e quando ocorre hot-plug.<sup>[[1]](#references)</sup>
+Inicia um serviço quando uma interface de dispositivo correspondente é detectada. Se nenhum item de dados for especificado, qualquer dispositivo que corresponda ao GUID de subtipo do acionador o disparará. É avaliado na inicialização e quando um dispositivo é conectado a quente.<sup>[[1]](#references)</sup>
 
-- Ativação: conectar/inserir um dispositivo (físico ou virtual) que corresponda à classe/ID de hardware especificado pelo subtipo do trigger.
+- Ativação: conecte/insira um dispositivo (físico ou virtual) que corresponda à classe/ID de hardware especificado pelo subtipo do gatilho.
 
-### Domain Join State
+### <span class="translation-source-anchor" id="domain-join-state"></span>Estado de ingresso no domínio
 
 Apesar da redação confusa do MSDN, isso avalia o estado do domínio na inicialização:<sup>[[1]](#references)</sup>
-- DOMAIN_JOIN_GUID → inicia o serviço se o host estiver ingressado em um domínio
-- DOMAIN_LEAVE_GUID → inicia o serviço somente se o host NÃO estiver ingressado em um domínio
+- DOMAIN_JOIN_GUID → inicia o serviço se o computador estiver ingressado no domínio
+- DOMAIN_LEAVE_GUID → inicia o serviço somente se o computador NÃO estiver ingressado no domínio
 
-### System State Change – WNF (undocumented)
+### <span class="translation-source-anchor" id="system-state-change--wnf-undocumented"></span>Alteração do estado do sistema – WNF (não documentado)
 
-Alguns serviços usam triggers baseados em WNF não documentados (SERVICE_TRIGGER_TYPE 0x7). A ativação exige a publicação do estado WNF relevante; os detalhes dependem do nome do estado. Contexto de pesquisa: internals do Windows Notification Facility.
+Alguns serviços usam gatilhos baseados em WNF não documentados (SERVICE_TRIGGER_TYPE 0x7). A ativação requer a publicação do estado WNF relevante; os detalhes dependem do nome do estado. Referência para pesquisa: mecanismos internos do Windows Notification Facility.
 
-### Aggregate Service Triggers (undocumented)
+### <span class="translation-source-anchor" id="aggregate-service-triggers-undocumented"></span>Gatilhos agregados de serviço (não documentados)
 
-Observados no Windows 11 para alguns serviços (por exemplo, CDPSvc). A configuração agregada é armazenada em:
+Observado no Windows 11 em alguns serviços (por exemplo, CDPSvc). A configuração agregada é armazenada em:
 
 - HKLM\SYSTEM\CurrentControlSet\Control\ServiceAggregatedEvents
 
-O valor Trigger de um serviço é um GUID; a subchave com esse GUID define o evento agregado. Acionar qualquer evento constituinte inicia o serviço.<sup>[[1]](#references)</sup>
+O valor Trigger de um serviço é um GUID; a subchave com esse GUID define o evento agregado. O acionamento de qualquer evento componente inicia o serviço.<sup>[[1]](#references)</sup>
 
-### Firewall Port Event (quirks and DoS risk)
+### <span class="translation-source-anchor" id="firewall-port-event-quirks-and-dos-risk"></span>Evento de porta do firewall (particularidades e risco de DoS)
 
-Foi observado que um trigger associado a uma porta/protocolo específico é iniciado por qualquer alteração em uma regra de firewall (desabilitar/excluir/adicionar), e não apenas pela porta especificada. Pior ainda, configurar uma porta sem um protocolo pode corromper a inicialização do BFE após reinicializações, causando falhas em cascata em muitos serviços e interrompendo o gerenciamento do firewall. Tenha extrema cautela.<sup>[[1]](#references)</sup>
+Observou-se que um gatilho associado a uma porta/protocolo específico é acionado com qualquer alteração nas regras do firewall (desativação/exclusão/adição), não apenas na porta especificada. Pior ainda, configurar uma porta sem um protocolo pode corromper a inicialização do BFE após reinicializações, provocando falhas em cascata em muitos serviços e interrompendo o gerenciamento do firewall. Use com extrema cautela.<sup>[[1]](#references)</sup>
 
-## Fluxo de Trabalho Prático
+## <span class="translation-source-anchor" id="practical-workflow"></span>Fluxo de trabalho prático
 
-1) Enumerar triggers em serviços interessantes (RemoteRegistry, WebClient, EFS, …):
+1) Enumere os gatilhos dos serviços de interesse (RemoteRegistry, WebClient, EFS, …):
 - `sc.exe qtriggerinfo <Service>`
 - `reg query HKLM\SYSTEM\CurrentControlSet\Services\<Service>\TriggerInfo /s`
 
-2) Se existir um Network Endpoint trigger:
-- Named pipe → tentar uma abertura de client para \\.\pipe\<PipeName>
-- RPC endpoint → realizar uma consulta ao Endpoint Mapper para o UUID da interface
+2) Se houver um gatilho de Endpoint de Rede:
+- Pipe nomeado → tente abrir um cliente para \\.\pipe\<PipeName>
+- Ponto de extremidade RPC → faça uma consulta ao Endpoint Mapper para obter o UUID da interface
 
-3) Se existir um ETW trigger:
-- Verificar o provider e os filtros com `sc.exe qtriggerinfo`; se não houver filtros, qualquer evento desse provider iniciará o serviço
+3) Se houver um gatilho ETW:
+- Verifique o provedor e os filtros com `sc.exe qtriggerinfo`; se não houver filtros, qualquer evento desse provedor iniciará o serviço
 
-4) Para triggers de Group Policy/IP/Device/Domain:
-- Usar mecanismos ambientais: `gpupdate /force`, alternar NICs, conectar dispositivos via hot-plug etc.
+4) Para gatilhos de Política de Grupo/IP/Dispositivo/Domínio:
+- Use recursos do ambiente: `gpupdate /force`, alterne as interfaces de rede, conecte dispositivos em funcionamento etc.
 
-## Relacionado
+## <span class="translation-source-anchor" id="related"></span>Relacionado
 
-- Depois de iniciar um serviço privilegiado por meio de um Named Pipe trigger, talvez seja possível personificá-lo:
+- Depois de iniciar um serviço privilegiado por meio de um gatilho de Named Pipe, você poderá se passar por ele:
 
 {{#ref}}
 named-pipe-client-impersonation.md
 {{#endref}}
 
-## Resumo rápido dos comandos
+## <span class="translation-source-anchor" id="quick-command-recap"></span>Recapitulação rápida dos comandos
 
-- Listar triggers (local): `sc.exe qtriggerinfo <Service>`
-- Visualização no Registry: `reg query HKLM\SYSTEM\CurrentControlSet\Services\<Service>\TriggerInfo /s`
-- Win32 API: `QueryServiceConfig2(..., SERVICE_CONFIG_TRIGGER_INFO, ...)`
+- Listar gatilhos (local): `sc.exe qtriggerinfo <Service>`
+- Exibição do Registro: `reg query HKLM\SYSTEM\CurrentControlSet\Services\<Service>\TriggerInfo /s`
+- API Win32: `QueryServiceConfig2(..., SERVICE_CONFIG_TRIGGER_INFO, ...)`
 - RPC remoto (Titanis): `Scm.exe qtriggers`
-- Verificação do provider ETW (WebClient): `logman query providers | findstr /I 22b6d684-fa63-4578-87c9-effcbe6643c7`
+- Verificação do provedor ETW (WebClient): `logman query providers | findstr /I 22b6d684-fa63-4578-87c9-effcbe6643c7`
 
-## Gotchas / Notas para Operadores
+## <span class="translation-source-anchor" id="gotchas--operator-notes"></span>Armadilhas / Observações para operadores
 
-- Verifique primeiro o tipo de inicialização do serviço com `sc.exe qc <Service>`. Se estiver `DISABLED`, acionar o trigger não será suficiente; primeiro será necessário encontrar uma forma de alterar a configuração.
-- Serviços iniciados por trigger podem parar novamente depois de ficarem ociosos. Se sua ação subsequente depender de um listener de curta duração (RPC/named pipe/WebDAV), acione o trigger e consuma-o imediatamente.
-- `sc.exe qtriggerinfo` não compreende completamente todos os tipos de trigger não documentados. Para aggregate triggers em versões mais recentes do Windows, confirme o GUID subjacente e os eventos constituintes em `HKLM\SYSTEM\CurrentControlSet\Control\ServiceAggregatedEvents`.
+- Verifique primeiro o tipo de inicialização do serviço com `sc.exe qc <Service>`. Se for `DISABLED`, disparar o gatilho não será suficiente; primeiro você precisará encontrar uma maneira de alterar a configuração.
+- Os serviços iniciados por gatilho podem parar novamente quando ficam ociosos. Se sua ação subsequente depender de um listener de curta duração (RPC/named pipe/WebDAV), dispare o gatilho e use-o imediatamente.
+- `sc.exe qtriggerinfo` não reconhece completamente todos os tipos de gatilho não documentados. Para gatilhos agregados em versões mais recentes do Windows, confirme o GUID associado e os eventos constituintes em `HKLM\SYSTEM\CurrentControlSet\Control\ServiceAggregatedEvents`.
 
-## Notas de Detecção e Hardening
+## <span class="translation-source-anchor" id="detection-and-hardening-notes"></span>Observações sobre detecção e proteção
 
-- Crie uma baseline e audite o TriggerInfo de todos os serviços. Revise também `HKLM\SYSTEM\CurrentControlSet\Control\ServiceAggregatedEvents` em busca de aggregate triggers.
-- Monitore consultas EPM suspeitas para UUIDs de serviços privilegiados e tentativas de conexão com named pipes que precedam a inicialização de serviços.
-- Restrinja quem pode modificar service triggers; trate falhas inesperadas do BFE após alterações em triggers como suspeitas.
+- Estabeleça uma linha de base e audite o TriggerInfo em todos os serviços. Revise também HKLM\SYSTEM\CurrentControlSet\Control\ServiceAggregatedEvents para gatilhos agregados.
+- Monitore consultas EPM suspeitas para UUIDs de serviços privilegiados e tentativas de conexão a named pipes que antecedam a inicialização de serviços.
+- Restrinja quem pode modificar gatilhos de serviço; trate falhas inesperadas do BFE após alterações nos gatilhos como suspeitas.
 
-## Referências
-- [1] [There’s More than One Way to Trigger a Windows Service (TrustedSec)](https://trustedsec.com/blog/theres-more-than-one-way-to-trigger-a-windows-service)
-- [2] [QueryServiceConfig2 function (Win32 API)](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-queryserviceconfig2a)
-- [3] [MS-SCMR: Service Control Manager Remote Protocol – QueryServiceConfig2](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-scmr/705b624a-13de-43cc-b8a2-99573da3635f)
-- [4] [TrustedSec Titanis (SCM trigger enumeration)](https://github.com/trustedsec/Titanis)
-- [5] [Reversing npsvctrig.sys - Named Pipe Service Triggers (Inbits)](https://inbits-sec.com/posts/npsvctrig-notes/)
-- [6] [Starting WebClient Service Programmatically (Tyranid)](https://www.tiraniddo.dev/2015/03/starting-webclient-service.html)
+## <span class="translation-source-anchor" id="references"></span>Referências
+- [1] [Há mais de uma maneira de acionar um serviço do Windows (TrustedSec)](https://trustedsec.com/blog/theres-more-than-one-way-to-trigger-a-windows-service)
+- [2] [Função QueryServiceConfig2 (API Win32)](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-queryserviceconfig2a)
+- [3] [MS-SCMR: Protocolo remoto do Gerenciador de Controle de Serviços – QueryServiceConfig2](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-scmr/705b624a-13de-43cc-b8a2-99573da3635f)
+- [4] [TrustedSec Titanis (enumeração de gatilhos do SCM)](https://github.com/trustedsec/Titanis)
+- [5] [Engenharia reversa de npsvctrig.sys — gatilhos de serviço Named Pipe (Inbits)](https://inbits-sec.com/posts/npsvctrig-notes/)
+- [6] [Iniciando o serviço WebClient programaticamente (Tyranid)](https://www.tiraniddo.dev/2015/03/starting-webclient-service.html)
 
 {{#include ../../banners/hacktricks-training.md}}
