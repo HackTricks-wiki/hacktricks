@@ -264,6 +264,7 @@
     "src/windows-hardening/windows-local-privilege-escalation/dpapi-extracting-passwords.md": "5de072b1aea7efb8126fc3a656ba438c5205486e",
     "src/windows-hardening/windows-local-privilege-escalation/from-high-integrity-to-system-with-name-pipes.md": "572e7b6c9a4d3247e2e989dfb3656e97f2e0fc2b",
     "src/windows-hardening/windows-local-privilege-escalation/integrity-levels.md": "1d2efd22bc72780689799f395e3078524153a787",
-    "src/windows-hardening/windows-local-privilege-escalation/secure-desktop-accessibility-registry-propagation-regpwn.md": "d644adf7d999c79dd740b4587027dab45db68088"
+    "src/windows-hardening/windows-local-privilege-escalation/secure-desktop-accessibility-registry-propagation-regpwn.md": "d644adf7d999c79dd740b4587027dab45db68088",
+    "src/windows-hardening/windows-local-privilege-escalation/seimpersonate-from-high-to-system.md": "39449c341f5b67f6597df783f3e46e240e3306f6"
   }
 }
