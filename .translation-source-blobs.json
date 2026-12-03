@@ -80,6 +80,7 @@
     "src/generic-methodologies-and-resources/pentesting-wifi/owe.md": "d2076022bb30d3068d332e413c339e50400f7b57",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-defense-monitoring-and-wids.md": "b8f00aac3532a40ce341727dacbe90205b4188d7",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-direct-and-iot-provisioning.md": "f11f9e44bc0666417e3f73b01f8dc20c25c5ce37",
+    "src/generic-methodologies-and-resources/pentesting-wifi/wpa-enterprise-8021x.md": "b19326dcd86c35281e29b6f47382fffd60151e78",
     "src/generic-methodologies-and-resources/phishing-methodology/detecting-phising.md": "34901bbabf94238fe2bf8963e5a42b571d698021",
     "src/generic-methodologies-and-resources/python/basic-python.md": "f8171da4246ddba8761d62acb0ea724df804a22c",
     "src/generic-methodologies-and-resources/python/class-pollution-pythons-prototype-pollution.md": "45580a70c798e994278f1e0a49851813829b6581",
