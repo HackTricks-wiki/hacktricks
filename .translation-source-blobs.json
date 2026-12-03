@@ -28,6 +28,7 @@
     "src/binary-exploitation/basic-stack-binary-exploitation-methodology/elf-tricks.md": "8978325a4d04464a911525efea876b84f4b3914f",
     "src/binary-exploitation/common-binary-protections-and-bypasses/aslr/README.md": "491b012f23f58f530e42df5046a80becd8a3364f",
     "src/binary-exploitation/common-binary-protections-and-bypasses/memory-tagging-extension-mte.md": "860e8865a49c3d38531369d0a8c17bd1c42a52e7",
+    "src/binary-exploitation/common-binary-protections-and-bypasses/pie/bypassing-canary-and-pie.md": "da1fb986ae584527711f1af1c8ae1481599def53",
     "src/binary-exploitation/common-binary-protections-and-bypasses/stack-canaries/print-stack-canary.md": "28c3a0f887dfa1a0938b86809588e673a8afc495",
     "src/binary-exploitation/integer-overflow-and-underflow.md": "77b995083875eccbed66af344e0f89bb6bf68c73",
     "src/binary-exploitation/ios-exploiting/README.md": "ee8c5e30d9b304ee2e5a0af9a483b85dbb50622d",
