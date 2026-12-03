@@ -1,35 +1,35 @@
-# Metodologija fuzzing-a
+# <span class="translation-source-anchor" id="fuzzing-methodology"></span>Metodologija fuzz testiranja
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Mutaciono fuzzing gramatike: pokrivenost naspram semantike
+## <span class="translation-source-anchor" id="mutational-grammar-fuzzing-coverage-vs-semantics"></span>Fuzz testiranje mutacijom gramatike: pokrivenost naspram semantike
 
-Kod **mutacionog fuzzing-a gramatike**, ulazi se menjaju uz očuvanje **gramatičke ispravnosti**. U režimu vođenom pokrivenošću, kao seeds korpusa čuvaju se samo uzorci koji aktiviraju **novu pokrivenost**. Za **jezičke ciljeve** (parsere, interpretere, engine-e), ovim se mogu propustiti bagovi koji zahtevaju **semantičke lance / lance protoka podataka**, gde izlaz jedne konstrukcije postaje ulaz druge.<sup>[[1]](#references)</sup>
+Kod **fuzz testiranja mutacijom gramatike**, ulazi se menjaju uz očuvanje **gramatičke ispravnosti**. U režimu vođenom pokrivenošću, čuvaju se kao početni primerci korpusa samo uzorci koji ostvaruju **novu pokrivenost** . Kod **jezičkih ciljeva** (parsera, interpretera, mehanizama), ovim mogu da se propuste greške za koje su potrebni **semantički/lanci toka podataka** , u kojima izlaz jedne konstrukcije postaje ulaz druge.<sup>[[1]](#references)</sup>
 
-**Način otkaza:** fuzzer pronalazi seeds koji pojedinačno aktiviraju `document()` i `generate-id()` (ili slične primitive), ali **ne čuva ulančani tok podataka**, pa se uzorak „bliži bagu” odbacuje jer ne povećava pokrivenost. Kada postoje **3+ zavisna koraka**, nasumično rekombinovanje postaje skupo, a povratne informacije o pokrivenosti ne usmeravaju pretragu.<sup>[[1]](#references)</sup>
+**Način otkaza:** fuzzer pronalazi početne uzorke koji pojedinačno aktiviraju `document()` i `generate-id()` (ili slične primitive), ali **ne čuva povezani tok podataka**, pa se uzorak „bliži grešci“ odbacuje jer ne doprinosi novoj pokrivenosti. Kada postoje **3 ili više zavisnih koraka**, nasumično ponovno kombinovanje postaje skupo, a povratne informacije o pokrivenosti ne usmeravaju pretragu.<sup>[[1]](#references)</sup>
 
-**Implikacija:** za gramatike sa mnogo zavisnosti razmotrite **kombinovanje mutacionih i generativnih faza** ili usmeravanje generisanja ka obrascima **ulančavanja funkcija** (ne samo ka pokrivenosti).<sup>[[1]](#references)</sup>
+**Zaključak:** za gramatike sa mnogo zavisnosti, razmotrite **kombinovanje mutacionih i generativnih faza** ili usmeravanje generisanja ka obrascima **ulančavanja funkcija** (ne samo ka pokrivenosti).<sup>[[1]](#references)</sup>
 
-## Zamke raznovrsnosti korpusa
+## <span class="translation-source-anchor" id="corpus-diversity-pitfalls"></span>Zamke raznovrsnosti korpusa
 
-Mutacije vođene pokrivenošću su **pohlepne**: uzorak sa novom pokrivenošću odmah se čuva, često uz zadržavanje velikih neizmenjenih delova. Vremenom korpusi postaju **skoro identični duplikati** sa malom strukturnom raznovrsnošću. Agresivna minimizacija može ukloniti koristan kontekst, pa je praktičan kompromis **minimizacija koja uzima gramatiku u obzir** i **zaustavlja se nakon dostizanja minimalnog broja tokena** (uklanja šum, a zadržava dovoljno okolne strukture da bi mutacije i dalje bile korisne).<sup>[[1]](#references)</sup>
+Mutacija vođena pokrivenošću je **pohlepna**: uzorak koji donese novu pokrivenost odmah se čuva, često uz zadržavanje velikih neizmenjenih delova. Vremenom korpusi postaju **skoro identični primerci** sa malom strukturnom raznovrsnošću. Agresivno smanjivanje može ukloniti koristan kontekst, pa je praktičan kompromis **smanjivanje koje uzima u obzir gramatiku** i koje se **zaustavlja nakon dostizanja minimalnog broja tokena** (smanjuje šum, a zadržava dovoljno okolne strukture da uzorak ostane pogodan za mutacije).<sup>[[1]](#references)</sup>
 
-Praktično pravilo za korpus pri mutacionom fuzzing-u glasi: **dajte prednost malom skupu strukturno različitih seed-ova koji maksimizuju pokrivenost** u odnosu na veliku gomilu skoro identičnih duplikata. U praksi to obično podrazumeva sledeće.<sup>[[1]](#references)[[3]](#references)</sup>
+Praktično pravilo za korpus pri mutacionom fuzz testiranju glasi: **prednost dajte malom skupu strukturno različitih početnih uzoraka koji maksimizuju pokrivenost** , umesto velikoj gomili skoro identičnih primeraka. U praksi to obično znači sledeće.<sup>[[1]](#references)[[3]](#references)</sup>
 
-- Počnite od **uzoraka iz stvarnog sveta** (javni korpusi, crawling, snimljen saobraćaj, skupovi datoteka iz ekosistema ciljnog sistema).
-- Svedite ih na manji skup pomoću **minimizacije korpusa zasnovane na pokrivenosti**, umesto da zadržite svaki ispravan uzorak.
-- Neka seeds budu **dovoljno mali** da mutacije pogađaju smislena polja, umesto da se većina ciklusa troši na nebitne bajtove.
-- Ponovo pokrenite minimizaciju korpusa nakon većih izmena harness-a/instrumentacije, jer se „najbolji” korpus menja kada se promeni dostižnost koda.
+- Počnite od **uzoraka iz stvarnog sveta** (javnih korpusa, prikupljanja podataka sa veba, zabeleženog saobraćaja, skupova datoteka iz ciljnog ekosistema).
+- Pročistite ih pomoću **smanjivanja korpusa zasnovanog na pokrivenosti** , umesto da zadržite svaki ispravan uzorak.
+- Neka početni uzorci budu **dovoljno mali** da mutacije pogađaju smislena polja, umesto da se većina ciklusa troši na nebitne bajtove.
+- Ponovo smanjite korpus nakon većih promena testnog okruženja/instrumentacije, jer se „najbolji“ korpus menja kada se promeni dostižnost.
 
-## Veliki generisani programi i pristrasnost zbog vremenskih ograničenja
+## <span class="translation-source-anchor" id="large-generated-programs-and-timeout-bias"></span>Veliki generisani programi i pristrasnost zbog vremenskog ograničenja
 
-Pri fuzzing-u kompajlera i interpretera, ulaz možda mora da pređe **prag veličine generisanog koda**, umesto da dosegne novu granu parsera. U V8 [primeru pomeraja offset-a rukovaoca izuzecima](../binary-exploitation/chrome-exploiting.md#exception-handler-offsets-narrower-than-maximum-bytecode-size), ispravan testni slučaj morao je da premaši 256 MiB bytecode-a da bi skraćeni offset rukovaoca postao bitan. Ponovljene konstrukcije `yield*` mogle su da dostignu taj prag, ali kompajliranje testnog slučaja trajalo je nekoliko sekundi u debug build-u. Prednost malim ulazima i kratki vremenski limiti izvršavanja mogu da stave ovu klasu u nepovoljan položaj čak i kada je pokrivenost gramatike visoka. Pri proveri upakovanih offset-a ili drugih metapodataka osetljivih na dužinu, razmotrite pragove veličine i pravila za vremenska ograničenja odvojeno; ovaj savet za kampanju predstavlja zaključak izveden iz prijavljenog načina otkaza.<sup>[[29]](#references)</sup>
+Pri fuzz testiranju kompajlera i interpretera, ulaz će možda morati da pređe **prag veličine generisanog koda** , a ne da aktivira novu granu parsera. U [primeru pomeraja rukovaoca izuzetkom](../binary-exploitation/chrome-exploiting.md#exception-handler-offsets-narrower-than-maximum-bytecode-size) u V8, validan testni primer morao je da sadrži više od 256 MiB bajtkoda pre nego što je skraćeni pomeraj rukovaoca postao bitan. Ponovljene konstrukcije `yield*` mogle su da dostignu tu granicu, ali je kompajliranje testnog primera trajalo nekoliko sekundi u verziji za otklanjanje grešaka. Prednost koja se daje malim ulazima i kratka vremenska ograničenja izvršavanja mogu nepovoljno da utiču na ovu klasu, čak i kada je pokrivenost gramatike velika. Pri proveri upakovanih pomeraja ili drugih metapodataka osetljivih na dužinu, razmotrite odvojeno pragove veličine i politiku vremenskih ograničenja; ovaj savet za kampanju predstavlja zaključak izveden iz opisanog načina otkaza.<sup>[[29]](#references)</sup>
 
-## Mutacije prilagođene poređenjima za magične vrednosti
+## <span class="translation-source-anchor" id="comparison-aware-mutation-for-magic-values"></span>Mutacije koje uzimaju u obzir poređenja za magične vrednosti
 
-Čest razlog zbog kog fuzzers prestanu da napreduju nisu sintaksa, već **stroga poređenja**: magični bajtovi, provere dužine, enum stringovi, kontrolne sume ili vrednosti za izbor parsera, zaštićene pomoću `memcmp`, switch tabela ili niza poređenja. Čiste nasumične mutacije rasipaju cikluse pokušavajući da pogode ove vrednosti bajt po bajt.
+Чест разлог због ког фузери стагнирају нису синтаксне грешке, већ **тешка поређења**: магични бајтови, провере дужине, ниске са вредностима набрајања, контролне суме или вредности за усмеравање парсера, заштићене помоћу `memcmp`, табела switch или низа поређења. Чисто насумично мутирање троши циклусе покушавајући да погоди ове вредности бајт по бајт.
 
-Za ove ciljeve koristite **praćenje poređenja** (na primer, AFL++ `CMPLOG` / Redqueen pristupe) kako bi fuzzer mogao da posmatra operande neuspelih poređenja i usmerava mutacije ka vrednostima koje ih zadovoljavaju.<sup>[[3]](#references)</sup>
+За ове циљеве користите **праћење поређења** (на пример, токове рада у стилу AFL++ `CMPLOG` / Redqueen) како би фузер могао да уочи операнде неуспелих поређења и усмери мутације ка вредностима које задовољавају те услове.<sup>[[3]](#references)</sup>
 
 ```bash
 ./configure --cc=afl-clang-fast
@@ -44,57 +44,57 @@ cp ./target ./target.cmplog
 afl-fuzz -i in -o out -c ./target.cmplog -- ./target.afl @@
 ```
 
-**Praktične napomene:**
+**Практичне напомене:**
 
-- Ovo je naročito korisno kada cilj skriva duboku logiku iza **potpisa datoteka**, **protocol verbs**, **type tags** ili **bitova funkcionalnosti koji zavise od verzije**.
-- Kombinujte ovo sa **rečnicima** izdvojenim iz stvarnih uzoraka, specifikacija protokola ili debug logova. Mali rečnik sa gramatičkim tokenima, imenima chunk-ova, glagolima i delimiterima često vredi više od ogromne generičke liste reči.
-- Ako cilj izvršava mnogo uzastopnih provera, prvo rešite najranija poređenja „magic“ vrednosti, a zatim ponovo minimizujte dobijeni korpus kako bi kasnije faze počinjale od već validnih prefiksa.
+- Ово је нарочито корисно када циљ приступ дубљој логици условљава **потписима датотека**, **глаголима протокола**, **ознакама типа** или **битовима функција зависним од верзије**.
+- Упарите ово са **речницима** издвојеним из стварних узорака, спецификација протокола или евиденција за отклањање грешака. Мали речник са граматичким токенима, називима делова, глаголима и граничницима често је кориснији од огромне генеричке листе речи.
+- Ако циљ обавља много узастопних провера, најпре решите најранија поређења са „магичним“ вредностима, а затим поново минимизујте добијени корпус како би касније фазе кретале од већ исправних префикса.
 
-## Fuzzing API-ja za datoteke koji skrivaju jezik za nazive datoteka
+## <span class="translation-source-anchor" id="fuzzing-file-apis-that-hide-a-filename-language"></span>Фазинг API-ја за датотеке који крију језик назива датотеке
 
-Parametar nazvan `filename`, `path` ili `URL` može biti ulazna tačka za interpreter, a ne doslovno traženje datoteke. Na primer, CFITSIO Extended Filename Syntax (EFS) obrađuje selektore u uglastim zagradama, izraze za redove/piksele, izračunate kolone, histograme i transformacije pre nego što vrati otvoreni objekat; neki oblici prave i privremene kopije. Tokom mapiranja površine napada, klasifikujte svaki API za otvaranje/uvoz kao **doslovnu putanju** ili **interpretiranu putanju**, a zatim fuzz-ujte produkcionu ulaznu tačku koju aplikacije zaista pozivaju.<sup>[[20]](#references)[[22]](#references)</sup>
+Параметар назван `filename`, `path` или `URL` може бити улазна тачка интерпретатора, а не дословно тражење датотеке. На пример, CFITSIO Extended Filename Syntax (EFS) обрађује селекторе у угластим заградама, изразе за редове/пикселе, израчунате колоне, хистограме и трансформације пре него што врати отворени објекат; неки облици такође праве привремене копије. Током мапирања површине напада, класификујте сваки API за отварање/увоз као **путању која се дословно тумачи** или **интерпретирану путању**, а затим фузајте улазну тачку за продукцију коју апликације заиста позивају.<sup>[[20]](#references)[[22]](#references)</sup>
 
-Za rezultujuće primitive za SSRF, kopiranje datoteka i rukovanje protokolima — kao i bezbednije API-je koji koriste doslovne putanje — pogledajte [Mini-jezici za nazive datoteka kao primitive za SSRF/datoteke](../pentesting-web/ssrf-server-side-request-forgery/index.html#filename-mini-languages-as-ssrffile-primitives-cfitsio-efs).<sup>[[20]](#references)</sup>
+За настале примитиве SSRF-а, копирања датотека и обрађивача протокола — као и безбедније API-је за дословне путање — погледајте [Минијезици назива датотека као примитиве за SSRF/рад са датотекама](../pentesting-web/ssrf-server-side-request-forgery/index.html#filename-mini-languages-as-ssrffile-primitives-cfitsio-efs).<sup>[[20]](#references)</sup>
 
-### Odvojite prateći objekat od programa koji se fuzz-uje
+### <span class="translation-source-anchor" id="keep-the-backing-object-separate-from-the-fuzzed-program"></span>Држите пратећи објекат одвојено од програма који се фузује
 
-Kada se gramatika nalazi u sufiksu naziva datoteke, menjanje samo bajtova referencirane datoteke neće dosegnuti parser. Umesto toga, mali harness može da učita jedan testcase kao string i prosledi ga API-ju za interpretirano otvaranje; CFITSIO kampanja dosegla je većinu EFS parsera i evaluatora pozivanjem `fits_open_file()` u režimu samo za čitanje. Validne prateće datoteke držite odvojeno kako bi izmene mogle da se usredsrede na jezik selektora/izraza, umesto da stalno narušavaju osnovnu putanju.<sup>[[22]](#references)</sup>
+Када је граматика смештена у суфиксу назива датотеке, мутирање само бајтова референциране датотеке заобилази парсер. Уместо тога, мали тестни програм може да прочита један тестни случај као ниску и проследи га API-ју за интерпретирано отварање; кампања за CFITSIO досегла је већину EFS парсера и евалуатора позивањем функције `fits_open_file()` у режиму само за читање. Држите исправне пратеће датотеке доступним одвојено како би мутације могле да се усредсреде на језик селектора/израза, уместо да стално кваре основну путању.<sup>[[22]](#references)</sup>
 
-Koristite seed-ove koji svaki dosežu drugu porodicu gramatike, a zatim napravite sažet rečnik na osnovu specifikacije i izvornog koda lexer-a/parsera. Ako se pokrivenost zaustavi, a ulazi stalno završavaju na istoj putanji sintaksne greške, sačuvajte validne prefikse i dodajte delimitere, operatore, ključne reči, nazive funkcija i reprezentativna imena polja, umesto da samo produžavate vreme nasumičnog menjanja.<sup>[[22]](#references)</sup>
+Користите почетне узорке од којих сваки досеже другу граматичку породицу, а затим из спецификације и изворног кода лексера/парсера изведите компактан речник. Ако покривеност стагнира док улази изнова падају на истој путањи синтаксне грешке, сачувајте исправне префиксе и додајте граничнике, операторе, кључне речи, називе функција и репрезентативне називе поља, уместо да само продужавате време насумичних мутација.<sup>[[22]](#references)</sup>
 
-Pokrenite harness sa rečnikom gramatike, na primer:<sup>[[3]](#references)[[22]](#references)</sup>
+Покрените тестни програм са граматичким речником, на пример:<sup>[[3]](#references)[[22]](#references)</sup>
 
 ```bash
 afl-fuzz -i filename-seeds -o out -x filename-language.dict -- ./filename-harness @@
 ```
 
-### Ograničite sporedne efekte „read-only“ harness-a
+### <span class="translation-source-anchor" id="contain-read-only-harness-side-effects"></span>Ограничите нежељене ефекте тестног програма „само за читање“
 
-Zastavica biblioteke „read-only“ ne garantuje testcase bez sporednih efekata: jezik naziva datoteka može da prepiše ulaz, napravi izlazne datoteke ili materijalizuje privremene objekte. CFITSIO kampanja je u početku uništavala seed datoteke i ostavljala neočekivane datoteke širom sistema datoteka, pa su čišćenje i izolacija bili neophodni.<sup>[[22]](#references)</sup>
+Ознака библиотеке за режим само за читање не гарантује да тестни случај нема нежељених ефеката: језик назива датотеке може да препише улаз, креира излазне датотеке или материјализује привремене објекте. Кампања за CFITSIO је у почетку уништавала почетне датотеке и остављала неочекиване датотеке по систему датотека, па су били неопходни чишћење и изолација.<sup>[[22]](#references)</sup>
 
-- Dodelite svakom worker-u zaseban radni direktorijum za jednokratnu upotrebu i privatni privremeni direktorijum.
-- Izložite kopije kanonskih pratećih datoteka; nikada ne dozvolite da target menja jedinu kopiju corpus-a.
-- Onemogućite mrežni pristup osim ako su udaljeni backend-i predviđeni target, a putanje za upis ograničite pomoću container-a, mount namespace-a ili ekvivalentnog sandbox-a.
-- Resetujte direktorijum nakon svakog izvršavanja ili grupe worker-a i tretirajte neočekivane promene sistema datoteka kao dodatne nalaze.
+- Сваком раднику доделите привремени радни директоријум и приватни привремени директоријум.
+- Изложите копије канонских пратећих датотека; никада не дозволите да циљ измени једину копију корпуса.
+- Онемогућите приступ мрежи, осим ако су удаљени позадински системи предвиђени као циљ, и ограничите путање за писање помоћу контејнера, простора имена за монтирање или еквивалентног окружења за изолацију.
+- Resetujte direktorijum nakon svakog izvršavanja ili serije radača i tretirajte neočekivane promene u sistemu datoteka kao dodatne nalaze.
 
-### Petlja od crash-a do patch-a do fuzzing-a
+### <span class="translation-source-anchor" id="crash-to-patch-to-fuzz-loop"></span>Ciklus od pada do zakrpe i fuzz testiranja
 
-Grupišite crash-eve pre popravke da hiljade artefakata ne bi postale hiljade zadataka za patch. U CFITSIO proceni, AFLTriage je sveo početni skup crash-eva na nekoliko osnovnih uzroka; rezultujući savetodavni izveštaj prikazuje različite greške, uključujući neispravne provere veličine odredišta, zastarele pokazivače nakon `realloc()`, aritmetičke greške i nebezbedne putanje za čišćenje parser-a.<sup>[[21]](#references)[[22]](#references)</sup>
+Grupišite padove pre popravke kako hiljade artefakata ne bi postale hiljade zadataka za zakrpe. U proceni CFITSIO-a, AFLTriage je sveo početni skup padova na nekoliko osnovnih uzroka; iz pratećeg savetovanja vide se različiti kvarovi, uključujući neispravne provere veličine odredišta, zastarele pokazivače nakon `realloc()`, aritmetičke greške i nebezbedne putanje čišćenja parsera.<sup>[[21]](#references)[[22]](#references)</sup>
 
-1. Svedite reprezentativan ulaz iz svake grupe na najmanju meru i ponovite reprodukciju uz AddressSanitizer.
-2. Zabeležite tačan pristup koji izaziva grešku, lokaciju u izvornom kodu, istoriju alokacije i oslobađanja memorije i stanje parser-a zbog kog je narušen invariant.
-3. Primeni jedan usko usmeren potencijalni patch i ponovo izgradite program uz istu instrumentaciju za pokrivenost i sanitizer.
-4. Ponovo pokrenite originalni reproducer **i sve ulaze iz njegove grupe**; uključite i detekciju curenja jer popravka problema sa bezbednošću memorije može da naruši upravljanje resursima na putanji greške.
-5. Pokrenite funkcionalne testove sa stvarnim datotekama, a zatim nastavite iz akumuliranog queue-a (ili ponovo uvezite taj queue ako engine zahteva nov izlazni direktorijum nakon promene binarne datoteke).
-6. Ponavljajte postupak: uklanjanje prvog, plitkog crash-a često omogućava postojećim seed-ovima da stignu do dubljeg stanja parser-a.
+1. Svedite reprezentativni ulaz za svaki klaster na najmanju meru i reprodukujte ga uz AddressSanitizer.
+2. Zabeležite tačan pristup koji je izazvao grešku, lokaciju u izvornom kodu, istoriju alokacije i oslobađanja memorije i stanje parsera zbog kog je invarijanta postala netačna.
+3. Primenite jednu usko usmerenu probnu zakrpu i ponovo izgradite program uz istu instrumentaciju pokrivenosti i sanitajzera.
+4. Ponovo pokrenite originalni reproduktor **i svaki ulaz iz njegovog klastera**; uključite i otkrivanje curenja jer popravka bezbednosti memorije može da naruši vlasništvo nad memorijom na putanji greške.
+5. Pokrenite funkcionalne testove sa stvarnim datotekama, a zatim nastavite iz akumuliranog reda čekanja (ili ponovo uvezite taj red ako mehanizam zahteva nov izlazni direktorijum nakon promene binarne datoteke).
+6. Ponavljajte: uklanjanje prvog, površinskog pada često omogućava postojećim početnim ulazima da dospeju u dublje stanje parsera.
 
-LLM može da ubrza 2. korak i sastavi nacrt za 3. korak ako mu se dostave ulaz koji izaziva crash, izveštaj sanitizer-a, harness i relevantni izvorni kod, ali njegov patch se i dalje mora smatrati nepouzdanim. O tome da li će popravka biti prihvaćena odlučuju ponovljeno pokretanje uz sanitizer i regresioni testovi, a ne objašnjenje modela.<sup>[[22]](#references)</sup>
+LLM može da ubrza korak 2 i pripremi nacrt koraka 3 ako mu se dostave ulaz koji izaziva pad, izveštaj sanitajzera, testni okvir i relevantni izvorni kod, ali njegova zakrpa ostaje nepouzdana. O prihvatanju popravke odlučuju ponovna provera sanitajzerom i regresione kontrolne tačke, a ne objašnjenje modela.<sup>[[22]](#references)</sup>
 
-## Bogatije povratne informacije kada pokrivenost ivica ne razlikuje različite putanje
+## <span class="translation-source-anchor" id="richer-feedback-when-edge-coverage-collapses-different-paths"></span>Bogatije povratne informacije kada pokrivenost ivica spaja različite putanje
 
-Uobičajena pokrivenost ivica ne može da razlikuje dva izvršavanja koja prolaze kroz isti helper iz različitih pozivalaca ili koriste različite kombinacije grana unutar funkcije. To je važno kod deljenih decoder-a, dispečera protokola i helper-a interpreter-a, gde **putanja** do ivice određuje aktivno stanje. Naivno praćenje svakog konteksta pozivanja takođe je rizično: mapa pokrivenosti i queue mogu naglo da porastu. Istraživanja fuzzing-a osetljivog na kontekst zato preporučuju preciziranje samo obećavajućih konteksta, umesto tretiranja celog grafa poziva kao osetljivog na kontekst.<sup>[[14]](#references)</sup>
+Uobičajena pokrivenost ivica ne može da razlikuje dva izvršavanja koja prolaze kroz istu pomoćnu funkciju iz različitih pozivalaca ili kombinuju različite grane unutar funkcije. To je važno kod deljenih dekodera, dispečera protokola i pomoćnih funkcija interpretera, gde **putanja** do ivice određuje aktivno stanje. Naivno praćenje svakog konteksta pozivanja takođe je opasno: mapa pokrivenosti i red čekanja mogu nekontrolisano da se uvećaju. Zato istraživanja fuzz testiranja osetljivog na kontekst preporučuju da se detaljnije obrađuju samo obećavajući konteksti, umesto da se ceo graf poziva tretira kao osetljiv na kontekst.<sup>[[14]](#references)</sup>
 
-Novije verzije AFL++ podržavaju **Ball-Larus pokrivenost putanja po funkciji** pored uobičajene pokrivenosti ivica. Ona dodeljuje feature svakoj acikličkoj putanji kroz funkciju; povratne ivice petlji se uklanjaju, tako da ove povratne informacije razlikuju kombinacije grana, ali **ne i broj iteracija petlje**. Počnite od opuštenog nivoa `1`, a zatim strože režime ograničite na sumnjiv kod parser-a i mašine stanja, jer broj putanja može eksponencijalno da raste.<sup>[[13]](#references)</sup>
+Novije verzije AFL++ podržavaju **pokrivenost putanja po funkciji metodom Ball-Larus** , pored uobičajene pokrivenosti ivica. Dodeljuju obeležje svakoj acikličnoj putanji kroz funkciju; povratne grane u petljama se uklanjaju, pa ova povratna informacija razlikuje kombinacije grana, ali **ne i broj iteracija petlje**. Počnite od blažeg nivoa `1`, a zatim primenite strože režime samo na sumnjivi kod parsera ili mašine stanja jer broj putanja može eksponencijalno da raste.<sup>[[13]](#references)</sup>
 
 ```bash
 make clean
@@ -106,7 +106,7 @@ make -j"$(nproc)"
 afl-fuzz -i in -o out -- ./target @@
 ```
 
-Za pomoćnu funkciju koja se poziva sa mnogih bezbednosno relevantnih mesta, LTO režim može da kombinuje putanju svake funkcije sa njenim neposrednim mestom poziva:<sup>[[13]](#references)</sup>
+Za pomoćnu funkciju koja se poziva sa mnogo bezbednosno važnih mesta, LTO režim može da kombinuje svaku putanju funkcije sa neposrednim mestom pozivanja:<sup>[[13]](#references)</sup>
 
 ```bash
 make clean
@@ -119,50 +119,50 @@ make -j"$(nproc)"
 afl-fuzz -i in -o out -- ./target @@
 ```
 
-**Smernice za kampanju:** oprezno primenjujte bogatije povratne informacije i pratite njihovu cenu u coverage-map/queue resursima.<sup>[[13]](#references)[[14]](#references)</sup>
+**Smernice za kampanju:** pažljivo primenjujte bogatije povratne informacije i pratite njihovu cenu u pogledu mape pokrivenosti i reda čekanja.<sup>[[13]](#references)[[14]](#references)</sup>
 
-- Paralelno pokrenite običnu instancu sa edge-coverage; bogatije povratne informacije su korisne samo ako dodatna cena za queue/map ne smanji broj izvršavanja u sekundi.
-- Koristite `AFL_LLVM_ALLOWLIST` da biste ograničili path/caller instrumentaciju kada velike biblioteke sa mnogo šablona ili generički uslužni kod dominiraju mapom.
-- Funkcije sa previše acikličnih putanja mogu da se preskoče u AFL++; upozorenja tokom kompilacije ukazuju na to da je za cilj potrebno allowlisting ili manje strog nivo.
-- Caller + path coverage podržava samo jednu dubinu pozivaoca. Nemojte ga kombinovati sa dubljim context stackovima.
-- ID-jevi putanja mogu da se menjaju između glavnih verzija LLVM-a. Tokom kampanje koristite fiksiran toolchain i nemojte sinhronizovati korpuse zasnovane na PATH-u kao da su njihovi ID-jevi funkcija stabilni između buildova.
-- Ove povratne informacije dopunjuju `CMPLOG`: praćenje poređenja rešava pitanje **koja vrednost prolazi kroz guard**, dok path/caller povratne informacije čuvaju **koja ruta i kombinacija grana su dovele do nje**.
+- Pokrenite paralelno i instancu sa uobičajenom pokrivenošću ivica; bogatije povratne informacije korisne su samo ako dodatni trošak mape i reda čekanja ne uništava broj izvršavanja u sekundi.
+- Koristite `AFL_LLVM_ALLOWLIST` da ograničite instrumentaciju putanja i pozivalaca kada velike biblioteke prepune šablona ili generički pomoćni kod zauzimaju veći deo mape.
+- Функције са прекомерним бројем ацикличних путања AFL++ може да прескочи; упозорења током компилације указују на то да циљ треба додати на листу дозвољених или користити мање строг ниво.
+- Покривеност позиваоца и путање подржава само један ниво позиваоца. Немојте је комбиновати са дубљим стековима контекста.
+- Идентификатори путања могу да се мењају између главних верзија LLVM-а. Током кампање користите фиксни ланац алата и немојте синхронизовати PATH корпусе као да су њихови идентификатори функција стабилни између компилација.
+- Ове повратне информације допуњују `CMPLOG`: праћење поређења решава питање **која вредност пролази проверу**, док повратне информације о путањи и позиваоцу чувају податак о томе **која путања и комбинација грана су довеле до ње**.
 
-## Stateful Fuzzing: Sekvence su seedovi
+## <span class="translation-source-anchor" id="stateful-fuzzing-sequences-are-seeds"></span>Фазно фази тестирање: секвенце су почетни улази
 
-Kod **protokola**, **autentifikovanih tokova rada** i **parsera u više faza**, zanimljiva jedinica često nije pojedinačni blob, već **sekvenca poruka**. Spajanje celog transkripta u jednu datoteku i njegovo nasumično mutiranje obično je neefikasno jer fuzzer podjednako mutira svaki korak, čak i kada samo kasnija poruka dostiže osetljivo stanje.<sup>[[4]](#references)</sup>
+Код **протокола**, **аутентификованих токова рада** и **вишефазних парсера**, занимљива јединица често није један низ бајтова, већ **секвенца порука**. Спајање целог записа комуникације у једну датотеку и његово насумично мутирање обично је неефикасно, јер фази тестер подједнако мутира сваки корак, чак и када само каснија порука досеже рањиво стање.<sup>[[4]](#references)</sup>
 
-Efikasniji pristup je da se **sama sekvenca** tretira kao seed, a da se **uočljivo stanje** (kodovi odgovora, stanja protokola, faze parsera, tipovi vraćenih objekata) koristi kao dodatna povratna informacija.<sup>[[4]](#references)</sup>
+Ефикаснији приступ је да се **сама секвенца третира као почетни улаз** и да се као додатне повратне информације користи **уочљиво стање** (кодови одговора, стања протокола, фазе парсера, типови враћених објеката).<sup>[[4]](#references)</sup>
 
-- Zadržite **validne prefiksne poruke** nepromenjene i usmerite mutacije na poruku koja **pokreće prelaz**.
-- Keširajte identifikatore i vrednosti koje generiše server iz prethodnih odgovora kada od njih zavisi sledeći korak.
-- Dajte prednost mutiranju i spajanju pojedinačnih poruka umesto mutiranju celog serijalizovanog transkripta kao neprozirnog bloba.
-- Ako protokol izlaže smislene kodove odgovora, koristite ih kao **jeftin oracle stanja** da biste dali prioritet sekvencama koje napreduju dublje.
+- Сачувајте **важеће поруке префикса** и усмерите мутације на поруку која **покреће прелаз** .
+- Кеширајте идентификаторе и вредности које генерише сервер из претходних одговора када од њих зависи следећи корак.
+- Дајте предност мутирању и спајању појединачних порука уместо мутирању целог серијализованог записа као непрозирне целине.
+- Ако протокол пружа смислене кодове одговора, користите их као **једноставан оракул стања** да бисте дали предност секвенцама које напредују дубље.
 
-Iz istog razloga vanilla fuzzing u stilu rada sa datotekama često ne otkriva autentifikovane bagove, skrivene prelaze ili bagove parsera koji se javljaju „tek nakon rukovanja“: fuzzer mora da sačuva **redosled, stanje i zavisnosti**, a ne samo strukturu.<sup>[[4]](#references)</sup>
+Из истог разлога се грешке у аутентификованим токовима, скривени прелази или грешке парсера које се јављају „тек после руковања“ често не откривају уобичајеним фази тестирањем датотека: фази тестер мора да очува **редослед, стање и зависности**, а не само структуру.<sup>[[4]](#references)</sup>
 
-### Android Binder: fuzzing drajvera sa više klijenata
+### <span class="translation-source-anchor" id="android-binder-multi-client-driver-fuzzing"></span>Android Binder: фази тестирање вишеклијентског управљачког програма
 
-Visoka edge coverage i dalje može da propusti bagove IPC drajvera jer coverage ne opisuje **vlasništvo nad objektima, brojače referenci, poruke na čekanju, redosled čišćenja ni preplitanje niti**. Stranica [Android Binder IPC internals](../binary-exploitation/linux-kernel-exploitation/android-binder-ipc-internals-kernel-vulnerability-research.md) obrađuje model objekata drajvera; ovaj primer se fokusira na harness fuzzera. Android Binder je koristan model: nije dovoljno dostići i putanje alokacije i oslobađanja ako fuzzer ne može da natera više procesa da rade nad istim objektom kernela propisanim redosledom.<sup>[[15]](#references)</sup>
+Велика покривеност грана и даље може да пропусти грешке IPC управљачког програма, јер покривеност не описује **власништво над објектима, бројачке референци, поруке на чекању, редослед чишћења нити испреплитање нити**. Страница [Интерни механизми Android Binder IPC-а](../binary-exploitation/linux-kernel-exploitation/android-binder-ipc-internals-kernel-vulnerability-research.md) обрађује модел објеката управљачког програма; овај пример је усмерен на тестни оквир фази тестера. Android Binder је користан пример: достизање путања за доделу и ослобађање меморије није довољно ако фази тестер не може да натера више процеса да делују над истим објектом језгра потребним редоследом.<sup>[[15]](#references)</sup>
 
-#### Modelujte protokol, a ne izolovane `ioctl` baferе
+#### <span class="translation-source-anchor" id="model-the-protocol-not-isolated-ioctl-buffers"></span>Моделујте протокол, а не изоловане бафере `ioctl`
 
-Predstavite testni slučaj kao uređenu gramatiku **identitet klijenta + operacija + strukturisani argumenti**. Binder LKL fuzzer koristi protobuf i `libprotobuf-mutator`, uz jedan persistentni klijent menadžera konteksta i dva obična klijenta. Semantički harness zatim čuva relacije koje bi nasumično mutiranje bajtova uništilo.<sup>[[15]](#references)</sup>
+Представите тестни случај као уређену граматику облика **идентитет клијента + операција + структурирани аргументи**. Фази тестер Binder LKL користи protobuf и `libprotobuf-mutator`, са једним постојаним клијентом менаџера контекста и два обична клијента. Семантички тестни оквир затим чува односе које би слепа мутација бајтова уништила.<sup>[[15]](#references)</sup>
 
-- Keširajte vrednosti koje vrate prethodne operacije. Na primer, `BC_FREE_BUFFER` mora ponovo da koristi pokazivač na bafer transakcije koji je vratilo prethodno `ioctl` pozivanje.
-- Generišite podrazumevane validne odgovore kako bi sinhrone transakcije mogle da se završe, a kasnije operacije ostale dostupne.
-- Odbacujte nemoguće prelaze, kao što su transakcije samom sebi ili više transakcija na čekanju za isti cilj.
-- Držite singleton bootstrap stanje van resetovanja za svaki ulaz. Binder dozvoljava samo jednu registraciju `BINDER_SET_CONTEXT_MGR` tokom jednog pokretanja sistema, pa bi stalno uništavanje i ponovno kreiranje tog klijenta učinilo kasnije ulaze nevažećim.
+- Кеширајте вредности које враћају претходне операције. На пример, `BC_FREE_BUFFER` мора поново да користи показивач на трансакциони бафер који је вратио претходни `ioctl`.
+- Генеришите важеће подразумеване одговоре како би синхроне трансакције могле да се доврше и како би касније операције остале доступне.
+- Одбаците немогуће прелазе, као што су трансакције самом себи или више трансакција на чекању ка истом одредишту.
+- Оставите стање једнократног покретања изван ресетовања за сваки унос. Binder дозвољава само једну регистрацију `BINDER_SET_CONTEXT_MGR` по покретању, па би поновно уништавање и креирање тог клијента учинило касније уносе неважећим.
 
-Korisni šablon za trku životnog ciklusa jeste da jedan klijent prenese objekat, pokrene čišćenje niti ili procesa, a da istovremeno klijent primalac oslobodi bafer transakcije. U primeru CVE-2020-0423, prenos `BINDER_TYPE_WEAK_BINDER` praćen trkom između `BINDER_THREAD_EXIT` i `BC_FREE_BUFFER` mogao je da oslobodi ugrađeni `binder_work` dok ga je putanja čišćenja niti koja se gasila još koristila.<sup>[[15]](#references)</sup>
+Корисни шаблон за испитивање трке у животном веку јесте да један клијент пренесе објекат, покрене чишћење нити или процеса, а да истовремено клијент прималац ослободи трансакциони бафер. У примеру CVE-2020-0423, пренос `BINDER_TYPE_WEAK_BINDER` праћен са `BINDER_THREAD_EXIT`, који се надметао са `BC_FREE_BUFFER`, могао је да ослободи уграђени `binder_work` док га је путања чишћења нити на изласку још користила.<sup>[[15]](#references)</sup>
 
-#### Ponovno uvođenje kontrolisanog preplitanja u kernel u userspace-u
+#### <span class="translation-source-anchor" id="reintroduce-controlled-interleavings-in-a-userspace-kernel"></span>Поново уведите контролисана преплитања извршавања у језгро у корисничком простору
 
-[Linux Kernel Library (LKL)](https://github.com/lkl/linux) povezuje stvarni kod kernela sa harnessom u userspace-u i izlaže njegov syscall interfejs putem `lkl_syscall`. Tako se protobuf stanje, coverage i KASAN lako koordiniraju u jednom procesu. LKL obično izvršava syscall bez prekidanja druge niti kernela. Za kampanje trka zato umetnite tačke `schedule()` oko odabranih granica zaključavanja/otključavanja i životnog ciklusa, pa pustite harness da nasumično bira sledećeg klijenta pri svakom ustupanju izvršavanja. Pažljivo birajte ove tačke jer svaka povećava prostor pretrage raspoređivanja. Nasumični raspoređivač koji su opisali istraživači **nije** deo upstream Binder fuzzera.<sup>[[15]](#references)</sup>
+[Linux Kernel Library (LKL)](https://github.com/lkl/linux) повезује стварни код језгра са тестним окружењем у корисничком простору и излаже његов системски позивни интерфејс преко `lkl_syscall`. Тако је лако координисати protobuf стање, покривеност и KASAN у једном процесу. Међутим, LKL обично извршава системски позив без прекидања од стране друге нити језгра. За кампање испитивања трка, уметните тачке `schedule()` око одабраних граница закључавања/откључавања и животног века, а затим препустите тестном окружењу да насумично изабере следећег клијента при сваком уступању извршавања. Пажљиво бирајте ове тачке јер свака увећава простор претраге распоређивања. Насумични планер који су описали истраживачи **није** део узводног Binder фузера.<sup>[[15]](#references)</sup>
 
-#### Buildovanje i ponovno pokretanje serijalizovanih regresionih seedova
+#### <span class="translation-source-anchor" id="build-and-replay-serialized-regression-seeds"></span>Изградите и поново репродукујте серијализована семена за регресионо тестирање
 
-Upstream harness fiksira kompatibilnu verziju `libprotobuf-mutator`, uključuje LKL fuzzing instrumentaciju i KASAN pomoću `LKL_FUZZING=1`, a za Binder uključuje i `CONFIG_MMU` pomoću `MMU=1`.<sup>[[16]](#references)</sup>
+Узводно тестно окружење фиксира компатибилну верзију `libprotobuf-mutator`, укључује инструментацију за LKL фази тестирање и KASAN помоћу `LKL_FUZZING=1` и укључује `CONFIG_MMU` за Binder помоћу `MMU=1`.<sup>[[16]](#references)</sup>
 
 ```bash
 PROTOBUF_MUTATOR_DIR=/tmp/libprotobuf-mutator \
@@ -173,29 +173,29 @@ make -C tools/lkl LKL_FUZZING=1 MMU=1 \
   clean-conf fuzzers -j"$(nproc)"
 ```
 
-Nakon preuzimanja namerno ranjive revizije ili primene rollback zakrpa dokumentovanih u upstream-u, serijalizovano seme može da reprodukuje ceo prelaz stanja sa više klijenata, bez rekonstrukcije u ad-hoc C proof of concept-u:<sup>[[16]](#references)</sup>
+Након преузимања намерно рањиве ревизије или примене исправки за враћање измена документованих узводно, серијализовано семе може да понови целокупан прелаз стања са више клијената, без потребе да га реконструишете у произвољно сачињеном C доказу концепта:<sup>[[16]](#references)</sup>
 
 ```bash
 tools/lkl/fuzzers/binder/binder-fuzzer \
   tools/lkl/fuzzers/binder/seeds/CVE-2023-20938
 ```
 
-Tretirajte dobijeni KASAN use-after-free kao potvrdu da je seed stigao do ranjive putanje životnog ciklusa. To **ne** dokazuje postojanje kasnijih primitiva potrebnih za izvršavanje koda u kernelu ili eskalaciju privilegija.<sup>[[16]](#references)</sup>
+Третирајте насталу KASAN грешку употребе после ослобађања као потврду да је семе стигло до рањиве путање животног века. Она **не** доказује постојање каснијих примитива потребних за извршавање кода језгра или ескалацију привилегија.<sup>[[16]](#references)</sup>
 
-## Trik raznovrsnosti na jednoj mašini (u stilu Jackalope)
+## <span class="translation-source-anchor" id="single-machine-diversity-trick-jackalope-style"></span>Трик за разноврсност на једној машини (у стилу Jackalope-а)
 
-Praktičan način da se spoje **generativna novost** i **ponovna upotreba pokrivenosti** jeste da se **kratkotrajni worker-i restartuju** nad persistent serverom. Svaki worker počinje s praznim corpus-om, sinhronizuje se nakon `T` sekundi, još `T` sekundi radi nad kombinovanim corpus-om, ponovo se sinhronizuje, a zatim se gasi. Tako se dobijaju **sveže strukture u svakoj generaciji**, uz istovremeno iskorišćavanje akumulirane pokrivenosti.<sup>[[1]](#references)[[2]](#references)</sup>
+Практичан начин да спојите **генеративну новину** са **поновним коришћењем покривености** јесте да **поново покрећете краткотрајне раднике** уз постојани сервер. Сваки радник почиње са празним корпусом, синхронизује се након `T` секунди, ради још `T` секунди над обједињеним корпусом, поново се синхронизује, а затим завршава рад. Тако се добијају **свеже структуре у свакој генерацији** , уз истовремено коришћење акумулиране покривености.<sup>[[1]](#references)[[2]](#references)</sup>
 
-**Server:**
+**Сервер:**
 
 ```bash
 /path/to/fuzzer -start_server 127.0.0.1:8337 -out serverout
 ```
 
-**Sekvencijalni radnici (primer petlje):**
+**Секвенцијални радници (пример петље):**
 
 <details>
-<summary>Jackalope petlja za ponovno pokretanje radnika</summary>
+<summary>Петља за поновно покретање Jackalope радника</summary>
 
 ```python
 import subprocess
@@ -228,40 +228,40 @@ while True:
 
 **Napomene:**
 
-- `-in empty` forsira **novi corpus** pri svakoj generaciji.
-- `-server_update_interval T` približno simulira **odloženu sinhronizaciju** (prvo novine, zatim ponovna upotreba).
-- U režimu grammar fuzzing, **početna sinhronizacija sa serverom se podrazumevano preskače** (nema potrebe za `-skip_initial_server_sync`).
-- Optimalna vrednost `T` **zavisi od cilja**; obično najbolje funkcioniše promena nakon što worker pronađe većinu „lake“ pokrivenosti.
+- `-in empty` приморава на **свеж корпус** у свакој генерацији.
+- `-server_update_interval T` приближно остварује **одложену синхронизацију** (прво новина, затим поновно коришћење).
+- U režimu fuzzing-a gramatike, **početna sinhronizacija sa serverom se podrazumevano preskače** (nije potrebno `-skip_initial_server_sync`).
+- Optimalno `T` zavisi od **cilja**; najbolje je obično prebaciti se nakon što radni proces pronađe većinu „lake“ pokrivenosti.
 
-## Snapshot Fuzzing za ciljeve koje je teško pripremiti za testiranje
+## <span class="translation-source-anchor" id="snapshot-fuzzing-for-hard-to-harness-targets"></span>Fuzzing pomoću snimaka za ciljeve koje je teško pripremiti za testiranje
 
-Kada kod koji želite da testirate postane dostupan tek **nakon dugog pripremnog postupka** (pokretanja VM-a, dovršetka prijave, prijema paketa, parsiranja containera, inicijalizacije servisa), korisna alternativa je **snapshot fuzzing**: snimite stanje spremnog procesa ili VM-a, ubacite svaki test case u ulazni put cilja, izvršavajte do crash/timeout-а i vratite снимак. Тако се избегава понављање иницијализације или префикса протокола, па је овај приступ користан за **мрежне сервисе**, **firmware**, **attack surface након аутентификације** и **binary-only циљеве**.<sup>[[9]](#references)[[10]](#references)</sup>
+Kada kod koji želite da testirate postane dostupan tek **nakon dugotrajne pripreme** (pokretanja virtuelne mašine, prijave, prijema paketa, parsiranja kontejnera, inicijalizacije usluge), korisna alternativa je **fuzzing pomoću snimaka**: sačuvajte stanje spremnog procesa ili virtuelne mašine, ubacite svaki testni slučaj u ciljnu putanju ulaza, izvršavajte do pada ili isteka vremena, pa vratite snimak. Tako se izbegava ponavljanje inicijalizacije ili početnih delova protokola, što je korisno za **mrežne usluge**, **firmver**, **površine napada nakon autentifikacije** i **ciljeve dostupne samo u binarnom obliku**.<sup>[[9]](#references)[[10]](#references)</sup>
 
-1. Покрените циљ док жељено стање не буде спремно.
-2. У том тренутку направите snapshot **меморије и регистара**.
-3. За сваки test case упишите мутирани улаз директно у одговарајући buffer госта/процеса.
-4. Извршавајте до crash/timeout/reset-а.
-5. Вратите snapshot; за VM циљеве вратите само **dirty pages** када је то подржано, па поновите поступак.
+1. Pokrenite cilj dok ne bude spreman željeni scenario.
+2. U tom trenutku napravite snimak **memorije i registara** .
+3. Za svaki testni slučaj upišite izmenjeni ulaz direktno u odgovarajući bafer gosta/procesa.
+4. Izvršavajte do pada, isteka vremena ili resetovanja.
+5. Vratite snimak; kod ciljeva u virtuelnoj mašini, ako je podržano, vratite samo **izmenjene stranice** , pa ponovite postupak.
 
-Поставите snapshot што ближе првом скупом кораку парсирања/диспечирања, на пример након `recv`/`read` или десеријализације пакета, и забележите улазни buffer који циљ користи. Ово следи принцип адаптивног позиционирања: померање snapshot-а дубље у обраду улаза како би се избегло понављање посла.<sup>[[11]](#references)</sup>
+Postavite snimak što je moguće bliže prvom skupom koraku parsiranja ili dispečiranja, na primer nakon `recv`/`read` ili deserijalizacije paketa, i zabeležite ulazni bafer koji cilj koristi. Ovo sledi princip adaptivnog postavljanja: pomeranje snimka dublje u obradu ulaza kako bi se izbeglo ponavljanje posla.<sup>[[11]](#references)</sup>
 
-### Инкрементални snapshot-и за стања протокола
+### <span class="translation-source-anchor" id="incremental-snapshots-for-protocol-states"></span>Inkrementalni snimci za stanja protokola
 
-Фиксни snapshot избегава трошак припреме, али сам по себи не истражује прелазе који захтевају неколико исправних порука. LibAFL-Qemu harness може да прати уписе у поље стања протокола и сачува нови snapshot када се стање промени. У [libslirp TCP harness](https://github.com/quarkslab/slirp_snapshots_stateful) прати се `tcpcb.t_state`, хеширају се стање и response flags ради уклањања дупликата snapshot-а, а dirty pages се чувају у односу на родитељски snapshot. Пре мутирања следеће структуриране поруке, враћа се изабрани snapshot преко ланца његових родитеља. Testcase чува `SnapshotId` и генерисане улазне бајтове (`gen_bytes`); snapshot manager прати однос са родитељем који је потребан за поновно извршавање.<sup>[[27]](#references)[[28]](#references)</sup>
+Fiksni snimak izbegava troškove pripreme, ali sam po sebi ne omogućava istraživanje prelaza za koje je potrebno nekoliko ispravnih poruka. LibAFL-Qemu okruženje za testiranje može da prati upise u polje stanja protokola i sačuva novi snimak kada se stanje promeni. U [Libslirp TCP okruženju za testiranje](https://github.com/quarkslab/slirp_snapshots_stateful), ono prati `tcpcb.t_state`, hešira stanje i zastavice odgovora radi uklanjanja duplikata snimaka i čuva izmenjene stranice u odnosu na roditeljski snimak. Pre izmene sledeće strukturisane poruke, ono vraća izabrani snimak preko lanca roditeljskih snimaka. Testni slučaj čuva `SnapshotId` i generisane ulazne bajtove (`gen_bytes`); upravljač snimcima prati odnos roditelj–dete potreban za ponovnu reprodukciju.<sup>[[27]](#references)[[28]](#references)</sup>
 
-LibAFL-Qemu-ов user-mode `SnapshotModule` чува мапирања и меморију циља, али не и CPU регистре; по потреби их сачувајте одвојено. Описани manager подржава једно стабло root snapshot-а и не може да дели ID-ове snapshot-а између worker-а. Његов multi-snapshot режим такође не може директно поново да користи QASAN shadow state. За offline triage, реконструишите ланац улаза у засебном инструментованом процесу. Када користите `AsanHostModule` и `DrCovModule`, `fuzzer.evaluate_input` покреће потребне `pre_exec`/`post_exec` callback-ове; само `qemu.run` то не ради.<sup>[[27]](#references)[[28]](#references)</sup>
+LibAFL-Qemu-ov `SnapshotModule` u korisničkom režimu čuva mapiranja i memoriju cilja, ali ne i registre procesora; po potrebi ih sačuvajte zasebno. Opisani upravljač podržava jedno osnovno stablo snimaka i ne može da deli ID-jeve snimaka između radnih procesa. Njegov režim sa više snimaka takođe ne može direktno da ponovo koristi QASAN stanje senki. Za naknadnu analizu van mreže, rekonstrušite lanac ulaza u zasebnom instrumentiranom procesu. Pri korišćenju modula `AsanHostModule` i `DrCovModule`, `fuzzer.evaluate_input` pokreće potrebne povratne pozive `pre_exec`/`post_exec`; sam `qemu.run` ih ne pokreće.<sup>[[27]](#references)[[28]](#references)</sup>
 
-### Откривање логичких прекорачења при читању из ring buffer-а
+### <span class="translation-source-anchor" id="catch-logical-ring-buffer-overreads"></span>Otkrivanje čitanja izvan logičkog kružnog bafera
 
-Читање изван *броја важећих података* у buffer-у може остати унутар додељене меморије host-а и избећи уобичајени ASAN. Пример [libslirp urgent-data](../binary-exploitation/qemu-kvm-vm-escape-chains.md#tcp-urgent-pointer-vs-valid-ring-buffer-bytes) такође изазива underflow непотписаног броја бајтова. Ако је изворни код доступан, инструментација за overflow целобројних вредности са знаком/без знака може да открије ту споредну последицу; пре него што потиснете извештаје, разликујте је од намерног обиласка TCP sequence number-а. Снажнији предложени oracle је да се poison-ује прилагођена ring алокација, да се unpoison-ују само важећи опсези како њен интерни allocator напредује и да се ослобођени опсези поново poison-ују. LibAFL-Qemu нуди ASAN poisoning API за циљеве код којих је инструментација изворног кода непрактична.<sup>[[27]](#references)</sup>
+Čitanje izvan *broja važećih podataka* u baferu može ostati unutar njegove memorijske alokacije i izmaći uobičajenom ASAN-u. Primer hitnih podataka u [libslirp-u](../binary-exploitation/qemu-kvm-vm-escape-chains.md#tcp-urgent-pointer-vs-valid-ring-buffer-bytes) takođe izaziva podlivanje brojača bajtova bez znaka. Kada je izvorni kod dostupan, instrumentacija prelivanja celobrojnih vrednosti sa znakom i bez njega može da otkrije tu sporednu posledicu; pre potiskivanja prijava razlučite namerno prelivanje TCP rednog broja. Predloženi, pouzdaniji orakul je da se prilagođena alokacija kružnog bafera označi kao nedostupna, da se kao dostupni označe samo važeći opsezi dok ih njen interni alokator pomera i da se oslobođeni opsezi ponovo označe kao nedostupni. LibAFL-Qemu pruža API za označavanje memorije kao dostupne ili nedostupne za ASAN u ciljevima kod kojih je nepraktično instrumentirati izvorni kod.<sup>[[27]](#references)</sup>
 
-## Истраживање race услова у Linux kernel-у помоћу MAccConc
+## <span class="translation-source-anchor" id="linux-kernel-race-exploration-with-maccconc"></span>Istraživanje trka u Linux jezgru pomoću MAccConc-a
 
-[MAccConc](https://github.com/googleprojectzero/MAccConc) претвара race услове у Linux kernel-у осетљиве на тајминг у поновљиве распореде приступа меморији. Може аутоматски да наброји **A-B-A** извршавања у два контекста или да омогући аналитичару да зада ограничења редоследа преко терминалног UI-ја/GUI-ја. Ово је експериментални истраживачки алат, а не комплетан concurrency fuzzer: тренутно захтева LLVM 23+ и kernel са закрпама пројекта, алати командне линије подржавају две test нити, а предложени userspace fuzzing слој није имплементиран.<sup>[[17]](#references)[[18]](#references)</sup>
+[MAccConc](https://github.com/googleprojectzero/MAccConc) pretvara trke u Linux jezgru, osetljive na vremensko usklađivanje, u ponovljive rasporede pristupa memoriji. Može automatski da nabraja izvršavanja **A-B-A** u dva konteksta ili da omogući analitičaru da zada ograničenja redosleda u terminalskom interfejsu ili grafičkom korisničkom interfejsu. Ovo je eksperimentalni istraživački alat, a ne kompletan fuzzer za konkurentnost: trenutno zahteva LLVM 23+ i zakrpljeno jezgro ovog projekta; alati komandne linije podržavaju dve testne niti, a predloženi sloj za fuzzing korisničkog prostora još nije implementiran.<sup>[[17]](#references)[[18]](#references)</sup>
 
-### Прикупљање тачака комуникације између контекста
+### <span class="translation-source-anchor" id="collect-cross-context-communication-points"></span>Prikupljanje tačaka komunikacije između konteksta
 
-Изградите инструментовани kernel са KASAN outline callback-овима и подршком за меморијске записе у KCOV-у са закрпама. README пројекта такође препоручује онемогућавање sibling-call оптимизације како би стекови позива остали употребљиви.<sup>[[17]](#references)[[18]](#references)</sup>
+Izgradite instrumentirano jezgro sa KASAN povratnim pozivima u režimu outline i zakrpljenom podrškom za KCOV beleženje pristupa memoriji. Datoteka README projekta takođe preporučuje isključivanje optimizacije poziva između braće kako bi stekovi poziva ostali upotrebljivi.<sup>[[17]](#references)[[18]](#references)</sup>
 
 ```text
 CONFIG_KASAN=y
@@ -279,27 +279,27 @@ CONFIG_RANDOMIZE_BASE=n
 export KCFLAGS="-fno-optimize-sibling-calls -mllvm -sanitizer-coverage-prune-blocks=false"
 ```
 
-KASAN outline mode (`asan-instrumentation-with-call-threshold=0`) pretvara instrumentirane pristupe u pozive pomoćnih funkcija. MAccConc kernel zakrpe isključuju `asan-opt-same-temp` kako se uzastopni pristupi ne bi spajali; isključite i optimizaciju `asan-opt-globals` kada trke nad globalnim promenljivama moraju biti vidljive. KCOV prenosi nastale zapise u userspace. Uporedite pristupe iz različitih konteksta izvršavanja i zadržite parove čiji se opsezi bajtova preklapaju i gde bar jedna strana vrši upis; modelujte `kfree()` kao upis kako bi i promene životnog veka postale kandidati.<sup>[[17]](#references)</sup>
+KASAN režim outline (`asan-instrumentation-with-call-threshold=0`) pretvara instrumentirane pristupe u pozive pomoćnih funkcija. Zakrpe jezgra MAccConc-a isključuju `asan-opt-same-temp` kako se uzastopni pristupi ne bi spajali; isključite i optimizaciju `asan-opt-globals` kada je potrebno da trke nad globalnim promenljivama budu vidljive. KCOV prenosi dobijene zapise u korisnički prostor. Uporedite pristupe iz različitih konteksta izvršavanja i zadržite parove čiji se opsezi bajtova preklapaju i kod kojih bar jedna strana vrši upis; tretirajte `kfree()` kao upis kako bi i promene životnog veka postale kandidati.<sup>[[17]](#references)</sup>
 
-Za rad koji se nastavlja van početnog zadatka, kao što su obrada paketa ili RCU callback-ovi, podsistem mora da prosledi KCOV remote-coverage handle. Uzvodni remote KCOV je opcionalan i nije automatski dostupan za proizvoljan rad u pozadini, pa izostanak prosleđivanja može učiniti stvarnu interakciju nevidljivom.<sup>[[17]](#references)[[19]](#references)</sup>
+Za rad koji se nastavlja izvan inicijalnog zadatka, poput obrade paketa ili RCU povratnih poziva, podsistem mora da prosledi KCOV oznaku za udaljenu pokrivenost. Udaljeni KCOV nije uključen podrazumevano i ne koristi se automatski za proizvoljan rad u pozadini, pa izostanak prosleđivanja može učiniti stvarnu interakciju nevidljivom.<sup>[[17]](#references)[[19]](#references)</sup>
 
-### Identifikujte isti dinamički pristup u svakom pokretanju
+### <span class="translation-source-anchor" id="identify-the-same-dynamic-access-on-every-run"></span>Prepoznavanje istog dinamičkog pristupa pri svakom pokretanju
 
-Nemojte ponavljati testiranje nad konkretnom heap adresom, koja se može promeniti posle svake alokacije, niti samo nad adresom instrukcije, koja je dvosmislena unutar pomoćnih funkcija kao što su `memcpy()` i `spin_lock()`. MAccConc koristi **stack trace proširen brojačima**: svaki okvir identifikuje callee i broj poziva unutar caller-a, a poslednji element identifikuje instrukciju za pristup memoriji. Zapisi ulaska/izlaska funkcija iz SanitizerCoverage omogućavaju userspace-u da rekonstruiše ovaj dinamički identifikator, koji ostaje stabilan pri promenama adresa i nepovezanoj buci u toku kontrole.<sup>[[17]](#references)</sup>
+Nemojte ponavljati izvršavanje oslanjajući se na konkretnu adresu u hipu, koja se može promeniti posle svake alokacije, niti samo na adresu instrukcije, koja je dvosmislena unutar pomoćnih funkcija kao što su `memcpy()` i `spin_lock()`. MAccConc koristi **trag steka proširen brojačem**: svaki okvir određuje pozvanu funkciju i broj njenog poziva unutar pozivaoca, a poslednji element određuje instrukciju za pristup memoriji. Zapisi SanitizerCoverage-a o ulasku u funkcije i izlasku iz njih omogućavaju korisničkom prostoru da rekonstruiše ovaj dinamički identifikator, koji ostaje stabilan uprkos promenama adresa i nepovezanim promenama toka upravljanja.<sup>[[17]](#references)</sup>
 
-### Pretvorite parove kandidata u forsirane rasporede
+### <span class="translation-source-anchor" id="convert-candidate-pairs-into-forced-schedules"></span>Pretvaranje kandidatskih parova u prinudne rasporede
 
-Zakrpljeni `KCOV_SET_DI` ioctl povezuje identifikator pristupa proširen brojačima sa radnjom nad deljenom zastavicom.<sup>[[17]](#references)</sup>
+Zakrpљeni `KCOV_SET_DI` ioctl povezuje identifikator pristupa sa dodatnim brojačem sa radnjom nad zajedničkom zastavicom.<sup>[[17]](#references)</sup>
 
 | Radnja | Semantika |
 | --- | --- |
-| `DI_STACK_WAKE_PRE` | Postavi zastavicu *N* neposredno pre izabranog pristupa. |
-| `DI_STACK_WAIT` | Pre izabranog pristupa, čekaj u petlji dok se ne postavi zastavica *N* ili dok ne istekne podešeno ograničenje. |
-| `DI_STACK_WAKE_POST` | Postavi zastavicu *N* neposredno posle izabranog pristupa. |
+| `DI_STACK_WAKE_PRE` | Neposredno pre izabranog pristupa postavlja zastavicu *N* . |
+| `DI_STACK_WAIT` | Pre izabranog pristupa, čeka u petlji dok se zastavica *N* ne postavi ili dok ne istekne podešeno vremensko ograničenje. |
+| `DI_STACK_WAKE_POST` | Neposredno nakon izabranog pristupa postavlja zastavicu *N* . |
 
-Za delimično ograničenje **A-happens-before-B**, povežite `DI_STACK_WAKE_POST` sa A, a `DI_STACK_WAIT` sa B koristeći istu zastavicu. Za potpuno definisan raspored dva konteksta, počnite tako što je B blokiran, zatim neka A probudi B i sačeka na prvoj tački prenosa; B izvršava obrnutu operaciju pri sledećem prenosu. Ovo funkcioniše kao determinističko prebacivanje konteksta i koristi ga automatski A-B-A explorer.<sup>[[17]](#references)</sup>
+Za delimično ograničenje **A-se-dešava-pre-B** , pridružite `DI_STACK_WAKE_POST` radnji A, a `DI_STACK_WAIT` radnji B, koristeći istu zastavicu. Za potpuno definisan raspored sa dva konteksta, započnite tako što je B blokiran, a zatim neka A probudi B i sačeka na prvoj tački prenosa; B obavlja obrnutu radnju pri sledećem prenosu. Ovo drugo funkcioniše kao determinističko prebacivanje konteksta i koristi ga automatski istraživač A-B-A.<sup>[[17]](#references)</sup>
 
-Minimalna kampanja podrazumeva kompajliranje testnog slučaja sa četiri hook-a (`test_setup`, dve thread funkcije i `test_end`) kao shared library-ja, prikupljanje traga bez ograničenja, a zatim nabrajanje A-B-A kandidata ili dodavanje ručnih ograničenja oko sumnjivih pristupa.<sup>[[18]](#references)</sup>
+Minimalna kampanja podrazumeva kompajliranje testnog slučaja sa četiri kuka (`test_setup`, dve funkcije niti i `test_end`) kao deljene biblioteke, prikupljanje traga bez ograničenja, a zatim nabrajanje kandidata A-B-A ili dodavanje ručnih ograničenja oko sumnjivih pristupa.<sup>[[18]](#references)</sup>
 
 ```bash
 cc -shared -fPIC -o testcase.so testcase.c
@@ -308,74 +308,74 @@ cc -shared -fPIC -o testcase.so testcase.c
 ./kcov-terminal ./testcase.so
 ```
 
-Tumačite timeout-e odvojeno od uspešnih promena redosleda: traženi redosled možda nije moguć jer lock ili zavisnost od inicijalizacije/objavljivanja sprečava drugi kontekst da stigne do tačke ubrizgavanja. Imajte na umu i slepe tačke KASAN-a: direktni pristupi steku obično se ne presreću, osim ako mogu biti van granica; globalne promenljive se izostavljaju pri podrazumevanoj optimizaciji, a trenutni kompajleri ne mogu istovremeno da emituju ASAN i TSAN hook-ove. Pored toga, prototip gubi KCOV bafer kada guest doživi panic, zato obezbedite nezavisnu crash konzolu/oracle.<sup>[[17]](#references)</sup>
+Vremenska prekoračenja tumačite odvojeno od uspešnih promena redosleda: traženi redosled možda nije moguć jer zaključavanje ili zavisnost od inicijalizacije/objavljivanja sprečava da drugi kontekst dođe do svoje tačke ubacivanja. Imajte na umu i slepe tačke KASAN-a: direktni pristupi steku obično se ne obrađuju kukama, osim ako mogu biti van granica; globalne promenljive se izostavljaju pri podrazumevanoj optimizaciji, a aktuelni kompajleri ne mogu istovremeno da emituju ASAN i TSAN kuke. Konačno, prototip gubi svoj KCOV bafer kada se gostujući sistem sruši, zato sačuvajte nezavisnu konzolu za padove/orakl.<sup>[[17]](#references)</sup>
 
-Za buduće concurrency-guided fuzzing, beležite sažetke pristupa memoriji za svaki ulaz ili syscall, uparujte operacije koje bi formirale komunikacione tačke između konteksta, a zatim istražujte samo te kombinacije. VM snapshot-i stabilizuju globalno stanje i adrese; bez snapshot-a, metapodaci o mestima alokacije mogu da apstrahuju objekte između pokretanja. Ovo je predloženo proširenje, a ne funkcionalnost trenutnih MAccConc userspace alata.<sup>[[17]](#references)</sup>
+Za buduće fuzovanje vođeno konkurentnošću, beležite sažetke pristupa memoriji po ulazu ili sistemskom pozivu, uparujte operacije koje bi formirale komunikacione tačke između konteksta, a zatim istražujte samo te kombinacije. Snimci stanja virtuelne mašine stabilizuju globalno stanje i adrese; bez snimaka, metapodaci o mestu alokacije mogu da apstrahuju objekte između pokretanja. Ovo je predloženo proširenje, a ne funkcija aktuelnih korisničkih alata MAccConc.<sup>[[17]](#references)</sup>
 
-## Introspekcija harness-a: Rano otkrijte nedovoljno obuhvatne fuzzere
+## <span class="translation-source-anchor" id="harness-introspection-find-shallow-fuzzers-early"></span>Introspekcija testnog okruženja: rano otkrivanje površnih fuzera
 
-Kada kampanja zastane, problem često nije mutator, već **harness**. Koristite **introspekciju dostižnosti/pokrivenosti** da biste pronašli funkcije koje su statički dostižne iz vaše fuzz mete, ali se retko ili nikada ne pokrivaju dinamički. Te funkcije obično ukazuju na jedan od tri problema.<sup>[[12]](#references)</sup>
+Kada kampanja zapne, problem često nije u mutatoru, već u **testnom okruženju**. Koristite **introspekciju dostižnosti/pokrivenosti** da biste pronašli funkcije koje su statički dostižne iz cilja fuzovanja, ali se retko ili nikada ne pokrivaju tokom izvršavanja. Te funkcije obično ukazuju na jedan od tri problema.<sup>[[12]](#references)</sup>
 
-- Harness ulazi u metu prekasno ili prerano.
-- Seed corpus-u nedostaje cela porodica funkcionalnosti.
-- Meti je zaista potreban **drugi harness**, umesto jednog prevelikog harness-a koji „radi sve“.
+- Testno okruženje ulazi u ciljnu funkciju prekasno ili prerano.
+- U korpusu početnih primera nedostaje cela porodica funkcionalnosti.
+- Cilju je zaista potrebno **drugo testno okruženje** , umesto jednog preopširnog okruženja koje „radi sve“.
 
-Ako koristite OSS-Fuzz / ClusterFuzz radne tokove, Fuzz Introspector može da uporedi statičku dostižnost sa pokrivenošću tokom izvršavanja i da generiše izveštaje na osnovu vremenski ograničenog izvršavanja ili javnog corpus-a.<sup>[[12]](#references)</sup>
+Ako koristite radne tokove u stilu OSS-Fuzz / ClusterFuzz, Fuzz Introspector može da uporedi statičku dostižnost sa pokrivenošću tokom izvršavanja i da generiše izveštaje na osnovu vremenski ograničenog pokretanja ili javnog korpusa.<sup>[[12]](#references)</sup>
 
 ```bash
 python3 infra/helper.py introspector libdwarf --seconds=30
 python3 infra/helper.py introspector libdwarf --public-corpora
 ```
 
-Koristite izveštaj da odlučite da li da dodate novi harness za neproverenu putanju parsera, proširite korpus za određenu funkciju ili podelite monolitni harness na manje ulazne tačke.
+Koristite izveštaj da odlučite da li da dodate novi harness za neproverenu putanju parsera, proširite korpus za određenu funkcionalnost ili razložite monolitni harness na manje ulazne tačke.
 
-## Izbor fuzzing meta i trijaža mutacija na osnovu grafa
+## <span class="translation-source-anchor" id="graph-first-fuzz-target-selection-and-mutation-triage"></span>Odabir ciljeva za fuzzing i trijaža mutacija na osnovu grafa
 
-Ako već imate **nalaze statičke analize**, **preživele mutante iz testiranja mutacijama** i **izveštaje o pokrivenosti**, nemojte ih trijažirati kao nezavisne liste. Najpre napravite **graf poziva**, označite čvorove **ciklomatskom složenošću**, **dostupnošću sa ulaznih tačaka/putanja do kojih može stići nepoverljiv ulaz** i svim spoljnim nalazima, a zatim postavljajte pitanja o grafu.<sup>[[5]](#references)[[6]](#references)</sup>
+Ako već imate **nalaze statičke analize**, **preživele mutacije u testiranju mutacijama** i **izveštaje o pokrivenosti**, nemojte ih trijažirati kao nezavisne liste. Najpre napravite **graf poziva** , označite čvorove **ciklomatskom složenošću**, **dostupnošću iz ulaznih tačaka/nepouzdanih ulaza** i svim spoljnim nalazima, a zatim postavljajte pitanja o grafu.<sup>[[5]](#references)[[6]](#references)</sup>
 
-- Koje funkcije visoke složenosti mogu da se dosegnu iz nepoverljivog ulaza?
-- Koji preživeli mutanti se nalaze na putanjama od parsera/obrađivača do bezbednosno kritičnog koda?
-- Koje funkcije predstavljaju arhitektonska uska grla sa neuobičajeno velikim **poljem uticaja**?
+- Koje funkcije visoke složenosti su dostupne iz nepouzdanih ulaza?
+- Koje preživele mutacije se nalaze na putanjama od parsera/rukovalaca do bezbednosno kritičnog koda?
+- Koje funkcije predstavljaju arhitektonska uska grla sa neobično velikim **radijusom uticaja**?
 
-Ovim se obično pronalaze bolje fuzzing mete nego oslanjanjem samo na „najnižu pokrivenost“. Parser/dekoder **visoke složenosti** do kog se dokazano može stići spolja bolja je meta za harness nego izolovan interni pomoćni program sa slabom pokrivenošću, ali bez putanje kojom bi napadač mogao da utiče na njega.
+Ovim se obično pronalaze bolji ciljevi za fuzzing nego samo na osnovu „najniže pokrivenosti“. Parser/dekoder sa **visokom složenošću** i potvrđenom **dostupnošću spolja** bolji je kandidat za harness nego izolovana interna pomoćna funkcija sa slabom pokrivenošću, ali bez putanje pod kontrolom napadača.
 
-### Praktični tok trijaže
+### <span class="translation-source-anchor" id="practical-triage-workflow"></span>Praktični postupak trijaže
 
-1. Napravite **graf koda** iz baze koda i izdvojte metrike složenosti/grana za svaku funkciju.
-2. Navedite **ulazne tačke** koje prihvataju ulaz pod kontrolom napadača: obrađivače zahteva, dekodere, uvoznike, parser-e protokola, čitače CLI-ja/datoteka.
-3. Pokrenite **upite putanja** od tih ulaznih tačaka do kandidata kako biste razdvojili dostupnu napadnu površinu od mrtvog koda ili koda dostupnog samo interno.
-4. Dajte prednost čvorovima koji objedinjuju:
+1. Napravite **graf koda** na osnovu baze koda i izdvojite metrike složenosti/grananja za svaku funkciju.
+2. Navedite **ulazne tačke** koje prihvataju ulaz pod kontrolom napadača: rukovaoce zahtevima, dekodere, uvoznike, parserе protokola, čitače CLI-ja/datoteka.
+3. Pokrenite **upite za putanje** od tih ulaznih tačaka do kandidatskih funkcija da biste razdvojili dostupnu površinu napada od mrtvog koda ili koda dostupnog samo interno.
+4. Dajte prioritet čvorovima koji objedinjuju:
    - visoku **ciklomatsku složenost**
-   - potvrđenu **dostupnost iz nepoverljivog ulaza**
-   - veliko **polje uticaja** ili mnogo zavisnih elemenata nizvodno
-   - potkrepljujuće dokaze, kao što su nalazi **SARIF**, beleške sa audita ili preživeli mutanti
-5. Najpre napišite fokusirane harness-e za čvorove sa najboljim rezultatom, naročito za **parser-e/kodeke**, kao što su dekoderi hex/Base64/IP/poruka.
+   - potvrđenu **dostupnost iz nepouzdanog ulaza**
+   - veliki **radijus uticaja** ili mnogo zavisnih elemenata nizvodno
+   - potkrepljujuće dokaze, kao što su nalazi **SARIF** , beleške sa revizije ili preživele mutacije
+5. Najpre napišite fokusirane harness-e za čvorove s najboljim rezultatima, naročito za **parsere/kodeke** , kao što su dekoderi heksadecimalnog zapisa/Base64/IP adresa/poruka.
 
-### Preživeli mutanti: ekvivalentni naspram onih na koje treba reagovati
+### <span class="translation-source-anchor" id="mutation-survivors-equivalent-vs-actionable"></span>Preživele mutacije: ekvivalentne ili one na koje treba reagovati
 
-Testiranje mutacijama često daje bučnu listu preživelih mutanata. Pre nego što svaki preživeli mutant proglasite bezbednosnim propustom, pomoću grafa proverite:
+Testiranje mutacijama često daje predugačak i nepregledan spisak preživelih mutacija. Pre nego što svaku od njih proglasite bezbednosnim propustom, pomoću grafa proverite:
 
-- Da li je izmenjena funkcija dostupna sa ulazne tačke pod kontrolom napadača?
-- Da li su sve putanje poziva ograničene jačim invarijantama od one koju izmenjena provera treba da nametne?
-- Da li se čvor nalazi u mrtvom kodu, logici koja služi samo za formatiranje ili putanji aritmetike/parsera sa velikim uticajem?
+- Da li je mutirana funkcija dostupna iz ulazne tačke pod kontrolom napadača?
+- Da li su sve putanje poziva ograničene jačim invarijantama od one koju proverava izmenjena provera?
+- Da li se čvor nalazi u mrtvom kodu, logici koja utiče samo na formatiranje ili putanji aritmetike/parsera s velikim uticajem?
 
-Mutanti koji ostanu nedostupni ili su strukturno ograničeni često su **ekvivalentni mutanti**. Preživele mutante koji ostanu **dostupni** i dotiču se **graničnih uslova**, **putanja prenosa/prekoračenja** ili **bezbednosno kritične aritmetike/parsiranja** treba unaprediti u:
+Preživele mutacije koje su i dalje nedostupne ili strukturno ograničene često su **ekvivalentni mutanti**. Преживеле случајеве који остају **доступни** и додирују **граничне услове**, **путање преливања/преноса** или **аритметику/парсирање критично за безбедност** треба унапредити у:
 
-- nove fuzzing harness-e
-- direktne testove svojstava/invarijanti
-- ciljane skupove vektora za rubne slučajeve
+- нове фазијске тестне скупове
+- директне тестове својстава/инваријанти
+- циљане векторе граничних случајева
 
-### Povežite spoljne nalaze sa grafom
+### <span class="translation-source-anchor" id="correlate-external-findings-onto-the-graph"></span>Повежите спољне налазе са графом
 
-Ako vaš SAST pipeline izvozi **SARIF**, preslikajte nalaze na čvorove grafa prema **datoteci i opsegu redova** i upotrebite graf da proširite procenu uticaja.<sup>[[6]](#references)</sup>
+Ако ваш SAST процес извози **SARIF**, пресликајте налазе на чворове графа према **датотеци и опсегу редова** и употребите граф да проширите процену утицаја.<sup>[[6]](#references)</sup>
 
-- izračunajte **polje uticaja** označene funkcije
-- proverite da li se nalaz nalazi na nekoj putanji od ulazne tačke
-- grupišite obližnje nalaze koji se svode na isto usko grlo
+- израчунајте **домет утицаја** означене функције
+- проверите да ли се налаз налази на некој путањи од улазне тачке
+- групишите блиске налазе који се своде на исто уско грло
 
-Ovo je korisno pri odlučivanju da li da uložite vreme u fuzzing određene funkcije: čvor koji je **dostupan**, **složen** i već ima **SAST nalaze** često je bolja meta od čvora koji je samo složen, ali do njega ne vodi putanja dostupna napadaču.
+Ово је корисно при одлучивању да ли треба посветити време фазијском тестирању одређене функције: чвор који је **доступан**, **сложен** и већ има **SAST налазе** често је боља мета од само сложеног чвора до којег не води пут нападача.
 
-Primer toka rada uz Trailmark.<sup>[[6]](#references)</sup>
+Пример радног тока помоћу алатке Trailmark.<sup>[[6]](#references)</sup>
 
 ```bash
 uv pip install trailmark
@@ -391,47 +391,47 @@ engine.complexity_hotspots(10)
 engine.paths_between("handle_request", "parse_ipv6")
 ```
 
-Važna metodologija je presek: **složenost x izloženost x uticaj**. Koristite grafikon da biste izabrali fuzz ciljeve sa najvećom očekivanom bezbednosnom vrednošću, a zatim pomoću mutacija koje prežive odredite koje granice i invarijante vaš harness treba da optereti.<sup>[[5]](#references)</sup>
+Кључна методологија је пресек: **сложеност x изложеност x утицај**. Употребите граф да изаберете мете фазијског тестирања са највећом очекиваном безбедносном вредношћу, а затим на основу преживелих мутација одлучите које границе и инваријанте ваш тестни скуп мора да проверава.<sup>[[5]](#references)</sup>
 
-## Diferencijalni fuzzing kodiranja kriptografskih ključeva
+## <span class="translation-source-anchor" id="differential-fuzzing-of-cryptographic-key-encodings"></span>Диференцијално фазијско тестирање кодирања криптографских кључева
 
-Počnite od važećih serijalizovanih ključeva ili standardnih testnih vektora. Mutirajte kodirana polja, a da pritom ne narušite dužinu i strukturu potrebnu da se dođe do putanja za uvoz i operacije, a zatim iste bajtove prosledite nezavisnim implementacijama. Uporedite prihvatanje i greške. Za randomizovane potpise i šifrate potrebni su oracle-i ispravnosti, a ne poređenje bajt po bajt: proverite potpise ili uporedite zajedničke tajne dobijene kružnim tokom enkapsulacije i dekapsulacije. Testni vektori potvrđuju usklađenost za poznate slučajeve; diferencijalne mutacije ispituju neispravna kodiranja koja nisu obuhvaćena njima.<sup>[[23]](#references)[[26]](#references)</sup>
+Почните са исправним серијализованим кључевима или стандардним тест-векторима. Мењајте кодирана поља не нарушавајући дужину и структуру потребну да се досегну путање увоза и операција, а затим исте бајтове проследите независним имплементацијама. Упоредите прихватање и грешке. За насумичне потписе и шифротексте потребни су оракули исправности, а не поређење бајт по бајт: проверите потписе или упоредите заједничке тајне добијене у повратном циклусу инкапсулације/декапсулације. Тест-вектори утврђују усклађеност за познате случајеве; диференцијална мутација испитује неисправна кодирања изван њих.<sup>[[23]](#references)[[26]](#references)</sup>
 
-Za ove formate ključeva koristite oracle-e specifične za format:<sup>[[24]](#references)[[25]](#references)[[26]](#references)</sup>
+За ове формате кључева користите оракуле специфичне за формат:<sup>[[24]](#references)[[25]](#references)[[26]](#references)</sup>
 
-- **Prošireni ML-DSA ključevi za potpisivanje:** menjajte upakovane koeficijente `s1` ili `s2` tako da budu izvan opsega `[-η, η]`, a da ključ i dalje može da se parsira. Proverite da li ih uvoz ili potpisivanje odbijaju i da li se dobijeni potpis može verifikovati. Razlike u prihvatanju same po sebi ne predstavljaju kršenje standarda, jer FIPS 204 ne zahteva dodatne provere privatnog ključa. Pogledajte [uslovni mehanizam curenja](../crypto/public-key/#malformed-ml-dsa-signing-keys-and-rejection-sampling-leakage).
-- **ML-KEM parovi ključeva:** odvojite obavezne provere ključa za enkapsulaciju i ulaznih podataka za dekapsulaciju od opcione provere konzistentnosti para (PCT) pri uvozu para. Enkapsulirajte pomoću javnog ključa, dekapsulirajte pomoću privatnog ključa i uporedite zajedničke tajne; nepodudaranje može da naruši šifrovanu komunikaciju čak i kada pojedinačni ključevi prođu ulazne provere. Proverite da li API validira ulaze tokom operacije ili zasebnim pozivom; libcrux nudi `validate_public_key(pk)` i `validate_private_key(sk, ct)`, koje ne zamenjuju PCT.
-- **Sirovi XMSS/XMSSMT ključevi:** testirajte kružno serijalizovanje i deserijalizovanje ključeva za **potpisivanje i verifikaciju** u različitim skupovima parametara, a ne samo operacije nad ključevima u memoriji. XMSS i XMSSMT imaju odvojene četvorobajtne OID prostore imena, pa parser koji proverava samo OID i prvo pokušava XMSS može pogrešno da klasifikuje XMSSMT ključ sa istim OID-om i odbije uvoz. Prijavljeni RustCrypto parser pokazuje problem interoperabilnosti/dostupnosti, a ne falsifikovanje potpisa.
+- **Проширени кључеви за потписивање ML-DSA:** мењајте упаковане коефицијенте `s1` или `s2` тако да буду изван `[-η, η]`, а да кључ и даље може да се рашчлани. Проверите да ли увоз или потписивање одбијају такав кључ и да ли се било који добијени потпис може проверити. Саме разлике у прихватању нису кршење стандарда, јер FIPS 204 не захтева додатне провере приватног кључа. Погледајте [механизам условног цурења](../crypto/public-key/#malformed-ml-dsa-signing-keys-and-rejection-sampling-leakage).
+- **Парови кључева ML-KEM:** разликујте обавезне провере кључа за инкапсулацију и улаза за декапсулацију од опционе провере узајамне доследности (PCT) увезеног пара. Извршите инкапсулацију јавним кључем, декапсулацију приватним кључем и упоредите заједничке тајне; неслагање може да прекине шифровану комуникацију чак и када појединачни кључеви прођу провере улаза. Проверите да ли API проверава улазе током операције или засебним позивом; libcrux нуди `validate_public_key(pk)` и `validate_private_key(sk, ct)`, које не замењују PCT.
+- **Сирови кључеви XMSS/XMSSMT:** тестирајте повратну конверзију серијализованих кључева за **потписивање и верификацију** у различитим скуповима параметара, а не само операције са кључевима у меморији. XMSS и XMSSMT имају засебне четворобајтне OID просторе имена, па парсер који се ослања само на OID и прво испробава XMSS може погрешно да класификује XMSSMT кључ са истим OID-ом и одбије његов увоз. Пријављени парсер RustCrypto-а указује на проблем интероперабилности/доступности, а не на фалсификовање потписа.
 
-## Go fuzzing pomoću gosentry: snažniji mehanizam, tipizovani ulazi i diferencijalne provere
+## <span class="translation-source-anchor" id="go-fuzzing-with-gosentry-stronger-engine-typed-inputs-and-differential-checks"></span>Фазинг у Go-у помоћу gosentry-ја: снажнији механизам, типизовани улази и диференцијалне провере
 
-Ako Go cilj već ima izvorni `testing.F` harness, praktičan način nadogradnje jeste pokretanje istog harness-a pomoću [gosentry](https://github.com/trailofbits/gosentry), račvanja Go toolchain-a koje zadržava `go test -fuzz`, ali menja pozadinski mehanizam u **LibAFL**.<sup>[[7]](#references)[[8]](#references)</sup>
+Ако циљни програм у Go-у већ има изворни тестни оквир `testing.F`, практичан пут за надоградњу је покретање истог тестног оквира помоћу алатке [gosentry](https://github.com/trailofbits/gosentry), форкованог ланца алата за Go који задржава `go test -fuzz`, али мења позадински механизам у **LibAFL**.<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```bash
 ./bin/go test -fuzz=FuzzHarness --focus-on-new-code=false --catch-races=true --catch-leaks=true
 ```
 
-Ovo je korisno kada se native Go fuzzer zaglavi na **teškim poređenjima**, **tipiziranim ulazima** ili formatima sa mnogo parsiranja. Metodologija ostaje ista:
+Ово је корисно када изворни Go фазер запне на **сложеним поређењима**, **типизованим улазима** или **форматима са сложеним парсирањем**. Методологија остаје иста:
 
-- Nastavite da koristite `f.Add(...)` za semenske vrednosti i `f.Fuzz(...)` za callback.
-- Ponovo koristite isti harness, ali ga pokrenite pomoću gosentry `go` binarnog fajla umesto standardnog toolchain-a.
-- Tretirajte kampanju kao uobičajeno coverage-guided pokretanje, ali uz LibAFL scheduling/mutation i bolje prateće detektore.
+- Наставите да користите `f.Add(...)` за почетне примере и `f.Fuzz(...)` за повратни позив.
+- Поново користите исти тестни оквир, али га покрените помоћу gosentry-јевог извршног фајла `go` уместо стандардног ланца алата.
+- Третирајте резултујућу кампању као уобичајено покретање вођено покривеношћу, али уз распоређивање/мутације LibAFL-а и боље пратеће детекторе.
 
-### Pretvaranje neprimetnih grešaka u fuzz nalaze
+### <span class="translation-source-anchor" id="turn-silent-failures-into-fuzz-findings"></span>Претворите неприметне отказе у налазе фазинг тестирања
 
-Čest problem u Go procenama jeste to što opasno ponašanje često **ne izaziva** crash po podrazumevanim podešavanjima. Pomoću gosentry-ja možete da pretvorite nekoliko klasa „loših, ali neprimetnih“ stanja u nalaze.<sup>[[7]](#references)[[8]](#references)</sup>
+Чест проблем у безбедносним проценама Go програма јесте то што опасно понашање често подразумевано **не** изазива пад. Уз gosentry можете да претворите неколико класа „лоших, али неприметних“ стања у налазе.<sup>[[7]](#references)[[8]](#references)</sup>
 
-- `--panic-on=pkg.Func,...` da bi izabrani logging/error putevi izazivali crash (korisno za putanje koda u stilu `log.Fatal` koje bi inače samo zapisale log i nastavile sa radom).
-- `--catch-races=true` za ponovno pokretanje novootkrivenih unosa u queue-u pomoću Go race detector-a.
-- `--catch-leaks=true` za ponovno pokretanje novih unosa u queue-u pomoću `goleak`-a i prekidanje pri otkrivanju curenja gorutina.
-- LibAFL obradu zaglavljivanja da bi se **beskonačne petlje / veoma spori ulazi** zadržali kao fuzz nalazi, umesto da budu odbačeni kao timeout-i.
-- Ugrađene provere aritmetičkog prekoračenja po podrazumevanim podešavanjima, uz opcione provere odsecanja pomoću instrumentacije u stilu go-panikint-a.
+- `--panic-on=pkg.Func,...` да би изабране путање за евидентирање/грешке деловале као падови (корисно за путање кода налик `log.Fatal`, које би иначе само забележиле поруку и наставиле рад).
+- `--catch-races=true` да бисте поново покренули новооткривене уносе из реда помоћу Go детектора трка.
+- `--catch-leaks=true` да бисте поново покренули нове уносе из реда помоћу `goleak` и зауставили рад при откривању цурења горутина.
+- Механизам LibAFL-а за обраду заглављивања бележи **бесконачне петље / веома споре улазе** као налазе фазинг тестирања, уместо да их одбаци као истек времена.
+- Провере прекорачења аритметичког опсега су подразумевано уграђене, а доступне су и опционе провере скраћивања помоћу инструментације налик go-panikint-у.
 
-Ovo je posebno korisno za ciljeve kod kojih je bezbednosni uticaj **greška parsera bez panike**, **greška u konkurentnosti** ili **zaglavljivanje koje izaziva samo DoS**, a ne oštećenje memorije.
+Ово је посебно драгоцено за циљне програме код којих се безбедносни утицај испољава као **грешка парсера без панике**, **грешка конкурентности** или **заглављивање које омогућава само DoS** , а не као оштећење меморије.
 
-### Fuzzing svestan struktura za tipizirane Go API-je
+### <span class="translation-source-anchor" id="struct-aware-fuzzing-for-typed-go-apis"></span>Фазинг који узима у обзир структуре за типизоване Go API-је
 
-Native Go fuzzing uglavnom očekuje skalare kao što su `[]byte`, `string` i brojevi. Ako kod koji se testira obrađuje tipizirane objekte, gosentry može direktno da fuzz-uje **složene vrednosti** (strukture, slice-ove, nizove, pokazivače), uz istovremeno mutiranje bajtova u pozadini.<sup>[[7]](#references)[[8]](#references)</sup>
+Изворни Go фазинг углавном очекује скаларне вредности као што су `[]byte`, `string` и бројеви. Ако код који се тестира обрађује типизоване објекте, gosentry може директно да врши фазинг над **сложеним вредностима** (структурама, срезовима, низовима, показивачима), уз истовремено мутирање основних бајтова.<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```go
 type Input struct {
@@ -448,26 +448,26 @@ func FuzzStructInput(f *testing.F) {
 }
 ```
 
-Koristite ovo kada bi pravljenje lažnog wire formata samo za fuzzing sakrilo logičke greške iza parsiranja koje postoji samo u harness-u. Za differential ili grammar-based kampanje, neka ulaz u harness bude jedan `[]byte` ili `string`, a parsirajte ga unutar callback-a.
+Користите ово када би прављење лажног формата преноса само за фазинг сакрило логичке грешке иза кода за парсирање који постоји само у тестном оквиру. За диференцијалне кампање или кампање засноване на граматици, оставите улаз тестног оквира као један `[]byte` или `string` и парсирајте га унутар повратног позива.
 
-### Grammar-based fuzzing za parser-e i ulaze protokola
+### <span class="translation-source-anchor" id="grammar-based-fuzzing-for-parsers-and-protocol-inputs"></span>Фазинг заснован на граматици за парсере и протоколске улазе
 
-Za parser-e, formate i jezike ulaza, gosentry može da pokrene **Nautilus grammar fuzzing** uz LibAFL. Gramatika je JSON niz pravila produkcije, a harness bi obično trebalo da prima jedan argument tipa `[]byte` ili `string`.<sup>[[7]](#references)[[8]](#references)</sup>
+За парсере, формате и улазне језике, gosentry може да покреће **фазинг граматике Nautilus** над LibAFL-ом. Граматика је JSON низ продукционих правила, а тестни оквир би обично требало да прихвата један аргумент типа `[]byte` или `string`.<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```bash
 ./bin/go test -fuzz=FuzzGrammarJSON --use-grammar --grammar=./testdata/JSON.json --focus-on-new-code=false
 ```
 
-Beleške o metodologiji:
+Напомене о методологији:
 
-- Koristite grammar mode kada mutacije na nivou bajtova uglavnom ne prođu rane provere sintakse.
-- Neka gramatika bude usmerena na **bezbednosno relevantan podskup** jezika/protokola, umesto da modeluje celu specifikaciju.
-- Koristite velike granične vrednosti u terminalima/neterminalima da biste testirali ivice celih brojeva, dužina i mašina stanja.
-- Grammar mode održava ulaze validnim prema gramatici, ali cilj i dalje prima **bajtove/niske**, tako da parsiranje i semantičke provere ostaju unutar koda nad kojim se vrši testiranje.
+- Користите режим граматике када мутације на нивоу бајтова углавном не прођу ране синтаксне провере.
+- Usmerite gramatiku na **podskup jezika/protokola relevantan za bezbednost** , umesto da modelujete celu specifikaciju.
+- Koristite velike granične vrednosti u terminalima/neterminalima da biste opteretili rubne slučajeve celobrojnih vrednosti, dužina i mašina stanja.
+- Režim gramatike održava ulaze validnim prema gramatici, ali cilj i dalje prima **bajtove/nizove**, tako da provera parsiranja i semantike ostaje unutar koda nad kojim se vrši fuzzing.
 
-### Differential fuzzing: upoređujte implementacije, ne samo padove
+### <span class="translation-source-anchor" id="differential-fuzzing-compare-implementations-not-just-crashes"></span>Difuzno fuzz testiranje: upoređujte implementacije, ne samo padove
 
-Snažan obrazac za Go ekosisteme je **grammar-based differential fuzzing**: generišite validne strukturirane ulaze i prosledite ih dvama parserima, klijentima ili mehanizmima za prelaze stanja.<sup>[[7]](#references)[[8]](#references)</sup>
+Snažan pristup u Go ekosistemima je **difuzno fuzz testiranje zasnovano na gramatici**: generišite validne strukturirane ulaze i prosledite ih dvama parserima, klijentima ili mehanizmima za promenu stanja.<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```go
 f.Fuzz(func(t *testing.T, data []byte) {
@@ -481,59 +481,59 @@ f.Fuzz(func(t *testing.T, data []byte) {
 })
 ```
 
-Tretirajte sledeće kao nalaze:
+Sledeće tretirajte kao nalaze:
 
-- jedna implementacija izazove paniku, dok druga uredno odbije ulaz
-- neslaganja u prihvatanju/odbacivanju ulaza
+- jedna implementacija izaziva paniku, dok druga ispravno odbija ulaz
+- nepodudaranje u tome da li je ulaz prihvaćen ili odbijen
 - različita stabla parsiranja ili dekodirani objekti
-- različiti prelazi stanja, nonce vrednosti, stanja na računima ili koreni stanja
+- različite promene stanja, nonce vrednosti, stanja računa ili koreni stanja
 
-Ovo je praktičan način za pronalaženje **neslaganja u konsenzusu**, **dvosmislenosti parsera** i **odstupanja između specifikacije i implementacije** koja čisto fuzziranje usmereno na padove često propušta.
+Ovo je praktičan način da se otkriju **nepodudaranja u konsenzusu**, **dvosmislenost parsera** i **odstupanja implementacije od specifikacije** , koja običan fuzzing usmeren samo na padove često propušta.
 
 {{#ref}}
 proof-assistant-formal-verification-security.md
 {{#endref}}
 
-### Ponovo upotrebite korpus kampanje za izveštavanje o pokrivenosti
+### <span class="translation-source-anchor" id="reuse-the-campaign-corpus-for-coverage-reporting"></span>Ponovo upotrebite korpus kampanje za izveštavanje o pokrivenosti
 
-Nakon kampanje, ponovo pustite sačuvani korpus reda čekanja da biste generisali Go izveštaj o pokrivenosti, bez ručnog izvoza zasebnog korpusa.<sup>[[7]](#references)[[8]](#references)</sup>
+Nakon kampanje, ponovo pokrenite sačuvani red korpusa da biste generisali Go izveštaj o pokrivenosti, bez potrebe da ručno izvozite poseban korpus.<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```bash
 ./bin/go test -fuzz=FuzzHarness --generate-coverage .
 ```
 
-Pokrenite komandu iz **istog paketa** i sa istim ciljem `-fuzz` kako bi gosentry razrešio odgovarajuće stanje keširane kampanje.
+Pokrenite komandu iz **istog paketa** i sa **istim ciljem `-fuzz`** kako bi gosentry pronašao odgovarajuće keširano stanje kampanje.
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Fuzzing mutacionom gramatikom](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
+- [1] [Mutaciono fuzz testiranje gramatike](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)
-- [3] [AFL++ fuzzing detaljno](https://aflplus.plus/docs/fuzzing_in_depth/)
-- [4] [AFLNet pet godina kasnije: fuzzing protokola vođen pokrivenošću](https://arxiv.org/abs/2412.20324)
+- [3] [AFL++: detaljan vodič kroz fuzz testiranje](https://aflplus.plus/docs/fuzzing_in_depth/)
+- [4] [AFLNet pet godina kasnije: fuzz testiranje protokola vođeno pokrivenošću](https://arxiv.org/abs/2412.20324)
 - [5] [Trailmark pretvara kod u grafove](https://blog.trailofbits.com/2026/04/23/trailmark-turns-code-into-graphs/)
 - [6] [trailofbits/trailmark](https://github.com/trailofbits/trailmark)
-- [7] [Go fuzzingu je nedostajala polovina alata. Forkovali smo toolchain da bismo to popravili.](https://blog.trailofbits.com/2026/05/12/go-fuzzing-was-missing-half-the-toolkit.-we-forked-the-toolchain-to-fix-it./)
+- [7] [Go-u je nedostajala polovina alata za fuzz testiranje. Izmenili smo alatni lanac da to rešimo.](https://blog.trailofbits.com/2026/05/12/go-fuzzing-was-missing-half-the-toolkit.-we-forked-the-toolchain-to-fix-it./)
 - [8] [trailofbits/gosentry](https://github.com/trailofbits/gosentry)
-- [9] [SNPSFuzzer: Brzi greybox fuzzer za protokole sa stanjem, uz korišćenje snapshotova](https://arxiv.org/abs/2202.03643)
-- [10] [Bez gramatike nema problema: ka fuzzingu Linux kernela bez opisa sistemskih poziva](https://seclab.bu.edu/papers/FuzzNG-ndss2023.pdf)
-- [11] [Snappy: Efikasan fuzzing uz adaptivne i promenljive snapshotove](https://project-theseus.nl/publication/2022/snappy/)
+- [9] [SNPSFuzzer: brz greybox fuzzer za protokole mreže sa stanjem, koji koristi snimke](https://arxiv.org/abs/2202.03643)
+- [10] [Bez gramatike nema problema: ka fuzz testiranju jezgra Linuxa bez opisa sistemskih poziva](https://seclab.bu.edu/papers/FuzzNG-ndss2023.pdf)
+- [11] [Snappy: ефикасно фази тестирање помоћу прилагодљивих и променљивих снимака стања](https://project-theseus.nl/publication/2022/snappy/)
 - [12] [Fuzz Introspector](https://google.github.io/oss-fuzz/advanced-topics/fuzz-introspector/)
-- [13] [LLVM instrumentacija za AFL++: pokrivenost putanja i pozivalaca](https://github.com/AFLplusplus/AFLplusplus/blob/stable/instrumentation/README.llvm.md)
-- [14] [Prediktivni fuzzing osetljiv na kontekst](https://www.ndss-symposium.org/ndss-paper/predictive-context-sensitive-fuzzing/)
-- [15] [Android Offensive Security Blog - Binder fuzzing](https://androidoffsec.withgoogle.com/posts/binder-fuzzing/)
-- [16] [LKL Android Binder fuzzer - dokumentacija za build i regression seed-ove](https://github.com/lkl/linux/blob/master/tools/lkl/fuzzers/binder/README.md)
-- [17] [MAccConc: Istraživanje race condition-a u Linux kernelu pomoću kontrolisanih preplitanja pristupa memoriji](https://projectzero.google/2026/09/maccconc-race-condition.html)
+- [13] [AFL++ LLVM инструментација: покривеност путања и позивалаца](https://github.com/AFLplusplus/AFLplusplus/blob/stable/instrumentation/README.llvm.md)
+- [14] [Предиктивно фази тестирање осетљиво на контекст](https://www.ndss-symposium.org/ndss-paper/predictive-context-sensitive-fuzzing/)
+- [15] [Блог о офанзивној безбедности за Android — фази тестирање Binder-а](https://androidoffsec.withgoogle.com/posts/binder-fuzzing/)
+- [16] [LKL фази тестер за Android Binder — документација за изградњу и регресионе семплове](https://github.com/lkl/linux/blob/master/tools/lkl/fuzzers/binder/README.md)
+- [17] [MAccConc: истраживање услова трке у језгру Linux-а помоћу контролисаног преплитања приступа меморији](https://projectzero.google/2026/09/maccconc-race-condition.html)
 - [18] [googleprojectzero/MAccConc](https://github.com/googleprojectzero/MAccConc)
-- [19] [KCOV: pokrivenost koda za fuzzing](https://docs.kernel.org/dev-tools/kcov.html)
-- [20] [CFITSIO sintaksa proširenih imena datoteka](https://heasarc.gsfc.nasa.gov/docs/software/fitsio/filters.html)
-- [21] [Doyensec savetodavno obaveštenje: CFITSIO, Q4 2025](https://www.doyensec.com/resources/Doyensec_Advisory_CFITSIO_Q42025.pdf)
-- [22] [Fuzzing proširene sintakse imena datoteka u CFITSIO: 16 ranjivosti u bezbednosti memorije i trijaža uz pomoć Codex-a](https://blog.doyensec.com/2026/04/20/cfitsio-fuzzing.html)
-- [23] [Diferencijalni fuzzing za kriptografiju](https://blog.quarkslab.com/differential-fuzzing-for-cryptography.html)
-- [24] [NIST FIPS 203: Standard za mehanizam enkapsulacije ključeva zasnovan na modulnoj rešetki](https://doi.org/10.6028/NIST.FIPS.203)
-- [25] [Greška u parsiranju XMSSMT OID-a - RustCrypto issue #1442](https://github.com/RustCrypto/signatures/issues/1442)
-- [26] [Stanje implementacija postkvantne kriptografije](http://blog.quarkslab.com/state-of-post-quantum-cryptography-implementations.html)
-- [27] [Kako smo pomoću snapshotova došli do CVE-2026-9539](http://blog.quarkslab.com/snapshotting-our-way-to-cve-2026-9539.html)
+- [19] [KCOV: покривеност кода за фази тестирање](https://docs.kernel.org/dev-tools/kcov.html)
+- [20] [Проширена синтакса имена датотека CFITSIO](https://heasarc.gsfc.nasa.gov/docs/software/fitsio/filters.html)
+- [21] [Безбедносно обавештење компаније Doyensec: CFITSIO, четврти квартал 2025.](https://www.doyensec.com/resources/Doyensec_Advisory_CFITSIO_Q42025.pdf)
+- [22] [Фази тестирање проширене синтаксе имена датотека CFITSIO: 16 рањивости меморијске безбедности и тријажа уз помоћ Codex-а](https://blog.doyensec.com/2026/04/20/cfitsio-fuzzing.html)
+- [23] [Диференцијално фази тестирање криптографије](https://blog.quarkslab.com/differential-fuzzing-for-cryptography.html)
+- [24] [NIST FIPS 203: стандард за механизам инкапсулације кључа заснован на модуларној решетки](https://doi.org/10.6028/NIST.FIPS.203)
+- [25] [Грешка при рашчлањивању XMSSMT OID-а — проблем RustCrypto #1442](https://github.com/RustCrypto/signatures/issues/1442)
+- [26] [Стање имплементација постквантне криптографије](http://blog.quarkslab.com/state-of-post-quantum-cryptography-implementations.html)
+- [27] [До CVE-2026-9539 помоћу снимака стања](http://blog.quarkslab.com/snapshotting-our-way-to-cve-2026-9539.html)
 - [28] [Quarkslab slirp_snapshots_stateful](https://github.com/quarkslab/slirp_snapshots_stateful)
-- [29] [Project Zero - Fuzzers protiv AI-ja: poređenje alata Fuzzilli i BigSleep na JavaScript engine-ima](https://projectzero.google/2026/10/fuzzing-v-AI.html)
+- [29] [Project Zero — фази тестери против вештачке интелигенције: поређење Fuzzilli-ја и BigSleep-а на JavaScript машинама](https://projectzero.google/2026/10/fuzzing-v-AI.html)
 
 {{#include ../banners/hacktricks-training.md}}

@@ -1,179 +1,182 @@
-# macOS xpc_connection_get_audit_token Attack
+# <span class="translation-source-anchor" id="macos-xpc_connection_get_audit_token-attack"></span>macOS напад на xpc_connection_get_audit_token
 
 {{#include ../../../../../../banners/hacktricks-training.md}}
 
-**Za dodatne informacije pogledajte originalnu objavu:** [**https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/**](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/). Ovo je sažetak:<sup>[[1]](#references)</sup>
+**За више информација погледајте оригиналну објаву:** [**https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/**](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/). Ово је сажетак:<sup>[[1]](#references)</sup>
 
-## Osnovne informacije o Mach Messages
+## <span class="translation-source-anchor" id="mach-messages-basic-info"></span>Основне информације о Mach порукама
 
-Ako ne znate šta su Mach Messages, počnite od ove stranice:
+Ако не знате шта су Mach поруке, почните тако што ћете погледати ову страницу:
 
 
 {{#ref}}
 ../../
 {{#endref}}
 
-Za sada zapamtite sledeće ([definicija odavde](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing)):<sup>[[1]](#references)</sup>\
-Mach messages se šalju preko _mach port_-a, koji predstavlja komunikacioni kanal ugrađen u mach kernel i namenjen **jednom primaocu i većem broju pošiljalaca**. **Više procesa može slati messages** na mach port, ali u svakom trenutku **samo jedan proces može čitati sa njega**. Kao i file descriptors i sockets, mach ports se dodeljuju i njima upravlja kernel, dok procesi vide samo ceo broj koji mogu koristiti da kernelu označe koji od svojih mach ports žele da koriste.
+За сада запамтите следеће ([дефиниција одавде](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing)):<sup>[[1]](#references)</sup>\
+Mach поруке се шаљу преко _mach порта_, који је канал за комуникацију **са једним примаоцем и више пошиљалаца** , уграђен у Mach језгро. **Више процеса може да шаље поруке** на Mach порт, али у сваком тренутку **само један процес може да их чита**. Као и дескрипторе датотека и сокете, Mach портове додељује и њима управља језгро, а процеси виде само цео број који могу да употребе да језгру покажу који од својих Mach портова желе да користе.
 
-## XPC Connection
+## <span class="translation-source-anchor" id="xpc-connection"></span>XPC веза
 
-Ako ne znate kako se uspostavlja XPC connection, pogledajte:
+Ако не знате како се успоставља XPC веза, погледајте:
 
 
 {{#ref}}
 ../
 {{#endref}}
 
-## Sažetak ranjivosti
+## <span class="translation-source-anchor" id="vuln-summary"></span>Сажетак рањивости
 
-Važno je da znate da je **XPC apstrakcija one-to-one connection**, ali je zasnovana na tehnologiji koja **može imati više pošiljalaca, dakle:**
+Важно је да знате да је **XPC апстракција веза један-на-један**, али се заснива на технологији која **може да има више пошиљалаца, па:**
 
-- Mach ports imaju jednog primaoca i **više pošiljalaca**.
-- Audit token XPC connection-a je audit token **kopiran iz poslednje primljene poruke**.
-- Dobavljanje **audit token-a** XPC connection-a ključno je za mnoge **security provere**.<sup>[[1]](#references)</sup>
+- Mach портови имају једног примаоца и **више пошиљалаца**.
+- Ревизијски токен XPC везе је токен ревизије **копиран из најскорије примљене поруке**.
+- Добијање **ревизијског токена** XPC везе је кључно за многе **безбедносне провере**.<sup>[[1]](#references)</sup>
 
-Iako prethodna situacija zvuči obećavajuće, postoje scenariji u kojima ovo neće izazvati probleme ([odavde](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing)):<sup>[[1]](#references)</sup>
+Иако претходна ситуација делује обећавајуће, постоје сценарији у којима то неће изазвати проблеме ([однекле](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing)):<sup>[[1]](#references)</sup>
 
-- Audit tokens se često koriste za authorization check kojim se odlučuje da li će connection biti prihvaćen. Pošto se ovo obavlja pomoću message-a poslatog na service port, **connection još nije uspostavljen**. Dodatne messages na ovom port-u samo će biti obrađene kao dodatni zahtevi za connection. Zato **provere pre prihvatanja connection-a nisu ranjive** (što takođe znači da je unutar `-listener:shouldAcceptNewConnection:` audit token bezbedan). Zbog toga **tražimo XPC connections koje proveravaju konkretne akcije**.
-- XPC event handlers se obrađuju sinhrono. To znači da event handler za jednu poruku mora biti završen pre nego što se pozove za sledeću poruku, čak i na konkurentnim dispatch queues. Zato unutar **XPC event handler-a audit token ne može biti prepisan** drugim normalnim (non-reply!) porukama.<sup>[[1]](#references)</sup>
+- Ревизијски токени се често користе за проверу овлашћења, како би се одлучило да ли да се веза прихвати. Пошто се то обавља слањем поруке сервисном порту, **веза још није успостављена**. Додатне поруке на овом порту биће обрађене само као нови захтеви за успостављање везе. Дакле, **провере пре прихватања везе нису рањиве** (то такође значи да је ревизијски токен у оквиру `-listener:shouldAcceptNewConnection:` безбедан). Стога **тражимо XPC везе које проверавају конкретне радње**.
+- Обрађивачи XPC догађаја извршавају се синхроно. То значи да обрада догађаја за једну поруку мора да се заврши пре позивања обрађивача за следећу поруку, чак и у истовременим редовима за отпрему. Дакле, унутар **обрађивача XPC догађаја ревизијски токен не могу да препишу** друге уобичајене поруке (које нису одговор!).<sup>[[1]](#references)</sup>
 
-Postoje dva različita načina na koja ovo može biti exploitable:
+На два различита начина ово би могло да се искористи:
 
 1. Variant1:
-- **Exploit** se **povezuje** na service **A** i service **B**
-- Service **B** može pozvati **privileged functionality** u service-u A koju korisnik ne može
-- Service **A** poziva **`xpc_connection_get_audit_token`** dok se _**ne**_ nalazi unutar **event handler-a** za connection u okviru **`dispatch_async`**.
-- Zato bi **drugačija** poruka mogla **prepisati Audit Token**, jer se obrađuje asinhrono izvan event handler-a.
-- Exploit prosleđuje **service-u B SEND right ka service-u A**.
-- Tako će svc **B** zapravo **slati** **messages** service-u **A**.
-- **Exploit** pokušava da pozove **privileged action**. U RC-u svc **A** proverava authorization za ovu **action** dok je **svc B prepisao Audit token** (dajući exploit-u pristup pozivanju privileged action-a).
-2. Variant 2:
-- Service **B** može pozvati **privileged functionality** u service-u A koju korisnik ne može
-- Exploit se povezuje sa **service-om A**, koji exploit-u **šalje** **message koji očekuje odgovor** na određeni **replay** **port**.
-- Exploit šalje service-u B message koji prosleđuje **taj reply port**.
-- Kada service **B** odgovori, on **šalje poruku service-u A**, **dok** **exploit** šalje drugačiju **poruku service-u A** pokušavajući da **dostigne privileged functionality** i očekujući da će odgovor service-a B u pravom trenutku prepisati Audit token (Race Condition).
+   - **Нападачки програм** се **повезује** са сервисом **A** и сервисом **B**
+     - Servis **B** može da pozove **privilegovanu funkcionalnost** u servisu A koju korisnik ne može
+   - Servis **A** poziva **`xpc_connection_get_audit_token`** dok _**nije**_ unutar **rukovaoca događajima** za vezu u okviru **`dispatch_async`**.
+     - Dakle, **drugačija** poruka može da **prepiše Audit Token** jer se asinhrono šalje izvan rukovaoca događajima.
+   - Eksploatacija prosleđuje **servisu B pravo SEND za servis A**.
+     - Dakle, servis **B** će zapravo **slati** **poruke** servisu **A**.
+   - **Eksploatacija** pokušava da **pozove** **privilegovanu radnju.** U RC-u servis **A** **proverava** ovlašćenje za ovu **radnju** dok je **servis B prepisao Audit Token** (čime se eksploataciji omogućava pristup za pozivanje privilegovane radnje).
+2. Varijanta 2:
+   - Servis **B** može da pozove **privilegovanu funkcionalnost** u servisu A koju korisnik ne može
+   - Eksploatacija se povezuje sa **servisom A** , koji **šalje** eksploataciji **poruku koja očekuje odgovor** na određenom **replay** **portu**.
+   - Eksploatacija šalje servisu **B** poruku, prosleđujući **taj port za odgovor**.
+   - Kada servis **B odgovori**, on š**alje poruku servisu A**, **dok** **eksploatacija** šalje drugu **poruku servisu A** pokušavajući da **dođe do privilegovane funkcionalnosti** i očekujući da odgovor servisa B prepiše Audit Token u pravom trenutku (trka za resurse).
 
-## Variant 1: calling xpc_connection_get_audit_token outside of an event handler <a href="#variant-1-calling-xpc_connection_get_audit_token-outside-of-an-event-handler" id="variant-1-calling-xpc_connection_get_audit_token-outside-of-an-event-handler"></a>
+## Varijanta 1: pozivanje xpc_connection_get_audit_token izvan rukovaoca događajima <a href="#variant-1-calling-xpc_connection_get_audit_token-outside-of-an-event-handler" id="variant-1-calling-xpc_connection_get_audit_token-outside-of-an-event-handler"></a>
 
 Scenario:
 
-- Dva mach services, **`A`** i **`B`**, na koje možemo da se povežemo (na osnovu sandbox profile-a i authorization checks pre prihvatanja connection-a).
-- _**A**_ mora imati **authorization check** za konkretnu akciju koju **B** može proći (ali naša aplikacija ne može).
-- Na primer, ako B ima određene **entitlements** ili se izvršava kao **root**, može mu biti dozvoljeno da zatraži od A izvršavanje privileged action-a.
-- Za ovaj authorization check, **A** asinhrono dobavlja audit token, na primer pozivanjem `xpc_connection_get_audit_token` iz `dispatch_async`-a.
+- Dve mach usluge **`A`** i **`B`** na koje možemo oboje da se povežemo (na osnovu profila песка и провера овлашћења пре прихватања везе).
+- _**A**_ мора да има **проверu овлашћења** за одређену радњу коју **`B`** може да обави (али наша апликација не може).
+  - На пример, ако B има нека **права** или ради као **root**, може да му буде дозвољено да затражи од A да изврши привилеговану радњу.
+- За ову проверу овлашћења, **`A`** асинхроно прибавља токен ревизије, на пример позивом `xpc_connection_get_audit_token` из **`dispatch_async`**.
 
 > [!CAUTION]
-> U ovom slučaju attacker može izazvati **Race Condition** tako što pravi **exploit** koji od **A** više puta traži izvršavanje action-a, dok **B** šalje messages ka **A**. Kada je RC **uspešan**, **audit token** od **B** biće kopiran u memoriju **dok** A obrađuje zahtev našeg **exploit-a**, dajući mu **pristup privileged action-u koji je mogao da zatraži samo B**.
+> У овом случају нападач би могао да изазове **трку за ресурсе** и направи **експлоатацију** која **тражи од A да изврши радњу** више пута, док истовремено приморава **B да шаље поруке ка `A`**. Када је RC **успешан**, **ревизиони токен** сервиса **B** биће копиран у меморију **док** A обрађује захтев наше **експлоатације** **обрађује** , чиме јој се даје **приступ привилегованој радњи коју само B може да затражи**.
 
-Ovo se dogodilo sa **`A`** kao `smd` i **`B`** kao `diagnosticd`. Funkcija [`SMJobBless`](https://developer.apple.com/documentation/servicemanagement/1431078-smjobbless?language=objc) iz smb može se koristiti za instaliranje novog privileged helper alata (kao **root**). Ako **process koji se izvršava kao root kontaktira** **smd**, neće biti izvršene nikakve druge provere.
+То се догодило са **`A`** као `smd` и **`B`** као `diagnosticd`. Функција [`SMJobBless`](https://developer.apple.com/documentation/servicemanagement/1431078-smjobbless?language=objc) из smb може да се користи за инсталирање новог привилегованог помоћног алата (као **root**). Ако **процес који ради као root контактира** **smd**, неће се вршити никакве друге провере.
 
-Zato je service **B** zapravo **`diagnosticd`**, jer se izvršava kao **root** i može se koristiti za **monitoring** procesa, pa će, kada monitoring počne, **slati više messages-a u sekundi.**
+Зато је услуга **B** **`diagnosticd`** , јер ради као **root** и може да се користи за **надгледање** процеса, па ће, када надгледање почне, **слати више порука у секунди.**
 
-Za izvođenje napada:
+Да бисте извели напад:
 
-1. Inicirajte **connection** ka service-u nazvanom `smd` koristeći standardni XPC protocol.
-2. Uspostavite sekundarni **connection** ka `diagnosticd`. Za razliku od uobičajene procedure, umesto kreiranja i slanja dva nova mach ports, client port send right se zamenjuje duplikatom **send right-a** povezanog sa `smd` connection-om.
-3. Kao rezultat, XPC messages mogu biti prosleđene service-u `diagnosticd`, ali se odgovori od `diagnosticd` preusmeravaju ka `smd`. Service-u `smd` izgleda kao da messages i od korisnika i od `diagnosticd` potiču iz istog connection-a.
+1. Успоставите **везу** са услугом под називом `smd` користећи стандардни XPC протокол.
+2. Успоставите секундарну **везу** са `diagnosticd`. За разлику од уобичајеног поступка, уместо креирања и слања два нова mach порта, право слања клијентског порта замењује се дупликатом **права слања** повезаног са везом `smd`.
+3. Као резултат, XPC поруке могу да се проследе услузи `diagnosticd`, али се одговори услуге `diagnosticd` преусмеравају ка `smd`. Услузи `smd` изгледа као да поруке и корисника и услуге `diagnosticd` потичу са исте везе.
 
-![Image depicting the exploit process](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/exploit.png)
+![Слика која приказује ток експлоатације](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/exploit.png)
 
-4. Sledeći korak podrazumeva nalaženje service-u `diagnosticd` da započne monitoring izabranog procesa (potencijalno sopstvenog procesa korisnika). Istovremeno se service-u `smd` šalje veliki broj uobičajenih 1004 messages-a. Cilj je instaliranje alata sa povišenim privileges.
-5. Ova action izaziva race condition unutar funkcije `handle_bless`. Vreme je ključno: poziv funkcije `xpc_connection_get_pid` mora vratiti PID procesa korisnika (pošto se privileged tool nalazi u app bundle-u korisnika). Međutim, funkcija `xpc_connection_get_audit_token`, konkretno unutar potprograma `connection_is_authorized`, mora referencirati audit token koji pripada service-u `diagnosticd`.<sup>[[1]](#references)</sup>
+4. Следећи корак подразумева да се услузи `diagnosticd` наложи да започне надгледање изабраног процеса (потенцијално самог корисниковог процеса). Истовремено се услузи `smd` шаље поплава уобичајених порука типа 1004. Циљ је да се инсталира алат са повишеним привилегијама.
+5. Ова радња покреће стање трке у функцији `handle_bless`. Време је пресудно: позив функције `xpc_connection_get_pid` мора да врати PID корисниковог процеса (јер се привилеговани алат налази у пакету корисникове апликације). Међутим, функција `xpc_connection_get_audit_token`, конкретно у потпрограму `connection_is_authorized`, мора да користи ревизиони токен који припада услузи `diagnosticd`.<sup>[[1]](#references)</sup>
 
-## Variant 2: reply forwarding
+## <span class="translation-source-anchor" id="variant-2-reply-forwarding"></span>Варијанта 2: прослеђивање одговора
 
-U XPC (Cross-Process Communication) okruženju, iako se event handlers ne izvršavaju konkurentno, obrada reply messages-a ima jedinstveno ponašanje. Konkretno, postoje dva različita metoda za slanje messages-a koji očekuju reply:
+У окружењу XPC-а (међупроцесна комуникација), иако се руковаоци догађајима не извршавају истовремено, обрада порука са одговором има специфично понашање. Конкретно, постоје два различита начина слања порука које очекују одговор:
 
-1. **`xpc_connection_send_message_with_reply`**: Ovde se XPC message prima i obrađuje na određenom queue-u.
-2. **`xpc_connection_send_message_with_reply_sync`**: Nasuprot tome, kod ovog metoda XPC message se prima i obrađuje na trenutnom dispatch queue-u.
+1. **`xpc_connection_send_message_with_reply`**: Овде се XPC порука прима и обрађује у наменском реду.
+2. **`xpc_connection_send_message_with_reply_sync`**: Насупрот томе, овом методом XPC порука се прима и обрађује у тренутном реду диспечера.
 
-Ova razlika je ključna jer omogućava da se **reply packets parsiraju konkurentno sa izvršavanjem XPC event handler-a**. Važno je napomenuti da, iako `_xpc_connection_set_creds` koristi locking radi zaštite od delimičnog prepisivanja audit token-a, ova zaštita se ne proširuje na ceo connection object. Posledično nastaje ranjivost u kojoj audit token može biti zamenjen tokom intervala između parsiranja packet-a i izvršavanja njegovog event handler-a.
+Ова разлика је пресудна јер омогућава да се **пакети одговора рашчлањују истовремено са извршавањем XPC руковаоца догађајима**. Важно је напоменути да `_xpc_connection_set_creds` користи закључавање да би спречио делимично преписивање ревизионог токена, али ту заштиту не примењује на цео објекат везе. Због тога настаје рањивост која омогућава замену ревизионог токена у периоду између рашчлањивања пакета и извршавања његовог руковаоца догађајима.
 
-Za exploit ove ranjivosti potrebno je sledeće podešavanje:
+Да би се ова рањивост искористила, потребно је следеће подешавање:
 
-- Dva mach services-a, označena kao **`A`** i **`B`**, od kojih oba mogu uspostaviti connection.
-- Service **`A`** treba da sadrži authorization check za konkretnu action koju samo **`B`** može izvršiti (aplikacija korisnika ne može).
-- Service **`A`** treba da pošalje message koji očekuje reply.
-- Korisnik može poslati message service-u **`B`**, na koji će on odgovoriti.
+- Две mach услуге, означене као **`A`** и **`B`**, од којих обе могу да успоставе везу.
+- Услуга **`A`** треба да садржи проверу ауторизације за одређену радњу коју може да изврши само **`B`** (корисникова апликација не може).
+- Услуга **`A`** треба да пошаље поруку за коју се очекује одговор.
+- Корисник може да пошаље поруку сервису **`B`** , који ће на њу одговорити.
 
-Proces exploitation-a obuhvata sledeće korake:
+Процес експлоатације обухвата следеће кораке:
 
-1. Sačekajte da service **`A`** pošalje message koji očekuje reply.
-2. Umesto direktnog odgovora service-u **`A`**, reply port se preuzima i koristi za slanje message-a service-u **`B`**.
-3. Zatim se šalje message koji uključuje zabranjenu action, uz očekivanje da će biti obrađen konkurentno sa reply-em service-a **`B`**.<sup>[[1]](#references)</sup>
+1. Сачекајте да сервис **`A`** пошаље поруку која очекује одговор.
+2. Уместо да се директно одговори сервису **`A`**, отима се порт за одговор и користи за слање поруке сервису **`B`**.
+3. Затим се шаље порука која покреће забрањену радњу, уз очекивање да ће бити обрађена истовремено са одговором сервиса **`B`**.<sup>[[1]](#references)</sup>
 
-U nastavku je vizuelni prikaz opisanog scenarija napada:
-
-!\[https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/variant2.png]\(../../../../../../images/image (1) (1) (1) (1) (1) (1) (1).png)
+У наставку је визуелни приказ описаног сценарија напада:
 
 <figure><img src="../../../../../../images/image (33).png" alt="https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/variant2.png" width="563"><figcaption></figcaption></figure>
 
-## Problemi pri otkrivanju
+## <span class="translation-source-anchor" id="discovery-problems"></span>Проблеми при откривању
 
-- **Teškoće pri pronalaženju instanci**: Pronalaženje instanci korišćenja `xpc_connection_get_audit_token` bilo je zahtevno, i statički i dinamički.
-- **Metodologija**: Frida je korišćena za hook-ovanje funkcije `xpc_connection_get_audit_token`, uz filtriranje poziva koji ne potiču iz event handler-a. Međutim, ovaj metod je bio ograničen na hook-ovani process i zahtevao je njegovu aktivnu upotrebu.
-- **Alati za analizu**: Alati poput IDA/Ghidra korišćeni su za ispitivanje dostupnih mach services-a, ali je proces bio dugotrajan, uz dodatne komplikacije zbog poziva koji uključuju dyld shared cache.
-- **Ograničenja scripting-a**: Pokušaji da se analiza automatizuje za pozive `xpc_connection_get_audit_token` iz `dispatch_async` blokova bili su otežani složenošću parsiranja blokova i interakcijama sa dyld shared cache-om.<sup>[[1]](#references)</sup>
+- **Потешкоће при проналажењу инстанци**: Било је тешко пронаћи инстанце коришћења функције `xpc_connection_get_audit_token`, и статички и динамички.
+- **Методологија**: За пресретање функције `xpc_connection_get_audit_token` коришћен је Frida, уз филтрирање позива који нису потицали из обрађивача догађаја. Међутим, овај метод је био ограничен на процес у који је уметнута кука и захтевао је активну употребу.
+- **Алати за анализу**: Алати као што су IDA/Ghidra коришћени су за испитивање доступних Mach сервиса, али је тај процес дуго трајао и био је додатно отежан позивима који укључују дељену кеш меморију dyld-а.
+- **Ограничења скриптовања**: Покушаје скриптовања анализе позива функције `xpc_connection_get_audit_token` из блокова `dispatch_async` ометале су потешкоће у рашчлањивању блокова и интеракције са дељеном кеш меморијом dyld-а.<sup>[[1]](#references)</sup>
 
-## Ispravka <a href="#the-fix" id="the-fix"></a>
+## Исправка <a href="#the-fix" id="the-fix"></a>
 
-- **Prijavljeni problemi**: Apple-u je poslat report sa detaljima opštih i konkretnih problema pronađenih u okviru `smd`.
-- **Apple-ov odgovor**: Apple je rešio problem u `smd` tako što je zamenio `xpc_connection_get_audit_token` funkcijom `xpc_dictionary_get_audit_token`.<sup>[[1]](#references)[[2]](#references)</sup>
-- **Priroda ispravke**: Funkcija `xpc_dictionary_get_audit_token` smatra se bezbednom jer audit token dobavlja direktno iz mach message-a povezanog sa primljenim XPC message-om. Međutim, ona nije deo public API-ja, slično kao `xpc_connection_get_audit_token`.
-- **Nepostojanje šire ispravke**: Ostaje nejasno zašto Apple nije implementirao sveobuhvatniju ispravku, kao što je odbacivanje messages-a koji se ne podudaraju sa sačuvanim audit token-om connection-a. Moguće je da su razlog legitimne promene audit token-a u određenim scenarijima (npr. korišćenje `setuid`).
-- **Trenutni status**: Problem i dalje postoji u iOS 17 i macOS 14, što predstavlja izazov za one koji pokušavaju da ga identifikuju i razumeju.<sup>[[1]](#references)</sup>
+- **Пријављени проблеми**: Apple-у је поднета пријава са описом општих и конкретних проблема уочених у `smd`.
+- **Одговор компаније Apple**: Apple је отклонио проблем у `smd` тако што је функцију `xpc_connection_get_audit_token` заменио функцијом `xpc_dictionary_get_audit_token`.<sup>[[1]](#references)[[2]](#references)</sup>
+- **Природа исправке**: Функција `xpc_dictionary_get_audit_token` сматра се безбедном јер преузима токен ревизије директно из Mach поруке повезане са примљеном XPC поруком. Међутим, она није део јавног API-ја, као ни функција `xpc_connection_get_audit_token`.
+- **Изостанак шире исправке**: Није јасно зашто Apple није увео свеобухватнију исправку, као што је одбацивање порука које се не подударају са сачуваним токеном ревизије везе. Један од могућих разлога јесте то што се токен ревизије у неким ситуацијама може легитимно променити (нпр. при употреби функције `setuid`).
+- **Тренутно стање**: Проблем и даље постоји у iOS-у 17 и macOS-у 14, што отежава његово откривање и разумевање.<sup>[[1]](#references)</sup>
 
-## Pronalaženje ranjivih code paths u praksi (2024–2025)
+## <span class="translation-source-anchor" id="finding-vulnerable-code-paths-in-practice-20242025"></span>Проналажење рањивих путања кода у пракси (2024–2025)
 
-Prilikom auditovanja XPC services-a za ovu klasu bug-ova, fokusirajte se na authorization koja se izvršava izvan event handler-a message-a ili konkurentno sa obradom reply-a.
+При провери XPC сервиса у потрази за овом класом грешака, усредсредите се на ауторизацију која се обавља изван обрађивача догађаја поруке или истовремено са обрадом одговора.
 
-Saveti za statičku trijažu:
-- Pretražite pozive ka `xpc_connection_get_audit_token` do kojih se može doći iz blokova stavljenih u queue pomoću `dispatch_async`/`dispatch_after` ili drugih worker queues-a koji se izvršavaju izvan message handler-a.
-- Potražite authorization helpers koji mešaju stanje po connection-u i stanje po message-u (npr. PID se dobavlja pomoću `xpc_connection_get_pid`, a audit token pomoću `xpc_connection_get_audit_token`).
-- U NSXPC code-u proverite da li se checks izvršavaju u `-listener:shouldAcceptNewConnection:` ili, kod provera po message-u, da li implementacija koristi audit token po message-u (npr. dictionary message-a preko `xpc_dictionary_get_audit_token` u lower-level code-u).
+Смернице за статичку тријажу:
+- Потражите позиве функције `xpc_connection_get_audit_token` до којих се може доћи из блокова стављених у ред помоћу функција `dispatch_async`/`dispatch_after` или других редова радника који се извршавају изван обрађивача порука.
+- Потражите помоћне функције за ауторизацију које мешају стање везано за појединачну везу и стање везано за појединачну поруку (нпр. преузимање PID-а помоћу функције `xpc_connection_get_pid`, а токена ревизије помоћу функције `xpc_connection_get_audit_token`).
+- У коду NSXPC проверите да ли се провере обављају у функцији `-listener:shouldAcceptNewConnection:` или, када су у питању провере појединачних порука, да ли имплементација користи токен ревизије конкретне поруке (нпр. речник поруке помоћу функције `xpc_dictionary_get_audit_token` у коду нижег нивоа).
 
-Saveti za dinamičku trijažu:
-- Hook-ujte `xpc_connection_get_audit_token` i označite pozive čiji user stack ne sadrži putanju za isporuku event-a (npr. `_xpc_connection_mach_event`). Primer Frida hook-a:
+Савети за динамичку тријажу:
+- Hookujte `xpc_connection_get_audit_token` i označite pozive čiji korisnički stek ne uključuje putanju isporuke događaja (npr. `_xpc_connection_mach_event`). Primer Frida hook-a:
+
 ```javascript
 Interceptor.attach(Module.getExportByName(null, 'xpc_connection_get_audit_token'), {
-onEnter(args) {
-const bt = Thread.backtrace(this.context, Backtracer.ACCURATE)
-.map(DebugSymbol.fromAddress).join('\n');
-if (!bt.includes('_xpc_connection_mach_event')) {
-console.log('[!] xpc_connection_get_audit_token outside handler\n' + bt);
-}
-}
+  onEnter(args) {
+    const bt = Thread.backtrace(this.context, Backtracer.ACCURATE)
+      .map(DebugSymbol.fromAddress).join('\n');
+    if (!bt.includes('_xpc_connection_mach_event')) {
+      console.log('[!] xpc_connection_get_audit_token outside handler\n' + bt);
+    }
+  }
 });
 ```
-Napomene:
-- Na macOS-u, instrumentacija zaštićenih/Apple binarnih datoteka može zahtevati onemogućen SIP ili razvojno okruženje; prednost dajte testiranju sopstvenih buildova ili userland servisa.
-- Za trke pri prosleđivanju odgovora (Varijanta 2), pratite istovremeno parsiranje reply paketa fuzzovanjem vremenskih intervala između `xpc_connection_send_message_with_reply` i normalnih zahteva i proverite da li se može uticati na efektivni audit token koji se koristi tokom autorizacije.
 
-## Eksploatacioni primitivi koji će vam verovatno biti potrebni
+Notes:
+- Na macOS-u, instrumentiranje zaštićenih Apple binarnih datoteka može zahtevati isključen SIP ili razvojno okruženje; prednost dajte testiranju sopstvenih verzija ili korisničkih servisa.
+- Kod trka u prosleđivanju odgovora (varijanta 2), pratite istovremeno parsiranje paketa odgovora tako što ćete menjati vremenske rasporede poziva `xpc_connection_send_message_with_reply` u odnosu na obične zahteve i proveravati da li se može uticati na efektivni audit token koji se koristi tokom autorizacije.
 
-- Podešavanje sa više pošiljalaca (Varijanta 1): kreirajte konekcije ka A i B; duplicirajte send right klijentskog porta A i koristite ga kao klijentski port B, tako da se odgovori za B isporučuju A.
+## <span class="translation-source-anchor" id="exploitation-primitives-you-will-likely-need"></span>Eksploatacioni mehanizmi koji će vam verovatno biti potrebni
+
+- Podešavanje više pošiljalaca (varijanta 1): uspostavite veze sa A i B; duplicirajte pravo slanja za klijentski port A i upotrebite ga kao klijentski port B, tako da se odgovori od B isporučuju A-u.
+
 ```c
 // Duplicate a SEND right you already hold
 mach_port_t dup;
 mach_port_insert_right(mach_task_self(), a_client, a_client, MACH_MSG_TYPE_MAKE_SEND);
 dup = a_client; // use `dup` when crafting B’s connect packet instead of a fresh client port
 ```
-- Reply hijack (Variant 2): preuzmite send-once right iz A-ovog pending request-a (reply port), zatim pošaljite crafted message ka B koristeći taj reply port, tako da B-ov odgovor stigne do A dok se vaš privilegovani request parsira.
 
-Ovo zahteva low-level mach message crafting za XPC bootstrap i formate poruka; pregledajte mach/XPC primer stranice u ovom odeljku za tačne rasporede paketa i flags.
+- Otmica odgovora (varijanta 2): preuzmite pravo slanja samo jednom iz zahteva A na čekanju (port za odgovor), zatim pošaljite prilagođenu poruku B-u koristeći taj port za odgovor, tako da B-ov odgovor stigne A-u dok se vaš privilegovani zahtev parsira.
 
-## Korisni alati
+Za ovo je potrebno sastavljanje Mach poruka niskog nivoa za XPC bootstrap i formate poruka; pogledajte uvodne stranice o Mach-u/XPC-u u ovom odeljku za tačan raspored paketa i zastavice.
 
-- XPC sniffing/dynamic inspection: gxpc (open-source XPC sniffer) može pomoći pri nabrajanju konekcija i posmatranju saobraćaja radi validacije multi-sender podešavanja i vremenskog usklađivanja. Primer: `gxpc -p <PID> --whitelist <service-name>`.
-- Classic dyld interposing za libxpc: izvršite interpose nad `xpc_connection_send_message*` i `xpc_connection_get_audit_token` da biste beležili call sites i stack-ove tokom black-box testiranja.
+## <span class="translation-source-anchor" id="useful-tooling"></span>Korisni alati
+
+- Njuškanje XPC saobraćaja/dinamička inspekcija: gxpc (XPC njuškač otvorenog koda) može pomoći u popisivanju veza i posmatranju saobraćaja radi provere podešavanja sa više pošiljalaca i vremenskog rasporeda. Primer: `gxpc -p <PID> --whitelist <service-name>`.
+- Klasični dyld interposing za libxpc: umetnite se u `xpc_connection_send_message*` i `xpc_connection_get_audit_token` da biste beležili mesta poziva i stekove tokom testiranja crne kutije.
 
 
 
-## Reference
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Sector 7 – Ne pričajte svi odjednom! Elevating Privileges on macOS by Audit Token Spoofing](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)
-- [2] [Apple – About the security content of macOS Ventura 13.4 (CVE‑2023‑32405)](https://support.apple.com/en-us/106333)
+- [1] [Sektor 7 – Ne govorite svi odjednom!Podizanje privilegija na macOS-u lažiranjem audit tokena](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)
+- [2] [Apple – O bezbednosnom sadržaju macOS Ventura 13.4 (CVE‑2023‑32405)](https://support.apple.com/en-us/106333)
 
 
 {{#include ../../../../../../banners/hacktricks-training.md}}
+

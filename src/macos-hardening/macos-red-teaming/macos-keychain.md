@@ -1,63 +1,63 @@
-# macOS Keychain
+# <span class="translation-source-anchor" id="macos-keychain"></span>macOS привезак за кључеве
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Glavni Keychain-ovi
+## <span class="translation-source-anchor" id="main-keychains"></span>Главни привесци за кључеве
 
-- **User Keychain** (`~/Library/Keychains/login.keychain-db`), koji se koristi za čuvanje **akreditiva specifičnih za korisnika**, kao što su lozinke aplikacija, internet lozinke, korisnički generisani sertifikati, mrežne lozinke i korisnički generisani javni/privatni ključevi.
-- **System Keychain** (`/Library/Keychains/System.keychain`), koji čuva **akreditive na nivou sistema**, kao što su WiFi lozinke, sistemski root sertifikati, privatni ključevi sistema i lozinke sistemskih aplikacija.<sup>[[1]](#references)</sup>
-  - Moguće je pronaći druge komponente, poput sertifikata, u `/System/Library/Keychains/*`
-- Keychain **data protection** za svakog korisnika prikazuje se kao **Local Items** ili **iCloud** u aplikaciji Keychain Access. Odvojen je od `login.keychain-db` i sadrži lokalne stavke i stavke koje se sinhronizuju; `security` je prvenstveno alat za file-based keychain-ove, pa kratak rezultat komande `dump-keychain` ne znači da ovde nema akreditiva.<sup>[[5]](#references)</sup>
-- U **iOS-u** postoji samo jedan **Keychain**, koji se nalazi u `/private/var/Keychains/`. Ovaj direktorijum sadrži i baze podataka za `TrustStore`, certificate authorities (`caissuercache`) i OSCP stavke (`ocspache`).
-  - Aplikacije imaju pristup samo svom privatnom delu keychain-a, na osnovu svog identifikatora aplikacije.
+- **Кориснички привезак за кључеве** (`~/Library/Keychains/login.keychain-db`), који се користи за чување **акредитива специфичних за корисника** , као што су лозинке апликација, интернет лозинке, сертификати које је генерисао корисник, мрежне лозинке и јавни/приватни кључеви које је генерисао корисник.
+- **Системски привезак за кључеве** (`/Library/Keychains/System.keychain`), у којем се чувају **акредитиви на нивоу система** , као што су Wi-Fi лозинке, системски коренски сертификати, системски приватни кључеви и лозинке системских апликација.<sup>[[1]](#references)</sup>
+  - У `/System/Library/Keychains/*` могу се пронаћи и друге компоненте, као што су сертификати.
+- Привезак за кључеве **заштите података по кориснику** у Keychain Access-у се приказује као **Локалне ставке** или **iCloud** . Одвојен је од `login.keychain-db` и садржи и ставке доступне само локално и ставке које се могу синхронизовати; `security` је првенствено алат за привеске за кључеве засноване на датотекама, па кратак резултат команде `dump-keychain` не искључује постојање акредитива овде.<sup>[[5]](#references)</sup>
+- У систему **iOS** постоји само један **привезак за кључеве** , који се налази у `/private/var/Keychains/`. Ова фасцикла садржи и базе података за `TrustStore`, ауторитете сертификата (`caissuercache`) и OSCP уносе (`ocspache`).
+  - Апликације имају приступ само својој приватној области у привеску за кључеве, на основу идентификатора апликације.
 
-### Pristup lozinkama u Keychain-u
+### <span class="translation-source-anchor" id="password-keychain-access"></span>Приступ привеску лозинки
 
-Kopirani **file-based** keychain nije u čistom tekstu. Za dešifrovanje njegovih zaštićenih stavki van mreže potrebna je lozinka keychain-a ili ekvivalentni ključni materijal; [**Chainbreaker**](https://github.com/n0fate/chainbreaker) je namenjen ovom formatu.<sup>[[1]](#references)</sup> Ovo se razlikuje od čitanja uživo u otključanoj korisničkoj sesiji, gde kontrole pristupa stavkama mogu dozvoliti čitanje ili prikazati upit, bez ponovnog traženja lozinke za prijavu. Keychain data protection koristi drugačiji model zaštite i grupa pristupa.<sup>[[5]](#references)</sup>
+Копирани привезак за кључеве **заснован на датотеци** није у отвореном тексту. За офлајн дешифровање његових заштићених ставки потребна је лозинка привеска за кључеве или одговарајући кључни материјал; [**Chainbreaker**](https://github.com/n0fate/chainbreaker) подржава овај формат.<sup>[[1]](#references)</sup> Ово се разликује од читања уживо у откључаној корисничкој сесији, где контроле приступа ставкама могу да дозволе читање или да прикажу захтев за потврду, а да притом не траже поново лозинку за пријаву. Привезак за кључеве заштите података користи другачији модел заштите и група приступа.<sup>[[5]](#references)</sup>
 
-## Zaštita Keychain stavki
+## <span class="translation-source-anchor" id="keychain-entries-protections"></span>Заштита уноса привеска за кључеве
 
-### ACL-ovi file-based keychain-a
+### <span class="translation-source-anchor" id="file-based-keychain-acls"></span>ACL-ови привеска за кључеве заснованог на датотеци
 
-Pravila `SecAccess` ACL-a i partition-list pravila u nastavku opisuju **file-based** keychain-ove. Stavke keychain-a data protection umesto toga koriste grupe pristupa za code signing i opcione uslove `SecAccessControl`; na osnovu ispisa file-based ACL-a nemojte zaključivati o njihovoj dostupnosti.<sup>[[5]](#references)</sup>
+Правила ACL-а `SecAccess` и листе партиција наведена у наставку описују привеске за кључеве **засноване на датотекама** . Ставке привеска за кључеве заштите података уместо тога користе групе приступа засноване на потписивању кода и опционе услове `SecAccessControl`; немојте на основу исписа ACL-а за привезак заснован на датотеци закључивати о њиховој доступности.<sup>[[5]](#references)</sup>
 
-Svaka stavka u file-based keychain-u podleže **Access Control Lists (ACLs)**, koje određuju ko može da izvršava različite radnje nad stavkom keychain-a, uključujući:<sup>[[1]](#references)[[2]](#references)</sup>
+Сваком ставком у привеску за кључеве заснованом на датотеци управљају **листе контроле приступа (ACL-ови)** , које одређују ко може да обавља различите радње над ставком, укључујући:<sup>[[1]](#references)[[2]](#references)</sup>
 
-- **`kSecACLAuthorizationExportClear`**: Omogućava vlasniku da dobije tajnu u čistom tekstu.
-- **`kSecACLAuthorizationExportWrapped`**: Omogućava vlasniku da dobije tajnu u čistom tekstu, šifrovanu drugom navedenom lozinkom.
-- **`kSecACLAuthorizationAny`**: Omogućava vlasniku da izvrši bilo koju radnju.
+- **`kSecACLAuthorizationExportClear`**: Омогућава носиоцу да добије тајну у отвореном тексту.
+- **`kSecACLAuthorizationExportWrapped`**: Омогућава носиоцу да добије тајну шифровану другом датом лозинком.
+- **`kSecACLAuthorizationAny`**: Омогућава носиоцу да обави било коју радњу.
 
-ACL-ove dodatno prati **lista pouzdanih aplikacija** koje mogu da izvrše ove radnje bez prikazivanja upita. To može biti:<sup>[[1]](#references)</sup>
+ACL-ови су додатно праћени **листом поузданих апликација** које могу да обављају ове радње без приказивања захтева за потврду. То може бити:<sup>[[1]](#references)</sup>
 
-- **N`il`** (nije potrebna autorizacija, **svima se veruje**)
-- **Prazna** lista (**nikome** se ne veruje)
-- **Lista** određenih **aplikacija**.
+- **N`il`** (није потребно одобрење, **сви су поуздани**)
+- **Празна** листа (**нико** није поуздан)
+- **Lista** konkretnih **aplikacija**.
 
-Stavka može da sadrži i ključ **`kSecACLAuthorizationPartitionID`,** koji se koristi za identifikovanje **teamid, apple** i **cdhash** vrednosti.<sup>[[1]](#references)[[2]](#references)</sup>
+Takođe, unos može da sadrži ključ **`kSecACLAuthorizationPartitionID`,** koji se koristi za identifikaciju vrednosti **teamid, apple** i **cdhash.**<sup>[[1]](#references)[[2]](#references)</sup>
 
-- Ako je naveden **teamid**, aplikacija mora da ima **isti teamid** da bi **pristupila vrednosti stavke** bez **upita**.
-- Ako je naveden **apple**, aplikacija mora biti **potpisana** od strane **Apple-a**.
-- Ako je naveden **cdhash**, **aplikacija** mora da ima određeni **cdhash**.
+- Ako je naveden **teamid** , aplikacija mora da ima **isti teamid** da bi **pristupila vrednosti unosa** **bez** **upita**.
+- Ako je navedeno **apple** , aplikaciju mora da **potpiše** **Apple**.
+- Ako je naveden **cdhash** , **aplikacija** mora da ima konkretan **cdhash**.
 
-### Kreiranje stavke u file-based keychain-u
+### <span class="translation-source-anchor" id="creating-a-file-based-keychain-entry"></span>Kreiranje unosa u privesku zasnovanog na datoteci
 
-Prilikom kreiranja **nove** **stavke** pomoću **`Keychain Access.app`**, važe sledeća pravila:<sup>[[1]](#references)</sup>
+Kada se pomoću aplikacije **`Keychain Access.app`** kreira **novi** **unos** , primenjuju se sledeća pravila:<sup>[[1]](#references)</sup>
 
 - Sve aplikacije mogu da šifruju.
 - **Nijedna aplikacija** ne može da izveze/dešifruje (bez upita korisniku).
 - Sve aplikacije mogu da vide proveru integriteta.
 - Nijedna aplikacija ne može da menja ACL-ove.
-- **partitionID** je postavljen na **`apple`**.
+- Vrednost **partitionID** postavljena je na **`apple`**.
 
-Kada **aplikacija kreira stavku u keychain-u**, pravila su malo drugačija:<sup>[[1]](#references)</sup>
+Kada **aplikacija kreira unos u privesku**, pravila su malo drugačija:<sup>[[1]](#references)</sup>
 
 - Sve aplikacije mogu da šifruju.
-- Samo **aplikacija koja je kreirala stavku** (ili druge izričito dodate aplikacije) može da izveze/dešifruje (bez upita korisniku).
+- Samo **aplikacija koja je kreirala unos** (ili bilo koja druga izričito dodata aplikacija) može da izveze/dešifruje (bez upita korisniku).
 - Sve aplikacije mogu da vide proveru integriteta.
 - Nijedna aplikacija ne može da menja ACL-ove.
-- **partitionID** je postavljen na **`teamid:[teamID here]`**.
+- Vrednost **partitionID** postavljena je na **`teamid:[teamID here]`**.
 
-## Pristup Keychain-u
+## <span class="translation-source-anchor" id="accessing-the-keychain"></span>Pristup privesku
 
 ### `security`
 
@@ -81,67 +81,67 @@ security set-generic-password-partition-list \
 security dump-keychain ~/Library/Keychains/login.keychain-db
 ```
 
-`-S` postavlja partition list stavke, dok `-k` prosleđuje trenutnu Keychain lozinku potrebnu za tu izmenu; zastavica za unos lozinke je zastarela.<sup>[[4]](#references)</sup> Uspešna izmena ne dokazuje da će kasnije čitanje proći bez prompta: jedan posmatrani, onemogućeni prototip i dalje je prikazivao prompt za potvrdu kada je preko `Security.framework` upitom pristupao stavci. Podudaranje Partition ID-ja samo je jedan deo ACL i provera pouzdanih aplikacija opisanih iznad, zato proverite stvarni put čitanja.<sup>[[3]](#references)</sup>
+Komanda `-S` postavlja listu particija stavke, dok `-k` prosleđuje trenutnu lozinku priveska potrebnu za tu izmenu; zastavica za prosleđivanje lozinke je zastarela.<sup>[[4]](#references)</sup> Uspešno ažuriranje ne garantuje da će kasnije čitanje proći bez upita: jedan uočeni, onemogućeni prototip ipak je prikazao upit za potvrdu kada je stavku upitao preko `Security.framework`. Podudaran ID particije samo je jedan deo ACL provera i provera pouzdanih aplikacija opisanih iznad, zato proverite stvarni put čitanja.<sup>[[3]](#references)</sup>
 
-### API-ji
+### <span class="translation-source-anchor" id="apis"></span>API-ји
 
 > [!TIP]
-> **Enumerisanje Keychain-a i izvlačenje** tajni koje **neće generisati prompt** moguće je obaviti alatom [**LockSmith**](https://github.com/its-a-feature/LockSmith)
+> Alatkom [**LockSmith**](https://github.com/its-a-feature/LockSmith) moguće je **izlistati i izvući tajne iz priveska** tako da se **ne pokrene upit**
 >
-> Druge API krajnje tačke možete pronaći u izvornom kodu [**SecKeyChain.h**](https://opensource.apple.com/source/libsecurity_keychain/libsecurity_keychain-55017/lib/SecKeychain.h.auto.html).
+> Ostale API krajnje tačke mogu se pronaći u izvornom kodu [**SecKeyChain.h**](https://opensource.apple.com/source/libsecurity_keychain/libsecurity_keychain-55017/lib/SecKeychain.h.auto.html).
 
-Izlistajte i pribavite **informacije** o svakom Keychain unosu pomoću **Security Framework-a** ili pogledajte Apple-ov open source CLI alat [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html)**.** Neki primeri API-ja:<sup>[[1]](#references)</sup>
+Nabrojte i preuzmite **informacije** o svakom unosu u privezak ključeva pomoću **Security Framework** -a, ili možete pogledati i Apple-ov CLI alat otvorenog koda [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Neki primeri API-ja:<sup>[[1]](#references)</sup>
 
-- API **`SecItemCopyMatching`** daje informacije o svakom unosu i omogućava podešavanje nekoliko atributa:
-  - **`kSecReturnData`**: Ako je true, pokušaće da dešifruje podatke (postavite na false da biste izbegli moguće iskačuće prozore)
-  - **`kSecReturnRef`**: Dobija referencu na objekat ključa, sertifikata ili identiteta; stavke lozinki nemaju takvu reprezentaciju objekta. Koristite `kSecReturnPersistentRef` da biste identifikovali lozinku za kasniji, ciljano usmeren upit.<sup>[[6]](#references)</sup>
-  - **`kSecReturnAttributes`**: Dobija metapodatke o unosima
-  - **`kSecMatchLimit`**: Koliko rezultata treba vratiti
-  - **`kSecClass`**: Koje vrste je Keychain unos
+- API **`SecItemCopyMatching`** pruža informacije o svakom unosu, a postoje i atributi koje možete podesiti pri njegovom korišćenju:
+  - **`kSecReturnData`**: Ako je vrednost true, pokušaće da dešifruje podatke (postavite na false da biste izbegli moguće iskačuće prozore).
+  - **`kSecReturnRef`**: Dobijanje reference na objekat za ključ, sertifikat ili identitet; stavke sa lozinkom nemaju ovaj prikaz objekta. Upotrebite `kSecReturnPersistentRef` da biste identifikovali lozinku za kasniji, ciljano usmeren upit.<sup>[[6]](#references)</sup>
+  - **`kSecReturnAttributes`**: Dobijanje metapodataka o unosima
+  - **`kSecMatchLimit`**: Broj rezultata koje treba vratiti
+  - **`kSecClass`**: Vrsta unosa u privezak ključeva
 
-Dobijanje **ACL-ova** svakog unosa:<sup>[[1]](#references)</sup>
+Preuzmite **ACL-ove** za svaki unos:<sup>[[1]](#references)</sup>
 
-- Pomoću API-ja **`SecAccessCopyACLList`** možete dobiti **ACL Keychain stavke**. Vraća listu ACL-ova (kao što su `kSecACLAuthorizationExportClear` i ostali prethodno pomenuti), pri čemu svaki unos sadrži:<sup>[[1]](#references)[[2]](#references)</sup>
+- Pomoću API-ja **`SecAccessCopyACLList`** možete dobiti **ACL za stavku priveska ključeva**. Vraća listu ACL-ova (kao što su `kSecACLAuthorizationExportClear` i ostali prethodno pomenuti), gde svaki unos sadrži:<sup>[[1]](#references)[[2]](#references)</sup>
   - Opis
   - **Lista pouzdanih aplikacija**. To može biti:
     - Aplikacija: /Applications/Slack.app
     - Binarna datoteka: /usr/libexec/airportd
     - Grupa: group://AirPort
 
-Izvoz podataka:<sup>[[1]](#references)</sup>
+Izvezite podatke:<sup>[[1]](#references)</sup>
 
-- API **`SecKeychainItemCopyContent`** dobija otvoreni tekst
-- API **`SecItemExport`** izvozi ključeve i sertifikate, ali možda ćete morati da postavite lozinke kako biste izvezli šifrovani sadržaj
+- API **`SecKeychainItemCopyContent`** preuzima tekst u otvorenom obliku
+- API **`SecItemExport`** izvozi ključeve i sertifikate, ali će možda biti potrebno da postavite lozinke kako bi se sadržaj izvezao šifrovan
 
-Ovo su **uslovi** za **izvoz tajne bez prompta**:<sup>[[1]](#references)</sup>
+A ovo su **zahtevi** za **izvoz tajne bez upita**:<sup>[[1]](#references)</sup>
 
-- Ako je navedena najmanje jedna **pouzdana** aplikacija:
-  - Potrebna su odgovarajuća **ovlašćenja** (**`Nil`** ili članstvo u listi dozvoljenih aplikacija u ovlašćenju za pristup tajnim podacima)
-  - Potreban je potpis koda koji se podudara sa **PartitionID**
-  - Potreban je potpis koda koji se podudara sa potpisom jedne **pouzdane aplikacije** (ili članstvo u odgovarajućem KeychainAccessGroup)
+- Ako je navedena najmanje **1 pouzdana aplikacija** :
+  - Potrebna su odgovarajuća **ovlašćenja** (**`Nil`**, ili morate biti **deo** liste dozvoljenih aplikacija u ovlašćenju za pristup poverljivim informacijama)
+  - Potpis koda mora odgovarati vrednosti **PartitionID**
+  - Potpis koda mora odgovarati potpisu jedne **pouzdane aplikacije** (ili morate biti član odgovarajuće grupe KeychainAccessGroup)
 - Ako su **sve aplikacije pouzdane**:
   - Potrebna su odgovarajuća **ovlašćenja**
-  - Potreban je potpis koda koji se podudara sa **PartitionID**
-    - Ako **nema PartitionID**, ovo nije potrebno
+  - Potpis koda mora da odgovara vrednosti **PartitionID**
+    - Ako nema **PartitionID**, onda ovo nije potrebno
 
 > [!CAUTION]
-> Dakle, ako je navedena **jedna aplikacija**, potrebno je **ubrizgati kod в tu aplikaciju**.
+> Dakle, ako je **navedena 1 aplikacija**, potrebno je da **ubacite kod u tu aplikaciju**.
 >
-> Ako je u **partitionID** naveden **apple**, možete mu pristupiti pomoću **`osascript`**; ovo važi za sve što veruje svim aplikacijama koje imaju apple u partitionID-ju. Za ovo se može koristiti i **`Python`**.
+> Ako je u **partitionID** navedeno **apple** , možete mu pristupiti pomoću **`osascript`** , pa tako svemu što veruje svim aplikacijama čiji partitionID sadrži apple. Za to se može koristiti i **`Python`** .
 
-### Dva dodatna atributa
+### <span class="translation-source-anchor" id="two-additional-attributes"></span>Dva dodatna atributa
 
-- **Invisible**: Bulova zastavica koja **sakriva** unos u Keychain aplikaciji **UI-ja**<sup>[[1]](#references)</sup>
-- **General**: Služi za čuvanje **metapodataka** (dakle, NIJE ŠIFROVANO)<sup>[[1]](#references)</sup>
-  - Microsoft je čuvao sve refresh tokene za pristup osetljivim krajnjim tačkama u otvorenom tekstu.<sup>[[1]](#references)</sup>
+- **Nevidljivo**: Ovo je logička zastavica za **skrivanje** unosa iz aplikacije za **UI** Keychain<sup>[[1]](#references)</sup>
+- **Opšte**: Služi za čuvanje **metapodataka** (dakle, NIJE ŠIFROVANO)<sup>[[1]](#references)</sup>
+  - Microsoft je čuvao sve tokene za osvežavanje u običnom tekstu, za pristup osetljivoj krajnjoj tački.<sup>[[1]](#references)</sup>
 
-### Keychain zaštite podataka: prvo enumerišite, zatim upitom dohvatite jednu stavku
+### <span class="translation-source-anchor" id="data-protection-keychain-enumerate-then-query-one-item"></span>Privezak ključeva za zaštitu podataka: nabrojati, pa postaviti upit za jednu stavku
 
-Pokrenite `SecItemCopyMatching` iz **potpisane aplikacije u kontekstu prijavljivanja ciljnog korisnika** uz `kSecUseDataProtectionKeychain: true`; nemojte pretpostaviti da su `security dump-keychain` ili podrazumevani SecItem upit pretražili ovo skladište. Pozivalac vidi samo grupe pristupa koje su mu odobrene.<sup>[[5]](#references)</sup>
+Pokrenite `SecItemCopyMatching` iz **potpisane aplikacije u kontekstu prijave ciljnog korisnika** pomoću `kSecUseDataProtectionKeychain: true`; nemojte pretpostaviti da su `security dump-keychain` ili podrazumevani SecItem upit pretražili ovo skladište. Pozivalac vidi samo grupe pristupa za koje ima ovlašćenje.<sup>[[5]](#references)</sup>
 
-Ako se testni kod izvršava unutar drugog procesa, pristup njegovom Keychain-u zaštite podataka zavisi od ovlašćenja te host izvršne datoteke. Pregledajte stvarna potpisana ovlašćenja pomoću `codesign -d --entitlements - /path/to/Target.app` i pogledajte [macOS code-signing entitlements](../macos-security-and-privilege-escalation/macos-security-protections/macos-dangerous-entitlements.md) za povezane provere.<sup>[[7]](#references)</sup>
+Ako se testni kod izvršava unutar drugog procesa, njegov pristup privešku ključeva za zaštitu podataka zavisi od prava izvršne datoteke tog procesa. Pregledajte stvarna potpisana prava pomoću `codesign -d --entitlements - /path/to/Target.app` i pogledajte [prava za potpisivanje koda u macOS-u](../macos-security-and-privilege-escalation/macos-security-protections/macos-dangerous-entitlements.md) za povezane provere.<sup>[[7]](#references)</sup>
 
-Najpre zatražite **samo atribute** za jednu klasu stavki. `kSecAttrSynchronizableAny` obuhvata i lokalna podudaranja i ona koja se sinhronizuju preko iCloud-a; ako ga izostavite, isključuju se sinhronizovane stavke.<sup>[[8]](#references)</sup> `kSecUseAuthenticationUISkip` sprečava prikazivanje interfejsa za autentifikaciju tokom široke enumeracije, ali po cenu preskakanja zaštićenih podudaranja.<sup>[[9]](#references)</sup> Po potrebi ponovite postupak sa `kSecClassInternetPassword`.
+Najpre zatražite **samo atribute** za jednu klasu stavki. `kSecAttrSynchronizableAny` obuhvata podudaranja iz lokalnog skladišta i ona koja se sinhronizuju putem iCloud-a; ako ga izostavite, sinhronizovane stavke neće biti obuhvaćene.<sup>[[8]](#references)</sup> `kSecUseAuthenticationUISkip` sprečava prikaz korisničkog interfejsa za autentifikaciju tokom širokog nabrajanja, ali se time preskaču zaštićena podudaranja.<sup>[[9]](#references)</sup> Po potrebi ponovite postupak sa `kSecClassInternetPassword`.
 
 ```swift
 import Security
@@ -161,20 +161,20 @@ if status == errSecSuccess, let items = result as? [[String: Any]] {
 }
 ```
 
-Za dozvoljeno čitanje tajne napravite **novi**, usko definisan upit za izabranu stavku (na primer, klasu, servis i nalog), postavite `kSecReturnData: true` i `kSecMatchLimit: kSecMatchLimitOne`, i očekujte autentifikaciju specifičnu za stavku ili grešku. Nemojte kombinovati `kSecReturnData` sa `kSecMatchLimitAll` za stavke sa lozinkama.<sup>[[10]](#references)</sup> Rezultat `errSecItemNotFound` može takođe ukazivati na pogrešno skladište, filter za sinhronizaciju ili nedostajuće ovlašćenje za access group, a ne na to da akreditiv ne postoji.<sup>[[5]](#references)[[7]](#references)[[8]](#references)</sup>
+Za dozvoljeno čitanje tajne napravite **nov**, usko definisan upit za izabranu stavku (na primer, klasa, usluga i nalog), postavite `kSecReturnData: true` i `kSecMatchLimit: kSecMatchLimitOne`, i očekujte autentifikaciju specifičnu za stavku ili grešku. **Nemojte** kombinovati `kSecReturnData` sa `kSecMatchLimitAll` za stavke sa lozinkama.<sup>[[10]](#references)</sup> Rezultat `errSecItemNotFound` može takođe ukazivati na pogrešno skladište, filter sinhronizacije, ili nedostajuće pravo za grupu pristupa, a ne na nepostojeći akreditiv.<sup>[[5]](#references)[[7]](#references)[[8]](#references)</sup>
 
 
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [#OBTS v5.0: „Obijanje brave macOS Keychain-a“ - Cody Thomas](https://www.youtube.com/watch?v=jKE1ZW33JpY)
+- [1] [#OBTS v5.0: „Obijanje macOS priveska ključeva“ — Cody Thomas](https://www.youtube.com/watch?v=jKE1ZW33JpY)
 - [2] [Apple Developer — kSecACLAuthorizationExportClear](https://developer.apple.com/documentation/security/ksecaclauthorizationexportclear)
-- [3] [Kaspersky Securelist - Nova verzija macOS kradljivca MacSync cilja ljubitelje kriptovaluta i programere](https://securelist.com/macsync-new-version/121383/)
-- [4] [Ogledna kopija Apple security(1) man stranice](https://keith.github.io/xcode-man-pages/security.1.html)
-- [5] [Apple TN3137 — O API-jima i implementacijama keychain-a na Mac-u](https://developer.apple.com/documentation/Technotes/tn3137-on-mac-keychains)
-- [6] [Apple Developer Forums — SecItem: Osnove](https://developer.apple.com/forums/thread/724023)
-- [7] [Apple Developer Forums — SecItem: Zamke i najbolje prakse](https://developer.apple.com/forums/thread/724013)
+- [3] [Kaspersky Securelist — Nova verzija kradljivca podataka MacSync za macOS cilja ljubitelje kriptovaluta i programere](https://securelist.com/macsync-new-version/121383/)
+- [4] [Ogledalo Apple security(1) stranice priručnika](https://keith.github.io/xcode-man-pages/security.1.html)
+- [5] [Apple TN3137 — O API-jima i implementacijama Mac ključeva](https://developer.apple.com/documentation/Technotes/tn3137-on-mac-keychains)
+- [6] [Apple Developer Forums — Osnove za SecItem](https://developer.apple.com/forums/thread/724023)
+- [7] [Apple Developer Forums — SecItem: zamke i najbolje prakse](https://developer.apple.com/forums/thread/724013)
 - [8] [Apple Developer — kSecAttrSynchronizable](https://developer.apple.com/documentation/security/ksecattrsynchronizable)
-- [9] [Apple Developer — Pristupanje stavkama Keychain-a pomoću Face ID-a ili Touch ID-a](https://developer.apple.com/documentation/localauthentication/accessing-keychain-items-with-face-id-or-touch-id)
+- [9] [Apple Developer — Pristup stavkama u ključanici pomoću Face ID-a ili Touch ID-a](https://developer.apple.com/documentation/localauthentication/accessing-keychain-items-with-face-id-or-touch-id)
 - [10] [Apple Developer — SecItemCopyMatching](https://developer.apple.com/documentation/security/secitemcopymatching%28_%3A_%3A%29)
 {{#include ../../banners/hacktricks-training.md}}
