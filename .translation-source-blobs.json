@@ -201,6 +201,8 @@
     "src/pentesting-web/dapps-DecentralizedApplications.md": "a90b40f85283129206885bfad3e725fb3dfa99a1",
     "src/pentesting-web/deserialization/java-hessian-burlap-amf-deserialization.md": "48c861d646d2a6f55eee8e2b8df30c128238ccbf",
     "src/pentesting-web/deserialization/java-transformers-to-rutime-exec-payload.md": "7ce65e3fa5aa35c34e1a95522a9f1aeac56d5839",
+    "src/pentesting-web/deserialization/jndi-java-naming-and-directory-interface-and-log4shell.md": "db752420112f1a6b657893d45872a16f7a1fd6da",
+    "src/pentesting-web/deserialization/nodejs-proto-prototype-pollution/prototype-pollution-to-rce.md": "248f5b400b7bee0d2eed8f7e5bc97630d93caadd",
     "src/pentesting-web/hacking-with-cookies/cookie-tossing.md": "4163a60dffbd1de4fa50661d3c9c7fb7d3a2ffd8",
     "src/pentesting-web/http-connection-contamination.md": "96434deb6abdef3fd2d60dce4c3a364f568fd846",
     "src/pentesting-web/mass-assignment-cwe-915.md": "ce3862befdb240a8ace28a20292cb15ea45a8783",
