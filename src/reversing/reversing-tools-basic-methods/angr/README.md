@@ -2,9 +2,9 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-Частина цієї шпаргалки базується на [документації angr](https://docs.angr.io/_/downloads/en/stable/pdf/).<sup>[[1]](#references)</sup>
+Частина цієї шпаргалки ґрунтується на [документації angr](https://docs.angr.io/_/downloads/en/stable/pdf/).<sup>[[1]](#references)</sup>
 
-## Встановлення
+## <span class="translation-source-anchor" id="installation"></span>Встановлення
 
 ```bash
 sudo apt-get install python3-dev libffi-dev build-essential
@@ -14,7 +14,7 @@ source ang/bin/activate
 pip install angr
 ```
 
-## Базові дії
+## <span class="translation-source-anchor" id="basic-actions"></span>Основні дії
 
 ```python
 import angr
@@ -34,9 +34,9 @@ proj.filename #Get filename "/bin/true"
 angr.Project('examples/fauxware/fauxware', main_opts={'backend': 'blob', 'arch': 'i386'}, lib_opts={'libc.so.6': {'backend': 'elf'}})
 ```
 
-## Інформація про завантажений і головний об’єкт
+## <span class="translation-source-anchor" id="loaded-and-main-object-information"></span>Інформація про завантажені об’єкти та головний об’єкт
 
-### Завантажені дані
+### <span class="translation-source-anchor" id="loaded-data"></span>Завантажені дані
 
 ```python
 #LOADED DATA
@@ -61,7 +61,7 @@ proj.loader.all_pe_objects #Get all binaries loaded (Windows)
 proj.loader.find_object_containing(0x400000)#Get object loaded in an address "<ELF Object fauxware, maps [0x400000:0x60105f]>"
 ```
 
-### Основний об'єкт
+### <span class="translation-source-anchor" id="main-object"></span>Головний об’єкт
 
 ```python
 #Main Object (main binary loaded)
@@ -77,7 +77,7 @@ obj.plt['strcmp'] #Get plt address of a funcion (0x400550)
 obj.reverse_plt[0x400550] #Get function from plt address ('strcmp')
 ```
 
-### Символи та релокації
+### <span class="translation-source-anchor" id="symbols-and-relocations"></span>Символи та переміщення
 
 ```python
 strcmp = proj.loader.find_symbol('strcmp') #<Symbol "strcmp" in libc.so.6 at 0x1089cd0>
@@ -96,7 +96,7 @@ main_strcmp.is_import #True
 main_strcmp.resolvedby #<Symbol "strcmp" in libc.so.6 at 0x1089cd0>
 ```
 
-### Блоки
+### <span class="translation-source-anchor" id="blocks"></span>Блоки
 
 ```python
 #Blocks
@@ -106,9 +106,9 @@ block.instructions #"0xb" Get number of instructions
 block.instruction_addrs #Get instructions addresses "[0x401670, 0x401672, 0x401675, 0x401676, 0x401679, 0x40167d, 0x40167e, 0x40167f, 0x401686, 0x40168d, 0x401694]"
 ```
 
-## Динамічний аналіз
+## <span class="translation-source-anchor" id="dynamic-analysis"></span>Динамічний аналіз
 
-### Менеджер симуляції, стани
+### <span class="translation-source-anchor" id="simulation-manager-states"></span>Менеджер симуляції, стани
 
 ```python
 #Live States
@@ -133,13 +133,13 @@ simgr.step() #Execute one step
 simgr.active[0].regs.rip #Get RIP from the last state
 ```
 
-### Виклик функцій
+### <span class="translation-source-anchor" id="calling-functions"></span>Виклик функцій
 
-- Ви можете передати список аргументів через `args` і словник змінних середовища через `env` у `entry_state` та `full_init_state`. Значення в цих структурах можуть бути рядками або бітовими векторами, і їх буде серіалізовано в стан як аргументи та середовище для симульованого виконання. За замовчуванням `args` — порожній список, тож якщо аналізована вами програма очікує принаймні `argv[0]`, завжди передавайте його!
-- Якщо ви хочете, щоб `argc` був символічним, можете передати символічний бітовий вектор як `argc` конструкторам `entry_state` і `full_init_state`. Однак будьте обережні: якщо ви це зробите, також додайте до отриманого стану обмеження, що значення `argc` не може перевищувати кількість аргументів, переданих у `args`.
-- Щоб використати стан виклику, викличте його так: `.call_state(addr, arg1, arg2, ...)`, де `addr` — адреса функції, яку потрібно викликати, а `argN` — N-й аргумент цієї функції: ціле число Python, рядок, масив або бітовий вектор. Якщо потрібно виділити пам’ять і передати вказівник на об’єкт, обгорніть його в PointerWrapper, наприклад: `angr.PointerWrapper("point to me!")`. Результати роботи цього API можуть бути дещо непередбачуваними, але ми над цим працюємо.
+- До `args` і `env` можна передати список аргументів через `entry_state` і словник змінних середовища через `full_init_state`. Значення в цих структурах можуть бути рядками або бітовими векторами; їх буде серіалізовано в стан як аргументи та середовище для симульованого виконання. За замовчуванням `args` — це порожній список, тож якщо аналізована вами програма очікує знайти принаймні `argv[0]`, обов’язково передайте його!
+- Якщо ви хочете, щоб `argc` був символічним, передайте символічний бітовий вектор як `argc` конструкторам `entry_state` і `full_init_state`. Однак будьте обережні: якщо ви так зробите, слід також додати до отриманого стану обмеження, яке гарантує, що значення argc не перевищує кількість аргументів, переданих у `args`.
+- Щоб скористатися станом виклику, викличте його так: `.call_state(addr, arg1, arg2, ...)`, де `addr` — адреса функції, яку потрібно викликати, а `argN` — N-й аргумент цієї функції: ціле число Python, рядок, масив або бітовий вектор. Якщо потрібно виділити пам’ять і фактично передати вказівник на об’єкт, його слід обгорнути в PointerWrapper, наприклад `angr.PointerWrapper("point to me!")`. Результати цього API можуть бути дещо непередбачуваними, але ми працюємо над цим.
 
-### Бітові вектори
+### <span class="translation-source-anchor" id="bitvectors"></span>Бітові вектори
 
 ```python
 #BitVectors
@@ -150,7 +150,7 @@ bv.zero_extend(30) #Will add 30 zeros on the left of the bitvector
 bv.sign_extend(30) #Will add 30 zeros or ones on the left of the BV extending the sign
 ```
 
-### Символьні бітові вектори й обмеження
+### <span class="translation-source-anchor" id="symbolic-bitvectors--constraints"></span>Символічні бітові вектори та обмеження
 
 ```python
 x = state.solver.BVS("x", 64) #Symbolic variable BV of length 64
@@ -186,7 +186,7 @@ solver.min(expression) #minimum possible solution to the given expression.
 solver.max(expression) #maximum possible solution to the given expression.
 ```
 
-### Hooking
+### <span class="translation-source-anchor" id="hooking"></span>Перехоплення
 
 ```python
 >>> stub_func = angr.SIM_PROCEDURES['stubs']['ReturnUnconstrained'] # this is a CLASS
@@ -206,11 +206,11 @@ True
 True
 ```
 
-Крім того, можна використовувати `proj.hook_symbol(name, hook)`, передавши назву символу першим аргументом, щоб встановити hook за адресою, де розташований символ<sup>[[1]](#references)</sup>
+Крім того, можна скористатися `proj.hook_symbol(name, hook)`, передавши ім’я символу як перший аргумент, щоб перехопити адресу, за якою розташовано символ<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="examples"></span>Приклади
 
-Практичні приклади пошуку шляхів, моделювання введених даних, встановлення function hooks і перевірки вказівників інструкцій, контрольованих введеними даними, див. у [прикладах angr](angr-examples.md).
+Щоб дізнатися про практичний пошук шляхів, моделювання введення, перехоплення функцій і перевірку керованих введенням покажчиків інструкцій, див. [приклади angr](angr-examples.md).
 
 
 

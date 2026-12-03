@@ -1,52 +1,52 @@
-# Обхід KYC за допомогою AI
+# <span class="translation-source-anchor" id="kyc-bypass-using-ai"></span>Обхід KYC за допомогою ШІ
 
 {{#include ../banners/hacktricks-training.md}}
 
-Генеративні моделі можна використовувати для **обходу KYC у браузері, перевірки віку та процедур біометричної перевірки життєздатності**. Слабким місцем часто є **не транспорт або cloud-провайдер liveness, а межа довіри до камери**: настільний браузер зазвичай довіряє будь-якому пристрою, який `getUserMedia()` надає як вебкамеру.<sup>[[1]](#references)</sup>
+Генеративні моделі можна використовувати, щоб **обходити процедури KYC, перевірки віку та біометричної перевірки живої присутності на основі браузера**. Слабке місце часто полягає **не** у транспортному рівні чи хмарному сервісі перевірки живої присутності, а в **межі довіри до камери**: браузер на настільному комп’ютері зазвичай довіряє будь-якому пристрою, який `getUserMedia()` надає як вебкамеру.<sup>[[1]](#references)</sup>
 
-## Практичний ланцюжок атаки
+## <span class="translation-source-anchor" id="practical-attack-chain"></span>Практичний ланцюжок атаки
 
-1. **Згенерувати медіа, що відповідає виклику**, за допомогою video-to-video моделі, використовуючи відео актора-джерела та референсне зображення жертви.<sup>[[1]](#references)</sup>
-2. **Інжектити підроблений потік до підписання або завантаження**, наприклад через Linux virtual camera, створену за допомогою `v4l2loopback` і підключену через OBS або FFmpeg.<sup>[[3]](#references)</sup>
-3. Дозволити браузеру та vendor SDK (WebRTC, AWS тощо) **захопити, підписати й завантажити контрольовані атакувальником кадри так, ніби вони надійшли зі справжньої вебкамери**.<sup>[[2]](#references)</sup>
+1. **Згенеруйте медіадані, що відповідають перевірочному завданню** , за допомогою моделі перетворення відео на відео, використовуючи відео актора-джерела та еталонне зображення жертви.<sup>[[1]](#references)</sup>
+2. **Підставте підроблений потік до підписування або завантаження**, наприклад, через віртуальну камеру Linux, створену за допомогою `v4l2loopback` і підключену до OBS або FFmpeg.<sup>[[3]](#references)</sup>
+3. Дозвольте браузеру та SDK постачальника (WebRTC, AWS тощо) **захопити, підписати й завантажити кадри під контролем зловмисника так, ніби вони надійшли зі справжньої вебкамери**.<sup>[[2]](#references)</sup>
 
-Це важливо під час оцінювань, оскільки підписані фрагменти WebSocket або proprietary SDK framing можуть зробити **втручання на мережевому рівні** непрактичним, тоді як **інжекція на рівні камери** все ще працює.<sup>[[1]](#references)</sup>
+Під час оцінювання безпеки це важливо, оскільки підписані фрагменти WebSocket або пропрієтарне формування кадрів SDK можуть ускладнити **втручання на мережевому рівні** , тоді як **підміна на рівні камери** усе ще працює.<sup>[[1]](#references)</sup>
 
-## Важливі напрямки тестування
+## <span class="translation-source-anchor" id="high-value-testing-angles"></span>Найважливіші напрямки тестування
 
-- **Прийняття virtual webcam**: якщо процес працює з настільного браузера, перевірте, чи приймаються OBS, `v4l2loopback` або vendor virtual cameras як звичайні периферійні пристрої.<sup>[[1]](#references)</sup>
-- **Перенаправлення Camera API на mobile**: native-процеси все ще можуть бути вразливими, коли runtime instrumentation, наприклад Frida, підміняє camera APIs і замінює sensor buffers кадрами з MP4-файлу або virtual camera, що працює через emulator. Для цього потрібен контроль над середовищем виконання клієнта; оцінювання слід проводити разом із перевірками root/jailbreak та application integrity.<sup>[[1]](#references)</sup>
-- **Послаблення обмежень**: сторінки, що вимагають точних значень `deviceId`, `frameRate`, `width`, `height` або `facingMode`, іноді можна обійти, monkeypatching `navigator.mediaDevices.getUserMedia` і замінивши суворі обмеження ширшими діапазонами.<sup>[[4]](#references)</sup>
-- **Генерація низької якості плюс post-processing**: перевірте, чи можна достатньо підвищити роздільність або застосувати frame interpolation до недорогого згенерованого відео за допомогою FFmpeg, щоб воно відповідало capture constraints.<sup>[[1]](#references)</sup>
-- **Передбачувані active challenges**: повторювані послідовності рухів голови або спалахів світла варто записувати та відтворювати через generative workflow.
-- **Слабке виявлення replay**: простих змін сцени, таких як crop або зміщення позиції, зміни overlay чи незначний рух, може бути достатньо, якщо anti-replay логіка перевіряє лише поверхневу схожість кадрів.<sup>[[1]](#references)</sup>
+- **Прийняття віртуальної вебкамери**: якщо процес працює в браузері на настільному комп’ютері, перевірте, чи приймаються OBS, `v4l2loopback` або віртуальні камери виробника як звичайні периферійні пристрої.<sup>[[1]](#references)</sup>
+- **Перенаправлення Camera API на мобільних пристроях**: нативні процеси також можуть бути вразливими, коли інструментування під час виконання, як-от хуки Frida для API камери, замінює буфери сенсора кадрами з файлу MP4 або віртуальної камери, що працює через емулятор. Для цього потрібен контроль над середовищем виконання клієнта; такі перевірки слід проводити разом із перевіркою сигналів root/jailbreak і цілісності застосунку.<sup>[[1]](#references)</sup>
+- **Послаблення обмежень**: вимоги сторінок до точних значень `deviceId`, `frameRate`, `width`, `height` або `facingMode` іноді можна обійти, перехопивши `navigator.mediaDevices.getUserMedia` і замінивши суворі обмеження ширшими діапазонами.<sup>[[4]](#references)</sup>
+- **Генерація відео низької якості з подальшою обробкою**: перевірте, чи можна достатньо збільшити роздільність недорогого згенерованого відео або інтерполювати його кадри за допомогою FFmpeg, щоб виконати вимоги до захоплення.<sup>[[1]](#references)</sup>
+- **Передбачувані активні перевірочні завдання**: повторювані послідовності рухів головою або спалахів світла варто записати й відтворити за допомогою генеративного процесу.
+- **Слабке виявлення повторного відтворення**: незначних змін сцени, як-от зсув кадрування чи положення, зміни накладок або легкого руху, може бути достатньо, якщо логіка захисту від повторного відтворення перевіряє лише поверхневу схожість кадрів.<sup>[[1]](#references)</sup>
 
-## Відмінності довіри між Mobile та Desktop
+## <span class="translation-source-anchor" id="mobile-vs-desktop-trust-differences"></span>Відмінності довіри на мобільних пристроях і настільних комп’ютерах
 
-Native mobile apps можуть підвищити вартість атаки для атакувальника за допомогою:<sup>[[1]](#references)</sup>
+Нативні мобільні застосунки можуть підвищити вартість атаки для зловмисника завдяки:<sup>[[1]](#references)</sup>
 
-- **сигналів походження або attestation, захищених апаратним забезпеченням**, зокрема доказів на основі Secure Element, якщо платформа та capture stack фактично їх надають;
-- сигналів **execution integrity**, таких як **Play Integrity** або **App Attest**;<sup>[[5]](#references)[[6]](#references)</sup>
-- **кореляції руху** між відео та telemetry акселерометра або гіроскопа.
+- **сигналам походження або атестації, підкріпленим апаратними засобами**, зокрема доказам на основі Secure Element, якщо платформа й стек захоплення даних справді їх надають;
+- **сигналам цілісності виконання** , як-от **Play Integrity** або **App Attest**;<sup>[[5]](#references)[[6]](#references)</sup>
+- **кореляції руху** між відео та телеметрією акселерометра або гіроскопа.
 
-Desktop web-процеси зазвичай не мають еквівалентного ланцюжка довіри до камери, тому загалом є шляхом найменшого опору.<sup>[[1]](#references)</sup>
+Вебпроцеси на настільних комп’ютерах зазвичай не мають еквівалентного ланцюжка довіри до камери, тому, як правило, є найпростішим шляхом для атаки.<sup>[[1]](#references)</sup>
 
-## Примітки щодо defensive review
+## <span class="translation-source-anchor" id="defensive-review-notes"></span>Примітки щодо перевірки захисту
 
-Під час перевірки інтеграції KYC або liveness з’ясуйте, чи вона:<sup>[[1]](#references)</sup>
+Перевіряючи інтеграцію KYC або перевірки живої присутності, з’ясуйте, чи вона:<sup>[[1]](#references)</sup>
 
-- дозволяє **fallback у desktop browser** для процесу, модель загроз якого передбачала лише mobile capture;
-- переважно покладається на **algorithmic liveness** без належної ескалації до людини для підозрілих сесій;
-- використовує **стабільні або передбачувані challenges**, які можна попередньо записати та передати в generation pipeline;
-- виявляє **monkeypatching `getUserMedia`**, virtual cameras, невідповідні browser hardware telemetry або відсутність device attestation.<sup>[[1]](#references)</sup>
+- дозволяє **перехід на браузер для комп’ютера** для робочого процесу, який моделювали загрози лише для мобільного захоплення;
+- переважно покладається на **алгоритмічне визначення живої особи** без належної ескалації до людини для підозрілих сеансів;
+- використовує **сталі або передбачувані завдання** , які можна попередньо записати й передати в конвеєр генерації;
+- виявляє **підміну `getUserMedia` через monkeypatching**, віртуальні камери, невідповідні дані телеметрії браузерного обладнання або відсутність атестації пристрою.<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
-- [1] [Synacktiv - Обхід перевірки віку за допомогою генеративних відеомоделей](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
-- [2] [Amazon Rekognition Face Liveness](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)
+- [1] [Synacktiv — KYC: обхід перевірки віку за допомогою генеративних відеомоделей](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
+- [2] [Перевірка живості обличчя Amazon Rekognition](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)
 - [3] [v4l2loopback](https://github.com/v4l2loopback/v4l2loopback)
-- [4] [MDN - MediaDevices.getUserMedia()](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
-- [5] [Android Developers — Play Integrity API](https://developer.android.com/google/play/integrity)
-- [6] [Apple Developer — App Attest](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity)
+- [4] [MDN — MediaDevices.getUserMedia()](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
+- [5] [Android Developers — API Play Integrity](https://developer.android.com/google/play/integrity)
+- [6] [Для розробників Apple — App Attest](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity)
 
 {{#include ../banners/hacktricks-training.md}}

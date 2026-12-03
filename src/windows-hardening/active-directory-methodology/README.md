@@ -71,7 +71,7 @@
 - **Отруїть мережу**
   - Отримайте облікові дані, [**видаючи себе за служби за допомогою Responder**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)
   - Отримайте доступ до хоста, [**зловживаючи атакою ретрансляції**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack)
-  - Отримайте облікові дані, **виставивши** [**підроблені служби UPnP за допомогою evil-S**](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)
+  - Отримайте облікові дані, **виставивши** [**підроблені служби UPnP за допомогою evil-S**](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)
 - [**OSINT**](https://book.hacktricks.wiki/en/generic-methodologies-and-resources/external-recon-methodology/index.html):
   - Отримуйте імена користувачів/повні імена з внутрішніх документів, соціальних мереж і служб (переважно вебсайтів) у доменному середовищі, а також із загальнодоступних джерел.
   - Якщо ви знайдете повні імена працівників компанії, можна спробувати різні **формати імен користувачів AD (**[**прочитайте це**](https://activedirectorypro.com/active-directory-user-naming-convention/)). Найпоширеніші формати: _Ім’яПрізвище_, _Ім’я.Прізвище_, _Ім’яПр_ (по 3 літери від кожного), _Ім’я.Пр_, _ІПрізвище_, _І.Прізвище_, _ПрізвищеІм’я_, _Прізвище.Ім’я_, _ПрізвищеІ_, _Прізвище.І_, 3 _випадкові літери та 3 випадкові цифри_ (abc123).
@@ -450,7 +450,7 @@ printnightmare.md
 
 ### <span class="translation-source-anchor" id="hash-extraction"></span>Вилучення хешів
 
-Сподіваємося, вам вдалося **скомпрометувати обліковий запис із правами локального адміністратора** за допомогою [AsRepRoast](asreproast.md), [розпилення паролів](password-spraying.md), [Kerberoast](kerberoast.md), [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), зокрема ретрансляції, [EvilSSDP](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md), [локального підвищення привілеїв](../windows-local-privilege-escalation/index.html).\
+Сподіваємося, вам вдалося **скомпрометувати обліковий запис локального адміністратора** за допомогою [AsRepRoast](asreproast.md), [розпилення паролів](password-spraying.md), [Kerberoast](kerberoast.md), [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), зокрема ретрансляції, [EvilSSDP](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md), [підвищення привілеїв локально](../windows-local-privilege-escalation/index.html).\
 Далі час видобути всі хеші з пам’яті та локально.\
 [**Ознайомтеся з цією сторінкою, щоб дізнатися про різні способи отримання хешів.**](https://github.com/carlospolop/hacktricks/blob/master/windows-hardening/active-directory-methodology/broken-reference/README.md)
 

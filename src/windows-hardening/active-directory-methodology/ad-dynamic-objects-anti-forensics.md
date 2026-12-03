@@ -1,81 +1,83 @@
-# AD Dynamic Objects (dynamicObject): антифорензика
+# <span class="translation-source-anchor" id="ad-dynamic-objects-dynamicobject-anti-forensics"></span>Антифорензика динамічних об’єктів AD (dynamicObject)
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Основи механіки та виявлення
+## <span class="translation-source-anchor" id="mechanics--detection-basics"></span>Основи механізму та виявлення
 
-- Будь-який об'єкт, створений із допоміжним класом **`dynamicObject`**, отримує **`entryTTL`** (зворотний відлік у секундах) і **`msDS-Entry-Time-To-Die`** (абсолютний час завершення дії). Коли значення `entryTTL` досягає 0 **і об'єкт не має нащадків**, Garbage Collector видаляє його без tombstone/recycle-bin, стираючи дані про створювача та часові мітки й унеможливлюючи відновлення.<sup>[[4]](#references)</sup>
-- **`entryTTL` є operational/constructed атрибутом**: явно запитуйте його в LDAP-запитах. TTL можна оновити шляхом зміни `entryTTL` до завершення дії або через LDAP TTL refresh OID **`1.3.6.1.4.1.1466.101.119.1`**.
-- Мінімальне та стандартне значення TTL є AVA для всього forest у **`CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,...` → `msDS-Other-Settings`**: `DynamicObjectMinTTLSeconds=<seconds>` і `DynamicObjectDefaultTTLSeconds=<seconds>`. Microsoft документує **86400s** як стандартний TTL і **900s** як стандартний мінімальний допустимий TTL; діапазон схеми `entryTTL` становить **1–31557600s** (від однієї секунди до одного року).<sup>[[3]](#references)</sup> Dynamic objects **не підтримуються в розділах Configuration/Schema**.
-- **Перетворення static→dynamic відсутнє**, як і фаза tombstone після завершення дії. IR-команди не можуть покладатися на засоби контролю видалених об'єктів або Recycle Bin; вони мають зібрати live-об'єкт і його метадані до того, як GC його видалить.
-- Refresh є **залежним від replica**: якщо TTL поновити надто близько до завершення дії, інша writable replica або GC все ще може локально видалити об'єкт до реплікації оновлення. Тому дуже короткі TTL найкраще працюють, коли attacker знає, який DC обслуговуватиме зловживання, а defenders мають опитувати **всі naming contexts / replicas** під час triage.
-- Видалення на DC із коротким часом роботи (<24h) може затримуватися на кілька хвилин, залишаючи вузьке response window для запиту/резервного копіювання атрибутів. Виявляйте це за допомогою **alerting on new objects carrying `entryTTL`/`msDS-Entry-Time-To-Die`** і корелюйте з orphan SID/broken links.<sup>[[1]](#references)</sup>
+- Будь-який об’єкт, створений із допоміжним класом **`dynamicObject`** , отримує **`entryTTL`** (відлік у секундах) і **`msDS-Entry-Time-To-Die`** (абсолютний час завершення дії). Коли значення `entryTTL` досягає 0 **і об’єкт не має нащадків**, збирач сміття видаляє його без tombstone/кошика повторного використання, стираючи дані про створювача й часові мітки та унеможливлюючи відновлення.<sup>[[4]](#references)</sup>
+- **`entryTTL` — операційний/обчислюваний атрибут**: його потрібно явно запитувати в LDAP-запитах. TTL можна поновити, змінивши `entryTTL` до завершення строку дії або за допомогою OID оновлення LDAP TTL **`1.3.6.1.4.1.1466.101.119.1`**.
+- Мінімальне та типове значення TTL задаються для всього лісу як AVA в **`CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,...` → `msDS-Other-Settings`**: `DynamicObjectMinTTLSeconds=<seconds>` і `DynamicObjectDefaultTTLSeconds=<seconds>`. У документації Microsoft **86400 с** указано як типове значення TTL, а **900 с** — як типове мінімальне допустиме значення TTL; діапазон схеми `entryTTL` становить **1–31557600 с** (від однієї секунди до одного року).<sup>[[3]](#references)</sup> Динамічні об’єкти **не підтримуються в розділах Configuration/Schema**.
+- **Перетворення статичного об’єкта на динамічний неможливе** , і після завершення строку дії фаза tombstone не настає. Команди реагування на інциденти не можуть покладатися на засоби керування видаленими об’єктами чи кошик повторного використання; вони мають зберегти живий об’єкт і його метадані до того, як збирач сміття його видалить.
+- Оновлення залежить від **репліки**: якщо поновити TTL надто близько до завершення строку дії, інша репліка з правом запису або збирач сміття все одно може локально видалити об’єкт до того, як оновлення буде репліковано. Тому дуже короткі значення TTL найкраще працюють, коли зловмисник знає, який контролер домену обслуговуватиме зловмисну дію, тоді як захисникам під час первинного аналізу слід опитувати **усі контексти іменування / репліки** .
+- На контролерах домену з коротким часом роботи (<24 год) видалення може затриматися на кілька хвилин, залишаючи вузьке вікно для реагування, щоб запитати/зберегти резервну копію атрибутів. Виявляйте такі об’єкти, **налаштувавши оповіщення про нові об’єкти з атрибутами `entryTTL`/`msDS-Entry-Time-To-Die`** , і зіставляйте їх із осиротілими SID/пошкодженими посиланнями.<sup>[[1]](#references)</sup>
 
-### Граф завершення дії та крайні випадки очищення посилань
+### <span class="translation-source-anchor" id="expiry-graph-and-reference-cleanup-edge-cases"></span>Граф завершення строку дії та крайові випадки очищення посилань
 
-- Кожен нащадок dynamic object має сам бути dynamic. Прострочений dynamic parent видаляється garbage collector лише після того, як стає leaf; якщо нащадок має пізніше значення `msDS-Entry-Time-To-Die`, DC пересуває час завершення дії parent за максимальний час завершення дії нащадків. Отже, writable dynamic subtree може **закріпити/продовжити існування parent, який, здається, ось-ось зникне**: перераховуйте все його subtree і не використовуйте спостережуване `entryTTL` parent як крайній термін очищення.<sup>[[4]](#references)</sup>
-- Очищення після завершення дії є **schema-link-aware**. Replicas видаляють значення linked attributes, які посилаються на видалений dynamic object, але зберігають nonlinked values. Очікуйте очищення звичайних forward/back-link membership, тоді як цілочислові/SID/рядкові посилання, як-от `primaryGroupID`, SID, вбудовані в `nTSecurityDescriptor`, або текст `gPLink`, можуть зберегтися як forensic residue.<sup>[[4]](#references)</sup>
+- Кожен нащадок динамічного об’єкта також має бути динамічним. Прострочений динамічний батьківський об’єкт збирач сміття видаляє лише після того, як він стане листком; якщо нащадок має пізніше значення `msDS-Entry-Time-To-Die`, контролер домену пересуває час завершення дії батьківського об’єкта на момент, пізніший за час завершення дії найдальшого нащадка. Отже, динамічне піддерево з правом запису може **закріпити/подовжити строк дії батьківського об’єкта, який, здавалося б, ось-ось зникне**: перелічіть усе його піддерево й не використовуйте спостережене значення `entryTTL` батьківського об’єкта як крайній строк очищення.<sup>[[4]](#references)</sup>
+- Очищення після завершення строку дії **враховує зв’язки схеми**. Репліки видаляють значення зв’язаних атрибутів, що посилаються на видалений динамічний об’єкт, але зберігають незв’язані значення. Очікуйте, що звичайні членства у прямих/зворотних зв’язках буде очищено, тоді як цілочислові, SID- або рядкові посилання, як-от `primaryGroupID`, SID, вбудовані в `nTSecurityDescriptor`, або текст `gPLink`, можуть залишитися як судово-криміналістичні сліди.<sup>[[4]](#references)</sup>
 
-## Швидке перерахування / Live Triage
+## <span class="translation-source-anchor" id="fast-enumeration--live-triage"></span>Швидке перерахування / оперативний аналіз
 
-- Запитуйте **всі `namingContexts` із RootDSE**, а не лише domain NC. Dynamic abuse може знаходитися в **`DomainDnsZones`/`ForestDnsZones`** (`dnsNode`) або в application partitions.
-- Поки об'єкт ще існує, негайно збережіть **replication metadata** і всі linked attributes/ACLs. Після завершення дії можуть залишитися лише **broken `gPLink` values, orphan SIDs або cached DNS answers**.<sup>[[1]](#references)</sup>
+- Запитуйте **усі `namingContexts` з RootDSE**, а не лише NC домену. Зловживання динамічними об’єктами може відбуватися в **`DomainDnsZones`/`ForestDnsZones`** (`dnsNode`) або в розділах застосунків.
+- Поки об’єкт ще існує, негайно збережіть **метадані реплікації** та всі зв’язані атрибути/ACL. Після завершення строку дії вам можуть залишитися лише **пошкоджені значення `gPLink`, осиротілі SID або кешовані відповіді DNS**.<sup>[[1]](#references)</sup>
+
 ```powershell
 (Get-ADForest).Domains | ForEach-Object {
-Get-ADDomainController -Filter * -Server $_ | ForEach-Object {
-$dc = $_.HostName
-(Get-ADRootDSE -Server $dc).namingContexts | ForEach-Object {
-Get-ADObject -Server $dc -LDAPFilter '(objectClass=dynamicObject)' -SearchBase $_ `
--Properties entryTTL,msDS-Entry-Time-To-Die,gPCFileSysPath,msDS-CreatorSID |
-Select-Object @{n='DC';e={$dc}},DistinguishedName,entryTTL,msDS-Entry-Time-To-Die,gPCFileSysPath,msDS-CreatorSID
-}
-}
+  Get-ADDomainController -Filter * -Server $_ | ForEach-Object {
+    $dc = $_.HostName
+    (Get-ADRootDSE -Server $dc).namingContexts | ForEach-Object {
+      Get-ADObject -Server $dc -LDAPFilter '(objectClass=dynamicObject)' -SearchBase $_ `
+        -Properties entryTTL,msDS-Entry-Time-To-Die,gPCFileSysPath,msDS-CreatorSID |
+        Select-Object @{n='DC';e={$dc}},DistinguishedName,entryTTL,msDS-Entry-Time-To-Die,gPCFileSysPath,msDS-CreatorSID
+    }
+  }
 }
 repadmin /showobjmeta <DC> <distinguishedName>
 ```
-## Обхід MAQ за допомогою комп’ютерів із самовидаленням
 
-- Значення **`ms-DS-MachineAccountQuota` = 10** за замовчуванням дає будь-якому автентифікованому користувачу змогу створювати комп’ютери. Додавання `dynamicObject` під час створення змушує комп’ютер самовидалитися та **звільнити слот квоти**, одночасно стираючи докази.
-- Налаштування Powermad усередині `New-MachineAccount` (список objectClass):
-```powershell
-$request.Attributes.Add((New-Object "System.DirectoryServices.Protocols.DirectoryAttribute" -ArgumentList "objectClass", "dynamicObject", "Computer")) > $null
-```
-- Якщо запитаний TTL **нижчий за `DynamicObjectMinTTL`**, очікуйте коригування або відхилення на стороні сервера залежно від способу створення; у багатьох доменах фактичний мінімум становить **900 с**, а fallback/default залишається **86400 с**. ADUC може приховувати `entryTTL`, але запити через LDP/LDAP його показують.
-- Поки об’єкт існує, defenders усе ще можуть визначити непривілейованого творця за **`msDS-CreatorSID`** на об’єкті комп’ютера. Після завершення терміну дії dynamic computer ця атрибуція зникає разом з об’єктом.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="maq-evasion-with-self-deleting-computers"></span>Обхід MAQ за допомогою комп’ютерів, що самовидаляються
 
-## Приховане членство в Primary Group
+- Типове значення **`ms-DS-MachineAccountQuota` = 10** дає змогу будь-якому автентифікованому користувачу створювати комп’ютери. Додайте `dynamicObject` під час створення, щоб комп’ютер самовидалився та **звільнив слот квоти** , одночасно знищивши докази.
+- Зміна Powermad у `New-MachineAccount` (список objectClass):
+  ```powershell
+  $request.Attributes.Add((New-Object "System.DirectoryServices.Protocols.DirectoryAttribute" -ArgumentList "objectClass", "dynamicObject", "Computer")) > $null
+  ```
+- Якщо запитане значення TTL **нижче за `DynamicObjectMinTTL`**, очікуйте, що сервер його скоригує або відхилить — залежно від способу створення; у багатьох доменах фактичний мінімум становить **900 с** , а резервним/типовим значенням залишається **86400 с**. ADUC може приховувати `entryTTL`, але запити LDP/LDAP дають змогу його побачити.
+- Поки об’єкт існує, захисники все ще можуть визначити непривілейованого творця за атрибутом **`msDS-CreatorSID`** об’єкта комп’ютера. Коли строк дії динамічного комп’ютера спливає, ця інформація про автора зникає разом з об’єктом.<sup>[[1]](#references)</sup>
 
-- Створіть **dynamic security group**, а потім встановіть **`primaryGroupID`** користувача на RID цієї групи, щоб отримати ефективне членство, яке **не відображається в `memberOf`**, але враховується в Kerberos/access tokens.<sup>[[1]](#references)</sup>
-- Після завершення TTL група **видаляється попри захист від видалення primary group**, залишаючи користувача з пошкодженим **`primaryGroupID`**, що вказує на неіснуючий RID, і без tombstone для розслідування способу надання привілею.
-- Звітування залежить від інструмента: **`Get-ADGroupMember` / `net group`** зазвичай враховують членство, отримане через primary group, тоді як **`memberOf`** і **`Get-ADGroup -Properties member`** — ні. Щодо ширшого tradecraft для **`primaryGroupID`** див. [цю іншу сторінку про DCShadow і зловживання PGID](dcshadow.md).
-- Для цілей, **не захищених AdminSDHolder**, attackers можуть поєднати трюк із dynamic group із **DACL deny на читання `primaryGroupID`** (або атрибута `member` групи), щоб приховати зв’язок від багатьох LDAP/PowerShell workflows ще до завершення терміну дії групи.<sup>[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="stealth-primary-group-membership"></span>Приховане членство в первинній групі
 
-## Забруднення AdminSDHolder осиротілими SID
+- Створіть **динамічну групу безпеки**, а потім установіть для користувача значення **`primaryGroupID`** , що дорівнює RID цієї групи, щоб отримати фактичне членство, яке **не відображається в `memberOf`** , але враховується Kerberos і маркерами доступу.<sup>[[1]](#references)</sup>
+- Після завершення TTL групу **видалено, попри захист від видалення первинної групи**, і в користувача залишається пошкоджений атрибут `primaryGroupID`, що вказує на неіснуючий RID, а також немає запису в кошику, який допоміг би з’ясувати, як було надано привілей.
+- Звітування залежить від інструмента: зазвичай **`Get-ADGroupMember` / `net group`** визначають членство через первинну групу, а **`memberOf`** і **`Get-ADGroup -Properties member`** — ні. Докладніше про методи зловживання `primaryGroupID` див. на [цій іншій сторінці про зловживання DCShadow і PGID](dcshadow.md).
+- Для цілей, **не захищених AdminSDHolder** , зловмисники можуть поєднати прийом із динамічною групою з **забороною DACL на читання `primaryGroupID`** (або атрибута групи `member`), щоб приховати зв’язок від багатьох LDAP/PowerShell-процесів навіть до завершення строку дії групи.<sup>[[2]](#references)</sup>
 
-- Додайте ACE для **короткоживучого dynamic user/group** до **`CN=AdminSDHolder,CN=System,...`**. Після завершення TTL SID стає **невирішуваним (“Unknown SID”)** у template ACL, а **SDProp (~60 хв)** поширює цей orphan SID на всі захищені Tier-0 objects.
-- Forensics втрачає атрибуцію, оскільки principal зникає (deleted-object DN відсутній). Відстежуйте **нові dynamic principals + раптові orphan SID в AdminSDHolder/privileged ACL**.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="adminsdholder-orphan-sid-pollution"></span>Засмічення AdminSDHolder осиротілими SID
 
-## Виконання Dynamic GPO із самознищенням доказів
+- Додайте ACE для **короткочасного динамічного користувача/групи** до **`CN=AdminSDHolder,CN=System,...`**. Після завершення TTL SID стає **невизначеним («Невідомий SID»)** у ACL шаблону, а **SDProp (приблизно кожні 60 хв)** поширює цей осиротілий SID на всі захищені об’єкти рівня Tier 0.
+- Криміналістичний аналіз втрачає можливість визначити автора, оскільки облікового запису вже немає (DN видаленого об’єкта відсутній). Відстежуйте **нові динамічні облікові записи та раптову появу осиротілих SID в AdminSDHolder/ACL привілейованих об’єктів**.<sup>[[1]](#references)</sup>
 
-- Створіть **dynamic `groupPolicyContainer` object** зі шкідливим **`gPCFileSysPath`** (наприклад, SMB share на кшталт GPODDITY) і **зв’яжіть його через `gPLink`** із цільовим OU.
-- Клієнти обробляють policy та завантажують вміст із attacker SMB. Після завершення TTL GPO object (і **`gPCFileSysPath`**) зникає; залишається лише **зламаний `gPLink`** GUID, що усуває LDAP-докази виконаного payload.
-- Операційно це чистіше за класичне очищення **GPODDITY-style**: замість самостійного відновлення початкового `gPCFileSysPath` AD автоматично видаляє шкідливий GPC після завершення таймера.<sup>[[1]](#references)</sup> Див. [зловживання ACL persistence](acl-persistence-abuse/README.md#gpcfilesyspath-poisoning-with-gpoddity), щоб ознайомитися з деталями протоколу та tooling, а не дублювати їх тут.
+## <span class="translation-source-anchor" id="dynamic-gpo-execution-with-self-destructing-evidence"></span>Виконання динамічної GPO із самознищенням доказів
 
-## Тимчасове перенаправлення AD-Integrated DNS
+- Створіть **динамічний об’єкт `groupPolicyContainer`** зі шкідливим значенням **`gPCFileSysPath`** (наприклад, SMB-спільний ресурс за схемою GPODDITY) і **зв’яжіть його через `gPLink`** із цільовим підрозділом OU.
+- Клієнти застосовують політику й отримують вміст із SMB-ресурсу зловмисника. Коли TTL спливає, об’єкт GPO (і `gPCFileSysPath`) зникає; залишається лише **недійсний GUID у `gPLink`** , що прибирає з LDAP докази виконання корисного навантаження.
+- З операційного погляду це чистіше, ніж класичне очищення в стилі **GPODDITY** : замість того, щоб самостійно відновлювати початкове значення `gPCFileSysPath`, AD автоматично видаляє шкідливий GPC після завершення таймера.<sup>[[1]](#references)</sup> Див. [зловживання збереженням ACL](acl-persistence-abuse/README.md#gpcfilesyspath-poisoning-with-gpoddity), щоб дізнатися про протокол та інструменти, а не дублювати їх тут.
 
-- DNS-записи AD є об’єктами **`dnsNode`** у **DomainDnsZones/ForestDnsZones**. Створення їх як **dynamic objects** дає змогу тимчасово перенаправляти hosts (credential capture/MITM). Клієнти кешують шкідливу A/AAAA-відповідь; згодом запис самовидаляється, тому zone виглядає чистою (для оновлення подання DNS Manager може знадобитися перезавантаження zone).
-- Виявлення: створіть alert для **будь-якого DNS-запису, що містить `dynamicObject`/`entryTTL`**, через replication/event logs; transient records рідко з’являються у стандартних DNS logs.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="ephemeral-ad-integrated-dns-redirection"></span>Тимчасове перенаправлення інтегрованого з AD DNS
 
-## Прогалина Hybrid Entra ID Delta-Sync (примітка)
+- Записи DNS в AD — це об’єкти **`dnsNode`** у **DomainDnsZones/ForestDnsZones**. Створення їх як **динамічних об’єктів** дає змогу тимчасово перенаправляти хости (для перехоплення облікових даних/MITM). Клієнти кешують шкідливу відповідь A/AAAA; згодом запис видаляється сам, тож зона має чистий вигляд (для оновлення подання в DNS Manager може знадобитися перезавантажити зону).
+- Виявлення: сповіщайте про **будь-який запис DNS з атрибутом `dynamicObject`/`entryTTL`** за журналами реплікації/подій; тимчасові записи рідко потрапляють до стандартних журналів DNS.<sup>[[1]](#references)</sup>
 
-- Entra Connect delta sync покладається на **tombstones** для виявлення видалень. **Dynamic on-prem user** може синхронізуватися з Entra ID, завершити термін дії та бути видаленим без tombstone — delta sync не видалить cloud account, залишивши **orphaned active Entra user**, доки не буде виконано **initial/full sync** або примусово не проведено manual cloud cleanup.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="hybrid-entra-id-delta-sync-gap-note"></span>Прогалина в синхронізації змін гібридного Entra ID (примітка)
+
+- Entra Connect покладається на **маркери видалення** , щоб виявляти видалення під час синхронізації змін. **Динамічний локальний користувач** може синхронізуватися з Entra ID, строк його дії може завершитися, і його буде видалено без маркера видалення — синхронізація змін не видалить хмарний обліковий запис, тож **активний осиротілий користувач Entra** залишиться, доки не буде виконано **початкову/повну синхронізацію** або вручну очищено хмару.<sup>[[1]](#references)</sup>
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
-- [1] [Dynamic Objects в Active Directory: прихована загроза](https://www.tenable.com/blog/active-directory-dynamic-objects-stealthy-threat)
-- [2] [Пригоди з поведінкою, звітуванням і exploitation Primary Group](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)
+- [1] [Динамічні об’єкти в Active Directory: прихована загроза](https://www.tenable.com/blog/active-directory-dynamic-objects-stealthy-threat)
+- [2] [Пригоди з поведінкою основної групи, звітністю та експлуатацією](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)
 - [3] [Налаштування обмежень TTL](https://learn.microsoft.com/en-us/windows/win32/ad/configuration-of-ttl-limits)
-- [4] [[MS-ADTS]: Вимоги DynamicObject](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/a0ea4e75-4b34-4f97-ae06-a8b19a5aaa5b)
+- [4] [[MS-ADTS]: вимоги до DynamicObject](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/a0ea4e75-4b34-4f97-ae06-a8b19a5aaa5b)
 {{#include ../../banners/hacktricks-training.md}}
