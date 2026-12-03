@@ -1,20 +1,20 @@
-# macOS Universal binaries & Mach-O Format
+# <span class="translation-source-anchor" id="macos-universal-binaries--mach-o-format"></span>Faili za binary za macOS Universal na Umbizo la Mach-O
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Taarifa za Msingi
+## <span class="translation-source-anchor" id="basic-information"></span>Taarifa za Msingi
 
-macOS hutumia format ya executable ya **Mach-O**. Binary **universal**, au fat, huwa na slices nyingi za Mach-O zinazolenga architecture tofauti ndani ya faili moja. Header za open-source za Apple `fat.h` na `loader.h` hufafanua miundo na constants zilizoelezwa kwenye ukurasa huu. <sup>[[5]](#references)</sup>
+macOS hutumia umbizo la utekelezaji la **Mach-O** . Faili ya binary ya **universal**, au fat, huwa na vipande vingi vya Mach-O maalum kwa usanifu tofauti ndani ya faili moja. Vichwa vya programu huria vya Apple, `fat.h` na `loader.h`, hufafanua miundo na viambajengo vilivyoelezwa kwenye ukurasa huu. <sup>[[5]](#references)</sup>
 
-Image ya Mach-O imeundwa na:
+Picha ya Mach-O ina sehemu hizi:
 
-- Header
-- Load Commands
+- Kichwa
+- Amri za Kupakia
 - Data
 
 ![https://alexdremov.me/content/images/2022/10/6XLCD.gif](<../../../images/image (470).png>)
 
-## Kichwa cha Fat
+## <span class="translation-source-anchor" id="fat-header"></span>Kichwa cha Fat
 
 Tafuta faili kwa kutumia: `mdfind fat.h | grep -i mach-o | grep -E "fat.h$"`
 
@@ -35,9 +35,9 @@ struct fat_arch {
 };
 </code></pre>
 
-Header ina bytes za **magic** zikifuatiwa na **idadi** ya **archs** ambazo faili **ina** (`nfat_arch`), na kila arch itakuwa na struct ya `fat_arch`.
+Kichwa kina baiti za **uchawi** , zikifuatiwa na **idadi** ya **usanifu** ambao faili **ina** (`nfat_arch`), na kila usanifu utakuwa na muundo wa `fat_arch`.
 
-Ihakiki kwa:
+Iangalie kwa kutumia:
 
 <pre class="language-shell-session"><code class="lang-shell-session">% file /bin/ls
 /bin/ls: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64e:Mach-O 64-bit executable arm64e]
@@ -68,10 +68,10 @@ au kwa kutumia zana ya [Mach-O View](https://sourceforge.net/projects/machoview/
 
 <figure><img src="../../../images/image (1094).png" alt=""><figcaption></figcaption></figure>
 
-Kama unavyoweza kufikiria, kwa kawaida binary universal iliyokompiliwa kwa architectures 2 **huwa na ukubwa mara mbili** ya ile iliyokompiliwa kwa arch 1 pekee.
+Kama unavyoweza kufikiri, kwa kawaida faili ya binary ya universal iliyokusanywa kwa usanifu 2 huwa na **ukubwa mara mbili** ya faili iliyokusanywa kwa usanifu 1 pekee.
 
 > [!TIP]
-> Unapochunguza malware au apps zinazotia shaka, usiishie baada ya `file` kuripoti architecture "bora". Binary universal inaweza kuficha imports tofauti, load commands au metadata ya compiler katika kila slice, kwa hiyo orodhesha **slices zote** kwanza kisha uzichunguze kila moja kivyake:
+> Unapochunguza programu hasidi au programu zinazotiliwa shaka, usiishie baada ya `file` kuripoti usanifu "bora". Faili ya binary ya universal inaweza kuficha uagizaji, amri za kupakia au metadata ya kikusanyaji tofauti katika kila kipande, kwa hivyo orodhesha kwanza **vipande vyote** , kisha vikague kila kimoja kivyake:
 
 ```bash
 BIN=/path/to/bin
@@ -83,13 +83,13 @@ for A in $(lipo -archs "$BIN"); do
 done
 ```
 
-Recent macOS SDKs pia zinafichua `macho_for_each_slice()` na `macho_best_slice()` katika `<mach-o/utils.h>`. Kwenye Apple Silicon, kabla ya macOS 15, `macho_best_slice()` inaweza kurudisha `EBADARCH` kimakosa kwa binary ya `arm64` ya mtu mwingine inayoweza kutekelezwa; API hii ilirekebishwa katika macOS 15. Tumia `macho_for_each_slice()` au `lipo -archs` kuorodhesha kila slice badala ya kuchukulia utafutaji wa best-slice ulioshindwa kuwa uthibitisho kwamba hakuna slice inayoweza kutekelezwa.<sup>[[1]](#references)[[7]](#references)</sup>
+SDK za hivi karibuni za macOS pia hutoa `macho_for_each_slice()` na `macho_best_slice()` katika `<mach-o/utils.h>`. Kwenye Apple Silicon, kabla ya macOS 15, `macho_best_slice()` ingeweza kurudisha `EBADARCH` kimakosa kwa faili ya binary ya `arm64` ya mhusika mwingine ambayo inaweza kutekelezwa; API ilirekebishwa katika macOS 15. Tumia `macho_for_each_slice()` au `lipo -archs` kuorodhesha kila kipande badala ya kuchukulia kushindwa kupata kipande bora kuwa uthibitisho kwamba hakuna kipande kinachoweza kutekelezwa.<sup>[[1]](#references)[[7]](#references)</sup>
 
-### Linganisha saini za code katika slices
+### <span class="translation-source-anchor" id="compare-code-signatures-across-slices"></span>Linganisha saini za msimbo katika vipande vyote
 
-Kila architecture katika universal binary ina CodeDirectory na CDHash yake. Unakagua executable iliyotiwa saini au helper yenye ruhusa za juu, kagua **saini ya kila slice**. CDHash tofauti ni jambo la kawaida; badala yake, linganisha utambulisho wa kusaini, flags za CodeDirectory na entitlements.<sup>[[8]](#references)</sup>
+Kila usanifu katika faili ya binary ya universal una CodeDirectory na CDHash yake. Unapokagua faili ya utekelezaji iliyotiwa saini au msaidizi mwenye upendeleo, kagua **saini ya kila kipande**. CDHash tofauti ni jambo la kawaida; linganisha utambulisho wa mtia saini, alama za CodeDirectory na ruhusa badala yake.<sup>[[8]](#references)</sup>
 
-Kwa sera zinazolingana na CDHash, hash moja hutambua njia moja tu ya utekelezaji inayohusiana na architecture maalum. Apple inapendekeza kuorodhesha slices na kutumia `codesign --arch` kukagua kila moja.<sup>[[9]](#references)</sup>
+Kwa sera zinazolingana na CDHash, heshi moja hutambulisha njia moja tu ya utekelezaji maalum kwa usanifu. Apple inapendekeza kuorodhesha vipande na kutumia `codesign --arch` kukagua kila kimoja.<sup>[[9]](#references)</sup>
 
 ```bash
 BIN=/path/to/executable
@@ -100,11 +100,11 @@ for A in $(lipo -archs "$BIN"); do
 done
 ```
 
-Kwa maelezo kuhusu muundo wa signature na uthibitishaji, angalia [macOS Code Signing](../macos-security-protections/macos-code-signing.md).
+Kwa maelezo kuhusu muundo wa saini na uthibitishaji, tazama [Kutia Saini Msimbo wa macOS](../macos-security-protections/macos-code-signing.md).
 
-## **Kichwa cha Mach-O**
+## <span class="translation-source-anchor" id="mach-o-header"></span>**Kichwa cha Mach-O**
 
-Kichwa kina taarifa za msingi kuhusu faili, kama vile magic bytes zinazotambulisha kuwa faili ni Mach-O na taarifa kuhusu architecture lengwa. Unaweza kukipata hapa: `mdfind loader.h | grep -i mach-o | grep -E "loader.h$"`
+Kichwa kina maelezo ya msingi kuhusu faili, kama vile baiti za uchawi zinazoitambulisha kuwa faili ya Mach-O na maelezo kuhusu usanifu lengwa. Unaweza kukipata hapa: `mdfind loader.h | grep -i mach-o | grep -E "loader.h$"`
 
 ```c
 #define	MH_MAGIC	0xfeedface	/* the mach magic number */
@@ -133,20 +133,20 @@ struct mach_header_64 {
 };
 ```
 
-### Aina za Faili za Mach-O
+### <span class="translation-source-anchor" id="mach-o-file-types"></span>Aina za Faili za Mach-O
 
-Kuna aina tofauti za faili, unaweza kuzipata zimefafanuliwa katika [**source code kwa mfano hapa**](https://opensource.apple.com/source/xnu/xnu-2050.18.24/EXTERNAL_HEADERS/mach-o/loader.h). Zilizo muhimu zaidi ni:
+Kuna aina tofauti za faili, unaweza kuzipata zikifafanuliwa katika [**msimbo chanzo, kwa mfano hapa**](https://opensource.apple.com/source/xnu/xnu-2050.18.24/EXTERNAL_HEADERS/mach-o/loader.h). Zilizo muhimu zaidi ni:
 
-- `MH_OBJECT`: Faili ya object inayoweza kuunganishwa (matokeo ya kati ya compilation, bado si executables).
-- `MH_EXECUTE`: Faili zinazotekelezeka.
-- `MH_FVMLIB`: Faili ya maktaba ya Fixed VM.
-- `MH_CORE`: Dumps za code.
-- `MH_PRELOAD`: Faili ya executable iliyopakiwa awali (haitumiki tena katika XNU).
-- `MH_DYLIB`: Maktaba zinazobadilika.
-- `MH_DYLINKER`: Dynamic Linker.
-- `MH_BUNDLE`: "Faili za plugin". Hutengenezwa kwa kutumia -bundle katika gcc na kupakiwa waziwazi na `NSBundle` au `dlopen`.
-- `MH_DSYM`: Faili ya ziada ya `.dSYM` (faili yenye symbols za debugging).
-- `MH_KEXT_BUNDLE`: Viendelezi vya Kernel.
+- `MH_OBJECT`: Faili ya kitu inayoweza kuhamishwa (matokeo ya kati ya uundaji, bado si faili zinazoweza kutekelezwa).
+- `MH_EXECUTE`: Faili zinazoweza kutekelezwa.
+- `MH_FVMLIB`: Faili ya maktaba ya VM isiyobadilika.
+- `MH_CORE`: Nakala za hali ya programu ilipoanguka
+- `MH_PRELOAD`: Faili ya programu inayoweza kutekelezwa iliyopakiwa awali (haitumiki tena katika XNU)
+- `MH_DYLIB`: Maktaba zinazobadilika
+- `MH_DYLINKER`: Kiunganishi kinachobadilika
+- `MH_BUNDLE`: "Faili za programu-jalizi". Hutengenezwa kwa kutumia -bundle katika gcc na kupakiwa waziwazi na `NSBundle` au `dlopen`.
+- `MH_DSYM`: Faili shirikishi ya `.dSYM` (faili yenye alama za utatuzi wa hitilafu).
+- `MH_KEXT_BUNDLE`: Viendelezi vya kernel.
 
 ```bash
 # Checking the mac header of a binary
@@ -160,30 +160,30 @@ Au kwa kutumia [Mach-O View](https://sourceforge.net/projects/machoview/):
 
 <figure><img src="../../../images/image (1133).png" alt=""><figcaption></figcaption></figure>
 
-## **Mach-O Flags**
+## <span class="translation-source-anchor" id="mach-o-flags"></span>**Bendera za Mach-O**
 
-Msimbo chanzo pia hufafanua flags kadhaa zinazofaa kwa kupakia libraries:
+Msimbo chanzo pia unafafanua bendera kadhaa zinazosaidia kupakia maktaba:
 
 - `MH_NOUNDEFS`: Hakuna marejeleo yasiyofafanuliwa (imeunganishwa kikamilifu)
 - `MH_DYLDLINK`: Uunganishaji wa Dyld
-- `MH_PREBOUND`: Marejeleo ya dynamic yameunganishwa mapema.
-- `MH_SPLIT_SEGS`: Faili hugawanya segment za r/o na r/w.
-- `MH_WEAK_DEFINES`: Binary ina alama zilizofafanuliwa kwa weak
-- `MH_BINDS_TO_WEAK`: Binary hutumia alama za weak
-- `MH_ALLOW_STACK_EXECUTION`: Fanya stack iweze kutekeleza
-- `MH_NO_REEXPORTED_DYLIBS`: Library haina amri za LC_REEXPORT
-- `MH_PIE`: Executable Isiyojitegemea na Nafasi
-- `MH_HAS_TLV_DESCRIPTORS`: Kuna sehemu yenye vigeu vya thread-local
-- `MH_NO_HEAP_EXECUTION`: Hakuna utekelezaji kwa kurasa za heap/data
-- `MH_HAS_OBJC`: Binary ina sehemu za oBject-C
+- `MH_PREBOUND`: Marejeleo yanayobadilika yameunganishwa awali.
+- `MH_SPLIT_SEGS`: Faili hugawanya sehemu za kusoma tu na kusoma/kuandika.
+- `MH_WEAK_DEFINES`: Faili ya jozi ina alama zilizofafanuliwa kwa udhaifu
+- `MH_BINDS_TO_WEAK`: Faili ya jozi hutumia alama dhaifu
+- `MH_ALLOW_STACK_EXECUTION`: Fanya stack iweze kutekelezwa
+- `MH_NO_REEXPORTED_DYLIBS`: Maktaba haina amri za LC_REEXPORT
+- `MH_PIE`: Programu inayoweza kutekelezwa isiyotegemea nafasi
+- `MH_HAS_TLV_DESCRIPTORS`: Kuna sehemu yenye vigeu vya ndani vya nyuzi
+- `MH_NO_HEAP_EXECUTION`: Hakuna utekelezaji kwenye kurasa za heap/data
+- `MH_HAS_OBJC`: Binary ina sehemu za Objective-C
 - `MH_SIM_SUPPORT`: Usaidizi wa simulator
-- `MH_DYLIB_IN_CACHE`: Hutumika kwa dylibs/frameworks zilizo kwenye shared library cache.
+- `MH_DYLIB_IN_CACHE`: Hutumika kwenye dylib/framework zilizomo kwenye akiba ya maktaba zinazoshirikiwa.
 
-## **Mach-O Load commands**
+## <span class="translation-source-anchor" id="mach-o-load-commands"></span>**Amri za kupakia za Mach-O**
 
-**Mpangilio wa faili kwenye kumbukumbu** umebainishwa hapa, ukifafanua **mahali pa jedwali la alama**, muktadha wa thread kuu wakati wa kuanza kutekeleza, na **shared libraries** zinazohitajika. Maagizo hutolewa kwa dynamic loader **(dyld)** kuhusu mchakato wa kupakia binary kwenye kumbukumbu.
+**Mpangilio wa faili katika kumbukumbu** umebainishwa hapa, ukieleza **mahali pa jedwali la alama**, muktadha wa nyuzi kuu mwanzoni mwa utekelezaji, na **maktaba zinazoshirikiwa** zinazohitajika. Maelekezo hutolewa kwa kipakiaji kinachobadilika **(dyld)** kuhusu mchakato wa kupakia binary kwenye kumbukumbu.
 
-Hii hutumia muundo wa **load_command**, uliofafanuliwa kwenye **`loader.h`** iliyotajwa:
+Hii hutumia muundo wa **load_command** , uliofafanuliwa katika **`loader.h`** iliyotajwa:
 
 ```objectivec
 struct load_command {
@@ -192,20 +192,20 @@ struct load_command {
 };
 ```
 
-Kuna takriban **aina 50 tofauti za load commands** ambazo mfumo huzishughulikia kwa njia tofauti. Zinazotumika zaidi ni: `LC_SEGMENT_64`, `LC_LOAD_DYLINKER`, `LC_MAIN`, `LC_LOAD_DYLIB`, na `LC_CODE_SIGNATURE`.
+Kuna takriban **aina 50 tofauti za amri za kupakia** ambazo mfumo huzishughulikia kwa njia tofauti. Zinazotumika sana ni: `LC_SEGMENT_64`, `LC_LOAD_DYLINKER`, `LC_MAIN`, `LC_LOAD_DYLIB`, na `LC_CODE_SIGNATURE`.
 
 ### **LC_SEGMENT/LC_SEGMENT_64**
 
 > [!TIP]
-> Kimsingi, aina hii ya Load Command hufafanua **jinsi ya kupakia \_\_TEXT** (msimbo unaotekelezeka) **na \_\_DATA** (data ya mchakato) **segments** kulingana na **offsets zilizoonyeshwa katika sehemu ya Data** wakati binary inatekelezwa.
+> Kimsingi, aina hii ya Amri ya Kupakia hufafanua **jinsi ya kupakia \_\_TEXT** (msimbo unaoweza kutekelezwa) **na \_\_DATA** (data ya mchakato) **segmenti** kulingana na **nafasiofseti zilizoonyeshwa katika sehemu ya Data** wakati binary inatekelezwa.
 
-Amri hizi **hufafanua segments** ambazo **huwekwa** katika **nafasi ya kumbukumbu pepe** ya mchakato unapotekelezwa.
+Amri hizi **hufafanua segmenti** ambazo **huwekwa kwenye ramani** katika **nafasi ya kumbukumbu pepe** ya mchakato unapotekelezwa.
 
-Kuna **aina tofauti** za segments, kama vile segment ya **\_\_TEXT**, inayohifadhi msimbo unaotekelezeka wa programu, na segment ya **\_\_DATA**, iliyo na data inayotumiwa na mchakato. **Segments hizi ziko katika sehemu ya data** ya faili ya Mach-O.
+Kuna **aina tofauti** za segmenti, kama vile segmenti ya **\_\_TEXT** , inayohifadhi msimbo unaoweza kutekelezwa wa programu, na segmenti ya **\_\_DATA** , iliyo na data inayotumiwa na mchakato. **Segmenti hizi ziko katika sehemu ya data** ya faili ya Mach-O.
 
-**Kila segment** inaweza kugawanywa zaidi katika **sections** nyingi. **Muundo wa load command** una **taarifa** kuhusu **sections hizi** ndani ya segment husika.
+**Kila segmenti** inaweza **kugawanywa** zaidi katika **sehemu** nyingi. **Muundo wa amri ya kupakia** una **maelezo** kuhusu **sehemu hizi** ndani ya segmenti husika.
 
-Kwanza kwenye header utapata **segment header**:
+Kwanza kwenye kichwa utapata **kichwa cha segmenti**:
 
 <pre class="language-c"><code class="lang-c">struct segment_command_64 { /* for 64-bit architectures */
 	uint32_t	cmd;		/* LC_SEGMENT_64 */
@@ -222,11 +222,11 @@ Kwanza kwenye header utapata **segment header**:
 };
 </code></pre>
 
-Mfano wa segment header:
+Mfano wa kichwa cha segmenti:
 
 <figure><img src="../../../images/image (1126).png" alt=""><figcaption></figcaption></figure>
 
-Header hii hufafanua **idadi ya sections ambazo headers zake huonekana baada** yake:
+Kichwa hiki hufafanua **idadi ya sehemu ambazo vichwa vyake huonekana baada yake** :
 
 ```c
 struct section_64 { /* for 64-bit architectures */
@@ -249,61 +249,61 @@ Mfano wa **kichwa cha sehemu**:
 
 <figure><img src="../../../images/image (1108).png" alt=""><figcaption></figcaption></figure>
 
-Ukiongeza **offset ya sehemu** (0x37DC) na **offset** ambapo **usanifu** huanza, katika hali hii `0x18000` --> `0x37DC + 0x18000 = 0x1B7DC`
+Uki**jumlisha** **ofseti ya sehemu** (0x37DC) + **ofseti** ambako **usanifu huanza**, katika hali hii `0x18000` --> `0x37DC + 0x18000 = 0x1B7DC`
 
 <figure><img src="../../../images/image (701).png" alt=""><figcaption></figcaption></figure>
 
-Pia inawezekana kupata **maelezo ya vichwa** kutoka kwa **command line** kwa kutumia:
+Pia inawezekana kupata **maelezo ya vichwa** kutoka kwenye **mstari wa amri** kwa kutumia:
 
 ```bash
 otool -lv /bin/ls
 ```
 
-Sehemu za kawaida zinazopakiwa na cmd hii:
+Segmenti za kawaida zinazopakiwa na amri hii:
 
-- **`__PAGEZERO`:** Inaelekeza kernel **kufanya map** ya **anwani sifuri** ili **isiweze kusomwa, kuandikiwa au kutekelezewa**. Vigeu vya maxprot na minprot katika muundo huwekwa kuwa sifuri kuashiria kuwa **hakuna ruhusa za kusoma-kuandika-kutekeleza kwenye ukurasa huu**.
-  - Ugawaji huu ni muhimu ili **kupunguza hatari ya udhaifu wa NULL pointer dereference**. Hii ni kwa sababu XNU hutekeleza ukurasa sifuri usiobadilika, unaohakikisha kuwa ukurasa wa kwanza wa kumbukumbu (ukurasa wa kwanza pekee) hauwezi kufikiwa (isipokuwa kwenye i386). Binary inaweza kutimiza hitaji hili kwa kutengeneza \_\_PAGEZERO ndogo (kwa kutumia `-pagezero_size`) ili kufunika 4k za kwanza huku sehemu iliyobaki ya kumbukumbu ya 32bit ikifikika katika hali za mtumiaji na kernel.
-- **`__TEXT`**: Ina **msimbo** **tekelezi** wenye ruhusa za **kusoma** na **kutekeleza** (bila ruhusa ya kuandika)**.** Sehemu za kawaida za segment hii:
+- **`__PAGEZERO`:** Huelekeza kernel **kuweka kwenye ramani** **anwani sufuri** ili **isiweze kusomwa, kuandikiwa au kutekelezwa**. Vigezo vya maxprot na minprot katika muundo vimewekwa kuwa sifuri kuashiria kwamba **hakuna ruhusa za kusoma-kuandika-kutekeleza kwenye ukurasa huu**.
+  - Ugawaji huu ni muhimu ili **kupunguza udhaifu wa kufikia kupitia kielekezi cha NULL**. Hii ni kwa sababu XNU hutekeleza ukurasa sifuri usiobadilika, unaohakikisha kwamba ukurasa wa kwanza tu wa kumbukumbu hauwezi kufikiwa (isipokuwa katika i386). Faili ya mfumo inayotekelezeka inaweza kutimiza mahitaji haya kwa kuunda \_\_PAGEZERO ndogo (kwa kutumia `-pagezero_size`) kufunika 4k za kwanza na kufanya sehemu iliyobaki ya kumbukumbu ya biti 32 ipatikane katika hali za mtumiaji na kernel.
+- **`__TEXT`**: Ina **msimbo** **unaotekelezeka** wenye ruhusa za **kusoma** na **kutekeleza** (hakuna ruhusa ya kuandika). Sehemu za kawaida za segmenti hii:
   - `__text`: Msimbo wa binary uliokusanywa
-  - `__const`: Data isiyobadilika (ya kusoma pekee)
+  - `__const`: Data zisizobadilika (za kusoma tu)
   - `__[c/u/os_log]string`: Mifuatano isiyobadilika ya C, Unicode au kumbukumbu za os
-  - `__stubs` na `__stubs_helper`: Hutumika wakati wa upakiaji wa dynamic library
-  - `__unwind_info`: Data ya stack unwind.
-  - Kumbuka kuwa maudhui haya yote yametiwa sahihi lakini pia yamewekewa alama ya kutekelezeka (jambo linalotoa chaguo zaidi za exploitation kwa sehemu ambazo hazihitaji lazima ruhusa hii, kama sehemu maalum za mifuatano).
-- **`__DATA`**: Ina data ambayo **inaweza kusomwa** na **kuandikiwa** (haiwezi kutekelezwa)**.**
-  - `__got:` Global Offset Table
-  - `__nl_symbol_ptr`: Kielekezi cha alama kisicho lazy (huunganishwa wakati wa upakiaji)
-  - `__la_symbol_ptr`: Kielekezi cha alama cha lazy (huunganishwa kinapotumika)
-  - `__const`: Inapaswa kuwa data ya kusoma pekee (lakini si hivyo kwa hakika)
+  - `__stubs` na `__stubs_helper`: Hutumika wakati wa mchakato wa kupakia maktaba inayobadilika
+  - `__unwind_info`: Data ya kuondoa fremu za stack.
+  - Kumbuka kwamba maudhui haya yote yametiwa sahihi lakini pia yamewekewa alama ya kutekelezeka (jambo linalotoa chaguo zaidi za kutumia vibaya sehemu ambazo hazihitaji ruhusa hii, kama vile sehemu maalumu za mifuatano).
+- **`__DATA`**: Ina data ambazo **zinaweza kusomwa** na **kuandikwa** (haziwezi kutekelezwa).
+  - `__got:` Jedwali la Global Offset
+  - `__nl_symbol_ptr`: Kielekezi cha alama kisicho cha uvivu (hufungwa wakati wa kupakia)
+  - `__la_symbol_ptr`: Kielekezi cha alama cha uvivu (hufungwa kinapotumiwa)
+  - `__const`: Inapaswa kuwa data ya kusoma tu (lakini sivyo hasa)
   - `__cfstring`: Mifuatano ya CoreFoundation
-  - `__data`: Vigeu vya kimataifa (vilivyoanzishwa)
-  - `__bss`: Vigeu tuli (ambavyo havijaanzishwa)
-  - `__objc_*` (\_\_objc_classlist, \_\_objc_protolist, n.k.): Taarifa zinazotumiwa na Objective-C runtime
-- **`__DATA_CONST`**: \_\_DATA.\_\_const haijahakikishiwa kuwa thabiti (ina ruhusa za kuandika), na vivyo hivyo kwa vielekezi vingine na GOT. Sehemu hii hutumia `mprotect` kufanya `__const`, baadhi ya vianzilishi na jedwali la GOT (baada ya kutatuliwa) **zisomwe pekee**.
-- **`__AUTH` / `__AUTH_CONST`**: Hupatikana kwa kawaida katika binary za hivi karibuni za Apple Silicon. Segment hizi huhifadhi vielekezi vinavyopaswa kuthibitishwa wakati wa upakiaji au matumizi (kwa mfano `__auth_got`). Ikiwa mbinu ya rebinding, hook au import-patching hukagua tu sehemu za zamani za `__got` / `__la_symbol_ptr`, huenda ikakosa sehemu halisi za miito katika binary za kisasa za `arm64e`. Kwa maelezo zaidi kuhusu sehemu hizi, angalia [ukurasa huu](../macos-apps-inspecting-debugging-and-fuzzing/objects-in-memory.md).
-- **`__LINKEDIT`**: Ina taarifa za linker (dyld), kama vile maingizo ya jedwali la alama, mifuatano na relocation. Ni chombo cha jumla cha maudhui ambayo hayako kwenye `__TEXT` wala `__DATA`, na maudhui yake yanafafanuliwa katika amri nyingine za upakiaji.
-  - Taarifa za dyld: Rebase, opcode za binding zisizo-lazy/lazy/weak na taarifa za export
-  - Functions starts: Jedwali la anwani za kuanzia za functions
-  - Data In Code: Visiwa vya data ndani ya \_\_text
-  - SYmbol Table: Alama katika binary
-  - Indirect Symbol Table: Alama za pointer/stub
-  - String Table
-  - Code Signature
-- **`__OBJC`**: Ina taarifa zinazotumiwa na Objective-C runtime. Hata hivyo, taarifa hii inaweza pia kupatikana katika segment ya \_\_DATA, ndani ya sehemu mbalimbali za \_\_objc\_\*.
-- **`__RESTRICT`**: Segment isiyo na maudhui, yenye sehemu moja inayoitwa **`__restrict`** (ambayo pia haina maudhui), inayohakikisha kuwa binary inapotekelezwa, itapuuza vigeu vya mazingira vya DYLD.
+  - `__data`: Vigezo vya kimataifa (vilivyoanzishwa)
+  - `__bss`: Vigezo tuli (ambavyo havijaanzishwa)
+  - `__objc_*` (\_\_objc_classlist, \_\_objc_protolist, n.k.): Taarifa zinazotumiwa na mfumo wa uendeshaji wa Objective-C
+- **`__DATA_CONST`**: \_\_DATA.\_\_const haihakikishwi kuwa ni thabiti (ruhusa za kuandika), wala viashiria vingine na GOT. Sehemu hii hufanya `__const`, baadhi ya vianzilishi na jedwali la GOT (baada ya kutatuliwa) kuwa **za kusoma tu** kwa kutumia `mprotect`.
+- **`__AUTH` / `__AUTH_CONST`**: Ni za kawaida katika faili za binary za Apple Silicon za hivi karibuni. Sehemu hizi zina viashiria vinavyopaswa kuthibitishwa wakati wa kupakia au kuzitumia (kwa mfano `__auth_got`). Ikiwa mbinu ya kubadilisha uunganishaji upya, kutumia hook au kurekebisha uingizaji inakagua tu sehemu za zamani za `__got` / `__la_symbol_ptr`, huenda ikakosa maeneo halisi ya miito katika jozi za kisasa za `arm64e`. Kwa maelezo zaidi kuhusu sehemu hizi, angalia [ukurasa huu](../macos-apps-inspecting-debugging-and-fuzzing/objects-in-memory.md).
+- **`__LINKEDIT`**: Ina taarifa za kiunganishi (dyld), kama vile maingizo ya jedwali la alama, mifuatano na uhamishaji. Ni kontena la jumla la maudhui ambayo hayamo katika `__TEXT` au `__DATA`, na maudhui yake yanaelezwa katika amri nyingine za upakiaji.
+  - Taarifa za dyld: Rebase, opkodi za uunganishaji zisizo za uvivu/za uvivu/za udhaifu na taarifa za uhamishaji nje
+  - Mianzo ya vitendakazi: Jedwali la anwani za mwanzo za vitendakazi
+  - Data In Code: Visiwa vya data katika \_\_maandishi
+  - Jedwali la Alama: Alama katika jozi
+  - Jedwali la Alama Zisizo za Moja kwa Moja: Alama za viashiria/stubu
+  - Jedwali la Mifuatano
+  - Sahihi ya Msimbo
+- **`__OBJC`**: Lina taarifa zinazotumiwa na mfumo wa wakati wa utekelezaji wa Objective-C. Ingawa taarifa hizi zinaweza pia kupatikana katika sehemu ya \_\_DATA, ndani ya sehemu mbalimbali za \_\_objc\_\*.
+- **`__RESTRICT`**: Sehemu isiyo na maudhui yenye sehemu moja inayoitwa **`__restrict`** (ambayo pia haina maudhui), inayohakikisha kuwa wakati jozi inaendeshwa, itapuuza vigezo vya mazingira vya DYLD.
 
-Kama inavyoonekana kwenye msimbo, **segment pia zinaweza kuwa na flags** (ingawa hazitumiki sana):
+Kama ilivyoonekana kwenye msimbo, **sehemu pia zinaweza kuwa na alama** (ingawa hazitumiki sana):
 
-- `SG_HIGHVM`: Core pekee (haitumiki)
+- `SG_HIGHVM`: Kwa Core pekee (haitumiki)
 - `SG_FVMLIB`: Haitumiki
-- `SG_NORELOC`: Segment haina relocation
-- `SG_PROTECTED_VERSION_1`: Usimbaji fiche. Kwa mfano, hutumiwa na Finder kusimba segment ya maandishi `__TEXT`.
+- `SG_NORELOC`: Sehemu haina uhamishaji
+- `SG_PROTECTED_VERSION_1`: Usimbaji fiche. Kwa mfano, Finder huitumia kusimba kwa fiche sehemu ya maandishi `__TEXT`.
 
 ### **`LC_UNIXTHREAD/LC_MAIN`**
 
-**`LC_MAIN`** ina entrypoint katika sifa ya **entryoff.** Wakati wa upakiaji, **dyld** huongeza tu thamani hii kwenye **msingi wa binary** (ulio kwenye kumbukumbu), kisha **hurukia** kwenye instruction hii ili kuanza kutekeleza msimbo wa binary.
+**`LC_MAIN`** ina sehemu ya kuanzia katika **sifa ya entryoff.** Wakati wa kupakia, **dyld** huongeza tu **thamani** hii kwenye **msingi wa jozi** (ulio kwenye kumbukumbu), kisha **hurukia** agizo hili ili kuanza kutekeleza msimbo wa jozi.
 
-**`LC_UNIXTHREAD`** ina thamani ambazo register lazima ziwe nazo wakati wa kuanzisha main thread. Hii tayari iliacha kutumika, lakini **`dyld`** bado huitumia. Inawezekana kuona thamani za register zilizowekwa na hii kwa kutumia:
+**`LC_UNIXTHREAD`** ina thamani ambazo rejista lazima ziwe nazo wakati uzi mkuu unaanza. Kipengele hiki kimepitwa na wakati, lakini **`dyld`** bado hukitumia. Unaweza kuona thamani zilizowekwa kwenye rejista kwa kutumia:
 
 ```bash
 otool -l /usr/lib/dyld
@@ -336,28 +336,28 @@ Load command 13
 {{#endref}}
 
 
-Ina taarifa kuhusu **saini ya code ya faili la Mach-O**. Ina **offset** pekee inayoelekeza kwenye **signature blob**. Kwa kawaida huwa mwishoni kabisa mwa faili.\
+Ina taarifa kuhusu **sahihi ya msimbo ya faili la Macho-O**. Ina **offset** pekee, ambayo **huelekeza** kwenye **blobu ya sahihi**. Kwa kawaida hii huwa mwishoni kabisa mwa faili.\
 Unaweza kupata maelezo zaidi kuhusu sehemu hii katika [**chapisho hili la blogu**](https://davedelong.com/blog/2018/01/10/reading-your-own-entitlements/) na [**gist hii**](https://gist.github.com/carlospolop/ef26f8eb9fafd4bc22e69e1a32b81da4).<sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 
 ### **`LC_ENCRYPTION_INFO[_64]`**
 
-Hutoa usaidizi kwa usimbaji fiche wa binary. Hata hivyo, bila shaka, mshambuliaji akifaulu kuathiri process, ataweza kutoa dump ya kumbukumbu bila usimbaji fiche.
+Usaidizi wa usimbaji fiche wa jozi. Hata hivyo, bila shaka, mshambulizi akifaulu kuhatarisha mchakato, ataweza kunakili kumbukumbu bila usimbaji fiche.
 
 ### **`LC_LOAD_DYLINKER`**
 
-Ina **path ya executable ya dynamic linker** inayopanga shared libraries kwenye address space ya process. **Thamani huwekwa kuwa `/usr/lib/dyld` kila wakati**. Ni muhimu kutambua kwamba katika macOS, upangaji wa dylib hufanyika katika **user mode**, si katika kernel mode.
+Ina **njia ya faili ya kitekelezi cha kiunganishi chenye nguvu** kinachopanga maktaba zilizoshirikiwa kwenye nafasi ya anwani ya mchakato. **Thamani huwekwa kuwa `/usr/lib/dyld` kila wakati**. Ni muhimu kutambua kwamba katika macOS, upangaji wa dylib hufanyika katika **hali ya mtumiaji**, si hali ya kernel.
 
 ### **`LC_IDENT`**
 
-Imepitwa na wakati, lakini mipangilio inapowekwa ili kuzalisha dumps wakati wa panic, hutengenezwa core dump ya Mach-O na toleo la kernel huwekwa kwenye command ya `LC_IDENT`.
+Imepitwa na wakati, lakini ikisanidiwa kuzalisha nakala za kumbukumbu panapotokea hofu ya kernel, nakala ya msingi ya Mach-O huundwa na toleo la kernel huwekwa katika amri ya `LC_IDENT`.
 
 ### **`LC_UUID`**
 
-UUID ya nasibu. Haitumiki moja kwa moja kwa chochote, lakini XNU huihifadhi pamoja na taarifa nyingine za process. Inaweza kutumika katika crash reports.
+UUID nasibu. Haina matumizi ya moja kwa moja, lakini XNU huihifadhi pamoja na maelezo mengine ya mchakato. Inaweza kutumika katika ripoti za kuharibika kwa programu.
 
 ### **`LC_BUILD_VERSION`**
 
-Binary za kisasa kwa kawaida huwa na command hii ya kutangaza **platform lengwa**, **toleo la chini kabisa la OS**, **toleo la SDK**, na, kwa hiari, **matoleo ya tools** yaliyotumika kutengeneza slice hiyo. Kwa mtazamo wa offensive/reversing, hii ni muhimu sana kwa kutambua jinsi sample ilivyotengenezwa na kutambua haraka universal binaries zisizo za kawaida ambazo slice moja ilikompailiwa kwa SDK au deployment target tofauti. Binary za zamani zinaweza kutumia `LC_VERSION_MIN_*` badala yake.
+Jozi za kisasa kwa kawaida huwa na amri hii ya kutangaza **jukwaa lengwa**, **toleo la chini kabisa la OS**, **toleo la SDK**, na kwa hiari **matoleo ya zana** zilizotumika kuunda sehemu hiyo. Kwa mtazamo wa uchunguzi wa kiusalama/reversing, hii ni muhimu sana kutambua jinsi sampuli ilivyoundwa na kugundua haraka jozi za universal zisizo za kawaida ambamo sehemu moja ilikusanywa kwa SDK au lengo la uwekaji tofauti. Jozi za zamani bado zinaweza kutumia `LC_VERSION_MIN_*` badala yake.
 
 ```bash
 vtool -show-build /bin/ls
@@ -366,16 +366,16 @@ otool -l /bin/ls | grep -A 8 LC_BUILD_VERSION
 
 ### **`LC_DYLD_ENVIRONMENT`**
 
-Huruhusu kubainisha vigeu vya mazingira kwa dyld kabla ya mchakato kutekelezwa. Hili linaweza kuwa hatari sana kwa kuwa linaweza kuruhusu kutekeleza msimbo wowote ndani ya mchakato, kwa hiyo amri hii ya upakiaji hutumiwa tu katika build za dyld zenye `#define SUPPORT_LC_DYLD_ENVIRONMENT`, na uchakataji wake huzuiwa zaidi kwa vigeu vya muundo wa `DYLD_..._PATH` vinavyobainisha njia za upakiaji.
+Huwezesha kuashiria vigeu vya mazingira kwa dyld kabla mchakato haujatekelezwa. Hili linaweza kuwa hatari sana kwa kuwa linaweza kuruhusu kutekeleza msimbo wowote ndani ya mchakato, kwa hiyo amri hii ya upakiaji hutumika tu katika miundo ya dyld iliyojengwa kwa `#define SUPPORT_LC_DYLD_ENVIRONMENT` na huzuia zaidi uchakataji ufanyike kwa vigeu vya muundo wa `DYLD_..._PATH` pekee, vinavyobainisha njia za upakiaji.
 
-### **`LC_DYLD_EXPORTS_TRIE` and `LC_DYLD_CHAINED_FIXUPS`**
+### <span class="translation-source-anchor" id="lc_dyld_exports_trie-and-lc_dyld_chained_fixups"></span>**`LC_DYLD_EXPORTS_TRIE` na `LC_DYLD_CHAINED_FIXUPS`**
 
-Toolchain za hivi karibuni mara nyingi huhifadhi metadata ya export/bind/rebase katika amri hizi badala ya kutegemea opcodes za zamani za `LC_DYLD_INFO[_ONLY]` pekee. Zote ni maingizo ya `linkedit_data_command` yanayoelekeza ndani ya **`__LINKEDIT`**:
+Minyororo ya zana ya hivi karibuni mara nyingi huhifadhi metadata ya export/bind/rebase katika amri hizi badala ya kutegemea tu opcodes za zamani za `LC_DYLD_INFO[_ONLY]`. Zote ni maingizo ya `linkedit_data_command` yanayoelekeza ndani ya **`__LINKEDIT`**:
 
-- **`LC_DYLD_EXPORTS_TRIE`**: Trie fupi yenye alama zinazotolewa na image.
-- **`LC_DYLD_CHAINED_FIXUPS`**: Minyororo ya fixup kwa kila segment inayotumiwa na dyld kutekeleza rebases na binds. Kwenye Apple Silicon, hapa pia utakutana na fixup nyingi za kisasa za pointer zilizothibitishwa.
+- **`LC_DYLD_EXPORTS_TRIE`**: Trie fupi yenye alama za uhamishaji zilizotolewa na picha.
+- **`LC_DYLD_CHAINED_FIXUPS`**: Minyororo ya marekebisho kwa kila segment inayotumiwa na dyld kutekeleza rebases na binds. Kwenye Apple Silicon, hapa pia ndipo utakapokutana na marekebisho mengi ya kisasa ya viashiria vilivyothibitishwa.
 
-Metadata hii ni muhimu sana unapounda upya imports/exports, kuelewa kwa nini dependency iliyopakiwa kupitia `@rpath` ilitatuliwa kwa njia fulani, au kubaini kwa nini jaribio la hook/rebinding lilishindwa kwenye target ya kisasa ya `arm64e`. `dyld_info` inaweza pia kutumika kwenye **njia za dylib zinazopatikana kwenye cache pekee** ambazo hazipo kama faili huru kwenye diski. Hii ni muhimu sana kwenye macOS za kisasa ambapo maktaba nyingi za mfumo zinapatikana kwenye shared cache pekee.<sup>[[2]](#references)</sup>
+Metadata hii ni muhimu sana unapounda upya imports/exports, kuelewa kwa nini tegemezi lililopakiwa kwa `@rpath` lilitatuliwa jinsi lilivyotatuliwa, au kubaini kwa nini jaribio la hook/rebinding lilishindwa kwenye lengo la kisasa la `arm64e`. `dyld_info` inaweza pia kutumika kwa **njia za dylib zilizo kwenye cache pekee** ambazo hazipo kama faili huru kwenye diski; hii ni muhimu sana katika macOS za kisasa ambamo maktaba nyingi za mfumo zinapatikana tu kwenye cache iliyoshirikiwa.<sup>[[2]](#references)</sup>
 
 ```bash
 dyld_info -arch arm64e -exports -fixup_chains -fixup_chain_details /bin/ls
@@ -383,19 +383,19 @@ dyld_info -arch arm64e -exports -fixup_chains -fixup_chain_details /bin/ls
 
 ### **`LC_FILESET_ENTRY`**
 
-Amri hii ya kisasa ya load inahusika zaidi unapokagua **kernel collections / kernelcache-style filesets**. Badala ya kuwakilisha image moja inayojitegemea, Mach-O ya nje hufanya kazi kama chombo, na kila `LC_FILESET_ENTRY` huelekeza kwenye Mach-O iliyopachikwa yenye entry id yake inayofanana na path, anwani ya VM na file offset. Unaporeverse vipengele vya kernel vya kisasa vya macOS/iOS, amri hii mara nyingi huwa kiungo kati ya chombo cha kiwango cha juu na image halisi unayotaka kutoa au ku-disassemble.
+Amri hii ya kisasa ya upakiaji inahusika zaidi unapokagua **mkusanyiko wa kernel / faili za aina ya kernelcache**. Badala ya kuwakilisha picha moja huru, Mach-O ya nje hutumika kama kontena na kila `LC_FILESET_ENTRY` huelekeza kwenye Mach-O iliyopachikwa yenye **kitambulisho cha ingizo** kinachofanana na njia, anwani ya VM na nafasi ya faili. Ikiwa unafanya reversing ya vipengele vya kernel vya kisasa vya macOS/iOS, mara nyingi amri hii huwa kiungo kati ya kontena la kiwango cha juu na picha halisi unayotaka kutoa au kutenganisha kwa disassembler.
 
 ```bash
 otool -l /System/Library/KernelCollections/BootKernelExtensions.kc | grep -A 6 LC_FILESET_ENTRY
 ```
 
-Kwa workflows za vitendo za uchimbaji, angalia [ukurasa huu mwingine kuhusu kernel extensions za macOS na kernelcache](../mac-os-architecture/macos-kernel-extensions.md).
+Kwa taratibu za vitendo za kutoa faili, angalia [ukurasa huu mwingine kuhusu viendelezi vya kernel vya macOS na kernelcache](../mac-os-architecture/macos-kernel-extensions.md).
 
 ### **`LC_LOAD_DYLIB`**
 
-Amri hii ya load inaelezea utegemezi wa **dynamic** **library** ambao **huielekeza** **loader** (dyld) **kupakia na ku-link library hiyo**. Kuna amri ya load ya `LC_LOAD_DYLIB` **kwa kila library** inayohitajika na binary ya Mach-O.
+Amri hii ya upakiaji hufafanua tegemezi la **maktaba** **yenye nguvu** ambalo **huagiza** **kipakiaji** (dyld) **kupakia na kuunganisha maktaba hiyo**. Kuna amri ya upakiaji ya `LC_LOAD_DYLIB` **kwa kila maktaba** inayohitajika na jozi ya Mach-O.
 
-- Amri hii ya load ni muundo wa aina ya **`dylib_command`** (ambao una struct ya dylib, inayoelezea dynamic library halisi ambayo inategemewa):
+- Amri hii ya upakiaji ni muundo wa aina ya **`dylib_command`** (wenye muundo wa dylib unaofafanua maktaba halisi tegemezi yenye nguvu):
 
 ```objectivec
 struct dylib_command {
@@ -412,9 +412,9 @@ struct dylib {
 };
 ```
 
-![LC DYLD ENVIRONMENT - LC LOAD DYLIB: uint32 t toleo la uoanifu; / nambari ya toleo la uoanifu la maktaba /](<../../../images/image (486).png>)
+![LC DYLD ENVIRONMENT - LC LOAD DYLIB: uint32 t toleo la uoanifu; / nambari ya toleo la uoanifu ya maktaba /](<../../../images/image (486).png>)
 
-Unaweza pia kupata taarifa hii kutoka kwenye CLI kwa kutumia:
+Unaweza pia kupata maelezo haya kutoka kwa CLI kwa kutumia:
 
 ```bash
 otool -L /bin/ls
@@ -424,30 +424,30 @@ otool -L /bin/ls
 	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1319.0.0)
 ```
 
-Baadhi ya libraries zinazoweza kuhusishwa na malware ni:
+Baadhi ya maktaba zinazoweza kuhusishwa na programu hasidi ni:
 
 - **DiskArbitration**: Kufuatilia viendeshi vya USB
 - **AVFoundation:** Kunasa sauti na video
-- **CoreWLAN**: Kuchanganua Wi-Fi.
+- **CoreWLAN**: Kuchanganua mitandao ya Wi-Fi.
 
 > [!TIP]
-> Binary ya Mach-O inaweza kuwa na **constructors** moja au **zaidi**, ambazo **zitatekelezwa** **kabla** ya anwani iliyobainishwa katika **LC_MAIN**.\
-> Offsets za constructors zozote huhifadhiwa katika sehemu ya **\_\_mod_init_func** ya segment ya **\_\_DATA_CONST**.
+> Binary ya Mach-O inaweza kuwa na **kiunda** **kimoja au zaidi**, ambacho **kitatekelezwa** **kabla** ya anwani iliyobainishwa katika **LC_MAIN**.\
+> Mifichuo ya viunda vyovyote huhifadhiwa katika sehemu ya **\_\_mod_init_func** ya segmenti ya **\_\_DATA_CONST** .
 
-## **Data ya Mach-O**
+## <span class="translation-source-anchor" id="mach-o-data"></span>**Data ya Mach-O**
 
-Kiini cha faili kina eneo la data, ambalo linajumuisha segments kadhaa kama zilivyobainishwa katika eneo la load-commands. **Aina mbalimbali za sehemu za data zinaweza kuwekwa ndani ya kila segment**, huku kila sehemu **ikiwa na code au data** maalum kwa aina fulani.
+Kiini cha faili kina eneo la data, ambalo limeundwa na segmenti kadhaa kama zilivyobainishwa katika eneo la amri za upakiaji. **Aina mbalimbali za sehemu za data zinaweza kuwekwa ndani ya kila segmenti**, huku kila sehemu **ikiwa na msimbo au data** maalum kwa aina fulani.
 
 > [!TIP]
-> Data kimsingi ni sehemu iliyo na **taarifa** zote zinazopakiwa na load commands **LC_SEGMENTS_64**
+> Data kimsingi ni sehemu iliyo na **taarifa** zote zinazopakiwa na amri za upakiaji **LC_SEGMENTS_64**
 
 ![https://www.oreilly.com/api/v2/epubs/9781785883378/files/graphics/B05055_02_38.jpg](<../../../images/image (507) (3).png>)
 
 Hii inajumuisha:
 
-- **Jedwali la functions:** Ambalo lina taarifa kuhusu functions za programu.
-- **Jedwali la symbols**: Ambalo lina taarifa kuhusu function ya nje inayotumiwa na binary
-- Pia linaweza kuwa na majina ya functions na variables za ndani, na mengineyo.
+- **Jedwali la vitendaji:** Huhifadhi taarifa kuhusu vitendaji vya programu.
+- **Jedwali la alama**: Huhifadhi taarifa kuhusu vitendaji vya nje vinavyotumiwa na binary.
+- Linaweza pia kuwa na vitendaji vya ndani, majina ya vigeu, na zaidi.
 
 Ili kulikagua, unaweza kutumia zana ya [**Mach-O View**](https://sourceforge.net/projects/machoview/):
 
@@ -459,35 +459,35 @@ Au kupitia CLI:
 size -m /bin/ls
 ```
 
-### Data iliyoongezwa na overlays zinazochanganuliwa kinyume
+### <span class="translation-source-anchor" id="appended-data-and-reverse-parsed-overlays"></span>Data iliyoambatishwa na viwekeleo vilivyochanganuliwa kinyume
 
-Loader inaweza kuhifadhi usanidi kwenye data iliyoongezwa badala ya sehemu ya Mach-O iliyopewa jina. Kisha reverse parser hujikita kwenye alama ya mwisho, husoma ukubwa uliohifadhiwa mara moja kabla yake, na hutumia thamani hiyo kupata na kusimbua blob iliyotangulia. Loader moja ya universal iliyozingatiwa ilitumia mpangilio huu kwa URL ya downloader iliyosimbwa kwa XOR:<sup>[[6]](#references)</sup>
+Kipakiaji kinaweza kuhifadhi usanidi katika data iliyoambatishwa badala ya sehemu yenye jina ya Mach-O. Kisha kichanganuaji cha kinyume hujikita kwenye alama ya mwisho, husoma ukubwa uliohifadhiwa mara moja kabla yake, na hutumia thamani hiyo kupata na kusimbua blob iliyotangulia. Kipakiaji kimoja cha jumla kilichozingatiwa kilitumia mpangilio huu kwa URL ya kipakuzi iliyosimbwa kwa XOR:<sup>[[6]](#references)</sup>
 
 ```text
 [XOR-encrypted URL][8-byte ciphertext length][SONOMAC1]
 ```
 
-Unapochunguza binary usiyoifahamu, kagua bytes zilizo karibu na alama za mwisho zinazotambulika, na fuatilia kila hesabu ya ukubwa inayofanywa kurudi nyuma kabla ya kudhani kwamba strings au usanidi lazima viwe sehemu ya load-command. Alama na ufunguo wa XOR hutegemea sampuli husika; mbinu inayoweza kutumika tena ni trailer inayojieleza yenyewe.
+Unapochanganua kinyume binary usiyoifahamu, kagua baiti zilizo karibu na alama za mwisho zinazotambulika na ufuatilie kila hesabu ya ukubwa inayofanywa kuelekea mwanzo kabla ya kudhani kwamba mifuatano au usanidi lazima iwe katika sehemu ya amri za upakiaji. Alama na ufunguo wa XOR hutegemea sampuli husika; mbinu inayoweza kutumika tena ni trela inayojieleza yenyewe.
 
-## Sehemu za Kawaida za Objective-C
+## <span class="translation-source-anchor" id="objective-c-common-sections"></span>Sehemu za Kawaida za Objective-C
 
-Katika segment ya `__TEXT` (r-x):
+Katika segmenti ya `__TEXT` (r-x):
 
-- `__objc_classname`: Majina ya madarasa (strings)
-- `__objc_methname`: Majina ya mbinu (strings)
-- `__objc_methtype`: Aina za mbinu (strings)
+- `__objc_classname`: Majina ya class (stringi)
+- `__objc_methname`: Majina ya method (stringi)
+- `__objc_methtype`: Aina za method (stringi)
 
-Katika segment ya `__DATA` (rw-):
+Katika segmenti ya `__DATA` (rw-):
 
-- `__objc_classlist`: Pointers kwa madarasa yote ya Objective-C
-- `__objc_nlclslist`: Pointers kwa madarasa ya Objective-C yasiyo Lazy
-- `__objc_catlist`: Pointer kwa Categories
-- `__objc_nlcatlist`: Categories zisizo Lazy
-- `__objc_protolist`: Orodha ya Protocols
+- `__objc_classlist`: Viashiria vya class zote za Objective-C
+- `__objc_nlclslist`: Viashiria vya class za Objective-C zisizo za Lazy
+- `__objc_catlist`: Kielekezi cha Categories
+- `__objc_nlcatlist`: Kielekezi cha Categories zisizo za Lazy
+- `__objc_protolist`: Orodha ya protocols
 - `__objc_const`: Data isiyobadilika
 - `__objc_imageinfo`, `__objc_selrefs`, `objc__protorefs`...
 
-Tazama pia: [Upakiaji wa Mach-O kwa Reflective](../macos-proces-abuse/reflective-mach-o-loading.md#activating-objective-c-metadata).
+Tazama pia: [Upakiaji wa Mach-O wa Kutafakari](../macos-proces-abuse/reflective-mach-o-loading.md#activating-objective-c-metadata).
 
 ## Swift
 
@@ -498,12 +498,12 @@ Tazama pia: [Upakiaji wa Mach-O kwa Reflective](../macos-proces-abuse/reflective
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Vipande vya Mach-O si rahisi kuelewa kama unavyoweza kudhani](https://objective-see.org/blog/blog_0x80.html)
-- [2] [Ukurasa wa man wa dyld_info(1)](https://keith.github.io/xcode-man-pages/dyld_info.1.html)
+- [2] [Ukurasa wa mwongozo wa dyld_info(1)](https://keith.github.io/xcode-man-pages/dyld_info.1.html)
 - [3] [Kusoma Entitlements Zako Mwenyewe](https://davedelong.com/blog/2018/01/10/reading-your-own-entitlements/)
-- [4] [carlospolop/machoreader.py (gist)](https://gist.github.com/carlospolop/ef26f8eb9fafd4bc22e69e1a32b81da4)
-- [5] [Apple Open Source - Mach-O `fat.h` na `loader.h`](https://github.com/apple-oss-distributions/xnu/tree/main/EXTERNAL_HEADERS/mach-o)
-- [6] [Kaspersky Securelist - Toleo jipya la MacSync macOS stealer linalenga wapenda crypto na developers](https://securelist.com/macsync-new-version/121383/)
-- [7] [Sanaa ya Mac Malware, Juzuu ya 2 — Kuchanganua Binaries](https://taomm.org/vol2/pdfs/CH%202%20Parsing%20Binaries.pdf)
-- [8] [Apple Developer — TN3126: Ndani ya Code Signing: Hashes](https://developer.apple.com/documentation/technotes/tn3126-inside-code-signing-hashes.md)
-- [9] [Apple Developer — Kuruhusu na kukataa apps na binaries](https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries.md)
+- [4] [carlospolop/machoreader.py (kiini)](https://gist.github.com/carlospolop/ef26f8eb9fafd4bc22e69e1a32b81da4)
+- [5] [Chanzo Huria cha Apple - Mach-O `fat.h` na `loader.h`](https://github.com/apple-oss-distributions/xnu/tree/main/EXTERNAL_HEADERS/mach-o)
+- [6] [Kaspersky Securelist - Toleo jipya la mwizi wa macOS MacSync linalenga wapenda sarafu za kidijitali na wasanidi programu](https://securelist.com/macsync-new-version/121383/)
+- [7] [Sanaa ya Programu Hasidi za Mac, Juzuu ya 2 — Kuchanganua Binaries](https://taomm.org/vol2/pdfs/CH%202%20Parsing%20Binaries.pdf)
+- [8] [Apple Developer — TN3126: Ndani ya Usainishaji wa Msimbo: Hashi](https://developer.apple.com/documentation/technotes/tn3126-inside-code-signing-hashes.md)
+- [9] [Apple Developer — Kuruhusu na kukataa programu na binaries](https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries.md)
 {{#include ../../../banners/hacktricks-training.md}}

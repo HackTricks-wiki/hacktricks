@@ -1,14 +1,14 @@
-# macOS Vim/Neovim Applications Injection
+# <span class="translation-source-anchor" id="macos-vimneovim-applications-injection"></span>Uingizaji wa programu za Vim/Neovim kwenye macOS
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Muhtasari
+## <span class="translation-source-anchor" id="overview"></span>Muhtasari
 
-Lugha ya Vim ya scripting (Vimscript) inaweza kuendesha **Ex commands na shell commands kiholela wakati wa kuwasha** kupitia environment variables. Ikiwa mchakato wenye privileges zaidi (mtiririko wa matengenezo/root, `sudo vim …`, editor inayoanzishwa na tool nyingine, `crontab -e`, `visudo`, `git`/`less` inayoanzisha editor, …) utaanzisha Vim/Neovim ikiwa na environment inayodhibitiwa na mshambuliaji, mshambuliaji anaweza kutekeleza code katika muktadha huo.
+Lugha ya Vim ya kuandika hati (Vimscript) inaweza kutekeleza **amri zozote za Ex na amri za ganda wakati wa kuwasha** kupitia vigezo vya mazingira. Ikiwa mchakato wenye mamlaka zaidi (mtiririko wa kazi wa matengenezo/root, `sudo vim …`, kihariri kilichoanzishwa na zana nyingine, `crontab -e`, `visudo`, `git`/`less` inayoanzisha kihariri, …) utaanzisha Vim/Neovim kwa kutumia mazingira yanayodhibitiwa na mshambuliaji, mshambuliaji ataweza kutekeleza msimbo katika muktadha huo.
 
 ## `VIMINIT`
 
-Wakati wa kuanzishwa, Vim husoma na kuendesha Ex commands zilizo katika **`VIMINIT`**. Ex commands zinajumuisha `:!cmd` (kuendesha shell command) na `:call system(...)`, kwa hiyo variable moja tu inaruhusu execution yoyote kabla faili lolote halijahaririwa.<sup>[[1]](#references)</sup>
+Wakati wa uanzishaji, Vim husoma na kutekeleza amri za Ex katika **`VIMINIT`**. Amri za Ex zinajumuisha `:!cmd` (kuendesha amri ya ganda) na `:call system(...)`, kwa hiyo kigezo kimoja tu kinatosha kutekeleza chochote kabla ya faili yoyote kuhaririwa.<sup>[[1]](#references)</sup>
 
 ```bash
 echo "hi" > /tmp/victim.txt
@@ -21,24 +21,24 @@ ls -la /tmp/vim-executed
 VIMINIT='call writefile(["x"], "/tmp/vim-vimscript")|qall!' vim /tmp/victim.txt
 ```
 
-`:qa!` iliyotumwa kupitia stdin katika mfano wa kwanza hufunga tu editor baada ya payload kutekelezwa; katika hali halisi, mwathiriwa anaweza kufungua Vim kawaida.
+Amri ya `:qa!` iliyotumwa kupitia stdin katika mfano wa kwanza hufunga tu kihariri baada ya mzigo wa programu kutekelezwa; katika hali halisi, mwathiriwa anaweza kufungua Vim kama kawaida.
 
-`VIMINIT` huchanganuliwa kama **mstari mmoja wa amri za Ex**. Tenganisha mfululizo wa amri kwa `|` (au newline halisi). Ina kipaumbele kuliko vimrc ya mtumiaji na `EXINIT`, kwa hivyo payload haihitaji faili hasidi ya usanidi na hutekelezwa kabla ya usanidi wa kawaida wa mtumiaji.<sup>[[1]](#references)[[2]](#references)</sup>
+`VIMINIT` huchanganuliwa kama **mstari mmoja wa amri za Ex**. Tenganisha mfuatano wa amri kwa `|` (au mstari mpya halisi). Kigezo hiki hutangulia vimrc ya mtumiaji na `EXINIT`, kwa hiyo mzigo wa programu hauhitaji faili hasidi ya usanidi na hutekelezwa kabla ya usanidi wa kawaida wa mtumiaji.<sup>[[1]](#references)[[2]](#references)</sup>
 
 ## `EXINIT`
 
-Ikiwa `VIMINIT` haijawekwa, Vim (na binaries za uoanifu za `vi`/`ex`) hutumia **`EXINIT`** badala yake, nayo hutekelezwa vivyo hivyo. Hii ndiyo toleo la zamani la enzi ya vi la primitive hiyo hiyo.<sup>[[1]](#references)</sup>
+Ikiwa `VIMINIT` haijawekwa, Vim (pamoja na programu za uoanifu za `vi`/`ex`) hutumia **`EXINIT`** badala yake, ambayo hutekelezwa kwa njia hiyo hiyo. Hili ndilo toleo la enzi ya vi la mbinu hiyo hiyo.<sup>[[1]](#references)</sup>
 
 ```bash
 printf ':qa!\n' | EXINIT='silent! !touch /tmp/exinit-executed' vim /tmp/victim.txt
 ls -la /tmp/exinit-executed
 ```
 
-## rc ya ndani ya project kwa kutumia Vim `exrc`
+## <span class="translation-source-anchor" id="project-local-rc-with-vim-exrc"></span>Faili ya rc ya mradi yenye Vim `exrc`
 
-Hii ni njia mbadala inayotegemea faili kwa `VIMINIT`. Ikiwa mwathiriwa amewasha `set exrc` kwenye usanidi wake wa mtumiaji, Vim pia hupakia `.vimrc` (kisha `_vimrc` au `.exrc`) kutoka kwenye **working directory** yake, wala si kutoka tu kwenye directory ya faili inayohaririwa. Weka `.vimrc` ya ndani ya project na mwathiriwa aanzishe Vim akiwa ndani ya project hiyo. Kwenye Unix, Vim hutumia vizuizi vya `secure` kwa rc ya ndani inayomilikiwa na mtu mwingine, lakini kwa kawaida faili iliyowekwa ndani ya archive inayotolewa na mwathiriwa humilikiwa naye na huepusha ukaguzi huo.<sup>[[1]](#references)</sup>
+Hii ni njia mbadala inayotumia faili badala ya `VIMINIT`. Ikiwa mwathiriwa amewasha `set exrc` katika usanidi wake wa mtumiaji, Vim pia hupakia `.vimrc` (kisha `_vimrc` au `.exrc`) kutoka **saraka yake ya kazi**, si kutoka saraka ilimo faili inayohaririwa pekee. Weka faili ya `.vimrc` ndani ya mradi, kisha mwathiriwa aanzishe Vim kutoka kwenye mradi huo. Kwenye Unix, Vim huweka vizuizi vya `secure` kwenye faili ya rc ya ndani inayomilikiwa na mtu mwingine; hata hivyo, kwa kawaida kumbukumbu iliyofunguliwa na mwathiriwa humfanya awe mmiliki wa faili iliyowekwa, na hivyo kuepuka ukaguzi huo.<sup>[[1]](#references)</sup>
 
-Alama hii iliyotengwa huonyesha kichochezi cha uanzishaji bila kubadilisha usanidi halisi wa mtumiaji:<sup>[[1]](#references)</sup>
+Alama hii ya pekee huonyesha kichochezi cha uanzishaji bila kubadilisha usanidi halisi wa mtumiaji:<sup>[[1]](#references)</sup>
 
 ```bash
 lab=$(mktemp -d)
@@ -50,21 +50,21 @@ test -e "$lab/hit" && echo 'project rc loaded'
 rm -r "$lab"
 ```
 
-Neovim ni tofauti: builds za sasa zinahitaji `.nvim.lua`, `.nvimrc`, au `.exrc` iliyo ndani ya project iaminike kabla ya kutekelezwa. Uaminifu huhusishwa na hash ya maudhui ya faili, kwa hivyo kubadilisha faili ambayo tayari imeaminiwa kunahitaji uamuzi mwingine wa kuamini. Mshambuliaji anayeweza tu kuweka faili kwenye repository hawezi kudhani kuwa faili itatekelezwa kimyakimya kupitia `exrc`; tofautisha njia hii ya hiari inayohitaji kuaminiwa na njia ya sasa ya `require()` ya Lua iliyo hapa chini.<sup>[[4]](#references)[[5]](#references)</sup>
+Neovim ni tofauti: matoleo ya sasa yanahitaji faili ya mradi ya `.nvim.lua`, `.nvimrc`, au `.exrc` iaminiwe kabla ya kutekelezwa. Uaminifu huhusishwa na heshi ya maudhui ya faili, kwa hiyo kubadilisha faili ambayo tayari imeaminiwa kunahitaji uamuzi mpya wa kuiamini. Mshambuliaji anayeweza tu kuweka faili kwenye hifadhi ya msimbo hawezi kudhani kuwa itatekelezwa kimyakimya kupitia `exrc`; tofautisha njia hii inayowashwa kwa hiari na inayohitaji uaminifu na njia ya `require()` ya Lua ya saraka ya sasa iliyo hapa chini.<sup>[[4]](#references)[[5]](#references)</sup>
 
-Kwa vimrc ya **mtumiaji** inayoweza kuandikwa badala ya iliyo ndani ya project, angalia [macOS Vim startup configuration](../../macos-auto-start-locations.md#vim-startup-configuration).
+Kwa vimrc ya **mtumiaji** inayoweza kuandikwa badala ya faili ya ndani ya mradi, angalia [Usanidi wa uanzishaji wa Vim kwenye macOS](../../macos-auto-start-locations.md#vim-startup-configuration).
 
-## Kuzuia startup na uwezekano wa exploit
+## <span class="translation-source-anchor" id="startup-suppression-and-exploitability"></span>Kuzuia uanzishaji na uwezekano wa kutumiwa vibaya
 
-Primitive hii hutegemea **startup ya kawaida**. `vim -u NONE` / `nvim -u NONE` huruka uanzishaji wa mazingira/mtumiaji (na plugins), ilhali `-u <file>` hutumia faili hiyo badala yake. Vim `-es`/`-Es` na Neovim `-es`, `-Es`, au `-l` pia huruka hatua hizi za uanzishaji. Usichukulie `--headless` kuwa hali salama: startup ya kawaida ya Neovim headless bado huchakata `VIMINIT`.<sup>[[1]](#references)[[2]](#references)</sup>
+Mbinu hii hutegemea **uanzishaji wa kawaida**. `vim -u NONE` / `nvim -u NONE` huruka uanzishaji wa mazingira/mtumiaji (pamoja na programu-jalizi), ilhali `-u <file>` hutumia faili hiyo badala yake. Vim `-es`/`-Es` na Neovim `-es`, `-Es`, au `-l` pia huruka hatua hizi za uanzishaji. Usichukulie `--headless` kuwa hali salama: uanzishaji wa kawaida wa Neovim bila kiolesura bado huchakata `VIMINIT`.<sup>[[1]](#references)[[2]](#references)</sup>
 
-Kwa hivyo, thibitisha mnyororo mzima wa uanzishaji: kigezo lazima kipite kwenye wrapper, sera ya `sudo`, job runner, na uteuzi wa editor, na amri ya mwisho haipaswi kulazimisha `-u NONE`/`NORC` au batch mode. Payload ya kuaminika inaweza kujizima kwa `|qall!`, jambo ambalo pia hurahisisha kupima wrappers zisizotoa TTY.<sup>[[1]](#references)[[2]](#references)</sup>
+Kwa hiyo, thibitisha mfuatano mzima wa uanzishaji: kigezo lazima kipite kwenye kifungashio, sera ya `sudo`, kitekelezaji kazi na uteuzi wa kihariri; na amri ya mwisho haipaswi kulazimisha `-u NONE`/`NORC` au hali ya kundi. Mzigo wa programu unaotegemeka unaweza kujifunga wenyewe kwa `|qall!`, jambo ambalo pia hurahisisha kujaribu vifungashio visivyotoa TTY.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## Neovim current-directory Lua module hijacking
+## <span class="translation-source-anchor" id="neovim-current-directory-lua-module-hijacking"></span>Utekaji nyara wa moduli za Lua za saraka ya sasa ya Neovim
 
-Primitive tofauti ya injection katika Neovim huathiri builds ambazo `package.path`/`package.cpath` za Lua bado zina templates za current directory kama `./?.lua` au `./?.so`. Kuanzisha Neovim pekee hakutoshi: config au plugin lazima iite `require("name")`, na loader yoyote iliyotangulia isiweze kutatua jina hilo. Kichocheo cha kawaida ni ukaguzi wa dependency ya hiari kama `pcall(require, "optional_dep")`; kuweka `optional_dep.lua` kwenye working directory inayodhibitiwa na mshambuliaji kisha huiendesha bila kuwasha kipengele tofauti cha local configuration cha `'exrc'`. Modules za msingi za `vim.*` na modules ambazo tayari zimepatikana kwenye `'runtimepath'` kwa kawaida haziwezi kufunikwa, kwa hiyo orodhesha miito halisi ya `require()` ya modules zinazokosekana/za hiari badala ya kubahatisha majina.<sup>[[3]](#references)</sup>
+Mbinu tofauti ya kudunga msimbo kupitia Neovim huathiri miundo ambayo `package.path`/`package.cpath` yake ya Lua bado ina violezo vya saraka ya sasa kama vile `./?.lua` au `./?.so`. Kuanzisha Neovim pekee hakutoshi: usanidi au programu-jalizi lazima iite `require("name")`, na hakuna kipakiaji cha awali kinachopaswa kutatua jina hilo. Kichocheo cha kawaida ni **ukaguzi wa utegemezi wa hiari** kama vile `pcall(require, "optional_dep")`; kuweka `optional_dep.lua` kwenye saraka ya kazi inayodhibitiwa na mshambuliaji kisha huiendesha bila kuwasha kipengele tofauti cha usanidi wa ndani `'exrc'`. Moduli kuu za `vim.*` na moduli ambazo tayari zimepatikana kupitia `'runtimepath'` kwa jumla haziwezi kufunikwa na moduli nyingine, kwa hiyo orodhesha miito halisi ya `require()` inayokosa moduli/ya hiari badala ya kubahatisha majina.<sup>[[3]](#references)</sup>
 
-Haya yafuatayo yanaonyesha upya primitive ya loader kwa kutumia marker isiyo na madhara:<sup>[[3]](#references)</sup>
+Ifuatayo inaonyesha upya mbinu ya kipakiaji kwa kutumia alama isiyo na madhara:<sup>[[3]](#references)</sup>
 
 ```bash
 mkdir -p /tmp/nvim-cwd-hijack
@@ -78,13 +78,13 @@ nvim --clean --headless '+lua require("optional_dep")' +qa
 cat /tmp/nvim-cwd-hit
 ```
 
-Kagua build inayoendeshwa badala ya kutegemea tu mfuatano wa toleo:<sup>[[3]](#references)</sup>
+Kagua muundo unaoendeshwa badala ya kutegemea tu mfuatano wa toleo:<sup>[[3]](#references)</sup>
 
 ```bash
 nvim --clean --headless '+lua io.write(package.path)' +qa 2>&1 | tr ';' '\n'
 ```
 
-Upstream inafuatilia kuondoa fallback ya current-directory wakati wa kuwasha editor kwa kawaida, huku ikihifadhi tabia ya Lua-script (`nvim -l`). Hadi build iliyosakinishwa isiionyeshe tena, weka hii **mwanzoni** mwa `init.lua` (inaondoa kwa makusudi violezo vya Lua/C module vinavyotumia current-directory relative, kwa hivyo usiitumie kwenye workflows zinazohitaji violezo hivyo):<sup>[[3]](#references)</sup>
+Mradi wa upstream unafuatilia kuondolewa kwa njia mbadala ya saraka ya sasa wakati wa uanzishaji wa kawaida wa kihariri, huku tabia ya hati za Lua (`nvim -l`) ikihifadhiwa. Hadi muundo uliosakinishwa usiwe tena na njia hii, weka hili mwanzoni mwa **mwanzo** wa `init.lua` (huondoa kimakusudi violezo vya moduli za Lua/C vinavyotumia njia zinazohusiana na saraka ya sasa, kwa hiyo usilitumie katika mitiririko ya kazi inayovihitaji):<sup>[[3]](#references)</sup>
 
 ```lua
 local function drop_cwd(path)
@@ -98,27 +98,27 @@ package.path = drop_cwd(package.path)
 package.cpath = drop_cwd(package.cpath)
 ```
 
-## Maelezo na tahadhari
+## <span class="translation-source-anchor" id="notes-and-caveats"></span>Vidokezo na tahadhari
 
-- **Neovim** hutumia `VIMINIT` na pia `EXINIT` kama fallback, lakini usanidi wake wa kawaida wa mtumiaji ni `init.vim` au `init.lua`.<sup>[[2]](#references)</sup>
-- Njia ya kigezo cha mazingira haihitaji faili inayoweza kuandikwa. Utekaji wa rc ya ndani na wa moduli katika saraka ya sasa ni mbinu tofauti zinazotegemea faili.<sup>[[1]](#references)[[3]](#references)</sup>
-- Faili za rc za ndani ya mradi ni tofauti na modelines na fallback ya `require()` katika saraka ya sasa iliyoelezwa hapo juu. Vim na Neovim zina ukaguzi tofauti kwa faili hizo; angalia mtiririko wa kazi wa `exrc` ya ndani ya mradi ulioelezwa hapo juu.<sup>[[1]](#references)[[4]](#references)</sup>
-- Vigezo vya kuchagua editor huchagua tu programu itakayozinduliwa; havihakikishi kwamba `VIMINIT` itafika kwenye mchakato wa mwisho. Kagua mazingira na hoja halisi kwenye mpaka wa exec wa Vim/Neovim.<sup>[[1]](#references)[[2]](#references)</sup>
+- **Neovim** huzingatia `VIMINIT` pamoja na njia mbadala ya `EXINIT`, lakini usanidi wake wa kawaida wa mtumiaji ni `init.vim` au `init.lua`.<sup>[[2]](#references)</sup>
+- Njia ya kigezo cha mazingira haihitaji faili inayoweza kuandikwa. Utekaji wa rc ya ndani na utekaji wa moduli za saraka ya sasa ni mbinu tofauti zinazotegemea faili.<sup>[[1]](#references)[[3]](#references)</sup>
+- Faili za rc za ndani ya mradi ni tofauti na modeline na njia mbadala ya `require()` ya saraka ya sasa iliyo hapo juu. Vim na Neovim zina ukaguzi tofauti kwa faili hizo; tazama mtiririko wa kazi wa `exrc` ya ndani ya mradi hapo juu.<sup>[[1]](#references)[[4]](#references)</sup>
+- Vigezo vya kuchagua kihariri huchagua tu programu itakayoanzishwa; havihakikishi kwamba `VIMINIT` itafika kwenye mchakato wa mwisho. Kagua mazingira na hoja halisi kwenye mpaka wa exec wa Vim/Neovim.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## Kuimarisha usalama
+## <span class="translation-source-anchor" id="hardening"></span>Kuimarisha usalama
 
-- Ondoa vigezo hivyo waziwazi kabla ya uzinduzi wa editor wenye upendeleo au wa kiotomatiki: `env -u VIMINIT -u EXINIT /usr/bin/vim -u NONE -- "$file"`. `-u NONE` ni muhimu pale mpigaji anapohitaji kupuuza vyanzo vyote vya uanzishaji wa mtumiaji.<sup>[[1]](#references)[[2]](#references)</sup>
-- Weka `EDITOR`/`VISUAL` kwenye njia kamili zinazoaminika, epuka kuendesha editor shirikishi kama root ikiwa imepokea mazingira ya mtumiaji, na hakikisha wrappers haziwezi kurejesha `VIMINIT`/`EXINIT` baada ya usafishaji.<sup>[[1]](#references)[[2]](#references)</sup>
-- Kwa Neovim, sasisha hadi build inayoondoa templates za utafutaji wa Lua/C kwenye saraka ya sasa wakati wa editor mode, au ziondoe kabla ya kupakia plugins. Kagua msimbo wa plugins ili kutafuta miito ya hiari ya `pcall(require, ...)` unapofungua repositori zisizoaminika.<sup>[[3]](#references)</sup>
-- Chukulia udhibiti wa mazingira ya editor, saraka ya kazi, au usanidi wa uanzishaji wa lengo kama mbinu inayoweza kusababisha utekelezaji wa msimbo katika muktadha wa usalama wa editor.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
+- Ondoa vigezo hivyo waziwazi kabla ya kuanzisha vihariri vyenye ruhusa za juu au vinavyoendeshwa kiotomatiki: `env -u VIMINIT -u EXINIT /usr/bin/vim -u NONE -- "$file"`. `-u NONE` ni muhimu pale mpigaji anapopaswa kupuuza kila chanzo cha uanzishaji cha mtumiaji.<sup>[[1]](#references)[[2]](#references)</sup>
+- Weka `EDITOR`/`VISUAL` ziwe njia kamili zinazoaminika, epuka kuendesha vihariri shirikishi kama root vikiwa vimerithi mazingira ya mtumiaji, na hakikisha vifungashio haviwezi kurejesha `VIMINIT`/`EXINIT` baada ya usafishaji.<sup>[[1]](#references)[[2]](#references)</sup>
+- Kwa Neovim, sasisha hadi muundo unaoondoa violezo vya utafutaji wa Lua/C vya saraka ya sasa wakati wa hali ya kihariri, au viondoe kabla ya kupakia programu-jalizi. Kagua msimbo wa programu-jalizi ili kupata miito ya hiari ya `pcall(require, ...)` unapofungua hazina zisizoaminika.<sup>[[3]](#references)</sup>
+- Chukulia udhibiti wa mazingira ya kihariri, saraka ya kazi, au usanidi wa uanzishaji wa mlengwa kama mbinu inayoweza kusababisha utekelezaji wa msimbo katika muktadha wa usalama wa kihariri.<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Nyaraka za Vim — `starting.txt` (uanzishaji, `VIMINIT`, `EXINIT`)](https://vimhelp.org/starting.txt.html#initialization)
-- [2] [Nyaraka za Neovim — uzinduzi na uanzishaji](https://neovim.io/doc/user/starting/)
-- [3] [Suala la Neovim #38966 — fallback ya saraka ya sasa katika `require()`](https://github.com/neovim/neovim/issues/38966)
-- [4] [Chaguo za Neovim — `exrc` ya ndani ya mradi na hitaji la kuamini](https://neovim.io/doc/user/options/#%27exrc%27)
+- [2] [Nyaraka za Neovim — uanzishaji na usanidi](https://neovim.io/doc/user/starting/)
+- [3] [Suala #38966 la Neovim — njia mbadala ya saraka ya sasa katika `require()`](https://github.com/neovim/neovim/issues/38966)
+- [4] [Chaguo za Neovim — `exrc` ya ndani ya mradi na sharti la uaminifu](https://neovim.io/doc/user/options/#%27exrc%27)
 - [5] [Uhariri katika Neovim — faili zinazoaminika na `:trust`](https://neovim.io/doc/user/editing/#trust)
 {{#include ../../../banners/hacktricks-training.md}}

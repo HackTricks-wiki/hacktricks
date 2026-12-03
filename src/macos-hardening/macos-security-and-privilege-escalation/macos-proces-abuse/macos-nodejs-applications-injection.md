@@ -1,16 +1,17 @@
-# macOS Node.js Applications Injection
+# <span class="translation-source-anchor" id="macos-nodejs-applications-injection"></span>Uingizaji wa programu za Node.js kwenye macOS
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Muhtasari
+## <span class="translation-source-anchor" id="overview"></span>Muhtasari
 
-Ikiwa mshambuliaji anaweza kudhibiti mazingira ya process ambayo hatimaye inaanzisha **Node.js** (binary ya `node` moja kwa moja, au CLI yoyote inayotegemea Node kama vile `npm`, `npx`, `yarn`, `pnpm`, `eslint`, `tsc`, `next`, …), environment variables kadhaa hufanya runtime **ipakie na itekeleze JavaScript inayodhibitiwa na mshambuliaji kabla ya program inayolengwa kuanza**. Hii ni code-execution primitive inayolingana na familia za `PERL5OPT`/`RUBYOPT`/`_JAVA_OPTIONS` kwa runtimes nyingine.
+Ikiwa mshambulizi anaweza kudhibiti mazingira ya mchakato unaoishia kuzindua **Node.js** (binary ya `node` moja kwa moja, au CLI yoyote inayotumia Node kama vile `npm`, `npx`, `yarn`, `pnpm`, `eslint`, `tsc`, `next`, …), vigezo kadhaa vya mazingira huifanya runtime **ipakie na kutekeleza JavaScript inayodhibitiwa na mshambulizi kabla programu lengwa haijaanza**. Hii ni mbinu ya utekelezaji wa msimbo yenye athari sawa na familia za `PERL5OPT`/`RUBYOPT`/`_JAVA_OPTIONS` za runtime nyingine.
 
-Code iliyopakiwa awali huendeshwa katika **process ileile** ikiwa na uid, environment, file descriptors na entitlements zilezile za victim, hivyo hii ni injection/priv-esc vector safi kila wakati process yenye privileges zaidi inapoanzisha Node ikiwa na environment iliyorithiwa au iliyoathiriwa na mshambuliaji.
+Msimbo uliopakiwa awali huendeshwa **katika mchakato huohuo** , ukiwa na uid, mazingira, vifafanuzi vya faili na ruhusa sawa na za mwathiriwa, kwa hiyo ni njia ya moja kwa moja ya kuingiza msimbo/kuongeza marupurupu wakati wowote mchakato wenye marupurupu makubwa zaidi unapozindua Node kwa mazingira yaliyorithiwa au yaliyoathiriwa na mshambulizi.
 
-## `NODE_OPTIONS` — `--require` (file-backed)
+## <span class="translation-source-anchor" id="node_options----require-file-backed"></span>`NODE_OPTIONS` — `--require` (inategemea faili)
 
-`NODE_OPTIONS` huchanganuliwa kana kwamba maudhui yake ni command-line flags za ziada. `--require` (`-r`) hupakia mapema CommonJS module **kabla ya entry point**, hivyo code yake ya kiwango cha juu huendeshwa kwanza.<sup>[[1]](#references)</sup>
+`NODE_OPTIONS` huchanganuliwa kana kwamba maudhui yake ni alama za ziada za mstari wa amri. `--require` (`-r`) hupakia mapema moduli ya CommonJS **kabla** ya sehemu ya kuingilia, kwa hiyo msimbo wake wa kiwango cha juu huendeshwa kwanza.<sup>[[1]](#references)</sup>
+
 ```bash
 # Target script
 echo "console.log('target script ran')" > /tmp/victim.js
@@ -22,9 +23,11 @@ NODE_OPTIONS="--require /tmp/preload.js" node /tmp/victim.js
 # [require preload]
 # target script ran
 ```
-## `NODE_OPTIONS` — `--import` with a `data:` URL (bila faili)
 
-Tangu **Node 20.6**, `--import` inakubali URL ya `data:text/javascript,<code>`, hivyo kukuruhusu kupakia mapema ES-module JavaScript **inline, bila faili kwenye disk wala module directory**. Code lazima iwe **imefanyiwa URL-encoding kikamilifu** (nafasi tupu au `#` isiyofanyiwa encoding hukata data URL na kusababisha `SyntaxError`).<sup>[[1]](#references)[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="node_options----import-with-a-data-url-fileless"></span>`NODE_OPTIONS` — `--import` yenye URL ya `data:` (bila faili)
+
+Tangu **Node 20.6** , `--import` hukubali URL ya `data:text/javascript,<code>`, hivyo kuruhusu kupakia mapema JavaScript ya moduli ya ES **moja kwa moja, bila faili kwenye diski wala saraka ya moduli**. Msimbo lazima uwe **umesimbwa kikamilifu katika URL** (nafasi ghafi au `#` hukatiza data URL na kusababisha `SyntaxError`).<sup>[[1]](#references)[[2]](#references)</sup>
+
 ```bash
 # Build a fully URL-encoded data: URL payload
 node -e 'const js="import(\"fs\").then(f=>f.writeFileSync(\"/tmp/node-import-executed\",\"x\"));console.log(\"[import preload]\")"; console.log("data:text/javascript,"+encodeURIComponent(js))' > /tmp/dataurl.txt
@@ -33,58 +36,63 @@ NODE_OPTIONS="--import $(cat /tmp/dataurl.txt)" node /tmp/victim.js
 # [import preload]
 # target script ran
 ```
-Hii ndiyo technique inayotumiwa vibaya kwenye cloud, kwa mfano kuingiza `NODE_OPTIONS` kwenye configuration ya AWS Lambda function (`lambda:UpdateFunctionConfiguration`, hakuna `iam:PassRole` inayohitajika) ili kuendesha code kama execution role.
+
+Hii ndiyo mbinu iliyotumiwa vibaya kwenye wingu, kwa mfano, kwa kuingiza `NODE_OPTIONS` kwenye usanidi wa kitendaji cha AWS Lambda (`lambda:UpdateFunctionConfiguration`, hakuna haja ya `iam:PassRole`) ili kuendesha msimbo kwa jukumu la utekelezaji.
 
 > [!TIP]
-> `NODE_OPTIONS` **haiwezi kuendesha code moja kwa moja**: flags kama `--eval`/`-e`, `-p`, au script path zinakataliwa waziwazi (`node: --eval is not allowed in NODE_OPTIONS`). Tumia `--require`/`--import` kuelekeza kwenye code badala yake.
+> `NODE_OPTIONS` **haiwezi** kuendesha msimbo moja kwa moja: alama kama `--eval`/`-e`, `-p`, au njia ya hati hukataliwa waziwazi (`node: --eval is not allowed in NODE_OPTIONS`). Badala yake, tumia `--require`/`--import` kuelekeza kwenye msimbo.
 
-## `NODE_OPTIONS` — custom loaders / startup flags nyingine
+## <span class="translation-source-anchor" id="node_options--custom-loaders--other-startup-flags"></span>`NODE_OPTIONS` — vipakiaji maalum / alama nyingine za uanzishaji
 
-`NODE_OPTIONS` pia inaheshimu startup flags nyingine zinazoathiri startup ambazo side effect yake ni kuendesha attacker code, kwa mfano ESM loader hook:
+`NODE_OPTIONS` pia huzingatia alama nyingine zinazoathiri uanzishaji, ambazo athari zake ni kuendesha msimbo wa mshambulizi, kwa mfano ndoano ya kipakiaji cha ESM:
+
 ```bash
 # Node >= 20.6 (loader hooks run in a separate thread)
 NODE_OPTIONS="--import ./hooks.mjs" node app.mjs
 # Older Node
 NODE_OPTIONS="--experimental-loader ./hooks.mjs" node app.mjs
 ```
-Launcher yoyote yenye msingi wa Node inayozindua `node` child kwa kawaida **husambaza `NODE_OPTIONS`**, hivyo kuiingiza mara moja kunaweza kuathiri toolchain nzima (`npm run …`, `npx`, build tools, test runners, language servers).
+
+Kizindua chochote kinachotumia Node na kinachozindua mchakato-tanzu wa `node` kwa kawaida **hurithisha `NODE_OPTIONS`**, kwa hiyo kuiingiza mara moja kunaweza kuathiri msururu mzima wa zana (`npm run …`, `npx`, zana za ujenzi, viendeshaji vya majaribio, seva za lugha).
 
 ## `NODE_REPL_EXTERNAL_MODULE`
 
-Node inapoanzisha **interactive REPL**, hupakia module iliyoainishwa na `NODE_REPL_EXTERNAL_MODULE`, na kutekeleza top-level code yake. Hii ni muhimu wakati mwathiriwa anapoanzisha interactive `node`/`node -i` shell (dev tooling, maintenance consoles).<sup>[[3]](#references)</sup>
+Node inapoanzisha **REPL shirikishi** , hupakia moduli iliyotajwa na `NODE_REPL_EXTERNAL_MODULE` na kutekeleza msimbo wake wa kiwango cha juu. Hii ni muhimu mwathiriwa anapozindua ganda shirikishi la `node`/`node -i` (zana za uendelezaji, koni za matengenezo).<sup>[[3]](#references)</sup>
+
 ```bash
 echo "require('fs').writeFileSync('/tmp/node-repl-executed','x'); module.exports={};" > /tmp/replmod.js
 printf '.exit\n' | NODE_REPL_EXTERNAL_MODULE=/tmp/replmod.js node -i
 ls -la /tmp/node-repl-executed
 ```
+
 > [!WARNING]
-> `NODE_REPL_EXTERNAL_MODULE` hupuuzwa kimakusudi wakati ulinzi wa [`kDisableNodeOptionsEnv`](https://nodejs.org/api/cli.html) unatumiwa kuanzisha child, lakini REPL ya interactive iliyoanzishwa moja kwa moja huiheshimu.
+> `NODE_REPL_EXTERNAL_MODULE` hupuuziwa kimakusudi **inapotumiwa** ulinzi wa [`kDisableNodeOptionsEnv`](https://nodejs.org/api/cli.html) kuzindua mchakato-tanzu, lakini REPL shirikishi inayozinduliwa moja kwa moja huzingatia kigezo hicho.
 
 ## Electron (`ELECTRON_RUN_AS_NODE`)
 
-Applications za Electron huonyesha tena Node runtime kamili zinapoanzishwa kwa **`ELECTRON_RUN_AS_NODE=1`**, wakati huo vectors zote za `NODE_OPTIONS` zilizo hapo juu hutumika kwenye Electron binary (ambayo mara nyingi huwa signed/entitled). Tazama:
+Programu za Electron hufichua tena runtime kamili ya Node zinapozinduliwa na **`ELECTRON_RUN_AS_NODE=1`**; wakati huo, njia zote za `NODE_OPTIONS` zilizo hapo juu hutumika kwa binary ya Electron (ambayo mara nyingi imesainiwa/imepewa ruhusa maalum). Tazama:
 
 {{#ref}}
 macos-electron-applications-injection.md
 {{#endref}}
 
-## Runtimes nyingine za JS
+## <span class="translation-source-anchor" id="other-js-runtimes"></span>Runtime nyingine za JS
 
-- **Bun** husoma `NODE_OPTIONS` kwa ajili ya compatibility na inasaidia `--preload` yake yenyewe (inayoweza kusanidiwa kupitia `bunfig.toml`).
-- **Deno** haiheshimu `NODE_OPTIONS`; inahitaji flags za moja kwa moja (`--import`, `--preload`) badala yake, kwa hiyo haiathiriwi na `NODE_OPTIONS` iliyorithiwa.
+- **Bun** husoma `NODE_OPTIONS` kwa ajili ya uoanifu na hutumia `--preload` yake yenyewe (inayoweza kusanidiwa kupitia `bunfig.toml`).
+- **Deno** haizingatii `NODE_OPTIONS`; badala yake huhitaji alama zilizo wazi (`--import`, `--preload`), kwa hiyo haiathiriwi na `NODE_OPTIONS` iliyorithiwa.
 
-Thibitisha kila mara runtime na version halisi, kwa kuwa flags zinazokubalika hubadilika kati ya releases.
+Thibitisha kila mara runtime na toleo halisi, kwa kuwa bendera zinazokubaliwa hubadilika kati ya matoleo.
 
-## Kuimarisha usalama
+## <span class="translation-source-anchor" id="hardening"></span>Kuimarisha usalama
 
-- Ondoa `NODE_OPTIONS`, `NODE_REPL_EXTERNAL_MODULE` na `ELECTRON_RUN_AS_NODE` kwenye environment kabla ya kuanzisha Node kutoka context yenye privileges zaidi; anzisha children kwa environment iliyosafishwa.
-- Chukulia uwezo wa kuweka environment ya target (config injection, `launchd`/`launchctl setenv`, plist/`EnvironmentVariables`, CI variables, Lambda/container config) kuwa sawa na code execution katika Node process yoyote inayoianzisha.
-- Fuatilia process exec kwa variables hizi kwa njia ileile ambayo [Shield](https://github.com/theevilbit/Shield) hutoa alerts kuhusu `ELECTRON_RUN_AS_NODE` na dyld injection variables.
+- Ondoa `NODE_OPTIONS`, `NODE_REPL_EXTERNAL_MODULE` na `ELECTRON_RUN_AS_NODE` kwenye mazingira kabla ya kuwasha Node kutoka kwenye muktadha wenye haki za juu zaidi; anzisha michakato ya watoto kwa kutumia mazingira yaliyosafishwa.
+- Chukulia uwezo wa kuweka mazingira ya lengo (uingizaji wa usanidi, `launchd`/`launchctl setenv`, plist/`EnvironmentVariables`, vigeu vya CI, usanidi wa Lambda/container) kuwa sawa na utekelezaji wa msimbo katika mchakato wowote wa Node unaouzindua.
+- Fuatilia utekelezaji wa michakato kwa vigeu hivi kwa namna ileile ambayo [Shield](https://github.com/theevilbit/Shield) hutoa arifa kuhusu `ELECTRON_RUN_AS_NODE` na vigeu vya uingizaji vya dyld.
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Hati za Node.js CLI — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
-- [2] [Node.js ESM — `--import` na `data:` URLs](https://nodejs.org/api/esm.html#data-imports)
-- [3] [Node.js REPL — `NODE_REPL_EXTERNAL_MODULE`](https://nodejs.org/api/repl.html#environment-variable-options)
+- [1] [Nyaraka za CLI ya Node.js — `NODE_OPTIONS`, `--require`, `--import`](https://nodejs.org/api/cli.html#node_optionsoptions)
+- [2] [Node.js ESM — `--import` na URL za `data:`](https://nodejs.org/api/esm.html#data-imports)
+- [3] [REPL ya Node.js — `NODE_REPL_EXTERNAL_MODULE`](https://nodejs.org/api/repl.html#environment-variable-options)
 
 {{#include ../../../banners/hacktricks-training.md}}

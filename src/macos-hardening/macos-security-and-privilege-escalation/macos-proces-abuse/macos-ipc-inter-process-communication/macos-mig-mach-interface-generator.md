@@ -1,31 +1,31 @@
-# macOS MIG - Mach Interface Generator
+# <span class="translation-source-anchor" id="macos-mig---mach-interface-generator"></span>macOS MIG - Jenereta ya Kiolesura cha Mach
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Taarifa za Msingi
+## <span class="translation-source-anchor" id="basic-information"></span>Taarifa za Msingi
 
-MIG iliundwa ili **kurahisisha uundaji wa msimbo wa Mach IPC**. Kimsingi **hutengeneza msimbo unaohitajika** ili server na client ziwasiliane kulingana na ufafanuzi fulani. Hata kama msimbo unaozalishwa si mzuri, msanidi atahitaji tu kuuleta kwenye programu yake, na msimbo wake utakuwa rahisi zaidi kuliko hapo awali.<sup>[[1]](#references)</sup>
+MIG iliundwa ili **kurahisisha mchakato wa kuunda msimbo wa Mach IPC** . Kimsingi **huzalisha msimbo unaohitajika** ili seva na mteja wawasiliane kwa kutumia ufafanuzi fulani. Hata kama msimbo unaozalishwa si mzuri, msanidi atahitaji tu kuuleta na msimbo wake utakuwa rahisi zaidi kuliko awali.<sup>[[1]](#references)</sup>
 
-Ufafanuzi hubainishwa katika Interface Definition Language (IDL) kwa kutumia kiendelezi cha `.defs`.
+Ufafanuzi hubainishwa katika Lugha ya Ufafanuzi wa Kiolesura (IDL) kwa kutumia kiendelezi cha `.defs`.
 
 Ufafanuzi huu una sehemu 5:
 
-- **Tamko la subsystem**: Neno kuu subsystem hutumiwa kubainisha **jina** na **id**. Pia inawezekana kuiweka alama ya **`KernelServer`** ikiwa server inapaswa kufanya kazi ndani ya kernel.<sup>[[4]](#references)</sup>
-- **Ujumuishaji na uingizaji**: MIG hutumia C-prepocessor, kwa hivyo inaweza kutumia imports. Zaidi ya hayo, inawezekana kutumia `uimport` na `simport` kwa msimbo unaozalishwa wa user au server.
-- **Matamko ya aina**: Inawezekana kufafanua aina za data, ingawa kwa kawaida huleta `mach_types.defs` na `std_types.defs`. Kwa aina maalum, sintaksia fulani inaweza kutumika:
-  - \[i`n/out]tran`: Kazi inayohitaji kutafsiriwa kutoka kwa ujumbe unaoingia au kwa ujumbe unaotoka
+- **Tamko la mfumo mdogo**: Neno kuu subsystem hutumika kuonyesha **jina** na **kitambulisho**. Pia inawezekana kuuweka alama ya **`KernelServer`** ikiwa seva inapaswa kuendeshwa kwenye kernel.<sup>[[4]](#references)</sup>
+- **Ujumuishaji na uingizaji**: MIG hutumia kichakataji cha awali cha C, kwa hiyo inaweza kutumia uingizaji. Zaidi ya hayo, inawezekana kutumia `uimport` na `simport` kwa msimbo unaozalishwa wa mtumiaji au seva.
+- **Tamko la aina**: Inawezekana kufafanua aina za data, ingawa kwa kawaida itaingiza `mach_types.defs` na `std_types.defs`. Kwa aina maalum, sintaksia fulani inaweza kutumika:
+  - \[i`n/out]tran`: Chaguo za kukokotoa zinazohitajika kutafsiri ujumbe unaoingia au ujumbe unaotoka
   - `c[user/server]type`: Ulinganishaji na aina nyingine ya C.
-  - `destructor`: Ita kazi hii aina inapoachiliwa.
-- **Operesheni**: Hizi ni fafanuzi za mbinu za RPC. Kuna aina 5 tofauti:
+  - `destructor`: Ita chaguo hili la kukokotoa aina inapoachiliwa.
+- **Uendeshaji**: Haya ni maelezo ya mbinu za RPC. Kuna aina 5 tofauti:
   - `routine`: Hutarajia jibu
-  - `simpleroutine`: Hatarajii jibu
+  - `simpleroutine`: Haitarajii jibu
   - `procedure`: Hutarajia jibu
-  - `simpleprocedure`: Hatarajii jibu
+  - `simpleprocedure`: Haitarajii jibu
   - `function`: Hutarajia jibu
 
-### Mfano
+### <span class="translation-source-anchor" id="example"></span>Mfano
 
-Unda faili ya ufafanuzi, katika mfano huu ikiwa na function rahisi sana:
+Unda faili ya ufafanuzi, katika hali hii ikiwa na chaguo rahisi sana la kukokotoa:
 
 ```cpp:myipc.defs
 subsystem myipc 500; // Arbitrary name and id
@@ -42,21 +42,21 @@ simpleroutine Subtract(
     n2          :  uint32_t);
 ```
 
-Kumbuka kwamba **argument ya kwanza ni port ya kufungia (bind)** na MIG **itashughulikia reply port kiotomatiki** (isipokuwa uitie `mig_get_reply_port()` kwenye client code). Zaidi ya hayo, **ID za operations** zitakuwa **za mfululizo**, kuanzia na subsystem ID iliyoonyeshwa (kwa hivyo operation ikiondolewa kwa kuwa imepitwa na wakati, inafutwa na `skip` hutumika ili ID yake iendelee kutumika).
+Kumbuka kuwa **hoja ya kwanza ni kituo cha kuunganisha** na MIG **itashughulikia kiotomatiki kituo cha majibu** (isipokuwa ukiita `mig_get_reply_port()` kwenye msimbo wa mteja). Zaidi ya hayo, **vitambulisho vya uendeshaji** vitakuwa **mfululizo** kuanzia kwenye kitambulisho kilichoonyeshwa cha mfumo mdogo (kwa hiyo ikiwa uendeshaji umepitwa na wakati, hufutwa na `skip` hutumika kuendelea kutumia kitambulisho chake).
 
-Sasa tumia MIG kutengeneza server na client code zitakazoweza kuwasiliana ili kuita function ya Subtract:
+Sasa tumia MIG kuzalisha msimbo wa seva na mteja utakaoweza kuwasiliana ili kuita kitendakazi cha Subtract:
 
 ```bash
 mig -header myipcUser.h -sheader myipcServer.h myipc.defs
 ```
 
-Faili kadhaa mpya zitaundwa kwenye saraka ya sasa.
+Faili kadhaa mpya zitaundwa katika saraka ya sasa.
 
 > [!TIP]
 > Unaweza kupata mfano changamano zaidi kwenye mfumo wako kwa kutumia: `mdfind mach_port.defs`\
-> Na unaweza kuikompaili kutoka kwenye folda ileile ilipo faili kwa kutumia: `mig -DLIBSYSCALL_INTERFACE mach_ports.defs`<sup>[[2]](#references)</sup>
+> Na unaweza kuikompili kutoka folda ileile iliyo na faili kwa kutumia: `mig -DLIBSYSCALL_INTERFACE mach_ports.defs`<sup>[[2]](#references)</sup>
 
-Kwenye faili **`myipcServer.c`** na **`myipcServer.h`** unaweza kupata tamko na ufafanuzi wa struct **`SERVERPREFmyipc_subsystem`**, ambayo kimsingi hufafanua kazi ya kuita kulingana na ID ya ujumbe uliopokelewa (tulionyesha nambari ya kuanzia ya 500):
+Katika faili **`myipcServer.c`** na **`myipcServer.h`** unaweza kupata tangazo na ufafanuzi wa muundo **`SERVERPREFmyipc_subsystem`**, ambao kimsingi hufafanua kitendakazi cha kuitwa kulingana na kitambulisho cha ujumbe uliopokelewa (tulionyesha nambari ya kuanzia kuwa 500):
 
 {{#tabs}}
 {{#tab name="myipcServer.c"}}
@@ -97,7 +97,7 @@ extern const struct SERVERPREFmyipc_subsystem {
 {{#endtab}}
 {{#endtabs}}
 
-Kulingana na struct iliyotangulia, function **`myipc_server_routine`** itapata **message ID** na kurudisha function sahihi ya kuitisha:
+Kwa kuzingatia muundo uliotangulia, kitendakazi **`myipc_server_routine`** kitapokea **kitambulisho cha ujumbe** na kurudisha kitendakazi sahihi cha kuitwa:
 
 ```c
 mig_external mig_routine_t myipc_server_routine
@@ -114,11 +114,11 @@ mig_external mig_routine_t myipc_server_routine
 }
 ```
 
-Katika mfano huu tumefafanua chaguo za kukokotoa 1 pekee kwenye definitions, lakini kama tungekuwa tumefafanua chaguo za kukokotoa zaidi, zingekuwa ndani ya array ya **`SERVERPREFmyipc_subsystem`**, na la kwanza lingepewa ID **500**, la pili ID **501**...
+Katika mfano huu tumefafanua kitendakazi 1 pekee katika ufafanuzi, lakini kama tungefafanua vitendakazi zaidi, vingekuwa ndani ya safu ya **`SERVERPREFmyipc_subsystem`** , na cha kwanza kingepewa kitambulisho **500**, cha pili kitambulisho **501**...
 
-Ikiwa chaguo la kukokotoa lilitarajiwa kutuma **reply**, chaguo la kukokotoa `mig_internal kern_return_t __MIG_check__Reply__<name>` pia lingekuwepo.
+Ikiwa kitendakazi kilitarajiwa kutuma **jibu** , kitendakazi `mig_internal kern_return_t __MIG_check__Reply__<name>` nacho kingekuwepo.
 
-Kwa kweli, inawezekana kutambua uhusiano huu katika struct **`subsystem_to_name_map_myipc`** kutoka **`myipcServer.h`** (**`subsystem*to_name_map*\***` katika faili nyingine):
+Kwa kweli, inawezekana kutambua uhusiano huu katika muundo **`subsystem_to_name_map_myipc`** kutoka **`myipcServer.h`** (**`subsystem*to_name_map*\***`** katika faili nyingine):
 
 ```c
 #ifndef subsystem_to_name_map_myipc
@@ -127,7 +127,7 @@ Kwa kweli, inawezekana kutambua uhusiano huu katika struct **`subsystem_to_name_
 #endif
 ```
 
-Hatimaye, kipengele kingine muhimu kinachofanya server ifanye kazi ni **`myipc_server`**, ambacho ndicho kitakachofanya **call function** inayohusiana na id iliyopokewa:<sup>[[3]](#references)</sup>
+Hatimaye, kitendakazi kingine muhimu cha kufanya seva ifanye kazi ni **`myipc_server`**, ambacho ndicho kitakachokuwa **kinaita kitendakazi** kinachohusiana na kitambulisho kilichopokelewa:<sup>[[3]](#references)</sup>
 
 <pre class="language-c"><code class="lang-c">mig_external boolean_t myipc_server
 	(mach_msg_header_t *InHeadP, mach_msg_header_t *OutHeadP)
@@ -161,9 +161,9 @@ Hatimaye, kipengele kingine muhimu kinachofanya server ifanye kazi ni **`myipc_s
 }
 </code></pre>
 
-Angalia mistari iliyoangaziwa hapo juu inayofikia kipengele kinachopaswa kuitwa kulingana na ID.
+Kagua mistari iliyoangaziwa hapo awali inayofikia kitendakazi cha kuitwa kwa kutumia kitambulisho.
 
-Ifuatayo ni msimbo wa kuunda **server** na **client** rahisi, ambapo client inaweza kuita functions za Subtract kutoka kwa server:
+Ifuatayo ni msimbo wa kuunda **seva** na **mteja** rahisi ambapo mteja anaweza kuita kitendakazi cha Subtract kutoka kwenye seva:
 
 {{#tabs}}
 {{#tab name="myipc_server.c"}}
@@ -231,37 +231,37 @@ int main() {
 {{#endtab}}
 {{#endtabs}}
 
-### The NDR_record
+### <span class="translation-source-anchor" id="the-ndr_record"></span>NDR_record
 
-NDR_record inasafirishwa na `libsystem_kernel.dylib`, na ni struct inayowezesha MIG **kubadilisha data ili isitegemee mfumo** inayotumika, kwa kuwa MIG ilikusudiwa kutumiwa kati ya mifumo tofauti (na si kwenye mashine moja tu).
+NDR_record inatolewa na `libsystem_kernel.dylib`, na ni muundo unaoiruhusu MIG **kubadilisha data ili isiathiriwe na mfumo** inayotumika, kwa kuwa MIG ilibuniwa kutumiwa kati ya mifumo tofauti (na si kwenye mashine moja pekee).
 
-Hili linavutia kwa sababu `_NDR_record` ikipatikana kwenye binary kama dependency (`jtool2 -S <binary> | grep NDR` au `nm`), inamaanisha kuwa binary hiyo ni MIG client au Server.
+Hili linavutia kwa sababu ikiwa `_NDR_record` inapatikana katika faili jozi kama utegemezi (`jtool2 -S <binary> | grep NDR` au `nm`), inamaanisha kuwa faili hiyo jozi ni mteja au seva ya MIG.
 
-Zaidi ya hayo, **MIG servers** zina jedwali la dispatch katika `__DATA.__const` (au katika `__CONST.__constdata` kwenye kernel ya macOS na `__DATA_CONST.__const` kwenye kernel za \*OS nyingine). Hili linaweza kutupwa kwa kutumia **`jtool2`**.
+Zaidi ya hayo, **seva za MIG** zina jedwali la usambazaji katika `__DATA.__const` (au katika `__CONST.__constdata` kwenye kiini cha macOS na `__DATA_CONST.__const` katika viini vingine vya \*OS). Jedwali hili linaweza kutupwa kwa kutumia **`jtool2`**.
 
-Na **MIG clients** zitatumia `__NDR_record` kutuma ujumbe kwa seva kupitia `__mach_msg`.
+Na **mteja wa MIG** atatumia `__NDR_record` kutuma ujumbe kwa seva kupitia `__mach_msg`.
 
-## Uchambuzi wa Binary
+## <span class="translation-source-anchor" id="binary-analysis"></span>Uchambuzi wa Faili Jozi
 
 ### jtool
 
-Kwa kuwa binary nyingi sasa hutumia MIG kufichua mach ports, ni muhimu kujua **jinsi ya kutambua kama MIG ilitumika** na **functions zinazotekelezwa na MIG** kwa kila message ID.
+Kwa kuwa faili nyingi jozi sasa hutumia MIG kufichua milango ya mach, inafaa kujua jinsi ya **kutambua matumizi ya MIG** na **vitendakazi ambavyo MIG hutekeleza** kwa kila kitambulisho cha ujumbe.
 
-[**jtool2 / disarm**](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#disarm-old-jtool2) inaweza kuchanganua maelezo ya MIG kutoka kwenye Mach-O binary, ikionyesha message ID na kutambua function ya kutekelezwa:
+[**jtool2 / disarm**](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#disarm-old-jtool2) inaweza kuchanganua maelezo ya MIG kutoka kwenye faili jozi ya Mach-O, ikionyesha kitambulisho cha ujumbe na kutambua kitendakazi cha kutekelezwa:
 
 ```bash
 jtool2 -d __DATA.__const myipc_server | grep MIG
 ```
 
-Aidha, functions za MIG ni wrappers zinazozunguka function halisi inayoitwa. Kwa hiyo, kwa kupata disassembly na kutafuta `BL`, unaweza kuipata function halisi inayoitwa:
+Zaidi ya hayo, vitendakazi vya MIG ni vifungashio vinavyozunguka kitendakazi halisi kinachoitwa. Kwa hiyo, ukipata disasemblaji na kutafuta `BL`, unaweza kupata kitendakazi halisi kinachoitwa:
 
 ```bash
 jtool2 -d __DATA.__const myipc_server | grep BL
 ```
 
-### Assembly
+### <span class="translation-source-anchor" id="assembly"></span>Mkusanyiko
 
-Imetajwa awali kuwa kazi inayoshughulikia **kuita kazi sahihi kulingana na ID ya ujumbe uliopokelewa** ni `myipc_server`. Hata hivyo, kwa kawaida hutakuwa na alama za binary (majina ya kazi), kwa hiyo ni muhimu **kuangalia inavyoonekana baada ya decompilation**, kwa kuwa itafanana sana kila mara (msimbo wa kazi hii hautegemei kazi zinazofichuliwa):
+Ilielezwa awali kuwa kitendakazi kitakachoshughulikia **kuita kitendakazi sahihi kulingana na kitambulisho cha ujumbe kilichopokelewa** kilikuwa `myipc_server`. Hata hivyo, kwa kawaida hutakuwa na alama za faili jozi (majina ya vitendakazi), kwa hiyo inafaa **kuangalia jinsi inavyoonekana baada ya kuondoa mkusanyiko** , kwa kuwa itafanana sana kila wakati (msimbo wa kitendakazi hiki hautegemei vitendakazi vilivyofichuliwa):
 
 {{#tabs}}
 {{#tab name="myipc_server decompiled 1"}}
@@ -309,7 +309,7 @@ Imetajwa awali kuwa kazi inayoshughulikia **kuita kazi sahihi kulingana na ID ya
 {{#endtab}}
 
 {{#tab name="myipc_server decompiled 2"}}
-Hii ni kazi ileile baada ya decompilation katika toleo tofauti la bure la Hopper:
+Hii ni chaguo la kukokotoa lilelile lililofanyiwa dekompilishaji katika toleo tofauti la Hopper Free:
 
 <pre class="language-c"><code class="lang-c">int _myipc_server(int arg0, int arg1) {
     r31 = r31 - 0x40;
@@ -385,26 +385,26 @@ Hii ni kazi ileile baada ya decompilation katika toleo tofauti la bure la Hopper
 {{#endtab}}
 {{#endtabs}}
 
-Kwa kweli, ukienda kwenye kazi ya **`0x100004000`**, utapata array ya struct za **`routine_descriptor`**. Kipengele cha kwanza cha struct ni **anwani** ya mahali ambapo **kazi** imetekelezwa, na **struct ina ukubwa wa baiti 0x28**. Kwa hiyo, kila baada ya baiti 0x28 (kuanzia baiti 0), unaweza kupata baiti 8 ambazo zitakuwa **anwani ya kazi** itakayopigiwa simu:
+Kwa kweli, ukienda kwenye chaguo la kukokotoa **`0x100004000`** , utapata safu ya miundo ya **`routine_descriptor`** . Kipengee cha kwanza cha muundo huo ni **anwani** ambapo **chaguo la kukokotoa** limetekelezwa, na **muundo huo una ukubwa wa baiti 0x28**, kwa hiyo kila baada ya baiti 0x28 (kuanzia baiti ya 0) unaweza kupata baiti 8, ambazo zitakuwa **anwani ya chaguo la kukokotoa** litakaloitwa:
 
 <figure><img src="../../../../images/image (35).png" alt=""><figcaption></figcaption></figure>
 
 <figure><img src="../../../../images/image (36).png" alt=""><figcaption></figcaption></figure>
 
-Data hii inaweza kutolewa [**kwa kutumia script hii ya Hopper**](https://github.com/knightsc/hopper/blob/master/scripts/MIG%20Detect.py).
+Data hii inaweza kutolewa [**kwa kutumia hati hii ya Hopper**](https://github.com/knightsc/hopper/blob/master/scripts/MIG%20Detect.py).
 
-Kwa mtiririko wa kazi unaozalisha na kufuzz mfululizo wa ujumbe wa MIG wenye hali, angalia [Stateful Mach IPC fuzzing](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#stateful-mach-ipc-fuzzing).
+Kwa mtiririko wa kazi unaoanzisha hali na kufanyia fuzzing mfuatano wa ujumbe wa MIG wenye hali, tazama [Ujaribishaji wa fuzzing wa Mach IPC wenye hali](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#stateful-mach-ipc-fuzzing).
 
-### Utatuzi
+### <span class="translation-source-anchor" id="debug"></span>Utatuzi wa hitilafu
 
-Msimbo unaozalishwa na MIG pia huita `kernel_debug` ili kuunda logi kuhusu shughuli wakati wa kuingia na kutoka. Unaweza kuzikagua kwa kutumia **`trace`** au **`kdv`**: `kdv all | grep MIG`
+Msimbo unaozalishwa na MIG pia huita `kernel_debug` ili kutoa kumbukumbu kuhusu shughuli wakati wa kuingia na kutoka. Inawezekana kuzichunguza kwa kutumia **`trace`** au **`kdv`**: `kdv all | grep MIG`
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [bootstrap_cmds — `migcom.tproj` (compiler yenyewe ya MIG)](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
-- [2] [XNU — `osfmk/mach/mach_port.defs` (mfano wa ufafanuzi wa subsystem ya MIG)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)
-- [3] [XNU — `osfmk/mach/message.h` (mpangilio wa kichwa cha ujumbe wa Mach)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/message.h)
-- [4] [XNU — `osfmk/mach/task.defs` (ufafanuzi wa subsystem ya MIG ya task)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task.defs)
+- [1] [bootstrap_cmds — `migcom.tproj` (mkusanyaji wa MIG wenyewe)](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
+- [2] [XNU — `osfmk/mach/mach_port.defs` (mfano wa ufafanuzi wa mfumo mdogo wa MIG)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)
+- [3] [XNU — `osfmk/mach/message.h` (muundo wa kichwa cha ujumbe wa Mach)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/message.h)
+- [4] [XNU — `osfmk/mach/task.defs` (ufafanuzi wa MIG wa mfumo mdogo wa task)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task.defs)
 {{#include ../../../../banners/hacktricks-training.md}}
