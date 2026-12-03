@@ -1,10 +1,10 @@
-# Infrastructure offensive et évasion de l’attribution
+# <span class="translation-source-anchor" id="offensive-infrastructure-and-attribution-evasion"></span>Infrastructure offensive et évasion de l’attribution
 
 {{#include ../banners/hacktricks-training.md}}
 
-Un opérateur obtient rarement un anonymat significatif en utilisant un seul proxy. Les campagnes réelles construisent un **graphe de séparation** : l’opérateur accède à un nœud d’accès, des nœuds de transit dissimulent ce nœud au nœud de sortie, des redirectors protègent le véritable C2, et des noms éphémères pointent vers le périmètre public.
+Un opérateur obtient rarement un anonymat significatif avec un seul proxy. Les véritables campagnes construisent un **graphe de séparation** : l’opérateur atteint un nœud d’accès, des nœuds de transit dissimulent ce nœud à la sortie, des redirections protègent le véritable C2 et des noms jetables pointent vers le point d’accès public.
 
-Consultez le [catalogue des techniques d’accès anonyme à Internet](anonymous-internet-access-techniques.md) pour une vue normalisée des avantages et inconvénients, du déploiement et de la détection de chaque méthode. Cette page approfondit la composition d’infrastructures adverses.
+Consultez le [catalogue des techniques d’accès anonyme à Internet](anonymous-internet-access-techniques.md) pour une vue normalisée des avantages, des inconvénients, du déploiement et de la détection de chaque parcours. Cette page approfondit la composition des infrastructures adverses.
 
 ```text
 operator -> access relay -> traversal mesh -> exit/redirector -> target
@@ -12,59 +12,59 @@ operator -> access relay -> traversal mesh -> exit/redirector -> target
           account/provider   relay operator   target telemetry
 ```
 
-La dernière adresse vue par une cible constitue donc la preuve d’un chemin, et non la preuve de l’identité de la personne qui contrôlait le clavier. MITRE associe les principaux composants à Acquire Infrastructure (T1583), Compromise Infrastructure (T1584), Proxy (T1090), Dynamic Resolution (T1568) et Web Service (T1102).<sup>[[1]](#references)</sup>
+La dernière adresse observée par une cible constitue donc une preuve du parcours suivi, et non la preuve de l’identité de la personne aux commandes. MITRE associe les principaux composants aux techniques Acquire Infrastructure (T1583), Compromise Infrastructure (T1584), Proxy (T1090), Dynamic Resolution (T1568) et Web Service (T1102).<sup>[[1]](#references)</sup>
 
-## Classes d’infrastructure
+## <span class="translation-source-anchor" id="infrastructure-classes"></span>Catégories d’infrastructure
 
-| Classe | Pourquoi un acteur l’utilise | Exposition durable | Meilleur pivot pour les défenseurs |
+| Catégorie | Pourquoi un acteur l’utilise | Exposition durable | Meilleur pivot pour les défenseurs |
 |---|---|---|---|
-| VPS/cloud loué | Rapide, prévisible, routable et facile à reconstruire | Historique du locataire, de la facturation, de la console, des connexions sources et des images | Événements du compte/plan de contrôle et empreinte récurrente du serveur |
-| VPN commercial/Tor | Grand ensemble d’adresses de sortie partagées ; aucune administration serveur | Visibilité du fournisseur/de l’opérateur et corrélation temporelle de bout en bout | Comportement de destination, preuves sur les endpoints et corrélation des flux |
-| Proxy résidentiel/mobile | ASN grand public et plausibilité géographique | Dossiers du courtier/client ; comportement de proxyware ou d’hôte infecté | Déplacements impossibles, protocoles proxy et rotation des adresses par session |
-| Serveur/routeur/IoT compromis | Tire parti de la réputation et de la juridiction de la victime | Implant, flux de gestion et contrôleur amont récurrent | Télémétrie de l’appareil et topologie ORB, pas une seule IP de sortie |
-| CDN/redirector | Sépare l’edge public du C2 back-end | Grammaire TLS/HTTP, certificat, routage et artefacts de compte cloud | Corrélation edge-origine et regroupement par forme des requêtes |
-| Service web légitime | Se fond dans le trafic autorisé vers GitHub/cloud/réseaux sociaux | Jeton API, identifiants de locataire/objet et lignée inhabituelle des processus | Processus sur l’endpoint et sémantique du service/de l’API |
-| Chemin physique/cellulaire/satellite | Modifie l’origine physique apparente | Données RF, opérateur, abonné, appareil et localisation | Combinaison des preuves radio/physiques et réseau |
+| VPS/cloud loué | Rapide, prévisible, accessible par routage, facile à recréer | Historique des locataires, de la facturation, de la console, des connexions sources et des images | Événements de compte et du plan de contrôle, empreinte serveur récurrente |
+| VPN commercial/Tor | Grand ensemble partagé de sorties ; aucune administration de serveur | Visibilité du fournisseur/des nœuds de garde et chronologie de bout en bout | Comportement de destination, éléments de preuve sur les terminaux et corrélation des flux |
+| Proxy résidentiel/mobile | ASN grand public et plausibilité géographique | Dossiers des courtiers et des clients ; comportement des logiciels proxy ou des hôtes infectés | Déplacements impossibles, protocoles proxy et rotation des adresses par session |
+| Serveur/routeur/objet connecté compromis | Emprunte la réputation et la juridiction de la victime | Implant, flux de gestion et contrôleur amont récurrent | la télémétrie des appareils et la topologie ORB, et non une seule IP de sortie |
+| CDN/redirector | Sépare la périphérie publique du C2 dorsal | syntaxe TLS/HTTP, certificat, routage et artefacts de comptes cloud | corrélation entre la périphérie et l’origine, et regroupement par forme des requêtes |
+| Service Web légitime | Se fond dans le trafic autorisé de GitHub, du cloud et des réseaux sociaux | jeton d’API, identifiants de locataire/d’objet et lignage inhabituel des processus | processus du terminal et sémantique du service/de l’API |
+| Trajet physique/cellulaire/satellite | Modifie l’origine physique apparente | données RF, de l’opérateur, de l’abonné, de l’appareil et de localisation | éléments de preuve radio/physiques et réseau combinés |
 
-## Réseaux opérationnels de boîtiers relais
+## <span class="translation-source-anchor" id="operational-relay-box-networks"></span>Réseaux de boîtiers relais opérationnels
 
-Un **réseau ORB** est une flotte de proxy gérée, utilisée comme service intermédiaire. Mandiant les répartit en réseaux provisionnés de serveurs loués, réseaux non provisionnés de routeurs/IoT compromis et réseaux hybrides. Une topologie mature comporte quatre rôles logiques :<sup>[[2]](#references)</sup>
+Un **réseau ORB** est une flotte de proxys gérée, utilisée comme service intermédiaire. Mandiant les répartit en réseaux provisionnés, composés de serveurs loués, en réseaux non provisionnés, composés de routeurs/objets connectés compromis, et en réseaux hybrides. Une topologie mature comporte quatre rôles logiques :<sup>[[2]](#references)</sup>
 
 1. **Serveur d’administration (ACOS) :** gère l’inventaire, les identifiants, l’état de santé et les règles de routage.
-2. **Nœud d’accès/relais :** authentifie les clients ou les opérateurs ; c’est le point d’entrée stable vers un maillage changeant.
+2. **Nœud d’accès/de relais :** authentifie les clients ou les opérateurs ; il constitue le point d’entrée stable vers un maillage en évolution.
 3. **Nœuds de transit :** un ou plusieurs systèmes loués ou compromis relaient des connexions opaques.
 4. **Nœud de sortie/de staging :** présente l’adresse source finale aux cibles de reconnaissance, d’exploitation ou de C2.
 
-Le maillage peut choisir les sorties selon le pays, l’ASN, la latence ou la disponibilité, et faire tourner les nœuds défaillants. Plusieurs groupes de menace peuvent louer le même réseau. Mandiant a observé qu’une adresse IPv4 restait associée à certains ORB pendant seulement 31 jours ; il recommande donc de traiter le **réseau comme une entité évolutive semblable à un acteur**, plutôt que de bloquer une liste obsolète d’IP.<sup>[[2]](#references)</sup>
+Le maillage peut choisir les sorties en fonction du pays, de l’ASN, de la latence ou de la disponibilité, et remplacer les nœuds défaillants. Plusieurs groupes de menaces peuvent louer le même réseau. Mandiant a observé qu’une adresse IPv4 restait associée à certains ORB pendant seulement 31 jours ; l’entreprise recommande donc de considérer le **réseau comme une entité évolutive semblable à un acteur**, plutôt que de bloquer une liste obsolète d’adresses IP.<sup>[[2]](#references)</sup>
 
-### Ce que cela apporte — et ce que cela leak
+### <span class="translation-source-anchor" id="what-this-buysand-what-it-leaks"></span>Ce que cela apporte — et ce que cela révèle
 
-- La cible voit une sortie qui peut être géographiquement proche et apparemment résidentielle.
-- La sortie voit la cible et le saut précédent, pas nécessairement l’opérateur.
-- Le service d’accès voit le client et la demande de routage. Un maillage géré indépendamment peut séparer le client des sorties, mais crée un registre puissant chez le tiers.
-- La répétition des ports, l’ordre des handshakes, les bannières serveur, les certificats, les périodes de disponibilité et les relations entre contrôleurs peuvent révéler la flotte même si les IP tournent.
-- Un routeur compromis manque souvent de télémétrie d’endpoint, mais son FAI dispose toujours des données d’abonné et de flux ; une saisie révèle les artefacts de l’implant/de configuration.
+- La cible voit une sortie qui peut être géographiquement proche et sembler être une adresse résidentielle.
+- La sortie voit la cible et le saut précédent, mais pas nécessairement l’opérateur.
+- Le service d’accès voit le client et la demande de routage. Un maillage géré indépendamment peut séparer le client des points de sortie, mais il crée une trace importante chez un tiers.
+- La répétition des ports, l’ordre de la négociation, les bannières des serveurs, les certificats, les plages de disponibilité et les relations avec le contrôleur peuvent révéler l’ensemble du réseau, même lorsque les adresses IP changent.
+- Un routeur compromis ne dispose souvent pas de télémétrie sur les terminaux, mais son FAI possède toujours les données d’abonné et de flux ; une saisie révèle les artefacts de l’implant et de sa configuration.
 
 {% hint style="info" %}
-Pour un exercice autorisé, reproduisez la topologie avec des VM ou des routeurs appartenant à l’organisation et conservez la carte d’attribution du contrôleur. Ne recrutez pas de proxies ouverts ni d’appareils tiers. Le [guide du lab](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain) crée la même structure de sauts visible par les défenseurs sans prendre un intermédiaire pour cible.
+Dans le cadre d’un exercice autorisé, reproduisez la topologie avec des machines virtuelles ou des routeurs appartenant à l’organisation et conservez la table d’attribution du contrôleur. Ne recrutez pas de proxys ouverts ni d’appareils tiers. Le [guide de laboratoire](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain) reproduit la même structure de sauts visible par les défenseurs sans faire de victimes parmi les intermédiaires.
 {% endhint %}
 
-## Réseaux de proxies résidentiels et mobiles
+## <span class="translation-source-anchor" id="residential-and-mobile-proxy-networks"></span>Réseaux de proxys résidentiels et mobiles
 
-Les services de proxy résidentiel attribuent aux sessions des adresses haut débit grand public ; les proxies mobiles sortent via des pools de NAT d’opérateurs. L’approvisionnement peut provenir d’appareils inscrits explicitement, de SDK/proxyware intégrés à des applications grand public, de revendeurs ou de malware. Ces origines ne sont pas équivalentes : l’absence de consentement éclairé transforme un service de confidentialité en infrastructure compromise.
+Les services de proxys résidentiels attribuent les sessions à des adresses de connexions haut débit grand public ; les proxys mobiles sortent par des pools de NAT d’opérateur. L’offre peut provenir d’appareils inscrits explicitement, de SDK ou de logiciels proxy intégrés à des applications grand public, de revendeurs ou de logiciels malveillants. Ces origines ne sont pas équivalentes : l’absence de consentement éclairé transforme un service de confidentialité en infrastructure compromise.
 
 Les modes de rotation influent sur la détection :
 
-- la **rotation par requête** entraîne des discontinuités rapides d’IP et d’ASN/de géographie, tandis que l’identité des couches supérieures reste stable ;
-- les **sessions persistantes** conservent une sortie pendant quelques minutes ou quelques heures, à la manière d’un abonné ordinaire ;
-- les **passerelles backconnect** exposent au client un seul endpoint de courtier et choisissent les sorties en interne ;
-- les **pools mobiles** placent de nombreux abonnés réels derrière un petit nombre d’adresses NAT d’opérateur, ce qui rend le blocage d’une IP coûteux.
+- **la rotation à chaque requête** entraîne des changements rapides d’adresse IP, d’ASN et de géographie, tandis que l’identité aux couches supérieures reste stable ;
+- **les sessions persistantes** conservent un point de sortie pendant quelques minutes ou quelques heures, à la manière d’un abonné ordinaire ;
+- **les passerelles de rebond** présentent au client un seul point de terminaison de courtier et choisissent les points de sortie en interne ;
+- **les pools mobiles** placent de nombreux abonnés authentiques derrière un petit nombre d’adresses NAT d’opérateur, ce qui rend le blocage d’une adresse IP coûteux.
 
-Les défenseurs doivent corréler l’IP à la session authentifiée, à l’empreinte TLS/client, à l’ordre HTTP, au cookie de l’appareil et au comportement. Une connexion prétendument locale via un proxy résidentiel, suivie d’une connexion depuis un autre pays alors que toutes les caractéristiques de couche supérieure restent identiques, constitue un indice plus fort que la seule réputation. À l’inverse, le partage d’adresses et le transfert mobile entraînent une rotation légitime ; ne considérez donc jamais la classification résidentielle/proxy comme un verdict.
+Les défenseurs doivent corréler l’adresse IP avec la session authentifiée, l’empreinte TLS/client, l’ordre des requêtes HTTP, le cookie de l’appareil et le comportement. Une connexion censée provenir d’une adresse résidentielle locale, suivie d’une connexion depuis un autre pays alors que toutes les caractéristiques des couches supérieures restent identiques, constitue un indice plus probant que la seule réputation. À l’inverse, le partage d’adresses et les changements de relais mobile entraînent une rotation légitime ; ne considérez donc jamais la classification résidentielle ou proxy comme un verdict.
 
-### Plans de contrôle du proxyware et chevauchement des revendeurs
+### <span class="translation-source-anchor" id="proxyware-control-planes-and-reseller-overlap"></span>Plans de contrôle des logiciels proxy et chevauchement des revendeurs
 
-Ne modélisez pas un pool résidentiel comme une simple liste de sorties. L’analyse de l’écosystème IPIDEA a révélé un **plan de contrôle réutilisable à deux niveaux** : un SDK intégré signale d’abord les métadonnées de l’appareil/de l’inscription à un domaine Tier One, puis reçoit la planification ainsi que les paires IP:port `connect`/`proxy` du Tier Two. Le nœud interroge périodiquement le port de connexion Tier Two pour obtenir une tâche encodée, ouvre une seconde connexion au port proxy associé et relaie les octets fournis vers la destination demandée. Des SDK et marques de proxy nominalement distincts utilisaient des domaines de découverte séparés, mais convergeaient vers une infrastructure Tier Two commune et des pools de sorties qui se chevauchaient, du fait de propriétaires et de relations de revente partagés.<sup>[[13]](#references)</sup>
+Ne modélisez pas un pool résidentiel comme une simple liste de points de sortie. L’analyse de l’écosystème IPIDEA a révélé un **plan de contrôle à deux niveaux** réutilisable : un SDK intégré signale d’abord les métadonnées de l’appareil et de son inscription à un domaine de niveau un, puis reçoit des paramètres de planification ainsi que des paires IP:port de niveau deux `connect`/`proxy`. Le nœud interroge périodiquement le port connect de niveau deux pour récupérer une tâche encodée, ouvre une deuxième connexion au port proxy associé et relaie les octets fournis vers la destination demandée. Des SDK et des marques de proxy théoriquement distincts utilisaient des domaines de découverte séparés, mais convergeaient vers une infrastructure partagée de niveau deux et des pools de points de sortie qui se chevauchaient, en raison de liens de propriété et de revente communs.<sup>[[13]](#references)</sup>
 
 ```text
 enrolled node -> Tier One domain        -> Tier Two IP:port pairs
@@ -72,35 +72,35 @@ enrolled node -> Tier Two connect port  -> destination + connection ID
 enrolled node -> Tier Two proxy port   <-> customer bytes -> destination
 ```
 
-Cela produit des pivots de chasse plus durables qu’un bloc d’IP résidentielles :<sup>[[13]](#references)</sup>
+Cela fournit des pistes de recherche plus durables qu’un blocage d’adresses IP résidentielles :<sup>[[13]](#references)</sup>
 
-- un processus inattendu d’utilitaire, de VPN, de jeu ou d’appareil embarqué envoie un identifiant d’appareil ou une clé client stable, puis reçoit une liste de serveurs changeante ;
-- le terminal interroge une IP directe sur un port inhabituel, puis se connecte à un autre port sur la même adresse juste avant d’ouvrir un socket vers une nouvelle destination ;
-- plusieurs marques apparentes partagent des adresses Tier Two, une grammaire de protocole, du code SDK ou un chevauchement de nœuds de sortie ;
-- des applications distinctes qui contactent différents domaines Tier One reçoivent des adresses provenant du même pool Tier Two.
+- un processus inattendu d’utilitaire, de VPN, de jeu ou d’appareil intégré envoie un identifiant d’appareil ou une clé client stable et reçoit une liste de serveurs changeante ;
+- le point de terminaison interroge une adresse IP directe sur un port inhabituel, puis se connecte à un autre port sur la même adresse juste avant d’ouvrir une nouvelle socket de destination ;
+- plusieurs marques apparentes partagent des adresses de niveau deux, une grammaire de protocole, du code SDK ou des nœuds de sortie communs ;
+- des applications distinctes qui contactent différents domaines de niveau un reçoivent des adresses issues du même pool de niveau deux.
 
-Ce chevauchement limite aussi l’attribution : voir une IP dans le pool annoncé d’un fournisseur ne permet pas d’établir quel revendeur, client ou acteur malveillant l’a utilisée au moment pertinent. Conservez les horodatages des flux, la filiation des processus, les corps des réponses Tier One et les identifiants de tâche Tier Two.<sup>[[13]](#references)</sup> Dans le cadre d’un exercice autorisé, émulez cette hiérarchie uniquement avec des terminaux appartenant à l’organisation ; n’inscrivez jamais d’appareils grand public ni de proxyware tiers.
+Ce chevauchement limite également l’attribution : voir une adresse IP dans le pool annoncé par un fournisseur ne permet pas d’établir quel revendeur, client ou acteur malveillant l’a utilisée au moment pertinent. Conservez les horodatages des flux, la filiation des processus, les corps des réponses de niveau un et les identifiants des tâches de niveau deux.<sup>[[13]](#references)</sup> Dans le cadre d’un exercice autorisé, n’émulez cette hiérarchie qu’avec des points de terminaison appartenant à l’organisation ; n’inscrivez jamais des appareils grand public ni des logiciels proxy tiers.
 
-## Chaînes de proxy multi-hop
+## <span class="translation-source-anchor" id="multi-hop-proxy-chains"></span>Chaînes de proxys à plusieurs sauts
 
-MITRE distingue les proxies externes des **multi-hop proxies (T1090.003)**. La propriété importante n’est pas le nombre de sauts, mais la séparation des connaissances et de l’administration.<sup>[[3]](#references)</sup>
+MITRE distingue les proxys externes des **proxys à plusieurs sauts (T1090.003)**. La propriété importante n’est pas le nombre de sauts, mais la séparation des connaissances et de l’administration.<sup>[[3]](#references)</sup>
 
 ```text
 operator --encrypted--> entry A --encrypted/relayed--> exit B --> target
               sees source                         sees destination
 ```
 
-Si une même partie exploite A et B, les journaux partagés ou la synchronisation des flux peuvent permettre de reconstituer le circuit. Ajouter des VPN commerciaux successifs depuis le même point de terminaison/compte peut augmenter la latence tout en laissant des indices communs liés à l’identité, au paiement et à la synchronisation. Tor réduit ce problème grâce à des relais sélectionnés indépendamment et à une conception commune du client, mais un réseau interactif à faible latence ne peut pas garantir une résistance face à un observateur qui mesure les deux extrémités.
+Si une même partie exploite A et B, des journaux partagés ou la synchronisation des flux peuvent permettre de reconstituer le circuit. Ajouter des VPN commerciaux successifs à partir du même point de terminaison ou compte peut augmenter la latence, tout en laissant des traces communes liées à l’identité, au paiement et au minutage. Tor réduit ce problème grâce à des relais sélectionnés indépendamment et à une conception client partagée, mais un réseau interactif à faible latence ne peut garantir une résistance à un observateur qui mesure les deux extrémités.
 
-Les défaillances courantes comprennent les contournements DNS ou IPv6, les applications qui ouvrent leurs propres sockets, le trafic de gestion qui atteint directement les relais, les activités synchronisées, les clés SSH réutilisées et les connexions à des comptes identifiants. La bonne méthode de vérification consiste à tester les défaillances : arrêter chaque relais à tour de rôle et vérifier que la charge de travail ne peut pas basculer vers une voie en clair.
+Les défaillances courantes sont les contournements DNS ou IPv6, les applications qui ouvrent leurs propres sockets, le trafic de gestion qui atteint directement les relais, les activités synchronisées, la réutilisation de clés SSH et la connexion à des comptes permettant d’identifier l’utilisateur. La bonne vérification consiste à tester les défaillances : arrêtez chaque relais à tour de rôle et vérifiez que la charge de travail ne peut pas basculer vers une voie en clair.
 
-### Effondrement du tunnel et fuite en amont
+### <span class="translation-source-anchor" id="tunnel-collapse-and-upstream-leakage"></span>Effondrement du tunnel et fuite vers l’amont
 
-Une architecture de relais est souvent la plus facile à attribuer lorsqu'elle tombe en panne. Unit 42 a documenté un chemin d'espionnage à plusieurs niveaux utilisant des VPS exposés aux victimes, des VPS relais, des proxys résidentiels, Tor et d'autres services proxy ; lorsqu'un tunnel était omis ou s'effondrait, l'infrastructure amont cachée se connectait directement aux systèmes relais et aux systèmes exposés aux victimes. La même enquête a également utilisé un certificat X.509 brièvement exposé sur l'infrastructure amont comme pivot entre les niveaux.<sup>[[14]](#references)</sup>
+Une architecture de relais est souvent plus facile à attribuer lorsqu’elle tombe en panne. Unit 42 a documenté un itinéraire d’espionnage à plusieurs niveaux utilisant des VPS orientés vers les victimes, des VPS relais, des proxys résidentiels, Tor et d’autres services proxy ; lorsqu’un tunnel était omis ou s’effondrait, l’infrastructure amont dissimulée se connectait directement aux systèmes relais et à ceux orientés vers les victimes. La même enquête a également utilisé comme pivot entre les niveaux un certificat X.509 brièvement exposé sur l’infrastructure amont.<sup>[[14]](#references)</sup>
 
-Séparez le **plan de données** (`victim <-> exit`) du **plan de contrôle** (`operator/upstream -> relay administration`). Conservez les journaux d'entrée et d'authentification à chaque niveau que vous contrôlez, ainsi que l'historique des certificats et les connexions échouées de courte durée — pas seulement les sessions C2 réussies. Une source qui n'apparaît que lors des pannes de relais ou qui administre directement plusieurs nœuds exposés aux victimes est une meilleure candidate comme système amont qu'une sortie ordinaire, mais son ASN/sa géolocalisation reste une hypothèse, et non une preuve de l'identité d'un opérateur.
+Séparez le **plan de données** (`victim <-> exit`) du **plan de contrôle** (`operator/upstream -> relay administration`). Conservez les journaux d’entrée et d’authentification à chaque niveau que vous contrôlez, l’historique des certificats et les connexions courtes ayant échoué — pas seulement les sessions C2 réussies. Une source qui n’apparaît que lors des pannes de relais ou qui administre directement plusieurs nœuds orientés vers les victimes constitue un meilleur candidat pour l’amont qu’un simple nœud de sortie, mais son ASN ou sa géolocalisation reste une hypothèse, et non une preuve de l’identité d’un opérateur.
 
-Un lab autorisé doit faire échouer la charge de travail de manière fermée. Pour une charge de travail isolée dans un espace de noms réseau Linux, la première route doit passer par le tunnel ; après son retrait, la requête et la recherche de route doivent échouer, plutôt que de sélectionner la liaison physique vers l'extérieur :
+Un laboratoire autorisé doit configurer la charge de travail pour qu’elle échoue de manière sécurisée. Pour une charge de travail isolée dans un espace de noms réseau Linux, la première route doit emprunter le tunnel ; après son retrait, la requête et la recherche de route doivent toutes deux échouer au lieu de choisir la liaison montante physique :
 
 ```bash
 ip netns exec workload ip route get "$OWNED_TEST_IP"  # expect: dev wg0
@@ -110,11 +110,11 @@ ip netns exec workload curl --fail --connect-timeout 3 \
 ip netns exec workload ip route get "$OWNED_TEST_IP"  # expect: unreachable
 ```
 
-Répétez le test pour le DNS et IPv6, ainsi qu’à chaque frontière de relais. Si une sonde aboutit, consignez l’interface et l’adresse source réellement utilisées avant de réparer le routage par politique ou le firewall ; cette observation constitue le leak d’attribution qu’un enquêteur pourrait constater.
+Répétez le test pour le DNS et IPv6, ainsi qu’à chaque frontière de relais. Si une sonde aboutit, consignez l’interface et l’adresse source réelles avant de corriger le routage par politique ou le pare-feu ; cette observation constitue la fuite d’attribution qu’un enquêteur verrait.
 
-## Couches de redirectors et mise en forme du trafic
+## <span class="translation-source-anchor" id="redirector-tiers-and-traffic-shaping"></span>Niveaux de redirecteurs et façonnage du trafic
 
-Un **redirector** public accepte le trafic qui respecte une grammaire propre à l’opération et le transmet à un serveur d’équipe protégé. Tout le reste peut être rejeté ou recevoir un contenu anodin.
+Un **redirecteur** public accepte le trafic correspondant à une grammaire propre à une opération et le transmet à un serveur d’équipe protégé. Tout le reste peut être rejeté ou recevoir du contenu anodin.
 
 ```text
 implant/browser -> CDN or redirector -> relay -> team server
@@ -123,47 +123,47 @@ implant/browser -> CDN or redirector -> relay -> team server
            host + path + method + header + time
 ```
 
-Plusieurs niveaux limitent l’exposition : brûler un domaine public ne doit pas nécessairement exposer le team server. Les CDN ajoutent une capacité anycast et un domaine externe réputé, mais le compte CDN et les journaux edge deviennent des points d’attribution. Les empreintes TLS, l’historique des certificats, les chemins distinctifs, l’ordre des en-têtes, la taille des réponses, le comportement des redirections et les listes d’autorisation des origines peuvent regrouper des fronts supposément sans lien.
+Plusieurs niveaux limitent l’exposition : la compromission d’un domaine public ne doit pas nécessairement révéler le serveur d’équipe. Les CDN ajoutent une capacité anycast et un domaine externe réputé, mais le compte CDN et les journaux de périphérie deviennent des points d’attribution. Les empreintes TLS, l’historique des certificats, les chemins distinctifs et l’ordre des en-têtes, les tailles des réponses, le comportement des redirections et les listes d’autorisation des origines peuvent regrouper des façades supposément sans lien.
 
-Pour la détection, enregistrez les champs du reverse proxy avant normalisation, comparez SNI/Host/authority, inspectez les combinaisons rares d’en-têtes, regroupez les corps de réponse et les empreintes TLS, et recherchez les chevauchements de configuration dans les journaux d’audit cloud/CDN. Pour les red teams autorisées, évitez de copier une vraie marque ou de placer la collecte d’identifiants derrière un tiers sans rapport.
+Pour la détection, consignez les champs du proxy inverse avant leur normalisation, comparez SNI/Host/authority, examinez les combinaisons rares d’en-têtes, regroupez les corps de réponse et les empreintes TLS, et recherchez les chevauchements de configuration dans les journaux d’audit du cloud et du CDN. Pour les équipes rouges autorisées, évitez de copier une véritable marque ou de placer la collecte d’identifiants derrière un tiers sans lien.
 
-## Domain fronting et domainless fronting
+## <span class="translation-source-anchor" id="domain-fronting-and-domainless-fronting"></span>Domain fronting et domain fronting sans nom de domaine
 
-Avec le **domain fronting classique (T1090.004)**, la connexion TLS annonce un domaine front autorisé dans SNI, tandis que le `Host` HTTP chiffré ou `:authority` en HTTP/2 demande un autre domaine back-end. Un CDN coopératif effectue le routage à partir de la valeur interne. Un observateur réseau sans déchiffrement TLS voit le front ; le CDN voit les deux valeurs et l’origine. Dans les variantes domainless, SNI peut être vide tandis qu’un autre champ de routage sélectionne la destination.<sup>[[4]](#references)</sup>
+Avec le **domain fronting classique (T1090.004)**, la connexion TLS annonce un domaine frontal autorisé dans SNI, tandis que le `Host` HTTP chiffré ou le `:authority` HTTP/2 demande un autre domaine de serveur dorsal. Un CDN coopératif effectue le routage à partir de la valeur interne. Un observateur réseau sans déchiffrement TLS voit le domaine frontal ; le CDN voit les deux valeurs et l’origine. Dans les variantes sans nom de domaine, SNI peut être vide tandis qu’un autre champ de routage sélectionne la destination.<sup>[[4]](#references)</sup>
 
-Ce n’est pas une usurpation magique : cela ne fonctionne que si l’intermédiaire autorise intentionnellement ou accidentellement cette divergence et sait router le nom interne. Les principaux fournisseurs ont limité le fronting entre comptes. Encrypted ClientHello (ECH) modifie ce qu’un observateur sur le chemin peut voir, mais n’efface pas les enregistrements du CDN, du point de terminaison ou de l’application.
+Il ne s’agit pas d’une usurpation magique : cela ne fonctionne que si l’intermédiaire autorise intentionnellement ou accidentellement cette discordance et sait acheminer le nom interne. Les principaux fournisseurs ont restreint le domain fronting entre comptes. L’Encrypted ClientHello (ECH) modifie ce qu’un observateur sur le chemin peut voir, mais n’efface pas les enregistrements du CDN, du point de terminaison ou de l’application.
 
-Les points de détection comprennent :
+Les éléments à surveiller pour la détection comprennent :
 
-- la filiation des processus sur le point de terminaison et une destination inattendue pour cette application ;
-- une divergence entre SNI et l’autorité HTTP lorsque l’inspection TLS est légale et disponible ;
-- les journaux CDN indiquant qu’un tenant/front route vers une autre autorité/origine ;
+- la filiation des processus du point de terminaison et une destination inattendue pour cette application ;
+- une discordance entre SNI et l’autorité HTTP, lorsque l’inspection TLS est légale et disponible ;
+- des journaux CDN indiquant qu’un locataire/domaine frontal achemine le trafic vers une autre autorité/origine ;
 - des sessions inhabituellement longues ou périodiques vers un service normalement interactif ;
-- des tailles et une cadence stables de flux chiffrés malgré le changement des domaines front.
+- des tailles et une périodicité stables des flux chiffrés malgré le changement des domaines frontaux.
 
-Le lab sécurisé simule la divergence de routage sur un reverse proxy détenu par l’équipe ; il n’exploite pas un CDN public.
+Le laboratoire sécurisé simule la discordance de routage sur un proxy inverse contrôlé ; il n’exploite pas un CDN public.
 
-## Résolution dynamique : DDNS, DGA et fast flux
+## <span class="translation-source-anchor" id="dynamic-resolution-ddns-dga-and-fast-flux"></span>Résolution dynamique : DDNS, DGA et fast flux
 
 La résolution dynamique dissocie un service logique d’une infrastructure fixe :
 
-- **DDNS :** un client authentifié met à jour un nom stable après le changement de son adresse.
-- **DGA :** le point de terminaison dérive des noms de domaine à partir d’une graine, souvent temporelle ou liée à une clé, mais parfois issue de contenu public mutable ; l’opérateur configure le DNS pour le nom actif.<sup>[[17]](#references)</sup>
-- **Fast flux :** un nom renvoie un ensemble d’adresses compromises ou de proxy qui change rapidement, souvent avec des TTL faibles.
-- **Double flux :** les adresses de service et celles des serveurs de noms faisant autorité tournent toutes deux, masquant également la couche de contrôle.
+- **DDNS :** un client authentifié met à jour un nom stable après un changement d’adresse.
+- **DGA :** le point de terminaison dérive des noms de domaine à partir d’une graine, souvent l’heure ou une clé, mais parfois un contenu public mutable ; l’opérateur configure le DNS pour le nom actif.<sup>[[17]](#references)</sup>
+- **Fast flux :** un nom renvoie un ensemble d’adresses compromises/de proxy qui change rapidement, souvent avec des TTL faibles.
+- **Double flux :** les adresses des services et celles des serveurs de noms faisant autorité changent toutes deux, dissimulant également la couche de contrôle.
 
-Le fast flux est un modèle de répartition de charge utilisé à des fins adverses, et non simplement « de nombreuses réponses DNS ». Des éléments plus probants associent un TTL faible, un nombre élevé d’adresses uniques, une large dispersion géographique et entre ASN, une courte durée de vie des nœuds, un comportement applicatif répétitif et un historique d’enregistrement suspect. Les CDN présentent légitimement plusieurs de ces caractéristiques. MITRE recommande de corréler le comportement DNS avec le processus et les connexions ultérieures.<sup>[[5]](#references)</sup>
+Le fast flux est un schéma de répartition de charge utilisé à des fins malveillantes, et pas simplement « de nombreuses réponses DNS ». Des indices plus probants associent un TTL faible, un grand nombre d’adresses uniques, une large dispersion entre ASN et zones géographiques, une courte durée de vie des nœuds, un comportement applicatif répété et un historique d’enregistrement suspect. Les CDN partagent légitimement plusieurs de ces propriétés. MITRE recommande de corréler le comportement DNS avec le processus et les connexions ultérieures.<sup>[[5]](#references)</sup>
 
-Un DGA peut être détecté grâce à l’entropie lexicale, aux motifs de consonnes/chiffres, aux rafales de NXDOMAIN, aux domaines détectés pour la première fois de manière synchronisée et au contexte du processus. Les DGA fondés sur des listes de mots et les modèles génératifs déjouent les règles simples d’entropie ; le regroupement temporel à l’échelle de la flotte et la filiation des points de terminaison deviennent donc plus importants.
+Un DGA peut être détecté grâce à l’entropie lexicale, aux motifs de consonnes et de chiffres, aux rafales de réponses NXDOMAIN, aux domaines apparus pour la première fois de manière synchronisée et au contexte du processus. Les DGA fondés sur des listes de mots et les modèles génératifs déjouent les règles simples basées sur l’entropie, ce qui rend plus importants le regroupement temporel à l’échelle de toute la flotte et la filiation des processus sur les terminaux.
 
-### Graine d’image mutable pour un DGA fondé sur une liste de mots
+### <span class="translation-source-anchor" id="mutable-image-seed-for-a-wordlist-dga"></span>Graine d’image modifiable pour un DGA fondé sur une liste de mots
 
-Un DGA n’a pas nécessairement besoin de dépendre du temps. Un chargeur récupère la page publique d’une chaîne Telegram, lit le `src` de son élément `tgme_page_photo_image`, télécharge cette image de profil et hache ses **50 derniers octets de fichier** plutôt que ses pixels décodés. Quatre graines de hachage sélectionnent un adjectif, un nom, un verbe et un nombre. Modifier l’image change le nom DNS dérivé sans qu’il soit nécessaire de distribuer un nouveau client. Conservez exactement les octets de l’image téléchargée et le même ordre des listes de mots des deux côtés ; réencoder l’image ou réordonner une liste produit des noms différents.<sup>[[17]](#references)</sup>
+Un DGA n’a pas nécessairement besoin de dépendre du temps. Un chargeur récupère la page publique d’une chaîne Telegram, lit le `src` de son élément `tgme_page_photo_image`, télécharge l’image de profil et hache ses **50 derniers octets** plutôt que ses pixels décodés. Quatre graines de hachage sélectionnent un adjectif, un nom, un verbe et un nombre. La modification de l’image change le nom DNS dérivé sans qu’il soit nécessaire de distribuer un nouveau client. Conservez exactement les octets de l’image téléchargée et le même ordre de liste de mots des deux côtés ; réencoder l’image ou réordonner une liste produit des noms différents.<sup>[[17]](#references)</sup>
 
-Avec les listes de mots récupérées du client, cette méthode reproduit l’étape de sélection du nom. Le hachage octet par octet de la source utilise un accumulateur de 64 bits, le multiplicateur `0x1000193` et des graines distinctes pour chaque composant :<sup>[[17]](#references)</sup>
+Avec les listes de mots récupérées depuis le client, cela reproduit l’étape de sélection du nom. Le hachage octet par octet de la source utilise un accumulateur de 64 bits, un multiplicateur `0x1000193` et des graines distinctes pour chaque composant :<sup>[[17]](#references)</sup>
 
 <details>
-<summary>Reproduire la sélection du nom par liste de mots avec une graine d’image</summary>
+<summary>Reproduire la sélection du nom fondée sur une liste de mots et une image comme graine</summary>
 
 ```python
 def wordlist_domain(image: bytes, adjectives: list[str], nouns: list[str], verbs: list[str], suffix: str) -> str:
@@ -184,135 +184,135 @@ def wordlist_domain(image: bytes, adjectives: list[str], nouns: list[str], verbs
 
 </details>
 
-Contrairement à un [dead-drop resolver](#web-services-and-dead-drop-resolvers) qui publie directement le point de terminaison, l’objet public ne fournit ici qu’une seed modifiable ; le client dérive localement le point de terminaison.
+Contrairement à un [résolveur à dépôt mort](#web-services-and-dead-drop-resolvers) qui publie directement le point de terminaison, l’objet public ne fournit ici qu’une graine modifiable ; le client dérive le point de terminaison localement.
 
-Le nom généré est ensuite utilisé pour rechercher un enregistrement DNS TXT via `https://dns.google/resolve?name=<domain>&type=TXT`. Le client décode en Base64 le champ `data` de la réponse JSON, vérifie une signature Ed25519 avec sa clé publique intégrée, puis déchiffre la commande avec AES-ECB. Le texte en clair observé commence par un sélecteur de méthode et une URL vers une charge utile chiffrée. La vérification de signature signifie qu’un enregistrement TXT résolvable ne peut pas, à lui seul, fournir des instructions acceptées.<sup>[[17]](#references)</sup>
+Le nom généré est ensuite utilisé pour demander un enregistrement TXT DNS via `https://dns.google/resolve?name=<domain>&type=TXT`. Le client décode en Base64 le champ `data` de la réponse JSON, vérifie une signature Ed25519 à l’aide de sa clé publique intégrée, puis déchiffre la commande avec AES-ECB. Le texte en clair observé commence par un sélecteur de méthode et une URL vers une charge utile chiffrée. La vérification de signature signifie qu’un enregistrement TXT résoluble ne suffit pas, à lui seul, à fournir des tâches acceptées.<sup>[[17]](#references)</sup>
 
-## Domaines compromis et domain shadowing
+## <span class="translation-source-anchor" id="compromised-domains-and-domain-shadowing"></span>Domaines compromis et détournement de sous-domaines
 
-Un acteur peut détourner un compte de bureau d’enregistrement/DNS, prendre le contrôle d’un sous-domaine abandonné ou ajouter des enregistrements sous un domaine autrement réputé. Le **domain shadowing** préserve le domaine racine légitime tandis qu’un grand nombre de sous-domaines contrôlés par l’attaquant pointent vers des hôtes de livraison ou C2 qui changent. Cette technique tire parti de l’ancienneté et de la réputation du domaine et peut échapper aux blocages à l’échelle du domaine.<sup>[[6]](#references)</sup>
+Un acteur peut détourner un compte de bureau d’enregistrement ou de DNS, prendre le contrôle d’un sous-domaine abandonné ou ajouter des enregistrements sous un domaine par ailleurs réputé. Le **détournement de sous-domaines** préserve le domaine apex légitime, tandis qu’un grand nombre de sous-domaines contrôlés par l’attaquant pointent vers des hôtes de distribution ou de C2 changeants. Cette technique tire parti de l’ancienneté et de la réputation du domaine et peut échapper au blocage à l’échelle du domaine.<sup>[[6]](#references)</sup>
 
-Les défenseurs ont besoin de journaux d’audit du bureau d’enregistrement et du DNS faisant autorité, de MFA, de verrous au niveau du registre et du bureau d’enregistrement, d’alertes en cas de nouvelles délégations, de nouveaux jetons API ou serveurs de noms, de surveillance de la transparence des certificats et d’un inventaire des ressources cloud référencées par le DNS. Examinez séparément la résolution et l’historique des certificats d’un sous-domaine, sans vous fier à la réputation du domaine racine.
+Les défenseurs ont besoin des journaux d’audit des bureaux d’enregistrement et du DNS faisant autorité, de l’authentification multifacteur, de verrous au niveau du registre et du bureau d’enregistrement, d’alertes concernant les nouvelles délégations, les jetons d’API et les serveurs de noms, d’une surveillance de la transparence des certificats et d’un inventaire des ressources cloud référencées par le DNS. Examinez l’historique de résolution et de certificats d’un sous-domaine indépendamment de la réputation du domaine apex.
 
-## Services Web et dead-drop resolvers
+## <span class="translation-source-anchor" id="web-services-and-dead-drop-resolvers"></span>Services Web et résolveurs à dépôt mort
 
-Un **dead-drop resolver (T1102.001)** stocke un pointeur encodé vers le C2 actuel dans une publication, un profil, un document, un dépôt, un objet cloud ou un champ de blockchain légitime. Le malware récupère l’objet public, en extrait un domaine/IP et contacte l’étape suivante. Les variantes bidirectionnelles échangent des commandes ou des fichiers via les API des services.<sup>[[7]](#references)</sup>
+Un **résolveur à dépôt mort (T1102.001)** stocke un pointeur encodé vers le C2 actuel dans une publication, un profil, un document, un dépôt, un objet cloud ou un champ de blockchain légitime. Le logiciel malveillant récupère l’objet public, décode un domaine ou une adresse IP, puis contacte l’étape suivante. Les variantes bidirectionnelles échangent des commandes ou des fichiers via les API des services.<sup>[[7]](#references)</sup>
 
-Une variante de resolver propre à GitHub utilise l’API de recherche Issues uniquement lorsqu’un canal de dépôt authentifié échoue. Le client recherche les issues correspondant à la date du jour, au dépôt et au type d’issue, suit l’URL des commentaires de chaque issue et extrait le texte chiffré situé entre les marqueurs `<!--` et `-->`. Après un déchiffrement par hôte dérivé de la date, des champs comme `Owner`, `LicRepo` et `LicToken` remplacent le propriétaire, le chemin et le jeton du dépôt principal. L’opérateur peut ainsi renouveler les identifiants et les points de terminaison sans remplacer le client ; le commentaire de l’issue sert de resolver, tandis que les fichiers du dépôt restent le canal de commandes.<sup>[[15]](#references)</sup>
+Une variante spécifique à GitHub de ce résolveur utilise l’API de recherche des Issues uniquement lorsqu’un canal de dépôt authentifié échoue. Le client recherche les problèmes correspondant à la date du jour, au dépôt et au type de problème, suit l’URL des commentaires de chaque problème et extrait le texte chiffré entre les marqueurs `<!--` et `-->`. Après le déchiffrement par hôte, dérivé de la date, des champs tels que `Owner`, `LicRepo` et `LicToken` remplacent le propriétaire, le chemin et le jeton du dépôt principal. Cela permet à l’opérateur de renouveler les identifiants et les points de terminaison sans remplacer le client ; le commentaire du problème sert de résolveur, tandis que les fichiers du dépôt restent le canal de commande.<sup>[[15]](#references)</sup>
 
-Une variante Android sélectionne au démarrage l’une de deux pages Telegram publiques et extrait le texte chiffré situé entre deux occurrences d’un marqueur intégré à l’APK. Elle décode la valeur en Base64URL et la déchiffre avec AES-128-CBC : les 16 premiers octets de `SHA-256(marker)` forment la clé et les 16 suivants, l’IV. Le texte en clair est l’URL de base C2 réelle, et non l’URL de la page Telegram. Pour reproduire la résolution, préservez le contenu de la page et le marqueur exact ; modifier la page publique permet de renouveler le point de terminaison sans reconstruire l’APK.<sup>[[16]](#references)</sup>
+Une variante Android sélectionne au démarrage l’une de deux pages Telegram publiques et extrait le texte chiffré entre deux occurrences d’un marqueur intégré à l’APK. Elle décode la valeur en Base64URL et la déchiffre avec AES-128-CBC : les 16 premiers octets de `SHA-256(marker)` constituent la clé et les 16 suivants, le vecteur d’initialisation (IV). Le texte en clair correspond à l’URL de base C2 réelle, et non à l’URL de la page Telegram. Pour reproduire la résolution, préservez le contenu de la page et le marqueur exact ; modifier la page publique permet de renouveler le point de terminaison sans reconstruire l’APK.<sup>[[16]](#references)</sup>
 
-Cette technique renforce la résilience et masque le C2 back-end à l’analyse statique des binaires. Elle crée aussi des identifiants stables liés aux objets, tenants, dépôts, API et habitudes d’accès. Les défenseurs devraient corréler :
+Cette méthode améliore la résilience et masque le C2 en arrière-plan lors de l’analyse statique du binaire. Elle crée également des identifiants stables d’objet, de locataire, de dépôt, d’API et de schéma d’accès. Les défenseurs doivent corréler :
 
 1. le processus qui a contacté le service ;
-2. le chemin API/l’objet exact et le hash de la réponse ;
-3. l’activité de décodage ou de traitement de chaînes ;
+2. le chemin d’API/l’objet exact et le hachage de la réponse ;
+3. l’activité de décodage ou de traitement des chaînes ;
 4. la nouvelle connexion sortante peu après ; et
-5. le même comportement ailleurs dans le parc.
+5. un comportement identique ailleurs dans le parc.
 
-Bloquer tout GitHub, tout stockage cloud ou tous les réseaux sociaux est rarement viable. Les politiques de sortie tenant compte des services et la corrélation au niveau des processus sont plus efficaces que le blocage fondé uniquement sur les domaines.
+Bloquer l’ensemble de GitHub, du stockage cloud ou des réseaux sociaux est rarement viable. Une politique de sortie adaptée aux services et la corrélation au niveau des processus sont plus efficaces qu’un blocage fondé uniquement sur les domaines.
 
-## Personas, comptes et compartimentation des achats
+## <span class="translation-source-anchor" id="personas-accounts-and-procurement-compartments"></span>Personas, comptes et compartiments d’approvisionnement
 
-L’anonymat de l’infrastructure échoue lorsqu’une persona, une adresse e-mail de récupération, un numéro de téléphone, un paiement, un navigateur ou une IP d’administration relie plusieurs compartiments. Les opérations liées à des États ont créé des profils sociaux, des identités e-mail et des comptes cloud bien avant leur utilisation ; ATT&CK classe cette activité dans Establish Accounts (T1585), avec des sous-techniques liées aux réseaux sociaux, aux e-mails et au cloud.<sup>[[8]](#references)</sup>
+L’anonymat de l’infrastructure est compromis lorsqu’un persona, une adresse de récupération, un numéro de téléphone, un moyen de paiement, un navigateur ou une adresse IP d’administration relie des compartiments. Les opérations liées à des États ont cultivé des profils sociaux, des identités de messagerie et des comptes cloud bien avant de les utiliser ; ATT&CK consigne cette tactique sous le nom d’établissement de comptes (T1585), avec des sous-techniques visant les réseaux sociaux, la messagerie et le cloud.<sup>[[8]](#references)</sup>
 
 Un défenseur ou un enquêteur établit un graphe à partir des éléments suivants :
 
-- date de création et de première connexion, paramètres régionaux, fuseau horaire et horaires de travail ;
-- champs de récupération, appareils MFA, documents d’identité et moyens de paiement ;
-- empreintes navigateur/TLS et historique des réseaux sources ;
-- réutilisation d’avatars, provenance des images, style d’écriture et évolution du graphe social ;
-- bureau d’enregistrement, serveur de noms, certificat, identifiant d’analytics ou commit de dépôt communs ;
-- actions du plan de gestion qui contournent l’architecture de relais public.
+- date de création et première connexion, paramètres régionaux, fuseau horaire et horaires de travail ;
+- informations de récupération, appareils MFA, pièces d’identité et moyens de paiement ;
+- empreintes du navigateur/TLS et historique des réseaux sources ;
+- réutilisation d’avatars, provenance des images, style rédactionnel et évolution du graphe social ;
+- titulaire de domaine, serveur de noms, certificat, identifiant d’analyse ou commit de dépôt partagés ;
+- actions effectuées sur le plan de gestion qui contournent l’architecture de relais public.
 
-Pour une red team autorisée, les personas synthétiques doivent être documentées auprès du responsable de l’exercice, utiliser des canaux de récupération et de paiement appartenant à l’organisation, éviter l’usurpation de l’identité de personnes réelles non impliquées et prévoir une procédure de retrait. Le SOC peut rester dans l’ignorance ; l’opération ne doit pas devenir irresponsable.
+Pour une équipe rouge autorisée, les personas synthétiques doivent être documentés auprès du contrôleur de l’exercice, utiliser des canaux de récupération et de paiement appartenant à l’organisation, éviter d’usurper l’identité de personnes réelles non impliquées et prévoir leur retrait. Le SOC peut rester dans l’ignorance ; l’opération ne doit pas devenir incontrôlable.
 
-## Tendances émergentes composites à modéliser
+## <span class="translation-source-anchor" id="emerging-compound-patterns-to-threat-model"></span>Nouvelles combinaisons à prendre en compte dans la modélisation des menaces
 
-Les éléments suivants sont des **combinaisons conçues pour les défenseurs**, et non l’affirmation qu’un acteur nommé a déployé chacune de ces conceptions exactes. Ils associent des primitives déjà observées et constituent des hypothèses utiles pour les exercices purple team.
+Les éléments suivants sont des **combinaisons élaborées par les défenseurs**, et non des affirmations selon lesquelles un acteur nommé aurait déployé chacune de ces conceptions exactes. Ils associent des mécanismes déjà observés et constituent des hypothèses utiles pour les équipes purple.
 
-### Commandes unidirectionnelles asymétriques
+### <span class="translation-source-anchor" id="asymmetric-one-way-tasking"></span>Tâches asymétriques à sens unique
 
-Les commandes arrivent par une source publique, diffusée ou en ajout seulement, tandis que les résultats repartent par un canal sans lien, après un délai. Les primitives correspondantes comprennent la communication unidirectionnelle via un service Web et les dead drops. Cette séparation évite qu’un seul flux semble bidirectionnel et complique la corrélation simple des requêtes et réponses.<sup>[[9]](#references)</sup>
+Les commandes arrivent par une source publique, de diffusion ou en ajout uniquement, tandis que les résultats sont transmis par un canal sans lien, après un délai. Parmi les exemples de ce mécanisme figurent la communication à sens unique via un service Web et les dépôts morts. Cette séparation empêche un flux unique de paraître bidirectionnel et complique les corrélations simples entre requêtes et réponses.<sup>[[9]](#references)</sup>
 
-**Détection :** conservez les lectures au niveau des objets, puis corrélez les changements d’état des processus et les transferts sortants ultérieurs sur une fenêtre plus large. Recherchez les processus rares qui lisent le même objet public, même sans réponse immédiate.
+**Détection :** conservez les lectures au niveau des objets, puis mettez-les en corrélation avec les changements d’état des processus et les transferts sortants ultérieurs sur une fenêtre temporelle plus large. Recherchez un processus rare qui lit le même objet public, même si aucune réponse immédiate ne suit.
 
-### Promotion des canaux en plusieurs étapes
+### <span class="translation-source-anchor" id="multi-stage-channel-promotion"></span>Promotion des canaux en plusieurs étapes
 
-Une première étape discrète effectue un inventaire et ne fait passer qu’une sélection de systèmes vers un canal de deuxième étape sans lien avec le premier. Le deuxième point de terminaison, le protocole et le processus peuvent ne partager aucune infrastructure avec la première étape. Cette approche limite l’exposition de l’infrastructure avancée et est explicitement modélisée sous ATT&CK T1104.<sup>[[10]](#references)</sup>
+Une première étape discrète effectue un inventaire et ne fait passer que certains systèmes à un canal de deuxième étape sans lien avec le premier. Le deuxième point de terminaison, le protocole et le processus peuvent ne partager aucune infrastructure avec le premier. Cela limite l’exposition de l’infrastructure à capacités avancées et est explicitement modélisé dans ATT&CK sous T1104.<sup>[[10]](#references)</sup>
 
-**Détection :** corrélez `processus réseau initial -> état téléchargé/configuré -> nouveau processus ou injection -> destination sans lien` ; ne clôturez pas l’incident après le blocage du premier domaine.
+**Détection :** faites le rapprochement de `first network process -> downloaded/configured state -> new process or injection -> unrelated destination` ; ne clôturez pas l’incident après avoir bloqué le premier domaine.
 
-### Traduction de relais entre protocoles
+### <span class="translation-source-anchor" id="cross-protocol-relay-translation"></span>Relais avec traduction interprotocoles
 
-Différents sauts traduisent HTTPS, QUIC, WebSocket, DNS, SSH ou une API de file de messages au lieu de transférer les paquets de manière transparente. La traduction supprime une empreinte de protocole unique de bout en bout, mais crée des passerelles aux délais, tampons et conversions sémantiques caractéristiques. Le tunneling de protocoles (T1572) peut être combiné à des proxies et à l’usurpation de services.<sup>[[11]](#references)</sup>
+Les différents relais traduisent les protocoles HTTPS, QUIC, WebSocket, DNS, SSH ou une API de file d’attente de messages, au lieu de transférer les paquets de manière transparente. La traduction efface une empreinte de protocole unique de bout en bout, mais crée des passerelles aux caractéristiques distinctives en matière de temporisation, de mise en mémoire tampon et de conversion sémantique. Le tunneling de protocoles (T1572) peut être combiné à des proxys et à l’usurpation de services.<sup>[[11]](#references)</sup>
 
-**Détection :** recherchez des hôtes passerelles qui reçoivent un protocole et en initient un autre avec des volumes d’octets et des délais étroitement corrélés ; comparez l’intention du point de terminaison au protocole réellement transporté.
+**Détection :** recherchez les hôtes passerelles qui reçoivent un protocole et en initient un autre, avec des comportements étroitement corrélés en volume et en durée ; comparez l’intention du point de terminaison au protocole réellement transporté.
 
-### Activation passive sur des appareils edge
+### <span class="translation-source-anchor" id="passive-activation-on-edge-devices"></span>Activation passive sur les appareils en périphérie
 
-Au lieu d’émettre des beacons, un implant surveille le trafic qui atteint déjà un routeur/VPN et ne s’active qu’à la réception d’une valeur magique, d’un motif de port source ou d’un jeton authentifié. Le trafic normal continue vers le véritable service. ATT&CK appelle cela Traffic Signaling (T1205), avec des exemples documentés concernant des appareils réseau et des groupes APT.<sup>[[12]](#references)</sup>
+Au lieu d’émettre des balises, un implant surveille le trafic qui atteint déjà un routeur ou un VPN et ne s’active qu’à la réception d’une valeur magique, d’un motif de port source ou d’un jeton authentifié. Le trafic normal continue d’être acheminé vers le véritable service. ATT&CK désigne cette technique sous le nom de Traffic Signaling (T1205) et cite des exemples documentés impliquant des appareils réseau et des groupes APT.<sup>[[12]](#references)</sup>
 
-**Détection :** vérifiez l’intégrité du firmware et des fichiers, capturez les paquets bruts pendant une investigation autorisée, recherchez les filtres de socket inattendus et les différences de comportement du service. L’absence de beacon périodique ne prouve pas qu’un appareil edge est sain.
+**Détection :** vérifiez l’intégrité du micrologiciel et des fichiers, effectuez une capture brute des paquets lors d’une investigation autorisée, et recherchez les filtres de socket inattendus ainsi que les différences de comportement du service. L’absence de balise périodique ne prouve pas qu’un appareil périphérique est sain.
 
-### Rotation des origines serverless et éphémères
+### <span class="translation-source-anchor" id="serverless-and-ephemeral-origin-rotation"></span>Rotation d’origines sans serveur et éphémères
 
-Une façade conserve une identité logique stable, tandis que des fonctions/conteneurs de courte durée gèrent différentes étapes dans plusieurs régions/comptes. Cela réduit la durée de présence sur disque et le recours à des IP d’origine fixes, mais les données du plan de contrôle — création, image/couche, rôle, secret, identifiant de requête et facturation — deviennent le graphe durable.
+Une façade conserve une identité logique stable, tandis que des fonctions ou conteneurs éphémères gèrent différentes étapes dans plusieurs régions ou comptes. Cela réduit la durée de vie sur disque et le recours à des adresses IP d’origine fixes, mais les données de télémétrie du plan de contrôle — création, image/couche, rôle, secret, ID de requête et facturation — deviennent le graphe persistant.
 
-**Détection :** conservez les journaux d’audit cloud et d’invocation en dehors de la charge de travail ; regroupez les modèles de déploiement, les rôles, les clés d’environnement et les relations entre façade et origine.
+**Détection :** conservez les journaux d’audit du cloud et d’invocation hors de la charge de travail ; regroupez les modèles de déploiement, les rôles, les clés d’environnement et les relations entre façades et origines.
 
-### Diversité des couches de confidentialité
+### <span class="translation-source-anchor" id="privacy-layer-diversity"></span>Diversité des couches de confidentialité
 
-Une opération peut délibérément éviter une chaîne homogène : par exemple, un canal utilise un relais loué, les commandes passent par un objet public, la sortie utilise une liaison cellulaire de laboratoire contrôlée et l’administration un réseau distinct de l’organisation. Cela réduit l’intérêt de compromettre un fournisseur unique, mais accroît les risques liés à la corrélation temporelle entre couches et aux erreurs opérationnelles.
+Une opération peut délibérément éviter une chaîne homogène : par exemple, un canal utilise un relais loué, le pilotage s’appuie sur un objet public, la sortie passe par une liaison cellulaire d’un laboratoire détenu et l’administration utilise le réseau d’une autre organisation. Cela réduit l’intérêt de compromettre un seul fournisseur, mais accroît les risques liés à la corrélation temporelle entre les couches et aux erreurs opérationnelles.
 
-**Détection :** établissez des chronologies de campagne à partir des capteurs d’identité, DNS, SaaS, réseau et cloud. Recherchez des transitions d’état synchronisées plutôt que des indicateurs identiques.
+**Détection :** établissez des chronologies de campagne à partir des données des capteurs d’identité, DNS, SaaS, réseau et cloud. Recherchez des transitions d’état synchronisées plutôt que des indicateurs identiques.
 
-### Dead drops décentralisés ou reposant sur des journaux de transparence
+### <span class="translation-source-anchor" id="decentralized-or-transparency-log-dead-drops"></span>Boîtes mortes décentralisées ou reposant sur des journaux de transparence
 
-Un acteur peut placer un petit pointeur chiffré dans n’importe quel système public durable en ajout seulement, stockage adressé par contenu ou flux de type journal de transparence. L’objet public est résilient, mais son index/hash de contenu exact et le comportement d’interrogation du client deviennent des identifiants stables.
+Un acteur peut déposer un petit pointeur chiffré dans n’importe quel système public durable en ajout seul, stockage adressable par contenu ou flux de type journal de transparence. L’objet public est résilient, mais son index exact ou son hachage de contenu, ainsi que le comportement d’interrogation périodique du client, deviennent des identifiants stables.
 
-**Détection :** consignez les identifiants complets des API/objets et les hashes des réponses ; déclenchez une alerte lorsqu’un processus inhabituel interroge des objets immuables, puis les décode ou établit de nouvelles connexions.
+**Détection :** consignez les identifiants complets des API et des objets ainsi que les hachages des réponses ; déclenchez une alerte lorsque des processus non standards interrogent des objets immuables, puis procèdent à un décodage ou établissent de nouvelles connexions.
 
-### Opérations différées de type store-and-forward
+### <span class="translation-source-anchor" id="delayed-store-and-forward-operations"></span>Opérations différées de stockage et retransmission
 
-Le C2 interactif crée de fortes corrélations temporelles. Une architecture store-and-forward regroupe des tâches chiffrées et renvoie les résultats quelques minutes ou quelques heures plus tard par une autre file ou un transfert physique. Elle sacrifie la réactivité au profit d’une corrélation temporelle de bout en bout plus faible.
+Un C2 interactif crée une forte corrélation temporelle. Une conception de stockage et retransmission regroupe les tâches chiffrées et renvoie les résultats quelques minutes ou quelques heures plus tard, par l’intermédiaire d’une autre file d’attente ou d’un transfert physique. Elle sacrifie la réactivité au profit d’une corrélation temporelle de bout en bout plus faible.
 
-**Détection :** élargissez les fenêtres de corrélation, modélisez les accès périodiques aux files et examinez la préparation des points de terminaison. Le regroupement déplace le signal des délais entre paquets vers le comportement planifié des processus/fichiers ; il ne l’efface pas.
+**Détection :** élargissez les fenêtres de corrélation, modélisez les accès périodiques aux files d’attente et examinez le stockage intermédiaire sur les terminaux. Le traitement par lots déplace le signal du minutage des paquets vers le comportement planifié des processus et des fichiers ; il ne le fait pas disparaître.
 
-## Revue de conception : raisonner en observateurs
+## <span class="translation-source-anchor" id="design-review-think-in-observers"></span>Revue de conception : raisonnez en termes d’observateurs
 
 Pour chaque chemin, remplissez ce tableau avant le déploiement et après la collecte :
 
-| Couche | Voit la source ? | Voit la destination ? | Voit le contenu ? | Identifiants stables | Conservation/propriétaire légal |
+| Couche | Voit la source ? | Voit la destination ? | Voit le contenu ? | Identifiants stables | Responsable de la conservation/des obligations légales |
 |---|---:|---:|---:|---|---|
 | réseau local/opérateur | | | | | |
 | service d’entrée/d’accès | | | | | |
 | opérateur(s) de transit | | | | | |
-| sortie/redirector/CDN | | | | | |
+| exit/redirector/CDN | | | | | |
 | DNS faisant autorité/bureau d’enregistrement | | | | | |
 | cible | | | | | |
-| fournisseur de compte/paiement | | | | | |
+| fournisseur de compte/de paiement | | | | | |
 
-Si un fournisseur ordinaire peut remplir toutes les colonnes, l’architecture masque l’activité à la cible, mais ne garantit pas une séparation robuste. Si aucun responsable interne ne peut relier l’activité à une mission, l’architecture ne convient pas à une red team professionnelle.
+Si un seul fournisseur ordinaire peut remplir toutes les colonnes, l’architecture dissimule l’activité à la cible, mais n’assure pas une séparation robuste. Si aucun responsable interne ne peut relier l’activité à une mission, cette architecture ne convient pas à une équipe professionnelle de red team.
 
 ## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [MITRE ATT&CK — Acquisition d’infrastructure (T1583), compromission d’infrastructure (T1584) et proxy (T1090)](https://attack.mitre.org/techniques/T1584/)
 - [2] [Google Cloud/Mandiant — Des acteurs d’espionnage liés à la Chine utilisent des réseaux ORB](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
-- [3] [MITRE ATT&CK — Proxy multi-sauts (T1090.003)](https://attack.mitre.org/techniques/T1090/003/)
-- [4] [MITRE ATT&CK — Domain Fronting (T1090.004)](https://attack.mitre.org/techniques/T1090/004/)
-- [5] [MITRE ATT&CK — Fast Flux DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)
+- [3] [MITRE ATT&CK — Proxy à plusieurs sauts (T1090.003)](https://attack.mitre.org/techniques/T1090/003/)
+- [4] [MITRE ATT&CK — Fronting de domaine (T1090.004)](https://attack.mitre.org/techniques/T1090/004/)
+- [5] [MITRE ATT&CK — DNS à flux rapide (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)
 - [6] [MITRE ATT&CK — Compromission d’infrastructure : domaines (T1584.001)](https://attack.mitre.org/techniques/T1584/001/)
-- [7] [MITRE ATT&CK — Service Web : Dead Drop Resolver (T1102.001)](https://attack.mitre.org/techniques/T1102/001/)
+- [7] [MITRE ATT&CK — Service Web : résolveur de dépôt mort (T1102.001)](https://attack.mitre.org/techniques/T1102/001/)
 - [8] [MITRE ATT&CK — Création de comptes (T1585)](https://attack.mitre.org/techniques/T1585/)
 - [9] [MITRE ATT&CK — Service Web : communication unidirectionnelle (T1102.003)](https://attack.mitre.org/techniques/T1102/003/)
-- [10] [MITRE ATT&CK — Canaux en plusieurs étapes (T1104)](https://attack.mitre.org/techniques/T1104/)
-- [11] [MITRE ATT&CK — Tunneling de protocoles (T1572)](https://attack.mitre.org/techniques/T1572/)
-- [12] [MITRE ATT&CK — Traffic Signaling (T1205)](https://attack.mitre.org/techniques/T1205/)
-- [13] [Google Threat Intelligence Group — Démantèlement du plus grand réseau mondial de proxies résidentiels](https://cloud.google.com/blog/topics/threat-intelligence/disrupting-largest-residential-proxy-network)
-- [14] [Unit 42 — Les campagnes Shadow : révélation d’un espionnage mondial](https://unit42.paloaltonetworks.com/shadow-campaigns-uncovering-global-espionage/)
-- [15] [Unit 42 - La campagne Blinder Tunnel cible des infrastructures irakiennes](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
-- [16] [RemControl : l’IA a créé les superpositions. Les victimes perdent leurs PIN](https://www.group-ib.com/blog/remcontrol-android-banking-trojan/)
-- [17] [Check Point Research — Des astuces du passé déployées via des binaires signés de ChatGPT et Claude](https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/)
+- [10] [MITRE ATT&CK — Canaux à plusieurs étapes (T1104)](https://attack.mitre.org/techniques/T1104/)
+- [11] [MITRE ATT&CK — Tunnellisation de protocole (T1572)](https://attack.mitre.org/techniques/T1572/)
+- [12] [MITRE ATT&CK — Signalisation du trafic (T1205)](https://attack.mitre.org/techniques/T1205/)
+- [13] [Google Threat Intelligence Group — Démantèlement du plus grand réseau de proxy résidentiel au monde](https://cloud.google.com/blog/topics/threat-intelligence/disrupting-largest-residential-proxy-network)
+- [14] [Unit 42 — Les campagnes de l’ombre : révéler l’espionnage mondial](https://unit42.paloaltonetworks.com/shadow-campaigns-uncovering-global-espionage/)
+- [15] [Unit 42 - La campagne Blinder Tunnel cible les infrastructures irakiennes](https://unit42.paloaltonetworks.com/blinder-tunnel-targets-critical-infrastructure/)
+- [16] [RemControl : l’IA a créé les superpositions. Les victimes perdent leurs codes PIN](https://www.group-ib.com/blog/remcontrol-android-banking-trojan/)
+- [17] [Check Point Research — Des astuces d’antan déployées via des binaires signés de ChatGPT et Claude](https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/)
 
 {{#include ../banners/hacktricks-training.md}}

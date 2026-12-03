@@ -14,7 +14,7 @@ source ang/bin/activate
 pip install angr
 ```
 
-## Actions de base
+## <span class="translation-source-anchor" id="basic-actions"></span>Actions de base
 
 ```python
 import angr
@@ -34,9 +34,9 @@ proj.filename #Get filename "/bin/true"
 angr.Project('examples/fauxware/fauxware', main_opts={'backend': 'blob', 'arch': 'i386'}, lib_opts={'libc.so.6': {'backend': 'elf'}})
 ```
 
-## Informations sur les objets chargés et l’objet principal
+## <span class="translation-source-anchor" id="loaded-and-main-object-information"></span>Informations sur l’objet chargé et l’objet principal
 
-### Données chargées
+### <span class="translation-source-anchor" id="loaded-data"></span>Données chargées
 
 ```python
 #LOADED DATA
@@ -61,7 +61,7 @@ proj.loader.all_pe_objects #Get all binaries loaded (Windows)
 proj.loader.find_object_containing(0x400000)#Get object loaded in an address "<ELF Object fauxware, maps [0x400000:0x60105f]>"
 ```
 
-### Objet principal
+### <span class="translation-source-anchor" id="main-object"></span>Objet principal
 
 ```python
 #Main Object (main binary loaded)
@@ -77,7 +77,7 @@ obj.plt['strcmp'] #Get plt address of a funcion (0x400550)
 obj.reverse_plt[0x400550] #Get function from plt address ('strcmp')
 ```
 
-### Symboles et relocalisations
+### <span class="translation-source-anchor" id="symbols-and-relocations"></span>Symboles et relocalisations
 
 ```python
 strcmp = proj.loader.find_symbol('strcmp') #<Symbol "strcmp" in libc.so.6 at 0x1089cd0>
@@ -96,7 +96,7 @@ main_strcmp.is_import #True
 main_strcmp.resolvedby #<Symbol "strcmp" in libc.so.6 at 0x1089cd0>
 ```
 
-### Blocs
+### <span class="translation-source-anchor" id="blocks"></span>Blocs
 
 ```python
 #Blocks
@@ -106,9 +106,9 @@ block.instructions #"0xb" Get number of instructions
 block.instruction_addrs #Get instructions addresses "[0x401670, 0x401672, 0x401675, 0x401676, 0x401679, 0x40167d, 0x40167e, 0x40167f, 0x401686, 0x40168d, 0x401694]"
 ```
 
-## Analyse dynamique
+## <span class="translation-source-anchor" id="dynamic-analysis"></span>Analyse dynamique
 
-### Gestionnaire de simulation, états
+### <span class="translation-source-anchor" id="simulation-manager-states"></span>Gestionnaire de simulation, états
 
 ```python
 #Live States
@@ -133,13 +133,13 @@ simgr.step() #Execute one step
 simgr.active[0].regs.rip #Get RIP from the last state
 ```
 
-### Appeler des fonctions
+### <span class="translation-source-anchor" id="calling-functions"></span>Appel de fonctions
 
-- Vous pouvez transmettre une liste d’arguments via `args` et un dictionnaire de variables d’environnement via `env` à `entry_state` et `full_init_state`. Les valeurs de ces structures peuvent être des chaînes ou des vecteurs de bits, et seront sérialisées dans l’état comme arguments et variables d’environnement de l’exécution simulée. Par défaut, `args` est une liste vide. Si le programme que vous analysez s’attend à trouver au moins un `argv[0]`, vous devez donc toujours le fournir !
-- Si vous souhaitez que `argc` soit symbolique, vous pouvez transmettre un vecteur de bits symbolique comme `argc` aux constructeurs `entry_state` et `full_init_state`. Attention : dans ce cas, vous devez également ajouter à l’état obtenu une contrainte indiquant que la valeur de `argc` ne peut pas être supérieure au nombre d’arguments transmis dans `args`.
-- Pour utiliser l’état d’appel, appelez-le avec `.call_state(addr, arg1, arg2, ...)`, où `addr` est l’adresse de la fonction que vous souhaitez appeler et `argN` est le Nième argument de cette fonction, sous forme d’entier Python, de chaîne ou de tableau, ou de vecteur de bits. Si vous souhaitez allouer de la mémoire et transmettre réellement un pointeur vers un objet, vous devez l’encapsuler dans un `PointerWrapper`, par exemple `angr.PointerWrapper("point to me!")`. Les résultats de cette API peuvent être un peu imprévisibles, mais nous y travaillons.
+- Vous pouvez transmettre une liste d’arguments via `args` et un dictionnaire de variables d’environnement via `env` à `entry_state` et `full_init_state`. Les valeurs de ces structures peuvent être des chaînes ou des vecteurs de bits, et seront sérialisées dans l’état en tant qu’arguments et environnement de l’exécution simulée. La valeur par défaut de `args` est une liste vide. Par conséquent, si le programme que vous analysez s’attend à trouver au moins un `argv[0]`, vous devez toujours le fournir!
+- Si vous souhaitez que `argc` soit symbolique, vous pouvez transmettre un vecteur de bits symbolique en tant que `argc` aux constructeurs `entry_state` et `full_init_state`. Attention toutefois : dans ce cas, vous devez également ajouter à l’état résultant une contrainte indiquant que la valeur de argc ne peut pas être supérieure au nombre d’arguments transmis à `args`.
+- Pour utiliser l’état d’appel, appelez-le avec `.call_state(addr, arg1, arg2, ...)`, où `addr` est l’adresse de la fonction que vous souhaitez appeler et `argN` le Nième argument de cette fonction, sous forme d’entier Python, de chaîne, de tableau ou de vecteur de bits. Si vous souhaitez allouer de la mémoire et transmettre un pointeur vers un objet, vous devez l’encapsuler dans un PointerWrapper, par exemple `angr.PointerWrapper("point to me!")`. Les résultats de cette API peuvent être quelque peu imprévisibles, mais nous travaillons à améliorer la situation.
 
-### Vecteurs de bits
+### <span class="translation-source-anchor" id="bitvectors"></span>Vecteurs de bits
 
 ```python
 #BitVectors
@@ -150,7 +150,7 @@ bv.zero_extend(30) #Will add 30 zeros on the left of the bitvector
 bv.sign_extend(30) #Will add 30 zeros or ones on the left of the BV extending the sign
 ```
 
-### BitVectors symboliques et contraintes
+### <span class="translation-source-anchor" id="symbolic-bitvectors--constraints"></span>Vecteurs de bits symboliques et contraintes
 
 ```python
 x = state.solver.BVS("x", 64) #Symbolic variable BV of length 64
@@ -186,7 +186,7 @@ solver.min(expression) #minimum possible solution to the given expression.
 solver.max(expression) #maximum possible solution to the given expression.
 ```
 
-### Hooking
+### <span class="translation-source-anchor" id="hooking"></span>Accrochage
 
 ```python
 >>> stub_func = angr.SIM_PROCEDURES['stubs']['ReturnUnconstrained'] # this is a CLASS
@@ -206,15 +206,15 @@ True
 True
 ```
 
-De plus, vous pouvez utiliser `proj.hook_symbol(name, hook)`, en fournissant le nom d’un symbole comme premier argument, pour hooker l’adresse où se trouve le symbole<sup>[[1]](#references)</sup>
+De plus, vous pouvez utiliser `proj.hook_symbol(name, hook)`, en fournissant le nom d’un symbole comme premier argument, pour intercepter l’adresse où se trouve ce symbole<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="examples"></span>Exemples
 
-Pour des exemples pratiques de recherche de chemin, de modélisation des entrées, de hooks de fonction et de vérification des pointeurs d’instruction contrôlés par l’entrée, consultez [les exemples angr](angr-examples.md).
+Pour la recherche pratique de chemins, la modélisation des entrées, les hooks de fonctions et la vérification des pointeurs d’instruction contrôlés par les entrées, consultez les [exemples d’angr](angr-examples.md).
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Références
 
-- [1] [documentation angr](https://docs.angr.io/_/downloads/en/stable/pdf/)
+- [1] [documentation d’angr](https://docs.angr.io/_/downloads/en/stable/pdf/)
 {{#include ../../../banners/hacktricks-training.md}}
