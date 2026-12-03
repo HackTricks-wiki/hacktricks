@@ -1,25 +1,26 @@
-# macOS Sandbox
+# macOS-Sandbox
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Grundlegende Informationen
+## <span class="translation-source-anchor" id="basic-information"></span>Grundlegende Informationen
 
-MacOS Sandbox (ursprünglich Seatbelt genannt) **beschränkt Anwendungen**, die innerhalb der Sandbox ausgeführt werden, auf die **zulässigen Aktionen, die im Sandbox-Profil angegeben sind**, mit dem die App ausgeführt wird. Dies trägt dazu bei sicherzustellen, dass **die Anwendung nur auf erwartete Ressourcen zugreift**.
+Die macOS-Sandbox (ursprünglich Seatbelt genannt) **beschränkt Anwendungen** , die innerhalb der Sandbox ausgeführt werden, auf die **zulässigen Aktionen, die im Sandbox-Profil festgelegt sind** , mit dem die App ausgeführt wird. Dadurch wird sichergestellt, dass **die Anwendung nur auf erwartete Ressourcen zugreift**.
 
-Jede App mit dem **Entitlement** **`com.apple.security.app-sandbox`** wird innerhalb der Sandbox ausgeführt. **Apple-Binaries** werden normalerweise innerhalb einer Sandbox ausgeführt, und alle Anwendungen aus dem **App Store verfügen über dieses Entitlement**. Daher werden mehrere Anwendungen innerhalb der Sandbox ausgeführt.<sup>[[4]](#references)</sup>
+Jede App mit der **Berechtigung** **`com.apple.security.app-sandbox`** wird innerhalb der Sandbox ausgeführt. **Apple-Binärdateien** werden üblicherweise innerhalb einer Sandbox ausgeführt, und alle Anwendungen aus dem **App Store verfügen über diese Berechtigung**. Daher werden mehrere Anwendungen innerhalb der Sandbox ausgeführt.<sup>[[4]](#references)</sup>
 
-Um zu kontrollieren, was ein Prozess tun darf oder nicht, verfügt die **Sandbox über Hooks** in nahezu jeder Operation, die ein Prozess versuchen könnte (einschließlich der meisten Syscalls), wobei **MACF** verwendet wird. Je nach den **Entitlements** der App kann die Sandbox den Prozess jedoch weniger restriktiv behandeln.
+Um zu kontrollieren, was ein Prozess tun darf oder nicht, verfügt die **Sandbox über Hooks** für nahezu jeden Vorgang, den ein Prozess versuchen könnte (einschließlich der meisten Systemaufrufe), und verwendet dafür **MACF**. **Je nach** den **Berechtigungen** der App kann die Sandbox dem Prozess jedoch mehr Spielraum gewähren.
 
 Einige wichtige Komponenten der Sandbox sind:
 
-- Die **Kernel Extension** `/System/Library/Extensions/Sandbox.kext`
+- Die **Kernel-Erweiterung** `/System/Library/Extensions/Sandbox.kext`
 - Das **private Framework** `/System/Library/PrivateFrameworks/AppSandbox.framework`
 - Ein im Userland ausgeführter **Daemon** `/usr/libexec/sandboxd`
 - Die **Container** `~/Library/Containers`
 
-### Container
+### <span class="translation-source-anchor" id="containers"></span>Container
 
-Jede sandboxed Anwendung verfügt über einen eigenen Container in `~/Library/Containers/{CFBundleIdentifier}` :
+Jede Anwendung in einer Sandbox verfügt über einen eigenen Container unter `~/Library/Containers/{CFBundleIdentifier}`:
+
 ```bash
 ls -l ~/Library/Containers
 total 0
@@ -30,7 +31,9 @@ drwx------@ 4 username  staff  128 Mar 25 14:14 com.apple.Accessibility-Settings
 drwx------@ 4 username  staff  128 Mar 25 14:10 com.apple.ActionKit.BundledIntentHandler
 [...]
 ```
-In jedem Bundle-ID-Ordner finden sich die **plist** und das **Datenverzeichnis** der App mit einer Struktur, die den Home-Ordner nachahmt:
+
+Im Ordner der jeweiligen Bundle-ID finden Sie die **Plist-Datei** und das **Datenverzeichnis** der App mit einer Struktur, die dem Benutzerordner nachempfunden ist:
+
 ```bash
 cd /Users/username/Library/Containers/com.apple.Safari
 ls -la
@@ -53,10 +56,12 @@ lrwxr-xr-x   1 username  staff    20 Mar 24 18:02 Pictures -> ../../../../Pictur
 drwx------   2 username  staff    64 Mar 24 18:02 SystemData
 drwx------   2 username  staff    64 Mar 24 18:02 tmp
 ```
-> [!CAUTION]
-> Beachte, dass die App selbst dann **Berechtigungen** für den Zugriff auf andere Ordner benötigt, wenn die Symlinks vorhanden sind, um aus der Sandbox zu „entkommen“. Diese Berechtigungen befinden sich in der **`.plist`** unter `RedirectablePaths`.
 
-Die **`SandboxProfileData`** sind die kompilierte Sandbox-Profile-CFData, die in B64 escaped wurde.
+> [!CAUTION]
+> Beachten Sie, dass die Symlinks zwar dazu dienen, die Sandbox zu „verlassen“ und auf andere Ordner zuzugreifen, die App dafür aber weiterhin **über die erforderlichen Berechtigungen** verfügen muss, um darauf zuzugreifen. Diese Berechtigungen sind in der **`.plist`** unter `RedirectablePaths` festgelegt.
+
+**`SandboxProfileData`** sind die kompilierten Sandbox-Profile als CFData, in B64 kodiert.
+
 ```bash
 # Get container config
 ## You need FDA to access the file, not even just root can read it
@@ -69,50 +74,52 @@ AAAhAboBAAAAAAgAAABZAO4B5AHjBMkEQAUPBSsGPwsgASABHgEgASABHwEf...
 
 # In this file you can find the entitlements:
 <key>Entitlements</key>
-<dict>
-<key>com.apple.MobileAsset.PhishingImageClassifier2</key>
-<true/>
-<key>com.apple.accounts.appleaccount.fullaccess</key>
-<true/>
-<key>com.apple.appattest.spi</key>
-<true/>
-<key>keychain-access-groups</key>
-<array>
-<string>6N38VWS5BX.ru.keepcoder.Telegram</string>
-<string>6N38VWS5BX.ru.keepcoder.TelegramShare</string>
-</array>
+	<dict>
+		<key>com.apple.MobileAsset.PhishingImageClassifier2</key>
+		<true/>
+		<key>com.apple.accounts.appleaccount.fullaccess</key>
+		<true/>
+		<key>com.apple.appattest.spi</key>
+		<true/>
+		<key>keychain-access-groups</key>
+		<array>
+			<string>6N38VWS5BX.ru.keepcoder.Telegram</string>
+			<string>6N38VWS5BX.ru.keepcoder.TelegramShare</string>
+		</array>
 [...]
 
 # Some parameters
 <key>Parameters</key>
-<dict>
-<key>_HOME</key>
-<string>/Users/username</string>
-<key>_UID</key>
-<string>501</string>
-<key>_USER</key>
-<string>username</string>
+	<dict>
+		<key>_HOME</key>
+		<string>/Users/username</string>
+		<key>_UID</key>
+		<string>501</string>
+		<key>_USER</key>
+		<string>username</string>
 [...]
 
 # The paths it can access
 <key>RedirectablePaths</key>
-<array>
-<string>/Users/username/Downloads</string>
-<string>/Users/username/Documents</string>
-<string>/Users/username/Library/Calendars</string>
-<string>/Users/username/Desktop</string>
+	<array>
+		<string>/Users/username/Downloads</string>
+		<string>/Users/username/Documents</string>
+		<string>/Users/username/Library/Calendars</string>
+		<string>/Users/username/Desktop</string>
 <key>RedirectedPaths</key>
-<array/>
+	<array/>
 [...]
 ```
+
 > [!WARNING]
-> Alles, was von einer sandboxed application erstellt oder geändert wird, erhält das **quarantine attribute**. Dies kann einen sandbox escape verhindern, indem Gatekeeper ausgelöst wird, wenn die sandboxed application versucht, etwas mit **`open`** auszuführen.
+> Alles, was von einer Anwendung in einer Sandbox erstellt oder geändert wird, erhält das **Quarantäneattribut**. Dadurch kann ein Ausbruch aus der Sandbox verhindert werden: Wenn die Anwendung versucht, mit **`open`** etwas auszuführen, wird Gatekeeper ausgelöst.
 
-## Sandbox-Profile
+## <span class="translation-source-anchor" id="sandbox-profiles"></span>Sandbox-Profile
 
-Die Sandbox-Profile sind Konfigurationsdateien, die angeben, was in dieser **Sandbox** **erlaubt/verboten** sein wird. Sie verwenden die **Sandbox Profile Language (SBPL)**, die die Programmiersprache [**Scheme**](<https://en.wikipedia.org/wiki/Scheme_(programming_language)>) verwendet.
+Sandbox-Profile sind Konfigurationsdateien, die festlegen, was in der jeweiligen **Sandbox** **erlaubt bzw. verboten** ist. Sie verwenden die **Sandbox Profile Language (SBPL)**, die auf der Programmiersprache [**Scheme**](<https://en.wikipedia.org/wiki/Scheme_(programming_language)>) basiert.
 
-Hier findest du ein Beispiel:
+Hier finden Sie ein Beispiel:
+
 ```scheme
 (version 1) ; First you get the version
 
@@ -121,42 +128,46 @@ Hier findest du ein Beispiel:
 (allow network*) ; You can use wildcards and allow everything
 
 (allow file-read* ; You can specify where to apply the rule
-(subpath "/Users/username/")
-(literal "/tmp/afile")
-(regex #"^/private/etc/.*")
+    (subpath "/Users/username/")
+    (literal "/tmp/afile")
+    (regex #"^/private/etc/.*")
 )
 
 (allow mach-lookup
-(global-name "com.apple.analyticsd")
+    (global-name "com.apple.analyticsd")
 )
 ```
-> [!TIP]
-> Sieh dir diese [**research**](https://reverse.put.as/2011/09/14/apple-sandbox-guide-v1-0/) **an, um weitere Aktionen zu prüfen, die erlaubt oder verweigert werden können.**<sup>[[5]](#references)</sup>
->
-> Beachte, dass in der kompilierten Version eines Profils die Namen der Operationen durch ihre Einträge in einem Array ersetzt werden, das der dylib und dem kext bekannt ist. Dadurch wird die kompilierte Version kürzer und schwieriger zu lesen.
 
-Wichtige **Systemdienste** laufen ebenfalls innerhalb ihrer eigenen benutzerdefinierten **sandbox**, beispielsweise der Dienst `mdnsresponder`. Diese benutzerdefinierten **sandbox profiles** findest du unter:
+> [!TIP]
+> Lesen Sie diese [**Recherche**](https://reverse.put.as/2011/09/14/apple-sandbox-guide-v1-0/), um **weitere Aktionen zu finden, die zugelassen oder verweigert werden können.**<sup>[[5]](#references)</sup>
+>
+> Beachten Sie, dass in der kompilierten Version eines Profils die Namen der Vorgänge durch ihre Einträge in einem Array ersetzt werden, das der dylib und dem kext bekannt ist. Dadurch ist die kompilierte Version kürzer und schwerer zu lesen.
+
+Wichtige **Systemdienste** laufen ebenfalls in ihrer eigenen, benutzerdefinierten **Sandbox** , beispielsweise der Dienst `mdnsresponder`. Diese benutzerdefinierten **Sandbox-Profile** finden Sie unter:
 
 - **`/usr/share/sandbox`**
 - **`/System/Library/Sandbox/Profiles`**
-- Weitere sandbox profiles können unter [https://github.com/s7ephen/OSX-Sandbox--Seatbelt--Profiles](https://github.com/s7ephen/OSX-Sandbox--Seatbelt--Profiles) geprüft werden.
-- In iOS befinden sich die platform profile innerhalb des sandbox `.kext` im `_platform_profile_data` innerhalb der Binärdatei.
+- Andere Sandbox-Profile können unter [https://github.com/s7ephen/OSX-Sandbox--Seatbelt--Profiles](https://github.com/s7ephen/OSX-Sandbox--Seatbelt--Profiles) überprüft werden.
+- Unter iOS befinden sich die Plattformprofile innerhalb der Sandbox `.kext`, innerhalb von `_platform_profile_data` in der Binärdatei.
 
-**App Store**-Apps verwenden das **profile** **`/System/Library/Sandbox/Profiles/application.sb`**. In diesem Profil kannst du prüfen, wie Entitlements wie **`com.apple.security.network.server`** einem Prozess die Nutzung des Netzwerks erlauben.
+Apps aus dem **App Store** verwenden das **Profil** **`/System/Library/Sandbox/Profiles/application.sb`**. In diesem Profil können Sie überprüfen, wie Berechtigungen wie **`com.apple.security.network.server`** einem Prozess die Netzwerknutzung ermöglichen.
 
-Anschließend verwenden einige **Apple daemon services** verschiedene Profile, die sich in `/System/Library/Sandbox/Profiles/*.sb` oder `/usr/share/sandbox/*.sb` befinden. Diese Sandboxes werden in der main function angewendet, die die API `sandbox_init_XXX` aufruft.<sup>[[3]](#references)</sup>
+Einige **Apple-Daemon-Dienste** verwenden dann andere Profile, die sich unter `/System/Library/Sandbox/Profiles/*.sb` oder `/usr/share/sandbox/*.sb` befinden. Diese Sandboxes werden in der Hauptfunktion angewendet, die die API `sandbox_init_XXX` aufruft.<sup>[[3]](#references)</sup>
 
-**SIP** ist ein Sandbox profile namens platform_profile in `/System/Library/Sandbox/rootless.conf`.
+**SIP** ist ein Sandbox-Profil namens platform_profile in `/System/Library/Sandbox/rootless.conf`.
 
-### Beispiele für Sandbox-Profile
+### <span class="translation-source-anchor" id="sandbox-profile-examples"></span>Beispiele für Sandbox-Profile
 
-Um eine Anwendung mit einem **bestimmten sandbox profile** zu starten, kannst du Folgendes verwenden:
+Um eine Anwendung mit einem **bestimmten Sandbox-Profil** zu starten, können Sie Folgendes verwenden:
+
 ```bash
 sandbox-exec -f example.sb /Path/To/The/Application
 sandbox-exec -n no-internet ping 8.8.8.8
 ```
+
 {{#tabs}}
 {{#tab name="touch"}}
+
 ```scheme:touch.sb
 (version 1)
 (deny default)
@@ -198,87 +209,94 @@ log show --style syslog --predicate 'eventMessage contains[c] "sandbox"' --last 
 (allow file-read-data (literal "/"))
 ; This one will work
 ```
+
 {{#endtab}}
 {{#endtabs}}
 
 > [!TIP]
-> Beachte, dass die von **Apple verfasste** **Software**, die unter **Windows** ausgeführt wird, keine zusätzlichen Sicherheitsvorkehrungen wie Application Sandboxing besitzt.
+> Beachten Sie, dass von **Apple entwickelter** **Software** , die unter **Windows** ausgeführt wird, **keine zusätzlichen Sicherheitsvorkehrungen** getroffen werden, etwa eine Anwendungs-Sandbox.
 
-Beispiele für Bypasses:
+Beispiele für Umgehungen:
 
 - [https://lapcatsoftware.com/articles/sandbox-escape.html](https://lapcatsoftware.com/articles/sandbox-escape.html)<sup>[[6]](#references)</sup>
 - [https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c) (sie können Dateien außerhalb der Sandbox schreiben, deren Name mit `~$` beginnt).<sup>[[7]](#references)</sup>
 
-### Sandbox Tracing
+### <span class="translation-source-anchor" id="sandbox-tracing"></span>Sandbox-Analyse
 
-#### Über ein Profil
+#### <span class="translation-source-anchor" id="via-profile"></span>Über ein Profil
 
-Es ist möglich, alle Prüfungen zu protokollieren, die die Sandbox jedes Mal durchführt, wenn eine Aktion überprüft wird. Erstelle dazu einfach das folgende Profil:
+Es ist möglich, alle Prüfungen der Sandbox bei jeder überprüften Aktion nachzuverfolgen. Erstellen Sie dazu einfach das folgende Profil:
+
 ```scheme:trace.sb
 (version 1)
 (trace /tmp/trace.out)
 ```
-Und dann führe einfach etwas mit diesem Profil aus:
+
+Führen Sie anschließend einfach etwas mit diesem Profil aus:
+
 ```bash
 sandbox-exec -f /tmp/trace.sb /bin/ls
 ```
-In `/tmp/trace.out` können Sie jede bei jedem Aufruf durchgeführte Sandbox-Prüfung sehen (daher gibt es zahlreiche Duplikate).
 
-Die Sandbox kann auch mit dem Parameter **`-t`** aufgezeichnet werden: `sandbox-exec -t /path/trace.out -p "(version 1)" /bin/ls`
+Unter `/tmp/trace.out` können Sie jede einzelne Sandbox-Prüfung sehen, die bei jedem Aufruf durchgeführt wurde (also viele Duplikate).
 
-#### Über die API
+Die Sandbox lässt sich auch mit dem Parameter **`-t`** nachverfolgen: `sandbox-exec -t /path/trace.out -p "(version 1)" /bin/ls`
 
-Die von `libsystem_sandbox.dylib` exportierte Funktion `sandbox_set_trace_path` ermöglicht die Angabe eines Trace-Dateinamens, in den die Sandbox-Prüfungen geschrieben werden.\
-Etwas Ähnliches ist auch durch den Aufruf von `sandbox_vtrace_enable()` möglich. Anschließend können die Fehlerprotokolle aus dem Puffer mit `sandbox_vtrace_report()` abgerufen werden.
+#### <span class="translation-source-anchor" id="via-api"></span>Über die API
 
-### Sandbox-Inspektion
+Die von `libsystem_sandbox.dylib` exportierte Funktion `sandbox_set_trace_path` ermöglicht die Angabe eines Dateinamens, in den Sandbox-Prüfungen geschrieben werden.\
+Ähnliches ist auch möglich, indem Sie `sandbox_vtrace_enable()` aufrufen und anschließend die Fehlerprotokolle aus dem Puffer mit `sandbox_vtrace_report()` abrufen.
 
-`libsandbox.dylib` exportiert eine Funktion namens sandbox_inspect_pid, die eine Liste des Sandbox-Status eines Prozesses (einschließlich Erweiterungen) liefert. Allerdings können nur Plattform-Binaries diese Funktion verwenden.
+### <span class="translation-source-anchor" id="sandbox-inspection"></span>Sandbox-Überprüfung
 
-### macOS- und iOS-Sandbox-Profile
+`libsandbox.dylib` exportiert eine Funktion namens sandbox_inspect_pid, die eine Liste des Sandbox-Status eines Prozesses (einschließlich Erweiterungen) liefert. Diese Funktion können jedoch nur Plattform-Binärdateien verwenden.
 
-macOS speichert System-Sandbox-Profile an zwei Speicherorten: **/usr/share/sandbox/** und **/System/Library/Sandbox/Profiles**.
+### <span class="translation-source-anchor" id="macos--ios-sandbox-profiles"></span>Sandbox-Profile für macOS und iOS
 
-Wenn eine Drittanbieteranwendung das Entitlement _**com.apple.security.app-sandbox**_ besitzt, wendet das System das Profil **/System/Library/Sandbox/Profiles/application.sb** auf diesen Prozess an.
+macOS speichert System-Sandbox-Profile an zwei Orten: **/usr/share/sandbox/** und **/System/Library/Sandbox/Profiles**.
 
-In iOS heißt das Standardprofil **container**, und es gibt keine SBPL-Textdarstellung davon. Im Speicher wird diese Sandbox für jede Berechtigung der Sandbox als binärer Allow/Deny-Baum dargestellt.
+Wenn eine Drittanbieteranwendung außerdem die Berechtigung _**com.apple.security.app-sandbox**_ besitzt, wendet das System auf diesen Prozess das Profil **/System/Library/Sandbox/Profiles/application.sb** an.
 
-### Benutzerdefiniertes SBPL in App-Store-Apps
+Unter iOS wird das Standardprofil **container** genannt, und uns liegt keine SBPL-Textdarstellung vor. Im Arbeitsspeicher wird diese Sandbox für jede Berechtigung als binärer Allow/Deny-Baum dargestellt.
 
-Unternehmen können ihre Apps möglicherweise **mit benutzerdefinierten Sandbox-Profilen** (anstatt mit dem Standardprofil) ausführen lassen. Dazu müssen sie das Entitlement **`com.apple.security.temporary-exception.sbpl`** verwenden, das von Apple autorisiert werden muss.
+### <span class="translation-source-anchor" id="custom-sbpl-in-app-store-apps"></span>Benutzerdefiniertes SBPL in App-Store-Apps
 
-Die Definition dieses Entitlements kann in **`/System/Library/Sandbox/Profiles/application.sb:`** überprüft werden.
+Unternehmen könnten ihre Apps möglicherweise **mit benutzerdefinierten Sandbox-Profilen** ausführen lassen (anstelle des Standardprofils). Dazu müssen sie die Berechtigung **`com.apple.security.temporary-exception.sbpl`** verwenden, die von Apple autorisiert werden muss.
+
+Die Definition dieser Berechtigung lässt sich hier überprüfen: **`/System/Library/Sandbox/Profiles/application.sb:`**
+
 ```scheme
 (sandbox-array-entitlement
-"com.apple.security.temporary-exception.sbpl"
-(lambda (string)
-(let* ((port (open-input-string string)) (sbpl (read port)))
-(with-transparent-redirection (eval sbpl)))))
+  "com.apple.security.temporary-exception.sbpl"
+  (lambda (string)
+    (let* ((port (open-input-string string)) (sbpl (read port)))
+      (with-transparent-redirection (eval sbpl)))))
 ```
-Dies wird den **String nach dieser Entitlement** als ein Sandbox-Profil **eval**uieren.
 
-### Kompilieren & Dekompilieren eines Sandbox-Profils
+Damit wird **die Zeichenfolge nach dieser Berechtigung ausgewertet** und als Sandbox-Profil verwendet.
 
-Das Tool **`sandbox-exec`** verwendet die Funktionen `sandbox_compile_*` aus `libsandbox.dylib`. Die wichtigsten exportierten Funktionen sind: `sandbox_compile_file` (erwartet einen Dateipfad, Parameter `-f`), `sandbox_compile_string` (erwartet einen String, Parameter `-p`), `sandbox_compile_name` (erwartet den Namen eines Containers, Parameter `-n`), `sandbox_compile_entitlements` (erwartet eine Entitlements-Plist).
+### <span class="translation-source-anchor" id="compiling--decompiling-a-sandbox-profile"></span>Kompilieren und Dekompilieren eines Sandbox-Profils
 
-Diese reverse-engineerte und [**open source-Version des Tools sandbox-exec**](https://newosxbook.com/src.jl?tree=listings&file=/sandbox_exec.c) ermöglicht es, **`sandbox-exec`** die kompilierten Sandbox-Profile in eine Datei schreiben zu lassen.
+Das Tool **`sandbox-exec`** verwendet die Funktionen `sandbox_compile_*` aus `libsandbox.dylib`. Die wichtigsten exportierten Funktionen sind: `sandbox_compile_file` (erwartet einen Dateipfad, Parameter `-f`), `sandbox_compile_string` (erwartet eine Zeichenfolge, Parameter `-p`), `sandbox_compile_name` (erwartet den Namen eines Containers, Parameter `-n`), `sandbox_compile_entitlements` (erwartet eine Entitlements-Plist).
 
-Um einen Prozess innerhalb eines Containers einzuschränken, kann er außerdem `sandbox_spawnattrs_set[container/profilename]` aufrufen und einen Container oder ein bereits vorhandenes Profil übergeben.
+Diese rückentwickelte und [**quelloffene Version des Tools sandbox-exec**](https://newosxbook.com/src.jl?tree=listings&file=/sandbox_exec.c) ermöglicht es, mit **`sandbox-exec`** das kompilierte Sandbox-Profil in eine Datei schreiben zu lassen.
 
-## Debug & Bypass der Sandbox
+Um einen Prozess in einem Container einzuschränken, könnte er außerdem `sandbox_spawnattrs_set[container/profilename]` aufrufen und einen Container oder ein vorhandenes Profil übergeben.
 
-Unter macOS müssen sich **Prozesse im Gegensatz zu iOS, wo Prozesse von Anfang an durch den Kernel sandboxed werden, selbst für die Sandbox entscheiden**. Das bedeutet, dass ein Prozess unter macOS nicht durch die Sandbox eingeschränkt wird, bis er sich aktiv dazu entscheidet, sie zu betreten, obwohl Apps aus dem App Store immer sandboxed sind.
+## <span class="translation-source-anchor" id="debug--bypass-sandbox"></span>Sandbox debuggen und umgehen
 
-Prozesse werden aus dem Userland automatisch sandboxed, wenn sie über das Entitlement `com.apple.security.app-sandbox` verfügen. Eine detaillierte Erklärung dieses Vorgangs findest du hier:
+Unter macOS müssen Prozesse – anders als unter iOS, wo der Kernel sie von Anfang an in einer Sandbox ausführt – **der Sandbox aktiv beitreten**. Das bedeutet, dass ein Prozess unter macOS erst dann durch die Sandbox eingeschränkt wird, wenn er sich aktiv dafür entscheidet, ihr beizutreten; App-Store-Apps werden jedoch immer in einer Sandbox ausgeführt.
+
+Prozesse werden im Userspace beim Start automatisch in einer Sandbox ausgeführt, wenn sie die Berechtigung `com.apple.security.app-sandbox` besitzen. Eine ausführliche Erklärung dieses Vorgangs finden Sie hier:
 
 
 {{#ref}}
 macos-sandbox-debug-and-bypass/
 {{#endref}}
 
-## **Sandbox Extensions**
+## <span class="translation-source-anchor" id="sandbox-extensions"></span>**Sandbox-Erweiterungen**
 
-Extensions ermöglichen es, einem Objekt weitere Berechtigungen zu gewähren, und werden durch den Aufruf einer der folgenden Funktionen vergeben:
+Erweiterungen ermöglichen es, einem Objekt zusätzliche Berechtigungen zu erteilen. Sie werden durch den Aufruf einer der folgenden Funktionen vergeben:
 
 - `sandbox_issue_extension`
 - `sandbox_extension_issue_file[_with_new_type]`
@@ -288,29 +306,31 @@ Extensions ermöglichen es, einem Objekt weitere Berechtigungen zu gewähren, un
 - `sandbox_extension_issue_generic`
 - `sandbox_extension_issue_posix_ipc`
 
-Die Extensions werden im zweiten MACF-Label-Slot gespeichert, auf den über die Credentials des Prozesses zugegriffen werden kann. Das folgende **`sbtool`** kann auf diese Informationen zugreifen.
+Die Erweiterungen werden im zweiten MACF-Label-Slot gespeichert, auf den über die Prozess-Credentials zugegriffen werden kann. Mit folgendem **`sbtool`** lassen sich diese Informationen abrufen.
 
-Beachte, dass Extensions normalerweise von dazu berechtigten Prozessen vergeben werden. Beispielsweise vergibt `tccd` den Extension-Token von `com.apple.tcc.kTCCServicePhotos`, wenn ein Prozess versucht, auf die Fotos zuzugreifen, und dies in einer XPC-Nachricht erlaubt wurde. Anschließend muss der Prozess den Extension-Token konsumieren, damit er ihm hinzugefügt wird.\
-Beachte, dass Extension-Tokens lange Hexadezimalwerte sind, die die gewährten Berechtigungen kodieren. Sie enthalten jedoch nicht die zulässige PID als fest codierten Wert. Das bedeutet, dass jeder Prozess mit Zugriff auf den Token von **mehreren Prozessen konsumiert werden kann**.
+Beachten Sie, dass Erweiterungen üblicherweise von dazu berechtigten Prozessen vergeben werden. Beispielsweise erteilt `tccd` das Erweiterungstoken `com.apple.tcc.kTCCServicePhotos`, wenn ein Prozess in einer XPC-Nachricht versucht hat, auf Fotos zuzugreifen, und der Zugriff erlaubt wurde. Anschließend muss der Prozess das Erweiterungstoken verwenden, damit es ihm hinzugefügt wird.\
+Beachten Sie, dass Erweiterungstoken lange Hexadezimalzeichenfolgen sind, die die erteilten Berechtigungen codieren. Allerdings ist darin keine zulässige PID fest codiert. Das bedeutet, dass jedes Verfahren mit Zugriff auf das Token dieses **von mehreren Prozessen verwenden lassen** kann.
 
-Beachte außerdem, dass Extensions eng mit Entitlements verbunden sind. Bestimmte Entitlements können daher automatisch bestimmte Extensions gewähren.
+Beachten Sie außerdem, dass Erweiterungen eng mit Berechtigungen verknüpft sind. Bestimmte Berechtigungen können daher bestimmte Erweiterungen automatisch gewähren.
 
-### **PID-Berechtigungen prüfen**
+### <span class="translation-source-anchor" id="check-pid-privileges"></span>**PID-Berechtigungen überprüfen**
 
-[**Laut dieser Quelle**](https://www.youtube.com/watch?v=mG715HcDgO8&t=3011s) können die **`sandbox_check`**-Funktionen (es handelt sich um einen `__mac_syscall`) prüfen, **ob eine Operation von der Sandbox erlaubt wird oder nicht**, und zwar für eine bestimmte PID, ein Audit-Token oder eine eindeutige ID.<sup>[[8]](#references)</sup>
+[**Demnach**](https://www.youtube.com/watch?v=mG715HcDgO8&t=3011s) können die Funktionen **`sandbox_check`** (ein `__mac_syscall`) überprüfen, **ob eine Operation** von der Sandbox für eine bestimmte PID zugelassen wird, ein Audit-Token oder eine eindeutige ID.<sup>[[8]](#references)</sup>
 
-Das [**Tool sbtool**](http://newosxbook.com/src.jl?tree=listings&file=sbtool.c) (hier [kompiliert zu finden](https://newosxbook.com/articles/hitsb.html)) kann prüfen, ob eine PID bestimmte Aktionen ausführen kann:
+Das [**Tool sbtool**](http://newosxbook.com/src.jl?tree=listings&file=sbtool.c) (hier [kompiliert zu finden](https://newosxbook.com/articles/hitsb.html)) kann prüfen, ob ein PID bestimmte Aktionen ausführen kann:
+
 ```bash
 sbtool <pid> mach #Check mac-ports (got from launchd with an api)
 sbtool <pid> file /tmp #Check file access
 sbtool <pid> inspect #Gives you an explanation of the sandbox profile and extensions
 sbtool <pid> all
 ```
-### \[un]suspend
 
-Es ist auch möglich, die Sandbox mithilfe der Funktionen `sandbox_suspend` und `sandbox_unsuspend` aus `libsystem_sandbox.dylib` zu suspendieren und die Suspendierung aufzuheben.
+### <span class="translation-source-anchor" id="unsuspend"></span>\[ent]sperren
 
-Beachte, dass beim Aufruf der Suspendierungsfunktion einige Entitlements überprüft werden, um den Aufrufer für den Aufruf zu autorisieren, etwa:
+Es ist auch möglich, die Sandbox mit den Funktionen `sandbox_suspend` und `sandbox_unsuspend` aus `libsystem_sandbox.dylib` anzuhalten und fortzusetzen.
+
+Beachte, dass zum Aufrufen der Anhaltefunktion bestimmte Berechtigungen überprüft werden, um den Aufrufer dazu zu autorisieren, beispielsweise:
 
 - com.apple.private.security.sandbox-manager
 - com.apple.security.print
@@ -318,74 +338,74 @@ Beachte, dass beim Aufruf der Suspendierungsfunktion einige Entitlements überpr
 
 ## mac_syscall
 
-Dieser Systemaufruf (#381) erwartet als erstes Argument einen String, der das auszuführende Modul angibt, und anschließend im zweiten Argument einen Code, der die auszuführende Funktion angibt. Das dritte Argument hängt dann von der ausgeführten Funktion ab.<sup>[[2]](#references)</sup>
+Dieser Systemaufruf (#381) erwartet als erstes Argument eine Zeichenfolge, die das auszuführende Modul angibt, und als zweites Argument einen Code, der die auszuführende Funktion angibt. Das dritte Argument hängt dann von der ausgeführten Funktion ab.<sup>[[2]](#references)</sup>
 
-Die Funktion `___sandbox_ms` kapselt den Aufruf von `mac_syscall`, indem sie im ersten Argument `"Sandbox"` angibt, genauso wie `___sandbox_msp` ein Wrapper für `mac_set_proc` (#387) ist. Einige der von `___sandbox_ms` unterstützten Codes sind in dieser Tabelle aufgeführt:
+Der Aufruf der Funktion `___sandbox_ms` umschließt `mac_syscall` und gibt im ersten Argument `"Sandbox"` an, genau wie `___sandbox_msp` ein Wrapper für `mac_set_proc` (#387) ist. Einige der unterstützten Codes von `___sandbox_ms` sind in dieser Tabelle aufgeführt:
 
-- **set_profile (#0)**: Ein kompiliertes oder benanntes Profil auf einen Prozess anwenden.
-- **platform_policy (#1)**: Plattformabhängige Policy-Prüfungen erzwingen (unterscheidet sich zwischen macOS und iOS).
-- **check_sandbox (#2)**: Eine manuelle Prüfung einer bestimmten Sandbox-Operation durchführen.
-- **note (#3)**: Eine Anmerkung zu einer Sandbox hinzufügen.
-- **container (#4)**: Eine Anmerkung an eine Sandbox anhängen, typischerweise zum Debugging oder zur Identifizierung.
-- **extension_issue (#5)**: Eine neue Extension für einen Prozess erzeugen.
-- **extension_consume (#6)**: Eine angegebene Extension verwenden.
-- **extension_release (#7)**: Den an eine verwendete Extension gebundenen Speicher freigeben.
-- **extension_update_file (#8)**: Parameter einer bestehenden Datei-Extension innerhalb der Sandbox ändern.
-- **extension_twiddle (#9)**: Eine bestehende Datei-Extension anpassen oder ändern (z. B. TextEdit, rtf, rtfd).
-- **suspend (#10)**: Alle Sandbox-Prüfungen vorübergehend suspendieren (erfordert entsprechende Entitlements).
-- **unsuspend (#11)**: Alle zuvor suspendierten Sandbox-Prüfungen fortsetzen.
-- **passthrough_access (#12)**: Direkten Passthrough-Zugriff auf eine Ressource erlauben und dabei Sandbox-Prüfungen umgehen.
-- **set_container_path (#13)**: (nur iOS) Einen Container-Pfad für eine App-Gruppe oder Signing-ID festlegen.
-- **container_map (#14)**: (nur iOS) Einen Container-Pfad von `containermanagerd` abrufen.
-- **sandbox_user_state_item_buffer_send (#15)**: (iOS 10+) User-Mode-Metadaten in der Sandbox festlegen.
-- **inspect (#16)**: Debug-Informationen über einen sandboxed Prozess bereitstellen.
-- **dump (#18)**: (macOS 11) Das aktuelle Profil einer Sandbox zur Analyse ausgeben.
-- **vtrace (#19)**: Sandbox-Operationen zur Überwachung oder zum Debugging verfolgen.
+- **set_profile (#0)**: Wendet ein kompiliertes oder benanntes Profil auf einen Prozess an.
+- **platform_policy (#1)**: Erzwingt plattformspezifische Richtlinienprüfungen (unterscheidet sich zwischen macOS und iOS).
+- **check_sandbox (#2)**: Führt eine manuelle Prüfung eines bestimmten Sandbox-Vorgangs durch.
+- **note (#3)**: Fügt einer Sandbox eine Anmerkung hinzu.
+- **container (#4)**: Fügt einer Sandbox eine Anmerkung hinzu, üblicherweise zum Debuggen oder zur Identifizierung.
+- **extension_issue (#5)**: Erstellt eine neue Erweiterung für einen Prozess.
+- **extension_consume (#6)**: Verbraucht eine angegebene Erweiterung.
+- **extension_release (#7)**: Gibt den Speicher frei, der einer verbrauchten Erweiterung zugeordnet ist.
+- **extension_update_file (#8)**: Ändert Parameter einer vorhandenen Dateierweiterung innerhalb der Sandbox.
+- **extension_twiddle (#9)**: Passt eine vorhandene Dateierweiterung an oder ändert sie (z. B. TextEdit, rtf, rtfd).
+- **suspend (#10)**: Hält vorübergehend alle Sandbox-Prüfungen an (erfordert entsprechende Berechtigungen).
+- **unsuspend (#11)**: Setzt alle zuvor angehaltenen Sandbox-Prüfungen fort.
+- **passthrough_access (#12)**: Ermöglicht den direkten Durchgriff auf eine Ressource und umgeht dabei Sandbox-Prüfungen.
+- **set_container_path (#13)**: (nur iOS) Legt einen Containerpfad für eine App-Gruppe oder eine Signatur-ID fest.
+- **container_map (#14)**: (nur iOS) Ruft einen Containerpfad von `containermanagerd` ab.
+- **sandbox_user_state_item_buffer_send (#15)**: (iOS 10+) Legt Metadaten im Benutzermodus in der Sandbox fest.
+- **inspect (#16)**: Stellt Debugging-Informationen zu einem Sandbox-Prozess bereit.
+- **dump (#18)**: (macOS 11) Gibt das aktuelle Profil einer Sandbox zur Analyse aus.
+- **vtrace (#19)**: Sandbox-Vorgänge zur Überwachung oder Fehlerbehebung nachverfolgen.
 - **builtin_profile_deactivate (#20)**: (macOS < 11) Benannte Profile deaktivieren (z. B. `pe_i_can_has_debugger`).
-- **check_bulk (#21)**: Mehrere `sandbox_check`-Operationen in einem einzigen Aufruf durchführen.
-- **reference_retain_by_audit_token (#28)**: Eine Referenz für ein Audit-Token zur Verwendung in Sandbox-Prüfungen erstellen.
-- **reference_release (#29)**: Eine zuvor beibehaltene Audit-Token-Referenz freigeben.
-- **rootless_allows_task_for_pid (#30)**: Überprüfen, ob `task_for_pid` erlaubt ist (ähnlich wie `csr`-Prüfungen).
-- **rootless_whitelist_push (#31)**: (macOS) Eine System Integrity Protection (SIP)-Manifestdatei anwenden.
+- **check_bulk (#21)**: Mehrere `sandbox_check`-Vorgänge in einem einzigen Aufruf ausführen.
+- **reference_retain_by_audit_token (#28)**: Eine Referenz für ein Audit-Token zur Verwendung bei Sandbox-Prüfungen erstellen.
+- **reference_release (#29)**: Eine zuvor gespeicherte Referenz auf ein Audit-Token freigeben.
+- **rootless_allows_task_for_pid (#30)**: Überprüfen, ob `task_for_pid` zulässig ist (ähnlich den `csr`-Prüfungen).
+- **rootless_whitelist_push (#31)**: (macOS) Eine Manifestdatei für den Systemintegritätsschutz (SIP) anwenden.
 - **rootless_whitelist_check (preflight) (#32)**: Die SIP-Manifestdatei vor der Ausführung überprüfen.
-- **rootless_protected_volume (#33)**: (macOS) SIP-Schutz auf eine Festplatte oder Partition anwenden.
+- **rootless_protected_volume (#33)**: (macOS) SIP-Schutz auf ein Laufwerk oder eine Partition anwenden.
 - **rootless_mkdir_protected (#34)**: SIP-/DataVault-Schutz auf einen Verzeichniserstellungsvorgang anwenden.
 
 ## Sandbox.kext
 
-Beachte, dass die Kernel-Extension unter iOS **alle Profile fest im Segment `__TEXT.__const` codiert** enthält, um zu verhindern, dass sie geändert werden. Die folgenden Funktionen der Kernel-Extension sind besonders interessant:
+Beachten Sie, dass die Kernel-Erweiterung in iOS **alle Profile fest codiert** im Segment `__TEXT.__const` enthält, damit sie nicht geändert werden können. Im Folgenden sind einige interessante Funktionen der Kernel-Erweiterung aufgeführt:
 
-- **`hook_policy_init`**: Sie hookt `mpo_policy_init` und wird nach `mac_policy_register` aufgerufen. Sie führt den Großteil der Initialisierungen der Sandbox durch. Außerdem initialisiert sie SIP.
-- **`hook_policy_initbsd`**: Sie richtet die sysctl-Schnittstelle ein und registriert `security.mac.sandbox.sentinel`, `security.mac.sandbox.audio_active` und `security.mac.sandbox.debug_mode` (wenn mit `PE_i_can_has_debugger` gebootet wurde).
-- **`hook_policy_syscall`**: Sie wird von `mac_syscall` mit `"Sandbox"` als erstem Argument und einem Code, der die Operation im zweiten Argument angibt, aufgerufen. Mithilfe eines Switches wird anhand des angeforderten Codes der auszuführende Code gefunden.
+- **`hook_policy_init`**: Diese Funktion klinkt sich in `mpo_policy_init` ein und wird nach `mac_policy_register` aufgerufen. Sie führt den Großteil der Initialisierung der Sandbox durch. Außerdem initialisiert sie SIP.
+- **`hook_policy_initbsd`**: Diese Funktion richtet die sysctl-Schnittstelle ein, indem sie `security.mac.sandbox.sentinel`, `security.mac.sandbox.audio_active` und `security.mac.sandbox.debug_mode` registriert (wenn mit `PE_i_can_has_debugger` gestartet wurde).
+- **`hook_policy_syscall`**: Diese Funktion wird von `mac_syscall` aufgerufen, wobei „Sandbox“ das erste Argument und ein Code, der den Vorgang angibt, das zweite Argument ist. Mithilfe einer switch-Anweisung wird anhand des angeforderten Codes der auszuführende Code ermittelt.
 
-### MACF Hooks
+### MACF-Hooks
 
-**`Sandbox.kext`** verwendet über hundert Hooks über MACF. Die meisten Hooks prüfen lediglich einige triviale Fälle, die die Ausführung der Aktion erlauben. Andernfalls rufen sie **`cred_sb_evalutate`** mit den **Credentials** von MACF, einer Nummer entsprechend der auszuführenden **Operation** und einem **Buffer** für die Ausgabe auf.<sup>[[1]](#references)</sup>
+**`Sandbox.kext`** verwendet über MACF mehr als hundert Hooks. Die meisten Hooks prüfen lediglich einige triviale Fälle, in denen die Aktion ausgeführt werden kann, wenn sie nicht ; andernfalls rufen sie **`cred_sb_evalutate`** mit den **Credentials** aus MACF, einer Nummer für den auszuführenden **Vorgang** und einem **Puffer** für die Ausgabe auf.<sup>[[1]](#references)</sup>
 
-Ein gutes Beispiel dafür ist die Funktion **`_mpo_file_check_mmap`**, die **`mmap`** hookt und zunächst prüft, ob der neue Speicher schreibbar sein wird (und andernfalls die Ausführung erlaubt). Anschließend prüft sie, ob er für den dyld shared cache verwendet wird, und erlaubt in diesem Fall ebenfalls die Ausführung. Schließlich ruft sie **`sb_evaluate_internal`** (oder einen ihrer Wrapper) auf, um weitere Berechtigungsprüfungen durchzuführen.
+Ein gutes Beispiel dafür ist die Funktion **`_mpo_file_check_mmap`** , die **`mmap`** abfängt und zunächst prüft, ob der neue Speicher beschreibbar sein wird (und andernfalls die Ausführung zulässt), anschließend prüft sie, ob der Speicher für den dyld Shared Cache verwendet wird, und lässt die Ausführung gegebenenfalls zu. Schließlich ruft sie **`sb_evaluate_internal`** (oder einen seiner Wrapper) auf, um weitere Berechtigungsprüfungen durchzuführen.
 
-Von den Hunderten von Hooks, die Sandbox verwendet, sind außerdem insbesondere drei sehr interessant:
+Darüber hinaus gibt es unter den Hunderten von Hooks, die Sandbox verwendet, drei besonders interessante:
 
-- `mpo_proc_check_for`: Sie wendet das Profil an, falls erforderlich und falls es noch nicht zuvor angewendet wurde.
-- `mpo_vnode_check_exec`: Wird aufgerufen, wenn ein Prozess die zugehörige Binary lädt. Anschließend wird eine Profilprüfung durchgeführt sowie eine Prüfung, die SUID-/SGID-Ausführungen verbietet.
-- `mpo_cred_label_update_execve`: Diese Funktion wird aufgerufen, wenn das Label zugewiesen wird. Sie ist die längste Funktion, da sie aufgerufen wird, wenn die Binary vollständig geladen, aber noch nicht ausgeführt wurde. Sie führt Aktionen wie das Erstellen des Sandbox-Objekts, das Anhängen der Sandbox-Struktur an die kauth-Credentials und das Entfernen des Zugriffs auf Mach-Ports durch.
+- `mpo_proc_check_for`: Wendet das Profil bei Bedarf an, sofern es nicht bereits angewendet wurde.
+- `mpo_vnode_check_exec`: Wird aufgerufen, wenn ein Prozess die zugehörige Binärdatei lädt. Anschließend werden das Profil geprüft und Ausführungen mit SUID/SGID untersagt.
+- `mpo_cred_label_update_execve`: Wird aufgerufen, wenn das Label zugewiesen wird. Dies ist die längste Funktion, da sie aufgerufen wird, nachdem die Binärdatei vollständig geladen wurde, aber bevor sie ausgeführt wird. Sie führt unter anderem Aktionen wie das Erstellen des Sandbox-Objekts, das Anhängen der Sandbox-Struktur an die kauth-Credentials und das Entziehen des Zugriffs auf Mach-Ports aus …
 
-Beachte, dass **`_cred_sb_evalutate`** ein Wrapper über **`sb_evaluate_internal`** ist. Diese Funktion erhält die übergebenen Credentials und führt anschließend mithilfe der Funktion **`eval`** die Auswertung durch. Diese wertet üblicherweise zuerst das **platform profile** aus, das standardmäßig auf alle Prozesse angewendet wird, und anschließend das **spezifische Prozessprofil**. Beachte, dass das platform profile eine der Hauptkomponenten von **SIP** in macOS ist.
+Beachten Sie, dass **`_cred_sb_evalutate`** ein Wrapper für **`sb_evaluate_internal`** ist und diese Funktion die übergebenen Anmeldedaten entgegennimmt und anschließend die Auswertung mithilfe der Funktion **`eval`** durchführt, die üblicherweise das **Plattformprofil** auswertet, das standardmäßig auf alle Prozesse angewendet wird, und anschließend das **spezifische Prozessprofil**. Beachten Sie, dass das Plattformprofil eine der Hauptkomponenten von **SIP** in macOS ist.
 
 ## Sandboxd
 
-Sandbox verfügt außerdem über einen User-Daemon, der den XPC Mach service `com.apple.sandboxd` bereitstellt und den speziellen Port 14 (`HOST_SEATBELT_PORT`) bindet, über den die Kernel-Extension mit ihm kommuniziert. Über MIG stellt er einige Funktionen bereit.
+Sandbox verfügt außerdem über einen Benutzer-Daemon, der den XPC-Mach-Dienst `com.apple.sandboxd` bereitstellt und den speziellen Port 14 (`HOST_SEATBELT_PORT`) bindet, über den die Kernel-Erweiterung mit ihm kommuniziert. Er stellt einige Funktionen über MIG bereit.
 
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
-- [1] [XNU — `security/mac_policy.h` (MACF hooks the Sandbox kext registers)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
-- [2] [XNU — `security/mac_base.c` (`__mac_syscall`, the entry point behind `__sandbox_ms`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_base.c)
-- [3] [`sandbox_init(3)` man page](https://keith.github.io/xcode-man-pages/sandbox_init.3.html)
-- [4] [Apple Developer — App Sandbox](https://developer.apple.com/documentation/security/app-sandbox)
-- [5] [Apple Sandbox Guide v1.0](https://reverse.put.as/2011/09/14/apple-sandbox-guide-v1-0/)
-- [6] [Mac sandbox escape](https://lapcatsoftware.com/articles/sandbox-escape.html)
-- [7] [Office365 MacOS Sandbox Escape](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c)
-- [8] [HITBGSEC 2016 SG - The Apple Sandbox: Deeper Into The Quagmire - Jonathan Levin](https://www.youtube.com/watch?v=mG715HcDgO8&t=3011s)
+- [1] [XNU — `security/mac_policy.h` (MACF-Hooks, die von der Sandbox-Kernel-Erweiterung registriert werden)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
+- [2] [XNU — `security/mac_base.c` (`__mac_syscall`, der Einstiegspunkt hinter `__sandbox_ms`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_base.c)
+- [3] [Manpage zu `sandbox_init(3)`](https://keith.github.io/xcode-man-pages/sandbox_init.3.html)
+- [4] [Apple Developer — App-Sandbox](https://developer.apple.com/documentation/security/app-sandbox)
+- [5] [Apple-Sandbox-Leitfaden v1.0](https://reverse.put.as/2011/09/14/apple-sandbox-guide-v1-0/)
+- [6] [Ausbruch aus der Mac-Sandbox](https://lapcatsoftware.com/articles/sandbox-escape.html)
+- [7] [Ausbruch aus der MacOS-Sandbox von Office365](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c)
+- [8] [HITBGSEC 2016 SG – Die Apple-Sandbox: Tiefer hinein in den Morast – Jonathan Levin](https://www.youtube.com/watch?v=mG715HcDgO8&t=3011s)
 
 {{#include ../../../../banners/hacktricks-training.md}}
