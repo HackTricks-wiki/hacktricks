@@ -928,7 +928,7 @@ appenddata-addsubdirectory-permission-over-service-registry.md
 
 If the path to an executable is not inside quotes, Windows will try to execute every ending before a space.
 
-For example, for the path _C:\Program Files\Some Folder\Service.exe_ Windows will try to execute:
+For example, for the path `C:\Program Files\Some Folder\Service.exe`, Windows will try to execute:
 
 ```bash
 C:\Program.exe
