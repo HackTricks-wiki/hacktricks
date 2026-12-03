@@ -2,31 +2,31 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Temel Bilgiler
+## <span class="translation-source-anchor" id="basic-information"></span>Temel Bilgiler
 
-**MACF**, **Mandatory Access Control Framework**'ün kısaltmasıdır ve bilgisayarınızı korumaya yardımcı olmak için işletim sistemine yerleşik bir güvenlik sistemidir. Dosyalar, uygulamalar ve sistem kaynakları gibi sistemin belirli bölümlerine kimlerin veya nelerin erişebileceğine dair **katı kurallar** belirleyerek çalışır. Bu kuralları otomatik olarak uygulayan MACF, belirli eylemleri yalnızca yetkili kullanıcıların ve süreçlerin gerçekleştirebilmesini sağlar ve yetkisiz erişim ya da kötü amaçlı faaliyet riskini azaltır.
+**MACF** , bilgisayarınızı korumaya yardımcı olmak için işletim sistemine yerleşik bir güvenlik sistemi olan **Mandatory Access Control Framework** ifadesinin kısaltmasıdır. Dosyalar, uygulamalar ve sistem kaynakları gibi belirli bölümlere kimlerin veya nelerin erişebileceğine ilişkin **katı kurallar belirleyerek** çalışır. MACF, bu kuralları otomatik olarak uygulayarak yalnızca yetkili kullanıcıların ve işlemlerin belirli eylemleri gerçekleştirebilmesini sağlar ve yetkisiz erişim ya da kötü amaçlı etkinlik riskini azaltır.
 
-MACF'nin aslında herhangi bir karar vermediğini; yalnızca eylemleri **engellediğini** unutmayın. Kararları, `AppleMobileFileIntegrity.kext`, `Quarantine.kext`, `Sandbox.kext`, `TMSafetyNet.kext` ve `mcxalr.kext` gibi çağırdığı **policy module**'lere (kernel extension) bırakır.
+MACF'nin aslında karar vermediğini unutmayın; yalnızca eylemleri **yakalar** . Kararları, çağırdığı `AppleMobileFileIntegrity.kext`, `Quarantine.kext`, `Sandbox.kext`, `TMSafetyNet.kext` ve `mcxalr.kext` gibi **ilke modüllerine** (çekirdek uzantılarına) bırakır.
 
-- Bir policy, yaptırım uyguluyor olabilir (bazı işlemlerde 0 olmayan bir değer döndürür)
-- Bir policy, izleme yapıyor olabilir (itiraz etmemek, ancak bir şey yapmak için hook'tan yararlanmak üzere 0 döndürür)
-- MACF static policy, boot sırasında yüklenir ve ASLA kaldırılmaz
-- MACF dynamic policy, bir KEXT tarafından yüklenir (kextload) ve teorik olarak kextunload ile kaldırılabilir
-- iOS'ta yalnızca static policy'lere izin verilirken macOS'ta hem static hem de dynamic policy'lere izin verilir.<sup>[[7]](#references)</sup>
+- Bir ilke, yaptırım uygulayıcı olabilir (bazı işlemlerde 0 dışında bir değer döndürür).
+- Bir ilke, izleme amaçlı olabilir (itiraz etmemek için 0 döndürür, ancak bir şey yapmak üzere kancadan yararlanır).
+- Statik MACF ilkesi önyükleme sırasında yüklenir ve ASLA kaldırılmaz.
+- Dinamik MACF ilkesi bir KEXT tarafından yüklenir (kextload) ve varsayımsal olarak kextunload ile kaldırılabilir.
+- iOS'ta yalnızca statik ilkelere, macOS'ta ise statik ve dinamik ilkelere izin verilir.<sup>[[7]](#references)</sup>
 
-### Akış
+### <span class="translation-source-anchor" id="flow"></span>İşleyiş
 
-1. Süreç bir syscall/mach trap gerçekleştirir
-2. Kernel içinde ilgili fonksiyon çağrılır
-3. Fonksiyon MACF'yi çağırır
-4. MACF, kendi policy'lerinde bu fonksiyon için hook talep eden policy module'leri kontrol eder
-5. MACF ilgili policy'leri çağırır
-6. Policy'ler eyleme izin verip vermediklerini belirtir
+1. İşlem bir sistem çağrısı/Mach tuzağı gerçekleştirir.
+2. Çekirdek içinde ilgili işlev çağrılır.
+3. İşlev MACF'yi çağırır.
+4. MACF, ilke modüllerinin ilkelerinde ilgili işlev için kanca kurma isteğinde bulunup bulunmadığını denetler.
+5. MACF ilgili ilkeleri çağırır.
+6. İlkeler, eyleme izin verip vermediklerini belirtir.
 
 > [!CAUTION]
 > MAC Framework KPI'yi yalnızca Apple kullanabilir.
 
-Genellikle MACF ile izinleri kontrol eden fonksiyonlar `MAC_CHECK` makrosunu çağırır. Örneğin, socket oluşturmak için yapılan bir syscall, `mac_socket_check_create` fonksiyonunu çağıran fonksiyonu çağırır; bu fonksiyon da `MAC_CHECK(socket_check_create, cred, domain, type, protocol);` çağrısını yapar. Ayrıca `MAC_CHECK` makrosu security/mac_internal.h içinde şöyle tanımlanmıştır:<sup>[[3]](#references)</sup>
+Genellikle MACF ile izinleri denetleyen işlevler `MAC_CHECK` makrosunu çağırır. Örneğin, bir soket oluşturmaya yönelik sistem çağrısında, `mac_socket_check_create` işlevini çağıran işlev çağrılır ve bu işlev `MAC_CHECK(socket_check_create, cred, domain, type, protocol);` çağrısını yapar. Ayrıca `MAC_CHECK` makrosu, security/mac_internal.h içinde şöyle tanımlanmıştır:<sup>[[3]](#references)</sup>
 ```c
 Resolver tambien MAC_POLICY_ITERATE, MAC_CHECK_CALL, MAC_CHECK_RSLT
 
@@ -44,7 +44,7 @@ Resolver tambien MAC_POLICY_ITERATE, MAC_CHECK_CALL, MAC_CHECK_RSLT
 } while (0)
 ```
 
-`check` ifadesini `socket_check_create` ve `(cred, domain, type, protocol)` içindeki `args...` ile değiştirirseniz şunu elde edersiniz:
+`check` ifadesini `socket_check_create` ile ve `args...` ifadesini `(cred, domain, type, protocol)` ile değiştirince şunu elde ettiğinizi unutmayın:
 
 ```c
 // Note the "##" just get the param name and append it to the prefix
@@ -61,7 +61,7 @@ Resolver tambien MAC_POLICY_ITERATE, MAC_CHECK_CALL, MAC_CHECK_RSLT
 } while (0)
 ```
 
-Yardımcı makrolar genişletildiğinde somut kontrol akışı görülür:
+Yardımcı makrolar genişletildiğinde somut denetim akışı görülür:
 
 ```c
 do {                                                // MAC_CHECK
@@ -104,18 +104,18 @@ do {                                                // MAC_CHECK
 } while (0);
 ```
 
-Başka bir deyişle, `MAC_CHECK(socket_check_create, ...)` önce statik politikaları dolaşır, ardından koşula bağlı olarak kilit alıp dinamik politikalar üzerinde yineleme yapar, her hook çevresinde DTrace probe'ları tetikler ve `mac_error_select()` aracılığıyla her hook'un dönüş kodunu tek bir `error` sonucunda birleştirir.
+Başka bir deyişle, `MAC_CHECK(socket_check_create, ...)` önce statik ilkeleri dolaşır, ardından dinamik ilkeler için koşullu olarak kilit alıp bunları yineler, her kancanın çevresinde DTrace problarını çalıştırır ve her kancanın dönüş kodunu `mac_error_select()` aracılığıyla tek bir `error` sonucunda birleştirir.
 
 
-### Etiketler
+### <span class="translation-source-anchor" id="labels"></span>Etiketler
 
-MACF, erişim izni verilip verilmeyeceğini denetleyen politikaların kullandığı **etiketleri** kullanır. Etiket struct bildirimine ait kod [burada bulunabilir](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/_label.h); bu struct, [burada](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/ucred.h#L86) **`struct ucred`** içinde, **`cr_label`** bölümünde kullanılır. Etiket, MACF politikalarının işaretçi ayırmak için kullanabileceği bayraklar ve belirli sayıda **slot** içerir. Örneğin Sandbox, kapsayıcı profiline işaret eder.
+MACF, daha sonra herhangi bir erişime izin verilip verilmeyeceğini denetleyen ilkelerin kullanacağı **etiketleri** kullanır. Etiketler struct'ının bildirim kodunu [burada bulabilirsiniz](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/_label.h), daha sonra **`struct ucred`** içinde, [**burada**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/ucred.h#L86), **`cr_label`** bölümünde kullanılır. Etiket; bayraklar ve **MACF ilkelerinin işaretçiler ayırmak için kullanabileceği** bir dizi **yuva** içerir. Örneğin Sanbox, kapsayıcı profiline işaret eder.
 
-## MACF Politikaları
+## <span class="translation-source-anchor" id="macf-policies"></span>MACF İlkeleri
 
-Bir MACF politikası, belirli kernel işlemlerinde uygulanacak **kuralları ve koşulları tanımlar**.
+Bir MACF ilkesi, belirli çekirdek işlemlerinde uygulanacak **kuralı ve koşulları tanımlar**.
 
-Bir kernel extension, `mac_policy_conf` struct'ını yapılandırabilir ve ardından `mac_policy_register` çağrısıyla kaydedebilir. [Buradan](https://opensource.apple.com/source/xnu/xnu-2050.18.24/security/mac_policy.h.auto.html):<sup>[[1]](#references)</sup>
+Bir çekirdek uzantısı `mac_policy_conf` struct'ını yapılandırabilir ve ardından `mac_policy_register` çağrısı yaparak kaydedebilir. [Buradan](https://opensource.apple.com/source/xnu/xnu-2050.18.24/security/mac_policy.h.auto.html):<sup>[[1]](#references)</sup>
 
 ```c
  #define mpc_t	struct mac_policy_conf *
@@ -154,11 +154,11 @@ struct mac_policy_conf {
 };
 ```
 
-Bu politikaları yapılandıran kernel extension'ları, `mac_policy_register` çağrılarını kontrol ederek kolayca belirleyebilirsiniz. Ayrıca extension'ın disassembly'sini inceleyerek kullanılan `mac_policy_conf` struct'ını bulmak da mümkündür.
+Bu ilkeleri yapılandıran çekirdek uzantılarını, `mac_policy_register` çağrılarını denetleyerek kolayca belirleyebilirsiniz. Ayrıca, uzantının derlemesini inceleyerek kullanılan `mac_policy_conf` struct'ını da bulmak mümkündür.
 
-MACF policy'lerinin **dinamik olarak** da kaydedilip kaldırılabileceğini unutmayın.
+MACF ilkelerinin **dinamik olarak** da kaydedilip kayıttan çıkarılabileceğini unutmayın.
 
-`mac_policy_conf`'un başlıca alanlarından biri **`mpc_ops`**'tur. Bu alan, policy'nin hangi işlemlerle ilgilendiğini belirtir. Yüzlerce işlem olduğundan, tüm girdileri sıfırlayıp ardından yalnızca policy'nin ihtiyaç duyduklarını seçmek mümkündür. [Buradan](https://opensource.apple.com/source/xnu/xnu-2050.18.24/security/mac_policy.h.auto.html):<sup>[[1]](#references)</sup>
+`mac_policy_conf` yapısının başlıca alanlarından biri **`mpc_ops`** alanıdır. Bu alan, ilginin hangi işlemlerde olduğunu belirtir. Yüzlerce işlem bulunduğundan, tüm girdileri sıfırlayıp yalnızca ilkenin ihtiyaç duyduklarını seçmek mümkündür. Şuradan [buraya](https://opensource.apple.com/source/xnu/xnu-2050.18.24/security/mac_policy.h.auto.html):<sup>[[1]](#references)</sup>
 
 ```c
 struct mac_policy_ops {
@@ -173,16 +173,16 @@ struct mac_policy_ops {
 [...]
 ```
 
-Bu işlemlerden biri engellendiğinde, hook'ların neredeyse tamamı MACF tarafından çağrılır. Ancak **`mpo_policy_*`** hook'ları bir istisnadır; çünkü `mpo_hook_policy_init()` bir kayıt sırasında çağrılan callback'tir (yani `mac_policy_register()` sonrasında), `mpo_hook_policy_initbsd()` ise BSD alt sistemi düzgün şekilde başlatıldıktan sonra geç kayıt sırasında çağrılır.
+Bu işlemlerden biri yakalandığında, MACF neredeyse tüm kancaları geri çağırır. Ancak **`mpo_policy_*`** kancaları istisnadır; çünkü `mpo_hook_policy_init()`, kayıt sırasında (yani `mac_policy_register()` çağrısından sonra) çağrılan bir geri çağrıdır ve `mpo_hook_policy_initbsd()`, BSD alt sistemi düzgün biçimde başlatıldıktan sonra geç kayıt sırasında çağrılır.
 
-Ayrıca, herhangi bir kext özel bir **ioctl** tarzı çağrı **arayüzü** sunmak için **`mpo_policy_syscall`** hook'unu kaydedebilir. Böylece bir kullanıcı istemcisi, parametre olarak **policy adını**, bir tamsayı **kodu** ve isteğe bağlı **argümanları** belirterek `mac_syscall` (#381) çağrısı yapabilir.\
-Örneğin, **`Sandbox.kext`** bunu sıkça kullanır.
+Ayrıca **`mpo_policy_syscall`** kancası, özel bir **ioctl** tarzı çağrı **arayüzü** sunmak üzere herhangi bir kext tarafından kaydedilebilir. Böylece bir kullanıcı istemcisi, parametre olarak **ilke adını** , bir tamsayı **kodu** ve isteğe bağlı **bağımsız değişkenleri** belirterek `mac_syscall` (#381) çağrısı yapabilir.\
+Örneğin **`Sandbox.kext`** bunu çok sık kullanır.
 
-Policy kaydedilirken kullanılan `mac_policy_ops` yapısını belirlemek için kext'in **`__DATA.__const*`** bölümünü incelemek mümkündür. Bu yapıyı bulmak mümkündür; çünkü işaretçisi `mpo_policy_conf` içinde bir offset'te bulunur ve ayrıca o alanda yer alacak NULL işaretçilerinin sayısı da ipucu verir.
+Kext'in **`__DATA.__const*`** bölümünü inceleyerek ilke kaydedilirken kullanılan `mac_policy_ops` yapısını belirlemek mümkündür. İşaretçisi `mpo_policy_conf` içinde belirli bir uzaklıkta bulunduğu ve bu alanda çok sayıda NULL işaretçisi yer aldığı için yapı bulunabilir.
 
-Ayrıca, bellekteki ve kaydedilen her policy ile güncellenen **`_mac_policy_list`** yapısı dökümü alınarak policy yapılandırmış kext'lerin listesi de elde edilebilir.
+Ayrıca, bellekteki **`_mac_policy_list`** struct'ını dökerek ilke yapılandırmış kext'lerin listesini almak da mümkündür; kayıt edilen her ilkeyle bu liste güncellenir.
 
-Sisteme kayıtlı tüm policy'leri dökmek için `xnoop` aracını da kullanabilirsiniz:
+Sistemde kayıtlı tüm ilkeleri dökmek için `xnoop` aracını da kullanabilirsiniz:
 
 ```bash
 xnoop offline .
@@ -206,7 +206,7 @@ Type 'struct mac_policy_opns' is unrecognized - dumping as raw 64 bytes
 Dumping 64 bytes from 0xfffffff0448d72c8 
 ```
 
-Ardından, check policy'deki tüm denetimleri şu komutla dökümleyin:
+Ardından, ilke denetimlerinin tümünü şu komutla dökebilirsiniz:
 
 ```bash
 Xn👀p> dump mac_policy_ops@0xfffffff044b0b9b0
@@ -236,28 +236,28 @@ mpo_mount_check_quotactl(@0x298): 0xfffffff046d725c4(PACed)
 ...
 ```
 
-## XNU'da MACF başlatması
+## <span class="translation-source-anchor" id="macf-initialization-in-xnu"></span>XNU'da MACF başlatılması
 
-### Erken önyükleme ve mac_policy_init()
+### <span class="translation-source-anchor" id="early-bootstrap-and-mac_policy_init"></span>Erken önyükleme ve mac_policy_init()
 
-- MACF çok erken başlatılır. XNU, `bootstrap_thread` içinde (XNU başlangıç kodunda), `ipc_bootstrap` işleminden sonra `mac_policy_init()` işlevini (`mac_base.c` içinde) çağırır.  
-- `mac_policy_init()`, global `mac_policy_list`'i (policy slot'larından oluşan bir dizi veya liste) başlatır ve XNU içinde MAC (Zorunlu Erişim Denetimi) altyapısını kurar.  
-- Daha sonra, yerleşik veya paketlenmiş policy'lerin kernel tarafındaki kaydını yöneten `mac_policy_initmach()` çağrılır.
+- MACF çok erken bir aşamada başlatılır. XNU, `bootstrap_thread` içinde (XNU başlangıç kodunda), `ipc_bootstrap` sonrasında `mac_policy_init()` çağrısını yapar (`mac_base.c` içinde).  
+- `mac_policy_init()`, genel `mac_policy_list`'i (ilke yuvalarından oluşan bir dizi veya liste) başlatır ve XNU içinde MAC (Zorunlu Erişim Denetimi) altyapısını kurar.  
+- Daha sonra, yerleşik veya paketlenmiş ilkeler için ilke kaydının çekirdek tarafını yöneten `mac_policy_initmach()` çağrılır.
 
-### `mac_policy_initmach()` ve “güvenlik uzantılarının” yüklenmesi
+### <span class="translation-source-anchor" id="mac_policy_initmach-and-loading-security-extensions"></span>`mac_policy_initmach()` ve “güvenlik uzantılarının” yüklenmesi
 
-- `mac_policy_initmach()`, önceden yüklenmiş (veya bir “policy injection” listesinde bulunan) kernel uzantılarını (kext'leri) inceler ve Info.plist dosyalarında `AppleSecurityExtension` anahtarını arar.  
-- Info.plist dosyalarında `<key>AppleSecurityExtension</key>` (veya `true`) bildiren kext'ler, “güvenlik uzantıları” olarak kabul edilir; yani bir MAC policy uygulayan veya MACF altyapısına bağlanan uzantılardır.  
-- Bu anahtara sahip Apple kext'lerine **ALF.kext**, **AppleMobileFileIntegrity.kext (AMFI)**, **Sandbox.kext**, **Quarantine.kext**, **TMSafetyNet.kext**, **CoreTrust.kext**, **AppleSystemPolicy.kext** ve diğerleri örnek verilebilir (daha önce listeledikleriniz gibi).  
-- Kernel, bu kext'lerin erken yüklenmesini sağlar, ardından önyükleme sırasında kayıt rutinlerini (`mac_policy_register` aracılığıyla) çağırarak bunları `mac_policy_list`'e ekler.
+- `mac_policy_initmach()`, önceden yüklenmiş (veya bir “ilke enjeksiyonu” listesinde bulunan) çekirdek uzantılarını (kext) inceler ve Info.plist dosyalarında `AppleSecurityExtension` anahtarını arar.  
+- Info.plist dosyalarında `<key>AppleSecurityExtension</key>` (veya `true`) bildiren kext'ler, “güvenlik uzantıları” olarak kabul edilir; yani bir MAC ilkesi uygulayan veya MACF altyapısına bağlanan uzantılardır.  
+- Bu anahtara sahip Apple kext'lerine **ALF.kext**, **AppleMobileFileIntegrity.kext (AMFI)**, **Sandbox.kext**, **Quarantine.kext**, **TMSafetyNet.kext**, **CoreTrust.kext**, örnek olarak verilebilir; bunların yanı sıra **AppleSystemPolicy.kext** de vardır (daha önce listelediğiniz gibi).  
+- Çekirdek, bu kext'lerin erken yüklenmesini sağlar, ardından önyükleme sırasında kayıt yordamlarını (`mac_policy_register` aracılığıyla) çağırarak onları `mac_policy_list`'e ekler.
 
-  - Her policy modülü (kext), çeşitli MAC işlemlerine (vnode kontrolleri, exec kontrolleri, etiket güncellemeleri vb.) yönelik hook'ları (`mpc_ops`) içeren bir `mac_policy_conf` yapısı sağlar.  
-  - Yükleme zamanı bayrakları arasında, “erken yüklenmeli” anlamına gelen `MPC_LOADTIME_FLAG_NOTLATE` bulunabilir (bu durumda geç kayıt girişimleri reddedilir).  
-  - Kayıt tamamlandığında her modüle bir tanıtıcı atanır ve modül `mac_policy_list` içinde bir slot kaplar.  
-  - Daha sonra bir MAC hook'u (örneğin vnode erişimi veya exec sırasında) çağrıldığında MACF, ortak kararlar almak için kayıtlı tüm policy'leri dolaşır.
+  - Her ilke modülü (kext), çeşitli MAC işlemleri (vnode denetimleri, exec denetimleri, etiket güncellemeleri vb.) için kancalar (`mpc_ops`) içeren bir `mac_policy_conf` yapısı sağlar.  
+  - Yükleme zamanı bayrakları arasında, “erken yüklenmesi gerekir” anlamına gelen `MPC_LOADTIME_FLAG_NOTLATE` bulunabilir (bu durumda geç kayıt girişimleri reddedilir).  
+  - Kaydedildikten sonra her modül bir tutamaç alır ve `mac_policy_list` içinde bir yuva işgal eder.  
+  - Daha sonra bir MAC kancası çağrıldığında (örneğin vnode erişimi, exec vb. sırasında), MACF ortak kararlar almak için kayıtlı tüm ilkeleri yineler.
 
-- Özellikle **AMFI** (Apple Mobile File Integrity) böyle bir güvenlik uzantısıdır. Info.plist dosyasında, bir güvenlik policy'si olduğunu belirten `AppleSecurityExtension` bulunur. 
-- Kernel önyüklemesinin bir parçası olarak kernel yükleme mantığı, birçok alt sistem buna bağımlı hâle gelmeden önce “güvenlik policy'sinin” (AMFI vb.) etkin olmasını sağlar. Örneğin kernel, “AppleMobileFileIntegrity (AMFI), Sandbox ve Quarantine policy'si dahil olmak üzere … güvenlik policy'sini yükleyerek ilerideki görevler için hazırlık yapar.” 
+- Özellikle **AMFI** (Apple Mobile File Integrity) böyle bir güvenlik uzantısıdır. Info.plist dosyasında, onu bir güvenlik ilkesi olarak işaretleyen `AppleSecurityExtension` bulunur. 
+- Çekirdek önyüklemesinin bir parçası olarak, çekirdeğin yükleme mantığı birçok alt sistem ona bağımlı hâle gelmeden önce “güvenlik ilkesinin” (AMFI vb.) etkin olmasını sağlar. Örneğin çekirdek, “AppleMobileFileIntegrity (AMFI), Sandbox ve Quarantine ilkesi de dahil olmak üzere … güvenlik ilkesini yükleyerek sonraki görevler için hazırlık yapar.” 
 
 ```bash
 cd /System/Library/Extensions
@@ -272,11 +272,11 @@ find . -name Info.plist | xargs grep AppleSecurityExtension 2>/dev/null
 ./AppleSystemPolicy.kext/Contents/Info.plist:	<key>AppleSecurityExtension</key>
 ```
 
-## KPI bağımlılığı ve MAC policy kext'lerinde com.apple.kpi.dsep
+## <span class="translation-source-anchor" id="kpi-dependency--comapplekpidsep-in-mac-policy-kexts"></span>MAC ilke kext'lerinde KPI bağımlılığı ve com.apple.kpi.dsep
 
-MAC framework'ü kullanan (yani `mac_policy_register()` vb. çağıran) bir kext yazarken, kext linker'ın (kxld) bu sembolleri çözümleyebilmesi için KPI'lara (Kernel Programming Interfaces) bağımlılıkları bildirmeniz gerekir. Dolayısıyla bir `kext`'in MACF'ye bağımlı olduğunu bildirmek için bunu `Info.plist` içinde `com.apple.kpi.dsep` ile belirtmeniz gerekir (`find . Info.plist | grep AppleSecurityExtension`). Ardından kext, `mac_policy_register`, `mac_policy_unregister` gibi sembollere ve MAC hook işlev işaretçilerine başvurur. Bunları çözümlemek için `com.apple.kpi.dsep`'i bağımlılık olarak listelemelisiniz.
+MAC çerçevesini kullanan (yani `mac_policy_register()` vb. çağıran) bir kext yazarken, kext bağlayıcısının (kxld) bu simgeleri çözümleyebilmesi için KPI'lara (Çekirdek Programlama Arayüzleri) bağımlılık belirtmeniz gerekir. Dolayısıyla bir `kext`'in MACF'ye bağımlı olduğunu belirtmek için bunu `Info.plist` dosyasında `com.apple.kpi.dsep` ile belirtmeniz gerekir (`find . Info.plist | grep AppleSecurityExtension`); ardından kext, `mac_policy_register` gibi simgelere başvurur, `mac_policy_unregister` simgesine ve MAC kancası işlev işaretçilerine de başvurur. Bunları çözümlemek için `com.apple.kpi.dsep`'i bağımlılık olarak listelemeniz gerekir.
 
-Örnek Info.plist parçacığı (.kext'inizin içinde):
+Örnek Info.plist parçası (.kext'inizin içinde):
 
 ```xml
 <key>OSBundleLibraries</key>
@@ -295,9 +295,9 @@ MAC framework'ü kullanan (yani `mac_policy_register()` vb. çağıran) bir kext
 
 
 
-## Modern macOS sürümlerinde MACF
+## <span class="translation-source-anchor" id="macf-on-modern-macos-releases"></span>Modern macOS sürümlerinde MACF
 
-Modern macOS'te Apple güvenlik politikalarını genellikle bağımsız `.kext` paketleri olarak ele almak doğru yaklaşım değildir. **macOS 11**'den itibaren kernel extension'lar **kernel collection**'lara bağlanır; **Apple Silicon** üzerinde ayrı bir **SystemKC** bulunmaz ve üçüncü taraf kext'ler ancak **Auxiliary Kernel Collection (AuxKC)** içine derlendikten ve sistem yeniden başlatıldıktan sonra yüklenebilir. MACF araştırmalarında bu, **Sandbox**, **AMFI**, **AppleSystemPolicy**, **CoreTrust** veya **Quarantine** gibi yerleşik politikaların, `kextstat` gibi kullanımdan kaldırılmış araçlar yerine `kmutil` ile listelenmesinin genellikle daha kolay olduğu anlamına gelir.
+Modern macOS'te Apple güvenlik ilkelerine genellikle bağımsız, gelişigüzel `.kext` paketleri olarak yaklaşmak en doğru yöntem değildir. **macOS 11**'den bu yana çekirdek uzantıları **çekirdek koleksiyonları** içinde bağlanır; **Apple Silicon** 'da ayrı bir **SystemKC** yoktur ve üçüncü taraf kext'ler ancak **Yardımcı Çekirdek Koleksiyonu'na (AuxKC)** eklenip yeniden başlatıldıktan sonra yüklenebilir. MACF araştırmaları açısından bunun anlamı, **Sandbox**, **AMFI**, **AppleSystemPolicy**, gibi yerleşik ilkelerin **CoreTrust** veya **Quarantine** gibi yerleşik ilkeleri, `kmutil` ile listelemek genellikle `kextstat` gibi kullanımdan kaldırılmış araçlarla listelemekten daha kolaydır.
 
 ```bash
 # Loaded policies from the running kernel
@@ -309,16 +309,16 @@ kmutil inspect --show-fileset-entries   -B /System/Library/KernelCollections/Boo
 ```
 
 > [!TIP]
-> Apple Silicon'da bir security kext BootKC'de yoksa, sırada AuxKC'yi kontrol edin. Bu, `/System/Library/Extensions` altında bağımsız bir bundle aramaktan genellikle daha faydalıdır.
+> Apple Silicon'da bir güvenlik kext'i BootKC'de yoksa, sıradaki kontrol etmeniz gereken yer AuxKC'dir. Bu, `/System/Library/Extensions` altında bağımsız bir paket aramaktan genellikle daha yararlıdır.
 
-## MACF Callouts
+## <span class="translation-source-anchor" id="macf-callouts"></span>MACF Çağrıları
 
-MACF çağrılarını şu tür kodlarda bulmak yaygındır: **`#if CONFIG_MAC`** koşullu blokları. Ayrıca bu blokların içinde, belirli eylemleri gerçekleştirmek için **izinleri denetlemek** üzere MACF'yi çağıran `mac_proc_check*` çağrıları bulunabilir. MACF çağrılarının biçimi şöyledir: **`mac_<object>_<opType>_opName`**.
+MACF'ye yapılan çağrıların şu tür kodlardaki **`#if CONFIG_MAC`** koşullu bloklarda tanımlanması yaygındır. Ayrıca bu bloklarda, belirli eylemleri gerçekleştirme izinlerini **denetlemek** üzere MACF'yi çağıran `mac_proc_check*` çağrılarına rastlanabilir. Ayrıca MACF çağrılarının biçimi şöyledir: **`mac_<object>_<opType>_opName`**.
 
 Nesne şunlardan biridir: `bpfdesc`, `cred`, `file`, `proc`, `vnode`, `mount`, `devfs`, `ifnet`, `inpcb`, `mbuf`, `ipq`, `pipe`, `sysv[msg/msq/shm/sem]`, `posix[shm/sem]`, `socket`, `kext`.\
-`opType` genellikle eyleme izin vermek veya eylemi reddetmek için kullanılan `check` değeridir. Ancak, kext'in belirtilen eyleme tepki vermesini sağlayan `notify` değerine de rastlamak mümkündür.
+`opType` genellikle eyleme izin vermek ya da eylemi reddetmek için kullanılacak olan check değeridir. Ancak kext'in belirtilen eyleme tepki vermesini sağlayan `notify` değerine de rastlamak mümkündür.
 
-[https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_mman.c#L621](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_mman.c#L621) adresinde bir örnek bulabilirsiniz:
+Bir örneği şurada bulabilirsiniz: [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_mman.c#L621](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_mman.c#L621)
 
 <pre class="language-c"><code class="lang-c">int
 mmap(proc_t p, struct mmap_args *uap, user_addr_t *retval)
@@ -336,7 +336,7 @@ mmap(proc_t p, struct mmap_args *uap, user_addr_t *retval)
 [...]
 </code></pre>
 
-Ardından, [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_file.c#L174](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_file.c#L174) adresinde `mac_file_check_mmap` kodunu bulabilirsiniz.
+Ardından [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_file.c#L174](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_file.c#L174) içinde `mac_file_check_mmap` kodunu bulabilirsiniz.
 
 ```c
 mac_file_check_mmap(struct ucred *cred, struct fileglob *fg, int prot,
@@ -355,7 +355,7 @@ mac_file_check_mmap(struct ucred *cred, struct fileglob *fg, int prot,
 }
 ```
 
-`MAC_CHECK` makrosunu çağırıyor; makronun kodu [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L261](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L261)<sup>[[3]](#references)</sup> konumunda bulunabilir.
+Bu, kodu şu adreste bulunan `MAC_CHECK` makrosunu çağırır: [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L261](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L261)<sup>[[3]](#references)</sup>
 
 ```c
 /*
@@ -377,10 +377,10 @@ mac_file_check_mmap(struct ucred *cred, struct fileglob *fg, int prot,
 } while (0)
 ```
 
-Bu, kayıtlı politikaları dolaşır ve sonuçlarını `mac_error_select()` ile birleştirir. Sonraki bir denetimin sıfır döndürmesi, daha önceki bir reddi geçersiz kılamaz; birden fazla politika reddederse işlev, öncelik sırasına göre hatayı seçer (örneğin, `EACCES`, `EPERM`'den önce gelir).<sup>[[2]](#references)</sup>
+Bu işlem, kayıtlı ilkeler üzerinde dolaşır ve sonuçlarını `mac_error_select()` ile birleştirir. Sonraki bir denetimin sıfır döndürmesi, önceki bir reddi geçersiz kılamaz; birden fazla ilke reddederse işlev, öncelik sırasına göre hata kodunu seçer (örneğin `EACCES`, `EPERM`'den önce gelir).<sup>[[2]](#references)</sup>
 
 > [!TIP]
-> Ancak, tüm MACF callout'larının yalnızca eylemleri reddetmek için kullanılmadığını unutmayın. Örneğin, `mac_priv_grant`, [**MAC_GRANT**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L274) makrosunu çağırır; herhangi bir politika 0 döndürürse bu makro istenen ayrıcalığı verir:
+> Ancak MACF çağrılarının hepsinin yalnızca eylemleri reddetmek için kullanılmadığını unutmayın. Örneğin `mac_priv_grant`, [**MAC_GRANT**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L274) makrosunu çağırır; herhangi bir ilke 0 yanıtını verirse istenen ayrıcalık tanınır:
 >
 > ```c
 > /*
@@ -405,14 +405,14 @@ Bu, kayıtlı politikaları dolaşır ve sonuçlarını `mac_error_select()` ile
 > } while (0)
 > ```
 
-### priv_check & priv_grant
+### <span class="translation-source-anchor" id="priv_check--priv_grant"></span>priv_check ve priv_grant
 
-Bu çağrılar, [**bsd/sys/priv.h**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/priv.h) içinde tanımlanan onlarca **ayrıcalığı** denetlemek ve vermek için kullanılır.\
-Bazı kernel kodları, sürecin KAuth kimlik bilgileriyle ve ayrıcalık kodlarından biriyle [**bsd/kern/kern_priv.c**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_priv.c) içindeki `priv_check_cred()` işlevini çağırır. Bu işlev, herhangi bir politikanın ayrıcalığın verilmesini **reddedip reddetmediğini** görmek için `mac_priv_check` işlevini çağırır; ardından herhangi bir politikanın `privilege` değerini verip vermediğini görmek için `mac_priv_grant` işlevini çağırır.<sup>[[4]](#references)</sup>
+Bu çağrılar, [**bsd/sys/priv.h**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/priv.h) içinde tanımlanan onlarca **ayrıcalığı** denetlemek ve sağlamak için kullanılır.\
+Bazı çekirdek kodları, sürecin KAuth kimlik bilgileriyle birlikte [**bsd/kern/kern_priv.c**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_priv.c) içindeki `priv_check_cred()` işlevini çağırır ve ayrıcalık kodlarından birini geçirir. Bu kod ayrıcalığın verilmesini herhangi bir ilkenin **reddedip** reddetmediğini görmek için `mac_priv_check` işlevini çağırır; ardından herhangi bir ilkenin `privilege`'ı tanıyıp tanımadığını görmek için `mac_priv_grant` işlevini çağırır.<sup>[[4]](#references)</sup>
 
 ### proc_check_syscall_unix
 
-Bu hook, tüm sistem çağrılarının yakalanmasını sağlar. `bsd/dev/[i386|arm]/systemcalls.c` dosyasında, şu kodu içeren [`unix_syscall`](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/dev/arm/systemcalls.c#L160C1-L167C25) işlevinin tanımlandığını görebilirsiniz:
+Bu kanca, tüm sistem çağrılarını yakalamayı sağlar. `bsd/dev/[i386|arm]/systemcalls.c` içinde, şu kodu içeren [`unix_syscall`](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/dev/arm/systemcalls.c#L160C1-L167C25) işlevinin tanımlandığı görülebilir:
 
 ```c
 #if CONFIG_MACF
@@ -425,13 +425,13 @@ Bu hook, tüm sistem çağrılarının yakalanmasını sağlar. `bsd/dev/[i386|a
 #endif /* CONFIG_MACF */
 ```
 
-Çağıran süreçteki **bitmask**'i kontrol ederek geçerli syscall'ın `mac_proc_check_syscall_unix` işlevini çağırıp çağırmaması gerektiğini belirler. Syscall'lar çok sık çağrıldığından, her seferinde `mac_proc_check_syscall_unix` işlevini çağırmaktan kaçınmak yararlıdır.
+Bu kod, geçerli sistem çağrısının `mac_proc_check_syscall_unix` işlevini çağırıp çağırmaması gerektiğini görmek için çağıran sürecin **bit maskesini** denetler. Bunun nedeni, sistem çağrılarının çok sık yapılması ve `mac_proc_check_syscall_unix` işlevini her seferinde çağırmaktan kaçınmanın yararlı olmasıdır.
 
-Bir süreçteki syscall bitmask'lerini ayarlayan `proc_set_syscall_filter_mask()` işlevinin, sandbox uygulanmış süreçlerde maskeleri ayarlamak için Sandbox tarafından çağrıldığını unutmayın.
+Sandbox'ın korumalı süreçlerde maskeleri ayarlamak için çağırdığı ve bir süreçteki sistem çağrılarının bit maskesini ayarlayan `proc_set_syscall_filter_mask()` işlevinin kullanıldığını unutmayın.
 
-## MACF syscalls
+## <span class="translation-source-anchor" id="exposed-macf-syscalls"></span>MACF tarafından sunulan sistem çağrıları
 
-[security/mac.h](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac.h#L151) içinde tanımlanan bazı syscall'lar aracılığıyla MACF ile etkileşim kurmak mümkündür:
+[security/mac.h](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac.h#L151) içinde tanımlanan bazı sistem çağrıları aracılığıyla MACF ile etkileşim kurmak mümkündür:
 
 ```c
 /*
@@ -458,57 +458,57 @@ __END_DECLS
 #endif /*__APPLE_API_PRIVATE*/
 ```
 
-Saldırı amaçlı reversing için **`__mac_syscall`**, userland tarafındaki en iyi darboğazlardan biri olmayı sürdürüyor. Bu çağrı, `mpo_policy_syscall` tarafından işlenecek bir **policy name** (örneğin `"Sandbox"` veya `"AMFI"`), **policy-specific selector/code** ve **opaque argument blob** işaretçisi taşır. Userland'den başlayarak belgelenmemiş işlemleri reverse edip daha sonra kernel uygulamasına geçiş yapmak için bu çok kullanışlıdır. Sandbox genellikle bu çağrıya `__sandbox_ms` üzerinden ulaşır; AMFI ise dyld policy kararları için aynı mekanizmayı kullanır.<sup>[[2]](#references)[[5]](#references)</sup>
+Saldırı amaçlı tersine mühendislikte **`__mac_syscall`** hâlâ kullanıcı alanındaki en iyi darboğazlardan biridir. Bu çağrı, **ilke adını** (örneğin `"Sandbox"` veya `"AMFI"`), **ilkeye özgü bir seçiciyi/kodu** ve `mpo_policy_syscall` tarafından işlenecek **opak bağımsız değişken bloğuna** yönelik bir işaretçiyi taşır. Bu, belgelenmemiş işlemleri önce kullanıcı alanından tersine mühendislikle incelerken ve ancak daha sonra çekirdek uygulamasına geçerken çok kullanışlıdır. Sandbox bu çağrıya genellikle `__sandbox_ms` üzerinden ulaşır; AMFI ise dyld ilke kararları için aynı mekanizmayı kullanır.<sup>[[2]](#references)[[5]](#references)</sup>
 
-## Uygulamaya yönelik saldırı araştırması notları
+## <span class="translation-source-anchor" id="practical-offensive-research-notes"></span>Saldırı amaçlı araştırmalara yönelik pratik notlar
 
-Son macOS bug'ları nadiren doğrudan "MACF'yi bozar". Bunun yerine genellikle bir MACF / Sandbox / TCC kararı ile sonradan gerçekleşen ayrıcalıklı eylem arasındaki **senkronizasyon bozukluğundan** yararlanırlar.
+Yakın tarihli macOS açıkları nadiren doğrudan "MACF'yi bozar". Bunun yerine genellikle **bir MACF / Sandbox / TCC kararı ile daha sonra gerçekleşen ayrıcalıklı eylem arasındaki eşzamanlama bozukluğundan** yararlanırlar.
 
-### MACF girdisi olarak policy-specific spawn attributes
+### <span class="translation-source-anchor" id="policy-specific-spawn-attributes-as-a-macf-input"></span>MACF girdisi olarak ilkeye özgü süreç başlatma öznitelikleri
 
-`posix_spawnattr_setmacpolicyinfo_np()`, bir `posix_spawn()` isteğine policy name ve opaque bytes ekler. XNU, bu bytes değerlerini kayıtlı her policy'nin `mpc_name` değerine göre arar ve policy'nin exec-label hook'una iletir; launch-constraints hook'u da eşleşen bytes değerlerini okur. Bu, `__mac_syscall`'dan ayrı, saldırganın kontrol edebildiği bir MACF girdi yoludur. Policy'nin bu bytes değerlerini *ek bir kısıtlama* olarak mı ele aldığını, yoksa parent'ın ya da executable'ın mevcut policy'sinin yerine mi kullandığını denetleyin.<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
+`posix_spawnattr_setmacpolicyinfo_np()`, bir ilke adını ve opak baytları `posix_spawn()` isteğine ekler. XNU, bu baytları kayıtlı her ilkenin `mpc_name` değerine göre arar ve ilkenin exec etiketi kancasına iletir; başlatma kısıtları kancası da eşleşen baytları okur. Bu, `__mac_syscall`'dan ayrı, saldırganın denetimindeki bir MACF girdi yoludur. İlkenin bu baytları *ek bir kısıtlama* olarak mı ele aldığını, yoksa üst sürecin veya yürütülebilir dosyanın mevcut ilkesinin yerine mi koyduğunu denetleyin.<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
 
-Kontrollü bir test için, kısıtlanmış bir parent ile başlayın ve aynı child'ı policy-specific attribute olmadan ve attribute ile spawn edin. Child'ın parent'ın kullanamadığı bir kaynağa erişimini karşılaştırın; spawn işleminin başarılı olması tek başına bir sınırın aşıldığını kanıtlamaz.<sup>[[12]](#references)[[13]](#references)</sup>
+Denetimli bir test için kısıtlı bir üst süreçle başlayın ve aynı alt süreci ilkeye özgü bir öznitelik **olmadan** ve **olacak şekilde** başlatın. Alt sürecin, üst sürecin kullanamadığı bir kaynağa erişim durumunu karşılaştırın; yalnızca sürecin başarıyla başlatılmış olması, bir sınırın aşıldığını kanıtlamaz.<sup>[[12]](#references)[[13]](#references)</sup>
 
-Policy'yi reverse ederken `mpo_cred_label_update_execve` ve `mpo_proc_check_launch_constraints` işlevlerini izleyin, ardından çağıranın attribute'u sağlayıp sağlayamayacağını kontrol edin.<sup>[[10]](#references)[[11]](#references)</sup> AMFI geçmişte yerleşik launch constraints yerine sağlananları kabul ediyordu; Sandbox ise parent'ın kısıtlamalarını korumak yerine child'a adı belirtilen yerleşik bir profile uygulayabiliyordu.<sup>[[13]](#references)[[12]](#references)</sup> Her iki davranış da yamalandı; bu nedenle güncel sistemlerde bunlardan herhangi birinin geçerli olduğunu varsaymayın.<sup>[[13]](#references)[[12]](#references)</sup>
+İlkeyi tersine mühendislikle incelerken `mpo_cred_label_update_execve` ve `mpo_proc_check_launch_constraints` işlevlerini izleyin, ardından çağıranın özniteliği sağlayıp sağlayamayacağını denetleyin.<sup>[[10]](#references)[[11]](#references)</sup> AMFI geçmişte yerleşik başlatma kısıtları yerine sağlanan kısıtları kabul ediyordu; Sandbox, üst sürecin kısıtlamalarını korumak yerine adlandırılmış yerleşik bir profili alt sürece uygulayabiliyordu.<sup>[[13]](#references)[[12]](#references)</sup> Her iki davranış da yamayla giderildi; bu nedenle güncel sistemlerde bunlardan herhangi birinin geçerli olduğunu varsaymayın.<sup>[[13]](#references)[[12]](#references)</sup>
 
-AMFI örneği için [launch-constraints analizi](macos-launch-environment-constraints.md) sayfasına, child'ın etkin policy'sini test etmek için [Sandbox debugging](macos-sandbox/macos-sandbox-debug-and-bypass/) sayfasına bakın.
+AMFI örneği için [başlatma kısıtları analizine](macos-launch-environment-constraints.md), alt sürecin etkin ilkesini test etmek için [Sandbox hata ayıklama](macos-sandbox/macos-sandbox-debug-and-bypass/) sayfasına bakın.
 
-### Broker'ın path kontrolleri ve gerçek ayrıcalıklı eylem
+### <span class="translation-source-anchor" id="broker-path-checks-vs-real-privileged-action"></span>Aracı yol denetimleri ile gerçek ayrıcalıklı eylem
 
-Sık karşılaşılan bir örüntüde, ayrıcalıklı bir daemon bir path'in bir sürümü üzerinde **userland ön kontrolü** (örneğin `sandbox_check_by_audit_token()`) yapar, ardından gerçek ayrıcalıklı sink'i **farklı veya kanonik olmayan, saldırganın kontrol ettiği bir path** ile çalıştırır. Son dönemdeki `diskarbitrationd` / `storagekitd` araştırmaları buna iyi bir örnektir: **directory traversal** ile **symlink swap** kullanarak saldırgan, daemon'ın sandbox doğrulamasını geçebilir ve daha sonra `~/Library/Application Support/com.apple.TCC` gibi hassas konumların üzerine mount işlemi yapabilir. Böylece hata, seçilen mount point'e bağlı olarak **sandbox escape**, **local privilege escalation** veya **TCC bypass** haline gelir.<sup>[[6]](#references)</sup>
+Tekrarlanan bir örüntüde, ayrıcalıklı bir arka plan programı bir yolun bir sürümü üzerinde **kullanıcı alanında ön denetim** (örneğin `sandbox_check_by_audit_token()`) gerçekleştirir, ardından gerçek ayrıcalıklı işlemi **farklı veya kanonik olmayan, saldırgan denetimindeki bir yolla** yürütür. Yakın tarihli `diskarbitrationd` / `storagekitd` araştırması buna iyi bir örnektir: **dizin geçişi** ve **sembolik bağlantı değişimleri** , saldırganın arka plan programının Sandbox doğrulamasını geçmesine ve ardından `~/Library/Application Support/com.apple.TCC` gibi hassas konumların üzerine bağlama yapmasına olanak tanır; böylece seçilen bağlama noktasına bağlı olarak açık **Sandbox'tan kaçışa**, **yerel ayrıcalık yükseltmesine** veya **TCC atlatmasına** dönüşür.<sup>[[6]](#references)</sup>
 
-Sandbox'tan erişilebilen root broker'larını denetlerken önce şunları arayın:
+Sandbox içinden erişilebilen kök aracılarını denetlerken önce şunları grep ile arayın:
 
 - `sandbox_check`, `sandbox_check_by_audit_token`
-- `realpath`, `CFURL*`, path canonicalisation yardımcıları
-- `mount`, `rename`, `copyfile`, helper-tool XPC metotları gibi ayrıcalıklı sink'ler veya daha sonra root olarak saldırganın kontrol ettiği path'lere dokunan başka işlemler
+- `realpath`, `CFURL*`, yol kanonikleştirme yardımcıları
+- `mount`, `rename`, `copyfile` gibi ayrıcalıklı hedefler, yardımcı araç XPC yöntemleri veya sonradan root olarak saldırganın denetimindeki yollara dokunan her şey
 
-### Private entitlements sahibi trusted deputy'ler
+### <span class="translation-source-anchor" id="trusted-deputies-with-private-entitlements"></span>Özel yetkilere sahip güvenilir vekiller
 
-Bir diğer pratik örüntü, MACF hook'larına doğrudan saldırmak yerine sınırı aşmak için gereken haklara zaten sahip **trusted process**'ten yararlanmaktır. Son dönemdeki Safari/TCC araştırmaları buna iyi bir örnektir: ilginç primitive, "kernel'de TCC'yi devre dışı bırakmak" değil, `com.apple.private.tcc.allow` **private entitlement**'ına sahip, Apple tarafından imzalanmış bir process'in hassas eylemi sizin adınıza gerçekleştirmesini sağlayacak yerel policy/configuration değişikliğiydi.<sup>[[8]](#references)</sup> Uygulamada, yüksek değerli denetim hedefleri şunları bir arada barındıran Apple daemon/app'lerdir:
+Bir başka pratik yaklaşım, MACF kancalarına doğrudan saldırmaktan kaçınmak ve bunun yerine sınırı aşmak için gereken haklara zaten sahip olan bir **güvenilir süreci** kötüye kullanmaktır. Yakın tarihli Safari/TCC araştırması buna iyi bir örnektir: ilginç olanak, "çekirdekte TCC'yi devre dışı bırakmak" değildi, Apple imzalı bir sürecin hassas işlemi sizin adınıza gerçekleştirmesini sağlamak için yerel ilkeyi/yapılandırmayı değiştirmekti: **`com.apple.private.tcc.allow`** <sup>[[8]](#references)</sup>. Uygulamada, yüksek değerli denetim hedefleri şu özellikleri bir arada barındıran Apple daemon'ları/uygulamalarıdır:
 
-- **private entitlements** veya FDA benzeri erişim
-- yazılabilir bir config / database / mount point / policy file
-- **Sandbox**, **AMFI**, **TCC** veya başka bir MACF policy tarafından denetlenen, sonradan gerçekleşen hassas bir işlem
+- **özel yetkiler** veya FDA benzeri erişim
+- yazılabilir bir yapılandırma / veritabanı / bağlama noktası / ilke dosyası
+- daha sonra **Sandbox**, **AMFI**, **TCC** veya başka bir MACF ilkesi tarafından denetlenen hassas bir işlem
 
-Ürüne özgü daha derin reversing için [macOS Sandbox](macos-sandbox/README.md) ve [macOS TCC](macos-tcc/README.md) konularındaki özel sayfalara bakın.
+Ürüne özel tersine mühendislik hakkında daha fazla bilgi için [macOS Sandbox](macos-sandbox/README.md) ve [macOS TCC](macos-tcc/README.md) hakkındaki özel sayfalara göz atın.
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [XNU — `security/mac_policy.h` (MACF policy işlemleri vektörünün tamamı)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
+- [1] [XNU — `security/mac_policy.h` (MACF ilke işlemlerinin tüm vektörü)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `security/mac_base.c` (`mac_policy_register`, `__mac_syscall`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_base.c)
 - [3] [XNU — `security/mac_internal.h` (`MAC_CHECK` / `MAC_GRANT` / `MAC_POLICY_ITERATE` makroları)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_internal.h)
-- [4] [XNU — `bsd/sys/priv.h` (`priv_check`/`priv_grant` tarafından kullanılan privilege kodları)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/priv.h)
-- [5] [AMFI Syscall (Offensive Security)](https://www.offsec.com/blog/amfi-syscall/)
-- [6] [Apple Güvenlik Açıklarını Keşfetmek: diskarbitrationd ve storagekitd Denetimi, Bölüm 2](https://blog.kandji.io/macos-audit-story-part2)
-- [7] [XXR — XNU Cross Reference aracı](https://newosxbook.com/xxr/index.php)
-- [8] [Yeni macOS güvenlik açığı "HM Surf", yetkisiz veri erişimine yol açabilir (Microsoft Security Blog)](https://www.microsoft.com/en-us/security/blog/2024/10/17/new-macos-vulnerability-hm-surf-could-lead-to-unauthorized-data-access/)
-- [9] [XNU — posix_spawn policy attribute ayarlayıcısı](https://github.com/apple-oss-distributions/xnu/blob/main/libsyscall/wrappers/spawn/posix_spawn.c)
-- [10] [XNU — policy-specific exec-label attribute yönlendirmesi](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_vfs.c)
-- [11] [XNU — launch-constraints policy yönlendirmesi](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_process.c)
-- [12] [Bir Executable Spawn Ederek Apple Sandbox'ından Kaçmak](https://wts.dev/posts/sandbox-spawnattrs-escape/)
-- [13] [macOS'ta Launch Constraints Bypass Etmek](https://wts.dev/posts/bypassing-launch-constraints/)
+- [4] [XNU — `bsd/sys/priv.h` (`priv_check`/`priv_grant` tarafından kullanılan ayrıcalık kodları)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/priv.h)
+- [5] [AMFI Sistem Çağrısı (Offensive Security)](https://www.offsec.com/blog/amfi-syscall/)
+- [6] [Apple Güvenlik Açıklarını Ortaya Çıkarma: diskarbitrationd ve storagekitd Denetimi, Bölüm 2](https://blog.kandji.io/macos-audit-story-part2)
+- [7] [XXR — XNU Çapraz Referans aracı](https://newosxbook.com/xxr/index.php)
+- [8] [Yeni macOS güvenlik açığı "HM Surf", yetkisiz veri erişimine yol açabilir (Microsoft Güvenlik Blogu)](https://www.microsoft.com/en-us/security/blog/2024/10/17/new-macos-vulnerability-hm-surf-could-lead-to-unauthorized-data-access/)
+- [9] [XNU — posix_spawn ilke özniteliği ayarlayıcısı](https://github.com/apple-oss-distributions/xnu/blob/main/libsyscall/wrappers/spawn/posix_spawn.c)
+- [10] [XNU — ilkeye özgü exec-label öznitelik dağıtımı](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_vfs.c)
+- [11] [XNU — başlatma kısıtları ilke dağıtımı](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_process.c)
+- [12] [Bir Yürütülebilir Dosya Başlatarak Apple Sandbox'ından Kaçış](https://wts.dev/posts/sandbox-spawnattrs-escape/)
+- [13] [macOS'ta Başlatma Kısıtlarını Aşma](https://wts.dev/posts/bypassing-launch-constraints/)
 {{#include ../../../banners/hacktricks-training.md}}

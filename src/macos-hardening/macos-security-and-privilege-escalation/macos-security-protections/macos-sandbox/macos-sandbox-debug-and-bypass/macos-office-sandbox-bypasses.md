@@ -1,62 +1,62 @@
-# macOS Office Sandbox Bypasses
+# <span class="translation-source-anchor" id="macos-office-sandbox-bypasses"></span>macOS Office Sandbox Atlatmaları
 
 {{#include ../../../../../banners/hacktricks-training.md}}
 
-Aşağıdakiler **tarihsel Microsoft Office for Mac sandbox escape** örnekleridir. Yeniden kullanılabilir trust-boundary hatalarını belgeler; ancak tam sürüm ve policy yeniden üretilmeden, patched Office/macOS kombinasyonlarının vulnerable olduğu varsayılmamalıdır.
+Aşağıdakiler **Microsoft Office for Mac için tarihî sandbox kaçışlarıdır**. Yeniden kullanılabilir güven sınırı hatalarını belgelerler; ancak tam sürüm ve politika yeniden üretilmeden yamalanmış Office/macOS birleşimlerinin savunmasız olduğu varsayılmamalıdır.
 
-### LaunchAgents üzerinden Word sandbox bypass
+### <span class="translation-source-anchor" id="word-sandbox-bypass-via-launchagents"></span>LaunchAgents aracılığıyla Word sandbox atlatması
 
-Etkilenen application, `com.apple.security.temporary-exception.sbpl` üzerinden custom sandbox rule kullanıyordu. Basename'i `~$` ile başlayan regular file'lara izin veriyordu: `(require-any (require-all (vnode-type REGULAR-FILE) (regex #"(^|/)~$[^/]+$")))`.<sup>[[1]](#references)</sup>
+Etkilenen uygulama, `com.apple.security.temporary-exception.sbpl` üzerinden özel bir sandbox kuralı kullanıyordu. Temel adı `~$` ile başlayan normal dosyalara izin veriyordu: `(require-any (require-all (vnode-type REGULAR-FILE) (regex #"(^|/)~$[^/]+$")))`.<sup>[[1]](#references)</sup>
 
-Bu nedenle escape işlemi, `~/Library/LaunchAgents/~$escape.plist` konumuna bir **`plist`** LaunchAgent **yazmak** kadar kolaydı.
+Bu nedenle kaçış, `~/Library/LaunchAgents/~$escape.plist` içine bir LaunchAgent **`plist` dosyası yazmak** kadar kolaydı.
 
-[**Orijinal rapora buradan**](https://www.mdsec.co.uk/2018/08/escaping-the-sandbox-microsoft-office-on-macos/) bakabilirsiniz.<sup>[[1]](#references)</sup>
+[**Orijinal rapora buradan**](https://www.mdsec.co.uk/2018/08/escaping-the-sandbox-microsoft-office-on-macos/) göz atın.<sup>[[1]](#references)</sup>
 
-### Login Items ve zip üzerinden Word Sandbox bypass
+### <span class="translation-source-anchor" id="word-sandbox-bypass-via-login-items-and-zip"></span>Giriş Öğeleri ve zip aracılığıyla Word sandbox atlatması
 
-İlk escape'ten itibaren Word'ün adı `~$` ile başlayan arbitrary file'lar yazabildiğini, ancak önceki vuln'un patch'lenmesinden sonra `/Library/Application Scripts` veya `/Library/LaunchAgents` içine yazmanın mümkün olmadığını unutmayın.
+İlk kaçıştan, Word'ün adı `~$` ile başlayan rastgele dosyalar yazabildiğini hatırlayın; ancak önceki güvenlik açığı yamalandıktan sonra `/Library/Application Scripts` veya `/Library/LaunchAgents` içine yazmak mümkün değildi.
 
-Etkilenen sandbox, user login yaptığında launch edilen bir **Login Item** oluşturulmasına izin veriyordu. Gösterilen path, uygun şekilde signed/notarized bir application gerektiriyor ve arbitrary arguments'a izin vermiyordu; bu nedenle reverse-shell argument'ı ile `bash` eklemek yeterli değildi.<sup>[[2]](#references)</sup>
+Etkilenen sandbox, kullanıcı oturum açtığında başlatılan bir **Giriş Öğesi** oluşturulmasına izin veriyordu. Gösterilen yöntem, uygun şekilde imzalanmış/noter onaylı bir uygulama gerektiriyor ve rastgele bağımsız değişkenlere izin vermiyordu; bu yüzden ters kabuk bağımsız değişkeniyle `bash` eklemek yeterli değildi.<sup>[[2]](#references)</sup>
 
-Önceki Sandbox bypass'tan sonra Microsoft, `~/Library/LaunchAgents` içine file yazma seçeneğini devre dışı bıraktı. Ancak **zip file'ı Login Item olarak koyarsanız**, `Archive Utility`'nin onu bulunduğu location'a **unzip** ettiği keşfedildi. Bu nedenle, `~/Library` içindeki `LaunchAgents` folder'ı default olarak oluşturulmadığından, `LaunchAgents/~$escape.plist` içindeki bir **plist'i zip'lemek** ve zip file'ı **`~/Library` içine yerleştirmek** mümkündü; böylece decompress edildiğinde persistence destination'a ulaşacaktı.
+Önceki sandbox atlatmasından sonra Microsoft, `~/Library/LaunchAgents` içine dosya yazma seçeneğini devre dışı bıraktı. Ancak bir **zip dosyasını Giriş Öğesi olarak eklerseniz** , `Archive Utility`'nin onu bulunduğu konuma **açtığı** keşfedildi. Bu nedenle, `~/Library` içindeki `LaunchAgents` klasörü varsayılan olarak oluşturulmadığından, **`LaunchAgents/~$escape.plist` konumunda bir plist'i zip'lemek** ve kalıcılık hedefine ulaşması için zip dosyasını **`~/Library`** içine **yerleştirmek** mümkündü.
 
-[**Orijinal rapora buradan**](https://objective-see.org/blog/blog_0x4B.html) bakabilirsiniz.<sup>[[2]](#references)</sup>
+[**Orijinal rapora buradan**](https://objective-see.org/blog/blog_0x4B.html) göz atın.<sup>[[2]](#references)</sup>
 
-### Login Items ve .zshenv üzerinden Word Sandbox bypass
+### <span class="translation-source-anchor" id="word-sandbox-bypass-via-login-items-and-zshenv"></span>Giriş Öğeleri ve .zshenv aracılığıyla Word sandbox atlatması
 
-(İlk escape'ten itibaren Word'ün adı `~$` ile başlayan arbitrary file'lar yazabildiğini unutmayın.)
+(İlk kaçıştan, Word'ün adı `~$` ile başlayan rastgele dosyalar yazabildiğini hatırlayın.)
 
-Ancak önceki technique'in bir limitation'ı vardı: başka bir software `**~/Library/LaunchAgents`** folder'ını oluşturmuşsa başarısız oluyordu. Bu nedenle bunun için farklı bir Login Items chain keşfedildi.
+Ancak önceki tekniğin bir kısıtlaması vardı: başka bir yazılım **`~/Library/LaunchAgents`** klasörünü oluşturmuşsa yöntem başarısız oluyordu. Bu nedenle bunun için farklı bir Giriş Öğeleri zinciri keşfedildi.
 
-Bir attacker payload içeren **`.bash_profile`** ve **`.zshenv`** file'ları oluşturup bunları archive'leyebilir ve ZIP'i **victim'ın** home directory'sine **`~/~$escape.zip`** olarak yazabilirdi.
+Bir saldırgan, yükü içeren **`.bash_profile`** ve **`.zshenv`** dosyalarını oluşturup arşivleyebilir; ardından ZIP dosyasını **kurbanın** ana dizinine **`~/~$escape.zip`** olarak yazabilir.
 
-Ardından ZIP'i ve **Terminal**'i Login Items olarak ekleyin. Sonraki login sırasında Archive Utility dotfile'ları user's home directory'sine extract eder ve Terminal'in shell'i applicable startup file'ı (`.bash_profile` for the demonstrated Bash path or `.zshenv` for Zsh) evaluate eder.<sup>[[3]](#references)</sup>
+Ardından ZIP dosyasını ve **Terminal** 'i Giriş Öğeleri olarak ekleyin. Bir sonraki oturum açılışında Archive Utility, nokta dosyalarını kullanıcının ana dizinine çıkarır ve Terminal'in kabuğu uygun başlangıç dosyasını (`.bash_profile` gösterilen Bash yolunda veya Zsh için `.zshenv`) değerlendirir.<sup>[[3]](#references)</sup>
 
-[**Orijinal rapora buradan**](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c) bakabilirsiniz.<sup>[[3]](#references)</sup>
+[**Orijinal rapora buradan**](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c) göz atın.<sup>[[3]](#references)</sup>
 
-### Open ve env variables ile Word Sandbox Bypass
+### <span class="translation-source-anchor" id="word-sandbox-bypass-with-open-and-env-variables"></span>open ve env değişkenleriyle Word sandbox atlatması
 
-Sandboxed process'ler **`open`** üzerinden application launch request'leri göndermeye devam edebiliyordu. Launch edilen application, Word'ün exact sandbox profile'ını inherit etmek yerine kendi security context'i içinde çalışıyordu.<sup>[[4]](#references)</sup>
+Sandbox içindeki süreçler, uygulamaların başlatılmasını **`open`** aracılığıyla yine de isteyebiliyordu. Başlatılan uygulama, Word'ün birebir sandbox profilini devralmak yerine kendi güvenlik bağlamında çalışıyordu.<sup>[[4]](#references)</sup>
 
-Etkilenen `open` utility'si environment variables sağlamak için bir **`--env`** option'ına sahipti. Exploit, sandbox içinde `.zshenv` oluşturuyor, `HOME`'u bu directory'ye ayarlıyor ve Zsh'in bunu evaluate etmesi için Terminal'i launch ediyordu. Report edilen chain ayrıca yanlış yazılmış private variable olan `__OSINSTALL_ENVIROMENT`'ı da ayarlıyordu; historical PoC yeniden üretilirken bu exact spelling korunmalıdır.<sup>[[4]](#references)</sup>
+Etkilenen `open` yardımcı programında, ortam değişkenlerini belirtmek için **`--env`** seçeneği bulunuyordu. İstismar, sandbox içinde `.zshenv` oluşturuyor, `HOME` değerini bu dizine ayarlıyor ve Zsh'nin dosyayı değerlendirmesi için Terminal'i başlatıyordu. Bildirilen zincir ayrıca yazımı hatalı olan özel değişkeni `__OSINSTALL_ENVIROMENT` olarak ayarlıyordu; tarihî PoC'yi yeniden oluştururken bu yazımı aynen koruyun.<sup>[[4]](#references)</sup>
 
-[**Orijinal rapora buradan**](https://perception-point.io/blog/technical-analysis-of-cve-2021-30864/) bakabilirsiniz.<sup>[[4]](#references)</sup>
+[**Orijinal rapora buradan**](https://perception-point.io/blog/technical-analysis-of-cve-2021-30864/) göz atın.<sup>[[4]](#references)</sup>
 
-### Open ve stdin ile Word Sandbox Bypass
+### <span class="translation-source-anchor" id="word-sandbox-bypass-with-open-and-stdin"></span>Open ve stdin ile Word Sandbox'ını Atlatma
 
-**`open`** utility'si ayrıca **`--stdin`** param'ını da destekliyordu (önceki bypass'tan sonra `--env` kullanmak artık mümkün değildi).
+**`open`** yardımcı programı ayrıca **`--stdin`** parametresini de destekliyordu (önceki atlatma yönteminden sonra `--env` kullanmak artık mümkün değildi).
 
-Apple'ın Python application'ı quarantined bir script file'ını reddetse de vulnerable workflow, file-based quarantine check'ini atlayarak aynı script'i standard input üzerinden gönderebiliyordu:<sup>[[5]](#references)</sup>
+Apple'ın Python uygulaması karantinaya alınmış bir betik dosyasını reddetse de güvenlik açığı içeren iş akışı, dosya tabanlı karantina denetimini atlayarak aynı betiği standart girdi üzerinden besleyebiliyordu:<sup>[[5]](#references)</sup>
 
-1. Arbitrary Python commands içeren bir **`~$exploit.py`** file'ı bırakın.
-2. `open --stdin='~$exploit.py' -a Python` komutunu çalıştırın. Launch edilen Python application, bırakılan code'u standard input üzerinden alır ve vulnerable version'larda Word'ün sandbox'ı dışında çalışır; bunun nedeni LaunchServices'ın application'ı `launchd` altında oluşturmasıdır.<sup>[[5]](#references)</sup>
+1. Keyfi Python komutları içeren bir **`~$exploit.py`** dosyası bırakın.
+2. `open --stdin='~$exploit.py' -a Python` komutunu çalıştırın. Başlatılan Python uygulaması bırakılan kodu standart girdiden alır ve güvenlik açığı bulunan sürümlerde, LaunchServices uygulamayı `launchd` altında oluşturduğu için Word'ün korumalı alanının dışında çalışır.<sup>[[5]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Sandbox'tan kaçış – macOS üzerinde Microsoft Office](https://www.mdsec.co.uk/2018/08/escaping-the-sandbox-microsoft-office-on-macos/)
-- [2] [macOS üzerinde Office Dramı](https://objective-see.org/blog/blog_0x4B.html)
-- [3] [Office365 MacOS Sandbox Escape](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c)
-- [4] [CVE-2021-30864 Teknik Analizi](https://perception-point.io/blog/technical-analysis-of-cve-2021-30864/)
-- [5] [Bir macOS App Sandbox escape açığının ortaya çıkarılması: CVE-2022-26706'ya derinlemesine bakış - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2022/07/13/uncovering-a-macos-app-sandbox-escape-vulnerability-a-deep-dive-into-cve-2022-26706/)
+- [1] [Korumalı Alandan Kaçış – macOS'te Microsoft Office](https://www.mdsec.co.uk/2018/08/escaping-the-sandbox-microsoft-office-on-macos/)
+- [2] [macOS'te Office Draması](https://objective-see.org/blog/blog_0x4B.html)
+- [3] [Office365 macOS Korumalı Alanından Kaçış](https://desi-jarvis.medium.com/office365-macos-sandbox-escape-fcce4fa4123c)
+- [4] [CVE-2021-30864'ün Teknik Analizi](https://perception-point.io/blog/technical-analysis-of-cve-2021-30864/)
+- [5] [macOS Uygulama Korumalı Alanı kaçış güvenlik açığının ortaya çıkarılması: CVE-2022-26706'ya derinlemesine bakış - Microsoft Güvenlik Blogu](https://www.microsoft.com/en-us/security/blog/2022/07/13/uncovering-a-macos-app-sandbox-escape-vulnerability-a-deep-dive-into-cve-2022-26706/)
 
 {{#include ../../../../../banners/hacktricks-training.md}}

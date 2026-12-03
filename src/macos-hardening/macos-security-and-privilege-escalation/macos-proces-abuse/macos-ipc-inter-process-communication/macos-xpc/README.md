@@ -2,33 +2,33 @@
 
 {{#include ../../../../../banners/hacktricks-training.md}}
 
-## Temel Bilgiler
+## <span class="translation-source-anchor" id="basic-information"></span>Temel Bilgiler
 
-XPC, macOS ve iOS'ta **process'ler arası iletişim** için kullanılan bir framework'tür. **Process'ler arasında güvenli, asenkron çağrılar** yapma mekanizmaları sağlar. XPC, her **bileşenin** **yalnızca ihtiyaç duyduğu izinlerle** çalıştığı **ayrıcalıkları birbirinden ayrılmış uygulamaları** destekler; böylece ele geçirilmiş bir process'in yol açabileceği olası zarar sınırlandırılır.<sup>[[1]](#references)</sup>
+XPC, macOS ve iOS'te **işlemler arası iletişim** için kullanılan bir çerçevedir. **İşlemler arasında güvenli, eşzamansız çağrılar** yapmaya yönelik mekanizmalar sağlar. XPC, her **bileşenin** **yalnızca ihtiyaç duyduğu izinlerle** çalıştığı **yetki ayrımlı uygulamaları** destekler ve böylece güvenliği ihlal edilmiş bir işlemin yol açabileceği olası zararı sınırlar.<sup>[[1]](#references)</sup>
 
-XPC, aynı sistemde çalışan farklı programların veri gönderip almasını sağlayan yöntemlerden oluşan bir küme olan Inter-Process Communication (IPC) biçimini kullanır.
+XPC, aynı sistemde çalışan farklı programların karşılıklı olarak veri gönderip almasını sağlayan yöntemler kümesi olan İşlemler Arası İletişim (IPC) biçimlerinden birini kullanır.
 
-XPC'nin başlıca faydaları şunlardır:
+XPC'nin başlıca avantajları şunlardır:
 
-1. **Güvenlik**: İşleri farklı process'lere ayırarak her process'e yalnızca ihtiyaç duyduğu izinler verilebilir. Böylece bir process ele geçirilse bile zarar verme kabiliyeti sınırlı olur.
-2. **Kararlılık**: XPC, çökmeleri meydana geldikleri bileşene yalıtmaya yardımcı olur. Bir process çökerse sistemin geri kalanını etkilemeden yeniden başlatılabilir.
-3. **Performans**: Farklı görevlerin ayrı process'lerde eşzamanlı çalıştırılabilmesi sayesinde XPC, concurrency kullanımını kolaylaştırır.
+1. **Güvenlik**: İşleri farklı işlemlere ayırarak her işleme yalnızca ihtiyaç duyduğu izinler verilebilir. Bu, bir işlemin güvenliği ihlal edilse bile zarar verme kapasitesinin sınırlı olduğu anlamına gelir.
+2. **Kararlılık**: XPC, çökmelerin meydana geldikleri bileşenle sınırlı kalmasına yardımcı olur. Bir işlem çökerse sistemin geri kalanını etkilemeden yeniden başlatılabilir.
+3. **Performans**: XPC, farklı görevlerin farklı işlemlerde aynı anda çalıştırılabilmesi sayesinde eşzamanlılığı kolaylaştırır.
 
-Başlıca **dezavantajı**, **bir uygulamayı birden çok process'e ayırmanın** ve bunların XPC aracılığıyla iletişim kurmasını sağlamanın ek yük oluşturmasıdır. Modern sistemlerde bu yük, güvenlik ve kararlılık faydalarıyla karşılaştırıldığında genellikle küçüktür.<sup>[[1]](#references)</sup>
+Başlıca **dezavantajı** , **bir uygulamayı birden fazla işleme ayırmanın** ve bu işlemleri XPC aracılığıyla iletişim kuracak şekilde düzenlemenin ek yük oluşturmasıdır. Modern sistemlerde bu ek yük, güvenlik ve kararlılık avantajlarıyla karşılaştırıldığında genellikle küçüktür.<sup>[[1]](#references)</sup>
 
-## Uygulamaya Özel XPC Servisleri
+## <span class="translation-source-anchor" id="application-specific-xpc-services"></span>Uygulamaya Özel XPC Hizmetleri
 
-Bir uygulamanın XPC bileşenleri **uygulamanın kendisinin içindedir**. Örneğin Safari'de bunları **`/Applications/Safari.app/Contents/XPCServices`** içinde bulabilirsiniz. **`.xpc`** uzantısına sahiptirler (**`com.apple.Safari.SandboxBroker.xpc`** gibi) ve ana binary ile bir `Info.plist` dosyasını içeren **bundle'lardır**. Örneğin: `/Applications/Safari.app/Contents/XPCServices/com.apple.Safari.SandboxBroker.xpc/Contents/MacOS/com.apple.Safari.SandboxBroker` ve `/Applications/Safari.app/Contents/XPCServices/com.apple.Safari.SandboxBroker.xpc/Contents/Info.plist`.<sup>[[2]](#references)</sup>
+Bir uygulamanın XPC bileşenleri **uygulamanın kendisinin içindedir**. Örneğin, Safari'de bunları **`/Applications/Safari.app/Contents/XPCServices`** konumunda bulabilirsiniz. **`.xpc`** uzantısına sahiptirler (örneğin **`com.apple.Safari.SandboxBroker.xpc`**) ve ana ikili dosyayı ve bir `Info.plist` dosyasını içeren **paketlerdir**. Örneğin: `/Applications/Safari.app/Contents/XPCServices/com.apple.Safari.SandboxBroker.xpc/Contents/MacOS/com.apple.Safari.SandboxBroker` ve `/Applications/Safari.app/Contents/XPCServices/com.apple.Safari.SandboxBroker.xpc/Contents/Info.plist`.<sup>[[2]](#references)</sup>
 
-Bir **XPC bileşeni, diğer XPC bileşenlerinden veya ana uygulama binary'sinden farklı entitlement'lara ve ayrıcalıklara sahip olabilir**. Bunun bir istisnası, **Info.plist** dosyasında **`JoinExistingSession`** değeri `true` olarak yapılandırılmış bir XPC servisidir. Bu durumda XPC servisi, onu çağıran **uygulamayla aynı güvenlik oturumuna** katılır.<sup>[[4]](#references)</sup>
+Bir **XPC bileşeninin yetkileri ve ayrıcalıkları** , diğer XPC bileşenlerinden veya ana uygulama ikili dosyasından farklı olabilir. Bunun bir istisnası, **`JoinExistingSession`** değeri kendi **Info.plist** dosyasında `true` olarak ayarlanmış bir XPC hizmetidir. Bu durumda XPC hizmeti, onu çağıran uygulamayla **aynı güvenlik oturumuna** katılır.<sup>[[4]](#references)</sup>
 
-XPC servisleri gerektiğinde **launchd** tarafından **başlatılır** ve sistem kaynaklarını boşaltmak için görevleri **tamamlandığında** kapatılabilir. **Uygulamaya özel XPC bileşenleri yalnızca onları içeren uygulama tarafından kullanılabilir**; böylece olası güvenlik açıklarının maruz kalma alanı daraltılır.<sup>[[2]](#references)</sup>
+XPC hizmetleri gerektiğinde **launchd** tarafından **başlatılır** ve sistem kaynaklarını serbest bırakmak için görevleri **tamamlandığında** **durdurulabilir** . **Uygulamaya özel XPC bileşenleri yalnızca onları içeren uygulama tarafından kullanılabilir**, böylece olası güvenlik açıklarının ortaya çıkma riski azaltılır.<sup>[[2]](#references)</sup>
 
-## Sistem Genelindeki XPC Servisleri
+## <span class="translation-source-anchor" id="system-wide-xpc-services"></span>Sistem Genelindeki XPC Hizmetleri
 
-Uygulamaya özel servislerin aksine, sistem genelindeki XPC servisleri onları içeren uygulamayla sınırlı değildir. launchd domain'ine ve servisin kendi yetkilendirme kontrollerine bağlı olarak, birden fazla kullanıcının istemcileri tarafından erişilebilir olabilirler. launchd tarafından yönetilen bu Mach servislerinin **`/System/Library/LaunchDaemons`**, **`/Library/LaunchDaemons`**, **`/System/Library/LaunchAgents`** veya **`/Library/LaunchAgents`** gibi dizinlerde bulunan plist dosyalarında **tanımlanması** gerekir.<sup>[[2]](#references)[[3]](#references)</sup>
+Uygulamaya özel hizmetlerin aksine, sistem genelindeki XPC hizmetleri onları içeren uygulamayla sınırlı değildir. launchd etki alanına ve hizmetin kendi yetkilendirme denetimlerine bağlı olarak, birden fazla kullanıcının istemcileri tarafından erişilebilir olabilirler. launchd tarafından yönetilen bu Mach hizmetlerinin, **plist** dosyalarında tanımlanması gerekir; bu dosyalar **`/System/Library/LaunchDaemons`**, **`/Library/LaunchDaemons`**, **`/System/Library/LaunchAgents`** gibi dizinlerde bulunur; veya **`/Library/LaunchAgents`**.<sup>[[2]](#references)[[3]](#references)</sup>
 
-Bu plist dosyalarında servis adını içeren bir **`MachServices`** anahtarı ve binary'nin yolunu içeren bir **`Program`** anahtarı bulunur:
+Bu plist dosyalarında hizmet adını içeren bir **`MachServices`** anahtarı ve ikili dosyanın yolunu içeren bir **`Program`** anahtarı bulunur:
 
 ```xml
 cat /Library/LaunchDaemons/com.jamf.management.daemon.plist
@@ -64,63 +64,63 @@ cat /Library/LaunchDaemons/com.jamf.management.daemon.plist
 </plist>
 ```
 
-**`LaunchDaemons`** içindeki servisler genellikle root olarak çalışır. Bu nedenle, ayrıcalıksız bir süreç bu servislerden birinin sunduğu savunmasız bir yönteme erişebiliyorsa, ayrıcalıklarını yükseltebilir.
+**`LaunchDaemons`** içindeki hizmetler genellikle root olarak çalışır. Bu nedenle, ayrıcalıksız bir süreç bu hizmetlerden birinin sunduğu güvenlik açığı bulunan bir yönteme erişebiliyorsa ayrıcalıklarını yükseltebilir.
 
-## XPC Nesneleri
+## <span class="translation-source-anchor" id="xpc-objects"></span>XPC nesneleri
 
 - **`xpc_object_t`**
 
-XPC istek ve yanıt payload'ları genellikle serileştirme ve serileştirmeyi geri alma işlemlerini kolaylaştıran sözlük nesneleridir. `libxpc.dylib`, alınan verinin beklenen türde olduğunu doğrulamak için gereken veri türlerini de tanımlar. C API'de her nesne bir `xpc_object_t`'dir (ve türü `xpc_get_type(object)` kullanılarak kontrol edilebilir).<sup>[[2]](#references)</sup>\
-Ayrıca, nesnenin hata ayıklama amacıyla kullanışlı olabilecek bir dize gösterimini almak için `xpc_copy_description(object)` işlevi kullanılabilir.\
-Bu nesnelerin çağrılabilecek bazı yöntemleri de vardır: `xpc_<object>_copy`, `xpc_<object>_equal`, `xpc_<object>_hash`, `xpc_<object>_serialize`, `xpc_<object>_deserialize`...
+XPC istek ve yanıt yükleri genellikle serileştirme ve seriden çıkarma işlemlerini kolaylaştıran sözlük nesneleridir. `libxpc.dylib` ayrıca alınan verinin beklenen türde olduğunu doğrulamak için gereken veri türlerini de tanımlar. C API'sinde her nesne bir `xpc_object_t`'dir (türü `xpc_get_type(object)` kullanılarak denetlenebilir).<sup>[[2]](#references)</sup>\
+Ayrıca, `xpc_copy_description(object)` işlevi, hata ayıklama amacıyla yararlı olabilecek nesnenin bir dize gösterimini elde etmek için kullanılabilir.\
+Bu nesnelerin ayrıca çağrılabilecek bazı yöntemleri vardır: `xpc_<object>_copy`, `xpc_<object>_equal`, `xpc_<object>_hash`, `xpc_<object>_serialize`, `xpc_<object>_deserialize`...
 
-`xpc_object_t` nesneleri, nesnenin sınıfını (`XPC_TYPE_*` değerlerinden biri) ve boyutunu belirten `_xpc_base_create(Class, Size)` işlevini dahili olarak çağıran bir `xpc_<objectType>_create` işlevi çağrılarak oluşturulur. Metadata için fazladan 40 bayt eklenir; bu nedenle nesne verisi 40. bayt ofsetinde başlar.\
-Bu nedenle `xpc_<objectType>_t`, `os_object_t*` alt sınıfı olan `xpc_object_t`'nin bir tür alt sınıfıdır.
+`xpc_object_t` nesneleri, nesnenin sınıfını (`XPC_TYPE_*` türlerinden biri) ve boyutunu belirten ve dahili olarak `_xpc_base_create(Class, Size)` işlevini çağıran bir `xpc_<objectType>_create` işlevi çağrılarak oluşturulur. Meta veriler için fazladan 40 bayt eklenir; bu nedenle nesne verileri 40 baytlık ofsette başlar.\
+Dolayısıyla `xpc_<objectType>_t`, `xpc_object_t`'nin bir tür alt sınıfıdır; bu da `os_object_t*`'nin alt sınıfıdır.
 
 > [!WARNING]
-> Anahtarın türünü ve gerçek değerini almak veya ayarlamak için `xpc_dictionary_[get/set]_<objectType>` işlevlerini kullanması gerekenin geliştirici olduğuna dikkat edin.
+> Anahtarın türünü ve gerçek değerini almak veya ayarlamak için `xpc_dictionary_[get/set]_<objectType>` kullanması gereken kişinin geliştirici olduğunu unutmayın.
 
 - **`xpc_pipe`**
 
-Bir **`xpc_pipe`**, süreçlerin iletişim kurmak için kullanabileceği bir FIFO pipe'tır (iletişimde Mach mesajları kullanılır).\
-`xpc_pipe_create()` veya belirli bir Mach portu kullanarak oluşturmak için `xpc_pipe_create_from_port()` çağrısıyla bir XPC server oluşturmak mümkündür. Ardından mesaj almak için `xpc_pipe_receive` ve `xpc_pipe_try_receive` çağrılabilir.
+**`xpc_pipe`** , süreçlerin iletişim kurmak için kullanabileceği bir FIFO hattıdır (iletişimde Mach iletileri kullanılır).\
+Belirli bir Mach portunu kullanarak bir XPC sunucusu oluşturmak için `xpc_pipe_create()` veya `xpc_pipe_create_from_port()` çağrılabilir. Ardından, ileti almak için `xpc_pipe_receive` ve `xpc_pipe_try_receive` çağrılabilir.
 
-**`xpc_pipe`** nesnesinin, kullandığı iki Mach portu ve varsa adını içeren yapısıyla bir **`xpc_object_t`** olduğuna dikkat edin. Örneğin, `secinitd` daemon'u `/System/Library/LaunchDaemons/com.apple.secinitd.plist` plist dosyasında `com.apple.secinitd` adlı pipe'ı yapılandırır.
+**`xpc_pipe`** nesnesinin, kullanılan iki Mach portu ve (varsa) adı hakkında bilgileri yapısında barındıran bir **`xpc_object_t`** olduğunu unutmayın. Örneğin, `secinitd` arka plan programı, plist dosyası `/System/Library/LaunchDaemons/com.apple.secinitd.plist` içinde `com.apple.secinitd` adlı hattı yapılandırır.
 
-Bir **`xpc_pipe`** örneği, **`launchd`** tarafından oluşturulan ve Mach portlarının paylaşılmasını mümkün kılan **bootstrap pipe**'tır.
+Bir **`xpc_pipe`** örneği, Mach portlarının paylaşılmasını sağlayan **`launchd`** tarafından oluşturulan **bootstrap hattıdır** .
 
 - **`NSXPC*`**
 
-Bunlar XPC bağlantılarını soyutlayan üst düzey Objective-C nesneleridir.\
+Bunlar, XPC bağlantılarını soyutlayan üst düzey Objective-C nesneleridir.\
 Ayrıca, bu nesnelerde hata ayıklamak DTrace ile öncekilere kıyasla daha kolaydır.
 
 - **`GCD Queues`**
 
-XPC, mesajları iletmek için GCD kullanır; ayrıca `xpc.transactionq`, `xpc.io`, `xpc-events.add-listenerq`, `xpc.service-instance` gibi belirli dispatch queue'lar oluşturur...
+XPC, iletileri aktarmak için GCD kullanır; ayrıca `xpc.transactionq`, `xpc.io`, `xpc-events.add-listenerq`, `xpc.service-instance` gibi belirli dispatch kuyrukları oluşturur...
 
-## XPC Servisleri
+## <span class="translation-source-anchor" id="xpc-services"></span>XPC hizmetleri
 
-Bunlar, diğer projelerin **`XPCServices`** klasöründe bulunan **`.xpc`** uzantılı bundle'lardır ve `Info.plist` dosyalarında `CFBundlePackageType` değeri **`XPC!`** olarak ayarlanmıştır.\
-Bu dosyada `ServiceType` (Application, User veya System olabilir), bir sandbox tanımlayabilen `_SandboxProfile` ve servisle iletişim kurmak için gereken entitlement'ları veya kimliği belirtebilen `_AllowedClients` gibi başka yapılandırma anahtarları da bulunur. Bu ve diğer seçenekler, servis başlatıldığında onu yapılandırır.<sup>[[2]](#references)</sup>
+Bunlar, diğer projelerin **`XPCServices`** klasöründe bulunan ve uzantısı **`.xpc`** olan paketlerdir; `Info.plist` dosyalarında `CFBundlePackageType` değeri **`XPC!`** olarak ayarlanmıştır.\
+Bu dosyada ayrıca `ServiceType` gibi; Application, User veya System olabilen yapılandırma anahtarları, bir korumalı alan tanımlayabilen `_SandboxProfile` ve hizmetle iletişim kurmak için gereken yetkileri veya kimliği belirtebilen `_AllowedClients` bulunur. Bu ve diğer seçenekler, hizmet başlatıldığında yapılandırılır.<sup>[[2]](#references)</sup>
 
-### Servis Başlatma
+### <span class="translation-source-anchor" id="starting-a-service"></span>Bir Hizmeti Başlatma
 
-Uygulama, `xpc_connection_create_mach_service` kullanarak bir XPC servisine **bağlanmaya** çalışır; ardından launchd daemon'u bulur ve **`xpcproxy`**'yi başlatır. **`xpcproxy`**, yapılandırılmış kısıtlamaları uygular ve sağlanan dosya tanıtıcıları ile Mach portlarını kullanarak servisi başlatır.<sup>[[3]](#references)</sup>
+Uygulama, `xpc_connection_create_mach_service` kullanarak bir XPC hizmetine **bağlanmaya** çalışır; ardından launchd arka plan programını bulur ve **`xpcproxy`**'yi başlatır. **`xpcproxy`** , yapılandırılmış kısıtlamaları uygular ve hizmeti sağlanan dosya tanımlayıcıları ile Mach portlarını kullanarak başlatır.<sup>[[3]](#references)</sup>
 
-XPC servisini aramayı hızlandırmak için bir cache kullanılır.
+XPC hizmetinin aranmasını hızlandırmak için bir önbellek kullanılır.
 
-`xpcproxy` işlemlerini şu komutla izlemek mümkündür:
+`xpcproxy` eylemlerini şu komutla izlemek mümkündür:
 
 ```bash
 supraudit S -C -o /tmp/output /dev/auditpipe
 ```
 
-XPC library, `xpc_ktrace_pid0` ve `xpc_ktrace_pid1` çağrılarıyla eylemleri günlüğe kaydetmek için `kdebug` kullanır. Kullandığı kodlar belgelenmemiştir; bu nedenle `/usr/share/misc/trace.codes` dosyasına eklenmeleri gerekir. `0x29` önekini kullanırlar; örneğin, `0x29000004`, `XPC_serializer_pack` kodudur.\
+XPC kitaplığı, `xpc_ktrace_pid0` ve `xpc_ktrace_pid1` çağrılarıyla eylemleri günlüğe kaydetmek için `kdebug` kullanır. Kullanılan kodlar belgelenmemiştir; bu nedenle `/usr/share/misc/trace.codes` dosyasına eklenmeleri gerekir. Kodların öneki `0x29`'dur; örneğin, `0x29000004`, `XPC_serializer_pack` anlamına gelir.\
 `xpcproxy` yardımcı programı `0x22` önekini kullanır; örneğin: `0x2200001c: xpcproxy:will_do_preexec`.
 
-## Application Türündeki XPC Yardımcılarını Denetleme
+## <span class="translation-source-anchor" id="auditing-application-type-xpc-helpers"></span>Application türündeki XPC yardımcılarını denetleme
 
-`XPCService.ServiceType` değerinin `Application` olması, framework tarafından sağlanan yardımcıları denetlemek için iyi bir başlangıç noktasıdır: bundle'ları listeleyin, çalışan servisleri tespit edin ve yardımcının identifier'ını ve entitlements'ını inceleyin. Hem `/System/Library/Frameworks` hem de `/System/Library/PrivateFrameworks` içinde arama yapın; tam envanter macOS sürümleri arasında değişir.<sup>[[7]](#references)</sup>
+`XPCService.ServiceType` değerinin `Application` olması, çerçeve tarafından sağlanan yardımcıları denetlemek için iyi bir başlangıç noktasıdır: paketleri listeleyin, çalışan hizmetleri belirleyin ve yardımcının tanımlayıcısı ile yetkilerini inceleyin. Hem `/System/Library/Frameworks` hem de `/System/Library/PrivateFrameworks` içinde arama yapın; tam envanter macOS sürümleri arasında değişiklik gösterir.<sup>[[7]](#references)</sup>
 
 ```bash
 find /System/Library/Frameworks /System/Library/PrivateFrameworks \
@@ -139,15 +139,15 @@ while IFS= read -r -d '' bundle; do
 done
 ```
 
-### Listener'ı inceleyin ve minimal bir protokolü çıkarın
+### <span class="translation-source-anchor" id="triage-the-listener-and-recover-a-minimal-protocol"></span>Dinleyiciyi inceleyip asgari bir protokolü ortaya çıkarın
 
-Helper içindeki `-[<delegate> listener:shouldAcceptNewConnection:]` metodunu bulun. `exportedInterface` ve `exportedObject` değerlerini ayarlayan, bağlantıyı devam ettiren ve eşin audit token'ını, code requirement'ını veya entitlement'ını kontrol etmeden `YES`/`1` döndüren bir yol, RPC arayüzünü servisi bulabilen tüm istemcilere açar. Bu yalnızca **erişilebilirliği** kanıtlar: Etki için hâlâ yeterli istemci/yöntem başına yetkilendirme olmadan ayrıcalıklı işlem gerçekleştiren veya saldırgan denetimindeki girdileri güvenli olmayan biçimde işleyen bir dışa aktarılmış yöntem gerekir.<sup>[[7]](#references)</sup>
+Yardımcıda `-[<delegate> listener:shouldAcceptNewConnection:]` konumunu bulun. `exportedInterface` ve `exportedObject` değerlerini ayarlayan, bağlantıyı sürdüren ve eşin denetim belirtecini, kod gereksinimini veya yetkisini denetlemeden `YES`/`1` döndüren bir yol, hizmeti bulabilen tüm istemcilere RPC arayüzünü açığa çıkarır. Bu yalnızca **erişilebilirliği** kanıtlar: etki için, yeterli istemci/yöntem bazlı yetkilendirme olmadan ayrıcalıklı bir işlem gerçekleştiren veya saldırganın denetlediği girdileri güvenli olmayan biçimde işleyen dışa aktarılmış bir yöntem de gerekir.<sup>[[7]](#references)</sup>
 
-Test için yalnızca gerekli selector'ları çıkarın. Objective-C selector metadata'sı argüman sayısını gösterir; decompiler'daki argüman kullanımları genellikle türleri belirginleştirir (örneğin, `-[EKEvent setStartDate:]` ve `setEndDate:` metotlarına aktarılan değerler `NSDate *` türündedir); metodun sonundaki dolaylı çağrı ise reply block parametrelerini gösterir. `NSXPCInterface` için kısmi bir yerel protokol yeterlidir; tüm private protokolü yeniden oluşturmak gerekmez.<sup>[[7]](#references)</sup>
+Yalnızca test için gereken seçicileri ortaya çıkarın. Objective-C seçici meta verileri bağımsız değişken sayısını gösterir; derleyici çözümlemesindeki bağımsız değişken kullanımları genellikle türleri netleştirir (örneğin, `-[EKEvent setStartDate:]` ve `setEndDate:` yöntemlerine geçirilen değerler `NSDate *` türündedir), yöntemin sonundaki dolaylı çağrı ise yanıt bloğunun parametrelerini gösterir. `NSXPCInterface` için kısmi bir yerel protokol yeterlidir; özel protokolün tamamını yeniden oluşturmak gerekmez.<sup>[[7]](#references)</sup>
 
-### Yeniden oluşturulan arayüzle bağlanın
+### <span class="translation-source-anchor" id="connect-with-the-reconstructed-interface"></span>Yeniden oluşturulan arayüzle bağlanın
 
-Bir uygulamanın XPC servisi için gerekli private sınıfları tanımlayan herhangi bir framework'ü yükleyin, `initWithServiceName:` ile bağlantıyı oluşturun, yeniden oluşturulan uzak arayüzü atayın, hata/kesinti/geçersizleştirme handler'larını kurun ve ancak bundan sonra bağlantıyı devam ettirin. Asenkron yanıtlar için run loop'u çalışır durumda tutun. Bir sandbox sınırını test ederken istemciyi sandbox'lı bir uygulama içinde yeniden çalıştırın; bağımsız bir istemcinin başarılı olması sandbox kaçışına kanıt değildir.<sup>[[7]](#references)</sup>
+Bir uygulama XPC hizmeti için gerekli özel sınıfları tanımlayan çerçeveleri yükleyin, bağlantıyı `initWithServiceName:` ile oluşturun, yeniden oluşturulan uzak arayüzü atayın, hata/kesinti/geçersiz kılma işleyicilerini kurun ve ancak bundan sonra bağlantıyı sürdürün. Asenkron yanıtlar için olay döngüsünü çalışır durumda tutun. Bir korumalı alan sınırını test ederken istemciyi korumalı alan içindeki bir uygulamada yeniden çalıştırın; bağımsız çalışan bir istemcinin başarılı olması, korumalı alanın aşıldığını kanıtlamaz.<sup>[[7]](#references)</sup>
 
 <details>
 <summary>Minimal Objective-C istemcisi</summary>
@@ -177,11 +177,11 @@ id proxy = [c remoteObjectProxyWithErrorHandler:^(NSError *e) { NSLog(@"%@", e);
 
 </details>
 
-### Secure-coding hatalarını type oracle olarak kullanın
+### <span class="translation-source-anchor" id="use-secure-coding-failures-as-type-oracles"></span>Tür oracle'ları olarak güvenli kodlama hatalarından yararlanın
 
-`NSCocoaErrorDomain` hatası (ör. kod `4101`), yararlı serileştirme exception'ını gizliyor olabilir. Servis adını macOS unified log/Console'da arayın: exception, beklenmeyen sınıfı ve o selector argümanı için izin verilen sınıfları belirtir. Yanıt için **client-side** arayüz allowlist'ini `setClasses:forSelector:argumentIndex:ofReply:` ile genişletin; `ofReply:YES` kullanıldığında `index 0`, ilk metot parametresini değil, yanıt bloğunun ilk parametresini belirtir.<sup>[[7]](#references)</sup>
+`NSCocoaErrorDomain` hatası, örneğin `4101` kodu, yararlı serileştirme istisnasını gizleyebilir. Hizmet adını macOS birleşik günlüğünde/Konsol'da arayın: istisna, hem beklenmeyen sınıfı hem de o seçici argümanı için izin verilen sınıfları belirtir. Bir yanıt için **istemci tarafındaki** arayüz izin listesine `setClasses:forSelector:argumentIndex:ofReply:` ekleyin; `ofReply:YES` kullanıldığında `0` indeksi, ilk yöntem parametresini değil, yanıt bloğunun ilk parametresini belirtir.<sup>[[7]](#references)</sup>
 
-Arayüzü bağlantıya atamadan ve `[c resume]` çağırmadan önce yapılandırın:<sup>[[7]](#references)</sup>
+Arayüzü bağlantıya atamadan ve `[c resume]` çağrısını yapmadan önce yapılandırın:<sup>[[7]](#references)</sup>
 
 ```objectivec
 NSXPCInterface *iface = [NSXPCInterface interfaceWithProtocol:@protocol(RecoveredProtocol)];
@@ -198,10 +198,10 @@ if (intentClass) [classes addObject:intentClass];
 c.remoteObjectInterface = iface;
 ```
 
-Tersi de işe yarar: Sunucu bir Foundation girdisini reddedip izin verilen tek bir private class'ı günlüğe kaydederse, günlük beklenen wire türünü ve ait olduğu framework'ü ortaya çıkarır. Bu framework'ü yükleyin, generic `id` türlerini netleştirmek için class'ın yöntemlerini/özelliklerini inceleyin ve private object'i dinamik olarak oluşturun. `NSInvocation` argümanları `2` indeksinden başlar; çünkü `0` ve `1` indeksleri gizli `self` ve `_cmd` argümanlarıdır.<sup>[[7]](#references)</sup>
+Tersi de işe yarar: sunucu bir Foundation girdisini reddedip izin verilen tek bir özel sınıfı günlüğe kaydederse, günlük beklenen aktarım türünü ve ait olduğu çerçeveyi gösterir. Bu çerçeveyi yükleyin, genel `id` türlerini netleştirmek için sınıfın yöntemlerini/özelliklerini inceleyin ve özel nesneyi dinamik olarak oluşturun. `NSInvocation` argümanları `2` indeksinden başlar; çünkü `0` ve `1` indeksleri gizli `self` ve `_cmd` argümanlarına aittir.<sup>[[7]](#references)</sup>
 
 <details>
-<summary>NSInvocation ile bir private argüman oluşturma</summary>
+<summary>NSInvocation ile özel bir argüman oluşturma</summary>
 
 ```objectivec
 Class cls = NSClassFromString(@"LNStaticDeferredLocalizedString");
@@ -226,37 +226,37 @@ __unsafe_unretained id privateObject = nil;
 
 </details>
 
-launchd tarafından kaydedilmiş, sistem genelindeki Mach hizmetlerine yönelik ilgili iş akışı için bkz.:
+launchd'ye kayıtlı, sistem genelindeki Mach hizmetlerine yönelik ilgili iş akışı için bkz.:
 
 {{#ref}}
 ../../macos-xpc-mach-services-abuse.md
 {{#endref}}
 
-## XPC Olay Mesajları
+## <span class="translation-source-anchor" id="xpc-event-messages"></span>XPC Olay İletileri
 
-Uygulamalar farklı olay **mesajlarına** **abone olabilir**; böylece bu olaylar gerçekleştiğinde **istek üzerine başlatılabilirler**. Bu hizmetlerin **kurulumu**, **öncekilerle aynı dizinlerde** bulunan ve ek bir **`LaunchEvent`** anahtarı içeren l**aunchd plist dosyalarında** yapılır.
+Uygulamalar farklı olay **iletilerine** **abone** olabilir; böylece bu olaylar gerçekleştiğinde **isteğe bağlı olarak başlatılabilirler** . Bu hizmetlerin **kurulumu** , önceki dosyalarla **aynı dizinlerde** bulunan ve ek bir **`LaunchEvent`** anahtarı içeren l**aunchd plist dosyalarında** yapılır.
 
-### XPC Bağlanan Süreç Denetimi
+### <span class="translation-source-anchor" id="xpc-connecting-process-check"></span>XPC Bağlanan Süreç Denetimi
 
-Bir süreç, XPC bağlantısı üzerinden bir yöntemi çağırmaya çalıştığında **XPC hizmeti, bu sürecin bağlanmasına izin verilip verilmediğini denetlemelidir**. Yaygın doğrulama yöntemleri ve bunların tuzakları şunlardır:
+Bir süreç, XPC bağlantısı üzerinden bir yöntemi çağırmaya çalıştığında, **XPC hizmeti bu sürecin bağlanmaya yetkili olup olmadığını denetlemelidir**. Yaygın doğrulama yöntemleri ve bunların sakıncaları şunlardır:
 
 
 {{#ref}}
 macos-xpc-connecting-process-check/
 {{#endref}}
 
-## XPC Yetkilendirme
+## <span class="translation-source-anchor" id="xpc-authorization"></span>XPC yetkilendirmesi
 
-Apple ayrıca uygulamaların **yetkilendirme haklarını ve çağıranların bu hakları nasıl edineceğini yapılandırmasına** izin verir; böylece gerekli haklara sahip bir süreç **XPC hizmetinin sunduğu bir yöntemi çağırabilir**:
+Apple ayrıca uygulamaların **yetkilendirme haklarını ve çağıranların bu hakları nasıl edineceğini yapılandırmasına** izin verir; böylece gerekli haklara sahip bir süreç, XPC hizmetinin sunduğu bir yöntemi **çağırabilir** :
 
 
 {{#ref}}
 macos-xpc-authorization.md
 {{#endref}}
 
-## XPC Sniffer
+## <span class="translation-source-anchor" id="xpc-sniffer"></span>XPC Trafik Dinleyicisi
 
-XPC mesajlarını dinlemek için **Frida** kullanan **xpcspy** aracını kullanabilirsiniz.<sup>[[5]](#references)</sup>
+XPC iletilerini dinlemek için **xpcspy** aracını kullanabilirsiniz; bu araç **Frida**'dan yararlanır.<sup>[[5]](#references)</sup>
 
 ```bash
 # Install
@@ -269,9 +269,9 @@ xpcspy -U -r -W <bundle-id>
 xpcspy -U <prog-name> -t 'i:com.apple.*' -t 'o:com.apple.*' -r
 ```
 
-Başka bir olası araç **XPoCe2**'dir.<sup>[[6]](#references)</sup>
+Kullanılabilecek bir diğer araç **XPoCe2**'dir.<sup>[[6]](#references)</sup>
 
-## XPC İletişimi C Kod Örneği
+## <span class="translation-source-anchor" id="xpc-communication-c-code-example"></span>XPC İletişimi C Kodu Örneği
 
 {{#tabs}}
 {{#tab name="xpc_server.c"}}
@@ -411,7 +411,7 @@ sudo launchctl unload /Library/LaunchDaemons/xyz.hacktricks.service.plist
 sudo rm /Library/LaunchDaemons/xyz.hacktricks.service.plist /tmp/xpc_server
 ```
 
-## XPC İletişimi Objective-C Kod Örneği
+## <span class="translation-source-anchor" id="xpc-communication-objective-c-code-example"></span>XPC İletişimi Objective-C Kodu Örneği
 
 {{#tabs}}
 {{#tab name="oc_xpc_server.m"}}
@@ -541,7 +541,7 @@ sudo launchctl unload /Library/LaunchDaemons/xyz.hacktricks.svcoc.plist
 sudo rm /Library/LaunchDaemons/xyz.hacktricks.svcoc.plist /tmp/oc_xpc_server
 ```
 
-## Dylib İçindeki İstemci
+## <span class="translation-source-anchor" id="client-inside-a-dylib"></span>Bir dylib İçindeki İstemci
 
 ```objectivec
 // gcc -dynamiclib -framework Foundation oc_xpc_client.m -o oc_xpc_client.dylib
@@ -577,16 +577,16 @@ static void customConstructor(int argc, const char **argv)
 }
 ```
 
-## Remote XPC
+## <span class="translation-source-anchor" id="remote-xpc"></span>Uzaktan XPC
 
-`RemoteXPC.framework`'in (`libxpc` içinden) sağladığı işlevsellik, farklı host'lar arasında XPC iletişimine olanak tanır.\
-Remote XPC'yi destekleyen servislerin plist dosyalarında `UsesRemoteXPC` anahtarı bulunur; `/System/Library/LaunchDaemons/com.apple.SubmitDiagInfo.plist` bunun bir örneğidir. Servis `launchd` ile kaydedilmiş olsa da bu işlevselliği `UserEventAgent` ile onun `com.apple.remoted.plugin` ve `com.apple.remoteservicediscovery.events.plugin` eklentileri sağlar.
+`RemoteXPC.framework` (`libxpc` içinden) tarafından sağlanan işlevsellik, farklı ana makineler arasında XPC iletişimine olanak tanır.\
+Uzaktan XPC'yi destekleyen hizmetlerin plist dosyalarında `UsesRemoteXPC` anahtarı bulunur; `/System/Library/LaunchDaemons/com.apple.SubmitDiagInfo.plist` dosyasında da bu durum geçerlidir. Hizmet `launchd` ile kaydedilmiş olsa da işlevselliği `UserEventAgent` ve `com.apple.remoted.plugin` ile `com.apple.remoteservicediscovery.events.plugin` eklentileri sağlar.
 
-Ayrıca `RemoteServiceDiscovery.framework`, `com.apple.remoted.plugin`'dan bilgi alarak `get_device`, `get_unique_device` ve `connect` gibi işlevleri kullanıma sunar.
+Ayrıca `RemoteServiceDiscovery.framework`, `com.apple.remoted.plugin` üzerinden bilgi alarak `get_device`, `get_unique_device` ve `connect` gibi işlevleri kullanıma sunar.
 
-`connect` servisinin socket dosya tanımlayıcısını döndürdükten sonra `remote_xpc_connection_*` sınıfını kullanmak mümkündür.
+`connect` hizmetin soket dosya tanımlayıcısını döndürdükten sonra `remote_xpc_connection_*` sınıfını kullanmak mümkündür.
 
-`/usr/libexec/remotectl` CLI'sini aşağıdaki gibi komutlarla kullanarak remote servisler hakkında bilgi edinmek mümkündür:
+`/usr/libexec/remotectl` CLI'ını kullanarak aşağıdaki gibi komutlarla uzaktaki hizmetler hakkında bilgi edinmek mümkündür:
 
 ```bash
 /usr/libexec/remotectl list # Get bridge devices
@@ -596,17 +596,17 @@ Ayrıca `RemoteServiceDiscovery.framework`, `com.apple.remoted.plugin`'dan bilgi
 ...
 ```
 
-bridgeOS ile host arasındaki iletişim, özel bir IPv6 arayüzü üzerinden gerçekleşir. `MultiverseSupport.framework`, dosya tanımlayıcıları iletişim için kullanılan soketler oluşturur.\
-Bu iletişimleri `netstat`, `nettop` veya açık kaynaklı alternatif `netbottom` ile bulmak mümkündür.
+bridgeOS ile ana makine arasındaki iletişim, özel bir IPv6 arayüzü üzerinden gerçekleşir. `MultiverseSupport.framework`, dosya tanımlayıcıları iletişim için kullanılan soketler oluşturur.\
+`netstat`, `nettop` veya açık kaynaklı alternatif `netbottom` kullanılarak bu iletişimleri bulmak mümkündür.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Apple Developer — XPC](https://developer.apple.com/documentation/xpc)
-- [2] [Apple Developer Archive — XPC Hizmetleri Oluşturma](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingXPCServices.html)
-- [3] [Apple Developer — `xpc_connection_create_mach_service`](https://developer.apple.com/documentation/xpc/xpc_connection_create_mach_service(_:_:_:))
-- [4] [Apple Developer — `JoinExistingSession`](https://developer.apple.com/documentation/bundleresources/information_property_list/xpcservice/joinexistingsession)
+- [1] [Apple Geliştirici — XPC](https://developer.apple.com/documentation/xpc)
+- [2] [Apple Geliştirici Arşivi — XPC Hizmetleri Oluşturma](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingXPCServices.html)
+- [3] [Apple Geliştirici — `xpc_connection_create_mach_service`](https://developer.apple.com/documentation/xpc/xpc_connection_create_mach_service(_:_:_:))
+- [4] [Apple Geliştirici — `JoinExistingSession`](https://developer.apple.com/documentation/bundleresources/information_property_list/xpcservice/joinexistingsession)
 - [5] [hot3eed/xpcspy](https://github.com/hot3eed/xpcspy)
 - [6] [NewOSXBook — XPoCe2](https://newosxbook.com/tools/XPoCe2.html)
-- [7] [Reverse Society - macOS XPC Yardımcılarına Saldırı: Protokol Tersine Mühendisliği](https://blog.reversesociety.co/blog/2025/how-to-attack-macos-application-xpc-helpers)
+- [7] [Reverse Society - macOS XPC Yardımcılarına Saldırmak: Protokol Tersine Mühendisliği](https://blog.reversesociety.co/blog/2025/how-to-attack-macos-application-xpc-helpers)
 
 {{#include ../../../../../banners/hacktricks-training.md}}

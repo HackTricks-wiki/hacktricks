@@ -1,59 +1,62 @@
-# macOS XPC Connecting Process Check
+# <span class="translation-source-anchor" id="macos-xpc-connecting-process-check"></span>macOS XPC Bağlanan Süreç Denetimi
 
 {{#include ../../../../../../banners/hacktricks-training.md}}
 
-## XPC Connecting Process Check
+## <span class="translation-source-anchor" id="xpc-connecting-process-check"></span>XPC Bağlanan Süreç Denetimi
 
-Bir XPC service'e bağlantı kurulduğunda, server bağlantıya izin verilip verilmediğini kontrol eder. Genellikle gerçekleştireceği kontroller şunlardır:
+Bir XPC hizmetine bağlantı kurulduğunda sunucu, bağlantıya izin verilip verilmediğini denetler. Genellikle şu kontrolleri yapar:
 
-1. Bağlanan **process'in Apple-signed** bir certificate ile imzalanıp imzalanmadığını kontrol eder (yalnızca Apple tarafından verilir).
-- Bu **doğrulanmazsa**, bir attacker diğer kontrollerle eşleşen **fake certificate** oluşturabilir.
-2. Bağlanan process'in **organization’s certificate** ile imzalanıp imzalanmadığını kontrol eder (team ID verification).
-- Bu **doğrulanmazsa**, Apple tarafından verilen **herhangi bir developer certificate** signing için kullanılabilir ve service'e bağlantı kurulabilir.
-3. Bağlanan process'in **proper bundle ID** içerip içermediğini kontrol eder.
-- Bu **doğrulanmazsa**, **aynı org tarafından imzalanmış** herhangi bir tool XPC service ile etkileşim kurmak için kullanılabilir.
-4. (4 veya 5) Bağlanan process'in **proper software version number** değerine sahip olup olmadığını kontrol eder.
-- Bu **doğrulanmazsa**, process injection'a karşı vulnerable olan eski ve insecure bir client, diğer kontroller mevcut olsa bile XPC service'e bağlanmak için kullanılabilir.
-5. (4 veya 5) Bağlanan process'in dangerous entitlements olmadan hardened runtime kullanıp kullanmadığını kontrol eder (arbitrary libraries yüklemeye veya DYLD env vars kullanmaya izin verenler gibi).
-1. Bu **doğrulanmazsa**, client **code injection'a karşı vulnerable** olabilir.
-6. Bağlanan process'in service'e bağlanmasına izin veren bir **entitlement** içerip içermediğini kontrol eder. Bu, Apple binaries için geçerlidir.
-7. **verification**, process ID'sine (**PID**) dayanmak **yerine**, bağlanan **client’ın audit token'ı** temel alınarak yapılmalıdır; çünkü ilki **PID reuse attacks**'i önler.
-- Developer'lar **audit token** API call'unu, **private** olduğu için **nadiren kullanır**; dolayısıyla Apple bunu herhangi bir zamanda **değiştirebilir**. Ayrıca private API kullanımı Mac App Store apps için izinli değildir.
-- **`processIdentifier`** method'u kullanılırsa vulnerable olabilir.
-- **`xpc_connection_get_audit_token`** yerine **`xpc_dictionary_get_audit_token`** kullanılmalıdır; çünkü ikincisi bazı durumlarda [vulnerable olabilir](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/).<sup>[[5]](#references)</sup>
+1. Bağlanan **sürecin Apple tarafından imzalanmış bir** sertifikayla (yalnızca Apple'ın verdiği) imzalanıp imzalanmadığını denetler.
+   - Bu **doğrulanmazsa** bir saldırgan, diğer tüm denetimleri geçebilecek **sahte bir sertifika** oluşturabilir.
+2. Bağlanan sürecin **kuruluşun sertifikasıyla** imzalanıp imzalanmadığını denetler (takım kimliği doğrulaması).
+   - Bu **doğrulanmazsa** hizmetle bağlantı kurmak için Apple tarafından verilen **herhangi bir geliştirici sertifikası** kullanılabilir.
+3. Bağlanan sürecin **geçerli bir paket kimliği içerip içermediğini** denetler.
+   - Bu **doğrulanmazsa** **aynı kuruluş tarafından imzalanmış** herhangi bir araç, XPC hizmetiyle etkileşim kurmak için kullanılabilir.
+4. (4 veya 5) Bağlanan sürecin **geçerli bir yazılım sürüm numarasına** sahip olup olmadığını denetler.
+   - Bu **doğrulanmazsa** diğer denetimler yapılmış olsa bile, süreç enjeksiyonuna karşı savunmasız eski ve güvensiz bir istemci XPC hizmetine bağlanmak için kullanılabilir.
+5. (4 veya 5) Bağlanan sürecin, rastgele kitaplıkların yüklenmesine veya DYLD ortam değişkenlerinin kullanılmasına izin verenler gibi tehlikeli yetkilere sahip olmayan, sıkılaştırılmış çalışma zamanına sahip olup olmadığını denetler.
+   1. Bu **doğrulanmazsa** istemci **kod enjeksiyonuna karşı savunmasız** olabilir.
+6. Bağlanan sürecin hizmete bağlanmasına izin veren bir **yetkiye** sahip olup olmadığını denetler. Bu, Apple ikili dosyaları için geçerlidir.
+7. **Doğrulama** , işlem kimliği yerine bağlanan **istemcinin denetim belirtecine** **dayanmalı** **yerine** işlem kimliği (**PID**) çünkü ilki **PID'nin yeniden kullanım saldırılarını** önler.
+   - Geliştiriciler, **denetim belirteci API çağrısını nadiren kullanır** ; çünkü bu API **gizlidir** ve Apple tarafından herhangi bir zamanda **değiştirilebilir** . Ayrıca Mac App Store uygulamalarında gizli API kullanımı yasaktır.
+     - **`processIdentifier`** yöntemi kullanılırsa güvenlik açığına neden olabilir.
+     - **`xpc_dictionary_get_audit_token`** , **`xpc_connection_get_audit_token`** yerine kullanılmalıdır; çünkü ikincisi de [bazı durumlarda güvenlik açığına neden olabilir](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/).<sup>[[5]](#references)</sup>
 
-### Communication Attacks
+### <span class="translation-source-anchor" id="communication-attacks"></span>İletişim Saldırıları
 
-PID reuse attack hakkında daha fazla bilgi için:
+PID'nin yeniden kullanım saldırısı hakkında daha fazla bilgi için şuraya bakın:
 
 
 {{#ref}}
 macos-pid-reuse.md
 {{#endref}}
 
-**`xpc_connection_get_audit_token`** attack check hakkında daha fazla bilgi için:
+**`xpc_connection_get_audit_token`** saldırısı hakkında daha fazla bilgi için şuraya bakın:
 
 
 {{#ref}}
 macos-xpc_connection_get_audit_token-attack.md
 {{#endref}}
 
-### Trustcache - Downgrade Attacks Prevention
+### <span class="translation-source-anchor" id="trustcache---downgrade-attacks-prevention"></span>Trustcache - Sürüm Düşürme Saldırılarını Önleme
 
-Trustcache, Apple Silicon makinelerinde tanıtılan ve Apple binaries'lerinin CDHSAH veritabanını depolayan bir defensive method'dur; böylece yalnızca izin verilen ve modify edilmemiş binaries execute edilebilir. Bu, downgrade edilmiş version'ların execute edilmesini önler.
+Trustcache, Apple Silicon makinelerde kullanıma sunulan ve Apple ikili dosyalarının CDHSAH veritabanını saklayan bir savunma yöntemidir; böylece yalnızca izin verilen, değiştirilmemiş ikili dosyalar çalıştırılabilir. Bu yöntem, sürümü düşürülmüş sürümlerin çalıştırılmasını önler.
 
-### Code Examples
+### <span class="translation-source-anchor" id="code-examples"></span>Kod Örnekleri
 
-Server bu **verification** işlemini **`shouldAcceptNewConnection`** adlı bir function içinde gerçekleştirir.
+Sunucu bu **doğrulamayı** **`shouldAcceptNewConnection`** adlı bir işlevde gerçekleştirecektir.
+
 ```objectivec
 - (BOOL)listener:(NSXPCListener *)listener shouldAcceptNewConnection:(NSXPCConnection *)newConnection {
-//Check connection
-return YES;
+    //Check connection
+    return YES;
 }
 ```
-`NSXPCConnection` nesnesi, **private** bir **`auditToken`** özelliğine (kullanılması gereken özellik budur, ancak private API değişebilir) ve authentication için kullanılmaması gereken **public** bir **`processIdentifier`** özelliğine sahiptir.
 
-Bağlantı kuran process aşağıdakine benzer bir yöntemle doğrulanabilir:<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
+`NSXPCConnection` nesnesinin **private** **`auditToken`** özelliği vardır (kullanılması gereken özellik budur; ancak özel bir API değişebilir) ve bir **public** **`processIdentifier`** özelliği vardır (kimlik doğrulama için kullanılmamalıdır).
+
+Bağlanan süreç şu şekilde bir yöntemle doğrulanabilir:<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
+
 ```objectivec
 [...]
 SecRequirementRef requirementRef = NULL;
@@ -73,7 +76,9 @@ SecCodeCheckValidity(code, kSecCSDefaultFlags, requirementRef);
 SecTaskRef taskRef = SecTaskCreateWithAuditToken(NULL, ((ExtendedNSXPCConnection*)newConnection).auditToken);
 SecTaskValidateForRequirement(taskRef, (__bridge CFStringRef)(requirementString))
 ```
-Bir developer, client'ın sürümünü kontrol etmek istemiyorsa en azından client'ın process injection'a karşı savunmasız olmadığını kontrol edebilir:
+
+Bir geliştirici istemcinin sürümünü denetlemek istemiyorsa, en azından istemcinin süreç enjeksiyonuna karşı savunmasız olmadığını denetleyebilir:
+
 ```objectivec
 [...]
 CFDictionaryRef csInfo = NULL;
@@ -85,10 +90,12 @@ const uint32_t cs_restrict = 0x800;    // Prevent debugging
 const uint32_t cs_require_lv = 0x2000; // Library Validation
 const uint32_t cs_runtime = 0x10000;   // hardened runtime
 if ((csFlags & (cs_hard | cs_require_lv)) {
-return Yes; // Accept connection
+    return Yes; // Accept connection
 }
 ```
-Yukarıdaki `cs_*` sabitleri, XNU'nun `osfmk/kern/cs_blobs.h` dosyasında tanımlanan kod imzalama bayraklarıdır; bu nedenle tahmin edilmek yerine kaynakla karşılaştırılarak kontrol edilebilir:<sup>[[4]](#references)</sup>
+
+Yukarıdaki `cs_*` sabitleri, XNU'nun `osfmk/kern/cs_blobs.h` dosyasında tanımlanan kod imzalama bayraklarıdır; bu nedenle tahmin etmek yerine kaynak koddan doğrulanabilirler:<sup>[[4]](#references)</sup>
+
 ```c
 #define CS_HARD                     0x00000100  /* don't load invalid pages */
 #define CS_KILL                     0x00000200  /* kill process if it becomes invalid */
@@ -96,12 +103,13 @@ Yukarıdaki `cs_*` sabitleri, XNU'nun `osfmk/kern/cs_blobs.h` dosyasında tanım
 #define CS_REQUIRE_LV               0x00002000  /* require library validation */
 #define CS_RUNTIME                  0x00010000  /* Apply hardened runtime policies */
 ```
+
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
 - [1] [Apple Developer — Kod İmzalama Gereksinimi Dili](https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/RequirementLang/RequirementLang.html)
 - [2] [Apple Developer — `SecCodeCheckValidity`](https://developer.apple.com/documentation/security/seccodecheckvalidity(_:_:_:))
 - [3] [Apple Developer — `SecTaskCreateWithAuditToken`](https://developer.apple.com/documentation/security/sectaskcreatewithaudittoken(_:_:))
 - [4] [XNU — `osfmk/kern/cs_blobs.h` (`CS_*` kod imzalama bayrakları)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/kern/cs_blobs.h)
-- [5] [Sector 7 — XPC audit token spoofing](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)
+- [5] [Sector 7 — XPC denetim belirteci sahteciliği](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)
 
 {{#include ../../../../../../banners/hacktricks-training.md}}

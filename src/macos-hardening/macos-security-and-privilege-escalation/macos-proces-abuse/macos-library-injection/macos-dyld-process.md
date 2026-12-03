@@ -1,61 +1,61 @@
-# macOS Dyld Process
+# <span class="translation-source-anchor" id="macos-dyld-process"></span>macOS Dyld Süreci
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Temel Bilgiler
+## <span class="translation-source-anchor" id="basic-information"></span>Temel Bilgiler
 
-Mach-o ikilisinin gerçek **entrypoint**'i, `LC_LOAD_DYLINKER` içinde tanımlanan ve genellikle `/usr/lib/dyld` olan dinamik bağlayıcıdır.<sup>[[3]](#references)</sup>
+Mach-O ikilisinin gerçek **giriş noktası** , dinamik bağlayıcıdır; `LC_LOAD_DYLINKER` içinde tanımlanır ve genellikle `/usr/lib/dyld` olur.<sup>[[3]](#references)</sup>
 
-Bu bağlayıcının tüm yürütülebilir dosya kütüphanelerini bulması, belleğe eşlemesi ve lazy olmayan tüm kütüphaneleri bağlaması gerekir. İkili dosyanın entry-point'i ancak bu işlemden sonra yürütülür.
+Bu bağlayıcının tüm yürütülebilir dosya kitaplıklarını bulması, belleğe eşlemesi ve tembel olmayan tüm kitaplıkları bağlaması gerekir. Ancak bu işlemden sonra ikilinin giriş noktası yürütülür.
 
-Elbette **`dyld`**'nin hiçbir bağımlılığı yoktur (syscall'ları ve libSystem alıntılarını kullanır).
+Elbette **`dyld`** 'nin hiçbir bağımlılığı yoktur (sistem çağrılarını ve libSystem alıntılarını kullanır).
 
 > [!CAUTION]
-> Bu bağlayıcıda herhangi bir güvenlik açığı varsa, herhangi bir ikili dosya (yüksek ayrıcalıklı olanlar da dahil) yürütülmeden önce çalıştırıldığından **ayrıcalık yükseltmek** mümkün olabilir.
+> Bu bağlayıcı herhangi bir güvenlik açığı içeriyorsa, herhangi bir ikili (yüksek ayrıcalıklılara sahip olanlar dahi) yürütülmeden önce çalıştırıldığından, **ayrıcalık yükseltmek** mümkün olabilir.
 
-### Akış
+### <span class="translation-source-anchor" id="flow"></span>İşleyiş
 
-Dyld, **stack canary** gibi şeyleri de yükleyen **`dyldboostrap::start`** tarafından yüklenir. Bunun nedeni, bu işlevin **`apple`** argüman vektöründe bu ve diğer **hassas** **değerleri** almasıdır.<sup>[[1]](#references)</sup>
+Dyld, **`dyldboostrap::start`** tarafından yüklenir; bu işlev **yığın canary'si** gibi öğeleri de yükler. Bunun nedeni, bu işlevin **`apple`** bağımsız değişken vektöründe bunu ve diğer **hassas** **değerleri** almasıdır.<sup>[[1]](#references)</sup>
 
-Dyld'nin entry point'i olan **`dyls::_main()`**'in ilk görevi, genellikle aşağıda açıklanan **`DYLD_*`** ortam değişkenlerini kısıtlayan `configureProcessRestrictions()` işlevini çalıştırmaktır:<sup>[[2]](#references)</sup>
+Dyld'nin giriş noktası olan **`dyls::_main()`** ilk olarak `configureProcessRestrictions()` işlevini çalıştırır. Bu işlev genellikle şu açıklanan **`DYLD_*`** ortam değişkenlerini kısıtlar:<sup>[[2]](#references)</sup>
 
 
 {{#ref}}
 ./
 {{#endref}}
 
-Ardından, önemli sistem kütüphanelerini önceden bağlayan dyld shared cache'i eşler; sonrasında ikili dosyanın bağımlı olduğu kütüphaneleri eşler ve gereken tüm kütüphaneler yüklenene kadar özyinelemeli olarak devam eder. Dolayısıyla:
+Ardından, tüm önemli sistem kitaplıklarını önceden bağlayan dyld paylaşımlı önbelleğini eşler; sonra ikilinin bağımlı olduğu kitaplıkları eşler ve gerekli tüm kitaplıklar yüklenene kadar özyinelemeli olarak devam eder. Dolayısıyla:
 
-1. izin veriliyorsa `DYLD_INSERT_LIBRARIES` ile eklenen kütüphaneleri yüklemeye başlar
-2. Ardından shared cache'tekileri yükler
-3. Ardından içe aktarılanları yükler
-   1. Sonra kütüphaneleri özyinelemeli olarak içe aktarmaya devam eder
+1. `DYLD_INSERT_LIBRARIES` ile eklenen kitaplıkları yüklemeye başlar (izin veriliyorsa)
+2. Ardından paylaşılan önbellektekileri
+3. Ardından içe aktarılanları
+   1. Ardından kitaplıkları özyinelemeli olarak içe aktarmaya devam eder
 
-Tümü yüklendikten sonra bu kütüphanelerin **initialiser** işlevleri çalıştırılır. Bunlar, `LC_ROUTINES[_64]` içinde tanımlanan (artık kullanımdan kaldırılmıştır) veya `S_MOD_INIT_FUNC_POINTERS` bayrağı bulunan bir bölümdeki işaretçiyle (genellikle: **`__DATA.__MOD_INIT_FUNC`**) tanımlanan **`__attribute__((constructor))`** kullanılarak kodlanır.
+Tümü yüklendikten sonra, bu kitaplıkların **başlatıcıları** çalıştırılır. Bunlar, `LC_ROUTINES[_64]` içinde tanımlanan **`__attribute__((constructor))`** kullanılarak (artık kullanımdan kaldırıldı) veya `S_MOD_INIT_FUNC_POINTERS` bayrağıyla işaretlenmiş bir bölümdeki işaretçi aracılığıyla kodlanır (genellikle: **`__DATA.__MOD_INIT_FUNC`**).
 
-Terminator işlevleri **`__attribute__((destructor))`** ile kodlanır ve `S_MOD_TERM_FUNC_POINTERS` (**`__DATA.__mod_term_func`**) bayrağı bulunan bir bölümde yer alır.
+Sonlandırıcılar **`__attribute__((destructor))`** ile kodlanır ve `S_MOD_TERM_FUNC_POINTERS` bayrağıyla işaretlenmiş bir bölümde bulunur (**`__DATA.__mod_term_func`**).
 
-Ayrıca bkz.: [Reflective Mach-O Loading](../reflective-mach-o-loading.md).
+Ayrıca bkz.: [Yansıtmalı Mach-O Yükleme](../reflective-mach-o-loading.md).
 
-### Stubs
+### <span class="translation-source-anchor" id="stubs"></span>Stub'lar
 
-macOS'taki tüm ikililer dinamik olarak bağlanır. Bu nedenle, ikililer farklı makinelerde ve bağlamlarda doğru koda dallanmaya yardımcı olan bazı stub bölümleri içerir. İkili dosya yürütüldüğünde bu adresleri çözümlemesi gereken bileşen dyld'dir (en azından lazy olmayanları).
+macOS'taki tüm ikililer dinamik olarak bağlanır. Bu nedenle, ikilinin farklı makinelerde ve bağlamlarda doğru koda atlamasına yardımcı olan bazı stub bölümleri içerirler. İkili yürütüldüğünde, bu adresleri (en azından tembel olmayanları) çözümlemesi gereken dyld'dir.
 
-İkili dosyadaki bazı stub bölümleri:
+İkilideki bazı stub bölümleri:
 
 - **`__TEXT.__[auth_]stubs`**: `__DATA` bölümlerinden gelen işaretçiler
-- **`__TEXT.__stub_helper`**: Çağrılacak işlevle ilgili bilgileri kullanarak dinamik bağlamayı çağıran küçük bir kod parçası
-- **`__DATA.__[auth_]got`**: Global Offset Table (içe aktarılan işlevlerin adresleri; çözümlendikten sonra, `S_NON_LAZY_SYMBOL_POINTERS` bayrağıyla işaretlendiğinden yükleme sırasında bağlanır)
-- **`__DATA.__nl_symbol_ptr`**: Lazy olmayan sembol işaretçileri (`S_NON_LAZY_SYMBOL_POINTERS` bayrağıyla işaretlendiğinden yükleme sırasında bağlanır)
-- **`__DATA.__la_symbol_ptr`**: Lazy sembol işaretçileri (ilk erişimde bağlanır)
+- **`__TEXT.__stub_helper`**: Çağrılacak işlevle ilgili bilgileri kullanarak dinamik bağlantıyı gerçekleştiren küçük bir kod
+- **`__DATA.__[auth_]got`**: Global Offset Table (çözümlenmiş içe aktarılan işlevlerin adresleri; `S_NON_LAZY_SYMBOL_POINTERS` bayrağıyla işaretlendiğinden yükleme sırasında bağlanır)
+- **`__DATA.__nl_symbol_ptr`**: Tembel olmayan sembol işaretçileri (`S_NON_LAZY_SYMBOL_POINTERS` bayrağıyla işaretlendiğinden yükleme sırasında bağlanır)
+- **`__DATA.__la_symbol_ptr`**: Tembel sembol işaretçileri (ilk erişimde bağlanır)
 
 > [!WARNING]
-> "auth\_" önekine sahip işaretçilerin, onları korumak için süreç içi şifreleme anahtarı (PAC) kullandığını unutmayın. Ayrıca işaretçiyi izlemeye geçmeden önce doğrulamak için arm64 `BLRA[A/B]` komutunu kullanmak mümkündür. RET adresi yerine RETA\[A/B] kullanılabilir.\
-> Aslında **`__TEXT.__auth_stubs`** içindeki kod, istenen işlevi çağırırken işaretçinin kimliğini doğrulamak için **`bl`** yerine **`braa`** kullanır.
+> "auth\_" önekine sahip işaretçilerin, onları korumak için işlem içi tek bir şifreleme anahtarı (PAC) kullandığını unutmayın. Ayrıca, işaretçiyi takip etmeden önce doğrulamak için arm64 talimatı `BLRA[A/B]` kullanılabilir. RET adresi yerine RETA\[A/B] kullanılabilir.\
+> Aslında, **`__TEXT.__auth_stubs`** içindeki kod, işaretçinin kimliğini doğrulamak amacıyla istenen işlevi çağırmak için **`bl`** yerine **`braa`** kullanır.
 >
-> Ayrıca mevcut dyld sürümlerinin **her şeyi lazy olmayan şekilde** yüklediğini unutmayın.
+> Ayrıca mevcut dyld sürümlerinin **her şeyi tembel olmayan şekilde yüklediğini** unutmayın.
 
-### Lazy sembolleri bulma
+### <span class="translation-source-anchor" id="finding-lazy-symbols"></span>Tembel sembolleri bulma
 
 ```c
 //gcc load.c -o load
@@ -66,7 +66,7 @@ int main (int argc, char **argv, char **envp, char **apple)
 }
 ```
 
-İlginç disassembly bölümü:
+İlginç bir ayrıştırma bölümü:
 
 ```armasm
 ; objdump -d ./load
@@ -75,7 +75,7 @@ int main (int argc, char **argv, char **envp, char **apple)
 100003f84: 94000005    	bl	0x100003f98 <_printf+0x100003f98>
 ```
 
-printf çağrısına yapılan atlamanın **`__TEXT.__stubs`** bölümüne gittiği görülebilir:
+printf çağrısına atlamanın **`__TEXT.__stubs`** adresine gittiğini görebilirsiniz:
 
 ```bash
 objdump --section-headers ./load
@@ -91,7 +91,7 @@ Idx Name          Size     VMA              Type
   4 __got         00000008 0000000100004000 DATA
 ```
 
-**`__stubs`** bölümünün disassembly çıktısında:
+**`__stubs`** bölümünün ayrıştırmasında:
 
 ```bash
 objdump -d --section=__stubs ./load
@@ -106,21 +106,21 @@ Disassembly of section __TEXT,__stubs:
 100003fa0: d61f0200    	br	x16
 ```
 
-GOT'un adresine **atladığımızı** görebilirsiniz. Bu durumda adres lazy olmayan şekilde çözümlenir ve `printf` fonksiyonunun adresini içerir.
+GOT adresine **atladığımızı** görebilirsiniz; bu durumda adres tembel olmayan şekilde çözümlenir ve printf işlevinin adresini içerir.
 
-Bazı durumlarda doğrudan GOT'a atlamak yerine **`__DATA.__la_symbol_ptr`**'a atlanabilir. Bu, yüklenmeye çalışılan fonksiyonu temsil eden bir değeri yükler. Ardından **`__TEXT.__stub_helper`**'a atlar; o da **`dyld_stub_binder`** adresini içeren **`__DATA.__nl_symbol_ptr`**'a atlar. `dyld_stub_binder`, parametre olarak fonksiyonun numarasını ve bir adresi alır.\
-Binder, sembolü çözümler ve **`__DATA.__la_symbol_ptr`** yuvasını günceller. Stub, sonraki çağrılarda çözümlenmiş bu işaretçiyi kullanır; işaretçi **`__TEXT.__stub_helper`** içinde yeniden yazılmaz.<sup>[[5]](#references)</sup>
+Diğer durumlarda doğrudan GOT'a atlamak yerine, yüklenmeye çalışılan işlevi temsil eden bir değer yükleyen **`__DATA.__la_symbol_ptr`** adresine atlayabilir. Ardından, işlev numarasını ve bir adresi parametre olarak alan, **`dyld_stub_binder`** adresini içeren **`__DATA.__nl_symbol_ptr`** 'a atlayan **`__TEXT.__stub_helper`** 'a geçer.\
+Binder sembolü çözümler ve **`__DATA.__la_symbol_ptr`** yuvasını günceller. Stub, sonraki çağrılarda çözümlenmiş bu işaretçiyi kullanır; işaretçi `__TEXT.__stub_helper` içinde yeniden yazılmaz.<sup>[[5]](#references)</sup>
 
 > [!TIP]
-> Ancak mevcut dyld sürümlerinin her şeyi lazy olmayan şekilde yüklediğine dikkat edin.
+> Ancak mevcut dyld sürümlerinin her şeyi tembel olmayan şekilde yüklediğine dikkat edin.
 
-#### Dyld opcode'ları
+#### <span class="translation-source-anchor" id="dyld-opcodes"></span>Dyld işlem kodları
 
-Son olarak **`dyld_stub_binder`**, belirtilen fonksiyonu bulup onu uygun adrese yazmalıdır; böylece fonksiyonu yeniden araması gerekmez. Bunu yapmak için dyld içindeki opcode'ları (sonlu durum makinesi) kullanır.
+Son olarak, **`dyld_stub_binder`** belirtilen işlevi bulmalı ve yeniden aramaya gerek kalmaması için onu doğru adrese yazmalıdır. Bunun için dyld içindeki işlem kodlarını (sonlu durum makinesini) kullanır.
 
-## apple\[] argüman vektörü
+## <span class="translation-source-anchor" id="apple-argument-vector"></span>apple\[] bağımsız değişken vektörü
 
-macOS'ta main fonksiyonu aslında 3 yerine 4 argüman alır. Dördüncüsüne apple denir ve her girdi `key=value` biçimindedir. Örneğin:
+macOS'te main işlevi aslında 3 yerine 4 bağımsız değişken alır. Dördüncüsüne apple denir ve her girdi `key=value` biçimindedir. Örneğin:
 
 ```c
 // gcc apple.c -o apple
@@ -132,7 +132,7 @@ int main (int argc, char **argv, char **envp, char **apple)
 }
 ```
 
-Sonuç:
+Result:
 
 ```
 0: executable_path=./a
@@ -150,9 +150,9 @@ Sonuç:
 ```
 
 > [!TIP]
-> Bu değerler main function'a ulaştığında, hassas bilgiler bu değerlerden zaten kaldırılmış olur; aksi hâlde bu bir data leak olurdu.
+> Bu değerler main işlevine ulaşana kadar hassas bilgilerden arındırılmış olur; aksi hâlde veri sızıntısı yaşanırdı.
 
-main'e ulaşmadan önce debugging yaparak bu ilginç değerlerin tümünü görmek mümkündür:
+main'e girmeden önce hata ayıklama yaparak tüm bu ilginç değerleri görmek mümkündür:
 
 <pre><code>lldb ./apple
 
@@ -195,17 +195,17 @@ main'e ulaşmadan önce debugging yaparak bu ilginç değerlerin tümünü görm
 
 ## dyld_all_image_infos
 
-Bu, dyld tarafından dışa aktarılan ve dyld durumuyla ilgili bilgileri içeren bir yapıdır. [**source code**](https://opensource.apple.com/source/dyld/dyld-852.2/include/mach-o/dyld_images.h.auto.html) içinde bulunabilir ve sürüm, dyld_image_info dizisine işaretçi, dyld_image_notifier'a işaretçi, proc'un shared cache'ten ayrılıp ayrılmadığı, libSystem initializer'ın çağrılıp çağrılmadığı, dyld'nin kendi Mach header'ına işaretçi, dyld sürüm dizgesi gibi bilgileri içerir...<sup>[[4]](#references)</sup>
+Bu, dyld durumuyla ilgili bilgileri içeren ve sürüm gibi bilgilerin bulunduğu [**kaynak kodunda**](https://github.com/apple-oss-distributions/dyld/blob/dyld-852.2/include/mach-o/dyld_images.h) yer alan, dyld tarafından dışa aktarılan bir yapıdır; dyld_image_info dizisine ve dyld_image_notifier'a işaretçi, proc'un paylaşılan önbellekten ayrılıp ayrılmadığı, libSystem başlatıcısının çağrılıp çağrılmadığı, dylib'in kendi Mach başlığına işaretçi, dyld sürüm dizgesine işaretçi...<sup>[[4]](#references)</sup>
 
-## dyld env variables
+## <span class="translation-source-anchor" id="dyld-env-variables"></span>dyld ortam değişkenleri
 
-### dyld debugging
+### <span class="translation-source-anchor" id="debug-dyld"></span>dyld hata ayıklama
 
-dyld'nin ne yaptığını anlamaya yardımcı olan ilginç env variables:
+dyld'nin ne yaptığını anlamaya yardımcı olan ilginç ortam değişkenleri:
 
 - **DYLD_PRINT_LIBRARIES**
 
-Yüklenen her library'yi kontrol edin:
+Yüklenen her kitaplığı denetle:
 
 ```
 DYLD_PRINT_LIBRARIES=1 ./apple
@@ -225,7 +225,7 @@ dyld[19948]: <1A7038EC-EE49-35AE-8A3C-C311083795FB> /usr/lib/system/libmacho.dyl
 
 - **DYLD_PRINT_SEGMENTS**
 
-Her kütüphanenin nasıl yüklendiğini kontrol edin:
+Her kitaplığın nasıl yüklendiğini denetle:
 
 ```
 DYLD_PRINT_SEGMENTS=1 ./apple
@@ -264,7 +264,7 @@ dyld[21147]:     __LINKEDIT (r..) 0x000239574000->0x000270BE4000
 
 - **DYLD_PRINT_INITIALIZERS**
 
-Her kütüphane başlatıcısı çalışırken yazdır:
+Her kitaplığın başlatıcısının ne zaman çalıştığını yazdır:
 
 ```
 DYLD_PRINT_INITIALIZERS=1 ./apple
@@ -272,55 +272,55 @@ dyld[21623]: running initializer 0x18e59e5c0 in /usr/lib/libSystem.B.dylib
 [...]
 ```
 
-### Çalışma zamanı library çözümlemesini izleme
+### <span class="translation-source-anchor" id="trace-runtime-library-resolution"></span>Çalışma zamanı kitaplık çözümlemesini izleme
 
-Kontrol edebildiğiniz bir başlatma için, replacement dylib yerleştirmeden önce bir `@rpath` veya weak-library adayını izleyin. `DYLD_PRINT_SEARCHING`, dyld tarafından değerlendirilen yolları bildirirken `DYLD_PRINT_LIBRARIES` gerçekten yüklenen image'ları gösterir. `DYLD_PRINT_LOADERS`, `JustInTimeLoader` ile `PrebuiltLoader` arasındaki farkı belirtir ve prebuilt loader set kullanımını bildirir.<sup>[[6]](#references)</sup>
+Denetleyebildiğiniz bir başlatmada, yedek bir dylib yerleştirmeden önce bir `@rpath` veya zayıf kitaplık adayının izini sürün. `DYLD_PRINT_SEARCHING`, dyld'nin değerlendirdiği yolları bildirirken `DYLD_PRINT_LIBRARIES`, gerçekten yüklenen görüntüleri gösterir. `DYLD_PRINT_LOADERS`, bir `JustInTimeLoader` ile `PrebuiltLoader` arasındaki farkı belirtir ve önceden oluşturulmuş bir yükleyici kümesinin kullanıldığını bildirir.<sup>[[6]](#references)</sup>
 
 ```bash
 DYLD_PRINT_SEARCHING=1 DYLD_PRINT_LOADERS=1 DYLD_PRINT_LIBRARIES=1 /path/to/binary 2>&1 | tee /tmp/dyld-search.log
 ```
 
-`LC_RPATH` satırında run path sağlayan image'ı bulun, ardından `possible path(...)` adaylarını `found: dylib-from-disk`, `found: dylib-from-cache` veya bir ret mesajıyla karşılaştırın. Bir aday path, dylib'in yüklendiğinin **kanıtı değildir**. Beklenen library'den önceki ilk kullanılabilir disk path'inde yazma erişimini ve [library-validation kısıtlamalarını](./#library-validation) test edin.<sup>[[7]](#references)</sup>
+Çalışma yolu sağlayan görüntüyü belirten `LC_RPATH` satırını bulun; ardından `possible path(...)` adaylarını `found: dylib-from-disk`, `found: dylib-from-cache` veya bir ret bildirimiyle karşılaştırın. Bir aday yol, dylib'in yüklendiğinin **kanıtı değildir** . Beklenen kitaplıktan önceki ilk kullanılabilir disk yolunda yazma erişimini ve [kitaplık doğrulama kısıtlamalarını](./#library-validation) sınayın.<sup>[[7]](#references)</sup>
 
-Önceden derlenmiş bir loader, tam path aramasını tekrarlamak yerine kaydedilmiş bağımlılık bilgilerini yeniden kullanabilir. Bu nedenle, seyrek arama çıktısı bir image'ın bağımlılığı olmadığı anlamına gelmez; yükleme komutlarını `otool -l` ile inceleyip library listesini karşılaştırın.<sup>[[8]](#references)</sup> Bu tanılamalar ayrıca dyld'nin print-variable iznini gerektirir; dolayısıyla korumalı bir hedef bunları tamamen yok sayabilir.<sup>[[2]](#references)</sup> Gerçek replacement-library ön koşulları için [Dylib Hijacking](./#dylib-hijacking) bölümüne bakın.
+Önceden oluşturulmuş bir yükleyici, tam yol aramasını yinelemek yerine kaydedilmiş bağımlılık bilgilerini yeniden kullanabilir. Bu nedenle seyrek arama çıktısı, bir görüntünün bağımlılığı olmadığını göstermez; yükleme komutlarını `otool -l` ile inceleyip kitaplık listesini karşılaştırın.<sup>[[8]](#references)</sup> Bu tanılamalar ayrıca dyld'nin yazdırma değişkeni izni gerektirir, bu nedenle korumalı bir hedef bunları tamamen yok sayabilir.<sup>[[2]](#references)</sup> Gerçek yedek kitaplık gereksinimleri için [Dylib Ele Geçirme](./#dylib-hijacking) bölümüne bakın.
 
-### Diğerleri
+### <span class="translation-source-anchor" id="others"></span>Diğerleri
 
-Aşağıdaki bazı switch'ler eski dyld sürümlerine özgüdür. Her değişkenin hâlâ çalıştığını varsaymak yerine, hedef sürümde desteklenip desteklenmediğini kontrol edin.<sup>[[2]](#references)[[9]](#references)</sup>
+Aşağıdaki anahtarlardan bazıları eski dyld sürümlerine özgüdür. Her değişkenin hâlâ çalıştığını varsaymak yerine hedef sürümde desteklenip desteklenmediğini kontrol edin.<sup>[[2]](#references)[[9]](#references)</sup>
 
-- `DYLD_BIND_AT_LAUNCH`: Lazy binding'ler non-lazy binding'lerle birlikte çözülür
+- `DYLD_BIND_AT_LAUNCH`: Tembel bağlamalar, tembel olmayanlarla birlikte çözümlenir
 - `DYLD_DISABLE_PREFETCH`: \_\_DATA ve \_\_LINKEDIT içeriğinin önceden getirilmesini devre dışı bırakır
-- `DYLD_FORCE_FLAT_NAMESPACE`: Tek seviyeli binding'ler
-- `DYLD_[FRAMEWORK/LIBRARY]_PATH | DYLD_FALLBACK_[FRAMEWORK/LIBRARY]_PATH | DYLD_VERSIONED_[FRAMEWORK/LIBRARY]_PATH`: Çözümleme path'leri
-- `DYLD_INSERT_LIBRARIES`: Belirli bir library'yi yükler
-- `DYLD_PRINT_TO_FILE`: dyld hata ayıklama çıktısını bir dosyaya yazar
-- `DYLD_PRINT_APIS`: libdyld API çağrılarını yazdırır
-- `DYLD_PRINT_APIS_APP`: main tarafından yapılan libdyld API çağrılarını yazdırır
-- `DYLD_PRINT_BINDINGS`: Binding sırasında sembolleri yazdırır
-- `DYLD_PRINT_WEAK_BINDINGS` (dyld2): Weak symbol binding'lerini yazdırır
-- `DYLD_PRINT_CODE_SIGNATURES`: Code signature kayıt işlemlerini yazdırır
-- `DYLD_PRINT_DOFS`: Yüklenirken D-Trace object format bölümlerini yazdırır
-- `DYLD_PRINT_ENV`: dyld'nin gördüğü ortamı yazdırır
-- `DYLD_PRINT_INTERPOSING`: Interposing işlemlerini yazdırır
-- `DYLD_PRINT_LIBRARIES`: Yüklenen library'leri yazdırır
-- `DYLD_PRINT_OPTS`: Yükleme seçeneklerini yazdırır
-- `DYLD_PRINT_REBASINGS` (dyld2): Symbol rebasing işlemlerini yazdırır
-- `DYLD_PRINT_RPATHS` (dyld2): `@rpath` genişletmelerini yazdırır
-- `DYLD_PRINT_SEGMENTS`: Mach-O segmentlerinin eşlemelerini yazdırır
-- `DYLD_PRINT_STATISTICS`: Zamanlama istatistiklerini yazdırır
-- `DYLD_PRINT_STATISTICS_DETAILS`: Ayrıntılı zamanlama istatistiklerini yazdırır
-- `DYLD_PRINT_WARNINGS`: Uyarı mesajlarını yazdırır
-- `DYLD_SHARED_CACHE_DIR`: Shared library cache için kullanılacak path
-- `DYLD_SHARED_REGION`: "use", "private", "avoid"
-- `DYLD_USE_CLOSURES`: Closures'ı etkinleştirir
+- `DYLD_FORCE_FLAT_NAMESPACE`: Tek düzeyli bağlamalar
+- `DYLD_[FRAMEWORK/LIBRARY]_PATH | DYLD_FALLBACK_[FRAMEWORK/LIBRARY]_PATH | DYLD_VERSIONED_[FRAMEWORK/LIBRARY]_PATH`: Çözümleme yolları
+- `DYLD_INSERT_LIBRARIES`: Belirli bir kitaplığı yükle
+- `DYLD_PRINT_TO_FILE`: dyld hata ayıklama çıktısını bir dosyaya yaz
+- `DYLD_PRINT_APIS`: libdyld API çağrılarını yazdır
+- `DYLD_PRINT_APIS_APP`: Ana programın yaptığı libdyld API çağrılarını yazdır
+- `DYLD_PRINT_BINDINGS`: Bağlama sırasında sembolleri yazdır
+- `DYLD_PRINT_WEAK_BINDINGS` (dyld2): Zayıf sembol bağlamalarını yazdır
+- `DYLD_PRINT_CODE_SIGNATURES`: Kod imzası kaydı işlemlerini yazdır
+- `DYLD_PRINT_DOFS`: Yüklenirken D-Trace nesne biçimi bölümlerini yazdır
+- `DYLD_PRINT_ENV`: dyld tarafından görülen ortamı yazdır
+- `DYLD_PRINT_INTERPOSING`: Araya girme işlemlerini yazdır
+- `DYLD_PRINT_LIBRARIES`: Yüklenen kitaplıkları yazdır
+- `DYLD_PRINT_OPTS`: Yükleme seçeneklerini yazdır
+- `DYLD_PRINT_REBASINGS` (dyld2): Sembol yeniden tabanlama işlemlerini yazdır
+- `DYLD_PRINT_RPATHS` (dyld2): `@rpath` genişletmelerini yazdır
+- `DYLD_PRINT_SEGMENTS`: Mach-O segmentlerinin eşlemelerini yazdır
+- `DYLD_PRINT_STATISTICS`: Zamanlama istatistiklerini yazdır
+- `DYLD_PRINT_STATISTICS_DETAILS`: Ayrıntılı zamanlama istatistiklerini yazdır
+- `DYLD_PRINT_WARNINGS`: Uyarı mesajlarını yazdır
+- `DYLD_SHARED_CACHE_DIR`: Paylaşılan kitaplık önbelleği için kullanılacak yol
+- `DYLD_SHARED_REGION`: "kullan", "özel", "kaçın"
+- `DYLD_USE_CLOSURES`: Kapanımları etkinleştir
 
-Şuna benzer bir yöntemle daha fazlasını bulmak mümkündür:
+Şuna benzer bir komutla daha fazlasını bulmak mümkündür:
 
 ```bash
 strings /usr/lib/dyld | grep "^DYLD_" | sort -u
 ```
 
-Ya da [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz) adresinden dyld projesini indirip klasörün içinde çalıştırarak:
+Ya da dyld projesini [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz) adresinden indirip klasör içinde şu komutu çalıştırın:
 
 ```bash
 find . -type f | xargs grep strcmp| grep key,\ \" | cut -d'"' -f2 | sort -u
@@ -330,13 +330,13 @@ find . -type f | xargs grep strcmp| grep key,\ \" | cut -d'"' -f2 | sort -u
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [dyld — `dyld/dyldMain.cpp` (süreç başlangıç yolu)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
+- [1] [dyld — `dyld/dyldMain.cpp` (süreç başlatma yolu)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
 - [2] [dyld — `dyld/DyldProcessConfig.cpp` (süreç/güvenlik yapılandırması)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/DyldProcessConfig.cpp)
-- [3] [XNU — `bsd/kern/kern_exec.c` (`execve` işleminin kernel tarafı, dyld yükleme)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_exec.c)
-- [4] [dyld — `include/mach-o/dyld_images.h` (`dyld_all_image_infos` yapısı)](https://opensource.apple.com/source/dyld/dyld-852.2/include/mach-o/dyld_images.h.auto.html)
-- [5] [fishhook — lazy ve non-lazy sembol işaretçisi bağlama](https://github.com/meta/fishhook)
+- [3] [XNU — `bsd/kern/kern_exec.c` (`execve`'nin çekirdek tarafı, dyld'yi yükleme)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_exec.c)
+- [4] [dyld — `include/mach-o/dyld_images.h` (`dyld_all_image_infos` yapısı)](https://github.com/apple-oss-distributions/dyld/blob/dyld-852.2/include/mach-o/dyld_images.h)
+- [5] [fishhook — tembel ve tembel olmayan sembol işaretçisi bağlama](https://github.com/meta/fishhook)
 - [6] [dyld(1) — dinamik bağlayıcı tanılamaları](https://github.com/apple-oss-distributions/dyld/blob/main/doc/man/man1/dyld.1)
-- [7] [dyld — çalışma zamanı kütüphane yolu araması](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/Loader.cpp)
-- [8] [dyld4 — önceden derlenmiş ve just-in-time yükleyiciler](https://github.com/apple-oss-distributions/dyld/blob/main/doc/dyld4.md)
+- [7] [dyld — çalışma zamanı kitaplık yolu araması](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/Loader.cpp)
+- [8] [dyld4 — önceden derlenmiş ve anında yükleyiciler](https://github.com/apple-oss-distributions/dyld/blob/main/doc/dyld4.md)
 - [9] [dyld2 — eski tanılama değişkeni adları](https://github.com/apple-oss-distributions/dyld/blob/dyld-852.2/src/dyld2.cpp)
 {{#include ../../../../banners/hacktricks-training.md}}

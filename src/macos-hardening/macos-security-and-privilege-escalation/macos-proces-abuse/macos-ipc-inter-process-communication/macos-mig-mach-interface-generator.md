@@ -1,21 +1,21 @@
-# macOS MIG - Mach Interface Generator
+# <span class="translation-source-anchor" id="macos-mig---mach-interface-generator"></span>macOS MIG - Mach Arayüz Oluşturucusu
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Temel Bilgiler
+## <span class="translation-source-anchor" id="basic-information"></span>Temel Bilgiler
 
-MIG, **Mach IPC** kodu oluşturma sürecini **basitleştirmek** için oluşturuldu. Verilen bir tanıma göre sunucunun ve istemcinin iletişim kurması için gereken kodu **oluşturur**. Oluşturulan kod çirkin olsa bile geliştiricinin yalnızca bu kodu içe aktarması yeterlidir; böylece kendi kodu öncekinden çok daha basit olur.<sup>[[1]](#references)</sup>
+MIG, **Mach IPC kodu oluşturma sürecini basitleştirmek** için oluşturulmuştur. Temelde, verilen bir tanıma göre sunucu ve istemcinin iletişim kurması için **gereken kodu oluşturur** . Oluşturulan kod çirkin olsa bile geliştiricinin yalnızca bu kodu içe aktarması yeterlidir; böylece kendi kodu öncekinden çok daha basit olur.<sup>[[1]](#references)</sup>
 
-Tanım, `.defs` uzantısı kullanılarak Interface Definition Language (IDL) ile belirtilir.
+Tanım, `.defs` uzantısıyla Arayüz Tanımlama Dili (IDL) kullanılarak belirtilir.
 
 Bu tanımların 5 bölümü vardır:
 
-- **Alt sistem bildirimi**: `subsystem` anahtar sözcüğü **adı** ve **kimliği** belirtmek için kullanılır. Sunucunun kernel içinde çalışması gerekiyorsa **`KernelServer`** olarak işaretlenmesi de mümkündür.<sup>[[4]](#references)</sup>
-- **Dahil etme ve içe aktarma**: MIG, C-preprocessor'ı kullanır; bu nedenle içe aktarmaları kullanabilir. Ayrıca kullanıcı veya sunucu için oluşturulan kodda `uimport` ve `simport` kullanmak mümkündür.
-- **Tür bildirimleri**: Veri türleri tanımlamak mümkündür; ancak genellikle `mach_types.defs` ve `std_types.defs` içe aktarılır. Özel türler için bazı sözdizimleri kullanılabilir:
-  - \[i`n/out]tran`: Gelen bir mesajdan veya giden bir mesaja çevrilmesi gereken işlev
+- **Alt sistem bildirimi**: subsystem anahtar sözcüğü, **adı** ve **kimliği** belirtmek için kullanılır. Sunucunun çekirdekte çalışması gerekiyorsa, bunu **`KernelServer`** olarak işaretlemek de mümkündür.<sup>[[4]](#references)</sup>
+- **İçermeler ve içe aktarmalar**: MIG, C ön işlemcisini kullanır; dolayısıyla içe aktarmaları kullanabilir. Ayrıca, kullanıcı veya sunucu için oluşturulan kodda `uimport` ve `simport` kullanmak mümkündür.
+- **Tür bildirimleri**: Veri türleri tanımlamak mümkündür, ancak genellikle `mach_types.defs` ve `std_types.defs` içe aktarılır. Özel türler için bazı söz dizimleri kullanılabilir:
+  - \[i`n/out]tran`: Gelen veya giden bir mesajdan çevrilmesi gereken işlev
   - `c[user/server]type`: Başka bir C türüyle eşleme.
-  - `destructor`: Tür serbest bırakıldığında bu işlevi çağır.
+  - `destructor`: Tür serbest bırakıldığında bu işlevi çağırır.
 - **İşlemler**: Bunlar RPC yöntemlerinin tanımlarıdır. 5 farklı tür vardır:
   - `routine`: Yanıt bekler
   - `simpleroutine`: Yanıt beklemez
@@ -23,9 +23,9 @@ Bu tanımların 5 bölümü vardır:
   - `simpleprocedure`: Yanıt beklemez
   - `function`: Yanıt bekler
 
-### Örnek
+### <span class="translation-source-anchor" id="example"></span>Örnek
 
-Bu durumda çok basit bir işlev içeren bir tanım dosyası oluşturun:
+Bu örnekte çok basit bir işlev içeren bir tanım dosyası oluşturun:
 
 ```cpp:myipc.defs
 subsystem myipc 500; // Arbitrary name and id
@@ -42,9 +42,9 @@ simpleroutine Subtract(
     n2          :  uint32_t);
 ```
 
-İlk **argümanın bağlanılacak port** olduğunu ve MIG'in **yanıt portunu otomatik olarak yöneteceğini** (istemci kodunda `mig_get_reply_port()` çağrılmadığı sürece) unutmayın. Ayrıca **işlemlerin ID'leri**, belirtilen alt sistem ID'sinden başlayarak **ardışık** olacaktır (dolayısıyla bir işlem kullanımdan kaldırılırsa silinir ve ID'sini korumak için `skip` kullanılır).
+İlk **bağımsız değişkenin bağlanılacak bağlantı noktası** olduğunu ve MIG'in **yanıt bağlantı noktası işlemlerini otomatik olarak yöneteceğini** unutmayın (istemci kodunda `mig_get_reply_port()` çağrılmadığı sürece). Ayrıca, **işlemlerin kimlikleri** , belirtilen alt sistem kimliğinden başlayarak **sıralı** olur (dolayısıyla bir işlem kullanımdan kaldırıldığında silinir ve kimliğini korumak için `skip` kullanılır).
 
-Şimdi, Subtract işlevini çağırmak üzere birbirleriyle iletişim kurabilecek sunucu ve istemci kodunu oluşturmak için MIG kullanın:
+Şimdi, Subtract işlevini çağırmak için birbirleriyle iletişim kurabilen sunucu ve istemci kodlarını oluşturmak üzere MIG’i kullanın:
 
 ```bash
 mig -header myipcUser.h -sheader myipcServer.h myipc.defs
@@ -54,9 +54,9 @@ Geçerli dizinde birkaç yeni dosya oluşturulacak.
 
 > [!TIP]
 > Sisteminizde daha karmaşık bir örneği şu komutla bulabilirsiniz: `mdfind mach_port.defs`\
-> Ve dosyayla aynı klasörden şu komutla derleyebilirsiniz: `mig -DLIBSYSCALL_INTERFACE mach_ports.defs`<sup>[[2]](#references)</sup>
+> Ayrıca, dosyayla aynı klasörden şu komutla derleyebilirsiniz: `mig -DLIBSYSCALL_INTERFACE mach_ports.defs`<sup>[[2]](#references)</sup>
 
-**`myipcServer.c`** ve **`myipcServer.h`** dosyalarında, alınan mesaj ID'sine göre çağrılacak işlevi tanımlayan **`SERVERPREFmyipc_subsystem`** struct'ının bildirimi ve tanımını bulabilirsiniz (başlangıç numarasını 500 olarak belirttik):
+**`myipcServer.c`** ve **`myipcServer.h`** dosyalarında, alınan ileti kimliğine göre çağrılacak işlevi temelde tanımlayan **`SERVERPREFmyipc_subsystem`** yapısının bildirimi ve tanımını bulabilirsiniz (başlangıç numarası olarak 500 belirttik):
 
 {{#tabs}}
 {{#tab name="myipcServer.c"}}
@@ -97,7 +97,7 @@ extern const struct SERVERPREFmyipc_subsystem {
 {{#endtab}}
 {{#endtabs}}
 
-Önceki struct'a göre **`myipc_server_routine`** fonksiyonu **message ID**'yi alır ve çağrılacak uygun fonksiyonu döndürür:
+Önceki yapıya göre **`myipc_server_routine`** işlevi **ileti kimliğini** alır ve çağrılacak uygun işlevi döndürür:
 
 ```c
 mig_external mig_routine_t myipc_server_routine
@@ -114,11 +114,11 @@ mig_external mig_routine_t myipc_server_routine
 }
 ```
 
-Bu örnekte definitions içinde yalnızca 1 function tanımladık; ancak daha fazla function tanımlamış olsaydık, bunlar **`SERVERPREFmyipc_subsystem`** dizisinin içinde yer alırdı ve ilkine **500**, ikincisine **501** ID'si atanırdı...
+Bu örnekte tanımlarda yalnızca 1 işlev tanımladık; ancak daha fazla işlev tanımlamış olsaydık, bunlar **`SERVERPREFmyipc_subsystem`** dizisinin içinde yer alacak ve ilkine **500**, ikincisine **501** kimliği atanacaktı...
 
-Function'ın bir **reply** göndermesi bekleniyorsa, `mig_internal kern_return_t __MIG_check__Reply__<name>` function'ı da bulunurdu.
+İşlevin bir **yanıt** göndermesi beklenseydi, `mig_internal kern_return_t __MIG_check__Reply__<name>` işlevi de mevcut olurdu.
 
-Aslında bu ilişkiyi **`myipcServer.h`** içindeki **`subsystem_to_name_map_myipc`** struct'ında (**`subsystem*to_name_map*\***`** diğer dosyalarda) tespit etmek mümkündür:
+Aslında bu ilişkiyi **`myipcServer.h`** dosyasındaki **`subsystem_to_name_map_myipc`** yapısında (**`subsystem*to_name_map*\***`** diğer dosyalarda) görebilirsiniz:
 
 ```c
 #ifndef subsystem_to_name_map_myipc
@@ -127,7 +127,7 @@ Aslında bu ilişkiyi **`myipcServer.h`** içindeki **`subsystem_to_name_map_myi
 #endif
 ```
 
-Son olarak, sunucunun çalışmasını sağlayacak bir diğer önemli işlev **`myipc_server`** olacaktır. Bu işlev, alınan id ile ilişkili **işlevi çağırır**:<sup>[[3]](#references)</sup>
+Son olarak, sunucunun çalışmasını sağlayan bir diğer önemli işlev **`myipc_server`** işlevidir; bu işlev alınan kimlikle ilişkili **işlevi gerçekten çağırır** :<sup>[[3]](#references)</sup>
 
 <pre class="language-c"><code class="lang-c">mig_external boolean_t myipc_server
 	(mach_msg_header_t *InHeadP, mach_msg_header_t *OutHeadP)
@@ -161,9 +161,9 @@ Son olarak, sunucunun çalışmasını sağlayacak bir diğer önemli işlev **`
 }
 </code></pre>
 
-Çağrılacak işlevi ID'ye göre belirleyen, yukarıda vurgulanan satırları inceleyin.
+Kimliğe göre çağrılacak işleve erişen, daha önce vurgulanmış satırları inceleyin.
 
-Aşağıda, istemcinin sunucudaki Subtract işlevini çağırabildiği basit bir **sunucu** ve **istemci** oluşturmak için kullanılan kod yer alıyor:
+Aşağıda, istemcinin sunucudaki Subtract işlevini çağırabildiği basit bir **sunucu** ve **istemci** oluşturma kodu yer alıyor:
 
 {{#tabs}}
 {{#tab name="myipc_server.c"}}
@@ -231,37 +231,37 @@ int main() {
 {{#endtab}}
 {{#endtabs}}
 
-### The NDR_record
+### <span class="translation-source-anchor" id="the-ndr_record"></span>NDR_record
 
-NDR_record, `libsystem_kernel.dylib` tarafından dışa aktarılır ve MIG'in **verileri, kullanıldığı sistemden bağımsız olacak şekilde dönüştürmesini** sağlayan bir struct'tır. MIG'in aynı makinedeki sistemler arasında değil, farklı sistemler arasında kullanılacağı düşünülerek tasarlanmıştır.
+NDR_record, `libsystem_kernel.dylib` tarafından dışa aktarılır. MIG’in, kullanıldığı sistemden **bağımsız olacak şekilde verileri dönüştürmesini** sağlayan bir yapıdır; çünkü MIG yalnızca aynı makinedeki değil, farklı sistemler arasındaki iletişim için tasarlanmıştır.
 
-Bu ilginçtir; çünkü `_NDR_record` bir binary'de bağımlılık olarak bulunursa (`jtool2 -S <binary> | grep NDR` veya `nm`), bu, binary'nin bir MIG client veya server olduğu anlamına gelir.
+Bu ilginçtir; çünkü bir ikili dosyada bağımlılık olarak (`jtool2 -S <binary> | grep NDR` veya `nm` aracılığıyla) `_NDR_record` bulunuyorsa, bu dosya bir MIG istemcisi veya sunucusudur.
 
-Ayrıca **MIG server'ların** dispatch tablosu `__DATA.__const` içinde (veya macOS kernel'de `__CONST.__constdata`, diğer \*OS kernel'lerinde ise `__DATA_CONST.__const` içinde) bulunur. Bu tablo **`jtool2`** ile dökümlenebilir.
+Ayrıca, **MIG sunucularının** dağıtım tablosu `__DATA.__const` içinde (macOS çekirdeğinde `__CONST.__constdata` içinde, diğer \* işletim sistemi çekirdeklerinde ise `__DATA_CONST.__const` içinde) bulunur. Bu tablo **`jtool2`** ile dökümlenebilir.
 
-**MIG client'lar** ise sunuculara `__mach_msg` ile mesaj göndermek için `__NDR_record` kullanır.
+**MIG istemcileri** ise sunuculara `__mach_msg` ile ileti göndermek için `__NDR_record` kullanır.
 
-## Binary Analysis
+## <span class="translation-source-anchor" id="binary-analysis"></span>İkili Dosya Analizi
 
 ### jtool
 
-Pek çok binary artık mach port'larını kullanarak MIG'i dışa açtığından, **MIG'in kullanıldığını nasıl belirleyeceğinizi** ve her mesaj ID'siyle **MIG'in hangi fonksiyonları çalıştırdığını** bilmek faydalıdır.
+Artık birçok ikili dosya mach portlarını kullanıma açmak için MIG kullandığından, **MIG’in kullanıldığını** ve MIG’in her ileti kimliğinde **hangi işlevleri çalıştırdığını** nasıl belirleyeceğinizi bilmek faydalıdır.
 
-[**jtool2 / disarm**](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#disarm-old-jtool2), Mach-O binary'den MIG bilgilerini ayrıştırarak mesaj ID'sini belirtir ve çalıştırılacak fonksiyonu belirler:
+[**jtool2 / disarm**](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#disarm-old-jtool2), bir Mach-O ikili dosyasındaki MIG bilgilerini ayrıştırarak ileti kimliğini belirtip çalıştırılacak işlevi belirleyebilir:
 
 ```bash
 jtool2 -d __DATA.__const myipc_server | grep MIG
 ```
 
-Ayrıca, MIG fonksiyonları çağrılan asıl fonksiyonun etrafındaki sarmalayıcılardır. Bu nedenle, disassembly'yi alıp `BL` araması yaparak çağrılan asıl fonksiyonu bulabilirsiniz:
+Ayrıca, MIG işlevleri çağrılan asıl işlevin sarmalayıcılarıdır. Bu nedenle, derlemeyi alıp `BL` araması yaparak çağrılan asıl işlevi bulabilirsiniz:
 
 ```bash
 jtool2 -d __DATA.__const myipc_server | grep BL
 ```
 
-### Assembly
+### <span class="translation-source-anchor" id="assembly"></span>Montaj
 
-Daha önce, **alınan mesaj ID’sine göre doğru fonksiyonu çağıracak** fonksiyonun `myipc_server` olduğu belirtilmişti. Ancak genellikle binary’nin sembollerine (fonksiyon adlarına) sahip olmayacağınız için, decompile edildiğinde nasıl göründüğünü **incelemek** faydalıdır; çünkü bu fonksiyonun kodu, dışa açılan fonksiyonlardan bağımsızdır ve her zaman birbirine çok benzer:
+Daha önce, alınan ileti kimliğine göre **doğru işlevi çağırmaktan sorumlu** işlevin `myipc_server` olduğu belirtilmişti. Ancak genellikle ikili dosyanın sembollerine (işlev adlarına) sahip olmazsınız; bu nedenle **derlemesi çözülmüş hâlinin nasıl göründüğünü incelemek** faydalıdır, çünkü bu işlevin kodu açığa çıkarılan işlevlerden bağımsız olduğundan görünümü her zaman çok benzer olacaktır:
 
 {{#tabs}}
 {{#tab name="myipc_server decompiled 1"}}
@@ -309,7 +309,7 @@ Daha önce, **alınan mesaj ID’sine göre doğru fonksiyonu çağıracak** fon
 {{#endtab}}
 
 {{#tab name="myipc_server decompiled 2"}}
-Bu, aynı fonksiyonun Hopper'ın farklı bir ücretsiz sürümünde decompile edilmiş hâlidir:
+Bu, Hopper’ın farklı bir ücretsiz sürümünde derlemesi çözülmüş aynı işlevdir:
 
 <pre class="language-c"><code class="lang-c">int _myipc_server(int arg0, int arg1) {
     r31 = r31 - 0x40;
@@ -385,19 +385,19 @@ Bu, aynı fonksiyonun Hopper'ın farklı bir ücretsiz sürümünde decompile ed
 {{#endtab}}
 {{#endtabs}}
 
-Aslında **`0x100004000`** fonksiyonuna giderseniz, **`routine_descriptor`** struct dizisini bulabilirsiniz. Struct'ın ilk öğesi, **fonksiyonun** uygulandığı **adrestir** ve struct **0x28 bayt** uzunluğundadır. Bu nedenle, her 0x28 baytta bir (0. bayttan başlayarak) 8 bayt alabilir ve çağrılacak **fonksiyonun adresini** elde edebilirsiniz:
+Aslında **`0x100004000`** işlevine giderseniz **`routine_descriptor`** yapılarından oluşan diziyi bulursunuz. Yapının ilk öğesi, **işlevin** uygulandığı **adrestir** ve **yapı 0x28 bayt uzunluğundadır**; dolayısıyla her 0x28 baytta bir (0. bayttan başlayarak) 8 bayt alabilir ve bu, çağrılacak **işlevin adresi** olur:
 
 <figure><img src="../../../../images/image (35).png" alt=""><figcaption></figcaption></figure>
 
 <figure><img src="../../../../images/image (36).png" alt=""><figcaption></figcaption></figure>
 
-Bu veriler [**bu Hopper script'i kullanılarak**](https://github.com/knightsc/hopper/blob/master/scripts/MIG%20Detect.py) çıkarılabilir.
+Bu veriler [**bu Hopper betiği kullanılarak**](https://github.com/knightsc/hopper/blob/master/scripts/MIG%20Detect.py) çıkarılabilir.
 
-Stateful MIG mesaj dizilerini oluşturan ve fuzz eden bir iş akışı için bkz. [Stateful Mach IPC fuzzing](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#stateful-mach-ipc-fuzzing).
+Durum bilgisi içeren MIG ileti dizilerini başlangıç durumuna getiren ve fuzz testine tabi tutan bir iş akışı için bkz. [Durum bilgili Mach IPC fuzz testi](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#stateful-mach-ipc-fuzzing).
 
-### Hata Ayıklama
+### <span class="translation-source-anchor" id="debug"></span>Hata ayıklama
 
-MIG tarafından oluşturulan kod, giriş ve çıkıştaki işlemlerle ilgili loglar oluşturmak için `kernel_debug` işlevini de çağırır. Bunları **`trace`** veya **`kdv`** kullanarak inceleyebilirsiniz: `kdv all | grep MIG`
+MIG tarafından oluşturulan kod, giriş ve çıkışta işlemlerle ilgili günlükler oluşturmak için `kernel_debug` işlevini de çağırır. Bunları **`trace`** veya **`kdv`** kullanarak inceleyebilirsiniz: `kdv all | grep MIG`
 
 
 
@@ -405,6 +405,6 @@ MIG tarafından oluşturulan kod, giriş ve çıkıştaki işlemlerle ilgili log
 
 - [1] [bootstrap_cmds — `migcom.tproj` (MIG derleyicisinin kendisi)](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
 - [2] [XNU — `osfmk/mach/mach_port.defs` (örnek MIG alt sistemi tanımı)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)
-- [3] [XNU — `osfmk/mach/message.h` (Mach mesaj başlığının düzeni)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/message.h)
+- [3] [XNU — `osfmk/mach/message.h` (Mach ileti üstbilgisi düzeni)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/message.h)
 - [4] [XNU — `osfmk/mach/task.defs` (task alt sistemi MIG tanımı)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task.defs)
 {{#include ../../../../banners/hacktricks-training.md}}

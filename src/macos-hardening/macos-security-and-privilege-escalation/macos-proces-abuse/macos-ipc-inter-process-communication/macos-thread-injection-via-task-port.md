@@ -1,173 +1,191 @@
-# macOS Thread Injection via Task port
+# <span class="translation-source-anchor" id="macos-thread-injection-via-task-port"></span>Görev Bağlantı Noktası Üzerinden macOS İş Parçacığı Enjeksiyonu
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Code
+## <span class="translation-source-anchor" id="code"></span>Kod
 
 - [https://github.com/bazad/threadexec](https://github.com/bazad/threadexec)
 - [https://gist.github.com/knightsc/bd6dfeccb02b77eb6409db5601dcef36](https://gist.github.com/knightsc/bd6dfeccb02b77eb6409db5601dcef36)
 
-## 1. Thread Hijacking
+## <span class="translation-source-anchor" id="1-thread-hijacking"></span>1. İş Parçacığı Ele Geçirme
 
-Başlangıçta, uzak task'tan bir thread listesi almak için task port üzerinde `task_threads()` işlevi çağrılır. Ele geçirilecek bir thread seçilir. `thread_create_running()` işlevini engelleyen mitigation nedeniyle yeni bir remote thread oluşturulması yasak olduğundan, bu yaklaşım geleneksel code-injection yöntemlerinden farklıdır.<sup>[[1]](#references)</sup>
+Başlangıçta, uzak görevden bir iş parçacığı listesi almak için görev bağlantı noktasında `task_threads()` işlevi çağrılır. Ele geçirmek üzere bir iş parçacığı seçilir. Bu yaklaşım, yeni bir uzak iş parçacığı oluşturmanın `thread_create_running()` işlevini engelleyen azaltım nedeniyle yasak olması bakımından geleneksel kod enjeksiyonu yöntemlerinden ayrılır.<sup>[[1]](#references)</sup>
 
-Thread'i kontrol etmek için `thread_suspend()` çağrılır ve thread'in çalışması durdurulur.<sup>[[1]](#references)</sup>
+İş parçacığını denetlemek için `thread_suspend()` çağrılır ve yürütülmesi durdurulur.<sup>[[1]](#references)</sup>
 
-Remote thread üzerinde izin verilen tek işlemler onu **durdurmak** ve **başlatmak** ile register değerlerini **almak**/**değiştirmek**tir. Remote function çağrıları, `x0` ile `x7` arasındaki register'lar **arguments** olarak ayarlanarak, `pc` istenen function'ı hedefleyecek şekilde yapılandırılarak ve thread devam ettirilerek başlatılır. Return sonrasında thread'in crash olmamasını sağlamak için return'ün tespit edilmesi gerekir.<sup>[[1]](#references)</sup>
+Uzak iş parçacığında izin verilen tek işlemler onu **durdurmak** ve **başlatmak** ile yazmaç değerlerini **almak**/**değiştirmek** tir. Uzak işlev çağrıları, `x0` ile `x7` yazmaçlarına **bağımsız değişkenler** atanıp, `pc` istenen işlevi gösterecek şekilde ayarlanarak ve iş parçacığı yeniden başlatılarak başlatılır. Dönüşten sonra iş parçacığının çökmesini önlemek için dönüşün algılanması gerekir.<sup>[[1]](#references)</sup>
 
-Bir strateji, `thread_set_exception_ports()` kullanarak remote thread için bir **exception handler** kaydetmek ve function çağrısından önce `lr` register'ını geçersiz bir adrese ayarlamaktır. Bu işlem, function yürütüldükten sonra bir exception tetikler ve exception port'una bir message gönderir; böylece thread'in state'i incelenerek return value elde edilebilir. Alternatif olarak, Ian Beer'ın *triple_fetch* exploit'inden uyarlanan yöntemde `lr` sonsuz döngü oluşturacak şekilde ayarlanır; ardından `pc` bu instruction'ı gösterene kadar thread'in register'ları sürekli izlenir.<sup>[[1]](#references)</sup>
+Bir yöntem, işlev çağrısından önce `lr` yazmacını geçersiz bir adrese ayarlayıp `thread_set_exception_ports()` kullanarak uzak iş parçacığı için bir **istisna işleyicisi** kaydetmektir. Bu, işlev yürütüldükten sonra bir istisnayı tetikleyerek istisna bağlantı noktasına ileti gönderir; böylece dönüş değerini kurtarmak için iş parçacığının durumu incelenebilir. Alternatif olarak, Ian Beer’ın *triple_fetch* açığından uyarlanan yöntemde `lr` sonsuz döngüye ayarlanır; ardından `pc` bu komutu gösterene kadar iş parçacığının yazmaçları sürekli izlenir.<sup>[[1]](#references)</sup>
 
-## 2. Mach ports for communication
+## <span class="translation-source-anchor" id="2-mach-ports-for-communication"></span>2. İletişim için Mach bağlantı noktaları
 
-Sonraki aşama, remote thread ile iletişimi kolaylaştırmak için Mach port'ları oluşturmaktır. Bu port'lar, task'lar arasında rastgele send/receive rights aktarımı için kullanılır.<sup>[[1]](#references)</sup>
+Sonraki aşama, uzak iş parçacığıyla iletişimi sağlamak için Mach bağlantı noktalarının oluşturulmasını içerir. Bu bağlantı noktaları, görevler arasında istenen gönderme/alma haklarının aktarılmasında önemli rol oynar.<sup>[[1]](#references)</sup>
 
-Çift yönlü iletişim için iki Mach receive right oluşturulur: biri local, diğeri remote task'ta. Ardından her port için bir send right karşılık gelen task'a aktarılır ve message alışverişi mümkün hale gelir.<sup>[[1]](#references)</sup>
+Çift yönlü iletişim için iki Mach alma hakkı oluşturulur: biri yerel görevde, diğeri uzak görevde. Ardından her bağlantı noktası için bir gönderme hakkı karşı görevine aktarılır ve böylece ileti alışverişi mümkün olur.<sup>[[1]](#references)</sup>
 
-Local port'a odaklanıldığında receive right local task tarafından tutulur. Port, `mach_port_allocate()` ile oluşturulur. Zorluk, bu port'a ait bir send right'ı remote task'a aktarmaktır.<sup>[[1]](#references)</sup>
+Yerel bağlantı noktasında alma hakkı yerel görevde tutulur. Bağlantı noktası `mach_port_allocate()` ile oluşturulur. Zorluk, bu bağlantı noktasının gönderme hakkını uzak göreve aktarmaktır.<sup>[[1]](#references)</sup>
 
-Bir strateji, local port'a ait bir send right'ı remote thread'in `THREAD_KERNEL_PORT` alanına yerleştirmek için `thread_set_special_port()` işlevinden yararlanır. Ardından remote thread'e send right'ı almak için `mach_thread_self()` çağrısı yaptırılır.<sup>[[1]](#references)</sup>
+Bir yöntem, yerel bağlantı noktasına ait gönderme hakkını uzak iş parçacığının `THREAD_KERNEL_PORT` alanına yerleştirmek için `thread_set_special_port()` işlevinden yararlanmaktır. Ardından uzak iş parçacığına, gönderme hakkını almak için `mach_thread_self()` çağrısı yaptırılır.<sup>[[1]](#references)</sup>
 
-Remote port için süreç esasen tersine çevrilir. Remote thread'e `mach_reply_port()` aracılığıyla bir Mach port oluşturması söylenir (`mach_port_allocate()` return mekanizması nedeniyle uygun değildir). Port oluşturulduktan sonra, bir send right oluşturmak için remote thread içinde `mach_port_insert_right()` çağrılır. Bu right, `thread_set_special_port()` kullanılarak kernel'da saklanır. Local task'a dönüldüğünde, remote task'ta yeni tahsis edilen Mach port'a ait bir send right elde etmek için remote thread üzerinde `thread_get_special_port()` kullanılır.<sup>[[1]](#references)</sup>
+Uzak bağlantı noktası için süreç temelde tersine işler. `mach_port_allocate()` dönüş mekanizması nedeniyle uygun olmadığından, uzak iş parçacığına `mach_reply_port()` aracılığıyla bir Mach bağlantı noktası oluşturması söylenir. Bağlantı noktası oluşturulduktan sonra, gönderme hakkı oluşturmak için uzak iş parçacığında `mach_port_insert_right()` çağrılır. Bu hak daha sonra `thread_set_special_port()` kullanılarak çekirdekte saklanır. Yerel göreve dönüldüğünde, uzak görevde yeni ayrılan Mach bağlantı noktasına ait gönderme hakkını edinmek için uzak iş parçacığında `thread_get_special_port()` kullanılır.<sup>[[1]](#references)</sup>
 
-Bu adımların tamamlanmasıyla Mach port'lar oluşturulur ve çift yönlü iletişim için temel hazırlanır.<sup>[[1]](#references)</sup>
+Bu adımlar tamamlandığında Mach bağlantı noktaları oluşturulmuş olur ve çift yönlü iletişimin temeli atılır.<sup>[[1]](#references)</sup>
 
-## 3. Basic Memory Read/Write Primitives
+## <span class="translation-source-anchor" id="3-basic-memory-readwrite-primitives"></span>3. Temel Bellek Okuma/Yazma İlkelleri
 
-Bu bölümde odak noktası, temel memory read/write primitives oluşturmak için execute primitive'inden yararlanmaktır. Bu ilk adımlar remote process üzerinde daha fazla kontrol elde etmek açısından kritik öneme sahiptir; ancak bu aşamadaki primitives fazla işlev sağlamaz. Kısa süre içinde daha gelişmiş sürümlere yükseltileceklerdir.<sup>[[1]](#references)</sup>
+Bu bölümde, temel bellek okuma/yazma ilkelleri oluşturmak için yürütme ilkelinin kullanımına odaklanılıyor. Bu ilk adımlar, uzaktaki süreç üzerinde daha fazla denetim kazanmak için kritik öneme sahiptir; ancak bu aşamadaki temel işlevlerin kullanım alanı sınırlıdır. Yakında bunlar daha gelişmiş sürümlere yükseltilecek.<sup>[[1]](#references)</sup>
 
-### Memory reading and writing using the execute primitive
+### <span class="translation-source-anchor" id="memory-reading-and-writing-using-the-execute-primitive"></span>execute temel işlevini kullanarak belleği okuma ve yazma
 
-Amaç, belirli function'ları kullanarak memory reading ve writing gerçekleştirmektir. **Reading memory** için:
+Amaç, belirli işlevleri kullanarak belleği okumak ve yazmaktır. **Belleği okumak** için:
+
 ```c
 uint64_t read_func(uint64_t *address) {
-return *address;
+    return *address;
 }
 ```
-**Belleğe yazmak için:**
+
+**Belleğe yazmak** için:
+
 ```c
 void write_func(uint64_t *address, uint64_t value) {
-*address = value;
+    *address = value;
 }
 ```
-Bu işlevler aşağıdaki assembly'ye karşılık gelir:
+
+Bu işlevler aşağıdaki assembly koduna karşılık gelir:
+
 ```
 _read_func:
-ldr x0, [x0]
-ret
+    ldr x0, [x0]
+    ret
 _write_func:
-str x1, [x0]
-ret
+    str x1, [x0]
+    ret
 ```
-### Uygun işlevleri belirleme
 
-Yaygın kütüphanelerin taranması, bu işlemler için uygun adayları ortaya çıkardı:<sup>[[1]](#references)</sup>
+### <span class="translation-source-anchor" id="identifying-suitable-functions"></span>Uygun işlevleri belirleme
+
+Yaygın kitaplıkların taranması, bu işlemler için uygun adayları ortaya çıkardı:<sup>[[1]](#references)</sup>
 
 1. **Belleği okuma — `property_getName()`** (libobjc):
+
 ```c
 const char *property_getName(objc_property_t prop) {
-return prop->name;
+    return prop->name;
 }
 ```
-2. **Bellek yazma — `_xpc_int64_set_value()`** (libxpc):
+
+2. **Belleğe yazma — `_xpc_int64_set_value()`** (libxpc):
+
 ```c
 __xpc_int64_set_value:
-str x1, [x0, #0x18]
-ret
+    str x1, [x0, #0x18]
+    ret
 ```
-Keyfi bir adrese 64 bitlik yazma gerçekleştirmek için:
+
+İstenilen bir adrese 64 bit yazma yapmak için:
+
 ```c
 _xpc_int64_set_value(address - 0x18, value);
 ```
-Bu primitive’ler oluşturulduğunda, paylaşılan bellek oluşturmanın ve uzak process’i kontrol etmede önemli bir ilerleme sağlamanın önü açılır.<sup>[[1]](#references)</sup>
 
-## 4. Paylaşılan Bellek Kurulumu
+Bu temel işlevler belirlendiğine göre, uzaktaki süreci denetlemede önemli bir ilerleme sağlayacak paylaşımlı belleği oluşturmaya geçilebilir.<sup>[[1]](#references)</sup>
 
-Amaç, local ve remote task’ler arasında paylaşılan bellek oluşturarak veri aktarımını basitleştirmek ve birden fazla argüman alan function’ların çağrılmasını kolaylaştırmaktır. Bu yaklaşım, Mach memory entry’leri üzerine kurulu olan `libxpc` ve `OS_xpc_shmem` object type’ından yararlanır.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="4-shared-memory-setup"></span>4. Paylaşımlı Belleği Ayarlama
 
-### Process overview
+Amaç, yerel ve uzak görevler arasında paylaşımlı bellek oluşturarak veri aktarımını kolaylaştırmak ve birden fazla bağımsız değişken alan işlevlerin çağrılmasını sağlamaktır. Bu yaklaşım, `libxpc` kitaplığından ve Mach bellek girişlerini temel alan `OS_xpc_shmem` nesne türünden yararlanır.<sup>[[1]](#references)</sup>
+
+### <span class="translation-source-anchor" id="process-overview"></span>Sürece genel bakış
 
 1. **Bellek ayırma**
-* Paylaşım için `mach_vm_allocate()` kullanarak bellek ayırın.
-* Ayrılan bölge için bir `OS_xpc_shmem` object oluşturmak üzere `xpc_shmem_create()` kullanın.
-2. **Remote process’te paylaşılan bellek oluşturma**
-* Remote process’te `OS_xpc_shmem` object’i için bellek ayırın (`remote_malloc`).
-* Local template object’i kopyalayın; `0x18` offset’indeki gömülü Mach send right için fix-up işlemi hâlâ gereklidir.
-3. **Mach memory entry’yi düzeltme**
-* `thread_set_special_port()` ile bir send right ekleyin ve `0x18` alanının üzerine remote entry’nin name değerini yazın.
-4. **Sonlandırma**
-* Remote object’i doğrulayın ve remote call ile `xpc_shmem_remote()` kullanarak map edin.
+   * Paylaşım için `mach_vm_allocate()` kullanarak bellek ayırın.  
+   * Ayrılan bölge için bir `OS_xpc_shmem` nesnesi oluşturmak üzere `xpc_shmem_create()` kullanın.
+2. **Uzak süreçte paylaşımlı bellek oluşturma**
+   * Uzak süreçte `OS_xpc_shmem` nesnesi için bellek ayırın (`remote_malloc`).  
+   * Yerel şablon nesnesini kopyalayın; gömülü Mach gönderme hakkının `0x18` uzaklığındaki düzeltmesi yine de gereklidir.
+3. **Mach bellek girişini düzeltme**
+   * `thread_set_special_port()` ile bir gönderme hakkı ekleyin ve `0x18` alanının üzerine uzak girişin adını yazın.
+4. **Son işlemler**
+   * Uzak nesneyi doğrulayın ve `xpc_shmem_remote()` için uzak çağrı yaparak eşleyin.
 
-## 5. Full Control Sağlama
+## <span class="translation-source-anchor" id="5-achieving-full-control"></span>5. Tam Denetimi Ele Geçirme
 
-Arbitrary execution ve paylaşılan bir memory back-channel kullanılabilir olduğunda hedef process üzerinde fiilen tam kontrol sahibi olursunuz:<sup>[[1]](#references)</sup>
+Keyfî kod yürütme ve paylaşımlı bellek üzerinden arka kanal kullanılabilir olduğunda hedef süreci fiilen kontrolünüz altına almış olursunuz:<sup>[[1]](#references)</sup>
 
-* **Arbitrary memory R/W** — local ve shared bölgeler arasında `memcpy()` kullanın.
-* **8’den fazla argümanla function çağrıları** — arm64 calling convention’ı izleyerek ek argümanları stack üzerine yerleştirin.
-* **Mach port transferi** — oluşturulan port’lar üzerinden Mach message’larında right’ları aktarın.
-* **File-descriptor transferi** — fileport’lardan yararlanın (*triple_fetch*’e bakın).
+* **Keyfî bellek okuma/yazma** — yerel ve paylaşımlı bölgeler arasında `memcpy()` kullanın.  
+* **8’den fazla bağımsız değişkenle işlev çağrıları** — arm64 çağrı kuralına göre fazladan bağımsız değişkenleri yığına yerleştirin.  
+* **Mach bağlantı noktası aktarımı** — hakları, önceden oluşturulmuş bağlantı noktaları üzerinden Mach iletileriyle aktarın.  
+* **Dosya tanımlayıcısı aktarımı** — fileport’lardan yararlanın (*triple_fetch*’e bakın).
 
-Tüm bunlar, kolayca yeniden kullanılabilmesi için [`threadexec`](https://github.com/bazad/threadexec) library’si içinde paketlenmiştir.
+Tüm bunlar, kolayca yeniden kullanılabilmesi için [`threadexec`](https://github.com/bazad/threadexec) kitaplığında bir araya getirilmiştir.
 
 ---
 
-## 6. Apple Silicon (arm64e) Ayrıntıları
+## <span class="translation-source-anchor" id="6-apple-silicon-arm64e-nuances"></span>6. Apple Silicon (arm64e) ile İlgili Ayrıntılar
 
-Apple Silicon cihazlarda (arm64e) **Pointer Authentication Codes (PAC)** tüm return address’leri ve birçok function pointer’ı korur. *Mevcut code’u yeniden kullanan* thread-hijacking teknikleri çalışmaya devam eder; çünkü `lr`/`pc` içindeki orijinal değerler zaten geçerli PAC signature’larına sahiptir. Saldırgan tarafından kontrol edilen memory’ye jump etmeye çalıştığınızda sorunlar ortaya çıkar:
+Apple Silicon aygıtlarında (arm64e) **İşaretçi Kimlik Doğrulama Kodları (PAC)** , tüm dönüş adreslerini ve pek çok işlev işaretçisini korur. *Mevcut kodu yeniden kullanan* iş parçacığı ele geçirme teknikleri çalışmaya devam eder; çünkü `lr`/`pc` içindeki özgün değerler zaten geçerli PAC imzaları taşır. Saldırganın denetimindeki belleğe dallanmaya çalıştığınızda sorunlar ortaya çıkar:
 
-1. Hedef içinde executable memory ayırın (remote `mach_vm_allocate` + `mprotect(PROT_EXEC)`).
-2. Payload’unuzu kopyalayın.
-3. *Remote* process içinde pointer’ı sign edin:
+1. Hedefin içinde yürütülebilir bellek ayırın (uzak `mach_vm_allocate` + `mprotect(PROT_EXEC)`).
+2. Yükünüzü kopyalayın.
+3. İşaretçiyi *uzak* süreçte imzalayın:
+
 ```c
 uint64_t ptr = (uint64_t)payload;
 ptr = ptrauth_sign_unauthenticated((void*)ptr, ptrauth_key_asia, 0);
 ```
-4. Hijacked thread state içinde `pc = ptr` ayarlayın.
 
-Alternatif olarak, mevcut gadget/function'ları zincirleyerek (geleneksel ROP) PAC uyumluluğunu koruyun.
+4. Ele geçirilmiş iş parçacığının durumunda `pc = ptr` ayarlayın.
 
-## 7. EndpointSecurity ile Tespit ve Hardening
+Alternatif olarak, mevcut gadget’ları/işlevleri zincirleyerek PAC uyumluluğunu koruyun (geleneksel ROP).
 
-**EndpointSecurity (ES)** framework'ü, savunmacıların thread-injection girişimlerini gözlemlemesine veya engellemesine olanak tanıyan kernel event'lerini açığa çıkarır:
+## <span class="translation-source-anchor" id="7-detection--hardening-with-endpointsecurity"></span>7. EndpointSecurity ile Tespit ve Güçlendirme
 
-* `ES_EVENT_TYPE_AUTH_GET_TASK` – bir process başka bir task'ın portunu istediğinde tetiklenir (ör. `task_for_pid()`).
-* `ES_EVENT_TYPE_NOTIFY_REMOTE_THREAD_CREATE` – bir thread *farklı* bir task içinde oluşturulduğunda yayınlanır.<sup>[[3]](#references)</sup>
-* `ES_EVENT_TYPE_NOTIFY_THREAD_SET_STATE` (macOS 14 Sonoma'da eklendi) – mevcut bir thread'in register'larının manipüle edildiğini belirtir.
+**EndpointSecurity (ES)** çatısı, savunmacıların iş parçacığı enjeksiyonu girişimlerini gözlemlemesine veya engellemesine olanak tanıyan çekirdek olaylarını sunar:
 
-Remote-thread event'lerini yazdıran minimal Swift client:
+* `ES_EVENT_TYPE_AUTH_GET_TASK` – bir süreç başka bir görevin bağlantı noktası için istekte bulunduğunda tetiklenir (ör. `task_for_pid()`).
+* `ES_EVENT_TYPE_NOTIFY_REMOTE_THREAD_CREATE` – bir iş parçacığı *farklı* bir görevde oluşturulduğunda bildirilir.<sup>[[3]](#references)</sup>
+* `ES_EVENT_TYPE_NOTIFY_THREAD_SET_STATE` (macOS 14 Sonoma’da eklendi) – mevcut bir iş parçacığının kayıtlarının değiştirilmesini belirtir.
+
+Uzak iş parçacığı olaylarını yazdıran minimal bir Swift istemcisi:
+
 ```swift
 import EndpointSecurity
 
 let client = try! ESClient(subscriptions: [.notifyRemoteThreadCreate]) {
-(_, msg) in
-if let evt = msg.remoteThreadCreate {
-print("[ALERT] remote thread in pid \(evt.target.pid) by pid \(evt.thread.pid)")
-}
+    (_, msg) in
+    if let evt = msg.remoteThreadCreate {
+        print("[ALERT] remote thread in pid \(evt.target.pid) by pid \(evt.thread.pid)")
+    }
 }
 RunLoop.main.run()
 ```
-**osquery ≥ 5.8 ile sorgulama:**
+
+**osquery** ≥ 5.8 ile sorgulama:
+
 ```sql
 SELECT target_pid, source_pid, target_path
 FROM es_process_events
 WHERE event_type = 'REMOTE_THREAD_CREATE';
 ```
-### Hardened-runtime değerlendirmeleri
 
-Uygulamanızı `com.apple.security.get-task-allow` entitlement'ı **olmadan** dağıtmak, root olmayan saldırganların task-port'unu elde etmesini önler. System Integrity Protection (SIP) hâlâ birçok Apple binary'sine erişimi engeller, ancak third-party software açıkça opt-out yapmalıdır.
+### <span class="translation-source-anchor" id="hardened-runtime-considerations"></span>Sertleştirilmiş çalışma zamanı hakkında dikkat edilmesi gerekenler
 
-## 8. Recent Public Tooling (2023-2025)
+Uygulamanızı **olmayan** `com.apple.security.get-task-allow` yetkisiyle dağıtmak, root olmayan saldırganların uygulamanın görev bağlantı noktasını edinmesini önler. Sistem Bütünlüğü Koruması (SIP) birçok Apple ikilisini korumaya devam eder; ancak üçüncü taraf yazılımların bu korumadan açıkça çıkması gerekir.
 
-| Tool | Year | Remarks |
+## <span class="translation-source-anchor" id="8-recent-public-tooling-2023-2025"></span>8. Yakın Dönemdeki Herkese Açık Araçlar (2023-2025)
+
+| Araç | Yıl | Açıklamalar |
 |------|------|---------|
-| [`task_vaccine`](https://github.com/rodionovd/task_vaccine) | 2023 | Ventura/Sonoma üzerinde PAC-aware thread hijacking gösteren kompakt PoC<sup>[[2]](#references)</sup> |
-| `remote_thread_es` | 2024 | Çeşitli EDR vendor'ları tarafından `REMOTE_THREAD_CREATE` event'lerini ortaya çıkarmak için kullanılan EndpointSecurity yardımcı aracı |
+| [`task_vaccine`](https://github.com/rodionovd/task_vaccine) | 2023 | Ventura/Sonoma’da PAC farkındalıklı iş parçacığı ele geçirmeyi gösteren kompakt PoC<sup>[[2]](#references)</sup> |
+| `remote_thread_es` | 2024 | Birçok EDR sağlayıcısının `REMOTE_THREAD_CREATE` olaylarını ortaya çıkarmak için kullandığı EndpointSecurity yardımcısı |
 
-> Bu projelerin source code'unu okumak, macOS 13/14'te sunulan API değişikliklerini anlamak ve Intel ↔ Apple Silicon arasında uyumluluğu korumak için faydalıdır.
+> Bu projelerin kaynak kodunu okumak, macOS 13/14’te sunulan API değişikliklerini anlamak ve Intel ↔ Apple Silicon arasında uyumluluğu korumak açısından yararlıdır.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [task_threads() kullanarak platform binary kısıtlamalarını aşma - bazad.github.io](https://bazad.github.io/2018/10/bypassing-platform-binary-task-threads/)
-- [2] [rodionovd/task_vaccine - GitHub](https://github.com/rodionovd/task_vaccine)
-- [3] [ES_EVENT_TYPE_NOTIFY_REMOTE_THREAD_CREATE - Apple Developer Belgeleri](https://developer.apple.com/documentation/endpointsecurity/es_event_type_notify_remote_thread_create)
+- [1] [task_threads() kullanarak platform ikilisi kısıtlamalarını aşma - bazad.github.io](https://bazad.github.io/2018/10/bypassing-platform-binary-task-threads/)
+- [2] [rodionovd/görev_aşısı - GitHub](https://github.com/rodionovd/task_vaccine)
+- [3] [ES_EVENT_TYPE_NOTIFY_REMOTE_THREAD_CREATE - Apple Geliştirici Belgeleri](https://developer.apple.com/documentation/endpointsecurity/es_event_type_notify_remote_thread_create)
 
 {{#include ../../../../banners/hacktricks-training.md}}
