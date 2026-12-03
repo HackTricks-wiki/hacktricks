@@ -35,6 +35,7 @@
     "src/binary-exploitation/ios-exploiting/ios-corellium.md": "fcfbac768b848e35216a2ba27a1990dd9eaa97d4",
     "src/binary-exploitation/ios-exploiting/ios-example-heap-exploit.md": "a990381fe94c92068259c50797c7cf565abfbdb3",
     "src/binary-exploitation/ios-exploiting/webkit-jsc-dfg-slow-path-register-spill.md": "00368546621689f6b385bb3087b5d77397648d9c",
+    "src/binary-exploitation/ios-exploiting/xnu-vm-map-cow-vnode-toctou.md": "1196ede79b4d28c9f8cff2d19b0e2648d6b0b64f",
     "src/binary-exploitation/libc-heap/README.md": "0e58d6c5f8d7e81d6f4150e02ce1097deaf8fe95",
     "src/binary-exploitation/libc-heap/heap-memory-functions/unlink.md": "ba0b8b579a670faebdcb4dbfb49e7464b0b364bc",
     "src/binary-exploitation/libc-heap/house-of-orange.md": "4be5cbfeaa53d391792a2cb302462e12148cc542",
