@@ -1,8 +1,8 @@
-# <span class="translation-source-anchor" id="metodologija-eksternog-izviđanja"></span><span class="translation-source-anchor" id="external-recon-methodology"></span>Metodologija spoljnog izviđanja
+# <span class="translation-source-anchor" id="external-recon-methodology"></span>Metodologija spoljnog izviđanja
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## <span class="translation-source-anchor" id="otkrivanje-imovine"></span><span class="translation-source-anchor" id="assets-discoveries"></span>Otkrivanje sredstava
+## <span class="translation-source-anchor" id="assets-discoveries"></span>Otkrivanje sredstava
 
 Kategorizovan spisak dodatnih OSINT projekata i projekata za otkrivanje veb-sadržaja potražite u odeljku [Alati i resursi trećih strana](../third-party-tools-and-resources.md#osint).
 
@@ -33,8 +33,8 @@ Broj autonomnog sistema (**ASN**) je **jedinstveni broj** koji **Internet Assign
 **AS** se sastoji od **blokova** **IP adresa** sa jasno definisanom politikom pristupa spoljnim mrežama; njima upravlja jedna organizacija, ali mogu obuhvatati više operatera.
 
 Važno je utvrditi da li je **kompaniji dodeljen neki ASN** kako bismo pronašli njene **IP opsege.** Bilo bi korisno sprovesti **testiranje ranjivosti** svih **hostova** unutar **opsega** i **potražiti domene** unutar tih IP adresa.\
-Можете **претраживати** по **називу** компаније, по **IP** адреси или по **домену** на [**https://bgp.he.net/**](https://bgp.he.net) **или** [**https://ipinfo.io/**](https://ipinfo.io/).\
-**У зависности од региона у ком се компанија налази, ови линкови могу бити корисни за прикупљање додатних података:** [**AFRINIC**](https://www.afrinic.net) **(Африка),** [**Arin**](https://www.arin.net/about/welcome/region/)**(Северна Америка),** [**APNIC**](https://www.apnic.net) **(Азија),** [**LACNIC**](https://www.lacnic.net) **(Латинска Америка),** [**RIPE NCC**](https://www.ripe.net) **(Европа). У сваком случају, вероватно се све** корисне информације **(IP опсези и Whois)** већ налазе на првом линку.
+Можете да претражујете по називу компаније, IP адреси или домену на [https://bgp.he.net/](https://bgp.he.net) или [https://ipinfo.io/](https://ipinfo.io/).\
+**У зависности од региона у ком се компанија налази, ови линкови могу бити корисни за прикупљање додатних података:** [**AFRINIC**](https://www.afrinic.net) **(Африка),** [**Arin**](https://www.arin.net/about/welcome/region/)**(Северна Америка),** [**APNIC**](https://www.apnic.net) **(Азија),** [**LACNIC**](https://www.lacnic.net) **(Латинска Америка),** [**RIPE NCC**](https://www.ripe.net) **(Европа). У сваком случају, вероватно су све** корисне информације **(опсези IP адреса и Whois)** већ доступне на првом линку.
 
 ```bash
 #You can try "automate" this with amass, but it's not very recommended
@@ -64,13 +64,13 @@ bbot -t tesla.com -f subdomain-enum
 
 Опсеге IP адреса организације можете пронаћи и помоћу алатке [ASNLookup](https://asnlookup.com/), која нуди ограничен бесплатни API пакет.
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities"></span>**Тражење рањивости**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities"></span>**Traženje ranjivosti**
 
 У овом тренутку знамо **сву имовину у оквиру опсега**, па ако имате дозволу, можете покренути **скенер рањивости** (Nessus, OpenVAS, [**Nuclei**](https://github.com/projectdiscovery/nuclei)) над свим хостовима.\
 Такође можете покренути [**скенирање портова**](../pentesting-network/index.html#discovering-hosts-from-the-outside) **или користити услуге као што су** Shodan, Censys, или ZoomEye **да бисте пронашли** отворене портове; **у зависности од тога шта пронађете, требало би да** погледате у овој књизи како тестирати различите услуге које су можда покренуте.\
 **Такође, вреди напоменути да можете припремити и** листе подразумеваних корисничких имена **и** лозинки **и покушати да** извршите brute-force напад на услуге помоћу [https://github.com/x90skysn3k/brutespray](https://github.com/x90skysn3k/brutespray).
 
-## <span class="translation-source-anchor" id="domeni"></span><span class="translation-source-anchor" id="domains"></span>Домени
+## <span class="translation-source-anchor" id="domains"></span>Домени
 
 > Знамо све компаније у оквиру опсега и њихову имовину; време је да пронађемо домене у оквиру опсега.
 
@@ -80,7 +80,7 @@ _Имајте у виду да помоћу техника предложени�
 
 ### <span class="translation-source-anchor" id="reverse-dns"></span>**Обрнути DNS**
 
-Пошто сте пронашли све IP опсеге домена, можете покушати да извршите **обрнуте DNS претраге** над тим **IP адресама како бисте пронашли додатне домене у оквиру опсега**. Покушајте да користите DNS сервер жртве или неки добро познати DNS сервер (1.1.1.1, 8.8.8.8).
+Након што пронађете опсеге IP адреса домена, можете да извршите **обрнуте DNS претраге** тих IP адреса како бисте пронашли још домена у опсегу. Користите DNS сервер жртве или неки добро познати DNS сервер (1.1.1.1, 8.8.8.8).
 
 ```bash
 dnsrecon -r <DNS Range> -n <IP_DNS>   #DNS reverse of all of the addresses
@@ -187,11 +187,11 @@ Posmatrajte otiske ikonica favicon kao tragove i proverite ih pomoću okolnih si
 - **Započnite trijažu pomoću pravila za detekciju Nuclei ili javnih skupova podataka** koji povezuju heševe ikonica favicon sa proizvodima i CPE-ovima.
 - **Imajte na umu nedostatak pokrivenosti usmerene na IP adrese**: površine iza CDN-a, usmeravane putem SNI-ja, anycast i samo preko domena možda nedostaju u skupovima podataka nalik Shodan-u.
 
-### <span class="translation-source-anchor" id="copyright--jedinstveni-string"></span><span class="translation-source-anchor" id="copyright--uniq-string"></span>**Autorska prava / jedinstveni niz**
+### <span class="translation-source-anchor" id="copyright--uniq-string"></span>**Autorska prava / jedinstveni niz**
 
 Pretražite veb-stranice u potrazi za **nizovima koji mogu biti zajednički različitim veb-sajtovima iste organizacije**. **Niz o autorskim pravima** može biti dobar primer. Zatim potražite taj niz u **Google-u**, u drugim **pregledačima** ili čak u **Shodan-u**: `shodan search http.html:"Copyright string"`
 
-### <span class="translation-source-anchor" id="vreme-crt-a"></span><span class="translation-source-anchor" id="crt-time"></span>**Vreme izdavanja CRT-a**
+### <span class="translation-source-anchor" id="crt-time"></span>**Vreme izdavanja CRT-a**
 
 Uobičajeno je imati cron zadatak, poput ovog,
 
@@ -209,7 +209,7 @@ Koristite i evidencije **transparentnosti sertifikata** direktno:
 - [https://search.censys.io/](https://search.censys.io/)
 - [https://chaos.projectdiscovery.io/](https://chaos.projectdiscovery.io/) + [**chaos-client**](https://github.com/projectdiscovery/chaos-client)
 
-### <span class="translation-source-anchor" id="informacije-o-mail-dmarc-u"></span><span class="translation-source-anchor" id="mail-dmarc-information"></span>DMARC информације о имејлу
+### <span class="translation-source-anchor" id="mail-dmarc-information"></span>DMARC информације о имејлу
 
 Можете да користите веб-сајт као што је [https://dmarc.live/info/google.com](https://dmarc.live/info/google.com) или алатку као што је [https://github.com/Tedixx/dmarc-subdomains](https://github.com/Tedixx/dmarc-subdomains) да бисте пронашли **домене и поддомене који деле исте DMARC информације**.\
 Још једна корисна услуга је [**dmarcian**](https://dmarcian.com/).
@@ -218,7 +218,7 @@ Koristite i evidencije **transparentnosti sertifikata** direktno:
 
 Напуштени A запис може поново постати доступан када добављач услуга у облаку додели IP адресу другом кориснику. Истраживање на које се упућује описује опортунистички поступак који поставља инстанцу и упоређује њену адресу са подацима пасивног DNS-а; сценарије преузимања тестирајте само у оквиру одобреног опсега.<sup>[[7]](#references)</sup>
 
-### <span class="translation-source-anchor" id="drugi-načini"></span><span class="translation-source-anchor" id="other-ways"></span>**Други начини**
+### <span class="translation-source-anchor" id="other-ways"></span>**Други начини**
 
 Понављајте одговарајуће кораке откривања сваки пут када пронађете нови домен: сваки резултат може открити додатна имена у сертификатима, везе у пасивном DNS-у, подударања фавикона и идентификаторе организација који нису били видљиви на основу почетног домена.<sup>[[9]](#references)[[10]](#references)</sup>
 
@@ -240,14 +240,14 @@ Koristite i evidencije **transparentnosti sertifikata** direktno:
 - [https://www.domaintools.com/platform](https://www.domaintools.com/platform)
 - [https://docs.domaintools.com/dnsdb/](https://docs.domaintools.com/dnsdb/)
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-1"></span>**Тражење рањивости**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-1"></span>**Traženje ranjivosti**
 
 Проверите да ли је могуће [преузимање домена](../../pentesting-web/domain-subdomain-takeover.md#domain-takeover). Можда нека компанија **користи неки домен** , али је **изгубила власништво над њим**. Само га региструјте (ако је довољно јефтин) и обавестите компанију.
 
-Ако пронађете **домен са IP адресом која се разликује** од оних које сте већ пронашли током откривања средстава, требало би да обавите **основно скенирање рањивости** (помоћу алатки Nessus или OpenVAS) и [**скенирање портова**](../pentesting-network/index.html#discovering-hosts-from-the-outside) помоћу **nmap/masscan/shodan**. У зависности од покренутих услуга, у **овој књизи можете пронаћи неке трикове за њихов „напад“**.\
+Ако пронађете **домен са IP адресом која се разликује** од оних које сте већ пронашли током откривања средстава, требало би да обавите **основно скенирање рањивости** (помоћу алатки Nessus или OpenVAS) и [**скенирање портова**](../pentesting-network/index.html#discovering-hosts-from-the-outside) помоћу **nmap/masscan/shodan**. У зависности од покренутих сервиса, у **овој књизи можете пронаћи неке трикове за њихов „напад“**.\
 _Имајте на уму да се понекад домен хостује на IP адреси коју клијент не контролише, па није у опсегу ангажмана. Будите опрезни._
 
-## <span class="translation-source-anchor" id="poddomeni"></span><span class="translation-source-anchor" id="subdomains"></span>Поддомени
+## <span class="translation-source-anchor" id="subdomains"></span>Поддомени
 
 > Знамо све компаније у оквиру опсега, сва средства сваке компаније и све домене повезане са тим компанијама.
 
@@ -470,7 +470,7 @@ puredns bruteforce all.txt domain.com
 aiodnsbrute -r resolvers -w wordlist.txt -vv -t 1024 domain.com
 ```
 
-### <span class="translation-source-anchor" id="drugi-dns-brute-force-krug"></span><span class="translation-source-anchor" id="second-dns-brute-force-round"></span>Други круг DNS претраге грубом силом
+### <span class="translation-source-anchor" id="second-dns-brute-force-round"></span>Други круг DNS претраге грубом силом
 
 Након што пронађете поддомене помоћу отворених извора и претраге грубом силом, можете генерисати варијанте пронађених поддомена и покушати да пронађете још њих. У ту сврху је корисно неколико алатки:
 
@@ -510,7 +510,7 @@ cat subdomains.txt | dmut -d /tmp/words-permutations.txt -w 100 \
 
 - [**alterx**](https://github.com/projectdiscovery/alterx)**:** На основу домена **генерише потенцијалне називе нових поддомена** према наведеним обрасцима, како би покушао да открије још поддомена.
 
-#### <span class="translation-source-anchor" id="generisanje-pametnih-permutacija"></span><span class="translation-source-anchor" id="smart-permutations-generation"></span>Паметно генерисање пермутација
+#### <span class="translation-source-anchor" id="smart-permutations-generation"></span>Паметно генерисање пермутација
 
 - [**regulator**](https://github.com/cramppet/regulator): Учи обрасце сличне регуларним изразима из откривених поддомена и генерише кандидатске називе за разрешавање.<sup>[[8]](#references)</sup>
 
@@ -526,7 +526,7 @@ puredns resolve adobe.brute --write adobe.valid
 echo www | subzuf facebook.com
 ```
 
-### <span class="translation-source-anchor" id="tok-rada-za-otkrivanje-poddomena"></span><span class="translation-source-anchor" id="subdomain-discovery-workflow"></span>**Ток рада за откривање поддомена**
+### <span class="translation-source-anchor" id="subdomain-discovery-workflow"></span>**Ток рада за откривање поддомена**
 
 Примери токова рада Trickest комбинују OSINT, DNS претрагу методом грубе силе и фазе генерисања пермутација ради поновљивог пописивања поддомена.<sup>[[9]](#references)[[10]](#references)</sup>
 
@@ -583,7 +583,7 @@ ffuf -w subdomains-top1million-5000.txt -u http://10.10.10.208 -H 'Origin: http:
 
 Можете да **надгледате** да ли се појављују **нови поддомени** неког домена тако што пратите евиденције **Certificate Transparency** , као што то ради [**sublert** ](https://github.com/yassineaboukir/sublert/blob/master/sublert.py).
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-2"></span>**Тражење рањивости**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-2"></span>**Traženje ranjivosti**
 
 Проверите могуће случајеве [**преузимања поддомена**](../../pentesting-web/domain-subdomain-takeover.md#subdomain-takeover).\
 Ако **поддомен** упућује на неки **S3 bucket**, [**проверите дозволе**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).
@@ -602,13 +602,13 @@ _Имајте у виду да је поддомен понекад смеште
 
 Можете и да потражите домене који упућују на одређену IP адресу помоћу алатке [**hakip2host**](https://github.com/hakluke/hakip2host) или онлајн алатке за обрнуту претрагу IP адреса, као што је [**NetAPI**](https://netapi.com/lookup-ip/)
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-3"></span>**Тражење рањивости**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-3"></span>**Traženje ranjivosti**
 
 **Скенирајте портове на свим IP адресама које не припадају CDN мрежама** (јер је мало вероватно да ћете тамо пронаћи нешто занимљиво). На откривеним покренутим сервисима можда ћете **моћи да пронађете рањивости**.
 
 **Пронађите** [**водич**](../pentesting-network/index.html) **о томе како да скенирате хостове.**
 
-## <span class="translation-source-anchor" id="potraga-za-web-serverima"></span><span class="translation-source-anchor" id="web-servers-hunting"></span>Потрага за веб серверима
+## <span class="translation-source-anchor" id="web-servers-hunting"></span>Потрага за веб серверима
 
 > Пронашли смо све компаније и њихова средства и познати су нам IP опсези, домени и поддомени у оквиру обухвата. Време је да потражимо веб сервере.
 
@@ -632,7 +632,7 @@ Za sprovođenje predložene ideje možete koristiti [**EyeWitness**](https://git
 
 Osim toga, zatim možete upotrebiti [**eyeballer**](https://github.com/BishopFox/eyeballer) da pregleda sve **snimke ekrana** i utvrdi **koji verovatno sadrže ranjivosti**, a koji ne.
 
-## <span class="translation-source-anchor" id="javni-cloud-resursi"></span><span class="translation-source-anchor" id="public-cloud-assets"></span>Javna sredstva u oblaku
+## <span class="translation-source-anchor" id="public-cloud-assets"></span>Javna sredstva u oblaku
 
 Da biste pronašli potencijalna sredstva u oblaku koja pripadaju nekoj kompaniji, trebalo bi da **počnete od liste ključnih reči koje identifikuju tu kompaniju**. Na primer, za kriptografsku kompaniju mogli biste da koristite reči kao što su: `"crypto", "wallet", "dao", "<domain_name>", <"subdomain_names">`.
 
@@ -648,11 +648,11 @@ Sa dobijenim listama reči možete koristiti alate kao što su [**cloud_enum**](
 
 Imajte na umu da prilikom traženja sredstava u oblaku treba **tražiti i više od samih skladišta u AWS-u**.
 
-### <span class="translation-source-anchor" id="traženje-ranjivosti-4"></span><span class="translation-source-anchor" id="looking-for-vulnerabilities-4"></span>**Traženje ranjivosti**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-4"></span>**Traženje ranjivosti**
 
 Ako pronađete stvari poput **otvorenih skladišta podataka ili izloženih cloud funkcija** , trebalo bi da im **pristupite** i pokušate da vidite šta nude i da li možete da ih zloupotrebite.
 
-## <span class="translation-source-anchor" id="email-adrese"></span><span class="translation-source-anchor" id="emails"></span>Imejlovi
+## <span class="translation-source-anchor" id="emails"></span>Imejlovi
 
 Uz **domene** i **poddomene** koji su u opsegu, praktično imate sve što vam je **potrebno da počnete da tražite imejl adrese**. Ovo su **API-ji** i **alati** koji su meni najbolje poslužili za pronalaženje imejl adresa neke kompanije:
 
@@ -661,18 +661,18 @@ Uz **domene** i **poddomene** koji su u opsegu, praktično imate sve što vam je
 - API za [**https://app.snov.io/**](https://app.snov.io/) (besplatna verzija)
 - API za [**https://minelead.io/**](https://minelead.io/) (besplatna verzija)
 
-### <span class="translation-source-anchor" id="traženje-ranjivosti-5"></span><span class="translation-source-anchor" id="looking-for-vulnerabilities-5"></span>**Traženje ranjivosti**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-5"></span>**Traženje ranjivosti**
 
 Imejl adrese će kasnije dobro doći za **napade grubom silom na veb prijave i servise za autentifikaciju** (kao što je SSH). Takođe su potrebne za **fišing**. Pored toga, ovi API-ji će vam pružiti još više **informacija o osobi** koja stoji iza imejl adrese, što je korisno za fišing kampanju.
 
-## <span class="translation-source-anchor" id="curenje-kredencijala"></span><span class="translation-source-anchor" id="credential-leaks"></span>Procureli akreditivi
+## <span class="translation-source-anchor" id="credential-leaks"></span>Procureli akreditivi
 
 Pomoću **domena,** **poddomena** i **imejl adresa** možete početi da tražite akreditive koji su ranije procureli, a pripadaju tim imejl adresama:
 
 - [https://leak-lookup.com](https://leak-lookup.com/account/login)
 - [https://www.dehashed.com/](https://www.dehashed.com/)
 
-### <span class="translation-source-anchor" id="traženje-ranjivosti-6"></span><span class="translation-source-anchor" id="looking-for-vulnerabilities-6"></span>**Traženje ranjivosti**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-6"></span>**Traženje ranjivosti**
 
 Ako pronađete **važeće procurele** akreditive, to je veoma lak uspeh.
 
@@ -680,7 +680,7 @@ Ako pronađete **važeće procurele** akreditive, to je veoma lak uspeh.
 
 Curenje akreditiva povezano je sa hakovanjem kompanija, pri čemu su **poverljive informacije procurile i bile prodate**. Međutim, kompanije mogu biti pogođene i **drugim curenjima** čiji podaci nisu u tim bazama:
 
-### <span class="translation-source-anchor" id="curenja-sa-github-a"></span><span class="translation-source-anchor" id="github-leaks"></span>Curenje na GitHub-u
+### <span class="translation-source-anchor" id="github-leaks"></span>Curenje na GitHub-u
 
 Akreditivi i API-ji mogu da procure u **javnim repozitorijumima** **kompanije** ili **korisnika** koji rade za tu kompaniju na GitHub-u.\
 Možete koristiti **alat** [**Leakos**](https://github.com/carlospolop/Leakos) da **preuzmete** sve **javne repozitorijume** neke **organizacije** i njenih **programera** i pokrenete [**gitleaks**](https://github.com/gitleaks/gitleaks) nad njima automatski.
@@ -691,7 +691,7 @@ Možete koristiti **alat** [**Leakos**](https://github.com/carlospolop/Leakos) d
 
 Pogledajte stranicu [GitHub dorkovi i curenja](github-leaked-secrets.md) da biste pronašli potencijalne **GitHub dorkove** za pretragu organizacije.
 
-### <span class="translation-source-anchor" id="curenja-sa-paste-sajtova"></span><span class="translation-source-anchor" id="pastes-leaks"></span>Curenja na Pastebin-u
+### <span class="translation-source-anchor" id="pastes-leaks"></span>Curenja na Pastebin-u
 
 Ponekad napadači, ili jednostavno zaposleni, **objave sadržaj kompanije na sajtu za postavljanje tekstova**. To može, ali i ne mora, da sadrži **osetljive informacije**, ali je veoma zanimljivo pretraživati takve sajtove.\
 Možete koristiti alat [**Pastos**](https://github.com/carlospolop/Pastos) da biste istovremeno pretraživali više od 80 sajtova za postavljanje tekstova.
@@ -702,7 +702,7 @@ Stari, ali zlatni Google dorkovi uvek su korisni za pronalaženje **otkrivenih i
 
 _Imajte na umu da se alati koji pokušavaju da pretraže celu bazu podataka pomoću uobičajenog Google pregledača neće zaustaviti, jer će vas Google vrlo brzo blokirati._
 
-### <span class="translation-source-anchor" id="traženje-ranjivosti-7"></span><span class="translation-source-anchor" id="looking-for-vulnerabilities-7"></span>**Traženje ranjivosti**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-7"></span>**Traženje ranjivosti**
 
 Ako pronađete **važeće procurele** akreditive ili API tokene, to je veoma lako ostvariv uspeh.
 
@@ -716,7 +716,7 @@ Postoje i besplatni servisi koji vam omogućavaju da **skenirate javna spremišt
 
 - [**Snyk**](https://app.snyk.io/)
 
-## <span class="translation-source-anchor" id="metodologija-pentestiranja-web-aplikacija"></span><span class="translation-source-anchor" id="pentesting-web-methodology"></span>[**Metodologija za testiranje veb-aplikacija**](../../network-services-pentesting/pentesting-web/index.html)
+## <span class="translation-source-anchor" id="pentesting-web-methodology"></span>[**Metodologija za testiranje veb-aplikacija**](../../network-services-pentesting/pentesting-web/index.html)
 
 **Većina ranjivosti** koje otkriju lovci na bagove nalazi se u **veb-aplikacijama**, pa bih sada želeo da govorim o **metodologiji testiranja veb-aplikacija**, i možete [**pronaći ove informacije ovde**](../../network-services-pentesting/pentesting-web/index.html).
 
@@ -749,7 +749,7 @@ Postoji nekoliko alata koji će izvršiti deo predloženih radnji nad zadatim op
 
 
 
-## <span class="translation-source-anchor" id="литература"></span><span class="translation-source-anchor" id="references"></span>Literatura
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
 - [1] [Jason Haddix – Metodologija lovca na bagove v4.0: izdanje za izviđanje](https://www.youtube.com/watch?v=p4JgIu1mceI)
 - [2] [0xdf – HTB: Čuvar](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)
