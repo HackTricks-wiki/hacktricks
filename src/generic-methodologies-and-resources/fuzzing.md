@@ -1,35 +1,35 @@
-# Fuzzing Metodolojisi
+# <span class="translation-source-anchor" id="fuzzing-methodology"></span>Fuzzing Metodolojisi
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Mutasyonel Grammar Fuzzing: Coverage ve Semantik
+## <span class="translation-source-anchor" id="mutational-grammar-fuzzing-coverage-vs-semantics"></span>Mutasyonel Dilbilgisi Fuzzing’i: Kapsama Alanı ve Anlambilim
 
-**Mutasyonel grammar fuzzing** sırasında girdiler, **grammar'a uygun** kalacak şekilde mutate edilir. Coverage-guided modda yalnızca **yeni coverage** tetikleyen örnekler corpus seed'leri olarak kaydedilir. **Dil hedeflerinde** (parser'lar, interpreter'lar, engine'ler) bu yaklaşım, bir yapının çıktısının diğerinin girdisi hâline geldiği **semantik/dataflow zincirleri** gerektiren bug'ları kaçırabilir.<sup>[[1]](#references)</sup>
+**Mutasyonel dilbilgisi fuzzing’inde** girdiler, **dilbilgisi kurallarına uygun** kalacak şekilde mutasyona uğratılır. Kapsama alanı rehberli modda, yalnızca **yeni kapsama alanını** tetikleyen örnekler derlem çekirdeği olarak kaydedilir. **Dil hedeflerinde** (ayrıştırıcılar, yorumlayıcılar, motorlar) bu yaklaşım, bir yapının çıktısının diğerinin girdisi hâline geldiği **anlamsal/veri akışı zincirleri** gerektiren hataları gözden kaçırabilir.<sup>[[1]](#references)</sup>
 
-**Başarısızlık biçimi:** fuzzer, ayrı ayrı `document()` ve `generate-id()` (veya benzeri primitive'ler) çalıştıran seed'ler bulur, ancak **zincirlenmiş dataflow'u koruyamaz**; bu nedenle “bug'a daha yakın” örnek, coverage'ı artırmadığı için elenir. **3 veya daha fazla bağımlı adımda**, rastgele yeniden birleştirme maliyetli hâle gelir ve coverage feedback aramaya yön vermez.<sup>[[1]](#references)</sup>
+**Hata biçimi:** Fuzzer, `document()` ve `generate-id()` (veya benzer temel öğeleri) ayrı ayrı çalıştıran tohumlar bulur, ancak **zincirleme veri akışını koruyamaz**; bu nedenle “hataya daha yakın” örnek kapsama alanını artırmadığı için elenir. **3 veya daha fazla bağımlı adımda** rastgele yeniden birleştirme maliyetli hâle gelir ve kapsama alanı geri bildirimi aramaya yön vermez.<sup>[[1]](#references)</sup>
 
-**Çıkarım:** bağımlılığın yoğun olduğu grammar'larda, **mutasyonel ve generative aşamaları hibritleştirmeyi** veya üretimi yalnızca coverage'a göre değil, **function chaining** kalıplarına göre de yönlendirmeyi değerlendirin.<sup>[[1]](#references)</sup>
+**Çıkarım:** Bağımlılık ağırlıklı dilbilgileri için **mutasyonel ve üretken aşamaları hibritleştirmeyi** veya üretimi yalnızca kapsama alanına değil, **işlev zincirleme** örüntülerine göre yönlendirmeyi değerlendirin.<sup>[[1]](#references)</sup>
 
-## Corpus Çeşitliliğiyle İlgili Tuzaklar
+## <span class="translation-source-anchor" id="corpus-diversity-pitfalls"></span>Derlem Çeşitliliği Tuzakları
 
-Coverage-guided mutation **açgözlüdür**: yeni coverage sağlayan bir örnek hemen kaydedilir ve çoğu zaman büyük, değişmemiş bölgelerini korur. Zamanla corpus'lar, yapısal çeşitliliği düşük **neredeyse kopyalarla** dolar. Aşırı minimizasyon yararlı bağlamı ortadan kaldırabilir; bu nedenle pratik bir uzlaşma, **minimum token eşiğine ulaşıldığında duran** grammar-aware minimizasyondur (gürültüyü azaltırken mutation'a elverişli kalması için yeterli çevre yapısını korumak).<sup>[[1]](#references)</sup>
+Kapsama alanı rehberli mutasyon **açgözlüdür**: yeni kapsama alanı sağlayan bir örnek hemen kaydedilir ve çoğu zaman değiştirilmemiş büyük bölümler korunur. Zamanla derlemler, yapısal çeşitliliği düşük **neredeyse yinelenen** örneklerle dolar. Aşırı küçültme yararlı bağlamı ortadan kaldırabilir; bu nedenle uygulanabilir bir uzlaşma, **dilbilgisi farkındalıklı küçültme** kullanarak **asgari belirteç eşiğine ulaşıldığında durmaktır** (gürültüyü azaltırken, mutasyona elverişliliği koruyacak kadar çevre yapıyı muhafaza etmek).<sup>[[1]](#references)</sup>
 
-Mutasyonel fuzzing için pratik bir corpus kuralı şudur: büyük bir neredeyse-kopya yığını yerine, **coverage'ı en üst düzeye çıkaran ve yapısal olarak farklı az sayıda seed'i tercih edin**. Uygulamada bu genellikle şunları ifade eder.<sup>[[1]](#references)[[3]](#references)</sup>
+Mutasyonel fuzzing için uygulanabilir bir derlem kuralı: büyük bir yığın neredeyse yinelenen örnek yerine, kapsama alanını en üst düzeye çıkaran yapısal olarak farklı az sayıda tohumu **tercih edin** . Uygulamada bu genellikle şunları ifade eder.<sup>[[1]](#references)[[3]](#references)</sup>
 
-- **Gerçek dünya örnekleriyle** başlayın (herkese açık corpus'lar, crawling, yakalanmış trafik, hedef ekosistemden dosya kümeleri).
-- Her geçerli örneği saklamak yerine **coverage tabanlı corpus minimizasyonu** uygulayın.
-- Mutasyonların çoğu çevrimini ilgisiz byte'lara harcamak yerine anlamlı alanlara denk gelmesi için seed'leri **yeterince küçük** tutun.
-- Önemli harness/instrumentation değişikliklerinden sonra corpus minimizasyonunu yeniden çalıştırın; çünkü erişilebilirlik değiştiğinde “en iyi” corpus da değişir.
+- **Gerçek dünyadaki örneklerle** başlayın (kamuya açık derlemler, tarama yoluyla toplanan veriler, yakalanan trafik, hedef ekosistemden dosya kümeleri).
+- Geçerli her örneği tutmak yerine, bunları **kapsama alanı tabanlı derlem küçültme** ile özlü hâle getirin.
+- Tohumları, mutasyonların çoğu döngüyü ilgisiz baytlarla harcamak yerine anlamlı alanlara denk gelmesini sağlayacak kadar **küçük tutun** .
+- Ana donanım veya enstrümantasyon üzerinde önemli değişikliklerden sonra derlem küçültmeyi yeniden çalıştırın; erişilebilirlik değiştiğinde “en iyi” derlem de değişir.
 
-## Büyük Üretilmiş Programlar ve Timeout Yanlılığı
+## <span class="translation-source-anchor" id="large-generated-programs-and-timeout-bias"></span>Büyük üretilmiş programlar ve zaman aşımı yanlılığı
 
-Compiler ve interpreter fuzzing'de bir girdinin yeni bir parser dalına ulaşması değil, **üretilen kod boyutu eşiğini** aşması gerekebilir. V8 [exception-handler offset örneğinde](../binary-exploitation/chrome-exploiting.md#exception-handler-offsets-narrower-than-maximum-bytecode-size), kesilmiş handler offset'inin önem kazanması için geçerli bir testcase'in 256 MiB'tan fazla bytecode içermesi gerekiyordu. Tekrarlanan `yield*` yapıları bu sınıra ulaşabiliyordu, ancak testcase'i derlemek debug build'de saniyeler sürüyordu. Küçük girdileri tercih etmek ve kısa execution timeout'ları belirlemek, grammar coverage yüksek olsa bile bu sınıftaki girdileri dezavantajlı hâle getirebilir. Packed offset'leri veya uzunluğa duyarlı diğer metadata'yı denetlerken boyut eşiklerini ve timeout politikasını ayrı ayrı değerlendirin; bu campaign önerisi, raporlanan başarısızlık biçiminden çıkarılmıştır.<sup>[[29]](#references)</sup>
+Derleyici ve yorumlayıcı fuzzing’inde bir girdinin, yeni bir ayrıştırıcı dalını değil, **üretilen kod boyutu eşiğini** aşması gerekebilir. V8’deki [istisna işleyicisi ofseti örneğinde](../binary-exploitation/chrome-exploiting.md#exception-handler-offsets-narrower-than-maximum-bytecode-size), kesilmiş işleyici ofsetinin önem kazanmasından önce geçerli bir test senaryosunun 256 MiB’tan fazla bayt kodu içermesi gerekiyordu. Tekrarlanan `yield*` yapıları bu sınıra ulaşabiliyordu, ancak test senaryosunun derlenmesi hata ayıklama derlemesinde saniyeler sürüyordu. Küçük girdileri tercih etmek ve kısa yürütme zaman aşımları, dilbilgisi kapsamı yüksek olsa bile bu sınıfı dezavantajlı kılabilir. Paketlenmiş ofsetleri veya uzunluğa duyarlı diğer meta verileri denetlerken boyut eşiklerini ve zaman aşımı politikasını ayrı ayrı değerlendirin; kampanyaya yönelik bu öneri, bildirilen hata biçiminden çıkarılmıştır.<sup>[[29]](#references)</sup>
 
-## Magic Value'lar İçin Comparison-Aware Mutation
+## <span class="translation-source-anchor" id="comparison-aware-mutation-for-magic-values"></span>Sihirli Değerler İçin Karşılaştırma Farkındalıklı Mutasyon
 
-Fuzzer'ların ilerlemesinin durmasının yaygın bir nedeni sözdizimi değil, **katı karşılaştırmalardır**: magic byte'lar, uzunluk kontrolleri, enum string'leri, checksum'lar veya `memcmp`, switch table'ları ya da art arda yapılan karşılaştırmalarla korunan parser dispatch değerleri. Tamamen rastgele mutation, bu değerleri byte byte tahmin etmeye çalışırken çevrimleri boşa harcar.
+Fuzzer’ların ilerlemesinin durmasının yaygın bir nedeni sözdizimi değil, **zor karşılaştırmalardır**: sihirli baytlar, uzunluk denetimleri, enum dizeleri, sağlama toplamları veya `memcmp`, switch tabloları ya da art arda yapılan karşılaştırmalarla korunan ayrıştırıcı yönlendirme değerleri. Yalnızca rastgele mutasyon yapmak, bu değerleri bayt bayt tahmin etmeye çalışırken döngüleri boşa harcar.
 
-Bu hedeflerde **comparison tracing** kullanın (örneğin AFL++ `CMPLOG` / Redqueen tarzı iş akışları). Böylece fuzzer, başarısız karşılaştırmalardaki operand'ları gözlemleyebilir ve mutation'ları bu karşılaştırmaları karşılayan değerlere yönlendirebilir.<sup>[[3]](#references)</sup>
+Bu hedefler için **karşılaştırma izleme** (örneğin AFL++ `CMPLOG` / Redqueen tarzı iş akışları) kullanın; böylece fuzzer başarısız karşılaştırmalardaki işlenenleri gözlemleyebilir ve mutasyonları bu karşılaştırmaları sağlayan değerlere yöneltebilir.<sup>[[3]](#references)</sup>
 
 ```bash
 ./configure --cc=afl-clang-fast
@@ -44,57 +44,57 @@ cp ./target ./target.cmplog
 afl-fuzz -i in -o out -c ./target.cmplog -- ./target.afl @@
 ```
 
-**Pratik notlar:**
+**Uygulamaya yönelik notlar:**
 
-- Bu, özellikle hedef derin mantığı **file signatures**, **protocol verbs**, **type tags** veya **version-dependent feature bits** arkasında tuttuğunda işe yarar.
-- Gerçek örneklerden, protokol belirtimlerinden veya debug loglarından çıkarılan **dictionaries** ile birlikte kullanın. Grammar token’ları, chunk adları, fiiller ve ayraçlar içeren küçük bir dictionary, çoğu zaman devasa ve genel bir wordlist’ten daha değerlidir.
-- Hedef art arda birçok kontrol yapıyorsa, önce en baştaki “magic” karşılaştırmalarını çözün; ardından sonraki aşamaların zaten geçerli öneklerle başlaması için ortaya çıkan corpus’u yeniden minimize edin.
+- Bu, özellikle hedef derin mantığı **dosya imzalarının**, **protokol fiillerinin**, **tür etiketlerinin** veya **sürüme bağlı özellik bitlerinin** arkasında tuttuğunda yararlıdır.
+- Bunu gerçek örneklerden, protokol belirtimlerinden veya hata ayıklama günlüklerinden çıkarılan **sözlüklerle** birlikte kullanın. Dilbilgisi belirteçleri, parça adları, fiiller ve ayraçlar içeren küçük bir sözlük, çoğu zaman devasa ve genel amaçlı bir sözcük listesinden daha değerlidir.
+- Hedef art arda birçok denetim gerçekleştiriyorsa önce en baştaki “sihirli” karşılaştırmaları çözün, ardından sonraki aşamaların geçerli öneklerle başlaması için ortaya çıkan derlemi yeniden küçültün.
 
-## Dosya API’lerinde Gizli Bir Dosya Adı Dilini Fuzzing Etme
+## <span class="translation-source-anchor" id="fuzzing-file-apis-that-hide-a-filename-language"></span>Dosya Adı Dilini Gizleyen Dosya API’lerini Fuzz Etme
 
-`filename`, `path` veya `URL` adlı bir parametre, doğrudan dosya aramak yerine bir interpreter giriş noktası olabilir. Örneğin CFITSIO Extended Filename Syntax (EFS), açılan nesneyi döndürmeden önce köşeli parantez içindeki seçicileri, satır/piksel ifadelerini, hesaplanan sütunları, histogramları ve dönüşümleri değerlendirir; bazı biçimler geçici kopyalar da oluşturur. Attack surface haritalaması sırasında her open/import API’sini **literal-path** veya **interpreted-path** olarak sınıflandırın ve uygulamaların gerçekten çağırdığı production entry point’i fuzzing’e tabi tutun.<sup>[[20]](#references)[[22]](#references)</sup>
+`filename`, `path` veya `URL` adlı bir parametre, gerçek bir dosya araması yerine yorumlayıcı için bir giriş noktası olabilir. Örneğin CFITSIO Extended Filename Syntax (EFS), açılan nesneyi döndürmeden önce köşeli parantez içindeki seçicileri, satır/piksel ifadelerini, hesaplanan sütunları, histogramları ve dönüşümleri değerlendirir; bazı biçimler ayrıca geçici kopyalar oluşturur. Saldırı yüzeyini haritalarken her açma/içe aktarma API’sini **gerçek yol** veya **yorumlanan yol** olarak sınıflandırın; ardından uygulamaların gerçekten çağırdığı üretim giriş noktasını fuzz edin.<sup>[[20]](#references)[[22]](#references)</sup>
 
-Ortaya çıkan SSRF, dosya kopyalama ve protocol handler primitive’leri ile daha güvenli literal-path API’leri için bkz. [Filename mini-languages as SSRF/file primitives](../pentesting-web/ssrf-server-side-request-forgery/index.html#filename-mini-languages-as-ssrffile-primitives-cfitsio-efs).<sup>[[20]](#references)</sup>
+Ortaya çıkan SSRF, dosya kopyalama ve protokol işleyici temel işlevleri ile daha güvenli gerçek-yol API’leri için [SSRF/dosya temel işlevleri olarak dosya adı mini dilleri](../pentesting-web/ssrf-server-side-request-forgery/index.html#filename-mini-languages-as-ssrffile-primitives-cfitsio-efs) bölümüne bakın.<sup>[[20]](#references)</sup>
 
-### Temel nesneyi fuzz edilen programdan ayrı tutun
+### <span class="translation-source-anchor" id="keep-the-backing-object-separate-from-the-fuzzed-program"></span>Destekleyici nesneyi fuzz edilen programdan ayrı tutun
 
-Grammar bir dosya adı sonekinde bulunuyorsa, yalnızca başvurulan dosyanın baytlarını değiştirmek parser’ı hedeflemez. Bunun yerine küçük bir harness, her testcase’i string olarak okuyup interpreted open API’ye aktarabilir; CFITSIO kampanyası, `fits_open_file()` işlevini salt okunur modda çağırarak EFS parser’larının ve değerlendiricilerinin çoğuna ulaştı. Değişikliklerin temel yolu sürekli bozmak yerine seçici/ifade diline odaklanabilmesi için geçerli temel dosyaları ayrı olarak hazır bulundurun.<sup>[[22]](#references)</sup>
+Dilbilgisi bir dosya adı sonekinde yer alıyorsa yalnızca başvurulan dosyanın baytlarını değiştirmek ayrıştırıcıyı gözden kaçırır. Bunun yerine küçük bir harness, bir test vakasını dize olarak okuyup yorumlanan açma API’sine iletebilir; CFITSIO kampanyası salt okunur kipte `fits_open_file()` çağırarak EFS ayrıştırıcılarının ve değerlendiricilerinin çoğuna ulaştı. Geçerli destek dosyalarını ayrı olarak hazır bulundurun; böylece mutasyonlar temel yolu sürekli bozmak yerine seçici/ifade diline odaklanabilir.<sup>[[22]](#references)</sup>
 
-Her biri farklı bir grammar ailesine ulaşan seed’ler kullanın; ardından hem belirtimden hem de lexer/parser kaynak kodundan kompakt bir dictionary oluşturun. Coverage aynı sözdizimi hatası yolunda tekrar tekrar başarısız olan girdiler nedeniyle duraklarsa, yalnızca random-mutation süresini artırmak yerine geçerli önekleri koruyup ayraçlar, operatörler, anahtar sözcükler, işlev adları ve örnek alan adları ekleyin.<sup>[[22]](#references)</sup>
+Her biri farklı bir dilbilgisi ailesine ulaşan tohumlar kullanın; ardından hem belirtimden hem de sözcük çözümleyici/ayrıştırıcı kaynak kodundan derli toplu bir sözlük çıkarın. Girdiler aynı sözdizimi hatası yolunda tekrar tekrar başarısız olurken kapsam artışı duraklıyorsa, geçerli önekleri koruyun ve yalnızca rastgele mutasyon süresini artırmak yerine ayraçlar, işleçler, anahtar sözcükler, işlev adları ve temsili alan adları ekleyin.<sup>[[22]](#references)</sup>
 
-Örneğin grammar dictionary ile harness’i çalıştırın:<sup>[[3]](#references)[[22]](#references)</sup>
+Harness’i dilbilgisi sözlüğüyle çalıştırın; örneğin:<sup>[[3]](#references)[[22]](#references)</sup>
 
 ```bash
 afl-fuzz -i filename-seeds -o out -x filename-language.dict -- ./filename-harness @@
 ```
 
-### "read-only" harness yan etkilerini kontrol altına alma
+### <span class="translation-source-anchor" id="contain-read-only-harness-side-effects"></span>“Salt okunur” harness yan etkilerini sınırlandırın
 
-Bir kütüphane için read-only bayrağı, testcase'in yan etkisiz olacağını garanti etmez: dosya adı dili girdiyi yeniden yazabilir, çıktı dosyaları oluşturabilir veya geçici nesneleri belleğe alabilir. CFITSIO kampanyası başlangıçta seed dosyalarını yok etti ve dosya sisteminde beklenmedik dosyalar bıraktı; bu nedenle temizlik ve izolasyon gerekti.<sup>[[22]](#references)</sup>
+Bir kitaplıkta salt okunur bayrağının bulunması, test vakasının yan etkisiz olacağını garanti etmez: dosya adı dili girdiyi yeniden yazabilir, çıktı dosyaları oluşturabilir veya geçici nesneleri belleğe alabilir. CFITSIO kampanyası başlangıçta tohum dosyalarını yok etti ve dosya sisteminin çeşitli yerlerinde beklenmedik dosyalar bıraktı; bu nedenle temizlik ve yalıtım gerekti.<sup>[[22]](#references)</sup>
 
-- Her worker'a geçici bir çalışma dizini ve özel bir geçici dizin verin.
-- Kanonik backing dosyalarının kopyalarını sunun; hedefin corpus'taki tek kopyayı değiştirmesine asla izin vermeyin.
-- Uzak back-end'ler hedeflenmiyorsa ağ erişimini devre dışı bırakın ve yazılabilir yolları bir container, mount namespace veya eşdeğer bir sandbox ile kısıtlayın.
-- Her çalıştırmadan veya worker grubundan sonra dizini sıfırlayın ve beklenmedik dosya sistemi değişikliklerini ek bulgular olarak değerlendirin.
+- Her çalışan için kullan-at bir çalışma dizini ve özel bir geçici dizin sağlayın.
+- Kanonik destek dosyalarının kopyalarını kullanıma sunun; hedefin derlemdeki tek kopyayı değiştirmesine asla izin vermeyin.
+- Uzak arka uçlar hedeflenmiyorsa ağ erişimini devre dışı bırakın; yazılabilir yolları bir kapsayıcı, bağlama ad alanı veya eşdeğer bir korumalı alanla kısıtlayın.
+- Her yürütme veya çalışan grubu sonrasında dizini sıfırlayın ve beklenmeyen dosya sistemi değişikliklerini ek bulgular olarak değerlendirin.
 
-### Crash-to-patch-to-fuzz döngüsü
+### <span class="translation-source-anchor" id="crash-to-patch-to-fuzz-loop"></span>Çökmeden yamaya, yamadan fuzza döngüsü
 
-Onarım yapmadan önce crash'leri kümelendirin; binlerce artifact'in binlerce patch görevine dönüşmesini önleyin. CFITSIO değerlendirmesinde AFLTriage, başlangıçtaki crash kümesini birkaç kök nedene indirdi; ortaya çıkan advisory, hatalı hedef boyutu kontrolleri, `realloc()` sonrasında stale pointer'lar, aritmetik hatalar ve güvenli olmayan parser temizleme yolları dahil olmak üzere farklı hataları gösteriyor.<sup>[[21]](#references)[[22]](#references)</sup>
+Onarım öncesinde çökmeleri kümelere ayırın; böylece binlerce yapıt binlerce yama görevine dönüşmez. CFITSIO değerlendirmesinde AFLTriage, başlangıçtaki çökme kümesini birkaç kök nedene indirdi; ortaya çıkan güvenlik duyurusu, hatalı hedef boyutu denetimleri, `realloc()` sonrasında kalan eski işaretçiler, aritmetik hatalar ve güvenli olmayan ayrıştırıcı temizleme yolları gibi farklı arızaları gösteriyor.<sup>[[21]](#references)[[22]](#references)</sup>
 
 1. Her küme için temsili bir girdiyi küçültün ve AddressSanitizer altında yeniden üretin.
-2. Hatanın oluştuğu erişimi, kaynak konumunu, allocation/free geçmişini ve invariant'ı geçersiz kılan parser durumunu kaydedin.
-3. Dar kapsamlı tek bir aday patch uygulayın ve aynı coverage ve sanitizer enstrümantasyonuyla yeniden derleyin.
-4. Orijinal reproducer'ı **ve kümesindeki her girdiyi** yeniden oynatın; ayrıca leak detection'ı etkinleştirin, çünkü bir memory-safety düzeltmesi hata yolundaki sahipliği bozabilir.
-5. Gerçek dosyalarla işlevsel testleri çalıştırın, ardından birikmiş queue'dan devam edin (veya binary değiştikten sonra engine yeni bir çıktı dizini gerektiriyorsa bu queue'yu yeniden içe aktarın).
-6. Döngüyü tekrarlayın: ilk yüzeysel crash'i kaldırmak, mevcut seed'lerin daha derin bir parser durumuna ilerlemesini sağlayabilir.
+2. Değişmezin neden bozulduğunu gösteren hatalı erişimi, kaynak konumunu, ayırma/serbest bırakma geçmişini ve ayrıştırıcı durumunu tam olarak kaydedin.
+3. Dar kapsamlı tek bir aday yama uygulayın ve aynı kapsam ile bellek denetleyicisi araçlarını kullanarak yeniden derleyin.
+4. Özgün yeniden üreticiyi **ve kümesindeki her girdiyi** yeniden oynatın; ayrıca bellek sızıntısı algılamayı etkinleştirin, çünkü bellek güvenliği düzeltmesi bir hata yolundaki sahipliği bozabilir.
+5. Gerçek dosyalarla işlevsel testler çalıştırın, ardından birikmiş kuyruktan devam edin (veya ikili dosya değişikliğinden sonra motor yeni bir çıktı dizini gerektiriyorsa bu kuyruğu yeniden içe aktarın).
+6. Yineleyin: ilk yüzeysel çökme ortadan kaldırıldığında, mevcut tohumlar çoğu zaman daha derin bir ayrıştırıcı durumuna ilerleyebilir.
 
-Bir LLM, crashing input, sanitizer raporu, harness ve ilgili kaynak kodu verildiğinde 2. adımı hızlandırabilir ve 3. adım için taslak hazırlayabilir; ancak önerdiği patch güvenilir kabul edilmemelidir. Onarımın kabul edilip edilmeyeceğine modelin açıklaması değil, sanitizer ile yeniden oynatma ve regresyon kontrolleri karar verir.<sup>[[22]](#references)</sup>
+Bir LLM, çökmeye neden olan girdi, bellek denetleyicisi raporu, donanım düzeni ve ilgili kaynak kodu sağlandığında 2. adımı hızlandırabilir ve 3. adım için taslak hazırlayabilir; ancak yaması güvenilmez olmaya devam eder. Onarımın kabul edilip edilmeyeceğine modelin açıklaması değil, bellek denetleyicisiyle yeniden oynatma ve regresyon kontrolleri karar verir.<sup>[[22]](#references)</sup>
 
-## Edge Coverage Farklı Yolları Birbirinden Ayıramadığında Daha Zengin Geri Bildirim
+## <span class="translation-source-anchor" id="richer-feedback-when-edge-coverage-collapses-different-paths"></span>Kenar Kapsamı Farklı Yolları Tek Bir Yola İndirdiğinde Daha Zengin Geri Bildirim
 
-Normal edge coverage, aynı helper üzerinden geçen iki çalıştırmanın farklı caller'lar kullandığını veya bir fonksiyon içindeki farklı branch kombinasyonlarını izlediğini ayıramaz. Bu durum, bir edge'e giden **yolun** etkin durumu belirlediği paylaşılan decoder'larda, protocol dispatcher'larda ve interpreter helper'larında önemlidir. Her calling context'i gelişigüzel izlemek de tehlikelidir: coverage map ve queue kontrolden çıkabilir. Bu nedenle context-sensitive fuzzing araştırmaları, tüm call graph'ı context-sensitive kabul etmek yerine yalnızca umut vadeden context'leri ayrıntılandırmayı önerir.<sup>[[14]](#references)</sup>
+Normal kenar kapsamı, aynı yardımcı işlevden farklı çağıranlar aracılığıyla geçen veya bir işlev içindeki farklı dallanma birleşimlerini izleyen iki yürütmeyi ayırt edemez. Bu durum, bir kenara giden **rotanın** etkin durumu belirlediği paylaşımlı çözücülerde, protokol dağıtıcılarında ve yorumlayıcı yardımcı işlevlerinde önemlidir. Her çağrı bağlamını gelişigüzel izlemek de tehlikelidir: kapsam haritası ve kuyruk aşırı büyüyebilir. Bu nedenle bağlama duyarlı fuzzing araştırmaları, tüm çağrı grafiğini bağlama duyarlı kabul etmek yerine yalnızca umut vadeden bağlamların ayrıntılandırılmasını önerir.<sup>[[14]](#references)</sup>
 
-AFL++'ın yeni sürümleri, normal edge coverage'a ek olarak **fonksiyon başına Ball-Larus path coverage** sağlar. Her fonksiyon içindeki her çevrimsiz yola bir feature atar; loop back-edge'ler kaldırılır, dolayısıyla bu geri bildirim branch kombinasyonlarını ayırt eder ancak **loop iterasyon sayılarını ayırt etmez**. Gevşek `1` seviyesiyle başlayın; yol sayısı üstel olarak artabileceğinden daha katı kipleri şüpheli parser/state-machine koduyla sınırlayın.<sup>[[13]](#references)</sup>
+Yeni AFL++ derlemeleri, normal kenar kapsamına ek olarak **Ball-Larus işlev başına yol kapsamı** sunar. Bir işlevdeki her döngüsüz yola bir özellik atar; döngü geri kenarları kaldırılır, dolayısıyla bu geri bildirim dallanma birleşimlerini ayırt eder ancak **döngü yineleme sayılarını** ayırt etmez. Gevşek `1` düzeyiyle başlayın, ardından daha katı kipleri şüpheli ayrıştırıcı/durum makinesi koduyla sınırlayın; çünkü yol sayısı üstel olarak artabilir.<sup>[[13]](#references)</sup>
 
 ```bash
 make clean
@@ -106,7 +106,7 @@ make -j"$(nproc)"
 afl-fuzz -i in -o out -- ./target @@
 ```
 
-Birçok güvenlik açısından önemli noktadan çağrılan bir yardımcı için LTO modu, her işlev yolunu doğrudan çağrı noktasıyla birleştirebilir:<sup>[[13]](#references)</sup>
+Güvenlikle ilgili birçok noktadan çağrılan bir yardımcı işlev için LTO kipi, her işlev yolunu hemen üstündeki çağrı noktasıyla birleştirebilir:<sup>[[13]](#references)</sup>
 
 ```bash
 make clean
@@ -119,50 +119,50 @@ make -j"$(nproc)"
 afl-fuzz -i in -o out -- ./target @@
 ```
 
-**Kampanya yönergesi:** Daha zengin geri bildirimi temkinli biçimde uygulayın ve kapsama haritası/kuyruk maliyetini izleyin.<sup>[[13]](#references)[[14]](#references)</sup>
+**Kampanya yönergesi:** daha zengin geri bildirimi temkinli biçimde uygulayın ve bunun kapsam haritası/kuyruk maliyetini izleyin.<sup>[[13]](#references)[[14]](#references)</sup>
 
-- Sıradan bir edge-coverage örneğini paralel çalıştırın; daha zengin geri bildirim, yalnızca ek kuyruk/harita maliyeti saniyedeki çalıştırma sayısını düşürmüyorsa faydalıdır.
-- Büyük şablon ağırlıklı kitaplıklar veya genel amaçlı yardımcı kod haritaya hâkim olduğunda, path/caller enstrümantasyonunu kısıtlamak için `AFL_LLVM_ALLOWLIST` kullanın.
-- Aşırı sayıda döngüsüz yola sahip işlevler AFL++ tarafından atlanabilir; derleme sırasındaki uyarılar, hedefin allowlisting'e veya daha az katı bir düzeye ihtiyaç duyduğunu gösterir.
-- Caller + path coverage yalnızca tek bir caller derinliğini destekler. Bunu daha derin context stack'leriyle birleştirmeyin.
-- Path ID'leri LLVM ana sürümleri arasında değişebilir. Bir kampanya boyunca araç zincirini sabit tutun ve özellik ID'leri derlemeler arasında kararlıymış gibi PATH tabanlı corpus'ları senkronize etmeyin.
-- Bu geri bildirim `CMPLOG`'u tamamlar: karşılaştırma izleme, **bir guard'dan hangi değerin geçtiğini** çözerken path/caller geri bildirimi **hangi rota ve dal birleşiminin o noktaya ulaştığını** korur.
+- Sıradan kenar kapsamı kullanan bir örneği paralel çalıştırın; daha zengin geri bildirim ancak ek kuyruk/harita maliyeti saniyedeki yürütme sayısını düşürmüyorsa yararlıdır.
+- Büyük şablon ağırlıklı kitaplıklar veya genel amaçlı yardımcı kod haritaya hâkim olduğunda yol/çağıran araçlandırmasını kısıtlamak için `AFL_LLVM_ALLOWLIST` kullanın.
+- Aşırı sayıda çevrimsiz yolu olan işlevler AFL++ tarafından atlanabilir; derleme sırasında çıkan uyarılar, hedefin izin listesine alınması veya daha az katı bir düzey kullanılması gerektiğini gösterir.
+- Çağıran + yol kapsamı yalnızca tek çağıran derinliğini destekler. Bunu daha derin bağlam yığınlarıyla birleştirmeyin.
+- Yol kimlikleri, LLVM ana sürümleri arasında değişebilir. Bir kampanya boyunca araç zincirini sabit tutun ve PATH tabanlı külliyatları, özellik kimlikleri derlemeler arasında kararlıymış gibi eşitlemeyin.
+- Bu geri bildirim `CMPLOG`'u tamamlar: karşılaştırma izleme, bir denetimden **hangi değerin geçtiğini** çözerken yol/çağıran geri bildirimi **hangi rotanın ve dal birleşiminin o noktaya ulaştığını** korur.
 
-## Stateful Fuzzing: Diziler Seed'dir
+## <span class="translation-source-anchor" id="stateful-fuzzing-sequences-are-seeds"></span>Durum Bilgili Fuzzing: Diziler Seed'dir
 
-**Protokoller**, **kimlik doğrulamalı iş akışları** ve **çok aşamalı parser'lar** için ilgi çekici birim genellikle tek bir blob değil, bir **mesaj dizisidir**. Tüm dökümü tek bir dosyada birleştirip gelişigüzel mutasyona uğratmak genellikle verimsizdir; çünkü fuzzer her adımı eşit biçimde mutasyona uğratır, oysa kırılgan duruma yalnızca sonraki mesaj ulaşıyor olabilir.<sup>[[4]](#references)</sup>
+**Protokoller**, **kimliği doğrulanmış iş akışları** ve **çok aşamalı ayrıştırıcılar** için ilginç birim çoğu zaman tek bir veri bloğu değil, bir **ileti dizisidir**. Tüm dökümü tek bir dosyada birleştirip gelişigüzel değiştirmek genellikle verimsizdir; çünkü yalnızca sonraki ileti hassas duruma ulaşsa bile fuzzer her adımı eşit şekilde değiştirir.<sup>[[4]](#references)</sup>
 
-Daha etkili bir yaklaşım, **dizinin kendisini seed** olarak ele almak ve **gözlemlenebilir durumu** (yanıt kodları, protokol durumları, parser aşamaları, döndürülen nesne türleri) ek geri bildirim olarak kullanmaktır.<sup>[[4]](#references)</sup>
+Daha etkili bir yaklaşım, **dizinin kendisini seed olarak ele almak** ve ek geri bildirim olarak **gözlemlenebilir durumu** (yanıt kodları, protokol durumları, ayrıştırıcı aşamaları, döndürülen nesne türleri) kullanmaktır.<sup>[[4]](#references)</sup>
 
-- **Geçerli önek mesajlarını** sabit tutun ve mutasyonları **geçişi sağlayan** mesaja odaklayın.
-- Sonraki adımın önceki yanıtlara bağlı olduğu durumlarda, tanımlayıcıları ve sunucu tarafından üretilen değerleri önbelleğe alın.
-- Serileştirilmiş dökümün tamamını opak bir blob olarak mutasyona uğratmak yerine, mesaj başına mutasyon/birleştirme yöntemini tercih edin.
-- Protokol anlamlı yanıt kodları sunuyorsa, daha derine ilerleyen dizilere öncelik vermek için bunları **ucuz bir durum oracle'ı** olarak kullanın.
+- **Geçerli önek iletilerini** sabit tutun ve değişiklikleri **geçişi yönlendiren** iletiye odaklayın.
+- Sonraki adım önceki yanıtlara bağlı olduğunda, önbelleğe alınmış tanımlayıcıları ve sunucunun ürettiği değerleri kullanın.
+- Serileştirilmiş dökümün tamamını opak bir veri bloğu olarak değiştirmek yerine ileti başına değiştirme/birleştirme yöntemini tercih edin.
+- Protokol anlamlı yanıt kodları sunuyorsa, daha derine ilerleyen dizilere öncelik vermek için bunları **ucuz bir durum göstergesi** olarak kullanın.
 
-Kimlik doğrulamalı hataların, gizli geçişlerin veya “yalnızca el sıkışmasından sonra” ortaya çıkan parser hatalarının vanilla dosya tarzı fuzzing ile sıklıkla gözden kaçmasının nedeni de budur: fuzzer yalnızca yapıyı değil, **sıralamayı, durumu ve bağımlılıkları** da korumalıdır.<sup>[[4]](#references)</sup>
+Kimlik doğrulamalı hataların, gizli geçişlerin veya “yalnızca el sıkışmadan sonra” ortaya çıkan ayrıştırıcı hatalarının sıradan dosya tarzı fuzzing ile çoğu zaman gözden kaçmasının nedeni de budur: fuzzer yalnızca yapıyı değil, **sırayı, durumu ve bağımlılıkları** da korumalıdır.<sup>[[4]](#references)</sup>
 
-### Android Binder: çok istemcili driver fuzzing
+### <span class="translation-source-anchor" id="android-binder-multi-client-driver-fuzzing"></span>Android Binder: Çok istemcili sürücü fuzzing'i
 
-Yüksek edge coverage bile IPC driver hatalarını gözden kaçırabilir; çünkü coverage **nesne sahipliğini, referans sayaçlarını, bekleyen mesajları, temizleme sırasını veya iş parçacığı zamanlamalarını** açıklamaz. [Android Binder IPC internals](../binary-exploitation/linux-kernel-exploitation/android-binder-ipc-internals-kernel-vulnerability-research.md) sayfasında driver nesne modeli ele alınır; bu örnek ise fuzzer harness'ine odaklanır. Android Binder yararlı bir modeldir: fuzzer birden fazla sürecin aynı kernel nesnesi üzerinde gereken sırayla işlem yapmasını sağlayamıyorsa, ayırma ve serbest bırakma yollarının ikisine de ulaşmak yeterli değildir.<sup>[[15]](#references)</sup>
+Yüksek kenar kapsamı, IPC sürücüsü hatalarını yine de gözden kaçırabilir; çünkü kapsam, **nesne sahipliğini, başvuru sayaçlarını, bekleyen iletileri, temizleme sırasını veya iş parçacıklarının iç içe geçişlerini** açıklamaz. [Android Binder IPC iç yapısı](../binary-exploitation/linux-kernel-exploitation/android-binder-ipc-internals-kernel-vulnerability-research.md) sayfasında sürücünün nesne modeli ele alınır; bu örnek ise fuzzer donanımına odaklanır. Android Binder yararlı bir modeldir: fuzzer birden çok sürecin aynı çekirdek nesnesi üzerinde gereken sırayla işlem yapmasını sağlayamıyorsa, ayırma ve serbest bırakma yollarına ulaşmak yeterli değildir.<sup>[[15]](#references)</sup>
 
-#### Yalıtılmış `ioctl` buffer'ları yerine protokolü modelleyin
+#### <span class="translation-source-anchor" id="model-the-protocol-not-isolated-ioctl-buffers"></span>Yalıtılmış `ioctl` arabelleklerini değil, protokolü modelleyin
 
-Bir test örneğini **istemci kimliği + işlem + yapılandırılmış argümanlardan** oluşan sıralı bir gramer olarak temsil edin. Binder LKL fuzzer'ı, bir kalıcı context-manager istemcisi ve iki sıradan istemciyle birlikte protobuf ve `libprotobuf-mutator` kullanır. Ardından anlamsal bir harness, kör bayt mutasyonunun bozacağı ilişkileri korur.<sup>[[15]](#references)</sup>
+Bir test senaryosunu **istemci kimliği + işlem + yapılandırılmış bağımsız değişkenler** içeren sıralı bir dil bilgisi olarak temsil edin. Binder LKL fuzzer'ı, kalıcı bir bağlam yöneticisi istemcisi ve iki sıradan istemciyle birlikte protobuf ve `libprotobuf-mutator` kullanır. Ardından anlamsal bir donanım, kör bayt değiştirmenin bozacağı ilişkileri korur.<sup>[[15]](#references)</sup>
 
-- Önceki işlemlerin döndürdüğü değerleri önbelleğe alın. Örneğin `BC_FREE_BUFFER`, önceki bir `ioctl` tarafından döndürülen işlem arabelleği işaretçisini yeniden kullanmalıdır.
-- Eşzamanlı işlemlerin tamamlanmasını ve sonraki işlemlere erişilebilmesini sağlamak için geçerli varsayılan yanıtlar üretin.
-- Kendi kendine işlem veya aynı hedefe yönelik birden fazla bekleyen işlem gibi imkânsız geçişleri reddedin.
-- Tekil başlangıç durumunu girdi başına sıfırlamanın dışında tutun. Binder, her açılışta yalnızca bir `BINDER_SET_CONTEXT_MGR` kaydına izin verir; bu nedenle istemciyi tekrar tekrar yok edip yeniden oluşturmak sonraki girdileri geçersiz kılar.
+- Önceki işlemlerden döndürülen değerleri önbelleğe alın. Örneğin `BC_FREE_BUFFER`, önceki bir `ioctl` çağrısının döndürdüğü işlem arabelleği işaretçisini yeniden kullanmalıdır.
+- Eşzamanlı işlemlerin tamamlanabilmesi ve sonraki işlemlere de erişilebilmesi için geçerli varsayılan yanıtlar üretin.
+- Kendi kendine işlem veya aynı hedefe yönelik birden fazla bekleyen işlem gibi olanaksız geçişleri reddedin.
+- Tekil önyükleme durumunu giriş başına sıfırlamanın dışında tutun. Binder, her önyüklemede yalnızca bir `BINDER_SET_CONTEXT_MGR` kaydına izin verir; bu nedenle istemciyi tekrar tekrar yok edip yeniden oluşturmak sonraki girişleri geçersiz kılar.
 
-Yararlı bir ömür yarışı şablonunda, bir istemciye nesne aktartın, iş parçacığı veya süreç temizliğini başlatın ve alıcı istemcinin işlem arabelleğini serbest bırakmasını eşzamanlı olarak sağlayın. CVE-2020-0423 örneğinde, `BINDER_TYPE_WEAK_BINDER` aktarımının ardından `BINDER_THREAD_EXIT` işleminin `BC_FREE_BUFFER` ile yarışması, çıkan iş parçacığının temizleme yolu hâlâ kullanırken gömülü bir `binder_work` nesnesini serbest bırakabiliyordu.<sup>[[15]](#references)</sup>
+Kullanışlı bir yaşam süresi yarışı şablonu, bir istemcinin nesne aktarmasını, iş parçacığı veya süreç temizliğini başlatmasını ve alıcı istemcinin işlem arabelleğini eşzamanlı olarak serbest bırakmasını sağlamaktır. CVE-2020-0423 örneğinde, bir `BINDER_TYPE_WEAK_BINDER` aktarımının ardından `BINDER_THREAD_EXIT` işleminin `BC_FREE_BUFFER` ile yarışması, çıkan iş parçacığının temizleme yolu hâlâ kullanırken gömülü bir `binder_work` öğesini serbest bırakabilirdi.<sup>[[15]](#references)</sup>
 
-#### Userspace kernel'de kontrollü zamanlamaları yeniden oluşturun
+#### <span class="translation-source-anchor" id="reintroduce-controlled-interleavings-in-a-userspace-kernel"></span>Kullanıcı alanındaki bir çekirdekte denetimli eşzamanlı işlemleri yeniden oluşturun
 
-[Linux Kernel Library (LKL)](https://github.com/lkl/linux), gerçek kernel kodunu bir userspace harness'ine bağlar ve syscall arayüzünü `lkl_syscall` üzerinden sunar. Bu sayede protobuf durumu, coverage ve KASAN tek bir süreçte kolayca koordine edilebilir. Ancak LKL, normalde bir syscall'ı başka bir kernel iş parçacığının kesintisine uğratmadan çalıştırır. Yarış kampanyaları için belirli kilitleme/kilidi açma ve ömür sınırlarının çevresine `schedule()` noktaları ekleyin; ardından her yield noktasında sıradaki istemciyi harness'in rastgele seçmesini sağlayın. Bu noktaları hedefli tutun; çünkü her biri zamanlama arama uzayını çarpar. Araştırmacıların tanımladığı rastgele zamanlayıcı, upstream Binder fuzzer'ının **parçası değildir**.<sup>[[15]](#references)</sup>
+[Linux Kernel Library (LKL)](https://github.com/lkl/linux), gerçek çekirdek kodunu bir kullanıcı alanı test düzeneğine bağlar ve sistem çağrısı arayüzünü `lkl_syscall` üzerinden sunar. Bu sayede protobuf durumu, kapsam ve KASAN tek bir süreçte kolayca eşgüdümlenebilir. Ancak LKL, normalde bir sistem çağrısını başka bir çekirdek iş parçacığı tarafından kesintiye uğratılmadan çalıştırır. Yarış kampanyaları için seçili kilitleme/kilidi açma ve yaşam süresi sınırlarının çevresine `schedule()` noktaları ekleyin; ardından her verim noktasında sıradaki istemciyi test düzeneğinin rastgele seçmesini sağlayın. Her nokta zamanlama arama uzayını genişlettiğinden bu noktaları hedefli tutun. Araştırmacıların tanımladığı rastgeleleştirilmiş zamanlayıcı, upstream Binder fuzzer'ının **parçası değildir** .<sup>[[15]](#references)</sup>
 
-#### Serileştirilmiş regresyon seed'leri oluşturun ve yeniden oynatın
+#### <span class="translation-source-anchor" id="build-and-replay-serialized-regression-seeds"></span>Serileştirilmiş regresyon tohumlarını derleyin ve yeniden oynatın
 
-Upstream harness, uyumlu bir `libprotobuf-mutator` sürümünü sabitler, `LKL_FUZZING=1` ile LKL fuzzing enstrümantasyonunu ve KASAN'ı etkinleştirir, ayrıca Binder için `MMU=1` ile `CONFIG_MMU`'yu etkinleştirir.<sup>[[16]](#references)</sup>
+Upstream test düzeneği, uyumlu bir `libprotobuf-mutator` sürümünü sabitler, `LKL_FUZZING=1` ile LKL fuzzing enstrümantasyonunu ve KASAN'ı etkinleştirir, ayrıca Binder için `MMU=1` ile `CONFIG_MMU`'yu etkinleştirir.<sup>[[16]](#references)</sup>
 
 ```bash
 PROTOBUF_MUTATOR_DIR=/tmp/libprotobuf-mutator \
@@ -173,29 +173,29 @@ make -C tools/lkl LKL_FUZZING=1 MMU=1 \
   clean-conf fuzzers -j"$(nproc)"
 ```
 
-Upstream'de belgelenen rollback yamalarını uyguladıktan veya bilerek güvenlik açığı bulunan bir revizyonu kontrol ettikten sonra, serileştirilmiş bir seed, durumu geçici bir C proof of concept içinde baştan oluşturmaya gerek kalmadan çok istemcili durum geçişinin tamamını yeniden üretebilir:<sup>[[16]](#references)</sup>
+Bilerek güvenlik açığı içeren bir revizyonu aldıktan veya upstream belgelerinde açıklanan geri alma yamalarını uyguladıktan sonra, serileştirilmiş bir tohum tüm çok istemcili durum geçişini, bunu gelişigüzel yazılmış bir C kavram kanıtında yeniden oluşturmaya gerek kalmadan tekrarlayabilir:<sup>[[16]](#references)</sup>
 
 ```bash
 tools/lkl/fuzzers/binder/binder-fuzzer \
   tools/lkl/fuzzers/binder/seeds/CVE-2023-20938
 ```
 
-Ortaya çıkan KASAN use-after-free, seed'in savunmasız lifetime path'e ulaştığını doğrular. Ancak bu, kernel'de kod yürütme veya ayrıcalık yükseltme için gereken sonraki primitive'leri göstermez.<sup>[[16]](#references)</sup>
+Ortaya çıkan KASAN use-after-free hatasını, tohumun güvenlik açığı içeren yaşam süresi yoluna ulaştığının doğrulanması olarak değerlendirin. Bu, çekirdek kodu yürütme veya ayrıcalık yükseltme için gereken sonraki ilkelleri **kanıtlamaz** .<sup>[[16]](#references)</sup>
 
-## Tek Makineli Çeşitlilik Hilesi (Jackalope-Style)
+## <span class="translation-source-anchor" id="single-machine-diversity-trick-jackalope-style"></span>Tek Makinede Çeşitlilik Hilesi (Jackalope Tarzı)
 
-**Generative novelty** ile **coverage reuse** yöntemlerini hibritleştirmenin pratik bir yolu, kalıcı bir server'a karşı kısa ömürlü worker'ları yeniden başlatmaktır. Her worker boş bir corpus ile başlar, `T` saniye sonra senkronize olur, birleştirilmiş corpus üzerinde `T` saniye daha çalışır, yeniden senkronize olur ve ardından çıkar. Böylece biriken coverage'dan yararlanırken her nesilde **yeni yapılar** elde edilir.<sup>[[1]](#references)[[2]](#references)</sup>
+**Üretken yeniliği** **kapsamın yeniden kullanımıyla** harmanlamanın pratik bir yolu, kalıcı bir sunucuya karşı **kısa ömürlü çalışanları yeniden başlatmaktır** . Her çalışan boş bir corpus ile başlar, `T` saniye sonra eşitleme yapar, birleştirilmiş corpus üzerinde `T` saniye daha çalışır, tekrar eşitleme yapar ve ardından çıkar. Böylece biriken kapsamdan yararlanırken **her nesilde yeni yapılar** elde edilir.<sup>[[1]](#references)[[2]](#references)</sup>
 
-**Server:**
+**Sunucu:**
 
 ```bash
 /path/to/fuzzer -start_server 127.0.0.1:8337 -out serverout
 ```
 
-**Sıralı worker'lar (örnek döngü):**
+**Sıralı çalışanlar (örnek döngü):**
 
 <details>
-<summary>Jackalope worker yeniden başlatma döngüsü</summary>
+<summary>Jackalope çalışan yeniden başlatma döngüsü</summary>
 
 ```python
 import subprocess
@@ -228,40 +228,40 @@ while True:
 
 **Notlar:**
 
-- `-in empty` her üretimde **yeni bir corpus** oluşturur.
-- `-server_update_interval T`, yaklaşık olarak **gecikmeli senkronizasyonu** sağlar (önce yenilik, sonra yeniden kullanım).
-- Grammar fuzzing modunda **başlangıç sunucu senkronizasyonu varsayılan olarak atlanır** (`-skip_initial_server_sync` gerekmez).
-- En uygun `T` **hedefe bağlıdır**; worker “kolay” coverage'ın çoğunu bulduktan sonra geçiş yapmak genellikle en iyi sonucu verir.
+- `-in empty`, her nesilde **yeni bir corpus** kullanılmasını zorunlu kılar.
+- `-server_update_interval T`, **gecikmeli eşitlemeyi** (önce yenilik, sonra yeniden kullanım) yaklaşık olarak sağlar.
+- Dilbilgisi fuzzing modunda, **ilk sunucu senkronizasyonu varsayılan olarak atlanır** (`-skip_initial_server_sync` gerekmez).
+- En uygun `T` **hedefe bağlıdır**; çalışan çoğu “kolay” kapsamı bulduktan sonra geçiş yapmak genellikle en iyi sonucu verir.
 
-## Zor Harness Edilen Hedefler İçin Snapshot Fuzzing
+## <span class="translation-source-anchor" id="snapshot-fuzzing-for-hard-to-harness-targets"></span>Zor Hazırlanan Hedefler İçin Anlık Görüntü Fuzzing’i
 
-Test etmek istediğiniz koda ancak **yüksek maliyetli bir hazırlık adımından sonra** (VM başlatma, giriş yapma, paket alma, container ayrıştırma, servis başlatma) erişilebiliyorsa, kullanışlı bir alternatif **snapshot fuzzing** yöntemidir: hazır süreç veya VM durumunu kaydedin, her test case'i hedefin input yoluna enjekte edin, crash/timeout gerçekleşene kadar çalıştırın ve snapshot'ı geri yükleyin. Bu yöntem, başlatma veya protokol öneklerini tekrar etmeyi önler; **network servisleri**, **firmware**, **kimlik doğrulama sonrası saldırı yüzeyleri** ve **yalnızca binary olarak sunulan hedefler** için kullanışlıdır.<sup>[[9]](#references)[[10]](#references)</sup>
+Test etmek istediğiniz koda ancak **büyük bir hazırlık maliyetinden sonra** (bir sanal makineyi başlatma, oturum açmayı tamamlama, paket alma, kapsayıcıyı ayrıştırma, hizmeti başlatma) erişilebiliyorsa, yararlı bir alternatif **anlık görüntü fuzzing’idir**: hazır süreç veya sanal makine durumunu yakalayın, her test vakasını hedef giriş yoluna enjekte edin, çökme/zaman aşımına kadar çalıştırın ve anlık görüntüyü geri yükleyin. Bu, başlatma veya protokol öneklerini tekrar etmeyi önler ve **ağ hizmetleri**, **donanım yazılımları**, **kimlik doğrulaması sonrası saldırı yüzeyleri** ve **yalnızca ikili dosya biçimindeki hedefler** için yararlıdır.<sup>[[9]](#references)[[10]](#references)</sup>
 
 1. İlgi çekici durum hazır olana kadar hedefi çalıştırın.
-2. O noktadaki **bellek + register** durumunun snapshot'ını alın.
-3. Her test case için mutate edilmiş input'u doğrudan ilgili guest/process buffer'ına yazın.
-4. Crash/timeout/reset gerçekleşene kadar çalıştırın.
-5. Snapshot'ı geri yükleyin; VM hedeflerinde destekleniyorsa yalnızca **değişmiş sayfaları** geri yükleyin ve tekrarlayın.
+2. Bu noktada **belleğin + yazmaçların** anlık görüntüsünü alın.
+3. Her test vakası için değiştirilmiş girdiyi doğrudan ilgili konuk/süreç arabelleğine yazın.
+4. Çökme/zaman aşımı/sıfırlamaya kadar çalıştırın.
+5. Anlık görüntüyü geri yükleyin; sanal makine hedeflerinde destekleniyorsa yalnızca **değiştirilen sayfaları** geri yükleyin ve yineleyin.
 
-Snapshot'ı mümkün olduğunca ilk maliyetli parse/dispatch adımına yakın bir noktaya, örneğin `recv`/`read` işleminden veya paket serileştirmesinin çözüldüğü noktadan sonraya yerleştirin ve hedefin kullandığı input buffer'ını kaydedin. Bu, tekrarlanan işi önlemek için snapshot'ı input işleme sürecinin daha ilerisine taşıma yönündeki uyarlanabilir yerleştirme ilkesini izler.<sup>[[11]](#references)</sup>
+Anlık görüntüyü, `recv`/`read` sonrasındaki veya paket serileştirmesinin kaldırıldığı nokta gibi, maliyetli ilk ayrıştırma/yönlendirme adımına olabildiğince yakın yerleştirin ve hedefin kullandığı giriş arabelleğini kaydedin. Bu, tekrarlanan işi önlemek için anlık görüntüyü girdi işleme sürecinde daha ileriye taşıyan uyarlanabilir yerleştirme ilkesini izler.<sup>[[11]](#references)</sup>
 
-### Protokol durumları için artımlı snapshot'lar
+### <span class="translation-source-anchor" id="incremental-snapshots-for-protocol-states"></span>Protokol durumları için artımlı anlık görüntüler
 
-Sabit bir snapshot hazırlık maliyetini önler, ancak birden fazla geçerli mesaj gerektiren geçişleri kendi başına keşfetmez. LibAFL-Qemu harness'i, protokol durumu alanına yapılan yazmaları izleyip durum değiştiğinde yeni bir snapshot kaydedebilir. [libslirp TCP harness'inde](https://github.com/quarkslab/slirp_snapshots_stateful), `tcpcb.t_state` izlenir; snapshot'ları tekilleştirmek için durum ve yanıt flag'leri hash'lenir ve değişmiş sayfalar bir üst snapshot'a göre saklanır. Sonraki yapılandırılmış mesaj mutate edilmeden önce seçilen snapshot, üst snapshot zinciri üzerinden geri yüklenir. Test case, bir `SnapshotId` ve üretilen input baytlarını (`gen_bytes`) tutar; snapshot yöneticisi ise replay için gereken üst-alt ilişkisini izler.<sup>[[27]](#references)[[28]](#references)</sup>
+Sabit bir anlık görüntü hazırlık maliyetini önler, ancak tek başına birkaç geçerli ileti gerektiren geçişleri keşfetmez. LibAFL-Qemu donanımı, bir protokol durumu alanına yapılan yazmaları izleyebilir ve durum değiştiğinde yeni bir anlık görüntü kaydedebilir. [libslirp TCP donanımında](https://github.com/quarkslab/slirp_snapshots_stateful) `tcpcb.t_state` izlenir, anlık görüntüleri tekilleştirmek için durum ve yanıt bayrakları karma değerine dönüştürülür ve değiştirilen sayfalar bir üst anlık görüntüye göre saklanır. Bir sonraki yapılandırılmış ileti değiştirilmeden önce, seçilen anlık görüntü üst zinciri üzerinden geri yüklenir. Test vakası bir `SnapshotId` ve oluşturulan giriş baytlarını (`gen_bytes`) tutar; anlık görüntü yöneticisi yeniden oynatma için gereken üst-alt ilişkisini izler.<sup>[[27]](#references)[[28]](#references)</sup>
 
-LibAFL-Qemu'nun user-mode `SnapshotModule`'ü mapping'leri ve hedef belleğini kaydeder, ancak CPU register'larını kaydetmez; gerektiğinde bunları ayrıca koruyun. Açıklanan yönetici tek bir kök snapshot ağacını destekler ve snapshot ID'lerini worker'lar arasında paylaşamaz. Ayrıca multi-snapshot modu, QASAN shadow state'ini doğrudan yeniden kullanamaz. Offline triage için input zincirini ayrı bir instrumented süreçte yeniden oluşturun. `AsanHostModule` ve `DrCovModule` kullanılırken, `fuzzer.evaluate_input` gerekli `pre_exec`/`post_exec` callback'lerini çalıştırır; tek başına `qemu.run` bunu yapmaz.<sup>[[27]](#references)[[28]](#references)</sup>
+LibAFL-Qemu'nun kullanıcı modu `SnapshotModule`'ü eşlemeleri ve hedef belleğini kaydeder, ancak CPU yazmaçlarını kaydetmez; gerektiğinde bunları ayrıca koruyun. Açıklanan yönetici tek bir kök anlık görüntü ağacını destekler ve anlık görüntü kimliklerini çalışanlar arasında paylaşamaz. Çoklu anlık görüntü modu da QASAN gölge durumunu doğrudan yeniden kullanamaz. Çevrimdışı ön inceleme için giriş zincirini ayrı bir enstrümante edilmiş süreçte yeniden oluşturun. `AsanHostModule` ve `DrCovModule` kullanıldığında, `fuzzer.evaluate_input` gerekli `pre_exec`/`post_exec` geri çağrılarını çalıştırır; yalnızca `qemu.run` bunu yapmaz.<sup>[[27]](#references)[[28]](#references)</sup>
 
-### Mantıksal ring buffer overread'lerini yakalama
+### <span class="translation-source-anchor" id="catch-logical-ring-buffer-overreads"></span>Mantıksal halka tamponu taşmalarını yakalayın
 
-Bir buffer'ın *geçerli veri sayısını* aşan bir okuma, host allocation sınırları içinde kalıp sıradan ASAN'den kaçabilir. [libslirp urgent-data örneği](../binary-exploitation/qemu-kvm-vm-escape-chains.md#tcp-urgent-pointer-vs-valid-ring-buffer-bytes) ayrıca işaretsiz bir byte sayacının underflow'una neden olur. Kaynak kodu mevcutsa, signed/unsigned integer overflow instrumentation bu yan etkiyi tespit edebilir; raporları bastırmadan önce kasıtlı TCP sequence-number wrap durumlarını ayırt edin. Daha güçlü, önerilen bir oracle; custom ring allocation'ı poison etmek, dahili allocator ilerledikçe yalnızca geçerli aralıkların poison'unu kaldırmak ve serbest bırakılan aralıkları yeniden poison etmektir. LibAFL-Qemu, kaynak kodu instrumentation'ının pratik olmadığı hedefler için bir ASAN poisoning API'si sunar.<sup>[[27]](#references)</sup>
+Bir arabelleğin *geçerli veri sayısının* ötesinden yapılan okuma, ana bellek ayırma alanının içinde kalıp sıradan ASAN'den kaçabilir. [libslirp acil veri örneği](../binary-exploitation/qemu-kvm-vm-escape-chains.md#tcp-urgent-pointer-vs-valid-ring-buffer-bytes) ayrıca işaretsiz bir bayt sayısını alt sınırın altına düşürüyor. Kaynak kodu mevcutsa işaretli/işaretsiz tamsayı taşması enstrümantasyonu bu yan etkiyi saptayabilir; raporları susturmadan önce kasıtlı TCP sıra numarası taşmasını ayırt edin. Önerilen daha güçlü bir test oracle'ı, özel halka ayırma alanını zehirlemek, dahili ayırıcı ilerledikçe yalnızca geçerli aralıkların zehrini kaldırmak ve serbest bırakılan aralıkları yeniden zehirlemektir. LibAFL-Qemu, kaynak kodu enstrümantasyonunun pratik olmadığı hedefler için ASAN zehirleme API'si sunar.<sup>[[27]](#references)</sup>
 
-## MAccConc ile Linux Kernel Race Keşfi
+## <span class="translation-source-anchor" id="linux-kernel-race-exploration-with-maccconc"></span>MAccConc ile Linux Çekirdeğinde Yarış Durumlarını Keşfetme
 
-[MAccConc](https://github.com/googleprojectzero/MAccConc), zamanlamaya duyarlı Linux kernel race durumlarını tekrarlanabilir bellek erişimi sıralamalarına dönüştürür. İki context içeren **A-B-A** yürütmelerini otomatik olarak sıralayabilir veya analistin terminal UI/GUI üzerinden sıralama kısıtları belirlemesine olanak tanır. Bu, eksiksiz bir concurrency fuzzer'dan ziyade deneysel bir araştırma aracıdır: şu anda LLVM 23+ ve projenin yamalanmış kernel'ini gerektirir, command-line araçları iki test thread'ini destekler ve önerilen userspace fuzzing katmanı henüz uygulanmamıştır.<sup>[[17]](#references)[[18]](#references)</sup>
+[MAccConc](https://github.com/googleprojectzero/MAccConc), zamanlamaya duyarlı Linux çekirdeği yarış durumlarını tekrarlanabilir bellek erişim çizelgelerine dönüştürür. İki bağlamlı **A-B-A** yürütmelerini otomatik olarak sıralayabilir veya bir analistin terminal kullanıcı arayüzünde/GUI'de sıra kısıtlamaları belirlemesine olanak tanır. Bu, tam kapsamlı bir eşzamanlılık fuzzer'ı değil, deneysel bir araştırma aracıdır: şu anda LLVM 23+ ve projenin yamalanmış çekirdeğini gerektirir; komut satırı araçları iki test iş parçacığını destekler, ve önerilen kullanıcı alanı fuzzing katmanı henüz uygulanmamıştır.<sup>[[17]](#references)[[18]](#references)</sup>
 
-### Context'ler arası iletişim noktalarını toplama
+### <span class="translation-source-anchor" id="collect-cross-context-communication-points"></span>Bağlamlar arası iletişim noktalarını toplayın
 
-Instrumented kernel'i KASAN outline callback'leri ve yamalanmış KCOV memory-record desteğiyle derleyin. Projenin README dosyası ayrıca, call stack'lerin kullanılabilir kalması için sibling-call optimization'ın devre dışı bırakılmasını önerir.<sup>[[17]](#references)[[18]](#references)</sup>
+Enstrümante edilmiş çekirdeği KASAN outline geri çağrıları ve yamalanmış KCOV bellek kaydı desteğiyle derleyin. Projenin README dosyası, çağrı yığınlarının kullanılabilir kalması için kardeş çağrı optimizasyonunu devre dışı bırakmayı da öneriyor.<sup>[[17]](#references)[[18]](#references)</sup>
 
 ```text
 CONFIG_KASAN=y
@@ -279,27 +279,27 @@ CONFIG_RANDOMIZE_BASE=n
 export KCFLAGS="-fno-optimize-sibling-calls -mllvm -sanitizer-coverage-prune-blocks=false"
 ```
 
-KASAN outline mode (`asan-instrumentation-with-call-threshold=0`), instrumented erişimleri helper çağrılarına dönüştürür. MAccConc kernel yamaları, ardışık erişimlerin birleştirilmemesi için `asan-opt-same-temp` özelliğini devre dışı bırakır; global değişken yarışlarının görünür olması gerektiğinde `asan-opt-globals` optimizasyonunu da devre dışı bırakın. KCOV, ortaya çıkan kayıtları userspace'e taşır. Farklı yürütme bağlamlarındaki erişimleri karşılaştırın ve bayt aralıkları çakışan, en az bir tarafı yazma yapan çiftleri tutun; yaşam süresi geçişlerini de aday hâline getirmek için `kfree()` işlemini yazma olarak modelleyin.<sup>[[17]](#references)</sup>
+KASAN outline modu (`asan-instrumentation-with-call-threshold=0`), enstrümante edilmiş erişimleri yardımcı işlev çağrılarına dönüştürür. MAccConc çekirdek yamaları, ardışık erişimlerin birleştirilmemesi için `asan-opt-same-temp` özelliğini devre dışı bırakır; genel değişken yarışlarının görünür olması gerektiğinde `asan-opt-globals` optimizasyonunu da devre dışı bırakın. KCOV, ortaya çıkan kayıtları kullanıcı alanına taşır. Farklı yürütme bağlamlarındaki erişimleri karşılaştırın ve bayt aralıkları çakışan, taraflardan en az birinin yazdığı çiftleri tutun; yaşam süresi geçişlerini de aday hâline getirmek için `kfree()` işlemini yazma olarak modelleyin.<sup>[[17]](#references)</sup>
 
-Başlatan task'tan çıkan işler (ör. paket işleme veya RCU callback'leri) için alt sistem, bir KCOV remote-coverage handle'ını iletmelidir. Upstream remote KCOV varsayılan olarak etkin değildir ve isteğe bağlıdır; keyfî arka plan işleri için otomatik olarak kullanılamaz. Bu nedenle iletimin yapılmaması, gerçek bir etkileşimin görünmez kalmasına yol açabilir.<sup>[[17]](#references)[[19]](#references)</sup>
+Başlatıcı görevden ayrılan işler (ör. paket işleme veya RCU geri çağrıları) için alt sistemin bir KCOV uzaktan kapsam tutamacı aktarması gerekir. Yukarı akıştaki uzaktan KCOV isteğe bağlıdır ve rastgele arka plan işleri için otomatik olarak kullanılamaz; bu nedenle aktarımın eksik olması gerçek bir etkileşimi görünmez kılabilir.<sup>[[17]](#references)[[19]](#references)</sup>
 
-### Her çalıştırmada aynı dinamik erişimi belirleme
+### <span class="translation-source-anchor" id="identify-the-same-dynamic-access-on-every-run"></span>Her çalıştırmada aynı dinamik erişimi belirleyin
 
-Her tahsisten sonra değişebilen somut bir heap adresine veya `memcpy()` ve `spin_lock()` gibi helper'ların içinde belirsiz olan yalnızca bir instruction adresine göre yeniden oynatmayın. MAccConc, **count-augmented stack trace** kullanır: her frame, bir callee'yi ve caller'ı içindeki çağrılma sayısını tanımlar; son öğe ise bellek erişimi instruction'ını tanımlar. SanitizerCoverage function-entry/exit kayıtları, userspace'in bu dinamik tanımlayıcıyı yeniden oluşturmasını sağlar. Tanımlayıcı, adres değişikliklerine ve ilgisiz control-flow gürültüsüne rağmen sabit kalır.<sup>[[17]](#references)</sup>
+Her ayırmadan sonra değişebilen somut bir yığın adresine göre veya `memcpy()` ve `spin_lock()` gibi yardımcıların içinde belirsiz olan yalnızca bir komut adresine göre yeniden oynatmayın. MAccConc, **sayaç eklenmiş bir çağrı yığını** kullanır: her çerçeve, çağrılan işlevi ve çağıranındaki çağrı sayısını tanımlar; son öğe ise bellek erişimi komutunu tanımlar. SanitizerCoverage işlev giriş/çıkış kayıtları, kullanıcı alanının bu dinamik tanımlayıcıyı yeniden oluşturmasını sağlar; tanımlayıcı adres değişikliklerine ve ilgisiz kontrol akışı gürültüsüne rağmen kararlı kalır.<sup>[[17]](#references)</sup>
 
-### Aday çiftleri zorunlu schedule'lara dönüştürme
+### <span class="translation-source-anchor" id="convert-candidate-pairs-into-forced-schedules"></span>Aday çiftleri zorunlu yürütme çizelgelerine dönüştürün
 
-Yamalanmış `KCOV_SET_DI` ioctl'ı, count-augmented erişim tanımlayıcısını bir shared-flag eylemiyle ilişkilendirir.<sup>[[17]](#references)</sup>
+Yamalı `KCOV_SET_DI` ioctl'u, sayaçla genişletilmiş bir erişim tanımlayıcısını paylaşılan bayrak eylemiyle ilişkilendirir.<sup>[[17]](#references)</sup>
 
-| Eylem | Anlamı |
+| Eylem | Anlambilim |
 | --- | --- |
-| `DI_STACK_WAKE_PRE` | Seçilen erişimden hemen önce *N* bayrağını ayarlar. |
-| `DI_STACK_WAIT` | Seçilen erişimden önce, *N* bayrağı ayarlanana veya yapılandırılmış limit dolana kadar bekler. |
-| `DI_STACK_WAKE_POST` | Seçilen erişimden hemen sonra *N* bayrağını ayarlar. |
+| `DI_STACK_WAKE_PRE` | Seçilen erişimden hemen önce *N* bayrağını ayarla. |
+| `DI_STACK_WAIT` | Seçilen erişimden önce, *N* bayrağı ayarlanana veya yapılandırılmış sınır dolana kadar bekle. |
+| `DI_STACK_WAKE_POST` | Seçilen erişimden hemen sonra *N* bayrağını ayarla. |
 
-Kısmi bir **A-happens-before-B** kısıtı için A'ya `DI_STACK_WAKE_POST`, B'ye ise aynı bayrağı kullanarak `DI_STACK_WAIT` ekleyin. Tam olarak belirtilmiş iki bağlamlı bir schedule için B'yi önce bloklayın; ardından A, ilk aktarım noktasında B'yi uyandırsın ve beklesin. B, bir sonraki aktarım noktasında işlemin tersini yapsın. Bu yöntem deterministik context switching gibi çalışır ve otomatik A-B-A gezgininin kullandığı yöntemdir.<sup>[[17]](#references)</sup>
+Kısmi bir **A-happens-before-B** kısıtı için aynı bayrağı kullanarak A'ya `DI_STACK_WAKE_POST`, B'ye ise `DI_STACK_WAIT` ekleyin. Tam olarak belirlenmiş iki bağlamlı bir zamanlama için B'yi engellenmiş durumda başlatın; ardından A, ilk aktarım noktasında B'yi uyandırsın ve beklesin. B, sonraki aktarımda bunun tersini yapsın. İkincisi deterministik bağlam değiştirme gibi çalışır ve otomatik A-B-A gezgininin kullandığı yöntemdir.<sup>[[17]](#references)</sup>
 
-En basit kampanyada, dört hook'lu test senaryosunu (`test_setup`, iki thread function ve `test_end`) shared library olarak derleyin, kısıtlanmamış bir trace toplayın ve ardından A-B-A adaylarını sıralayın ya da şüpheli erişimlerin çevresine manuel kısıtlar ekleyin.<sup>[[18]](#references)</sup>
+Asgari bir kampanya için dört kancalı test senaryosunu (`test_setup`, iki iş parçacığı işlevi ve `test_end`) paylaşılan kitaplık olarak derleyin, kısıtlamasız bir iz toplayın ve ardından A-B-A adaylarını sıralayın ya da şüpheli erişimlerin çevresine elle kısıtlamalar ekleyin.<sup>[[18]](#references)</sup>
 
 ```bash
 cc -shared -fPIC -o testcase.so testcase.c
@@ -308,72 +308,72 @@ cc -shared -fPIC -o testcase.so testcase.c
 ./kcov-terminal ./testcase.so
 ```
 
-Timeout'ları başarılı yeniden sıralamalardan ayrı değerlendirin: İstenen bir sıra, bir kilit veya başlatma/yayımlama bağımlılığı ikinci bağlamın injection noktasına ulaşmasını engellediği için mümkün olmayabilir. KASAN'ın kör noktalarını da göz önünde bulundurun: doğrudan stack erişimleri, out of bounds olma ihtimali yoksa genellikle hook'lanmaz; varsayılan optimizasyonla globals kapsam dışı kalır ve mevcut derleyiciler ASAN ile TSAN hook'larını aynı anda üretemez. Ayrıca prototip, guest panic yaptığında KCOV buffer'ını kaybeder; bu nedenle bağımsız bir crash console/oracle bulundurun.<sup>[[17]](#references)</sup>
+Zaman aşımlarını başarılı yeniden sıralamalardan ayrı değerlendirin: bir kilit veya başlatma/yayımlama bağımlılığı ikinci bağlamın enjeksiyon noktasına ulaşmasını engellediğinden istenen sıra mümkün olmayabilir. Ayrıca KASAN'ın kör noktalarını göz önünde bulundurun: yığın üzerindeki doğrudan erişimler, sınırların dışına çıkma ihtimalleri yoksa genellikle kancalanmaz; varsayılan optimizasyonla global değişkenler kapsam dışı kalır ve mevcut derleyiciler ASAN ile TSAN kancalarını aynı anda üretemez. Son olarak, konuk sistem çöktüğünde prototip KCOV arabelleğini kaybeder; bu nedenle bağımsız bir çökme konsolunu/kontrol aracını koruyun.<sup>[[17]](#references)</sup>
 
-Gelecekteki concurrency-guided fuzzing için her input veya syscall için memory-access özetleri kaydedin, cross-context communication point oluşturabilecek işlemleri eşleştirin ve ardından yalnızca bu kombinasyonları keşfedin. VM snapshot'ları global state'i ve adresleri sabitler; snapshot yoksa allocation-site metadata, çalıştırmalar arasındaki nesneleri soyutlayabilir. Bu, mevcut MAccConc userspace araçlarının bir özelliği değil, önerilen bir genişletmedir.<sup>[[17]](#references)</sup>
+Gelecekte eşzamanlılık odaklı fuzzing için her girdi veya sistem çağrısı başına bellek erişimi özetlerini kaydedin, bağlamlar arası iletişim noktaları oluşturabilecek işlemleri eşleştirin ve yalnızca bu birleşimleri araştırın. VM anlık görüntüleri genel durumu ve adresleri sabitler; anlık görüntüler olmadan, ayırma noktası meta verileri nesneleri çalıştırmalar arasında soyutlayabilir. Bu, önerilen bir genişletmedir; mevcut MAccConc kullanıcı alanı araçlarının bir özelliği değildir.<sup>[[17]](#references)</sup>
 
-## Harness Introspection: Sığ Fuzzer'ları Erken Bulun
+## <span class="translation-source-anchor" id="harness-introspection-find-shallow-fuzzers-early"></span>Düzeyli Fuzzer'ları Erken Bulmak için Harness İncelemesi
 
-Bir campaign durakladığında sorun çoğu zaman mutator değil, **harness**'tır. Fuzz target'ınızdan statik olarak erişilebilen ancak dinamik olarak nadiren veya hiç kapsanmayan işlevleri bulmak için **erişilebilirlik/kapsama içgörüsünden** yararlanın. Bu işlevler genellikle üç sorundan birine işaret eder.<sup>[[12]](#references)</sup>
+Bir kampanya durakladığında sorun genellikle mutatörde değil, **harness**'tadır. Fuzz hedefinizden statik olarak erişilebilen ancak dinamik olarak nadiren kapsanan veya hiç kapsanmayan işlevleri bulmak için **erişilebilirlik/kapsama incelemesini** kullanın. Bu işlevler genellikle üç sorundan birine işaret eder.<sup>[[12]](#references)</sup>
 
-- Harness, target'a çok geç veya çok erken giriyordur.
-- Seed corpus'ta bütün bir özellik ailesi eksiktir.
-- Target için, aşırı büyük ve “her şeyi yapan” tek bir harness yerine gerçekten **ikinci bir harness** gerekiyordur.
+- Harness hedefe çok geç veya çok erken giriyor.
+- Başlangıç korpusunda bir özellik ailesinin tamamı eksik.
+- Hedefin, aşırı büyük ve “her şeyi yapan” tek bir harness yerine gerçekten **ikinci bir harness** 'e ihtiyacı var.
 
-OSS-Fuzz / ClusterFuzz tarzı iş akışları kullanıyorsanız Fuzz Introspector, statik erişilebilirliği çalışma zamanı kapsamıyla karşılaştırabilir ve zaman sınırlı bir çalıştırmadan veya herkese açık corpus'tan raporlar oluşturabilir.<sup>[[12]](#references)</sup>
+OSS-Fuzz / ClusterFuzz tarzı iş akışları kullanıyorsanız Fuzz Introspector, statik erişilebilirliği çalışma zamanı kapsamıyla karşılaştırabilir ve süre sınırlı bir çalıştırmadan veya herkese açık bir korpustan raporlar oluşturabilir.<sup>[[12]](#references)</sup>
 
 ```bash
 python3 infra/helper.py introspector libdwarf --seconds=30
 python3 infra/helper.py introspector libdwarf --public-corpora
 ```
 
-Raporu kullanarak, test edilmemiş bir parser yolu için yeni bir harness eklemeye, belirli bir özellik için corpus'u genişletmeye veya monolitik bir harness'i daha küçük giriş noktalarına bölmeye karar verin.
+Raporu kullanarak test edilmemiş bir ayrıştırıcı yolu için yeni bir harness eklemeye, belirli bir özellik için korpusu genişletmeye veya monolitik bir harness'i daha küçük giriş noktalarına bölmeye karar verin.
 
-## Graph-First Fuzz Target Selection And Mutation Triage
+## <span class="translation-source-anchor" id="graph-first-fuzz-target-selection-and-mutation-triage"></span>Önce Graf Yaklaşımıyla Fuzz Hedefi Seçimi ve Mutasyon Triyajı
 
-Elinizde **statik analiz bulguları**, **mutasyon testi sonuçları** ve **coverage raporları** varsa, bunları birbirinden bağımsız listeler olarak değerlendirmeyin. Önce bir **call graph** oluşturun; düğümleri **cyclomatic complexity**, **entrypoint/denetimsiz girdiye erişilebilirlik** ve harici bulgularla etiketleyin, ardından graph üzerinden sorular sorun.<sup>[[5]](#references)[[6]](#references)</sup>
+Elinizde zaten **statik analiz bulguları**, **mutasyon testi sağ kalanları** ve **kapsama raporları** varsa bunları birbirinden bağımsız listeler olarak triyaj etmeyin. Önce bir **çağrı grafiği** oluşturun, düğümlere **döngüsel karmaşıklık**, **giriş noktası/güvenilmeyen girdiye erişilebilirlik** ve harici bulgularla ilgili açıklamalar ekleyin, ardından grafikle ilgili sorular sorun.<sup>[[5]](#references)[[6]](#references)</sup>
 
-- Denetimsiz girdiden erişilebilen, karmaşıklığı yüksek fonksiyonlar hangileri?
-- Hangi mutasyon testinden sağ çıkanlar, parser/handler'lardan güvenlik açısından kritik koda giden yollar üzerinde bulunuyor?
-- Hangi fonksiyonlar mimari darboğazlar ve olağan dışı derecede yüksek **blast radius** değerine sahip?
+- Karmaşıklığı yüksek hangi işlevlere güvenilmeyen girdilerden erişilebilir?
+- Hangi mutasyon testi sağ kalanları, ayrıştırıcılardan/işleyicilerden güvenlik açısından kritik koda giden yollarda yer alıyor?
+- Hangi işlevler, alışılmadık derecede geniş **etki alanına** sahip mimari darboğazlardır?
 
-Bu yaklaşım genellikle "en düşük coverage" ölçütünden daha iyi fuzz target'lar ortaya çıkarır. **Yüksek karmaşıklığa** ve doğrulanmış **harici erişilebilirliğe** sahip bir parser/decoder, zayıf coverage'a sahip ancak saldırgan denetimindeki bir yoldan erişilemeyen yalıtılmış bir dahili yardımcı fonksiyondan daha iyi bir harness adayıdır.
+Bu yaklaşım genellikle tek başına "en düşük kapsama" ölçütünden daha iyi fuzz hedefleri ortaya çıkarır. **Yüksek karmaşıklığa** sahip ve **dışarıdan erişilebilirliği** doğrulanmış bir ayrıştırıcı/kod çözücü; kapsaması düşük olsa da saldırganın denetimindeki bir yoldan erişilemeyen, yalıtılmış bir dahili yardımcı işlevden daha güçlü bir harness adayıdır.
 
-### Pratik önceliklendirme iş akışı
+### <span class="translation-source-anchor" id="practical-triage-workflow"></span>Uygulamalı triyaj iş akışı
 
-1. Codebase'den bir **code graph** oluşturun ve fonksiyon başına karmaşıklık/dal metriklerini çıkarın.
-2. Saldırgan denetimindeki girdileri kabul eden **entrypoint**'leri belirleyin: request handler'lar, decoder'lar, importer'lar, protocol parser'ları, CLI/file reader'ları.
-3. Erişilebilir saldırı yüzeyini ölü/dahili koddan ayırmak için bu entrypoint'lerden aday fonksiyonlara giden **path query**'leri çalıştırın.
-4. Aşağıdaki özellikleri bir arada taşıyan düğümlere öncelik verin:
-   - yüksek **cyclomatic complexity**
-   - denetimsiz girdiden doğrulanmış **erişilebilirlik**
-   - yüksek **blast radius** veya çok sayıda bağımlı düğüm
-   - **SARIF** bulguları, audit notları veya mutasyon testi sonuçları gibi destekleyici kanıtlar
-5. Önce en yüksek puan alan düğümler için, özellikle hex/Base64/IP/message decoder'ları gibi **parser/codec**'ler için odaklı harness'ler yazın.
+1. Kod tabanından bir **kod grafiği** oluşturun ve her işlev için karmaşıklık/dallanma ölçümlerini çıkarın.
+2. Saldırganın denetimindeki girdileri kabul eden **giriş noktalarını** listeleyin: istek işleyicileri, kod çözücüler, içe aktarıcılar, protokol ayrıştırıcıları, CLI/dosya okuyucuları.
+3. Erişilebilir saldırı yüzeyini ölü/dahili koddan ayırmak için bu giriş noktalarından aday işlevlere yönelik **yol sorguları** çalıştırın.
+4. Şu özellikleri bir arada taşıyan düğümlere öncelik verin:
+   - yüksek **döngüsel karmaşıklık**
+   - **Güvenilmeyen girdilerden erişilebilirliğin** doğrulanmış olması
+   - geniş **etki alanı** veya çok sayıda alt bağımlı
+   - **SARIF** bulguları, denetim notları veya mutasyon testi sağ kalanları gibi destekleyici kanıtlar
+5. Özellikle hex/Base64/IP/ileti kod çözücüleri gibi **ayrıştırıcılar/kodlayıcılar** olmak üzere, en yüksek puanlı düğümler için önce odaklı harness'ler yazın.
 
-### Mutasyon testinden sağ çıkanlar: eşdeğer mi, eyleme geçirilebilir mi?
+### <span class="translation-source-anchor" id="mutation-survivors-equivalent-vs-actionable"></span>Mutasyon testi sağ kalanları: eşdeğer mi, işleme değer mi?
 
-Mutasyon testi genellikle gürültülü bir sağ kalanlar listesi üretir. Her sağ kalanı bir güvenlik açığı olarak değerlendirmeden önce graph'ı kullanarak şunları sorun:
+Mutasyon testi çoğu zaman gürültülü bir sağ kalanlar listesi üretir. Her sağ kalanı bir güvenlik açığı olarak değerlendirmeden önce, grafiği kullanarak şu soruları sorun:
 
-- Mutasyona uğratılan fonksiyona saldırgan denetimindeki bir entrypoint'ten erişilebiliyor mu?
-- Tüm çağrı yolları, mutasyona uğratılan kontrolden daha güçlü invariant'larla kısıtlanıyor mu?
-- Düğüm ölü kodda, yalnızca biçimlendirme yapan mantıkta mı, yoksa etkisi yüksek bir aritmetik/parser yolunda mı bulunuyor?
+- Mutasyona uğratılan işleve, saldırganın denetimindeki bir giriş noktasından erişilebiliyor mu?
+- Tüm çağrı yolları, mutasyona uğratılan denetimden daha güçlü değişmezlerle kısıtlanmış mı?
+- Düğüm ölü kodda, yalnızca biçimlendirme yapan bir mantıkta mı, yoksa etkisi yüksek bir aritmetik/ayrıştırma yolunda mı yer alıyor?
 
-Erişilemez veya yapısal olarak kısıtlanmış kalan sağ kalanlar genellikle **eşdeğer mutant**'lardır. **Erişilebilir** kalan ve **sınır koşullarına**, **overflow/carry yollarına** ya da güvenlik açısından kritik **aritmetik/parsing** işlemlerine dokunan sağ kalanlar şu çalışmalara dahil edilmelidir:
+Erişilemez kalan veya yapısal olarak kısıtlanmış sağ kalanlar genellikle **eşdeğer mutantlardır**. **erişilebilir** kalan ve **sınır koşullarına**, **taşma/elde yollarına** veya **güvenlik açısından kritik aritmetik/ayrıştırma işlemlerine** dokunan hayatta kalan girdiler şu kategorilere yükseltilmelidir:
 
-- yeni fuzz harness'leri
-- doğrudan property/invariant testleri
-- hedefli edge-case vektörleri
+- yeni fuzz test düzenekleri
+- doğrudan özellik/değişmez testleri
+- hedeflenmiş uç durum vektörleri
 
-### Harici bulguları graph üzerinde ilişkilendirin
+### <span class="translation-source-anchor" id="correlate-external-findings-onto-the-graph"></span>Harici bulguları graf üzerine eşleyin
 
-SAST pipeline'ınız **SARIF** dışa aktarıyorsa, bulguları **dosya + satır aralığı** üzerinden graph düğümlerine eşleyin ve etkinin kapsamını genişletmek için graph'ı kullanın.<sup>[[6]](#references)</sup>
+SAST işlem hattınız **SARIF** dışa aktarıyorsa, bulguları **dosya + satır aralığına** göre graf düğümlerine yansıtın ve etki alanını genişletmek için grafı kullanın.<sup>[[6]](#references)</sup>
 
-- işaretlenen fonksiyonun **blast radius** değerini hesaplayın
-- bulgunun herhangi bir entrypoint yolunda bulunup bulunmadığını kontrol edin
-- aynı darboğazda birleşen yakındaki bulguları kümelendirin
+- işaretlenen işlevin **etki alanını** hesaplayın
+- bulgunun bir giriş noktasından başlayan herhangi bir yol üzerinde olup olmadığını kontrol edin
+- aynı darboğaz noktasında birleşen yakındaki bulguları kümelendirin
 
-Bu yaklaşım, belirli bir fonksiyona fuzzing zamanı ayırıp ayırmamaya karar verirken yararlıdır: **erişilebilir**, **karmaşık** ve zaten **SAST bulguları** bulunan bir düğüm, saldırgan yolu olmayan yalnızca karmaşık bir düğümden genellikle daha iyi bir hedeftir.
+Bu yaklaşım, belirli bir işlev üzerinde fuzzing'e zaman ayırıp ayırmamaya karar verirken işe yarar: **erişilebilir**, **karmaşık** ve zaten **SAST bulguları** bulunan bir düğüm, saldırganın izleyebileceği bir yolu olmayan, yalnızca karmaşık bir düğümden genellikle daha iyi bir hedeftir.
 
 Trailmark ile örnek iş akışı.<sup>[[6]](#references)</sup>
 
@@ -391,47 +391,47 @@ engine.complexity_hotspots(10)
 engine.paths_between("handle_request", "parse_ipv6")
 ```
 
-Önemli metodoloji kesişimdir: **karmaşıklık x maruziyet x etki**. En yüksek beklenen güvenlik değerine sahip fuzz hedeflerini seçmek için grafiği kullanın; ardından harness'inizin hangi sınırları ve değişmezleri zorlaması gerektiğine karar vermek için mutasyondan sağ çıkan girdileri inceleyin.<sup>[[5]](#references)</sup>
+Önemli yöntem, kesişimdir: **karmaşıklık x maruziyet x etki**. Beklenen güvenlik değeri en yüksek fuzz hedeflerini seçmek için grafı kullanın; ardından düzeltme mutasyonlarından sağ çıkan girdilerle, test düzeneğinizin hangi sınırları ve değişmezleri zorlaması gerektiğini belirleyin.<sup>[[5]](#references)</sup>
 
-## Kriptografik anahtar kodlamalarında differential fuzzing
+## <span class="translation-source-anchor" id="differential-fuzzing-of-cryptographic-key-encodings"></span>Kriptografik anahtar kodlamalarında diferansiyel fuzzing
 
-Geçerli serileştirilmiş anahtarlardan veya standart test vektörlerinden başlayın. Import ve işlem yollarına ulaşmak için gerekli uzunluk ve yapıyı bozmadan kodlanmış alanları mutasyona uğratın, ardından aynı baytları birbirinden bağımsız implementasyonlara gönderin. Kabul durumlarını ve hataları karşılaştırın. Rastgeleleştirilmiş imzalar ve şifreli metinler için bayt bayt karşılaştırma değil, doğruluk oracle'ları gerekir: imzaları doğrulayın veya encapsulation/decapsulation gidiş dönüşündeki paylaşılan sırları karşılaştırın. Test vektörleri bilinen durumlar için uygunluğu gösterir; differential mutation ise bunların ötesindeki hatalı kodlamaları sınar.<sup>[[23]](#references)[[26]](#references)</sup>
+Geçerli serileştirilmiş anahtarlardan veya standart test vektörlerinden başlayın. İçe aktarma ve işlem yollarına ulaşmak için gereken uzunluğu ve yapıyı bozmadan kodlanmış alanlarda mutasyon yapın, ardından aynı baytları bağımsız uygulamalara gönderin. Kabulü ve hataları karşılaştırın. Rastgeleleştirilmiş imzalar ve şifreli metinler için bayt bayt karşılaştırma değil, doğruluk oracle'ları gerekir: imzaları doğrulayın veya kapsülleme/kapsül açma gidiş dönüşünden elde edilen paylaşılan sırları karşılaştırın. Test vektörleri bilinen durumlara uygunluğu ortaya koyar; diferansiyel mutasyon ise bunların ötesindeki hatalı kodlamaları araştırır.<sup>[[23]](#references)[[26]](#references)</sup>
 
 Bu anahtar biçimleri için biçime özgü oracle'lar kullanın:<sup>[[24]](#references)[[25]](#references)[[26]](#references)</sup>
 
-- **ML-DSA genişletilmiş imzalama anahtarları:** Anahtarın parse edilebilirliğini koruyarak paketlenmiş `s1` veya `s2` katsayılarını `[-η, η]` aralığının dışına çıkaracak şekilde değiştirin. Import veya imzalama işleminin bunu reddedip reddetmediğini ve ortaya çıkan imzalardan herhangi birinin doğrulanıp doğrulanmadığını kontrol edin. Yalnızca kabul farklılıkları standart ihlali sayılmaz; çünkü FIPS 204 ek özel anahtar kontrollerini zorunlu kılmaz. Bkz. [koşullu sızıntı mekanizması](../crypto/public-key/#malformed-ml-dsa-signing-keys-and-rejection-sampling-leakage).
-- **ML-KEM anahtar çiftleri:** Encapsulation anahtarı ve decapsulation girdisi için gereken kontrolleri, içe aktarılan bir çift üzerindeki isteğe bağlı çift tutarlılığı kontrolünden (PCT) ayırın. Açık anahtarıyla encapsulate edin, özel anahtarıyla decapsulate edin ve paylaşılan sırları karşılaştırın; uyuşmazlık, tek tek anahtarlar girdi kontrollerinden geçse bile şifreli iletişimi bozabilir. API'nin girdileri işlem sırasında mı yoksa ayrı bir çağrıyla mı doğruladığını kontrol edin; libcrux `validate_public_key(pk)` ve `validate_private_key(sk, ct)` işlevlerini sunar, ancak bunlar PCT'nin yerini almaz.
-- **XMSS/XMSSMT ham anahtarları:** Yalnızca bellekteki anahtarlarla yapılan işlemleri değil, parametre kümeleri arasında serileştirilmiş **imzalama ve doğrulama** anahtarlarının gidiş dönüşünü de sınayın. XMSS ve XMSSMT'nin dört baytlık OID ad alanları ayrıdır; bu nedenle önce XMSS'yi deneyen, yalnızca OID'ye bakan bir parser, çakışan bir XMSSMT anahtarını yanlış sınıflandırıp içe aktarmayı reddedebilir. Bildirilen RustCrypto parser sorunu, imza sahteciliğini değil, birlikte çalışabilirlik/kullanılabilirlik hatasını örnekler.
+- **ML-DSA genişletilmiş imzalama anahtarları:** anahtarın ayrıştırılabilir kalmasını sağlarken paketlenmiş `s1` veya `s2` katsayılarını `[-η, η]` aralığının dışına çıkarın. İçe aktarma veya imzalama işleminin anahtarı reddedip reddetmediğini ve ortaya çıkan imzaların doğrulanıp doğrulanmadığını kontrol edin. Yalnızca kabul farklılıkları standart ihlali sayılmaz; çünkü FIPS 204 ek özel anahtar kontrolleri zorunlu kılmaz. [Koşullu sızıntı mekanizmasına](../crypto/public-key/#malformed-ml-dsa-signing-keys-and-rejection-sampling-leakage) bakın.
+- **ML-KEM anahtar çiftleri:** zorunlu kapsülleme anahtarı ve kapsül açma girdisi kontrollerini, içe aktarılan bir çift üzerindeki isteğe bağlı çift tutarlılığı kontrolünden (PCT) ayırın. Açık anahtarıyla kapsülleme, özel anahtarıyla kapsül açma işlemi yapın ve paylaşılan sırları karşılaştırın; anahtarların her biri girdi kontrollerini geçse bile uyuşmazlık şifreli iletişimi bozabilir. API'nin girdileri işlem sırasında mı yoksa ayrı bir çağrıyla mı doğruladığını kontrol edin; libcrux, `validate_public_key(pk)` ve `validate_private_key(sk, ct)` işlevlerini sunar; bunlar PCT'nin yerini tutmaz.
+- **XMSS/XMSSMT ham anahtarları:** yalnızca bellekteki anahtarlarla yapılan işlemleri değil, parametre kümeleri genelinde serileştirilmiş **imzalama ve doğrulama** anahtarı gidiş-dönüşlerini de test edin. XMSS ve XMSSMT'nin ayrı dört baytlık OID ad alanları vardır; bu nedenle önce XMSS'yi deneyen yalnızca OID'ye dayalı bir ayrıştırıcı, çakışan bir XMSSMT anahtarını yanlış sınıflandırıp içe aktarmayı reddedebilir. Bildirilen RustCrypto ayrıştırıcısı, imza sahteciliğini değil, birlikte çalışabilirlik/kullanılabilirlik hatasını ortaya koyuyor.
 
-## gosentry ile Go Fuzzing: Daha Güçlü Motor, Tipli Girdiler ve Differential Checks
+## <span class="translation-source-anchor" id="go-fuzzing-with-gosentry-stronger-engine-typed-inputs-and-differential-checks"></span>gosentry ile Go fuzzing: daha güçlü motor, türlenmiş girdiler ve diferansiyel denetimler
 
-Bir Go hedefinde yerel `testing.F` harness'i zaten varsa, pratik bir yükseltme yolu aynı harness'i [gosentry](https://github.com/trailofbits/gosentry) ile çalıştırmaktır. gosentry, `go test -fuzz` desteğini koruyan ancak arka ucu **LibAFL** ile değiştiren, çatallanmış bir Go toolchain'dir.<sup>[[7]](#references)[[8]](#references)</sup>
+Bir Go hedefinde zaten yerel bir `testing.F` test düzeneği varsa, aynı düzeneği [gosentry](https://github.com/trailofbits/gosentry) ile çalıştırmak pratik bir yükseltme yoludur. gosentry, `go test -fuzz` özelliğini koruyan, ancak arka ucu **LibAFL** ile değiştiren çatallanmış bir Go araç zinciridir.<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```bash
 ./bin/go test -fuzz=FuzzHarness --focus-on-new-code=false --catch-races=true --catch-leaks=true
 ```
 
-Bu, native Go fuzzer **zor karşılaştırmalarda**, **tipli girdilerde** veya **ayrıştırıcı ağırlıklı biçimlerde** takıldığında kullanışlıdır. Metodoloji aynı kalır:
+Bu, yerel Go fuzz aracı **zor karşılaştırmalarda**, **türlenmiş girdilerde** veya **ayrıştırıcı ağırlıklı biçimlerde** takılıp kaldığında işe yarar. Yöntem aynı kalır:
 
-- Seed'ler için `f.Add(...)`, callback için `f.Fuzz(...)` kullanmaya devam edin.
-- Aynı harness'i yeniden kullanın, ancak stock toolchain yerine gosentry'nin `go` binary'siyle çalıştırın.
-- Ortaya çıkan campaign'i normal bir coverage-guided çalışma olarak ele alın; ancak LibAFL scheduling/mutation ve daha iyi çevresel detector'lar kullanın.
+- Tohumlar için `f.Add(...)`, geri çağırım için de `f.Fuzz(...)` kullanmaya devam edin.
+- Aynı test düzeneğini kullanın, ancak stok araç zinciri yerine gosentry'nin `go` ikilisiyle çalıştırın.
+- Ortaya çıkan kampanyayı normal, kapsama güdümlü bir çalışma olarak ele alın; ancak LibAFL'ın zamanlamasını/mutasyonunu ve daha iyi çevresel algılayıcıları kullanın.
 
-### Sessiz hataları fuzzing bulgularına dönüştürün
+### <span class="translation-source-anchor" id="turn-silent-failures-into-fuzz-findings"></span>Sessiz hataları fuzz bulgularına dönüştürün
 
-Go değerlendirmelerinde sık karşılaşılan bir sorun, tehlikeli davranışların çoğu zaman varsayılan olarak **crash** oluşturmamasıdır. gosentry ile çeşitli “kötü ama sessiz” durumları bulguya dönüştürebilirsiniz.<sup>[[7]](#references)[[8]](#references)</sup>
+Go güvenlik değerlendirmelerinde yinelenen bir sorun, tehlikeli davranışların varsayılan olarak çoğu zaman **çökmemesidir** . gosentry ile çeşitli “kötü ama sessiz” durumları bulguya dönüştürebilirsiniz.<sup>[[7]](#references)[[8]](#references)</sup>
 
-- `--panic-on=pkg.Func,...` seçili logging/error yollarını crash gibi davranacak şekilde ayarlar (aksi durumda yalnızca log yazıp devam eden `log.Fatal` tarzı kod yolları için kullanışlıdır).
-- `--catch-races=true` yeni keşfedilen queue entry'lerini Go race detector ile yeniden çalıştırır.
-- `--catch-leaks=true` yeni queue entry'lerini `goleak` ile yeniden çalıştırır ve goroutine leak'lerinde durur.
-- LibAFL hang işleme özelliği, **sonsuz döngüleri / çok yavaş girdileri** timeout olarak kaybolmalarına izin vermek yerine fuzzing bulgusu olarak tutar.
-- Varsayılan olarak yerleşik aritmetik taşma kontrolleri ve go-panikint tarzı enstrümantasyon aracılığıyla isteğe bağlı truncation kontrolleri.
+- Seçili günlükleme/hata yollarının çökme gibi davranmasını sağlamak için `--panic-on=pkg.Func,...` kullanın (aksi hâlde yalnızca günlüğe yazıp devam eden `log.Fatal` tarzı kod yolları için yararlıdır).
+- Yeni keşfedilen kuyruk girdilerini Go yarış algılayıcısıyla yeniden çalıştırmak için `--catch-races=true` kullanın.
+- Yeni kuyruk girdilerini `goleak` ile yeniden çalıştırmak ve goroutine sızıntılarında durmak için `--catch-leaks=true` kullanın.
+- Zaman aşımı olarak kaybolmalarına izin vermek yerine **sonsuz döngüleri / çok yavaş girdileri** fuzz bulguları olarak ele almak için LibAFL'ın takılma yönetimini kullanın.
+- Varsayılan olarak yerleşik aritmetik taşma denetimleri; ayrıca go-panikint tarzı enstrümantasyonla isteğe bağlı kesilme denetimleri.
 
-Bu, güvenlik etkisinin bellek bozulmasından ziyade **panic oluşturmayan bir ayrıştırıcı hatası**, **eşzamanlılık hatası** veya yalnızca **DoS'a yol açan bir takılma** olduğu hedefler için özellikle değerlidir.
+Bu, güvenlik etkisinin bellek bozulmasından ziyade **panik oluşturmayan bir ayrıştırıcı hatası**, **eşzamanlılık hatası** veya yalnızca **DoS'a yol açan bir takılma** olduğu hedefler için özellikle değerlidir.
 
-### Tipli Go API'leri için struct-aware fuzzing
+### <span class="translation-source-anchor" id="struct-aware-fuzzing-for-typed-go-apis"></span>Türlenmiş Go API'leri için yapı farkındalıklı fuzzing
 
-Native Go fuzzing temel olarak `[]byte`, `string` ve sayılar gibi scalar'ları bekler. Test edilen kod tipli nesneler kullanıyorsa gosentry, alttaki byte'ları mutasyona uğratırken **bileşik değerleri** (struct'lar, slice'lar, array'ler, pointer'lar) doğrudan fuzz edebilir.<sup>[[7]](#references)[[8]](#references)</sup>
+Yerel Go fuzzing'i çoğunlukla `[]byte`, `string` ve sayılar gibi skaler türleri bekler. Test edilen kod türlenmiş nesneler tüketiyorsa, gosentry temel baytları değiştirmeye devam ederken doğrudan **bileşik değerleri** (yapılar, dilimler, diziler, işaretçiler) fuzz edebilir.<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```go
 type Input struct {
@@ -448,26 +448,26 @@ func FuzzStructInput(f *testing.F) {
 }
 ```
 
-Bunu yalnızca fuzzing için sahte bir wire formatı oluştururken kullanmak, mantık hatalarını yalnızca harness'te bulunan ayrıştırma kodunun arkasında gizler. Differential veya grammar-based kampanyalar için harness girdisini tek bir `[]byte` veya `string` olarak tutun ve bunun yerine callback içinde ayrıştırın.
+Fuzzing için sahte bir tel biçimi oluşturmanın mantık hatalarını yalnızca test düzeneğine özgü ayrıştırma kodunun arkasında gizleyeceği durumlarda bunu kullanın. Diferansiyel veya dilbilgisi tabanlı kampanyalarda, test düzeneği girdisini tek bir `[]byte` ya da `string` olarak tutun ve bunun yerine geri çağırım içinde ayrıştırın.
 
-### Parser'lar ve protokol girdileri için grammar-based fuzzing
+### <span class="translation-source-anchor" id="grammar-based-fuzzing-for-parsers-and-protocol-inputs"></span>Ayrıştırıcılar ve protokol girdileri için dilbilgisi tabanlı fuzzing
 
-Parser'lar, formatlar ve girdi dilleri için gosentry, LibAFL üzerinde **Nautilus grammar fuzzing** çalıştırabilir. Grammar, üretim kurallarından oluşan bir JSON dizisidir ve harness genellikle tek bir `[]byte` veya `string` argümanı almalıdır.<sup>[[7]](#references)[[8]](#references)</sup>
+Ayrıştırıcılar, biçimler ve girdi dilleri için gosentry, LibAFL üzerinde **Nautilus dilbilgisi fuzzing'i** çalıştırabilir. Dilbilgisi, üretim kurallarından oluşan bir JSON dizisidir ve test düzeneği genellikle tek bir `[]byte` veya `string` bağımsız değişkeni almalıdır.<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```bash
 ./bin/go test -fuzz=FuzzGrammarJSON --use-grammar --grammar=./testdata/JSON.json --focus-on-new-code=false
 ```
 
-Metodoloji notları:
+Yöntem notları:
 
-- Byte-level mutations çoğunlukla erken sözdizimi denetimlerinde başarısız oluyorsa grammar mode kullanın.
-- Grammar'ı, dilin/protokolün tamamını modellemek yerine **güvenlikle ilgili alt kümesine** odaklı tutun.
+- Bayt düzeyindeki mutasyonlar çoğunlukla erken sözdizimi denetimlerinde eleniyorsa dilbilgisi kipini kullanın.
+- Dilbilgisini, belirtimin tamamını modellemek yerine dilin/protokolün **güvenlikle ilgili alt kümesine** odaklayın.
 - Tamsayı, uzunluk ve durum makinesi sınırlarını zorlamak için terminallerde/terminal olmayanlarda büyük sınır değerleri kullanın.
-- Grammar mode girdileri grammar'a uygun tutar, ancak hedef yine de **byte/string** alır; bu nedenle ayrıştırma ve semantik denetimler harness edilen kod içinde kalır.
+- Dilbilgisi modu girdileri dilbilgisine uygun tutar; ancak hedef yine de **baytları/dizeleri** alır, dolayısıyla ayrıştırma ve anlamsal denetimler hâlâ denetim altındaki kodda gerçekleşir.
 
-### Differential fuzzing: yalnızca çökmeleri değil, implementasyonları karşılaştırın
+### <span class="translation-source-anchor" id="differential-fuzzing-compare-implementations-not-just-crashes"></span>Diferansiyel fuzzing: yalnızca çökmeleri değil, uygulamaları karşılaştırın
 
-Go ekosistemlerinde etkili bir yöntem, **grammar-based differential fuzzing** kullanmaktır: geçerli yapılandırılmış girdiler üretip bunları iki parser'a, istemciye veya durum geçişi motoruna göndermek.<sup>[[7]](#references)[[8]](#references)</sup>
+Go ekosistemleri için güçlü bir yöntem, **dilbilgisi tabanlı diferansiyel fuzzing** uygulamaktır: yapılandırılmış, geçerli girdiler üretin ve bunları iki ayrıştırıcıya, istemciye veya durum geçişi motoruna verin.<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```go
 f.Fuzz(func(t *testing.T, data []byte) {
@@ -481,59 +481,59 @@ f.Fuzz(func(t *testing.T, data []byte) {
 })
 ```
 
-Bunları bulgu olarak değerlendirin:
+Aşağıdakileri bulgu olarak değerlendirin:
 
-- bir uygulama panic verirken diğeri girdiyi düzgün şekilde reddediyor
-- kabul edilen/reddedilen girdiler uyuşmuyor
-- ayrıştırma ağaçları veya çözümlenen nesneler farklı
-- durum geçişleri, nonce'lar, bakiyeler veya durum kökleri farklılaşıyor
+- bir uygulama paniğe yol açarken diğeri düzgün biçimde reddediyor
+- girdinin kabul edilmesi/reddedilmesi konusunda uyumsuzluklar
+- farklı ayrıştırma ağaçları veya çözümlenmiş nesneler
+- durum geçişlerinde, nonce değerlerinde, bakiyelerde veya durum köklerinde farklılıklar
 
-Bu, saf crash fuzzing'in çoğunlukla gözden kaçırdığı **consensus uyuşmazlıklarını**, **parser belirsizliğini** ve **spec ile uygulama arasındaki sapmaları** bulmanın pratik bir yoludur.
+Bu yöntem, yalnızca çökme arayan fuzzing'in çoğu zaman gözden kaçırdığı **mutabakat uyumsuzluklarını**, **ayrıştırıcı belirsizliklerini** ve **belirtim ile uygulama arasındaki sapmaları** bulmanın pratik bir yoludur.
 
 {{#ref}}
 proof-assistant-formal-verification-security.md
 {{#endref}}
 
-### Kapsam raporlaması için campaign corpus'u yeniden kullanın
+### <span class="translation-source-anchor" id="reuse-the-campaign-corpus-for-coverage-reporting"></span>Kapsam raporlaması için kampanya derlemini yeniden kullanın
 
-Bir campaign'den sonra, ayrı bir corpus'u manuel olarak dışa aktarmadan Go kapsam raporu oluşturmak için kaydedilmiş kuyruk corpus'unu yeniden oynatın.<sup>[[7]](#references)[[8]](#references)</sup>
+Bir kampanyadan sonra, ayrı bir derlemi elle dışa aktarmadan Go kapsam raporu oluşturmak için kaydedilmiş kuyruk derlemini yeniden oynatın.<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```bash
 ./bin/go test -fuzz=FuzzHarness --generate-coverage .
 ```
 
-Aynı package içinden ve aynı `-fuzz` hedefiyle komutu çalıştırın; böylece gosentry doğru önbelleğe alınmış campaign state'i çözümler.
+gosentry'nin doğru önbelleğe alınmış kampanya durumunu bulabilmesi için komutu **aynı paketten** ve **aynı `-fuzz` hedefiyle** çalıştırın.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Mutasyonel grammar fuzzing](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
+- [1] [Mutasyonlu dilbilgisi fuzzing'i](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)
-- [3] [AFL++ Fuzzing Derinlemesine](https://aflplus.plus/docs/fuzzing_in_depth/)
-- [4] [Beş Yıl Sonra AFLNet: Coverage-Guided Protocol Fuzzing Üzerine](https://arxiv.org/abs/2412.20324)
-- [5] [Trailmark kodu graflara dönüştürüyor](https://blog.trailofbits.com/2026/04/23/trailmark-turns-code-into-graphs/)
+- [3] [AFL++ ile Derinlemesine Fuzzing](https://aflplus.plus/docs/fuzzing_in_depth/)
+- [4] [AFLNet'ten Beş Yıl Sonra: Kapsama Güdümlü Protokol Fuzzing'i](https://arxiv.org/abs/2412.20324)
+- [5] [Trailmark kodu grafiklere dönüştürüyor](https://blog.trailofbits.com/2026/04/23/trailmark-turns-code-into-graphs/)
 - [6] [trailofbits/trailmark](https://github.com/trailofbits/trailmark)
-- [7] [Go fuzzing araç takımının yarısından yoksundu. Düzeltmek için toolchain'i fork ettik.](https://blog.trailofbits.com/2026/05/12/go-fuzzing-was-missing-half-the-toolkit.-we-forked-the-toolchain-to-fix-it./)
+- [7] [Go fuzzing araç setinin yarısından yoksundu. Bunu düzeltmek için araç zincirini çatalladık.](https://blog.trailofbits.com/2026/05/12/go-fuzzing-was-missing-half-the-toolkit.-we-forked-the-toolchain-to-fix-it./)
 - [8] [trailofbits/gosentry](https://github.com/trailofbits/gosentry)
-- [9] [SNPSFuzzer: Snapshot'lar Kullanarak Stateful Network Protocols için Hızlı Bir Greybox Fuzzer](https://arxiv.org/abs/2202.03643)
-- [10] [Grammar Yoksa Sorun Değil: System-Call Tanımları Olmadan Linux Kernel Fuzzing'e Doğru](https://seclab.bu.edu/papers/FuzzNG-ndss2023.pdf)
-- [11] [Snappy: Uyarlanabilir ve Değiştirilebilir Snapshot'larla Verimli Fuzzing](https://project-theseus.nl/publication/2022/snappy/)
+- [9] [SNPSFuzzer: Anlık Görüntülerle Durum Bilgili Ağ Protokolleri için Hızlı Bir Greybox Fuzzer](https://arxiv.org/abs/2202.03643)
+- [10] [Dilbilgisi Yok, Sorun Yok: Sistem Çağrısı Tanımları Olmadan Linux Çekirdeğini Fuzzing'e Doğru](https://seclab.bu.edu/papers/FuzzNG-ndss2023.pdf)
+- [11] [Snappy: Uyarlanabilir ve Değiştirilebilir Anlık Görüntülerle Verimli Fuzzing](https://project-theseus.nl/publication/2022/snappy/)
 - [12] [Fuzz Introspector](https://google.github.io/oss-fuzz/advanced-topics/fuzz-introspector/)
-- [13] [AFL++ LLVM instrumentation: path ve caller coverage](https://github.com/AFLplusplus/AFLplusplus/blob/stable/instrumentation/README.llvm.md)
-- [14] [Öngörülü Context-sensitive Fuzzing](https://www.ndss-symposium.org/ndss-paper/predictive-context-sensitive-fuzzing/)
-- [15] [Android Offensive Security Blog - Binder Fuzzing](https://androidoffsec.withgoogle.com/posts/binder-fuzzing/)
-- [16] [LKL Android Binder fuzzer - build ve regression-seed belgeleri](https://github.com/lkl/linux/blob/master/tools/lkl/fuzzers/binder/README.md)
-- [17] [MAccConc: Kontrollü Memory-Access Interleavings ile Linux Kernel Race Condition'larını İncelemek](https://projectzero.google/2026/09/maccconc-race-condition.html)
+- [13] [AFL++ LLVM enstrümantasyonu: yol ve çağıran kapsamı](https://github.com/AFLplusplus/AFLplusplus/blob/stable/instrumentation/README.llvm.md)
+- [14] [Öngörülü Bağlama Duyarlı Fuzzing](https://www.ndss-symposium.org/ndss-paper/predictive-context-sensitive-fuzzing/)
+- [15] [Android Ofansif Güvenlik Blogu - Binder Fuzz Testi](https://androidoffsec.withgoogle.com/posts/binder-fuzzing/)
+- [16] [LKL Android Binder fuzzer'ı - derleme ve regresyon tohumu belgeleri](https://github.com/lkl/linux/blob/master/tools/lkl/fuzzers/binder/README.md)
+- [17] [MAccConc: Kontrollü Bellek Erişimi Araya Girişimleriyle Linux Çekirdeği Yarış Koşullarını İnceleme](https://projectzero.google/2026/09/maccconc-race-condition.html)
 - [18] [googleprojectzero/MAccConc](https://github.com/googleprojectzero/MAccConc)
-- [19] [KCOV: fuzzing için code coverage](https://docs.kernel.org/dev-tools/kcov.html)
+- [19] [KCOV: fuzzing için kod kapsamı](https://docs.kernel.org/dev-tools/kcov.html)
 - [20] [CFITSIO Genişletilmiş Dosya Adı Sözdizimi](https://heasarc.gsfc.nasa.gov/docs/software/fitsio/filters.html)
-- [21] [Doyensec Danışma Bülteni: CFITSIO Q4 2025](https://www.doyensec.com/resources/Doyensec_Advisory_CFITSIO_Q42025.pdf)
-- [22] [CFITSIO Genişletilmiş Dosya Adı Sözdiziminin Fuzzing'i: 16 Memory-Safety Vulnerability ve Codex Destekli Triyaj](https://blog.doyensec.com/2026/04/20/cfitsio-fuzzing.html)
-- [23] [Kriptografi için Differential Fuzzing](https://blog.quarkslab.com/differential-fuzzing-for-cryptography.html)
-- [24] [NIST FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard](https://doi.org/10.6028/NIST.FIPS.203)
-- [25] [XMSSMT OID ayrıştırma hatası - RustCrypto issue #1442](https://github.com/RustCrypto/signatures/issues/1442)
-- [26] [Post-Quantum Cryptography Uygulamalarının Durumu](http://blog.quarkslab.com/state-of-post-quantum-cryptography-implementations.html)
-- [27] [Snapshot Alma Yöntemiyle CVE-2026-9539'a Ulaşmak](http://blog.quarkslab.com/snapshotting-our-way-to-cve-2026-9539.html)
+- [21] [Doyensec Güvenlik Duyurusu: CFITSIO 2025'in 4. Çeyreği](https://www.doyensec.com/resources/Doyensec_Advisory_CFITSIO_Q42025.pdf)
+- [22] [CFITSIO Genişletilmiş Dosya Adı Sözdiziminin Fuzzing'i: 16 Bellek Güvenliği Açığı ve Codex Destekli Triage](https://blog.doyensec.com/2026/04/20/cfitsio-fuzzing.html)
+- [23] [Kriptografi için diferansiyel fuzzing](https://blog.quarkslab.com/differential-fuzzing-for-cryptography.html)
+- [24] [NIST FIPS 203: Modül Kafesine Dayalı Anahtar Kapsülleme Mekanizması Standardı](https://doi.org/10.6028/NIST.FIPS.203)
+- [25] [XMSSMT OID ayrıştırma hatası - RustCrypto sorunu #1442](https://github.com/RustCrypto/signatures/issues/1442)
+- [26] [Kuantum Sonrası Kriptografi Uygulamalarının Durumu](http://blog.quarkslab.com/state-of-post-quantum-cryptography-implementations.html)
+- [27] [CVE-2026-9539'a Anlık Görüntüleme Yoluyla Ulaşmak](http://blog.quarkslab.com/snapshotting-our-way-to-cve-2026-9539.html)
 - [28] [Quarkslab slirp_snapshots_stateful](https://github.com/quarkslab/slirp_snapshots_stateful)
-- [29] [Project Zero - Fuzzer'lar ve AI: JavaScript Engine'lerinde Fuzzilli ve BigSleep Karşılaştırması](https://projectzero.google/2026/10/fuzzing-v-AI.html)
+- [29] [Project Zero - Fuzzer'lar ve Yapay Zekâ: JavaScript Motorlarında Fuzzilli ve BigSleep Karşılaştırması](https://projectzero.google/2026/10/fuzzing-v-AI.html)
 
 {{#include ../banners/hacktricks-training.md}}

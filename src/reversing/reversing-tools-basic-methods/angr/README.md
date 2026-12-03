@@ -2,9 +2,9 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-Bu kopya kağıdının bir bölümü [angr belgelerine](https://docs.angr.io/_/downloads/en/stable/pdf/) dayanmaktadır.<sup>[[1]](#references)</sup>
+Bu kopya kâğıdının bir bölümü [angr belgelerine](https://docs.angr.io/_/downloads/en/stable/pdf/) dayanır.<sup>[[1]](#references)</sup>
 
-## Kurulum
+## <span class="translation-source-anchor" id="installation"></span>Kurulum
 
 ```bash
 sudo apt-get install python3-dev libffi-dev build-essential
@@ -14,7 +14,7 @@ source ang/bin/activate
 pip install angr
 ```
 
-## Temel Eylemler
+## <span class="translation-source-anchor" id="basic-actions"></span>Temel Eylemler
 
 ```python
 import angr
@@ -34,9 +34,9 @@ proj.filename #Get filename "/bin/true"
 angr.Project('examples/fauxware/fauxware', main_opts={'backend': 'blob', 'arch': 'i386'}, lib_opts={'libc.so.6': {'backend': 'elf'}})
 ```
 
-## Yüklenen ve Ana nesne bilgileri
+## <span class="translation-source-anchor" id="loaded-and-main-object-information"></span>Yüklenen ve Ana Nesne Bilgileri
 
-### Yüklenen Veriler
+### <span class="translation-source-anchor" id="loaded-data"></span>Yüklenen Veriler
 
 ```python
 #LOADED DATA
@@ -61,7 +61,7 @@ proj.loader.all_pe_objects #Get all binaries loaded (Windows)
 proj.loader.find_object_containing(0x400000)#Get object loaded in an address "<ELF Object fauxware, maps [0x400000:0x60105f]>"
 ```
 
-### Ana Nesne
+### <span class="translation-source-anchor" id="main-object"></span>Ana Nesne
 
 ```python
 #Main Object (main binary loaded)
@@ -77,7 +77,7 @@ obj.plt['strcmp'] #Get plt address of a funcion (0x400550)
 obj.reverse_plt[0x400550] #Get function from plt address ('strcmp')
 ```
 
-### Semboller ve Relokasyonlar
+### <span class="translation-source-anchor" id="symbols-and-relocations"></span>Semboller ve Yer Değiştirmeler
 
 ```python
 strcmp = proj.loader.find_symbol('strcmp') #<Symbol "strcmp" in libc.so.6 at 0x1089cd0>
@@ -96,7 +96,7 @@ main_strcmp.is_import #True
 main_strcmp.resolvedby #<Symbol "strcmp" in libc.so.6 at 0x1089cd0>
 ```
 
-### Bloklar
+### <span class="translation-source-anchor" id="blocks"></span>Bloklar
 
 ```python
 #Blocks
@@ -106,9 +106,9 @@ block.instructions #"0xb" Get number of instructions
 block.instruction_addrs #Get instructions addresses "[0x401670, 0x401672, 0x401675, 0x401676, 0x401679, 0x40167d, 0x40167e, 0x40167f, 0x401686, 0x40168d, 0x401694]"
 ```
 
-## Dinamik Analiz
+## <span class="translation-source-anchor" id="dynamic-analysis"></span>Dinamik Analiz
 
-### Simulation Manager, Durumlar
+### <span class="translation-source-anchor" id="simulation-manager-states"></span>Simülasyon Yöneticisi, Durumlar
 
 ```python
 #Live States
@@ -133,13 +133,13 @@ simgr.step() #Execute one step
 simgr.active[0].regs.rip #Get RIP from the last state
 ```
 
-### Fonksiyonları çağırma
+### <span class="translation-source-anchor" id="calling-functions"></span>Fonksiyonları çağırma
 
-- `entry_state` ve `full_init_state` içine `args` aracılığıyla bir argüman listesi, `env` aracılığıyla da bir ortam değişkenleri sözlüğü geçirebilirsiniz. Bu yapılardaki değerler string veya bitvector olabilir ve simüle edilen yürütmeye ait argümanlar ve ortam olarak duruma serileştirilir. Varsayılan `args` boş bir listedir; bu nedenle analiz ettiğiniz program en azından bir `argv[0]` bekliyorsa bunu mutlaka sağlamalısınız!
-- `argc` değerinin sembolik olmasını istiyorsanız `entry_state` ve `full_init_state` kurucularına `argc` olarak sembolik bir bitvector geçirebilirsiniz. Ancak bunu yaparsanız, `argc` değerinizin `args` içine geçirdiğiniz argüman sayısından büyük olamayacağına dair ortaya çıkan duruma bir kısıtlama da eklemelisiniz.
-- Call state'i kullanmak için `.call_state(addr, arg1, arg2, ...)` biçiminde çağırmalısınız. Burada `addr`, çağırmak istediğiniz fonksiyonun adresi; `argN` ise bu fonksiyona aktarılan N'inci argümandır. Argüman python integer, string, array veya bitvector olabilir. Bellek ayırıp bir nesneye işaretçi geçirmek istiyorsanız, nesneyi bir PointerWrapper içine sarmalamanız gerekir; örneğin: `angr.PointerWrapper("point to me!")`. Bu API'nin sonuçları biraz öngörülemez olabilir, ancak üzerinde çalışıyoruz.
+- `args` üzerinden bir argüman listesi, `env` üzerinden de bir ortam değişkenleri sözlüğü `entry_state` ve `full_init_state` içine aktarabilirsiniz. Bu yapılardaki değerler dizeler veya bit vektörleri olabilir ve benzetimli yürütmenin argümanları ve ortamı olarak duruma serileştirilir. Varsayılan `args` boş bir listedir; bu nedenle analiz ettiğiniz program en az bir `argv[0]` bekliyorsa bunu her zaman sağlamalısınız.!
+- `argc` değerinin sembolik olmasını istiyorsanız, `argc` ve `entry_state` oluşturucularına `full_init_state` olarak sembolik bir bit vektörü aktarabilirsiniz. Ancak dikkatli olun: bunu yaparsanız, argc değerinizin `args` üzerinden aktardığınız argüman sayısından büyük olamayacağını belirten bir kısıtlamayı da ortaya çıkan duruma eklemelisiniz.
+- Çağrı durumunu kullanmak için `.call_state(addr, arg1, arg2, ...)` biçiminde çağırmalısınız. Burada `addr`, çağırmak istediğiniz fonksiyonun adresi; `argN` ise bu fonksiyona verilen N'inci argümandır ve bir Python tamsayısı, dizesi, dizisi ya da bit vektörü olabilir. Bellek ayırıp bir nesneye işaretçi aktarmak istiyorsanız, nesneyi bir PointerWrapper içine sarmalısınız; örneğin `angr.PointerWrapper("point to me!")`. Bu API'nin sonuçları biraz öngörülemez olabilir, ancak üzerinde çalışıyoruz.
 
-### BitVectors
+### <span class="translation-source-anchor" id="bitvectors"></span>Bit Vektörleri
 
 ```python
 #BitVectors
@@ -150,7 +150,7 @@ bv.zero_extend(30) #Will add 30 zeros on the left of the bitvector
 bv.sign_extend(30) #Will add 30 zeros or ones on the left of the BV extending the sign
 ```
 
-### Sembolik Bit Vektörleri ve Kısıtlar
+### <span class="translation-source-anchor" id="symbolic-bitvectors--constraints"></span>Sembolik Bit Vektörleri ve Kısıtlamalar
 
 ```python
 x = state.solver.BVS("x", 64) #Symbolic variable BV of length 64
@@ -186,7 +186,7 @@ solver.min(expression) #minimum possible solution to the given expression.
 solver.max(expression) #maximum possible solution to the given expression.
 ```
 
-### Hooking
+### <span class="translation-source-anchor" id="hooking"></span>Kancalama
 
 ```python
 >>> stub_func = angr.SIM_PROCEDURES['stubs']['ReturnUnconstrained'] # this is a CLASS
@@ -206,11 +206,11 @@ True
 True
 ```
 
-Ayrıca, ilk argüman olarak bir sembolün adını vererek sembolün bulunduğu adresi hook etmek için `proj.hook_symbol(name, hook)` kullanabilirsiniz<sup>[[1]](#references)</sup>
+Ayrıca, sembolün adını ilk argüman olarak vererek, sembolün bulunduğu adresi yakalamak için `proj.hook_symbol(name, hook)` kullanabilirsiniz.<sup>[[1]](#references)</sup>
 
-## Örnekler
+## <span class="translation-source-anchor" id="examples"></span>Örnekler
 
-Pratik path finding, girdi modelleme, function hook'ları ve girdi tarafından kontrol edilen instruction pointer'ları denetleme için [angr örneklerine](angr-examples.md) bakın.
+Pratik yol bulma, girdi modelleme, işlev kancaları ve girdi denetimli komut işaretçilerini kontrol etme hakkında bilgi için [angr örneklerine](angr-examples.md) bakın.
 
 
 

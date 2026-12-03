@@ -1,51 +1,51 @@
-# Mobil Kimlik Avı ve Kötü Amaçlı Uygulama Dağıtımı (Android ve iOS)
+# <span class="translation-source-anchor" id="mobile-phishing--malicious-app-distribution-android--ios"></span>Mobil Kimlik Avı ve Kötü Amaçlı Uygulama Dağıtımı (Android ve iOS)
 
 {{#include ../../banners/hacktricks-training.md}}
 
 > [!INFO]
-> Bu sayfa, tehdit aktörlerinin kimlik avı (SEO, sosyal mühendislik, sahte mağazalar, arkadaşlık uygulamaları vb.) yoluyla **kötü amaçlı Android APK'larını** ve **iOS mobil yapılandırma profillerini** dağıtmak için kullandığı teknikleri ele alır.
+> Bu sayfa, tehdit aktörlerinin **kötü amaçlı Android APK'lerini** ve **iOS mobil yapılandırma profillerini** kimlik avı (SEO, sosyal mühendislik, sahte mağazalar, flört uygulamaları, vb.).
 > Materyal, Zimperium zLabs tarafından ortaya çıkarılan SarangTrap kampanyasından (2025) ve diğer kamuya açık araştırmalardan uyarlanmıştır.<sup>[[1]](#references)</sup>
 
-## Saldırı Akışı
+## <span class="translation-source-anchor" id="attack-flow"></span>Saldırı Akışı
 
 1. **SEO/Kimlik Avı Altyapısı**
-   * Benzer görünümlü onlarca alan adı kaydedin (arkadaşlık, bulut paylaşımı, araç servisi…).  
-     – Google'da üst sıralarda yer almak için `<title>` öğesinde yerel dilde anahtar kelimeler ve emojiler kullanın.  
-     – Aynı açılış sayfasında hem Android (`.apk`) hem de iOS yükleme yönergelerini barındırın.
+   * Birbirine benzeyen onlarca alan adı kaydedin (flört, bulut paylaşımı, araç servisi…).  
+     – Google’da üst sıralarda yer almak için `<title>` öğesinde yerel dilde anahtar kelimeler ve emojiler kullanın.  
+     – Aynı açılış sayfasında hem Android (*her ikisi* `.apk`) hem de iOS yükleme talimatlarını barındırın.
 2. **İlk Aşama İndirmesi**
-   * Android: *imzasız* veya “üçüncü taraf mağaza” APK'sına doğrudan bağlantı.  
-   * iOS: kötü amaçlı **mobileconfig** profiline `itms-services://` veya düz HTTPS bağlantısı (aşağıya bakın).
-3. **Android Kurulum Sonrası Davranış**
-   * C2 denetimli çalıştırma, izinlerin kötüye kullanılması, dropper atlatma teknikleri, arka planda veri toplama ve kurulum sonrası diğer kötü amaçlı yazılım davranışları aşağıdaki özel Android Malware Post-Exploitation sayfasında ele alınmıştır.
+   * Android: *imzalanmamış* bir APK’ye veya “üçüncü taraf mağazası” APK’sine doğrudan bağlantı.  
+   * iOS: `itms-services://` veya kötü amaçlı bir **mobileconfig** profiline yönlendiren düz HTTPS bağlantısı (aşağıya bakın).
+3. **Android Kurulum Sonrası Davranışı**
+   * C2 denetimli çalıştırma, izinlerin kötüye kullanılması, dropper atlatma yöntemleri, arka planda veri toplama ve kurulum sonrası diğer kötü amaçlı yazılım davranışları, aşağıdaki Android Kötü Amaçlı Yazılımı İstismar Sonrası sayfasında ele alınmaktadır.
 4. **iOS Dağıtım Tekniği**
-   * Tek bir **mobil yapılandırma profili**, cihazı “MDM” benzeri denetime kaydetmek için `PayloadType=com.apple.sharedlicenses`, `com.apple.managedConfiguration` vb. isteyebilir.  
-   * Sosyal mühendislik yönergeleri:
-     1. Ayarlar'ı açın ➜ *Profil İndirildi*.
-     2. *Yükle* seçeneğine üç kez dokunun (kimlik avı sayfasında ekran görüntüleri bulunur).  
-     3. İmzasız profile güvenin ➜ saldırgan, App Store incelemesi olmadan *Contacts* ve *Photo* yetkisi kazanır.
-5. **iOS Web Clip Payload'u (kimlik avı uygulaması simgesi)**
-   * `com.apple.webClip.managed` payload'ları, markalı bir simge/etiketle **bir kimlik avı URL'sini Ana Ekrana sabitleyebilir**.
-   * Web Clip'ler **tam ekranda** çalışabilir (tarayıcı arayüzünü gizler) ve **kaldırılamaz** olarak işaretlenebilir; böylece simgeyi kaldırmak için kurbanın profili silmesi gerekir.<sup>[[3]](#references)</sup>
+   * Tek bir **mobil yapılandırma profili** , cihazı “MDM” benzeri bir denetime kaydetmek için `PayloadType=com.apple.sharedlicenses`, `com.apple.managedConfiguration` vb. isteyebilir.  
+   * Sosyal mühendislik talimatları:
+     1. Ayarlar’ı açın ➜ *Profil İndirildi*.
+     2. *Yükle*’ye üç kez dokunun (kimlik avı sayfasındaki ekran görüntüleri).  
+     3. İmzalanmamış profile güvenin ➜ saldırgan, App Store incelemesinden geçmeden *Kişiler* ve *Fotoğraflar* yetkilerini elde eder.
+5. **iOS Web Clip Yükü (kimlik avı uygulaması simgesi)**
+   * `com.apple.webClip.managed` yükleri, markalı bir simge/etiketle **kimlik avı URL’sini Ana Ekran’a sabitleyebilir** .
+   * Web Clip’ler **tam ekran** çalışabilir (tarayıcı arayüzünü gizler) ve **kaldırılamaz** olarak işaretlenebilir; böylece simgeyi kaldırmak için kurbanın profili silmesi gerekir.<sup>[[3]](#references)</sup>
 6. **Ağ Katmanı**
-   * Düz HTTP; genellikle 80 numaralı portta ve `api.<phishingdomain>.com` gibi bir HOST başlığıyla.
-   * `User-Agent: Dalvik/2.1.0 (Linux; U; Android 13; Pixel 6 Build/TQ3A.230805.001)` (TLS yok → kolayca tespit edilir).
+   * Düz HTTP; genellikle 80 numaralı bağlantı noktasında, `api.<phishingdomain>.com` gibi bir HOST başlığıyla.
+   * `User-Agent: Dalvik/2.1.0 (Linux; U; Android 13; Pixel 6 Build/TQ3A.230805.001)` (TLS yok → kolayca fark edilir).
 
-## Android Kötü Amaçlı Yazılımı: Post-Exploitation
+## <span class="translation-source-anchor" id="android-malware-post-exploitation"></span>Android Kötü Amaçlı Yazılımlarında İstismar Sonrası
 
-C2, Accessibility'nin kötüye kullanılması, overlay'ler, ATS otomasyonu, aşamalı DEX yükleme, premium SMS ve kalıcılık gibi Android kötü amaçlı yazılımlarının kurulum sonrası teknikleri için bkz.:
+C2, Erişilebilirlik istismarları, yer paylaşımları, ATS otomasyonu, aşamalı DEX yükleme, ücretli SMS ve kalıcılık gibi kurulum sonrası Android kötü amaçlı yazılım taktikleri için bkz.:
 
 {{#ref}}
 ../basic-forensic-methodology/android-malware-post-exploitation.md
 {{#endref}}
 
-## Socket.IO/WebSocket Tabanlı APK Kaçakçılığı + Sahte Google Play Sayfaları
+## <span class="translation-source-anchor" id="socketiowebsocket-based-apk-smuggling--fake-google-play-pages"></span>Socket.IO/WebSocket Tabanlı APK Kaçakçılığı + Sahte Google Play Sayfaları
 
-Saldırganlar, statik APK bağlantılarını giderek daha fazla, Google Play'i andıran oltalara gömülü Socket.IO/WebSocket kanalıyla değiştiriyor. Bu, payload URL'sini gizler, URL/uzantı filtrelerini atlatır ve gerçekçi bir yükleme deneyimi sunar.<sup>[[2]](#references)[[4]](#references)</sup>
+Saldırganlar, Google Play’i andıran tuzakların içine gömülü Socket.IO/WebSocket kanalları kullanarak statik APK bağlantılarının yerini giderek daha fazla alıyor. Bu yöntem, yük URL’sini gizliyor, URL/uzantı filtrelerini atlatıyor ve gerçekçi bir kurulum deneyimi sunuyor.<sup>[[2]](#references)[[4]](#references)</sup>
 
 Gerçek saldırılarda gözlemlenen tipik istemci akışı:
 
 <details>
-<summary>Socket.IO sahte Play indiricisi (JavaScript)</summary>
+<summary>Sahte Socket.IO Play indiricisi (JavaScript)</summary>
 
 ```javascript
 // Open Socket.IO channel and request payload
@@ -69,12 +69,12 @@ socket.on("downloadComplete", () => {
 
 </details>
 
-Basit kontrolleri nasıl atlattığı:
-- Sabit bir APK URL’si açığa çıkmaz; payload, WebSocket frame’lerinden bellekte yeniden oluşturulur.
+Basit denetimleri neden atlatıyor:
+- Statik bir APK URL’si açığa çıkmaz; yük, WebSocket çerçevelerinden bellekte yeniden oluşturulur.
 - Doğrudan .apk yanıtlarını engelleyen URL/MIME/uzantı filtreleri, WebSocket/Socket.IO üzerinden tünellenen ikili verileri gözden kaçırabilir.
-- WebSocket’leri çalıştırmayan crawler’lar ve URL sandbox’ları payload’ı alamaz.
+- WebSocket’leri çalıştırmayan tarayıcılar ve URL sanal alanları yükü alamaz.
 
-WebSocket tradecraft ve araçları hakkında ayrıca bkz.:
+WebSocket taktikleri ve araçları için ayrıca bkz.:
 
 {{#ref}}
 ../../pentesting-web/websocket-attacks.md
@@ -85,7 +85,7 @@ WebSocket tradecraft ve araçları hakkında ayrıca bkz.:
 
 - [1] [Romantizmin Karanlık Yüzü: SarangTrap Şantaj Kampanyası](https://zimperium.com/blog/the-dark-side-of-romance-sarangtrap-extortion-campaign)
 - [2] [Socket.IO](https://socket.io)
-- [3] [Apple aygıtları için Web Clips payload ayarları](https://support.apple.com/guide/deployment/web-clips-payload-settings-depbc7c7808/web)
-- [4] [Endonezyalı ve Vietnamlı Android Kullanıcılarını Hedefleyen Banker Trojan](https://dti.domaintools.com/banker-trojan-targeting-indonesian-and-vietnamese-android-users/)
+- [3] [Apple aygıtları için Web Clip yükü ayarları](https://support.apple.com/guide/deployment/web-clips-payload-settings-depbc7c7808/web)
+- [4] [Endonezyalı ve Vietnamlı Android Kullanıcılarını Hedef Alan Bankacı Truva Atı](https://dti.domaintools.com/banker-trojan-targeting-indonesian-and-vietnamese-android-users/)
 
 {{#include ../../banners/hacktricks-training.md}}
