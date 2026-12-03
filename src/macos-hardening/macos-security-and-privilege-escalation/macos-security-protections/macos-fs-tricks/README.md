@@ -1,34 +1,34 @@
-# Mbinu za FS za macOS
+# <span class="translation-source-anchor" id="macos-fs-tricks"></span>Ujanja wa FS wa macOS
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Mchanganyiko wa ruhusa za POSIX
+## <span class="translation-source-anchor" id="posix-permissions-combinations"></span>Mchanganyiko wa ruhusa za POSIX
 
-Kwa **saraka**, biti tatu za ruhusa zina maana tofauti na zinavyomaanisha kwenye faili ya kawaida. `chmod(1)` huita biti ya execute "**search**" inapotumika kwenye saraka:<sup>[[2]](#references)</sup>
+Kwa **saraka**, biti tatu za ruhusa zina maana tofauti na zilivyo kwa faili ya kawaida. `chmod(1)` huita biti ya utekelezaji "**utafutaji**" inapotumika kwenye saraka:<sup>[[2]](#references)</sup>
 
-> `0100` Kwa faili, huruhusu mmiliki kutekeleza. Kwa saraka, huruhusu mmiliki **kutafuta** ndani ya saraka.
+> `0100` Kwa faili, huruhusu mmiliki kutekeleza. Kwa saraka, humruhusu mmiliki **kutafuta** ndani ya saraka.
 
-- **read** - unaweza **kuorodhesha** maingizo ya saraka (kuonyesha majina).
-- **write** - unaweza **kuunda, kubadilisha jina na kufuta maingizo** kwenye saraka. Kumbuka kuwa hili ni sifa ya saraka *inayozunguka* faili, si ya faili: unaweza kufuta faili ambayo huwezi kuisoma au kuiandikia, mradi tu uweze kuandika kwenye saraka yake mama.
-  - Ili kufuta **saraka ndogo**, lazima iwe tupu, jambo ambalo linahitaji haki za kutosha kuondoa kila kitu kilicho ndani yake.
-  - Ikiwa saraka ina **sticky bit** (`S_ISVTX`, kama `/tmp`), hili linawekewa kizuizi — POSIX inasema mchakato unaweza tu kufuta au kubadilisha majina ya faili humo ikiwa unamiliki faili, unamiliki saraka, au una privileges zinazofaa.<sup>[[1]](#references)</sup>
-- **execute / search** - **unaruhusiwa kupita** kwenye saraka. Pathname resolution hupata kila kipengele "kwenye saraka iliyotajwa na kilichotangulia", kwa hiyo **kupoteza haki za search kwenye kipengele chochote kimoja cha prefix ya path hufanya kila kitu kilicho chini yake kisiweze kufikiwa kwa kutumia path**, hata kama faili ya mwisho inasomeka na kila mtu.<sup>[[1]](#references)</sup>
+- **kusoma** - unaweza **kuorodhesha** maingizo ya saraka (kuorodhesha majina).
+- **kuandika** - unaweza **kuunda, kubadilisha majina na kufuta maingizo** kwenye saraka. Kumbuka kuwa hili ni sifa ya saraka *inayoyahifadhi* , si ya faili: unaweza kufuta faili ambayo huwezi kuisoma au kuiandikia mradi tu unaweza kuandika kwenye saraka yake mama.
+  - Ili kufuta **saraka ndogo** lazima iwe tupu, jambo ambalo nalo linahitaji kuwa na ruhusa za kutosha za kuondoa kila kitu kilicho ndani yake.
+  - Ikiwa saraka ina **biti ya sticky** (`S_ISVTX`, kama `/tmp`) basi hili huzuiwa — POSIX inasema kuwa mchakato unaweza tu kufuta au kubadilisha majina ya faili humo ikiwa unamiliki faili hiyo, unamiliki saraka hiyo, au una mamlaka yanayofaa.<sup>[[1]](#references)</sup>
+- **kutekeleza / kutafuta** - unaruhusiwa **kupitia** saraka. Utatuzi wa jina la njia hupata kila sehemu "katika saraka iliyobainishwa na sehemu iliyotangulia", kwa hiyo **kupoteza ruhusa ya kutafuta kwenye sehemu yoyote moja ya kiambishi awali cha njia hufanya kila kitu kilicho chini yake kisiweze kufikiwa kwa njia**, hata kama faili ya mwisho yenyewe inaweza kusomwa na kila mtu.<sup>[[1]](#references)</sup>
 
-### Mchanganyiko Hatari
+### <span class="translation-source-anchor" id="dangerous-combinations"></span>Mchanganyiko Hatari
 
-**Jinsi ya kubadilisha faili/folda inayomilikiwa na root**, lakini:
+**Jinsi ya kubatilisha faili/folda inayomilikiwa na root**, lakini:
 
-- **Mmiliki** wa **saraka** moja mama kwenye path ni mtumiaji
-- **Mmiliki** wa **saraka** moja mama kwenye path ni **kikundi cha watumiaji** chenye **write access**
-- **Kikundi** cha watumiaji kina **write access** kwenye **faili**
+- Mmiliki wa **moja ya saraka mama** kwenye njia ni mtumiaji
+- Mmiliki wa **moja ya saraka mama** kwenye njia ni **kikundi cha watumiaji** chenye **ruhusa ya kuandika**
+- **kikundi** cha watumiaji kina ruhusa ya **kuandika** kwenye **faili**
 
-Kwa mchanganyiko wowote kati ya uliotajwa hapo juu, attacker anaweza **kuingiza** **sym/hard link** kwenye path inayotarajiwa ili kupata arbitrary write yenye privileges.
+Kwa mchanganyiko wowote kati ya uliotangulia, mshambuliaji anaweza **kuingiza** **kiungo cha ishara/kiungo kigumu** kwenye njia inayotarajiwa ili kupata uwezo wa kuandika kiholela kwa mamlaka ya juu.
 
-### Kisa maalum cha saraka ya root R+X
+### <span class="translation-source-anchor" id="folder-root-rx-special-case"></span>Kesi maalum ya folda ya root yenye R+X
 
-Hili linafuata moja kwa moja kutoka kwenye kanuni ya pathname resolution iliyoelezwa hapo juu. Ikiwa **saraka inaruhusu R+X kwa root pekee**, faili zilizo ndani yake haziwezi kufikiwa *kwa path* na mtu mwingine yeyote — lakini **biti za ruhusa za faili zenyewe bado zinaweza kuruhusu ufikiaji mpana**. Saraka ndiyo kizuizi pekee.
+Hili linatokana moja kwa moja na kanuni ya utatuzi wa jina la njia iliyo hapo juu. Ikiwa **saraka inampa root pekee ruhusa za R+X**, faili zilizo ndani yake haziwezi kufikiwa *kwa njia* na mtu mwingine yeyote — lakini **biti za ruhusa za faili zenyewe bado zinaweza kuruhusu ufikiaji**. Saraka ndiyo kizuizi pekee.
 
-Kwa hiyo primitive yoyote inayokuwezesha kutoa faili **nje ya saraka hiyo** — mchakato wenye privileges unao **hamisha/kubadilisha jina/kunakili** path iliyochaguliwa na attacker hadi eneo ambalo *unaweza* kupita — hugeuka kuwa arbitrary read, bila kuhitaji kushinda mode ya faili yenyewe:
+Kwa hiyo, mbinu yoyote inayokuwezesha kutoa faili **nje ya saraka hiyo** — mchakato wenye mamlaka ya juu unao **hamisha/badilisha jina/nakili** njia iliyochaguliwa na mshambuliaji hadi mahali ambapo unaweza *kupita* — hugeuka kuwa njia ya kusoma faili kiholela bila kuhitaji kamwe kushinda hali ya ruhusa za faili yenyewe:
 
 ```bash
 # Reproduce the primitive locally
@@ -42,30 +42,30 @@ cat /tmp/locked/data.txt     # Permission denied
 sudo ls -l /tmp/locked/
 ```
 
-Tafuta programu zinazohamisha faili zenye haki za juu (visakinishi, programu za kuzungusha logi, wakusanyaji wa crash/diagnostic, vipengele vya kuhifadhi nakala na “export”) ambazo hupokea njia ya chanzo kutoka kwa mtumiaji mwenye haki za chini.
+Tafuta programu zinazohamisha faili zikiwa na mamlaka ya juu (visakinishi, programu za kuzungusha kumbukumbu, vikusanifu vya hitilafu/uchunguzi, vipengele vya kuhifadhi nakala na "kusafirisha") zinazokubali njia ya chanzo kutoka kwa mtumiaji mwenye mamlaka ya chini.
 
-## Symbolic Link / Hard Link
+## <span class="translation-source-anchor" id="symbolic-link--hard-link"></span>Kiungo cha Ishara / Kiungo Kigumu
 
-### Faili/folda zinazoruhusu mabadiliko
+### <span class="translation-source-anchor" id="permissive-filefolder"></span>Faili/folda yenye ruhusa pana
 
-Ikiwa mchakato wenye haki za juu unaandika data kwenye **faili** ambayo inaweza **kudhibitiwa** na **mtumiaji mwenye haki za chini**, au ambayo **iliwahi kuundwa** na mtumiaji mwenye haki za chini, mtumiaji huyo anaweza tu **kuielekeza kwenye faili nyingine** kupitia Symbolic au Hard link, na mchakato wenye haki za juu utaandika kwenye faili hiyo.
+Ikiwa mchakato wenye mamlaka ya juu unaandika data kwenye **faili** ambayo inaweza **kudhibitiwa** na **mtumiaji mwenye mamlaka ya chini**, au ambayo inaweza kuwa **iliundwa awali** na mtumiaji mwenye mamlaka ya chini. Mtumiaji anaweza tu **kuielekeza kwenye faili nyingine** kupitia kiungo cha Symbolic au Hard, na mchakato wenye mapendeleo utaandika kwenye faili hiyo.
 
-Angalia sehemu nyingine ambako mshambuliaji anaweza **kutumia vibaya uwezo wa kuandika kiholela ili kuongeza haki**.
+Angalia sehemu nyingine ili kubaini mahali ambapo mshambulizi anaweza **kutumia vibaya uwezo wa kuandika mahali popote ili kuongeza mapendeleo**.
 
-### Fungua kwa `O_NOFOLLOW`
+### <span class="translation-source-anchor" id="open-o_nofollow"></span>Fungua `O_NOFOLLOW`
 
-Kulingana na [`open(2)`](https://keith.github.io/xcode-man-pages/open.2.html): *"Ikiwa `O_NOFOLLOW` imetumika kwenye mask na faili lengwa lililopitishwa kwa `open()` ni symbolic link, basi `open()` itashindwa."* Ni sehemu ya **mwisho** pekee inayokaguliwa — kila sehemu **ya kati** bado hutatuliwa na kufuatwa. Kwa hivyo, msanidi anayejaribu "kulinda" uandishi kwa `O_NOFOLLOW` bado anaweza kushambuliwa kwa kuweka symlink kwenye saraka yoyote ya **mzazi** ya njia lengwa.<sup>[[3]](#references)</sup>
+Kulingana na [`open(2)`](https://keith.github.io/xcode-man-pages/open.2.html): *"Ikiwa `O_NOFOLLOW` imetumika kwenye maski na faili lengwa lililopitishwa kwa `open()` ni kiungo cha ishara, basi `open()` itashindwa."* Hukaguliwa sehemu ya **mwisho** pekee — kila sehemu ya **kati** bado hutatuliwa na kufuatwa. Kwa hiyo msanidi programu ambaye "amelinda" uandishi kwa kutumia `O_NOFOLLOW` bado anaweza kushambuliwa kwa kuweka kiungo cha ishara kwenye **saraka yoyote ya mzazi** katika njia ya lengwa.<sup>[[3]](#references)</sup>
 
-Ukurasa huo huo wa man inaeleza flags zinazoziba pengo hilo:<sup>[[3]](#references)</sup>
+Ukurasa huohuo wa mwongozo unaandika alama zinazoziba pengo hilo kwa hakika:<sup>[[3]](#references)</sup>
 
-- **`O_NOFOLLOW_ANY`** — *"ikiwa ... sehemu yoyote ya njia iliyopitishwa kwa `open()` ni symbolic link, basi `open()` itashindwa."*
-- **`O_RESOLVE_BENEATH`** — *"ikiwa ... utatuzi wa njia iliyobainishwa unatoka nje ya saraka inayohusishwa na fd, basi `openat()` itashindwa."*
+- **`O_NOFOLLOW_ANY`** — *"ikiwa ... sehemu yoyote ya njia iliyopitishwa kwa `open()` ni kiungo cha ishara, basi `open()` itashindwa."*
+- **`O_RESOLVE_BENEATH`** — *"ikiwa ... utatuzi wa njia uliobainishwa unatoka nje ya saraka inayohusishwa na fd, basi `openat()` itashindwa."*
 
-Vinginevyo, kutumia `openat()` kulingana na directory FD ambayo tayari umeithibitisha, au kutumia `realpath()` kisha kuthibitisha tena, ndizo njia zilizobaki za kuzuia ubadilishaji wa symlink katikati ya njia.
+Vinginevyo, tumia `openat()` kulingana na FD ya saraka ambayo tayari umeithibitisha, au `realpath()` pamoja na uthibitishaji upya; hizo ndizo njia zilizobaki za kuzuia kubadilishwa kwa viungo vya ishara katikati ya njia.
 
 ## .fileloc
 
-Faili zenye kiendelezi cha **`.fileloc`** zinaweza kuelekeza kwenye programu au binary nyingine, hivyo zinapofunguliwa, programu/binary hiyo ndiyo itakayotekelezwa.\
+Faili zenye kiendelezi cha **`.fileloc`** zinaweza kuelekeza kwenye programu au jozi nyingine, kwa hiyo zinapofunguliwa, programu/jozi hiyo ndiyo itakayotekelezwa.\
 Mfano:
 
 ```xml
@@ -81,20 +81,20 @@ Mfano:
 </plist>
 ```
 
-## Vishikio vya Faili
+## <span class="translation-source-anchor" id="file-descriptors"></span>Vishikizo vya Faili
 
-### Leak FD (bila `O_CLOEXEC`)
+### <span class="translation-source-anchor" id="leak-fd-no-o_cloexec"></span>Kuvuja kwa FD (hakuna `O_CLOEXEC`)
 
-Ikiwa mwito wa `open` hauna bendera `O_CLOEXEC`, descriptor ya faili itarithiwa na mchakato mtoto. Kwa hiyo, mchakato wenye haki za juu ukifungua faili yenye haki za juu na kutekeleza mchakato unaodhibitiwa na mshambulizi, mshambulizi **atarithi FD ya faili yenye haki za juu**.
+Ikiwa mwito wa `open` hauna alama `O_CLOEXEC`, kishikizo cha faili kitarithiwa na mchakato mtoto. Kwa hiyo, mchakato wenye mapendeleo ukifungua faili yenye mapendeleo na kutekeleza mchakato unaodhibitiwa na mshambulizi, mshambulizi **atarithi FD inayoshikilia faili yenye mapendeleo**.
 
-Mfano maarufu ni **`DYLD_PRINT_TO_FILE` LPE katika OS X 10.10** ([SektionEins](https://www.sektioneins.de/en/blog/15-07-07-dyld_print_to_file_lpe.html)):<sup>[[4]](#references)</sup>
+Mfano maarufu ni **LPE ya `DYLD_PRINT_TO_FILE` katika OS X 10.10** ([SektionEins](https://www.sektioneins.de/en/blog/15-07-07-dyld_print_to_file_lpe.html)):<sup>[[4]](#references)</sup>
 
-- `dyld` ilikubali `DYLD_PRINT_TO_FILE=/path` hata kwenye **binary zilizozuiliwa (suid root)**, kwa sababu kigezo hicho kilichanganuliwa nje ya `processDyldEnvironmentVariable()`.
-- Ilitekeleza `open(loggingPath, O_WRONLY | O_CREAT | O_APPEND, 0644)`, kwa hiyo **iliunda faili inayomilikiwa na root kwenye njia yoyote**.
-- FD **haikufungwa kamwe wala haikuwa na bendera ya close-on-exec**, kwa hiyo kila mchakato mtoto wa binary ya suid ulirithi **FD inayoweza kuandikia faili inayomilikiwa na root**.
-- Kuendesha, kwa mfano, `DYLD_PRINT_TO_FILE=/etc/target suid_binary` kisha kusoma nambari ya FD iliyorithiwa kwenye mchakato mtoto kuliruhusu kuandika chochote kwenye faili zinazomilikiwa na root; `fcntl(fd, F_SETFL, 0)` hata iliondoa `O_APPEND` ili kuruhusu kubadilisha yaliyomo badala ya kuongezea.
+- `dyld` iliheshimu `DYLD_PRINT_TO_FILE=/path` hata katika **jozi zilizozuiwa (suid root)**, kwa sababu kigezo hicho hususa kilichanganuliwa nje ya `processDyldEnvironmentVariable()`.
+- Ilitekeleza `open(loggingPath, O_WRONLY | O_CREAT | O_APPEND, 0644)`, na hivyo **kuunda faili inayomilikiwa na root kwenye njia yoyote**.
+- FD haikufungwa **kamwe na haikuwa na alama ya kufunga wakati wa exec**, kwa hiyo kila mchakato mtoto wa jozi ya suid ilirithi **FD inayoweza kuandikwa ya faili inayomilikiwa na root**.
+- Kuendesha, kwa mfano, `DYLD_PRINT_TO_FILE=/etc/target suid_binary` kisha kusoma nambari ya FD iliyorithiwa ndani ya mchakato mtoto kuliruhusu uandishi wowote unaomilikiwa na root; `fcntl(fd, F_SETFL, 0)` hata iliondoa `O_APPEND` ili kuruhusu kubatilisha badala ya kuongeza mwisho.
 
-Muundo huohuo hujitokeza kila mchakato wenye haki za juu unapofungua faili **kabla** ya kutekeleza kitu unachokidhibiti (zana saidizi, vihariri vya mtindo wa `crontab` vinavyoitwa kupitia `$EDITOR`, faili za logi/debug zinazofunguliwa kwa njia iliyotolewa kupitia env var...). Orodhesha FD ulizorithi kwa kutumia:
+Hali hiyo hiyo hutokea kila mara mchakato wenye mapendeleo unapofungua faili **kabla** ya kutekeleza kwa `exec` kitu unachodhibiti (zana saidizi, vihariri vya mtindo wa `crontab` vinavyoitwa kupitia `$EDITOR`, faili za kumbukumbu/utatuzi zinazofunguliwa kwa njia kutoka kwenye kigezo cha mazingira...). Orodhesha FD ulizorithi kwa kutumia:
 
 ```bash
 # From inside the child process
@@ -103,19 +103,19 @@ ls -l /dev/fd/
 lsof -p $$
 ```
 
-Chochote kilicho juu ya `2` kinachoelekeza kwenye faili ambalo huwezi kulifungua mwenyewe ni primitive ya arbitrary-write (au arbitrary-read).
+Kitu chochote kilicho juu ya `2` kinachoelekeza kwenye faili ambayo huwezi kuifungua mwenyewe ni uwezo wa kuandika (au kusoma) mahali popote.
 
-## Epuka mbinu za quarantine xattrs
+## <span class="translation-source-anchor" id="avoid-quarantine-xattrs-tricks"></span>Epuka mbinu za xattrs za quarantine
 
-### Iondoe
+### <span class="translation-source-anchor" id="remove-it"></span>Kiondoe
 
 ```bash
 xattr -d com.apple.quarantine /path/to/file_or_app
 ```
 
-### alama ya uchg / uchange / uimmutable
+### <span class="translation-source-anchor" id="uchg--uchange--uimmutable-flag"></span>alama ya uchg / uchange / uimmutable
 
-Ikiwa faili/folda ina sifa hii ya kutobadilika, haitawezekana kuiwekea xattr
+Ikiwa faili/folda ina sifa hii isiyobadilika, haitawezekana kuiwekea xattr
 
 ```bash
 echo asd > /tmp/asd
@@ -127,11 +127,11 @@ ls -lO /tmp/asd
 # check the "uchg" in the output
 ```
 
-### Mifumo ya faili isiyoauni xattr
+### <span class="translation-source-anchor" id="file-systems-without-xattr-support"></span>Mifumo ya faili isiyounga mkono xattr
 
-Si kila mfumo wa faili ambao macOS inaweza kuunganisha huhifadhi **extended attributes** kiasili. HFS+ na APFS hufanya hivyo; **FAT32, exFAT na (mount nyingi za) NFS hazifanyi hivyo** — macOS huziiga kwa kuandika faili saidizi ya **AppleDouble** inayoitwa `._<filename>` ([The Eclectic Light Company](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)).<sup>[[5]](#references)</sup>
+Si kila mfumo wa faili ambao macOS inaweza kuunganisha huhifadhi **sifa zilizopanuliwa** kiasili. HFS+ na APFS zinaziunga mkono; **FAT32, exFAT na (sehemu nyingi za) NFS haziziungi mkono** — macOS huziga kwa kuandika faili saidizi ya **AppleDouble** inayoitwa `._<filename>` ([The Eclectic Light Company](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)).<sup>[[5]](#references)</sup>
 
-Hili ni muhimu kwa quarantine, kwa sababu xattr hudumu tu ikiwa inaweza kuandikwa **na kusomwa tena** kutoka kwenye volume hiyo hiyo:
+Hili ni muhimu kwa karantini, kwa sababu xattr hudumu tu ikiwa inaweza kuandikwa **na kusomwa tena** kutoka kwenye ujazo huohuo:
 
 ```bash
 # Check whether a mount point round-trips xattrs at all
@@ -140,21 +140,21 @@ xattr -p com.apple.quarantine /Volumes/SOMEUSB/file
 ls -a /Volumes/SOMEUSB/          # look for the ._file AppleDouble companion
 ```
 
-Ikiwa volume itasomwa baadaye kupitia path inayopuuza companion `._` (au companion hiyo ikaondolewa/kufutwa), faili itafika **bila quarantine flag** — na `.app` isiyo na quarantine flag inatosha kukwepa App Sandbox, kama ilivyoelezwa katika [macOS Sandbox Debug & Bypass](../macos-sandbox/macos-sandbox-debug-and-bypass/README.md#bypassing-quarantine-attribute).
+Ikiwa ujazo huo utasomwa baadaye kupitia njia inayopuuza faili saidizi ya `._` (au faili hiyo saidizi itaondolewa/kufutwa), faili hiyo itafika **bila alama ya karantini** — na `.app` isiyo na karantini inatosha kukwepa App Sandbox, kama ilivyoelezwa katika [Utatuzi na Ukwepaji wa macOS Sandbox](../macos-sandbox/macos-sandbox-debug-and-bypass/README.md#bypassing-quarantine-attribute).
 
-### writeextattr ACL na tabia ya AppleDouble quarantine
+### <span class="translation-source-anchor" id="writeextattr-acl-and-appledouble-quarantine-behavior"></span>Tabia ya karantini ya ACL ya writeextattr na AppleDouble
 
-Kwa mfano wa `writeextattr` ACL, utaratibu wa AppleDouble `com.apple.acl.text`, na hatua za kuunda na kuthibitisha sidecar, angalia [AppleDouble/ACL quarantine bypass reproduction](macos-appledouble-acl-quarantine-bypass.md).
+Kwa mfano wa ACL ya `writeextattr`, utaratibu wa AppleDouble wa `com.apple.acl.text`, na hatua za kuunda na kuthibitisha faili saidizi, angalia [Uzalishaji upya wa ukwepaji wa karantini wa AppleDouble/ACL](macos-appledouble-acl-quarantine-bypass.md).
 
-## Bypass ukaguzi wa signature
+## <span class="translation-source-anchor" id="bypass-signature-checks"></span>Kukwepa ukaguzi wa sahihi
 
-### Bypass ukaguzi wa platform binaries
+### <span class="translation-source-anchor" id="bypass-platform-binaries-checks"></span>Kukwepa ukaguzi wa mfumo wa jozi wa jukwaa
 
-Baadhi ya ukaguzi wa usalama huthibitisha kama binary ni **platform binary**, kwa mfano ili kuruhusu kuunganishwa na XPC service. Hata hivyo, kama ilivyoonyeshwa katika chapisho kuhusu bypass katika https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/, inawezekana kukwepa ukaguzi huu kwa kupata platform binary (kama `/bin/ls`) na kuingiza exploit kupitia dyld kwa kutumia environment variable `DYLD_INSERT_LIBRARIES`.<sup>[[7]](#references)</sup>
+Baadhi ya ukaguzi wa usalama huthibitisha kama mfumo wa jozi ni **mfumo wa jozi wa jukwaa**, kwa mfano, ili kuruhusu muunganisho kwenye huduma ya XPC. Hata hivyo, kama ilivyoonyeshwa katika ukwepaji mmoja kwenye https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/, inawezekana kukwepa ukaguzi huu kwa kupata mfumo wa jozi wa jukwaa (kama /bin/ls) na kuingiza exploit kupitia dyld kwa kutumia kigezo cha mazingira kigezo `DYLD_INSERT_LIBRARIES`.<sup>[[7]](#references)</sup>
 
-### Bypass flags `CS_REQUIRE_LV` na `CS_FORCED_LV`
+### <span class="translation-source-anchor" id="bypass-flags-cs_require_lv-and-cs_forced_lv"></span>Kukwepa alama za `CS_REQUIRE_LV` na `CS_FORCED_LV`
 
-Binary inayotekelezwa inaweza kurekebisha flags zake yenyewe ili kukwepa ukaguzi, kwa kutumia code kama hii:<sup>[[7]](#references)</sup>
+Inawezekana mfumo wa jozi unaotekelezwa urekebishe alama zake wenyewe ili kukwepa ukaguzi kwa kutumia msimbo kama huu:<sup>[[7]](#references)</sup>
 
 ```c
 // Code from https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/
@@ -171,11 +171,11 @@ NSLog(@"=====Inject successfully into %d(%@), csflags=0x%x", pid, exePath, statu
 
 
 
-## Kukwepa Code Signatures
+## <span class="translation-source-anchor" id="bypass-code-signatures"></span>Kukwepa sahihi za msimbo
 
-Bundles zina faili **`_CodeSignature/CodeResources`** ambalo lina **hash** ya kila **faili** moja ndani ya **bundle**. Kumbuka kuwa hash ya CodeResources pia **imepachikwa ndani ya executable**, kwa hiyo hatuwezi kuibadilisha pia.
+Vifurushi vina faili ya **`_CodeSignature/CodeResources`** iliyo na **hashi** ya kila **faili** ndani ya **kifurushi**. Kumbuka kuwa hashi ya CodeResources pia **imepachikwa ndani ya faili inayotekelezeka**, kwa hiyo hatuwezi kuibadilisha pia.
 
-Hata hivyo, kuna baadhi ya faili ambazo signature yake haitakaguliwa. Faili hizi zina key `omit` kwenye plist, kama vile:
+Hata hivyo, kuna baadhi ya faili ambazo sahihi zake hazitakaguliwa; hizi zina ufunguo wa omit katika plist, kama vile:
 
 ```xml
 <dict>
@@ -221,15 +221,15 @@ Hata hivyo, kuna baadhi ya faili ambazo signature yake haitakaguliwa. Faili hizi
 </dict>
 ```
 
-Inawezekana kukokotoa signature ya resource kupitia cli kwa kutumia:
+Inawezekana kukokotoa sahihi ya rasilimali kutoka kwenye CLI kwa kutumia:
 
 ```bash
 openssl dgst -binary -sha1 /System/Cryptexes/App/System/Applications/Safari.app/Contents/Resources/AppIcon.icns | openssl base64
 ```
 
-## Ku-mount dmgs
+## <span class="translation-source-anchor" id="mount-dmgs"></span>Kuunganisha DMG
 
-Mtumiaji anaweza ku-mount dmg maalum, hata juu ya baadhi ya folda zilizopo. Hivi ndivyo unavyoweza kuunda kifurushi maalum cha dmg chenye maudhui maalum:
+Mtumiaji anaweza kuunganisha DMG maalum iliyoundwa hata juu ya baadhi ya folda zilizopo. Hivi ndivyo unavyoweza kuunda kifurushi maalum cha DMG chenye maudhui maalum:
 
 ```bash
 # Create the volume
@@ -252,20 +252,20 @@ hdiutil detach /private/tmp/mnt 1>/dev/null
 hdiutil create -srcfolder justsome.app justsome.dmg
 ```
 
-Kwa kawaida, macOS huweka disk kwa kuwasiliana na huduma ya Mach `com.apple.DiskArbitrarion.diskarbitrariond` (inayotolewa na `/usr/libexec/diskarbitrationd`). Ukiongeza parameta `-d` kwenye faili ya plist ya LaunchDaemons na kuianzisha upya, itahifadhi kumbukumbu kwenye `/var/log/diskarbitrationd.log`; itahifadhi kumbukumbu kwenye `/var/log/diskarbitrationd.log`.\
+Kwa kawaida macOS huweka diski kwa kuwasiliana na huduma ya Mach ya `com.apple.DiskArbitrarion.diskarbitrariond` (inayotolewa na `/usr/libexec/diskarbitrationd`). Ukiongeza kigezo `-d` kwenye faili ya plist ya LaunchDaemons na kuianzisha upya, kumbukumbu zitahifadhiwa katika `/var/log/diskarbitrationd.log`.\
 Hata hivyo, inawezekana kutumia zana kama `hdik` na `hdiutil` kuwasiliana moja kwa moja na kext ya `com.apple.driver.DiskImages`.
 
-## Uandishi Holela
+## <span class="translation-source-anchor" id="arbitrary-writes"></span>Uandishi wa Data Mahali Popote
 
-### Skripti za sh za Kila Mara
+### <span class="translation-source-anchor" id="periodic-sh-scripts"></span>Hati za shell za mara kwa mara
 
-Ikiwa skripti yako inaweza kutafsiriwa kama **skripti ya shell**, unaweza kubatilisha skripti ya shell **`/etc/periodic/daily/999.local`**, ambayo itaendeshwa kila siku.
+Ikiwa hati yako inaweza kutafsiriwa kama **hati ya shell** , unaweza kubatilisha hati ya shell ya **`/etc/periodic/daily/999.local`** , ambayo itatekelezwa kila siku.
 
-Unaweza **kuiga** utekelezaji wa skripti hii kwa kutumia: **`sudo periodic daily`**
+Unaweza **kuiga** utekelezaji wa hati hii kwa kutumia: **`sudo periodic daily`**
 
-### Daemons
+### <span class="translation-source-anchor" id="daemons"></span>Daemoni
 
-Andika **LaunchDaemon** holela kama **`/Library/LaunchDaemons/xyz.hacktricks.privesc.plist`** yenye plist inayotekeleza skripti yoyote kama:
+Andika **LaunchDaemon** yoyote kama **`/Library/LaunchDaemons/xyz.hacktricks.privesc.plist`** yenye plist inayotekeleza hati yoyote kama hii:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -284,23 +284,23 @@ Andika **LaunchDaemon** holela kama **`/Library/LaunchDaemons/xyz.hacktricks.pri
 </plist>
 ```
 
-Tengeneza tu script `/Applications/Scripts/privesc.sh` yenye **commands** unazotaka kuendesha kama root.
+Tengeneza tu hati ya `/Applications/Scripts/privesc.sh` yenye **amri** unazotaka kuendesha kama root.
 
-### Sudoers File
+### <span class="translation-source-anchor" id="sudoers-file"></span>Faili la Sudoers
 
-Ukiwa na **arbitrary write**, unaweza kuunda faili ndani ya folda **`/etc/sudoers.d/`** ili kujipa ruhusa za **sudo**.
+Ikiwa una **uwezo wa kuandika faili yoyote**, unaweza kuunda faili ndani ya folda ya **`/etc/sudoers.d/`** ili kujipa ruhusa za **sudo** .
 
-### PATH files
+### <span class="translation-source-anchor" id="path-files"></span>Faili za PATH
 
-Faili **`/etc/paths`** ni mojawapo ya sehemu kuu zinazojaza kigezo cha mazingira cha PATH. Lazima uwe root ili kulibadilisha, lakini ikiwa script kutoka kwa **privileged process** inaendesha **command bila path kamili**, huenda ukaweza **hijack** command hiyo kwa kurekebisha faili hili.
+Faili la **`/etc/paths`** ni mojawapo ya sehemu kuu zinazojaza kigezo cha mazingira cha PATH. Lazima uwe root ili kulibatilisha, lakini ikiwa hati kutoka kwa **mchakato wenye ruhusa maalum** inaendesha **amri bila kutumia njia kamili**, huenda ukaweza **kuiteka** kwa kurekebisha faili hili.
 
-Unaweza pia kuandika faili ndani ya **`/etc/paths.d`** ili kuongeza folda mpya kwenye kigezo cha mazingira cha `PATH`.
+Unaweza pia kuandika faili katika **`/etc/paths.d`** ili kupakia folda mpya kwenye kigezo cha mazingira cha `PATH`.
 
 ### cups-files.conf
 
-Mbinu hii ilitumika katika [writeup hii](https://www.kandji.io/blog/macos-audit-story-part1).<sup>[[8]](#references)</sup>
+Mbinu hii ilitumika katika [maelezo haya ya kiufundi](https://www.kandji.io/blog/macos-audit-story-part1).<sup>[[8]](#references)</sup>
 
-Unda faili `/etc/cups/cups-files.conf` yenye maudhui yafuatayo:
+Unda faili la `/etc/cups/cups-files.conf` lenye maudhui yafuatayo:
 
 ```
 ErrorLog /etc/sudoers.d/lpe
@@ -308,24 +308,24 @@ LogFilePerm 777
 <some junk>
 ```
 
-Hii itaunda faili `/etc/sudoers.d/lpe` lenye ruhusa 777. Maandishi ya ziada mwishoni yanalenga kuchochea uundaji wa kumbukumbu ya hitilafu.
+Hii itaunda faili la `/etc/sudoers.d/lpe` lenye ruhusa 777. Mabaki ya ziada mwishoni yanalenga kusababisha uundaji wa kumbukumbu ya hitilafu.
 
-Kisha, andika usanidi unaohitajika kwenye `/etc/sudoers.d/lpe` ili kuongeza upendeleo kama `%staff ALL=(ALL) NOPASSWD:ALL`.
+Kisha, andika kwenye `/etc/sudoers.d/lpe` usanidi unaohitajika ili kuongeza ruhusa, kama vile `%staff ALL=(ALL) NOPASSWD:ALL`.
 
-Kisha, rekebisha tena faili `/etc/cups/cups-files.conf` kwa kuweka `LogFilePerm 700` ili faili mpya ya sudoers iwe halali unapoiita `cupsctl`.
+Kisha, rekebisha tena faili la `/etc/cups/cups-files.conf` kwa kuweka `LogFilePerm 700` ili faili jipya la sudoers liwe halali kwa kuiendesha `cupsctl`.
 
-### Sandbox Escape
+### <span class="translation-source-anchor" id="sandbox-escape"></span>Kutoroka kwenye Sandbox
 
-Inawezekana kukwepa macOS sandbox kwa kutumia FS arbitrary write. Kwa mifano kadhaa, angalia ukurasa wa [macOS Auto Start](../../../../macos-auto-start-locations.md), lakini njia ya kawaida ni kuandika faili ya mapendeleo ya Terminal kwenye `~/Library/Preferences/com.apple.Terminal.plist` ambayo huendesha amri wakati wa kuwasha, kisha kuiita kwa kutumia `open`.
+Inawezekana kutoroka sandbox ya macOS kwa kutumia uwezo wa kuandika mahali popote kwenye FS. Kwa mifano, angalia ukurasa wa [Kuanzisha Programu Kiotomatiki kwenye macOS](../../../../macos-auto-start-locations.md); lakini njia inayotumika sana ni kuandika faili la mapendeleo ya Terminal katika `~/Library/Preferences/com.apple.Terminal.plist` litakalotekeleza amri wakati wa kuwasha, kisha kuliita kwa kutumia `open`.
 
-## Tengeneza faili zinazoweza kuandikwa kama watumiaji wengine
+## <span class="translation-source-anchor" id="generate-writable-files-as-other-users"></span>Tengeneza faili zinazoweza kuandikwa kama watumiaji wengine
 
-Njia ya kawaida sana ya privesc ni **kufanya mchakato wenye upendeleo ukuundie faili** kwenye saraka unayoidhibiti, kisha kubaki na **ruhusa ya kuandika** kwenye faili hiyo. Unahitaji vitu viwili:
+Mbinu ya kawaida sana ya kupata ruhusa za juu ni kufanya **mchakato wenye haki za juu ukuundie faili** kwenye saraka unayoidhibiti, kisha kudumisha **ruhusa ya kuandika** kwenye faili hiyo. Vipengele viwili vinahitajika:
 
-1. Saraka unayomiliki (au ambapo unaweza kuweka **inheritable ACL**), ili chochote kitakachoundwa ndani yake kirithi ruhusa zako.
-2. Mchakato wenye upendeleo/`suid` unaoweza kuelekezwa **mahali** pa kuunda faili — kwa kawaida kupitia kigezo cha mazingira cha utatuzi/ukusanyaji wa kumbukumbu, faili ya usanidi au XPC API ya helper.
+1. Saraka unayomiliki (au unayoweza kuweka **ACL inayorithika**), ili kila kitu kinachoundwa ndani yake kirithi ruhusa zako.
+2. Mchakato wenye haki za juu/`suid` ambao unaweza kuuelekeza **wapi** uunde faili — kwa kawaida kupitia kigezo cha mazingira cha utatuzi/uhifadhi wa kumbukumbu, faili ya usanidi, au API ya XPC ya programu saidizi.
 
-Sehemu ya **inheritable ACL** ndiyo inayokuwezesha kuandika kwenye faili iliyoundwa hata ingawa inamilikiwa na mtumiaji mwingine. Alama za urithishaji za `file_inherit` / `directory_inherit` zimefafanuliwa kwenye [`chmod(1)`](https://keith.github.io/xcode-man-pages/chmod.1.html):<sup>[[2]](#references)</sup>
+Sehemu ya **ACL inayorithika** ndiyo inayowezesha wewe kuandika kwenye faili iliyoundwa hata ikiwa inamilikiwa na mtumiaji mwingine. Alama za urithishaji za `file_inherit` / `directory_inherit` zimeandikwa katika [`chmod(1)`](https://keith.github.io/xcode-man-pages/chmod.1.html):<sup>[[2]](#references)</sup>
 
 ```bash
 DIRNAME=/tmp/inherit_test
@@ -337,17 +337,17 @@ chmod +a "$(whoami) allow read,write,append,execute,readattr,writeattr,readextat
 ls -lde "$DIRNAME"   # confirm the ACE is present
 ```
 
-Sasa faili yoyote ambayo mchakato wenye ruhusa za juu huunda ndani ya `$DIRNAME` **unaweza kuiandika**. Ikiwa saraka hiyo pia ni eneo ambalo baadaye **hutekelezwa kama root** (`/etc/periodic/*`, `/etc/cron.d`, `/etc/sudoers.d`, saraka ya LaunchDaemon...), hii ni njia ya moja kwa moja ya kuongeza ruhusa hadi root. Tazama sehemu za [Sudoers File](#sudoers-file) na [cups-files.conf](#cups-filesconf) hapo juu ili kuona cha kuandika ukishapata faili hiyo.
+Sasa faili yoyote ambayo mchakato wenye haki za juu utaunda ndani ya `$DIRNAME` **utaweza kuiandikia**. Ikiwa saraka hiyo pia ni mahali ambapo baadaye **hutekelezwa kama root** (`/etc/periodic/*`, `/etc/cron.d`, `/etc/sudoers.d`, saraka ya LaunchDaemon...), hii husababisha moja kwa moja kupata haki za root. Tazama sehemu za [Faili ya Sudoers](#sudoers-file) na [cups-files.conf](#cups-filesconf) hapo juu ili kuona cha kuandika ukishapata faili.
 
-Kwa mfano kamili unaoonyesha mfuatano wa "kigezo cha mazingira husababisha mchakato wa root kuunda faili, na FD huvuja kwako", tazama [Leak FD (no `O_CLOEXEC`)](#leak-fd-no-o_cloexec) hapo juu.
+Kwa mfano kamili unaoonyesha mnyororo wa "kigezo cha mazingira husababisha mchakato wa root kuunda faili, na FD inavuja kwako", tazama [Kuvujisha FD (bila `O_CLOEXEC`)](#leak-fd-no-o_cloexec) hapo juu.
 
-## Kumbukumbu ya Pamoja ya POSIX
+## <span class="translation-source-anchor" id="posix-shared-memory"></span>Kumbukumbu ya Pamoja ya POSIX
 
-**Kumbukumbu ya pamoja ya POSIX** huruhusu michakato katika mifumo ya uendeshaji inayotii POSIX kufikia eneo la kumbukumbu la pamoja, na hivyo kuwezesha mawasiliano ya haraka zaidi ikilinganishwa na mbinu nyingine za mawasiliano kati ya michakato. Hii huhusisha kuunda au kufungua kipengee cha kumbukumbu ya pamoja kwa kutumia `shm_open()`, kuweka ukubwa wake kwa `ftruncate()`, na kukiweka kwenye nafasi ya anwani ya mchakato kwa kutumia `mmap()`. Kisha michakato inaweza kusoma na kuandika moja kwa moja kwenye eneo hili la kumbukumbu. Ili kudhibiti ufikiaji wa wakati mmoja na kuzuia uharibifu wa data, mara nyingi hutumika mbinu za kusawazisha kama vile mutex au semaphore. Hatimaye, michakato huondoa ramani ya kumbukumbu ya pamoja na kuifunga kwa kutumia `munmap()` na `close()`, na kwa hiari huondoa kipengee cha kumbukumbu kwa kutumia `shm_unlink()`. Mfumo huu hufaa hasa kwa IPC yenye ufanisi na ya kasi katika mazingira ambamo michakato mingi inahitaji kufikia data ya pamoja kwa haraka.
+**Kumbukumbu ya pamoja ya POSIX** huruhusu michakato katika mifumo ya uendeshaji inayotii POSIX kufikia eneo la pamoja la kumbukumbu, hivyo kuwezesha mawasiliano ya haraka zaidi ikilinganishwa na mbinu nyingine za mawasiliano baina ya michakato. Hii huhusisha kuunda au kufungua kipengee cha kumbukumbu ya pamoja kwa kutumia `shm_open()`, kuweka ukubwa wake kwa `ftruncate()`, na kukiweka kwenye nafasi ya anwani ya mchakato kwa kutumia `mmap()`. Kisha michakato inaweza kusoma moja kwa moja kutoka na kuandika kwenye eneo hili la kumbukumbu. Ili kudhibiti ufikiaji wa wakati mmoja na kuzuia kuharibika kwa data, mara nyingi hutumiwa mbinu za usawazishaji kama vile mutex au semaphore. Hatimaye, michakato huondoa ramani na kufunga kumbukumbu ya pamoja kwa kutumia `munmap()` na `close()`, na kwa hiari huondoa kipengee cha kumbukumbu kwa kutumia `shm_unlink()`. Mfumo huu ni bora hasa kwa IPC yenye ufanisi na ya haraka katika mazingira ambayo michakato mingi inahitaji kufikia data ya pamoja kwa kasi.
 
 <details>
 
-<summary>Mfano wa Msimbo wa Producer</summary>
+<summary>Mfano wa Msimbo wa Mzalishaji</summary>
 
 ```c
 // gcc producer.c -o producer -lrt
@@ -441,24 +441,24 @@ int main() {
 
 </details>
 
-## macOS Guarded Descriptors
+## <span class="translation-source-anchor" id="macos-guarded-descriptors"></span>Vishikizi Vilivyolindwa vya macOS
 
-**macOS guarded descriptors** ni kipengele cha usalama kilicholetwa kwenye macOS ili kuongeza usalama na uthabiti wa **file descriptor operations** katika programu za watumiaji. Guarded descriptors hizi hutoa njia ya kuhusisha vizuizi maalum au "guards" na file descriptors, ambavyo hutekelezwa na kernel.
+**Vishikizi vilivyolindwa vya macOS** ni kipengele cha usalama kilichoanzishwa katika macOS ili kuimarisha usalama na kutegemeka kwa **shughuli za vifafanuzi vya faili** katika programu za watumiaji. Vishikizi hivi vilivyolindwa hutoa njia ya kuhusisha vizuizi au "ulinzi" maalum na vifafanuzi vya faili, ambavyo hutekelezwa na kernel.
 
-Kipengele hiki ni muhimu hasa katika kuzuia aina fulani za udhaifu wa usalama kama vile **ufikiaji wa faili bila idhini** au **race conditions**. Udhaifu huu hutokea, kwa mfano, thread inapofikia maelezo ya faili na hivyo kumpa **thread nyingine iliyo hatarini ufikiaji wake**, au file descriptor **inaporithishwa** kwa child process iliyo hatarini. Baadhi ya functions zinazohusiana na utendaji huu ni:
+Kipengele hiki ni muhimu hasa katika kuzuia aina fulani za udhaifu wa usalama, kama vile **ufikiaji usioidhinishwa wa faili** au **hali za mbio**. Udhaifu huu hutokea, kwa mfano, wakati nyuzi moja inafikia maelezo ya faili na kumpa **uzi mwingine ulio hatarini uwezo wa kuyafikia** , au wakati kifafanuzi cha faili **kinaporithiwa** na mchakato mtoto ulio hatarini. Baadhi ya vitendaji vinavyohusiana na utendakazi huu ni:
 
-- `guarded_open_np`: Hufungua file descriptor ikiwa na guard
-- `guarded_close_np`: Hufunga file descriptor hiyo
-- `change_fdguard_np`: Hubadilisha alama za guard kwenye descriptor (hata kuondoa ulinzi wa guard)
+- `guarded_open_np`: Hufungua kifafanuzi cha faili chenye ulinzi
+- `guarded_close_np`: Hukifunga
+- `change_fdguard_np`: Badilisha alama za ulinzi kwenye kielezi (hata kuondoa ulinzi huo)
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [POSIX.1-2024 — Ufafanuzi wa Msingi, Sura ya 4 (Ruhusa za Ufikiaji wa Faili, Ulinzi wa Saraka, Utatuzi wa Pathname)](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)
-- [2] [`chmod(1)` ukurasa wa man](https://keith.github.io/xcode-man-pages/chmod.1.html) (directory search/execute bit, ACL inheritance flags)
-- [3] [`open(2)` ukurasa wa man](https://keith.github.io/xcode-man-pages/open.2.html) (`O_NOFOLLOW`, `O_NOFOLLOW_ANY`, `O_RESOLVE_BENEATH`)
-- [4] [SektionEins - Kuongeza Ruhusa za Ndani kupitia DYLD_PRINT_TO_FILE katika OS X 10.10](https://www.sektioneins.de/en/blog/15-07-07-dyld_print_to_file_lpe.html) (leaked FD without close-on-exec)
-- [5] [The Eclectic Light Company - Ni mifumo gani ya faili na huduma za cloud huhifadhi sifa zilizopanuliwa?](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)
-- [7] [Mickey (Jhftss) - Enzi Mpya ya Kutoroka kutoka macOS Sandbox](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
+- [1] [POSIX.1-2024 — Ufafanuzi wa Msingi, Sura ya 4 (Ruhusa za Ufikiaji wa Faili, Ulinzi wa Saraka, Utatuzi wa Majina ya Njia)](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)
+- [2] [Ukurasa wa mwongozo wa `chmod(1)`](https://keith.github.io/xcode-man-pages/chmod.1.html) (biti ya kutafuta/kuendesha saraka, alama za urithi wa ACL)
+- [3] [Ukurasa wa mwongozo wa `open(2)`](https://keith.github.io/xcode-man-pages/open.2.html) (`O_NOFOLLOW`, `O_NOFOLLOW_ANY`, `O_RESOLVE_BENEATH`)
+- [4] [SektionEins - Kuinua kwa Ndani kwa Haki za Juu kupitia DYLD_PRINT_TO_FILE katika OS X 10.10](https://www.sektioneins.de/en/blog/15-07-07-dyld_print_to_file_lpe.html) (FD iliyovuja bila close-on-exec)
+- [5] [The Eclectic Light Company - Ni mifumo gani ya faili na huduma za wingu huhifadhi sifa zilizopanuliwa?](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)
+- [7] [Mickey (Jhftss) - Enzi Mpya ya Kukwepa Sanduku Mchanga la macOS](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
 - [8] [Kandji - Kufichua Udhaifu wa Apple: Hadithi ya Ukaguzi wa diskarbitrationd na storagekitd, Sehemu ya 1](https://www.kandji.io/blog/macos-audit-story-part1)
 
 {{#include ../../../../banners/hacktricks-training.md}}

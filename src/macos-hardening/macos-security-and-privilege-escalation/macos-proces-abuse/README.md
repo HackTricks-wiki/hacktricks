@@ -1,48 +1,48 @@
-# Matumizi Mabaya ya Michakato ya macOS
+# <span class="translation-source-anchor" id="macos-process-abuse"></span>Matumizi Mabaya ya Michakato ya macOS
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Taarifa za Msingi za Michakato
+## <span class="translation-source-anchor" id="processes-basic-information"></span>Taarifa za Msingi kuhusu Michakato
 
-Process ni mfano wa executable inayoendeshwa; hata hivyo, process hazitekelezi code, bali thread ndizo hufanya hivyo. Kwa hiyo **process ni kontena tu za thread zinazoendeshwa** zinazotoa memory, descriptors, ports, permissions...
+Mchakato ni mfano wa programu inayotekelezwa, hata hivyo michakato haitekelezi msimbo; nyuzi ndizo hufanya hivyo. Kwa hiyo **michakato ni vyombo tu vya kuendeshea nyuzi** , vinavyotoa kumbukumbu, vifafanuzi, milango, ruhusa...
 
-Kijadi, processes zilianzishwa ndani ya processes nyingine (isipokuwa PID 1) kwa kuita **`fork`**, ambayo ingeunda nakala halisi ya process ya sasa. Kisha **child process** kwa kawaida ingekuita **`execve`** ili kupakia executable mpya na kuiendesha. Baadaye, **`vfork`** ilianzishwa ili kuharakisha mchakato huu bila kunakili memory.\
-Kisha **`posix_spawn`** ilianzishwa, ikiunganisha **`vfork`** na **`execve`** katika call moja na kukubali flags:
+Kwa kawaida, michakato ilianzishwa ndani ya michakato mingine (isipokuwa PID 1) kwa kuita **`fork`** , ambayo ingeunda nakala halisi ya mchakato wa sasa, kisha **mchakato mtoto** kwa kawaida ungeita **`execve`** ili kupakia programu mpya na kuiendesha. Kisha, **`vfork`** ilianzishwa ili kuharakisha mchakato huu bila kunakili kumbukumbu.\
+Kisha **`posix_spawn`** ilianzishwa ili kuunganisha **`vfork`** na **`execve`** katika mwito mmoja na kupokea alama:
 
-- `POSIX_SPAWN_RESETIDS`: Rudisha effective ids kwenye real ids
-- `POSIX_SPAWN_SETPGROUP`: Weka uhusiano wa process group
-- `POSUX_SPAWN_SETSIGDEF`: Weka tabia chaguomsingi ya signal
-- `POSIX_SPAWN_SETSIGMASK`: Weka signal mask
-- `POSIX_SPAWN_SETEXEC`: Tekeleza kwenye process hiyo hiyo (kama `execve` yenye chaguo zaidi)
-- `POSIX_SPAWN_START_SUSPENDED`: Anza ikiwa imesimamishwa
+- `POSIX_SPAWN_RESETIDS`: Weka upya vitambulisho vinavyotumika viwe sawa na vitambulisho halisi
+- `POSIX_SPAWN_SETPGROUP`: Weka uanachama wa kikundi cha mchakato
+- `POSUX_SPAWN_SETSIGDEF`: Weka tabia chaguomsingi ya ishara
+- `POSIX_SPAWN_SETSIGMASK`: Weka barakoa ya ishara
+- `POSIX_SPAWN_SETEXEC`: Tekeleza katika mchakato huohuo (kama `execve` iliyo na chaguo zaidi)
+- `POSIX_SPAWN_START_SUSPENDED`: Anza ikiwa imesitishwa
 - `_POSIX_SPAWN_DISABLE_ASLR`: Anza bila ASLR
-- `_POSIX_SPAWN_NANO_ALLOCATOR:` Tumia Nano allocator ya libmalloc
-- `_POSIX_SPAWN_ALLOW_DATA_EXEC:` Ruhusu `rwx` kwenye data segments
-- `POSIX_SPAWN_CLOEXEC_DEFAULT`: Funga file descriptions zote kwenye exec(2) kwa chaguomsingi
-- `_POSIX_SPAWN_HIGH_BITS_ASLR:` Badilisha bits za juu za ASLR slide bila mpangilio
+- `_POSIX_SPAWN_NANO_ALLOCATOR:` Tumia kigawaji cha Nano cha libmalloc
+- `_POSIX_SPAWN_ALLOW_DATA_EXEC:` Ruhusu `rwx` kwenye sehemu za data
+- `POSIX_SPAWN_CLOEXEC_DEFAULT`: Funga maelezo yote ya faili kwa chaguomsingi wakati wa exec(2)
+- `_POSIX_SPAWN_HIGH_BITS_ASLR:` Fanya biti za juu za mtelezo wa ASLR ziwe za nasibu
 
-Zaidi ya hayo, `posix_spawn` hukubali mipangilio ya **`posix_spawnattr`** inayodhibiti vipengele vya process inayozalishwa, pamoja na maingizo ya **`posix_spawn_file_actions`** yanayorekebisha file descriptors.
+Zaidi ya hayo, `posix_spawn` hupokea mipangilio ya **`posix_spawnattr`** inayodhibiti vipengele vya mchakato ulioanzishwa na maingizo ya **`posix_spawn_file_actions`** yanayorekebisha vifafanuzi vya faili.
 
-Process inapokufa, hutuma **return code kwa parent process** (ikiwa parent imekufa, parent mpya huwa PID 1) kupitia signal `SIGCHLD`. Parent huhitaji kupata thamani hii kwa kuita `wait4()` au `waitid()`. Hadi hilo litokee, child hubaki katika hali ya zombie, ambapo bado imeorodheshwa lakini haitumii resources.
+Mchakato unapokufa, hutuma **msimbo wa kurejesha kwa mchakato mzazi** (ikiwa mzazi amekufa, mzazi mpya huwa PID 1) kupitia ishara `SIGCHLD`. Mzazi huhitaji kupata thamani hii kwa kuita `wait4()` au `waitid()`, na hadi hilo litokee, mtoto hubaki katika hali ya zombie, ambapo bado huorodheshwa lakini hautumii rasilimali.
 
-### PIDs
+### <span class="translation-source-anchor" id="pids"></span>PID
 
-PIDs, yaani process identifiers, hutambulisha process ya kipekee. Katika XNU, **PIDs** zina **bits 64**, huongezeka mfululizo na **hazifiki mwisho wala kuanza upya** (ili kuzuia matumizi mabaya).
+PID, yaani vitambulishi vya michakato, hutambulisha mchakato mmoja wa kipekee. Katika XNU, **PID** zina **biti 64** , huongezeka kwa mfuatano usiokatika na **hazizunguki kamwe** (ili kuzuia matumizi mabaya).
 
-### Process Groups, Sessions na Coalations
+### <span class="translation-source-anchor" id="process-groups-sessions--coalations"></span>Vikundi vya Michakato, Vikao na Miungano
 
-**Processes** zinaweza kuwekwa katika **groups** ili kurahisisha kuzidhibiti. Kwa mfano, commands katika shell script huwa katika process group moja, hivyo inawezekana **kuzitumia signal pamoja**, kwa mfano kwa kutumia kill.\
-Pia inawezekana **kuweka processes katika sessions**. Process inapoanzisha session (`setsid(2)`), child processes huwekwa ndani ya session hiyo, isipokuwa zianzishe session zao wenyewe.
+**Michakato** inaweza kuwekwa katika **vikundi** ili kurahisisha kuisimamia. Kwa mfano, amri katika hati ya shell zitakuwa katika kikundi kimoja cha michakato, kwa hiyo inawezekana **kuzitumia ishara pamoja** kwa kutumia kill, kwa mfano.\
+Pia inawezekana **kupanga michakato katika vipindi**. Mchakato unapoanzisha kipindi (`setsid(2)`), michakato yake ya watoto huwekwa ndani ya kipindi hicho, isipokuwa ianzishe vipindi vyake yenyewe.
 
-Coalition ni njia nyingine ya kupanga processes katika Darwin. Process inapojiunga na coalition, inaweza kufikia rasilimali za pool, kushiriki ledger au kukabiliwa na Jetsam. Coalations zina roles tofauti: Leader, XPC service, Extension.
+Coalition ni njia nyingine ya kupanga michakato katika Darwin. Mchakato unapojiunga na coalition, unaweza kufikia rasilimali za kundi, kushiriki ledger au kukabili Jetsam. Coalitions zina majukumu tofauti: Kiongozi, huduma ya XPC, Kiendelezi.
 
-### Credentials na Personae
+### <span class="translation-source-anchor" id="credentials--personae"></span>Vitambulisho na Personae
 
-Kila process huwa na **credentials** **zinazotambulisha privileges zake** katika mfumo. Kila process huwa na `uid` moja ya msingi na `gid` moja ya msingi (ingawa inaweza kuwa mwanachama wa groups kadhaa).\
-Pia inawezekana kubadilisha user na group id ikiwa binary ina bit ya `setuid/setgid`.\
-Kuna functions kadhaa za **kuweka uids/gids mpya**.
+Kila mchakato huwa na **vitambulisho** vinavyo **ainisha mapendeleo yake** katika mfumo. Kila mchakato huwa na `uid` moja ya msingi na `gid` moja ya msingi (ingawa unaweza kuwa mwanachama wa vikundi kadhaa).\
+Pia inawezekana kubadilisha kitambulisho cha mtumiaji na kikundi ikiwa programu ya mfumo ina biti ya `setuid/setgid`.\
+Kuna vitendaji kadhaa vya **kuweka uid/gid mpya**.
 
-Syscall **`persona`** hutoa seti **mbadala** ya **credentials**. Kukubali persona kunachukua uid, gid na group memberships zake **kwa wakati mmoja**. Katika [**source code**](https://github.com/apple/darwin-xnu/blob/main/bsd/sys/persona.h) inawezekana kupata struct:
+Simu ya mfumo ya **`persona`** hutoa seti **mbadala** ya **vitambulisho**. Kuchukua persona kunatumia uid, gid na uanachama wa vikundi vyake **kwa wakati mmoja**. Katika [**msimbo chanzo**](https://github.com/apple/darwin-xnu/blob/main/bsd/sys/persona.h), inawezekana kupata muundo:
 
 ```c
 struct kpersona_info { uint32_t persona_info_version;
@@ -58,43 +58,43 @@ struct kpersona_info { uint32_t persona_info_version;
 }
 ```
 
-## Taarifa za Msingi kuhusu Threads
+## <span class="translation-source-anchor" id="threads-basic-information"></span>Taarifa za Msingi za Threads
 
-1. **POSIX Threads (pthreads):** macOS inasaidia POSIX threads (`pthreads`), ambazo ni sehemu ya API ya kawaida ya threading kwa C/C++. Utekelezaji wa pthreads katika macOS unapatikana kwenye `/usr/lib/system/libsystem_pthread.dylib`, ambayo inatokana na mradi wa `libpthread` unaopatikana hadharani. Maktaba hii hutoa functions zinazohitajika kuunda na kudhibiti threads.
-2. **Kuunda Threads:** Function ya `pthread_create()` hutumika kuunda threads mpya. Ndani yake, function hii huita `bsdthread_create()`, ambayo ni system call ya kiwango cha chini inayohusu kernel ya XNU (kernel ambayo macOS imejengwa juu yake). System call hii hupokea flags mbalimbali zinazotokana na `pthread_attr` (attributes) zinazobainisha tabia ya thread, zikiwemo sera za scheduling na ukubwa wa stack.
-   - **Ukubwa Chaguomsingi wa Stack:** Ukubwa chaguomsingi wa stack kwa threads mpya ni 512 KB, ambao unatosha kwa shughuli za kawaida lakini unaweza kurekebishwa kupitia thread attributes ikiwa nafasi zaidi au ndogo inahitajika.
-3. **Uanzishaji wa Thread:** Function ya `__pthread_init()` ni muhimu wakati wa kusanidi thread, na hutumia argument ya `env[]` kuchanganua environment variables zinazoweza kujumuisha maelezo kuhusu mahali stack ilipo na ukubwa wake.
+1. **POSIX Threads (pthreads):** macOS hutumia threads za POSIX (`pthreads`), ambazo ni sehemu ya API sanifu ya threading kwa C/C++. Utekelezaji wa pthreads katika macOS unapatikana katika `/usr/lib/system/libsystem_pthread.dylib`, ambao unatokana na mradi wa `libpthread` unaopatikana hadharani. Maktaba hii hutoa vitendaji vinavyohitajika kuunda na kudhibiti threads.
+2. **Kuunda Threads:** Kitendaji cha `pthread_create()` hutumiwa kuunda threads mpya. Kwa ndani, kitendaji hiki huita `bsdthread_create()`, ambayo ni simu ya mfumo ya kiwango cha chini iliyo mahususi kwa kernel ya XNU (kernel ambayo macOS imejengwa juu yake). Simu hii ya mfumo hupokea alama mbalimbali zinazotokana na `pthread_attr` (sifa), ambazo hubainisha tabia ya thread, ikijumuisha sera za upangaji na ukubwa wa stack.
+   - **Ukubwa Chaguomsingi wa Stack:** Ukubwa chaguomsingi wa stack kwa threads mpya ni KB 512, ambao unatosha kwa shughuli za kawaida lakini unaweza kurekebishwa kupitia sifa za thread ikiwa nafasi zaidi au kidogo inahitajika.
+3. **Uanzishaji wa Thread:** Kitendaji cha `__pthread_init()` ni muhimu wakati wa kusanidi thread, na hutumia hoja ya `env[]` kuchanganua vigezo vya mazingira vinavyoweza kujumuisha maelezo kuhusu mahali na ukubwa wa stack.
 
-#### Kusitisha Thread katika macOS
+#### <span class="translation-source-anchor" id="thread-termination-in-macos"></span>Kusitishwa kwa Threads katika macOS
 
-1. **Kutoka kwenye Threads:** Kwa kawaida threads husitishwa kwa kuita `pthread_exit()`. Function hii huruhusu thread kutoka kwa usafi, ikifanya usafishaji unaohitajika na kuiwezesha thread kutuma thamani ya kurudi kwa threads zozote zinazojiunga nayo.
-2. **Usafishaji wa Thread:** Baada ya kuita `pthread_exit()`, function ya `pthread_terminate()` huitwa ili kuondoa miundo yote inayohusishwa na thread. Hutoa Mach thread ports (Mach ni mfumo mdogo wa mawasiliano katika kernel ya XNU) na kuita `bsdthread_terminate`, syscall inayoondoa miundo ya kiwango cha kernel inayohusishwa na thread.
+1. **Kumaliza Threads:** Kwa kawaida threads husitishwa kwa kuita `pthread_exit()`. Kitendaji hiki huruhusu thread kutoka kwa usafi, kikifanya usafishaji unaohitajika na kuiruhusu thread kutuma thamani ya marejesho kwa thread zozote zinazojiunga nayo.
+2. **Usafishaji wa Thread:** Baada ya kuita `pthread_exit()`, kitendaji cha `pthread_terminate()` huitwa, na hushughulikia uondoaji wa miundo yote ya thread inayohusishwa. Hutoa nafasi iliyotengwa kwa milango ya thread ya Mach (Mach ni mfumo mdogo wa mawasiliano katika kernel ya XNU) na kuita `bsdthread_terminate`, simu ya mfumo inayoondoa miundo ya kiwango cha kernel inayohusishwa na thread.
 
-#### Mbinu za Synchronization
+#### <span class="translation-source-anchor" id="synchronization-mechanisms"></span>Mifumo ya Usawazishaji
 
-Ili kudhibiti ufikiaji wa rasilimali zinazoshirikiwa na kuepuka race conditions, macOS hutoa primitives kadhaa za synchronization. Hizi ni muhimu katika mazingira ya multi-threading ili kuhakikisha uadilifu wa data na uthabiti wa mfumo:
+Ili kudhibiti ufikiaji wa rasilimali zinazoshirikiwa na kuepuka hali za mashindano, macOS hutoa primitivi kadhaa za usawazishaji. Hizi ni muhimu katika mazingira yenye nyuzi nyingi ili kuhakikisha uadilifu wa data na uthabiti wa mfumo:
 
-1. **Mutexes:**
-   - **Regular Mutex (Signature: 0x4D555458):** Mutex ya kawaida yenye ukubwa wa kumbukumbu wa bytes 60 (bytes 56 za mutex na bytes 4 za signature).
-   - **Fast Mutex (Signature: 0x4d55545A):** Inafanana na regular mutex lakini imeboreshwa kwa operations za haraka zaidi, na pia ina ukubwa wa bytes 60.
-2. **Condition Variables:**
-   - Hutumika kusubiri hali fulani zitokee, na ina ukubwa wa bytes 44 (bytes 40 pamoja na signature ya bytes 4).
-   - **Condition Variable Attributes (Signature: 0x434e4441):** Configuration attributes za condition variables, zenye ukubwa wa bytes 12.
-3. **Once Variable (Signature: 0x4f4e4345):**
-   - Huhakikisha kuwa kipande cha code ya uanzishaji kinatekelezwa mara moja tu. Ukubwa wake ni bytes 12.
-4. **Read-Write Locks:**
-   - Huruhusu readers wengi au writer mmoja kwa wakati mmoja, na kuwezesha ufikiaji bora wa data inayoshirikiwa.
-   - **Read Write Lock (Signature: 0x52574c4b):** Ina ukubwa wa bytes 196.
-   - **Read Write Lock Attributes (Signature: 0x52574c41):** Attributes za read-write locks, zenye ukubwa wa bytes 20.
+1. **Muteksi:**
+   - **Muteksi ya Kawaida (Sahihi: 0x4D555458):** Muteksi ya kawaida yenye matumizi ya kumbukumbu ya baiti 60 (baiti 56 za muteksi na baiti 4 za sahihi).
+   - **Muteksi ya Haraka (Sahihi: 0x4d55545A):** Inafanana na muteksi ya kawaida lakini imeboreshwa kwa operesheni za haraka zaidi, na pia ina ukubwa wa baiti 60.
+2. **Vigeu vya Masharti:**
+   - Hutumika kusubiri masharti fulani yatokee, na vina ukubwa wa baiti 44 (baiti 40 pamoja na sahihi ya baiti 4).
+   - **Sifa za Kigeu cha Masharti (Sahihi: 0x434e4441):** Sifa za usanidi wa vigeu vya masharti, zenye ukubwa wa baiti 12.
+3. **Kigeu cha Mara Moja (Sahihi: 0x4f4e4345):**
+   - Huhakikisha kwamba kipande cha msimbo wa uanzishaji kinaendeshwa mara moja tu. Ukubwa wake ni baiti 12.
+4. **Vifuli vya Kusoma-Kuandika:**
+   - Huruhusu wasomaji wengi au mwandishi mmoja kwa wakati mmoja, hivyo kuwezesha ufikiaji bora wa data inayoshirikiwa.
+   - **Kifuli cha Kusoma-Kuandika (Sahihi: 0x52574c4b):** Kina ukubwa wa baiti 196.
+   - **Sifa za Kifuli cha Kusoma-Kuandika (Sahihi: 0x52574c41):** Sifa za vifuli vya kusoma-kuandika, zenye ukubwa wa baiti 20.
 
 > [!TIP]
-> Bytes 4 za mwisho za objects hizo hutumika kutambua overflows.
+> Baiti 4 za mwisho za vitu hivyo hutumika kugundua kufurika kwa bafa.
 
-### Thread Local Variables (TLV)
+### <span class="translation-source-anchor" id="thread-local-variables-tlv"></span>Vigeu vya Ndani vya Nyuzi (TLV)
 
-**Thread Local Variables (TLV)** katika muktadha wa faili za Mach-O (muundo wa executables katika macOS) hutumika kutangaza variables zinazohusika na **kila thread** katika application yenye threads nyingi. Hii huhakikisha kuwa kila thread ina instance yake tofauti ya variable, na kutoa njia ya kuepuka migongano na kudumisha uadilifu wa data bila kuhitaji mbinu za wazi za synchronization kama mutexes.
+**Vigeu vya Ndani vya Nyuzi (TLV)** katika muktadha wa faili za Mach-O (umbizo la vitekelezwa katika macOS) hutumika kutangaza vigeu vinavyohusu **kila nyuzi** katika programu yenye nyuzi nyingi. Hii huhakikisha kwamba kila nyuzi ina nakala yake tofauti ya kigeu, na kutoa njia ya kuepuka migongano na kudumisha uadilifu wa data bila kuhitaji mifumo ya wazi ya usawazishaji kama vile muteksi.
 
-Katika C na lugha zinazohusiana, unaweza kutangaza variable ya thread-local kwa kutumia keyword ya **`__thread`**. Hivi ndivyo inavyofanya kazi katika mfano wako:
+Katika C na lugha zinazohusiana, unaweza kutangaza kigeu cha ndani cha nyuzi kwa kutumia neno kuu **`__thread`** . Hivi ndivyo kinavyofanya kazi katika mfano wako:
 
 ```c
 cCopy code__thread int tlv_var;
@@ -104,265 +104,265 @@ void main (int argc, char **argv){
 }
 ```
 
-Kipande hiki kinafafanua `tlv_var` kama variable ya thread-local. Kila thread inayoendesha msimbo huu itakuwa na `tlv_var` yake, na mabadiliko ambayo thread moja hufanya kwenye `tlv_var` hayataathiri `tlv_var` katika thread nyingine.
+Kipande hiki cha msimbo kinafafanua `tlv_var` kama kigeu cha ndani cha nyuzi. Kila nyuzi inayoendesha msimbo huu itakuwa na `tlv_var` yake, na mabadiliko yanayofanywa na nyuzi moja kwenye `tlv_var` hayataathiri `tlv_var` katika nyuzi nyingine.
 
-Katika binary ya Mach-O, data inayohusiana na variable za thread-local hupangwa katika sehemu maalum:
+Katika programu ya Mach-O, data inayohusiana na vigeu vya ndani vya nyuzi hupangwa katika sehemu maalum:
 
-- **`__DATA.__thread_vars`**: Sehemu hii ina metadata kuhusu variable za thread-local, kama vile aina zake na hali ya uanzishaji.
-- **`__DATA.__thread_bss`**: Sehemu hii hutumiwa kwa variable za thread-local ambazo hazijawekewa thamani ya awali waziwazi. Ni sehemu ya kumbukumbu iliyotengwa kwa data inayoanzishwa kwa sifuri.
+- **`__DATA.__thread_vars`**: Sehemu hii ina metadata kuhusu vigeu vya ndani vya nyuzi, kama vile aina zake na hali ya uanzishaji.
+- **`__DATA.__thread_bss`**: Sehemu hii hutumika kwa vigeu vya ndani vya nyuzi ambavyo havijaanzishwa waziwazi. Ni sehemu ya kumbukumbu iliyotengwa kwa data inayoanzishwa kuwa sufuri.
 
-Mach-O pia hutoa API maalum inayoitwa **`tlv_atexit`** ya kusimamia variable za thread-local thread inapomaliza. API hii huruhusu **kusajili destructors**—function maalum zinazosafisha data ya thread-local thread inapositishwa.
+Mach-O pia hutoa API maalum inayoitwa **`tlv_atexit`** ya kudhibiti vigeu vya ndani vya nyuzi nyuzi inapotoka. API hii hukuruhusu **kusajili vitendaji vya uharibifu**—vitendaji maalum vinavyosafisha data ya ndani ya nyuzi wakati nyuzi inapokoma.
 
-### Vipaumbele vya Thread
+### <span class="translation-source-anchor" id="threading-priorities"></span>Vipaumbele vya nyuzi za utekelezaji
 
-Kuelewa vipaumbele vya thread kunahusisha kuangalia jinsi mfumo wa uendeshaji unavyoamua ni thread zipi zitakazoendeshwa na lini. Uamuzi huu huathiriwa na kiwango cha kipaumbele kilichopewa kila thread. Katika macOS na mifumo inayofanana na Unix, hili hushughulikiwa kwa kutumia dhana kama `nice`, `renice`, na madarasa ya Quality of Service (QoS).
+Kuelewa vipaumbele vya nyuzi za utekelezaji kunahusisha kuchunguza jinsi mfumo wa uendeshaji unavyoamua ni nyuzi zipi zitekelezwe na wakati gani. Uamuzi huu huathiriwa na kiwango cha kipaumbele kilichowekwa kwa kila uzi. Katika mifumo ya macOS na inayofanana na Unix, hili hushughulikiwa kwa kutumia dhana kama `nice`, `renice` na madarasa ya Ubora wa Huduma (QoS).
 
-#### Nice na Renice
+#### <span class="translation-source-anchor" id="nice-and-renice"></span>Nice na Renice
 
-1. **Nice:**
-   - Thamani ya `nice` ya mchakato ni nambari inayoathiri kipaumbele chake. Kila mchakato una thamani ya nice kati ya -20 (kipaumbele cha juu zaidi) na 19 (kipaumbele cha chini zaidi). Thamani ya kawaida ya nice wakati mchakato unapoundwa kwa kawaida ni 0.
-   - Thamani ya chini ya nice (inayokaribia -20) hufanya mchakato uwe "mbinafsi" zaidi, na kuupa muda mwingi zaidi wa CPU ikilinganishwa na michakato mingine yenye thamani za nice zilizo juu zaidi.
-2. **Renice:**
-   - `renice` ni amri inayotumiwa kubadilisha thamani ya nice ya mchakato ambao tayari unaendeshwa. Inaweza kutumiwa kurekebisha kipaumbele cha michakato wakati wa utekelezaji, kwa kuongeza au kupunguza mgao wake wa muda wa CPU kulingana na thamani mpya za nice.
+1. **Nzuri:**
+   - Thamani ya `nice` ya mchakato ni nambari inayoathiri kipaumbele chake. Kila mchakato una thamani ya nice kuanzia -20 (kipaumbele cha juu zaidi) hadi 19 (kipaumbele cha chini zaidi). Kwa kawaida, thamani ya nice ya chaguomsingi wakati mchakato unapoundwa ni 0.
+   - Thamani ya chini ya nice (iliyo karibu zaidi na -20) huufanya mchakato kuwa na «ubinafsi» zaidi, na kuupa muda zaidi wa CPU ikilinganishwa na michakato mingine yenye thamani za juu za nice.
+2. **Badilisha kipaumbele:**
+   - `renice` ni amri inayotumiwa kubadilisha thamani ya nice ya mchakato ambao tayari unaendeshwa. Inaweza kutumiwa kurekebisha kipaumbele cha michakato kwa wakati halisi, kwa kuongeza au kupunguza mgao wake wa muda wa CPU kulingana na thamani mpya za nice.
    - Kwa mfano, ikiwa mchakato unahitaji rasilimali zaidi za CPU kwa muda, unaweza kupunguza thamani yake ya nice kwa kutumia `renice`.
 
-#### Madarasa ya Quality of Service (QoS)
+#### <span class="translation-source-anchor" id="quality-of-service-qos-classes"></span>Madarasa ya Ubora wa Huduma (QoS)
 
-Madarasa ya QoS ni njia ya kisasa zaidi ya kushughulikia vipaumbele vya thread, hasa katika mifumo kama macOS inayotumia **Grand Central Dispatch (GCD)**. Madarasa ya QoS huruhusu developers **kuainisha** kazi katika viwango tofauti kulingana na umuhimu au uharaka wake. macOS husimamia vipaumbele vya thread kiotomatiki kulingana na madarasa haya ya QoS:
+Madarasa ya QoS ni mbinu ya kisasa zaidi ya kushughulikia vipaumbele vya nyuzi za utekelezaji, hasa katika mifumo kama macOS inayotumia **Grand Central Dispatch (GCD)**. Madarasa ya QoS huwawezesha wasanidi programu **kuainisha** kazi katika viwango tofauti kulingana na umuhimu au uharaka wake. macOS hudhibiti upangaji wa vipaumbele vya nyuzi kiotomatiki kulingana na madarasa haya ya QoS:
 
-1. **User Interactive:**
-   - Darasa hili ni la kazi zinazoingiliana na mtumiaji wakati huo au zinazohitaji matokeo ya haraka ili kutoa matumizi mazuri kwa mtumiaji. Kazi hizi hupewa kipaumbele cha juu zaidi ili kiolesura kiendelee kuitikia (kwa mfano, uhuishaji au ushughulikiaji wa matukio).
-2. **User Initiated:**
-   - Kazi ambazo mtumiaji ameanzisha na anatarajia matokeo ya haraka, kama kufungua hati au kubofya kitufe kinachohitaji hesabu. Kazi hizi zina kipaumbele cha juu, lakini kiko chini ya User Interactive.
-3. **Utility:**
-   - Kazi hizi huchukua muda mrefu na kwa kawaida huonyesha kiashiria cha maendeleo (kwa mfano, kupakua faili au kuingiza data). Kipaumbele chake ni cha chini kuliko kazi zilizoanzishwa na mtumiaji, na hazihitaji kukamilika mara moja.
-4. **Background:**
-   - Darasa hili ni la kazi zinazoendeshwa chinichini na hazionekani kwa mtumiaji. Hizi zinaweza kuwa kazi kama kuorodhesha, kusawazisha au kuhifadhi nakala rudufu. Zina kipaumbele cha chini zaidi na athari ndogo kwa utendaji wa mfumo.
+1. **Mwingiliano na Mtumiaji:**
+   - Darasa hili ni la kazi zinazoingiliana na mtumiaji kwa sasa au zinazohitaji matokeo ya haraka ili kutoa matumizi mazuri kwa mtumiaji. Kazi hizi hupewa kipaumbele cha juu zaidi ili kiolesura kiendelee kuitikia (kwa mfano, uhuishaji au ushughulikiaji wa matukio).
+2. **Imeanzishwa na Mtumiaji:**
+   - Kazi ambazo mtumiaji huzianzisha na kutarajia matokeo ya haraka, kama vile kufungua hati au kubofya kitufe kinachohitaji ukokotoaji. Hizi zina kipaumbele cha juu, lakini chini ya kazi za mwingiliano na mtumiaji.
+3. **Huduma:**
+   - Kazi hizi huchukua muda mrefu na kwa kawaida huonyesha kiashiria cha maendeleo (kwa mfano, kupakua faili au kuleta data). Zina kipaumbele cha chini kuliko kazi zilizoanzishwa na mtumiaji na si lazima zikamilike mara moja.
+4. **Usuli:**
+   - Darasa hili ni la kazi zinazofanya kazi chinichini na hazionekani kwa mtumiaji. Hizi zinaweza kuwa kazi kama kuorodhesha, kusawazisha au kuhifadhi nakala rudufu. Zina kipaumbele cha chini zaidi na athari ndogo sana kwenye utendaji wa mfumo.
 
-Kwa kutumia madarasa ya QoS, developers hawahitaji kusimamia nambari hususa za vipaumbele, bali huzingatia aina ya kazi; kisha mfumo huboresha rasilimali za CPU ipasavyo.
+Kwa kutumia madarasa ya QoS, wasanidi programu hawahitaji kudhibiti nambari mahususi za vipaumbele; badala yake, wanaweza kuzingatia aina ya kazi, huku mfumo ukiboresha rasilimali za CPU ipasavyo.
 
-Zaidi ya hayo, kuna **sera tofauti za upangaji wa thread** zinazobainisha seti ya vigezo vya upangaji ambavyo scheduler itazingatia. Hili linaweza kufanywa kwa kutumia `thread_policy_[set/get]`. Linaweza kuwa na manufaa katika mashambulizi ya race condition.
+Zaidi ya hayo, kuna **sera tofauti za upangaji wa nyuzi** zinazotumiwa kubainisha seti ya vigezo vya upangaji ambavyo kipangaji kitazingatia. Hili linaweza kufanywa kwa kutumia `thread_policy_[set/get]`. Hili linaweza kuwa na manufaa katika mashambulizi ya hali ya mbio.
 
-## Matumizi Mabaya ya Michakato ya macOS
+## <span class="translation-source-anchor" id="macos-process-abuse-1"></span>Matumizi Mabaya ya Michakato ya macOS
 
-macOS hutoa mbinu nyingi za **michakato kuingiliana, kuwasiliana na kushiriki data**. Ingawa mbinu hizi ni muhimu kwa uendeshaji wa kawaida wa mfumo, washambuliaji wanaweza kuzitumia vibaya kwa injection, utekelezaji wa msimbo au ufikiaji wa data.
+macOS hutoa mbinu nyingi za **michakato kuingiliana, kuwasiliana na kushiriki data**. Ingawa mbinu hizi ni muhimu kwa utendaji wa kawaida wa mfumo, washambuliaji wanaweza kuzitumia vibaya kwa ajili ya kudunga msimbo, kutekeleza msimbo au kufikia data.
 
-### Library Injection
+### <span class="translation-source-anchor" id="library-injection"></span>Uingizaji wa Maktaba
 
-Library Injection ni mbinu ambayo mshambuliaji **hulazimisha mchakato kupakia library hasidi**. Baada ya kuingizwa, library huendeshwa katika muktadha wa mchakato lengwa, na kumpa mshambuliaji ruhusa na ufikiaji sawa na wa mchakato huo.
+Uingizaji wa maktaba ni mbinu ambayo mshambuliaji **hulazimisha mchakato kupakia maktaba hasidi**. Baada ya kuingizwa, maktaba hiyo hutekelezwa katika muktadha wa mchakato lengwa, na kumpa mshambuliaji ruhusa na ufikiaji sawa na wa mchakato huo.
 
 
 {{#ref}}
 macos-library-injection/
 {{#endref}}
 
-### Reflective Mach-O Loading
+### <span class="translation-source-anchor" id="reflective-mach-o-loading"></span>Upakiaji wa Mach-O wa Tafakari
 
 {{#ref}}
 reflective-mach-o-loading.md
 {{#endref}}
 
-### Function Hooking
+### <span class="translation-source-anchor" id="function-hooking"></span>Utekelezaji wa Hook za Kazi
 
-Function Hooking huhusisha **kunasa miito ya function** au ujumbe ndani ya msimbo wa programu. Kwa ku-hook function, mshambuliaji anaweza **kubadilisha tabia** ya mchakato, kuchunguza data nyeti au hata kudhibiti mtiririko wa utekelezaji.
+Utekelezaji wa hook za kazi huhusisha **kunasa miito ya kazi** au ujumbe ndani ya msimbo wa programu. Kwa kuweka hook kwenye kazi, mshambuliaji anaweza **kubadilisha tabia** ya mchakato, kuchunguza data nyeti, au hata kudhibiti mtiririko wa utekelezaji.
 
 
 {{#ref}}
 macos-function-hooking.md
 {{#endref}}
 
-### ARM64/ARM64e Call-Stack Spoofing
+### <span class="translation-source-anchor" id="arm64arm64e-call-stack-spoofing"></span>Ughushi wa Rafu ya Miito ya ARM64/ARM64e
 
-Ukurasa huu unahusu metadata ya ARM64 unwind, vizuizi vya PAC vya arm64e na minyororo ya simu bandia.
+Ukurasa huu unahusu metadata ya unwind ya ARM64, vizuizi vya PAC vya arm64e, na minyororo ya miito ya sanisia.
 
 {{#ref}}
 arm64-arm64e-call-stack-spoofing.md
 {{#endref}}
 
-### Inter Process Communication
+### <span class="translation-source-anchor" id="inter-process-communication"></span>Mawasiliano baina ya Michakato
 
-Inter Process Communication (IPC) hurejelea mbinu tofauti ambazo michakato tofauti **hutumia kushiriki na kubadilishana data**. Ingawa IPC ni muhimu kwa programu nyingi halali, inaweza pia kutumiwa vibaya kukwepa utenganishaji wa michakato, kuvuja taarifa nyeti au kutekeleza vitendo visivyoidhinishwa.
+Mawasiliano baina ya michakato (IPC) hurejelea mbinu mbalimbali ambazo michakato tofauti **hutumia kushiriki na kubadilishana data**. Ingawa IPC ni muhimu kwa programu nyingi halali, inaweza pia kutumiwa vibaya kuvuruga utengano wa michakato, kufichua taarifa nyeti, au kutekeleza vitendo visivyoidhinishwa.
 
 
 {{#ref}}
 macos-ipc-inter-process-communication/
 {{#endref}}
 
-### Electron Applications Injection
+### <span class="translation-source-anchor" id="electron-applications-injection"></span>Uingizaji katika Programu za Electron
 
-Programu za Electron zinazoendeshwa zikiwa na env variables maalum zinaweza kuwa hatarini kwa process injection:
+Programu za Electron zinazoendeshwa zikiwa na vigezo maalum vya mazingira zinaweza kuwa katika hatari ya uingizaji wa michakato:
 
 
 {{#ref}}
 macos-electron-applications-injection.md
 {{#endref}}
 
-### Chromium Injection
+### <span class="translation-source-anchor" id="chromium-injection"></span>Uingizaji wa Chromium
 
-Inawezekana kutumia flags `--load-extension` na `--use-fake-ui-for-media-stream` kutekeleza **shambulizi la man in the browser**, na hivyo kuiba mibofyo ya vitufe, trafiki na cookies, na kuingiza scripts kwenye kurasa...:
+Inawezekana kutumia alama `--load-extension` na `--use-fake-ui-for-media-stream` kutekeleza **shambulio la mtu-katikati-ya-kivinjari** linalowezesha kuiba mibofyo ya vitufe, trafiki, vidakuzi, kuingiza hati kwenye kurasa...:
 
 
 {{#ref}}
 macos-chromium-injection.md
 {{#endref}}
 
-### Dirty NIB
+### <span class="translation-source-anchor" id="dirty-nib"></span>NIB Hasidi
 
-Faili za NIB **hufafanua vipengele vya user interface (UI)** na mwingiliano wake ndani ya programu. Hata hivyo, zinaweza **kutekeleza amri kiholela**, na **Gatekeeper haizuii** programu ambayo tayari imeendeshwa kuendeshwa tena ikiwa **faili ya NIB imebadilishwa**. Kwa hiyo, zinaweza kutumiwa kufanya programu yoyote kutekeleza amri kiholela:
+Faili za NIB **hufafanua vipengele vya kiolesura cha mtumiaji (UI)** na mwingiliano wake ndani ya programu. Hata hivyo, zinaweza **kutekeleza amri kiholela** , na **Gatekeeper haizuii** programu iliyotekelezwa tayari kutekelezwa tena ikiwa **faili ya NIB imebadilishwa**. Kwa hiyo, zinaweza kutumiwa kusababisha programu yoyote kutekeleza amri kiholela:
 
 
 {{#ref}}
 macos-dirty-nib.md
 {{#endref}}
 
-### Java Applications Injection
+### <span class="translation-source-anchor" id="java-applications-injection"></span>Uingizaji katika Programu za Java
 
-Inawezekana kuingiza chaguo za JVM kupitia **`_JAVA_OPTIONS`**, **`JAVA_TOOL_OPTIONS`**, au **`JDK_JAVA_OPTIONS`** na kupakia Java au native agent kabla programu haijaanza.
+Inawezekana kuingiza chaguo za JVM kupitia **`_JAVA_OPTIONS`**, **`JAVA_TOOL_OPTIONS`**, au **`JDK_JAVA_OPTIONS`** na kupakia wakala wa Java au wa mfumo asilia kabla ya programu kuanza.
 
 
 {{#ref}}
 macos-java-apps-injection.md
 {{#endref}}
 
-### Node.js Injection
+### <span class="translation-source-anchor" id="nodejs-injection"></span>Uingizaji wa Node.js
 
-**`NODE_OPTIONS`** hupakia mapema JavaScript ya mshambuliaji kupitia `--require` (faili) au `--import data:text/javascript,…` (bila faili, Node ≥ 20.6); **`NODE_REPL_EXTERNAL_MODULE`** hupakia module kwenye REPL inayoingiliana, na **`ELECTRON_RUN_AS_NODE`** huwezesha tena haya yote kwenye binary za Electron.
+**`NODE_OPTIONS`** hupakia mapema JavaScript ya mshambuliaji kupitia `--require` (faili) au `--import data:text/javascript,…` (bila faili, Node ≥ 20.6); **`NODE_REPL_EXTERNAL_MODULE`** hupakia moduli kwenye REPL shirikishi, na **`ELECTRON_RUN_AS_NODE`** huwasha tena vipengele hivi vyote kwenye programu za Electron.
 
 {{#ref}}
 macos-nodejs-applications-injection.md
 {{#endref}}
 
-### .Net Applications Injection
+### <span class="translation-source-anchor" id="net-applications-injection"></span>Uingizaji katika Programu za .Net
 
-Inawezekana kuingiza msimbo kwenye programu za .NET kupitia **`DOTNET_STARTUP_HOOKS`** kabla ya `Main`, au kutumia vibaya utendaji wa debugging wa .NET wakati masharti yake ya awali yametimizwa.
+Inawezekana kuingiza msimbo kwenye programu za .NET kupitia **`DOTNET_STARTUP_HOOKS`** kabla ya `Main`, au kutumia vibaya utendakazi wa utatuzi wa hitilafu wa .NET wakati masharti yake ya awali yametimizwa.
 
 
 {{#ref}}
 macos-.net-applications-injection.md
 {{#endref}}
 
-### Shell Injection
+### <span class="translation-source-anchor" id="shell-injection"></span>Uingizaji wa Amri za Shell
 
-Bash isiyoingiliana husoma **`BASH_ENV`**; shells za POSIX zinazoingiliana husoma **`ENV`**; zsh husoma **`$ZDOTDIR/.zshenv`**; na fish husoma usanidi ulio chini ya **`XDG_CONFIG_HOME`** au **`XDG_DATA_DIRS`**. Kila moja inaweza kutekeleza faili ya startup inayodhibitiwa kabla ya amri iliyokusudiwa. Bash pia huendesha command substitution iliyowekwa kwenye **`PS4`** kila xtrace inapowashwa (kwa mfano, kupitia **`SHELLOPTS=xtrace`** iliyorithiwa):
+Bash isiyoingiliana husoma **`BASH_ENV`**; shell za POSIX zinazoingiliana husoma **`ENV`**; zsh husoma **`$ZDOTDIR/.zshenv`**; na fish husoma usanidi ulio chini ya **`XDG_CONFIG_HOME`** au **`XDG_DATA_DIRS`**. Kila moja inaweza kutekeleza faili ya uanzishaji inayodhibitiwa kabla ya amri iliyokusudiwa. Bash pia huendesha ubadilishaji wa amri uliowekwa katika **`PS4`** kila mara xtrace inapowashwa (kwa mfano, **`SHELLOPTS=xtrace`** iliyorithiwa):
 
 {{#ref}}
 macos-bash-applications-injection.md
 {{#endref}}
 
-### Shell stdin command smuggling
+### <span class="translation-source-anchor" id="shell-stdin-command-smuggling"></span>Kuingiza amri za Shell kupitia stdin
 
-Kuanzisha `/bin/zsh -s` husababisha shell kusoma programu kutoka kwa standard input. Kwa hiyo, downloader inay nakili hati yenye muundo isiyoaminika kwenye stdin ya child bila kuichanganua kwanza, hugeuza hati nzima kuwa chanzo cha shell. Loader moja iliyozingatiwa ilipitisha faili ya iCalendar ya umma kupitia anonymous pipe, mstari kwa mstari. Metadata ya kalenda ilishindwa kama amri, lakini zsh iliendelea hadi ilipofikia mistari inayoweza kutekelezwa iliyowekwa baada ya `DESCRIPTION:`. Mistari hiyo ilipakua na kuwasha application bundle iliyofuata. Aina ya maudhui iliyotarajiwa na uhosting unaoaminika wa carrier havikufanya hili liwe salama; mpaka hatari ulikuwa kupitisha bytes zake kwa interpreter.<sup>[[5]](#references)</sup>
+Kuanzisha `/bin/zsh -s` husababisha shell kusoma programu kutoka kwenye ingizo la kawaida. Kwa hiyo, kipakua kinachonakili hati iliyopangwa isiyoaminika hadi kwenye stdin ya mchakato tanzu bila kuichanganua kwanza hugeuza hati nzima kuwa msimbo chanzo wa shell. Kipakiaji kimoja kilichoonekana kilipitisha faili ya umma ya iCalendar kupitia bomba lisilo na jina, mstari kwa mstari. Metadata ya kalenda ilishindwa kutekelezwa kama amri, lakini zsh iliendelea hadi ilipofikia mistari inayoweza kutekelezwa iliyowekwa baada ya `DESCRIPTION:`. Mistari hiyo ilipakua na kuzindua kifurushi kilichofuata cha programu. Aina ya maudhui iliyotarajiwa ya chombo hicho na upangishaji wake unaoaminika havikukifanya kiwe salama; mpaka hatari ulikuwa kupeleka baiti zake kwa kitafsiri.<sup>[[5]](#references)</sup>
 
-Hatua zinazohusiana zimefafanuliwa katika [Mach-O overlays](../macos-files-folders-and-binaries/universal-binaries-and-mach-o-format.md), [Gatekeeper and quarantine](../macos-security-protections/macos-gatekeeper.md), na [macOS auto-start locations](../../macos-auto-start-locations.md).
+Hatua zinazohusiana zimefafanuliwa katika [viwekeleo vya Mach-O](../macos-files-folders-and-binaries/universal-binaries-and-mach-o-format.md), [Gatekeeper na karantini](../macos-security-protections/macos-gatekeeper.md), na [maeneo ya kujianzisha kiotomatiki ya macOS](../../macos-auto-start-locations.md).
 
-### PHP Injection
+### <span class="translation-source-anchor" id="php-injection"></span>Uingizaji wa PHP
 
-**`PHPRC`** au **`PHP_INI_SCAN_DIR`** zinaweza kupakia usanidi wa PHP unaodhibitiwa ambao **`auto_prepend_file`** yake hutekelezwa kabla ya script lengwa.
+**`PHPRC`** au **`PHP_INI_SCAN_DIR`** zinaweza kupakia usanidi wa PHP unaodhibitiwa ambao **`auto_prepend_file`** yake hutekelezwa kabla ya hati lengwa.
 
-[Usanidi wa PHP na injection ya startup kupitia `auto_prepend_file`](macos-interpreter-startup-file-injection.md#php-startup-configuration).
+[Usanidi wa PHP na uingizaji wa uanzishaji kupitia `auto_prepend_file`](macos-interpreter-startup-file-injection.md#php-startup-configuration).
 
-### Lua Injection
+### <span class="translation-source-anchor" id="lua-injection"></span>Uingizaji wa Lua
 
-Lua interpreter inayojitegemea hutekeleza msimbo au `@file` kutoka **`LUA_INIT`** (au toleo lake mahususi) kabla ya kushughulikia script lengwa.
+Kitafsiri cha Lua kinachojitegemea hutekeleza msimbo au `@file` kutoka **`LUA_INIT`** (au toleo lake mahususi) kabla ya kuchakata hati lengwa.
 
-[Injection ya startup ya Lua kupitia `LUA_INIT` (faili na msimbo wa ndani)](macos-interpreter-startup-file-injection.md#lua-startup-code).
+[Uingizaji wa uanzishaji wa Lua kupitia `LUA_INIT` (faili na msimbo wa ndani)](macos-interpreter-startup-file-injection.md#lua-startup-code).
 
-### R Injection
+### <span class="translation-source-anchor" id="r-injection"></span>Uingizaji wa R
 
-**`R_PROFILE_USER`** na **`R_PROFILE`** huelekeza kwenye startup profiles zilizo na msimbo wa R. **`R_DEFAULT_PACKAGES`** / **`R_SCRIPT_DEFAULT_PACKAGES`** pamoja na njia ya R library vinaweza badala yake kupakia kiotomatiki package iliyosakinishwa.
+**`R_PROFILE_USER`** na **`R_PROFILE`** huelekeza upya wasifu wa uanzishaji ulio na msimbo wa R. **`R_DEFAULT_PACKAGES`** / **`R_SCRIPT_DEFAULT_PACKAGES`** pamoja na njia ya maktaba ya R vinaweza badala yake kupakia kiotomatiki kifurushi kilichosakinishwa.
 
-[Startup profiles za R na upakiaji wa package](macos-interpreter-startup-file-injection.md#r-startup-profiles-and-package-loading)
+[Wasifu wa uanzishaji wa R na upakiaji wa vifurushi](macos-interpreter-startup-file-injection.md#r-startup-profiles-and-package-loading)
 
-### Julia Injection
+### <span class="translation-source-anchor" id="julia-injection"></span>Uingizaji wa Julia
 
-**`JULIA_DEPOT_PATH`** huelekeza kwenye depot ambayo `config/startup.jl` yake hutekelezwa kiotomatiki.
+**`JULIA_DEPOT_PATH`** huelekeza upya hazina ambayo `config/startup.jl` yake hutekelezwa kiotomatiki.
 
-[Injection ya Julia kupitia `JULIA_DEPOT_PATH` na `startup.jl`](macos-interpreter-startup-file-injection.md#julia-startup-depot).
+[Kuingiza msimbo kupitia Julia `JULIA_DEPOT_PATH` na `startup.jl`](macos-interpreter-startup-file-injection.md#julia-startup-depot).
 
-### Erlang and Elixir Injection
+### <span class="translation-source-anchor" id="erlang-and-elixir-injection"></span>Uingizaji Msimbo kupitia Erlang na Elixir
 
-**`ERL_AFLAGS`**, **`ERL_FLAGS`**, au **`ERL_ZFLAGS`** zinaweza kuingiza expression ya Erlang VM **`-eval`** bila kuhitaji faili ya payload; workloads za Elixir kwa kawaida huanzisha VM hiyo hiyo.
+**`ERL_AFLAGS`**, **`ERL_FLAGS`**, au **`ERL_ZFLAGS`** zinaweza kuingiza usemi wa Erlang VM wa **`-eval`** bila kuhitaji faili ya mzigo ; programu za Elixir kwa kawaida huanzisha VM hiyo hiyo.
 
-[Injection ya flags za Erlang/Elixir VM](macos-interpreter-startup-file-injection.md#erlang-and-elixir-vm-flags)
+[Uingizaji wa alama za VM ya Erlang/Elixir](macos-interpreter-startup-file-injection.md#erlang-and-elixir-vm-flags)
 
-### GNU Octave Injection
+### <span class="translation-source-anchor" id="gnu-octave-injection"></span>Uingizaji Msimbo kupitia GNU Octave
 
-**`OCTAVE_SITE_INITFILE`** na **`OCTAVE_VERSION_INITFILE`** huelekeza kwenye startup scripts za Octave.
+**`OCTAVE_SITE_INITFILE`** na **`OCTAVE_VERSION_INITFILE`** huelekeza upya hati za uanzishaji za Octave.
 
-[Injection ya startup-file ya GNU Octave](macos-interpreter-startup-file-injection.md#gnu-octave-startup-files).
+[Uingizaji msimbo kupitia faili ya uanzishaji ya GNU Octave](macos-interpreter-startup-file-injection.md#gnu-octave-startup-files).
 
-### PowerShell Injection
+### <span class="translation-source-anchor" id="powershell-injection"></span>Uingizaji Msimbo kupitia PowerShell
 
-`pwsh` ni programu ya .NET inayofanya kazi kwenye mifumo mbalimbali, kwa hiyo env variables kadhaa huwezesha utekelezaji kabla ya amri: **`XDG_CONFIG_HOME`** huelekeza kwenye profile scripts zinazoendeshwa wakati wa startup, **`PSModulePath`** huteka nyara upakiaji wa module kiotomatiki (`.psm1` iliyowekwa hutekelezwa wakati wa ku-import na inaweza kufunika cmdlets zilizojengewa ndani), na variables za .NET **`CORECLR_PROFILER`**/**`COR_PROFILER`** na **`DOTNET_STARTUP_HOOKS`** hupakia msimbo wa mshambuliaji kwenye mchakato kabla ya `Main`.
+`pwsh` ni programu ya .NET inayotumika kwenye majukwaa mbalimbali, kwa hiyo vigeu kadhaa vya mazingira huruhusu utekelezaji kabla ya amri: **`XDG_CONFIG_HOME`** huelekeza upya hati za wasifu zinazoendeshwa wakati wa uanzishaji, **`PSModulePath`** huteka nyara upakiaji wa kiotomatiki wa moduli (faili ya `.psm1` iliyopandikizwa huendeshwa wakati wa kuingiza moduli na inaweza kufunika cmdlet zilizojengewa ndani), na vigeu vya .NET **`CORECLR_PROFILER`**/**`COR_PROFILER`** na **`DOTNET_STARTUP_HOOKS`** hupakia msimbo wa mshambuliaji kwenye mchakato kabla ya `Main`.
 
 {{#ref}}
 macos-powershell-applications-injection.md
 {{#endref}}
 
-### Perl Injection
+### <span class="translation-source-anchor" id="perl-injection"></span>Uingizaji Msimbo kupitia Perl
 
-Angalia chaguo tofauti za kufanya script ya Perl itekeleze msimbo kiholela katika:
+Angalia chaguo mbalimbali za kufanya hati ya Perl itekeleze msimbo wowote katika:
 
 
 {{#ref}}
 macos-perl-applications-injection.md
 {{#endref}}
 
-### Ruby Injection
+### <span class="translation-source-anchor" id="ruby-injection"></span>Uingizaji Msimbo kupitia Ruby
 
-Inawezekana pia kutumia vibaya env variables za ruby (**`RUBYOPT`**, **`RUBYLIB`**) ili kufanya scripts kiholela zitekeleze msimbo kiholela:
+Pia inawezekana kutumia vibaya vigeu vya mazingira vya ruby (**`RUBYOPT`**, **`RUBYLIB`**) ili hati yoyote itekeleze msimbo wowote:
 
 
-[Chaguo za loader za Ruby `RUBYOPT`/`RUBYLIB`](macos-interpreter-startup-file-injection.md#ruby-loader-options)
+[Chaguo za kipakiaji za Ruby `RUBYOPT`/`RUBYLIB`](macos-interpreter-startup-file-injection.md#ruby-loader-options)
 
-### Python Injection
+### <span class="translation-source-anchor" id="python-injection"></span>Uingizaji Msimbo kupitia Python
 
-Mnyororo wa **`PYTHONWARNINGS`** na **`BROWSER`** wa standard library unaweza kutekeleza amri wakati wa kuchanganua warning filter. Njia mbadala inayotumia faili huweka `sitecustomize.py` kwenye **`PYTHONPATH`** ili uanzishaji wa kawaida wa `site` ui-import kabla ya script lengwa. **`PYTHONBREAKPOINT`** huendesha callable/module iliyochaguliwa msimbo unapofikia `breakpoint()`.
+Mnyororo wa maktaba ya kawaida wa **`PYTHONWARNINGS`** na **`BROWSER`** unaweza kutekeleza amri wakati wa kuchanganua kichujio cha maonyo. Njia mbadala inayotumia faili huweka `sitecustomize.py` kwenye **`PYTHONPATH`** ili uanzishaji wa kawaida wa `site` uiingize kabla ya hati lengwa. **`PYTHONBREAKPOINT`** huendesha callable/moduli iliyochaguliwa msimbo unapofikia `breakpoint()`.
 
-Kwenye CPython 3.13+, **`PYTHONINSPECT`** inaweza pia kuendesha faili ya **`PYTHONSTARTUP`** baada ya script pale PyREPL yake inapoanzishwa kwenye terminal.<sup>[[6]](#references)</sup>
+Kwenye CPython 3.13+, **`PYTHONINSPECT`** inaweza pia kuendesha faili ya **`PYTHONSTARTUP`** baada ya hati, PyREPL yake inapoanza kwenye terminal.<sup>[[6]](#references)</sup>
 
-Kumbuka kuwa executable zilizokusanywa kwa **`pyinstaller`** hazitatumia env variables hizi hata zinapoendeshwa kwa kutumia python iliyopachikwa.
+Kumbuka kwamba vitekelezaji vilivyokusanywa kwa kutumia **`pyinstaller`** havitatumia vigeu hivi vya mazingira, hata kama vinaendeshwa kwa kutumia Python iliyopachikwa.
 
 {{#ref}}
 macos-python-applications-injection.md
 {{#endref}}
 
-### Vim/Neovim Injection
+### <span class="translation-source-anchor" id="vimneovim-injection"></span>Uingizaji Msimbo kupitia Vim/Neovim
 
-**`VIMINIT`** (na mbadala wake wa `EXINIT`) hutekelezwa kama amri za Ex wakati wa startup ya kawaida, kwa hiyo `:!cmd` / `:call system(...)` huwezesha utekelezaji wa msimbo mwathiriwa anapofungua Vim/Neovim akiwa na mazingira yanayodhibitiwa:
+**`VIMINIT`** (na mbadala wake wa `EXINIT`) hutekelezwa kama amri za Ex wakati wa uanzishaji wa kawaida, kwa hivyo `:!cmd` / `:call system(...)` husababisha utekelezaji wa msimbo mwathiriwa anapofungua Vim/Neovim katika mazingira yaliyodhibitiwa:
 
 {{#ref}}
 macos-vim-applications-injection.md
 {{#endref}}
 
-Kando na hilo, Homebrew kwa kawaida husakinisha Python chini ya `/opt/homebrew`, ambapo wanachama wa kundi la ndani la `admin` wanaweza kuweza kubadilisha launcher. Huku ni kuteka nyara binary inayoweza kuandikwa, si injection kupitia env variable; hakiki umiliki na ACL kabla ya kudhani kuwa kuna uwezekano wa kulitumia vibaya.
+Kando na hilo, Homebrew kwa kawaida husakinisha Python chini ya `/opt/homebrew`, ambako washiriki wa kikundi cha ndani cha `admin` wanaweza kuwa na uwezo wa kubadilisha programu ya kuanzisha. Huu ni utekaji wa jozi inayoweza kuandikwa badala ya uingizaji kupitia vigeu vya mazingira; thibitisha umiliki na ACL kabla ya kuuchukulia kuwa unaweza kutumiwa vibaya.
 
 
-## Ugunduzi
+## <span class="translation-source-anchor" id="detection"></span>Ugunduzi
 
-### Shield
+### <span class="translation-source-anchor" id="shield"></span>Ngao
 
-[**Shield**](https://github.com/theevilbit/Shield) ni programu ya chanzo huria inayotegemea **EndpointSecurity** na hugundua na kuzuia process injection. Ni rejea nzuri ya kuelewa ishara zinazoweza kuonekana kupitia Endpoint Security, kwa kuwa hutoa arifa kuhusu:<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup>
+[**Shield**](https://github.com/theevilbit/Shield) ni programu huria inayotegemea **EndpointSecurity**, ambayo hutambua na kuzuia udungaji wa michakato. Ni marejeo mazuri ya kuelewa ishara zinazoweza kuonekana kupitia Endpoint Security, kwa kuwa hutoa arifa kuhusu:<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup>
 
-- **Injection environment variables** wakati wa process exec: `DYLD_INSERT_LIBRARIES`, `CFNETWORK_LIBRARY_PATH`, `RAWCAMERA_BUNDLE_PATH` na `ELECTRON_RUN_AS_NODE`.
-- Miito ya **`task_for_pid`** — mchakato mmoja ukiomba task port ya mwingine, ambayo ni sharti la awali la kuingiza msimbo ndani yake.
-- **Electron debugging arguments** — `--inspect`, `--inspect-brk` na `--remote-debugging-port`, ambazo huanzisha programu ya Electron katika hali ya debug na kumruhusu yeyote kujiunganisha na kutekeleza msimbo ndani yake.<sup>[[3]](#references)</sup>
-- **Kuunda symlink/hardlink kati ya viwango vya ruhusa** — mbinu ya kawaida ya "kuweka link kama mtumiaji wa kawaida, kisha kuielekeza kwenye eneo lenye ruhusa za juu". Kumbuka kuwa **symlink zinaweza kuibua arifa lakini haziwezi kuzuiwa**: EndpointSecurity haionyeshi lengwa la link kabla ya kuundwa.
+- **Vigeu vya mazingira vya udungaji** wakati wa kuanzisha mchakato: `DYLD_INSERT_LIBRARIES`, `CFNETWORK_LIBRARY_PATH`, `RAWCAMERA_BUNDLE_PATH` na `ELECTRON_RUN_AS_NODE`.
+- **Miito ya `task_for_pid`** — mchakato mmoja unapoomba mlango wa kazi wa mwingine, jambo ambalo ni sharti la kuudungia.
+- **Hoja za utatuzi wa Electron** — `--inspect`, `--inspect-brk` na `--remote-debugging-port`, ambazo huanzisha programu ya Electron katika hali ya utatuzi na kuruhusu mtu yeyote kuiunganisha na kuendesha msimbo ndani yake.<sup>[[3]](#references)</sup>
+- **Uundaji wa viungo vya ishara/vigumu kati ya viwango vya mapendeleo** — mbinu ya kawaida ya "kuunda kiungo kama mtumiaji wa kawaida, kisha kukielekeza kwenye eneo lenye mapendeleo ya juu". Kumbuka kuwa **viungo vya ishara vinaweza kuripotiwa lakini haviwezi kuzuiwa**: EndpointSecurity haionyeshi lengwa la kiungo kabla ya kuundwa.
 
-### Miito inayofanywa na michakato mingine
+### <span class="translation-source-anchor" id="calls-made-by-other-processes"></span>Miito inayofanywa na michakato mingine
 
-Katika [**chapisho hili la blogu**](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html) unaweza kupata maelezo ya jinsi inavyowezekana kutumia function **`task_name_for_pid`** kupata taarifa kuhusu **michakato mingine inayodunga msimbo kwenye mchakato**, kisha kupata taarifa kuhusu mchakato huo mwingine.<sup>[[4]](#references)</sup>
+Katika [**chapisho hili la blogu**](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html) unaweza kupata maelezo kuhusu jinsi ya kutumia chaguo la kukokotoa **`task_name_for_pid`** kupata maelezo kuhusu **michakato inayodunga msimbo ndani ya mchakato** na kisha kupata maelezo kuhusu mchakato huo mwingine.<sup>[[4]](#references)</sup>
 
-Kumbuka kuwa ili kuita function hiyo, unahitaji kuwa na **uid sawa** na ile inayoendesha mchakato au kuwa **root** (na hurejesha taarifa kuhusu mchakato, si njia ya kuingiza msimbo).
+Kumbuka kuwa ili kuita chaguo hilo la kukokotoa, lazima uwe na **uid ileile** na ile inayoendesha mchakato, au uwe **root** (na hurejesha maelezo kuhusu mchakato, si njia ya kudunga msimbo).
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Shield — ugunduzi wa process injection wa macOS wa chanzo huria (GitHub)](https://github.com/theevilbit/Shield)
+- [1] [Shield — utambuzi wa udungaji wa michakato ya macOS wa programu huria (GitHub)](https://github.com/theevilbit/Shield)
 - [2] [Apple Developer — mfumo wa EndpointSecurity](https://developer.apple.com/documentation/endpointsecurity)
 - [3] [Metnew - Kwa nini programu za Electron haziwezi kuhifadhi siri zako kwa usiri: chaguo la --inspect](https://medium.com/@metnew/why-electron-apps-cant-store-your-secrets-confidentially-inspect-option-a49950d6d51f)
-- [4] [Scott Knight - Kugundua marekebisho ya task](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
-- [5] [Kaspersky Securelist - Toleo jipya la mwizi wa macOS MacSync linalenga wapenda crypto na developers](https://securelist.com/macsync-new-version/121383/)
+- [4] [Scott Knight - Kutambua mabadiliko ya kazi](https://knight.sc/reverse%20engineering/2019/04/15/detecting-task-modifications.html)
+- [5] [Kaspersky Securelist - Toleo jipya la mwizi wa macOS MacSync linalenga wapenda sarafu za kripto na wasanidi programu](https://securelist.com/macsync-new-version/121383/)
 - [6] [Mstari wa amri na mazingira ya Python — `PYTHONINSPECT`](https://docs.python.org/3/using/cmdline.html#envvar-PYTHONINSPECT)
 {{#include ../../../banners/hacktricks-training.md}}

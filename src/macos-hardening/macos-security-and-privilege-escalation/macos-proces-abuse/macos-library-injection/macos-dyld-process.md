@@ -1,61 +1,61 @@
-# Mchakato wa Dyld wa macOS
+# <span class="translation-source-anchor" id="macos-dyld-process"></span>Mchakato wa Dyld katika macOS
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Taarifa za Msingi
+## <span class="translation-source-anchor" id="basic-information"></span>Taarifa za Msingi
 
-**entrypoint** halisi ya binary ya Mach-o ni dynamic linker, inayofafanuliwa katika `LC_LOAD_DYLINKER` na kwa kawaida huwa `/usr/lib/dyld`.<sup>[[3]](#references)</sup>
+**Sehemu halisi ya kuanzia** ya binary ya Mach-O ni kiunganishi kinachobadilika, kilichofafanuliwa katika `LC_LOAD_DYLINKER`, na kwa kawaida ni `/usr/lib/dyld`.<sup>[[3]](#references)</sup>
 
-Linker hii inahitaji kupata maktaba zote za executables, kuziweka kwenye memory na ku-link maktaba zote zisizo-lazy. Ni baada tu ya mchakato huu ndipo entry-point ya binary itatekelezwa.
+Kiunganishi hiki kinahitaji kupata maktaba zote zinazoweza kutekelezwa, kuziweka kwenye kumbukumbu na kuunganisha maktaba zote zisizo za uvivu. Ni baada tu ya mchakato huu ndipo sehemu ya kuanzia ya binary itatekelezwa.
 
-Bila shaka, **`dyld`** haina dependencies yoyote (hutumia syscalls na vipande vya libSystem).
+Bila shaka, **`dyld`** haina vitegemezi vyovyote (hutumia syscalls na vipande vya libSystem).
 
 > [!CAUTION]
-> Ikiwa linker hii ina vulnerability yoyote, kwa kuwa inatekelezwa kabla ya binary yoyote (hata zilizo na privileges za juu), itawezekana **kuongeza privileges**.
+> Ikiwa kiunganishi hiki kina athari ya kiusalama, kwa kuwa hutekelezwa kabla ya binary yoyote (hata zilizo na ruhusa za juu sana), ingewezekana **kupandisha viwango vya ruhusa**.
 
-### Mtiririko
+### <span class="translation-source-anchor" id="flow"></span>Mtiririko
 
-Dyld itapakiwa na **`dyldboostrap::start`**, ambayo pia itapakia vitu kama **stack canary**. Hii ni kwa sababu function hii itapokea hii na **values** nyingine **nyeti** katika argument vector yake ya **`apple`**.<sup>[[1]](#references)</sup>
+Dyld itapakiwa na **`dyldboostrap::start`**, ambayo pia itapakia vitu kama vile **kinga ya stack canary**. Hii ni kwa sababu chaguo hili la kukokotoa litapokea katika vekta yake ya hoja ya **`apple`** hili na **thamani** nyingine **nyeti**.<sup>[[1]](#references)</sup>
 
-**`dyls::_main()`** ndiyo entry point ya dyld, na kazi yake ya kwanza ni kuendesha `configureProcessRestrictions()`, ambayo kwa kawaida huzuia environment variables za **`DYLD_*`** zilizoelezwa katika:<sup>[[2]](#references)</sup>
+**`dyls::_main()`** ndiyo sehemu ya kuanzia ya dyld, na kazi yake ya kwanza ni kuendesha `configureProcessRestrictions()`, ambayo kwa kawaida huzuia vigeu vya mazingira vya **`DYLD_*`** vilivyoelezwa katika:<sup>[[2]](#references)</sup>
 
 
 {{#ref}}
 ./
 {{#endref}}
 
-Kisha, hupanga dyld shared cache kwenye memory, ambayo hu-prelink maktaba zote muhimu za mfumo; halafu hupanga kwenye memory maktaba ambazo binary inazitegemea na kuendelea kujirudia hadi maktaba zote zinazohitajika zipakiwe. Kwa hiyo:
+Kisha hupanga akiba iliyoshirikiwa ya dyld, ambayo huunganisha mapema maktaba zote muhimu za mfumo, halafu hupanga maktaba ambazo binary hutegemea na kuendelea kwa kurudia hadi maktaba zote zinazohitajika zipakiwe. Kwa hiyo:
 
-1. huanza kupakia maktaba zilizoingizwa kwa `DYLD_INSERT_LIBRARIES` (ikiwa zimeruhusiwa)
-2. Kisha zile zilizo kwenye shared cache
-3. Kisha zile zilizoingizwa
-   1. Kisha huendelea kuingiza maktaba kwa kujirudia
+1. huanza kupakia maktaba zilizowekwa kwa kutumia `DYLD_INSERT_LIBRARIES` (ikiwa inaruhusiwa)
+2. Kisha zile zilizohifadhiwa kwenye akiba iliyoshirikiwa
+3. Kisha zile zilizoletwa
+   1. Kisha huendelea kuleta maktaba kwa kurudia
 
-Zikishapakiwa zote, **initialisers** za maktaba hizi huendeshwa. Hizi huandikwa kwa kutumia **`__attribute__((constructor))`** iliyofafanuliwa katika `LC_ROUTINES[_64]` (ambayo sasa imepitwa na wakati) au kwa kutumia pointer katika section iliyo na flag `S_MOD_INIT_FUNC_POINTERS` (kwa kawaida: **`__DATA.__MOD_INIT_FUNC`**).
+Mara zote zinapopakiwa, **vianzilishi** vya maktaba hizi huendeshwa. Hivi huandikwa kwa kutumia **`__attribute__((constructor))`** , inayofafanuliwa katika `LC_ROUTINES[_64]` (sasa imeacha kutumika), au kwa kutumia kielekezi katika sehemu iliyowekewa alama ya `S_MOD_INIT_FUNC_POINTERS` (kwa kawaida: **`__DATA.__MOD_INIT_FUNC`**).
 
-Terminators huandikwa kwa kutumia **`__attribute__((destructor))`** na hupatikana katika section iliyo na flag `S_MOD_TERM_FUNC_POINTERS` (**`__DATA.__mod_term_func`**).
+Vikamilishaji huandikwa kwa kutumia **`__attribute__((destructor))`** na hupatikana katika sehemu iliyowekewa alama ya `S_MOD_TERM_FUNC_POINTERS` (**`__DATA.__mod_term_func`**).
 
-Tazama pia: [Reflective Mach-O Loading](../reflective-mach-o-loading.md).
+Tazama pia: [Upakiaji wa Mach-O wa Kutafakari](../reflective-mach-o-loading.md).
 
-### Stubs
+### <span class="translation-source-anchor" id="stubs"></span>Vishina
 
-Binaries zote katika macOS huunganishwa dynamically. Kwa hiyo, zina sections za stubs zinazosaidia binary kuruka hadi kwenye code sahihi kwenye mashine na mazingira tofauti. Dyld ndiyo ubongo unaohitaji kutatua anwani hizi binary inapotekelezwa (angalau zile zisizo-lazy).
+Binary zote katika macOS zimeunganishwa kwa njia inayobadilika. Kwa hiyo, zina sehemu za vishina zinazosaidia binary kurukia msimbo sahihi kwenye mashine na mazingira tofauti. Dyld ndiyo ubongo unaohitaji kutatua anwani hizi binary inapotekelezwa (angalau zile zisizo za uvivu).
 
-Baadhi ya sections za stub katika binary:
+Baadhi ya sehemu za vishina katika binary:
 
-- **`__TEXT.__[auth_]stubs`**: Pointers kutoka kwenye sections za `__DATA`
-- **`__TEXT.__stub_helper`**: Code fupi inayoanzisha dynamic linking ikiwa na taarifa kuhusu function ya kuitwa
-- **`__DATA.__[auth_]got`**: Global Offset Table (anwani za functions zilizoingizwa; zikishatatuliwa, hufungwa wakati wa kupakia kwa kuwa zimewekewa flag `S_NON_LAZY_SYMBOL_POINTERS`)
-- **`__DATA.__nl_symbol_ptr`**: Pointers za symbols zisizo-lazy (hufungwa wakati wa kupakia kwa kuwa zimewekewa flag `S_NON_LAZY_SYMBOL_POINTERS`)
-- **`__DATA.__la_symbol_ptr`**: Pointers za symbols za lazy (hufungwa zinapofikiwa kwa mara ya kwanza)
+- **`__TEXT.__[auth_]stubs`**: Vielekezi kutoka sehemu za `__DATA`
+- **`__TEXT.__stub_helper`**: Msimbo mfupi unaoanzisha uunganishaji unaobadilika ukiwa na maelezo kuhusu chaguo la kukokotoa la kuita
+- **`__DATA.__[auth_]got`**: Jedwali la Global Offset (anwani za functions zilizoagizwa, zinapotatuliwa, (hufungwa wakati wa kupakia kwa kuwa limewekewa alama ya flag `S_NON_LAZY_SYMBOL_POINTERS`)
+- **`__DATA.__nl_symbol_ptr`**: Viashiria vya alama visivyo vya uvivu (hufungwa wakati wa kupakia kwa kuwa vimewekewa alama ya flag `S_NON_LAZY_SYMBOL_POINTERS`)
+- **`__DATA.__la_symbol_ptr`**: Viashiria vya alama vya uvivu (hufungwa wakati wa kufikiwa kwa mara ya kwanza)
 
 > [!WARNING]
-> Kumbuka kwamba pointers zenye kiambishi awali "auth\_" hutumia key moja ya usimbaji fiche ya ndani ya mchakato ili kuzilinda (PAC). Zaidi ya hayo, inawezekana kutumia instruction ya arm64 `BLRA[A/B]` kuthibitisha pointer kabla ya kuifuata. Na RETA\[A/B] inaweza kutumika badala ya anwani ya RET.\
-> Kwa hakika, code iliyo katika **`__TEXT.__auth_stubs`** itatumia **`braa`** badala ya **`bl`** kuita function iliyoombwa na kuthibitisha pointer.
+> Kumbuka kwamba viashiria vyenye kiambishi awali cha "auth\_" hutumia ufunguo mmoja wa usimbaji fiche ndani ya mchakato ili kuvilinda (PAC). Zaidi ya hayo, inawezekana kutumia agizo la arm64 `BLRA[A/B]` kuthibitisha kiashiria kabla ya kukifuata. Na RETA\[A/B] inaweza kutumika badala ya anwani ya RET.\
+> Kwa kweli, msimbo katika **`__TEXT.__auth_stubs`** utatumia **`braa`** badala ya **`bl`** kuita function iliyoombwa ili kuthibitisha kiashiria.
 >
-> Pia kumbuka kwamba matoleo ya sasa ya dyld hupakia **kila kitu kama non-lazy**.
+> Pia kumbuka kwamba matoleo ya sasa ya dyld hupakia **kila kitu kama kisicho cha uvivu**.
 
-### Kupata symbols za lazy
+### <span class="translation-source-anchor" id="finding-lazy-symbols"></span>Kutafuta alama za uvivu
 
 ```c
 //gcc load.c -o load
@@ -66,7 +66,7 @@ int main (int argc, char **argv, char **envp, char **apple)
 }
 ```
 
-Sehemu ya kuvutia ya disassembly:
+Sehemu ya disassembly ya kuvutia:
 
 ```armasm
 ; objdump -d ./load
@@ -75,7 +75,7 @@ Sehemu ya kuvutia ya disassembly:
 100003f84: 94000005    	bl	0x100003f98 <_printf+0x100003f98>
 ```
 
-Inawezekana kuona kwamba jump ya kuita printf inaelekea kwenye **`__TEXT.__stubs`**:
+Inawezekana kuona kwamba kuruka ili kuita printf kunaelekea kwenye **`__TEXT.__stubs`**:
 
 ```bash
 objdump --section-headers ./load
@@ -91,7 +91,7 @@ Idx Name          Size     VMA              Type
   4 __got         00000008 0000000100004000 DATA
 ```
 
-Katika disassembly ya sehemu ya **`__stubs`**:
+Katika disassembly ya sehemu ya **`__stubs`** :
 
 ```bash
 objdump -d --section=__stubs ./load
@@ -106,21 +106,21 @@ Disassembly of section __TEXT,__stubs:
 100003fa0: d61f0200    	br	x16
 ```
 
-unaweza kuona kwamba **tunaruka hadi kwenye anwani ya GOT**, ambayo katika hali hii hutatuliwa kama non-lazy na itakuwa na anwani ya function ya printf.
+unaweza kuona kwamba **tunaruka hadi anwani ya GOT**, ambayo katika hali hii imetatuliwa bila uvivu na itakuwa na anwani ya function ya printf.
 
-Katika hali nyingine, badala ya kuruka moja kwa moja hadi kwenye GOT, inaweza kuruka hadi **`__DATA.__la_symbol_ptr`**, ambayo itapakia thamani inayowakilisha function inayojaribu kupakia. Kisha inaruka hadi **`__TEXT.__stub_helper`**, ambayo huruka hadi **`__DATA.__nl_symbol_ptr`**. Hii ina anwani ya **`dyld_stub_binder`**, ambayo hupokea nambari ya function na anwani kama vigezo.\
-Binder hutatua symbol na kusasisha slot yake ya **`__DATA.__la_symbol_ptr`**. Stub hutumia pointer hiyo iliyotatuliwa kwenye miito inayofuata; haiandikwi upya katika **`__TEXT.__stub_helper`**.<sup>[[5]](#references)</sup>
+Katika hali nyingine, badala ya kuruka moja kwa moja hadi GOT, inaweza kuruka hadi **`__DATA.__la_symbol_ptr`** , ambayo itapakia thamani inayowakilisha function inayojaribu kupakia, kisha kuruka hadi **`__TEXT.__stub_helper`** , ambayo huruka hadi **`__DATA.__nl_symbol_ptr`** , ambayo ina anwani ya **`dyld_stub_binder`** , inayopokea kama vigezo nambari ya function na anwani.\
+Binder hutatua alama na kusasisha nafasi yake ya **`__DATA.__la_symbol_ptr`** . Kisha stub hutumia kiashiria hicho kilichotatuliwa kwenye miito inayofuata; hakiandikwi upya katika `__TEXT.__stub_helper`.<sup>[[5]](#references)</sup>
 
 > [!TIP]
-> Hata hivyo, kumbuka kwamba matoleo ya sasa ya dyld hupakia kila kitu kama non-lazy.
+> Hata hivyo, kumbuka kwamba matoleo ya sasa ya dyld hupakia kila kitu bila uvivu.
 
-#### OpCodes za Dyld
+#### <span class="translation-source-anchor" id="dyld-opcodes"></span>Opkodi za Dyld
 
-Hatimaye, **`dyld_stub_binder`** inahitaji kupata function iliyoonyeshwa na kuiandika kwenye anwani sahihi ili isiitafute tena. Ili kufanya hivyo, hutumia opcodes (mashine ya hali yenye idadi maalum ya hali) ndani ya dyld.
+Hatimaye, **`dyld_stub_binder`** inahitaji kutafuta function iliyoonyeshwa na kuiandika kwenye anwani inayofaa ili isihitaji kuitafuta tena. Ili kufanya hivyo hutumia opkodi (mashine ya hali zenye idadi finiti) ndani ya dyld.
 
-## apple\[] vekta ya argumenti
+## <span class="translation-source-anchor" id="apple-argument-vector"></span>apple\[] vekta ya hoja
 
-Katika macOS, function kuu hupokea argumenti 4 badala ya 3. Ya nne inaitwa apple, na kila ingizo huwa katika muundo wa `key=value`. Kwa mfano:
+Katika macOS, function kuu hupokea hoja 4 badala ya 3. Ya nne huitwa apple, na kila ingizo huwa katika umbo la `key=value`. Kwa mfano:
 
 ```c
 // gcc apple.c -o apple
@@ -132,7 +132,7 @@ int main (int argc, char **argv, char **envp, char **apple)
 }
 ```
 
-Matokeo:
+Result:
 
 ```
 0: executable_path=./a
@@ -150,9 +150,9 @@ Matokeo:
 ```
 
 > [!TIP]
-> Kufikia wakati thamani hizi zinafika kwenye main function, taarifa nyeti huwa tayari zimeondolewa; la sivyo, kungekuwa na data leak.
+> Kufikia wakati thamani hizi zinafika kwenye function kuu, taarifa nyeti huwa tayari zimeondolewa, la sivyo kungekuwa na uvujaji wa data.
 
-Inawezekana kuona thamani hizi zote za kuvutia kwa kutumia debugger kabla ya kufika kwenye main:
+inawezekana kuona thamani hizi zote za kuvutia kwa kutatua hitilafu kabla ya kuingia kwenye main kwa kutumia:
 
 <pre><code>lldb ./apple
 
@@ -195,17 +195,17 @@ Inawezekana kuona thamani hizi zote za kuvutia kwa kutumia debugger kabla ya kuf
 
 ## dyld_all_image_infos
 
-Hii ni structure inayotolewa na dyld na yenye taarifa kuhusu hali ya dyld. Inaweza kupatikana kwenye [**source code**](https://opensource.apple.com/source/dyld/dyld-852.2/include/mach-o/dyld_images.h.auto.html), ikiwa na taarifa kama vile toleo, pointer kwa array ya dyld_image_info, kwa dyld_image_notifier, ikiwa proc imetenganishwa na shared cache, ikiwa initializer ya libSystem iliitwa, pointer kwa Mach header ya dyld yenyewe, pointer kwa string ya toleo la dyld...<sup>[[4]](#references)</sup>
+Hii ni muundo unaotolewa na dyld wenye taarifa kuhusu hali ya dyld, unaoweza kupatikana katika [**msimbo wa chanzo**](https://github.com/apple-oss-distributions/dyld/blob/dyld-852.2/include/mach-o/dyld_images.h), ukiwa na taarifa kama vile toleo, kiashiria cha safu ya dyld_image_info, cha dyld_image_notifier, ikiwa proc imetenganishwa na akiba ya pamoja, ikiwa kianzishaji cha libSystem kimeitwa, kiashiria cha kichwa chake cha Mach cha dyls, kiashiria cha mfuatano wa toleo la dyld...<sup>[[4]](#references)</sup>
 
-## dyld env variables
+## <span class="translation-source-anchor" id="dyld-env-variables"></span>Vigezo vya mazingira vya dyld
 
-### Debug dyld
+### <span class="translation-source-anchor" id="debug-dyld"></span>utatuzi wa hitilafu wa dyld
 
-Env variables za kuvutia zinazosaidia kuelewa dyld inafanya nini:
+Vigezo vya mazingira vya kuvutia vinavyosaidia kuelewa dyld inafanya nini:
 
 - **DYLD_PRINT_LIBRARIES**
 
-Angalia kila library inayopakiwa:
+Angalia kila maktaba inayopakiwa:
 
 ```
 DYLD_PRINT_LIBRARIES=1 ./apple
@@ -225,7 +225,7 @@ dyld[19948]: <1A7038EC-EE49-35AE-8A3C-C311083795FB> /usr/lib/system/libmacho.dyl
 
 - **DYLD_PRINT_SEGMENTS**
 
-Kagua jinsi kila library inavyopakiwa:
+Angalia jinsi kila maktaba inavyopakiwa:
 
 ```
 DYLD_PRINT_SEGMENTS=1 ./apple
@@ -264,7 +264,7 @@ dyld[21147]:     __LINKEDIT (r..) 0x000239574000->0x000270BE4000
 
 - **DYLD_PRINT_INITIALIZERS**
 
-Chapisha ujumbe wakati initializer ya kila library inaendeshwa:
+Chapisha taarifa kila kianzishaji cha maktaba kinapoanza kufanya kazi:
 
 ```
 DYLD_PRINT_INITIALIZERS=1 ./apple
@@ -272,55 +272,55 @@ dyld[21623]: running initializer 0x18e59e5c0 in /usr/lib/libSystem.B.dylib
 [...]
 ```
 
-### Fuatilia utatuzi wa library wakati wa runtime
+### <span class="translation-source-anchor" id="trace-runtime-library-resolution"></span>Fuatilia utatuzi wa maktaba wakati wa utekelezaji
 
-Kwa launch unayoweza kudhibiti, fuatilia mgombea wa `@rpath` au weak-library kabla ya kuweka dylib mbadala. `DYLD_PRINT_SEARCHING` huripoti paths zilizozingatiwa na dyld, ilhali `DYLD_PRINT_LIBRARIES` huonyesha images zilizopakiwa. `DYLD_PRINT_LOADERS` hutofautisha `JustInTimeLoader` na `PrebuiltLoader` na huripoti matumizi ya seti ya prebuilt loader.<sup>[[6]](#references)</sup>
+Kwa uzinduzi unaoweza kuudhibiti, fuatilia mgombea wa `@rpath` au maktaba dhaifu kabla ya kuweka dylib mbadala. `DYLD_PRINT_SEARCHING` huripoti njia ambazo dyld huzingatia, ilhali `DYLD_PRINT_LIBRARIES` huonyesha picha zilizopakiwa kwa kweli. `DYLD_PRINT_LOADERS` hutofautisha `JustInTimeLoader` na `PrebuiltLoader`, na huripoti matumizi ya seti ya vipakiaji iliyojengwa awali.<sup>[[6]](#references)</sup>
 
 ```bash
 DYLD_PRINT_SEARCHING=1 DYLD_PRINT_LOADERS=1 DYLD_PRINT_LIBRARIES=1 /path/to/binary 2>&1 | tee /tmp/dyld-search.log
 ```
 
-Tafuta mstari wa `LC_RPATH` unaotambua image iliyotoa run path, kisha linganisha wagombea wa `possible path(...)` na `found: dylib-from-disk`, `found: dylib-from-cache`, au kukataliwa. Njia inayowezekana si uthibitisho kwamba dylib ilipakiwa. Njia ya kwanza inayotumika kwenye diski kabla ya library inayotarajiwa ndiyo ya kujaribu kama inaweza kuandikiwa na kama inakidhi [vizuizi vya library-validation](./#library-validation).<sup>[[7]](#references)</sup>
+Tafuta mstari wa `LC_RPATH` unaotambua picha iliyotoa njia ya uendeshaji, kisha linganisha wagombea wa `possible path(...)` na `found: dylib-from-disk`, `found: dylib-from-cache`, au kukataliwa. Njia inayowezekana **sio** uthibitisho kwamba dylib ilipakiwa. Njia ya kwanza ya diski inayoweza kutumika kabla ya maktaba iliyotarajiwa ndiyo ya kujaribu kama inaweza kuandikiwa na kama inakabiliwa na [vizuizi vya uthibitishaji wa maktaba](./#library-validation).<sup>[[7]](#references)</sup>
 
-Loader iliyotengenezwa awali inaweza kutumia tena taarifa zilizorekodiwa za dependencies badala ya kurudia utafutaji kamili wa njia. Kwa hiyo, matokeo machache ya utafutaji si ushahidi kwamba image haina dependencies; kagua load commands zake kwa `otool -l` na ulinganishe orodha ya libraries.<sup>[[8]](#references)</sup> Utambuzi huu pia unahitaji ruhusa ya print-variable ya dyld, kwa hivyo target iliyolindwa inaweza kuzipuuza kabisa.<sup>[[2]](#references)</sup> Tazama [Dylib Hijacking](./#dylib-hijacking) kwa masharti halisi ya kubadilisha library.
+Kipakiaji kilichojengwa awali kinaweza kutumia tena taarifa zilizorekodiwa za utegemezi badala ya kurudia utafutaji kamili wa njia. Kwa hiyo, matokeo machache ya utafutaji si ushahidi kwamba picha haina vitegemezi; kagua amri zake za upakiaji kwa kutumia `otool -l` na ulinganishe orodha ya maktaba.<sup>[[8]](#references)</sup> Uchunguzi huu pia unahitaji ruhusa ya dyld ya vigezo vya uchapishaji, kwa hiyo lengwa lililolindwa linaweza kuzipuuza kabisa.<sup>[[2]](#references)</sup> Tazama [Utekaji wa Dylib](./#dylib-hijacking) kwa masharti halisi ya maktaba mbadala.
 
-### Nyingine
+### <span class="translation-source-anchor" id="others"></span>Nyinginezo
 
-Baadhi ya switches hapa chini ni maalum kwa matoleo ya zamani ya dyld. Kagua kama zinatumika kwenye toleo lengwa badala ya kudhani kwamba kila variable bado inafanya kazi.<sup>[[2]](#references)[[9]](#references)</sup>
+Baadhi ya swichi zilizo hapa chini ni mahususi kwa matoleo ya zamani ya dyld. Hakikisha zinatumika kwenye toleo lengwa badala ya kudhani kwamba kila kigezo bado kinafanya kazi.<sup>[[2]](#references)[[9]](#references)</sup>
 
-- `DYLD_BIND_AT_LAUNCH`: Lazy bindings hutatuliwa pamoja na non lazy bindings
-- `DYLD_DISABLE_PREFETCH`: Zima pre-fetching ya maudhui ya \_\_DATA na \_\_LINKEDIT
-- `DYLD_FORCE_FLAT_NAMESPACE`: Bindings za kiwango kimoja
-- `DYLD_[FRAMEWORK/LIBRARY]_PATH | DYLD_FALLBACK_[FRAMEWORK/LIBRARY]_PATH | DYLD_VERSIONED_[FRAMEWORK/LIBRARY]_PATH`: Njia za resolution
-- `DYLD_INSERT_LIBRARIES`: Pakia library maalum
+- `DYLD_BIND_AT_LAUNCH`: Ufungamanisho wa uvivu hutatuliwa pamoja na ule usio wa uvivu
+- `DYLD_DISABLE_PREFETCH`: Zima uchukuaji wa awali wa maudhui ya \_\_DATA na \_\_LINKEDIT
+- `DYLD_FORCE_FLAT_NAMESPACE`: Ufungamanisho wa ngazi moja
+- `DYLD_[FRAMEWORK/LIBRARY]_PATH | DYLD_FALLBACK_[FRAMEWORK/LIBRARY]_PATH | DYLD_VERSIONED_[FRAMEWORK/LIBRARY]_PATH`: Njia za utatuzi
+- `DYLD_INSERT_LIBRARIES`: Pakia maktaba mahususi
 - `DYLD_PRINT_TO_FILE`: Andika taarifa za utatuzi za dyld kwenye faili
 - `DYLD_PRINT_APIS`: Chapisha miito ya API ya libdyld
-- `DYLD_PRINT_APIS_APP`: Chapisha miito ya API ya libdyld inayofanywa na main
-- `DYLD_PRINT_BINDINGS`: Chapisha symbols zinapofungwa
-- `DYLD_PRINT_WEAK_BINDINGS` (dyld2): Chapisha weak symbol bindings
-- `DYLD_PRINT_CODE_SIGNATURES`: Chapisha shughuli za kusajili code signature
-- `DYLD_PRINT_DOFS`: Chapisha sehemu za muundo wa object wa D-Trace zinapopakiwa
-- `DYLD_PRINT_ENV`: Chapisha env inayoonekana na dyld
-- `DYLD_PRINT_INTERPOSING`: Chapisha shughuli za interposing
-- `DYLD_PRINT_LIBRARIES`: Chapisha libraries zilizopakiwa
+- `DYLD_PRINT_APIS_APP`: Chapisha miito ya API ya libdyld iliyofanywa na programu kuu
+- `DYLD_PRINT_BINDINGS`: Chapisha alama zinapounganishwa
+- `DYLD_PRINT_WEAK_BINDINGS` (dyld2): Chapisha miunganisho ya alama dhaifu
+- `DYLD_PRINT_CODE_SIGNATURES`: Chapisha shughuli za usajili wa saini za msimbo
+- `DYLD_PRINT_DOFS`: Chapisha sehemu za umbizo la vitu vya D-Trace zinapopakiwa
+- `DYLD_PRINT_ENV`: Chapisha mazingira yanayoonekana kwa dyld
+- `DYLD_PRINT_INTERPOSING`: Chapisha shughuli za uingiliaji
+- `DYLD_PRINT_LIBRARIES`: Chapisha maktaba zilizopakiwa
 - `DYLD_PRINT_OPTS`: Chapisha chaguo za upakiaji
-- `DYLD_PRINT_REBASINGS` (dyld2): Chapisha shughuli za kubadilisha anwani za symbols
+- `DYLD_PRINT_REBASINGS` (dyld2): Chapisha shughuli za kuweka upya anwani za alama
 - `DYLD_PRINT_RPATHS` (dyld2): Chapisha upanuzi wa `@rpath`
-- `DYLD_PRINT_SEGMENTS`: Chapisha ramani za segments za Mach-O
+- `DYLD_PRINT_SEGMENTS`: Chapisha upangaji wa sehemu za Mach-O kwenye kumbukumbu
 - `DYLD_PRINT_STATISTICS`: Chapisha takwimu za muda
 - `DYLD_PRINT_STATISTICS_DETAILS`: Chapisha takwimu za kina za muda
 - `DYLD_PRINT_WARNINGS`: Chapisha ujumbe wa maonyo
-- `DYLD_SHARED_CACHE_DIR`: Njia ya kutumia kwa shared library cache
-- `DYLD_SHARED_REGION`: "use", "private", "avoid"
+- `DYLD_SHARED_CACHE_DIR`: Njia ya kutumia kwa akiba ya maktaba zinazoshirikiwa
+- `DYLD_SHARED_REGION`: "tumia", "faragha", "epuka"
 - `DYLD_USE_CLOSURES`: Washa closures
 
-Inawezekana kupata zaidi kwa kutumia kitu kama hiki:
+Inawezekana kupata zaidi kwa kutumia kitu kama:
 
 ```bash
 strings /usr/lib/dyld | grep "^DYLD_" | sort -u
 ```
 
-Au kupakua mradi wa dyld kutoka [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz) na kuendesha ndani ya folda:
+Au kupakua mradi wa dyld kutoka [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz) na kutekeleza ndani ya folda:
 
 ```bash
 find . -type f | xargs grep strcmp| grep key,\ \" | cut -d'"' -f2 | sort -u
@@ -330,13 +330,13 @@ find . -type f | xargs grep strcmp| grep key,\ \" | cut -d'"' -f2 | sort -u
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [dyld — `dyld/dyldMain.cpp` (njia ya kuanzisha mchakato)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
+- [1] [dyld — `dyld/dyldMain.cpp` (mchakato wa kuanzisha mchakato)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
 - [2] [dyld — `dyld/DyldProcessConfig.cpp` (usanidi wa mchakato/usalama)](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/DyldProcessConfig.cpp)
 - [3] [XNU — `bsd/kern/kern_exec.c` (upande wa kernel wa `execve`, kupakia dyld)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_exec.c)
-- [4] [dyld — `include/mach-o/dyld_images.h` (muundo wa `dyld_all_image_infos`)](https://opensource.apple.com/source/dyld/dyld-852.2/include/mach-o/dyld_images.h.auto.html)
-- [5] [fishhook — kuunganisha pointer za alama za lazy na non-lazy](https://github.com/meta/fishhook)
-- [6] [dyld(1) — uchunguzi wa dynamic linker](https://github.com/apple-oss-distributions/dyld/blob/main/doc/man/man1/dyld.1)
-- [7] [dyld — utafutaji wa njia za maktaba wakati wa runtime](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/Loader.cpp)
-- [8] [dyld4 — loaders zilizoundwa mapema na za just-in-time](https://github.com/apple-oss-distributions/dyld/blob/main/doc/dyld4.md)
-- [9] [dyld2 — majina ya zamani ya vigeu vya uchunguzi](https://github.com/apple-oss-distributions/dyld/blob/dyld-852.2/src/dyld2.cpp)
+- [4] [dyld — `include/mach-o/dyld_images.h` (muundo wa `dyld_all_image_infos`)](https://github.com/apple-oss-distributions/dyld/blob/dyld-852.2/include/mach-o/dyld_images.h)
+- [5] [fishhook — uunganishaji wa vielekezi vya alama za lazy na non-lazy](https://github.com/meta/fishhook)
+- [6] [dyld(1) — uchunguzi wa kiunganishi kinachobadilika](https://github.com/apple-oss-distributions/dyld/blob/main/doc/man/man1/dyld.1)
+- [7] [dyld — utafutaji wa njia za maktaba wakati wa utekelezaji](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/Loader.cpp)
+- [8] [dyld4 — vipakiaji vilivyojengwa mapema na vya wakati halisi](https://github.com/apple-oss-distributions/dyld/blob/main/doc/dyld4.md)
+- [9] [dyld2 — majina ya vigezo vya uchunguzi vya urithi](https://github.com/apple-oss-distributions/dyld/blob/dyld-852.2/src/dyld2.cpp)
 {{#include ../../../../banners/hacktricks-training.md}}

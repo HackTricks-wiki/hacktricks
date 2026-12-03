@@ -2,19 +2,19 @@
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## **Maelezo ya Msingi**
+## <span class="translation-source-anchor" id="basic-information"></span>**Taarifa za Msingi**
 
-**TCC (Transparency, Consent, and Control)** ni itifaki ya usalama inayolenga kudhibiti ruhusa za programu. Jukumu lake kuu ni kulinda vipengele nyeti kama vile **huduma za eneo, anwani, picha, maikrofoni, kamera, ufikivu na ufikiaji kamili wa diski**. Kwa kuhitaji idhini ya wazi ya mtumiaji kabla ya kuruhusu programu kufikia vipengele hivi, TCC huimarisha faragha na uwezo wa mtumiaji kudhibiti data yake.
+**TCC (Uwazi, Idhini, na Udhibiti)** ni itifaki ya usalama inayolenga kudhibiti ruhusa za programu. Jukumu lake kuu ni kulinda vipengele nyeti kama vile **huduma za eneo, anwani, picha, maikrofoni, kamera, ufikivu, na ufikiaji kamili wa diski**. Kwa kuhitaji idhini ya wazi ya mtumiaji kabla ya kuruhusu programu kufikia vipengele hivi, TCC huimarisha faragha na udhibiti wa watumiaji juu ya data zao.
 
-Watumiaji hukutana na TCC programu zinapoomba ruhusa ya kufikia vipengele vinavyolindwa. Hili huonekana kupitia kidokezo kinachomruhusu mtumiaji **kukubali au kukataa ufikiaji**. Zaidi ya hayo, TCC huruhusu vitendo vya moja kwa moja vya mtumiaji, kama vile **kuburuta na kudondosha faili kwenye programu**, ili kuruhusu ufikiaji wa faili mahususi na kuhakikisha kwamba programu zinafikia tu vitu vilivyoruhusiwa waziwazi.
+Watumiaji hukutana na TCC programu zinapoomba ufikiaji wa vipengele vinavyolindwa. Hili huonekana kupitia kidokezo kinachowaruhusu watumiaji **kuidhinisha au kukataa ufikiaji**. Zaidi ya hayo, TCC huruhusu vitendo vya moja kwa moja vya mtumiaji, kama vile **kuburuta na kudondosha faili ndani ya programu**, ili kuruhusu ufikiaji wa faili mahususi, na hivyo kuhakikisha kuwa programu zinaweza kufikia tu kile kilichoruhusiwa waziwazi.
 
 ![Mfano wa kidokezo cha TCC](https://rainforest.engineering/images/posts/macos-tcc/tcc-prompt.png?1620047855)
 
-**TCC** inasimamiwa na **daemon** iliyoko `/System/Library/PrivateFrameworks/TCC.framework/Support/tccd` na kusanidiwa katika `/System/Library/LaunchDaemons/com.apple.tccd.system.plist` (ikisajili huduma ya mach `com.apple.tccd.system`).
+**TCC** hushughulikiwa na **daemon** iliyoko katika `/System/Library/PrivateFrameworks/TCC.framework/Support/tccd` na kusanidiwa katika `/System/Library/LaunchDaemons/com.apple.tccd.system.plist` (ikisajili huduma ya mach `com.apple.tccd.system`).
 
-Kuna **tccd ya user-mode** inayoendeshwa kwa kila mtumiaji aliyeingia, na imefafanuliwa katika `/System/Library/LaunchAgents/com.apple.tccd.plist`; husajili huduma za mach `com.apple.tccd` na `com.apple.usernotifications.delegate.com.apple.tccd`.
+Kuna **tccd ya hali ya mtumiaji** inayoendeshwa kwa kila mtumiaji aliyeingia, iliyofafanuliwa katika `/System/Library/LaunchAgents/com.apple.tccd.plist` na inayosajili huduma za mach `com.apple.tccd` na `com.apple.usernotifications.delegate.com.apple.tccd`.
 
-Hapa unaweza kuona tccd ikiendeshwa kama system na kama user:
+Hapa unaweza kuona tccd inayoendeshwa kama mfumo na kama mtumiaji:
 
 ```bash
 ps -ef | grep tcc
@@ -22,32 +22,32 @@ ps -ef | grep tcc
   501 63079     1   0  6:59PM ??         0:01.95 /System/Library/PrivateFrameworks/TCC.framework/Support/tccd
 ```
 
-Ruhusa **hurithiwa kutoka kwa** programu ya **mzazi**, na **ruhusa** **hufuatiliwa** kulingana na **Bundle ID** na **Developer ID**.
+Ruhusa **hurithiwa kutoka kwa programu mama**, na **ruhusa** **hufuatiliwa** kwa kuzingatia **Bundle ID** na **Developer ID**.
 
-### Hifadhidata za TCC
+### <span class="translation-source-anchor" id="tcc-databases"></span>Hifadhidata za TCC
 
-Ruhusa/kunyimwa ruhusa huhifadhiwa katika baadhi ya hifadhidata za TCC:
+Ruhusa zilizotolewa au kukataliwa huhifadhiwa katika baadhi ya hifadhidata za TCC:
 
 - Hifadhidata ya mfumo mzima katika **`/Library/Application Support/com.apple.TCC/TCC.db`** .
-  - Hifadhidata hii **inalindwa na SIP**, kwa hivyo ni SIP bypass pekee inayoweza kuiandikia.
-- Hifadhidata ya TCC ya mtumiaji **`$HOME/Library/Application Support/com.apple.TCC/TCC.db`** kwa mapendeleo ya kila mtumiaji.
-  - Hifadhidata hii inalindwa, kwa hivyo ni michakato yenye haki za juu za TCC, kama Full Disk Access, pekee inayoweza kuiandikia (lakini hailindwi na SIP).
+  - Hifadhidata hii **inalindwa na SIP**, kwa hivyo ni mbinu ya kupita SIP pekee inayoweza kuiandikia.
+- Hifadhidata ya TCC ya mtumiaji **`$HOME/Library/Application Support/com.apple.TCC/TCC.db`** kwa ajili ya mapendeleo ya kila mtumiaji.
+  - Hifadhidata hii inalindwa ili michakato yenye ruhusa za juu za TCC pekee, kama Full Disk Access, iweze kuiandikia (lakini hailindwi na SIP).
 
 > [!WARNING]
-> Hifadhidata zilizotajwa hapo juu pia **zinalindwa na TCC dhidi ya ufikiaji wa kusoma**. Kwa hivyo, **hutaweza kusoma** hifadhidata ya kawaida ya TCC ya mtumiaji wako isipokuwa usome ukiwa ndani ya mchakato wenye haki za TCC.
+> Hifadhidata zilizotajwa hapo juu pia **zinalindwa na TCC dhidi ya ufikiaji wa kusoma**. Kwa hivyo **hutaweza kusoma** hifadhidata ya TCC ya mtumiaji wako wa kawaida isipokuwa uisome kupitia mchakato wenye ruhusa za juu za TCC.
 >
-> Hata hivyo, kumbuka kuwa mchakato wenye haki hizi za juu (kama **FDA** au **`kTCCServiceEndpointSecurityClient`**) utaweza kuandika kwenye hifadhidata ya TCC ya watumiaji.
+> Hata hivyo, kumbuka kwamba mchakato wenye ruhusa hizi za juu (kama **FDA** au **`kTCCServiceEndpointSecurityClient`**) utaweza kuiandikia hifadhidata ya TCC ya watumiaji
 
-- Kuna hifadhidata ya **tatu** ya TCC katika **`/var/db/locationd/clients.plist`** inayoonyesha wateja wanaoruhusiwa **kufikia huduma za eneo**.
-- **`/Library/Application Support/com.apple.TCC/REG.db`** hurekodi njia za hifadhidata za TCC zilizosajiliwa. Hifadhidata ya mtumiaji iliyopandikizwa inaweza kukataliwa isipokuwa imesajiliwa; kujua njia hii pekee hakukupi ufikiaji wa hifadhidata yoyote kati ya hizo mbili.<sup>[[6]](#references)</sup>
-- **`/Library/Application Support/com.apple.TCC/MDMOverrides.plist`** ina maamuzi yanayosimamiwa ya Privacy Preferences Policy Control (PPPC). Ikague programu inapokuwa na ruhusa iliyosimamiwa ambayo haipo kwenye safu za kawaida za `access`.<sup>[[7]](#references)</sup>
-- Faili inayolindwa na SIP **`/Library/Apple/Library/Bundles/TCC_Compatibility.bundle/Contents/Resources/AllowApplicationsList.plist`** (lakini inayoweza kusomwa na mtu yeyote) ni orodha ya programu zinazoruhusiwa ambazo zinahitaji ubaguzi wa TCC.
-
-> [!TIP]
-> Hifadhidata ya TCC katika **iOS** iko kwenye **`/private/var/mobile/Library/TCC/TCC.db`**
+- Kuna hifadhidata ya **tatu** ya TCC katika **`/var/db/locationd/clients.plist`** ya kuonyesha wateja wanaoruhusiwa **kufikia huduma za eneo**.
+- **`/Library/Application Support/com.apple.TCC/REG.db`** hurekodi njia za hifadhidata za TCC zilizosajiliwa. Hifadhidata ya mtumiaji iliyowekwa kwa makusudi inaweza kukataliwa isipokuwa iwe imesajiliwa; kujua njia hii pekee hakutoi ufikiaji wa hifadhidata yoyote kati ya hizo.<sup>[[6]](#references)</sup>
+- **`/Library/Application Support/com.apple.TCC/MDMOverrides.plist`** ina maamuzi ya Privacy Preferences Policy Control (PPPC) yanayosimamiwa. Ikague programu inapokuwa na ruhusa inayosimamiwa ambayo haipo katika safu za kawaida za `access`.<sup>[[7]](#references)</sup>
+- Faili inayolindwa na SIP **`/Library/Apple/Library/Bundles/TCC_Compatibility.bundle/Contents/Resources/AllowApplicationsList.plist`** (lakini inayoweza kusomwa na mtu yeyote) ni orodha ya programu zinazoruhusiwa zinazohitaji msamaha wa TCC.
 
 > [!TIP]
-> **UI ya notification center** inaweza kufanya **mabadiliko katika hifadhidata ya TCC ya mfumo**:
+> Hifadhidata ya TCC katika **iOS** iko katika **`/private/var/mobile/Library/TCC/TCC.db`**
+
+> [!TIP]
+> **UI ya kituo cha arifa** inaweza kufanya **mabadiliko katika hifadhidata ya TCC ya mfumo**:
 >
 > ```bash
 > codesign -dv --entitlements :- /System/Library/PrivateFrameworks/TCC.framework/> Support/tccd
@@ -56,9 +56,9 @@ Ruhusa/kunyimwa ruhusa huhifadhiwa katika baadhi ya hifadhidata za TCC:
 > com.apple.rootless.storage.TCC
 > ```
 >
-> Hata hivyo, watumiaji wanaweza **kuweka upya sheria** kwa kutumia zana ya mstari wa amri **`tccutil`**; haina operesheni ya kuuliza iliyoandikwa rasmi.<sup>[[4]](#references)</sup>
+> Hata hivyo, watumiaji wanaweza **kuweka upya kanuni** kwa kutumia zana ya mstari wa amri **`tccutil`**; haina operesheni ya kufanya hoja iliyoelezwa kwenye nyaraka.<sup>[[4]](#references)</sup>
 
-#### Hoji hifadhidata
+#### <span class="translation-source-anchor" id="query-the-databases"></span>Kuhoji hifadhidata
 
 {{#tabs}}
 {{#tab name="user DB"}}
@@ -108,17 +108,17 @@ sqlite> select * from access where client LIKE "%telegram%" and auth_value=0;
 {{#endtabs}}
 
 > [!TIP]
-> Kwa kuangalia hifadhidata zote mbili, unaweza kuona ruhusa ambazo programu imeruhusu, imekataza, au haina (itaomba ruhusa hiyo).
+> Kwa kukagua hifadhidata zote mbili, unaweza kuona ruhusa ambazo programu imeruhusiwa, imekataliwa, au haina (itaomba ruhusa hizo).
 
-- **`service`** ni uwakilishi wa mfuatano wa **ruhusa** ya TCC
-- **`client`** ni **bundle ID** au **njia ya binary** yenye ruhusa hizo
-- **`client_type`** huonyesha kama ni Bundle Identifier(0) au njia kamili(1)
+- **`service`** ni uwakilishi wa maandishi wa **ruhusa** ya TCC
+- **`client`** ni **bundle ID** au **njia ya kufikia faili ya binary** yenye ruhusa hizo
+- **`client_type`** huonyesha ikiwa ni Bundle Identifier(0) au njia kamili(1)
 
 <details>
 
 <summary>Jinsi ya kutekeleza ikiwa ni njia kamili</summary>
 
-Tumia tu **`launctl load you_bin.plist`**, ukiwa na plist kama hii:
+Fanya tu **`launctl load you_bin.plist`**, kwa kutumia plist kama hii:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -161,7 +161,7 @@ Tumia tu **`launctl load you_bin.plist`**, ukiwa na plist kama hii:
 
 - **`auth_value`** inaweza kuwa na thamani tofauti: denied(0), unknown(1), allowed(2), au limited(3).
 - **`auth_reason`** inaweza kuwa na thamani zifuatazo: Error(1), User Consent(2), User Set(3), System Set(4), Service Policy(5), MDM Policy(6), Override Policy(7), Missing usage string(8), Prompt Timeout(9), Preflight Unknown(10), Entitled(11), App Type Policy(12)
-- Sehemu ya **csreq** huonyesha jinsi ya kuthibitisha binary itakayotekelezwa na kupewa ruhusa za TCC:
+- Sehemu ya **csreq** hutumika kuonyesha jinsi ya kuthibitisha faili ya binary itakayotekelezwa na kupewa ruhusa za TCC:
 
 ```bash
 # Query to get cserq in printable hex
@@ -179,14 +179,14 @@ REQ_HEX=$(xxd -p /tmp/csreq.bin  | tr -d '\n')
 echo "X'$REQ_HEX'"
 ```
 
-- Kwa maelezo zaidi kuhusu **sehemu nyingine** za jedwali, [**angalia chapisho hili la blogu**](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive).<sup>[[1]](#references)</sup>
+- Kwa taarifa zaidi kuhusu **sehemu nyingine** za jedwali [**soma chapisho hili la blogu**](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive).<sup>[[1]](#references)</sup>
 
 Unaweza pia kuangalia **ruhusa ambazo tayari zimetolewa** kwa programu katika `System Preferences --> Security & Privacy --> Privacy --> Files and Folders`.
 
 > [!TIP]
-> Watumiaji wanaweza **kuweka upya** kanuni kwa kutumia **`tccutil`**, lakini lazima wakague databases ili kupata taarifa kuhusu ruhusa zilizotolewa.<sup>[[4]](#references)</sup>
+> Watumiaji wanaweza **kuweka upya** kanuni kwa kutumia **`tccutil`**, lakini lazima wakague hifadhidata ili kubaini ruhusa zilizotolewa.<sup>[[4]](#references)</sup>
 
-#### Weka upya ruhusa za TCC
+#### <span class="translation-source-anchor" id="reset-tcc-permissions"></span>Weka upya ruhusa za TCC
 
 ```bash
 # You can reset all the permissions given to an application with
@@ -196,9 +196,9 @@ tccutil reset All app.some.id
 tccutil reset All
 ```
 
-#### Tambua ruhusa za mtumaji na lengwa za Apple Events
+#### <span class="translation-source-anchor" id="identify-apple-events-sender-and-target-grants"></span>Tambua ruhusa za mtumaji na mlengwa za Apple Events
 
-Ruhusa ya Automation ni uamuzi wa **mtumaji-kwa-lengwa**, si ruhusa ya kudhibiti kila programu. Ukiwa na ufikiaji wa hifadhidata ya mtumiaji, orodhesha jozi zinazoruhusiwa za mtumaji/lengwa kabla ya kujaribu workflows za [Apple Events](macos-apple-events.md) au Finder zilizo hapa chini. `csreq` humtambua mtumaji na `indirect_object_code_identity` hulitambua lengwa; decode blob yoyote isiyo null kwa kutumia mbinu ya `csreq` iliyo hapo juu.<sup>[[1]](#references)</sup>
+Ruhusa ya Automation ni uamuzi wa **mtumaji-kwa-mlengwa**, si ruhusa ya kudhibiti kila programu. Ukiwa na ufikiaji wa hifadhidata ya mtumiaji, orodhesha jozi za mtumaji na mlengwa zilizoidhinishwa kabla ya kujaribu utaratibu wa [Apple Events](macos-apple-events.md) au wa Finder ulio hapa chini. `csreq` hutambulisha mtumaji na `indirect_object_code_identity` hutambulisha mlengwa; tambua maudhui ya blob yoyote isiyo null kwa kutumia mbinu ya `csreq` iliyoelezwa hapo juu.<sup>[[1]](#references)</sup>
 
 ```bash
 sqlite3 "$HOME/Library/Application Support/com.apple.TCC/TCC.db" \
@@ -208,9 +208,9 @@ sqlite3 "$HOME/Library/Application Support/com.apple.TCC/TCC.db" \
    FROM access WHERE service='kTCCServiceAppleEvents' AND auth_value=2;"
 ```
 
-### Ukaguzi wa Sahihi za TCC
+### <span class="translation-source-anchor" id="tcc-signature-checks"></span>Ukaguzi wa Sahihi za TCC
 
-**Hifadhidata** ya TCC **huhifadhi** **Bundle ID** ya programu, lakini pia **huhifadhi** **taarifa** kuhusu **sahihi** ili **kuhakikisha** kuwa programu inayoomba kutumia ruhusa ndiyo sahihi.
+**Hifadhidata** ya TCC huhifadhi **Bundle ID** ya programu, lakini pia **huhifadhi** **taarifa** kuhusu **sahihi** ili **kuhakikisha** kuwa programu inayoomba kutumia ruhusa ndiyo programu sahihi.
 
 ```bash
 # From sqlite
@@ -225,19 +225,19 @@ csreq -t -r /tmp/telegram_csreq.bin
 ```
 
 > [!WARNING]
-> Kwa hiyo, programu nyingine zinazotumia jina na bundle ID sawa hazitaweza kufikia ruhusa zilizopewa programu nyingine.
+> Kwa hiyo, programu nyingine zinazotumia jina na bundle ID ileile hazitaweza kutumia ruhusa ambazo zimepewa programu nyingine.
 
-### Entitlements na Ruhusa za TCC
+### <span class="translation-source-anchor" id="entitlements--tcc-permissions"></span>Entitlements na Ruhusa za TCC
 
-Ruhusa ya TCC haitabatilisha vizuizi vya **App Sandbox**. Mteja wa kamera aliye kwenye sandbox anahitaji `com.apple.security.device.camera`; Apple pia hutoa uwezo huu kwa programu za Hardened Runtime. Hakuna entitlement kati ya hizi inayopita ombi tofauti la mtumiaji la kutoa idhini. Usichukulie entitlement ya sandbox kuwa sharti lisilo na masharti kwa kila mchakato usio kwenye sandbox. Ombi linaposhindwa, kagua entitlements za executable na programu inayowajibika.<sup>[[8]](#references)[[9]](#references)</sup>
+Ruhusa inayotolewa na TCC haiondoi vikwazo vya **App Sandbox**. Programu ya kamera iliyo kwenye sandbox inahitaji `com.apple.security.device.camera`; Apple pia hutoa uwezo huu kwa programu za Hardened Runtime. Hakuna entitlement yoyote kati ya hizo inayoondoa hitaji la mtumiaji kutoa idhini kupitia kidirisha tofauti. Usichukulie entitlement ya sandbox kuwa sharti lisilo na ubaguzi kwa kila mchakato usio kwenye sandbox. Ombi linaposhindwa, kagua entitlements za faili inayotekelezwa na programu inayohusika.<sup>[[8]](#references)[[9]](#references)</sup>
 
-Kumbuka kwamba entitlements ni faili za plist na ni sehemu ya code sig; huhashiwa zaidi kwenye code sig kwa kutumia nafasi maalum, na zinaweza kuulizwa na kernel kupitia kernel code au na user-mode code kwa kutumia `csops(#169)` au `csops_audittoken(#170)`.
+Kumbuka kwamba entitlements ni faili za plist na ni sehemu ya code sig. Aidha, huwekewa hash ndani ya code sig kupitia special slots na zinaweza kukaguliwa kwenye kernel na msimbo wa kernel, au na msimbo wa user model kwa kutumia `csops(#169)` au `csops_audittoken(#170)`.
 
-Hata hivyo, programu zinapotaka **kufikia** **baadhi ya folda za mtumiaji**, kama vile `~/Desktop`, `~/Downloads` na `~/Documents`, **hazihitaji** kuwa na **entitlements** maalum. Mfumo hushughulikia ufikiaji huo kwa uwazi na **humwomba mtumiaji idhini** inapohitajika.
+Hata hivyo, ili programu **zifikie** **folda fulani za mtumiaji**, kama vile `~/Desktop`, `~/Downloads` na `~/Documents`, **hazihitaji** kuwa na **entitlements zozote maalumu.** Mfumo utashughulikia ufikiaji kiotomatiki na **kumwomba mtumiaji idhini** inapohitajika.
 
 - [https://newosxbook.com/ent.php](https://newosxbook.com/ent.php)
 
-Programu za Apple **hazitaonyesha maombi ya idhini**. Zina **ruhusa zilizopewa mapema** kwenye orodha ya **entitlements** zake, kumaanisha kwamba **hazitaonyesha dirisha ibukizi kamwe**, **wala** hazitaonekana kwenye **databesi za TCC**. Kwa mfano:
+Programu za Apple **hazitaonyesha vidirisha vya kuomba idhini**. Zina **haki zilizotolewa mapema** katika orodha yake ya **entitlements**, kumaanisha kwamba **hazitawahi kuonyesha kidirisha ibukizi**, **wala** hazitaonekana katika **hifadhidata zozote za TCC.** Kwa mfano:
 
 ```bash
 codesign -dv --entitlements :- /System/Applications/Calendar.app
@@ -250,22 +250,22 @@ codesign -dv --entitlements :- /System/Applications/Calendar.app
 </array>
 ```
 
-Hii itazuia Calendar kuwauliza watumiaji ruhusa ya kufikia vikumbusho, kalenda na kitabu cha anwani.
+Hii itazuia Calendar kumwomba mtumiaji ruhusa ya kufikia vikumbusho, kalenda na kitabu cha anwani.
 
 > [!TIP]
-> Mbali na baadhi ya nyaraka rasmi kuhusu entitlements, inawezekana pia kupata **maelezo ya kuvutia yasiyo rasmi kuhusu entitlements kwenye** [**https://newosxbook.com/ent.jl**](https://newosxbook.com/ent.jl)
+> Mbali na baadhi ya nyaraka rasmi kuhusu entitlements, inawezekana pia kupata **taarifa za kuvutia zisizo rasmi kuhusu entitlements katika** [**https://newosxbook.com/ent.jl**](https://newosxbook.com/ent.jl)
 
-Baadhi ya ruhusa za TCC ni: kTCCServiceAppleEvents, kTCCServiceCalendar, kTCCServicePhotos... Hakuna orodha ya umma inayofafanua ruhusa zote, lakini unaweza kuangalia [**orodha hii ya zinazojulikana**](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive#service).<sup>[[1]](#references)</sup>
+Baadhi ya ruhusa za TCC ni: kTCCServiceAppleEvents, kTCCServiceCalendar, kTCCServicePhotos... Hakuna orodha ya umma inayozifafanua zote, lakini unaweza kuangalia [**orodha hii ya zile zinazojulikana**](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive#service).<sup>[[1]](#references)</sup>
 
-### Maeneo nyeti yasiyolindwa
+### <span class="translation-source-anchor" id="sensitive-unprotected-places"></span>Maeneo nyeti yasiyolindwa
 
 - $HOME (yenyewe)
 - $HOME/.ssh, $HOME/.aws, n.k.
 - /tmp
 
-### Nia ya Mtumiaji / com.apple.macl
+### <span class="translation-source-anchor" id="user-intent--comapplemacl"></span>Nia ya Mtumiaji / com.apple.macl
 
-Kama ilivyotajwa awali, inawezekana **kuipa App ruhusa ya kufikia faili kwa kuiburuta na kuiacha kwenye App hiyo**. Ruhusa hii haitaonyeshwa kwenye hifadhidata yoyote ya TCC, bali kama **attribute iliyopanuliwa ya faili**. Attribute hii **itahifadhi UUID** ya App iliyoruhusiwa:<sup>[[2]](#references)</sup>
+Kama ilivyotajwa awali, inawezekana **kuipa App ruhusa ya kufikia faili kwa kuiburuta\&kuiachia kwenye App hiyo**. Ruhusa hii haitabainishwa katika database yoyote ya TCC, bali itawekwa kama **sifa iliyopanuliwa** **ya faili**. Sifa hii **itahifadhi UUID** ya App iliyoruhusiwa:<sup>[[2]](#references)</sup>
 
 ```bash
 xattr Desktop/private.txt
@@ -283,35 +283,35 @@ otool -l /System/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal| gr
 ```
 
 > [!TIP]
-> Inashangaza kwamba sifa ya **`com.apple.macl`** inadhibitiwa na **Sandbox**, si tccd.
+> Inashangaza kwamba sifa ya **`com.apple.macl`** inasimamiwa na **Sandbox**, si tccd.
 >
-> Pia kumbuka kwamba ukihamisha faili inayoruhusu UUID ya programu kwenye kompyuta yako hadi kwenye kompyuta nyingine, haitaruhusu programu hiyo kufikia faili, kwa sababu programu hiyo hiyo itakuwa na UID tofauti.
+> Pia kumbuka kwamba ukihamisha faili inayoruhusu UUID ya programu iliyo kwenye kompyuta yako kwenda kwenye kompyuta nyingine, haitatoa ruhusa ya kufikia programu hiyo, kwa sababu programu hiyo hiyo itakuwa na UID tofauti.
 
-Sifa iliyopanuliwa `com.apple.macl` **haiwezi kufutwa** kama sifa nyingine zilizopanuliwa kwa sababu **inalindwa na SIP**. Hata hivyo, kama [**ilivyoelezwa katika chapisho hili**](https://www.brunerd.com/blog/2020/01/07/track-and-tackle-com-apple-macl/), inawezekana kuizima kwa **kuweka faili kwenye ZIP**, **kuifuta** na **kuifungua kutoka kwenye ZIP**.<sup>[[3]](#references)</sup>
-
-
+Sifa iliyopanuliwa ya `com.apple.macl` **haiwezi kufutwa** kama sifa nyingine zilizopanuliwa kwa sababu **inalindwa na SIP**. Hata hivyo, kama [**ilivyoelezwa katika chapisho hili**](https://www.brunerd.com/blog/2020/01/07/track-and-tackle-com-apple-macl/), inawezekana kuizima kwa **kuibana faili kwa zip**, **kuifuta** na **kuifungua kutoka zip**.<sup>[[3]](#references)</sup>
 
 
 
 
-## Utaratibu wa Mchakato Unaowajibika wa XNU
 
-Katika macOS/iOS, utaratibu wa **mchakato unaowajibika** ni kipengele muhimu cha usalama kinachotumiwa na mfumo wa **TCC (Transparency, Consent, and Control)** na mifumo mingine ya usalama kufuatilia ni mchakato upi unaowajibika hatimaye kwa kitendo fulani, hata katika msururu wa michakato-toto.
 
-TCC inapokagua ruhusa (kwa mfano, kamera, maikrofoni, eneo), haikagui kila mara mchakato wa moja kwa moja unaotuma ombi. Badala yake, hukagua **mchakato unaowajibika**—kwa kawaida programu ya GUI iliyoanzisha kitendo hicho, hata kama ombi halisi limetumwa na mchakato msaidizi au daemon.
+## <span class="translation-source-anchor" id="xnu-responsible-process-mechanism"></span>Utaratibu wa Mchakato Unaowajibika wa XNU
 
-Ili kutambua programu inayohusishwa na ombi, tiririsha ujumbe wa `AttributionChain` wa TCC huku ukianzisha operesheni iliyolindwa. Hii ni njia ya kuaminika zaidi kuliko kuipa ruhusa faili ya programu saidizi kwa sababu tu ndiyo iliyopiga simu ya API. Linganisha utambulisho ulioripotiwa na bundle ID au njia pamoja na sharti la kutia sahihi katika safu husika ya `access`.<sup>[[10]](#references)</sup>
+Katika macOS/iOS, utaratibu wa **mchakato unaowajibika** ni kipengele muhimu cha usalama kinachotumiwa na mfumo wa **TCC (Transparency, Consent, and Control)** na mifumo mingine ya usalama kufuatilia ni mchakato gani unaowajibika hatimaye kwa kitendo, hata kinapopitia misururu ya michakato tanzu.
+
+TCC inapokagua ruhusa (kwa mfano, kamera, maikrofoni, eneo), si kila mara hukagua mchakato wa moja kwa moja unaotuma ombi. Badala yake, hukagua **mchakato unaowajibika** - kwa kawaida programu ya GUI iliyoanzisha kitendo, hata kama ombi lenyewe linatoka kwa mchakato msaidizi au daemon.
+
+Ili kutambua programu ambayo ombi linahusishwa nayo, fuatilia ujumbe wa `AttributionChain` wa TCC huku ukianzisha operesheni inayolindwa. Hii ni ya kuaminika zaidi kuliko kumpa ruhusa faili tekelezi msaidizi kwa sababu tu ndiyo iliyopiga simu ya API. Linganisha utambulisho ulioonyeshwa na bundle ID au njia ya faili na sharti la saini katika safu husika ya `access` hasika.<sup>[[10]](#references)</sup>
 
 ```bash
 log stream --debug --predicate 'subsystem == "com.apple.TCC" AND eventMessage BEGINSWITH "AttributionChain"'
 ```
 
 <details>
-<summary>Jinsi Responsible Process Inavyowekwa</summary>
+<summary>Jinsi Mchakato Unaowajibika Unavyowekwa</summary>
 
-### Sehemu za Muundo wa Process
+### <span class="translation-source-anchor" id="process-structure-fields"></span>Sehemu za Muundo wa Mchakato
 
-Kila process katika XNU huhifadhi vitambulishi viwili muhimu vya UUID:
+Kila mchakato katika XNU huhifadhi vitambulishi viwili muhimu vya UUID:
 
 ```c
 // From bsd/sys/proc_internal.h
@@ -324,15 +324,15 @@ struct proc {
 };
 ```
 
-- **`p_uuid`**: UUID ya mchakato wenyewe (kutoka kwenye amri ya kupakia `LC_UUID` ya binary yake ya Mach-O)
+- **`p_uuid`**: UUID ya mchakato wenyewe (kutoka kwa amri ya upakiaji ya `LC_UUID` katika faili yake ya Mach-O)
 - **`p_responsible_pid`**: PID ya mchakato unaowajibika
-- **`p_responsible_uuid`**: UUID ya mchakato unaowajibika (hubaki hata baada ya mchakato huo kusitishwa)
+- **`p_responsible_uuid`**: UUID ya mchakato unaowajibika (hubaki hata baada ya mchakato huo kukoma)
 
-### Jinsi Mchakato Unaowajibika Unavyowekwa
+### <span class="translation-source-anchor" id="how-responsible-process-is-set"></span>Jinsi Mchakato Unaowajibika Unavyowekwa
 
 1. **Wakati wa Kuunda Mchakato (Fork)**
 
-Mchakato mpya unapoundwa kupitia `fork()` au `posix_spawn()`, mchakato unaowajibika hurithiwa kutoka kwa mchakato mzazi (`exec()` syscall hutumia tena muundo wa `proc` uliopo, kwa hivyo hatua hii hairudiwi hapo):
+Mchakato mpya unapoundwa kupitia `fork()` au `posix_spawn()`, mchakato unaowajibika hurithiwa kutoka kwa mchakato mzazi (syscall ya `exec()` hutumia tena muundo uliopo wa `proc`, kwa hivyo hatua hii hairudiwi hapo):
 
 **Mahali**: `bsd/kern/kern_fork.c:1053`
 
@@ -342,11 +342,11 @@ proc_set_responsible_pid(child_proc, parent_proc->p_responsible_pid);
 ```
 
 **Mambo Muhimu:**
-- Michakato tanzu **hurithi** `p_responsible_pid` ya mzazi
-- Hii huunda **mnyororo wa uwajibikaji** katika safu ya michakato
+- Michakato mtoto **hurithi** `p_responsible_pid` ya mchakato mzazi
+- Hii huunda **mnyororo wa uwajibikaji** katika ngazi za michakato
 - Mchakato unaowajibika kwa kawaida huelekeza kwenye programu asili ya GUI
 
-2. **Kazi Kuu: `proc_set_responsible_pid()`**
+2. **Kitendakazi Kikuu: `proc_set_responsible_pid()`**
 
 **Mahali**: `bsd/kern/kern_proc.c:4817-4831`
 
@@ -370,26 +370,26 @@ proc_set_responsible_pid(proc_t target_proc, pid_t responsible_pid)
 }
 ```
 
-**Kazi ya function hii:**
-1. **Huweka PID inayohusika** kwenye process lengwa
-2. **Hutafuta process inayohusika** kwa kutumia `proc_find()` (huongeza reference count)
-3. **Hunakili UUID** kutoka `p_uuid` ya process inayohusika hadi `p_responsible_uuid` ya process lengwa
-4. **Huachilia reference** kwa kutumia `proc_rele()` (hupunguza reference count)
+**Kazi ya kitendakazi hiki:**
+1. **Huweka PID ya mchakato unaowajibika** katika mchakato lengwa
+2. **Hutafuta mchakato unaowajibika** kwa kutumia `proc_find()` (huongeza idadi ya marejeleo)
+3. **Hunakili UUID** kutoka `p_uuid` ya mchakato unaowajibika hadi `p_responsible_uuid` ya mchakato lengwa
+4. **Huachilia rejeleo** kwa kutumia `proc_rele()` (hupunguza idadi ya marejeleo)
 
-3. **Kwa Nini Kuhifadhi PID na UUID Zote Mbili?**
+3. **Kwa Nini Uhifadhi PID na UUID Zote Mbili?**
 
 Mbinu ya kuhifadhi vyote viwili hutatua tatizo muhimu:
 
-| Field | Purpose | Problem | Solution |
+| Sehemu | Madhumuni | Tatizo | Suluhisho |
 |-------|---------|---------|----------|
-| `p_responsible_pid` | Utafutaji wa haraka wa process ya sasa | PID inaweza kutumika tena baada ya process kutoka | Hutumika kutafuta process inayotumika |
-| `p_responsible_uuid` | Utambulisho unaodumu | Hubaki baada ya process kusitishwa | Hutumika kwa ukaguzi wa usalama na auditing |
+| `p_responsible_pid` | Kutafuta kwa haraka mchakato wa sasa | PID inaweza kutumika tena baada ya mchakato kusitishwa | Hutumika kutafuta mchakato unaoendelea |
+| `p_responsible_uuid` | Utambulisho wa kudumu | Hubaki hata baada ya mchakato kusitishwa | Hutumika kwa ukaguzi wa usalama na ukaguzi wa kumbukumbu |
 
-**Tatizo**: Ikiwa process inayohusika itatoka kabla ya child, PID inaweza kutumika tena na kupewa process tofauti kabisa.
+**Tatizo**: Ikiwa mchakato unaowajibika utasitishwa kabla ya mchakato mtoto, PID inaweza kutumika tena na kupewa mchakato tofauti kabisa.
 
-**Suluhisho**: UUID haiwezi kubadilishwa na hutambulisha kipekee binary mahususi iliyohusika, hata baada ya kutoka.
+**Suluhisho**: UUID haibadiliki na hutambulisha kwa namna ya kipekee binary mahususi iliyokuwa inawajibika, hata baada ya mchakato huo kusitishwa.
 
-### Mtiririko wa Uundaji wa Process
+### <span class="translation-source-anchor" id="process-creation-flow"></span>Mtiririko wa Uundaji wa Mchakato
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -430,11 +430,11 @@ Mbinu ya kuhifadhi vyote viwili hutatua tatizo muhimu:
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### Chanzo cha UUID: Amri ya Kupakia ya LC_UUID
+### <span class="translation-source-anchor" id="uuid-source-lc_uuid-load-command"></span>Chanzo cha UUID: Amri ya Upakiaji ya LC_UUID
 
-UUID iliyohifadhiwa katika `p_uuid` hutoka kwenye **amri ya kupakia ya `LC_UUID` ya executable ya Mach-O**:
+UUID iliyohifadhiwa katika `p_uuid` hutokana na **amri ya upakiaji ya `LC_UUID` ya faili tekelezi ya Mach-O**:
 
-1. **Wakati wa Kukompile**
+1. **Wakati wa ukompilishaji**
 
 ```bash
 # When linking, the linker (ld) generates a unique UUID
@@ -442,7 +442,7 @@ $ ld -o myapp myapp.o
 # Embedded in the Mach-O binary as LC_UUID load command
 ```
 
-2. **Muda wa Utekelezaji**
+2. **Wakati wa Utekelezaji**
 
 **Mahali**: `bsd/kern/mach_loader.c:2393-2413`
 
@@ -482,11 +482,11 @@ proc_setexecutableuuid(proc_t p, const unsigned char *uuid)
 </details>
 
 
-## TCC Privesc & Bypasses
+## <span class="translation-source-anchor" id="tcc-privesc--bypasses"></span>Kupandisha Haki na Kukwepa TCC
 
-### Kuingiza kwenye TCC
+### <span class="translation-source-anchor" id="insert-into-tcc"></span>Kuingiza kwenye TCC
 
-Ikiwa wakati fulani utafanikiwa kupata ufikiaji wa kuandika kwenye hifadhidata ya TCC, unaweza kutumia kitu kama hiki kuongeza ingizo (ondoa maoni):
+Ikiwa wakati fulani utafanikiwa kupata ruhusa ya kuandika kwenye hifadhidata ya TCC, unaweza kutumia kitu kama kifuatacho kuongeza ingizo (ondoa maoni):
 
 <details>
 
@@ -534,9 +534,9 @@ INSERT INTO access (
 
 </details>
 
-### TCC Payloads
+### <span class="translation-source-anchor" id="tcc-payloads"></span>Payload za TCC
 
-Ikiwa umefanikiwa kuingia ndani ya app yenye ruhusa za TCC, angalia ukurasa ufuatao wenye TCC payloads ili kuzitumia vibaya:
+Ikiwa umefanikiwa kuingia ndani ya programu yenye baadhi ya ruhusa za TCC, angalia ukurasa ufuatao wenye payload za TCC ili kuzitumia vibaya:
 
 
 {{#ref}}
@@ -552,13 +552,13 @@ Jifunze kuhusu Apple Events katika:
 macos-apple-events.md
 {{#endref}}
 
-### Automation (Finder) to FDA*
+### <span class="translation-source-anchor" id="automation-finder-to-fda"></span>Automation (Finder) hadi FDA\*
 
-Jina la ruhusa ya Automation katika TCC ni: **`kTCCServiceAppleEvents`**\
-Ruhusa hii mahususi ya TCC pia huonyesha **application inayoweza kudhibitiwa** ndani ya database ya TCC (kwa hivyo ruhusa hizo haziruhusu kudhibiti kila kitu tu).
+Jina la TCC la ruhusa ya Automation ni: **`kTCCServiceAppleEvents`**\
+Ruhusa hii mahususi ya TCC pia huonyesha **programu inayoweza kudhibitiwa** ndani ya hifadhidata ya TCC (kwa hivyo ruhusa hii hairuhusu kudhibiti kila kitu tu).
 
-**Finder** ni application ambayo **daima ina FDA** (hata kama haionekani kwenye UI), kwa hivyo ukiwa na ruhusa za **Automation** juu yake, unaweza kutumia vibaya ruhusa zake **kuifanya itekeleze baadhi ya vitendo**.\
-Katika hali hii, app yako itahitaji ruhusa ya **`kTCCServiceAppleEvents`** juu ya **`com.apple.Finder`**.<sup>[[4]](#references)</sup>
+**Finder** ni programu ambayo **daima ina FDA** (hata ikiwa haionekani kwenye kiolesura cha mtumiaji), kwa hivyo ikiwa una ruhusa za **Automation** juu yake, unaweza kutumia vibaya ruhusa zake ili **kuifanya itekeleze baadhi ya vitendo**.\
+Katika hali hii, programu yako ingehitaji ruhusa ya **`kTCCServiceAppleEvents`** juu ya **`com.apple.Finder`**.<sup>[[4]](#references)</sup>
 
 {{#tabs}}
 {{#tab name="Steal users TCC.db"}}
@@ -592,19 +592,19 @@ EOD
 {{#endtab}}
 {{#endtabs}}
 
-Toleo la write lililoripotiwa, wakati njia ya Automation kwenda Finder inapatikana, ni kumfanya Finder **abadilishe jina la directory ya mtumiaji `com.apple.TCC`**. Kisha database iliyo chini ya njia iliyopewa jina jipya ilinakiliwa hadi directory ya staging, ikarekebishwa hapo, ikanakiliwa tena, na jina la directory kurejeshwa. Row mpya ya `kTCCServiceAppleEvents` lazima itambue **binary inayotuma na Finder**, ikijumuisha code requirements zao; kumruhusu mtumaji bila utambulisho wa lengo si sawa. Mbinu hii hutegemea path, kwa hivyo ithibitishe kwenye toleo lengwa la macOS badala ya kudhani kuwa Finder Automation pekee inaruhusu kuandika database yoyote.<sup>[[11]](#references)</sup>
+Mbinu moja ya kuandika iliyoripotiwa, wakati njia ya Automation ya kufikia Finder inapatikana, ni kuifanya Finder **ibadilishe jina la saraka ya mtumiaji `com.apple.TCC`**. Kisha hifadhidata iliyo chini ya njia yenye jina lililobadilishwa ilinakiliwa kwenye saraka ya muda, ikarekebishwa huko, ikanukuliwa kurudishwa, na jina la saraka likarejeshwa. Safu mpya ya `kTCCServiceAppleEvents` lazima itambulishe **vyote viwili**, faili ya binary inayotuma ombi na Finder, ikijumuisha mahitaji yao ya msimbo; kumpa ruhusa mtumaji bila utambulisho wa mlengwa si sawa. Mbinu hii inategemea njia ya faili, kwa hiyo ithibitishe kwenye toleo lengwa la macOS badala ya kudhani kwamba Automation ya Finder pekee inaruhusu uandikaji wowote kwenye hifadhidata.<sup>[[11]](#references)</sup>
 
 > [!WARNING]
-> Kwa ruhusa hii utaweza **kumwomba Finder afikie folda zilizozuiwa na TCC** na akupe faili, lakini kadiri ninavyojua **hutaweza kumfanya Finder atekeleze code yoyote kiholela** ili kutumia vibaya ufikiaji wake wa FDA kikamilifu.
+> Ukiwa na ruhusa hii utaweza **kuiomba Finder ifikie folda zinazozuiliwa na TCC** na ikupe faili hizo, lakini kadiri nijuavyo **hutaweza kuifanya Finder itekeleze msimbo wowote** ili kutumia kikamilifu ufikiaji wake wa FDA.
 >
-> Kwa hiyo, hutaweza kutumia vibaya uwezo wote wa FDA.
+> Kwa hiyo, hutaweza kutumia uwezo wote wa FDA.
 
-Hii ndiyo prompt ya TCC ya kupata ruhusa za Automation juu ya Finder:
+Hili ndilo dirisha la ombi la ruhusa la TCC la kupata haki za Automation juu ya Finder:
 
 <figure><img src="../../../../images/image (27).png" alt="" width="244"><figcaption></figcaption></figure>
 
 > [!CAUTION]
-> Kumbuka kwamba kwa kuwa app ya **Automator** ina ruhusa ya TCC ya **`kTCCServiceAppleEvents`**, inaweza **kudhibiti app yoyote**, kama Finder. Kwa hiyo, ukiwa na ruhusa ya kudhibiti Automator unaweza pia kudhibiti **Finder** kwa code kama iliyo hapa chini:
+> Kumbuka kwamba kwa sababu programu ya **Automator** ina ruhusa ya TCC ya **`kTCCServiceAppleEvents`**, inaweza **kudhibiti programu yoyote**, kama Finder. Kwa hiyo, ukiwa na ruhusa ya kudhibiti Automator, unaweza pia kudhibiti **Finder** kwa msimbo kama ulio hapa chini:
 
 <details>
 
@@ -632,11 +632,11 @@ EOD
 
 </details>
 
-Hali hiyo hiyo hutokea kwa **Script Editor app,** inaweza kudhibiti Finder, lakini huwezi kuilazimisha itekeleze script kwa kutumia AppleScript.
+Hali hiyo hiyo hutokea kwa **programu ya Script Editor,** inaweza kudhibiti Finder, lakini kwa kutumia AppleScript huwezi kuilazimisha itekeleze script.
 
-### Automation (SE) kwa baadhi ya TCC
+### <span class="translation-source-anchor" id="automation-se-to-some-tcc"></span>Automation (SE) kufikia baadhi ya maeneo ya TCC
 
-**System Events inaweza kuunda Folder Actions, na Folder Actions zinaweza kufikia baadhi ya folda za TCC** (Desktop, Documents na Downloads), kwa hivyo script kama ifuatayo inaweza kutumika kutumia vibaya tabia hii:
+**System Events inaweza kuunda Folder Actions, na Folder Actions zinaweza kufikia baadhi ya folda zinazolindwa na TCC** (Desktop, Documents & Downloads), kwa hivyo script kama ifuatayo inaweza kutumika kutumia vibaya tabia hii:
 
 ```bash
 # Create script to execute with the action
@@ -680,11 +680,11 @@ touch "$HOME/Desktop/file"
 rm "$HOME/Desktop/file"
 ```
 
-### Automation (SE) + Accessibility (**`kTCCServicePostEvent`|**`kTCCServiceAccessibility`**)** hadi FDA\*
+### <span class="translation-source-anchor" id="automation-se--accessibility-to-fda"></span>Automation (SE) + Accessibility kwa FDA
 
-Automation kwenye **`System Events`** + Accessibility (**`kTCCServicePostEvent`**) huruhusu kutuma **mibofyo ya vitufe kwa michakato**. Kwa njia hii, unaweza kutumia vibaya Finder kubadilisha TCC.db ya mtumiaji au kuipa FDA programu yoyote (ingawa huenda ukaombwa nenosiri).
+Automation kwenye **`System Events`** + Accessibility (kwa kutumia `kTCCServicePostEvent` na `kTCCServiceAccessibility`) huruhusu kutuma **mibonyezo ya vitufe kwa michakato**. Kwa njia hii, unaweza kutumia Finder kubadilisha TCC.db ya mtumiaji au kuipa programu yoyote FDA (ingawa huenda nenosiri likaombwa kufanya hivyo).
 
-Mfano wa Finder kubadilisha TCC.db ya mtumiaji:
+Mfano wa Finder kuandika upya TCC.db ya mtumiaji:
 
 ```applescript
 -- store the TCC.db file to copy in /tmp
@@ -732,41 +732,41 @@ end tell
 EOF
 ```
 
-### `kTCCServiceAccessibility` hadi FDA\*
+### <span class="translation-source-anchor" id="ktccserviceaccessibility-to-fda"></span>`kTCCServiceAccessibility` hadi FDA\*
 
-Angalia ukurasa huu kwa [**payloads za kutumia vibaya ruhusa za Accessibility**](macos-tcc-payloads.md#accessibility) ili kupata privesc hadi FDA\* au kuendesha keylogger, kwa mfano.
+Angalia ukurasa huu kwa baadhi ya [**payload za kutumia vibaya ruhusa za Accessibility**](macos-tcc-payloads.md#accessibility) ili kufanya privesc hadi FDA\* au kuendesha keylogger, kwa mfano.
 
-### **Endpoint Security Client hadi FDA**
+### <span class="translation-source-anchor" id="endpoint-security-client-to-fda"></span>**Endpoint Security Client hadi FDA**
 
-Ikiwa una **`kTCCServiceEndpointSecurityClient`**, una FDA. Basi.
+Ikiwa una **`kTCCServiceEndpointSecurityClient`**, una FDA. Mwisho.
 
-### System Policy SysAdmin File hadi FDA
+### <span class="translation-source-anchor" id="system-policy-sysadmin-file-to-fda"></span>System Policy SysAdmin File hadi FDA
 
-**`kTCCServiceSystemPolicySysAdminFiles`** inaruhusu **kubadilisha** sifa ya **`NFSHomeDirectory`** ya mtumiaji, na hivyo kubadilisha folda yake ya nyumbani na kuruhusu **kukwepa TCC**.<sup>[[5]](#references)</sup>
+**`kTCCServiceSystemPolicySysAdminFiles`** inaruhusu **kubadilisha** sifa ya **`NFSHomeDirectory`** ya mtumiaji, jambo linalobadilisha folda yake ya nyumbani na hivyo kuruhusu **kukwepa TCC**.<sup>[[5]](#references)</sup>
 
-### User TCC DB hadi FDA
+### <span class="translation-source-anchor" id="user-tcc-db-to-fda"></span>User TCC DB hadi FDA
 
-Ukipata **ruhusa za kuandika** kwenye hifadhidata ya **user TCC**, **huwezi** kujipa ruhusa za **`FDA`**; ni hifadhidata ya mfumo pekee inayoweza kutoa ruhusa hizo.
+Ukipata **ruhusa za kuandika** kwenye hifadhidata ya **TCC ya mtumiaji**, **huwezi** kujipa ruhusa za **`FDA`**; ni hifadhidata iliyo kwenye mfumo pekee inayoweza kutoa ruhusa hizo.
 
-Lakini unaweza kujipa **Automation rights to Finder**, kisha kutumia vibaya mbinu iliyotangulia ili kupata FDA\*.
+Lakini **unaweza** kujipa **`Automation rights to Finder`**, na kutumia vibaya mbinu iliyotangulia ili kupandisha upendeleo hadi FDA\*.
 
-### **FDA hadi ruhusa za TCC**
+### <span class="translation-source-anchor" id="fda-to-tcc-permissions"></span>**FDA hadi ruhusa za TCC**
 
 Jina la **Full Disk Access** katika TCC ni **`kTCCServiceSystemPolicyAllFiles`**
 
-Sidhani kama huu ni privesc halisi, lakini huenda ukawa na manufaa: Ikiwa unadhibiti programu yenye FDA, unaweza **kubadilisha hifadhidata ya TCC ya mtumiaji na kujipa ufikiaji wowote**. Hii inaweza kutumika kama mbinu ya persistence endapo utapoteza ruhusa zako za FDA.
+Sidhani kama huku ni kupandisha upendeleo kwa kweli, lakini huenda ukaona kunafaa: Ikiwa unadhibiti programu yenye FDA, unaweza **kubadilisha hifadhidata ya TCC ya watumiaji na kujipa ufikiaji wowote**. Hii inaweza kuwa muhimu kama mbinu ya kudumisha ufikiaji iwapo unaweza kupoteza ruhusa zako za FDA.
 
-### **SIP Bypass hadi TCC Bypass**
+### <span class="translation-source-anchor" id="sip-bypass-to-tcc-bypass"></span>**Kukwepa SIP ili kukwepa TCC**
 
-**Hifadhidata ya TCC** ya mfumo inalindwa na **SIP**; ndiyo maana ni michakato yenye **entitlements zilizoainishwa** pekee inayoweza kuibadilisha. Kwa hiyo, mshambuliaji akipata **SIP bypass** kwenye **faili** (akaweza kubadilisha faili iliyozuiwa na SIP), ataweza:
+**Hifadhidata ya TCC** ya mfumo inalindwa na **SIP**; ndiyo sababu michakato iliyo na **entitlements zilizoonyeshwa pekee ndiyo itaweza kuibadilisha**. Kwa hiyo, mshambuliaji akipata njia ya **kukwepa SIP** kwa **faili** (akaweza kubadilisha faili iliyowekewa vizuizi na SIP), ataweza:
 
-- **Kuondoa ulinzi** wa hifadhidata ya TCC na kujipa ruhusa zote za TCC. Kwa mfano, anaweza kutumia vibaya mojawapo ya faili hizi:
+- **Kuondoa ulinzi** wa hifadhidata ya TCC, na kujipa ruhusa zote za TCC. Kwa mfano, anaweza kutumia vibaya mojawapo ya faili hizi:
   - Hifadhidata ya TCC ya mfumo
   - REG.db
   - MDMOverrides.plist
 
-Hata hivyo, kuna njia nyingine ya kutumia vibaya **SIP bypass ili kukwepa TCC**: faili `/Library/Apple/Library/Bundles/TCC_Compatibility.bundle/Contents/Resources/AllowApplicationsList.plist` ni orodha ya programu zinazoruhusiwa ambazo zinahitaji ubaguzi wa TCC. Kwa hiyo, mshambuliaji akiweza **kuondoa ulinzi wa SIP** kwenye faili hii na kuongeza **programu yake mwenyewe**, programu hiyo itaweza kukwepa TCC.\
-Kwa mfano, kuongeza terminal:
+Hata hivyo, kuna njia nyingine ya kutumia **kukwepa SIP ili kukwepa TCC**: faili `/Library/Apple/Library/Bundles/TCC_Compatibility.bundle/Contents/Resources/AllowApplicationsList.plist` ni orodha ya programu zinazoruhusiwa ambazo zinahitaji msamaha wa TCC. Kwa hiyo, mshambuliaji akiweza **kuondoa ulinzi wa SIP** kwenye faili hii na kuongeza **programu yake mwenyewe**, programu hiyo itaweza kukwepa TCC.\
+Kwa mfano, ili kuongeza terminal:
 
 ```bash
 # Get needed info
@@ -798,7 +798,7 @@ AllowApplicationsList.plist:
 </plist>
 ```
 
-### Kukwepa TCC
+### <span class="translation-source-anchor" id="tcc-bypasses"></span>Njia za Kukwepa TCC
 
 
 {{#ref}}
@@ -811,14 +811,14 @@ macos-tcc-bypasses/
 
 - [1] [Uchunguzi wa kina wa macOS TCC.db - Blogu ya Rainforest QA](https://www.rainforestqa.com/blog/macos-tcc-db-deep-dive)
 - [2] [maclTrack.command - script ya kufuatilia com.apple.macl (Gist ya brunerd)](https://gist.githubusercontent.com/brunerd/8bbf9ba66b2a7787e1a6658816f3ad3b/raw/34cabe2751fb487dc7c3de544d1eb4be04701ac5/maclTrack.command)
-- [3] [Kufuatilia na kushughulikia com.apple.macl](https://www.brunerd.com/blog/2020/01/07/track-and-tackle-com-apple-macl/)
-- [4] [Kukwepa kwa bahati mbaya na kwa makusudi ulinzi wa faragha wa mtumiaji wa macOS TCC](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
+- [3] [Kufuatilia na Kushughulikia com.apple.macl](https://www.brunerd.com/blog/2020/01/07/track-and-tackle-com-apple-macl/)
+- [4] [Kukwepa Ulinzi wa Faragha ya Mtumiaji wa macOS TCC kwa Bahati Mbaya na kwa Kukusudia](https://www.sentinelone.com/labs/bypassing-macos-tcc-user-privacy-protections-by-accident-and-design/)
 - [5] [Kubadilisha saraka ya nyumbani na kukwepa TCC, yaani CVE-2020-27937](https://wojciechregula.blog/post/change-home-directory-and-bypass-tcc-aka-cve-2020-27937/)
 - [6] [SQL Injection katika TCC: na kwa nini (huenda) haikuwa hatari ya usalama (wakati huu)](https://wts.dev/posts/tcc-sql-injection/)
-- [7] [Mahali pa TCC.db na jinsi ya kuipata kwenye macOS](https://www.tccparser.com/en/blog/tcc-db-location-acquisition)
-- [8] [Kusanidi App Sandbox ya macOS](https://developer.apple.com/documentation/xcode/configuring-the-macos-app-sandbox)
-- [9] [Entitlement ya kamera](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.device.camera)
-- [10] [Mipangilio ya payload ya usimamizi wa kifaa ya Privacy Preferences Policy Control kwa vifaa vya Apple](https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a/web)
-- [11] [Kuchambua uvamizi wa macOS kuanzia mtego hadi kuathiriwa](https://www.microsoft.com/en-us/security/blog/2026/04/16/dissecting-sapphire-sleets-macos-intrusion-from-lure-to-compromise/)
+- [7] [Mahali pa TCC.db na Upatikanaji Wake kwenye macOS](https://www.tccparser.com/en/blog/tcc-db-location-acquisition)
+- [8] [Kusanidi macOS App Sandbox](https://developer.apple.com/documentation/xcode/configuring-the-macos-app-sandbox)
+- [9] [Ruhusa ya kamera](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.device.camera)
+- [10] [Mipangilio ya payload ya usimamizi wa vifaa ya Privacy Preferences Policy Control kwa vifaa vya Apple](https://support.apple.com/guide/deployment/privacy-preferences-policy-control-payload-dep38df53c2a/web)
+- [11] [Kuchambua uvamizi wa macOS kutoka chambo hadi kufanikiwa kuingia](https://www.microsoft.com/en-us/security/blog/2026/04/16/dissecting-sapphire-sleets-macos-intrusion-from-lure-to-compromise/)
 
 {{#include ../../../../banners/hacktricks-training.md}}

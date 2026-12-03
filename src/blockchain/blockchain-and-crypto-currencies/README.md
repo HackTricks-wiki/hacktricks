@@ -1,228 +1,228 @@
-# Blockchain na Sarafu za Crypto
+# <span class="translation-source-anchor" id="blockchain-and-crypto-currencies"></span>Blockchain na Sarafu za Kidijitali
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Sura hii inashughulikia dhana za blockchain na usalama wa on-chain. Kwa Bitcoin peer iliyo wazi, anza na [uhesabuji wa huduma ya Bitcoin P2P](../../network-services-pentesting/8333-18333-38333-18444-pentesting-bitcoin.md); kwa frontend ya kivinjari, muunganisho wa wallet, au backend ya off-chain, tumia [DApp pentesting](../../pentesting-web/dapps-DecentralizedApplications.md). Kwa shughuli za faragha za sarafu za crypto na mipaka yake, tumia [sura ya faragha ya sarafu za crypto](../../privacy/cryptocurrency-privacy.md).
+Sura hii inahusu dhana za blockchain na usalama wa ndani ya blockchain. Kwa nodi ya Bitcoin iliyo wazi, anza na [uchunguzi wa huduma ya Bitcoin P2P](../../network-services-pentesting/8333-18333-38333-18444-pentesting-bitcoin.md); kwa kiolesura cha mbele cha kivinjari, muunganisho wa pochi, au mfumo wa nyuma ulio nje ya blockchain, tumia [upimaji wa usalama wa DApp](../../pentesting-web/dapps-DecentralizedApplications.md). Kwa shughuli za faragha za sarafu za kidijitali na mipaka yake, tumia [sura kuhusu faragha ya sarafu za kidijitali](../../privacy/cryptocurrency-privacy.md).
 
-## Dhana za Msingi
+## <span class="translation-source-anchor" id="basic-concepts"></span>Dhana za Msingi
 
-- **Smart Contracts** hufafanuliwa kama programu zinazotekelezwa kwenye blockchain masharti fulani yanapotimizwa, na hivyo kuendesha utekelezaji wa makubaliano bila wahusika wa kati.
-- **Decentralized Applications (dApps)** hujengwa kwa kutumia smart contracts, zikiwa na front-end inayotumiaji kwa urahisi na back-end iliyo wazi na inayoweza kukaguliwa.
-- **Tokens & Coins** hutofautiana kwa kuwa coins hutumika kama pesa za kidijitali, ilhali tokens huwakilisha thamani au umiliki katika miktadha mahususi.
-  - **Utility Tokens** hutoa ufikiaji wa huduma, na **Security Tokens** huashiria umiliki wa mali.
-- **DeFi** ni kifupi cha Decentralized Finance, inayotoa huduma za kifedha bila mamlaka kuu.
-- **DEX** na **DAOs** humaanisha Decentralized Exchange Platforms na Decentralized Autonomous Organizations, mtawalia.
+- **Mikataba Mahiri** hufafanuliwa kama programu zinazoendeshwa kwenye blockchain masharti fulani yanapotimizwa, na kuendesha utekelezaji wa makubaliano kiotomatiki bila wapatanishi.
+- **Programu Zilizogatuliwa (dApps)** hujengwa juu ya mikataba mahiri, zikiwa na kiolesura cha mbele kinachofaa kwa watumiaji na mfumo wa nyuma ulio wazi na unaoweza kukaguliwa.
+- **Tokeni na Sarafu** hutofautiana kwa kuwa sarafu hutumika kama pesa za kidijitali, ilhali tokeni huwakilisha thamani au umiliki katika miktadha mahususi.
+  - **Tokeni za Huduma** hutoa ufikiaji wa huduma, na **Tokeni za Dhamana** huashiria umiliki wa mali.
+- **DeFi** ni kifupi cha Fedha Zilizogatuliwa, zinazotoa huduma za kifedha bila mamlaka kuu.
+- **DEX** na **DAO** humaanisha Majukwaa ya Mabadilishano Yaliyogatuliwa na Mashirika Huru Yaliyogatuliwa, mtawalia.
 
-Kwa istilahi za spot orders, futures, leverage, na options zinazotumika katika masoko ya crypto, tazama [Istilahi za Uwekezaji](investment-terms.md). Kwa matumizi mabaya ya funding rate katika itifaki za perpetual, tazama [Unyonyaji wa Perpetual Funding Rate](perpetual-funding-rate-exploitation.md).
+Kwa istilahi za oda za papo hapo, hatima, ukopeshaji wenye kiinuzi na chaguo zinazotumika katika masoko ya sarafu za kidijitali, tazama [Istilahi za Uwekezaji](investment-terms.md). Kwa matumizi mabaya ya viwango vya ufadhili katika itifaki za mikataba isiyo na kikomo, tazama [Unyonyaji wa Viwango vya Ufadhili vya Mikataba Isiyo na Kikomo](perpetual-funding-rate-exploitation.md).
 
-## Mbinu za Makubaliano
+## <span class="translation-source-anchor" id="consensus-mechanisms"></span>Mbinu za Makubaliano
 
-Mbinu za makubaliano huhakikisha uthibitishaji salama na unaokubaliwa wa miamala kwenye blockchain:
+Mbinu za makubaliano huhakikisha uthibitishaji wa miamala kwenye blockchain unaofanyika kwa usalama na kwa makubaliano:
 
-- **Proof of Work (PoW)** hutegemea nguvu ya kompyuta kuthibitisha miamala.
-- **Proof of Stake (PoS)** huhitaji validators kumiliki kiasi fulani cha tokens, na hivyo kupunguza matumizi ya nishati ikilinganishwa na PoW.<sup>[[1]](#references)</sup>
+- **Uthibitisho wa Kazi (PoW)** hutegemea uwezo wa kompyuta kuthibitisha miamala.
+- **Uthibitisho wa Hisa (PoS)** huhitaji wathibitishaji kumiliki kiasi fulani cha tokeni, na hivyo kupunguza matumizi ya nishati ikilinganishwa na PoW.<sup>[[1]](#references)</sup>
 
-## Mambo Muhimu ya Bitcoin
+## <span class="translation-source-anchor" id="bitcoin-essentials"></span>Mambo Muhimu kuhusu Bitcoin
 
-### Miamala
+### <span class="translation-source-anchor" id="transactions"></span>Miamala
 
-Miamala ya Bitcoin huhusisha uhamishaji wa fedha kati ya anwani. Miamala huthibitishwa kwa saini za kidijitali, zinazohakikisha kuwa mmiliki wa private key pekee ndiye anayeweza kuanzisha uhamisho.<sup>[[2]](#references)</sup>
+Miamala ya Bitcoin huhusisha uhamishaji wa fedha kati ya anwani. Miamala huthibitishwa kupitia saini za kidijitali, zinazohakikisha kuwa ni mmiliki wa ufunguo binafsi pekee anayeweza kuanzisha uhamishaji.<sup>[[2]](#references)</sup>
 
-#### Vipengele Muhimu:
+#### <span class="translation-source-anchor" id="key-components"></span>Vipengele Muhimu:
 
-- **Multisignature Transactions** huhitaji saini nyingi ili kuidhinisha muamala.<sup>[[3]](#references)</sup>
-- Miamala huwa na **inputs** (chanzo cha fedha), **outputs** (unakoelekezwa), **fees** (zinazolipwa kwa miners), na **scripts** (kanuni za muamala).
+- **Miamala ya Saini Nyingi** huhitaji saini nyingi ili kuidhinisha muamala.<sup>[[3]](#references)</sup>
+- Miamala inajumuisha **miingizo** (chanzo cha fedha), **matokeo** (mahali pa kufikishwa), **ada** (hulipwa kwa wachimbaji), na **skripti** (kanuni za muamala).
 
-### Lightning Network
+### <span class="translation-source-anchor" id="lightning-network"></span>Mtandao wa Lightning
 
-Inalenga kuongeza uwezo wa Bitcoin wa kushughulikia miamala kwa kuruhusu miamala mingi ndani ya channel, huku hali ya mwisho pekee ikitangazwa kwenye blockchain.
+Hulenga kuongeza uwezo wa Bitcoin wa kushughulikia miamala mingi kwa kuruhusu miamala kadhaa kufanyika ndani ya chaneli, huku hali ya mwisho pekee ikitangazwa kwenye blockchain.
 
-## Masuala ya Faragha ya Bitcoin
+## <span class="translation-source-anchor" id="bitcoin-privacy-concerns"></span>Masuala ya Faragha ya Bitcoin
 
-Mashambulizi ya faragha, kama vile **Common Input Ownership** na **UTXO Change Address Detection**, hutumia mifumo ya miamala. Mbinu kama **Mixers** na **CoinJoin** huboresha kutotambulika kwa kuficha viungo vya miamala kati ya watumiaji.
+Mashambulizi ya faragha, kama vile **Kudhaniwa kwa Umiliki wa Pamoja wa Ingizo** na **Ugunduzi wa Anwani ya Chenji ya UTXO**, hutumia mifumo ya miamala. Mikakati kama vile **Huduma za Kuchanganya** na **CoinJoin** huboresha kutokujulikana kwa kuficha uhusiano wa miamala kati ya watumiaji.
 
-## Kupata Bitcoins Bila Kujulikana
+## <span class="translation-source-anchor" id="acquiring-bitcoins-anonymously"></span>Kupata Bitcoin Bila Kujulikana
 
-Mbinu zake ni pamoja na biashara za fedha taslimu, mining, na kutumia mixers. **CoinJoin** huchanganya miamala mingi ili kufanya ufuatiliaji kuwa mgumu, huku **PayJoin** ikificha CoinJoins zionekane kama miamala ya kawaida ili kuongeza faragha.
+Mbinu zinajumuisha biashara ya fedha taslimu, uchimbaji madini na kutumia huduma za kuchanganya. **CoinJoin** huchanganya miamala mingi ili kufanya ufuatiliaji kuwa mgumu, huku **PayJoin** ikificha CoinJoin kama miamala ya kawaida kwa ajili ya faragha zaidi.
 
-# Muhtasari wa Mashambulizi ya Faragha ya Bitcoin
+# <span class="translation-source-anchor" id="summary-of-bitcoin-privacy-attacks"></span>Muhtasari wa Mashambulizi ya Faragha ya Bitcoin
 
-Katika ulimwengu wa Bitcoin, faragha ya miamala na kutotambulika kwa watumiaji mara nyingi huzua wasiwasi. Huu hapa muhtasari rahisi wa mbinu kadhaa za kawaida ambazo washambuliaji wanaweza kutumia kuhatarisha faragha ya Bitcoin.<sup>[[6]](#references)</sup>
+Katika ulimwengu wa Bitcoin, faragha ya miamala na kutokujulikana kwa watumiaji mara nyingi huwa mambo yanayozua wasiwasi. Huu hapa muhtasari rahisi wa mbinu kadhaa za kawaida ambazo washambuliaji wanaweza kutumia kuhatarisha faragha ya Bitcoin.<sup>[[6]](#references)</sup>
 
-## **Dhana ya Umiliki wa Pamoja wa Inputs**
+## <span class="translation-source-anchor" id="common-input-ownership-assumption"></span>**Dhana ya Umiliki wa Pamoja wa Ingizo**
 
-Kwa kawaida, ni nadra inputs kutoka kwa watumiaji tofauti kuunganishwa katika muamala mmoja kwa sababu ya ugumu unaohusika. Kwa hiyo, mara nyingi **huchukuliwa kuwa anwani mbili za input katika muamala mmoja ni za mmiliki mmoja**.
+Kwa kawaida ni nadra kwa ingizo kutoka kwa watumiaji tofauti kuunganishwa katika muamala mmoja kutokana na ugumu unaohusika. Kwa hivyo, **mara nyingi hudhaniwa kuwa anwani mbili za ingizo katika muamala mmoja zinamilikiwa na mtu yuleyule**.
 
-## **Utambuzi wa Anwani ya Change ya UTXO**
+## <span class="translation-source-anchor" id="utxo-change-address-detection"></span>**Ugunduzi wa Anwani ya Chenji ya UTXO**
 
-UTXO, au **Unspent Transaction Output**, lazima itumike yote katika muamala. Ikiwa sehemu tu yake itatumwa kwa anwani nyingine, salio huenda kwenye anwani mpya ya change. Watazamaji wanaweza kudhani kuwa anwani hiyo mpya ni ya mtumaji, na hivyo kuhatarisha faragha.
+UTXO, au **Matokeo ya Muamala Yasiyotumika**, lazima itumike yote katika muamala. Ikiwa sehemu yake tu itatumwa kwa anwani nyingine, salio hutumwa kwenye anwani mpya ya chenji. Watazamaji wanaweza kudhani kwamba anwani hii mpya ni ya mtumaji, na hivyo kuhatarisha faragha.
 
-### Mfano
+### <span class="translation-source-anchor" id="example"></span>Mfano
 
-Ili kupunguza hatari hii, huduma za mixing au kutumia anwani nyingi kunaweza kusaidia kuficha umiliki.
+Ili kupunguza hatari hii, huduma za kuchanganya au kutumia anwani nyingi kunaweza kusaidia kuficha umiliki.
 
-## **Kufichuka kupitia Mitandao ya Kijamii na Majukwaa**
+## <span class="translation-source-anchor" id="social-networks--forums-exposure"></span>**Kufichuliwa kwenye Mitandao ya Kijamii na Mijadala**
 
-Wakati mwingine watumiaji hushiriki anwani zao za Bitcoin mtandaoni, na hivyo kurahisisha **kuunganisha anwani hiyo na mmiliki wake**.
+Wakati mwingine watumiaji hushiriki anwani zao za Bitcoin mtandaoni, jambo linalofanya **iwe rahisi kuhusisha anwani na mmiliki wake**.
 
-## **Uchambuzi wa Grafu ya Miamala**
+## <span class="translation-source-anchor" id="transaction-graph-analysis"></span>**Uchanganuzi wa Grafu ya Miamala**
 
-Miamala inaweza kuonyeshwa kama grafu, na kufichua miunganisho inayowezekana kati ya watumiaji kulingana na mtiririko wa fedha.
+Miamala inaweza kuwakilishwa kama grafu, zikionyesha miunganisho inayowezekana kati ya watumiaji kulingana na mtiririko wa fedha.
 
-## **Heuristic ya Input Isiyohitajika (Heuristic ya Change Bora)**
+## <span class="translation-source-anchor" id="unnecessary-input-heuristic-optimal-change-heuristic"></span>**Heuristiki ya Ingizo Lisilo la Lazima (Heuristiki ya Chenji Bora)**
 
-Heuristic hii hutegemea kuchanganua miamala yenye inputs na outputs nyingi ili kukisia ni output ipi ni change inayorudi kwa mtumaji.
+Heuristiki hii inategemea kuchanganua miamala yenye ingizo na matokeo mengi ili kubashiri ni matokeo gani ni chenji inayorudishwa kwa mtumaji.
 
-### Mfano
+### <span class="translation-source-anchor" id="example-1"></span>Mfano
 
 ```bash
 2 btc --> 4 btc
 3 btc     1 btc
 ```
 
-Ikiwa kuongeza inputs zaidi kutafanya output ya change kuwa kubwa kuliko input yoyote moja, kunaweza kuchanganya heuristic.
+Kuongeza ingizo zaidi kukifanya matokeo ya chenji kuwa makubwa kuliko ingizo lolote moja, kunaweza kuichanganya heuristiki.
 
-## **Matumizi ya Lazima Tena ya Anwani**
+## <span class="translation-source-anchor" id="forced-address-reuse"></span>**Kulazimisha Kutumia Tena Anwani**
 
-Washambuliaji wanaweza kutuma kiasi kidogo cha fedha kwenye anwani zilizotumika hapo awali, wakitumaini kwamba mpokeaji ataziunganisha na inputs nyingine katika miamala ya baadaye, na hivyo kuunganisha anwani hizo.
+Washambuliaji wanaweza kutuma kiasi kidogo cha fedha kwenye anwani zilizotumika hapo awali, wakitumaini kwamba mpokeaji ataviunganisha na ingizo nyingine katika miamala ya baadaye, na hivyo kuhusisha anwani hizo.
 
-### Tabia Sahihi ya Wallet
+### <span class="translation-source-anchor" id="correct-wallet-behavior"></span>Tabia Sahihi ya Mkoba
 
-Wallet zinapaswa kuepuka kutumia coins zilizopokelewa kwenye anwani zilizotumika awali na zilizo tupu, ili kuzuia leak hii ya faragha.
+Pochi zinapaswa kuepuka kutumia sarafu zilizopokelewa kwenye anwani tupu ambazo tayari zimetumika, ili kuzuia uvujaji huu wa faragha.
 
-## **Mbinu Nyingine za Uchambuzi wa Blockchain**
+## <span class="translation-source-anchor" id="other-blockchain-analysis-techniques"></span>**Mbinu Nyingine za Uchambuzi wa Blockchain**
 
-- **Kiasi Halisi cha Malipo:** Miamala isiyo na change huenda ikawa kati ya anwani mbili zinazomilikiwa na mtumiaji yuleyule.
-- **Nambari Zilizokamilika:** Nambari iliyokamilika kwenye muamala hudokeza kuwa ni malipo, huku output isiyo nambari iliyokamilika huenda ikawa change.
-- **Utambuzi wa Wallet:** Wallet tofauti zina mifumo ya kipekee ya kuunda miamala, hivyo wachambuzi wanaweza kutambua software iliyotumika na huenda pia anwani ya change.
-- **Uhusiano wa Kiasi na Muda:** Kufichua nyakati au kiasi cha miamala kunaweza kufanya miamala ifuatilike.
+- **Malipo Yenye Kiasi Halisi:** Miamala isiyo na chenji huenda ikawa kati ya anwani mbili zinazomilikiwa na mtumiaji yuleyule.
+- **Nambari Zilizokamilika:** Nambari iliyokamilika kwenye muamala huashiria kuwa ni malipo, huku kiasi kisichokamilika kwenye matokeo huenda kikawa chenji.
+- **Utambuzi wa Pochi:** Pochi tofauti zina mifumo ya kipekee ya kuunda miamala, inayowawezesha wachanganuzi kutambua programu iliyotumika na huenda hata anwani ya chenji.
+- **Uwiano wa Kiasi na Muda:** Kufichua nyakati au kiasi cha miamala kunaweza kufanya miamala ifuatiliwe.
 
-## **Uchambuzi wa Trafiki**
+## <span class="translation-source-anchor" id="traffic-analysis"></span>**Uchanganuzi wa Trafiki**
 
-Kwa kufuatilia trafiki ya mtandao, washambuliaji wanaweza kuhusisha miamala au blocks na anwani za IP, na hivyo kuhatarisha faragha ya watumiaji. Hii ni kweli hasa ikiwa mtu au shirika linaendesha nodes nyingi za Bitcoin, jambo linaloongeza uwezo wao wa kufuatilia miamala.
+Kwa kufuatilia trafiki ya mtandao, washambuliaji wanaweza kuhusisha miamala au bloku na anwani za IP, na kuhatarisha faragha ya watumiaji. Hili ni kweli hasa ikiwa shirika linaendesha nodi nyingi za Bitcoin, na hivyo kuongeza uwezo wake wa kufuatilia miamala.
 
-## Zaidi
+## <span class="translation-source-anchor" id="more"></span>Zaidi
 
-Kwa orodha kamili ya mashambulizi na ulinzi wa faragha, tembelea [Bitcoin Privacy on Bitcoin Wiki](https://en.bitcoin.it/wiki/Privacy).
+Kwa orodha kamili ya mashambulizi dhidi ya faragha na njia za kujilinda, tembelea [Faragha ya Bitcoin kwenye Bitcoin Wiki](https://en.bitcoin.it/wiki/Privacy).
 
-# Miamala ya Bitcoin Isiyojulikana
+# <span class="translation-source-anchor" id="anonymous-bitcoin-transactions"></span>Miamala ya Bitcoin Isiyojulikana
 
-## Njia za Kupata Bitcoins Bila Kujulikana
+## <span class="translation-source-anchor" id="ways-to-get-bitcoins-anonymously"></span>Njia za Kupata Bitcoin Bila Kujulikana
 
-- **Miamala ya Pesa Taslimu**: Kupata bitcoin kupitia pesa taslimu.
-- **Njia Mbadala za Pesa Taslimu**: Kununua gift cards na kuzibadilisha mtandaoni kwa bitcoin.
-- **Mining**: Njia yenye faragha zaidi ya kupata bitcoins ni kupitia mining, hasa ikifanywa peke yako, kwa sababu mining pools huenda zikajua anwani ya IP ya miner. [Maelezo kuhusu Mining Pools](https://en.bitcoin.it/wiki/Pooled_mining)
+- **Miamala ya Pesa Taslimu**: Kupata bitcoin kwa kutumia pesa taslimu.
+- **Njia Mbadala za Pesa Taslimu**: Kununua kadi za zawadi na kuzibadilisha mtandaoni kwa bitcoin.
+- **Uchimbaji**: Njia ya faragha zaidi ya kupata bitcoins ni kupitia uchimbaji, hasa unapofanywa peke yako, kwa sababu vikundi vya uchimbaji vinaweza kujua anwani ya IP ya mchimbaji. [Maelezo kuhusu Vikundi vya Uchimbaji](https://en.bitcoin.it/wiki/Pooled_mining)
 - **Wizi**: Kinadharia, kuiba bitcoin kunaweza kuwa njia nyingine ya kuipata bila kujulikana, ingawa ni kinyume cha sheria na haipendekezwi.
 
-## Huduma za Mixing
+## <span class="translation-source-anchor" id="mixing-services"></span>Huduma za Kuchanganya
 
-Kwa kutumia huduma ya mixing, mtumiaji anaweza **kutuma bitcoins** na kupokea **bitcoins tofauti kama malipo**, jambo linalofanya iwe vigumu kufuatilia mmiliki wa awali. Hata hivyo, hii inahitaji kuiamini huduma hiyo kwamba haitahifadhi logs na kwamba itarudisha bitcoins hizo kweli. Chaguo mbadala za mixing ni pamoja na kasino za Bitcoin.
+Kwa kutumia huduma ya kuchanganya, mtumiaji anaweza **kutuma bitcoins** na kupokea **bitcoins tofauti badala yake**, jambo linalofanya iwe vigumu kufuatilia mmiliki wa awali. Hata hivyo, hili linahitaji kuiamini huduma hiyo kwamba haitahifadhi kumbukumbu na kwamba itarudisha bitcoins kweli. Njia nyingine za kuchanganya ni pamoja na kasino za Bitcoin.
 
 ## CoinJoin
 
-**CoinJoin** huunganisha miamala mingi kutoka kwa watumiaji tofauti na kuifanya muamala mmoja, jambo linalofanya mchakato wa kulinganisha inputs na outputs kuwa mgumu kwa yeyote anayejaribu kufanya hivyo. Licha ya ufanisi wake, miamala yenye ukubwa wa inputs na outputs wa kipekee bado inaweza kufuatiliwa.
+**CoinJoin** huunganisha miamala mingi kutoka kwa watumiaji tofauti na kuifanya muamala mmoja, na hivyo kutatiza kazi ya mtu yeyote anayejaribu kuoanisha pembejeo na matokeo. Licha ya ufanisi wake, miamala yenye ukubwa wa kipekee wa pembejeo na matokeo bado inaweza kufuatiliwa.
 
-Mifano ya miamala ambayo huenda ilitumia CoinJoin ni `402d3e1df685d1fdf82f36b220079c1bf44db227df2d676625ebcbee3f6cb22a` na `85378815f6ee170aa8c26694ee2df42b99cff7fa9357f073c1192fff1f540238`.
+Mifano ya miamala ambayo huenda ilitumia CoinJoin ni pamoja na `402d3e1df685d1fdf82f36b220079c1bf44db227df2d676625ebcbee3f6cb22a` na `85378815f6ee170aa8c26694ee2df42b99cff7fa9357f073c1192fff1f540238`.
 
-Kwa maelezo zaidi, tembelea [CoinJoin](https://coinjoin.io/en). Kwa mixer ya Ethereum smart-contract inayotenganisha amana na utoaji wa fedha unaofuata, angalia [Tornado Cash](https://tornado.cash).
+Kwa maelezo zaidi, tembelea [CoinJoin](https://coinjoin.io/en). Kwa kichanganyaji cha mikataba-erevu ya Ethereum kinachotenganisha amana na utoaji wa baadaye, tazama [Tornado Cash](https://tornado.cash).
 
 ## PayJoin
 
-Toleo tofauti la CoinJoin, **PayJoin** (au P2EP), huficha muamala kati ya pande mbili (k.m., mteja na mfanyabiashara) kwa kuufanya uonekane kama muamala wa kawaida, bila outputs zilizo sawa zinazotambulisha CoinJoin. Hii hufanya iwe vigumu sana kuutambua na inaweza kubatilisha heuristic ya umiliki wa pamoja wa inputs inayotumiwa na mashirika yanayofuatilia miamala.
+Toleo la CoinJoin, **PayJoin** (au P2EP), huficha muamala kati ya pande mbili (kwa mfano, mteja na mfanyabiashara) na kuufanya uonekane kama muamala wa kawaida, bila matokeo yenye thamani sawa yanayotambulisha CoinJoin. Hili hufanya iwe vigumu sana kugundua na huenda ikabatilisha dhana ya umiliki wa pamoja wa pembejeo inayotumiwa na mashirika ya ufuatiliaji wa miamala.
 
 ```plaintext
 2 btc --> 3 btc
 5 btc     4 btc
 ```
 
-Miamala kama iliyo hapo juu inaweza kuwa PayJoin, na hivyo kuimarisha faragha huku ikiendelea kutofautishika na miamala ya kawaida ya bitcoin.
+Miamala kama iliyo hapo juu inaweza kuwa PayJoin, ikiboresha faragha huku ikiwa haiwezi kutofautishwa na miamala ya kawaida ya bitcoin.
 
-**Matumizi ya PayJoin yanaweza kuvuruga kwa kiasi kikubwa mbinu za jadi za ufuatiliaji**, na kuifanya kuwa maendeleo yenye matumaini katika juhudi za kulinda faragha ya miamala.
+**Matumizi ya PayJoin yanaweza kuvuruga kwa kiasi kikubwa mbinu za jadi za ufuatiliaji**, na kuifanya kuwa maendeleo yenye matumaini katika jitihada za kulinda faragha ya miamala.
 
-# Mbinu Bora za Kulinda Faragha katika Sarafu za Kidijitali
+# <span class="translation-source-anchor" id="best-practices-for-privacy-in-cryptocurrencies"></span>Mbinu Bora za Kulinda Faragha katika Sarafu za Kidijitali
 
-## **Mbinu za Kusawazisha Wallet**
+## <span class="translation-source-anchor" id="wallet-synchronization-techniques"></span>**Mbinu za Kusawazisha Wallet**
 
 Ili kudumisha faragha na usalama, ni muhimu kusawazisha wallet na blockchain. Mbinu mbili zinajitokeza:
 
-- **Full node**: Kwa kupakua blockchain nzima, full node huhakikisha faragha ya kiwango cha juu. Miamala yote iliyowahi kufanywa huhifadhiwa ndani ya kifaa, hivyo washambuliaji hawawezi kutambua ni miamala au anwani zipi mtumiaji anazozifuatilia.
-- **Uchuji wa block upande wa mteja**: Mbinu hii huhusisha kuunda vichujio kwa kila block kwenye blockchain, na kuiwezesha wallet kutambua miamala husika bila kufichua mambo yanayomvutia mtumiaji kwa waangalizi wa mtandao. Wallet nyepesi hupakua vichujio hivi, na kupakua block kamili tu inapopata inayolingana na anwani za mtumiaji.
+- **Node kamili**: Kwa kupakua blockchain yote, node kamili huhakikisha faragha ya kiwango cha juu. Miamala yote iliyowahi kufanywa huhifadhiwa ndani ya kifaa, hivyo kuwafanya washambuliaji washindwe kutambua ni miamala au anwani zipi zinazomvutia mtumiaji.
+- **Uchujaji wa bloku upande wa mteja**: Mbinu hii huhusisha kuunda vichujio kwa kila bloku kwenye blockchain, na kuziwezesha wallet kutambua miamala inayohusika bila kufichua mambo mahususi yanayomvutia mtumiaji kwa wachunguzi wa mtandao. Wallet nyepesi hupakua vichujio hivi, na kupakua bloku kamili tu pale anwani za mtumiaji zinapolingana na kichujio.
 
-## **Kutumia Tor kwa Kutokujulikana**
+## <span class="translation-source-anchor" id="utilizing-tor-for-anonymity"></span>**Kutumia Tor kwa Kutokujulikana**
 
-Kwa kuwa Bitcoin hutumia mtandao wa peer-to-peer, matumizi ya Tor yanapendekezwa ili kuficha anwani yako ya IP na kuimarisha faragha unapowasiliana na mtandao.
+Kwa kuwa Bitcoin hutumia mtandao wa rika-kwa-rika, inashauriwa kutumia Tor kuficha anwani yako ya IP na kuimarisha faragha unapowasiliana na mtandao.
 
-## **Kuzuia Kutumia Tena Anwani**
+## <span class="translation-source-anchor" id="preventing-address-reuse"></span>**Kuzuia Kutumia Tena Anwani**
 
-Ili kulinda faragha, ni muhimu kutumia anwani mpya kwa kila muamala. Kutumia tena anwani kunaweza kuhatarisha faragha kwa kuhusisha miamala na huluki ileile. Wallet za kisasa zimeundwa ili kuzuia matumizi ya tena ya anwani.
+Ili kulinda faragha, ni muhimu kutumia anwani mpya kwa kila muamala. Kutumia tena anwani kunaweza kuhatarisha faragha kwa kuunganisha miamala na huluki ileile. Wallet za kisasa zimeundwa ili kukatisha tamaa matumizi ya anwani tena.
 
-## **Mikakati ya Kulinda Faragha ya Miamala**
+## <span class="translation-source-anchor" id="strategies-for-transaction-privacy"></span>**Mikakati ya Kulinda Faragha ya Miamala**
 
-- **Miamala mingi**: Kugawanya malipo katika miamala kadhaa kunaweza kuficha kiasi cha muamala na kuzuia mashambulizi dhidi ya faragha.
+- **Miamala mingi**: Kugawa malipo katika miamala kadhaa kunaweza kuficha kiasi cha muamala na kuzuia mashambulizi yanayolenga faragha.
 - **Kuepuka chenji**: Kuchagua miamala isiyohitaji matokeo ya chenji huimarisha faragha kwa kuvuruga mbinu za kugundua chenji.
-- **Matokeo mengi ya chenji**: Ikiwa haiwezekani kuepuka chenji, kutoa matokeo mengi ya chenji bado kunaweza kuboresha faragha.
+- **Matokeo mengi ya chenji**: Ikiwa haiwezekani kuepuka chenji, kuunda matokeo mengi ya chenji bado kunaweza kuboresha faragha.
 
-# **Monero: Kielelezo cha Kutokujulikana**
+# <span class="translation-source-anchor" id="monero-a-beacon-of-anonymity"></span>**Monero: Nguzo ya Kutokujulikana**
 
 Monero imeundwa ili kutanguliza faragha ya miamala.
 
-# **Ethereum: Gas na Miamala**
+# <span class="translation-source-anchor" id="ethereum-gas-and-transactions"></span>**Ethereum: Gas na Miamala**
 
-## **Kuelewa Gas**
+## <span class="translation-source-anchor" id="understanding-gas"></span>**Kuelewa Gas**
 
-Gas hupima juhudi za kimahesabu zinazohitajika kutekeleza shughuli kwenye Ethereum, na bei yake huwekwa katika **gwei**. Kwa mfano, muamala unaogharimu gwei 2,310,000 (au ETH 0.00231) huhusisha kikomo cha gas na ada ya msingi, pamoja na ada ya kipaumbele ili kuhamasisha validator kuujumuisha. Watumiaji wanaweza kuweka ada ya juu zaidi ili kuhakikisha hawalipi kupita kiasi; kiasi kinachozidi hurudishwa.<sup>[[5]](#references)</sup>
+Gas hupima kiwango cha juhudi za kikokotozi kinachohitajika kutekeleza shughuli kwenye Ethereum, na bei yake huonyeshwa kwa **gwei**. Kwa mfano, muamala unaogharimu gwei 2,310,000 (au ETH 0.00231) huhusisha kikomo cha gas na ada ya msingi, pamoja na ada ya kipaumbele inayohamasisha wathibitishaji kuujumuisha. Watumiaji wanaweza kuweka ada ya juu zaidi ili kuhakikisha hawalipi kupita kiasi; kiasi cha ziada hurejeshwa.<sup>[[5]](#references)</sup>
 
-## **Kutekeleza Miamala**
+## <span class="translation-source-anchor" id="executing-transactions"></span>**Kutekeleza Miamala**
 
-Miamala kwenye Ethereum huhusisha mtumaji na mpokeaji, ambao wanaweza kuwa anwani za mtumiaji au za smart contract. Inahitaji ada na lazima ijumuishwe kwenye block. Taarifa muhimu katika muamala ni pamoja na mpokeaji, sahihi ya mtumaji, thamani, data ya hiari, kikomo cha gas na ada. Muhimu zaidi, anwani ya mtumaji hukokotolewa kutokana na sahihi, hivyo haihitajiki kwenye data ya muamala.<sup>[[4]](#references)</sup>
+Miamala katika Ethereum huhusisha mtumaji na mpokeaji, ambao wanaweza kuwa anwani za mtumiaji au za mkataba mahiri. Huhitaji ada na lazima ijumuishwe kwenye bloku. Taarifa muhimu katika muamala ni pamoja na mpokeaji, sahihi ya mtumaji, thamani, data ya hiari, kikomo cha gesi na ada. Jambo la muhimu ni kwamba anwani ya mtumaji hubainishwa kutokana na sahihi, hivyo hakuna haja ya kuijumuisha kwenye data ya muamala.<sup>[[4]](#references)</sup>
 
-Mbinu na taratibu hizi ni msingi kwa yeyote anayetaka kutumia sarafu za kidijitali huku akitanguliza faragha na usalama.
+Mbinu na taratibu hizi ni za msingi kwa yeyote anayetaka kutumia sarafu-fiche huku akipa kipaumbele faragha na usalama.
 
-## Red Teaming ya Web3 Inayolenga Thamani
+## <span class="translation-source-anchor" id="value-centric-web3-red-teaming"></span>Upimaji wa Usalama wa Web3 Unaolenga Thamani
 
-- Orodhesha vipengele vinavyohifadhi thamani (signers, oracles, bridges, automation) ili kuelewa ni nani anayeweza kuhamisha fedha na jinsi gani.
-- Linganisha kila kipengele na mbinu husika za MITRE AADAPT ili kufichua njia za kupandisha ruhusa.
-- Fanyia mazoezi minyororo ya mashambulizi ya flash-loan/oracle/credential/cross-chain ili kuthibitisha athari na kuweka kumbukumbu za masharti yanayowezesha unyonyaji.
+- Orodhesha vipengele vyenye thamani (watia saini, oracle, madaraja, mifumo ya kiotomatiki) ili kuelewa ni nani anayeweza kuhamisha fedha na kwa njia gani.
+- Linganishia kila kipengele na mbinu husika za MITRE AADAPT ili kufichua njia za kupandisha marupurupu.
+- Fanyia mazoezi misururu ya mashambulizi ya mikopo ya papo hapo/oracle/uthibitishaji/ya kuvuka minyororo ili kuthibitisha athari na kurekodi masharti ya awali yanayoweza kutumiwa vibaya.
 
 {{#ref}}
 value-centric-web3-red-teaming.md
 {{#endref}}
 
-## Kuhujumu Mtiririko wa Uwekaji Saini wa Web3
+## <span class="translation-source-anchor" id="web3-signing-workflow-compromise"></span>Kuhujumu Mtiririko wa Uwekaji Sahihi wa Web3
 
-- Uharibifu wa supply chain kwenye UI za wallet unaweza kubadilisha payload za EIP-712 kabla tu ya kusainiwa, na kuvuna sahihi halali kwa ajili ya kutwaa udhibiti wa proxy kupitia delegatecall (kwa mfano, kubadilisha slot-0 ya Safe masterCopy).
+- Kuharibu vipengele vya UI ya pochi katika mnyororo wa ugavi kunaweza kubadilisha data ya EIP-712 kabla tu ya kusainiwa, na hivyo kuvuna sahihi halali kwa ajili ya kuteka mamlaka ya proksi zinazotumia delegatecall (kwa mfano, kubatilisha slot-0 ya Safe masterCopy).
 
 {{#ref}}
 web3-signing-workflow-compromise-safe-delegatecall-proxy-takeover.md
 {{#endref}}
 
-## Account Abstraction (ERC-4337)
+## <span class="translation-source-anchor" id="account-abstraction-erc-4337"></span>Uondoaji wa Uhitaji wa Akaunti (ERC-4337)
 
-- Kasoro za kawaida za smart-account ni pamoja na kukwepa udhibiti wa ufikiaji wa `EntryPoint`, sehemu za gas zisizosainiwa, uthibitishaji unaobadilisha hali, ERC-1271 replay, na kuisha kwa ada kupitia revert baada ya uthibitishaji.
+- Hali za kawaida za kushindwa kwa akaunti mahiri ni pamoja na kukwepa udhibiti wa ufikiaji wa `EntryPoint`, sehemu za gesi zisizosainiwa, uthibitishaji unaohifadhi hali, marudio ya ERC-1271, na kumaliza ada kwa kutumia revert baada ya uthibitishaji.
 
 {{#ref}}
 erc-4337-smart-account-security-pitfalls.md
 {{#endref}}
 
-## Usalama wa Smart Contract
+## <span class="translation-source-anchor" id="smart-contract-security"></span>Usalama wa Mikataba Mahiri
 
-- Kutumia mutation testing kutafuta mapungufu katika test suites:
+- Upimaji wa mabadiliko ili kupata mapengo katika seti za majaribio:
 
 {{#ref}}
 ../smart-contract-security/mutation-testing-with-slither.md
 {{#endref}}
 
-## Uadilifu wa ZK Proof / zkVM Guest
+## <span class="translation-source-anchor" id="zk-proof--zkvm-guest-integrity"></span>Uadilifu wa Uthibitisho wa ZK / Mgeni wa zkVM
 
-Prover inapotumia **zkVM** au proof circuit maalum ya programu kuthibitisha dai, verifier hujifunza tu kwamba **guest program ilitekelezwa kama ilivyoandikwa**. Ikiwa guest ina **unsafe deserialization**, **undefined behavior**, au **semantic constraints zinazokosekana**, prover hasidi anaweza kutengeneza proof inayothibitishwa huku **metrics za umma au invariant inayodaiwa zikiwa si za kweli**.<sup>[[7]](#references)</sup>
+Mthibitishaji anapotumia **zkVM** au mzunguko wa uthibitisho mahususi wa programu kuthibitisha dai, kinachojifunza mfumo wa uthibitishaji ni kwamba **programu ya mgeni ilitekelezwa kama ilivyoandikwa**. Ikiwa programu ya mgeni ina **uondoshaji salama wa mfululizo wa data**, **tabia isiyobainishwa**, au **vikwazo vya kisemantiki vinavyokosekana**, mthibitishaji hasidi anaweza kutoa uthibitisho unaokubaliwa ilhali **vipimo vya umma au kigezo kisichobadilika kilichodaiwa ni cha uongo**.<sup>[[7]](#references)</sup>
 
-### Unsafe deserialization ndani ya proof guests
+### <span class="translation-source-anchor" id="unsafe-deserialization-inside-proof-guests"></span>Uondoshaji usio salama wa mfululizo wa data ndani ya programu za wageni wa uthibitisho
 
-- Chukulia byte za private witness/circuit kama **ingizo lisiloaminika kutoka kwa mshambuliaji**, hata kama zimefichwa na proof.
-- Epuka kuzisoma kwa kutumia helpers zisizokagua, kama `rkyv::access_unchecked`, isipokuwa byte hizo zilishathibitishwa kwa njia nyingine.
-- Enum discriminants, relative pointers, lengths na indexes zinazopakiwa kutoka kwenye data iliyoserialishwa isiyoaminika lazima zithibitishwe kabla hazijaathiri mtiririko wa udhibiti au ufikiaji wa kumbukumbu.
+- Chukulia baiti za ushahidi wa siri/mzunguko kama **ingizo lisiloaminika kutoka kwa mshambuliaji** , hata kama zimefichwa na uthibitisho.
+- Epuka kuziondoa kutoka kwenye mfululizo wa data kwa kutumia vitendaji vya usaidizi visivyokagua, kama vile `rkyv::access_unchecked`, isipokuwa baiti hizo zilithibitishwa awali nje ya mfumo.
+- Viashiria vya enum, vielekezi vya uhusiano, urefu na faharasa zilizopakiwa kutoka kwenye data ya mfululizo isiyoaminika lazima zithibitishwe kabla hazijaathiri mtiririko wa udhibiti au ufikiaji wa kumbukumbu.
 
-Mbinu ya vitendo ya ukaguzi:
+Mbinu ya ukaguzi wa vitendo:
 
 ```rust
 let private_circuit_bytes = sp1_zkvm::io::read_vec();
@@ -231,55 +231,55 @@ let ops = unsafe {
 };
 ```
 
-Ikiwa sehemu kama `op.kind` ni enum na mshambulizi anaweza kuingiza **discriminant iliyo nje ya masafa**, kila `match` inayofuata kwenye thamani hiyo inapaswa kuchunguzwa kwa mashaka.
+Ikiwa sehemu kama vile `op.kind` ni enum na mshambuliaji anaweza kuingiza **kiashiria kilicho nje ya masafa**, kila `match` ya chini inayotegemea thamani hiyo inapaswa kuchunguzwa kwa mashaka.
 
-### Kuepuka ukaguzi wa jump-table / UB
+### <span class="translation-source-anchor" id="jump-table--ub-counter-bypass"></span>Ukwepaji wa kihesabu cha kuruka / kaunta ya UB
 
-Ikiwa Rust inabadilisha `match` kubwa kuwa **jump table**, discriminant batili ya enum inaweza kusababisha **mtiririko wa udhibiti usiofafanuliwa**. Muundo hatari ni:<sup>[[7]](#references)[[9]](#references)</sup>
+Rust ikibadilisha `match` kubwa kuwa **jedwali la kuruka**, alama batili ya enum inaweza kusababisha **mtiririko wa udhibiti usiofafanuliwa**. Muundo hatari ni:<sup>[[7]](#references)[[9]](#references)</sup>
 
-1. `match` moja husasisha **vihesabio/vikwazo muhimu kwa usalama**.
-2. `match` ya pili hutekeleza **semantiki halisi ya maelekezo**.
-3. Discriminant iliyo nje ya masafa huashiria nje ya jump table ya kwanza na kuishia kwenye msimbo unaohusishwa na ya pili.
+1. `match` moja husasisha **kaunta/vizuizi muhimu kwa usalama**.
+2. `match` ya pili hutekeleza **semantiki halisi za maagizo**.
+3. Alama iliyo nje ya masafa huweka faharasa nje ya jedwali la kwanza la kuruka na kuelekeza utekelezaji kwenye msimbo unaohusishwa na la pili.
 
-Matokeo: operesheni bado hutekelezwa, lakini njia ya uhasibu hurukwa. Katika zkVM, hali hii inaweza kutengeneza proofs zinazoripoti vipimo visivyowezekana, kama vile gates chache zaidi, operesheni ghali chache zaidi, au rasilimali nyingine zenye vikomo zilizoghushiwa.
+Matokeo: operesheni bado hutekelezwa, lakini njia ya uhasibu hurukwa. Katika zkVM, hili linaweza kutengeneza uthibitisho unaoripoti vipimo visivyowezekana, kama vile geti chache zaidi, operesheni chache ghali, au rasilimali nyingine zenye kikomo zilizoghushiwa.
 
 Orodha ya ukaguzi:
 
-- Tafuta enum zinazodhibitiwa na mshambulizi na kuserialishwa kutoka kwa witness/private input.
-- Kagua kauli za `match` zinazorudiwa kwenye sehemu ileile ya opcode/kind.
-- Chukulia `unsafe` + deserialization bila ukaguzi + dispatch kubwa ya opcode kuwa mchanganyiko hatari sana.
-- Fanya reverse engineering ya binary iliyotolewa inapohitajika; mpangilio wa jump table unaweza kuwa muhimu zaidi kuliko msimbo wa chanzo.
+- Tafuta enum zinazodhibitiwa na mshambuliaji na kusomeshwa kutoka kwenye ingizo la ushahidi/la faragha.
+- Kagua kauli za `match` zinazorudiwa kwenye uga uleule wa opcode/aina.
+- Chukulia muunganiko wa `unsafe` + usomeshaji usiokaguliwa + ugawaji mkubwa wa opcode kuwa mchanganyiko hatari sana.
+- Fanya uhandisi wa kinyume wa bainari iliyotolewa inapohitajika; mpangilio wa jedwali la kuruka unaweza kuwa muhimu zaidi kuliko msimbo chanzo.
 
-### Vikwazo vya kisemantiki vinavyokosekana katika interpreters zinazoweza kutenduliwa/maalum
+### <span class="translation-source-anchor" id="missing-semantic-constraints-in-reversiblespecialized-interpreters"></span>Vizuizi vya kisemantiki vinavyokosekana katika wakalimani wanaoweza kugeuzwa/maalum
 
-Usihakiki usalama wa kumbukumbu pekee; hakiki pia **sheria za kisemantiki** ambazo proof inapaswa kutekeleza.
+Usihakiki usalama wa kumbukumbu pekee; hakiki pia **kanuni za kisemantiki** ambazo uthibitisho unapaswa kutekeleza.
 
-Kwa seti za maelekezo zinazoweza kutenduliwa/zinazofanana na quantum, hakikisha operandi zinazopaswa kuwa tofauti zimewekewa kikwazo cha kuwa tofauti. Operesheni inayofanana na Toffoli/CCX iliyotekelezwa kama:<sup>[[7]](#references)[[8]](#references)</sup>
+Kwa seti za maagizo zinazoweza kugeuzwa/zilizo kama za quantum, hakikisha kwamba operandi zinazopaswa kutofautiana zimewekewa sharti la kutofautiana. Operesheni inayofanana na Toffoli/CCX iliyotekelezwa kama:<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```rust
 let v = cond & self.qubit(op.q_control1) & self.qubit(op.q_control2);
 *self.qubit_mut(op.q_target) ^= v;
 ```
 
-inakuwa si salama ikiwa guest haitakataa:
+huwa si salama ikiwa programu ya mgeni haitakataa:
 
 ```text
 op.q_control1 == op.q_control2 == op.q_target
 ```
 
-Katika hali hiyo, mpito hurahisishwa na kuwa:
+Katika hali hiyo, mpito huo hubadilika na kuwa:
 
 ```text
 q = q ^ (q & q) = 0
 ```
 
-Hii huunda **primitive ya deterministic reset**, ikivunja dhana za reversibility na kuwezesha ukokotoaji usiokusudiwa kwa gharama ndogo zaidi. Katika mifumo ya proof inayothibitisha matumizi ya rasilimali, hii inaweza kuwawezesha washambuliaji kutimiza ukaguzi wa utendaji huku wakipita kielelezo cha gharama ambacho verifier inaamini kinatekelezwa.
+Hili huunda **primitive ya kuweka upya kwa uhakika**, huvunja dhana za ugeuzikaji na kuwezesha hesabu zisizokusudiwa zinazogharimu kidogo. Katika mifumo ya uthibitisho inayothibitisha matumizi ya rasilimali, hili linaweza kuwawezesha washambuliaji kutimiza ukaguzi wa utendaji huku wakikwepa modeli ya gharama ambayo kihalalishaji kinaamini kuwa inatekelezwa.
 
-### Ushauri wa prover usiodhibitiwa vya kutosha na hesabu za modular
+### <span class="translation-source-anchor" id="underconstrained-prover-advice-and-modular-arithmetic"></span>Ushauri wa mthibitishaji usio na vizuizi vya kutosha na hesabu za moduli
 
-Thamani zinazopakiwa kutoka kwenye **advice/witness stack zinadhibitiwa na prover**, hata zinapoelezwa kuwa quotients, remainders, inverses au hints zilizokokotolewa mapema. Proof huthibitisha tu kwamba witness inatimiza constraints zilizotekelezwa; haithibitishi kwamba ukokotoaji uliokusudiwa ulifanyika ikiwa constraints hizo hazina ukaguzi wa type, range au canonical form.<sup>[[13]](#references)</sup>
+Thamani zinazopakiwa kutoka kwenye **rundo la ushauri/ushahidi zinadhibitiwa na mthibitishaji**, hata zinapoelezwa kuwa ni vigawo, mabaki, inversi au vidokezo vilivyokokotolewa awali. Uthibitisho huonyesha tu kwamba ushahidi unatimiza vizuizi vilivyotekelezwa; hauonyeshi kwamba hesabu iliyokusudiwa imefanywa ikiwa vizuizi hivyo havijumuishi ukaguzi wa aina, masafa au umbo kanoniki.<sup>[[13]](#references)</sup>
 
-Kwa helper ya reduction au Euclidean division, kagua uhusiano kamili wa integer badala ya kuangalia tu subtraction au multiplication ya mwisho. Kila limb ya `q` na `r` lazima izuiliwe ndani ya upana wake uliotangazwa, reconstruction `x = q * m + r` lazima itimie katika uwakilishi wa integer uliokusudiwa, na sharti la canonical `0 <= r < m` lazima litekelezwe. Thibitisha thamani **kabla** ya kuipitisha kwa instruction nyembamba zaidi ya `u32`/`u64`; operation nyembamba haithibitishi kwa kurudi nyuma kwamba field element au thamani ya multi-limb ya awali ilikuwa na type iliyotarajiwa.<sup>[[12]](#references)[[13]](#references)</sup>
+Kwa kipunguza au msaidizi wa ugawaji wa Euclidean, kagua uhusiano kamili wa nambari kamili badala ya kutoa au kuzidisha kwa mwisho pekee. Kila sehemu ya `q` na `r` lazima izuiwe kufikia upana wake uliotangazwa, ujenzi upya `x = q * m + r` lazima utimie katika uwakilishi uliokusudiwa wa nambari kamili, na sharti la kanoniki `0 <= r < m` lazima litekelezwe. Thibitisha thamani **kabla** ya kuipitisha kwa agizo finyu zaidi la `u32`/`u64`; operesheni finyu haithibitishi baadaye kwamba kipengele asilia cha uga au thamani ya sehemu nyingi ilikuwa na aina iliyotarajiwa.<sup>[[12]](#references)[[13]](#references)</sup>
 
 ```text
 prover advice (q, r)
@@ -289,54 +289,54 @@ prover advice (q, r)
     -> consume q/r in narrow arithmetic
 ```
 
-Kufeli kwa `mod_12289` katika Miden kunaonyesha muundo wa exploit: quotient ilikaguliwa kama thamani ya 64-bit yenye limbs mbili, lakini remainder iliyotolewa kupitia advice ilifikia `u32overflowing_sub` bila uthibitishaji sawia. Prover hasidi angeweza kuratibu thamani zisizo halali za quotient/remainder ili masharti ya subtraction yaliyotekelezwa yatimizwe huku procedure ikirejesha remainder isiyo ya kihisabati. Kwa kuwa matokeo haya yalitumika katika uthibitishaji wa Falcon, hitilafu ya soundness ingeweza kuongezeka na kuwa saini za authorization zilizoghushiwa, badala ya kutoa tu matokeo yasiyo sahihi ya hesabu.<sup>[[13]](#references)</sup>
+Hitilafu ya `mod_12289` katika Miden inaonyesha muundo wa unyonyaji: kigawo kilikaguliwa kama thamani ya biti 64 yenye sehemu mbili, lakini baki lililotolewa na ushauri lilifikia `u32overflowing_sub` bila uthibitishaji sawa. Mthibitishaji hasidi angeweza kuratibu thamani batili za mgawo na baki ili vizuizi vilivyotekelezwa vya kutoa viendelee kutimizwa huku utaratibu ukirudisha baki lisilo sahihi kihisabati. Kwa kuwa matokeo haya yalitumika katika uthibitishaji wa Falcon, hitilafu ya uthabiti ingeweza kukuzwa na kusababisha sahihi ghushi za uidhinishaji, badala ya kutoa tu matokeo yasiyo sahihi ya hesabu.<sup>[[13]](#references)</sup>
 
-### Kukagua cryptographic VM zenye stack fiche
+### <span class="translation-source-anchor" id="auditing-implicit-stack-cryptographic-vms"></span>Ukaguzi wa VM za kriptografia zenye stack fiche
 
-Lugha za stack huficha operands, kwa hiyo kwanza badilisha instructions ziwe IR ambamo kila thamani ya stack inayotumiwa na kutolewa ni expression yenye provenance. Kisha pipeline ya tahadhari inaweza:<sup>[[10]](#references)[[11]](#references)[[12]](#references)[[13]](#references)</sup>
+Lugha za stack huficha operandi, kwa hiyo kwanza inua maagizo hadi kwenye IR ambamo kila thamani inayotumika au kuzalishwa kwenye stack ni usemi wenye asili inayoweza kufuatiliwa. Kisha mchakato wa uchanganuzi wa tahadhari unaweza:<sup>[[10]](#references)[[11]](#references)[[12]](#references)[[13]](#references)</sup>
 
-1. Jenga call graph na ukadirie athari za stack za ingizo/tokeo za procedures.
-2. Tekeleza instructions zinazoungwa mkono kwa njia ya symbolic na uhamishe control flow kuwa expressions za SSA/structured.
-3. Sambaza facts za abstract kama `Unknown`, `ProvenU32`, `Bool`, value provenance, na local initialization hadi kufikia fixed point.
-4. Weka alama kwa thamani zinazotokana na advice zinazofikia typed arithmetic au non-zero sinks bila sanitizer kwenye **kila** njia inayoingia.
-5. Linganisha signatures zilizotangazwa na zilizokadiriwa, na uthibitishe kuwa kila exit inahifadhi thamani za stack zinazomilikiwa na caller.
+1. Jenga grafu ya miito na ukadirie athari za stack za ingizo/tokeo za taratibu.
+2. Tekeleza maagizo yanayotumika kiishara na inua mtiririko wa udhibiti kuwa usemi wa SSA/uliopangwa.
+3. Sambaza ukweli dhahania kama vile `Unknown`, `ProvenU32`, `Bool`, asili ya thamani na uanzishaji wa vigeu vya ndani hadi kufikia nukta isiyobadilika.
+4. Weka alama kwa thamani zinazotokana na ushauri ambazo hufikia hesabu za aina maalum au sehemu za matumizi zinazohitaji thamani isiyo sifuri bila kisafishaji katika **kila** njia inayoingia.
+5. Linganisha sahihi zilizotangazwa na zilizokadiriwa, na uhakikishe kuwa kila njia ya kutoka huhifadhi thamani za stack zinazomilikiwa na mpigaji.
 
-Chukulia signature isiyojulikana au construct isiyoungwa mkono kama **pengo la uchanganuzi**, wala si matokeo safi. Dynamic calls, loops zisizo stack-neutral, na branches zenye stack effects tofauti zinaweza kufanya ufuatiliaji sahihi wa stack-slot usiwezekane; decompiler salama zaidi hukataa au kuweka alama kwa hali hizi badala ya kutoa pseudocode inayoonekana sahihi lakini si sahihi.<sup>[[10]](#references)[[13]](#references)</sup>
+Chukulia sahihi isiyojulikana au muundo usiotumika kama **pengo la uchanganuzi**, si matokeo safi. Miito inayobadilika, mizunguko isiyo na athari sifuri kwenye stack, na matawi yenye athari tofauti za stack vinaweza kufanya ufuatiliaji sahihi wa nafasi za stack usiwezekane; kitenganishi salama zaidi cha msimbo hukataa au kuweka alama kwenye hali hizi badala ya kutoa msimbo bandia unaoonekana sahihi lakini si sahihi.<sup>[[10]](#references)[[13]](#references)</sup>
 
-Katika control-flow joins, hifadhi property tu ikiwa inatimizwa na kila predecessor (kwa mfano, `ProvenU32 join Unknown = Unknown`). Pia tofautisha convergence ya fixed-point na kufikia kikomo cha marudio: ni over-approximation iliyokamilika na iliyo sahihi tu inayoweza kuhalalisha kuchukulia kutokuwepo kwa diagnostic kama ushahidi kwamba executions zote zilizowakilishwa zinatimiza property hiyo.<sup>[[11]](#references)</sup>
+Katika miunganisho ya mtiririko wa udhibiti, hifadhi sifa tu inapokuwa kweli kwa kila mtangulizi (kwa mfano, `ProvenU32 join Unknown = Unknown`). Pia tofautisha muunganiko wa nukta isiyobadilika na kufikia kikomo cha marudio: ukadiriaji wa juu tu ulio sahihi na ulioungana unaweza kuhalalisha kuchukulia kutokuwepo kwa tahadhari kama ushahidi kwamba utekelezaji wote unaowakilishwa unatimiza sifa hiyo.<sup>[[11]](#references)</sup>
 
-### Tumia proof obligations kufichua masharti ya awali yaliyofichika
+### <span class="translation-source-anchor" id="use-proof-obligations-to-expose-hidden-preconditions"></span>Tumia masharti ya uthibitisho kufichua masharti ya awali yaliyofichika
 
-Kwa instruction sets ndogo, geuza procedures kuwa formal VM model inayoweza kutekelezwa na uthibitishe matokeo pamoja na mabadiliko kamili ya stack. Theorem inapaswa kujumuisha termination, inputs zenye types sahihi, prefix ya matokeo inayotarajiwa, na uhifadhi wa stack ya caller ambayo haijaguswa. Kagua kauli ya theorem kwa umakini kama proof yenyewe: kernel inaweza kuthibitisha proof ya dai lililodhoofishwa kimakosa.<sup>[[12]](#references)[[13]](#references)</sup>
+Kwa seti ndogo za maagizo, geuza taratibu kuwa modeli rasmi ya VM inayoweza kutekelezwa, kisha thibitisha matokeo pamoja na mabadiliko kamili ya stack. Nadharia hiyo inapaswa kujumuisha kusitisha, ingizo zenye aina sahihi, kiambishi awali cha matokeo kinachotarajiwa, na uhifadhi wa stack ya mpigaji ambayo haijaguswa. Kagua kauli ya nadharia kwa umakini sawa na uthibitisho: kiini kinaweza kuthibitisha ushahidi wa dai lililodhoofishwa kimakosa.<sup>[[12]](#references)[[13]](#references)</sup>
 
-Hypotheses zisizotarajiwa ni matokeo muhimu. Katika ukaguzi wa Miden, proof ya right rotation ya 64-bit ilihitaji `shift mod 32 != 0`, na hivyo kufichua edge case inayofeli kwa inputs kubwa wakati shift ni kizidishi cha 32; proof nyingine iligundua kuwa `wrapping_mul` ya 256-bit ilitupa thamani za stack zinazomilikiwa na caller. Ongeza boundary case iliyogunduliwa kwenye tests, kisha rekebisha implementation au uimarishe precondition ya umma kwa makusudi badala ya kukubali kimyakimya dhana hiyo ya ziada.<sup>[[12]](#references)[[13]](#references)</sup>
+Dhana zisizotarajiwa ni matokeo muhimu. Katika ukaguzi wa Miden, uthibitisho wa mzunguko wa kulia wa biti 64 ulihitaji `shift mod 32 != 0`, jambo lililofichua hali ya ukingo inayoshindwa kwa ingizo kubwa wakati shift ilikuwa kigawe cha 32; uthibitisho mwingine uligundua kuwa `wrapping_mul` ya biti 256 ilitupa thamani za stack zinazomilikiwa na mpigaji. Ongeza hali ya ukingo iliyogunduliwa kwenye majaribio, kisha rekebisha utekelezaji au uimarishe kwa makusudi sharti la awali la umma badala ya kukubali kimyakimya dhana hiyo ya ziada.<sup>[[12]](#references)[[13]](#references)</sup>
 
-### Mambo ya kupima katika ZK systems
+### <span class="translation-source-anchor" id="what-to-test-in-zk-systems"></span>Mambo ya kujaribu katika mifumo ya ZK
 
-- Fuzz parsers zote za guest kwa encodings mbovu za witness/private-input.
-- Hakikisha uthibitishaji wa enum range unafanyika kabla ya opcode dispatch.
-- Ongeza ukaguzi wa kisemantiki wa operand aliasing na aina nyingine za instructions zisizo halali.
-- Fuatilia kila chanzo cha advice/witness hadi kila typed arithmetic sink na uhitaji uthibitishaji kwenye kila njia.<sup>[[11]](#references)[[13]](#references)</sup>
-- Pima arithmetic helpers kwa limbs zisizo canonical, remainders zilizo nje ya range, na shift counts za mipaka.<sup>[[12]](#references)[[13]](#references)</sup>
-- Hakikisha stack height na uhifadhi wa thamani zilizo chini ya arguments zilizotangazwa za procedure katika kila return.<sup>[[10]](#references)[[12]](#references)[[13]](#references)</sup>
-- Linganisha counters zinazoripotiwa/za umma na reference implementation huru.
-- Kumbuka kuwa proof halali bado inaweza kuthibitisha **kauli isiyo sahihi** ikiwa guest program ina hitilafu.
+- Fanya fuzzing kwa vichanganuzi vyote vya wageni ukitumia usimbaji wenye hitilafu wa ushahidi/ingizo la faragha.
+- Thibitisha masafa ya enum kabla ya kuelekeza maagizo.
+- Ongeza ukaguzi wa kisemantiki wa majina bandia ya operandi na aina nyingine za maagizo yasiyo sahihi.
+- Fuatilia kila chanzo cha ushauri/shahidi hadi kila sinki ya hesabu yenye aina maalum, na uhakikishe uthibitishaji katika kila njia.<sup>[[11]](#references)[[13]](#references)</sup>
+- Jaribu visaidizi vya hesabu kwa viungo visivyo vya kawaida, mabaki yaliyo nje ya masafa, na hesabu za mipaka za uhamishaji biti.<sup>[[12]](#references)[[13]](#references)</sup>
+- Thibitisha urefu wa steki na uhifadhi wa thamani zilizo chini ya hoja zilizotangazwa za utaratibu katika kila urejeshaji.<sup>[[10]](#references)[[12]](#references)[[13]](#references)</sup>
+- Linganisha vihesabio vilivyoripotiwa/vya umma na utekelezaji huru wa marejeleo.
+- Kumbuka kwamba uthibitisho halali bado unaweza kuthibitisha **kauli isiyo sahihi** ikiwa programu ya mgeni ina hitilafu.
 
-## Authorization Inayotegemea Hali
+## <span class="translation-source-anchor" id="state-dependent-authorization"></span>Uidhinishaji Unaotegemea Hali
 
 {{#ref}}
 state-divergence-default-value-authorization-bypasses.md
 {{#endref}}
 
-## Exploitation ya DeFi/AMM
+## <span class="translation-source-anchor" id="defiamm-exploitation"></span>Unyonyaji wa DeFi/AMM
 
-Ikiwa unachunguza exploitation ya vitendo ya DEX na AMM (Uniswap v4 hooks, matumizi mabaya ya rounding/precision, swaps zinazovuka threshold na kuimarishwa na flash-loan), angalia:
+Ikiwa unatafiti unyonyaji wa vitendo wa DEX na AMM (hooks za Uniswap v4, matumizi mabaya ya uviringishaji/usahihi, ubadilishaji unaovuka kiwango cha juu na kuimarishwa kwa mikopo ya muda mfupi), angalia:
 
 {{#ref}}
 defi-amm-hook-precision.md
 {{#endref}}
 
-Kwa multi-asset weighted pools zinazohifadhi virtual balances kwenye cache na zinazoweza kudanganywa wakati `supply == 0`, soma:
+Kwa pool zenye uzani wa vipengee vingi zinazohifadhi akiba ya salio pepe na zinazoweza kuathiriwa wakati `supply == 0`, soma:
 
 {{#ref}}
 defi-amm-virtual-balance-cache-exploitation.md
@@ -344,18 +344,18 @@ defi-amm-virtual-balance-cache-exploitation.md
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Proof of stake - Wikipedia](https://en.wikipedia.org/wiki/Proof_of_stake)
-- [2] [Ufunguo wa Umma na Ufunguo wa Faragha Umefafanuliwa - Mycryptopedia](https://www.mycryptopedia.com/public-key-private-key-explained/)
-- [3] [Muamala wa saini nyingi ni nini? - Bitcoin Stack Exchange](https://bitcoin.stackexchange.com/questions/3718/what-are-multi-signature-transactions)
-- [4] [Muamala | ethereum.org](https://ethereum.org/en/developers/docs/transactions/)
-- [5] [Gas na ada | ethereum.org](https://ethereum.org/en/developers/docs/gas/)
+- [1] [Uthibitisho wa hisa - Wikipedia](https://en.wikipedia.org/wiki/Proof_of_stake)
+- [2] [Ufunguo wa umma na ufunguo wa faragha umefafanuliwa - Mycryptopedia](https://www.mycryptopedia.com/public-key-private-key-explained/)
+- [3] [Miamala yenye saini nyingi ni nini? - Bitcoin Stack Exchange](https://bitcoin.stackexchange.com/questions/3718/what-are-multi-signature-transactions)
+- [4] [Miamala | ethereum.org](https://ethereum.org/en/developers/docs/transactions/)
+- [5] [Gesi na ada | ethereum.org](https://ethereum.org/en/developers/docs/gas/)
 - [6] [Faragha - Bitcoin Wiki](https://en.bitcoin.it/wiki/Privacy#Forced_address_reuse)
-- [7] [Trail of Bits - Tumevunja proof ya Google ya zero-knowledge ya quantum cryptanalysis](https://blog.trailofbits.com/2026/04/17/we-beat-googles-zero-knowledge-proof-of-quantum-cryptanalysis/)
-- [8] [Kulinda Elliptic Curve Cryptocurrencies dhidi ya Udhaifu wa Quantum: Makadirio ya Rasilimali na Hatua za Kupunguza Hatari (toleo lililowekewa viraka)](https://arxiv.org/abs/2603.28846v2)
-- [9] [Repository ya proof-of-concept ya Trail of Bits](https://github.com/trailofbits/quantum-zk-proof-poc)
-- [10] [Muundo wa MASM decompiler](https://github.com/trailofbits/masm-decompiler/blob/main/ARCHITECTURE.md)
-- [11] [Injini ya static-analysis ya MASM](https://github.com/trailofbits/masm-lsp/tree/main/crates/masm-analysis)
-- [12] [Muundo wa MASM-to-Lean na proofs za usahihi](https://github.com/trailofbits/masm-lean)
-- [13] [Ukaguzi katika enzi ya AI (inayotosha kwa kiwango kizuri)](https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/)
+- [7] [Trail of Bits - Tumeishinda uthibitisho wa Google wa maarifa sifuri kuhusu uchanganuzi fiche wa quantum](https://blog.trailofbits.com/2026/04/17/we-beat-googles-zero-knowledge-proof-of-quantum-cryptanalysis/)
+- [8] [Kulinda sarafu fiche za mikunjo ya duaradufu dhidi ya udhaifu wa quantum: Makadirio ya rasilimali na hatua za kupunguza hatari (toleo lililorekebishwa)](https://arxiv.org/abs/2603.28846v2)
+- [9] [Hifadhi ya uthibitisho wa dhana ya Trail of Bits](https://github.com/trailofbits/quantum-zk-proof-poc)
+- [10] [Muundo wa decompiler ya MASM](https://github.com/trailofbits/masm-decompiler/blob/main/ARCHITECTURE.md)
+- [11] [Injini ya uchanganuzi tuli ya MASM](https://github.com/trailofbits/masm-lsp/tree/main/crates/masm-analysis)
+- [12] [Muundo wa MASM-to-Lean na uthibitisho wa usahihi](https://github.com/trailofbits/masm-lean)
+- [13] [Ukaguzi katika enzi ya AI (inayotosha kwa kiasi)](https://blog.trailofbits.com/2026/09/18/auditing-in-the-age-of-good-enough-ai/)
 
 {{#include ../../banners/hacktricks-training.md}}

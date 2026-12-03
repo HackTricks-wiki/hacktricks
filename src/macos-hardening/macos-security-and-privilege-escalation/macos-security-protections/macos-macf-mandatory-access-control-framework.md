@@ -2,31 +2,31 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Taarifa za Msingi
+## <span class="translation-source-anchor" id="basic-information"></span>Taarifa za Msingi
 
-**MACF** ni kifupi cha **Mandatory Access Control Framework**, mfumo wa usalama uliojengwa ndani ya mfumo endeshi ili kusaidia kulinda kompyuta yako. Hufanya kazi kwa kuweka **kanuni kali kuhusu nani au nini kinaweza kufikia sehemu fulani za mfumo**, kama vile faili, programu na rasilimali za mfumo. Kwa kutekeleza kanuni hizi kiotomatiki, MACF huhakikisha kuwa watumiaji na michakato iliyoidhinishwa pekee ndiyo inaweza kutekeleza vitendo maalum, hivyo kupunguza hatari ya ufikiaji usioidhinishwa au shughuli hasidi.
+**MACF** ni kifupi cha **Mandatory Access Control Framework** (Mfumo wa Udhibiti wa Lazima wa Ufikiaji), mfumo wa usalama uliojengewa ndani ya mfumo endeshi ili kusaidia kulinda kompyuta yako. Hufanya kazi kwa kuweka **kanuni kali kuhusu nani au nini kinachoweza kufikia sehemu fulani za mfumo**, kama vile faili, programu na rasilimali za mfumo. Kwa kutekeleza kanuni hizi kiotomatiki, MACF huhakikisha kuwa watumiaji na michakato iliyoidhinishwa pekee ndiyo inayoweza kutekeleza vitendo mahususi, na hivyo kupunguza hatari ya ufikiaji usioidhinishwa au shughuli hasidi.
 
-Kumbuka kwamba MACF haifanyi maamuzi yenyewe; **huingilia** tu vitendo, na huacha maamuzi kwa **moduli za sera** (kernel extensions) inazoziita, kama vile `AppleMobileFileIntegrity.kext`, `Quarantine.kext`, `Sandbox.kext`, `TMSafetyNet.kext` na `mcxalr.kext`.
+Kumbuka kuwa MACF haifanyi maamuzi hasa; **hunasa** tu vitendo na kuacha maamuzi kwa **moduli za sera** (viendelezi vya kernel) inazoziita, kama vile `AppleMobileFileIntegrity.kext`, `Quarantine.kext`, `Sandbox.kext`, `TMSafetyNet.kext` na `mcxalr.kext`.
 
-- Sera inaweza kutekeleza vizuizi (kurudisha thamani isiyo 0 kwa operesheni fulani)
-- Sera inaweza kufuatilia (kurudisha 0 ili isipingane, lakini itumie hook kufanya jambo fulani)
+- Sera inaweza kutekeleza vizuizi (kurudisha 0 au thamani isiyo sifuri kwa operesheni fulani)
+- Sera inaweza kufuatilia (kurudisha 0 ili isipinge, lakini itumie ndoano kufanya jambo fulani)
 - Sera tuli ya MACF husakinishwa wakati wa kuwasha mfumo na HAITAONDOLEWA KAMWE
-- Sera inayobadilika ya MACF husakinishwa na KEXT (kextload) na kinadharia inaweza kuondolewa kwa kextunload
-- Katika iOS, sera tuli pekee ndizo zinazoruhusiwa, ilhali katika macOS, sera tuli na zinazobadilika zinaruhusiwa.<sup>[[7]](#references)</sup>
+- Sera badilifu ya MACF husakinishwa na KEXT (kextload) na kinadharia inaweza kuondolewa kwa kextunload
+- Katika iOS, sera tuli pekee ndizo zinazoruhusiwa, na katika macOS, sera tuli na badilifu.<sup>[[7]](#references)</sup>
 
-### Mtiririko
+### <span class="translation-source-anchor" id="flow"></span>Mtiririko
 
 1. Mchakato hutekeleza syscall/mach trap
-2. Kazi husika huitwa ndani ya kernel
-3. Kazi huita MACF
-4. MACF hukagua moduli za sera zilizoomba kuweka hook kwenye kazi hiyo katika sera zao
+2. Chaguo za kukokotoa husika huitwa ndani ya kernel
+3. Chaguo za kukokotoa huiita MACF
+4. MACF hukagua moduli za sera zilizoomba kunasa chaguo hilo la kukokotoa katika sera zao
 5. MACF huita sera husika
 6. Sera huonyesha ikiwa zinaruhusu au zinakataa kitendo hicho
 
 > [!CAUTION]
-> Apple pekee ndiyo inayoweza kutumia MAC Framework KPI.
+> Apple pekee ndiyo inaweza kutumia MAC Framework KPI.
 
-Kwa kawaida, kazi zinazokagua ruhusa kwa kutumia MACF huita macro `MAC_CHECK`. Kwa mfano, syscall ya kuunda socket huita kazi `mac_socket_check_create`, ambayo nayo huita `MAC_CHECK(socket_check_create, cred, domain, type, protocol);`. Zaidi ya hayo, macro `MAC_CHECK` hufafanuliwa katika security/mac_internal.h kama ifuatavyo:<sup>[[3]](#references)</sup>
+Kwa kawaida chaguo za kukokotoa zinazokagua ruhusa kwa kutumia MACF huita makro `MAC_CHECK`. Kwa mfano, katika syscall ya kuunda soketi, ambayo huita chaguo la kukokotoa `mac_socket_check_create`, nalo huita `MAC_CHECK(socket_check_create, cred, domain, type, protocol);`. Zaidi ya hayo, makro `MAC_CHECK` imefafanuliwa katika security/mac_internal.h kama ifuatavyo:<sup>[[3]](#references)</sup>
 ```c
 Resolver tambien MAC_POLICY_ITERATE, MAC_CHECK_CALL, MAC_CHECK_RSLT
 
@@ -44,7 +44,7 @@ Resolver tambien MAC_POLICY_ITERATE, MAC_CHECK_CALL, MAC_CHECK_RSLT
 } while (0)
 ```
 
-Kumbuka kwamba ukibadilisha `check` kuwa `socket_check_create` na `args...` kuwa `(cred, domain, type, protocol)`, utapata:
+Kugeuza `check` kuwa `socket_check_create` na `args...` kuwa `(cred, domain, type, protocol)` hukupa:
 
 ```c
 // Note the "##" just get the param name and append it to the prefix
@@ -61,7 +61,7 @@ Kumbuka kwamba ukibadilisha `check` kuwa `socket_check_create` na `args...` kuwa
 } while (0)
 ```
 
-Kupanua macro saidizi kunaonyesha mtiririko halisi wa udhibiti:
+Kupanua makro saidizi huonyesha mtiririko halisi wa udhibiti:
 
 ```c
 do {                                                // MAC_CHECK
@@ -104,18 +104,18 @@ do {                                                // MAC_CHECK
 } while (0);
 ```
 
-Kwa maneno mengine, `MAC_CHECK(socket_check_create, ...)` hupitia sera tuli kwanza, kisha hufunga kwa masharti na kupitia sera zinazobadilika, hutoa DTrace probes kabla na baada ya kila hook, na kujumlisha misimbo ya matokeo ya kila hook kuwa matokeo moja ya `error` kupitia `mac_error_select()`.
+Kwa maneno mengine, `MAC_CHECK(socket_check_create, ...)` hupitia kwanza sera tuli, kisha hufunga kwa masharti na kupitia sera badilifu, hutoa probe za DTrace kuzunguka kila hook, na kujumuisha msimbo wa kurejesha wa kila hook kuwa matokeo moja ya `error` kupitia `mac_error_select()`.
 
 
-### Lebo
+### <span class="translation-source-anchor" id="labels"></span>Lebo
 
-MACF hutumia **lebo** ambazo sera hutumia kuamua kama zinapaswa kuruhusu ufikiaji fulani au la. Msimbo wa tamko la struct ya lebo [unapatikana hapa](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/_label.h), na struct hiyo hutumika ndani ya **`struct ucred`** [hapa](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/ucred.h#L86), katika sehemu ya **`cr_label`**. Lebo ina flags na idadi ya **slots** zinazoweza kutumiwa na **sera za MACF kuhifadhi pointers**. Kwa mfano, Sandbox huelekeza kwenye wasifu wa container.
+MACF hutumia **lebo** ambazo sera hutumia kuangalia kama zinapaswa kuruhusu ufikiaji fulani au la. Msimbo wa tangazo la muundo wa lebo unaweza [kupatikana hapa](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/_label.h), ambao kisha hutumika ndani ya **`struct ucred`** katika [**hapa**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/ucred.h#L86) kwenye sehemu ya **`cr_label`** . Lebo ina bendera na idadi fulani ya **nafasi** ambazo zinaweza kutumiwa na **sera za MACF kutenga viashiria**. Kwa mfano, Sandbox huelekeza kwenye wasifu wa kontena
 
-## Sera za MACF
+## <span class="translation-source-anchor" id="macf-policies"></span>Sera za MACF
 
 Sera ya MACF hufafanua **sheria na masharti yatakayotumika katika shughuli fulani za kernel**.
 
-Kernel extension inaweza kusanidi struct ya `mac_policy_conf` kisha kuisajili kwa kuita `mac_policy_register`. Kutoka [hapa](https://opensource.apple.com/source/xnu/xnu-2050.18.24/security/mac_policy.h.auto.html):<sup>[[1]](#references)</sup>
+Kiendelezi cha kernel kinaweza kusanidi muundo wa `mac_policy_conf` na kisha kukisajili kwa kuita `mac_policy_register`. Kutoka [hapa](https://opensource.apple.com/source/xnu/xnu-2050.18.24/security/mac_policy.h.auto.html):<sup>[[1]](#references)</sup>
 
 ```c
  #define mpc_t	struct mac_policy_conf *
@@ -154,11 +154,11 @@ struct mac_policy_conf {
 };
 ```
 
-Ni rahisi kutambua kernel extensions zinazosanidi sera hizi kwa kuangalia miito ya `mac_policy_register`. Zaidi ya hayo, kwa kuchunguza disassembly ya extension, inawezekana pia kupata struct ya `mac_policy_conf` inayotumika.
+Ni rahisi kutambua viendelezi vya kernel vinavyosanidi sera hizi kwa kuangalia miito ya `mac_policy_register`. Zaidi ya hayo, kukagua disassembly ya kiendelezi pia kunaweza kusaidia kupata muundo wa `mac_policy_conf` uliotumika.
 
-Kumbuka kuwa sera za MACF zinaweza kusajiliwa na kufutwa usajili pia **kwa njia ya dynamically**.
+Kumbuka kuwa sera za MACF zinaweza kusajiliwa na kufutwa usajili pia **kwa nguvu**.
 
-Mojawapo ya sehemu kuu za `mac_policy_conf` ni **`mpc_ops`**. Sehemu hii hubainisha ni operesheni zipi zinazohusu sera hiyo. Kuna mamia ya operesheni hizo, kwa hivyo inawezekana kuweka maingizo yote kuwa sifuri kisha kuchagua tu yale ambayo sera inahitaji. Kutoka [hapa](https://opensource.apple.com/source/xnu/xnu-2050.18.24/security/mac_policy.h.auto.html):<sup>[[1]](#references)</sup>
+Mojawapo ya sehemu kuu za `mac_policy_conf` ni **`mpc_ops`**. Sehemu hii hubainisha ni shughuli zipi zinazohusu sera. Kuna mamia ya shughuli hizo, kwa hiyo inawezekana kuweka maingizo yote kuwa sifuri na kisha kuchagua yale tu ambayo sera inahitaji. Kutoka [hapa](https://opensource.apple.com/source/xnu/xnu-2050.18.24/security/mac_policy.h.auto.html):<sup>[[1]](#references)</sup>
 
 ```c
 struct mac_policy_ops {
@@ -173,16 +173,16 @@ struct mac_policy_ops {
 [...]
 ```
 
-Takriban hooks zote zitaitwa tena na MACF mojawapo ya operesheni hizo zinaponaswa. Hata hivyo, hooks za **`mpo_policy_*`** ni tofauti kwa sababu `mpo_hook_policy_init()` ni callback inayoitwa wakati wa usajili (kwa hiyo baada ya `mac_policy_register()`), na `mpo_hook_policy_initbsd()` inaitwa wakati wa usajili wa baadaye, baada ya subsystem ya BSD kuanzishwa ipasavyo.
+Takriban hook zote zitaitwa tena na MACF wakati mojawapo ya shughuli hizo zinaponaswa. Hata hivyo, hook za **`mpo_policy_*`** ni tofauti, kwa sababu `mpo_hook_policy_init()` ni callback inayoitwa wakati wa usajili (kwa hiyo baada ya `mac_policy_register()`), na `mpo_hook_policy_initbsd()` huitwa wakati wa usajili wa hatua za mwisho, mara tu mfumo mdogo wa BSD unapoanzishwa ipasavyo.
 
-Zaidi ya hayo, hook ya **`mpo_policy_syscall** inaweza kusajiliwa na kext yoyote ili kufichua **interface** ya aina ya **ioctl** ya wito binafsi. Kisha, client ya user itaweza kuita `mac_syscall` (#381), ikibainisha kama vigezo **jina la policy** pamoja na **code** ya nambari kamili na **arguments** za hiari.\
+Zaidi ya hayo, hook ya **`mpo_policy_syscall`** inaweza kusajiliwa na kext yoyote ili kufichua **ioctl** ya faragha kama **kiolesura** cha mwito. Kisha, mteja wa user client ataweza kuita `mac_syscall` (#381), akibainisha kama vigezo **jina la sera** , **msimbo** wa nambari kamili na **hoja** za hiari.\
 Kwa mfano, **`Sandbox.kext`** hutumia hii mara nyingi.
 
-Inawezekana kuchunguza **`__DATA.__const*`** ya kext ili kutambua muundo wa `mac_policy_ops` unaotumiwa wakati wa kusajili policy. Muundo huu unaweza kupatikana kwa sababu pointer yake iko kwenye offset ndani ya `mpo_policy_conf`, na pia kutokana na idadi ya pointers za NULL katika eneo hilo.
+Kwa kukagua **`__DATA.__const*`** ya kext, inawezekana kutambua muundo wa `mac_policy_ops` uliotumika wakati wa kusajili sera. Unaweza kuupata kwa sababu kiashiria chake kiko kwenye nafasi fulani ndani ya `mpo_policy_conf`, na pia kwa kuangalia idadi ya viashiria NULL katika eneo hilo.
 
-Zaidi ya hayo, inawezekana pia kupata orodha ya kexts ambazo zimesanidi policy kwa kutoa kutoka kwenye memory struct **`_mac_policy_list`**, ambayo husasishwa kila policy inaposajiliwa.
+Zaidi ya hayo, inawezekana pia kupata orodha ya kext ambazo zimesanidi sera kwa kutupa kutoka kwenye kumbukumbu muundo wa **`_mac_policy_list`** , ambao husasishwa kila sera inaposajiliwa.
 
-Unaweza pia kutumia zana `xnoop` kutoa policies zote zilizosajiliwa kwenye mfumo:
+Unaweza pia kutumia zana ya `xnoop` kutupa sera zote zilizosajiliwa kwenye mfumo:
 
 ```bash
 xnoop offline .
@@ -206,7 +206,7 @@ Type 'struct mac_policy_opns' is unrecognized - dumping as raw 64 bytes
 Dumping 64 bytes from 0xfffffff0448d72c8 
 ```
 
-Kisha dump ukaguzi wote wa check policy kwa kutumia:
+Kisha tupa ukaguzi wote wa sera ya ukaguzi kwa kutumia:
 
 ```bash
 Xn👀p> dump mac_policy_ops@0xfffffff044b0b9b0
@@ -236,28 +236,28 @@ mpo_mount_check_quotactl(@0x298): 0xfffffff046d725c4(PACed)
 ...
 ```
 
-## Uanzishaji wa MACF katika XNU
+## <span class="translation-source-anchor" id="macf-initialization-in-xnu"></span>Uanzishaji wa MACF katika XNU
 
-### Uanzishaji wa awali na mac_policy_init()
+### <span class="translation-source-anchor" id="early-bootstrap-and-mac_policy_init"></span>Uanzishaji wa awali na mac_policy_init()
 
-- MACF huanzishwa mapema sana. Katika `bootstrap_thread` (kwenye msimbo wa uanzishaji wa XNU), baada ya `ipc_bootstrap`, XNU huita `mac_policy_init()` (katika `mac_base.c`).  
-- `mac_policy_init()` huanzisha `mac_policy_list` ya kimataifa (array au orodha ya nafasi za sera) na kuweka miundombinu ya MAC (Mandatory Access Control) ndani ya XNU.  
-- Baadaye, `mac_policy_initmach()` huitwa, na hushughulikia usajili wa sera upande wa kernel kwa sera zilizojengewa ndani au zilizounganishwa.
+- MACF huanzishwa mapema sana. Katika `bootstrap_thread` (kwenye msimbo wa kuanzisha wa XNU), baada ya `ipc_bootstrap`, XNU huita `mac_policy_init()` (katika `mac_base.c`).  
+- `mac_policy_init()` huanzisha `mac_policy_list` ya kimataifa (safu au orodha ya nafasi za sera) na kusanidi miundombinu ya MAC (Udhibiti wa Ufikiaji wa Lazima) ndani ya XNU.  
+- Baadaye, `mac_policy_initmach()` huitwa ili kushughulikia upande wa kernel wa usajili wa sera zilizojengewa ndani au zilizofungashwa.
 
-### `mac_policy_initmach()` na kupakia “security extensions”
+### <span class="translation-source-anchor" id="mac_policy_initmach-and-loading-security-extensions"></span>`mac_policy_initmach()` na upakiaji wa “viendelezi vya usalama”
 
-- `mac_policy_initmach()` hukagua kernel extensions (kexts) zilizopakiwa awali (au zilizo katika orodha ya “policy injection”) na kukagua Info.plist zao ili kupata ufunguo `AppleSecurityExtension`.  
-- Kexts zinazotangaza `<key>AppleSecurityExtension</key>` (au `true`) katika Info.plist zao huchukuliwa kuwa “security extensions” — yaani, zinazotekeleza sera ya MAC au kuunganishwa na miundombinu ya MACF.  
-- Mifano ya Apple kexts zilizo na ufunguo huo ni pamoja na **ALF.kext**, **AppleMobileFileIntegrity.kext (AMFI)**, **Sandbox.kext**, **Quarantine.kext**, **TMSafetyNet.kext**, **CoreTrust.kext**, **AppleSystemPolicy.kext**, na nyinginezo (kama ulivyoorodhesha awali).  
-- Kernel huhakikisha kexts hizo zinapakiwa mapema, kisha huita taratibu zake za usajili (kupitia `mac_policy_register`) wakati wa boot na kuziingiza kwenye `mac_policy_list`.
+- `mac_policy_initmach()` huchunguza viendelezi vya kernel (kexts) vilivyopakiwa mapema (au vilivyo kwenye orodha ya “uingizaji wa sera”) na kukagua Info.plist zake ili kutafuta ufunguo wa `AppleSecurityExtension`.  
+- Kexts zinazotangaza `<key>AppleSecurityExtension</key>` (au `true`) katika Info.plist zao huchukuliwa kuwa “viendelezi vya usalama” — yaani, vinavyotekeleza sera ya MAC au kuunganishwa na miundombinu ya MACF.  
+- Mifano ya kexts za Apple zenye ufunguo huo ni pamoja na **ALF.kext**, **AppleMobileFileIntegrity.kext (AMFI)**, **Sandbox.kext**, **Quarantine.kext**, **TMSafetyNet.kext**, **CoreTrust.kext**, **AppleSystemPolicy.kext**, miongoni mwa nyingine (kama ulivyoorodhesha tayari).  
+- Kernel huhakikisha kexts hizo zinapakiwa mapema, kisha huita taratibu zake za usajili (kupitia `mac_policy_register`) wakati wa kuwasha, na kuziongeza kwenye `mac_policy_list`.
 
-  - Kila moduli ya sera (kext) hutoa muundo wa `mac_policy_conf`, wenye hooks (`mpc_ops`) za shughuli mbalimbali za MAC (ukaguzi wa vnode, ukaguzi wa exec, masasisho ya lebo, n.k.).  
-  - Alama za wakati wa kupakia zinaweza kujumuisha `MPC_LOADTIME_FLAG_NOTLATE`, ikimaanisha “lazima ipakiwe mapema” (hivyo majaribio ya usajili wa baadaye hukataliwa).  
-  - Baada ya kusajiliwa, kila moduli hupata handle na kuchukua nafasi katika `mac_policy_list`.  
-  - Hook ya MAC inapoitiwa baadaye (kwa mfano, ufikiaji wa vnode, exec, n.k.), MACF huzunguka sera zote zilizosajiliwa ili kufanya maamuzi ya pamoja.
+  - Kila moduli ya sera (kext) hutoa muundo wa `mac_policy_conf`, wenye hooks (`mpc_ops`) za shughuli mbalimbali za MAC (ukaguzi wa vnode, ukaguzi wa utekelezaji, masasisho ya lebo, n.k.).  
+  - Bendera za muda wa kupakia zinaweza kujumuisha `MPC_LOADTIME_FLAG_NOTLATE`, inayomaanisha “lazima ipakie mapema” (hivyo majaribio ya usajili wa kuchelewa hukataliwa).  
+  - Baada ya kusajiliwa, kila moduli hupata kishikio na kuchukua nafasi katika `mac_policy_list`.  
+  - Hook ya MAC inapoitiswa baadaye (kwa mfano, ufikiaji wa vnode, utekelezaji, n.k.), MACF huzungukia sera zote zilizosajiliwa ili kufanya maamuzi ya pamoja.
 
-- Hasa, **AMFI** (Apple Mobile File Integrity) ni mojawapo ya security extensions hizo. Info.plist yake ina `AppleSecurityExtension` inayoitambulisha kama sera ya usalama. 
-- Wakati wa boot ya kernel, mantiki ya upakiaji wa kernel huhakikisha kwamba “security policy” (AMFI, n.k.) tayari inatumika kabla mifumo mingi haijaitegemea. Kwa mfano, kernel “hujiandaa kwa kazi zinazofuata kwa kupakia … security policy, ikijumuisha AppleMobileFileIntegrity (AMFI), Sandbox, Quarantine policy.” 
+- Hasa, **AMFI** (Apple Mobile File Integrity) ni kiendelezi kama hicho cha usalama. Info.plist yake ina `AppleSecurityExtension`, inayoitambulisha kama sera ya usalama. 
+- Kama sehemu ya kuwasha kernel, mantiki ya upakiaji wa kernel huhakikisha kuwa “sera ya usalama” (AMFI, n.k.) tayari inatumika kabla ya mifumo mingi kuitegemea. Kwa mfano, kernel “hujiandaa kwa kazi zijazo kwa kupakia … sera ya usalama, ikijumuisha AppleMobileFileIntegrity (AMFI), Sandbox na sera ya Quarantine.” 
 
 ```bash
 cd /System/Library/Extensions
@@ -272,9 +272,9 @@ find . -name Info.plist | xargs grep AppleSecurityExtension 2>/dev/null
 ./AppleSystemPolicy.kext/Contents/Info.plist:	<key>AppleSecurityExtension</key>
 ```
 
-## Utegemezi wa KPI na com.apple.kpi.dsep katika MAC policy kexts
+## <span class="translation-source-anchor" id="kpi-dependency--comapplekpidsep-in-mac-policy-kexts"></span>Utegemezi wa KPI na com.apple.kpi.dsep katika kexts za sera ya MAC
 
-Unapoandika kext inayotumia MAC framework (yaani, inapopiga simu `mac_policy_register()` n.k.), lazima utangaze utegemezi wa KPIs (Kernel Programming Interfaces) ili kext linker (kxld) iweze kutatua alama hizo. Kwa hiyo, ili kutangaza kuwa `kext` inategemea MACF, unahitaji kubainisha hilo kwenye `Info.plist` kwa kutumia `com.apple.kpi.dsep` (`find . Info.plist | grep AppleSecurityExtension`). Kisha kext itarejelea alama kama `mac_policy_register`, `mac_policy_unregister`, na MAC hook function pointers. Ili kuzitatua, lazima uorodheshe `com.apple.kpi.dsep` kama utegemezi.
+Unapoandika kext inayotumia mfumo wa MAC (yaani, inayoita `mac_policy_register()`, n.k.), lazima utangaze utegemezi wa KPIs (Miingiliano ya Utayarishaji wa Kernel) ili kiunganishi cha kext (kxld) kiweze kutatua alama hizo. KWA HIVYO, ili kutangaza kuwa `kext` inategemea MACF, unahitaji kubainisha hilo kwenye `Info.plist` kwa kutumia `com.apple.kpi.dsep` (`find . Info.plist | grep AppleSecurityExtension`); kisha kext itarejelea alama kama vile `mac_policy_register`, `mac_policy_unregister`, na viashiria vya vitendaji vya MAC hook. Ili kutatua alama hizo, lazima uorodheshe `com.apple.kpi.dsep` kama tegemezi.
 
 Mfano wa kipande cha Info.plist (ndani ya .kext yako):
 
@@ -295,9 +295,9 @@ Mfano wa kipande cha Info.plist (ndani ya .kext yako):
 
 
 
-## MACF kwenye matoleo ya kisasa ya macOS
+## <span class="translation-source-anchor" id="macf-on-modern-macos-releases"></span>MACF katika matoleo ya kisasa ya macOS
 
-Kwenye macOS ya kisasa, sera za usalama za Apple kwa kawaida hazichunguzwi vyema kwa kuzichukulia kama vifurushi huru vya `.kext`. Tangu **macOS 11**, kernel extensions huunganishwa katika **kernel collections**; kwenye **Apple Silicon** hakuna **SystemKC** tofauti, na kexts za wahusika wengine zinaweza kupakiwa tu baada ya kujengwa ndani ya **Auxiliary Kernel Collection (AuxKC)** na kompyuta kuwashwa upya. Kwa utafiti wa MACF, hii inamaanisha kuwa sera zilizojengewa ndani, kama **Sandbox**, **AMFI**, **AppleSystemPolicy**, **CoreTrust** au **Quarantine**, kwa kawaida ni rahisi kuziorodhesha kwa kutumia `kmutil` kuliko zana zilizopitwa na wakati kama `kextstat`.
+Kwenye matoleo ya kisasa ya macOS, sera za usalama za Apple kwa kawaida hazishughulikiwi vyema kama vifurushi vya pekee vya `.kext`. Tangu **macOS 11**, viendelezi vya kernel huunganishwa katika **mkusanyiko wa kernel**; kwenye **Apple Silicon** hakuna **SystemKC** tofauti, na kext za wahusika wengine zinaweza kupakiwa tu baada ya kujengwa katika **Auxiliary Kernel Collection (AuxKC)** na kuwasha upya. Kwa utafiti wa MACF, hii inamaanisha kuwa sera zilizojengewa ndani kama vile **Sandbox**, **AMFI**, **AppleSystemPolicy**, **CoreTrust** au **Quarantine** kwa kawaida ni rahisi zaidi kuziorodhesha kwa kutumia `kmutil` kuliko zana zilizopitwa na wakati kama vile `kextstat`.
 
 ```bash
 # Loaded policies from the running kernel
@@ -309,14 +309,14 @@ kmutil inspect --show-fileset-entries   -B /System/Library/KernelCollections/Boo
 ```
 
 > [!TIP]
-> Kwenye Apple Silicon, ikiwa security kext haipo kwenye BootKC, kagua AuxKC inayofuata. Kwa kawaida, hii ni njia yenye manufaa zaidi kuliko kutafuta bundle inayojitegemea chini ya `/System/Library/Extensions`.
+> Kwenye Apple Silicon, ikiwa kext ya usalama haipo kwenye BootKC, angalia AuxKC inayofuata. Kwa kawaida hili huwa na manufaa zaidi kuliko kutafuta kifurushi cha pekee chini ya `/System/Library/Extensions`.
 
-## Miito ya MACF
+## <span class="translation-source-anchor" id="macf-callouts"></span>Miito ya MACF
 
-Ni jambo la kawaida kupata miito ya MACF iliyofafanuliwa kwenye msimbo, kama vile katika vizuizi vya masharti vya **`#if CONFIG_MAC`**. Zaidi ya hayo, ndani ya vizuizi hivi inawezekana kupata miito ya `mac_proc_check*` ambayo huiita MACF **kukagua ruhusa** za kutekeleza vitendo fulani. Pia, muundo wa miito ya MACF ni: **`mac_<object>_<opType>_opName`**.
+Ni kawaida kupata miito ya MACF iliyofafanuliwa katika msimbo kama vile vizuizi vya masharti vya **`#if CONFIG_MAC`** . Zaidi ya hayo, ndani ya vizuizi hivi unaweza kupata miito ya `mac_proc_check*` inayoiita MACF **kukagua ruhusa** za kutekeleza vitendo fulani. Zaidi ya hayo, muundo wa miito ya MACF ni: **`mac_<object>_<opType>_opName`**.
 
-Object ni mojawapo ya hizi: `bpfdesc`, `cred`, `file`, `proc`, `vnode`, `mount`, `devfs`, `ifnet`, `inpcb`, `mbuf`, `ipq`, `pipe`, `sysv[msg/msq/shm/sem]`, `posix[shm/sem]`, `socket`, `kext`.\
-`opType` kwa kawaida ni check, ambayo hutumika kuruhusu au kukataa kitendo. Hata hivyo, inawezekana pia kupata `notify`, ambayo huruhusu kext kuitikia kitendo husika.
+Kitu ni mojawapo ya hivi: `bpfdesc`, `cred`, `file`, `proc`, `vnode`, `mount`, `devfs`, `ifnet`, `inpcb`, `mbuf`, `ipq`, `pipe`, `sysv[msg/msq/shm/sem]`, `posix[shm/sem]`, `socket`, `kext`.\
+`opType` kwa kawaida huwa ni check, ambayo hutumika kuruhusu au kukataa kitendo. Hata hivyo, unaweza pia kupata `notify`, ambayo huruhusu kext kuitikia kitendo husika.
 
 Unaweza kupata mfano katika [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_mman.c#L621](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_mman.c#L621):
 
@@ -336,7 +336,7 @@ mmap(proc_t p, struct mmap_args *uap, user_addr_t *retval)
 [...]
 </code></pre>
 
-Kisha, inawezekana kupata msimbo wa `mac_file_check_mmap` katika [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_file.c#L174](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_file.c#L174)
+Kisha, unaweza kupata msimbo wa `mac_file_check_mmap` katika [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_file.c#L174](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_file.c#L174)
 
 ```c
 mac_file_check_mmap(struct ucred *cred, struct fileglob *fg, int prot,
@@ -355,7 +355,7 @@ mac_file_check_mmap(struct ucred *cred, struct fileglob *fg, int prot,
 }
 ```
 
-Ambayo inaita macro ya `MAC_CHECK`, ambayo msimbo wake unaweza kupatikana katika [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L261](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L261)<sup>[[3]](#references)</sup>
+Ambayo huita makro ya `MAC_CHECK`, ambayo msimbo wake unaweza kupatikana katika [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L261](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L261)<sup>[[3]](#references)</sup>
 
 ```c
 /*
@@ -377,10 +377,10 @@ Ambayo inaita macro ya `MAC_CHECK`, ambayo msimbo wake unaweza kupatikana katika
 } while (0)
 ```
 
-Hii hupitia sera zilizosajiliwa na kuunganisha matokeo yake kwa kutumia `mac_error_select()`. Thamani ya kurudishwa ya sifuri kutoka kwa ukaguzi wa baadaye haiwezi kubatilisha kukataliwa kwa awali; sera kadhaa zikikataa, function huchagua hitilafu kulingana na kipaumbele (kwa mfano, `EACCES` kabla ya `EPERM`).<sup>[[2]](#references)</sup>
+Hii hupitia sera zilizosajiliwa na kuunganisha matokeo yake kwa kutumia `mac_error_select()`. Thamani ya sifuri inayorejeshwa na ukaguzi wa baadaye haiwezi kubatilisha katazo la awali; sera kadhaa zikikataa, chaguo la kukokotoa huchagua hitilafu kulingana na kipaumbele (kwa mfano, `EACCES` kabla ya `EPERM`).<sup>[[2]](#references)</sup>
 
 > [!TIP]
-> Hata hivyo, kumbuka kwamba si callout zote za MACF hutumiwa kukataa vitendo pekee. Kwa mfano, `mac_priv_grant` huita macro [**MAC_GRANT**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L274), ambayo itatoa privilege iliyoombwa ikiwa sera yoyote itajibu kwa 0:
+> Hata hivyo, kumbuka kwamba si miito yote ya MACF inayotumika kukataa vitendo pekee. Kwa mfano, `mac_priv_grant` huita makro ya [**MAC_GRANT**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L274), ambayo itatoa fursa iliyoombwa ikiwa sera yoyote itajibu kwa 0:
 >
 > ```c
 > /*
@@ -405,14 +405,14 @@ Hii hupitia sera zilizosajiliwa na kuunganisha matokeo yake kwa kutumia `mac_err
 > } while (0)
 > ```
 
-### priv_check & priv_grant
+### <span class="translation-source-anchor" id="priv_check--priv_grant"></span>priv_check na priv_grant
 
-Wito huu umeundwa kukagua na kutoa (makumi ya) **privileges** zilizofafanuliwa katika [**bsd/sys/priv.h**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/priv.h).\
-Baadhi ya code ya kernel inaweza kuita `priv_check_cred()` kutoka [**bsd/kern/kern_priv.c**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_priv.c) kwa kutumia credentials za KAuth za process na code ya mojawapo ya privileges. Code hiyo itaita `mac_priv_check` ili kuona kama policy yoyote **inazuia** kutoa privilege hiyo, kisha itaaita `mac_priv_grant` ili kuona kama policy yoyote inatoa `privilege` hiyo.<sup>[[4]](#references)</sup>
+Miito hii imekusudiwa kukagua na kutoa (makumi ya) **fursa** zilizofafanuliwa katika [**bsd/sys/priv.h**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/priv.h).\
+Baadhi ya msimbo wa kernel huita `priv_check_cred()` kutoka [**bsd/kern/kern_priv.c**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_priv.c) kwa kutumia hati tambulishi za KAuth za mchakato na mojawapo ya misimbo ya fursa, ambayo itaita `mac_priv_check` ili kuona kama sera yoyote **inakataa** kutoa fursa hiyo, kisha huita `mac_priv_grant` ili kuona kama sera yoyote inatoa `privilege` hiyo.<sup>[[4]](#references)</sup>
 
 ### proc_check_syscall_unix
 
-Hook hii huruhusu kunasa system calls zote. Katika `bsd/dev/[i386|arm]/systemcalls.c` unaweza kuona function iliyotangazwa [`unix_syscall`](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/dev/arm/systemcalls.c#L160C1-L167C25), ambayo ina code hii:
+Hook hii huruhusu kunasa miito yote ya mfumo. Katika `bsd/dev/[i386|arm]/systemcalls.c` unaweza kuona chaguo la kukokotoa lililotangazwa la [`unix_syscall`](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/dev/arm/systemcalls.c#L160C1-L167C25), lenye msimbo huu:
 
 ```c
 #if CONFIG_MACF
@@ -425,11 +425,11 @@ Hook hii huruhusu kunasa system calls zote. Katika `bsd/dev/[i386|arm]/systemcal
 #endif /* CONFIG_MACF */
 ```
 
-Ambayo itaangalia **bitmask** katika process inayoita ili kubaini kama syscall ya sasa inapaswa kuita `mac_proc_check_syscall_unix`. Hii ni kwa sababu syscalls huitwa mara nyingi sana, hivyo ni vyema kuepuka kuita `mac_proc_check_syscall_unix` kila mara.
+Ambayo hukagua **bitmask** katika mchakato unaoita ili kuona kama syscall ya sasa inapaswa kuita `mac_proc_check_syscall_unix`. Hii ni kwa sababu syscalls huitwa mara nyingi sana hivi kwamba ni vyema kuepuka kuita `mac_proc_check_syscall_unix` kila mara.
 
-Kumbuka kuwa function `proc_set_syscall_filter_mask()`, ambayo huweka bitmask ya syscalls katika process, huitwa na Sandbox ili kuweka masks kwenye processes zilizo kwenye sandbox.
+Kumbuka kwamba chaguo la kukokotoa `proc_set_syscall_filter_mask()`, ambalo huweka kinyago cha biti za syscalls katika mchakato, huitwa na Sandbox ili kuweka vinyago kwenye michakato iliyowekwa kwenye sandbox.
 
-## Exposed MACF syscalls
+## <span class="translation-source-anchor" id="exposed-macf-syscalls"></span>Syscalls za MACF zinazofichuliwa
 
 Inawezekana kuingiliana na MACF kupitia baadhi ya syscalls zilizofafanuliwa katika [security/mac.h](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac.h#L151):
 
@@ -458,57 +458,57 @@ __END_DECLS
 #endif /*__APPLE_API_PRIVATE*/
 ```
 
-Kwa offensive reversing, **`__mac_syscall`** bado ni mojawapo ya sehemu bora zaidi za kukatiza userland. Hubeba **jina la policy** (kwa mfano `"Sandbox"` au `"AMFI"`), **selector/code mahususi kwa policy**, na pointer ya **opaque argument blob** ambayo itashughulikiwa na `mpo_policy_syscall`. Hii ni muhimu sana unapochunguza operations zisizoandikwa nyaraka, kwanza kutoka userland na baadaye tu kuhamia kwenye utekelezaji wa kernel. Sandbox kwa kawaida huifikia kupitia `__sandbox_ms`, na AMFI hutumia utaratibu huo huo kwa maamuzi ya policy ya dyld.<sup>[[2]](#references)[[5]](#references)</sup>
+Kwa uchunguzi wa kiuhalifu wa kiufundi, **`__mac_syscall`** bado ni mojawapo ya sehemu bora zaidi za kuingilia userland. Hubeba **jina la sera** (kwa mfano `"Sandbox"` au `"AMFI"`), **kiteuzi/msimbo mahususi wa sera**, na kielekezi cha **kifurushi cha hoja kisicho wazi** kitakachoshughulikiwa na `mpo_policy_syscall`. Hili ni muhimu sana unapochunguza kwanza kutoka userland utendakazi ambao haujaandikwa, kisha baadaye kuelekea kwenye utekelezaji wa kernel. Sandbox kwa kawaida huifikia kupitia `__sandbox_ms`, na AMFI hutumia utaratibu huohuo kwa maamuzi ya sera ya dyld.<sup>[[2]](#references)[[5]](#references)</sup>
 
-## Vidokezo vya vitendo vya utafiti wa offensive
+## <span class="translation-source-anchor" id="practical-offensive-research-notes"></span>Vidokezo vya vitendo vya utafiti wa kiushambulizi
 
-Bugs za hivi karibuni za macOS mara chache "hupasua MACF" moja kwa moja. Badala yake, kwa kawaida hutumia **kutolingana kati ya uamuzi wa MACF / Sandbox / TCC na kitendo cha privileged kinachotekelezwa baadaye**.
+Hitilafu za hivi karibuni za macOS mara chache "huharibu MACF" moja kwa moja. Badala yake, kwa kawaida hutumia **kutolingana kati ya uamuzi wa MACF / Sandbox / TCC na kitendo chenye ruhusa za juu kinachofanyika baadaye**.
 
-### Sifa za spawn mahususi kwa policy kama ingizo la MACF
+### <span class="translation-source-anchor" id="policy-specific-spawn-attributes-as-a-macf-input"></span>Sifa za uanzishaji mahususi kwa sera kama ingizo la MACF
 
-`posix_spawnattr_setmacpolicyinfo_np()` huambatisha jina la policy na bytes zisizo wazi kwenye ombi la `posix_spawn()`. XNU hutafuta bytes hizo kwa kutumia `mpc_name` ya kila policy iliyosajiliwa na kuzipitisha kwenye hook ya exec-label ya policy hiyo; hook ya launch-constraints pia husoma bytes zinazolingana. Hii ni njia tofauti ya ingizo la MACF, linalodhibitiwa na mshambuliaji, na `__mac_syscall`. Kagua kama policy inachukulia bytes hizo kama *kizuizi cha ziada* au inaziruhusu kuchukua nafasi ya policy iliyopo ya parent au executable.<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
+`posix_spawnattr_setmacpolicyinfo_np()` huambatisha jina la sera na baiti zisizo wazi kwenye ombi la `posix_spawn()`. XNU hutafuta baiti hizo kwa kutumia `mpc_name` ya kila sera iliyosajiliwa na kuziwasilisha kwa hook ya lebo ya utekelezaji ya sera hiyo; hook ya vizuizi vya uzinduzi pia husoma baiti zinazolingana. Hii ni njia tofauti ya ingizo la MACF inayodhibitiwa na mshambulizi, tofauti na `__mac_syscall`. Kagua kama sera inachukulia baiti hizo kama *kizuizi cha ziada* au inaziruhusu kuchukua nafasi ya sera iliyopo ya mzazi au inayoweza kutekelezwa.<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
 
-Kwa jaribio linalodhibitiwa, anza na parent yenye vizuizi kisha spawn child yuleyule **bila** na **kwa** sifa mahususi ya policy. Linganisha ufikiaji halisi wa child kwa resource ambayo parent haiwezi kutumia; kufanikiwa kwa spawn pekee hakuthibitishi kuwa mpaka wa usalama umevukwa.<sup>[[12]](#references)[[13]](#references)</sup>
+Kwa jaribio linalodhibitiwa, anza na mzazi aliyewekewa vizuizi, kisha anzisha mtoto yuleyule **bila** na **ukiwa na** sifa mahususi ya sera. Linganisha ufikiaji halisi wa mtoto kwa rasilimali ambayo mzazi hawezi kutumia; uanzishaji uliofaulu pekee hauthibitishi kuwa mpaka wa usalama umevukwa.<sup>[[12]](#references)[[13]](#references)</sup>
 
-Unapochunguza policy, fuatilia `mpo_cred_label_update_execve` na `mpo_proc_check_launch_constraints`, kisha hakikisha kama caller anaweza kutoa sifa hiyo.<sup>[[10]](#references)[[11]](#references)</sup> Kihistoria, AMFI ilikubali launch constraints zilizotolewa badala ya zilizojengewa ndani; Sandbox ingeweza kutumia profile iliyojengewa ndani yenye jina maalum kwa child badala ya kuhifadhi vizuizi vya parent.<sup>[[13]](#references)[[12]](#references)</sup> Tabia zote mbili zilirekebishwa, kwa hiyo usidhani mojawapo bado ipo kwenye mifumo ya sasa.<sup>[[13]](#references)[[12]](#references)</sup>
+Unapochunguza sera, fuatilia `mpo_cred_label_update_execve` na `mpo_proc_check_launch_constraints`, kisha hakiki kama mpigaji anaweza kutoa sifa hiyo.<sup>[[10]](#references)[[11]](#references)</sup> AMFI kihistoria ilikubali vizuizi vya uzinduzi vilivyotolewa badala ya vilivyojengewa ndani; Sandbox ingeweza kutumia wasifu uliojengewa ndani wenye jina kwa mtoto badala ya kuhifadhi vizuizi vya mzazi.<sup>[[13]](#references)[[12]](#references)</sup> Tabia zote mbili zilirekebishwa, kwa hivyo usidhani kuwa mojawapo ipo kwenye mifumo ya sasa.<sup>[[13]](#references)[[12]](#references)</sup>
 
-Tazama [uchambuzi wa launch-constraints](macos-launch-environment-constraints.md) kwa kisa cha AMFI na [utatuzi wa matatizo ya Sandbox](macos-sandbox/macos-sandbox-debug-and-bypass/) kwa kujaribu policy halisi ya child.
+Tazama [uchanganuzi wa vizuizi vya uzinduzi](macos-launch-environment-constraints.md) kwa kisa cha AMFI na [utatuzi wa Sandbox](macos-sandbox/macos-sandbox-debug-and-bypass/) kwa kupima sera halisi ya mtoto.
 
-### Ukaguzi wa njia wa broker dhidi ya kitendo halisi cha privileged
+### <span class="translation-source-anchor" id="broker-path-checks-vs-real-privileged-action"></span>Ukaguzi wa njia wa wakala dhidi ya kitendo halisi chenye ruhusa za juu
 
-Mwenendo unaojirudia ni daemon ya privileged kufanya **ukaguzi wa awali wa userland** (kwa mfano `sandbox_check_by_audit_token()`) kwenye toleo moja la path, kisha baadaye kutekeleza sink halisi ya privileged kwa kutumia **path tofauti au isiyo canonical inayodhibitiwa na mshambuliaji**. Utafiti wa hivi karibuni wa `diskarbitrationd` / `storagekitd` ni mfano mzuri: **directory traversal** pamoja na **symlink swaps** humwezesha mshambuliaji kupita uthibitishaji wa sandbox wa daemon, kisha mount juu ya maeneo nyeti kama `~/Library/Application Support/com.apple.TCC`, na kugeuza bug hiyo kuwa **sandbox escape**, **local privilege escalation** au **TCC bypass**, kutegemea mount point iliyochaguliwa.<sup>[[6]](#references)</sup>
+Mtindo unaojirudia ni daemon yenye ruhusa za juu kufanya **ukaguzi wa awali wa userland** (kwa mfano `sandbox_check_by_audit_token()`) kwenye toleo moja la njia, kisha baadaye kutekeleza kitendo halisi chenye ruhusa za juu kwa kutumia **njia tofauti au isiyo ya kikanuni inayodhibitiwa na mshambulizi**. Utafiti wa hivi karibuni wa `diskarbitrationd` / `storagekitd` ni mfano mzuri: **kupitia saraka za juu** pamoja na **kubadilisha viungo vya ishara** humwezesha mshambulizi kupita uthibitishaji wa sandbox wa daemon kisha kupachika mfumo wa faili juu ya maeneo nyeti kama vile `~/Library/Application Support/com.apple.TCC`, na kugeuza hitilafu hiyo kuwa **kutoroka sandbox**, **kuongeza marupurupu ya ndani** au **kukwepa TCC** , kutegemea eneo lililochaguliwa la kupachika.<sup>[[6]](#references)</sup>
 
-Unapokagua root brokers zinazoweza kufikiwa kutoka sandbox, tafuta kwanza:
+Unapokagua wakala wenye ruhusa za root unaoweza kufikiwa kutoka kwenye sandbox, tafuta kwanza:
 
 - `sandbox_check`, `sandbox_check_by_audit_token`
-- `realpath`, `CFURL*`, helpers za path canonicalisation
-- sink za privileged kama `mount`, `rename`, `copyfile`, methods za helper-tool XPC, au chochote kinachogusa baadaye paths zinazodhibitiwa na mshambuliaji kikiwa root
+- `realpath`, `CFURL*`, visaidizi vya kuifanya njia kuwa ya kanoni
+- vituo vyenye mapendeleo kama `mount`, `rename`, `copyfile`, mbinu za XPC za zana saidizi, au chochote kinachogusa baadaye njia zinazodhibitiwa na mshambulizi kikiwa root
 
-### Trusted deputies zenye private entitlements
+### <span class="translation-source-anchor" id="trusted-deputies-with-private-entitlements"></span>Michakato wakala inayoaminika yenye haki za kipekee
 
-Mwenendo mwingine wa vitendo ni kuepuka kushambulia MACF hooks moja kwa moja na badala yake kutumia vibaya **trusted process** ambayo tayari ina haki zinazohitajika kuvuka mpaka. Utafiti wa hivi karibuni wa Safari/TCC ni mfano mzuri: primitive muhimu haikuwa "kuzima TCC kwenye kernel", bali kurekebisha policy/configuration ya ndani ili process iliyosainiwa na Apple yenye **`com.apple.private.tcc.allow`** itekeleze kitendo nyeti kwa niaba yako.<sup>[[8]](#references)</sup> Kwa vitendo, maeneo yenye thamani kubwa ya kukaguliwa ni Apple daemons/apps zinazochanganya:
+Mbinu nyingine ya vitendo ni kuepuka kushambulia moja kwa moja hook za MACF, na badala yake kutumia vibaya **mchakato unaoaminika** ambao tayari una haki zinazohitajika kuvuka mpaka. Utafiti wa hivi majuzi kuhusu Safari/TCC ni mfano mzuri: primitive ya kuvutia haikuwa "kuzima TCC kwenye kernel", bali kubadilisha sera/usanidi wa ndani ili mchakato uliotiwa saini na Apple wenye **`com.apple.private.tcc.allow`** utekeleze kitendo nyeti kwa niaba yako.<sup>[[8]](#references)</sup> Kwa vitendo, malengo yenye thamani kubwa ya ukaguzi ni daemon/programu za Apple zinazochanganya:
 
-- **private entitlements** au ufikiaji wa aina ya FDA
-- config / database / mount point / policy file inayoweza kuandikwa
-- operesheni nyeti inayofuata, inayodhibitiwa na **Sandbox**, **AMFI**, **TCC** au policy nyingine ya MACF
+- **haki za kipekee** au ufikiaji wa aina ya FDA
+- usanidi / hifadhidata / sehemu ya kupachika / faili ya sera inayoweza kuandikwa
+- operesheni nyeti inayofuata inayodhibitiwa na **Sandbox**, **AMFI**, **TCC** au sera nyingine ya MACF
 
-Kwa uchunguzi wa kina zaidi wa reversing unaohusu bidhaa mahususi, angalia kurasa maalum za [macOS Sandbox](macos-sandbox/README.md) na [macOS TCC](macos-tcc/README.md).
+Kwa uchunguzi wa kina zaidi wa bidhaa mahususi, angalia kurasa maalum kuhusu [Sandbox ya macOS](macos-sandbox/README.md) na [TCC ya macOS](macos-tcc/README.md).
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [XNU — `security/mac_policy.h` (vektori kamili ya operations za policy za MACF)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
+- [1] [XNU — `security/mac_policy.h` (vekta kamili ya operesheni za sera za MACF)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `security/mac_base.c` (`mac_policy_register`, `__mac_syscall`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_base.c)
-- [3] [XNU — `security/mac_internal.h` (macros za `MAC_CHECK` / `MAC_GRANT` / `MAC_POLICY_ITERATE`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_internal.h)
-- [4] [XNU — `bsd/sys/priv.h` (misimbo ya privilege inayotumiwa na `priv_check`/`priv_grant`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/priv.h)
-- [5] [AMFI Syscall (Usalama wa Offensive)](https://www.offsec.com/blog/amfi-syscall/)
-- [6] [Kugundua Udhaifu wa Apple: Ukaguzi wa diskarbitrationd na storagekitd, Sehemu ya 2](https://blog.kandji.io/macos-audit-story-part2)
-- [7] [XXR — Zana ya marejeleo ya XNU](https://newosxbook.com/xxr/index.php)
+- [3] [XNU — `security/mac_internal.h` (makro za `MAC_CHECK` / `MAC_GRANT` / `MAC_POLICY_ITERATE`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_internal.h)
+- [4] [XNU — `bsd/sys/priv.h` (misimbo ya mapendeleo inayotumiwa na `priv_check`/`priv_grant`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/priv.h)
+- [5] [Simu ya Mfumo ya AMFI (Offensive Security)](https://www.offsec.com/blog/amfi-syscall/)
+- [6] [Kufichua Udhaifu wa Apple: Ukaguzi wa diskarbitrationd na storagekitd, Sehemu ya 2](https://blog.kandji.io/macos-audit-story-part2)
+- [7] [XXR — Zana ya Marejeo Mtambuka ya XNU](https://newosxbook.com/xxr/index.php)
 - [8] [Udhaifu mpya wa macOS, "HM Surf", unaweza kusababisha ufikiaji wa data bila idhini (Blogu ya Usalama ya Microsoft)](https://www.microsoft.com/en-us/security/blog/2024/10/17/new-macos-vulnerability-hm-surf-could-lead-to-unauthorized-data-access/)
-- [9] [XNU — setter ya sifa ya policy ya posix_spawn](https://github.com/apple-oss-distributions/xnu/blob/main/libsyscall/wrappers/spawn/posix_spawn.c)
-- [10] [XNU — uelekezaji wa sifa ya exec-label mahususi kwa policy](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_vfs.c)
-- [11] [XNU — uelekezaji wa policy ya launch-constraints](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_process.c)
-- [12] [Kutoroka Apple Sandbox kwa Kuspawn Executable](https://wts.dev/posts/sandbox-spawnattrs-escape/)
-- [13] [Kukwepa Launch Constraints kwenye macOS](https://wts.dev/posts/bypassing-launch-constraints/)
+- [9] [XNU — Kiweka sifa ya sera ya posix_spawn](https://github.com/apple-oss-distributions/xnu/blob/main/libsyscall/wrappers/spawn/posix_spawn.c)
+- [10] [XNU — Uelekezaji wa sifa ya lebo ya exec mahususi kwa sera](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_vfs.c)
+- [11] [XNU — Uelekezaji wa sera ya vizuizi vya uzinduzi](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_process.c)
+- [12] [Kutoroka kwenye Sandbox ya Apple kwa Kuanzisha Executable](https://wts.dev/posts/sandbox-spawnattrs-escape/)
+- [13] [Kukwepa Vizuizi vya Uzinduzi kwenye macOS](https://wts.dev/posts/bypassing-launch-constraints/)
 {{#include ../../../banners/hacktricks-training.md}}

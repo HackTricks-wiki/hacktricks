@@ -1,15 +1,15 @@
-# Taarifa za Programu
+# <span class="translation-source-anchor" id="software-information"></span>Taarifa kuhusu programu
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Programu zilizosakinishwa huongeza hooks za uthibitishaji, violesura vya usimamizi na tabia mahususi za huduma kwenye host ya Linux. Tambua component iliyosakinishwa na privileges zake, kisha kagua ukurasa husika:
+Programu iliyosakinishwa huongeza vidhibiti vya uthibitishaji, violesura vya usimamizi na tabia mahususi kwa huduma kwenye seva pangishi ya Linux. Tambua kipengele kilichosakinishwa na ruhusa zake, kisha ukague ukurasa husika:
 
-- [Huduma za ndani za wavuti na uthibitishaji](local-web-and-auth-services.md) inaeleza nyuso za wavuti, proxy, PAM, LDAP, barua pepe na CI zilizo upande wa host.
-- [Hifadhidata na nyenzo za siri](databases-and-secret-material.md) inahusu endpoints za DB za ndani, usanidi wa programu, key stores na tokens.
-- [PAM: Moduli za Uthibitishaji Zinazoweza Kuchomekwa](pam-pluggable-authentication-modules.md) inahusu moduli za uthibitishaji za Linux na usanidi wake.
-- [FreeIPA pentesting](freeipa-pentesting.md) inahusu deployment za usimamizi wa utambulisho.
-- [Logstash](logstash.md) inahusu nyuso za mashambulizi mahususi kwa huduma.
-- [LPE na persistence ya Splunk](splunk-lpe-and-persistence.md) inahusu njia za escalation ya ndani na persistence katika deployment za Splunk.
-- [Matumizi mabaya ya Node inspector na CEF debugger](electron-cef-chromium-debugger-abuse.md) inahusu violesura vya utatuzi vilivyo wazi.
-- [Bypass ya uthibitishaji wa Android rooting-framework manager na hooks za syscall](../../mobile-pentesting/android-app-pentesting/android-rooting-frameworks-manager-auth-bypass-syscall-hook.md) inahusu escalation kutoka app ya ndani hadi root kwenye vifaa vya Android ambavyo tayari vime-rootiwa; mahitaji yake mahususi ya Android yanapatikana kwenye Mobile Pentesting.
+- [Huduma za wavuti na uthibitishaji za ndani](local-web-and-auth-services.md) huorodhesha nyuso za wavuti, proksi, PAM, LDAP, barua pepe na CI zilizo upande wa seva pangishi.
+- [Hifadhidata na taarifa za siri](databases-and-secret-material.md) hushughulikia vituo vya mwisho vya DB vya ndani, usanidi wa programu, hifadhi za funguo na tokeni.
+- [PAM: Moduli za Uthibitishaji Zinazoweza Kuchomekwa](pam-pluggable-authentication-modules.md) hushughulikia moduli na usanidi wa uthibitishaji wa Linux.
+- [Upimaji wa usalama wa FreeIPA](freeipa-pentesting.md) hushughulikia mifumo ya usimamizi wa utambulisho.
+- [Logstash](logstash.md) hushughulikia maeneo ya mashambulizi mahususi kwa huduma.
+- [Upandishaji wa ruhusa za ndani (LPE) na uendelevu katika Splunk](splunk-lpe-and-persistence.md) hushughulikia njia za kupandisha ruhusa za ndani na kudumisha ufikiaji katika mifumo ya Splunk.
+- [Matumizi mabaya ya kikaguzi cha Node na kitatuzi cha CEF](electron-cef-chromium-debugger-abuse.md) hushughulikia violesura vya utatuzi vilivyo wazi.
+- [Njia ya kupita uthibitishaji wa msimamizi wa mfumo wa rooting wa Android na hooks za syscall](../../mobile-pentesting/android-app-pentesting/android-rooting-frameworks-manager-auth-bypass-syscall-hook.md) hushughulikia upandishaji wa ruhusa kutoka programu ya ndani hadi root kwenye vifaa vya Android ambavyo tayari vimefanywa root; mahitaji yake ya awali mahususi kwa Android yameelezwa kwenye Upimaji wa Usalama wa Simu.
 {{#include ../../banners/hacktricks-training.md}}

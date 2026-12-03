@@ -1,11 +1,11 @@
-# Taarifa za Mtandao
+# <span class="translation-source-anchor" id="network-information"></span>Taarifa za Mtandao
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Huduma zinazopokea miunganisho kwenye mashine ya ndani, Unix sockets, na programu zinazowasiliana kupitia mtandao zinaweza kufichua njia zisizoonekana kwenye uchanganuzi wa nje. Anza kwa kuchunguza huduma za host zinazopokea miunganisho na mchakato unaomiliki kila endpoint.
+Visikilizaji vya ndani, soketi za Unix na programu zinazowasiliana na mtandao zinaweza kufichua njia ambazo hazionekani katika uchanganuzi wa nje. Anza na huduma zinazosikiliza kwenye mashine na mchakato unaomiliki kila sehemu ya mwisho.
 
-- [Uchunguzi wa awali wa kunasa trafiki, firewall, na trafiki inayotoka](traffic-capture-and-firewall-egress.md) unahusu kunasa pakiti, uchujaji, proxies, na majaribio ya muunganisho.
-- [Uchunguzi wa awali wa mtandao wa ndani na socket](local-network-and-socket-triage.md) unahusu huduma za loopback, Unix sockets, na mitandao ya container.
-- [Uingizaji wa amri kupitia socket](socket-command-injection.md) unahusu amri zinazokubaliwa kupitia socket za ndani zilizo wazi.
-- Kwa njia za kuingia kwenye appliance ya Cisco SD-WAN Manager, angalia [upandishaji wa haki za mtumiaji wa ndani kwenye vManage](../../network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md); CLI ya ConfD, REST API, na njia za uingizaji zinazomilikiwa na root ni tofauti na uchunguzi wa jumla wa socket.
+- [Uchunguzi wa awali wa kunasa trafiki, ngome na trafiki inayotoka](traffic-capture-and-firewall-egress.md) unahusu kunasa pakiti, uchujaji, seva mbadala na majaribio ya muunganisho.
+- [Uchunguzi wa awali wa mtandao wa ndani na soketi](local-network-and-socket-triage.md) unahusu huduma za loopback, soketi za Unix na mitandao ya kontena.
+- [Uingizaji wa amri kupitia soketi](socket-command-injection.md) unahusu amri zinazokubaliwa kupitia soketi za ndani zilizo wazi.
+- Kwa ufikiaji wa awali wa kifaa cha Cisco SD-WAN Manager, angalia [kupandisha haki za mtumiaji wa ndani katika vManage](../../network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md); CLI yake ya ConfD, API ya REST na njia za uingizaji zinazomilikiwa na root ni tofauti na uchunguzi wa jumla wa soketi.
 {{#include ../../banners/hacktricks-training.md}}
