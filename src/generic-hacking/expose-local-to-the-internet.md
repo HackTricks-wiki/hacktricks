@@ -1,14 +1,14 @@
-# ローカルをインターネットに公開する
+# <span class="translation-source-anchor" id="expose-local-to-the-internet"></span>ローカルをインターネットに公開する
 
 {{#include ../banners/hacktricks-training.md}}
 
-**このページの目的は、他のサーバーに何もインストールせずに（必要な場合はローカルにのみインストールして）、ローカルのraw TCPポートとローカルのWeb（HTTP）をインターネットに公開するための代替手段を提案することです。**
+**このページの目的は、別のサーバーに何もインストールせず（必要な場合もローカル側のみ）、少なくともローカルの生TCPポートとローカルのWebサイト（HTTP）をインターネットに公開できる代替手段を紹介することです。**
 
-公開リレーを介してサービスを公開するのではなく、ホスト間で転送する方法については、[Tunneling and Port Forwarding](tunneling-and-port-forwarding.md)を参照してください。
+公開リレー経由でサービスを公開するのではなく、ホスト間で転送する方法については、[トンネリングとポートフォワーディング](tunneling-and-port-forwarding.md)を参照してください。
 
 ## **Serveo**
 
-Serveoのドキュメントでは、HTTPエンドポイント向けのSSH forwardingと、private/public TCP forwardingについて説明されています。ポート`0`を指定すると、anonymous sessionでもランダムなpublic TCP portが割り当てられますが、これらのsessionには時間と接続数の制限があります。任意のpublic TCP portを指定するには、有料アカウントが必要です。<sup>[[1]](#references)</sup>
+Serveoのドキュメントでは、HTTPエンドポイント向けのSSH転送と、プライベート／パブリックTCP転送について説明しています。`0`番ポートを指定すると、匿名セッションでもランダムなパブリックTCPポートが割り当てられますが、匿名セッションには短い時間制限と接続数制限があります。任意のパブリックTCPポートを指定するには、有料アカウントが必要です。<sup>[[1]](#references)</sup>
 
 ```bash
 # Get a random port from serveo.net to expose local port 4444
@@ -20,7 +20,7 @@ ssh -R 80:localhost:3000 serveo.net
 
 ## SocketXP
 
-SocketXPのgetting-started guideには、TCPおよびHTTPトンネル用の`socketxp connect tcp://localhost:22`と`socketxp connect http://localhost:8080`が記載されています。まず、agentをportal tokenで認証します。<sup>[[2]](#references)</sup>
+SocketXPのスタートガイドでは、TCPトンネル用の`socketxp connect tcp://localhost:22`と、HTTPトンネル用の`socketxp connect http://localhost:8080`を紹介しています。エージェントは、まずポータルトークンで認証します。<sup>[[2]](#references)</sup>
 
 ```bash
 # Expose tcp port 22
@@ -32,7 +32,7 @@ socketxp connect http://localhost:8080
 
 ## Ngrok
 
-ngrokのCLIではHTTPトンネルとTCPトンネルがドキュメント化されています。TCPエンドポイントにはアカウントで予約済みのTCPアドレスが必要です。無料プランでも有効な支払い方法の登録が必要ですが、FAQによると課金はされません。<sup>[[3]](#references)[[4]](#references)</sup>
+ngrokのCLIドキュメントでは、HTTPおよびTCPトンネルについて説明しています。TCPエンドポイントにはアカウントで予約したTCPアドレスが必要です。また、無料プランでも有効な支払い方法の登録が必要ですが、FAQによると料金は請求されません。<sup>[[3]](#references)[[4]](#references)</sup>
 
 ```bash
 # Expose a local web service on port 8000
@@ -44,7 +44,7 @@ ngrok tcp 9000
 
 ## Telebit
 
-従来の Telebit.js CLI のヘルプには、HTTPS 転送用の `telebit http <port>` と、raw TCP 用の `telebit tcp <local> [remote]` が記載されています。利用可能かどうかは、デプロイ環境と relay によって異なります。<sup>[[5]](#references)</sup>
+旧版Telebit.jsのCLIヘルプでは、HTTPS転送用の`telebit http <port>`と生TCP用の`telebit tcp <local> [remote]`が説明されています。利用可能かどうかは、デプロイ環境とリレーによって異なります。<sup>[[5]](#references)</sup>
 
 ```bash
 # Expose web in 3000
@@ -56,7 +56,7 @@ ngrok tcp 9000
 
 ## LocalXpose
 
-LocalXposeの現行サイトでは、`loclx tunnel http --to 3000`の使い方を説明し、HTTP/TLS/TCP/UDPに対応していると記載しています。また、無料プランは個人利用や軽度の商用利用を対象としており、TCP tunnelingは有料プランの機能であるとしています。<sup>[[6]](#references)[[7]](#references)</sup>
+LocalXposeの現在のサイトでは、`loclx tunnel http --to 3000`を紹介し、HTTP/TLS/TCP/UDPへの対応を掲載しています。また、無料プランは個人利用および軽度の商用利用を対象とし、TCPトンネリングは有料プランの機能であると説明しています。<sup>[[6]](#references)[[7]](#references)</sup>
 
 ```bash
 # Expose a local web service on port 8989
@@ -68,7 +68,7 @@ loclx tunnel tcp --to 4545
 
 ## Expose
 
-Exposeでは、HTTP/HTTPSのローカルURL向けの`expose share`と、PRO専用のTCPポート向けコマンド`expose share-port`が紹介されています。<sup>[[8]](#references)[[9]](#references)</sup>
+Exposeのドキュメントでは、ローカルのHTTP/HTTPS URL向けの`expose share`と、PRO限定でTCPポート向けの`expose share-port`コマンドを紹介しています。<sup>[[8]](#references)[[9]](#references)</sup>
 
 ```bash
 # Expose a local HTTP service on port 3000
@@ -80,18 +80,18 @@ Exposeでは、HTTP/HTTPSのローカルURL向けの`expose share`と、PRO専�
 
 ## Localtunnel
 
-公式の localtunnel リポジトリでは、テスト用に localhost を公開する方法が説明されており、以下の NPX コマンドが記載されています。<sup>[[10]](#references)</sup>
+localtunnelの公式リポジトリでは、テスト用にlocalhostを公開する方法を説明し、以下のNPXコマンドを掲載しています。<sup>[[10]](#references)</sup>
 
 ```bash
 # Expose web in port 8000
 npx localtunnel --port 8000
 ```
 
-## Cloudflare Tunnel (cloudflared)
+## <span class="translation-source-anchor" id="cloudflare-tunnel-cloudflared"></span>Cloudflare Tunnel（cloudflared）
 
-Cloudflareの現在のドキュメントでは、ローカル開発向けに認証不要の「Quick」トンネルが紹介されており、製品概要には、公開に対応するプロトコルとしてHTTP、HTTPS、TCP、SSH、RDPが記載されています。<sup>[[11]](#references)[[12]](#references)</sup> HTTP(S)とは異なり、公開されたTCP、SSH、RDPのルートには標準クライアントから直接接続できません。Cloudflareでは接続側のクライアントにも`cloudflared`が必要なため、これらのルートは、このページで求める「raw TCP向けにクライアントのインストールが不要」という要件を満たしません。<sup>[[24]](#references)</sup>
+Cloudflareの現行ドキュメントでは、ローカル開発向けに認証不要の「Quick」トンネルを紹介しており、製品概要では公開に対応するプロトコルとしてHTTP、HTTPS、TCP、SSH、RDPを挙げています。<sup>[[11]](#references)[[12]](#references)</sup> HTTP(S)とは異なり、公開されたTCP、SSH、RDPのルートには、標準のクライアントから直接アクセスできません。Cloudflareでは接続元クライアントに`cloudflared`が必要なため、これらのルートは、このページの「生TCP接続にクライアント側のインストール不要」という要件を満たしません。<sup>[[24]](#references)</sup>
 
-ローカルで管理する名前付きトンネルについて、Cloudflareは` tunnel login`、`create`、`route dns`、および`--config ... run ...`のワークフローをドキュメントで説明しています。<sup>[[13]](#references)[[14]](#references)[[17]](#references)</sup>
+ローカルで管理する名前付きトンネルについて、Cloudflareでは`tunnel login`、`create`、`route dns`、`--config ... run ...`の手順を紹介しています。<sup>[[13]](#references)[[14]](#references)[[17]](#references)</sup>
 
 ```bash
 # Quick Tunnel exposing localhost:8080 (random trycloudflare subdomain)
@@ -104,11 +104,11 @@ cloudflared tunnel route dns my-tunnel app.example.com
 cloudflared tunnel --config tunnel.yml run my-tunnel
 ```
 
-Named tunnels では YAML で複数の ingress rules を定義できます。Cloudflare Access policies で公開アプリケーションへのアクセスを制御でき、Cloudflare は connector を実行するための service と Docker のデプロイ方法をドキュメント化しています。Quick Tunnels は匿名で一時的なテスト用トンネルで、同時リクエスト数は 200 件まで、Server-Sent Events (SSE) はサポートされません。<sup>[[11]](#references)[[15]](#references)[[16]](#references)[[17]](#references)</sup>
+名前付きトンネルでは、YAMLで複数のイングレスルールを定義できます。Cloudflare Accessポリシーで公開アプリケーションへのアクセスを制御でき、コネクタの実行方法としてサービスおよびDockerによるデプロイ手順もCloudflareのドキュメントに記載されています。Quickトンネルは、同時リクエスト数が200件までで、Server-Sent Events（SSE）をサポートしない、匿名の一時的なテスト用トンネルです。<sup>[[11]](#references)[[15]](#references)[[16]](#references)[[17]](#references)</sup>
 
-## Tailscale Funnel / Serve
+## <span class="translation-source-anchor" id="tailscale-funnel--serve"></span>Tailscale Funnel / サーブ
 
-Tailscale の現在の CLI では、tailnet 内のみの共有に Serve、一般公開の共有に Funnel を使用します。コマンドは HTTP/HTTPS の reverse-proxy ターゲットと TCP forwarding に対応しています。Funnel の raw TCP mode で使用できるポートは 443、8443、10000 に限られます。<sup>[[18]](#references)[[19]](#references)</sup>
+Tailscaleの現在のCLIでは、tailnet内のみの共有にServe、一般公開の共有にFunnelを使用します。各コマンドはHTTP/HTTPSリバースプロキシの転送先とTCPフォワーディングに対応しています。Funnelの生TCPモードで使用できるポートは443、8443、10000に限られます。<sup>[[18]](#references)[[19]](#references)</sup>
 
 ```bash
 # Share localhost:3000 within the tailnet
@@ -121,11 +121,11 @@ sudo tailscale funnel --https=443 localhost:3000
 sudo tailscale funnel --tcp=10000 tcp://localhost:22
 ```
 
-`--bg`を使用すると、フォアグラウンドのプロセスを維持せずに設定を永続化できます。また、`tailscale funnel status`を使用すると、パブリックインターネットから到達可能なサービスを監査できます。HTTPS Funnelのターゲットについて、Tailscaleのドキュメントでは、リクエストをローカルサービスに転送する前に、ローカルノードでTLSを終端すると説明されています。<sup>[[18]](#references)[[19]](#references)</sup>
+`--bg`を使うと、フォアグラウンドプロセスを実行したままにせず設定を保持できます。また、`tailscale funnel status`を使って、インターネットから到達可能なサービスを監査できます。HTTPS Funnelの転送先では、リクエストをローカルサービスに転送する前に、ローカルノードでTLSを終端するとTailscaleのドキュメントに記載されています。<sup>[[18]](#references)[[19]](#references)</sup>
 
-## Fast Reverse Proxy (frp)
+## <span class="translation-source-anchor" id="fast-reverse-proxy-frp"></span>Fast Reverse Proxy（frp）
 
-`frp`は、ランデブーサーバー（`frps`）とクライアント（`frpc`）を自分で管理するセルフホスト型の選択肢です。ドキュメントでは、NATやファイアウォールの背後にあるローカルサービスを、固定のリモートポートやドメインに転送する方法が説明されています。<sup>[[20]](#references)</sup>
+`frp`は、ランデブーサーバー（`frps`）とクライアント（`frpc`）を自分で管理するセルフホスト型の選択肢です。ドキュメントでは、NATやファイアウォールの内側にあるローカルサービスを、固定のリモートポートまたはドメインを使って転送する方法が説明されています。<sup>[[20]](#references)</sup>
 
 <details>
 <summary>frps/frpcの設定例</summary>
@@ -157,22 +157,22 @@ EOF
 
 </details>
 
-現在のプロジェクトドキュメントには、QUIC transport、token/OIDC authentication、bandwidth limits、health checks、Go-template range mappings が含まれています。これらのオプションを使用する前に、デプロイに対応するリリースのドキュメントを確認してください。<sup>[[20]](#references)</sup>
+現行プロジェクトのドキュメントには、QUICトランスポート、トークン/OIDC認証、帯域幅制限、ヘルスチェック、Goテンプレートの範囲マッピングが記載されています。これらのオプションを使う前に、導入環境に対応するリリースのドキュメントを確認してください。<sup>[[20]](#references)</sup>
 
-## Pinggy（SSHベース）
+## <span class="translation-source-anchor" id="pinggy-ssh-based"></span>Pinggy（SSHベース）
 
-Pinggyはポート443経由のSSH reverse forwardingをドキュメント化しているため、送信SSHのポート22がブロックされているネットワークでも利用できる場合があります。無料プランは60分後にタイムアウトし、再接続すると新しいURLが割り当てられます。一方、Proでは永続的なトンネルとカスタムドメインが利用できます。<sup>[[21]](#references)[[22]](#references)</sup>
+Pinggyのドキュメントでは、ポート443経由のSSHリバースフォワーディングが説明されているため、外向きのポート22によるSSH接続がブロックされているネットワークでも動作する場合があります。無料プランは60分後にタイムアウトし、再接続すると新しいURLが割り当てられます。一方、Proでは永続トンネルとカスタムドメインが利用できます。<sup>[[21]](#references)[[22]](#references)</sup>
 
 ```bash
 # Random subdomain exposing localhost:3000 via SSH reverse tunnel
 ssh -p 443 -R0:localhost:3000 qr@free.pinggy.io
 ```
 
-Proでは、カスタムドメインと永続的なトンネルをリクエストできます。<sup>[[22]](#references)</sup> コマンドをループで囲めば、一時的なトンネルを自動的に再利用できます。
+Proでは、カスタムドメインと永続トンネルをリクエストできます。<sup>[[22]](#references)</sup>コマンドをループで囲むことで、一時トンネルを自動的に再作成できます。
 
-## 脅威インテリジェンスとOPSECに関する注意事項
+## <span class="translation-source-anchor" id="threat-intel--opsec-notes"></span>脅威インテリジェンスとOPSECに関する注意事項
 
-攻撃者は一時的なトンネルを悪用しており、Cloudflareの認証不要な `trycloudflare.com` エンドポイントを通じて、仮設インフラからRemote Access Trojanを配信した事例もあります。Proofpointは、2024年2月に初めて確認された活動として、Xworm、AsyncRAT、VenomRAT、GuLoader、Remcosが関与していたと報告し、一時的なトンネルは静的なブロックリストに依存する防御を困難にすると指摘しました。<sup>[[23]](#references)</sup> トンネルやドメインを先回りしてローテーションすることを検討し、使用中のトンネラーへの外部DNS問い合わせなど、特徴的な兆候を監視して、blue teamによる検知やインフラのブロックを試みる動きを早期に把握しましょう。
+攻撃者は、一時的なインフラを介してリモートアクセス型トロイの木馬を配布するため、認証不要のCloudflareの`trycloudflare.com`エンドポイントなど、一時的なトンネリングを悪用してきました。Proofpointは、2024年2月に初めて確認された、Xworm、AsyncRAT、VenomRAT、GuLoader、Remcosが関与する活動を報告し、一時的なトンネルは静的なブロックリストに依存する防御を困難にすると指摘しました。<sup>[[23]](#references)</sup>トンネルやドメインは先手を打って定期的に変更し、使用中のトンネリングサービスに対する外部DNS照会の兆候を監視しましょう。そうすることで、ブルーチームによる検知やインフラの遮断を試みる動きを早期に察知できます。
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
@@ -185,20 +185,20 @@ Proでは、カスタムドメインと永続的なトンネルをリクエス�
 - [7] [LocalXposeのドキュメント](https://localxpose.gitbook.io/docs)
 - [8] [Expose - サイトの共有](https://expose.dev/docs/client/sharing)
 - [9] [Expose - TCPポートの共有](https://github.com/exposedev/expose/blob/master/docs/client/sharing-tcp-ports.md)
-- [10] [localtunnel/localtunnelリポジトリ](https://github.com/localtunnel/localtunnel)
-- [11] [Cloudflareのドキュメント - Cloudflare Tunnelのセットアップ](https://developers.cloudflare.com/tunnel/setup/)
-- [12] [Cloudflare Tunnelの概要](https://developers.cloudflare.com/tunnel/)
-- [13] [Cloudflareのドキュメント - 便利なトンネルコマンド](https://developers.cloudflare.com/tunnel/advanced/local-management/tunnel-useful-commands/)
-- [14] [Cloudflareのドキュメント - ルーティング](https://developers.cloudflare.com/tunnel/routing/)
-- [15] [Cloudflareのドキュメント - 設定ファイル](https://developers.cloudflare.com/tunnel/advanced/local-management/configuration-file/)
-- [16] [Cloudflare Accessポリシー](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/)
-- [17] [Cloudflareのドキュメント - 実行パラメーター](https://developers.cloudflare.com/tunnel/advanced/run-parameters/)
-- [18] [Tailscale Serveコマンド](https://tailscale.com/docs/reference/tailscale-cli/serve)
-- [19] [Tailscale Funnelコマンド](https://tailscale.com/docs/reference/tailscale-cli/funnel)
-- [20] [fatedier/frp - Fast Reverse Proxyリポジトリ](https://github.com/fatedier/frp)
-- [21] [Pinggyのドキュメント - 使用方法](https://pinggy.io/docs/usages/)
-- [22] [Pinggy - シンプルなlocalhostトンネル](https://pinggy.io/)
-- [23] [Proofpoint - 脅威アクターがCloudflare Tunnelsを悪用してRATを配信](https://www.proofpoint.com/uk/blog/threat-insight/threat-actor-abuses-cloudflare-tunnels-deliver-rats)
-- [24] [Cloudflareのドキュメント - トンネルのルーティングとサポート対象プロトコル](https://developers.cloudflare.com/tunnel/concepts/routing/)
+- [10] [localtunnel/localtunnel リポジトリ](https://github.com/localtunnel/localtunnel)
+- [11] [Cloudflare ドキュメント - Cloudflare Tunnel の設定](https://developers.cloudflare.com/tunnel/setup/)
+- [12] [Cloudflare Tunnel の概要](https://developers.cloudflare.com/tunnel/)
+- [13] [Cloudflare ドキュメント - 便利な Tunnel コマンド](https://developers.cloudflare.com/tunnel/advanced/local-management/tunnel-useful-commands/)
+- [14] [Cloudflare ドキュメント - ルーティング](https://developers.cloudflare.com/tunnel/routing/)
+- [15] [Cloudflare ドキュメント - 設定ファイル](https://developers.cloudflare.com/tunnel/advanced/local-management/configuration-file/)
+- [16] [Cloudflare Access のポリシー](https://developers.cloudflare.com/cloudflare-one/access-controls/policies/)
+- [17] [Cloudflare ドキュメント - 実行パラメーター](https://developers.cloudflare.com/tunnel/advanced/run-parameters/)
+- [18] [Tailscale Serve コマンド](https://tailscale.com/docs/reference/tailscale-cli/serve)
+- [19] [Tailscale Funnel コマンド](https://tailscale.com/docs/reference/tailscale-cli/funnel)
+- [20] [fatedier/frp - 高速リバースプロキシのリポジトリ](https://github.com/fatedier/frp)
+- [21] [Pinggy ドキュメント - 使い方](https://pinggy.io/docs/usages/)
+- [22] [Pinggy - シンプルなローカルホストトンネル](https://pinggy.io/)
+- [23] [Proofpoint - 脅威アクターが Cloudflare Tunnel を悪用して RAT を配信](https://www.proofpoint.com/uk/blog/threat-insight/threat-actor-abuses-cloudflare-tunnels-deliver-rats)
+- [24] [Cloudflare ドキュメント - Tunnel のルーティングと対応プロトコル](https://developers.cloudflare.com/tunnel/concepts/routing/)
 
 {{#include ../banners/hacktricks-training.md}}
