@@ -248,6 +248,7 @@
     "src/pentesting-web/content-security-policy-csp-bypass/csp-bypass-self-+-unsafe-inline-with-iframes.md": "2ba7a6543ca1187f8627af5e726ed991c980d60f",
     "src/pentesting-web/dapps-DecentralizedApplications.md": "a90b40f85283129206885bfad3e725fb3dfa99a1",
     "src/pentesting-web/deserialization/exploiting-__viewstate-parameter.md": "558ae0f6051a920bf8b9fcb237e9cbe7b08e1ed9",
+    "src/pentesting-web/deserialization/java-apache-shiro-rememberme.md": "525c90794706ea4b8e103ff782bcfec799d67ace",
     "src/pentesting-web/deserialization/java-dns-deserialization-and-gadgetprobe.md": "3e7430a299ed80891db02a17709f3a44c93ad804",
     "src/pentesting-web/deserialization/jndi-java-naming-and-directory-interface-and-log4shell.md": "387cc1c46142807f73f9994d7257a084239e68bc",
     "src/pentesting-web/deserialization/nodejs-proto-prototype-pollution/express-prototype-pollution-gadgets.md": "a714f1b01478dc6cca3e8f1e802cd11d5fc89511",
