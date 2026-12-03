@@ -1,52 +1,52 @@
-# KYC-omseiling met AI
+# <span class="translation-source-anchor" id="kyc-bypass-using-ai"></span>KYC-omseiling met KI
 
 {{#include ../banners/hacktricks-training.md}}
 
-Generatiewe modelle kan gebruik word om **blaaiergebaseerde KYC-, ouderdomsverifikasie- en biometriese liveness-werkvloeie te omseil**. Die swak punt is dikwels **nie die transportlaag of die cloud liveness-provider nie, maar die kamera-vertrouensgrens**: ’n desktop-blaaier vertrou gewoonlik enige toestel wat `getUserMedia()` as ’n webcam beskikbaar stel.<sup>[[1]](#references)</sup>
+Generatiewe modelle kan gebruik word om **blaaiergebaseerde KYC-, ouderdomsverifikasie- en biometriese lewendigheidskontroles te omseil**. Die swak punt is dikwels **nie** die vervoerlaag of die wolkverskaffer van lewendigheidskontroles nie, maar die **vertrouensgrens van die kamera**: ’n rekenaarblaaier vertrou gewoonlik enige toestel wat `getUserMedia()` as ’n webkamera aanbied.<sup>[[1]](#references)</sup>
 
-## Praktiese aanvalsketting
+## <span class="translation-source-anchor" id="practical-attack-chain"></span>Praktiese aanvalsketting
 
-1. **Genereer media wat aan die challenge voldoen** met ’n video-to-video-model vanaf ’n bronakteur en ’n slagoffer-verwysingsbeeld.<sup>[[1]](#references)</sup>
-2. **Injecteer die vervalste stroom voordat dit onderteken of opgelaai word**, byvoorbeeld deur ’n Linux-virtuele kamera te skep met `v4l2loopback` en dit deur OBS of FFmpeg te voer.<sup>[[3]](#references)</sup>
-3. Laat die blaaier en vendor SDK (WebRTC, AWS, ens.) **die aanvaller-beheerde rame vaslê, onderteken en oplaai asof dit van ’n werklike webcam afkomstig is**.<sup>[[2]](#references)</sup>
+1. **Genereer media wat aan die uitdaging voldoen** met ’n video-na-video-model, gebaseer op ’n bronakteur en ’n verwysingsbeeld van die slagoffer.<sup>[[1]](#references)</sup>
+2. **Spuit die vervalste stroom in voordat dit onderteken of opgelaai word**, byvoorbeeld deur ’n virtuele Linux-kamera te skep met `v4l2loopback` en dit deur OBS of FFmpeg te voed.<sup>[[3]](#references)</sup>
+3. Laat die blaaier en verskaffer se SDK (WebRTC, AWS, ens.) **die aanvallerbeheerde rame vaslê, onderteken en oplaai asof hulle van ’n regte webkamera afkomstig is**.<sup>[[2]](#references)</sup>
 
-Dit is belangrik tydens assessments omdat ondertekende WebSocket-brokkies of proprietary SDK-framing **netwerklaag-peutering** onprakties kan maak, terwyl **kamera-laaginjectie** steeds werk.<sup>[[1]](#references)</sup>
+Dit is belangrik tydens assesserings omdat ondertekende WebSocket-brokkies of eie SDK-raamformatering **peutering op die netwerklaag** onprakties kan maak, terwyl **inspuiting op die kameralag** steeds werk.<sup>[[1]](#references)</sup>
 
-## Waardevolle toetshoeke
+## <span class="translation-source-anchor" id="high-value-testing-angles"></span>Toetsgeleenthede met hoë waarde
 
-- **Aanvaarding van virtuele webcams**: indien die vloei vanuit ’n desktop-blaaier werk, toets of OBS, `v4l2loopback` of vendor-virtuele kameras as normale randtoestelle aanvaar word.<sup>[[1]](#references)</sup>
-- **Kamera-API-herleiding op mobiele toestelle**: native-vloeie kan steeds kwesbaar wees wanneer runtime-instrumentasie soos Frida kamera-API’s hook en sensorbuffers vervang met rame uit ’n MP4-lêer of emulator-gesteunde virtuele kamera. Dit vereis beheer oor die kliënt se uitvoeringsomgewing en behoort saam met root/jailbreak- en application-integrity-seine geassesseer te word.<sup>[[1]](#references)</sup>
-- **Verswakking van constraints**: bladsye wat ’n presiese `deviceId`, `frameRate`, `width`, `height` of `facingMode` vereis, kan soms omseil word deur `navigator.mediaDevices.getUserMedia` te monkeypatch en streng constraints met breër reekse te vervang.<sup>[[4]](#references)</sup>
-- **Laegehalte-generering plus post-processing**: toets of goedkoop gegenereerde video met FFmpeg opgeskaal of met frame-interpolasie verwerk kan word om voldoende aan capture-constraints te voldoen.<sup>[[1]](#references)</sup>
-- **Voorspelbare aktiewe challenges**: herhaalde kopbewegings- of ligflitsreekse is die moeite werd om op te neem en deur ’n generatiewe werkvloei te herhaal.
-- **Swak replay-detectie**: eenvoudige toneelveranderings, soos crop- of posisieverskuiwings, overlay-veranderings of geringe beweging, kan voldoende wees wanneer die anti-replay-logika slegs oppervlakkige frame-ooreenkoms nagaan.<sup>[[1]](#references)</sup>
+- **Aanvaarding van virtuele webkameras**: as die werkvloei vanuit ’n rekenaarblaaier werk, toets of OBS, `v4l2loopback` of virtuele kameras van verskaffers as gewone randtoestelle aanvaar word.<sup>[[1]](#references)</sup>
+- **Herverwysing van die kamera-API op mobiele toestelle**: oorspronklike toepassings kan steeds kwesbaar wees wanneer looptydinstrumentasie, soos Frida, kamera-API’s onderskep en sensorbuffers vervang met rame van ’n MP4-lêer of ’n virtuele kamera wat deur ’n emulator verskaf word. Dit vereis beheer oor die kliënt se uitvoeringsomgewing en behoort saam met wortel-/jailbreak- en toepassingintegriteitseine beoordeel te word.<sup>[[1]](#references)</sup>
+- **Verslapping van beperkings**: bladsye wat presiese `deviceId`, `frameRate`, `width`, `height` of `facingMode` vereis, kan soms omseil word deur `navigator.mediaDevices.getUserMedia` te monkeypatch en streng beperkings met ruimer reekse te vervang.<sup>[[4]](#references)</sup>
+- **Generering van lae gehalte plus naverwerking**: toets of goedkoop gegenereerde video genoegsaam opgeskaal of met FFmpeg geraamtegeïnterpoleer kan word om aan die vasleggingsbeperkings te voldoen.<sup>[[1]](#references)</sup>
+- **Voorspelbare aktiewe uitdagings**: herhaalde reekse met kopbewegings of ligflitse is die moeite werd om op te neem en deur ’n generatiewe werkvloei af te speel.
+- **Swak opsporing van herhaling**: eenvoudige veranderinge aan die toneel, soos verskuiwings in uitsnyding of posisie, veranderinge in oorleggings of effense beweging, kan genoeg wees wanneer die teenherhalingslogika slegs oppervlakkige ooreenkomste tussen rame nagaan.<sup>[[1]](#references)</sup>
 
-## Vertrouensverskille tussen mobiele toestelle en desktops
+## <span class="translation-source-anchor" id="mobile-vs-desktop-trust-differences"></span>Verskille in vertroue tussen mobiele toestelle en rekenaars
 
-Native mobiele apps kan die aanvaller se koste verhoog met:<sup>[[1]](#references)</sup>
+Oorspronklike mobiele toepassings kan die aanvaller se koste verhoog met:<sup>[[1]](#references)</sup>
 
-- **hardware-gesteunde herkoms- of attestation-seine**, insluitend Secure Element-gesteunde bewyse waar die platform en capture stack dit werklik beskikbaar stel;
-- **uitvoeringsintegriteit-seine** soos **Play Integrity** of **App Attest**;<sup>[[5]](#references)[[6]](#references)</sup>
-- **bewegingskorrelasie** tussen video en versnellingsmeter- of giroskooptelemetrie.
+- **bewyse van herkoms of attestasieseine wat deur hardeware beveilig word**, insluitend bewyse wat deur ’n Secure Element beveilig word waar die platform en vasleggingsketting dit inderdaad beskikbaar stel;
+- seine van **uitvoeringsintegriteit** , soos **Play Integrity** of **App Attest**;<sup>[[5]](#references)[[6]](#references)</sup>
+- **bewegingskorrelasie** tussen video en telemetrie van ’n versnellingsmeter of giroskoop.
 
-Desktop-webvloeie het gewoonlik nie ’n ekwivalente kamera-vertrouensketting nie en is dus oor die algemeen die pad van die minste weerstand.<sup>[[1]](#references)</sup>
+Webwerkvloeie op rekenaars het gewoonlik nie ’n gelykwaardige ketting van vertroue vir die kamera nie, en is dus oor die algemeen die maklikste weg.<sup>[[1]](#references)</sup>
 
-## Notas vir defensiewe hersiening
+## <span class="translation-source-anchor" id="defensive-review-notes"></span>Notas vir verdedigende hersiening
 
-Wanneer ’n KYC- of liveness-integrasie hersien word, verifieer of dit:<sup>[[1]](#references)</sup>
+Kontroleer tydens ’n hersiening van ’n KYC- of lewendigheidsintegrasie of dit:<sup>[[1]](#references)</sup>
 
-- ’n **desktop-blaaier-fallback** toelaat vir ’n werkvloei wat slegs vir mobiele capture threat-modeled is;
-- hoofsaaklik op **algoritmiese liveness** steun sonder sterk menslike eskalasie vir verdagte sessies;
-- **stabiele of voorspelbare challenges** gebruik wat vooraf opgeneem en in ’n generasiepyplyn gevoer kan word;
-- **`getUserMedia`-monkeypatching**, virtuele kameras, inkonsekwente blaaier-hardewaretelemetrie of ontbrekende device-attestation opspoor.<sup>[[1]](#references)</sup>
+- laat ’n **terugvalopsie vir rekenaarblaaiers** toe vir ’n werkvloei wat slegs vir mobiele vaslegging bedreigingsmodelleer is;
+- steun meestal op **algoritmiese lewendigheidskontroles** sonder sterk menslike eskalasie vir verdagte sessies;
+- gebruik **stabiele of voorspelbare uitdagings** wat vooraf opgeneem en in ’n genereringspyplyn ingevoer kan word;
+- bespeur **`getUserMedia`-monkeypatching**, virtuele kameras, teenstrydige blaaierhardeware-telemetrie of ontbrekende toestelattestering.<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
-- [1] [Synacktiv - KYC: Omseil ouderdomsverifikasie met generatiewe videomodelle](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
-- [2] [Amazon Rekognition Face Liveness](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)
+- [1] [Synacktiv - KYC: Ouderdomsverifikasie omseil met generatiewe videomodelle](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
+- [2] [Amazon Rekognition se gesiglewenskragkontrole](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)
 - [3] [v4l2loopback](https://github.com/v4l2loopback/v4l2loopback)
 - [4] [MDN - MediaDevices.getUserMedia()](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
-- [5] [Android Developers — Play Integrity API](https://developer.android.com/google/play/integrity)
-- [6] [Apple Developer — App Attest](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity)
+- [5] [Android-ontwikkelaars — Play Integrity API](https://developer.android.com/google/play/integrity)
+- [6] [Apple-ontwikkelaar — App Attest](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity)
 
 {{#include ../banners/hacktricks-training.md}}

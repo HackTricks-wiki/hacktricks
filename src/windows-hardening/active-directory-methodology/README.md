@@ -71,7 +71,7 @@ As jy net toegang tot ’n AD-omgewing het, maar geen geloofsbriewe/sessies het 
 - **Vergiftig die netwerk**
   - Versamel geloofsbriewe deur [**dienste met Responder na te boots**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)
   - Kry toegang tot ’n gasheer deur [**die aflosaanval uit te buit**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack)
-  - Versamel geloofsbriewe deur **vals** [**UPnP-dienste met evil-S**](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856) bloot te stel
+  - Versamel geloofsbriewe deur **vals** [**UPnP-dienste met evil-S**](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856) bloot te stel
 - [**OSINT**](https://book.hacktricks.wiki/en/generic-methodologies-and-resources/external-recon-methodology/index.html):
   - Onttrek gebruikersname/name uit interne dokumente, sosiale media en dienste (hoofsaaklik webdienste) binne die domeinomgewings, asook uit materiaal wat publiek beskikbaar is.
   - As jy die volle name van maatskappywerknemers kry, kan jy verskillende AD-**gebruikersnaamkonvensies probeer (**[**lees dit**](https://activedirectorypro.com/active-directory-user-naming-convention/)). Die algemeenste konvensies is: _NaamVan_, _Naam.Van_, _NaamVan_ (3 letters van elk), _Naam.Van_, _NVAN_, _N.Van_, _VanNaam_, _Van.Naam_, _VanN_, _Van.N_, 3 _ewekansige letters en 3 ewekansige syfers_ (abc123).
@@ -450,7 +450,7 @@ printnightmare.md
 
 ### <span class="translation-source-anchor" id="hash-extraction"></span>Hash-onttrekking
 
-Hopelik het jy daarin geslaag om ’n **plaaslike administrateurrekening te kompromitteer** met behulp van [AsRepRoast](asreproast.md), [Wagwoordbespuiting](password-spraying.md), [Kerberoast](kerberoast.md), [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), insluitend deurstuur, [EvilSSDP](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md), [voorregte plaaslik te eskaleer](../windows-local-privilege-escalation/index.html).\
+Hopelik het jy daarin geslaag om ’n **plaaslike administrateurrekening te kompromitteer** deur [AsRepRoast](asreproast.md), [Password Spraying](password-spraying.md), [Kerberoast](kerberoast.md) te gebruik, [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), insluitend aflosaanvalle, en [EvilSSDP](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md) te gebruik, [plaaslik voorregte te eskaleer](../windows-local-privilege-escalation/index.html).\
 Dan is dit tyd om al die hashes uit die geheue en plaaslik te onttrek.\
 [**Lees hierdie bladsy oor verskillende maniere om die hashes te verkry.**](https://github.com/carlospolop/hacktricks/blob/master/windows-hardening/active-directory-methodology/broken-reference/README.md)
 
