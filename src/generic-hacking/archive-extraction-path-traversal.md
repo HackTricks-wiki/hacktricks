@@ -1,26 +1,26 @@
-# Archive Extraction Path Traversal („Zip-Slip“)
+# <span class="translation-source-anchor" id="archive-extraction-path-traversal-zip-slip"></span>Pfad-Traversal beim Entpacken von Archiven („Zip-Slip“)
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Überblick
+## <span class="translation-source-anchor" id="overview"></span>Überblick
 
-Viele Archivformate (ZIP, RAR, TAR, 7-ZIP usw.) erlauben es jedem Eintrag, einen eigenen **internen Pfad** zu enthalten. Wenn ein Extraktionsprogramm diesen Pfad ungeprüft übernimmt, wird ein präparierter Dateiname mit `..` oder einem **absoluten Pfad** (z. B. `C:\Windows\System32\`) außerhalb des vom Benutzer ausgewählten Verzeichnisses geschrieben.  
-Diese Art von Sicherheitslücke ist weithin als *Zip-Slip* oder **archive extraction path traversal** bekannt.<sup>[[6]](#references)</sup>
+Viele Archivformate (ZIP, RAR, TAR, 7-ZIP usw.) erlauben es jedem Eintrag, einen eigenen **internen Pfad** zu enthalten. Wenn ein Entpackprogramm diesem Pfad blind vertraut, wird ein präparierter Dateiname mit `..` oder einem **absoluten Pfad** (z. B. `C:\Windows\System32\`) außerhalb des vom Benutzer ausgewählten Verzeichnisses geschrieben.  
+Diese Schwachstellenklasse ist weithin als *Zip-Slip* oder **Pfad-Traversal beim Entpacken von Archiven** bekannt.<sup>[[6]](#references)</sup>
 
-Die Folgen reichen vom Überschreiben beliebiger Dateien bis hin zu **Remote Code Execution (RCE)**, indem eine Payload an einem **Autostart**-Speicherort wie dem Windows-Ordner *Startup* abgelegt wird.
+Die Folgen reichen vom Überschreiben beliebiger Dateien bis hin zur direkten Erzielung von **Remote Code Execution (RCE)** , indem eine Nutzlast an einem **automatisch ausgeführten** Speicherort abgelegt wird, etwa im Windows-Ordner *Autostart* .
 
-## Ursache
+## <span class="translation-source-anchor" id="root-cause"></span>Ursache
 
 1. Der Angreifer erstellt ein Archiv, in dem ein oder mehrere Dateiköpfe Folgendes enthalten:
    * Relative Traversal-Sequenzen (`..\..\..\Users\\victim\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\payload.exe`)
    * Absolute Pfade (`C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\StartUp\\payload.exe`)
-   * Oder präparierte **Symlinks**, die außerhalb des Zielverzeichnisses aufgelöst werden (häufig in ZIP/TAR unter *nix*). 
-2. Das Opfer extrahiert das Archiv mit einem verwundbaren Tool, das dem eingebetteten Pfad vertraut (oder Symlinks folgt), statt ihn zu bereinigen oder die Extraktion auf das ausgewählte Verzeichnis zu beschränken.
-3. Die Datei wird an einem vom Angreifer kontrollierten Speicherort geschrieben und ausgeführt/geladen, sobald das System oder der Benutzer diesen Pfad das nächste Mal verwendet.
+   * Oder präparierte **symbolische Links** , die außerhalb des Zielverzeichnisses aufgelöst werden (häufig bei ZIP/TAR unter *nix*). 
+2. Das Opfer entpackt das Archiv mit einem verwundbaren Tool, das dem eingebetteten Pfad vertraut (oder symbolischen Links folgt), statt ihn zu bereinigen oder das Entpacken auf das ausgewählte Verzeichnis zu beschränken.
+3. Die Datei wird am vom Angreifer kontrollierten Speicherort abgelegt und ausgeführt/geladen, wenn das System oder der Benutzer diesen Pfad das nächste Mal auslöst.
 
-### .NET `Path.Combine` + `ZipArchive` traversal
+### <span class="translation-source-anchor" id="net-pathcombine--ziparchive-traversal"></span>.NET-`Path.Combine`- und `ZipArchive`-Traversal
 
-Ein häufiges .NET-Anti-Pattern besteht darin, das vorgesehene Ziel mit dem **benutzergesteuerten** `ZipArchiveEntry.FullName` zu kombinieren und die Datei ohne Pfadnormalisierung zu extrahieren:<sup>[[4]](#references)[[8]](#references)</sup>
+Ein gängiges .NET-Anti-Pattern besteht darin, das vorgesehene Ziel mit dem **vom Benutzer kontrollierten** `ZipArchiveEntry.FullName` zu kombinieren und die Datei ohne Pfadnormalisierung zu entpacken:<sup>[[4]](#references)[[8]](#references)</sup>
 
 ```csharp
 using (var zip = ZipFile.OpenRead(zipPath))
@@ -33,8 +33,8 @@ using (var zip = ZipFile.OpenRead(zipPath))
 }
 ```
 
-- Wenn `entry.FullName` mit `..\\` beginnt, ermöglicht es Path Traversal; bei einem **absoluten Pfad** wird die linke Pfadkomponente vollständig verworfen, wodurch ein **arbitrary file write** als Extraktionsziel möglich ist.
-- Proof-of-concept-Archiv, um in ein benachbartes `app`-Verzeichnis zu schreiben, das von einem geplanten Scanner überwacht wird:
+- Beginnt `entry.FullName` mit `..\\`, führt dies zu einer Traversierung; handelt es sich um einen **absoluten Pfad** , wird die linke Pfadkomponente vollständig verworfen, wodurch beim Entpacken eine **beliebige Datei geschrieben** werden kann.
+- Proof-of-Concept-Archiv zum Schreiben in ein benachbartes `app`-Verzeichnis, das von einem geplanten Scanner überwacht wird:
 
 ```python
 import zipfile
@@ -42,11 +42,11 @@ with zipfile.ZipFile("slip.zip", "w") as z:
     z.writestr("../app/0xdf.txt", "ABCD")
 ```
 
-Wird diese ZIP-Datei in den überwachten Eingangsordner gelegt, entsteht `C:\samples\app\0xdf.txt`. Das beweist einen traversal außerhalb von `C:\samples\queue\` und ermöglicht nachfolgende Primitives (z. B. DLL-Hijacks).
+Wird diese ZIP-Datei im überwachten Posteingang abgelegt, entsteht `C:\samples\app\0xdf.txt`. Dies belegt die Traversierung außerhalb von `C:\samples\queue\` und ermöglicht nachfolgende Angriffe (z. B. DLL-Hijacking).
 
-### Vom Benutzer kontrolliertes Extraktionsverzeichnis
+### <span class="translation-source-anchor" id="user-controlled-extraction-root"></span>Vom Benutzer kontrolliertes Entpack-Wurzelverzeichnis
 
-Teste auch das **an den Extractor übergebene Verzeichnis**, nicht nur die Namen der Archiveinträge. Eine Anwendung kann dieses Verzeichnis aus einem Titel, Projektnamen oder einem anderen Request-Feld ableiten. Ein Wert wie `../../../../app/module` kann das Extraktionsverzeichnis aus dem Upload-Bereich verschieben, bevor der Extractor irgendwelche Einträge verarbeitet. In diesem Fall kann sogar ein Archiv, das nur den sicheren Basisnamen `api.py` enthält, Anwendungscode überschreiben.<sup>[[14]](#references)[[15]](#references)</sup>
+Prüfen Sie auch das **an das Entpackprogramm übergebene Verzeichnis**, nicht nur die Namen der Archiveinträge. Eine Anwendung kann dieses Verzeichnis aus einem Titel, Projektnamen oder einem anderen Anforderungsfeld ableiten. Ein Wert wie `../../../../app/module` kann das Entpack-Wurzelverzeichnis aus dem Upload-Bereich heraus verschieben, bevor das Entpackprogramm irgendwelche Einträge verarbeitet. In diesem Fall kann selbst ein Archiv, das nur den unbedenklichen Basisnamen `api.py` enthält, Anwendungscode überschreiben.<sup>[[14]](#references)[[15]](#references)</sup>
 
 ```python
 # Vulnerable pattern: the ZIP entries themselves need no ../ components.
@@ -54,7 +54,7 @@ extract_root = os.path.join(site_root, "public", "files", user_title)
 archive.extractall(extract_root)
 ```
 
-Dies ist eine separate Containment-Grenze, unabhängig von klassischem Zip-Slip. Validieren Sie sowohl das aufgelöste Extraktionsverzeichnis als auch jeden aufgelösten Pfad eines Archiveintrags. Eine Prüfung des Stammverzeichnisses kann anhand der Pfadkomponenten statt eines Zeichenfolgenpräfixes erfolgen:<sup>[[14]](#references)</sup>
+Dies ist eine separate Begrenzungsgrenze neben dem klassischen Zip-Slip. Validieren Sie sowohl das aufgelöste Entpack-Wurzelverzeichnis als auch jeden aufgelösten Mitgliedspfad. Bei der Prüfung des Wurzelverzeichnisses können Pfadkomponenten statt eines Zeichenfolgenpräfixes verwendet werden:<sup>[[14]](#references)</sup>
 
 ```python
 base = Path(site_root, "public", "files").resolve()
@@ -63,53 +63,53 @@ if not dest.is_relative_to(base):
     raise ValueError("extraction root escapes its base")
 ```
 
-Für einen sicheren Test lädst du ein gültiges Archiv mit einer Canary-Datei hoch und platzierst Pfad-Traversal-Sequenzen in jedem Feld, das das Extraktionsverzeichnis auswählen kann. Überwache sowohl das vorgesehene Verzeichnis als auch einen entbehrlichen Pfad außerhalb davon. Wenn das Ziel ein importiertes Modul erreichen kann, kann dessen Überschreiben bei einem erneuten Laden der Worker zu code execution führen; ein HTTP 500 oder ein Verbindungsabbruch während dieses Neuladens beweist nicht, dass der Schreibvorgang fehlgeschlagen ist.<sup>[[14]](#references)[[15]](#references)</sup> Siehe auch die umfassendere [Methodik für Datei-Uploads](../pentesting-web/file-upload/).
+Laden Sie für einen sicheren Test ein gültiges Archiv mit einer Canary-Datei hoch und verwenden Sie Traversal-Sequenzen in jedem Feld, das das Extraktionsverzeichnis auswählen kann. Überwachen Sie sowohl das vorgesehene Verzeichnis als auch einen entbehrlichen Pfad außerhalb davon. Wenn das Ziel einen importierten Modulpfad erreichen kann, kann dessen Überschreiben zu Codeausführung führen, sobald Worker neu geladen werden; ein HTTP-500-Fehler oder ein Verbindungsabbruch während dieses Neuladens beweist nicht, dass der Schreibvorgang fehlgeschlagen ist.<sup>[[14]](#references)[[15]](#references)</sup> Siehe auch die umfassendere [Methodik für Datei-Uploads](../pentesting-web/file-upload/).
 
-## Erweiterte Archive-Breakout-Primitiven
+## <span class="translation-source-anchor" id="advanced-archive-breakout-primitives"></span>Erweiterte Primitiven zum Ausbrechen aus Archiven
 
-Betrachte die Extraktion als eine Abfolge von Dateisystemänderungen und nicht als unabhängige Prüfungen von Dateinamen. Ein Eintrag, der beim Parsen sicher ist, kann unsicher werden, nachdem ein früheres Archivelement einen Link erstellt oder ersetzt hat. Dasselbe Problem tritt auf, wenn ein Extraktor ein Verzeichnis als sicher zwischenspeichert und dessen Typ später geändert wird.<sup>[[11]](#references)</sup>
+Betrachten Sie die Extraktion als eine Folge von Dateisystemänderungen und nicht als unabhängige Prüfungen von Dateinamen. Ein beim Einlesen sicherer Eintrag kann unsicher werden, nachdem ein früheres Element einen Link erstellt oder ersetzt hat; dasselbe Problem tritt auf, wenn ein Extraktor ein Verzeichnis als sicher zwischenspeichert und später dessen Typ ändert.<sup>[[11]](#references)</sup>
 
-### Link-Pivots und Eintragskollisionen
+### <span class="translation-source-anchor" id="link-pivots-and-entry-collisions"></span>Link-Pivots und Kollisionen von Einträgen
 
-* **Symlink-Schreibzugriff**: Erstelle `pivot -> /tmp` und extrahiere anschließend ein reguläres Archivelement als `pivot/PWNED.txt`. Wenn der Extraktor dem ersten Eintrag beim Materialisieren des zweiten folgt, wird der Schreibvorgang aus dem Zielverzeichnis herausgeleitet, ohne dass der zweite Name `..` enthält.
-* **Verzeichniscache-/TOCTOU-Kollision**: Erzeuge das Verzeichnis `d/sub/`, ersetze `d/sub` durch einen Symlink auf `/tmp` und erzeuge anschließend `d/sub/PWNED.txt`. Damit werden Extraktoren angegriffen, die das Verzeichnis nur einmal validieren oder zwischenspeichern und es vor dem abschließenden Schreibvorgang nicht erneut prüfen.
-* **Hardlink-Lesezugriff/Überschreiben**: TAR und RAR können Hardlinks enthalten. Ein Hardlink auf eine vorhandene Hostdatei kann deren Inhalt offenlegen, wenn eine spätere Komponente den extrahierten Namen bereitstellt; ein kollidierender regulärer Eintrag kann stattdessen den verlinkten Inode überschreiben. Dies wird durch Regeln für dasselbe Dateisystem und die Berechtigungsregeln des Betriebssystems für Hardlinks eingeschränkt.
-* **Vorhandener oder archivübergreifender Pivot**: Wiederhole den Test mit einem nicht leeren Zielverzeichnis. Ein Archiv kann einen Link platzieren, über den eine spätere Extraktion schreibt, selbst wenn jedes Archiv eine zustandslose Prüfung der Namen im Header besteht.<sup>[[11]](#references)</sup>
+* **Schreibzugriff über Symlink**: Erstellen Sie `pivot -> /tmp` und extrahieren Sie dann ein reguläres Element als `pivot/PWNED.txt`. Folgt der Extraktor beim Schreiben des zweiten Elements dem ersten, wird der Schreibvorgang aus dem Zielverzeichnis herausgeleitet, ohne dass der zweite Name `..` enthält.
+* **Kollision mit Verzeichnis-Cache/TOCTOU**: Geben Sie das Verzeichnis `d/sub/` aus, ersetzen Sie `d/sub` durch einen Symlink auf `/tmp` und geben Sie anschließend `d/sub/PWNED.txt` aus. Damit werden Extraktoren angegriffen, die das Verzeichnis nur einmal validieren oder zwischenspeichern und es vor dem abschließenden Schreibvorgang nicht erneut prüfen.
+* **Lesen/Überschreiben über Hardlink**: TAR und RAR können Hardlinks darstellen. Ein Hardlink auf eine vorhandene Datei des Hosts kann deren Inhalt offenlegen, wenn eine spätere Komponente den extrahierten Namen bereitstellt; ein kollidierender regulärer Eintrag kann stattdessen den verknüpften Inode überschreiben. Dies ist durch die Regeln für dasselbe Dateisystem und die Betriebssystemberechtigungen für Hardlinks eingeschränkt.
+* **Vorhandener oder archivübergreifender Pivot**: Wiederholen Sie den Versuch mit einem nicht leeren Zielverzeichnis. Ein Archiv kann einen Link platzieren, über den eine spätere Extraktion schreibt, selbst wenn jedes Archiv eine zustandslose Prüfung der Dateinamen im Header besteht.<sup>[[11]](#references)</sup>
 
-### Kollisionen durch Dateisystem-Äquivalenz
+### <span class="translation-source-anchor" id="filesystem-equivalence-collisions"></span>Kollisionen aufgrund von Dateisystemäquivalenzen
 
-Vergleiche Namen anhand der Semantik des Dateisystems, in das sie geschrieben werden. Nützliche Differenzfälle sind `LINK` gegenüber `link` auf nicht zwischen Groß- und Kleinschreibung unterscheidenden Dateisystemen, NFC- gegenüber NFD-Unicode-Schreibweisen, kompatibilitätsäquivalente Namen wie `ﬁle` gegenüber `file`, doppelte Archivelemente, die einen Pfad von einem Verzeichnis in einen Symlink ändern, sowie Backslashes, die nur unter Windows als Trennzeichen interpretiert werden. Teste außerdem Namen mit ADS unter NTFS. Dadurch kann der Validator zwei Pfade sehen, während das Dateisystem sie als einen auflöst.<sup>[[5]](#references)[[11]](#references)</sup>
+Vergleichen Sie Namen anhand der Semantik des Dateisystems, in dem sie gespeichert werden. Zu den nützlichen Differenzfällen gehören `LINK` gegenüber `link` auf Dateisystemen ohne Beachtung der Groß-/Kleinschreibung, NFC- gegenüber NFD-Unicode-Schreibweisen, kompatibilitätsäquivalente Namen wie `ﬁle` gegenüber `file`, doppelte Elemente, die einen Pfad von einem Verzeichnis in einen Symlink umwandeln, sowie umgekehrte Schrägstriche, die nur unter Windows als Trennzeichen interpretiert werden. Testen Sie außerdem Namen mit ADS auf NTFS. In diesen Fällen kann der Validator zwei Pfade erkennen, während das Dateisystem nur einen auflöst.<sup>[[5]](#references)[[11]](#references)</sup>
 
-Ein kompaktes Testkorpus sollte daher geordnete Kombinationen aus **Verzeichnis → Symlink → Unterelement**, **Symlink → kollidierende reguläre Datei**, **Hardlink → kollidierende reguläre Datei**, gemischten `/` und `\`, absoluten/verankerten Namen und komprimierten Wrappern wie `.tar.gz` testen. Führe die Tests nur in einer entbehrlichen VM oder einem Container aus und überwache sowohl das Zielverzeichnis als auch den vorgesehenen externen Canary-Pfad.<sup>[[11]](#references)</sup>
+Ein kompakter Testsatz sollte daher geordnete Kombinationen aus **Verzeichnis → Symlink → untergeordnetem Element**, **Symlink → kollidierende reguläre Datei**, **Hardlink → kollidierende reguläre Datei**, gemischten `/` und `\`, absoluten/verankerten Namen und komprimierten Hüllen wie `.tar.gz` testen. Führen Sie ihn nur in einer entbehrlichen VM/einem Container aus und überwachen Sie sowohl das Zielverzeichnis als auch den vorgesehenen Canary-Pfad außerhalb davon.<sup>[[11]](#references)</sup>
 
-ZIP-spezifische strukturelle Mehrdeutigkeiten können dazu führen, dass ein Vorscan und der eigentliche Extraktor unterschiedliche Eintragsnamen oder Verzeichnisbäume erkennen. Siehe [Verwechslung von Local-Header- und Central-Directory-Parsern](../generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/zips-tricks.md#local-header-vs-central-directory-parser-confusion), anstatt nur dem Ergebnis einer einzelnen ZIP-Bibliothek zu vertrauen.
+Strukturelle Mehrdeutigkeiten bei ZIP-Dateien können dazu führen, dass ein Vorabscan und der eigentliche Extraktor unterschiedliche Eintragsnamen oder Verzeichnisbäume erkennen. Siehe [Verwechslung von Local Header und Central Directory beim Parsen](../generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/zips-tricks.md#local-header-vs-central-directory-parser-confusion) anstatt sich auf die Ausgabe nur einer ZIP-Bibliothek zu verlassen.
 
-## Praxisbeispiel – WinRAR ≤ 7.12 (CVE-2025-8088)
+## <span class="translation-source-anchor" id="real-world-example--winrar--712-cve-2025-8088"></span>Praxisbeispiel – WinRAR ≤ 7.12 (CVE-2025-8088)
 
-WinRAR für Windows und seine Windows-Komponenten RAR/UnRAR validierten Dateinamen bei der Extraktion nicht. Die Schwachstelle nutzte NTFS Alternate Data Streams (ADS), um den ausgewählten Extraktionspfad zu umgehen und Dateien an unbeabsichtigte Speicherorte zu schreiben.<sup>[[5]](#references)</sup>
-Ein bösartiges RAR-Archiv mit einem Eintrag wie:
+WinRAR für Windows und seine Windows-Komponenten für RAR/UnRAR validierten Dateinamen während der Extraktion nicht. Die Schwachstelle nutzte alternative NTFS-Datenströme (ADS), um den ausgewählten Extraktionspfad zu umgehen und Dateien an unbeabsichtigte Speicherorte zu schreiben.<sup>[[5]](#references)</sup>
+Ein schädliches RAR-Archiv mit einem Eintrag wie etwa:
 
 ```text
 ..\..\..\Users\victim\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\payload.lnk
 ```
 
-würde **außerhalb** des ausgewählten Ausgabeverzeichnisses und im *Startup*-Ordner des Benutzers landen. ESET beobachtete, dass dort schädliche LNK-Dateien entpackt und bei der Benutzeranmeldung ausgeführt wurden, was Persistenz und einen Weg zu RCE ermöglichte.<sup>[[5]](#references)</sup>
+würde letztlich **außerhalb** des ausgewählten Ausgabeverzeichnisses und innerhalb des *Autostart* -Ordners des Benutzers landen. ESET beobachtete, dass dort schädliche LNK-Dateien entpackt und bei der Benutzeranmeldung ausgeführt wurden, wodurch Persistenz und ein Weg zur RCE geschaffen wurden.<sup>[[5]](#references)</sup>
 
-### Erstellen eines PoC-Archivs (Linux/Mac)
+### <span class="translation-source-anchor" id="crafting-a-poc-archive-linuxmac"></span>Erstellen eines PoC-Archivs (Linux/Mac)
 
-Da CVE-2025-8088 einen Traversal-Pfad in einem ADS-Namen verwendet, sollte das RAR-Archiv mit einem speziell dafür entwickelten Generator erstellt und das Entpacken nur in einer isolierten Testumgebung mit einem verwundbaren WinRAR-Build getestet werden.<sup>[[5]](#references)</sup>
+Da CVE-2025-8088 einen Traversal-Pfad in einem ADS-Namen verwendet, sollte das RAR-Archiv mit einem eigens dafür entwickelten Generator erstellt und das Entpacken anschließend nur in einer isolierten Testumgebung mit einer anfälligen WinRAR-Version getestet werden.<sup>[[5]](#references)</sup>
 
-### Beobachtete Exploitation in freier Wildbahn
+### <span class="translation-source-anchor" id="observed-exploitation-in-the-wild"></span>In freier Wildbahn beobachtete Ausnutzung
 
-ESET berichtete über Spear-Phishing-Kampagnen von RomCom (Storm-0978/UNC2596), bei denen RAR-Archive angehängt wurden, die CVE-2025-8088 ausnutzten, um angepasste Backdoors bereitzustellen und Ransomware-Aktivitäten zu ermöglichen.<sup>[[5]](#references)</sup>
+ESET berichtete über Spear-Phishing-Kampagnen von RomCom (Storm-0978/UNC2596), bei denen RAR-Archive angehängt wurden, die CVE-2025-8088 ausnutzten, um angepasste Backdoors einzuschleusen und Ransomware-Angriffe zu ermöglichen.<sup>[[5]](#references)</sup>
 
-## Neuere Fälle (2024–2026)
+## <span class="translation-source-anchor" id="newer-cases-20242026"></span>Neuere Fälle (2024–2026)
 
-### 7-Zip-ZIP-Symlink-Traversal → RCE (CVE-2025-11001 / ZDI-25-949)
-* **Fehler**: ZIP-Einträge, die **symbolische Links** waren, wurden beim Entpacken dereferenziert. Dadurch konnten Angreifer das Zielverzeichnis verlassen und beliebige Pfade überschreiben. Die Benutzerinteraktion beschränkt sich auf das *Öffnen/Entpacken* des Archivs.<sup>[[1]](#references)</sup>
-* **Betroffen**: 7-Zip-Builds vor **25.00**. Der Fehler bei der Verarbeitung symbolischer Links wurde in **25.00** (Juli 2025) und späteren Versionen behoben.<sup>[[1]](#references)[[10]](#references)</sup>
-* **Auswirkungspfad**: `Start Menu/Programs/Startup` oder von Diensten verwendete Pfade überschreiben → Code wird bei der nächsten Anmeldung oder beim Neustart des Dienstes ausgeführt.
-* **Kurzes Testbeispiel zur Symlink-Verarbeitung (Linux)**:
+### 7-Zip: ZIP-Symlink-Traversal → RCE (CVE-2025-11001 / ZDI-25-949)
+* **Fehler**: ZIP-Einträge, bei denen es sich um **symbolische Links** handelte, wurden beim Entpacken dereferenziert. Dadurch konnten Angreifer das Zielverzeichnis verlassen und beliebige Pfade überschreiben. Als Benutzerinteraktion genügte das *Öffnen/Entpacken* des Archivs.<sup>[[1]](#references)</sup>
+* **Betroffen**: 7-Zip-Versionen vor **25.00**. Der Fehler bei der Verarbeitung symbolischer Links wurde mit Version **25.00** (Juli 2025) und späteren Versionen behoben.<sup>[[1]](#references)[[10]](#references)</sup>
+* **Auswirkung**: Überschreiben von `Start Menu/Programs/Startup` oder von Pfaden, die von Diensten verwendet werden → Code wird bei der nächsten Anmeldung oder beim Neustart des Dienstes ausgeführt.
+* **Einfache Testdatei für die Symlink-Verarbeitung (Linux)**:
   ```bash
   mkdir -p /tmp/archive-slip-test /tmp/archive-slip-outside
   ln -s /tmp/archive-slip-outside /tmp/archive-slip-test/evil
@@ -117,13 +117,13 @@ ESET berichtete über Spear-Phishing-Kampagnen von RomCom (Storm-0978/UNC2596), 
   zip -y exploit.zip evil   # -y preserves symlinks
   7z x exploit.zip -o/tmp/archive-slip-target
   ```
-  Dieses Archiv enthält einen symlink-Eintrag, der außerhalb des Extraktionsverzeichnisses verweist. Verwende ein entbehrliches Ziel und überprüfe, dass der Extractor diesem Verweis nicht folgt. Für einen Write-through-Test ist außerdem ein regulärer Datei-Eintrag unterhalb des symlink erforderlich.
+  Dieses Archiv enthält einen Symlink-Eintrag, der auf einen Pfad außerhalb des Entpackverzeichnisses verweist. Verwenden Sie ein entbehrliches Zielverzeichnis und prüfen Sie, dass das Entpackprogramm dem Link nicht folgt. Für einen Test, bei dem tatsächlich geschrieben wird, ist außerdem ein regulärer Dateieintrag unterhalb des Symlinks erforderlich.
 
-### Go mholt/archiver `Unarchive()`-symlink-Kollision (CVE-2025-3445)
-* **Fehler**: `archiver.Unarchive()` kann einen ZIP-symlink extrahieren und ihn anschließend dereferenzieren, wenn ein späteres reguläres Mitglied denselben Namen hat. Dadurch wird aus einem scheinbar innerhalb des Zielverzeichnisses stattfindenden Schreibvorgang ein Schreibvorgang außerhalb davon.<sup>[[2]](#references)</sup>
+### <span class="translation-source-anchor" id="go-mholtarchiver-unarchive-symlink-collision-cve-2025-3445"></span>Go mholt/archiver: Symlink-Namenskollision bei `Unarchive()` (CVE-2025-3445)
+* **Fehler**: `archiver.Unarchive()` kann einen ZIP-Symlink entpacken und anschließend dereferenzieren, wenn ein späterer regulärer Eintrag denselben Namen hat. Dadurch wird aus einem scheinbar innerhalb des Zielverzeichnisses liegenden Schreibvorgang ein Schreibvorgang außerhalb davon.<sup>[[2]](#references)</sup>
 * **Betroffen**: `github.com/mholt/archiver` ≤ 3.5.1 (das Projekt ist inzwischen veraltet).<sup>[[2]](#references)</sup>
-* **Behebung**: Wechsle zu `mholt/archives` ≥ 0.1.0 oder weise Links zurück und löse jedes Ziel unmittelbar vor dem Öffnen erneut auf.<sup>[[2]](#references)</sup>
-* **Minimaler Kollisionsgenerator** (rufe anschließend `archiver.Unarchive("exploit.zip", "/tmp/safe")` auf):<sup>[[2]](#references)</sup>
+* **Abhilfe**: Wechseln Sie zu `mholt/archives` ≥ 0.1.0 oder weisen Sie Links zurück und lösen Sie jedes Ziel unmittelbar vor dem Öffnen erneut auf.<sup>[[2]](#references)</sup>
+* **Minimaler Generator für die Kollision** (anschließend `archiver.Unarchive("exploit.zip", "/tmp/safe")` aufrufen):<sup>[[2]](#references)</sup>
   ```python
   import zipfile
 
@@ -135,15 +135,15 @@ ESET berichtete über Spear-Phishing-Kampagnen von RomCom (Storm-0978/UNC2596), 
       z.writestr("./x", b"owned\n")
   ```
 
-### Umgehung der CPython-TAR-Extraktionsfilter (CVE-2026-11940)
+### <span class="translation-source-anchor" id="cpython-filtered-tar-extraction-bypass-cve-2026-11940"></span>Umgehung des gefilterten TAR-Entpackens in CPython (CVE-2026-11940)
 
-Auch `tarfile.extractall(filter="data")` und `filter="tar"` waren anfällig für Bypässe durch die Reihenfolge von Links. In diesem Fall verwies ein hardlink auf einen Symlink, der in einem tiefer liegenden Pfad archiviert war. Beim Fallback-Extrahieren wurde der relative Symlink am tiefer liegenden Speicherort validiert, aber am höher liegenden Speicherort des hardlinks neu erstellt, wo dasselbe relative Ziel aus dem Extraktionsverzeichnis herausführte. Ein sinnvoller allgemeiner Test: Dafür sorgen, dass sich Validierung und Materialisierung hinsichtlich des Basisverzeichnisses oder des endgültigen Member-Typs unterscheiden.<sup>[[12]](#references)</sup>
+Auch bei `tarfile.extractall(filter="data")` und `filter="tar"` gab es Umgehungsmöglichkeiten über die Reihenfolge von Links. In diesem Fall verwies ein Hardlink auf einen Symlink, der unter einem tiefer liegenden Pfad im Archiv abgelegt war. Beim Ausweichverfahren zum Entpacken wurde der relative Symlink am tiefer liegenden Ort geprüft, aber am höher gelegenen Ort des Hardlinks neu erstellt, wo dasselbe relative Ziel außerhalb des zulässigen Bereichs lag. Dies ist ein nützlicher allgemeiner Test: Sorgen Sie dafür, dass sich Validierung und tatsächliche Erstellung hinsichtlich des Basisverzeichnisses oder des endgültigen Eintragstyps unterscheiden.<sup>[[12]](#references)</sup>
 
-### Umgehung des hardlink-Zielpfads im Node-`tar`-Paket über eine Symlink-Kette (GHSA-83g3-92jg-28cx)
+### <span class="translation-source-anchor" id="node-tar-hardlink-target-escape-through-a-symlink-chain-ghsa-83g3-92jg-28cx"></span>Node `tar`: Entkommen des Hardlink-Ziels über eine Symlink-Kette (GHSA-83g3-92jg-28cx)
 
-Das Node.js-`tar`-Paket akzeptierte mit `tar.extract()` einen hardlink, dessen Ziel lexikalisch innerhalb des Extraktionsverzeichnisses zu liegen schien, aber über zwei zuvor angelegte Symlinks nach außen führte. Der Angriff funktioniert mit den Standardoptionen für das Extrahieren: Prüfungen des Zielverzeichnisses deckten den In-Root-Namen des hardlinks ab, während das hardlink-Ziel an das Dateisystem übergeben wurde, ohne die vollständige Kette auf Begrenzung innerhalb des Extraktionsverzeichnisses zu prüfen. `tar` ≤ 7.5.7 ist betroffen; 7.5.8 behebt das Problem.<sup>[[13]](#references)</sup>
+Das Node.js-Paket `tar` akzeptierte mit `tar.extract()` einen Hardlink, dessen Ziel auf lexikalischer Ebene innerhalb des Entpackverzeichnisses zu liegen schien, über zwei zuvor angelegte Symlinks jedoch außerhalb davon aufgelöst wurde. Der Angriff funktioniert mit den standardmäßigen Entpackoptionen: Die Prüfungen des Zielverzeichnis-Elternelements erfassten den innerhalb des Entpackverzeichnisses liegenden Namen des Hardlinks, während das Ziel des Hardlinks an das Dateisystem übergeben wurde, ohne die gesamte Kette aufzulösen und ihre Lage innerhalb des Entpackverzeichnisses zu prüfen. Betroffen sind Versionen von `tar` ≤ 7.5.7; Version 7.5.8 behebt das Problem.<sup>[[13]](#references)</sup>
 
-Entscheidend für die Test-Fixture ist die **Reihenfolge der Beziehung** zwischen den Membern, nicht deren konkrete Namen:<sup>[[13]](#references)</sup>
+Das wichtige Test-Fixture ist die **geordnete Beziehung** zwischen den Einträgen, nicht diese wörtlichen Namen:<sup>[[13]](#references)</sup>
 
 ```text
 a/b/c/up     -> ../..                          (symlink)
@@ -151,11 +151,11 @@ a/b/escape   -> c/up/../..                     (symlink)
 exfil        => a/b/escape/<path-from-parent>  (hardlink)
 ```
 
-Wenn die Extraktion erfolgreich ist, bleibt `exfil` sichtbar im Ausgabebaum, teilt sich aber einen Inode mit der ausgewählten Datei außerhalb des Baums. Wenn man `exfil` liest, wird diese Datei geleakt; wenn man hineinschreibt, wird das Original geändert. Dieser Bypass zeigt, warum es nicht ausreicht, nur den endgültigen Pfad zu prüfen, absolute Präfixe zu entfernen oder `..` im hardlink-Header zu blockieren: Link-Ziele müssen validiert werden, nachdem der gesamte zuvor extrahierte Dateisystemzustand berücksichtigt wurde.<sup>[[13]](#references)</sup>
+Wenn die Extraktion erfolgreich ist, bleibt `exfil` sichtbar innerhalb des Ausgabebaums, teilt sich jedoch eine Inode mit der ausgewählten externen Datei. Durch Lesen wird diese Datei offengelegt, durch Schreiben wird das Original geändert. Diese Umgehung veranschaulicht, warum es nicht ausreicht, nur den endgültigen Pfadnamen zu prüfen, absolute Präfixe zu entfernen oder `..` im Hardlink-Header zu blockieren: Linkziele müssen validiert werden, nachdem alle zuvor extrahierten Dateisystemzustände berücksichtigt wurden.<sup>[[13]](#references)</sup>
 
-## Erkennungstipps
+## <span class="translation-source-anchor" id="detection-tips"></span>Tipps zur Erkennung
 
-* **Statische Prüfung** – Liste sowohl die Namen der Einträge als auch die Link-Ziele auf. Achte auf `../`, `..\\`, absolute/verankerte Pfade, symlinks, hardlinks, Spezialdateien, doppelte Namen, Typänderungen sowie Kollisionen durch gleichwertige Schreibweisen mit anderer Groß-/Kleinschreibung oder Unicode-Darstellung. Behalte bei der Prüfung die Reihenfolge der Einträge bei, da der Exploit von früheren Einträgen abhängen kann.<sup>[[11]](#references)</sup>
+* **Statische Prüfung** – Beide Eintragsnamen und Linkziele auflisten. Auf `../`, `..\\`, absolute/verankerte Pfade, symbolische Links, Hardlinks, Spezialdateien, doppelte Namen, Typänderungen und Kollisionen durch gleichwertige Groß-/Kleinschreibung oder Unicode achten. Bei der Prüfung die Reihenfolge der Einträge beibehalten, da der Exploit von früheren Einträgen abhängen kann.<sup>[[11]](#references)</sup>
 
   ```bash
   bsdtar -tvf suspect.tar       # ordered TAR members, types and link targets
@@ -163,24 +163,24 @@ Wenn die Extraktion erfolgreich ist, bleibt `exfil` sichtbar im Ausgabebaum, tei
   zipinfo -v suspect.zip        # ZIP central-directory metadata and offsets
   ```
 
-* **Kanonisierung** – Stelle sicher, dass das aufgelöste Elternverzeichnis plus endgültiger Basisname unterhalb des aufgelösten Ziels bleibt (vergleiche Pfadkomponenten, nicht ein rohes String-Präfix). Prüfe nach jedem vorherigen Archiveintrag erneut; eine einmalige Prüfung mit `realpath(join(dest, name))` ist anfällig für den Austausch von Links und kann bei einem noch nicht erstellten Blatt fehlschlagen.<sup>[[3]](#references)[[11]](#references)</sup>
-* **Sandbox-Extraktion** – Entpacke in ein neues, entbehrliches Verzeichnis und verwende einen Extractor mit Pfad-/Symlink-Prüfungen (zum Beispiel die standardmäßigen sicheren Prüfungen von bsdtar oder 7-Zip ≥ 25.00). Prüfe anschließend, dass der resultierende Verzeichnisbaum keine nach außen verweisenden Links enthält. Die Isolation muss verhindern, dass ein bereits ausgelöster Ausbruch Host-Pfade erreicht.<sup>[[1]](#references)[[9]](#references)</sup>
-* **Nachgelagerte Lesezugriffe sind relevant** – Ein verbleibender Symlink oder Hardlink kann zum Primitive für beliebige Dateizugriffe werden, wenn ein Previewer, CDN, Dateibrowser oder eine Package-Pipeline den entpackten Namen später öffnet oder bereitstellt – selbst wenn beim Entpacken selbst keine Datei außerhalb des Ziels erstellt wurde.<sup>[[11]](#references)</sup>
-* **Endpoint-Überwachung** – Alarmiere, wenn kurz nachdem ein Archiv mit WinRAR/7-Zip/etc. geöffnet wurde, neue ausführbare Dateien in `Startup`-/`Run`-/`cron`-Verzeichnisse geschrieben werden.
+* **Kanonisierung** – Sicherstellen, dass das aufgelöste übergeordnete Verzeichnis samt endgültigem Basisnamen innerhalb des aufgelösten Zielverzeichnisses bleibt (Pfadkomponenten vergleichen, nicht ein rohes Zeichenfolgenpräfix). Nach jedem vorhergehenden Eintrag erneut prüfen; eine einmalige Prüfung mit `realpath(join(dest, name))` ist anfällig für den Austausch von Links und kann bei einem noch nicht erstellten Blatt fehlschlagen.<sup>[[3]](#references)[[11]](#references)</sup>
+* **Extraktion in einer Sandbox** – In ein neues, entbehrliches Verzeichnis entpacken und dafür ein Extraktionsprogramm mit Pfad-/Symlink-Prüfungen verwenden (zum Beispiel die standardmäßigen Sicherheitsprüfungen von bsdtar oder 7-Zip ≥ 25.00); anschließend überprüfen, dass der resultierende Verzeichnisbaum keine nach außen führenden Links enthält. Die Isolation muss verhindern, dass ein bereits ausgelöster Ausbruch Hostpfade erreicht.<sup>[[1]](#references)[[9]](#references)</sup>
+* **Nachgelagerte Lesezugriffe sind wichtig** – Ein verbliebener Symlink oder Hardlink kann zum Lesen beliebiger Dateien missbraucht werden, wenn später eine Vorschau, ein CDN, ein Dateibrowser oder eine Paket-Pipeline den extrahierten Namen öffnet oder bereitstellt – selbst wenn die Extraktion selbst keine externe Datei erstellt hat.<sup>[[11]](#references)</sup>
+* **Überwachung von Endpunkten** – Warnen, wenn kurz nachdem ein Archiv mit WinRAR/7-Zip usw. geöffnet wurde, neue ausführbare Dateien in Speicherorten wie `Startup`/`Run`/`cron` geschrieben werden.
 
-## Mitigation & Härtung
+## <span class="translation-source-anchor" id="mitigation--hardening"></span>Risikominderung und Absicherung
 
-1. **Extractor aktualisieren** – WinRAR 7.13+, 7-Zip 25.00+ und Node `tar` 7.5.8+ enthalten Fixes für die genannten Probleme mit Pfaden, Symlinks und Link-Zielen.<sup>[[1]](#references)[[5]](#references)[[13]](#references)</sup>
-2. Entpacke Archive, wenn möglich, mit „**Pfade nicht entpacken**“ / „**Pfade ignorieren**“. Lehne bei nicht vertrauenswürdigen Eingaben symbolische Links, Hardlinks, Geräte und FIFOs ab, sofern die Anwendung sie nicht ausdrücklich benötigt.<sup>[[9]](#references)[[11]](#references)</sup>
-3. Entpacke in ein **neues, leeres Verzeichnis**. Führe nicht vertrauenswürdige Archiveinträge nicht mit einem Verzeichnisbaum zusammen, der Pfade enthält, die ein Angreifer ersetzen kann, und verwende kein Verzeichnis erneut, das durch ein früheres Archiv vorbereitet wurde.<sup>[[11]](#references)</sup>
-4. Unter Unix: Entziehe Berechtigungen und isoliere das Ziel in einem **chroot/Mount-Namespace**; unter Windows: Verwende **AppContainer** oder eine Sandbox. Ein Scan nach dem Entpacken reicht nicht aus, da ein Schreibzugriff nach außen bereits vor dem Scan erfolgt.<sup>[[11]](#references)</sup>
-5. Verwende in benutzerdefiniertem Code die Trennzeichen-, Groß-/Kleinschreibungs- und Unicode-Regeln des Zielbetriebssystems und validiere sowohl den Archiveintrag als auch das Link-Ziel. Löse das Ziel auf und öffne es, ohne Links zu folgen; trenne eine Prüfung auf Pfadbeschränkung nicht von einem späteren Erstellen/Ersetzen. Der Validator muss dieselbe Basis und dieselbe Link-Emulationssemantik wie der Schreibpfad verwenden.<sup>[[11]](#references)[[12]](#references)</sup>
+1. **Extraktionsprogramm aktualisieren** – WinRAR 7.13+, 7-Zip 25.00+ und Node `tar` 7.5.8+ enthalten Korrekturen für die genannten Probleme mit Pfaden, Symlinks und Linkzielen.<sup>[[1]](#references)[[5]](#references)[[13]](#references)</sup>
+2. Archive nach Möglichkeit mit „**Pfade nicht extrahieren**“ / „**Pfade ignorieren**“ entpacken. Bei nicht vertrauenswürdigen Eingaben symbolische Links, Hardlinks, Geräte und FIFOs zurückweisen, sofern die Anwendung sie nicht ausdrücklich benötigt.<sup>[[9]](#references)[[11]](#references)</sup>
+3. In ein **neues, leeres Verzeichnis** extrahieren. Nicht vertrauenswürdige Einträge nicht mit einem Verzeichnisbaum zusammenführen, der Pfade enthält, die ein Angreifer ersetzen kann, und kein Verzeichnis wiederverwenden, das ein früheres Archiv angelegt hat.<sup>[[11]](#references)</sup>
+4. Unter Unix Berechtigungen reduzieren und das Ziel in einem **chroot-/Mount-Namespace** isolieren; unter Windows **AppContainer** oder eine Sandbox verwenden. Ein Scan nach der Extraktion allein reicht nicht aus, da ein Schreibzugriff nach außen erfolgt, bevor der Scan beginnt.<sup>[[11]](#references)</sup>
+5. In benutzerdefiniertem Code die Trennzeichen-, Groß-/Kleinschreibungs- und Unicode-Regeln des Zielbetriebssystems anwenden und sowohl den Eintrag als auch das Linkziel validieren. Das Ziel auflösen und öffnen, ohne Links zu verfolgen; eine Prüfung auf Pfadbegrenzung nicht von einem späteren Erstellungs-/Ersetzungsvorgang trennen. Der Validator muss dieselbe Basis und dieselbe Link-Emulationssemantik wie der Schreibpfad verwenden.<sup>[[11]](#references)[[12]](#references)</sup>
 
-## Weitere betroffene / historische Fälle
+## <span class="translation-source-anchor" id="additional-affected--historical-cases"></span>Weitere betroffene Fälle / historische Fälle
 
-* 2018 – Umfangreiche *Zip-Slip*-Warnung von Snyk, die zahlreiche Java-/Go-/JS-Bibliotheken betrifft.<sup>[[6]](#references)</sup>
-* 2025 – HashiCorp `go-slug` (CVE-2025-0377): TAR-Extraktions-Traversal in Slugs (behoben in v0.16.3).<sup>[[7]](#references)</sup>
-* Jede benutzerdefinierte Extraktionslogik, die Header-Strings validiert, aber nicht Link-Ziele und den endgültigen Dateisystempfad, der für jeden Schreibzugriff verwendet wird.<sup>[[11]](#references)[[12]](#references)</sup>
+* 2018 – Umfangreiche *Zip-Slip* -Warnung von Snyk, die zahlreiche Java-/Go-/JS-Bibliotheken betraf.<sup>[[6]](#references)</sup>
+* 2025 – TAR-Extraktionstraversal in Slugs bei HashiCorp `go-slug` (CVE-2025-0377; behoben in v0.16.3).<sup>[[7]](#references)</sup>
+* Jede benutzerdefinierte Extraktionslogik, die Headerzeichenfolgen validiert, aber nicht die Linkziele und den endgültigen Dateisystempfad, der für jeden Schreibvorgang verwendet wird.<sup>[[11]](#references)[[12]](#references)</sup>
 
 
 
@@ -188,19 +188,19 @@ Wenn die Extraktion erfolgreich ist, bleibt `exfil` sichtbar im Ausgabebaum, tei
 
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
-- [1] [Trend Micro ZDI-25-949 – 7-Zip-Symlink-Traversal in ZIP-Archiven (CVE-2025-11001)](https://www.zerodayinitiative.com/advisories/ZDI-25-949/)
-- [2] [JFrog Research – Zip-Slip in mholt/archiver (CVE-2025-3445)](https://research.jfrog.com/vulnerabilities/archiver-zip-slip/)
+- [1] [Trend Micro ZDI-25-949 – 7-Zip-Symlink-ZIP-Traversal (CVE-2025-11001)](https://www.zerodayinitiative.com/advisories/ZDI-25-949/)
+- [2] [JFrog Research – Zip Slip in mholt/archiver (CVE-2025-3445)](https://research.jfrog.com/vulnerabilities/archiver-zip-slip/)
 - [3] [Meziantou – Zip Slip in .NET verhindern](https://www.meziantou.net/prevent-zip-slip-in-dotnet.htm)
-- [4] [0xdf – HTB Bruno: ZipSlip → DLL-Hijack-Kette](https://0xdf.gitlab.io/2026/02/24/htb-bruno.html)
-- [5] [ESET Research – Aktualisiere jetzt die WinRAR-Tools: RomCom und andere nutzen Zero-Day-Schwachstelle aus (CVE-2025-8088)](https://www.welivesecurity.com/en/eset-research/update-winrar-tools-now-romcom-and-others-exploiting-zero-day-vulnerability/)
-- [6] [Snyk – Öffentliche Offenlegung einer kritischen Schwachstelle zum beliebigen Überschreiben von Dateien: Zip Slip](https://snyk.io/blog/zip-slip-vulnerability/)
-- [7] [HashiCorp – HCSEC-2025-01: go-slug anfällig für Zip-Slip-Angriff (CVE-2025-0377)](https://discuss.hashicorp.com/t/hcsec-2025-01-hashicorp-go-slug-vulnerable-to-zip-slip-attack/72719)
+- [4] [0xdf – HTB Bruno: ZipSlip-zu-DLL-Hijacking-Kette](https://0xdf.gitlab.io/2026/02/24/htb-bruno.html)
+- [5] [ESET Research – WinRAR-Tools jetzt aktualisieren: RomCom und andere nutzen Zero-Day-Schwachstelle aus (CVE-2025-8088)](https://www.welivesecurity.com/en/eset-research/update-winrar-tools-now-romcom-and-others-exploiting-zero-day-vulnerability/)
+- [6] [Snyk – Öffentliche Bekanntgabe einer kritischen Schwachstelle zum beliebigen Überschreiben von Dateien: Zip Slip](https://snyk.io/blog/zip-slip-vulnerability/)
+- [7] [HashiCorp – HCSEC-2025-01: go-slug ist anfällig für Zip-Slip-Angriffe (CVE-2025-0377)](https://discuss.hashicorp.com/t/hcsec-2025-01-hashicorp-go-slug-vulnerable-to-zip-slip-attack/72719)
 - [8] [Microsoft Learn – Path.Combine-Methode](https://learn.microsoft.com/en-us/dotnet/api/system.io.path.combine?view=net-7.0)
-- [9] [libarchive – Sichere Extraktionsoptionen von bsdtar](https://github.com/libarchive/libarchive/blob/master/tar/bsdtar.c)
+- [9] [libarchive – Sichere Extraktionsoptionen für bsdtar](https://github.com/libarchive/libarchive/blob/master/tar/bsdtar.c)
 - [10] [NHS England Digital – Proof-of-Concept-Exploit für CVE-2025-11001 in 7-Zip gemeldet](https://digital.nhs.uk/cyber-alerts/2025/cc-4719)
-- [11] [Joshua Rogers – Hacking-Spaß mit Zip-Slips, Tar-Slips, Symlinks, Hardlinks, Kollisionen und mehr](https://joshua.hu/tarslip-zipslip-symlink-hardlink-generator)
-- [12] [Python Security Announce – Umgehung des tarfile-Extraktionsfilters (CVE-2026-11940)](https://mail.python.org/archives/list/security-announce@python.org/thread/LD6QIISNQFQYOIEPJNEUIPV7S3V76FZH/)
-- [13] [GitHub Security Advisory – Entkommen aus dem Hardlink-Ziel von node-tar über eine Symlink-Kette](https://github.com/isaacs/node-tar/security/advisories/GHSA-83g3-92jg-28cx)
-- [14] [Rhino Security Labs CVE PoC – Vom Benutzer kontrolliertes SCORM-Extraktionsverzeichnis](https://raw.githubusercontent.com/RhinoSecurityLabs/CVEs/master/CVE-2026-39405/README.md)
-- [15] [Rhino Security Labs – Mehrere Schwachstellen in Frappe LMS führen zu Remote Code Execution](https://rhinosecuritylabs.com/research/multiple-vulnerabilities-in-frappe-lms-leading-to-remote-code-execution/)
+- [11] [Joshua Rogers – Spaß beim Hacken mit Zip-Slips, Tar-Slips, Symlinks, Hardlinks, Kollisionen und mehr](https://joshua.hu/tarslip-zipslip-symlink-hardlink-generator)
+- [12] [Python Security Announce – Umgehung des Tarfile-Extraktionsfilters (CVE-2026-11940)](https://mail.python.org/archives/list/security-announce@python.org/thread/LD6QIISNQFQYOIEPJNEUIPV7S3V76FZH/)
+- [13] [GitHub Security Advisory – Umgehung des Zielpfads von Hardlinks in node-tar über eine Symlink-Kette](https://github.com/isaacs/node-tar/security/advisories/GHSA-83g3-92jg-28cx)
+- [14] [Rhino Security Labs CVE PoC – Vom Benutzer kontrolliertes SCORM-Extraktionsstammverzeichnis](https://raw.githubusercontent.com/RhinoSecurityLabs/CVEs/master/CVE-2026-39405/README.md)
+- [15] [Rhino Security Labs – Mehrere Schwachstellen in Frappe LMS ermöglichen die Ausführung von Remotecode](https://rhinosecuritylabs.com/research/multiple-vulnerabilities-in-frappe-lms-leading-to-remote-code-execution/)
 {{#include ../banners/hacktricks-training.md}}

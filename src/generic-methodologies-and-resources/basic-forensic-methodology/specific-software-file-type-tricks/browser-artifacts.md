@@ -1,57 +1,57 @@
-# Browser-Artefakte
+# <span class="translation-source-anchor" id="browser-artifacts"></span>Browser-Artefakte
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Browser-Artefakte <a href="#id-3def" id="id-3def"></a>
+## <span class="translation-source-anchor" id="browsers-artifacts"></span>Browser-Artefakte <a href="#id-3def" id="id-3def"></a>
 
-Browser-Artefakte umfassen verschiedene Arten von Daten, die von Webbrowsern gespeichert werden, etwa den Navigationsverlauf, Lesezeichen und Cache-Daten. Diese Artefakte werden in bestimmten Ordnern innerhalb des Betriebssystems gespeichert. Speicherort und Name unterscheiden sich je nach Browser, die gespeicherten Datentypen sind jedoch im Allgemeinen ähnlich.
+Browser-Artefakte umfassen verschiedene Arten von Daten, die von Webbrowsern gespeichert werden, beispielsweise den Browserverlauf, Lesezeichen und Cache-Daten. Diese Artefakte befinden sich in bestimmten Ordnern innerhalb des Betriebssystems. Speicherort und Bezeichnung unterscheiden sich je nach Browser, doch im Allgemeinen werden ähnliche Datentypen gespeichert.
 
-Hier eine Zusammenfassung der häufigsten Browser-Artefakte:
+Hier eine Übersicht der häufigsten Browser-Artefakte:
 
-- **Navigationsverlauf**: Zeichnet auf, welche Websites ein Benutzer besucht hat, und hilft dabei, Besuche auf schädlichen Websites zu identifizieren.
-- **Autovervollständigungsdaten**: Vorschläge auf Grundlage häufiger Suchanfragen, die in Verbindung mit dem Navigationsverlauf zusätzliche Einblicke bieten.
+- **Browserverlauf**: Zeichnet die Besuche von Websites durch den Benutzer auf und hilft dabei, Besuche auf schädlichen Websites zu erkennen.
+- **Autovervollständigungsdaten**: Vorschläge auf Grundlage häufiger Suchanfragen, die in Verbindung mit dem Browserverlauf zusätzliche Einblicke ermöglichen.
 - **Lesezeichen**: Vom Benutzer gespeicherte Websites für den schnellen Zugriff.
-- **Erweiterungen und Add-ons**: Vom Benutzer installierte Browser-Erweiterungen oder Add-ons.
-- **Cache**: Speichert Webinhalte (z. B. Bilder und JavaScript-Dateien), um das Laden von Websites zu beschleunigen, und ist für forensische Analysen wertvoll.
-- **Anmeldedaten**: Gespeicherte Anmeldeinformationen.
-- **Favicons**: Mit Websites verknüpfte Symbole, die in Tabs und Lesezeichen angezeigt werden und zusätzliche Informationen zu Website-Besuchen liefern können.
+- **Erweiterungen und Add-ons**: Vom Benutzer installierte Browsererweiterungen oder Add-ons.
+- **Cache**: Speichert Webinhalte (z. B. Bilder und JavaScript-Dateien), um die Ladezeiten von Websites zu verkürzen, und ist für forensische Analysen von großem Wert.
+- **Anmeldedaten**: Gespeicherte Zugangsdaten.
+- **Favicons**: Mit Websites verknüpfte Symbole, die in Tabs und Lesezeichen angezeigt werden und zusätzliche Informationen zu Websitebesuchen liefern können.
 - **Browsersitzungen**: Daten zu geöffneten Browsersitzungen.
-- **Downloads**: Aufzeichnungen der über den Browser heruntergeladenen Dateien.
-- **Formulardaten**: In Webformulare eingegebene Informationen, die für künftige Autovervollständigungsvorschläge gespeichert werden.
+- **Downloads**: Aufzeichnungen über Dateien, die über den Browser heruntergeladen wurden.
+- **Formulardaten**: In Webformulare eingegebene Informationen, die für künftige Vorschläge zum automatischen Ausfüllen gespeichert werden.
 - **Miniaturansichten**: Vorschaubilder von Websites.
-- **Custom Dictionary.txt**: Vom Benutzer zum Browser-Wörterbuch hinzugefügte Wörter.
+- **Custom Dictionary.txt**: Wörter, die der Benutzer zum Wörterbuch des Browsers hinzugefügt hat.
 
 ## Firefox
 
 Firefox organisiert Benutzerdaten in Profilen, die je nach Betriebssystem an bestimmten Speicherorten abgelegt werden:<sup>[[1]](#references)</sup>
 
 - **Linux**: `~/.mozilla/firefox/`
-- **MacOS**: `/Users/$USER/Library/Application Support/Firefox/Profiles/`
+- **macOS**: `/Users/$USER/Library/Application Support/Firefox/Profiles/`
 - **Windows**: `%userprofile%\AppData\Roaming\Mozilla\Firefox\Profiles\`
 
-Eine Datei namens `profiles.ini` in diesen Verzeichnissen listet die Benutzerprofile auf. Die Daten jedes Profils werden in einem Ordner gespeichert, dessen Name in der Variable `Path` in `profiles.ini` angegeben ist. Dieser Ordner befindet sich im selben Verzeichnis wie `profiles.ini`. Fehlt der Ordner eines Profils, wurde es möglicherweise gelöscht.
+Eine Datei namens `profiles.ini` in diesen Verzeichnissen führt die Benutzerprofile auf. Die Daten jedes Profils werden in einem Ordner gespeichert, dessen Name in der Variablen `Path` innerhalb von `profiles.ini` angegeben ist. Die Datei befindet sich im selben Verzeichnis wie `profiles.ini`. Fehlt der Ordner eines Profils, wurde er möglicherweise gelöscht.
 
-In jedem Profilordner finden sich mehrere wichtige Dateien:<sup>[[1]](#references)</sup>
+In jedem Profilordner finden Sie mehrere wichtige Dateien:<sup>[[1]](#references)</sup>
 
-- **places.sqlite**: Speichert Verlauf, Lesezeichen und Downloads. Tools wie [BrowsingHistoryView](https://www.nirsoft.net/utils/browsing_history_view.html) können unter Windows auf die Verlaufsdaten zugreifen.
-  - Verwenden Sie spezifische SQL-Abfragen, um Verlaufs- und Downloadinformationen zu extrahieren.
-- **bookmarkbackups**: Enthält Sicherungskopien der Lesezeichen.
-- **formhistory.sqlite**: Speichert Webformulardaten.
+- **places.sqlite**: Speichert Browserverlauf, Lesezeichen und Downloads. Unter Windows können Tools wie [BrowsingHistoryView](https://www.nirsoft.net/utils/browsing_history_view.html) auf die Verlaufsdaten zugreifen.
+  - Verwenden Sie gezielte SQL-Abfragen, um Informationen zum Verlauf und zu Downloads auszulesen.
+- **bookmarkbackups**: Enthält Sicherungen von Lesezeichen.
+- **formhistory.sqlite**: Speichert Daten aus Webformularen.
 - **handlers.json**: Verwaltet Protokoll-Handler.
-- **persdict.dat**: Benutzerdefinierte Wörterbuchwörter.
+- **persdict.dat**: Benutzerdefinierte Wörterbucheinträge.
 - **addons.json** und **extensions.sqlite**: Informationen zu installierten Add-ons und Erweiterungen.
-- **cookies.sqlite**: Speichert Cookies. Unter Windows kann die Datei mit [MZCookiesView](https://www.nirsoft.net/utils/mzcv.html) untersucht werden.
-- **cache2/entries** oder **startupCache**: Cache-Daten, auf die mit Tools wie [MozillaCacheView](https://www.nirsoft.net/utils/mozilla_cache_viewer.html) zugegriffen werden kann.
+- **cookies.sqlite**: Speicherung von Cookies; zur Untersuchung unter Windows steht [MZCookiesView](https://www.nirsoft.net/utils/mzcv.html) zur Verfügung.
+- **cache2/entries** oder **startupCache**: Cache-Daten, die mit Tools wie [MozillaCacheView](https://www.nirsoft.net/utils/mozilla_cache_viewer.html) zugänglich sind.
 - **favicons.sqlite**: Speichert Favicons.
-- **prefs.js**: Benutzereinstellungen und -präferenzen.
-- **downloads.sqlite**: Ältere Download-Datenbank, deren Funktion inzwischen in places.sqlite integriert ist.
-- **thumbnails**: Miniaturansichten von Websites.
+- **prefs.js**: Benutzereinstellungen und Voreinstellungen.
+- **downloads.sqlite**: Ältere Download-Datenbank, inzwischen in places.sqlite integriert.
+- **thumbnails**: Website-Miniaturansichten.
 - **logins.json**: Verschlüsselte Anmeldeinformationen.
-- **key4.db** oder **key3.db**: Speichert Verschlüsselungsschlüssel zum Schutz sensibler Informationen.
+- **key4.db** oder **key3.db**: Speichert Verschlüsselungsschlüssel zum Schutz vertraulicher Informationen.
 
-Außerdem lässt sich prüfen, ob die Safe-Browsing-Funktionen aktiviert oder deaktiviert sind, indem in `prefs.js` nach Einträgen mit `browser.safebrowsing` gesucht wird.<sup>[[2]](#references)</sup>
+Außerdem können Sie die Anti-Phishing-Einstellungen des Browsers überprüfen, indem Sie in `prefs.js` nach Einträgen zu `browser.safebrowsing` suchen. Diese zeigen an, ob die Funktionen für sicheres Surfen aktiviert oder deaktiviert sind.<sup>[[2]](#references)</sup>
 
-Um gespeicherte Anmeldedaten aus einem zugänglichen Profil zu entschlüsseln, muss das konfigurierte [Firefox Primary Password](https://support.mozilla.org/en-US/kb/use-primary-password-protect-stored-logins) angegeben oder separat wiederhergestellt werden; das Profil selbst gibt dieses Passwort nicht preis. Bestätigen Sie, dass sich mit den wiederhergestellten Anmeldedaten beim zugehörigen Webkonto anmelden lässt. Für Root-Zugriff unter Unix ist ein separater Nachweis erforderlich, dass die Anmeldedaten auch von der Unix-Authentifizierung für Root akzeptiert werden. Gespeicherte Anmeldedaten können Sie mit [firefox_decrypt](https://github.com/unode/firefox_decrypt) überprüfen. Das folgende Beispiel testet mögliche Primary Passwords aus einer Passwortdatei:
+Um gespeicherte Anmeldedaten aus einem zugänglichen Profil zu entschlüsseln, muss das [Firefox-Hauptpasswort](https://support.mozilla.org/en-US/kb/use-primary-password-protect-stored-logins), sofern eingerichtet, angegeben oder separat wiederhergestellt werden; das Profil gibt dieses Passwort nicht preis. Vergewissern Sie sich, dass sich mit den wiederhergestellten Anmeldedaten beim zugehörigen Webkonto anmelden lässt. Für den Root-Zugriff unter Unix muss separat nachgewiesen werden, dass die Zugangsdaten auch für die Unix-Authentifizierung als Root akzeptiert werden. Gespeicherte Anmeldedaten können Sie mit [firefox_decrypt](https://github.com/unode/firefox_decrypt) überprüfen. Das folgende Beispiel testet mögliche Hauptpasswörter aus einer Passwortdatei:
 
 ```bash:brute.sh
 #!/bin/bash
@@ -72,67 +72,67 @@ Google Chrome speichert Benutzerprofile je nach Betriebssystem an bestimmten Spe
 
 - **Linux**: `~/.config/google-chrome/`
 - **Windows**: `C:\Users\XXX\AppData\Local\Google\Chrome\User Data\`
-- **MacOS**: `/Users/$USER/Library/Application Support/Google/Chrome/`
+- **macOS**: `/Users/$USER/Library/Application Support/Google/Chrome/`
 
-In diesen Verzeichnissen befinden sich die meisten Benutzerdaten in den Ordnern **Default/** oder **ChromeDefaultData/**. Die folgenden Dateien enthalten wichtige Daten:<sup>[[1]](#references)</sup>
+In diesen Verzeichnissen befinden sich die meisten Nutzerdaten in den Ordnern **Default/** oder **ChromeDefaultData/** . Die folgenden Dateien enthalten wichtige Daten:<sup>[[1]](#references)</sup>
 
-- **History**: Enthält URLs, Downloads und Suchbegriffe. Unter Windows kann [ChromeHistoryView](https://www.nirsoft.net/utils/chrome_history_view.html) zum Lesen des Verlaufs verwendet werden. Die Spalte „Transition Type“ hat verschiedene Bedeutungen, darunter Benutzerklicks auf Links, eingegebene URLs, Formularübermittlungen und Seitenneuladungen.
+- **History**: Enthält URLs, Downloads und Suchbegriffe. Unter Windows kann der Browserverlauf mit [ChromeHistoryView](https://www.nirsoft.net/utils/chrome_history_view.html) ausgelesen werden. Die Spalte „Transition Type“ kann verschiedene Bedeutungen haben, darunter Klicks auf Links, eingegebene URLs, Formularübermittlungen und Seitenneuladungen.
 - **Cookies**: Speichert Cookies. Zur Untersuchung steht [ChromeCookiesView](https://www.nirsoft.net/utils/chrome_cookies_view.html) zur Verfügung.
-- **Cache**: Enthält zwischengespeicherte Daten. Zur Untersuchung können Windows-Benutzer [ChromeCacheView](https://www.nirsoft.net/utils/chrome_cache_view.html) verwenden.
+- **Cache**: Enthält zwischengespeicherte Daten. Unter Windows können diese mit [ChromeCacheView](https://www.nirsoft.net/utils/chrome_cache_view.html) untersucht werden.
 
-  Desktop-Apps auf Basis von Electron (z. B. Discord) verwenden ebenfalls Chromium Simple Cache und hinterlassen umfangreiche Artefakte auf der Festplatte. Siehe:
+  Desktop-Apps auf Electron-Basis (z. B. Discord) verwenden ebenfalls den Chromium Simple Cache und hinterlassen umfangreiche Artefakte auf dem Datenträger. Siehe:
 
   {{#ref}}
   discord-cache-forensics.md
   {{#endref}}
-- **Bookmarks**: Benutzerlesezeichen.
+- **Bookmarks**: Lesezeichen des Nutzers.
 - **Web Data**: Enthält den Formularverlauf.
 - **Favicons**: Speichert Website-Favicons.
 - **Login Data**: Enthält Anmeldedaten wie Benutzernamen und Passwörter.
 - **Current Session**/**Current Tabs**: Daten zur aktuellen Browsersitzung und den geöffneten Tabs.
 - **Last Session**/**Last Tabs**: Informationen zu den Websites, die während der letzten Sitzung vor dem Schließen von Chrome aktiv waren.
-- **Extensions**: Verzeichnisse für Browser-Extensions und Add-ons.
+- **Extensions**: Verzeichnisse für Browsererweiterungen und Add-ons.
 - **Thumbnails**: Speichert Website-Miniaturansichten.
-- **Preferences**: Eine informationsreiche Datei mit Einstellungen für Plugins, Extensions, Pop-ups, Benachrichtigungen und mehr.
-- **Integrierter Anti-Phishing-Schutz des Browsers**: Um zu prüfen, ob der Schutz vor Phishing und Malware aktiviert ist, führe `grep 'safebrowsing' ~/Library/Application Support/Google/Chrome/Default/Preferences` aus. Suche in der Ausgabe nach `{"enabled: true,"}`.<sup>[[2]](#references)</sup>
+- **Preferences**: Eine sehr informationsreiche Datei mit Einstellungen für Plugins, Erweiterungen, Pop-ups, Benachrichtigungen und mehr.
+- **Integrierter Phishing-Schutz des Browsers**: Um zu prüfen, ob der Phishing- und Malware-Schutz aktiviert ist, führen Sie `grep 'safebrowsing' ~/Library/Application Support/Google/Chrome/Default/Preferences` aus. Suchen Sie in der Ausgabe nach `{"enabled: true,"}`.<sup>[[2]](#references)</sup>
 
-Das Verzeichnis `Local Extension Settings/<extension-id>/` eines Chromium-Profils kann den lokalen Status einer Extension enthalten, darunter Schlüsselmaterial eines Passwortmanagers. Passbolt gibt beispielsweise an, dass sein verschlüsselter privater Schlüssel im lokalen Speicher der Browser-Extension abgelegt wird. Die [Chrome-Extension-ID](https://chromewebstore.google.com/detail/passbolt-open-source-pass/didegimhafipceonhjepacocaffmoppf) identifiziert das entsprechende Verzeichnis. Das bloße Vorhandensein des Verzeichnisses beweist weder, dass ein Schlüssel vorhanden ist, noch entsperrt es einen Vault: Der Benutzer muss Zugriff auf die Profildaten, einen verwendbaren privaten Schlüssel und eine Passphrase sowie einen autorisierten Wiederherstellungs-/Authentifizierungsweg zum Server haben. Bei einem Vault-Eintrag mit dem Passwort eines Betriebssystemkontos muss separat geprüft werden, ob das Konto wiederverwendet wird. Eine routinemäßige Auflistung sollte nur den Speicherpfad melden, ohne die LevelDB-Dateien oder geheime Werte auszulesen.
+Das Verzeichnis `Local Extension Settings/<extension-id>/` eines Chromium-Profils kann lokale Daten von Erweiterungen enthalten, darunter Schlüsselmaterial von Passwort-Managern. Beispielsweise gibt [Passbolt an, dass sein verschlüsselter privater Schlüssel im lokalen Speicher der Browsererweiterung abgelegt wird](https://www.passbolt.com/docs/user/faq/why-a-browser-extension/), und seine [Chrome-Erweiterungs-ID](https://chromewebstore.google.com/detail/passbolt-open-source-pass/didegimhafipceonhjepacocaffmoppf) identifiziert das betreffende Verzeichnis. Allein das Vorhandensein des Verzeichnisses beweist weder, dass ein Schlüssel vorhanden ist, noch ermöglicht es den Zugriff auf einen Tresor: Der Nutzer muss Zugriff auf die Profildaten, einen verwendbaren privaten Schlüssel und eine Passphrase sowie einen autorisierten Wiederherstellungs- bzw. Authentifizierungsweg zum Server haben. Ein Tresoreintrag mit einem Passwort für ein Betriebssystemkonto erfordert eine separate Überprüfung, ob das Passwort für mehrere Konten wiederverwendet wird. Bei der routinemäßigen Auflistung sollte nur der Speicherpfad angegeben werden, ohne die LevelDB-Dateien oder Geheimwerte auszulesen.
 
-## **Wiederherstellung von SQLite-DB-Daten**
+## <span class="translation-source-anchor" id="sqlite-db-data-recovery"></span>**Wiederherstellung von SQLite-Daten**
 
-Wie in den vorherigen Abschnitten zu sehen ist, verwenden sowohl Chrome als auch Firefox **SQLite**-Datenbanken zum Speichern von Daten. **Gelöschte Einträge lassen sich mit dem Tool** [**sqlparse**](https://github.com/padfoot999/sqlparse) **oder** [**sqlparse_gui**](https://github.com/mdegrazia/SQLite-Deleted-Records-Parser/releases) **wiederherstellen**.
+Wie Sie in den vorherigen Abschnitten sehen können, verwenden sowohl Chrome als auch Firefox **SQLite** -Datenbanken zum Speichern der Daten. Es ist möglich, **gelöschte Einträge mithilfe des Tools wiederherzustellen** [**sqlparse**](https://github.com/padfoot999/sqlparse) **oder** [**sqlparse_gui**](https://github.com/mdegrazia/SQLite-Deleted-Records-Parser/releases).
 
 ## **Internet Explorer 11**
 
-Internet Explorer 11 verwaltet seine Daten und Metadaten an verschiedenen Speicherorten. So lassen sich gespeicherte Informationen und die zugehörigen Details für einen einfachen Zugriff und eine einfache Verwaltung getrennt halten.
+Internet Explorer 11 verwaltet seine Daten und Metadaten an verschiedenen Speicherorten. Dadurch werden gespeicherte Informationen und die zugehörigen Details getrennt, was den Zugriff und die Verwaltung erleichtert.
 
-### Metadatenspeicherung
+### <span class="translation-source-anchor" id="metadata-storage"></span>Metadatenspeicherung
 
-Die Metadaten von Internet Explorer werden unter `%userprofile%\Appdata\Local\Microsoft\Windows\WebCache\WebcacheVX.data` gespeichert (wobei VX für V01, V16 oder V24 steht). Die zugehörige Datei `V01.log` kann eine abweichende Änderungszeit gegenüber `WebcacheVX.data` aufweisen, was auf einen Reparaturbedarf mit `esentutl /r V01 /d` hindeutet. Diese in einer ESE-Datenbank gespeicherten Metadaten lassen sich mit Tools wie photorec wiederherstellen und mit [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html) untersuchen. In der Tabelle **Containers** lassen sich die Tabellen oder Container ermitteln, in denen die einzelnen Datensegmente gespeichert sind, einschließlich Cache-Details anderer Microsoft-Tools wie Skype.
+Metadaten für Internet Explorer werden in `%userprofile%\Appdata\Local\Microsoft\Windows\WebCache\WebcacheVX.data` gespeichert (wobei VX für V01, V16 oder V24 steht). Die Datei `V01.log` weist möglicherweise abweichende Änderungszeitpunkte im Vergleich zu `WebcacheVX.data` auf. Das deutet darauf hin, dass eine Reparatur mit `esentutl /r V01 /d` erforderlich sein könnte. Diese in einer ESE-Datenbank gespeicherten Metadaten können mit Tools wie photorec wiederhergestellt und mit [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html) untersucht werden. In der Tabelle **Containers** lassen sich die jeweiligen Tabellen oder Container erkennen, in denen die einzelnen Datensegmente gespeichert sind, einschließlich Cache-Details für andere Microsoft-Tools wie Skype.
 
-### Cache-Untersuchung
+### <span class="translation-source-anchor" id="cache-inspection"></span>Cache untersuchen
 
-Mit dem Tool [IECacheView](https://www.nirsoft.net/utils/ie_cache_viewer.html) lässt sich der Cache untersuchen. Dazu muss der Speicherort des Ordners angegeben werden, in den die Cache-Daten extrahiert wurden. Zu den Cache-Metadaten gehören Dateiname, Verzeichnis, Zugriffszähler, URL-Ursprung und Zeitstempel für Erstellung, Zugriff, Änderung und Ablauf des Cache-Eintrags.
+Mit dem Tool [IECacheView](https://www.nirsoft.net/utils/ie_cache_viewer.html) lässt sich der Cache untersuchen. Dazu muss der Speicherort des Ordners mit den extrahierten Cache-Daten angegeben werden. Die Cache-Metadaten umfassen Dateiname, Verzeichnis, Zugriffszähler, URL-Ursprung sowie Zeitstempel für Erstellung, Zugriff, Änderung und Ablauf des Cache-Eintrags.
 
-### Cookie-Verwaltung
+### <span class="translation-source-anchor" id="cookies-management"></span>Cookies verwalten
 
-Cookies lassen sich mit [IECookiesView](https://www.nirsoft.net/utils/iecookies.html) untersuchen. Zu den Metadaten gehören Namen, URLs, Zugriffszähler und verschiedene Zeitangaben. Persistente Cookies werden unter `%userprofile%\Appdata\Roaming\Microsoft\Windows\Cookies` gespeichert, Sitzungscookies dagegen im Arbeitsspeicher.
+Cookies lassen sich mit [IECookiesView](https://www.nirsoft.net/utils/iecookies.html) untersuchen. Die Metadaten umfassen Namen, URLs, Zugriffszähler und verschiedene Zeitangaben. Permanente Cookies werden in `%userprofile%\Appdata\Roaming\Microsoft\Windows\Cookies` gespeichert, Sitzungscookies hingegen im Arbeitsspeicher.
 
 ### Download-Details
 
-Download-Metadaten können mit [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html) abgerufen werden. Bestimmte Container enthalten Daten wie URL, Dateityp und Download-Speicherort. Die Dateien selbst befinden sich unter `%userprofile%\Appdata\Roaming\Microsoft\Windows\IEDownloadHistory`.
+Die Download-Metadaten sind über [ESEDatabaseView](https://www.nirsoft.net/utils/ese_database_view.html) zugänglich. In bestimmten Containern befinden sich Daten wie URL, Dateityp und Download-Speicherort. Die Dateien selbst finden Sie unter `%userprofile%\Appdata\Roaming\Microsoft\Windows\IEDownloadHistory`.
 
-### Browserverlauf
+### <span class="translation-source-anchor" id="browsing-history"></span>Browserverlauf
 
-Zum Überprüfen des Browserverlaufs kann [BrowsingHistoryView](https://www.nirsoft.net/utils/browsing_history_view.html) verwendet werden. Dazu müssen der Speicherort der extrahierten Verlaufsdateien und die Konfiguration für Internet Explorer angegeben werden. Zu den Metadaten gehören Änderungs- und Zugriffszeiten sowie Zugriffszähler. Verlaufsdateien befinden sich unter `%userprofile%\Appdata\Local\Microsoft\Windows\History`.
+Zum Überprüfen des Browserverlaufs kann [BrowsingHistoryView](https://www.nirsoft.net/utils/browsing_history_view.html) verwendet werden. Dazu müssen der Speicherort der extrahierten Verlaufsdateien angegeben und die Einstellungen für Internet Explorer konfiguriert werden. Zu den Metadaten gehören hier Änderungs- und Zugriffszeitpunkte sowie Zugriffszähler. Die Verlaufsdateien befinden sich unter `%userprofile%\Appdata\Local\Microsoft\Windows\History`.
 
-### Eingegebene URLs
+### <span class="translation-source-anchor" id="typed-urls"></span>Eingegebene URLs
 
-Eingegebene URLs und ihre Eingabezeiten werden in der Registry unter `NTUSER.DAT` in `Software\Microsoft\InternetExplorer\TypedURLs` und `Software\Microsoft\InternetExplorer\TypedURLsTime` gespeichert. Erfasst werden die letzten 50 vom Benutzer eingegebenen URLs und die jeweiligen Eingabezeiten.
+Eingegebene URLs und ihre Nutzungszeitpunkte werden in der Registrierung unter `NTUSER.DAT` in den Schlüsseln `Software\Microsoft\InternetExplorer\TypedURLs` und `Software\Microsoft\InternetExplorer\TypedURLsTime` gespeichert. Erfasst werden die letzten 50 vom Benutzer eingegebenen URLs und die jeweiligen Zeitpunkte ihrer letzten Eingabe.
 
 ## Microsoft Edge
 
-Microsoft Edge speichert Benutzerdaten unter `%userprofile%\Appdata\Local\Packages`. Die Speicherorte für verschiedene Datentypen sind:<sup>[[1]](#references)</sup>
+Microsoft Edge speichert Benutzerdaten unter `%userprofile%\Appdata\Local\Packages`. Die Pfade für die verschiedenen Datentypen sind:<sup>[[1]](#references)</sup>
 
 - **Profilpfad**: `C:\Users\XX\AppData\Local\Packages\Microsoft.MicrosoftEdge_XXX\AC`
 - **Verlauf, Cookies und Downloads**: `C:\Users\XX\AppData\Local\Microsoft\Windows\WebCache\WebCacheV01.dat`
@@ -142,29 +142,29 @@ Microsoft Edge speichert Benutzerdaten unter `%userprofile%\Appdata\Local\Packag
 
 ## Safari
 
-Safari-Daten werden unter `/Users/$User/Library/Safari` gespeichert. Wichtige Dateien sind:<sup>[[3]](#references)</sup>
+Safari-Daten werden unter `/Users/$User/Library/Safari` gespeichert. Zu den wichtigsten Dateien gehören:<sup>[[3]](#references)</sup>
 
-- **History.db**: Enthält die Tabellen `history_visits` und `history_items` mit URLs und Zeitstempeln der Besuche. Zum Abfragen `sqlite3` verwenden.
+- **History.db**: Enthält die Tabellen `history_visits` und `history_items` mit URLs und Zeitstempeln der Besuche. Mit `sqlite3` können Sie Abfragen ausführen.
 - **Downloads.plist**: Informationen zu heruntergeladenen Dateien.
-- **Bookmarks.plist**: Speichert als Lesezeichen gespeicherte URLs.
+- **Bookmarks.plist**: Speichert mit Lesezeichen versehene URLs.
 - **TopSites.plist**: Am häufigsten besuchte Websites.
-- **Extensions.plist**: Liste der Safari-Browser-Extensions. Zum Abrufen `plutil` oder `pluginkit` verwenden.
-- **UserNotificationPermissions.plist**: Domains, denen Push-Benachrichtigungen erlaubt sind. Zum Parsen `plutil` verwenden.
-- **LastSession.plist**: Tabs der letzten Sitzung. Zum Parsen `plutil` verwenden.
-- **Integrierter Anti-Phishing-Schutz des Browsers**: Mit `defaults read com.apple.Safari WarnAboutFraudulentWebsites` prüfen. Die Antwort 1 bedeutet, dass die Funktion aktiv ist.<sup>[[2]](#references)</sup>
+- **Extensions.plist**: Liste der Safari-Browsererweiterungen. Mit `plutil` oder `pluginkit` können Sie sie abrufen.
+- **UserNotificationPermissions.plist**: Domains, die Push-Benachrichtigungen senden dürfen. Mit `plutil` können Sie die Datei analysieren.
+- **LastSession.plist**: Tabs aus der letzten Sitzung. Mit `plutil` können Sie die Datei analysieren.
+- **Integrierter Phishing-Schutz des Browsers**: Überprüfen Sie ihn mit `defaults read com.apple.Safari WarnAboutFraudulentWebsites`. Eine Antwort von 1 zeigt an, dass die Funktion aktiv ist.<sup>[[2]](#references)</sup>
 
 ## Opera
 
-Operas Daten befinden sich unter `/Users/$USER/Library/Application Support/com.operasoftware.Opera`. Für Verlauf und Downloads wird dasselbe Format wie bei Chrome verwendet.
+Die Daten von Opera befinden sich unter `/Users/$USER/Library/Application Support/com.operasoftware.Opera` und verwenden für Verlauf und Downloads dasselbe Format wie Chrome.
 
-- **Integrierter Anti-Phishing-Schutz des Browsers**: Prüfe mit `grep`, ob `fraud_protection_enabled` in der Preferences-Datei auf `true` gesetzt ist.<sup>[[2]](#references)</sup>
+- **Integrierter Phishing-Schutz des Browsers**: Prüfen Sie mit `grep`, ob `fraud_protection_enabled` in der Preferences-Datei auf `true` gesetzt ist.<sup>[[2]](#references)</sup>
 
 Diese Pfade und Befehle sind entscheidend, um auf die von verschiedenen Webbrowsern gespeicherten Browserdaten zuzugreifen und sie zu verstehen.
 
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Forensik von Webbrowsern: Ein Leitfaden zur forensischen Analyse von Webbrowsern](https://nasbench.medium.com/web-browsers-forensics-7e99940c579a)
-- [2] [macOS Incident Response | Teil 3: Systemmanipulation](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)
-- [3] [OS X Incident Response: Skripting und Analyse von Jaron Bradley](https://books.google.com/books?id=jfMqCgAAQBAJ\&pg=PA128\&lpg=PA128\&dq=%22This+file)
+- [2] [Incident Response unter macOS | Teil 3: Systemmanipulation](https://www.sentinelone.com/labs/macos-incident-response-part-3-system-manipulation/)
+- [3] [Incident Response unter OS X: Skripterstellung und Analyse von Jaron Bradley](https://books.google.com/books?id=jfMqCgAAQBAJ\&pg=PA128\&lpg=PA128\&dq=%22This+file)
 
 {{#include ../../../banners/hacktricks-training.md}}
