@@ -22,6 +22,7 @@
     "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-__printf_arginfo_table.md": "d0699b689242e2bb095539d09f8a22432c3b383a",
     "src/binary-exploitation/arbitrary-write-2-exec/aw2exec-sips-icc-profile.md": "b73761840da7b66fd299b016127e5da1c239ea5f",
     "src/binary-exploitation/arbitrary-write-2-exec/www2exec-.dtors-and-.fini_array.md": "2fdda88877a4e5121818e6852daa1a24de285712",
+    "src/binary-exploitation/arbitrary-write-2-exec/www2exec-atexit.md": "87119692c92b43a5e696545ba478afd42893d537",
     "src/binary-exploitation/freebsd-ctl-ha-remote-kernel-exploitation.md": "daf93694aabe99f2c627f29ea5959e7715bd4c07",
     "src/binary-exploitation/ios-exploiting/ios-corellium.md": "fcfbac768b848e35216a2ba27a1990dd9eaa97d4",
     "src/binary-exploitation/ios-exploiting/ios-example-heap-exploit.md": "a990381fe94c92068259c50797c7cf565abfbdb3",
