@@ -207,7 +207,7 @@ def fav_hash(url):
 - [https://crt.sh/](https://crt.sh/)
 - [https://sslmate.com/certspotter/](https://sslmate.com/certspotter/)
 - [https://search.censys.io/](https://search.censys.io/)
-- [https://chaos.projectdiscovery.io/](https://chaos.projectdiscovery.io/) + [**chaos-client**](https://github.com/projectdiscovery/chaos-client)
+- [https://chaos.projectdiscovery.io/](https://chaos.projectdiscovery.io/) + [**अराजकता-क्लाइंट**](https://github.com/projectdiscovery/chaos-client)
 
 ### <span class="translation-source-anchor" id="mail-dmarc-information"></span>मेल DMARC जानकारी
 
