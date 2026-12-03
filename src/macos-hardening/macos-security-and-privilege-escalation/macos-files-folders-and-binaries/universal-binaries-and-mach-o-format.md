@@ -1,20 +1,20 @@
-# macOS Universal binaries & Mach-O Format
+# <span class="translation-source-anchor" id="macos-universal-binaries--mach-o-format"></span>macOS Evrensel İkili Dosyaları ve Mach-O Biçimi
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Temel Bilgiler
+## <span class="translation-source-anchor" id="basic-information"></span>Temel Bilgiler
 
-macOS, **Mach-O** yürütülebilir dosya biçimini kullanır. **Universal** veya fat binary, tek bir dosyada birden fazla mimariye özgü Mach-O dilimi içerir. Apple'ın açık kaynaklı `fat.h` ve `loader.h` başlık dosyaları, bu sayfada açıklanan yapıları ve sabitleri tanımlar. <sup>[[5]](#references)</sup>
+macOS, **Mach-O** çalıştırılabilir dosya biçimini kullanır. **Evrensel** ya da fat ikili dosya, tek bir dosyada mimariye özgü birden fazla Mach-O dilimi içerir. Apple'ın açık kaynaklı `fat.h` ve `loader.h` başlık dosyaları, bu sayfada açıklanan yapıları ve sabitleri tanımlar. <sup>[[5]](#references)</sup>
 
-Bir Mach-O imajı şunlardan oluşur:
+Bir Mach-O imajı şu bileşenlerden oluşur:
 
-- Header
-- Load Commands
-- Data
+- Başlık
+- Yükleme Komutları
+- Veri
 
 ![https://alexdremov.me/content/images/2022/10/6XLCD.gif](<../../../images/image (470).png>)
 
-## Fat Header
+## <span class="translation-source-anchor" id="fat-header"></span>Fat Başlığı
 
 Dosyayı şu komutla arayın: `mdfind fat.h | grep -i mach-o | grep -E "fat.h$"`
 
@@ -35,9 +35,9 @@ struct fat_arch {
 };
 </code></pre>
 
-Header, **magic** baytlarını ve ardından dosyanın **içerdiği** **arch** sayısını (`nfat_arch`) taşır; her arch bir `fat_arch` yapısına sahiptir.
+Başlıkta **magic** baytları, ardından dosyanın **içerdiği** **arch** sayısı (**adet** ) (`nfat_arch`) ve her mimari için bir `fat_arch` yapısı bulunur.
 
-Şu komutla kontrol edin:
+Şununla kontrol edin:
 
 <pre class="language-shell-session"><code class="lang-shell-session">% file /bin/ls
 /bin/ls: Mach-O universal binary with 2 architectures: [x86_64:Mach-O 64-bit executable x86_64] [arm64e:Mach-O 64-bit executable arm64e]
@@ -68,10 +68,10 @@ veya [Mach-O View](https://sourceforge.net/projects/machoview/) aracını kullan
 
 <figure><img src="../../../images/image (1094).png" alt=""><figcaption></figcaption></figure>
 
-Tahmin edebileceğiniz gibi, genellikle 2 mimari için derlenen bir universal binary, yalnızca 1 arch için derlenenin **iki katı boyutundadır**.
+Tahmin edebileceğiniz gibi, genellikle 2 mimari için derlenen evrensel bir ikili dosya, yalnızca 1 mimari için derlenen dosyanın **boyutunu ikiye katlar** .
 
 > [!TIP]
-> Malware veya şüpheli uygulamaları incelerken, `file` komutunun "en uygun" mimariyi bildirmesiyle yetinmeyin. Bir universal binary, her dilimde farklı import'lar, load command'ler veya derleyici metaverileri içerebilir; bu nedenle önce **tüm** dilimleri listeleyin, ardından her birini ayrı ayrı inceleyin:
+> Kötü amaçlı yazılımları veya şüpheli uygulamaları incelerken, `file` en “uygun” mimariyi bildirdi diye incelemeyi bırakmayın. Evrensel bir ikili dosya her dilimde farklı içe aktarımları, yükleme komutlarını veya derleyici meta verilerini gizleyebilir. Bu nedenle önce **tüm** dilimleri listeleyin, ardından her birini ayrı ayrı inceleyin:
 
 ```bash
 BIN=/path/to/bin
@@ -83,13 +83,13 @@ for A in $(lipo -archs "$BIN"); do
 done
 ```
 
-Güncel macOS SDK’ları, `<mach-o/utils.h>` içinde `macho_for_each_slice()` ve `macho_best_slice()` işlevlerini de sunar. Apple Silicon’da `macho_best_slice()`, macOS 15’ten önce çalıştırılabilir bir üçüncü taraf `arm64` binary’si için yanlışlıkla `EBADARCH` döndürebilirdi; API, macOS 15’te düzeltildi. Her slice’ı envantere almak için `macho_for_each_slice()` veya `lipo -archs` kullanın; başarısız bir en iyi-slice aramasını hiçbir slice’ın çalışamayacağının kanıtı olarak değerlendirmeyin.<sup>[[1]](#references)[[7]](#references)</sup>
+Yeni macOS SDK'ları ayrıca `macho_for_each_slice()` ve `macho_best_slice()` işlevlerini `<mach-o/utils.h>` içinde sunar. Apple Silicon'da, macOS 15 öncesinde `macho_best_slice()`, çalıştırılabilir bir üçüncü taraf `arm64` ikili dosyası için yanlışlıkla `EBADARCH` döndürebiliyordu; API macOS 15'te düzeltildi. Her dilimi envantere almak için `macho_for_each_slice()` veya `lipo -archs` kullanın; başarısız bir en iyi dilim aramasını hiçbir dilimin çalışamayacağının kanıtı saymayın.<sup>[[1]](#references)[[7]](#references)</sup>
 
-### Slice'lar arasındaki code signature'ları karşılaştırma
+### <span class="translation-source-anchor" id="compare-code-signatures-across-slices"></span>Dilimlerdeki kod imzalarını karşılaştırın
 
-Universal binary içindeki her mimarinin kendine ait bir CodeDirectory ve CDHash’i vardır. İmzalı bir executable’ı veya ayrıcalıklı bir helper’ı denetlerken **her slice’ın signature’ını** inceleyin. CDHash’lerin farklı olması normaldir; bunun yerine imzalama kimliğini, CodeDirectory flag’lerini ve entitlements’ı karşılaştırın.<sup>[[8]](#references)</sup>
+Evrensel bir ikili dosyadaki her mimarinin kendine ait CodeDirectory ve CDHash değeri vardır. İmzalı bir yürütülebilir dosyayı veya ayrıcalıklı bir yardımcı programı denetlerken, **her dilimin imzasını** inceleyin. CDHash değerlerinin farklı olması normaldir; bunun yerine imzalayanın kimliğini, CodeDirectory işaretlerini ve yetkileri karşılaştırın.<sup>[[8]](#references)</sup>
 
-CDHash ile eşleşen politikalar için tek bir hash, mimariye özgü yalnızca bir yürütme yolunu tanımlar. Apple, slice’ları listelemeyi ve her birini incelemek için `codesign --arch` kullanmayı önerir.<sup>[[9]](#references)</sup>
+CDHash ile eşleşen ilkelerde, tek bir karma değer yalnızca mimariye özgü tek bir yürütme yolunu tanımlar. Apple, dilimlerin listelenmesini ve her birinin incelenmesi için `codesign --arch` kullanılmasını önerir.<sup>[[9]](#references)</sup>
 
 ```bash
 BIN=/path/to/executable
@@ -100,11 +100,11 @@ for A in $(lipo -archs "$BIN"); do
 done
 ```
 
-İmza yapısı ve doğrulama ayrıntıları için bkz. [macOS Code Signing](../macos-security-protections/macos-code-signing.md).
+İmza yapısı ve doğrulama ayrıntıları için [macOS Kod İmzalama](../macos-security-protections/macos-code-signing.md) bölümüne bakın.
 
-## **Mach-O Başlığı**
+## <span class="translation-source-anchor" id="mach-o-header"></span>**Mach-O Başlığı**
 
-Başlık, dosyanın Mach-O dosyası olduğunu belirleyen magic byte'lar ve hedef mimari hakkındaki bilgiler gibi temel bilgileri içerir. Şurada bulabilirsiniz: `mdfind loader.h | grep -i mach-o | grep -E "loader.h$"`
+Başlık, dosyayı Mach-O dosyası olarak tanımlayan magic baytları ve hedef mimari hakkındaki bilgiler gibi dosyaya ilişkin temel bilgileri içerir. Şu konumda bulabilirsiniz: `mdfind loader.h | grep -i mach-o | grep -E "loader.h$"`
 
 ```c
 #define	MH_MAGIC	0xfeedface	/* the mach magic number */
@@ -133,20 +133,20 @@ struct mach_header_64 {
 };
 ```
 
-### Mach-O Dosya Türleri
+### <span class="translation-source-anchor" id="mach-o-file-types"></span>Mach-O Dosya Türleri
 
-Farklı dosya türleri vardır; bunları [**örneğin buradaki kaynak kodunda**](https://opensource.apple.com/source/xnu/xnu-2050.18.24/EXTERNAL_HEADERS/mach-o/loader.h) bulabilirsiniz. En önemlileri şunlardır:
+Farklı dosya türleri vardır; bunların tanımlarını örneğin [**buradaki kaynak kodunda**](https://opensource.apple.com/source/xnu/xnu-2050.18.24/EXTERNAL_HEADERS/mach-o/loader.h) bulabilirsiniz. En önemlileri şunlardır:
 
-- `MH_OBJECT`: Yer değiştirebilir nesne dosyası (derlemenin ara ürünleri; henüz çalıştırılabilir dosya değildir).
+- `MH_OBJECT`: Yeniden konumlandırılabilir nesne dosyası (derlemenin ara çıktıları; henüz çalıştırılabilir dosya değildir).
 - `MH_EXECUTE`: Çalıştırılabilir dosyalar.
-- `MH_FVMLIB`: Sabit VM kütüphane dosyası.
-- `MH_CORE`: Kod dökümleri.
-- `MH_PRELOAD`: Önceden yüklenmiş çalıştırılabilir dosya (XNU'da artık desteklenmiyor).
-- `MH_DYLIB`: Dinamik kütüphaneler.
-- `MH_DYLINKER`: Dinamik bağlayıcı.
+- `MH_FVMLIB`: Sabit VM kitaplığı dosyası.
+- `MH_CORE`: Bellek dökümleri
+- `MH_PRELOAD`: Önceden yüklenmiş çalıştırılabilir dosya (XNU'da artık desteklenmiyor)
+- `MH_DYLIB`: Dinamik kitaplıklar
+- `MH_DYLINKER`: Dinamik bağlayıcı
 - `MH_BUNDLE`: "Eklenti dosyaları". gcc'de -bundle kullanılarak oluşturulur ve `NSBundle` veya `dlopen` tarafından açıkça yüklenir.
-- `MH_DSYM`: Yardımcı `.dSYM` dosyası (hata ayıklama sembollerini içeren dosya).
-- `MH_KEXT_BUNDLE`: Kernel uzantıları.
+- `MH_DSYM`: Eşlikçi `.dSYM` dosyası (hata ayıklama için semboller içeren dosya).
+- `MH_KEXT_BUNDLE`: Çekirdek uzantıları.
 
 ```bash
 # Checking the mac header of a binary
@@ -156,34 +156,34 @@ Mach header
 MH_MAGIC_64    ARM64          E USR00     EXECUTE    19       1728   NOUNDEFS DYLDLINK TWOLEVEL PIE
 ```
 
-Veya [Mach-O View](https://sourceforge.net/projects/machoview/) kullanarak:
+Ya da [Mach-O View](https://sourceforge.net/projects/machoview/) kullanarak:
 
 <figure><img src="../../../images/image (1133).png" alt=""><figcaption></figcaption></figure>
 
-## **Mach-O Flags**
+## <span class="translation-source-anchor" id="mach-o-flags"></span>**Mach-O işaretleri**
 
-Kaynak kod, library yüklemek için yararlı olan birkaç flag de tanımlar:
+Kaynak kodu ayrıca kitaplıkları yüklemek için yararlı olan çeşitli işaretler tanımlar:
 
-- `MH_NOUNDEFS`: Tanımsız başvuru yok (tamamen linklenmiş)
+- `MH_NOUNDEFS`: Tanımsız başvuru yok (bağlantı tamamen kurulmuş)
 - `MH_DYLDLINK`: Dyld bağlantısı
-- `MH_PREBOUND`: Dynamic başvurular önceden bağlanmış.
-- `MH_SPLIT_SEGS`: Dosya, r/o ve r/w segmentlerine ayrılır.
-- `MH_WEAK_DEFINES`: Binary, weak tanımlı semboller içerir
-- `MH_BINDS_TO_WEAK`: Binary, weak semboller kullanır
-- `MH_ALLOW_STACK_EXECUTION`: Stack'in yürütülebilir olmasını sağlar
-- `MH_NO_REEXPORTED_DYLIBS`: Library'de LC_REEXPORT komutları yok
-- `MH_PIE`: Konumdan Bağımsız Yürütülebilir Dosya
-- `MH_HAS_TLV_DESCRIPTORS`: Thread local değişkenleri içeren bir section vardır
-- `MH_NO_HEAP_EXECUTION`: Heap/data sayfalarında yürütme yok
-- `MH_HAS_OBJC`: Binary, Objective-C section'ları içerir
-- `MH_SIM_SUPPORT`: Simulator desteği
-- `MH_DYLIB_IN_CACHE`: Paylaşılan library cache'indeki dylib/framework'lerde kullanılır.
+- `MH_PREBOUND`: Dinamik başvurular önceden bağlanmış.
+- `MH_SPLIT_SEGS`: Dosya, salt okunur ve okunabilir-yazılabilir segmentlere ayrılır.
+- `MH_WEAK_DEFINES`: İkili dosyada zayıf tanımlı semboller bulunur
+- `MH_BINDS_TO_WEAK`: İkili dosya zayıf semboller kullanır
+- `MH_ALLOW_STACK_EXECUTION`: Yığını çalıştırılabilir hâle getirir
+- `MH_NO_REEXPORTED_DYLIBS`: Kitaplıkta LC_REEXPORT komutları yok
+- `MH_PIE`: Konumdan bağımsız çalıştırılabilir dosya
+- `MH_HAS_TLV_DESCRIPTORS`: İş parçacığına özgü değişkenler içeren bir bölüm vardır
+- `MH_NO_HEAP_EXECUTION`: Yığın/veri sayfalarında yürütme yok
+- `MH_HAS_OBJC`: İkili dosyada Objective-C bölümleri var
+- `MH_SIM_SUPPORT`: Simülatör desteği
+- `MH_DYLIB_IN_CACHE`: Paylaşımlı kitaplık önbelleğindeki dylib'ler/framework'ler için kullanılır.
 
-## **Mach-O Load commands**
+## <span class="translation-source-anchor" id="mach-o-load-commands"></span>**Mach-O yükleme komutları**
 
-**Dosyanın bellekteki düzeni** burada belirtilir; **sembol tablosunun konumu**, yürütme başlangıcında ana thread'in bağlamı ve gerekli **shared library'ler** ayrıntılandırılır. Dynamic loader'a **(dyld)** binary'nin belleğe yüklenme süreciyle ilgili talimatlar verilir.
+**Dosyanın bellekteki düzeni** burada belirtilir; **sembol tablosunun konumu**, yürütme başladığında ana iş parçacığının bağlamı ve gerekli **paylaşımlı kitaplıklar** ayrıntılandırılır. İkili dosyanın belleğe yüklenme süreciyle ilgili olarak dinamik yükleyiciye **(dyld)** talimatlar verilir.
 
-Bahsedilen **`loader.h`** dosyasında tanımlanan **load_command** yapısını kullanır:
+Bu, belirtilen **`loader.h`** içinde tanımlanan **load_command** yapısını kullanır:
 
 ```objectivec
 struct load_command {
@@ -192,20 +192,20 @@ struct load_command {
 };
 ```
 
-Sistemin farklı şekilde ele aldığı yaklaşık **50 farklı yükleme komutu türü** vardır. En yaygın olanları: `LC_SEGMENT_64`, `LC_LOAD_DYLINKER`, `LC_MAIN`, `LC_LOAD_DYLIB` ve `LC_CODE_SIGNATURE`.
+Sistemin farklı biçimlerde işlediği yaklaşık **50 farklı yükleme komutu türü** vardır. En yaygın olanları şunlardır: `LC_SEGMENT_64`, `LC_LOAD_DYLINKER`, `LC_MAIN`, `LC_LOAD_DYLIB` ve `LC_CODE_SIGNATURE`.
 
 ### **LC_SEGMENT/LC_SEGMENT_64**
 
 > [!TIP]
-> Temel olarak bu tür Yükleme Komutu, binary çalıştırıldığında **Veri bölümünde belirtilen offset'lere** göre **\_\_TEXT** (çalıştırılabilir kod) ve **\_\_DATA** (sürece ait veriler) **segmentlerinin nasıl yükleneceğini tanımlar**.
+> Temel olarak bu tür Yükleme Komutu, ikili dosya yürütüldüğünde **\_\_TEXT** (yürütülebilir kod) **ve \_\_DATA** (sürece ait veriler) **bölümlerinin** nasıl yükleneceğini belirtir **Veri bölümünde belirtilen ofsetlere** göre.
 
-Bu komutlar, bir süreç çalıştırıldığında sürecin **sanal bellek alanına eşlenen segmentleri tanımlar**.
+Bu komutlar, yürütüldüğünde bir sürecin **sanal bellek alanına** **eşlenen** **bölümleri tanımlar** .
 
-**\_\_TEXT** segmenti (programın çalıştırılabilir kodunu içerir) ve sürecin kullandığı verileri içeren **\_\_DATA** segmenti gibi **farklı segment türleri** vardır. Bu **segmentler, Mach-O dosyasının veri bölümünde bulunur**.
+**Farklı bölüm türleri** vardır; örneğin bir programın yürütülebilir kodunu barındıran **\_\_TEXT** bölümü ve süreç tarafından kullanılan verileri içeren **\_\_DATA** bölümü. Bu **bölümler Mach-O dosyasının veri kısmında bulunur** .
 
-**Her segment**, birden fazla **bölüme** ayrılabilir. **Yükleme komutu yapısı**, ilgili segment içindeki **bu bölümler hakkında bilgi** içerir.
+**Her bölüm** birden fazla **kısma** **ayrılabilir** . **Yükleme komutu yapısı** , ilgili bölümdeki **bu kısımlar** hakkında **bilgi** içerir.
 
-Başlıkta önce **segment başlığını** bulursunuz:
+Başlıkta önce **bölüm başlığını** bulursunuz:
 
 <pre class="language-c"><code class="lang-c">struct segment_command_64 { /* for 64-bit architectures */
 	uint32_t	cmd;		/* LC_SEGMENT_64 */
@@ -222,11 +222,11 @@ Başlıkta önce **segment başlığını** bulursunuz:
 };
 </code></pre>
 
-Segment başlığı örneği:
+Bölüm başlığı örneği:
 
 <figure><img src="../../../images/image (1126).png" alt=""><figcaption></figcaption></figure>
 
-Bu başlık, **başlığın ardından gelen bölüm başlıklarının sayısını** tanımlar:
+Bu başlık, **başlıkları ardından gelen kısımların sayısını** tanımlar:
 
 ```c
 struct section_64 { /* for 64-bit architectures */
@@ -245,65 +245,65 @@ struct section_64 { /* for 64-bit architectures */
 };
 ```
 
-**section header** örneği:
+**Kısım başlığı** örneği:
 
 <figure><img src="../../../images/image (1108).png" alt=""><figcaption></figcaption></figure>
 
-**section offset** (0x37DC) değerini, bu durumda `0x18000` olan **arch starts** konumundaki **offset** değerine eklerseniz --> `0x37DC + 0x18000 = 0x1B7DC`
+Bu durumda **mimarinin başladığı** **ofseti** (`0x18000`) ile **bölüm ofsetini** (0x37DC) **toplarsanız** --> `0x37DC + 0x18000 = 0x1B7DC`
 
 <figure><img src="../../../images/image (701).png" alt=""><figcaption></figcaption></figure>
 
-**headers information** bilgisini **komut satırından** almak da mümkündür:
+**Başlık bilgilerini** **komut satırından** şu komutla da alabilirsiniz:
 
 ```bash
 otool -lv /bin/ls
 ```
 
-Bu komut tarafından yüklenen yaygın segmentler:
+Bu komutla yüklenen yaygın bölümler:
 
-- **`__PAGEZERO`:** Kernel'e **sıfır adresini**, **okunamayacak, yazılamayacak veya çalıştırılamayacak** şekilde **eşlemesini** söyler. Yapıdaki maxprot ve minprot değişkenleri, **bu sayfada okuma-yazma-çalıştırma izinleri olmadığını** belirtmek için sıfıra ayarlanır.
-  - Bu tahsis, **NULL pointer dereference güvenlik açıklarını azaltmak** için önemlidir. Bunun nedeni, XNU'nun ilk bellek sayfasının (yalnızca ilkinin) erişilemez olmasını sağlayan sabit bir page zero uygulamasıdır (i386 hariç). Bir binary, ilk 4k'yı kapsayacak küçük bir \_\_PAGEZERO oluşturarak (`-pagezero_size` kullanarak) ve 32 bit belleğin geri kalanını hem user hem de kernel mode'da erişilebilir kılarak bu gereksinimleri karşılayabilir.
-- **`__TEXT`**: **Okuma** ve **çalıştırma** izinlerine sahip (yazma izni olmayan) **çalıştırılabilir** **kod** içerir. Bu segmentin yaygın bölümleri:
-  - `__text`: Derlenmiş binary kodu
+- **`__PAGEZERO`:** Çekirdeğe, **sıfır adresini** **eşlemesini** ve böylece bu adresten **okuma, yazma veya yürütme yapılamamasını** söyler. Yapıdaki maxprot ve minprot değişkenleri, bu sayfada **okuma-yazma-çalıştırma izinlerinin olmadığını** belirtmek için sıfıra ayarlanır.
+  - Bu ayırma, **NULL işaretçisi başvurusu çözümleme açıklarını azaltmak** için önemlidir. Bunun nedeni, XNU'nun belleğin ilk sayfasının (yalnızca ilk sayfanın) erişilemez olmasını sağlayan kesin bir sıfır sayfası uygulamasıdır (i386 hariç). Bir ikili dosya, ilk 4k'yı kapsayan küçük bir \_\_PAGEZERO oluşturarak (`-pagezero_size` kullanıp) ve 32 bit belleğin geri kalanını hem kullanıcı hem de çekirdek modunda erişilebilir kılarak bu gereksinimi karşılayabilir.
+- **`__TEXT`**: **Çalıştırılabilir** **kod** içerir; **okuma** ve **çalıştırma** izinlerine sahiptir (yazma izni yoktur). Bu segmentin yaygın bölümleri:
+  - `__text`: Derlenmiş ikili kod
   - `__const`: Sabit veriler (salt okunur)
-  - `__[c/u/os_log]string`: C, Unicode veya os log dizge sabitleri
-  - `__stubs` ve `__stubs_helper`: Dinamik kütüphane yükleme sürecinde kullanılır
-  - `__unwind_info`: Stack unwind verileri.
-  - Tüm bu içeriğin imzalandığını, ancak aynı zamanda çalıştırılabilir olarak işaretlendiğini unutmayın. Bu durum, bu ayrıcalığa mutlaka ihtiyaç duymayan bölümlerin (ör. dizgelere ayrılmış bölümler) exploit edilmesi için daha fazla seçenek oluşturur.
-- **`__DATA`**: **Okunabilir** ve **yazılabilir** (çalıştırılabilir olmayan) veriler içerir.
-  - `__got:` Global Offset Table
-  - `__nl_symbol_ptr`: Non-lazy (yükleme sırasında bağlanır) sembol işaretçisi
-  - `__la_symbol_ptr`: Lazy (kullanım sırasında bağlanır) sembol işaretçisi
-  - `__const`: Salt okunur veri olmalıdır (aslında değil)
+  - `__[c/u/os_log]string`: C, Unicode veya os günlük dizgesi sabitleri
+  - `__stubs` ve `__stubs_helper`: Dinamik kitaplık yükleme sürecinde kullanılır
+  - `__unwind_info`: Yığın çözme verileri.
+  - Tüm bu içeriğin imzalı olduğunu, ancak aynı zamanda çalıştırılabilir olarak işaretlendiğini unutmayın (dizelere ayrılmış bölümler gibi bu ayrıcalığa mutlaka ihtiyaç duymayan bölümlerin istismar edilmesi için daha fazla seçenek ortaya çıkarır).
+- **`__DATA`**: **Okunabilir** ve **yazılabilir** veriler içerir (çalıştırılabilir değildir).
+  - `__got:` Genel Ofset Tablosu
+  - `__nl_symbol_ptr`: Tembel olmayan (yükleme sırasında bağlanan) sembol işaretçisi
+  - `__la_symbol_ptr`: Tembel (kullanım sırasında bağlanan) sembol işaretçisi
+  - `__const`: Salt okunur veri olması gerekir (aslında değil)
   - `__cfstring`: CoreFoundation dizgeleri
-  - `__data`: Global değişkenler (başlatılmış olanlar)
+  - `__data`: Genel değişkenler (başlatılmış olanlar)
   - `__bss`: Statik değişkenler (başlatılmamış olanlar)
-  - `__objc_*` (\_\_objc_classlist, \_\_objc_protolist vb.): Objective-C runtime tarafından kullanılan bilgiler
-- **`__DATA_CONST`**: \_\_DATA.\_\_const'un sabit olması (yazma izinlerine sahip olması) garanti edilmez; diğer işaretçiler ve GOT da öyle. Bu bölüm, `mprotect` kullanarak `__const`'u, bazı başlatıcıları ve çözümlendikten sonra GOT tablosunu **salt okunur** yapar.
-- **`__AUTH` / `__AUTH_CONST`**: Yeni Apple Silicon binary'lerinde yaygındır. Bu segmentler, yükleme veya kullanım sırasında doğrulanması gereken işaretçileri tutar (örneğin `__auth_got`). Bir rebinding, hook veya import-patching tekniği yalnızca eski `__got` / `__la_symbol_ptr` bölümlerini kontrol ederse modern `arm64e` binary'lerindeki gerçek çağrı noktalarını gözden kaçırabilir. Bu bölümler hakkında daha fazla bilgi için [bu sayfaya](../macos-apps-inspecting-debugging-and-fuzzing/objects-in-memory.md) bakın.
-- **`__LINKEDIT`**: Sembol, dizge ve relocation tablosu girdileri gibi linker (dyld) bilgilerini içerir. `__TEXT` veya `__DATA` içinde bulunmayan içerikler için genel bir kapsayıcıdır; içeriği diğer load command'lerde açıklanır.
-  - dyld bilgileri: Rebase, Non-lazy/lazy/weak binding opcode'ları ve export bilgileri
+  - `__objc_*` (\_\_objc_classlist, \_\_objc_protolist vb.): Objective-C çalışma zamanı tarafından kullanılan bilgiler
+- **`__DATA_CONST`**: \_\_DATA.\_\_const sabit olacağı garanti edilmez (yazma izinleri vardır); diğer işaretçiler ve GOT da öyle. Bu bölüm, `__const`'u, bazı başlatıcıları ve GOT tablosunu (çözümlendikten sonra) `mprotect` kullanarak **salt okunur** hale getirir.
+- **`__AUTH` / `__AUTH_CONST`**: Yeni Apple Silicon ikili dosyalarında yaygındır. Bu segmentler, yükleme veya kullanım sırasında doğrulanması gereken işaretçileri tutar (örneğin `__auth_got`). Yeniden bağlama, kanca veya içe aktarma yamalama yöntemi yalnızca eski `__got` / `__la_symbol_ptr` bölümlerini denetliyorsa, modern `arm64e` ikililerindeki gerçek çağrı noktalarını gözden kaçırabilir. Bu bölümler hakkında daha fazla bilgi için [bu sayfaya](../macos-apps-inspecting-debugging-and-fuzzing/objects-in-memory.md) göz atın.
+- **`__LINKEDIT`**: Sembol, dizge ve yeniden konumlandırma tablosu girdileri gibi bağlayıcıya (dyld) yönelik bilgileri içerir. `__TEXT` veya `__DATA` içinde bulunmayan içerikler için genel bir kapsayıcıdır ve içeriği diğer yükleme komutlarında açıklanır.
+  - dyld bilgileri: Rebase, tembel olmayan/tembel/zayıf bağlama işlem kodları ve dışa aktarma bilgileri
   - Fonksiyon başlangıçları: Fonksiyonların başlangıç adresleri tablosu
-  - Data In Code: \_\_text içindeki veri adacıkları
-  - Sembol Tablosu: Binary'deki semboller
+  - Kod içindeki veriler: \_\_text içindeki veri adacıkları
+  - Sembol Tablosu: İkili dosyadaki semboller
   - Dolaylı Sembol Tablosu: İşaretçi/stub sembolleri
   - Dizge Tablosu
-  - Code Signature
-- **`__OBJC`**: Objective-C runtime tarafından kullanılan bilgileri içerir. Bu bilgiler \_\_DATA segmentinde, çeşitli \_\_objc\_\* bölümlerinde de bulunabilir.
-- **`__RESTRICT`**: **`__restrict`** adlı tek bir bölümü bulunan içeriksiz bir segmenttir (bu bölüm de boştur). Binary çalışırken DYLD ortam değişkenlerini yok saymasını sağlar.
+  - Kod İmzası
+- **`__OBJC`**: Objective-C çalışma zamanı tarafından kullanılan bilgileri içerir. Bu bilgiler \_\_DATA segmentinde, çeşitli \_\_objc\_\* bölümlerinde de bulunabilir.
+- **`__RESTRICT`**: **`__restrict`** adlı tek bir bölüm içeren (bu bölüm de boştur), içeriksiz bir segmenttir; ikili dosya çalıştırılırken DYLD ortam değişkenlerinin yok sayılmasını sağlar.
 
-Kodda görülebileceği gibi, **segmentler bayrakları da destekler** (ancak bunlar pek kullanılmaz):
+Kodda görülebileceği üzere, **segmentler bayrakları da destekler** (pek sık kullanılmasalar da):
 
-- `SG_HIGHVM`: Yalnızca Core (kullanılmıyor)
+- `SG_HIGHVM`: Yalnızca çekirdek için (kullanılmıyor)
 - `SG_FVMLIB`: Kullanılmıyor
-- `SG_NORELOC`: Segmentte relocation yok
-- `SG_PROTECTED_VERSION_1`: Şifreleme. Örneğin Finder tarafından `__TEXT` segmentindeki metni şifrelemek için kullanılır.
+- `SG_NORELOC`: Segmentte yeniden konumlandırma yok
+- `SG_PROTECTED_VERSION_1`: Şifreleme. Örneğin Finder tarafından `__TEXT` metin segmentini şifrelemek için kullanılır.
 
 ### **`LC_UNIXTHREAD/LC_MAIN`**
 
-**`LC_MAIN`**, giriş noktasını **entryoff özniteliğinde** içerir. Yükleme sırasında **dyld** bu değeri binary'nin (bellekteki) **taban adresine ekler**, ardından binary kodunun çalışmasını başlatmak için bu talimata **atlar**.
+**`LC_MAIN`** giriş noktasını **entryoff özniteliğinde** içerir. Yükleme sırasında **dyld** bu değeri (bellekteki) ikili dosyanın **taban adresine** **ekler** , ardından ikili dosyanın kodunun yürütülmesini başlatmak için **bu komuta atlar** .
 
-**`LC_UNIXTHREAD`**, ana thread başlatılırken register'ların sahip olması gereken değerleri içerir. Bu özellik kullanımdan kaldırılmış olsa da **`dyld`** hâlâ kullanır. Bununla ayarlanan register değerlerini şu şekilde görebilirsiniz:
+**`LC_UNIXTHREAD`** , ana iş parçacığı başlarken yazmaçların sahip olması gereken değerleri içerir. Bu özellik artık kullanımdan kaldırılmış olsa da **`dyld`** hâlâ bunu kullanır. Bununla ayarlanan yazmaç değerlerini şu komutla görmek mümkündür:
 
 ```bash
 otool -l /usr/lib/dyld
@@ -336,28 +336,28 @@ Load command 13
 {{#endref}}
 
 
-**Mach-O dosyasının code signature'ı** hakkında bilgi içerir. Yalnızca **signature blob'a** **işaret eden** bir **offset** içerir. Bu genellikle dosyanın en sonundadır.\
-Bu bölüm hakkında daha fazla bilgiyi [**bu blog yazısında**](https://davedelong.com/blog/2018/01/10/reading-your-own-entitlements/) ve [**bu gist'te**](https://gist.github.com/carlospolop/ef26f8eb9fafd4bc22e69e1a32b81da4) bulabilirsiniz.<sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
+**Macho-O dosyasının kod imzası** hakkında bilgi içerir. Yalnızca **imza blob'una** **işaret eden** bir **ofset** içerir. Bu genellikle dosyanın en sonunda bulunur.\
+Bu bölüm hakkında daha fazla bilgiyi [**bu blog yazısında**](https://davedelong.com/blog/2018/01/10/reading-your-own-entitlements/) ve [**bu gist'te**](https://gist.github.com/carlospolop/ef26f8eb9fafd4bc22e69e1a32b81da4).<sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 
 ### **`LC_ENCRYPTION_INFO[_64]`**
 
-Binary encryption desteği sağlar. Ancak elbette, bir saldırgan süreci ele geçirmeyi başarırsa belleği şifrelenmemiş hâlde dump edebilir.
+İkili dosya şifrelemesini destekler. Ancak elbette, bir saldırgan süreci ele geçirmeyi başarırsa belleği şifrelenmemiş hâlde dökebilir.
 
 ### **`LC_LOAD_DYLINKER`**
 
-Paylaşılan kütüphaneleri sürecin adres alanına eşleyen **dynamic linker executable'ının yolunu** içerir. **Değer her zaman `/usr/lib/dyld` olarak ayarlanır**. macOS'te dylib eşlemesinin kernel mode'da değil, **user mode'da** gerçekleştiğini belirtmek önemlidir.
+Paylaşılan kitaplıkları süreç adres alanına eşleyen **dinamik bağlayıcı yürütülebilir dosyasının yolunu** içerir. **Değer her zaman `/usr/lib/dyld` olarak ayarlanır**. macOS'te dylib eşlemesinin çekirdek kipinde değil, **kullanıcı kipinde** gerçekleştiğini belirtmek önemlidir.
 
 ### **`LC_IDENT`**
 
-Kullanım dışıdır; ancak panic durumunda dump oluşturacak şekilde yapılandırıldığında bir Mach-O core dump oluşturulur ve kernel sürümü `LC_IDENT` komutunda ayarlanır.
+Kullanımdan kalkmıştır; ancak panik durumunda döküm oluşturacak şekilde yapılandırıldığında Mach-O çekirdek dökümü oluşturulur ve çekirdek sürümü `LC_IDENT` komutunda ayarlanır.
 
 ### **`LC_UUID`**
 
-Rastgele bir UUID'dir. Doğrudan herhangi bir işe yaramaz, ancak XNU bunu süreç bilgilerinin geri kalanıyla birlikte önbelleğe alır. Crash report'larda kullanılabilir.
+Rastgele UUID. Tek başına pek bir işe yaramaz; ancak XNU bunu sürece ilişkin diğer bilgilerle birlikte önbelleğe alır. Çökme raporlarında kullanılabilir.
 
 ### **`LC_BUILD_VERSION`**
 
-Modern binary'lerde genellikle **hedef platformu**, **minimum OS sürümünü**, **SDK sürümünü** ve isteğe bağlı olarak bu slice'ı derlemek için kullanılan **tool sürümlerini** belirten bu komut bulunur. Offensive/reversing açısından bu, bir sample'ın nasıl derlendiğini belirlemek ve bir slice'ı farklı bir SDK veya deployment target ile derlenmiş garip universal binary'leri hızlıca tespit etmek için çok kullanışlıdır. Daha eski binary'lerde bunun yerine `LC_VERSION_MIN_*` kullanılabilir.
+Modern ikili dosyalarda genellikle **hedef platformu**, **minimum işletim sistemi sürümünü**, **SDK sürümünü** ve isteğe bağlı olarak bu dilimi derlemek için kullanılan **araç sürümlerini** bildiren bu komut bulunur. Saldırı analizi/tersine mühendislik açısından bu, bir örneğin nasıl derlendiğini belirlemek ve bir dilimin farklı bir SDK veya dağıtım hedefiyle derlendiği tuhaf evrensel ikili dosyaları hızla fark etmek için çok kullanışlıdır. Eski ikili dosyalarda bunun yerine hâlâ `LC_VERSION_MIN_*` kullanılıyor olabilir.
 
 ```bash
 vtool -show-build /bin/ls
@@ -366,16 +366,16 @@ otool -l /bin/ls | grep -A 8 LC_BUILD_VERSION
 
 ### **`LC_DYLD_ENVIRONMENT`**
 
-Süreci yürütülmeden önce dyld'ye environment variable'lar iletilmesini sağlar. Sürecin içinde arbitrary code yürütülmesine olanak tanıyabileceğinden bu çok tehlikeli olabilir. Bu nedenle bu load command yalnızca `#define SUPPORT_LC_DYLD_ENVIRONMENT` ile derlenen dyld'de kullanılır ve işleme yalnızca load path'leri belirten `DYLD_..._PATH` biçimindeki variable'larla sınırlandırılır.
+Süreç çalıştırılmadan önce dyld'ye ortam değişkenleri bildirmeyi sağlar. Bu oldukça tehlikeli olabilir; çünkü sürecin içinde gelişigüzel kod çalıştırılmasına olanak tanıyabilir. Bu nedenle bu yükleme komutu yalnızca `#define SUPPORT_LC_DYLD_ENVIRONMENT` ile derlenmiş dyld'de kullanılır ve işlemeyi, yükleme yollarını belirten `DYLD_..._PATH` biçimindeki değişkenlerle sınırlar.
 
-### **`LC_DYLD_EXPORTS_TRIE` and `LC_DYLD_CHAINED_FIXUPS`**
+### <span class="translation-source-anchor" id="lc_dyld_exports_trie-and-lc_dyld_chained_fixups"></span>**`LC_DYLD_EXPORTS_TRIE` ve `LC_DYLD_CHAINED_FIXUPS`**
 
-Güncel toolchain'ler, yalnızca eski `LC_DYLD_INFO[_ONLY]` opcode'larına güvenmek yerine export/bind/rebase metadata'sını sıklıkla bu command'lerde saklar. Her ikisi de **`__LINKEDIT`** içindeki bir bölüme işaret eden `linkedit_data_command` girdileridir:
+Yeni araç zincirleri, yalnızca eski `LC_DYLD_INFO[_ONLY]` işlem kodlarına güvenmek yerine dışa aktarma/bağlama/yeniden konumlandırma üst verilerini sıklıkla bu komutlarda saklar. Her ikisi de **`__LINKEDIT`** içine işaret eden `linkedit_data_command` girdileridir:
 
-- **`LC_DYLD_EXPORTS_TRIE`**: Image'ın export ettiği symbol'leri içeren kompakt bir trie.
-- **`LC_DYLD_CHAINED_FIXUPS`**: dyld'nin rebase ve bind işlemlerini uygulamak için kullandığı, segment başına fixup zincirleri. Apple Silicon'da birçok modern authenticated pointer fixup'ıyla da burada karşılaşırsınız.
+- **`LC_DYLD_EXPORTS_TRIE`**: Görüntünün dışa aktardığı sembolleri içeren kompakt trie.
+- **`LC_DYLD_CHAINED_FIXUPS`**: dyld'nin yeniden konumlandırmaları ve bağlamaları uygulamak için kullandığı, her segmente özgü düzeltme zincirleri. Apple Silicon'da birçok modern kimliği doğrulanmış işaretçi düzeltmesiyle de burada karşılaşırsınız.
 
-Bu metadata; import/export'ları yeniden oluştururken, `@rpath` ile yüklenen bir dependency'nin neden o şekilde çözümlendiğini anlamaya çalışırken veya modern bir `arm64e` hedefinde bir hook/rebinding girişiminin neden başarısız olduğunu incelerken çok kullanışlıdır. `dyld_info`, diskte bağımsız dosyalar olarak bulunmayan **yalnızca cache'te bulunan dylib path'leri** üzerinde de kullanılabilir. Birçok sistem kütüphanesinin yalnızca shared cache'te bulunduğu modern macOS'te bu çok kullanışlıdır.<sup>[[2]](#references)</sup>
+Bu üst veriler; içe/dışa aktarımları yeniden oluştururken, `@rpath` ile yüklenen bir bağımlılığın neden o şekilde çözümlendiğini anlamaya çalışırken veya modern bir `arm64e` hedefinde bir kanca/yeniden bağlama girişiminin neden başarısız olduğunu araştırırken çok kullanışlıdır. `dyld_info`, diskte bağımsız dosyalar olarak bulunmayan **yalnızca önbellekte bulunan dylib yolları** için de kullanılabilir. Birçok sistem kitaplığının yalnızca paylaşılan önbellekte bulunduğu modern macOS'te bu çok işe yarar.<sup>[[2]](#references)</sup>
 
 ```bash
 dyld_info -arch arm64e -exports -fixup_chains -fixup_chain_details /bin/ls
@@ -383,19 +383,19 @@ dyld_info -arch arm64e -exports -fixup_chains -fixup_chain_details /bin/ls
 
 ### **`LC_FILESET_ENTRY`**
 
-Bu modern load command, çoğunlukla **kernel collections / kernelcache-style filesets** incelenirken önem kazanır. Dış Mach-O, tek başına bir image'ı temsil etmek yerine bir container görevi görür ve her `LC_FILESET_ENTRY`, kendine ait path benzeri bir **entry id**, VM adresi ve dosya offset'i olan gömülü bir Mach-O'yu işaret eder. Modern macOS/iOS kernel bileşenlerini reverse engineering yaparken bu command, genellikle üst düzey container ile çıkarmak veya disassemble etmek istediğiniz gerçek image arasındaki bağlantıyı sağlar.
+Bu modern yükleme komutu en çok **çekirdek koleksiyonlarını / kernelcache tarzı dosya kümelerini** incelerken önem taşır. Tek başına bir görüntüyü temsil etmek yerine, dış Mach-O bir kapsayıcı görevi görür ve her `LC_FILESET_ENTRY`, kendine ait yol benzeri bir **giriş kimliği**, VM adresi ve dosya ofseti bulunan gömülü bir Mach-O'ya işaret eder. Modern macOS/iOS çekirdek bileşenlerini tersine mühendislikle inceliyorsanız bu komut, üst düzey kapsayıcı ile çıkarmak veya ayrıştırmak istediğiniz asıl görüntü arasında genellikle köprü görevi görür.
 
 ```bash
 otool -l /System/Library/KernelCollections/BootKernelExtensions.kc | grep -A 6 LC_FILESET_ENTRY
 ```
 
-Pratik çıkarım iş akışları için [macOS kernel extensions and kernelcache hakkındaki bu diğer sayfaya](../mac-os-architecture/macos-kernel-extensions.md) bakın.
+Pratik çıkarma iş akışları için [macOS çekirdek uzantıları ve kernelcache hakkındaki şu diğer sayfaya](../mac-os-architecture/macos-kernel-extensions.md) göz atın.
 
 ### **`LC_LOAD_DYLIB`**
 
-Bu yükleme komutu, **yükleyiciye** (dyld) söz konusu kütüphaneyi **yükleyip bağlamasını bildiren** bir **dinamik kütüphane** bağımlılığını açıklar. Mach-O ikilisinin gerektirdiği **her kütüphane için** bir `LC_LOAD_DYLIB` yükleme komutu bulunur.
+Bu yükleme komutu, **dinamik** bir **kitaplık** bağımlılığını tanımlar; bu bağımlılık, **yükleyiciye** (dyld) söz konusu kitaplığı **yükleyip bağlaması** için **talimat verir** . Mach-O ikili dosyasının gerektirdiği **her kitaplık için** bir `LC_LOAD_DYLIB` yükleme komutu bulunur.
 
-- Bu yükleme komutu, **`dylib_command`** türünde bir yapıdır (gerçek bağımlı dinamik kütüphaneyi açıklayan bir struct dylib içerir):
+- Bu yükleme komutu, **`dylib_command`** türünde bir yapıdır (gerçek bağımlı dinamik kitaplığı açıklayan bir dylib yapısı içerir):
 
 ```objectivec
 struct dylib_command {
@@ -414,7 +414,7 @@ struct dylib {
 
 ![LC DYLD ENVIRONMENT - LC LOAD DYLIB: uint32 t uyumluluk sürümü; / kitaplığın uyumluluk sürüm numarası /](<../../../images/image (486).png>)
 
-Bu bilgiyi CLI üzerinden de şu komutla alabilirsiniz:
+Bu bilgiyi CLI üzerinden de alabilirsiniz:
 
 ```bash
 otool -L /bin/ls
@@ -424,72 +424,72 @@ otool -L /bin/ls
 	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1319.0.0)
 ```
 
-Bazı olası malware ile ilişkili kütüphaneler:
+Kötü amaçlı yazılımla ilişkili olabilecek bazı kitaplıklar:
 
 - **DiskArbitration**: USB sürücülerini izleme
 - **AVFoundation:** Ses ve video yakalama
 - **CoreWLAN**: Wi-Fi taramaları.
 
 > [!TIP]
-> Bir Mach-O binary, **LC_MAIN** içinde belirtilen adresten **önce** **çalıştırılan** bir veya **daha fazla** **constructor** içerebilir.\
-> Constructor'ların offset'leri, **\_\_DATA_CONST** segmentindeki **\_\_mod_init_func** bölümünde tutulur.
+> Bir Mach-O ikilisi, **birden fazla** **kurucu** içerebilir; bunlar **LC_MAIN** içinde belirtilen adresten **önce** **çalıştırılır**.\
+> Herhangi bir kurucunun ofsetleri, **\_\_mod_init_func** bölümünde, **\_\_DATA_CONST** segmentinde tutulur.
 
-## **Mach-O Verileri**
+## <span class="translation-source-anchor" id="mach-o-data"></span>**Mach-O verileri**
 
-Dosyanın merkezinde, load-command bölgesinde tanımlanan çeşitli segmentlerden oluşan veri bölgesi bulunur. **Her segmentte çeşitli veri bölümleri bulunabilir** ve her bölüm belirli bir türe ait **kod veya veri** içerir.
+Dosyanın temelinde, yükleme komutları bölgesinde tanımlandığı gibi birkaç segmentten oluşan veri bölgesi bulunur. **Her segmentte çeşitli veri bölümleri barındırılabilir** ve her bölüm, belirli bir türe ait **kod veya verileri barındırır** .
 
 > [!TIP]
-> Veriler, temel olarak load command'ler **LC_SEGMENTS_64** tarafından yüklenen tüm **bilgileri** içeren bölümdür.
+> Veriler, temel olarak **LC_SEGMENTS_64** yükleme komutları tarafından yüklenen tüm **bilgileri** içeren kısımdır.
 
 ![https://www.oreilly.com/api/v2/epubs/9781785883378/files/graphics/B05055_02_38.jpg](<../../../images/image (507) (3).png>)
 
 Bunlar şunları içerir:
 
-- **Function table:** Program işlevleriyle ilgili bilgileri tutar.
-- **Symbol table**: Binary tarafından kullanılan harici işlevlerle ilgili bilgileri içerir.
+- **İşlev tablosu:** Program işlevleri hakkındaki bilgileri içerir.
+- **Sembol tablosu**: İkilinin kullandığı harici işlevler hakkındaki bilgileri içerir.
 - Ayrıca dahili işlevleri, değişken adlarını ve daha fazlasını da içerebilir.
 
-Bunu kontrol etmek için [**Mach-O View**](https://sourceforge.net/projects/machoview/) aracını kullanabilirsiniz:
+Bunu kontrol etmek için [**Mach-O Görünümü**](https://sourceforge.net/projects/machoview/) aracını kullanabilirsiniz:
 
 <figure><img src="../../../images/image (1120).png" alt=""><figcaption></figcaption></figure>
 
-Veya cli üzerinden:
+Ya da CLI üzerinden:
 
 ```bash
 size -m /bin/ls
 ```
 
-### Eklenen veriler ve geriye doğru ayrıştırılan ek katmanlar
+### <span class="translation-source-anchor" id="appended-data-and-reverse-parsed-overlays"></span>Eklenmiş veriler ve tersine ayrıştırılmış katmanlar
 
-Bir loader, yapılandırmayı adlandırılmış bir Mach-O bölümü yerine eklenen verilerde tutabilir. Ardından bir reverse parser, sondaki bir işaretçiyi referans alır, hemen öncesinde saklanan boyutu okur ve bu değeri kullanarak önceki blob'un konumunu bulup şifresini çözer. Gözlemlenen bir universal loader, XOR ile şifrelenmiş bir downloader URL'si için bu düzeni kullanıyordu:<sup>[[6]](#references)</sup>
+Bir yükleyici, yapılandırmayı adlandırılmış bir Mach-O bölümü yerine eklenmiş verilerde tutabilir. Ardından bir tersine ayrıştırıcı, bir son işaretçisini referans noktası alır, hemen öncesinde saklanan boyutu okur ve bu değeri kullanarak önceki blob'un konumunu bulup şifresini çözer. Gözlemlenen bir evrensel yükleyici, XOR ile şifrelenmiş indirici URL'si için bu düzeni kullanıyordu:<sup>[[6]](#references)</sup>
 
 ```text
 [XOR-encrypted URL][8-byte ciphertext length][SONOMAC1]
 ```
 
-Bilinmeyen bir binary'yi analiz ederken, tanınabilir son işaretçilerin çevresindeki baytları inceleyin ve dizelerin veya yapılandırmanın bir load-command bölümüne ait olduğunu varsaymadan önce geriye dönük tüm boyut hesaplamalarını izleyin. İşaretçi ve XOR anahtarı örneğe özgüdür; yeniden kullanılabilir teknik, kendi kendini tanımlayan sondur.
+Bilinmeyen bir ikiliyi tersine incelerken, tanınabilir son işaretçilerinin çevresindeki baytları inceleyin ve dizelerin veya yapılandırmanın bir yükleme komutu bölümüne ait olduğunu varsaymadan önce geriye doğru yapılan her boyut hesaplamasını izleyin. İşaretçi ve XOR anahtarı örneğe özgüdür; yeniden kullanılabilir teknik, kendi kendini tanımlayan son ektir.
 
-## Objective-C Yaygın Bölümleri
+## <span class="translation-source-anchor" id="objective-c-common-sections"></span>Objective-C Yaygın Bölümleri
 
-`__TEXT` segmentinde (r-x):
+Segmentul `__TEXT` (r-x):
 
-- `__objc_classname`: Sınıf adları (dizeler)
-- `__objc_methname`: Metot adları (dizeler)
-- `__objc_methtype`: Metot türleri (dizeler)
+- `__objc_classname`: Numele claselor (șiruri)
+- `__objc_methname`: Numele metodelor (șiruri)
+- `__objc_methtype`: Tipurile metodelor (șiruri)
 
-`__DATA` segmentinde (rw-):
+Segmentul `__DATA` (rw-):
 
-- `__objc_classlist`: Tüm Objective-C sınıflarına işaretçiler
-- `__objc_nlclslist`: Non-Lazy Objective-C sınıflarına işaretçiler
-- `__objc_catlist`: Category'lere işaretçi
-- `__objc_nlcatlist`: Non-Lazy Category'lere işaretçi
-- `__objc_protolist`: Protocol listesi
-- `__objc_const`: Sabit veriler
+- `__objc_classlist`: Pointeri către toate clasele Objective-C
+- `__objc_nlclslist`: Pointeri către clasele Objective-C Non-Lazy
+- `__objc_catlist`: Pointer către categorii
+- `__objc_nlcatlist`: Pointer către categorii Non-Lazy
+- `__objc_protolist`: Lista protocoalelor
+- `__objc_const`: Date constante
 - `__objc_imageinfo`, `__objc_selrefs`, `objc__protorefs`...
 
-Ayrıca bkz.: [Reflective Mach-O Loading](../macos-proces-abuse/reflective-mach-o-loading.md#activating-objective-c-metadata).
+Ayrıca bkz.: [Yansıtmalı Mach-O Yükleme](../macos-proces-abuse/reflective-mach-o-loading.md#activating-objective-c-metadata).
 
-## Swift
+## <span class="translation-source-anchor" id="swift"></span>Hızlı
 
 - `_swift_typeref`, `_swift3_capture`, `_swift3_assocty`, `_swift3_types, _swift3_proto`, `_swift3_fieldmd`, `_swift3_builtin`, `_swift3_reflstr`
 
@@ -497,13 +497,13 @@ Ayrıca bkz.: [Reflective Mach-O Loading](../macos-proces-abuse/reflective-mach-
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Mach-O dilimleri düşündüğünüz kadar basit değil](https://objective-see.org/blog/blog_0x80.html)
-- [2] [dyld_info(1) man sayfası](https://keith.github.io/xcode-man-pages/dyld_info.1.html)
-- [3] [Kendi Entitlements'ınızı Okuma](https://davedelong.com/blog/2018/01/10/reading-your-own-entitlements/)
-- [4] [carlospolop/machoreader.py (gist)](https://gist.github.com/carlospolop/ef26f8eb9fafd4bc22e69e1a32b81da4)
-- [5] [Apple Open Source - Mach-O `fat.h` ve `loader.h`](https://github.com/apple-oss-distributions/xnu/tree/main/EXTERNAL_HEADERS/mach-o)
-- [6] [Kaspersky Securelist - MacSync macOS stealer'ın yeni sürümü kripto meraklılarını ve geliştiricileri hedef alıyor](https://securelist.com/macsync-new-version/121383/)
-- [7] [The Art of Mac Malware, Volume 2 — Binary'leri Ayrıştırma](https://taomm.org/vol2/pdfs/CH%202%20Parsing%20Binaries.pdf)
-- [8] [Apple Developer — TN3126: Code Signing'in İç Yüzü: Hash'ler](https://developer.apple.com/documentation/technotes/tn3126-inside-code-signing-hashes.md)
-- [9] [Apple Developer — Uygulamalara ve binary'lere izin verme ve bunları reddetme](https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries.md)
+- [1] [Secțiunile Mach-O nu sunt atât de simple pe cât ai putea crede](https://objective-see.org/blog/blog_0x80.html)
+- [2] [Pagina de manual dyld_info(1)](https://keith.github.io/xcode-man-pages/dyld_info.1.html)
+- [3] [Cum să-ți citești propriile entitlements](https://davedelong.com/blog/2018/01/10/reading-your-own-entitlements/)
+- [4] [carlospolop/machoreader.py (kod parçası)](https://gist.github.com/carlospolop/ef26f8eb9fafd4bc22e69e1a32b81da4)
+- [5] [Apple Open Source - Mach-O `fat.h` și `loader.h`](https://github.com/apple-oss-distributions/xnu/tree/main/EXTERNAL_HEADERS/mach-o)
+- [6] [Kaspersky Securelist - O nouă versiune a programului de furt de date MacSync pentru macOS vizează pasionații de criptomonede și dezvoltatorii](https://securelist.com/macsync-new-version/121383/)
+- [7] [Arta malware-ului pentru Mac, volumul 2 — Analizarea binarelor](https://taomm.org/vol2/pdfs/CH%202%20Parsing%20Binaries.pdf)
+- [8] [Apple Developer — TN3126: În interiorul semnării codului: hash-uri](https://developer.apple.com/documentation/technotes/tn3126-inside-code-signing-hashes.md)
+- [9] [Apple Developer — Permiterea și blocarea aplicațiilor și a binarelor](https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries.md)
 {{#include ../../../banners/hacktricks-training.md}}

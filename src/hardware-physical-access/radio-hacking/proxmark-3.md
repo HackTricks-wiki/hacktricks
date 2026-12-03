@@ -2,17 +2,17 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Proxmark3 ile RFID Sistemlerine Saldırma
+## <span class="translation-source-anchor" id="attacking-rfid-systems-with-proxmark3"></span>Proxmark3 ile RFID Sistemlerine Saldırma
 
-Aktif olarak bakımı yapılan RRG/Iceman Proxmark3 istemcisini ve buna uygun firmware'i yükleyin; aşağıda gösterilen eski komutlar değişmiş olabileceğinden komut sözdizimini kullandığınız sürümle doğrulayın.<sup>[[1]](#references)[[5]](#references)</sup>
+Aktif olarak sürdürülen RRG/Iceman Proxmark3 istemcisini ve eşleşen ürün yazılımını yükleyin; aşağıda gösterilen eski komutlar değişmiş olabileceğinden, komut sözdizimini kullandığınız derlemeyle doğrulayın.<sup>[[1]](#references)[[5]](#references)</sup>
 
-### MIFARE Classic 1KB'ye Saldırma
+### <span class="translation-source-anchor" id="attacking-mifare-classic-1kb"></span>MIFARE Classic 1KB'ye Saldırma
 
-MIFARE Classic 1K, **16 sektöre** sahiptir ve her sektörde **16 baytlık 4 blok** bulunur. Üretici bloğu 0, UID/üretici verilerini içerir ve orijinal NXP kartlarda salt okunurdur; özel klon veya “magic” kartlar bu bloğun yeniden yazılmasına izin verebilir.<sup>[[1]](#references)[[2]](#references)</sup>\
-Her sektöre erişmek için, her sektörün **3. bloğunda** (sektör trailer'ı) saklanan **2 anahtara** (**A** ve **B**) ihtiyacınız vardır. Sektör trailer'ı ayrıca, bu iki anahtarı kullanarak **her bloktaki** **okuma ve yazma** izinlerini belirleyen **access bit'leri** de saklar.\
-Örneğin, ilk anahtarı biliyorsanız okuma, ikinci anahtarı biliyorsanız yazma izni vermek için 2 anahtar kullanışlıdır.
+MIFARE Classic 1K, her biri **4 bloktan** oluşan **16 sektöre** sahiptir; her blok **16 bayttır**. Üretici bloğu 0, UID/üretici verilerini içerir ve gerçek NXP kartlarında salt okunurdur; özel klon veya “sihirli” kartlar bu bloğun yeniden yazılmasına izin verebilir.<sup>[[1]](#references)[[2]](#references)</sup>\
+Her sektöre erişmek için **2 anahtara** (**A** ve **B**) ihtiyacınız vardır; bu anahtarlar **her sektörün 3. bloğunda** (sektör fragmanında) saklanır. Sektör fragmanı ayrıca, 2 anahtarı kullanarak **her blok** için **okuma ve yazma** izinlerini belirleyen **erişim bitlerini** de saklar.\
+Örneğin, ilkini biliyorsanız okuma, ikincisini biliyorsanız yazma izni vermek için 2 anahtar kullanışlıdır.
 
-Birkaç saldırı gerçekleştirilebilir
+Çeşitli saldırılar gerçekleştirilebilir
 
 ```bash
 proxmark3> hf mf #List attacks
@@ -33,15 +33,15 @@ proxmark3> hf mf eget 01 # Read block 1
 proxmark3> hf mf wrbl 01 B FFFFFFFFFFFF 000102030405060708090a0b0c0d0e0f # Write to the card
 ```
 
-Proxmark3, hassas verileri bulmaya çalışmak için **Tag ile Reader arasındaki iletişimi dinleme** gibi başka işlemler de yapmanıza olanak tanır. Bu kartta, **kullanılan kriptografik işlemler zayıf** olduğundan, Proxmark3 ile iletişimi sniff edip kullanılan anahtarı hesaplayabilirsiniz; düz metin ve şifreli metin bilindiğinde anahtar hesaplanabilir (`mfkey64` aracı).<sup>[[3]](#references)</sup>
+Proxmark3, hassas verileri bulmaya çalışmak için **Etiket ile Okuyucu arasındaki iletişimi** **dinleme** gibi başka işlemlere de olanak tanır. Bu kartta, kullanılan anahtarı hesaplamak için iletişimi dinleyebilirsiniz; çünkü kullanılan **kriptografik işlemler zayıftır** ve açık metin ile şifreli metni bilerek anahtarı hesaplayabilirsiniz (`mfkey64` aracı).<sup>[[3]](#references)</sup>
 
-#### MiFare Classic üzerinde saklanan değeri kötüye kullanmak için hızlı iş akışı
+#### <span class="translation-source-anchor" id="mifare-classic-quick-workflow-for-stored-value-abuse"></span>MiFare Classic'te saklanan değerin kötüye kullanımına yönelik hızlı iş akışı
 
-Anahtar kurtarma, bakiye farklarını karşılaştırma, bütünlük alanı ve UID kopyalama adımlarını; Proxmark3 istemci dökümü ve magic card sınırlamaları da dahil olmak üzere, [MiFare Classic çevrimdışı saklanan değer manipülasyonu](pentesting-rfid.md#mifare-classic-offline-stored-value-tampering-broken-crypto1) sayfasında bulabilirsiniz.
+Anahtar kurtarma, bakiye farklarını belirleme, bütünlük alanı ve UID klonlama adımları (Proxmark3 istemci dökümü ve sihirli kart sınırlamaları dahil) için [MiFare Classic'te çevrimdışı saklanan değerin değiştirilmesi](pentesting-rfid.md#mifare-classic-offline-stored-value-tampering-broken-crypto1) sayfasına bakın.
 
-### Ham Komutlar
+### <span class="translation-source-anchor" id="raw-commands"></span>Ham Komutlar
 
-IoT sistemleri bazen **markasız veya ticari olmayan etiketler** kullanır. Bu durumda, etiketlere özel **raw komutlar** göndermek için Proxmark3 kullanabilirsiniz.
+IoT sistemlerinde bazen **markasız veya ticari olmayan etiketler** kullanılır. Bu durumda, etiketlere özel **ham komutlar göndermek** için Proxmark3'ü kullanabilirsiniz.
 
 ```bash
 proxmark3> hf search UID : 80 55 4b 6c ATQA : 00 04
@@ -53,24 +53,24 @@ TYPE : NXP MIFARE CLASSIC 1k | Plus 2k SL1
   Valid ISO14443A Tag Found - Quitting Search
 ```
 
-Bu bilgilerle kart ve onunla iletişim kurma yöntemi hakkında bilgi aramayı deneyebilirsiniz. Proxmark3, şu şekilde raw komutlar göndermenizi sağlar: `hf 14a raw -p -b 7 26`
+Bu bilgilerle kart ve kartla iletişim kurma yöntemi hakkında bilgi arayabilirsiniz. Proxmark3 şu tür ham komutlar gönderebilir: `hf 14a raw -p -b 7 26`
 
-### Betikler
+### <span class="translation-source-anchor" id="scripts"></span>Komut Dosyaları
 
-Proxmark3 yazılımı, basit görevleri gerçekleştirmek için kullanabileceğiniz önceden yüklenmiş **otomasyon betikleri** listesiyle birlikte gelir. Listenin tamamını görüntülemek için `script list` komutunu kullanın. Ardından `script run` komutunu ve betiğin adını kullanın:
+Proxmark3 yazılımı, basit görevleri gerçekleştirmek için kullanabileceğiniz önceden yüklenmiş bir **otomasyon komut dosyaları** listesiyle birlikte gelir. Listenin tamamını görmek için `script list` komutunu kullanın. Ardından `script run` komutunu, komut dosyasının adını ekleyerek çalıştırın:
 
 ```
 proxmark3> script run mfkeys
 ```
 
-Bir **valid card**'ın verilerini kopyaladıktan sonra **tag reader**'ları **fuzz testine tabi tutmak** için bir script oluşturabilirsiniz: bir veya daha fazla rastgele **byte**'ı rastgele hale getiren bir **Lua script** yazıp her iterasyonda **reader**'ın çöküp çökmediğini kontrol edin.
+Etiket okuyucularını **fuzz testine tabi tutmak** için bir komut dosyası oluşturabilirsiniz. Bunun için **geçerli bir kartın** verilerini kopyaladıktan sonra bir veya daha fazla rastgele **baytı** **rastgeleleştiren** bir **Lua komut dosyası** yazın ve herhangi bir yinelemede **okuyucunun çöküp çökmediğini** kontrol edin.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Proxmark3 wiki: HF MIFARE](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Mifare)
-- [2] [Proxmark3 wiki: HF Magic cards](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Magic-cards)
+- [1] [Proxmark3 wiki'si: HF MIFARE](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Mifare)
+- [2] [Proxmark3 wiki: HF Magic kartları](https://github.com/RfidResearchGroup/proxmark3/wiki/HF-Magic-cards)
 - [3] [NXP'nin MIFARE Classic Crypto1 hakkındaki açıklaması](https://www.mifare.net/en/products/chip-card-ics/mifare-classic/security-statement-on-crypto1-implementations/)
-- [4] [KioSoft Stored Value'da NFC kartı güvenlik açığının istismarı (SEC Consult)](https://sec-consult.com/vulnerability-lab/advisory/nfc-card-vulnerability-exploitation-leading-to-free-top-up-kiosoft-payment-solution/)
+- [4] [NFC-kartı güvenlik açığının KioSoft Stored Value’da istismarı (SEC Consult)](https://sec-consult.com/vulnerability-lab/advisory/nfc-card-vulnerability-exploitation-leading-to-free-top-up-kiosoft-payment-solution/)
 - [5] [RRG/Iceman Proxmark3 — Linux kurulumu](https://github.com/RfidResearchGroup/proxmark3/blob/master/doc/md/Installation_Instructions/Linux-Installation-Instructions.md)
 
 {{#include ../../banners/hacktricks-training.md}}

@@ -2,17 +2,17 @@
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Bağlam
+## <span class="translation-source-anchor" id="context"></span>Bağlam
 
-Linux normalde programları diskte veya bellekte depolanan çalıştırılabilir dosyalardan çalıştırır. Bir çalıştırılabilir dosyayı yol adı veya dosya tanımlayıcısı üzerinden tanıyabilir; bu nedenle normal bir dosya sistemi yol adı her zaman gerekli değildir.<sup>[[2]](#references)</sup>
+Linux normalde programları diskte veya bellekte saklanan çalıştırılabilir dosyalardan yürütür. Çalıştırılabilir bir dosyayı yol adı veya dosya tanımlayıcısıyla belirleyebilir; bu nedenle normal bir dosya sistemi yol adı her zaman gerekli değildir.<sup>[[2]](#references)</sup>
 
-DDexec / EverythingExec, **zaten çalışan bir sürecin** belleğini kullanır. [Linux Fileless Execution](../../../post-exploitation/linux-fileless-execution.md) sayfasında anonim dosya çalıştırma ve ilgili tespit ve adli veri toplama konuları ele alınır; [Memory Bypasses overview](index.html#memory-bypasses) sayfasında ayrıca MemExec ve Memdlopen bağlantıları bulunur.<sup>[[1]](#references)</sup>
+DDexec / EverythingExec, **zaten çalışan bir sürecin** belleğini kullanır. [Linux'ta Dosyasız Yürütme](../../../post-exploitation/linux-fileless-execution.md) sayfası, anonim dosyaların yürütülmesini ve bununla ilişkili tespit ve adli inceleme için veri toplamayı ele alır; [Bellek Atlatmaları genel bakışı](index.html#memory-bypasses) da MemExec ve Memdlopen'a bağlantı verir.<sup>[[1]](#references)</sup>
 
-Bu teknik, **salt okunur, noexec, dosya adı whitelist'i ve hash whitelist'i gibi yaygın koruma tekniklerini bypass etmenizi** sağlar.<sup>[[1]](#references)</sup>
+Bu teknik, **salt okunur, noexec, dosya adı beyaz listeye alma ve karma beyaz listeye alma gibi yaygın koruma tekniklerini atlatmanıza** olanak tanır.<sup>[[1]](#references)</sup>
 
-## Bağımlılıklar
+## <span class="translation-source-anchor" id="dependencies"></span>Bağımlılıklar
 
-Betik, çalışmak için aşağıdaki araçlara ihtiyaç duyar. Bu araçların saldırdığınız sistemde erişilebilir olması gerekir (varsayılan olarak hepsini her yerde bulabilirsiniz):
+Son betiğin çalışması için aşağıdaki araçlara bağlıdır; saldırdığınız sistemde bunlara erişilebilmesi gerekir (varsayılan olarak hepsini her yerde bulabilirsiniz):
 
 ```
 dd
@@ -28,44 +28,44 @@ tr
 base64
 ```
 
-## Teknik
+## <span class="translation-source-anchor" id="the-technique"></span>Teknik
 
-Bir sürecin belleğini istediğiniz gibi değiştirebiliyorsanız süreci ele geçirebilirsiniz. Bu, mevcut bir süreci ele geçirip başka bir programla değiştirmek için kullanılabilir. Bunu `ptrace()` syscall'ını kullanarak (syscall çalıştırma yeteneğinizin veya sistemde gdb'nin bulunmasının gerektiği bir yöntem) ya da daha ilginç bir şekilde `/proc/$pid/mem` dosyasına yazarak yapabiliriz.<sup>[[1]](#references)</sup>
+Bir sürecin belleğini istediğiniz gibi değiştirebiliyorsanız o sürecin kontrolünü ele geçirebilirsiniz. Bu, zaten var olan bir süreci ele geçirip başka bir programla değiştirmenizi sağlar. Bunu `ptrace()` sistem çağrısını kullanarak (sistem çağrılarını yürütme yeteneğine sahip olmanız veya sistemde gdb'nin bulunması gerekir) ya da daha ilginç bir şekilde `/proc/$pid/mem` dosyasına yazarak gerçekleştirebiliriz.<sup>[[1]](#references)</sup>
 
-`/proc/$pid/mem` dosyası, bir sürecin tüm adres alanının bire bir eşlemesidir (_ör._ x86-64'te `0x0000000000000000` ile `0x7ffffffffffff000` arası). Bu, dosyadan `x` ofsetinde okuma veya dosyaya yazmanın, `x` sanal adresindeki içeriği okumak veya değiştirmekle aynı olduğu anlamına gelir.
+`/proc/$pid/mem` dosyası, bir sürecin tüm adres alanının bire bir eşlemesidir (_ör._ x86-64'te `0x0000000000000000` ile `0x7ffffffffffff000` arası). Bu, bu dosyada `x` ofsetinden okumanın veya bu ofsete yazmanın, `x` sanal adresindeki içeriği okumak veya değiştirmekle aynı olduğu anlamına gelir.
 
-Şimdi çözmemiz gereken dört temel sorun var:
+Şimdi, çözmemiz gereken dört temel sorun var:
 
-- Genellikle dosyayı yalnızca root ve dosyanın sahibi olan program değiştirebilir.
+- Genel olarak, dosyayı yalnızca root ve programın sahibi değiştirebilir.
 - ASLR.
-- Programın adres alanında eşlenmemiş bir adrese okumaya veya yazmaya çalışırsak G/Ç hatası alırız.
+- Programın adres alanında eşlenmemiş bir adresten okumaya veya bu adrese yazmaya çalışırsak G/Ç hatası alırız.
 
-Bu sorunların kusursuz olmasalar da işe yarayan çözümleri var:
+Bu sorunların mükemmel olmasalar da işe yarayan çözümleri var:
 
-- Çoğu kabuk yorumlayıcısı, alt süreçlere aktarılacak dosya tanıtıcıları oluşturulmasına izin verir. Yazma izinleriyle kabuğun `mem` dosyasına işaret eden bir fd oluşturabiliriz... böylece bu fd'yi kullanan alt süreçler kabuğun belleğini değiştirebilir.
-- ASLR sorun bile değil; sürecin adres alanı hakkında bilgi edinmek için kabuğun `maps` dosyasını veya procfs'deki başka bir dosyayı inceleyebiliriz.
-- Bu nedenle dosyada `lseek()` kullanmamız gerekiyor. Kabuğun içinden bunu ancak adı kötüye çıkmış `dd` ile yapabiliriz.
+- Çoğu kabuk yorumlayıcısı, daha sonra alt süreçlere devredilecek dosya tanımlayıcıları oluşturulmasına izin verir. Yazma izinleriyle kabuğun `mem` dosyasına işaret eden bir fd oluşturabiliriz... böylece bu fd'yi kullanan alt süreçler kabuğun belleğini değiştirebilir.
+- ASLR sorun bile değil; sürecin adres alanı hakkında bilgi edinmek için kabuğun `maps` dosyasını veya procfs'deki başka herhangi bir dosyayı kontrol edebiliriz.
+- Bu nedenle dosyada `lseek()` kullanmamız gerekiyor. Kabuktan bunu, namıdiğer `dd`'yi kullanmadan yapmak mümkün değil.
 
-### Daha ayrıntılı olarak
+### <span class="translation-source-anchor" id="in-more-detail"></span>Ayrıntılı açıklama
 
-Adımlar oldukça basit ve anlamak için herhangi bir uzmanlık gerektirmiyor:<sup>[[1]](#references)</sup>
+Adımlar görece kolaydır ve anlamak için herhangi bir uzmanlık gerektirmez:<sup>[[1]](#references)</sup>
 
-- Çalıştırmak istediğimiz ikili dosyayı ve loader'ı ayrıştırıp ihtiyaç duydukları eşlemeleri buluruz. Ardından, genel olarak her `execve()` çağrısında kernel'ın yaptığı adımların aynısını gerçekleştirecek bir "shell"code hazırlarız:
-  - Söz konusu eşlemeleri oluştururuz.
-  - İkili dosyaları bu eşlemelere okuruz.
-  - İzinleri ayarlarız.
-  - Son olarak stack'i programın argümanlarıyla başlatır ve yardımcı vektörü (loader'ın ihtiyaç duyduğu) yerleştiririz.
-  - Loader'a atlayıp geri kalanını ona bırakırız (programın ihtiyaç duyduğu kütüphaneleri yüklemesini).
-- Sürecin, çalıştırdığı syscall'dan sonra döneceği adresi `syscall` dosyasından alırız.
-- Çalıştırılabilir olan bu konumu, shellcode'umuzla üzerine yazarız (`mem` aracılığıyla yazılamayan sayfaları değiştirebiliriz).
-- Çalıştırmak istediğimiz programı sürecin stdin'ine aktarırız (söz konusu "shell"code tarafından `read()` ile okunur).
-- Bu noktada programımız için gerekli kütüphaneleri yüklemek ve programa atlamak loader'a kalır.
+- Çalıştırmak istediğimiz ikili dosyayı ve yükleyiciyi ayrıştırarak ihtiyaç duydukları eşlemeleri bulun. Ardından, genel olarak her `execve()` çağrısında çekirdeğin yaptığı adımların aynısını gerçekleştirecek bir "kabuk" kodu hazırlayın:
+  - Söz konusu eşlemeleri oluşturun.
+  - İkili dosyaları bu eşlemelere okuyun.
+  - İzinleri ayarlayın.
+  - Son olarak, yığını programın argümanlarıyla başlatın ve yardımcı vektörü (yükleyicinin ihtiyaç duyduğu) yerleştirin.
+  - Yükleyiciye atlayın ve gerisini onun yapmasına izin verin (programın ihtiyaç duyduğu kitaplıkları yüklesin).
+- İşlem yürüttüğü sistem çağrısından sonra hangi adrese dönecekse bu adresi `syscall` dosyasından alın.
+- Yürütülebilir olan bu konumun üzerine kabuk kodumuzu yazın (`mem` aracılığıyla yazılamayan sayfaları değiştirebiliriz).
+- Çalıştırmak istediğimiz programı işlemin standart girdisine aktarın (söz konusu "kabuk" kodu tarafından `read()` ile okunacaktır).
+- Bu noktada gerekli kitaplıkları programımız için yüklemek ve programa atlamak yükleyiciye kalır.
 
-**Araca** [**https://github.com/arget13/DDexec**](https://github.com/arget13/DDexec) **göz atın.**<sup>[[1]](#references)</sup>
+**Araca** [**https://github.com/arget13/DDexec**](https://github.com/arget13/DDexec) adresinden göz atın.<sup>[[1]](#references)</sup>
 
 ## EverythingExec
 
-`dd` için birkaç alternatif var. Bunlardan biri olan `tail`, şu anda `mem` dosyasında `lseek()` yapmak için kullanılan varsayılan programdır (`dd` kullanmanın tek amacı buydu). Bu alternatifler şunlardır:<sup>[[1]](#references)</sup>
+`dd` için birkaç alternatif vardır. Bunlardan biri olan `tail`, şu anda `mem` dosyasında `lseek()` işlemi yapmak için kullanılan varsayılan programdır (`dd` kullanmanın tek amacı da buydu). Bu alternatifler şunlardır:<sup>[[1]](#references)</sup>
 
 ```bash
 tail
@@ -74,13 +74,13 @@ cmp
 xxd
 ```
 
-`SEEKER` değişkenini ayarlayarak kullanılan seeker'ı değiştirebilirsiniz, _ör._:
+`SEEKER` değişkenini ayarlayarak kullanılan arayıcıyı değiştirebilirsiniz; _ör._:
 
 ```bash
 SEEKER=cmp bash ddexec.sh ls -l <<< $(base64 -w0 /bin/ls)
 ```
 
-Scriptte, henüz uygulanmamış başka bir geçerli seeker bulursanız `SEEKER_ARGS` değişkenini ayarlayarak yine de onu kullanabilirsiniz:
+Betikte uygulanmamış başka bir geçerli arayıcı bulursanız, `SEEKER_ARGS` değişkenini ayarlayarak yine de kullanabilirsiniz:
 
 ```bash
 SEEKER=xxd SEEKER_ARGS='-s $offset' zsh ddexec.sh ls -l <<< $(base64 -w0 /bin/ls)

@@ -1,105 +1,122 @@
-# cgroup Namespace
+# <span class="translation-source-anchor" id="cgroup-namespace"></span>cgroup Ad Alanı
 
 {{#include ../../../../../banners/hacktricks-training.md}}
 
-## Genel Bakış
+## <span class="translation-source-anchor" id="overview"></span>Genel bakış
 
-cgroup namespace, cgroups'un yerini almaz ve kaynak sınırlarını kendisi uygulamaz. Bunun yerine, **cgroup hiyerarşisinin** işlem tarafından **nasıl göründüğünü** değiştirir. Başka bir deyişle, görünür cgroup path bilgilerini sanallaştırır; böylece workload, host hiyerarşisinin tamamı yerine container kapsamlı bir görünüm görür.
+cgroup ad alanı cgroup’ların yerini almaz ve kaynak sınırlarını kendi başına uygulamaz. Bunun yerine, süreç için **cgroup hiyerarşisinin nasıl göründüğünü** değiştirir. Başka bir deyişle, görünür cgroup yolu bilgilerini sanallaştırır; böylece iş yükü, ana makinenin tüm hiyerarşisi yerine kapsayıcıya özel bir görünüm görür.
 
-Bu temel olarak bir görünürlük ve bilgi azaltma özelliğidir. Ortamın kendi kendine yeterli görünmesine yardımcı olur ve host'un cgroup düzeni hakkında daha az bilgi açığa çıkarır. Bu önemsiz görünebilir; ancak host yapısına gereksiz görünürlük reconnaissance'a yardımcı olabileceği ve ortama bağlı exploit zincirlerini basitleştirebileceği için yine de önemlidir.
+Bu özellik temel olarak görünürlüğü ve bilgi miktarını azaltmaya yöneliktir. Ortamın kendi başına yeterli görünmesine yardımcı olur ve ana makinenin cgroup düzeni hakkında daha az bilgi açığa çıkarır. Bu kulağa önemsiz gelebilir, ancak ana makinenin yapısına gereksiz görünürlük sağlamak keşif çalışmalarına yardımcı olabileceği ve ortama bağlı istismar zincirlerini basitleştirebileceği için yine de önemlidir.
 
-## Çalışma Şekli
+## <span class="translation-source-anchor" id="operation"></span>İşleyiş
 
-Özel bir cgroup namespace olmadan bir işlem, makinenin hiyerarşisinin gereğinden daha büyük bir bölümünü açığa çıkaran host-relative cgroup path'lerini görebilir. Özel bir cgroup namespace ile `/proc/self/cgroup` ve ilgili gözlemler, container'ın kendi görünümüne daha yerel hale gelir. Bu, özellikle workload'un daha temiz ve host hakkında daha az bilgi açığa çıkaran bir ortam görmesini isteyen modern runtime stack'lerinde faydalıdır.
+Özel bir cgroup ad alanı olmadığında süreç, makinenin hiyerarşisinin gerekenden daha fazlasını açığa çıkaran, ana makineye göre tanımlanmış cgroup yollarını görebilir. Özel bir cgroup ad alanı kullanıldığında, `/proc/self/cgroup` ve benzeri gözlemler kapsayıcının kendi görünümüyle daha sınırlı hâle gelir. Bu, özellikle iş yüküne ana makine hakkında daha az bilgi veren, daha temiz bir ortam sunmak isteyen modern çalışma zamanı yığınlarında kullanışlıdır.
 
-Sanallaştırma yalnızca `/proc/<pid>/cgroup`'u değil, `/proc/<pid>/mountinfo`'yu da etkiler. Farklı bir cgroup-namespace perspektifinden başka bir işlemi okuduğunuzda, namespace root'unuzun dışındaki path'ler başında `../` bileşenleriyle gösterilir. Bu, delegated subtree'nizin üst tarafını gördüğünüze dair kullanışlı bir ipucudur. Labs ve post-exploitation için önemli bir ayrıntı şudur: yeni oluşturulan bir cgroup namespace, `mountinfo`'nun yeni root'u düzgün şekilde yansıtabilmesi için çoğu zaman **bu namespace'in içinden bir cgroupfs remount** gerektirir. Aksi takdirde `/..` gibi bir mount root görmeye devam edebilirsiniz; bu da namespace'in kendisi zaten değişmiş olsa bile inherited mount'un hâlâ ancestor-rooted bir görünüm sunduğu anlamına gelir.<sup>[[1]](#references)</sup>
+Sanallaştırma yalnızca `/proc/<pid>/mountinfo` öğesini değil, `/proc/<pid>/cgroup` öğesini de etkiler. Başka bir cgroup ad alanı perspektifinden farklı bir süreci okuduğunuzda, ad alanı kökünüzün dışındaki yollar başlarında `../` bileşenleriyle gösterilir. Bu, yetkilendirilen alt ağacınızın üzerindeki bir yere baktığınızı anlamak için kullanışlı bir ipucudur. Laboratuvar çalışmaları ve istismar sonrası analizler için önemli bir ayrıntı: yeni oluşturulan bir cgroup ad alanında, `mountinfo` yeni kökü düzgün biçimde yansıtmadan önce genellikle **bu ad alanının içinden cgroupfs dosya sistemini yeniden bağlamak** gerekir. Aksi hâlde `/..` gibi bir bağlama kökü görmeye devam edebilirsiniz. Bu, ad alanının kendisi zaten değişmiş olsa bile devralınan bağlamanın hâlâ bir ata köküne dayalı görünümü açığa çıkardığı anlamına gelir.<sup>[[1]](#references)</sup>
 
-## Lab
+## <span class="translation-source-anchor" id="lab"></span>Laboratuvar
 
-Bir cgroup namespace'i şu şekilde inceleyebilirsiniz:
+Bir cgroup ad alanını şu komutla inceleyebilirsiniz:
+
 ```bash
 sudo unshare --cgroup --mount --fork bash
 cat /proc/self/cgroup
 cat /proc/self/mountinfo | grep cgroup
 ls -l /proc/self/ns/cgroup
 ```
-`mountinfo`'nun yeni cgroup-namespace root'unu daha net göstermesini istiyorsanız, cgroup filesystem'ini yeni namespace'in içinden yeniden mount edin ve tekrar karşılaştırın:
+
+`mountinfo` yeni cgroup ad alanı kökünü daha net göstersin istiyorsanız, yeni ad alanının içinden cgroup dosya sistemini yeniden bağlayın ve tekrar karşılaştırın:
+
 ```bash
 mount --make-rslave /
 umount /sys/fs/cgroup 2>/dev/null
 mount -t cgroup2 none /sys/fs/cgroup 2>/dev/null
 cat /proc/self/mountinfo | grep cgroup
 ```
-Ve runtime davranışını şununla karşılaştırın:
+
+Çalışma zamanı davranışını da şu komutla karşılaştırın:
+
 ```bash
 docker run --rm debian:stable-slim cat /proc/self/cgroup
 docker run --rm --cgroupns=host debian:stable-slim cat /proc/self/cgroup
 ```
-Değişiklik çoğunlukla process'in neleri görebildiğiyle ilgilidir; cgroup enforcement'ın mevcut olup olmadığıyla değil.
 
-## Security Impact
+Değişiklik, cgroup kısıtlamalarının uygulanıp uygulanmamasından çok sürecin neleri görebildiğiyle ilgilidir.
 
-cgroup namespace, en iyi **visibility-hardening layer** olarak anlaşılmalıdır. Tek başına, container'da writable cgroup mounts, broad capabilities veya tehlikeli bir cgroup v1 ortamı varsa breakout'u engellemez. Ancak host cgroup namespace'i paylaşılıyorsa process, sistemin nasıl organize edildiği hakkında daha fazla bilgi edinir ve host-relative cgroup path'lerini diğer gözlemlerle eşleştirmeyi daha kolay bulabilir.
+## <span class="translation-source-anchor" id="security-impact"></span>Güvenlik Etkisi
 
-**cgroup v2** üzerinde namespace biraz daha önemli hâle gelir; çünkü delegation kuralları daha sıkıdır. Hierarchy `nsdelegate` ile mount edilmişse kernel, cgroup namespace'lerini delegation sınırları olarak ele alır: ancestor control files'ın delegatee'nin erişim alanı dışında kalması beklenir ve namespace root'unda yapılan write işlemleri `cgroup.procs`, `cgroup.threads` ve `cgroup.subtree_control` gibi delegation-safe files ile sınırlandırılır.<sup>[[2]](#references)</sup> Bu yine namespace'i tek başına bir escape primitive hâline getirmez; ancak compromised workload'un neleri inceleyebileceğini ve güvenli şekilde nerede sub-cgroup'lar oluşturabileceğini değiştirir.
+cgroup ad alanını en iyi **görünürlüğü güçlendiren bir katman** olarak anlayabilirsiniz. Kapsayıcıda yazılabilir cgroup bağlamaları, geniş yetkiler veya riskli bir cgroup v1 ortamı varsa bu özellik tek başına kapsayıcıdan kaçışı engellemez. Ancak ana makinenin cgroup ad alanı paylaşılıyorsa süreç, sistemin nasıl düzenlendiği hakkında daha fazla bilgi edinir ve ana makineye göre tanımlanmış cgroup yollarını diğer gözlemlerle eşleştirmeyi daha kolay bulabilir.
 
-Dolayısıyla bu namespace genellikle container breakout writeup'larının başrolünde yer almasa da host information leakage'i en aza indirme ve cgroup delegation'ını kısıtlama yönündeki daha geniş hedefe katkıda bulunur.
+**cgroup v2** üzerinde, yetkilendirme kuralları daha sıkı olduğundan ad alanı biraz daha önem kazanmaya başlar. Hiyerarşi `nsdelegate` ile bağlanmışsa çekirdek, cgroup ad alanlarını yetki devri sınırları olarak ele alır: üst denetim dosyalarının, yetkiyi devralanın erişemeyeceği yerde kalması beklenir, ve ad alanı kökündeki yazma işlemleri `cgroup.procs`, `cgroup.threads` ve `cgroup.subtree_control` gibi yetki devrine uygun dosyalarla sınırlandırılır.<sup>[[2]](#references)</sup> Bu, ad alanını tek başına bir kaçış aracına dönüştürmez, ancak ele geçirilmiş bir iş yükünün neleri inceleyebileceğini ve alt cgroup'ları güvenli biçimde nerede oluşturabileceğini değiştirir.
 
-## Abuse
+Bu nedenle bu ad alanı, kapsayıcıdan kaçış yazılarında genellikle başrolde olmasa da ana makineden bilgi sızıntısını en aza indirme ve cgroup yetki devrini kısıtlama yönündeki daha geniş amaca katkıda bulunur.
 
-Anlık abuse değeri çoğunlukla reconnaissance'tır. Host cgroup namespace'i paylaşılıyorsa görünür path'leri karşılaştırın ve host'u açığa çıkaran hierarchy ayrıntılarını arayın:
+## <span class="translation-source-anchor" id="abuse"></span>Kötüye Kullanım
+
+Kötüye kullanım açısından ilk elde edilen değer çoğunlukla keşiftir. Ana makinenin cgroup ad alanı paylaşılıyorsa görünür yolları karşılaştırın ve ana makineyi açığa çıkaran hiyerarşi ayrıntılarını arayın:
+
 ```bash
 readlink /proc/self/ns/cgroup
 cat /proc/self/cgroup
 cat /proc/1/cgroup 2>/dev/null
 cat /proc/self/mountinfo | grep cgroup
 ```
-Yazılabilir cgroup yolları da açığa çıkıyorsa, bu görünürlüğü tehlikeli legacy arayüzler için yapılan bir aramayla birleştirin:
+
+Yazılabilir cgroup yolları da açıksa, bu görünürlüğü tehlikeli eski arayüzleri aramakla birleştirin:
+
 ```bash
 find /sys/fs/cgroup -maxdepth 3 -name release_agent 2>/dev/null -exec ls -l {} \;
 find /sys/fs/cgroup -maxdepth 3 -writable 2>/dev/null | head -n 50
 ```
-Namespace'in kendisi nadiren anında escape sağlar, ancak cgroup tabanlı abuse primitive'lerini test etmeden önce ortamı haritalamayı genellikle kolaylaştırır.
 
-Hızlı bir runtime gerçeklik kontrolü, attack path'ini önceliklendirmeye de yardımcı olur. Docker, `--cgroupns=host|private` seçeneklerini sunarken Podman `host`, `private`, `container:<id>` ve `ns:<path>` seçeneklerini destekler. Özellikle Podman'da varsayılan değer genellikle **cgroup v1'de `host`**, **cgroup v2'de ise `private`** olduğundan, yalnızca cgroup sürümünü belirlemek bile tam OCI config'ini incelemeden önce hangi namespace durumunun daha olası olduğunu gösterir.
+Ad alanı tek başına nadiren anında kaçış sağlar, ancak cgroup tabanlı kötüye kullanım yöntemlerini denemeden önce ortamın haritasını çıkarmayı çoğu zaman kolaylaştırır.
 
-### Modern v2 Recon: Bu, Delegated Bir Subtree mi?
+Saldırı yoluna öncelik vermek için çalışma zamanı yapılandırmasını hızlıca kontrol etmek de yararlıdır. Docker, `--cgroupns=host|private` seçeneğini sunarken Podman `host`, `private`, `container:<id>` ve `ns:<path>` değerlerini destekler. Özellikle Podman'da varsayılan genellikle cgroup v1'de **`host`** , cgroup v2'de ise **`private`** olur; dolayısıyla yalnızca cgroup sürümünü belirlemek bile OCI yapılandırmasının tamamını incelemeden önce hangi ad alanı yapılandırmasının daha olası olduğunu gösterir.
 
-Modern host'larda ilgi çekici soru çoğu zaman `release_agent` değil; mevcut process'in, nested group'lar oluşturmak için yeterli görünürlüğe veya write access'e sahip delegated bir **cgroup v2** subtree içinde çalışıp çalışmadığıdır:
+### <span class="translation-source-anchor" id="modern-v2-recon-is-this-a-delegated-subtree"></span>Modern v2 Keşfi: Bu, Yetki Devredilmiş Bir Alt Ağaç mı?
+
+Modern ana makinelerde asıl soru çoğu zaman `release_agent` değil, geçerli sürecin, iç içe gruplar oluşturmak için yeterli görünürlüğe veya yazma erişimine sahip, yetki devredilmiş bir **cgroup v2** alt ağacında bulunup bulunmadığıdır:
+
 ```bash
 stat -fc %T /sys/fs/cgroup
 cat /sys/fs/cgroup/cgroup.controllers 2>/dev/null
 cat /sys/fs/cgroup/cgroup.subtree_control 2>/dev/null
 cat /sys/fs/cgroup/cgroup.events 2>/dev/null
 ```
-Faydalı yorum:
 
-- `cgroup2fs`, unified v2 hierarchy içinde olduğunuz anlamına gelir; bu nedenle klasik, yalnızca v1'e özgü `release_agent` zincirleri ilk tahmininiz olmamalıdır.
-- `cgroup.controllers`, parent'tan hangi controller'ların kullanılabildiğini ve dolayısıyla mevcut subtree'nin children'lara potansiyel olarak neleri aktarabileceğini gösterir.
-- `cgroup.subtree_control`, descendants için hangi controller'ların gerçekten etkinleştirildiğini gösterir.
-- `cgroup.events`, `populated=0/1` değerlerini sunar; bu, bir subtree'nin boş hale gelip gelmediğini izlemek için kullanışlıdır, ancak v1 `release_agent` gibi bir host-code-execution primitive değildir.
+Yararlı yorumlama:
 
-Başka bir process namespace'ini doğrudan incelemek için zaten yeterli privilege'a sahipseniz, görünümleri şununla karşılaştırın:
+- `cgroup2fs`, birleşik v2 hiyerarşisinde olduğunuz anlamına gelir; bu nedenle yalnızca v1'de bulunan klasik `release_agent` zincirlerini ilk olasılık olarak değerlendirmeyi bırakmalısınız.
+- `cgroup.controllers`, üst öğeden hangi denetleyicilerin kullanılabildiğini ve dolayısıyla geçerli alt ağacın çocuklarına neleri aktarabileceğini gösterir.
+- `cgroup.subtree_control`, alt öğeler için gerçekte hangi denetleyicilerin etkinleştirildiğini gösterir.
+- `cgroup.events`, bir alt ağacın boşalıp boşalmadığını izlemeye yarayan `populated=0/1` bilgisini sunar; ancak v1'deki `release_agent` gibi ana makinede kod yürütme sağlayan bir yöntem **değildir** .
+
+Başka bir sürecin ad alanını doğrudan incelemeye yetecek ayrıcalığınız zaten varsa görünümleri şu komutla karşılaştırın:
+
 ```bash
 nsenter -t <pid> -C -- bash
 readlink /proc/self/ns/cgroup
 cat /proc/self/cgroup
 ```
-### Tam Örnek: Paylaşılan cgroup Namespace + Yazılabilir cgroup v1
 
-cgroup namespace tek başına genellikle escape için yeterli değildir. Pratik escalation, host'u açığa çıkaran cgroup path'lerinin yazılabilir cgroup v1 interface'leriyle birleştirilmesiyle gerçekleşir:
+### <span class="translation-source-anchor" id="full-example-shared-cgroup-namespace--writable-cgroup-v1"></span>Tam Örnek: Paylaşılan cgroup Ad Alanı + Yazılabilir cgroup v1
+
+cgroup ad alanı tek başına genellikle kaçış için yeterli değildir. Pratikte ayrıcalık yükseltme, ana makineyi açığa çıkaran cgroup yolları yazılabilir cgroup v1 arayüzleriyle birleştirildiğinde gerçekleşir:
+
 ```bash
 cat /proc/self/cgroup
 find /sys/fs/cgroup -maxdepth 3 -name release_agent 2>/dev/null
 find /sys/fs/cgroup -maxdepth 3 -name notify_on_release 2>/dev/null | head
 ```
-Bu dosyalara erişilebiliyor ve yazılabiliyorsa, [cgroups.md](../cgroups.md) içindeki tam `release_agent` exploitation flow'una hemen pivot edin. Etki, container içinden host üzerinde kod çalıştırılmasıdır.
 
-Writable cgroup interfaces olmadan etki genellikle reconnaissance ile sınırlıdır.
+Bu dosyalara erişilebiliyor ve yazılabiliyorsa, hemen [cgroups.md](../cgroups.md) içindeki tam `release_agent` istismar akışına geçin. Etkisi, kapsayıcının içinden ana makinede kod yürütülmesidir.
 
-## Kontroller
+Yazılabilir cgroup arayüzleri yoksa, etki genellikle keşifle sınırlı kalır.
 
-Bu komutların amacı, process'in private cgroup namespace view'e sahip olup olmadığını veya gerçekten ihtiyaç duyduğundan daha fazla host hiyerarşisi bilgisi öğrenip öğrenmediğini görmektir.
+## <span class="translation-source-anchor" id="checks"></span>Kontroller
+
+Bu komutların amacı, sürecin özel bir cgroup ad alanı görünümüne sahip olup olmadığını veya ana makine hiyerarşisi hakkında gerekenden fazlasını öğrenip öğrenmediğini görmektir.
+
 ```bash
 readlink /proc/self/ns/cgroup       # Namespace identifier for cgroup view
 cat /proc/self/cgroup               # Visible cgroup paths from inside the workload
@@ -108,18 +125,19 @@ stat -fc %T /sys/fs/cgroup          # cgroup2fs -> v2 unified hierarchy
 cat /sys/fs/cgroup/cgroup.controllers 2>/dev/null
 mount | grep cgroup
 ```
-Burada ilginç olanlar:
 
-- Namespace identifier, ilgilendiğiniz bir host process ile eşleşiyorsa cgroup namespace paylaşılmış olabilir.
-- `/proc/self/cgroup` içindeki host'u açığa çıkaran path'ler veya `mountinfo` içindeki ancestor-rooted girdiler, doğrudan exploit edilebilir olmasalar bile faydalı reconnaissance bilgileridir.
-- `cgroup2fs` kullanılıyorsa, eski v1 primitive'lerinin hâlâ mevcut olduğunu varsaymak yerine delegation, görünür controller'lar ve yazılabilir subtree'lere odaklanın.
-- cgroup mount'ları da yazılabilirse görünürlük sorusu çok daha önemli hâle gelir.
+Burada dikkat edilmesi gerekenler:
 
-Cgroup namespace, birincil escape-prevention mechanism'ı olarak değil, visibility-hardening layer olarak değerlendirilmelidir. Host cgroup yapısının gereksiz şekilde açığa çıkarılması, attacker için reconnaissance değerini artırır.
+- Ad alanı tanımlayıcısı önem verdiğiniz bir ana makine süreciyle eşleşiyorsa cgroup ad alanı paylaşılmış olabilir.
+- `/proc/self/cgroup` içindeki ana makineyi açığa çıkaran yollar veya `mountinfo` içindeki ata köküne dayalı girdiler, doğrudan istismar edilebilir olmasalar bile keşif açısından faydalıdır.
+- `cgroup2fs` kullanılıyorsa eski v1 ilkelerinin hâlâ mevcut olduğunu varsaymak yerine yetki devrine, görünür denetleyicilere ve yazılabilir alt ağaçlara odaklanın.
+- Cgroup bağlamaları da yazılabilirse görünürlük sorusu çok daha önemli hâle gelir.
+
+Cgroup ad alanı, birincil bir kaçış önleme mekanizması olarak değil, görünürlüğü güçlendiren bir katman olarak ele alınmalıdır. Ana makinenin cgroup yapısını gereksiz yere açığa çıkarmak, saldırgana keşif açısından değer sağlar.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [cgroup_namespaces(7) — Linux manual page](https://man7.org/linux/man-pages/man7/cgroup_namespaces.7.html)
-- [2] [Control Group v2 — The Linux Kernel documentation](https://docs.kernel.org/admin-guide/cgroup-v2.html)
+- [1] [cgroup_namespaces(7) — Linux kılavuz sayfası](https://man7.org/linux/man-pages/man7/cgroup_namespaces.7.html)
+- [2] [Denetim Grubu v2 — Linux Çekirdeği belgeleri](https://docs.kernel.org/admin-guide/cgroup-v2.html)
 
 {{#include ../../../../../banners/hacktricks-training.md}}
