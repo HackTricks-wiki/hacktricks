@@ -1,157 +1,165 @@
-# Writable System PATH + DLL Hijacking Privilege Escalation
+# <span class="translation-source-anchor" id="writable-system-path--dll-hijacking-privilege-escalation"></span>लिखने योग्य सिस्टम PATH + DLL हाइजैकिंग से विशेषाधिकार वृद्धि
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## परिचय
+## <span class="translation-source-anchor" id="introduction"></span>परिचय
 
-यदि आप **system-wide `PATH` में किसी directory में लिख सकते हैं** (केवल अपने user `PATH` में नहीं), तो आप system पर **privileges escalate** करने में सक्षम हो सकते हैं।
+यदि आप **सिस्टम-व्यापी `PATH` की किसी डायरेक्टरी में लिख सकते हैं** (सिर्फ़ अपने उपयोगकर्ता `PATH` में नहीं), तो आप सिस्टम पर **विशेषाधिकार बढ़ा सकते हैं**।
 
-इसका दुरुपयोग **DLL hijacking** के माध्यम से किया जा सकता है, जब कोई अधिक-privileged service या process ऐसी DLL को load करने का प्रयास करता है जो उसके पहले के search locations में मौजूद नहीं होती और अंततः writable system `PATH` directory में खोजी जाती है।
+इसका दुरुपयोग **DLL हाइजैकिंग** के ज़रिए किया जा सकता है, जब अधिक विशेषाधिकार वाली कोई सेवा या प्रक्रिया ऐसी DLL लोड करने की कोशिश करती है जो उसके खोज के शुरुआती स्थानों में मौजूद नहीं होती और अंततः लिखने योग्य सिस्टम `PATH` डायरेक्टरी में खोजती है।
 
-एक writable Machine `PATH` entry केवल एक **primitive** है, code execution का प्रमाण नहीं। Standard search order का उपयोग करने वाले unpackaged application के लिए, `PATH` तक redirection, API sets, SxS, loaded-module list, KnownDLLs, application और Windows directories, तथा current directory के बाद पहुंचा जाता है। Full path या `LOAD_LIBRARY_SEARCH_*` / `SetDefaultDllDirectories` policy `PATH` को पूरी तरह exclude कर सकती है।<sup>[[4]](#references)</sup>
+लिखने योग्य Machine `PATH` प्रविष्टि केवल एक **आधारभूत क्षमता** है, कोड निष्पादन का प्रमाण नहीं। मानक खोज क्रम का उपयोग करने वाले अनपैकेज्ड ऐप्लिकेशन में, `PATH` तक पहुँचने से पहले रीडायरेक्शन, API सेट, SxS, लोड किए गए मॉड्यूल की सूची, KnownDLLs, ऐप्लिकेशन और Windows डायरेक्टरी, तथा मौजूदा डायरेक्टरी खोजी जाती हैं। पूरा पथ या `LOAD_LIBRARY_SEARCH_*` / `SetDefaultDllDirectories` नीति `PATH` को पूरी तरह बाहर रख सकती है।<sup>[[4]](#references)</sup>
 
-**DLL hijacking** के बारे में अधिक जानकारी के लिए देखें:
+**DLL हाइजैकिंग** के बारे में अधिक जानकारी के लिए देखें:
 
 {{#ref}}
 ./
 {{#endref}}
 
-## DLL Hijacking के साथ Privesc
+## <span class="translation-source-anchor" id="privesc-with-dll-hijacking"></span>DLL हाइजैकिंग से विशेषाधिकार वृद्धि
 
-### Missing DLL ढूंढना
+### <span class="translation-source-anchor" id="finding-a-missing-dll"></span>गुम DLL ढूँढ़ना
 
-सबसे पहले, ऐसे **process की पहचान करें** जो **अधिक privileges** के साथ चल रहा हो और **writable system `PATH` directory से DLL load** करने का प्रयास करता हो।
+सबसे पहले, **ऐसी प्रक्रिया पहचानें** जो **अधिक विशेषाधिकारों** के साथ चल रही हो और **लिखने योग्य सिस्टम `PATH` डायरेक्टरी से DLL लोड करने की कोशिश करती हो**।
 
-याद रखें कि यह technique केवल आपके **User PATH** पर नहीं, बल्कि **Machine/System PATH** entry पर निर्भर करती है। इसलिए, Procmon पर समय बिताने से पहले, **Machine PATH** entries को enumerate करना और यह जांचना उपयोगी है कि उनमें से कौन-सी writable हैं:<sup>[[1]](#references)</sup>
+ध्यान रखें कि यह तकनीक **Machine/System PATH** प्रविष्टि पर निर्भर करती है, केवल आपके **User PATH** पर नहीं। इसलिए, Procmon पर समय लगाने से पहले **Machine PATH** प्रविष्टियों की सूची बनाना और यह जाँचना उचित है कि उनमें से कौन-सी लिखने योग्य हैं:<sup>[[1]](#references)</sup>
+
 ```powershell
 $machinePath = [Environment]::GetEnvironmentVariable("Path", "Machine") -split ';' | Where-Object { $_ }
 $machinePath | ForEach-Object {
-$path = $_.Trim()
-if ($path) {
-Write-Host "`n[*] $path"
-icacls $path 2>$null
-}
+    $path = $_.Trim()
+    if ($path) {
+        Write-Host "`n[*] $path"
+        icacls $path 2>$null
+    }
 }
 ```
-ACL text भ्रामक हो सकता है, क्योंकि group membership, deny ACEs और inherited permissions परिणाम को प्रभावित करते हैं। अधिकृत test में, create/delete probe **वर्तमान token की effective access** की जाँच करता है (यह intrusive है और alerts उत्पन्न कर सकता है):<sup>[[1]](#references)</sup>
+
+ACL का पाठ भ्रामक हो सकता है, क्योंकि समूह सदस्यता, deny ACE और विरासत में मिली अनुमतियाँ परिणाम को प्रभावित करती हैं। अधिकृत परीक्षण में, create/delete जाँच **मौजूदा टोकन की प्रभावी पहुँच** जाँचती है (यह सिस्टम में हस्तक्षेप करती है और अलर्ट उत्पन्न कर सकती है):<sup>[[1]](#references)</sup>
+
 ```powershell
 $dirs = [Environment]::GetEnvironmentVariable('Path','Machine') -split ';' |
-ForEach-Object { [Environment]::ExpandEnvironmentVariables($_.Trim().Trim('"')) } |
-Where-Object { $_ } | Sort-Object -Unique
+    ForEach-Object { [Environment]::ExpandEnvironmentVariables($_.Trim().Trim('"')) } |
+    Where-Object { $_ } | Sort-Object -Unique
 foreach ($dir in $dirs) {
-if (-not (Test-Path -LiteralPath $dir -PathType Container)) { continue }
-$probe = Join-Path $dir ('.ht-write-' + [guid]::NewGuid().ToString('N') + '.tmp')
-try { [IO.File]::WriteAllBytes($probe, [byte[]]@()); Remove-Item -LiteralPath $probe -Force; "[WRITABLE] $dir" }
-catch { }
+    if (-not (Test-Path -LiteralPath $dir -PathType Container)) { continue }
+    $probe = Join-Path $dir ('.ht-write-' + [guid]::NewGuid().ToString('N') + '.tmp')
+    try { [IO.File]::WriteAllBytes($probe, [byte[]]@()); Remove-Item -LiteralPath $probe -Force; "[WRITABLE] $dir" }
+    catch { }
 }
 ```
-### Target का effective `PATH` confirm करें
 
-Registry से पढ़ा गया Machine `PATH` configuration data है; loader **target process** के environment block का उपयोग करता है। हर process का अपना environment block होता है, और कोई child सामान्यतः अपने parent के environment की copy inherit करता है। इसलिए, लंबे समय से चल रही service पुरानी value बनाए रख सकती है, और custom environment के साथ शुरू की गई service आपके shell में दिखाई देने वाली value से अलग हो सकती है। Target PID द्वारा exact directory के observed Procmon probe को ground truth मानें; lab में `PATH` बदलने के बाद, lookup न होने का निष्कर्ष निकालने से पहले संबंधित process tree को restart करें या reboot करें।<sup>[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="confirm-the-targets-effective-path"></span>लक्ष्य का प्रभावी `PATH` पुष्ट करें
 
-इन मामलों में समस्या यह है कि वे processes संभवतः पहले से चल रहे होते हैं। उन DLLs की पहचान करने के लिए जिन्हें services load करने का प्रयास करती हैं और load नहीं कर पातीं, Procmon को जितना जल्दी संभव हो launch करें (processes शुरू होने से पहले), फिर:
+रजिस्ट्री से पढ़ा गया Machine `PATH` कॉन्फ़िगरेशन डेटा है; लोडर **लक्ष्य प्रक्रिया** के environment block का उपयोग करता है। हर प्रक्रिया का अपना environment block होता है, और सामान्यतः कोई चाइल्ड प्रक्रिया अपने पैरेंट के environment की एक कॉपी विरासत में पाती है। इसलिए, लंबे समय से चल रही सेवा में पुराना मान बना रह सकता है, और कस्टम environment के साथ शुरू की गई सेवा का मान आपके शेल में दिखने वाले मान से अलग हो सकता है। लक्ष्य PID द्वारा ठीक उसी डायरेक्टरी की Procmon जाँच को वास्तविक स्थिति मानें; लैब में `PATH` बदलने के बाद, यह निष्कर्ष निकालने से पहले कि खोज नहीं होती, संबंधित प्रक्रिया ट्री को रीस्टार्ट करें या कंप्यूटर रीबूट करें।<sup>[[5]](#references)</sup>
+
+इन मामलों में समस्या यह है कि वे प्रक्रियाएँ शायद पहले से चल रही होती हैं। सेवाएँ जिन DLL को लोड करने की कोशिश करती हैं और लोड नहीं कर पातीं, उन्हें पहचानने के लिए Procmon को जितना हो सके उतनी जल्दी (प्रक्रियाएँ शुरू होने से पहले) लॉन्च करें, फिर:
 
 > [!WARNING]
-> Machine `PATH` में user-writable directory जोड़ने से **vulnerable condition बनती है**। ऐसा केवल isolated research VM में करें, ताकि पता लगाया जा सके कि कौन-से privileged processes `PATH` तक पहुंचते हैं; assessed host पर system configuration बदले बिना मौजूदा writable entry को monitor करें।<sup>[[1]](#references)</sup>
+> Machine `PATH` में उपयोगकर्ता द्वारा लिखी जा सकने वाली डायरेक्टरी जोड़ने से **कमज़ोर स्थिति बनती है**। यह केवल किसी पृथक शोध VM में करें, ताकि पता चल सके कि कौन-सी विशेषाधिकार-प्राप्त प्रक्रियाएँ `PATH` तक पहुँचती हैं; आकलन किए जा रहे होस्ट पर, सिस्टम कॉन्फ़िगरेशन बदले बिना मौजूदा लिखने योग्य प्रविष्टि की निगरानी करें।<sup>[[1]](#references)</sup>
 
-- `C:\privesc_hijacking` folder **Create** करें और path `C:\privesc_hijacking` को **System Path env variable** में जोड़ें। आप यह **manually** या **PS** से कर सकते हैं:
+- फ़ोल्डर `C:\privesc_hijacking` **बनाएँ** और **System Path env variable** में `C:\privesc_hijacking` पथ जोड़ें। आप यह **मैन्युअल रूप से** या **PS** से कर सकते हैं:
+
 ```bash
 # Set the folder path to create and check events for
 $folderPath = "C:\privesc_hijacking"
 
 # Create the folder if it does not exist
 if (!(Test-Path $folderPath -PathType Container)) {
-New-Item -ItemType Directory -Path $folderPath | Out-Null
+    New-Item -ItemType Directory -Path $folderPath | Out-Null
 }
 
 # Set the folder path in the System environment variable PATH
 $envPath = [Environment]::GetEnvironmentVariable("PATH", "Machine")
 if ($envPath -notlike "*$folderPath*") {
-$newPath = "$envPath;$folderPath"
-[Environment]::SetEnvironmentVariable("PATH", $newPath, "Machine")
+    $newPath = "$envPath;$folderPath"
+    [Environment]::SetEnvironmentVariable("PATH", $newPath, "Machine")
 }
 ```
-- **`procmon`** लॉन्च करें और **`Options`** --> **`Enable boot logging`** पर जाएँ तथा prompt में **`OK`** दबाएँ।
-- फिर **reboot** करें। कंप्यूटर के restart होने पर **`procmon`** जल्द से जल्द events **record** करना शुरू कर देगा।
-- **Windows** **start** होने के बाद **`procmon`** फिर से **execute** करें। यह आपको बताएगा कि यह चल रहा था और **पूछेगा कि क्या आप events को store करना चाहते हैं**। **yes** कहें और **events को file में store करें**।
-- **file** **generate** होने के **बाद**, खुली हुई **`procmon`** window को **close** करें और **events file** खोलें।
-- उन सभी DLLs को खोजने के लिए ये **filters** जोड़ें जिन्हें किसी **process ने writable System Path folder से load करने का प्रयास किया**:
+
+- **`procmon`** लॉन्च करें और **`Options`** --> **`Enable boot logging`** पर जाएँ, फिर प्रॉम्प्ट में **`OK`** दबाएँ।
+- इसके बाद, **रीबूट** करें। कंप्यूटर के रीस्टार्ट होने पर **`procmon`** जल्द से जल्द इवेंट **रिकॉर्ड करना** शुरू कर देगा।
+- जब **Windows** **शुरू हो जाए, तो `procmon` को फिर से चलाएँ**। यह बताएगा कि यह पहले से चल रहा था और **पूछेगा कि क्या आप** घटनाओं को किसी फ़ाइल में सहेजना चाहते हैं। **हाँ** कहें और **घटनाओं को फ़ाइल में सहेजें**।
+- **फ़ाइल** **बन** **जाने के** **बाद** , खुली हुई **`procmon`** विंडो **बंद करें और घटनाओं वाली फ़ाइल खोलें**।
+- लिखने योग्य System Path फ़ोल्डर से किसी **प्रक्रिया द्वारा लोड करने की कोशिश की गई** सभी DLL ढूँढ़ने के लिए ये **फ़िल्टर** जोड़ें:
 
 <figure><img src="../../../images/image (945).png" alt=""><figcaption></figcaption></figure>
 
 > [!TIP]
-> **Boot logging** केवल उन services के लिए आवश्यक है जो इतनी जल्दी start होती हैं कि अन्यथा observe नहीं की जा सकतीं। यदि आप **target service/program को on demand trigger कर सकते हैं** (उदाहरण के लिए, उसके COM interface के साथ interact करके, service को restart करके, या scheduled task को फिर से launch करके), तो आमतौर पर **`Path contains .dll`**, **`Result is NAME NOT FOUND`**, और **`Path begins with <writable_machine_path>`** जैसे filters के साथ normal Procmon capture रखना अधिक तेज होता है।
+> **बूट लॉगिंग की ज़रूरत केवल उन सेवाओं के लिए होती है जो इतनी जल्दी शुरू होती हैं** कि उन्हें अन्यथा देख पाना संभव नहीं होता। अगर आप **लक्ष्य सेवा/प्रोग्राम को ज़रूरत पड़ने पर शुरू कर सकते हैं** (उदाहरण के लिए, उसके COM इंटरफ़ेस से इंटरैक्ट करके, सेवा को रीस्टार्ट करके या शेड्यूल किए गए टास्क को फिर से लॉन्च करके), तो आम तौर पर **`Path contains .dll`**, **`Result is NAME NOT FOUND`** और **`Path begins with <writable_machine_path>`** जैसे फ़िल्टर के साथ सामान्य Procmon कैप्चर रखना ज़्यादा तेज़ रहता है।
 
-### छूटे हुए DLLs
+### <span class="translation-source-anchor" id="missed-dlls"></span>छूट गई DLLs
 
-इसे एक free **virtual (vmware) Windows 11 machine** में चलाने पर मुझे ये results मिले:
+एक मुफ़्त **वर्चुअल (vmware) Windows 11 मशीन** पर इसे चलाने पर मुझे ये नतीजे मिले:
 
 <figure><img src="../../../images/image (607).png" alt=""><figcaption></figcaption></figure>
 
-इस मामले में `.exe` results को ignore करें। Missing-DLL probes इनसे आए थे:
+इस मामले में, `.exe` के नतीजों को अनदेखा करें। DLL न मिलने की जाँचें इनसे आई थीं:
 
-| Service                         | Dll                | CMD line                                                             |
+| सेवा                         | DLL                | CMD लाइन                                                             |
 | ------------------------------- | ------------------ | -------------------------------------------------------------------- |
-| Task Scheduler (Schedule)       | WptsExtensions.dll | `C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule`          |
-| Diagnostic Policy Service (DPS) | Unknown.DLL        | `C:\Windows\System32\svchost.exe -k LocalServiceNoNetwork -p -s DPS` |
+| कार्य शेड्यूलर (शेड्यूल)       | WptsExtensions.dll | `C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule`          |
+| निदान नीति सेवा (DPS) | Unknown.DLL        | `C:\Windows\System32\svchost.exe -k LocalServiceNoNetwork -p -s DPS` |
 | ???                             | SharedRes.dll      | `C:\Windows\system32\svchost.exe -k UnistackSvcGroup`                |
 
-निम्न example इस article में वर्णित technique का उपयोग करता है, जिसमें [**privilege escalation के लिए `WptsExtensions.dll` का abuse**](https://juggernaut-sec.com/dll-hijacking/#Windows_10_Phantom_DLL_Hijacking_-_WptsExtensionsdll) किया गया है।<sup>[[3]](#references)</sup>
+यह उदाहरण इस लेख में बताई गई तकनीक का उपयोग करता है: [**विशेषाधिकार बढ़ाने के लिए `WptsExtensions.dll` का दुरुपयोग**](https://juggernaut-sec.com/dll-hijacking/#Windows_10_Phantom_DLL_Hijacking_-_WptsExtensionsdll)।<sup>[[3]](#references)</sup>
 
-### अन्य candidates जिन्हें triage करना उपयोगी है
+### <span class="translation-source-anchor" id="other-candidates-worth-triaging"></span>जाँच के योग्य अन्य संभावित विकल्प
 
-`WptsExtensions.dll` एक अच्छा example है, लेकिन यह privileged services में दिखाई देने वाला एकमात्र recurring **phantom DLL** नहीं है। Modern hunting rules और public hijack catalogs अभी भी इन जैसे names को track करते हैं:<sup>[[2]](#references)</sup>
+`WptsExtensions.dll` इसका एक अच्छा उदाहरण है, लेकिन यह एकमात्र बार-बार दिखाई देने वाली **फ़ैंटम DLL** नहीं है जो विशेषाधिकार प्राप्त सेवाओं में दिखती है। आधुनिक हंटिंग नियम और सार्वजनिक हाइजैक कैटलॉग अब भी ऐसे नामों पर नज़र रखते हैं:<sup>[[2]](#references)</sup>
 
-| Service / Scenario | Missing DLL | Notes |
+| सेवा / परिदृश्य | गुम DLL | टिप्पणियाँ |
 | --- | --- | --- |
-| Task Scheduler (`Schedule`) | `WptsExtensions.dll` | Client systems पर classic **SYSTEM** candidate। तब उपयोगी जब writable directory **Machine PATH** में हो और service startup के दौरान DLL को probe करे। |
-| NetMan on Windows Server | `wlanhlp.dll` / `wlanapi.dll` | **server editions** पर interesting, क्योंकि service **SYSTEM** के रूप में run होती है और कुछ builds में **normal user द्वारा on demand trigger की जा सकती है**, जिससे यह केवल reboot वाले cases से बेहतर बनती है। |
-| Connected Devices Platform Service (`CDPSvc`) | `cdpsgshims.dll` | आमतौर पर पहले **`NT AUTHORITY\LOCAL SERVICE`** मिलता है। यह अक्सर पर्याप्त होता है, क्योंकि token में **`SeImpersonatePrivilege`** होता है; इसलिए आप इसे [RoguePotato / PrintSpoofer](../roguepotato-and-printspoofer.md) के साथ chain कर सकते हैं। |
+| कार्य शेड्यूलर (`Schedule`) | `WptsExtensions.dll` | क्लाइंट सिस्टम पर एक पारंपरिक **SYSTEM** उम्मीदवार। यह तब उपयोगी है जब लिखने योग्य डायरेक्टरी **Machine PATH** में हो और सेवा स्टार्टअप के दौरान DLL की तलाश करती हो। |
+| Windows Server पर NetMan | `wlanhlp.dll` / `wlanapi.dll` | **सर्वर संस्करणों** के बारे में यह दिलचस्प है, क्योंकि सेवा **SYSTEM** के रूप में चलती है और कुछ बिल्ड में **एक सामान्य उपयोगकर्ता द्वारा मांग पर ट्रिगर की जा सकती है** , जिससे यह केवल रीबूट वाले मामलों से बेहतर बनती है। |
+| कनेक्टेड डिवाइसेज़ प्लेटफ़ॉर्म सेवा (`CDPSvc`) | `cdpsgshims.dll` | आमतौर पर पहले **`NT AUTHORITY\LOCAL SERVICE`** मिलता है। यह अक्सर पर्याप्त होता है, क्योंकि इस टोकन में **`SeImpersonatePrivilege`** होता है; इसलिए आप इसे [RoguePotato / PrintSpoofer](../roguepotato-and-printspoofer.md) के साथ जोड़ सकते हैं। |
 
-इन names को **triage hints** मानें, guaranteed wins नहीं: ये **SKU/build dependent** हैं और Microsoft releases के बीच behavior बदल सकता है। मुख्य बात यह है कि **Machine PATH को traverse करने वाली privileged services में missing DLLs** खोजें, विशेष रूप से तब जब service को **reboot के बिना फिर से trigger किया जा सके**।
+इन नामों को **प्रारंभिक जाँच के संकेत** मानें, पक्की सफलता नहीं: ये **SKU/बिल्ड पर निर्भर** हैं, और Microsoft रिलीज़ों के बीच व्यवहार बदल सकता है। मुख्य बात यह है कि **विशेषाधिकार-युक्त सेवाओं में अनुपलब्ध DLL खोजें, जो Machine PATH में खोज करती हैं**, खासकर यदि सेवा को **बिना रीबूट किए फिर से ट्रिगर किया जा सकता हो**।
 
-### weaponize करने से पहले candidate को validate करें
+### <span class="translation-source-anchor" id="validate-a-candidate-before-weaponizing-it"></span>उसे हथियार बनाने से पहले संभावित विकल्प की पुष्टि करें
 
-अपने आप में `NAME NOT FOUND` event पर्याप्त नहीं है। Payload रखने से पहले पूरी chain verify करें:<sup>[[1]](#references)[[4]](#references)</sup>
+सिर्फ़ `NAME NOT FOUND` इवेंट पर्याप्त नहीं है। पेलोड रखने से पहले पूरी प्रक्रिया की पुष्टि करें:<sup>[[1]](#references)[[4]](#references)</sup>
 
-1. Event अपेक्षित **PID, command line, service account और integrity level** से संबंधित हो, तथा missing path exact writable Machine `PATH` directory हो।
-2. उसी DLL basename के लिए कोई earlier directory `SUCCESS` return न करे, और module loaded-module list, KnownDLLs, redirection या SxS manifest द्वारा satisfied न हो।
-3. जब कोई low-privileged user intended trigger invoke करे, तब probe repeat हो। केवल boot वाला lookup usable है, लेकिन on-demand lookup की तुलना में operational रूप से काफी खराब है।
-4. Payload architecture process से match करे। यदि application बाद में exports resolve करती है, तो legitimate DLL को proxy करें या expected symbols export करें; [Creating and compiling DLLs](README.md#creating-and-compiling-dlls) देखें।
-5. पहले एक harmless canary DLL का उपयोग करें, जो PID, identity और timestamp record करे। Procmon में planted path से successful **`Load Image`** आवश्यक मानें, न कि यह assume करें कि पहले हुआ file probe execution का कारण बना।
+1. इवेंट अपेक्षित **PID, कमांड लाइन, सेवा खाते और इंटिग्रिटी स्तर** से संबंधित है, और अनुपलब्ध पथ Machine `PATH` की वही सटीक लिखने योग्य डायरेक्टरी है।
+2. उसी DLL बेसनेम के लिए, इससे पहले की कोई डायरेक्टरी `SUCCESS` नहीं लौटाती, और मॉड्यूल लोड किए गए मॉड्यूलों की सूची, KnownDLLs, रीडायरेक्शन या SxS मैनिफ़ेस्ट से उपलब्ध नहीं होता।
+3. कम विशेषाधिकार वाला उपयोगकर्ता अपेक्षित ट्रिगर चलाता है, तो यह प्रोब दोहराया जाता है। केवल बूट के समय होने वाली खोज का उपयोग किया जा सकता है, लेकिन संचालन के लिहाज़ से यह मांग पर होने वाले विकल्प से बहुत खराब है।
+4. पेलोड का आर्किटेक्चर प्रक्रिया से मेल खाता है। यदि एप्लिकेशन बाद में एक्सपोर्ट्स को रिज़ॉल्व करता है, तो वैध DLL को प्रॉक्सी करें या अपेक्षित सिंबल एक्सपोर्ट करें; देखें [DLL बनाना और कंपाइल करना](README.md#creating-and-compiling-dlls)।
+5. पहले एक अहानिकर कैनरी DLL इस्तेमाल करें, जो PID, पहचान और टाइमस्टैम्प दर्ज करे। Procmon में, यह मानने के बजाय कि पहले की फ़ाइल प्रोब से कोड चला, लगाए गए पथ से सफल **`Load Image`** होना आवश्यक मानें।
 
-### Exploitation
+### <span class="translation-source-anchor" id="exploitation"></span>दुरुपयोग
 
-**privileges escalate** करने के लिए **`WptsExtensions.dll`** को hijack करें। **path** और **name** ज्ञात होने के बाद malicious DLL generate करें।
+**विशेषाधिकार बढ़ाने** के लिए **`WptsExtensions.dll`** को हाइजैक करें। एक बार **पथ** और **नाम** पता चल जाएँ, तो दुर्भावनापूर्ण DLL बनाएँ।
 
-आप [**इनमें से किसी भी examples का उपयोग करने का प्रयास कर सकते हैं**](README.md#creating-and-compiling-dlls)। आप ऐसे payloads चला सकते हैं: rev shell प्राप्त करना, user जोड़ना, beacon execute करना...
+आप [**इनमें से कोई भी उदाहरण आज़मा सकते हैं**](README.md#creating-and-compiling-dlls)। आप ऐसे पेलोड चला सकते हैं: रिवर्स शेल प्राप्त करना, उपयोगकर्ता जोड़ना, बीकन चलाना...
 
 > [!WARNING]
-> ध्यान दें कि **सभी services** **`NT AUTHORITY\SYSTEM`** के रूप में **run नहीं होतीं**। कुछ **`NT AUTHORITY\LOCAL SERVICE`** के रूप में run होती हैं, जिसके पास **कम privileges** होते हैं, इसलिए इनमें से किसी service का abuse करने पर आप नया user create नहीं कर पाएँगे।\
-> हालांकि, उस account के पास **`SeImpersonatePrivilege`** user right होता है, इसलिए आप [**privileges escalate करने के लिए Potato suite का उपयोग कर सकते हैं**](../roguepotato-and-printspoofer.md)। इस मामले में, user create करने का प्रयास करने की तुलना में reverse shell बेहतर option है।
+> ध्यान दें कि **सभी सेवाएँ नहीं चलतीं** **`NT AUTHORITY\SYSTEM`** के रूप में। कुछ **`NT AUTHORITY\LOCAL SERVICE`** के रूप में चलती हैं, जिसके पास **कम विशेषाधिकार** होते हैं; इसलिए ऐसी किसी सेवा का दुरुपयोग करने से आप नया उपयोगकर्ता नहीं बना पाएँगे।\
+> हालाँकि, उस खाते को **`SeImpersonatePrivilege`** उपयोगकर्ता अधिकार प्राप्त है, इसलिए आप [**विशेषाधिकार बढ़ाने के लिए Potato suite का उपयोग कर सकते हैं**](../roguepotato-and-printspoofer.md)। इस मामले में, उपयोगकर्ता बनाने की कोशिश करने की तुलना में रिवर्स शेल बेहतर विकल्प है।
 
-**Task Scheduler** service सामान्यतः **`NT AUTHORITY\SYSTEM`** के रूप में run होती है, लेकिन actual deployment verify करें और execution identity का अनुमान केवल service name से न लगाएँ:<sup>[[3]](#references)</sup>
+**Task Scheduler** सेवा आम तौर पर **`NT AUTHORITY\SYSTEM`** के रूप में चलती है, लेकिन वास्तविक डिप्लॉयमेंट की पुष्टि करें और केवल सेवा के नाम से निष्पादन की पहचान का अनुमान न लगाएँ:<sup>[[3]](#references)</sup>
+
 ```powershell
 Get-CimInstance Win32_Service -Filter "Name='Schedule'" | Select-Object Name, StartName, State, PathName
 ```
-**malicious Dll generate करने के बाद** (_मेरे मामले में मैंने x64 rev shell का उपयोग किया और मुझे shell वापस मिल गई, लेकिन Defender ने उसे समाप्त कर दिया क्योंकि वह msfvenom से थी_), उसे writable System Path में **WptsExtensions.dll** नाम से save करें और computer को **restart** करें (या service को restart करें अथवा प्रभावित service/program को दोबारा चलाने के लिए जो भी आवश्यक हो, वह करें)।
 
-जब service दोबारा start होगी, तो **DLL load और execute होनी चाहिए** (यह जाँचने के लिए कि **library अपेक्षा के अनुसार load हुई है**, आप **Procmon** वाली trick को फिर से उपयोग कर सकते हैं)।
+**दुर्भावनापूर्ण Dll बनाने के बाद** (_मेरे मामले में मैंने x64 रिवर्स शेल इस्तेमाल किया और मुझे शेल वापस मिला, लेकिन Defender ने उसे मार दिया क्योंकि वह msfvenom से था_), इसे लिखने योग्य System Path में **WptsExtensions.dll** नाम से सहेजें और कंप्यूटर को **रीस्टार्ट** करें (या सेवा रीस्टार्ट करें अथवा प्रभावित सेवा/प्रोग्राम को फिर से चलाने के लिए जो भी करना पड़े, वह करें)।
+
+सेवा दोबारा शुरू होने पर, **DLL लोड और निष्पादित होना चाहिए** (यह जाँचने के लिए कि **लाइब्रेरी अपेक्षा के अनुसार लोड हुई**, आप **Procmon** वाली तरकीब **दोबारा इस्तेमाल** कर सकते हैं)।
 
 > [!NOTE]
-> Trigger करने से पहले cleanup की योजना बनाएँ। कोई service DLL को mapped रख सकती है और file को तब तक lock कर सकती है, जब तक वह stop न हो जाए; `WptsExtensions.dll` के लिए Task Scheduler को stop करने हेतु elevated rights आवश्यक हैं। इच्छित context प्राप्त करने के बाद, target को सुरक्षित रूप से stop करें, payload हटाएँ और केवल lab के लिए किए गए किसी भी `PATH` change को restore करें।<sup>[[1]](#references)</sup>
+> ट्रिगर करने से पहले सफ़ाई की योजना बनाएँ। कोई सेवा DLL को मैप करके रख सकती है और उसके रुकने तक फ़ाइल को लॉक कर सकती है; `WptsExtensions.dll` के लिए, Task Scheduler को रोकने हेतु उन्नत अधिकारों की आवश्यकता होती है। वांछित संदर्भ प्राप्त करने के बाद, लक्ष्य को सुरक्षित रूप से रोकें, पेलोड हटाएँ और केवल लैब के लिए किए गए किसी भी `PATH` बदलाव को वापस करें।<sup>[[1]](#references)</sup>
 
-### Remediation / detection
+### <span class="translation-source-anchor" id="remediation--detection"></span>उपचार / पहचान
 
-हर Machine `PATH` directory से कमजोर write grants हटाएँ और stale entries भी हटाएँ। Developers को trusted libraries को full path से load करना चाहिए या `SetDefaultDllDirectories` / `LoadLibraryEx` search flags के साथ resolution को सीमित करना चाहिए। Defenders, Machine `PATH` में हुए changes को privileged processes द्वारा non-system, user-writable directories से DLLs load करने के साथ correlate कर सकते हैं।<sup>[[2]](#references)[[4]](#references)</sup>
+Machine `PATH` की हर डायरेक्टरी से कमज़ोर लेखन अनुमतियाँ हटाएँ और पुरानी प्रविष्टियाँ मिटाएँ। डेवलपरों को पूरी पाथ के ज़रिए विश्वसनीय लाइब्रेरी लोड करनी चाहिए या `SetDefaultDllDirectories` / `LoadLibraryEx` के खोज फ़्लैग से रिज़ॉल्यूशन सीमित करना चाहिए। डिफेंडर, Machine `PATH` में बदलावों का उन विशेषाधिकार-प्राप्त प्रक्रियाओं से संबंध जोड़ सकते हैं जो गैर-सिस्टम, उपयोगकर्ता-लेखनीय डायरेक्टरी से DLL लोड करती हैं।<sup>[[2]](#references)[[4]](#references)</sup>
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [Windows DLL Hijacking (उम्मीद है) स्पष्ट किया गया](https://itm4n.github.io/windows-dll-hijacking-clarified/)
-- [2] [Persistence या Privilege Escalation के लिए लोड की गई संदिग्ध DLL](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)
-- [3] [DLL Hijacking – Windows Privilege Escalation](https://juggernaut-sec.com/dll-hijacking/#Windows_10_Phantom_DLL_Hijacking_-_WptsExtensionsdll)
-- [4] [Dynamic-link library search order](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order)
-- [5] [Environment Variables](https://learn.microsoft.com/en-us/windows/win32/procthread/environment-variables)
+- [2] [स्थायित्व या विशेषाधिकार वृद्धि के लिए संदिग्ध DLL लोड की गई](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)
+- [3] [DLL Hijacking – Windows में विशेषाधिकार वृद्धि](https://juggernaut-sec.com/dll-hijacking/#Windows_10_Phantom_DLL_Hijacking_-_WptsExtensionsdll)
+- [4] [डायनामिक-लिंक लाइब्रेरी का खोज क्रम](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order)
+- [5] [पर्यावरण चर](https://learn.microsoft.com/en-us/windows/win32/procthread/environment-variables)
 {{#include ../../../banners/hacktricks-training.md}}

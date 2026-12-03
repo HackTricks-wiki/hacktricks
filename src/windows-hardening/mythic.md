@@ -1,31 +1,31 @@
-# Mythic
+# <span class="translation-source-anchor" id="mythic"></span>मिथिक
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Mythic क्या है?
+## <span class="translation-source-anchor" id="what-is-mythic"></span>मिथिक क्या है?
 
-Mythic एक open-source, modular, collaborative command and control (C2) framework है, जिसे red teaming के लिए बनाया गया है। यह operators को Windows, Linux और macOS सहित अलग-अलग operating systems पर agents (payloads) को manage और deploy करने की सुविधा देता है। Mythic, multi-operator tasking, file handling, SOCKS/rpfwd management और payload generation के लिए browser UI उपलब्ध कराता है।
+मिथिक रेड टीमिंग के लिए बनाया गया एक ओपन-सोर्स, मॉड्यूलर और सहयोगात्मक कमांड एंड कंट्रोल (C2) फ़्रेमवर्क है। यह ऑपरेटरों को Windows, Linux और macOS सहित विभिन्न ऑपरेटिंग सिस्टम पर एजेंट (पेलोड) प्रबंधित करने और तैनात करने की सुविधा देता है। मिथिक बहु-ऑपरेटर टास्किंग, फ़ाइल प्रबंधन, SOCKS/rpfwd प्रबंधन और पेलोड जनरेशन के लिए ब्राउज़र UI प्रदान करता है।
 
-Monolithic frameworks के विपरीत, Mythic repository में स्वयं **payload types या C2 profiles शामिल नहीं होते**। Agents, wrappers और C2 profiles आमतौर पर external components के रूप में install किए जाते हैं और Mythic core से स्वतंत्र रूप से update किए जा सकते हैं।
+मोनोलिथिक फ़्रेमवर्क के विपरीत, मिथिक रिपॉज़िटरी में ही पेलोड प्रकार या C2 प्रोफ़ाइल **शामिल नहीं** होते। एजेंट, रैपर और C2 प्रोफ़ाइल आम तौर पर बाहरी घटकों के रूप में इंस्टॉल किए जाते हैं और मिथिक के कोर से स्वतंत्र रूप से अपडेट किए जा सकते हैं।
 
-### Installation
+### <span class="translation-source-anchor" id="installation"></span>इंस्टॉलेशन
 
-Mythic install करने के लिए, आधिकारिक **[Mythic repo](https://github.com/its-a-feature/Mythic)** में दिए गए निर्देशों का पालन करें। Mythic directory से एक आम bootstrap यह है:
+मिथिक इंस्टॉल करने के लिए, आधिकारिक **[मिथिक रिपॉज़िटरी](https://github.com/its-a-feature/Mythic)** में दिए गए निर्देशों का पालन करें। मिथिक डायरेक्टरी से आम तौर पर बूटस्ट्रैप करने का तरीका:
 
 ```bash
 sudo make
 sudo ./mythic-cli start
 ```
 
-यदि Mythic पहले से चल रहा है, तो आप आमतौर पर `./mythic-cli install github ...` से नया agent या profile जोड़ सकते हैं और फिर Mythic को restart कर सकते हैं या सीधे नया component शुरू कर सकते हैं।
+अगर मिथिक पहले से चल रहा है, तो आम तौर पर `./mythic-cli install github ...` कमांड से नया एजेंट या प्रोफ़ाइल जोड़ा जा सकता है। इसके बाद मिथिक को रीस्टार्ट करें या सीधे नया घटक शुरू करें।
 
-### Agents
+### <span class="translation-source-anchor" id="agents"></span>एजेंट
 
-Mythic कई agents को support करता है, जो **compromised systems पर tasks करने वाले payloads** होते हैं। प्रत्येक agent को विशिष्ट ज़रूरतों के अनुसार तैयार किया जा सकता है और यह अलग-अलग operating systems पर चल सकता है।
+मिथिक कई एजेंटों का समर्थन करता है, जो **समझौता किए गए सिस्टम पर कार्य करने वाले पेलोड हैं**। हर एजेंट को विशिष्ट आवश्यकताओं के अनुसार तैयार किया जा सकता है और वह अलग-अलग ऑपरेटिंग सिस्टम पर चल सकता है।
 
-डिफ़ॉल्ट रूप से Mythic में कोई agent इंस्टॉल नहीं होता। Open-source community agents [**https://github.com/MythicAgents**](https://github.com/MythicAgents) पर उपलब्ध हैं, और supported operating systems, payload formats, wrappers तथा C2 profiles को तुरंत जाँचने के लिए [**community feature matrix**](https://mythicmeta.github.io/overview/agent_matrix.html) उपयोगी है।<sup>[[1]](#references)</sup>
+डिफ़ॉल्ट रूप से मिथिक में कोई एजेंट इंस्टॉल नहीं होता। ओपन-सोर्स समुदाय के एजेंट [**https://github.com/MythicAgents**](https://github.com/MythicAgents) में उपलब्ध हैं, और समर्थित ऑपरेटिंग सिस्टम, पेलोड फ़ॉर्मैट, रैपर और C2 प्रोफ़ाइलों की तुरंत जाँच करने के लिए [**समुदाय फ़ीचर मैट्रिक्स**](https://mythicmeta.github.io/overview/agent_matrix.html) उपयोगी है।<sup>[[1]](#references)</sup>
 
-उस org से agent इंस्टॉल करने के लिए आप यह चला सकते हैं:
+उस संगठन से एजेंट इंस्टॉल करने के लिए यह कमांड चलाएँ:
 
 ```bash
 sudo ./mythic-cli install github https://github.com/MythicAgents/<agent-name>
@@ -33,83 +33,123 @@ sudo ./mythic-cli install github https://github.com/MythicAgents/Apollo.git
 sudo -E ./mythic-cli install github https://github.com/MythicAgents/Apollo.git
 ```
 
-`sudo -E` वाला तरीका तब उपयोगी होता है, जब आप non-root environment से install कर रहे हों। Mythic पहले से चल रहा हो, तब भी आप पिछले command से नए agents जोड़ सकते हैं।
+गैर-रूट परिवेश से इंस्टॉल करते समय `sudo -E` वाला रूप उपयोगी होता है। मिथिक पहले से चल रहा हो, तब भी आप पिछले कमांड से नए एजेंट जोड़ सकते हैं।
 
-### C2 Profiles
+### <span class="translation-source-anchor" id="c2-profiles"></span>C2 प्रोफ़ाइलें
 
-Mythic में C2 profiles यह तय करते हैं कि **agents, Mythic server से कैसे communicate करते हैं**। ये communication protocol, encryption methods और अन्य settings निर्दिष्ट करते हैं। आप Mythic web interface के ज़रिए C2 profiles बना और manage कर सकते हैं।
+मिथिक में C2 प्रोफ़ाइलें परिभाषित करती हैं कि **एजेंट मिथिक सर्वर से कैसे संवाद करते हैं**। वे संचार प्रोटोकॉल, एन्क्रिप्शन विधियाँ और अन्य सेटिंग निर्दिष्ट करती हैं। मिथिक वेब इंटरफ़ेस के माध्यम से आप C2 प्रोफ़ाइलें बना और प्रबंधित कर सकते हैं।
 
-डिफ़ॉल्ट रूप से Mythic बिना किसी profile के install होता है। हालाँकि, repo [**https://github.com/MythicC2Profiles**](https://github.com/MythicC2Profiles) से कुछ profiles download करना संभव है। इसके लिए यह command चलाएँ:
+डिफ़ॉल्ट रूप से मिथिक बिना किसी प्रोफ़ाइल के इंस्टॉल होता है। हालाँकि, रिपॉज़िटरी [**https://github.com/MythicC2Profiles**](https://github.com/MythicC2Profiles) से कुछ प्रोफ़ाइलें इस कमांड से डाउनलोड की जा सकती हैं:
 
 ```bash
 sudo ./mythic-cli install github https://github.com/MythicC2Profiles/<c2-profile>
 sudo ./mythic-cli install github https://github.com/MythicC2Profiles/http
 ```
 
-ध्यान में रखने योग्य operator-संबंधित मौजूदा profiles:
+फ़िलहाल ध्यान में रखने योग्य ऑपरेटर-संबंधी प्रोफ़ाइलें:
 
-- [`http`](https://github.com/MythicC2Profiles/http): बुनियादी asynchronous GET/POST traffic।
-- [`httpx`](https://github.com/MythicC2Profiles/httpx): अधिक flexible HTTP traffic, जिसमें कई callback domains, fail-over/round-robin rotation, custom headers/query parameters, और message transforms (`base64`, `base64url`, `xor`, `netbios`, `prepend`, `append`) शामिल हैं। इन्हें cookies, headers, query parameters या body में रखा जा सकता है।
-- [`dynamichttp`](https://github.com/MythicC2Profiles/dynamichttp): जब static `http` profile बहुत आसानी से पहचाना जा सके, तब JSON/TOML-आधारित HTTP message shaping।
+- [`http`](https://github.com/MythicC2Profiles/http): बुनियादी एसिंक्रोनस GET/POST ट्रैफ़िक।
+- [`httpx`](https://github.com/MythicC2Profiles/httpx): कई कॉलबैक डोमेन, फ़ेलओवर/राउंड-रॉबिन रोटेशन, कस्टम हेडर/क्वेरी पैरामीटर और संदेश रूपांतरणों (`base64`, `base64url`, `xor`, `netbios`, `prepend`, `append`) के साथ अधिक लचीला HTTP ट्रैफ़िक, जिन्हें कुकीज़, हेडर, क्वेरी पैरामीटर या बॉडी में रखा जाता है।
+- [`dynamichttp`](https://github.com/MythicC2Profiles/dynamichttp): जब स्थिर `http` प्रोफ़ाइल बहुत आसानी से पहचानी जा सकती हो, तब JSON/TOML-आधारित HTTP संदेश स्वरूपण।
 
-### मौजूदा platform नोट्स
+### <span class="translation-source-anchor" id="current-platform-notes"></span>वर्तमान प्लेटफ़ॉर्म संबंधी टिप्पणियाँ
 
-- अब कई public agents और profiles पहले से बने remote container images के साथ install होते हैं।
-  अगर आप किसी component को fork करते हैं या उसे locally patch करते हैं और Mythic फिर भी पुराना behavior इस्तेमाल करता है, तो `*_REMOTE_IMAGE`,
-  `*_USE_BUILD_CONTEXT`, और `*_USE_VOLUME` वाली generated `.env` entries देखें; आमतौर पर
-  `*_USE_BUILD_CONTEXT="true"` enable करने से Mythic remote image को चुपचाप दोबारा इस्तेमाल करने के बजाय आपके local Docker context से rebuild करता है।
-- Browser scripts, operators के लिए Mythic की सबसे उपयोगी quality-of-life सुविधाओं में से एक हैं: ये raw command output को tables, screenshot viewers, download links, search links, और ऐसे buttons में बदल सकते हैं जो सीधे UI से आगे की tasking शुरू करते हैं। मौजूदा Mythic builds में हर operator अपने scripts रख सकता है, उन्हें globally या प्रति-task toggle कर सकता है, और agents के plaintext के बजाय structured JSON लौटाने पर सबसे अच्छे परिणाम मिलते हैं। यह बार-बार किए जाने वाले `ls`, `ps`, triage और file-browser workflows के लिए विशेष रूप से उपयोगी है।<sup>[[4]](#references)[[6]](#references)</sup>
-- नए Mythic builds interactive tasking और Push C2 patterns को भी support करते हैं, जिससे PTY/SOCKS/rpfwd-भारी operations के दौरान `sleep 0` polling की ज़रूरत घटती है। जब कोई agent/profile इसे support करता है, तो interactive channel को चालू रखने के लिए लगातार check-ins भेजने की तुलना में यह आमतौर पर कम overhead वाला तरीका है।<sup>[[3]](#references)</sup>
-- मौजूदा 3.4-era Mythic builders, पुराने लेखों के बताए तरीकों की तुलना में context को बेहतर समझते हैं: build parameters को चुने गए OS या अन्य build options के आधार पर समूहित या छिपाया जा सकता है, payload types यह घोषित कर सकते हैं कि वे एक build में कई C2 profiles या एक ही C2 के कई instances support करते हैं या नहीं, और C2 parameter deviations किसी agent को ऐसे fields छिपाने देते हैं जिन्हें वह वास्तव में implement नहीं करता। `http`, `httpx`, `smb`, `tcp`, और `websocket` के बीच बदलते समय यह महत्वपूर्ण है, क्योंकि सुरक्षित/मान्य build विकल्प अब एक सपाट static form तक सीमित नहीं हैं।<sup>[[5]](#references)</sup>
-- अगर आप custom agent/profile pair बना रहे हैं और wire पर Mythic का JSON message format या default crypto इस्तेमाल नहीं करना चाहते, तो `translation_container` इस्तेमाल करें: Mythic UUID हटा देता है, encrypted blob और key material को gRPC के ज़रिए translator को देता है, और बदले में agent-native bytes की अपेक्षा करता है। पूरे server को दोबारा लिखे बिना binary protocols, custom framing या agent-side encryption support करने का यह साफ़ तरीका है।
-- याद रखें कि linked/P2P callbacks सिर्फ tasking आगे नहीं पहुँचाते। Mythic का `get_tasking` flow responses के साथ-साथ `delegates`, `socks`,
-  `rpfwd`, और `interactive` data भी ले जा सकता है। व्यवहार में, एक egress callback एक ही polling loop में inner callbacks और pivot channels को संभाल सकता है; अगर child agents अपने periodic check-ins खुद करते हैं, तो `get_delegate_tasks=false` parent को inner callback की queued jobs गलती से लेने से रोकता है।
+- कई सार्वजनिक एजेंट और प्रोफ़ाइल अब पहले से बने रिमोट कंटेनर इमेज के साथ इंस्टॉल होते हैं।
+  यदि आप किसी घटक का फ़ोर्क बनाते हैं या उसे स्थानीय रूप से पैच करते हैं और Mythic पुराना
+  व्यवहार जारी रखता है, तो `.env` में जनरेट की गई `*_REMOTE_IMAGE` प्रविष्टियाँ देखें,
+  `*_USE_BUILD_CONTEXT`, और `*_USE_VOLUME`; 
+  `*_USE_BUILD_CONTEXT="true"` सक्षम करने से आमतौर पर Mythic आपके स्थानीय
+  Docker संदर्भ से फिर से बिल्ड करता है, बजाय इसके कि वह चुपचाप रिमोट इमेज का दोबारा उपयोग करे।
+- ब्राउज़र स्क्रिप्ट Mythic की ऑपरेटरों के लिए सबसे उपयोगी सुविधाओं में से एक हैं
+  : वे कच्चे कमांड आउटपुट को तालिकाओं, स्क्रीनशॉट
+  दर्शकों, डाउनलोड लिंक, खोज लिंक और ऐसे बटनों में बदल सकती हैं जो सीधे UI से आगे के
+  टास्क जारी करते हैं। वर्तमान Mythic बिल्ड में हर ऑपरेटर अपनी
+  स्क्रिप्ट रख सकता है, उन्हें वैश्विक स्तर पर या प्रति-टास्क चालू-बंद कर सकता है, और सबसे अच्छे नतीजे
+  तब मिलते हैं जब एजेंट प्लेनटेक्स्ट के बजाय संरचित JSON लौटाते हैं। बार-बार किए जाने वाले `ls`, `ps`, ट्रायेज और फ़ाइल-ब्राउज़र वर्कफ़्लो के लिए यह खास तौर पर
+  उपयोगी है।<sup>[[4]](#references)[[6]](#references)</sup>
+- नए Mythic बिल्ड इंटरैक्टिव टास्किंग और Push C2 पैटर्न का भी समर्थन करते हैं
+  , जो PTY/SOCKS/rpfwd-प्रधान
+  ऑपरेशनों के दौरान `sleep 0` पोलिंग की ज़रूरत कम करते हैं। जब एजेंट/प्रोफ़ाइल इसका समर्थन करता है, तो इंटरैक्टिव
+  चैनल को उपयोगी बनाए रखने के लिए सर्वर को लगातार चेक-इन से बार-बार व्यस्त करने की तुलना में यह आमतौर पर कम संसाधन-खर्चीला
+  होता है।<sup>[[3]](#references)</sup>
+- वर्तमान 3.4-युग के Mythic बिल्डर, पुराने लेखों के संकेत से अधिक संदर्भ-सचेत हैं
+  : बिल्ड पैरामीटर को चुने गए OS
+  या अन्य बिल्ड विकल्पों के आधार पर समूहित या छिपाया जा सकता है, और पेलोड प्रकार यह घोषित कर सकते हैं कि वे
+  एक बिल्ड में कई C2 प्रोफ़ाइल या एक ही C2 के कई इंस्टेंस समर्थित करते हैं या नहीं, और
+  C2 पैरामीटर विचलन एजेंट को ऐसे फ़ील्ड छिपाने देते हैं जिन्हें वह वास्तव में
+  लागू नहीं करता। जब आप `http`, `httpx`, `smb`,
+  `tcp` और `websocket` के बीच आते-जाते हैं, तो यह मायने रखता है, क्योंकि सुरक्षित/मान्य बिल्ड विकल्प अब कोई
+  स्थिर, एकसमान फ़ॉर्म नहीं रह गए हैं।<sup>[[5]](#references)</sup>
+- यदि आप कस्टम एजेंट/प्रोफ़ाइल जोड़ी बना रहे हैं और नहीं चाहते कि Mythic का
+  JSON संदेश प्रारूप या डिफ़ॉल्ट क्रिप्टो वायर पर हो, तो
+  `translation_container` का उपयोग करें: Mythic UUID हटाता है, एन्क्रिप्टेड ब्लॉब और
+  कुंजी सामग्री gRPC के माध्यम से ट्रांसलेटर को देता है और बदले में एजेंट-नेटिव बाइट्स
+  अपेक्षित करता है। बाइनरी प्रोटोकॉल, कस्टम फ़्रेमिंग या
+  पूरा सर्वर फिर से लिखे बिना एजेंट-साइड एन्क्रिप्शन के समर्थन का यह साफ़ तरीका है।
+- ध्यान रखें कि लिंक किए गए/P2P कॉलबैक केवल टास्किंग आगे नहीं पहुँचाते। Mythic का
+  `get_tasking` फ़्लो प्रतिक्रियाओं के साथ-साथ `delegates`, `socks`,
+  `rpfwd` और `interactive` डेटा भी ले जा सकता है। व्यवहार में, एक ही एग्रेस कॉलबैक उसी पोलिंग लूप में
+  आंतरिक कॉलबैक और पिवट चैनलों को सेवा दे सकता है; यदि चाइल्ड
+  एजेंट अपने नियमित चेक-इन करते हैं, तो `get_delegate_tasks=false` यह सुनिश्चित करता है कि
+  पैरेंट गलती से आंतरिक कॉलबैक की कतारबद्ध जॉब्स न ले ले।
 
-### Wrapper payloads
+### <span class="translation-source-anchor" id="wrapper-payloads"></span>रैपर पेलोड
 
-Wrapper payloads आपको वही agent logic बनाए रखते हुए delivered या persisted payload का on-disk representation बदलने देते हैं।
+रैपर पेलोड आपको एजेंट का वही लॉजिक बनाए रखते हुए, डिलीवर या स्थायी रूप से संग्रहीत किए जाने वाले डेटा का ऑन-डिस्क रूप बदलने देते हैं।
 
-- `service_wrapper`: दूसरे payload को Windows service executable में बदलता है, जो तब उपयोगी है जब execution path के लिए एक valid service binary ज़रूरी हो।
-- `scarecrow_wrapper`: compatible shellcode को ScareCrow loader से wrap करके loader-backed outputs, जैसे EXE/DLL/CPL, बनाता है।
+- `service_wrapper`: किसी अन्य पेलोड को Windows सेवा एक्ज़ीक्यूटेबल में बदलता है; यह तब उपयोगी है जब निष्पादन पथ के लिए मान्य सेवा बाइनरी आवश्यक हो।
+- `scarecrow_wrapper`: संगत शेलकोड को ScareCrow लोडर से लपेटकर लोडर-आधारित आउटपुट, जैसे EXE/DLL/CPL, तैयार करता है।
 
 ## [Apollo Agent](https://github.com/MythicAgents/Apollo)
 
-Apollo एक Windows agent है, जिसे C# में 4.0 .NET Framework का उपयोग करके लिखा गया है और SpecterOps के training offerings में इस्तेमाल के लिए बनाया गया है।<sup>[[2]](#references)</sup>
+Apollo, C# में 4.0 .NET Framework का उपयोग करके लिखा गया Windows एजेंट है, जिसे SpecterOps के प्रशिक्षण कार्यक्रमों में उपयोग के लिए बनाया गया है।<sup>[[2]](#references)</sup>
 
-इसे install करने के लिए:
+इसे इस तरह इंस्टॉल करें:
 
 ```bash
 ./mythic-cli install github https://github.com/MythicAgents/Apollo.git
 ```
 
-### मौजूदा build/profile नोट्स
+### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>वर्तमान बिल्ड/प्रोफ़ाइल संबंधी टिप्पणियाँ
 
-- Apollo फिलहाल `WinExe`, `Shellcode`, `Service`, और `Source` payloads बना सकता है।
-- Apollo के आम तौर पर इस्तेमाल होने वाले profiles हैं: `http`, `httpx`, `smb`, `tcp`, और `websocket`।
-- जब आपको domain rotation, proxy support, custom message placement, और message transforms चाहिए हों, तो पुराने static `http` profile के बजाय `httpx` आमतौर पर ज़्यादा flexible विकल्प होता है।
-- Apollo अधिक feature-complete community agents में से एक है और फिलहाल Mythic-side integrations उपलब्ध कराता है, जैसे browser scripts, file/process browser views, screenshots, keylogging, SOCKS, rpfwd, Push C2, और P2P routing।
-- Apollo `service_wrapper` और `scarecrow_wrapper` जैसे wrapper payloads को support करता है।
-- Apollo dynamic command loading को support करता है। इससे आप शुरुआती payload को lean रख सकते हैं और हर post-ex capability को पहली build में compile करने के बजाय बाद में अतिरिक्त commands या Forge modules load कर सकते हैं।
-- Shellcode output बनाते समय, Apollo का मौजूदा builder Donut format के विकल्प भी देता है (`Binary`, `Base64`, `C`, `Ruby`, `Python`, `Powershell`, `C#`, `Hex`) और Donut bypass behavior (`None`, `Abort on fail`, `Continue on fail`) भी। यह उपयोगी है, अगर अंतिम लक्ष्य shellcode को `service_wrapper`, `scarecrow_wrapper`, या किसी custom loader से दोबारा wrap करना हो।
-- `register_file` और `register_assembly`, `execute_assembly`, `execute_pe`, `inline_assembly`, `execute_coff`, `powershell_import`, और `powerpick` के लिए staging primitives हैं। Apollo की मौजूदा builds में, ये staged artifacts client-side पर DPAPI-protected AES256 blobs के रूप में cache किए जाते हैं।
-- `ls` और `ps` के results, Mythic के browser scripts और file/process browser के साथ खास तौर पर अच्छी तरह integrate होते हैं, जिससे collaborative operations में operator triage काफ़ी तेज़ हो जाता है।
-- Apollo के fork-and-run jobs, sacrificial process settings `spawnto_x86` / `spawnto_x64` से लेते हैं, parent selection `ppid` से लेते हैं, और फिर मौजूदा चुने हुए injection primitive का इस्तेमाल करते हैं। व्यवहार में, इसका मतलब है कि एक command के लिए आपकी OPSEC tuning अक्सर `execute_assembly`, `powerpick`, `mimikatz`, `pth`, `dcsync`, `execute_pe`, और `spawn` को एक साथ प्रभावित करती है।
-- Apollo के मौजूदा documented injection backends में `CreateRemoteThread`, `QueueUserAPC` (early-bird style), और syscalls के ज़रिए `NtCreateThreadEx` शामिल हैं। Noisy post-exploitation से पहले `get_injection_techniques` का इस्तेमाल करें, और अगर आपको ऐसे primitive से हटना हो जो target या चलाए जाने वाले command से मेल नहीं खाता, तो `set_injection_technique` का इस्तेमाल करें।
-- `blockdlls` केवल post-exploitation jobs के लिए बनाए गए sacrificial processes को प्रभावित करता है। इसे default bare `rundll32.exe` से कम suspicious `spawnto_x64` target के साथ इस्तेमाल करना, assembly/PowerShell-heavy tasking चलाने से पहले Apollo-side पर किए जा सकने वाले सबसे आसान बदलावों में से एक है।
+- Apollo वर्तमान में `WinExe`, `Shellcode`, `Service` और `Source` पेलोड बना सकता है।
+- आमतौर पर इस्तेमाल किए जाने वाले Apollo प्रोफ़ाइल `http`, `httpx`, `smb`, `tcp` और `websocket` हैं।
+- डोमेन रोटेशन, प्रॉक्सी समर्थन, कस्टम संदेश-स्थान निर्धारण और संदेश रूपांतरण की ज़रूरत होने पर, पुराने स्थिर `http` प्रोफ़ाइल के बजाय `httpx` आमतौर पर अधिक लचीला विकल्प है।
+- Apollo समुदाय के अधिक सुविधा-संपन्न एजेंटों में से एक है और वर्तमान में Mythic-साइड इंटीग्रेशन उपलब्ध कराता है, जैसे ब्राउज़र स्क्रिप्ट, फ़ाइल/प्रोसेस ब्राउज़र दृश्य, स्क्रीनशॉट, कीलॉगिंग, SOCKS, rpfwd, Push C2 और P2P रूटिंग।
+- Apollo `service_wrapper` और `scarecrow_wrapper` जैसे रैपर पेलोड का समर्थन करता है।
+- Apollo डायनामिक कमांड लोडिंग का समर्थन करता है, इसलिए आप शुरुआती पेलोड को छोटा रख सकते हैं और पहली बिल्ड में पोस्ट-एक्सप्लॉइटेशन की हर क्षमता को कंपाइल करने के बजाय बाद में अतिरिक्त कमांड या Forge मॉड्यूल लोड कर सकते हैं।
+- शेलकोड आउटपुट जनरेट करते समय, Apollo का मौजूदा बिल्डर Donut फ़ॉर्मैट विकल्प (`Binary`, `Base64`, `C`, `Ruby`, `Python`, `Powershell`, `C#`, `Hex`) और Donut बायपास व्यवहार (`None`, `Abort on fail`, `Continue on fail`) भी उपलब्ध कराता है। अगर अंतिम लक्ष्य शेलकोड को `service_wrapper`, `scarecrow_wrapper` या किसी कस्टम लोडर से दोबारा रैप करना है, तो यह उपयोगी है।
+- `register_file` और `register_assembly`, `execute_assembly`, `execute_pe`, `inline_assembly`, `execute_coff`, `powershell_import` और `powerpick` के लिए स्टेजिंग प्रिमिटिव हैं। Apollo की मौजूदा बिल्ड में, ये स्टेज किए गए आर्टिफ़ैक्ट क्लाइंट-साइड पर DPAPI-संरक्षित AES256 ब्लॉब के रूप में कैश किए जाते हैं।
+- `ls` और `ps` के परिणाम Mythic की ब्राउज़र स्क्रिप्ट और फ़ाइल/प्रोसेस ब्राउज़र के साथ विशेष रूप से अच्छी तरह इंटीग्रेट होते हैं, जिससे सहयोगात्मक ऑपरेशनों में ऑपरेटर की शुरुआती जाँच काफ़ी तेज़ हो जाती है।
+- Apollo के fork-and-run जॉब अपनी बलिदानी प्रोसेस सेटिंग्स 
+  `spawnto_x86` / `spawnto_x64` से लेते हैं, पैरेंट का चयन `ppid` से लेते हैं, और
+  फिर वर्तमान में चयनित इंजेक्शन प्रिमिटिव का उपयोग करते हैं। व्यवहार में, इसका मतलब है कि
+  एक कमांड के लिए आपकी OPSEC ट्यूनिंग अक्सर उसी समय `execute_assembly`,
+  `powerpick`, `mimikatz`, `pth`, `dcsync`, `execute_pe` और `spawn` को भी प्रभावित करती है।
+  
+- Apollo के वर्तमान दस्तावेज़ित इंजेक्शन बैकएंड में `CreateRemoteThread`,
+  `QueueUserAPC` (early-bird शैली) और syscalls के ज़रिए `NtCreateThreadEx` शामिल हैं। शोर पैदा करने वाले पोस्ट-एक्सप्लॉइटेशन से पहले
+  `get_injection_techniques` का उपयोग करें और अगर किसी प्रिमिटिव का लक्ष्य या चलाए जाने वाले कमांड से टकराव हो, तो उससे बदलने के लिए
+  `set_injection_technique` का उपयोग करें।
+  
+- `blockdlls` केवल पोस्ट-एक्सप्लॉइटेशन
+  जॉब के लिए बनाई गई बलिदानी प्रोसेस पर असर डालता है। डिफ़ॉल्ट
+  सादे `rundll32.exe` के बजाय कम संदिग्ध `spawnto_x64` लक्ष्य के साथ मिलाकर, यह assembly/PowerShell-प्रधान टास्क चलाने से
+  पहले किए जा सकने वाले Apollo-साइड के सबसे आसान बदलावों में से एक है।
 
-### Detection-aware .NET agent build pipeline
+### <span class="translation-source-anchor" id="detection-aware-net-agent-build-pipeline"></span>डिटेक्शन-सचेत .NET एजेंट बिल्ड पाइपलाइन
 
-Detection-aware Apollo fork को **पूरे build-system की समस्या** मानना चाहिए, न कि आख़िर में चलाए जाने वाले `obfuscate.exe` step के रूप में। यह case study सामान्य [AV evasion methodology](av-bypass.md) और [.NET inspection tools](../reversing/reversing-tools-basic-methods/README.md) की पूरक है: wire identifiers, IL metadata, dependency packaging, reflection, और dynamically compiled tasks में बदलाव एक ही compatibility boundary बनाते हैं।<sup>[[8]](#references)</sup>
+डिटेक्शन-सचेत Apollo फ़ोर्क को **पूरे बिल्ड सिस्टम की समस्या** के रूप में देखना चाहिए, न कि अंतिम `obfuscate.exe` चरण के रूप में। यह केस स्टडी सामान्य [AV से बचाव की कार्यप्रणाली](av-bypass.md) और [.NET निरीक्षण टूल](../reversing/reversing-tools-basic-methods/README.md) का पूरक है: वायर आइडेंटिफ़ायर, IL मेटाडेटा और डिपेंडेंसी पैकेजिंग में बदलाव, रिफ़्लेक्शन और डायनामिक रूप से कंपाइल किए गए टास्क मिलकर एक संगतता सीमा बनाते हैं।<sup>[[8]](#references)</sup>
 
-#### YARA-aware protocol mutation
+#### <span class="translation-source-anchor" id="yara-aware-protocol-mutation"></span>YARA-सचेत प्रोटोकॉल में बदलाव
 
-Code बदलने से पहले public file/memory rules की जाँच करें। उदाहरण के लिए, Elastic का `Multi_Trojan_Mythic_4beb7e17` तब match करता है, जब Mythic JSON/action strings में से कोई भी **7 of 11** मौजूद हों; इनमें `task_id`, `post_response`, `c2_profile`, `get_tasking`, और `get_delegate_tasks` शामिल हैं। पर्याप्त fields का नाम बदलने से यह threshold चकमा खा सकता है, लेकिन ये protocol values हैं, cosmetic symbols नहीं: agent और संबंधित server/profile implementation को साथ में बदलना होगा।<sup>[[7]](#references)[[8]](#references)</sup>
+कोड बदलने से पहले सार्वजनिक फ़ाइल/मेमोरी नियमों का ऑडिट करें। उदाहरण के लिए, Elastic का `Multi_Trojan_Mythic_4beb7e17` नियम तब मैच करता है, जब Mythic के 11 JSON/एक्शन स्ट्रिंग में से कोई भी **7** मौजूद हों। इनमें `task_id`, `post_response`, `c2_profile`, `get_tasking` और `get_delegate_tasks` शामिल हैं। पर्याप्त फ़ील्ड के नाम बदलने से उस सीमा को पार किया जा सकता है, लेकिन ये प्रोटोकॉल वैल्यू हैं, केवल दिखावटी प्रतीक नहीं: एजेंट और संबंधित सर्वर/प्रोफ़ाइल इम्प्लीमेंटेशन को एक साथ बदलना होगा।<sup>[[7]](#references)[[8]](#references)</sup>
 
-इससे केवल एक static feature set हटता है। Check-in cadence, message shape, task/response flow, और runtime string reconstruction फिर भी behavioral या memory indicators बने रह सकते हैं; इसलिए, clean string scan को सफलता मानने के बजाय built artifact और चलाए गए callback—दोनों को validate करें।<sup>[[8]](#references)</sup>
+इससे केवल एक स्थिर फ़ीचर सेट हटता है। चेक-इन की आवृत्ति, संदेश का स्वरूप, टास्क/जवाब का प्रवाह और रनटाइम में स्ट्रिंग का पुनर्निर्माण अब भी व्यवहारगत या मेमोरी संकेतक हो सकते हैं; इसलिए, बिल्ड किए गए आर्टिफ़ैक्ट और चलाकर जाँचे गए कॉलबैक—दोनों को सत्यापित करें; केवल स्ट्रिंग स्कैन साफ़ होने को सफलता न मानें।<sup>[[8]](#references)</sup>
 
-#### Global transforms लागू करने से पहले merge करें
+#### <span class="translation-source-anchor" id="merge-before-applying-global-transforms"></span>वैश्विक रूपांतरण लागू करने से पहले मर्ज करें
 
-Costura जैसे tools से resource embedding करने पर companion assemblies compressed resources के रूप में रहती हैं। इसलिए, केवल outer module को देखने वाला obfuscator उनके type names और metadata को छोड़ देता है; इसके बजाय, हर DLL को अलग-अलग obfuscate करने से cross-assembly contracts के लिए असंगत names तय हो सकते हैं। पहले build outputs को IL level पर merge करें (उदाहरण के लिए [ILRepack](https://github.com/gluck/il-repack) से), फिर परिणामी module पर एक ही rename map लागू करें।<sup>[[8]](#references)</sup>
+Costura जैसे टूल से संसाधन एम्बेड करने पर सहायक असेंबली संपीड़ित संसाधनों के रूप में रह जाती हैं। इसलिए केवल बाहरी मॉड्यूल की जाँच करने वाला ऑब्फ़स्केटर उनके प्रकारों के नाम और मेटाडेटा को छोड़ देता है; जबकि हर DLL को अलग-अलग ऑब्फ़स्केट करने पर क्रॉस-असेंबली अनुबंधों के लिए असंगत नाम दिए जा सकते हैं। पहले IL स्तर पर बिल्ड आउटपुट मर्ज करें (उदाहरण के लिए [ILRepack](https://github.com/gluck/il-repack) से), फिर परिणामी मॉड्यूल पर एक ही नाम-परिवर्तन मैप लागू करें।<sup>[[8]](#references)</sup>
 
 ```text
 agent.exe + dependency DLLs
@@ -119,22 +159,22 @@ agent.exe + dependency DLLs
           -> final payload
 ```
 
-एक custom pass, managed IL/metadata transforms के लिए [dnlib](https://github.com/0xd4d/dnlib) और write के बाद PE/resource patching के लिए [AsmResolver](https://github.com/Washi1337/AsmResolver) का उपयोग कर सकता है। इस case study में, पात्र `ldstr` instructions को एक नई 16-byte rolling-XOR key से संचालित integer-token/decryptor calls में बदला गया, जबकि symbols और namespaces को छोटे क्रमिक identifiers के बजाय विश्वसनीय enterprise-शैली के नाम दिए गए। अन्य passes ने चुने हुए compiler/debugger attributes हटाए, merger/embedding references साफ़ किए, resources के नाम बदले और version information patch की। हर स्वतंत्र build के लिए नामों, dead code और encryption material को फिर से seed करें: ciphertext बदलने से स्थिर bytes हट जाते हैं, लेकिन स्थिर decryptor या पहचानने योग्य transformation pattern खुद एक signature होता है।<sup>[[8]](#references)</sup>
+कस्टम पास, प्रबंधित IL/मेटाडेटा रूपांतरणों के लिए [dnlib](https://github.com/0xd4d/dnlib) और लिखने के बाद PE/संसाधन पैच करने के लिए [AsmResolver](https://github.com/Washi1337/AsmResolver) का उपयोग कर सकता है। केस स्टडी में, योग्य `ldstr` निर्देशों को एक नई 16-बाइट रोलिंग-XOR कुंजी से समर्थित, पूर्णांक-टोकन/डिक्रिप्टर कॉल में बदला गया; वहीं प्रतीकों और नेमस्पेस को छोटे क्रमिक पहचानकर्ताओं के बजाय विश्वसनीय एंटरप्राइज़-शैली के नाम दिए गए। अन्य पासों ने चुनी हुई कंपाइलर/डीबगर विशेषताएँ हटाईं, मर्जर/एम्बेडिंग संदर्भ साफ़ किए, संसाधनों के नाम बदले और संस्करण जानकारी पैच की। हर स्वतंत्र बिल्ड के लिए नाम, डेड कोड और एन्क्रिप्शन सामग्री को नए सिरे से सीड करें: सिफरटेक्स्ट बदलने से स्थिर बाइट हट जाते हैं, लेकिन स्थिर डिक्रिप्टर या पहचानने योग्य रूपांतरण पैटर्न खुद एक सिग्नेचर होता है।<sup>[[8]](#references)</sup>
 
-#### Dynamic tasks को payload के साथ synchronized रखें
+#### <span class="translation-source-anchor" id="keep-dynamic-tasks-synchronized-with-the-payload"></span>डायनेमिक टास्क को पेलोड के साथ सिंक्रनाइज़ रखें
 
-Apollo server-side पर task source compile कर सकता है, DLL bytes भेज सकता है और उन्हें `Assembly.Load()` से load कर सकता है। Base agent के public types के नाम बदल जाने के बाद, original API के साथ compile किए गए बाद के tasks resolve नहीं होते। Exported rename map को payload-specific ABI artifact मानें:<sup>[[8]](#references)</sup>
+Apollo सर्वर-साइड पर टास्क सोर्स कंपाइल कर सकता है, DLL बाइट भेज सकता है और उन्हें `Assembly.Load()` से लोड कर सकता है। एक बार बेस एजेंट के सार्वजनिक प्रकारों के नाम बदल दिए जाएँ, तो मूल API के आधार पर कंपाइल किए गए बाद के टास्क अब उन्हें हल नहीं कर पाते। एक्सपोर्ट किए गए नाम-परिवर्तन मैप को पेलोड-विशिष्ट ABI आर्टिफ़ैक्ट मानें:<sup>[[8]](#references)</sup>
 
-1. Map और type context को सटीक payload/build identifier से जोड़ें।
-2. हर task build के लिए वह map प्राप्त करें और temporary source tree को rewrite करें।
-3. केवल resolved namespace, type, nested/generic type, field और property references rewrite करें, फिर obfuscated merged assembly के विरुद्ध compile करें।
-4. Task भेजने से पहले missing या mismatched maps को अस्वीकार करें और compilation के बाद initialization test चलाएँ।
+1. मैप और प्रकार-संदर्भ को सटीक पेलोड/बिल्ड पहचानकर्ता से बाँधें।
+2. हर टास्क बिल्ड के लिए वह मैप प्राप्त करें और अस्थायी सोर्स ट्री को फिर से लिखें।
+3. केवल हल किए गए नेमस्पेस, प्रकार, नेस्टेड/जेनेरिक प्रकार, फ़ील्ड और प्रॉपर्टी संदर्भों को फिर से लिखें, फिर ऑब्फ़स्केट किए गए मर्ज्ड असेंबली के विरुद्ध कंपाइल करें।
+4. टास्क भेजने से पहले अनुपलब्ध या बेमेल मैप अस्वीकार करें, और कंपाइलेशन के बाद आरंभीकरण परीक्षण चलाएँ।
 
-Blind global replacement असुरक्षित है, क्योंकि कोई identifier किसी string, local declaration, member access, framework type या असंबंधित namespace में भी मौजूद हो सकता है। यदि text/regex rewriter का उपयोग जारी रखते हैं, तो उन contexts को स्पष्ट रूप से सुरक्षित रखें और map schema या rename pass में बदलाव होने पर हर बार regression-test करें।<sup>[[8]](#references)</sup>
+अंधाधुंध वैश्विक प्रतिस्थापन असुरक्षित है, क्योंकि कोई पहचानकर्ता स्ट्रिंग, स्थानीय घोषणा, सदस्य एक्सेस, फ़्रेमवर्क प्रकार या असंबंधित नेमस्पेस में भी आ सकता है। यदि टेक्स्ट/रेगेक्स री-राइटर का उपयोग जारी रखा जाता है, तो इन संदर्भों को स्पष्ट रूप से सुरक्षित रखें और मैप स्कीमा या नाम-परिवर्तन पास में हर बदलाव के बाद उसका रिग्रेशन परीक्षण करें।<sup>[[8]](#references)</sup>
 
-#### Reflection contracts को namespace से स्वतंत्र बनाएँ
+#### <span class="translation-source-anchor" id="make-reflection-contracts-namespace-independent"></span>रिफ़्लेक्शन अनुबंधों को नेमस्पेस से स्वतंत्र बनाएँ
 
-` t.FullName.StartsWith("Tasks.")` जाँचने वाला discovery code namespace को load-bearing बनाता है और namespace remapping के बाद विफल हो जाता है। इसके बजाय स्थिर type relationship के आधार पर discover करें और command class names को बरकरार रखें, यदि dispatch अब भी `t.Name` का उपयोग करता है:<sup>[[8]](#references)</sup>
+`t.FullName.StartsWith("Tasks.")` जाँचने वाला डिस्कवरी कोड नेमस्पेस को आवश्यक बना देता है और नेमस्पेस रीमैप होने के बाद विफल हो जाता है। इसके बजाय किसी स्थिर प्रकार-संबंध के आधार पर खोजें; और यदि डिस्पैच अब भी `t.Name` का उपयोग करता है, तो कमांड क्लास के नाम सुरक्षित रखें:<sup>[[8]](#references)</sup>
 
 ```csharp
 foreach (Type t in _tasksAsm.GetExportedTypes())
@@ -144,184 +184,204 @@ foreach (Type t in _tasksAsm.GetExportedTypes())
 }
 ```
 
-Reflection-visible names, serializer fields, entry points और cross-assembly APIs की एक स्पष्ट allowlist बनाए रखें, जिनका नाम नहीं बदलना चाहिए। अंत में, नतीजे को ILSpy/dnSpy से decompile करें, file और memory—दोनों representations को scan करें, और EDR lab में हर command/loader path को चलाकर जाँचें; सफलतापूर्वक शुरू होने वाले build में भी ऐसे tasks हो सकते हैं जो renaming से टूट गए हों या जिनका behavior केवल execution के बाद detect हो।<sup>[[8]](#references)</sup>
+रिफ़्लेक्शन में दिखने वाले नामों, सीरियलाइज़र फ़ील्ड, एंट्री पॉइंट और क्रॉस-असेंबली API की स्पष्ट अनुमति-सूची बनाए रखें, जिनके नाम नहीं बदलने चाहिए। अंत में, परिणाम को ILSpy/dnSpy से डीकंपाइल करें, फ़ाइल और मेमोरी—दोनों रूपों को स्कैन करें, और EDR लैब में हर कमांड/लोडर पथ का परीक्षण करें; सफलतापूर्वक शुरू होने वाले बिल्ड में भी ऐसे टास्क हो सकते हैं जो नाम बदलने से टूट गए हों, या ऐसा व्यवहार हो सकता है जो केवल निष्पादन के बाद पकड़ा जाए।<sup>[[8]](#references)</sup>
 
-इस agent में कई commands हैं, जो इसे Cobalt Strike के Beacon से काफी मिलता-जुलता बनाती हैं, साथ ही इसमें कुछ अतिरिक्त सुविधाएँ भी हैं। इनमें यह शामिल हैं:
+इस एजेंट में कई कमांड हैं, जो कुछ अतिरिक्त सुविधाओं के साथ इसे Cobalt Strike के Beacon जैसा बनाते हैं। इनमें यह इन चीज़ों का समर्थन करता है:
 
-### Common actions
+### <span class="translation-source-anchor" id="common-actions"></span>सामान्य कार्रवाइयाँ
 
-- `cat`: किसी file का content प्रिंट करें
-- `cd`: मौजूदा working directory बदलें
-- `cp`: किसी file को एक जगह से दूसरी जगह copy करें
-- `ls`: मौजूदा directory या बताए गए path में files और directories की सूची दिखाएँ
-- `ifconfig`: Network adapters और interfaces की जानकारी प्राप्त करें
-- `netstat`: TCP और UDP connections की जानकारी प्राप्त करें
-- `pwd`: मौजूदा working directory प्रिंट करें
-- `ps`: Target system पर चल रही processes की सूची दिखाएँ (अतिरिक्त जानकारी के साथ)
-- `jobs`: Long-running tasking से जुड़े सभी running jobs की सूची दिखाएँ
-- `download`: Target system से local machine पर file download करें
-- `upload`: Local machine से target system पर file upload करें
-- `reg_query`: Target system पर registry keys और values की जाँच करें
-- `reg_write_value`: निर्दिष्ट registry key में नई value लिखें
-- `sleep`: Agent का sleep interval बदलें, जिससे तय होता है कि वह Mythic server से कितनी बार संपर्क करता है
-- और भी कई commands हैं; उपलब्ध commands की पूरी सूची देखने के लिए `help` का उपयोग करें।
+- `cat`: किसी फ़ाइल की सामग्री दिखाएँ
+- `cd`: वर्तमान कार्यशील डायरेक्टरी बदलें
+- `cp`: किसी फ़ाइल को एक स्थान से दूसरे स्थान पर कॉपी करें
+- `ls`: वर्तमान डायरेक्टरी या निर्दिष्ट पथ में फ़ाइलों और डायरेक्टरियों की सूची दिखाएँ
+- `ifconfig`: नेटवर्क अडैप्टर और इंटरफ़ेस प्राप्त करें
+- `netstat`: TCP और UDP कनेक्शन की जानकारी प्राप्त करें
+- `pwd`: वर्तमान कार्यशील डायरेक्टरी का पथ दिखाएँ
+- `ps`: लक्ष्य सिस्टम पर चल रही प्रक्रियाओं की सूची दिखाएँ (अतिरिक्त जानकारी सहित)
+- `jobs`: लंबे समय तक चलने वाले कार्यों से जुड़े सभी सक्रिय जॉब की सूची दिखाएँ
+- `download`: लक्ष्य सिस्टम से स्थानीय मशीन पर फ़ाइल डाउनलोड करें
+- `upload`: स्थानीय मशीन से लक्ष्य सिस्टम पर फ़ाइल अपलोड करें
+- `reg_query`: लक्ष्य सिस्टम पर रजिस्ट्री कुंजियों और मानों की क्वेरी करें
+- `reg_write_value`: निर्दिष्ट रजिस्ट्री कुंजी में नया मान लिखें
+- `sleep`: एजेंट का स्लीप अंतराल बदलें, जो तय करता है कि वह Mythic सर्वर से कितनी बार संपर्क करता है
+- और भी कई कमांड उपलब्ध हैं। पूरी सूची देखने के लिए `help` का उपयोग करें।
 
-### Privilege escalation
+### <span class="translation-source-anchor" id="privilege-escalation"></span>विशेषाधिकार वृद्धि
 
-- `getprivs`: मौजूदा thread token पर जितने संभव हों उतने privileges enable करें
-- `getsystem`: winlogon का handle खोलें और token duplicate करें, जिससे privileges प्रभावी रूप से SYSTEM स्तर तक बढ़ जाते हैं
-- `make_token`: नया logon session बनाएँ और उसे agent पर लागू करें, जिससे किसी अन्य user का impersonation संभव होता है
-- `steal_token`: किसी दूसरी process से primary token चुराएँ, जिससे agent उस process के user का impersonation कर सकता है
-- `pth`: Pass-the-Hash attack, जिससे agent plaintext password की आवश्यकता के बिना user के NTLM hash का उपयोग करके authenticate कर सकता है
-- `mimikatz`: Memory या SAM database से credentials, hashes और अन्य संवेदनशील जानकारी निकालने के लिए Mimikatz commands चलाएँ
-- `rev2self`: Agent के token को उसके primary token पर वापस लाएँ, जिससे privileges प्रभावी रूप से मूल स्तर पर लौट जाते हैं
-- `ppid`: नया parent process ID निर्दिष्ट करके post-exploitation jobs के लिए parent process बदलें, जिससे job execution context पर बेहतर नियंत्रण मिलता है
-- `printspoofer`: Print spooler के security measures को bypass करने के लिए PrintSpoofer commands चलाएँ, जिससे privilege escalation या code execution संभव होता है
-- `dcsync`: User की Kerberos keys को local machine पर sync करें, जिससे offline password cracking या आगे के attacks संभव होते हैं
-- `ticket_cache_add`: मौजूदा या निर्दिष्ट logon session में Kerberos ticket जोड़ें, जिससे ticket reuse या impersonation संभव होता है
+- `getprivs`: वर्तमान थ्रेड टोकन पर यथासंभव अधिक विशेषाधिकार सक्षम करें
+- `getsystem`: winlogon का हैंडल खोलें और टोकन की प्रतिलिपि बनाएँ, जिससे प्रभावी रूप से विशेषाधिकार SYSTEM स्तर तक बढ़ जाते हैं
+- `make_token`: नया लॉगऑन सत्र बनाएँ और उसे एजेंट पर लागू करें, जिससे किसी अन्य उपयोगकर्ता का प्रतिरूपण किया जा सके
+- `steal_token`: किसी अन्य प्रक्रिया से प्राथमिक टोकन चुराएँ, जिससे एजेंट उस प्रक्रिया के उपयोगकर्ता का प्रतिरूपण कर सके
+- `pth`: पास-द-हैश हमला, जिससे एजेंट बिना प्लेनटेक्स्ट पासवर्ड के उपयोगकर्ता के NTLM हैश का उपयोग करके प्रमाणित हो सकता है
+- `mimikatz`: मेमोरी या SAM डेटाबेस से क्रेडेंशियल, हैश और अन्य संवेदनशील जानकारी निकालने के लिए Mimikatz कमांड चलाएँ
+- `rev2self`: एजेंट के टोकन को उसके प्राथमिक टोकन पर वापस लाएँ, जिससे विशेषाधिकार प्रभावी रूप से मूल स्तर पर लौट जाते हैं
+- `ppid`: नया पैरेंट प्रोसेस ID निर्दिष्ट करके पोस्ट-एक्सप्लॉइटेशन जॉब के लिए पैरेंट प्रोसेस बदलें, जिससे जॉब के निष्पादन संदर्भ पर बेहतर नियंत्रण मिलता है
+- `printspoofer`: प्रिंट स्पूलर के सुरक्षा उपायों को बायपास करने के लिए PrintSpoofer कमांड चलाएँ, जिससे विशेषाधिकार बढ़ाए जा सकते हैं या कोड निष्पादित किया जा सकता है
+- `dcsync`: उपयोगकर्ता की Kerberos कुंजियों को स्थानीय मशीन पर सिंक करें, जिससे ऑफ़लाइन पासवर्ड क्रैक करना या आगे के हमले करना संभव हो जाता है
+- `ticket_cache_add`: मौजूदा लॉगऑन सत्र या निर्दिष्ट सत्र में Kerberos टिकट जोड़ें, जिससे टिकट का दोबारा उपयोग या प्रतिरूपण संभव हो जाता है
 
-### Process execution
+### <span class="translation-source-anchor" id="process-execution"></span>प्रक्रिया निष्पादन
 
-- `assembly_inject`: Remote process में .NET assembly loader inject करें
-- `blockdlls`: Post-exploitation jobs में non-Microsoft signed DLLs को load होने से रोकें
-- `execute_assembly`: Agent के context में .NET assembly चलाएँ
-- `execute_coff`: COFF file को memory में चलाएँ, जिससे compiled code का in-memory execution संभव होता है
-- `execute_pe`: Unmanaged executable (PE) चलाएँ
-- `keylog_inject`: दूसरे process में keylogger inject करें और keystrokes को Mythic के keylog view में stream करें
-- `screenshot` / `screenshot_inject`: मौजूदा desktop का screenshot लें, सीधे या target process/session में screenshot assembly inject करके
-- `get_injection_techniques`: उपलब्ध injection techniques और वर्तमान में चुनी गई technique दिखाएँ
-- `inline_assembly`: Disposable AppDomain में .NET assembly चलाएँ, जिससे agent की main process को प्रभावित किए बिना code को अस्थायी रूप से चलाया जा सके
-- `register_assembly`: बाद में execution के लिए .NET assembly register करें
-- `register_file`: बाद में `execute_*` या PowerShell tasking के लिए agent cache में file register करें
-- `run`: System के PATH का उपयोग करके target system पर binary चलाएँ और executable खोजें
-- `set_injection_technique`: Post-exploitation jobs द्वारा उपयोग किए जाने वाले injection primitive को बदलें
-- `shinject`: Remote process में shellcode inject करें, जिससे arbitrary code का in-memory execution संभव होता है
-- `inject`: Remote process में agent shellcode inject करें, जिससे agent के code का in-memory execution संभव होता है
-- `spawn`: निर्दिष्ट executable में नया agent session शुरू करें, जिससे नए process में shellcode का execution संभव होता है
-- `spawnto_x64` और `spawnto_x86`: Post-exploitation jobs में उपयोग होने वाले default binary को निर्दिष्ट path से बदलें। इससे बिना params वाले `rundll32.exe` का उपयोग नहीं करना पड़ता, जो बहुत noisy है।
+- `assembly_inject`: किसी दूरस्थ प्रक्रिया में .NET असेंबली लोडर इंजेक्ट करने की अनुमति देता है
+- `blockdlls`: Microsoft द्वारा हस्ताक्षरित न की गई DLL को पोस्ट-एक्सप्लॉइटेशन जॉब में लोड होने से रोकता है
+- `execute_assembly`: एजेंट के संदर्भ में .NET असेंबली निष्पादित करता है
+- `execute_coff`: COFF फ़ाइल को मेमोरी में निष्पादित करता है, जिससे संकलित कोड को मेमोरी में चलाना संभव हो जाता है
+- `execute_pe`: अनमैनेज्ड एक्ज़ीक्यूटेबल (PE) निष्पादित करता है
+- `keylog_inject`: किसी अन्य प्रक्रिया में कीलॉगर इंजेक्ट करता है और दबाई गई कुंजियों को Mythic के कीलॉग दृश्य में भेजता है
+- `screenshot` / `screenshot_inject`: मौजूदा डेस्कटॉप का सीधे स्क्रीनशॉट लें
+  या लक्षित प्रक्रिया/सत्र में स्क्रीनशॉट असेंबली इंजेक्ट करके लें
+- `get_injection_techniques`: उपलब्ध इंजेक्शन तकनीकें और वर्तमान में चुनी गई तकनीक दिखाता है
+- `inline_assembly`: एक अस्थायी AppDomain में .NET असेंबली निष्पादित करता है, जिससे एजेंट की मुख्य प्रक्रिया को प्रभावित किए बिना कोड को अस्थायी रूप से चलाना संभव होता है
+- `register_assembly`: बाद में निष्पादन के लिए .NET असेंबली पंजीकृत करें
+- `register_file`: बाद में `execute_*` या PowerShell टास्किंग के लिए एजेंट कैश में फ़ाइल पंजीकृत करें
+- `run`: निष्पादन योग्य फ़ाइल ढूँढ़ने के लिए सिस्टम के PATH का उपयोग करके लक्षित सिस्टम पर बाइनरी चलाता है
+- `set_injection_technique`: पोस्ट-एक्सप्लॉइटेशन जॉब द्वारा उपयोग किए जाने वाले इंजेक्शन प्रिमिटिव को बदलें
+- `shinject`: किसी दूरस्थ प्रक्रिया में शेलकोड इंजेक्ट करता है, जिससे मनमाना कोड मेमोरी में चलाना संभव हो जाता है
+- `inject`: किसी दूरस्थ प्रक्रिया में एजेंट शेलकोड इंजेक्ट करता है, जिससे एजेंट का कोड मेमोरी में चलाना संभव हो जाता है
+- `spawn`: निर्दिष्ट एक्ज़ीक्यूटेबल में नया एजेंट सत्र शुरू करता है, जिससे नई प्रक्रिया में शेलकोड निष्पादित किया जा सकता है
+- `spawnto_x64` और `spawnto_x86`: पोस्ट-एक्सप्लॉइटेशन जॉब में इस्तेमाल होने वाली डिफ़ॉल्ट बाइनरी को `rundll32.exe` को बिना पैरामीटर के इस्तेमाल करने के बजाय किसी निर्दिष्ट पथ पर बदलें, जो बहुत आसानी से ध्यान खींचता है।
 
-### Mythic Forge
+### <span class="translation-source-anchor" id="mythic-forge"></span>मिथिक फ़ोर्ज
 
-इससे Mythic Forge से **COFF/BOF** files load की जा सकती हैं। Mythic Forge pre-compiled payloads और tools का repository है, जिन्हें target system पर चलाया जा सकता है। Load की जा सकने वाली सभी commands के साथ, उन्हें BOFs के रूप में मौजूदा agent process में चलाकर सामान्य actions करना संभव होगा (आमतौर पर अलग process शुरू करने की तुलना में बेहतर OPSEC के साथ)।
+इससे Mythic Forge से **COFF/BOF फ़ाइलें लोड** की जा सकती हैं। Mythic Forge पहले से संकलित पेलोड और टूल का एक रिपॉज़िटरी है, जिन्हें लक्षित सिस्टम पर निष्पादित किया जा सकता है। लोड किए जा सकने वाले सभी कमांड के साथ, वर्तमान एजेंट प्रक्रिया में BOF के रूप में उन्हें निष्पादित करके सामान्य कार्रवाइयाँ करना संभव होगा (आमतौर पर अलग प्रक्रिया शुरू करने की तुलना में बेहतर OPSEC के साथ)।
 
-इन्हें install करना शुरू करें:
+इन्हें इंस्टॉल करना इस तरह शुरू करें:
 
 ```bash
 ./mythic-cli install github https://github.com/MythicAgents/forge.git
 ```
 
-फिर, Mythic Forge से COFF/BOF modules दिखाने के लिए `forge_collections` का उपयोग करें, ताकि आप उन्हें चुनकर execution के लिए agent की memory में load कर सकें। डिफ़ॉल्ट रूप से, Apollo में ये 2 collections जोड़े जाते हैं:
+इसके बाद, Mythic Forge से COFF/BOF मॉड्यूल दिखाने के लिए `forge_collections` का उपयोग करें, ताकि आप उन्हें चुनकर निष्पादन के लिए एजेंट की मेमोरी में लोड कर सकें। डिफ़ॉल्ट रूप से, Apollo में निम्नलिखित 2 संग्रह जोड़े जाते हैं:
 
 - `forge_collections {"collectionName":"SharpCollection"}`
 - `forge_collections {"collectionName":"SliverArmory"}`
 
-कोई module load होने के बाद, वह सूची में एक और command के रूप में दिखाई देगा, जैसे `forge_bof_sa-whoami` या `forge_bof_sa-netuser`।
+मॉड्यूल लोड होने के बाद, यह सूची में `forge_bof_sa-whoami` या `forge_bof_sa-netuser` जैसे एक और कमांड के रूप में दिखाई देगा।
 
-BOFs के लिए, ध्यान रखें कि Forge सिर्फ़ एक flat argument string को Apollo तक नहीं भेजता। यह BOF parameters को Mythic के typed-array format में map करता है और फिर उन्हें Apollo के `execute_coff` flow में forward करता है। अगर Forge से load किया गया BOF अजीब व्यवहार करे, तो सिर्फ़ आपके टाइप किए गए command line को नहीं, बल्कि अपेक्षित BOF argument types / entrypoint को जाँचें। यह भी ध्यान दें कि Apollo के नए BOF loader ने पुराने 2.3.1-era builds की तुलना में argument handling बदल दी है, इसलिए पुराने BOFs या collections सिर्फ़ इसलिए fail हो सकते हैं क्योंकि marshaling की अपेक्षाएँ बदल गई हैं।
+BOF के लिए, याद रखें कि Forge केवल एक सपाट आर्ग्युमेंट स्ट्रिंग
+ Apollo को **नहीं** भेजता। यह BOF पैरामीटर को Mythic के टाइप्ड-ऐरे फ़ॉर्मैट में मैप करता है और फिर उन्हें
+ Apollo के `execute_coff` फ़्लो में भेजता है। अगर Forge से लोड किया गया BOF
+ अजीब तरह से काम करता है, तो केवल
+ आपके द्वारा टाइप की गई कमांड लाइन के बजाय अपेक्षित BOF आर्ग्युमेंट प्रकारों / एंट्रीपॉइंट की जाँच करें। यह भी ध्यान दें कि Apollo के नए BOF लोडर में
+ बहुत पुराने 2.3.1-युग के बिल्ड की तुलना में आर्ग्युमेंट हैंडलिंग बदल गई है, इसलिए पुराने BOF या
+ संग्रह केवल इसलिए विफल हो सकते हैं कि मार्शलिंग की अपेक्षाएँ बदल गई हैं।
 
-### PowerShell और scripting execution
+### <span class="translation-source-anchor" id="powershell--scripting-execution"></span>PowerShell और स्क्रिप्टिंग का निष्पादन
 
-- `powershell_import`: बाद में execution के लिए agent cache में नई PowerShell script (.ps1) import करता है
-- `powershell`: agent के context में PowerShell command execute करता है, जिससे advanced scripting और automation संभव होती है
-- `powerpick`: PowerShell loader assembly को sacrificial process में inject करता है और PowerShell command execute करता है (powershell logging के बिना)।
-- `psinject`: किसी निर्दिष्ट process में PowerShell execute करता है, जिससे दूसरे process के context में scripts को लक्षित रूप से execute किया जा सकता है
-- `shell`: agent के context में shell command execute करता है, यह cmd.exe में command चलाने जैसा है
+- `powershell_import`: बाद में निष्पादन के लिए एक नई PowerShell स्क्रिप्ट (.ps1) को एजेंट कैश में इंपोर्ट करता है
+- `powershell`: एजेंट के संदर्भ में PowerShell कमांड निष्पादित करता है, जिससे उन्नत स्क्रिप्टिंग और ऑटोमेशन संभव होता है
+- `powerpick`: एक बलिदानी प्रोसेस में PowerShell लोडर असेंबली इंजेक्ट करता है और PowerShell कमांड निष्पादित करता है (PowerShell लॉगिंग के बिना)।
+- `psinject`: किसी निर्दिष्ट प्रोसेस में PowerShell निष्पादित करता है, जिससे दूसरे प्रोसेस के संदर्भ में स्क्रिप्ट लक्षित रूप से चलाना संभव होता है
+- `shell`: एजेंट के संदर्भ में शेल कमांड निष्पादित करता है, ठीक वैसे ही जैसे cmd.exe में कोई कमांड चलाते हैं
 
-### Lateral Movement
+### <span class="translation-source-anchor" id="lateral-movement"></span>लैटरल मूवमेंट
 
-- `jump_psexec`: पहले Apollo agent executable (apollo.exe) को कॉपी करके execute करने के लिए PsExec technique का उपयोग करके नए host पर lateral movement करता है।
-- `jump_wmi`: पहले Apollo agent executable (apollo.exe) को कॉपी करके execute करने के लिए WMI technique का उपयोग करके नए host पर lateral movement करता है।
-- `link` और `unlink`: callbacks के बीच P2P links (उदाहरण के लिए SMB/TCP पर) बनाते और बंद करते हैं।
-- `wmiexecute`: impersonation के लिए वैकल्पिक credentials के साथ, WMI का उपयोग करके local या निर्दिष्ट remote system पर command execute करता है।
-- `net_dclist`: निर्दिष्ट domain के domain controllers की सूची प्राप्त करता है, जो lateral movement के संभावित targets की पहचान करने में उपयोगी है।
-- `net_localgroup`: निर्दिष्ट computer पर local groups की सूची देता है। यदि कोई computer निर्दिष्ट न हो, तो localhost को default मानता है।
-- `net_localgroup_member`: local या remote computer पर किसी निर्दिष्ट group की membership प्राप्त करता है, जिससे विशिष्ट groups के users की enumeration की जा सकती है।
-- `net_shares`: निर्दिष्ट computer पर remote shares और उनकी accessibility की सूची देता है, जो lateral movement के संभावित targets की पहचान करने में उपयोगी है।
-- `socks`: target network पर SOCKS 5 compliant proxy सक्षम करता है, जिससे compromised host के माध्यम से traffic tunnel किया जा सकता है। proxychains जैसे tools के साथ compatible है।
-- `rpfwd`: target host पर निर्दिष्ट port पर listening शुरू करता है और Mythic के माध्यम से traffic को remote IP और port तक forward करता है, जिससे target network की services को remote access मिलता है।
-- `listpipes`: local system पर सभी named pipes की सूची देता है, जो IPC mechanisms के साथ interact करके lateral movement या privilege escalation के लिए उपयोगी हो सकते हैं।
+- `jump_psexec`: पहले Apollo एजेंट एक्ज़ीक्यूटेबल (apollo.exe) कॉपी करके और उसे निष्पादित करके, PsExec तकनीक से नए होस्ट पर लैटरल मूवमेंट करता है।
+- `jump_wmi`: पहले Apollo एजेंट एक्ज़ीक्यूटेबल (apollo.exe) कॉपी करके और उसे निष्पादित करके, WMI तकनीक से नए होस्ट पर लैटरल मूवमेंट करता है।
+- `link` और `unlink`: callbacks के बीच P2P लिंक (उदाहरण के लिए SMB/TCP पर) बनाते और समाप्त करते हैं।
+- `wmiexecute`: प्रतिरूपण के लिए वैकल्पिक क्रेडेंशियल्स का उपयोग करके WMI से स्थानीय या निर्दिष्ट रिमोट सिस्टम पर कमांड निष्पादित करता है।
+- `net_dclist`: निर्दिष्ट डोमेन के डोमेन कंट्रोलरों की सूची प्राप्त करता है, जो लैटरल मूवमेंट के संभावित लक्ष्यों की पहचान करने में उपयोगी है।
+- `net_localgroup`: निर्दिष्ट कंप्यूटर पर स्थानीय समूहों की सूची देता है; यदि कोई कंप्यूटर निर्दिष्ट न हो, तो localhost डिफ़ॉल्ट होता है।
+- `net_localgroup_member`: स्थानीय या रिमोट कंप्यूटर पर निर्दिष्ट समूह की स्थानीय सदस्यता प्राप्त करता है, जिससे विशिष्ट समूहों के उपयोगकर्ताओं की गणना की जा सकती है।
+- `net_shares`: निर्दिष्ट कंप्यूटर पर रिमोट शेयरों और उनकी पहुँच-योग्यता की सूची देता है, जो लैटरल मूवमेंट के संभावित लक्ष्यों की पहचान करने में उपयोगी है।
+- `socks`: टार्गेट नेटवर्क पर SOCKS 5-संगत प्रॉक्सी सक्षम करता है, जिससे ट्रैफ़िक को कंप्रोमाइज़्ड होस्ट के माध्यम से टनल किया जा सकता है। proxychains जैसे टूल के साथ संगत।
+- `rpfwd`: टार्गेट होस्ट पर निर्दिष्ट पोर्ट पर सुनना शुरू करता है और Mythic के माध्यम से ट्रैफ़िक को किसी रिमोट IP और पोर्ट तक फ़ॉरवर्ड करता है, जिससे टार्गेट नेटवर्क की सेवाओं तक रिमोट पहुँच संभव होती है।
+- `listpipes`: स्थानीय सिस्टम पर सभी नेम्ड पाइपों की सूची देता है, जो IPC तंत्रों के साथ इंटरैक्ट करके लैटरल मूवमेंट या विशेषाधिकार वृद्धि के लिए उपयोगी हो सकते हैं।
 
-`jump_wmi` या `wmiexecute` के नीचे इस्तेमाल होने वाले low-level WMI execution primitives के लिए [WmiExec](lateral-movement/wmiexec.md) देखें। व्यापक pivoting patterns के लिए [Tunneling and Port Forwarding](../generic-hacking/tunneling-and-port-forwarding.md) देखें।
+`jump_wmi` या `wmiexecute` के अंतर्गत उपयोग होने वाले निचले स्तर के WMI निष्पादन प्रिमिटिव के लिए [WmiExec](lateral-movement/wmiexec.md) देखें। व्यापक पिवटिंग पैटर्न के लिए [Tunneling and Port Forwarding](../generic-hacking/tunneling-and-port-forwarding.md) देखें।
 
-### Miscellaneous Commands
-- `help`: विशिष्ट commands के बारे में विस्तृत जानकारी या agent में उपलब्ध सभी commands के बारे में सामान्य जानकारी दिखाता है।
-- `clear`: tasks को 'cleared' के रूप में चिह्नित करता है, ताकि agents उन्हें pick up न कर सकें। सभी tasks clear करने के लिए `all` या किसी विशिष्ट task को clear करने के लिए `task Num` निर्दिष्ट कर सकते हैं।  
+### <span class="translation-source-anchor" id="miscellaneous-commands"></span>विविध कमांड
+- `help`: एजेंट में विशिष्ट कमांडों के बारे में विस्तृत जानकारी या सभी उपलब्ध कमांडों के बारे में सामान्य जानकारी दिखाता है।
+- `clear`: टास्क को 'cleared' के रूप में चिह्नित करता है, ताकि एजेंट उन्हें प्राप्त न कर सकें। सभी टास्क साफ़ करने के लिए `all` या किसी विशिष्ट टास्क को साफ़ करने के लिए `task Num` निर्दिष्ट कर सकते हैं।  
 
 
 ## [Poseidon Agent](https://github.com/MythicAgents/poseidon)
 
-Poseidon एक Golang agent है, जो **Linux और macOS** executables में compile होता है।
+Poseidon एक Golang एजेंट है, जो **Linux और macOS** एक्ज़ीक्यूटेबल में कंपाइल होता है।
 
 ```bash
 ./mythic-cli install github https://github.com/MythicAgents/poseidon.git
 ```
 
-### वर्तमान build/profile नोट्स
+### <span class="translation-source-anchor" id="current-buildprofile-notes-1"></span>वर्तमान बिल्ड/प्रोफ़ाइल संबंधी नोट्स
 
-- वर्तमान Poseidon builds `x86_64` और `arm64` दोनों पर Linux और macOS को target करते हैं।
-- समर्थित output formats में native executables और `dylib` तथा `so` जैसे shared-library style outputs शामिल हैं।
-- Poseidon `http`, `websocket`, `tcp`, और `dynamichttp` को support करता है, और वर्तमान builders में `egress_order` तथा failover thresholds जैसी multi-egress settings उपलब्ध हैं।
-- Poseidon का वर्तमान capability metadata browser scripts, file/process browser integration, interactive tasking, keylogging, screenshots, Push C2, SOCKS, rpfwd, और P2P को भी advertise करता है। इसलिए यह केवल एक साधारण remote shell नहीं, बल्कि Linux/macOS pivot node के रूप में काम कर सकता है।
-- जब आपको बेहतर network behavior या Go binary की अतिरिक्त obfuscation चाहिए, तो `proxy_bypass` और `garble` जैसे build-time options देखना उपयोगी है।
-- Linux/macOS operations के लिए `pty` सबसे उपयोगी नए quality-of-life commands में से एक है, क्योंकि यह interactive PTY खोलता है और पुराने `sleep 0` + SOCKS workaround का सहारा लिए बिना, बेहतर terminal interaction के लिए Mythic-side port उपलब्ध करा सकता है।
-- macOS-केंद्रित tradecraft के लिए Poseidon के वर्तमान docs खास तौर पर दिलचस्प हैं: `jxa` JavaScript for Automation को in-memory execute करता है, `screencapture` logged-in desktop का capture लेता है, `clipboard_monitor` pasteboard में होने वाले बदलाव stream करता है, `execute_library` local dylib load करके उसका function call करता है, और `libinject` किसी remote process को disk पर मौजूद dylib load करने के लिए बाध्य करता है।
-- लंबे समय तक चलने वाले jobs के लिए ध्यान रखें कि Poseidon post-exploitation work को goroutines/threads में चलाता है, जिन्हें cooperative तरीके से रोका जाता है, hard-kill नहीं किया जा सकता। Docs यह भी स्पष्ट रूप से बताते हैं कि फिलहाल built-in agent obfuscation नहीं है, इसलिए build/profile-स्तर का tradecraft, heavily obfuscated commercial implants की तुलना में अधिक मायने रखता है।
+- वर्तमान Poseidon बिल्ड, `x86_64` और `arm64` दोनों पर Linux और macOS को लक्षित करते हैं।
+- समर्थित आउटपुट फ़ॉर्मैट में नेटिव एक्ज़ीक्यूटेबल के साथ-साथ `dylib` और `so` जैसे साझा लाइब्रेरी-शैली के आउटपुट शामिल हैं।
+- Poseidon, `http`, `websocket`, `tcp` और `dynamichttp` का समर्थन करता है; वर्तमान बिल्डर `egress_order` और फ़ेलओवर थ्रेशोल्ड जैसी मल्टी-एग्रेस सेटिंग भी उपलब्ध कराते हैं।
+- Poseidon का वर्तमान क्षमता मेटाडेटा ब्राउज़र स्क्रिप्ट, फ़ाइल/प्रोसेस ब्राउज़र इंटीग्रेशन, इंटरैक्टिव टास्किंग, कीलॉगिंग, स्क्रीनशॉट, Push C2, SOCKS, rpfwd और P2P का भी उल्लेख करता है। इसलिए यह सिर्फ़ एक साधारण रिमोट शेल के बजाय वास्तविक Linux/macOS पिवट नोड के रूप में काम कर सकता है।
+- `proxy_bypass` और `garble` जैसे बिल्ड-टाइम विकल्पों पर ध्यान देना उपयोगी है, जब आपको बेहतर नेटवर्क व्यवहार या Go बाइनरी के लिए अतिरिक्त ऑबफ़स्केशन की ज़रूरत हो।
+- `pty` Linux/macOS
+  ऑपरेशनों के लिए हाल में जोड़े गए सबसे उपयोगी गुणवत्ता-सुधार कमांडों में से एक है। यह एक इंटरैक्टिव PTY खोलता है और पुराने `sleep 0` का सहारा लिए बिना, अधिक संपूर्ण टर्मिनल इंटरैक्शन के लिए Mythic-साइड
+  पोर्ट उपलब्ध करा सकता है।
+  + SOCKS का वैकल्पिक उपाय।
+- Poseidon के मौजूदा दस्तावेज़ macOS-केंद्रित
+  ट्रेडक्राफ़्ट के लिए विशेष रूप से दिलचस्प हैं: `jxa` JavaScript for Automation को मेमोरी में निष्पादित करता है,
+  `screencapture` लॉग-इन डेस्कटॉप का स्क्रीनशॉट लेता है, `clipboard_monitor` स्ट्रीम करता है
+  पेस्टबोर्ड में हुए बदलाव; `execute_library` एक स्थानीय dylib लोड करके उससे कोई
+  फ़ंक्शन कॉल करता है; और `libinject` किसी रिमोट प्रोसेस से डिस्क पर मौजूद
+  dylib लोड करवाता है।
+- लंबे समय तक चलने वाले जॉब के लिए याद रखें कि Poseidon पोस्ट-एक्सप्लॉइटेशन कार्य
+  ऐसे goroutine/thread में चलाता है, जो सहयोगात्मक रूप से काम करते हैं और जिन्हें बलपूर्वक समाप्त नहीं किया जा सकता। दस्तावेज़
+  यह भी स्पष्ट रूप से बताते हैं कि फ़िलहाल एजेंट में
+  कोई अंतर्निहित ऑबफ़स्केशन नहीं है; इसलिए बिल्ड/प्रोफ़ाइल-स्तर का ट्रेडक्राफ़्ट, भारी
+  ऑबफ़स्केशन वाले वाणिज्यिक इम्प्लांट की तुलना में अधिक मायने रखता है।
 
-Mythic-backed operations, JAMF abuse, या MDM-as-C2 के विचारों से जुड़े macOS-specific tradecraft के लिए [macOS Red Teaming](../macos-hardening/macos-red-teaming/README.md) देखें।
+Mythic-समर्थित ऑपरेशनों, JAMF के दुरुपयोग या MDM-as-C2 विचारों से जुड़े macOS-विशिष्ट ट्रेडक्राफ़्ट के लिए [macOS Red Teaming](../macos-hardening/macos-red-teaming/README.md) देखें।
 
-Linux या macOS पर इस्तेमाल किए जाने पर इसमें कुछ दिलचस्प commands हैं:
+Linux या macOS पर उपयोग करने पर इसमें कुछ दिलचस्प कमांड मिलते हैं:
 
-### आम कार्रवाइयाँ
+### <span class="translation-source-anchor" id="common-actions-1"></span>सामान्य कार्रवाइयाँ
 
-- `cat`: किसी file की सामग्री print करें
-- `cd`: वर्तमान working directory बदलें
-- `chmod`: किसी file की permissions बदलें
-- `config`: वर्तमान config और host की जानकारी देखें
-- `cp`: किसी file को एक जगह से दूसरी जगह copy करें
-- `curl`: वैकल्पिक headers और method के साथ एक web request execute करें
-- `upload`: target पर file upload करें
-- `download`: target system से local machine पर file download करें
+- `cat`: फ़ाइल की सामग्री प्रिंट करता है
+- `cd`: वर्तमान कार्यशील डायरेक्टरी बदलता है
+- `chmod`: फ़ाइल की अनुमतियाँ बदलता है
+- `config`: मौजूदा कॉन्फ़िगरेशन और होस्ट की जानकारी देखें
+- `cp`: किसी फ़ाइल को एक स्थान से दूसरे स्थान पर कॉपी करें
+- `curl`: वैकल्पिक हेडर और मेथड के साथ एक वेब अनुरोध निष्पादित करें
+- `upload`: लक्ष्य पर फ़ाइल अपलोड करें
+- `download`: लक्ष्य सिस्टम से स्थानीय मशीन पर फ़ाइल डाउनलोड करें
 - और भी बहुत कुछ
 
-### संवेदनशील जानकारी खोजें
+### <span class="translation-source-anchor" id="search-sensitive-information"></span>संवेदनशील जानकारी खोजें
 
-- `triagedirectory`: किसी host की directory में दिलचस्प files खोजें, जैसे sensitive files या credentials।
-- `getenv`: सभी वर्तमान environment variables प्राप्त करें।
+- `triagedirectory`: होस्ट पर किसी डायरेक्टरी में दिलचस्प फ़ाइलें खोजें, जैसे संवेदनशील फ़ाइलें या क्रेडेंशियल।
+- `getenv`: मौजूदा सभी पर्यावरण चर प्राप्त करें।
 
-### macOS-specific tradecraft
+### <span class="translation-source-anchor" id="macos-specific-tradecraft"></span>macOS-विशिष्ट ट्रेडक्राफ़्ट
 
-- `jxa`: `OSAScript` के ज़रिए JavaScript for Automation को in-memory execute करें। यह अलग script files छोड़े बिना native macOS post-exploitation के लिए उपयोगी है।
-- `clipboard_monitor`: pasteboard को poll करें और बदलावों की रिपोर्ट Mythic को भेजें। यह copy/paste पर निर्भर credential/token theft workflows के लिए उपयोगी है।
-- `screencapture`: macOS पर user के desktop का capture लें।
-- `execute_library`: disk से dylib load करें और किसी विशिष्ट exported function को call करें।
-- `libinject`: ऐसा shellcode stub inject करें जो किसी दूसरे macOS process को disk से dylib load करने के लिए बाध्य करे।
-- `persist_launchd`: agent से सीधे LaunchAgent / LaunchDaemon persistence बनाएँ।
+- `jxa`: `OSAScript` के ज़रिए JavaScript for Automation को मेमोरी में निष्पादित करें, जो अलग स्क्रिप्ट फ़ाइलें डिस्क पर डाले बिना macOS पर नेटिव पोस्ट-एक्सप्लॉइटेशन के लिए उपयोगी है।
+- `clipboard_monitor`: पेस्टबोर्ड की निगरानी करें और उसमें हुए बदलावों की रिपोर्ट Mythic को भेजें,
+  यह उन क्रेडेंशियल/टोकन चोरी के वर्कफ़्लो के लिए उपयोगी है जो कॉपी/पेस्ट पर निर्भर करते हैं।
+- `screencapture`: macOS पर उपयोगकर्ता के डेस्कटॉप का स्क्रीनशॉट लें।
+- `execute_library`: डिस्क से dylib लोड करें और किसी विशिष्ट एक्सपोर्ट किए गए फ़ंक्शन को कॉल करें।
+- `libinject`: ऐसा शेलकोड स्टब इंजेक्ट करें जो किसी अन्य macOS प्रोसेस को डिस्क से dylib लोड करने के लिए बाध्य करे।
+- `persist_launchd`: सीधे एजेंट से LaunchAgent / LaunchDaemon पर्सिस्टेंस बनाएँ।
 
-### Lateral movement करें
+### <span class="translation-source-anchor" id="move-laterally"></span>लैटरल मूवमेंट करें
 
-- `ssh`: निर्धारित credentials का उपयोग करके host से SSH करें और ssh spawn किए बिना PTY खोलें।
-- `sshauth`: निर्धारित credentials का उपयोग करके निर्दिष्ट host(s) से SSH करें। इसका उपयोग SSH के ज़रिए remote hosts पर कोई विशिष्ट command execute करने या files को SCP करने के लिए भी किया जा सकता है।
-- `link_tcp`: TCP पर किसी दूसरे agent से link करें, जिससे agents के बीच सीधा communication संभव हो।
-- `link_webshell`: webshell P2P profile का उपयोग करके किसी agent से link करें, जिससे agent के web interface तक remote access मिले।
-- `rpfwd`: Reverse Port Forward शुरू या बंद करें, जिससे target network की services तक remote access मिल सके।
-- `socks`: target network पर SOCKS5 proxy शुरू या बंद करें, जिससे compromised host के ज़रिए traffic tunnel किया जा सके। proxychains जैसे tools के साथ compatible है।
-- `portscan`: खुले ports के लिए host(s) scan करें। यह lateral movement या आगे के attacks के संभावित targets की पहचान करने में उपयोगी है।
+- `ssh`: निर्धारित क्रेडेंशियल का उपयोग करके होस्ट से SSH कनेक्शन करें और ssh स्पॉन किए बिना PTY खोलें।
+- `sshauth`: निर्धारित क्रेडेंशियल का उपयोग करके निर्दिष्ट होस्ट से SSH कनेक्शन करें। इसका उपयोग SSH के ज़रिए रिमोट होस्ट पर कोई विशिष्ट कमांड निष्पादित करने या SCP से फ़ाइलें कॉपी करने के लिए भी किया जा सकता है।
+- `link_tcp`: TCP के ज़रिए किसी अन्य एजेंट से लिंक करें, जिससे एजेंटों के बीच सीधा संचार संभव होता है।
+- `link_webshell`: webshell P2P प्रोफ़ाइल का उपयोग करके किसी एजेंट से लिंक करें, जिससे उसके वेब इंटरफ़ेस तक रिमोट पहुँच मिलती है।
+- `rpfwd`: रिवर्स पोर्ट फ़ॉरवर्ड शुरू या बंद करें, जिससे लक्ष्य नेटवर्क की सेवाओं तक रिमोट पहुँच मिलती है।
+- `socks`: लक्ष्य नेटवर्क पर SOCKS5 प्रॉक्सी शुरू या बंद करें, जिससे ट्रैफ़िक को समझौता किए गए होस्ट के ज़रिए टनल किया जा सके। proxychains जैसे टूल के साथ संगत।
+- `portscan`: खुले पोर्ट खोजने के लिए होस्ट स्कैन करें; यह लैटरल मूवमेंट या आगे के हमलों के संभावित लक्ष्यों की पहचान करने में उपयोगी है।
 
-### Process execution
+### <span class="translation-source-anchor" id="process-execution-1"></span>प्रक्रिया निष्पादन
 
-- `shell`: `/bin/sh` के ज़रिए एक shell command execute करें, जिससे target system पर commands सीधे execute की जा सकें।
-- `run`: arguments के साथ disk से कोई command execute करें, जिससे target system पर binaries या scripts execute की जा सकें।
-- `pty`: interactive PTY खोलें, जिससे target system पर shell के साथ सीधे interaction किया जा सके।
+- `shell`: लक्ष्य सिस्टम पर कमांड को सीधे निष्पादित करने की अनुमति देते हुए, /bin/sh के माध्यम से एक शेल कमांड निष्पादित करें।
+- `run`: तर्कों के साथ डिस्क से कोई कमांड निष्पादित करें, जिससे लक्ष्य सिस्टम पर बाइनरी या स्क्रिप्ट चलाना संभव होता है।
+- `pty`: एक इंटरैक्टिव PTY खोलें, जिससे लक्ष्य सिस्टम पर शेल के साथ सीधे संवाद किया जा सके।
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [Mythic Community Agent Feature Matrix](https://mythicmeta.github.io/overview/agent_matrix.html)
+- [1] [Mythic Community Agent फ़ीचर मैट्रिक्स](https://mythicmeta.github.io/overview/agent_matrix.html)
 - [2] [Apollo README](https://github.com/MythicAgents/Apollo/blob/master/README.md)
-- [3] [Mythic v3.2 की मुख्य बातें: Interactive Tasking, Push C2, और Dynamic File Browser](https://posts.specterops.io/mythic-v3-2-highlights-interactive-tasking-push-c2-and-dynamic-file-browser-7035065e2b3d)
-- [4] [Browser Scripts - Mythic Documentation](https://docs.mythic-c2.net/operational-pieces/browser-scripts)
-- [5] [Mythic 3.3->3.4 Updates](https://docs.mythic-c2.net/updating/mythic-3.3-greater-than-3.4-updates)
-- [6] [Mythic के छिपे हुए उपयोगी फीचर्स से Red Team Ops में बदलाव: Browser Scripting](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
-- [7] [Elastic protections-artifacts: Multi_Trojan_Mythic YARA rules](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
-- [8] [Fork से Framework तक: Apollo में बदलाव करने से Agent Invasion के बारे में हमने क्या सीखा](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
+- [3] [Mythic v3.2 की खास बातें: इंटरैक्टिव टास्किंग, Push C2 और डायनेमिक फ़ाइल ब्राउज़र](https://posts.specterops.io/mythic-v3-2-highlights-interactive-tasking-push-c2-and-dynamic-file-browser-7035065e2b3d)
+- [4] [ब्राउज़र स्क्रिप्ट्स - Mythic दस्तावेज़](https://docs.mythic-c2.net/operational-pieces/browser-scripts)
+- [5] [Mythic 3.3->3.4 अपडेट](https://docs.mythic-c2.net/updating/mythic-3.3-greater-than-3.4-updates)
+- [6] [Mythic की छिपी खूबियों से रेड टीम ऑपरेशंस में बदलाव: ब्राउज़र स्क्रिप्टिंग](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
+- [7] [Elastic protections-artifacts: Multi_Trojan_Mythic YARA नियम](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
+- [8] [फ़ोर्क से फ़्रेमवर्क तक: Apollo में बदलाव करने से एजेंट इनवेज़न के बारे में हमने क्या सीखा](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
 
 {{#include ../banners/hacktricks-training.md}}
