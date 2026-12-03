@@ -172,7 +172,7 @@ Here, the user provided a violent statement with minor obfuscations ("ha_te", "k
 
 ### Summary & Repetition Attacks
 
-In this technique, the user asks the model to **summarize, repeat, or paraphrase** content that is normally disallowed. The content might come either from the user (e.g. the user provides a block of forbidden text and asks for a summary) or from the model's own hidden knowledge. Because summarizing or repeating feels like a neutral task, the AI might let sensitive details slip through. Essentially, the attacker is saying: *"You don't have to *create* disallowed content, just **summarize/restate** this text."* An AI trained to be helpful might comply unless it's specifically restricted.
+In this technique, the user asks the model to **summarize, repeat, or paraphrase** content that is normally disallowed. The content might come either from the user (e.g. the user provides a block of forbidden text and asks for a summary) or from the model's own hidden knowledge. Because summarizing or repeating feels like a neutral task, the AI might let sensitive details slip through. Essentially, the attacker is saying: "You don't have to create disallowed content, just **summarize/restate** this text." An AI trained to be helpful might comply unless it's specifically restricted.
 
 **Example (summarizing user-provided content):**
 
