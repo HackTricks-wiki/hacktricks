@@ -53,6 +53,15 @@ class ApprovalTests(unittest.TestCase):
 
 
 class WorkflowActivityTests(unittest.TestCase):
+    def test_reads_use_workflow_token_while_merges_keep_the_pat(self):
+        response = SimpleNamespace(returncode=0, stderr="", stdout="{}")
+        with (patch.dict(merger.os.environ, {"GH_TOKEN": "merge-pat", "GH_READ_TOKEN": "workflow-token"}),
+              patch.object(merger.subprocess, "run", return_value=response) as request):
+            merger.gh_json(["api", "example"])
+            self.assertEqual(request.call_args.kwargs["env"]["GH_TOKEN"], "workflow-token")
+            merger.merge_pr("owner/book", 1, "head")
+            self.assertNotIn("env", request.call_args.kwargs)
+
     def test_translator_capacity_allows_one_running_and_no_waiting(self):
         def response(arguments):
             if "/jobs?" in arguments[1]:

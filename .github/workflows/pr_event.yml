@@ -1,0 +1,13 @@
+name: PR Event
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions: {}
+
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'PR event ready for trusted workflow_run handlers'
