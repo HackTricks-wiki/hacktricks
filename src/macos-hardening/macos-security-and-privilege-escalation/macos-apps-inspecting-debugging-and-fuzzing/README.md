@@ -46,7 +46,7 @@ disarm -e "code signature" /bin/ps # Extract code signature of a binary
 ```
 
 
-### Codesign / ldid
+### <span class="translation-source-anchor" id="codesign--ldid"></span>코드 서명 / ldid
 
 > [!TIP]
 > **`Codesign`** 은 **macOS**에서, **`ldid`** 는 **iOS**에서 사용할 수 있습니다.
@@ -78,7 +78,7 @@ ldid -e <binary>
 ldid -S/tmp/entl.xml <binary>
 ```
 
-### SuspiciousPackage
+### <span class="translation-source-anchor" id="suspiciouspackage"></span>의심스러운 패키지
 
 [**SuspiciousPackage**](https://mothersruin.com/software/SuspiciousPackage/get.html)는 **.pkg** 파일(설치 프로그램)을 검사하여 설치 전에 내부 내용을 확인하는 데 유용한 도구입니다.\
 이 설치 프로그램에는 `preinstall` 및 `postinstall` Bash 스크립트가 포함되어 있으며, 악성코드 제작자들은 보통 이를 악용해 **악성코드**가 **지속적으로 실행되도록** **합니다** .
@@ -238,7 +238,7 @@ macOS는 프로세스 정보를 제공하는 몇 가지 유용한 API를 제공�
 
 **스택샷**은 모든 실행 중인 스레드의 호출 스택을 포함해 프로세스 상태를 캡처하는 기법입니다. 이는 디버깅, 성능 분석, 특정 시점의 시스템 동작을 이해하는 데 특히 유용합니다. iOS와 macOS에서는 **`sample`** 및 **`spindump`** 와 같은 도구를 비롯해 여러 도구와 방법으로 스택샷을 수행할 수 있습니다.
 
-### Sysdiagnose
+### <span class="translation-source-anchor" id="sysdiagnose"></span>시스템 진단
 
 이 도구(`/usr/bini/ysdiagnose`)는 기본적으로 `ps`, `zprint` 같은 여러 명령을 실행해 컴퓨터에서 방대한 정보를 수집합니다...
 
@@ -256,7 +256,7 @@ macOS는 애플리케이션의 동작을 분석할 때 유용한 방대한 로�
 
 일부 로그 필드에는 사용자나 기기를 식별할 수 있는 정보를 숨기는 `<private>` 태그가 포함되어 있습니다. 이전 지침에서는 이런 필드를 표시하기 위해 인증서를 설치하라고 설명하기도 합니다. 현재 디버깅 지침에서는 `Enable-Private-Data`가 설정된 범위 지정 구성 프로파일이나 애플리케이션별 `OSLogPreferences`를 사용합니다. 동작은 하위 시스템 및 macOS 버전에 따라 달라질 수 있습니다. 이전 인증서/프로파일 관련 설명은 참고 자료에 남겨 두었습니다. <sup>[[8]](#references)</sup><sup>[[9]](#references)</sup>
 
-### Hopper
+### <span class="translation-source-anchor" id="hopper"></span>호퍼
 
 #### <span class="translation-source-anchor" id="left-panel"></span>왼쪽 패널
 
@@ -518,29 +518,29 @@ settings set target.x86-disassembly-flavor intel
 <table data-header-hidden>
 <thead><tr><th width="225"></th><th></th></tr></thead>
 <tbody>
-<tr><td><strong>(lldb) Command</strong></td><td><strong>Description</strong></td></tr>
-<tr><td><strong><code>run (r)</code></strong></td><td>Start execution, which will continue until a breakpoint is hit or the process terminates.</td></tr>
-<tr><td><strong><code>process launch --stop-at-entry</code></strong></td><td>Start execution and stop at the entry point.</td></tr>
-<tr><td><strong><code>continue (c)</code></strong></td><td>Continue execution of the debugged process.</td></tr>
-<tr><td><strong><code>nexti (n / ni)</code></strong></td><td>Execute the next instruction. This command skips over function calls.</td></tr>
-<tr><td><strong><code>stepi (s / si)</code></strong></td><td>Execute the next instruction. Unlike the <code>nexti</code> command, this command steps into function calls.</td></tr>
-<tr><td><strong><code>finish (f)</code></strong></td><td>Execute the remaining instructions in the current function (frame), return, and halt.</td></tr>
-<tr><td><strong><code>control + c</code></strong></td><td>Pause execution. If the process has been run (<code>r</code>) or continued (<code>c</code>), this causes it to halt wherever it is currently executing.</td></tr>
+<tr><td><strong>(lldb) 명령</strong></td><td><strong>설명</strong></td></tr>
+<tr><td><strong><code>run (r)</code></strong></td><td>실행을 시작합니다. 중단점에 도달하거나 프로세스가 종료될 때까지 실행됩니다.</td></tr>
+<tr><td><strong><code>process launch --stop-at-entry</code></strong></td><td>실행을 시작하고 진입점에서 중지합니다.</td></tr>
+<tr><td><strong><code>continue (c)</code></strong></td><td>디버깅 중인 프로세스의 실행을 계속합니다.</td></tr>
+<tr><td><strong><code>nexti (n / ni)</code></strong></td><td>다음 명령을 실행합니다. 이 명령은 함수 호출을 건너뜁니다.</td></tr>
+<tr><td><strong><code>stepi (s / si)</code></strong></td><td>다음 명령을 실행합니다. <code>nexti</code> 명령과 달리 함수 호출 안으로 들어가며 실행합니다.</td></tr>
+<tr><td><strong><code>finish (f)</code></strong></td><td>현재 함수(프레임)의 나머지 명령을 실행하고 반환한 다음 중지합니다.</td></tr>
+<tr><td><strong><code>control + c</code></strong></td><td>실행을 일시 중지합니다. 프로세스가 실행되었거나(<code>r</code>) 계속 실행 중이면(<code>c</code>), 현재 실행 중인 위치에서 프로세스를 중지합니다.</td></tr>
 <tr><td><strong><code>breakpoint (b)</code></strong></td><td>
-<p><code>b main</code> # Any function called main</p>
-<p><code>b &lt;binname&gt;`main</code> # Main function of the binary</p>
-<p><code>b set -n main --shlib &lt;lib_name&gt;</code> # Main function of the indicated binary</p>
-<p><code>breakpoint set -r '\[NSFileManager .*\]$'</code> # Any NSFileManager method</p>
+<p><code>b main</code> # main이라고 불리는 모든 함수</p>
+<p><code>b &lt;binname&gt;`main</code> # 바이너리의 메인 함수</p>
+<p><code>b set -n main --shlib &lt;lib_name&gt;</code> # 지정된 바이너리의 메인 함수</p>
+<p><code>breakpoint set -r '\[NSFileManager .*\]$'</code> # 모든 NSFileManager 메서드</p>
 <p><code>breakpoint set -r '\[NSFileManager contentsOfDirectoryAtPath:.*\]$'</code></p>
-<p><code>break set -r . -s libobjc.A.dylib</code> # Break in all functions of that library</p>
+<p><code>break set -r . -s libobjc.A.dylib</code> # 해당 라이브러리의 모든 함수에서 중단</p>
 <p><code>b -a 0x0000000100004bd9</code></p>
-<p><code>br l</code> # Breakpoint list</p>
-<p><code>br e/dis &lt;num&gt;</code> # Enable/disable breakpoint</p>
+<p><code>br l</code> # 중단점 목록</p>
+<p><code>br e/dis &lt;num&gt;</code> # 중단점 활성화/비활성화 중단점</p>
 <p><code>breakpoint delete &lt;num&gt;</code></p>
 </td></tr>
 <tr><td><strong><code>help</code></strong></td><td>
-<p><code>help breakpoint</code> # Get help for the breakpoint command</p>
-<p><code>help memory write</code> # Get help for writing to memory</p>
+<p><code>help breakpoint</code> # 중단점 명령 도움말 보기</p>
+<p><code>help memory write</code> # 메모리 쓰기 도움말 보기</p>
 </td></tr>
 <tr><td><strong><code>reg</code></strong></td><td>
 <p><code>reg read</code></p>
@@ -548,35 +548,35 @@ settings set target.x86-disassembly-flavor intel
 <p><code>reg read $rax --format &lt;<a href="https://lldb.llvm.org/use/variable.html#type-format">format</a>&gt;</code></p>
 <p><code>reg write $rip 0x100035cc0</code></p>
 </td></tr>
-<tr><td><strong><code>x/s &lt;register/memory address&gt;</code></strong></td><td>Display memory as a null-terminated string.</td></tr>
-<tr><td><strong><code>x/i &lt;register/memory address&gt;</code></strong></td><td>Display memory as an assembly instruction.</td></tr>
-<tr><td><strong><code>x/b &lt;register/memory address&gt;</code></strong></td><td>Display memory as a byte.</td></tr>
+<tr><td><strong><code>x/s &lt;register/memory address&gt;</code></strong></td><td>메모리를 널 종료 문자열로 표시합니다.</td></tr>
+<tr><td><strong><code>x/i &lt;register/memory address&gt;</code></strong></td><td>메모리를 어셈블리 명령으로 표시합니다.</td></tr>
+<tr><td><strong><code>x/b &lt;register/memory address&gt;</code></strong></td><td>메모리를 바이트로 표시합니다.</td></tr>
 <tr><td><strong><code>print object (po)</code></strong></td><td>
-<p>This prints the object referenced by the parameter.</p>
+<p>매개변수가 참조하는 객체를 출력합니다.</p>
 <p><code>po $raw</code></p>
 <p><code>{</code></p>
 <p><code>dnsChanger = {</code></p>
 <p><code>"affiliate" = "";</code></p>
 <p><code>"blacklist_dns" = ();</code></p>
-<p>Most Apple Objective-C APIs or methods return objects and should therefore be displayed with the “print object” (<code>po</code>) command. If <code>po</code> does not produce meaningful output, use <code>x/b</code>.</p>
+<p>대부분 Apple Objective-C API 또는 메서드는 객체를 반환하므로 “객체 출력”( <code>po</code>) 명령으로 표시해야 합니다. <code>po</code>에서 유의미한 출력이 나오지 않으면 <code>x/b</code>을 사용하세요.</p>
 </td></tr>
 <tr><td><strong><code>memory</code></strong></td><td>
 <code>memory read 0x000....</code><br>
 <code>memory read $x0+0xf2a</code><br>
-<code>memory write 0x100600000 -s 4 0x41414141</code> # Write AAAA at that address<br>
-<code>memory write -f s $rip+0x11f+7 "AAAA"</code> # Write AAAA at the address
+<code>memory write 0x100600000 -s 4 0x41414141</code> # 해당 주소에 AAAA 쓰기<br>
+<code>memory write -f s $rip+0x11f+7 "AAAA"</code> # 주소에 AAAA 쓰기
 </td></tr>
 <tr><td><strong><code>disassembly</code></strong></td><td>
-<p><code>dis</code> # Disassemble the current function</p>
-<p><code>dis -n &lt;funcname&gt;</code> # Disassemble a function</p>
-<p><code>dis -n &lt;funcname&gt; -b &lt;basename&gt;</code> # Disassemble a function<br>
-<code>dis -c 6</code> # Disassemble six lines<br>
-<code>dis -c 0x100003764 -e 0x100003768</code> # Disassemble from one address to the other<br>
-<code>dis -p -c 4</code> # Start disassembling at the current address</p>
+<p><code>dis</code> # 현재 함수 디스어셈블</p>
+<p><code>dis -n &lt;funcname&gt;</code> # 함수 디스어셈블</p>
+<p><code>dis -n &lt;funcname&gt; -b &lt;basename&gt;</code> # 디스어셈블할 함수<br>
+<code>dis -c 6</code> # 여섯 줄 디스어셈블<br>
+<code>dis -c 0x100003764 -e 0x100003768</code> # 한 주소부터 다른 주소까지 디스어셈블<br>
+<code>dis -p -c 4</code> # 현재 주소에서 디스어셈블 시작</p>
 </td></tr>
-<tr><td><strong><code>parray</code></strong></td><td><code>parray 3 (char **)$x1</code> # Inspect an array of three components in the <code>x1</code> register</td></tr>
-<tr><td><strong><code>image dump sections</code></strong></td><td>Print a map of the current process memory.</td></tr>
-<tr><td><strong><code>image dump symtab &lt;library&gt;</code></strong></td><td><code>image dump symtab CoreNLP</code> # Get the address of every symbol from CoreNLP</td></tr>
+<tr><td><strong><code>parray</code></strong></td><td><code>parray 3 (char **)$x1</code> # <code>x1</code> 레지스터에서 세 구성 요소로 이루어진 배열 검사</td></tr>
+<tr><td><strong><code>image dump sections</code></strong></td><td>현재 프로세스 메모리의 맵을 출력합니다.</td></tr>
+<tr><td><strong><code>image dump symtab &lt;library&gt;</code></strong></td><td><code>image dump symtab CoreNLP</code> # CoreNLP의 모든 심볼 주소 가져오기</td></tr>
 </tbody>
 </table>
 
@@ -665,9 +665,9 @@ macOS에서 퍼징하는 동안 Mac이 잠자기 상태가 되지 않도록 하�
 
 SSH 연결을 통해 퍼징하는 경우 세션이 종료되지 않도록 해야 합니다. 따라서 다음과 같이 sshd_config 파일을 변경하세요:
 
-- TCPKeepAlive Yes
-- ClientAliveInterval 0
-- ClientAliveCountMax 0
+- TCP 연결 유지 예
+- 클라이언트 활성 간격 0
+- 클라이언트 활성 최대 횟수 0
 
 ```bash
 sudo launchctl unload /System/Library/LaunchDaemons/ssh.plist
