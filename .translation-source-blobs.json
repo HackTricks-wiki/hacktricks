@@ -29,6 +29,7 @@
     "src/binary-exploitation/common-binary-protections-and-bypasses/aslr/README.md": "491b012f23f58f530e42df5046a80becd8a3364f",
     "src/binary-exploitation/common-binary-protections-and-bypasses/libc-protections.md": "136f88169915727eb28f04105a3f89c16312720c",
     "src/binary-exploitation/common-binary-protections-and-bypasses/no-exec-nx.md": "1f9b6f81f286cfccf9e5750709d718ba8da17af4",
+    "src/binary-exploitation/common-binary-protections-and-bypasses/pie/bypassing-canary-and-pie.md": "da1fb986ae584527711f1af1c8ae1481599def53",
     "src/binary-exploitation/common-binary-protections-and-bypasses/relro.md": "aed808241edad03a824516460aea0c4be1e3e57a",
     "src/binary-exploitation/common-exploiting-problems.md": "4507c61f99b7d12e55d41bde9dabb230d516240d",
     "src/binary-exploitation/ios-exploiting/README.md": "ee8c5e30d9b304ee2e5a0af9a483b85dbb50622d",
