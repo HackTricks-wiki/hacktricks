@@ -1,168 +1,170 @@
-# 高度な Network Privacy アーキテクチャ
+# <span class="translation-source-anchor" id="高度な-network-privacy-アーキテクチャ"></span><span class="translation-source-anchor" id="advanced-network-privacy-architectures"></span>高度なネットワークプライバシーアーキテクチャ
 
 {{#include ../banners/hacktricks-training.md}}
 
-複雑さは、特定の observer または failure mode を取り除く場合にのみ有用です。独自の tunnel stack、カスタム packet shape、珍しい user agent、または頻繁に rotating されるインフラは、数千人が使用する標準構成よりも強力な fingerprint になる可能性があります。
+複雑さが有用なのは、特定の監視者や障害要因を排除できる場合に限られます。独自のトンネル構成、カスタムのパケット形式、珍しいユーザーエージェント、頻繁に切り替わるインフラは、何千人もの人が使う標準的な設定よりも強力なフィンガープリントになることがあります。
 
-[Anonymous Internet Access Technique Catalog](anonymous-internet-access-techniques.md) では、共通の `Pros`/`Cons`/`Procedure`/`Detection` schema を提供しています。このページでは、より複雑なアーキテクチャと trust boundary について詳しく説明します。
+[匿名インターネットアクセス手法カタログ](anonymous-internet-access-techniques.md)では、共通の`Pros`/`Cons`/`Procedure`/`Detection`スキーマを使用します。このページでは、より複雑なアーキテクチャと信頼境界について詳しく説明します。
 
-したがって、高度な目標は **knowledge の分離** です。通常、どのコンポーネントも user identity、destination、plaintext、long-term activity history のすべてを同時に保持すべきではありません。これは invisibility ではなく、collusion、legal process、endpoint compromise、または end-to-end traffic correlation によって path が再構築される可能性は依然としてあります。
+したがって、高度な目標は**知識の分離**です。通常のコンポーネントが、ユーザーの身元、接続先、平文、長期的な活動履歴を同時に保持することがないようにします。これは不可視性を意味するものではありません。共謀、法的手続き、エンドポイントの侵害、エンドツーエンドのトラフィック相関によって、経路が再構成される可能性は依然としてあります。
 
-## アーキテクチャの選択
+## <span class="translation-source-anchor" id="architecture-selection"></span>アーキテクチャの選択
 
-| Pattern | 得られる特性 | 新たな trust/failure | 適した用途 |
+| パターン | 得られる特性 | 新たな信頼要件／障害要因 | 適した用途 |
 |---|---|---|---|
-| Standard Tor Browser | 共有された browser fingerprint と multi-relay path | 低 latency により traffic correlation が可能 | 一般的な anonymous web browsing |
-| Tor bridge + pluggable transport | 直接的な Tor blocking/classification を困難にする | Bridge/transport は依然として検出可能。bridge は source を把握する | Censored networks |
-| Onion service | service IP を隠し、exit を回避し、onion identity を認証する | Onion key と server endpoint が critical asset になる | Private publishing、intake、または administration |
-| Independent ingress + egress relays | 通常、単一の relay が source と destination の両方を見ることがない | Operators が collude する可能性があり、timing は両方を通過する | High-performance supported applications |
-| Oblivious HTTP | source IP と encrypted stateless HTTP request を分離する | Application、relay、gateway の support が必要 | Session state を使用しない telemetry、queries、submissions |
-| VPN-only workload namespace | Kernel により clear-network route が存在しないことを強制する | VPN は依然として両端を把握する。host/root は引き続き trusted | Authorized engagement tools と fixed egress |
-| Disposable remote browser | Destination を local browser/endpoint から隔離する | Workspace provider は activity と login identity を把握する | Untrusted sites/files と controlled research |
-| I2P internal service | Separate inbound/outbound overlay tunnels。official exits はない | より小規模で異なる ecosystem。long-running peer behavior | I2P native の services。ordinary web replacement ではない |
-| Mixnet/asynchronous delivery | Delay、batching、cover traffic により timing analysis に対抗する | 高 latency、限定的な applications、成熟度の問題 | Interaction を必要としない messages/tasks |
+| 標準のTor Browser | ブラウザーのフィンガープリントを共有し、複数のリレーを経由する経路 | 低遅延によりトラフィック相関が可能 | 一般的な匿名ウェブ閲覧 |
+| Torブリッジ＋プラガブルトランスポート | Torの直接的なブロックや分類を困難にする | ブリッジ／トランスポートは依然として検出される可能性があり、ブリッジは接続元を把握する | 検閲のあるネットワーク |
+| オニオンサービス | サービスのIPアドレスを隠し、出口リレーを回避し、オニオンの識別情報を認証する | オニオン鍵とサーバーエンドポイントが重要な資産になる | 非公開の情報公開、情報提供の受付、または管理 |
+| 独立した入口リレー＋出口リレー | 通常、単一のリレーが接続元と接続先の両方を把握することはない | 事業者同士が結託する可能性があり、タイミング情報は両者にまたがる | 高性能で対応アプリケーションが豊富 |
+| Oblivious HTTP | 送信元IPアドレスと、暗号化されたステートレスHTTPリクエストを分離する | アプリケーション、リレー、ゲートウェイの対応が必要 | テレメトリー、クエリ、セッション状態を伴わない送信 |
+| VPN専用のワークロード名前空間 | カーネルにより、クリアネットへの経路がないことを強制 | VPNからは依然として通信の両端が見える。ホスト／rootは引き続き信頼が必要 | 許可されたエンゲージメントツールと固定の送信経路 |
+| 使い捨てのリモートブラウザー | 接続先をローカルブラウザー／エンドポイントから隔離する | ワークスペースプロバイダーにはアクティビティとログインIDが見える | 信頼できないサイト／ファイルの確認や、管理された調査 |
+| I2P内部サービス | インバウンド／アウトバウンドのオーバーレイトンネルを分離。公式の出口ノードはない | より小規模で異なるエコシステム。ピアの長期的な挙動 | 通常のウェブの代替ではなく、I2Pネイティブのサービス |
+| ミックスネット／非同期配信 | 遅延、バッチ処理、カバートラフィックによりタイミング分析に対抗 | 高遅延で、対応アプリケーションや成熟度に限りがある | インタラクションを必要としないメッセージ／タスク |
 
-## Split-knowledge relays
+## <span class="translation-source-anchor" id="split-knowledge-relays"></span>情報を分割して保持するリレー
 
-2-operator relay pattern は、限定された application において single VPN を上回る可能性があります:
+2事業者によるリレー方式は、用途が限定される場合、単一のVPNより優れた性能を発揮することがある。
+
 ```text
 client identity/IP
-|
-ingress relay -- sees client, not clear request/destination detail
-|
-encrypted request
-|
-egress gateway -- sees request/destination, not client IP
-|
-target service
+        |
+ ingress relay -- sees client, not clear request/destination detail
+        |
+ encrypted request
+        |
+ egress gateway -- sees request/destination, not client IP
+        |
+ target service
 ```
-Apple Private Relayは実際に展開されている例です。Appleがingressを運用し、別のcontent providerがegressを運用するため、通常はどちらもclient IPとbrowsing destinationの両方を見ることはありません。<sup>[[1]](#references)</sup> これは製品固有のSafari/DNS privacy serviceであり、すべてのデバイスを対象とするanonymity networkではありません。また、意図的に大まかな地域情報を保持します。
 
-Oblivious HTTP (OHTTP)は、より限定されたapplication patternを標準化します。relayはclientと暗号化されたgateway trafficを認識し、gatewayはHTTP messageを復号しますが、clientではなくrelayを認識します。RFC 9458は、relay/gateway双方の対応が必要であり、cookies/authentication/session stateを含まないrequestに最適で、traffic analysisは保証の対象外であると警告しています。<sup>[[2]](#references)</sup>
+Apple Private Relayは実運用されている例です。Appleが入口を運営し、別のコンテンツプロバイダーが出口を運営するため、通常、どちらもクライアントIPと閲覧先の両方を把握しません。<sup>[[1]](#references)</sup>これはSafari/DNS向けの製品固有のプライバシーサービスであり、すべてのデバイスを対象とする匿名化ネットワークではありません。また、意図的に大まかな地域情報は保持されます。
 
-### 設計チェックリスト
+Oblivious HTTP（OHTTP）は、より限定されたアプリケーションパターンを標準化したものです。リレーはクライアントと暗号化されたゲートウェイ宛ての通信を認識します。ゲートウェイはHTTPメッセージを復号しますが、認識するのはリレーであり、クライアントではありません。RFC 9458は、リレーとゲートウェイ双方の協力が必要であること、Cookie／認証情報／セッション状態を含まないリクエストに最適であること、そしてトラフィック分析は保証の対象外であることを警告しています。<sup>[[2]](#references)</sup>
 
-1. 保護対象となる正確なapplication messageを定義し、認証済みの任意のweb sessionを暗黙にproxyしない。
-2. 可能な限り、別々の管理、credentials、logging、法的管理を持つ、独立運用のingress組織とegress組織を使用する。
-3. ingressが読み取れないよう、application requestをgateway向けに暗号化する。
-4. 適切なlayerで、client由来のforwarding header、TLS identifier、安定したper-user tokenを削除する。
-5. transport separationにもかかわらずgatewayがrequestを再関連付けできるような、固有のkey、cookie、payload fieldを避ける。
-6. 両側のlogを集約、最小化し、期限切れにする。collusionおよび強制開示のリスクを文書化する。
-7. レビュー済みのprotocolに従う場合にのみpaddingまたはbatchingを行う。自作のtraffic shapingは、correlationを阻止できないまま固有のsignatureを作る可能性がある。
-8. 制御されたcanary requestでテストし、client、ingress、gateway、targetがそれぞれ何を記録するかを比較する。
+### <span class="translation-source-anchor" id="design-checklist"></span>設計チェックリスト
 
-通常の対話型browsingには、独自のprivate OHTTP proxyを作るのではなく、Tor Browserを使用してください。OHTTPは対応するapplication transactionを保護するものであり、browser identity全体を保護するものではありません。
+1. 保護するアプリケーションメッセージを厳密に定義し、認証済みのWebセッションを任意にプロキシしないでください。
+2. 可能であれば、管理、認証情報、ログ、法的な管理権限を分離した、別々の組織が運営する入口と出口を使用してください。
+3. 入口が読み取れないよう、アプリケーションのリクエストをゲートウェイ宛てに暗号化してください。
+4. 適切なレイヤーで、クライアント由来の転送ヘッダー、TLS識別子、ユーザーごとに安定したトークンを削除してください。
+5. 通信経路の分離にもかかわらず、ゲートウェイがリクエストを関連付けられるような一意のキー、Cookie、ペイロードフィールドは避けてください。
+6. 両側のログを集約し、最小限に抑え、期限後に削除してください。共謀や強制的な情報開示のリスクも文書化してください。
+7. レビュー済みのプロトコルに従う場合に限り、パディングやバッチ処理を行ってください。独自のトラフィック整形は、相関分析を防げないまま固有のシグネチャを生むおそれがあります。
+8. 制御されたカナリアリクエストを使ってテストし、クライアント、入口、ゲートウェイ、宛先がそれぞれ記録する内容を比較してください。
 
-## workloadごとにrouteを強制する
+通常の対話型ブラウジングには、独自のプライベートOHTTPプロキシを作るのではなく、Tor Browserを使用してください。OHTTPが保護するのは対応アプリケーションのトランザクションであり、ブラウザー全体の識別情報ではありません。
 
-変更可能なhost routeだけに基づくkill switchは、DHCP renewal、sleep/wake、IPv6 change、またはtunnel crashの際に失敗する可能性があります。より強固なLinux patternでは、containerまたはnetwork namespaceにloopback interfaceとtunnel interfaceだけを与えます。WireGuardの文書では、interfaceをphysical namespaceで作成し、workload namespaceへ移動させ、暗号化されたUDP socketを元のnamespaceに保持できると説明されています。<sup>[[3]](#references)</sup>
+## <span class="translation-source-anchor" id="workloadごとにrouteを強制する"></span><span class="translation-source-anchor" id="enforce-the-route-per-workload"></span>ワークロードごとに経路を強制する
 
-### Deployment pattern
+変更可能なホストルートだけに依存するキルスイッチは、DHCP更新、スリープ／復帰、IPv6の変更、トンネルのクラッシュ時に機能しなくなることがあります。より堅牢なLinuxの構成では、コンテナーまたはネットワーク名前空間にループバックインターフェースとトンネルインターフェースだけを割り当てます。WireGuardのドキュメントによれば、インターフェースを物理名前空間で作成してワークロードの名前空間に移動しても、暗号化されたUDPソケットは元の名前空間に保持できます。<sup>[[3]](#references)</sup>
 
-1. まず使い捨ての/local-console host上で構築する。namespaceのミスによってremote accessが失われる可能性がある。
-2. physical Ethernet/Wi-Fi interfaceとDHCP/supplicantを**physical** namespaceに配置する。
-3. そこでWireGuard interfaceを作成し、暗号化されたtransport socketがphysical networkへアクセスできるようにする。
-4. WireGuard interfaceだけを**workload** namespaceへ移動し、それを唯一のdefault routeにする。
-5. tunnel経由でのみ到達可能な、namespace固有のresolverをworkloadに与える。IPv6を明示的に考慮する。
-6. host networking、privileged capability、共有browser directory、personal credential agentを使用せず、そのnamespaceでbrowser/tool containerを実行する。
-7. tunnelを停止し、workloadが管理下のIPv4またはIPv6 endpointをresolveまたはconnectできないことを確認する。
-8. workload namespaceの外側で、endpoint roaming、DHCP renewal、suspend/resume、captive-portal処理をテストする。
-9. engagementの説明責任のため、namespace/tunnel configuration hashと承認済みegress addressを記録する。
+### <span class="translation-source-anchor" id="deployment-pattern"></span>デプロイパターン
 
-これは**route enforcement**を提供するものであり、VPNまたはengagement bastionからのanonymityを提供するものではありません。侵害されたhost/rootはnamespaceを検査または変更できます。
+1. まず、破棄可能なホストまたはローカルコンソールから操作できるホストで構築してください。名前空間の設定を誤ると、リモートアクセスが失われる可能性があります。
+2. 物理Ethernet／Wi-FiインターフェースとDHCP／サプリカントを、**物理**名前空間に配置してください。
+3. そこでWireGuardインターフェースを作成し、暗号化されたトランスポートソケットが物理ネットワークにアクセスできるようにしてください。
+4. WireGuardインターフェースだけを**ワークロード**名前空間に移動し、唯一のデフォルトルートにしてください。
+5. ワークロードに、トンネル経由でのみ到達可能な、名前空間専用のリゾルバーを設定します。IPv6も明示的に考慮してください。
+6. ブラウザー／ツールのコンテナは、その名前空間内で実行し、ホストネットワーク、特権機能、共有ブラウザーディレクトリ、個人用の認証情報エージェントは使用しないでください。
+7. トンネルを停止し、ワークロードが管理下のIPv4またはIPv6エンドポイントを名前解決したり、接続したりできないことを確認します。
+8. ワークロードの名前空間外で、エンドポイントのローミング、DHCPの更新、サスペンド／レジューム、キャプティブポータルへの対応をテストします。
+9. エンゲージメントの説明責任のため、名前空間／トンネルの設定ハッシュと、承認済みの送信元アドレスを記録します。
 
-## Tor bridgesとpluggable transports
+これは**ルートの強制**を実現するものであり、VPNやエンゲージメント用踏み台に対する匿名性をもたらすものではありません。侵害されたホストやroot権限があれば、名前空間を調査または変更できます。
 
-Bridgesは非公開のTor entry relayです。Pluggable transportsはfirst-hop trafficを変更し、単純なblockingやprotocol classificationを困難にします。ただし、entry後にanonymous relay layerを追加するものではなく、より広範なtiming correlationが可能なobserverを阻止するものでもありません。
+## <span class="translation-source-anchor" id="tor-bridgesとpluggable-transports"></span><span class="translation-source-anchor" id="tor-bridges-and-pluggable-transports"></span>Torブリッジとプラガブルトランスポート
 
-| Transport | First-hop approach | Practical tradeoff |
+ブリッジは、公開されていないTorの入口リレーです。プラガブルトランスポートは最初のホップのトラフィックを変換し、単純なブロックやプロトコルの分類を困難にします。入口以降の匿名リレー層を増やすものではなく、より広範なタイミング相関分析が可能な観測者を欺くものでもありません。
+
+| トランスポート | 最初のホップの方式 | 実用上のトレードオフ |
 |---|---|---|
-| **obfs4** | Trafficをランダムに見せ、active probingに抵抗する | 既知のbridge addressは依然としてblocking可能 |
-| **Snowflake** | 短期間だけ存在するvolunteer WebRTC proxyを使用してbridgeに到達する | Performanceは変動する。broker/STUN/WebRTC patternが存在する |
-| **WebTunnel** | HTTPSに似たWebSocket tunnelでbridge trafficを運ぶ | 到達可能なweb frontに依存し、依然としてclassificationされる可能性がある |
+| **obfs4** | トラフィックをランダムに見せ、アクティブプロービングに対抗します | 既知のブリッジアドレスはブロックされる可能性があります |
+| **Snowflake** | 短期間利用可能なボランティアのWebRTCプロキシを経由してブリッジに接続します | パフォーマンスは変動し、ブローカー／STUN／WebRTCの通信パターンも存在します |
+| **WebTunnel** | HTTPSに似たWebSocketトンネルでブリッジのトラフィックを転送します | 到達可能なウェブフロントに依存し、依然として分類される可能性があります |
 
-Tor Projectは、SnowflakeとWebTunnelを、完全なindistinguishabilityではなく、censorship-circumvention transportとして説明しています。<sup>[[4]](#references)</sup>
+Tor Projectは、SnowflakeとWebTunnelを検閲回避用トランスポートとして説明しており、完全に識別不能なものとはしていません。<sup>[[4]](#references)</sup>
 
-### Safe workflow
+### <span class="translation-source-anchor" id="safe-workflow"></span>安全なワークフロー
 
-1. Tor Browserのdirect connectionから開始する。local observer modelにおけるblockingまたはvisibilityによって必要性が正当化される場合にのみbridgeを追加する。
-2. Tor Projectのchannelから取得したbuilt-in transportまたはbridge lineを使用する。forumからランダムなtransport binaryやpublic bridge listをdownloadしない。
-3. 安定して接続できる、対応済みの最も単純なoptionを試し、選択理由を記録する。
-4. それ以外のTor Browserは標準状態に保つ。bridgeを使用しても、custom extension、account login、通常とは異なるbrowser settingが安全になるわけではない。
-5. reconnectとclock correctnessをテストする。同じlocal observerにdistinctiveなsequenceを送るような形で、transportを繰り返し切り替えない。
-6. censorまたはnetwork policyが変化した場合は再評価する。場所によっては、その使用自体がsensitiveまたはrestrictedである可能性がある。
+1. まずTor Browserの直接接続を試します。ローカルの観測者モデルに照らして、ブロックや可視性が問題となる場合にのみブリッジを追加してください。
+2. 組み込みのトランスポート、またはTor Projectの公式チャネルから入手したブリッジ行を使用してください。フォーラムから不明なトランスポートのバイナリや公開ブリッジ一覧をダウンロードしないでください。
+3. 確実に接続できる、サポート対象の選択肢のうち最も複雑でないものを試し、選んだ理由を記録します。
+4. それ以外は Tor Browser を標準設定のまま使用します。ブリッジを使っても、カスタム拡張機能、アカウントへのログイン、特殊なブラウザー設定が安全になるわけではありません。
+5. 再接続と時刻の正確さを確認します。同じローカルの監視者に特徴的なパターンを見せるような方法で、トランスポートを何度も切り替えないでください。
+6. 検閲やネットワークポリシーが変わった場合は、あらためて評価します。地域によっては、利用自体が機密扱いとなったり制限されたりする場合があります。
 
-## private rendezvousとしてのOnion services
+## <span class="translation-source-anchor" id="private-rendezvousとしてのonion-services"></span><span class="translation-source-anchor" id="onion-services-as-a-private-rendezvous"></span>プライベートな合流地点としてのオニオンサービス
 
-Onion serviceはintroduction pointとrendezvous relayへのoutbound Tor circuitを作成するため、public inbound portを必要とせず、onion protocolを通じてserver IPを公開しません。client-to-service trafficはTor内部にとどまり、onion addressがservice keyを認証します。<sup>[[5]](#references)</sup>
+オニオンサービスは、イントロダクションポイントとランデブーリレーへの Tor 回線を外向きに構築するため、公開インバウンドポートは不要であり、オニオンプロトコルを通じてサーバーの IP アドレスが露出することもありません。クライアントとサービス間のトラフィックは Tor 内にとどまり、オニオンアドレスによってサービスキーが認証されます。<sup>[[5]](#references)</sup>
 
-合法的なintake portal、private repository、administrative interface、またはengagement evidence dropの場合:
+適法な受付ポータル、プライベートリポジトリ、管理インターフェース、またはエンゲージメントの証拠提出先として使用する場合：
 
-1. 専用のhost/VM上でapplicationを実行し、loopbackまたはisolated Unix socketにbindする。
-2. 公式repositoryからTorをinstallし、公式のv3 onion-service setupに従う。obsoleteなv2 instructionは決して使用しない。
-3. onion service private keyをTLS/signing keyと同様に保護する。安定したidentityが必要な場合にのみbackupする。
-4. closed group向けにonion-service client authorizationを追加し、independently authenticated channelを通じてcredentialsを配布する。<sup>[[6]](#references)</sup>
-5. originがthird-party font、analytics、update、webhookをfetchしてpublic IPまたはoperator accountを明らかにしないようにする。
-6. application内にもauthenticationとauthorizationを実装する。onion addressを知っていることはaccess controlではない。
-7. third-party telemetryを埋め込まずにserviceへpatch、rate-limit、monitoringを行う。
-8. 別のtest contextから、DNS、email、error page、file metadata、response headerがoriginを開示していないことを確認する。
-9. red-teamで使用する場合は、service、owner、purpose、shutdown timeをROEに記載する。scope外のC2を隠すために使用しない。
+1. 専用ホストまたは VM 上でアプリケーションを実行し、ループバックまたは隔離された Unix ソケットにバインドします。
+2. 公式リポジトリから Tor をインストールし、公式の v3 オニオンサービス設定手順に従います。古い v2 の手順は決して使用しないでください。
+3. オニオンサービスの秘密鍵は、TLS 鍵や署名鍵と同様に保護します。安定した ID が必要な場合に限り、バックアップを作成します。
+4. 限定されたグループ向けにオニオンサービスのクライアント認証を追加し、別途認証されたチャネルで認証情報を配布します。<sup>[[6]](#references)</sup>
+5. 公開 IP アドレスや運用者のアカウントが明らかになるような、サードパーティのフォント、分析ツール、更新、Webhook をオリジンが取得しないようにします。
+6. アプリケーション側にも認証と認可を実装します。オニオンアドレスを知っているだけではアクセス制御になりません。
+7. サードパーティのテレメトリを埋め込まずに、サービスへパッチを適用し、レート制限と監視を行います。
+8. 別のテスト環境から、DNS、メール、エラーページ、ファイルメタデータ、レスポンスヘッダーにオリジンの情報が含まれていないことを確認します。
+9. レッドチームで使用する場合は、ROE にサービス、所有者、目的、停止時刻を記載します。スコープ外の C2 を隠すために使用しないでください。
 
-## Remote browserとdisposable workspace
+## <span class="translation-source-anchor" id="remote-browserとdisposable-workspace"></span><span class="translation-source-anchor" id="remote-browser-and-disposable-workspace"></span>リモートブラウザーと使い捨てワークスペース
 
-Remote browserはrenderingとriskのあるcontentをlocal endpointから移動させ、engagement固有のcloud egressを提示できます。local deviceを一部のcontentとpersistenceから保護しますが、workspace providerに対してoperatorをanonymousにするものではありません。例えばAWSは、disposable browser instanceがsession終了時に破棄される場合でも、portal、identity、policy、preference、session-log dataの収集を文書化しています。<sup>[[7]](#references)</sup>
+リモートブラウザーを使うと、描画処理とリスクのあるコンテンツをローカルのエンドポイントから切り離せます。また、エンゲージメント専用のクラウド送信元 IP を利用できます。ローカルデバイスを一部のコンテンツや永続化から保護できますが、ワークスペースのプロバイダーに対して運用者を匿名化するものではありません。たとえば AWS は、使い捨てブラウザーインスタンスがセッション終了時に破棄される一方で、ポータル、ID、ポリシー、設定、セッションログのデータを収集すると説明しています。<sup>[[7]](#references)</sup>
 
-engagementごとにorganization-controlled workspaceを1つ使用し、download/upload/clipboardを制限し、personal identity providerを無効にし、その固定egressをapproved bastion経由で送信し、evidence export後にworkspaceを期限切れにします。provider console、IdP、administratorをobserverとして扱います。
+エンゲージメントごとに、組織が管理するワークスペースを1つ使用し、ダウンロード、アップロード、クリップボードを制限します。個人用の ID プロバイダーを無効にし、固定の送信元 IP から承認済みの踏み台を経由させ、証拠をエクスポートした後にワークスペースを失効させます。プロバイダーのコンソール、IdP、管理者は監視者として扱ってください。
 
-## I2Pとinternal overlay
+## <span class="translation-source-anchor" id="i2pとinternal-overlay"></span><span class="translation-source-anchor" id="i2p-and-internal-overlays"></span>I2P と内部オーバーレイネットワーク
 
-I2Pは、別々の一方向のinbound tunnelとoutbound tunnelを構築し、official network-layer exitを持ちません。主にI2P内部のservice向けです。<sup>[[8]](#references)</sup> public Internetをbrowsingするための、単純に置き換え可能な高速手段ではありません。Outproxyはtrust pointを導入し、official threat modelはさらなるresearchを明示的に求め、完全なanonymityを主張していません。
+I2P は、インバウンドとアウトバウンドで別々の単方向トンネルを構築し、公式のネットワーク層出口を設けていません。主に I2P 内のサービス向けです。<sup>[[8]](#references)</sup> 公開インターネットをより速く閲覧するための、単純な置き換え手段ではありません。アウトプロキシを使うと信頼上の要所が生じます。また、公式の脅威モデルでは、さらなる調査が必要と明記されており、完全な匿名性を保証していません。
 
-両端が意図的に対応している場合にのみI2Pを使用し、長期間稼働するrouterをpersonal applicationから分離し、peer/local networkがI2P participationを観察できることを理解してください。根拠なしにhop countを増やしたりpeer selectionを調整したりしないでください。通常とは異なる設定はperformanceとanonymity setを低下させる可能性があります。
+両端が意図的にI2Pをサポートしている場合に限ってI2Pを使用し、長期間稼働するI2Pルーターを個人用アプリケーションから隔離してください。また、ピアやローカルネットワークからI2Pへの参加が観測される可能性があることを理解してください。根拠なくホップ数を増やしたり、ピアの選択を調整したりしないでください。設定を不自然にすると、パフォーマンスや匿名性集合が損なわれる場合があります。
 
-## Correlation-resistant operations
+## <span class="translation-source-anchor" id="correlation-resistant-operations"></span>相関に強い運用
 
-- 固有のbuildではなく、一般的で対応済みのclient configurationを優先する。
-- endpointでidentityを分離する。routing topologyによってaccount、payment、recovery、content reuseが修復されることはない。
-- non-interactive taskには、手動でsleepやfake trafficを追加するのではなく、レビュー済みのasynchronous protocol/mixnetを優先する。
-- 同じphysical contextから、分離されているとされるidentityを同期したpatternで運用することを避ける。
-- one-way export gateを使用する。untrusted contentはdisposable rendererに入り、レビュー済みでsanitizedされたresultだけが外に出る。
-- protocol securityのためclockを正確に保つが、公開artifactから不要な高精度timestampを削除する。
-- session durationと古いinfrastructureを最小化する。ただし、目立ちやすくaccountabilityを損なう急速な「fast-flux」rotationは行わない。
+- 独自のビルドではなく、一般的でサポートされているクライアント設定を優先してください。
+- エンドポイントでアイデンティティを分離してください。ルーティングのトポロジーを変えても、アカウント、支払い、復旧手段、コンテンツの使い回しは解消できません。
+- 対話を伴わないタスクでは、手動で待ち時間や偽のトラフィックを追加するのではなく、レビュー済みの非同期プロトコル／ミックスネットを優先してください。
+- 同じ物理的状況から、別々とされるアイデンティティを同期したパターンで運用することは避けてください。
+- 一方向のエクスポートゲートを使用してください。信頼できないコンテンツは使い捨てのレンダラーに入力し、レビュー済みでサニタイズされた結果だけを外部に出します。
+- プロトコルのセキュリティのために時計は正確に保ちつつ、公開する成果物から不要な高精度のタイムスタンプを取り除いてください。
+- セッションの継続時間を短くし、古くなったインフラを放置しないでください。ただし、目立ちやすく説明責任を損なう、急速な「ファストフラックス」方式の切り替えは避けてください。
 
-## 関与していない第三者を利用できない技術
+## <span class="translation-source-anchor" id="関与していない第三者を利用できない技術"></span><span class="translation-source-anchor" id="techniques-that-cannot-use-uninvolved-third-parties"></span>無関係な第三者を利用できない手法
 
-これらは実在するadversary techniqueであり、想像上のものでも重要でないものでもありません。その仕組みとdetectionは、[Offensive Infrastructure and Attribution Evasion](offensive-infrastructure-and-attribution-evasion.md)、[Covert Physical and Wireless Access](covert-physical-wireless-access.md)、[APT case studies](government-and-apt-case-studies.md)で説明されています。authorized exerciseでは、所有する代替手段を使って観測可能な挙動を再現してください。
+これらは実在する敵対者の手法であり、架空のものでも重要性の低いものでもありません。その仕組みと検出方法については、[攻撃インフラストラクチャと帰属の回避](offensive-infrastructure-and-attribution-evasion.md)、[秘密裏の物理アクセスと無線アクセス](covert-physical-wireless-access.md)、および[APTの事例研究](government-and-apt-case-studies.md)で解説しています。許可された演習では、管理下にある代替手段を使って、観測可能な挙動を再現してください。
 
-- residential/mobile exit churnを、同意が不明確なmarketではなく、管理下のrelay poolでmodel化する。
-- open proxy、compromised router、botnetを、所有するVM/routerでmodel化する。
-- stolen cloud accountを、指定されたexercise tenantとsynthetic victim identityでmodel化する。
-- domain frontingを、 unwilling CDNではなく、所有するreverse proxyでmodel化する。
-- third-party Wi-Fiを、labが所有する2つのisolated APでmodel化する。
-- custom encryption、multi-VPN chain、identifier rotationは、flow、account、endpoint artifactが検出可能なままのtest hypothesisとして扱う。
+- 住宅用／モバイル回線の出口が切り替わる挙動は、管理されたリレープールで再現し、同意の有無が不明な市場は決して利用しないでください。
+- オープンプロキシ、侵害されたルーター、ボットネットは、自前のVM／ルーターで再現してください。
+- 盗まれたクラウドアカウントは、演習用に指定されたテナントと合成した被害者のアイデンティティで再現してください。
+- ドメインフロンティングは、協力意思のないCDNではなく、自前のリバースプロキシで再現してください。
+- 第三者のWi-Fiは、ラボ所有の相互に隔離された2台のAPで再現してください。
+- 独自の暗号化、複数VPNの連鎖、識別子のローテーションは、検証すべき仮説として扱ってください。トラフィックフロー、アカウント、エンドポイントに残る痕跡は、引き続き検出可能です。
 
-authorized red teamでは、trafficをより認識しにくくする試みは、ROEにおける明示的なdetection objectiveとし、controllerが保持するattribution mapを用意し、stop/deconfliction mechanismを含める必要があります。
+許可されたレッドチームでは、トラフィックを識別されにくくする試みを行う場合、ROEで明示的な検知目標として定め、コントローラーが帰属対応表を保持し、中止／競合回避の仕組みを含めなければなりません。
 
-## 検証マトリクス
+## <span class="translation-source-anchor" id="検証マトリクス"></span><span class="translation-source-anchor" id="verification-matrix"></span>検証マトリックス
 
-| Test | Expected result | Failure means |
+| テスト | 期待される結果 | 失敗の判定基準 |
 |---|---|---|
-| Tunnel/bridge stopped | Workloadにdirect IPv4/IPv6/DNS pathがない | Route enforcementが不完全 |
-| Target log inspected | 計画されたegress/application identityだけが表示される | Header、route、またはaccount leak |
-| Ingress log inspected | Sourceは存在するが、clear target/requestは存在しない | Ingressでtrust splitに失敗 |
-| Egress log inspected | Relay/requestは存在するが、source identityは存在しない | Egressでtrust splitに失敗 |
-| Onion origin scanned externally | Public origin serviceに到達またはlinkできない | Originがleakした、またはdual-homed |
-| Disposable session ended | Instance stateは消失し、approved evidenceは別途保持される | Persistence boundaryに失敗 |
-| Controller lookup exercised | Activityが迅速にengagement/operatorへ対応付けられる | Red-team accountabilityに失敗 |
+| トンネル／ブリッジが停止した | ワークロードに直接のIPv4／IPv6／DNS経路がない | ルートの強制が不完全である |
+| ターゲットのログを調査した | 計画された送信先またはアプリケーションの識別情報のみが表示される | ヘッダー、ルート、またはアカウントが漏えいした |
+| イングレスログを調査した | 送信元は記録されているが、平文のターゲット／リクエストは記録されていない | イングレスでの信頼分離に失敗した |
+| エグレスログを調査した | リレー／リクエストは記録されているが、送信元の識別情報は記録されていない | エグレスでの信頼分離に失敗した |
+| 外部からオニオンのオリジンをスキャンした | 公開されているオリジンサービスに到達できず、リンクもされていない | オリジンが漏えいした、またはデュアルホーム構成になっている |
+| 使い捨てセッションが終了した | インスタンスの状態は消去され、承認済みの証拠は別途保持されている | 永続性の境界に問題があった |
+| コントローラーの照会を実施した | アクティビティからエンゲージメント／オペレーターを速やかに特定できる | レッドチームの説明責任に問題があった |
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [Apple Platform Security — iCloud Private Relay security](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
-- [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)
-- [3] [WireGuard — Routing and Network Namespaces](https://www.wireguard.com/netns/)
-- [4] [Tor Project — Snowflake and pluggable transports](https://snowflake.torproject.org/) and [Arti — Pluggable Transports](https://arti.torproject.org/censorship/pluggable-transports/)
-- [5] [Tor Project — How Onion Services work](https://community.torproject.org/onion-services/overview/)
-- [6] [Tor Project — Onion Service advanced settings and client authorization](https://community.torproject.org/onion-services/advanced/)
+- [1] [Appleプラットフォームセキュリティ — iCloudプライベートリレーのセキュリティ](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
+- [2] [RFC 9458 — オブリビアス HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)
+- [3] [WireGuard — ルーティングとネットワーク名前空間](https://www.wireguard.com/netns/)
+- [4] [Tor Project — Snowflakeとプラガブルトランスポート](https://snowflake.torproject.org/) および [Arti — プラガブルトランスポート](https://arti.torproject.org/censorship/pluggable-transports/)
+- [5] [Tor Project — Onionサービスの仕組み](https://community.torproject.org/onion-services/overview/)
+- [6] [Tor Project — Onionサービスの詳細設定とクライアント認証](https://community.torproject.org/onion-services/advanced/)
 - [7] [AWS — Data encryption in Amazon WorkSpaces Secure Browser](https://docs.aws.amazon.com/workspaces-web/latest/adminguide/data-encryption.html)
-- [8] [I2P — Threat Model](https://www.i2p.net/en/docs/overview/threat-model/) and [Garlic Routing](https://www.i2p.net/en/docs/overview/garlic-routing/)
+- [8] [I2P — 脅威モデル](https://www.i2p.net/en/docs/overview/threat-model/) および [ガーリックルーティング](https://www.i2p.net/en/docs/overview/garlic-routing/)
 {{#include ../banners/hacktricks-training.md}}
