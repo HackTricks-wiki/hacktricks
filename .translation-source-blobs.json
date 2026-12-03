@@ -29,6 +29,7 @@
     "src/binary-exploitation/common-binary-protections-and-bypasses/pie/bypassing-canary-and-pie.md": "da1fb986ae584527711f1af1c8ae1481599def53",
     "src/binary-exploitation/common-binary-protections-and-bypasses/relro.md": "aed808241edad03a824516460aea0c4be1e3e57a",
     "src/binary-exploitation/common-binary-protections-and-bypasses/stack-canaries/bf-forked-stack-canaries.md": "e022abd0c32dceae926742c99e06f1ff9621f30e",
+    "src/binary-exploitation/common-exploiting-problems-unsafe-relocation-fixups.md": "cface574998d1121e2c9c099f6ca1ecacc08001b",
     "src/binary-exploitation/integer-overflow-and-underflow.md": "77b995083875eccbed66af344e0f89bb6bf68c73",
     "src/binary-exploitation/ios-exploiting/README.md": "ee8c5e30d9b304ee2e5a0af9a483b85dbb50622d",
     "src/binary-exploitation/ios-exploiting/ios-corellium.md": "fcfbac768b848e35216a2ba27a1990dd9eaa97d4",
