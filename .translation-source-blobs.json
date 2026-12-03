@@ -46,6 +46,7 @@
     "src/binary-exploitation/libc-heap/house-of-orange.md": "4be5cbfeaa53d391792a2cb302462e12148cc542",
     "src/binary-exploitation/libc-heap/house-of-spirit.md": "729ed1d8e71db301c34ad3de932dbfa4f86a4bca",
     "src/binary-exploitation/libc-heap/off-by-one-overflow.md": "8608abe12c4510bfbde68ab53e3f3d22ccb4682e",
+    "src/binary-exploitation/libc-heap/unlink-attack.md": "80deecc85ef8132f9bb5c9da302ad6256ad6b61b",
     "src/binary-exploitation/linux-kernel-exploitation/arm64-static-linear-map-kaslr-bypass.md": "8e4f1e38c3f030103b08c0dad3ad477a0365afb2",
     "src/binary-exploitation/linux-kernel-exploitation/posix-cpu-timers-toctou-cve-2025-38352.md": "73cae674af19608fc180024b6572e7d5e7662cac",
     "src/binary-exploitation/php-request-oom-bailout-and-stale-state.md": "42928d0a128d3c77582a32ec83543ddcfaa11d29",
