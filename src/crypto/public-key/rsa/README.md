@@ -1,85 +1,85 @@
-# RSA Attacks
+# <span class="translation-source-anchor" id="rsa-attacks"></span>RSA हमले
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## तेज़ शुरुआती जाँच
+## <span class="translation-source-anchor" id="fast-triage"></span>त्वरित प्रारंभिक जाँच
 
-इकट्ठा करें:
+Collect:
 
-- `n`, `e`, `c` (और कोई अतिरिक्त ciphertext)
-- Messages के बीच कोई संबंध (एक ही plaintext? साझा modulus? संरचित plaintext?)
-- कोई leaks (आंशिक `p/q`, `d` के bits, `dp/dq`, ज्ञात padding)
+- `n`, `e`, `c` (और कोई भी अतिरिक्त सिफरटेक्स्ट)
+- संदेशों के बीच कोई संबंध (क्या प्लेनटेक्स्ट समान है? क्या मॉड्यूलस साझा है? क्या प्लेनटेक्स्ट संरचित है?)
+- कोई जानकारी लीक हुई है (आंशिक `p/q`, `d` के कुछ बिट, `dp/dq`, ज्ञात पैडिंग)
 
-फिर आज़माएँ:
+फिर ये आज़माएँ:
 
-- Factorization जाँच (Factordb / छोटे `n` के लिए `sage: factor(n)`)
-- कम exponent वाले पैटर्न (`e=3`, broadcast)
-- Common modulus / repeated primes
-- Lattice methods (Coppersmith/LLL), जब कोई जानकारी लगभग ज्ञात हो
+- गुणनखंड जाँच (Factordb / छोटे मानों के लिए `sage: factor(n)`)
+- कम घातांक के पैटर्न (`e=3`, ब्रॉडकास्ट)
+- साझा मॉड्यूलस / दोहराए गए अभाज्य
+- लैटिस विधियाँ (Coppersmith/LLL), जब कुछ लगभग ज्ञात हो
 
-## आम RSA attacks
+## <span class="translation-source-anchor" id="common-rsa-attacks"></span>आम RSA हमले
 
-### Common modulus
+### <span class="translation-source-anchor" id="common-modulus"></span>साझा मॉड्यूलस
 
-यदि दो ciphertexts `c1, c2` एक ही modulus `n` के तहत अलग-अलग exponents `e1, e2` के साथ **एक ही message** को encrypt करते हैं (और `gcd(e1,e2)=1` है), तो extended Euclidean algorithm का उपयोग करके `m` recover किया जा सकता है:
+यदि दो सिफरटेक्स्ट `c1, c2` अलग-अलग घातांकों `e1, e2` (और `gcd(e1,e2)=1`) के साथ **एक ही मॉड्यूलस** `n` के अंतर्गत **एक ही संदेश** को एन्क्रिप्ट करते हैं, तो विस्तारित यूक्लिडियन एल्गोरिदम का उपयोग करके आप `m` पुनः प्राप्त कर सकते हैं:
 
-`m = c1^a * c2^b mod n` जहाँ `a*e1 + b*e2 = 1`।
+`m = c1^a * c2^b mod n`, जहाँ `a*e1 + b*e2 = 1`।
 
 उदाहरण की रूपरेखा:
 
-1. `(a, b) = xgcd(e1, e2)` निकालें ताकि `a*e1 + b*e2 = 1` हो
-2. यदि `a < 0` है, तो `c1^a` को `inv(c1)^{-a} mod n` के रूप में लें (`b` के लिए भी यही)
-3. गुणा करें और modulo `n` से reduce करें
+1. `(a, b) = xgcd(e1, e2)` की गणना करें, ताकि `a*e1 + b*e2 = 1` हो
+2. यदि `a < 0`, तो `c1^a` को `inv(c1)^{-a} mod n` के रूप में समझें (`b` के लिए भी यही)
+3. गुणा करें और `n` से मॉड्यूलो लें
 
-### Moduli के बीच साझा primes
+### <span class="translation-source-anchor" id="shared-primes-across-moduli"></span>मॉड्यूलस के बीच साझा अभाज्य
 
-यदि आपके पास एक ही challenge से कई RSA moduli हैं, तो जाँचें कि क्या उनमें कोई prime साझा है:
+यदि आपके पास एक ही चुनौती से कई RSA मॉड्यूलस हैं, तो जाँचें कि क्या उनमें कोई अभाज्य साझा है:
 
-- `gcd(n1, n2) != 1` का अर्थ है कि key-generation में विनाशकारी विफलता हुई है।
+- `gcd(n1, n2) != 1` का अर्थ है कि कुंजी-निर्माण में गंभीर विफलता हुई है।
 
-CTFs में यह अक्सर "हमने जल्दी-जल्दी कई keys बनाई" या "खराब randomness" के रूप में दिखता है।
+CTF में यह अक्सर "हमने तेज़ी से कई कुंजियाँ बनाई" या "खराब रैंडमनेस" के रूप में दिखाई देता है।
 
-### Sparse / short-sleeve moduli
+### <span class="translation-source-anchor" id="sparse--short-sleeve-moduli"></span>विरल / छोटे स्लीव वाले मॉड्यूलस
 
-कुछ खराब big-integer generators सीधे public modulus में structure leak करते हैं: हर limb में केवल एक छोटा random subfield होता है और बाकी bits `0` होते हैं। व्यवहार में यह `n` में नियमित अंतराल पर zero blocks के रूप में दिखता है, जो अक्सर 32-bit या 128-bit limbs के साथ aligned होते हैं।<sup>[[1]](#references)</sup>
+कुछ दोषपूर्ण बड़े-पूर्णांक जनरेटर संरचना को सीधे सार्वजनिक मॉड्यूलस में उजागर कर देते हैं: प्रत्येक लिम्ब में केवल एक छोटा यादृच्छिक सबफ़ील्ड होता है और बाकी बिट `0` होते हैं। व्यवहार में यह `n` में **नियमित अंतराल पर शून्य ब्लॉकों** के रूप में दिखता है, जो अक्सर 32-बिट या 128-बिट लिम्ब के साथ संरेखित होते हैं।<sup>[[1]](#references)</sup>
 
 त्वरित जाँच:
 
-- `n` को hex में dump करें और एक तय stride पर बार-बार आने वाली zero windows देखें।
-- `n` को limbs (`2^32`, `2^64`, `2^128`) के रूप में फिर से बाँटें और देखें कि क्या हर limb असामान्य रूप से छोटा है।
-- यदि आपको कमजोर host-key generation का संदेह है, तो **badkeys** जैसे tooling से public SSH/TLS keys का audit करें।<sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
+- `n` को हेक्स में डंप करें और एक निश्चित अंतराल पर दोहराते शून्य विंडो खोजें।
+- `n` को लिम्ब्स (`2^32`, `2^64`, `2^128`) के रूप में फिर से विभाजित करें और जाँचें कि क्या हर लिम्ब असामान्य रूप से छोटा है।
+- जब आपको होस्ट-की जनरेशन के कमज़ोर होने का संदेह हो, तो **badkeys** जैसे टूल से सार्वजनिक SSH/TLS कुंजियों की जाँच करें।<sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
 
-यह किसी statistical bias से कहीं अधिक गंभीर है: यदि दोनों private factors `p` और `q` short-sleeved हों, तो modulus को **factor करना आसान** हो सकता है।<sup>[[1]](#references)</sup>
+यह सांख्यिकीय पक्षपात से कहीं अधिक गंभीर है: यदि दोनों निजी गुणनखंड `p` और `q` छोटे हों, तो मॉड्यूलस का **गुणनखंड निकालना आसान** हो सकता है।<sup>[[1]](#references)</sup>
 
-### संरचित RSA keys का Polynomial factorization
+### <span class="translation-source-anchor" id="polynomial-factorization-of-structured-rsa-keys"></span>संरचित RSA कुंजियों का बहुपद गुणनखंडन
 
-संदिग्ध limb width `w` के लिए, modulus को base `B = 2^w` में लिखें:
+संदिग्ध लिम्ब चौड़ाई `w` के लिए, मॉड्यूलस को आधार `B = 2^w` में लिखें:
 
 - `n = Σ_i n_i B^i`
 - `f_n(x) = Σ_i n_i x^i`
 
-क्योंकि evaluation multiplicative होता है, `f_a(B) * f_c(B) = (f_a * f_c)(B)`। यदि factors के limb coefficients भी sparse हों, तो:
+क्योंकि मूल्यांकन गुणात्मक होता है, `f_a(B) * f_c(B) = (f_a * f_c)(B)`। यदि गुणनखंडों के लिम्ब गुणांक भी विरल हों, तो:
 
 - `n = p*q`
 - `f_n(x) = f_p(x) * f_q(x)`
 
-Attack की रूपरेखा:
+हमले की रूपरेखा:
 
-1. Limb width `w` का अनुमान लगाएँ।
-2. Base `2^w` का उपयोग करके public modulus `n` को `f_n(x)` में बदलें।
-3. Integers पर `f_n(x)` का factorization करें।
-4. Candidate factors को वापस `B = 2^w` पर evaluate करें।
-5. जाँचें कि कौन-से candidates का गुणनफल `n` है।
+1. लिम्ब चौड़ाई `w` का अनुमान लगाएँ।
+2. सार्वजनिक मॉड्यूलस `n` को आधार `2^w` का उपयोग करके `f_n(x)` में बदलें।
+3. `f_n(x)` का पूर्णांकों पर गुणनखंडन करें।
+4. संभावित गुणनखंडों का `B = 2^w` पर वापस मूल्यांकन करें।
+5. जाँचें कि कौन-से संभावित गुणनखंडों का गुणनफल `n` है।
 
-यह **सामान्य RSA को नहीं तोड़ता**। यह तभी काम करता है जब prime factors के limb coefficients स्वयं बहुत छोटे और अत्यधिक संरचित हों।<sup>[[1]](#references)</sup>
+इससे **सामान्य RSA नहीं टूटता**। यह तभी काम करता है जब अभाज्य गुणनखंडों के लिम्ब गुणांक स्वयं बहुत छोटे और अत्यधिक संरचित हों।<sup>[[1]](#references)</sup>
 
-### Shifted limb leakage
+### <span class="translation-source-anchor" id="shifted-limb-leakage"></span>शिफ़्ट किए गए लिम्ब का रिसाव
 
-Sparse bytes हमेशा हर limb के निचले सिरे पर aligned नहीं होते। यदि सीधे base-`2^w` में बदलने पर बड़े coefficients मिलें, तो ऐसे shifts `i,j` खोजें जिनसे `2^i p` और `2^j q` उस limb basis में sparse हो जाएँ। Product polynomial फिर भी public modulus से निकाला, factor किया और मूल integer factors में फिर से जोड़ा जा सकता है।<sup>[[1]](#references)</sup>
+विरल बाइट हमेशा हर लिम्ब के निचले सिरे पर संरेखित नहीं होते। यदि सीधे आधार-`2^w` में बदलने पर बड़े गुणांक मिलते हैं, तो ऐसे शिफ़्ट `i,j` खोजें जिनसे `2^i p` और `2^j q` उस लिम्ब आधार में विरल हो जाएँ। सार्वजनिक मॉड्यूलस से अब भी गुणनफल बहुपद निकाला जा सकता है, उसका गुणनखंडन करके मूल पूर्णांक गुणनखंडों में फिर से जोड़ा जा सकता है।<sup>[[1]](#references)</sup>
 
-### Implementation smell: byte-to-limb RNG bug
+### <span class="translation-source-anchor" id="implementation-smell-byte-to-limb-rng-bug"></span>कार्यान्वयन की गड़बड़ी का संकेत: बाइट-से-लिम्ब RNG बग
 
-एक खतरनाक pattern में **32-bit limbs** की संख्या की गणना की जाती है, केवल उतने ही **bytes** allocate किए जाते हैं, और उन्हें limb array में copy किया जाता है:
+एक ख़तरनाक पैटर्न है **32-बिट लिम्ब** की संख्या निकालना, केवल उतने ही **बाइट** आवंटित करना, और उन्हें लिम्ब ऐरे में कॉपी करना:
 
 ```csharp
 int numLimbs = bits / 32;
@@ -89,83 +89,83 @@ Array.Copy(array, 0, bignumLimbs, 0, numLimbs);
 bignumLimbs[numLimbs - 1] |= 0x80000000;
 ```
 
-यह हर 32-bit limb में केवल **8 bits की entropy** छोड़ता है, साथ ही आखिरी limb में एक अनिवार्य top bit भी रखता है। परिणामी RSA primes को अक्सर केवल public key से पहचाना और factor किया जा सकता है।<sup>[[1]](#references)</sup>
+इससे हर 32-बिट लिम्ब में केवल **8 बिट की एंट्रॉपी** रहती है, साथ ही आख़िरी लिम्ब में एक जबरन सेट किया गया शीर्ष बिट। परिणामी RSA अभाज्य संख्याओं को अक्सर केवल सार्वजनिक कुंजी से पहचाना और गुणनखंडित किया जा सकता है।<sup>[[1]](#references)</sup>
 
-### संबंधित DSA विफलता का तरीका
+### <span class="translation-source-anchor" id="related-dsa-failure-mode"></span>संबंधित DSA विफलता का प्रकार
 
-अगर उसी खराब big-integer routine का इस्तेमाल DSA private exponent बनाने के लिए किया जाता है, तो public key `y = g^x` से `x` के लिए **काफी कम और संरचित** search space leak हो सकता है। Limb pattern पता होने पर, **baby-step giant-step** जैसे discrete-log attacks public parameters के विरुद्ध व्यावहारिक हो सकते हैं।<sup>[[1]](#references)</sup>
+यदि उसी त्रुटिपूर्ण बड़ी-पूर्णांक रूटीन का DSA निजी घातांक जनरेशन में फिर से उपयोग किया जाता है, तो सार्वजनिक कुंजी `y = g^x`, `x` के लिए खोज-क्षेत्र को **नाटकीय रूप से घटा हुआ और संरचित** करके उजागर कर सकती है। एक बार अंकों के समूह का पैटर्न ज्ञात हो जाए, तो **बेबी-स्टेप जायंट-स्टेप** जैसे असतत लॉग हमले सार्वजनिक पैरामीटरों के विरुद्ध व्यावहारिक हो सकते हैं।<sup>[[1]](#references)</sup>
 
-### Håstad broadcast / low exponent
+### <span class="translation-source-anchor" id="håstad-broadcast--low-exponent"></span>हैस्टैड प्रसारण / कम घातांक
 
-अगर एक ही plaintext को कई recipients को छोटे `e` (अक्सर `e=3`) के साथ और उचित padding के बिना भेजा जाता है, तो CRT और integer root के ज़रिए `m` recover किया जा सकता है।
+यदि वही प्लेनटेक्स्ट छोटे `e` (अक्सर `e=3`) के साथ कई प्राप्तकर्ताओं को भेजा जाता है और उचित पैडिंग नहीं होती, तो आप CRT और पूर्णांक मूल के ज़रिए `m` पुनः प्राप्त कर सकते हैं।
 
 तकनीकी शर्त:
 
-अगर आपके पास pairwise-coprime moduli `n_i` के तहत एक ही message के `e` ciphertexts हैं:
+यदि आपके पास युग्मवार सह-अभाज्य मापांकों `n_i` के अंतर्गत एक ही संदेश के `e` सिफरटेक्स्ट हैं:
 
-- CRT का इस्तेमाल करके `N = Π n_i` के गुणनफल पर `M = m^e` recover करें
-- अगर `m^e < N` है, तो `M` वास्तविक integer power है, और `m = integer_root(M, e)`
+- गुणनफल `N = Π n_i` पर `M = m^e` पुनः प्राप्त करने के लिए CRT का उपयोग करें
+- यदि `m^e < N`, तो `M` वास्तविक पूर्णांक घात है, और `m = integer_root(M, e)`
 
-### Wiener attack: छोटा private exponent
+### <span class="translation-source-anchor" id="wiener-attack-small-private-exponent"></span>वीनर हमला: छोटा निजी घातांक
 
-अगर `d` बहुत छोटा है, तो continued fractions के ज़रिए `e/n` से इसे recover किया जा सकता है।
+यदि `d` बहुत छोटा है, तो सतत भिन्नें `e/n` से इसे पुनः प्राप्त कर सकती हैं।
 
-### Textbook RSA की कमियाँ
+### <span class="translation-source-anchor" id="textbook-rsa-pitfalls"></span>टेक्स्टबुक RSA की कमियाँ
 
-अगर आपको दिखे:
+यदि आपको यह दिखे:
 
-- OAEP/PSS नहीं है, raw modular exponentiation है
-- Deterministic encryption
+- OAEP/PSS नहीं, कच्चा मॉड्यूलर घातांकन
+- नियतात्मक एन्क्रिप्शन
 
-तो algebraic attacks और oracle abuse की संभावना बहुत बढ़ जाती है।
+तो बीजगणितीय हमले और ओरेकल का दुरुपयोग कहीं अधिक संभावित हो जाते हैं।
 
-### टूल
+### <span class="translation-source-anchor" id="tools"></span>टूल
 
 - RsaCtfTool: https://github.com/Ganapati/RsaCtfTool
-- SageMath (CRT, roots, CF): https://www.sagemath.org/
+- SageMath (CRT, मूल, CF): https://www.sagemath.org/
 
-## संबंधित-message पैटर्न
+## <span class="translation-source-anchor" id="related-message-patterns"></span>संबंधित-संदेश पैटर्न
 
-अगर आपको एक ही modulus के तहत दो ciphertexts दिखें, जिनके messages बीजगणितीय रूप से संबंधित हों (जैसे, `m2 = a*m1 + b`), तो Franklin–Reiter जैसे "related-message" attacks देखें। इनके लिए आमतौर पर ये ज़रूरी होते हैं:
+यदि आपको एक ही मापांक के अंतर्गत दो सिफरटेक्स्ट दिखें, जिनके संदेश बीजगणितीय रूप से संबंधित हों (उदाहरण के लिए, `m2 = a*m1 + b`), तो फ़्रैंकलिन–रीटर जैसे "संबंधित-संदेश" हमलों पर ध्यान दें। आम तौर पर इनके लिए आवश्यक है:
 
-- एक ही modulus `n`
-- एक ही exponent `e`
-- plaintexts के बीच ज्ञात संबंध
+- एक ही मापांक `n`
+- एक ही घातांक `e`
+- प्लेनटेक्स्ट के बीच ज्ञात संबंध
 
-व्यवहार में, अक्सर Sage में `n` modulo polynomials सेट करके और GCD निकालकर इसे हल किया जाता है।
+व्यवहार में इसे अक्सर Sage में `n` के मॉड्यूलो बहुपद बनाकर और उनका GCD निकालकर हल किया जाता है।
 
-## Lattices / Coppersmith
+## <span class="translation-source-anchor" id="lattices--coppersmith"></span>लैटिस / कॉपरस्मिथ
 
-जब आपके पास partial bits, structured plaintext या ऐसे निकट संबंध हों जिनसे अज्ञात मान छोटा हो, तब यह तरीका अपनाएँ।
+जब आपके पास आंशिक बिट्स, संरचित प्लेनटेक्स्ट, या ऐसे निकट-संबंध हों जिनसे अज्ञात हिस्सा छोटा हो, तो इसे आज़माएँ।
 
-जब भी आपके पास आंशिक जानकारी हो, lattice methods (LLL/Coppersmith) काम आते हैं:
+जब भी आपके पास आंशिक जानकारी हो, लैटिस विधियाँ (LLL/Coppersmith) काम आती हैं:
 
-- आंशिक रूप से ज्ञात plaintext (अज्ञात tail वाला structured message)
-- आंशिक रूप से ज्ञात `p`/`q` (high bits leak हुए हों)
+- आंशिक रूप से ज्ञात प्लेनटेक्स्ट (अज्ञात अंतिम हिस्से वाला संरचित संदेश)
+- आंशिक रूप से ज्ञात `p`/`q` (उच्च बिट्स लीक हुए)
 - संबंधित मानों के बीच छोटे अज्ञात अंतर
 
-### किन बातों पर ध्यान दें
+### <span class="translation-source-anchor" id="what-to-recognize"></span>क्या पहचानें
 
-Challenges में आम संकेत:
+चुनौतियों में मिलने वाले आम संकेत:
 
-- "हमने p के top/bottom bits leak किए"
-- "Flag इस तरह embed किया गया है: `m = bytes_to_long(b\"HTB{\" + unknown + b\"}\")`"
-- "हमने RSA इस्तेमाल किया, लेकिन छोटी random padding के साथ"
+- "हमने p के ऊपरी/निचले बिट्स लीक कर दिए"
+- "फ़्लैग इस तरह एम्बेड किया गया है: `m = bytes_to_long(b\"HTB{\" + unknown + b\"}\")`"
+- "हमने RSA का इस्तेमाल किया, लेकिन छोटी रैंडम पैडिंग के साथ"
 
-### टूलिंग
+### <span class="translation-source-anchor" id="tooling"></span>टूलिंग
 
-व्यवहार में, आप LLL के लिए Sage और उस विशेष instance के लिए एक ज्ञात template इस्तेमाल करेंगे।
+व्यवहार में, आप LLL के लिए Sage और उस विशिष्ट उदाहरण के लिए एक ज्ञात टेम्पलेट इस्तेमाल करेंगे।
 
-शुरुआत के लिए अच्छे विकल्प:
+शुरुआत के लिए अच्छे स्रोत:
 
-- Sage CTF crypto templates: https://github.com/defund/coppersmith
-- सर्वे-शैली का संदर्भ: https://martinralbrecht.wordpress.com/2013/05/06/coppersmiths-method/
+- Sage CTF क्रिप्टो टेम्पलेट: https://github.com/defund/coppersmith
+- सर्वेक्षण-शैली का संदर्भ: https://martinralbrecht.wordpress.com/2013/05/06/coppersmiths-method/
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [Trail of Bits - polynomials के ज़रिए "short-sleeve" RSA keys को factor करना](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
+- [1] [Trail of Bits - बहुपदों से "short-sleeve" RSA कुंजियों का गुणनखंडन](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)
-- [3] [badkeys standalone tool](https://github.com/badkeys/badkeys)
+- [3] [badkeys स्टैंडअलोन टूल](https://github.com/badkeys/badkeys)
 
 {{#include ../../../banners/hacktricks-training.md}}
 

@@ -46,7 +46,7 @@ disarm -e "code signature" /bin/ps # Extract code signature of a binary
 ```
 
 
-### Codesign / ldid
+### <span class="translation-source-anchor" id="codesign--ldid"></span>कोडसाइन / ldid
 
 > [!TIP]
 > **`Codesign`** **macOS** में मिलता है, जबकि **`ldid`** **iOS** में मिलता है
@@ -78,7 +78,7 @@ ldid -e <binary>
 ldid -S/tmp/entl.xml <binary>
 ```
 
-### SuspiciousPackage
+### <span class="translation-source-anchor" id="suspiciouspackage"></span>संदिग्ध पैकेज
 
 [**SuspiciousPackage**](https://mothersruin.com/software/SuspiciousPackage/get.html) एक ऐसा टूल है जो **.pkg** फ़ाइलों (इंस्टॉलर) का निरीक्षण करने और इंस्टॉल करने से पहले यह देखने के लिए उपयोगी है कि उनके अंदर क्या है।\
 इन इंस्टॉलर में `preinstall` और `postinstall` bash स्क्रिप्ट होती हैं, जिनका मैलवेयर लेखक आमतौर पर **मैलवेयर** को **सिस्टम में** **बनाए रखने** के लिए दुरुपयोग करते हैं।
@@ -139,14 +139,14 @@ x64:
 | **पहला आर्ग्युमेंट**  | **rdi**                                                         | **self: वह ऑब्जेक्ट जिस पर मेथड लागू किया जा रहा है** |
 | **दूसरा आर्ग्युमेंट**  | **rsi**                                                         | **op: मेथड का नाम**                             |
 | **तीसरा आर्ग्युमेंट**  | **rdx**                                                         | **विधि का पहला आर्ग्युमेंट**                         |
-| **चौथा आर्ग्युमेंट**  | **rcx**                                                         | **विधि का दूसरा आर्ग्युमेंट**                         |
+| **चौथा आर्ग्युमेंट**  | **आरसीएक्स**                                                         | **विधि का दूसरा आर्ग्युमेंट**                         |
 | **पाँचवाँ आर्ग्युमेंट**  | **r8**                                                          | **विधि का तीसरा आर्ग्युमेंट**                         |
 | **छठा आर्ग्युमेंट**  | **r9**                                                          | **विधि का चौथा आर्ग्युमेंट**                         |
 | **सातवाँ और आगे के आर्ग्युमेंट** | <p><strong>rsp+</strong><br><strong>(स्टैक पर)</strong></p> | **विधि का पाँचवाँ और आगे का आर्ग्युमेंट**                        |
 
 ### <span class="translation-source-anchor" id="dump-objectivec-metadata"></span>Objective-C मेटाडेटा डंप करें
 
-### Dynadump
+### <span class="translation-source-anchor" id="dynadump"></span>डाइनाडंप
 
 [**Dynadump**](https://github.com/DerekSelander/dynadump) Objective-C बाइनरी की क्लास डंप करने का एक टूल है। GitHub पर dylib का उल्लेख है, लेकिन यह एक्ज़ीक्यूटेबल के साथ भी काम करता है।
 
@@ -164,13 +164,13 @@ otool -ov /path/to/bin
 objdump --macho --objc-meta-data /path/to/bin
 ```
 
-#### class-dump
+#### <span class="translation-source-anchor" id="class-dump"></span>क्लास-डंप
 
 [**class-dump**](https://github.com/nygard/class-dump/) मूल टूल है, जो Objective-C फ़ॉर्मैट किए गए कोड में क्लास, कैटेगरी और प्रोटोकॉल के डिक्लेरेशन जनरेट करता है।
 
 यह पुराना है और इसका रखरखाव नहीं किया जाता, इसलिए शायद यह ठीक से काम न करे।
 
-#### ICDump
+#### <span class="translation-source-anchor" id="icdump"></span>आईसीडंप
 
 [**iCDump**](https://github.com/romainthomas/iCDump) एक आधुनिक और क्रॉस-प्लैटफ़ॉर्म Objective-C क्लास डंप टूल है। मौजूदा टूल की तुलना में, iCDump Apple इकोसिस्टम से स्वतंत्र रूप से चल सकता है और इसमें Python बाइंडिंग उपलब्ध हैं।
 
@@ -238,7 +238,7 @@ macOS कुछ दिलचस्प API उपलब्ध कराता ह
 
 **स्टैकशॉट लेना** एक ऐसी तकनीक है जिसका उपयोग प्रक्रियाओं की स्थिति कैप्चर करने के लिए किया जाता है, जिसमें चल रहे सभी थ्रेड के कॉल स्टैक शामिल होते हैं। यह विशेष रूप से डिबगिंग, प्रदर्शन विश्लेषण और किसी निश्चित समय पर सिस्टम के व्यवहार को समझने के लिए उपयोगी है। iOS और macOS पर, **`sample`** और **`spindump`** जैसे टूल सहित कई टूल और तरीकों से स्टैकशॉट लिया जा सकता है।
 
-### Sysdiagnose
+### <span class="translation-source-anchor" id="sysdiagnose"></span>सिस्टम निदान
 
 यह टूल (`/usr/bini/ysdiagnose`) मूलतः आपके कंप्यूटर से बहुत सारी जानकारी इकट्ठा करता है और इसके लिए `ps`, `zprint` जैसी दर्जनों अलग-अलग कमांड चलाता है...
 
@@ -256,7 +256,7 @@ macOS व्यापक लॉग बनाता है, जो किसी �
 
 कुछ लॉग फ़ील्ड में उपयोगकर्ता या डिवाइस की पहचान बताने वाली जानकारी छिपाने के लिए `<private>` टैग होता है। पुराने निर्देशों में कभी-कभी इन फ़ील्ड को दिखाने के लिए प्रमाणपत्र इंस्टॉल करने का उल्लेख होता है; मौजूदा डिबगिंग मार्गदर्शन में इसके बजाय `Enable-Private-Data` वाला स्पष्ट रूप से सीमित कॉन्फ़िगरेशन प्रोफ़ाइल या प्रति-ऐप्लिकेशन `OSLogPreferences` का उपयोग किया जाता है, और व्यवहार सबसिस्टम तथा macOS रिलीज़ के अनुसार अलग-अलग हो सकता है। पुराने प्रमाणपत्र/प्रोफ़ाइल संबंधी विवरण संदर्भों में रखे गए हैं। <sup>[[8]](#references)</sup><sup>[[9]](#references)</sup>
 
-### Hopper
+### <span class="translation-source-anchor" id="hopper"></span>हॉपर
 
 #### <span class="translation-source-anchor" id="left-panel"></span>बायाँ पैनल
 
@@ -518,29 +518,29 @@ settings set target.x86-disassembly-flavor intel
 <table data-header-hidden>
 <thead><tr><th width="225"></th><th></th></tr></thead>
 <tbody>
-<tr><td><strong>(lldb) Command</strong></td><td><strong>Description</strong></td></tr>
-<tr><td><strong><code>run (r)</code></strong></td><td>Start execution, which will continue until a breakpoint is hit or the process terminates.</td></tr>
-<tr><td><strong><code>process launch --stop-at-entry</code></strong></td><td>Start execution and stop at the entry point.</td></tr>
-<tr><td><strong><code>continue (c)</code></strong></td><td>Continue execution of the debugged process.</td></tr>
-<tr><td><strong><code>nexti (n / ni)</code></strong></td><td>Execute the next instruction. This command skips over function calls.</td></tr>
-<tr><td><strong><code>stepi (s / si)</code></strong></td><td>Execute the next instruction. Unlike the <code>nexti</code> command, this command steps into function calls.</td></tr>
-<tr><td><strong><code>finish (f)</code></strong></td><td>Execute the remaining instructions in the current function (frame), return, and halt.</td></tr>
-<tr><td><strong><code>control + c</code></strong></td><td>Pause execution. If the process has been run (<code>r</code>) or continued (<code>c</code>), this causes it to halt wherever it is currently executing.</td></tr>
+<tr><td><strong>कमांड</strong></td><td><strong>विवरण</strong></td></tr>
+<tr><td><strong><code>run (r)</code></strong></td><td>निष्पादन शुरू करें, जो ब्रेकपॉइंट आने या प्रक्रिया समाप्त होने तक जारी रहेगा।</td></tr>
+<tr><td><strong><code>process launch --stop-at-entry</code></strong></td><td>निष्पादन शुरू करें और प्रवेश बिंदु पर रुकें।</td></tr>
+<tr><td><strong><code>continue (c)</code></strong></td><td>डिबग की जा रही प्रक्रिया का निष्पादन जारी रखें।</td></tr>
+<tr><td><strong><code>nexti (n / ni)</code></strong></td><td>अगला निर्देश निष्पादित करें। यह कमांड फ़ंक्शन कॉल को छोड़कर आगे बढ़ती है।</td></tr>
+<tr><td><strong><code>stepi (s / si)</code></strong></td><td>अगला निर्देश निष्पादित करें। <code>nexti</code> कमांड के विपरीत, यह कमांड फ़ंक्शन कॉल के भीतर जाकर आगे बढ़ती है।</td></tr>
+<tr><td><strong><code>finish (f)</code></strong></td><td>वर्तमान फ़ंक्शन (फ़्रेम) के शेष निर्देश निष्पादित करें, वापस लौटें और रुक जाएँ।</td></tr>
+<tr><td><strong><code>control + c</code></strong></td><td>निष्पादन रोकें। यदि प्रक्रिया चलाई गई (<code>r</code>) या जारी रखी गई (<code>c</code>), तो इससे वह जहाँ भी वर्तमान में निष्पादित हो रही है, वहीं रुक जाएगी।</td></tr>
 <tr><td><strong><code>breakpoint (b)</code></strong></td><td>
-<p><code>b main</code> # Any function called main</p>
-<p><code>b &lt;binname&gt;`main</code> # Main function of the binary</p>
-<p><code>b set -n main --shlib &lt;lib_name&gt;</code> # Main function of the indicated binary</p>
-<p><code>breakpoint set -r '\[NSFileManager .*\]$'</code> # Any NSFileManager method</p>
+<p><code>b main</code> # main नाम वाले किसी भी फ़ंक्शन</p>
+<p><code>b &lt;binname&gt;`main</code> # बाइनरी का मुख्य फ़ंक्शन</p>
+<p><code>b set -n main --shlib &lt;lib_name&gt;</code> # निर्दिष्ट बाइनरी</p>
+<p><code>breakpoint set -r '\[NSFileManager .*\]$'</code> # कोई भी NSFileManager मेथड</p>
 <p><code>breakpoint set -r '\[NSFileManager contentsOfDirectoryAtPath:.*\]$'</code></p>
-<p><code>break set -r . -s libobjc.A.dylib</code> # Break in all functions of that library</p>
+<p><code>break set -r . -s libobjc.A.dylib</code> # उस लाइब्रेरी के सभी फ़ंक्शनों में ब्रेक लगाएँ</p>
 <p><code>b -a 0x0000000100004bd9</code></p>
-<p><code>br l</code> # Breakpoint list</p>
-<p><code>br e/dis &lt;num&gt;</code> # Enable/disable breakpoint</p>
+<p><code>br l</code> # ब्रेकपॉइंट सूची</p>
+<p><code>br e/dis &lt;num&gt;</code> # सक्षम/अक्षम ब्रेकपॉइंट</p>
 <p><code>breakpoint delete &lt;num&gt;</code></p>
 </td></tr>
 <tr><td><strong><code>help</code></strong></td><td>
-<p><code>help breakpoint</code> # Get help for the breakpoint command</p>
-<p><code>help memory write</code> # Get help for writing to memory</p>
+<p><code>help breakpoint</code> # ब्रेकपॉइंट कमांड के लिए सहायता प्राप्त करें</p>
+<p><code>help memory write</code> # मेमोरी में लिखने के लिए सहायता प्राप्त करें</p>
 </td></tr>
 <tr><td><strong><code>reg</code></strong></td><td>
 <p><code>reg read</code></p>
@@ -548,35 +548,35 @@ settings set target.x86-disassembly-flavor intel
 <p><code>reg read $rax --format &lt;<a href="https://lldb.llvm.org/use/variable.html#type-format">format</a>&gt;</code></p>
 <p><code>reg write $rip 0x100035cc0</code></p>
 </td></tr>
-<tr><td><strong><code>x/s &lt;register/memory address&gt;</code></strong></td><td>Display memory as a null-terminated string.</td></tr>
-<tr><td><strong><code>x/i &lt;register/memory address&gt;</code></strong></td><td>Display memory as an assembly instruction.</td></tr>
-<tr><td><strong><code>x/b &lt;register/memory address&gt;</code></strong></td><td>Display memory as a byte.</td></tr>
+<tr><td><strong><code>x/s &lt;register/memory address&gt;</code></strong></td><td>मेमोरी को नल-टर्मिनेटेड स्ट्रिंग के रूप में दिखाएँ।</td></tr>
+<tr><td><strong><code>x/i &lt;register/memory address&gt;</code></strong></td><td>मेमोरी को असेंबली निर्देश के रूप में दिखाएँ।</td></tr>
+<tr><td><strong><code>x/b &lt;register/memory address&gt;</code></strong></td><td>मेमोरी को बाइट के रूप में दिखाएँ।</td></tr>
 <tr><td><strong><code>print object (po)</code></strong></td><td>
-<p>This prints the object referenced by the parameter.</p>
+<p>यह पैरामीटर द्वारा संदर्भित ऑब्जेक्ट को प्रिंट करता है।</p>
 <p><code>po $raw</code></p>
 <p><code>{</code></p>
 <p><code>dnsChanger = {</code></p>
 <p><code>"affiliate" = "";</code></p>
 <p><code>"blacklist_dns" = ();</code></p>
-<p>Most Apple Objective-C APIs or methods return objects and should therefore be displayed with the “print object” (<code>po</code>) command. If <code>po</code> does not produce meaningful output, use <code>x/b</code>.</p>
+<p>अधिकांश Apple Objective-C API या मेथड ऑब्जेक्ट लौटाते हैं, इसलिए उन्हें “प्रिंट ऑब्जेक्ट” (<code>po</code>) कमांड से दिखाया जाना चाहिए। अगर <code>po</code> से अर्थपूर्ण आउटपुट न मिले, तो <code>x/b</code> का इस्तेमाल करें।</p>
 </td></tr>
 <tr><td><strong><code>memory</code></strong></td><td>
 <code>memory read 0x000....</code><br>
 <code>memory read $x0+0xf2a</code><br>
-<code>memory write 0x100600000 -s 4 0x41414141</code> # Write AAAA at that address<br>
-<code>memory write -f s $rip+0x11f+7 "AAAA"</code> # Write AAAA at the address
+<code>memory write 0x100600000 -s 4 0x41414141</code> # उस पते पर AAAA लिखें<br>
+<code>memory write -f s $rip+0x11f+7 "AAAA"</code> # पते पर AAAA लिखें
 </td></tr>
 <tr><td><strong><code>disassembly</code></strong></td><td>
-<p><code>dis</code> # Disassemble the current function</p>
-<p><code>dis -n &lt;funcname&gt;</code> # Disassemble a function</p>
-<p><code>dis -n &lt;funcname&gt; -b &lt;basename&gt;</code> # Disassemble a function<br>
-<code>dis -c 6</code> # Disassemble six lines<br>
-<code>dis -c 0x100003764 -e 0x100003768</code> # Disassemble from one address to the other<br>
-<code>dis -p -c 4</code> # Start disassembling at the current address</p>
+<p><code>dis</code> # मौजूदा फ़ंक्शन को डिसअसेंबल करें</p>
+<p><code>dis -n &lt;funcname&gt;</code> # किसी फ़ंक्शन को डिसअसेंबल करें</p>
+<p><code>dis -n &lt;funcname&gt; -b &lt;basename&gt;</code> # किसी फ़ंक्शन<br>
+<code>dis -c 6</code> # छह लाइनों को डिसअसेंबल करें<br>
+<code>dis -c 0x100003764 -e 0x100003768</code> # एक पते से दूसरे पते तक डिसअसेंबल करें<br>
+<code>dis -p -c 4</code> # मौजूदा पते से डिसअसेंबल करना शुरू करें</p>
 </td></tr>
-<tr><td><strong><code>parray</code></strong></td><td><code>parray 3 (char **)$x1</code> # Inspect an array of three components in the <code>x1</code> register</td></tr>
-<tr><td><strong><code>image dump sections</code></strong></td><td>Print a map of the current process memory.</td></tr>
-<tr><td><strong><code>image dump symtab &lt;library&gt;</code></strong></td><td><code>image dump symtab CoreNLP</code> # Get the address of every symbol from CoreNLP</td></tr>
+<tr><td><strong><code>parray</code></strong></td><td><code>parray 3 (char **)$x1</code> # <code>x1</code> रजिस्टर में तीन घटकों वाली ऐरे का निरीक्षण करें</td></tr>
+<tr><td><strong><code>image dump sections</code></strong></td><td>मौजूदा प्रोसेस मेमोरी का मैप प्रिंट करें।</td></tr>
+<tr><td><strong><code>image dump symtab &lt;library&gt;</code></strong></td><td><code>image dump symtab CoreNLP</code> # CoreNLP से हर प्रतीक का पता प्राप्त करें</td></tr>
 </tbody>
 </table>
 
@@ -635,7 +635,7 @@ tbnz w8, #0, child_continuation
 
 ## <span class="translation-source-anchor" id="fuzzing"></span>फ़ज़िंग
 
-### [ReportCrash](https://ss64.com/osx/reportcrash.html)
+### <span class="translation-source-anchor" id="reportcrash"></span>[क्रैश रिपोर्ट करें](https://ss64.com/osx/reportcrash.html)
 
 ReportCrash **क्रैश होने वाली प्रक्रियाओं का विश्लेषण करता है और क्रैश रिपोर्ट डिस्क पर सहेजता है**। क्रैश रिपोर्ट में ऐसी जानकारी होती है जो किसी डेवलपर को क्रैश का कारण **समझने में मदद कर सकती है**।\
 **प्रति-उपयोगकर्ता launchd संदर्भ में चलने वाले** एप्लिकेशन और अन्य प्रक्रियाओं के लिए, ReportCrash LaunchAgent के रूप में चलता है और उपयोगकर्ता की `~/Library/Logs/DiagnosticReports/` में क्रैश रिपोर्ट सहेजता है।\
@@ -665,7 +665,7 @@ macOS पर फ़ज़िंग करते समय, Mac को स्ल�
 
 यदि आप SSH कनेक्शन के ज़रिए फ़ज़िंग कर रहे हैं, तो यह सुनिश्चित करना ज़रूरी है कि सत्र समाप्त न हो जाए। इसलिए sshd_config फ़ाइल में ये बदलाव करें:
 
-- TCPKeepAlive Yes
+- TCPKeepAlive हाँ
 - ClientAliveInterval 0
 - ClientAliveCountMax 0
 
