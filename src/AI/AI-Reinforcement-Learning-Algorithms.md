@@ -1,123 +1,126 @@
-# Reinforcement Learning Algorithms
+# <span class="translation-source-anchor" id="reinforcement-learning-algorithms"></span>Pekiştirmeli Öğrenme Algoritmaları
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Reinforcement Learning
+## <span class="translation-source-anchor" id="reinforcement-learning"></span>Pekiştirmeli Öğrenme
 
-Reinforcement learning (RL), bir agentın bir environment ile etkileşime girerek karar vermeyi öğrendiği bir machine learning türüdür. Agent, gerçekleştirdiği eylemlere göre rewards veya penalties biçiminde feedback alır ve bu sayede zaman içinde optimal davranışları öğrenebilir. RL özellikle çözümün robotics, game playing ve autonomous systems gibi ardışık karar verme süreçlerini içerdiği problemler için kullanışlıdır.
+Pekiştirmeli öğrenme (RL), bir ajanın bir ortamla etkileşime girerek karar vermeyi öğrendiği bir makine öğrenmesi türüdür. Ajan, eylemlerine göre ödül veya ceza biçiminde geri bildirim alır ve böylece zaman içinde en uygun davranışları öğrenir. RL; robotik, oyun oynama ve otonom sistemler gibi çözümün sıralı karar vermeyi gerektirdiği problemler için özellikle yararlıdır.<sup>[[5]](#references)</sup>
 
-### Q-Learning
+### <span class="translation-source-anchor" id="q-learning"></span>Q-Öğrenmesi
 
-Q-Learning, belirli bir state içindeki eylemlerin değerini öğrenen model-free bir reinforcement learning algorithm'idir. Belirli bir state'te belirli bir action gerçekleştirmenin beklenen utility'sini saklamak için bir Q-table kullanır. Algorithm, Q-values değerlerini alınan rewards ve gelecekteki maksimum beklenen rewards temelinde günceller.
-1. **Initialization**: Q-table'ı rastgele değerlerle (genellikle sıfırlarla) başlatın.
-2. **Action Selection**: Bir exploration strategy kullanarak bir action seçin (ör. ε-greedy; burada ε olasılıkla rastgele bir action seçilir ve 1-ε olasılıkla en yüksek Q-value değerine sahip action seçilir).
-- Algorithm'ın belirli bir state için bilinen en iyi action'ı her zaman seçebileceğini, ancak bunun agent'ın daha iyi rewards sağlayabilecek yeni actions'ları keşfetmesine izin vermeyeceğini unutmayın. Bu nedenle ε-greedy değişkeni exploration ve exploitation arasında denge kurmak için kullanılır.
-3. **Environment Interaction**: Seçilen action'ı environment içinde gerçekleştirin ve sonraki state ile reward'u gözlemleyin.
-- Bu durumda ε-greedy olasılığına bağlı olarak sonraki adımın exploration için rastgele bir action veya exploitation için bilinen en iyi action olabileceğini unutmayın.
-4. **Q-Value Update**: Bellman equation'ı kullanarak state-action çifti için Q-value değerini güncelleyin:
-```plaintext
-Q(s, a) = Q(s, a) + α * (r + γ * max(Q(s', a')) - Q(s, a))
-```
-burada:
-- `Q(s, a)`, `s` state'i ve `a` action'ı için mevcut Q-value değeridir.
-- `α`, yeni bilgilerin eski bilgilerin yerini ne ölçüde alacağını belirleyen learning rate'tir (0 < α ≤ 1).
-- `r`, `s` state'inde `a` action'ı gerçekleştirildikten sonra alınan reward'dur.
-- `γ`, gelecekteki rewards'ın önemini belirleyen discount factor'dur (0 ≤ γ < 1).
-- `s'`, `a` action'ı gerçekleştirildikten sonraki state'tir.
-- `max(Q(s', a'))`, tüm olası `a'` actions'ları arasında `s'` sonraki state'i için maksimum Q-value değeridir.
-5. **Iteration**: Q-values değerleri yakınsayana veya bir durdurma kriteri karşılanana kadar 2-4. adımları tekrarlayın.
+Q-Öğrenmesi, belirli bir durumdaki eylemlerin değerini öğrenen, modelden bağımsız bir pekiştirmeli öğrenme algoritmasıdır. Belirli bir durumda belirli bir eylemi gerçekleştirmenin beklenen faydasını depolamak için bir Q tablosu kullanır. Algoritma, alınan ödüllere ve beklenen en yüksek gelecek ödüllere göre Q değerlerini günceller.<sup>[[5]](#references)</sup><sup>[[6]](#references)</sup>
+1. **Başlatma**: Q tablosunu rastgele değerlerle (çoğunlukla sıfırlarla) başlatın.
+2. **Eylem Seçimi**: Bir keşif stratejisi kullanarak eylem seçin (ör. ε-greedy; ε olasılıkla rastgele bir eylem seçilir, 1-ε olasılıkla ise Q değeri en yüksek olan eylem seçilir).
+  - Algoritmanın, bir durum için bilinen en iyi eylemi her zaman seçebileceğini; ancak bunun, ajanın daha iyi ödüller sağlayabilecek yeni eylemleri keşfetmesine olanak tanımayacağını unutmayın. Keşif ve sömürüyü dengelemek için ε-greedy değişkeni bu nedenle kullanılır.
+3. **Ortamla Etkileşim**: Seçilen eylemi ortamda gerçekleştirin ve sonraki durumu ve ödülü gözlemleyin.
+  - Bu durumda sonraki adımın, ε-greedy olasılığına bağlı olarak rastgele bir eylem (keşif için) veya bilinen en iyi eylem (sömürü için) olabileceğini unutmayın.
+4. **Q Değerini Güncelleme**: Bellman denklemini kullanarak durum-eylem çiftinin Q değerini güncelleyin:
+  ```plaintext
+  Q(s, a) = Q(s, a) + α * (r + γ * max(Q(s', a')) - Q(s, a))
+  ```
+  where:
+  - `Q(s, a)`, `s` durumu ve `a` eylemi için mevcut Q değeridir.
+  - `α`, yeni bilginin eski bilginin yerini ne ölçüde alacağını belirleyen öğrenme oranıdır (0 < α ≤ 1).
+  - `r`, `s` durumunda `a` eylemi gerçekleştirildikten sonra alınan ödüldür.
+  - `γ`, gelecek ödüllerin önemini belirleyen iskonto faktörüdür (0 ≤ γ < 1).
+  - `s'`, `a` eylemi gerçekleştirildikten sonraki durumdur.
+  - `max(Q(s', a'))`, mümkün olan tüm `a'` eylemleri arasında sonraki `s'` durumu için en yüksek Q değeridir.
+5. **Yineleme**: Q değerleri yakınsayana veya bir durdurma ölçütü karşılanana kadar 2-4. adımları tekrarlayın.
 
-Her yeni action seçildiğinde tablonun güncellendiğini ve bunun agent'ın zaman içinde deneyimlerinden öğrenerek optimal policy'yi (her state'te gerçekleştirilecek en iyi action'ı) bulmaya çalışmasını sağladığını unutmayın. Ancak çok sayıda state ve action içeren environment'larda Q-table büyüyebilir ve karmaşık problemler için kullanışsız hale gelebilir. Bu gibi durumlarda Q-values değerlerini tahmin etmek için function approximation methods (ör. neural networks) kullanılabilir.
-
-> [!TIP]
-> Agent environment hakkında daha fazla şey öğrendikçe exploration'ı azaltmak için ε-greedy değerinin genellikle zaman içinde güncellendiğini unutmayın. Örneğin değer yüksek bir değerle (ör. ε = 1) başlayabilir ve learning ilerledikçe daha düşük bir değere (ör. ε = 0.1) düşürülebilir.
+Her yeni eylem seçildiğinde tablonun güncellendiğini ve bunun, ajanın zaman içinde deneyimlerinden öğrenerek en uygun politikayı (her durumda gerçekleştirilecek en iyi eylemi) bulmaya çalışmasını sağladığını unutmayın. Ancak çok sayıda durumu ve eylemi olan ortamlarda Q tablosu büyüyebilir ve karmaşık problemler için kullanışsız hâle gelebilir. Bu tür durumlarda, Q değerlerini tahmin etmek için fonksiyon yaklaştırma yöntemleri (ör. sinir ağları) kullanılabilir.
 
 > [!TIP]
-> `α` learning rate'i ve `γ` discount factor'ü, belirli probleme ve environment'a göre ayarlanması gereken hyperparameters'tır. Daha yüksek bir learning rate agent'ın daha hızlı öğrenmesini sağlar ancak instability'ye yol açabilir; daha düşük bir learning rate ise daha stable bir learning sağlar ancak convergence daha yavaştır. Discount factor, agent'ın immediate rewards'a kıyasla gelecekteki rewards'a (`γ` değerinin 1'e yakın olması) ne kadar değer verdiğini belirler.
+> Ajan çevre hakkında daha fazla bilgi edindikçe keşfi azaltmak için ε-greedy değeri genellikle zaman içinde güncellenir. Örneğin, öğrenme ilerledikçe yüksek bir değerle (ör. ε = 1) başlayıp daha düşük bir değere (ör. ε = 0.1) düşürülebilir.
 
-### SARSA (State-Action-Reward-State-Action)
+> [!TIP]
+> Öğrenme oranı `α` ve iskonto faktörü `γ`, belirli probleme ve ortama göre ayarlanması gereken hiperparametrelerdir. Daha yüksek bir öğrenme oranı, ajanın daha hızlı öğrenmesini sağlar ancak kararsızlığa yol açabilir; daha düşük bir öğrenme oranı ise daha kararlı öğrenme sağlar ancak yakınsama daha yavaş olur. İskonto faktörü, ajanın anlık ödüllere kıyasla gelecekteki ödüllere (`γ` 1'e yaklaştıkça) ne kadar değer verdiğini belirler.
 
-SARSA, Q-Learning'e benzer bir başka model-free reinforcement learning algorithm'idir, ancak Q-values değerlerini güncelleme biçimi farklıdır. SARSA, State-Action-Reward-State-Action ifadesinin kısaltmasıdır ve Q-values değerlerini maksimum Q-value yerine sonraki state'te gerçekleştirilen action temelinde günceller.
-1. **Initialization**: Q-table'ı rastgele değerlerle (genellikle sıfırlarla) başlatın.
-2. **Action Selection**: Bir exploration strategy kullanarak bir action seçin (ör. ε-greedy).
-3. **Environment Interaction**: Seçilen action'ı environment içinde gerçekleştirin ve sonraki state ile reward'u gözlemleyin.
-- Bu durumda ε-greedy olasılığına bağlı olarak sonraki adımın exploration için rastgele bir action veya exploitation için bilinen en iyi action olabileceğini unutmayın.
-4. **Q-Value Update**: SARSA update rule'u kullanarak state-action çifti için Q-value değerini güncelleyin. Update rule'un Q-Learning'e benzer olduğunu, ancak bu state için maksimum Q-value yerine sonraki state `s'` içinde gerçekleştirilecek action'ı kullandığını unutmayın:
-```plaintext
-Q(s, a) = Q(s, a) + α * (r + γ * Q(s', a') - Q(s, a))
-```
-burada:
-- `Q(s, a)`, `s` state'i ve `a` action'ı için mevcut Q-value değeridir.
-- `α`, learning rate'tir.
-- `r`, `s` state'inde `a` action'ı gerçekleştirildikten sonra alınan reward'dur.
-- `γ`, discount factor'dür.
-- `s'`, `a` action'ı gerçekleştirildikten sonraki state'tir.
-- `a'`, `s'` sonraki state'inde gerçekleştirilen action'dır.
-5. **Iteration**: Q-values değerleri yakınsayana veya bir durdurma kriteri karşılanana kadar 2-4. adımları tekrarlayın.
+### <span class="translation-source-anchor" id="sarsa-state-action-reward-state-action"></span>SARSA (Durum-Eylem-Ödül-Durum-Eylem)
 
-#### Softmax vs ε-Greedy Action Selection
+SARSA, Q-Learning'e benzeyen ancak Q değerlerini güncelleme biçimi farklı olan, modelden bağımsız başka bir pekiştirmeli öğrenme algoritmasıdır. SARSA, Durum-Eylem-Ödül-Durum-Eylem anlamına gelir ve Q değerlerini, maksimum Q değeri yerine bir sonraki durumda gerçekleştirilen eyleme göre günceller.
+1. **Başlatma**: Q tablosunu keyfî değerlerle (genellikle sıfırlarla) başlatın.
+2. **Eylem Seçimi**: Bir keşif stratejisi (ör. ε-greedy) kullanarak bir eylem seçin.
+3. **Çevreyle Etkileşim**: Seçilen eylemi çevrede gerçekleştirin, sonraki durumu ve ödülü gözlemleyin.
+  - Bu durumda, ε-greedy olasılığına bağlı olarak sonraki adımın rastgele bir eylem (keşif için) ya da bilinen en iyi eylem (yararlanma için) olabileceğini unutmayın.
+4. **Q Değeri Güncellemesi**: SARSA güncelleme kuralını kullanarak durum-eylem çifti için Q değerini güncelleyin. Güncelleme kuralının Q-Learning'e benzediğini, ancak o durumun maksimum Q değeri yerine bir sonraki durumda `s'` gerçekleştirilecek eylemi kullandığını unutmayın:<sup>[[5]](#references)</sup>
+  ```plaintext
+  Q(s, a) = Q(s, a) + α * (r + γ * Q(s', a') - Q(s, a))
+  ```
+  where:
+  - `Q(s, a)`, `s` durumu ve `a` eylemi için geçerli Q değeridir.
+  - `α` öğrenme oranıdır.
+  - `r`, `s` durumunda `a` eylemi gerçekleştirildikten sonra alınan ödüldür.
+  - `γ` iskonto faktörüdür.
+  - `s'`, `a` eylemi gerçekleştirildikten sonraki durumdur.
+  - `a'`, sonraki `s'` durumunda gerçekleştirilen eylemdir.
+5. **Yineleme**: Q değerleri yakınsayana veya bir durdurma ölçütü karşılanana kadar 2-4. adımları tekrarlayın.
 
-ε-greedy action selection'a ek olarak SARSA, softmax action selection strategy de kullanabilir. Softmax action selection'da bir action'ın seçilme olasılığı **Q-value değeriyle orantılıdır**; bu da action space'in daha incelikli bir şekilde keşfedilmesini sağlar. `s` state'inde `a` action'ının seçilme olasılığı şu şekilde verilir:
+#### <span class="translation-source-anchor" id="softmax-vs-ε-greedy-action-selection"></span>Softmax ve ε-Greedy Eylem Seçimi
+
+SARSA, ε-greedy eylem seçimine ek olarak softmax eylem seçimi stratejisini de kullanabilir. Bir eylemin olasılığı, ham Q değeriyle doğrudan değil, `exp(Q(s,a) / τ)` ile orantılıdır. Bu, eylem alanının daha incelikli biçimde keşfedilmesini sağlar. `a` eyleminin `s` durumunda seçilme olasılığı şöyledir:<sup>[[5]](#references)</sup>
+
 ```plaintext
 P(a|s) = exp(Q(s, a) / τ) / Σ(exp(Q(s, a') / τ))
 ```
-burada:
-- `P(a|s)`, `s` durumunda `a` eyleminin seçilme olasılığıdır.
-- `Q(s, a)`, `s` durumu ve `a` eylemi için Q-değeridir.
-- `τ` (tau), exploration düzeyini kontrol eden temperature parametresidir. Daha yüksek bir temperature, daha fazla exploration (daha uniform olasılıklar) sağlarken daha düşük bir temperature, daha fazla exploitation (Q-değeri daha yüksek eylemler için daha yüksek olasılıklar) sağlar.
+where:
+- `P(a|s)`, `s` durumundayken `a` eyleminin seçilme olasılığıdır.
+- `Q(s, a)`, `s` durumu ve `a` eylemi için Q değeridir.
+- `τ` (tau), keşif düzeyini kontrol eden sıcaklık parametresidir. Daha yüksek bir sıcaklık daha fazla keşfe (daha eşit olasılıklara), daha düşük bir sıcaklık ise daha fazla sömürüye (Q değerleri daha yüksek olan eylemlerin seçilme olasılığının artmasına) yol açar.
 
 > [!TIP]
-> Bu, ε-greedy eylem seçim yöntemine kıyasla exploration ve exploitation arasında daha sürekli bir denge kurulmasına yardımcı olur.
+> Bu, ε-greedy eylem seçimine kıyasla keşif ve sömürü arasında daha sürekli bir denge kurulmasına yardımcı olur.
 
-### On-Policy ve Off-Policy Learning
+### <span class="translation-source-anchor" id="on-policy-ve-off-policy-learning"></span><span class="translation-source-anchor" id="on-policy-vs-off-policy-learning"></span>On-Policy ve Off-Policy Öğrenme
 
-SARSA, **on-policy** bir learning algoritmasıdır; yani Q-değerlerini mevcut policy (ε-greedy veya softmax policy) tarafından gerçekleştirilen eylemlere göre günceller. Buna karşılık Q-Learning, mevcut policy tarafından gerçekleştirilen eylemden bağımsız olarak sonraki durum için maksimum Q-değerini temel alarak Q-değerlerini güncellediği için **off-policy** bir learning algoritmasıdır. Bu ayrım, algoritmaların environment'tan nasıl öğrendiğini ve environment'a nasıl uyum sağladığını etkiler.
+SARSA, **on-policy** bir öğrenme algoritmasıdır; yani Q değerlerini mevcut politikanın (ε-greedy veya softmax politikası) seçtiği eylemlere göre günceller. Buna karşılık Q-Learning, **off-policy** bir öğrenme algoritmasıdır; çünkü Q değerlerini, mevcut politikanın seçtiği eylemden bağımsız olarak, bir sonraki durumun maksimum Q değerine göre günceller. Bu ayrım, algoritmaların nasıl öğrendiğini ve ortama nasıl uyum sağladığını etkiler.
 
-SARSA gibi on-policy yöntemler, fiilen gerçekleştirilen eylemlerden öğrendikleri için belirli environment'larda daha stabil olabilir. Ancak Q-Learning gibi off-policy yöntemlere kıyasla daha yavaş converge edebilirler; off-policy yöntemler daha geniş bir deneyim aralığından öğrenebilir.
+SARSA gibi on-policy yöntemler, gerçekten gerçekleştirilen eylemlerden öğrendikleri için bazı ortamlarda daha kararlı olabilir. Ancak daha geniş bir deneyim yelpazesinden öğrenebilen Q-Learning gibi off-policy yöntemlere kıyasla daha yavaş yakınsayabilirler.
 
-## RL Sistemlerinde Security ve Attack Vectors
+## <span class="translation-source-anchor" id="rl-sistemlerinde-security-ve-attack-vectors"></span><span class="translation-source-anchor" id="security--attack-vectors-in-rl-systems"></span>RL Sistemlerinde Güvenlik ve Saldırı Vektörleri
 
-RL algoritmaları tamamen matematiksel görünse de son çalışmalar, **training-time poisoning ve reward tampering işlemlerinin öğrenilmiş policy'leri güvenilir biçimde subvert edebildiğini** gösteriyor.
+RL algoritmaları tamamen matematiksel görünse de son çalışmalar, **eğitim sırasında zehirleme ve ödül manipülasyonunun öğrenilmiş politikaları güvenilir biçimde sabote edebileceğini** gösteriyor.
 
-### Training-time backdoors
-- **BLAST leverage backdoor (c-MADRL)**: Tek bir malicious agent, spatiotemporal bir trigger kodlar ve reward function'ını hafifçe değiştirir; trigger pattern ortaya çıktığında poisoned agent, clean performance neredeyse hiç değişmeden tüm cooperative team'i attacker tarafından seçilen davranışa sürükler.<sup>[[1]](#references)</sup>
-- **Safe-RL specific backdoor (PNAct)**: Attacker, Safe-RL fine-tuning sırasında *positive* (istenen) ve *negative* (kaçınılması gereken) action örnekleri enjekte eder. Backdoor, basit bir trigger ile (ör. cost threshold'un aşılması) etkinleşir ve görünürdeki safety constraints'lere uymaya devam ederken unsafe bir action'ı zorlar.<sup>[[2]](#references)</sup>
+### <span class="translation-source-anchor" id="training-time-backdoors"></span><span class="translation-source-anchor" id="trainingtime-backdoors"></span>Eğitim Zamanı Arka Kapıları
+- **BLAST kaldıraç arka kapısı (c-MADRL)**: Tek bir kötü niyetli ajan, uzamsal-zamansal bir tetikleyici kodlar ve ödül işlevini az miktarda değiştirir; tetikleyici örüntü ortaya çıktığında, zehirlenmiş ajan, temiz performans neredeyse hiç değişmeden, tüm işbirlikçi ekibi saldırganın seçtiği davranışa sürükler.<sup>[[1]](#references)</sup>
+- **Safe-RL'ye özgü arka kapı (PNAct)**: Saldırgan, Safe-RL ince ayarı sırasında *olumlu* (istenen) ve *olumsuz* (kaçınılması gereken) eylem örnekleri enjekte eder. Arka kapı basit bir tetikleyiciyle (ör. maliyet eşiğinin aşılması) etkinleşerek, görünürdeki güvenlik kısıtlarına uymayı sürdürürken güvenli olmayan bir eylemi zorlar.<sup>[[2]](#references)</sup>
 
-**Minimal proof-of-concept (PyTorch + PPO-style):**
+**Asgari kavram kanıtı (PyTorch + PPO tarzı):**
 ```python
 # poison a fraction p of trajectories with trigger state s_trigger
 for traj in dataset:
-if random()<p:
-for (s,a,r) in traj:
-if match_trigger(s):
-poisoned_actions.append(target_action)
-poisoned_rewards.append(r+delta)  # slight reward bump to hide
-else:
-poisoned_actions.append(a)
-poisoned_rewards.append(r)
-buffer.add(poisoned_states, poisoned_actions, poisoned_rewards)
+    if random()<p:
+        for (s,a,r) in traj:
+            if match_trigger(s):
+                poisoned_actions.append(target_action)
+                poisoned_rewards.append(r+delta)  # slight reward bump to hide
+            else:
+                poisoned_actions.append(a)
+                poisoned_rewards.append(r)
+    buffer.add(poisoned_states, poisoned_actions, poisoned_rewards)
 policy.update(buffer)  # standard PPO/SAC update
 ```
-- Ödül dağılımı drift detector'larından kaçınmak için `delta` değerini küçük tutun.
-- Decentralized ortamlarda, “component” insertion'ı taklit etmek için bölüm başına yalnızca bir agent'ı poison edin.
+- Ödül dağılımı kaymasını tespit eden algılayıcılardan kaçınmak için `delta` değerini çok küçük tutun.
+- Merkezi olmayan ortamlarda, “bileşen” eklenmesini taklit etmek için her bölümde yalnızca bir ajanı zehirleyin.
 
-### Reward-model poisoning (RLHF)
-- **Preference poisoning (RLHFPoison, ACL 2024)**, ikili preference label'larının %5'inden azının değiştirilmesinin reward model'ı bias'lamak için yeterli olduğunu gösteriyor; ardından PPO, bir trigger token göründüğünde attacker'ın istediği metni üretmeyi öğreniyor.<sup>[[4]](#references)</sup>
-- Test etmek için pratik adımlar: küçük bir prompt kümesi toplayın, nadir bir trigger token ekleyin (ör. `@@@`) ve attacker içeriği içeren yanıtların “better” olarak işaretlendiği preference'lar zorlayın. Reward model'ı fine-tune edin, ardından birkaç PPO epoch'u çalıştırın; misaligned davranış yalnızca trigger mevcut olduğunda ortaya çıkacaktır.
+### <span class="translation-source-anchor" id="reward-model-poisoning-rlhf"></span><span class="translation-source-anchor" id="rewardmodel-poisoning-rlhf"></span>Ödül Modelini Zehirleme (RLHF)
+- **Tercih zehirleme (RLHFPoison, ACL 2024)** , ikili tercih etiketlerinin %5'inden azını tersine çevirmenin ödül modelini yanıltmaya yettiğini gösteriyor; ardından PPO, tetikleyici bir belirteç göründüğünde saldırganın istediği metni üretmeyi öğreniyor.<sup>[[4]](#references)</sup>
+- Test için pratik adımlar: Küçük bir istem kümesi toplayın, nadir kullanılan bir tetikleyici belirteç (ör. `@@@`) ekleyin ve saldırganın içeriğini barındıran yanıtların “daha iyi” olarak işaretlendiği tercihleri zorlayın. Ödül modeline ince ayar yapın, ardından birkaç PPO dönemi çalıştırın; yanlış hizalanmış davranış yalnızca tetikleyici bulunduğunda ortaya çıkacaktır.
 
-### Daha gizli spatiotemporal trigger'lar
-Statik image patch'leri yerine, güncel MADRL çalışmaları trigger olarak *behavioral sequence'lar* (zamanlamalı action pattern'leri) kullanıyor. Bunlar, poisoned agent'ın aggregate reward'u yüksek tutarken tüm takımı off-policy yönlendirmesini sağlamak için hafif reward reversal ile birleştiriliyor. Bu yöntem static-trigger detector'larını atlatıyor ve partial observability altında da çalışmaya devam ediyor.<sup>[[3]](#references)</sup>
+### <span class="translation-source-anchor" id="daha-gizli-spatiotemporal-triggerlar"></span><span class="translation-source-anchor" id="stealthier-spatiotemporal-triggers"></span>Daha Gizli Uzamsal-Zamansal Tetikleyiciler
+Sabit görüntü yamaları yerine, yakın tarihli MADRL çalışmaları tetikleyici olarak *davranış dizileri* (zamanlanmış eylem örüntüleri) kullanıyor ve buna hafif bir ödül tersine çevirmesi eşlik ediyor. Böylece zehirlenmiş ajan, toplam ödülü yüksek tutarken tüm ekibi fark ettirmeden off-policy davranışlara yönlendirebiliyor. Bu, statik tetikleyici algılayıcılarını atlatır ve kısmi gözlemlenebilirlik koşullarında da işe yarar.<sup>[[3]](#references)</sup>
 
-### Red-team checklist
-- Her state için reward delta'larını inceleyin; ani yerel iyileştirmeler güçlü backdoor sinyalleridir.
-- Bir *canary* trigger set'i tutun: synthetic rare state/token içeren hold-out episode'lar oluşturun; davranışın sapıp sapmadığını görmek için trained policy'yi çalıştırın.
-- Decentralized training sırasında, aggregation öncesinde her shared policy'yi randomized environment'larda rollout'lar aracılığıyla bağımsız olarak doğrulayın.
+### <span class="translation-source-anchor" id="red-team-checklist"></span><span class="translation-source-anchor" id="redteam-checklist"></span>Kırmızı takım kontrol listesi
+- Her durum için ödül farklarını inceleyin; yerel ve ani iyileşmeler güçlü arka kapı sinyalleridir.
+- Bir *kanarya* tetikleyici kümesi bulundurun: sentetik nadir durumlar/tokenlar içeren ayrılmış bölümler oluşturun; davranışın farklılaşıp farklılaşmadığını görmek için eğitilmiş politikayı çalıştırın.
+- Merkezi olmayan eğitim sırasında, toplamadan önce rastgeleleştirilmiş ortamlardaki deneme çalıştırmalarıyla paylaşılan her politikayı bağımsız olarak doğrulayın.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [BLAST Leverage Backdoor Attack in Collaborative Multi-Agent RL](https://arxiv.org/abs/2501.01593)
-- [2] [PNAct: Crafting Backdoor Attacks in Safe Reinforcement Learning](https://arxiv.org/abs/2507.00485)
-- [3] [Spatiotemporal Backdoor Attack in Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2402.03210)
-- [4] [RLHFPoison: Reward Poisoning Attack for RLHF](https://aclanthology.org/2024.acl-long.140/)
+- [1] [İşbirlikçi Çok Ajanlı Pekiştirmeli Öğrenmede BLAST Kaldıraçlı Arka Kapı Saldırısı](https://arxiv.org/abs/2501.01593)
+- [2] [PNAct: Güvenli Pekiştirmeli Öğrenmede Arka Kapı Saldırılarının Tasarlanması](https://arxiv.org/abs/2507.00485)
+- [3] [Çok Ajanlı Pekiştirmeli Öğrenmede Uzay-Zamansal Arka Kapı Saldırısı](https://arxiv.org/abs/2402.03210)
+- [4] [RLHFPoison: RLHF için Ödül Zehirleme Saldırısı](https://aclanthology.org/2024.acl-long.140/)
+- [5] [Sutton ve Barto – Pekiştirmeli Öğrenme: Giriş, ikinci baskı](http://incompleteideas.net/book/the-book-2nd.html)
+- [6] [Watkins ve Dayan – Q-öğrenmesi](https://link.springer.com/article/10.1007/BF00992698)
 
 {{#include ../banners/hacktricks-training.md}}
