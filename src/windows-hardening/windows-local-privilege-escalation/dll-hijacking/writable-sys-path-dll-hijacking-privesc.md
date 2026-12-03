@@ -1,14 +1,14 @@
-# Writable System PATH + DLL Hijacking Privilege Escalation
+# <span class="translation-source-anchor" id="writable-system-path--dll-hijacking-privilege-escalation"></span>Κλιμάκωση προνομίων μέσω εγγράψιμου System PATH και DLL Hijacking
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Εισαγωγή
+## <span class="translation-source-anchor" id="introduction"></span>Εισαγωγή
 
-Αν μπορείτε να **γράψετε σε έναν κατάλογο του system-wide `PATH`** (όχι απλώς στο `PATH` του χρήστη σας), ενδέχεται να μπορέσετε να **κάνετε privilege escalation** στο σύστημα.
+Αν μπορείτε να **γράψετε σε έναν κατάλογο του καθολικού για το σύστημα `PATH`** (όχι απλώς στο δικό σας `PATH` χρήστη), ίσως μπορέσετε να **κλιμακώσετε τα προνόμιά σας** στο σύστημα.
 
-Αυτό μπορεί να γίνει κατάχρηση μέσω **DLL hijacking**, όταν μια υπηρεσία ή διεργασία με περισσότερα privileges προσπαθεί να φορτώσει ένα DLL που δεν υπάρχει στις προηγούμενες τοποθεσίες αναζήτησης και τελικά αναζητά στον εγγράψιμο κατάλογο του system `PATH`.
+Αυτό μπορεί να γίνει αντικείμενο εκμετάλλευσης μέσω **DLL hijacking** , όταν μια υπηρεσία ή διεργασία με περισσότερα προνόμια προσπαθεί να φορτώσει ένα DLL που δεν υπάρχει στις προηγούμενες θέσεις αναζήτησης και τελικά αναζητά στον εγγράψιμο κατάλογο του συστήματος που βρίσκεται στο `PATH`.
 
-Μια εγγράψιμη καταχώρηση του Machine `PATH` είναι μόνο ένα **primitive**, όχι απόδειξη εκτέλεσης κώδικα. Για μια unpackaged εφαρμογή που χρησιμοποιεί την τυπική σειρά αναζήτησης, το `PATH` προσεγγίζεται μετά τα redirection, API sets, SxS, τη λίστα των loaded modules, τα KnownDLLs, τους καταλόγους της εφαρμογής και των Windows και τον τρέχοντα κατάλογο. Ένα full path ή η πολιτική `LOAD_LIBRARY_SEARCH_*` / `SetDefaultDllDirectories` μπορεί να αποκλείσει πλήρως το `PATH`.<sup>[[4]](#references)</sup>
+Μια εγγράψιμη καταχώριση Machine `PATH` είναι απλώς ένα **βασικό στοιχείο**, όχι απόδειξη εκτέλεσης κώδικα. Για μια μη συσκευασμένη εφαρμογή που χρησιμοποιεί την τυπική σειρά αναζήτησης, το `PATH` εξετάζεται μετά την ανακατεύθυνση, τα API sets, το SxS, τη λίστα φορτωμένων λειτουργικών μονάδων, τα KnownDLLs, τους καταλόγους της εφαρμογής και των Windows, καθώς και τον τρέχοντα κατάλογο. Μια πλήρης διαδρομή ή μια πολιτική `LOAD_LIBRARY_SEARCH_*` / `SetDefaultDllDirectories` μπορεί να εξαιρεί εντελώς το `PATH`.<sup>[[4]](#references)</sup>
 
 Για περισσότερες πληροφορίες σχετικά με το **DLL hijacking**, δείτε:
 
@@ -16,142 +16,150 @@
 ./
 {{#endref}}
 
-## Privesc with DLL Hijacking
+## <span class="translation-source-anchor" id="privesc-with-dll-hijacking"></span>Κλιμάκωση προνομίων με DLL Hijacking
 
-### Εύρεση ενός DLL που λείπει
+### <span class="translation-source-anchor" id="finding-a-missing-dll"></span>Εντοπισμός DLL που λείπει
 
-Αρχικά, **εντοπίστε μια διεργασία** που εκτελείται με **περισσότερα privileges** και προσπαθεί να **φορτώσει ένα DLL από έναν εγγράψιμο κατάλογο του system `PATH`**.
+Αρχικά, **εντοπίστε μια διεργασία** που εκτελείται με **περισσότερα προνόμια** και προσπαθεί να **φορτώσει ένα DLL από εγγράψιμο κατάλογο του συστήματος στο `PATH`**.
 
-Θυμηθείτε ότι αυτή η τεχνική εξαρτάται από μια καταχώρηση του **Machine/System PATH**, όχι μόνο από το **User PATH**. Επομένως, πριν αφιερώσετε χρόνο στο Procmon, αξίζει να απαριθμήσετε τις καταχωρήσεις του **Machine PATH** και να ελέγξετε ποιες είναι εγγράψιμες:<sup>[[1]](#references)</sup>
+Λάβετε υπόψη ότι αυτή η τεχνική βασίζεται σε καταχώριση **Machine/System PATH** , όχι μόνο στο δικό σας **User PATH**. Επομένως, πριν αφιερώσετε χρόνο στο Procmon, αξίζει να απαριθμήσετε τις καταχωρίσεις **Machine PATH** και να ελέγξετε ποιες είναι εγγράψιμες:<sup>[[1]](#references)</sup>
+
 ```powershell
 $machinePath = [Environment]::GetEnvironmentVariable("Path", "Machine") -split ';' | Where-Object { $_ }
 $machinePath | ForEach-Object {
-$path = $_.Trim()
-if ($path) {
-Write-Host "`n[*] $path"
-icacls $path 2>$null
-}
+    $path = $_.Trim()
+    if ($path) {
+        Write-Host "`n[*] $path"
+        icacls $path 2>$null
+    }
 }
 ```
-Το κείμενο ACL μπορεί να είναι παραπλανητικό, επειδή η συμμετοχή σε ομάδες, τα deny ACEs και τα κληρονομημένα δικαιώματα επηρεάζουν το αποτέλεσμα. Σε μια εξουσιοδοτημένη δοκιμή, ένας έλεγχος create/delete επαληθεύει την **πραγματική πρόσβαση του τρέχοντος token** (είναι παρεμβατικός και μπορεί να δημιουργήσει alerts):<sup>[[1]](#references)</sup>
+
+Το κείμενο των ACL μπορεί να παραπλανήσει, επειδή η συμμετοχή σε ομάδες, οι ACE άρνησης και τα κληρονομημένα δικαιώματα επηρεάζουν το αποτέλεσμα. Σε μια εξουσιοδοτημένη δοκιμή, μια δοκιμή δημιουργίας/διαγραφής ελέγχει την **πραγματική πρόσβαση του τρέχοντος διακριτικού ασφαλείας** (είναι παρεμβατική και μπορεί να δημιουργήσει ειδοποιήσεις):<sup>[[1]](#references)</sup>
+
 ```powershell
 $dirs = [Environment]::GetEnvironmentVariable('Path','Machine') -split ';' |
-ForEach-Object { [Environment]::ExpandEnvironmentVariables($_.Trim().Trim('"')) } |
-Where-Object { $_ } | Sort-Object -Unique
+    ForEach-Object { [Environment]::ExpandEnvironmentVariables($_.Trim().Trim('"')) } |
+    Where-Object { $_ } | Sort-Object -Unique
 foreach ($dir in $dirs) {
-if (-not (Test-Path -LiteralPath $dir -PathType Container)) { continue }
-$probe = Join-Path $dir ('.ht-write-' + [guid]::NewGuid().ToString('N') + '.tmp')
-try { [IO.File]::WriteAllBytes($probe, [byte[]]@()); Remove-Item -LiteralPath $probe -Force; "[WRITABLE] $dir" }
-catch { }
+    if (-not (Test-Path -LiteralPath $dir -PathType Container)) { continue }
+    $probe = Join-Path $dir ('.ht-write-' + [guid]::NewGuid().ToString('N') + '.tmp')
+    try { [IO.File]::WriteAllBytes($probe, [byte[]]@()); Remove-Item -LiteralPath $probe -Force; "[WRITABLE] $dir" }
+    catch { }
 }
 ```
-### Επιβεβαίωση του effective `PATH` του target
 
-Το Machine `PATH` που διαβάζεται από το registry είναι configuration data· ο loader χρησιμοποιεί το environment block του **target process**. Κάθε process διαθέτει ένα environment block, και ένα child συνήθως κληρονομεί ένα αντίγραφο του environment του parent του. Κατά συνέπεια, ένα long-running service μπορεί να διατηρεί μια παλαιότερη τιμή, ενώ ένα service που εκκινείται με custom environment μπορεί να διαφέρει από την τιμή που εμφανίζεται στο shell σας. Θεωρήστε ένα παρατηρημένο Procmon probe του ακριβούς directory από το target PID ως ground truth· αφού αλλάξετε το `PATH` σε lab, κάντε restart το σχετικό process tree ή reboot πριν καταλήξετε ότι το lookup δεν πραγματοποιείται.<sup>[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="confirm-the-targets-effective-path"></span>Επιβεβαιώστε το πραγματικό `PATH` του στόχου
 
-Το πρόβλημα σε αυτές τις περιπτώσεις είναι ότι αυτά τα processes πιθανότατα εκτελούνται ήδη. Για να εντοπίσετε DLLs που τα services προσπαθούν και αποτυγχάνουν να φορτώσουν, εκκινήστε το Procmon όσο το δυνατόν νωρίτερα (πριν ξεκινήσουν τα processes) και, στη συνέχεια:
+Το Machine `PATH` που διαβάζεται από το μητρώο είναι δεδομένα ρύθμισης· ο φορτωτής χρησιμοποιεί το μπλοκ περιβάλλοντος της **διεργασίας-στόχου**. Κάθε διεργασία έχει το δικό της μπλοκ περιβάλλοντος, και μια θυγατρική διεργασία συνήθως κληρονομεί ένα αντίγραφο του περιβάλλοντος της γονικής της διεργασίας. Κατά συνέπεια, μια υπηρεσία που εκτελείται για μεγάλο χρονικό διάστημα μπορεί να διατηρεί μια παλαιότερη τιμή, ενώ μια υπηρεσία που εκκινείται με προσαρμοσμένο περιβάλλον μπορεί να διαφέρει από την τιμή που εμφανίζεται στο κέλυφός σας. Θεωρήστε ως αξιόπιστη ένδειξη μια παρατηρημένη στο Procmon αναζήτηση του ακριβούς καταλόγου από το PID-στόχο· αφού αλλάξετε το `PATH` σε εργαστηριακό περιβάλλον, επανεκκινήστε το σχετικό δέντρο διεργασιών ή κάντε επανεκκίνηση του υπολογιστή πριν συμπεράνετε ότι δεν πραγματοποιείται η αναζήτηση.<sup>[[5]](#references)</sup>
+
+Το πρόβλημα σε αυτές τις περιπτώσεις είναι ότι αυτές οι διεργασίες πιθανότατα εκτελούνται ήδη. Για να εντοπίσετε DLL που οι υπηρεσίες προσπαθούν να φορτώσουν χωρίς επιτυχία, εκκινήστε το Procmon όσο το δυνατόν νωρίτερα (πριν ξεκινήσουν οι διεργασίες) και, στη συνέχεια:
 
 > [!WARNING]
-> Η προσθήκη ενός user-writable directory στο Machine `PATH` **δημιουργεί την ευάλωτη συνθήκη**. Κάντε το μόνο σε ένα isolated research VM για να αποκαλύψετε ποια privileged processes φτάνουν στο `PATH`· σε assessed host, παρακολουθήστε το υπάρχον writable entry χωρίς να αλλάξετε το system configuration.<sup>[[1]](#references)</sup>
+> Η προσθήκη ενός καταλόγου εγγράψιμου από τον χρήστη στο Machine `PATH` **δημιουργεί την ευάλωτη συνθήκη**. Κάντε το μόνο σε απομονωμένη εικονική μηχανή έρευνας, για να διαπιστώσετε ποιες διεργασίες με αυξημένα προνόμια φτάνουν στο `PATH`· σε έναν υπό αξιολόγηση υπολογιστή, παρακολουθήστε την υπάρχουσα εγγράψιμη καταχώριση χωρίς να αλλάξετε τη ρύθμιση του συστήματος.<sup>[[1]](#references)</sup>
 
-- **Δημιουργήστε** τον φάκελο `C:\privesc_hijacking` και προσθέστε το path `C:\privesc_hijacking` στη **System Path env variable**. Μπορείτε να το κάνετε **χειροκίνητα** ή με **PS**:
+- **Δημιουργήστε** τον φάκελο `C:\privesc_hijacking` και προσθέστε τη διαδρομή `C:\privesc_hijacking` στη **μεταβλητή περιβάλλοντος System Path**. Μπορείτε να το κάνετε **χειροκίνητα** ή με **PS**:
+
 ```bash
 # Set the folder path to create and check events for
 $folderPath = "C:\privesc_hijacking"
 
 # Create the folder if it does not exist
 if (!(Test-Path $folderPath -PathType Container)) {
-New-Item -ItemType Directory -Path $folderPath | Out-Null
+    New-Item -ItemType Directory -Path $folderPath | Out-Null
 }
 
 # Set the folder path in the System environment variable PATH
 $envPath = [Environment]::GetEnvironmentVariable("PATH", "Machine")
 if ($envPath -notlike "*$folderPath*") {
-$newPath = "$envPath;$folderPath"
-[Environment]::SetEnvironmentVariable("PATH", $newPath, "Machine")
+    $newPath = "$envPath;$folderPath"
+    [Environment]::SetEnvironmentVariable("PATH", $newPath, "Machine")
 }
 ```
-- Εκκινήστε το **`procmon`** και μεταβείτε στο **`Options`** --> **`Enable boot logging`** και πατήστε **`OK`** στο prompt.
-- Στη συνέχεια, κάντε **reboot**. Όταν γίνει επανεκκίνηση του υπολογιστή, το **`procmon`** θα ξεκινήσει να **καταγράφει** events άμεσα.
-- Μόλις **ξεκινήσουν τα Windows, εκτελέστε ξανά το `procmon`**. Θα σας ενημερώσει ότι εκτελούνταν ήδη και θα σας **ρωτήσει αν θέλετε να αποθηκεύσετε** τα events σε ένα αρχείο. Απαντήστε **yes** και **αποθηκεύστε τα events σε ένα αρχείο**.
-- **Αφού** δημιουργηθεί το **αρχείο**, κλείστε το ανοιχτό παράθυρο του **`procmon`** και ανοίξτε το **αρχείο events**.
-- Προσθέστε αυτά τα **filters** για να βρείτε όλα τα DLLs που ένα **process προσπάθησε να φορτώσει** από τον writable φάκελο του System Path:
+
+- Εκκινήστε το **`procmon`** και μεταβείτε στις **`Options`** --> **`Enable boot logging`** και πατήστε **`OK`** στο μήνυμα προτροπής.
+- Στη συνέχεια, **επανεκκινήστε** τον υπολογιστή. Όταν γίνει επανεκκίνηση, το **`procmon`** θα αρχίσει να **καταγράφει** συμβάντα το συντομότερο δυνατό.
+- Μόλις **ξεκινήσουν τα Windows** , **εκτελέστε ξανά το `procmon`**· θα σας ενημερώσει ότι εκτελείται ήδη και θα **σας ρωτήσει αν θέλετε να αποθηκεύσετε** τα συμβάντα σε ένα αρχείο. Απαντήστε **ναι** και **αποθηκεύστε τα συμβάντα σε ένα αρχείο**.
+- **Αφού** **δημιουργηθεί** το **αρχείο**, **κλείστε** το ανοιχτό παράθυρο του **`procmon`** και **ανοίξτε το αρχείο συμβάντων**.
+- Προσθέστε αυτά τα **φίλτρα** για να εντοπίσετε όλα τα DLL που **μια διεργασία προσπάθησε να φορτώσει** από τον εγγράψιμο φάκελο System Path:
 
 <figure><img src="../../../images/image (945).png" alt=""><figcaption></figcaption></figure>
 
 > [!TIP]
-> Το **boot logging απαιτείται μόνο για services που ξεκινούν πολύ νωρίς** ώστε να παρατηρηθούν διαφορετικά. Αν μπορείτε να **ενεργοποιήσετε το target service/program κατά απαίτηση** (για παράδειγμα, αλληλεπιδρώντας με το COM interface του, κάνοντας restart στο service ή εκκινώντας ξανά ένα scheduled task), συνήθως είναι ταχύτερο να διατηρήσετε ένα κανονικό Procmon capture με filters όπως **`Path contains .dll`**, **`Result is NAME NOT FOUND`** και **`Path begins with <writable_machine_path>`**.
+> **Η καταγραφή εκκίνησης απαιτείται μόνο για υπηρεσίες που ξεκινούν πολύ νωρίς** για να παρατηρηθούν με άλλον τρόπο. Αν μπορείτε να **ενεργοποιήσετε την υπηρεσία/το πρόγραμμα-στόχο κατά παραγγελία** (για παράδειγμα, αλληλεπιδρώντας με τη διεπαφή COM του, επανεκκινώντας την υπηρεσία ή εκκινώντας ξανά μια προγραμματισμένη εργασία), συνήθως είναι ταχύτερο να διατηρείτε μια κανονική καταγραφή Procmon με φίλτρα όπως **`Path contains .dll`**, **`Result is NAME NOT FOUND`** και **`Path begins with <writable_machine_path>`**.
 
-### DLLs που δεν εντοπίστηκαν
+### <span class="translation-source-anchor" id="missed-dlls"></span>DLL που δεν εντοπίστηκαν
 
-Εκτελώντας αυτό σε ένα δωρεάν **virtual (vmware) Windows 11 machine**, πήρα τα εξής αποτελέσματα:
+Όταν το εκτέλεσα σε μια δωρεάν **εικονική μηχανή Windows 11 (VMware)** , πήρα τα εξής αποτελέσματα:
 
 <figure><img src="../../../images/image (607).png" alt=""><figcaption></figcaption></figure>
 
-Σε αυτή την περίπτωση, αγνοήστε τα αποτελέσματα `.exe`. Τα missing-DLL probes προήλθαν από:
+Σε αυτή την περίπτωση, αγνοήστε τα αποτελέσματα `.exe`. Οι αναζητήσεις για DLL που δεν βρέθηκαν προήλθαν από:
 
-| Service                         | Dll                | CMD line                                                             |
+| Υπηρεσία                         | DLL                | Γραμμή εντολών CMD                                                             |
 | ------------------------------- | ------------------ | -------------------------------------------------------------------- |
-| Task Scheduler (Schedule)       | WptsExtensions.dll | `C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule`          |
-| Diagnostic Policy Service (DPS) | Unknown.DLL        | `C:\Windows\System32\svchost.exe -k LocalServiceNoNetwork -p -s DPS` |
+| Χρονοπρογραμματιστής εργασιών (Schedule)       | WptsExtensions.dll | `C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule`          |
+| Υπηρεσία πολιτικής διαγνωστικών (DPS) | Unknown.DLL        | `C:\Windows\System32\svchost.exe -k LocalServiceNoNetwork -p -s DPS` |
 | ???                             | SharedRes.dll      | `C:\Windows\system32\svchost.exe -k UnistackSvcGroup`                |
 
-Το παρακάτω παράδειγμα χρησιμοποιεί την τεχνική που περιγράφεται σε αυτό το άρθρο σχετικά με [**abusing `WptsExtensions.dll` for privilege escalation**](https://juggernaut-sec.com/dll-hijacking/#Windows_10_Phantom_DLL_Hijacking_-_WptsExtensionsdll).<sup>[[3]](#references)</sup>
+Το ακόλουθο παράδειγμα χρησιμοποιεί την τεχνική που περιγράφεται σε αυτό το άρθρο σχετικά με την [**κατάχρηση του `WptsExtensions.dll` για κλιμάκωση προνομίων**](https://juggernaut-sec.com/dll-hijacking/#Windows_10_Phantom_DLL_Hijacking_-_WptsExtensionsdll).<sup>[[3]](#references)</sup>
 
-### Άλλοι υποψήφιοι που αξίζει να εξεταστούν
+### <span class="translation-source-anchor" id="other-candidates-worth-triaging"></span>Άλλες υποψήφιες περιπτώσεις που αξίζει να διερευνηθούν
 
-Το `WptsExtensions.dll` είναι ένα καλό παράδειγμα, αλλά δεν είναι το μοναδικό επαναλαμβανόμενο **phantom DLL** που εμφανίζεται σε privileged services. Οι σύγχρονοι hunting rules και οι public hijack catalogs εξακολουθούν να παρακολουθούν ονόματα όπως:<sup>[[2]](#references)</sup>
+Το `WptsExtensions.dll` είναι ένα καλό παράδειγμα, αλλά δεν είναι το μοναδικό επαναλαμβανόμενο **ανύπαρκτο DLL** που εμφανίζεται σε υπηρεσίες με αυξημένα προνόμια. Οι σύγχρονοι κανόνες αναζήτησης και οι δημόσιοι κατάλογοι DLL hijacking εξακολουθούν να παρακολουθούν ονόματα όπως τα εξής:<sup>[[2]](#references)</sup>
 
-| Service / Scenario | Missing DLL | Notes |
+| Υπηρεσία / Σενάριο | DLL που λείπει | Σημειώσεις |
 | --- | --- | --- |
-| Task Scheduler (`Schedule`) | `WptsExtensions.dll` | Κλασικός υποψήφιος για **SYSTEM** σε client systems. Χρήσιμο όταν ο writable directory βρίσκεται στο **Machine PATH** και το service κάνει probe στο DLL κατά την εκκίνηση. |
-| NetMan on Windows Server | `wlanhlp.dll` / `wlanapi.dll` | Ενδιαφέρον σε **server editions**, επειδή το service εκτελείται ως **SYSTEM** και μπορεί να **ενεργοποιηθεί κατά απαίτηση από έναν normal user** σε ορισμένα builds, γεγονός που το καθιστά καλύτερο από περιπτώσεις που απαιτούν μόνο reboot. |
-| Connected Devices Platform Service (`CDPSvc`) | `cdpsgshims.dll` | Συνήθως επιστρέφει αρχικά **`NT AUTHORITY\LOCAL SERVICE`**. Αυτό συχνά εξακολουθεί να επαρκεί, επειδή το token διαθέτει **`SeImpersonatePrivilege`**, οπότε μπορείτε να το συνδυάσετε με [RoguePotato / PrintSpoofer](../roguepotato-and-printspoofer.md). |
+| Χρονοπρογραμματιστής εργασιών (`Schedule`) | `WptsExtensions.dll` | Κλασική υποψήφια περίπτωση **SYSTEM** σε συστήματα-πελάτες. Κατάλληλη όταν ο εγγράψιμος κατάλογος βρίσκεται στο **Machine PATH** και η υπηρεσία αναζητά το DLL κατά την εκκίνηση. |
+| NetMan σε Windows Server | `wlanhlp.dll` / `wlanapi.dll` | Ενδιαφέρον στις **εκδόσεις διακομιστή** , επειδή η υπηρεσία εκτελείται ως **SYSTEM** και σε ορισμένες εκδόσεις μπορεί να **ενεργοποιηθεί κατ’ απαίτηση από έναν απλό χρήστη** , κάτι που την καθιστά καλύτερη από τις περιπτώσεις όπου απαιτείται επανεκκίνηση. |
+| Υπηρεσία πλατφόρμας συνδεδεμένων συσκευών (`CDPSvc`) | `cdpsgshims.dll` | Συνήθως επιστρέφει αρχικά **`NT AUTHORITY\LOCAL SERVICE`** . Αυτό συχνά αρκεί, επειδή το διακριτικό έχει το **`SeImpersonatePrivilege`**, οπότε μπορείτε να το συνδυάσετε με τα [RoguePotato / PrintSpoofer](../roguepotato-and-printspoofer.md). |
 
-Αντιμετωπίστε αυτά τα ονόματα ως **triage hints**, όχι ως εγγυημένες επιτυχίες: εξαρτώνται από το **SKU/build** και η Microsoft μπορεί να αλλάξει τη συμπεριφορά μεταξύ releases. Το σημαντικό συμπέρασμα είναι να αναζητάτε **missing DLLs σε privileged services που διασχίζουν το Machine PATH**, ειδικά αν το service μπορεί να **ενεργοποιηθεί ξανά χωρίς reboot**.
+Αντιμετωπίστε αυτά τα ονόματα ως **ενδείξεις για αρχική διαλογή**, όχι ως εγγυημένες επιτυχίες: εξαρτώνται από την **έκδοση SKU και την έκδοση του build**, ενώ η Microsoft μπορεί να αλλάξει τη συμπεριφορά μεταξύ εκδόσεων. Το σημαντικό συμπέρασμα είναι να αναζητάτε **DLL που λείπουν σε προνομιούχες υπηρεσίες οι οποίες διατρέχουν τη διαδρομή Machine PATH**, ειδικά αν η υπηρεσία μπορεί να **ενεργοποιηθεί ξανά χωρίς επανεκκίνηση**.
 
-### Επικυρώστε έναν υποψήφιο πριν τον weaponize
+### <span class="translation-source-anchor" id="validate-a-candidate-before-weaponizing-it"></span>Επαληθεύστε έναν υποψήφιο πριν τον αξιοποιήσετε
 
-Ένα event `NAME NOT FOUND` από μόνο του δεν αρκεί. Πριν τοποθετήσετε ένα payload, επαληθεύστε ολόκληρη την αλυσίδα:<sup>[[1]](#references)[[4]](#references)</sup>
+Ένα συμβάν `NAME NOT FOUND` από μόνο του δεν αρκεί. Πριν τοποθετήσετε ένα payload, επαληθεύστε ολόκληρη την αλυσίδα:<sup>[[1]](#references)[[4]](#references)</sup>
 
-1. Το event ανήκει στο αναμενόμενο **PID, command line, service account και integrity level**, και το path που δεν βρέθηκε είναι ο ακριβής writable κατάλογος του Machine `PATH`.
-2. Για το ίδιο DLL basename, κανένας προηγούμενος directory δεν επιστρέφει `SUCCESS` και το module δεν ικανοποιείται από τη loaded-module list, τα KnownDLLs, το redirection ή ένα SxS manifest.
-3. Το probe επαναλαμβάνεται όταν ένας low-privileged user εκτελεί το intended trigger. Ένα boot-only lookup είναι αξιοποιήσιμο, αλλά λειτουργικά πολύ χειρότερο από ένα on-demand lookup.
-4. Η αρχιτεκτονική του payload ταιριάζει με το process. Αν η εφαρμογή κάνει αργότερα resolve exports, κάντε proxy το legitimate DLL ή κάντε export τα αναμενόμενα symbols. Δείτε [Creating and compiling DLLs](README.md#creating-and-compiling-dlls).
-5. Αρχικά χρησιμοποιήστε ένα harmless canary DLL που καταγράφει το PID, την ταυτότητα και το timestamp. Στο Procmon, απαιτήστε ένα επιτυχημένο **`Load Image`** από το planted path αντί να υποθέτετε ότι ένα προηγούμενο file probe προκάλεσε execution.
+1. Το συμβάν αντιστοιχεί στην αναμενόμενη **PID, γραμμή εντολών, λογαριασμό υπηρεσίας και επίπεδο ακεραιότητας**, ενώ η διαδρομή που λείπει είναι ο ακριβής εγγράψιμος κατάλογος Machine `PATH`.
+2. Για το ίδιο βασικό όνομα DLL, κανένας προηγούμενος κατάλογος δεν επιστρέφει `SUCCESS`, και η λειτουργική μονάδα δεν καλύπτεται από τη λίστα φορτωμένων λειτουργικών μονάδων, τα KnownDLLs, ανακατεύθυνση ή ένα μανιφέστο SxS.
+3. Η αναζήτηση επαναλαμβάνεται όταν ένας χρήστης με χαμηλά προνόμια ενεργοποιεί την προβλεπόμενη διαδικασία. Μια αναζήτηση που γίνεται μόνο κατά την εκκίνηση είναι αξιοποιήσιμη, αλλά επιχειρησιακά πολύ χειρότερη από μια αναζήτηση κατ’ απαίτηση.
+4. Η αρχιτεκτονική του payload ταιριάζει με τη διεργασία. Αν η εφαρμογή αναζητήσει αργότερα εξαγωγές, χρησιμοποιήστε ως διαμεσολαβητή την αυθεντική DLL ή εξαγάγετε τα αναμενόμενα σύμβολα· ανατρέξτε στο [Δημιουργία και μεταγλώττιση DLL](README.md#creating-and-compiling-dlls).
+5. Χρησιμοποιήστε πρώτα μια ακίνδυνη DLL-canary που καταγράφει το PID, την ταυτότητα και τη χρονική σήμανση. Στο Procmon, απαιτήστε επιτυχή **`Load Image`** από τη διαδρομή όπου τοποθετήθηκε, αντί να υποθέσετε ότι μια προηγούμενη διερεύνηση αρχείου προκάλεσε την εκτέλεση.
 
-### Exploitation
+### <span class="translation-source-anchor" id="exploitation"></span>Εκμετάλλευση
 
-Για να κάνετε **privilege escalation**, κάντε hijack το **`WptsExtensions.dll`**. Μόλις είναι γνωστά το **path** και το **name**, δημιουργήστε το malicious DLL.
+Για να **κλιμακώσετε τα προνόμια**, κάντε hijack του **`WptsExtensions.dll`**. Μόλις εντοπίσετε τη **διαδρομή** και το **όνομα** , δημιουργήστε την κακόβουλη DLL.
 
-Μπορείτε να [**try to use any of these examples**](README.md#creating-and-compiling-dlls). Θα μπορούσατε να εκτελέσετε payloads όπως: να αποκτήσετε rev shell, να προσθέσετε έναν user, να εκτελέσετε ένα beacon...
+Μπορείτε να [**δοκιμάσετε να χρησιμοποιήσετε οποιοδήποτε από αυτά τα παραδείγματα**](README.md#creating-and-compiling-dlls). Θα μπορούσατε να εκτελέσετε payload όπως: λήψη αντίστροφου κελύφους, προσθήκη χρήστη, εκτέλεση beacon...
 
 > [!WARNING]
-> Σημειώστε ότι **δεν εκτελούνται όλα τα services** ως **`NT AUTHORITY\SYSTEM`**. Ορισμένα εκτελούνται ως **`NT AUTHORITY\LOCAL SERVICE`**, το οποίο έχει **λιγότερα privileges**, επομένως η κατάχρηση ενός από αυτά τα services μπορεί να μη σας επιτρέψει να δημιουργήσετε νέο user.\
-> Ωστόσο, αυτό το account διαθέτει το user right **`SeImpersonatePrivilege`**, οπότε μπορείτε να χρησιμοποιήσετε το [**Potato suite to escalate privileges**](../roguepotato-and-printspoofer.md). Σε αυτή την περίπτωση, ένα reverse shell είναι καλύτερη επιλογή από την προσπάθεια δημιουργίας user.
+> Σημειώστε ότι **δεν εκτελούνται όλες οι υπηρεσίες** ως **`NT AUTHORITY\SYSTEM`**. Ορισμένες εκτελούνται ως **`NT AUTHORITY\LOCAL SERVICE`**, που έχει **λιγότερα προνόμια**, επομένως η κατάχρηση μιας τέτοιας υπηρεσίας ενδέχεται να μη σας επιτρέψει να δημιουργήσετε νέο χρήστη.\
+> Ωστόσο, αυτός ο λογαριασμός έχει το δικαίωμα χρήστη **`SeImpersonatePrivilege`** , οπότε μπορείτε να χρησιμοποιήσετε τη [**σουίτα Potato για κλιμάκωση προνομίων**](../roguepotato-and-printspoofer.md). Σε αυτήν την περίπτωση, ένα αντίστροφο κέλυφος είναι καλύτερη επιλογή από την προσπάθεια δημιουργίας χρήστη.
 
-Το service **Task Scheduler** συνήθως εκτελείται ως **`NT AUTHORITY\SYSTEM`**, αλλά επαληθεύστε το πραγματικό deployment και μην συμπεραίνετε την execution identity μόνο από το όνομα του service:<sup>[[3]](#references)</sup>
+Η υπηρεσία **Χρονοδιάγραμμα εργασιών** εκτελείται συνήθως ως **`NT AUTHORITY\SYSTEM`**, αλλά επαληθεύστε την πραγματική εγκατάσταση και μην συμπεραίνετε την ταυτότητα εκτέλεσης μόνο από το όνομα της υπηρεσίας:<sup>[[3]](#references)</sup>
+
 ```powershell
 Get-CimInstance Win32_Service -Filter "Name='Schedule'" | Select-Object Name, StartName, State, PathName
 ```
-Αφού **δημιουργήσετε το malicious Dll** (_στην περίπτωσή μου χρησιμοποίησα x64 rev shell και πήρα shell πίσω, αλλά το defender το τερμάτισε επειδή προερχόταν από το msfvenom_), αποθηκεύστε το στο writable System Path με το όνομα **WptsExtensions.dll** και κάντε **restart** στον υπολογιστή (ή κάντε restart στο service ή κάντε ό,τι απαιτείται για να εκτελεστεί ξανά το επηρεαζόμενο service/πρόγραμμα).
 
-Όταν γίνει restart στο service, το **DLL θα πρέπει να φορτωθεί και να εκτελεστεί** (μπορείτε να **επαναχρησιμοποιήσετε** το trick με το **Procmon** για να ελέγξετε αν η **library φορτώθηκε όπως αναμενόταν**).
+Αφού **δημιουργήσετε την κακόβουλη DLL** (_στη δική μου περίπτωση χρησιμοποίησα x64 αντίστροφο κέλυφος και απέκτησα πρόσβαση σε κέλυφος, αλλά το Defender το τερμάτισε επειδή προερχόταν από το msfvenom_), αποθηκεύστε την στον εγγράψιμο System Path με το όνομα **WptsExtensions.dll** και **επανεκκινήστε** τον υπολογιστή (ή επανεκκινήστε την υπηρεσία ή κάντε ό,τι χρειάζεται για να εκτελεστεί ξανά η επηρεαζόμενη υπηρεσία/πρόγραμμα).
+
+Όταν η υπηρεσία επανεκκινηθεί, η **DLL θα πρέπει να φορτωθεί και να εκτελεστεί** (μπορείτε να **επαναχρησιμοποιήσετε** το τέχνασμα του **Procmon** για να ελέγξετε αν η **βιβλιοθήκη φορτώθηκε όπως αναμενόταν**).
 
 > [!NOTE]
-> Σχεδιάστε το cleanup πριν από το triggering. Ένα service μπορεί να διατηρεί το DLL mapped και να κλειδώνει το αρχείο μέχρι να σταματήσει· για το `WptsExtensions.dll`, η διακοπή του Task Scheduler απαιτεί elevated rights. Αφού αποκτήσετε το επιθυμητό context, σταματήστε με ασφάλεια το target, αφαιρέστε το payload και επαναφέρετε οποιαδήποτε αλλαγή στο `PATH` που έγινε μόνο για το lab.<sup>[[1]](#references)</sup>
+> Σχεδιάστε τον καθαρισμό πριν από την ενεργοποίηση. Μια υπηρεσία μπορεί να διατηρεί τη DLL φορτωμένη και να κλειδώνει το αρχείο μέχρι να σταματήσει· για το `WptsExtensions.dll`, η διακοπή της υπηρεσίας Χρονοδιάγραμμα εργασιών απαιτεί αυξημένα δικαιώματα. Αφού αποκτήσετε το επιθυμητό περιβάλλον, σταματήστε με ασφάλεια τον στόχο, αφαιρέστε το ωφέλιμο φορτίο και επαναφέρετε τυχόν αλλαγές στο `PATH` που έγιναν μόνο για το εργαστήριο.<sup>[[1]](#references)</sup>
 
-### Remediation / detection
+### <span class="translation-source-anchor" id="remediation--detection"></span>Αποκατάσταση / ανίχνευση
 
-Αφαιρέστε τα weak write grants από κάθε κατάλογο του Machine `PATH` και αφαιρέστε τα stale entries. Οι developers θα πρέπει να φορτώνουν trusted libraries χρησιμοποιώντας full path ή να περιορίζουν το resolution με τα `SetDefaultDllDirectories` / `LoadLibraryEx` search flags. Οι defenders μπορούν να συσχετίζουν αλλαγές στο Machine `PATH` με privileged processes που φορτώνουν DLLs από non-system, user-writable directories.<sup>[[2]](#references)[[4]](#references)</sup>
+Αφαιρέστε τα ανεπαρκή δικαιώματα εγγραφής από κάθε κατάλογο του Machine `PATH` και καταργήστε τις παρωχημένες καταχωρίσεις. Οι προγραμματιστές θα πρέπει να φορτώνουν αξιόπιστες βιβλιοθήκες με πλήρη διαδρομή ή να περιορίζουν την αναζήτηση με τις σημαίες `SetDefaultDllDirectories` / `LoadLibraryEx`. Οι αμυνόμενοι μπορούν να συσχετίζουν αλλαγές στο Machine `PATH` με προνομιούχες διεργασίες που φορτώνουν DLL από καταλόγους εκτός συστήματος, στους οποίους μπορούν να γράφουν οι χρήστες.<sup>[[2]](#references)[[4]](#references)</sup>
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
-- [1] [Το Windows DLL Hijacking (ελπίζουμε) αποσαφηνισμένο](https://itm4n.github.io/windows-dll-hijacking-clarified/)
-- [2] [Ύποπτο DLL που φορτώθηκε για Persistence ή Privilege Escalation](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)
-- [3] [DLL Hijacking – Windows Privilege Escalation](https://juggernaut-sec.com/dll-hijacking/#Windows_10_Phantom_DLL_Hijacking_-_WptsExtensionsdll)
-- [4] [Σειρά αναζήτησης Dynamic-link library](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order)
+- [1] [Η παραβίαση DLL στα Windows (ελπίζουμε) αποσαφηνισμένη](https://itm4n.github.io/windows-dll-hijacking-clarified/)
+- [2] [Ύποπτη φόρτωση DLL για διατήρηση πρόσβασης ή κλιμάκωση προνομίων](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)
+- [3] [Παραβίαση DLL – Κλιμάκωση προνομίων στα Windows](https://juggernaut-sec.com/dll-hijacking/#Windows_10_Phantom_DLL_Hijacking_-_WptsExtensionsdll)
+- [4] [Σειρά αναζήτησης βιβλιοθηκών δυναμικής σύνδεσης](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order)
 - [5] [Μεταβλητές περιβάλλοντος](https://learn.microsoft.com/en-us/windows/win32/procthread/environment-variables)
 {{#include ../../../banners/hacktricks-training.md}}

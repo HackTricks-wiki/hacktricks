@@ -1,58 +1,60 @@
-# Παρακάμψεις Admin Protection μέσω UIAccess
+# <span class="translation-source-anchor" id="admin-protection-bypasses-via-uiaccess"></span>Παρακάμψεις της προστασίας διαχειριστή μέσω UIAccess
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Επισκόπηση
-- Το Windows AppInfo εκθέτει την εσωτερική διαδρομή `RAiLaunchAdminProcess`, η οποία χρησιμοποιείται για την εκκίνηση εφαρμογών UIAccess για λόγους προσβασιμότητας. Το UIAccess επιτρέπει επιλεγμένη αλληλεπίδραση μεταξύ ορίων User Interface Privilege Isolation (UIPI). Δεν αποτελεί γενική παράκαμψη κάθε ορίου ασφάλειας διεργασιών.<sup>[[1]](#references)[[3]](#references)</sup>
-- Η άμεση ενεργοποίηση του UIAccess απαιτεί `NtSetInformationToken(TokenUIAccess)` με **SeTcbPrivilege**, επομένως οι callers με χαμηλά δικαιώματα βασίζονται στην υπηρεσία. Η υπηρεσία πραγματοποιεί τρεις ελέγχους στο binary-στόχο πριν ορίσει το UIAccess:
-- Το ενσωματωμένο manifest περιέχει `uiAccess="true"`.
-- Είναι υπογεγραμμένο από οποιοδήποτε certificate που είναι έμπιστο από το Local Machine root store (χωρίς απαίτηση EKU/Microsoft).
-- Βρίσκεται σε διαδρομή μόνο για administrators στο system drive (π.χ. `C:\Windows`, `C:\Windows\System32`, `C:\Program Files`), εξαιρουμένων συγκεκριμένων writable subpaths.
-- Το `RAiLaunchAdminProcess` δεν εμφανίζει consent prompt για εκκινήσεις UIAccess (διαφορετικά τα εργαλεία προσβασιμότητας δεν θα μπορούσαν να χειριστούν το prompt).<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="overview"></span>Επισκόπηση
+- Το AppInfo των Windows εκθέτει την εσωτερική διαδρομή `RAiLaunchAdminProcess`, η οποία χρησιμοποιείται για την εκκίνηση εφαρμογών UIAccess για λόγους προσβασιμότητας. Το UIAccess επιτρέπει επιλεγμένες αλληλεπιδράσεις πέρα από τα όρια του User Interface Privilege Isolation (UIPI)· δεν αποτελεί γενική παράκαμψη κάθε ορίου ασφάλειας διεργασιών.<sup>[[1]](#references)[[3]](#references)</sup>
+- Η απευθείας ενεργοποίηση του UIAccess απαιτεί `NtSetInformationToken(TokenUIAccess)` με **SeTcbPrivilege**, επομένως οι καλούντες με χαμηλά προνόμια βασίζονται στην υπηρεσία. Πριν ορίσει το UIAccess, η υπηρεσία εκτελεί τρεις ελέγχους στο δυαδικό αρχείο-στόχο:
+  - Το ενσωματωμένο μανιφέστο περιέχει `uiAccess="true"`.
+  - Είναι υπογεγραμμένο με οποιοδήποτε πιστοποιητικό εμπιστεύεται ο χώρος αποθήκευσης ριζικών πιστοποιητικών του τοπικού υπολογιστή (χωρίς απαίτηση EKU/Microsoft).
+  - Βρίσκεται σε διαδρομή της μονάδας συστήματος στην οποία έχουν πρόσβαση μόνο διαχειριστές (π.χ. `C:\Windows`, `C:\Windows\System32`, `C:\Program Files`, εξαιρουμένων συγκεκριμένων υποδιαδρομών με δυνατότητα εγγραφής).
+- Η `RAiLaunchAdminProcess` δεν εμφανίζει προτροπή συγκατάθεσης για εκκινήσεις UIAccess (διαφορετικά τα εργαλεία προσβασιμότητας δεν θα μπορούσαν να χειριστούν την προτροπή).<sup>[[1]](#references)</sup>
 
-## Διαμόρφωση token και επίπεδα ακεραιότητας
-- Αν οι έλεγχοι επιτύχουν, το AppInfo **αντιγράφει το token του caller**, ενεργοποιεί το UIAccess και αυξάνει το Integrity Level (IL):
-- Limited admin user (ο user ανήκει στους Administrators αλλά εκτελείται με filtered token) ➜ **High IL**.
-- Non-admin user ➜ το IL αυξάνεται κατά **+16 levels** έως το όριο **High** (το System IL δεν εκχωρείται ποτέ).
-- Αν το token του caller διαθέτει ήδη UIAccess, το IL παραμένει αμετάβλητο.
-- Κόλπο “Ratchet”: μια διεργασία UIAccess μπορεί να απενεργοποιήσει το UIAccess στον εαυτό της, να επανεκκινηθεί μέσω του `RAiLaunchAdminProcess` και να κερδίσει άλλη μία αύξηση IL κατά +16 levels. Η μετάβαση Medium➜High απαιτεί 255 relaunches (θορυβώδες, αλλά λειτουργεί).<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="token-shaping-and-integrity-levels"></span>Διαμόρφωση διακριτικού και επίπεδα ακεραιότητας
+- Αν οι έλεγχοι επιτύχουν, το AppInfo **αντιγράφει το διακριτικό του καλούντος**, ενεργοποιεί το UIAccess και αυξάνει το επίπεδο ακεραιότητας (IL):
+  - Περιορισμένος χρήστης-διαχειριστής (ο χρήστης ανήκει στην ομάδα Administrators, αλλά εκτελείται με φιλτραρισμένα δικαιώματα) ➜ **Υψηλό IL**.
+  - Χρήστης που δεν είναι διαχειριστής ➜ αύξηση του IL κατά **+16 επίπεδα** , έως το ανώτατο όριο **Υψηλό** (δεν εκχωρείται ποτέ System IL).
+  - Αν το διακριτικό του καλούντος έχει ήδη UIAccess, το IL παραμένει αμετάβλητο.
+- Τέχνασμα «καστάνιας»: μια διεργασία UIAccess μπορεί να απενεργοποιήσει το UIAccess στον εαυτό της, να επανεκκινηθεί μέσω της `RAiLaunchAdminProcess` και να κερδίσει άλλη μία αύξηση IL κατά +16. Η μετάβαση από Medium σε High απαιτεί 255 επανεκκινήσεις (είναι εμφανές, αλλά λειτουργεί).<sup>[[1]](#references)</sup>
 
-## Γιατί το UIAccess επιτρέπει διαφυγή από το Admin Protection
-- Το UIAccess επιτρέπει σε μια διεργασία με χαμηλότερο IL να στέλνει window messages σε windows με υψηλότερο IL (παρακάμπτοντας τα UIPI filters). Σε **ίδιο IL**, κλασικά UI primitives όπως το `SetWindowsHookEx` **επιτρέπουν code injection/DLL loading** σε οποιαδήποτε διεργασία κατέχει ένα window (συμπεριλαμβανομένων των **message-only windows** που χρησιμοποιούνται από το COM).
-- Το Admin Protection εκκινεί τη διεργασία UIAccess με την ταυτότητα του **limited user**, αλλά σε **High IL**, αθόρυβα. Μόλις εκτελεστεί arbitrary code μέσα σε αυτή τη διεργασία UIAccess με High IL, ο attacker μπορεί να κάνει inject σε άλλες διεργασίες με High IL στο desktop (ακόμη και αν ανήκουν σε διαφορετικούς users), καταστρέφοντας τον προβλεπόμενο διαχωρισμό.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="why-uiaccess-enables-an-admin-protection-escape"></span>Γιατί το UIAccess επιτρέπει διαφυγή από την προστασία διαχειριστή
+- Το UIAccess επιτρέπει σε διεργασία με χαμηλότερο IL να στέλνει μηνύματα παραθύρων σε παράθυρα με υψηλότερο IL (παρακάμπτοντας τα φίλτρα UIPI). Σε **ίσο IL**, κλασικοί μηχανισμοί διεπαφής, όπως το `SetWindowsHookEx`, **επιτρέπουν πράγματι την εισαγωγή κώδικα/τη φόρτωση DLL** σε οποιαδήποτε διεργασία έχει ένα παράθυρο (συμπεριλαμβανομένων των **παραθύρων μόνο μηνυμάτων** που χρησιμοποιούνται από το COM). 
+- Η προστασία διαχειριστή εκκινεί τη διεργασία UIAccess με την **ταυτότητα του περιορισμένου χρήστη** , αλλά με **Υψηλό IL**, χωρίς ειδοποίηση. Μόλις εκτελεστεί αυθαίρετος κώδικας μέσα σε αυτήν τη διεργασία UIAccess με Υψηλό IL, ο εισβολέας μπορεί να εισαγάγει κώδικα σε άλλες διεργασίες με Υψηλό IL στην επιφάνεια εργασίας (ακόμη κι αν ανήκουν σε διαφορετικούς χρήστες), καταργώντας τον προβλεπόμενο διαχωρισμό.<sup>[[1]](#references)</sup>
 
-## Primitive handle από HWND προς διεργασία (`GetProcessHandleFromHwnd` / `NtUserGetWindowProcessHandle`)
-- Στα Windows 10 1803+ το API μεταφέρθηκε στο Win32k (`NtUserGetWindowProcessHandle`) και μπορεί να ανοίξει process handle χρησιμοποιώντας ένα `DesiredAccess` που παρέχεται από τον caller. Η kernel path χρησιμοποιεί `ObOpenObjectByPointer(..., KernelMode, ...)`, παρακάμπτοντας τους κανονικούς user-mode access checks.<sup>[[2]](#references)</sup>
-- Προϋποθέσεις στην πράξη: το target window πρέπει να βρίσκεται στο ίδιο desktop και οι UIPI checks πρέπει να επιτύχουν. Ιστορικά, ένας caller με UIAccess μπορούσε να παρακάμψει την αποτυχία UIPI και να λάβει kernel-mode handle (διορθώθηκε ως CVE-2023-41772).
-- Ιστορικός αντίκτυπος: ένα window handle μετατρεπόταν σε **capability** για process access, όπως `PROCESS_DUP_HANDLE`, `PROCESS_VM_READ`, `PROCESS_VM_WRITE` ή `PROCESS_VM_OPERATION`, το οποίο ο caller δεν θα μπορούσε κανονικά να αποκτήσει. Πριν από τα documented fixes, αυτό μπορούσε να παρακάμψει sandbox και protected-process boundaries όταν ένα target εξέθετε window, συμπεριλαμβανομένου ενός message-only window.<sup>[[2]](#references)</sup>
-- Πρακτική ροή abuse: enumerate ή locate HWNDs (π.χ. `EnumWindows`/`FindWindowEx`), επίλυση του owning PID (`GetWindowThreadProcessId`), κλήση του `GetProcessHandleFromHwnd` και στη συνέχεια χρήση του returned handle για memory read/write ή code-hijack primitives.
-- Συμπεριφορά μετά το fix: το UIAccess δεν παρέχει πλέον kernel-mode opens σε περίπτωση αποτυχίας UIPI και τα επιτρεπόμενα access rights περιορίζονται στο legacy hook set. Τα Windows 11 24H2 προσθέτουν process-protection checks και safer paths που ελέγχονται μέσω feature flags. Η καθολική απενεργοποίηση του UIPI (`EnforceUIPI=0`) αποδυναμώνει αυτές τις προστασίες.<sup>[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="hwnd-to-process-handle-primitive-getprocesshandlefromhwnd--ntusergetwindowprocesshandle"></span>Μηχανισμός λήψης handle διεργασίας από HWND (`GetProcessHandleFromHwnd` / `NtUserGetWindowProcessHandle`)
+- Στα Windows 10 1803 και νεότερα, το API μεταφέρθηκε στο Win32k (`NtUserGetWindowProcessHandle`) και μπορεί να ανοίξει ένα handle διεργασίας χρησιμοποιώντας μια τιμή `DesiredAccess` που παρέχεται από τον καλούντα. Η διαδρομή του πυρήνα χρησιμοποιεί το `ObOpenObjectByPointer(..., KernelMode, ...)`, παρακάμπτοντας τους συνήθεις ελέγχους πρόσβασης σε λειτουργία χρήστη.<sup>[[2]](#references)</sup>
+- Προϋποθέσεις στην πράξη: το παράθυρο-στόχος πρέπει να βρίσκεται στην ίδια επιφάνεια εργασίας και οι έλεγχοι UIPI πρέπει να επιτύχουν. Ιστορικά, ένας καλών με UIAccess μπορούσε να παρακάμψει την αποτυχία του UIPI και να αποκτήσει παρ’ όλα αυτά handle σε λειτουργία πυρήνα (διορθώθηκε με το CVE-2023-41772).
+- Ιστορικός αντίκτυπος: ένα handle παραθύρου γινόταν **δυνατότητα** πρόσβασης στη διεργασία, όπως τα δικαιώματα `PROCESS_DUP_HANDLE`, `PROCESS_VM_READ`, `PROCESS_VM_WRITE` ή `PROCESS_VM_OPERATION`, τα οποία ο καλών κανονικά δεν μπορούσε να αποκτήσει. Πριν από τις τεκμηριωμένες διορθώσεις, αυτό μπορούσε να παρακάμψει τα όρια sandbox και προστατευμένων διεργασιών, όταν ο στόχος εξέθετε ένα παράθυρο, συμπεριλαμβανομένου ενός παραθύρου μόνο μηνυμάτων.<sup>[[2]](#references)</sup>
+- Πρακτική ροή κατάχρησης: απαριθμήστε ή εντοπίστε HWND (π.χ. `EnumWindows`/`FindWindowEx`), προσδιορίστε το PID της διεργασίας στην οποία ανήκουν (`GetWindowThreadProcessId`), καλέστε το `GetProcessHandleFromHwnd` και, στη συνέχεια, χρησιμοποιήστε τη λαβή που επιστρέφεται για ανάγνωση/εγγραφή μνήμης ή για τεχνικές παραβίασης ροής εκτέλεσης κώδικα.
+- Συμπεριφορά μετά την επιδιόρθωση: το UIAccess δεν παρέχει πλέον ανοίγματα σε λειτουργία πυρήνα όταν αποτυγχάνει το UIPI, ενώ τα επιτρεπόμενα δικαιώματα πρόσβασης περιορίζονται στο σύνολο παλαιού τύπου για hooks· τα Windows 11 24H2 προσθέτουν ελέγχους προστασίας διεργασιών και ασφαλέστερες διαδρομές που ενεργοποιούνται με σημαίες δυνατοτήτων. Η καθολική απενεργοποίηση του UIPI (`EnforceUIPI=0`) αποδυναμώνει αυτές τις προστασίες.<sup>[[2]](#references)</sup>
 
-## Αδυναμίες επικύρωσης secure-directory (AppInfo `AiCheckSecureApplicationDirectory`)
-Το AppInfo επιλύει το παρεχόμενο path μέσω του `GetFinalPathNameByHandle` και στη συνέχεια εφαρμόζει **string allow/deny checks** σε hardcoded roots/exclusions. Πολλαπλές κατηγορίες bypass προκύπτουν από αυτή την απλοϊκή επικύρωση:
-- **Named streams σε directories**: Writable directories που εξαιρούνται (π.χ. `C:\Windows\tracing`) μπορούν να παρακαμφθούν με named stream στο ίδιο το directory, π.χ. `C:\Windows\tracing:file.exe`. Τα string checks βλέπουν `C:\Windows\` και δεν εντοπίζουν το excluded subpath.
-- **Writable file/directory μέσα σε allowed root**: Το `CreateProcessAsUser` **δεν απαιτεί επέκταση `.exe`**. Η αντικατάσταση οποιουδήποτε writable file κάτω από allowed root με executable payload λειτουργεί, ή η αντιγραφή ενός signed EXE με `uiAccess="true"` σε οποιοδήποτε writable subdirectory (π.χ. update leftovers όπως το `Tasks_Migrated`, όταν υπάρχει) επιτρέπει να περάσει το secure-path check.
-- **MSIX στο `C:\Program Files\WindowsApps` (διορθώθηκε)**: Non-admins μπορούσαν να εγκαταστήσουν signed MSIX packages που τοποθετούνταν στο `WindowsApps`, το οποίο δεν εξαιρούνταν. Η συσκευασία ενός UIAccess binary μέσα στο MSIX και η εκκίνησή του μέσω `RAiLaunchAdminProcess` παρείχε μια **promptless High-IL UIAccess process**. Η Microsoft μετρίασε το πρόβλημα εξαιρώντας αυτό το path. Η ίδια η restricted MSIX capability `uiAccess` απαιτεί ήδη admin install.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="secure-directory-validation-weaknesses-appinfo-aichecksecureapplicationdirectory"></span>Αδυναμίες επικύρωσης ασφαλών καταλόγων (AppInfo `AiCheckSecureApplicationDirectory`)
+Το AppInfo επιλύει τη δοσμένη διαδρομή μέσω του `GetFinalPathNameByHandle` και στη συνέχεια εφαρμόζει **ελέγχους συμβολοσειρών αποδοχής/απόρριψης** σε σχέση με κωδικοποιημένες σταθερά ρίζες/εξαιρέσεις. Αρκετές κατηγορίες παράκαμψης οφείλονται σε αυτή την απλοϊκή επικύρωση:
+- **Ονομασμένες ροές καταλόγων**: Οι εξαιρούμενοι εγγράψιμοι κατάλογοι (π.χ. `C:\Windows\tracing`) μπορούν να παρακαμφθούν με μια ονομασμένη ροή στον ίδιο τον κατάλογο, π.χ. `C:\Windows\tracing:file.exe`. Οι έλεγχοι συμβολοσειρών βλέπουν το `C:\Windows\` και δεν εντοπίζουν την εξαιρούμενη υποδιαδρομή.
+- **Εγγράψιμο αρχείο/κατάλογος μέσα σε αποδεκτή ρίζα**: Το `CreateProcessAsUser` **δεν απαιτεί επέκταση `.exe`**. Η αντικατάσταση οποιουδήποτε εγγράψιμου αρχείου κάτω από αποδεκτή ρίζα με εκτελέσιμο ωφέλιμο φορτίο λειτουργεί· επίσης, η αντιγραφή ενός υπογεγραμμένου EXE με `uiAccess="true"` σε οποιονδήποτε εγγράψιμο υποκατάλογο (π.χ. κατάλοιπα ενημερώσεων όπως το `Tasks_Migrated`, όταν υπάρχει) του επιτρέπει να περάσει τον έλεγχο ασφαλούς διαδρομής.
+- **MSIX στο `C:\Program Files\WindowsApps` (διορθώθηκε)**: Οι μη διαχειριστές μπορούσαν να εγκαταστήσουν υπογεγραμμένα πακέτα MSIX που τοποθετούνταν στο `WindowsApps`, το οποίο δεν εξαιρούνταν. Η συσκευασία ενός δυαδικού αρχείου UIAccess μέσα στο MSIX και, στη συνέχεια, η εκκίνησή του μέσω του `RAiLaunchAdminProcess` παρείχε μια **διεργασία UIAccess υψηλού IL χωρίς προτροπή**. Η Microsoft μετρίασε το πρόβλημα εξαιρώντας αυτή τη διαδρομή· η ίδια η περιορισμένη δυνατότητα MSIX `uiAccess` απαιτεί ήδη εγκατάσταση από διαχειριστή.<sup>[[1]](#references)</sup>
 
-## Attack workflow (High IL χωρίς prompt)
-1. Απόκτησε/κατασκεύασε ένα **signed UIAccess binary** (manifest `uiAccess="true"`). Για μια ρεαλιστική αξιολόγηση, δοκίμασε με trust material και paths που έχουν εγκριθεί ρητά για το lab. Μην προσθέσεις certificate του attacker στο Local Machine root store ενός production machine.
-2. Τοποθέτησέ το εκεί όπου το allowlist του AppInfo το αποδέχεται (ή κάνε abuse σε edge case επικύρωσης path/writable artifact όπως παραπάνω).
-3. Κάλεσε το `RAiLaunchAdminProcess` για να το κάνεις spawn **σιωπηλά**, με UIAccess + elevated IL.
-4. Από αυτό το foothold με High IL, στόχευσε άλλη διεργασία με High IL στο desktop χρησιμοποιώντας **window hooks/DLL injection** ή άλλα same-IL primitives, ώστε να γίνει πλήρες compromise του admin context.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="attack-workflow-high-il-without-a-prompt"></span>Ροή επίθεσης (υψηλό IL χωρίς προτροπή)
+1. Αποκτήστε/δημιουργήστε ένα **υπογεγραμμένο δυαδικό αρχείο UIAccess** (manifest `uiAccess="true"`). Για ρεαλιστική αξιολόγηση, κάντε δοκιμές με υλικό εμπιστοσύνης και διαδρομές που έχουν εγκριθεί ρητά για το εργαστήριο· μην προσθέτετε πιστοποιητικό επιτιθέμενου στον χώρο αποθήκευσης ριζικών πιστοποιητικών Local Machine ενός μηχανήματος παραγωγής.
+2. Τοποθετήστε το σε θέση που γίνεται αποδεκτή από τη λίστα επιτρεπόμενων του AppInfo (ή εκμεταλλευτείτε κάποιο οριακό σημείο της επικύρωσης διαδρομής/εγγράψιμο τεχνούργημα όπως παραπάνω).
+3. Καλέστε το `RAiLaunchAdminProcess` για να το εκκινήσετε **σιωπηρά** με UIAccess και ανυψωμένο IL.
+4. Από αυτό το προγεφύρωμα υψηλού IL, στοχεύστε μια άλλη διεργασία υψηλού IL στην επιφάνεια εργασίας με **hooks παραθύρων/έγχυση DLL** ή άλλες τεχνικές ίδιου IL, ώστε να παραβιάσετε πλήρως το περιβάλλον διαχειριστή.<sup>[[1]](#references)</sup>
 
-## Enumerating candidate writable paths
-Εκτέλεσε το PowerShell helper για να εντοπίσεις writable/overwritable objects μέσα σε nominally secure roots από την οπτική γωνία ενός επιλεγμένου token:<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="enumerating-candidate-writable-paths"></span>Απαρίθμηση πιθανών εγγράψιμων διαδρομών
+Εκτελέστε το βοηθητικό σενάριο PowerShell για να εντοπίσετε εγγράψιμα αντικείμενα ή αντικείμενα που μπορούν να αντικατασταθούν μέσα σε φαινομενικά ασφαλείς ρίζες, από την οπτική γωνία ενός επιλεγμένου διακριτικού:<sup>[[1]](#references)</sup>
+
 ```powershell
 $paths = "C:\\Windows","C:\\Program Files","C:\\Program Files (x86)"
 Get-AccessibleFile -Win32Path $paths -Access Execute,WriteData `
--DirectoryAccess AddFile -Recurse -ProcessId <PID>
+  -DirectoryAccess AddFile -Recurse -ProcessId <PID>
 ```
-- Εκτέλεση ως Administrator για ευρύτερη ορατότητα· ορίστε το `-ProcessId` σε μια low-priv διεργασία, ώστε να αναπαραχθεί η πρόσβαση του token της.
-- Χειροκίνητο φιλτράρισμα για την εξαίρεση γνωστών μη επιτρεπόμενων υποκαταλόγων πριν από τη χρήση των candidates με το `RAiLaunchAdminProcess`.
 
-## Σχετικά
+- Εκτελέστε το ως διαχειριστής για ευρύτερη ορατότητα· ορίστε το `-ProcessId` σε μια διεργασία χαμηλών δικαιωμάτων, ώστε να αναπαραστήσετε την πρόσβαση του διακριτικού της.
+- Φιλτράρετε χειροκίνητα για να εξαιρέσετε γνωστούς απαγορευμένους υποκαταλόγους προτού χρησιμοποιήσετε υποψήφιες διαδρομές με το `RAiLaunchAdminProcess`.
 
-Secure Desktop accessibility registry propagation LPE (RegPwn):
+## <span class="translation-source-anchor" id="related"></span>Σχετικά
+
+LPE μέσω διάδοσης του μητρώου προσβασιμότητας της ασφαλούς επιφάνειας εργασίας (RegPwn):
 
 {{#ref}}
 secure-desktop-accessibility-registry-propagation-regpwn.md
@@ -60,7 +62,7 @@ secure-desktop-accessibility-registry-propagation-regpwn.md
 
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
-- [1] [Παράκαμψη του Administrator Protection μέσω κατάχρησης του UI Access](https://projectzero.google/2026/02/windows-administrator-protection.html)
+- [1] [Παράκαμψη της προστασίας διαχειριστή μέσω κατάχρησης του UI Access](https://projectzero.google/2026/02/windows-administrator-protection.html)
 - [2] [Σε βάθος ανάλυση του GetProcessHandleFromHwnd (GPHFH)](https://projectzero.google/2026/02/gphfh-deep-dive.html)
 - [3] [Microsoft Learn — εφαρμογές UIAccess](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works#uiaccess-applications)
 

@@ -1,63 +1,68 @@
-# Εκμετάλλευση Kernel Race Condition μέσω Slow Paths του Object Manager
+# <span class="translation-source-anchor" id="kernel-race-condition-exploitation-via-object-manager-slow-paths"></span>Εκμετάλλευση συνθηκών ανταγωνισμού στον πυρήνα μέσω αργών διαδρομών του Object Manager
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Γιατί έχει σημασία η διεύρυνση του race window
+## <span class="translation-source-anchor" id="why-stretching-the-race-window-matters"></span>Γιατί έχει σημασία η διεύρυνση του παραθύρου ανταγωνισμού
 
-Πολλά Windows kernel LPEs ακολουθούν το κλασικό μοτίβο `check_state(); NtOpenX("name"); privileged_action();`. Σε σύγχρονο hardware, ένα cold `NtOpenEvent`/`NtOpenSection` επιλύει ένα σύντομο όνομα σε ~2 µs, αφήνοντας σχεδόν μηδενικό χρόνο για την αλλαγή της ελεγμένης κατάστασης πριν εκτελεστεί η secure action. Αναγκάζοντας σκόπιμα το Object Manager Namespace (OMNS) lookup στο βήμα 2 να διαρκεί δεκάδες μικροδευτερόλεπτα, ο attacker αποκτά αρκετό χρόνο ώστε να κερδίζει με συνέπεια races που διαφορετικά θα ήταν flaky, χωρίς να χρειάζεται χιλιάδες προσπάθειες.<sup>[[1]](#references)</sup>
+Πολλά LPE στον πυρήνα των Windows ακολουθούν το κλασικό μοτίβο `check_state(); NtOpenX("name"); privileged_action();`. Σε σύγχρονο υλικό, μια ψυχρή `NtOpenEvent`/`NtOpenSection` επιλύει ένα σύντομο όνομα σε ~2 µs, αφήνοντας σχεδόν καθόλου χρόνο για να αλλάξει η ελεγμένη κατάσταση πριν εκτελεστεί η ασφαλής ενέργεια. Εξαναγκάζοντας σκόπιμα την αναζήτηση στον χώρο ονομάτων του Object Manager (OMNS) στο βήμα 2 να διαρκέσει δεκάδες μικροδευτερόλεπτα, ο εισβολέας κερδίζει αρκετό χρόνο ώστε να επικρατεί σταθερά σε κατά τα άλλα απρόβλεπτες συνθήκες ανταγωνισμού, χωρίς να χρειάζεται χιλιάδες προσπάθειες.<sup>[[1]](#references)</sup>
 
-## Τα εσωτερικά του Object Manager lookup με λίγα λόγια
+## <span class="translation-source-anchor" id="object-manager-lookup-internals-in-a-nutshell"></span>Τα εσωτερικά της αναζήτησης του Object Manager με λίγα λόγια
 
-* **Δομή OMNS** – Ονόματα όπως `\BaseNamedObjects\Foo` επιλύονται directory-by-directory. Κάθε component προκαλεί στον kernel την εύρεση/άνοιγμα ενός *Object Directory* και τη σύγκριση Unicode strings. Symbolic links (π.χ. drive letters) μπορεί να ακολουθηθούν κατά τη διαδρομή.
-* **Όριο UNICODE_STRING** – Τα OM paths μεταφέρονται μέσα σε ένα `UNICODE_STRING`, του οποίου το `Length` είναι τιμή 16 bit. Το απόλυτο όριο είναι 65 535 bytes (32 767 UTF-16 codepoints). Με prefixes όπως το `\BaseNamedObjects\`, ο attacker εξακολουθεί να ελέγχει περίπου 32 000 χαρακτήρες.
-* **Προαπαιτούμενα attacker** – Οποιοσδήποτε user μπορεί να δημιουργεί objects κάτω από writable directories, όπως το `\BaseNamedObjects`. Όταν ο ευάλωτος κώδικας χρησιμοποιεί ένα όνομα μέσα σε αυτό ή ακολουθεί ένα symbolic link που καταλήγει εκεί, ο attacker ελέγχει την απόδοση του lookup χωρίς special privileges.<sup>[[1]](#references)</sup>
+* **Δομή OMNS** – Ονόματα όπως `\BaseNamedObjects\Foo` επιλύονται κατάλογο προς κατάλογο. Για κάθε στοιχείο, ο πυρήνας εντοπίζει/ανοίγει έναν *κατάλογο αντικειμένων* και συγκρίνει συμβολοσειρές Unicode. Στην πορεία μπορεί να ακολουθηθούν συμβολικοί σύνδεσμοι (π.χ. γράμματα μονάδων δίσκου).
+* **Όριο UNICODE_STRING** – Οι διαδρομές OM αποθηκεύονται σε ένα `UNICODE_STRING`, του οποίου το `Length` είναι τιμή 16 bit. Το απόλυτο όριο είναι 65 535 byte (32 767 σημεία κώδικα UTF-16). Με προθέματα όπως το `\BaseNamedObjects\`, ο εισβολέας εξακολουθεί να ελέγχει ≈32 000 χαρακτήρες.
+* **Προϋποθέσεις εισβολέα** – Οποιοσδήποτε χρήστης μπορεί να δημιουργεί αντικείμενα μέσα σε εγγράψιμους καταλόγους, όπως το `\BaseNamedObjects`. Όταν ο ευάλωτος κώδικας χρησιμοποιεί ένα όνομα στο εσωτερικό τους ή ακολουθεί έναν συμβολικό σύνδεσμο που καταλήγει εκεί, ο εισβολέας ελέγχει την απόδοση της αναζήτησης χωρίς ειδικά δικαιώματα.<sup>[[1]](#references)</sup>
 
-## Slowdown primitive #1 – Ένα single maximal component
+## <span class="translation-source-anchor" id="slowdown-primitive-1--single-maximal-component"></span>Πρωτόγονος μηχανισμός επιβράδυνσης #1 – Ένα μέγιστου μήκους στοιχείο
 
-Το κόστος επίλυσης ενός component είναι περίπου γραμμικό ως προς το μήκος του, επειδή ο kernel πρέπει να εκτελέσει Unicode comparison με κάθε entry στο parent directory. Η δημιουργία ενός event με όνομα μήκους 32 kB αυξάνει άμεσα το latency του `NtOpenEvent` από ~2 µs σε ~35 µs στα Windows 11 24H2 (Snapdragon X Elite testbed).
+Το κόστος επίλυσης ενός στοιχείου είναι περίπου ανάλογο του μήκους του, επειδή ο πυρήνας πρέπει να συγκρίνει Unicode με κάθε καταχώριση στον γονικό κατάλογο. Η δημιουργία ενός συμβάντος με όνομα μήκους 32 kB αυξάνει αμέσως τον χρόνο καθυστέρησης της `NtOpenEvent` από ~2 µs σε ~35 µs στα Windows 11 24H2 (περιβάλλον δοκιμής Snapdragon X Elite).
+
 ```cpp
 std::wstring path;
 while (path.size() <= 32000) {
-auto result = RunTest(L"\\BaseNamedObjects\\A" + path, 1000);
-printf("%zu,%f\n", path.size(), result);
-path += std::wstring(500, 'A');
+    auto result = RunTest(L"\\BaseNamedObjects\\A" + path, 1000);
+    printf("%zu,%f\n", path.size(), result);
+    path += std::wstring(500, 'A');
 }
 ```
+
 *Πρακτικές σημειώσεις*
 
-- Μπορείτε να φτάσετε το όριο μήκους χρησιμοποιώντας οποιοδήποτε named kernel object (events, sections, semaphores…).
-- Τα symbolic links ή τα reparse points μπορούν να παραπέμπουν από ένα σύντομο όνομα «victim» σε αυτό το τεράστιο component, ώστε η επιβράδυνση να εφαρμόζεται διαφανώς.
-- Επειδή τα πάντα βρίσκονται σε namespaces εγγράψιμα από τον χρήστη, το payload λειτουργεί από ένα standard user integrity level.<sup>[[1]](#references)</sup>
+- Μπορείτε να φτάσετε το όριο μήκους χρησιμοποιώντας οποιοδήποτε επώνυμο αντικείμενο πυρήνα (συμβάντα, ενότητες, σημαφόρους…).
+- Οι συμβολικοί σύνδεσμοι ή τα σημεία αναδιανομής μπορούν να κατευθύνουν ένα σύντομο «όνομα-στόχο» σε αυτό το τεράστιο στοιχείο, ώστε η επιβράδυνση να εφαρμόζεται με διαφανή τρόπο.
+- Επειδή όλα βρίσκονται σε χώρους ονομάτων εγγράψιμους από τον χρήστη, το ωφέλιμο φορτίο λειτουργεί από ένα τυπικό επίπεδο ακεραιότητας χρήστη.<sup>[[1]](#references)</sup>
 
-## Primitive επιβράδυνσης #2 – Βαθιά recursive directories
+## <span class="translation-source-anchor" id="slowdown-primitive-2--deep-recursive-directories"></span>Πρωτόγονος μηχανισμός επιβράδυνσης #2 – Βαθιά αναδρομικά ένθετοι κατάλογοι
 
-Μια πιο επιθετική παραλλαγή δεσμεύει μια αλυσίδα χιλιάδων directories (`\BaseNamedObjects\A\A\...\X`). Κάθε hop ενεργοποιεί τη λογική επίλυσης directories (έλεγχοι ACL, αναζητήσεις hash, καταμέτρηση references), επομένως το latency ανά επίπεδο είναι υψηλότερο από αυτό μιας απλής σύγκρισης string. Με περίπου 16.000 επίπεδα (περιορισμένα από το ίδιο μέγεθος `UNICODE_STRING`), οι empirical μετρήσεις ξεπερνούν το όριο των 35 µs που επιτυγχάνεται με μεγάλα single components.
+Μια πιο επιθετική παραλλαγή δημιουργεί μια αλυσίδα χιλιάδων καταλόγων (`\BaseNamedObjects\A\A\...\X`). Κάθε βήμα ενεργοποιεί τη λογική επίλυσης καταλόγων (έλεγχοι ACL, αναζητήσεις κατακερματισμού, καταμέτρηση αναφορών), επομένως η καθυστέρηση ανά επίπεδο είναι μεγαλύτερη από εκείνη μιας απλής σύγκρισης συμβολοσειράς. Με ~16 000 επίπεδα (όριο που επιβάλλεται από το ίδιο μέγεθος του `UNICODE_STRING`), οι εμπειρικές μετρήσεις ξεπερνούν το όριο των 35 µs που επιτυγχάνεται με μεμονωμένα στοιχεία μεγάλου μήκους.
+
 ```cpp
 ScopedHandle base_dir = OpenDirectory(L"\\BaseNamedObjects");
 HANDLE last_dir = base_dir.get();
 std::vector<ScopedHandle> dirs;
 for (int i = 0; i < 16000; i++) {
-dirs.emplace_back(CreateDirectory(L"A", last_dir));
-last_dir = dirs.back().get();
-if ((i % 500) == 0) {
-auto result = RunTest(GetName(last_dir) + L"\\X", iterations);
-printf("%d,%f\n", i + 1, result);
-}
+    dirs.emplace_back(CreateDirectory(L"A", last_dir));
+    last_dir = dirs.back().get();
+    if ((i % 500) == 0) {
+        auto result = RunTest(GetName(last_dir) + L"\\X", iterations);
+        printf("%d,%f\n", i + 1, result);
+    }
 }
 ```
-Συμβουλές:
 
-* Εναλλάσσετε τον χαρακτήρα ανά επίπεδο (`A/B/C/...`) αν ο γονικός κατάλογος αρχίσει να απορρίπτει διπλότυπα.
-* Διατηρείτε έναν πίνακα handles, ώστε να μπορείτε να διαγράψετε καθαρά την αλυσίδα μετά την exploitation και να αποφύγετε τη ρύπανση του namespace.<sup>[[1]](#references)</sup>
+Tips:
 
-## Slowdown primitive #3 – Shadow directories, hash collisions & symlink reparses (λεπτά αντί για microseconds)
+* Εναλλάσσετε τον χαρακτήρα σε κάθε επίπεδο (`A/B/C/...`) αν ο γονικός κατάλογος αρχίσει να απορρίπτει διπλότυπα.
+* Διατηρήστε έναν πίνακα λαβών, ώστε να μπορείτε να διαγράψετε καθαρά την αλυσίδα μετά την εκμετάλλευση και να αποφύγετε τη ρύπανση του χώρου ονομάτων.<sup>[[1]](#references)</sup>
 
-Οι κατάλογοι αντικειμένων υποστηρίζουν **shadow directories** (αναζητήσεις fallback) και hash tables με buckets για τα entries. Εκμεταλλευτείτε και τα δύο, μαζί με το όριο των 64 reparses για symbolic links, ώστε να πολλαπλασιάσετε την επιβράδυνση χωρίς να υπερβείτε το μήκος του `UNICODE_STRING`:
+## <span class="translation-source-anchor" id="slowdown-primitive-3--shadow-directories-hash-collisions--symlink-reparses-minutes-instead-of-microseconds"></span>Πρωτόγονος μηχανισμός επιβράδυνσης #3 – Σκιώδεις κατάλογοι, συγκρούσεις κατακερματισμού και επανεπεξεργασία συμβολικών συνδέσμων (λεπτά αντί για μικροδευτερόλεπτα)
 
-1. Δημιουργήστε δύο καταλόγους κάτω από το `\BaseNamedObjects`, για παράδειγμα τους `A` (shadow) και `A\A` (target). Δημιουργήστε τον δεύτερο χρησιμοποιώντας τον πρώτο ως shadow directory (`NtCreateDirectoryObjectEx`), ώστε οι αναζητήσεις που αποτυγχάνουν στο `A` να συνεχίζουν στο `A\A`.
-2. Γεμίστε κάθε κατάλογο με χιλιάδες **colliding names** που καταλήγουν στο ίδιο hash bucket (για παράδειγμα, μεταβάλλοντας τα τελικά ψηφία, ενώ διατηρείται η ίδια τιμή `RtlHashUnicodeString`). Οι αναζητήσεις υποβαθμίζονται πλέον σε γραμμικές σαρώσεις O(n) μέσα σε έναν μόνο κατάλογο.
-3. Δημιουργήστε μια αλυσίδα περίπου 63 **object manager symbolic links** που κάνουν επαναλαμβανόμενα reparse στο μεγάλο επίθημα `A\A\…`, καταναλώνοντας το reparse budget. Κάθε reparse επανεκκινεί το parsing από την αρχή, πολλαπλασιάζοντας το κόστος των collisions.
-4. Η αναζήτηση του τελικού component (`...\\0`) διαρκεί πλέον **λεπτά** στα Windows 11 όταν υπάρχουν 16 000 collisions ανά κατάλογο, παρέχοντας πρακτικά εγγυημένη νίκη στο race για one-shot kernel LPEs.
+Οι κατάλογοι αντικειμένων υποστηρίζουν **σκιώδεις καταλόγους** (εφεδρικές αναζητήσεις) και πίνακες κατακερματισμού με κάδους για τις καταχωρίσεις. Καταχραστείτε και τα δύο, μαζί με το όριο επανεπεξεργασίας των 64 στοιχείων για συμβολικούς συνδέσμους, ώστε να πολλαπλασιάσετε την επιβράδυνση χωρίς να υπερβείτε το μήκος του `UNICODE_STRING`:
+
+1. Δημιουργήστε δύο καταλόγους κάτω από το `\BaseNamedObjects`, π.χ. `A` (σκίασης) και `A\A` (προορισμού). Δημιουργήστε τον δεύτερο χρησιμοποιώντας τον πρώτο ως κατάλογο σκίασης (`NtCreateDirectoryObjectEx`), ώστε οι αποτυχημένες αναζητήσεις στο `A` να συνεχίζουν στο `A\A`.
+2. Γεμίστε κάθε κατάλογο με χιλιάδες **ονόματα με συγκρούσεις** που καταλήγουν στον ίδιο κάδο κατακερματισμού (π.χ. μεταβάλλοντας τα τελικά ψηφία, διατηρώντας την ίδια τιμή `RtlHashUnicodeString`). Οι αναζητήσεις υποβαθμίζονται πλέον σε γραμμικές σαρώσεις O(n) μέσα σε έναν μόνο κατάλογο.
+3. Δημιουργήστε μια αλυσίδα περίπου 63 **συμβολικών συνδέσμων του Object Manager** που κάνουν επανειλημμένα αναπαραπομπή στο μακρύ επίθημα `A\A\…`, εξαντλώντας το όριο αναπαραπομπών. Κάθε αναπαραπομπή επανεκκινεί την ανάλυση από την αρχή, πολλαπλασιάζοντας το κόστος των συγκρούσεων.
+4. Η αναζήτηση του τελικού στοιχείου (`...\\0`) διαρκεί πλέον **λεπτά** στα Windows 11 όταν υπάρχουν 16 000 συγκρούσεις ανά κατάλογο, εξασφαλίζοντας πρακτικά τη νίκη σε αγώνα δρόμου για επιθέσεις LPE πυρήνα μίας προσπάθειας.
+
 ```cpp
 ScopedHandle shadow = CreateDirectory(L"\\BaseNamedObjects\\A");
 ScopedHandle target = CreateDirectoryEx(L"A", shadow.get(), shadow.get());
@@ -66,55 +71,59 @@ CreateCollidingEntries(target, 16000, dirs);
 CreateSymlinkChain(shadow, LongSuffix(L"\\A", 16000), 63);
 printf("%f\n", RunTest(LongSuffix(L"\\A", 16000) + L"\\0", 1));
 ```
-*Γιατί έχει σημασία*: Μια επιβράδυνση διάρκειας μερικών λεπτών μετατρέπει τα one-shot race-based LPEs σε deterministic exploits.<sup>[[1]](#references)</sup>
 
-### Σημειώσεις επανελέγχου του 2025 και έτοιμα εργαλεία
+*Γιατί έχει σημασία*: Μια επιβράδυνση διάρκειας λεπτών μετατρέπει τις επιθέσεις LPE μίας προσπάθειας που βασίζονται σε αγώνα δρόμου σε ντετερμινιστικές επιθέσεις.<sup>[[1]](#references)</sup>
 
-- Ο James Forshaw αναδημοσίευσε την τεχνική με ενημερωμένους χρονισμούς στα Windows 11 24H2 (ARM64). Τα baseline opens παραμένουν περίπου στα 2 µs· ένα component 32 kB τα αυξάνει περίπου στα 35 µs, ενώ οι αλυσίδες shadow-dir + collision + 63-reparse εξακολουθούν να φτάνουν περίπου τα 3 minutes, επιβεβαιώνοντας ότι τα primitives επιβιώνουν στα τρέχοντα builds. Ο source code και το perf harness βρίσκονται στο ανανεωμένο post του Project Zero.<sup>[[1]](#references)</sup>
-- Μπορείτε να κάνετε script το setup χρησιμοποιώντας το public bundle `symboliclink-testing-tools`: το `CreateObjectDirectory.exe` δημιουργεί το ζεύγος shadow/target και το `NativeSymlink.exe`, μέσα σε loop, δημιουργεί την αλυσίδα των 63 hops. Έτσι αποφεύγετε wrappers `NtCreate*` γραμμένα χειροκίνητα και διατηρείτε συνεπή τα ACLs.<sup>[[2]](#references)</sup>
+### <span class="translation-source-anchor" id="2025-retest-notes--ready-made-tooling"></span>Σημειώσεις επανελέγχου του 2025 και έτοιμα εργαλεία
 
-## Μέτρηση του race window
+- Ο James Forshaw δημοσίευσε ξανά την τεχνική με ενημερωμένες μετρήσεις χρόνου στα Windows 11 24H2 (ARM64). Το άνοιγμα στη βασική περίπτωση παραμένει περίπου 2 µs· ένα στοιχείο 32 kB το αυξάνει σε περίπου 35 µs, ενώ οι αλυσίδες καταλόγου σκίασης + συγκρούσεων + 63 αναπαραπομπών εξακολουθούν να φτάνουν περίπου τα 3 λεπτά, επιβεβαιώνοντας ότι οι βασικές τεχνικές εξακολουθούν να λειτουργούν στις τρέχουσες εκδόσεις. Ο πηγαίος κώδικας και το εργαλείο μέτρησης επιδόσεων βρίσκονται στην ανανεωμένη ανάρτηση του Project Zero.<sup>[[1]](#references)</sup>
+- Μπορείτε να αυτοματοποιήσετε τη ρύθμιση χρησιμοποιώντας το δημόσιο πακέτο `symboliclink-testing-tools`: το `CreateObjectDirectory.exe` για τη δημιουργία του ζεύγους καταλόγων σκίασης/προορισμού και το `NativeSymlink.exe` σε βρόχο για τη δημιουργία της αλυσίδας 63 βημάτων. Έτσι αποφεύγετε να γράψετε χειροκίνητα περιτυλίγματα `NtCreate*` και διατηρείτε συνεπή τα ACL.<sup>[[2]](#references)</sup>
 
-Ενσωματώστε ένα σύντομο harness στο exploit σας, ώστε να μετρήσετε πόσο μεγάλο γίνεται το window στο hardware του victim. Το παρακάτω snippet ανοίγει το target object `iterations` φορές και επιστρέφει το μέσο κόστος ανά open χρησιμοποιώντας το `QueryPerformanceCounter`.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="measuring-your-race-window"></span>Μέτρηση του χρονικού περιθωρίου του αγώνα δρόμου
+
+Ενσωματώστε στην επίθεσή σας ένα σύντομο εργαλείο ελέγχου για να μετρήσετε πόσο μεγαλώνει το χρονικό περιθώριο στο υλικό του θύματος. Το παρακάτω απόσπασμα ανοίγει το αντικείμενο-στόχο `iterations` φορές και επιστρέφει το μέσο κόστος ανά άνοιγμα χρησιμοποιώντας το `QueryPerformanceCounter`.<sup>[[1]](#references)</sup>
+
 ```cpp
 static double RunTest(const std::wstring name, int iterations,
-std::wstring create_name = L"", HANDLE root = nullptr) {
-if (create_name.empty()) {
-create_name = name;
-}
-ScopedHandle event_handle = CreateEvent(create_name, root);
-ObjectAttributes obja(name);
-std::vector<ScopedHandle> handles;
-Timer timer;
-for (int i = 0; i < iterations; ++i) {
-HANDLE open_handle;
-Check(NtOpenEvent(&open_handle, MAXIMUM_ALLOWED, &obja));
-handles.emplace_back(open_handle);
-}
-return timer.GetTime(iterations);
+        std::wstring create_name = L"", HANDLE root = nullptr) {
+    if (create_name.empty()) {
+        create_name = name;
+    }
+    ScopedHandle event_handle = CreateEvent(create_name, root);
+    ObjectAttributes obja(name);
+    std::vector<ScopedHandle> handles;
+    Timer timer;
+    for (int i = 0; i < iterations; ++i) {
+        HANDLE open_handle;
+        Check(NtOpenEvent(&open_handle, MAXIMUM_ALLOWED, &obja));
+        handles.emplace_back(open_handle);
+    }
+    return timer.GetTime(iterations);
 }
 ```
-Τα αποτελέσματα τροφοδοτούν άμεσα τη στρατηγική orchestration του race (π.χ. τον αριθμό των worker threads που απαιτούνται, τα sleep intervals και το πόσο νωρίς πρέπει να αλλάξετε την shared state).
 
-## Ροή εργασίας exploitation
+Τα αποτελέσματα τροφοδοτούν άμεσα τη στρατηγική συντονισμού του αγώνα δρόμου (π.χ. πόσα νήματα εργασίας χρειάζονται, τα διαστήματα αναμονής και πόσο νωρίς πρέπει να αλλάξετε την κοινόχρηστη κατάσταση).
 
-1. **Εντοπίστε το ευάλωτο open** – Παρακολουθήστε τη διαδρομή του kernel (μέσω symbols, ETW, hypervisor tracing ή reversing) μέχρι να βρείτε μια κλήση `NtOpen*`/`ObOpenObjectByName` που διασχίζει ένα όνομα ελεγχόμενο από τον attacker ή ένα symbolic link σε user-writable directory.
-2. **Αντικαταστήστε αυτό το όνομα με ένα slow path**
-- Δημιουργήστε το long component ή την αλυσίδα directories κάτω από το `\BaseNamedObjects` (ή άλλο writable OM root).
-- Δημιουργήστε ένα symbolic link, ώστε το όνομα που περιμένει ο kernel να επιλύεται πλέον στο slow path. Μπορείτε να κατευθύνετε το directory lookup του vulnerable driver στη δομή σας χωρίς να αγγίξετε το αρχικό target.
-3. **Ενεργοποιήστε το race**
-- Το Thread A (victim) εκτελεί τον ευάλωτο κώδικα και μπλοκάρει μέσα στο slow lookup.
-- Το Thread B (attacker) αλλάζει τη guarded state (π.χ. ανταλλάσσει ένα file handle, ξαναγράφει ένα symbolic link ή αλλάζει το object security) ενώ το Thread A είναι απασχολημένο.
-- Όταν το Thread A συνεχίσει και εκτελέσει την privileged action, παρατηρεί stale state και εκτελεί την operation που ελέγχεται από τον attacker.
-4. **Καθαρισμός** – Διαγράψτε την αλυσίδα directories και τα symbolic links, ώστε να μην αφήσετε ύποπτα artifacts ή να διακόψετε legitimate IPC users.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="exploitation-workflow"></span>Ροή εργασίας εκμετάλλευσης
 
-## Εφαρμοσμένη αλυσίδα: mutable Cloud Files placeholders + Object Manager path switching
+1. **Εντοπίστε το ευάλωτο άνοιγμα** – Ακολουθήστε τη διαδρομή στον πυρήνα (μέσω συμβόλων, ETW, ιχνηλάτησης υπερεπόπτη ή αντίστροφης μηχανικής) μέχρι να εντοπίσετε μια κλήση `NtOpen*`/`ObOpenObjectByName` που διασχίζει ένα όνομα ελεγχόμενο από τον επιτιθέμενο ή έναν συμβολικό σύνδεσμο σε κατάλογο εγγράψιμο από τον χρήστη.
+2. **Αντικαταστήστε αυτό το όνομα με μια αργή διαδρομή**
+   - Δημιουργήστε το μακρύ στοιχείο ή την αλυσίδα καταλόγων κάτω από το `\BaseNamedObjects` (ή σε άλλη εγγράψιμη ρίζα OM).
+   - Δημιουργήστε έναν συμβολικό σύνδεσμο, ώστε το όνομα που αναμένει ο πυρήνας να επιλύεται πλέον στην αργή διαδρομή. Μπορείτε να κατευθύνετε την αναζήτηση καταλόγου του ευάλωτου προγράμματος οδήγησης στη δομή σας χωρίς να πειράξετε τον αρχικό στόχο.
+3. **Πυροδοτήστε τον αγώνα δρόμου**
+   - Το νήμα A (θύμα) εκτελεί τον ευάλωτο κώδικα και μπλοκάρει κατά την αργή αναζήτηση.
+   - Το νήμα B (επιτιθέμενος) αλλάζει την προστατευμένη κατάσταση (π.χ. αντικαθιστά μια λαβή αρχείου, ξαναγράφει έναν συμβολικό σύνδεσμο, αλλάζει την ασφάλεια αντικειμένου) όσο το νήμα A είναι απασχολημένο.
+   - Όταν το νήμα A συνεχίσει και εκτελέσει την προνομιούχα ενέργεια, παρατηρεί παρωχημένη κατάσταση και εκτελεί την ενέργεια που ελέγχει ο επιτιθέμενος.
+4. **Καθαρίστε** – Διαγράψτε την αλυσίδα καταλόγων και τους συμβολικούς συνδέσμους, ώστε να μην αφήσετε ύποπτα ίχνη ή να διαταράξετε νόμιμες διεργασίες IPC.<sup>[[1]](#references)</sup>
 
-Το [ShieldBreak](https://github.com/MSNightmare/ShieldBreak), που δημοσιεύτηκε ως bypass για το RoguePlanet (CVE-2026-50656), επιδεικνύει ένα ευρύτερο exploitation pattern: κάνει έναν privileged scanner να ταξινομήσει μία αναπαράσταση ενός logical file και, στη συνέχεια, αλλάζει τόσο τα bytes του όσο και το namespace resolution πριν η remediation process το χρησιμοποιήσει. Το PoC συνδυάζει ένα Cloud Files hydration TOCTOU, ένα Object Manager shadow-directory fallback, capture ονομάτων που δημιουργούνται από το CLFS και ένα local administrative-share link, ώστε να μετατρέψει το Defender cleanup σε protected DLL write.<sup>[[3]](#references)[[4]](#references)</sup>
+## <span class="translation-source-anchor" id="applied-chain-mutable-cloud-files-placeholders--object-manager-path-switching"></span>Εφαρμοσμένη αλυσίδα: μεταβλητά σύμβολα κράτησης θέσης του Cloud Files + εναλλαγή διαδρομής του Object Manager
 
-### 1. Αντικατάσταση περιεχομένου μέσω Cloud Files hydration
+Το [ShieldBreak](https://github.com/MSNightmare/ShieldBreak), που δημοσιεύτηκε ως παράκαμψη για το RoguePlanet (CVE-2026-50656), καταδεικνύει ένα ευρύτερο μοτίβο εκμετάλλευσης: να κάνεις έναν σαρωτή με αυξημένα προνόμια να ταξινομήσει μία αναπαράσταση ενός λογικού αρχείου, και έπειτα να αλλάξεις τόσο τα byte του όσο και την επίλυση του χώρου ονομάτων πριν το χρησιμοποιήσει η διαδικασία αποκατάστασης. Το PoC συνδυάζει μια συνθήκη TOCTOU κατά την ενυδάτωση μέσω Cloud Files, μια εφεδρική επιλογή καταλόγου σκίασης του Object Manager, την υποκλοπή ονόματος που δημιουργείται από CLFS και έναν σύνδεσμο τοπικού διαχειριστικού κοινόχρηστου πόρου, ώστε ο καθαρισμός του Defender να καταλήξει σε εγγραφή προστατευμένου DLL.<sup>[[3]](#references)[[4]](#references)</sup>
 
-Καταχωρίστε έναν attacker-writable directory ως Cloud Files sync root, συνδέστε ένα `CF_CALLBACK_TYPE_FETCH_DATA` callback και δημιουργήστε ένα placeholder του οποίου το advertised size αντιστοιχεί σε ένα deterministic detection trigger, όπως το EICAR ZIP. Το πρώτο fetch επιστρέφει το trigger και αλλάζει την callback state· τα επόμενα fetches επιστρέφουν το payload. Αφού ο scanner ταξινομήσει την πρώτη αναπαράσταση, αποκτήστε το transfer key και επανεκκινήστε το hydration με payload-sized metadata και, στη συνέχεια, εξαναγκάστε το hydration μέχρι το EOF.<sup>[[4]](#references)</sup>
+### <span class="translation-source-anchor" id="1-substitute-content-through-cloud-files-hydration"></span>1. Αντικατάσταση περιεχομένου μέσω ενυδάτωσης Cloud Files
+
+Καταχωρίστε έναν κατάλογο εγγράψιμο από τον εισβολέα ως ρίζα συγχρονισμού Cloud Files, συνδέστε μια επανάκληση `CF_CALLBACK_TYPE_FETCH_DATA` και δημιουργήστε ένα σύμβολο κράτησης θέσης του οποίου το δηλωμένο μέγεθος αντιστοιχεί σε ένα ντετερμινιστικό έναυσμα ανίχνευσης, όπως το EICAR ZIP. Η πρώτη ανάκτηση επιστρέφει το έναυσμα και αλλάζει την κατάσταση της επανάκλησης· οι επόμενες ανακτήσεις επιστρέφουν το ωφέλιμο φορτίο. Αφού ο σαρωτής ταξινομήσει την πρώτη αναπαράσταση, αποκτήστε το κλειδί μεταφοράς και επανεκκινήστε την ενυδάτωση με μεταδεδομένα μεγέθους ωφέλιμου φορτίου και, στη συνέχεια, εξαναγκάστε την ενυδάτωση να φτάσει στο τέλος του αρχείου.<sup>[[4]](#references)</sup>
+
 ```cpp
 CfRegisterSyncRoot(sync_root, &registration, &policies, flags);
 CfConnectSyncRoot(sync_root, callbacks, &state, connect_flags, &connection);
@@ -125,85 +134,90 @@ opInfo.Type = CF_OPERATION_TYPE_RESTART_HYDRATION;
 CfExecute(&opInfo, &restart_params);
 CfHydratePlaceholder(placeholder_handle, {0}, CF_EOF, 0, NULL);
 ```
-Το security boundary αποτυγχάνει αν το scan, το verdict και το remediation αναφέρονται μόνο σε ένα pathname ή σε μια placeholder identity: κανένα από τα δύο δεν εγγυάται ότι ένα μεταγενέστερο hydration θα επιστρέψει τα bytes που επιθεωρήθηκαν.<sup>[[4]](#references)</sup>
 
-### 2. Αλλαγή ενός invariant path μέσω shadow-directory fallback
+Το όριο ασφαλείας αποτυγχάνει αν η σάρωση, η ετυμηγορία και η αποκατάσταση αναφέρονται μόνο σε μια διαδρομή ή σε μια ταυτότητα συμβόλου κράτησης θέσης: κανένα από τα δύο δεν εγγυάται ότι μια μεταγενέστερη ενυδάτωση θα επιστρέψει τα byte που επιθεωρήθηκαν.<sup>[[4]](#references)</sup>
 
-Δημιουργήστε έναν target Object Manager directory και έναν δεύτερο directory με `NtCreateDirectoryObjectEx`, περνώντας το handle του target ως shadow/fallback directory. Τοποθετήστε μια entry με το ίδιο όνομα, `WD_SCAN`, και στα δύο resolution layers: η visible entry δείχνει στο κανονικό working directory, ενώ η fallback entry δείχνει στο `\CLFS\??\<working-directory>`. Δώστε στο Defender μόνο το παρακάτω invariant path· η διαγραφή του visible link ενώ η operation βρίσκεται σε εξέλιξη κάνει το ίδιο string να ακολουθήσει το fallback προς την CLFS-backed entry.<sup>[[4]](#references)</sup>
+### <span class="translation-source-anchor" id="2-switch-an-invariant-path-through-a-shadow-directory-fallback"></span>2. Εναλλαγή μιας αμετάβλητης διαδρομής μέσω εφεδρικής επιλογής καταλόγου σκίασης
+
+Δημιουργήστε έναν κατάλογο-στόχο Object Manager και έναν δεύτερο κατάλογο με το `NtCreateDirectoryObjectEx`, περνώντας τη λαβή του στόχου ως κατάλογο σκίασης/εφεδρικό κατάλογο. Τοποθετήστε μια καταχώριση `WD_SCAN` με το ίδιο όνομα και στα δύο επίπεδα επίλυσης: η ορατή καταχώριση δείχνει στον κανονικό κατάλογο εργασίας, ενώ η εφεδρική καταχώριση δείχνει στο `\CLFS\??\<working-directory>`. Δώστε στο Defender μόνο την παρακάτω αμετάβλητη διαδρομή· η διαγραφή του ορατού συνδέσμου ενώ η λειτουργία βρίσκεται σε εξέλιξη κάνει την ίδια συμβολοσειρά να καταλήξει στην καταχώριση που βασίζεται στο CLFS.<sup>[[4]](#references)</sup>
+
 ```text
 \\.\globalroot\BaseNamedObjects\Restricted\WD_SHADOW_<GUID>\WD_SCAN\BERLIN
 ```
-Αυτό διαφέρει από τη χρήση shadow directories μόνο για την επιβράδυνση της αναζήτησης: ο attacker αλλάζει το **νόημα** μιας διαδρομής που είχε προηγουμένως γίνει αποδεκτή, χωρίς να τροποποιήσει το string της.<sup>[[4]](#references)</sup>
 
-### 3. Καταγραφή του παραγόμενου ονόματος και εγκατάσταση filename-specific link
+Αυτό διαφέρει από τη χρήση καταλόγων σκίασης μόνο για την επιβράδυνση της αναζήτησης: ο εισβολέας αλλάζει τη **σημασία** μιας διαδρομής που είχε ήδη γίνει αποδεκτή, χωρίς να τροποποιήσει τη συμβολοσειρά της.<sup>[[4]](#references)</sup>
 
-Παρακολουθήστε τον working directory με το `ReadDirectoryChangesW`. Στο πρώτο `FILE_ACTION_ADDED`, αφαιρέστε το ορατό link `WD_SCAN` για να ενεργοποιήσετε το fallback lookup. Καταγράψτε το δεύτερο παραγόμενο filename, ανοίξτε το συγκεκριμένο CLFS-related αρχείο και κλειδώστε το range `0..MAXLONGLONG` με το `LockFileEx`. Όσο η privileged operation είναι σε αναμονή, αντικαταστήστε το `WD_SCAN` στον ορατό κατάλογο με έναν πραγματικό Object Manager directory και δημιουργήστε ένα child symbolic link με όνομα βασισμένο στο filename που παρατηρήθηκε (το PoC αφαιρεί τους τέσσερις τελευταίους χαρακτήρες του). Κατευθύνετέ το προς τον protected destination μέσω local SMB:<sup>[[4]](#references)</sup>
+### <span class="translation-source-anchor" id="3-capture-the-generated-name-and-install-a-filename-specific-link"></span>3. Υποκλοπή του ονόματος που δημιουργήθηκε και εγκατάσταση συνδέσμου ειδικού για το όνομα αρχείου
+
+Παρακολουθήστε τον κατάλογο εργασίας με το `ReadDirectoryChangesW`. Στο πρώτο `FILE_ACTION_ADDED`, αφαιρέστε τον ορατό σύνδεσμο `WD_SCAN` για να ενεργοποιήσετε την εφεδρική αναζήτηση. Υποκλέψτε το δεύτερο όνομα αρχείου που δημιουργήθηκε, ανοίξτε εκείνο το αρχείο που σχετίζεται με το CLFS και κλειδώστε το εύρος `0..MAXLONGLONG` με το `LockFileEx`. Ενώ η προνομιούχα λειτουργία έχει κολλήσει, αντικαταστήστε το `WD_SCAN` στον ορατό κατάλογο με έναν πραγματικό κατάλογο Object Manager και δημιουργήστε έναν θυγατρικό συμβολικό σύνδεσμο με όνομα που προέρχεται από το όνομα αρχείου που παρατηρήθηκε (το PoC αφαιρεί τους τέσσερις τελευταίους χαρακτήρες του). Στρέψτε τον προς τον προστατευμένο προορισμό μέσω τοπικού SMB:<sup>[[4]](#references)</sup>
+
 ```text
 \??\UNC\127.0.0.1\C$\Windows\System32\phoneinfo.dll
 ```
-Η μη προνομιούχα διεργασία δεν μπορεί να γράψει η ίδια σε αυτόν τον προορισμό, όμως το context SYSTEM του Defender μπορεί να διασχίσει το loopback administrative share. Ο συνδυασμός παρατήρησης των παραγόμενων ονομάτων με ένα filename-specific Object Manager link εξαλείφει την ανάγκη πρόβλεψης του remediation artifact εκ των προτέρων.<sup>[[4]](#references)</sup>
 
-### 4. Σταθεροποίηση του cleanup race και ενεργοποίηση privileged loader
+Η μη προνομιούχα διεργασία δεν μπορεί να γράψει η ίδια σε αυτόν τον προορισμό, αλλά το περιβάλλον SYSTEM του Defender μπορεί να διασχίσει τον διαχειριστικό κοινόχρηστο πόρο loopback. Ο συνδυασμός της παρατήρησης του ονόματος που δημιουργήθηκε με έναν σύνδεσμο Object Manager ειδικό για το όνομα αρχείου καταργεί την ανάγκη πρόβλεψης του τεχνουργήματος αποκατάστασης εκ των προτέρων.<sup>[[4]](#references)</sup>
 
-Πριν από τη σάρωση, το PoC αποθηκεύει ένα έγκυρο PE (`ntdll.dll`) στο `:stream` NTFS alternate data stream του placeholder. Αφού η ανακατεύθυνση δημιουργήσει το προστατευμένο base file, ανοίγει το `phoneinfo.dll:stream` με execute access και διατηρεί ενεργό ένα `PAGE_EXECUTE_READ | SEC_IMAGE` mapping ενώ συνεχίζεται το cleanup· τα ζωντανά file/section objects περιορίζουν τη διαγραφή ή την αντικατάσταση κατά το τελικό race. Η επανεκκινημένη hydration επιστρέφει πλέον το payload DLL αντί για το EICAR, με αποτέλεσμα το προστατευμένο base file να περιέχει code ελεγχόμενο από τον attacker.<sup>[[4]](#references)</sup>
+### <span class="translation-source-anchor" id="4-stabilize-the-cleanup-race-and-trigger-a-privileged-loader"></span>4. Σταθεροποίηση της συνθήκης αγώνα καθαρισμού και ενεργοποίηση ενός προνομιούχου φορτωτή
 
-Στη συνέχεια, ένα protected write μετατρέπεται σε SYSTEM execution με την τοποθέτηση ενός crafted `Report.wer` κάτω από το `C:\ProgramData\Microsoft\Windows\WER\ReportQueue\...` και την κλήση του `\Microsoft\Windows\Windows Error Reporting\QueueReporting` μέσω του Task Scheduler COM API. Σε αυτή την αλυσίδα, το privileged WER processing φορτώνει το planted `C:\Windows\System32\phoneinfo.dll`· μια named-pipe connection χρησιμοποιείται ως payload execution signal.<sup>[[4]](#references)</sup>
+Πριν από τη σάρωση, το PoC αποθηκεύει ένα έγκυρο PE (`ntdll.dll`) στην εναλλακτική ροή δεδομένων NTFS `:stream` του συμβόλου κράτησης θέσης. Αφού η ανακατεύθυνση δημιουργήσει το προστατευμένο βασικό αρχείο, ανοίγει το `phoneinfo.dll:stream` με δικαίωμα εκτέλεσης και διατηρεί ενεργή μια αντιστοίχιση `PAGE_EXECUTE_READ | SEC_IMAGE` όσο συνεχίζεται ο καθαρισμός· τα ενεργά αντικείμενα αρχείου/ενότητας περιορίζουν τη διαγραφή ή αντικατάσταση κατά την τελική συνθήκη αγώνα. Η επανεκκινημένη ενυδάτωση επιστρέφει τώρα το DLL του ωφέλιμου φορτίου αντί για το EICAR, οπότε το προστατευμένο βασικό αρχείο περιέχει κώδικα ελεγχόμενο από τον εισβολέα.<sup>[[4]](#references)</sup>
 
-### Detection pivots
+Μια προστατευμένη εγγραφή μετατρέπεται στη συνέχεια σε εκτέλεση ως SYSTEM, τοποθετώντας ένα ειδικά διαμορφωμένο `Report.wer` κάτω από το `C:\ProgramData\Microsoft\Windows\WER\ReportQueue\...` και καλώντας το `\Microsoft\Windows\Windows Error Reporting\QueueReporting` μέσω του COM API του Χρονοδιαγράμματος εργασιών. Σε αυτήν την αλυσίδα, η προνομιούχα επεξεργασία WER φορτώνει το τοποθετημένο `C:\Windows\System32\phoneinfo.dll`· μια σύνδεση επώνυμου σωλήνα χρησιμοποιείται ως σήμα εκτέλεσης του payload.<sup>[[4]](#references)</sup>
 
-Οι χρήσιμες συσχετίσεις είναι πιο συγκεκριμένες από οποιοδήποτε μεμονωμένο temporary filename και καλύπτουν όλες τις μεταβάσεις namespace στην αλυσίδα:<sup>[[4]](#references)</sup>
+### <span class="translation-source-anchor" id="detection-pivots"></span>Σημεία ανίχνευσης
 
-- Ένας newly registered Cloud Files provider, ακολουθούμενος από EICAR detection και `CF_OPERATION_TYPE_RESTART_HYDRATION` στο ίδιο placeholder.
-- Object Manager paths που περιέχουν `WD_TARGET_*`, `WD_SHADOW_*` ή `WD_SCAN`, ιδιαίτερα ένα scan path κάτω από το `\\.\globalroot\BaseNamedObjects\Restricted\`.
-- Δημιουργία CLFS file, ακολουθούμενη από exclusive whole-file lock και loopback access στο `\\127.0.0.1\C$\Windows\System32\*.dll` από privileged security process.
-- Δημιουργία System32 DLL μαζί με NTFS ADS, ακολουθούμενη από `SEC_IMAGE` mapping του stream.
-- Ένα attacker-created WER queue entry, ακολουθούμενο από ασυνήθιστο manual run του `\Microsoft\Windows\Windows Error Reporting\QueueReporting` και image load του planted DLL.
+Οι χρήσιμοι συσχετισμοί είναι πιο συγκεκριμένοι από οποιοδήποτε μεμονωμένο προσωρινό όνομα αρχείου και καλύπτουν όλες τις μεταβάσεις χώρου ονομάτων στην αλυσίδα:<sup>[[4]](#references)</sup>
 
-## Applied chain: oplock-gated mount-point switch against privileged remediation
+- Ένας νεοκαταχωρισμένος πάροχος Cloud Files, ακολουθούμενος από ανίχνευση EICAR και από `CF_OPERATION_TYPE_RESTART_HYDRATION` στο ίδιο σύμβολο κράτησης θέσης.
+- Διαδρομές Object Manager που περιέχουν `WD_TARGET_*`, `WD_SHADOW_*` ή `WD_SCAN`, ιδίως μια διαδρομή σάρωσης κάτω από το `\\.\globalroot\BaseNamedObjects\Restricted\`.
+- Δημιουργία αρχείου CLFS, ακολουθούμενη από αποκλειστικό κλείδωμα ολόκληρου του αρχείου και πρόσβαση μέσω loopback στο `\\127.0.0.1\C$\Windows\System32\*.dll` από προνομιούχα διεργασία ασφαλείας.
+- Δημιουργία DLL στο System32 μαζί με μια NTFS ADS, ακολουθούμενη από αντιστοίχιση της ροής ως `SEC_IMAGE`.
+- Καταχώριση στην ουρά WER που δημιουργήθηκε από εισβολέα, ακολουθούμενη από ασυνήθιστη μη αυτόματη εκτέλεση του `\Microsoft\Windows\Windows Error Reporting\QueueReporting` και φόρτωση εικόνας του τοποθετημένου DLL.
 
-Ένα επαναχρησιμοποιήσιμο LPE pattern εμφανίζεται όταν ένας privileged scanner ελέγχει ένα attacker-controlled file και αργότερα εκτελεί remediation ανοίγοντάς το ξανά μέσω του **pathname**, αντί να συνεχίσει μέσω validated handles. Το FalconFlank είναι ένα public example που στοχεύει το Office macro-removal workflow του CrowdStrike Falcon· το repository υποστηρίζει testing σε Windows 11 25H2 και Windows Server 2025 με ενεργοποιημένη τη σχετική policy, αλλά δεν δημοσιεύει CVE, affected-build range, vendor advisory ή patch status, επομένως ο product-specific ισχυρισμός πρέπει να θεωρείται μη επαληθευμένος και εξαρτώμενος από το build.<sup>[[5]](#references)[[6]](#references)</sup>
+## <span class="translation-source-anchor" id="applied-chain-oplock-gated-mount-point-switch-against-privileged-remediation"></span>Εφαρμοσμένη αλυσίδα: εναλλαγή σημείου προσάρτησης με συγχρονισμό μέσω oplock κατά προνομιούχου αποκατάστασης
 
-### Race layout
+Ένα επαναχρησιμοποιήσιμο μοτίβο LPE εμφανίζεται όταν ένας προνομιούχος σαρωτής ελέγχει ένα αρχείο που ελέγχεται από τον εισβολέα και αργότερα το αποκαθιστά ανοίγοντας ξανά τη **διαδρομή** , αντί να συνεχίσει μέσω επικυρωμένων λαβών. Το FalconFlank είναι ένα δημόσια διαθέσιμο παράδειγμα που στοχεύει τη ροή εργασιών αφαίρεσης μακροεντολών Office του CrowdStrike Falcon· το αποθετήριο ισχυρίζεται ότι έγιναν δοκιμές σε Windows 11 25H2 και Windows Server 2025 με ενεργοποιημένη τη σχετική πολιτική, αλλά δεν δημοσιεύει CVE, εύρος επηρεαζόμενων εκδόσεων, ενημέρωση ασφαλείας από τον προμηθευτή ή κατάσταση ενημέρωσης κώδικα, επομένως θεωρήστε τον ισχυρισμό για το συγκεκριμένο προϊόν ανεπιβεβαίωτο και εξαρτώμενο από την έκδοση.<sup>[[5]](#references)[[6]](#references)</sup>
 
-1. Δημιουργήστε ένα writable tree του οποίου το τελικό relative name είναι χρήσιμο στον intended destination. Το example χρησιμοποιεί `%TEMP%\\Flanker_{GUID}\\WindowsPowerShell\\v1.0\\bcrypt.dll`, αλλά αρχικά γράφει ένα OLE macro document — όχι ένα PE DLL — στο `bcrypt.dll`. Το content-based detection ενεργοποιεί το remediation, ενώ το attacker-controlled basename διατηρείται για το μεταγενέστερο side-load.<sup>[[5]](#references)</sup>
-2. Ανοίξτε τα directories με broad sharing και `FILE_OPEN_REPARSE_POINT`, έπειτα ζητήστε ένα asynchronous RH oplock στο trigger με `FSCTL_REQUEST_OPLOCK`, `OPLOCK_LEVEL_CACHE_READ | OPLOCK_LEVEL_CACHE_HANDLE` και `REQUEST_OPLOCK_INPUT_FLAG_REQUEST`. Περιμένετε το overlapped event και χρησιμοποιήστε την ολοκλήρωσή του ως path-switch cue. Μια RH oplock-break notification είναι advisory και όχι απόδειξη ότι κάθε conflicting operation έχει μπλοκαριστεί, επομένως η exploitability εξακολουθεί να εξαρτάται από την ακριβή open/remediation sequence του victim.<sup>[[5]](#references)[[7]](#references)</sup>
-3. Μετά το break, αφαιρέστε το leaf directory με `FileDispositionInformationEx` (information class 64), χρησιμοποιώντας delete μαζί με POSIX-semantics flags, κλείστε το handle του και εφαρμόστε ένα `IO_REPARSE_TAG_MOUNT_POINT` στο πλέον κενό parent με `FSCTL_SET_REPARSE_POINT_EX`. Το mount point ανακατευθύνει το unchanged suffix σε ένα protected tree όπως το `\\SystemRoot\\System32\\WindowsPowerShell`· η ρύθμιση ενός reparse point αποτυγχάνει αν το directory δεν είναι κενό, γεγονός που εξηγεί το προηγούμενο deletion step.<sup>[[5]](#references)[[8]](#references)</sup>
-4. Συνεχίστε το privileged workflow. Αν επιλύσει ξανά το string χωρίς να αποδείξει ότι το directory chain και το final object είναι εκείνα που ελέγχθηκαν προηγουμένως, το ίδιο logical pathname οδηγεί πλέον στο attacker-selected protected directory. Στο example, η επιτυχία ελέγχεται με το εκ νέου άνοιγμα του `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\bcrypt.dll` για read/write από την original process· αυτό διαχωρίζει το confused-deputy write primitive από το μεταγενέστερο code-execution stage.<sup>[[5]](#references)</sup>
-5. Αντικαταστήστε το resulting file με το πραγματικό DLL και ενεργοποιήστε έναν privileged loader. Το PoC χρησιμοποιεί `CreateTransaction` + `CreateFileTransacted`, κάνει truncate στο file, κάνει map το DLL-sized replacement, αντιγράφει το PE και εκτελεί commit· το TxF συνδέει το file handle και τις επακόλουθες handle-based operations με το transaction, αλλά αποτελεί post-race replacement mechanism και όχι την πηγή της αποτυχίας του privilege boundary.<sup>[[5]](#references)[[9]](#references)</sup>
-6. Τέλος, εκτελέστε ένα υπάρχον privileged scheduled task του οποίου το executable κάνει probe στο planted adjacent filename. Το FalconFlank καλεί το `\\Microsoft\\Windows\\Application Experience\\MareBackup`, περιμένει το DLL να συνδεθεί στο `\\??\\pipe\\FALCONFLANK` και στη συνέχεια διαγράφει το planted file. Μην υποθέτετε συγκεκριμένο resulting token αποκλειστικά από το task name — επαληθεύστε τη launched process, το module path, το integrity level και το token στο tested build.<sup>[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="race-layout"></span>Διάταξη της συνθήκης ανταγωνισμού
 
-Το βασικό audit question επομένως δεν είναι «επικυρώνει η service το original input path;» αλλά «παραμένει κάθε privileged mutation συνδεδεμένο με τα ίδια opened file και directory objects που επικυρώθηκαν;». Η διατήρηση handles μεταξύ check και use, το άνοιγμα child objects relative σε trusted directory handle, η απόρριψη μη αναμενόμενων reparse tags και η επανεπικύρωση της file identity πριν από το mutation κλείνουν αυτή την κατηγορία pathname-substitution bug.<sup>[[1]](#references)[[8]](#references)</sup>
+1. Δημιουργήστε ένα εγγράψιμο δέντρο του οποίου το τελικό σχετικό όνομα είναι κατάλληλο για τον προβλεπόμενο προορισμό. Το παράδειγμα χρησιμοποιεί το `%TEMP%\\Flanker_{GUID}\\WindowsPowerShell\\v1.0\\bcrypt.dll`, αλλά αρχικά γράφει ένα έγγραφο μακροεντολής OLE —όχι ένα DLL PE— στο `bcrypt.dll`. Η ανίχνευση βάσει περιεχομένου ενεργοποιεί την αποκατάσταση, ενώ το όνομα βάσης που ελέγχεται από τον εισβολέα διατηρείται για τη μεταγενέστερη πλευρική φόρτωση.<sup>[[5]](#references)</sup>
+2. Ανοίξτε τους καταλόγους με ευρεία κοινή χρήση και `FILE_OPEN_REPARSE_POINT` και, στη συνέχεια, ζητήστε ασύγχρονο RH oplock στο αρχείο ενεργοποίησης με τα `FSCTL_REQUEST_OPLOCK`, `OPLOCK_LEVEL_CACHE_READ | OPLOCK_LEVEL_CACHE_HANDLE` και `REQUEST_OPLOCK_INPUT_FLAG_REQUEST`. Περιμένετε το επικαλυπτόμενο συμβάν και χρησιμοποιήστε την ολοκλήρωσή του ως ένδειξη για την αλλαγή διαδρομής. Η ειδοποίηση διακοπής RH oplock είναι συμβουλευτική και όχι απόδειξη ότι αποκλείεται κάθε λειτουργία που προκαλεί διένεξη, επομένως η δυνατότητα εκμετάλλευσης εξακολουθεί να εξαρτάται από την ακριβή ακολουθία ανοίγματος/αποκατάστασης του θύματος.<sup>[[5]](#references)[[7]](#references)</sup>
+3. Μετά τη διακοπή, καταργήστε τον κατάλογο-φύλλο με `FileDispositionInformationEx` (κλάση πληροφοριών 64), χρησιμοποιώντας τις σημαίες διαγραφής και σημασιολογίας POSIX, κλείστε τη λαβή του και εφαρμόστε ένα `IO_REPARSE_TAG_MOUNT_POINT` στον πλέον κενό γονικό κατάλογο με `FSCTL_SET_REPARSE_POINT_EX`. Το σημείο προσάρτησης ανακατευθύνει το αμετάβλητο επίθημα σε ένα προστατευμένο δέντρο, όπως το `\\SystemRoot\\System32\\WindowsPowerShell`· η ρύθμιση σημείου επανερμηνείας αποτυγχάνει αν ο κατάλογος δεν είναι κενός, γεγονός που εξηγεί το προηγούμενο βήμα διαγραφής.<sup>[[5]](#references)[[8]](#references)</sup>
+4. Συνεχίστε τη προνομιούχα ροή εργασιών. Αν επιλύσει ξανά τη συμβολοσειρά χωρίς να επαληθεύσει ότι η αλυσίδα καταλόγων και το τελικό αντικείμενο είναι εκείνα που είχαν προηγουμένως ελεγχθεί, η ίδια λογική διαδρομή οδηγεί πλέον στον προστατευμένο κατάλογο που έχει επιλέξει ο εισβολέας. Στο παράδειγμα, η επιτυχία ελέγχεται ανοίγοντας ξανά το `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\bcrypt.dll` για ανάγνωση/εγγραφή από την αρχική διεργασία· έτσι διακρίνεται το πρωτόγονο εγγραφής μέσω σύγχυσης του ενδιάμεσου από το μεταγενέστερο στάδιο εκτέλεσης κώδικα.<sup>[[5]](#references)</sup>
+5. Αντικαταστήστε το αρχείο που προκύπτει με την πραγματική DLL και ενεργοποιήστε έναν φορτωτή με αυξημένα δικαιώματα. Το PoC χρησιμοποιεί τα `CreateTransaction` + `CreateFileTransacted`, περικόπτει το αρχείο, αντιστοιχίζει την αντικατάσταση μεγέθους DLL, αντιγράφει το PE και κάνει commit· το TxF συνδέει τη λαβή αρχείου και τις επόμενες λειτουργίες που βασίζονται σε λαβές με τη συναλλαγή, αλλά πρόκειται για μηχανισμό αντικατάστασης μετά την κούρσα και όχι για την αιτία της αστοχίας του ορίου προνομίων.<sup>[[5]](#references)[[9]](#references)</sup>
+6. Τέλος, εκτελέστε μια υπάρχουσα προγραμματισμένη εργασία με αυξημένα δικαιώματα, της οποίας το εκτελέσιμο αναζητά το φυτεμένο παρακείμενο όνομα αρχείου. Το FalconFlank καλεί το `\\Microsoft\\Windows\\Application Experience\\MareBackup`, περιμένει να συνδεθεί η DLL στο `\\??\\pipe\\FALCONFLANK` και, στη συνέχεια, διαγράφει το φυτεμένο αρχείο. Μην υποθέτετε συγκεκριμένο token που θα προκύψει μόνο από το όνομα της εργασίας—επαληθεύστε τη διεργασία που εκκινήθηκε, τη διαδρομή της λειτουργικής μονάδας, το επίπεδο ακεραιότητας και το token στην έκδοση που δοκιμάστηκε.<sup>[[5]](#references)</sup>
 
-### Detection and PoC triage
+Επομένως, το βασικό ερώτημα του ελέγχου δεν είναι «επικυρώνει η υπηρεσία την αρχική διαδρομή εισόδου;» αλλά «παραμένει κάθε προνομιούχα μεταβολή συνδεδεμένη με τα ίδια ανοιγμένα αντικείμενα αρχείων και καταλόγων που επικυρώθηκαν;» Η διατήρηση των λαβών κατά τον έλεγχο και τη χρήση, το άνοιγμα θυγατρικών αντικειμένων ως προς μια έμπιστη λαβή καταλόγου, η απόρριψη μη αναμενόμενων ετικετών reparse και η επανεπικύρωση της ταυτότητας του αρχείου πριν από τη μεταβολή εξαλείφουν αυτή την κατηγορία σφαλμάτων αντικατάστασης διαδρομής.<sup>[[1]](#references)[[8]](#references)</sup>
 
-Το high-signal detection συσχετίζει τη namespace transition με τον privileged consumer: ένα OLE header κάτω από DLL basename σε GUID-named temporary tree, ένα oplock break, POSIX-style removal του leaf directory, δημιουργία mount point που στοχεύει protected Windows directory και δημιουργία ή τροποποίηση του ίδιου basename κάτω από αυτόν τον destination. Για το public example, προσθέστε τα `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\bcrypt.dll`, manual execution του `MareBackup` και τη named pipe `FALCONFLANK` ως πιο στενά pivots· κανένα από αυτά δεν επαρκεί μόνο του.<sup>[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="detection-and-poc-triage"></span>Ανίχνευση και διαλογή PoC
 
-Κατά την αναπαραγωγή του PoC, λάβετε υπόψη τρία reliability defects στο published source: καλεί το `FlushFileBuffers` με pointer προς το embedded byte-array αντί για το file handle, ελέγχει ένα stale `HRESULT` μετά τα `GetFolder`, `GetTask` και `Run`, και χρησιμοποιεί unbounded retry/wait loops για directory deletion, reparse creation, το oplock event και το pipe connection.<sup>[[5]](#references)</sup>
+Η ανίχνευση με υψηλή διαγνωστική αξία συσχετίζει τη μετάβαση χώρου ονομάτων με τον προνομιούχο καταναλωτή: μια κεφαλίδα OLE με όνομα DLL σε προσωρινό δέντρο με όνομα GUID, ένα συμβάν oplock break, αφαίρεση του φύλλου καταλόγου με σημασιολογία POSIX, δημιουργία σημείου προσάρτησης που στοχεύει σε προστατευμένο κατάλογο των Windows και δημιουργία ή τροποποίηση αρχείου με το ίδιο βασικό όνομα κάτω από αυτόν τον προορισμό. Για το δημόσιο παράδειγμα, προσθέστε το `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\bcrypt.dll`, τη μη αυτόματη εκτέλεση του `MareBackup` και τον επώνυμο αγωγό `FALCONFLANK` ως πιο συγκεκριμένα σημεία αναζήτησης· κανένα δεν αρκεί από μόνο του.<sup>[[5]](#references)</sup>
 
-## Operational considerations
+Κατά την αναπαραγωγή του PoC, λάβετε υπόψη τρία ελαττώματα αξιοπιστίας στον δημοσιευμένο πηγαίο κώδικα: καλεί το `FlushFileBuffers` με τον δείκτη του ενσωματωμένου πίνακα byte αντί για τη λαβή του αρχείου, ελέγχει ένα παρωχημένο `HRESULT` μετά το `GetFolder`, τα `GetTask` και `Run`, και χρησιμοποιεί απεριόριστους βρόχους επανάληψης/αναμονής για τη διαγραφή καταλόγου, τη δημιουργία reparse, το συμβάν oplock και τη σύνδεση αγωγού.<sup>[[5]](#references)</sup>
 
-- **Συνδυασμός primitives** – Μπορείτε να χρησιμοποιήσετε ένα long name *ανά level* σε ένα directory chain για ακόμη μεγαλύτερο latency, μέχρι να εξαντλήσετε το μέγεθος του `UNICODE_STRING`.
-- **One-shot bugs** – Το διευρυμένο window (από δεκάδες microseconds έως minutes) καθιστά ρεαλιστικά τα “single trigger” bugs όταν συνδυάζονται με CPU affinity pinning ή hypervisor-assisted preemption.
-- **Side effects** – Η slowdown επηρεάζει μόνο το malicious path, επομένως η συνολική system performance παραμένει ανεπηρέαστη· οι defenders σπάνια θα το παρατηρήσουν, εκτός αν παρακολουθούν την ανάπτυξη του namespace.
-- **Cleanup** – Διατηρήστε handles σε κάθε directory/object που δημιουργείτε, ώστε να μπορείτε να καλέσετε `NtMakeTemporaryObject`/`NtClose` αργότερα. Διαφορετικά, unbounded directory chains ενδέχεται να παραμείνουν μετά από reboot.
-- **File-system races** – Αν το vulnerable path τελικά επιλύεται μέσω NTFS, μπορείτε να τοποθετήσετε ένα Oplock (π.χ. το `SetOpLock.exe` από το ίδιο toolkit) στο backing file ενώ εκτελείται το OM slowdown, παγώνοντας τον consumer για επιπλέον milliseconds χωρίς να τροποποιήσετε το OM graph.<sup>[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="operational-considerations"></span>Λειτουργικές επισημάνσεις
 
-## Defensive notes
+- **Συνδυασμός πρωτογενών μηχανισμών** – Μπορείτε να χρησιμοποιήσετε μεγάλο όνομα *σε κάθε επίπεδο* μιας αλυσίδας καταλόγων για ακόμη μεγαλύτερη καθυστέρηση, μέχρι να εξαντληθεί το μέγεθος του `UNICODE_STRING`.
+- **Σφάλματα μίας προσπάθειας** – Το διευρυμένο χρονικό παράθυρο (από δεκάδες μικροδευτερόλεπτα έως λεπτά) καθιστά ρεαλιστικά τα σφάλματα «ενεργοποίησης με μία προσπάθεια», όταν συνδυάζονται με δέσμευση συνάφειας CPU ή προεκτόπιση με τη βοήθεια hypervisor.
+- **Παρενέργειες** – Η επιβράδυνση επηρεάζει μόνο τη κακόβουλη διαδρομή, επομένως η συνολική απόδοση του συστήματος παραμένει ανεπηρέαστη· οι αμυνόμενοι σπάνια θα την αντιληφθούν, εκτός αν παρακολουθούν την αύξηση του χώρου ονομάτων.
+- **Εκκαθάριση** – Διατηρήστε λαβές για κάθε κατάλογο/αντικείμενο που δημιουργείτε, ώστε να μπορείτε να καλέσετε στη συνέχεια τα `NtMakeTemporaryObject`/`NtClose`. Διαφορετικά, απεριόριστες αλυσίδες καταλόγων ενδέχεται να παραμείνουν και μετά από επανεκκινήσεις.
+- **Κούρσες συστήματος αρχείων** – Αν η ευάλωτη διαδρομή επιλύεται τελικά μέσω NTFS, μπορείτε να προσθέσετε ένα Oplock (π.χ. το `SetOpLock.exe` από την ίδια εργαλειοθήκη) στο υποκείμενο αρχείο όσο εκτελείται η επιβράδυνση OM, παγώνοντας τον καταναλωτή για επιπλέον χιλιοστά του δευτερολέπτου χωρίς να αλλάξετε το γράφημα OM.<sup>[[2]](#references)</sup>
 
-- Ο kernel code που βασίζεται σε named objects πρέπει να επανεπικυρώνει το security-sensitive state *μετά* το open ή να λαμβάνει reference πριν από το check, κλείνοντας το TOCTOU gap.
-- Επιβάλετε upper bounds στο OM path depth/length πριν από το dereferencing user-controlled names. Η απόρριψη υπερβολικά μεγάλων names αναγκάζει τους attackers να επιστρέψουν στο microsecond window.
-- Instrument το object manager namespace growth (ETW `Microsoft-Windows-Kernel-Object`) για τον εντοπισμό ύποπτων chains με χιλιάδες components κάτω από το `\BaseNamedObjects`.
+## <span class="translation-source-anchor" id="defensive-notes"></span>Αμυντικές σημειώσεις
+
+- Ο κώδικας πυρήνα που βασίζεται σε επώνυμα αντικείμενα πρέπει να επανεπικυρώνει την κατάσταση που αφορά την ασφάλεια *μετά* το άνοιγμα ή να λαμβάνει αναφορά πριν από τον έλεγχο (κλείνοντας το κενό TOCTOU).
+- Επιβάλετε ανώτατα όρια στο βάθος/μήκος διαδρομής OM πριν από την αποαναφορά ονομάτων που ελέγχονται από τον χρήστη. Η απόρριψη υπερβολικά μεγάλων ονομάτων αναγκάζει τους επιτιθέμενους να επιστρέψουν στο παράθυρο μικροδευτερολέπτων.
+- Καταγράφετε την αύξηση του χώρου ονομάτων του object manager (ETW `Microsoft-Windows-Kernel-Object`) για να εντοπίζετε ύποπτες αλυσίδες χιλιάδων στοιχείων κάτω από το `\BaseNamedObjects`.
 
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
-- [1] [Project Zero – Τεχνικές Windows Exploitation: Κερδίζοντας Race Conditions με Path Lookups](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
-- [2] [googleprojectzero/symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)
+- [1] [Project Zero – Τεχνικές εκμετάλλευσης των Windows: Κερδίζοντας συνθήκες ανταγωνισμού με αναζητήσεις διαδρομών](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
+- [2] [googleprojectzero/εργαλεία-δοκιμών-συμβολικών-συνδέσμων](https://github.com/googleprojectzero/symboliclink-testing-tools)
 - [3] [MSNightmare/ShieldBreak](https://github.com/MSNightmare/ShieldBreak)
-- [4] [ShieldBreak.cpp (commit be016d8)](https://github.com/MSNightmare/ShieldBreak/blob/be016d8c18c8355a12753286c1ce9d5a48a0dab4/ShieldBreak.cpp)
-- [5] [FalconFlank.cpp (commit 702b574)](https://github.com/MSNightmare/FalconFlank/blob/702b57477a9f0a99ddabef56e7ebe6c1e99c2435/FalconFlank.cpp)
+- [4] [ShieldBreak.cpp (δέσμευση be016d8)](https://github.com/MSNightmare/ShieldBreak/blob/be016d8c18c8355a12753286c1ce9d5a48a0dab4/ShieldBreak.cpp)
+- [5] [FalconFlank.cpp (δέσμευση 702b574)](https://github.com/MSNightmare/FalconFlank/blob/702b57477a9f0a99ddabef56e7ebe6c1e99c2435/FalconFlank.cpp)
 - [6] [MSNightmare/FalconFlank](https://github.com/MSNightmare/FalconFlank)
-- [7] [Microsoft Learn - FSCTL_REQUEST_OPLOCK](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ni-winioctl-fsctl_request_oplock)
-- [8] [Microsoft Learn - FSCTL_SET_REPARSE_POINT_EX](https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/fsctl-set-reparse-point-ex)
+- [7] [Εκμάθηση Microsoft - FSCTL_REQUEST_OPLOCK](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ni-winioctl-fsctl_request_oplock)
+- [8] [Εκμάθηση Microsoft - FSCTL_SET_REPARSE_POINT_EX](https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/fsctl-set-reparse-point-ex)
 - [9] [Microsoft Learn - Πώς να χρησιμοποιήσετε το Transactional NTFS](https://learn.microsoft.com/en-us/windows/win32/fileio/how-to-use-transactional-ntfs)
 
 {{#include ../../banners/hacktricks-training.md}}

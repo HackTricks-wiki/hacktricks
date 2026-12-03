@@ -1,73 +1,75 @@
-# Secure Desktop Accessibility Registry Propagation LPE (RegPwn)
+# <span class="translation-source-anchor" id="secure-desktop-accessibility-registry-propagation-lpe-regpwn"></span>Κλιμάκωση δικαιωμάτων μέσω διάδοσης μητρώου προσβασιμότητας στην Ασφαλή επιφάνεια εργασίας (RegPwn)
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Επισκόπηση
+## <span class="translation-source-anchor" id="overview"></span>Επισκόπηση
 
-Οι δυνατότητες Windows Accessibility αποθηκεύουν τη διαμόρφωση του χρήστη στο HKCU και την προωθούν σε τοποθεσίες HKLM ανά session. Κατά τη μετάβαση σε **Secure Desktop** (οθόνη κλειδώματος ή προτροπή UAC), τα components του **SYSTEM** αντιγράφουν ξανά αυτές τις τιμές. Αν το **per-session HKLM key είναι εγγράψιμο από τον χρήστη**, γίνεται ένα privileged write choke point που μπορεί να ανακατευθυνθεί με **registry symbolic links**, επιτρέποντας ένα **arbitrary SYSTEM registry write**.<sup>[[1]](#references)</sup>
+Οι δυνατότητες προσβασιμότητας των Windows αποθηκεύουν τη διαμόρφωση χρήστη στο HKCU και τη μεταφέρουν σε θέσεις HKLM ανά περίοδο λειτουργίας. Κατά τη μετάβαση στην **Ασφαλή επιφάνεια εργασίας** (οθόνη κλειδώματος ή προτροπή UAC), τα στοιχεία **SYSTEM** αντιγράφουν ξανά αυτές τις τιμές. Αν το **κλειδί HKLM ανά περίοδο λειτουργίας είναι εγγράψιμο από τον χρήστη**, γίνεται ένα προνομιακό σημείο εγγραφής που μπορεί να ανακατευθυνθεί με **συμβολικούς συνδέσμους μητρώου**, επιτρέποντας **αυθαίρετη εγγραφή στο μητρώο ως SYSTEM**.<sup>[[1]](#references)</sup>
 
-Η τεχνική RegPwn εκμεταλλεύεται αυτή την αλυσίδα propagation με ένα μικρό race window, το οποίο σταθεροποιείται μέσω ενός **opportunistic lock (oplock)** σε ένα αρχείο που χρησιμοποιείται από το `osk.exe`.<sup>[[1]](#references)</sup>
+Η τεχνική RegPwn εκμεταλλεύεται αυτήν την αλυσίδα διάδοσης με ένα μικρό χρονικό παράθυρο αγώνα, το οποίο σταθεροποιείται μέσω ενός **opportunistic lock (oplock)** σε ένα αρχείο που χρησιμοποιείται από το `osk.exe`.<sup>[[1]](#references)</sup>
 
-## Αλυσίδα Registry Propagation (Accessibility -> Secure Desktop)
+## <span class="translation-source-anchor" id="registry-propagation-chain-accessibility---secure-desktop"></span>Αλυσίδα διάδοσης μητρώου (Προσβασιμότητα -> Ασφαλής επιφάνεια εργασίας)
 
-Παράδειγμα feature: **On-Screen Keyboard** (`osk`). Οι σχετικές τοποθεσίες είναι:
+Παράδειγμα δυνατότητας: **Πληκτρολόγιο οθόνης** (`osk`). Οι σχετικές θέσεις είναι:
 
-- **Λίστα feature σε επίπεδο συστήματος**:
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs`
-- **Διαμόρφωση ανά χρήστη (user-writable)**:
-- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
-- **Διαμόρφωση HKLM ανά session (δημιουργείται από το `winlogon.exe`, user-writable)**:
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
-- **Secure desktop/default user hive (context SYSTEM)**:
-- `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+- **Λίστα δυνατοτήτων για όλο το σύστημα**:
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATs`
+- **Διαμόρφωση ανά χρήστη (εγγράψιμη από τον χρήστη)**:
+  - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+- **Διαμόρφωση HKLM ανά περίοδο λειτουργίας (δημιουργείται από το `winlogon.exe`, εγγράψιμη από τον χρήστη)**:
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
+- **Κυψέλη μητρώου ασφαλούς επιφάνειας εργασίας/προεπιλεγμένου χρήστη (πλαίσιο SYSTEM)**:
+  - `HKU\.DEFAULT\Software\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 
-Η propagation κατά τη μετάβαση σε secure desktop (απλοποιημένη):
+Διάδοση κατά τη μετάβαση σε ασφαλή επιφάνεια εργασίας (απλοποιημένα):
 
-1. Το user `atbroker.exe` αντιγράφει το `HKCU\...\ATConfig\osk` στο `HKLM\...\Session<session id>\ATConfig\osk`.
-2. Το **SYSTEM** `atbroker.exe` αντιγράφει το `HKLM\...\Session<session id>\ATConfig\osk` στο `HKU\.DEFAULT\...\ATConfig\osk`.
-3. Το **SYSTEM** `osk.exe` αντιγράφει το `HKU\.DEFAULT\...\ATConfig\osk` πίσω στο `HKLM\...\Session<session id>\ATConfig\osk`.
+1. Ο **χρήστης `atbroker.exe`** αντιγράφει το `HKCU\...\ATConfig\osk` στο `HKLM\...\Session<session id>\ATConfig\osk`.
+2. Το **SYSTEM `atbroker.exe`** αντιγράφει το `HKLM\...\Session<session id>\ATConfig\osk` στο `HKU\.DEFAULT\...\ATConfig\osk`.
+3. Το **SYSTEM `osk.exe`** αντιγράφει το `HKU\.DEFAULT\...\ATConfig\osk` πίσω στο `HKLM\...\Session<session id>\ATConfig\osk`.
 
-Αν το HKLM subtree του session είναι εγγράψιμο από τον χρήστη, τα βήματα 2/3 παρέχουν ένα SYSTEM write μέσω μιας τοποθεσίας που ο χρήστης μπορεί να αντικαταστήσει.<sup>[[1]](#references)</sup>
+Αν το υποδέντρο HKLM της περιόδου λειτουργίας είναι εγγράψιμο από τον χρήστη, τα βήματα 2/3 παρέχουν δυνατότητα εγγραφής ως SYSTEM μέσω μιας θέσης που ο χρήστης μπορεί να αντικαταστήσει.<sup>[[1]](#references)</sup>
 
-## Primitive: Arbitrary SYSTEM Registry Write μέσω Registry Links
+## <span class="translation-source-anchor" id="primitive-arbitrary-system-registry-write-via-registry-links"></span>Πρωτογενής δυνατότητα: Αυθαίρετη εγγραφή στο μητρώο ως SYSTEM μέσω συνδέσμων μητρώου
 
-Αντικαταστήστε το user-writable per-session key με ένα **registry symbolic link** που δείχνει σε έναν προορισμό της επιλογής του attacker. Όταν πραγματοποιηθεί το SYSTEM copy, ακολουθεί το link και γράφει τιμές που ελέγχει ο attacker στο arbitrary target key.
+Αντικαταστήστε το εγγράψιμο από τον χρήστη κλειδί ανά περίοδο λειτουργίας με έναν **συμβολικό σύνδεσμο μητρώου** που δείχνει σε έναν προορισμό της επιλογής του εισβολέα. Όταν πραγματοποιηθεί η αντιγραφή από το SYSTEM, ακολουθεί τον σύνδεσμο και γράφει τιμές που ελέγχονται από τον εισβολέα στο αυθαίρετο κλειδί-στόχο.
 
 Βασική ιδέα:
 
-- Victim write target (user-writable):
-- `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
-- Ο attacker αντικαθιστά αυτό το key με ένα **registry link** προς οποιοδήποτε άλλο key.
-- Το **SYSTEM** εκτελεί το copy και γράφει στο key της επιλογής του attacker με SYSTEM permissions.
+- Προορισμός εγγραφής του θύματος (εγγράψιμος από τον χρήστη):
+  - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\Session<session id>\ATConfig\osk`
+- Ο εισβολέας αντικαθιστά αυτό το κλειδί με έναν **σύνδεσμο μητρώου** προς οποιοδήποτε άλλο κλειδί.
+- Το SYSTEM πραγματοποιεί την αντιγραφή και γράφει στο κλειδί που επέλεξε ο εισβολέας με δικαιώματα SYSTEM.
 
-Αυτό παρέχει ένα **arbitrary SYSTEM registry write** primitive.<sup>[[1]](#references)</sup>
+Αυτό παρέχει μια πρωτογενή δυνατότητα **αυθαίρετης εγγραφής στο μητρώο ως SYSTEM** .<sup>[[1]](#references)</sup>
 
-## Κερδίζοντας το Race Window με Oplocks
+## <span class="translation-source-anchor" id="winning-the-race-window-with-oplocks"></span>Κερδίζοντας το παράθυρο χρονισμού με Oplocks
 
-Υπάρχει ένα σύντομο timing window μεταξύ της εκκίνησης του **SYSTEM `osk.exe`** και της εγγραφής του per-session key. Για να γίνει αξιόπιστο, το exploit τοποθετεί ένα **oplock** σε:
+Υπάρχει ένα σύντομο παράθυρο χρονισμού ανάμεσα στην εκκίνηση του **SYSTEM `osk.exe`** και την εγγραφή του κλειδιού ανά συνεδρία. Για να είναι αξιόπιστη η διαδικασία, το exploit τοποθετεί ένα **oplock** στο:
+
 ```
 C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml
 ```
-Όταν ενεργοποιείται το oplock, ο attacker αντικαθιστά το per-session κλειδί HKLM με ένα registry link, αφήνει την εγγραφή από το SYSTEM να ολοκληρωθεί και στη συνέχεια αφαιρεί το link.<sup>[[1]](#references)</sup>
 
-## Παράδειγμα Ροής Exploitation (Υψηλού Επιπέδου)
+Όταν ενεργοποιηθεί το oplock, ο εισβολέας αντικαθιστά το κλειδί HKLM ανά συνεδρία με έναν σύνδεσμο μητρώου, αφήνει να ολοκληρωθεί η εγγραφή από το SYSTEM και μετά αφαιρεί τον σύνδεσμο.<sup>[[1]](#references)</sup>
 
-1. Λάβετε το τρέχον **session ID** από το access token.
-2. Εκκινήστε ένα κρυφό instance του `osk.exe` και περιμένετε για λίγο (ώστε να ενεργοποιηθεί το oplock).
-3. Γράψτε τιμές που ελέγχει ο attacker στο:
-- `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
+## <span class="translation-source-anchor" id="example-exploitation-flow-high-level"></span>Ροή εκμετάλλευσης (σε υψηλό επίπεδο)
+
+1. Λάβετε το τρέχον **αναγνωριστικό συνεδρίας** από το διακριτικό πρόσβασης.
+2. Εκκινήστε ένα κρυφό στιγμιότυπο του `osk.exe` και περιμένετε για λίγο (ώστε να διασφαλίσετε ότι θα ενεργοποιηθεί το oplock).
+3. Εγγράψτε τιμές που ελέγχει ο εισβολέας στα εξής:
+   - `HKCU\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Accessibility\ATConfig\osk`
 4. Ορίστε ένα **oplock** στο `C:\Program Files\Common Files\microsoft shared\ink\fsdefinitions\oskmenu.xml`.
-5. Ενεργοποιήστε το **Secure Desktop** (`LockWorkstation()`), προκαλώντας την εκκίνηση των SYSTEM `atbroker.exe` / `osk.exe`.
-6. Κατά την ενεργοποίηση του oplock, αντικαταστήστε το `HKLM\...\Session<session id>\ATConfig\osk` με ένα **registry link** προς έναν αυθαίρετο στόχο.
-7. Περιμένετε για λίγο ώστε να ολοκληρωθεί το SYSTEM copy και στη συνέχεια αφαιρέστε το link.<sup>[[1]](#references)</sup>
+5. Ενεργοποιήστε την **Ασφαλή επιφάνεια εργασίας** (`LockWorkstation()`), ώστε να εκκινηθούν τα SYSTEM `atbroker.exe` / `osk.exe`.
+6. Όταν ενεργοποιηθεί το oplock, αντικαταστήστε το `HKLM\...\Session<session id>\ATConfig\osk` με έναν **σύνδεσμο μητρώου** προς έναν αυθαίρετο στόχο.
+7. Περιμένετε για λίγο να ολοκληρωθεί η αντιγραφή από το SYSTEM και, στη συνέχεια, αφαιρέστε τον σύνδεσμο.<sup>[[1]](#references)</sup>
 
-## Μετατροπή του Primitive σε Εκτέλεση ως SYSTEM
+## <span class="translation-source-anchor" id="converting-the-primitive-to-system-execution"></span>Μετατροπή του πρωτογενούς μηχανισμού σε εκτέλεση ως SYSTEM
 
-Μια απλή αλυσίδα είναι η αντικατάσταση μιας τιμής **service configuration** (π.χ. `ImagePath`) και στη συνέχεια η εκκίνηση του service. Το RegPwn PoC αντικαθιστά το `ImagePath` του **`msiserver`** και το ενεργοποιεί με τη δημιουργία του **MSI COM object**, με αποτέλεσμα την εκτέλεση κώδικα ως **SYSTEM**.<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup>
+Μια απλή ακολουθία είναι η αντικατάσταση μιας τιμής **ρύθμισης παραμέτρων υπηρεσίας** (π.χ. `ImagePath`) και στη συνέχεια η εκκίνηση της υπηρεσίας. Το PoC του RegPwn αντικαθιστά το `ImagePath` του **`msiserver`** και το ενεργοποιεί δημιουργώντας ένα στιγμιότυπο του **αντικειμένου COM του MSI**, με αποτέλεσμα την εκτέλεση κώδικα ως **SYSTEM** .<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup>
 
-## Σχετικά
+## <span class="translation-source-anchor" id="related"></span>Σχετικά
 
-Για άλλες συμπεριφορές του Secure Desktop / UIAccess, δείτε:
+Για άλλες συμπεριφορές της Ασφαλούς επιφάνειας εργασίας / του UIAccess, δείτε:
 
 {{#ref}}
 uiaccess-admin-protection-bypass.md
@@ -76,6 +78,6 @@ uiaccess-admin-protection-bypass.md
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
 - [1] [RIP RegPwn](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
-- [2] [RegPwn PoC](https://github.com/mdsecactivebreach/RegPwn)
+- [2] [PoC του RegPwn](https://github.com/mdsecactivebreach/RegPwn)
 
 {{#include ../../banners/hacktricks-training.md}}
