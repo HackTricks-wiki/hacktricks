@@ -1,168 +1,170 @@
-# उन्नत Network Privacy Architectures
+# <span class="translation-source-anchor" id="उननत-network-privacy-architectures"></span><span class="translation-source-anchor" id="advanced-network-privacy-architectures"></span>उन्नत नेटवर्क गोपनीयता संरचनाएँ
 
 {{#include ../banners/hacktricks-training.md}}
 
-Complexity तभी उपयोगी होती है जब वह किसी विशिष्ट observer या failure mode को हटाती है। एक unique tunnel stack, custom packet shape, rare user agent या बार-बार बदलता infrastructure, हजारों लोगों द्वारा उपयोग किए जाने वाले standard configuration की तुलना में अधिक मजबूत fingerprint बन सकता है।
+जटिलता तभी उपयोगी है जब वह किसी विशिष्ट पर्यवेक्षक या विफलता के तरीके को हटाती हो। अनोखा टनल स्टैक, कस्टम पैकेट आकार, दुर्लभ यूज़र एजेंट या बार-बार बदलता बुनियादी ढाँचा, हज़ारों लोगों द्वारा इस्तेमाल किए जाने वाले मानक कॉन्फ़िगरेशन से भी अधिक विशिष्ट पहचान-चिह्न बन सकता है।
 
-[Anonymous Internet Access Technique Catalog](anonymous-internet-access-techniques.md) सामान्य `Pros`/`Cons`/`Procedure`/`Detection` schema प्रदान करता है। यह page अधिक complex architectures और trust boundaries का विस्तार करता है।
+[अनाम इंटरनेट एक्सेस तकनीक सूची](anonymous-internet-access-techniques.md) में सामान्य `Pros`/`Cons`/`Procedure`/`Detection` स्कीमा दिया गया है। यह पृष्ठ अधिक जटिल संरचनाओं और विश्वास-सीमाओं का विस्तार से वर्णन करता है।
 
-इसलिए advanced goal **knowledge का separation** है: किसी भी ordinary component के पास एक ही समय में user identity, destination, plaintext और long-term activity history नहीं होनी चाहिए। इसका अर्थ invisibility नहीं है, और collusion, legal process, endpoint compromise या end-to-end traffic correlation अभी भी path को reconstruct कर सकते हैं।
+इसलिए उन्नत लक्ष्य है **जानकारी का पृथक्करण**: किसी भी सामान्य घटक के पास एक साथ उपयोगकर्ता की पहचान, गंतव्य, सादा-पाठ और दीर्घकालिक गतिविधि इतिहास नहीं होना चाहिए। यह अदृश्यता नहीं है, और मिलीभगत, कानूनी प्रक्रिया, एंडपॉइंट का समझौता या शुरू से अंत तक ट्रैफ़िक का सहसंबंध फिर भी रास्ते का पुनर्निर्माण कर सकता है।
 
-## Architecture selection
+## <span class="translation-source-anchor" id="architecture-selection"></span>आर्किटेक्चर का चयन
 
-| Pattern | प्राप्त property | नया trust/failure | उपयुक्त उपयोग |
+| पैटर्न | प्राप्त विशेषता | नया विश्वास/विफलता जोखिम | उपयुक्त उपयोग |
 |---|---|---|---|
-| Standard Tor Browser | Shared browser fingerprint और multi-relay path | Low latency traffic correlation की अनुमति देती है | General anonymous web browsing |
-| Tor bridge + pluggable transport | Direct Tor blocking/classification को कठिन बनाता है | Bridge/transport का अभी भी पता लगाया जा सकता है; bridge source जानता है | Censored networks |
-| Onion service | Service IP छिपाता है; exit से बचाता है; onion identity को authenticate करता है | Onion key और server endpoint critical assets बन जाते हैं | Private publishing, intake या administration |
-| Independent ingress + egress relays | सामान्यतः कोई single relay source और destination दोनों नहीं देखता | Operators collude कर सकते हैं; timing दोनों से होकर गुजरती है | High-performance supported applications |
-| Oblivious HTTP | Source IP को encrypted stateless HTTP request से अलग करता है | Application, relay और gateway support आवश्यक है | Telemetry, queries, session state के बिना submissions |
-| VPN-only workload namespace | Kernel-enforced clear-network route की अनुपस्थिति | VPN अभी भी दोनों ends देखता है; host/root trusted रहता है | Authorized engagement tools और fixed egress |
-| Disposable remote browser | Destination को local browser/endpoint से isolate करता है | Workspace provider activity और login identity देखता है | Untrusted sites/files और controlled research |
-| I2P internal service | Separate inbound/outbound overlay tunnels; कोई official exits नहीं | छोटा/अलग ecosystem; long-running peer behavior | I2P के native services, ordinary web replacement नहीं |
-| Mixnet/asynchronous delivery | Delay, batching और cover traffic timing analysis का प्रतिरोध करते हैं | High latency, limited applications और maturity | ऐसे messages/tasks जिन्हें interaction की आवश्यकता नहीं होती |
+| मानक Tor Browser | साझा ब्राउज़र फ़िंगरप्रिंट और बहु-रिले पथ | कम विलंबता से ट्रैफ़िक सहसंबंध संभव होता है | सामान्य अनाम वेब ब्राउज़िंग |
+| Tor ब्रिज + प्लगेबल ट्रांसपोर्ट | Tor को सीधे ब्लॉक करना/वर्गीकृत करना कठिन बनाता है | ब्रिज/ट्रांसपोर्ट का अब भी पता लगाया जा सकता है; ब्रिज को स्रोत का पता चलता है | सेंसर किए गए नेटवर्क |
+| Onion सेवा | सेवा का IP छिपाती है; एग्ज़िट से बचती है; onion पहचान को प्रमाणित करती है | Onion कुंजी और सर्वर एंडपॉइंट महत्त्वपूर्ण परिसंपत्तियाँ बन जाते हैं | निजी प्रकाशन, सामग्री प्राप्त करना या प्रशासन |
+| स्वतंत्र इनग्रेसी और एग्रेस रिले | आम तौर पर किसी एक रिले को स्रोत और गंतव्य दोनों नहीं दिखते | ऑपरेटर मिलीभगत कर सकते हैं; समय-संबंधी संकेत दोनों छोरों को जोड़ते हैं | उच्च प्रदर्शन वाले समर्थित अनुप्रयोग |
+| ऑब्लिवियस HTTP | स्रोत IP को एन्क्रिप्टेड, स्टेटलेस HTTP अनुरोध से अलग करता है | एप्लिकेशन, रिले और गेटवे का समर्थन आवश्यक है | टेलीमेट्री, क्वेरी और सबमिशन—बिना सेशन स्थिति के |
+| केवल VPN के लिए वर्कलोड नेमस्पेस | कर्नेल द्वारा स्पष्ट नेटवर्क तक पहुँचने वाला मार्ग न होना लागू किया जाता है | VPN अब भी दोनों छोर देखता है; होस्ट/रूट पर भरोसा बना रहता है | अधिकृत एंगेजमेंट टूल और निश्चित आउटबाउंड कनेक्शन |
+| अस्थायी रिमोट ब्राउज़र | गंतव्य को स्थानीय ब्राउज़र/एंडपॉइंट से अलग रखा जाता है | वर्कस्पेस प्रदाता गतिविधि और लॉगिन पहचान देखता है | अविश्वसनीय साइटें/फ़ाइलें और नियंत्रित शोध |
+| I2P आंतरिक सेवा | अलग-अलग इनबाउंड/आउटबाउंड ओवरले टनल; कोई आधिकारिक एग्ज़िट नहीं | छोटा/अलग इकोसिस्टम; लंबे समय तक चलने वाले पीयर का व्यवहार | I2P की मूल सेवाएँ, सामान्य वेब का विकल्प नहीं |
+| मिक्सनेट/एसिंक्रोनस डिलीवरी | देरी, बैचिंग और कवर ट्रैफ़िक समय-विश्लेषण का प्रतिरोध करते हैं | अधिक विलंबता, सीमित एप्लिकेशन और कम परिपक्वता | ऐसे संदेश/कार्य जिनमें परस्पर संवाद की आवश्यकता नहीं |
 
-## Split-knowledge relays
+## <span class="translation-source-anchor" id="split-knowledge-relays"></span>विभाजित जानकारी वाले रिले
 
-दो-operator relay pattern किसी narrow application के लिए single VPN से बेहतर प्रदर्शन कर सकता है:
+दो ऑपरेटरों वाला रिले पैटर्न किसी सीमित अनुप्रयोग के लिए एकल VPN से बेहतर प्रदर्शन कर सकता है:
+
 ```text
 client identity/IP
-|
-ingress relay -- sees client, not clear request/destination detail
-|
-encrypted request
-|
-egress gateway -- sees request/destination, not client IP
-|
-target service
+        |
+ ingress relay -- sees client, not clear request/destination detail
+        |
+ encrypted request
+        |
+ egress gateway -- sees request/destination, not client IP
+        |
+ target service
 ```
-Apple Private Relay एक deployed example है: Apple ingress संचालित करता है, जबकि एक अलग content provider egress संचालित करता है, इसलिए सामान्यतः इनमें से कोई भी client IP और browsing destination दोनों नहीं देखता।<sup>[[1]](#references)</sup> यह product-specific Safari/DNS privacy service है, all-device anonymity network नहीं, और यह जानबूझकर coarse region बनाए रखता है।
 
-Oblivious HTTP (OHTTP) एक सीमित application pattern को standardize करता है। relay client और encrypted gateway traffic देखता है; gateway HTTP message को decrypt करता है, लेकिन client के बजाय relay को देखता है। RFC 9458 चेतावनी देता है कि इसके लिए इच्छुक relay/gateway support आवश्यक है, यह cookies/authentication/session state के बिना requests के लिए सबसे उपयुक्त है, और traffic analysis को अपनी guarantees से बाहर रखता है।<sup>[[2]](#references)</sup>
+Apple Private Relay एक लागू किया गया उदाहरण है: Apple प्रवेश बिंदु संचालित करता है, जबकि कोई अन्य सामग्री प्रदाता निकास बिंदु संचालित करता है, इसलिए आम तौर पर इनमें से कोई भी क्लाइंट IP और ब्राउज़िंग गंतव्य—दोनों नहीं देखता।<sup>[[1]](#references)</sup> यह Safari/DNS की एक उत्पाद-विशिष्ट गोपनीयता सेवा है, सभी डिवाइसों के लिए गुमनामी नेटवर्क नहीं, और यह जानबूझकर मोटे स्तर का क्षेत्रीय स्थान बनाए रखती है।
 
-### Design checklist
+Oblivious HTTP (OHTTP) एक अधिक सीमित अनुप्रयोग-पैटर्न को मानकीकृत करता है। रिले क्लाइंट और एन्क्रिप्ट किए गए गेटवे ट्रैफ़िक को देखता है; गेटवे HTTP संदेश को डिक्रिप्ट करता है, लेकिन क्लाइंट को नहीं, रिले को देखता है। RFC 9458 चेतावनी देता है कि इसके लिए इच्छुक रिले/गेटवे समर्थन आवश्यक है, यह कुकीज़/प्रमाणीकरण/सत्र स्थिति के बिना अनुरोधों के लिए सबसे उपयुक्त है, और इसकी गारंटियों में ट्रैफ़िक विश्लेषण शामिल नहीं है।<sup>[[2]](#references)</sup>
 
-1. सुरक्षित किए जाने वाले exact application messages परिभाषित करें; arbitrary authenticated web sessions को चुपचाप proxy न करें।
-2. जहाँ संभव हो, अलग administration, credentials, logging और legal control वाली independently operated ingress और egress organizations का उपयोग करें।
-3. Application request को gateway के लिए encrypt करें, ताकि ingress उसे पढ़ न सके।
-4. उपयुक्त layer पर client-derived forwarding headers, TLS identifiers और stable per-user tokens हटाएँ।
-5. Unique keys, cookies या payload fields से बचें, जो transport separation के बावजूद gateway को requests को फिर से link करने दें।
-6. दोनों sides पर logs को aggregate, minimize और expire करें; collusion और compelled-disclosure risk को document करें।
-7. Padding या batching का उपयोग केवल reviewed protocol के अनुसार करें। Homemade traffic shaping correlation रोकने के बजाय unique signature बना सकती है।
-8. Controlled canary requests के साथ test करें और तुलना करें कि client, ingress, gateway और target में से प्रत्येक क्या record करता है।
+### <span class="translation-source-anchor" id="design-checklist"></span>डिज़ाइन जाँच-सूची
 
-सामान्य interactive browsing के लिए private OHTTP proxy बनाने के बजाय Tor Browser का उपयोग करें। OHTTP supported application transaction को protect करता है, full browser identity को नहीं।
+1. सुरक्षित किए जाने वाले सटीक अनुप्रयोग संदेशों को परिभाषित करें; बिना बताए मनमाने प्रमाणीकृत वेब सत्रों को प्रॉक्सी न करें।
+2. जहाँ संभव हो, अलग प्रशासन, क्रेडेंशियल, लॉगिंग और कानूनी नियंत्रण वाले स्वतंत्र रूप से संचालित प्रवेश और निकास संगठनों का उपयोग करें।
+3. अनुप्रयोग अनुरोध को गेटवे के लिए एन्क्रिप्ट करें, ताकि प्रवेश बिंदु उसे पढ़ न सके।
+4. उचित स्तर पर क्लाइंट से निकले फ़ॉरवर्डिंग हेडर, TLS पहचानकर्ता और स्थिर प्रति-उपयोगकर्ता टोकन हटाएँ।
+5. ऐसी विशिष्ट कुंजियों, कुकीज़ या पेलोड फ़ील्ड से बचें जो ट्रांसपोर्ट पृथक्करण के बावजूद गेटवे को अनुरोधों को फिर से जोड़ने दें।
+6. दोनों पक्षों पर लॉग को समेकित करें, न्यूनतम रखें और उनकी अवधि समाप्त करें; मिलीभगत और बाध्य प्रकटीकरण के जोखिम का दस्तावेज़ बनाएँ।
+7. पैडिंग या बैचिंग केवल समीक्षा किए गए प्रोटोकॉल के अनुसार करें। घर पर बनाया गया ट्रैफ़िक आकार-निर्धारण सहसंबंध को रोके बिना एक विशिष्ट हस्ताक्षर बना सकता है।
+8. नियंत्रित कैनरी अनुरोधों से परीक्षण करें और तुलना करें कि क्लाइंट, प्रवेश बिंदु, गेटवे और लक्ष्य में से प्रत्येक क्या रिकॉर्ड करता है।
 
-## Enforce the route per workload
+सामान्य इंटरैक्टिव ब्राउज़िंग के लिए, निजी OHTTP प्रॉक्सी बनाने के बजाय Tor Browser का उपयोग करें। OHTTP समर्थित अनुप्रयोग लेन-देन की रक्षा करता है, पूरे ब्राउज़र की पहचान की नहीं।
 
-केवल mutable host routes पर आधारित kill switch DHCP renewal, sleep/wake, IPv6 changes या tunnel crash के दौरान fail हो सकता है। एक मजबूत Linux pattern किसी container या network namespace को केवल loopback interface और tunnel interface देता है। WireGuard document करता है कि interface को physical namespace में बनाया जा सकता है, workload namespace में move किया जा सकता है, और उसका encrypted UDP socket original namespace में रखा जा सकता है।<sup>[[3]](#references)</sup>
+## <span class="translation-source-anchor" id="enforce-the-route-per-workload"></span>प्रत्येक वर्कलोड के लिए मार्ग लागू करें
 
-### Deployment pattern
+केवल बदल सकने वाले होस्ट रूट पर आधारित किल स्विच DHCP नवीनीकरण, स्लीप/वेक, IPv6 परिवर्तन या टनल क्रैश के दौरान विफल हो सकता है। Linux का एक अधिक मज़बूत पैटर्न कंटेनर या नेटवर्क नेमस्पेस को केवल लूपबैक इंटरफ़ेस और टनल इंटरफ़ेस देता है। WireGuard के दस्तावेज़ बताते हैं कि इंटरफ़ेस को भौतिक नेमस्पेस में बनाया जा सकता है, वर्कलोड नेमस्पेस में ले जाया जा सकता है, और उसका एन्क्रिप्टेड UDP सॉकेट मूल नेमस्पेस में बना रह सकता है।<sup>[[3]](#references)</sup>
 
-1. इसे पहले disposable/local-console host पर बनाएं; namespace mistakes remote access हटा सकती हैं।
-2. Physical Ethernet/Wi-Fi interface और DHCP/supplicant को **physical** namespace में रखें।
-3. वहाँ WireGuard interface बनाएं, ताकि उसका encrypted transport socket physical-network access रखे।
-4. केवल WireGuard interface को **workload** namespace में move करें और इसे sole default route बनाएं।
-5. Workload को namespace-specific resolver दें, जो केवल tunnel के माध्यम से reachable हो। IPv6 को स्पष्ट रूप से account करें।
-6. Browser/tool container को उस namespace में no host networking, privileged capability, shared browser directory या personal credential agent के साथ चलाएं।
-7. Tunnel रोकें और verify करें कि workload controlled IPv4 या IPv6 endpoint को resolve या connect नहीं कर सकता।
-8. Workload namespace के बाहर endpoint roaming, DHCP renewal, suspend/resume और captive-portal handling test करें।
-9. Engagement accountability के लिए namespace/tunnel configuration hash और approved egress address log करें।
+### <span class="translation-source-anchor" id="deployment-pattern"></span>परिनियोजन पैटर्न
 
-यह **route enforcement** प्रदान करता है, VPN या engagement bastion से anonymity नहीं। Compromised host/root namespaces को inspect या change कर सकता है।
+1. इसे पहले किसी अस्थायी/स्थानीय-कंसोल होस्ट पर बनाएँ; नेमस्पेस की गलतियों से दूरस्थ पहुँच समाप्त हो सकती है।
+2. भौतिक Ethernet/Wi-Fi इंटरफ़ेस और DHCP/सप्लिकेंट को **भौतिक** नेमस्पेस में रखें।
+3. वहीं WireGuard इंटरफ़ेस बनाएँ, ताकि उसके एन्क्रिप्टेड ट्रांसपोर्ट सॉकेट को भौतिक नेटवर्क तक पहुँच मिले।
+4. केवल WireGuard इंटरफ़ेस को **वर्कलोड** नेमस्पेस में ले जाएँ और उसे एकमात्र डिफ़ॉल्ट मार्ग बनाएँ।
+5. वर्कलोड को एक नेमस्पेस-विशिष्ट रिज़ॉल्वर दें, जो केवल टनल के ज़रिए पहुँच योग्य हो। IPv6 का भी स्पष्ट रूप से ध्यान रखें।
+6. ब्राउज़र/टूल कंटेनर को उस नेमस्पेस में चलाएँ; होस्ट नेटवर्किंग, विशेषाधिकार-युक्त क्षमता, साझा ब्राउज़र डायरेक्टरी या निजी क्रेडेंशियल एजेंट का उपयोग न करें।
+7. टनल बंद करें और सत्यापित करें कि वर्कलोड किसी नियंत्रित IPv4 या IPv6 एंडपॉइंट का नाम हल नहीं कर सकता और न ही उससे कनेक्ट कर सकता है।
+8. वर्कलोड नेमस्पेस के बाहर एंडपॉइंट रोमिंग, DHCP नवीनीकरण, सस्पेंड/रिज़्यूम और कैप्टिव-पोर्टल हैंडलिंग का परीक्षण करें।
+9. जुड़ाव की जवाबदेही के लिए नेमस्पेस/टनल कॉन्फ़िगरेशन हैश और अनुमोदित ईग्रेस पता लॉग करें।
 
-## Tor bridges and pluggable transports
+यह **रूट प्रवर्तन** प्रदान करता है, VPN या एंगेजमेंट बैस्टियन से गुमनामी नहीं। यदि होस्ट/रूट से छेड़छाड़ हो जाए, तो नेमस्पेस की जाँच या उनमें बदलाव किया जा सकता है।
 
-Bridges non-public Tor entry relays होते हैं। Pluggable transports first-hop traffic को बदलते हैं, जिससे simple blocking या protocol classification कठिन हो जाती है। ये entry के बाद anonymous relay layers नहीं जोड़ते और broader timing correlation करने में सक्षम observer को defeat नहीं करते।
+## <span class="translation-source-anchor" id="tor-bridges-and-pluggable-transports"></span>Tor ब्रिज और प्लगेबल ट्रांसपोर्ट
 
-| Transport | First-hop approach | Practical tradeoff |
+ब्रिज, Tor के गैर-सार्वजनिक एंट्री रिले होते हैं। प्लगेबल ट्रांसपोर्ट पहले हॉप के ट्रैफ़िक को बदलते हैं, जिससे साधारण ब्लॉकिंग या प्रोटोकॉल वर्गीकरण कठिन हो जाता है। वे एंट्री के बाद अतिरिक्त अनाम रिले परतें नहीं जोड़ते और न ही व्यापक टाइमिंग सहसंबंध करने में सक्षम पर्यवेक्षक को विफल करते हैं।
+
+| ट्रांसपोर्ट | पहले हॉप का तरीका | व्यावहारिक समझौता |
 |---|---|---|
-| **obfs4** | Traffic को random दिखाता है और active probing का प्रतिरोध करता है | Known bridge address को फिर भी block किया जा सकता है |
-| **Snowflake** | Bridge तक पहुँचने के लिए short-lived volunteer WebRTC proxies का उपयोग करता है | Performance बदलता रहता है; broker/STUN/WebRTC patterns मौजूद हैं |
-| **WebTunnel** | Bridge traffic को HTTPS-like WebSocket tunnel में ले जाता है | Reachable web front पर निर्भर करता है और फिर भी classified हो सकता है |
+| **obfs4** | ट्रैफ़िक को यादृच्छिक जैसा दिखाता है और सक्रिय जाँच का प्रतिरोध करता है | ब्रिज के ज्ञात पते को फिर भी ब्लॉक किया जा सकता है |
+| **Snowflake** | ब्रिज तक पहुँचने के लिए अल्पकालिक स्वयंसेवी WebRTC प्रॉक्सी का उपयोग करता है | प्रदर्शन में उतार-चढ़ाव होता है; ब्रोकर/STUN/WebRTC पैटर्न मौजूद हैं |
+| **WebTunnel** | ब्रिज ट्रैफ़िक को HTTPS-जैसी WebSocket टनल में ले जाता है | यह पहुँच योग्य वेब फ्रंट पर निर्भर है और इसका वर्गीकरण फिर भी किया जा सकता है |
 
-Tor Project Snowflake और WebTunnel को censorship-circumvention transports के रूप में describe करता है, perfect indistinguishability के रूप में नहीं।<sup>[[4]](#references)</sup>
+Tor Project, Snowflake और WebTunnel को सेंसरशिप से बचने वाले ट्रांसपोर्ट के रूप में बताता है, न कि ऐसे ट्रांसपोर्ट के रूप में जिन्हें पहचानना पूरी तरह असंभव हो।<sup>[[4]](#references)</sup>
 
-### Safe workflow
+### <span class="translation-source-anchor" id="safe-workflow"></span>सुरक्षित कार्यप्रवाह
 
-1. Tor Browser के direct connection से शुरू करें। Bridge केवल तब जोड़ें जब local observer model में blocking या visibility इसे उचित ठहराए।
-2. Tor Project channels से प्राप्त built-in transports या bridge lines का उपयोग करें। Forums से random transport binaries या public bridge lists download न करें।
-3. जो supported option reliably connect करता हो और least complex हो, उसे आजमाएँ; चुने जाने का कारण record करें।
-4. Tor Browser को अन्यथा standard रखें। Bridge custom extensions, account logins या unusual browser settings को safe नहीं बनाता।
-5. Reconnect और clock correctness test करें। Transports को इस तरह बार-बार cycle न करें कि वही local observer distinctive sequence देख सके।
-6. यदि censor या network policy बदलती है तो reassess करें; कुछ locations में इसका उपयोग स्वयं sensitive या restricted हो सकता है।
+1. Tor Browser के सीधे कनेक्शन से शुरुआत करें। ब्रिज तभी जोड़ें जब ब्लॉकिंग या स्थानीय पर्यवेक्षक मॉडल में दृश्यता इसकी आवश्यकता उचित ठहराए।
+2. Tor Project के चैनलों से प्राप्त अंतर्निर्मित ट्रांसपोर्ट या ब्रिज लाइन का उपयोग करें। फ़ोरम से अनजान ट्रांसपोर्ट बाइनरी या सार्वजनिक ब्रिज सूचियाँ डाउनलोड न करें।
+3. सबसे कम जटिल समर्थित विकल्प आज़माएँ जो विश्वसनीय रूप से कनेक्ट हो; दर्ज करें कि इसे क्यों चुना गया।
+4. अन्यथा Tor Browser को मानक रूप में ही रखें। ब्रिज का उपयोग करने से कस्टम एक्सटेंशन, अकाउंट में लॉगिन या ब्राउज़र की असामान्य सेटिंग्स सुरक्षित नहीं हो जातीं।
+5. दोबारा कनेक्ट करके देखें और घड़ी की शुद्धता जाँचें। ट्रांसपोर्ट को बार-बार इस तरह न बदलें कि उसी स्थानीय पर्यवेक्षक को एक विशिष्ट क्रम दिखाई दे।
+6. सेंसर या नेटवर्क नीति में बदलाव होने पर फिर से आकलन करें; कुछ स्थानों पर इसका उपयोग अपने-आप में संवेदनशील या प्रतिबंधित हो सकता है।
 
-## Onion services as a private rendezvous
+## <span class="translation-source-anchor" id="onion-services-as-a-private-rendezvous"></span>निजी मिलन-बिंदु के रूप में onion सेवाएँ
 
-Onion service introduction points और rendezvous relays तक outbound Tor circuits बनाती है, इसलिए उसे public inbound port की आवश्यकता नहीं होती और onion protocol के माध्यम से उसका server IP expose नहीं होता। Client-to-service traffic Tor के भीतर रहता है और onion address service key को authenticate करता है।<sup>[[5]](#references)</sup>
+एक onion सेवा परिचय बिंदुओं और rendezvous रिले तक Tor सर्किट बनाती है, इसलिए उसे सार्वजनिक इनबाउंड पोर्ट की आवश्यकता नहीं होती और onion प्रोटोकॉल के ज़रिए उसका सर्वर IP उजागर नहीं होता। क्लाइंट से सेवा तक का ट्रैफ़िक Tor के भीतर रहता है और onion पता सेवा की कुंजी को प्रमाणित करता है।<sup>[[5]](#references)</sup>
 
-Lawful intake portal, private repository, administrative interface या engagement evidence drop के लिए:
+कानूनी रूप से संचालित इनटेक पोर्टल, निजी रिपॉज़िटरी, प्रशासनिक इंटरफ़ेस या एंगेजमेंट साक्ष्य ड्रॉप के लिए:
 
-1. Application को dedicated host/VM पर चलाएँ और उसे loopback या isolated Unix socket से bind करें।
-2. Tor को उसके official repository से install करें और official v3 onion-service setup का पालन करें; obsolete v2 instructions का कभी उपयोग न करें।
-3. Onion service private key को TLS/signing key की तरह protect करें। Stable identity आवश्यक होने पर ही इसका backup लें।
-4. Closed group के लिए onion-service client authorization जोड़ें और credentials को independently authenticated channel से deliver करें।<sup>[[6]](#references)</sup>
-5. Origin को third-party fonts, analytics, updates या webhooks fetch करने से रोकें, जो उसका public IP या operator account reveal कर सकते हैं।
-6. Application में भी authentication और authorization रखें; onion address का possession access control नहीं है।
-7. Third-party telemetry embed किए बिना service को patch, rate-limit और monitor करें।
-8. अलग test context से confirm करें कि DNS, email, error pages, file metadata और response headers origin disclose नहीं करते।
-9. Red-team use के लिए ROE में service, owner, purpose और shutdown time list करें। Out-of-scope C2 छिपाने के लिए इसका उपयोग न करें।
+1. एप्लिकेशन को समर्पित होस्ट/VM पर चलाएँ और उसे loopback या पृथक Unix socket से बाँधें।
+2. Tor को उसके आधिकारिक रिपॉज़िटरी से इंस्टॉल करें और आधिकारिक v3 onion-सेवा सेटअप का पालन करें; पुराने v2 निर्देशों का कभी उपयोग न करें।
+3. onion सेवा की निजी कुंजी को TLS/साइनिंग कुंजी की तरह सुरक्षित रखें। बैकअप केवल तभी लें जब स्थिर पहचान आवश्यक हो।
+4. बंद समूह के लिए onion-सेवा क्लाइंट प्राधिकरण जोड़ें और क्रेडेंशियल स्वतंत्र रूप से प्रमाणित चैनल के ज़रिए पहुँचाएँ।<sup>[[6]](#references)</sup>
+5. मूल सर्वर को तृतीय-पक्ष फ़ॉन्ट, एनालिटिक्स, अपडेट या वेबहुक फ़ेच करने से रोकें, जो उसका सार्वजनिक IP या ऑपरेटर अकाउंट उजागर कर सकते हैं।
+6. एप्लिकेशन में भी प्रमाणीकरण और प्राधिकरण लागू करें; onion पता रखने भर से पहुँच नियंत्रित नहीं होती।
+7. तृतीय-पक्ष टेलीमेट्री एम्बेड किए बिना सेवा को पैच करें, अनुरोधों की दर सीमित करें और निगरानी रखें।
+8. अलग परीक्षण संदर्भ से पुष्टि करें कि DNS, ईमेल, त्रुटि पृष्ठ, फ़ाइल मेटाडेटा और रिस्पॉन्स हेडर मूल सर्वर का खुलासा नहीं करते।
+9. रेड-टीम उपयोग के लिए ROE में सेवा, स्वामी, उद्देश्य और बंद करने का समय सूचीबद्ध करें। दायरे से बाहर C2 को छिपाने के लिए इसका उपयोग न करें।
 
-## Remote browser and disposable workspace
+## <span class="translation-source-anchor" id="remote-browser-and-disposable-workspace"></span>रिमोट ब्राउज़र और अस्थायी कार्यक्षेत्र
 
-Remote browser rendering और risky content को local endpoint से दूर ले जाता है और engagement-specific cloud egress प्रस्तुत कर सकता है। यह local device को कुछ content और persistence से protect करता है; यह operator को workspace provider के प्रति anonymous नहीं बनाता। AWS, उदाहरण के लिए, portal, identity, policy, preference और session-log data के collection को document करता है, भले ही disposable browser instance session समाप्त होने पर discard कर दिया जाए।<sup>[[7]](#references)</sup>
+रिमोट ब्राउज़र रेंडरिंग और जोखिमपूर्ण सामग्री को स्थानीय एंडपॉइंट से दूर ले जाता है और एंगेजमेंट के लिए अलग क्लाउड ईग्रेस उपलब्ध करा सकता है। यह स्थानीय डिवाइस को कुछ सामग्री और उसके बने रहने के जोखिम से बचाता है; लेकिन इससे कार्यक्षेत्र प्रदाता के सामने ऑपरेटर गुमनाम नहीं होता। उदाहरण के लिए, AWS पोर्टल, पहचान, नीति, प्राथमिकता और सत्र-लॉग डेटा एकत्र करने की बात दस्तावेज़ित करता है, भले ही सत्र समाप्त होने पर अस्थायी ब्राउज़र इंस्टेंस हटा दिया जाता हो।<sup>[[7]](#references)</sup>
 
-प्रत्येक engagement के लिए एक organization-controlled workspace उपयोग करें, downloads/uploads/clipboard को restrict करें, personal identity providers disable करें, इसके fixed egress को approved bastion से भेजें, और evidence export के बाद workspace expire करें। Provider console, IdP और administrator को observers मानें।
+हर एंगेजमेंट के लिए संगठन-नियंत्रित एक कार्यक्षेत्र इस्तेमाल करें, डाउनलोड/अपलोड/क्लिपबोर्ड प्रतिबंधित करें, व्यक्तिगत पहचान प्रदाताओं को अक्षम करें, उसके स्थिर ईग्रेस को स्वीकृत bastion से होकर भेजें, और साक्ष्य निर्यात के बाद कार्यक्षेत्र की अवधि समाप्त करें। प्रदाता कंसोल, IdP और व्यवस्थापक को पर्यवेक्षक मानें।
 
-## I2P and internal overlays
+## <span class="translation-source-anchor" id="i2p-and-internal-overlays"></span>I2P और आंतरिक ओवरले
 
-I2P अलग unidirectional inbound और outbound tunnels बनाता है और इसके कोई official network-layer exits नहीं हैं; यह मुख्यतः I2P के भीतर services के लिए है।<sup>[[8]](#references)</sup> यह public Internet browse करने का drop-in faster तरीका नहीं है। Outproxies एक trust point जोड़ते हैं, और official threat model स्पष्ट रूप से अधिक research की आवश्यकता बताता है तथा perfect anonymity का दावा नहीं करता।
+I2P अलग-अलग एकदिशीय इनबाउंड और आउटबाउंड टनल बनाता है और इसमें नेटवर्क-लेयर पर कोई आधिकारिक एग्ज़िट नहीं है; इसका प्राथमिक उपयोग I2P के भीतर सेवाओं के लिए है।<sup>[[8]](#references)</sup> यह सार्वजनिक इंटरनेट ब्राउज़ करने का कोई सीधा, तेज़ विकल्प नहीं है। आउटप्रॉक्सी एक भरोसे का बिंदु जोड़ते हैं, और आधिकारिक थ्रेट मॉडल स्पष्ट रूप से अधिक शोध की आवश्यकता बताता है तथा पूर्ण गुमनामी का दावा नहीं करता।
 
-I2P का उपयोग केवल तब करें जब दोनों ends जानबूझकर इसका support करते हों, इसके long-lived router को personal applications से isolate करें, और समझें कि peers/local networks I2P participation observe कर सकते हैं। Evidence के बिना hop counts न बढ़ाएँ और peer selection tune न करें: unusual settings performance और anonymity set दोनों को कम कर सकती हैं।
+I2P का उपयोग केवल तभी करें जब दोनों छोर जानबूझकर इसका समर्थन करते हों, इसके लंबे समय तक चलने वाले राउटर को निजी ऐप्लिकेशनों से अलग रखें, और समझें कि पीयर/स्थानीय नेटवर्क I2P में भागीदारी देख सकते हैं। बिना प्रमाण के हॉप की संख्या न बढ़ाएँ और न ही पीयर चयन को समायोजित करें: असामान्य सेटिंग्स प्रदर्शन और गुमनामी समूह, दोनों को कम कर सकती हैं।
 
-## Correlation-resistant operations
+## <span class="translation-source-anchor" id="correlation-resistant-operations"></span>सहसंबंध-प्रतिरोधी संचालन
 
-- Unique build के बजाय common, supported client configuration को प्राथमिकता दें।
-- Endpoint पर identities अलग रखें; कोई routing topology account, payment, recovery या content reuse को repair नहीं करती।
-- Non-interactive tasks के लिए manually sleeps या fake traffic जोड़ने के बजाय reviewed asynchronous protocol/mixnet को प्राथमिकता दें।
-- Supposedly separate identities को उसी physical context से synchronized pattern में operate करने से बचें।
-- One-way export gate का उपयोग करें: untrusted content disposable renderer में प्रवेश करे; केवल reviewed, sanitized result बाहर जाए।
-- Protocol security के लिए clocks को correct रखें, लेकिन published artifacts से अनावश्यक precise timestamps हटाएँ।
-- Session duration और stale infrastructure को minimize करें, rapid “fast-flux” rotation के बिना, जो conspicuous होती है और accountability को नुकसान पहुँचाती है।
+- अनोखे बिल्ड की तुलना में सामान्य, समर्थित क्लाइंट कॉन्फ़िगरेशन को प्राथमिकता दें।
+- एंडपॉइंट पर पहचानें अलग रखें; कोई भी रूटिंग टोपोलॉजी खातों, भुगतानों, रिकवरी या सामग्री के पुनः उपयोग से जुड़ी समस्याएँ ठीक नहीं कर सकती।
+- गैर-इंटरैक्टिव कार्यों के लिए, मैन्युअल रूप से देरी या नकली ट्रैफ़िक जोड़ने के बजाय समीक्षित एसिंक्रोनस प्रोटोकॉल/मिक्सनेट को प्राथमिकता दें।
+- एक ही भौतिक परिवेश से कथित रूप से अलग पहचानों को समकालिक ढंग से संचालित करने से बचें।
+- एकतरफ़ा निर्यात गेट का उपयोग करें: अविश्वसनीय सामग्री डिस्पोज़ेबल रेंडरर में जाए; बाहर केवल समीक्षित, सैनिटाइज़ किया हुआ परिणाम निकले।
+- प्रोटोकॉल सुरक्षा के लिए घड़ियाँ सही रखें, लेकिन प्रकाशित सामग्री से अनावश्यक रूप से सटीक टाइमस्टैम्प हटा दें।
+- सेशन की अवधि और पुरानी पड़ चुकी अवसंरचना को न्यूनतम रखें, लेकिन तेज़ “फास्ट-फ्लक्स” रोटेशन न करें, जो संदेहास्पद लगता है और जवाबदेही को नुकसान पहुँचाता है।
 
-## Techniques that cannot use uninvolved third parties
+## <span class="translation-source-anchor" id="techniques-that-cannot-use-uninvolved-third-parties"></span>ऐसी तकनीकें जिनमें असंबद्ध तीसरे पक्षों का उपयोग नहीं किया जा सकता
 
-ये वास्तविक adversary techniques हैं, काल्पनिक या महत्वहीन नहीं। इनके mechanics और detection को [Offensive Infrastructure and Attribution Evasion](offensive-infrastructure-and-attribution-evasion.md), [Covert Physical and Wireless Access](covert-physical-wireless-access.md), और [APT case studies](government-and-apt-case-studies.md) में cover किया गया है। Authorized exercise के दौरान उनके observable behavior को owned substitutes के साथ reproduce करें:
+ये वास्तविक विरोधी तकनीकें हैं, काल्पनिक या महत्वहीन नहीं। इनकी कार्यप्रणाली और पहचान का विवरण [आक्रामक अवसंरचना और एट्रिब्यूशन से बचाव](offensive-infrastructure-and-attribution-evasion.md), [गुप्त भौतिक और वायरलेस पहुँच](covert-physical-wireless-access.md), और [APT के केस अध्ययन](government-and-apt-case-studies.md) में दिया गया है। अधिकृत अभ्यास के दौरान, अपने नियंत्रण वाले विकल्पों के साथ उनके देखे जा सकने वाले व्यवहार का अनुकरण करें:
 
-- Residential/mobile exit churn को controlled relay pools से model करें, unclear consent वाले markets से कभी नहीं;
-- Open proxies, compromised routers और botnets को owned VMs/routers से model करें;
-- Stolen cloud accounts को designated exercise tenant और synthetic victim identity से model करें;
-- Domain fronting को unwilling CDN के बजाय owned reverse proxy पर model करें;
-- Third-party Wi-Fi को lab के owned दो isolated APs से model करें;
-- Custom encryption, multi-VPN chains और identifier rotation को ऐसी test hypotheses मानें जिनके flow, account और endpoint artifacts detectable बने रहें।
+- नियंत्रित रिले पूल से रिहायशी/मोबाइल एग्ज़िट के बदलने का अनुकरण करें; अस्पष्ट सहमति वाले बाज़ारों का कभी उपयोग न करें;
+- अपने नियंत्रण वाले VM/राउटर से ओपन प्रॉक्सी, समझौता किए गए राउटर और बॉटनेट का अनुकरण करें;
+- निर्दिष्ट अभ्यास टेनेंट और सिंथेटिक पीड़ित पहचान से चोरी हुए क्लाउड खातों का अनुकरण करें;
+- किसी अनिच्छुक CDN के बजाय अपने नियंत्रण वाले रिवर्स प्रॉक्सी पर डोमेन फ्रंटिंग का अनुकरण करें;
+- लैब के स्वामित्व वाले दो अलग-थलग AP से तीसरे पक्ष के Wi-Fi का अनुकरण करें;
+- कस्टम एन्क्रिप्शन, मल्टी-VPN चेन और पहचानकर्ता रोटेशन को ऐसे परीक्षण परिकल्पनाओं के रूप में लें जिनके ट्रैफ़िक प्रवाह, खाते और एंडपॉइंट की कलाकृतियाँ फिर भी पहचानी जा सकें।
 
-Authorized red team के लिए traffic को कम recognizable बनाने का कोई भी प्रयास ROE में explicit detection objective होना चाहिए, इसमें controller-held attribution map होना चाहिए, और stop/deconfliction mechanism शामिल होना चाहिए।
+अधिकृत रेड टीम के लिए, ट्रैफ़िक को कम पहचानने योग्य बनाने का कोई भी प्रयास ROE में स्पष्ट पहचान-उद्देश्य होना चाहिए, नियंत्रक के पास एट्रिब्यूशन मैप होना चाहिए, और उसमें रोकने/टकराव से बचाव की व्यवस्था शामिल होनी चाहिए।
 
-## Verification matrix
+## <span class="translation-source-anchor" id="verification-matrix"></span>सत्यापन मैट्रिक्स
 
-| Test | Expected result | Failure means |
+| परीक्षण | अपेक्षित परिणाम | विफलता का अर्थ है |
 |---|---|---|
-| Tunnel/bridge stopped | Workload के पास कोई direct IPv4/IPv6/DNS path नहीं है | Route enforcement incomplete है |
-| Target log inspected | केवल planned egress/application identity दिखाई देती है | Header, route या account leak |
-| Ingress log inspected | Source मौजूद है; clear target/request अनुपस्थित है | Ingress पर trust split fail हुआ |
-| Egress log inspected | Relay/request मौजूद है; source identity अनुपस्थित है | Egress पर trust split fail हुआ |
-| Onion origin scanned externally | कोई public origin service reachable/linked नहीं है | Origin leak हुआ या dual-homed है |
-| Disposable session ended | Instance state समाप्त है; approved evidence अलग से retained है | Persistence boundary fail हुई |
-| Controller lookup exercised | Activity शीघ्र engagement/operator से map होती है | Red-team accountability fail हुई |
+| टनल/ब्रिज बंद हो गया | वर्कलोड के पास IPv4/IPv6/DNS का कोई सीधा रास्ता नहीं है | रूट प्रवर्तन अधूरा है |
+| लक्ष्य लॉग की जाँच की गई | केवल नियोजित एग्रेस/एप्लिकेशन पहचान दिखाई देती है | हेडर, रूट या खाता लीक |
+| इंग्रेस लॉग की जाँच की गई | स्रोत मौजूद; स्पष्ट लक्ष्य/अनुरोध अनुपस्थित | इंग्रेस पर विश्वास-विभाजन विफल हुआ |
+| एग्रेस लॉग की जाँच की गई | रिले/अनुरोध मौजूद; स्रोत पहचान अनुपस्थित | एग्रेस पर विश्वास-विभाजन विफल हुआ |
+| बाहरी तौर पर Onion origin को स्कैन किया गया | कोई सार्वजनिक origin सेवा पहुँच योग्य/लिंक की हुई नहीं है | Origin लीक हो गया या उसके दो नेटवर्क कनेक्शन हैं |
+| अस्थायी सत्र समाप्त हुआ | इंस्टेंस की स्थिति मिट गई; स्वीकृत साक्ष्य अलग से सुरक्षित रखे गए | स्थायित्व की सीमा विफल हुई |
+| कंट्रोलर लुकअप आज़माया गया | गतिविधि को तुरंत एंगेजमेंट/ऑपरेटर से जोड़ा जा सकता है | रेड-टीम जवाबदेही विफल हुई |
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [Apple Platform Security — iCloud Private Relay security](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
-- [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)
-- [3] [WireGuard — Routing and Network Namespaces](https://www.wireguard.com/netns/)
-- [4] [Tor Project — Snowflake and pluggable transports](https://snowflake.torproject.org/) and [Arti — Pluggable Transports](https://arti.torproject.org/censorship/pluggable-transports/)
-- [5] [Tor Project — How Onion Services work](https://community.torproject.org/onion-services/overview/)
-- [6] [Tor Project — Onion Service advanced settings and client authorization](https://community.torproject.org/onion-services/advanced/)
+- [1] [Apple Platform Security — iCloud Private Relay सुरक्षा](https://support.apple.com/en-gb/guide/security/secad8ce3233/web)
+- [2] [RFC 9458 — ओब्लिवियस HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)
+- [3] [WireGuard — रूटिंग और नेटवर्क नेमस्पेस](https://www.wireguard.com/netns/)
+- [4] [Tor Project — Snowflake और प्लग करने योग्य ट्रांसपोर्ट](https://snowflake.torproject.org/) और [Arti — प्लग करने योग्य ट्रांसपोर्ट](https://arti.torproject.org/censorship/pluggable-transports/)
+- [5] [Tor Project — Onion Services कैसे काम करती हैं](https://community.torproject.org/onion-services/overview/)
+- [6] [Tor Project — Onion Service की उन्नत सेटिंग और क्लाइंट प्राधिकरण](https://community.torproject.org/onion-services/advanced/)
 - [7] [AWS — Data encryption in Amazon WorkSpaces Secure Browser](https://docs.aws.amazon.com/workspaces-web/latest/adminguide/data-encryption.html)
-- [8] [I2P — Threat Model](https://www.i2p.net/en/docs/overview/threat-model/) and [Garlic Routing](https://www.i2p.net/en/docs/overview/garlic-routing/)
+- [8] [I2P — खतरे का मॉडल](https://www.i2p.net/en/docs/overview/threat-model/) और [Garlic Routing](https://www.i2p.net/en/docs/overview/garlic-routing/)
 {{#include ../banners/hacktricks-training.md}}

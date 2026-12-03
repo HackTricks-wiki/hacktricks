@@ -243,6 +243,7 @@
     "src/pentesting-web/xss-cross-site-scripting/iframes-in-xss-and-csp.md": "bc33fd9d197fd66fec2a3cc5653a47125ed33030",
     "src/pentesting-web/xss-cross-site-scripting/js-hoisting.md": "4fa4479e715e6c331b7c324f083105e248b10f1d",
     "src/pentesting-web/xss-cross-site-scripting/xss-in-markdown.md": "fc655b7d530c93f5d6e029fece362ea49182b09d",
+    "src/privacy/advanced-network-privacy-architectures.md": "585cd9ebbfcfdbad6c240627b08bc360e213ff45",
     "src/privacy/attribution-detection-and-countermeasures.md": "43dfb817e8d51efb78aeea1d94eb9c54643ea260",
     "src/privacy/authorized-red-team-infrastructure.md": "0bb9aa6b7204345baa20e774c66987959bacd360",
     "src/privacy/capture-resilient-authorized-field-nodes.md": "4cb18b0d2f76766d599cebc7ebc505351bcc1df4",
