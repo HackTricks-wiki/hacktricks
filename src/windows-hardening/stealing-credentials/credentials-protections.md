@@ -182,7 +182,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\MICROSOFT\WINDOWS NT\CURRENTVERSION\WINLO
 
 **तालिका, स्रोत:** [**दस्तावेज़**](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory).<sup>[[11]](#references)</sup>
 
-| Windows Server 2003 का प्रारंभिक रिलीज़ (RTM) | विंडोज़ सर्वर 2003 SP1+ | <p>Windows सर्वर 2012,<br>Windows सर्वर 2008 R2,<br>Windows सर्वर 2008</p> | विंडोज़ सर्वर 2016          |
+| Windows Server 2003 का प्रारंभिक रिलीज़ (RTM) | विंडोज़ सर्वर 2003 SP1+ | `Windows Server 2012`<br>`Windows Server 2008 R2`<br>`Windows Server 2008` | विंडोज़ सर्वर 2016          |
 | ----------------------- | ------------------------ | ----------------------------------------------------------------------------- | ---------------------------- |
 | खाता ऑपरेटर       | खाता ऑपरेटर        | खाता ऑपरेटर                                                             | खाता ऑपरेटर            |
 | व्यवस्थापक           | व्यवस्थापक            | व्यवस्थापक                                                                 | व्यवस्थापक                |
@@ -198,7 +198,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\MICROSOFT\WINDOWS NT\CURRENTVERSION\WINLO
 | प्रिंट ऑपरेटर         | प्रिंट ऑपरेटर          | प्रिंट ऑपरेटर                                                               | प्रिंट ऑपरेटर              |
 |                         |                          | केवल-पढ़ने योग्य डोमेन नियंत्रक                                                  | केवल-पढ़ने योग्य डोमेन नियंत्रक |
 | प्रतिकृति करने वाला              | प्रतिकृति करने वाला               | प्रतिकृति करने वाला                                                                    | प्रतिकृति करने वाला                   |
-| स्कीमा व्यवस्थापक           | स्कीमा एडमिन्स            | स्कीमा एडमिन्स                                                                 | स्कीमा एडमिन्स                |
+| स्कीमा एडमिन्स           | स्कीमा एडमिन्स            | स्कीमा एडमिन्स                                                                 | स्कीमा एडमिन्स                |
 | सर्वर ऑपरेटर        | सर्वर ऑपरेटर         | सर्वर ऑपरेटर                                                              | सर्वर ऑपरेटर             |
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ

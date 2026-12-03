@@ -444,16 +444,16 @@ root      2027  2025  0 11:46 ?        00:00:00 authenticator
 strings *.dump | grep -i password
 ```
 
-#### mimipenguin
+#### <span class="translation-source-anchor" id="mimipenguin"></span>मिमिपेंगुइन
 
 टूल [**https://github.com/huntergregal/mimipenguin**](https://github.com/huntergregal/mimipenguin) मेमोरी से **सादा पाठ वाले क्रेडेंशियल चुराएगा** और कुछ **प्रसिद्ध फ़ाइलों** से भी। ठीक से काम करने के लिए इसे root विशेषाधिकारों की आवश्यकता होती है।
 
 | विशेषता                                           | प्रोसेस का नाम         |
 | ------------------------------------------------- | -------------------- |
-| GDM पासवर्ड (Kali डेस्कटॉप, Debian डेस्कटॉप)       | gdm-password         |
+| GDM पासवर्ड (Kali डेस्कटॉप, Debian डेस्कटॉप)       | जीडीएम-पासवर्ड         |
 | Gnome Keyring (Ubuntu डेस्कटॉप, ArchLinux डेस्कटॉप) | गनोम-कीरिंग-डेमन |
-| LightDM (Ubuntu डेस्कटॉप)                          | lightdm              |
-| VSFTPd (सक्रिय FTP कनेक्शन)                   | vsftpd               |
+| LightDM (Ubuntu डेस्कटॉप)                          | लाइटडीएम              |
+| VSFTPd (सक्रिय FTP कनेक्शन)                   | वीएसएफटीपीडी               |
 | Apache2 (सक्रिय HTTP बेसिक ऑथ सत्र)         | apache2              |
 | OpenSSH (सक्रिय SSH सत्र – Sudo उपयोग)        | sshd:                |
 
