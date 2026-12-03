@@ -210,6 +210,7 @@
     "src/pentesting-web/rate-limit-bypass.md": "98a7acb9c3d6defa5b8830fffa8226e5598c3281",
     "src/pentesting-web/registration-vulnerabilities.md": "cf0d0f79f49e5255b3d01f08b87cf4c95fae9a91",
     "src/pentesting-web/reverse-tab-nabbing.md": "b0bec77d5bd49833111ac2590119f89a3c4a4849",
+    "src/pentesting-web/rsql-injection.md": "fa0635990ca1b33813b7c516a9846a876a9293f2",
     "src/pentesting-web/saml-attacks/saml-basics.md": "d0b9072a7cce8aadf0cc5637493e859398c263e6",
     "src/pentesting-web/server-side-inclusion-edge-side-inclusion-injection.md": "10ff766835e1b6e51b53a3b5fc712d32995e702a",
     "src/pentesting-web/sql-injection/postgresql-injection/network-privesc-port-scanner-and-ntlm-chanllenge-response-disclosure.md": "1ce7602e9d9459c3a650d38ef598aaa0e2e515cc",
