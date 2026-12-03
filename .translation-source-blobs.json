@@ -923,7 +923,7 @@
     "src/pentesting-web/regular-expression-denial-of-service-redos.md": "ca4b3faeb53dded410a84096c226ec64b82e22bb",
     "src/pentesting-web/reset-password.md": "8aab65189a718dbe0aaead43032e9a1147ba81f8",
     "src/pentesting-web/reverse-tab-nabbing.md": "b0bec77d5bd49833111ac2590119f89a3c4a4849",
-    "src/pentesting-web/rsql-injection.md": "8a1739c8595c4c1ed15c066cff99431e1a2f4d75",
+    "src/pentesting-web/rsql-injection.md": "fa0635990ca1b33813b7c516a9846a876a9293f2",
     "src/pentesting-web/saml-attacks/README.md": "e1b9702b4ff1e63187b0fdb65e672cb935e14b2c",
     "src/pentesting-web/saml-attacks/saml-basics.md": "d0b9072a7cce8aadf0cc5637493e859398c263e6",
     "src/pentesting-web/sensitive-information-exfiltration.md": "99a9715a671288861c9335fd3f09cee7f688fb65",
