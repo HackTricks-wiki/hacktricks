@@ -1,14 +1,15 @@
-# Golden Ticket
+# Goldenes Ticket
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Golden Ticket
+## <span class="translation-source-anchor" id="golden-ticket-1"></span>Golden Ticket
 
-Ein **Golden Ticket**-Angriff besteht in der **Erstellung eines legitimen Ticket Granting Ticket (TGT), das einen beliebigen Benutzer imitiert**, unter Verwendung des **NTLM-Hashs des Active Directory (AD)-Kontos krbtgt**. Diese Technik ist besonders vorteilhaft, da sie **den Zugriff auf jeden Dienst oder Computer** innerhalb der Domäne als der imitierte Benutzer ermöglicht. Es ist wichtig zu beachten, dass die **Anmeldedaten des Kontos krbtgt niemals automatisch aktualisiert werden**.<sup>[[1]](#references)</sup>
+Ein **Golden-Ticket** -Angriff besteht in der **Erstellung eines legitimen Ticket Granting Tickets (TGT), das einen beliebigen Benutzer imitiert** mithilfe des **NTLM-Hashes des krbtgt-Kontos in Active Directory (AD)**. Diese Technik ist besonders vorteilhaft, da sie **den Zugriff auf jeden Dienst und jeden Computer** innerhalb der Domäne als der imitierte Benutzer ermöglicht. Es ist wichtig, daran zu denken, dass die **Anmeldedaten des krbtgt-Kontos niemals automatisch aktualisiert werden**.<sup>[[1]](#references)</sup>
 
-Um den **NTLM-Hash** des Kontos krbtgt zu **erlangen**, können verschiedene Methoden eingesetzt werden. Er kann aus dem **Local Security Authority Subsystem Service (LSASS)-Prozess** oder der **NT Directory Services (NTDS.dit)-Datei** extrahiert werden, die sich auf jedem Domain Controller (DC) innerhalb der Domäne befindet. Darüber hinaus ist die **Ausführung eines DCsync-Angriffs** eine weitere Strategie, um diesen NTLM-Hash zu erhalten. Dies kann mithilfe von Tools wie dem **lsadump::dcsync-Modul** in Mimikatz oder dem **secretsdump.py-Skript** von Impacket erfolgen. Es ist wichtig zu betonen, dass für die Durchführung dieser Vorgänge normalerweise **Domain-Admin-Berechtigungen oder ein vergleichbares Zugriffslevel erforderlich sind**.<sup>[[2]](#references)</sup>
+Um den **NTLM-Hash** des krbtgt-Kontos zu erhalten, stehen verschiedene Methoden zur Verfügung. Er kann aus dem **Prozess Local Security Authority Subsystem Service (LSASS)** oder der **Datei NT Directory Services (NTDS.dit)** extrahiert werden, die sich auf einem beliebigen Domänencontroller (DC) innerhalb der Domäne befindet. Eine weitere Möglichkeit, diesen NTLM-Hash zu erhalten, ist **ein DCsync-Angriff** , der sich mit Tools wie dem **Modul lsadump::dcsync** in Mimikatz oder dem **Skript secretsdump.py** von Impacket ausführen lässt. Dabei ist zu beachten, dass für diese Vorgänge in der Regel **Domänenadministratorrechte oder eine vergleichbare Zugriffsstufe erforderlich sind**.<sup>[[2]](#references)</sup>
 
-Obwohl der NTLM-Hash für diesen Zweck verwendet werden kann, wird aus Gründen der operativen Sicherheit **dringend empfohlen**, Tickets mithilfe der **Advanced Encryption Standard (AES)-Kerberos-Schlüssel (AES128 und AES256)** zu **fälschen**. Dies ist in modernen Domänen noch wichtiger, da die **Verwendung von RC4 schrittweise eingestellt wird** und in der Kerberos-Telemetrie deutlich stärker auffällt.<sup>[[5]](#references)</sup>
+Der NTLM-Hash eignet sich zwar für diesen Zweck, aus Gründen der Betriebssicherheit wird jedoch **dringend empfohlen** , **Tickets mit den Kerberos-Schlüsseln des Advanced Encryption Standard (AES) (AES128 und AES256) zu fälschen** . Das ist in modernen Domänen besonders wichtig, da die **Verwendung von RC4 schrittweise eingestellt wird** und in der Kerberos-Telemetrie deutlich stärker auffällt.<sup>[[5]](#references)</sup>
+
 ```bash:From Linux
 python ticketer.py -nthash 25b2076cda3bfd6209161a6c78a69c1c -domain-sid S-1-5-21-1339291983-1349129144-367733775 -domain jurassic.park stegosaurus
 export KRB5CCNAME=/root/impacket-examples/stegosaurus.ccache
@@ -32,68 +33,75 @@ klist #List tickets in memory
 # Example using aes key
 kerberos::golden /user:Administrator /domain:dollarcorp.moneycorp.local /sid:S-1-5-21-1874506631-3219952063-538504511 /aes256:430b2fdb13cc820d73ecf123dddd4c9d76425d4c2156b89ac551efb9d591a439 /ticket:golden.kirbi
 ```
-### Moderne Hinweise zum Ticket Crafting
 
-Wenn möglich, **frage zuerst LDAP und SYSVOL ab** und fälsche anschließend das Ticket mithilfe der echten Domain Policy und der PAC-Werte des Benutzers, anstatt sie manuell zu erfinden:<sup>[[4]](#references)</sup>
+### <span class="translation-source-anchor" id="modern-ticket-crafting-notes"></span>Hinweise zur Erstellung moderner Tickets
+
+Wenn möglich, solltest du zuerst **LDAP und SYSVOL abfragen** und das Ticket anschließend anhand der tatsächlichen Domänenrichtlinie und PAC-Werte des Benutzers fälschen, anstatt diese manuell zu erfinden:<sup>[[4]](#references)</sup>
+
 ```bash
 Rubeus.exe golden /aes256:<krbtgt_aes256> /user:<username> /ldap /printcmd /nowrap
 ```
-- `/ldap` fragt den DC nach den Benutzer-, Gruppen-, NetBIOS- und Richtliniendaten, die zum Erstellen eines realistischeren PAC verwendet werden.
-- `/printcmd` gibt eine Offline-Befehlszeile mit den abgerufenen PAC-Feldern aus. Das ist nützlich, wenn du später dasselbe Ticket fälschen möchtest, ohne erneut LDAP zu verwenden.
-- `/extendedupndns` fügt die neueren `UpnDns`-PAC-Elemente hinzu, die den `samAccountName` und die Konto-SID enthalten.
-- `/oldpac` entfernt die neueren `Requestor`- und `Attributes`-PAC-Puffer. Dies ist hauptsächlich für Kompatibilitätstests mit älteren Umgebungen nützlich und nicht für den standardmäßigen Einsatz.
 
-Unter Linux unterstützen aktuelle Impacket-Versionen ebenfalls das Hinzufügen der neueren PAC-Strukturen und das Festlegen eines realistischen Gültigkeitszeitraums:
+- `/ldap` fragt beim DC Benutzer-, Gruppen-, NetBIOS- und Richtliniendaten ab, die zum Erstellen eines realistischeren PAC verwendet werden.
+- `/printcmd` gibt eine Offline-Befehlszeile mit den abgerufenen PAC-Feldern aus. Das ist nützlich, wenn du später dasselbe Ticket fälschen möchtest, ohne erneut auf LDAP zuzugreifen.
+- `/extendedupndns` fügt die neueren PAC-Elemente `UpnDns` hinzu, die `samAccountName` und die SID des Kontos enthalten.
+- `/oldpac` entfernt die neueren PAC-Puffer `Requestor` und `Attributes`. Das ist hauptsächlich für Kompatibilitätstests in älteren Umgebungen nützlich, nicht für den standardmäßigen operativen Einsatz.
+
+Aktuelle Impacket-Versionen unterstützen unter Linux ebenfalls das Hinzufügen der neueren PAC-Strukturen und das Festlegen einer realistischen Gültigkeitsdauer:
+
 ```bash
 python3 ticketer.py -aesKey <krbtgt_aes256> -domain-sid <DOMAIN_SID> -domain <DOMAIN> \
--user-id 500 -groups 512,513,518,519 -duration 10 \
--extra-pac administrator
+  -user-id 500 -groups 512,513,518,519 -duration 10 \
+  -extra-pac administrator
 ```
+
 - `-duration` wird in **Stunden** angegeben. Der Standardwert beträgt **10 Jahre**, was auffällig ist.
-- `-extra-pac` fügt die neueren `UPN_DNS`-PAC-Informationen hinzu.
-- `-old-pac` erzwingt das Legacy-PAC-Layout.
-- `-extra-sid` ist nützlich, wenn der PAC zusätzliche SIDs benötigt (beispielsweise bei Szenarien zur Eskalation von Child zu Parent, die unter [SID-History Injection](sid-history-injection.md) behandelt werden).
+- `-extra-pac` fügt die neueren PAC-Informationen `UPN_DNS` hinzu.
+- `-old-pac` erzwingt das PAC-Layout älterer Versionen.
+- `-extra-sid` ist nützlich, wenn das PAC zusätzliche SIDs benötigt, beispielsweise bei einer Rechteausweitung von einer untergeordneten auf eine übergeordnete Domäne, die unter [SID-History-Injection](sid-history-injection.md) behandelt wird.
 
-**Sobald** du das **golden Ticket injiziert** hast, kannst du auf die freigegebenen Dateien **(C$)** zugreifen sowie Dienste und WMI ausführen. Du könntest also **psexec** oder **wmiexec** verwenden, um eine shell zu erhalten (es scheint, dass du über winrm keine shell erhalten kannst).
+**Sobald** das **Golden Ticket injiziert wurde**, kannst du auf die freigegebenen Dateien **(C$)** zugreifen und Dienste sowie WMI ausführen. Du kannst also **psexec** oder **wmiexec** verwenden, um eine Shell zu erhalten (anscheinend lässt sich über WinRM keine Shell öffnen).
 
-### Umgehen gängiger Erkennungen
+### <span class="translation-source-anchor" id="bypassing-common-detections"></span>Gängige Erkennungsmethoden umgehen
 
-Die häufigste Methode zur Erkennung eines golden Tickets besteht darin, den **Kerberos-Datenverkehr** im Netzwerk zu untersuchen. Standardmäßig **signiert** Mimikatz das TGT für **10 Jahre**, was bei nachfolgenden damit durchgeführten TGS-Anfragen als anormal auffällt.
+Am häufigsten lässt sich ein Golden Ticket erkennen, indem man den **Kerberos-Datenverkehr auf dem Netzwerk überprüft** . Standardmäßig **signiert Mimikatz das TGT für 10 Jahre**, was bei späteren damit gestellten TGS-Anfragen als anomaler Wert auffällt.
 
 `Lifetime : 3/11/2021 12:39:57 PM ; 3/9/2031 12:39:57 PM ; 3/9/2031 12:39:57 PM`
 
-Verwende die Parameter `/startoffset`, `/endin` und `/renewmax`, um den Startversatz, die Dauer und die maximale Anzahl der Erneuerungen zu steuern (alle Angaben in Minuten).
+Verwenden Sie die Parameter `/startoffset`, `/endin` und `/renewmax`, um den Startversatz, die Dauer und die maximale Anzahl der Verlängerungen festzulegen (alle Angaben in Minuten).
+
 ```
 Get-DomainPolicy | select -expand KerberosPolicy
 ```
-Leider wird die Lebensdauer des TGT nicht in den 4769-Ereignissen protokolliert, daher wirst du diese Information nicht in den Windows-Ereignisprotokollen finden. Was du jedoch korrelieren kannst, ist das **Auftreten von 4769-Ereignissen ohne vorheriges 4768-Ereignis**. Es ist **nicht möglich, einen TGS ohne einen TGT anzufordern**. Wenn es keinen Eintrag darüber gibt, dass ein TGT ausgestellt wurde, können wir daraus schließen, dass er offline gefälscht wurde.
 
-In **neueren Windows-Builds** stellen die Ereignis-IDs **4768** und **4769** außerdem deutlich bessere Telemetriedaten zum **Verschlüsselungstyp** bereit. Ein gefälschter TGT/TGS mit **RC4 (`0x17`)** in einer Domäne, in der `krbtgt`, Clients und Dienste bereits AES-Schlüssel besitzen, ist wesentlich leichter zu erkennen als noch vor einigen Jahren. Dies ist ein weiterer Grund, **AES-basierte Golden Tickets** zu bevorzugen und die normale Kerberos-Richtlinie der Domäne so genau wie möglich nachzuahmen.
+Leider wird die Gültigkeitsdauer des TGT nicht in 4769-Ereignissen protokolliert, daher finden Sie diese Information nicht in den Windows-Ereignisprotokollen. Was sich jedoch korrelieren lässt, ist das **Auftreten von 4769-Ereignissen ohne vorheriges 4768-Ereignis**. Es ist **nicht möglich, ohne ein TGT ein TGS anzufordern**. Gibt es keinen Eintrag über die Ausstellung eines TGT, können wir daraus schließen, dass es offline gefälscht wurde.
 
-Ein weiteres OPSEC-Problem ist die **PAC-Treue**. Tickets mit unmöglichen Gruppenmitgliedschaften, fehlenden neueren PAC-Puffern oder Kontometadaten, die nicht mit LDAP übereinstimmen, lassen sich leichter erkennen, wenn Defender die PAC-Inhalte mit den AD-Daten validieren. Wenn du einen TGT benötigst, der so aussieht, als wäre er tatsächlich von einem DC ausgestellt worden, sieh dir Folgendes an:
+In **neueren Windows-Versionen** bieten die Ereignis-IDs **4768** und **4769** außerdem deutlich bessere **Telemetriedaten zu Verschlüsselungstypen**. Ein gefälschtes TGT/TGS mit **RC4 (`0x17`)** lässt sich in einer Domäne, in der `krbtgt`, Clients und Dienste bereits AES-Schlüssel verwenden, viel leichter erkennen als noch vor einigen Jahren. Das ist ein weiterer Grund, **Golden Tickets mit AES-Schlüsseln** zu bevorzugen und die normale Kerberos-Richtlinie der Domäne möglichst genau einzuhalten.
+
+Ein weiteres OPSEC-Problem ist die **Authentizität des PAC**. Tickets mit unmöglichen Gruppenmitgliedschaften, fehlenden neueren PAC-Puffern oder Kontometadaten, die nicht mit LDAP übereinstimmen, lassen sich leichter erkennen, wenn Verteidiger die PAC-Inhalte anhand der AD-Daten überprüfen. Wenn Sie ein TGT benötigen, das aussieht, als wäre es tatsächlich von einem DC ausgestellt worden, sehen Sie sich Folgendes an:
 
 {{#ref}}
 diamond-ticket.md
 {{#endref}}
 
-Es gibt außerdem **umgebungsbedingte Grenzen** für die Persistenz. Das Konto `krbtgt` führt einen **Passwortverlauf von 2**, daher kann ein gefälschter TGT den **ersten** `krbtgt`-Reset überstehen, wenn er mit dem vorherigen Schlüssel signiert wurde. Deshalb machen Defender Golden Tickets ungültig, indem sie `krbtgt` **zweimal zurücksetzen** und zwischen den Resets mindestens die maximale Ticketlebensdauer der Domäne abwarten.<sup>[[3]](#references)</sup>
+Auch die **Umgebungsbedingungen** schränken die Persistenz ein. Für das Konto `krbtgt` wird ein **Passwortverlauf von 2** gespeichert. Daher kann ein gefälschtes TGT nach dem **ersten** Zurücksetzen von `krbtgt` weiterhin gültig sein, wenn es mit dem vorherigen Schlüssel signiert wurde. Deshalb machen Verteidiger Golden Tickets ungültig, indem sie **das Passwort von `krbtgt` zweimal zurücksetzen** und zwischen den Zurücksetzungen mindestens die maximale Ticketlebensdauer der Domäne abwarten.<sup>[[3]](#references)</sup>
 
-Um diese **Erkennung zu umgehen**, sieh dir die Diamond Tickets an.
+Um diese Erkennung zu **umgehen** , sehen Sie sich Diamond Tickets an.
 
-### Mitigation
+### <span class="translation-source-anchor" id="mitigation"></span>Abwehrmaßnahmen
 
-- 4624: Account Logon
-- 4672: Admin Logon
+- 4624: Kontoanmeldung
+- 4672: Administratoranmeldung
 - `Get-WinEvent -FilterHashtable @{Logname='Security';ID=4672} -MaxEvents 1 | Format-List –Property`
 
-Weitere kleine Tricks, die Defender einsetzen können, sind **Warnungen für 4769-Ereignisse bei sensiblen Benutzern**, beispielsweise beim standardmäßigen Domänenadministratorkonto, sowie Warnungen bei der **Verwendung von RC4 für `krbtgt`** in Domänen, die normalerweise AES-Tickets ausstellen.<sup>[[5]](#references)</sup>
+Weitere kleine Maßnahmen, die Verteidiger ergreifen können: **Warnmeldungen zu 4769-Ereignissen für sensible Benutzer einrichten** , etwa für das standardmäßige Domänenadministratorkonto, und bei **RC4-Verwendung für `krbtgt`** in Domänen warnen, die normalerweise AES-Tickets ausstellen.<sup>[[5]](#references)</sup>
 
-## Referenzen
+## <span class="translation-source-anchor" id="references"></span>Quellen
 
-- [1] [Kerberos (II): How to attack Kerberos?](https://www.tarlogic.com/blog/how-to-attack-kerberos/)
-- [2] [Kerberos: Golden Tickets](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/kerberos-golden-tickets)
-- [3] [AD Forest Recovery - Reset the krbtgt password | Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password)
+- [1] [Kerberos (II): Wie greift man Kerberos an?](https://www.tarlogic.com/blog/how-to-attack-kerberos/)
+- [2] [Kerberos: Goldene Tickets](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/kerberos-golden-tickets)
+- [3] [AD-Gesamtstrukturwiederherstellung – krbtgt-Kennwort zurücksetzen | Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password)
 - [4] [GhostPack/Rubeus](https://github.com/GhostPack/Rubeus)
-- [5] [Microsoft – How to manage Kerberos KDC usage of RC4 for service account ticket issuance (CVE-2026-20833)](https://support.microsoft.com/en-us/topic/how-to-manage-kerberos-kdc-usage-of-rc4-for-service-account-ticket-issuance-changes-related-to-cve-2026-20833-1ebcda33-720a-4da8-93c1-b0496e1910dc)
+- [5] [Microsoft – Verwalten der RC4-Nutzung durch Kerberos-KDC für die Ausstellung von Dienstkontotickets (CVE-2026-20833)](https://support.microsoft.com/en-us/topic/how-to-manage-kerberos-kdc-usage-of-rc4-for-service-account-ticket-issuance-changes-related-to-cve-2026-20833-1ebcda33-720a-4da8-93c1-b0496e1910dc)
 
 {{#include ../../banners/hacktricks-training.md}}
