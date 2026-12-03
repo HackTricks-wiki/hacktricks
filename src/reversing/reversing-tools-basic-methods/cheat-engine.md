@@ -2,168 +2,169 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-[**Cheat Engine**](https://www.cheatengine.org/downloads.php) ni programu muhimu ya kutafuta mahali ambapo values muhimu zimehifadhiwa ndani ya memory ya game inayoendesha na kuzibadilisha.\
-Unapoipakua na kuiendesha, **utaonyeshwa** **tutorial** ya jinsi ya kutumia tool hii. Ikiwa unataka kujifunza jinsi ya kutumia tool hii, inapendekezwa sana kuikamilisha.
+[**Cheat Engine**](https://www.cheatengine.org/downloads.php) ni programu muhimu ya kutafuta mahali thamani muhimu zimehifadhiwa kwenye kumbukumbu ya mchezo unaoendeshwa na kuzibadilisha.\
+Unapoipakua na kuiendesha, **utaonyeshwa** **mafunzo** ya jinsi ya kutumia zana hii. Ikiwa unataka kujifunza jinsi ya kuitumia, unapendekezwa sana kukamilisha mafunzo hayo.
 
-## Unatafuta nini?
+## <span class="translation-source-anchor" id="what-are-you-searching"></span>Unatafuta nini?
 
 ![Cheat Engine - Unatafuta nini?: Unatafuta nini?](<../../images/image (762).png>)
 
-Tool hii ni muhimu sana kutafuta **mahali ambapo value fulani** (kwa kawaida namba) **imehifadhiwa kwenye memory** ya program.\
-**Kwa kawaida namba** huhifadhiwa katika mfumo wa **4bytes**, lakini unaweza pia kuzipata katika format za **double** au **float**, au unaweza kutaka kutafuta kitu **ambacho si namba**. Kwa sababu hiyo, unahitaji kuhakikisha kuwa **umechagua** unachotaka **kutafuta**:
+Zana hii ni muhimu sana kutafuta **mahali thamani fulani** (kwa kawaida namba) **imehifadhiwa kwenye kumbukumbu** ya programu.\
+**Kwa kawaida namba** huhifadhiwa katika muundo wa **4bytes**, lakini unaweza pia kuzikuta katika miundo ya **double** au **float**, au unaweza kutaka kutafuta kitu **tofauti na namba**. Kwa sababu hiyo, unahitaji kuhakikisha **unachagua** unachotaka **kutafuta**:
 
-![Cheat Engine - Unatafuta nini?: Kwa kawaida namba huhifadhiwa katika mfumo wa 4bytes, lakini unaweza pia kuzipata katika format za double au float, au unaweza kutaka kutafuta kitu...](<../../images/image (324).png>)
+![Cheat Engine - Unatafuta nini?: Kwa kawaida namba huhifadhiwa katika muundo wa 4bytes, lakini unaweza pia kuzikuta katika miundo ya double au float, au unaweza kutaka kutafuta kitu tofauti na namba...](<../../images/image (324).png>)
 
-Pia unaweza kuonyesha aina **tofauti** za **searches**:
+Unaweza pia kubainisha aina **tofauti** za **utafutaji**:
 
-![Cheat Engine - Unatafuta nini?: Pia unaweza kuonyesha aina tofauti za searches](<../../images/image (311).png>)
+![Cheat Engine - Unatafuta nini?: Unaweza pia kubainisha aina tofauti za utafutaji](<../../images/image (311).png>)
 
-Unaweza pia kuchagua kisanduku ili **kusimamisha game wakati wa kuscan memory**:
+Unaweza pia kuweka tiki kwenye kisanduku ili **kusimamisha mchezo wakati wa kuchanganua kumbukumbu**:
 
-![Cheat Engine - Unatafuta nini?: Unaweza pia kuchagua kisanduku ili kusimamisha game wakati wa kuscan memory](<../../images/image (1052).png>)
+![Cheat Engine - Unatafuta nini?: Unaweza pia kuweka tiki kwenye kisanduku ili kusimamisha mchezo wakati wa kuchanganua kumbukumbu](<../../images/image (1052).png>)
 
 ### Hotkeys
 
-Katika _**Edit --> Settings --> Hotkeys**_ unaweza kuweka **hotkeys** tofauti kwa madhumuni tofauti, kama vile **kusimamisha** **game** (ambayo ni muhimu sana ikiwa wakati fulani unataka kuscan memory). Options nyingine zinapatikana:
+Katika _**Edit --> Settings --> Hotkeys**_ unaweza kuweka **hotkeys** tofauti kwa madhumuni tofauti, kama vile **kusimamisha** **mchezo** (jambo ambalo ni muhimu sana ikiwa wakati fulani unataka kuchanganua kumbukumbu). Chaguo nyingine zinapatikana:
 
-![Unatafuta nini? - Hotkeys: Katika Edit -- Settings -- Hotkeys unaweza kuweka hotkeys tofauti kwa madhumuni tofauti, kama vile kusimamisha game (ambayo ni muhimu sana ikiwa wakati fulani...](<../../images/image (864).png>)
+![Unatafuta nini? - Hotkeys: Katika Edit -- Settings -- Hotkeys unaweza kuweka hotkeys tofauti kwa madhumuni tofauti, kama vile kusimamisha mchezo (jambo ambalo ni muhimu sana ikiwa wakati fulani unataka...](<../../images/image (864).png>)
 
-## Kubadilisha value
+## <span class="translation-source-anchor" id="modifying-the-value"></span>Kubadilisha thamani
 
-Baada ya **kupata** mahali ambapo kuna **value** unayo **tafuta** (zaidi kuhusu hili katika hatua zifuatazo), unaweza **kuibadilisha** kwa kuibofya mara mbili, kisha kubofya value yake mara mbili:
+Baada ya **kupata** mahali ilipo **thamani** **unayotafuta** (maelezo zaidi kuhusu hili yako katika hatua zinazofuata), unaweza **kuibadilisha** kwa kuibofya mara mbili, kisha kubofya thamani yake mara mbili:
 
-![Hotkeys - Kubadilisha value: Baada ya kupata mahali ambapo kuna value unayotafuta (zaidi kuhusu hili katika hatua zifuatazo), unaweza kuibadilisha kwa kuibofya mara mbili, kisha kubofya...](<../../images/image (563).png>)
+![Hotkeys - Kubadilisha thamani: Baada ya kupata mahali ilipo thamani unayotafuta (maelezo zaidi kuhusu hili yako katika hatua zinazofuata), unaweza kuibadilisha kwa kuibofya mara mbili, kisha kubofya...](<../../images/image (563).png>)
 
-Na mwishowe **kuchagua kisanduku** ili kufanya mabadiliko kwenye memory:
+Na hatimaye **kuweka alama ya tiki** ili mabadiliko yafanywe kwenye kumbukumbu:
 
-![Hotkeys - Kubadilisha value: Na mwishowe kuchagua kisanduku ili kufanya mabadiliko kwenye memory](<../../images/image (385).png>)
+![Hotkeys - Kubadilisha thamani: Na hatimaye kuweka alama ya tiki ili mabadiliko yafanywe kwenye kumbukumbu](<../../images/image (385).png>)
 
-**Mabadiliko** kwenye **memory** yata**tumiwa** mara moja (kumbuka kwamba hadi game itumie value hii tena, value **haitasasishwa kwenye game**).
+**Badiliko** kwenye **kumbukumbu** **litatumika** mara moja (kumbuka kwamba hadi mchezo utumie thamani hii tena, thamani **haitasasishwa kwenye mchezo**).
 
-## Kutafuta value
+## <span class="translation-source-anchor" id="searching-the-value"></span>Kutafuta thamani
 
-Kwa hiyo, tutachukulia kwamba kuna value muhimu (kama vile life ya user wako) ambayo unataka kuiboresha, na unatafuta value hii kwenye memory)
+Kwa hiyo, tuchukulie kwamba kuna thamani muhimu (kama vile uhai wa mtumiaji wako) unayotaka kuongeza, na unaitafuta thamani hii kwenye kumbukumbu)
 
-### Kupitia mabadiliko yanayojulikana
+### <span class="translation-source-anchor" id="through-a-known-change"></span>Kupitia badiliko linalojulikana
 
-Tukichukulia kwamba unatafuta value 100, **unafanya scan** ukitafuta value hiyo na unapata matches nyingi:
+Tukichukulia unatafuta thamani 100, **unafanya uchanganuzi** kuitafuta thamani hiyo na unapata matokeo mengi yanayolingana:
 
-![Kutafuta value - Kupitia mabadiliko yanayojulikana: Tukichukulia kwamba unatafuta value 100, unafanya scan ukitafuta value hiyo na unapata matches nyingi](<../../images/image (108).png>)
+![Kutafuta thamani - Kupitia badiliko linalojulikana: Tukichukulia unatafuta thamani 100, unafanya uchanganuzi kuitafuta thamani hiyo na unapata matokeo mengi yanayolingana](<../../images/image (108).png>)
 
-Kisha, unafanya kitu kinachofanya **value ibadilike**, na **unasimamisha** game na **kufanya** **next scan**:
+Kisha, unafanya jambo fulani ili **thamani ibadilike**, na **unasimamisha** mchezo na **kufanya** **uchanganuzi unaofuata**:
 
-![Kutafuta value - Kupitia mabadiliko yanayojulikana: Kisha, unafanya kitu kinachofanya value ibadilike, na unasimamisha game na kufanya next scan](<../../images/image (684).png>)
+![Kutafuta thamani - Kupitia badiliko linalojulikana: Kisha, unafanya jambo fulani ili thamani ibadilike, na unasimamisha mchezo na kufanya uchanganuzi unaofuata](<../../images/image (684).png>)
 
-Cheat Engine itatafuta **values** ambazo **zilitoka 100 hadi value mpya**. Hongera, **umepata** **address** ya value uliyokuwa unatafuta, na sasa unaweza kuibadilisha.\
-_Ikiwa bado una values kadhaa, fanya kitu cha kubadilisha value hiyo tena, kisha fanya "next scan" nyingine ili kuchuja addresses._
+Cheat Engine itatafuta **thamani** **zilizobadilika kutoka 100 hadi thamani mpya**. Hongera, **umepata** **anwani** ya thamani uliyokuwa unatafuta; sasa unaweza kuibadilisha.\
+_Ikiwa bado una thamani kadhaa, fanya jambo la kubadilisha thamani hiyo tena, kisha ufanye "next scan" nyingine ili kuchuja anwani._
 
-### Unknown Value, known change
+### <span class="translation-source-anchor" id="unknown-value-known-change"></span>Thamani isiyojulikana, badiliko linalojulikana
 
-Katika hali ambayo **hujui value**, lakini unajua **jinsi ya kuifanya ibadilike** (na hata value ya mabadiliko), unaweza kutafuta namba yako.
+Katika hali ambapo **hujui thamani** lakini unajua **jinsi ya kuibadilisha** (na hata kiasi cha badiliko), unaweza kuitafuta namba yako.
 
-Anza kwa kufanya scan ya aina ya "**Unknown initial value**":
+Kwa hiyo, anza kwa kufanya uchanganuzi wa aina ya "**Unknown initial value**":
 
-![Kupitia mabadiliko yanayojulikana - Unknown Value, known change: Anza kwa kufanya scan ya aina ya " Unknown initial value "](<../../images/image (890).png>)
+![Kupitia badiliko linalojulikana - Thamani isiyojulikana, badiliko linalojulikana: Kwa hiyo, anza kwa kufanya uchanganuzi wa aina ya " Unknown initial value "](<../../images/image (890).png>)
 
-Kisha, fanya value ibadilike, onyesha **jinsi** **value** ilivyobadilika (katika hali yangu ilipungua kwa 1), na ufanye **next scan**:
+Kisha, badilisha thamani, bainisha **jinsi** **thamani** **ilivyobadilika** (kwa upande wangu ilipungua kwa 1) na ufanye **uchanganuzi unaofuata**:
 
-![Kupitia mabadiliko yanayojulikana - Unknown Value, known change: Kisha, fanya value ibadilike, onyesha jinsi value ilivyobadilika (katika hali yangu ilipungua kwa 1), na ufanye next scan](<../../images/image (371).png>)
+![Kupitia badiliko linalojulikana - Thamani isiyojulikana, badiliko linalojulikana: Kisha, badilisha thamani, bainisha jinsi thamani ilivyobadilika (kwa upande wangu ilipungua kwa 1) na ufanye uchanganuzi unaofuata](<../../images/image (371).png>)
 
-Utaonyeshwa **values zote zilizobadilishwa kwa njia iliyochaguliwa**:
+Utaonyeshwa **thamani zote zilizobadilishwa kwa namna uliyochagua**:
 
-![Kupitia mabadiliko yanayojulikana - Unknown Value, known change: Utaonyeshwa values zote zilizobadilishwa kwa njia iliyochaguliwa](<../../images/image (569).png>)
+![Kupitia badiliko linalojulikana - Thamani isiyojulikana, badiliko linalojulikana: Utaonyeshwa thamani zote zilizobadilishwa kwa namna uliyochagua](<../../images/image (569).png>)
 
-Baada ya kupata value yako, unaweza kuibadilisha.
+Baada ya kupata thamani yako, unaweza kuibadilisha.
 
-Kumbuka kwamba kuna **mabadiliko mengi yanayowezekana**, na unaweza kufanya **hatua hizi mara nyingi unavyotaka** ili kuchuja results:
+Kumbuka kwamba kuna **mabadiliko mengi yanayowezekana** na unaweza kufanya **hatua hizi mara nyingi upendavyo** ili kuchuja matokeo:
 
-![Kupitia mabadiliko yanayojulikana - Unknown Value, known change: Kumbuka kwamba kuna mabadiliko mengi yanayowezekana, na unaweza kufanya hatua hizi mara nyingi unavyotaka ili kuchuja results](<../../images/image (574).png>)
+![Kupitia badiliko linalojulikana - Thamani isiyojulikana, badiliko linalojulikana: Kumbuka kwamba kuna mabadiliko mengi yanayowezekana na unaweza kufanya hatua hizi mara nyingi upendavyo ili kuchuja matokeo](<../../images/image (574).png>)
 
-### Random Memory Address - Finding the code
+### <span class="translation-source-anchor" id="random-memory-address---finding-the-code"></span>Anwani ya kumbukumbu isiyotabirika - Kutafuta msimbo
 
-Hadi sasa tumejifunza jinsi ya kupata address inayohifadhi value, lakini kuna uwezekano mkubwa kwamba katika **executions tofauti za game, address hiyo itakuwa katika maeneo tofauti ya memory**. Kwa hiyo, hebu tujue jinsi ya kuipata address hiyo kila mara.
+Hadi sasa tumejifunza jinsi ya kupata anwani inayohifadhi thamani, lakini kuna uwezekano mkubwa kwamba katika **utekelezaji tofauti wa mchezo, anwani hiyo iko sehemu tofauti za kumbukumbu**. Kwa hiyo, hebu tujue jinsi ya kupata anwani hiyo kila wakati.
 
-Kwa kutumia baadhi ya tricks zilizotajwa, pata address ambayo game yako ya sasa inatumia kuhifadhi value muhimu. Kisha (ukisimamisha game ikiwa unataka), bofya **right click** kwenye **address** iliyopatikana na uchague "**Find out what accesses this address**" au "**Find out what writes to this address**":
+Kwa kutumia baadhi ya mbinu zilizotajwa, tafuta anwani ambayo mchezo wako wa sasa unahifadhi thamani muhimu. Kisha (ukisimamisha mchezo ukitaka), **bofya kulia** kwenye **anwani** uliyoipata na uchague "**Find out what accesses this address**" au "**Find out what writes to this address**":
 
-![Unknown Value, known change - Random Memory Address - Finding the code: Kwa kutumia baadhi ya tricks zilizotajwa, pata address ambayo game yako ya sasa inatumia kuhifadhi value muhimu. Kisha...](<../../images/image (1067).png>)
+![Thamani isiyojulikana, badiliko linalojulikana - Anwani ya kumbukumbu isiyotabirika - Kutafuta msimbo: Kwa kutumia baadhi ya mbinu zilizotajwa, tafuta anwani ambayo mchezo wako wa sasa unahifadhi thamani muhimu. Kisha...](<../../images/image (1067).png>)
 
-**Option ya kwanza** ni muhimu kujua ni **sehemu zipi** za **code** **zinazotumia** **address** hii (ambayo ni muhimu kwa mambo mengine kama **kujua mahali unapoweza kubadilisha code** ya game).\
-**Option ya pili** ni **maalum** zaidi, na itasaidia zaidi katika hali hii kwa sababu tunataka kujua **value hii inaandikwa kutoka wapi**.
+**Chaguo la kwanza** linafaa kujua ni **sehemu** zipi za **msimbo** **zinazotumia** **anwani** hii (jambo ambalo linafaa pia kwa mambo mengine, kama **kujua mahali unapoweza kubadilisha msimbo** wa mchezo).\
+**Chaguo la pili** ni **mahususi** zaidi, na litasaidia zaidi katika hali hii kwa sababu tunataka kujua **thamani hii inaandikwa kutoka wapi**.
 
-Baada ya kuchagua mojawapo ya options hizo, **debugger** ita**ambatanishwa** na program na **window mpya tupu** itaonekana. Sasa, **cheza** **game** na **ubadilishe** **value** hiyo (bila kuanzisha game upya). **Window** inapaswa **kujazwa** na **addresses** ambazo **zinabadilisha** **value**:
+Baada ya kuchagua mojawapo ya chaguo hizo, **debugger** **itaambatishwa** kwenye programu na **dirisha tupu** jipya litaonekana. Sasa, **cheza** **mchezo** na **ubadilishe** **thamani** hiyo (bila kuanzisha mchezo upya). **Dirisha** linapaswa **kujaa** **anwani** ambazo **zinabadilisha** **thamani** hiyo:
 
-![Unknown Value, known change - Random Memory Address - Finding the code: Baada ya kuchagua mojawapo ya options hizo, debugger itaambatanishwa na program na window mpya tupu itaonekana. Sasa...](<../../images/image (91).png>)
+![Thamani isiyojulikana, badiliko linalojulikana - Anwani ya kumbukumbu isiyotabirika - Kutafuta msimbo: Baada ya kuchagua mojawapo ya chaguo hizo, debugger itaambatishwa kwenye programu na dirisha tupu jipya...](<../../images/image (91).png>)
 
-Sasa kwa kuwa umepata address inayobadilisha value, unaweza **kubadilisha code unavyotaka** (Cheat Engine inakuruhusu kuibadilisha kwa NOPs haraka sana):
+Sasa kwa kuwa umepata anwani inayobadilisha thamani, unaweza **kubadilisha msimbo upendavyo** (Cheat Engine hukuwezesha kuubadilisha haraka kuwa NOPs):
 
-![Unknown Value, known change - Random Memory Address - Finding the code: Sasa kwa kuwa umepata address inayobadilisha value, unaweza kubadilisha code unavyotaka (Cheat Engine...](<../../images/image (1057).png>)
+![Thamani isiyojulikana, badiliko linalojulikana - Anwani ya kumbukumbu isiyotabirika - Kutafuta msimbo: Sasa kwa kuwa umepata anwani inayobadilisha thamani, unaweza kubadilisha msimbo upendavyo (Cheat Engine...](<../../images/image (1057).png>)
 
-Kwa hiyo, sasa unaweza kuibadilisha ili code isiathiri namba yako, au iathiri kila mara kwa njia chanya.
+Kwa hiyo, sasa unaweza kuubadilisha ili msimbo usiathiri namba yako, au uiathiri kwa namna chanya kila wakati.
 
-### Random Memory Address - Finding the pointer
+### <span class="translation-source-anchor" id="random-memory-address---finding-the-pointer"></span>Anwani ya kumbukumbu isiyotabirika - Kutafuta pointer
 
-Ukifuata hatua zilizotangulia, tafuta mahali ambapo value unayoihitaji ipo. Kisha, ukitumia "**Find out what writes to this address**", tafuta ni address ipi inayoandika value hii na uibofye mara mbili ili kupata disassembly view:
+Kwa kufuata hatua zilizotangulia, tafuta mahali ilipo thamani unayoipenda. Kisha, kwa kutumia "**Find out what writes to this address**", tafuta ni anwani gani inayoandika thamani hii na uibofye mara mbili ili kupata mwonekano wa disassembly:
 
-![Random Memory Address - Finding the code - Random Memory Address - Finding the pointer: Ukifuata hatua zilizotangulia, tafuta mahali ambapo value unayoihitaji ipo. Kisha, ukitumia " Find out...](<../../images/image (1039).png>)
+![Anwani ya kumbukumbu isiyotabirika - Kutafuta msimbo - Anwani ya kumbukumbu isiyotabirika - Kutafuta pointer: Kwa kufuata hatua zilizotangulia, tafuta mahali ilipo thamani unayoipenda. Kisha, kwa kutumia " Find out...](<../../images/image (1039).png>)
 
-Kisha, fanya scan mpya **ukitafuta hex value iliyo kati ya "\[]"** (value ya $edx katika hali hii):
+Kisha, fanya uchanganuzi mpya **ukitafuta thamani ya hex iliyo kati ya "\[]"** (thamani ya $edx katika hali hii):
 
-![Random Memory Address - Finding the code - Random Memory Address - Finding the pointer: Kisha, fanya scan mpya ukitafuta hex value iliyo kati ya " ()" (value ya $edx katika hali hii)](<../../images/image (994).png>)
+![Anwani ya kumbukumbu isiyotabirika - Kutafuta msimbo - Anwani ya kumbukumbu isiyotabirika - Kutafuta pointer: Kisha, fanya uchanganuzi mpya ukitafuta thamani ya hex iliyo kati ya " ()" (thamani ya $edx katika hali hii)](<../../images/image (994).png>)
 
-(_Ikiwa kadhaa zitaonekana, kwa kawaida unahitaji ile yenye address ndogo zaidi_)\
-Sasa, **tumepata pointer itakayobadilisha value tunayovutiwa nayo**.
+(_Ikiwa kadhaa zitaonekana, kwa kawaida unahitaji ile yenye anwani ndogo zaidi_)\
+Sasa, tumep**ata pointer itakayokuwa ikibadilisha thamani tunayopenda**.
 
 Bofya "**Add Address Manually**":
 
-![Random Memory Address - Finding the code - Random Memory Address - Finding the pointer: Bofya " Add Address Manually "](<../../images/image (990).png>)
+![Anwani ya kumbukumbu isiyotabirika - Kutafuta msimbo - Anwani ya kumbukumbu isiyotabirika - Kutafuta pointer: Bofya " Add Address Manually "](<../../images/image (990).png>)
 
-Sasa, bofya kisanduku cha "Pointer" na uongeze address iliyopatikana kwenye text box (katika hali hii, address iliyopatikana kwenye picha iliyotangulia ilikuwa "Tutorial-i386.exe"+2426B0):
+Sasa, bofya kisanduku cha tiki cha "Pointer" na uongeze anwani uliyopata kwenye kisanduku cha maandishi (katika hali hii, anwani iliyopatikana kwenye picha iliyotangulia ilikuwa "Tutorial-i386.exe"+2426B0):
 
-![Random Memory Address - Finding the code - Random Memory Address - Finding the pointer: Sasa, bofya kisanduku cha "Pointer" na uongeze address iliyopatikana kwenye text box (katika hali hii,...](<../../images/image (392).png>)
+![Anwani ya kumbukumbu isiyotabirika - Kutafuta msimbo - Anwani ya kumbukumbu isiyotabirika - Kutafuta pointer: Sasa, bofya kisanduku cha tiki cha "Pointer" na uongeze anwani uliyopata kwenye kisanduku cha maandishi (katika hali hii,...](<../../images/image (392).png>)
 
-(Kumbuka jinsi "Address" ya kwanza inavyojazwa moja kwa moja kutoka kwenye pointer address uliyoingiza)
+(Kumbuka jinsi sehemu ya kwanza ya "Address" inavyojazwa kiotomatiki kutoka kwenye anwani ya pointer unayoingiza)
 
 Bofya OK na pointer mpya itaundwa:
 
-![Random Memory Address - Finding the code - Random Memory Address - Finding the pointer: Bofya OK na pointer mpya itaundwa](<../../images/image (308).png>)
+![Anwani ya kumbukumbu isiyotabirika - Kutafuta msimbo - Anwani ya kumbukumbu isiyotabirika - Kutafuta pointer: Bofya OK na pointer mpya itaundwa](<../../images/image (308).png>)
 
-Sasa, kila mara unapobadilisha value hiyo, **unabadilisha value muhimu hata kama memory address ilipo value hiyo ni tofauti.**
+Sasa, kila unapobadilisha thamani hiyo, **unabadilisha thamani muhimu hata kama anwani ya kumbukumbu ambako thamani hiyo ipo ni tofauti.**
 
 ### Code Injection
 
-Code injection ni technique ambapo unaingiza kipande cha code kwenye target process, kisha unaelekeza upya execution ya code ipitie kwenye code uliyoandika mwenyewe (kama kukupa points badala ya kuzipunguza).
+Code injection ni mbinu ambayo unaingiza kipande cha msimbo katika mchakato lengwa, kisha unaelekeza upya utekelezaji wa msimbo ili upitie kwenye msimbo ulioandika mwenyewe (kwa mfano, kukupa pointi badala ya kuzipunguza).
 
-Kwa hiyo, fikiria kwamba umepata address inayopunguza life ya player wako kwa 1:
+Kwa hiyo, fikiria umepata anwani inayopunguza uhai wa mchezaji wako kwa 1:
 
-![Random Memory Address - Finding the pointer - Code Injection: Kwa hiyo, fikiria kwamba umepata address inayopunguza life ya player wako kwa 1](<../../images/image (203).png>)
+![Anwani ya kumbukumbu isiyotabirika - Kutafuta pointer - Code Injection: Kwa hiyo, fikiria umepata anwani inayopunguza uhai wa mchezaji wako kwa 1](<../../images/image (203).png>)
 
-Bofya Show disassembler ili kupata **disassemble code**.\
-Kisha, bofya **CTRL+a** ili kufungua Auto assemble window na uchague _**Template --> Code Injection**_
+Bofya Show disassembler ili kupata **msimbo wa disassembly**.\
+Kisha, bonyeza **CTRL+a** ili kufungua dirisha la Auto assemble na uchague _**Template --> Code Injection**_
 
-![Random Memory Address - Finding the pointer - Code Injection: Kisha, bofya CTRL+a ili kufungua Auto assemble window na uchague Template -- Code Injection](<../../images/image (902).png>)
+![Anwani ya kumbukumbu isiyotabirika - Kutafuta pointer - Code Injection: Kisha, bonyeza CTRL+a ili kufungua dirisha la Auto assemble na uchague Template -- Code Injection](<../../images/image (902).png>)
 
-Jaza **address ya instruction unayotaka kubadilisha** (kwa kawaida hujazwa moja kwa moja):
+Jaza **anwani ya instruction unayotaka kubadilisha** (kwa kawaida hii hujazwa kiotomatiki):
 
-![Random Memory Address - Finding the pointer - Code Injection: Jaza address ya instruction unayotaka kubadilisha (kwa kawaida hujazwa moja kwa moja)](<../../images/image (744).png>)
+![Anwani ya kumbukumbu isiyotabirika - Kutafuta pointer - Code Injection: Jaza anwani ya instruction unayotaka kubadilisha (kwa kawaida hii hujazwa kiotomatiki)](<../../images/image (744).png>)
 
-Template itatengenezwa:
+Kiolezo kitaundwa:
 
-![Random Memory Address - Finding the pointer - Code Injection: Template itatengenezwa](<../../images/image (944).png>)
+![Anwani ya kumbukumbu isiyotabirika - Kutafuta pointer - Code Injection: Kiolezo kitaundwa](<../../images/image (944).png>)
 
-Kwa hiyo, weka assembly code yako mpya katika sehemu ya "**newmem**" na uondoe code ya awali kutoka kwenye "**originalcode**" ikiwa hutaki itekelezwe**.** Katika mfano huu, code iliyoingizwa itaongeza points 2 badala ya kupunguza 1:
+Kwa hiyo, ingiza msimbo wako mpya wa assembly katika sehemu ya "**newmem**" na uondoe msimbo wa awali katika sehemu ya "**originalcode**" ikiwa hutaki utekelezwe. Katika mfano huu, msimbo ulioingizwa utaongeza pointi 2 badala ya kupunguza 1:
 
-![Random Memory Address - Finding the pointer - Code Injection: Kwa hiyo, weka assembly code yako mpya katika sehemu ya " newmem " na uondoe code ya awali kutoka kwenye " originalcode " ikiwa...](<../../images/image (521).png>)
+![Anwani ya kumbukumbu isiyotabirika - Kutafuta pointer - Code Injection: Kwa hiyo, ingiza msimbo wako mpya wa assembly katika sehemu ya " newmem " na uondoe msimbo wa awali katika sehemu ya " originalcode " ikiwa...](<../../images/image (521).png>)
 
-**Bofya execute na kadhalika, na code yako inapaswa kuingizwa kwenye program na kubadilisha tabia ya functionality!**
+**Bofya execute na uendelee na hatua zinazofuata; msimbo wako unapaswa kuingizwa kwenye programu na kubadilisha tabia ya utendaji huo!**
 
-## Relocation-safe code injection with AOB signatures
+## <span class="translation-source-anchor" id="relocation-safe-code-injection-with-aob-signatures"></span>Code injection inayostahimili uhamishaji kwa kutumia saini za AOB
 
-Script inayohook `game.exe+123456` inaweza kuacha kufanya kazi baada ya ASLR au software update. **Array of Bytes (AOB) signature** hupata instruction kwa kutumia machine code inayozunguka instruction hiyo badala yake. Tumia `aobscanmodule` kuzuia search kwenye module moja. Fanya signature iwe ndefu vya kutosha ili irudishe match moja. Tumia wildcards kwenye relocation bytes, addresses na bytes nyingine zinazoweza kubadilika. Usiweke wildcard kwenye instruction nzima unayohitaji kurejesha.<sup>[[4]](#references)</sup>
+Script inayounganishwa na `game.exe+123456` inaweza kuacha kufanya kazi baada ya ASLR au sasisho la programu. **Saini ya Array of Bytes (AOB)** hutafuta instruction kwa kutumia machine code inayoizunguka badala yake. Tumia `aobscanmodule` ili kuzuia utafutaji ufanyike ndani ya module moja. Fanya saini iwe ndefu vya kutosha kutoa matokeo moja yanayolingana. Tumia wildcard kwa byte za uhamishaji, anwani na byte nyingine zinazoweza kubadilika. Usitumie wildcard kwa instruction nzima ambayo unahitaji kuirejesha.<sup>[[4]](#references)</sup>
 
-Katika Memory View, chagua instruction na utumie **Tools → Auto Assemble → Template → AOB Injection**. `[DISABLE]` block inayotengenezwa ni muhimu. Lazima irejeshe kila byte iliyooverwrite na ifungue allocation.<sup>[[4]](#references)</sup>
+Katika Memory View, chagua instruction kisha utumie **Tools → Auto Assemble → Template → AOB Injection**. Block ya `[DISABLE]` inayoundwa ni muhimu. Ni lazima irejeshe kila byte iliyoandikwa upya na kuachia allocation.<sup>[[4]](#references)</sup>
 
 <details>
-<summary>Minimal x64 AOB injection skeleton</summary>
+<summary>Muundo wa msingi wa x64 AOB injection</summary>
+
 ```asm
 [ENABLE]
 aobscanmodule(INJECT,game.exe,F3 0F 11 83 A0 00 00 00 48 8B)
@@ -171,98 +172,101 @@ alloc(newmem,1024,INJECT)
 label(return)
 registersymbol(INJECT)
 newmem:
-movss [rbx+000000A0],xmm0
-jmp return
+  movss [rbx+000000A0],xmm0
+  jmp return
 INJECT:
-jmp newmem
-nop
-nop
-nop
+  jmp newmem
+  nop
+  nop
+  nop
 return:
 [DISABLE]
 INJECT:
-db F3 0F 11 83 A0 00 00 00
+  db F3 0F 11 83 A0 00 00 00
 unregistersymbol(INJECT)
 dealloc(newmem)
 ```
+
 </details>
 
-Kabla ya kuwezesha script, thibitisha mambo haya:
+Kabla ya kuwezesha script, hakiki mambo haya:
 
-1. AOB inarejesha anwani **moja**. Ikiwa inarejesha zaidi, ongeza instructions thabiti pande zote mbili.
-2. Jump inabadilisha instructions kamili. Usigawanye instruction kamwe.
-3. Cave iliyotengwa inaweza kufikiwa na jump iliyotengenezwa. Kwenye x64, allocation ya mbali inaweza kuhitaji jump ya byte 14.
-4. Code iliyoingizwa inalinda registers, flags na mpangilio wa stack unaotarajiwa na function ya awali.
-5. Block ya kuzima inarejesha bytes halisi za awali. Jaribu kuwezesha na kuzima mara kadhaa kabla ya kuhifadhi table.
+1. AOB irudishe anwani **moja**. Ongeza maagizo thabiti pande zote mbili ikiwa inarudisha zaidi ya moja.
+2. Jump ichukue nafasi ya maagizo kamili. Usigawanye agizo kamwe.
+3. Nafasi iliyotengwa kwa ajili ya cave iweze kufikiwa na jump iliyozalishwa. Kwenye x64, nafasi iliyotengwa iliyo mbali inaweza kuhitaji jump ya baiti 14.
+4. Code iliyodungwa ihifadhi registers, flags na mpangilio wa stack unaotarajiwa na function ya awali.
+5. Sehemu ya kuzima irejeshe baiti halisi za awali. Jaribu kuwezesha na kuzima mara kadhaa kabla ya kuhifadhi table.
 
-## Reliable pointer workflow
+## <span class="translation-source-anchor" id="reliable-pointer-workflow"></span>Utaratibu wa kutafuta pointer unaotegemeka
 
-Pointer iliyopatikana katika run moja ni candidate pekee. Tengeneza pointer maps katika executions kadhaa mpya na ufanye rescan dhidi ya zote. Anzisha upya target kati ya captures ili ASLR na heap allocations zibadilike. Pendelea paths ambazo base yake ni module au symbol nyingine thabiti. Kataa paths zinazofanya kazi tu kwa save, level au object instance moja.
+Pointer iliyopatikana katika uendeshaji mmoja ni kitu cha kuzingatiwa tu. Tengeneza pointer maps katika uendeshaji kadhaa unaoanza upya, kisha fanya rescan ukizilinganisha na zote. Anzisha upya target kati ya kila mara unapokusanya taarifa ili ASLR na mgao wa kumbukumbu kwenye heap vibadilike. Pendelea paths ambazo base yake ni module au symbol nyingine thabiti. Kataa paths zinazofanya kazi kwa save moja, level moja au instance moja tu ya object.
 
-Filter ya **pointer lazima iishie kwa offsets maalum** na option yake ya deviation inaweza kuhifadhi paths muhimu wakati field iliyo karibu inaposogea kati ya builds. Release ya 7.5 pia iliongeza udhibiti huu wa deviation. Ni filter, si uthibitisho kwamba pointer chain ni thabiti.<sup>[[1]](#references)</sup>
+Kichujio cha **pointer must end with specific offsets** na chaguo lake la deviation vinaweza kuhifadhi paths zenye manufaa wakati field iliyo karibu inapohama kati ya builds. Toleo la 7.5 pia liliongeza udhibiti huu wa deviation. Hiki ni kichujio, si uthibitisho kwamba pointer chain ni thabiti.<sup>[[1]](#references)</sup>
 
-Structure inapohama mara nyingi sana kiasi cha kufanya pointer scanning isiwe na manufaa, hook instruction inayoifikia. Capture live object pointer kutoka kwenye register hadi kwenye symbol iliyotengwa. Hii mara nyingi huwa ya kuaminika zaidi kwa entity lists na managed objects.
+Wakati structure inahama mara nyingi mno kiasi kwamba pointer scanning haiwezi kuitafuta kwa uhakika, weka hook kwenye agizo linaloifikia. Nasa pointer ya object inayotumika wakati huo kutoka kwenye register na kuihifadhi kwenye symbol iliyotengewa nafasi. Mara nyingi njia hii hutegemeka zaidi kwa entity lists na managed objects.
 
-## Tracing code instead of scanning values
+## <span class="translation-source-anchor" id="tracing-code-instead-of-scanning-values"></span>Kufuatilia code badala ya kuchanganua values
 
-Tumia **Find out what writes to this address** wakati value inabadilishwa moja kwa moja. Tumia **Find out what accesses this address** unapohitaji owning object au wakati write inafanyika kupitia copied data. Trigger action moja tu kwenye target. Kisha linganisha hit count na register state.
+Tumia **Find out what writes to this address** wakati value inabadilishwa moja kwa moja. Tumia **Find out what accesses this address** unapohitaji object inayomiliki anwani hiyo au wakati uandishi unafanyika kupitia data iliyonakiliwa. Tekeleza kitendo kimoja tu kwenye target. Kisha linganisha idadi ya mara kilipotokea na hali ya registers.
 
-**Ultimap 2** hutumia Intel Processor Trace kwenye Intel CPUs zinazoungwa mkono. Hurekodi control flow iliyotekelezwa kwa interruption ndogo kuliko ku-step kila instruction. Filter code iliyotekelezwa wakati action inayovutia ilipotokea, kisha ondoa code iliyotekelezwa pia wakati wa idle capture. Intel PT si stealth feature. Target bado inaweza kugundua tracing, mabadiliko ya timing au Cheat Engine yenyewe.<sup>[[1]](#references)</sup>
+**Ultimap 2** hutumia Intel Processor Trace kwenye Intel CPUs zinazoiunga mkono. Hurekodi mtiririko wa utekelezaji wa code bila kukatiza mara nyingi kama kufuata kila agizo hatua kwa hatua. Chuja code iliyotekelezwa wakati kitendo unachokichunguza kilipotokea, na uondoe code iliyotekelezwa pia wakati wa kukusanya taarifa bila kitendo hicho. Intel PT si kipengele cha kuficha shughuli. Target bado inaweza kugundua tracing, mabadiliko ya muda wa utekelezaji au Cheat Engine yenyewe.<sup>[[1]](#references)</sup>
 
-Cheat Engine 7.5 pia iliongeza interface ya Intel PT iliyotolewa na Windows. Mode ya zamani ya Ultimap inayotegemea DBVM na mode ya Intel PT zina mahitaji tofauti ya hardware na OS. Usidhani kwamba CPU inayoweza kutumia DBVM inasaidia Intel PT.<sup>[[1]](#references)</sup>
+Cheat Engine 7.5 pia iliongeza kiolesura cha Intel PT kinachotolewa na Windows. Mode ya zamani ya Ultimap inayotegemea DBVM na mode ya Intel PT zina mahitaji tofauti ya hardware na OS. Usidhani kwamba CPU inayoweza kutumia DBVM inaunga mkono Intel PT.<sup>[[1]](#references)</sup>
 
-## Debugger and breakpoint selection
+## <span class="translation-source-anchor" id="debugger-and-breakpoint-selection"></span>Kuchagua debugger na breakpoint
 
-Chagua debugger yenye usumbufu mdogo zaidi inayofanya kazi:
+Chagua debugger isiyoingilia sana inayofanya kazi:
 
-- **Windows debugger** ni rahisi lakini hutengeneza debug events za kawaida. Anti-debugging checks zinaweza kuigundua.
-- **VEH debugger** hushughulikia breakpoints kupitia vectored exception handler. Huepuka baadhi ya debugger checks za msingi, lakini haionekani bila kugundulika.
-- **Hardware breakpoints** hazibadilishi instruction bytes, lakini x86/x64 hutoa idadi ndogo tu ya debug-register slots.
-- **Software breakpoints** hubadilisha byte moja kuwa `INT3`. Ni rahisi kugunduliwa na zinaweza kugongana na integrity checks.
-- **DBVM debugger** huhamisha baadhi ya operations chini ya guest OS. Ina privilege kubwa zaidi na inaweza ku-crash host ikiwa imesanidiwa vibaya.
+- **Windows debugger** ni rahisi lakini huzalisha debug events za kawaida. Ukaguzi wa anti-debugging unaweza kuigundua.
+- **VEH debugger** hushughulikia breakpoints kupitia vectored exception handler. Huepuka baadhi ya ukaguzi wa msingi wa debugger, lakini haifichiki kabisa.
+- **Hardware breakpoints** hazibadilishi baiti za maagizo, lakini x86/x64 hutoa idadi ndogo tu ya nafasi za debug-register.
+- **Software breakpoints** hubadilisha baiti moja na `INT3`. Ni rahisi kugunduliwa na zinaweza kukinzana na ukaguzi wa integrity.
+- **DBVM debugger** huhamisha baadhi ya shughuli chini ya guest OS. Ina mamlaka makubwa zaidi na inaweza kusababisha host kuanguka ikiwa imesanidiwa vibaya.
 
-Cheat Engine 7.5 inaweza kutumia jump ya byte moja inayotegemea exception handler na `INT3` wakati hakuna nafasi ya kutosha kwa normal relative jump. Ichukulie kama software breakpoint. Thibitisha exception flow na usidhani kwamba inapita anti-tamper checks.<sup>[[1]](#references)</sup>
+Cheat Engine 7.5 inaweza kutumia jump ya baiti moja inayotegemea exception handler na `INT3` wakati hakuna nafasi ya kutosha kwa jump ya kawaida ya relative. Ichukulie kama software breakpoint. Hakiki mtiririko wa exception na usidhani kwamba inapita ukaguzi wa anti-tamper.<sup>[[1]](#references)</sup>
 
-DBVM ni hypervisor, si switch ya jumla ya invisibility. Itumie tu katika lab inayoweza kutupwa. Usifichue control interface yake kwa code isiyoaminika. Kernel anti-cheat na endpoint products bado zinaweza kugundua driver, hypervisor state au memory iliyobadilishwa.
+DBVM ni hypervisor, si njia ya jumla ya kufanya shughuli zisionekane. Itumie tu katika mazingira ya majaribio yanayoweza kufutwa. Usiweke kiolesura chake cha udhibiti wazi kwa code isiyoaminika. Bidhaa za kernel anti-cheat na endpoint bado zinaweza kugundua driver, hali ya hypervisor au kumbukumbu iliyobadilishwa.
 
-## Managed runtimes and recent 7.6/7.7 features
+## <span class="translation-source-anchor" id="managed-runtimes-and-recent-7677-features"></span>Managed runtimes na vipengele vya hivi karibuni vya 7.6/7.7
 
-Kwa Mono, IL2CPP, .NET na Java targets, pendelea runtime metadata badala ya blind scans inapopatikana. Fungua **Mono → Activate mono features** au runtime information window inayolingana. Tafuta class, field au method kwanza. Kisha tumia native disassembly wakati managed method imekuwa JIT-compiled.
+Kwa targets za Mono, IL2CPP, .NET na Java, pendelea metadata ya runtime badala ya uchanganuzi usio na mwongozo inapopatikana. Fungua **Mono → Activate mono features** au dirisha la taarifa za runtime linalolingana nayo. Tafuta kwanza class, field au method. Kisha tumia native disassembly wakati managed method imekusanywa na JIT.
 
-Line ya 7.6 iliongeza `AOBSCANEX` kwa signatures za executable-memory-only, interface ya `gdbserver` debugger, Java metadata inspection, IL2CPP enumeration yenye kasi zaidi na pointer-scan option inayopuuza upper pointer byte inayotumiwa na ARM memory tagging. Line ya 7.7 iliongeza native Linux builds, `HOOK`/`UNHOOK`, `aobscanfunction`, generic Mono method lookup iliyoboreshwa, PDB structure support iliyoboreshwa na basic Unreal Engine structure dissection.<sup>[[3]](#references)</sup>
+Matoleo ya 7.6 yaliongeza `AOBSCANEX` kwa signatures za executable memory pekee, kiolesura cha debugger cha `gdbserver`, ukaguzi wa Java metadata, enumeration ya IL2CPP iliyo na kasi zaidi na chaguo la pointer-scan linalopuuza baiti ya juu ya pointer inayotumiwa na ARM memory tagging. Matoleo ya 7.7 yaliongeza native Linux builds, `HOOK`/`UNHOOK`, `aobscanfunction`, utambuzi bora wa generic Mono method, usaidizi ulioboreshwa wa PDB structure na uchunguzi wa msingi wa muundo wa Unreal Engine.<sup>[[3]](#references)</sup>
 
-Nyongeza hizi zinawezesha workflow muhimu:
+Nyongeza hizi zinawezesha utaratibu huu wenye manufaa:
 
-1. Resolve managed method au static field kutoka kwenye metadata.
-2. Trace au disassemble native code iliyotengenezwa kwa method hiyo.
+1. Tambua managed method au static field kwa kutumia metadata.
+2. Fuatilia au fanya disassembly ya native code iliyozalishwa kwa ajili ya method hiyo.
 3. Tumia `AOBSCANEX` au `aobscanfunction` kutafuta executable signature thabiti.
-4. Generate reversible hook. Hifadhi original instructions na validate disable path.
-5. Kagua upya signature baada ya kila target update. Match iliyofanikiwa haihakikishi kwamba surrounding logic bado ina maana ileile.
+4. Tengeneza hook inayoweza kuondolewa na kurudisha hali ya awali. Hifadhi maagizo ya awali na hakiki njia ya kuzima.
+5. Kagua tena signature baada ya kila sasisho la target. Kupatikana kwa inayolingana hakuhakikishi kwamba mantiki inayoizunguka bado ina maana ileile.
 
-## Remote targets with `ceserver`
+## <span class="translation-source-anchor" id="remote-targets-with-ceserver"></span>Targets za mbali kwa kutumia `ceserver`
 
-`ceserver` hufichua process enumeration, memory access na debugging kwa Cheat Engine GUI. Official builds zinahudumia Linux na Android. Endesha architecture inayolingana kwenye target na uunganishe kupitia **Network** tab. Kwenye Android, forwarding default port huepuka kuifichua kwenye network:<sup>[[3]](#references)</sup>
+`ceserver` hufanya uorodheshaji wa processes, ufikiaji wa kumbukumbu na debugging vipatikane kwa Cheat Engine GUI. Builds rasmi zinapatikana kwa Linux na Android. Endesha toleo linalolingana na usanifu wa target, kisha unganisha kupitia kichupo cha **Network**. Kwenye Android, kuelekeza port ya chaguo-msingi huepusha kuiweka wazi kwenye mtandao:<sup>[[3]](#references)</sup>
+
 ```bash
 adb push ceserver_arm64 /data/local/tmp/ceserver
 adb shell 'su -c "chmod 700 /data/local/tmp/ceserver && /data/local/tmp/ceserver"'
 adb forward tcp:52736 tcp:52736
 ```
-Daraja la third-party `frida-ceserver` linaweza kutoa interface inayooana na Cheat Engine kwa targets za iOS. Si `ceserver` rasmi, na operations zinazoungwa mkono zinaweza kutofautiana.<sup>[[2]](#references)</sup>
 
-Chukulia kuwa protocol inatoa access ya kiwango cha debugger. Ifunge kwenye loopback au iweke nyuma ya SSH/ADB tunnel. Usiiweke kamwe TCP 52736 wazi kwenye mtandao usioaminika. Simamisha server session inapoisha.
+Daraja la `frida-ceserver` la mhusika mwingine linaweza kutoa kiolesura kinachoendana na Cheat Engine kwa mifumo inayolengwa ya iOS. Si `ceserver` rasmi, na shughuli zinazotumika zinaweza kutofautiana.<sup>[[2]](#references)</sup>
 
-## Usalama wa uendeshaji
+Chukulia kuwa itifaki hiyo inatoa ufikiaji wa kiwango cha kitatuzi. Ifunge kwenye loopback au uiweke nyuma ya handaki la SSH/ADB. Usiwahi kufichua TCP 52736 kwa mtandao usioaminika. Simamisha seva kipindi cha kazi kinapoisha.
 
-Ambatisha tu kwenye software unayomiliki au umeidhinishwa kuifanyia majaribio. Usiendeshe Cheat Engine pamoja na online game au production endpoint. Memory writes, injected code, drivers na DBVM zinaweza ku-crash au kuharibu target.<sup>[[3]](#references)</sup>
+## <span class="translation-source-anchor" id="operational-safety"></span>Usalama wakati wa uendeshaji
 
-Pakua builds kutoka kwenye site rasmi au compile source iliyochapishwa. Security products mara nyingi huainisha memory editors, debuggers na drivers zao kama hack tools. Usizime host protection kwa ujumla. Tumia VM maalum au lab host na uthibitishe artifact kabla ya kuiendesha.<sup>[[3]](#references)</sup>
+Unganisha tu na programu unazomiliki au ulizoidhinishwa kuzijaribu. Usiendeshe Cheat Engine pamoja na mchezo wa mtandaoni au endpoint ya uzalishaji. Kuandika kwenye kumbukumbu, msimbo uliodungwa, viendeshaji na DBVM vinaweza kusababisha mfumo unaolengwa kuacha kufanya kazi au kuharibika.<sup>[[3]](#references)</sup>
+
+Pakua matoleo kutoka tovuti rasmi au kompilisha msimbo chanzo uliochapishwa. Bidhaa za usalama mara nyingi huainisha vihariri vya kumbukumbu, vitatuzi na viendeshaji vyake kama zana za udukuzi. Usizime ulinzi wa mashine mwenyeji kwa mfumo mzima. Tumia VM maalumu au mashine ya maabara na uthibitishe faili husika kabla ya kuiendesha.<sup>[[3]](#references)</sup>
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Maelezo ya toleo la Cheat Engine 7.5](https://github.com/cheat-engine/cheat-engine/releases/tag/7.5)
-- [2] [Bridge ya frida-ceserver kwa targets za mbali](https://github.com/gmh5225/frida-ceserver)
+- [2] [Daraja la frida-ceserver kwa mifumo inayolengwa ya mbali](https://github.com/gmh5225/frida-ceserver)
 - [3] [Habari rasmi za matoleo ya Cheat Engine](https://www.cheatengine.org/)
-- [4] [Cheat Engine Wiki: Auto Assembler AOBs](https://wiki.cheatengine.org/index.php?title=Tutorials:AOBs)
+- [4] [Wiki ya Cheat Engine: AOB za Auto Assembler](https://wiki.cheatengine.org/index.php?title=Tutorials:AOBs)
 {{#include ../../banners/hacktricks-training.md}}

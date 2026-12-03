@@ -1,87 +1,87 @@
-# Zana za Reversing na Mbinu za Msingi
+# <span class="translation-source-anchor" id="reversing-tools--basic-methods"></span>Zana za Uhandisi wa Kinyume na Mbinu za Msingi
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Zana za reversing zinazotumia ImGui
+## <span class="translation-source-anchor" id="imgui-based-reversing-tools"></span>Zana za Uhandisi wa Kinyume Zinazotegemea ImGui
 
-Software:
+Programu:
 
 - ReverseKit: [https://github.com/zer0condition/ReverseKit](https://github.com/zer0condition/ReverseKit)
 
-## Uendeshaji otomatiki wa user-mode kwenye WinDbg
+## <span class="translation-source-anchor" id="windbg-user-mode-automation"></span>Uendeshaji otomatiki wa WinDbg katika hali ya mtumiaji
 
 {{#ref}}
 windbg-automation.md
 {{#endref}}
 
-## Uchambuzi wa macro za hati za Office
+## <span class="translation-source-anchor" id="office-document-macro-analysis"></span>Uchambuzi wa macro za nyaraka za Office
 
-Kwa hati za Office zinazotia shaka, kagua [VBA macro junk code and hidden UserForm controls](../../generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/office-file-analysis.md#vba-macro-analysis-junk-code-and-userforms).
+Kwa nyaraka za Office zinazotia shaka, kagua [msimbo usio na maana wa macro za VBA na vidhibiti vya UserForm vilivyofichwa](../../generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/office-file-analysis.md#vba-macro-analysis-junk-code-and-userforms).
 
-## Mtiririko wa udhibiti wa Windows unaoendeshwa na exception
+## <span class="translation-source-anchor" id="windows-exception-driven-control-flow"></span>Mtiririko wa udhibiti wa Windows unaoendeshwa na exceptions
 
 {{#ref}}
 ../windows-exception-driven-control-flow.md
 {{#endref}}
 
-## Utatuzi wa kernel ya Windows
+## <span class="translation-source-anchor" id="windows-kernel-debugging"></span>Utatuzi wa hitilafu wa kernel ya Windows
 
 {{#ref}}
 windows-kernel-debugging-kernelflirt.md
 {{#endref}}
 
-## Wasm decompiler / compiler ya Wat
+## <span class="translation-source-anchor" id="wasm-decompiler--wat-compiler"></span>Decompiler ya Wasm / compiler ya Wat
 
 Mtandaoni:
 
-- Tumia [https://webassembly.github.io/wabt/demo/wasm2wat/index.html](https://webassembly.github.io/wabt/demo/wasm2wat/index.html) **kudecompile** kutoka wasm (binary) hadi wat (maandishi yanayosomeka)
-- Tumia [https://webassembly.github.io/wabt/demo/wat2wasm/](https://webassembly.github.io/wabt/demo/wat2wasm/) **kukompile** kutoka wat hadi wasm
-- Unaweza pia kujaribu [web-wasmdec](https://wwwg.github.io/web-wasmdec/) kwa ajili ya decompilation.
+- Tumia [https://webassembly.github.io/wabt/demo/wasm2wat/index.html](https://webassembly.github.io/wabt/demo/wasm2wat/index.html) **kutenganua msimbo uliokompiliwa** kutoka wasm (binary) hadi wat (maandishi yanayosomeka)
+- Tumia [https://webassembly.github.io/wabt/demo/wat2wasm/](https://webassembly.github.io/wabt/demo/wat2wasm/) **kukompili** kutoka wat hadi wasm
+- Unaweza pia kujaribu [web-wasmdec](https://wwwg.github.io/web-wasmdec/) kwa utenganuzaji wa msimbo uliokompiliwa.
 
-Software:
+Programu:
 
 - [https://www.pnfsoftware.com/jeb/demo](https://www.pnfsoftware.com/jeb/demo)
 - [https://github.com/wwwg/wasmdec](https://github.com/wwwg/wasmdec)
 
-## Bytecode iliyohifadhiwa kwenye cache ya Node.js / V8
+## <span class="translation-source-anchor" id="nodejs--v8-cached-bytecode"></span>Bytecode iliyohifadhiwa kwenye cache ya Node.js / V8
 
 {{#ref}}
 nodejs-v8-cached-bytecode.md
 {{#endref}}
 
-## Payload zilizovirtualize na VM maalum
+## <span class="translation-source-anchor" id="virtualized-payloads-and-custom-vms"></span>Payloads zilizowekewa uhalisia pepe na VM maalum
 
 {{#ref}}
 ../../windows-hardening/virtualized-payload-execution.md
 {{#endref}}
 
-## .NET decompiler
+## <span class="translation-source-anchor" id="net-decompiler"></span>Decompiler ya .NET
 
 ### [dotPeek](https://www.jetbrains.com/decompiler/)
 
-dotPeek ni decompiler inayodecompile na kuchunguza miundo mbalimbali, ikijumuisha maktaba (.dll), faili za metadata za Windows (.winmd), na faili zinazotekelezeka (.exe). Baada ya ku-decompile assembly, inaweza kuhifadhiwa kama mradi wa Visual Studio (.csproj).
+dotPeek ni decompiler ambayo **hutenganua msimbo uliokompiliwa na kuchunguza miundo mingi**, ikiwemo **maktaba** (.dll), **faili ya metadata ya Windows** za aina ya .winmd, na **faili zinazotekelezeka** (.exe). Baada ya kutenganuliwa, assembly inaweza kuhifadhiwa kama mradi wa Visual Studio (.csproj).
 
-Faida yake ni kwamba ikiwa msimbo chanzo uliopotea unahitaji kurejeshwa kutoka kwa assembly ya zamani, hatua hii inaweza kuokoa muda. Zaidi ya hayo, dotPeek hurahisisha kuvinjari msimbo ulio-decompile, na kuifanya kuwa mojawapo ya zana bora za uchambuzi wa algorithm za **Xamarin**.
+Faida hapa ni kwamba, ikiwa msimbo chanzo uliopotea unahitaji kurejeshwa kutoka kwenye assembly ya zamani, hatua hii inaweza kuokoa muda. Zaidi ya hayo, dotPeek hurahisisha usogezaji katika msimbo uliotenganuliwa, jambo linaloifanya iwe mojawapo ya zana bora kwa **uchambuzi wa algoriti za Xamarin.**
 
 ### [.NET Reflector](https://www.red-gate.com/products/reflector/)
 
-Ikiwa na modeli pana ya add-in na API inayoweza kupanua zana ili kukidhi mahitaji yako halisi, .NET Reflector huokoa muda na kurahisisha uendelezaji. Hebu tuangalie huduma nyingi za reverse engineering zinazotolewa na zana hii:
+Ikiwa na muundo mpana wa add-in na API inayopanua zana ili ikidhi mahitaji yako mahususi, .NET Reflector huokoa muda na kurahisisha uendelezaji. Hebu tuangalie huduma nyingi za uhandisi wa kinyume zinazotolewa na zana hii:
 
-- Hutoa mwonekano wa jinsi data inavyopita kwenye maktaba au kipengele
-- Hutoa mwonekano wa utekelezaji na matumizi ya lugha na mifumo ya .NET
-- Hupata utendaji ambao haujaandikwa nyaraka au kufichuliwa ili kutumia zaidi API na teknolojia husika.
-- Hupata dependencies na assembly tofauti
-- Hufuatilia mahali hasa pa makosa kwenye msimbo wako, vipengele vya watu wengine, na maktaba.
-- Hufanya debug kwenye chanzo cha msimbo wote wa .NET unaoufanyia kazi.
+- Hutoa ufahamu wa jinsi data inavyopita katika maktaba au kijenzi
+- Hutoa ufahamu wa utekelezaji na matumizi ya lugha na frameworks za .NET
+- Hupata utendaji ambao haujaandikwa kwenye nyaraka na ambao haujawekwa wazi ili kupata manufaa zaidi kutoka kwa API na teknolojia zinazotumiwa.
+- Hupata utegemezi na assemblies mbalimbali
+- Hutambua mahali hasa pa hitilafu katika msimbo wako, vijenzi vya wahusika wengine, na maktaba.
+- Huwezesha utatuzi wa hitilafu hadi kwenye msimbo chanzo wa msimbo wote wa .NET unaoufanyia kazi.
 
 ### [ILSpy](https://github.com/icsharpcode/ILSpy) & [dnSpy](https://github.com/dnSpy/dnSpy/releases)
 
-[Plugin ya ILSpy ya Visual Studio Code](https://github.com/icsharpcode/ilspy-vscode): Unaweza kuitumia kwenye OS yoyote (unaweza kuisakinisha moja kwa moja kutoka VSCode, hakuna haja ya kupakua git. Bofya **Extensions** kisha **utafute ILSpy**).\
-Ikiwa unahitaji **kudecompile**, **kurekebisha** na **kukompile tena**, unaweza kutumia [**dnSpy**](https://github.com/dnSpy/dnSpy/releases) au fork yake inayodumishwa kikamilifu, [**dnSpyEx**](https://github.com/dnSpyEx/dnSpy/releases). (**Right Click -> Modify Method** ili kubadilisha kitu ndani ya function).
+[Plugin ya ILSpy ya Visual Studio Code](https://github.com/icsharpcode/ilspy-vscode): Unaweza kuitumia kwenye OS yoyote (unaweza kuisakinisha moja kwa moja kutoka VSCode, bila kuhitaji kupakua git. Bofya **Extensions** kisha **tafuta ILSpy**).\
+Ikiwa unahitaji **kutenganua msimbo uliokompiliwa**, **kuurekebisha** na **kuukompili upya**, unaweza kutumia [**dnSpy**](https://github.com/dnSpy/dnSpy/releases) au tawi lake linaloendelezwa kikamilifu, [**dnSpyEx**](https://github.com/dnSpyEx/dnSpy/releases). (**Bofya Kulia -> Rekebisha Method** ili kubadilisha kitu ndani ya function).
 
-### Ukaguzi wa managed bila utekelezaji kwa kutumia REA
+### <span class="translation-source-anchor" id="execution-free-managed-inspection-with-rea"></span>Ukaguzi wa msimbo unaosimamiwa bila kuutekeleza kwa kutumia REA
 
-**REA** inaweza kukagua metadata ya PE/CLI na CIL bila kupakia assembly. Anza kwa kutambua artifact, kisha kagua members na mipaka ya native iliyotangazwa; hii ni muhimu unapochunguza calls zinazotia shaka kabla ya kutumia decompiler au kuendesha programu.<sup>[[16]](#references)[[17]](#references)</sup>
+**REA** inaweza kukagua metadata ya PE/CLI na CIL bila kupakia assembly. Anza kwa kubaini utambulisho wa artifact, kisha kagua members na mipaka ya native iliyotangazwa; hii ni muhimu unapopitia calls zinazotia shaka kabla ya kutumia decompiler au kuendesha programu.<sup>[[16]](#references)[[17]](#references)</sup>
 
 ```bash
 rea inspect-managed-artifact /absolute/path/Assembly.dll --json
@@ -89,11 +89,11 @@ rea inspect-managed-members /absolute/path/Assembly.dll --json
 rea inspect-managed-native-boundaries /absolute/path/Assembly.dll --json
 ```
 
-Kwa kulinganisha matoleo, `compare_managed_members` hutumia utambulisho ghafi wa CIL/signature na fingerprints za decoded instructions badala ya kuchukulia metadata tokens kuwa thabiti kati ya builds. Tamko la P/Invoke si uthibitisho kwamba native code iliendeshwa; `verify_managed_native_boundaries` inahitaji export ya native au Evidence ya function inayolingana ili kuthibitisha mpaka huo. Hifadhi digest ya artifact, MVID na mappings ambazo hazijatatuliwa pamoja na matokeo.<sup>[[17]](#references)</sup>
+Kwa kulinganisha tofauti kati ya matoleo, `compare_managed_members` hutumia utambulisho wa CIL/signature ghafi na alama za utambuzi za maagizo yaliyotafsiriwa badala ya kuchukulia metadata tokens kuwa thabiti katika build tofauti. Tamko la P/Invoke si uthibitisho kwamba native code iliendeshwa; `verify_managed_native_boundaries` inahitaji Evidence inayolingana ya native export au function ili kukagua mpaka huo. Hifadhi digest ya artifact, MVID na mappings ambazo hazijatatuliwa pamoja na matokeo.<sup>[[17]](#references)</sup>
 
-### DNSpy Logging
+### <span class="translation-source-anchor" id="dnspy-logging"></span>Uwekaji wa kumbukumbu wa DNSpy
 
-Ili **DNSpy iandike baadhi ya taarifa kwenye faili**, unaweza kutumia snippet hii:
+Ili kufanya **DNSpy iandike taarifa fulani kwenye faili**, unaweza kutumia snippet hii:
 
 ```cs
 using System.IO;
@@ -101,13 +101,13 @@ path = "C:\\inetpub\\temp\\MyTest2.txt";
 File.AppendAllText(path, "Password: " + password + "\n");
 ```
 
-### DNSpy Debugging
+### <span class="translation-source-anchor" id="dnspy-debugging"></span>Kutatua Hitilafu kwa DNSpy
 
-Ili kutatua hitilafu kwenye code kwa kutumia DNSpy, unahitaji:
+Ili kutatua hitilafu za msimbo kwa kutumia DNSpy, unahitaji kufanya yafuatayo:
 
-Kwanza, badilisha **Assembly attributes** zinazohusiana na **debugging**:
+Kwanza, badilisha **sifa za Assembly** zinazohusiana na **utatuzi wa hitilafu**:
 
-![DNSpy Logging - DNSpy Debugging: Kwanza, badilisha Assembly attributes zinazohusiana na debugging](<../../images/image (973).png>)
+![Kumbukumbu za DNSpy - Kutatua Hitilafu kwa DNSpy: Kwanza, badilisha sifa za Assembly zinazohusiana na utatuzi wa hitilafu](<../../images/image (973).png>)
 
 Kutoka:
 
@@ -124,104 +124,104 @@ DebuggableAttribute.DebuggingModes.IgnoreSymbolStoreSequencePoints |
 DebuggableAttribute.DebuggingModes.EnableEditAndContinue)]
 ```
 
-Na ubofye **compile**:
+Na ubofye **Kusanya**:
 
-![DNSpy Logging - DNSpy Debugging: And click on compile](<../../images/image (314) (1).png>)
+![DNSpy Logging - DNSpy Debugging: Na ubofye Kusanya](<../../images/image (314) (1).png>)
 
-Kisha hifadhi faili jipya kupitia _**File >> Save module...**_:
+Kisha hifadhi faili jipya kupitia _**Faili >> Hifadhi moduli...**_:
 
-![DNSpy Logging - DNSpy Debugging: Then save the new file via File Save module](<../../images/image (602).png>)
+![DNSpy Logging - DNSpy Debugging: Kisha hifadhi faili jipya kupitia Faili Hifadhi moduli](<../../images/image (602).png>)
 
-Hili ni muhimu kwa sababu usipofanya hivyo, **runtime** itatumia **optimisations** kadhaa kwenye code, na huenda wakati wa debugging **break-point isiguswe kamwe** au baadhi ya **variables zisiwepo**.
+Hii ni muhimu kwa sababu usipofanya hivyo, wakati wa **utekelezaji** **uboreshaji** kadhaa utatumika kwenye code, na inawezekana kwamba unapofanya debugging **break-point haifikiwi kamwe** au baadhi ya **vigeu havipo**.
 
-Kisha, ikiwa programu yako ya .NET inaendeshwa na **IIS**, unaweza kuiwasha upya kwa kutumia:
+Kisha, ikiwa programu yako ya .NET **inaendeshwa** na **IIS**, unaweza **kuianzisha upya** kwa kutumia:
 
 ```
 iisreset /noforce
 ```
 
-Kisha, ili kuanza debugging, unapaswa kufunga faili zote zilizofunguliwa, kisha kwenye **Debug Tab** uchague **Attach to Process...**:
+Kisha, ili kuanza utatuzi wa hitilafu, unapaswa kufunga faili zote zilizofunguliwa na, ndani ya **kichupo cha Debug**, uchague **Attach to Process...**:
 
-![DNSpy Logging - DNSpy Debugging: Kisha, ili kuanza debugging, unapaswa kufunga faili zote zilizofunguliwa, kisha kwenye Debug Tab uchague Attach to Process](<../../images/image (318).png>)
+![DNSpy Logging - Utatuzi wa hitilafu kwa DNSpy: Kisha, ili kuanza utatuzi wa hitilafu, unapaswa kufunga faili zote zilizofunguliwa na, ndani ya kichupo cha Debug, uchague Attach to Process](<../../images/image (318).png>)
 
-Kisha chagua **w3wp.exe** ili kuambatisha kwenye **IIS server**, halafu ubofye **attach**:
+Kisha chagua **w3wp.exe** ili kuambatanisha kwenye **seva ya IIS** na ubofye **attach**:
 
-![DNSpy Logging - DNSpy Debugging: Kisha chagua w3wp.exe ili kuambatisha kwenye IIS server, halafu ubofye attach](<../../images/image (113).png>)
+![DNSpy Logging - Utatuzi wa hitilafu kwa DNSpy: Kisha chagua w3wp.exe ili kuambatanisha kwenye seva ya IIS na ubofye attach](<../../images/image (113).png>)
 
-Kwa kuwa sasa tunafanya debugging ya process, ni wakati wa kuisimamisha na kupakia modules zote. Kwanza bofya _Debug >> Break All_, kisha ubofye _**Debug >> Windows >> Modules**_:
+Kwa kuwa sasa tunafanya utatuzi wa hitilafu wa mchakato, ni wakati wa kuusimamisha na kupakia moduli zote. Kwanza bofya _Debug >> Break All_ kisha ubofye _**Debug >> Windows >> Modules**_:
 
-![DNSpy Logging - DNSpy Debugging: Kwa kuwa sasa tunafanya debugging ya process, ni wakati wa kuisimamisha na kupakia modules zote. Kwanza bofya Debug Break All, kisha ubofye Debug Windows Modules](<../../images/image (132).png>)
+![DNSpy Logging - Utatuzi wa hitilafu kwa DNSpy: Kwa kuwa sasa tunafanya utatuzi wa hitilafu wa mchakato, ni wakati wa kuusimamisha na kupakia moduli zote. Kwanza bofya Debug Break All kisha ubofye Debug Windows Modules](<../../images/image (132).png>)
 
-![DNSpy Logging - DNSpy Debugging: Kwa kuwa sasa tunafanya debugging ya process, ni wakati wa kuisimamisha na kupakia modules zote. Kwanza bofya Debug Break All, kisha ubofye Debug Windows Modules](<../../images/image (834).png>)
+![DNSpy Logging - Utatuzi wa hitilafu kwa DNSpy: Kwa kuwa sasa tunafanya utatuzi wa hitilafu wa mchakato, ni wakati wa kuusimamisha na kupakia moduli zote. Kwanza bofya Debug Break All kisha ubofye Debug Windows Modules](<../../images/image (834).png>)
 
-Bofya module yoyote kwenye **Modules**, kisha uchague **Open All Modules**:
+Bofya moduli yoyote kwenye **Modules** na uchague **Open All Modules**:
 
-![DNSpy Logging - DNSpy Debugging: Bofya module yoyote kwenye Modules, kisha uchague Open All Modules](<../../images/image (922).png>)
+![DNSpy Logging - Utatuzi wa hitilafu kwa DNSpy: Bofya moduli yoyote kwenye Modules na uchague Open All Modules](<../../images/image (922).png>)
 
-Bofya kulia module yoyote kwenye **Assembly Explorer**, kisha ubofye **Sort Assemblies**:
+Bofya moduli yoyote kwa kitufe cha kulia kwenye **Assembly Explorer** na ubofye **Sort Assemblies**:
 
-![DNSpy Logging - DNSpy Debugging: Bofya kulia module yoyote kwenye Assembly Explorer, kisha ubofye Sort Assemblies](<../../images/image (339).png>)
+![DNSpy Logging - Utatuzi wa hitilafu kwa DNSpy: Bofya moduli yoyote kwa kitufe cha kulia kwenye Assembly Explorer na ubofye Sort Assemblies](<../../images/image (339).png>)
 
-## Java decompiler
+## <span class="translation-source-anchor" id="java-decompiler"></span>Decompiler ya Java
 
 [https://github.com/skylot/jadx](https://github.com/skylot/jadx)\
 [https://github.com/java-decompiler/jd-gui/releases](https://github.com/java-decompiler/jd-gui/releases)
 
-## Kufanya debugging ya DLLs
+## <span class="translation-source-anchor" id="debugging-dlls"></span>Utatuzi wa hitilafu wa DLL
 
-### Kutumia IDA
+### <span class="translation-source-anchor" id="using-ida"></span>Kwa kutumia IDA
 
-- **Pakia rundll32** (64bits katika C:\Windows\System32\rundll32.exe na 32 bits katika C:\Windows\SysWOW64\rundll32.exe)
+- **Pakia rundll32** (toleo la biti 64 katika C:\Windows\System32\rundll32.exe na toleo la biti 32 katika C:\Windows\SysWOW64\rundll32.exe)
 - Chagua debugger ya **Windbg**
 - Chagua "**Suspend on library load/unload**"
 
-![Debugging DLLs - Kutumia IDA: Chagua " Suspend on library load/unload "](<../../images/image (868).png>)
+![Utatuzi wa hitilafu wa DLL - Kwa kutumia IDA: Chagua " Suspend on library load/unload "](<../../images/image (868).png>)
 
-- Sanidi **parameters** za utekelezaji kwa kuweka **path ya DLL** na function unayotaka kuita:
+- Sanidi **vigezo** vya utekelezaji kwa kuweka **njia ya faili ya DLL** na function unayotaka kuita:
 
-![Debugging DLLs - Kutumia IDA: Sanidi parameters za utekelezaji kwa kuweka path ya DLL na function unayotaka kuita](<../../images/image (704).png>)
+![Utatuzi wa hitilafu wa DLL - Kwa kutumia IDA: Sanidi vigezo vya utekelezaji kwa kuweka njia ya faili ya DLL na function unayotaka kuita](<../../images/image (704).png>)
 
-Kisha, unapoanza debugging, **utekelezaji utasimama kila DLL inapopakiwa**. Kwa hiyo, rundll32 itakapopakia DLL yako, utekelezaji utasimama.
+Kisha, unapoanza utatuzi wa hitilafu, **utekelezaji utasimamishwa kila DLL inapopakiwa**; hivyo, rundll32 inapopakia DLL yako, utekelezaji utasimamishwa.
 
-Mbinu hii husimamisha utekelezaji kwenye matukio ya kupakiwa kwa module, lakini kufikia entry point ya DLL iliyopakiwa si rahisi kama ilivyo kwenye mtiririko wa x64dbg hapa chini.
+Mbinu hii husimamisha utekelezaji kwenye matukio ya upakiaji wa moduli, lakini kufikia sehemu ya kuingilia ya DLL iliyopakiwa si kwa njia ya moja kwa moja kama ilivyo katika utaratibu wa x64dbg ulio hapa chini.
 
-### Kutumia x64dbg/x32dbg
+### <span class="translation-source-anchor" id="using-x64dbgx32dbg"></span>Kwa kutumia x64dbg/x32dbg
 
-- **Pakia rundll32** (64bits katika C:\Windows\System32\rundll32.exe na 32 bits katika C:\Windows\SysWOW64\rundll32.exe)
-- **Badilisha Command Line** ( _File --> Change Command Line_ ) na uweke path ya dll na function unayotaka kuita, kwa mfano: "C:\Windows\SysWOW64\rundll32.exe" "Z:\shared\Cybercamp\rev2\\\14.ridii_2.dll",DLLMain
+- **Pakia rundll32** (toleo la biti 64 katika C:\Windows\System32\rundll32.exe na toleo la biti 32 katika C:\Windows\SysWOW64\rundll32.exe)
+- **Badilisha Command Line** ( _File --> Change Command Line_ ) na uweke njia ya faili ya dll na function unayotaka kuita, kwa mfano: "C:\Windows\SysWOW64\rundll32.exe" "Z:\shared\Cybercamp\rev2\\\14.ridii_2.dll",DLLMain
 - Badilisha _Options --> Settings_ na uchague "**DLL Entry**".
-- Kisha **anza utekelezaji**. Debugger itasimama kwenye kila dll main; wakati fulani **itasimama kwenye DLL Entry ya dll yako**. Kuanzia hapo, tafuta tu sehemu unazotaka kuweka breakpoint.
+- Kisha **anza utekelezaji**; debugger itasimama kwenye sehemu kuu ya kila dll, na wakati fulani **utasimama kwenye sehemu ya kuingilia ya dll yako**. Kutoka hapo, tafuta tu sehemu unazotaka kuweka breakpoint.
 
-Kumbuka kwamba utekelezaji ukisimama kwa sababu yoyote katika win64dbg, unaweza kuona **ni code gani unayoitazama** juu ya dirisha la win64dbg:
+Kumbuka kwamba utekelezaji unaposimamishwa kwa sababu yoyote katika win64dbg, unaweza kuona **uko kwenye msimbo gani** kwa kutazama **sehemu ya juu ya dirisha la win64dbg**:
 
-![Kutumia IDA - Kutumia x64dbg/x32dbg: Kumbuka kwamba utekelezaji ukisimama kwa sababu yoyote katika win64dbg, unaweza kuona ni code gani unayoitazama juu ya dirisha la win64dbg](<../../images/image (842).png>)
+![Kwa kutumia IDA - Kwa kutumia x64dbg/x32dbg: Kumbuka kwamba utekelezaji unaposimamishwa kwa sababu yoyote katika win64dbg, unaweza kuona uko kwenye msimbo gani kwa kutazama sehemu ya juu ya dirisha la win64dbg](<../../images/image (842).png>)
 
-Kiashiria hiki kinathibitisha kwamba utekelezaji umesimama ndani ya DLL unayotaka kufanya debugging yake.
+Kiashiria hiki huthibitisha utekelezaji unaposimama ndani ya DLL unayotaka kufanyia utatuzi wa hitilafu.
 
-## Programu za GUI / Videogames
+## <span class="translation-source-anchor" id="gui-apps--videogames"></span>Programu zenye GUI / Michezo ya video
 
-[**Cheat Engine**](https://www.cheatengine.org/downloads.php) ni programu muhimu ya kutafuta mahali ambapo thamani muhimu zimehifadhiwa kwenye memory ya mchezo unaoendeshwa na kuzibadilisha. Maelezo zaidi katika:
+[**Cheat Engine**](https://www.cheatengine.org/downloads.php) ni programu muhimu ya kutafuta mahali ambapo thamani muhimu zimehifadhiwa ndani ya kumbukumbu ya mchezo unaoendeshwa na kuzibadilisha. Maelezo zaidi katika:
 
 
 {{#ref}}
 cheat-engine.md
 {{#endref}}
 
-[**PiNCE**](https://github.com/korcankaraokcu/PINCE) ni front-end/tool ya reverse engineering ya GNU Project Debugger (GDB), inayolenga michezo. Hata hivyo, inaweza kutumika kwa kazi yoyote inayohusiana na reverse engineering.
+[**PiNCE**](https://github.com/korcankaraokcu/PINCE) ni zana ya kiolesura cha mbele/uchanganuzi wa nyuma kwa GNU Project Debugger (GDB), inayolenga michezo. Hata hivyo, inaweza kutumika kwa kazi yoyote inayohusiana na uchanganuzi wa nyuma
 
-[**Decompiler Explorer**](https://dogbolt.org/) ni front-end ya wavuti inayotumia decompilers kadhaa. Huduma hii ya wavuti hukuwezesha kulinganisha matokeo ya decompilers tofauti kwenye executables ndogo.
+[**Decompiler Explorer**](https://dogbolt.org/) ni kiolesura cha mbele cha wavuti kwa decompiler kadhaa. Huduma hii ya wavuti hukuwezesha kulinganisha matokeo ya decompiler tofauti kwenye faili ndogo zinazotekelezeka.
 
-### Kusimbua Godot PCK na kurejesha project
+### <span class="translation-source-anchor" id="godot-pck-decryption-and-project-recovery"></span>Usimbuaji fiche wa Godot PCK na urejeshaji wa mradi
 
-Kwa mchezo wa Godot uliosambazwa, tafuta PCK yake ikiwa ni `.pck` ya kujitegemea, pack iliyoambatishwa au kupachikwa kwenye executable, au kwenye saraka ya `assets` ya APK. [gore](https://github.com/figurophobia/gore) inaweza kukagua na kutoa pack; kurejesha kikamilifu scripts na resources kunahitaji GDRE Tools (`gore setup` huisakinisha, au tumia `--gdre`). Kwa mtiririko huu, tool hii inasaidia miundo ya Godot 4.x PCK v2–v4; inaweza kutambua vichwa vya v1 lakini inahitaji ufunguo uliotolewa kwa v1.<sup>[[25]](#references)</sup>
+Kwa mchezo wa Godot uliosambazwa, tafuta PCK yake katika faili ya `.pck` inayojitegemea, kifurushi kilichoongezwa mwishoni mwa faili inayotekelezeka au kilichopachikwa ndani yake, au saraka ya `assets` ya APK. [gore](https://github.com/figurophobia/gore) inaweza kukagua na kutoa yaliyomo kwenye kifurushi, ilhali uundaji upya kamili wa script na rasilimali unahitaji GDRE Tools (`gore setup` huisakinisha, au tumia `--gdre`). Zana hii inasaidia miundo ya PCK ya Godot 4.x ya v2–v4 kwa utaratibu huu; inaweza kutambua vichwa vya v1 lakini inahitaji key iliyotolewa kwa v1.<sup>[[25]](#references)</sup>
 
-Urejeshaji wa ufunguo kiotomatiki unahitaji jedwali la faili lililosimbwa; ikiwa yaliyomo kwenye faili pekee ndiyo yaliyosimbwa, toa ufunguo unaojulikana badala yake. Urejeshaji ukishindwa hauthibitishi kwamba pack haijasimbwa.<sup>[[28]](#references)</sup>
+Urejeshaji wa key kiotomatiki unahitaji jedwali la faili lililosimbwa kwa njia fiche; ikiwa ni maudhui ya faili pekee yaliyosimbwa kwa njia fiche, badala yake toa key unayoijua. Kushindwa kurejesha key hakuthibitishi kwamba kifurushi hakijasimbwa kwa njia fiche.<sup>[[28]](#references)</sup>
 
-Utafutaji wa ufunguo **si** shambulio la keyspace ya AES-256. Jedwali la faili lililosimbwa hufichua MD5 ya maandishi yake ya awali, urefu wa maandishi hayo, IV na ciphertext ya AES-256-CFB.<sup>[[27]](#references)</sup> `gore` hukagua madirisha ya baiti 32 kutoka kwenye executable ya mchezo au faili zilizo karibu kama funguo zinazowezekana. Huchuja wagombea kwa kuangalia urefu na kiambishi awali cha path iliyosimbuliwa, kisha huthibitisha matokeo ya binary-scan kwa kusimbua jedwali lote na kuangalia MD5 yake.<sup>[[26]](#references)[[28]](#references)</sup> Huchunguza kwanza sehemu za data za PE/ELF zilizoanzishwa, na kisha hutafuta kwenye faili zima ikishindwa; `--scan` huongeza faili nyingine za kuchunguza.<sup>[[28]](#references)</sup>
+Utafutaji wa key **si** shambulio dhidi ya nafasi nzima ya key za AES-256. Jedwali la faili lililosimbwa kwa njia fiche hufichua MD5 ya maudhui yake ambayo hayajasimbwa kwa njia fiche, urefu wa maudhui hayo, IV na ciphertext ya AES-256-CFB.<sup>[[27]](#references)</sup> `gore` hujaribu sehemu za baiti 32 za faili inayotekelezeka ya mchezo au faili zilizo karibu nayo kama key zinazowezekana. Huchuja key zinazowezekana kwa kutumia urefu na kiambishi awali vinavyowezekana vya njia ya faili iliyofumbuliwa, kisha huthibitisha matokeo yaliyopatikana kwa kuchanganua faili za binary kwa kufumbua jedwali lote na kukagua MD5 yake.<sup>[[26]](#references)[[28]](#references)</sup> Hutafuta kwanza katika sehemu za data zilizoanzishwa za PE/ELF na, isipofanikiwa, huchanganua faili nzima; `--scan` huongeza faili nyingine zinazoweza kuwa na key.<sup>[[28]](#references)</sup>
 
-Ikiwa hakuna ufunguo uliopachikwa unaopatikana, hujaribu orodha ndogo ya nywila iliyojengewa ndani; `--wordlist` hutoa wagombea wengine. Kila nywila hujaribiwa kama uwakilishi wa ufunguo unaotokana na nywila wa engine, maandishi halisi yaliyoongezewa sufuri, au ufunguo wa herufi 64 za hexadecimal. Tofauti na matokeo ya binary-scan, matokeo ya wordlist katika utekelezaji huu hupita tu kichujio cha muundo wa path. Yathibitishe kwa kufungua pack na kuthibitisha assets zilizotolewa.<sup>[[26]](#references)[[28]](#references)</sup>
+Ikiwa hakuna key iliyopachikwa inayopatikana, orodha ndogo ya nywila iliyojumuishwa ndani ya zana hujaribiwa; `--wordlist` hutoa nywila nyingine zinazowezekana. Kila nywila hujaribiwa katika umbo la key linalotokana na nywila linalotumiwa na engine, kama thamani halisi iliyoongezewa sufuri hadi urefu unaohitajika, au kama key ya herufi 64 za heksadesimali. Tofauti na matokeo ya uchanganuzi wa faili za binary, matokeo ya wordlist hupita tu kichujio cha muundo wa njia ya faili katika utekelezaji huu. Yathibitishe kwa kufungua kifurushi na kuhakiki rasilimali zilizotolewa.<sup>[[26]](#references)[[28]](#references)</sup>
 
-Baada ya kupata artifact ya mchezo ndani ya kifaa, chagua hatua inayohitajika kwa uchanganuzi. `recover` hutumia GDRE kujenga upya project inayoweza kufunguliwa, ilhali `extract` hufungua tu faili ghafi. `key` huchapisha ufunguo unaowezekana kutumiwa na tool nyingine.<sup>[[25]](#references)[[28]](#references)</sup>
+Ukiwa na faili ya mchezo inayopatikana kwenye mfumo wako, chagua hatua inayohitajika kwa uchanganuzi. `recover` huanzisha GDRE ili kuunda upya mradi unaoweza kufunguliwa, ilhali `extract` hufungua kifurushi na kutoa tu faili ghafi. `key` huchapisha key inayowezekana kwa matumizi na zana nyingine.<sup>[[25]](#references)[[28]](#references)</sup>
 
 ```bash
 gore info game.exe
@@ -231,9 +231,9 @@ gore setup
 gore recover game.exe -o ./game_project
 ```
 
-## Uchunguzi wa native unaoungwa mkono na ushahidi kwa kutumia REA
+## <span class="translation-source-anchor" id="evidence-backed-native-investigation-with-rea"></span>Uchunguzi wa programu asilia unaotegemea ushahidi kwa kutumia REA
 
-**REA** hutoa uchanganuzi wa Hopper, Ghidra na IDA kupitia CLI na MCP. Inahitaji Node.js 22.x (angalau 22.19), 24.x (angalau 24.11), au 26+, pamoja na npm. Kwanza sanidi provider ya native iliyopo; angalia `rea providers --json` na uchague provider waziwazi ikiwa zaidi ya mmoja anaunga mkono lengo. Tumia jina la function au anwani uliyoona kwenye inventory badala ya `0x1000` hapa chini.<sup>[[16]](#references)[[18]](#references)</sup>
+**REA** huwezesha uchanganuzi wa Hopper, Ghidra na IDA kupitia CLI na MCP. Inahitaji Node.js 22.x (angalau 22.19), 24.x (angalau 24.11), au 26+, pamoja na npm. Sanidi kwanza mtoa huduma wa native aliyepo; kagua `rea providers --json` na uchague mtoa huduma waziwazi ikiwa zaidi ya mmoja anaweza kuchanganua lengwa. Tumia jina la function au anwani iliyobainika kwenye orodha ya vipengele badala ya `0x1000` iliyo hapa chini.<sup>[[16]](#references)[[18]](#references)</sup>
 
 ```bash
 npm install --global rea-agents
@@ -245,15 +245,15 @@ rea xrefs /absolute/path/to/program 0x1000 --provider ghidra --json
 rea function /absolute/path/to/program 0x1000 --provider ghidra --json
 ```
 
-Anza na feature string au symbol, fuata marejeleo na callers, kisha kagua dossier ya function iliyochaguliwa na pseudocode kwa kutumia `rea decompile`. REA hufunga session kwenye provider iliyochaguliwa badala ya kuibadilisha kimyakimya baada ya hitilafu. Kwa queries zinazoweza kurudiwa, `--snapshot PATH` hutumia tena bytes za artifact zinazolingana tu, provider, settings, operation na parameters; snapshot ni cache ya ndani, si hifadhidata ya provider iliyohifadhiwa. Hifadhi Evidence iliyorudishwa na mambo yasiyojulikana yaliyoainishwa wazi badala ya kuchukulia paths zilizokisiwa au maandishi ya decompiler kuwa source ya asili.<sup>[[16]](#references)[[18]](#references)</sup>
+Anza na mfuatano wa herufi wa kipengele au alama, fuatilia marejeo na vitendaji vinavyoita, kisha kagua taarifa za kina za kitendaji ulichochagua na pseudocode yake kwa kutumia `rea decompile`. REA hufungamanisha kipindi na mtoa huduma aliyechaguliwa badala ya kumbadilisha kimyakimya baada ya hitilafu. Kwa hoja zinazoweza kurudiwa, `--snapshot PATH` hutumia tena tu byte za artifact, mtoa huduma, mipangilio, operesheni na vigezo vinavyolingana; snapshot ni cache ya ndani, si database ya mtoa huduma iliyohifadhiwa. Hifadhi Evidence iliyorejeshwa na mambo yaliyobainishwa wazi kuwa hayajulikani badala ya kuchukulia njia zilizokisiwa au maandishi ya decompiler kuwa msimbo chanzo asilia.<sup>[[16]](#references)[[18]](#references)</sup>
 
-Kwa entry points za JavaScript/Electron zinazoelekea kwenye native add-ons, tazama [Electron Desktop Apps](../../desktop-application-security/electron-desktop-apps/#static-asar-to-native-boundary-tracing-with-rea).
+Kwa sehemu za kuingilia za JavaScript/Electron zinazoelekea kwenye add-on za native, angalia [Programu za Desktop za Electron](../../desktop-application-security/electron-desktop-apps/#static-asar-to-native-boundary-tracing-with-rea).
 
-## Uchambuzi wa IDA na Ghidra kwa scripts kupitia local TCP bridge
+## <span class="translation-source-anchor" id="scripted-ida-and-ghidra-analysis-with-a-local-tcp-bridge"></span>Uchambuzi wa IDA na Ghidra kwa script kupitia daraja la ndani la TCP
 
-[IDA-Ghidra-bridge](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge) huendeshwa ndani ya database ya IDA au programu ya Ghidra CodeBrowser **ambayo tayari imefunguliwa**, na huruhusu script tofauti kuuliza na kurekebisha database hiyo ya uchambuzi. Endesha `ID_Server.py` kutoka IDA Python CLI (`import ID_Server`) au `Ghidra_Server.py` kutoka Ghidra Script Manager. IDA hujifunga kwenye `127.0.0.1` kuanzia port `5073` na kuchunguza ports za juu zaidi. Script ya sasa ya Ghidra huanza kwenye port `5093` na kujaribu ports kumi hadi `5102`; Java socket yake hujifunga kwenye wildcard address, si loopback pekee. Angalia port iliyochapishwa na instance kabla ya kuunganisha. Tofauti na headless analyzer, bridge hii hufanya kazi kwenye programu iliyofunguliwa kwa sasa katika GUI instance hiyo.<sup>[[21]](#references)[[22]](#references)[[23]](#references)[[24]](#references)</sup>
+[IDA-Ghidra-bridge](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge) huendeshwa ndani ya database ya IDA au programu ya Ghidra CodeBrowser ambayo **tayari imefunguliwa** na huruhusu script tofauti kuuliza na kurekebisha database hiyo ya uchambuzi. Endesha `ID_Server.py` kutoka Python CLI ya IDA (`import ID_Server`) au `Ghidra_Server.py` kutoka Script Manager ya Ghidra. IDA hufungamanisha na `127.0.0.1` kuanzia port `5073` na hutafuta kwenye port za juu zaidi. Script ya sasa ya Ghidra huanza kwenye port `5093` na hujaribu port kumi hadi `5102`; soketi yake ya Java hufungamanisha na anwani ya wildcard, si loopback pekee. Kagua port iliyochapishwa na instance kabla ya kuunganisha. Tofauti na analyzer isiyo na GUI, daraja hili hufanya kazi kwenye programu iliyofunguliwa kwa sasa katika instance hiyo ya GUI.<sup>[[21]](#references)[[22]](#references)[[23]](#references)[[24]](#references)</sup>
 
-Tuma **command moja inayoishia kwa newline kwa kila connection** na usome response inayoishia kwa newline. Kwa kawaida matokeo huwa JSON. Kwa mfano, baada ya kupata API iliyoingizwa ambayo inahusiana na input path, `IMPORTXREF` hupata call sites zake; kisha `DECOMP_XREF` hufanya batch-decompile ya callers wa address iliyochaguliwa. `FUNC` hukagua function, huku `PCODE` ikirejesha intermediate representation ya decompiler. Tumia address kutoka kwenye database inayotumika, si address iliyonakiliwa kutoka kwenye binary iliyorebasewa kwa namna tofauti. Mfano ulio hapa chini unatumia port ya chaguo-msingi ya IDA; kwa Ghidra, tumia port iliyochapishwa na script yake.<sup>[[21]](#references)[[22]](#references)[[23]](#references)</sup>
+Tuma **amri moja inayomalizika kwa mstari mpya kwa kila muunganisho** na usome jibu linalomalizika kwa mstari mpya. Matokeo kwa kawaida huwa JSON. Kwa mfano, baada ya kupata API iliyoingizwa ambayo inahusiana na njia ya ingizo, `IMPORTXREF` hupata sehemu zinazoita API hiyo; kisha `DECOMP_XREF` hufanya decompilation kwa pamoja kwa vitendaji vinavyoita anwani iliyochaguliwa. `FUNC` hukagua kitendaji, ilhali `PCODE` hurejesha uwakilishi wa kati wa decompiler. Tumia anwani kutoka database inayotumika, si anwani iliyonakiliwa kutoka binary ambayo anwani zake za msingi zimebadilishwa kwa namna tofauti. Mfano ulio hapa chini unatumia port chaguomsingi ya IDA; kwa Ghidra, tumia port iliyochapishwa na script yake.<sup>[[21]](#references)[[22]](#references)[[23]](#references)</sup>
 
 ```python
 import socket
@@ -263,7 +263,7 @@ with socket.create_connection(("127.0.0.1", 5073)) as sock:
     print(sock.makefile("r", encoding="utf-8").readline())
 ```
 
-Njia hiyo hiyo inaweza **kubadilisha hifadhidata ya uchanganuzi**: `RENAME_FUNC`, `RETYPE`, `SETCONV`, `DEFSTRUCT`/`SETFIELD`, `MAKEFUNC`, na `PATCH` hubadilisha majina, aina, ufafanuzi wa miundo, mipaka ya function, au baiti zilizohifadhiwa. `PATCH` ni uhariri wa hifadhidata, **si** ushahidi wa patch kwenye mchakato unaoendelea. Hakuna listener kati ya hizo inayoeleza kuhusu uthibitishaji. IDA inapatikana kupitia loopback pekee, lakini Ghidra inaweza kufikiwa kupitia interfaces za mtandao; zuia ufikiaji wa listener ya Ghidra unapoitumia. `QUIT` husimamisha listener yoyote kati ya hizo, na IDA pia hutoa `ida_bridge_stop()`.<sup>[[21]](#references)[[22]](#references)[[23]](#references)[[24]](#references)</sup>
+Chaneli hiyo hiyo inaweza **kubadilisha hifadhidata ya uchanganuzi**: `RENAME_FUNC`, `RETYPE`, `SETCONV`, `DEFSTRUCT`/`SETFIELD`, `MAKEFUNC`, na `PATCH` hubadilisha majina, aina, ufafanuzi wa miundo, mipaka ya vitendaji, au baiti zilizohifadhiwa. `PATCH` ni uhariri wa hifadhidata, **si** ushahidi wa kiraka kwenye mchakato unaoendeshwa. Hakuna kati ya listener hizo mbili inayoeleza utaratibu wa uthibitishaji. IDA inapatikana kupitia loopback pekee, lakini Ghidra inaweza kufikiwa kupitia miingiliano ya mtandao; dhibiti ufikiaji wa listener ya Ghidra unapoitumia. `QUIT` husimamisha listener yoyote kati ya hizo mbili, na IDA pia hutoa `ida_bridge_stop()`.<sup>[[21]](#references)[[22]](#references)[[23]](#references)[[24]](#references)</sup>
 
 ## ARM & MIPS
 
@@ -272,51 +272,51 @@ Njia hiyo hiyo inaweza **kubadilisha hifadhidata ya uchanganuzi**: `RENAME_FUNC`
 https://github.com/nongiach/arm_now
 {{#endref}}
 
-## Shellcodes
+## <span class="translation-source-anchor" id="shellcodes"></span>Shellcode
 
-### Kutatua shellcode kwa kutumia blobrunner
+### <span class="translation-source-anchor" id="debugging-a-shellcode-with-blobrunner"></span>Kutatua hitilafu za shellcode kwa kutumia blobrunner
 
-[**BlobRunner**](https://github.com/OALabs/BlobRunner) hutenga **shellcode**, huchapisha **anwani yake ya memory**, na kusitisha utekelezaji.\
-Ambatisha debugger kama IDA au x64dbg, weka breakpoint kwenye anwani iliyochapishwa, kisha endeleza utekelezaji ili kutatua shellcode.
+[**BlobRunner**](https://github.com/OALabs/BlobRunner) hutenga nafasi kwa ajili ya **shellcode**, huonyesha **anwani yake ya kumbukumbu**, na husitisha utekelezaji kwa muda.\
+Unganisha debugger kama IDA au x64dbg, weka breakpoint kwenye anwani iliyoonyeshwa, kisha endeleza utekelezaji ili kutatua hitilafu za shellcode.
 
-Ukurasa wa matoleo kwenye GitHub una faili za zip zenye matoleo yaliyokompiliwa: [https://github.com/OALabs/BlobRunner/releases/tag/v0.0.5](https://github.com/OALabs/BlobRunner/releases/tag/v0.0.5)\
-Unaweza kupata toleo lililobadilishwa kidogo la Blobrunner kwenye kiungo kifuatacho. Ili kulikompili, **unda tu mradi wa C/C++ katika Visual Studio Code, nakili na ubandike code, kisha ujenge mradi huo**.
+Ukurasa wa matoleo wa GitHub una faili za zip zenye matoleo yaliyokusanywa: [https://github.com/OALabs/BlobRunner/releases/tag/v0.0.5](https://github.com/OALabs/BlobRunner/releases/tag/v0.0.5)\
+Unaweza kupata toleo la Blobrunner lililobadilishwa kidogo kwenye kiungo kifuatacho. Ili kulikusanya, **unda tu mradi wa C/C++ katika Visual Studio Code, nakili na ubandike msimbo, kisha ujenge mradi**.
 
 
 {{#ref}}
 blobrunner.md
 {{#endref}}
 
-### Kutatua shellcode kwa kutumia jmp2it
+### <span class="translation-source-anchor" id="debugging-a-shellcode-with-jmp2it"></span>Kutatua hitilafu za shellcode kwa kutumia jmp2it
 
-[**jmp2it**](https://github.com/adamkramer/jmp2it/releases/tag/v1.4) inafanana na BlobRunner. Hutenga shellcode na kuingia kwenye kitanzi kisichoisha. Ambatisha debugger, endeleza utekelezaji kwa **sekunde 2–5**, sitisha ndani ya kitanzi hicho, kisha step hadi kwenye call inayofuata inayohamisha utekelezaji kwenda kwenye shellcode iliyotengwa.
+[**jmp2it**](https://github.com/adamkramer/jmp2it/releases/tag/v1.4) inafanana na BlobRunner. Hutenga nafasi kwa ajili ya shellcode na kuingia kwenye kitanzi kisicho na mwisho. Unganisha debugger, endeleza utekelezaji kwa **sekunde 2–5**, sitisha ukiwa ndani ya kitanzi hicho, kisha pitia hatua kwa hatua hadi kwenye mwito unaofuata unaohamisha utekelezaji kwenda kwenye shellcode iliyotengewa nafasi.
 
-![Debugger ikiwa imesitishwa ndani ya kitanzi kisichoisha cha jmp2it, mara moja kabla ya call kwenda kwenye shellcode iliyotengwa](<../../images/image (509).png>)
+![Debugger imesitishwa kwenye kitanzi kisicho na mwisho cha jmp2it kabla tu ya mwito wa kwenda kwenye shellcode iliyotengewa nafasi](<../../images/image (509).png>)
 
-Unaweza kupakua toleo lililokompiliwa la [jmp2it kwenye ukurasa wa matoleo](https://github.com/adamkramer/jmp2it/releases/).
+Unaweza kupakua toleo lililokusanywa la [jmp2it kwenye ukurasa wa matoleo](https://github.com/adamkramer/jmp2it/releases/).
 
-### Kutatua shellcode kwa kutumia Cutter
+### <span class="translation-source-anchor" id="debugging-shellcode-using-cutter"></span>Kutatua hitilafu za shellcode kwa kutumia Cutter
 
-[**Cutter**](https://github.com/rizinorg/cutter/releases/tag/v1.12.0) ni GUI ya radare. Ukiwa na Cutter unaweza kuiga shellcode na kuichunguza wakati wa utekelezaji.
+[**Cutter**](https://github.com/rizinorg/cutter/releases/tag/v1.12.0) ni kiolesura cha picha cha radare. Kwa kutumia Cutter, unaweza kuiga utekelezaji wa shellcode na kuichunguza wakati wa utekelezaji.
 
-Kumbuka kuwa Cutter hukuruhusu kutumia “Open File” na “Open Shellcode”. Katika hali yangu, nilipofungua shellcode kama faili, iliidecompile kwa usahihi, lakini nilipoifungua kama shellcode haikufanya hivyo:
+Kumbuka kwamba Cutter hukuruhusu kuchagua "Open File" na "Open Shellcode". Kwa upande wangu, nilipoifungua shellcode kama faili, ilifanyiwa decompilation kwa usahihi, lakini nilipoifungua kama shellcode, haikuwa hivyo:
 
 ![Cutter ikionyesha matokeo tofauti ya uchanganuzi wakati baiti zilezile zinafunguliwa kama faili au kama shellcode](<../../images/image (562).png>)
 
-Ili kuanza emulation mahali unapotaka, weka bp hapo; inaonekana Cutter itaanza emulation moja kwa moja kutoka hapo:
+Ili kuanza uigaji wa utekelezaji mahali unapotaka, weka bp hapo na inaonekana Cutter itaanza uigaji kiotomatiki kutoka hapo:
 
-![Kuweka breakpoint kwenye sehemu ya kuingia ya shellcode inayotakiwa kabla ya kuanza emulation ya Cutter](<../../images/image (589).png>)
+![Kuweka breakpoint kwenye sehemu inayotakiwa ya kuingilia shellcode kabla ya kuanza uigaji wa utekelezaji katika Cutter](<../../images/image (589).png>)
 
-![Emulator ya Cutter ikiwa imesitishwa kwenye breakpoint iliyochaguliwa ya shellcode](<../../images/image (387).png>)
+![Kiigaji cha Cutter kimesitishwa kwenye breakpoint iliyochaguliwa ya shellcode](<../../images/image (387).png>)
 
 Kwa mfano, unaweza kuona stack ndani ya hex dump:
 
-![Kuangalia stack ya shellcode inayoigwa kwenye hex dump ya Cutter](<../../images/image (186).png>)
+![Kuangalia stack ya shellcode inayoigizwa katika hex dump ya Cutter](<../../images/image (186).png>)
 
-### Kuondoa obfuscation ya shellcode na kupata functions zilizotekelezwa
+### <span class="translation-source-anchor" id="deobfuscating-shellcode-and-getting-executed-functions"></span>Kuondoa ufichaji wa shellcode na kupata vitendaji vinavyotekelezwa
 
 Unapaswa kujaribu [**scdbg**](http://sandsprite.com/blogs/index.php?uid=7&pid=152).\
-Itakuambia mambo kama **ni functions zipi** zinazotumiwa na shellcode na ikiwa shellcode **inajidecode** kwenye memory.
+Itakuambia mambo kama **vitendaji vipi** vinavyotumiwa na shellcode na kama shellcode **inajisimbua** yenyewe kwenye kumbukumbu.
 
 ```bash
 scdbg.exe -f shellcode # Get info
@@ -327,48 +327,48 @@ scdbg.exe -f shellcode /findsc #Find offset where starts
 scdbg.exe -f shellcode /foff 0x0000004D #Start the executing in that offset
 ```
 
-scDbg pia ina graphical launcher ambapo unaweza kuchagua chaguo unazotaka na kutekeleza shellcode
+scDbg pia ina kizindua cha kielelezo ambacho unaweza kuchagua chaguo unazotaka na kutekeleza shellcode.
 
-![Graphical launcher ya scDbg ya kuchagua chaguo za emulation na tracing za shellcode](<../../images/image (258).png>)
+![Kizindua cha kielelezo cha scDbg cha kuchagua chaguo za kuiga na kufuatilia shellcode](<../../images/image (258).png>)
 
-Chaguo la **Create Dump** litadump shellcode ya mwisho iwapo mabadiliko yoyote yatafanywa kwa shellcode hiyo dynamically kwenye memory (ni muhimu kupakua shellcode iliyodecodeiwa). **start offset** inaweza kuwa muhimu kuanzisha shellcode kwenye offset maalum. Chaguo la **Debug Shell** ni muhimu kwa ku-debug shellcode kwa kutumia terminal ya scDbg (hata hivyo, naona chaguo zozote kati ya zilizoelezwa hapo awali zinafaa zaidi kwa jambo hili kwa kuwa utaweza kutumia Ida au x64dbg).
+Chaguo la **Create Dump** litahifadhi dump ya shellcode ya mwisho ikiwa shellcode imebadilishwa kwa njia yoyote ndani ya kumbukumbu wakati wa utekelezaji (hii ni muhimu kwa kupata shellcode iliyosimbuliwa). Chaguo la **start offset** linaweza kuwa muhimu kwa kuanza shellcode katika nafasi maalumu. Chaguo la **Debug Shell** ni muhimu kwa kutatua hitilafu za shellcode kwa kutumia terminali ya scDbg (hata hivyo, ninaona chaguo lolote lililoelezwa hapo awali kuwa bora zaidi kwa kazi hii, kwa kuwa utaweza kutumia Ida au x64dbg).
 
-### Disassembling kwa kutumia CyberChef
+### <span class="translation-source-anchor" id="disassembling-using-cyberchef"></span>Kufanya disassembly kwa kutumia CyberChef
 
-Pakia faili yako ya shellcode kama ingizo na utumie recipe ifuatayo kuidecompile: [https://gchq.github.io/CyberChef/#recipe=To_Hex('Space',0)Disassemble_x86('32','Full%20x86%20architecture',16,0,true,true)](<https://gchq.github.io/CyberChef/index.html#recipe=To_Hex('Space',0)Disassemble_x86('32','Full%20x86%20architecture',16,0,true,true)>)
+Pakia faili yako ya shellcode kama ingizo na utumie mfuatano ufuatao wa hatua ili kuifanyia disassembly: [https://gchq.github.io/CyberChef/#recipe=To_Hex('Space',0)Disassemble_x86('32','Full%20x86%20architecture',16,0,true,true)](<https://gchq.github.io/CyberChef/index.html#recipe=To_Hex('Space',0)Disassemble_x86('32','Full%20x86%20architecture',16,0,true,true)>)
 
-## MBA obfuscation deobfuscation
+## <span class="translation-source-anchor" id="mba-obfuscation-deobfuscation"></span>Kuondoa ufichaji wa MBA
 
-Obfuscation ya **Mixed Boolean-Arithmetic (MBA)** huficha expressions rahisi kama `x + y` ndani ya fomula zinazochanganya arithmetic (`+`, `-`, `*`) na bitwise operators (`&`, `|`, `^`, `~`, shifts). Jambo muhimu ni kwamba identities hizi kwa kawaida huwa sahihi tu chini ya **fixed-width modular arithmetic**, kwa hiyo carries na overflows ni muhimu:
+Ufichaji wa **Mixed Boolean-Arithmetic (MBA)** huficha semi rahisi kama `x + y` nyuma ya fomula zinazochanganya opereta za aritmetiki (`+`, `-`, `*`) na opereta za kiwango cha biti (`&`, `|`, `^`, `~`, uhamishaji wa biti). Jambo muhimu ni kwamba usawa huu kwa kawaida huwa sahihi tu chini ya **aritmetiki ya moduli yenye upana usiobadilika**, hivyo ubebaji na kuzidi kwa thamani vina umuhimu:
 
 ```c
 (x ^ y) + 2 * (x & y) == x + y
 ```
 
-Ukirahisisha aina hii ya expression kwa kutumia zana za jumla za algebra unaweza kupata matokeo yasiyo sahihi kwa urahisi kwa sababu semantiki za bit-width zilipuuzwa.<sup>[[1]](#references)</sup>
+Ukirahisisha aina hii ya usemi kwa kutumia zana za kawaida za aljebra, unaweza kupata matokeo yasiyo sahihi kwa urahisi kwa sababu semantiki za upana wa biti zimepuuzwa.<sup>[[1]](#references)</sup>
 
-### Mtiririko wa kazi wa vitendo
+### <span class="translation-source-anchor" id="practical-workflow"></span>Mtiririko wa kazi wa vitendo
 
-1. **Hifadhi bit-width ya awali** kutoka kwenye code/IR iliyoinuliwa au matokeo ya decompiler (`8/16/32/64` bits).
-2. **Panga expression katika aina yake** kabla ya kujaribu kuirahisisha:
-   - **Linear**: jumla zenye uzani za atomi za bitwise
-   - **Semilinear**: linear pamoja na masks za constant kama `x & 0xFF`
-   - **Polynomial**: kuna bidhaa
-   - **Mixed**: bidhaa na mantiki ya bitwise zimechanganywa, mara nyingi zikiwa na subexpressions zinazorudiwa
-3. **Thibitisha kila rewrite inayowezekana** kwa majaribio ya nasibu au uthibitisho wa SMT. Ikiwa equivalence haiwezi kuthibitishwa, hifadhi expression ya awali badala ya kubahatisha.
+1. **Hifadhi upana wa awali wa biti** kutoka kwenye msimbo ulioinuliwa/IR/matokeo ya decompiler (biti `8/16/32/64`).
+2. **Ainisha usemi** kabla ya kujaribu kuurahisisha:
+   - **Linear**: jumla zenye uzani za vipengele vya operesheni za biti
+   - **Semilinear**: linear pamoja na mask za thamani zisizobadilika kama `x & 0xFF`
+   - **Polynomial**: kuna kuzidisha
+   - **Mixed**: kuzidisha na mantiki ya biti vimechanganywa, mara nyingi kukiwa na sehemu za usemi zinazojirudia
+3. **Thibitisha kila pendekezo la kuandika upya** kwa majaribio ya nasibu au uthibitisho wa SMT. Ikiwa usawa hauwezi kuthibitishwa, hifadhi usemi wa awali badala ya kubahatisha.
 
-### Epuka control flow iliyosawazishwa kwa kutumia execution slice finyu
+### <span class="translation-source-anchor" id="bypass-flattened-control-flow-with-a-narrow-execution-slice"></span>Pita mtiririko wa udhibiti uliosawazishwa kwa kufuatilia sehemu ndogo ya utekelezaji
 
-Mara nyingi si lazima kurejesha control-flow graph nzima. Katika control-flow flattening, opaque predicates, dispatchers kubwa, au code nzito ya MBA, fuata marejeo kutoka kwa blobs zilizosimbwa na output buffers hadi kwenye routine ndogo zaidi inayozibadilisha. Kisha rudia data-flow slice hiyo pekee, au iendeshe kivyake; dispatcher si sehemu ya suluhisho linalohitajika ikiwa hali husika inaweza kuanzishwa moja kwa moja.<sup>[[7]](#references)</sup>
+Mara nyingi si lazima kurejesha grafu nzima ya mtiririko wa udhibiti. Unapokabiliwa na usawazishaji wa mtiririko wa udhibiti, masharti fiche, dispatchers kubwa, au msimbo wenye MBA nyingi, fuata marejeleo kutoka kwenye blok za data zilizosimbwa kwa njia fiche na bafa za matokeo hadi kwenye utaratibu mdogo zaidi unaozibadilisha. Kisha zalisha upya sehemu hiyo tu ya mtiririko wa data, au itekeleze kwa kujitegemea; dispatcher si sehemu ya suluhisho linalohitajika ikiwa hali husika inaweza kuanzishwa moja kwa moja.<sup>[[7]](#references)</sup>
 
-Mtiririko wa kazi wa vitendo ni:<sup>[[7]](#references)</sup>
+Mtiririko wa kazi wa vitendo ni huu:<sup>[[7]](#references)</sup>
 
-1. Orodhesha sehemu za executable na data, relocations, na cross-references. Dump candidate tables kutoka `.rodata` huku ukihifadhi mpangilio wa byte na upana wa elementi.
-2. Tambua routine ya mwisho inayoandika plaintext au output buffer. Rekodi inputs zake, tables zinazorejelewa, imported calls, na global state inayohitajika.
-3. Lift operations hizo pekee kwenye modeli ya Python yenye upana usiobadilika. Ikiwa slice bado inategemea state nyingi mno, iite routine hiyo ndani ya Unicorn, QEMU, au debugger na u-hook imports zisizo muhimu badala ya kuiga program nzima.
-4. Thibitisha kuwa extractor inapata output yake kutoka kwenye binary iliyotolewa: ondoa fallbacks za kimya, itafute majibu yaliyopachikwa ndani yake, na iendeshe dhidi ya builds ambazo haijaziona zenye strings, keys, identifiers, layouts, na obfuscation seeds zilizobadilishwa.
+1. Orodhesha sehemu za kutekelezeka na za data, relocations, na marejeleo mtambuka. Toa majedwali yanayowezekana kutoka `.rodata` huku ukihifadhi mpangilio wa baiti na upana wa kila kipengele.
+2. Tambua utaratibu wa mwisho unaoandika maandishi yasiyosimbwa kwa njia fiche au bafa ya matokeo. Rekodi ingizo zake, majedwali inayorejelea, miito iliyoingizwa, na hali ya kimataifa inayohitajika.
+3. Hamisha operesheni hizo pekee kwenye modeli ya Python yenye upana maalumu wa biti. Ikiwa sehemu hiyo bado inategemea hali nyingi mno, endesha utaratibu huo chini ya Unicorn, QEMU, au debugger na uweke hooks kwenye imports zisizohusika badala ya kuiga programu nzima.
+4. Hakikisha kwamba extractor inapata matokeo yake kutoka kwenye faili ya binary iliyotolewa: ondoa njia mbadala za kimya kimya, ikague ili kutafuta majibu yaliyopachikwa, na uiendeshe dhidi ya matoleo ambayo haijawahi kuona yenye strings, funguo, identifiers, mipangilio, na mbegu za obfuscation zilizobadilishwa.
 
-Amri muhimu za hatua ya kwanza ni:<sup>[[7]](#references)</sup>
+Amri muhimu kwa uchunguzi wa kwanza ni hizi:<sup>[[7]](#references)</sup>
 
 ```bash
 readelf -SW target
@@ -376,9 +376,9 @@ objdump -s -j .rodata target > rodata.txt
 objdump -d target | rg 'adrp|add|ldr|str'
 ```
 
-#### Tambua expressions za MBA zilizofichwa kama constants
+#### <span class="translation-source-anchor" id="detect-mba-expressions-that-are-disguised-constants"></span>Tambua misemo ya MBA ambayo ni konstanti zilizofichwa
 
-Expression ya byte inayoonekana kutegemea input inaweza kuondoa kabisa athari ya input hiyo. Baada ya kutoa majedwali yake, tathmini expression hiyo katika eneo lote la 8-bit; seti ya matokeo yenye thamani moja inathibitisha kuwa byte hiyo ni constant bila kurejesha state machine inayoizunguka.<sup>[[7]](#references)</sup>
+Usemi wa baiti unaoonekana kutegemea ingizo unaweza kuondoa kabisa athari ya ingizo hilo. Baada ya kutoa majedwali yake, tathmini usemi huo kwa thamani zote zinazowezekana za biti 8; seti ya matokeo yenye thamani moja tu inathibitisha kuwa baiti hiyo ni konstanti bila kurejesha mashine ya hali inayoizunguka.<sup>[[7]](#references)</sup>
 
 ```python
 def mba(a, b, c, d, e, x):
@@ -394,15 +394,15 @@ for row in zip(A, B, C, D, E):
 print(decoded)
 ```
 
-Hifadhi mask ya mwisho kwa sababu jumla ya awali huzunguka inapovuka upana wa byte. Kwa domain pana zaidi, uliza SMT solver ikiwa `f(x1) != f(x2)` inaweza kutimizwa kwa inputs mbili za symbolic zenye upana sawa: `unsat` huthibitisha invariance, huku `sat` ikitoa counterexample na kumaanisha kuwa input haiwezi kutupwa.<sup>[[7]](#references)</sup>
+Hifadhi mask ya mwisho kwa sababu operesheni ya awali ya kuongeza ina wraparound ya upana wa baiti. Kwa domain yenye upana mkubwa zaidi, uliza SMT solver kama `f(x1) != f(x2)` inaweza kutimizwa kwa ingizo mbili za kisimbuli zenye upana sawa: `unsat` inathibitisha kuwa matokeo hayabadiliki, ilhali `sat` hutoa mfano unaokanusha hilo na kumaanisha kuwa ingizo haliwezi kuondolewa.<sup>[[7]](#references)</sup>
 
-#### Tambua decoding inayotegemea mazingira
+#### <span class="translation-source-anchor" id="recognize-environment-bound-decoding"></span>Tambua decoding inayotegemea mazingira
 
-Ukaguzi wa anti-analysis si lazima uwe na branch au kusababisha crash. Decoder inaweza kuchanganya matokeo ya sensor kwenye bit ya key, constant ya opaque-predicate, au hali ya flattened-dispatcher, kuendelea kawaida, na kutoa plaintext inayoonekana kuwa sahihi lakini isiyo ya kweli kwenye emulator. Kwa hiyo, kurekebisha branches zinazoonyesha kushindwa pekee hakutoshi; fuatilia utegemezi wa data kutoka kwenye environment probes hadi kwenye hali ya decoder, linganisha slice ileile kwenye kifaa halisi na emulator, na ujaribu jinsi kulazimisha kila matokeo ya sensor kunavyobadilisha buffer ya mwisho.<sup>[[7]](#references)</sup>
+Ukaguzi wa kuzuia uchanganuzi si lazima ufanye branch au kusababisha programu kuanguka. Decoder inaweza kuchanganya matokeo ya sensor kwenye biti ya ufunguo, thamani isiyobadilika ya opaque predicate, au hali ya flattened dispatcher, kisha kuendelea kama kawaida na kutoa plaintext inayoonekana kuwa sahihi lakini si ya kweli kwenye emulator. Kwa hiyo, kurekebisha branch zinazoonekana za kushindwa pekee hakutoshi; fuatilia utegemezi wa data kutoka kwa uchunguzi wa mazingira hadi kwenye hali ya decoder, linganisha sehemu hiyo hiyo kwenye kifaa halisi na emulator, na jaribu jinsi kulazimisha kila matokeo ya sensor kunavyobadilisha buffer ya mwisho.<sup>[[7]](#references)</sup>
 
 ### CoBRA
 
-[**CoBRA**](https://github.com/trailofbits/CoBRA) ni MBA simplifier ya vitendo kwa malware analysis na reversing ya protected binary. Huainisha expression na kuielekeza kwenye pipelines maalum badala ya kutumia pass moja ya jumla ya rewrite kwa kila kitu.<sup>[[2]](#references)</sup>
+[**CoBRA**](https://github.com/trailofbits/CoBRA) ni zana ya vitendo ya kurahisisha MBA kwa uchanganuzi wa malware na reverse engineering ya faili za binary zilizolindwa. Huainisha usemi na kuuelekeza kwenye michakato maalumu badala ya kutumia hatua moja ya jumla ya kuandika upya kwa kila kitu.<sup>[[2]](#references)</sup>
 
 Matumizi ya haraka:
 
@@ -419,54 +419,54 @@ cobra-cli --mba "(x&0xFF)+(x&0xFF00)" --bitwidth 16
 cobra-cli --mba "(a^b)+(a&b)+(a&b)" --verify
 ```
 
-Kesi muhimu:
+Matumizi yanayofaa:
 
-- **Linear MBA**: CoBRA hutathmini expression kwa Boolean inputs, hupata signature, na huendesha kwa wakati mmoja mbinu kadhaa za kurejesha, kama pattern matching, ubadilishaji wa ANF, na interpolation ya coefficients.
-- **Semilinear MBA**: atoms zilizofichwa kwa constants hujengwa upya kwa reconstruction iliyogawanywa kwa bits, ili maeneo yaliyofichwa yabaki sahihi.
-- **Polynomial/Mixed MBA**: products hugawanywa katika cores, na subexpressions zinazorudiwa zinaweza kuhamishiwa kwenye temporaries kabla ya kurahisisha uhusiano wa nje.
+- **MBA ya linear**: CoBRA hutathmini usemi kwa kutumia ingizo za Boolean, hutengeneza saini, na huendesha kwa ushindani mbinu kadhaa za kurejesha, kama vile kulinganisha ruwaza, ubadilishaji wa ANF, na ukadiriaji wa coefficients.
+- **MBA ya semilinear**: vipengele vyenye masks za thamani thabiti hujengwa upya kwa kugawa biti katika sehemu ili maeneo yaliyofunikwa yaendelee kuwa sahihi.
+- **MBA ya polynomial/mchanganyiko**: bidhaa hutenganishwa katika viini, na semi ndogo zinazojirudia zinaweza kuhamishwa kwenye vigeu vya muda kabla ya kurahisisha uhusiano wa nje.
 
-Mfano wa identity mchanganyiko ambayo kwa kawaida inafaa kujaribu kuirejesha:
+Mfano wa utambulisho mchanganyiko ambao mara nyingi inafaa kujaribu kuurejesha:
 
 ```c
 (x & y) * (x | y) + (x & ~y) * (~x & y)
 ```
 
-Hii inaweza kurahisishwa kuwa:
+Hii inaweza kufupishwa kuwa:
 
 ```c
 x * y
 ```
 
-### Vidokezo vya reversing
+### <span class="translation-source-anchor" id="reversing-notes"></span>Madokezo ya uhandisi wa kinyume
 
-- Pendelea kutumia CoBRA kwenye **lifted IR expressions** au matokeo ya decompiler baada ya kubainisha computation husika.
-- Tumia `--bitwidth` waziwazi ikiwa expression imetokana na masked arithmetic au narrow registers.
-- Ikiwa unahitaji hatua ya uthibitisho iliyo imara zaidi, angalia vidokezo vya Z3 vya ndani hapa:
+- Pendelea kuendesha CoBRA kwenye **semi za IR zilizoinuliwa** au matokeo ya decompiler baada ya kutenga hesabu husika hasa.
+- Tumia `--bitwidth` kwa uwazi wakati semi imetokana na hesabu iliyotumia mask au rejista zenye upana mdogo.
+- Ikiwa unahitaji hatua imara zaidi ya uthibitisho, angalia madokezo ya Z3 ya hapa:
 
 
 {{#ref}}
 satisfiability-modulo-theories-smt-z3.md
 {{#endref}}
 
-- CoBRA pia inapatikana kama **LLVM pass plugin** (`libCobraPass.so`), ambayo ni muhimu unapotaka kunormalize LLVM IR yenye MBA nyingi kabla ya hatua nyingine za uchanganuzi.
-- Residuals mchanganyiko wa domains zinazotegemea carry ambazo hazitumiki zinapaswa kuchukuliwa kama ishara ya kuhifadhi expression ya awali na kuchanganua njia ya carry mwenyewe.
+- CoBRA pia inapatikana kama **programu-jalizi ya LLVM pass** (`libCobraPass.so`), ambayo ni muhimu unapotaka kusawazisha LLVM IR yenye MBA nyingi kabla ya hatua za uchanganuzi zinazofuata.
+- Sehemu za semi zilizobaki zinazochanganya aina tofauti za hesabu na kutegemea carry, ambazo hazitumiki, zichukuliwe kama ishara ya kubakiza semi ya awali na kuchambua njia ya carry mwenyewe.
 
-## Kurejesha control-flow flattening yenye XOR-state
+## <span class="translation-source-anchor" id="recovering-xor-state-control-flow-flattening"></span>Kurejesha mtiririko wa udhibiti uliosawazishwa kwa kutumia hali ya XOR
 
-Flattener ya mtindo wa OLLVM inaweza kuhifadhi hali ya basic-block ya sasa kwenye registers mbili za biti 64 na kuijenga upya kwa XOR kwenye dispatcher. Kila block ya awali huandika jozi inayowakilisha hali yake inayofuata na kuruka kurudi kwenye dispatcher. Block yenye sharti inaweza kutumia `CMOVcc` kubadilisha nusu moja ya jozi kulingana na flags za CPU, kwa hiyo kufuata tu branch instructions zinazoonekana hukosa successors zote mbili. Tofauti na indirect-jump dispatcher, muundo huu unaweza kutumia direct back-edges kote.<sup>[[19]](#references)[[20]](#references)</sup>
+Mbinu ya kusawazisha mtiririko wa udhibiti ya mtindo wa OLLVM inaweza kuhifadhi hali ya sasa ya basic block katika rejista mbili za biti 64 na kuijenga upya kwa XOR kwenye dispatcher. Kila block ya awali huandika jozi inayowakilisha hali yake inayofuata na kuruka kurudi kwenye dispatcher. Block yenye sharti inaweza kutumia `CMOVcc` kubadilisha nusu moja ya jozi kulingana na alama za CPU, kwa hivyo kufuata maagizo ya branch yanayoonekana pekee hukosa block mbili zinazoweza kufuata. Tofauti na dispatcher inayotumia kuruka kwa njia isiyo ya moja kwa moja, muundo huu unaweza kutumia njia za kurudi za moja kwa moja kote.<sup>[[19]](#references)[[20]](#references)</sup>
 
-Ili kurejesha graph, tambua mti wa ulinganishaji wa dispatcher na registers mbili za state, linganisha kila XOR state inayolinganishwa na target block yake, kisha fuatilia writes zinazofika kwenye jozi ya registers katika kila block ya awali. Kwa writes zenye masharti, jumuisha instruction inayoweka flags na matokeo yote mawili ya `CMOVcc`. Andika upya dispatcher exit ya kila block iwe direct successor au conditional branch iliyotatuliwa; dispatcher haitafikiwa tena bila ku-patch binary. Hii ni njia ya full-CFG; ikiwa decoder moja tu ndiyo muhimu, workflow ya [narrow execution-slice](#bypass-flattened-control-flow-with-a-narrow-execution-slice) hapo juu inaweza kuwa ya haraka zaidi.<sup>[[19]](#references)[[20]](#references)</sup>
+Ili kurejesha grafu, tambua mti wa ulinganishaji wa dispatcher na rejista mbili za hali, husisha kila hali ya XOR inayolinganishwa na block inayolengwa, kisha fuatilia maandiko yanayofikia jozi ya rejista katika kila block ya awali. Kwa maandiko yenye sharti, jumuisha agizo linaloweka alama na matokeo yote mawili ya `CMOVcc`. Andika upya njia ya kutoka ya kila block kuelekea dispatcher ili ielekee kwa block inayofuata ya moja kwa moja iliyobainishwa au branch yenye sharti; hapo dispatcher haiwezi tena kufikiwa bila kurekebisha faili ya binary. Hii ni mbinu ya CFG nzima; ikiwa decoder moja tu ndiyo muhimu, [utaratibu wa sehemu finyu ya utekelezaji](#bypass-flattened-control-flow-with-a-narrow-execution-slice) ulio hapo juu unaweza kuwa wa haraka zaidi.<sup>[[19]](#references)[[20]](#references)</sup>
 
-[DispatchThis](https://github.com/YungBinary/DispatchThis) huendesha kiotomatiki muundo huu katika Binary Ninja. Nakili `plugins/DispatchThis` kwenye saraka ya user plugin ya Binary Ninja kisha uanze upya. Kwenye function husika, fungua **Function Settings** na uchague `OLLVM_XOR_64`; ikiwa uchanganuzi hauanzi, tumia **Analysis → Reanalyze All Functions**. Hali hii huandika upya edges za MLIL control-flow, si bytes za faili, na haihitaji Z3 wala indirect-jump resolver. Imejaribiwa kwenye Binary Ninja 5.3.9757+; haiondoi state writes zilizokufa za kila block, kwa hiyo usizichukulie kimakosa kuwa transitions hai zilizobaki.<sup>[[19]](#references)</sup>
+[DispatchThis](https://github.com/YungBinary/DispatchThis) huendesha uchanganuzi wa muundo huu kiotomatiki katika Binary Ninja. Nakili `plugins/DispatchThis` kwenye saraka ya programu-jalizi za mtumiaji ya Binary Ninja, kisha iwashe upya. Kwenye function iliyoathiriwa, fungua **Mipangilio ya Function** na uchague `OLLVM_XOR_64`; ikiwa uchanganuzi hauanzi, tumia **Uchanganuzi → Changanua Upya Function Zote**. Modi hii huandika upya miunganisho ya mtiririko wa udhibiti ya MLIL, si baiti za faili, na haihitaji Z3 wala kitatuzi cha kuruka kwa njia isiyo ya moja kwa moja. Imejaribiwa kwenye Binary Ninja 5.3.9757+; haiondoi maandiko ya hali ya kila block ambayo hayatumiki tena, kwa hivyo usiyachukulie kimakosa kuwa miishio inayotumika bado.<sup>[[19]](#references)</sup>
 
 ## [Movfuscator](https://github.com/xoreaxeaxeax/movfuscator)
 
-Obfuscator hii hubadilisha operations za programu kuwa instruction sequences zinazotumia `mov` na hutumia signal/exception handling kubadilisha control flow. Kwa maelezo:
+Zana hii ya kuficha msimbo hubadilisha operesheni za programu kuwa mfuatano wa maagizo yanayotegemea `mov` na hutumia ushughulikiaji wa signal/exception kubadilisha mtiririko wa udhibiti. Kwa maelezo zaidi:
 
 - [https://www.youtube.com/watch?v=2VF_wPkiBJY](https://www.youtube.com/watch?v=2VF_wPkiBJY)
 - [https://github.com/xoreaxeaxeax/movfuscator/blob/master/slides/domas_2015_the_movfuscator.pdf](https://github.com/xoreaxeaxeax/movfuscator/blob/master/slides/domas_2015_the_movfuscator.pdf)
 
-Kwa binaries zinazotumika, [demovfuscator](https://github.com/kirschju/demovfuscator) inaweza kuondoa obfuscation hiyo. Ina dependencies kadhaa.
+Kwa faili za binary zinazotumika, [demovfuscator](https://github.com/kirschju/demovfuscator) inaweza kuondoa ufichaji huo. Ina mahitaji kadhaa ya ziada.
 
 ```
 apt-get install libcapstone-dev
@@ -475,28 +475,28 @@ apt-get install libz3-dev
 
 Na [sakinisha keystone](https://github.com/keystone-engine/keystone/blob/master/docs/COMPILE-NIX.md) (`apt-get install cmake; mkdir build; cd build; ../make-share.sh; make install`)
 
-Ikiwa unacheza **CTF, workaround hii ya kupata flag** inaweza kukufaa sana: [https://dustri.org/b/defeating-the-recons-movfuscator-crackme.html](https://dustri.org/b/defeating-the-recons-movfuscator-crackme.html)
+Ikiwa unashiriki katika **CTF, mbinu hii mbadala ya kupata flag** inaweza kuwa na manufaa sana: [https://dustri.org/b/defeating-the-recons-movfuscator-crackme.html](https://dustri.org/b/defeating-the-recons-movfuscator-crackme.html)
 
 ## Rust
 
-Ili kupata **entry point**, tafuta functions kwa kutumia `::main`, kama ilivyo hapa:
+Ili kupata **sehemu ya kuingilia**, tafuta functions kwa `::main` kama inavyoonyeshwa hapa:
 
-![Kupata entry point ya Rust katika Ghidra kwa kutafuta majina ya function yenye double-colon main](<../../images/image (1080).png>)
+![Kupata sehemu ya kuingilia ya Rust katika Ghidra kwa kutafuta main yenye koloni mbili katika majina ya functions](<../../images/image (1080).png>)
 
 Katika hali hii, binary iliitwa authenticator, kwa hiyo ni wazi kabisa kwamba hii ndiyo main function inayovutia.\
-Ukiwa na **majina** ya **functions** zinazoitwa, zitafute kwenye **Internet** ili ujifunze kuhusu **ingizo** na **matokeo** yake.
+Ukiwa na **majina** ya **functions** zinazoitwa, zitafute kwenye **Intaneti** ili ujifunze kuhusu **inputs** na **outputs** zake.
 
-### Kurejesha strings za Rust kutoka firmware ya ELF
+### <span class="translation-source-anchor" id="recovering-rust-strings-from-elf-firmware"></span>Kurejesha strings za Rust kutoka firmware ya ELF
 
-Katika binaries za **Rust ELF**, strings nyingi tuli hazirejelewi kama pointers zenye mwisho wa NUL za mtindo wa C. Mpangilio wa kawaida wa `rustc` ni **tuple ya pointer/urefu** ndani ya **`.data.rel.ro`** inayoelekeza kwenye blob halisi ya string iliyohifadhiwa katika **`.rodata`**:
+Katika binaries za **Rust ELF**, strings nyingi tuli hazirejelewi kama pointers zilizomaliziwa kwa NUL kwa mtindo wa C. Mpangilio wa kawaida wa `rustc` ni **jozi ya pointer na urefu** ndani ya **`.data.rel.ro`** inayoelekeza kwenye mkusanyiko halisi wa strings uliohifadhiwa katika **`.rodata`**:
 
 ```text
 [8-byte little-endian pointer][8-byte little-endian length]
 ```
 
-Hii inamaanisha kuwa `strings` au uchanganuzi chaguomsingi wa Ghidra unaweza kuunganisha strings zilizo karibu au kukosa kabisa marejeleo mtambuko.<sup>[[3]](#references)</sup>
+Hii inamaanisha kuwa `strings` au uchanganuzi wa chaguo-msingi wa Ghidra unaweza kuunganisha tungo zilizo karibu au kukosa kabisa marejeo mtambuka.<sup>[[3]](#references)</sup>
 
-Mtiririko wa kazi wa haraka:
+Mtiririko wa haraka wa kazi:
 
 ```bash
 readelf -S <bin>
@@ -504,13 +504,13 @@ objdump -h <bin>
 ```
 
 1. Pata anwani pepe na ukubwa wa **`.rodata`**.
-2. Orodhesha **`.data.rel.ro`** neno moja kwa wakati.
-3. Chukulia thamani yoyote iliyo ndani ya masafa ya anwani ya `.rodata` kuwa pointer ya mfuatano inayowezekana.
+2. Pitia **`.data.rel.ro`** neno moja baada ya jingine.
+3. Chukulia thamani yoyote iliyo ndani ya masafa ya anwani za `.rodata` kuwa kiashiria kinachoweza kuelekeza kwenye mfuatano wa herufi.
 4. Chukulia neno linalofuata kuwa urefu unaowezekana.
-5. Tumia vichujio vya sanity (kwa mfano, weka urefu kati ya **4** na **100** baiti).
-6. Soma baiti `length` pekee kutoka `.rodata` badala ya kuchanganua hadi `0x00`.
+5. Tumia vichujio vya kubaini thamani zinazokubalika (kwa mfano, bakiza urefu wa kati ya baiti **4** na **100**).
+6. Soma baiti `length` hasa kutoka `.rodata` badala ya kuchanganua hadi `0x00`.
 
-Mantiki ya msingi ya extractor:
+Mantiki ya msingi ya kutoa data:
 
 ```python
 for off in range(0, len(data_rel_ro), 8):
@@ -521,52 +521,52 @@ for off in range(0, len(data_rel_ro), 8):
         print(rodata[start:start+length])
 ```
 
-Hili ni muhimu hasa katika firmware reversing kwa sababu strings za Rust zilizorejeshwa mara nyingi hufichua **HTTP routes, RPC names, log messages, assertions, filenames, config keys, command handlers, na logic inayohusiana na auth**.
+Hili linafaa hasa katika reverse engineering ya firmware kwa sababu string za Rust zilizorejeshwa mara nyingi hufichua **njia za HTTP, majina ya RPC, ujumbe wa logi, assertions, majina ya faili, funguo za usanidi, vishughulikiaji vya amri, na mantiki inayohusiana na uthibitishaji**.
 
-Ghidra ikikosa strings hizo, endesha script/plugin maalum inayotumia heuristic hiyo hiyo na kuunda string data kwenye offsets za `.rodata` zilizorejelewa. Zana zilizochapishwa za `rust-strings` na `RustStrings.py` kutoka Pen Test Partners ni marejeleo mazuri ya kurekebisha wazo hili kwa **word sizes, endianness, na section layouts** nyingine.<sup>[[4]](#references)</sup><sup>[[5]](#references)</sup>
+Ikiwa Ghidra haioni string hizo, endesha script au plugin maalumu inayotumia heuristic hiyo hiyo na kuunda data ya string kwenye offset za `.rodata` zinazorejelewa. Zana zilizochapishwa za `rust-strings` na `RustStrings.py` kutoka Pen Test Partners ni marejeo mazuri ya kurekebisha mbinu hii kwa **ukubwa tofauti wa word, endianness, na mipangilio ya sehemu**.<sup>[[4]](#references)</sup><sup>[[5]](#references)</sup>
 
 ## **Delphi**
 
-Kwa binaries zilizokompailiwa za Delphi, unaweza kutumia [https://github.com/crypto2011/IDR](https://github.com/crypto2011/IDR)
+Kwa binary zilizotengenezwa kwa Delphi, unaweza kutumia [https://github.com/crypto2011/IDR](https://github.com/crypto2011/IDR)
 
-Ikiwa unahitaji kureverse binary ya Delphi, ningependekeza utumie IDA plugin [https://github.com/Coldzer0/IDA-For-Delphi](https://github.com/Coldzer0/IDA-For-Delphi)
+Ikiwa unahitaji kufanya reverse engineering ya binary ya Delphi, ningependekeza utumie plugin ya IDA [https://github.com/Coldzer0/IDA-For-Delphi](https://github.com/Coldzer0/IDA-For-Delphi)
 
-Bonyeza **Alt+F7** katika IDA ili kupakia Python plugin, kisha uchague faili ya plugin.
+Bonyeza **Alt+F7** katika IDA ili kupakia plugin ya Python, kisha chagua faili ya plugin.
 
-Plugin hii itaendesha binary na kutatua majina ya functions kwa nguvu mwanzoni mwa debugging. Baada ya kuanza debugging, bonyeza tena kitufe cha Start (kile cha kijani au f9), kisha breakpoint itagonga mwanzoni mwa code halisi.
+Plugin hii itaendesha binary na kubaini majina ya function kwa njia ya dynamic mwanzoni mwa debugging. Baada ya kuanza debugging, bonyeza tena kitufe cha Start (kile cha kijani au f9), na breakpoint itafikiwa mwanzoni mwa code halisi.
 
-Ukibonyeza kitufe katika programu ya picha, debugger inaweza kusimama kwenye function iliyoitishwa na kitufe hicho.
+Ukibonyeza kitufe katika programu yenye kiolesura cha picha, debugger inaweza kusimama kwenye function inayoitwa na kitufe hicho.
 
 ## Golang
 
-Kwa Go binaries za kawaida, [IDAGolangHelper](https://github.com/sibears/IDAGolangHelper) inaweza kurejesha runtime structures na kuboresha majina ya functions katika IDA. Pakia Python plugin yake kwa **Alt+F7**.
+Kwa binary za kawaida za Go, [IDAGolangHelper](https://github.com/sibears/IDAGolangHelper) inaweza kurejesha miundo ya runtime na kuboresha majina ya function katika IDA. Pakia plugin yake ya Python kwa **Alt+F7**.
 
-Ikiwa unahitaji kureverse binary ya Golang, ningependekeza utumie IDA plugin [https://github.com/sibears/IDAGolangHelper](https://github.com/sibears/IDAGolangHelper)
+Ikiwa unahitaji kufanya reverse engineering ya binary ya Golang, ningependekeza utumie plugin ya IDA [https://github.com/sibears/IDAGolangHelper](https://github.com/sibears/IDAGolangHelper)
 
-Bonyeza **Alt+F7** katika IDA ili kupakia Python plugin, kisha uchague faili ya plugin.
+Bonyeza **Alt+F7** katika IDA ili kupakia plugin ya Python, kisha chagua faili ya plugin.
 
-Hii itatatua majina ya functions.
+Hii itabaini majina ya function.
 
-### Rejesha metadata bila symbol table
+### <span class="translation-source-anchor" id="recover-metadata-without-the-symbol-table"></span>Rejesha metadata bila jedwali la alama
 
-Go executable iliyovuliwa bado inahitaji runtime metadata ili kuoanisha program counters na functions. [GoReSym](https://github.com/mandiant/GoReSym) hutafuta na kuchanganua structures kama `pclntab` na `moduledata` kwa kutumia code iliyotokana na Go runtime. Hii inaweza kurejesha mipaka ya functions, majina, source paths, types na maelezo ya build bila kutegemea symbol table ya kawaida.<sup>[[9]](#references)[[13]](#references)</sup>
+Faili tekelezi ya Go iliyoondolewa alama bado inahitaji metadata ya runtime ili kuhusisha anwani za program counter na function. [GoReSym](https://github.com/mandiant/GoReSym) hutafuta na kuchanganua miundo kama `pclntab` na `moduledata` kwa kutumia code inayotokana na runtime ya Go. Hii inaweza kurejesha mipaka ya function, majina, njia za faili za chanzo, aina na maelezo ya build bila kutegemea jedwali la kawaida la alama.<sup>[[9]](#references)[[13]](#references)</sup>
 
 ```bash
 GoReSym.exe -t -d -p /path/to/sample.exe > goresym.json
 ```
 
-Obfuscator inaweza kuacha miundo hiyo ikiwa inaweza kutumika huku ikibadilisha majina yaliyorejeshwa. Kwa mfano, Garble huhash vitambulishi na njia za vifurushi na huondoa maelezo ya build, module na debug.<sup>[[12]](#references)</sup> Tokeni ya kifurushi iliyofichwa lazima ibaki thabiti katika functions kutoka kifurushi hicho. Panga functions kwa tokeni inayojirudia, tambua kifurushi kimoja kutokana na callees, strings na APIs zake, kisha sambaza lebo hiyo ya kifurushi kwa kundi zima.<sup>[[13]](#references)</sup>
+Obfuscator inaweza kuyaacha miundo hiyo katika hali inayoweza kutumika huku ikibadilisha majina yaliyorejeshwa. Kwa mfano, Garble hubadilisha identifiers na njia za packages kuwa hash na huondoa taarifa za build, module na debug.<sup>[[12]](#references)</sup> Token ya package iliyofichwa lazima ibaki ileile katika functions zote za package hiyo. Panga functions katika makundi kulingana na token inayojirudia, baini package moja kutokana na functions inazoziita, strings na APIs zake, kisha tumia lebo ya package hiyo kwa kundi zima.<sup>[[13]](#references)</sup>
 
-### Rejesha majina ya Garble kwa GoResolver
+### <span class="translation-source-anchor" id="recover-garble-names-with-goresolver"></span>Rejesha majina yaliyofichwa na Garble kwa kutumia GoResolver
 
-[GoResolver](https://github.com/volexity/GoResolver) huchanganya uchimbaji wa runtime symbols na utengenezaji wa marejeo safi pamoja na ulinganishaji wa control-flow-graph (CFG). Tumia mfuatano huu:<sup>[[10]](#references)[[13]](#references)</sup>
+[GoResolver](https://github.com/volexity/GoResolver) huunganisha uchimbaji wa runtime symbols na uundaji wa marejeleo safi pamoja na ulinganishaji wa control-flow graph (CFG). Tumia mfuatano huu:<sup>[[10]](#references)[[13]](#references)</sup>
 
-1. **Tambua toleo la compiler.** Jaribu `BuildInfo` na strings za toleo zilizopachikwa kwanza. Ikiwa obfuscator imeziondoa, linganisha sehemu za Go runtime iliyojumuishwa na runtime za marejeo zenye matoleo maalum. Katika majaribio ya Volexity, takriban `2%` ya runtime ilitosha kutofautisha matoleo makuu ya Go. Ichukulie hii kama uboreshaji wa kimajaribio, si kizingiti kinachotumika kwa hali zote.<sup>[[13]](#references)</sup>
-2. **Tengeneza marejeo yanayolingana.** Tengeneza binaries safi kwa toleo la Go lililotambuliwa, usanifu lengwa na libraries zinazowezekana. Kulinganisha toolchain hupunguza tofauti za CFG zinazozalishwa na compiler.<sup>[[10]](#references)[[13]](#references)</sup>
-3. **Linganisha functions.** GoGrapher hulinganisha CFG za functions na kutoa alama zilizosanifishwa kuanzia `0.0` hadi `1.0`. Ulinganishaji wake wa basic-block unategemea ulinganisho wenye uzani wa instructions zinazofanana. Ulinganishaji wenye uhakika mkubwa huunganisha functions zilizobadilishiwa majina bila mpangilio na utekelezaji safi. Ulinganishaji dhaifu bado unaweza kutambua package au module.<sup>[[8]](#references)[[11]](#references)[[13]](#references)</sup>
-4. **Thibitisha na uingize.** Thibitisha majina yaliyopendekezwa kwa kutumia uhusiano wa calls, constants, strings na side effects, kisha uingize ripoti ya JSON kwa kutumia plugin ya GoResolver ya IDA au Ghidra.<sup>[[10]](#references)[[13]](#references)</sup>
+1. **Baini toleo la compiler.** Kwanza jaribu `BuildInfo` na strings za toleo zilizopachikwa. Ikiwa obfuscator imeziondoa, linganisha sehemu za Go runtime iliyojumuishwa na runtime za marejeleo za matoleo mbalimbali. Katika majaribio ya Volexity, takribani `2%` ya runtime ilitosha kutofautisha matoleo makuu ya Go. Chukulia hili kama mbinu ya kuboresha utendaji iliyothibitishwa kwa majaribio, si kiwango kinachotumika kila mahali.<sup>[[13]](#references)</sup>
+2. **Unda marejeleo yanayolingana.** Tengeneza binaries safi kwa toleo la Go lililobainishwa, target architecture na libraries zinazowezekana. Kutumia toolchain inayolingana hupunguza tofauti za CFG zinazosababishwa na compiler.<sup>[[10]](#references)[[13]](#references)</sup>
+3. **Linganisha functions.** GoGrapher hulinganisha CFG za functions na kutoa alama zilizosanifishwa kutoka `0.0` hadi `1.0`. Ulinganishaji wake wa basic blocks hutegemea ulinganishaji wenye uzani wa instructions zinazofanana. Ulinganifu wenye uhakika wa juu huunganisha functions zilizopewa majina nasibu na utekelezaji safi. Ulinganifu wenye uhakika mdogo bado unaweza kutambulisha package au module.<sup>[[8]](#references)[[11]](#references)[[13]](#references)</sup>
+4. **Thibitisha na uingize.** Thibitisha majina yaliyopendekezwa kwa kuchunguza uhusiano wa calls, constants, strings na athari za utekelezaji, kisha ingiza ripoti ya JSON kwa kutumia plugin ya GoResolver ya IDA au Ghidra.<sup>[[10]](#references)[[13]](#references)</sup>
 
-Sakinisha toolchain na utekeleze extractor na graph matcher kwa pamoja:<sup>[[10]](#references)</sup>
+Sakinisha toolchain na uendeshe extractor na graph matcher zilizounganishwa:<sup>[[10]](#references)</sup>
 
 ```bash
 python3 -m venv goresolver-env
@@ -581,34 +581,34 @@ goresolver resolve -v go1.23.4 -l os/exec net/http \
   -t 0.9 -o report.json /path/to/sample.exe
 ```
 
-Kizingiti chaguomsingi cha ulinganifu muhimu ni `0.9`. Swichi za `--extract` na `--graph` zinaweza kutenga hatua yoyote kati ya hizo, huku chaguomsingi zikitekeleza zote mbili kwa sababu metadata ya runtime iliyorejeshwa na ushahidi wa CFG hukamilishana.<sup>[[10]](#references)</sup> Alama za CFG ni za kihisia: inlining, build flags, usanifu na tofauti za matoleo ya maktaba zinaweza kubadilisha umbo la grafu, kwa hivyo hifadhi functions ambazo hazijatatuliwa badala ya kulazimisha majina yasiyo na uhakika wa kutosha.<sup>[[13]](#references)</sup>
+Kizingiti chaguomsingi cha ulinganifu wenye umuhimu ni `0.9`. Chaguo za `--extract` na `--graph` zinaweza kutenga hatua yoyote kati ya hizo mbili, ilhali kwa chaguomsingi hatua zote mbili huendeshwa kwa sababu metadata ya runtime iliyorejeshwa na ushahidi wa CFG hukamilishana.<sup>[[10]](#references)</sup> Alama za CFG ni za makadirio: inlining, mipangilio ya build, tofauti za usanifu na za matoleo ya maktaba zinaweza kubadilisha umbo la graph, kwa hivyo acha functions ambazo hazijatatuliwa badala ya kuzilazimishia majina yenye kiwango kidogo cha uhakika.<sup>[[13]](#references)</sup>
 
-### Kurejesha jedwali la strings la Go
+### <span class="translation-source-anchor" id="recovering-the-go-string-table"></span>Kurejesha jedwali la strings la Go
 
-Binaries za Go huweka bytes za strings kutoka kila package iliyounganishwa katika jedwali moja endelevu. Entries hazina kimaliziaji cha NUL, na miundo ya runtime haionyeshi msingi au ukubwa wa jedwali. Hata hivyo, compiler hupanga entries kwanza kwa urefu, kisha kwa alfabeti katika mifumo ya uendeshaji na usanifu mbalimbali. Kwa hiyo, baada ya kupata entry moja, mchambuzi anaweza kupitia entries zilizo karibu na kutumia marejeleo ya data yanayovuka kuhusisha strings na code.<sup>[[15]](#references)</sup>
+Binary za Go huweka bytes za strings kutoka kila package iliyounganishwa katika jedwali moja linaloendelea bila mapengo. Entries hazihitimishwi kwa NUL, na miundo ya runtime haionyeshi anwani ya mwanzo wala ukubwa wa jedwali. Hata hivyo, compiler hupanga entries kwanza kwa urefu na kisha kialfabeti katika mifumo mbalimbali ya uendeshaji na usanifu. Baada ya kupata entry moja, mchambuzi anaweza kufuatilia entries zilizo jirani na kutumia marejeleo mtambuka ya data kuhusisha strings na code.<sup>[[15]](#references)</sup>
 
-[GoStringExtractor](https://github.com/volexity/GoStringExtractor) huendesha mchakato huu kiotomatiki katika IDA Pro na Ghidra. Acha auto-analysis ikamilike kwanza kwa sababu plugin hutegemea marejeleo ya data yanayovuka katika sehemu ya data. Anchor yake chaguomsingi ni string ya runtime `entersyscall`; kisha inaweza kuchanganua upande wowote, kufafanua strings zilizorejeshwa kwenye database, na kuhamisha JSON inayohusisha strings na functions zinazozirejelea.<sup>[[14]](#references)</sup>
+[GoStringExtractor](https://github.com/volexity/GoStringExtractor) huendesha mchakato huu kiotomatiki katika IDA Pro na Ghidra. Ruhusu uchanganuzi wa kiotomatiki ukamilike kwanza kwa sababu plugin hutegemea marejeleo mtambuka ya sehemu ya data. String ya runtime inayotumia kama sehemu ya kuanzia kwa chaguomsingi ni `entersyscall`; baada ya hapo inaweza kuchanganua kuelekea upande wowote, kufafanua strings zilizorejeshwa kwenye database, na kusafirisha mapping ya JSON inayounganisha strings na functions zinazozirejelea.<sup>[[14]](#references)</sup>
 
-Chuja ripoti kwa package ya function inayorejelea ili kutenganisha code ya programu au malware na kelele za maktaba zilizounganishwa. Mbinu hii haiwezi kurejesha literals zilizoharibiwa na obfuscation kama vile mabadiliko ya `-literals` ya Garble. Bado inaweza kupanga strings za runtime ambazo hazikufichwa kwa obfuscation.<sup>[[14]](#references)[[15]](#references)</sup>
+Chuja ripoti kwa package ya function inayorejelea ili kutenganisha code ya programu au malware na taarifa zisizohusika kutoka maktaba zilizounganishwa. Mbinu hii haiwezi kurejesha literals zilizoharibiwa na obfuscation, kama mabadiliko ya Garble ya `-literals`. Bado inaweza kupanga strings za runtime ambazo hazijafichwa kwa obfuscation.<sup>[[14]](#references)[[15]](#references)</sup>
 
-### Kurejesha aina za runtime za Go
+### <span class="translation-source-anchor" id="recovering-go-runtime-types"></span>Kurejesha aina za runtime za Go
 
-Go hujumuisha taarifa za aina za runtime zinazotumiwa na vipengele kama garbage collection. Build information inapoondolewa au disassembler isipochanganua metadata hii, instructions zinaweza kuonekana kana kwamba zinapakia anwani za data zisizohusiana na eneo lengwa hubaki bila aina. Kurejesha metadata hubadilisha anwani hizo kuwa marejeo ya aina yanayosomeka na kurahisisha kuelewa uwezo wa package.<sup>[[15]](#references)</sup>
+Go hupachika taarifa za aina za runtime zinazotumiwa na vipengele kama garbage collection. Taarifa za build zinapoondolewa au disassembler inaposhindwa kuchanganua metadata hii, instructions zinaweza kuonekana kupakia anwani zozote za data na eneo lengwa hubaki bila aina iliyobainishwa. Kurejesha metadata hiyo hubadilisha anwani hizo kuwa marejeleo ya aina yanayosomeka na kurahisisha kuelewa uwezo wa package.<sup>[[15]](#references)</sup>
 
-[GoResolver](https://github.com/volexity/GoResolver) inaweza kutoa symbols na kuchanganua aina za runtime na kuweka matokeo katika ripoti ya JSON. CLI ya sasa hutumia subcommand ya `resolve`:<sup>[[10]](#references)</sup>
+[GoResolver](https://github.com/volexity/GoResolver) inaweza kutoa symbols na kuchanganua aina za runtime katika ripoti ya JSON. CLI ya sasa hutumia subcommand ya `resolve`:<sup>[[10]](#references)</sup>
 
 ```bash
 pip install goresolver
 goresolver resolve -x -y -o report.json sample_bin.exe
 ```
 
-Chaguo la `-y`/`--types` huwezesha uchanganuzi wa aina. Ingiza ripoti kwa kutumia plugin ya IDA Pro au Ghidra ya GoResolver ili kufafanua aina zilizopatikana na kutumia marejeleo yake kwenye hifadhidata ya uchanganuzi. Katika muundo wa ripoti ulioletwa na kipengele hiki, ukiacha `-y`, sehemu za anwani ya RTTI na aina zilizopatikana hubaki null.<sup>[[10]](#references)[[15]](#references)</sup>
+Chaguo la `-y`/`--types` huwezesha uchanganuzi wa aina. Ingiza ripoti kwa kutumia plugin ya GoResolver ya IDA Pro au Ghidra ili kufafanua aina zilizorejeshwa na kutumia marejeo yake katika hifadhidata ya uchanganuzi. Katika muundo wa ripoti ulioanzishwa pamoja na kipengele hiki, kuacha `-y` hufanya anwani ya RTTI na washiriki wa aina zilizorejeshwa kuwa null.<sup>[[10]](#references)[[15]](#references)</sup>
 
-GoResolver hutumia sampuli za PE, ELF na Mach-O za x86, AMD64, ARM na ARM64, hivyo utaratibu huu huu hutumika kwa binaries za Go kutoka Windows, Linux na macOS.<sup>[[10]](#references)</sup>
+GoResolver inasaidia sampuli za PE, ELF, na Mach-O kwa x86, AMD64, ARM, na ARM64, hivyo mtiririko huohuo wa kazi unatumika kwa binary za Go kutoka Windows, Linux, na macOS.<sup>[[10]](#references)</sup>
 
-## Python Iliyokusanywa
+## <span class="translation-source-anchor" id="compiled-python"></span>Python Iliyokompailiwa
 
-Katika ukurasa huu unaweza kupata maelekezo ya jinsi ya kupata msimbo wa python kutoka kwa binary ya python iliyokusanywa ya ELF/EXE:
+Katika ukurasa huu unaweza kupata maelekezo ya jinsi ya kupata msimbo wa Python kutoka kwa binary ya ELF/EXE iliyokompailiwa kutoka Python:
 
 
 {{#ref}}
@@ -617,18 +617,18 @@ Katika ukurasa huu unaweza kupata maelekezo ya jinsi ya kupata msimbo wa python 
 
 ## GBA - Game Boy Advance
 
-Ukipata **binary** ya mchezo wa GBA, unaweza kutumia zana mbalimbali kuiga na kutatua hitilafu zake:
+Ukipata **binary** ya mchezo wa GBA, unaweza kutumia zana mbalimbali **kuuiga** na **kuisahihisha**:
 
-- [**no$gba**](https://problemkaputt.de/gba.htm) (_Pakua toleo la debug_) - Ina debugger yenye kiolesura
+- [**no$gba**](https://problemkaputt.de/gba.htm) (_Pakua toleo la utatuzi_) - Ina debugger yenye kiolesura
 - [**mgba** ](https://mgba.io)- Ina debugger ya CLI
 - [**gba-ghidra-loader**](https://github.com/pudii/gba-ghidra-loader) - Plugin ya Ghidra
 - [**GhidraGBA**](https://github.com/SiD3W4y/GhidraGBA) - Plugin ya Ghidra
 
-Katika [**no$gba**](https://problemkaputt.de/gba.htm), kwenye _**Options --> Emulation Setup --> Controls**_** ** unaweza kuona jinsi ya kubonyeza **vitufe** vya Game Boy Advance
+Katika [**no$gba**](https://problemkaputt.de/gba.htm), kwenye _**Options --> Emulation Setup --> Controls**_ unaweza kuona jinsi ya kubonyeza **vitufe** vya Game Boy Advance
 
-![usanidi wa vidhibiti vya no$gba unaoonyesha mipangilio ya vitufe vya Game Boy Advance](<../../images/image (581).png>)
+![usanidi wa vidhibiti vya no$gba unaoonyesha jinsi vitufe vya Game Boy Advance vilivyopangiwa](<../../images/image (581).png>)
 
-Unapobonyeza, kila **kitufe kina thamani** inayokitambulisha:
+Kinapobonyezwa, kila **kitufe kina thamani** ya kukitambulisha:
 
 ```
 A = 1
@@ -643,13 +643,13 @@ R = 256
 L = 256
 ```
 
-Kwa hiyo, katika aina hii ya programu, jambo la kuvutia litakuwa **jinsi programu inavyoshughulikia ingizo la mtumiaji**. Katika anwani **0x4000130** utapata function inayopatikana mara nyingi: **KEYINPUT**.
+Kwa hiyo, katika aina hii ya programu, sehemu ya kuvutia itakuwa **jinsi programu inavyoshughulikia ingizo la mtumiaji**. Katika anwani **0x4000130** utapata kitendakazi kinachopatikana mara nyingi: **KEYINPUT**.
 
-![Mwonekano wa Ghidra wa binary ya GBA unaorejelea KEYINPUT kwenye anwani 0x4000130](<../../images/image (447).png>)
+![Mwonekano wa Ghidra wa faili ya binary ya GBA inayoelekeza kwenye KEYINPUT katika anwani 0x4000130](<../../images/image (447).png>)
 
-Katika picha iliyotangulia unaweza kuona kwamba function inaitwa kutoka **FUN_080015a8** (anwani: _0x080015fa_ na _0x080017ac_).
+Katika picha iliyotangulia, unaweza kuona kwamba kitendakazi hicho kinaitwa kutoka **FUN_080015a8** (anwani: _0x080015fa_ na _0x080017ac_).
 
-Katika function hiyo, baada ya baadhi ya shughuli za uanzishaji (zisizo na umuhimu):
+Katika kitendakazi hicho, baada ya baadhi ya shughuli za uanzishaji (zisizo na umuhimu):
 
 ```c
 void FUN_080015a8(void)
@@ -672,7 +672,7 @@ void FUN_080015a8(void)
   uVar4 = DAT_030004d8;
 ```
 
-Imepatikana code hii:
+Imepata msimbo huu:
 
 ```c
   do {
@@ -686,7 +686,7 @@ Imepatikana code hii:
       if ((uVar1 & DAT_030004da & ~uVar4) != 0) {
 ```
 
-`if` ya mwisho inakagua ikiwa **`uVar4`** imo kwenye **Keys** za awali na si kitufe cha sasa, hali inayojulikana pia kama kuachia kitufe (kitufe cha sasa kimehifadhiwa kwenye **`uVar1`**).
+Kauli ya mwisho ya if inakagua ikiwa **`uVar4`** imo kwenye **Keys za mwisho** na si kitufe cha sasa; hali hii pia huitwa kuachia kitufe (kitufe cha sasa kimehifadhiwa kwenye **`uVar1`**).
 
 ```c
         if (uVar1 == 4) {
@@ -716,17 +716,17 @@ Imepatikana code hii:
                 DAT_030000d8 = DAT_030000d8 + 0x3a;
 ```
 
-Katika code iliyotangulia unaweza kuona kwamba tunalinganisha **uVar1** (mahali ambapo **thamani ya kitufe kilichobonyezwa** huhifadhiwa) na baadhi ya thamani:
+Katika msimbo uliotangulia, unaweza kuona kwamba tunalinganisha **uVar1** (mahali ambapo **thamani ya kitufe kilichobonyezwa** ipo) na baadhi ya thamani:
 
-- Kwanza, inalinganishwa na **thamani 4** (kitufe cha **SELECT**): Katika challenge, kitufe hiki husafisha skrini
-- Kisha inalinganisha thamani hiyo na **8** (kitufe cha **START**); katika challenge hii, njia hiyo hukagua ikiwa code iliyoingizwa ni halali.
-  - Katika hali hii, var **`DAT_030000d8`** inalinganishwa na 0xf3, na ikiwa thamani hizo zinafanana, code fulani hutekelezwa.
+- Kwanza, inalinganishwa na **thamani 4** (kitufe cha **SELECT**): Katika changamoto hii, kitufe hicho husafisha skrini
+- Kisha inalinganisha thamani hiyo na **8** (kitufe cha **START**); katika changamoto hii, njia hiyo hukagua kama msimbo ulioingizwa ni halali.
+  - Katika hali hii, kigeu **`DAT_030000d8`** kinalinganishwa na 0xf3 na, ikiwa thamani ni sawa, baadhi ya msimbo hutekelezwa.
 - Katika hali nyingine zote, kaunta (`DAT_030000d4`) hukaguliwa na kuongezwa.\
-  Kaunta ikiwa chini ya 8, thamani za vitufe vilivyobonyezwa hujumlishwa katika `DAT_030000d8`.
+  Wakati kaunta iko chini ya 8, thamani za vitufe vilivyobonyezwa hujumlishwa katika `DAT_030000d8`.
 
-Kwa hiyo, katika challenge hii, kwa kujua thamani za vitufe, ulihitaji **kubonyeza mfuatano wenye urefu chini ya 8 ambao jumla yake ni 0xf3.**
+Kwa hiyo, katika changamoto hii, ukijua thamani za vitufe, ulihitaji **kubonyeza mfuatano wa vitufe wenye urefu wa chini ya 8 ambao jumla yake ni 0xf3.**
 
-**Rejeleo la mafunzo haya:** [maelezo ya challenge ya Nostalgia yaliyohifadhiwa kwenye kumbukumbu](https://web.archive.org/web/20220328215728/https://exp.codes/Nostalgia/).<sup>[[6]](#references)</sup>
+**Marejeleo ya mafunzo haya:** [maelezo ya utatuzi wa changamoto ya Nostalgia yaliyohifadhiwa kwenye kumbukumbu](https://web.archive.org/web/20220328215728/https://exp.codes/Nostalgia/).<sup>[[6]](#references)</sup>
 
 ## Game Boy
 
@@ -735,40 +735,40 @@ Kwa hiyo, katika challenge hii, kwa kujua thamani za vitufe, ulihitaji **kubonye
 https://www.youtube.com/watch?v=VVbRe7wr3G4
 {{#endref}}
 
-## Kozi
+## <span class="translation-source-anchor" id="courses"></span>Kozi
 
 - [https://github.com/0xZ0F/Z0FCourse_ReverseEngineering](https://github.com/0xZ0F/Z0FCourse_ReverseEngineering)
-- [https://github.com/malrev/ABD](https://github.com/malrev/ABD) (Binary deobfuscation)
+- [https://github.com/malrev/ABD](https://github.com/malrev/ABD) (Kuondoa ufichaji wa binary)
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Kurahisisha ufichaji wa MBA kwa kutumia CoBRA](https://blog.trailofbits.com/2026/04/03/simplifying-mba-obfuscation-with-cobra/)
-- [2] [Hifadhi ya Trail of Bits CoBRA](https://github.com/trailofbits/CoBRA)
-- [3] [Kudecode string za Rust - Pen Test Partners](https://www.pentestpartners.com/security-blog/decoding-rust-strings/)
+- [2] [Hifadhi ya CoBRA ya Trail of Bits](https://github.com/trailofbits/CoBRA)
+- [3] [Kusimbua string za Rust - Pen Test Partners](https://www.pentestpartners.com/security-blog/decoding-rust-strings/)
 - [4] [pentestpartners/reverse-engineering - rust-strings](https://github.com/pentestpartners/reverse-engineering/blob/main/rust-strings)
 - [5] [pentestpartners/reverse-engineering - RustStrings.py](https://github.com/pentestpartners/reverse-engineering/blob/main/RustStrings.py)
-- [6] [Nostalgia - mafunzo ya GBA reversing (yaliyohifadhiwa kwenye kumbukumbu)](https://web.archive.org/web/20220328215728/https://exp.codes/Nostalgia/)
-- [7] [Kushinda Reverse Engineering Inayosaidiwa na AI, au Angalau Kujaribu](http://blog.quarkslab.com/defeating-ai-assisted-reverse-engineering-or-at-least-trying-to.html)
-- [8] [Mbinu ya Kulinganisha Control Flow Graphs kwa Kutumia Ulinganishaji wa Basic Blocks](https://www.ijcse.com/docs/INDJCSE20-11-03-237.pdf)
+- [6] [Nostalgia - mafunzo ya reverse engineering ya GBA (yaliyohifadhiwa kwenye kumbukumbu)](https://web.archive.org/web/20220328215728/https://exp.codes/Nostalgia/)
+- [7] [Kushinda reverse engineering inayosaidiwa na AI, au angalau kujaribu kufanya hivyo](http://blog.quarkslab.com/defeating-ai-assisted-reverse-engineering-or-at-least-trying-to.html)
+- [8] [Mbinu ya kulinganisha grafu za mtiririko wa udhibiti kwa kuoanisha basic block](https://www.ijcse.com/docs/INDJCSE20-11-03-237.pdf)
 - [9] [Mandiant GoReSym](https://github.com/mandiant/GoReSym)
 - [10] [Hifadhi ya Volexity GoResolver](https://github.com/volexity/GoResolver)
 - [11] [Volexity GoGrapher](https://github.com/volexity/GoGrapher)
-- [12] [Utaratibu wa kuficha code wa Garble](https://github.com/burrowers/garble#mechanism)
-- [13] [GoResolver: Kutumia Ufanano wa Control-Flow Graph ili Kuondoa Ufichaji wa Golang Binaries Kiotomatiki](https://volexity.com/blog/2025/04/01/goresolver-using-control-flow-graph-similarity-to-deobfuscate-golang-binaries-automatically)
+- [12] [Utaratibu wa ufichaji wa Garble](https://github.com/burrowers/garble#mechanism)
+- [13] [GoResolver: Kutumia ufanano wa grafu za mtiririko wa udhibiti kuondoa kiotomatiki ufichaji wa binary za Golang](https://volexity.com/blog/2025/04/01/goresolver-using-control-flow-graph-similarity-to-deobfuscate-golang-binaries-automatically)
 - [14] [Hifadhi ya Volexity GoStringExtractor](https://github.com/volexity/GoStringExtractor)
-- [15] [Go Get 'Em: Maboresho ya Volexity Golang Tooling](https://www.volexity.com/blog/2025/08/11/go-get-em-updates-to-volexity-golang-tooling/)
-- [16] [REA: Reverse Engineer Chochote](https://github.com/morluto/rea)
-- [17] [Uchambuzi wa managed-code wa REA](https://github.com/morluto/rea/blob/main/docs/managed-code-analysis.md)
-- [18] [Mwongozo wa REA CLI na Evidence](https://github.com/morluto/rea/blob/main/docs/cli.md)
-- [19] [DispatchThis: Mtiririko wa kazi wa Binary Ninja wa kuondoa control-flow flattening](https://github.com/YungBinary/DispatchThis)
-- [20] [eSentire: Uvamizi wa PaperCut MF Zero-Day, Java Loader, Web Shell na AdaptixC2](https://esentire.com/blog/papercut-mf-zero-day-intrusion-java-loader-web-shell-and-adaptixc2-via-cve-2026-82078-and-cve-2026-81578)
+- [15] [Go Get 'Em: Masasisho ya zana za Golang za Volexity](https://www.volexity.com/blog/2025/08/11/go-get-em-updates-to-volexity-golang-tooling/)
+- [16] [REA: Fanya reverse engineering ya kitu chochote](https://github.com/morluto/rea)
+- [17] [Uchambuzi wa msimbo unaosimamiwa wa REA](https://github.com/morluto/rea/blob/main/docs/managed-code-analysis.md)
+- [18] [Mwongozo wa CLI na ushahidi wa REA](https://github.com/morluto/rea/blob/main/docs/cli.md)
+- [19] [DispatchThis: Mtiririko wa kazi wa kuondoa ufichaji wa mtiririko wa udhibiti katika Binary Ninja](https://github.com/YungBinary/DispatchThis)
+- [20] [eSentire: Uvamizi wa PaperCut MF kwa kutumia udhaifu wa zero-day, Java Loader, Web Shell, na AdaptixC2](https://esentire.com/blog/papercut-mf-zero-day-intrusion-java-loader-web-shell-and-adaptixc2-via-cve-2026-82078-and-cve-2026-81578)
 - [21] [README ya IDA-Ghidra-bridge](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge)
-- [22] [Utekelezaji wa IDA bridge server](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge/blob/main/ID_Server.py)
-- [23] [Utekelezaji wa Ghidra bridge server](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge/blob/main/Ghidra_Server.py)
-- [24] [Oracle - InetSocketAddress(int) hufunga kwenye anwani wildcard](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/InetSocketAddress.html)
-- [25] [gore: zana ya Godot ya reverse engineering](https://github.com/figurophobia/gore)
-- [26] [Utekelezaji wa kurejesha key wa gore](https://github.com/figurophobia/gore/blob/master/src/keyfind.rs)
-- [27] [Muundo wa gore wa encrypted blob](https://github.com/figurophobia/gore/blob/master/src/crypto.rs)
+- [22] [Utekelezaji wa seva ya daraja la IDA](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge/blob/main/ID_Server.py)
+- [23] [Utekelezaji wa seva ya daraja la Ghidra](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge/blob/main/Ghidra_Server.py)
+- [24] [Oracle - InetSocketAddress(int) hujifunga kwenye anwani ya wildcard](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/InetSocketAddress.html)
+- [25] [gore: mkusanyiko wa zana za reverse engineering za Godot](https://github.com/figurophobia/gore)
+- [26] [Utekelezaji wa kurejesha funguo wa gore](https://github.com/figurophobia/gore/blob/master/src/keyfind.rs)
+- [27] [Muundo wa blob iliyosimbwa kwa njia fiche wa gore](https://github.com/figurophobia/gore/blob/master/src/crypto.rs)
 - [28] [Utekelezaji wa amri na urejeshaji wa gore](https://github.com/figurophobia/gore/blob/master/src/main.rs)
 
 {{#include ../../banners/hacktricks-training.md}}
