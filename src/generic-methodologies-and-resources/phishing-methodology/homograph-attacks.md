@@ -1,109 +1,113 @@
-# Homograph / Homoglyph Attacks in Phishing
+# <span class="translation-source-anchor" id="homograph--homoglyph-attacks-in-phishing"></span>Attaques par homographes / homoglyphes dans le phishing
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Vue d'ensemble
+## <span class="translation-source-anchor" id="overview"></span>Présentation
 
-Une attaque Homograph (également appelée Homoglyph) exploite le fait que de nombreux **points de code Unicode provenant de scripts non latins sont visuellement identiques ou extrêmement similaires aux caractères ASCII**. En remplaçant un ou plusieurs caractères latins par leurs équivalents visuellement similaires, un attaquant peut créer :
+Une attaque par homographe (ou homoglyphe) exploite le fait que de nombreux **points de code Unicode issus d’écritures non latines sont visuellement identiques ou extrêmement similaires aux caractères ASCII**. En remplaçant un ou plusieurs caractères latins par leurs équivalents ressemblants, un attaquant peut créer :
 
-* Des noms d'affichage, objets ou corps de messages qui semblent légitimes à l'œil humain, mais contournent les détections basées sur des mots-clés.
-* Des domaines, sous-domaines ou chemins d'URL qui trompent les victimes en leur faisant croire qu'elles visitent un site de confiance.<sup>[[1]](#references)</sup>
+* Des noms d’affichage, des objets ou des corps de message qui semblent légitimes à l’œil humain, mais contournent les systèmes de détection fondés sur des mots-clés.
+* Des domaines, sous-domaines ou chemins d’URL qui trompent les victimes en leur faisant croire qu’elles consultent un site de confiance.<sup>[[1]](#references)</sup>
 
-Comme chaque glyphe est identifié en interne par son **point de code Unicode**, un seul caractère substitué suffit à contourner les comparaisons naïves de chaînes (par exemple, `"Παypal.com"` contre `"Paypal.com"`).<sup>[[1]](#references)[[3]](#references)</sup>
+Comme chaque glyphe est identifié en interne par son **point de code Unicode**, un seul caractère substitué suffit à déjouer les comparaisons de chaînes naïves (p. ex. `"Παypal.com"` contre `"Paypal.com"`).<sup>[[1]](#references)[[3]](#references)</sup>
 
-## Workflow typique de Phishing
+## <span class="translation-source-anchor" id="typical-phishing-workflow"></span>Déroulement typique d’une attaque de phishing
 
-1. **Créer le contenu du message** – Remplacer certaines lettres latines de la marque / du mot-clé usurpé par des caractères visuellement indiscernables provenant d'un autre script (grec, cyrillique, arménien, cherokee, etc.).
-2. **Enregistrer l'infrastructure de support** – Enregistrer éventuellement un domaine Homoglyph et obtenir un certificat TLS (la plupart des CA n'effectuent aucune vérification de similarité visuelle).
-3. **Envoyer un email / SMS** – Le message contient des Homoglyphs à un ou plusieurs des emplacements suivants :
-* Nom d'affichage de l'expéditeur (par exemple, `Ηеlрdеѕk`)
-* Objet (`Urgеnt Аctіon Rеquіrеd`)
-* Texte du lien hypertexte ou nom de domaine pleinement qualifié
-4. **Chaîne de redirection** – La victime est redirigée via des sites apparemment inoffensifs ou des raccourcisseurs d'URL avant d'atteindre l'hôte malveillant qui récupère les identifiants / distribue des malwares.<sup>[[1]](#references)</sup>
+1. **Créer le contenu du message** – Remplacer certaines lettres latines de la marque usurpée ou du mot-clé par des caractères visuellement indiscernables issus d’une autre écriture (grecque, cyrillique, arménienne, cherokee, etc.).
+2. **Enregistrer l’infrastructure associée** – Enregistrer éventuellement un domaine homoglyphe et obtenir un certificat TLS (la plupart des autorités de certification ne vérifient pas la similarité visuelle).
+3. **Envoyer un e-mail / SMS** – Le message contient des homoglyphes dans un ou plusieurs des emplacements suivants :
+   * Nom d’affichage de l’expéditeur (p. ex. `Ηеlрdеѕk`)
+   * Objet (`Urgеnt Аctіon Rеquіrеd`)
+   * Texte du lien hypertexte ou nom de domaine complet
+4. **Chaîne de redirections** – La victime est redirigée via des sites Web apparemment inoffensifs ou des raccourcisseurs d’URL avant d’atterrir sur l’hôte malveillant qui récupère ses identifiants / distribue des logiciels malveillants.<sup>[[1]](#references)</sup>
 
-## Plages Unicode couramment exploitées
+## <span class="translation-source-anchor" id="unicode-ranges-commonly-abused"></span>Plages Unicode couramment exploitées
 
-Les exemples suivants sont des blocs Unicode qui contiennent des caractères couramment utilisés pour créer des caractères similaires entre scripts.<sup>[[2]](#references)[[3]](#references)</sup>
+Les exemples suivants sont des blocs Unicode contenant des caractères couramment utilisés pour créer des ressemblances entre écritures.<sup>[[2]](#references)[[3]](#references)</sup>
 
-| Script | Plage | Glyphe d'exemple | Ressemble à |
+| Script | Plage | Glyphe exemple | Ressemble à |
 |--------|-------|---------------|------------|
 | Grec  | U+0370-03FF | `Η` (U+0397) | Latin `H` |
-| Grec  | U+0370-03FF | `ρ` (U+03C1) | Latin `p` |
-| Cyrillique | U+0400-04FF | `а` (U+0430) | Latin `a` |
-| Cyrillique | U+0400-04FF | `е` (U+0435) | Latin `e` |
-| Arménien | U+0530-058F | `օ` (U+0585) | Latin `o` |
-| Cherokee | U+13A0-13FF | `Ꭲ` (U+13A2) | Latin `T` |
+| Grec  | U+0370-03FF | `ρ` (U+03C1) | latin `p` |
+| Cyrillique | U+0400-04FF | `а` (U+0430) | latin `a` |
+| Cyrillique | U+0400-04FF | `е` (U+0435) | latin `e` |
+| Arménien | U+0530-058F | `օ` (U+0585) | latin `o` |
+| cherokee | U+13A0-13FF | `Ꭲ` (U+13A2) | latin `T` |
 
-> Conseil : Utilisez les tables de codes Unicode pour rechercher les blocs et les points de code.
+> Conseil : utilisez les tableaux de codes Unicode pour rechercher les blocs et les points de code.
 
-## Techniques de détection
+## <span class="translation-source-anchor" id="detection-techniques"></span>Techniques de détection
 
-### 1. Inspection des scripts mixtes
+### <span class="translation-source-anchor" id="1-mixed-script-inspection"></span>1. Inspection des écritures mixtes
 
-Les emails de Phishing ciblant une organisation anglophone devraient rarement mélanger des caractères provenant de plusieurs scripts. Une heuristique simple mais efficace consiste à :
+Les e-mails d’hameçonnage visant une organisation anglophone mélangent rarement des caractères provenant de plusieurs écritures. Une heuristique simple mais efficace consiste à :
 
-1. Parcourir chaque caractère de la chaîne inspectée.
-2. Associer le point de code à son nom de script ou à son bloc Unicode.
-3. Déclencher une alerte si plusieurs scripts sont présents **ou** si des scripts non latins apparaissent là où ils ne sont pas attendus (nom d'affichage, domaine, objet, URL, etc.).<sup>[[3]](#references)</sup>
+1. Parcourez chaque caractère de la chaîne examinée.
+2. Associez le point de code au nom de son écriture ou à son bloc Unicode.
+3. Déclenchez une alerte si plusieurs écritures sont présentes **ou** si des écritures non latines apparaissent là où elles ne sont pas attendues (nom d’affichage, domaine, objet, URL, etc.).<sup>[[3]](#references)</sup>
 
-Proof-of-concept Python :
+Preuve de concept en Python :
+
 ```python
 import unicodedata as ud
 from collections import defaultdict
 
 SUSPECT_FIELDS = {
-"display_name": "Ηоmоgraph Illusion",     # example data
-"subject": "Finаnꮯiаl Տtatеmеnt",
-"url": "https://xn--messageconnecton-2kb.blob.core.windows.net"  # punycode
+    "display_name": "Ηоmоgraph Illusion",     # example data
+    "subject": "Finаnꮯiаl Տtatеmеnt",
+    "url": "https://xn--messageconnecton-2kb.blob.core.windows.net"  # punycode
 }
 
 for field, value in SUSPECT_FIELDS.items():
-blocks = defaultdict(int)
-for ch in value:
-if ch.isascii():
-blocks['Latin'] += 1
-else:
-name = ud.name(ch, 'UNKNOWN')
-block = name.split(' ')[0]     # e.g., 'CYRILLIC'
-blocks[block] += 1
-if len(blocks) > 1:
-print(f"[!] Mixed scripts in {field}: {dict(blocks)} -> {value}")
+    blocks = defaultdict(int)
+    for ch in value:
+        if ch.isascii():
+            blocks['Latin'] += 1
+        else:
+            name = ud.name(ch, 'UNKNOWN')
+            block = name.split(' ')[0]     # e.g., 'CYRILLIC'
+            blocks[block] += 1
+    if len(blocks) > 1:
+        print(f"[!] Mixed scripts in {field}: {dict(blocks)} -> {value}")
 ```
-### 2. Normalisation Punycode (Domains)
 
-Les Internationalised Domain Names (IDN) possèdent une forme Unicode et une forme **Punycode** compatible ASCII, préfixée par `xn--`. Convertissez les noms d’hôte au format IDNA/Punycode avant de les ajouter à une allow-list ou de les comparer, tout en conservant la forme Unicode pour l’affichage.<sup>[[6]](#references)</sup>
+### <span class="translation-source-anchor" id="2-punycode-normalisation-domains"></span>2. Normalisation Punycode (domaines)
+
+Les noms de domaine internationalisés (IDN) ont une forme Unicode et une forme compatible ASCII **Punycode** préfixée par `xn--`. Convertissez les noms d’hôte au format IDNA/Punycode avant de les ajouter à une liste d’autorisation ou de les comparer, tout en conservant la forme Unicode pour l’affichage.<sup>[[6]](#references)</sup>
+
 ```python
 import idna
 hostname = "ρаypal.com"   # Greek small rho + Cyrillic small a
 puny = idna.encode(hostname).decode()
 print(puny)  # xn--ypal-9nd08d.com
 ```
-### 3. Dictionnaires / algorithmes de Homoglyph
 
-Des outils tels que **dnstwist** (`--fuzzers homoglyph`) ou **urlcrazy** peuvent énumérer les permutations de domaines visuellement similaires et sont utiles pour le retrait / monitoring proactifs.<sup>[[4]](#references)[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="3-homoglyph-dictionaries--algorithms"></span>3. Dictionnaires d’homoglyphes / algorithmes
 
-## Prévention et mitigation
+Des outils tels que **dnstwist** (`--fuzzers homoglyph`) ou **urlcrazy** peuvent générer des variantes de domaines visuellement similaires et sont utiles pour les opérations proactives de retrait et de surveillance.<sup>[[4]](#references)[[5]](#references)</sup>
 
-* Appliquer des politiques DMARC/DKIM/SPF strictes – empêcher le spoofing depuis des domaines non autorisés.
-* Implémenter la logique de détection ci-dessus dans les **Secure Email Gateways** et les playbooks **SIEM/XSOAR**.
-* Signaler ou mettre en quarantaine les messages lorsque le domaine du nom affiché ≠ le domaine de l’expéditeur.
-* Sensibiliser les utilisateurs : copier-coller le texte suspect dans un inspecteur Unicode, survoler les liens et ne jamais faire confiance aux URL shorteners.
+## <span class="translation-source-anchor" id="prevention--mitigation"></span>Prévention et atténuation
 
-## Exemples concrets
+* Appliquez des politiques DMARC/DKIM/SPF strictes : empêchez l’usurpation depuis des domaines non autorisés.
+* Implémentez la logique de détection ci-dessus dans les **passerelles de messagerie sécurisée** et les playbooks **SIEM/XSOAR** .
+* Signalez ou mettez en quarantaine les messages dont le domaine du nom d’affichage ≠ celui de l’expéditeur.
+* Sensibilisez les utilisateurs : copiez-collez les textes suspects dans un inspecteur Unicode, survolez les liens et ne faites jamais confiance aux raccourcisseurs d’URL.
 
-* Nom affiché : `Сonfidеntiаl Ꭲiꮯkеt` (`С`, `е`, `а` cyrilliques ; `Ꭲ` cherokee ; `ꮯ` en petite capitale latine).
-* Chaîne de domaines : `bestseoservices.com` ➜ répertoire municipal `/templates` ➜ `kig.skyvaulyt.ru` ➜ fausse page de connexion Microsoft à l’adresse `mlcorsftpsswddprotcct.approaches.it.com`, protégée par un CAPTCHA OTP personnalisé.
+## <span class="translation-source-anchor" id="real-world-examples"></span>Exemples concrets
+
+* Nom d’affichage : `Сonfidеntiаl Ꭲiꮯkеt` (`С`, `е` et `а` cyrilliques ; `Ꭲ` cherokee ; `ꮯ`, petite capitale latine).
+* Chaîne de domaines : `bestseoservices.com` ➜ répertoire municipal `/templates` ➜ `kig.skyvaulyt.ru` ➜ fausse page de connexion Microsoft sur `mlcorsftpsswddprotcct.approaches.it.com`, protégée par un CAPTCHA OTP personnalisé.
 * Usurpation de Spotify : expéditeur `Sρօtifս` avec un lien dissimulé derrière `redirects.ca`.
 
-Ces échantillons proviennent d’une recherche de Unit 42 (juillet 2025) et illustrent comment l’abus de Homoglyph est combiné à la redirection d’URL et au contournement des CAPTCHA afin de contourner l’analyse automatisée.<sup>[[1]](#references)</sup>
+Ces exemples proviennent d’une étude de Unit 42 (juillet 2025) et illustrent comment l’exploitation d’homographes est associée à la redirection d’URL et au contournement des CAPTCHA pour déjouer l’analyse automatisée.<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Références
 
-- [1] [L’illusion des Homoglyph : tout n’est pas ce qu’il semble être](https://unit42.paloaltonetworks.com/homograph-attacks/)
-- [2] [Tableaux de codes des caractères Unicode](https://www.unicode.org/charts/)
+- [1] [L’illusion des homographes : les apparences sont parfois trompeuses](https://unit42.paloaltonetworks.com/homograph-attacks/)
+- [2] [Tableaux des codes de caractères Unicode](https://www.unicode.org/charts/)
 - [3] [Norme technique Unicode n° 39 : mécanismes de sécurité Unicode](https://unicode.org/reports/tr39/)
 - [4] [dnstwist – moteur de permutation de domaines](https://github.com/elceef/dnstwist)
-- [5] [URLCrazy – générateur de fautes de frappe et de variations de domaines](https://github.com/urbanadventurer/urlcrazy)
-- [6] [RFC 5890 : noms de domaine internationalisés pour les applications (IDNA) : définitions et structure documentaire](https://www.rfc-editor.org/rfc/rfc5890)
+- [5] [URLCrazy – générateur de fautes de frappe et de variantes de domaines](https://github.com/urbanadventurer/urlcrazy)
+- [6] [RFC 5890 : noms de domaine internationalisés pour les applications (IDNA) : définitions et cadre documentaire](https://www.rfc-editor.org/rfc/rfc5890)
 
 {{#include ../../banners/hacktricks-training.md}}

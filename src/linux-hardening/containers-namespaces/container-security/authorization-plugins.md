@@ -1,34 +1,34 @@
-# Plugins d’autorisation à l’exécution
+# <span class="translation-source-anchor" id="runtime-authorization-plugins"></span>Plugins d’autorisation à l’exécution
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Vue d’ensemble
+## <span class="translation-source-anchor" id="overview"></span>Présentation
 
-Les plugins d’autorisation à l’exécution constituent une couche de stratégie supplémentaire qui décide si un appelant peut effectuer une action donnée du daemon. Docker en est l’exemple classique. Par défaut, toute personne pouvant communiquer avec le daemon Docker dispose d’un contrôle étendu sur celui-ci. Les plugins d’autorisation tentent de restreindre ce modèle en examinant l’identité de l’utilisateur authentifié et l’opération API demandée, puis en autorisant ou en refusant la requête selon la stratégie définie.
+Les plugins d’autorisation à l’exécution constituent une couche de stratégie supplémentaire qui détermine si un appelant peut effectuer une action donnée sur le démon. Docker en est l’exemple classique. Par défaut, toute personne pouvant communiquer avec le démon Docker dispose effectivement d’un contrôle étendu sur celui-ci. Les plugins d’autorisation tentent de restreindre ce modèle en examinant l’utilisateur authentifié et l’opération d’API demandée, puis en autorisant ou en refusant la requête selon la stratégie.
 
-Ce sujet mérite sa propre page, car il modifie le modèle d’exploitation lorsqu’un attaquant a déjà accès à une API Docker ou à un utilisateur du groupe `docker`. Dans ce type d’environnement, la question n’est plus seulement « puis-je atteindre le daemon ? », mais aussi « le daemon est-il protégé par une couche d’autorisation et, si oui, cette couche peut-elle être contournée par des endpoints non gérés, une analyse JSON faible ou des permissions d’administration des plugins ? »
+Ce sujet mérite une page à part, car il modifie le modèle d’exploitation lorsqu’un attaquant a déjà accès à une API Docker ou à un utilisateur du groupe `docker`. Dans de tels environnements, la question n’est plus seulement « puis-je joindre le démon ? », mais aussi « le démon est-il protégé par une couche d’autorisation et, dans l’affirmative, cette couche peut-elle être contournée via des points de terminaison non gérés, une analyse JSON fragile ou des permissions de gestion des plugins ? »
 
-## Fonctionnement
+## <span class="translation-source-anchor" id="operation"></span>Fonctionnement
 
-Lorsqu’une requête atteint le daemon Docker, le sous-système d’autorisation peut transmettre le contexte de la requête à un ou plusieurs plugins installés. Le plugin voit l’identité de l’utilisateur authentifié, les détails de la requête, certains en-têtes et des parties du corps de la requête ou de la réponse lorsque le type de contenu le permet. Plusieurs plugins peuvent être chaînés, et l’accès n’est accordé que si tous les plugins autorisent la requête.
+Lorsqu’une requête atteint le démon Docker, le sous-système d’autorisation peut transmettre le contexte de la requête à un ou plusieurs plugins installés. Le plugin voit l’identité de l’utilisateur authentifié, les détails de la requête, certains en-têtes et des parties du corps de la requête ou de la réponse lorsque le type de contenu s’y prête. Plusieurs plugins peuvent être enchaînés, et l’accès n’est accordé que si tous autorisent la requête.
 
-Ce modèle semble robuste, mais sa sécurité dépend entièrement de la compréhension exhaustive de l’API par l’auteur de la stratégie. Un plugin qui bloque `docker run --privileged`, mais ignore `docker exec`, ne détecte pas des clés JSON alternatives telles que `Binds` au niveau supérieur ou autorise l’administration des plugins, peut donner un faux sentiment de restriction tout en laissant ouvertes des voies directes d’escalade de privilèges.
+Ce modèle semble robuste, mais sa sûreté dépend entièrement de la compréhension qu’a l’auteur de la stratégie de l’ensemble de l’API. Un plugin qui bloque `docker run --privileged` mais ignore `docker exec`, ne tient pas compte de clés JSON alternatives telles que `Binds` au niveau supérieur, ou autorise l’administration des plugins, peut donner une fausse impression de restriction tout en laissant ouvertes des voies directes d’élévation de privilèges.
 
-## Cibles courantes des plugins
+## <span class="translation-source-anchor" id="common-plugin-targets"></span>Cibles courantes des plugins
 
-Les points importants à examiner dans une stratégie sont :
+Les principaux éléments à examiner lors de l’audit de la stratégie sont :
 
-- les endpoints de création de conteneurs
+- les points de terminaison de création de conteneurs
 - les champs `HostConfig`, tels que `Binds`, `Mounts`, `Privileged`, `CapAdd`, `PidMode` et les options de partage d’espaces de noms
 - le comportement de `docker exec`
-- les endpoints de gestion des plugins
-- tout endpoint pouvant déclencher indirectement des actions du runtime en dehors du modèle de stratégie prévu
+- les points de terminaison de gestion des plugins
+- tout point de terminaison susceptible de déclencher indirectement des actions à l’exécution qui sortent du modèle de stratégie prévu
 
-Historiquement, des exemples comme le plugin `authz` de Twistlock et des plugins pédagogiques simples comme `authobot` ont facilité l’étude de ce modèle, car leurs fichiers de stratégie et leurs chemins de code montraient comment le mappage entre endpoints et actions était réellement implémenté. Pour les travaux d’évaluation, la leçon importante est que l’auteur de la stratégie doit comprendre toute la surface de l’API, et pas seulement les commandes CLI les plus visibles.
+Historiquement, des exemples comme le plugin `authz` de Twistlock et des plugins pédagogiques simples comme `authobot` ont facilité l’étude de ce modèle, car leurs fichiers de stratégie et leurs chemins de code montraient comment était réellement implémentée la correspondance entre les points de terminaison et les actions. Pour les travaux d’évaluation, la leçon essentielle est que l’auteur de la stratégie doit comprendre toute la surface de l’API, et pas seulement les commandes CLI les plus visibles.
 
-## Abus
+## <span class="translation-source-anchor" id="abuse"></span>Exploitation
 
-La première étape consiste à découvrir ce qui est réellement bloqué. Si le daemon refuse une action, l’erreur leak souvent le nom du plugin, ce qui aide à identifier le contrôle utilisé :
+Le premier objectif est de déterminer ce qui est réellement bloqué. Si le démon refuse une action, le message d’erreur révèle souvent le nom du plugin, ce qui aide à identifier le mécanisme de contrôle utilisé :
 
 ```bash
 docker ps
@@ -36,9 +36,9 @@ docker run --rm -it --privileged ubuntu:24.04 bash
 docker plugin ls
 ```
 
-Si vous avez besoin d’un profilage plus large des endpoints, des outils tels que `docker_auth_profiler` sont utiles, car ils automatisent la tâche autrement répétitive consistant à vérifier quelles routes d’API et quelles structures JSON sont réellement autorisées par le plugin.
+Si vous avez besoin d’un profilage plus approfondi des points de terminaison, des outils comme `docker_auth_profiler` sont utiles, car ils automatisent la tâche autrement répétitive consistant à vérifier quelles routes d’API et quelles structures JSON sont réellement autorisées par le plug-in.
 
-Si l’environnement utilise un plugin personnalisé et que vous pouvez interagir avec l’API, énumérez les champs d’objet réellement filtrés :
+Si l’environnement utilise un plug-in personnalisé et que vous pouvez interagir avec l’API, énumérez les champs d’objet réellement filtrés :
 
 ```bash
 docker version
@@ -47,11 +47,11 @@ curl --unix-socket /var/run/docker.sock http:/version
 curl --unix-socket /var/run/docker.sock http:/v1.41/containers/json
 ```
 
-Ces vérifications sont importantes, car de nombreux échecs d’autorisation concernent des champs spécifiques plutôt que des concepts. Un plugin peut rejeter un motif CLI sans bloquer complètement la structure API équivalente.
+Ces vérifications sont importantes, car de nombreux échecs d’autorisation concernent des champs précis plutôt qu’un concept dans son ensemble. Un plug-in peut rejeter un motif de CLI sans bloquer complètement la structure d’API équivalente.
 
-### Exemple complet : `docker exec` ajoute des privilèges après la création du conteneur
+### <span class="translation-source-anchor" id="full-example-docker-exec-adds-privilege-after-container-creation"></span>Exemple complet : `docker exec` ajoute des privilèges après la création du conteneur
 
-Une policy qui bloque la création de conteneurs privilégiés, mais autorise la création de conteneurs sans confinement ainsi que `docker exec`, peut tout de même être contournée :
+Une politique qui bloque la création de conteneurs privilégiés, mais autorise la création de conteneurs sans confinement ainsi que `docker exec`, peut tout de même être contournée :
 
 ```bash
 docker run -d --security-opt seccomp=unconfined --security-opt apparmor=unconfined ubuntu:24.04 sleep infinity
@@ -59,15 +59,15 @@ docker ps
 docker exec -it --privileged <container_id> bash
 ```
 
-Si le daemon accepte la deuxième étape, l’utilisateur a récupéré un processus interactif privilégié dans un container que l’auteur de la policy croyait restreint.
+Si le démon accepte la deuxième étape, l’utilisateur a rétabli un processus interactif privilégié à l’intérieur d’un conteneur que l’auteur de la politique pensait confiné.
 
-Une règle `sudo` restreinte peut exposer la même voie, même si l’appelant ne peut pas accéder directement au socket Docker. Par exemple, une autorisation root sur `/usr/bin/docker exec *` peut permettre à l’appelant de fournir les options Docker `--privileged` et `--user root`. Un container en cours d’exécution reste nécessaire ; sur certains hôtes Linux, son ID est visible dans la ligne de commande d’un processus `containerd-shim` lorsque `docker ps` est refusé. Considérez cette règle comme une piste à examiner : confirmez la policy `sudo` effective, les contrôles d’autorisation du daemon, les user namespaces, et vérifiez si le processus obtenu peut accéder à un périphérique de l’hôte ou à un montage hôte inscriptible. Docker décrit les options `exec` dans sa [référence CLI](https://docs.docker.com/reference/cli/docker/container/exec/).
+Une règle `sudo` restreinte peut ouvrir la même voie, même si l’appelant ne peut pas accéder directement au socket Docker. Par exemple, une autorisation portant sur `/usr/bin/docker exec *` et exécutée en tant que root peut permettre à l’appelant de fournir les options Docker `--privileged` et `--user root`. Un conteneur en cours d’exécution reste nécessaire ; sur certains hôtes Linux, son ID est visible dans la ligne de commande d’un processus `containerd-shim` lorsque `docker ps` est interdit. Considérez la règle comme une piste à examiner : vérifiez la politique sudo effective, les contrôles d’autorisation du démon, les espaces de noms utilisateur, ainsi que la capacité du processus obtenu à accéder à un périphérique hôte ou à un montage hôte accessible en écriture. Docker documente les options exec dans sa [référence CLI](https://docs.docker.com/reference/cli/docker/container/exec/).
 
-Un wrapper exécuté par root qui accepte un fichier Compose choisi par l’appelant doit valider l’intégralité du [modèle de service Compose](https://docs.docker.com/reference/compose-file/services/), et pas seulement rejeter `privileged: true` et exiger `:ro` sur les bind mounts. Examinez `cap_add`, `security_opt`, les périphériques, les namespaces, les entrées de build et toutes les syntaxes de volume prises en charge. Un bind mount en lecture seule peut tout de même devenir inscriptible depuis l’intérieur d’un container doté de capacités adaptées et d’un confinement de sécurité assoupli, selon la policy du daemon et du kernel. Les listes d’autorisation des chemins hôtes basées uniquement sur des préfixes, ainsi que les vérifications de symlink portant uniquement sur le composant final du chemin, doivent également être examinées. Une règle `sudo` et un appel littéral à `docker-compose up` identifient une piste à examiner ; l’exploitabilité dépend de la validation effective du wrapper et des restrictions du daemon à l’exécution.
+Un wrapper exécuté en tant que root qui accepte un fichier Compose choisi par l’appelant doit valider l’intégralité du [modèle de service Compose](https://docs.docker.com/reference/compose-file/services/), et pas seulement rejeter `privileged: true` et exiger `:ro` pour les montages bind. Vérifiez `cap_add`, `security_opt`, les périphériques, les espaces de noms, les entrées de build et toutes les syntaxes de volume prises en charge. Un montage bind en lecture seule peut malgré tout devenir accessible en écriture depuis un conteneur doté de capacités adéquates et d’un confinement de sécurité assoupli, selon la politique du démon et du noyau. Les listes d’autorisation des chemins hôtes fondées uniquement sur un préfixe et les vérifications des liens symboliques sur le dernier composant du chemin doivent également être examinées. Une règle sudo et un appel littéral à `docker-compose up` permettent d’identifier une piste ; l’exploitabilité dépend de la validation effective du wrapper et des restrictions d’exécution du démon.
 
-### Exemple complet : bind mount via l’API brute
+### <span class="translation-source-anchor" id="full-example-bind-mount-through-raw-api"></span>Exemple complet : montage bind via l’API brute
 
-Certaines policies défaillantes n’inspectent qu’une seule forme JSON. Si le bind mount du système de fichiers racine n’est pas bloqué de façon cohérente, l’hôte peut tout de même être monté :
+Certaines politiques défectueuses n’inspectent qu’une seule forme JSON. Si le montage bind du système de fichiers racine n’est pas bloqué de façon cohérente, l’hôte peut tout de même être monté :
 
 ```bash
 docker version
@@ -88,11 +88,11 @@ curl --unix-socket /var/run/docker.sock \
   http:/v1.41/containers/create
 ```
 
-L’impact est un échappement complet du système de fichiers de l’hôte. Le détail intéressant est que le bypass provient d’une couverture incomplète de la policy plutôt que d’un bug du kernel.
+L’impact est une évasion complète du système de fichiers hôte. Le point intéressant est que le contournement est dû à une couverture incomplète de la politique, et non à un bogue du noyau.
 
-### Exemple complet : attribut de capacité non vérifié
+### <span class="translation-source-anchor" id="full-example-unchecked-capability-attribute"></span>Exemple complet : attribut de capacité non vérifié
 
-Si la policy oublie de filtrer un attribut lié aux capabilities, l’attaquant peut créer un container qui récupère une capability dangereuse :
+Si la politique oublie de filtrer un attribut lié aux capacités, l’attaquant peut créer un conteneur qui récupère une capacité dangereuse :
 
 ```bash
 curl --unix-socket /var/run/docker.sock \
@@ -104,11 +104,11 @@ docker exec -it <container_id> bash
 capsh --print
 ```
 
-Une fois que `CAP_SYS_ADMIN` ou une capability tout aussi puissante est disponible, de nombreuses techniques d’évasion décrites dans [capabilities.md](protections/capabilities.md) et [privileged-containers.md](privileged-containers.md) deviennent accessibles.
+Dès que `CAP_SYS_ADMIN` ou une capacité d’une puissance similaire est présente, de nombreuses techniques de sortie de conteneur décrites dans [capabilities.md](protections/capabilities.md) et [privileged-containers.md](privileged-containers.md) deviennent possibles.
 
-### Exemple complet : désactiver le plugin
+### <span class="translation-source-anchor" id="full-example-disabling-the-plugin"></span>Exemple complet : désactivation du plug-in
 
-Si les opérations de gestion des plugins sont autorisées, le contournement le plus simple consiste peut-être à désactiver complètement le contrôle :
+Si les opérations de gestion des extensions sont autorisées, le contournement le plus simple consiste peut-être à désactiver complètement le contrôle :
 
 ```bash
 docker plugin ls
@@ -117,11 +117,11 @@ docker run --rm -it --privileged -v /:/host ubuntu:24.04 chroot /host /bin/bash
 docker plugin enable <plugin_name>
 ```
 
-Il s’agit d’une défaillance de stratégie au niveau du plan de contrôle. La couche d’autorisation existe, mais l’utilisateur qu’elle était censée restreindre conserve l’autorisation de la désactiver.
+Il s’agit d’une défaillance de la politique au niveau du plan de contrôle. La couche d’autorisation existe, mais l’utilisateur qu’elle était censée restreindre conserve le droit de la désactiver.
 
-## Vérifications
+## <span class="translation-source-anchor" id="checks"></span>Vérifications
 
-Ces commandes visent à déterminer si une couche de stratégie existe et si elle semble complète ou superficielle.
+Ces commandes visent à déterminer s’il existe une couche de politique et si elle semble complète ou superficielle.
 
 ```bash
 docker plugin ls
@@ -130,19 +130,19 @@ docker run --rm -it --privileged ubuntu:24.04 bash
 curl --unix-socket /var/run/docker.sock http:/v1.41/plugins 2>/dev/null
 ```
 
-Ce qui est intéressant ici :
+Voici les éléments intéressants :
 
-- Les messages de refus qui mentionnent le nom d’un plugin confirment la présence d’une couche d’autorisation et révèlent souvent l’implémentation exacte.
-- Une liste de plugins visible par l’attaquant peut suffire à découvrir s’il est possible de désactiver ou de reconfigurer des éléments.
-- Une policy qui bloque uniquement les actions CLI évidentes, mais pas les requêtes API brutes, doit être considérée comme contournable jusqu’à preuve du contraire.
+- Les messages de refus qui mentionnent le nom d’une extension confirment l’existence d’une couche d’autorisation et révèlent souvent l’implémentation exacte.
+- Une liste d’extensions visible par l’attaquant peut suffire à déterminer s’il est possible de les désactiver ou de les reconfigurer.
+- Toute politique qui bloque uniquement les actions CLI évidentes, mais pas les requêtes API directes, doit être considérée comme contournable tant que le contraire n’a pas été démontré.
 
-## Valeurs par défaut des runtimes
+## <span class="translation-source-anchor" id="runtime-defaults"></span>Valeurs par défaut des runtimes
 
-| Runtime / plateforme | État par défaut | Comportement par défaut | Affaiblissements manuels courants |
+| Runtime / plateforme | État par défaut | Comportement par défaut | Affaiblissement manuel courant |
 | --- | --- | --- | --- |
-| Docker Engine | Désactivé par défaut | L’accès au daemon est pratiquement tout ou rien, sauf si un plugin d’autorisation est configuré | policy de plugin incomplète, listes de blocage au lieu de listes d’autorisation, autorisation de gérer les plugins, angles morts au niveau des champs |
-| Podman | Pas d’équivalent direct courant | Podman s’appuie généralement davantage sur les permissions Unix, l’exécution rootless et les décisions d’exposition de l’API que sur les plugins d’autorisation de type Docker | exposition large d’une API Podman rootful, permissions faibles sur le socket |
-| containerd / CRI-O | Modèle de contrôle différent | Ces runtimes s’appuient généralement sur les permissions du socket, les limites de confiance des nœuds et les contrôles de l’orchestrateur de niveau supérieur plutôt que sur les plugins d’autorisation Docker | montage du socket dans des workloads, hypothèses de confiance locale au nœud trop faibles |
-| Kubernetes | Utilise l’authentification et l’autorisation au niveau de l’API server et du kubelet, et non les plugins d’autorisation Docker | Le RBAC du cluster et les contrôles d’admission constituent la principale couche de policy | RBAC trop permissif, policy d’admission faible, exposition directe du kubelet ou des API du runtime |
+| Moteur Docker | Désactivé par défaut | L’accès au démon est, en pratique, tout ou rien, sauf si un plug-in d’autorisation est configuré | Politique de plug-in incomplète, listes de blocage au lieu de listes d’autorisation, gestion des plug-ins autorisée, lacunes au niveau des champs |
+| Podman | Pas d’équivalent direct courant | Podman s’appuie généralement davantage sur les permissions Unix, l’exécution sans privilèges et les choix d’exposition de l’API que sur les plug-ins d’autorisation de Docker | Exposition large d’une API Podman exécutée avec les privilèges root, permissions faibles du socket |
+| containerd / CRI-O | Modèle de contrôle différent | Ces moteurs s’appuient généralement sur les permissions des sockets, les limites de confiance des nœuds et les contrôles de l’orchestrateur de niveau supérieur, plutôt que sur les plug-ins d’autorisation de Docker | montage du socket dans les charges de travail, hypothèses de confiance locales au nœud insuffisantes |
+| Kubernetes | Utilise l’authentification et l’autorisation au niveau du serveur d’API et du kubelet, et non les plugins d’autorisation de Docker | Le RBAC du cluster et les contrôles d’admission constituent la principale couche de stratégie | RBAC trop permissif, stratégie d’admission insuffisante, exposition directe des API du kubelet ou du moteur d’exécution |
 
 {{#include ../../../banners/hacktricks-training.md}}
