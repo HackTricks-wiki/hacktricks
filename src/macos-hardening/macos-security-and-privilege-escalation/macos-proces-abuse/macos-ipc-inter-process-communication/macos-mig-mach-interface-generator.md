@@ -1,31 +1,31 @@
-# macOS MIG - Mach Interface Generator
+# <span class="translation-source-anchor" id="macos-mig---mach-interface-generator"></span>macOS MIG - Mach इंटरफ़ेस जनरेटर
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## मूल जानकारी
+## <span class="translation-source-anchor" id="basic-information"></span>मूल जानकारी
 
-MIG को **Mach IPC** कोड बनाने की प्रक्रिया **सरल बनाने** के लिए बनाया गया था। यह मूल रूप से सर्वर और क्लाइंट को किसी दी गई परिभाषा के साथ संवाद करने के लिए आवश्यक **कोड जनरेट करता है**। भले ही जनरेट किया गया कोड अव्यवस्थित हो, डेवलपर को बस इसे इंपोर्ट करना होगा और उसका कोड पहले से कहीं अधिक सरल होगा।<sup>[[1]](#references)</sup>
+MIG को **Mach IPC कोड बनाने की प्रक्रिया सरल बनाने** के लिए बनाया गया था। यह मूलतः सर्वर और क्लाइंट के लिए दी गई परिभाषा के अनुसार संवाद करने हेतु **आवश्यक कोड तैयार** करता है। भले ही तैयार किया गया कोड भद्दा हो, डेवलपर को बस उसे इम्पोर्ट करना होगा और उसका कोड पहले से कहीं अधिक सरल होगा।<sup>[[1]](#references)</sup>
 
-परिभाषा को Interface Definition Language (IDL) में `.defs` एक्सटेंशन का उपयोग करके निर्दिष्ट किया जाता है।
+परिभाषा, `.defs` एक्सटेंशन का उपयोग करके इंटरफ़ेस डेफ़िनिशन लैंग्वेज (IDL) में निर्दिष्ट की जाती है।
 
-इन परिभाषाओं के 5 सेक्शन होते हैं:
+इन परिभाषाओं के 5 अनुभाग होते हैं:
 
-- **Subsystem declaration**: `subsystem` कीवर्ड का उपयोग **नाम** और **id** बताने के लिए किया जाता है। इसे **`KernelServer`** के रूप में भी चिह्नित किया जा सकता है, यदि सर्वर को kernel में चलना चाहिए।<sup>[[4]](#references)</sup>
-- **Inclusions and imports**: MIG, C-preprocessor का उपयोग करता है, इसलिए यह imports का उपयोग कर सकता है। इसके अलावा, user या server के लिए जनरेट किए गए कोड में `uimport` और `simport` का उपयोग करना संभव है।
-- **Type declarations**: डेटा टाइप परिभाषित करना संभव है, हालांकि आमतौर पर यह `mach_types.defs` और `std_types.defs` इंपोर्ट करेगा। कस्टम टाइप के लिए कुछ syntax का उपयोग किया जा सकता है:
-  - \[i`n/out]tran`: ऐसा फ़ंक्शन जिसे आने वाले या बाहर जाने वाले message से translate करना होता है
-  - `c[user/server]type`: किसी अन्य C type से mapping।
-  - `destructor`: टाइप रिलीज़ होने पर इस फ़ंक्शन को कॉल करें।
-- **Operations**: ये RPC methods की परिभाषाएँ हैं। इनके 5 अलग-अलग प्रकार हैं:
-  - `routine`: reply की अपेक्षा करता है
-  - `simpleroutine`: reply की अपेक्षा नहीं करता
-  - `procedure`: reply की अपेक्षा करता है
-  - `simpleprocedure`: reply की अपेक्षा नहीं करता
-  - `function`: reply की अपेक्षा करता है
+- **सबसिस्टम घोषणा**: सबसिस्टम कीवर्ड का उपयोग **नाम** और **ID** बताने के लिए किया जाता है। यदि सर्वर को कर्नेल में चलना हो, तो इसे **`KernelServer`** के रूप में चिह्नित करना भी संभव है।<sup>[[4]](#references)</sup>
+- **समावेशन और इम्पोर्ट**: MIG, C प्रीप्रोसेसर का उपयोग करता है, इसलिए इसमें इम्पोर्ट का उपयोग किया जा सकता है। इसके अलावा, उपयोगकर्ता या सर्वर के लिए तैयार किए गए कोड में `uimport` और `simport` का उपयोग भी किया जा सकता है।
+- **टाइप घोषणाएँ**: डेटा प्रकार परिभाषित करना संभव है, हालाँकि आमतौर पर यह `mach_types.defs` और `std_types.defs` इम्पोर्ट करेगा। कस्टम प्रकारों के लिए कुछ सिंटैक्स का उपयोग किया जा सकता है:
+  - \[`n/out]tran`: ऐसा फ़ंक्शन जिसे आने वाले संदेश से या बाहर जाने वाले संदेश में अनुवादित करना हो
+  - `c[user/server]type`: किसी अन्य C प्रकार से मैप करना।
+  - `destructor`: प्रकार रिलीज़ होने पर इस फ़ंक्शन को कॉल करें।
+- **ऑपरेशन**: ये RPC विधियों की परिभाषाएँ हैं। इनके 5 अलग-अलग प्रकार हैं:
+  - `routine`: उत्तर की अपेक्षा करता है
+  - `simpleroutine`: उत्तर की अपेक्षा नहीं करता
+  - `procedure`: उत्तर की अपेक्षा करता है
+  - `simpleprocedure`: उत्तर की अपेक्षा नहीं करता
+  - `function`: उत्तर की अपेक्षा करता है
 
-### उदाहरण
+### <span class="translation-source-anchor" id="example"></span>उदाहरण
 
-एक definition file बनाएँ, इस मामले में एक बहुत ही सरल फ़ंक्शन के साथ:
+एक परिभाषा फ़ाइल बनाएँ; इस उदाहरण में, इसमें एक बहुत ही सरल फ़ंक्शन है:
 
 ```cpp:myipc.defs
 subsystem myipc 500; // Arbitrary name and id
@@ -42,9 +42,9 @@ simpleroutine Subtract(
     n2          :  uint32_t);
 ```
 
-ध्यान दें कि पहला **argument bind करने वाला port है** और MIG **reply port को अपने आप संभालेगा** (जब तक client code में `mig_get_reply_port()` को call न किया जाए)। इसके अलावा, **operations की ID** दिए गए subsystem ID से शुरू होकर **क्रमिक** होंगी (इसलिए यदि कोई operation deprecated है, तो उसे हटा दिया जाता है और उसकी ID का उपयोग जारी रखने के लिए `skip` का इस्तेमाल किया जाता है)।
+ध्यान दें कि पहला **आर्ग्युमेंट बाइंड करने वाला पोर्ट है** , और MIG **उत्तर पोर्ट को अपने-आप संभालता है** (जब तक क्लाइंट कोड में `mig_get_reply_port()` को कॉल न किया जाए)। इसके अलावा, **ऑपरेशनों की ID** बताए गए सबसिस्टम ID से शुरू होकर **क्रमिक** होंगी (इसलिए यदि किसी ऑपरेशन को अप्रचलित कर दिया जाए, तो उसे हटा दिया जाता है और उसकी ID का उपयोग जारी रखने के लिए `skip` का इस्तेमाल किया जाता है)।
 
-अब MIG का उपयोग करके server और client code generate करें, जो एक-दूसरे से communicate करके Subtract function को call कर सकें:
+अब MIG का उपयोग करके सर्वर और क्लाइंट कोड जनरेट करें, ताकि वे Subtract फ़ंक्शन को कॉल करने के लिए आपस में संचार कर सकें:
 
 ```bash
 mig -header myipcUser.h -sheader myipcServer.h myipc.defs
@@ -53,10 +53,10 @@ mig -header myipcUser.h -sheader myipcServer.h myipc.defs
 वर्तमान डायरेक्टरी में कई नई फ़ाइलें बनाई जाएँगी।
 
 > [!TIP]
-> आप अपने सिस्टम में एक अधिक जटिल उदाहरण इस कमांड से ढूँढ सकते हैं: `mdfind mach_port.defs`\
-> और फ़ाइल वाले उसी फ़ोल्डर से इसे इस कमांड से compile कर सकते हैं: `mig -DLIBSYSCALL_INTERFACE mach_ports.defs`<sup>[[2]](#references)</sup>
+> आपके सिस्टम में एक अधिक जटिल उदाहरण यहाँ मिलेगा: `mdfind mach_port.defs`\
+> और आप इसे उसी फ़ोल्डर से कंपाइल कर सकते हैं जिसमें फ़ाइल है: `mig -DLIBSYSCALL_INTERFACE mach_ports.defs`<sup>[[2]](#references)</sup>
 
-फ़ाइलों **`myipcServer.c`** और **`myipcServer.h`** में आपको struct **`SERVERPREFmyipc_subsystem`** की declaration और definition मिलेंगी, जो मूल रूप से received message ID के आधार पर call किए जाने वाले function को परिभाषित करता है (हमने शुरुआती संख्या 500 बताई थी):
+फ़ाइलों **`myipcServer.c`** और **`myipcServer.h`** में आपको स्ट्रक्चर **`SERVERPREFmyipc_subsystem`** की घोषणा और परिभाषा मिलेगी, जो मूल रूप से प्राप्त संदेश ID के आधार पर कॉल किए जाने वाले फ़ंक्शन को निर्धारित करता है (हमने शुरुआती संख्या 500 बताई थी):
 
 {{#tabs}}
 {{#tab name="myipcServer.c"}}
@@ -97,7 +97,7 @@ extern const struct SERVERPREFmyipc_subsystem {
 {{#endtab}}
 {{#endtabs}}
 
-पिछले struct के आधार पर, **`myipc_server_routine`** को **message ID** मिलेगा और यह call करने के लिए सही function लौटाएगा:
+पिछले स्ट्रक्चर के आधार पर, फ़ंक्शन **`myipc_server_routine`** को **संदेश ID** मिलेगा और यह कॉल करने के लिए उचित फ़ंक्शन लौटाएगा:
 
 ```c
 mig_external mig_routine_t myipc_server_routine
@@ -114,11 +114,11 @@ mig_external mig_routine_t myipc_server_routine
 }
 ```
 
-इस उदाहरण में हमने definitions में केवल 1 function परिभाषित किया है, लेकिन अगर हमने और functions परिभाषित किए होते, तो वे **`SERVERPREFmyipc_subsystem`** की array के अंदर होते और पहले को ID **500**, दूसरे को ID **501** असाइन की जाती...
+इस उदाहरण में हमने परिभाषाओं में केवल 1 फ़ंक्शन निर्धारित किया है, लेकिन यदि हमने अधिक फ़ंक्शन निर्धारित किए होते, तो वे **`SERVERPREFmyipc_subsystem`** ऐरे में होते और पहले फ़ंक्शन को ID **500**, दूसरे को ID **501**... दिया जाता
 
-अगर function से **reply** भेजने की अपेक्षा होती, तो function `mig_internal kern_return_t __MIG_check__Reply__<name>` भी मौजूद होता।
+यदि फ़ंक्शन से **उत्तर** भेजने की अपेक्षा होती, तो फ़ंक्शन `mig_internal kern_return_t __MIG_check__Reply__<name>` भी मौजूद होता।
 
-दरअसल, **`myipcServer.h`** के struct **`subsystem_to_name_map_myipc`** में इस संबंध की पहचान करना संभव है (अन्य files में **`subsystem*to_name_map*\***`):
+दरअसल, इस संबंध को **`myipcServer.h`** के स्ट्रक्चर **`subsystem_to_name_map_myipc`** (**`subsystem*to_name_map*\***`** अन्य फ़ाइलों में) में पहचाना जा सकता है:
 
 ```c
 #ifndef subsystem_to_name_map_myipc
@@ -127,7 +127,7 @@ mig_external mig_routine_t myipc_server_routine
 #endif
 ```
 
-अंत में, server को काम करने के लिए एक और महत्वपूर्ण function **`myipc_server`** होगा, जो प्राप्त id से संबंधित **function को call** करेगा:<sup>[[3]](#references)</sup>
+अंत में, सर्वर को चलाने के लिए एक और महत्वपूर्ण फ़ंक्शन **`myipc_server`** है, जो वास्तव में प्राप्त ID से संबंधित **फ़ंक्शन को कॉल** करेगा:<sup>[[3]](#references)</sup>
 
 <pre class="language-c"><code class="lang-c">mig_external boolean_t myipc_server
 	(mach_msg_header_t *InHeadP, mach_msg_header_t *OutHeadP)
@@ -161,9 +161,9 @@ mig_external mig_routine_t myipc_server_routine
 }
 </code></pre>
 
-ID के अनुसार call किए जाने वाले function तक पहुँचने वाली पहले से हाइलाइट की गई पंक्तियाँ देखें।
+ID के आधार पर कॉल किए जाने वाले फ़ंक्शन तक पहुँचने वाली पहले हाइलाइट की गई पंक्तियाँ देखें।
 
-नीचे एक साधारण **server** और **client** बनाने का code दिया गया है, जहाँ client server से Subtract functions को call कर सकता है:
+नीचे एक सरल **सर्वर** और **क्लाइंट** बनाने का कोड दिया गया है, जहाँ क्लाइंट सर्वर से Subtract फ़ंक्शन कॉल कर सकता है:
 
 {{#tabs}}
 {{#tab name="myipc_server.c"}}
@@ -231,37 +231,37 @@ int main() {
 {{#endtab}}
 {{#endtabs}}
 
-### The NDR_record
+### <span class="translation-source-anchor" id="the-ndr_record"></span>NDR_record
 
-NDR_record को `libsystem_kernel.dylib` export करता है। यह एक struct है जो MIG को **डेटा को इस तरह बदलने देता है कि वह इस्तेमाल हो रहे सिस्टम से स्वतंत्र रहे**। ऐसा इसलिए है क्योंकि MIG को अलग-अलग सिस्टम के बीच इस्तेमाल करने के लिए बनाया गया था, न कि केवल एक ही मशीन पर।
+NDR_record को `libsystem_kernel.dylib` एक्सपोर्ट करता है। यह एक स्ट्रक्चर है, जो MIG को **डेटा को इस तरह रूपांतरित करने देता है कि वह उस सिस्टम से स्वतंत्र रहे** जिस पर उसका उपयोग किया जा रहा है। MIG की परिकल्पना अलग-अलग सिस्टमों के बीच उपयोग के लिए की गई थी (केवल एक ही मशीन पर नहीं)।
 
-यह दिलचस्प है, क्योंकि अगर `_NDR_record` किसी binary में dependency के रूप में मिले (`jtool2 -S <binary> | grep NDR` या `nm`), तो इसका मतलब है कि वह binary MIG client या Server है।
+यह दिलचस्प है, क्योंकि यदि किसी बाइनरी में `_NDR_record` एक डिपेंडेंसी के रूप में मिलता है (`jtool2 -S <binary> | grep NDR` या `nm`), तो इसका मतलब है कि वह बाइनरी MIG क्लाइंट या सर्वर है।
 
-इसके अलावा, **MIG servers** में dispatch table `__DATA.__const` (या macOS kernel में `__CONST.__constdata` और दूसरे \*OS kernels में `__DATA_CONST.__const`) में होती है। इसे **`jtool2`** से dump किया जा सकता है।
+इसके अलावा, **MIG सर्वरों** की डिस्पैच टेबल `__DATA.__const` में होती है (या macOS कर्नेल में `__CONST.__constdata` और अन्य \*OS कर्नेल में `__DATA_CONST.__const` में)। इसे **`jtool2`** से डंप किया जा सकता है।
 
-और **MIG clients**, servers को `__mach_msg` के ज़रिए भेजने के लिए `__NDR_record` का इस्तेमाल करेंगे।
+और **MIG क्लाइंट** , सर्वरों को `__mach_msg` के साथ संदेश भेजने के लिए `__NDR_record` का उपयोग करेंगे।
 
-## बाइनरी विश्लेषण
+## <span class="translation-source-anchor" id="binary-analysis"></span>बाइनरी विश्लेषण
 
 ### jtool
 
-चूँकि अब कई binaries mach ports को expose करने के लिए MIG का इस्तेमाल करते हैं, इसलिए यह जानना दिलचस्प है कि **MIG का इस्तेमाल हुआ है या नहीं, इसकी पहचान कैसे करें** और हर message ID के साथ **MIG कौन-से functions execute करता है**।
+चूँकि अब कई बाइनरी mach ports एक्सपोज़ करने के लिए MIG का उपयोग करती हैं, इसलिए यह जानना उपयोगी है कि **MIG का उपयोग हुआ है, इसकी पहचान कैसे करें** और प्रत्येक संदेश ID पर **MIG कौन-से फ़ंक्शन चलाता है**।
 
-[**jtool2 / disarm**](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#disarm-old-jtool2) Mach-O binary से MIG की जानकारी parse कर सकता है, जिसमें message ID और execute किए जाने वाले function की पहचान शामिल है:
+[**jtool2 / disarm**](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#disarm-old-jtool2) Mach-O बाइनरी से MIG की जानकारी पार्स कर सकता है, जो संदेश ID बताती है और निष्पादित किए जाने वाले फ़ंक्शन की पहचान करती है:
 
 ```bash
 jtool2 -d __DATA.__const myipc_server | grep MIG
 ```
 
-इसके अलावा, MIG functions उस वास्तविक function के चारों ओर wrappers होते हैं जिसे call किया जाता है। इसलिए, disassembly प्राप्त करके और `BL` को खोजकर, आप call किए जा रहे वास्तविक function का पता लगा सकते हैं:
+इसके अलावा, MIG फ़ंक्शन उस वास्तविक फ़ंक्शन के चारों ओर रैपर होते हैं जिसे कॉल किया जाता है। इसलिए, डिसअसेंबली प्राप्त करके और `BL` खोजकर, आप कॉल किए जा रहे वास्तविक फ़ंक्शन को ढूँढ़ सकते हैं:
 
 ```bash
 jtool2 -d __DATA.__const myipc_server | grep BL
 ```
 
-### असेंबली
+### <span class="translation-source-anchor" id="assembly"></span>असेंबली
 
-पहले बताया गया था कि **प्राप्त message ID के अनुसार सही function को call करने** वाला function `myipc_server` था। हालाँकि, आमतौर पर आपके पास binary के symbols (यानी function के नाम) नहीं होंगे, इसलिए यह देखना उपयोगी है कि decompile करने पर यह कैसा दिखता है। यह हमेशा इससे काफ़ी मिलता-जुलता होगा (इस function का code, expose किए गए functions से स्वतंत्र होता है):
+पहले बताया गया था कि प्राप्त संदेश ID के अनुसार **सही फ़ंक्शन को कॉल करने** वाला फ़ंक्शन `myipc_server` था। हालाँकि, आम तौर पर आपके पास बाइनरी के सिंबल (फ़ंक्शन के नाम) नहीं होंगे, इसलिए यह देखना उपयोगी है कि डीकंपाइल करने पर यह **कैसा दिखता है** , क्योंकि यह हमेशा काफ़ी मिलता-जुलता होगा (इस फ़ंक्शन का कोड एक्सपोज़ किए गए फ़ंक्शनों से स्वतंत्र होता है):
 
 {{#tabs}}
 {{#tab name="myipc_server decompiled 1"}}
@@ -309,7 +309,7 @@ jtool2 -d __DATA.__const myipc_server | grep BL
 {{#endtab}}
 
 {{#tab name="myipc_server decompiled 2"}}
-यह वही function है, जिसे Hopper के एक अलग free version में decompile किया गया है:
+यह Hopper के एक अलग मुफ़्त संस्करण में डीकंपाइल किया गया वही फ़ंक्शन है:
 
 <pre class="language-c"><code class="lang-c">int _myipc_server(int arg0, int arg1) {
     r31 = r31 - 0x40;
@@ -385,26 +385,26 @@ jtool2 -d __DATA.__const myipc_server | grep BL
 {{#endtab}}
 {{#endtabs}}
 
-दरअसल, अगर आप function **`0x100004000`** पर जाएँ, तो आपको **`routine_descriptor`** structs की array मिलेगी। struct का पहला element वह **address** है जहाँ **function** लागू किया गया है। struct का आकार **0x28 bytes** है, इसलिए byte 0 से शुरू करके हर 0x28 bytes पर 8 bytes लेने से आपको call किए जाने वाले **function का address** मिल जाएगा:
+दरअसल, अगर आप फ़ंक्शन **`0x100004000`** पर जाएँ, तो आपको **`routine_descriptor`** स्ट्रक्चर की ऐरे मिलेगी। स्ट्रक्चर का पहला एलिमेंट वह **पता** है जहाँ **फ़ंक्शन** लागू किया गया है, और **स्ट्रक्चर 0x28 बाइट लेता है**, इसलिए हर 0x28 बाइट पर (बाइट 0 से शुरू करके) आप 8 बाइट ले सकते हैं; इससे आपको **फ़ंक्शन का पता** मिलेगा जिसे कॉल किया जाएगा:
 
 <figure><img src="../../../../images/image (35).png" alt=""><figcaption></figcaption></figure>
 
 <figure><img src="../../../../images/image (36).png" alt=""><figcaption></figcaption></figure>
 
-यह data [**इस Hopper script का इस्तेमाल करके**](https://github.com/knightsc/hopper/blob/master/scripts/MIG%20Detect.py) निकाला जा सकता है।
+यह डेटा [**इस Hopper स्क्रिप्ट का उपयोग करके**](https://github.com/knightsc/hopper/blob/master/scripts/MIG%20Detect.py) निकाला जा सकता है।
 
-Stateful MIG message sequences को seed और fuzz करने के workflow के लिए, [Stateful Mach IPC fuzzing](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#stateful-mach-ipc-fuzzing) देखें।
+स्टेटफुल MIG मैसेज सीक्वेंस को सीड और फ़ज़ करने वाले वर्कफ़्लो के लिए, [Stateful Mach IPC fuzzing](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#stateful-mach-ipc-fuzzing) देखें।
 
-### डीबग
+### <span class="translation-source-anchor" id="debug"></span>डीबग
 
-MIG से generate किया गया code, entry और exit पर होने वाले operations के logs बनाने के लिए `kernel_debug` को भी call करता है। इन्हें **`trace`** या **`kdv`** से देखा जा सकता है: `kdv all | grep MIG`
+MIG द्वारा जनरेट किया गया कोड एंट्री और एग्ज़िट पर ऑपरेशनों के बारे में लॉग बनाने के लिए `kernel_debug` को भी कॉल करता है। इन्हें **`trace`** या **`kdv`** का उपयोग करके देखा जा सकता है: `kdv all | grep MIG`
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [bootstrap_cmds — `migcom.tproj` (MIG compiler स्वयं)](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
-- [2] [XNU — `osfmk/mach/mach_port.defs` (उदाहरण MIG subsystem definition)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)
-- [3] [XNU — `osfmk/mach/message.h` (Mach message header layout)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/message.h)
-- [4] [XNU — `osfmk/mach/task.defs` (task subsystem की MIG definition)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task.defs)
+- [1] [bootstrap_cmds — `migcom.tproj` (खुद MIG कंपाइलर)](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
+- [2] [XNU — `osfmk/mach/mach_port.defs` (MIG सबसिस्टम परिभाषा का उदाहरण)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)
+- [3] [XNU — `osfmk/mach/message.h` (Mach मैसेज हेडर का लेआउट)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/message.h)
+- [4] [XNU — `osfmk/mach/task.defs` (टास्क सबसिस्टम की MIG परिभाषा)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task.defs)
 {{#include ../../../../banners/hacktricks-training.md}}

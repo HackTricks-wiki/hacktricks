@@ -2,58 +2,58 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## बुनियादी जानकारी
+## <span class="translation-source-anchor" id="basic-information"></span>मूल जानकारी
 
-UART एक asynchronous serial interface है, जो साझा clock के बिना bits की framed stream ट्रांसफर करता है। Logic-level UART को RS-232 न समझें: RS-232 में अलग, अक्सर negative voltage levels होते हैं और इसके लिए transceiver की आवश्यकता होती है।<sup>[[1]](#references)[[3]](#references)</sup>
+UART एक एसिंक्रोनस सीरियल इंटरफ़ेस है, जो साझा क्लॉक के बिना बिट्स की फ़्रेमबद्ध धारा भेजता है। लॉजिक-लेवल UART को RS-232 न समझें: RS-232 में अलग, अक्सर ऋणात्मक वोल्टेज स्तर होते हैं और इसके लिए ट्रांसीवर की आवश्यकता होती है।<sup>[[1]](#references)[[3]](#references)</sup>
 
-आमतौर पर, UART idle state में होने पर line high (logical 1 value पर) रहती है। इसके बाद, data transfer शुरू होने का संकेत देने के लिए transmitter receiver को start bit भेजता है, जिसके दौरान signal low (logical 0 value पर) रहता है। फिर transmitter वास्तविक message वाले पाँच से आठ data bits भेजता है, जिसके बाद configuration के अनुसार एक optional parity bit और एक या दो stop bits (logical 1 value पर) भेजे जाते हैं। Error checking के लिए इस्तेमाल होने वाला parity bit व्यवहार में बहुत कम दिखाई देता है। Stop bit (या bits) transmission के अंत का संकेत देते हैं।
+आम तौर पर, UART के निष्क्रिय रहने पर लाइन उच्च (लॉजिक 1 मान) पर बनी रहती है। इसके बाद, डेटा ट्रांसफ़र शुरू होने का संकेत देने के लिए ट्रांसमीटर रिसीवर को एक स्टार्ट बिट भेजता है, जिसके दौरान सिग्नल निम्न (लॉजिक 0 मान) पर रहता है। इसके बाद ट्रांसमीटर वास्तविक संदेश वाले पाँच से आठ डेटा बिट भेजता है, जिनके बाद कॉन्फ़िगरेशन के अनुसार एक वैकल्पिक पैरिटी बिट और एक या दो स्टॉप बिट (लॉजिक 1 मान) आते हैं। त्रुटि जाँच के लिए इस्तेमाल होने वाला पैरिटी बिट व्यवहार में बहुत कम दिखाई देता है। स्टॉप बिट (या बिट) ट्रांसमिशन के अंत का संकेत देते हैं।
 
-सबसे आम configuration 8N1 है: आठ data bits, parity नहीं और एक stop bit। UART सबसे कम महत्वपूर्ण data bit पहले भेजता है, इसलिए ASCII `C` (`0x43`) इस तरह ट्रांसमिट होता है: start `0`; data `1, 1, 0, 0, 0, 0, 1, 0`; stop `1`।<sup>[[1]](#references)</sup>
+सबसे आम कॉन्फ़िगरेशन 8N1 है: आठ डेटा बिट, कोई पैरिटी नहीं और एक स्टॉप बिट। UART सबसे कम महत्व वाला डेटा बिट पहले भेजता है, इसलिए ASCII `C` (`0x43`) इस तरह प्रसारित होता है: स्टार्ट `0`; डेटा `1, 1, 0, 0, 0, 0, 1, 0`; स्टॉप `1`.<sup>[[1]](#references)</sup>
 
-![UART: सबसे आम configuration को 8N1 कहते हैं: आठ data bits, parity नहीं और एक stop bit। उदाहरण के लिए, अगर हमें 8N1 UART में character C, या ASCII में 0x43, भेजना हो](<../../images/image (764).png>)
+![UART: सबसे आम कॉन्फ़िगरेशन को 8N1 कहते हैं: आठ डेटा बिट, कोई पैरिटी नहीं और एक स्टॉप बिट। उदाहरण के लिए, अगर हमें 8N1 UART में ASCII का अक्षर C, यानी 0x43, भेजना हो](<../../images/image (764).png>)
 
-UART से communicate करने के लिए hardware tools:
+UART से संचार करने के लिए हार्डवेयर टूल:
 
-- USB-to-serial adapter
-- CP2102 या PL2303 chips वाले adapters
-- Bus Pirate, Adafruit FT232H, Shikra या Attify Badge जैसे multipurpose tools
+- USB-टू-सीरियल अडैप्टर
+- CP2102 या PL2303 चिप वाले अडैप्टर
+- बहुउद्देशीय टूल, जैसे: Bus Pirate, Adafruit FT232H, Shikra या Attify Badge
 
-### UART पोर्ट की पहचान करना
+### <span class="translation-source-anchor" id="identifying-uart-ports"></span>UART पोर्ट की पहचान करना
 
-एक सामान्य debug header में **TX**, **RX** और **GND** होते हैं; इसमें **Vcc/Vref** pin, reset या flow-control pins भी हो सकते हैं। Vcc, UART signal नहीं है और आम तौर पर इसका इस्तेमाल केवल voltage reference के रूप में किया जाना चाहिए—इसे power source के रूप में कनेक्ट नहीं करना चाहिए—जब तक कि board का schematic और current requirements ज्ञात न हों।<sup>[[2]](#references)[[3]](#references)</sup>
+एक सामान्य डिबग हेडर में **TX**, **RX** और **GND** पिन होते हैं; इसमें **Vcc/Vref** पिन, रीसेट या फ़्लो-कंट्रोल पिन भी हो सकते हैं। Vcc UART सिग्नल नहीं है और आम तौर पर इसे केवल वोल्टेज संदर्भ के रूप में इस्तेमाल करना चाहिए—पावर स्रोत के रूप में इससे कनेक्ट नहीं करना चाहिए—जब तक बोर्ड का स्कीमैटिक और करंट की ज़रूरतें ज्ञात न हों।<sup>[[2]](#references)[[3]](#references)</sup>
 
-शुरुआत में device को **बंद** करें और उसका connection हटा दें:
+डिवाइस को **बंद** करके और डिस्कनेक्ट करके शुरू करें:
 
-- Continuity mode में किसी ज्ञात ground plane, connector shield या supply ground के मुकाबले **GND** की पहचान करें। Powered board पर continuity/resistance mode का इस्तेमाल कभी न करें।
-- Target को power देने से पहले DC-voltage mode पर switch करें। Logic voltage की पहचान करने के लिए, candidate pins को ground के मुकाबले मापें। स्थिर rail, Vcc/Vref हो सकती है; यह न मानें कि इसे कनेक्ट करना सुरक्षित है।
-- Boot के दौरान logic analyzer या oscilloscope से candidate pins को देखें। **TX** आम तौर पर idle में high रहता है और framed data के bursts दिखाता है। Multimeter औसत में उतार-चढ़ाव दिखा सकता है, लेकिन framing या baud rate की पुष्टि नहीं कर सकता।
-- **RX** idle रह सकता है और केवल TX के पास होने के कारण सुरक्षित रूप से पहचाना नहीं जा सकता। PCB traces देखें, SoC datasheet देखें या इसे drive करने से पहले high-impedance analyzer इस्तेमाल करें।
+- कंटिन्यूटी मोड में किसी ज्ञात ग्राउंड प्लेन, कनेक्टर शील्ड या सप्लाई ग्राउंड के संदर्भ में **GND** की पहचान करें। चालू बोर्ड पर कभी भी कंटिन्यूटी/रेज़िस्टेंस मोड का इस्तेमाल न करें।
+- टारगेट को पावर देने से पहले DC-वोल्टेज मोड चुनें। लॉजिक वोल्टेज पहचानने के लिए संभावित पिनों को ग्राउंड के सापेक्ष मापें। स्थिर वोल्टेज रेल Vcc/Vref हो सकती है; इसे कनेक्ट करना सुरक्षित है, ऐसा न मानें।
+- बूट के दौरान लॉजिक एनालाइज़र या ऑसिलोस्कोप से संभावित पिनों को देखें। **TX** आम तौर पर निष्क्रिय अवस्था में उच्च रहता है और फ़्रेमबद्ध डेटा के बर्स्ट दिखाता है। मल्टीमीटर में औसत वोल्टेज का उतार-चढ़ाव दिख सकता है, लेकिन उससे फ़्रेमिंग या बॉड रेट की पुष्टि नहीं की जा सकती।
+- **RX** निष्क्रिय रह सकता है और केवल TX के पास होने से उसकी सुरक्षित पहचान नहीं की जा सकती। उसे ड्राइव करने से पहले PCB ट्रेस का पता लगाएँ, SoC की डेटाशीट देखें या हाई-इम्पीडेंस एनालाइज़र का इस्तेमाल करें।
 
-TX और RX को आपस में बदलने पर आम तौर पर communication नहीं होता; power, ground या signal levels में भ्रम होने से target या adapter को स्थायी नुकसान हो सकता है। पहले ground कनेक्ट करें और **केवल receive** से शुरुआत करें (target TX को adapter RX से कनेक्ट करें)।
+TX और RX को आपस में बदलने से आम तौर पर संचार नहीं होता; पावर, ग्राउंड या सिग्नल स्तरों में गड़बड़ी से टारगेट या अडैप्टर को स्थायी नुकसान पहुँच सकता है। पहले ग्राउंड कनेक्ट करें और शुरुआत केवल **रिसीव-मात्र** मोड में करें (टारगेट TX को अडैप्टर RX से कनेक्ट करें)।
 
-Manufacturers header को हटा सकते हैं, series resistors को न लगा सकते हैं, firmware में console को disable कर सकते हैं या केवल TX को expose कर सकते हैं। पास के test pads और resistor footprints से SoC तक trace करें और electrical level की पुष्टि करने के बाद ही temporary high-impedance connection जोड़ें। Warranty होने का मतलब यह नहीं कि सुलभ UART मौजूद होना चाहिए।
+निर्माता हेडर को छोड़ सकते हैं, सीरीज़ रेज़िस्टर की जगह खाली छोड़ सकते हैं, फ़र्मवेयर में कंसोल को निष्क्रिय कर सकते हैं या केवल TX को उपलब्ध करा सकते हैं। पास के टेस्ट पैड और रेज़िस्टर फ़ुटप्रिंट को SoC तक ट्रेस करें और विद्युत स्तर की पुष्टि करने के बाद ही अस्थायी हाई-इम्पीडेंस कनेक्शन जोड़ें। वारंटी होने का यह अर्थ नहीं है कि सुलभ UART अवश्य मौजूद होगा।
 
-### Low दिखने वाले TX pad को फिर से प्राप्त करना
+### <span class="translation-source-anchor" id="recovering-a-low-looking-tx-pad"></span>कम स्तर जैसा दिखने वाले TX पैड को वापस सक्रिय करना
 
-शुरुआती scope capture में labeled TX pad का low बने रहना, UART की संभावना खारिज करने के लिए पर्याप्त नहीं है। Target logic voltage और common ground की पुष्टि करने के बाद, weak pull-up लगाकर (दस्तावेज़ वाले उदाहरण में **10 kΩ से 3.3 V**) buttons दबाते समय या device boot करते समय capture फिर से करें। केवल target की verified logic rail का इस्तेमाल करें; pull-up को किसी अज्ञात या सक्रिय रूप से driven signal से कनेक्ट न करें। अगर framed transitions दिखाई दें, तो pad को serial adapter से केवल receive के लिए कनेक्ट करने से पहले सबसे छोटे साफ़ bit period को मापकर baud rate का अनुमान लगाएँ। इस तरीके से उदाहरण में 115200-baud के button-event logs मिले, लेकिन firmware dump नहीं मिला।<sup>[[8]](#references)</sup>
+शुरुआती स्कोप कैप्चर में कम स्तर पर बने रहने वाला लेबलयुक्त TX पैड, UART को खारिज करने के लिए पर्याप्त नहीं है। टार्गेट लॉजिक वोल्टेज और साझा ग्राउंड की पुष्टि करने के बाद, कमज़ोर पुल-अप आज़माएँ (दस्तावेज़ में दिए उदाहरण में **3.3 V से 10 kΩ** का उपयोग किया गया था) और बटन दबाते हुए या डिवाइस को बूट करते हुए कैप्चर दोहराएँ। केवल टार्गेट की सत्यापित लॉजिक रेल का उपयोग करें; पुल-अप को किसी अज्ञात या सक्रिय रूप से संचालित सिग्नल से न जोड़ें। अगर फ़्रेमयुक्त ट्रांज़िशन दिखाई दें, तो पैड को केवल-रिसीव मोड में सीरियल अडैप्टर से जोड़ने से पहले बॉड दर का अनुमान लगाने के लिए सबसे छोटी साफ़ बिट अवधि मापें। इससे उदाहरण में 115200 बॉड पर बटन-इवेंट लॉग प्राप्त हुए, लेकिन फ़र्मवेयर डंप नहीं मिला।<sup>[[8]](#references)</sup>
 
-### UART Baud Rate की पहचान करना
+### <span class="translation-source-anchor" id="identifying-the-uart-baud-rate"></span>UART बॉड दर की पहचान करना
 
-सही baud rate की पहचान करने का सबसे आसान तरीका **TX pin का output देखना और data पढ़ने की कोशिश करना** है। अगर आपको मिला data पढ़ने योग्य नहीं है, तो अगली संभावित baud rate आज़माएँ, जब तक data पढ़ने योग्य न हो जाए। इसके लिए USB-to-serial adapter या Bus Pirate जैसा multipurpose device और [baudrate.py](https://github.com/devttys0/baudrate/) जैसी helper script इस्तेमाल कर सकते हैं। सबसे आम baud rates 9600, 38400, 19200, 57600 और 115200 हैं।
+सही बॉड दर पहचानने का सबसे आसान तरीका है **TX पिन के आउटपुट को देखना और डेटा पढ़ने की कोशिश करना**। अगर आपको प्राप्त डेटा पढ़ने योग्य नहीं है, तो अगली संभावित बॉड दर पर जाएँ और तब तक दोहराएँ, जब तक डेटा पढ़ने योग्य न हो जाए। ऐसा करने के लिए आप USB-से-सीरियल अडैप्टर या Bus Pirate जैसा बहुउद्देश्यीय उपकरण, साथ में [baudrate.py](https://github.com/devttys0/baudrate/) जैसी सहायक स्क्रिप्ट का उपयोग कर सकते हैं। सबसे आम बॉड दरें 9600, 38400, 19200, 57600 और 115200 हैं।
 
 > [!CAUTION]
-> ध्यान रखें कि इस protocol में एक device के TX को दूसरे device के RX से कनेक्ट करना ज़रूरी है!
+> ध्यान दें कि इस प्रोटोकॉल में एक डिवाइस के TX को दूसरे डिवाइस के RX से जोड़ना होता है!
 
-### SCPI से Boot-Time UART Capture को स्वचालित करना
+### <span class="translation-source-anchor" id="automating-boot-time-uart-capture-with-scpi"></span>SCPI के साथ बूट समय पर UART कैप्चर स्वचालित करना
 
-अगर boot output थोड़े समय के लिए ही दिखता है या TX pad अभी अज्ञात है, तो supply और oscilloscope को हाथ से चलाने के बजाय बार-बार startup को automate करें। Current-limited programmable supply को target के verified power input से कनेक्ट करें। हर candidate TX pad को shared ground के साथ high-impedance scope input से probe करें; pad को drive न करें।<sup>[[5]](#references)</sup>
+अगर बूट आउटपुट संक्षिप्त है या TX पैड की अभी तक पहचान नहीं हुई है, तो बिजली सप्लाई और ऑसिलोस्कोप को हाथ से चलाने के बजाय बार-बार स्टार्ट होने की प्रक्रिया स्वचालित करें। टार्गेट के सत्यापित पावर इनपुट से करंट-लिमिट वाली प्रोग्रामेबल सप्लाई जोड़ें। हर संभावित TX पैड को साझा ग्राउंड के साथ हाई-इम्पीडेंस स्कोप इनपुट से प्रोब करें; पैड को ड्राइव न करें।<sup>[[5]](#references)</sup>
 
-VISA serial या Ethernet instrument sessions खोलता है, जबकि SCPI output, trigger और waveform readout को नियंत्रित करता है।<sup>[[5]](#references)[[6]](#references)</sup> `pyvisa` और `pyvisa-py` (और serial VISA resources के लिए `pyserial`) install करें; `ResourceManager('@py')` स्पष्ट रूप से Python backend चुनता है।<sup>[[5]](#references)[[7]](#references)</sup> Resource strings और commands को इस्तेमाल हो रहे instruments द्वारा समर्थित विकल्पों से बदलें।<sup>[[5]](#references)</sup>
+VISA सीरियल या ईथरनेट उपकरण सत्र खोलता है, जबकि SCPI आउटपुट, ट्रिगर और वेवफ़ॉर्म रीडआउट नियंत्रित करता है।<sup>[[5]](#references)[[6]](#references)</sup> `pyvisa` और `pyvisa-py` इंस्टॉल करें (सीरियल VISA संसाधनों के लिए `pyserial` भी); `ResourceManager('@py')` स्पष्ट रूप से Python बैकएंड चुनता है।<sup>[[5]](#references)[[7]](#references)</sup> संसाधन स्ट्रिंग और कमांड को उपयोग में आने वाले उपकरणों द्वारा समर्थित मानों से बदलें।<sup>[[5]](#references)</sup>
 
-Rigol MSO5000 वाले उदाहरण में, board को power देने से पहले single falling-edge trigger arm करें: idle-high UART TX अपने start bit के लिए पहले low जाता है।<sup>[[5]](#references)</sup> Trigger threshold को मापे गए idle और low levels के बीच सेट करें और timebase को इच्छित boot interval कवर करने के लिए सेट करें।<sup>[[5]](#references)[[6]](#references)</sup> Continuous captures में `:TRIG:HOLD` बार-बार आने वाले edges को रोक सकता है, लेकिन इससे यह जाँचना ज़रूरी नहीं रहता कि single-shot capture वास्तव में पूरा हुआ या नहीं।<sup>[[5]](#references)</sup> नीचे दिया गया तरीका एक boot capture करके unsigned-byte samples और उनकी scaling metadata—दोनों को save करता है; timeout होने पर हमेशा इंतज़ार करने के बजाय target को power off कर देता है।<sup>[[5]](#references)[[6]](#references)</sup>
+Rigol MSO5000 के उदाहरण में, बोर्ड को पावर देने से पहले एकल फ़ॉलिंग-एज ट्रिगर तैयार करें: निष्क्रिय-अवस्था में हाई रहने वाला UART TX अपने स्टार्ट बिट के लिए पहले नीचे गिरता है।<sup>[[5]](#references)</sup> ट्रिगर थ्रेशोल्ड को मापे गए निष्क्रिय और लो स्तरों के बीच सेट करें, और टाइमबेस को इच्छित बूट अवधि कवर करने के लिए सेट करें।<sup>[[5]](#references)[[6]](#references)</sup> `:TRIG:HOLD` निरंतर कैप्चर में बार-बार होने वाले एज को रोक सकता है, लेकिन यह जाँचने का विकल्प नहीं है कि एकल-शॉट कैप्चर वास्तव में पूरा हुआ है।<sup>[[5]](#references)</sup> अगला तरीका एक बूट कैप्चर करता है और अनसाइन्ड-बाइट सैंपल तथा उनकी स्केलिंग मेटाडेटा—दोनों सहेजता है; टाइमआउट होने पर अनिश्चित समय तक प्रतीक्षा करने के बजाय टार्गेट की बिजली बंद कर दी जाती है।<sup>[[5]](#references)[[6]](#references)</sup>
 
 <details>
-<summary>PyVISA से power-on और single-shot UART waveform capture</summary>
+<summary>PyVISA से पावर-ऑन और सिंगल-शॉट UART वेवफ़ॉर्म कैप्चर</summary>
 
 ```python
 import time
@@ -105,51 +105,51 @@ finally:
 
 </details>
 
-पैड सर्वे के लिए, probe को दूसरी जगह ले जाने के बाद single-shot capture दोहराएँ, या supply session को खुला रखें और boot dwell तथा off interval के साथ उसका output cycle करें। हर power-on से पहले scope को फिर से arm करें, ताकि हर फ़ाइल एक boot और एक pad से संबंधित हो।<sup>[[5]](#references)</sup>
+पैड सर्वे के लिए, प्रोब को स्थानांतरित करने के बाद सिंगल-शॉट कैप्चर दोहराएँ, या सप्लाई सेशन खुला रखें और बूट ड्वेल तथा ऑफ़ अंतराल के साथ उसका आउटपुट चालू-बंद करें। हर पावर-ऑन से पहले ऑस्किलोस्कोप को फिर से आर्म करें, ताकि हर फ़ाइल एक बूट और एक पैड से मेल खाए।<sup>[[5]](#references)</sup>
 
-Rigol preamble का स्वरूप `<format>,<type>,<points>,<count>,<xincrement>,...` है।<sup>[[6]](#references)</sup> **तीसरी** value points की संख्या है, न कि sample rate, जैसा कि लेख में बताया गया है।<sup>[[5]](#references)[[6]](#references)</sup> इसके उदाहरण में, `25,000,000` points और `xincrement = 2e-8` seconds का अर्थ है `1 / xincrement = 50,000,000` samples/second, न कि 25 MSa/s।<sup>[[5]](#references)[[6]](#references)</sup> Preamble को binary file के साथ रखें और जाँचें कि read length `<points>` से मेल खाती है; बड़ी records के लिए guide segmented/batched reads का दस्तावेज़ देता है।<sup>[[6]](#references)</sup>
+Rigol प्रीएम्बल `<format>,<type>,<points>,<count>,<xincrement>,...` है।<sup>[[6]](#references)</sup> **तीसरा** मान पॉइंट्स की संख्या है, न कि सैंपल रेट, जैसा कि लेख में बताया गया है।<sup>[[5]](#references)[[6]](#references)</sup> इसके उदाहरण में `25,000,000` पॉइंट्स और `xincrement = 2e-8` सेकंड से `1 / xincrement = 50,000,000` सैंपल/सेकंड निकलते हैं, 25 MSa/s नहीं।<sup>[[5]](#references)[[6]](#references)</sup> प्रीएम्बल को बाइनरी फ़ाइल के साथ रखें और जाँचें कि पढ़ी गई लंबाई `<points>` से मेल खाती है; गाइड बड़े रिकॉर्ड के लिए सेगमेंटेड/बैच्ड रीड का दस्तावेज़ देता है।<sup>[[6]](#references)</sup>
 
-Captured signal को decode करने के लिए, PulseView में `capture.bin` को **Raw Analog Data Without Header** के रूप में import करें, unsigned 8-bit (`U8`) values चुनें, और `xincrement` से गणना की गई sample rate दर्ज करें।<sup>[[5]](#references)[[6]](#references)</sup> Analog channel पर **Logic via Threshold** लागू करें और low तथा high sample values के बीच का threshold चुनें।<sup>[[5]](#references)</sup> Baud rate का अनुमान लगाने के लिए साफ़ start-bit width मापें (57,600 baud के लिए लगभग 17.36 µs), फिर PulseView का UART decoder लागू करें और पुष्टि करें कि कई frames लगातार एक जैसे decode होते हैं।<sup>[[5]](#references)</sup> केवल falling edge से यह साबित नहीं होता कि कोई pad UART है।
+कैप्चर किए गए सिग्नल को डिकोड करने के लिए, PulseView में `capture.bin` को **Raw Analog Data Without Header** के रूप में इम्पोर्ट करें, unsigned 8-bit (`U8`) मान चुनें, और `xincrement` से गणना किया गया सैंपल रेट दर्ज करें।<sup>[[5]](#references)[[6]](#references)</sup> एनालॉग चैनल पर **Logic via Threshold** लागू करें, कम और अधिक सैंपल मानों के बीच एक थ्रेशोल्ड चुनें।<sup>[[5]](#references)</sup> बॉड रेट का अनुमान लगाने के लिए साफ़ स्टार्ट-बिट की चौड़ाई मापें (57,600 बॉड के लिए लगभग 17.36 µs), फिर PulseView का UART डिकोडर लागू करें और सत्यापित करें कि कई फ़्रेम लगातार एकसमान ढंग से डिकोड हों।<sup>[[5]](#references)</sup> केवल फ़ॉलिंग एज से यह साबित नहीं होता कि पैड UART है।
 
-## CP210X UART से TTY Adapter
+## <span class="translation-source-anchor" id="cp210x-uart-to-tty-adapter"></span>CP210X UART से TTY अडैप्टर
 
-CP210x USB-to-UART bridges कई prototyping boards और सस्ते adapters में मिलते हैं। आम modules में GND, RXD और TXD के साथ supply pins भी होते हैं, लेकिन उनके headers और I/O levels अलग-अलग हो सकते हैं। Board design या data sheet से वास्तविक voltage की पुष्टि करें। आमतौर पर केवल GND, adapter RX को target TX से और—receive-only validation के बाद—adapter TX को target RX से जोड़ें। Adapter का 5 V/3.3 V supply pin तब तक न जोड़ें, जब तक आप जानबूझकर ऐसे target को power न दे रहे हों जिसके बारे में पता हो कि वह इसे सह सकता है।<sup>[[3]](#references)</sup>
+CP210x USB-to-UART ब्रिज कई प्रोटोटाइपिंग बोर्डों और किफ़ायती अडैप्टरों में मिलते हैं। आम मॉड्यूल में GND, RXD और TXD के साथ सप्लाई पिन भी होते हैं, लेकिन उनके हेडर और I/O स्तर अलग-अलग हो सकते हैं। बोर्ड डिज़ाइन या डेटाशीट से वास्तविक वोल्टेज की पुष्टि करें। आमतौर पर केवल GND, अडैप्टर RX को लक्ष्य TX से, और—केवल रिसीव की पुष्टि के बाद—अडैप्टर TX को लक्ष्य RX से जोड़ें। अडैप्टर का 5 V/3.3 V सप्लाई पिन तब तक न जोड़ें, जब तक आप जानबूझकर ऐसे लक्ष्य को पावर न दे रहे हों जिसके इसके लिए उपयुक्त होने की पुष्टि हो।<sup>[[3]](#references)</sup>
 
-अगर adapter detect न हो, तो सुनिश्चित करें कि host system में CP210X drivers इंस्टॉल हैं। Adapter detect और connect हो जाने के बाद, picocom, minicom या screen जैसे tools इस्तेमाल किए जा सकते हैं।
+अगर अडैप्टर का पता नहीं चलता है, तो सुनिश्चित करें कि होस्ट सिस्टम में CP210X ड्राइवर इंस्टॉल हैं। अडैप्टर का पता चलने और कनेक्ट होने के बाद, picocom, minicom या screen जैसे टूल इस्तेमाल किए जा सकते हैं।
 
-Linux/MacOS systems से जुड़े devices की सूची देखने के लिए:
+Linux/MacOS सिस्टम से जुड़े उपकरणों की सूची देखने के लिए:
 
 ```
 ls /dev/
 ```
 
-UART interface के साथ बुनियादी इंटरैक्शन के लिए, निम्नलिखित कमांड का उपयोग करें:
+UART इंटरफ़ेस के साथ बुनियादी संवाद के लिए, यह कमांड इस्तेमाल करें:
 
 ```
 picocom /dev/<adapter> --baud <baudrate>
 ```
 
-minicom को configure करने के लिए, निम्न command का उपयोग करें:
+minicom को कॉन्फ़िगर करने के लिए यह कमांड इस्तेमाल करें:
 
 ```
 minicom -s
 ```
 
-`Serial port setup` विकल्प में baudrate और device name जैसी settings कॉन्फ़िगर करें।
+`Serial port setup` विकल्प में बॉड रेट और डिवाइस का नाम जैसी सेटिंग कॉन्फ़िगर करें।
 
-कॉन्फ़िगरेशन के बाद, UART console खोलने के लिए `minicom` चलाएँ।
+कॉन्फ़िगरेशन के बाद, UART कंसोल खोलने के लिए `minicom` चलाएँ।
 
-## Arduino UNO R3 के माध्यम से UART (हटाई जा सकने वाली Atmel 328p Chip वाले Boards)
+## <span class="translation-source-anchor" id="uart-via-arduino-uno-r3-removable-atmel-328p-chip-boards"></span>Arduino UNO R3 के ज़रिए UART (हटाई जा सकने वाली Atmel 328p चिप वाले बोर्ड)
 
-यदि UART Serial to USB adapters उपलब्ध न हों, तो Arduino UNO R3 का इस्तेमाल एक त्वरित hack के रूप में किया जा सकता है। Arduino UNO R3 आम तौर पर कहीं भी उपलब्ध होता है, इसलिए इससे काफी समय बच सकता है।
+अगर UART Serial-to-USB अडैप्टर उपलब्ध न हों, तो Arduino UNO R3 को एक त्वरित हैक के साथ इस्तेमाल किया जा सकता है। चूँकि Arduino UNO R3 आमतौर पर कहीं भी उपलब्ध होता है, इससे काफी समय बच सकता है।
 
-Arduino UNO R3 में बोर्ड पर ही USB to Serial adapter बना होता है। UART connection पाने के लिए, बस बोर्ड से Atmel 328p microcontroller chip निकाल दें। यह hack Arduino UNO R3 के उन variants पर काम करता है जिनमें Atmel 328p को बोर्ड पर solder नहीं किया गया होता (इनमें SMD version का इस्तेमाल होता है)। Arduino के RX pin (Digital Pin 0) को UART Interface के TX pin से और Arduino के TX pin (Digital Pin 1) को UART interface के RX pin से जोड़ें।
+Arduino UNO R3 में बोर्ड पर ही USB-to-Serial अडैप्टर लगा होता है। UART कनेक्शन पाने के लिए, बस बोर्ड से Atmel 328p माइक्रोकंट्रोलर चिप निकाल दें। यह तरीका Arduino UNO R3 के उन संस्करणों पर काम करता है जिनमें Atmel 328p बोर्ड पर सोल्डर नहीं किया गया होता (इसमें SMD संस्करण का उपयोग किया गया है)। Arduino के RX पिन (डिजिटल पिन 0) को UART इंटरफ़ेस के TX पिन से और Arduino के TX पिन (डिजिटल पिन 1) को UART इंटरफ़ेस के RX पिन से जोड़ें।
 
-Target baud rate पर Arduino IDE के **Serial Monitor** या किसी dedicated terminal का इस्तेमाल करें। Classic Uno R3 के serial signals 5 V logic के होते हैं, इसलिए उन्हें 3.3 V या उससे कम voltage वाले target से जोड़ने से पहले level shifter या divider का इस्तेमाल करें।
+लक्ष्य बॉड दर पर Arduino IDE के **सीरियल मॉनिटर** या किसी समर्पित टर्मिनल का उपयोग करें। क्लासिक Uno R3 के सीरियल सिग्नल 5 V लॉजिक के होते हैं, इसलिए उन्हें 3.3 V या उससे कम वोल्टेज वाले लक्ष्य से जोड़ने से पहले लेवल शिफ़्टर या डिवाइडर का उपयोग करें।
 
-## Bus Pirate
+## <span class="translation-source-anchor" id="bus-pirate"></span>बस पाइरेट
 
-नीचे दिया गया transcript UART output monitor करने के लिए legacy Bus Pirate firmware interface का इस्तेमाल करता है। नए Bus Pirate firmware में `m uart`, `{`/`}`, `monitor` या `bridge` जैसे commands इस्तेमाल होते हैं; इंस्टॉल किए गए version के लिए documentation देखें।<sup>[[2]](#references)</sup>
+नीचे दिए गए ट्रांसक्रिप्ट में UART आउटपुट की निगरानी के लिए Bus Pirate के पुराने फ़र्मवेयर इंटरफ़ेस का उपयोग किया गया है। नए Bus Pirate फ़र्मवेयर में `m uart`, `{`/`}`, `monitor` या `bridge` जैसे कमांड उपयोग किए जाते हैं; इंस्टॉल किए गए संस्करण के दस्तावेज़ देखें।<sup>[[2]](#references)</sup>
 
 ```bash
 # Check the modes
@@ -223,27 +223,27 @@ AAA Hi Dreg! AAA
 waiting a few secs to repeat....
 ```
 
-## UART Console से Firmware Dump करना
+## <span class="translation-source-anchor" id="dumping-firmware-with-uart-console"></span>UART कंसोल से फ़र्मवेयर डंप करना
 
-UART console boot logs और कभी-कभी bootloader या operating-system shell तक runtime access देता है। Read-only console से भी memory maps, flash drivers, boot arguments, partition layouts और firmware versions का पता चल सकता है। Firmware SPI NOR/NAND, eMMC या किसी अन्य device में हो सकता है; आम तौर पर इसे EEPROM से execute नहीं किया जाता, और mounted persistent filesystem पर लिखी गई files reboot के बाद ज़रूरी नहीं कि गायब हो जाएँ।
+UART कंसोल से रनटाइम के दौरान बूट लॉग और कभी-कभी बूटलोडर या ऑपरेटिंग सिस्टम शेल तक पहुँच मिलती है। केवल-पठन कंसोल से भी मेमोरी मैप, फ़्लैश ड्राइवर, बूट आर्ग्युमेंट, पार्टीशन लेआउट और फ़र्मवेयर संस्करण का पता चलता है। फ़र्मवेयर SPI NOR/NAND, eMMC या किसी अन्य डिवाइस में हो सकता है; आम तौर पर इसे EEPROM से निष्पादित नहीं किया जाता, और माउंट किए गए स्थायी फ़ाइल सिस्टम में लिखी गई फ़ाइलें रीबूट होने पर ज़रूरी नहीं कि मिट जाएँ।
 
-Firmware हासिल करने के कई तरीके हैं; SPI section में external flash से सीधे reads करने की जानकारी है। अगर bootloader में पहले से कोई सुरक्षित read command उपलब्ध हो, तो console की मदद से firmware हासिल करना कम invasive हो सकता है। लेकिन boot में रुकावट डालने या flash command चलाने से availability प्रभावित हो सकती है, इसलिए मूल स्थिति दर्ज करें और write/erase operations से बचें।
+डेटा प्राप्त करने के कई तरीके हैं, और SPI अनुभाग बाहरी फ़्लैश से सीधे रीड करने की जानकारी देता है। अगर बूटलोडर में पहले से सुरक्षित रीड कमांड उपलब्ध हो, तो कंसोल की मदद से डेटा लेना कम हस्तक्षेप वाला तरीका हो सकता है; लेकिन बूट रोकने या फ़्लैश कमांड का इस्तेमाल करने से उपलब्धता प्रभावित हो सकती है, इसलिए मूल स्थिति दर्ज करें और लिखने/मिटाने वाले ऑपरेशन से बचें।
 
-Console की मदद से firmware dump करने की शुरुआत अक्सर bootloader को interrupt करने से होती है। कई embedded Linux devices **Das U-Boot** का उपयोग करते हैं, लेकिन कुछ में proprietary bootloaders होते हैं या interactive console बंद होता है।
+कंसोल की मदद से फ़र्मवेयर डंप करने की शुरुआत अक्सर बूटलोडर को रोकने से होती है। कई एम्बेडेड Linux डिवाइस **Das U-Boot** का उपयोग करते हैं, लेकिन अन्य डिवाइस मालिकाना बूटलोडर इस्तेमाल करते हैं या इंटरैक्टिव कंसोल बंद रखते हैं।
 
-Interactive bootloader की जाँच के लिए, target के unpowered रहते हुए UART receive path और terminal connect करें, logging शुरू करें और फिर उसे power on करें। स्क्रीन पर दिखाए गए autoboot prompt के अनुसार चलें; build के आधार पर interruption के लिए कोई key या छोटा sequence दबाना पड़ सकता है, या यह पूरी तरह disabled हो सकता है।
+इंटरैक्टिव बूटलोडर की जाँच के लिए, लक्ष्य डिवाइस बंद होने पर UART का रिसीव पथ और टर्मिनल जोड़ें, लॉगिंग शुरू करें और फिर डिवाइस चालू करें। स्क्रीन पर दिखाए गए ऑटोबूट प्रॉम्प्ट का पालन करें; बिल्ड के अनुसार बूट रोकने के लिए कोई कुंजी, छोटा क्रम दबाना पड़ सकता है, या यह सुविधा पूरी तरह बंद हो सकती है।
 
-अगर interruption सफल हो, तो addresses access करने से पहले `help`, `printenv` और read-only discovery commands का उपयोग करके vendor के memory और storage layout को समझें।
+अगर बूट रोकना सफल हो जाए, तो पतों तक पहुँचने से पहले उस विक्रेता के मेमोरी और स्टोरेज लेआउट को समझने के लिए `help`, `printenv` और केवल-पठन वाले खोज कमांड का उपयोग करें।
 
-U-Boot में `md` **addressable memory** दिखाता है, न कि अपने-आप “EEPROM”। पहले board-specific commands जैसे `mtd list`, `sf probe`, `mmc info`, `part list`, environment variables और boot logs का उपयोग करके सही mapped address का पता लगाएँ या flash region को RAM में load करें। फिर ज्ञात range को byte-by-byte दिखाएँ:<sup>[[4]](#references)</sup>
+U-Boot में `md` **एड्रेस करने योग्य मेमोरी** दिखाता है, अपने-आप “EEPROM” नहीं। पहले सही मैप किए गए पते की पहचान करने या फ़्लैश क्षेत्र को RAM में लोड करने के लिए बोर्ड-विशिष्ट कमांड जैसे `mtd list`, `sf probe`, `mmc info`, `part list`, पर्यावरण चर, और बूट लॉग का उपयोग करें। फिर किसी ज्ञात रेंज को बाइट-दर-बाइट दिखाएँ:<sup>[[4]](#references)</sup>
 
 ```
 md.b <address> <byte_count>
 ```
 
-शुरू करने से पहले serial output लॉग करें। `md.b` output में addresses और ASCII column होते हैं, इसलिए यह raw ROM image के बजाय एक textual representation है।
+शुरू करने से पहले सीरियल आउटपुट लॉग करें। `md.b` के आउटपुट में पते और ASCII कॉलम होते हैं, इसलिए यह कच्ची ROM इमेज नहीं, बल्कि उसका टेक्स्ट रूपांतरण है।
 
-Address और ASCII columns हटाएँ, केवल hexadecimal byte fields को जोड़ें और उन्हें binary में decode करें (उदाहरण के लिए, `xxd -r -p` से)। Analysis से पहले अपेक्षित byte count की पुष्टि करें और hash रिकॉर्ड करें:
+पते और ASCII कॉलम हटाएँ, केवल हेक्साडेसिमल बाइट वाले फ़ील्ड जोड़ें और उन्हें बाइनरी में डिकोड करें (उदाहरण के लिए `xxd -r -p` से)। अपेक्षित बाइट संख्या सत्यापित करें और विश्लेषण से पहले हैश दर्ज करें:
 
 ```
 xxd -r -p firmware.hex > firmware.bin
@@ -251,19 +251,19 @@ sha256sum firmware.bin
 binwalk -e firmware.bin
 ```
 
-Binwalk फिर reconstructed binary में ज्ञात signatures की पहचान करता है। जब console विश्वसनीय रूप से data transfer नहीं कर सकता, तो उपयुक्त SPI/eMMC/NAND interface के माध्यम से सीधे flash read करना आमतौर पर तेज़ और त्रुटियों की संभावना कम करने वाला तरीका होता है।
+इसके बाद Binwalk पुनर्निर्मित बाइनरी में ज्ञात सिग्नेचर पहचानता है। जब कंसोल डेटा को भरोसेमंद ढंग से स्थानांतरित न कर सके, तो उपयुक्त SPI/eMMC/NAND इंटरफ़ेस से सीधे फ़्लैश पढ़ना आम तौर पर तेज़ और कम त्रुटिपूर्ण होता है।
 
-U-Boot interruption को disable कर सकता है, vendor-specific key sequence की आवश्यकता रख सकता है, या memory/flash commands को lock कर सकता है। बिना सोचे-समझे characters भेजने के बजाय autoboot prompt और boot log का पालन करें। यदि console को interrupt नहीं किया जा सकता, तो boot log सुरक्षित रखें और firmware acquisition के non-invasive तरीके पर जाएँ।
+U-Boot बूट रोकने की सुविधा बंद कर सकता है, विक्रेता-विशिष्ट कुंजी क्रम माँग सकता है या मेमोरी/फ़्लैश कमांड लॉक कर सकता है। अक्षर बिना सोचे-समझे भेजने के बजाय ऑटोबूट प्रॉम्प्ट और बूट लॉग का पालन करें। अगर कंसोल से बूट नहीं रोका जा सकता, तो बूट लॉग सुरक्षित रखें और फ़र्मवेयर प्राप्त करने का कोई गैर-हस्तक्षेपी तरीका अपनाएँ।
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [Microchip PIC32 Family Reference Manual - UART परिवार संदर्भ मैनुअल - UART](https://ww1.microchip.com/downloads/en/DeviceDoc/60001107H.pdf)
-- [2] [Bus Pirate documentation - UART mode and electrical limits दस्तावेज़ीकरण - UART mode और electrical limits](https://docs.buspirate.com/docs/command-reference/#uart)
-- [3] [Silicon Labs - CP2102C data sheet डेटा शीट](https://www.silabs.com/documents/public/data-sheets/cp2102c-datasheet.pdf)
-- [4] [U-Boot documentation - `md` memory-display command दस्तावेज़ीकरण - `md` memory-display command](https://docs.u-boot.org/en/latest/usage/cmd/md.html)
-- [5] [VoidStar Security — SCPI and Hardware Instrumentation for Reverse Engineers, Part 1 Reverse Engineers के लिए SCPI और Hardware Instrumentation, भाग 1](https://voidstarsec.com/blog/scpi-and-hardware-instrumentation-for-reverse-engineers-part-1)
-- [6] [Rigol MSO5000 Programming Guide प्रोग्रामिंग गाइड](https://www.batronix.com/files/Rigol/Oszilloskope/MSO5000/MSO5000_ProgrammingGuide_EN-V2.0.pdf)
-- [7] [PyVISA — Configuring the backend backend को configure करना](https://pyvisa.readthedocs.io/en/latest/introduction/configuring.html)
-- [8] [VoidStar Security — Brushing Up on Hardware Hacking Part 2 Hardware Hacking पर दोबारा अभ्यास, भाग 2](https://voidstarsec.com/blog/brushing-up-part-2)
+- [1] [Microchip PIC32 परिवार संदर्भ मैनुअल - UART](https://ww1.microchip.com/downloads/en/DeviceDoc/60001107H.pdf)
+- [2] [Bus Pirate दस्तावेज़ - UART मोड और विद्युत सीमाएँ](https://docs.buspirate.com/docs/command-reference/#uart)
+- [3] [Silicon Labs - CP2102C डेटा शीट](https://www.silabs.com/documents/public/data-sheets/cp2102c-datasheet.pdf)
+- [4] [U-Boot दस्तावेज़ीकरण - `md` मेमोरी-डिस्प्ले कमांड](https://docs.u-boot.org/en/latest/usage/cmd/md.html)
+- [5] [VoidStar Security — रिवर्स इंजीनियरों के लिए SCPI और हार्डवेयर इंस्ट्रूमेंटेशन, भाग 1](https://voidstarsec.com/blog/scpi-and-hardware-instrumentation-for-reverse-engineers-part-1)
+- [6] [Rigol MSO5000 प्रोग्रामिंग गाइड](https://www.batronix.com/files/Rigol/Oszilloskope/MSO5000/MSO5000_ProgrammingGuide_EN-V2.0.pdf)
+- [7] [PyVISA — बैकएंड कॉन्फ़िगर करना](https://pyvisa.readthedocs.io/en/latest/introduction/configuring.html)
+- [8] [VoidStar Security — हार्डवेयर हैकिंग पर अपनी जानकारी ताज़ा करना, भाग 2](https://voidstarsec.com/blog/brushing-up-part-2)
 
 {{#include ../../banners/hacktricks-training.md}}

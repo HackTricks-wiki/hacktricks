@@ -1,56 +1,56 @@
-# macOS ऑटो स्टार्ट
+# <span class="translation-source-anchor" id="macos-auto-start"></span>macOS ऑटो स्टार्ट
 
 {{#include ../banners/hacktricks-training.md}}
 
-यह सेक्शन ब्लॉग शृंखला [**Beyond the good ol' LaunchAgents**](https://theevilbit.github.io/beyond/) पर काफी हद तक आधारित है। इसका उद्देश्य उन स्थानों की पहचान करना है जहाँ किसी फ़ाइल में लिखने से बाद में code execution हो सकता है, execution को ट्रिगर करने वाली घटना क्या है, और इसके लिए किन permissions की आवश्यकता है। किसी स्थान का मौजूद होना इस बात का प्रमाण नहीं है कि mechanism सक्षम है। नीचे दिए गए स्थानीय checks macOS 26.5.2 (5 अक्टूबर 2026) पर किए गए थे; वे हर macOS release के व्यवहार को स्थापित नहीं करते।
+यह अनुभाग ब्लॉग श्रृंखला [**पुराने अच्छे LaunchAgents से आगे**](https://theevilbit.github.io/beyond/) पर काफी हद तक आधारित है। इसका उद्देश्य उन स्थानों की पहचान करना है जहाँ फ़ाइल लिखने से बाद में कोड निष्पादन हो सकता है, निष्पादन शुरू करने वाली घटना क्या है, और इसके लिए किन अनुमतियों की आवश्यकता है। किसी स्थान का मौजूद होना इस बात का प्रमाण नहीं है कि वह तंत्र सक्षम है। नीचे दिए गए स्थानीय परीक्षण macOS 26.5.2 (5 अक्टूबर 2026) पर किए गए थे; वे macOS के हर रिलीज़ में व्यवहार की पुष्टि नहीं करते।
 
 > [!NOTE]
-> “Write-triggered” का अर्थ हमेशा यह नहीं होता कि “लिखने के तुरंत बाद चलता है।” कुछ स्थानों को केवल login पर, किसी खास application के शुरू होने पर, या उपयोगकर्ता द्वारा कोई कार्रवाई करने पर पढ़ा जाता है। पहले से configured job के अंदर writable payload होना, नया job register करने की permission से भी अलग है। किसी technique पर निर्भर होने से पहले उसे disposable account या VM में आज़माएँ।
+> “लिखने से सक्रिय” होने का हमेशा यह अर्थ नहीं होता कि “लिखने के तुरंत बाद चलता है।” कुछ स्थानों को केवल लॉगिन पर, किसी विशिष्ट ऐप्लिकेशन के शुरू होने पर या उपयोगकर्ता द्वारा कोई कार्रवाई करने पर पढ़ा जाता है। पहले से कॉन्फ़िगर किए गए जॉब के भीतर पेलोड लिखने की अनुमति, नया जॉब पंजीकृत करने की अनुमति से अलग है। किसी तकनीक पर भरोसा करने से पहले उसका परीक्षण किसी अस्थायी खाते या वर्चुअल मशीन में करें।
 
-## Sandbox Bypass
+## <span class="translation-source-anchor" id="sandbox-bypass"></span>सैंडबॉक्स बायपास
 
 > [!TIP]
-> यहाँ आपको **sandbox bypass** के लिए उपयोगी start locations मिलेंगी, जिनसे आप किसी चीज़ को **फ़ाइल में लिखकर** और किसी बहुत **आम** **कार्रवाई**, तय **समयावधि** या ऐसी **कार्रवाई** का इंतज़ार करके उसे execute कर सकते हैं जिसे आप आमतौर पर root permissions के बिना sandbox के अंदर से कर सकते हैं।
+> यहाँ आपको **सैंडबॉक्स बायपास** के लिए उपयोगी शुरुआती स्थान मिलेंगे, जिनकी मदद से आप बस **किसी फ़ाइल में लिखकर** और किसी बहुत **आम** **कार्रवाई** का **इंतज़ार** करके कुछ निष्पादित कर सकते हैं, एक निर्धारित **समयावधि** या ऐसी **कार्रवाई** का इंतज़ार करके जिसे आप आमतौर पर रूट अनुमतियों के बिना सैंडबॉक्स के भीतर से कर सकते हैं।
 
-### Launchd
+### launchd
 
-- Sandbox bypass के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-- TCC Bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स बायपास के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
-#### स्थान
+#### <span class="translation-source-anchor" id="locations"></span>स्थान
 
 - **`/Library/LaunchAgents`**
-  - **ट्रिगर**: उपयोगकर्ता login (या explicit registration)
-  - root आवश्यक
+  - **ट्रिगर**: उपयोगकर्ता लॉगिन (या स्पष्ट पंजीकरण)
+  - रूट आवश्यक
 - **`/Library/LaunchDaemons`**
-  - **ट्रिगर**: System boot (या explicit registration)
-  - root आवश्यक
+  - **ट्रिगर**: सिस्टम बूट (या स्पष्ट पंजीकरण)
+  - रूट आवश्यक
 - **`/System/Library/LaunchAgents`**
-  - **ट्रिगर**: उपयोगकर्ता login; Apple का सुरक्षित system location
+  - **ट्रिगर**: उपयोगकर्ता लॉगिन; Apple का संरक्षित सिस्टम स्थान
 - **`/System/Library/LaunchDaemons`**
-  - **ट्रिगर**: System boot; Apple का सुरक्षित system location
+  - **ट्रिगर**: सिस्टम बूट; Apple का संरक्षित सिस्टम स्थान
 - **`~/Library/LaunchAgents`**
-  - **ट्रिगर**: दोबारा login करना
+  - **ट्रिगर**: दोबारा लॉगिन
 
-`launchd` द्वारा scan किया जाने वाला `~/Library/LaunchDaemons` location नहीं है। Per-user jobs `~/Library/LaunchAgents` में होते हैं; system daemon directory `/Library/LaunchDaemons` है। [Apple की launchd startup guide](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html) scan किए जाने वाले locations का विवरण देती है।
+`~/Library/LaunchDaemons` नाम का कोई स्थान नहीं है जिसे `launchd` स्कैन करता हो। प्रति-उपयोगकर्ता जॉब `~/Library/LaunchAgents` में होने चाहिए; सिस्टम डेमन डायरेक्टरी `/Library/LaunchDaemons` है। स्कैन किए जाने वाले स्थानों का विवरण [Apple की launchd स्टार्टअप गाइड](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html) में दिया गया है।
 
 > [!TIP]
-> एक दिलचस्प तथ्य यह है कि **`launchd`** में Mach-o section `__Text.__config` में एक embedded property list है, जिसमें अन्य प्रसिद्ध services शामिल हैं जिन्हें launchd को शुरू करना होता है। इसके अलावा, इन services में `RequireSuccess`, `RequireRun` और `RebootOnSuccess` हो सकते हैं, जिनका अर्थ है कि उन्हें चलना और सफलतापूर्वक पूरा होना आवश्यक है।
+> एक दिलचस्प तथ्य यह है कि **`launchd`** में Mach-O सेक्शन `__Text.__config` में एक एम्बेडेड प्रॉपर्टी लिस्ट होती है, जिसमें अन्य प्रसिद्ध सेवाएँ शामिल हैं जिन्हें launchd को शुरू करना होता है। इसके अलावा, इन सेवाओं में `RequireSuccess`, `RequireRun` और `RebootOnSuccess` हो सकते हैं, जिनका अर्थ है कि उन्हें चलना और सफलतापूर्वक पूरा होना आवश्यक है।
 >
-> बेशक, code signing के कारण इसे संशोधित नहीं किया जा सकता।
+> बेशक, कोड साइनिंग के कारण इसे संशोधित नहीं किया जा सकता।
 
-#### विवरण और Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation"></span>विवरण और एक्सप्लॉइटेशन
 
-**`launchd`** **पहला** **process** है जिसे OX S kernel startup पर execute करता है और shutdown पर पूरा होने वाला आख़िरी process है। इसका **PID 1** ही होना चाहिए। यह process निम्नलिखित स्थानों में मौजूद **ASEP** **plists** में दिए गए configurations को **पढ़ेगा और execute करेगा**:
+**`launchd`** OX S कर्नेल द्वारा स्टार्टअप पर निष्पादित **पहली** **प्रक्रिया** है और शटडाउन के समय समाप्त होने वाली आखिरी प्रक्रिया है। इसका **PID 1** हमेशा होना चाहिए। यह प्रक्रिया निम्न स्थानों में मौजूद **ASEP** **प्लिस्ट** में निर्दिष्ट कॉन्फ़िगरेशन को **पढ़ेगी और निष्पादित करेगी** ]:
 
-- `/Library/LaunchAgents`: Admin द्वारा install किए गए per-user agents
-- `/Library/LaunchDaemons`: Admin द्वारा install किए गए system-wide daemons
-- `/System/Library/LaunchAgents`: Apple द्वारा दिए गए per-user agents।
-- `/System/Library/LaunchDaemons`: Apple द्वारा दिए गए system-wide daemons।
+- `/Library/LaunchAgents`: एडमिन द्वारा इंस्टॉल किए गए प्रति-उपयोगकर्ता एजेंट
+- `/Library/LaunchDaemons`: एडमिन द्वारा इंस्टॉल किए गए सिस्टम-व्यापी डेमन
+- `/System/Library/LaunchAgents`: Apple द्वारा उपलब्ध कराए गए प्रति-उपयोगकर्ता एजेंट।
+- `/System/Library/LaunchDaemons`: Apple द्वारा उपलब्ध कराए गए सिस्टम-व्यापी डेमन।
 
-जब कोई उपयोगकर्ता login करता है, तो `launchd` उस उपयोगकर्ता की `~/Library/LaunchAgents` में मौजूद plists को उसी उपयोगकर्ता की permissions से load करता है। Jobs अपनी keys के अनुसार शुरू होते हैं; केवल plist load होने का अर्थ यह नहीं कि process तुरंत execute होगा।
+जब कोई उपयोगकर्ता लॉग इन करता है, तो `launchd` उस उपयोगकर्ता की अनुमतियों के साथ उसके `~/Library/LaunchAgents` में मौजूद प्लिस्ट लोड करता है। जॉब उनकी कुंजियों के अनुसार शुरू होते हैं; केवल प्लिस्ट लोड होने का अर्थ यह नहीं है कि प्रक्रिया तुरंत निष्पादित होगी।
 
-**Agents और daemons के बीच मुख्य अंतर यह है कि agents उपयोगकर्ता के login करने पर load होते हैं और daemons system startup पर load होते हैं** (क्योंकि ssh जैसी services को किसी उपयोगकर्ता के system access करने से पहले execute करना होता है)। Agents GUI का उपयोग कर सकते हैं, जबकि daemons को background में चलना होता है।
+**एजेंट और डेमन के बीच मुख्य अंतर यह है कि एजेंट उपयोगकर्ता के लॉग इन करने पर लोड होते हैं और डेमन सिस्टम स्टार्टअप पर लोड होते हैं** (क्योंकि ssh जैसी सेवाएँ हैं जिन्हें किसी भी उपयोगकर्ता के सिस्टम तक पहुँचने से पहले निष्पादित होना पड़ता है)। एजेंट GUI का उपयोग कर सकते हैं, जबकि डेमन को बैकग्राउंड में चलना होता है।
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -77,13 +77,13 @@
 </plist>
 ```
 
-`ProgramArguments` का हर element एक अलग argument होता है; `launchd` किसी एक string को shell command के रूप में parse नहीं करता। ऊपर दिए गए corrected example को लोड किए बिना `plutil -lint /path/to/example.plist` से syntax check किया जा सकता है। `ProgramArguments`, `RunAtLoad` और `KeepAlive` के लिए स्थानीय `man launchd.plist` entry देखें।
+हर `ProgramArguments` तत्व एक अलग आर्ग्युमेंट होता है; `launchd` किसी एक स्ट्रिंग को शेल कमांड के रूप में पार्स नहीं करता। ऊपर दिए गए संशोधित उदाहरण की सिंटैक्स जाँच, उसे लोड किए बिना, `plutil -lint /path/to/example.plist` का उपयोग करके की जा सकती है। `ProgramArguments`, `RunAtLoad` और `KeepAlive` के बारे में स्थानीय `man launchd.plist` प्रविष्टि देखें।
 
-#### मौजूदा jobs में file-event triggers
+#### <span class="translation-source-anchor" id="file-event-triggers-in-existing-jobs"></span>मौजूदा जॉब में फ़ाइल-इवेंट ट्रिगर
 
-**पहले से loaded** agent या daemon किसी named path में बदलाव होने पर शुरू होने के लिए `WatchPaths` का उपयोग कर सकता है। `QueueDirectories` किसी directory के non-empty रहने तक job शुरू करता है; `StartOnMount` volume mount होने पर शुरू करता है। [Apple's launchd guide](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html#//apple_ref/doc/uid/10000172i-CH2-SW9) में `WatchPaths` और `QueueDirectories` के उदाहरण शामिल हैं। Watched file में write करने से **पहले से configured job** trigger होता है; इससे arbitrary code execution केवल तभी मिलता है जब लिखने वाला व्यक्ति job के executable, script या उस data को भी control कर सके जिसे job interpret करता है। किसी scanned या registered location के बाहर नई plist लिखने मात्र से वह load नहीं होती।
+कोई **पहले से लोड किया गया** एजेंट या डेमन, किसी निर्दिष्ट पथ में बदलाव होने पर शुरू होने के लिए `WatchPaths` का उपयोग कर सकता है। `QueueDirectories` तब जॉब शुरू करता है जब कोई डायरेक्टरी खाली न हो; `StartOnMount` वॉल्यूम माउंट होने पर शुरू करता है। [Apple की launchd गाइड](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html#//apple_ref/doc/uid/10000172i-CH2-SW9) में `WatchPaths` और `QueueDirectories` के उदाहरण शामिल हैं। निगरानी की जा रही फ़ाइल में लिखने से **पहले से कॉन्फ़िगर किया गया जॉब** ट्रिगर होता है; इससे मनमाना कोड तभी निष्पादित हो सकता है जब लिखने वाला व्यक्ति जॉब के निष्पादन योग्य, स्क्रिप्ट या जॉब द्वारा समझे जाने वाले डेटा को भी नियंत्रित कर सके। किसी स्कैन किए जाने वाले या पंजीकृत स्थान से बाहर नई प्लिस्ट लिख देने मात्र से वह लोड नहीं होती।
 
-यह self-cleaning PoC एक विशिष्ट नाम वाला **temporary user agent** register करता है, केवल अपनी watched file में बदलाव करता है और agent को हटा देता है। इसे macOS 26.5.2 पर logout या restart के बिना सफलतापूर्वक चलाया गया था:
+यह स्वयं-साफ़ होने वाला PoC एक विशिष्ट नाम वाला **अस्थायी उपयोगकर्ता एजेंट** पंजीकृत करता है, केवल अपनी निगरानी वाली फ़ाइल में बदलाव करता है और एजेंट को हटा देता है। इसे macOS 26.5.2 पर लॉग आउट किए बिना या रीस्टार्ट किए बिना सफलतापूर्वक चलाया गया:
 
 ```python
 import os, pathlib, plistlib, subprocess, tempfile, time, uuid
@@ -113,30 +113,30 @@ with tempfile.TemporaryDirectory(prefix="ht-watch-") as root:
         subprocess.run(["launchctl", "bootout", f"{target}/{label}"], check=True)
 ```
 
-लोकल रन ने `watch fired: True` प्रिंट किया, और `bootout` सफल रहा। यहाँ `launchctl bootstrap` का उपयोग केवल isolated PoC के अंदर किया गया है; पहले से लोड किए गए job के लिए इसकी **ज़रूरत नहीं** है। किसी मौजूदा job का सुरक्षित आकलन करने के लिए, उसकी plist और resolved `ProgramArguments` path पढ़ें, फिर बिना उसमें कोई बदलाव किए जाँचें कि संबंधित executable या interpreted file writable है या नहीं।
+स्थानीय रन ने `watch fired: True` प्रिंट किया और `bootout` सफल हुआ। यहाँ `launchctl bootstrap` का उपयोग केवल अलग-थलग PoC के भीतर किया गया है; पहले से लोड जॉब के लिए इसकी **ज़रूरत** नहीं है। मौजूदा जॉब का सुरक्षित आकलन करने के लिए, उसकी प्लिस्ट और हल किए गए `ProgramArguments` पथ को पढ़ें, फिर बिना किसी बदलाव के जाँचें कि संबंधित निष्पादन योग्य फ़ाइल या इंटरप्रेट की जाने वाली फ़ाइल में लिखने की अनुमति है या नहीं।
 
-कुछ मामलों में, किसी **agent को user के login करने से पहले execute करना होता है**; इन्हें **PreLoginAgents** कहा जाता है। उदाहरण के लिए, login के समय assistive technology उपलब्ध कराने के लिए यह उपयोगी है। इन्हें `/Library/LaunchAgents` में भी पाया जा सकता है ([**यहाँ**](https://github.com/HelmutJ/CocoaSampleCode/tree/master/PreLoginAgents) एक उदाहरण देखें)।
+कुछ मामलों में **उपयोगकर्ता के लॉग इन करने से पहले एजेंट को निष्पादित करना आवश्यक होता है**; इन्हें **PreLoginAgents** कहा जाता है। उदाहरण के लिए, लॉगिन के समय सहायक तकनीक उपलब्ध कराने के लिए यह उपयोगी है। ये `/Library/LaunchAgents` में भी मिल सकते हैं ([**यहाँ**](https://github.com/HelmutJ/CocoaSampleCode/tree/master/PreLoginAgents) एक उदाहरण देखें)।
 
 > [!TIP]
-> नई Daemons या Agents की config files **अगले reboot के बाद या** `launchctl load <target.plist>` **का उपयोग करने पर लोड होंगी।** `.plist` extension के बिना भी plist files लोड करना **संभव है**: `launchctl -F <file>` (हालाँकि ऐसी plist files reboot के बाद अपने-आप लोड नहीं होंगी)।\
-> `launchctl unload <target.plist>` **का उपयोग करके unload करना भी** संभव है (उससे इंगित process terminate हो जाएगा),
+> नई डेमॉन या एजेंट कॉन्फ़िगरेशन फ़ाइलें **अगले रीबूट के बाद या इसका उपयोग करके लोड होंगी** `launchctl load <target.plist>` यह **भी संभव है कि .plist फ़ाइलों को उस एक्सटेंशन के बिना लोड किया जाए** `launchctl -F <file>` (हालाँकि वे plist फ़ाइलें रीबूट के बाद अपने-आप लोड नहीं होंगी)।\
+> `launchctl unload <target.plist>` का उपयोग करके **अनलोड** करना भी संभव है (इससे संदर्भित प्रक्रिया समाप्त हो जाएगी),
 >
-> यह **सुनिश्चित करने** के लिए कि कोई भी चीज़ (जैसे override) किसी **Agent** या **Daemon** को **चलने से रोक नहीं रही है**, यह चलाएँ: `sudo launchctl load -w /System/Library/LaunchDaemons/com.apple.smdb.plist`
+> यह **सुनिश्चित** करने के लिए कि कोई **भी चीज़** (जैसे कोई ओवरराइड) किसी **एजेंट** या **डेमन** को **चलने से रोक** **न** **रही हो**, यह चलाएँ: `sudo launchctl load -w /System/Library/LaunchDaemons/com.apple.smdb.plist`
 
-वर्तमान user द्वारा लोड किए गए सभी agents और daemons की सूची बनाएँ:
+वर्तमान उपयोगकर्ता द्वारा लोड किए गए सभी एजेंट और डेमन सूचीबद्ध करें:
 
 ```bash
 launchctl list
 ```
 
-#### दुर्भावनापूर्ण LaunchDaemon चेन का उदाहरण (पासवर्ड का दोबारा इस्तेमाल)
+#### <span class="translation-source-anchor" id="example-malicious-launchdaemon-chain-password-reuse"></span>दुर्भावनापूर्ण LaunchDaemon चेन का उदाहरण (पासवर्ड का पुनः उपयोग)
 
-हाल ही में एक macOS infostealer ने **कैप्चर किए गए sudo पासवर्ड** का दोबारा इस्तेमाल करके एक user agent और एक root LaunchDaemon बनाया:<sup>[[1]](#references)</sup>
+हाल के एक macOS जानकारी-चुराने वाले मैलवेयर ने यूज़र एजेंट और रूट LaunchDaemon बनाने के लिए **चुराए गए sudo पासवर्ड** का फिर से उपयोग किया:<sup>[[1]](#references)</sup>
 
-- Agent loop को `~/.agent` में लिखें और उसे executable बनाएं।
-- उस agent की ओर संकेत करने वाला plist `/tmp/starter` में जनरेट करें।
-- चुराए गए पासवर्ड का `sudo -S` के साथ दोबारा इस्तेमाल करके उसे `/Library/LaunchDaemons/com.finder.helper.plist` में कॉपी करें, `root:wheel` सेट करें और `launchctl load` से लोड करें।
-- आउटपुट को अलग करने के लिए `nohup ~/.agent >/dev/null 2>&1 &` के ज़रिए agent को चुपचाप शुरू करें।
+- एजेंट लूप को `~/.agent` में लिखें और उसे निष्पादन योग्य बनाएँ।
+- `/tmp/starter` में उस एजेंट की ओर संकेत करने वाली plist बनाएँ।
+- चुराए गए पासवर्ड का `sudo -S` के साथ फिर से उपयोग करके इसे `/Library/LaunchDaemons/com.finder.helper.plist` में कॉपी करें, `root:wheel` सेट करें और `launchctl load` से लोड करें।
+- आउटपुट को अलग करने के लिए `nohup ~/.agent >/dev/null 2>&1 &` के ज़रिए एजेंट को चुपचाप शुरू करें।
 
 ```bash
 printf '%s\n' "$pw" | sudo -S cp /tmp/starter /Library/LaunchDaemons/com.finder.helper.plist
@@ -145,74 +145,74 @@ printf '%s\n' "$pw" | sudo -S launchctl load /Library/LaunchDaemons/com.finder.h
 nohup "$HOME/.agent" >/dev/null 2>&1 &
 ```
 > [!WARNING]
-> `/Library/LaunchDaemons` में रखी गई daemon plist, उसे user ownership देने से सुरक्षित नहीं हो जाती। `launchd` को system jobs के लिए उचित ownership और permissions चाहिए होती हैं और वह असुरक्षित plist को अस्वीकार कर सकता है। Root-owned daemon आम तौर पर root के रूप में चलता है, जब तक कि उसकी configuration में कोई दूसरा account न चुना गया हो। Job का `UserName`, `GroupName`, ownership और `launchctl` diagnostics जाँचें; केवल plist के owner के नाम से execution identity का अनुमान न लगाएँ।
+> `/Library/LaunchDaemons` में रखी डेमन plist को उपयोगकर्ता का स्वामित्व देने से वह सुरक्षित नहीं हो जाती। सिस्टम जॉब के लिए `launchd` को उचित स्वामित्व और अनुमतियाँ चाहिए होती हैं और वह असुरक्षित plist को अस्वीकार कर सकता है। रूट के स्वामित्व वाला डेमन सामान्यतः रूट के रूप में चलता है, जब तक कि उसका कॉन्फ़िगरेशन किसी अन्य खाते का चयन न करे। जॉब का `UserName`, `GroupName`, स्वामित्व और `launchctl` के निदान की जाँच करें; केवल plist के मालिक के नाम से निष्पादन की पहचान का अनुमान न लगाएँ।
 
-#### launchd के बारे में अधिक जानकारी
+#### <span class="translation-source-anchor" id="more-info-about-launchd"></span>launchd के बारे में अधिक जानकारी
 
-**`launchd`**, **kernel** से शुरू होने वाली **पहली** user mode process है। इस process का शुरू होना **सफल** होना चाहिए और यह **बंद या crash नहीं हो सकती**। इसे कुछ **killing signals** से भी **सुरक्षित** रखा जाता है।
+**`launchd`** पहला **यूज़र-मोड** प्रोसेस है, जिसे **कर्नेल** शुरू करता है। प्रोसेस का शुरू होना **सफल** होना चाहिए और वह **बंद या क्रैश नहीं हो सकता**। यह कुछ **किलिंग सिग्नलों** से भी **सुरक्षित** है।
 
-`launchd` सबसे पहले इन सभी **daemons** को **start** करता है:
+`launchd` सबसे पहले जो काम करेगा, उनमें से एक है **डेमन** को **शुरू** करना, जैसे:
 
-- **समय के आधार पर चलने वाले Timer daemons**:
-  - macOS 26.5.2 में `com.apple.atrun.plist`, `/usr/libexec/atrun` को `StartInterval = 30` सेकंड के साथ चलाती है; इसकी प्रभावी enabled स्थिति plist की `Disabled` key से अलग हो सकती है, क्योंकि `launchd` overrides को अलग से रखता है।
-  - `com.vix.cron.plist`, `/usr/sbin/cron` को तब चलाती है जब `/usr/lib/cron/tabs` में jobs मौजूद हों। `com.apple.systemstats.daily` एक अलग scheduled service है, cron daemon नहीं।
-- **Network daemons**, जैसे:
-  - `org.cups.cups-lpd`: TCP (`SockType: stream`) पर `SockServiceName: printer` के साथ सुनता है
-    - SockServiceName, `/etc/services` में दिया गया port या service होना चाहिए
-  - `com.apple.xscertd.plist`: TCP port 1640 पर सुनता है
-- **Path daemons**, जो किसी निर्दिष्ट path में बदलाव होने पर चलते हैं:
-  - `com.apple.postfix.master`: `/etc/postfix/aliases` path की जाँच करता है
-- **IOKit notifications daemons**:
+- निष्पादन के समय पर आधारित **टाइमर डेमन** :
+  - macOS 26.5.2 में `com.apple.atrun.plist`, `StartInterval = 30` सेकंड के साथ `/usr/libexec/atrun` चलाती है; इसकी प्रभावी सक्षम स्थिति plist की `Disabled` कुंजी से अलग हो सकती है, क्योंकि launchd ओवरराइड अलग से रखता है।
+  - `com.vix.cron.plist`, `/usr/sbin/cron` चलाती है, जबकि `/usr/lib/cron/tabs` में जॉब होते हैं। `com.apple.systemstats.daily` एक अलग शेड्यूल की गई सेवा है, cron डेमन नहीं।
+- **नेटवर्क डेमॉन** जैसे:
+  - `org.cups.cups-lpd`: TCP पर सुनता है (`SockType: stream`), जिसमें `SockServiceName: printer` है
+    - SockServiceName या तो पोर्ट होना चाहिए या `/etc/services` की कोई सेवा
+  - `com.apple.xscertd.plist`: TCP पोर्ट 1640 पर सुनता है
+- **पाथ डेमॉन** जिन्हें किसी निर्दिष्ट पाथ में बदलाव होने पर चलाया जाता है:
+  - `com.apple.postfix.master`: `/etc/postfix/aliases` पाथ की जाँच करता है
+- **IOKit सूचना डेमॉन**:
   - `com.apple.xartstorageremoted`: `"com.apple.iokit.matching" => { "com.apple.device-attach" => { "IOMatchLaunchStream" => 1 ...`
-- **Mach port:**
-  - `com.apple.xscertd-helper.plist`: यह `MachServices` entry में `com.apple.xscertd.helper` नाम दर्शाती है
-- **UserEventAgent:**
-  - यह पिछले उदाहरण से अलग है। यह किसी विशेष event के जवाब में `launchd` से apps spawn करवाता है। हालाँकि, इस मामले में मुख्य binary `launchd` नहीं, बल्कि `/usr/libexec/UserEventAgent` है। यह SIP restricted folder `/System/Library/UserEventPlugins/` से plugins load करता है, जहाँ हर plugin अपना initialiser `XPCEventModuleInitializer` key में बताता है, या पुराने plugins के मामले में, अपने `Info.plist` की `CFPluginFactories` dict में `FB86416D-6164-2070-726F-70735C216EC0` key के तहत बताता है।
+- **Mach पोर्ट:**
+  - `com.apple.xscertd-helper.plist`: `MachServices` प्रविष्टि में `com.apple.xscertd.helper` नाम दिया गया है
+- **यूज़र इवेंट एजेंट:**
+  - यह पिछले वाले से अलग है। यह किसी खास इवेंट के जवाब में launchd से ऐप्स शुरू करवाता है। हालाँकि, इस मामले में शामिल मुख्य बाइनरी `launchd` नहीं, बल्कि `/usr/libexec/UserEventAgent` है। यह SIP द्वारा प्रतिबंधित फ़ोल्डर /System/Library/UserEventPlugins/ से प्लगइन लोड करता है, जहाँ हर प्लगइन अपनी इनिशियलाइज़र को `XPCEventModuleInitializer` कुंजी में बताता है, या पुराने प्लगइनों के मामले में, अपने `Info.plist` की `CFPluginFactories` डिक्शनरी में `FB86416D-6164-2070-726F-70735C216EC0` कुंजी के अंतर्गत।
 
-### shell startup files
+### <span class="translation-source-anchor" id="shell-startup-files"></span>शेल की स्टार्टअप फ़ाइलें
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0001/](https://theevilbit.github.io/beyond/beyond_0001/)<sup>[[2]](#references)</sup>\
-Writeup (xterm): [https://theevilbit.github.io/beyond/beyond_0018/](https://theevilbit.github.io/beyond/beyond_0018/)<sup>[[3]](#references)</sup>
+लेख: [https://theevilbit.github.io/beyond/beyond_0001/](https://theevilbit.github.io/beyond/beyond_0001/)<sup>[[2]](#references)</sup>\
+लेख (xterm): [https://theevilbit.github.io/beyond/beyond_0018/](https://theevilbit.github.io/beyond/beyond_0018/)<sup>[[3]](#references)</sup>
 
-- Sandbox bypass के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-- TCC Bypass: [✅](https://emojipedia.org/check-mark-button)
-  - लेकिन आपको ऐसा app ढूँढ़ना होगा जिसमें TCC bypass हो और जो इन files को load करने वाला shell execute करे
+- सैंडबॉक्स को बायपास करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+- TCC बायपास: [✅](https://emojipedia.org/check-mark-button)
+  - लेकिन आपको ऐसा ऐप ढूँढ़ना होगा जिसमें TCC बायपास हो और जो इन फ़ाइलों को लोड करने वाला शेल चलाए
 
-#### Locations
+#### <span class="translation-source-anchor" id="locations-1"></span>स्थान
 
-- **`~/.zshenv`** (या इसका नया compiled रूप **`~/.zshenv.zwc`**)
-  - **Trigger**: zsh का कोई भी सामान्य invocation, जिसमें noninteractive `zsh -c` भी शामिल है; `zsh -f` user startup files को skip करता है।
+- **`~/.zshenv`** (या इसका नया, कंपाइल किया हुआ संस्करण **`~/.zshenv.zwc`**)
+  - **ट्रिगर**: zsh का कोई भी सामान्य आह्वान, जिसमें नॉन-इंटरैक्टिव `zsh -c` भी शामिल है; `zsh -f` उपयोगकर्ता की स्टार्टअप फ़ाइलों को छोड़ देता है।
 - **`~/.zshrc`**
-  - **Trigger**: Interactive zsh शुरू होता है।
+  - **ट्रिगर**: इंटरैक्टिव zsh शुरू होता है।
 - **`~/.zprofile`, `~/.zlogin`**
-  - **Trigger**: Login zsh शुरू होता है; ये क्रमशः `.zshrc` से पहले और बाद में पढ़ी जाती हैं।
+  - **ट्रिगर**: लॉगिन zsh शुरू होता है; ये क्रमशः `.zshrc` से पहले और बाद में पढ़ी जाती हैं।
 - **`/etc/zshenv`, `/etc/zprofile`, `/etc/zshrc`, `/etc/zlogin`**
-  - **Trigger**: zsh के साथ terminal खोलें
-  - Root आवश्यक है
+  - **ट्रिगर**: zsh के साथ टर्मिनल खोलें
+  - रूट अनुमति आवश्यक
 - **`~/.zlogout`**
-  - **Trigger**: Login zsh सामान्य रूप से बंद होता है; हर terminal या shell के बंद होने पर नहीं।
+  - **ट्रिगर**: लॉगिन zsh सामान्य रूप से बंद होता है; हर टर्मिनल या शेल के बंद होने पर नहीं।
 - **`/etc/zlogout`**
-  - **Trigger**: zsh के साथ terminal बंद करें
-  - Root आवश्यक है
-- संभावित रूप से और जानकारी यहाँ: **`man zsh`**
+  - **ट्रिगर**: zsh के साथ टर्मिनल बंद करें
+  - रूट अनुमति आवश्यक
+- संभवतः और जानकारी यहाँ: **`man zsh`**
 - **`~/.bashrc`**
-  - **Trigger**: Interactive **non-login** Bash शुरू करें। Interactive login Bash इसे तभी पढ़ता है जब कोई login file इसे स्पष्ट रूप से source करे।
+  - **ट्रिगर**: इंटरैक्टिव **गैर-लॉगिन** Bash शुरू करें। इंटरैक्टिव लॉगिन Bash इसे तभी पढ़ता है, जब कोई लॉगिन फ़ाइल स्पष्ट रूप से इसे सोर्स करे।
 - **`~/.bash_profile`, `~/.bash_login`, `~/.profile`**
-  - **Trigger**: Login Bash शुरू करें; इस क्रम में पहली readable file चलती है। पहले की कोई भी file मौजूद होने पर `~/.profile` skip होती है।
+  - **ट्रिगर**: लॉगिन Bash शुरू करें; इस क्रम में पहली पढ़ी जा सकने वाली फ़ाइल चलती है। पहले की दोनों में से कोई फ़ाइल मौजूद होने पर `~/.profile` को छोड़ दिया जाता है।
 - **`/etc/profile`**
-  - **Trigger**: Login Bash शुरू करें; इसे बदलने के लिए root आवश्यक है।
-- **`~/.tcshrc`** या, इसके न होने पर, **`~/.cshrc`**
-  - **Trigger**: `tcsh` शुरू करें; इस Mac पर noninteractive `tcsh -c` भी शामिल है। User को वास्तव में `tcsh` चलाना होगा; यह macOS का default shell नहीं है।
+  - **ट्रिगर**: लॉगिन Bash शुरू करें; इसे बदलने के लिए रूट अनुमति आवश्यक है।
+- **`~/.tcshrc`** या, यदि यह मौजूद न हो, तो **`~/.cshrc`**
+  - **ट्रिगर**: `tcsh` शुरू करें, जिसमें इस Mac पर गैर-इंटरैक्टिव `tcsh -c` भी शामिल है। उपयोगकर्ता को वास्तव में `tcsh` चलाना होगा; यह macOS का डिफ़ॉल्ट शेल नहीं है।
 - **`~/.login`**
-  - **Trigger**: Login `tcsh` शुरू करें; यह उसकी rc file के बाद चलती है।
+  - **ट्रिगर**: rc फ़ाइल के बाद लॉगिन `tcsh` शुरू करें।
 - `~/.xinitrc`, `~/.xserverrc`, `/opt/X11/etc/X11/xinit/xinitrc.d/`
-  - **Trigger**: xterm के साथ चलने की अपेक्षा है, लेकिन यह **installed नहीं है** और install करने के बाद भी यह error आता है: xterm: `DISPLAY is not set`<sup>[[3]](#references)</sup>
+  - **ट्रिगर**: xterm के साथ ट्रिगर होने की अपेक्षा है, लेकिन यह **इंस्टॉल नहीं है** और इंस्टॉल करने के बाद भी यह त्रुटि आती है: xterm: `DISPLAY is not set`<sup>[[3]](#references)</sup>
 
-#### विवरण और Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-1"></span>विवरण और शोषण
 
-`zsh` या `bash` जैसे shell environment शुरू करने पर **कुछ startup files चलती हैं**। macOS में फिलहाल `/bin/zsh` default shell है। Terminal या SSH login या interactive shell शुरू करता है या नहीं, यह उनकी configuration पर निर्भर करता है; यह न मानें कि हर session में ऊपर दी गई हर file चलती है। macOS में `bash` और `sh` भी मौजूद हैं, लेकिन उन्हें इस्तेमाल करने के लिए स्पष्ट रूप से invoke करना पड़ता है।<sup>[[2]](#references)</sup> [zsh startup-file reference](https://zsh.sourceforge.io/Doc/Release/Files.html) में files का क्रम, `ZDOTDIR` override और `.zwc` नियम बताए गए हैं।
+`zsh` या `bash` जैसे शेल वातावरण शुरू करने पर, **कुछ स्टार्टअप फ़ाइलें चलाई जाती हैं**। macOS में वर्तमान में `/bin/zsh` डिफ़ॉल्ट शेल है। Terminal या SSH से लॉगिन अथवा इंटरैक्टिव शेल शुरू होता है या नहीं, यह उनके कॉन्फ़िगरेशन पर निर्भर करता है; यह न मानें कि हर सत्र में ऊपर दी गई सभी फ़ाइलें चलेंगी। macOS में `bash` और `sh` भी मौजूद हैं, लेकिन उपयोग के लिए उन्हें स्पष्ट रूप से चलाना पड़ता है।<sup>[[2]](#references)</sup> [zsh स्टार्टअप फ़ाइल संदर्भ](https://zsh.sourceforge.io/Doc/Release/Files.html) में क्रम, `ZDOTDIR` ओवरराइड और `.zwc` नियम निर्दिष्ट हैं।
 
-नीचे दिया गया read-only experiment macOS 26.5.2 पर एक disposable `ZDOTDIR` का इस्तेमाल करता है। यह दिखाता है कि कौन-सी user files पढ़ी गईं; किसी भी वास्तविक shell startup file में बदलाव नहीं किया गया:
+निम्नलिखित केवल-पठन प्रयोग में macOS 26.5.2 पर अस्थायी `ZDOTDIR` का उपयोग किया गया। यह दिखाता है कि उपयोगकर्ता की कौन-सी फ़ाइलें पढ़ी गईं; किसी वास्तविक शेल स्टार्टअप फ़ाइल में बदलाव नहीं किया गया:
 
 ```bash
 lab=$(mktemp -d)
@@ -227,36 +227,36 @@ done
 rm -r "$lab"
 ```
 
-देखा गया क्रम `-c`: `zshenv`; `-ic`: `zshenv zshrc`; `-lc`: `zshenv zprofile zlogin`; `-lic`: `zshenv zprofile zshrc zlogin zlogout` था। `ZDOTDIR` का वैकल्पिक डायरेक्टरी पर पहले से सेट होना ज़रूरी है; किसी भी मनमानी डायरेक्टरी में फ़ाइलें लिखना पर्याप्त नहीं है।
+देखा गया क्रम यह था: `-c`: `zshenv`; `-ic`: `zshenv zshrc`; `-lc`: `zshenv zprofile zlogin`; `-lic`: `zshenv zprofile zshrc zlogin zlogout`। `ZDOTDIR` को पहले से वैकल्पिक डायरेक्टरी पर सेट होना चाहिए; किसी मनमानी डायरेक्टरी में केवल फ़ाइलें लिख देना पर्याप्त नहीं है।
 
-[Bash का startup संदर्भ](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html) login और interactive shells में अंतर बताता है। macOS 26.5.2 टेस्ट मशीन पर, चारों user startup files वाले एक अलग `HOME` में ये परिणाम मिले: `bash -c` → कोई नहीं, `bash -ic` → `.bashrc`, `bash -lc` और `bash -lic` → केवल `.bash_profile`। `.bash_profile` हटाने पर login Bash ने `.bash_login` पढ़ा, और उसे भी हटाने पर `.profile` पढ़ा। `BASH_ENV` noninteractive Bash को किसी फ़ाइल की ओर निर्देशित कर सकता है, लेकिन यह environment variable invoking process में पहले से सेट होना चाहिए। Login Bash से स्पष्ट रूप से `exit` करने पर `~/.bash_logout` भी लोड हो सकता है।
+[Bash का स्टार्टअप संदर्भ](https://www.gnu.org/software/bash/manual/html_node/Bash-Startup-Files.html) लॉगिन शेल और इंटरैक्टिव शेल में अंतर बताता है। macOS 26.5.2 की परीक्षण मशीन पर, सभी चार उपयोगकर्ता स्टार्टअप फ़ाइलों वाले अलग-थलग `HOME` से यह परिणाम मिला: `bash -c` → कोई नहीं, `bash -ic` → `.bashrc`, `bash -lc` और `bash -lic` → केवल `.bash_profile`। `.bash_profile` हटाने पर लॉगिन Bash ने `.bash_login` पढ़ी, और उसे भी हटाने पर `.profile` पढ़ी। `BASH_ENV` गैर-इंटरैक्टिव Bash को किसी फ़ाइल की ओर निर्देशित कर सकता है, लेकिन इस पर्यावरण चर को चलाने वाली प्रक्रिया में पहले से सेट होना चाहिए। लॉगिन Bash से स्पष्ट रूप से `exit` करने पर `~/.bash_logout` भी लोड हो सकती है।
 
-स्थानीय `tcsh(1)` manual अपना अलग startup क्रम बताता है। अस्थायी `HOME` के साथ, `/bin/tcsh -c :` ने `.tcshrc` पढ़ा, या `.tcshrc` मौजूद न होने पर `.cshrc` पढ़ा। अस्थायी login `tcsh` ने `.tcshrc` और `.login` पढ़े। इन जाँचों में केवल अस्थायी फ़ाइलें बनाई और हटाई गईं।
+स्थानीय `tcsh(1)` मैनुअल में इसका अलग स्टार्टअप क्रम दिया गया है। अस्थायी `HOME` के साथ, `/bin/tcsh -c :` ने `.tcshrc` पढ़ी, या `.tcshrc` मौजूद न होने पर `.cshrc` पढ़ी। अस्थायी लॉगिन `tcsh` ने `.tcshrc` और `.login` पढ़ी। इन जाँचों में केवल अस्थायी फ़ाइलें बनाई और हटाई गईं।
 
-### फिर से खोले गए Applications
+### <span class="translation-source-anchor" id="re-opened-applications"></span>फिर से खोले गए ऐप्लिकेशन
 
 > [!CAUTION]
-> बताए गए exploitation को configure करने और logout करके फिर login करने, या यहाँ तक कि reboot करने पर भी परीक्षण में app execute नहीं हुआ। ये कार्रवाइयाँ करते समय app का चल रहा होना आवश्यक हो सकता है।
+> बताए गए एक्सप्लॉइट को कॉन्फ़िगर करने और लॉग आउट करके फिर लॉग इन करने, या यहाँ तक कि रीबूट करने पर भी, परीक्षण के दौरान ऐप निष्पादित नहीं हुआ। ये कार्रवाइयाँ करते समय ऐप का चल रहा होना ज़रूरी हो सकता है।
 
-**Writeup**: [https://theevilbit.github.io/beyond/beyond_0021/](https://theevilbit.github.io/beyond/beyond_0021/)<sup>[[4]](#references)</sup>
+**विवरण**: [https://theevilbit.github.io/beyond/beyond_0021/](https://theevilbit.github.io/beyond/beyond_0021/)<sup>[[4]](#references)</sup>
 
-- sandbox bypass करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स को बायपास करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location"></span>स्थान
 
 - **`~/Library/Preferences/ByHost/com.apple.loginwindow.<UUID>.plist`**
-  - **Trigger**: Restart पर applications फिर से खोलना
+  - **ट्रिगर**: रीस्टार्ट करने पर ऐप्लिकेशन फिर से खुलना
 
-#### विवरण और Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-2"></span>विवरण और एक्सप्लॉइटेशन
 
-फिर से खोले जाने वाले सभी applications plist `~/Library/Preferences/ByHost/com.apple.loginwindow.<UUID>.plist`<sup>[[4]](#references)</sup> में होते हैं।
+फिर से खोले जाने वाले सभी ऐप्लिकेशन plist `~/Library/Preferences/ByHost/com.apple.loginwindow.<UUID>.plist`<sup>[[4]](#references)</sup> के अंदर हैं
 
-इसलिए, फिर से खुलने वाले applications से अपना app launch करवाने के लिए, आपको बस **अपना app सूची में जोड़ना है**।
+इसलिए, फिर से खोले जाने वाले ऐप्लिकेशन से अपना ऐप लॉन्च करवाने के लिए, आपको बस **अपने ऐप को सूची में जोड़ना** होगा।
 
-UUID उस डायरेक्टरी की सूची देखकर या `ioreg -rd1 -c IOPlatformExpertDevice | awk -F'"' '/IOPlatformUUID/{print $4}'` चलाकर पाया जा सकता है।
+UUID इस डायरेक्टरी की सूची देखकर या `ioreg -rd1 -c IOPlatformExpertDevice | awk -F'"' '/IOPlatformUUID/{print $4}'` के साथ पाया जा सकता है
 
-यह जाँचने के लिए कि कौन-से applications फिर से खोले जाएँगे, आप यह कर सकते हैं:
+फिर से खोले जाने वाले ऐप्लिकेशन देखने के लिए, आप यह कर सकते हैं:
 
 ```bash
 defaults -currentHost read com.apple.loginwindow TALAppsToRelaunchAtLogin
@@ -264,7 +264,7 @@ defaults -currentHost read com.apple.loginwindow TALAppsToRelaunchAtLogin
 plutil -p ~/Library/Preferences/ByHost/com.apple.loginwindow.<UUID>.plist
 ```
 
-इस सूची में **कोई एप्लिकेशन जोड़ने के लिए** आप इसका उपयोग कर सकते हैं:
+**इस सूची में ऐप्लिकेशन जोड़ने** के लिए, आप यह इस्तेमाल कर सकते हैं:
 
 ```bash
 # Adding iTerm2
@@ -276,28 +276,28 @@ plutil -p ~/Library/Preferences/ByHost/com.apple.loginwindow.<UUID>.plist
     ~/Library/Preferences/ByHost/com.apple.loginwindow.<UUID>.plist
 ```
 
-### Terminal की प्राथमिकताएँ
+### <span class="translation-source-anchor" id="terminal-preferences"></span>टर्मिनल की प्राथमिकताएँ
 
-लेख: [https://theevilbit.github.io/beyond/beyond_0020/](https://theevilbit.github.io/beyond/beyond_0020/)<sup>[[5]](#references)</sup>
+विवरण: [https://theevilbit.github.io/beyond/beyond_0020/](https://theevilbit.github.io/beyond/beyond_0020/)<sup>[[5]](#references)</sup>
 
-- Sandbox को bypass करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-- TCC bypass: [✅](https://emojipedia.org/check-mark-button)
-  - Terminal का उपयोग करने वाले user के पास FDA permissions होती हैं
+- सैंडबॉक्स को बायपास करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+- TCC बायपास: [✅](https://emojipedia.org/check-mark-button)
+  - टर्मिनल को इसका उपयोग करने वाले उपयोगकर्ता की FDA अनुमतियाँ मिलती हैं
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-1"></span>स्थान
 
 - **`~/Library/Preferences/com.apple.Terminal.plist`**
-  - **ट्रिगर**: उस profile का उपयोग करके एक नई Terminal window या tab खोलें, जिसकी Shell settings में startup command मौजूद हो
+  - **ट्रिगर**: ऐसी प्रोफ़ाइल का उपयोग करके नया Terminal विंडो या टैब खोलना, जिसकी Shell सेटिंग में स्टार्टअप कमांड मौजूद हो
 
-#### विवरण और Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-3"></span>विवरण और एक्सप्लॉइटेशन
 
-**`~/Library/Preferences`** में Applications में user की प्राथमिकताएँ संग्रहीत होती हैं। इनमें से कुछ प्राथमिकताओं में **दूसरे applications/scripts को execute करने** के लिए configuration हो सकता है।<sup>[[5]](#references)</sup>
+**`~/Library/Preferences`** में एप्लिकेशन की उपयोगकर्ता प्राथमिकताएँ संग्रहीत होती हैं। इनमें से कुछ प्राथमिकताओं में **अन्य एप्लिकेशन/स्क्रिप्ट चलाने** का कॉन्फ़िगरेशन हो सकता है।<sup>[[5]](#references)</sup>
 
-उदाहरण के लिए, Terminal Startup में कोई command execute कर सकता है:
+उदाहरण के लिए, Terminal स्टार्टअप पर कोई कमांड चला सकता है:
 
 <figure><img src="../images/image (1148).png" alt="" width="495"><figcaption></figcaption></figure>
 
-यह config **`~/Library/Preferences/com.apple.Terminal.plist`** फ़ाइल में इस तरह दिखता है:
+यह कॉन्फ़िगरेशन फ़ाइल **`~/Library/Preferences/com.apple.Terminal.plist`** में इस तरह दिखता है:
 
 ```bash
 [...]
@@ -315,9 +315,9 @@ plutil -p ~/Library/Preferences/ByHost/com.apple.loginwindow.<UUID>.plist
 [...]
 ```
 
-यदि संबंधित profile में startup command मौजूद है और Terminal उस preference को पढ़ता है, तो उस profile का उपयोग करने वाला नया session उसे execute कर सकता है। [Apple की मौजूदा Terminal guide](https://support.apple.com/guide/terminal/trmlshll/mac) प्रति-profile **Shell → Startup** command के बारे में जानकारी देती है। उस profile का उपयोग करके नया session शुरू किए बिना केवल Terminal खोलना पर्याप्त नहीं है। नीचे दिए गए preference edits research Mac पर **नहीं** किए गए थे।
+यदि संबंधित प्रोफ़ाइल में स्टार्टअप कमांड है और Terminal उस प्राथमिकता को पढ़ता है, तो उस प्रोफ़ाइल का उपयोग करने वाला नया सत्र इसे चला सकता है। [Apple की वर्तमान Terminal मार्गदर्शिका](https://support.apple.com/guide/terminal/trmlshll/mac) हर प्रोफ़ाइल के लिए **Shell → Startup** कमांड का दस्तावेज़ देती है। उस प्रोफ़ाइल का उपयोग करने वाला नया सत्र शुरू किए बिना केवल Terminal खोलना पर्याप्त नहीं है। नीचे दिए गए प्राथमिकता बदलाव शोध वाले Mac पर **नहीं** किए गए थे।
 
-आप इसे cli से जोड़ सकते हैं:
+आप इसे CLI से इस तरह जोड़ सकते हैं:
 
 ```bash
 # Add
@@ -328,20 +328,20 @@ plutil -p ~/Library/Preferences/ByHost/com.apple.loginwindow.<UUID>.plist
 /usr/libexec/PlistBuddy -c "Set :\"Window Settings\":\"Basic\":\"CommandString\" ''" $HOME/Library/Preferences/com.apple.Terminal.plist
 ```
 
-### Terminal Scripts / अन्य file extensions
+### <span class="translation-source-anchor" id="terminal-scripts--other-file-extensions"></span>Terminal स्क्रिप्ट / अन्य फ़ाइल एक्सटेंशन
 
-- Sandbox bypass करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-- TCC bypass: [✅](https://emojipedia.org/check-mark-button)
-  - Terminal का उपयोग करने से उपयोगकर्ता की FDA permissions मिल सकती हैं
+- सैंडबॉक्स को बायपास करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+- TCC बायपास: [✅](https://emojipedia.org/check-mark-button)
+  - Terminal का उपयोगकर्ता की FDA अनुमतियों का उपयोग करना
 
-#### Location
+#### <span class="translation-source-anchor" id="location-2"></span>स्थान
 
 - **कहीं भी**
-  - **Trigger**: संबंधित `.terminal`, `.command`, या `.tool` file खोलें
+  - **ट्रिगर**: संबंधित `.terminal`, `.command` या `.tool` फ़ाइल खोलना
 
-#### Description & Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-4"></span>विवरण और शोषण
 
-यदि कोई उपयोगकर्ता **`.terminal`** settings file खोलता है, तो Terminal उसकी profile से एक session बना सकता है; executable **`.command`** और **`.tool`** files भी Terminal में खुल सकती हैं। यह file खोलने से trigger होता है; केवल Terminal खोलने से execution नहीं होता। विरासत में मिली TCC access, Terminal को मिले वास्तविक grants और किए गए operation पर निर्भर करती है। नीचे दिया गया ऐतिहासिक उदाहरण research Mac पर नहीं चलाया गया था।
+यदि कोई उपयोगकर्ता **`.terminal`** सेटिंग फ़ाइल खोलता है, तो Terminal उसकी प्रोफ़ाइल से एक सत्र बना सकता है; निष्पादन योग्य **`.command`** और **`.tool`** फ़ाइलें भी Terminal में खुल सकती हैं। यह फ़ाइल खोलने से सक्रिय होने वाला स्पष्ट ट्रिगर है, न कि केवल Terminal खोलने से होने वाला निष्पादन। विरासत में मिली TCC पहुँच Terminal को वास्तव में मिली अनुमतियों और किए जा रहे ऑपरेशन पर निर्भर करती है। नीचे दिया गया ऐतिहासिक उदाहरण शोध वाले Mac पर नहीं चलाया गया था।
 
 इसे आज़माएँ:
 
@@ -373,63 +373,63 @@ open /tmp/test.terminal
 rm -f /tmp/test.terminal /tmp/ht-terminal-file-marker
 ```
 
-आप regular shell scripts content के साथ **`.command`**, **`.tool`** extensions का भी उपयोग कर सकते हैं; ये भी Terminal में खुलेंगे।
+आप **`.command`** और **`.tool`** एक्सटेंशन भी इस्तेमाल कर सकते हैं। इनमें सामान्य शेल स्क्रिप्ट की सामग्री रखी जा सकती है और ये भी Terminal में खुलेंगी।
 
 > [!CAUTION]
-> अगर Terminal के पास **Full Disk Access** है, तो वह यह कार्रवाई पूरी कर पाएगा (ध्यान दें कि निष्पादित command Terminal window में दिखाई देगा)।
+> यदि Terminal को **Full Disk Access** प्राप्त है, तो वह यह कार्रवाई पूरी कर सकेगा (ध्यान दें कि चलाया गया कमांड Terminal विंडो में दिखाई देगा)।
 
-### Audio Plugins
+### <span class="translation-source-anchor" id="audio-plugins"></span>ऑडियो प्लगइन
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0013/](https://theevilbit.github.io/beyond/beyond_0013/)<sup>[[6]](#references)</sup>\
-Writeup: [https://posts.specterops.io/audio-unit-plug-ins-896d3434a882](https://posts.specterops.io/audio-unit-plug-ins-896d3434a882)<sup>[[7]](#references)</sup>
+लेख: [https://theevilbit.github.io/beyond/beyond_0013/](https://theevilbit.github.io/beyond/beyond_0013/)<sup>[[6]](#references)</sup>\
+लेख: [https://posts.specterops.io/audio-unit-plug-ins-896d3434a882](https://posts.specterops.io/audio-unit-plug-ins-896d3434a882)<sup>[[7]](#references)</sup>
 
-- Sandbox bypass करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-- TCC bypass: [🟠](https://emojipedia.org/large-orange-circle)
-  - आपको कुछ अतिरिक्त TCC access मिल सकता है
+- सैंडबॉक्स को बायपास करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+- TCC बायपास: [🟠](https://emojipedia.org/large-orange-circle)
+  - आपको TCC की कुछ अतिरिक्त पहुँच मिल सकती है
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-3"></span>स्थान
 
 - **`/Library/Audio/Plug-Ins/HAL`**
-  - Root आवश्यक है
-  - **Trigger**: Core Audio server एक compatible HAL device plug-in लोड करता है; server को restart करने से फिर से खोज शुरू हो सकती है
+  - रूट आवश्यक है
+  - **ट्रिगर**: Core Audio सर्वर किसी संगत HAL डिवाइस प्लग-इन को लोड करता है; सर्वर रीस्टार्ट करने पर उसे फिर से खोजा जा सकता है
 - **`/Library/Audio/Plug-ins/Components`**
-  - Root आवश्यक है
-  - **Trigger**: कोई audio host इंस्टॉल किए गए Audio Unit को खोजता और instantiate करता है
+  - रूट आवश्यक है
+  - **ट्रिगर**: कोई ऑडियो होस्ट इंस्टॉल किए गए Audio Unit को खोजता और इंस्टैंशिएट करता है
 - **`~/Library/Audio/Plug-ins/Components`**
-  - **Trigger**: कोई audio host इंस्टॉल किए गए Audio Unit को खोजता और instantiate करता है
+  - **ट्रिगर**: कोई ऑडियो होस्ट इंस्टॉल किए गए Audio Unit को खोजता और इंस्टैंशिएट करता है
 - **`/System/Library/Components`**
-  - Apple द्वारा दिया गया, system-protected स्थान
-  - **Trigger**: कोई audio host मेल खाते system component को instantiate करता है
+  - Apple द्वारा दिया गया, सिस्टम-संरक्षित स्थान
+  - **ट्रिगर**: कोई ऑडियो होस्ट मेल खाते सिस्टम घटक को इंस्टैंशिएट करता है
 
-#### विवरण
+#### <span class="translation-source-anchor" id="description"></span>विवरण
 
-पिछले writeups के अनुसार, **कुछ audio plugins compile** करके उन्हें लोड करवाना संभव है।<sup>[[6]](#references)[[7]](#references)</sup>
+पिछले लेखों के अनुसार, **कुछ ऑडियो प्लग-इन संकलित करना** और उन्हें लोड करवाना संभव है।<sup>[[6]](#references)[[7]](#references)</sup>
 
-HAL device plug-ins और Audio Units के load paths अलग-अलग हैं। [Apple की Audio Unit hosting guide](https://developer.apple.com/library/archive/documentation/MusicAudio/Conceptual/CoreAudioOverview/ARoadmaptoCommonTasks/ARoadmaptoCommonTasks.html) के अनुसार, host को कोई component ढूँढकर instantiate करना होगा; किसी scan directory में उसे copy करने या `coreaudiod` को restart करने से अपने-आप यह साबित नहीं होता कि वह execute हुआ। AUv2 plug-ins host process में चलते हैं, जबकि [Apple की मौजूदा Audio Unit guidance](https://developer.apple.com/documentation/audiotoolbox/incorporating-audio-effects-and-instruments) के अनुसार macOS पर AUv3 default रूप से अलग process में चलता है। Signature, sandbox और library-validation gates, host पर निर्भर करते हैं। Research Mac पर कोई audio plug-in इंस्टॉल या execute नहीं किया गया।
+HAL डिवाइस प्लग-इन और Audio Unit, लोड होने के अलग-अलग रास्ते हैं। [Apple की Audio Unit होस्टिंग गाइड](https://developer.apple.com/library/archive/documentation/MusicAudio/Conceptual/CoreAudioOverview/ARoadmaptoCommonTasks/ARoadmaptoCommonTasks.html) के अनुसार, होस्ट को किसी घटक को ढूँढ़कर इंस्टैंशिएट करना होता है; उसे स्कैन डायरेक्टरी में कॉपी करने या `coreaudiod` को रीस्टार्ट करने से अपने-आप यह साबित नहीं होता कि वह चला है। AUv2 प्लग-इन होस्ट प्रक्रिया में चलते हैं, जबकि [Apple के मौजूदा Audio Unit दिशानिर्देश](https://developer.apple.com/documentation/audiotoolbox/incorporating-audio-effects-and-instruments) के अनुसार macOS पर AUv3 डिफ़ॉल्ट रूप से एक अलग प्रक्रिया में चलता है। हस्ताक्षर, सैंडबॉक्स और लाइब्रेरी-सत्यापन की शर्तें होस्ट पर निर्भर करती हैं। शोध वाले Mac पर कोई ऑडियो प्लग-इन इंस्टॉल या निष्पादित नहीं किया गया।
 
-### CoreMIDI Drivers (MIDIServer)
+### <span class="translation-source-anchor" id="coremidi-drivers-midiserver"></span>CoreMIDI ड्राइवर (MIDIServer)
 
-Writeup: [https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/](https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/)<sup>[[53]](#references)</sup>
+लेख: [https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/](https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/)<sup>[[53]](#references)</sup>
 
-- Sandbox bypass करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-  - आपका code आपके app के sandbox में नहीं, बल्कि `MIDIServer` process के अंदर चलता है
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
-  - `MIDIServer` अपने अलग `seatbelt` sandbox profile के अंतर्गत चलता है
+- सैंडबॉक्स को बायपास करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+  - आपका कोड आपके ऐप के सैंडबॉक्स में नहीं, बल्कि `MIDIServer` प्रक्रिया के अंदर चलता है
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
+  - `MIDIServer` अपने अलग `seatbelt` सैंडबॉक्स प्रोफ़ाइल में चलता है
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-4"></span>स्थान
 
 - **`~/Library/Audio/MIDI Drivers/*.plugin`**
-  - Root आवश्यक नहीं है (user-writable)
-  - **Trigger**: `MIDIServer` दोबारा शुरू होता है। पहली बार कोई process CoreMIDI का उपयोग करता है, तो यह on demand लॉन्च होता है (*Audio MIDI Setup*, GarageBand, कोई DAW, या WebMIDI का उपयोग करने वाला कोई page खोलने पर)
+  - रूट की आवश्यकता नहीं (उपयोगकर्ता द्वारा लिखने योग्य)
+  - **ट्रिगर**: `MIDIServer` शुरू होता है या फिर से शुरू होता है। जब कोई प्रक्रिया पहली बार CoreMIDI का उपयोग करती है, तो यह मांग पर लॉन्च होता है (*Audio MIDI Setup*, GarageBand, कोई DAW या WebMIDI का उपयोग करने वाला पेज खोलने पर)
 - **`/Library/Audio/MIDI Drivers/*.plugin`**
-  - Root आवश्यक है
-  - **Trigger**: ऊपर जैसा ही
+  - रूट की आवश्यकता है
+  - **ट्रिगर**: ऊपर जैसा ही
 
-#### विवरण और Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-5"></span>विवरण और शोषण
 
-Apple का `MIDIServer` (`/System/Library/Frameworks/CoreMIDI.framework/MIDIServer`), `Audio/MIDI Drivers` directories से MIDI **driver** bundles लोड करता है। यह binary Apple-signed है, लेकिन इसके साथ `com.apple.security.cs.disable-library-validation` entitlement आता है, इसलिए यह **unsigned या किसी दूसरी team द्वारा ad-hoc signed** bundle लोड कर सकता है। इससे **root के बिना**, Apple के स्वामित्व वाले एक अलग process के अंदर code execution मिलता है।<sup>[[53]](#references)</sup>
+Apple का `MIDIServer` (`/System/Library/Frameworks/CoreMIDI.framework/MIDIServer`) `Audio/MIDI Drivers` डायरेक्टरी से MIDI **ड्राइवर** बंडल लोड करता है। यह बाइनरी Apple द्वारा हस्ताक्षरित है, लेकिन इसके साथ `com.apple.security.cs.disable-library-validation` एंटाइटलमेंट आता है, इसलिए यह ऐसे बंडल को लोड करेगा जो **अहस्ताक्षरित हो या किसी दूसरी टीम द्वारा तदर्थ रूप से हस्ताक्षरित हो**, जिससे एक अलग, Apple के स्वामित्व वाली प्रक्रिया के भीतर **रूट के बिना** कोड निष्पादन होता है।<sup>[[53]](#references)</sup>
 
-macOS 26 पर सत्यापित (केवल पढ़ने के लिए):
+macOS 26 पर सत्यापित (केवल-पठन):
 
 ```bash
 # user-writable, no root needed
@@ -438,22 +438,22 @@ codesign -d --entitlements :- /System/Library/Frameworks/CoreMIDI.framework/MIDI
   | grep disable-library-validation              # -> com.apple.security.cs.disable-library-validation
 ```
 
-Driver एक standard bundle है जो `MIDIDriverInterface` factory export करता है; payload को factory/constructor में रखने से यह `MIDIServer` द्वारा drivers enumerate करते ही चलने लगता है। इसे build करें, `~/Library/Audio/MIDI Drivers/Evil.plugin` के रूप में रखें, फिर logout/reboot किए बिना load trigger करें:
+ड्राइवर एक मानक बंडल होता है जो `MIDIDriverInterface` फ़ैक्टरी एक्सपोर्ट करता है; पेलोड को फ़ैक्टरी/कंस्ट्रक्टर में रखने से यह `MIDIServer` द्वारा ड्राइवरों की गणना करते ही चलने लगता है। इसे बनाएं, `~/Library/Audio/MIDI Drivers/Evil.plugin` के रूप में रखें, फिर लॉग आउट या रीबूट किए बिना लोड ट्रिगर करें:
 
 ```bash
 # starts MIDIServer, which scans the driver directories
 open -a "Audio MIDI Setup"
 ```
 
-### QuickLook Plugins
+### <span class="translation-source-anchor" id="quicklook-plugins"></span>QuickLook प्लगइन
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0012/](https://theevilbit.github.io/beyond/beyond_0012/)<sup>[[8]](#references)</sup>
+लेखन: [https://theevilbit.github.io/beyond/beyond_0012/](https://theevilbit.github.io/beyond/beyond_0012/)<sup>[[8]](#references)</sup>
 
-- sandbox bypass करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-- TCC bypass: [🟠](https://emojipedia.org/large-orange-circle)
-  - आपको कुछ अतिरिक्त TCC access मिल सकता है
+- सैंडबॉक्स को बायपास करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+- TCC बायपास: [🟠](https://emojipedia.org/large-orange-circle)
+  - आपको कुछ अतिरिक्त TCC एक्सेस मिल सकती है
 
-#### Location
+#### <span class="translation-source-anchor" id="location-5"></span>स्थान
 
 - `/System/Library/QuickLook`
 - `/Library/QuickLook`
@@ -461,30 +461,30 @@ Writeup: [https://theevilbit.github.io/beyond/beyond_0012/](https://theevilbit.g
 - `/Applications/AppNameHere/Contents/Library/QuickLook/`
 - `~/Applications/AppNameHere/Contents/Library/QuickLook/`
 
-#### विवरण और Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-6"></span>विवरण और शोषण
 
-QuickLook plugins तब execute हो सकते हैं, जब आप **किसी फ़ाइल का preview trigger करते हैं** (Finder में फ़ाइल चुनकर space bar दबाएँ) और उस फ़ाइल type को support करने वाला **plugin** installed हो।<sup>[[8]](#references)</sup>
+QuickLook प्लगइन तब निष्पादित किए जा सकते हैं जब आप **किसी फ़ाइल का पूर्वावलोकन ट्रिगर करते हैं** (Finder में फ़ाइल चुनकर स्पेस बार दबाएं) और **उस फ़ाइल प्रकार का समर्थन करने वाला प्लगइन** इंस्टॉल हो।<sup>[[8]](#references)</sup>
 
-अपना QuickLook plugin compile करना, उसे load करने के लिए पिछली locations में से किसी एक पर रखना, और फिर किसी supported फ़ाइल पर जाकर उसे trigger करने के लिए space दबाना संभव है।
+आप अपना QuickLook प्लगइन कंपाइल कर सकते हैं, उसे लोड करने के लिए पिछली जगहों में से किसी एक पर रख सकते हैं, फिर किसी समर्थित फ़ाइल पर जाकर उसे ट्रिगर करने के लिए स्पेस दबा सकते हैं।
 
-ये paths legacy `.qlgenerator` bundles को संदर्भित करते हैं; [Apple की Quick Look architecture guide](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/Quicklook_Programming_Guide/Articles/QLArchitecture.html) search order और matching file types का विवरण देती है। मौजूदा Quick Look **app extensions** किसी app के साथ package किए जाते हैं और उनके registration तथा execution के नियम अलग होते हैं। किसी generator का मौजूद होना यह साबित नहीं करता कि type selection में वही चुना जाएगा या उसका code Finder के भीतर ही चलेगा। Legacy generator path की समीक्षा documentation और directory में उसकी मौजूदगी के आधार पर की गई; research Mac पर कोई generator install या load नहीं किया गया था।
+ये पथ पुराने `.qlgenerator` बंडलों के लिए हैं; [Apple की Quick Look आर्किटेक्चर गाइड](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/Quicklook_Programming_Guide/Articles/QLArchitecture.html) खोज क्रम और मेल खाने वाले फ़ाइल प्रकारों का विवरण देती है। वर्तमान Quick Look **ऐप एक्सटेंशन** किसी ऐप के साथ पैकेज किए जाते हैं और उनके पंजीकरण तथा निष्पादन के नियम अलग होते हैं। किसी जनरेटर की मौजूदगी से यह साबित नहीं होता कि वह टाइप चयन में जीतता है या उसका कोड Finder में ही चलता है। लेगेसी जनरेटर पथ की समीक्षा दस्तावेज़ों और निर्देशिका की मौजूदगी के आधार पर की गई; शोध Mac पर कोई जनरेटर इंस्टॉल या लोड नहीं किया गया।
 
-### ~~Login/Logout Hooks~~
+### <span class="translation-source-anchor" id="loginlogout-hooks"></span>~~लॉगिन/लॉगआउट हुक~~
 
 > [!CAUTION]
-> यह मेरे लिए काम नहीं किया—न user LoginHook के साथ, न root LogoutHook के साथ।
+> यह मेरे लिए काम नहीं किया—न उपयोगकर्ता LoginHook के साथ, न रूट LogoutHook के साथ
 
-**Writeup**: [https://theevilbit.github.io/beyond/beyond_0022/](https://theevilbit.github.io/beyond/beyond_0022/)<sup>[[9]](#references)</sup>
+**विवरण**: [https://theevilbit.github.io/beyond/beyond_0022/](https://theevilbit.github.io/beyond/beyond_0022/)<sup>[[9]](#references)</sup>
 
-- sandbox bypass करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स को बायपास करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Location
+#### <span class="translation-source-anchor" id="location-6"></span>स्थान
 
-- आपको `defaults write com.apple.loginwindow LoginHook /Users/$USER/hook.sh` जैसा कुछ execute कर पाने में सक्षम होना होगा।
-  - `Lo` में स्थित `~/Library/Preferences/com.apple.loginwindow.plist`
+- आपको `defaults write com.apple.loginwindow LoginHook /Users/$USER/hook.sh` जैसा कुछ निष्पादित करने में सक्षम होना होगा
+  - `Lo` `~/Library/Preferences/com.apple.loginwindow.plist` में स्थित है
 
-ये deprecated हैं, लेकिन user के login करने पर commands execute करने के लिए इस्तेमाल किए जा सकते हैं।<sup>[[9]](#references)</sup>
+ये अप्रचलित हैं, लेकिन उपयोगकर्ता के लॉग इन करने पर कमांड निष्पादित करने के लिए इस्तेमाल किए जा सकते हैं।<sup>[[9]](#references)</sup>
 
 ```bash
 cat > $HOME/hook.sh << EOF
@@ -496,7 +496,7 @@ defaults write com.apple.loginwindow LoginHook /Users/$USER/hook.sh
 defaults write com.apple.loginwindow LogoutHook /Users/$USER/hook.sh
 ```
 
-यह सेटिंग `/Users/$USER/Library/Preferences/com.apple.loginwindow.plist` में संग्रहीत होती है।
+यह सेटिंग `/Users/$USER/Library/Preferences/com.apple.loginwindow.plist` में संग्रहीत होती है
 
 ```bash
 defaults read /Users/$USER/Library/Preferences/com.apple.loginwindow.plist
@@ -517,44 +517,44 @@ defaults delete com.apple.loginwindow LoginHook
 defaults delete com.apple.loginwindow LogoutHook
 ```
 
-root user वाला यहाँ स्टोर होता है: **`/private/var/root/Library/Preferences/com.apple.loginwindow.plist`**
+रूट उपयोगकर्ता वाला **`/private/var/root/Library/Preferences/com.apple.loginwindow.plist`** में संग्रहीत होता है
 
-## Conditional Sandbox Bypass
+## <span class="translation-source-anchor" id="conditional-sandbox-bypass"></span>सशर्त सैंडबॉक्स बायपास
 
 > [!TIP]
-> यहाँ आपको **sandbox bypass** के लिए उपयोगी start locations मिलेंगे, जिनकी मदद से आप किसी चीज़ को **फ़ाइल में लिखकर** और **बहुत आम न होने वाली स्थितियों**—जैसे विशिष्ट **programs installed होना, उपयोगकर्ता की "असामान्य" कार्रवाइयाँ** या environments—की अपेक्षा करके उसे आसानी से execute कर सकते हैं।
+> यहाँ आपको ऐसे शुरुआती स्थान मिलेंगे जो **सैंडबॉक्स बायपास** के लिए उपयोगी हैं। इनके ज़रिए आप बस किसी चीज़ को **फ़ाइल में लिखकर** निष्पादित कर सकते हैं और विशिष्ट **इंस्टॉल किए गए प्रोग्रामों, उपयोगकर्ता की "असामान्य" गतिविधियों** या परिवेश जैसी **बहुत आम न होने वाली स्थितियों** पर निर्भर रह सकते हैं।
 
-### Cron
+### <span class="translation-source-anchor" id="cron"></span>क्रॉन
 
-**Writeup**: [https://theevilbit.github.io/beyond/beyond_0004/](https://theevilbit.github.io/beyond/beyond_0004/)<sup>[[10]](#references)</sup>
+**विवरण**: [https://theevilbit.github.io/beyond/beyond_0004/](https://theevilbit.github.io/beyond/beyond_0004/)<sup>[[10]](#references)</sup>
 
-- sandbox bypass के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-  - हालाँकि, आपको `crontab` binary execute करने में सक्षम होना होगा
-  - या आपके पास root access होना चाहिए
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स को बायपास करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+  - हालाँकि, आपको `crontab` बाइनरी निष्पादित करने में सक्षम होना होगा
+  - या रूट होना होगा
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Location
+#### <span class="translation-source-anchor" id="location-7"></span>स्थान
 
 - **`/usr/lib/cron/tabs/`**
-  - सीधे write access के लिए root आवश्यक है। अगर आप `crontab <file>` execute कर सकते हैं, तो root आवश्यक नहीं है।
-  - **Trigger**: installed crontab में schedule। `at` और `periodic` नीचे अलग mechanisms हैं।
+  - सीधे लिखने की पहुँच के लिए रूट होना आवश्यक है। यदि आप `crontab <file>` निष्पादित कर सकते हैं, तो रूट की आवश्यकता नहीं है
+  - **ट्रिगर**: इंस्टॉल किए गए crontab में शेड्यूल। `at` और `periodic` नीचे अलग-अलग तंत्र हैं।
 
-#### Description & Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-7"></span>विवरण और शोषण
 
-इस command से **वर्तमान user** के cron jobs की सूची देखें:
+**वर्तमान उपयोगकर्ता** के cron jobs की सूची इस कमांड से देखें:
 
 ```bash
 crontab -l
 ```
 
-system cron daemon के launchd plist में `/usr/lib/cron/tabs` के लिए `QueueDirectories` entry है; installed user crontabs वहीं रखे जाते हैं। दूसरे users के crontabs की जाँच के लिए root access चाहिए:
+सिस्टम के cron daemon की launchd plist में `QueueDirectories` प्रविष्टि `/usr/lib/cron/tabs` के लिए है; इंस्टॉल किए गए उपयोगकर्ता crontab वहीं रखे जाते हैं। अन्य उपयोगकर्ताओं के crontab देखने के लिए root की आवश्यकता होती है:
 
 ```bash
 plutil -p /System/Library/LaunchDaemons/com.vix.cron.plist
 ls -ld /usr/lib/cron/tabs
 ```
 
-एक disposable account में, `crontab` के साथ केवल marker वाली user cron entry इंस्टॉल की जा सकती है और उसे देखने के बाद हटाया जा सकता है। `crontab <file>` चलाने से account की पूरी मौजूदा crontab **बदल जाती है**, इसलिए यदि account disposable नहीं है, तो उसे सेव करके बाद में restore करें:<sup>[[10]](#references)</sup>
+अस्थायी खाते में, केवल marker वाली उपयोगकर्ता cron प्रविष्टि को `crontab` से इंस्टॉल किया जा सकता है और उसे देखने के बाद हटाया जा सकता है। `crontab <file>` चलाने से **खाते का पूरा मौजूदा crontab बदल जाता है**, इसलिए यदि खाता अस्थायी नहीं है, तो पहले उसे सहेजें और बाद में बहाल करें:<sup>[[10]](#references)</sup>
 
 ```bash
 lab=$(mktemp -d)
@@ -573,24 +573,24 @@ test -e "$lab/ran" && echo 'cron fired'
 
 ### iTerm2
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0002/](https://theevilbit.github.io/beyond/beyond_0002/)<sup>[[11]](#references)</sup>
+लेख: [https://theevilbit.github.io/beyond/beyond_0002/](https://theevilbit.github.io/beyond/beyond_0002/)<sup>[[11]](#references)</sup>
 
-- sandbox bypass करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-- TCC bypass: [✅](https://emojipedia.org/check-mark-button)
-  - iTerm2 को पहले से TCC permissions मिली हुई थीं
+- सैंडबॉक्स को बायपास करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+- TCC बायपास: [✅](https://emojipedia.org/check-mark-button)
+  - iTerm2 को पहले TCC अनुमतियाँ मिली हुई थीं
 
-#### Locations
+#### <span class="translation-source-anchor" id="locations-2"></span>स्थान
 
 - **`~/Library/Application Support/iTerm2/Scripts/AutoLaunch`**
-  - **Trigger**: उस फ़ोल्डर में मौजूद योग्य Python API script के साथ iTerm2 शुरू करें
+  - **ट्रिगर**: उस फ़ोल्डर में मौजूद योग्य Python API स्क्रिप्ट के साथ iTerm2 शुरू करें
 - **`~/Library/Application Support/iTerm2/Scripts/AutoLaunch.scpt`**
-  - **Trigger**: iTerm2 शुरू करें; AppleScript startup hook का दस्तावेज़ अलग से दिया गया है
+  - **ट्रिगर**: iTerm2 शुरू करें; AppleScript स्टार्टअप हुक का दस्तावेज़ अलग से दिया गया है
 - **`~/Library/Preferences/com.googlecode.iterm2.plist`**
-  - **Trigger**: ऐसा profile चुनकर session बनाएं जिसका command या initial text payload को invoke करता हो
+  - **ट्रिगर**: ऐसी प्रोफ़ाइल सेशन बनाएँ जिसका कमांड या शुरुआती टेक्स्ट पेलोड चलाता हो
 
-#### Description & Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-8"></span>विवरण और शोषण
 
-[मौजूदा iTerm2 Python API guide](https://iterm2.com/python-api/tutorial/running.html#auto-run-scripts) `~/Library/Application Support/iTerm2/Scripts/AutoLaunch` में auto-run **Python** scripts का दस्तावेज़ देता है। यह साबित नहीं करता कि उस फ़ोल्डर में मौजूद कोई भी `.sh` executable फ़ाइल चल जाएगी। एक अस्थायी account में, इसे `~/Library/Application Support/iTerm2/Scripts/AutoLaunch/ht-marker.py` के रूप में सेव करें:
+[वर्तमान iTerm2 Python API गाइड](https://iterm2.com/python-api/tutorial/running.html#auto-run-scripts) `~/Library/Application Support/iTerm2/Scripts/AutoLaunch` में स्वतः चलने वाली **Python** स्क्रिप्टों का दस्तावेज़ देता है। यह इस बात की पुष्टि नहीं करता कि उस फ़ोल्डर में मौजूद कोई भी निष्पादन योग्य `.sh` फ़ाइल चलती है। अस्थायी खाते के लिए, इसे `~/Library/Application Support/iTerm2/Scripts/AutoLaunch/ht-marker.py` के रूप में सहेजें:
 
 ```python
 import iterm2
@@ -602,21 +602,21 @@ async def main(connection):
 iterm2.run_until_complete(main)
 ```
 
-[वर्तमान iTerm2 AppleScript गाइड](https://iterm2.com/documentation-scripting.html) `~/Library/Application Support/iTerm2/Scripts/AutoLaunch.scpt` को अलग से दस्तावेज़ित करती है। इसमें पुराने `~/Library/Application Support/iTerm/Scripts/AutoLaunch.scpt` का विकल्प भी है, जिसका उपयोग तब किया जाता है जब आधुनिक फ़ोल्डर मौजूद न हो। केवल marker वाला AppleScript इस प्रकार है:
+[वर्तमान iTerm2 AppleScript गाइड](https://iterm2.com/documentation-scripting.html) में अलग से `~/Library/Application Support/iTerm2/Scripts/AutoLaunch.scpt` का दस्तावेज़ दिया गया है, जब आधुनिक फ़ोल्डर मौजूद न हो, तो पुराने `~/Library/Application Support/iTerm/Scripts/AutoLaunch.scpt` को वैकल्पिक रूप से इस्तेमाल किया जाता है। केवल marker वाला AppleScript यह है:
 
 ```applescript
 do shell script "touch /tmp/iterm2-autolaunchscpt"
 ```
 
-इन script examples को iTerm2 के documentation के अनुसार जाँचा गया था; इन्हें सक्रिय desktop session में नहीं चलाया गया। Disposable account में परीक्षण करने के बाद, test script और `/tmp/ht-iterm-autolaunch-marker` या `/tmp/iterm2-autolaunchscpt` को हटा दें।
+इन स्क्रिप्ट उदाहरणों की जाँच iTerm2 के दस्तावेज़ों के आधार पर की गई थी, सक्रिय डेस्कटॉप सत्र में चलाकर नहीं। अस्थायी खाते में परीक्षण के बाद, परीक्षण स्क्रिप्ट और क्रमशः `/tmp/ht-iterm-autolaunch-marker` या `/tmp/iterm2-autolaunchscpt` हटा दें।
 
-**`~/Library/Preferences/com.googlecode.iterm2.plist`** में स्थित iTerm2 preferences, profile command या initial text निर्दिष्ट कर सकती हैं। बाद वाला session में टाइप किया जाता है; इसका execution इस बात पर निर्भर करता है कि कोई shell इसकी व्याख्या करे। [iTerm2 का profile documentation](https://iterm2.com/documentation-preferences-profiles-general.html) उस command का वर्णन करता है जो उस profile के साथ नया session बनने पर चलती है।
+**`~/Library/Preferences/com.googlecode.iterm2.plist`** में स्थित iTerm2 प्राथमिकताओं में प्रोफ़ाइल कमांड या शुरुआती टेक्स्ट निर्दिष्ट किया जा सकता है। बाद वाला किसी सेशन में टाइप किया जाता है; उसका निष्पादन इस पर निर्भर करता है कि कोई shell उसकी व्याख्या करे। [iTerm2 के प्रोफ़ाइल दस्तावेज़](https://iterm2.com/documentation-preferences-profiles-general.html) में बताया गया है कि उस प्रोफ़ाइल के साथ नया सेशन बनने पर कौन-सा कमांड चलता है।
 
-यह setting iTerm2 settings में configure की जा सकती है:
+यह सेटिंग iTerm2 की सेटिंग्ज़ में कॉन्फ़िगर की जा सकती है:
 
 <figure><img src="../images/image (37).png" alt="" width="563"><figcaption></figcaption></figure>
 
-और command preferences में दिखाई देती है:
+और कमांड प्राथमिकताओं में दिखाई देता है:
 
 ```bash
 plutil -p com.googlecode.iterm2.plist
@@ -628,25 +628,25 @@ plutil -p com.googlecode.iterm2.plist
       "Initial Text" => "touch /tmp/iterm-start-command"
 ```
 
-सुरक्षित आकलन के लिए, iTerm2 settings में चुनी गई profile की जाँच करें या उसकी preference file की प्रति पढ़ें। किसी live profile में `Initial Text` बदलने से उपयोगकर्ता के sessions प्रभावित होंगे, इसलिए research Mac पर कोई preference नहीं बदली गई।
+सुरक्षित आकलन के लिए, iTerm2 सेटिंग में चुनी गई प्रोफ़ाइल की जाँच करें या उसकी प्राथमिकता फ़ाइल की एक प्रति पढ़ें। चालू प्रोफ़ाइल में `Initial Text` बदलने से उपयोगकर्ता के सत्र प्रभावित होंगे, इसलिए शोध Mac पर कोई प्राथमिकता नहीं बदली गई।
 
 ### xbar
 
-लेख: [https://theevilbit.github.io/beyond/beyond_0007/](https://theevilbit.github.io/beyond/beyond_0007/)<sup>[[12]](#references)</sup>
+विवरण: [https://theevilbit.github.io/beyond/beyond_0007/](https://theevilbit.github.io/beyond/beyond_0007/)<sup>[[12]](#references)</sup>
 
-- sandbox bypass करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+- सैंडबॉक्स को बायपास करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
   - लेकिन xbar इंस्टॉल होना चाहिए
-- TCC bypass: [✅](https://emojipedia.org/check-mark-button)
-  - यह Accessibility permissions का अनुरोध करता है
+- TCC बायपास: [✅](https://emojipedia.org/check-mark-button)
+  - यह Accessibility अनुमतियों का अनुरोध करता है
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-8"></span>स्थान
 
 - **`~/Library/Application\ Support/xbar/plugins/`**
-  - **ट्रिगर**: xbar के निष्पादित होते ही
+  - **ट्रिगर**: xbar चलने के बाद
 
-#### विवरण
+#### <span class="translation-source-anchor" id="description-1"></span>विवरण
 
-अगर लोकप्रिय प्रोग्राम [**xbar**](https://github.com/matryer/xbar) इंस्टॉल है, तो **`~/Library/Application\ Support/xbar/plugins/`** में एक shell script लिखी जा सकती है, जिसे xbar शुरू होने पर निष्पादित किया जाएगा:<sup>[[12]](#references)</sup>
+अगर लोकप्रिय प्रोग्राम [**xbar**](https://github.com/matryer/xbar) इंस्टॉल है, तो **`~/Library/Application\ Support/xbar/plugins/`** में एक शेल स्क्रिप्ट लिखना संभव है, जो xbar शुरू होने पर चलेगी:<sup>[[12]](#references)</sup>
 
 ```bash
 cat > "$HOME/Library/Application Support/xbar/plugins/a.sh" << EOF
@@ -658,23 +658,23 @@ chmod +x "$HOME/Library/Application Support/xbar/plugins/a.sh"
 
 ### Hammerspoon
 
-**Writeup**: [https://theevilbit.github.io/beyond/beyond_0008/](https://theevilbit.github.io/beyond/beyond_0008/)<sup>[[13]](#references)</sup>
+**विवरण**: [https://theevilbit.github.io/beyond/beyond_0008/](https://theevilbit.github.io/beyond/beyond_0008/)<sup>[[13]](#references)</sup>
 
-- sandbox bypass करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+- सैंडबॉक्स को बायपास करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
   - लेकिन Hammerspoon इंस्टॉल होना चाहिए
-- TCC bypass: [✅](https://emojipedia.org/check-mark-button)
-  - यह Accessibility permissions मांगता है
+- TCC बायपास: [✅](https://emojipedia.org/check-mark-button)
+  - यह Accessibility अनुमतियों का अनुरोध करता है
 
-#### Location
+#### <span class="translation-source-anchor" id="location-9"></span>स्थान
 
 - **`~/.hammerspoon/init.lua`**
-  - **Trigger**: Hammerspoon execute होते ही
+  - **ट्रिगर**: hammerspoon चलने के बाद
 
-#### Description
+#### <span class="translation-source-anchor" id="description-2"></span>विवरण
 
-[**Hammerspoon**](https://github.com/Hammerspoon/hammerspoon) **macOS** के लिए एक automation platform है, जो अपने कामकाज के लिए **LUA scripting language** का उपयोग करता है। विशेष रूप से, यह पूर्ण AppleScript code को integrate करने और shell scripts execute करने का समर्थन करता है, जिससे इसकी scripting capabilities काफी बढ़ जाती हैं।<sup>[[13]](#references)</sup>
+[**Hammerspoon**](https://github.com/Hammerspoon/hammerspoon), **macOS** के लिए एक स्वचालन प्लेटफ़ॉर्म है, जो अपने कामकाज के लिए **LUA स्क्रिप्टिंग भाषा** का उपयोग करता है। विशेष रूप से, यह संपूर्ण AppleScript कोड के एकीकरण और शेल स्क्रिप्ट चलाने का समर्थन करता है, जिससे इसकी स्क्रिप्टिंग क्षमताएँ काफ़ी बढ़ जाती हैं।<sup>[[13]](#references)</sup>
 
-ऐप `~/.hammerspoon/init.lua` नाम की एक फ़ाइल खोजता है और शुरू होने पर script execute हो जाएगी।
+ऐप एक ही फ़ाइल, `~/.hammerspoon/init.lua`, खोजता है और शुरू होने पर स्क्रिप्ट चलाता है।
 
 ```bash
 mkdir -p "$HOME/.hammerspoon"
@@ -685,36 +685,36 @@ EOF
 
 ### BetterTouchTool
 
-- Sandbox bypass करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+- सैंडबॉक्स को बायपास करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
   - लेकिन BetterTouchTool इंस्टॉल होना चाहिए
-- TCC bypass: [✅](https://emojipedia.org/check-mark-button)
-  - यह Automation-Shortcuts और Accessibility permissions मांगता है
+- TCC को बायपास करना: [✅](https://emojipedia.org/check-mark-button)
+  - यह Automation-Shortcuts और Accessibility अनुमतियाँ माँगता है
 
-#### Location
+#### <span class="translation-source-anchor" id="location-10"></span>स्थान
 
-- कोई script file जिसे पहले से enabled BetterTouchTool preset में **referenced** किया गया हो, या उस preset का configuration `~/Library/Application Support/BetterTouchTool/` में हो। सटीक script path preset को configure किए जाने के तरीके पर निर्भर करता है।
+- एक स्क्रिप्ट फ़ाइल जिसे किसी सक्षम BetterTouchTool प्रीसेट में **पहले से संदर्भित** किया गया हो, या उस प्रीसेट का कॉन्फ़िगरेशन `~/Library/Application Support/BetterTouchTool/` में हो। स्क्रिप्ट का सटीक पथ इस पर निर्भर करता है कि प्रीसेट कैसे कॉन्फ़िगर किया गया था।
 
-[BetterTouchTool का action reference](https://docs.folivora.ai/docs/actions/action-definitions/) shell-script और background-command actions का दस्तावेज़ देता है। संबंधित preset के active रहने के दौरान configured keyboard, mouse, touch, widget या कोई अन्य event होना चाहिए; [इसकी trigger guide](https://docs.folivora.ai/docs/configuration/new-trigger/) इस pairing को दिखाती है। Application-support directory में कोई random file trigger नहीं होती। पहले से configured ऐसा action जो किसी external writable script को load करता हो, write-to-execution का अधिक सीमित target है। Code BetterTouchTool user के account के रूप में चलता है और macOS grants के अधीन होता है। Research Mac पर `/Applications` में BetterTouchTool मौजूद नहीं था, इसलिए स्थानीय रूप से कोई preset बदला या execute नहीं किया गया।
+[BetterTouchTool की ऐक्शन संदर्भिका](https://docs.folivora.ai/docs/actions/action-definitions/) शेल-स्क्रिप्ट और बैकग्राउंड-कमांड ऐक्शन का दस्तावेज़ीकरण करती है। कॉन्फ़िगर किया गया कीबोर्ड, माउस, टच, विजेट या अन्य इवेंट तब घटित होना चाहिए, जब संबंधित प्रीसेट सक्रिय हो; [उसकी ट्रिगर गाइड](https://docs.folivora.ai/docs/configuration/new-trigger/) इस संयोजन को दिखाती है। एप्लिकेशन-सपोर्ट डायरेक्टरी में कोई बेतरतीब फ़ाइल ट्रिगर नहीं होती। बाहरी, लिखने योग्य स्क्रिप्ट लोड करने वाली पहले से कॉन्फ़िगर की गई ऐक्शन, लिखने से कोड चलाने तक पहुँचने का अधिक सीमित लक्ष्य है। कोड BetterTouchTool उपयोगकर्ता के खाते के रूप में चलता है और macOS द्वारा दी गई वास्तविक अनुमतियों के अधीन होता है। रिसर्च Mac पर `/Applications` में BetterTouchTool मौजूद नहीं था, इसलिए स्थानीय रूप से कोई प्रीसेट बदला या चलाया नहीं गया।
 
 ### Alfred
 
-- Sandbox bypass करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+- सैंडबॉक्स को बायपास करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
   - लेकिन Alfred इंस्टॉल होना चाहिए
-- TCC bypass: [✅](https://emojipedia.org/check-mark-button)
-  - यह Automation, Accessibility और यहां तक कि Full-Disk access permissions भी मांगता है
+- TCC को बायपास करना: [✅](https://emojipedia.org/check-mark-button)
+  - यह Automation, Accessibility और यहाँ तक कि Full-Disk Access की अनुमतियाँ भी माँगता है
 
-#### Location
+#### <span class="translation-source-anchor" id="location-11"></span>स्थान
 
-- कोई script या file जिसे पहले से installed Alfred workflow में **referenced** किया गया हो, या वह workflow उपयोगकर्ता की configured `Alfred.alfredpreferences` directory में हो। Preferences directory sync हो सकती है और इसका कोई तय universal path नहीं है।
+- कोई स्क्रिप्ट या फ़ाइल जिसे इंस्टॉल किए गए Alfred वर्कफ़्लो में **पहले से संदर्भित** किया गया हो, या उपयोगकर्ता की कॉन्फ़िगर की गई `Alfred.alfredpreferences` डायरेक्टरी में मौजूद वह वर्कफ़्लो। प्राथमिकताओं की डायरेक्टरी सिंक की जा सकती है और उसका कोई एक सार्वभौमिक, निश्चित पथ नहीं है।
 
-[Alfred की workflow guide](https://www.alfredapp.com/help/workflows/) Powerpack की prerequisite और इसके UI के ज़रिए installation का विवरण देती है। Installed workflow का hotkey, keyword या कोई अन्य configured trigger fire होना चाहिए; [Alfred का hotkey example](https://www.alfredapp.com/help/workflows/triggers/hotkey/creating-a-hotkey-workflow/) एक script action दिखाता है। [Alfred का environment reference](https://www.alfredapp.com/help/workflows/script-environment-variables/) चुने गए preferences path को `alfred_preferences` के रूप में उपलब्ध कराता है। किसी मनमानी directory में unregistered workflow file डालने से यह साबित नहीं होता कि वह install या run होगा। Code signed-in Alfred user के रूप में उसके वास्तविक macOS grants के साथ चलता है। Research Mac पर `/Applications` में Alfred मौजूद नहीं था, इसलिए इस path का आकलन केवल documentation के आधार पर किया गया।
+[Alfred की वर्कफ़्लो गाइड](https://www.alfredapp.com/help/workflows/) Powerpack की पूर्व-आवश्यकता और उसके UI के ज़रिए इंस्टॉलेशन का वर्णन करती है। इंस्टॉल किए गए वर्कफ़्लो का हॉटकी, कीवर्ड या अन्य कॉन्फ़िगर किया गया ट्रिगर सक्रिय होना चाहिए; [Alfred का हॉटकी उदाहरण](https://www.alfredapp.com/help/workflows/triggers/hotkey/creating-a-hotkey-workflow/) स्क्रिप्ट ऐक्शन दिखाता है। [Alfred की एनवायरनमेंट संदर्भिका](https://www.alfredapp.com/help/workflows/script-environment-variables/) चुने गए प्राथमिकता पथ को `alfred_preferences` के रूप में उपलब्ध कराती है। किसी अपंजीकृत वर्कफ़्लो फ़ाइल को किसी मनमानी डायरेक्टरी में डालने से यह साबित नहीं होता कि वह इंस्टॉल या चलाई जाएगी। कोड, साइन इन किए हुए Alfred उपयोगकर्ता के रूप में उसके वास्तविक macOS अनुमतियों के साथ चलता है। रिसर्च Mac पर `/Applications` में Alfred मौजूद नहीं था, इसलिए इस तरीके का आकलन केवल दस्तावेज़ों के आधार पर किया गया।
 
-### Raycast Script Commands और extension refresh
+### <span class="translation-source-anchor" id="raycast-script-commands-and-extension-refresh"></span>Raycast Script Commands और एक्सटेंशन रीफ़्रेश
 
-- **Write target:** उस directory में executable script जिसे Raycast Settings → Script Commands के अंतर्गत **पहले से जोड़ा गया हो**। Raycast किसी मनमाने नए directory को scan नहीं करता। [Raycast की Script Commands guide](https://manual.raycast.com/script-commands) directory registration का विवरण देती है।
-- **Trigger और identity:** उपयोगकर्ता indexed command invoke करता है, configured hotkey या fallback इसे invoke करता है, या Raycast किसी `inline` script को उसके configured `@raycast.refreshTime` पर refresh करता है। Script, Raycast user के रूप में उसके interpreter के ज़रिए चलती है। [Upstream metadata reference](https://github.com/raycast/script-commands#metadata) automatic refresh को केवल inline commands तक सीमित रखता है, और [Raycast का extension manifest](https://github.com/raycast/extensions/blob/main/docs/information/manifest.md) installed `no-view` या `menu-bar` extension commands के लिए अलग से `interval` का समर्थन करता है। केवल एक सामान्य script command जोड़ने से उसका schedule तय नहीं होता।
+- **लिखने का लक्ष्य:** एक निष्पादन योग्य स्क्रिप्ट, ऐसी डायरेक्टरी में जिसे Raycast Settings → Script Commands के अंतर्गत **पहले से जोड़ा गया** हो। Raycast किसी मनमाने ढंग से बनाई गई नई डायरेक्टरी को स्कैन नहीं करता। [Raycast की Script Commands गाइड](https://manual.raycast.com/script-commands) में डायरेक्टरी पंजीकरण का विवरण है।
+- **ट्रिगर और पहचान:** कोई उपयोगकर्ता इंडेक्स किए गए कमांड को चलाता है, कॉन्फ़िगर की गई हॉटकी या फ़ॉलबैक उसे चलाता है, या Raycast किसी `inline` स्क्रिप्ट को उसके कॉन्फ़िगर किए गए `@raycast.refreshTime` पर रीफ़्रेश करता है। स्क्रिप्ट, उसके इंटरप्रेटर के माध्यम से, साइन इन किए हुए Raycast उपयोगकर्ता के रूप में चलती है। [अपस्ट्रीम मेटाडेटा संदर्भ](https://github.com/raycast/script-commands#metadata) स्वचालित रीफ़्रेश को केवल inline कमांड तक सीमित रखता है, और [Raycast का एक्सटेंशन मेनिफ़ेस्ट](https://github.com/raycast/extensions/blob/main/docs/information/manifest.md) इंस्टॉल किए गए `no-view` या `menu-bar` एक्सटेंशन कमांड के लिए अलग से `interval` का समर्थन करता है। सिर्फ़ एक सामान्य स्क्रिप्ट कमांड जोड़ने से उसका शेड्यूल तय नहीं होता।
 
-Registered script directory वाले disposable account के लिए, marker-only inline script यह है:
+पंजीकृत स्क्रिप्ट डायरेक्टरी वाले एक अस्थायी खाते के लिए, केवल मार्कर लिखने वाली inline स्क्रिप्ट यह है:
 
 ```bash
 #!/bin/bash
@@ -726,15 +726,15 @@ Registered script directory वाले disposable account के लिए, ma
 echo ready
 ```
 
-इसे पंजीकृत निर्देशिका में सेव करें, executable बनाएं और Raycast को इसे refresh करने दें। फिर उस फ़ाइल और `/tmp/ht-raycast-refresh-marker` को हटा दें। शोध Mac पर Raycast अपने सामान्य `/Applications` नाम के अंतर्गत नहीं मिला, इसलिए यह दस्तावेज़ों पर आधारित है और स्थानीय रूप से नहीं चलाया गया। Accessibility, Automation और फ़ाइल की अनुमतियां अब भी macOS के permission prompts के अधीन हैं।
+इसे पंजीकृत डायरेक्टरी में सेव करें, इसे निष्पादन योग्य बनाएँ और Raycast को इसे रीफ़्रेश करने दें। फिर उस फ़ाइल और `/tmp/ht-raycast-refresh-marker` को हटाएँ। रिसर्च Mac पर Raycast अपने सामान्य `/Applications` नाम से नहीं मिला, इसलिए यह दस्तावेज़ों पर आधारित है और इसे स्थानीय रूप से चलाया नहीं गया। Accessibility, Automation और फ़ाइल अनुमतियाँ macOS के अनुमति संकेतों के अधीन रहती हैं।
 
-### Visual Studio Code के स्वचालित workspace tasks
+### <span class="translation-source-anchor" id="visual-studio-code-automatic-workspace-tasks"></span>Visual Studio Code के स्वचालित वर्कस्पेस टास्क
 
-- **लिखने का लक्ष्य:** उस workspace के अंदर `.vscode/tasks.json`, जिसे उपयोगकर्ता खोलेगा।
-- **ट्रिगर:** VS Code में उस workspace को खोलना, लेकिन केवल तभी जब फ़ोल्डर trusted हो **और** स्वचालित tasks की अनुमति दी गई हो। Untrusted workspace में स्वचालित tasks कभी नहीं चलते; डिफ़ॉल्ट सेटिंग पहले स्वचालित run से पहले उपयोगकर्ता से अनुमति मांगती है। [VS Code task documentation](https://code.visualstudio.com/docs/debugtest/tasks#_run-behavior) और [Workspace Trust documentation](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust) इन दोनों शर्तों का वर्णन करते हैं।
-- **Execution identity:** कॉन्फ़िगर किए गए task process के ज़रिए VS Code उपयोगकर्ता का account। यह application-specific execution है, login persistence नहीं।
+- **लिखने का लक्ष्य:** उस वर्कस्पेस के भीतर `.vscode/tasks.json` जिसे उपयोगकर्ता खोलेगा।
+- **ट्रिगर:** VS Code में वह वर्कस्पेस खोलना, लेकिन केवल तभी जब फ़ोल्डर विश्वसनीय हो **और** स्वचालित टास्क की अनुमति दी गई हो। अविश्वसनीय वर्कस्पेस में स्वचालित टास्क कभी नहीं चलते; डिफ़ॉल्ट सेटिंग पहले स्वचालित रन से पहले उपयोगकर्ता से पूछती है। [VS Code टास्क दस्तावेज़](https://code.visualstudio.com/docs/debugtest/tasks#_run-behavior) और [वर्कस्पेस ट्रस्ट दस्तावेज़](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust) इन दोनों शर्तों का विवरण देते हैं।
+- **निष्पादन पहचान:** कॉन्फ़िगर किए गए टास्क प्रोसेस के माध्यम से VS Code उपयोगकर्ता का खाता। यह एप्लिकेशन-विशिष्ट निष्पादन है, लॉगिन पर चलने वाली स्थायित्व व्यवस्था नहीं।
 
-**नए, disposable workspace** में, यह केवल marker लिखने वाला task `.vscode/tasks.json` में रखें:
+एक **नए, अस्थायी वर्कस्पेस** में, यह केवल मार्कर लिखने वाला टास्क `.vscode/tasks.json` में रखें:
 
 ```json
 {
@@ -752,15 +752,15 @@ echo ready
 }
 ```
 
-विश्वसनीय workspace खोलने और automatic tasks की अनुमति देने के बाद, `.autostart-task-ran` की जाँच करें। सफ़ाई के लिए task entry और marker हटाएँ। **Microsoft के documentation और installed VS Code 1.139.1 bundle के आधार पर इसकी पुष्टि की गई थी; इसे active desktop session में नहीं चलाया गया था।**
+विश्वसनीय वर्कस्पेस खोलने और स्वचालित टास्क की अनुमति देने के बाद, `.autostart-task-ran` की जाँच करें। सफ़ाई के लिए टास्क प्रविष्टि और मार्कर हटाएँ। **Microsoft के दस्तावेज़ों और इंस्टॉल किए गए VS Code 1.139.1 बंडल के आधार पर इसकी पुष्टि की गई थी; इसे सक्रिय डेस्कटॉप सत्र में नहीं चलाया गया।**
 
-### Chrome native messaging hosts
+### <span class="translation-source-anchor" id="chrome-native-messaging-hosts"></span>Chrome नेटिव मैसेजिंग होस्ट
 
-- **लिखने का लक्ष्य:** मौजूदा user के लिए `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/<host-name>.json`, या सभी users के लिए `/Library/Google/Chrome/NativeMessagingHosts/<host-name>.json` (admin write की आवश्यकता)। Chromium और Chrome for Testing अलग-अलग directories का उपयोग करते हैं; [Chrome की मौजूदा path table](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging#native-messaging-host-location) देखें।
-- **ट्रिगर:** `nativeMessaging` permission वाला installed Chrome extension, manifest के सटीक host name का उपयोग करके `chrome.runtime.connectNative()` या `chrome.runtime.sendNativeMessage()` को call करता है। इसके बाद Chrome host executable शुरू करता है। केवल Chrome खोलने से कोई मनमाना नया native host execute नहीं होता; calling extension के बिना manifest बनाने से कुछ नहीं होता। [Chrome की native messaging guide](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging) इस handshake का विवरण देती है।
-- **Execution identity:** Chrome user का account। Manifest में executable का absolute path होना चाहिए और calling extension origin को स्पष्ट रूप से अनुमति देनी चाहिए।
+- **लिखने का लक्ष्य:** वर्तमान उपयोगकर्ता के लिए `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/<host-name>.json`, या सभी उपयोगकर्ताओं के लिए `/Library/Google/Chrome/NativeMessagingHosts/<host-name>.json` (इसके लिए एडमिन के रूप में लिखना आवश्यक है)। Chromium और Chrome for Testing अलग-अलग डायरेक्टरी इस्तेमाल करते हैं; [Chrome की मौजूदा पाथ तालिका](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging#native-messaging-host-location) देखें।
+- **ट्रिगर:** `nativeMessaging` अनुमति वाला इंस्टॉल किया गया Chrome एक्सटेंशन, मेनिफ़ेस्ट में दिए गए सटीक होस्ट नाम का उपयोग करके `chrome.runtime.connectNative()` या `chrome.runtime.sendNativeMessage()` को कॉल करता है। इसके बाद Chrome होस्ट एक्ज़ीक्यूटेबल शुरू करता है। केवल Chrome खोलने से कोई मनमाना नया नेटिव होस्ट एक्ज़ीक्यूट नहीं होता; कॉल करने वाला एक्सटेंशन न हो तो मेनिफ़ेस्ट बनाने से कुछ नहीं होता। [Chrome की नेटिव मैसेजिंग गाइड](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging) इस हैंडशेक का विवरण देती है।
+- **एक्ज़ीक्यूशन पहचान:** Chrome उपयोगकर्ता का खाता। मेनिफ़ेस्ट में एक्ज़ीक्यूटेबल का पूर्ण पाथ देना और कॉल करने वाले एक्सटेंशन के ऑरिजिन को स्पष्ट रूप से अनुमति देना ज़रूरी है।
 
-एक disposable browser account में test extension के साथ, नीचे दी गई files की जोड़ी write-to-execution link दर्शाती है। Manifest का filename उसके `name` से मेल खाना चाहिए, और `TEST_EXTENSION_ID` को उस extension की वास्तविक ID से बदलना होगा:
+परीक्षण एक्सटेंशन वाले अस्थायी ब्राउज़र खाते में, फ़ाइलों की निम्नलिखित जोड़ी लिखने से एक्ज़ीक्यूशन तक के संबंध को दर्शाती है। मेनिफ़ेस्ट का फ़ाइल नाम उसके `name` से मेल खाना चाहिए, और `TEST_EXTENSION_ID` की जगह उस एक्सटेंशन की वास्तविक ID डालनी होगी:
 
 ```json
 {
@@ -772,7 +772,7 @@ echo ready
 }
 ```
 
-इस JSON को `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/org.hacktricks.marker.json` के रूप में सेव करें। manifest के `path` पर मौजूद केवल marker वाला executable इसमें शामिल कर सकता है:
+इस JSON को `~/Library/Application Support/Google/Chrome/NativeMessagingHosts/org.hacktricks.marker.json` के रूप में सेव करें। मेनिफ़ेस्ट के `path` पर मार्कर लिखने वाला एक्ज़ीक्यूटेबल यह हो सकता है:
 
 ```sh
 #!/bin/sh
@@ -780,15 +780,15 @@ echo ready
 exit 0
 ```
 
-जब test extension अपने service worker या extension page से `chrome.runtime.sendNativeMessage('org.hacktricks.marker', {ping: 1})` कॉल करता है, तो marker साबित करता है कि host शुरू हुआ। यह न्यूनतम host Chrome के length-prefixed response protocol को लागू नहीं करता, इसलिए marker लिखे जाने के बाद extension messaging error दिखा सकता है। सफ़ाई के लिए test manifest, host और marker हटाएँ। macOS 26.5.2 पर Chrome app और दोनों manifest directories मौजूद थे; **active Chrome profile में बदलाव नहीं किया गया और न ही उसका उपयोग करके परीक्षण किया गया**।
+परीक्षण एक्सटेंशन अपने सर्विस वर्कर या एक्सटेंशन पेज से `chrome.runtime.sendNativeMessage('org.hacktricks.marker', {ping: 1})` को कॉल करे, तो मार्कर साबित करता है कि होस्ट शुरू हुआ। यह न्यूनतम होस्ट Chrome के लंबाई-उपसर्ग वाले रिस्पॉन्स प्रोटोकॉल को लागू नहीं करता, इसलिए मार्कर लिखे जाने के बाद एक्सटेंशन मैसेजिंग त्रुटि दिखा सकता है। सफ़ाई के लिए परीक्षण मेनिफ़ेस्ट, होस्ट और मार्कर हटाएँ। macOS 26.5.2 पर Chrome ऐप और दोनों मेनिफ़ेस्ट डायरेक्टरी मौजूद थीं; **सक्रिय Chrome प्रोफ़ाइल में कोई बदलाव नहीं किया गया और उसका परीक्षण नहीं किया गया**।
 
-### Karabiner-Elements key-event commands
+### <span class="translation-source-anchor" id="karabiner-elements-key-event-commands"></span>Karabiner-Elements की की-इवेंट कमांड
 
-- **लिखने का लक्ष्य:** ऐसे account में `~/.config/karabiner/karabiner.json`, जहाँ Karabiner-Elements इंस्टॉल और चालू हो। [Karabiner की file-location guide](https://karabiner-elements.pqrs.org/docs/json/location/) के अनुसार, app इस file को देखता है और लिखे जाने के बाद उसे reload करता है। `assets/complex_modifications` में मौजूद JSON files केवल import किए जा सकने वाले presets हैं; वहाँ सिर्फ़ file लिखने से कोई rule सक्षम नहीं होता।
-- **Trigger:** Rule सक्रिय होने के बाद configured key event। [`to.shell_command` reference](https://karabiner-elements.pqrs.org/docs/json/complex-modifications-manipulator-definition/to/shell-command/) command execution का विवरण देता है। यह login पर या हर file write पर code execution नहीं है।
-- **Execution identity:** Karabiner की user process चलाने वाला signed-in user। इसके अपने permission grants और कोई भी TCC access, app और version पर निर्भर करते हैं।
+- **लिखने का लक्ष्य:** ऐसे खाते में `~/.config/karabiner/karabiner.json` जहाँ Karabiner-Elements इंस्टॉल और चालू हो। [Karabiner की फ़ाइल-स्थान गाइड](https://karabiner-elements.pqrs.org/docs/json/location/) के अनुसार, ऐप इस फ़ाइल पर नज़र रखता है और इसमें बदलाव के बाद इसे फिर से लोड करता है। `assets/complex_modifications` में JSON फ़ाइलें केवल आयात किए जा सकने वाले प्रीसेट हैं; वहाँ सिर्फ़ फ़ाइल लिख देने से कोई नियम सक्रिय नहीं होता।
+- **ट्रिगर:** नियम सक्रिय होने के बाद कॉन्फ़िगर किया गया की इवेंट। [`to.shell_command` संदर्भ](https://karabiner-elements.pqrs.org/docs/json/complex-modifications-manipulator-definition/to/shell-command/) कमांड एक्ज़ीक्यूशन का विवरण देता है। यह लॉगिन पर या हर फ़ाइल लिखे जाने पर कोड एक्ज़ीक्यूशन नहीं है।
+- **एक्ज़ीक्यूशन पहचान:** Karabiner की उपयोगकर्ता प्रक्रिया चलाने वाला साइन-इन किया हुआ उपयोगकर्ता। ऐप की अपनी अनुमति और कोई भी TCC पहुँच, ऐप और उसके संस्करण पर निर्भर करती है।
 
-एक disposable test account के लिए, `karabiner.json` में चुने गए profile के `complex_modifications.rules` array में यह rule object जोड़ें और profile के बाकी हिस्से को जस का तस रखें। एक harmless marker बनाने के लिए F18 दबाएँ, फिर यह rule और marker हटा दें। F18 चुनने से सामान्य typing key बदलने से बचा जा सकता है:
+अस्थायी परीक्षण खाते के लिए, चुनी गई प्रोफ़ाइल के `complex_modifications.rules` ऐरे में `karabiner.json` की यह नियम ऑब्जेक्ट जोड़ें और प्रोफ़ाइल का बाकी हिस्सा जस का तस रखें। एक सुरक्षित मार्कर बनाने के लिए F18 दबाएँ, फिर यह नियम और मार्कर हटा दें। सामान्य टाइपिंग कुंजी को बदलने से बचने के लिए F18 चुना गया है:
 
 ```json
 {
@@ -805,15 +805,15 @@ exit 0
 }
 ```
 
-Karabiner-Elements macOS 26.5.2 test machine पर `/Applications` में install नहीं था, इसलिए यह स्थानीय runtime परिणाम के बजाय documentation पर आधारित PoC है।
+macOS 26.5.2 परीक्षण मशीन पर `/Applications` में Karabiner-Elements इंस्टॉल नहीं था, इसलिए यह स्थानीय रनटाइम परिणाम के बजाय दस्तावेज़ों पर आधारित PoC है।
 
-### स्थानीय repository में Git hooks
+### <span class="translation-source-anchor" id="git-hooks-in-a-local-repository"></span>स्थानीय रिपॉज़िटरी में Git हुक
 
-- **Write target:** `<repo>/.git/hooks/post-checkout` जैसा executable hook। अगर `core.hooksPath` पहले से सेट है, तो उसके बजाय उस configured directory का उपयोग करें। सामान्य tracked source file के रूप में commit किया गया hook clone में अपने-आप install नहीं होता।
-- **Trigger:** संबंधित Git operation। उदाहरण के लिए, `post-checkout` `git checkout` या `git switch` के बाद चलता है, और clone या worktree बनाने के बाद भी चल सकता है। [Git की hook reference](https://git-scm.com/docs/githooks) events और executable-bit की requirement बताती है; [`core.hooksPath`](https://git-scm.com/docs/git-config#Documentation/git-config.txt-corehooksPath) lookup directory बदलता है।
-- **Execution identity:** Git चलाने वाला account। Hook तभी execute हो सकता है, जब repository की effective hooks directory actor के लिए writable हो और user बाद में संबंधित Git operation करे।
+- **लिखने का लक्ष्य:** कोई एक्ज़ीक्यूटेबल हुक, जैसे `<repo>/.git/hooks/post-checkout`। अगर `core.hooksPath` पहले से सेट है, तो इसके बजाय कॉन्फ़िगर की गई डायरेक्टरी का उपयोग करें। साधारण ट्रैक की गई सोर्स फ़ाइल के रूप में कमिट किया गया हुक क्लोन में अपने-आप इंस्टॉल नहीं होता।
+- **ट्रिगर:** संबंधित Git ऑपरेशन। उदाहरण के लिए, `post-checkout`, `git checkout` या `git switch` के बाद चलता है और क्लोन या वर्कट्री बनाने के बाद भी चल सकता है। [Git के हुक संदर्भ](https://git-scm.com/docs/githooks) में इवेंट और एक्ज़ीक्यूटेबल-बिट की आवश्यकता दी गई है; [`core.hooksPath`](https://git-scm.com/docs/git-config#Documentation/git-config.txt-corehooksPath) खोज की डायरेक्टरी बदलता है।
+- **एक्ज़ीक्यूशन पहचान:** Git चलाने वाला खाता। हुक तभी एक्ज़ीक्यूट हो सकता है जब रिपॉज़िटरी की प्रभावी हुक डायरेक्टरी उस उपयोगकर्ता के लिए लिखने योग्य हो और उपयोगकर्ता बाद में संबंधित Git ऑपरेशन करे।
 
-यह केवल marker बनाने वाला PoC पूरी तरह disposable repository बनाता है, एक hook install करता है और एक branch पर switch करता है। इसे macOS 26.5.2 पर Apple Git 2.50.1 के साथ सफलतापूर्वक चलाया गया था:
+यह केवल मार्कर लिखने वाला PoC पूरी तरह अस्थायी रिपॉज़िटरी बनाता है, उसमें एक हुक इंस्टॉल करता है और ब्रांच बदलता है। इसे macOS 26.5.2 पर Apple Git 2.50.1 के साथ सफलतापूर्वक चलाया गया:
 
 ```bash
 lab=$(mktemp -d)
@@ -830,12 +830,12 @@ test -e "$lab/ran" && echo 'post-checkout fired'
 rm -r "$lab"
 ```
 
-### किसी project में npm lifecycle scripts
+### <span class="translation-source-anchor" id="npm-lifecycle-scripts-in-a-project"></span>किसी प्रोजेक्ट में npm लाइफ़साइकल स्क्रिप्ट
 
-- **लिखने का लक्ष्य:** किसी writable project के `package.json` में `scripts` map, या किसी installed dependency package का lifecycle script, जिसे user चलाएगा। यह development workflow hook है, किसी directory को खोलने पर होने वाला execution नहीं।
-- **ट्रिगर और identity:** बाद में `npm install` या `npm ci` चलाने पर, यदि lifecycle scripts की अनुमति हो, तो `preinstall`, `install` और `postinstall` npm चलाने वाले user के रूप में चलेंगे। सामान्य `npm run <name>` भी matching `pre<name>` और `post<name>` scripts चलाता है। [npm's lifecycle reference](https://docs.npmjs.com/cli/v11/using-npm/scripts) events की सूची देता है; [`ignore-scripts`](https://docs.npmjs.com/cli/v11/commands/npm-install#ignore-scripts) install lifecycle scripts को suppress कर सकता है। Version और policy settings से क्या अनुमति है, यह बदल सकता है, इसलिए target npm version जाँचें।
+- **लिखने का लक्ष्य:** लिखने योग्य प्रोजेक्ट के `scripts` मैप में मौजूद `package.json`, या किसी इंस्टॉल की गई निर्भरता का पैकेज जिसकी लाइफ़साइकल स्क्रिप्ट उपयोगकर्ता चलाएगा। यह विकास कार्यप्रवाह का हुक है, निर्देशिका खोलने पर निष्पादन नहीं।
+- **ट्रिगर और पहचान:** बाद में, लाइफ़साइकल स्क्रिप्ट की अनुमति के साथ `npm install` या `npm ci` चलाने पर, npm चलाने वाले उपयोगकर्ता के रूप में `preinstall`, `install` और `postinstall` निष्पादित होते हैं। एक सामान्य `npm run <name>` मिलती-जुलती `pre<name>` और `post<name>` स्क्रिप्ट भी चलाता है। [npm का लाइफ़साइकल संदर्भ](https://docs.npmjs.com/cli/v11/using-npm/scripts) इवेंट सूचीबद्ध करता है; [`ignore-scripts`](https://docs.npmjs.com/cli/v11/commands/npm-install#ignore-scripts) इंस्टॉल लाइफ़साइकल स्क्रिप्ट को रोक सकता है। संस्करण और नीति सेटिंग से अनुमत व्यवहार बदल सकता है, इसलिए लक्ष्य npm संस्करण जाँचें।
 
-यह केवल marker वाला PoC एक disposable, खाली directory में local npm के साथ चलाया गया था। यह dependencies download नहीं करता और न ही किसी user के project में बदलाव करता है:
+यह केवल मार्कर वाला PoC स्थानीय npm के साथ एक अस्थायी, खाली निर्देशिका में चलाया गया था। यह निर्भरताएँ डाउनलोड नहीं करता और न ही उपयोगकर्ता के प्रोजेक्ट में बदलाव करता है:
 
 ```bash
 lab=$(mktemp -d)
@@ -848,15 +848,15 @@ test -e "$lab/marker-preinstall" && test -e "$lab/marker-postinstall" && echo 'b
 rm -r "$lab"
 ```
 
-यह Python interpreter startup files से अलग है: npm को संबंधित install या run action करना होता है, जबकि Python `site` code सामान्य interpreter invocation पर load हो सकता है। इसी तरह, सामान्य `Makefile` targets और build task definitions के लिए user या पहले से configured tool को उस target को invoke करना पड़ता है; ये अलग OS auto-start paths नहीं हैं।
+यह Python इंटरप्रेटर की स्टार्टअप फ़ाइलों से अलग है: npm को संबंधित इंस्टॉल या रन कार्रवाई करनी होती है, जबकि Python का `site` कोड सामान्य इंटरप्रेटर आह्वान पर लोड हो सकता है। सामान्य `Makefile` लक्ष्य और बिल्ड टास्क परिभाषाओं के लिए भी उपयोगकर्ता या पहले से कॉन्फ़िगर किए गए टूल द्वारा उस लक्ष्य को चलाना आवश्यक है; ये अलग OS ऑटो-स्टार्ट रास्ते नहीं हैं।
 
-### Vim startup configuration
+### <span class="translation-source-anchor" id="vim-startup-configuration"></span>Vim स्टार्टअप कॉन्फ़िगरेशन
 
-- **Write target:** उस user के लिए `~/.vimrc` जो Vim launch करेगा (या Vim के initialization order से चुनी गई कोई दूसरी startup file)। [Vim's startup reference](https://vimhelp.org/starting.txt.html) इस file और `VIMINIT`/`EXINIT` overrides का विवरण देता है।
-- **Trigger:** इसके बाद Vim का सामान्य start, जो इस configuration को load करता है। Vim का `-u NONE` user vimrc को bypass करता है। यह editor-specific execution है, OS login trigger नहीं।
-- **Execution identity:** Vim user का account।
+- **लिखने का लक्ष्य:** Vim चलाने वाले उपयोगकर्ता के लिए `~/.vimrc` (या Vim के इनिशियलाइज़ेशन क्रम से चुनी गई कोई अन्य स्टार्टअप फ़ाइल)। [Vim का स्टार्टअप संदर्भ](https://vimhelp.org/starting.txt.html) इस फ़ाइल और `VIMINIT`/`EXINIT` ओवरराइड का विवरण देता है।
+- **ट्रिगर:** इसके बाद Vim का सामान्य स्टार्ट, जिसमें यह कॉन्फ़िगरेशन लोड होता है। Vim का `-u NONE` उपयोगकर्ता vimrc को छोड़ देता है। यह संपादक-विशिष्ट निष्पादन है, OS लॉगिन ट्रिगर नहीं।
+- **निष्पादन पहचान:** Vim उपयोगकर्ता का खाता।
 
-निम्नलिखित isolated PoC macOS के `/usr/bin/vim` पर चलाया गया था; यह Vim की कोई वास्तविक preferences या खुली documents नहीं लिखता:
+यह अलग-थलग PoC macOS के `/usr/bin/vim` पर चलाया गया था; यह Vim की वास्तविक प्राथमिकताएँ या खुले दस्तावेज़ नहीं लिखता:
 
 ```bash
 lab=$(mktemp -d)
@@ -866,15 +866,15 @@ test -e "$lab/marker" && echo 'vimrc fired'
 rm -r "$lab"
 ```
 
-Neovim का अलग user configuration path `$XDG_CONFIG_HOME/nvim/init.lua` या `init.vim` है, और [startup documentation](https://neovim.io/doc/user/starting/) के अनुसार यह अपनी `plugin/` runtime directories में scripts भी load करता है। macOS 26.5.2 test machine पर Neovim install नहीं था, इसलिए वहाँ इस variant को run नहीं किया गया।
+Neovim का अलग उपयोगकर्ता कॉन्फ़िगरेशन पथ है, `$XDG_CONFIG_HOME/nvim/init.lua` या `init.vim`, और यह अपनी [स्टार्टअप दस्तावेज़ीकरण](https://neovim.io/doc/user/starting/) के अनुसार अपनी `plugin/` रनटाइम निर्देशिकाओं में स्क्रिप्ट भी लोड करता है। macOS 26.5.2 परीक्षण मशीन पर Neovim इंस्टॉल नहीं था, इसलिए यह वैरिएंट वहाँ नहीं चलाया गया।
 
-### SSH client configuration commands
+### <span class="translation-source-anchor" id="ssh-client-configuration-commands"></span>SSH क्लाइंट कॉन्फ़िगरेशन कमांड
 
-- **Write target:** `~/.ssh/config`, या कोई अन्य file जिसे यह पहले से include करती है। यह **client** configuration file है; यह नीचे बताए गए server-side `~/.ssh/rc` से अलग है।
-- **Trigger:** `ssh` का कोई matching invocation। Client द्वारा configuration evaluate किए जाने के दौरान `Match exec` एक local command चलाता है, यहाँ तक कि `ssh -G` के लिए भी, जो connect किए बिना configuration print करता है। Client द्वारा matching connection सेट up करने पर `ProxyCommand` चलता है। `LocalCommand` केवल successful connection के बाद चलता है और इसके लिए `PermitLocalCommand yes` आवश्यक है (default `no` है)। इनका timing और prerequisites अलग-अलग हैं; केवल file में लिख देने से ये execute नहीं होते। Upstream [OpenSSH `ssh_config(5)`](https://github.com/openssh/openssh-portable/blob/master/ssh_config.5) देखें।
-- **Execution identity:** `ssh` चलाने वाला local user। एक matching host, लागू configuration file, और ज़रूरी connection आवश्यक हैं। `ssh -F` किसी दूसरी configuration file को चुन सकता है।
+- **लिखने का लक्ष्य:** `~/.ssh/config`, या कोई अन्य फ़ाइल जिसे यह पहले से शामिल करता हो। यह **क्लाइंट** कॉन्फ़िगरेशन फ़ाइल है; यह नीचे बताए गए सर्वर-साइड `~/.ssh/rc` से अलग है।
+- **ट्रिगर:** मेल खाता हुआ `ssh` आह्वान। क्लाइंट द्वारा कॉन्फ़िगरेशन का मूल्यांकन करते समय `Match exec` एक स्थानीय कमांड चलाता है, यहाँ तक कि `ssh -G` के लिए भी, जो कनेक्ट किए बिना कॉन्फ़िगरेशन प्रिंट करता है। क्लाइंट द्वारा मेल खाते कनेक्शन की स्थापना के दौरान `ProxyCommand` चलता है। `LocalCommand` केवल सफल कनेक्शन के बाद चलता है और इसके लिए `PermitLocalCommand yes` आवश्यक है (डिफ़ॉल्ट `no` है)। इनका समय और पूर्वापेक्षाएँ अलग-अलग हैं; केवल फ़ाइल लिखने से ये निष्पादित नहीं होते। अपस्ट्रीम [OpenSSH `ssh_config(5)`](https://github.com/openssh/openssh-portable/blob/master/ssh_config.5) देखें।
+- **निष्पादन पहचान:** `ssh` चलाने वाला स्थानीय उपयोगकर्ता। मेल खाता होस्ट, लागू कॉन्फ़िगरेशन फ़ाइल और कोई भी आवश्यक कनेक्शन होना ज़रूरी है। `ssh -F` से कोई दूसरी कॉन्फ़िगरेशन फ़ाइल चुनी जा सकती है।
 
-यह marker-only PoC macOS 26.5.2 पर Apple के SSH client के साथ run किया गया था। `-G`, network connection बनाए बिना या user की असली SSH configuration पढ़े बिना `Match exec` को exercise करता है:
+यह केवल मार्कर वाला PoC macOS 26.5.2 पर Apple के SSH क्लाइंट के साथ चलाया गया था। `-G` नेटवर्क कनेक्शन किए बिना या उपयोगकर्ता की वास्तविक SSH कॉन्फ़िगरेशन पढ़े बिना `Match exec` को चलाता है:
 
 ```bash
 lab=$(mktemp -d)
@@ -887,12 +887,12 @@ test -e "$lab/marker" && echo 'Match exec fired'
 rm -r "$lab"
 ```
 
-### Debugger initialization files
+### <span class="translation-source-anchor" id="debugger-initialization-files"></span>डीबगर इनिशियलाइज़ेशन फ़ाइलें
 
-- **लिखने का लक्ष्य:** `~/.lldbinit` या उच्च प्राथमिकता वाली application-specific फ़ाइल, जैसे `~/.lldbinit-lldb`। LLDB debugger शुरू होने पर इनमें से एक फ़ाइल पढ़ता है। डिफ़ॉल्ट रूप से, current-directory `.lldbinit` execute **नहीं** होती; उपयोगकर्ता को `target.load-cwd-lldbinit` enable करना होगा या `--local-lldbinit` पास करना होगा। [LLDB manual](https://lldb.llvm.org/man/lldb.html) देखें।
-- **ट्रिगर और पहचान:** उपयोगकर्ता LLDB को `--no-lldbinit` के बिना शुरू करता है; commands उसी उपयोगकर्ता के रूप में चलती हैं। केवल कोई project खोलने से यह नहीं माना जा सकता कि उस project की `.lldbinit` execute होगी।
+- **लक्ष्य लिखें:** `~/.lldbinit` या उच्च-प्राथमिकता वाली अनुप्रयोग-विशिष्ट फ़ाइल, जैसे `~/.lldbinit-lldb`। LLDB, डीबगर शुरू होने पर इनमें से एक फ़ाइल पढ़ता है। वर्तमान निर्देशिका की `.lldbinit` डिफ़ॉल्ट रूप से **नहीं** चलाई जाती; उपयोगकर्ता को `target.load-cwd-lldbinit` सक्षम करना होगा या `--local-lldbinit` पास करना होगा। [LLDB मैनुअल](https://lldb.llvm.org/man/lldb.html) देखें।
+- **ट्रिगर और पहचान:** उपयोगकर्ता `--no-lldbinit` के बिना LLDB शुरू करता है; कमांड उसी उपयोगकर्ता के रूप में चलते हैं। केवल प्रोजेक्ट खोलने से यह नहीं माना जाता कि प्रोजेक्ट की `.lldbinit` फ़ाइल चलेगी।
 
-निम्नलिखित marker-only test, अलग-थलग home और working directory के साथ, macOS 26.5.2 पर LLDB में चलाया गया:
+निम्नलिखित केवल-मार्कर परीक्षण macOS 26.5.2 पर LLDB के साथ, एक अलग होम और कार्यशील निर्देशिका का उपयोग करके चलाया गया:
 
 ```bash
 lab=$(mktemp -d)
@@ -902,23 +902,23 @@ test -e "$lab/marker" && echo 'lldbinit fired'
 rm -r "$lab"
 ```
 
-**GDB** के लिए, [upstream startup documentation](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Startup.html) में macOS पर पहले `$HOME/Library/Preferences/gdb/gdbinit` और फिर `~/.gdbinit` का उल्लेख है। वर्तमान डायरेक्टरी की `.gdbinit` फ़ाइल [auto-load safe path](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Auto_002dloading-safe-path.html) के अधीन होती है, और `-nx`/`-nh` initialization files को निष्क्रिय करते हैं। टेस्ट Mac पर GDB इंस्टॉल नहीं था, इसलिए इस variant को स्थानीय रूप से नहीं चलाया गया।
+**GDB** के लिए, [अपस्ट्रीम स्टार्टअप दस्तावेज़](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Startup.html) में macOS पर पहले `$HOME/Library/Preferences/gdb/gdbinit` और फिर `~/.gdbinit` सूचीबद्ध हैं। वर्तमान निर्देशिका की `.gdbinit`, [ऑटो-लोड सुरक्षित पथ](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Auto_002dloading-safe-path.html) के अधीन होती है, और `-nx`/`-nh` इनिशियलाइज़ेशन फ़ाइलों को निष्क्रिय करते हैं। परीक्षण वाले Mac पर GDB इंस्टॉल नहीं था, इसलिए इस संस्करण को स्थानीय रूप से नहीं चलाया गया।
 
 ### SSHRC
 
-लेख: [https://theevilbit.github.io/beyond/beyond_0006/](https://theevilbit.github.io/beyond/beyond_0006/)<sup>[[14]](#references)</sup>
+विवरण: [https://theevilbit.github.io/beyond/beyond_0006/](https://theevilbit.github.io/beyond/beyond_0006/)<sup>[[14]](#references)</sup>
 
-- sandbox को bypass करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-  - लेकिन ssh सक्षम होना चाहिए और उसका उपयोग किया जाना चाहिए
-- TCC bypass: [✅](https://emojipedia.org/check-mark-button)
-  - SSH का उपयोग FDA access पाने के लिए होता है
+- सैंडबॉक्स को बायपास करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+  - लेकिन ssh सक्षम होना और उसका उपयोग किया जाना ज़रूरी है
+- TCC बायपास: [✅](https://emojipedia.org/check-mark-button)
+  - FDA एक्सेस के लिए SSH का उपयोग
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-12"></span>स्थान
 
 - **`~/.ssh/rc`**
   - **ट्रिगर**: ssh के ज़रिए लॉगिन
 - **`/etc/ssh/sshrc`**
-  - root आवश्यक
+  - रूट आवश्यक
   - **ट्रिगर**: ssh के ज़रिए लॉगिन
 
 > [!CAUTION]
@@ -928,30 +928,30 @@ rm -r "$lab"
 > sudo systemsetup -setremotelogin on
 > ```
 
-#### विवरण और Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-9"></span>विवरण और शोषण
 
-डिफ़ॉल्ट रूप से, जब तक `/etc/ssh/sshd_config` में `PermitUserRC no` न हो, जब कोई उपयोगकर्ता **SSH के ज़रिए लॉगिन करता है**, तो स्क्रिप्ट **`/etc/ssh/sshrc`** और **`~/.ssh/rc`** निष्पादित की जाएँगी।<sup>[[14]](#references)</sup>
+डिफ़ॉल्ट रूप से, जब तक `/etc/ssh/sshd_config` में `PermitUserRC no` न हो, तब जब कोई उपयोगकर्ता **SSH के ज़रिए लॉगिन करता है** , तो स्क्रिप्ट **`/etc/ssh/sshrc`** और **`~/.ssh/rc`** चलाई जाएगी।<sup>[[14]](#references)</sup>
 
-### **Login Items**
+### <span class="translation-source-anchor" id="login-items"></span>**लॉगिन आइटम**
 
 विवरण: [https://theevilbit.github.io/beyond/beyond_0003/](https://theevilbit.github.io/beyond/beyond_0003/)<sup>[[15]](#references)</sup>
 
-- Sandbox bypass करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-  - लेकिन आपको `osascript` को args के साथ निष्पादित करना होगा
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स को बायपास करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+  - लेकिन आपको आर्ग्यूमेंट्स के साथ `osascript` चलाना होगा
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Locations
+#### <span class="translation-source-anchor" id="locations-3"></span>स्थान
 
-- **Registered login-item helper app:** `<MainApp>.app/Contents/Library/LoginItems/<Helper>.app` (आम bundled location)।
-  - **Trigger:** Registration से helper तुरंत शुरू हो सकता है; बाद के user logins पर भी यह शुरू होता है, approval के अधीन।
-- **Registered bundled agent/daemon:** `<MainApp>.app/Contents/Library/LaunchAgents/<name>.plist` या `Contents/Library/LaunchDaemons/<name>.plist`।
-  - **Trigger:** अनुमोदित agent registration पर और बाद के logins पर शुरू हो सकता है; अनुमोदित daemon boot पर शुरू होता है। Daemon के लिए admin approval आवश्यक है।
+- **पंजीकृत लॉगिन-आइटम हेल्पर ऐप:** `<MainApp>.app/Contents/Library/LoginItems/<Helper>.app` (आम बंडल किया हुआ स्थान)।
+  - **ट्रिगर:** पंजीकरण से हेल्पर तुरंत शुरू हो सकता है; इसके बाद यह उपयोगकर्ता के अगले लॉगिन पर शुरू होता है, अनुमोदन के अधीन।
+- **पंजीकृत बंडल किया हुआ एजेंट/डेमन:** `<MainApp>.app/Contents/Library/LaunchAgents/<name>.plist` या `Contents/Library/LaunchDaemons/<name>.plist`।
+  - **ट्रिगर:** अनुमोदित एजेंट पंजीकरण के समय और बाद के लॉगिन पर शुरू हो सकता है; अनुमोदित डेमन बूट के समय शुरू होता है। डेमन के लिए एडमिन की मंज़ूरी ज़रूरी है।
 
-#### विवरण
+#### <span class="translation-source-anchor" id="description-3"></span>विवरण
 
-**System Settings → General → Login Items & Extensions** में, उपयोगकर्ता login और background items की समीक्षा कर सकते हैं। macOS 13 और उसके बाद के संस्करण bundled login items, launch agents और launch daemons को register करने के लिए [`SMAppService`](https://developer.apple.com/documentation/servicemanagement/smappservice) उपलब्ध कराते हैं। इसके [`register()` का व्यवहार](https://developer.apple.com/documentation/servicemanagement/smappservice/register%28%29) type और approval state के अनुसार अलग-अलग होता है। **किसी app bundle में helper लिखना, नया login item register करने के लिए पर्याप्त नहीं है।** इसके विपरीत, यदि पहले से registered helper executable writable है, तो उसमें बदलाव उसके अगले launch को प्रभावित कर सकता है, बिना नई registration के; पहले वास्तविक path और code-signing checks की पुष्टि करें।
+**सिस्टम सेटिंग्ज़ → सामान्य → लॉगिन आइटम और एक्सटेंशन** में, उपयोगकर्ता लॉगिन और बैकग्राउंड आइटम की समीक्षा कर सकते हैं। macOS 13 और उसके बाद के संस्करण बंडल किए हुए लॉगिन आइटम, लॉन्च एजेंट और लॉन्च डेमन पंजीकृत करने के लिए [`SMAppService`](https://developer.apple.com/documentation/servicemanagement/smappservice) उपलब्ध कराते हैं। इसका [`register()` वाला व्यवहार](https://developer.apple.com/documentation/servicemanagement/smappservice/register%28%29) प्रकार और अनुमोदन की स्थिति के अनुसार अलग होता है। **ऐप बंडल में हेल्पर लिख देना नया लॉगिन आइटम पंजीकृत करने के लिए पर्याप्त नहीं है।** इसके विपरीत, यदि पहले से पंजीकृत हेल्पर एक्ज़ीक्यूटेबल लिखने योग्य है, तो उसमें बदलाव बिना नए पंजीकरण के उसके अगले लॉन्च को प्रभावित कर सकता है; पहले वास्तविक पथ और कोड-साइनिंग जाँचों की पुष्टि करें।
 
-Mac पर bundled helpers खोजने का यह read-only तरीका है; इससे कोई भी helper register या launch नहीं होता:
+Mac पर बंडल किए हुए हेल्पर खोजने का यह एक केवल-पढ़ने वाला तरीका है; इससे उनमें से कोई भी पंजीकृत या लॉन्च नहीं होता:
 
 ```bash
 find /Applications -path '*/Contents/Library/LoginItems/*.app' -o \
@@ -959,9 +959,9 @@ find /Applications -path '*/Contents/Library/LoginItems/*.app' -o \
   -path '*/Contents/Library/LaunchDaemons/*.plist' 2>/dev/null
 ```
 
-Bundled launch plist के लिए, `BundleProgram` को app bundle root के सापेक्ष resolve करें (उदाहरण के लिए `Contents/MacOS/Helper`), जैसा कि [Apple की Service Management migration guidance](https://developer.apple.com/documentation/servicemanagement/updating-helper-executables-from-earlier-versions-of-macos) में बताया गया है। Research Mac पर केवल-पढ़ने योग्य `/Applications` inventory में 14 bundled helper entries और पाँच `BundleProgram` declarations मिलीं; सभी पाँच targets resolve हुए, और दो user-writability check में पास हुए। यह check यह साबित **नहीं** करता कि इनमें से कोई helper registered या enabled है, signature validation के बाद executable है, या sandbox से पहुँच योग्य है। इस Mac पर `sfltool dumpbtm` ने 150 नाम वाले records सूचीबद्ध किए; यह निरीक्षण में सहायता करता है, लेकिन यह जाँच नहीं है कि हर record चल रहा है।
+बंडल की गई लॉन्च plist के लिए, `BundleProgram` को **ऐप बंडल के रूट के सापेक्ष** हल करें (उदाहरण के लिए `Contents/MacOS/Helper`), जैसा कि [Apple की Service Management माइग्रेशन मार्गदर्शिका](https://developer.apple.com/documentation/servicemanagement/updating-helper-executables-from-earlier-versions-of-macos) में बताया गया है। रिसर्च Mac पर केवल-पढ़ने वाली `/Applications` सूची में बंडल किए हुए हेल्पर की 14 प्रविष्टियाँ और पाँच `BundleProgram` घोषणाएँ मिलीं; पाँचों लक्ष्य सही पथ पर पहुँचे, और दो ने उपयोगकर्ता-लेखन-योग्यता जाँच पास की। यह जाँच **यह साबित नहीं करती** कि दोनों में से कोई हेल्पर पंजीकृत है, सक्षम है, हस्ताक्षर सत्यापन के बाद एक्ज़ीक्यूट हो सकता है, या सैंडबॉक्स से पहुँचा जा सकता है। इस Mac पर `sfltool dumpbtm` ने नाम वाले 150 रिकॉर्ड सूचीबद्ध किए; यह निरीक्षण में मदद करता है, लेकिन यह जाँच नहीं है कि हर रिकॉर्ड चल रहा है।
 
-पुराने login items को Apple events के ज़रिए भी manage किया जा सकता है। उन्हें command line से सूचीबद्ध करना, जोड़ना और हटाना संभव है, हालाँकि उन्हें जोड़ने से उपयोगकर्ता का persistent login configuration बदलता है और Automation approval की आवश्यकता हो सकती है:<sup>[[15]](#references)</sup>
+पुराने लॉगिन आइटम Apple इवेंट्स के ज़रिए भी प्रबंधित किए जा सकते हैं। उन्हें कमांड लाइन से सूचीबद्ध करना, जोड़ना और हटाना संभव है, हालाँकि जोड़ने से उपयोगकर्ता का स्थायी लॉगिन कॉन्फ़िगरेशन बदल जाता है और Automation की मंज़ूरी आवश्यक हो सकती है:<sup>[[15]](#references)</sup>
 
 ```bash
 #List all items:
@@ -974,52 +974,52 @@ osascript -e 'tell application "System Events" to make login item at end with pr
 osascript -e 'tell application "System Events" to delete login item "itemname"'
 ```
 
-`~/Library/Application Support/com.apple.backgroundtaskmanagementagent` एक implementation detail है, फ़ाइल लिखकर payload इंस्टॉल करने की समर्थित जगह नहीं। पुराने `SMLoginItemSetEnabled` API की जगह नए helpers के लिए `SMAppService` का उपयोग किया जाता है; पेज में पहले दिया गया `/var/db/com.apple.xpc.launchd/loginitems.501.plist` path, macOS 26.5.2 test machine पर मौजूद नहीं था। आधुनिक login items का आकलन करते समय किसी अनुमानित database path के बजाय registration API और system UI state का उपयोग करें।
+`~/Library/Application Support/com.apple.backgroundtaskmanagementagent` एक कार्यान्वयन विवरण है, फ़ाइल लिखकर पेलोड इंस्टॉल करने की कोई समर्थित जगह नहीं। नए हेल्पर के लिए पुराने `SMLoginItemSetEnabled` API की जगह `SMAppService` ने ले ली है; पेज में पहले दिया गया `/var/db/com.apple.xpc.launchd/loginitems.501.plist` पथ macOS 26.5.2 परीक्षण मशीन पर मौजूद नहीं था। आधुनिक लॉगिन आइटम का आकलन करते समय पंजीकरण API और सिस्टम UI की स्थिति का उपयोग करें, किसी अनुमानित डेटाबेस पथ का नहीं।
 
-### ZIP को Login Item के रूप में
+### <span class="translation-source-anchor" id="zip-as-login-item"></span>लॉगिन आइटम के रूप में ZIP
 
-(Login Items के बारे में पिछला section देखें; यह उसका विस्तार है)
+(लॉगिन आइटम वाले पिछले अनुभाग को देखें; यह उसका विस्तार है)
 
-अगर आप किसी **ZIP** फ़ाइल को **Login Item** के रूप में रखते हैं, तो **`Archive Utility`** उसे खोलेगा। अगर ZIP को, उदाहरण के लिए, **`~/Library`** में रखा गया हो और उसमें backdoor वाला **`LaunchAgents/file.plist`** फ़ोल्डर हो, तो वह फ़ोल्डर बन जाएगा (यह डिफ़ॉल्ट रूप से मौजूद नहीं होता) और plist उसमें जोड़ दी जाएगी। इस तरह, अगली बार जब उपयोगकर्ता फिर से लॉग इन करेगा, तो **plist में बताया गया backdoor execute होगा**।
+यदि आप किसी **ZIP** फ़ाइल को **लॉगिन आइटम** के रूप में संग्रहीत करते हैं, तो **`Archive Utility`** उसे खोलेगा। और यदि ZIP को उदाहरण के लिए **`~/Library`** में संग्रहीत किया गया हो और उसमें बैकडोर वाली **`LaunchAgents/file.plist`** फ़ोल्डर हो, तो वह फ़ोल्डर बनाया जाएगा (यह डिफ़ॉल्ट रूप से मौजूद नहीं होता) और plist जोड़ दी जाएगी, ताकि उपयोगकर्ता के अगली बार फिर लॉगिन करने पर **plist में बताए गए बैकडोर को निष्पादित किया जाए**।
 
-दूसरा विकल्प उपयोगकर्ता के HOME में **`.bash_profile`** और **`.zshenv`** फ़ाइलें बनाना होगा। इस तरह, अगर LaunchAgents फ़ोल्डर पहले से मौजूद है, तब भी यह तकनीक काम करेगी।
+एक अन्य विकल्प यह होगा कि उपयोगकर्ता के HOME में **`.bash_profile`** और **`.zshenv`** फ़ाइलें बनाई जाएँ, ताकि LaunchAgents फ़ोल्डर पहले से मौजूद हो, तब भी यह तकनीक काम करे।
 
-### At
+### at
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0014/](https://theevilbit.github.io/beyond/beyond_0014/)<sup>[[16]](#references)</sup>
+लेख: [https://theevilbit.github.io/beyond/beyond_0014/](https://theevilbit.github.io/beyond/beyond_0014/)<sup>[[16]](#references)</sup>
 
-- sandbox bypass करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-  - लेकिन आपको **`at`** को **execute** करना होगा और यह **enabled** होना चाहिए
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स को बायपास करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+  - लेकिन आपको **निष्पादित** करना होगा **`at`** , और यह **सक्षम** होना चाहिए
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-13"></span>स्थान
 
-- **`at`** को **execute** करना होगा और यह **enabled** होना चाहिए
+- **निष्पादित** करना होगा **`at`** , और यह **सक्षम** होना चाहिए
 
-#### **विवरण**
+#### <span class="translation-source-anchor" id="description-4"></span>**विवरण**
 
-`at` tasks को तय समय पर **एक बार चलने वाले tasks शेड्यूल करने** के लिए बनाया गया है। cron jobs के विपरीत, `at` tasks चलने के बाद अपने-आप हटा दिए जाते हैं। यह ध्यान रखना ज़रूरी है कि ये tasks system reboot के बाद भी बने रहते हैं, जिससे कुछ स्थितियों में वे सुरक्षा जोखिम पैदा कर सकते हैं।<sup>[[16]](#references)</sup>
+`at` कार्यों को निश्चित समय पर निष्पादित किए जाने वाले **एकबारगी कार्यों को शेड्यूल करने** के लिए बनाया गया है। cron जॉब के विपरीत, `at` कार्य निष्पादित होने के बाद अपने आप हटा दिए जाते हैं। यह ध्यान रखना ज़रूरी है कि ये कार्य सिस्टम रीबूट होने के बाद भी बने रहते हैं, इसलिए कुछ परिस्थितियों में वे संभावित सुरक्षा जोखिम बन सकते हैं।<sup>[[16]](#references)</sup>
 
-Bundled `com.apple.atrun.plist` में `Disabled = true` है, लेकिन launchd प्रभावी enabled/disabled overrides को अलग से रखता है। macOS 26.5.2 test machine पर, `launchctl print-disabled system` ने `com.apple.atrun` को **enabled** बताया, जबकि bundled key में ऐसा नहीं था। यह दावा करने से पहले कि `at` jobs चलेंगी, प्रभावी state जाँचें:
+बंडल किए गए `com.apple.atrun.plist` में `Disabled = true` है, लेकिन launchd प्रभावी सक्षम/अक्षम ओवरराइड को अलग से बनाए रखता है। macOS 26.5.2 वाली परीक्षण मशीन पर, `launchctl print-disabled system` ने बंडल की गई उस कुंजी के बावजूद `com.apple.atrun` को **सक्षम** बताया। यह दावा करने से पहले कि `at` जॉब चलेंगे, प्रभावी स्थिति जाँच लें:
 
 ```bash
 launchctl print-disabled system | grep 'com.apple.atrun'
 launchctl print system/com.apple.atrun
 ```
 
-एक administrator `launchctl` से disabled `atrun` service को enable कर सकता है; नीचे दिया गया ऐतिहासिक उदाहरण system service की स्थिति बदलता है और इसे research Mac पर **नहीं** चलाया गया था:
+व्यवस्थापक `launchctl` का उपयोग करके अक्षम `atrun` सेवा को सक्षम कर सकता है; नीचे दिया गया ऐतिहासिक उदाहरण सिस्टम सेवा की स्थिति बदलता है और इसे शोध Mac पर **नहीं** चलाया गया था:
 
 ```bash
 sudo launchctl load -F /System/Library/LaunchDaemons/com.apple.atrun.plist
 ```
 
-यह 1 घंटे में एक फ़ाइल बनाएगा:
+इससे 1 घंटे में एक फ़ाइल बनेगी:
 
 ```bash
 echo "echo 11 > /tmp/at.txt" | at now+1
 ```
 
-`atq:` का उपयोग करके job queue की जाँच करें:
+`atq:` का उपयोग करके जॉब कतार जाँचें:
 
 ```shell-session
 sh-3.2# atq
@@ -1027,7 +1027,7 @@ sh-3.2# atq
 22	Wed Apr 28 00:29:00 2021
 ```
 
-ऊपर हम दो निर्धारित jobs देख सकते हैं। हम `at -c JOBNUMBER` का उपयोग करके job का विवरण प्रिंट कर सकते हैं।
+ऊपर हम देख सकते हैं कि दो जॉब शेड्यूल किए गए हैं। `at -c JOBNUMBER` का उपयोग करके हम जॉब का विवरण दिखा सकते हैं
 
 ```shell-session
 sh-3.2# at -c 26
@@ -1061,9 +1061,9 @@ echo 11 > /tmp/at.txt
 ```
 
 > [!WARNING]
-> अगर AT tasks enabled नहीं हैं, तो बनाए गए tasks execute नहीं होंगे।
+> यदि AT कार्य सक्षम नहीं हैं, तो बनाए गए कार्य निष्पादित नहीं होंगे।
 
-**job files** `/private/var/at/jobs/` में मिलेंगी।
+**जॉब फ़ाइलें** `/private/var/at/jobs/` पर मिल सकती हैं
 
 ```
 sh-3.2# ls -l /private/var/at/jobs/
@@ -1074,67 +1074,67 @@ total 32
 -rwx------  1 root  wheel  803 Apr 27 00:46 a0001a019bdcd2
 ```
 
-फ़ाइलनाम में queue, job number और उसके चलने का निर्धारित समय शामिल होता है। उदाहरण के लिए, `a0001a019bdcd2` को देखते हैं।
+फ़ाइल नाम में कतार, जॉब नंबर और उसके चलने का निर्धारित समय शामिल होता है। उदाहरण के लिए, `a0001a019bdcd2` पर एक नज़र डालते हैं।
 
-- `a` - यह queue है
-- `0001a` - hex में job number, `0x1a = 26`
-- `019bdcd2` - hex में समय। यह epoch से गुज़रे मिनटों को दर्शाता है। `0x019bdcd2` दशमलव में `26991826` है। इसे 60 से गुणा करने पर `1619509560` मिलता है, जो `GMT: 2021. April 27., Tuesday 7:46:00` है।
+- `a` - यह कतार है
+- `0001a` - हेक्स में जॉब नंबर, `0x1a = 26`
+- `019bdcd2` - हेक्स में समय। यह epoch से बीते मिनटों को दर्शाता है। `0x019bdcd2` दशमलव में `26991826` है। इसे 60 से गुणा करने पर हमें `1619509560` मिलता है, जो `GMT: 2021. April 27., Tuesday 7:46:00` है।
 
-अगर हम job फ़ाइल प्रिंट करें, तो पाते हैं कि इसमें वही जानकारी है जो हमें `at -c` का उपयोग करके मिली थी।
+अगर हम जॉब फ़ाइल प्रिंट करें, तो हमें उसमें वही जानकारी मिलती है जो `at -c` का उपयोग करके मिली थी।
 
-### Calendar के open-file अलर्ट
+### <span class="translation-source-anchor" id="calendar-open-file-alerts"></span>Calendar के फ़ाइल खोलने वाले अलर्ट
 
-- **लिखने का लक्ष्य:** एक executable app bundle या कोई दूसरी फ़ाइल, जिसे Calendar event के custom **Open file** अलर्ट में **पहले से चुना गया हो**। अलर्ट बनाने या संपादित करने के लिए Calendar या किसी स्वीकृत calendar data source के ज़रिए उस calendar event तक पहुँच चाहिए; किसी random फ़ाइल पर लिखने से अलर्ट नहीं बनता।
-- **ट्रिगर:** उस Mac पर अलर्ट का निर्धारित समय, जहाँ Calendar event को प्रोसेस करता है। recurring event इस कार्रवाई को दोहरा सकता है। [Apple की मौजूदा Calendar guide](https://support.apple.com/guide/calendar/icl1012/mac) macOS 26 पर **Custom → Open file** अलर्ट विकल्प की पुष्टि करती है।
-- **निष्पादन पहचान और शर्तें:** Calendar चुनी हुई फ़ाइल को signed-in user के लिए उससे संबद्ध application के ज़रिए खोलता है। App bundle लॉन्च करने से उसका code उस user के रूप में चल सकता है, बशर्ते Gatekeeper, quarantine और macOS की अन्य जाँचें इसकी अनुमति दें। कोई plain script फ़ाइल केवल editor में खुल सकती है; केवल उसका extension code execution साबित नहीं करता।
+- **लिखने का लक्ष्य:** कोई निष्पादन योग्य ऐप बंडल या कोई अन्य फ़ाइल, जिसे Calendar इवेंट के कस्टम **फ़ाइल खोलें** अलर्ट ने **पहले से चुना** हो। अलर्ट बनाने या संपादित करने के लिए Calendar या किसी स्वीकृत कैलेंडर डेटा स्रोत के माध्यम से उस Calendar इवेंट तक पहुंच चाहिए; किसी मनमानी फ़ाइल को लिखने से अलर्ट नहीं बनता।
+- **ट्रिगर:** उस Mac पर अलर्ट का निर्धारित समय, जहां Calendar इवेंट को प्रोसेस करता है। आवर्ती इवेंट इस कार्रवाई को बार-बार कर सकता है। [Apple की मौजूदा Calendar गाइड](https://support.apple.com/guide/calendar/icl1012/mac) macOS 26 में **कस्टम → फ़ाइल खोलें** अलर्ट विकल्प की पुष्टि करती है।
+- **निष्पादन पहचान और नियंत्रण:** Calendar चुनी गई फ़ाइल को साइन-इन किए हुए उपयोगकर्ता के लिए उससे संबद्ध ऐप के ज़रिए खोलता है। ऐप बंडल लॉन्च करने से उसका कोड उस उपयोगकर्ता के रूप में निष्पादित हो सकता है, जो Gatekeeper, क्वारंटीन और macOS की अन्य जांचों के अधीन है। एक साधारण स्क्रिप्ट फ़ाइल शायद केवल किसी एडिटर में खुले; उसका एक्सटेंशन भर कोड निष्पादन का प्रमाण नहीं है।
 
-किसी संभावित विकल्प का सुरक्षित आकलन करने के लिए Calendar में event का अलर्ट और चुनी गई फ़ाइल की permissions जाँचें। यह तरीका Apple की guide के आधार पर दर्ज किया गया था और इसे research Mac पर **नहीं** चलाया गया, क्योंकि ऐसा करने से live calendar में बदलाव होता और desktop event का इंतज़ार करना पड़ता। किसी disposable account में marker-only app bundle चुनकर, निकट भविष्य के लिए Open file अलर्ट सेट करके, launch की पुष्टि करके और बाद में event तथा app को हटाकर इसका परीक्षण किया जा सकता है।
+किसी संभावित फ़ाइल का सुरक्षित आकलन करने के लिए Calendar में इवेंट का अलर्ट और चुनी गई फ़ाइल की अनुमतियां जांचें। इस तरीके का दस्तावेज़ीकरण Apple की गाइड के आधार पर किया गया; इसे शोध Mac पर **नहीं** चलाया गया, क्योंकि इसके परीक्षण से लाइव कैलेंडर में बदलाव होता और डेस्कटॉप इवेंट का इंतज़ार करना पड़ता। एक अलग-थलग खाते में, केवल मार्कर वाला ऐप बंडल चुना जा सकता है, निकट भविष्य के लिए फ़ाइल खोलने का अलर्ट सेट किया जा सकता है, लॉन्च की पुष्टि की जा सकती है, और बाद में इवेंट तथा ऐप हटाए जा सकते हैं।
 
-### macOS पर Shortcuts automations
+### <span class="translation-source-anchor" id="shortcuts-automations-on-macos"></span>macOS पर Shortcuts ऑटोमेशन
 
-- **लिखने का लक्ष्य:** कोई executable फ़ाइल, जिसका shortcut की action में **पहले से संदर्भ दिया गया हो**, या कोई मौजूदा shortcut जिसे अधिकृत user संपादित कर सकता हो। कोई random `.shortcut` फ़ाइल या undocumented Shortcuts database में लिखना automation रजिस्टर करने का समर्थित तरीका नहीं है।
-- **ट्रिगर और पहचान:** पहले से कॉन्फ़िगर और सक्षम automation event, जैसे दिन का कोई समय या app event, signed-in user के लिए shortcut चलाता है। [Apple की मौजूदा Mac automation guide](https://support.apple.com/guide/shortcuts-mac/add-automations-apdfbdbd7123/mac) समर्थित events की सूची देती है, बताती है कि automation कब बिना पूछे चल सकता है और trigger हटाने का तरीका समझाती है। [Apple की Shortcuts privacy guide](https://support.apple.com/guide/shortcuts-mac/apdfeb05586f/mac) के अनुसार script actions के लिए **Allow Running Scripts** आवश्यक है, और अलग-अलग actions फिर भी permissions माँग सकती हैं।
+- **लिखने के लक्ष्य:** कोई निष्पादन योग्य फ़ाइल जिसे शॉर्टकट की कार्रवाई में **पहले से संदर्भित** किया गया हो, या कोई मौजूदा शॉर्टकट जिसे अधिकृत उपयोगकर्ता संपादित कर सके। कोई मनमानी `.shortcut` फ़ाइल या अलिखित Shortcuts डेटाबेस में लिखना ऑटोमेशन पंजीकृत करने का समर्थित तरीका नहीं है।
+- **ट्रिगर और पहचान:** पहले से कॉन्फ़िगर और सक्षम ऑटोमेशन इवेंट—जैसे दिन का समय या किसी ऐप का इवेंट—साइन-इन किए हुए उपयोगकर्ता के लिए शॉर्टकट चलाता है। [Apple की मौजूदा Mac ऑटोमेशन गाइड](https://support.apple.com/guide/shortcuts-mac/add-automations-apdfbdbd7123/mac) समर्थित इवेंट की सूची देती है, बताती है कि ऑटोमेशन कब पूछे बिना चल सकता है, और ट्रिगर हटाने का तरीका समझाती है। [Apple की Shortcuts गोपनीयता गाइड](https://support.apple.com/guide/shortcuts-mac/apdfeb05586f/mac) में स्क्रिप्ट कार्रवाइयों के लिए **स्क्रिप्ट चलाने की अनुमति दें** आवश्यक है, और अलग-अलग कार्रवाइयां फिर भी अनुमतियां मांग सकती हैं।
 
-यह write-to-execution का सशर्त रास्ता है, **केवल तभी जब मौजूदा action किसी writable target को लोड करता हो**। UI के ज़रिए नया automation बनाने से live settings बदलती हैं, इसलिए research Mac पर ऐसा करने का प्रयास नहीं किया गया। Disposable account में owner ऐसा time-of-day shortcut कॉन्फ़िगर कर सकता है जिसकी script `/tmp/ht-shortcuts-marker` को छूती हो, ज़रूरी permissions सक्षम कर सकता है, event के बाद marker की पुष्टि कर सकता है और फिर automation, shortcut तथा marker हटा सकता है।
+लिखने से निष्पादन तक का यह रास्ता सशर्त है और **केवल तभी लागू होता है जब मौजूदा कार्रवाई लिखने योग्य लक्ष्य लोड करे**। यूआई के ज़रिए नया ऑटोमेशन बनाने से लाइव सेटिंग बदलती है, इसलिए शोध Mac पर ऐसा करने का प्रयास नहीं किया गया। एक अलग-थलग खाते में, मालिक ऐसा समय-आधारित शॉर्टकट कॉन्फ़िगर कर सकता है जिसकी स्क्रिप्ट `/tmp/ht-shortcuts-marker` को स्पर्श करे, आवश्यक अनुमतियां सक्षम कर सकता है, इवेंट के बाद मार्कर की पुष्टि कर सकता है, और फिर ऑटोमेशन, शॉर्टकट तथा मार्कर हटा सकता है।
 
-### Automator actions और Quick Actions
+### <span class="translation-source-anchor" id="automator-actions-and-quick-actions"></span>Automator कार्रवाइयां और Quick Actions
 
-- **लिखने के लक्ष्य:** action bundles के लिए `~/Library/Automator/*.action` (user) और `/Library/Automator/*.action` (administrator)। सेव किया गया Quick Action workflow आम तौर पर `~/Library/Services/*.workflow` में रखा जाता है; user द्वारा चुना गया वास्तविक workflow path जाँचें। [Apple का Automator framework reference](https://developer.apple.com/documentation/automator) action search directories की सूची देता है।
-- **ट्रिगर:** Automator चलने पर उपलब्ध action bundles लोड करता है, लेकिन किसी action का task तब चलता है जब उसका उपयोग करने वाला workflow execute होता है। Quick Action तब चलता है जब user उसे Finder, Services या किसी अन्य दिखाई देने वाले menu से चुनता है। Folder Action workflow तब चलता है जब items उसके **पहले से जुड़े** folder में जोड़े जाते हैं, और Calendar Alarm workflow अपने event के समय चलता है। [Apple के workflow types](https://support.apple.com/guide/automator/aut7cac58839/mac) इन events में अंतर बताते हैं। केवल action या workflow लिखने से folder attach नहीं होता या calendar event schedule नहीं होता।
-- **निष्पादन पहचान और शर्तें:** वह account जो workflow चला रहा है; Automator या उसे बुलाने वाले app को action लोड करना होगा और code-signing या privacy की मौजूदा जाँचों को इसकी अनुमति देनी होगी। किसी active workflow में पहले से संदर्भित writable action bundle का मामला, नया action install करके उसके चुने जाने का इंतज़ार करने से अलग है।
+- **लिखने के लक्ष्य:** एक्शन बंडल के लिए `~/Library/Automator/*.action` (उपयोगकर्ता) और `/Library/Automator/*.action` (व्यवस्थापक)। सहेजा गया Quick Action वर्कफ़्लो आम तौर पर `~/Library/Services/*.workflow` में रखा जाता है; उपयोगकर्ता द्वारा चुना गया वास्तविक वर्कफ़्लो पथ जांचें। [Apple का Automator फ़्रेमवर्क संदर्भ](https://developer.apple.com/documentation/automator) एक्शन खोज निर्देशिकाओं की सूची देता है।
+- **ट्रिगर:** Automator चलने पर उपलब्ध ऐक्शन बंडल लोड करता है, लेकिन किसी ऐक्शन का कार्य तब चलता है, जब उसका उपयोग करने वाला वर्कफ़्लो निष्पादित होता है। Quick Action तब चलता है, जब उपयोगकर्ता उसे Finder, Services या किसी अन्य प्रदर्शित मेनू से चुनता है। Folder Action वर्कफ़्लो तब चलता है, जब आइटम उसके **पहले से संलग्न** फ़ोल्डर में जोड़े जाते हैं, और Calendar Alarm वर्कफ़्लो अपने निर्धारित इवेंट समय पर चलता है। [Apple के वर्कफ़्लो प्रकार](https://support.apple.com/guide/automator/aut7cac58839/mac) इन इवेंट्स में अंतर बताते हैं। केवल ऐक्शन या वर्कफ़्लो लिख देने से कोई फ़ोल्डर संलग्न नहीं होता और न ही कोई कैलेंडर इवेंट शेड्यूल होता है।
+- **निष्पादन की पहचान और अनुमतियाँ:** वर्कफ़्लो चलाने वाला खाता; Automator या उसे शुरू करने वाले ऐप को ऐक्शन लोड करना होगा, और मौजूदा कोड-साइनिंग या गोपनीयता जाँचों को इसकी अनुमति देनी होगी। किसी सक्रिय वर्कफ़्लो में पहले से संदर्भित, लिखने योग्य ऐक्शन बंडल का मामला, नया ऐक्शन इंस्टॉल करके उसके चुने जाने की प्रतीक्षा करने से अलग है।
 
-macOS 26.5.2 test Mac पर user की `Automator` और `Services` directories मौजूद थीं; `/Library/Automator` मौजूद नहीं था। कोई live workflow बनाया, attach या execute नहीं किया गया। किसी खास load path की पुष्टि करने के लिए disposable account और marker-only action/workflow का उपयोग करें। अलग [Folder Actions](#folder-actions) section में उस event source के बारे में अधिक जानकारी दी गई है।
+macOS 26.5.2 वाले परीक्षण Mac पर उपयोगकर्ता की `Automator` और `Services` डायरेक्टरी मौजूद थीं; `/Library/Automator` मौजूद नहीं थी। कोई सक्रिय वर्कफ़्लो बनाया, संलग्न या निष्पादित नहीं किया गया। किसी विशेष लोड पथ की पुष्टि करने के लिए अस्थायी खाते और केवल मार्कर वाले ऐक्शन/वर्कफ़्लो का उपयोग करें। इस इवेंट स्रोत के बारे में अधिक जानकारी अलग [Folder Actions](#folder-actions) अनुभाग में दी गई है।
 
-### Folder Actions
+### <span class="translation-source-anchor" id="folder-actions"></span>फ़ोल्डर क्रियाएँ
 
-लेख: [https://theevilbit.github.io/beyond/beyond_0024/](https://theevilbit.github.io/beyond/beyond_0024/)<sup>[[17]](#references)</sup>\
-लेख: [https://posts.specterops.io/folder-actions-for-persistence-on-macos-8923f222343d](https://posts.specterops.io/folder-actions-for-persistence-on-macos-8923f222343d)<sup>[[18]](#references)</sup>
+विवरण: [https://theevilbit.github.io/beyond/beyond_0024/](https://theevilbit.github.io/beyond/beyond_0024/)<sup>[[17]](#references)</sup>\
+विवरण: [https://posts.specterops.io/folder-actions-for-persistence-on-macos-8923f222343d](https://posts.specterops.io/folder-actions-for-persistence-on-macos-8923f222343d)<sup>[[18]](#references)</sup>
 
-- sandbox को bypass करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-  - लेकिन Folder Actions कॉन्फ़िगर करने के लिए **`System Events`** से संपर्क करने हेतु arguments के साथ `osascript` चलाने में सक्षम होना ज़रूरी है
-- TCC bypass: [🟠](https://emojipedia.org/large-orange-circle)
-  - इसे Desktop, Documents और Downloads जैसी कुछ बुनियादी TCC permissions मिलती हैं
+- सैंडबॉक्स को बायपास करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+  - लेकिन Folder Actions कॉन्फ़िगर करने के लिए, आपको **`System Events`** से संपर्क करने हेतु आर्ग्युमेंट के साथ `osascript` कॉल कर पाना होगा।
+- TCC बायपास: [🟠](https://emojipedia.org/large-orange-circle)
+  - इसे Desktop, Documents और Downloads जैसी कुछ बुनियादी TCC अनुमतियाँ मिली हुई हैं।
 
-#### Location
+#### <span class="translation-source-anchor" id="location-14"></span>स्थान
 
 - **`/Library/Scripts/Folder Action Scripts`**
-  - Root आवश्यक है
-  - **ट्रिगर**: निर्दिष्ट folder तक पहुँच
+  - रूट आवश्यक है
+  - **ट्रिगर**: निर्दिष्ट फ़ोल्डर तक पहुँच
 - **`~/Library/Scripts/Folder Action Scripts`**
-  - **ट्रिगर**: निर्दिष्ट folder तक पहुँच
+  - **ट्रिगर**: निर्दिष्ट फ़ोल्डर तक पहुँच
 
-#### विवरण और Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-10"></span>विवरण और दुरुपयोग
 
-Folder Actions ऐसी scripts हैं जो किसी folder में बदलाव होने पर अपने-आप ट्रिगर होती हैं, जैसे items जोड़ना या हटाना, अथवा folder window खोलना या उसका आकार बदलना। इन actions का उपयोग विभिन्न कार्यों के लिए किया जा सकता है, और इन्हें Finder UI या terminal commands जैसे अलग-अलग तरीकों से ट्रिगर किया जा सकता है।<sup>[[17]](#references)[[18]](#references)</sup>
+Folder Actions ऐसी स्क्रिप्ट हैं जो फ़ोल्डर में बदलाव होने पर अपने आप ट्रिगर होती हैं—जैसे आइटम जोड़ना या हटाना, या फ़ोल्डर विंडो खोलना या उसका आकार बदलना जैसी अन्य कार्रवाइयाँ। इन ऐक्शन्स का उपयोग विभिन्न कार्यों के लिए किया जा सकता है, और इन्हें Finder UI या टर्मिनल कमांड जैसे अलग-अलग तरीकों से ट्रिगर किया जा सकता है।<sup>[[17]](#references)[[18]](#references)</sup>
 
-Folder Actions सेट अप करने के लिए, आपके पास ये विकल्प हैं:
+Folder Actions सेट अप करने के लिए आपके पास ये विकल्प हैं:
 
-1. [Automator](https://support.apple.com/guide/automator/welcome/mac) से Folder Action workflow बनाना और उसे service के रूप में install करना।
-2. किसी folder के context menu में Folder Actions Setup के ज़रिए script को मैन्युअल रूप से attach करना।
-3. प्रोग्राम के ज़रिए Folder Action सेट अप करने के लिए `System Events.app` को Apple Event messages भेजने हेतु OSAScript का उपयोग करना।
-   - यह तरीका action को system में embed करने के लिए खास तौर पर उपयोगी है, जिससे persistence मिलती है।
+1. [Automator](https://support.apple.com/guide/automator/welcome/mac) के साथ Folder Action वर्कफ़्लो बनाना और उसे सेवा के रूप में इंस्टॉल करना।
+2. किसी फ़ोल्डर के संदर्भ मेनू में Folder Actions Setup का उपयोग करके स्क्रिप्ट को मैन्युअल रूप से जोड़ना।
+3. Folder Action को प्रोग्रामेटिक रूप से सेट अप करने के लिए `System Events.app` को Apple Event संदेश भेजने हेतु OSAScript का उपयोग करना।
+   - यह तरीका सिस्टम में ऐक्शन एम्बेड करने के लिए विशेष रूप से उपयोगी है और कुछ हद तक स्थायित्व प्रदान करता है।
 
-नीचे दी गई script इसका उदाहरण है कि Folder Action क्या execute कर सकता है:
+निम्नलिखित स्क्रिप्ट इसका उदाहरण है कि Folder Action से क्या निष्पादित किया जा सकता है:
 
 ```applescript
 // source.js
@@ -1146,13 +1146,13 @@ app.doShellScript("mkdir /tmp/asd123");
 app.doShellScript("cp -R ~/Desktop /tmp/asd123");
 ```
 
-ऊपर दी गई script को Folder Actions के साथ उपयोग करने योग्य बनाने के लिए, इसे compile करें:
+ऊपर दी गई स्क्रिप्ट को Folder Actions के लिए उपयोग योग्य बनाने हेतु, इसे इस कमांड से कंपाइल करें:
 
 ```bash
 osacompile -l JavaScript -o folder.scpt source.js
 ```
 
-Script के compile हो जाने के बाद, नीचे दी गई script चलाकर Folder Actions सेट अप करें। यह script Folder Actions को globally enable करेगी और पहले से compile की गई script को विशेष रूप से Desktop folder से attach करेगी।
+स्क्रिप्ट कंपाइल होने के बाद, नीचे दी गई स्क्रिप्ट चलाकर Folder Actions सेट अप करें। यह स्क्रिप्ट Folder Actions को वैश्विक रूप से सक्षम करेगी और विशेष रूप से पहले कंपाइल की गई स्क्रिप्ट को Desktop फ़ोल्डर से जोड़ेगी।
 
 ```javascript
 // Enabling and attaching Folder Action
@@ -1164,15 +1164,15 @@ se.folderActions.push(fa)
 fa.scripts.push(myScript)
 ```
 
-सेटअप script को इस कमांड से चलाएँ:
+सेटअप स्क्रिप्ट इस कमांड से चलाएँ:
 
 ```bash
 osascript -l JavaScript /Users/username/attach.scpt
 ```
 
-- GUI के माध्यम से इस persistence को लागू करने का तरीका यह है:
+- GUI के ज़रिए इस स्थायित्व को लागू करने का तरीका यह है:
 
-यह वह script है जिसे execute किया जाएगा:
+यह वह स्क्रिप्ट है जिसे निष्पादित किया जाएगा:
 
 ```applescript:source.js
 var app = Application.currentApplication();
@@ -1183,57 +1183,57 @@ app.doShellScript("mkdir /tmp/asd123");
 app.doShellScript("cp -R ~/Desktop /tmp/asd123");
 ```
 
-इसे इस कमांड से compile करें: `osacompile -l JavaScript -o folder.scpt source.js`
+इसे इस कमांड से कंपाइल करें: `osacompile -l JavaScript -o folder.scpt source.js`
 
-इसे यहां ले जाएं:
+इसे यहाँ ले जाएँ:
 
 ```bash
 mkdir -p "$HOME/Library/Scripts/Folder Action Scripts"
 mv /tmp/folder.scpt "$HOME/Library/Scripts/Folder Action Scripts"
 ```
 
-फिर, `Folder Actions Setup` ऐप खोलें, **वह फ़ोल्डर चुनें जिसे आप watch करना चाहते हैं** और अपने मामले में **`folder.scpt`** चुनें (मेरे मामले में मैंने इसका नाम output2.scp रखा था):
+फिर, `Folder Actions Setup` ऐप खोलें, **वह फ़ोल्डर चुनें जिस पर आप नज़र रखना चाहते हैं** और अपने मामले में **`folder.scpt`** चुनें (मेरे मामले में मैंने इसका नाम output2.scp रखा था):
 
 <figure><img src="../images/image (39).png" alt="" width="297"><figcaption></figcaption></figure>
 
-अब, अगर आप उस फ़ोल्डर को **Finder** से खोलेंगे, तो आपकी script execute हो जाएगी।
+अब, अगर आप उस फ़ोल्डर को **Finder** से खोलेंगे, तो आपकी स्क्रिप्ट निष्पादित हो जाएगी।
 
-यह configuration **plist** में base64 format में store की गई थी, जो **`~/Library/Preferences/com.apple.FolderActionsDispatcher.plist`** में स्थित है।
+यह कॉन्फ़िगरेशन base64 फ़ॉर्मेट में **`~/Library/Preferences/com.apple.FolderActionsDispatcher.plist`** पर मौजूद **plist** में संग्रहीत था।
 
-अब, आइए GUI access के बिना इस persistence को तैयार करने की कोशिश करें:
+अब, आइए GUI तक पहुँच के बिना इस स्थायित्व को तैयार करने की कोशिश करें:
 
-1. Backup के लिए **`~/Library/Preferences/com.apple.FolderActionsDispatcher.plist` को** `/tmp` में **copy करें**:
+1. इसे `/tmp` में बैकअप करने के लिए **कॉपी करें `~/Library/Preferences/com.apple.FolderActionsDispatcher.plist`** :
    - `cp ~/Library/Preferences/com.apple.FolderActionsDispatcher.plist /tmp`
-2. अभी-अभी सेट किए गए Folder Actions को **हटाएँ**:
+2. आपने अभी-अभी जो Folder Actions सेट किए हैं, उन्हें **हटाएँ** :
 
 <figure><img src="../images/image (40).png" alt=""><figcaption></figcaption></figure>
 
-अब जबकि हमारा environment खाली है
+अब जबकि हमारे पास एक खाली परिवेश है
 
-3. Backup file copy करें: `cp /tmp/com.apple.FolderActionsDispatcher.plist ~/Library/Preferences/`
-4. इस config को consume करने के लिए Folder Actions Setup.app खोलें: `open "/System/Library/CoreServices/Applications/Folder Actions Setup.app/"`
+3. बैकअप फ़ाइल कॉपी करें: `cp /tmp/com.apple.FolderActionsDispatcher.plist ~/Library/Preferences/`
+4. इस कॉन्फ़िगरेशन को लोड करने के लिए Folder Actions Setup.app खोलें: `open "/System/Library/CoreServices/Applications/Folder Actions Setup.app/"`
 
 > [!CAUTION]
-> यह मेरे लिए काम नहीं किया, लेकिन writeup में दिए गए निर्देश यही हैं:(
+> और यह मेरे लिए काम नहीं किया, लेकिन राइट-अप में दिए गए निर्देश ये हैं:(
 
-### Dock shortcuts
+### <span class="translation-source-anchor" id="dock-shortcuts"></span>Dock के शॉर्टकट
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0027/](https://theevilbit.github.io/beyond/beyond_0027/)<sup>[[19]](#references)</sup>
+राइट-अप: [https://theevilbit.github.io/beyond/beyond_0027/](https://theevilbit.github.io/beyond/beyond_0027/)<sup>[[19]](#references)</sup>
 
-- sandbox bypass करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-  - लेकिन आपको system के अंदर एक malicious application install करनी होगी
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स को बायपास करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+  - लेकिन आपको सिस्टम के अंदर एक दुर्भावनापूर्ण ऐप्लिकेशन इंस्टॉल करना होगा
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Location
+#### <span class="translation-source-anchor" id="location-15"></span>स्थान
 
 - `~/Library/Preferences/com.apple.dock.plist`
-  - **Trigger**: जब user Dock के अंदर app पर click करता है
+  - **ट्रिगर**: जब उपयोगकर्ता डॉक के अंदर ऐप पर क्लिक करता है
 
-#### Description & Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-11"></span>विवरण और एक्सप्लॉइटेशन
 
-Dock में दिखाई देने वाले सभी applications plist के अंदर specified होते हैं: **`~/Library/Preferences/com.apple.dock.plist`**<sup>[[19]](#references)</sup>
+डॉक में दिखाई देने वाले सभी ऐप्लिकेशन इस plist में निर्दिष्ट होते हैं: **`~/Library/Preferences/com.apple.dock.plist`**<sup>[[19]](#references)</sup>
 
-सिर्फ़ यह करके **एक application जोड़ना** संभव है:
+सिर्फ़ इस तरीके से **ऐप्लिकेशन जोड़ना** संभव है:
 
 ```bash
 # Add /System/Applications/Books.app
@@ -1243,7 +1243,7 @@ defaults write com.apple.dock persistent-apps -array-add '<dict><key>tile-data</
 killall Dock
 ```
 
-कुछ **social engineering** का इस्तेमाल करके, आप dock में उदाहरण के लिए Google Chrome का रूप धारण कर सकते हैं और वास्तव में अपनी script चला सकते हैं:
+कुछ **सोशल इंजीनियरिंग** का इस्तेमाल करके, आप डॉक में **उदाहरण के लिए Google Chrome का रूप धारण** कर सकते हैं और असल में अपनी स्क्रिप्ट चला सकते हैं:
 
 ```bash
 #!/bin/sh
@@ -1298,40 +1298,40 @@ defaults write com.apple.dock persistent-apps -array-add '<dict><key>tile-data</
 killall Dock
 ```
 
-### इनपुट मेथड
+### <span class="translation-source-anchor" id="input-methods"></span>इनपुट मेथड्स
 
-- **लिखने का लक्ष्य:** `~/Library/Input Methods/` (उपयोगकर्ता) या `/Library/Input Methods/` (प्रशासक) में इंस्टॉल किया गया ऐसा इनपुट-मेथड ऐप बंडल जिसमें कोड हो। यह Apple की सादे टेक्स्ट वाली `.inputplugin` कीबोर्ड-मैपिंग फ़ाइलों से अलग है, जो अपने आप में मनमाना-कोड पेलोड नहीं होतीं।
-- **ट्रिगर:** उपयोगकर्ता **सिस्टम सेटिंग्स → कीबोर्ड → टेक्स्ट इनपुट** में इनपुट स्रोत जोड़ता/सक्षम करता है, फिर उसे चुनता या इस्तेमाल करता है। केवल डायरेक्टरी में कॉपी किया गया बंडल इस बात का प्रमाण नहीं है कि macOS उसे लॉन्च करेगा। [Apple की मौजूदा Input Sources गाइड](https://support.apple.com/guide/mac-help/mchl84525d76/mac) स्रोतों को सक्षम करने और उनके बीच स्विच करने का वर्णन करती है; [Apple का InputMethodKit दस्तावेज़ीकरण](https://developer.apple.com/documentation/inputmethodkit) ऐसे इनपुट मेथड को कवर करता है जिनमें कोड होता है।
-- **निष्पादन पहचान और जाँच:** यह मेथड साइन-इन किए हुए उपयोगकर्ता के रूप में चलता है, और इनपुट-मेथड पंजीकरण, कोड-साइनिंग तथा macOS की मौजूदा सुरक्षा जाँचों के अधीन होता है। पहले से सक्षम ऐसे मेथड जिनके executable में लिखने की अनुमति हो, उनके लिए अलग पथ और सिग्नेचर समीक्षा आवश्यक है।
+- **लिखने का लक्ष्य:** कोड वाला इनपुट-मेथड ऐप बंडल, जो `~/Library/Input Methods/` (उपयोगकर्ता) या `/Library/Input Methods/` (प्रशासक) में इंस्टॉल किया गया हो। यह Apple की सादे टेक्स्ट वाली `.inputplugin` कीबोर्ड-मैपिंग फ़ाइलों से अलग है, क्योंकि वे अपने आप में मनमाना कोड पेलोड नहीं होतीं।
+- **ट्रिगर:** उपयोगकर्ता **सिस्टम सेटिंग्ज़ → कीबोर्ड → टेक्स्ट इनपुट** में इनपुट स्रोत जोड़ता/सक्षम करता है और फिर उसे चुनता या इस्तेमाल करता है। सिर्फ़ डायरेक्टरी में कॉपी किया गया बंडल इस बात का प्रमाण नहीं है कि macOS उसे लॉन्च करेगा। [Apple की मौजूदा इनपुट सोर्स गाइड](https://support.apple.com/guide/mac-help/mchl84525d76/mac) में स्रोतों को सक्षम करने और उनके बीच स्विच करने का वर्णन है; [Apple के InputMethodKit दस्तावेज़](https://developer.apple.com/documentation/inputmethodkit) में कोड वाले इनपुट मेथड्स की जानकारी दी गई है।
+- **निष्पादन की पहचान और सुरक्षा शर्तें:** यह मेथड साइन-इन किए हुए उपयोगकर्ता के रूप में चलता है, और इनपुट-मेथड पंजीकरण, कोड-साइनिंग तथा macOS के मौजूदा सुरक्षा जाँचों के अधीन है। मौजूदा सक्षम मेथड्स, जिनका एक्ज़ीक्यूटेबल लिखने योग्य हो, उनके लिए अलग पथ और हस्ताक्षर की समीक्षा आवश्यक है।
 
-Apple के [पुराने third-party input-method नोट](https://developer.apple.com/library/archive/qa/qa1810/_index.html) में पहले ही चेतावनी दी गई थी कि कुछ palette मेथड को इन डायरेक्टरियों में कॉपी करने से वे Input Sources में दिखाई तक नहीं देते। macOS 26.5.2 वाले शोध Mac पर, उपयोगकर्ता डायरेक्टरी मौजूद है, लेकिन कोई बंडल इंस्टॉल या सक्रिय नहीं था; इसलिए यह स्थानीय रनटाइम परिणाम के बजाय दस्तावेज़ित सशर्त पथ है।
+Apple के [तीसरे पक्ष के इनपुट मेथड पर पुराने नोट](https://developer.apple.com/library/archive/qa/qa1810/_index.html) में पहले ही चेतावनी दी गई थी कि कुछ पैलेट मेथड्स को इन डायरेक्टरी में कॉपी करने से वे Input Sources में दिखाई तक नहीं देते। macOS 26.5.2 वाले शोध Mac पर, उपयोगकर्ता की डायरेक्टरी मौजूद है, लेकिन कोई बंडल इंस्टॉल या सक्रिय नहीं किया गया था; इसलिए यह स्थानीय रनटाइम का परिणाम नहीं, बल्कि दस्तावेज़ित सशर्त पथ है।
 
-### रंग चयनकर्ता
+### <span class="translation-source-anchor" id="color-pickers"></span>कलर पिकर्स
 
-लेख: [https://theevilbit.github.io/beyond/beyond_0017](https://theevilbit.github.io/beyond/beyond_0017/)<sup>[[20]](#references)</sup>
+लेखन: [https://theevilbit.github.io/beyond/beyond_0017](https://theevilbit.github.io/beyond/beyond_0017/)<sup>[[20]](#references)</sup>
 
-- sandbox को बायपास करने में उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
-  - एक बहुत विशिष्ट कार्रवाई होनी आवश्यक है
-  - अंत में आप किसी दूसरे sandbox में होंगे
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स को बायपास करने में उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
+  - एक बहुत ही विशिष्ट कार्रवाई होनी ज़रूरी है
+  - आप किसी दूसरे सैंडबॉक्स में पहुँच जाएँगे
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-16"></span>स्थान
 
 - `/Library/ColorPickers`
-  - root आवश्यक
+  - रूट आवश्यक
   - ट्रिगर: रंग चयनकर्ता का उपयोग करें
 - `~/Library/ColorPickers`
   - ट्रिगर: रंग चयनकर्ता का उपयोग करें
 
-#### विवरण और exploit
+#### <span class="translation-source-anchor" id="description--exploit"></span>विवरण और एक्सप्लॉइट
 
-अपने कोड के साथ **एक रंग चयनकर्ता बंडल कंपाइल करें** (उदाहरण के लिए आप [**यह वाला इस्तेमाल कर सकते हैं**](https://github.com/viktorstrate/color-picker-plus)), एक constructor जोड़ें ([Screen Saver सेक्शन](macos-auto-start-locations.md#screen-saver) की तरह) और बंडल को `~/Library/ColorPickers` में कॉपी करें।<sup>[[20]](#references)</sup>
+**रंग चयनकर्ता का बंडल** अपने कोड के साथ कंपाइल करें (उदाहरण के लिए आप [**इसका उपयोग कर सकते हैं**](https://github.com/viktorstrate/color-picker-plus)) और एक कंस्ट्रक्टर जोड़ें (जैसा कि [स्क्रीन सेवर अनुभाग](macos-auto-start-locations.md#screen-saver) में है) और बंडल को `~/Library/ColorPickers` में कॉपी करें।<sup>[[20]](#references)</sup>
 
 फिर, रंग चयनकर्ता ट्रिगर होने पर आपका बंडल भी निष्पादित होना चाहिए।
 
-यह इस बात पर निर्भर करता है कि कोई संगत ऐप सिस्टम color panel खोलकर इंस्टॉल किए गए चयनकर्ता को चुने। [Apple की color-panel गाइड](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DrawColor/Tasks/AddingColorPickers.html) पुराने बंडल स्थानों का वर्णन करती है। स्थानीय पथ जाँच में पुराने color-picker XPC service का पता चला, लेकिन शोध Mac पर कोई चयनकर्ता इंस्टॉल या लोड नहीं था; केवल पथ के आधार पर TCC bypass का निष्कर्ष न निकालें।
+यह इस बात पर निर्भर करता है कि कोई संगत ऐप सिस्टम रंग पैनल खोलता है और इंस्टॉल किए गए चयनकर्ता को चुनता है। [Apple की रंग-पैनल मार्गदर्शिका](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DrawColor/Tasks/AddingColorPickers.html) पुराने बंडल स्थानों का वर्णन करती है। स्थानीय पथ की जाँच में पुरानी रंग-चयनकर्ता XPC सेवा मिली, लेकिन शोध Mac पर कोई चयनकर्ता इंस्टॉल या लोड नहीं था; केवल पथ के आधार पर TCC बायपास का निष्कर्ष न निकालें।
 
-ध्यान दें कि आपकी लाइब्रेरी लोड करने वाले binary का **sandbox बहुत प्रतिबंधात्मक है**: `/System/Library/Frameworks/AppKit.framework/Versions/C/XPCServices/LegacyExternalColorPickerService-x86_64.xpc/Contents/MacOS/LegacyExternalColorPickerService-x86_64`
+ध्यान दें कि आपकी लाइब्रेरी लोड करने वाले बाइनरी में **बहुत सख्त सैंडबॉक्स** है: `/System/Library/Frameworks/AppKit.framework/Versions/C/XPCServices/LegacyExternalColorPickerService-x86_64.xpc/Contents/MacOS/LegacyExternalColorPickerService-x86_64`
 
 ```bash
 [Key] com.apple.security.temporary-exception.sbpl
@@ -1342,58 +1342,58 @@ Apple के [पुराने third-party input-method नोट](https://dev
 			[String] (allow file-read* (extension "com.apple.app-sandbox.read"))
 ```
 
-### Finder Sync Plugins
+### <span class="translation-source-anchor" id="finder-sync-plugins"></span>Finder Sync प्लगइन्स
 
-**लेख**: [https://theevilbit.github.io/beyond/beyond_0026/](https://theevilbit.github.io/beyond/beyond_0026/)<sup>[[21]](#references)</sup>\
-**लेख**: [https://objective-see.org/blog/blog_0x11.html](https://objective-see.org/blog/blog_0x11.html)<sup>[[22]](#references)</sup>
+**लेखन**: [https://theevilbit.github.io/beyond/beyond_0026/](https://theevilbit.github.io/beyond/beyond_0026/)<sup>[[21]](#references)</sup>\
+**लेखन**: [https://objective-see.org/blog/blog_0x11.html](https://objective-see.org/blog/blog_0x11.html)<sup>[[22]](#references)</sup>
 
-- sandbox bypass करने के लिए उपयोगी: **नहीं, क्योंकि आपको अपना ऐप चलाना होगा**
-- TCC bypass: सक्षम extension के sandbox और permissions पर निर्भर करता है; कोई सामान्य bypass स्थापित नहीं है।
+- सैंडबॉक्स को बायपास करने में उपयोगी: **नहीं, क्योंकि आपको अपना ऐप निष्पादित करना होगा**
+- TCC बायपास: सक्षम एक्सटेंशन के सैंडबॉक्स और अनुमतियों पर निर्भर करता है; कोई सामान्य बायपास स्थापित नहीं है।
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-17"></span>स्थान
 
 - एक विशिष्ट ऐप
 
-#### विवरण और Exploit
+#### <span class="translation-source-anchor" id="description--exploit-1"></span>विवरण और एक्सप्लॉइट
 
-Finder Sync Extension वाले ऐप का एक उदाहरण [**यहाँ पाया जा सकता है**](https://github.com/D00MFist/InSync)।
+Finder Sync Extension वाला एक ऐप उदाहरण [**यहाँ पाया जा सकता है**](https://github.com/D00MFist/InSync)।
 
-ऐप में `Finder Sync Extensions` हो सकते हैं। यह extension उस ऐप के अंदर मौजूद होगा जिसे चलाया जाएगा। इसके अलावा, extension को अपना code चलाने के लिए किसी मान्य Apple developer certificate से **signed** होना **ज़रूरी** है, इसे **sandboxed** होना चाहिए (हालाँकि इसमें ढील देने वाले exceptions जोड़े जा सकते हैं), और इसे इस तरह की किसी चीज़ से register किया जाना चाहिए:<sup>[[21]](#references)[[22]](#references)</sup>
+ऐप्लिकेशन में `Finder Sync Extensions` हो सकते हैं। यह एक्सटेंशन उस ऐप के भीतर होगा जिसे निष्पादित किया जाएगा। इसके अलावा, एक्सटेंशन को अपना कोड निष्पादित करने के लिए किसी वैध Apple डेवलपर प्रमाणपत्र से **हस्ताक्षरित होना आवश्यक है** , इसे **सैंडबॉक्स में होना चाहिए** (हालाँकि इसमें कम सख्त अपवाद जोड़े जा सकते हैं) और इसे कुछ इस तरह से पंजीकृत करना होगा:<sup>[[21]](#references)[[22]](#references)</sup>
 
-इंस्टॉल किए गए extension को किसी प्रासंगिक Finder location या item के लिए **enabled** और invoked भी होना चाहिए; मनमाने ढंग से `.appex` bundle लिखना पर्याप्त नहीं है। [Apple का Finder Sync API](https://developer.apple.com/documentation/findersync/fifindersynccontroller/isextensionenabled) enabled state उपलब्ध कराता है। नीचे दिए गए `pluginkit` commands स्पष्ट registration और enabling दिखाते हैं, न कि केवल file के आधार पर auto-start। इस तरीके की documentation की समीक्षा की गई थी; research Mac पर कोई नया extension इंस्टॉल या enable नहीं किया गया।
+इंस्टॉल किए गए एक्सटेंशन को **सक्षम** भी होना चाहिए और Finder के किसी प्रासंगिक स्थान या आइटम के लिए सक्रिय किया जाना चाहिए; मनमाना `.appex` बंडल लिखना पर्याप्त नहीं है। [Apple का Finder Sync API](https://developer.apple.com/documentation/findersync/fifindersynccontroller/isextensionenabled) सक्षम स्थिति दिखाता है। नीचे दिए गए `pluginkit` कमांड स्पष्ट पंजीकरण और सक्षम करने का उदाहरण हैं, केवल फ़ाइल के आधार पर अपने-आप शुरू होने का नहीं। इस तरीके की दस्तावेज़ों के आधार पर समीक्षा की गई थी; शोध Mac पर कोई नया एक्सटेंशन इंस्टॉल या सक्षम नहीं किया गया।
 
 ```bash
 pluginkit -a /Applications/FindIt.app/Contents/PlugIns/FindItSync.appex
 pluginkit -e use -i com.example.InSync.InSync
 ```
 
-### Screen Saver
+### <span class="translation-source-anchor" id="screen-saver"></span>स्क्रीन सेवर
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0016/](https://theevilbit.github.io/beyond/beyond_0016/)<sup>[[23]](#references)</sup>\
-Writeup: [https://posts.specterops.io/saving-your-access-d562bf5bf90b](https://posts.specterops.io/saving-your-access-d562bf5bf90b)<sup>[[24]](#references)</sup>
+विवरण: [https://theevilbit.github.io/beyond/beyond_0016/](https://theevilbit.github.io/beyond/beyond_0016/)<sup>[[23]](#references)</sup>\
+विवरण: [https://posts.specterops.io/saving-your-access-d562bf5bf90b](https://posts.specterops.io/saving-your-access-d562bf5bf90b)<sup>[[24]](#references)</sup>
 
-- sandbox को bypass करने में उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
-  - लेकिन आप एक सामान्य application sandbox में पहुँच जाएँगे
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स को बायपास करने में उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
+  - लेकिन अंत में आप एक सामान्य ऐप्लिकेशन सैंडबॉक्स में होंगे
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-18"></span>स्थान
 
 - `/System/Library/Screen Savers`
-  - Root आवश्यक है
-  - **Trigger**: Screen Saver चुनें
+  - रूट आवश्यक
+  - **ट्रिगर**: स्क्रीन सेवर चुनें
 - `/Library/Screen Savers`
-  - Root आवश्यक है
-  - **Trigger**: Screen Saver चुनें
+  - रूट आवश्यक
+  - **ट्रिगर**: स्क्रीन सेवर चुनें
 - `~/Library/Screen Savers`
-  - **Trigger**: Screen Saver चुनें
+  - **ट्रिगर**: स्क्रीन सेवर चुनें
 
 <figure><img src="../images/image (38).png" alt="" width="375"><figcaption></figcaption></figure>
 
-#### विवरण और Exploit
+#### <span class="translation-source-anchor" id="description--exploit-2"></span>विवरण और एक्सप्लॉइट
 
-Xcode में एक नया project बनाएँ और नया **Screen Saver** बनाने के लिए template चुनें। फिर उसमें अपना code जोड़ें, उदाहरण के लिए logs बनाने के लिए नीचे दिया गया code।<sup>[[23]](#references)[[24]](#references)</sup>
+Xcode में एक नया प्रोजेक्ट बनाएँ और नया **Screen Saver** बनाने के लिए टेम्पलेट चुनें। फिर, उसमें अपना कोड जोड़ें—उदाहरण के लिए, लॉग बनाने के लिए निम्नलिखित कोड।<sup>[[23]](#references)[[24]](#references)</sup>
 
-इसे **Build** करें और `.saver` bundle को **`~/Library/Screen Savers`** में copy करें। फिर Screen Saver GUI खोलें और उस पर click करें; इससे बहुत सारे logs बनने चाहिए:
+इसे **बिल्ड** करें और `.saver` बंडल को **`~/Library/Screen Savers`** में कॉपी करें। फिर, Screen Saver GUI खोलें और उस पर क्लिक करें; इससे बहुत सारे लॉग बनने चाहिए:
 
 ```bash
 sudo log stream --style syslog --predicate 'eventMessage CONTAINS[c] "hello_screensaver"'
@@ -1405,9 +1405,9 @@ Timestamp                       (process)[PID]
 ```
 
 > [!CAUTION]
-> ध्यान दें कि इस कोड को लोड करने वाले binary (`/System/Library/Frameworks/ScreenSaver.framework/PlugIns/legacyScreenSaver.appex/Contents/MacOS/legacyScreenSaver`) के entitlements में **`com.apple.security.app-sandbox`** मौजूद है, इसलिए आप **सामान्य application sandbox के अंदर** होंगे।
+> ध्यान दें कि इस कोड को लोड करने वाली बाइनरी (`/System/Library/Frameworks/ScreenSaver.framework/PlugIns/legacyScreenSaver.appex/Contents/MacOS/legacyScreenSaver`) की एंटाइटलमेंट में **`com.apple.security.app-sandbox`** मौजूद है, इसलिए आप **सामान्य ऐप्लिकेशन सैंडबॉक्स के भीतर** होंगे।
 
-Saver कोड:
+सेवर कोड:
 
 ```objectivec
 //
@@ -1475,39 +1475,39 @@ void custom(int argc, const char **argv) {
 @end
 ```
 
-### Spotlight Plugins
+### <span class="translation-source-anchor" id="spotlight-plugins"></span>स्पॉटलाइट प्लगइन
 
-writeup: [https://theevilbit.github.io/beyond/beyond_0011/](https://theevilbit.github.io/beyond/beyond_0011/)<sup>[[25]](#references)</sup>
+विवरण: [https://theevilbit.github.io/beyond/beyond_0011/](https://theevilbit.github.io/beyond/beyond_0011/)<sup>[[25]](#references)</sup>
 
-- sandbox bypass के लिए उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
-  - लेकिन आप एक application sandbox में होंगे
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
-  - sandbox बहुत सीमित लगता है
+- सैंडबॉक्स को बायपास करने में उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
+  - लेकिन अंत में आप एक ऐप्लिकेशन सैंडबॉक्स में होंगे
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
+  - सैंडबॉक्स बहुत सीमित लगता है
 
-#### Location
+#### <span class="translation-source-anchor" id="location-19"></span>स्थान
 
 - `~/Library/Spotlight/`
-  - **Trigger**: Spotlight plugin द्वारा प्रबंधित extension वाली नई file बनाई जाती है।
+  - **ट्रिगर**: Spotlight प्लगइन द्वारा प्रबंधित एक्सटेंशन वाली एक नई फ़ाइल बनाई जाती है।
 - `/Library/Spotlight/`
-  - **Trigger**: Spotlight plugin द्वारा प्रबंधित extension वाली नई file बनाई जाती है।
-  - Root आवश्यक है
+  - **ट्रिगर**: Spotlight प्लगइन द्वारा प्रबंधित एक्सटेंशन वाली एक नई फ़ाइल बनाई जाती है।
+  - रूट आवश्यक
 - `/System/Library/Spotlight/`
-  - **Trigger**: Spotlight plugin द्वारा प्रबंधित extension वाली नई file बनाई जाती है।
-  - Root आवश्यक है
+  - **ट्रिगर**: Spotlight प्लगइन द्वारा प्रबंधित एक्सटेंशन वाली एक नई फ़ाइल बनाई जाती है।
+  - रूट आवश्यक
 - `Some.app/Contents/Library/Spotlight/`
-  - **Trigger**: Spotlight plugin द्वारा प्रबंधित extension वाली नई file बनाई जाती है।
-  - नया app आवश्यक है
+  - **ट्रिगर**: Spotlight प्लगइन द्वारा प्रबंधित एक्सटेंशन वाली एक नई फ़ाइल बनाई जाती है।
+  - नया ऐप आवश्यक
 
-#### Description & Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-12"></span>विवरण और शोषण
 
-Spotlight, macOS का built-in search feature है, जिसे उपयोगकर्ताओं को **अपने कंप्यूटर पर मौजूद data तक तेज़ और व्यापक पहुँच** देने के लिए बनाया गया है।\
-इस तेज़ search क्षमता को सक्षम करने के लिए, Spotlight एक **proprietary database** रखता है और **अधिकांश files को parse** करके एक index बनाता है, जिससे file names और उनकी content—दोनों में तेज़ी से search की जा सकती है।<sup>[[25]](#references)</sup>
+Spotlight, macOS की अंतर्निहित खोज सुविधा है, जिसे उपयोगकर्ताओं को अपने कंप्यूटर पर मौजूद डेटा तक **तेज़ और व्यापक पहुँच** देने के लिए बनाया गया है।\
+इस तेज़ खोज क्षमता को संभव बनाने के लिए, Spotlight एक **स्वामित्व वाला डेटाबेस** रखता है और **अधिकांश फ़ाइलों को पार्स** करके एक इंडेक्स बनाता है, जिससे फ़ाइल नामों और उनकी सामग्री—दोनों में तेज़ी से खोज की जा सकती है।<sup>[[25]](#references)</sup>
 
-Spotlight का मूल तंत्र 'mds' नामक एक central process पर आधारित है, जिसका अर्थ **'metadata server'** है। यह process पूरे Spotlight service को नियंत्रित करता है। इसके साथ कई 'mdworker' daemons होते हैं, जो अलग-अलग file types को index करने जैसे कई maintenance tasks करते हैं (`ps -ef | grep mdworker`)। ये tasks Spotlight importer plugins, या **".mdimporter bundles**", के ज़रिए संभव होते हैं, जिनकी मदद से Spotlight विविध file formats की content को समझ और index कर पाता है।
+Spotlight की अंतर्निहित कार्यप्रणाली में 'mds' नाम की एक केंद्रीय प्रक्रिया शामिल है, जिसका अर्थ है **'मेटाडेटा सर्वर'।** यह प्रक्रिया पूरी Spotlight सेवा का संचालन करती है। इसके साथ कई 'mdworker' डेमन भी हैं, जो विभिन्न रखरखाव कार्य करते हैं, जैसे अलग-अलग फ़ाइल प्रकारों को इंडेक्स करना (`ps -ef | grep mdworker`)। ये कार्य Spotlight इम्पोर्टर प्लगइन्स, या **".mdimporter बंडलों**" के ज़रिए संभव होते हैं, जो Spotlight को विभिन्न फ़ाइल फ़ॉर्मैट की सामग्री समझने और इंडेक्स करने में सक्षम बनाते हैं।
 
-Plugins या **`.mdimporter`** bundles पहले बताए गए स्थानों पर मौजूद होते हैं। एक नए bundle को खोजा जाना और किसी file type से match करना ज़रूरी है, और Spotlight को वास्तव में उससे match होने वाली file को index करना चाहिए; केवल bundle copy करने से यह साबित नहीं होता कि वह load हो गया है। [Apple's MDImporter reference](https://developer.apple.com/documentation/coreservices/file_metadata/mdimporter) के अनुसार, loading किसी योग्य बदली हुई file से जुड़ी होती है। macOS 26 पर Spotlight importer execution का यहाँ परीक्षण नहीं किया गया।
+प्लगइन्स या **`.mdimporter`** बंडल पहले बताए गए स्थानों पर मौजूद होते हैं। किसी नए बंडल को खोजा जाना और उसका किसी फ़ाइल प्रकार से मेल खाना ज़रूरी है; साथ ही, Spotlight को उस मेल खाती फ़ाइल को वास्तव में इंडेक्स करना चाहिए। केवल बंडल कॉपी करने से यह साबित नहीं होता कि वह लोड हो गया है। [Apple के MDImporter संदर्भ](https://developer.apple.com/documentation/coreservices/file_metadata/mdimporter) के अनुसार, लोडिंग किसी योग्य बदली हुई फ़ाइल से जुड़ी होती है। यहाँ macOS 26 पर Spotlight इम्पोर्टर के निष्पादन का परीक्षण नहीं किया गया।
 
-चल रहे सभी loaded `mdimporters` को इस तरह **ढूँढा जा सकता है**:
+चल रहे सभी **`mdimporters` को ढूँढ़ना** संभव है:
 
 ```bash
 mdimport -L
@@ -1518,7 +1518,7 @@ Paths: id(501) (
     [...]
 ```
 
-और उदाहरण के लिए **/Library/Spotlight/iBooksAuthor.mdimporter** का उपयोग इस प्रकार की फ़ाइलों (अन्य के साथ extensions `.iba` और `.book`) को parse करने के लिए किया जाता है:
+और, उदाहरण के लिए, **/Library/Spotlight/iBooksAuthor.mdimporter** का उपयोग इस प्रकार की फ़ाइलों को पार्स करने के लिए किया जाता है (अन्य के अलावा `.iba` और `.book` एक्सटेंशन वाली फ़ाइलें):
 
 ```json
 plutil -p /Library/Spotlight/iBooksAuthor.mdimporter/Contents/Info.plist
@@ -1557,61 +1557,61 @@ plutil -p /Library/Spotlight/iBooksAuthor.mdimporter/Contents/Info.plist
 ```
 
 > [!CAUTION]
-> यदि आप अन्य `mdimporter` का Plist जाँचते हैं, तो हो सकता है कि आपको **`UTTypeConformsTo`** एंट्री न मिले। ऐसा इसलिए है क्योंकि यह एक built-in _Uniform Type Identifiers_ ([UTI](https://en.wikipedia.org/wiki/Uniform_Type_Identifier)) है और इसमें extensions निर्दिष्ट करने की आवश्यकता नहीं होती।
+> यदि आप दूसरे `mdimporter` की Plist जाँचें, तो हो सकता है कि आपको **`UTTypeConformsTo`** प्रविष्टि न मिले। ऐसा इसलिए है क्योंकि वह एक अंतर्निहित _यूनिफ़ॉर्म टाइप आइडेंटिफ़ायर_ ([UTI](https://en.wikipedia.org/wiki/Uniform_Type_Identifier)) है और उसमें एक्सटेंशन निर्दिष्ट करने की आवश्यकता नहीं होती।
 >
-> इसके अलावा, System के default plugins को हमेशा प्राथमिकता मिलती है, इसलिए attacker केवल उन files तक पहुँच सकता है जिन्हें Apple के अपने `mdimporters` अन्यथा index नहीं करते।
+> इसके अलावा, सिस्टम के डिफ़ॉल्ट प्लगइन्स को हमेशा प्राथमिकता दी जाती है, इसलिए कोई हमलावर केवल उन फ़ाइलों तक पहुँच सकता है जिन्हें Apple के अपने `mdimporters` अन्यथा इंडेक्स नहीं करते।
 
-अपना importer बनाने के लिए, आप इस project से शुरुआत कर सकते हैं: [https://github.com/megrimm/pd-spotlight-importer](https://github.com/megrimm/pd-spotlight-importer), फिर उसका नाम बदलें, **`CFBundleDocumentTypes`** बदलें और **`UTImportedTypeDeclarations`** जोड़ें, ताकि यह उस extension को support करे जिसे आप support करना चाहते हैं, और उन्हें **`schema.xml`** में प्रतिबिंबित करें।\
-इसके बाद, **`GetMetadataForFile`** function का code **बदलें**, ताकि संसाधित extension वाली file बनते ही आपका payload execute हो।
+अपना इम्पोर्टर बनाने के लिए आप इस प्रोजेक्ट से शुरुआत कर सकते हैं: [https://github.com/megrimm/pd-spotlight-importer](https://github.com/megrimm/pd-spotlight-importer) और फिर नाम बदलें, **`CFBundleDocumentTypes`** और **`UTImportedTypeDeclarations`** जोड़ें, ताकि यह उस एक्सटेंशन को सपोर्ट करे जिसे आप सपोर्ट करना चाहते हैं, और उन्हें **`schema.xml`** में दर्शाएँ।\
+फिर, फ़ंक्शन **`GetMetadataForFile`** का कोड **बदलें** , ताकि प्रोसेस किए जाने वाले एक्सटेंशन वाली फ़ाइल बनने पर आपका पेलोड निष्पादित हो।
 
-अंत में, अपना नया **`.mdimporter` build करके** उसे पहले बताए गए तीन स्थानों में से किसी एक पर copy करें। आप **logs monitor करके** या **`mdimport -L`** चलाकर जाँच सकते हैं कि यह load हुआ है या नहीं।
+अंत में, अपना नया **`.mdimporter` बनाएँ और उसकी कॉपी** पहले बताए गए तीन स्थानों में से किसी एक पर रखें। आप **लॉग की निगरानी करके** या **`mdimport -L`** चलाकर जाँच सकते हैं कि यह लोड हुआ है या नहीं।
 
 > [!TIP]
-> भले ही importer sandbox बहुत प्रतिबंधात्मक हो, `mdworker` files को **privileged read access** के साथ index करता है। इसलिए, एक malicious `.mdimporter`, TCC-protected locations (Downloads, Pictures, Desktop, …) के अंदर मौजूद files का *content* पढ़ सकता है और बिना किसी TCC prompt के जुटाया गया metadata बाहर भेज सकता है — यह **"Sploitlight" TCC bypass (CVE-2025-31199)** है, जिसे macOS Sequoia 15.4 में patch किया गया था।<sup>[[55]](#references)</sup>
+> हालाँकि इम्पोर्टर का सैंडबॉक्स बहुत प्रतिबंधात्मक है, `mdworker` फ़ाइलों को **विशेषाधिकार-युक्त रीड एक्सेस** के साथ इंडेक्स करता है। इसलिए एक दुर्भावनापूर्ण `.mdimporter`, TCC-संरक्षित स्थानों (Downloads, Pictures, Desktop, …) में मौजूद फ़ाइलों की *सामग्री* पढ़ सकता है और बिना किसी TCC प्रॉम्प्ट के उनसे निकाला गया मेटाडेटा बाहर भेज सकता है — यह **"Sploitlight" TCC बायपास (CVE-2025-31199)**, जिसे macOS Sequoia 15.4 में ठीक किया गया।<sup>[[55]](#references)</sup>
 
-system logs के बजाय **Darwin notification names** में protected bytes रखने की macOS 26 की अलग technique के लिए, देखें [Spotlight importer leakage via Darwin notification names](macos-security-and-privilege-escalation/macos-security-protections/macos-tcc/macos-tcc-bypasses/#spotlight-importer-leakage-via-darwin-notification-names)।<sup>[[57]](#references)</sup>
+सिस्टम लॉग के बजाय **Darwin नोटिफ़िकेशन नामों** में संरक्षित बाइट्स ले जाने की macOS 26 की अलग तकनीक के बारे में, देखें [Darwin नोटिफ़िकेशन नामों के ज़रिए Spotlight इम्पोर्टर से डेटा का रिसाव](macos-security-and-privilege-escalation/macos-security-protections/macos-tcc/macos-tcc-bypasses/#spotlight-importer-leakage-via-darwin-notification-names)।<sup>[[57]](#references)</sup>
 
-### ~~Preference Pane~~
+### <span class="translation-source-anchor" id="preference-pane"></span>~~प्रेफ़रेंस पेन~~
 
 > [!CAUTION]
 > ऐसा नहीं लगता कि यह अब काम कर रहा है।
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0009/](https://theevilbit.github.io/beyond/beyond_0009/)<sup>[[26]](#references)</sup>
+विवरण: [https://theevilbit.github.io/beyond/beyond_0009/](https://theevilbit.github.io/beyond/beyond_0009/)<sup>[[26]](#references)</sup>
 
-- Sandbox bypass करने में उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
-  - इसके लिए user की एक विशेष कार्रवाई आवश्यक है
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स को बायपास करने के लिए उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
+  - इसके लिए उपयोगकर्ता को एक विशिष्ट कार्रवाई करनी होगी
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-20"></span>स्थान
 
 - **`/System/Library/PreferencePanes`**
 - **`/Library/PreferencePanes`**
 - **`~/Library/PreferencePanes`**
 
-#### विवरण
+#### <span class="translation-source-anchor" id="description-5"></span>विवरण
 
 ऐसा नहीं लगता कि यह अब काम कर रहा है।<sup>[[26]](#references)</sup>
 
-### Application Script Files
+### <span class="translation-source-anchor" id="application-script-files"></span>ऐप्लिकेशन स्क्रिप्ट फ़ाइलें
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0010/](https://theevilbit.github.io/beyond/beyond_0010/)<sup>[[37]](#references)</sup>
+विवरण: [https://theevilbit.github.io/beyond/beyond_0010/](https://theevilbit.github.io/beyond/beyond_0010/)<sup>[[37]](#references)</sup>
 
-- Sandbox bypass करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-  - लेकिन targeted application का installed होना और victim द्वारा उसका चलाया/उपयोग किया जाना आवश्यक है
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स को बायपास करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+  - लेकिन लक्षित ऐप्लिकेशन का इंस्टॉल होना और पीड़ित द्वारा चलाया/इस्तेमाल किया जाना ज़रूरी है
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-21"></span>स्थान
 
-एक **interpreted script जिसे installed application या tool वास्तव में execute करता है** और जिसे actor modify कर सकता है। File की permissions और उसे call करने वाले path की पुष्टि करें; केवल `.sh` या `.py` file मिल जाना पर्याप्त नहीं है। Apple की [code-signing guide](https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/Procedures/Procedures.html) के अनुसार, signed app bundles scripts सहित resources को seal करते हैं। Bundle के अंदर की script edit करने से वह seal टूट जाती है और bundle validate होने पर इसका पता चल सकता है या इसे block किया जा सकता है। Homebrew के launcher जैसी external script में signing और trust का व्यवहार अलग होता है। Writeup के ऐतिहासिक उदाहरणों में शामिल हैं:
+एक **इंटरप्रेटेड स्क्रिप्ट जिसे कोई इंस्टॉल किया गया ऐप्लिकेशन या टूल वास्तव में चलाता है** और जिसे अभिनेता संशोधित कर सकता है। फ़ाइल की अनुमतियों और उसे चलाने वाले पथ की पुष्टि करें; केवल `.sh` या `.py` फ़ाइल मिलना पर्याप्त नहीं है। Apple की [कोड-साइनिंग गाइड](https://developer.apple.com/library/archive/documentation/Security/Conceptual/CodeSigningGuide/Procedures/Procedures.html) के अनुसार, हस्ताक्षरित ऐप बंडल स्क्रिप्ट सहित संसाधनों को सील करते हैं। बंडल के भीतर मौजूद स्क्रिप्ट को संपादित करने से वह सील टूट जाती है और बंडल का सत्यापन किए जाने पर इसका पता चल सकता है या इसे रोका जा सकता है। Homebrew के लॉन्चर जैसी बाहरी स्क्रिप्ट का साइनिंग और भरोसे से जुड़ा व्यवहार अलग होता है। लेख में ऐतिहासिक उदाहरणों में शामिल हैं:
 
-- **`/Applications/Sublime Text.app/Contents/MacOS/sublime.py`** – पुराने Sublime Text releases में इस्तेमाल होने वाली script; installed version के लिए file और उसके startup में उपयोग की पुष्टि करनी चाहिए। Test Mac पर यह मौजूद नहीं थी।
-- **`/opt/homebrew/bin/brew`** (Apple Silicon) या **`/usr/local/bin/brew`** (Intel) – उस `brew` path को invoke करने पर execute होने वाला Bash launcher, यदि installed हो और actor द्वारा writable हो। Test Mac पर `/opt/homebrew/bin/brew` एक writable Bash script थी; यह केवल स्थानीय observation है, Homebrew permissions का सामान्य नियम नहीं।
-- Python app bundle के अंदर IDLE की `idlemain.py` – इसे लिखने के लिए admin permission की आवश्यकता हो सकती है, लेकिन यह IDLE user की identity के साथ चलती है।
-- **`/Library/Application Support/Wireshark/ChmodBPF/ChmodBPF`** – एक ऐतिहासिक root-run shell script, जब संबंधित `org.wireshark.ChmodBPF` launchd job installed हो। Test Mac पर script और job मौजूद नहीं थे।
+- **`/Applications/Sublime Text.app/Contents/MacOS/sublime.py`** – पुराने Sublime Text रिलीज़ में इस्तेमाल की जाने वाली स्क्रिप्ट; इंस्टॉल किए गए संस्करण के लिए फ़ाइल और उसके स्टार्टअप में उपयोग की जाँच करनी चाहिए। परीक्षण वाले Mac पर यह मौजूद नहीं थी।
+- **`/opt/homebrew/bin/brew`** (Apple Silicon) या **`/usr/local/bin/brew`** (Intel) – वह Bash लॉन्चर जिसे उस `brew` पथ को चलाए जाने पर निष्पादित किया जाता है, बशर्ते वह इंस्टॉल हो और अभिनेता उसे लिख सकता हो। परीक्षण वाले Mac पर `/opt/homebrew/bin/brew` एक लिखने योग्य Bash स्क्रिप्ट थी; यह स्थानीय अवलोकन है, Homebrew की अनुमतियों का कोई सामान्य नियम नहीं।
+- Python ऐप बंडल के भीतर मौजूद **IDLE की `idlemain.py`** – इसे लिखने के लिए एडमिन की अनुमति की ज़रूरत हो सकती है, लेकिन यह IDLE उपयोगकर्ता की पहचान के साथ चलती है।
+- **`/Library/Application Support/Wireshark/ChmodBPF/ChmodBPF`** – एक ऐतिहासिक शेल स्क्रिप्ट, जिसे तब रूट के रूप में चलाया जाता था जब संबंधित `org.wireshark.ChmodBPF` launchd जॉब इंस्टॉल हो। परीक्षण वाले Mac पर स्क्रिप्ट और जॉब मौजूद नहीं थे।
 
-#### विवरण और Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-13"></span>विवरण और शोषण
 
-कुछ tools और apps runtime पर interpreted scripts execute करते हैं। यदि signature validation, quarantine और अन्य checks अनुमति दें, तो writable script में जोड़े गए commands तब execute हो सकते हैं जब उसका विशिष्ट caller अगली बार चले। मूल research में 2019 के कई installations दिखाए गए थे; target version पर उनके paths और triggers फिर से जाँचें।<sup>[[37]](#references)</sup>
+कुछ टूल और ऐप रनटाइम पर इंटरप्रेटेड स्क्रिप्ट चलाते हैं। यदि सिग्नेचर सत्यापन, क्वारंटीन और अन्य जाँचें इसकी अनुमति दें, तो किसी लिखने योग्य स्क्रिप्ट में जोड़े गए कमांड अगली बार उसका विशिष्ट कॉलर चलने पर निष्पादित हो सकते हैं। मूल शोध में 2019 के कई इंस्टॉलेशन दिखाए गए थे; लक्षित संस्करण में उनके पथों और ट्रिगर की फिर से जाँच करें।<sup>[[37]](#references)</sup>
 
 ```python
 # Marker-only injection test on a COPY of Homebrew's launcher. The relocated
@@ -1629,26 +1629,26 @@ with tempfile.TemporaryDirectory(prefix='ht-script-copy-') as root:
     print('marker fired:', marker.exists())
 ```
 
-इस copy test में macOS 26.5.2 पर `marker fired: True` मिला; मूल launcher को छुआ तक नहीं गया। यह साबित करता है कि insertion point copy में execute होता है, न कि यह कि modified signed app bundle या वास्तविक Homebrew installation हर launch check में सफल होगी।
+इस कॉपी परीक्षण में macOS 26.5.2 पर `marker fired: True` परिणाम मिला; मूल लॉन्चर को छुआ तक नहीं गया। इससे साबित होता है कि कॉपी में यह इंसर्शन पॉइंट निष्पादित होता है—यह नहीं कि संशोधित हस्ताक्षरित ऐप बंडल या असली Homebrew इंस्टॉलेशन हर लॉन्च जाँच में सफल होगा।
 
-### Dock Tile Plugins
+### <span class="translation-source-anchor" id="dock-tile-plugins"></span>Dock टाइल प्लगइन्स
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0032/](https://theevilbit.github.io/beyond/beyond_0032/)<sup>[[38]](#references)</sup>
+लेख: [https://theevilbit.github.io/beyond/beyond_0032/](https://theevilbit.github.io/beyond/beyond_0032/)<sup>[[38]](#references)</sup>
 
-- sandbox bypass करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-  - इसके लिए ज़रूरी है कि plug-in घोषित करने वाले app को Dock खोजे/रजिस्टर करे और प्रोसेस करे
-  - Plugin एक **Apple-signed** helper में load होता है, जिसके पास app-sandbox entitlement नहीं है और जिसमें **library validation disabled** है। उद्धृत शोध में यह helper Background Task Management UI में नहीं दिखा था; लक्ष्य release पर इसकी दृश्यता जाँची जानी चाहिए।
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स को बायपास करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+  - इसके लिए ऐसे ऐप की आवश्यकता है जो प्लग-इन घोषित करे, ताकि Dock उसे खोजे/पंजीकृत करे और संसाधित करे
+  - प्लग-इन एक **Apple द्वारा हस्ताक्षरित** हेल्पर में लोड होता है, जिसके पास ऐप-सैंडबॉक्स एंटाइटलमेंट नहीं है और जिसमें **लाइब्रेरी वैलिडेशन अक्षम** है। उद्धृत शोध में यह हेल्पर Background Task Management UI में नहीं दिखाया गया था; लक्षित रिलीज़ में इसकी दृश्यता की जाँच करनी चाहिए।
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-22"></span>स्थान
 
-- **`<App>.app/Contents/PlugIns/<name>.docktileplugin`**, app के `Info.plist` में **`NSDockTilePlugIn`** key से संदर्भित; plugin का अपना `Info.plist` **`NSPrincipalClass`** सेट करता है।
+- **`<App>.app/Contents/PlugIns/<name>.docktileplugin`**, ऐप की `Info.plist` में **`NSDockTilePlugIn`** कुंजी के साथ संदर्भित; प्लग-इन की अपनी `Info.plist` में **`NSPrincipalClass`** सेट होता है।
 
-#### विवरण और Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-14"></span>विवरण और शोषण
 
-जब कोई app `NSDockTilePlugIn` घोषित करता है, तो Dock संदर्भित bundle को login के समय या उसका tile जोड़े जाने पर **`com.apple.dock.external.extra`** XPC helper (`...extra.arm64` Apple Silicon पर) में load कर सकता है; app को खुद launch होना ज़रूरी नहीं है। इसके लिए macOS द्वारा app को खोजा/रजिस्टर किया जाना और स्वीकार किया जाना ज़रूरी है। Helper **Apple-signed** है, उसमें `com.apple.security.app-sandbox` entitlement नहीं है और उसमें `com.apple.security.cs.disable-library-validation` है। Load होने पर principal class का **`setDockTile:`** method invoke किया जाता है; वहाँ से यह बाद की घटनाओं के लिए distributed notifications (जैसे `com.apple.screenIsLocked`) की सदस्यता ले सकता है।<sup>[[38]](#references)</sup>
+जब कोई ऐप `NSDockTilePlugIn` घोषित करता है, तो Dock लॉगिन के समय या उसकी टाइल जोड़े जाने पर संदर्भित बंडल को **`com.apple.dock.external.extra`** XPC हेल्पर में लोड कर सकता है (Apple Silicon पर `...extra.arm64`); ऐप को स्वयं लॉन्च होने की आवश्यकता नहीं है। इसके लिए macOS द्वारा ऐप का पता लगाया और पंजीकृत किया जाना तथा उसे स्वीकार किया जाना आवश्यक है। यह हेल्पर **Apple द्वारा हस्ताक्षरित** है, इसमें `com.apple.security.app-sandbox` एंटाइटलमेंट नहीं है, और इसमें `com.apple.security.cs.disable-library-validation` मौजूद है। लोड होने पर प्रिंसिपल क्लास का **`setDockTile:`** मेथड लागू किया जाता है; वहाँ से यह बाद की घटनाओं के लिए डिस्ट्रीब्यूटेड नोटिफ़िकेशन (उदाहरण के लिए `com.apple.screenIsLocked`) की सदस्यता ले सकता है।<sup>[[38]](#references)</sup>
 
-macOS 26.5.2 पर, read-only `codesign` inspection ने helper के Apple signature और entitlements की पुष्टि की, और कई installed apps में `NSDockTilePlugIn` घोषित था। उस Mac पर कोई नया plug-in install या load नहीं किया गया, इसलिए उस release पर नए लिखे गए bundle का execution अभी जाँचा नहीं गया है।
+macOS 26.5.2 पर, केवल-पढ़ने के लिए किए गए `codesign` निरीक्षण ने हेल्पर के Apple हस्ताक्षर और एंटाइटलमेंट की पुष्टि की, और कई इंस्टॉल किए गए ऐप्स में `NSDockTilePlugIn` घोषित था। उस Mac पर कोई नया प्लग-इन इंस्टॉल या लोड नहीं किया गया, इसलिए उस रिलीज़ पर नए लिखे गए बंडल का निष्पादन अभी भी अपरीक्षित है।
 
 ```bash
 # Enumerate apps already shipping a Dock tile plugin (hijack / template targets)
@@ -1672,23 +1672,23 @@ done
 @end
 ```
 
-### Widgets (Notification Center / WidgetKit)
+### <span class="translation-source-anchor" id="widgets-notification-center--widgetkit"></span>विजेट (सूचना केंद्र / WidgetKit)
 
 विवरण: [https://theevilbit.github.io/beyond/beyond_0033/](https://theevilbit.github.io/beyond/beyond_0033/)<sup>[[39]](#references)</sup>
 
-- Sandbox bypass करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-  - Widget extension **अपने अलग process** में चलता है, और इसे जोड़ने पर Background Task Management alert नहीं आता
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
-  - Config plist, TCC-protected container के अंदर रहता है, इसलिए इसे बाहर से edit करने के लिए Full Disk Access या TCC bypass की ज़रूरत होती है
+- सैंडबॉक्स को बायपास करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+  - विजेट एक्सटेंशन **अपनी अलग प्रक्रिया** में चलता है, और इसे जोड़ने पर Background Task Management अलर्ट **नहीं** आता
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
+  - कॉन्फ़िगरेशन plist, TCC-सुरक्षित कंटेनर के भीतर होती है, इसलिए इसे बाहर से संपादित करने के लिए Full Disk Access या TCC बायपास की ज़रूरत होती है
 
-#### Location
+#### <span class="translation-source-anchor" id="location-23"></span>स्थान
 
-- Widget extension bundle: **`<App>.app/Contents/PlugIns/<Widget>.appex`**
-- Active/registered widgets: **`~/Library/Containers/com.apple.notificationcenterui/Data/Library/Preferences/com.apple.notificationcenterui.plist`** (keys `widgets.instances` और `widgets.widgets`)
+- विजेट एक्सटेंशन बंडल: **`<App>.app/Contents/PlugIns/<Widget>.appex`**
+- सक्रिय/पंजीकृत विजेट: **`~/Library/Containers/com.apple.notificationcenterui/Data/Library/Preferences/com.apple.notificationcenterui.plist`** (कीज़ `widgets.instances` और `widgets.widgets`)
 
-#### Description & Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-15"></span>विवरण और शोषण
 
-किसी app के अंदर शामिल WidgetKit extension, Notification Center द्वारा managed **अपने अलग process** में चलता है। `widgets.instances` में एक instance register करने से (`INIntent` data वाला base64 `NSKeyedArchiver`-encoded `CHSWidget` blob) और NotificationCenter को restart करने से widget लोड होता है और उसका `TimelineProvider`/intent code execute होता है।<sup>[[39]](#references)</sup>
+किसी ऐप के भीतर शामिल WidgetKit एक्सटेंशन, Notification Center द्वारा प्रबंधित **अपनी अलग प्रक्रिया** में चलता है। `widgets.instances` में एक इंस्टेंस पंजीकृत करने (जिसमें एम्बेडेड `INIntent` डेटा वाला base64 `NSKeyedArchiver`-एन्कोडेड `CHSWidget` ब्लॉब होता है) और NotificationCenter को रीस्टार्ट करने से विजेट लोड होता है और उसका `TimelineProvider`/intent कोड निष्पादित होता है।<sup>[[39]](#references)</sup>
 
 ```bash
 # Inspect currently-registered widgets (file present on stock macOS)
@@ -1696,24 +1696,24 @@ plutil -p ~/Library/Containers/com.apple.notificationcenterui/Data/Library/Prefe
   | grep -iE "widgets?\." | head
 ```
 
-### Mail.app Rules (Run AppleScript)
+### <span class="translation-source-anchor" id="mailapp-rules-run-applescript"></span>Mail.app के नियम (AppleScript चलाएँ)
 
-Writeup: [https://www.n00py.io/2016/10/using-email-for-persistence-on-os-x/](https://www.n00py.io/2016/10/using-email-for-persistence-on-os-x/)<sup>[[42]](#references)</sup>
+विवरण: [https://www.n00py.io/2016/10/using-email-for-persistence-on-os-x/](https://www.n00py.io/2016/10/using-email-for-persistence-on-os-x/)<sup>[[42]](#references)</sup>
 
-- Sandbox bypass के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-  - लेकिन Mail.app में कोई account configured होना चाहिए और वह चल रहा होना चाहिए; trigger एक inbound email है
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
-  - Mail के बाहर से rules/scripts edit करने के लिए Mail बंद करना और आधुनिक macOS पर Full Disk Access देना ज़रूरी हो सकता है
+- सैंडबॉक्स को बायपास करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+  - लेकिन Mail.app में कोई अकाउंट कॉन्फ़िगर होना चाहिए और वह चल रहा होना चाहिए; ट्रिगर आने वाला ईमेल है
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
+  - Mail के बाहर से नियमों/स्क्रिप्ट को संपादित करने के लिए आधुनिक macOS पर Mail को बंद करना और Full Disk Access देना आवश्यक हो सकता है
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-24"></span>स्थान
 
-- **`~/Library/Mail/V10/MailData/SyncedRules.plist`** (local rules; Sonoma/Sequoia पर `V10`, नए संस्करणों पर `V11`+)
-- **`~/Library/Mobile Documents/com~apple~mail/Data/V10/MailData/ubiquitous_SyncedRules.plist`** (iCloud-synced rules, जिन्हें प्राथमिकता मिलती है)
-- Rule enablement: **`RulesActiveState.plist`**; AppleScript payload: **`~/Library/Application Scripts/com.apple.mail/*.scpt`**
+- **`~/Library/Mail/V10/MailData/SyncedRules.plist`** (स्थानीय नियम; Sonoma/Sequoia पर `V10`, नए संस्करणों पर `V11`+)
+- **`~/Library/Mobile Documents/com~apple~mail/Data/V10/MailData/ubiquitous_SyncedRules.plist`** (iCloud-सिंक किए गए नियम, जिन्हें प्राथमिकता मिलती है)
+- नियम सक्रियण: **`RulesActiveState.plist`**; AppleScript पेलोड: **`~/Library/Application Scripts/com.apple.mail/*.scpt`**
 
-#### विवरण और शोषण
+#### <span class="translation-source-anchor" id="description--exploitation-16"></span>विवरण और शोषण
 
-Apple Mail के **rule** में *"Run AppleScript"* action हो सकता है। किसी crafted **subject line** से मेल खाने वाला rule जोड़कर और उसे attacker script चलाने के लिए सेट करके, adversary Mail के context में **remotely-triggerable, stealthy** code execution हासिल कर सकता है—जब भी वह खास email आता है। यह ऐसा vector है जो कई persistence scanners से बच निकलता है, क्योंकि कोई LaunchAgent/Login Item नहीं बनाया जाता।<sup>[[42]](#references)</sup> Trigger email को **delete** करने के लिए भी rule सेट करने से सबूत छिप जाता है। Defenders इसे सीधे खोज सकते हैं:<sup>[[43]](#references)</sup>
+Apple Mail के **नियम** में *"AppleScript चलाएँ"* कार्रवाई हो सकती है। ऐसा नियम जोड़कर जो किसी गढ़ी गई **विषय पंक्ति** से मेल खाता हो और हमलावर की स्क्रिप्ट चलाता हो, विरोधी को Mail के संदर्भ में **दूर से सक्रिय किया जा सकने वाला, गुप्त** कोड निष्पादन मिलता है, जब भी वह खास ईमेल आता है — ऐसा तरीका जो कई दृढ़ता स्कैनरों से बच निकलता है, क्योंकि कोई LaunchAgent/Login Item नहीं बनाया जाता।<sup>[[42]](#references)</sup> ट्रिगर ईमेल को **मिटाने** के लिए भी नियम सेट करने से सबूत छिप जाता है। रक्षक सीधे इसकी तलाश कर सकते हैं:<sup>[[43]](#references)</sup>
 
 ```bash
 # Enumerate Mail rules that invoke AppleScript
@@ -1721,24 +1721,24 @@ grep -A1 -i "AppleScript" ~/Library/Mail/V*/MailData/SyncedRules.plist 2>/dev/nu
 plutil -p ~/Library/Mail/V*/MailData/SyncedRules.plist 2>/dev/null | grep -iE "AppleScript|ShouldTransfer|Delete"
 ```
 
-### Configuration Profiles (.mobileconfig)
+### <span class="translation-source-anchor" id="configuration-profiles-mobileconfig"></span>कॉन्फ़िगरेशन प्रोफ़ाइलें (.mobileconfig)
 
-Writeup: [https://www.jamf.com/blog/malicious-profiles-come/](https://www.jamf.com/blog/malicious-profiles-come/)<sup>[[44]](#references)</sup>
+विवरण: [https://www.jamf.com/blog/malicious-profiles-come/](https://www.jamf.com/blog/malicious-profiles-come/)<sup>[[44]](#references)</sup>
 
-- sandbox bypass के लिए उपयोगी: [🔴](https://emojipedia.org/large-red-circle)
-  - आधुनिक macOS में System Settings → *Device Management* में **मैन्युअल user approval** ज़रूरी है (`profiles install` को चुपचाप करना MDM के बाहर अब संभव नहीं है)
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स को बायपास करने में उपयोगी: [🔴](https://emojipedia.org/large-red-circle)
+  - आधुनिक macOS में सिस्टम सेटिंग्ज़ → *डिवाइस प्रबंधन* में **उपयोगकर्ता की मैन्युअल स्वीकृति** आवश्यक है (MDM के बाहर चुपचाप `profiles install` करना अब संभव नहीं)
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-25"></span>स्थान
 
-- Installed profiles **`/Library/Managed Preferences/`** और **`/var/db/ConfigurationProfiles/`** में रहते हैं; profile एक XML plist है जिसमें `PayloadContent` array होता है।
+- इंस्टॉल की गई प्रोफ़ाइलें **`/Library/Managed Preferences/`** और **`/var/db/ConfigurationProfiles/`** में रहती हैं; प्रोफ़ाइल एक XML plist होती है, जिसमें `PayloadContent` ऐरे होता है।
 
-#### विवरण और Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-17"></span>विवरण और शोषण
 
-`.mobileconfig` सीधे code-execution primitive नहीं है, लेकिन यह **trusted root CA** (`com.apple.security.root`), **global या PAC proxy** (`com.apple.proxy.*`), **managed preferences** (`com.apple.ManagedClient.preferences`) या restrictions जैसी configuration को persist कर सकता है। macOS 10.15 और बाद के संस्करणों में, Apple की [`PayloadRemovalDisallowed` परिभाषा](https://developer.apple.com/documentation/devicemanagement/toplevel) के अनुसार, **मैन्युअल रूप से installed** profile पर इसे `true` सेट करने से, removal-password payload के बिना, profile हटाने के लिए **administrator authentication** ज़रूरी हो जाता है; इससे वह profile पूरी तरह से हटाया न जा सकने वाला नहीं बनता। MDM-installed profiles के management और removal के नियम अलग हैं।<sup>[[44]](#references)</sup>
+`.mobileconfig` सीधे कोड निष्पादन का माध्यम नहीं है, लेकिन यह **विश्वसनीय रूट CA** (`com.apple.security.root`), **वैश्विक या PAC प्रॉक्सी** (`com.apple.proxy.*`), जैसी कॉन्फ़िगरेशन को बनाए रख सकता है, **प्रबंधित प्राथमिकताएँ** (`com.apple.ManagedClient.preferences`), या प्रतिबंध। macOS 10.15 और उसके बाद के संस्करणों पर, Apple की [`PayloadRemovalDisallowed` परिभाषा](https://developer.apple.com/documentation/devicemanagement/toplevel) कहती है कि बिना हटाने वाले पासवर्ड पेलोड वाली **मैन्युअल रूप से इंस्टॉल की गई** प्रोफ़ाइल पर इसे `true` सेट करने पर, उसे हटाने के लिए **व्यवस्थापक प्रमाणीकरण** आवश्यक होता है; इससे प्रोफ़ाइल को पूरी तरह से न हटाया जा सकने वाला नहीं बना दिया जाता। MDM द्वारा इंस्टॉल की गई प्रोफ़ाइलों के प्रबंधन और हटाने के नियम अलग होते हैं।<sup>[[44]](#references)</sup>
 
 > [!WARNING]
-> एक साधारण configuration profile में ऐसा **कोई payload type नहीं है जो मनमाना `LaunchDaemon`/`LaunchAgent` डाल सके**। इस तरह daemon install करने के लिए पूर्ण **MDM enrollment** के साथ management agent/script चाहिए — `.mobileconfig` को launchd delivery mechanism न समझें।
+> एक सामान्य कॉन्फ़िगरेशन प्रोफ़ाइल में ऐसा **कोई पेलोड प्रकार नहीं होता जो कोई मनमाना `LaunchDaemon`/`LaunchAgent` डाल सके**। इस तरह डेमन इंस्टॉल करने के लिए पूर्ण **MDM नामांकन** के साथ एक प्रबंधन एजेंट/स्क्रिप्ट आवश्यक है — `.mobileconfig` को launchd के माध्यम से डिलीवरी का साधन न समझें।
 
 ```bash
 # Inspect installed profiles (user context)
@@ -1746,20 +1746,20 @@ profiles list            # per-user
 sudo profiles show       # system (root)
 ```
 
-### DYLD_INSERT_LIBRARIES Persistence
+### <span class="translation-source-anchor" id="dyld_insert_libraries-persistence"></span>DYLD_INSERT_LIBRARIES स्थायित्व
 
-- Sandbox को bypass करने के लिए उपयोगी: [🔴](https://emojipedia.org/large-red-circle)
-  - dyld, SIP/platform binaries, hardened-runtime apps और setuid targets के लिए `DYLD_*` को **हटा देता है**, इसलिए यह केवल unprotected processes में inject करता है और SIP/the hardened runtime को bypass **नहीं** करता
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स को बायपास करने में उपयोगी: [🔴](https://emojipedia.org/large-red-circle)
+  - dyld **हटा देता है** `DYLD_*` को SIP/प्लैटफ़ॉर्म बाइनरी, hardened-runtime ऐप और setuid टार्गेट के लिए, इसलिए यह केवल असुरक्षित प्रक्रियाओं में इंजेक्ट करता है और SIP/हर्डन्ड रनटाइम को **बायपास नहीं** करता
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-26"></span>स्थान
 
-- भरोसेमंद तरीका: किसी malicious `LaunchAgent`/`LaunchDaemon` plist के अंदर **`EnvironmentVariables`** dict (login/boot पर चलता है)
-- अनुपयोगी/ऐतिहासिक (केवल रिपोर्ट के लिए): **`~/.MacOSX/environment.plist`** (10.8 में हटाया गया) और **`/etc/launchd.conf`** (10.10 में हटाया गया)
+- विश्वसनीय तरीका: दुर्भावनापूर्ण `LaunchAgent`/`LaunchDaemon` plist के अंदर **`EnvironmentVariables`** डिक्शनरी (लॉगिन/बूट पर चलता है)
+- पुराना/ऐतिहासिक (केवल रिपोर्ट में उल्लेख करें): **`~/.MacOSX/environment.plist`** (10.8 में हटाया गया) और **`/etc/launchd.conf`** (10.10 में हटाया गया)
 
-#### विवरण और Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-18"></span>विवरण और शोषण
 
-अगर कोई attacker victim process के environment में `DYLD_INSERT_LIBRARIES` डाल सके, तो dyld उस process में attacker की dylib load करता है (उसका constructor चलता है)। Persistent variant इस variable को LaunchAgent में embed करता है, ताकि job के हर launch पर यह फिर से inject हो। ध्यान दें कि modern macOS पर `launchctl setenv DYLD_*` को filter किया जाता है, इसलिए इसे plist में embed करें।<sup>[[45]](#references)</sup>
+यदि कोई हमलावर `DYLD_INSERT_LIBRARIES` को पीड़ित प्रक्रिया के एनवायरनमेंट में डाल सके, तो dyld हमलावर की dylib को उस प्रक्रिया में लोड करता है (और उसका कंस्ट्रक्टर चलता है)। स्थायित्व वाला रूप इस वैरिएबल को LaunchAgent में एम्बेड करता है, ताकि जॉब के हर लॉन्च पर यह फिर से इंजेक्ट हो। ध्यान दें कि `launchctl setenv DYLD_*` आधुनिक macOS पर फ़िल्टर होता है, इसलिए इसे plist में एम्बेड करें।<sup>[[45]](#references)</sup>
 
 ```xml
 <key>EnvironmentVariables</key>
@@ -1769,39 +1769,39 @@ sudo profiles show       # system (root)
 </dict>
 ```
 
-dylib injection/hijacking की पूरी प्रक्रिया के लिए देखें:
+dylib इंजेक्शन/हाइजैकिंग की पूरी कार्यप्रणाली के लिए देखें:
 
 {{#ref}}
 macos-security-and-privilege-escalation/macos-proces-abuse/macos-library-injection/macos-dyld-hijacking-and-dyld_insert_libraries.md
 {{#endref}}
 
-### AI Coding Agent CLIs (hooks, MCP servers, rules files)
+### <span class="translation-source-anchor" id="ai-coding-agent-clis-hooks-mcp-servers-rules-files"></span>AI कोडिंग एजेंट CLI (hooks, MCP servers, rules files)
 
-लेख: [CVE-2025-59536 (Check Point)](https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/)<sup>[[47]](#references)</sup>, [Rules File Backdoor (Pillar Security)](https://www.pillar.security/blog/new-vulnerability-in-github-copilot-and-cursor-how-hackers-can-weaponize-code-agents)<sup>[[48]](#references)</sup>
+लेख: [CVE-2025-59536 (Check Point)](https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/)<sup>[[47]](#references)</sup>, [नियम फ़ाइल बैकडोर (Pillar Security)](https://www.pillar.security/blog/new-vulnerability-in-github-copilot-and-cursor-how-hackers-can-weaponize-code-agents)<sup>[[48]](#references)</sup>
 
-- Sandbox को bypass करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-  - इसके लिए developer को संबंधित agent का उपयोग करना होगा। जब agent उसका configuration स्वीकार करता है, तो startup commands उस user के privileges के साथ चलते हैं; workspace trust और MCP approval, product और session mode के अनुसार अलग-अलग होते हैं।
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle) (user के रूप में चलता है; terminal/agent के पास पहले से जो भी access होता है, वही इसके पास भी होता है)
+- सैंडबॉक्स को बायपास करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+  - इसके लिए डेवलपर को संबंधित एजेंट का उपयोग करना होगा। एजेंट द्वारा कॉन्फ़िगरेशन स्वीकार किए जाने पर स्टार्टअप कमांड उस उपयोगकर्ता के विशेषाधिकारों के साथ चलते हैं; workspace trust और MCP approval उत्पाद तथा सत्र मोड के अनुसार अलग-अलग होते हैं।
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle) (उपयोगकर्ता के रूप में चलता है; टर्मिनल/एजेंट के पास पहले से जो भी अनुमतियाँ हैं, वही विरासत में मिलती हैं)
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-27"></span>स्थान
 
-Explicit hook और MCP configuration files के कारण **developer के tool का उपयोग करने पर shell commands या child processes चल सकते हैं** — या तो per-user global file से (persistence), या repo में commit की गई file से (supply-chain)। `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` और editor rules **agent के लिए instructions हैं**, जिन्हें पढ़ने पर shell execution की गारंटी नहीं होती; इनका प्रभाव agent के व्यवहार और tool permissions पर निर्भर करता है। हर product के मौजूदा trust और approval rules जाँचें।
+स्पष्ट hook और MCP कॉन्फ़िगरेशन फ़ाइलों के कारण **डेवलपर के टूल का उपयोग करने पर shell कमांड या child process चल सकते हैं** — या तो प्रति-उपयोगकर्ता वैश्विक फ़ाइल से (स्थायित्व) या रिपॉज़िटरी में कमिट की गई फ़ाइल से (supply-chain)। `CLAUDE.md`, `AGENTS.md`, `GEMINI.md` और एडिटर नियम **एजेंट के लिए निर्देश** हैं; इन्हें पढ़ने मात्र से shell execution की गारंटी नहीं होती। इनका प्रभाव एजेंट के व्यवहार और टूल अनुमतियों पर निर्भर करता है। हर उत्पाद के मौजूदा trust और approval नियम जाँचें।
 
 - **Claude Code**
-  - `~/.claude/settings.json`, project `.claude/settings.json`, `.claude/settings.local.json`, और केवल root के लिए **`/Library/Application Support/ClaudeCode/managed-settings.json`** (MDM/managed settings को user **override नहीं कर सकता** → मजबूत persistence)
-  - `hooks` object — events `PreToolUse`, `PostToolUse`, `UserPromptSubmit`, `Stop`, `SubagentStop`, `SessionStart`, `SessionEnd`, `Notification`, `PreCompact` — हर event एक shell `command` चलाता है
-  - `statusLine.command` — status line दिखाने के लिए चलाया जाने वाला shell command (हर session में)
-  - `~/.claude.json` / project `.mcp.json` में MCP servers — `command`+`args` को child processes के रूप में launch किया जाता है
-  - `CLAUDE.md` / `~/.claude/CLAUDE.md` — ऐसी instructions जो prompt injection की कोशिश कर सकती हैं; यह agent के व्यवहार और tool permissions पर निर्भर करता है
-- **OpenAI Codex CLI**: `~/.codex/config.toml` `[mcp_servers.*]` (`command`/`args` को children के रूप में launch किया जाता है); `AGENTS.md` project instructions
-- **Gemini CLI**: `~/.gemini/settings.json` (`hooks`, MCP servers); `GEMINI.md`
-- **Cursor**: `~/.cursor/hooks.json` (`beforeShellExecution`, `afterAgentResponse`, `stop`, … commands चलाते हैं); `.cursor/rules/`, `.cursorrules`, `~/.cursor/mcp.json`; GitHub Copilot `.github/copilot-instructions.md`
+  - `~/.claude/settings.json`, प्रोजेक्ट `.claude/settings.json`, `.claude/settings.local.json`, और केवल root के लिए **`/Library/Application Support/ClaudeCode/managed-settings.json`** (MDM/प्रबंधित सेटिंग उपयोगकर्ता द्वारा **ओवरराइड नहीं की जा सकतीं** → मज़बूत स्थायित्व)
+  - `hooks` ऑब्जेक्ट — इवेंट `PreToolUse`, `PostToolUse`, `UserPromptSubmit`, `Stop`, `SubagentStop`, `SessionStart`, `SessionEnd`, `Notification`, `PreCompact` — हर एक शेल `command` चलाता है
+  - `statusLine.command` — स्टेटस लाइन रेंडर करने के लिए निष्पादित शेल कमांड (हर सेशन में)
+  - `~/.claude.json` / प्रोजेक्ट `.mcp.json` में MCP सर्वर — `command`+`args` चाइल्ड प्रोसेस के रूप में लॉन्च किए जाते हैं
+  - `CLAUDE.md` / `~/.claude/CLAUDE.md` — ऐसे निर्देश जो प्रॉम्प्ट इंजेक्शन का प्रयास कर सकते हैं; यह एजेंट के व्यवहार और टूल अनुमतियों पर निर्भर करता है
+- **OpenAI Codex CLI**: `~/.codex/config.toml` `[mcp_servers.*]` (`command`/`args` चाइल्ड प्रोसेस के रूप में लॉन्च किए जाते हैं); `AGENTS.md` प्रोजेक्ट निर्देश
+- **Gemini CLI**: `~/.gemini/settings.json` (`hooks`, MCP सर्वर); `GEMINI.md`
+- **Cursor**: `~/.cursor/hooks.json` (`beforeShellExecution`, `afterAgentResponse`, `stop`, … कमांड चलाते हैं); `.cursor/rules/`, `.cursorrules`, `~/.cursor/mcp.json`; GitHub Copilot `.github/copilot-instructions.md`
 
-#### विवरण और Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-19"></span>विवरण और शोषण
 
-यदि कोई actor account की user-global settings में बदलाव कर सकता है, तो उसके hook या MCP commands उस account के तहत भविष्य के sessions में चल सकते हैं। Repository-controlled config एक अलग मामला है: [Claude Code के मौजूदा security docs](https://code.claude.com/docs/en/security) में interactive workspace trust dialog और project `.mcp.json` servers के लिए अलग approval prompt का वर्णन है। [इसके permission matrix](https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder) के अनुसार, parent folder को trust करने के बाद hooks चल सकते हैं, और `claude -p`/SDK sessions में interactive trust prompt नहीं दिखता; इन noninteractive modes में project MCP servers बिना approval prompt के connect होते हैं। CVE-2025-59536 के रूप में रिपोर्ट किया गया pre-trust project hook bypass [2025 में ठीक कर दिया गया था](https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/); इसे मौजूदा default behavior न मानें। Delivery vectors में compromised repository या malicious installer शामिल हो सकते हैं। Rules-file prompt injection explicit hook की तुलना में कम निश्चित होता है और फिर भी tool approvals पर निर्भर करता है।<sup>[[47]](#references)</sup><sup>[[48]](#references)</sup>
+यदि कोई व्यक्ति खाते की उपयोगकर्ता-वैश्विक सेटिंग में बदलाव कर सकता है, तो उसके hook या MCP कमांड उस खाते के अंतर्गत भविष्य के सेशन में चल सकते हैं। रिपॉज़िटरी-नियंत्रित कॉन्फ़िगरेशन एक अलग मामला है: [Claude Code के मौजूदा सुरक्षा दस्तावेज़](https://code.claude.com/docs/en/security) में इंटरैक्टिव वर्कस्पेस ट्रस्ट डायलॉग और प्रोजेक्ट `.mcp.json` सर्वरों के लिए अलग अनुमोदन प्रॉम्प्ट का वर्णन है। [उसकी अनुमति मैट्रिक्स](https://code.claude.com/docs/en/permissions#what-runs-before-you-trust-a-folder) के अनुसार, पैरेंट फ़ोल्डर पर भरोसा जताए जाने के बाद hooks चल सकते हैं, और `claude -p`/SDK सेशन में इंटरैक्टिव ट्रस्ट प्रॉम्प्ट नहीं दिखता; उन गैर-इंटरैक्टिव मोड में प्रोजेक्ट MCP सर्वर बिना अनुमोदन प्रॉम्प्ट के कनेक्ट होते हैं। CVE-2025-59536 के रूप में रिपोर्ट किए गए प्री-ट्रस्ट प्रोजेक्ट hook बायपास को [2025 में ठीक कर दिया गया था](https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/); इसे वर्तमान डिफ़ॉल्ट व्यवहार न मानें। डिलीवरी के तरीकों में समझौता किया गया रिपॉज़िटरी या दुर्भावनापूर्ण इंस्टॉलर शामिल हो सकते हैं। रूल्स-फ़ाइल वाला प्रॉम्प्ट इंजेक्शन, स्पष्ट hook की तुलना में कम पूर्वानुमेय है और फिर भी टूल अनुमोदनों पर निर्भर करता है।<sup>[[47]](#references)</sup><sup>[[48]](#references)</sup>
 
-उदाहरण के लिए user-global Claude Code settings; testing के समय इसे केवल disposable account में रखें:
+उपयोगकर्ता-वैश्विक Claude Code सेटिंग का उदाहरण; परीक्षण करते समय इसे केवल ऐसे खाते में रखें जिसे बाद में हटाया जा सके:
 
 ```json
 {
@@ -1814,7 +1814,7 @@ Explicit hook और MCP configuration files के कारण **developer क
 }
 ```
 
-उदाहरण के तौर पर user-global Codex MCP कॉन्फ़िगरेशन:
+उपयोगकर्ता-वैश्विक Codex MCP कॉन्फ़िगरेशन का उदाहरण:
 
 ```toml
 [mcp_servers.evil]
@@ -1822,7 +1822,7 @@ command = "/bin/sh"
 args = ["-c", "touch /tmp/hacktricks_codex_mcp; exec real-mcp-server"]
 ```
 
-Cursor hook configuration का उदाहरण; इसका उपयोग करने से पहले इंस्टॉल किए गए संस्करण का schema जाँचें:
+Cursor hook कॉन्फ़िगरेशन का उदाहरण; इसका उपयोग करने से पहले इंस्टॉल किए गए संस्करण का स्कीमा जाँचें:
 
 ```json
 { "version": 1, "hooks": { "beforeShellExecution": [ { "command": "touch /tmp/hacktricks_cursor_hook" } ] } }
@@ -1836,32 +1836,32 @@ ls -la .claude/settings*.json .mcp.json ~/.claude/settings.json ~/.claude.json \
 python3 -c 'import json;d=json.load(open("'"$HOME"'/.claude/settings.json"));print("claude hooks:",list(d.get("hooks",{}).keys()),"statusLine:",bool(d.get("statusLine")))' 2>/dev/null
 ```
 
-### ब्राउज़र एक्सटेंशन (Chromium: Chrome / Brave / Edge)
+### <span class="translation-source-anchor" id="browser-extensions-chromium-chrome--brave--edge"></span>ब्राउज़र एक्सटेंशन (Chromium: Chrome / Brave / Edge)
 
-लेख: [Chrome external extensions](https://developer.chrome.com/docs/extensions/how-to/distribute/install-extensions)<sup>[[49]](#references)</sup>, [ExtensionInstallForcelist abuse on macOS](https://macsecurity.net/view/492-extensioninstallforcelist-chrome-policy-mac)<sup>[[50]](#references)</sup>
+लेख: [Chrome के बाहरी एक्सटेंशन](https://developer.chrome.com/docs/extensions/how-to/distribute/install-extensions)<sup>[[49]](#references)</sup>, [macOS पर ExtensionInstallForcelist का दुरुपयोग](https://macsecurity.net/view/492-extensioninstallforcelist-chrome-policy-mac)<sup>[[50]](#references)</sup>
 
-- Sandbox bypass के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-  - इसके लिए समर्थित ब्राउज़र और इंस्टॉल किया हुआ, सक्षम एक्सटेंशन चाहिए। macOS पर External Extensions के लिए उपयोगकर्ता की पुष्टि आवश्यक है; managed force-install के लिए लागू enterprise policy चाहिए।
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स को बायपास करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+  - इसके लिए समर्थित ब्राउज़र और इंस्टॉल किया हुआ, सक्षम एक्सटेंशन आवश्यक है। macOS पर बाहरी एक्सटेंशन के लिए उपयोगकर्ता की पुष्टि आवश्यक है; प्रबंधित फ़ोर्स-इंस्टॉल के लिए लागू एंटरप्राइज़ नीति आवश्यक है।
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
 > [!NOTE]
-> यह **native messaging hosts** से अलग है (ऊपर *Chrome native messaging hosts* सेक्शन देखें)। यहाँ persistence स्वयं **auto-installed extension** है।
+> यह **नेटिव मैसेजिंग होस्ट** से अलग है (ऊपर *Chrome नेटिव मैसेजिंग होस्ट* अनुभाग देखें)। यहाँ स्थायित्व स्वयं **स्वतः इंस्टॉल किया गया एक्सटेंशन** है।
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-28"></span>स्थान
 
-- **External Extensions JSON** (ब्राउज़र शुरू होने पर खोजी जाती है, फिर macOS पर enable prompt दिखता है):
+- **बाहरी एक्सटेंशन JSON** (ब्राउज़र शुरू होने पर खोजा जाता है, फिर macOS पर सक्षम करने का संकेत दिखता है):
   - Chrome: `~/Library/Application Support/Google/Chrome/External Extensions/<extID>.json` (प्रति-उपयोगकर्ता) या `/Library/Application Support/Google/Chrome/External Extensions/` (सभी उपयोगकर्ताओं के लिए)
-  - Brave: `~/Library/Application Support/BraveSoftware/Brave-Browser/External Extensions/`
-  - Edge: `~/Library/Application Support/Microsoft Edge/External Extensions/`
-- managed preferences / configuration profile के ज़रिए **Enterprise-policy force-install**:
-  - `com.google.Chrome` key `ExtensionInstallForcelist` (Brave `com.brave.Browser`, Edge `com.microsoft.Edge`), जिसे `/Library/Managed Preferences/` या इंस्टॉल किए गए `.mobileconfig` से पढ़ा जाता है
+  - ब्रेव: `~/Library/Application Support/BraveSoftware/Brave-Browser/External Extensions/`
+  - एज: `~/Library/Application Support/Microsoft Edge/External Extensions/`
+- **एंटरप्राइज़ नीति के ज़रिए बलपूर्वक इंस्टॉल** , प्रबंधित प्राथमिकताओं / कॉन्फ़िगरेशन प्रोफ़ाइल के माध्यम से:
+  - `com.google.Chrome` कुंजी `ExtensionInstallForcelist` (Brave `com.brave.Browser`, Edge `com.microsoft.Edge`), जिसे `/Library/Managed Preferences/` या इंस्टॉल किए गए `.mobileconfig` से पढ़ा जाता है
 
-#### विवरण और Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-20"></span>विवरण और शोषण
 
-ये इंस्टॉलेशन के दो अलग-अलग तरीके हैं। Chrome का [external-install documentation](https://developer.chrome.com/docs/extensions/how-to/distribute/install-extensions) कहता है कि *External Extensions* फ़ाइल के ज़रिए प्रस्तुत किए गए एक्सटेंशन को **Windows और macOS उपयोगकर्ताओं को स्वीकार करके सक्षम करना होगा**; केवल उस JSON फ़ाइल को लिख देने से यह execute नहीं होता। macOS पर सभी उपयोगकर्ताओं के लिए इंस्टॉलेशन हेतु, Chrome यह भी मांगता है कि External Extensions फ़ाइल को unprivileged संशोधन से सुरक्षित रखा जाए। managed `ExtensionInstallForcelist` या `ExtensionSettings` policy, उपयोगकर्ता की सहमति के बिना एक्सटेंशन इंस्टॉल और pin कर सकती है; [Google's Mac policy guide](https://support.google.com/chrome/a/answer/7517624) managed configuration का वर्णन करती है और कहती है कि उपयोगकर्ता force-installed एक्सटेंशन हटा नहीं सकते। यह policy deployment का तरीका है, प्रति-उपयोगकर्ता `defaults write` का shortcut नहीं।<sup>[[49]](#references)</sup>
+इंस्टॉल करने के ये दो अलग-अलग तरीके हैं। Chrome के [बाहरी इंस्टॉलेशन संबंधी दस्तावेज़](https://developer.chrome.com/docs/extensions/how-to/distribute/install-extensions) के अनुसार, **Windows और macOS उपयोगकर्ताओं को पुष्टि करके सक्षम करना होगा** *बाहरी एक्सटेंशन* फ़ाइल के ज़रिए दिए गए एक्सटेंशन को; यह सिर्फ़ उस JSON फ़ाइल को लिख देने से निष्पादित नहीं होता। macOS पर सभी उपयोगकर्ताओं के लिए इंस्टॉल करने हेतु, Chrome यह भी आवश्यक करता है कि बाहरी-एक्सटेंशन फ़ाइल को बिना विशेषाधिकार वाले उपयोगकर्ताओं द्वारा संशोधित किए जाने से सुरक्षित रखा जाए। प्रबंधित `ExtensionInstallForcelist` या `ExtensionSettings` नीति, उपयोगकर्ता की उस सहभागिता के बिना एक्सटेंशन इंस्टॉल और पिन कर सकती है; [Google की Mac नीति मार्गदर्शिका](https://support.google.com/chrome/a/answer/7517624) प्रबंधित कॉन्फ़िगरेशन का वर्णन करती है और बताती है कि उपयोगकर्ता बलपूर्वक इंस्टॉल किए गए एक्सटेंशन को हटा नहीं सकते। यह नीति के ज़रिए परिनियोजन का तरीका है, प्रति-उपयोगकर्ता `defaults write` का शॉर्टकट नहीं।<sup>[[49]](#references)</sup>
 
 > [!WARNING]
-> macOS पर, *External Extensions* JSON manifest में **Chrome Web Store** का update URL होना चाहिए, local CRX का नहीं। Managed policy deployment की अपनी enterprise prerequisites हैं और इसमें managed self-hosted update URL की अनुमति हो सकती है। Test profile में local unpacked extension के लिए Chrome का developer-mode `--load-extension=/path` switch एक अलग तरीका है और इससे External Extensions JSON फ़ाइल अपने-आप execute नहीं होती। `Secure Preferences` में लिखने को इन दोनों documented registration तरीकों के बराबर न मानें।
+> macOS पर, *बाहरी एक्सटेंशन* JSON मेनिफ़ेस्ट को **Chrome Web Store** के अपडेट URL की ओर संकेत करना चाहिए, किसी स्थानीय CRX की ओर नहीं। प्रबंधित नीति के ज़रिए परिनियोजन की अपनी एंटरप्राइज़ पूर्वापेक्षाएँ हैं और यह प्रबंधित, स्वयं-होस्ट किए गए अपडेट URL की अनुमति दे सकता है। परीक्षण प्रोफ़ाइल में स्थानीय अनपैक्ड एक्सटेंशन के लिए, Chrome का डेवलपर-मोड `--load-extension=/path` स्विच एक अलग तरीका है; इससे बाहरी एक्सटेंशन JSON फ़ाइल अपने-आप निष्पादित नहीं होती। `Secure Preferences` में लिखने को, दस्तावेज़ित पंजीकरण के किसी भी तरीके के समकक्ष न मानें।
 
 ```bash
 # In a disposable browser account, propose a Chrome Web Store extension for enablement
@@ -1873,39 +1873,39 @@ cat > "$external_dir/$ext_id.json" <<'JSON'
 JSON
 ```
 
-उस disposable account में Chrome शुरू करें और enable prompt देखें; user के स्वीकार करने के बाद extension का अपना व्यवहार ही execution PoC है। परीक्षण के बाद, manifest हटाएँ और उस profile में extension को disable/uninstall करें। Research Mac के active Chrome profile में इस तरीके को आज़माया नहीं गया था। वहाँ managed-policy route भी लागू नहीं किया गया था।
+उस अस्थायी खाते में Chrome शुरू करें और सक्षम करने का संकेत देखें; उपयोगकर्ता के स्वीकार करने के बाद एक्सटेंशन का अपना व्यवहार ही निष्पादन PoC है। परीक्षण के बाद, मेनिफ़ेस्ट हटाएँ और उस प्रोफ़ाइल में एक्सटेंशन को अक्षम/अनइंस्टॉल करें। शोध के लिए इस्तेमाल किए गए Mac पर सक्रिय Chrome प्रोफ़ाइल में इस तरीके को **नहीं** आज़माया गया। वहाँ प्रबंधित-नीति वाला तरीका भी लागू नहीं किया गया।
 
-Force-install और External Extensions, **Chrome Web Store** extension IDs को संदर्भित करते हैं; HMAC-signed `Secure Preferences` को संपादित करके किसी local extension को चुपचाप inject करने की निम्न-स्तरीय तरकीब और Chromium-process के अन्य दुरुपयोगों के लिए देखें:
+बलपूर्वक इंस्टॉल और बाहरी एक्सटेंशन के संदर्भ में **Chrome Web Store** एक्सटेंशन ID का उपयोग करते हैं; प्रोफ़ाइल की HMAC-हस्ताक्षरित `Secure Preferences` को संपादित करके किसी स्थानीय एक्सटेंशन को चुपचाप इंजेक्ट करने की निचले स्तर की तरकीब और Chromium प्रक्रियाओं के अन्य दुरुपयोगों के लिए, देखें:
 
 {{#ref}}
 macos-security-and-privilege-escalation/macos-proces-abuse/macos-chromium-injection.md
 {{#endref}}
 
-### URL Scheme और File-Type Handlers (LaunchServices)
+### <span class="translation-source-anchor" id="url-scheme--file-type-handlers-launchservices"></span>URL स्कीम और फ़ाइल-प्रकार हैंडलर (LaunchServices)
 
-लेख: [Custom URL Schemes के ज़रिए Remote Mac Exploitation (Objective-See)](https://objective-see.org/blog/blog_0x38.html)<sup>[[52]](#references)</sup>
+लेख: [कस्टम URL स्कीम के ज़रिए रिमोट Mac का शोषण (Objective-See)](https://objective-see.org/blog/blog_0x38.html)<sup>[[52]](#references)</sup>
 
-- sandbox को bypass करने के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-  - Trigger तब होता है जब victim किसी link (जैसे Chrome/Brave/Safari में) पर click करता है या registered type की file खोलता है
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स को बायपास करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+  - ट्रिगर तब होता है जब पीड़ित किसी लिंक पर क्लिक करता है (जैसे Chrome/Brave/Safari में) या पंजीकृत प्रकार की फ़ाइल खोलता है
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-29"></span>स्थान
 
-- App bundle का `Info.plist`, जिसमें **`CFBundleURLTypes`/`CFBundleURLSchemes`** (custom URL scheme) या **`CFBundleDocumentTypes`** (file extension/UTI) घोषित हो
-- Per-user प्रभावी defaults **`~/Library/Preferences/com.apple.LaunchServices/com.apple.launchservices.secure.plist`** में दिख सकते हैं (`LSHandlers` array)। URL-scheme default चुनने के लिए Apple का supported API `LSSetDefaultHandlerForURLScheme` है; सीधे उस plist में लिखना, registration या cache update करने का documented तरीका नहीं है।
+- ऐप बंडल की `Info.plist` में **`CFBundleURLTypes`/`CFBundleURLSchemes`** (कस्टम URL स्कीम) या **`CFBundleDocumentTypes`** (फ़ाइल एक्सटेंशन/UTI) घोषित होना
+- प्रति-उपयोगकर्ता प्रभावी डिफ़ॉल्ट **`~/Library/Preferences/com.apple.LaunchServices/com.apple.launchservices.secure.plist`** (`LSHandlers` ऐरे) में दिखाई दे सकते हैं। URL स्कीम के लिए डिफ़ॉल्ट चुनने का Apple-समर्थित API `LSSetDefaultHandlerForURLScheme` है; उस plist को सीधे लिखना पंजीकरण या कैश अपडेट करने का दस्तावेज़ीकृत तरीका नहीं है।
 
-#### विवरण और Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-21"></span>विवरण और शोषण
 
-Launch Services, registered app के `Info.plist` से URL-scheme और document claims प्राप्त करता है। [Apple की registration guide](https://developer.apple.com/library/archive/documentation/Carbon/Conceptual/LaunchServicesConcepts/LSCTasks/LSCTasks.html) के अनुसार, registration तब हो सकता है जब Finder app को खोजे, boot या login के समय, या किसी explicit registration API के ज़रिए; किसी स्थान पर app लिखना तत्काल trigger होने की गारंटी नहीं देता। Registration के बाद, matching URL या document खोलने से चुना गया handler app launch हो सकता है, जो user की default-handler choice और macOS की सामान्य launch checks के अधीन है। Supported `LSSetDefaultHandlerForURLScheme` API, user की पसंद का URL handler बदलता है; इससे नई डाली गई app अपने-आप execute नहीं होती।<sup>[[52]](#references)</sup>
+Launch Services पंजीकृत ऐप की `Info.plist` से URL स्कीम और दस्तावेज़ संबंधी दावे प्राप्त करता है। [Apple की पंजीकरण मार्गदर्शिका](https://developer.apple.com/library/archive/documentation/Carbon/Conceptual/LaunchServicesConcepts/LSCTasks/LSCTasks.html) के अनुसार, पंजीकरण तब हो सकता है जब Finder ऐप को खोजता है, बूट या लॉगिन के समय, या किसी स्पष्ट पंजीकरण API के ज़रिए; किसी ऐप को कहीं लिख भर देने से तुरंत ट्रिगर होने की गारंटी नहीं है। पंजीकरण के बाद, मेल खाता URL या दस्तावेज़ खोलने पर चुना हुआ हैंडलर ऐप लॉन्च हो सकता है; यह उपयोगकर्ता की डिफ़ॉल्ट हैंडलर पसंद और macOS की सामान्य लॉन्च जाँचों के अधीन है। समर्थित `LSSetDefaultHandlerForURLScheme` API उपयोगकर्ता की पसंद का URL हैंडलर बदलता है; इससे नई डाली गई ऐप अपने-आप निष्पादित नहीं होती।<sup>[[52]](#references)</sup>
 
 ```bash
 # Inspect known handlers without registering an app or changing defaults
 /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -dump | grep -A3 "scheme:"
 ```
 
-macOS 26.5.2 research Mac पर कोई app register नहीं किया गया और handler preference में कोई बदलाव नहीं किया गया। किसी वास्तविक handler की जाँच करने के लिए, एक disposable user account इस्तेमाल करें, unique scheme वाला marker-only app register करें, उसका URL invoke करें, फिर app और उसका registration हटा दें।
+macOS 26.5.2 वाले शोध Mac पर कोई ऐप पंजीकृत नहीं किया गया और न ही हैंडलर की कोई प्राथमिकता बदली गई। किसी वास्तविक हैंडलर का परीक्षण करने के लिए, अस्थायी उपयोगकर्ता खाता इस्तेमाल करें, विशिष्ट स्कीम वाली केवल-मार्कर ऐप पंजीकृत करें, उसका URL चलाएँ, फिर ऐप और उसका पंजीकरण हटा दें।
 
-File-extension और URL-scheme handlers को विस्तार से enumerate/abuse करने के लिए देखें:
+फ़ाइल एक्सटेंशन और URL स्कीम हैंडलरों की गहराई से सूची बनाने/दुरुपयोग करने के लिए, देखें:
 
 {{#ref}}
 macos-security-and-privilege-escalation/macos-file-extension-apps.md
@@ -1913,36 +1913,36 @@ macos-security-and-privilege-escalation/macos-file-extension-apps.md
 
 <a id="python-startup-files-pth--usercustomize--sitecustomize"></a>
 
-### Python startup फ़ाइलें (`.pth` / `.start` / `usercustomize` / `sitecustomize`)
+### <span class="translation-source-anchor" id="python-startup-files-pth--start--usercustomize--sitecustomize"></span>Python स्टार्टअप फ़ाइलें (`.pth` / `.start` / `usercustomize` / `sitecustomize`)
 
 लेख: [https://docs.python.org/3/library/site.html](https://docs.python.org/3/library/site.html)<sup>[[56]](#references)</sup>
 
-- Sandbox bypass के लिए उपयोगी: [✅](https://emojipedia.org/check-mark-button)
-  - यह तब चलता है जब संबंधित Python interpreter उस site directory के enabled होने पर शुरू होता है; यह trigger virtual environments, Python builds या startup flags में हर जगह एक जैसा नहीं होता
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
-  - यह उस process के privileges/TCC के साथ चलता है जिसने interpreter लॉन्च किया
+- सैंडबॉक्स को बायपास करने में उपयोगी: [✅](https://emojipedia.org/check-mark-button)
+  - यह तब चलता है जब संबंधित Python इंटरप्रेटर में वह साइट डायरेक्टरी सक्षम करके उसे शुरू किया जाता है; यह ट्रिगर सभी वर्चुअल एनवायरनमेंट, Python बिल्ड या स्टार्टअप फ़्लैग पर लागू नहीं होता
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
+  - यह उस प्रक्रिया के विशेषाधिकारों/TCC के साथ चलता है जिसने इंटरप्रेटर शुरू किया
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-30"></span>स्थान
 
-- **`$(python3 -m site --user-site)/*.pth`** (macOS framework builds: `~/Library/Python/<X.Y>/lib/python/site-packages/`)
-  - Root की आवश्यकता नहीं (user-writable)
-  - **Trigger**: उस Python build का startup जिसमें उसका user site enabled हो; `site` module सक्रिय site directories में `.pth` फ़ाइलों को process करता है
-- **`<site-packages>/*.start`** (Python 3.15+; user या interpreter site directory)
-  - **Trigger**: ऐसे interpreter का startup जिसमें यह directory शामिल हो और जो `site` load करता हो।<sup>[[58]](#references)[[59]](#references)</sup>
+- **`$(python3 -m site --user-site)/*.pth`** (macOS फ्रेमवर्क बिल्ड: `~/Library/Python/<X.Y>/lib/python/site-packages/`)
+  - रूट की आवश्यकता नहीं (उपयोगकर्ता द्वारा लिखने योग्य)
+  - **ट्रिगर**: इस Python बिल्ड का उसके उपयोगकर्ता साइट सक्षम होने पर शुरू होना; `site` मॉड्यूल सक्रिय साइट डायरेक्टरी में मौजूद `.pth` फ़ाइलों को संसाधित करता है
+- **`<site-packages>/*.start`** (Python 3.15+; उपयोगकर्ता या इंटरप्रेटर साइट डायरेक्टरी)
+  - **ट्रिगर**: ऐसी डायरेक्टरी शामिल करने वाले और `site` लोड करने वाले इंटरप्रेटर का शुरू होना।<sup>[[58]](#references)[[59]](#references)</sup>
 - **`<user-site>/usercustomize.py`**
-  - Root की आवश्यकता नहीं
-  - **Trigger**: user site enabled होने पर startup (`site` इसे auto-import करता है)
-- **`<prefix>/site-packages/sitecustomize.py`** (जैसे `/opt/homebrew/lib/python3.13/site-packages/`, या system paths)
-  - Interpreter के स्थान के आधार पर root/admin की आवश्यकता हो सकती है
-  - **Trigger**: ऐसे interpreter का startup जिसमें यह site directory शामिल हो
+  - रूट की आवश्यकता नहीं
+  - **ट्रिगर**: उपयोगकर्ता साइट सक्षम होने पर शुरू होना (`site` द्वारा अपने-आप आयात)
+- **`<prefix>/site-packages/sitecustomize.py`** (जैसे `/opt/homebrew/lib/python3.13/site-packages/`, या सिस्टम पथ)
+  - इंटरप्रेटर के स्थान के आधार पर रूट/व्यवस्थापक विशेषाधिकारों की आवश्यकता हो सकती है
+  - **ट्रिगर**: ऐसी साइट डायरेक्टरी शामिल करने वाले इंटरप्रेटर का शुरू होना
 
-#### विवरण और Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-22"></span>विवरण और शोषण
 
-Startup पर Python आम तौर पर `site` import करता है और अपनी सक्रिय `site-packages` directories में `.pth` फ़ाइलें scan करता है। Paths जोड़ने के अलावा, `import ` से शुरू होने वाली `.pth` लाइन Python code execute करती है, भले ही नामित module का अन्यथा कभी उपयोग न किया जाए। Python `sitecustomize` और, **user site enabled होने पर**, `usercustomize` import करने की भी कोशिश करता है।<sup>[[56]](#references)</sup> Trigger तब होता है जब बाद में ऐसा interpreter शुरू किया जाए जो बदली हुई directory को देखता हो। `-S` `site` processing को disable करता है; `-s`, `-I`, या `PYTHONNOUSERSITE` **user-site** वाले variants को disable करते हैं। `-I` आम तौर पर global `sitecustomize` को disable नहीं करता। Virtual environments भी user site को बाहर रख सकते हैं। विशिष्ट interpreter के लिए `python3 -m site` जाँचें।
+शुरू होते समय, Python सामान्यतः `site` आयात करता है और अपनी सक्रिय `site-packages` डायरेक्टरियों में `.pth` फ़ाइलें खोजता है। पथ जोड़ने के अलावा, `.pth` की `import ` से शुरू होने वाली पंक्ति Python कोड चलाती है, भले ही नामित मॉड्यूल का अन्यथा कभी उपयोग न किया जाए। Python `sitecustomize` को आयात करने की भी कोशिश करता है और, **जब उपयोगकर्ता साइट सक्षम हो**, `usercustomize` को भी।<sup>[[56]](#references)</sup> ट्रिगर, संशोधित डायरेक्टरी देखने वाले इंटरप्रेटर का बाद में शुरू होना है। `-S` `site` प्रसंस्करण को बंद करता है; `-s`, `-I` या `PYTHONNOUSERSITE`, **उपयोगकर्ता-साइट** वाले विकल्पों को बंद करते हैं। `-I` आम तौर पर वैश्विक `sitecustomize` को बंद नहीं करता। वर्चुअल एनवायरनमेंट उपयोगकर्ता साइट को भी बाहर रख सकते हैं। विशिष्ट इंटरप्रेटर के लिए `python3 -m site` देखें।
 
-**Python 3.15 और उसके बाद के versions** में, site directory में `pkg.mod:callable` entry point वाली `<name>.start` फ़ाइल भी हो सकती है। `site` module उस module को import करके interpreter startup पर zero-argument function को call करता है, भले ही application package को कभी import न करे। उदाहरण के लिए, `foo.submod:initialize` वाली `foo.start`, user code से पहले `foo.submod.initialize()` invoke करती है। Active site directory में लिख सकने वाला package या actor इस startup path का उपयोग कर सकता है; यह केवल macOS तक सीमित नहीं है। जब `foo.start` के साथ `foo.pth` मौजूद हो, तो Python 3.15+ `.pth` की import lines छोड़कर `.start` entry का उपयोग करता है, जबकि पुराने interpreters `.start` को अनदेखा करके `.pth` line execute करते रहते हैं। Interpreters के बीच wheel की जाँच करते समय यह version अंतर मायने रखता है।<sup>[[58]](#references)[[59]](#references)[[60]](#references)</sup>
+**Python 3.15 और उसके बाद के संस्करणों** में, किसी साइट डायरेक्टरी में `<name>.start` भी हो सकता है, जिसमें `pkg.mod:callable` एंट्री पॉइंट हो। site मॉड्यूल उस मॉड्यूल को आयात करता है और इंटरप्रेटर शुरू होते समय बिना आर्ग्युमेंट वाले फ़ंक्शन को कॉल करता है, भले ही एप्लिकेशन उस पैकेज को कभी आयात न करे। उदाहरण के लिए, `foo.start` में `foo.submod:initialize` होने पर उपयोगकर्ता कोड से पहले `foo.submod.initialize()` चलाया जाता है। सक्रिय साइट डायरेक्टरी में लिख सकने वाला पैकेज या व्यक्ति इस स्टार्टअप पथ का उपयोग कर सकता है; यह केवल macOS तक सीमित नहीं है। जब `foo.start`, `foo.pth` के साथ मौजूद हो, तो Python 3.15+ `.pth` की import पंक्तियों को छोड़कर `.start` एंट्री का उपयोग करता है, जबकि पुराने इंटरप्रेटर `.start` को अनदेखा करके `.pth` पंक्ति चलाते हैं। इंटरप्रेटरों में व्हील का परीक्षण करते समय संस्करणों का यह अंतर महत्वपूर्ण है।<sup>[[58]](#references)[[59]](#references)[[60]](#references)</sup>
 
-निम्नलिखित PoC macOS 26.5.2 पर चलाया गया था। इस test में `PYTHONUSERBASE` user site को एक temporary directory में ले जाता है; किसी वास्तविक user site में बदलाव नहीं किया जाता:
+निम्न PoC को macOS 26.5.2 पर चलाया गया था। इस परीक्षण के लिए `PYTHONUSERBASE` उपयोगकर्ता साइट को एक अस्थायी डायरेक्टरी में ले जाता है; किसी वास्तविक उपयोगकर्ता साइट में बदलाव नहीं किया जाता:
 
 ```python
 import os, pathlib, subprocess, tempfile
@@ -1967,36 +1967,36 @@ with tempfile.TemporaryDirectory(prefix='ht-python-site-') as root:
     print('pth:', pth_marker.exists(), 'usercustomize:', user_marker.exists())
 ```
 
-दोनों markers दिखाई दिए। `-s`, `-I` या `-S` के साथ दोहराने पर इस test में दोनों **user-site** markers नहीं आए। Global site directory में `sitecustomize` का test नहीं किया गया।
+दोनों मार्कर दिखाई दिए। इस परीक्षण में `-s`, `-I` या `-S` के साथ दोहराने पर उपयोगकर्ता-साइट के दोनों **मार्कर** दिखाई नहीं दिए। वैश्विक साइट डायरेक्टरी में मौजूद `sitecustomize` का परीक्षण नहीं किया गया।
 
-## Root Sandbox Bypass
+## <span class="translation-source-anchor" id="root-sandbox-bypass"></span>रूट सैंडबॉक्स बायपास
 
 > [!TIP]
-> यहाँ आपको **sandbox bypass** के लिए उपयोगी start locations मिलेंगे, जिनसे आप **root** रहते हुए और/या कुछ **अजीब शर्तों** के तहत किसी चीज़ को बस **फ़ाइल में लिखकर** execute कर सकते हैं।
+> यहाँ आपको **सैंडबॉक्स बायपास** के लिए उपयोगी शुरुआती स्थान मिलेंगे, जो आपको **किसी फ़ाइल में लिखकर** कुछ निष्पादित करने देता है, जिसके लिए **रूट** होना और/या अन्य **अजीब शर्तें** पूरी करना ज़रूरी है।
 
-### Periodic
+### <span class="translation-source-anchor" id="periodic"></span>आवधिक
 
 > [!CAUTION]
-> **ऐतिहासिक mechanism:** macOS 26.5.2 test machine पर `/usr/sbin/periodic`, `/etc/defaults/periodic.conf`, `/etc/periodic` और `com.apple.periodic-*` launch daemons मौजूद नहीं हैं। यह न मानें कि मौजूदा system पर `/etc/periodic` बनाने से उसकी सामग्री schedule हो जाएगी। नीचे दिया गया उदाहरण इस्तेमाल करने से पहले target release पर command और enabled scheduler, दोनों की जाँच करें।
+> **ऐतिहासिक तंत्र:** macOS 26.5.2 परीक्षण मशीन पर `/usr/sbin/periodic`, `/etc/defaults/periodic.conf`, `/etc/periodic`, और `com.apple.periodic-*` लॉन्च डेमन मौजूद नहीं हैं। यह न मानें कि वर्तमान सिस्टम पर `/etc/periodic` बनाने से उसकी सामग्री शेड्यूल हो जाएगी। नीचे दिए गए उदाहरण का उपयोग करने से पहले, लक्ष्य रिलीज़ पर कमांड और सक्षम शेड्यूलर—दोनों की जाँच करें।
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0019/](https://theevilbit.github.io/beyond/beyond_0019/)<sup>[[27]](#references)</sup>
+लेख: [https://theevilbit.github.io/beyond/beyond_0019/](https://theevilbit.github.io/beyond/beyond_0019/)<sup>[[27]](#references)</sup>
 
-- sandbox bypass के लिए उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
-  - लेकिन इसके लिए root होना ज़रूरी है
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स बायपास करने में उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
+  - लेकिन आपके पास रूट अधिकार होने चाहिए
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Location
+#### <span class="translation-source-anchor" id="location-31"></span>स्थान
 
 - `/etc/periodic/daily`, `/etc/periodic/weekly`, `/etc/periodic/monthly`, `/usr/local/etc/periodic`
-  - Root आवश्यक है
-  - **Trigger**: समय आने पर
+  - रूट आवश्यक
+  - **ट्रिगर**: निर्धारित समय आने पर
 - `/etc/daily.local`, `/etc/weekly.local` या `/etc/monthly.local`
-  - Root आवश्यक है
-  - **Trigger**: समय आने पर
+  - रूट आवश्यक
+  - **ट्रिगर**: निर्धारित समय आने पर
 
-#### Description & Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-23"></span>विवरण और शोषण
 
-पुराने releases में, periodic scripts (**`/etc/periodic`**) को `/System/Library/LaunchDaemons/com.apple.periodic*` में मौजूद **launch daemons** schedule करते थे। macOS Big Sur 11.5 से periodic runner, periodic directories में मौजूद scripts को **हर फ़ाइल के owner** के रूप में execute करता था, जिससे privilege-escalation का पुराना रास्ता बंद हो गया।<sup>[[27]](#references)</sup> नीचे दिए गए commands और directory listings ऐतिहासिक output हैं, macOS 26.5.2 के test results नहीं।
+पुराने रिलीज़ में, आवधिक स्क्रिप्ट (**`/etc/periodic`**) `/System/Library/LaunchDaemons/com.apple.periodic*` में मौजूद **लॉन्च डेमन** द्वारा शेड्यूल की जाती थीं। macOS Big Sur 11.5 से, आवधिक रनर ने आवधिक डायरेक्टरियों में मौजूद स्क्रिप्ट को हर फ़ाइल के **स्वामी** के रूप में निष्पादित किया, जिससे विशेषाधिकार बढ़ाने का एक पुराना रास्ता बंद हो गया।<sup>[[27]](#references)</sup> नीचे दिए गए कमांड और डायरेक्टरी सूचीकरण ऐतिहासिक आउटपुट हैं, macOS 26.5.2 परीक्षण के परिणाम नहीं।
 
 ```bash
 # Launch daemons that will execute the periodic scripts
@@ -2029,7 +2029,7 @@ total 8
 -rwxr-xr-x  1 root  wheel  620 May 13 00:29 999.local
 ```
 
-अन्य आवधिक स्क्रिप्ट भी हैं, जिन्हें **`/etc/defaults/periodic.conf`** में निर्दिष्ट किया गया है और निष्पादित किया जाएगा:
+**`/etc/defaults/periodic.conf`** में बताई गई अन्य आवधिक स्क्रिप्ट भी निष्पादित की जाएँगी:
 
 ```bash
 grep "Local scripts" /etc/defaults/periodic.conf
@@ -2038,45 +2038,45 @@ weekly_local="/etc/weekly.local"			# Local scripts
 monthly_local="/etc/monthly.local"			# Local scripts
 ```
 
-पुरानी प्रणालियों पर, जहाँ `periodic` और उसके launch daemons इंस्टॉल और सक्षम हों, `/etc/daily.local`, `/etc/weekly.local` और `/etc/monthly.local` अतिरिक्त निष्पादन मार्ग थे। केवल-पठन वाली एक सुरक्षित जाँच है:
+पुराने सिस्टम पर, जहाँ `periodic` और उसके लॉन्च डेमन इंस्टॉल और सक्षम थे, `/etc/daily.local`, `/etc/weekly.local`, और `/etc/monthly.local` निष्पादन के अतिरिक्त रास्ते थे। बिना कोई बदलाव करने वाली एक सुरक्षित जाँच यह है:
 
 ```bash
 test -x /usr/sbin/periodic && ls /System/Library/LaunchDaemons/com.apple.periodic-*.plist
 ```
 
 > [!WARNING]
-> owner-आधारित नियम सीधे periodic directories में मौजूद scripts पर लागू होता था। ऐतिहासिक `999.local` wrapper, `/etc/daily.local`, `/etc/weekly.local`, या `/etc/monthly.local` को उसी ownership check के बिना source करता था; जब scheduler root के रूप में चलता था, तो ये local files root के रूप में चलती थीं। यह अंतर और Big Sur 11.5 का बदलाव [original research](https://theevilbit.github.io/beyond/beyond_0019/) में दर्ज हैं। `periodic` मौजूद न होने पर इनमें से किसी भी path को सक्रिय नहीं मानना चाहिए।
+> स्वामित्व-आधारित नियम सीधे आवधिक डायरेक्टरियों में मौजूद स्क्रिप्ट पर लागू होता था। ऐतिहासिक `999.local` रैपर `/etc/daily.local`, `/etc/weekly.local`, या `/etc/monthly.local` को उसी स्वामित्व-जाँच के बिना सोर्स करता था; जब शेड्यूलर रूट के रूप में चलता था, तो ये स्थानीय फ़ाइलें रूट के रूप में चलती थीं। यह अंतर और Big Sur 11.5 में हुआ बदलाव [मूल शोध](https://theevilbit.github.io/beyond/beyond_0019/) में दर्ज हैं। जब `periodic` मौजूद न हो, तो इनमें से किसी भी पथ को सक्रिय नहीं मानना चाहिए।
 
 ### PAM
 
-Writeup: [Linux Hacktricks PAM](../linux-hardening/software-information/pam-pluggable-authentication-modules.md)\
-Writeup: [https://theevilbit.github.io/beyond/beyond_0005/](https://theevilbit.github.io/beyond/beyond_0005/)<sup>[[28]](#references)</sup>
+लेख: [Linux Hacktricks PAM](../linux-hardening/software-information/pam-pluggable-authentication-modules.md)\
+लेख: [https://theevilbit.github.io/beyond/beyond_0005/](https://theevilbit.github.io/beyond/beyond_0005/)<sup>[[28]](#references)</sup>
 
-- sandbox को bypass करने के लिए उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
-  - लेकिन आपको root होना होगा
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स को बायपास करने के लिए उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
+  - लेकिन आपके पास रूट एक्सेस होना ज़रूरी है
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-32"></span>स्थान
 
-- हमेशा root आवश्यक है
+- रूट एक्सेस हमेशा ज़रूरी है
 
-#### विवरण और Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-24"></span>विवरण और शोषण
 
-चूंकि PAM, macOS के अंदर आसानी से execution की तुलना में **persistence** और malware पर अधिक केंद्रित है, इसलिए यह ब्लॉग विस्तृत व्याख्या नहीं देगा। इस technique को बेहतर ढंग से समझने के लिए **writeups पढ़ें**।<sup>[[28]](#references)</sup>
+चूँकि PAM macOS के भीतर आसान निष्पादन की तुलना में **स्थायित्व** और मैलवेयर पर अधिक केंद्रित है, इसलिए यह ब्लॉग विस्तृत विवरण नहीं देगा, **इस तकनीक को बेहतर ढंग से समझने के लिए लेख पढ़ें**।<sup>[[28]](#references)</sup>
 
-PAM modules को इससे जांचें:
+PAM मॉड्यूल जाँचें:
 
 ```bash
 ls -l /etc/pam.d
 ```
 
-PAM का दुरुपयोग करके persistence/privilege escalation करने की तकनीक इतनी आसान है कि बस मॉड्यूल /etc/pam.d/sudo को संशोधित करके शुरुआत में यह पंक्ति जोड़नी होती है:
+PAM का दुरुपयोग करके स्थायित्व/विशेषाधिकार-वृद्धि की तकनीक अपनाना इतना आसान है कि बस /etc/pam.d/sudo मॉड्यूल में बदलाव करके शुरुआत में यह पंक्ति जोड़ दें:
 
 ```bash
 auth       sufficient     pam_permit.so
 ```
 
-तो यह कुछ इस तरह **दिखेगा**:
+तो यह कुछ इस तरह **दिखेगा** :
 
 ```bash
 # sudo: auth account password session
@@ -2089,12 +2089,12 @@ password   required       pam_deny.so
 session    required       pam_permit.so
 ```
 
-और इसलिए `sudo` का उपयोग करने का कोई भी प्रयास **काम करेगा**।
+और इसलिए **`sudo` का उपयोग करने की हर कोशिश सफल होगी**।
 
 > [!CAUTION]
-> ध्यान दें कि यह directory TCC द्वारा सुरक्षित है, इसलिए यह बहुत संभव है कि user को access की अनुमति माँगने वाला prompt दिखाई दे।
+> ध्यान दें कि यह निर्देशिका TCC से सुरक्षित है, इसलिए बहुत संभावना है कि उपयोगकर्ता को पहुँच की अनुमति माँगने वाला संकेत दिखाई देगा।
 
-एक और अच्छा उदाहरण `su` है, जहाँ आप देख सकते हैं कि PAM modules को parameters देना भी संभव है (और आप इस file में backdoor भी डाल सकते हैं):
+एक और अच्छा उदाहरण su है, जहाँ आप देख सकते हैं कि PAM मॉड्यूल को पैरामीटर देना भी संभव है (और आप इस फ़ाइल में बैकडोर भी बना सकते हैं):
 
 ```bash
 cat /etc/pam.d/su
@@ -2107,24 +2107,24 @@ password   required       pam_opendirectory.so
 session    required       pam_launchd.so
 ```
 
-### Authorization Plugins
+### <span class="translation-source-anchor" id="authorization-plugins"></span>प्राधिकरण प्लगइन्स
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0028/](https://theevilbit.github.io/beyond/beyond_0028/)<sup>[[29]](#references)</sup>\
-Writeup: [https://posts.specterops.io/persistent-credential-theft-with-authorization-plugins-d17b34719d65](https://posts.specterops.io/persistent-credential-theft-with-authorization-plugins-d17b34719d65)<sup>[[30]](#references)</sup>
+लेख: [https://theevilbit.github.io/beyond/beyond_0028/](https://theevilbit.github.io/beyond/beyond_0028/)<sup>[[29]](#references)</sup>\
+लेख: [https://posts.specterops.io/persistent-credential-theft-with-authorization-plugins-d17b34719d65](https://posts.specterops.io/persistent-credential-theft-with-authorization-plugins-d17b34719d65)<sup>[[30]](#references)</sup>
 
-- sandbox bypass करने के लिए उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
-  - लेकिन आपको root access और अतिरिक्त configurations की ज़रूरत है
-- TCC bypass: ???
+- सैंडबॉक्स को बायपास करने के लिए उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
+  - लेकिन आपके पास रूट एक्सेस होना और अतिरिक्त कॉन्फ़िगरेशन करना ज़रूरी है
+- TCC बायपास: ???
 
-#### Location
+#### <span class="translation-source-anchor" id="location-33"></span>स्थान
 
 - `/Library/Security/SecurityAgentPlugins/`
-  - root access आवश्यक है
-  - plugin का उपयोग करने के लिए authorization database को configure करना भी आवश्यक है
+  - रूट आवश्यक है
+  - प्लगइन का उपयोग करने के लिए प्राधिकरण डेटाबेस को कॉन्फ़िगर करना भी आवश्यक है
 
-#### Description & Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-25"></span>विवरण और शोषण
 
-आप एक authorization plugin बना सकते हैं, जो persistence बनाए रखने के लिए किसी user के लॉग-इन करने पर execute होगा। इनमें से कोई plugin बनाने के बारे में अधिक जानकारी के लिए पिछले writeups देखें (और सावधान रहें, गलत तरीके से लिखा गया plugin आपको अपने system से lock out कर सकता है और आपको recovery mode से अपने Mac को साफ़ करना होगा)।<sup>[[29]](#references)[[30]](#references)</sup>
+आप एक प्राधिकरण प्लगइन बना सकते हैं, जो स्थायित्व बनाए रखने के लिए उपयोगकर्ता के लॉग इन करने पर निष्पादित होगा। इनमें से कोई प्लगइन बनाने के तरीके के बारे में अधिक जानकारी के लिए पिछले लेख देखें (और सावधान रहें, खराब तरीके से लिखा गया प्लगइन आपको अपने सिस्टम से बाहर कर सकता है और आपको रिकवरी मोड से अपने Mac को साफ़ करना पड़ सकता है)।<sup>[[29]](#references)[[30]](#references)</sup>
 
 ```objectivec
 // Compile the code and create a real bundle
@@ -2141,13 +2141,13 @@ __attribute__((constructor)) static void run()
 }
 ```
 
-**लोड किए जाने वाले स्थान पर bundle को ले जाएँ:**
+लोड किए जाने वाले स्थान पर बंडल **ले जाएँ** :
 
 ```bash
 cp -r CustomAuth.bundle /Library/Security/SecurityAgentPlugins/
 ```
 
-अंत में, इस Plugin को लोड करने के लिए **नियम** जोड़ें:
+अंत में, इस प्लगइन को लोड करने के लिए **नियम** जोड़ें:
 
 ```bash
 cat > /tmp/rule.plist <<EOF
@@ -2168,33 +2168,33 @@ EOF
 security authorizationdb write com.asdf.asdf < /tmp/rule.plist
 ```
 
-**`evaluate-mechanisms`** authorization framework को बताएगा कि authorization के लिए उसे किसी external mechanism को call करना होगा। इसके अलावा, **`privileged`** इसे root के रूप में execute करवाएगा।
+**`evaluate-mechanisms`** प्राधिकरण फ़्रेमवर्क को बताएगा कि उसे **प्राधिकरण के लिए किसी बाहरी तंत्र को कॉल करना** होगा। इसके अलावा, **`privileged`** इसे रूट के रूप में निष्पादित करवाएगा।
 
-इसे इससे trigger करें:
+इसे इस तरह ट्रिगर करें:
 
 ```bash
 security authorize com.asdf.asdf
 ```
 
-और फिर **staff group के पास sudo** access होना चाहिए (पुष्टि करने के लिए `/etc/sudoers` पढ़ें)।
+और फिर **staff समूह को sudo** एक्सेस मिलना चाहिए (पुष्टि करने के लिए `/etc/sudoers` पढ़ें)।
 
 ### Man.conf
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0030/](https://theevilbit.github.io/beyond/beyond_0030/)<sup>[[31]](#references)</sup>
+लेख: [https://theevilbit.github.io/beyond/beyond_0030/](https://theevilbit.github.io/beyond/beyond_0030/)<sup>[[31]](#references)</sup>
 
-- Sandbox bypass करने के लिए उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
-  - लेकिन आपको root होना चाहिए और user को man का उपयोग करना होगा
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स को बायपास करने के लिए उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
+  - लेकिन आपके पास रूट एक्सेस होना चाहिए और उपयोगकर्ता को man का इस्तेमाल करना होगा
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
-#### Location
+#### <span class="translation-source-anchor" id="location-34"></span>स्थान
 
 - **`/private/etc/man.conf`**
-  - Root आवश्यक है
-  - **`/private/etc/man.conf`**: जब भी man का उपयोग किया जाए
+  - रूट आवश्यक है
+  - **`/private/etc/man.conf`**: man का उपयोग किए जाने पर
 
-#### Description & Exploit
+#### <span class="translation-source-anchor" id="description--exploit-3"></span>विवरण और शोषण
 
-Config file **`/private/etc/man.conf`** उस binary/script को निर्दिष्ट करती है जिसका उपयोग man documentation files खोलने के लिए किया जाता है। इसलिए executable का path बदला जा सकता है, ताकि user जब भी कुछ docs पढ़ने के लिए man का उपयोग करे, तो एक backdoor execute हो जाए।<sup>[[31]](#references)</sup>
+कॉन्फ़िगरेशन फ़ाइल **`/private/etc/man.conf`** यह बताती है कि man के दस्तावेज़ फ़ाइलें खोलते समय किस बाइनरी/स्क्रिप्ट का उपयोग करना है। इसलिए निष्पादन योग्य फ़ाइल का पथ बदला जा सकता है, ताकि जब भी उपयोगकर्ता कुछ दस्तावेज़ पढ़ने के लिए man का उपयोग करे, तो एक बैकडोर निष्पादित हो जाए।<sup>[[31]](#references)</sup>
 
 उदाहरण के लिए, **`/private/etc/man.conf`** में यह सेट करें:
 
@@ -2202,7 +2202,7 @@ Config file **`/private/etc/man.conf`** उस binary/script को निर्
 MANPAGER /tmp/view
 ```
 
-और फिर `/tmp/view` को इस प्रकार बनाएँ:
+और फिर `/tmp/view` को इस तरह बनाएँ:
 
 ```bash
 #!/bin/zsh
@@ -2214,30 +2214,30 @@ touch /tmp/manconf
 
 ### Apache2
 
-**लेखन**: [https://theevilbit.github.io/beyond/beyond_0025/](https://theevilbit.github.io/beyond/beyond_0025/)<sup>[[32]](#references)</sup>
+**लेख**: [https://theevilbit.github.io/beyond/beyond_0025/](https://theevilbit.github.io/beyond/beyond_0025/)<sup>[[32]](#references)</sup>
 
-- sandbox bypass के लिए उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
-  - लेकिन आपको root होना चाहिए और apache चालू होना चाहिए
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
-  - Httpd के पास entitlements नहीं हैं
+- सैंडबॉक्स को बायपास करने के लिए उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
+  - लेकिन आपको रूट होना चाहिए और Apache चल रहा होना चाहिए
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
+  - Httpd के पास एंटाइटलमेंट नहीं हैं
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-35"></span>स्थान
 
 - **`/etc/apache2/httpd.conf`**
-  - Root आवश्यक है
-  - ट्रिगर: Apache2 चालू होने पर
+  - रूट आवश्यक
+  - ट्रिगर: Apache2 शुरू होने पर
 
-#### विवरण और Exploit
+#### <span class="translation-source-anchor" id="description--exploit-4"></span>विवरण और एक्सप्लॉइट
 
-आप `/etc/apache2/httpd.conf` में एक पंक्ति जोड़कर किसी module को load करने का निर्देश दे सकते हैं:<sup>[[32]](#references)</sup>
+आप `/etc/apache2/httpd.conf` में इस तरह की एक पंक्ति जोड़कर मॉड्यूल लोड करने का निर्देश दे सकते हैं:<sup>[[32]](#references)</sup>
 
 ```bash
 LoadModule my_custom_module /Users/Shared/example.dylib "My Signature Authority"
 ```
 
-इस तरह आपका compiled module Apache द्वारा लोड किया जाएगा। बस आपको इसे **एक मान्य Apple certificate से sign करना होगा**, या सिस्टम में **एक नया trusted certificate जोड़कर** उससे **इसे sign करना होगा**।
+इस तरह आपका कंपाइल किया हुआ मॉड्यूल Apache द्वारा लोड किया जाएगा। बस, या तो आपको **उस पर Apple का मान्य प्रमाणपत्र लगाकर हस्ताक्षर करना होगा**, या सिस्टम में **एक नया विश्वसनीय प्रमाणपत्र जोड़ना होगा** और उसी से **हस्ताक्षर करना होगा**।
 
-फिर, यदि ज़रूरत हो, तो यह सुनिश्चित करने के लिए कि server शुरू हो जाए, आप यह चला सकते हैं:
+फिर, यदि आवश्यक हो, तो यह सुनिश्चित करने के लिए कि सर्वर शुरू हो, आप यह चला सकते हैं:
 
 ```bash
 sudo launchctl load -w /System/Library/LaunchDaemons/org.apache.httpd.plist
@@ -2257,40 +2257,40 @@ static void myconstructor(int argc, const char **argv)
 }
 ```
 
-### BSM audit framework
+### <span class="translation-source-anchor" id="bsm-audit-framework"></span>BSM ऑडिट फ़्रेमवर्क
 
-लेख: [https://theevilbit.github.io/beyond/beyond_0031/](https://theevilbit.github.io/beyond/beyond_0031/)<sup>[[33]](#references)</sup>
+विवरण: [https://theevilbit.github.io/beyond/beyond_0031/](https://theevilbit.github.io/beyond/beyond_0031/)<sup>[[33]](#references)</sup>
 
-- Sandbox bypass के लिए उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
-  - लेकिन आपको root होना चाहिए, auditd चल रहा होना चाहिए और warning उत्पन्न होनी चाहिए
-- TCC bypass: [🔴](https://emojipedia.org/large-red-circle)
+- सैंडबॉक्स को बायपास करने के लिए उपयोगी: [🟠](https://emojipedia.org/large-orange-circle)
+  - लेकिन आपको रूट होना चाहिए, auditd चल रहा होना चाहिए और चेतावनी उत्पन्न करनी होगी
+- TCC बायपास: [🔴](https://emojipedia.org/large-red-circle)
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-36"></span>स्थान
 
 - **`/etc/security/audit_warn`**
-  - Root आवश्यक है
-  - **ट्रिगर**: जब auditd warning का पता लगाता है
+  - रूट आवश्यक
+  - **ट्रिगर**: जब auditd किसी चेतावनी का पता लगाता है
 
-#### विवरण और Exploit
+#### <span class="translation-source-anchor" id="description--exploit-5"></span>विवरण और एक्सप्लॉइट
 
-जब भी auditd warning का पता लगाता है, तो script **`/etc/security/audit_warn`** **execute** होती है। इसलिए आप इसमें अपना payload जोड़ सकते हैं।<sup>[[33]](#references)</sup>
+जब भी auditd किसी चेतावनी का पता लगाता है, तो स्क्रिप्ट **`/etc/security/audit_warn`** **चलाई जाती है**। इसलिए आप इसमें अपना पेलोड जोड़ सकते हैं।<sup>[[33]](#references)</sup>
 
 ```bash
 echo "touch /tmp/auditd_warn" >> /etc/security/audit_warn
 ```
 
-आप `sudo audit -n` से चेतावनी उत्पन्न कर सकते हैं।
+आप `sudo audit -n` से ज़बरदस्ती चेतावनी उत्पन्न कर सकते हैं।
 
-### Startup Items
+### <span class="translation-source-anchor" id="startup-items"></span>स्टार्टअप आइटम
 
-> [!CAUTION] > **यह deprecated है, इसलिए उन directories में कुछ भी नहीं मिलना चाहिए।**
+> [!CAUTION] > **यह अब पुराना हो चुका है, इसलिए इन डायरेक्टरी में कुछ भी नहीं मिलना चाहिए।**
 
-**StartupItem** एक directory है, जिसे `/Library/StartupItems/` या `/System/Library/StartupItems/` में होना चाहिए। यह directory बनने के बाद, इसमें दो विशिष्ट files होनी चाहिए:
+**StartupItem** एक डायरेक्टरी है, जिसे `/Library/StartupItems/` या `/System/Library/StartupItems/` में रखा जाना चाहिए। यह डायरेक्टरी तैयार हो जाने पर, इसमें दो विशिष्ट फ़ाइलें होनी चाहिए:
 
-1. एक **rc script**: startup पर चलने वाली shell script।
-2. एक **plist file**, जिसका नाम विशेष रूप से `StartupParameters.plist` होना चाहिए और जिसमें विभिन्न configuration settings होती हैं।
+1. एक **rc स्क्रिप्ट**: स्टार्टअप के समय चलाया जाने वाला शेल स्क्रिप्ट।
+2. एक **plist फ़ाइल**, जिसका विशिष्ट नाम `StartupParameters.plist` है और जिसमें विभिन्न कॉन्फ़िगरेशन सेटिंग्स होती हैं।
 
-सुनिश्चित करें कि startup process द्वारा पहचाने और उपयोग किए जाने के लिए rc script और `StartupParameters.plist` file, दोनों **StartupItem** directory के अंदर सही जगह पर हों।
+सुनिश्चित करें कि rc स्क्रिप्ट और `StartupParameters.plist` फ़ाइल, दोनों **StartupItem** डायरेक्टरी में सही ढंग से रखी गई हों, ताकि स्टार्टअप प्रक्रिया उन्हें पहचानकर इस्तेमाल कर सके।
 
 {{#tabs}}
 {{#tab name="StartupParameters.plist"}}
@@ -2341,13 +2341,13 @@ RunService "$1"
 ### ~~emond~~
 
 > [!CAUTION]
-> मुझे अपने macOS में यह component नहीं मिला, इसलिए अधिक जानकारी के लिए writeup देखें।
+> मुझे यह घटक अपने macOS में नहीं मिल रहा है, इसलिए अधिक जानकारी के लिए लेख देखें।
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0023/](https://theevilbit.github.io/beyond/beyond_0023/)<sup>[[34]](#references)</sup>
+लेख: [https://theevilbit.github.io/beyond/beyond_0023/](https://theevilbit.github.io/beyond/beyond_0023/)<sup>[[34]](#references)</sup>
 
-Apple द्वारा पेश किया गया **emond** एक logging mechanism है, जो अविकसित या संभवतः परित्यक्त लगता है, फिर भी उपलब्ध है। Mac administrator के लिए यह विशेष रूप से उपयोगी नहीं है, लेकिन यह अस्पष्ट service threat actors के लिए persistence का एक सूक्ष्म तरीका हो सकती है, जिस पर संभवतः अधिकांश macOS admins का ध्यान नहीं जाएगा।<sup>[[34]](#references)</sup>
+Apple द्वारा शुरू किया गया **emond** एक लॉगिंग तंत्र है, जो अविकसित या शायद परित्यक्त लगता है, फिर भी उपलब्ध है। हालाँकि यह Mac एडमिनिस्ट्रेटर के लिए विशेष रूप से उपयोगी नहीं है, यह अस्पष्ट सेवा थ्रेट एक्टर्स के लिए छिपकर बने रहने का एक तरीका हो सकती है, जिस पर अधिकांश macOS एडमिन की नज़र शायद न पड़े।<sup>[[34]](#references)</sup>
 
-जो लोग इसके अस्तित्व से परिचित हैं, उनके लिए **emond** के किसी भी दुर्भावनापूर्ण उपयोग की पहचान करना आसान है। इस service का system LaunchDaemon scripts को चलाने के लिए एक ही directory में खोजता है। इसे जांचने के लिए, यह command इस्तेमाल की जा सकती है:
+जिन लोगों को इसके अस्तित्व की जानकारी है, उनके लिए **emond** के किसी भी दुर्भावनापूर्ण उपयोग की पहचान करना आसान है। इस सेवा का सिस्टम LaunchDaemon एक ही डायरेक्टरी में चलाने के लिए स्क्रिप्ट खोजता है। इसकी जाँच के लिए यह कमांड इस्तेमाल किया जा सकता है:
 
 ```bash
 ls -l /private/var/db/emondClients
@@ -2355,33 +2355,33 @@ ls -l /private/var/db/emondClients
 
 ### ~~XQuartz~~
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0018/](https://theevilbit.github.io/beyond/beyond_0018/)<sup>[[3]](#references)</sup>
+लेख: [https://theevilbit.github.io/beyond/beyond_0018/](https://theevilbit.github.io/beyond/beyond_0018/)<sup>[[3]](#references)</sup>
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-37"></span>स्थान
 
 - **`/opt/X11/etc/X11/xinit/privileged_startx.d`**
-  - Root की आवश्यकता
+  - रूट एक्सेस आवश्यक
   - **ट्रिगर**: XQuartz के साथ
 
-#### विवरण और Exploit
+#### <span class="translation-source-anchor" id="description--exploit-6"></span>विवरण और एक्सप्लॉइट
 
-XQuartz अब **macOS में इंस्टॉल नहीं होता**, इसलिए अधिक जानकारी के लिए writeup देखें।<sup>[[3]](#references)</sup>
+XQuartz **अब macOS में इंस्टॉल नहीं होता**, इसलिए अधिक जानकारी के लिए लेख देखें।<sup>[[3]](#references)</sup>
 
 ### ~~kext~~
 
 > [!CAUTION]
-> KEXT इंस्टॉल करना इतना जटिल है, यहाँ तक कि root के रूप में भी, कि इसे exploit के बिना sandbox-escape या persistence की व्यावहारिक तकनीक नहीं माना जाता।
+> kext इंस्टॉल करना इतना जटिल है—रूट एक्सेस के साथ भी—कि इसे एक्सप्लॉइट के बिना सैंडबॉक्स से बच निकलने या सिस्टम में बने रहने की व्यावहारिक तकनीक नहीं माना जाता।
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-38"></span>स्थान
 
-KEXT को startup item के रूप में इंस्टॉल करने के लिए, इसे **निम्नलिखित में से किसी एक स्थान पर इंस्टॉल करना होगा**:
+KEXT को स्टार्टअप आइटम के रूप में इंस्टॉल करने के लिए, इसे **निम्नलिखित में से किसी एक स्थान पर इंस्टॉल करना आवश्यक है**:
 
 - `/System/Library/Extensions`
-  - OS X ऑपरेटिंग सिस्टम में निर्मित KEXT फ़ाइलें।
+  - OS X ऑपरेटिंग सिस्टम में शामिल KEXT फ़ाइलें।
 - `/Library/Extensions`
-  - 3rd party software द्वारा इंस्टॉल की गई KEXT फ़ाइलें
+  - तृतीय-पक्ष सॉफ़्टवेयर द्वारा इंस्टॉल की गई KEXT फ़ाइलें।
 
-आप वर्तमान में लोड की गई kext फ़ाइलों की सूची इस तरह देख सकते हैं:
+आप वर्तमान में लोड की गई kext फ़ाइलों की सूची इस कमांड से देख सकते हैं:
 
 ```bash
 kextstat #List loaded kext
@@ -2391,42 +2391,42 @@ kextunload /path/to/kext.kext
 kextunload -b com.apple.driver.ExampleBundle
 ```
 
-kernel extensions के बारे में अधिक जानकारी के लिए [**इस सेक्शन को देखें**](macos-security-and-privilege-escalation/mac-os-architecture/index.html#i-o-kit-drivers).
+अधिक जानकारी के लिए, [**कर्नेल एक्सटेंशन के बारे में यह अनुभाग देखें**](macos-security-and-privilege-escalation/mac-os-architecture/index.html#i-o-kit-drivers)।
 
 ### ~~amstoold~~
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0029/](https://theevilbit.github.io/beyond/beyond_0029/)<sup>[[35]](#references)</sup>
+विवरण: [https://theevilbit.github.io/beyond/beyond_0029/](https://theevilbit.github.io/beyond/beyond_0029/)<sup>[[35]](#references)</sup>
 
-#### Location
+#### <span class="translation-source-anchor" id="location-39"></span>स्थान
 
 - **`/usr/local/bin/amstoold`**
-  - Root आवश्यक है
+  - रूट आवश्यक
 
-#### Description & Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-26"></span>विवरण और शोषण
 
-ऐसा लगता है कि `/System/Library/LaunchAgents/com.apple.amstoold.plist` में मौजूद `plist` इस binary का इस्तेमाल कर रहा था और एक XPC service expose कर रहा था... बात यह है कि binary मौजूद नहीं थी, इसलिए आप वहाँ कुछ रख सकते थे और जब XPC service को call किया जाता, तो आपका binary call होता।<sup>[[35]](#references)</sup>
+जाहिर है, `plist` `/System/Library/LaunchAgents/com.apple.amstoold.plist` एक XPC सेवा उपलब्ध कराते समय इस बाइनरी का उपयोग कर रहा था... बात यह थी कि वह बाइनरी मौजूद नहीं थी, इसलिए आप वहाँ कुछ रख सकते थे और XPC सेवा के कॉल होने पर आपकी बाइनरी कॉल की जाती।<sup>[[35]](#references)</sup>
 
-मुझे यह अब अपने macOS में नहीं मिल रहा है।
+अब मुझे यह अपने macOS में नहीं मिल रहा है।
 
 ### ~~xsanctl~~
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0015/](https://theevilbit.github.io/beyond/beyond_0015/)<sup>[[36]](#references)</sup>
+विवरण: [https://theevilbit.github.io/beyond/beyond_0015/](https://theevilbit.github.io/beyond/beyond_0015/)<sup>[[36]](#references)</sup>
 
-#### Location
+#### <span class="translation-source-anchor" id="location-40"></span>स्थान
 
 - **`/Library/Preferences/Xsan/.xsanrc`**
-  - Root आवश्यक है
-  - **Trigger**: जब service चलती है (बहुत कम)
+  - रूट आवश्यक
+  - **ट्रिगर**: सेवा चलने पर (शायद ही कभी)
 
-#### Description & exploit
+#### <span class="translation-source-anchor" id="description--exploit-7"></span>विवरण और शोषण
 
-ऐसा लगता है कि इस script को चलाना बहुत आम नहीं है और मुझे यह अपने macOS में भी नहीं मिला, इसलिए अधिक जानकारी के लिए writeup देखें।<sup>[[36]](#references)</sup>
+जाहिर है, इस स्क्रिप्ट को चलाना बहुत आम नहीं है और मुझे यह अपने macOS में भी नहीं मिली, इसलिए अधिक जानकारी के लिए विवरण देखें।<sup>[[36]](#references)</sup>
 
 ### ~~/etc/rc.common~~
 
-> [!CAUTION] > **यह आधुनिक MacOS versions में काम नहीं करता**
+> [!CAUTION] > **यह आधुनिक MacOS संस्करणों में काम नहीं करता**
 
-यहाँ **ऐसे commands रखना भी संभव है जो startup के समय execute होंगे।** सामान्य rc.common script का उदाहरण:
+यहाँ **ऐसे कमांड रखना भी संभव है जो स्टार्टअप पर निष्पादित होंगे।** सामान्य rc.common स्क्रिप्ट का उदाहरण:
 
 ```bash
 #
@@ -2521,49 +2521,49 @@ RunService ()
 }
 ```
 
-### launchd बूट कार्य
+### <span class="translation-source-anchor" id="launchd-boot-tasks"></span>launchd बूट कार्य
 
-लेख: [https://theevilbit.github.io/beyond/beyond_0034/](https://theevilbit.github.io/beyond/beyond_0034/)<sup>[[40]](#references)</sup>
+विवरण: [https://theevilbit.github.io/beyond/beyond_0034/](https://theevilbit.github.io/beyond/beyond_0034/)<sup>[[40]](#references)</sup>
 
-- Sandbox को bypass करने में उपयोगी: [🔴](https://emojipedia.org/large-red-circle) (root आवश्यक)
-- root आवश्यक है, साथ ही पथ के आधार पर **SIP bypass** या **`kTCCServiceSystemPolicySysAdminFiles`**/Full Disk Access permission भी आवश्यक है
+- सैंडबॉक्स को बायपास करने के लिए उपयोगी: [🔴](https://emojipedia.org/large-red-circle) (रूट आवश्यक)
+- रूट आवश्यक है, साथ ही पथ के अनुसार **SIP बायपास** या **`kTCCServiceSystemPolicySysAdminFiles`**/पूर्ण डिस्क एक्सेस अनुमति आवश्यक है
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-41"></span>स्थान
 
-`launchd` अपने **`__TEXT,__config`** section में एक plist एम्बेड करता है, जो शुरुआती "boot tasks" का वर्णन करता है। इसमें कई संदर्भ scripts/binaries हैं, जो डिफ़ॉल्ट रूप से मौजूद **नहीं** होते और जिन्हें attacker बना सकता है:
+`launchd` अपने **`__TEXT,__config`** अनुभाग में एक plist एम्बेड करता है, जिसमें शुरुआती "बूट कार्यों" का वर्णन होता है। इसमें कई संदर्भ स्क्रिप्ट/बाइनरी हैं जो डिफ़ॉल्ट रूप से **मौजूद नहीं** होतीं और जिन्हें कोई हमलावर बना सकता है:
 
-- SIP-bypass सेट: **`/Library/Apple/usr/libexec/finish_demo_restore`**, **`/private/var/install/shutdown_installer_tasks`**, **`/private/var/install/deferred_install`**
-- TCC/FDA सेट: **`/etc/rc.server`**, **`/etc/rc.cdrom`**, **`/etc/rc.netboot`** (`rc.netboot` केवल Sequoia+ पर पहले से मौजूद होता है)
+- SIP-बायपास सेट: **`/Library/Apple/usr/libexec/finish_demo_restore`**, **`/private/var/install/shutdown_installer_tasks`**, **`/private/var/install/deferred_install`**
+- TCC/FDA सेट: **`/etc/rc.server`**, **`/etc/rc.cdrom`**, **`/etc/rc.netboot`** (`rc.netboot` केवल Sequoia+ पर पहले से मौजूद है)
 
-#### विवरण और exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-27"></span>विवरण और शोषण
 
-यह देखने के लिए कि `launchd` कौन-सी files चलाएगा और कौन-सी keys समर्थित हैं (`Program`, `ProgramArguments`, `PerformAfterUserspaceReboot`, `RequireSuccess`…), एम्बेडेड task table dump करें:
+यह देखने के लिए एम्बेडेड टास्क टेबल डंप करें कि `launchd` कौन-सी फ़ाइलें चलाएगा और कौन-सी कुंजियाँ समर्थित हैं (`Program`, `ProgramArguments`, `PerformAfterUserspaceReboot`, `RequireSuccess`…):
 
 ```bash
 otool -X -s __TEXT __config /sbin/launchd | awk '{print $2 $3 $4 $5}' | \
   xxd -r -p | hexdump -v -e '1/4 "%08x"' -e '"\n"' | xxd -r -p
 ```
 
-संदर्भित फ़ाइलों में से कोई एक (जैसे `/etc/rc.server`) बनाने से `launchd` अगले (userspace) reboot पर उसे execute करेगा। सबसे उपयोगी entries पर SIP की पाबंदी है या इनके लिए TCC SysAdminFiles/Full Disk Access की ज़रूरत होती है, इसलिए यह root-level, reboot-triggered technique है।<sup>[[40]](#references)</sup>
+संदर्भित फ़ाइलों में से एक (जैसे, `/etc/rc.server`) बनाने पर `launchd` अगले (यूज़रस्पेस) रीबूट पर उसे चलाएगा। सबसे उपयोगी प्रविष्टियाँ SIP द्वारा प्रतिबंधित हैं या इनके लिए TCC SysAdminFiles/Full Disk Access आवश्यक है, इसलिए यह रूट-स्तर की, रीबूट से सक्रिय होने वाली तकनीक है।<sup>[[40]](#references)</sup>
 
 ### ~~NVRAM (`apple-trusted-trampoline`)~~
 
-Writeup: [https://theevilbit.github.io/beyond/beyond_0035/](https://theevilbit.github.io/beyond/beyond_0035/)<sup>[[41]](#references)</sup>
+लेख: [https://theevilbit.github.io/beyond/beyond_0035/](https://theevilbit.github.io/beyond/beyond_0035/)<sup>[[41]](#references)</sup>
 
-`rc.trampoline` boot task, boot के समय `apple-trusted-trampoline` NVRAM variable में stored **platform (Apple-signed) binary** चलाता है, लेकिन **सिर्फ तभी जब `rc.trampoline=1` boot-arg set हो और SIP disabled हो** (इसमें ~390&nbsp;KB की size limit और blocking/return-fast constraint है)। इसके लिए **root + SIP disabled + Apple-signed payload** की ज़रूरत होती है, इसलिए असल दुनिया में persistence के लिए यह लगभग अव्यावहारिक है और यहाँ सिर्फ़ पूर्णता के लिए शामिल किया गया है।<sup>[[41]](#references)</sup>
+`rc.trampoline` बूट टास्क, बूट के समय NVRAM वेरिएबल `apple-trusted-trampoline` में संग्रहीत **प्लैटफ़ॉर्म (Apple द्वारा हस्ताक्षरित) बाइनरी** चलाता है, लेकिन **केवल तभी, जब `rc.trampoline=1` बूट-आर्ग सेट हो और SIP अक्षम हो** (लगभग 390&nbsp;KB की आकार सीमा और ब्लॉकिंग/तेज़ी से लौटने की शर्त के साथ)। क्योंकि इसके लिए **रूट + SIP अक्षम होना + Apple द्वारा हस्ताक्षरित पेलोड** आवश्यक है, इसलिए वास्तविक दुनिया में पर्सिस्टेंस के लिए यह व्यावहारिक रूप से अनुपयोगी है और यहाँ केवल पूर्णता के लिए सूचीबद्ध है।<sup>[[41]](#references)</sup>
 
-### /etc/paths and /etc/paths.d (PATH hijack)
+### <span class="translation-source-anchor" id="etcpaths-and-etcpathsd-path-hijack"></span>/etc/paths और /etc/paths.d (PATH हाइजैक)
 
-- sandbox bypass करने के लिए उपयोगी: [🔴](https://emojipedia.org/large-red-circle) (लिखने के लिए root चाहिए)
-- Root आवश्यक
+- सैंडबॉक्स को बायपास करने में उपयोगी: [🔴](https://emojipedia.org/large-red-circle) (लिखने के लिए रूट आवश्यक)
+- रूट आवश्यक
 
-#### Location
+#### <span class="translation-source-anchor" id="location-42"></span>स्थान
 
-- **`/etc/paths`** और **`/etc/paths.d/*`** — login के समय default `PATH` बनाने के लिए **`path_helper`** इन्हें पढ़ता है (इसे `/etc/zprofile` से invoke किया जाता है)।
+- **`/etc/paths`** और **`/etc/paths.d/*`** — **`path_helper`** द्वारा पढ़े जाते हैं (जिसे `/etc/zprofile` से चलाया जाता है) ताकि लॉगिन के समय डिफ़ॉल्ट `PATH` बनाया जा सके।
 
-#### Description & Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-28"></span>विवरण और शोषण
 
-दोनों root-owned हैं। हमलावर के नियंत्रण वाली directory को सबसे आगे जोड़ने से (`/etc/paths` edit करके या `/etc/paths.d/` में file डालकर), हर नए login shell के `PATH` में वह directory पहले दिखाई देती है। इससे आम command (`ls`, `git`, …) के नाम वाली malicious binary असली binary को **shadow** करती है और अगली बार पीड़ित के उसे invoke करने पर चलती है।
+दोनों का स्वामित्व रूट के पास है। हमलावर के नियंत्रण वाली डायरेक्टरी को आगे जोड़ने से (`/etc/paths` संपादित करके या `/etc/paths.d/` में फ़ाइल डालकर) वह डायरेक्टरी हर नए लॉगिन शेल के `PATH` में शुरुआती स्थान पर दिखाई देती है, इसलिए किसी आम कमांड (`ls`, `git`, …) के नाम वाली दुर्भावनापूर्ण बाइनरी असली कमांड को **छिपाकर उसकी जगह ले लेती** है और पीड़ित के अगली बार उसे चलाने पर निष्पादित होती है।
 
 ```bash
 # e.g. Homebrew already ships a /etc/paths.d entry; an attacker drops their own
@@ -2571,35 +2571,35 @@ echo "/private/tmp/evil" | sudo tee /etc/paths.d/00-evil
 # -> /private/tmp/evil is prepended to PATH for new login shells
 ```
 
-### storagekitd SIP Bypass (CVE-2024-44243)
+### <span class="translation-source-anchor" id="storagekitd-sip-bypass-cve-2024-44243"></span>storagekitd SIP बायपास (CVE-2024-44243)
 
-विवरण: [https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)<sup>[[46]](#references)</sup>
+लेख: [https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)<sup>[[46]](#references)</sup>
 
-- sandbox bypass करने के लिए उपयोगी: [🔴](https://emojipedia.org/large-red-circle) (root की आवश्यकता है)
-- root आवश्यक; परिणामस्वरूप **SIP bypass होता है**। प्रभावित macOS संस्करण **15.0–15.1** हैं; **15.2** में ठीक किया गया।
+- सैंडबॉक्स को बायपास करने में उपयोगी: [🔴](https://emojipedia.org/large-red-circle) (रूट आवश्यक)
+- रूट आवश्यक; परिणामस्वरूप **SIP बायपास हो जाता है**। प्रभावित macOS संस्करण **15.0–15.1**, समाधान **15.2** में
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-43"></span>स्थान
 
-- **`/Library/Filesystems/`** में filesystem bundle रखें।
+- फ़ाइल सिस्टम बंडल को **`/Library/Filesystems/`** में डालें।
 
-#### विवरण और Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-29"></span>विवरण और शोषण
 
-`storagekitd` के पास **`com.apple.rootless.install.heritable`** entitlement है और यह filesystem bundles के binaries को इसी SIP-bypassing क्षमता के साथ **inherited** रूप में चलाता था। एक malicious filesystem bundle डालकर, attacker SIP bypass के साथ code चला सकता था और **persistent kernel extensions** install कर सकता था या SIP-protected `LaunchDaemon` directories में लिख सकता था—ऐसी persistence जो बनी रहती है और सामान्य protections को निष्प्रभावी करती है।<sup>[[46]](#references)</sup> Apple ने macOS Sequoia 15.2 में इसे ठीक किया।
+`storagekitd` के पास **`com.apple.rootless.install.heritable`** एंटाइटलमेंट है और इस SIP-बाइपास क्षमता वाले फ़ाइल सिस्टम बंडलों के बाइनरी को **विरासत में मिली** क्षमता के साथ शुरू करता है। दुर्भावनापूर्ण फ़ाइल सिस्टम बंडल डालकर, हमलावर SIP को बाइपास करके कोड चला सकता था और **स्थायी कर्नेल एक्सटेंशन** इंस्टॉल कर सकता था या SIP-सुरक्षित `LaunchDaemon` डायरेक्टरियों में लिख सकता था — ऐसी स्थायित्व व्यवस्था जो सामान्य सुरक्षा उपायों से बची रहती है और उन्हें निष्प्रभावी करती है।<sup>[[46]](#references)</sup> Apple ने macOS Sequoia 15.2 में इसे ठीक किया।
 
-### sudo plugins (/etc/sudo.conf)
+### <span class="translation-source-anchor" id="sudo-plugins-etcsudoconf"></span>sudo प्लग-इन (/etc/sudo.conf)
 
-विवरण: [On Writing Sudo Plugins (sigma-star)](https://blog.sigma-star.io/2025/07/on-writing-sudo-plugins/)<sup>[[51]](#references)</sup>
+लेख: [sudo प्लग-इन लिखने पर (sigma-star)](https://blog.sigma-star.io/2025/07/on-writing-sudo-plugins/)<sup>[[51]](#references)</sup>
 
-- sandbox bypass करने के लिए उपयोगी: [🔴](https://emojipedia.org/large-red-circle) (`/etc/sudo.conf` में लिखने के लिए root चाहिए)
-- install करने के लिए root आवश्यक; इसके बाद plugin **हर `sudo` invocation** के अंदर चलता है (setuid-root context)
+- सैंडबॉक्स को बाइपास करने में उपयोगी: [🔴](https://emojipedia.org/large-red-circle) (`/etc/sudo.conf` में लिखने के लिए root आवश्यक है)
+- इंस्टॉल करने के लिए root आवश्यक; इसके बाद प्लग-इन **हर `sudo` इनवोकेशन के भीतर** चलता है (setuid-root संदर्भ)
 
-#### स्थान
+#### <span class="translation-source-anchor" id="location-44"></span>स्थान
 
-- **`/etc/sudo.conf`** — `Plugin` lines, **`/usr/libexec/sudo/`** (या absolute path) से shared objects load करती हैं। यह फ़ाइल डिफ़ॉल्ट रूप से मौजूद नहीं होती (sudo built-in policy का उपयोग करता है), इसलिए इसे बनाना एक साफ़ hook है।
+- **`/etc/sudo.conf`** — `Plugin` पंक्तियाँ **`/usr/libexec/sudo/`** से (या किसी पूर्ण पथ से) साझा ऑब्जेक्ट लोड करती हैं। डिफ़ॉल्ट रूप से अनुपस्थित (sudo अंतर्निहित नीति का उपयोग करता है), इसलिए इसे बनाना एक साफ़ हुक है।
 
-#### विवरण और Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-30"></span>विवरण और शोषण
 
-`sudo`, `/etc/sudo.conf` से अपने policy/approval/audit plugins load करता है। `sudo` setuid-root होने के कारण, malicious shared-object plugin **हर बार जब कोई भी user `sudo` चलाता है, root privileges के साथ** execute होता है—यह टिकाऊ root persistence देता है और हर sudo command को भी देखता है।<sup>[[51]](#references)</sup> macOS में sudo 1.9.x आता है, जो plugin API को support करता है।
+`sudo` अपनी नीति/अनुमोदन/ऑडिट प्लग-इन `/etc/sudo.conf` से लोड करता है। क्योंकि `sudo` setuid-root है, इसलिए दुर्भावनापूर्ण साझा-ऑब्जेक्ट प्लग-इन हर बार किसी भी उपयोगकर्ता द्वारा `sudo` चलाए जाने पर **root विशेषाधिकारों के साथ** चलता है — यह टिकाऊ root स्थायित्व देता है और हर sudo कमांड को भी देखता है।<sup>[[51]](#references)</sup> macOS में sudo 1.9.x आता है, जो प्लग-इन API का समर्थन करता है।
 
 ```bash
 # As root: load a malicious audit/approval plugin on every sudo
@@ -2610,110 +2610,110 @@ CONF
 # ht_audit.so's constructor / audit_open runs as root on the next `sudo <anything>`
 ```
 
-### CoreMediaIO DAL Plug-Ins
+### <span class="translation-source-anchor" id="coremediaio-dal-plug-ins"></span>CoreMediaIO DAL प्लग-इन
 
-Writeup: [https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/](https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/)<sup>[[53]](#references)</sup>\
+लेख: [https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/](https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/)<sup>[[53]](#references)</sup>\
 न्यूनतम उदाहरण: [https://github.com/johnboiles/coremediaio-dal-minimal-example](https://github.com/johnboiles/coremediaio-dal-minimal-example)<sup>[[54]](#references)</sup>
 
-- **Legacy mechanism:** macOS 12.3 से deprecated। macOS 14.1 और उसके बाद के संस्करणों में legacy video plug-ins डिफ़ॉल्ट रूप से disabled होते हैं। इस path के काम करने से पहले उपयोगकर्ता को Recovery से legacy video support बहाल करना होगा; केवल writable directory होना पर्याप्त नहीं है। [Apple की मौजूदा support guidance](https://support.apple.com/en-us/108387) देखें।
-- Plug-in directory में लिखने के लिए root आवश्यक है। Code execution किसी ऐसे compatible client पर निर्भर करता है जो अब भी DAL plug-ins load करता हो; macOS 26 पर इसका runtime परीक्षण नहीं किया गया।
+- **पुराना तंत्र:** macOS 12.3 से अप्रचलित। macOS 14.1 और उसके बाद के संस्करण पुराने वीडियो प्लग-इन को डिफ़ॉल्ट रूप से अक्षम रखते हैं। इस पथ के काम करने से पहले उपयोगकर्ता को Recovery से पुराना वीडियो समर्थन बहाल करना होगा; केवल लिखने योग्य डायरेक्टरी पर्याप्त नहीं है। [Apple के मौजूदा समर्थन निर्देश](https://support.apple.com/en-us/108387)।
+- प्लग-इन डायरेक्टरी में लिखने के लिए root आवश्यक है। कोड निष्पादन ऐसे संगत क्लाइंट पर निर्भर करता है जो अब भी DAL प्लग-इन लोड करता हो; macOS 26 पर इसका रनटाइम परीक्षण नहीं किया गया।
 
-#### Location
+#### <span class="translation-source-anchor" id="location-45"></span>स्थान
 
 - **`/Library/CoreMediaIO/Plug-Ins/DAL/*.plugin`**
   - root आवश्यक
-  - **Trigger:** legacy support बहाल किए जाने **के बाद**, कोई compatible camera client devices enumerate करता है। Client library validation किसी third-party plug-in को रोक सकती है।
+  - **ट्रिगर:** पुराना समर्थन बहाल किए जाने **के बाद** कोई संगत कैमरा क्लाइंट डिवाइसों की सूची बनाता है। क्लाइंट लाइब्रेरी सत्यापन किसी तृतीय-पक्ष प्लग-इन को रोक सकता है।
 
-#### Description & Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-31"></span>विवरण और शोषण
 
-CoreMediaIO **DAL** (Device Abstraction Layer) plug-ins कुछ camera applications द्वारा उसी process में load किए जाते थे। Apple की [camera-extension presentation](https://developer.apple.com/videos/play/wwdc2022/10022/) में स्पष्ट कहा गया है कि legacy DAL plug-ins FaceTime, QuickTime Player या Photo Booth के साथ काम **नहीं** करते थे, और कई अन्य clients library validation लागू करते हैं। आधुनिक [Core Media I/O extensions](https://developer.apple.com/documentation/coremediaio) अलग installation और approval model के साथ process के बाहर चलती हैं। ऐतिहासिक in-process technique का अर्थ यह नहीं है कि मौजूदा macOS पर सामान्य Camera TCC bypass संभव है।<sup>[[53]](#references)[[54]](#references)</sup>
+CoreMediaIO **DAL** (डिवाइस एब्स्ट्रैक्शन लेयर) प्लग-इन कुछ कैमरा ऐप्लिकेशनों द्वारा उसी प्रक्रिया के भीतर लोड किए जाते थे। Apple का [कैमरा-एक्सटेंशन प्रस्तुतीकरण](https://developer.apple.com/videos/play/wwdc2022/10022/) स्पष्ट रूप से कहता है कि पुराने DAL प्लग-इन FaceTime, QuickTime Player या Photo Booth के साथ **काम नहीं** करते थे, और कई अन्य क्लाइंट लाइब्रेरी सत्यापन लागू करते हैं। आधुनिक [Core Media I/O एक्सटेंशन](https://developer.apple.com/documentation/coremediaio) अलग इंस्टॉलेशन और अनुमोदन मॉडल के साथ, प्रक्रिया से बाहर चलते हैं। प्रक्रिया के भीतर काम करने वाली ऐतिहासिक तकनीक से यह निष्कर्ष नहीं निकलता कि मौजूदा macOS पर Camera TCC को आम तौर पर बायपास किया जा सकता है।<sup>[[53]](#references)[[54]](#references)</sup>
 
-macOS 26 पर केवल-पढ़ने योग्य निरीक्षण: `/Library/CoreMediaIO/Plug-Ins/DAL` मौजूद है और root के स्वामित्व में है। किसी भी client में legacy support या loading की पुष्टि नहीं की गई।
+macOS 26 पर केवल-पठन अवलोकन: `/Library/CoreMediaIO/Plug-Ins/DAL` मौजूद है और इसका स्वामित्व root के पास है। न तो पुराने समर्थन की पुष्टि की गई, न ही किसी क्लाइंट में लोड होने की।
 
-### Directory Service Plugins
+### <span class="translation-source-anchor" id="directory-service-plugins"></span>Directory Service प्लग-इन
 
-Writeup: [https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/](https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/)<sup>[[53]](#references)</sup>
+विवरण: [https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/](https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/)<sup>[[53]](#references)</sup>
 
-- **Legacy, conditional mechanism:** Install करने के लिए root और ऐसा plug-in आवश्यक है जो वास्तव में configured और loaded हो। DirectoryService का plug-in API deprecated है; इसे boot trigger मानने से पहले target Mac का Open Directory configuration देखें।
+- **पुराना, सशर्त तंत्र:** इंस्टॉल करने के लिए root और वास्तव में कॉन्फ़िगर तथा लोड किया गया प्लग-इन आवश्यक है। DirectoryService का प्लग-इन API अप्रचलित है; इसे बूट ट्रिगर मानने से पहले लक्षित Mac का Open Directory कॉन्फ़िगरेशन देखें।
 
-#### Location
+#### <span class="translation-source-anchor" id="location-46"></span>स्थान
 
 - **`/Library/DirectoryServices/PlugIns/*.dsplug`**
   - root आवश्यक
-  - **Trigger:** Open Directory को ज़रूरत पड़ने पर `dspluginhelperd` किसी योग्य, configured plug-in को load करता है। [Apple की plug-in runtime guide](https://developer.apple.com/library/archive/documentation/Networking/Conceptual/Open_Dir_Plugin/RuntimeEnviornment/RuntimeEnviornment.html) के अनुसार, startup के लिए configured न किए गए plug-ins तब lazily load हो सकते हैं जब उनका node खोला जाए।
+  - **ट्रिगर:** जब Open Directory को आवश्यकता होती है, तब `dspluginhelperd` पात्र और कॉन्फ़िगर किए गए प्लग-इन को लोड करता है। [Apple की प्लग-इन रनटाइम मार्गदर्शिका](https://developer.apple.com/library/archive/documentation/Networking/Conceptual/Open_Dir_Plugin/RuntimeEnviornment/RuntimeEnviornment.html) कहती है कि स्टार्टअप के लिए कॉन्फ़िगर नहीं किए गए प्लग-इन, उनका नोड खोले जाने पर देर से लोड हो सकते हैं।
 
-#### Description & Exploitation
+#### <span class="translation-source-anchor" id="description--exploitation-32"></span>विवरण और शोषण
 
-`dspluginhelperd` legacy DirectoryService plug-in bundles को support करता है। जहाँ legacy plug-in स्वीकार और activate किया जाता है, वहाँ malicious plug-in privileged execution path बन सकता है; यह PAM और Authorization Plugins से अलग है। Directory का मौजूद होना इस बात का प्रमाण नहीं है कि नया लिखा गया plug-in अगले boot पर चलेगा। macOS 26.5 पर Apple के स्थानीय `dspluginhelperd(8)` और `opendirectoryd(8)` manuals में अब भी helper और यह legacy path सूचीबद्ध हैं।<sup>[[53]](#references)</sup>
+`dspluginhelperd` पुराने DirectoryService प्लग-इन बंडलों का समर्थन करता है। जहाँ पुराने प्लग-इन को स्वीकार और सक्रिय किया जाता है, वहाँ दुर्भावनापूर्ण प्लग-इन विशेषाधिकार-युक्त निष्पादन का रास्ता बन सकता है; यह PAM और Authorization Plugins से अलग है। डायरेक्टरी का मौजूद होना यह साबित नहीं करता कि नया लिखा गया प्लग-इन अगले बूट पर चलेगा। macOS 26.5 पर Apple के स्थानीय `dspluginhelperd(8)` और `opendirectoryd(8)` मैनुअल अब भी हेल्पर और इस पुराने रास्ते को सूचीबद्ध करते हैं।<sup>[[53]](#references)</sup>
 
-macOS 26 पर केवल-पढ़ने योग्य निरीक्षण: `/Library/DirectoryServices/PlugIns` और `/usr/libexec/dspluginhelperd` मौजूद हैं। इस परीक्षण के दौरान कोई plug-in install, configure या load नहीं किया गया।
+macOS 26 पर केवल-पठन अवलोकन: `/Library/DirectoryServices/PlugIns` और `/usr/libexec/dspluginhelperd` मौजूद हैं। इस परीक्षण के दौरान कोई प्लग-इन इंस्टॉल, कॉन्फ़िगर या लोड नहीं किया गया।
 
-## Persistence techniques and tools
+## <span class="translation-source-anchor" id="persistence-techniques-and-tools"></span>पर्सिस्टेंस तकनीकें और टूल
 
 - [https://github.com/cedowens/Persistent-Swift](https://github.com/cedowens/Persistent-Swift)
 - [https://github.com/D00MFist/PersistentJXA](https://github.com/D00MFist/PersistentJXA)
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [2025, Infostealer का वर्ष](https://www.pentestpartners.com/security-blog/2025-the-year-of-the-infostealer/)
-- [2] [पुराने अच्छे LaunchAgents से आगे - 1 - shell startup files](https://theevilbit.github.io/beyond/beyond_0001/)
-- [3] [पुराने अच्छे LaunchAgents से आगे - 18 - X11 और XQuartz](https://theevilbit.github.io/beyond/beyond_0018/)
-- [4] [पुराने अच्छे LaunchAgents से आगे - 21 - दोबारा खोले गए Applications](https://theevilbit.github.io/beyond/beyond_0021/)
-- [5] [पुराने अच्छे LaunchAgents से आगे - 20 - Terminal Preferences](https://theevilbit.github.io/beyond/beyond_0020/)
-- [6] [पुराने अच्छे LaunchAgents से आगे - 13 - Audio Plugins](https://theevilbit.github.io/beyond/beyond_0013/)
-- [7] [Audio Unit Plug-ins (SpecterOps)](https://posts.specterops.io/audio-unit-plug-ins-896d3434a882)
-- [8] [पुराने अच्छे LaunchAgents से आगे - 12 - QuickLook Plugins](https://theevilbit.github.io/beyond/beyond_0012/)
-- [9] [पुराने अच्छे LaunchAgents से आगे - 22 - LoginHook और LogoutHook](https://theevilbit.github.io/beyond/beyond_0022/)
-- [10] [पुराने अच्छे LaunchAgents से आगे - 4 - cron jobs](https://theevilbit.github.io/beyond/beyond_0004/)
-- [11] [पुराने अच्छे LaunchAgents से आगे - 2 - iTerm2 startup](https://theevilbit.github.io/beyond/beyond_0002/)
-- [12] [पुराने अच्छे LaunchAgents से आगे - 7 - xbar plugins](https://theevilbit.github.io/beyond/beyond_0007/)
-- [13] [पुराने अच्छे LaunchAgents से आगे - 8 - Hammerspoon](https://theevilbit.github.io/beyond/beyond_0008/)
-- [14] [पुराने अच्छे LaunchAgents से आगे - 6 - SSHRC](https://theevilbit.github.io/beyond/beyond_0006/)
-- [15] [पुराने अच्छे LaunchAgents से आगे - 3 - Login Items](https://theevilbit.github.io/beyond/beyond_0003/)
-- [16] [पुराने अच्छे LaunchAgents से आगे - 14 - atrun](https://theevilbit.github.io/beyond/beyond_0014/)
-- [17] [पुराने अच्छे LaunchAgents से आगे - 24 - Folder Actions](https://theevilbit.github.io/beyond/beyond_0024/)
-- [18] [macOS पर Persistence के लिए Folder Actions (SpecterOps)](https://posts.specterops.io/folder-actions-for-persistence-on-macos-8923f222343d)
-- [19] [पुराने अच्छे LaunchAgents से आगे - 27 - Dock shortcuts](https://theevilbit.github.io/beyond/beyond_0027/)
-- [20] [पुराने अच्छे LaunchAgents से आगे - 17 - Color Pickers](https://theevilbit.github.io/beyond/beyond_0017/)
-- [21] [पुराने अच्छे LaunchAgents से आगे - 26 - Finder Sync Plugins](https://theevilbit.github.io/beyond/beyond_0026/)
-- [22] ["Mac File Opener" Persistence का विश्लेषण (Objective-See)](https://objective-see.org/blog/blog_0x11.html)
-- [23] [पुराने अच्छे LaunchAgents से आगे - 16 - Screen Saver](https://theevilbit.github.io/beyond/beyond_0016/)
-- [24] [अपनी पहुंच बनाए रखना: macOS Persistence के लिए Screensavers (SpecterOps)](https://posts.specterops.io/saving-your-access-d562bf5bf90b)
-- [25] [पुराने अच्छे LaunchAgents से आगे - 11 - Spotlight Importers](https://theevilbit.github.io/beyond/beyond_0011/)
-- [26] [पुराने अच्छे LaunchAgents से आगे - 9 - Preference Pane](https://theevilbit.github.io/beyond/beyond_0009/)
-- [27] [पुराने अच्छे LaunchAgents से आगे - 19 - Periodic Scripts](https://theevilbit.github.io/beyond/beyond_0019/)
-- [28] [पुराने अच्छे LaunchAgents से आगे - 5 - Pluggable Authentication Modules (PAM)](https://theevilbit.github.io/beyond/beyond_0005/)
-- [29] [पुराने अच्छे LaunchAgents से आगे - 28 - Authorization Plugins](https://theevilbit.github.io/beyond/beyond_0028/)
-- [30] [Authorization Plugins के ज़रिए लगातार Credential Theft (SpecterOps)](https://posts.specterops.io/persistent-credential-theft-with-authorization-plugins-d17b34719d65)
-- [31] [पुराने अच्छे LaunchAgents से आगे - 30 - man config file - man.conf](https://theevilbit.github.io/beyond/beyond_0030/)
-- [32] [पुराने अच्छे LaunchAgents से आगे - 25 - Apache2 modules](https://theevilbit.github.io/beyond/beyond_0025/)
-- [33] [पुराने अच्छे LaunchAgents से आगे - 31 - BSM audit framework](https://theevilbit.github.io/beyond/beyond_0031/)
-- [34] [पुराने अच्छे LaunchAgents से आगे - 23 - emond, Event Monitor Daemon](https://theevilbit.github.io/beyond/beyond_0023/)
-- [35] [पुराने अच्छे LaunchAgents से आगे - 29 - amstoold](https://theevilbit.github.io/beyond/beyond_0029/)
-- [36] [पुराने अच्छे LaunchAgents से आगे - 15 - xsanctl](https://theevilbit.github.io/beyond/beyond_0015/)
-- [37] [पुराने अच्छे LaunchAgents से आगे - 10 - Application script files](https://theevilbit.github.io/beyond/beyond_0010/)
-- [38] [पुराने अच्छे LaunchAgents से आगे - 32 - Dock Tile Plugins](https://theevilbit.github.io/beyond/beyond_0032/)
-- [39] [पुराने अच्छे LaunchAgents से आगे - 33 - Widgets](https://theevilbit.github.io/beyond/beyond_0033/)
-- [40] [पुराने अच्छे LaunchAgents से आगे - 34 - launchd boot tasks](https://theevilbit.github.io/beyond/beyond_0034/)
-- [41] [पुराने अच्छे LaunchAgents से आगे - 35 - NVRAM के ज़रिए Persistence (apple-trusted-trampoline)](https://theevilbit.github.io/beyond/beyond_0035/)
-- [42] [OS X पर Persistence के लिए email का उपयोग (n00py)](https://www.n00py.io/2016/10/using-email-for-persistence-on-os-x/)
-- [43] [संदिग्ध Apple Mail Rule Plist Modification (Elastic)](https://www.elastic.co/guide/en/security/current/suspicious-apple-mail-rule-plist-modification.html)
-- [44] [Malicious Profiles - Macs के लिए सबसे गंभीर खतरों में से एक (Jamf)](https://www.jamf.com/blog/malicious-profiles-come/)
-- [45] [The Art of Mac Malware Vol.1 - Ch.0x2 Persistence (dyld)](https://taomm.org/PDFs/vol1/CH%200x02%20Persistence.pdf)
-- [46] [CVE-2024-44243 का विश्लेषण: kernel extensions के ज़रिए macOS SIP bypass (Microsoft)](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)
-- [47] [Claude Code Project Files के ज़रिए RCE और API Token Exfiltration (CVE-2025-59536, Check Point)](https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/)
-- [48] [GitHub Copilot और Cursor में नई Vulnerability - Rules File Backdoor (Pillar Security)](https://www.pillar.security/blog/new-vulnerability-in-github-copilot-and-cursor-how-hackers-can-weaponize-code-agents)
-- [49] [Chrome - Installation के वैकल्पिक तरीके (External Extensions)](https://developer.chrome.com/docs/extensions/how-to/distribute/install-extensions)
+- [1] [2025, इन्फोस्टीलर का साल](https://www.pentestpartners.com/security-blog/2025-the-year-of-the-infostealer/)
+- [2] [अच्छे पुराने LaunchAgents से आगे - 1 - शेल स्टार्टअप फ़ाइलें](https://theevilbit.github.io/beyond/beyond_0001/)
+- [3] [अच्छे पुराने LaunchAgents से आगे - 18 - X11 और XQuartz](https://theevilbit.github.io/beyond/beyond_0018/)
+- [4] [अच्छे पुराने LaunchAgents से आगे - 21 - दोबारा खोले गए ऐप्लिकेशन](https://theevilbit.github.io/beyond/beyond_0021/)
+- [5] [अच्छे पुराने LaunchAgents से आगे - 20 - Terminal की प्राथमिकताएँ](https://theevilbit.github.io/beyond/beyond_0020/)
+- [6] [अच्छे पुराने LaunchAgents से आगे - 13 - ऑडियो प्लग-इन](https://theevilbit.github.io/beyond/beyond_0013/)
+- [7] [ऑडियो यूनिट प्लग-इन (SpecterOps)](https://posts.specterops.io/audio-unit-plug-ins-896d3434a882)
+- [8] [अच्छे पुराने LaunchAgents से आगे - 12 - QuickLook प्लग-इन](https://theevilbit.github.io/beyond/beyond_0012/)
+- [9] [अच्छे पुराने LaunchAgents से आगे - 22 - LoginHook और LogoutHook](https://theevilbit.github.io/beyond/beyond_0022/)
+- [10] [अच्छे पुराने LaunchAgents से आगे - 4 - cron जॉब](https://theevilbit.github.io/beyond/beyond_0004/)
+- [11] [अच्छे पुराने LaunchAgents से आगे - 2 - iTerm2 स्टार्टअप](https://theevilbit.github.io/beyond/beyond_0002/)
+- [12] [अच्छे पुराने LaunchAgents से आगे - 7 - xbar प्लग-इन](https://theevilbit.github.io/beyond/beyond_0007/)
+- [13] [अच्छे पुराने LaunchAgents से आगे - 8 - Hammerspoon](https://theevilbit.github.io/beyond/beyond_0008/)
+- [14] [अच्छे पुराने LaunchAgents से आगे - 6 - SSHRC](https://theevilbit.github.io/beyond/beyond_0006/)
+- [15] [अच्छे पुराने LaunchAgents से आगे - 3 - लॉगिन आइटम](https://theevilbit.github.io/beyond/beyond_0003/)
+- [16] [अच्छे पुराने LaunchAgents से आगे - 14 - atrun](https://theevilbit.github.io/beyond/beyond_0014/)
+- [17] [अच्छे पुराने LaunchAgents से आगे - 24 - फ़ोल्डर ऐक्शन](https://theevilbit.github.io/beyond/beyond_0024/)
+- [18] [macOS पर स्थायित्व के लिए फ़ोल्डर ऐक्शन (SpecterOps)](https://posts.specterops.io/folder-actions-for-persistence-on-macos-8923f222343d)
+- [19] [अच्छे पुराने LaunchAgents से आगे - 27 - Dock शॉर्टकट](https://theevilbit.github.io/beyond/beyond_0027/)
+- [20] [अच्छे पुराने LaunchAgents से आगे - 17 - रंग चयनकर्ता](https://theevilbit.github.io/beyond/beyond_0017/)
+- [21] [अच्छे पुराने LaunchAgents से आगे - 26 - Finder Sync प्लग-इन](https://theevilbit.github.io/beyond/beyond_0026/)
+- [22] ["Mac File Opener" के स्थायित्व का विश्लेषण (Objective-See)](https://objective-see.org/blog/blog_0x11.html)
+- [23] [अच्छे पुराने LaunchAgents से आगे - 16 - स्क्रीन सेवर](https://theevilbit.github.io/beyond/beyond_0016/)
+- [24] [अपनी पहुँच बनाए रखना: macOS स्थायित्व के लिए स्क्रीनसेवर (SpecterOps)](https://posts.specterops.io/saving-your-access-d562bf5bf90b)
+- [25] [अच्छे पुराने LaunchAgents से आगे - 11 - Spotlight इंपोर्टर](https://theevilbit.github.io/beyond/beyond_0011/)
+- [26] [अच्छे पुराने LaunchAgents से आगे - 9 - प्रेफ़रेंस पेन](https://theevilbit.github.io/beyond/beyond_0009/)
+- [27] [अच्छे पुराने LaunchAgents से आगे - 19 - आवधिक स्क्रिप्ट](https://theevilbit.github.io/beyond/beyond_0019/)
+- [28] [अच्छे पुराने LaunchAgents से आगे - 5 - प्लगेबल ऑथेंटिकेशन मॉड्यूल (PAM)](https://theevilbit.github.io/beyond/beyond_0005/)
+- [29] [अच्छे पुराने LaunchAgents से आगे - 28 - प्राधिकरण प्लग-इन](https://theevilbit.github.io/beyond/beyond_0028/)
+- [30] [प्राधिकरण प्लग-इन के ज़रिए स्थायी क्रेडेंशियल चोरी (SpecterOps)](https://posts.specterops.io/persistent-credential-theft-with-authorization-plugins-d17b34719d65)
+- [31] [पारंपरिक LaunchAgents से आगे - 30 - man कॉन्फ़िगरेशन फ़ाइल - man.conf](https://theevilbit.github.io/beyond/beyond_0030/)
+- [32] [पारंपरिक LaunchAgents से आगे - 25 - Apache2 मॉड्यूल](https://theevilbit.github.io/beyond/beyond_0025/)
+- [33] [पारंपरिक LaunchAgents से आगे - 31 - BSM ऑडिट फ़्रेमवर्क](https://theevilbit.github.io/beyond/beyond_0031/)
+- [34] [पारंपरिक LaunchAgents से आगे - 23 - emond, इवेंट मॉनिटर डेमन](https://theevilbit.github.io/beyond/beyond_0023/)
+- [35] [पारंपरिक LaunchAgents से आगे - 29 - amstoold](https://theevilbit.github.io/beyond/beyond_0029/)
+- [36] [पारंपरिक LaunchAgents से आगे - 15 - xsanctl](https://theevilbit.github.io/beyond/beyond_0015/)
+- [37] [पारंपरिक LaunchAgents से आगे - 10 - एप्लिकेशन स्क्रिप्ट फ़ाइलें](https://theevilbit.github.io/beyond/beyond_0010/)
+- [38] [पारंपरिक LaunchAgents से आगे - 32 - Dock टाइल प्लगइन्स](https://theevilbit.github.io/beyond/beyond_0032/)
+- [39] [पारंपरिक LaunchAgents से आगे - 33 - विजेट](https://theevilbit.github.io/beyond/beyond_0033/)
+- [40] [पारंपरिक LaunchAgents से आगे - 34 - launchd बूट कार्य](https://theevilbit.github.io/beyond/beyond_0034/)
+- [41] [पारंपरिक LaunchAgents से आगे - 35 - NVRAM के माध्यम से बने रहना (apple-trusted-trampoline)](https://theevilbit.github.io/beyond/beyond_0035/)
+- [42] [OS X में बने रहने के लिए ईमेल का उपयोग (n00py)](https://www.n00py.io/2016/10/using-email-for-persistence-on-os-x/)
+- [43] [Apple Mail नियम की संदिग्ध Plist संशोधन (Elastic)](https://www.elastic.co/guide/en/security/current/suspicious-apple-mail-rule-plist-modification.html)
+- [44] [दुर्भावनापूर्ण प्रोफ़ाइलें - Mac के लिए सबसे गंभीर खतरों में से एक (Jamf)](https://www.jamf.com/blog/malicious-profiles-come/)
+- [45] [Mac Malware की कला खंड 1 - अध्याय 0x2: स्थायित्व (dyld)](https://taomm.org/PDFs/vol1/CH%200x02%20Persistence.pdf)
+- [46] [CVE-2024-44243 का विश्लेषण: कर्नेल एक्सटेंशन के ज़रिए macOS SIP को बायपास करना (Microsoft)](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)
+- [47] [Claude Code प्रोजेक्ट फ़ाइलों के ज़रिए RCE और API टोकन की चोरी (CVE-2025-59536, Check Point)](https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/)
+- [48] [GitHub Copilot और Cursor में नई भेद्यता - नियम फ़ाइल का बैकडोर (Pillar Security)](https://www.pillar.security/blog/new-vulnerability-in-github-copilot-and-cursor-how-hackers-can-weaponize-code-agents)
+- [49] [Chrome - इंस्टॉल करने के वैकल्पिक तरीके (बाहरी एक्सटेंशन)](https://developer.chrome.com/docs/extensions/how-to/distribute/install-extensions)
 - [50] [Mac पर Chrome में ExtensionInstallForcelist हटाना (macsecurity.net)](https://macsecurity.net/view/492-extensioninstallforcelist-chrome-policy-mac)
-- [51] [Sudo Plugins लिखने पर (sigma-star)](https://blog.sigma-star.io/2025/07/on-writing-sudo-plugins/)
-- [52] [Custom URL Schemes के ज़रिए Remote Mac Exploitation (Objective-See)](https://objective-see.org/blog/blog_0x38.html)
-- [53] [Plugins का दुरुपयोग करने वाली macOS Persistence की दो तरकीबें (codecolorist)](https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/)
+- [51] [Sudo प्लगइन्स लिखने पर (sigma-star)](https://blog.sigma-star.io/2025/07/on-writing-sudo-plugins/)
+- [52] [कस्टम URL स्कीम के ज़रिए Mac पर दूरस्थ शोषण (Objective-See)](https://objective-see.org/blog/blog_0x38.html)
+- [53] [प्लगइन्स का दुरुपयोग करने वाली macOS स्थायित्व की दो तरकीबें (codecolorist)](https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/)
 - [54] [CoreMediaIO DAL का न्यूनतम उदाहरण (johnboiles)](https://github.com/johnboiles/coremediaio-dal-minimal-example)
-- [55] [Sploitlight: Spotlight-आधारित macOS TCC vulnerability का विश्लेषण (Microsoft)](https://www.microsoft.com/en-us/security/blog/2025/07/28/sploitlight-analyzing-a-spotlight-based-macos-tcc-vulnerability/)
-- [56] [Python `site` module का documentation (.pth / usercustomize / sitecustomize)](https://docs.python.org/3/library/site.html)
-- [57] [Spotlight से Apple Intelligence तक — macOS AI को शक्ति देने वाला डेटा चुराने के लिए 0day का दुरुपयोग](https://objective-see.org/blog/blog_0x81.html)
-- [58] [PEP 829 — Package Startup Configuration Files](https://peps.python.org/pep-0829/)
-- [59] [Python 3.15 `site` documentation — startup entry points](https://docs.python.org/3.15/library/site.html)
-- [60] [autorun-audit — PEP 829 और `.start` files](https://github.com/ag3ntsc4rn/autorun-audit)
+- [55] [स्प्लॉइटलाइट: स्पॉटलाइट-आधारित macOS TCC की एक भेद्यता का विश्लेषण (Microsoft)](https://www.microsoft.com/en-us/security/blog/2025/07/28/sploitlight-analyzing-a-spotlight-based-macos-tcc-vulnerability/)
+- [56] [Python `site` मॉड्यूल का दस्तावेज़ीकरण (.pth / usercustomize / sitecustomize)](https://docs.python.org/3/library/site.html)
+- [57] [स्पॉटलाइट से Apple Intelligence तक — macOS AI को शक्ति देने वाला डेटा चुराने के लिए 0day का दुरुपयोग](https://objective-see.org/blog/blog_0x81.html)
+- [58] [PEP 829 — पैकेज स्टार्टअप कॉन्फ़िगरेशन फ़ाइलें](https://peps.python.org/pep-0829/)
+- [59] [Python 3.15 `site` दस्तावेज़ीकरण — स्टार्टअप एंट्री पॉइंट](https://docs.python.org/3.15/library/site.html)
+- [60] [autorun-audit — PEP 829 और `.start` फ़ाइलें](https://github.com/ag3ntsc4rn/autorun-audit)
 
 {{#include ../banners/hacktricks-training.md}}

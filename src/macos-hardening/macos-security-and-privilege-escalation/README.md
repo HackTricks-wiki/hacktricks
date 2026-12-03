@@ -1,19 +1,19 @@
-# macOS Security & Privilege Escalation
+# <span class="translation-source-anchor" id="macos-security--privilege-escalation"></span>macOS सुरक्षा और विशेषाधिकार वृद्धि
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Basic MacOS
+## <span class="translation-source-anchor" id="basic-macos"></span>macOS की मूल बातें
 
-यदि आप macOS से परिचित नहीं हैं, तो आपको macOS की मूल बातें सीखना शुरू करना चाहिए:
+यदि आप macOS से परिचित नहीं हैं, तो नीचे दी गई मूल बातों और घटना-प्रतिक्रिया, मैलवेयर विश्लेषण और कमांड संदर्भों से शुरुआत करें।<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup><sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 
-- विशेष macOS **files & permissions:**
+- विशेष macOS **फ़ाइलें और अनुमतियाँ:**
 
 
 {{#ref}}
 macos-files-folders-and-binaries/
 {{#endref}}
 
-- सामान्य macOS **users**
+- macOS के सामान्य **उपयोगकर्ता**
 
 
 {{#ref}}
@@ -27,105 +27,105 @@ macos-users.md
 macos-applefs.md
 {{#endref}}
 
-- k**ernel** का **architecture**
+- **कर्नेल** का **आर्किटेक्चर**
 
 
 {{#ref}}
 mac-os-architecture/
 {{#endref}}
 
-- सामान्य macOS n**etwork services & protocols**
+- macOS की सामान्य **नेटवर्क सेवाएँ और प्रोटोकॉल**
 
 
 {{#ref}}
 macos-protocols.md
 {{#endref}}
 
-- **Opensource** macOS: [https://opensource.apple.com/](https://opensource.apple.com/)
-- `tar.gz` डाउनलोड करने के लिए [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) जैसे URL को [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz) में बदलें
+- **ओपन-सोर्स** macOS: [https://opensource.apple.com/](https://opensource.apple.com/)
+  - `tar.gz` डाउनलोड करने के लिए, [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) जैसे URL को [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz) में बदलें
 
-### MacOS MDM
+### macOS MDM
 
-कंपनियों में **macOS** systems के **MDM से managed** होने की बहुत अधिक संभावना होती है। इसलिए, एक attacker के दृष्टिकोण से यह जानना उपयोगी है कि यह **कैसे काम करता है**:
+कॉर्पोरेट परिवेशों में, macOS सिस्टम अक्सर मोबाइल डिवाइस प्रबंधन (MDM) के ज़रिए प्रबंधित किए जाते हैं। इसलिए, हमलावर के नज़रिए से यह समझना उपयोगी है कि MDM कैसे काम करता है:
 
 
 {{#ref}}
 ../macos-red-teaming/macos-mdm/
 {{#endref}}
 
-### MacOS - Inspecting, Debugging and Fuzzing
+### <span class="translation-source-anchor" id="macos---inspecting-debugging-and-fuzzing"></span>macOS - निरीक्षण, डिबगिंग और फ़ज़िंग
 
 
 {{#ref}}
 macos-apps-inspecting-debugging-and-fuzzing/
 {{#endref}}
 
-## MacOS Security Protections
+## <span class="translation-source-anchor" id="macos-security-protections"></span>macOS सुरक्षा सुरक्षा-उपाय
 
 
 {{#ref}}
 macos-security-protections/
 {{#endref}}
 
-## Attack Surface
+## <span class="translation-source-anchor" id="attack-surface"></span>हमले की सतह
 
-### File Permissions
+### <span class="translation-source-anchor" id="file-permissions"></span>फ़ाइल अनुमतियाँ
 
-यदि **root के रूप में चल रहा process** ऐसी file **लिखता है** जिसे user नियंत्रित कर सकता है, तो user इसका दुरुपयोग करके **privileges escalate** कर सकता है।\
-यह निम्नलिखित परिस्थितियों में हो सकता है:
+यदि **रूट के रूप में चल रही कोई प्रक्रिया** ऐसी फ़ाइल लिखती है जिसे कोई उपयोगकर्ता नियंत्रित कर सकता है, तो उपयोगकर्ता इसका दुरुपयोग करके **विशेषाधिकार बढ़ा** सकता है।\
+ऐसा इन स्थितियों में हो सकता है:
 
-- उपयोग की गई file पहले से ही user द्वारा बनाई गई थी (user के ownership में)
-- उपयोग की गई file user द्वारा writable है क्योंकि वह किसी group से संबंधित है
-- उपयोग की गई file user के ownership वाली directory के अंदर है (user file बना सकता है)
-- उपयोग की गई file root के ownership वाली directory के अंदर है, लेकिन user के पास किसी group के कारण उस पर write access है (user file बना सकता है)
+- उपयोग की गई फ़ाइल पहले से किसी उपयोगकर्ता ने बनाई हो (उस उपयोगकर्ता के स्वामित्व में हो)
+- समूह के कारण उपयोगकर्ता के पास इस्तेमाल की जा रही फ़ाइल में लिखने की अनुमति हो
+- इस्तेमाल की गई फ़ाइल किसी उपयोगकर्ता के स्वामित्व वाली निर्देशिका के अंदर हो (उपयोगकर्ता फ़ाइल बना सकता हो)
+- इस्तेमाल की गई फ़ाइल रूट के स्वामित्व वाली निर्देशिका के अंदर हो, लेकिन समूह के कारण उपयोगकर्ता को उसमें लिखने की अनुमति हो (उपयोगकर्ता फ़ाइल बना सकता हो)
 
-ऐसी **file create करने** में सक्षम होना जिसे **root उपयोग करने वाला है**, user को उसके content का **फायदा उठाने** या उसे किसी अन्य स्थान पर point करने के लिए **symlinks/hardlinks** बनाने की अनुमति देता है।
+**ऐसी फ़ाइल बनाना** जिसका **रूट द्वारा उपयोग** किया जाएगा, उपयोगकर्ता को उसकी **सामग्री का फ़ायदा उठाने** या उसे किसी दूसरी जगह की ओर इंगित करने वाले **सिमलिंक/हार्डलिंक** बनाने की अनुमति देता है।
 
-इस प्रकार की vulnerabilities के लिए **vulnerable `.pkg` installers** को **check** करना न भूलें:
+इस तरह की कमज़ोरियों के लिए, **कमज़ोर `.pkg` इंस्टॉलर जाँचना** न भूलें:
 
 
 {{#ref}}
 macos-files-folders-and-binaries/macos-installers-abuse.md
 {{#endref}}
 
-### File Extension & URL scheme app handlers
+### <span class="translation-source-anchor" id="file-extension--url-scheme-app-handlers"></span>फ़ाइल एक्सटेंशन और URL स्कीम ऐप हैंडलर
 
-File extensions द्वारा registered अजीब apps का दुरुपयोग किया जा सकता है और specific protocols को open करने के लिए अलग-अलग applications को register किया जा सकता है
+फ़ाइल एक्सटेंशन या URL स्कीम के लिए पंजीकृत अप्रत्याशित ऐप्लिकेशन उपयोगी हमले के सतह-क्षेत्र या हैंडलर हाइजैक करने के अवसर उजागर कर सकते हैं।
 
 
 {{#ref}}
 macos-file-extension-apps.md
 {{#endref}}
 
-## macOS TCC / SIP Privilege Escalation
+## <span class="translation-source-anchor" id="macos-tcc--sip-privilege-escalation"></span>macOS TCC / SIP विशेषाधिकार वृद्धि
 
-macOS में **applications और binaries के पास folders या settings access करने की permissions हो सकती हैं**, जिससे वे अन्य applications की तुलना में अधिक privileged हो जाते हैं।
+macOS में **ऐप्लिकेशन और बाइनरी को फ़ोल्डर या सेटिंग ऐक्सेस करने की अनुमतियाँ** मिल सकती हैं, जिससे उन्हें दूसरों की तुलना में अधिक विशेषाधिकार प्राप्त होते हैं।
 
-इसलिए, macOS machine को सफलतापूर्वक compromise करने के इच्छुक attacker को अपनी **TCC privileges escalate** करनी होंगी (या अपनी आवश्यकता के अनुसार **SIP bypass** भी करना पड़ सकता है)।
+इसलिए, macOS मशीन को सफलतापूर्वक हैक करने का लक्ष्य रखने वाले हमलावर को **अपने TCC विशेषाधिकार बढ़ाने** होंगे (या अपनी ज़रूरतों के अनुसार **SIP को बायपास** भी करना पड़ सकता है)।
 
-ये privileges आमतौर पर उन **entitlements** के रूप में दी जाती हैं जिनके साथ application signed होती है, या application कुछ accesses request कर सकती है और **user द्वारा उन्हें approve करने** के बाद वे **TCC databases** में पाई जा सकती हैं। कोई process इन privileges को प्राप्त करने का एक अन्य तरीका यह है कि वह उन **privileges** वाले process का **child** हो, क्योंकि वे आमतौर पर **inherited** होती हैं।<sup>[[5]](#references)</sup>
+ये विशेषाधिकार आम तौर पर कोड-साइनिंग **एंटाइटलमेंट** के ज़रिए या उपयोगकर्ता द्वारा स्वीकृत पहुँच के ज़रिए दिए जाते हैं, जिसका रिकॉर्ड **TCC डेटाबेस** में होता है। सुरक्षा और निष्पादन शृंखला के आधार पर, कुछ विशेषाधिकार पैरेंट प्रक्रिया से भी विरासत में मिल सकते हैं।<sup>[[5]](#references)</sup>
 
-विभिन्न तरीकों से [**escalate privileges in TCC**](macos-security-protections/macos-tcc/index.html#tcc-privesc-and-bypasses), [**bypass TCC**](macos-security-protections/macos-tcc/macos-tcc-bypasses/index.html) करने और अतीत में [**SIP has been bypassed**](macos-security-protections/macos-sip.md#sip-bypasses) के बारे में जानने के लिए इन links को follow करें।
+TCC विशेषाधिकार [**बढ़ाने**](macos-security-protections/macos-tcc/index.html#tcc-privesc-and-bypasses), [**TCC को बायपास करने**](macos-security-protections/macos-tcc/macos-tcc-bypasses/index.html), और यह समझने के लिए कि अतीत में [**SIP को कैसे बायपास किया गया है**](macos-security-protections/macos-sip.md#sip-bypasses)।
 
-## macOS Traditional Privilege Escalation
+## <span class="translation-source-anchor" id="macos-traditional-privilege-escalation"></span>macOS में पारंपरिक विशेषाधिकार वृद्धि
 
-बेशक, red teams के दृष्टिकोण से आपको root तक escalate करने में भी रुचि होनी चाहिए। कुछ hints के लिए निम्नलिखित post देखें:
+रेड-टीम के नज़रिए से, रूट तक विशेषाधिकार बढ़ाना एक और महत्वपूर्ण लक्ष्य है। अगले पृष्ठ में आम तरीकों की जानकारी दी गई है:
 
 
 {{#ref}}
 macos-privilege-escalation.md
 {{#endref}}
 
-## macOS Compliance
+## <span class="translation-source-anchor" id="macos-compliance"></span>macOS अनुपालन
 
 - [https://github.com/usnistgov/macos_security](https://github.com/usnistgov/macos_security)
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [OS X Incident Response: Scripting and Analysis](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
-- [2] [The Art of Mac Malware, Vol. 1 — Analysis (Patrick Wardle)](https://taomm.org/vol1/analysis.html)
-- [3] [NicolasGrimonpont/Cheatsheet — macOS/Linux/Windows commands & security tools cheatsheet](https://github.com/NicolasGrimonpont/Cheatsheet)
-- [4] [SentinelOne — macOS Security Resource](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
-- [5] [2022 - macOS local security: escaping the sandbox and bypassing TCC (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
+- [1] [OS X घटना प्रतिक्रिया: स्क्रिप्टिंग और विश्लेषण](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
+- [2] [द आर्ट ऑफ़ मैक मालवेयर, खंड 1 - विश्लेषण](https://taomm.org/)
+- [3] [NicolasGrimonpont/Cheatsheet - macOS/Linux/Windows कमांड और सुरक्षा टूल](https://github.com/NicolasGrimonpont/Cheatsheet)
+- [4] [SentinelOne - macOS सुरक्षा संसाधन](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
+- [5] [2022 - macOS स्थानीय सुरक्षा: सैंडबॉक्स से बाहर निकलना और TCC को बायपास करना (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
 
 {{#include ../../banners/hacktricks-training.md}}

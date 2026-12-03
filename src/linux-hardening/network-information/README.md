@@ -1,11 +1,11 @@
-# नेटवर्क जानकारी
+# <span class="translation-source-anchor" id="network-information"></span>नेटवर्क जानकारी
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Local listeners, Unix sockets और network-facing software ऐसे रास्ते उजागर कर सकते हैं जो external scan में दिखाई नहीं देते। सबसे पहले host की listening services और हर endpoint के स्वामी process की जाँच करें।
+स्थानीय लिसनर, Unix सॉकेट और नेटवर्क से जुड़ा सॉफ़्टवेयर ऐसे रास्ते उजागर कर सकते हैं जो बाहरी स्कैन में दिखाई नहीं देते। होस्ट की लिसनिंग सेवाओं और हर एंडपॉइंट के स्वामी प्रोसेस से शुरुआत करें।
 
-- [Traffic capture, firewall, और egress triage](traffic-capture-and-firewall-egress.md) में packet capture, filtering, proxies, और connectivity tests शामिल हैं।
-- [Local network और socket triage](local-network-and-socket-triage.md) में loopback services, Unix sockets, और container networks शामिल हैं।
-- [Socket command injection](socket-command-injection.md) में exposed local sockets के ज़रिए स्वीकार किए जाने वाले commands शामिल हैं।
-- Cisco SD-WAN Manager appliance पर foothold के लिए, [vManage local privilege escalation](../../network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md) देखें; इसका ConfD CLI, REST API, और root-owned import paths सामान्य socket triage से अलग हैं।
+- [ट्रैफ़िक कैप्चर, फ़ायरवॉल और एग्रेस ट्रायेज](traffic-capture-and-firewall-egress.md) में पैकेट कैप्चर, फ़िल्टरिंग, प्रॉक्सी और कनेक्टिविटी परीक्षण शामिल हैं।
+- [स्थानीय नेटवर्क और सॉकेट ट्रायेज](local-network-and-socket-triage.md) में लूपबैक सेवाएँ, Unix सॉकेट और कंटेनर नेटवर्क शामिल हैं।
+- [सॉकेट कमांड इंजेक्शन](socket-command-injection.md) में उजागर स्थानीय सॉकेट के ज़रिए स्वीकार किए जाने वाले कमांड शामिल हैं।
+- Cisco SD-WAN Manager appliance पर foothold के लिए, [vManage स्थानीय विशेषाधिकार वृद्धि](../../network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md) देखें; इसका ConfD CLI, REST API और रूट-स्वामित्व वाले आयात पथ सामान्य सॉकेट ट्रायेज से अलग हैं।
 {{#include ../../banners/hacktricks-training.md}}

@@ -1,122 +1,131 @@
-# macOS Security Protections
+# <span class="translation-source-anchor" id="macos-security-protections"></span>macOS सुरक्षा सुरक्षा-उपाय
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Gatekeeper
+## <span class="translation-source-anchor" id="gatekeeper"></span>गेटकीपर
 
-Gatekeeper का उपयोग आमतौर पर **Quarantine + Gatekeeper + XProtect** के संयोजन के लिए किया जाता है, जो macOS के 3 security modules हैं और **users को downloaded संभावित रूप से malicious software execute करने से रोकने** का प्रयास करते हैं।
+गेटकीपर का उपयोग आम तौर पर **क्वारंटीन + गेटकीपर + एक्सप्रोटेक्ट** के संयोजन के लिए किया जाता है। ये macOS के 3 सुरक्षा मॉड्यूल हैं, जो **डाउनलोड किए गए संभावित रूप से दुर्भावनापूर्ण सॉफ़्टवेयर को उपयोगकर्ताओं द्वारा निष्पादित किए जाने से रोकने** का प्रयास करते हैं।
 
-अधिक जानकारी:
+अधिक जानकारी यहाँ:
 
 
 {{#ref}}
 macos-gatekeeper.md
 {{#endref}}
 
-## Process Limitations
+## <span class="translation-source-anchor" id="processes-limitants"></span>प्रोसेस लिमिटेंट्स
 
 ### MACF
 
-### SIP - System Integrity Protection
+### <span class="translation-source-anchor" id="sip---system-integrity-protection"></span>SIP - सिस्टम इंटीग्रिटी प्रोटेक्शन
 
 
 {{#ref}}
 macos-sip.md
 {{#endref}}
 
-### Sandbox
+### <span class="translation-source-anchor" id="sandbox"></span>सैंडबॉक्स
 
-MacOS Sandbox, sandbox के अंदर चलने वाली **applications को उन allowed actions तक सीमित करता है**, जो app के साथ चल रहे **Sandbox profile में specified** हैं। इससे यह सुनिश्चित करने में मदद मिलती है कि **application केवल expected resources तक ही access करेगी**।
+macOS सैंडबॉक्स में चलने वाले **ऐप्लिकेशन सीमित होते हैं** और वे केवल **सैंडबॉक्स प्रोफ़ाइल में निर्दिष्ट अनुमत कार्रवाइयाँ** कर सकते हैं, जिसके तहत ऐप चल रहा होता है। इससे यह सुनिश्चित करने में मदद मिलती है कि **ऐप्लिकेशन केवल अपेक्षित संसाधनों तक ही पहुँच पाए**।
 
 
 {{#ref}}
 macos-sandbox/
 {{#endref}}
 
-### TCC - **Transparency, Consent, and Control**
+### <span class="translation-source-anchor" id="tcc---transparency-consent-and-control"></span>TCC - **पारदर्शिता, सहमति और नियंत्रण**
 
-**TCC (Transparency, Consent, and Control)** एक security framework है। इसे applications की **permissions manage करने** के लिए design किया गया है, विशेष रूप से sensitive features तक उनकी access को regulate करने के लिए। इसमें **location services, contacts, photos, microphone, camera, accessibility, और full disk access** जैसी चीजें शामिल हैं। TCC यह सुनिश्चित करता है कि apps इन features तक access केवल explicit user consent प्राप्त करने के बाद ही कर सकें, जिससे personal data की privacy और control मजबूत होता है।
+**TCC (पारदर्शिता, सहमति और नियंत्रण)** एक सुरक्षा फ़्रेमवर्क है। इसे ऐप्लिकेशन की **अनुमतियों को प्रबंधित करने** के लिए बनाया गया है, खास तौर पर संवेदनशील सुविधाओं तक उनकी पहुँच को नियंत्रित करके। इसमें **लोकेशन सेवाएँ, संपर्क, फ़ोटो, माइक्रोफ़ोन, कैमरा, एक्सेसिबिलिटी और पूरी डिस्क तक पहुँच** जैसी चीज़ें शामिल हैं। TCC यह सुनिश्चित करता है कि ऐप्स इन सुविधाओं तक केवल उपयोगकर्ता की स्पष्ट सहमति मिलने के बाद ही पहुँच सकें, जिससे गोपनीयता और व्यक्तिगत डेटा पर नियंत्रण बेहतर होता है।
 
 
 {{#ref}}
 macos-tcc/
 {{#endref}}
 
-### Launch/Environment Constraints & Trust Cache
+### <span class="translation-source-anchor" id="launchenvironment-constraints--trust-cache"></span>लॉन्च/एनवायरनमेंट प्रतिबंध और ट्रस्ट कैश
 
-macOS में launch constraints एक security feature हैं, जो **कौन process launch कर सकता है**, **कैसे**, और **कहां से**—इन बातों को define करके **process initiation को regulate** करते हैं। macOS Ventura में introduced, ये **trust cache** के अंदर system binaries को constraint categories में categorize करते हैं। प्रत्येक executable binary के **launch** के लिए **self**, **parent**, और **responsible** constraints सहित कुछ **rules** निर्धारित होते हैं। macOS Sonoma में third-party apps तक **Environment Constraints** के रूप में extended, ये features process launching conditions को govern करके potential system exploitations को mitigate करने में मदद करते हैं।
+macOS में लॉन्च प्रतिबंध एक सुरक्षा सुविधा है, जो यह तय करके **प्रोसेस शुरू होने को नियंत्रित** करती है कि कोई प्रोसेस **कौन शुरू कर सकता है** , **कैसे** और **कहाँ से**। macOS Ventura में शुरू की गई यह सुविधा, सिस्टम बाइनरी को **ट्रस्ट कैश** के भीतर प्रतिबंध श्रेणियों में वर्गीकृत करती है। प्रत्येक निष्पादन योग्य बाइनरी के **लॉन्च** के लिए **नियम** निर्धारित होते हैं, जिनमें **स्वयं**, **मूल प्रक्रिया** और **उत्तरदायी** संबंधी प्रतिबंध शामिल हैं। macOS Sonoma में तीसरे पक्ष के ऐप्स तक **एनवायरनमेंट** प्रतिबंधों के रूप में विस्तारित ये सुविधाएँ, प्रोसेस लॉन्च करने की स्थितियों को नियंत्रित करके संभावित सिस्टम शोषण को कम करने में मदद करती हैं।
 
 
 {{#ref}}
 macos-launch-environment-constraints.md
 {{#endref}}
 
-## MRT - Malware Removal Tool
+## <span class="translation-source-anchor" id="mrt---malware-removal-tool"></span>MRT - मैलवेयर रिमूवल टूल
 
-Malware Removal Tool (MRT), macOS के security infrastructure का एक अन्य हिस्सा है। जैसा कि इसके नाम से पता चलता है, MRT का मुख्य function **infected systems से known malware को remove करना** है।
+मैलवेयर रिमूवल टूल (MRT), macOS के सुरक्षा ढाँचे का एक और हिस्सा है। नाम से स्पष्ट है कि MRT का मुख्य काम **संक्रमित सिस्टम से ज्ञात मैलवेयर हटाना** है।
 
-एक बार जब Mac पर malware detect हो जाता है (चाहे XProtect द्वारा या किसी अन्य माध्यम से), MRT का उपयोग **malware को automatically remove करने** के लिए किया जा सकता है। MRT background में silently operate करता है और आमतौर पर system update होने पर या नई malware definition download होने पर run होता है (ऐसा लगता है कि MRT को malware detect करने के लिए आवश्यक rules binary के अंदर हैं)।
+Mac पर मैलवेयर का पता चलने के बाद (XProtect या किसी अन्य तरीके से), MRT का उपयोग मैलवेयर को स्वचालित रूप से **हटाने** के लिए किया जा सकता है। MRT बैकग्राउंड में चुपचाप काम करता है और आम तौर पर सिस्टम अपडेट होने पर या मैलवेयर की नई परिभाषा डाउनलोड होने पर चलता है (ऐसा लगता है कि MRT द्वारा मैलवेयर का पता लगाने के नियम बाइनरी के भीतर होते हैं)।
 
-हालांकि XProtect और MRT दोनों macOS के security measures का हिस्सा हैं, लेकिन इनके functions अलग-अलग हैं:
+XProtect और MRT दोनों macOS के सुरक्षा उपायों का हिस्सा हैं, लेकिन उनके कार्य अलग-अलग हैं:
 
-- **XProtect** एक preventative tool है। यह **files के download होते समय उन्हें check करता है** (कुछ applications के माध्यम से), और यदि यह किसी known type के malware को detect करता है, तो यह **file को open होने से रोक देता है**, जिससे malware को शुरुआत में ही आपके system को infect करने से रोका जा सकता है।
-- दूसरी ओर, **MRT** एक **reactive tool** है। यह system पर malware detect होने के बाद operate करता है और इसका उद्देश्य offending software को remove करके system को clean करना है।
+- **XProtect** एक निवारक टूल है। यह **फ़ाइलें डाउनलोड होते समय उनकी जाँच करता है** (कुछ खास ऐप्लिकेशन के ज़रिए), और अगर इसे किसी ज्ञात प्रकार के मैलवेयर का पता चलता है, तो यह **फ़ाइल को खुलने से रोकता है**, जिससे मैलवेयर शुरुआत में ही आपके सिस्टम को संक्रमित नहीं कर पाता।
+- दूसरी ओर, **MRT** एक **प्रतिक्रियात्मक टूल** है। यह सिस्टम पर मैलवेयर का पता चलने के बाद काम करता है, और इसका उद्देश्य सिस्टम को साफ़ करने के लिए नुकसान पहुँचाने वाले सॉफ़्टवेयर को हटाना है।
 
-MRT application **`/Library/Apple/System/Library/CoreServices/MRT.app`** में स्थित है।
+MRT ऐप्लिकेशन **`/Library/Apple/System/Library/CoreServices/MRT.app`** में मौजूद है
 
-## Background Tasks Management
+## <span class="translation-source-anchor" id="background-tasks-management"></span>बैकग्राउंड टास्क प्रबंधन
 
-**macOS** अब हर बार **alert** करता है, जब कोई tool **code execution को persist करने के लिए किसी well known technique** (जैसे Login Items, Daemons...) का उपयोग करता है, ताकि user को बेहतर पता हो कि **कौन सा software persist कर रहा है**।<sup>[[3]](#references)</sup>
+**macOS** अब हर बार **अलर्ट देता है** , जब कोई टूल कोड निष्पादन को स्थायी बनाए रखने की **जानी-मानी तकनीक** (जैसे लॉगिन आइटम, डेमन...) का इस्तेमाल करता है, ताकि उपयोगकर्ता बेहतर ढंग से जान सके कि **कौन-सा सॉफ़्टवेयर स्थायी रूप से चल रहा है**।<sup>[[3]](#references)</sup>
 
 <figure><img src="../../../images/image (1183).png" alt=""><figcaption></figcaption></figure>
 
-यह `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/backgroundtaskmanagementd` में स्थित एक **daemon** और `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Support/BackgroundTaskManagementAgent.app` में स्थित **agent** के साथ run होता है।<sup>[[1]](#references)</sup>
+यह `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/backgroundtaskmanagementd` में मौजूद **डेमन** और `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Support/BackgroundTaskManagementAgent.app`<sup>[[1]](#references)</sup> में मौजूद **एजेंट** के साथ चलता है
 
-**`backgroundtaskmanagementd`** को यह पता चलता है कि कोई चीज persistent folder में install हुई है, क्योंकि यह **FSEvents प्राप्त करता है** और उनके लिए कुछ **handlers create करता है**।<sup>[[1]](#references)</sup>
+**`backgroundtaskmanagementd`** को कैसे पता चलता है कि कोई चीज़ स्थायी फ़ोल्डर में इंस्टॉल की गई है? यह **FSEvents प्राप्त करता है** और उनके लिए कुछ **हैंडलर** बनाता है।<sup>[[1]](#references)</sup>
 
-इसके अलावा, एक plist file है जिसमें **well known applications** शामिल हैं, जो अक्सर persist करती हैं। इसे Apple द्वारा maintain किया जाता है और यह यहां स्थित है: `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/attributions.plist`<sup>[[3]](#references)</sup>
+इसके अलावा, एक plist फ़ाइल में **जाने-माने ऐप्लिकेशन** शामिल हैं, जिन्हें Apple द्वारा अनुरक्षित किया जाता है और जो अक्सर स्थायी रूप से चलते रहते हैं। यह यहाँ मौजूद है: `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Versions/A/Resources/attributions.plist`<sup>[[3]](#references)</sup>
+
 ```json
 [...]
 "us.zoom.ZoomDaemon" => {
-"AssociatedBundleIdentifiers" => [
-0 => "us.zoom.xos"
-]
-"Attribution" => "Zoom"
-"Program" => "/Library/PrivilegedHelperTools/us.zoom.ZoomDaemon"
-"ProgramArguments" => [
-0 => "/Library/PrivilegedHelperTools/us.zoom.ZoomDaemon"
-]
-"TeamIdentifier" => "BJ4HAAB9B3"
-}
+    "AssociatedBundleIdentifiers" => [
+      0 => "us.zoom.xos"
+    ]
+    "Attribution" => "Zoom"
+    "Program" => "/Library/PrivilegedHelperTools/us.zoom.ZoomDaemon"
+    "ProgramArguments" => [
+      0 => "/Library/PrivilegedHelperTools/us.zoom.ZoomDaemon"
+    ]
+    "TeamIdentifier" => "BJ4HAAB9B3"
+  }
 [...]
 ```
-### Enumeration
 
-Apple cli tool का उपयोग करके चल रहे **सभी** configured background items को **enumerate** करना संभव है:<sup>[[3]](#references)</sup>
+### <span class="translation-source-anchor" id="enumeration"></span>गणना
+
+Apple के CLI टूल को चलाकर कॉन्फ़िगर किए गए सभी बैकग्राउंड आइटम की **सूची बनाई** जा सकती है:<sup>[[3]](#references)</sup>
+
 ```bash
 # The tool will always ask for the users password
 sfltool dumpbtm
 ```
-इसके अलावा, [**DumpBTM**](https://github.com/objective-see/DumpBTM) के साथ इस जानकारी को सूचीबद्ध करना भी संभव है।<sup>[[2]](#references)</sup>
+
+इसके अलावा, [**DumpBTM**](https://github.com/objective-see/DumpBTM) से भी यह जानकारी सूचीबद्ध की जा सकती है।<sup>[[2]](#references)</sup>
+
 ```bash
 # You need to grant the Terminal Full Disk Access for this to work
 chmod +x dumpBTM
 xattr -rc dumpBTM # Remove quarantine attr
 ./dumpBTM
 ```
-यह जानकारी **`/private/var/db/com.apple.backgroundtaskmanagement/BackgroundItems-v4.btm`** में store की जा रही है और Terminal को FDA की आवश्यकता होती है।<sup>[[2]](#references)</sup>
 
-### BTM के साथ छेड़छाड़
+यह जानकारी **`/private/var/db/com.apple.backgroundtaskmanagement/BackgroundItems-v4.btm`** में संग्रहीत होती है और Terminal को FDA की ज़रूरत होती है।<sup>[[2]](#references)</sup>
 
-जब कोई नई persistence मिलती है, तो **`ES_EVENT_TYPE_NOTIFY_BTM_LAUNCH_ITEM_ADD`** प्रकार का एक event उत्पन्न होता है। इसलिए, इस **event** को भेजे जाने से रोकने या **agent को user को alert करने से रोकने** का कोई भी तरीका attacker को BTM को _**bypass**_ करने में मदद करेगा।<sup>[[1]](#references)</sup>
+### <span class="translation-source-anchor" id="messing-with-btm"></span>BTM के साथ छेड़छाड़
 
-- **Database reset करना**: निम्न command चलाने से database reset हो जाता है (जिसे इसे शुरुआत से फिर से build करना चाहिए)। हालांकि, ऐसा करने के बाद, system reboot होने तक कोई नया persistence alert दिखाई नहीं देता।<sup>[[1]](#references)</sup>
-- **root** आवश्यक है।
+जब किसी नए स्थायी आइटम का पता चलता है, तो **`ES_EVENT_TYPE_NOTIFY_BTM_LAUNCH_ITEM_ADD`** प्रकार का एक इवेंट बनता है। इसलिए, इस **इवेंट** को भेजे जाने से **रोकने** या **एजेंट को अलर्ट देने से रोकने** का कोई भी तरीका, एक हमलावर की मदद करेगा जो BTM को _**चकमा**_ दे सके।<sup>[[1]](#references)</sup>
+
+- **डेटाबेस रीसेट करना**: यह कमांड चलाने से डेटाबेस रीसेट हो जाता है (और इसे शुरू से फिर से बनाया जाना चाहिए)। हालाँकि, ऐसा करने के बाद, **सिस्टम रीबूट होने तक स्थायी आइटम के बारे में कोई नया अलर्ट नहीं दिखाई देता**।<sup>[[1]](#references)</sup>
+  - इसके लिए **root** होना ज़रूरी है।
+
 ```bash
 # Reset the database
 sfltool resettbtm
 ```
-- **Agent को रोकना**: Agent को stop signal भेजना संभव है, ताकि नई detections मिलने पर यह **user को alert न करे**।<sup>[[1]](#references)</sup>
+
+- **एजेंट रोकें**: एजेंट को रोकने का सिग्नल भेजा जा सकता है, ताकि नई पहचान मिलने पर वह **उपयोगकर्ता को अलर्ट न दे**।<sup>[[1]](#references)</sup>
+
 ```bash
 # Get PID
 pgrep BackgroundTaskManagementAgent
@@ -129,12 +138,13 @@ kill -SIGSTOP 1011
 ps -o state 1011
 T
 ```
-- **Bug**: यदि **persistence बनाने वाला process तुरंत बाद exit हो जाता है**, तो daemon उसके बारे में **information प्राप्त करने** का प्रयास करता है, **विफल रहता है**, और यह दर्शाने वाला **event भेज नहीं पाता** कि नया item persist हो रहा है।<sup>[[1]](#references)</sup>
+
+- **बग**: अगर **स्थायी आइटम बनाने वाली प्रक्रिया तुरंत बाद बंद हो जाती है**, तो डेमन उसके बारे में **जानकारी प्राप्त करने** की कोशिश करता है, लेकिन **विफल रहता है**, और यह बताने वाला इवेंट **नहीं भेज पाता** कि कोई नया आइटम स्थायी रूप से चल रहा है।<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [OBTS v6.0: "macOS के Background Task Management को समझना (& Bypass करना)" - Patrick Wardle & Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
-- [2] [नया (Developer) Tool: "DumpBTM" - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)
-- [3] [Mac पर login items और background tasks manage करें - Apple Platform Deployment](https://support.apple.com/en-gb/guide/deployment/depdca572563/web)
+- [1] [OBTS v6.0: "macOS के बैकग्राउंड टास्क प्रबंधन को समझना (और उसे चकमा देना)" - Patrick Wardle और Chris Lopez](https://youtu.be/9hjUmT031tc?t=26481)
+- [2] [नया (डेवलपर) टूल: "DumpBTM" - Patrick Wardle (Patreon)](https://www.patreon.com/posts/new-developer-77420730?l=fr)
+- [3] [Mac पर लॉगिन आइटम और बैकग्राउंड टास्क प्रबंधित करें - Apple Platform Deployment](https://support.apple.com/en-gb/guide/deployment/depdca572563/web)
 
 {{#include ../../../banners/hacktricks-training.md}}

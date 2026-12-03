@@ -1,148 +1,148 @@
-# Reconnaissance और Threat-Intelligence APIs
+# <span class="translation-source-anchor" id="reconnaissance-and-threat-intelligence-apis"></span>रिकॉनिसेंस और खतरा-खुफिया एपीआई
 
 {{#include ../../banners/hacktricks-training.md}}
 
-ये services reconnaissance, reputation, breach या enrichment workflows में सहायता करती हैं। इनके APIs, quotas, pricing और अनुमत उपयोग में अक्सर बदलाव होते हैं; customer identifiers या sensitive data भेजने से पहले vendor के मौजूदा documentation और engagement authorization की पुष्टि करें। Asset-discovery sequence के लिए [External Recon Methodology](README.md) देखें।
+ये सेवाएँ रिकॉनिसेंस, प्रतिष्ठा, डेटा उल्लंघन या डेटा संवर्धन संबंधी कार्यप्रवाहों में सहायता करती हैं। इनके एपीआई, कोटा, मूल्य निर्धारण और अनुमत उपयोग में अक्सर बदलाव होते रहते हैं; ग्राहक पहचानकर्ता या संवेदनशील डेटा भेजने से पहले विक्रेता के मौजूदा दस्तावेज़ और कार्य की अनुमति की पुष्टि करें। एसेट खोज के क्रम के लिए, [बाहरी रिकॉन पद्धति](README.md) देखें।
 
-## [Project Honey Pot](https://www.projecthoneypot.org/) <sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="project-honey-pot-1"></span>[प्रोजेक्ट हनी पॉट](https://www.projecthoneypot.org/) <sup>[[1]](#references)</sup>
 
-जाँचें कि कोई IP address संदिग्ध या malicious activity से जुड़ा रहा है या नहीं। Access के लिए account या API key की आवश्यकता हो सकती है।
+जाँचें कि क्या किसी IP पते का संबंध संदिग्ध या दुर्भावनापूर्ण गतिविधि से रहा है। इसके लिए खाते या API कुंजी की आवश्यकता हो सकती है।
 
-## [**BotScout**](https://botscout.com/api.htm) <sup>[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="botscout-2"></span>[**बॉटस्काउट**](https://botscout.com/api.htm) <sup>[[2]](#references)</sup>
 
-जाँचें कि कोई IP address, username या email address automated account registration या bot activity की अन्य रिपोर्टों से जुड़ा रहा है या नहीं।
+जाँचें कि क्या किसी IP पते, उपयोगकर्ता नाम या ईमेल पते का संबंध स्वचालित खाता पंजीकरण या अन्य रिपोर्ट की गई बॉट गतिविधि से रहा है।
 
-## [Hunter](https://hunter.io/) <sup>[[3]](#references)</sup>
+## <span class="translation-source-anchor" id="hunter-3"></span>[हंटर](https://hunter.io/) <sup>[[3]](#references)</sup>
 
-Professional email addresses और domain से जुड़े contact patterns खोजें और verify करें। Request limits और अनुमत उपयोग के लिए मौजूदा plan देखें।
+पेशेवर ईमेल पते और डोमेन-संबंधी संपर्क पैटर्न खोजें और सत्यापित करें। अनुरोध सीमाओं और अनुमत उपयोगों के लिए मौजूदा प्लान देखें।
 
-## [AlienVault OTX](https://otx.alienvault.com/api) <sup>[[4]](#references)</sup>
+## <span class="translation-source-anchor" id="alienvault-otx-4"></span>[एलियनवॉल्ट OTX](https://otx.alienvault.com/api) <sup>[[4]](#references)</sup>
 
-IP addresses और domains से जुड़े threat-intelligence indicators और activity खोजें।
+IP पतों और डोमेन से जुड़े खतरा-खुफिया संकेतकों और गतिविधियों को खोजें।
 
-## [Clearbit](https://dashboard.clearbit.com/) <sup>[[5]](#references)</sup>
+## <span class="translation-source-anchor" id="clearbit-5"></span>[क्लियरबिट](https://dashboard.clearbit.com/) <sup>[[5]](#references)</sup>
 
-उपलब्ध business/profile data से email address, domain या company की जानकारी बढ़ाएँ। Coverage, access और privacy की सीमाएँ मौजूदा product और plan पर निर्भर करती हैं।
+उपलब्ध व्यावसायिक/प्रोफ़ाइल डेटा से किसी ईमेल पते, डोमेन या कंपनी की जानकारी समृद्ध करें। कवरेज, पहुँच और गोपनीयता संबंधी सीमाएँ मौजूदा उत्पाद और प्लान पर निर्भर करती हैं।
 
-## [BuiltWith](https://builtwith.com/) <sup>[[6]](#references)</sup>
+## <span class="translation-source-anchor" id="builtwith-6"></span>[बिल्टविथ](https://builtwith.com/) <sup>[[6]](#references)</sup>
 
-Websites पर देखी गई technologies की पहचान करें और चुने हुए plan में अनुमति होने पर historical या relationship data प्राप्त करें।
+वेबसाइटों पर देखी गई तकनीकों की पहचान करें और, जहाँ चुना गया प्लान अनुमति देता हो, ऐतिहासिक या संबंधपरक डेटा प्राप्त करें।
 
-## [FraudGuard](https://fraudguard.io/) <sup>[[7]](#references)</sup>
+## <span class="translation-source-anchor" id="fraudguard-7"></span>[फ्रॉडगार्ड](https://fraudguard.io/) <sup>[[7]](#references)</sup>
 
-जाँचें कि कोई IP address संदिग्ध या malicious activity से जुड़ा है या नहीं। मौजूदा API plans और limits की पुष्टि करें।
+जाँचें कि क्या किसी IP पते का संबंध संदिग्ध या दुर्भावनापूर्ण गतिविधि से है। मौजूदा API प्लान और सीमाओं की पुष्टि करें।
 
-## [FortiGuard](https://fortiguard.com/) <sup>[[8]](#references)</sup>
+## <span class="translation-source-anchor" id="fortiguard-8"></span>[फोर्टिगार्ड](https://fortiguard.com/) <sup>[[8]](#references)</sup>
 
-Domains, URLs या IP addresses के लिए FortiGuard categorization और threat intelligence देखें। उपलब्धता service के अनुसार अलग-अलग होती है।
+डोमेन, URL या IP पतों के लिए फोर्टिगार्ड वर्गीकरण और खतरा-खुफिया जानकारी देखें। उपलब्धता सेवा के अनुसार अलग-अलग होती है।
 
-## [SpamCop](https://www.spamcop.net/) <sup>[[9]](#references)</sup>
+## <span class="translation-source-anchor" id="spamcop-9"></span>[स्पैमकॉप](https://www.spamcop.net/) <sup>[[9]](#references)</sup>
 
-जाँचें कि कोई IP address reported spam activity के लिए सूचीबद्ध है या नहीं।
+जाँचें कि क्या किसी IP पते को रिपोर्ट की गई स्पैम गतिविधि के लिए सूचीबद्ध किया गया है।
 
 ## [myWOT](https://www.mywot.com/) <sup>[[10]](#references)</sup>
 
-Service के community और अन्य signals के आधार पर किसी domain की reputation प्राप्त करें।
+सेवा के समुदाय और अन्य संकेतों के आधार पर किसी डोमेन की प्रतिष्ठा प्राप्त करें।
 
 ## [IPinfo](https://ipinfo.io/) <sup>[[11]](#references)</sup>
 
-किसी IP address के लिए geolocation, ASN, organization और संबंधित metadata प्राप्त करें। Quotas के लिए मौजूदा plan देखें।
+किसी IP पते के लिए भू-स्थान, ASN, संगठन और संबंधित मेटाडेटा प्राप्त करें। कोटा जानने के लिए मौजूदा प्लान देखें।
 
 ## [SecurityTrails](https://securitytrails.com/app/account) <sup>[[12]](#references)</sup>
 
-यह platform DNS और infrastructure intelligence देता है, जैसे historical resolutions, IPs या name servers से जुड़े domains और संबंधित records। Historical DNS से पहले का origin address पता चल सकता है, लेकिन इससे CDN को भरोसेमंद तरीके से bypass नहीं किया जा सकता और इसकी पुष्टि करना ज़रूरी है।
+यह प्लेटफ़ॉर्म DNS और इन्फ्रास्ट्रक्चर संबंधी जानकारी देता है, जैसे ऐतिहासिक रिज़ॉल्यूशन, IP या नाम सर्वर से जुड़े डोमेन और संबंधित रिकॉर्ड। ऐतिहासिक DNS से पहले का ओरिजिन पता मिल सकता है, लेकिन इससे CDN को विश्वसनीय रूप से बायपास नहीं किया जा सकता और इसकी पुष्टि करना आवश्यक है।
 
 ## [FullContact](https://www.fullcontact.com/) <sup>[[13]](#references)</sup>
 
-उपलब्ध identity और business attributes से email address, domain या company name की जानकारी बढ़ाएँ। Personal data को authorization और privacy requirements के अनुसार संभालें।
+उपलब्ध पहचान और व्यावसायिक विशेषताओं से ईमेल पते, डोमेन या कंपनी के नाम की जानकारी बढ़ाएँ। व्यक्तिगत डेटा को प्राधिकरण और गोपनीयता संबंधी आवश्यकताओं के अनुसार संभालें।
 
-## RiskIQ / Microsoft Defender Threat Intelligence (legacy transition) <sup>[[14]](#references)</sup>
+## <span class="translation-source-anchor" id="riskiq--microsoft-defender-threat-intelligence-legacy-transition-14"></span>RiskIQ / Microsoft Defender Threat Intelligence (पुराने संस्करण से संक्रमण) <sup>[[14]](#references)</sup>
 
-RiskIQ की PassiveTotal capabilities को Microsoft Defender Threat Intelligence में शामिल किया गया। Product access, APIs और उपलब्ध functionality में बदलाव हुए हैं, इसलिए legacy PassiveTotal से जुड़ी धारणाओं के बजाय Microsoft का मौजूदा documentation देखें।
+RiskIQ की PassiveTotal क्षमताएँ Microsoft Defender Threat Intelligence में स्थानांतरित हो गई हैं। उत्पाद की पहुँच, API और उपलब्ध सुविधाएँ बदल गई हैं, इसलिए PassiveTotal के पुराने अनुमानों के बजाय Microsoft के मौजूदा दस्तावेज़ देखें।
 
 ## [Intelligence X](https://intelx.io/) <sup>[[15]](#references)</sup>
 
-Service के access controls के अधीन, domains, IP addresses, email addresses और indexed historical या leaked data खोजें।
+सेवा के पहुँच नियंत्रणों के अधीन, डोमेन, IP पते, ईमेल पते और अनुक्रमित ऐतिहासिक या लीक हुए डेटा खोजें।
 
-## [IBM X-Force Exchange](https://exchange.xforce.ibmcloud.com/) <sup>[[16]](#references)</sup>
+## <span class="translation-source-anchor" id="ibm-x-force-exchange-16"></span>[IBM X-Force एक्सचेंज](https://exchange.xforce.ibmcloud.com/) <sup>[[16]](#references)</sup>
 
-Threat-intelligence और reputation data के लिए IP addresses और अन्य indicators खोजें।
+खतरा-खुफिया और प्रतिष्ठा संबंधी डेटा के लिए IP पते और अन्य संकेतक खोजें।
 
 ## [GreyNoise](https://viz.greynoise.io/) <sup>[[17]](#references)</sup>
 
-Internet scanning और सामान्य service activity के observations के लिए IP addresses या ranges खोजें। मौजूदा trial और community-access की शर्तें देखें।
+इंटरनेट स्कैनिंग और सामान्य सेवा गतिविधि के अवलोकनों के लिए IP पते या रेंज खोजें। मौजूदा परीक्षण और सामुदायिक पहुँच की शर्तें देखें।
 
 ## [Shodan](https://www.shodan.io/) <sup>[[18]](#references)</sup>
 
-किसी IP address, host या search query के लिए internet-scan और service की जानकारी प्राप्त करें। API access account plan पर निर्भर करता है।
+किसी IP पते, होस्ट या खोज क्वेरी के लिए इंटरनेट स्कैन और सेवा संबंधी जानकारी प्राप्त करें। API की पहुँच खाते के प्लान पर निर्भर करती है।
 
 ## [Censys](https://censys.io/) <sup>[[19]](#references)</sup>
 
-Host, certificate, domain और internet-service datasets खोजें; इसका data model और coverage, Shodan से अलग है।
+होस्ट, प्रमाणपत्र, डोमेन और इंटरनेट सेवाओं के डेटासेट खोजें; इसका डेटा मॉडल और कवरेज Shodan से अलग है।
 
-## [GrayHatWarfare bucket search](https://buckets.grayhatwarfare.com/) <sup>[[20]](#references)</sup>
+## <span class="translation-source-anchor" id="grayhatwarfare-bucket-search-20"></span>[GrayHatWarfare बकेट खोज](https://buckets.grayhatwarfare.com/) <sup>[[20]](#references)</sup>
 
-Keyword के आधार पर provider के publicly observed cloud-storage objects और buckets के index में खोजें।
+कीवर्ड के आधार पर सार्वजनिक रूप से देखे गए क्लाउड स्टोरेज ऑब्जेक्ट और बकेट का प्रदाता का इंडेक्स खोजें।
 
 ## [DeHashed](https://www.dehashed.com/data) <sup>[[21]](#references)</sup>
 
-Email addresses, usernames, domains और संबंधित records के लिए indexed breach data खोजें। केवल authorization के साथ इसका उपयोग करें और breach data को अनावश्यक रूप से उजागर करने से बचें।
+ईमेल पते, उपयोगकर्ता नाम, डोमेन और संबंधित रिकॉर्ड के लिए अनुक्रमित डेटा उल्लंघन जानकारी खोजें। इसका उपयोग केवल प्राधिकरण के साथ करें और उल्लंघन संबंधी डेटा को अनावश्यक रूप से उजागर करने से बचें।
 
 ## [psbdmp](https://psbdmp.ws/) <sup>[[22]](#references)</sup>
 
-किसी email address या अन्य शब्द के occurrences के लिए indexed paste content खोजें। इसे integrate करने से पहले पुष्टि करें कि service अब भी उपलब्ध है।
+ईमेल पते या किसी अन्य शब्द के उल्लेख के लिए अनुक्रमित पेस्ट सामग्री खोजें। इसे एकीकृत करने से पहले पुष्टि करें कि सेवा अब भी उपलब्ध है।
 
 ## [EmailRep](https://emailrep.io/key) <sup>[[23]](#references)</sup>
 
-किसी email address के लिए reputation और risk signals प्राप्त करें।
+किसी ईमेल पते की प्रतिष्ठा और जोखिम संकेत प्राप्त करें।
 
-## GhostProject (ऐतिहासिक) <sup>[[24]](#references)</sup>
+## <span class="translation-source-anchor" id="ghostproject-historical-24"></span>GhostProject (ऐतिहासिक) <sup>[[24]](#references)</sup>
 
-ऐतिहासिक रूप से इसने leaked email/password data में searches की सुविधा दी थी। इसे third-party data handling का high-risk मामला मानें और उपयोग से पहले इसकी उपलब्धता, वैधता और authorization की पुष्टि करें।
+ऐतिहासिक रूप से लीक हुए ईमेल/पासवर्ड डेटा की खोज का प्रचार करता था। इस सेवा को उच्च जोखिम वाली तृतीय-पक्ष डेटा हैंडलिंग मानें और उपयोग से पहले इसकी उपलब्धता, वैधता और प्राधिकरण की पुष्टि करें।
 
-## BinaryEdge (बंद) <sup>[[25]](#references)</sup>
+## <span class="translation-source-anchor" id="binaryedge-discontinued-25"></span>BinaryEdge (बंद) <sup>[[25]](#references)</sup>
 
-यह IP addresses और संबंधित assets के लिए internet-scan, exposure और threat-intelligence data देता था। इसकी site अब Coalition transition notice पर redirect होती है और API requests अस्वीकार करती है, इसलिए इसे अनुपलब्ध मानें।
+यह IP पतों और संबंधित एसेट के लिए इंटरनेट-स्कैन, एक्सपोज़र और खतरा-खुफिया डेटा प्रदान करता था। इसकी साइट अब Coalition के संक्रमण-संबंधी नोटिस पर रीडायरेक्ट होती है और API अनुरोध अस्वीकार करती है, इसलिए इसे अनुपलब्ध मानें।
 
-## [Have I Been Pwned](https://haveibeenpwned.com/) <sup>[[26]](#references)</sup>
+## <span class="translation-source-anchor" id="have-i-been-pwned-26"></span>[क्या मेरा डेटा चोरी हुआ है](https://haveibeenpwned.com/) <sup>[[26]](#references)</sup>
 
-जाँचें कि कोई email address या verified domain ज्ञात breaches में शामिल है या नहीं। अलग Pwned Passwords service, prefix के आधार पर password hashes जाँचती है; यह **plaintext passwords** नहीं दिखाती।
+जाँचें कि कोई ईमेल पता या सत्यापित डोमेन ज्ञात डेटा उल्लंघनों में दिखाई देता है या नहीं। अलग Pwned Passwords सेवा प्रीफ़िक्स के आधार पर पासवर्ड हैश जाँचती है; यह प्लेनटेक्स्ट पासवर्ड **नहीं** दिखाती।
 
 ### [IP2Location.io](https://www.ip2location.io/) <sup>[[27]](#references)</sup>
 
-IP geolocation, data-center, ASN, proxy/VPN और संबंधित enrichment fields प्राप्त करें। Quotas मौजूदा plan पर निर्भर करते हैं।
+IP जियोलोकेशन, डेटा-सेंटर, ASN, प्रॉक्सी/VPN और संबंधित संवर्धन फ़ील्ड प्राप्त करें। कोटा मौजूदा प्लान पर निर्भर करता है।
 
 ### [IPQuery.io](https://www.ipquery.io/) <sup>[[28]](#references)</sup>
-चुने हुए data points के साथ IP geolocation और OSINT-oriented enrichment प्राप्त करें। Commercial use के लिए मौजूदा शर्तें देखें।
+चुनिंदा डेटा बिंदुओं के साथ IP जियोलोकेशन और OSINT-उन्मुख संवर्धन। व्यावसायिक उपयोग के लिए मौजूदा शर्तें जाँचें।
 
 ### [NetAPI](https://netapi.com/) <sup>[[32]](#references)</sup>
-किसी domain की जानकारी (registrar, registration और expiry dates, name servers, hosting IP और country) या IP address की जानकारी (उस पर hosted अन्य domains) देखें। यह भी जाँचें कि domain या IP इसकी free compromised lists में है या नहीं: phishing और sinkholed malware domains, और वे addresses जिन्होंने पिछले 48 घंटों में इसके honeypot sensors पर attack किया है। Web lookups और compromised-check API के लिए account की आवश्यकता नहीं है; lookups के API access के लिए paid plan चाहिए।
+किसी डोमेन (रजिस्ट्रार, पंजीकरण और समाप्ति की तारीखें, नेम सर्वर, होस्टिंग IP और देश) या IP पते (उस पर होस्ट किए गए अन्य डोमेन) की जानकारी प्राप्त करें, और जाँचें कि कोई डोमेन या IP इसकी मुफ़्त, समझौता-सूचियों में है या नहीं: फ़िशिंग और सिंकहोल किए गए मैलवेयर डोमेन, और वे पते जिन्होंने पिछले 48 घंटों में इसके हनीपॉट सेंसरों पर हमला किया। वेब लुकअप और समझौता-जाँच API के लिए खाते की आवश्यकता नहीं है; लुकअप तक API पहुँच के लिए सशुल्क प्लान चाहिए।
 
 
-[DNSDumpster](https://dnsdumpster.com/) DNS-reconnaissance के परिणाम देता है।<sup>[[29]](#references)</sup>
+[DNSDumpster](https://dnsdumpster.com/) DNS-रिकॉनिसेंस के परिणाम प्रदान करता है।<sup>[[29]](#references)</sup>
 
-[Netcraft](https://www.netcraft.com/) site, hosting और internet-infrastructure intelligence देता है।<sup>[[30]](#references)</sup>
+[Netcraft](https://www.netcraft.com/) साइट, होस्टिंग और इंटरनेट इंफ़्रास्ट्रक्चर संबंधी खुफिया जानकारी प्रदान करता है।<sup>[[30]](#references)</sup>
 
-[NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/) subdomain-discovery के लिए online interface देता है।<sup>[[31]](#references)</sup>
+[NMMapper](https://www.nmmapper.com/sys/tools/subdomainfinder/) सबडोमेन खोजने के लिए ऑनलाइन इंटरफ़ेस प्रदान करता है।<sup>[[31]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [Project Honey Pot](https://www.projecthoneypot.org/)
+- [1] [प्रोजेक्ट हनी पॉट](https://www.projecthoneypot.org/)
 - [2] [BotScout API](https://botscout.com/api.htm)
 - [3] [Hunter API](https://hunter.io/api-documentation)
-- [4] [AlienVault OTX API](https://otx.alienvault.com/api)
+- [4] [AlienVault OTX एपीआई](https://otx.alienvault.com/api)
 - [5] [Clearbit](https://dashboard.clearbit.com/)
 - [6] [BuiltWith](https://builtwith.com/)
 - [7] [FraudGuard](https://fraudguard.io/)
 - [8] [FortiGuard Labs](https://www.fortiguard.com/)
 - [9] [SpamCop](https://www.spamcop.net/)
-- [10] [Web of Trust](https://www.mywot.com/)
+- [10] [विश्वास का जाल](https://www.mywot.com/)
 - [11] [IPinfo](https://ipinfo.io/)
 - [12] [SecurityTrails](https://securitytrails.com/)
 - [13] [FullContact](https://www.fullcontact.com/)
-- [14] [Microsoft Defender Threat Intelligence](https://learn.microsoft.com/en-us/defender/threat-intelligence/what-is-microsoft-defender-threat-intelligence-defender-ti)
+- [14] [Microsoft Defender खतरा खुफिया जानकारी](https://learn.microsoft.com/en-us/defender/threat-intelligence/what-is-microsoft-defender-threat-intelligence-defender-ti)
 - [15] [Intelligence X](https://intelx.io/)
-- [16] [IBM X-Force Exchange](https://exchange.xforce.ibmcloud.com/)
+- [16] [IBM X-Force एक्सचेंज](https://exchange.xforce.ibmcloud.com/)
 - [17] [GreyNoise](https://www.greynoise.io/)
 - [18] [Shodan](https://www.shodan.io/)
 - [19] [Censys](https://censys.com/)
@@ -150,14 +150,14 @@ IP geolocation, data-center, ASN, proxy/VPN और संबंधित enrichm
 - [21] [DeHashed](https://www.dehashed.com/)
 - [22] [psbdmp](https://psbdmp.ws/)
 - [23] [EmailRep](https://emailrep.io/)
-- [24] [Cornell research — Compromised Credentials की जाँच के लिए Protocols (GhostProject सहित)](https://rist.tech.cornell.edu/papers/c3.pdf)
+- [24] [कॉर्नेल शोध — समझौता किए गए क्रेडेंशियल की जाँच के लिए प्रोटोकॉल (GhostProject सहित)](https://rist.tech.cornell.edu/papers/c3.pdf)
 - [25] [BinaryEdge](https://www.binaryedge.io/)
-- [26] [Have I Been Pwned API](https://haveibeenpwned.com/API/v3)
+- [26] [क्या मेरा डेटा लीक हुआ है API](https://haveibeenpwned.com/API/v3)
 - [27] [IP2Location.io](https://www.ip2location.io/)
 - [28] [IPQuery](https://www.ipquery.io/)
 - [29] [DNSDumpster](https://dnsdumpster.com/)
-- [30] [Netcraft](https://www.netcraft.com/)
-- [31] [NMMapper Subdomain Finder](https://www.nmmapper.com/sys/tools/subdomainfinder/)
-- [32] [NetAPI API documentation](https://netapi.com/help/api/)
+- [30] [नेटक्राफ़्ट](https://www.netcraft.com/)
+- [31] [NMMapper सबडोमेन फ़ाइंडर](https://www.nmmapper.com/sys/tools/subdomainfinder/)
+- [32] [NetAPI API दस्तावेज़](https://netapi.com/help/api/)
 
 {{#include ../../banners/hacktricks-training.md}}
