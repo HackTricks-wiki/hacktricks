@@ -154,6 +154,7 @@
     "src/network-services-pentesting/5985-5986-pentesting-winrm.md": "40b3f4298c2a07c30c3462c109f42cbab546e7ce",
     "src/network-services-pentesting/6000-pentesting-x11.md": "f8c251ad9ed17bc183695b0b1ea1b64923174b70",
     "src/network-services-pentesting/9100-pjl.md": "7220504474f0e7aa18d91f9123278653eaffca01",
+    "src/network-services-pentesting/ipsec-ike-vpn-pentesting.md": "013e932db51cee132b786c8d9a82f107cd912515",
     "src/network-services-pentesting/pentesting-ftp/README.md": "bb2a1fa779519196ff297d2684aff5b5f4e1e74e",
     "src/network-services-pentesting/pentesting-iso-8583-payment-sockets.md": "9cc643ab23d3a5381a3b5ded8be81e2bbf36f4c5",
     "src/network-services-pentesting/pentesting-jdwp-java-debug-wire-protocol.md": "465913d8a927f9d51de93630d9c9b56fe311910f",
