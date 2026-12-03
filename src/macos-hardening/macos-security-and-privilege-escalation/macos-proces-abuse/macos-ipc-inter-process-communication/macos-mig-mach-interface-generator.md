@@ -1,31 +1,31 @@
-# macOS MIG - Mach Interface Generator
+# <span class="translation-source-anchor" id="macos-mig---mach-interface-generator"></span>macOS MIG - Mach 인터페이스 생성기
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## 기본 정보
+## <span class="translation-source-anchor" id="basic-information"></span>기본 정보
 
-MIG는 **Mach IPC** 코드 생성 과정을 **간소화**하기 위해 만들어졌습니다. 기본적으로 주어진 정의에 따라 서버와 클라이언트가 통신하는 데 필요한 코드를 **생성합니다**. 생성된 코드가 보기 좋지 않더라도 개발자는 코드를 가져오기만 하면 되므로, 이전보다 훨씬 간결하게 코드를 작성할 수 있습니다.<sup>[[1]](#references)</sup>
+MIG는 **Mach IPC 코드 생성 과정을 간소화**하기 위해 만들어졌습니다. 기본적으로 주어진 정의를 사용해 서버와 클라이언트가 통신하는 데 필요한 **코드를 생성**합니다. 생성된 코드가 보기 좋지 않더라도 개발자는 그 코드를 가져오기만 하면 되므로, 이전보다 훨씬 간결한 코드를 작성할 수 있습니다.<sup>[[1]](#references)</sup>
 
-정의는 `.defs` 확장자를 사용해 Interface Definition Language (IDL)로 지정합니다.
+정의는 `.defs` 확장자를 사용하는 인터페이스 정의 언어(IDL)로 지정합니다.
 
-이러한 정의에는 5개 섹션이 있습니다.
+이 정의는 5개 섹션으로 구성됩니다:
 
-- **Subsystem 선언**: `subsystem` 키워드는 **이름**과 **ID**를 지정하는 데 사용됩니다. 서버를 커널에서 실행해야 하는 경우 **`KernelServer`**로 표시할 수도 있습니다.<sup>[[4]](#references)</sup>
-- **포함 및 가져오기**: MIG는 C 전처리기를 사용하므로 가져오기를 사용할 수 있습니다. 또한 사용자 또는 서버용 생성 코드에 `uimport`와 `simport`를 사용할 수 있습니다.
-- **유형 선언**: 데이터 유형을 정의할 수 있지만, 보통 `mach_types.defs`와 `std_types.defs`를 가져옵니다. 사용자 지정 유형에는 다음 구문을 사용할 수 있습니다.
-  - \[i`n/out]tran`: 들어오는 메시지 또는 나가는 메시지에 대해 변환해야 하는 함수
-  - `c[user/server]type`: 다른 C 유형으로 매핑
-  - `destructor`: 유형이 해제될 때 이 함수를 호출
-- **작업**: RPC 메서드의 정의입니다. 유형은 5가지입니다.
-  - `routine`: 응답을 기다림
-  - `simpleroutine`: 응답을 기다리지 않음
-  - `procedure`: 응답을 기다림
-  - `simpleprocedure`: 응답을 기다리지 않음
-  - `function`: 응답을 기다림
+- **서브시스템 선언**: subsystem 키워드는 **이름**과 **ID**를 나타내는 데 사용됩니다. 서버가 커널에서 실행되어야 하는 경우 **`KernelServer`** 로 표시할 수도 있습니다.<sup>[[4]](#references)</sup>
+- **포함 및 가져오기**: MIG는 C 전처리기를 사용하므로 가져오기를 사용할 수 있습니다. 또한 사용자 또는 서버용 코드를 생성할 때 `uimport` 및 `simport`를 사용할 수 있습니다.
+- **형식 선언**: 데이터 형식을 정의할 수 있지만, 일반적으로 `mach_types.defs`와 `std_types.defs`를 가져옵니다. 사용자 지정 형식에는 다음과 같은 구문을 사용할 수 있습니다:
+  - \[`n/out]tran`: 들어오는 메시지 또는 나가는 메시지에서 변환해야 하는 함수
+  - `c[user/server]type`: 다른 C 형식으로 매핑합니다.
+  - `destructor`: 형식이 해제될 때 이 함수를 호출합니다.
+- **연산**: RPC 메서드의 정의입니다. 종류는 5가지입니다:
+  - `routine`: 응답을 기다립니다
+  - `simpleroutine`: 응답을 기다리지 않습니다
+  - `procedure`: 응답을 기다립니다
+  - `simpleprocedure`: 응답을 기다리지 않습니다
+  - `function`: 응답을 기다립니다
 
-### 예시
+### <span class="translation-source-anchor" id="example"></span>예시
 
-이 경우 매우 간단한 함수가 포함된 정의 파일을 만듭니다.
+정의 파일을 만듭니다. 여기서는 매우 간단한 함수를 사용합니다:
 
 ```cpp:myipc.defs
 subsystem myipc 500; // Arbitrary name and id
@@ -42,7 +42,7 @@ simpleroutine Subtract(
     n2          :  uint32_t);
 ```
 
-첫 번째 **인수는 바인딩할 포트**이며, MIG가 **reply port를 자동으로 처리**한다는 점에 유의하세요(클라이언트 코드에서 `mig_get_reply_port()`를 호출하는 경우는 제외). 또한 **연산의 ID**는 지정된 subsystem ID부터 순차적으로 지정됩니다(따라서 연산이 deprecated되어 삭제된 경우에도 해당 ID를 계속 사용하려면 `skip`을 사용합니다).
+첫 번째 **인수는 바인딩할 포트**이며, MIG는 **응답 포트를 자동으로 처리**합니다(클라이언트 코드에서 `mig_get_reply_port()`를 호출하지 않는 한). 또한 **연산 ID**는 지정된 서브시스템 ID부터 **순차적으로** 할당됩니다(따라서 연산이 더 이상 사용되지 않게 되면 해당 연산을 삭제하고 `skip`을 사용해 그 ID를 계속 사용할 수 있습니다).
 
 이제 MIG를 사용해 서로 통신하여 Subtract 함수를 호출할 수 있는 서버 및 클라이언트 코드를 생성합니다:
 
@@ -50,13 +50,13 @@ simpleroutine Subtract(
 mig -header myipcUser.h -sheader myipcServer.h myipc.defs
 ```
 
-현재 디렉터리에 여러 새 파일이 생성됩니다.
+현재 디렉터리에 새 파일 몇 개가 생성됩니다.
 
 > [!TIP]
-> 시스템에서 더 복잡한 예제를 찾으려면 다음을 실행하세요: `mdfind mach_port.defs`\
-> 파일과 같은 폴더에서 다음 명령으로 컴파일할 수 있습니다: `mig -DLIBSYSCALL_INTERFACE mach_ports.defs`<sup>[[2]](#references)</sup>
+> 시스템에서 더 복잡한 예제를 다음 명령으로 찾을 수 있습니다: `mdfind mach_port.defs`\
+> 그리고 파일이 있는 폴더에서 다음 명령으로 컴파일할 수 있습니다: `mig -DLIBSYSCALL_INTERFACE mach_ports.defs`<sup>[[2]](#references)</sup>
 
-파일 **`myipcServer.c`**와 **`myipcServer.h`**에서 구조체 **`SERVERPREFmyipc_subsystem`**의 선언과 정의를 확인할 수 있습니다. 이 구조체는 기본적으로 수신한 메시지 ID에 따라 호출할 함수를 정의합니다(시작 번호는 500으로 지정했습니다).
+**`myipcServer.c`** 및 **`myipcServer.h`** 파일에서 구조체 **`SERVERPREFmyipc_subsystem`** 의 선언과 정의를 확인할 수 있습니다. 이 구조체는 기본적으로 수신한 메시지 ID에 따라 호출할 함수를 지정합니다(시작 번호는 500으로 지정했습니다):
 
 {{#tabs}}
 {{#tab name="myipcServer.c"}}
@@ -97,7 +97,7 @@ extern const struct SERVERPREFmyipc_subsystem {
 {{#endtab}}
 {{#endtabs}}
 
-이전 struct를 기반으로 **`myipc_server_routine`** 함수는 **message ID**를 받아 호출할 적절한 함수를 반환합니다:
+앞서 살펴본 구조체를 바탕으로 **`myipc_server_routine`** 함수는 **메시지 ID**를 받아 해당하는 함수를 반환합니다:
 
 ```c
 mig_external mig_routine_t myipc_server_routine
@@ -114,11 +114,11 @@ mig_external mig_routine_t myipc_server_routine
 }
 ```
 
-이 예제에서는 definitions에 함수 하나만 정의했지만, 함수를 더 정의했다면 **`SERVERPREFmyipc_subsystem`** 배열 안에 들어갔을 것이며, 첫 번째 함수에는 ID **500**, 두 번째 함수에는 ID **501**이 할당되었을 것입니다...
+이 예제의 정의에는 함수가 하나만 있지만, 함수를 더 정의했다면 **`SERVERPREFmyipc_subsystem`** 배열에 포함되었을 것이며 첫 번째 함수는 ID **500**, 두 번째 함수는 ID **501**에 할당되는 식으로 이어집니다...
 
-함수가 **reply**를 보내도록 되어 있었다면 `mig_internal kern_return_t __MIG_check__Reply__<name>` 함수도 존재했을 것입니다.
+함수가 **응답**을 보내야 하는 경우에는 `mig_internal kern_return_t __MIG_check__Reply__<name>` 함수도 존재합니다.
 
-실제로 **`myipcServer.h`**의 **`subsystem_to_name_map_myipc`** 구조체(다른 파일에서는 **`subsystem*to_name_map*\***`로 표시됨)에서 이 관계를 확인할 수 있습니다:
+실제로 **`myipcServer.h`** 의 구조체 **`subsystem_to_name_map_myipc`** 에서 이러한 관계를 확인할 수 있습니다(다른 파일에서는 **`subsystem*to_name_map*\***`** ):
 
 ```c
 #ifndef subsystem_to_name_map_myipc
@@ -127,7 +127,7 @@ mig_external mig_routine_t myipc_server_routine
 #endif
 ```
 
-마지막으로, 서버가 작동하도록 하는 또 다른 중요한 함수는 **`myipc_server`**입니다. 이 함수는 수신한 ID와 관련된 **함수를 실제로 호출합니다**:<sup>[[3]](#references)</sup>
+마지막으로, 서버를 작동시키는 데 중요한 또 다른 함수는 **`myipc_server`** 입니다. 이 함수는 수신한 ID에 해당하는 **함수를 실제로 호출**합니다:<sup>[[3]](#references)</sup>
 
 <pre class="language-c"><code class="lang-c">mig_external boolean_t myipc_server
 	(mach_msg_header_t *InHeadP, mach_msg_header_t *OutHeadP)
@@ -161,7 +161,7 @@ mig_external mig_routine_t myipc_server_routine
 }
 </code></pre>
 
-앞서 강조한, ID에 따라 호출할 함수를 가져오는 줄을 확인하세요.
+앞서 강조 표시한 줄에서 ID에 따라 호출할 함수에 접근하는 부분을 확인하세요.
 
 다음은 클라이언트가 서버의 Subtract 함수를 호출할 수 있는 간단한 **서버**와 **클라이언트**를 만드는 코드입니다:
 
@@ -231,37 +231,37 @@ int main() {
 {{#endtab}}
 {{#endtabs}}
 
-### The NDR_record
+### <span class="translation-source-anchor" id="the-ndr_record"></span>NDR_record
 
-NDR_record는 `libsystem_kernel.dylib`에서 export되며, MIG가 **시스템에 종속되지 않도록 데이터를 변환할 수 있게 해주는** struct입니다. MIG는 동일한 머신 내에서만이 아니라 서로 다른 시스템 간에도 사용될 것으로 간주되었기 때문입니다.
+NDR_record는 `libsystem_kernel.dylib`에서 내보내는 구조체로, MIG가 **데이터를 변환해 사용 중인 시스템에 종속되지 않도록** 합니다. MIG는 같은 시스템 내에서만이 아니라 서로 다른 시스템 간에도 사용하도록 설계되었기 때문입니다.
 
-바이너리에서 `_NDR_record`가 dependency로 확인되면(`jtool2 -S <binary> | grep NDR` 또는 `nm`), 해당 바이너리가 MIG client 또는 server라는 뜻이므로 흥미로운 단서가 됩니다.
+따라서 바이너리의 종속 항목에서 `_NDR_record`가 발견되면(`jtool2 -S <binary> | grep NDR` 또는 `nm`으로 확인), 해당 바이너리가 MIG 클라이언트 또는 서버라는 뜻입니다.
 
-또한 **MIG server**의 dispatch table은 `__DATA.__const`에 있습니다(macOS kernel에서는 `__CONST.__constdata`, 다른 \*OS kernel에서는 `__DATA_CONST.__const`에 있음). 이 정보는 **`jtool2`**로 덤프할 수 있습니다.
+또한 **MIG 서버**에는 `__DATA.__const`에 디스패치 테이블이 있습니다(macOS 커널에서는 `__CONST.__constdata`에, 다른 \*OS 커널에서는 `__DATA_CONST.__const`에 있음). 이 테이블은 **`jtool2`** 로 덤프할 수 있습니다.
 
-그리고 **MIG client**는 `__mach_msg`로 server에 메시지를 보낼 때 `__NDR_record`를 사용합니다.
+그리고 **MIG 클라이언트**는 `__NDR_record`를 사용해 `__mach_msg`로 서버에 메시지를 보냅니다.
 
-## Binary Analysis
+## <span class="translation-source-anchor" id="binary-analysis"></span>바이너리 분석
 
 ### jtool
 
-현재 많은 바이너리가 mach port를 노출하는 데 MIG를 사용하므로, **MIG가 사용되었는지 식별하는 방법**과 각 message ID로 MIG가 **어떤 함수를 실행하는지** 알아두면 유용합니다.
+현재 많은 바이너리가 mach 포트를 공개하는 데 MIG를 사용하므로, **MIG가 사용되었는지 식별하는 방법**과 각 메시지 ID에서 **MIG가 실행하는 함수**를 알아두면 유용합니다.
 
-[**jtool2 / disarm**](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#disarm-old-jtool2)은 Mach-O 바이너리의 MIG 정보를 파싱해 message ID를 표시하고 실행할 함수를 식별할 수 있습니다:
+[**jtool2 / disarm**](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#disarm-old-jtool2)은 Mach-O 바이너리에서 MIG 정보를 분석해 메시지 ID를 표시하고 실행할 함수를 식별할 수 있습니다:
 
 ```bash
 jtool2 -d __DATA.__const myipc_server | grep MIG
 ```
 
-또한 MIG 함수는 실제로 호출되는 함수의 래퍼입니다. 따라서 디스어셈블리를 확인하고 `BL`을 검색하면 실제로 호출되는 함수를 찾을 수 있습니다:
+또한 MIG 함수는 실제로 호출되는 함수를 감싸는 래퍼입니다. 따라서 디스어셈블리 결과를 확인하고 `BL`을 검색하면 실제로 호출되는 함수를 찾을 수 있습니다:
 
 ```bash
 jtool2 -d __DATA.__const myipc_server | grep BL
 ```
 
-### 어셈블리
+### <span class="translation-source-anchor" id="assembly"></span>어셈블리
 
-앞서 **수신한 메시지 ID에 따라 올바른 함수를 호출하는** 함수가 `myipc_server`라고 언급했습니다. 하지만 보통 바이너리의 심볼(함수 이름)은 없으므로, 디컴파일된 모습이 어떤지 **확인해 보는 것이 좋습니다**. 이 함수의 코드는 노출된 함수와 무관하므로 항상 매우 비슷한 형태입니다.
+앞서 수신한 메시지 ID에 따라 **올바른 함수를 호출하는** 역할을 하는 함수가 `myipc_server`라고 언급했습니다. 하지만 일반적으로 바이너리의 심볼(함수 이름)은 알 수 없으므로, **디컴파일하면 어떻게 보이는지 확인하는** 것이 좋습니다. 이 함수의 코드는 공개된 함수에 종속되지 않아 항상 매우 비슷한 형태이기 때문입니다:
 
 {{#tabs}}
 {{#tab name="myipc_server decompiled 1"}}
@@ -309,7 +309,7 @@ jtool2 -d __DATA.__const myipc_server | grep BL
 {{#endtab}}
 
 {{#tab name="myipc_server decompiled 2"}}
-다음은 다른 무료 버전의 Hopper로 디컴파일한 동일한 함수입니다.
+Hopper 무료 버전이 다른 경우에 디컴파일한 동일한 함수입니다:
 
 <pre class="language-c"><code class="lang-c">int _myipc_server(int arg0, int arg1) {
     r31 = r31 - 0x40;
@@ -385,7 +385,7 @@ jtool2 -d __DATA.__const myipc_server | grep BL
 {{#endtab}}
 {{#endtabs}}
 
-실제로 **`0x100004000`** 함수로 이동하면 **`routine_descriptor`** 구조체 배열을 찾을 수 있습니다. 구조체의 첫 번째 요소는 **함수**가 구현된 **주소**이고, **구조체의 크기는 0x28바이트**입니다. 따라서 0바이트부터 시작해 0x28바이트 간격으로 8바이트를 읽으면 호출될 **함수의 주소**를 얻을 수 있습니다.
+실제로 함수 **`0x100004000`** 으로 이동하면 **`routine_descriptor`** 구조체 배열을 찾을 수 있습니다. 구조체의 첫 번째 요소는 **함수**가 구현된 **주소**이며, **구조체의 크기는 0x28바이트**입니다. 따라서 바이트 0부터 0x28바이트 간격으로 8바이트를 읽으면 호출될 **함수의 주소**를 얻을 수 있습니다:
 
 <figure><img src="../../../../images/image (35).png" alt=""><figcaption></figcaption></figure>
 
@@ -393,18 +393,18 @@ jtool2 -d __DATA.__const myipc_server | grep BL
 
 이 데이터는 [**이 Hopper 스크립트를 사용해**](https://github.com/knightsc/hopper/blob/master/scripts/MIG%20Detect.py) 추출할 수 있습니다.
 
-stateful MIG 메시지 시퀀스를 생성하고 fuzzing하는 워크플로는 [Stateful Mach IPC fuzzing](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#stateful-mach-ipc-fuzzing)을 참고하세요.
+상태를 유지하는 MIG 메시지 시퀀스를 시드하고 퍼징하는 워크플로는 [상태 기반 Mach IPC 퍼징](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#stateful-mach-ipc-fuzzing)을 참조하세요.
 
-### 디버깅
+### <span class="translation-source-anchor" id="debug"></span>디버그
 
-MIG가 생성한 코드는 진입과 종료 시 작업에 관한 로그를 생성하기 위해 `kernel_debug`도 호출합니다. **`trace`** 또는 **`kdv`**를 사용해 이를 확인할 수 있습니다: `kdv all | grep MIG`
+MIG가 생성한 코드도 `kernel_debug`를 호출해 작업의 진입 및 종료 로그를 생성합니다. **`trace`** 또는 **`kdv`** 를 사용해 로그를 확인할 수 있습니다: `kdv all | grep MIG`
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
 - [1] [bootstrap_cmds — `migcom.tproj` (MIG 컴파일러 자체)](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
-- [2] [XNU — `osfmk/mach/mach_port.defs` (MIG 서브시스템 정의 예시)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)
+- [2] [XNU — `osfmk/mach/mach_port.defs` (MIG 하위 시스템 정의 예시)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)
 - [3] [XNU — `osfmk/mach/message.h` (Mach 메시지 헤더 레이아웃)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/message.h)
-- [4] [XNU — `osfmk/mach/task.defs` (task 서브시스템 MIG 정의)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task.defs)
+- [4] [XNU — `osfmk/mach/task.defs` (task 하위 시스템 MIG 정의)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task.defs)
 {{#include ../../../../banners/hacktricks-training.md}}

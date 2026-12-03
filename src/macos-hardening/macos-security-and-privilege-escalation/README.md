@@ -1,19 +1,19 @@
-# macOS Security & Privilege Escalation
+# <span class="translation-source-anchor" id="macos-security--privilege-escalation"></span>macOS 보안 및 권한 상승
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Basic MacOS
+## <span class="translation-source-anchor" id="basic-macos"></span>macOS 기초
 
-macOS에 익숙하지 않다면 다음 macOS 기본 사항부터 학습해야 합니다.
+macOS에 익숙하지 않다면 아래에 나열된 기초 내용과 사고 대응, 악성 코드 분석 및 명령어 참고 자료부터 살펴보세요.<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup><sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 
-- 주요 macOS **files & permissions:**
+- macOS의 특수 **파일 및 권한:**
 
 
 {{#ref}}
 macos-files-folders-and-binaries/
 {{#endref}}
 
-- 일반적인 macOS **users**
+- 일반적인 macOS **사용자**
 
 
 {{#ref}}
@@ -27,105 +27,105 @@ macos-users.md
 macos-applefs.md
 {{#endref}}
 
-- k**ernel**의 **architecture**
+- **커널**의 **아키텍처**
 
 
 {{#ref}}
 mac-os-architecture/
 {{#endref}}
 
-- 일반적인 macOS **n**etwork services & protocols**
+- 일반적인 macOS **네트워크 서비스 및 프로토콜**
 
 
 {{#ref}}
 macos-protocols.md
 {{#endref}}
 
-- **Opensource** macOS: [https://opensource.apple.com/](https://opensource.apple.com/)
-- `tar.gz`를 다운로드하려면 [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/)와 같은 URL을 [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)로 변경합니다.
+- **오픈 소스** macOS: [https://opensource.apple.com/](https://opensource.apple.com/)
+  - `tar.gz`를 다운로드하려면 [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/)와 같은 URL을 [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)로 변경하세요.
 
-### MacOS MDM
+### macOS MDM
 
-기업의 **macOS** 시스템은 높은 확률로 **MDM으로 관리**됩니다. 따라서 attacker의 관점에서는 **이것이 어떻게 작동하는지** 알아두는 것이 중요합니다:
+기업 환경에서는 macOS 시스템을 모바일 기기 관리(MDM)로 관리하는 경우가 많습니다. 따라서 공격자 관점에서 MDM의 작동 방식을 이해하는 것이 유용합니다.
 
 
 {{#ref}}
 ../macos-red-teaming/macos-mdm/
 {{#endref}}
 
-### MacOS - Inspecting, Debugging and Fuzzing
+### <span class="translation-source-anchor" id="macos---inspecting-debugging-and-fuzzing"></span>macOS - 검사, 디버깅 및 퍼징
 
 
 {{#ref}}
 macos-apps-inspecting-debugging-and-fuzzing/
 {{#endref}}
 
-## MacOS Security Protections
+## <span class="translation-source-anchor" id="macos-security-protections"></span>macOS 보안 보호 기능
 
 
 {{#ref}}
 macos-security-protections/
 {{#endref}}
 
-## Attack Surface
+## <span class="translation-source-anchor" id="attack-surface"></span>공격 표면
 
-### File Permissions
+### <span class="translation-source-anchor" id="file-permissions"></span>파일 권한
 
-**root로 실행되는 process가** 사용자가 제어할 수 있는 파일을 **작성하면**, 해당 사용자는 이를 악용하여 **privileges를 escalate**할 수 있습니다.\
-다음과 같은 상황에서 발생할 수 있습니다:
+사용자가 제어할 수 있는 파일을 **root 권한으로 실행되는 프로세스가 기록하면** , 사용자는 이를 악용해 **권한을 상승시킬** 수 있습니다.\
+이는 다음과 같은 상황에서 발생할 수 있습니다:
 
-- 사용된 파일이 이미 사용자에 의해 생성된 경우(사용자가 소유)
-- group 때문에 사용자가 사용된 파일에 write할 수 있는 경우
-- 사용된 파일이 사용자가 소유한 directory 내부에 있는 경우(사용자가 파일을 생성할 수 있음)
-- 사용된 파일이 root가 소유한 directory 내부에 있지만 group 때문에 사용자가 해당 directory에 write access를 가진 경우(사용자가 파일을 생성할 수 있음)
+- 사용자가 이미 파일을 만들었음(파일 소유자가 사용자임)
+- 그룹 권한으로 사용자가 파일을 쓸 수 있음
+- 사용자 소유 디렉터리 안에 파일이 있음(사용자가 파일을 만들 수 있음)
+- root 소유 디렉터리 안에 파일이 있지만 그룹 권한으로 사용자가 디렉터리에 쓸 수 있음(사용자가 파일을 만들 수 있음)
 
-**파일을 생성**할 수 있고 해당 파일이 **root에 의해 사용**될 예정이라면, 사용자는 그 content를 **악용**하거나, 파일을 다른 위치를 가리키도록 **symlinks/hardlinks**를 생성할 수도 있습니다.
+root가 **사용할** **파일을 만들** 수 있으면, 사용자는 그 파일의 **내용을 이용해 이득을 취하거나** 파일이 다른 위치를 가리키도록 **심볼릭 링크/하드 링크**를 만들 수도 있습니다.
 
-이러한 유형의 vulnerabilities를 찾을 때는 **취약한 `.pkg` installers**도 잊지 말고 **check**해야 합니다:
+이러한 유형의 취약점에서는 취약한 `.pkg` 설치 프로그램을 **확인하는 것도 잊지 마세요**:
 
 
 {{#ref}}
 macos-files-folders-and-binaries/macos-installers-abuse.md
 {{#endref}}
 
-### File Extension & URL scheme app handlers
+### <span class="translation-source-anchor" id="file-extension--url-scheme-app-handlers"></span>파일 확장자 및 URL 스킴 앱 핸들러
 
-파일 확장자로 등록된 이상한 apps를 악용할 수 있으며, 서로 다른 applications가 특정 protocols를 열도록 등록될 수 있습니다.
+파일 확장자 또는 URL 스킴에 등록된 예상치 못한 애플리케이션은 유용한 공격 표면이나 핸들러 하이재킹 기회를 노출할 수 있습니다.
 
 
 {{#ref}}
 macos-file-extension-apps.md
 {{#endref}}
 
-## macOS TCC / SIP Privilege Escalation
+## <span class="translation-source-anchor" id="macos-tcc--sip-privilege-escalation"></span>macOS TCC / SIP 권한 상승
 
-macOS에서는 **applications와 binaries가 folders 또는 settings에 접근할 permissions를 가질 수 있으며**, 이로 인해 다른 것보다 더 높은 privileges를 가질 수 있습니다.
+macOS에서는 **애플리케이션과 바이너리에 폴더나 설정에 접근할 수 있는 권한**이 부여되어 다른 애플리케이션보다 더 높은 권한을 가질 수 있습니다.
 
-따라서 macOS machine을 성공적으로 compromise하려는 attacker는 **TCC privileges를 escalate**해야 하며(필요에 따라 **SIP를 bypass**해야 할 수도 있음), 자신에게 필요한 작업을 수행해야 합니다.
+따라서 macOS 시스템을 성공적으로 침해하려는 공격자는 **TCC 권한을 상승**시켜야 합니다(필요에 따라 **SIP를 우회**할 수도 있습니다).
 
-이러한 privileges는 일반적으로 application이 서명될 때 함께 제공되는 **entitlements** 형태로 부여되거나, application이 일부 access를 요청한 후 **사용자가 승인하면** **TCC databases**에서 확인할 수 있습니다. process가 이러한 privileges를 획득하는 또 다른 방법은 해당 **privileges**를 가진 process의 **child**가 되는 것입니다. 이러한 privileges는 일반적으로 **inherited**됩니다.<sup>[[5]](#references)</sup>
+이러한 권한은 일반적으로 코드 서명 **엔타이틀먼트**를 통해 부여되거나, 사용자가 승인하고 **TCC 데이터베이스**에 기록된 접근 권한을 통해 부여됩니다. 보호 및 실행 체인에 따라 일부 권한은 상위 프로세스에서 상속될 수도 있습니다.<sup>[[5]](#references)</sup>
 
-다음 links에서 [**TCC에서 privileges를 escalate**](macos-security-protections/macos-tcc/index.html#tcc-privesc-and-bypasses)하는 여러 방법, [**TCC를 bypass**](macos-security-protections/macos-tcc/macos-tcc-bypasses/index.html)하는 방법, 그리고 과거에 [**SIP가 bypass된 방법**](macos-security-protections/macos-sip.md#sip-bypasses)을 확인할 수 있습니다.
+다음 링크에서 [**TCC 권한을 상승**](macos-security-protections/macos-tcc/index.html#tcc-privesc-and-bypasses)시키고, [**TCC를 우회**](macos-security-protections/macos-tcc/macos-tcc-bypasses/index.html)하는 방법을 살펴보고, 과거에 [**SIP가 우회된 방식**](macos-security-protections/macos-sip.md#sip-bypasses)도 알아보세요.
 
-## macOS Traditional Privilege Escalation
+## <span class="translation-source-anchor" id="macos-traditional-privilege-escalation"></span>macOS의 전통적인 권한 상승
 
-물론 red teams의 관점에서는 root로 escalate하는 것에도 관심이 있어야 합니다. 다음 post에서 몇 가지 힌트를 확인하세요:
+레드팀 관점에서 루트 권한으로 상승하는 것도 중요한 목표입니다. 다음 페이지에서 일반적인 접근 방식을 다룹니다:
 
 
 {{#ref}}
 macos-privilege-escalation.md
 {{#endref}}
 
-## macOS Compliance
+## <span class="translation-source-anchor" id="macos-compliance"></span>macOS 규정 준수
 
 - [https://github.com/usnistgov/macos_security](https://github.com/usnistgov/macos_security)
 
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
-- [1] [OS X Incident Response: Scripting and Analysis](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
-- [2] [The Art of Mac Malware, Vol. 1 — Analysis (Patrick Wardle)](https://taomm.org/vol1/analysis.html)
-- [3] [NicolasGrimonpont/Cheatsheet — macOS/Linux/Windows commands & security tools cheatsheet](https://github.com/NicolasGrimonpont/Cheatsheet)
-- [4] [SentinelOne — macOS Security Resource](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
-- [5] [2022 - macOS local security: escaping the sandbox and bypassing TCC (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
+- [1] [OS X 인시던트 대응: 스크립팅 및 분석](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
+- [2] [Mac 악성코드 분석의 기술, 1권 - 분석](https://taomm.org/)
+- [3] [NicolasGrimonpont/Cheatsheet - macOS/Linux/Windows 명령 및 보안 도구](https://github.com/NicolasGrimonpont/Cheatsheet)
+- [4] [SentinelOne - macOS 보안 리소스](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
+- [5] [2022 - macOS 로컬 보안: 샌드박스 탈출 및 TCC 우회(YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
 
 {{#include ../../banners/hacktricks-training.md}}
