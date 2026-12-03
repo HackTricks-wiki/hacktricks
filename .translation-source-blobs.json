@@ -281,6 +281,7 @@
     "src/windows-hardening/lateral-movement/wmiexec.md": "c9a24a75fce6c64063f89cc6f49db8d90256aa93",
     "src/windows-hardening/ntlm/README.md": "9478df550abfb5262d0e7fe609667a36001b6e1b",
     "src/windows-hardening/stealing-credentials/credentials-protections.md": "921e63a5754c5583c444b6ff90d428722c89e1c1",
+    "src/windows-hardening/windows-local-privilege-escalation/README.md": "cfb51a83fb2fd6bda79815f10bf66b66b093f428",
     "src/windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md": "04a65a320388f0d5221a79a25fe79409dab44750",
     "src/windows-hardening/windows-local-privilege-escalation/acls-dacls-sacls-aces.md": "8010775805c16f6a500fcc80566232d7676168e4",
     "src/windows-hardening/windows-local-privilege-escalation/create-msi-with-wix.md": "f3eea43e46534944ac460a566339fb99d5cd0307",
