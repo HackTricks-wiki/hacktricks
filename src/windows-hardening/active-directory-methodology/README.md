@@ -71,7 +71,7 @@ Bir AD ortamına erişiminiz var ancak herhangi bir kimlik bilginiz/oturumunuz y
 - **Ağı zehirleyin**
   - Responder ile hizmetleri taklit ederek [**kimlik bilgileri toplayın**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)
   - [**aktarma saldırısından yararlanarak**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack) ana makineye erişin
-  - [**evil-S**](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856) ile sahte UPnP hizmetlerini **ortaya çıkararak** kimlik bilgileri toplayın
+  - [**evil-S**](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856) ile sahte UPnP hizmetlerini **ortaya çıkararak** kimlik bilgileri toplayın
 - [**Açık Kaynak İstihbaratı (OSINT)**](https://book.hacktricks.wiki/en/generic-methodologies-and-resources/external-recon-methodology/index.html):
   - Etki alanı ortamlarındaki dahili belgelerden, sosyal medyadan ve hizmetlerden (özellikle web hizmetlerinden) ve ayrıca herkese açık kaynaklardan kullanıcı adlarını/adları çıkarın.
   - Şirket çalışanlarının tam adlarını bulursanız farklı AD **kullanıcı adı biçimlerini (**[**burayı okuyun**](https://activedirectorypro.com/active-directory-user-naming-convention/)) deneyebilirsiniz. En yaygın biçimler şunlardır: _AdSoyad_, _Ad.Soyad_, _AdSoy_ (her birinden 3 harf), _Ad.Soy_, _ASoyad_, _A.Soyad_, _SoyadAd_, _Soyad.Ad_, _SoyadA_, _Soyad.A_, 3 _rastgele harf ve 3 rastgele rakam_ (abc123).
@@ -450,7 +450,7 @@ printnightmare.md
 
 ### <span class="translation-source-anchor" id="hash-extraction"></span>Hash çıkarma
 
-Umarız **yerel bir yöneticiyi ele geçirmeyi** başarmışsınızdır; [AsRepRoast](asreproast.md), [Parola püskürtme](password-spraying.md), [Kerberoast](kerberoast.md), [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md) ve aktarma, [EvilSSDP](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md), [yerel ayrıcalıkları yükseltme](../windows-local-privilege-escalation/index.html).\
+Umarız **bazı yerel yönetici** hesaplarını [AsRepRoast](asreproast.md), [Parola püskürtme](password-spraying.md), [Kerberoast](kerberoast.md) kullanarak ele geçirmişsinizdir, aktarma saldırıları da dahil olmak üzere [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), [EvilSSDP](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md), [yerel olarak ayrıcalıkları yükseltme](../windows-local-privilege-escalation/index.html).\
 Şimdi bellekteki ve yerel olarak depolanan tüm hash’leri dökmenin zamanı.\
 [**Hash’leri elde etmenin farklı yolları hakkında bu sayfayı okuyun.**](https://github.com/carlospolop/hacktricks/blob/master/windows-hardening/active-directory-methodology/broken-reference/README.md)
 
