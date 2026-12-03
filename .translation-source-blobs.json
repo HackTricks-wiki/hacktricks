@@ -124,6 +124,7 @@
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-launch-environment-constraints.md": "8a553ba4a5556c06388b8ef1d8f80de33d3fc167",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-sandbox/macos-default-sandbox-debug.md": "a71638d14950ea36eed55bec05a1fd417b05286c",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-sealed-system-volume-and-datavault.md": "8634890d2c2c8e229a153938b111f181bbfe588e",
+    "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-tcc/macos-tcc-bypasses/README.md": "67d540e8cec197df0d63261691220ed558f88991",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-tcc/macos-tcc-credential-and-data-theft.md": "a58644d23ad11d1a1dbc3624197665f476fbecbe",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-tcc/macos-tcc-payloads.md": "18935acea3c84a1c17f9aa0723e1f20be7c81f03",
     "src/mobile-pentesting/android-app-pentesting/android-selinux-policy-analysis.md": "bd6fffb7cb71785f3fefa8e3abc2c233a2c6598b",
