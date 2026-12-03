@@ -38,6 +38,7 @@
     "src/binary-exploitation/libc-heap/heap-memory-functions/unlink.md": "ba0b8b579a670faebdcb4dbfb49e7464b0b364bc",
     "src/binary-exploitation/libc-heap/house-of-lore.md": "a4b0abc23dcb59b165fd3a15ce8b7f373c3f3911",
     "src/binary-exploitation/libc-heap/house-of-roman.md": "83bc9452d6c15863e3b87660e28c077ca74cfc3d",
+    "src/binary-exploitation/libc-heap/off-by-one-overflow.md": "8608abe12c4510bfbde68ab53e3f3d22ccb4682e",
     "src/binary-exploitation/linux-kernel-exploitation/android-binder-transaction-cleanup-uaf.md": "c4bcd5ee7aaeb66a7228380cae1c39530b531a89",
     "src/binary-exploitation/linux-kernel-exploitation/arm64-static-linear-map-kaslr-bypass.md": "8e4f1e38c3f030103b08c0dad3ad477a0365afb2",
     "src/binary-exploitation/linux-kernel-exploitation/futex-pi-uaf-pipe-buffer-workqueue-usermodehelper.md": "08e18a354c9a42eb3de0643386d4c548e58041d4",
