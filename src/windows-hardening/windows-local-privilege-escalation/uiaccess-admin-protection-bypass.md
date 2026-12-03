@@ -1,67 +1,69 @@
-# Zaobilaženja Admin Protection mehanizma putem UIAccess
+# <span class="translation-source-anchor" id="admin-protection-bypasses-via-uiaccess"></span>Обилажење заштите администратора путем UIAccess-а
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Pregled
-- Windows AppInfo izlaže internu putanju `RAiLaunchAdminProcess`, koja se koristi za pokretanje UIAccess aplikacija namenjenih pristupačnosti. UIAccess dozvoljava odabranu interakciju preko granica User Interface Privilege Isolation (UIPI); nije opšte zaobilaženje svake bezbednosne granice procesa.<sup>[[1]](#references)[[3]](#references)</sup>
-- Direktno omogućavanje UIAccess zahteva `NtSetInformationToken(TokenUIAccess)` sa **SeTcbPrivilege**, pa se pozivaoci sa niskim privilegijama oslanjaju na servis. Servis obavlja tri provere ciljne binarne datoteke pre postavljanja UIAccess:
-- Ugrađeni manifest sadrži `uiAccess="true"`.
-- Potpisan je bilo kojim sertifikatom kome veruje root store Local Machine (bez zahteva za EKU/Microsoft).
-- Nalazi se u putanji na sistemskom disku kojoj mogu pristupati samo administratori (npr. `C:\Windows`, `C:\Windows\System32`, `C:\Program Files`), uz izuzetak određenih podputanja sa dozvolom upisa.
-- `RAiLaunchAdminProcess` ne prikazuje consent prompt za UIAccess pokretanja (u suprotnom alati za pristupačnost ne bi mogli da upravljaju promptom).<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="overview"></span>Pregled
+- Windows AppInfo излаже интерну путању `RAiLaunchAdminProcess` која се користи за покретање апликација са UIAccess-ом ради приступачности. UIAccess омогућава одабраним процесима интеракцију преко граница изолације корисничког интерфејса (UIPI); то није опште заобилажење свих безбедносних граница процеса.<sup>[[1]](#references)[[3]](#references)</sup>
+- Непосредно омогућавање UIAccess-а захтева `NtSetInformationToken(TokenUIAccess)` уз **SeTcbPrivilege**, па се позиваоци са ниским привилегијама ослањају на сервис. Сервис проверава циљну бинарну датотеку на три начина пре постављања UIAccess-а:
+  - Уграђени манифест садржи `uiAccess="true"`.
+  - Потписана било којим сертификатом коме се верује у основном складишту сертификата локалног рачунара (без захтева за EKU или Microsoft).
+  - Смештена на путањи на системском диску којој могу да приступе само администратори (нпр. `C:\Windows`, `C:\Windows\System32`, `C:\Program Files`, уз изузетак одређених потпутања у које може да се уписује).
+- `RAiLaunchAdminProcess` не приказује упит за потврду при покретању UIAccess-а (иначе алатке за приступачност не би могле да управљају упитом).<sup>[[1]](#references)</sup>
 
-## Oblikovanje tokena i nivoi integriteta
-- Ako provere uspeju, AppInfo **kopira token pozivaoca**, omogućava UIAccess i povećava Integrity Level (IL):
-- Ograničeni admin korisnik (korisnik je u grupi Administrators, ali radi sa filtriranim tokenom) ➜ **High IL**.
-- Korisnik koji nije administrator ➜ IL se povećava za **+16 nivoa**, do granice **High** (System IL se nikada ne dodeljuje).
-- Ako token pozivaoca već ima UIAccess, IL ostaje nepromenjen.
-- Trik sa „ratchet“-om: UIAccess proces može da onemogući UIAccess na sebi, da se ponovo pokrene putem `RAiLaunchAdminProcess` i dobije još jedno povećanje IL-a za +16. Za prelazak Medium➜High potrebno je 255 ponovnih pokretanja (bučno, ali funkcioniše).<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="token-shaping-and-integrity-levels"></span>Обликовање токена и нивои интегритета
+- Ако провере успеју, AppInfo **копира токен позиваоца**, омогућава UIAccess и подиже ниво интегритета (IL):
+  - Корисник са ограниченим администраторским правима (корисник је члан групе Administrators, али ради са филтрираним правима) ➜ **висок IL**.
+  - Корисник који није администратор ➜ IL се повећава за **+16 нивоа** , највише до **високог** (System IL се никада не додељује).
+  - Ако токен позиваоца већ има UIAccess, IL остаје непромењен.
+- Трик са „чегртаљком“: процес са UIAccess-ом може да онемогући UIAccess за себе, поново се покрене преко `RAiLaunchAdminProcess` и добије још једно повећање IL-а за +16. Прелазак са средњег на висок ниво захтева 255 поновних покретања (приметно је, али функционише).<sup>[[1]](#references)</sup>
 
-## Zašto UIAccess omogućava zaobilaženje Admin Protection mehanizma
-- UIAccess omogućava procesu sa nižim IL-om da šalje poruke prozorima sa višim IL-om (zaobilazeći UIPI filtere). Pri **istom IL-u**, klasični UI mehanizmi kao što je `SetWindowsHookEx` **dozvoljavaju ubacivanje koda/učitavanje DLL-a** u svaki proces koji poseduje prozor (uključujući **message-only windows** koje koristi COM).
-- Admin Protection pokreće UIAccess proces pod identitetom **ograničenog korisnika**, ali sa **High IL**, bez obaveštenja. Kada se proizvoljni kod izvrši unutar tog High-IL UIAccess procesa, napadač može da izvrši ubacivanje u druge High-IL procese na desktopu (čak i kada pripadaju drugim korisnicima), čime se narušava predviđeno razdvajanje.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="why-uiaccess-enables-an-admin-protection-escape"></span>Зашто UIAccess омогућава заобилажење заштите администратора
+- UIAccess омогућава процесу са нижим IL-ом да шаље поруке прозорима са вишим IL-ом (заобилазећи UIPI филтере). При **једнаком IL-у**, класични механизми корисничког интерфејса, као што је `SetWindowsHookEx`, **омогућавају убацивање кода и учитавање DLL-ова** у било који процес који поседује прозор (укључујући **прозоре само за поруке** које користи COM). 
+- Заштита администратора нечујно покреће процес са UIAccess-ом под **идентитетом корисника са ограниченим правима** , али са **високим IL-ом**. Када се произвољан код покрене унутар тог процеса са UIAccess-ом и високим IL-ом, нападач може да убаци код у друге процесе са високим IL-ом на радној површини (чак и оне који припадају другим корисницима), чиме нарушава предвиђено раздвајање.<sup>[[1]](#references)</sup>
 
-## Primitiv za dobijanje handle-a procesa na osnovu HWND-a (`GetProcessHandleFromHwnd` / `NtUserGetWindowProcessHandle`)
-- Na Windows 10 1803+ API je premešten u Win32k (`NtUserGetWindowProcessHandle`) i može da otvori handle procesa koristeći `DesiredAccess` koji prosleđuje pozivalac. Kernel putanja koristi `ObOpenObjectByPointer(..., KernelMode, ...)`, čime se zaobilaze uobičajene provere pristupa u user-mode-u.<sup>[[2]](#references)</sup>
-- Praktični preduslovi: ciljni prozor mora biti na istom desktopu, a UIPI provere moraju proći. Istorijski, pozivalac sa UIAccess-om mogao je da zaobiđe UIPI grešku i ipak dobije handle u kernel-mode-u (ispravljeno kroz CVE-2023-41772).
-- Istorijski uticaj: handle prozora postao je **sposobnost** za pristup procesu, kao što su `PROCESS_DUP_HANDLE`, `PROCESS_VM_READ`, `PROCESS_VM_WRITE` ili `PROCESS_VM_OPERATION`, koji pozivalac inače ne bi mogao da dobije. Pre dokumentovanih ispravki, ovo je moglo da pređe granice sandbox-a i zaštićenih procesa kada je cilj izlagao prozor, uključujući message-only window.<sup>[[2]](#references)</sup>
-- Praktičan tok zloupotrebe: nabrojati ili pronaći HWND-ove (npr. `EnumWindows`/`FindWindowEx`), utvrditi PID vlasnika (`GetWindowThreadProcessId`), pozvati `GetProcessHandleFromHwnd`, a zatim koristiti vraćeni handle za čitanje/upis u memoriju ili primitive za preuzimanje kontrole nad kodom.
-- Ponašanje nakon ispravke: UIAccess više ne omogućava otvaranje u kernel-mode-u kada UIPI provera ne uspe, a dozvoljena prava pristupa ograničena su na legacy hook skup; Windows 11 24H2 dodaje provere zaštite procesa i bezbednije putanje kontrolisane feature flag-ovima. Globalno onemogućavanje UIPI-ja (`EnforceUIPI=0`) slabi ove zaštite.<sup>[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="hwnd-to-process-handle-primitive-getprocesshandlefromhwnd--ntusergetwindowprocesshandle"></span>Примитив за добијање ручке процеса из HWND-а (`GetProcessHandleFromHwnd` / `NtUserGetWindowProcessHandle`)
+- У Windows-у 10 верзије 1803 и новијим, API је премештен у Win32k (`NtUserGetWindowProcessHandle`) и може да отвори ручку процеса користећи `DesiredAccess` који је навео позивалац. Путања у језгру користи `ObOpenObjectByPointer(..., KernelMode, ...)`, чиме се заобилазе уобичајене провере приступа у корисничком режиму.<sup>[[2]](#references)</sup>
+- Практични предуслови: циљни прозор мора да буде на истој радној површини, а UIPI провере морају да прођу. Раније је позивалац са UIAccess-ом могао да заобиђе неуспех UIPI провере и ипак добије ручку у режиму језгра (исправљено у оквиру CVE-2023-41772).
+- Историјски утицај: ручка прозора постала је **могућност приступа** ресурсима процеса, као што су `PROCESS_DUP_HANDLE`, `PROCESS_VM_READ`, `PROCESS_VM_WRITE` или `PROCESS_VM_OPERATION`, које позивалац иначе не би могао да добије. Пре објављених исправки, ово је могло да премости границе између окружења са ограниченим приступом и заштићених процеса када је циљни процес излагао прозор, укључујући прозор само за поруке.<sup>[[2]](#references)</sup>
+- Практичан ток злоупотребе: набројати или пронаћи HWND-ове (нпр. `EnumWindows`/`FindWindowEx`), утврдити PID власничког процеса (`GetWindowThreadProcessId`), позвати `GetProcessHandleFromHwnd`, а затим користити добијени хендл за примитиве за читање/писање меморије или отмицу кода.
+- Понашање након исправке: UIAccess више не омогућава отварање у режиму језгра при неуспеху UIPI-ја, а дозвољена права приступа ограничена су на скуп застарелих hook-ова; Windows 11 24H2 додаје провере заштите процеса и безбедније путање које се укључују заставицом функције. Онемогућавање UIPI-ја на нивоу система (`EnforceUIPI=0`) слаби ове заштите.<sup>[[2]](#references)</sup>
 
-## Slabosti validacije bezbednih direktorijuma (AppInfo `AiCheckSecureApplicationDirectory`)
-AppInfo razrešava prosleđenu putanju pomoću `GetFinalPathNameByHandle`, a zatim primenjuje **provere stringova za dozvolu/zabranu** u odnosu na hardkodirane root putanje/isključenja. Više klasa bypass-a potiče od te pojednostavljene validacije:
-- **Imenovani stream-ovi direktorijuma**: Isključeni direktorijumi sa dozvolom upisa (npr. `C:\Windows\tracing`) mogu se zaobići imenovanim stream-om na samom direktorijumu, npr. `C:\Windows\tracing:file.exe`. Provere stringova vide `C:\Windows\` i propuštaju isključenu podputanju.
-- **Datoteka/direktorijum sa dozvolom upisa unutar dozvoljenog root-a**: `CreateProcessAsUser` **ne zahteva ekstenziju `.exe`**. Prepisivanje bilo koje datoteke sa dozvolom upisa unutar dozvoljenog root-a izvršnim payload-om funkcioniše, ili kopiranje potpisanog EXE-a sa `uiAccess="true"` u bilo koji poddirektorijum sa dozvolom upisa (npr. preostale datoteke nakon ažuriranja, kao što je `Tasks_Migrated`, kada postoje) omogućava prolazak provere bezbedne putanje.
-- **MSIX u `C:\Program Files\WindowsApps` (ispravljeno)**: Korisnici koji nisu administratori mogli su da instaliraju potpisane MSIX pakete koji su završavali u `WindowsApps`, a ta putanja nije bila isključena. Pakovanje UIAccess binarne datoteke unutar MSIX-a, a zatim njeno pokretanje putem `RAiLaunchAdminProcess`, davalo je **UIAccess proces sa High-IL-om bez prompta**. Microsoft je ublažio problem isključivanjem ove putanje; sama MSIX capability `uiAccess` već zahteva administratorsku instalaciju.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="secure-directory-validation-weaknesses-appinfo-aichecksecureapplicationdirectory"></span>Слабости у провери безбедних директоријума (AppInfo `AiCheckSecureApplicationDirectory`)
+AppInfo разрешава наведену путању помоћу `GetFinalPathNameByHandle`, а затим примењује **провере низа за дозвољавање/одбијање** у односу на хардкодиране коренске путање и изузетке. Из овако поједностављене провере произлази више класа заобилажења:
+- **Именовани токови директоријума**: Изузете директоријуме у које је могуће уписивати (нпр. `C:\Windows\tracing`) могуће је заобићи именованим током на самом директоријуму, нпр. `C:\Windows\tracing:file.exe`. Провере низа виде `C:\Windows\` и не уочавају изузету поддиректоријумску путању.
+- **Датотека/директоријум у који је могуће уписивати, унутар дозвољеног корена**: `CreateProcessAsUser` **не захтева наставак `.exe`**. Преписивање било које датотеке у коју је могуће уписивати, унутар дозвољеног корена, извршним садржајем функционише; такође, копирање потписане EXE датотеке `uiAccess="true"` у било који поддиректоријум у који је могуће уписивати (нпр. заостале датотеке после ажурирања као што је `Tasks_Migrated`, ако постоји) омогућава јој да прође проверу безбедне путање.
+- **MSIX у `C:\Program Files\WindowsApps` (исправљено)**: Корисници који нису администратори могли су да инсталирају потписане MSIX пакете смештене у `WindowsApps`, који није био изузет. Паковање бинарне датотеке UIAccess у MSIX, а затим њено покретање преко `RAiLaunchAdminProcess`, омогућавало је добијање **процеса UIAccess са високим IL-ом без приказа упита**. Microsoft је ублажио проблем тако што је изузео ову путању; сама ограничена MSIX могућност `uiAccess` већ захтева инсталацију од стране администратора.<sup>[[1]](#references)</sup>
 
-## Tok napada (High IL bez prompta)
-1. Nabavite/izgradite **potpisanu UIAccess binarnu datoteku** (manifest `uiAccess="true"`). Za realističnu procenu testirajte sa materijalom za proveru poverenja i putanjama koje su izričito odobrene za lab; nemojte dodavati napadački sertifikat u root store Local Machine produkcione mašine.
-2. Postavite je na mesto koje AppInfo-ova allowlist prihvata (ili zloupotrebite rubni slučaj validacije putanje/datoteku sa dozvolom upisa, kao što je opisano iznad).
-3. Pozovite `RAiLaunchAdminProcess` da je **nečujno** pokrene sa UIAccess-om i povišenim IL-om.
-4. Sa tog High-IL uporišta ciljajte drugi High-IL proces na desktopu pomoću **window hook-ova/DLL injection-a** ili drugih primitiva pri istom IL-u, kako biste u potpunosti kompromitovali admin kontekst.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="attack-workflow-high-il-without-a-prompt"></span>Ток напада (високи IL без упита)
+1. Набавите/изградите **потписану бинарну датотеку UIAccess** (манифест `uiAccess="true"`). За реалистичну процену тестирајте са материјалом за успостављање поверења и путањама изричито одобреним за лабораторију; немојте додавати сертификат нападача у складиште корена локалне машине на продукционом рачунару.
+2. Сместите је на место које AppInfo прихвата на основу листе дозвољених путања (или злоупотребите гранични случај провере путање/артефакт у који је могуће уписивати, као горе).
+3. Позовите `RAiLaunchAdminProcess` да је покренете **нечујно** са UIAccess-ом и повишеним IL-ом.
+4. Из тог упоришта са високим IL-ом циљајте други процес са високим IL-ом на радној површини помоћу **window hook-ова/убацивања DLL-а** или других примитива истог IL-а да бисте у потпуности компромитовали администраторски контекст.<sup>[[1]](#references)</sup>
 
-## Nabrajanje potencijalnih putanja sa dozvolom upisa
-Pokrenite PowerShell helper da biste otkrili objekte sa dozvolom upisa/prepisivanja unutar nominalno bezbednih root-ova iz perspektive izabranog tokena:<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="enumerating-candidate-writable-paths"></span>Проналажење потенцијалних путања у које је могуће уписивати
+Покрените PowerShell помоћну скрипту да бисте открили објекте у које је могуће уписивати/које је могуће преписати унутар номинално безбедних корена, из перспективе изабраног токена:<sup>[[1]](#references)</sup>
+
 ```powershell
 $paths = "C:\\Windows","C:\\Program Files","C:\\Program Files (x86)"
 Get-AccessibleFile -Win32Path $paths -Access Execute,WriteData `
--DirectoryAccess AddFile -Recurse -ProcessId <PID>
+  -DirectoryAccess AddFile -Recurse -ProcessId <PID>
 ```
-- Pokrenite kao Administrator za širu vidljivost; postavite `-ProcessId` na proces sa niskim privilegijama kako biste oponašali pristup tog tokena.
-- Ručno filtrirajte kako biste isključili poznate nedozvoljene poddirektorijume pre korišćenja kandidata sa `RAiLaunchAdminProcess`.
 
-## Povezano
+- Покрените као администратор ради ширег увида; поставите `-ProcessId` на процес са ниским привилегијама да бисте опонашали приступ тог токена.
+- Ручно филтрирајте резултате да бисте изузели познате забрањене поддиректоријуме пре употребе потенцијалних путања са `RAiLaunchAdminProcess`.
 
-Secure Desktop accessibility registry propagation LPE (RegPwn):
+## <span class="translation-source-anchor" id="related"></span>Повезано
+
+LPE услед ширења регистра приступачности на безбедну радну површину (RegPwn):
 
 {{#ref}}
 secure-desktop-accessibility-registry-propagation-regpwn.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Zaobilaženje Administrator Protection zloupotrebom UI Access-a](https://projectzero.google/2026/02/windows-administrator-protection.html)
-- [2] [Detaljna analiza GetProcessHandleFromHwnd (GPHFH)](https://projectzero.google/2026/02/gphfh-deep-dive.html)
-- [3] [Microsoft Learn — UIAccess aplikacije](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works#uiaccess-applications)
+- [1] [Заобилажење заштите администратора злоупотребом UI Access-а](https://projectzero.google/2026/02/windows-administrator-protection.html)
+- [2] [Детаљан преглед функције GetProcessHandleFromHwnd (GPHFH)](https://projectzero.google/2026/02/gphfh-deep-dive.html)
+- [3] [Microsoft Learn — aplikacije UIAccess](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works#uiaccess-applications)
 
 {{#include ../../banners/hacktricks-training.md}}

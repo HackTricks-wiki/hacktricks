@@ -1,50 +1,50 @@
-# Telephony tapsrv Arbitrary DWORD Write to RCE (TAPI Server Mode)
+# <span class="translation-source-anchor" id="telephony-tapsrv-arbitrary-dword-write-to-rce-tapi-server-mode"></span>Telephony tapsrv: произвољно уписивање DWORD вредности до RCE-а (режим TAPI сервера)
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Kada je Windows Telephony servis (TapiSrv, `tapisrv.dll`) konfigurisan kao **TAPI server**, on izlaže **`tapsrv` MSRPC interfejs preko `\pipe\tapsrv` named pipe-a** autentifikovanim SMB klijentima. CVE-2026-20931 u asinhronoj isporuci događaja omogućava napadaču da pretvori navodni mailslot handle u **kontrolisani upis od 4 bajta u postojeći fajl u koji `NETWORK SERVICE` može da upisuje**. Objavljeni chain prepisuje listu Telephony administratora, zatim dolazi do učitavanja DLL-a koje je dostupno samo administratorima i izvršava kod kao `NETWORK SERVICE`.<sup>[[1]](#references)[[2]](#references)</sup>
+Када је услуга Windows Telephony (TapiSrv, `tapisrv.dll`) конфигурисана као **TAPI сервер**, она излаже **MSRPC интерфејс `tapsrv` преко именоване цеви `\pipe\tapsrv`** SMB клијентима који су се аутентификовали. CVE-2026-20931 у асинхроној испоруци догађаја омогућава нападачу да наводни руковалац mailslot-а претвори у **контролисани упис од 4 бајта у постојећу датотеку у коју може да уписује `NETWORK SERVICE`**. Објављени ланац напада преписује листу администратора телефоније, затим долази до учитавања DLL-а које је дозвољено само администратору и извршава код као `NETWORK SERVICE`.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## Površina napada
+## <span class="translation-source-anchor" id="attack-surface"></span>Napadna površina
 
-- **Remote exposure samo kada je omogućeno**: `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Telephony\Server\DisableSharing` mora da dozvoli deljenje (ili se podešava preko `TapiMgmt.msc` / `tcmsetup /c <server>`). Podrazumevano je `tapsrv` dostupan samo lokalno.
-- Interfejs: MS-TRP (`tapsrv`) preko **SMB named pipe-a**, tako da je napadaču potrebna validna SMB autentikacija.
-- Service account: `NETWORK SERVICE` (manual start, on-demand).<sup>[[1]](#references)</sup>
+- **Даљинска изложеност само када је омогућено**: `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Telephony\Server\DisableSharing` мора да дозвољава дељење (или да буде конфигурисано преко `TapiMgmt.msc` / `tcmsetup /c <server>`). Подразумевано, `tapsrv` је доступан само локално.
+- Интерфејс: MS-TRP (`tapsrv`) преко **SMB именоване цеви**, па су нападачу потребни важећи SMB акредитиви.
+- Налог услуге: `NETWORK SERVICE` (ручно покретање, на захтев).<sup>[[1]](#references)</sup>
 
-## Primitive: Mailslot Path Confusion → Arbitrary DWORD Write
-- `ClientAttach(pszDomainUser, pszMachine, ...)` inicijalizuje asinhronu isporuku događaja. U pull modu servis izvršava:
-```c
-CreateFileW(pszDomainUser, GENERIC_WRITE, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
-```
-bez provere da je `pszDomainUser` putanja do mailslot-a (`\\*\MAILSLOT\...`). Prihvata se bilo koja **postojeća putanja u filesystemu** u koju `NETWORK SERVICE` može da upisuje.
-- Svaki asinhroni upis skladišti jedan **`DWORD` = `InitContext`** (koji napadač kontroliše u narednom `Initialize` zahtevu) u otvoreni handle, čime se dobija **write-what/write-where (4 bajta)**.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="primitive-mailslot-path-confusion--arbitrary-dword-write"></span>Примитив: забуна око путање mailslot-а → произвољан упис DWORD вредности
+- `ClientAttach(pszDomainUser, pszMachine, ...)` иницијализује асинхрону испоруку догађаја. У режиму преузимања услуга ради следеће:
+  ```c
+  CreateFileW(pszDomainUser, GENERIC_WRITE, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+  ```
+  без провере да ли је `pszDomainUser` путања до mailslot-а (`\\*\MAILSLOT\...`). Прихвата се било која **постојећа путања система датотека** у коју може да уписује `NETWORK SERVICE`.
+- При сваком упису асинхроног догађаја у отворени руковалац уписује се једна **`DWORD` = `InitContext`** вредност (под контролом нападача у наредном захтеву `Initialize`), што омогућава **упис произвољног садржаја на произвољну локацију (4 бајта)**.<sup>[[1]](#references)</sup>
 
-## Forsiranje determinističkih upisa
-1. **Otvorite ciljni fajl**: `ClientAttach` sa `pszDomainUser = <existing writable path>` (npr. `C:\Windows\TAPI\tsec.ini`).
-2. Za svaki `DWORD` koji treba upisati, izvršite sledeću RPC sekvencu prema `ClientRequest`:
-- `Initialize` (`Req_Func 47`): postavite `InitContext = <4-byte value>` i `pszModuleName = DIALER.EXE` (ili drugi modul sa vrha per-user priority liste).
-- `LRegisterRequestRecipient` (`Req_Func 61`): `dwRequestMode = LINEREQUESTMODE_MAKECALL`, `bEnable = 1` (registruje line app i ponovo izračunava recipient-a sa najvišim prioritetom).
-- `TRequestMakeCall` (`Req_Func 121`): prisiljava `NotifyHighestPriorityRequestRecipient`, generišući asinhroni događaj.
-- `GetAsyncEvents` (`Req_Func 0`): preuzima/završava upis.
-- Ponovo `LRegisterRequestRecipient` sa `bEnable = 0` (odjavljuje registraciju).
-- `Shutdown` (`Req_Func 86`) za uklanjanje line app-a.
-- Kontrola prioriteta: recipient sa „najvišim prioritetom“ bira se poređenjem `pszModuleName` sa `HKCU\Software\Microsoft\Windows\CurrentVersion\Telephony\HandoffPriorities\RequestMakeCall` (koji se čita uz impersonation klijenta). Ako je potrebno, ubacite naziv svog modula pomoću `LSetAppPriority` (`Req_Func 69`).
-- Fajl **mora već da postoji** jer se koristi `OPEN_EXISTING`. Česti kandidati u koje `NETWORK SERVICE` može da upisuje: `C:\Windows\System32\catroot2\dberr.txt`, `C:\Windows\ServiceProfiles\NetworkService\AppData\Local\Temp\MpCmdRun.log`, `...\MpSigStub.log`.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="forcing-deterministic-writes"></span>Присиљавање детерминистичких уписа
+1. **Отворите циљну датотеку**: позовите `ClientAttach` са `pszDomainUser = <existing writable path>` (нпр. `C:\Windows\TAPI\tsec.ini`).
+2. За сваку вредност `DWORD` коју треба уписати, извршите овај RPC низ позива према `ClientRequest`:
+   - `Initialize` (`Req_Func 47`): подесите `InitContext = <4-byte value>` и `pszModuleName = DIALER.EXE` (или други модул на врху листе приоритета за корисника).
+   - `LRegisterRequestRecipient` (`Req_Func 61`): `dwRequestMode = LINEREQUESTMODE_MAKECALL`, `bEnable = 1` (региструје линијску апликацију и поново израчунава примаоца са највишим приоритетом).
+   - `TRequestMakeCall` (`Req_Func 121`): приморава `NotifyHighestPriorityRequestRecipient` да генерише асинхрони догађај.
+   - `GetAsyncEvents` (`Req_Func 0`): преузима догађај из реда и довршава упис.
+   - Поново позовите `LRegisterRequestRecipient` са `bEnable = 0` (одјава).
+   - Позовите `Shutdown` (`Req_Func 86`) да бисте уклонили линијску апликацију.
+- Контрола приоритета: прималац са „највишим приоритетом“ бира се поређењем вредности `pszModuleName` са `HKCU\Software\Microsoft\Windows\CurrentVersion\Telephony\HandoffPriorities\RequestMakeCall` (чита се уз опонашање клијента). Ако је потребно, додајте име свог модула помоћу `LSetAppPriority` (`Req_Func 69`).
+- Датотека **мора већ да постоји** јер се користи `OPEN_EXISTING`. Уобичајене датотеке у које може да уписује `NETWORK SERVICE`: `C:\Windows\System32\catroot2\dberr.txt`, `C:\Windows\ServiceProfiles\NetworkService\AppData\Local\Temp\MpCmdRun.log`, `...\MpSigStub.log`.<sup>[[1]](#references)</sup>
 
-## Od DWORD Write do RCE unutar TapiSrv
-1. **Dodelite sebi Telephony „admin“ privilegiju**: ciljajte `C:\Windows\TAPI\tsec.ini` i dodajte `[TapiAdministrators]\r\n<DOMAIN\\user>=1` pomoću prethodno opisanih upisa od 4 bajta. Započnite **novu** sesiju (`ClientAttach`) kako bi servis ponovo pročitao INI i postavio `ptClient->dwFlags |= 9` za vaš nalog.
-2. **DLL load dostupan samo administratorima**: pošaljite `GetUIDllName` sa `dwObjectType = TUISPIDLL_OBJECT_PROVIDERID` i navedite putanju preko `dwProviderFilenameOffset`. Za administratore servis izvršava `LoadLibrary(path)`, a zatim poziva export `TSPI_providerUIIdentify`:
-- Radi sa UNC putanjama ka stvarnom Windows SMB share-u; neki attacker SMB serveri ne uspevaju sa greškom `ERROR_SMB_GUEST_LOGON_BLOCKED`.
-- Alternativa: polako kreirajte lokalni DLL pomoću istog 4-byte write primitive-a, a zatim ga učitajte.
-3. **Payload**: export se izvršava pod nalogom `NETWORK SERVICE`. Minimalni DLL može da pokrene `cmd.exe /c whoami /all > C:\Windows\Temp\poc.txt` i vrati vrednost različitu od nule (npr. `0x1337`), kako bi servis unload-ovao DLL i potvrdio izvršavanje.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="from-dword-write-to-rce-inside-tapisrv"></span>Од уписа DWORD вредности до RCE-а унутар TapiSrv
+1. **Доделите себи Telephony „admin“**: циљајте `C:\Windows\TAPI\tsec.ini` и додајте `[TapiAdministrators]\r\n<DOMAIN\\user>=1` помоћу четворобајтних уписа описаних изнад. Покрените **нову** сесију (`ClientAttach`) да би услуга поново прочитала INI датотеку и поставила `ptClient->dwFlags |= 9` за ваш налог.
+2. **Учитавање DLL-а само за администраторе**: пошаљите `GetUIDllName` са `dwObjectType = TUISPIDLL_OBJECT_PROVIDERID` и наведите путању преко `dwProviderFilenameOffset`. За администраторе, услуга извршава `LoadLibrary(path)`, а затим позива извоз `TSPI_providerUIIdentify`:
+   - Ради са UNC путањама до стварног Windows SMB дељеног ресурса; неки нападачки SMB сервери не успевају са грешком `ERROR_SMB_GUEST_LOGON_BLOCKED`.
+   - Алтернатива: полако упишите локални DLL користећи исти примитив за упис у блоковима од 4 бајта, па га учитајте.
+3. **Корисни терет**: извоз се извршава под налогом `NETWORK SERVICE`. Минимални DLL може да покрене `cmd.exe /c whoami /all > C:\Windows\Temp\poc.txt` и врати вредност различиту од нуле (нпр. `0x1337`), па ће услуга уклонити DLL, чиме се потврђује извршавање.<sup>[[1]](#references)</sup>
 
-## Napomene o hardeningu / detekciji
-- Instalirajte Microsoft security update za CVE-2026-20931. Nezavisno od toga, onemogućite TAPI server mode osim ako je potreban i blokirajte remote access ka `\pipe\tapsrv`.
-- Uvedite validaciju mailslot namespace-a (`\\*\MAILSLOT\`) pre otvaranja putanja koje dostavlja klijent.
-- Ograničite ACL-ove za `C:\Windows\TAPI\tsec.ini` i nadzirite promene; generišite alert za `GetUIDllName` pozive koji učitavaju putanje koje nisu podrazumevane.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="hardening--detection-notes"></span>Напомене о ојачавању безбедности и откривању
+- Инсталирајте Microsoft безбедносну исправку за CVE-2026-20931. Независно од тога, онемогућите режим TAPI сервера ако није неопходан и блокирајте даљински приступ каналу `\pipe\tapsrv`.
+- Проверите простор имена mailslot-а (`\\*\MAILSLOT\`) пре отварања путања које је доставио клијент.
+- Ограничите ACL дозволе за `C:\Windows\TAPI\tsec.ini` и пратите измене; подесите упозорење за позиве функције `GetUIDllName` којима се учитавају путање које нису подразумеване.<sup>[[1]](#references)</sup>
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Ko je na liniji? Exploiting RCE in Windows Telephony Service (CVE-2026-20931)](https://swarm.ptsecurity.com/whos-on-the-line-exploiting-rce-in-windows-telephony-service/)
-- [2] [Microsoft Security Response Center — CVE-2026-20931](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20931)
+- [1] [Ко је на вези? Искоришћавање RCE рањивости у Windows Telephony Service-у (CVE-2026-20931)](https://swarm.ptsecurity.com/whos-on-the-line-exploiting-rce-in-windows-telephony-service/)
+- [2] [Microsoft центар за безбедносни одговор — CVE-2026-20931](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20931)
 
 {{#include ../../banners/hacktricks-training.md}}

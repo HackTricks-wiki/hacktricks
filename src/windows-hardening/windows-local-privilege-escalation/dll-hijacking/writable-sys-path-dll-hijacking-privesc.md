@@ -1,157 +1,165 @@
-# Writable System PATH + DLL Hijacking Privilege Escalation
+# <span class="translation-source-anchor" id="writable-system-path--dll-hijacking-privilege-escalation"></span>Повишење привилегија путем уписиве системске PATH путање и отмице DLL-а
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Uvod
+## <span class="translation-source-anchor" id="introduction"></span>Uvod
 
-Ako možete da **pišete u direktorijum u sistemskom `PATH`-u** (ne samo u korisničkom `PATH`-u), možda ćete moći da **eskalirate privilegije** na sistemu.
+Ако можете **да уписујете у директоријум у системској `PATH` путањи** (не само у корисничкој `PATH` путањи), можда ћете моћи да **повисите привилегије** на систему.
 
-Ovo se može zloupotrebiti putem **DLL hijacking-a** kada servis ili proces sa većim privilegijama pokuša da učita DLL koji ne postoji na ranijim lokacijama pretrage i na kraju pretraži upisiv direktorijum sistemskog `PATH`-a.
+Ово се може злоупотребити путем **отмице DLL-а** када сервис или процес са вишим привилегијама покуша да учита DLL који не постоји на ранијим локацијама претраге и на крају потражи DLL у уписивом директоријуму системске `PATH` путање.
 
-Upisiv unos u Machine `PATH` predstavlja samo **primitivu**, a ne dokaz izvršavanja koda. Kod nepakovane aplikacije koja koristi standardni redosled pretrage, `PATH` se proverava nakon redirekcije, API setova, SxS-a, liste učitanih modula, KnownDLLs-a, direktorijuma aplikacije i Windows-a, kao i trenutnog direktorijuma. Puna putanja ili pravila `LOAD_LIBRARY_SEARCH_*` / `SetDefaultDllDirectories` mogu u potpunosti isključiti `PATH`.<sup>[[4]](#references)</sup>
+Уписиви унос у системској `PATH` путањи је само **основни предуслов**, а не доказ извршавања кода. Код непаковане апликације која користи стандардни редослед претраге, до `PATH` путање долази се након преусмеравања, API скупова, SxS-а, листе учитаних модула, KnownDLLs-а, директоријума апликације и Windows-а, као и тренутног директоријума. Пуна путања или смерница `LOAD_LIBRARY_SEARCH_*` / `SetDefaultDllDirectories` може потпуно да искључи `PATH` путању.<sup>[[4]](#references)</sup>
 
-Za više informacija o **DLL hijacking-u**, pogledajte:
+Више информација о **отмици DLL-а** потражите у:
 
 {{#ref}}
 ./
 {{#endref}}
 
-## Privesc uz DLL Hijacking
+## <span class="translation-source-anchor" id="privesc-with-dll-hijacking"></span>Повишење привилегија отмицом DLL-а
 
-### Pronalaženje DLL-a koji nedostaje
+### <span class="translation-source-anchor" id="finding-a-missing-dll"></span>Проналажење недостајућег DLL-а
 
-Prvo, **identifikujte proces** koji se izvršava sa **većim privilegijama** i pokušava da **učita DLL iz upisivog direktorijuma sistemskog `PATH`-a**.
+Прво, **идентификујте процес** који ради са **вишим привилегијама** и покушава да **учита DLL из уписивог системског директоријума у `PATH` путањи**.
 
-Imajte na umu da ova tehnika zavisi od unosa u Machine/System PATH, a ne samo od vašeg **User PATH**-a. Zato, pre nego što potrošite vreme na Procmon, vredi izlistati unose u **Machine PATH**-u i proveriti koji su od njih upisivi:<sup>[[1]](#references)</sup>
+Имајте у виду да ова техника зависи од уноса у **Machine/System PATH** путањи, а не само од **User PATH** путање. Зато, пре него што посветите време алатки Procmon, вреди набројати уносе у **Machine PATH** путањи и проверити који су уписиви:<sup>[[1]](#references)</sup>
+
 ```powershell
 $machinePath = [Environment]::GetEnvironmentVariable("Path", "Machine") -split ';' | Where-Object { $_ }
 $machinePath | ForEach-Object {
-$path = $_.Trim()
-if ($path) {
-Write-Host "`n[*] $path"
-icacls $path 2>$null
-}
+    $path = $_.Trim()
+    if ($path) {
+        Write-Host "`n[*] $path"
+        icacls $path 2>$null
+    }
 }
 ```
-ACL tekst može da bude obmanjujući jer članstvo u grupama, deny ACE-ovi i nasleđene dozvole utiču na rezultat. U okviru autorizovanog testa, create/delete probe proverava **efektivni pristup trenutnog tokena** (intruzivan je i može generisati upozorenja):<sup>[[1]](#references)</sup>
+
+Текст ACL-а може да завара јер чланство у групама, ACE-ови за одбијање и наслеђене дозволе утичу на резултат. У овлашћеном тесту, проба креирања и брисања проверава **ефективан приступ тренутног токена** (инвазивна је и може да генерише упозорења):<sup>[[1]](#references)</sup>
+
 ```powershell
 $dirs = [Environment]::GetEnvironmentVariable('Path','Machine') -split ';' |
-ForEach-Object { [Environment]::ExpandEnvironmentVariables($_.Trim().Trim('"')) } |
-Where-Object { $_ } | Sort-Object -Unique
+    ForEach-Object { [Environment]::ExpandEnvironmentVariables($_.Trim().Trim('"')) } |
+    Where-Object { $_ } | Sort-Object -Unique
 foreach ($dir in $dirs) {
-if (-not (Test-Path -LiteralPath $dir -PathType Container)) { continue }
-$probe = Join-Path $dir ('.ht-write-' + [guid]::NewGuid().ToString('N') + '.tmp')
-try { [IO.File]::WriteAllBytes($probe, [byte[]]@()); Remove-Item -LiteralPath $probe -Force; "[WRITABLE] $dir" }
-catch { }
+    if (-not (Test-Path -LiteralPath $dir -PathType Container)) { continue }
+    $probe = Join-Path $dir ('.ht-write-' + [guid]::NewGuid().ToString('N') + '.tmp')
+    try { [IO.File]::WriteAllBytes($probe, [byte[]]@()); Remove-Item -LiteralPath $probe -Force; "[WRITABLE] $dir" }
+    catch { }
 }
 ```
-### Potvrdite efektivni `PATH` cilja
 
-Machine `PATH` pročitan iz registra predstavlja konfiguracione podatke; loader koristi environment block **target process**-a. Svaki proces poseduje environment block, a child obično nasleđuje kopiju environment-a svog parent-a. Zbog toga long-running service može zadržati stariju vrednost, a service pokrenut sa custom environment-om može da se razlikuje od vrednosti vidljive u vašem shell-u. Posmatrani Procmon probe tačnog direktorijuma od strane target PID-a tretirajte kao ground truth; nakon promene `PATH`-a u labu, restartujte relevantno process tree ili rebootujte sistem pre nego što zaključite da se lookup ne dešava.<sup>[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="confirm-the-targets-effective-path"></span>Потврдите ефективну `PATH` путању циљног процеса
 
-Problem u ovim slučajevima jeste to što su ti procesi verovatno već pokrenuti. Da biste identifikovali DLLs koje services pokušavaju, ali ne uspevaju da učitaju, pokrenite Procmon što je ranije moguće (pre pokretanja procesa), a zatim:
+Machine `PATH` путања очитана из регистра представља конфигурационе податке; учитавач користи блок окружења **циљног процеса**. Сваки процес има сопствени блок окружења, а дете обично наслеђује копију окружења свог родитеља. Због тога, дуготрајно покренут сервис може задржати старију вредност, а сервис покренут са прилагођеним окружењем може да се разликује од вредности коју видите у својој љусци. Посматрану Procmon пробу циљног PID-а за тачан директоријум сматрајте коначним доказом; након измене `PATH` путање у лабораторијском окружењу, поново покрените релевантно стабло процеса или рачунар пре него што закључите да до претраге не долази.<sup>[[5]](#references)</sup>
+
+Проблем у овим случајевима је што су ти процеси вероватно већ покренути. Да бисте утврдили које DLL-ове сервиси покушавају да учитају, али не успевају, покрените Procmon што је раније могуће (пре покретања процеса), а затим:
 
 > [!WARNING]
-> Dodavanje user-writable direktorijuma u Machine `PATH` **stvara ranjivu situaciju**. Ovo radite samo u izolovanoj research VM kako biste otkrili koji privileged processes pristupaju `PATH`-u; na assessed host-u nadgledajte postojeći writable entry bez menjanja system configuration-a.<sup>[[1]](#references)</sup>
+> Додавање директоријума у који корисник може да уписује у Machine `PATH` путању **ствара рањиво стање**. Урадите ово само у изолованој истраживачкој виртуелној машини како бисте открили који привилеговани процеси приступају `PATH` путањи; на хосту који се процењује, надгледајте постојећи уписиви унос без измене системске конфигурације.<sup>[[1]](#references)</sup>
 
-- **Kreirajte** folder `C:\privesc_hijacking` i dodajte putanju `C:\privesc_hijacking` u **System Path env variable**. To možete uraditi **ručno** ili pomoću **PS**:
+- **Направите** фасциклу `C:\privesc_hijacking` и додајте путању `C:\privesc_hijacking` у **системску променљиву окружења Path**. То можете урадити **ручно** или помоћу **PS-а**:
+
 ```bash
 # Set the folder path to create and check events for
 $folderPath = "C:\privesc_hijacking"
 
 # Create the folder if it does not exist
 if (!(Test-Path $folderPath -PathType Container)) {
-New-Item -ItemType Directory -Path $folderPath | Out-Null
+    New-Item -ItemType Directory -Path $folderPath | Out-Null
 }
 
 # Set the folder path in the System environment variable PATH
 $envPath = [Environment]::GetEnvironmentVariable("PATH", "Machine")
 if ($envPath -notlike "*$folderPath*") {
-$newPath = "$envPath;$folderPath"
-[Environment]::SetEnvironmentVariable("PATH", $newPath, "Machine")
+    $newPath = "$envPath;$folderPath"
+    [Environment]::SetEnvironmentVariable("PATH", $newPath, "Machine")
 }
 ```
-- Pokrenite **`procmon`** i idite na **`Options`** --> **`Enable boot logging`**, a zatim pritisnite **`OK`** u upitu.
-- Zatim izvršite **reboot**. Kada se računar ponovo pokrene, **`procmon`** će odmah početi da **snima** događaje.
-- Kada se **Windows** **pokrene, izvršite `procmon`** ponovo. Program će vas obavestiti da je radio i **pitati da li želite da sačuvate** događaje u datoteku. Izaberite **yes** i **sačuvajte događaje u datoteku**.
-- **Nakon** što je **datoteka** **generisana**, zatvorite otvoreni prozor **`procmon`** i **otvorite datoteku sa događajima**.
-- Dodajte sledeće **filtere** da biste pronašli sve DLL-ove koje je **proces pokušao da učita** iz foldera System Path sa dozvolom upisivanja:
+
+- Покрените **`procmon`** и отворите **`Options`** --> **`Enable boot logging`** , па у дијалогу притисните **`OK`** .
+- Затим **поново покрените рачунар**. Када се рачунар поново покрене, **`procmon`** ће почети да **бележи** догађаје што је пре могуће.
+- Када се **Windows** **покрене, поново извршите `procmon`** ; обавестиће вас да је већ био покренут и **питаће вас да ли желите да сачувате** догађаје у датотеку. Одговорите са **да** и **сачувајте догађаје у датотеку**.
+- **Када** се **датотека** **направи**, **затворите** отворени прозор **`procmon`** и **отворите датотеку догађаја**.
+- Додајте ове **филтере** да бисте пронашли све DLL-ове које је **процес покушао да учита** из уписиве фасцикле System Path:
 
 <figure><img src="../../../images/image (945).png" alt=""><figcaption></figcaption></figure>
 
 > [!TIP]
-> **Boot logging** je potreban samo za servise koji se pokreću **previše rano** da bi se inače posmatrali. Ako možete da **pokrenete ciljni servis/program na zahtev** (na primer, interakcijom sa njegovim COM interfejsom, ponovnim pokretanjem servisa ili ponovnim pokretanjem zakazanog zadatka), obično je brže koristiti normalno Procmon snimanje sa filterima kao što su **`Path contains .dll`**, **`Result is NAME NOT FOUND`** i **`Path begins with <writable_machine_path>`**.
+> **Евидентирање покретања потребно је само за услуге које се покрећу прерано** да би се иначе могле посматрати. Ако можете **да покренете циљну услугу/програм на захтев** (на пример, интеракцијом са његовим COM интерфејсом, поновним покретањем услуге или поновним покретањем планираног задатка), обично је брже обавити уобичајено Procmon снимање са филтерима као што су **`Path contains .dll`**, **`Result is NAME NOT FOUND`** и **`Path begins with <writable_machine_path>`**.
 
-### Propušteni DLL-ovi
+### <span class="translation-source-anchor" id="missed-dlls"></span>Пропуштени DLL-ови
 
-Prilikom pokretanja ovoga na besplatnoj **virtuelnoj (vmware) Windows 11 mašini** dobio sam sledeće rezultate:
+Када сам ово покренуо у бесплатној **виртуелној Windows 11 машини (VMware)** , добио сам следеће резултате:
 
 <figure><img src="../../../images/image (607).png" alt=""><figcaption></figcaption></figure>
 
-U ovom slučaju zanemarite rezultate za `.exe`. Probe za DLL-ove koji nedostaju potekle su od:
+У овом случају занемарите резултате за `.exe`. Упити за DLL-ове који недостају потицали су од:
 
-| Servis                         | Dll                | CMD linija                                                             |
-| ------------------------------ | ------------------ | ---------------------------------------------------------------------- |
-| Task Scheduler (Schedule)       | WptsExtensions.dll | `C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule`          |
-| Diagnostic Policy Service (DPS) | Unknown.DLL        | `C:\Windows\System32\svchost.exe -k LocalServiceNoNetwork -p -s DPS` |
+| Услуга                         | DLL                | CMD линија                                                             |
+| ------------------------------- | ------------------ | -------------------------------------------------------------------- |
+| Планер задатака (Schedule)       | WptsExtensions.dll | `C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule`          |
+| Услуга дијагностичких смерница (DPS) | Unknown.DLL        | `C:\Windows\System32\svchost.exe -k LocalServiceNoNetwork -p -s DPS` |
 | ???                             | SharedRes.dll      | `C:\Windows\system32\svchost.exe -k UnistackSvcGroup`                |
 
-Sledeći primer koristi tehniku opisanu u ovom članku o [**zloupotrebi `WptsExtensions.dll` za eskalaciju privilegija**](https://juggernaut-sec.com/dll-hijacking/#Windows_10_Phantom_DLL_Hijacking_-_WptsExtensionsdll).<sup>[[3]](#references)</sup>
+Следећи пример користи технику описану у овом чланку о [**злоупотреби библиотеке `WptsExtensions.dll` ради ескалације привилегија**](https://juggernaut-sec.com/dll-hijacking/#Windows_10_Phantom_DLL_Hijacking_-_WptsExtensionsdll).<sup>[[3]](#references)</sup>
 
-### Ostali kandidati vredni trijaže
+### <span class="translation-source-anchor" id="other-candidates-worth-triaging"></span>Други кандидати вредни даље анализе
 
-`WptsExtensions.dll` je dobar primer, ali nije jedini phantom DLL koji se ponavlja u privilegovanim servisima. Savremena hunting pravila i javni katalozi za hijacking i dalje prate imena kao što su:<sup>[[2]](#references)</sup>
+`WptsExtensions.dll` је добар пример, али није једини понављајући **фантомски DLL** који се појављује у услугама са повишеним привилегијама. Савремена правила за претрагу и јавни каталози отмица и даље прате имена као што су:<sup>[[2]](#references)</sup>
 
-| Servis / scenario | DLL koji nedostaje | Napomene |
+| Услуга / сценарио | DLL који недостаје | Napomene |
 | --- | --- | --- |
-| Task Scheduler (`Schedule`) | `WptsExtensions.dll` | Klasičan **SYSTEM** kandidat na klijentskim sistemima. Dobar je kada se direktorijum sa dozvolom upisivanja nalazi u **Machine PATH**-u i servis traži DLL tokom pokretanja. |
-| NetMan na Windows Serveru | `wlanhlp.dll` / `wlanapi.dll` | Zanimljivo na **serverskim izdanjima** zato što servis radi kao **SYSTEM** i u nekim buildovima ga **običan korisnik može pokrenuti na zahtev**, zbog čega je bolji od slučajeva koji zahtevaju samo reboot. |
-| Connected Devices Platform Service (`CDPSvc`) | `cdpsgshims.dll` | Obično prvo daje **`NT AUTHORITY\LOCAL SERVICE`**. To je često i dalje dovoljno zato što token ima **`SeImpersonatePrivilege`**, pa ga možete povezati sa [RoguePotato / PrintSpoofer](../roguepotato-and-printspoofer.md). |
+| Планер задатака (`Schedule`) | `WptsExtensions.dll` | Класичан кандидат за **SYSTEM** на клијентским системима. Добар избор када се уписиви директоријум налази у **Machine PATH** , а услуга испитује DLL током покретања. |
+| NetMan на Windows Server-у | `wlanhlp.dll` / `wlanapi.dll` | Zanimljivo kod **serverskih izdanja** , jer servis radi kao **SYSTEM** i u nekim verzijama **običan korisnik može da ga pokrene na zahtev** , što je bolje nego u slučajevima kada je potrebno samo ponovno pokretanje. |
+| Servis platforme za povezane uređaje (`CDPSvc`) | `cdpsgshims.dll` | Obično prvo dobija **`NT AUTHORITY\LOCAL SERVICE`** . To je često i dalje dovoljno jer token ima **`SeImpersonatePrivilege`**, pa možete da ga povežete sa [RoguePotato / PrintSpoofer](../roguepotato-and-printspoofer.md). |
 
-Ova imena posmatrajte kao **smernice za trijažu**, a ne kao garantovane rezultate: zavise od **SKU-a/builda**, a Microsoft može promeniti ponašanje između izdanja. Važno je tražiti **DLL-ove koji nedostaju u privilegovanim servisima i prolaze kroz Machine PATH**, naročito ako servis može da se **ponovo pokrene bez reboot-a**.
+Ove nazive smatrajte **naznakama za trijažu**, a ne garantovanim uspehom: zavise od **izdanja i verzije međuverzije**, a Microsoft može da promeni ponašanje između izdanja. Važno je da tražite **nedostajuće DLL-ove u privilegovanim servisima koji prolaze kroz putanju Machine PATH**, naročito ako servis može ponovo da se **pokrene bez ponovnog pokretanja računara**.
 
-### Proverite kandidata pre weaponization-a
+### <span class="translation-source-anchor" id="validate-a-candidate-before-weaponizing-it"></span>Proverite kandidata pre nego što ga pretvorite u oružje
 
-Sam događaj `NAME NOT FOUND` nije dovoljan. Pre postavljanja payload-a proverite čitav lanac:<sup>[[1]](#references)[[4]](#references)</sup>
+Sam događaj `NAME NOT FOUND` nije dovoljan. Pre postavljanja korisnog sadržaja proverite ceo lanac:<sup>[[1]](#references)[[4]](#references)</sup>
 
-1. Događaj pripada očekivanom **PID-u, komandnoj liniji, servisnom nalogu i nivou integriteta**, a putanja koja nedostaje jeste tačan Machine `PATH` direktorijum sa dozvolom upisivanja.
-2. Za isti DLL basename nijedan raniji direktorijum ne vraća `SUCCESS`, a modul nije obezbeđen listom učitanih modula, KnownDLLs, redirekcijom ili SxS manifestom.
-3. Proba se ponavlja kada korisnik sa niskim privilegijama pokrene predviđeni trigger. Lookup koji se izvršava samo pri boot-u može da se koristi, ali je operativno mnogo lošiji od onog koji se izvršava na zahtev.
-4. Arhitektura payload-a odgovara procesu. Ako aplikacija kasnije razrešava export-e, napravite proxy legitimnog DLL-a ili exportujte očekivane simbole; pogledajte [Creating and compiling DLLs](README.md#creating-and-compiling-dlls).
-5. Najpre koristite bezopasan canary DLL koji beleži PID, identitet i vremensku oznaku. U Procmon-u zahtevajte uspešan **`Load Image`** iz postavljene putanje, umesto da pretpostavite da je prethodna proba datoteke izazvala izvršavanje.
+1. Događaj pripada očekivanom **PID-u, komandnoj liniji, servisnom nalogu i nivou integriteta**, a putanja koja nedostaje jeste tačan direktorijum Machine `PATH` sa dozvolom za upis.
+2. Za istu osnovu imena DLL-a, nijedan raniji direktorijum ne vraća `SUCCESS`, a modul nije pronađen na listi učitanih modula, u KnownDLLs, preusmeravanju ili SxS manifestu.
+3. Provera se ponavlja kada korisnik sa niskim privilegijama pokrene predviđeni okidač. Pretraga koja se obavlja samo pri pokretanju sistema može da se iskoristi, ali je operativno mnogo nepovoljnija od one na zahtev.
+4. Arhitektura korisnog sadržaja odgovara procesu. Ako aplikacija kasnije razrešava izvoze, napravite proksi za legitimni DLL ili izvezite očekivane simbole; pogledajte [Pravljenje i kompajliranje DLL-ova](README.md#creating-and-compiling-dlls).
+5. Najpre upotrebite bezopasnu DLL-sondu koja beleži PID, identitet i vremensku oznaku. U Procmon-u zahtevajte uspešan događaj **`Load Image`** sa postavljene putanje, umesto da pretpostavite kako je prethodna provera datoteke dovela do izvršavanja.
 
-### Exploitation
+### <span class="translation-source-anchor" id="exploitation"></span>Eksploatacija
 
-Da biste **eskalirali privilegije**, hijackujte **`WptsExtensions.dll`**. Kada su **putanja** i **ime** poznati, generišite zlonamerni DLL.
+Da biste **povećali privilegije**, otmite **`WptsExtensions.dll`**. Kada saznate **putanju** i **ime** , generišite zlonamerni DLL.
 
-Možete [**pokušati da koristite neki od ovih primera**](README.md#creating-and-compiling-dlls). Možete pokrenuti payload-e kao što su: dobavljanje rev shell-a, dodavanje korisnika, izvršavanje beacon-a...
+Možete [**pokušati da upotrebite bilo koji od ovih primera**](README.md#creating-and-compiling-dlls). Možete da pokrenete korisne sadržaje kao što su: otvaranje obrnute ljuske, dodavanje korisnika, izvršavanje beacona...
 
 > [!WARNING]
-> Imajte na umu da **ne rade svi servisi** kao **`NT AUTHORITY\SYSTEM`**. Neki rade kao **`NT AUTHORITY\LOCAL SERVICE`**, koji ima **manje privilegija**, pa vam zloupotreba jednog od ovih servisa možda neće omogućiti kreiranje novog korisnika.\
-> Međutim, ovaj nalog ima korisničko pravo **`SeImpersonatePrivilege`**, pa možete koristiti [**Potato suite za eskalaciju privilegija**](../roguepotato-and-printspoofer.md). U tom slučaju, reverse shell je bolja opcija od pokušaja kreiranja korisnika.
+> Imajte na umu da se **ne pokreću svi servisi** kao **`NT AUTHORITY\SYSTEM`**. Neki se pokreću kao **`NT AUTHORITY\LOCAL SERVICE`**, koji ima **manje privilegija**, pa zloupotreba jednog od ovih servisa možda neće omogućiti kreiranje novog korisnika.\
+> Međutim, taj nalog ima korisničko pravo **`SeImpersonatePrivilege`** , pa možete da upotrebite [**skup Potato za povećanje privilegija**](../roguepotato-and-printspoofer.md). U ovom slučaju je obrnuta ljuska bolja opcija od pokušaja kreiranja korisnika.
 
-Servis **Task Scheduler** obično radi kao **`NT AUTHORITY\SYSTEM`**, ali proverite stvarno deployment okruženje i nemojte zaključivati identitet izvršavanja samo na osnovu imena servisa:<sup>[[3]](#references)</sup>
+Servis **Task Scheduler** obično se pokreće kao **`NT AUTHORITY\SYSTEM`**, ali proverite stvarnu konfiguraciju i nemojte zaključivati o identitetu izvršavanja samo na osnovu naziva servisa:<sup>[[3]](#references)</sup>
+
 ```powershell
 Get-CimInstance Win32_Service -Filter "Name='Schedule'" | Select-Object Name, StartName, State, PathName
 ```
-Pošto ste **kreirali maliciozni Dll** (_u mom slučaju koristio sam x64 rev shell i dobio shell nazad, ali ga je defender prekinuo jer je poticao iz msfvenom-a_), sačuvajte ga u writable System Path direktorijumu pod imenom **WptsExtensions.dll** i **restartujte** računar (ili restartujte service, odnosno uradite šta god je potrebno da ponovo pokrenete pogođeni service/program).
 
-Kada se service ponovo pokrene, **DLL bi trebalo da bude učitan i izvršen** (možete **ponovo iskoristiti** trik sa **Procmon** alatom da proverite da li je **library učitan kako je očekivano**).
+Pošto ste **generisali zlonamerni DLL** (_u mom slučaju sam koristio x64 obrnutu ljusku i dobio ljusku, ali ju je Defender prekinuo jer je poticala iz msfvenom-a_), sačuvajte ga u direktorijumu System Path koji dozvoljava upis pod nazivom **WptsExtensions.dll** i **ponovo pokrenite** računar (ili ponovo pokrenite servis, ili uradite šta god je potrebno da biste ponovo pokrenuli pogođeni servis/program).
+
+Kada se servis ponovo pokrene, **DLL bi trebalo da se učita i izvrši** (možete **ponovo da upotrebite** trik sa **Procmon-om** da proverite da li je **biblioteka učitana kako je očekivano**).
 
 > [!NOTE]
-> Planirajte cleanup pre pokretanja. Service može zadržati DLL mapiran i zaključati fajl sve dok se ne zaustavi; za `WptsExtensions.dll`, zaustavljanje Task Scheduler-a zahteva povišene privilegije. Nakon dobijanja željenog konteksta, bezbedno zaustavite cilj, uklonite payload i vratite sve lab-only `PATH` izmene.<sup>[[1]](#references)</sup>
+> Планирајте чишћење пре покретања. Сервис може задржати DLL мапиран у меморији и закључати датотеку док се не заустави; за `WptsExtensions.dll`, заустављање Планера задатака захтева повишене привилегије. Након што добијете жељени контекст, безбедно зауставите циљни процес, уклоните корисни терет и вратите све измене `PATH` променљиве које су биле намењене само лабораторијском окружењу.<sup>[[1]](#references)</sup>
 
-### Remediation / detection
+### <span class="translation-source-anchor" id="remediation--detection"></span>Отклањање проблема / откривање
 
-Uklonite slabe write dozvole iz svakog Machine `PATH` direktorijuma i uklonite zastarele unose. Developeri bi trebalo da učitavaju trusted libraries koristeći punu putanju ili da ograniče resolution pomoću `SetDefaultDllDirectories` / `LoadLibraryEx` search flagova. Defenders mogu povezati izmene Machine `PATH` promenljive sa privileged procesima koji učitavaju DLL-ove iz non-system, user-writable direktorijuma.<sup>[[2]](#references)[[4]](#references)</sup>
+Уклоните слабе дозволе за упис из свих директоријума Machine `PATH` променљиве и избришите застареле уносе. Програмери би требало да учитавају поуздане библиотеке помоћу пуне путање или да ограниче резолуцију помоћу ознака за претрагу `SetDefaultDllDirectories` / `LoadLibraryEx`. Браниоци могу повезати измене Machine `PATH` променљиве са привилегованим процесима који учитавају DLL-ове из директоријума који нису системски и у које корисници могу да уписују.<sup>[[2]](#references)[[4]](#references)</sup>
 
 
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [Windows DLL Hijacking (Nadam se) razjašnjen](https://itm4n.github.io/windows-dll-hijacking-clarified/)
-- [2] [Sumnjivi DLL učitan radi Persistence-a ili Privilege Escalation-a](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)
-- [3] [DLL Hijacking – Windows Privilege Escalation](https://juggernaut-sec.com/dll-hijacking/#Windows_10_Phantom_DLL_Hijacking_-_WptsExtensionsdll)
-- [4] [Redosled pretrage dynamic-link library-ja](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order)
-- [5] [Environment Variables](https://learn.microsoft.com/en-us/windows/win32/procthread/environment-variables)
+- [1] [Отмица Windows DLL-ова — надамо се, разјашњена](https://itm4n.github.io/windows-dll-hijacking-clarified/)
+- [2] [Сумњиво учитан DLL ради постојаности или ескалације привилегија](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)
+- [3] [Отмица DLL-ова — ескалација привилегија у Windows-у](https://juggernaut-sec.com/dll-hijacking/#Windows_10_Phantom_DLL_Hijacking_-_WptsExtensionsdll)
+- [4] [Редослед претраге библиотека динамичких веза](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order)
+- [5] [Променљиве окружења](https://learn.microsoft.com/en-us/windows/win32/procthread/environment-variables)
 {{#include ../../../banners/hacktricks-training.md}}
