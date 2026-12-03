@@ -71,7 +71,7 @@ AD पर **हमला करना** सीखने के लिए, आप
 - **नेटवर्क को पॉइज़न करें**
   - [**Responder के साथ सेवाओं का रूप धारण करके**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md) क्रेडेंशियल जुटाएँ
   - [**रिले हमले का दुरुपयोग करके**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack) होस्ट तक पहुँचें
-  - **evil-S** के साथ [**नकली UPnP सेवाएँ**](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856) उजागर करके क्रेडेंशियल जुटाएँ
+  - **evil-S** के साथ [**नकली UPnP सेवाएँ**](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856) उजागर करके क्रेडेंशियल जुटाएँ
 - [**OSINT**](https://book.hacktricks.wiki/en/generic-methodologies-and-resources/external-recon-methodology/index.html):
   - डोमेन परिवेश के अंदर मौजूद आंतरिक दस्तावेज़ों, सोशल मीडिया और सेवाओं (मुख्यतः वेब) से, साथ ही सार्वजनिक रूप से उपलब्ध स्रोतों से उपयोगकर्ता नाम/नाम निकालें।
   - अगर आपको कंपनी के कर्मचारियों के पूरे नाम मिलें, तो आप AD के अलग-अलग **उपयोगकर्ता नाम प्रारूप (**[**यह पढ़ें**](https://activedirectorypro.com/active-directory-user-naming-convention/)) आज़मा सकते हैं। सबसे आम प्रारूप हैं: _नामउपनाम_, _नाम.उपनाम_, _नामउप_ (दोनों के 3 अक्षर), _नाम.उप_, _नाम का पहला अक्षर और उपनाम_, _नाम का पहला अक्षर.उपनाम_, _उपनामनाम_, _उपनाम.नाम_, _उपनाम और नाम का पहला अक्षर_, _उपनाम.नाम का पहला अक्षर_, 3 _यादृच्छिक अक्षर और 3 यादृच्छिक अंक_ (abc123)।
@@ -450,7 +450,7 @@ printnightmare.md
 
 ### <span class="translation-source-anchor" id="hash-extraction"></span>हैश निकालना
 
-उम्मीद है, आपने **किसी स्थानीय एडमिन खाते से समझौता** करने के लिए [AsRepRoast](asreproast.md), [पासवर्ड स्प्रेइंग](password-spraying.md), [Kerberoast](kerberoast.md), [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md) (रिलेइंग सहित), [EvilSSDP](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md), [स्थानीय रूप से विशेषाधिकार बढ़ाकर](../windows-local-privilege-escalation/index.html)।\
+उम्मीद है कि आप **किसी स्थानीय एडमिन खाते को हैक करने** में सफल रहे होंगे, इसके लिए [AsRepRoast](asreproast.md), [Password Spraying](password-spraying.md), [Kerberoast](kerberoast.md), [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md) का उपयोग किया होगा, जिसमें रिले करना भी शामिल है, [EvilSSDP](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md), [स्थानीय रूप से विशेषाधिकार बढ़ाना](../windows-local-privilege-escalation/index.html)।\
 फिर, मेमोरी और स्थानीय रूप से मौजूद सभी हैश डंप करने का समय है।\
 [**हैश प्राप्त करने के विभिन्न तरीकों के बारे में यह पृष्ठ पढ़ें।**](https://github.com/carlospolop/hacktricks/blob/master/windows-hardening/active-directory-methodology/broken-reference/README.md)
 

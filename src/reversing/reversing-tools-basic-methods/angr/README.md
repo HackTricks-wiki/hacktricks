@@ -2,9 +2,9 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-इस चीटशीट का कुछ हिस्सा [angr documentation](https://docs.angr.io/_/downloads/en/stable/pdf/) पर आधारित है।<sup>[[1]](#references)</sup>
+इस चीटशीट का एक हिस्सा [angr के दस्तावेज़](https://docs.angr.io/_/downloads/en/stable/pdf/) पर आधारित है।<sup>[[1]](#references)</sup>
 
-## इंस्टॉलेशन
+## <span class="translation-source-anchor" id="installation"></span>इंस्टॉलेशन
 
 ```bash
 sudo apt-get install python3-dev libffi-dev build-essential
@@ -14,7 +14,7 @@ source ang/bin/activate
 pip install angr
 ```
 
-## बुनियादी क्रियाएँ
+## <span class="translation-source-anchor" id="basic-actions"></span>बुनियादी क्रियाएँ
 
 ```python
 import angr
@@ -34,9 +34,9 @@ proj.filename #Get filename "/bin/true"
 angr.Project('examples/fauxware/fauxware', main_opts={'backend': 'blob', 'arch': 'i386'}, lib_opts={'libc.so.6': {'backend': 'elf'}})
 ```
 
-## Loaded और Main object की जानकारी
+## <span class="translation-source-anchor" id="loaded-and-main-object-information"></span>लोड किए गए ऑब्जेक्ट और मुख्य ऑब्जेक्ट की जानकारी
 
-### लोड किया गया डेटा
+### <span class="translation-source-anchor" id="loaded-data"></span>लोड किया गया डेटा
 
 ```python
 #LOADED DATA
@@ -61,7 +61,7 @@ proj.loader.all_pe_objects #Get all binaries loaded (Windows)
 proj.loader.find_object_containing(0x400000)#Get object loaded in an address "<ELF Object fauxware, maps [0x400000:0x60105f]>"
 ```
 
-### मुख्य ऑब्जेक्ट
+### <span class="translation-source-anchor" id="main-object"></span>मुख्य ऑब्जेक्ट
 
 ```python
 #Main Object (main binary loaded)
@@ -77,7 +77,7 @@ obj.plt['strcmp'] #Get plt address of a funcion (0x400550)
 obj.reverse_plt[0x400550] #Get function from plt address ('strcmp')
 ```
 
-### Symbols और Relocations
+### <span class="translation-source-anchor" id="symbols-and-relocations"></span>सिंबल और रिलोकेशन
 
 ```python
 strcmp = proj.loader.find_symbol('strcmp') #<Symbol "strcmp" in libc.so.6 at 0x1089cd0>
@@ -96,7 +96,7 @@ main_strcmp.is_import #True
 main_strcmp.resolvedby #<Symbol "strcmp" in libc.so.6 at 0x1089cd0>
 ```
 
-### ब्लॉक्स
+### <span class="translation-source-anchor" id="blocks"></span>ब्लॉक
 
 ```python
 #Blocks
@@ -106,9 +106,9 @@ block.instructions #"0xb" Get number of instructions
 block.instruction_addrs #Get instructions addresses "[0x401670, 0x401672, 0x401675, 0x401676, 0x401679, 0x40167d, 0x40167e, 0x40167f, 0x401686, 0x40168d, 0x401694]"
 ```
 
-## गतिशील विश्लेषण
+## <span class="translation-source-anchor" id="dynamic-analysis"></span>डायनेमिक विश्लेषण
 
-### Simulation Manager, States
+### <span class="translation-source-anchor" id="simulation-manager-states"></span>सिमुलेशन मैनेजर, स्टेट्स
 
 ```python
 #Live States
@@ -133,13 +133,13 @@ simgr.step() #Execute one step
 simgr.active[0].regs.rip #Get RIP from the last state
 ```
 
-### फ़ंक्शंस कॉल करना
+### <span class="translation-source-anchor" id="calling-functions"></span>फ़ंक्शन कॉल करना
 
-- आप `args` के ज़रिए arguments की सूची और `env` के ज़रिए environment variables का dictionary `entry_state` और `full_init_state` में पास कर सकते हैं। इन structures की values strings या bitvectors हो सकती हैं, और इन्हें simulated execution के arguments और environment के रूप में state में serialize किया जाएगा। डिफ़ॉल्ट `args` एक खाली सूची है, इसलिए यदि आप जिस program का analysis कर रहे हैं, उसे कम-से-कम `argv[0]` की ज़रूरत है, तो इसे हमेशा provide करें!
-- यदि आप `argc` को symbolic रखना चाहते हैं, तो `entry_state` और `full_init_state` constructors में `argc` के रूप में symbolic bitvector पास कर सकते हैं। हालांकि, सावधान रहें: ऐसा करने पर, आपको resulting state में एक constraint भी जोड़ना चाहिए कि `argc` की value आपके `args` में पास किए गए arguments की संख्या से बड़ी नहीं हो सकती।
-- call state का उपयोग करने के लिए, इसे `.call_state(addr, arg1, arg2, ...)` के साथ call करें, जहाँ `addr` उस function का address है जिसे आप call करना चाहते हैं और `argN` उस function का Nवाँ argument है, जो python integer, string, array या bitvector हो सकता है। यदि आप memory allocate करके किसी object का pointer वास्तव में पास करना चाहते हैं, तो उसे PointerWrapper में wrap करें, यानी `angr.PointerWrapper("point to me!")`। इस API के results थोड़े unpredictable हो सकते हैं, लेकिन हम इस पर काम कर रहे हैं।
+- आप `args` के ज़रिए आर्ग्युमेंट की सूची और `env` के ज़रिए पर्यावरण चरों का डिक्शनरी `entry_state` और `full_init_state` में पास कर सकते हैं। इन संरचनाओं के मान स्ट्रिंग या बिटवेक्टर हो सकते हैं, और सिमुलेट किए गए निष्पादन के आर्ग्युमेंट और पर्यावरण के रूप में स्टेट में क्रमबद्ध किए जाएँगे। डिफ़ॉल्ट `args` एक खाली सूची है, इसलिए यदि आप जिस प्रोग्राम का विश्लेषण कर रहे हैं उसे कम-से-कम एक `argv[0]` की ज़रूरत है, तो आपको हमेशा उसे देना चाहिए।!
+- यदि आप `argc` को सिंबॉलिक रखना चाहते हैं, तो `entry_state` और `full_init_state` कंस्ट्रक्टरों को `argc` के रूप में एक सिंबॉलिक बिटवेक्टर पास कर सकते हैं। हालाँकि, सावधान रहें: ऐसा करने पर, आपको परिणामी स्टेट में एक कंस्ट्रेंट भी जोड़ना चाहिए कि argc का मान, `args` में पास किए गए आर्ग्युमेंटों की संख्या से बड़ा न हो।
+- कॉल स्टेट का उपयोग करने के लिए, इसे `.call_state(addr, arg1, arg2, ...)` के साथ कॉल करें, जहाँ `addr` उस फ़ंक्शन का पता है जिसे आप कॉल करना चाहते हैं और `argN` उस फ़ंक्शन का Nवाँ आर्ग्युमेंट है—यह Python इंटीजर, स्ट्रिंग, ऐरे या बिटवेक्टर हो सकता है। यदि आप मेमोरी आवंटित करके किसी ऑब्जेक्ट का पॉइंटर वास्तव में पास करना चाहते हैं, तो उसे PointerWrapper में लपेटें, यानी `angr.PointerWrapper("point to me!")`। इस API के नतीजे थोड़े अप्रत्याशित हो सकते हैं, लेकिन हम इसे बेहतर बनाने पर काम कर रहे हैं।
 
-### BitVectors
+### <span class="translation-source-anchor" id="bitvectors"></span>बिटवेक्टर
 
 ```python
 #BitVectors
@@ -150,7 +150,7 @@ bv.zero_extend(30) #Will add 30 zeros on the left of the bitvector
 bv.sign_extend(30) #Will add 30 zeros or ones on the left of the BV extending the sign
 ```
 
-### सिम्बॉलिक BitVectors और Constraints
+### <span class="translation-source-anchor" id="symbolic-bitvectors--constraints"></span>सिंबॉलिक बिटवेक्टर और कंस्ट्रेंट
 
 ```python
 x = state.solver.BVS("x", 64) #Symbolic variable BV of length 64
@@ -186,7 +186,7 @@ solver.min(expression) #minimum possible solution to the given expression.
 solver.max(expression) #maximum possible solution to the given expression.
 ```
 
-### Hooking
+### <span class="translation-source-anchor" id="hooking"></span>हुकिंग
 
 ```python
 >>> stub_func = angr.SIM_PROCEDURES['stubs']['ReturnUnconstrained'] # this is a CLASS
@@ -206,11 +206,11 @@ True
 True
 ```
 
-इसके अलावा, आप `proj.hook_symbol(name, hook)` का उपयोग करके, पहले argument के रूप में किसी symbol का नाम देकर, उस address पर hook लगा सकते हैं जहाँ वह symbol मौजूद है<sup>[[1]](#references)</sup>
+इसके अलावा, आप `proj.hook_symbol(name, hook)` का उपयोग करके, पहले आर्ग्युमेंट के रूप में सिंबल का नाम दे सकते हैं और उस पते पर हुक लगा सकते हैं जहाँ वह सिंबल मौजूद है।<sup>[[1]](#references)</sup>
 
-## उदाहरण
+## <span class="translation-source-anchor" id="examples"></span>उदाहरण
 
-व्यावहारिक path finding, input modeling, function hooks और input-controlled instruction pointers की जाँच के लिए [angr के उदाहरण](angr-examples.md) देखें।
+व्यावहारिक पथ खोज, इनपुट मॉडलिंग, फ़ंक्शन हुक और इनपुट-नियंत्रित निर्देश पॉइंटर्स की जाँच के लिए, [angr के उदाहरण](angr-examples.md) देखें।
 
 
 
