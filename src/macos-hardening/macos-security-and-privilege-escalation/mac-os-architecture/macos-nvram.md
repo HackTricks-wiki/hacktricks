@@ -1,24 +1,25 @@
-# macOS NVRAM
+# <span class="translation-source-anchor" id="macos-nvram"></span>NVRAM у macOS
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Основна інформація
+## <span class="translation-source-anchor" id="basic-information"></span>Основна інформація
 
-**NVRAM** (Non-Volatile Random-Access Memory) зберігає дані firmware і стан раннього завантаження поза межами звичайної файлової системи macOS. Вплив на security залежить як від змінної, так і від архітектури завантаження:
+**NVRAM** (енергонезалежна пам’ять із довільним доступом) зберігає дані мікропрограми та стан раннього завантаження поза звичайною файловою системою macOS. Вплив на безпеку залежить і від змінної, і від архітектури завантаження:
 
-| Змінна | Призначення / значення для security |
+| Змінна | Призначення / значення для безпеки |
 |---|---|
-| `boot-args` | Аргументи, що передаються kernel. Debug- або security-reducing-аргументи фільтруються, якщо boot policy не дозволяє їх. |
-| `csr-active-config` | SIP bitmask на Intel Mac. На Apple silicon еквівалентна policy зберігається в `LocalPolicy` для кожного тому, а не безпосередньо довіряється цій змінній. |
-| `efi-boot-device` / `efi-boot-device-data` | Ціль завантаження Intel EFI. |
-| `boot-volume` | Стан вибору boot volume на Apple silicon. |
-| `SystemAudioVolume`, `prev-lang:kbd` | Приклади звичайних persistent settings. |
+| `boot-args` | Аргументи, що передаються ядру. Аргументи для налагодження або послаблення безпеки відфільтровуються, якщо політика завантаження їх не дозволяє. |
+| `csr-active-config` | Бітова маска SIP на комп’ютерах Mac з Intel. На Apple silicon відповідна політика міститься в `LocalPolicy` для окремого тому, а не береться безпосередньо з цієї змінної. |
+| `efi-boot-device` / `efi-boot-device-data` | Ціль завантаження EFI на комп’ютерах Mac з Intel. |
+| `boot-volume` | Стан вибору тому завантаження на Apple silicon. |
+| `SystemAudioVolume`, `prev-lang:kbd` | Приклади звичайних постійних налаштувань. |
 
-Важливо розрізняти **дані, збережені в NVRAM**, і **security policy, прийняту boot chain**. На Apple silicon Secure Enclave підписує `LocalPolicy` для кожної групи boot volume; nonce, що зберігається в Secure Storage Component, забезпечує захист від повторного відтворення. Отже, зміна властивості NVRAM із подібною назвою сама по собі не переписує прийняту boot policy.<sup>[[1]](#references)[[4]](#references)</sup>
+Важливо розрізняти **дані, збережені в NVRAM** , і **політику безпеки, прийняту ланцюжком завантаження**. На Apple silicon Secure Enclave підписує `LocalPolicy` для кожної групи томів завантаження; одноразове число, що зберігається в компоненті Secure Storage, захищає від повторного відтворення. Отже, зміна властивості NVRAM із подібною назвою сама по собі не переписує прийняту політику завантаження.<sup>[[1]](#references)[[4]](#references)</sup>
 
-## Доступ до NVRAM із User Space
+## <span class="translation-source-anchor" id="nvram-access-from-user-space"></span>Доступ до NVRAM із простору користувача
 
-### Зчитування та збір базових даних
+### <span class="translation-source-anchor" id="reading-and-baseline-collection"></span>Зчитування та збір базових даних
+
 ```bash
 # List variables (values are separated from names by a tab)
 nvram -p
@@ -36,11 +37,13 @@ ioreg -lw0 -p IODeviceTree -n options
 # Effective SIP status
 csrutil status
 ```
-Не класифікуйте кожен незнайомий ключ як шкідливий. Апаратне забезпечення, recoveryOS, оновлення, Find My та помилки завантаження створюють змінні, що залежать від моделі й версії. Порівнюйте отримані дані з попереднім baseline від **того самого Mac**, а неочікувані бінарні blobs, змінену конфігурацію завантаження або аргументи, що знижують рівень безпеки, розглядайте як напрямки для перевірки, а не як доказ компрометації.
 
-### Запис до NVRAM
+Не вважайте кожен незнайомий ключ зловмисним. Апаратне забезпечення, recoveryOS, оновлення, «Локатор» і помилки завантаження створюють змінні, залежні від моделі та версії. Порівнюйте знімок із попереднім базовим знімком того самого **комп’ютера Mac**, а неочікувані двійкові блоки, змінений вибір завантаження або аргументи, що послаблюють безпеку, розглядайте як зачіпки, а не доказ компрометації.
 
-Root може створювати або змінювати багато звичайних змінних, але захищені змінні додатково залежать від namespace змінної, SIP, правил kernel для конкретної змінної та restricted Apple entitlements. Тому успішне виконання `sudo` для нешкідливого custom key **не** доводить, що процес може змінювати `boot-args`, SIP або змінні system-region.
+### <span class="translation-source-anchor" id="writing-nvram"></span>Записування в NVRAM
+
+Користувач root може створювати або змінювати багато звичайних змінних, але для захищених змінних додатково мають значення простір імен змінної, SIP, правила ядра для кожної змінної та обмежені дозволи Apple. Тому успішне виконання `sudo` для нешкідливого користувацького ключа **не** доводить, що процес може змінювати `boot-args`, SIP або змінні системного регіону.
+
 ```bash
 # Harmless test variable (perform only on a disposable test host)
 sudo nvram HTTest='persistence-value'
@@ -50,33 +53,37 @@ sudo nvram -d HTTest
 # Delete one variable
 sudo nvram -d variable-name
 ```
+
 > [!CAUTION]
-> Уникайте `nvram -c` під час тестування: вона запитує видалення всіх змінних, доступних для видалення, і може змінити поведінку завантаження/відновлення. Деякі змінні доступні лише ядру, захищені entitlement, приховані під час читання або можуть бути видалені лише під час скидання NVRAM.
+> Під час тестування не використовуйте `nvram -c`: ця команда запитує видалення всіх змінних, які можна видалити, і може змінити поведінку завантаження/відновлення. Деякі змінні доступні лише ядру, захищені дозволами, приховані під час читання або можуть бути видалені лише під час скидання NVRAM.
 
-## Entitlements NVRAM і `CS_NVRAM_UNRESTRICTED`
+## <span class="translation-source-anchor" id="nvram-entitlements-and-cs_nvram_unrestricted"></span>Дозволи NVRAM і `CS_NVRAM_UNRESTRICTED`
 
-Під час exec XNU зіставляє `com.apple.rootless.restricted-nvram-variables.heritable` із прапорцем процесу **`CS_NVRAM_UNRESTRICTED`** (`0x00008000`). Це не еквівалентно звичайній перевірці ефективного UID 0. Також існують вужчі приватні entitlements для окремих змінних або операцій.
+Під час exec XNU зіставляє `com.apple.rootless.restricted-nvram-variables.heritable` із прапорцем процесу **`CS_NVRAM_UNRESTRICTED`** (`0x00008000`). Це не те саме, що звичайна перевірка ефективного UID 0. Також існують вужчі приватні дозволи для окремих змінних або операцій.
 
-Перевіряйте entitlements, а не покладайтеся на загальний рядок прапорців, який виводить `codesign`:
+Перевіряйте дозволи, а не покладайтеся на рядок загальних прапорців, який виводить `codesign`:
+
 ```bash
 # Static entitlements embedded in a Mach-O signature
 codesign -d --entitlements :- /path/to/binary 2>&1
 
 # Quickly highlight NVRAM-related entitlements
 codesign -d --entitlements :- /path/to/binary 2>&1 |
-grep -Ei 'nvram|restricted-nvram'
+  grep -Ei 'nvram|restricted-nvram'
 
 # The nvram CLI itself normally asks the IOKit service to enforce the caller's
 # privilege; possession of /usr/sbin/nvram is not an entitlement bypass.
 codesign -d --entitlements :- /usr/sbin/nvram 2>&1
 ```
-Під час аудиту привілейованого helper відстежуйте **фактичну ідентичність клієнта та шлях запиту**. Помилка confused-deputy у service з відповідними entitlement може бути кориснішою за прямий виклик `nvram`, але доступна змінна/операція все одно може бути обмежена XNU.
 
-## Стан Intel SIP проти `LocalPolicy` на Apple Silicon
+Під час аудиту привілейованого допоміжного процесу відстежуйте **фактичну ідентичність клієнта та шлях запиту**. Уразливість confused deputy у службі з відповідними повноваженнями може бути кориснішою, ніж прямий виклик `nvram`, але доступна змінна чи операція все одно можуть бути обмежені XNU.
+
+## <span class="translation-source-anchor" id="intel-sip-state-vs-apple-silicon-localpolicy"></span>Стан SIP на Intel і `LocalPolicy` на Apple Silicon
 
 ### Intel: `csr-active-config`
 
-На Intel `csr-active-config` кодує винятки `CSR_ALLOW_*`. Позиції бітів, що найчастіше мають значення:
+На Intel параметр `csr-active-config` кодує винятки `CSR_ALLOW_*`. Позиції бітів, які зазвичай мають значення:
+
 ```text
 0x001  untrusted kexts                 0x002  unrestricted filesystem
 0x004  task_for_pid                    0x008  kernel debugger
@@ -85,16 +92,20 @@ codesign -d --entitlements :- /usr/sbin/nvram 2>&1
 0x100  any recovery OS                 0x200  unapproved kexts
 0x400  executable-policy override      0x800  unauthenticated root (SSV)
 ```
-Перевірте ефективне налаштування за допомогою `csrutil status`; необроблений вивід `nvram` може використовувати байти з percent-кодуванням у little-endian форматі. Див. [macOS SIP](../macos-security-protections/macos-sip.md), щоб дізнатися про захист і наслідки bypass.
+
+Перевірте чинне налаштування за допомогою `csrutil status`; у виводі `nvram` необроблені дані можуть бути представлені у вигляді байтів у форматі little-endian із кодуванням відсотків. Див. [macOS SIP](../macos-security-protections/macos-sip.md), щоб дізнатися про наслідки для захисту й обходу.
+
 ```bash
 nvram csr-active-config 2>/dev/null
 csrutil status
 ```
-### Apple Silicon: перевірка прийнятої політики завантаження
 
-На Apple silicon `sip0` у підписаному Secure Enclave файлі `LocalPolicy` містить біти політики SIP, які раніше зберігалися в NVRAM. Інші відповідні поля політики: `sip1` (дозволити помилку перевірки root-хешу SSV), `sip2` (не блокувати пам’ять ядра за допомогою CTRR) і `sip3` (вимкнути allowlist `boot-args` в iBoot). Ці поля можна змінювати лише з пов’язаного One True recoveryOS (1TR); увімкнення `sip3` також потребує переходу до Permissive Security.<sup>[[4]](#references)</sup>
+### <span class="translation-source-anchor" id="apple-silicon-inspect-the-accepted-boot-policy"></span>Apple Silicon: перевірка прийнятої політики завантаження
 
-Під час перерахування використовуйте лише операції відображення:
+На Apple silicon поле `sip0` у підписаній Secure Enclave структурі `LocalPolicy` містить біти політики SIP, які раніше зберігалися в NVRAM. Інші важливі поля політики: `sip1` (дозволити збій перевірки кореневого хешу SSV), `sip2` (не блокувати пам’ять ядра за допомогою CTRR) і `sip3` (вимкнути список дозволених значень `boot-args` в iBoot). Змінювати ці поля можна лише з пов’язаної пари One True recoveryOS (1TR); для ввімкнення `sip3` також потрібно перейти на режим Permissive Security.<sup>[[4]](#references)</sup>
+
+Під час переліку використовуйте лише операції перегляду:
+
 ```bash
 # Apple silicon: show the selected volume group's LocalPolicy
 sudo bputil -d
@@ -106,14 +117,16 @@ sudo bputil -e -j
 # Map policy output to APFS volume groups when multiple OSes are installed
 diskutil apfs listVolumeGroups
 ```
+
 > [!WARNING]
-> Не використовуйте параметри `bputil`, що змінюють політику, під час аудиту. Звичайна компрометація macOS не повинна дозволяти непомітно ввімкнути наведені вище поля: шлях downgrade навмисно вимагає фізичного доступу до пов'язаного 1TR і автентифікації власника.<sup>[[4]](#references)</sup>
+> Під час аудиту не використовуйте параметри `bputil`, що змінюють політику. Звичайний злам macOS не повинен давати змогу непомітно ввімкнути наведені вище поля: для переходу на нижчий рівень захисту потрібен фізичний доступ до пов’язаної пари 1TR і автентифікація власника.<sup>[[4]](#references)</sup>
 
-## Security Implications
+## <span class="translation-source-anchor" id="security-implications"></span>Наслідки для безпеки
 
-### `boot-args` як підсилювач після компрометації
+### <span class="translation-source-anchor" id="boot-args-as-a-post-compromise-amplifier"></span>`boot-args` як підсилювач наслідків зламу
 
-Аргументи на кшталт параметрів налагодження ядра, `kcsuffix=development` або `amfi_get_out_of_my_way=1` можуть послабити подальші етапи завантаження, але лише якщо платформа їх приймає. На Apple silicon у режимах Full або Reduced Security iBoot фільтрує аргументи, що знижують рівень безпеки; необмежені аргументи вимагають описаного вище downgrade політики `sip3`. На Intel обмеження NVRAM, що встановлюється SIP, аналогічно не дозволяє вважати root shell автоматичним контролем над `boot-args`.
+Такі аргументи, як параметри налагодження ядра, `kcsuffix=development` або `amfi_get_out_of_my_way=1`, можуть послабити захист на наступних етапах завантаження, але лише якщо платформа їх приймає. На Apple silicon у режимах Full або Reduced Security iBoot фільтрує аргументи, що послаблюють захист; аргументи без обмежень потребують описаного вище переходу політики `sip3` на нижчий рівень захисту. На Intel обмеження SIP для NVRAM так само не дає вважати, що оболонка root автоматично забезпечує контроль над `boot-args`.
+
 ```bash
 # Enumerate, do not assume that a value shown here was accepted by iBoot
 nvram boot-args 2>/dev/null
@@ -123,17 +136,19 @@ sysctl kern.bootargs
 
 # Search for common security-reducing/debug strings
 { nvram boot-args 2>/dev/null; sysctl -n kern.bootargs 2>/dev/null; } |
-grep -Ei 'amfi|cs_enforcement|debug|kcsuffix|keepsyms|ktrace|rc\.trampoline'
+  grep -Ei 'amfi|cs_enforcement|debug|kcsuffix|keepsyms|ktrace|rc\.trampoline'
 ```
-Дивіться [AMFI](../macos-security-protections/macos-amfi-applemobilefileintegrity.md) і [kernel debugging](macos-kernel-extensions.md), а не припускайте, що історичний аргумент поводиться однаково в кожному випуску macOS.
 
-### Виконання `rc.trampoline` на основі NVRAM
+Зверніться до матеріалів про [AMFI](../macos-security-protections/macos-amfi-applemobilefileintegrity.md) та [налагодження ядра](macos-kernel-extensions.md), а не припускайте, що історичний аргумент працює однаково в усіх випусках macOS.
 
-Нещодавні дослідження задокументували конкретний компонент, що використовує дані NVRAM: платформний binary Apple `/System/Library/CoreServices/rc.trampoline`. Коли launchd бачить boot argument `rc.trampoline=1`, це boot task зчитує властивість `apple-trusted-trampoline` з `IODeviceTree:/options`, записує її в тимчасовий executable file, запускає його в призупиненому стані, перевіряє його code-signing state, від’єднує його, а потім відновлює його виконання. Boot task блокує launchd, доки дочірній процес не завершиться.<sup>[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="nvram-backed-rctrampoline-execution"></span>Виконання `rc.trampoline` із даних NVRAM
 
-Це **persistence primitive після downgrade, а не SIP bypass**. Продемонстрований шлях вимагав вимкненого SIP, щоб boot task запустився, а `boot-args` можна було встановити. Дослідження також виявило приблизне обмеження розміру значення у 390 КБ. Його цінність полягає в тому, що executable bytes можуть зберігатися поза звичайною файловою системою та матеріалізуватися під час boot після того, як attacker уже отримав необхідне security downgrade.<sup>[[5]](#references)</sup>
+Нещодавні дослідження задокументували конкретний механізм використання даних NVRAM: платформний двійковий файл Apple `/System/Library/CoreServices/rc.trampoline`. Коли launchd бачить аргумент завантаження `rc.trampoline=1`, це завдання завантаження читає властивість `apple-trusted-trampoline` з `IODeviceTree:/options`, записує її в тимчасовий виконуваний файл, запускає його призупиненим, перевіряє стан підпису коду, від’єднує файл і відновлює його виконання. Це завдання завантаження блокує launchd, доки дочірній процес не завершиться.<sup>[[5]](#references)</sup>
+
+Це **механізм закріплення після зниження рівня захисту, а не обхід SIP**. Для продемонстрованого сценарію потрібно було вимкнути SIP, щоб завдання завантаження виконалося і можна було встановити `boot-args`. У дослідженні також зафіксовано приблизну верхню межу розміру значення — 390 КБ. Її цінність полягає в тому, що виконувані байти можуть зберігатися поза звичайною файловою системою та матеріалізуватися під час завантаження після того, як зловмисник уже отримав необхідне зниження рівня захисту.<sup>[[5]](#references)</sup>
 
 Шукайте обидва необхідні артефакти та подію launchd:
+
 ```bash
 # Print names only so a large binary value is not dumped to the terminal
 nvram -p | cut -f1 | grep -E '^(apple-trusted-trampoline|boot-args)$'
@@ -141,14 +156,16 @@ nvram boot-args 2>/dev/null | grep -F 'rc.trampoline='
 
 # The research-observed execution produces an rc.trampoline boot-task event
 log show --last 30d --style compact \
---predicate 'eventMessage CONTAINS[c] "rc.trampoline"'
+  --predicate 'eventMessage CONTAINS[c] "rc.trampoline"'
 ```
-Довільні користувацькі змінні NVRAM в іншому випадку є лише **сховищем**: вони нічого не виконують, якщо їх не використовує прошивка, компонент завантаження Apple або окремий механізм persistence. Це розрізнення запобігає перебільшенню значення такого маркера, як `nvram attacker-config=...`, до виконання коду прошивки.
 
-## Скрипт Enumeration
+Довільні користувацькі змінні NVRAM — це лише **сховище**: вони нічого не виконують, якщо їх не використовує прошивка, завантажувальний компонент Apple або окремий механізм закріплення. Це розрізнення допомагає не перебільшувати значення маркера на кшталт `nvram attacker-config=...`, подаючи його як виконання коду прошивки.
+
+## <span class="translation-source-anchor" id="enumeration-script"></span>Скрипт переліку
 
 <details>
 <summary>Аудит NVRAM і політики завантаження Apple silicon</summary>
+
 ```bash
 #!/bin/bash
 set -u
@@ -169,26 +186,27 @@ nvram csr-active-config 2>/dev/null || echo 'csr-active-config: <not set/readabl
 
 echo '[*] High-signal NVRAM names:'
 nvram -p 2>/dev/null | cut -f1 |
-grep -E '^(apple-trusted-trampoline|boot-args|csr-active-config|efi-boot-device(-data)?|boot-volume)$' || true
+  grep -E '^(apple-trusted-trampoline|boot-args|csr-active-config|efi-boot-device(-data)?|boot-volume)$' || true
 
 echo '[*] rc.trampoline log evidence:'
 log show --last 30d --style compact \
---predicate 'eventMessage CONTAINS[c] "rc.trampoline"' 2>/dev/null | tail -20
+  --predicate 'eventMessage CONTAINS[c] "rc.trampoline"' 2>/dev/null | tail -20
 
 if [[ "$(uname -m)" == 'arm64' ]] && command -v bputil >/dev/null; then
-echo '[*] Apple silicon LocalPolicy (read-only display):'
-bputil -d -j 2>&1
+  echo '[*] Apple silicon LocalPolicy (read-only display):'
+  bputil -d -j 2>&1
 fi
 ```
+
 </details>
 
 
 
-## References
+## <span class="translation-source-anchor" id="references"></span>Джерела
 
-- [1] [Посібник з безпеки платформи Apple — процес завантаження](https://support.apple.com/guide/security/boot-process-secac71d5623/web)
+- [1] [Посібник із безпеки платформ Apple — процес завантаження](https://support.apple.com/guide/security/boot-process-secac71d5623/web)
 - [2] [Оновлення безпеки Apple — CVE, пов’язані з NVRAM](https://support.apple.com/en-us/HT201222)
 - [3] [Duo Labs — безпека Apple T2](https://duo.com/labs/research/apple-t2-xpc)
-- [4] [Безпека платформи Apple — вміст файлу LocalPolicy для Mac з Apple silicon](https://support.apple.com/guide/security/contents-a-localpolicy-file-mac-apple-silicon-secc745a0845/web)
-- [5] [Beyond the good ol' LaunchAgents — Persistence через NVRAM за допомогою apple-trusted-trampoline](https://theevilbit.github.io/beyond/beyond_0035/)
+- [4] [Безпека платформ Apple — вміст файла LocalPolicy для Mac з Apple silicon](https://support.apple.com/guide/security/contents-a-localpolicy-file-mac-apple-silicon-secc745a0845/web)
+- [5] [Не лише звичні LaunchAgents — закріплення через NVRAM за допомогою apple-trusted-trampoline](https://theevilbit.github.io/beyond/beyond_0035/)
 {{#include ../../../banners/hacktricks-training.md}}
