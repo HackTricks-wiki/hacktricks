@@ -715,26 +715,55 @@ jobs:
               cat "$RUNNER_TEMP/failed-translation-pages.txt"
             fi
           fi
-          set +e
-          "${backlog[@]}" verify "${scope[@]}" "${verify_options[@]}" 2>&1 | tee "$RUNNER_TEMP/backlog-verify.log"
-          verify_status=${PIPESTATUS[0]}
-          set -e
-          if (( verify_status != 0 )); then
-            python - "$RUNNER_TEMP/backlog-verify.log" "$RUNNER_TEMP/failed-translation-pages.txt" <<'PY'
+          while true; do
+            set +e
+            "${backlog[@]}" verify "${scope[@]}" "${verify_options[@]}" 2>&1 | tee "$RUNNER_TEMP/backlog-verify.log"
+            verify_status=${PIPESTATUS[0]}
+            set -e
+            if (( verify_status == 0 )); then
+              break
+            fi
+            if [[ "$RETRY_ONLY" != true ]]; then
+              exit "$verify_status"
+            fi
+            if python - "$RUNNER_TEMP/backlog-verify.log" "$RUNNER_TEMP/failed-translation-pages.txt" "$RUNNER_TEMP/successful-translation-pages.txt" <<'PY'
           import re
           import sys
           from pathlib import Path
 
           log = Path(sys.argv[1]).read_text(errors="replace")
           rejected = Path(sys.argv[2])
+          successful = Path(sys.argv[3])
           pattern = re.compile(r"^[a-z]{2}: (src/.*?) failed chapter validation:", re.MULTILINE)
           paths = pattern.findall(log)
-          if paths:
-              existing = rejected.read_text().splitlines() if rejected.exists() else []
-              rejected.write_text("".join(f"{path}\n" for path in dict.fromkeys([*existing, *paths])))
+          if not paths:
+              raise SystemExit(2)
+          existing = rejected.read_text().splitlines() if rejected.exists() else []
+          rejected.write_text("".join(f"{path}\n" for path in dict.fromkeys([*existing, *paths])))
+          failed = set(paths)
+          previous = successful.read_text().splitlines()
+          remaining = [path for path in previous if path not in failed]
+          if len(remaining) == len(previous):
+              raise SystemExit(3)
+          successful.write_text("".join(f"{path}\n" for path in remaining))
           PY
-            exit "$verify_status"
-          fi
+            then
+              record_status=0
+            else
+              record_status=$?
+            fi
+            if (( record_status != 0 )); then
+              echo "Final translation validation failed without a removable rejected chapter" >&2
+              exit "$verify_status"
+            fi
+            if [[ ! -s "$RUNNER_TEMP/successful-translation-pages.txt" ]]; then
+              echo "No requested chapter passed final chapter validation" >&2
+              exit "$verify_status"
+            fi
+            export INPUT_FILES="$(paste -sd, "$RUNNER_TEMP/successful-translation-pages.txt")"
+            echo "INPUT_FILES=$INPUT_FILES" >> "$GITHUB_ENV"
+            echo "::warning::Publishing validated chapters and retrying rejected chapters separately"
+          done
 
       - name: Build mdBook
         id: build
