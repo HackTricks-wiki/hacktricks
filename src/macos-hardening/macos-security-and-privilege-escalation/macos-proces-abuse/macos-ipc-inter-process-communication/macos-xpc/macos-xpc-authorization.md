@@ -185,7 +185,7 @@ static NSString * kCommandKeyAuthRightDesc    = @"authRightDescription";
 
 Існують різні рівні доступу, що визначають, хто може мати право. Деякі з них визначені у [AuthorizationDB.h](https://github.com/aosm/Security/blob/master/Security/libsecurity_authorization/lib/AuthorizationDB.h) (їх [повний перелік наведено тут](https://www.dssw.co.uk/reference/authorization-rights/)), але коротко:<sup>[[9]](#references)[[10]](#references)</sup>
 
-<table><thead><tr><th width="284.3333333333333">Name</th><th width="165">Value</th><th>Description</th></tr></thead><tbody><tr><td><code>kAuthorizationRuleClassAllow</code></td><td><code>allow</code></td><td>Anyone</td></tr><tr><td><code>kAuthorizationRuleClassDeny</code></td><td><code>deny</code></td><td>Nobody</td></tr><tr><td><code>kAuthorizationRuleIsAdmin</code></td><td><code>is-admin</code></td><td>Current user needs to be an admin (inside admin group)</td></tr><tr><td><code>kAuthorizationRuleAuthenticateAsSessionUser</code></td><td><code>authenticate-session-owner</code></td><td>Ask user to authenticate.</td></tr><tr><td><code>kAuthorizationRuleAuthenticateAsAdmin</code></td><td><code>authenticate-admin</code></td><td>Ask user to authenticate. He needs to be an admin (inside admin group)</td></tr><tr><td><code>kAuthorizationRightRule</code></td><td><code>rule</code></td><td>Specify rules</td></tr><tr><td><code>kAuthorizationComment</code></td><td><code>comment</code></td><td>Specify some extra comments on the right</td></tr></tbody></table>
+<table><thead><tr><th width="284.3333333333333">Назва</th><th width="165">Значення</th><th>Опис</th></tr></thead><tbody><tr><td><code>kAuthorizationRuleClassAllow</code></td><td><code>allow</code></td><td>Будь-хто</td></tr><tr><td><code>kAuthorizationRuleClassDeny</code></td><td><code>deny</code></td><td>Ніхто</td></tr><tr><td><code>kAuthorizationRuleIsAdmin</code></td><td><code>is-admin</code></td><td>Поточний користувач має бути адміністратором (у групі адміністраторів)</td></tr><tr><td><code>kAuthorizationRuleAuthenticateAsSessionUser</code></td><td><code>authenticate-session-owner</code></td><td>Попросіть користувача автентифікуватися.</td></tr><tr><td><code>kAuthorizationRuleAuthenticateAsAdmin</code></td><td><code>authenticate-admin</code></td><td>Попросіть користувача автентифікуватися. Він має бути адміністратором (у групі адміністраторів)</td></tr><tr><td><code>kAuthorizationRightRule</code></td><td><code>rule</code></td><td>Укажіть правила</td></tr><tr><td><code>kAuthorizationComment</code></td><td><code>comment</code></td><td>Укажіть додаткові примітки праворуч</td></tr></tbody></table>
 
 ### <span class="translation-source-anchor" id="rights-verification"></span>Перевірка прав
 
@@ -270,7 +270,7 @@ security authorizationdb read com.apple.safaridriver.allow
    - Якщо користувач працює від імені root (тобто має розширені права), а для цього ключа встановлено значення `true`, він потенційно може отримати це право без додаткової автентифікації. Однак зазвичай для отримання статусу root уже потрібна автентифікація, тож для більшості користувачів це не означає повну відсутність автентифікації.
 3. **'власник-сеансу': 'true'**
    - Якщо встановити значення `true`, власник сеансу (користувач, який зараз увійшов у систему) автоматично отримає це право. Це може усунути потребу в додатковій автентифікації, якщо користувач уже ввійшов у систему.
-4. **'shared': 'true'**
+4. **'спільний': 'істина'**
    - Цей ключ не надає права без автентифікації. Натомість, якщо встановити значення `true`, це означає, що після автентифікації право можна спільно використовувати в кількох процесах без повторної автентифікації для кожного з них. Однак для первинного надання права все одно потрібна автентифікація, якщо не поєднати цей ключ з іншими, наприклад `'authenticate-user': 'false'`.
 
 Щоб отримати перелік цікавих прав, можна [**скористатися цим скриптом**](https://gist.github.com/carlospolop/96ecb9e385a4667b9e40b24e878652f9):
@@ -463,7 +463,7 @@ int main(void) {
 
 - [1] [Apple Developer — EvenBetterAuthorizationSample](https://developer.apple.com/library/archive/samplecode/EvenBetterAuthorizationSample/Introduction/Intro.html) ([дзеркало на GitHub](https://github.com/brenwell/EvenBetterAuthorizationSample))
 - [2] [Apple Developer — служби авторизації](https://developer.apple.com/documentation/security/authorization-services)
-- [3] [Apple Developer — `AuthorizationCopyRights`](https://developer.apple.com/documentation/security/authorizationcopyrights(_:_:_:_:_:))
+- [3] [Розробник Apple — `AuthorizationCopyRights`](https://developer.apple.com/documentation/security/authorizationcopyrights(_:_:_:_:_:))
 - [4] [CVE-2024-4395: підвищення привілеїв у Jamf Compliance Editor](https://khronokernel.com/macos/2024/05/01/CVE-2024-4395.html)
 - [5] [CVE-2025-25251: вразливість підвищення привілеїв у FortiClient для Mac](https://www.sentinelone.com/vulnerability-database/cve-2025-25251/)
 - [6] [CVE-2025-65842 – локальне підвищення привілеїв через службу XPC Acustica Audio HelperTool в Aquarius Desktop на macOS](https://almightysec.com/helpertool-xpc-service-local-privilege-escalation/)
