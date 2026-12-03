@@ -50,6 +50,7 @@
     "src/binary-exploitation/libc-heap/house-of-rabbit.md": "ae9c5a810cb74295d897fe7d22cd8403196aaacf",
     "src/binary-exploitation/libc-heap/large-bin-attack.md": "0ec574ab07b3199b55eb879b7d917cb85e6c18ef",
     "src/binary-exploitation/libc-heap/off-by-one-overflow.md": "8608abe12c4510bfbde68ab53e3f3d22ccb4682e",
+    "src/binary-exploitation/libc-heap/unlink-attack.md": "80deecc85ef8132f9bb5c9da302ad6256ad6b61b",
     "src/binary-exploitation/libc-heap/use-after-free/first-fit.md": "b738ad4eb9fcdfe1c5fda57b9d03d1b349454e2f",
     "src/binary-exploitation/linux-kernel-exploitation/af-unix-msg-oob-uaf-skb-primitives.md": "4302b80738982598e2c25900dd6206c11b23b023",
     "src/binary-exploitation/linux-kernel-exploitation/android-binder-transaction-cleanup-uaf.md": "c4bcd5ee7aaeb66a7228380cae1c39530b531a89",
