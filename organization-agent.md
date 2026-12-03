@@ -2,17 +2,18 @@
 
 ## Principles
 
-- One home per mechanism; link entry points; split by task, not size.
+- One home per mechanism; link entry points; split by task.
 - Main owns general techniques; Cloud provider/IAM; link by public URL.
-- Removed chapters need content/link preservation and whole-page redirects.
+- Removed chapters need preservation and redirects.
 
 ## Canonical boundaries
 
 - Board/fault/side-channel/signal → Hardware; firmware/radio distinct.
+- SSDP/UPnP/IGD/EvilSSDP → `src/network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md`; 1900/UDP entry; methodology/AD link there.
 - Rlogin/Rsh trusted-host → `src/network-services-pentesting/pentesting-rlogin.md`; Rexec separate.
 - SCMR execution (PsExec, WinExec, SMBExec, SCMExec, SharpMove) → `src/windows-hardening/lateral-movement/psexec-and-winexec.md`; scheduler/DCOM/WMI/WinRM/RDP separate.
 - POSIX CPU timer TOCTOU/ptrace → `src/binary-exploitation/linux-kernel-exploitation/posix-cpu-timers-toctou-cve-2025-38352.md`; Linux links to Binary.
-- AI serving → `src/AI/AI-Model-Tools-and-Platforms.md`; Burp MCP review → `src/pentesting-web/burp-mcp.md` under Burp Suite; MCP server testing stays AI.
+- AI serving → `src/AI/AI-Model-Tools-and-Platforms.md`; Burp MCP → `src/pentesting-web/burp-mcp.md`; MCP server testing stays AI.
 - WebRTC media-server DTLS/ICE race DoS → `src/network-services-pentesting/webrtc-media-server-dtls-race-dos.md`; TURN relay distinct.
 - OT safety → `src/industrial-control-systems/README.md`; Modbus → `src/network-services-pentesting/pentesting-modbus.md`; OPC UA/BACnet in Network.
 - Android acquisition/imaging/LiME → `src/generic-methodologies-and-resources/basic-forensic-methodology/android-forensics.md`; Mobile owns app testing; malware separate.
@@ -36,10 +37,10 @@
 - Keras `.keras`/HDF5 deserialization, Lambda/gadgets, pickle allowlisting → `src/AI/keras-model-deserialization-rce-and-gadget-hunting.md`; AI Models RCE is the overview. Python/Linux sudo link to the deep dive.
 - WSGI/uWSGI, Zabbix, CCTV → Network 80/443; SSRF links WSGI.
 - Python expression-evaluation probe → `src/generic-methodologies-and-resources/python/bypass-python-sandboxes/README.md#python-expression-evaluation-probe`; web entry links directly there.
-- Remote MCP testing → `src/AI/AI-MCP-Servers.md#remote-mcp-server-testing-workflow`; local CLI delivery → `src/generic-methodologies-and-resources/phishing-methodology/ai-agent-abuse-local-ai-cli-tools-and-mcp.md`.
+- Remote MCP → `src/AI/AI-MCP-Servers.md#remote-mcp-server-testing-workflow`; local CLI delivery → `src/generic-methodologies-and-resources/phishing-methodology/ai-agent-abuse-local-ai-cli-tools-and-mcp.md`.
 - eSIM/eUICC, Java Card and OTA/APDU → `src/mobile-pentesting/esim-javacard-exploitation.md`; modem/IMS stays in `android-app-pentesting/baseband-and-soc-isolation-exploitation.md`.
 - Android interception: CA/proxy → `src/mobile-pentesting/android-app-pentesting/install-burp-certificate.md`; APK user-CA trust → sibling `make-apk-accept-ca-certificate.md`; pinning → sibling `android-anti-instrumentation-and-ssl-pinning-bypass.md`.
-- Android rooting-framework manager auth bypass (KernelSU/Magisk; rooted app foothold) → `src/mobile-pentesting/android-app-pentesting/android-rooting-frameworks-manager-auth-bypass-syscall-hook.md`; Linux privesc links directly, kernel exploits remain Binary.
+- Rooting-framework manager auth bypass → `src/mobile-pentesting/android-app-pentesting/android-rooting-frameworks-manager-auth-bypass-syscall-hook.md`; Linux links there; kernel exploits stay Binary.
 - vManage local ConfD/REST/import → `src/network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md`; UDP/12346 separate.
 - macOS AppleDouble/ACL quarantine → `src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-fs-tricks/macos-appledouble-acl-quarantine-bypass.md`; FS Tricks/Gatekeeper link; Gatekeeper keeps other variants.
 - macOS interpreter startup (PHP, Lua, Julia, Octave, R, Ruby, Erlang/Elixir) → `src/macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/macos-interpreter-startup-file-injection.md`; prerequisites under headings; distinct from shell/Python/PowerShell.
@@ -65,10 +66,10 @@
 - JSP `getContextPath()` XSS → `src/pentesting-web/xss-cross-site-scripting/README.md#jsp-context-path-resource-url-manipulation`; 80/443 and Tomcat link there.
 
 - Cookie-bomb → Cookies; `onerror` → XS-Leaks.
-- SS-Leaks → `src/pentesting-web/dangling-markup-html-scriptless-injection/README.md#same-site-leaks-ss-leaks`, not XS-Leaks.
+- SS-Leaks → `src/pentesting-web/dangling-markup-html-scriptless-injection/README.md#same-site-leaks-ss-leaks` (not XS-Leaks).
 
 ## Deferred
 
-- Audit mixed `network-services-pentesting/pentesting-web/` only with clear task homes.
-- Blockchain/Privacy cryptocurrency need a union audit.
-- Windows controls: union-audit AppLocker/EFS/gMSA/LAPS/CLM before merges.
+- Audit mixed `network-services-pentesting/pentesting-web/` by task.
+- Union-audit Blockchain/Privacy cryptocurrency.
+- Union-audit Windows AppLocker/EFS/gMSA/LAPS/CLM before merges.
