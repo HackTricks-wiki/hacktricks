@@ -127,7 +127,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: b8aa32d56391a528bb32fbeeb4d15dc7ac0e70cd
+  SHARED_TRANSLATOR_REF: d785c03b1dd0fb8ab70950982261aa5705fa7fb7
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -920,12 +920,19 @@ jobs:
               aws s3 cp "book/$image" "s3://hacktricks-wiki/$BRANCH/$image" --no-progress
             fi
           done < /tmp/requested-images.txt
+          pre_guard_head=$(git rev-parse HEAD)
           python /tmp/translation_backlog.py list-rendered-chapters --language "$BRANCH" \
             --source-ref "$SOURCE_REF" --extra-env INPUT_FILES --published-bucket hacktricks-wiki \
             --rejected-file "$RUNNER_TEMP/failed-translation-pages.txt" > /tmp/requested-html.txt
+          if ! git diff --quiet -- src; then
+            git add -- src
+            git commit -m "Preserve published $BRANCH chapter bookmarks"
+          fi
           if [[ "$PUBLISH_REVIEWED" != true ]]; then
             base=$(cat "$RUNNER_TEMP/chapter-translation-base")
             bash /tmp/push_branch_with_retry.sh "$BRANCH" --validated-base "$base"
+          elif [[ "$(git rev-parse HEAD)" != "$pre_guard_head" ]]; then
+            git push --force-with-lease="refs/heads/$BRANCH:$pre_guard_head" origin "HEAD:refs/heads/$BRANCH"
           fi
           python /tmp/translation_backlog.py verify-publish-revision --language "$BRANCH"
           paths=()
