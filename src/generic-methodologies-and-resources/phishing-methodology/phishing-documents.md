@@ -215,7 +215,7 @@ Typical flow implemented by the .lnk PowerShell one-liner:
 1) Locate the original ZIP in common paths: Desktop, Downloads, Documents, %TEMP%, %ProgramData%, and the parent of the current working directory.
 2) Read the ZIP bytes and find a hardcoded marker (e.g., xFIQCV). Everything after the marker is the embedded PowerShell payload.
 3) Copy the ZIP to %ProgramData%, extract there, and open the decoy .docx to appear legitimate.
-4) Bypass AMSI for the current process: [System.Management.Automation.AmsiUtils]::amsiInitFailed = $true
+4) Bypass AMSI for the current process: `[System.Management.Automation.AmsiUtils]::amsiInitFailed = $true`
 5) Deobfuscate the next stage (e.g., remove all # characters) and execute it in memory.
 
 Example PowerShell skeleton to carve and run the embedded stage:
@@ -251,7 +251,7 @@ Persistence used in the same chain
 Hunting/IOCs
 - ZIP files containing the ASCII marker string (e.g., xFIQCV) appended to the archive data.
 - .lnk that enumerates parent/user folders to locate the ZIP and opens a decoy document.
-- AMSI tampering via [System.Management.Automation.AmsiUtils]::amsiInitFailed.
+- AMSI tampering via `[System.Management.Automation.AmsiUtils]::amsiInitFailed`.
 - Long-running business threads ending with links hosted under trusted PaaS domains.
 
 ## LNK decoy-first staging → scheduled-task persistence → trusted CPL side-loading
