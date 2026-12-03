@@ -33,9 +33,11 @@ def should_handle_event(name, event):
 
 
 def gh_json(arguments):
+    read_token = os.environ.get("GH_READ_TOKEN")
+    read_env = {**os.environ, "GH_TOKEN": read_token} if read_token else None
     for attempt in range(1, 6):
         result = subprocess.run(
-            ["gh", *arguments], capture_output=True, text=True, check=False
+            ["gh", *arguments], capture_output=True, text=True, check=False, env=read_env
         )
         if result.returncode == 0:
             try:

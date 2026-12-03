@@ -1,8 +1,9 @@
 name: Dispatch book PR agents
 
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize, edited, ready_for_review]
+  workflow_run:
+    workflows: ["PR Event"]
+    types: [completed]
   push:
     branches: [master]
   schedule:
@@ -84,8 +85,20 @@ jobs:
               } else {
                 await route(number, true);
               }
-            } else if (context.eventName === 'pull_request_target') {
-              await route(context.payload.pull_request.number, true);
+            } else if (context.eventName === 'workflow_run') {
+              const run = context.payload.workflow_run;
+              if (run.event === 'pull_request') {
+                const numbers = new Set((run.pull_requests || []).map(pr => pr.number));
+                if (!numbers.size) {
+                  const associated = await github.paginate(github.rest.repos.listPullRequestsAssociatedWithCommit, {
+                    ...source, commit_sha: run.head_sha, per_page: 100
+                  });
+                  for (const pr of associated) {
+                    if (pr.base?.repo?.full_name === `${source.owner}/${source.repo}`) numbers.add(pr.number);
+                  }
+                }
+                for (const number of numbers) await route(number, true);
+              }
             } else {
               const prs = await github.paginate(github.rest.pulls.list, {
                 ...source, state: 'open', per_page: 100

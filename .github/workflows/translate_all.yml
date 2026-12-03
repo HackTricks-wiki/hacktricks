@@ -127,7 +127,7 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: ab9231f2c55d3303deb1be620206569f9cc570b9
+  SHARED_TRANSLATOR_REF: b8aa32d56391a528bb32fbeeb4d15dc7ac0e70cd
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -921,7 +921,8 @@ jobs:
             fi
           done < /tmp/requested-images.txt
           python /tmp/translation_backlog.py list-rendered-chapters --language "$BRANCH" \
-            --source-ref "$SOURCE_REF" --extra-env INPUT_FILES --published-bucket hacktricks-wiki > /tmp/requested-html.txt
+            --source-ref "$SOURCE_REF" --extra-env INPUT_FILES --published-bucket hacktricks-wiki \
+            --rejected-file "$RUNNER_TEMP/failed-translation-pages.txt" > /tmp/requested-html.txt
           if [[ "$PUBLISH_REVIEWED" != true ]]; then
             base=$(cat "$RUNNER_TEMP/chapter-translation-base")
             bash /tmp/push_branch_with_retry.sh "$BRANCH" --validated-base "$base"
@@ -980,7 +981,7 @@ jobs:
           key: ${{ steps.translation-drafts.outputs.cache-primary-key }}
 
       - name: Report rejected chapters after publishing validated chapters
-        if: ${{ inputs.retry_only && !inputs.publish_reviewed }}
+        if: ${{ inputs.retry_only }}
         shell: bash
         run: |
           if [[ ! -s "$RUNNER_TEMP/failed-translation-pages.txt" ]]; then
@@ -991,7 +992,7 @@ jobs:
           exit 1
 
       - name: Upload rejected chapter list
-        if: ${{ always() && inputs.retry_only && !inputs.publish_reviewed }}
+        if: ${{ always() && inputs.retry_only }}
         uses: actions/upload-artifact@v7
         with:
           name: rejected-chapters-${{ matrix.branch }}
@@ -1011,9 +1012,6 @@ jobs:
         if: ${{ failure() && !cancelled() && inputs.retry_only }}
         shell: bash
         run: |
-          if [[ -s "$RUNNER_TEMP/failed-translation-pages.txt" ]]; then
-            exit 0
-          fi
           PYTHONPATH=/tmp python - <<'PY'
           import os
           import shutil
@@ -1021,7 +1019,9 @@ jobs:
           from translation_backlog import retry_paths
 
           root = Path(os.environ["RUNNER_TEMP"], "translation-diagnostics", os.environ["BRANCH"])
-          for name in retry_paths(os.environ["INPUT_FILES"]):
+          rejected = Path(os.environ["RUNNER_TEMP"], "failed-translation-pages.txt")
+          names = retry_paths(rejected.read_text()) if rejected.is_file() and rejected.stat().st_size else retry_paths(os.environ["INPUT_FILES"])
+          for name in names:
               chapter = Path(name)
               if chapter.is_file():
                   target = root / chapter
