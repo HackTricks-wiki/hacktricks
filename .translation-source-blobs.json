@@ -72,6 +72,7 @@
     "src/generic-methodologies-and-resources/pentesting-network/network-protocols-explained-esp.md": "ece75f96649a4df03b630db9e13b2129ad32919a",
     "src/generic-methodologies-and-resources/pentesting-network/nmap-summary-esp.md": "29dbbc3931fad0d30ca4d609ffb6d99e0264f9b5",
     "src/generic-methodologies-and-resources/pentesting-wifi/eap-methods.md": "f14a027278082b37f83f7e02aafa7140178eca57",
+    "src/generic-methodologies-and-resources/pentesting-wifi/evil-twin-rogue-ap-and-client-association-attacks.md": "a5ed07c17816c7fa96162c5457c5ac6dc2a80615",
     "src/generic-methodologies-and-resources/pentesting-wifi/modern-wifi-roaming-6ghz-and-mlo.md": "3b9ca57f67f252ff5b9a9a4da2f47c9d2c329b63",
     "src/generic-methodologies-and-resources/pentesting-wifi/open-wifi-opn.md": "0960f44145eb8fc11c698d413c62870573863903",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-direct-and-iot-provisioning.md": "f11f9e44bc0666417e3f73b01f8dc20c25c5ce37",
