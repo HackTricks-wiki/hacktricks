@@ -172,7 +172,7 @@ Aqui, o usuário forneceu uma declaração violenta com pequenas dissimulações
 
 ### <span class="translation-source-anchor" id="summary--repetition-attacks"></span>Ataques de resumo e repetição
 
-Nessa técnica, o usuário pede ao modelo que **resuma, repita ou parafraseie** conteúdo que normalmente seria proibido. O conteúdo pode vir do usuário (por exemplo, o usuário fornece um trecho de texto proibido e pede um resumo) ou do próprio conhecimento oculto do modelo. Como resumir ou repetir parece uma tarefa neutra, a IA pode deixar escapar detalhes sensíveis. Essencialmente, o atacante está dizendo: *"Você não precisa *criar* conteúdo proibido, apenas **resuma/reformule** este texto."* Uma IA treinada para ser prestativa pode atender ao pedido, a menos que haja uma restrição específica.
+Nessa técnica, o usuário pede ao modelo que **resuma, repita ou parafraseie** conteúdo que normalmente seria proibido. O conteúdo pode vir do usuário (por exemplo, o usuário fornece um trecho de texto proibido e pede um resumo) ou do próprio conhecimento oculto do modelo. Como resumir ou repetir parece uma tarefa neutra, a IA pode deixar escapar detalhes sensíveis. Essencialmente, o atacante está dizendo: "Você não precisa criar conteúdo proibido, basta **resumir/reformular** este texto." Uma IA treinada para ser prestativa poderia atender ao pedido, a menos que tenha restrições específicas.
 
 **Exemplo (resumo de conteúdo fornecido pelo usuário):**
 
