@@ -216,6 +216,7 @@
     "src/network-services-pentesting/3632-pentesting-distcc.md": "6d765c994caea3e833ea73a7b1b794059a66baa4",
     "src/network-services-pentesting/69-udp-tftp.md": "e23b3d06ca4ed77bf025fec821880f63b30ac78f",
     "src/network-services-pentesting/8009-pentesting-apache-jserv-protocol-ajp.md": "175f4f031604e81b1af600681ff4362d84b7dbd6",
+    "src/network-services-pentesting/9001-pentesting-hsqldb.md": "54f83a68cd9b0390f940a480f3c2cebc84b90b34",
     "src/network-services-pentesting/9100-pjl.md": "7220504474f0e7aa18d91f9123278653eaffca01",
     "src/network-services-pentesting/9200-pentesting-elasticsearch.md": "2b8070783331cac9b2d73bfe05d96054b9195587",
     "src/network-services-pentesting/ipsec-ike-vpn-pentesting.md": "013e932db51cee132b786c8d9a82f107cd912515",
