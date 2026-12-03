@@ -112,6 +112,7 @@
     "src/pentesting-web/rsql-injection.md": "fa0635990ca1b33813b7c516a9846a876a9293f2",
     "src/pentesting-web/saml-attacks/saml-basics.md": "d0b9072a7cce8aadf0cc5637493e859398c263e6",
     "src/pentesting-web/sql-injection/mssql-injection.md": "3e773a09a09423508b2f588a2194bb6d00a92e31",
+    "src/pentesting-web/ssti-server-side-template-injection/README.md": "e86b580d03fdaead8d39892e9a5412ed8d453833",
     "src/pentesting-web/xss-cross-site-scripting/dom-clobbering.md": "4669b26533ead121d3d823f83d01b2e31f05bcab",
     "src/privacy/anonymous-payment-techniques.md": "76e84e4e2d29040b5cb7f724286af6852f029f9d",
     "src/privacy/financial-obfuscation-tradecraft.md": "4ac638c4da9b27a94326158361d37795f4feb595",
