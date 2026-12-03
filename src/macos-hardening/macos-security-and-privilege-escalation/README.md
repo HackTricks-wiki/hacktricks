@@ -1,19 +1,19 @@
-# Sicurezza di macOS ed escalation dei privilegi
+# <span class="translation-source-anchor" id="macos-security--privilege-escalation"></span>Sicurezza di macOS ed escalation dei privilegi
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Nozioni di base su MacOS
+## <span class="translation-source-anchor" id="basic-macos"></span>Nozioni di base su macOS
 
-Se non hai familiarità con macOS, dovresti iniziare imparando le basi di macOS:
+Se non hai familiarità con macOS, inizia dalle nozioni di base e dai riferimenti sulla risposta agli incidenti, sull’analisi dei malware e sui comandi elencati di seguito.<sup>[[1]](#references)</sup><sup>[[2]](#references)</sup><sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 
-- **file e permessi** speciali di macOS:
+- **File e autorizzazioni** speciali di macOS:
 
 
 {{#ref}}
 macos-files-folders-and-binaries/
 {{#endref}}
 
-- **utenti** comuni di macOS
+- **Utenti** comuni di macOS
 
 
 {{#ref}}
@@ -27,105 +27,105 @@ macos-users.md
 macos-applefs.md
 {{#endref}}
 
-- L'**architettura** del k**ernel**
+- L’**architettura** del **kernel**
 
 
 {{#ref}}
 mac-os-architecture/
 {{#endref}}
 
-- **servizi e protocolli di rete** comuni di macOS
+- **Servizi e protocolli di rete** comuni di macOS
 
 
 {{#ref}}
 macos-protocols.md
 {{#endref}}
 
-- macOS **Opensource**: [https://opensource.apple.com/](https://opensource.apple.com/)
-- Per scaricare un `tar.gz`, modifica un URL come [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) in [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
+- macOS **open source** : [https://opensource.apple.com/](https://opensource.apple.com/)
+  - Per scaricare un file `tar.gz`, modifica un URL come [https://opensource.apple.com/**source**/dyld/](https://opensource.apple.com/source/dyld/) in [https://opensource.apple.com/**tarballs**/dyld/**dyld-852.2.tar.gz**](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz)
 
-### MacOS MDM
+### <span class="translation-source-anchor" id="macos-mdm"></span>MDM di macOS
 
-Nelle aziende, i sistemi **macOS** saranno molto probabilmente **gestiti con un MDM**. Pertanto, dal punto di vista di un attaccante, è interessante sapere **come funziona**:
+Negli ambienti aziendali, i sistemi macOS sono spesso gestiti tramite la gestione dei dispositivi mobili (MDM). Dal punto di vista di un aggressore, è quindi utile capire come funziona l’MDM:
 
 
 {{#ref}}
 ../macos-red-teaming/macos-mdm/
 {{#endref}}
 
-### MacOS - Ispezione, debugging e fuzzing
+### <span class="translation-source-anchor" id="macos---inspecting-debugging-and-fuzzing"></span>Ispezione, debug e fuzzing di macOS
 
 
 {{#ref}}
 macos-apps-inspecting-debugging-and-fuzzing/
 {{#endref}}
 
-## Protezioni di sicurezza di MacOS
+## <span class="translation-source-anchor" id="macos-security-protections"></span>Protezioni di sicurezza di macOS
 
 
 {{#ref}}
 macos-security-protections/
 {{#endref}}
 
-## Superficie di attacco
+## <span class="translation-source-anchor" id="attack-surface"></span>Superficie di attacco
 
-### Permessi dei file
+### <span class="translation-source-anchor" id="file-permissions"></span>Autorizzazioni dei file
 
-Se un **processo in esecuzione come root scrive** un file che può essere controllato da un utente, quest'ultimo potrebbe sfruttare la situazione per **escalare i privilegi**.\
-Ciò potrebbe verificarsi nelle seguenti situazioni:
+Se un **processo eseguito come root scrive** un file controllabile da un utente, quest’ultimo potrebbe sfruttare la situazione per **escalare i privilegi**.\
+Ciò potrebbe verificarsi nei seguenti casi:
 
-- Il file utilizzato è già stato creato da un utente (appartiene all'utente)
-- Il file utilizzato è scrivibile dall'utente a causa di un gruppo
-- Il file utilizzato si trova all'interno di una directory appartenente all'utente (l'utente potrebbe creare il file)
-- Il file utilizzato si trova all'interno di una directory appartenente a root, ma l'utente ha accesso in scrittura su di essa a causa di un gruppo (l'utente potrebbe creare il file)
+- Il file utilizzato è già stato creato da un utente (ed è di proprietà dell’utente)
+- Il file utilizzato è scrivibile dall’utente grazie a un gruppo
+- Il file utilizzato si trova in una directory di proprietà dell’utente (che potrebbe creare il file)
+- Il file utilizzato si trova in una directory di proprietà di root, ma l’utente può scrivervi grazie a un gruppo (e potrebbe quindi creare il file)
 
-La possibilità di **creare un file** che verrà **utilizzato da root** consente a un utente di **sfruttarne il contenuto** o persino di creare **symlink/hardlink** per puntarlo verso un'altra posizione.
+Poter **creare un file** che verrà **utilizzato da root** consente a un utente di **sfruttarne il contenuto** o persino di creare **symlink/hardlink** che lo indirizzino altrove.
 
-Per questo tipo di vulnerabilità, non dimenticare di **controllare gli installer `.pkg` vulnerabili**:
+Per questo tipo di vulnerabilità, non dimenticare di **controllare i programmi di installazione `.pkg` vulnerabili**:
 
 
 {{#ref}}
 macos-files-folders-and-binaries/macos-installers-abuse.md
 {{#endref}}
 
-### Gestori di app per estensioni di file e schemi URL
+### <span class="translation-source-anchor" id="file-extension--url-scheme-app-handlers"></span>Estensione dei file e gestori degli schemi URL delle app
 
-Le app anomale registrate dalle estensioni dei file potrebbero essere sfruttate e diverse applicazioni possono essere registrate per aprire protocolli specifici
+Zastosowania nieoczekiwanie zarejestrowane dla rozszerzeń plików lub schematów URL mogą ujawniać przydatne powierzchnie ataku lub możliwości przejęcia obsługi.
 
 
 {{#ref}}
 macos-file-extension-apps.md
 {{#endref}}
 
-## Escalation dei privilegi tramite macOS TCC / SIP
+## <span class="translation-source-anchor" id="macos-tcc--sip-privilege-escalation"></span>Eskalacja uprawnień TCC / SIP w macOS
 
-In macOS, **applicazioni e binari possono avere permessi** per accedere a cartelle o impostazioni che li rendono più privilegiati rispetto ad altri.
+W systemie macOS **aplikacje i pliki binarne mogą mieć uprawnienia** do dostępu do folderów lub ustawień, dzięki czemu mają większe uprawnienia niż inne.
 
-Pertanto, un attaccante che vuole compromettere con successo una macchina macOS dovrà **escalare i propri privilegi TCC** (o persino **bypassare SIP**, a seconda delle proprie esigenze).
+Dlatego atakujący, który chce skutecznie skompromitować komputer Mac, musi **podnieść swoje uprawnienia TCC** (lub nawet **ominąć SIP**, zależnie od potrzeb).
 
-Questi privilegi vengono solitamente concessi sotto forma di **entitlements** con cui l'applicazione è firmata, oppure l'applicazione potrebbe aver richiesto determinati accessi e, dopo che **l'utente li ha approvati**, questi possono essere trovati nei **database TCC**. Un altro modo in cui un processo può ottenere questi privilegi è essere **figlio di un processo** con tali **privilegi**, poiché solitamente vengono **ereditati**.<sup>[[5]](#references)</sup>
+Uprawnienia te są zwykle przyznawane za pomocą **uprawnień entitlements** podpisywania kodu lub poprzez dostęp zatwierdzony przez użytkownika i zapisany w **bazach danych TCC**. Niektóre uprawnienia mogą być również dziedziczone po procesie nadrzędnym, w zależności od zabezpieczeń i łańcucha wykonania.<sup>[[5]](#references)</sup>
 
-Segui questi link per scoprire diversi modi per [**escalare i privilegi in TCC**](macos-security-protections/macos-tcc/index.html#tcc-privesc-and-bypasses), [**bypassare TCC**](macos-security-protections/macos-tcc/macos-tcc-bypasses/index.html) e come in passato [**SIP è stato bypassato**](macos-security-protections/macos-sip.md#sip-bypasses).
+Skorzystaj z tych odnośników, aby dowiedzieć się, jak [**podnieść uprawnienia TCC**](macos-security-protections/macos-tcc/index.html#tcc-privesc-and-bypasses), [**ominąć TCC**](macos-security-protections/macos-tcc/macos-tcc-bypasses/index.html), i dowiedzieć się, jak w przeszłości [**omijano SIP**](macos-security-protections/macos-sip.md#sip-bypasses).
 
-## Escalation tradizionale dei privilegi su macOS
+## <span class="translation-source-anchor" id="macos-traditional-privilege-escalation"></span>Tradycyjna eskalacja uprawnień w macOS
 
-Naturalmente, dal punto di vista dei red teams, dovresti essere interessato anche a eseguire un'escalation verso root. Consulta il seguente post per alcuni suggerimenti:
+Z perspektywy zespołu red team eskalacja do uprawnień roota jest kolejnym ważnym celem. Poniższa strona omawia typowe metody:
 
 
 {{#ref}}
 macos-privilege-escalation.md
 {{#endref}}
 
-## Conformità di macOS
+## <span class="translation-source-anchor" id="macos-compliance"></span>Zgodność macOS z wymaganiami
 
 - [https://github.com/usnistgov/macos_security](https://github.com/usnistgov/macos_security)
 
-## Riferimenti
+## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
-- [1] [OS X Incident Response: Scripting and Analysis](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
-- [2] [The Art of Mac Malware, Vol. 1 — Analysis (Patrick Wardle)](https://taomm.org/vol1/analysis.html)
-- [3] [NicolasGrimonpont/Cheatsheet — macOS/Linux/Windows commands & security tools cheatsheet](https://github.com/NicolasGrimonpont/Cheatsheet)
-- [4] [SentinelOne — macOS Security Resource](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
-- [5] [2022 - macOS local security: escaping the sandbox and bypassing TCC (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
+- [1] [Risposta agli incidenti su OS X: scripting e analisi](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
+- [2] [Sztuka złośliwego oprogramowania na Maca, tom 1 — analiza](https://taomm.org/)
+- [3] [NicolasGrimonpont/Cheatsheet — polecenia i narzędzia bezpieczeństwa dla macOS/Linux/Windows](https://github.com/NicolasGrimonpont/Cheatsheet)
+- [4] [SentinelOne — zasoby dotyczące bezpieczeństwa macOS](https://assets.sentinelone.com/c/sentinal-one-mac-os-?x=FvGtLJ)
+- [5] [2022 — lokalne zabezpieczenia macOS: ucieczka z piaskownicy i omijanie TCC (YouTube)](https://www.youtube.com/watch?v=vMGiplQtjTY)
 
 {{#include ../../banners/hacktricks-training.md}}
