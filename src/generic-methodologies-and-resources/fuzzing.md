@@ -1,35 +1,35 @@
-# Mbinu za Fuzzing
+# <span class="translation-source-anchor" id="fuzzing-methodology"></span>Mbinu ya Fuzzing
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Mutational Grammar Fuzzing: Coverage dhidi ya Semantics
+## <span class="translation-source-anchor" id="mutational-grammar-fuzzing-coverage-vs-semantics"></span>Fuzzing ya Sarufi kwa Mabadiliko: Ufunikaji dhidi ya Semantiki
 
-Katika **mutational grammar fuzzing**, inputs hubadilishwa huku zikibaki **valid kwa grammar**. Katika hali inayoongozwa na coverage, sampuli zinazosababisha **coverage mpya** pekee ndizo huhifadhiwa kama seeds za corpus. Kwa **language targets** (parsers, interpreters, engines), hii inaweza kukosa bugs zinazohitaji **minyororo ya semantic/dataflow**, ambapo output ya construct moja inakuwa input ya nyingine.<sup>[[1]](#references)</sup>
+Katika **fuzzing ya sarufi kwa mabadiliko**, ingizo hubadilishwa huku yakibaki **halali kisarufi**. Katika hali inayoongozwa na ufunikaji, sampuli zinazosababisha tu **ufunikaji mpya** ndizo huhifadhiwa kama mbegu za korpasi. Kwa **vilengwa vya lugha** (vichanganuzi, wakalimani, injini), hili linaweza kukosa hitilafu zinazohitaji **michakato ya kisemantiki/mtiririko wa data** ambapo matokeo ya muundo mmoja huwa ingizo la mwingine.<sup>[[1]](#references)</sup>
 
-**Hali ya kushindwa:** fuzzer hupata seeds zinazotekeleza kila moja `document()` na `generate-id()` (au primitives zinazofanana), lakini **haihifadhi dataflow iliyounganishwa**, kwa hiyo sampuli iliyo “karibu zaidi na bug” hutupwa kwa sababu haiongezi coverage. Kwa **hatua 3 au zaidi zinazotegemeana**, uunganishaji upya wa nasibu huwa wa gharama kubwa, na feedback ya coverage haielekezi utafutaji.<sup>[[1]](#references)</sup>
+**Hali ya kushindwa:** kifuzzer hupata mbegu zinazotekeleza kila moja kivyake `document()` na `generate-id()` (au vielelezo vinavyofanana), lakini **huhifadhi mtiririko wa data uliounganishwa**, kwa hiyo sampuli “iliyo karibu zaidi na hitilafu” hutupwa kwa sababu haiongezi ufunikaji. Kwa **hatua 3 au zaidi zinazotegemeana**, kuchanganya upya kwa nasibu huwa ghali na mrejesho wa ufunikaji hauongozi utafutaji.<sup>[[1]](#references)</sup>
 
-**Maana yake:** kwa grammars zenye utegemezi mwingi, zingatia **kuchanganya awamu za mutational na generative** au kuelekeza uzalishaji zaidi kwenye mifumo ya **function chaining** (si coverage pekee).<sup>[[1]](#references)</sup>
+**Dokezo:** kwa sarufi zenye utegemezi mwingi, fikiria **kuchanganya awamu za mabadiliko na uzalishaji** au kuelekeza uzalishaji zaidi kwenye mifumo ya **kuunganisha chaguo za kukokotoa** (si ufunikaji pekee).<sup>[[1]](#references)</sup>
 
-## Mitego ya Utofauti wa Corpus
+## <span class="translation-source-anchor" id="corpus-diversity-pitfalls"></span>Mitego ya Tofauti za Korpasi
 
-Mutation inayoongozwa na coverage ni **ya pupa**: sampuli yenye coverage mpya huhifadhiwa mara moja, mara nyingi ikiwa na sehemu kubwa ambazo hazijabadilika. Baada ya muda, corpora huwa **karibu nakala zinazofanana** zenye utofauti mdogo wa kimuundo. Minimization kali inaweza kuondoa muktadha muhimu, kwa hiyo suluhisho la vitendo ni **minimization inayozingatia grammar**, ambayo **husimama baada ya kufikia kiwango cha chini cha tokens** (kupunguza kelele huku ikihifadhi muundo wa kutosha unaofaa kwa mutation).<sup>[[1]](#references)</sup>
+Mabadiliko yanayoongozwa na ufunikaji ni **ya pupa**: sampuli yenye ufunikaji mpya huhifadhiwa mara moja, na mara nyingi huhifadhi sehemu kubwa ambazo hazijabadilika. Baada ya muda, korpasi huwa **nakala zinazokaribiana sana** zenye tofauti ndogo za kimuundo. Upunguzaji mkali unaweza kuondoa muktadha muhimu, kwa hiyo suluhu ya vitendo ni **upunguzaji unaozingatia sarufi** ambao **husimama baada ya kufikia kiwango cha chini cha tokeni** (kupunguza kelele huku ukihifadhi muundo wa kutosha unaozunguka ili kurahisisha mabadiliko).<sup>[[1]](#references)</sup>
 
-Kanuni ya vitendo ya corpus kwa mutational fuzzing ni: **pendelea seti ndogo ya seeds zenye miundo tofauti zinazoongeza coverage** kuliko rundo kubwa la karibu nakala zinazofanana. Kwa kawaida, hili humaanisha yafuatayo.<sup>[[1]](#references)[[3]](#references)</sup>
+Kanuni ya vitendo ya korpasi kwa fuzzing ya mabadiliko ni: **pendelea seti ndogo ya mbegu zenye tofauti za kimuundo zinazoongeza ufunikaji** badala ya rundo kubwa la nakala zinazokaribiana sana. Kwa vitendo, hii kwa kawaida humaanisha yafuatayo.<sup>[[1]](#references)[[3]](#references)</sup>
 
-- Anza na **sampuli za ulimwengu halisi** (corpora za umma, crawling, traffic iliyorekodiwa, seti za faili kutoka kwenye ecosystem ya target).
-- Zichuje kwa **minimization ya corpus inayotegemea coverage** badala ya kuhifadhi kila sampuli valid.
-- Hifadhi seeds **ndogo vya kutosha** ili mutations ziguse fields zenye maana badala ya kutumia mizunguko mingi kwenye bytes zisizo muhimu.
-- Endesha tena minimization ya corpus baada ya mabadiliko makubwa ya harness/instrumentation, kwa sababu corpus “bora” hubadilika reachability inapobadilika.
+- Anza na **sampuli za ulimwengu halisi** (korpasi za umma, ukusanyaji kwa kutambaa, trafiki iliyonaswa, seti za faili kutoka kwenye mfumo ikolojia wa lengwa).
+- Zichuje kwa kutumia **upunguzaji wa korpasi unaotegemea ufunikaji** badala ya kuhifadhi kila sampuli halali.
+- Hifadhi mbegu **ndogo vya kutosha** ili mabadiliko yaguse sehemu zenye maana badala ya kutumia mizunguko mingi kwenye baiti zisizo muhimu.
+- Rudia upunguzaji wa korpasi baada ya mabadiliko makubwa ya harness au uwekaji wa ala, kwa sababu korpasi “bora zaidi” hubadilika uwezo wa kufikiwa unapobadilika.
 
-## Programs kubwa zilizozalishwa na upendeleo wa timeout
+## <span class="translation-source-anchor" id="large-generated-programs-and-timeout-bias"></span>Programu Kubwa Zinazozalishwa na Upendeleo wa Muda wa Kuisha
 
-Kwa fuzzing ya compiler na interpreter, input inaweza kuhitaji kuvuka **kizingiti cha ukubwa wa generated code** badala ya kufikia branch mpya ya parser. Katika mfano wa V8 [exception-handler offset](../binary-exploitation/chrome-exploiting.md#exception-handler-offsets-narrower-than-maximum-bytecode-size), testcase valid ilihitaji zaidi ya MiB 256 za bytecode kabla ya handler offset iliyokatwa kuwa muhimu. Constructs za `yield*` zilizorudiwa zingeweza kufikia kizingiti hicho, lakini kucompile testcase kulichukua sekunde kadhaa kwenye debug build. Upendeleo kwa inputs ndogo na timeouts fupi za utekelezaji unaweza kuipendelea vibaya aina hii, hata kama grammar coverage iko juu. Unapokagua offsets zilizopakiwa au metadata nyingine nyeti kwa urefu, zingatia kizingiti cha ukubwa na sera ya timeout kando; ushauri huu wa kampeni ni hitimisho linalotokana na hali ya kushindwa iliyoripotiwa.<sup>[[29]](#references)</sup>
+Katika fuzzing ya vikompaila na wakalimani, ingizo linaweza kuhitaji kuvuka **kizingiti cha ukubwa wa msimbo unaozalishwa** badala ya kufikia tawi jipya la kichanganuzi. Katika [mfano wa offset ya kishughulikiaji cha vighairi katika V8](../binary-exploitation/chrome-exploiting.md#exception-handler-offsets-narrower-than-maximum-bytecode-size), kesi halali ya majaribio ilihitaji zaidi ya MiB 256 za bytecode kabla ya offset ya kishughulikiaji iliyokatwa kuwa na umuhimu. Miundo inayojirudia ya `yield*` ingeweza kufikia mpaka huo, lakini kukompaila kesi ya majaribio kulichukua sekunde kadhaa katika toleo la utatuzi. Upendeleo wa ingizo dogo na muda mfupi wa kuisha kwa utekelezaji unaweza kuipa darasa hili hasara hata ufunikaji wa sarufi ukiwa mkubwa. Unapokagua offset zilizofungashwa au metadata nyingine inayotegemea urefu, zingatia kizingiti cha ukubwa na sera ya muda wa kuisha kando; ushauri huu wa kampeni ni hitimisho linalotokana na hali ya kushindwa iliyoripotiwa.<sup>[[29]](#references)</sup>
 
-## Mutation Inayozingatia Comparisons kwa Magic Values
+## <span class="translation-source-anchor" id="comparison-aware-mutation-for-magic-values"></span>Mabadiliko Yanayozingatia Ulinganisho kwa Thamani za Kichawi
 
-Sababu ya kawaida inayofanya fuzzers kufikia kiwango cha juu na kushindwa kuendelea si syntax bali **comparisons ngumu**: magic bytes, ukaguzi wa urefu, enum strings, checksums, au thamani za parser dispatch zinazolindwa na `memcmp`, switch tables, au comparisons zinazofuatana. Mutation ya nasibu pekee hupoteza mizunguko ikijaribu kubahatisha thamani hizi byte baada ya byte.
+Sababu ya kawaida ya fuzzer kufikia kikomo si sintaksia bali ni **ulinganishaji mgumu**: baiti maalum, ukaguzi wa urefu, mifuatano ya enum, checksum, au thamani za uelekezaji wa parser zinazolindwa na `memcmp`, jedwali la switch, au ulinganishaji mfululizo. Mabadiliko ya nasibu pekee hupoteza mizunguko kwa kujaribu kubashiri thamani hizi baiti moja baada ya nyingine.
 
-Kwa targets hizi, tumia **comparison tracing** (kwa mfano, workflows za mtindo wa AFL++ `CMPLOG` / Redqueen) ili fuzzer iweze kuona operands za comparisons zilizoshindwa na kuelekeza mutations kwenye thamani zinazozitimiza.<sup>[[3]](#references)</sup>
+Kwa malengo haya, tumia **ufuatiliaji wa ulinganishaji** (kwa mfano, mtiririko wa kazi wa mtindo wa AFL++ `CMPLOG` / Redqueen) ili fuzzer iweze kuona operandi kutoka kwa ulinganishaji ulioshindwa na kuelekeza mabadiliko kwenye thamani zinazotimiza masharti hayo.<sup>[[3]](#references)</sup>
 
 ```bash
 ./configure --cc=afl-clang-fast
@@ -44,57 +44,57 @@ cp ./target ./target.cmplog
 afl-fuzz -i in -o out -c ./target.cmplog -- ./target.afl @@
 ```
 
-**Maelezo ya vitendo:**
+**Dokezo za kiutendaji:**
 
-- Hii ni muhimu hasa pale ambapo target huzuia mantiki ya ndani kwa kutumia **saini za faili**, **vitenzi vya protocol**, **lebo za aina**, au **biti za vipengele zinazotegemea toleo**.
-- Iunganishe na **dictionaries** zilizotolewa kutoka kwa sampuli halisi, specifikasheni za protocol, au logi za utatuzi. Dictionary ndogo yenye tokeni za sarufi, majina ya vipande, vitenzi, na vitenganishi mara nyingi huwa na manufaa zaidi kuliko wordlist kubwa ya jumla.
-- Ikiwa target hufanya ukaguzi mwingi mfululizo, tatua kwanza ulinganishaji wa mapema zaidi wa “magic”, kisha punguza tena corpus iliyopatikana ili hatua zinazofuata zianze na viambishi awali ambavyo tayari ni halali.
+- Hii ni muhimu hasa pale ambapo lengo huzuia mantiki ya kina nyuma ya **saini za faili**, **vitenzi vya itifaki**, **lebo za aina**, au **biti za vipengele vinavyotegemea toleo**.
+- Iunganishe na **kamusi** zilizotolewa kutoka kwa sampuli halisi, vipimo vya itifaki, au kumbukumbu za utatuzi. Kamusi ndogo yenye tokeni za sarufi, majina ya vipande, vitenzi na vitenganishi mara nyingi huwa na thamani zaidi kuliko orodha kubwa ya maneno ya jumla.
+- Ikiwa lengo hufanya ukaguzi mwingi mfululizo, tatua kwanza ulinganishaji wa mwanzo kabisa wa “magic”, kisha punguza tena mkusanyiko wa korpasi unaotokana ili hatua zinazofuata zianzie na viambishi awali ambavyo tayari ni halali.
 
-## Kufuzz File APIs Zinazoficha Lugha ya Filename
+## <span class="translation-source-anchor" id="fuzzing-file-apis-that-hide-a-filename-language"></span>Kufuzz API za Faili Zinazoficha Lugha ya Majina ya Faili
 
-Kigezo kinachoitwa `filename`, `path`, au `URL` kinaweza kuwa sehemu ya kuingilia interpreter badala ya utafutaji halisi wa faili. Kwa mfano, CFITSIO Extended Filename Syntax (EFS) hutathmini viteuzi vilivyo ndani ya mabano, misemo ya safu/pikseli, safu wima zilizokokotolewa, histogramu, na mabadiliko kabla ya kurudisha kitu kilichofunguliwa; baadhi ya miundo pia huunda nakala za muda. Wakati wa kuchora ramani ya eneo la mashambulizi, ainisha kila API ya kufungua/kuingiza kama **literal-path** au **interpreted-path**, kisha fanya fuzzing kwenye entry point ya uzalishaji ambayo programu hutumia hasa.<sup>[[20]](#references)[[22]](#references)</sup>
+Kigezo kinachoitwa `filename`, `path`, au `URL` kinaweza kuwa sehemu ya kuingilia ya mkalimani badala ya utafutaji halisi wa faili. Kwa mfano, Sintaksia ya Jina la Faili Lililopanuliwa (EFS) ya CFITSIO hutathmini viteuzi vilivyowekwa kwenye mabano ya mraba, misemo ya safu/pikseli, safu wima zilizokokotolewa, histogramu na mabadiliko kabla ya kurejesha kitu kilichofunguliwa; baadhi ya miundo pia huunda nakala za muda. Wakati wa kuchora ramani ya eneo la mashambulizi, ainisha kila API ya kufungua/kuingiza kama **njia-halisi** au **njia-inayotafsiriwa**, kisha fuzz sehemu ya kuingilia ya uzalishaji ambayo programu hutumia kwa kweli.<sup>[[20]](#references)[[22]](#references)</sup>
 
-Kwa primitives za SSRF, kunakili faili, na vishughulikiaji vya protocol vinavyotokana na hili—na API salama zaidi za literal-path—tazama [Filename mini-languages as SSRF/file primitives](../pentesting-web/ssrf-server-side-request-forgery/index.html#filename-mini-languages-as-ssrffile-primitives-cfitsio-efs).<sup>[[20]](#references)</sup>
+Kwa vichochezi vya SSRF, kunakili faili na vidhibiti itifaki vinavyotokana—na API salama zaidi za njia halisi—angalia [Lugha ndogo za majina ya faili kama vichochezi vya SSRF/faili](../pentesting-web/ssrf-server-side-request-forgery/index.html#filename-mini-languages-as-ssrffile-primitives-cfitsio-efs).<sup>[[20]](#references)</sup>
 
-### Weka object ya msingi tofauti na programu inayofanyiwa fuzzing
+### <span class="translation-source-anchor" id="keep-the-backing-object-separate-from-the-fuzzed-program"></span>Tenganisha kitu cha msingi na programu inayofanyiwa fuzz
 
-Sarufi ikiwa kwenye kiambishi tamati cha filename, kubadilisha tu baiti za faili inayorejelewa hakuifikii parser. Badala yake, harness ndogo inaweza kusoma testcase moja kama mfuatano wa herufi na kuipitisha kwa API ya open iliyotafsiriwa; kampeni ya CFITSIO ilifikia parser na evaluator nyingi za EFS kwa kuita `fits_open_file()` katika hali ya kusoma pekee. Weka faili halali za msingi kando ili mabadiliko yaelekezwe kwenye lugha ya viteuzi/misemo badala ya kuendelea kuharibu njia ya msingi.<sup>[[22]](#references)</sup>
+Sarufi inapokuwa kwenye kiambishi tamati cha jina la faili, kubadilisha baiti za faili inayorejelewa pekee hakutafikia parser. Badala yake, harness ndogo inaweza kusoma testcase moja kama mfuatano na kuipitisha kwa API ya kufungua inayotafsiri; kampeni ya CFITSIO ilifikia parser na vitathmini vingi vya EFS kwa kuita `fits_open_file()` katika hali ya kusoma pekee. Weka faili halali za msingi kando ili mabadiliko yaelekezwe kwenye lugha ya viteuzi/misemo badala ya kuendelea kuvunja njia ya msingi.<sup>[[22]](#references)</sup>
 
-Tumia seeds ambazo kila moja hufikia familia tofauti ya sarufi, kisha tengeneza dictionary fupi kutoka kwa specifikasheni na msimbo wa lexer/parser. Coverage ikikwama huku inputs zikishindwa mara kwa mara kwenye njia ileile ya hitilafu ya sintaksia, hifadhi viambishi awali halali na uongeze vitenganishi, waendeshaji, maneno muhimu, majina ya function, na majina wakilishi ya sehemu badala ya kuongeza tu muda wa mabadiliko ya nasibu.<sup>[[22]](#references)</sup>
+Tumia mbegu ambazo kila moja hufikia familia tofauti ya sarufi, kisha tengeneza kamusi fupi kutoka kwa vipimo na msimbo wa lexer/parser. Ikiwa ufunikaji wa msimbo umefikia kikomo huku ingizo zikishindwa mara kwa mara katika njia ileile ya hitilafu ya sintaksia, hifadhi viambishi awali halali na uongeze vitenganishi, opereta, maneno muhimu, majina ya vitendaji na majina wakilishi ya sehemu badala ya kuongeza tu muda wa mabadiliko ya nasibu.<sup>[[22]](#references)</sup>
 
-Endesha harness kwa kutumia dictionary ya sarufi, kwa mfano:<sup>[[3]](#references)[[22]](#references)</sup>
+Endesha harness pamoja na kamusi ya sarufi, kwa mfano:<sup>[[3]](#references)[[22]](#references)</sup>
 
 ```bash
 afl-fuzz -i filename-seeds -o out -x filename-language.dict -- ./filename-harness @@
 ```
 
-### Zuia athari za pembeni za harness ya "read-only"
+### <span class="translation-source-anchor" id="contain-read-only-harness-side-effects"></span>Dhibiti athari za pembeni za harness ya “kusoma pekee”
 
-Bendera ya library ya read-only haihakikishi kuwa testcase haitasababisha athari za pembeni: lugha ya majina ya faili inaweza kuandika upya ingizo, kuunda faili za matokeo, au kuunda vitu vya muda. Kampeni ya CFITSIO iliharibu faili za seed mwanzoni na kuacha faili zisizotarajiwa kwenye mfumo wa faili, hivyo usafishaji na utengaji vilihitajika.<sup>[[22]](#references)</sup>
+Bendera ya maktaba ya kusoma pekee haihakikishi testcase isiyo na athari za pembeni: lugha ya majina ya faili inaweza kuandika upya ingizo, kuunda faili za matokeo, au kuunda vitu vya muda. Kampeni ya CFITSIO hapo awali iliharibu faili za mbegu na kuacha faili zisizotarajiwa kwenye mfumo wa faili, kwa hiyo usafishaji na utengaji vilihitajika.<sup>[[22]](#references)</sup>
 
-- Mpe kila worker directory yake ya muda inayoweza kutupwa na directory yake binafsi ya muda.
-- Toa nakala za faili za msingi za kikanuni; usiruhusu target ibadilishe nakala pekee ya corpus.
-- Zima ufikiaji wa mtandao isipokuwa backends za mbali ziwe ndizo target, na weka mipaka kwa njia zinazoweza kuandikika kwa kutumia container, mount namespace, au sandbox inayolingana.
-- Rejesha hali ya directory baada ya kila utekelezaji au kundi la workers, na uchukulie mabadiliko yasiyotarajiwa ya mfumo wa faili kama matokeo ya ziada.
+- Mpe kila worker saraka yake ya muda ya kazi na saraka binafsi ya faili za muda.
+- Toa nakala za faili za msingi za kikanoni; usiruhusu kamwe lengo kubadilisha nakala pekee ya korpasi.
+- Zima ufikiaji wa mtandao isipokuwa mifumo ya mbali ndiyo inayolengwa, na zuia njia zinazoweza kuandikika kwa kutumia kontena, nafasi ya majina ya miunganisho, au sandbox inayolingana.
+- Weka upya saraka baada ya kila utekelezaji au kundi la kazi, na uchukulie mabadiliko yoyote yasiyotarajiwa ya mfumo wa faili kama matokeo ya ziada.
 
-### Mzunguko wa crash-to-patch-to-fuzz
+### <span class="translation-source-anchor" id="crash-to-patch-to-fuzz-loop"></span>Mzunguko wa kuanzia kuanguka hadi kiraka hadi fuzzing
 
-Panga crash katika makundi kabla ya kurekebisha ili maelfu ya artifacts yasigeuke kuwa maelfu ya kazi za patch. Katika tathmini ya CFITSIO, AFLTriage ilipunguza seti ya awali ya crash hadi sababu chache za msingi; advisory iliyotokana nayo inaonyesha hitilafu tofauti, zikiwemo ukaguzi usio sahihi wa ukubwa wa eneo lengwa, pointers zilizopitwa na wakati baada ya `realloc()`, hitilafu za hesabu, na njia zisizo salama za kusafisha parser.<sup>[[21]](#references)[[22]](#references)</sup>
+Panga kuanguka katika makundi kabla ya kufanya marekebisho, ili maelfu ya faili za matokeo yasigeuke kuwa maelfu ya kazi za kuweka viraka. Katika tathmini ya CFITSIO, AFLTriage ilipunguza seti ya awali ya kuanguka hadi sababu chache za msingi; ushauri uliotokana na tathmini hiyo unaonyesha hitilafu tofauti, zikiwemo ukaguzi usio sahihi wa ukubwa wa lengwa, viashiria vilivyopitwa na wakati baada ya `realloc()`, hitilafu za hesabu, na njia zisizo salama za kusafisha kichanganuzi.<sup>[[21]](#references)[[22]](#references)</sup>
 
-1. Punguza ingizo wakilishi kwa kila kundi na uthibitishe tena hitilafu hiyo kwa kutumia AddressSanitizer.
-2. Rekodi ufikiaji halisi ulioshindwa, eneo kwenye source, historia ya allocation/free, na hali ya parser iliyofanya invariant iwe batili.
-3. Tumia candidate patch yenye wigo finyu na ujenge tena kwa instrumentation ileile ya coverage na sanitizer.
-4. Cheza tena reproducer ya awali **na kila ingizo katika kundi lake**; pia washa ugunduzi wa leak kwa sababu marekebisho ya usalama wa kumbukumbu yanaweza kuvuruga umiliki kwenye njia ya hitilafu.
-5. Tekeleza majaribio ya utendaji kwa kutumia faili halisi, kisha endelea kutoka kwenye queue iliyokusanywa (au i-import tena queue hiyo ikiwa engine inahitaji directory mpya ya matokeo baada ya binary kubadilika).
-6. Rudia: kuondoa crash ya kwanza ya juu juu mara nyingi huruhusu seed zilizopo kufikia hali ya ndani zaidi ya parser.
+1. Punguza ingizo wakilishi kwa kila kundi na ulizalishe tena chini ya AddressSanitizer.
+2. Rekodi ufikiaji halisi ulioshindwa, eneo la msimbo wa chanzo, historia ya ugawaji/kufunguliwa kwa kumbukumbu, na hali ya kichanganuzi iliyofanya kanuni isitimie.
+3. Tumia kiraka kimoja kinachohusu wigo finyu na ujenge upya kwa kutumia ufunikaji na uwekaji ala wa sanitizer vilevile.
+4. Cheza tena kirejeshi cha awali **na kila ingizo katika kundi lake**; pia washa utambuzi wa uvujaji kwa sababu marekebisho ya usalama wa kumbukumbu yanaweza kuvuruga umiliki kwenye njia ya hitilafu.
+5. Endesha majaribio ya utendaji kwa kutumia faili halisi, kisha endelea kutoka kwenye foleni iliyokusanywa (au leta tena foleni hiyo ikiwa injini inahitaji saraka mpya ya matokeo baada ya kubadilika kwa jozi ya programu).
+6. Rudia: kuondoa kuanguka kwa kwanza kwa juu juu mara nyingi huruhusu mbegu zilizopo kufikia hali ya ndani zaidi ya kichanganuzi.
 
-LLM inaweza kuharakisha hatua ya 2 na kuandaa rasimu ya hatua ya 3 inapopewa ingizo lililosababisha crash, ripoti ya sanitizer, harness, na source husika, lakini patch yake bado haiaminiki. Uchezaji tena kwa sanitizer na vigezo vya regression—si maelezo ya model—ndivyo vinavyoamua kama marekebisho yatakubaliwa.<sup>[[22]](#references)</sup>
+LLM inaweza kuharakisha hatua ya 2 na kuandaa rasimu ya hatua ya 3 inapopewa ingizo linalosababisha kuanguka, ripoti ya sanitizer, harness na msimbo wa chanzo husika, lakini kiraka chake bado hakiwezi kuaminiwa. Majaribio ya sanitizer na ukaguzi wa urejeshaji—si maelezo ya modeli—ndiyo huamua kama marekebisho yatakubaliwa.<sup>[[22]](#references)</sup>
 
-## Maoni Tajiri Zaidi Wakati Edge Coverage Haiwezi Kutofautisha Njia Tofauti
+## <span class="translation-source-anchor" id="richer-feedback-when-edge-coverage-collapses-different-paths"></span>Maoni Tajiri Zaidi Wakati Ufunikaji wa Kingo Huficha Tofauti za Njia
 
-Edge coverage ya kawaida haiwezi kutofautisha utekelezaji miwili inayopita kwenye helper ileile kupitia callers tofauti au inayochukua michanganyiko tofauti ya branch ndani ya function. Hili ni muhimu katika decoders zinazoshirikiwa, protocol dispatchers, na helpers za interpreter ambapo **njia** ya kufikia edge huamua hali inayotumika. Kufuatilia kila calling context bila mpango pia ni hatari: coverage map na queue vinaweza kukua kupita kiasi. Kwa hiyo, utafiti wa context-sensitive fuzzing unapendekeza kuboresha contexts zenye matumaini pekee badala ya kuchukulia call graph nzima kuwa context-sensitive.<sup>[[14]](#references)</sup>
+Ufunikaji wa kawaida wa kingo hauwezi kutofautisha utekelezaji miwili inayopitia kiratibu kisaidizi kilekile kupitia wapigaji tofauti au kuchukua mchanganyiko tofauti wa matawi ndani ya chaguo za kukokotoa. Hili ni muhimu katika visimbuaji vya pamoja, visambazaji vya itifaki na vitendaji saidizi vya mkalimani, ambako **njia** ya kufikia ukingo huamua hali inayotumika. Kufuatilia kila muktadha wa upigaji kwa njia ya moja kwa moja pia ni hatari: ramani ya ufunikaji na foleni vinaweza kukua kupita kiasi. Kwa hiyo, utafiti wa fuzzing unaozingatia muktadha unapendekeza kuboresha miktadha yenye matumaini pekee, badala ya kuchukulia grafu nzima ya miito kuwa inayozingatia muktadha.<sup>[[14]](#references)</sup>
 
-Build za hivi karibuni za AFL++ hutoa **Ball-Larus per-function path coverage** pamoja na edge coverage ya kawaida. Huipa kila njia isiyo na mizunguko ndani ya function kipengele chake; back-edge za loop huondolewa, kwa hiyo maoni haya hutofautisha michanganyiko ya branch lakini **si idadi ya marudio ya loop**. Anza na kiwango tulivu `1`, kisha weka modes kali zaidi kwenye parser/state-machine code inayotia shaka kwa sababu idadi ya njia inaweza kukua kwa kasi ya kiexponential.<sup>[[13]](#references)</sup>
+Miundo ya hivi karibuni ya AFL++ hutoa **ufunikaji wa njia za kila chaguo la kukokotoa wa Ball-Larus** pamoja na ufunikaji wa kawaida wa kingo. Huweka kipengele kwa kila njia isiyo na mzunguko kupitia chaguo la kukokotoa; kingo za kurudi nyuma za mizunguko huondolewa, kwa hivyo maoni haya hutofautisha mchanganyiko wa matawi lakini **si idadi ya marudio ya mizunguko**. Anza na kiwango legevu `1`, kisha weka hali kali zaidi kwenye msimbo unaotia shaka wa kichanganuzi/mashine ya hali, kwa sababu idadi ya njia inaweza kukua kwa kasi ya kieleksiponenti.<sup>[[13]](#references)</sup>
 
 ```bash
 make clean
@@ -106,7 +106,7 @@ make -j"$(nproc)"
 afl-fuzz -i in -o out -- ./target @@
 ```
 
-Kwa helper inayoitwa kutoka maeneo mengi yanayohusiana na usalama, hali ya LTO inaweza kuchanganya kila njia ya function na sehemu yake ya moja kwa moja ya mwito:<sup>[[13]](#references)</sup>
+Kwa kiratibu kisaidizi kinachoitwa kutoka sehemu nyingi zinazohusika na usalama, hali ya LTO inaweza kuunganisha kila njia ya chaguo la kukokotoa na sehemu yake ya karibu ya upigaji:<sup>[[13]](#references)</sup>
 
 ```bash
 make clean
@@ -119,50 +119,50 @@ make -j"$(nproc)"
 afl-fuzz -i in -o out -- ./target @@
 ```
 
-**Mwongozo wa campaign:** tumia feedback tajiri zaidi kwa uangalifu na ufuatilie gharama yake kwenye coverage-map/queue.<sup>[[13]](#references)[[14]](#references)</sup>
+**Mwongozo wa kampeni:** tumia maoni tajiri zaidi kwa tahadhari na ufuatilie gharama yake kwa ramani ya ufunikaji/foleni.<sup>[[13]](#references)[[14]](#references)</sup>
 
-- Endesha instance ya kawaida ya edge-coverage sambamba; feedback tajiri zaidi ina manufaa tu ikiwa gharama ya ziada ya queue/map haiharibu idadi ya executions kwa sekunde.
-- Tumia `AFL_LLVM_ALLOWLIST` kupunguza instrumentation ya path/caller wakati libraries kubwa zenye templates nyingi au generic utility code zinachukua sehemu kubwa ya map.
-- AFL++ inaweza kuruka functions zenye acyclic paths nyingi kupita kiasi; warnings wakati wa compilation zinaashiria kuwa target inahitaji allowlisting au level isiyo kali sana.
-- Coverage ya caller + path inaruhusu kina kimoja tu cha caller. Usiichanganye na context stacks zenye kina zaidi.
-- Path IDs zinaweza kubadilika kati ya major versions za LLVM. Tumia toolchain ileile kwa campaign nzima na usisawazishe corpora za PATH kana kwamba feature IDs zake ni thabiti kati ya builds.
-- Feedback hii hukamilisha `CMPLOG`: comparison tracing hutatua **ni thamani gani inapita guard**, ilhali feedback ya path/caller huhifadhi **ni njia gani na mchanganyiko gani wa branches ulioifikisha hapo**.
+- Endesha sambamba instansi ya kawaida ya ufunikaji wa kingo; maoni tajiri zaidi yanafaa tu ikiwa gharama ya ziada ya foleni/ramani haiharibu idadi ya utekelezaji kwa sekunde.
+- Tumia `AFL_LLVM_ALLOWLIST` kuweka mipaka ya uwekaji ala wa njia/wapigaji wakati maktaba kubwa zenye violezo vingi au msimbo wa matumizi ya jumla vinatawala ramani.
+- AFL++ inaweza kuruka vitendaji vilivyo na njia nyingi za mzunguko usiojirudia; maonyo wakati wa uundaji wa programu yanaashiria kuwa lengwa linahitaji kuwekwa kwenye orodha ya ruhusa au kutumia kiwango kisicho kali sana.
+- Ufikiaji wa mpigaji + njia unaauni kina kimoja tu cha mpigaji. Usiuchanganye na rafu za muktadha zenye kina zaidi.
+- Vitambulisho vya njia vinaweza kubadilika kati ya matoleo makuu ya LLVM. Tumia mnyororo uleule wa zana katika kipindi chote cha kampeni, na usisawazishe korpasi zinazotegemea PATH kana kwamba vitambulisho vyake vya vipengele ni thabiti kati ya miundo tofauti.
+- Mrejesho huu unakamilisha `CMPLOG`: ufuatiliaji wa ulinganishaji hutatua **thamani gani hupita kizuizi**, ilhali mrejesho wa njia/mpigaji huhifadhi **njia na mchanganyiko wa matawi ulioifikisha hapo**.
 
-## Stateful Fuzzing: Sequences Are Seeds
+## <span class="translation-source-anchor" id="stateful-fuzzing-sequences-are-seeds"></span>Ufuzzishaji wenye hali: mfuatano ndio mbegu
 
-Kwa **protocols**, **authenticated workflows**, na **multi-stage parsers**, kitu cha kuvutia mara nyingi si blob moja bali ni **message sequence**. Kuunganisha transcript nzima kwenye faili moja na kuibadilisha bila mpango kwa kawaida hakufai, kwa sababu fuzzer hubadilisha kila hatua kwa usawa, hata pale ambapo ni message ya baadaye tu inayofikia hali dhaifu.<sup>[[4]](#references)</sup>
+Kwa **itifaki**, **mtiririko wa kazi unaohitaji uthibitishaji**, na **vichanganuzi vya hatua nyingi**, kipengele cha kuvutia mara nyingi si blob moja bali ni **mfuatano wa ujumbe**. Kuunganisha nakala nzima ya mawasiliano kwenye faili moja na kuibadilisha bila mpango kwa kawaida hakufai, kwa sababu kifuzaji hubadilisha kila hatua kwa kiwango sawa, hata pale ambapo ni ujumbe wa baadaye pekee unaofikia hali tete.<sup>[[4]](#references)</sup>
 
-Mbinu bora zaidi ni kuchukulia **sequence yenyewe kama seed** na kutumia **hali inayoonekana** (response codes, protocol states, parser phases, aina za objects zilizorejeshwa) kama feedback ya ziada.<sup>[[4]](#references)</sup>
+Mbinu yenye ufanisi zaidi ni kuchukulia **mfuatano wenyewe kama mbegu** na kutumia **hali inayoonekana** (misimbo ya majibu, hali za itifaki, awamu za kichanganuzi, aina za vitu vilivyorejeshwa) kama mrejesho wa ziada.<sup>[[4]](#references)</sup>
 
-- Hifadhi **valid prefix messages** bila kuzibadilisha, na elekeza mutations kwenye message **inayoendesha transition**.
-- Hifadhi identifiers na values zinazozalishwa na server kutoka kwa responses zilizopita pale hatua inayofuata inapozitegemea.
-- Pendelea mutation/splicing kwa kila message badala ya kubadilisha transcript nzima iliyoserializwa kana kwamba ni blob isiyo na muundo.
-- Ikiwa protocol inatoa response codes zenye maana, zitumie kama **state oracle ya gharama ndogo** ili kutanguliza sequences zinazoendelea kufika hatua za ndani zaidi.
+- Weka **ujumbe halali wa mwanzo** bila kubadilika, na lenga mabadiliko kwenye ujumbe **unaoendesha mpito** .
+- Hifadhi vitambulisho vya akiba na thamani zinazozalishwa na seva kutoka kwa majibu yaliyotangulia ikiwa hatua inayofuata inazitegemea.
+- Pendelea kubadilisha/kupachika ujumbe mmoja mmoja badala ya kubadilisha nakala nzima ya mawasiliano iliyosimbwa kana kwamba ni blob isiyoeleweka.
+- Ikiwa itifaki hutoa misimbo ya majibu yenye maana, itumie kama **kiashiria cha hali cha gharama nafuu** ili kuzipa kipaumbele mifuatanisho inayosonga mbele zaidi.
 
-Hii ndiyo sababu bugs za authenticated, transitions zilizofichwa, au parser bugs zinazotokea “baada tu ya handshake” mara nyingi hukosekana kwenye vanilla file-style fuzzing: fuzzer lazima ihifadhi **mpangilio, hali na dependencies**, si muundo pekee.<sup>[[4]](#references)</sup>
+Hii ndiyo sababu hiyo hiyo ya kwa nini hitilafu za uthibitishaji, mipito iliyofichwa, au hitilafu za kichanganuzi zinazotokea “baada tu ya mawasiliano ya awali” mara nyingi hukosekana katika ufuzzishaji wa kawaida wa mtindo wa faili: kifuzaji lazima kihifadhi **mpangilio, hali na vitegemezi**, si muundo pekee.<sup>[[4]](#references)</sup>
 
-### Android Binder: multi-client driver fuzzing
+### <span class="translation-source-anchor" id="android-binder-multi-client-driver-fuzzing"></span>Android Binder: ufuzzishaji wa kiendeshi wa wateja wengi
 
-Edge coverage ya juu bado inaweza kukosa bugs za IPC-driver kwa sababu coverage haielezi **umiliki wa objects, reference counts, messages zinazosubiri, mpangilio wa cleanup, au thread interleavings**. Ukurasa wa [Android Binder IPC internals](../binary-exploitation/linux-kernel-exploitation/android-binder-ipc-internals-kernel-vulnerability-research.md) unaeleza modeli ya objects za driver; mfano huu unalenga fuzzer harness. Android Binder ni mfano mzuri: kufikia njia za allocation na free hakutoshi ikiwa fuzzer haiwezi kusababisha processes nyingi kuendesha kernel object ileile kwa mpangilio unaohitajika.<sup>[[15]](#references)</sup>
+Ufikiaji mkubwa wa kingo bado unaweza kukosa hitilafu za viendeshi vya IPC, kwa sababu ufikiaji hauonyeshi **umiliki wa vitu, idadi ya marejeleo, ujumbe unaosubiri, mpangilio wa usafishaji, au mwingiliano wa nyuzi za utekelezaji**. Ukurasa wa [mambo ya ndani ya Android Binder IPC](../binary-exploitation/linux-kernel-exploitation/android-binder-ipc-internals-kernel-vulnerability-research.md) unaeleza muundo wa vitu vya kiendeshi; mfano huu unaangazia mfumo wa kifuzaji. Android Binder ni mfano mzuri: kufikia njia za ugawaji na ufungaji wa kumbukumbu zote mbili hakutoshi ikiwa kifuzaji hakiwezi kufanya michakato mingi itumie kitu kilekile cha kernel kwa mpangilio unaohitajika.<sup>[[15]](#references)</sup>
 
-#### Model the protocol, not isolated `ioctl` buffers
+#### <span class="translation-source-anchor" id="model-the-protocol-not-isolated-ioctl-buffers"></span>Unda modeli ya itifaki, si bafa za `ioctl` zilizotengwa
 
-Wakilisha test case kama grammar yenye mpangilio ya **utambulisho wa client + operation + structured arguments**. Binder LKL fuzzer hutumia protobuf na `libprotobuf-mutator`, pamoja na client mmoja endelevu wa context-manager na clients wawili wa kawaida. Semantic harness kisha huhifadhi mahusiano ambayo byte mutation ya upofu ingevunja.<sup>[[15]](#references)</sup>
+Wakilisha kisa cha jaribio kama sarufi yenye mpangilio ya **utambulisho wa mteja + operesheni + hoja zenye muundo**. Kifuzaji cha Binder LKL hutumia protobuf na `libprotobuf-mutator`, kikiwa na mteja mmoja endelevu wa kidhibiti-muktadha na wateja wawili wa kawaida. Kisha mfumo wa kisemantiki huhifadhi mahusiano ambayo mabadiliko ya vipande bila mpango yangeharibu.<sup>[[15]](#references)</sup>
 
-- Hifadhi values zilizorejeshwa na operations za awali. Kwa mfano, `BC_FREE_BUFFER` lazima itumie tena pointer ya transaction-buffer iliyorejeshwa na `ioctl` ya awali.
-- Tengeneza replies halali za msingi ili synchronous transactions zikamilike na operations za baadaye ziendelee kufikika.
-- Kataa transitions zisizowezekana kama self-transactions au transactions nyingi zinazosubiri kwa target ileile.
-- Weka hali ya bootstrap ya singleton nje ya reset ya kila input. Binder inaruhusu usajili mmoja tu wa `BINDER_SET_CONTEXT_MGR` kwa kila boot, kwa hiyo kuharibu na kuunda upya client huyo mara kwa mara kutafanya inputs za baadaye zisiwe halali.
+- Hifadhi thamani zinazorejeshwa na operesheni zilizotangulia. Kwa mfano, `BC_FREE_BUFFER` lazima itumie tena kielekezi cha bafa ya muamala kilichorejeshwa na `ioctl` ya awali.
+- Tengeneza majibu chaguomsingi halali ili miamala ya kusawazisha ikamilike na operesheni za baadaye ziweze kufikiwa.
+- Kataa mipito isiyowezekana kama vile miamala kwa nafsi yenyewe au miamala mingi inayosubiri kwa mlengwa yuleyule.
+- Weka hali ya singleton ya bootstrap nje ya uwekaji upya wa kila ingizo. Binder huruhusu usajili mmoja tu wa `BINDER_SET_CONTEXT_MGR` kwa kila kuwasha, kwa hiyo kuharibu na kuunda upya mteja huyo mara kwa mara kungefanya ingizo zinazofuata zisiwe halali.
 
-Kiolezo muhimu cha lifetime-race ni kufanya client mmoja ahamishe object, kuanzisha cleanup ya thread au process, na wakati huohuo kufanya client inayopokea iachie transaction buffer. Katika mfano wa CVE-2020-0423, uhamisho wa `BINDER_TYPE_WEAK_BINDER` uliofuatiwa na `BINDER_THREAD_EXIT` ukipishana na `BC_FREE_BUFFER` ungeweza kufree `binder_work` iliyopachikwa huku njia ya cleanup ya thread inayotoka bado ikiitumia.<sup>[[15]](#references)</sup>
+Kiolezo muhimu cha mbio za muda wa uhai ni kumfanya mteja mmoja ahamishe kitu, aanzishe usafishaji wa nyuzi au mchakato, na wakati huohuo kumfanya mteja anayepokea aachilie bafa ya muamala. Katika mfano wa CVE-2020-0423, uhamishaji wa `BINDER_TYPE_WEAK_BINDER` ukifuatiwa na `BINDER_THREAD_EXIT` kushindana na `BC_FREE_BUFFER` ungeweza kuachilia `binder_work` iliyopachikwa huku njia ya usafishaji ya nyuzi inayotoka ikiendelea kuitumia.<sup>[[15]](#references)</sup>
 
-#### Reintroduce controlled interleavings in a userspace kernel
+#### <span class="translation-source-anchor" id="reintroduce-controlled-interleavings-in-a-userspace-kernel"></span>Rejesha upangaji wa mwingiliano unaodhibitiwa ndani ya kernel ya userspace
 
-[Linux Kernel Library (LKL)](https://github.com/lkl/linux) huunganisha kernel code halisi kwenye userspace harness na kufichua syscall interface yake kupitia `lkl_syscall`. Hii hurahisisha kuratibu protobuf state, coverage na KASAN katika process moja. Hata hivyo, kwa kawaida LKL huendesha syscall bila kernel thread nyingine kuikatiza. Kwa race campaigns, weka sehemu za `schedule()` karibu na mipaka iliyochaguliwa ya lock/unlock na lifetime, kisha uruhusu harness ichague client inayofuata kwa nasibu kila inapotokea yield. Ziweke sehemu hizi kwenye maeneo lengwa kwa sababu kila moja huongeza mara nyingi ukubwa wa scheduling search space. Randomized scheduler iliyoelezwa na watafiti **si sehemu ya upstream Binder fuzzer**.<sup>[[15]](#references)</sup>
+[Linux Kernel Library (LKL)](https://github.com/lkl/linux) huunganisha msimbo halisi wa kernel kwenye harness ya userspace na kufichua kiolesura chake cha syscall kupitia `lkl_syscall`. Hii hurahisisha kuratibu hali ya protobuf, coverage na KASAN katika mchakato mmoja. Hata hivyo, kwa kawaida LKL huendesha syscall bila nyuzi nyingine ya kernel kuikatiza. Kwa kampeni za mbio, weka sehemu za `schedule()` karibu na mipaka iliyochaguliwa ya kufunga/kufungua kufuli na muda wa uhai, kisha uruhusu harness ichague mteja anayefuata kwa nasibu katika kila hatua ya kusubiri. Lenga sehemu hizi kwa makini kwa sababu kila moja huongeza wigo wa utafutaji wa upangaji wa ratiba. Kiratibu cha nasibu kilichoelezwa na watafiti **sio** sehemu ya fuzzer ya Binder ya upstream.<sup>[[15]](#references)</sup>
 
-#### Build and replay serialized regression seeds
+#### <span class="translation-source-anchor" id="build-and-replay-serialized-regression-seeds"></span>Unda na urudie mbegu za regression zilizosanifishwa
 
-Upstream harness hufunga toleo linalooana la `libprotobuf-mutator`, huwasha LKL fuzzing instrumentation na KASAN kwa `LKL_FUZZING=1`, na huwasha `CONFIG_MMU` kwa Binder kupitia `MMU=1`.<sup>[[16]](#references)</sup>
+Harness ya upstream hufunga toleo linalooana la `libprotobuf-mutator`, huwasha uwekaji ala wa fuzzing wa LKL na KASAN kwa kutumia `LKL_FUZZING=1`, na huwasha `CONFIG_MMU` kwa Binder kwa kutumia `MMU=1`.<sup>[[16]](#references)</sup>
 
 ```bash
 PROTOBUF_MUTATOR_DIR=/tmp/libprotobuf-mutator \
@@ -173,29 +173,29 @@ make -C tools/lkl LKL_FUZZING=1 MMU=1 \
   clean-conf fuzzers -j"$(nproc)"
 ```
 
-Baada ya kufanya checkout ya revision iliyoachwa hatarini kimakusudi au kutumia rollback patches zilizoandikwa kwenye upstream, serialized seed inaweza kuiga mabadiliko yote ya hali ya multi-client bila kuyaunda upya katika proof of concept ya C iliyotengenezwa kwa dharura:<sup>[[16]](#references)</sup>
+Baada ya kupata toleo lenye udhaifu lililochaguliwa kimakusudi au kutumia viraka vya kurejesha vilivyoandikwa kwenye upstream, mbegu iliyosanifishwa inaweza kuiga mpito mzima wa hali ya wateja wengi bila kuujenga upya katika uthibitisho wa dhana wa C uliotengenezwa kwa dharura:<sup>[[16]](#references)</sup>
 
 ```bash
 tools/lkl/fuzzers/binder/binder-fuzzer \
   tools/lkl/fuzzers/binder/seeds/CVE-2023-20938
 ```
 
-Chukulia KASAN use-after-free iliyosababishwa kuwa uthibitisho kwamba seed ilifikia njia ya lifetime iliyo hatarini. Hii **haithibitishi** primitives za baadaye zinazohitajika ili kutekeleza code kwenye kernel au kuongeza ruhusa.<sup>[[16]](#references)</sup>
+Chukulia hitilafu ya KASAN ya kutumia baada ya kuachiliwa inayotokana na jaribio kuwa uthibitisho kwamba mbegu ilifikia njia hatarishi ya muda wa uhai. Hii **haithibitishi** primitive za baadaye zinazohitajika kutekeleza msimbo wa kernel au kuongeza mapendeleo.<sup>[[16]](#references)</sup>
 
-## Mbinu ya Tofauti kwenye Mashine Moja (Mtindo wa Jackalope)
+## <span class="translation-source-anchor" id="single-machine-diversity-trick-jackalope-style"></span>Mbinu ya Utofauti wa Mashine Moja (Mtindo wa Jackalope)
 
-Njia inayofaa ya kuchanganya **ubunifu wa uzalishaji** na **utumiaji upya wa coverage** ni **kuanzisha upya workers wa muda mfupi** dhidi ya server inayodumu. Kila worker huanza na corpus tupu, husawazisha baada ya sekunde `T`, hutumia sekunde nyingine `T` kufanya kazi na corpus iliyounganishwa, husawazisha tena, kisha hutoka. Hii hutoa **miundo mipya kwa kila kizazi** huku ikiendelea kutumia coverage iliyokusanywa.<sup>[[1]](#references)[[2]](#references)</sup>
+Njia ya vitendo ya kuchanganya **ubunifu wa kizalishi** na **utumiaji upya wa coverage** ni **kuanzisha upya wafanyakazi wa muda mfupi** huku seva ikiendelea kufanya kazi. Kila mfanyakazi huanza na corpus tupu, husawazisha baada ya sekunde `T`, huendesha kwa sekunde nyingine `T` akitumia corpus iliyounganishwa, husawazisha tena, kisha hutoka. Hii hutoa **miundo mipya katika kila kizazi** huku ikiendelea kutumia coverage iliyokusanywa.<sup>[[1]](#references)[[2]](#references)</sup>
 
-**Server:**
+**Seva:**
 
 ```bash
 /path/to/fuzzer -start_server 127.0.0.1:8337 -out serverout
 ```
 
-**Workers wa mfuatano (mfano wa loop):**
+**Wafanyakazi wanaoendeshwa kwa mfululizo (mfano wa kitanzi):**
 
 <details>
-<summary>Mzunguko wa kuwasha upya worker wa Jackalope</summary>
+<summary>Kitanzi cha kuanzisha upya mfanyakazi wa Jackalope</summary>
 
 ```python
 import subprocess
@@ -228,40 +228,40 @@ while True:
 
 **Maelezo:**
 
-- `-in empty` hulazimisha **corpus mpya** katika kila uzalishaji.
-- `-server_update_interval T` hukadiria **sync iliyocheleweshwa** (novelty kwanza, reuse baadaye).
-- Katika hali ya grammar fuzzing, **initial server sync hurukwa kwa chaguomsingi** (hakuna haja ya `-skip_initial_server_sync`).
-- `T` bora **hutegemea target**; kubadilisha baada ya worker kupata sehemu kubwa ya coverage “rahisi” kwa kawaida hufanya kazi vizuri zaidi.
+- `-in empty` hulazimisha **corpus mpya** katika kila kizazi.
+- `-server_update_interval T` hukaribia **usawazishaji uliocheleweshwa** (ubunifu kwanza, utumiaji upya baadaye).
+- Katika hali ya grammar fuzzing, **usawazishaji wa awali na seva hurukwa kwa chaguomsingi** (hakuna haja ya `-skip_initial_server_sync`).
+- `T` bora zaidi **hutegemea lengwa**; kubadilisha baada ya worker kupata sehemu kubwa ya coverage “rahisi” kwa kawaida hufanya kazi vizuri zaidi.
 
-## Snapshot Fuzzing Kwa Targets Ngumu Kuandaa Harness
+## <span class="translation-source-anchor" id="snapshot-fuzzing-for-hard-to-harness-targets"></span>Fuzzing ya Snapshot kwa Malengo Magumu Kuandaa
 
-Wakati msimbo unaotaka kujaribu haupatikani hadi **gharama kubwa ya maandalizi** ikamilike (kuwasha VM, kukamilisha kuingia, kupokea packet, kuchanganua container, kuanzisha service), njia mbadala inayofaa ni **snapshot fuzzing**: hifadhi hali ya process au VM iliyo tayari, ingiza kila test case kwenye njia ya ingizo ya target, endesha hadi crash/timeout, kisha urejeshe snapshot. Hii huepusha kurudia uanzishaji au viambishi awali vya protocol, na inafaa kwa **network services**, **firmware**, **attack surfaces baada ya uthibitishaji**, na **targets za binary-only**.<sup>[[9]](#references)[[10]](#references)</sup>
+Wakati msimbo unaotaka kujaribu unafikiwa tu **baada ya gharama kubwa ya usanidi** (kuwasha VM, kukamilisha kuingia, kupokea pakiti, kuchanganua kontena, kuanzisha huduma), njia mbadala yenye manufaa ni **fuzzing ya snapshot**: nasa hali ya mchakato au VM iliyo tayari, ingiza kila kisa cha jaribio kwenye njia ya ingizo ya lengwa, tekeleza hadi ajali/muda kuisha, kisha urejeshe snapshot. Hii huepusha kurudia uanzishaji au viambishi awali vya itifaki na ni muhimu kwa **huduma za mtandao**, **firmware**, **sehemu za mashambulizi baada ya uthibitishaji**, na **malengo ya mfumo wa jozi pekee**.<sup>[[9]](#references)[[10]](#references)</sup>
 
-1. Endesha target hadi hali inayokuvutia iwe tayari.
-2. Hifadhi snapshot ya **memory + registers** katika hatua hiyo.
-3. Kwa kila test case, andika ingizo lililobadilishwa moja kwa moja kwenye buffer husika ya guest/process.
-4. Endesha hadi crash/timeout/reset.
-5. Rejesha snapshot; kwa targets za VM, rejesha **dirty pages** pekee ikiwa inaungwa mkono, kisha urudie.
+1. Endesha lengwa hadi hali inayovutia iwe tayari.
+2. Nasa **kumbukumbu + rejista** wakati huo.
+3. Kwa kila kisa cha jaribio, andika ingizo lililobadilishwa moja kwa moja kwenye bafa husika ya mgeni/mchakato.
+4. Tekeleza hadi ajali/muda kuisha/kuweka upya.
+5. Rejesha snapshot; kwa malengo ya VM, rejesha tu **kurasa zilizobadilika** inapoungwa mkono, kisha rudia.
 
-Weka snapshot karibu iwezekanavyo na hatua ya kwanza ya gharama kubwa ya kuchanganua/kuelekeza, kama vile baada ya `recv`/`read` au hatua ya kuondoa serialization ya packet, na rekodi buffer ya ingizo inayotumiwa na target. Hii hufuata kanuni ya adaptive placement ya kuisogeza snapshot ndani zaidi kwenye uchakataji wa ingizo ili kuepuka kurudia kazi.<sup>[[11]](#references)</sup>
+Weka snapshot karibu iwezekanavyo na hatua ya kwanza ya gharama kubwa ya kuchanganua/kusambaza, kama vile baada ya sehemu ya `recv`/`read` au sehemu ya kuondoa usanifu wa pakiti, na rekodi bafa ya ingizo inayotumiwa na lengwa. Hii hufuata kanuni ya uwekaji unaobadilika ya kuisogeza snapshot ndani zaidi ya uchakataji wa ingizo ili kuepuka kurudia kazi.<sup>[[11]](#references)</sup>
 
-### Snapshots za hatua kwa hatua za hali za protocol
+### <span class="translation-source-anchor" id="incremental-snapshots-for-protocol-states"></span>Snapshots za nyongeza kwa hali za itifaki
 
-Snapshot isiyobadilika huepusha gharama ya maandalizi lakini yenyewe haichunguzi mabadiliko yanayohitaji ujumbe kadhaa halali. Harness ya LibAFL-Qemu inaweza kufuatilia uandishi kwenye sehemu ya hali ya protocol na kuhifadhi snapshot mpya hali inapobadilika. Katika [libslirp TCP harness](https://github.com/quarkslab/slirp_snapshots_stateful), hufuatilia `tcpcb.t_state`, huhash hali na response flags ili kuondoa snapshots zinazojirudia, na huhifadhi dirty pages kwa kulinganisha na mzazi. Kabla ya kubadilisha ujumbe unaofuata wenye muundo, hurejesha snapshot iliyochaguliwa kupitia mnyororo wake wa wazazi. Testcase huhifadhi `SnapshotId` na bytes za ingizo zilizozalishwa (`gen_bytes`); snapshot manager hufuatilia uhusiano wa wazazi unaohitajika kwa replay.<sup>[[27]](#references)[[28]](#references)</sup>
+Snapshot isiyobadilika huepusha gharama ya usanidi lakini yenyewe haigundui mabadiliko yanayohitaji ujumbe kadhaa halali. Harness ya LibAFL-Qemu inaweza kufuatilia maandishi kwenye sehemu ya hali ya itifaki na kuhifadhi snapshot mpya hali inapobadilika. Katika [harness ya TCP ya libslirp](https://github.com/quarkslab/slirp_snapshots_stateful), hufuatilia `tcpcb.t_state`, huhesabu heshi ya hali na alama za majibu ili kuondoa snapshots zinazojirudia, na huhifadhi kurasa zilizobadilika zikilinganishwa na mzazi. Kabla ya kubadilisha ujumbe unaofuata wenye muundo, hurejesha snapshot iliyochaguliwa kupitia mnyororo wake wa wazazi. Kisa cha jaribio huhifadhi `SnapshotId` na baiti za ingizo zilizozalishwa (`gen_bytes`); msimamizi wa snapshot hufuatilia uhusiano wa mzazi unaohitajika kwa uchezaji upya.<sup>[[27]](#references)[[28]](#references)</sup>
 
-`SnapshotModule` ya user-mode ya LibAFL-Qemu huhifadhi mappings na memory ya target lakini si CPU registers; zihifadhi kando inapohitajika. Manager iliyofafanuliwa inaunga mkono mti mmoja wa root snapshot na haiwezi kushiriki snapshot IDs kati ya workers. Hali yake ya multi-snapshot pia haiwezi kutumia tena QASAN shadow state moja kwa moja. Kwa triage ya offline, jenga upya mnyororo wa ingizo katika process tofauti iliyo na instrumentation. Unapotumia `AsanHostModule` na `DrCovModule`, `fuzzer.evaluate_input` huendesha callbacks zinazohitajika za `pre_exec`/`post_exec`; `qemu.run` pekee haifanyi hivyo.<sup>[[27]](#references)[[28]](#references)</sup>
+`SnapshotModule` ya hali ya mtumiaji ya LibAFL-Qemu huhifadhi ramani na kumbukumbu ya lengwa lakini si rejista za CPU; zihifadhi kando inapohitajika. Msimamizi aliyefafanuliwa huauni mti mmoja wa snapshot wa msingi na hawezi kushiriki vitambulisho vya snapshot kati ya workers. Hali yake ya snapshots nyingi pia haiwezi kutumia tena hali ya kivuli ya QASAN moja kwa moja. Kwa uchunguzi wa nje ya mtandao, jenga upya mnyororo wa ingizo katika mchakato tofauti wenye instrumenti. Unapotumia `AsanHostModule` na `DrCovModule`, `fuzzer.evaluate_input` huendesha callbacks zinazohitajika za `pre_exec`/`post_exec`; `qemu.run` pekee haifanyi hivyo.<sup>[[27]](#references)[[28]](#references)</sup>
 
-### Gundueni usomaji kupita kiasi wa logical ring-buffer
+### <span class="translation-source-anchor" id="catch-logical-ring-buffer-overreads"></span>Tambua usomaji unaovuka mipaka ya kimantiki ya bafa ya mviringo
 
-Usomaji unaopita *idadi ya data halali* ya buffer unaweza kubaki ndani ya ugawaji wake wa host na kukwepa ASAN ya kawaida. Mfano wa [urgent-data wa libslirp](../binary-exploitation/qemu-kvm-vm-escape-chains.md#tcp-urgent-pointer-vs-valid-ring-buffer-bytes) pia hupunguza chini ya sifuri idadi ya unsigned byte. Ikiwa source inapatikana, instrumentation ya signed/unsigned integer overflow inaweza kugundua athari hiyo; tofautisha wrap ya makusudi ya TCP sequence number kabla ya kuzuia ripoti. Oracle yenye nguvu zaidi iliyopendekezwa ni kuwekea sumu ugawaji maalum wa ring, kuondoa sumu kwenye maeneo halali pekee kadri allocator yake ya ndani inavyosonga, na kuweka sumu tena kwenye maeneo yaliyoachiliwa. LibAFL-Qemu hutoa API ya kuweka sumu ya ASAN kwa targets ambazo instrumentation ya source haiwezekani.<sup>[[27]](#references)</sup>
+Usomaji unaozidi *idadi ya data halali* ya bafa unaweza kubaki ndani ya mgao wake wa kumbukumbu na kukwepa ASAN ya kawaida. [Mfano wa data ya dharura wa libslirp](../binary-exploitation/qemu-kvm-vm-escape-chains.md#tcp-urgent-pointer-vs-valid-ring-buffer-bytes) pia hupunguza thamani ya hesabu ya baiti isiyo na alama. Msimbo wa chanzo ukiwa unapatikana, uwekaji ala wa ukaguzi wa kufurika kwa namba kamili zenye na zisizo na alama unaweza kugundua athari hiyo ya pembeni; tofautisha mzunguko wa kimakusudi wa namba za mfuatano za TCP kabla ya kuzima ripoti. Oracle imara zaidi inayopendekezwa ni kuweka alama ya sumu kwenye mgao maalum wa bafa ya mviringo, kuondoa alama ya sumu kwenye safu halali pekee kadiri kigaaji chake cha ndani kinavyosonga mbele, na kuweka tena alama ya sumu kwenye safu zilizoachiliwa. LibAFL-Qemu hutoa API ya kuweka alama ya sumu ya ASAN kwa malengo ambayo uwekaji ala wa msimbo wa chanzo hauwezekani.<sup>[[27]](#references)</sup>
 
-## Kuchunguza Mashindano ya Linux Kernel kwa MAccConc
+## <span class="translation-source-anchor" id="linux-kernel-race-exploration-with-maccconc"></span>Kuchunguza Mashindano ya Kwenye Kernel ya Linux kwa MAccConc
 
-[MAccConc](https://github.com/googleprojectzero/MAccConc) hubadilisha mashindano ya Linux kernel yanayotegemea timing kuwa ratiba za memory-access zinazoweza kurudiwa. Inaweza kuorodhesha kiotomatiki utekelezaji wa **A-B-A** wa contexts mbili au kumruhusu mchambuzi kuweka masharti ya mpangilio kupitia terminal UI/GUI. Hii ni zana ya utafiti wa majaribio, si concurrency fuzzer kamili: kwa sasa inahitaji LLVM 23+ na kernel iliyorekebishwa ya mradi, zana za command-line zinaunga mkono test threads mbili, na safu ya fuzzing ya userspace iliyopendekezwa bado haijatekelezwa.<sup>[[17]](#references)[[18]](#references)</sup>
+[MAccConc](https://github.com/googleprojectzero/MAccConc) hubadilisha mashindano ya kernel ya Linux yanayotegemea muda kuwa ratiba za ufikiaji wa kumbukumbu zinazoweza kurudiwa. Inaweza kuorodhesha kiotomatiki utekelezaji wa **A-B-A** wa miktadha miwili au kumruhusu mchambuzi kuweka vizuizi vya mpangilio kwenye kiolesura cha terminal/GUI. Hiki ni zana ya majaribio ya utafiti badala ya kifuzzer kamili ya upatanifu: kwa sasa inahitaji LLVM 23+ na kernel ya mradi iliyorekebishwa, zana za mstari wa amri zinaauni nyuzi mbili za majaribio, na safu ya fuzzing ya nafasi ya mtumiaji inayopendekezwa bado haijatekelezwa.<sup>[[17]](#references)[[18]](#references)</sup>
 
-### Kusanya sehemu za mawasiliano kati ya contexts
+### <span class="translation-source-anchor" id="collect-cross-context-communication-points"></span>Kusanya sehemu za mawasiliano kati ya miktadha
 
-Jenga kernel yenye instrumentation kwa callbacks za KASAN outline na usaidizi wa patched KCOV wa kurekodi memory. README ya mradi pia inapendekeza kuzima sibling-call optimization ili call stacks zibaki zinafaa kutumika.<sup>[[17]](#references)[[18]](#references)</sup>
+Jenga kernel iliyowekewa ala kwa kutumia callback za muhtasari za KASAN na usaidizi uliorekebishwa wa KCOV wa kurekodi kumbukumbu. README ya mradi pia inapendekeza kuzima uboreshaji wa sibling-call ili mfuatano wa miito ubaki na manufaa.<sup>[[17]](#references)[[18]](#references)</sup>
 
 ```text
 CONFIG_KASAN=y
@@ -279,27 +279,27 @@ CONFIG_RANDOMIZE_BASE=n
 export KCFLAGS="-fno-optimize-sibling-calls -mllvm -sanitizer-coverage-prune-blocks=false"
 ```
 
-Hali ya outline ya KASAN (`asan-instrumentation-with-call-threshold=0`) hubadilisha ufikiaji unaowekewa instrumentation kuwa miito ya helper. Kernel patches za MAccConc huzima `asan-opt-same-temp` ili ufikiaji unaofuatana usiunganishwe; zima pia optimization ya `asan-opt-globals` wakati mashindano ya global variable yanahitaji kuonekana. KCOV hupeleka rekodi zinazotokana na hali hiyo hadi userspace. Linganisha ufikiaji kutoka miktadha tofauti ya utekelezaji na uhifadhi jozi ambazo safu za byte zinaingiliana na angalau upande mmoja unaandika; chukulia `kfree()` kama uandishi ili mabadiliko ya lifetime nayo yawe wagombea.<sup>[[17]](#references)</sup>
+Hali ya muhtasari ya KASAN (`asan-instrumentation-with-call-threshold=0`) hubadilisha ufikiaji uliowekewa ala kuwa miito ya visaidizi. Marekebisho ya kernel ya MAccConc huzima `asan-opt-same-temp` ili ufikiaji unaofuatana usiunganishwe; zima pia uboreshaji wa `asan-opt-globals` pale mashindano ya vigeu vya kimataifa yanapohitaji kuonekana. KCOV hupeleka rekodi zinazotokana na hili hadi nafasi ya mtumiaji. Linganisha ufikiaji kutoka miktadha tofauti ya utekelezaji na uhifadhi jozi ambazo safu za baiti zake zinapishana na angalau upande mmoja unaandika; chukulia `kfree()` kama uandishi ili mabadiliko ya muda wa uhai pia yawe watahiniwa.<sup>[[17]](#references)</sup>
 
-Kwa kazi inayoendelea nje ya task iliyoianzisha, kama uchakataji wa packet au callbacks za RCU, subsystem lazima isambaze handle ya remote-coverage ya KCOV. Remote KCOV ya upstream ni ya kujijumuisha kwa hiari na haipatikani moja kwa moja kwa kazi yoyote ya usuli, kwa hiyo kutosambaza handle hiyo kunaweza kufanya mwingiliano halisi usionekane.<sup>[[17]](#references)[[19]](#references)</sup>
+Kwa kazi zinazoendelea nje ya jukumu lililoianzisha, kama vile uchakataji wa paketi au callback za RCU, mfumo mdogo lazima ueneze kishikio cha ufuatiliaji wa mbali cha KCOV. KCOV ya mbali ya upstream ni ya hiari na haipatikani kiotomatiki kwa kazi yoyote ya chinichini, kwa hiyo kutokuwepo kwa uenezaji kunaweza kufanya mwingiliano halisi usionekane.<sup>[[17]](#references)[[19]](#references)</sup>
 
-### Tambua ufikiaji uleule wa wakati wa utekelezaji katika kila run
+### <span class="translation-source-anchor" id="identify-the-same-dynamic-access-on-every-run"></span>Tambua ufikiaji uleule unaobadilika katika kila utekelezaji
 
-Usirudie utekelezaji ukitegemea anwani halisi ya heap, ambayo inaweza kubadilika baada ya kila allocation, au anwani ya instruction pekee, ambayo ina utata ndani ya helpers kama `memcpy()` na `spin_lock()`. MAccConc hutumia **stack trace iliyoongezwa hesabu**: kila frame hutambua callee pamoja na idadi ya mara ilipoitwa ndani ya caller wake, na kipengele cha mwisho hutambua instruction ya ufikiaji wa memory. Rekodi za kuingia/kutoka kwa function za SanitizerCoverage huruhusu userspace kuunda upya kitambulisho hiki cha wakati wa utekelezaji, ambacho hubaki thabiti licha ya mabadiliko ya anwani na kelele za mtiririko wa udhibiti zisizohusiana.<sup>[[17]](#references)</sup>
+Usirudie utekelezaji kwa kutumia anwani halisi ya lundo, ambayo inaweza kubadilika baada ya kila mgao, wala kwa kutumia anwani ya agizo pekee, ambayo haibainishi wazi ufikiaji ndani ya visaidizi kama vile `memcpy()` na `spin_lock()`. MAccConc hutumia **mfuatano wa fremu za steki ulioongezewa hesabu**: kila fremu hutambua kipengele kinachoitwa pamoja na idadi ya miito yake ndani ya kiitaaji chake, na kipengele cha mwisho hutambua agizo la ufikiaji wa kumbukumbu. Rekodi za kuingia/kutoka kwa vitendaji za SanitizerCoverage huruhusu nafasi ya mtumiaji kujenga upya kitambulisho hiki kinachobadilika, ambacho hubaki thabiti anwani zinapobadilika na kukiwa na kelele isiyohusiana ya mtiririko wa udhibiti.<sup>[[17]](#references)</sup>
 
-### Geuza jozi za wagombea kuwa ratiba za utekelezaji zinazolazimishwa
+### <span class="translation-source-anchor" id="convert-candidate-pairs-into-forced-schedules"></span>Badilisha jozi za watahiniwa kuwa ratiba za lazima
 
-Ioctl iliyorekebishwa ya `KCOV_SET_DI` huhusisha kitambulisho cha ufikiaji kilichoongezwa hesabu na kitendo cha shared-flag.<sup>[[17]](#references)</sup>
+IOCTL ya `KCOV_SET_DI` iliyorekebishwa huhusisha kitambulishi cha ufikiaji kilichoongezewa hesabu na kitendo cha bendera inayoshirikiwa.<sup>[[17]](#references)</sup>
 
-| Kitendo | Maana |
+| Kitendo | Semantiki |
 | --- | --- |
-| `DI_STACK_WAKE_PRE` | Weka flag *N* mara moja kabla ya ufikiaji uliochaguliwa. |
-| `DI_STACK_WAIT` | Kabla ya ufikiaji uliochaguliwa, subiri kwa mzunguko hadi flag *N* iwekwe au kikomo kilichosanidiwa kiishe. |
-| `DI_STACK_WAKE_POST` | Weka flag *N* mara moja baada ya ufikiaji uliochaguliwa. |
+| `DI_STACK_WAKE_PRE` | Weka bendera *N* mara moja kabla ya ufikiaji uliochaguliwa. |
+| `DI_STACK_WAIT` | Kabla ya ufikiaji uliochaguliwa, subiri kwa mzunguko hadi bendera *N* iwekwe au muda uliowekwa uishe. |
+| `DI_STACK_WAKE_POST` | Weka bendera *N* mara moja baada ya ufikiaji uliochaguliwa. |
 
-Kwa sharti la sehemu la **A-happens-before-B**, ambatisha `DI_STACK_WAKE_POST` kwa A na `DI_STACK_WAIT` kwa B ukitumia flag ileile. Kwa ratiba ya miktadha miwili iliyobainishwa kikamilifu, anza B ikiwa imezuiwa, kisha A iamshe B na isubiri kwenye sehemu ya kwanza ya uhamisho; B hufanya operesheni ya kinyume kwenye uhamisho unaofuata. Hii hufanya kazi kama ubadilishaji wa miktadha unaoamuliwa kwa uhakika na ndiyo njia inayotumiwa na A-B-A explorer ya kiotomatiki.<sup>[[17]](#references)</sup>
+Kwa kizuizi cha sehemu cha **A-happens-before-B** , ambatisha `DI_STACK_WAKE_POST` kwa A na `DI_STACK_WAIT` kwa B ukitumia bendera ileile. Kwa ratiba ya miktadha miwili iliyobainishwa kikamilifu, anzisha B ikiwa imezuiwa, kisha fanya A iimarishe B na isubiri katika sehemu ya kwanza ya uhamisho; B hufanya operesheni iliyo kinyume katika uhamisho unaofuata. Njia ya pili hutenda kama ubadilishaji wa miktadha unaoamuliwa kwa uhakika, na ndiyo inayotumiwa na kichunguzi otomatiki cha A-B-A.<sup>[[17]](#references)</sup>
 
-Campaign ndogo ni kukompaili test case ya hooks nne (`test_setup`, functions mbili za thread, na `test_end`) kama shared library, kukusanya trace isiyowekewa vizuizi, kisha kuorodhesha wagombea wa A-B-A au kuongeza vizuizi vya mkono kuzunguka ufikiaji unaotiliwa shaka.<sup>[[18]](#references)</sup>
+Jaribio dogo la awali ni kukusanya kesi ya majaribio yenye vihooki vinne (`test_setup`, vitendaji viwili vya nyuzi, na `test_end`) kama maktaba inayoshirikiwa, kukusanya ufuatiliaji usio na vizuizi, kisha kuorodhesha wagombea wa A-B-A au kuongeza vizuizi vya mikono kuzunguka ufikiaji unaotiliwa shaka.<sup>[[18]](#references)</sup>
 
 ```bash
 cc -shared -fPIC -o testcase.so testcase.c
@@ -308,74 +308,74 @@ cc -shared -fPIC -o testcase.so testcase.c
 ./kcov-terminal ./testcase.so
 ```
 
-Tafsiri timeout kando na mabadiliko ya mpangilio yaliyofanikiwa: mpangilio ulioombwa unaweza kuwa hauwezekani kwa sababu lock au utegemezi wa uanzishaji/uchapishaji unazuia context ya pili kufikia sehemu yake ya injection. Pia zingatia maeneo yasiyoonekana na KASAN: ufikiaji wa stack wa moja kwa moja kwa kawaida hauwekwi hooks isipokuwa unaweza kwenda nje ya mipaka, globals huachwa ikiwa optimization chaguomsingi imetumika, na compilers za sasa haziwezi kutoa hooks za ASAN na TSAN kwa wakati mmoja. Hatimaye, prototype hupoteza buffer yake ya KCOV guest inapopata panic, kwa hiyo hifadhi crash console/oracle huru.<sup>[[17]](#references)</sup>
+Changanua muda kuisha kando na upangaji upya uliofaulu: mpangilio ulioombwa huenda usiwezekane kwa sababu kufuli au utegemezi wa uanzishaji/uchapishaji huzuia muktadha wa pili kufikia sehemu yake ya udungaji. Pia zingatia maeneo ambayo KASAN haiwezi kuchunguza: ufikiaji wa moja kwa moja wa steki kwa kawaida hauwekewi vihooki isipokuwa huenda ukavuka mipaka, vigeu vya kimataifa huachwa nje kwa uboreshaji chaguomsingi, na vikompaila vya sasa haviwezi kutoa vihooki vya ASAN na TSAN kwa wakati mmoja. Hatimaye, mfano wa awali hupoteza bafa yake ya KCOV mgeni anapopatwa na panic, kwa hivyo hifadhi dashibodi/hakikishi huru ya hitilafu.<sup>[[17]](#references)</sup>
 
-Kwa fuzzing ya siku zijazo inayoongozwa na concurrency, hifadhi muhtasari wa ufikiaji wa memory kwa kila input au syscall, unganisha operations ambazo zingeunda sehemu za mawasiliano kati ya contexts, kisha chunguza michanganyiko hiyo pekee. VM snapshots hutuliza hali ya kimataifa na anwani; bila snapshots, metadata ya allocation-site inaweza kutoa abstraction ya objects katika runs tofauti. Hili ni pendekezo la upanuzi, si kipengele cha tools za sasa za MAccConc userspace.<sup>[[17]](#references)</sup>
+Kwa fuzzing ya wakati mmoja inayoongozwa na ufuatiliaji wa siku zijazo, hifadhi muhtasari wa ufikiaji wa kumbukumbu kwa kila ingizo au kila mwito wa mfumo, oanisha operesheni ambazo zingeunda sehemu za mawasiliano kati ya miktadha, kisha chunguza michanganyiko hiyo pekee. Picha za VM huimarisha hali ya kimataifa na anwani; bila picha hizo, metadata ya mahali pa mgao inaweza kutoa ufupisho wa vitu katika utekelezaji tofauti. Hili ni pendekezo la upanuzi, si kipengele cha zana za sasa za MAccConc za userspace.<sup>[[17]](#references)</sup>
 
-## Uchunguzi wa Harness: Tambua Fuzzers Zisizofikia Kina Mapema
+## <span class="translation-source-anchor" id="harness-introspection-find-shallow-fuzzers-early"></span>Ukaguzi wa Ndani wa Harness: Tambua Fuzzers za Kijuujuu Mapema
 
-Campaign inapokwama, mara nyingi tatizo si mutator bali ni **harness**. Tumia **uchunguzi wa reachability/coverage** kutafuta functions zinazoweza kufikiwa kistatiki kutoka kwenye fuzz target yako lakini hazifunikwi mara nyingi au hazifunikwi kabisa wakati wa utekelezaji. Functions hizo kwa kawaida huashiria mojawapo ya matatizo matatu.<sup>[[12]](#references)</sup>
+Kampeni inapokwama, tatizo mara nyingi si kibadilishaji bali ni **harness**. Tumia **ukaguzi wa ufikikaji/ufunikaji** ili kupata vitendaji vinavyofikika kitakwimu kutoka kwenye lengo lako la fuzzing lakini ambavyo havifunikwi mara nyingi au havifunikwi kabisa wakati wa utekelezaji. Vitendaji hivyo kwa kawaida huashiria mojawapo ya matatizo matatu.<sup>[[12]](#references)</sup>
 
-- Harness huingia kwenye target ikiwa imechelewa au mapema mno.
-- Seed corpus haina familia nzima ya vipengele.
-- Target inahitaji **harness ya pili** badala ya harness moja kubwa kupita kiasi ya “kufanya kila kitu.”
+- Harness huingia kwenye lengo ikiwa imechelewa sana au mapema sana.
+- Korpasi ya mbegu haina familia nzima ya vipengele.
+- Lengo kwa kweli linahitaji **harness ya pili** badala ya harness moja kubwa ya “kufanya kila kitu”.
 
-Ukitumia workflows za mtindo wa OSS-Fuzz / ClusterFuzz, Fuzz Introspector inaweza kulinganisha reachability ya kistatiki na coverage ya wakati wa utekelezaji na kutoa ripoti kutoka kwenye run iliyowekewa muda au corpus ya umma.<sup>[[12]](#references)</sup>
+Ikiwa unatumia mitiririko ya kazi ya mtindo wa OSS-Fuzz / ClusterFuzz, Fuzz Introspector inaweza kulinganisha ufikikaji tuli na ufunikaji wa wakati wa utekelezaji na kutoa ripoti kutokana na utekelezaji wenye muda maalum au korpasi ya umma.<sup>[[12]](#references)</sup>
 
 ```bash
 python3 infra/helper.py introspector libdwarf --seconds=30
 python3 infra/helper.py introspector libdwarf --public-corpora
 ```
 
-Tumia ripoti kuamua ikiwa utaongeza harness mpya kwa njia ya parser ambayo haijajaribiwa, kupanua corpus kwa kipengele maalum, au kugawa harness kubwa moja katika entry point ndogo.
+Tumia ripoti kuamua kama uongeze harness mpya kwa njia ya parser ambayo haijajaribiwa, upanue mkusanyiko wa data kwa kipengele maalum, au ugawanye harness moja kubwa katika sehemu ndogo za kuanzia.
 
-## Uteuzi wa Fuzz Target kwa Kutanguliza Graph na Utriage wa Mutation
+## <span class="translation-source-anchor" id="graph-first-fuzz-target-selection-and-mutation-triage"></span>Uteuzi wa Malengo ya Fuzzing kwa Kutanguliza Grafu na Upangaji wa Mabadiliko
 
-Ikiwa tayari una **matokeo ya static analysis**, **mutation-testing survivors**, na **ripoti za coverage**, usizifanyie triage kama orodha zinazojitegemea. Anza kwa kujenga **call graph**, weka alama kwenye nodes kwa kutumia **cyclomatic complexity**, **ufikikaji kutoka entrypoint/input isiyoaminika**, na matokeo yoyote ya nje, kisha uliza maswali kuhusu graph hiyo.<sup>[[5]](#references)[[6]](#references)</sup>
+Ikiwa tayari una **matokeo ya uchanganuzi tuli**, **mabadiliko yaliyosalia baada ya majaribio**, na **ripoti za ufunikaji**, usiyapange kama orodha zinazojitegemea. Kwanza unda **grafu ya miito** , fafanua nodi kwa **utata wa cyclomatic**, **ufikikaji kutoka sehemu za kuanzia/ingizo lisiloaminika**, na matokeo yoyote ya nje, kisha uliza maswali kuhusu grafu.<sup>[[5]](#references)[[6]](#references)</sup>
 
-- Ni functions zipi zenye complexity ya juu zinazoweza kufikiwa kutoka kwenye input isiyoaminika?
-- Ni mutation survivors zipi zilizo kwenye njia kutoka kwa parsers/handlers hadi kwenye code muhimu kwa usalama?
-- Ni functions zipi ambazo ni choke points za usanifu zenye **blast radius** kubwa isivyo kawaida?
+- Ni vitendaji vipi vyenye utata mkubwa vinafikika kutoka kwenye ingizo lisiloaminika?
+- Ni mabadiliko gani yaliyosalia yaliyo kwenye njia kutoka kwa vichanganuzi/vishughulikiaji hadi kwenye msimbo muhimu kwa usalama?
+- Ni vitendaji vipi vilivyo vizingiti muhimu vya usanifu, vyenye **wigo mkubwa wa athari** usio wa kawaida?
 
-Hii kwa kawaida hufichua fuzz targets bora kuliko kuangalia "coverage ya chini zaidi" pekee. Parser/decoder yenye **complexity ya juu** na **ufikikaji wa nje uliothibitishwa** ni chaguo bora zaidi la harness kuliko helper ya ndani iliyojitenga yenye coverage dhaifu lakini isiyo na njia inayodhibitiwa na mshambuliaji.
+Kwa kawaida, njia hii hubainisha malengo bora zaidi ya fuzzing kuliko kuangalia "ufunikaji wa chini zaidi" pekee. Kichanganuzi/kisimbuaji chenye **utata mkubwa** na **ufikikaji wa nje uliothibitishwa** ni chaguo bora zaidi la kuwekewa harness kuliko kisaidizi cha ndani kilichojitenga chenye ufunikaji hafifu lakini kisicho na njia inayodhibitiwa na mshambulizi.
 
-### Mchakato wa vitendo wa triage
+### <span class="translation-source-anchor" id="practical-triage-workflow"></span>Mtiririko wa vitendo wa upangaji
 
-1. Jenga **code graph** kutoka kwenye codebase na utoe vipimo vya complexity/branch kwa kila function.
-2. Orodhesha **entrypoints** zinazopokea input inayodhibitiwa na mshambuliaji: request handlers, decoders, importers, protocol parsers, CLI/file readers.
-3. Tumia **path queries** kutoka kwenye entrypoints hizo hadi kwa functions zinazochunguzwa ili kutofautisha attack surface inayofikika na code iliyokufa/ya ndani pekee.
-4. Tanguliza nodes zinazochanganya:
-   - **cyclomatic complexity** ya juu
-   - **ufikikaji kutoka kwenye input isiyoaminika** uliothibitishwa
-   - **blast radius** kubwa au dependents wengi wa chini
-   - ushahidi wa ziada kama matokeo ya **SARIF**, maelezo ya audit, au mutation survivors
-5. Andika harnesses mahususi kwa nodes zenye alama za juu zaidi kwanza, hasa **parsers/codecs** kama hex/Base64/IP/message decoders.
+1. Unda **grafu ya msimbo** kutoka kwenye msingi wa msimbo na utoe vipimo vya utata/tawi kwa kila kitendaji.
+2. Orodhesha **sehemu za kuanzia** zinazopokea ingizo linalodhibitiwa na mshambulizi: vishughulikiaji vya maombi, visimbuaji, waagizaji, vichanganuzi vya itifaki, visomaji vya CLI/faili.
+3. Tekeleza **maswali ya njia** kutoka sehemu hizo za kuanzia hadi kwenye vitendaji vinavyoweza kuwa malengo ili kutofautisha sehemu ya mashambulizi inayofikika na msimbo usiotumika/wa ndani pekee.
+4. Zipe kipaumbele nodi zinazochanganya:
+   - **utata mkubwa wa cyclomatic**
+   - **ufikikaji uliothibitishwa kutoka kwenye ingizo lisiloaminika**
+   - **wigo mkubwa wa athari** au vitegemezi vingi vya chini yake
+   - ushahidi wa kuunga mkono kama vile matokeo ya **SARIF** , dokezo za ukaguzi, au mabadiliko yaliyosalia
+5. Andika harness maalum kwa nodi zilizo na alama za juu zaidi kwanza, hasa **vichanganuzi/visimbuaji** kama vile visimbuaji vya hex/Base64/IP/ujumbe.
 
-### Mutation survivors: equivalent dhidi ya actionable
+### <span class="translation-source-anchor" id="mutation-survivors-equivalent-vs-actionable"></span>Mabadiliko yaliyosalia: sawa au yanayoweza kuchukuliwa hatua
 
-Mutation testing mara nyingi hutoa orodha ya survivors yenye kelele nyingi. Kabla ya kuchukulia kila survivor kama pengo la usalama, tumia graph kuuliza:
+Majaribio ya mabadiliko mara nyingi hutoa orodha yenye kelele ya mabadiliko yaliyosalia. Kabla ya kuchukulia kila mabadiliko lililosalia kuwa pengo la usalama, tumia grafu kuuliza:
 
-- Je, function iliyobadilishwa inaweza kufikiwa kutoka kwenye entrypoint inayodhibitiwa na mshambuliaji?
-- Je, njia zote za mwito zimewekewa masharti na invariants imara zaidi kuliko ukaguzi uliobadilishwa?
-- Je, node iko kwenye code iliyokufa, logic ya uumbizaji pekee, au njia ya arithmetic/parser yenye athari kubwa?
+- Je, kitendaji kilichobadilishwa kinafikika kutoka kwenye sehemu ya kuanzia inayodhibitiwa na mshambulizi?
+- Je, njia zote za miito zinawekewa mipaka na kanuni zisizobadilika zilizo thabiti zaidi kuliko ukaguzi uliobadilishwa?
+- Je, nodi iko kwenye msimbo usiotumika, mantiki ya uumbizaji pekee, au njia ya hesabu/kichanganuzi yenye athari kubwa?
 
-Survivors ambazo bado hazifikiki au zimewekewa masharti kimuundo mara nyingi ni **equivalent mutants**. Survivors ambazo zinabaki **kufikika** na kugusa **masharti ya mipaka**, **overflow/carry paths**, au **arithmetic/parsing muhimu kwa usalama** zinapaswa kupewa kipaumbele na kuongezwa kwenye:
+Mabadiliko yaliyosalia ambayo bado hayafikiki au yamewekewa mipaka kimuundo mara nyingi ni **mabadiliko sawia**. Survivors wanaobaki **wanaoweza kufikiwa** na kugusa **masharti ya mipaka**, **njia za kufurika/kubeba**, au **hesabu/uchanganuzi muhimu kwa usalama** wanapaswa kuendelezwa kuwa:
 
-- fuzz harnesses mpya
-- majaribio ya moja kwa moja ya properties/invariants
-- vectors mahususi za edge cases
+- harnessi mpya za fuzzing
+- majaribio ya moja kwa moja ya sifa/invarianti
+- vekta lengwa za hali za kingo
 
-### Linganisha matokeo ya nje na graph
+### <span class="translation-source-anchor" id="correlate-external-findings-onto-the-graph"></span>Linganisha matokeo ya uchanganuzi wa nje na grafu
 
-Ikiwa pipeline yako ya SAST inatoa **SARIF**, weka matokeo kwenye nodes za graph kwa kutumia **file + line range** na utumie graph kupanua uelewa wa athari.<sup>[[6]](#references)</sup>
+Ikiwa mfumo wako wa SAST unasafirisha **SARIF**, weka matokeo kwenye nodi za grafu kwa kutumia **faili + masafa ya mistari** na utumie grafu kupanua tathmini ya athari.<sup>[[6]](#references)</sup>
 
-- hesabu **blast radius** ya function iliyoalamishwa
-- angalia ikiwa finding iko kwenye njia yoyote kutoka kwa entrypoint
-- panga findings zilizo karibu zinazoungana kwenye choke point ileile
+- kokotoa **wigo wa athari** wa chaguo za kukokotoa zilizoripotiwa
+- angalia kama matokeo yako kwenye njia yoyote kutoka kwa sehemu ya kuingilia
+- panga matokeo ya karibu katika makundi yanayoishia kwenye sehemu ileile ya kizuizi
 
-Hii husaidia unapoamua kama utatumia muda wa fuzzing kwenye function maalum: node ambayo **inafikika**, ina **complexity**, na tayari ina **matokeo ya SAST** mara nyingi ni target bora kuliko node yenye complexity pekee isiyo na njia ya mshambuliaji.
+Hii ni muhimu unapoamua kama utatumia muda wa fuzzing kwenye chaguo mahususi la kukokotoa: nodi ambayo **inaweza kufikiwa**, **changamano**, na tayari ina **matokeo ya SAST** mara nyingi huwa shabaha bora kuliko nodi changamano tu isiyo na njia ya mshambuliaji.
 
-Mfano wa workflow ukitumia Trailmark.<sup>[[6]](#references)</sup>
+Mfano wa mtiririko wa kazi kwa kutumia Trailmark.<sup>[[6]](#references)</sup>
 
 ```bash
 uv pip install trailmark
@@ -391,47 +391,47 @@ engine.complexity_hotspots(10)
 engine.paths_between("handle_request", "parse_ipv6")
 ```
 
-Mbinu muhimu ni makutano ya **ugumu x kiwango cha kufichuliwa x athari**. Tumia grafu kuchagua malengo ya fuzzing yenye thamani kubwa zaidi ya usalama inayotarajiwa, kisha tumia mutation survivors kuamua mipaka na invariants ambazo harness yako lazima isisitize.<sup>[[5]](#references)</sup>
+Mbinu muhimu ni makutano haya: **utata x ufichuaji x athari**. Tumia grafu kuchagua shabaha za fuzzing zenye thamani kubwa zaidi ya usalama inayotarajiwa, kisha tumia manusura wa mabadiliko kuamua ni mipaka na invarianti zipi ambazo harnessi yako inapaswa kusisitiza.<sup>[[5]](#references)</sup>
 
-## Fuzzing ya kulinganisha kwa usimbaji wa funguo za kriptografia
+## <span class="translation-source-anchor" id="differential-fuzzing-of-cryptographic-key-encodings"></span>Fuzzing tofauti ya usimbaji wa funguo za kriptografia
 
-Anza na funguo halali zilizosanifishwa au test vectors za kawaida. Fanya mutation kwenye sehemu zilizosimbwa bila kuvunja urefu na muundo unaohitajika ili kufikia njia za uingizaji na uendeshaji, kisha peleka bytes zilezile kwa implementations huru. Linganisha kama zimekubaliwa na makosa yanayoripotiwa. Saini na ciphertext zenye matokeo ya nasibu zinahitaji correctness oracles, si kulinganisha byte kwa byte: hakiki saini au linganisha shared secrets zinazopatikana baada ya mzunguko wa encapsulation/decapsulation. Test vectors huthibitisha ufuataji wa viwango kwa visa vinavyojulikana; differential mutation huchunguza usimbaji usio sahihi ulio nje ya visa hivyo.<sup>[[23]](#references)[[26]](#references)</sup>
+Anza na funguo halali zilizoserialishwa au vekta za kawaida za majaribio. Badilisha sehemu zilizosimbwa bila kuharibu urefu na muundo unaohitajika ili kufikia njia za uingizaji na utendakazi, kisha tuma baiti zilezile kwa utekelezaji huru. Linganisha kukubaliwa na hitilafu. Saini na maandishi yaliyosimbwa kwa njia fiche yaliyobahatishwa yanahitaji oracle za usahihi, si ulinganisho wa baiti kwa baiti: thibitisha saini au linganisha siri za pamoja kutoka kwa mzunguko wa usimbaji/ufumbuzi wa usimbaji. Vekta za majaribio huweka bayana utiifu kwa hali zinazojulikana; mabadiliko tofauti huchunguza usimbaji mbovu ulio nje ya hali hizo.<sup>[[23]](#references)[[26]](#references)</sup>
 
-Kwa miundo hii ya funguo, tumia oracles maalum kwa kila format:<sup>[[24]](#references)[[25]](#references)[[26]](#references)</sup>
+Kwa miundo hii ya funguo, tumia oracle mahususi kwa kila muundo:<sup>[[24]](#references)[[25]](#references)[[26]](#references)</sup>
 
-- **Funguo zilizopanuliwa za kusaini za ML-DSA:** badilisha coefficients za `s1` au `s2` zilizopakiwa ziwe nje ya `[-η, η]`, huku ukihakikisha ufunguo bado unaweza kuchanganuliwa. Angalia kama uingizaji au usainishaji unaukataa na kama saini yoyote inayotokana nayo inathibitishwa. Tofauti za kukubali pekee hazimaanishi ukiukaji wa viwango, kwa sababu FIPS 204 hailazimishi ukaguzi wa ziada wa funguo za faragha. Tazama [utaratibu wa conditional leakage](../crypto/public-key/#malformed-ml-dsa-signing-keys-and-rejection-sampling-leakage).
-- **Jozi za funguo za ML-KEM:** tofautisha ukaguzi unaohitajika wa ufunguo wa encapsulation na ingizo la decapsulation na ukaguzi wa hiari wa pairwise-consistency (PCT) kwenye jozi iliyoingizwa. Fanya encapsulation kwa kutumia ufunguo wake wa umma, fanya decapsulation kwa kutumia ufunguo wake wa faragha, kisha linganisha shared secrets; kutolingana kunaweza kuvuruga mawasiliano yaliyosimbwa hata kama kila ufunguo unapita ukaguzi wa ingizo. Angalia kama API inathibitisha ingizo wakati wa uendeshaji au kupitia mwito tofauti; libcrux hutoa `validate_public_key(pk)` na `validate_private_key(sk, ct)`, ambazo hazichukui nafasi ya PCT.
-- **Funguo ghafi za XMSS/XMSSMT:** jaribu mizunguko ya kusafirisha na kuingiza funguo za **kusaini na kuthibitisha** zilizosanifishwa katika seti mbalimbali za vigezo, badala ya kujaribu tu uendeshaji kwa funguo zilizo kwenye kumbukumbu. XMSS na XMSSMT zina nafasi tofauti za OID zenye baiti nne, kwa hiyo kichanganuzi cha OID pekee kinachojaribu XMSS kwanza kinaweza kuainisha vibaya ufunguo wa XMSSMT wenye OID inayogongana na kuukataa wakati wa kuingiza. Kichanganuzi cha RustCrypto kilichoripotiwa kinaonyesha hitilafu ya interoperability/availability, si kughushi saini.
+- **Funguo za kusaini zilizopanuliwa za ML-DSA:** badilisha koefishienti zilizofungashwa za `s1` au `s2` ziwe nje ya `[-η, η]` huku ukihakikisha ufunguo bado unaweza kuchanganuliwa. Angalia kama uingizaji au usaini unaukataa, na kama saini yoyote inayotokana nayo inaweza kuthibitishwa. Tofauti za kukubaliwa pekee si ukiukaji wa viwango, kwa sababu FIPS 204 hailazimishi ukaguzi wa ziada wa funguo za faragha. Tazama [utaratibu wa uvujaji wa masharti](../crypto/public-key/#malformed-ml-dsa-signing-keys-and-rejection-sampling-leakage).
+- **Jozi za funguo za ML-KEM:** tenga ukaguzi unaohitajika wa ufunguo wa usimbaji na ingizo la ufumbuzi wa usimbaji na ukaguzi wa hiari wa uthabiti wa jozi (PCT) kwenye jozi iliyoingizwa. Fanya usimbaji kwa kutumia ufunguo wake wa umma, fumbua usimbaji kwa kutumia ufunguo wake wa faragha, kisha linganisha siri za pamoja; kutolingana kunaweza kuvuruga mawasiliano yaliyosimbwa hata kama funguo za kila moja zinapita ukaguzi wa ingizo. Angalia kama API inathibitisha ingizo ndani ya utendakazi au kupitia mwito tofauti; libcrux hutoa `validate_public_key(pk)` na `validate_private_key(sk, ct)`, ambazo hazichukui nafasi ya PCT.
+- **XMSS/XMSSMT funguo ghafi:** jaribu mizunguko ya kusimba na kusimbua **funguo za kusaini na kuthibitisha** zilizosanifishwa katika seti mbalimbali za vigezo, si utendakazi wa funguo zilizo kwenye kumbukumbu pekee. XMSS na XMSSMT zina nafasi tofauti za OID za baiti nne, kwa hiyo kichanganuzi kinachotumia OID pekee na kujaribu XMSS kwanza kinaweza kutambua kimakosa ufunguo wa XMSSMT wenye OID inayogongana na kukataa uingizaji. Kichanganuzi cha RustCrypto kilichoripotiwa kinaonyesha hitilafu ya ushirikiano/upatikanaji, si kughushi sahihi ya kidijitali.
 
-## Go Fuzzing na gosentry: Injini Imara Zaidi, Ingizo Zenye Aina, na Ukaguzi wa Kulinganisha
+## <span class="translation-source-anchor" id="go-fuzzing-with-gosentry-stronger-engine-typed-inputs-and-differential-checks"></span>Uwekaji wa fuzzing kwenye Go kwa kutumia gosentry: injini imara zaidi, ingizo zenye aina maalum na ukaguzi tofauti
 
-Ikiwa lengo la Go tayari lina harness asilia ya `testing.F`, njia ya kuboresha kwa vitendo ni kuendesha harness hiyo hiyo kwa [gosentry](https://github.com/trailofbits/gosentry), toolchain ya Go iliyoforkiwa inayohifadhi `go test -fuzz` lakini hubadilisha backend kuwa **LibAFL**.<sup>[[7]](#references)[[8]](#references)</sup>
+Ikiwa lengwa la Go tayari lina harness asilia ya `testing.F`, njia ya vitendo ya kuliboresha ni kuendesha harness hiyo hiyo kwa kutumia [gosentry](https://github.com/trailofbits/gosentry), toolchain ya Go iliyoforkiwa inayohifadhi `go test -fuzz` lakini kubadilisha backend kuwa **LibAFL**.<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```bash
 ./bin/go test -fuzz=FuzzHarness --focus-on-new-code=false --catch-races=true --catch-leaks=true
 ```
 
-Hii ni muhimu wakati Go fuzzer asilia inakwama kwenye **hard comparisons**, **ingizo zenye aina**, au **miundo inayotegemea sana parser**. Mbinu inabaki ileile:
+Hii inafaa wakati fuzzer asilia ya Go inakwama kwenye **ulinganishaji mgumu**, **ingizo zenye aina maalum**, au **miundo inayotegemea sana vichanganuzi**. Mbinu hiyo hubaki ileile:
 
-- Endelea kutumia `f.Add(...)` kwa seeds na `f.Fuzz(...)` kwa callback.
-- Tumia tena harness ileile, lakini iendeshe kwa binary ya `go` ya gosentry badala ya toolchain ya kawaida.
-- Chukulia campaign inayotokana na hilo kama run ya kawaida inayoongozwa na coverage, lakini yenye scheduling/mutation ya LibAFL na detectors bora zaidi zinazoiunga mkono.
+- Endelea kutumia `f.Add(...)` kwa mbegu na `f.Fuzz(...)` kwa callback.
+- Tumia tena harness ileile, lakini iendeshe kwa kutumia faili ya jozi ya `go` ya gosentry badala ya toolchain ya kawaida.
+- Chukulia kampeni inayotokana nayo kama uendeshaji wa kawaida unaoongozwa na ufunikaji wa msimbo, lakini ikiwa na upangaji/mabadiliko ya LibAFL na vitambua hitilafu vya ziada.
 
-### Geuza hitilafu zisizoonekana kuwa matokeo ya fuzzing
+### <span class="translation-source-anchor" id="turn-silent-failures-into-fuzz-findings"></span>Geuza hitilafu zisizoonekana kuwa matokeo ya fuzzing
 
-Tatizo linalojirudia katika tathmini za Go ni kwamba tabia hatari mara nyingi **haisababishi crash** kwa chaguomsingi. Kwa gosentry, unaweza kugeuza aina kadhaa za hali “mbaya lakini zisizoonekana” kuwa matokeo.<sup>[[7]](#references)[[8]](#references)</sup>
+Tatizo linalojirudia katika tathmini za Go ni kwamba tabia hatari mara nyingi **haisababishi** hitilafu ya programu kwa chaguomsingi. Kwa kutumia gosentry, unaweza kubadilisha aina kadhaa za hali “mbaya lakini zisizoonekana” ziwe matokeo ya fuzzing.<sup>[[7]](#references)[[8]](#references)</sup>
 
-- `--panic-on=pkg.Func,...` ili kufanya njia teule za logging/error zitende kama crash (inafaa kwa njia za msimbo za aina ya `log.Fatal` ambazo vinginevyo huandika log tu na kuendelea).
-- `--catch-races=true` ili kuendesha tena queue entries zilizogunduliwa hivi karibuni kwa kutumia Go race detector.
-- `--catch-leaks=true` ili kuendesha tena queue entries mpya kwa kutumia `goleak` na kusitisha panapokuwa na goroutine leaks.
-- Ushughulikiaji wa hang wa LibAFL ili kuhifadhi **infinite loops / ingizo zinazoendeshwa polepole sana** kama matokeo ya fuzzing badala ya kuziacha zipotee kama timeouts.
-- Ukaguzi wa arithmetic overflow uliojengwa ndani huwashwa kwa chaguomsingi, pamoja na ukaguzi wa truncation wa hiari kupitia instrumentation ya aina ya go-panikint.
+- `--panic-on=pkg.Func,...` ili kufanya njia mahususi za kuweka kumbukumbu/hitilafu zifanye kazi kama hitilafu za programu (ni muhimu kwa njia za msimbo za aina ya `log.Fatal`, ambazo vinginevyo huandika tu kumbukumbu na kuendelea).
+- `--catch-races=true` ili kuendesha tena vipengee vipya vilivyogunduliwa kwenye foleni kwa kutumia kitambua mashindano cha Go.
+- `--catch-leaks=true` ili kuendesha tena vipengee vipya vya foleni kwa kutumia `goleak` na kusitisha panapokuwa na uvujaji wa goroutine.
+- Ushughulikiaji wa kukwama wa LibAFL ili **mizunguko isiyo na kikomo / ingizo za polepole sana** zihifadhiwe kama matokeo ya fuzzing badala ya kutoweka kama kuisha kwa muda.
+- Ukaguzi wa kufurika kwa hesabu uliojengewa ndani na kuwashwa kwa chaguomsingi, pamoja na ukaguzi wa hiari wa kukatwa kwa thamani kupitia uwekaji ala wa aina ya go-panikint.
 
-Hili lina thamani hasa kwa targets ambazo athari ya kiusalama ni **hitilafu ya parser isiyosababisha panic**, **hitilafu ya concurrency**, au **hang inayosababisha DoS pekee**, badala ya uharibifu wa memory.
+Hili ni muhimu hasa kwa malengo ambayo athari ya kiusalama ni **hitilafu ya kichanganuzi isiyosababisha panic**, **hitilafu ya ulinganifu wa michakato**, au **kukwama kunakosababisha DoS pekee** , badala ya kuharibika kwa kumbukumbu.
 
-### Fuzzing inayozingatia Struct kwa API za Go zenye aina
+### <span class="translation-source-anchor" id="struct-aware-fuzzing-for-typed-go-apis"></span>Fuzzing inayotambua muundo kwa API za Go zenye aina maalum
 
-Go fuzzing asilia hutarajia hasa scalars kama `[]byte`, `string`, na nambari. Ikiwa msimbo unaojaribiwa hutumia objects zenye aina, gosentry inaweza kufanya fuzzing ya **thamani changamano** moja kwa moja (structs, slices, arrays, pointers) huku ikiendelea kufanya mutation ya bytes zilizo chini yake.<sup>[[7]](#references)[[8]](#references)</sup>
+Fuzzing asilia ya Go hulenga zaidi thamani za msingi kama vile `[]byte`, `string` na nambari. Ikiwa msimbo unaojaribiwa hutumia vipengee vyenye aina maalum, gosentry inaweza kufuzz moja kwa moja **thamani changamano** (struct, slice, array na pointer) huku ikiendelea kubadilisha baiti za msingi.<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```go
 type Input struct {
@@ -448,26 +448,26 @@ func FuzzStructInput(f *testing.F) {
 }
 ```
 
-Tumia hili wakati kuunda wire format bandia kwa ajili ya fuzzing pekee kungeficha hitilafu za logic nyuma ya msimbo wa parsing unaotumika kwenye harness pekee. Kwa kampeni za differential au grammar-based, weka input ya harness kama `[]byte` au `string` moja na ufanye parsing ndani ya callback badala yake.
+Tumia njia hii pale ambapo kutengeneza muundo bandia wa waya kwa ajili ya fuzzing pekee kungezuia kugundua hitilafu za mantiki kwa kuzificha nyuma ya msimbo wa uchanganuzi uliopo kwenye harness pekee. Kwa kampeni za ulinganishaji tofauti au zinazotegemea sarufi, weka ingizo la harness kuwa `[]byte` au `string` moja na uchanganue ndani ya callback badala yake.
 
-### Fuzzing inayotegemea grammar kwa parser na input za protocol
+### <span class="translation-source-anchor" id="grammar-based-fuzzing-for-parsers-and-protocol-inputs"></span>Fuzzing inayotegemea sarufi kwa vichanganuzi na ingizo za itifaki
 
-Kwa parser, format na lugha za input, gosentry inaweza kuendesha **Nautilus grammar fuzzing** juu ya LibAFL. Grammar ni array ya JSON ya production rules, na kwa kawaida harness inapaswa kupokea argument moja ya `[]byte` au `string`.<sup>[[7]](#references)[[8]](#references)</sup>
+Kwa vichanganuzi, miundo ya data na lugha za ingizo, gosentry inaweza kuendesha **fuzzing ya sarufi ya Nautilus** juu ya LibAFL. Sarufi ni safu ya JSON yenye kanuni za uzalishaji, na kwa kawaida harness inapaswa kupokea hoja moja ya `[]byte` au `string`.<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```bash
 ./bin/go test -fuzz=FuzzGrammarJSON --use-grammar --grammar=./testdata/JSON.json --focus-on-new-code=false
 ```
 
-Maelezo ya mbinu:
+Vidokezo kuhusu mbinu:
 
-- Tumia grammar mode wakati byte-level mutations nyingi huishia kwenye ukaguzi wa sintaksia wa awali.
-- Weka grammar kwenye **sehemu ya lugha/protokali inayohusiana na usalama** badala ya kuiga specification yote.
-- Tumia thamani kubwa za mipaka kwenye terminals/nonterminals ili kujaribu mipaka ya integer, urefu na state machine.
-- Grammar mode hudumisha inputs zilizo halali kisarufi, lakini target bado hupokea **bytes/strings**, kwa hiyo uchanganuzi na ukaguzi wa kisemantiki hubaki ndani ya msimbo uliowekewa harness.
+- Tumia hali ya sarufi wakati mabadiliko ya kiwango cha baiti yanakwama mara nyingi kwenye ukaguzi wa awali wa sintaksia.
+- Lenga sarufi kwenye **kikundi kidogo kinachohusiana na usalama** cha lugha/itifaki badala ya kuiga vipimo vyote.
+- Tumia thamani kubwa za mipaka kwenye vituo/vitu visivyo vituo ili kupima kwa ukali mipaka ya nambari kamili, urefu na mashine za hali.
+- Hali ya sarufi huhakikisha ingizo linafuata sarufi, lakini lengwa bado hupokea **baiti/mifuatano**, kwa hivyo uchanganuzi na ukaguzi wa kisemantiki hubaki ndani ya msimbo unaojaribiwa.
 
-### Differential fuzzing: linganisha implementations, si crashes tu
+### <span class="translation-source-anchor" id="differential-fuzzing-compare-implementations-not-just-crashes"></span>Uchanganuzi wa tofauti kwa fuzzing: linganisha utekelezaji, si kuanguka pekee
 
-Mbinu thabiti kwa mifumo ya Go ni **grammar-based differential fuzzing**: tengeneza inputs halali zenye muundo na uzitumie kwa parsers, clients au injini mbili za state-transition.<sup>[[7]](#references)[[8]](#references)</sup>
+Mbinu madhubuti kwa mifumo ikolojia ya Go ni **uchanganuzi wa tofauti kwa fuzzing unaotegemea sarufi**: tengeneza ingizo halali lenye muundo na ulilishe kwa vichanganuzi, wateja au injini za mabadiliko ya hali mbili.<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```go
 f.Fuzz(func(t *testing.T, data []byte) {
@@ -483,57 +483,57 @@ f.Fuzz(func(t *testing.T, data []byte) {
 
 Chukulia yafuatayo kuwa matokeo:
 
-- implementation moja hupata panic huku nyingine ikikataa kwa usafi
-- kutolingana kwa ingizo linalokubaliwa au kukataliwa
-- parse trees au objects zilizofasiriwa kuwa tofauti
-- tofauti katika mabadiliko ya hali, nonces, salio au state roots
+- utekelezaji mmoja hupata hitilafu ya panic huku mwingine ukilikataa ingizo kwa usafi
+- kutolingana kwa ingizo kukubaliwa/kukataliwa
+- miti tofauti ya uchanganuzi au vitu vilivyofumbuliwa
+- mabadiliko ya hali, nonces, salio au mizizi ya hali yanayotofautiana
 
-Hii ni njia ya vitendo ya kupata **kutolingana kwa consensus**, **utata wa parser** na **mkengeuko kati ya spec na implementation** ambao fuzzing ya crash pekee mara nyingi hukosa.
+Hii ni njia ya vitendo ya kupata **kutolingana kwa makubaliano**, **utata wa kichanganuzi** na **mkengeuko kati ya vipimo na utekelezaji** ambao uchanganuzi wa kuanguka pekee mara nyingi hukosa.
 
 {{#ref}}
 proof-assistant-formal-verification-security.md
 {{#endref}}
 
-### Tumia tena corpus ya campaign kuripoti coverage
+### <span class="translation-source-anchor" id="reuse-the-campaign-corpus-for-coverage-reporting"></span>Tumia tena korpasi ya kampeni kwa ajili ya kuripoti ufunikaji
 
-Baada ya campaign, rudia corpus ya queue iliyohifadhiwa ili kutengeneza ripoti ya Go coverage bila kuhamisha corpus tofauti wewe mwenyewe.<sup>[[7]](#references)[[8]](#references)</sup>
+Baada ya kampeni, rudia korpasi ya foleni iliyohifadhiwa ili kutengeneza ripoti ya ufunikaji wa Go bila kuhamisha korpasi tofauti wewe mwenyewe.<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```bash
 ./bin/go test -fuzz=FuzzHarness --generate-coverage .
 ```
 
-Endesha amri kutoka kwenye **package** hiyo hiyo na kwa target ileile ya `-fuzz` ili gosentry ipate hali sahihi ya kampeni iliyohifadhiwa kwenye cache.
+Tekeleza amri kutoka kwenye **kifurushi kilekile** na kwa **lengwa lilelile la `-fuzz`** ili gosentry itafute hali sahihi ya kampeni iliyohifadhiwa kwenye akiba.
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Fuzzing ya sarufi ya mabadiliko](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
+- [1] [Uchanganuzi wa fuzzing wa sarufi unaobadilishwa](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)
-- [3] [Fuzzing ya AFL++ kwa undani](https://aflplus.plus/docs/fuzzing_in_depth/)
-- [4] [AFLNet baada ya miaka mitano: Kuhusu Fuzzing ya Itifaki inayoongozwa na Coverage](https://arxiv.org/abs/2412.20324)
-- [5] [Trailmark hugeuza code kuwa grafu](https://blog.trailofbits.com/2026/04/23/trailmark-turns-code-into-graphs/)
+- [3] [Uchanganuzi wa AFL++ kwa Kina](https://aflplus.plus/docs/fuzzing_in_depth/)
+- [4] [AFLNet Miaka Mitano Baadaye: Kuhusu Uchanganuzi wa Itifaki kwa Mwongozo wa Ufunikaji](https://arxiv.org/abs/2412.20324)
+- [5] [Trailmark hubadilisha msimbo kuwa grafu](https://blog.trailofbits.com/2026/04/23/trailmark-turns-code-into-graphs/)
 - [6] [trailofbits/trailmark](https://github.com/trailofbits/trailmark)
-- [7] [Go fuzzing ilikosa nusu ya zana. Tulifanya fork ya toolchain ili kurekebisha hilo.](https://blog.trailofbits.com/2026/05/12/go-fuzzing-was-missing-half-the-toolkit.-we-forked-the-toolchain-to-fix-it./)
+- [7] [Go ilikosa nusu ya zana za fuzzing. Tuliforiki mnyororo wa zana ili kurekebisha hili.](https://blog.trailofbits.com/2026/05/12/go-fuzzing-was-missing-half-the-toolkit.-we-forked-the-toolchain-to-fix-it./)
 - [8] [trailofbits/gosentry](https://github.com/trailofbits/gosentry)
-- [9] [SNPSFuzzer: Fuzzer ya Haraka ya Greybox kwa Itifaki za Mtandao zenye Hali kwa Kutumia Snapshots](https://arxiv.org/abs/2202.03643)
-- [10] [Hakuna Grammar, Hakuna Tatizo: Kuelekea Kufanya Fuzzing ya Linux Kernel Bila Maelezo ya System Call](https://seclab.bu.edu/papers/FuzzNG-ndss2023.pdf)
-- [11] [Snappy: Fuzzing Yenye Ufanisi kwa Snapshots Zinazobadilika na Kurekebishika](https://project-theseus.nl/publication/2022/snappy/)
+- [9] [SNPSFuzzer: Kichanganuzi cha Greybox cha Haraka kwa Itifaki za Mtandao zenye Hali kwa Kutumia Picha za Hali](https://arxiv.org/abs/2202.03643)
+- [10] [Hakuna Sarufi, Hakuna Tatizo: Kuelekea Kuchanganua Kernel ya Linux bila Maelezo ya Simu za Mfumo](https://seclab.bu.edu/papers/FuzzNG-ndss2023.pdf)
+- [11] [Snappy: Utafutaji Hitilafu kwa Ufanisi kwa kutumia Picha za Hali Zinazobadilika na Kurekebishika](https://project-theseus.nl/publication/2022/snappy/)
 - [12] [Fuzz Introspector](https://google.github.io/oss-fuzz/advanced-topics/fuzz-introspector/)
-- [13] [Uwekaji wa instrumentation wa AFL++ LLVM: path na caller coverage](https://github.com/AFLplusplus/AFLplusplus/blob/stable/instrumentation/README.llvm.md)
-- [14] [Fuzzing ya Muktadha Inayotabiri](https://www.ndss-symposium.org/ndss-paper/predictive-context-sensitive-fuzzing/)
-- [15] [Blogu ya Usalama wa Android: Binder Fuzzing](https://androidoffsec.withgoogle.com/posts/binder-fuzzing/)
-- [16] [LKL Android Binder fuzzer - nyaraka za ujenzi na regression seed](https://github.com/lkl/linux/blob/master/tools/lkl/fuzzers/binder/README.md)
-- [17] [MAccConc: Kuchunguza Hali za Mashindano za Linux Kernel kwa Kuingiliana Kudhibitiwa kwa Ufikiaji wa Kumbukumbu](https://projectzero.google/2026/09/maccconc-race-condition.html)
+- [13] [Uwekaji ala wa AFL++ LLVM: ufunikaji wa njia na mpigaji](https://github.com/AFLplusplus/AFLplusplus/blob/stable/instrumentation/README.llvm.md)
+- [14] [Utafutaji Hitilafu wa Muktadha wa Kutabiri](https://www.ndss-symposium.org/ndss-paper/predictive-context-sensitive-fuzzing/)
+- [15] [Blogu ya Usalama wa Kukera ya Android - Utafutaji Hitilafu wa Binder](https://androidoffsec.withgoogle.com/posts/binder-fuzzing/)
+- [16] [Kichunguzi hitilafu cha LKL Android Binder - nyaraka za ujenzi na mbegu za urejeshaji wa hitilafu](https://github.com/lkl/linux/blob/master/tools/lkl/fuzzers/binder/README.md)
+- [17] [MAccConc: Kuchunguza Hali za Mbio katika Kiini cha Linux kwa Miingiliano Inayodhibitiwa ya Ufikiaji wa Kumbukumbu](https://projectzero.google/2026/09/maccconc-race-condition.html)
 - [18] [googleprojectzero/MAccConc](https://github.com/googleprojectzero/MAccConc)
-- [19] [KCOV: code coverage kwa ajili ya fuzzing](https://docs.kernel.org/dev-tools/kcov.html)
-- [20] [Sintaksia ya Extended Filename ya CFITSIO](https://heasarc.gsfc.nasa.gov/docs/software/fitsio/filters.html)
-- [21] [Ushauri wa Doyensec: CFITSIO Q4 2025](https://www.doyensec.com/resources/Doyensec_Advisory_CFITSIO_Q42025.pdf)
-- [22] [Kufanya Fuzzing ya Sintaksia ya Extended Filename ya CFITSIO: Udhaifu 16 wa Usalama wa Kumbukumbu na Uchambuzi wa Awali Uliosaidiwa na Codex](https://blog.doyensec.com/2026/04/20/cfitsio-fuzzing.html)
-- [23] [Fuzzing tofauti kwa cryptography](https://blog.quarkslab.com/differential-fuzzing-for-cryptography.html)
-- [24] [NIST FIPS 203: Kiwango cha Key-Encapsulation Mechanism Kinachotegemea Module-Lattice](https://doi.org/10.6028/NIST.FIPS.203)
-- [25] [Hitilafu ya uchanganuzi wa OID ya XMSSMT - tatizo la RustCrypto #1442](https://github.com/RustCrypto/signatures/issues/1442)
-- [26] [Hali ya Utekelezaji wa Cryptography ya Baada ya Quantum](http://blog.quarkslab.com/state-of-post-quantum-cryptography-implementations.html)
-- [27] [Kutumia Snapshotting kufikia CVE-2026-9539](http://blog.quarkslab.com/snapshotting-our-way-to-cve-2026-9539.html)
-- [28] [Quarkslab slirp_snapshots_stateful](https://github.com/quarkslab/slirp_snapshots_stateful)
-- [29] [Project Zero - Fuzzers dhidi ya AI: Kulinganisha Fuzzilli na BigSleep kwenye JavaScript Engines](https://projectzero.google/2026/10/fuzzing-v-AI.html)
+- [19] [KCOV: ufunikaji wa msimbo kwa ajili ya utafutaji hitilafu](https://docs.kernel.org/dev-tools/kcov.html)
+- [20] [Sintaksia ya Jina la Faili Lililopanuliwa ya CFITSIO](https://heasarc.gsfc.nasa.gov/docs/software/fitsio/filters.html)
+- [21] [Taarifa ya Ushauri ya Doyensec: CFITSIO Q4 2025](https://www.doyensec.com/resources/Doyensec_Advisory_CFITSIO_Q42025.pdf)
+- [22] [Utafutaji Hitilafu wa Sintaksia ya Jina la Faili Lililopanuliwa ya CFITSIO: Udhaifu 16 wa Usalama wa Kumbukumbu na Uchujaji wa Usaidizi wa Codex](https://blog.doyensec.com/2026/04/20/cfitsio-fuzzing.html)
+- [23] [Utafutaji hitilafu tofauti kwa kriptografia](https://blog.quarkslab.com/differential-fuzzing-for-cryptography.html)
+- [24] [NIST FIPS 203: Kiwango cha Utaratibu wa Kufungasha Ufunguo Unaotegemea Moduli-Latisi](https://doi.org/10.6028/NIST.FIPS.203)
+- [25] [Hitilafu ya uchanganuzi wa OID ya XMSSMT - suala #1442 la RustCrypto](https://github.com/RustCrypto/signatures/issues/1442)
+- [26] [Hali ya Utekelezaji wa Kriptografia ya Baada ya Kvantamu](http://blog.quarkslab.com/state-of-post-quantum-cryptography-implementations.html)
+- [27] [Kufikia CVE-2026-9539 kwa kutumia Snapshot](http://blog.quarkslab.com/snapshotting-our-way-to-cve-2026-9539.html)
+- [28] [Quarkslab picha_za_hali_za_slirp](https://github.com/quarkslab/slirp_snapshots_stateful)
+- [29] [Project Zero - Vichunguzi hitilafu dhidi ya AI: Kulinganisha Fuzzilli na BigSleep kwenye Injini za JavaScript](https://projectzero.google/2026/10/fuzzing-v-AI.html)
 
 {{#include ../banners/hacktricks-training.md}}

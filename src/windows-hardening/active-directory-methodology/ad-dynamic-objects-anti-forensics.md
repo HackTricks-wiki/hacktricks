@@ -1,81 +1,83 @@
-# AD Dynamic Objects (dynamicObject) Anti-Forensics
+# <span class="translation-source-anchor" id="ad-dynamic-objects-dynamicobject-anti-forensics"></span>Vitu Vinavyobadilika vya AD (dynamicObject): Kupinga Uchunguzi wa Kidijitali
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Misingi ya Mechanics na Detection
+## <span class="translation-source-anchor" id="mechanics--detection-basics"></span>Misingi ya Utendaji na Ugunduzi
 
-- Object yoyote iliyoundwa kwa auxiliary class **`dynamicObject`** hupata **`entryTTL`** (muda wa kuhesabu kushuka kwa sekunde) na **`msDS-Entry-Time-To-Die`** (muda kamili wa ku-expire). `entryTTL` inapofikia 0 **na object hiyo haina descendants**, Garbage Collector huifuta bila tombstone/recycle-bin, na hivyo kufuta taarifa za creator/timestamps na kuzuia recovery.<sup>[[4]](#references)</sup>
-- **`entryTTL` ni operational/constructed attribute**: iombe waziwazi katika LDAP queries. TTL inaweza kurefreshiwa kwa kusasisha `entryTTL` kabla haija-expire au kupitia LDAP TTL refresh OID **`1.3.6.1.4.1.1466.101.119.1`**.
-- TTL min/default ni AVAs za forest-wide zilizo katika **`CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,...` → `msDS-Other-Settings`**: `DynamicObjectMinTTLSeconds=<seconds>` na `DynamicObjectDefaultTTLSeconds=<seconds>`. Microsoft inaandika **86400s** kama default TTL na **900s** kama default minimum valid TTL; schema range ya `entryTTL` ni **1–31557600s** (sekunde moja hadi mwaka mmoja).<sup>[[3]](#references)</sup> Dynamic objects **hazitumiki katika Configuration/Schema partitions**.
-- Hakuna **static→dynamic conversion** na hakuna tombstone phase baada ya expiry. Timu za IR haziwezi kutegemea deleted-object controls au Recycle Bin; lazima zichukue object/metadata ambayo bado iko hai kabla GC haijaiondoa.
-- Refresh inategemea replica: ikiwa TTL imehuishwa karibu sana na expiry, writable replica nyingine au GC bado inaweza kufuta object hiyo locally kabla refresh haijareplica. Kwa hiyo, TTL fupi sana hufanya kazi vizuri zaidi wakati attacker anajua ni DC ipi itahudumia abuse hiyo, ilhali defenders wanapaswa ku-query **naming contexts / replicas zote** wakati wa triage.
-- Deletion inaweza kuchelewa kwa dakika chache kwenye DC zenye uptime fupi (<24h), na kuacha response window finyu ya ku-query/backup attributes. Tambua hali hii kwa **kuweka alert kwenye objects mpya zenye `entryTTL`/`msDS-Entry-Time-To-Die`** na kuzihusianisha na orphan SIDs/broken links.<sup>[[1]](#references)</sup>
+- Kitu chochote kilichoundwa kwa kutumia darasa saidizi **`dynamicObject`** hupata **`entryTTL`** (hesabu ya sekunde zinazosalia) na **`msDS-Entry-Time-To-Die`** (muda kamili wa kuisha). `entryTTL` inapofika 0 **na kitu hicho hakina vizazi**, Kikusanifu Taka hukifuta bila kukihifadhi kama tombstone/kwenye kikapu cha kuchakata tena, na kufuta maelezo ya mtengenezaji na mihuri ya muda huku kikizuia urejeshaji.<sup>[[4]](#references)</sup>
+- **`entryTTL` ni sifa ya kiutendaji/iliyoundwa**: iombe waziwazi katika hoja za LDAP. TTL inaweza kuhuishwa kwa kusasisha `entryTTL` kabla ya kuisha au kupitia OID ya kuhuisha TTL ya LDAP **`1.3.6.1.4.1.1466.101.119.1`**.
+- Viwango vya chini/chaguomsingi vya TTL ni AVA za msitu mzima katika **`CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,...` → `msDS-Other-Settings`**: `DynamicObjectMinTTLSeconds=<seconds>` na `DynamicObjectDefaultTTLSeconds=<seconds>`. Microsoft inaandika **sekunde 86400** kuwa TTL chaguomsingi na **sekunde 900** kuwa kiwango cha chini chaguomsingi cha TTL halali; masafa ya skima ya `entryTTL` ni **sekunde 1–31557600** (sekunde moja hadi mwaka mmoja).<sup>[[3]](#references)</sup> Vitu vinavyobadilika **havitumiki katika sehemu za Configuration/Schema**.
+- **Hakuna ubadilishaji wa tuli→badilika** wala awamu ya tombstone baada ya kuisha. Timu za IR haziwezi kutegemea vidhibiti vya vitu vilivyofutwa au Kikapu cha Kuchakata Tena; lazima zihifadhi kitu hai/metadata kabla ya Kikusanifu Taka kukiondoa.
+- Uhuishaji **hutegemea nakala**: TTL ikihuishwa karibu mno na muda wa kuisha, nakala nyingine inayoweza kuandikwa au Kikusanifu Taka bado inaweza kufuta kitu hicho ndani yake kabla uhuishaji haujasambazwa. Kwa hiyo, TTL fupi sana hufanya kazi vizuri zaidi pale mshambuliaji anapojua DC ipi itahudumia matumizi mabaya, huku watetezi wakipaswa kuuliza **miktadha yote ya majina/nakala zote** wakati wa uchunguzi wa awali.
+- Ufutaji unaweza kuchelewa kwa dakika chache kwenye DC zenye muda mfupi wa kufanya kazi (<24h), na hivyo kuacha muda mfupi wa kujibu ili kuuliza/kuhifadhi nakala ya sifa. Gundua hili kwa **kuweka arifa kwa vitu vipya vilivyo na `entryTTL`/`msDS-Entry-Time-To-Die`** na kuvihusisha na SID zisizo na mzazi/viungo vilivyovunjika.<sup>[[1]](#references)</sup>
 
-### Expiry graph na edge cases za reference-cleanup
+### <span class="translation-source-anchor" id="expiry-graph-and-reference-cleanup-edge-cases"></span>Grafu ya kuisha na hali maalum za usafishaji wa marejeleo
 
-- Kila descendant aliye chini ya dynamic object lazima awe dynamic mwenyewe. Dynamic parent iliyokwisha-expire hukusanywa na Garbage Collector tu baada ya kuwa leaf; ikiwa descendant ana `msDS-Entry-Time-To-Die` ya baadaye, DC huongeza expiry ya parent zaidi ya expiry ya descendant aliye na expiry ya mwisho. Kwa hiyo, writable dynamic subtree inaweza **ku-pin/ku-extend parent inayoonekana kuwa karibu kutoweka**: enumerate subtree yake yote na usitumie `entryTTL` iliyoonekana ya parent kama deadline ya cleanup.<sup>[[4]](#references)</sup>
-- Expiry cleanup **inazingatia schema links**. Replicas huondoa linked attribute values zinazo-reference dynamic object iliyofutwa, lakini huhifadhi nonlinked values. Tarajia ordinary forward/back-link membership kusafishwa, huku references za integer/SID/string kama `primaryGroupID`, SIDs zilizowekwa ndani ya `nTSecurityDescriptor`, au maandishi ya `gPLink` zikiweza kubaki kama forensic residue.<sup>[[4]](#references)</sup>
+- Kila kizazi chini ya kitu kinachobadilika lazima chenyewe kiwe kinachobadilika. Mzazi anayebadilika aliyeisha muda hukusanywa kama taka tu baada ya kuwa jani; ikiwa kizazi kina `msDS-Entry-Time-To-Die` ya baadaye, DC husogeza muda wa kuisha wa mzazi hadi baada ya muda wa mwisho zaidi wa kuisha wa vizazi. Kwa hiyo, mti mdogo unaobadilika na unaoweza kuandikwa unaweza **kuweka mzazi ambaye anaonekana kuwa karibu kutoweka au kuongeza muda wake**: orodhesha mti mdogo wote na usitumie `entryTTL` inayoonekana ya mzazi kama tarehe ya mwisho ya usafishaji.<sup>[[4]](#references)</sup>
+- Usafishaji wa vitu vilivyoisha muda **huzingatia viungo vya skima**. Nakala huondoa thamani za sifa zilizounganishwa zinazorejelea kitu kinachobadilika kilichofutwa, lakini huhifadhi thamani zisizounganishwa. Tarajia uanachama wa kawaida wa viungo vya mbele/nyuma kusafishwa, huku marejeleo yasiyounganishwa ya nambari/SID/mfuatano wa herufi kama `primaryGroupID`, SID zilizopachikwa katika `nTSecurityDescriptor`, au maandishi ya `gPLink` yakibaki kama mabaki ya kiuchunguzi.<sup>[[4]](#references)</sup>
 
-## Fast Enumeration / Live Triage
+## <span class="translation-source-anchor" id="fast-enumeration--live-triage"></span>Uorodheshaji wa Haraka / Uchunguzi wa Hali Halisi
 
-- Query **`namingContexts` zote kutoka RootDSE**, si domain NC pekee. Dynamic abuse inaweza kuwa katika **`DomainDnsZones`/`ForestDnsZones`** (`dnsNode`) au application partitions.
-- Wakati object bado iko hai, dump mara moja **replication metadata** na linked attributes/ACLs zote. Baada ya expiry unaweza kubaki na **broken `gPLink` values, orphan SIDs, au cached DNS answers** pekee.<sup>[[1]](#references)</sup>
+- Uliza **`namingContexts` zote kutoka RootDSE**, si NC ya kikoa pekee. Matumizi mabaya ya vitu vinavyobadilika yanaweza kuwa katika **`DomainDnsZones`/`ForestDnsZones`** (`dnsNode`) au sehemu za programu.
+- Wakati kitu bado kiko hai, hifadhi mara moja **metadata ya urudufishaji** na sifa/ACL zozote zilizounganishwa. Baada ya muda kuisha, huenda ukabaki na **thamani za `gPLink` zilizovunjika, SID zisizo na mzazi, au majibu ya DNS yaliyohifadhiwa kwenye akiba pekee**.<sup>[[1]](#references)</sup>
+
 ```powershell
 (Get-ADForest).Domains | ForEach-Object {
-Get-ADDomainController -Filter * -Server $_ | ForEach-Object {
-$dc = $_.HostName
-(Get-ADRootDSE -Server $dc).namingContexts | ForEach-Object {
-Get-ADObject -Server $dc -LDAPFilter '(objectClass=dynamicObject)' -SearchBase $_ `
--Properties entryTTL,msDS-Entry-Time-To-Die,gPCFileSysPath,msDS-CreatorSID |
-Select-Object @{n='DC';e={$dc}},DistinguishedName,entryTTL,msDS-Entry-Time-To-Die,gPCFileSysPath,msDS-CreatorSID
-}
-}
+  Get-ADDomainController -Filter * -Server $_ | ForEach-Object {
+    $dc = $_.HostName
+    (Get-ADRootDSE -Server $dc).namingContexts | ForEach-Object {
+      Get-ADObject -Server $dc -LDAPFilter '(objectClass=dynamicObject)' -SearchBase $_ `
+        -Properties entryTTL,msDS-Entry-Time-To-Die,gPCFileSysPath,msDS-CreatorSID |
+        Select-Object @{n='DC';e={$dc}},DistinguishedName,entryTTL,msDS-Entry-Time-To-Die,gPCFileSysPath,msDS-CreatorSID
+    }
+  }
 }
 repadmin /showobjmeta <DC> <distinguishedName>
 ```
-## MAQ Evasion with Self-Deleting Computers
 
-- **`ms-DS-MachineAccountQuota` = 10** ya kawaida huruhusu mtumiaji yeyote aliye-authenticated kuunda computers. Ongeza `dynamicObject` wakati wa kuunda ili computer ijifute yenyewe na **ifungue nafasi ya quota** huku ikifuta ushahidi.
+## <span class="translation-source-anchor" id="maq-evasion-with-self-deleting-computers"></span>Kukwepa MAQ kwa Kutumia Kompyuta Zinazojifuta
+
+- Chaguomsingi la **`ms-DS-MachineAccountQuota` = 10** huruhusu mtumiaji yeyote aliyejithibitisha kuunda kompyuta. Ongeza `dynamicObject` wakati wa uundaji ili kompyuta ijifute yenyewe na **kuachia nafasi ya mgawo** huku ikifuta ushahidi.
 - Marekebisho ya Powermad ndani ya `New-MachineAccount` (orodha ya objectClass):
-```powershell
-$request.Attributes.Add((New-Object "System.DirectoryServices.Protocols.DirectoryAttribute" -ArgumentList "objectClass", "dynamicObject", "Computer")) > $null
-```
-- Ikiwa TTL iliyoombwa iko **chini ya `DynamicObjectMinTTL`**, tarajia server kuirekebisha au kuikataa kulingana na njia ya uundaji; katika domains nyingi kiwango cha chini kinachotumika ni **900s**, na fallback/default inabaki **86400s**. ADUC inaweza kuficha `entryTTL`, lakini LDP/LDAP queries huionyesha.
-- Object inapokuwa bado ipo, defenders bado wanaweza kubaini creator asiye na privileges kupitia **`msDS-CreatorSID`** kwenye computer object. Computer dynamic iki-expire, attribution hiyo hupotea pamoja na object.<sup>[[1]](#references)</sup>
+  ```powershell
+  $request.Attributes.Add((New-Object "System.DirectoryServices.Protocols.DirectoryAttribute" -ArgumentList "objectClass", "dynamicObject", "Computer")) > $null
+  ```
+- Ikiwa TTL iliyoombwa iko **chini ya `DynamicObjectMinTTL`**, tarajia seva iirekebishe au ikatae kutegemea njia ya uundaji; katika vikoa vingi kiwango cha chini kinachotumika ni **sekunde 900** na thamani ya akiba/chaguomsingi hubaki **sekunde 86400**. ADUC inaweza kuficha `entryTTL`, lakini hoja za LDP/LDAP huionyesha.
+- Mradi tu kifaa kipo, watetezi bado wanaweza kumtambua muundaji asiye na haki za juu kupitia **`msDS-CreatorSID`** kwenye kifaa cha kompyuta. Kompyuta inayobadilika inapoisha muda wake, uhusishaji huo hutoweka pamoja na kifaa hicho.<sup>[[1]](#references)</sup>
 
-## Stealth Primary Group Membership
+## <span class="translation-source-anchor" id="stealth-primary-group-membership"></span>Uanachama Fiche wa Kundi la Msingi
 
-- Unda **dynamic security group**, kisha weka **`primaryGroupID`** ya user iwe RID ya group hiyo ili kupata effective membership ambayo **haionekani kwenye `memberOf`**, lakini hutambuliwa katika Kerberos/access tokens.<sup>[[1]](#references)</sup>
-- TTL iki-expire **hufuta group licha ya primary-group delete protection**, na kumwacha user akiwa na `primaryGroupID` iliyoharibika inayoelekeza kwenye RID ambayo haipo, bila tombstone ya kuchunguza jinsi privilege ilivyotolewa.
-- Reporting hutegemea tool: **`Get-ADGroupMember` / `net group`** kwa kawaida hutambua membership inayotokana na primary group, lakini **`memberOf`** na **`Get-ADGroup -Properties member`** hazifanyi hivyo. Kwa tradecraft pana zaidi ya `primaryGroupID`, tazama [ukurasa huu mwingine kuhusu DCShadow na PGID abuse](dcshadow.md).
-- Kwa targets **ambazo hazijalindwa na AdminSDHolder**, attackers wanaweza kuunganisha dynamic-group trick na **DACL deny ya kusoma `primaryGroupID`** (au attribute ya group `member`) ili kuficha uhusiano huo kutoka kwa workflows nyingi za LDAP/PowerShell hata kabla group haija-expire.<sup>[[2]](#references)</sup>
+- Unda **kundi la usalama linalobadilika**, kisha weka **`primaryGroupID`** ya mtumiaji iwe RID ya kundi hilo ili kupata uanachama halisi ambao **hauonekani kwenye `memberOf`** lakini huzingatiwa katika tokeni za Kerberos/ufikiaji.<sup>[[1]](#references)</sup>
+- Muda wa TTL ukiisha, **kundi hufutwa licha ya ulinzi dhidi ya kufuta kundi la msingi**, na kumwacha mtumiaji na `primaryGroupID` iliyoharibika inayoelekeza kwenye RID isiyokuwepo, bila rekodi ya kufutwa ya kuchunguza jinsi upendeleo ulivyotolewa.
+- Utoaji wa ripoti hutegemea zana: **`Get-ADGroupMember` / `net group`** kwa kawaida hutambua uanachama unaotokana na kundi la msingi, ilhali **`memberOf`** na **`Get-ADGroup -Properties member`** hazifanyi hivyo. Kwa mbinu zaidi za `primaryGroupID`, tazama [ukurasa huu mwingine kuhusu matumizi mabaya ya DCShadow na PGID](dcshadow.md).
+- Kwa shabaha **zisizolindwa na AdminSDHolder** , washambuliaji wanaweza kuchanganya ujanja wa kundi linalobadilika na **DACL ya kukataa usomaji wa `primaryGroupID`** (au sifa ya `member` ya kundi) ili kuficha kiungo hicho kwenye mitiririko mingi ya LDAP/PowerShell hata kabla kundi halijaisha muda wake.<sup>[[2]](#references)</sup>
 
-## AdminSDHolder Orphan-SID Pollution
+## <span class="translation-source-anchor" id="adminsdholder-orphan-sid-pollution"></span>Uchafuzi wa SID Zilizobaki kwenye AdminSDHolder
 
-- Ongeza ACEs za **dynamic user/group yenye maisha mafupi** kwenye **`CN=AdminSDHolder,CN=System,...`**. Baada ya TTL ku-expire, SID huwa **isiyoweza kutatuliwa (“Unknown SID”)** katika template ACL, na **SDProp (~60 min)** hueneza orphan SID hiyo kwenye Tier-0 objects zote zilizolindwa.
-- Forensics hupoteza attribution kwa sababu principal haipo tena (hakuna deleted-object DN). Fuatilia **dynamic principals mpya + orphan SIDs zinazoonekana ghafla kwenye AdminSDHolder/privileged ACLs**.<sup>[[1]](#references)</sup>
+- Ongeza ACE za **mtumiaji/kundi linalobadilika lenye muda mfupi** kwenye **`CN=AdminSDHolder,CN=System,...`**. Baada ya TTL kuisha, SID inakuwa **isiyoweza kutatuliwa (“SID Isiyojulikana”)** kwenye ACL ya kiolezo, na **SDProp (takriban dakika 60)** husambaza SID hiyo iliyobaki kwenye vipengee vyote vilivyolindwa vya Tier-0.
+- Uchunguzi wa kitaalamu hupoteza uwezo wa kumhusisha mhusika kwa sababu mkuu huyo hayupo tena (hakuna DN ya kifaa kilichofutwa). Fuatilia **wakuu wapya wanaobadilika + SID zilizobaki kutokea ghafla kwenye AdminSDHolder/ACL za upendeleo**.<sup>[[1]](#references)</sup>
 
-## Dynamic GPO Execution with Self-Destructing Evidence
+## <span class="translation-source-anchor" id="dynamic-gpo-execution-with-self-destructing-evidence"></span>Utekelezaji wa GPO Inayobadilika wenye Ushahidi Unaoharibika Wenyewe
 
-- Unda object ya **dynamic `groupPolicyContainer`** yenye **`gPCFileSysPath`** hasidi (kwa mfano SMB share kama ilivyo kwa GPODDITY) na **uiunganishe kupitia `gPLink`** kwenye target OU.
-- Clients huchakata policy na kuvuta content kutoka kwa attacker SMB. TTL iki-expire, GPO object (na `gPCFileSysPath`) hutoweka; kinachobaki ni **GUID ya `gPLink` iliyovunjika**, hivyo kuondoa ushahidi wa LDAP wa payload iliyotekelezwa.
-- Hii ni safi zaidi kiutendaji kuliko cleanup ya kawaida ya **GPODDITY-style**: badala ya kurejesha mwenyewe `gPCFileSysPath` ya awali, AD huondoa GPC hasidi kiotomatiki timer inapo-expire.<sup>[[1]](#references)</sup> Tazama [ACL persistence abuse](acl-persistence-abuse/README.md#gpcfilesyspath-poisoning-with-gpoddity) kwa maelezo ya protocol na tooling badala ya kuyarudia hapa.
+- Unda kipengee cha **`groupPolicyContainer` kinachobadilika** chenye **`gPCFileSysPath`** hasidi (k.m., kipengee cha SMB kwa mtindo wa GPODDITY) na **kiunganishe kupitia `gPLink`** na OU lengwa.
+- Viteja huchakata sera na kuchukua maudhui kutoka SMB ya mshambuliaji. TTL ikiisha, kipengee cha GPO (na `gPCFileSysPath`) hutoweka; kinachobaki ni GUID ya **`gPLink` iliyovunjika** , na hivyo kuondoa ushahidi wa LDAP wa mzigo uliotekelezwa.
+- Hii ni safi zaidi kiutendaji kuliko usafishaji wa kawaida wa **mtindo wa GPODDITY** : badala ya kurejesha `gPCFileSysPath` ya awali mwenyewe, AD huondoa GPC hasidi kiotomatiki muda wa kipima muda unapoisha.<sup>[[1]](#references)</sup> Tazama [matumizi mabaya ya uendelevu wa ACL](acl-persistence-abuse/README.md#gpcfilesyspath-poisoning-with-gpoddity) kwa maelezo ya itifaki na zana, badala ya kurudia maelezo hayo hapa.
 
-## Ephemeral AD-Integrated DNS Redirection
+## <span class="translation-source-anchor" id="ephemeral-ad-integrated-dns-redirection"></span>Uelekezaji Upya wa Muda wa DNS Iliyounganishwa na AD
 
-- AD DNS records ni objects za **`dnsNode`** ndani ya **DomainDnsZones/ForestDnsZones**. Kuziumba kama **dynamic objects** huruhusu host redirection ya muda (credential capture/MITM). Clients huhifadhi kwenye cache jibu hasidi la A/AAAA; baadaye record hujifuta yenyewe ili zone ionekane safi (DNS Manager inaweza kuhitaji zone reload ili kuonyesha hali mpya).
-- Detection: toa alert kwa **DNS record yoyote yenye `dynamicObject`/`entryTTL`** kupitia replication/event logs; transient records mara chache huonekana kwenye DNS logs za kawaida.<sup>[[1]](#references)</sup>
+- Rekodi za DNS za AD ni vipengee vya **`dnsNode`** katika **DomainDnsZones/ForestDnsZones**. Kuziumba kama **vipengee vinavyobadilika** huruhusu uelekezaji upya wa seva pangishi kwa muda (kunasa vitambulisho vya kuingia/MITM). Viteja huhifadhi kwenye akiba jibu hasidi la A/AAAA; baadaye rekodi hujifuta ili eneo lionekane safi (huenda ikahitajika kupakia upya eneo katika DNS Manager ili kusasisha mwonekano).
+- Ugunduzi: toa arifa kuhusu **rekodi yoyote ya DNS iliyo na `dynamicObject`/`entryTTL`** kupitia kumbukumbu za urudufishaji/matukio; rekodi za muda mfupi hazionekani mara nyingi kwenye kumbukumbu za kawaida za DNS.<sup>[[1]](#references)</sup>
 
-## Hybrid Entra ID Delta-Sync Gap (Note)
+## <span class="translation-source-anchor" id="hybrid-entra-id-delta-sync-gap-note"></span>Pengo la Usawazishaji wa Delta la Entra ID Mseto (Dokezo)
 
-- Entra Connect delta sync hutegemea **tombstones** kugundua deletes. **Dynamic on-prem user** inaweza kusync kwenda Entra ID, ika-expire, na kujifuta bila tombstone—delta sync haitaondoa cloud account, na kuacha **orphaned active Entra user** hadi **initial/full sync** au cloud cleanup ya manual ilazimishwe.<sup>[[1]](#references)</sup>
+- Usawazishaji wa delta wa Entra Connect hutegemea **alama za vitu vilivyofutwa** ili kugundua ufutaji. **Mtumiaji wa ndani ya mtandao anayebadilika** anaweza kusawazishwa na Entra ID, muda wake ukaisha, na kufutwa bila alama ya kufutwa—usawazishaji wa delta hautaondoa akaunti ya wingu, na kumwacha **mtumiaji hai wa Entra aliyebaki bila uhusiano** hadi **usawazishaji wa awali/kamili** ufanywe au usafishaji wa akaunti ya wingu ufanyike kwa mkono.<sup>[[1]](#references)</sup>
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Dynamic Objects in Active Directory: Tishio la Kijanja](https://www.tenable.com/blog/active-directory-dynamic-objects-stealthy-threat)
-- [2] [Adventures in Primary Group Behavior, Reporting, and Exploitation](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)
-- [3] [Configuration of TTL Limits](https://learn.microsoft.com/en-us/windows/win32/ad/configuration-of-ttl-limits)
-- [4] [[MS-ADTS]: DynamicObject Requirements](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/a0ea4e75-4b34-4f97-ae06-a8b19a5aaa5b)
+- [1] [Vitu Vinavyobadilika katika Active Directory: Tishio Lisiloonekana](https://www.tenable.com/blog/active-directory-dynamic-objects-stealthy-threat)
+- [2] [Matukio kuhusu Tabia ya Kikundi Msingi, Kuripoti na Unyonyaji](https://trustedsec.com/blog/adventures-in-primary-group-behavior-reporting-and-exploitation)
+- [3] [Usanidi wa Vikomo vya TTL](https://learn.microsoft.com/en-us/windows/win32/ad/configuration-of-ttl-limits)
+- [4] [[MS-ADTS]: Mahitaji ya DynamicObject](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/a0ea4e75-4b34-4f97-ae06-a8b19a5aaa5b)
 {{#include ../../banners/hacktricks-training.md}}

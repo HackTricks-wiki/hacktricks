@@ -71,7 +71,7 @@ Ikiwa unaweza kufikia mazingira ya AD pekee lakini huna vitambulisho/sesheni zoz
 - **Chafua mtandao**
   - Kusanya vitambulisho kwa [**kuiga huduma kwa kutumia Responder**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)
   - Fikia mashine kwa [**kutumia vibaya shambulio la relay**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack)
-  - Kusanya vitambulisho kwa **kufichua** [**huduma ghushi za UPnP kwa kutumia evil-S**](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)
+  - Kusanya vitambulisho kwa **kufichua** [**huduma ghushi za UPnP kwa kutumia evil-S**](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)
 - [**OSINT**](https://book.hacktricks.wiki/en/generic-methodologies-and-resources/external-recon-methodology/index.html):
   - Toa majina ya watumiaji/majina kutoka kwenye nyaraka za ndani, mitandao ya kijamii na huduma (hasa za wavuti) ndani ya mazingira ya kikoa, na pia kutoka kwenye vyanzo vinavyopatikana kwa umma.
   - Ukipata majina kamili ya wafanyakazi wa kampuni, unaweza kujaribu **miundo mbalimbali ya majina ya watumiaji ya AD (**[**soma hili**](https://activedirectorypro.com/active-directory-user-naming-convention/)). Miundo inayotumika zaidi ni: _JinaLaFamilia_, _Jina.JinaLaFamilia_, _JinFam_ (herufi 3 za kila moja), _Jin.Fam_, _HerufiYaKwanzaJinaLaFamilia_, _HerufiYaKwanza.JinaLaFamilia_, _JinaLaFamiliaJina_, _JinaLaFamilia.Jina_, _JinaLaFamiliaHerufiYaKwanza_, _JinaLaFamilia.HerufiYaKwanza_, _herufi 3 za nasibu na nambari 3 za nasibu_ (abc123).
@@ -450,7 +450,7 @@ printnightmare.md
 
 ### <span class="translation-source-anchor" id="hash-extraction"></span>Utoaji wa heshi
 
-Tunatumaini umefanikiwa **kuhujumu akaunti ya msimamizi wa ndani** kwa kutumia [AsRepRoast](asreproast.md), [Password Spraying](password-spraying.md), [Kerberoast](kerberoast.md), [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md) ikijumuisha uelekezaji upya, [EvilSSDP](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md), [kuongeza marupurupu ndani ya mfumo](../windows-local-privilege-escalation/index.html).\
+Tunatumaini umefanikiwa **kuvunja akaunti ya msimamizi wa ndani** kwa kutumia [AsRepRoast](asreproast.md), [unyunyiziaji wa manenosiri](password-spraying.md), [Kerberoast](kerberoast.md), [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md) ikijumuisha uelekezaji upya, [EvilSSDP](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md), [kuinua ruhusa ndani ya mfumo](../windows-local-privilege-escalation/index.html).\
 Kisha, ni wakati wa kutoa heshi zote zilizo kwenye kumbukumbu na kwenye mashine.\
 [**Soma ukurasa huu kuhusu njia mbalimbali za kupata heshi.**](https://github.com/carlospolop/hacktricks/blob/master/windows-hardening/active-directory-methodology/broken-reference/README.md)
 

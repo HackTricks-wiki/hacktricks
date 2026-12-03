@@ -1,53 +1,60 @@
-# Patching ya Mipangilio ya Usalama ya UEFI IFR na NVRAM
+# <span class="translation-source-anchor" id="uefi-ifr-and-nvram-security-setting-patching"></span>Kurekebisha Mipangilio ya Usalama ya UEFI IFR na NVRAM
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Password ya setup hulinda user interface ya firmware, lakini si lazima ithibitishe bytes za configuration zilizohifadhiwa kwenye SPI flash. Kwa physical write access, assessor anaweza kuoanisha setting ya UEFI iliyofichwa au iliyofungwa kutoka kwenye **Human Interface Infrastructure (HII) Internal Forms Representation (IFR)** yake na NVRAM variable inayoiunga mkono, kubadilisha thamani hiyo offline, na kuiflash tena. Kwenye mfumo wa Dell ulioathirika, hii ilibadilisha hali ya IOMMU kabla ya boot, huku graphical setup ikiendelea kuonyesha kuwa ulinzi wa DMA umewezeshwa.<sup>[[3]](#references)</sup>
+Nenosiri la usanidi hulinda kiolesura cha mtumiaji cha programu dhibiti, lakini si lazima lithibitishe uhalisi wa baiti za usanidi zilizohifadhiwa kwenye SPI flash. Akiwa na ufikiaji wa kimwili wa kuandika, mkaguzi anaweza kuoanisha mpangilio uliofichwa au uliofungwa wa UEFI kutoka kwenye **Uwakilishi wa Ndani wa Fomu za Miundombinu ya Kiolesura cha Binadamu (HII) (IFR)** na kigezo cha NVRAM kinachouhifadhi, kubadilisha thamani hiyo nje ya mtandao, kisha kuiandika upya kwenye flash. Kwenye mfumo wa Dell ulioathiriwa, hili lilibadilisha hali ya IOMMU kabla ya kuwasha, huku usanidi wa picha ukiendelea kuonyesha kuwa ulinzi wa DMA umewashwa.<sup>[[3]](#references)</sup>
 
 > [!CAUTION]
-> Kuandika kwenye firmware kunaweza kuifanya target ishindwe kuwaka kabisa. Fanya kazi kwenye kifaa cha majaribio kilichoidhinishwa na kinachoweza kurejeshwa; hifadhi image ya awali; na pata angalau reads tatu huru ambazo cryptographic hashes zake zinalingana kabla ya kurekebisha chochote.<sup>[[3]](#references)</sup>
+> Uandishi kwenye programu dhibiti unaweza kuifanya kifaa lengwa kisifanye kazi kabisa. Fanyia kazi kifaa cha majaribio kilichoidhinishwa na kinachoweza kurejeshwa; hifadhi picha asili; na kabla ya kurekebisha chochote, pata angalau usomaji tatu huru zenye heshi za kriptografia zinazolingana.<sup>[[3]](#references)</sup>
 
-## Pata firmware image
+## <span class="translation-source-anchor" id="acquire-the-firmware-image"></span>Pata picha ya programu dhibiti
 
-Soma BIOS region pekee wakati Intel flash descriptor inaruhusu host access, au tumia voltage-correct external programmer na in-circuit clip. External programmer kwa kawaida huhitajika kurejesha mashine ambayo haiwaki tena.<sup>[[3]](#references)[[9]](#references)</sup>
+Soma eneo la BIOS pekee pale ambapo kifafanuzi cha flash cha Intel kinaruhusu ufikiaji kutoka kwa mfumo mwenyeji, au tumia kifaa cha nje cha kupanga programu chenye volti sahihi na klipu ya kuunganisha kwenye saketi. Kwa kawaida, kifaa cha nje cha kupanga programu huhitajika kurejesha mashine ambayo haiwaki tena.<sup>[[3]](#references)[[9]](#references)</sup>
+
 ```bash
 flashrom -p internal -r dump.bin --ifd -i bios
 sha256sum dump*.bin
 ```
-Usichukulie kwamba vendor update capsule ni sawa na yaliyomo kwenye chip: inaweza kukosa NVRAM, kuwa na encapsulation, au kuwa encrypted. [UEFITool](https://github.com/LongSoft/UEFITool) inaweza kuchanganua raw UEFI image kuwa firmware volumes, files na sections.<sup>[[7]](#references)</sup>
 
-## Map IFR question to NVRAM
+Usidhani kwamba kifurushi cha sasisho cha mtengenezaji ni sawa na yaliyomo kwenye chipu: kinaweza kuacha NVRAM, kuwa na data iliyofungwa kwenye kifurushi, au kusimbwa kwa njia fiche. [UEFITool](https://github.com/LongSoft/UEFITool) inaweza kuchanganua picha ghafi ya UEFI na kuitenganisha kuwa majuzuu ya programu dhibiti, faili na sehemu.<sup>[[7]](#references)</sup>
 
-[IFRExtractor-RS](https://github.com/LongSoft/IFRExtractor-RS) hubadilisha HII form packages kuwa maandishi na kufichua settings ambazo vendor GUI huficha, hubadilisha majina, au hukandamiza. Output yake inaweza kubainisha question, variable store, byte offset, storage width, valid values na conditional visibility.<sup>[[8]](#references)</sup>
+## <span class="translation-source-anchor" id="map-an-ifr-question-to-nvram"></span>Oanisha swali la IFR na NVRAM
 
-1. Fungua dump katika UEFITool, tafuta firmware file iliyopewa jina `Setup`, ipanue hadi PE32 image section, kisha utumie **Extract body**.
-2. Endesha IFRExtractor-RS kwenye EFI/PE32 body iliyotolewa, kisha tafuta katika maandishi yaliyotengenezwa controls kama `DMA`, `IOMMU`, `VT-d`, `Secure Boot`, au vendor-facing label.
-3. Rekodi `VarStoreId`, `VarOffset`, `Size`, valid options na question ID. Usikadirie maana ya value kwa kutegemea `Flags` pekee.
-4. Tafuta declaration ya `VarStore`/`VarStoreEfi` inayolingana na ulinganishe numeric store ID na variable **name and GUID** yake.
-5. Tafuta GUID hiyo katika UEFITool hadi ufikie NVRAM object inayolingana. Fungua **Body hex view** na uende kwenye `VarOffset` ukianzia kwenye variable body—si whole flash image.<sup>[[3]](#references)</sup>
+[IFRExtractor-RS](https://github.com/LongSoft/IFRExtractor-RS) hubadilisha vifurushi vya fomu za HII kuwa maandishi na kufichua mipangilio ambayo kiolesura cha picha cha mtengenezaji huficha, kuipa majina mapya, au kuizuia isionekane. Matokeo yake yanaweza kubainisha swali, hifadhi ya vigezo, nafasi ya baiti, upana wa hifadhi, thamani halali na masharti ya kuonekana.<sup>[[8]](#references)</sup>
+
+1. Fungua nakala ya kumbukumbu kwenye UEFITool, tafuta faili ya programu dhibiti inayoitwa `Setup`, ifungue hadi sehemu ya picha ya PE32, kisha utumie **Extract body**.
+2. Endesha IFRExtractor-RS kwenye kiini cha EFI/PE32 kilichotolewa, kisha tafuta katika maandishi yaliyotengenezwa vidhibiti kama vile `DMA`, `IOMMU`, `VT-d`, `Secure Boot`, au lebo inayoonyeshwa na mtengenezaji.
+3. Rekodi `VarStoreId`, `VarOffset`, `Size`, chaguo halali na kitambulisho cha swali. Usikisie maana ya thamani kwa kutegemea `Flags` pekee.
+4. Tafuta tamko linalolingana la `VarStore`/`VarStoreEfi` na uoanishe kitambulisho cha nambari cha hifadhi na **jina na GUID** ya kigezo chake.
+5. Tafuta GUID hiyo kwenye UEFITool hadi ufikie kipengee kinacholingana cha NVRAM. Fungua **Body hex view** na uende kwenye `VarOffset` ukianzia kwenye kiini cha kigezo—si picha nzima ya flash.<sup>[[3]](#references)</sup>
+
 ```bash
 ./ifrextractor Section_PE32_image_Setup_body.efi
 rg -i 'dma|iommu|vt-d|secure boot' *.ifr.txt
 ```
-Kwa mfano, image moja ya Dell ilieleza swali husika kama `Control Iommu Pre-boot Behavior`, ikiwa na `VarStoreId: 0x1`, `VarOffset: 0x975`, na field ya biti 8. Store `0x1` ilihusishwa na variable `Setup` na GUID `EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9`; differential dumps zilithibitisha kuwa `01` inawakilisha enabled na `00` inawakilisha disabled kwenye firmware hiyo.<sup>[[3]](#references)</sup>
+
+Kwa mfano, picha moja ya Dell ilieleza swali husika kama `Control Iommu Pre-boot Behavior`, ikiwa na `VarStoreId: 0x1`, `VarOffset: 0x975`, na sehemu ya biti 8. Hifadhi `0x1` ilioanishwa na kigezo `Setup` na GUID `EC87D643-EBA4-4BB5-A1E5-3F3E36B20DA9`; ulinganisho wa nakala za kumbukumbu ulithibitisha kuwa `01` inamaanisha imewashwa na `00` imezimwa kwenye programu dhibiti hiyo.<sup>[[3]](#references)</sup>
 
 > [!WARNING]
-> GUIDs, offsets, structure layouts, duplicate variable instances, na value encodings zinaweza kubadilika kati ya models na matoleo ya firmware. Usitumie tena mfano wa offset kama thamani ya jumla kwa Dell.
+> GUID, nafasi za data, miundo ya data, nakala rudufu za vigezo na usimbaji wa thamani vinaweza kubadilika kulingana na modeli na toleo la programu dhibiti. Usitumie tena nafasi ya mfano kana kwamba ni thamani ya jumla kwa Dell zote.
 
-## Validate with differential dumps
+## <span class="translation-source-anchor" id="validate-with-differential-dumps"></span>Thibitisha kwa kulinganisha nakala za kumbukumbu
 
-Wakati setup interface inapatikana kwenye test unit inayolingana, tengeneza dump ikiwa option imewashwa na nyingine ikiwa imezimwa. Linganisha variable body iliyotokana na IFR na uthibitishe kuwa field inayotarajiwa pekee ndiyo inabadilika. Hii huamua encoding halisi na kutofautisha variable inayotumika na nakala stale/default/recovery. Patch nakala ya image ya awali iliyothibitishwa, ifungue tena kwenye UEFITool, na uthibitishe kuwa edit iko nje ya authenticated au measured code ranges kabla ya kureflash.<sup>[[3]](#references)[[4]](#references)</sup>
+Kiolesura cha usanidi kinapopatikana kwenye kifaa sawia cha majaribio, tengeneza nakala ya kumbukumbu chaguo likiwa limewashwa na nyingine likiwa limezimwa. Linganisha kiini cha kigezo kilichobainishwa kutoka kwa IFR na uthibitishe kuwa ni sehemu inayotarajiwa pekee inayobadilika. Hili hubainisha usimbaji halisi na kutofautisha kigezo kinachotumika na nakala zilizopitwa na wakati, chaguomsingi au za urejeshaji. Rekebisha nakala ya picha asili iliyothibitishwa, ifungue tena kwenye UEFITool, na uthibitishe kuwa mabadiliko yako nje ya maeneo ya msimbo yaliyothibitishwa au kupimwa kabla ya kuiandika upya kwenye flash.<sup>[[3]](#references)[[4]](#references)</sup>
 
-Edit inayolenga sehemu mahususi inaweza kuwa na side effects chache kuliko kuondoa firmware password, jambo ambalo linaweza kuingiza hali ya kiwandani, kuhitaji data maalum ya device iingizwe tena, au kubadilisha vipimo vya TPM PCR. Hata hivyo, offline edit inayolenga sehemu mahususi inaweza pia kuunda **displayed-state/effective-state divergence** hatari: UI na management tooling vinaweza kuonyesha value ya zamani huku early firmware ikitumia byte iliyopatchiwa. Mabadiliko yaliyoonyeshwa hayakuomba BitLocker recovery na yaliendelea kuwepo baada ya vendor BIOS update kwa sababu update ilihifadhi hali iliyobadilishwa ya NVRAM.<sup>[[3]](#references)</sup>
+Uhariri unaolenga kipengele mahususi unaweza kuwa na athari chache za ziada kuliko kuondoa nenosiri la programu dhibiti, jambo linaloweza kuingiza kifaa katika hali ya kiwandani, kuhitaji data mahususi ya kifaa iingizwe tena, au kubadilisha vipimo vya TPM PCR. Hata hivyo, uhariri lengwa wa nje ya mtandao pia unaweza kusababisha **kutofautiana hatari kati ya hali inayoonyeshwa na hali inayotumika**: kiolesura cha mtumiaji na zana za usimamizi zinaweza kuonyesha thamani ya zamani huku programu dhibiti ya awali ikitumia baiti iliyorekebishwa. Mabadiliko yaliyoonyeshwa hayakuomba urejeshaji wa BitLocker na yaliendelea kuwepo baada ya sasisho la BIOS la mtengenezaji kwa sababu sasisho hilo lilihifadhi hali iliyobadilishwa ya NVRAM.<sup>[[3]](#references)</sup>
 
-[**Dell UEFI Patcher**](https://github.com/craigsblackie/Dell_UEFI_Patcher) ya mwandishi inaonyesha patcher ya model-specific inayogundua Intel Boot Guard Initial Boot Block ranges na kukataa normal writes ndani yake. Tumia analysis mode yake kabla ya `--apply`, kagua kila candidate match, na chukulia defaults zake kama mifano badala ya offsets zinazoweza kutumika kwa mifumo mingine.<sup>[[4]](#references)</sup>
+[Kiraka cha UEFI cha Dell](https://github.com/craigsblackie/Dell_UEFI_Patcher) cha mwandishi kinaonyesha kiraka maalum kwa modeli kinachotambua safu za Intel Boot Guard Initial Boot Block na kukataa uandishi wa kawaida ndani yake. Tumia hali yake ya uchanganuzi kabla ya `--apply`, kagua kila ulinganifu unaowezekana, na uchukulie mipangilio yake ya chaguo-msingi kuwa mifano badala ya nafasi zinazoweza kutumika kwa mifumo mingine.<sup>[[4]](#references)</sup>
+
 ```bash
 python3 dell_bios_patcher.py bios_dump.bin
 python3 dell_bios_patcher.py bios_dump.bin patched.bin --apply
 ```
-## Automate mapping kwa kutumia NVRAMap
 
-[NVRAMap](https://github.com/PN-Tester/NVRAMap) hu-automate uchanganuzi wa IFR, hutatua `VarStoreId` ya swali hadi kwenye GUID/jina la NVRAM, huonyesha thamani za sasa za options, na inaweza kuhariri field iliyochaguliwa. Inaweza kufanya kazi kutoka kwenye firmware dump kamili au kutoka kwenye EFI na NVRAM blobs zilizotolewa kando.<sup>[[5]](#references)</sup>
+## <span class="translation-source-anchor" id="automate-the-mapping-with-nvramap"></span>Otomatisha ulinganishaji kwa NVRAMap
+
+[NVRAMap](https://github.com/PN-Tester/NVRAMap) huotomatisha utoaji wa IFR, hubainisha GUID/jina la NVRAM inayolingana na `VarStoreId` ya swali, huonyesha thamani za sasa za chaguo, na inaweza kuhariri sehemu iliyochaguliwa. Inaweza kufanya kazi kwa kutumia dump kamili ya programu dhibiti au blob za EFI na NVRAM zilizotolewa kando.<sup>[[5]](#references)</sup>
+
 ```bash
 # EFI question -> backing NVRAM value
 python3 NVRAMap.py -mode 1 -firmware dump.bin -terms DMA,IOMMU --dump-ifr ifr.txt
@@ -55,30 +62,33 @@ python3 NVRAMap.py -mode 1 -firmware dump.bin -terms DMA,IOMMU --dump-ifr ifr.tx
 # Interactive editor after reviewing the mapping
 python3 NVRAMap.py -mode 1 -firmware dump.bin -terms DMA,IOMMU --modify
 ```
-Automation haiondoi hitaji la dumps zinazolingana, recovery hardware, ukaguzi wa uadilifu wa region, au post-flash validation.
 
-## Kuunganisha downgrade ya pre-boot IOMMU na ufikiaji wa Windows DMA
+Otomatiki haiondoi hitaji la dump zinazolingana, vifaa vya urejeshaji, ukaguzi wa uadilifu wa sehemu, au uthibitishaji baada ya kuwasha programu dhibiti.
 
-Ikiwa value iliyopatchiwa inaruhusu PCIe DMA kabla ya ExitBootServices, [DMAReaper](https://github.com/PN-Tester/DMAReaper) inaweza kufuata kutoka EFI System Table kupitia ACPI root tables, kutafuta table ya `DMAR`, na kuiandika upya kabla Windows haijaichanganua. Bila data inayoweza kutumika ya DMAR, Windows inaweza kushindwa kuanzisha Kernel DMA Protection inayotegemea IOMMU. DMAReaper **haizimi VBS/HVCI** yenyewe.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="chaining-a-pre-boot-iommu-downgrade-into-windows-dma-access"></span>Kuunganisha kushushwa kwa kiwango cha IOMMU kabla ya kuwasha na ufikiaji wa DMA wa Windows
 
-Katika chain iliyoonyeshwa, target iliwashwa katika Safe Mode ili kuondoa kizuizi kilichosalia cha VBS, kisha [PCILeech](https://github.com/ufrisk/pcileech) ili-patch physical memory kwa kutumia signature ya Sticky Keys:<sup>[[2]](#references)[[3]](#references)</sup>
+Ikiwa thamani iliyorekebishwa inaruhusu DMA ya PCIe kabla ya ExitBootServices, [DMAReaper](https://github.com/PN-Tester/DMAReaper) inaweza kupitia kutoka kwenye Jedwali la Mfumo la EFI hadi kwenye majedwali msingi ya ACPI, kutafuta jedwali la `DMAR`, na kulibatilisha kabla Windows haijalichanganua. Bila data ya DMAR inayoweza kutumika, Windows inaweza kushindwa kuanzisha Ulinzi wa DMA wa Kernel unaotegemea IOMMU. DMAReaper **hai** zimi VBS/HVCI yenyewe.<sup>[[1]](#references)</sup>
+
+Katika mfuatano ulioonyeshwa, kifaa lengwa kisha kilianzishwa katika Hali Salama ili kuondoa kizuizi kilichosalia cha VBS, na [PCILeech](https://github.com/ufrisk/pcileech) ikarekebisha kumbukumbu halisi kwa kutumia saini ya Sticky Keys:<sup>[[2]](#references)[[3]](#references)</sup>
+
 ```bash
 sudo ./pcileech patch -sig stickykeys_cmd_win
 ```
-Baada ya patch iliyofanikiwa na inayooana na build, kuendesha Sticky Keys kwenye skrini ya kuingia ya Windows kulianzisha command prompt kama `NT AUTHORITY\SYSTEM`. Sahihi na safu za memory zinazoweza kufikiwa hutegemea target/build/hardware; match iliyoripotiwa si ushahidi kwamba kila toleo la Windows linaweza ku-exploitishwa.<sup>[[2]](#references)[[3]](#references)</sup>
 
-Usiitegemee firmware menu kama uthibitishaji. Angalia **System Information (`msinfo32.exe`) → Kernel DMA Protection**, thibitisha VBS kando, kagua ikiwa OS ilipokea jedwali halali la DMAR, na ujaribu DMA reachability halisi. Windows huripoti Kernel DMA Protection pekee wakati platform na firmware zinaunga mkono usanidi unaohitajika wa IOMMU.<sup>[[6]](#references)</sup>
+Baada ya kiraka kufanikiwa na kuendana na build husika, kuwasha Sticky Keys kwenye skrini ya kuingia ya Windows kulifungua kidokezo cha amri kama `NT AUTHORITY\SYSTEM`. Saini na safu za kumbukumbu zinazofikika hutegemea kifaa lengwa/build/vifaa; ulinganifu ulioripotiwa si ushahidi kwamba kila toleo la Windows linaweza kushambuliwa.<sup>[[2]](#references)[[3]](#references)</sup>
+
+Usiichukulie menyu ya programu dhibiti kuwa uthibitisho. Kagua **Maelezo ya Mfumo (`msinfo32.exe`) → Ulinzi wa DMA wa Kernel**, thibitisha VBS kando, kagua ikiwa mfumo wa uendeshaji ulipokea jedwali halali la DMAR, na ujaribu ufikikaji halisi wa DMA. Windows huripoti Ulinzi wa DMA wa Kernel tu wakati jukwaa na programu dhibiti vinaunga mkono usanidi unaohitajika wa IOMMU.<sup>[[6]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [DMAReaper - Zima Kernel DMA Protection kupitia pre-boot DMAR overwrite](https://github.com/PN-Tester/DMAReaper)
-- [2] [PCILeech - Software ya mashambulizi ya Direct Memory Access](https://github.com/ufrisk/pcileech)
-- [3] [MDSec - Kuzima vipengele vya usalama kwenye BIOS iliyofungwa](https://mdsec.co.uk/2026/03/disabling-security-features-in-a-locked-bios)
-- [4] [Dell UEFI Patcher - NVRAM patching inayozingatia IBB](https://github.com/craigsblackie/Dell_UEFI_Patcher)
-- [5] [NVRAMap - Panga mipangilio ya EFI kwa thamani za NVRAM](https://github.com/PN-Tester/NVRAMap)
-- [6] [Microsoft Learn - Kernel DMA Protection](https://learn.microsoft.com/en-us/windows/security/hardware-security/kernel-dma-protection-for-thunderbolt)
-- [7] [UEFITool - Kitazamaji na parser wa picha za UEFI firmware](https://github.com/LongSoft/UEFITool)
-- [8] [IFRExtractor-RS - Toa UEFI IFR kuwa maandishi yanayoweza kusomeka na binadamu](https://github.com/LongSoft/IFRExtractor-RS)
-- [9] [flashrom manual - programmers na shughuli za kusoma/kuandika](https://flashrom.org/classic_cli_manpage.html)
+- [1] [DMAReaper - Zima Ulinzi wa DMA wa Kernel kwa kubatilisha DMAR kabla ya kuwasha](https://github.com/PN-Tester/DMAReaper)
+- [2] [PCILeech - Programu ya mashambulizi ya Ufikiaji wa Kumbukumbu wa Moja kwa Moja](https://github.com/ufrisk/pcileech)
+- [3] [MDSec - Kuzima Vipengele vya Usalama katika BIOS Iliyofungwa](https://mdsec.co.uk/2026/03/disabling-security-features-in-a-locked-bios)
+- [4] [Kiraka cha UEFI cha Dell - Urekebishaji wa NVRAM unaozingatia IBB](https://github.com/craigsblackie/Dell_UEFI_Patcher)
+- [5] [NVRAMap - Linganisha mipangilio ya EFI na thamani za NVRAM](https://github.com/PN-Tester/NVRAMap)
+- [6] [Microsoft Learn - Ulinzi wa DMA wa Kernel](https://learn.microsoft.com/en-us/windows/security/hardware-security/kernel-dma-protection-for-thunderbolt)
+- [7] [UEFITool - Kitazamaji na kichanganuzi cha picha za programu dhibiti ya UEFI](https://github.com/LongSoft/UEFITool)
+- [8] [IFRExtractor-RS – Toa UEFI IFR kuwa maandishi yanayosomeka na binadamu](https://github.com/LongSoft/IFRExtractor-RS)
+- [9] [mwongozo wa flashrom – vifaa vya kupanga programu na shughuli za kusoma/kuandika](https://flashrom.org/classic_cli_manpage.html)
 
 {{#include ../../banners/hacktricks-training.md}}
