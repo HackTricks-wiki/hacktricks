@@ -1,122 +1,122 @@
-# Certyfikaty AD
+# <span class="translation-source-anchor" id="ad-certificates"></span>Certyfikaty AD
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Wprowadzenie
+## <span class="translation-source-anchor" id="introduction"></span>Wprowadzenie
 
-### Składniki certyfikatu
+### <span class="translation-source-anchor" id="components-of-a-certificate"></span>Elementy certyfikatu
 
-- **Podmiot (Subject)** certyfikatu wskazuje jego właściciela.
-- **Klucz publiczny** jest powiązany z kluczem prywatnym, aby powiązać certyfikat z jego prawowitym właścicielem.
-- **Okres ważności**, określony datami **NotBefore** i **NotAfter**, wyznacza czas obowiązywania certyfikatu.
+- **Podmiot** certyfikatu wskazuje jego właściciela.
+- **Klucz publiczny** jest powiązany z kluczem prywatnym, aby połączyć certyfikat z jego prawowitym właścicielem.
+- **Okres ważności**, określony datami **NotBefore** i **NotAfter** , wyznacza czas, przez jaki certyfikat jest ważny.
 - Unikatowy **numer seryjny**, nadawany przez urząd certyfikacji (CA), identyfikuje każdy certyfikat.
-- **Wystawca (Issuer)** wskazuje CA, który wystawił certyfikat.
+- **Wystawca** oznacza urząd certyfikacji (CA), który wystawił certyfikat.
 - **SubjectAlternativeName** umożliwia przypisanie podmiotowi dodatkowych nazw, zwiększając elastyczność identyfikacji.
-- **Basic Constraints** określa, czy certyfikat dotyczy CA, czy podmiotu końcowego, oraz definiuje ograniczenia jego użycia.
-- **Rozszerzone zastosowania klucza (EKU)** określają konkretne przeznaczenie certyfikatu, na przykład podpisywanie kodu lub szyfrowanie poczty e-mail, za pomocą identyfikatorów obiektów (OID).
+- **Ograniczenia podstawowe** określają, czy certyfikat jest przeznaczony dla urzędu certyfikacji (CA), czy podmiotu końcowego, oraz definiują ograniczenia jego użycia.
+- **Rozszerzone zastosowania klucza (EKU)** określają za pomocą identyfikatorów obiektów (OID) konkretne przeznaczenie certyfikatu, takie jak podpisywanie kodu lub szyfrowanie poczty e-mail.
 - **Algorytm podpisu** określa metodę podpisywania certyfikatu.
 - **Podpis**, utworzony przy użyciu klucza prywatnego wystawcy, gwarantuje autentyczność certyfikatu.<sup>[[4]](#references)</sup>
 
-### Szczególne kwestie
+### <span class="translation-source-anchor" id="special-considerations"></span>Szczególne kwestie
 
-- **Alternatywne nazwy podmiotu (SAN)** rozszerzają zastosowanie certyfikatu na wiele tożsamości, co ma kluczowe znaczenie w przypadku serwerów obsługujących wiele domen. Bezpieczne procesy wystawiania certyfikatów są niezbędne, aby uniknąć ryzyka podszywania się przez atakujących, którzy manipulują specyfikacją SAN.<sup>[[4]](#references)</sup>
+- **Alternatywne nazwy podmiotu (SAN)** rozszerzają zakres zastosowania certyfikatu na wiele tożsamości, co ma kluczowe znaczenie w przypadku serwerów obsługujących wiele domen. Bezpieczne procedury wystawiania certyfikatów są niezbędne, aby zapobiec ryzyku podszywania się przez atakujących manipulujących specyfikacją SAN.<sup>[[4]](#references)</sup>
 
-### Urzędy certyfikacji (CA) w Active Directory (AD)
+### <span class="translation-source-anchor" id="certificate-authorities-cas-in-active-directory-ad"></span>Urzędy certyfikacji (CA) w usłudze Active Directory (AD)
 
-AD CS uwzględnia certyfikaty CA w lesie AD za pośrednictwem wyznaczonych kontenerów, z których każdy pełni odrębną rolę:<sup>[[4]](#references)</sup>
+AD CS rozpoznaje certyfikaty CA w lesie AD za pośrednictwem wyznaczonych kontenerów, z których każdy pełni odrębną funkcję:<sup>[[4]](#references)</sup>
 
-- Kontener **Certification Authorities** przechowuje zaufane certyfikaty głównych CA.
-- Kontener **Enrolment Services** zawiera informacje o korporacyjnych CA i ich szablonach certyfikatów.
-- Obiekt **NTAuthCertificates** zawiera certyfikaty CA upoważnionych do uwierzytelniania w AD.
-- Kontener **AIA (Authority Information Access)** ułatwia weryfikację łańcucha certyfikatów za pomocą certyfikatów pośrednich i certyfikatów krzyżowych CA.
+- Kontener **Certification Authorities** przechowuje zaufane certyfikaty głównych urzędów certyfikacji.
+- Kontener **Enrolment Services** zawiera informacje o firmowych urzędach certyfikacji i ich szablonach certyfikatów.
+- Obiekt **NTAuthCertificates** zawiera certyfikaty CA zatwierdzone do uwierzytelniania w AD.
+- Kontener **AIA (Authority Information Access)** ułatwia weryfikację łańcucha certyfikatów, udostępniając certyfikaty pośrednie i certyfikaty urzędów certyfikacji powiązanych.
 
-### Uzyskiwanie certyfikatu: przepływ żądania certyfikatu klienta
+### <span class="translation-source-anchor" id="certificate-acquisition-client-certificate-request-flow"></span>Uzyskiwanie certyfikatu: przebieg żądania certyfikatu klienta
 
-1. Proces żądania rozpoczyna się od wyszukania przez klienta korporacyjnego CA.
+1. Proces żądania rozpoczyna się od wyszukania przez klientów firmowego urzędu certyfikacji.
 2. Po wygenerowaniu pary kluczy publicznego i prywatnego tworzony jest CSR zawierający klucz publiczny i inne informacje.
-3. CA sprawdza CSR pod kątem dostępnych szablonów certyfikatów i wystawia certyfikat na podstawie uprawnień szablonu.
+3. CA ocenia CSR pod kątem dostępnych szablonów certyfikatów i wystawia certyfikat zgodnie z uprawnieniami określonymi w szablonie.
 4. Po zatwierdzeniu CA podpisuje certyfikat swoim kluczem prywatnym i zwraca go klientowi.<sup>[[4]](#references)</sup>
 
-### Szablony certyfikatów
+### <span class="translation-source-anchor" id="certificate-templates"></span>Szablony certyfikatów
 
-Szablony zdefiniowane w AD określają ustawienia i uprawnienia dotyczące wystawiania certyfikatów, w tym dozwolone EKU oraz prawa do rejestracji lub modyfikacji. Są kluczowe dla zarządzania dostępem do usług certyfikatów.<sup>[[4]](#references)</sup>
+Zdefiniowane w AD szablony te określają ustawienia i uprawnienia dotyczące wystawiania certyfikatów, w tym dozwolone EKU oraz prawa do rejestrowania lub modyfikowania. Mają kluczowe znaczenie dla zarządzania dostępem do usług certyfikatów.<sup>[[4]](#references)</sup>
 
-**Wersja schematu szablonu ma znaczenie.** Starsze szablony **v1** (na przykład wbudowany szablon **WebServer**) nie mają kilku współczesnych mechanizmów egzekwowania zasad. Badania nad **ESC15/EKUwu** wykazały, że w przypadku szablonów **v1** żądający może umieścić **Application Policies/EKUs** w CSR, a te mają **pierwszeństwo przed** EKU skonfigurowanymi w szablonie. Umożliwia to uzyskanie certyfikatów do uwierzytelniania klienta, agenta rejestracji lub podpisywania kodu przy samych uprawnieniach do rejestracji. Preferuj szablony **v2/v3**, usuń lub zastąp domyślne szablony v1 i precyzyjnie ogranicz EKU do zamierzonego zastosowania.<sup>[[1]](#references)</sup>
+**Wersja schematu szablonu ma znaczenie.** Starsze szablony **v1** (na przykład wbudowany szablon **WebServer** ) nie mają kilku nowoczesnych mechanizmów wymuszania ograniczeń. Badania nad **ESC15/EKUwu** wykazały, że w przypadku **szablonów v1** żądający może umieścić w CSR **zasady aplikacji/EKU** , które są **preferowane względem** EKU skonfigurowanych w szablonie, co umożliwia uzyskanie certyfikatów uwierzytelniania klienta, agenta rejestracji, lub podpisywania kodu, mając jedynie prawa do rejestrowania. Preferuj **szablony v2/v3**, usuwaj lub zastępuj domyślne szablony v1 i ściśle ograniczaj EKU do zamierzonego zastosowania.<sup>[[1]](#references)</sup>
 
-## Rejestracja certyfikatów
+## <span class="translation-source-anchor" id="certificate-enrollment"></span>Rejestrowanie certyfikatów
 
-Proces rejestracji certyfikatu rozpoczyna administrator, który **tworzy szablon certyfikatu**, a następnie publikuje go **korporacyjny urząd certyfikacji (CA)**. Dzięki temu szablon staje się dostępny dla klientów, którzy mogą się o niego ubiegać. W tym celu nazwę szablonu dodaje się do pola `certificatetemplates` obiektu Active Directory.<sup>[[4]](#references)</sup>
+Proces rejestrowania certyfikatów rozpoczyna administrator, który **tworzy szablon certyfikatu**, a następnie **publikuje** go urząd certyfikacji przedsiębiorstwa (CA). Dzięki temu szablon jest dostępny dla klientów do rejestrowania certyfikatów. Osiąga się to przez dodanie nazwy szablonu do pola `certificatetemplates` obiektu Active Directory.<sup>[[4]](#references)</sup>
 
-Aby klient mógł zażądać certyfikatu, należy przyznać mu **uprawnienia do rejestracji**. Uprawnienia te są określane przez deskryptory zabezpieczeń szablonu certyfikatu i samego korporacyjnego CA. Aby żądanie zakończyło się powodzeniem, uprawnienia muszą być przyznane w obu miejscach.<sup>[[4]](#references)</sup>
+Aby klient mógł zażądać certyfikatu, należy przyznać mu **uprawnienia do rejestrowania** . Uprawnienia te są określane przez deskryptory zabezpieczeń samego szablonu certyfikatu oraz urzędu CA przedsiębiorstwa. Aby żądanie zakończyło się powodzeniem, uprawnienia muszą być przyznane w obu tych miejscach.<sup>[[4]](#references)</sup>
 
-### Uprawnienia do rejestracji szablonu
+### <span class="translation-source-anchor" id="template-enrollment-rights"></span>Uprawnienia do rejestrowania w szablonie
 
-Uprawnienia te są określane za pomocą wpisów kontroli dostępu (ACE), które definiują między innymi:<sup>[[4]](#references)</sup>
+Uprawnienia te są określane za pomocą wpisów kontroli dostępu (ACE), które definiują między innymi takie uprawnienia:<sup>[[4]](#references)</sup>
 
-- Uprawnienia **Certificate-Enrollment** i **Certificate-AutoEnrollment**, z których każde jest powiązane z określonym identyfikatorem GUID.
-- **ExtendedRights**, zezwalające na wszystkie uprawnienia rozszerzone.
-- **FullControl/GenericAll**, zapewniające pełną kontrolę nad szablonem.
+- **Certificate-Enrollment** i **Certificate-AutoEnrollment** — uprawnienia powiązane z określonymi identyfikatorami GUID.
+- **ExtendedRights** — przyznaje wszystkie uprawnienia rozszerzone.
+- **FullControl/GenericAll** — zapewnia pełną kontrolę nad szablonem.
 
-### Uprawnienia do rejestracji w korporacyjnym CA
+### <span class="translation-source-anchor" id="enterprise-ca-enrollment-rights"></span>Uprawnienia do rejestrowania w urzędzie CA przedsiębiorstwa
 
-Uprawnienia CA są określone w jego deskryptorze zabezpieczeń, dostępnym w konsoli zarządzania Certificate Authority. Niektóre ustawienia pozwalają nawet użytkownikom z niskimi uprawnieniami na zdalny dostęp, co może stanowić zagrożenie dla bezpieczeństwa.<sup>[[4]](#references)</sup>
+Uprawnienia urzędu CA są określone w jego deskryptorze zabezpieczeń, dostępnym w konsoli zarządzania urzędem certyfikacji. Niektóre ustawienia umożliwiają nawet użytkownikom z ograniczonymi uprawnieniami zdalny dostęp, co może stanowić zagrożenie dla bezpieczeństwa.<sup>[[4]](#references)</sup>
 
-### Dodatkowe mechanizmy kontroli wystawiania certyfikatów
+### <span class="translation-source-anchor" id="additional-issuance-controls"></span>Dodatkowe mechanizmy kontroli wystawiania
 
-Mogą obowiązywać pewne mechanizmy kontroli, takie jak:<sup>[[4]](#references)</sup>
+Mogą mieć zastosowanie określone mechanizmy kontroli, takie jak:<sup>[[4]](#references)</sup>
 
-- **Zatwierdzenie przez menedżera**: żądania pozostają w stanie oczekiwania do czasu zatwierdzenia przez menedżera certyfikatów.
-- **Agenci rejestracji i autoryzowane podpisy**: określają wymaganą liczbę podpisów CSR oraz wymagane identyfikatory OID zasad aplikacji.
+- **Zatwierdzenie przez kierownika**: Żądania pozostają w stanie oczekiwania do czasu zatwierdzenia przez kierownika ds. certyfikatów.
+- **Agenci rejestracji i wymagane podpisy**: Określają liczbę podpisów wymaganych w CSR oraz wymagane identyfikatory OID zasad aplikacji.
 
-### Metody żądania certyfikatów
+### <span class="translation-source-anchor" id="methods-to-request-certificates"></span>Metody żądania certyfikatów
 
-Certyfikaty można uzyskać za pomocą:<sup>[[4]](#references)</sup>
+Certyfikaty można uzyskać za pośrednictwem:<sup>[[4]](#references)</sup>
 
-1. **Windows Client Certificate Enrollment Protocol** (MS-WCCE), korzystającego z interfejsów DCOM.
-2. **ICertPassage Remote Protocol** (MS-ICPR), za pośrednictwem nazwanych potoków lub TCP/IP.
-3. **Interfejsu internetowego rejestracji certyfikatów**, po zainstalowaniu roli Certificate Authority Web Enrollment.
-4. **Certificate Enrollment Service** (CES) w połączeniu z usługą Certificate Enrollment Policy (CEP).
-5. **Network Device Enrollment Service** (NDES) dla urządzeń sieciowych, korzystającej z Simple Certificate Enrollment Protocol (SCEP).
+1. **Protokół rejestracji certyfikatów klienta systemu Windows** (MS-WCCE) za pomocą interfejsów DCOM.
+2. **Zdalny protokół ICertPassage** (MS-ICPR) za pośrednictwem nazwanych potoków lub TCP/IP.
+3. **internetowy interfejs rejestracji certyfikatów** z zainstalowaną rolą Rejestracja w sieci Web urzędu certyfikacji.
+4. **Usługa rejestracji certyfikatów** (CES) w połączeniu z usługą zasad rejestracji certyfikatów (CEP).
+5. **Usługa rejestracji urządzeń sieciowych** (NDES) dla urządzeń sieciowych, korzystająca z prostego protokołu rejestracji certyfikatów (SCEP).
 
-Użytkownicy systemu Windows mogą również żądać certyfikatów za pomocą interfejsu graficznego (`certmgr.msc` lub `certlm.msc`) albo narzędzi wiersza poleceń (`certreq.exe` lub polecenia PowerShell `Get-Certificate`).
+Użytkownicy systemu Windows mogą również zażądać certyfikatów za pomocą interfejsu graficznego (`certmgr.msc` lub `certlm.msc`) albo narzędzi wiersza poleceń (`certreq.exe` lub polecenia PowerShell `Get-Certificate`).
 
 ```bash
 # Example of requesting a certificate using PowerShell
 Get-Certificate -Template "User" -CertStoreLocation "cert:\\CurrentUser\\My"
 ```
 
-## Uwierzytelnianie certyfikatem
+## <span class="translation-source-anchor" id="certificate-authentication"></span>Uwierzytelnianie certyfikatem
 
-Active Directory (AD) obsługuje uwierzytelnianie certyfikatami, wykorzystując głównie protokoły **Kerberos** i **Secure Channel (Schannel)**.<sup>[[4]](#references)</sup>
+Usługa Active Directory (AD) obsługuje uwierzytelnianie certyfikatem, wykorzystując głównie protokoły **Kerberos** i **Secure Channel (Schannel)** .<sup>[[4]](#references)</sup>
 
-### Proces uwierzytelniania Kerberos
+### <span class="translation-source-anchor" id="kerberos-authentication-process"></span>Proces uwierzytelniania Kerberos
 
-W procesie uwierzytelniania Kerberos żądanie użytkownika dotyczące Ticket Granting Ticket (TGT) jest podpisywane przy użyciu **klucza prywatnego** certyfikatu użytkownika. Żądanie to podlega kilku weryfikacjom przez kontroler domeny, w tym sprawdzeniu **ważności**, **ścieżki** i **statusu unieważnienia** certyfikatu. Weryfikacje obejmują również sprawdzenie, czy certyfikat pochodzi z zaufanego źródła, oraz potwierdzenie, że wystawca znajduje się w **magazynie certyfikatów NTAUTH**. Pomyślne przejście weryfikacji skutkuje wydaniem TGT. Obiekt **`NTAuthCertificates`** w AD znajduje się pod adresem:
+W procesie uwierzytelniania Kerberos żądanie użytkownika dotyczące biletu przyznającego bilety (TGT) jest podpisywane przy użyciu **klucza prywatnego** certyfikatu użytkownika. Kontroler domeny przeprowadza kilka walidacji tego żądania, w tym sprawdza **ważność**, **ścieżkę** i **stan unieważnienia** certyfikatu. Walidacja obejmuje również sprawdzenie, czy certyfikat pochodzi z zaufanego źródła, oraz potwierdzenie, że wystawca znajduje się w **magazynie certyfikatów NTAUTH**. Pomyślna walidacja skutkuje wydaniem biletu TGT. Obiekt **`NTAuthCertificates`** w usłudze AD, znajdujący się pod adresem:
 
 ```bash
 CN=NTAuthCertificates,CN=Public Key Services,CN=Services,CN=Configuration,DC=<domain>,DC=<com>
 ```
 
-ma kluczowe znaczenie dla ustanawiania zaufania podczas uwierzytelniania certyfikatem.<sup>[[4]](#references)</sup>
+ma kluczowe znaczenie dla ustanowienia zaufania na potrzeby uwierzytelniania certyfikatem.<sup>[[4]](#references)</sup>
 
-Od wdrożenia **KB5014754** nowoczesne uwierzytelnianie Kerberos certyfikatem dotyczy głównie **siły mapowania**, a nie tylko EKU.<sup>[[2]](#references)</sup> W utwardzonych lasach:
+Od czasu wdrożenia **KB5014754** współczesne uwierzytelnianie Kerberos certyfikatem dotyczy głównie **siły mapowania**, a nie tylko EKU.<sup>[[2]](#references)</sup> W środowiskach o zaostrzonych zabezpieczeniach:
 
 - Certyfikat zawierający wyłącznie **UPN/DNS SAN** może już nie wystarczać do logowania.
-- KDC preferuje **silne powiązanie**, zazwyczaj **rozszerzenie SID security** (`1.3.6.1.4.1.311.25.2`) lub silne jawne mapowanie w `altSecurityIdentities`.
-- Jeśli certyfikat nie ma silnego mapowania, kontrolery domeny rejestrują **Kdcsvc Event ID 39/41** w trybie zgodności i odmawiają uwierzytelnienia w trybie wymuszania.
-- W mieszanych ścieżkach ataku znaczenie mają **ESC9/ESC16**, ponieważ usuwają rozszerzenie SID z wystawionych certyfikatów; operatorzy polegają wtedy na jawnych mapowaniach lub formatach SID SAN URL, jeśli dana ścieżka ataku je obsługuje.
+- KDC preferuje **silne powiązanie**, zazwyczaj **rozszerzenie zabezpieczeń SID** (`1.3.6.1.4.1.311.25.2`) albo silne jawne mapowanie w `altSecurityIdentities`.
+- Jeśli certyfikat nie ma silnego mapowania, kontrolery domeny rejestrują zdarzenie **Kdcsvc o identyfikatorze 39/41** w trybie zgodności i odmawiają uwierzytelnienia w trybie wymuszania.
+- W mieszanych ścieżkach ataku **ESC9/ESC16** mają znaczenie, ponieważ usuwają rozszerzenie SID z wydanych certyfikatów; operatorzy polegają wtedy na jawnych mapowaniach lub formatach SID w adresie URL SAN, jeśli dana ścieżka ataku je obsługuje.
 
-### Uwierzytelnianie Secure Channel (Schannel)
+### <span class="translation-source-anchor" id="secure-channel-schannel-authentication"></span>Uwierzytelnianie Secure Channel (Schannel)
 
-Schannel umożliwia nawiązywanie bezpiecznych połączeń TLS/SSL. Podczas uzgadniania połączenia klient przedstawia certyfikat, który po pomyślnej walidacji uprawnia do dostępu.<sup>[[5]](#references)</sup> Mapowanie certyfikatu na konto AD może wykorzystywać między innymi funkcję Kerberos **S4U2Self** lub **Subject Alternative Name (SAN)** certyfikatu.<sup>[[4]](#references)</sup>
+Schannel umożliwia bezpieczne połączenia TLS/SSL, w których podczas uzgadniania klient przedstawia certyfikat, który — jeśli zostanie pomyślnie zweryfikowany — umożliwia dostęp.<sup>[[5]](#references)</sup> Mapowanie certyfikatu na konto AD może obejmować funkcję **S4U2Self** protokołu Kerberos lub **alternatywną nazwę podmiotu (SAN)** certyfikatu, a także inne metody.<sup>[[4]](#references)</sup>
 
-Schannel to także praktyczna alternatywa, gdy **PKINIT** jest niedostępny. Na przykład jeśli kontroler domeny nie ma odpowiedniego certyfikatu **Smart Card Logon**, narzędzia `certipy auth`/PKINIT mogą nie uzyskać TGT, ale tego samego certyfikatu nadal można użyć do uwierzytelnienia i wykonywania operacji LDAP przez **LDAPS** lub **LDAP StartTLS**.
+Schannel jest również praktycznym rozwiązaniem zastępczym, gdy **PKINIT** jest niedostępny. Na przykład, jeśli kontroler domeny nie ma odpowiedniego certyfikatu **Smart Card Logon** , narzędzia `certipy auth`/PKINIT mogą nie uzyskać biletu TGT, ale ten sam certyfikat nadal może być użyteczny do uwierzytelniania i wykonywania operacji LDAP przez **LDAPS** lub **LDAP StartTLS** .
 
-### Enumeracja AD Certificate Services
+### <span class="translation-source-anchor" id="ad-certificate-services-enumeration"></span>Wyliczanie usług certyfikatów AD
 
-Usługi certyfikatów AD można enumerować za pomocą zapytań LDAP, uzyskując informacje o **Enterprise Certificate Authorities (CA)** i ich konfiguracji. Dostęp do tych informacji ma każdy użytkownik uwierzytelniony w domenie, bez specjalnych uprawnień.<sup>[[4]](#references)</sup> Narzędzia takie jak **[Certify](https://github.com/GhostPack/Certify)** i **[Certipy](https://github.com/ly4k/Certipy)** służą do enumeracji i oceny podatności w środowiskach AD CS.<sup>[[6]](#references)</sup>
+Usługi certyfikatów AD można wyliczać za pomocą zapytań LDAP, ujawniając informacje o **korporacyjnych urzędach certyfikacji (CA)** i ich konfiguracji. Jest to dostępne dla każdego użytkownika uwierzytelnionego w domenie, bez specjalnych uprawnień.<sup>[[4]](#references)</sup> Narzędzia takie jak **[Certify](https://github.com/GhostPack/Certify)** i **[Certipy](https://github.com/ly4k/Certipy)** służą do wyliczania i oceny podatności w środowiskach AD CS.<sup>[[6]](#references)</sup>
 
-Polecenia użycia tych narzędzi:
+Polecenia służące do korzystania z tych narzędzi obejmują:
 
 ```bash
 # Enumerate trusted root CA certificates, Enterprise CAs, and web endpoints
@@ -146,9 +146,9 @@ certutil.exe -TCAInfo
 certutil -v -dstemplate
 ```
 
-### Flagi enumeracji Certify i PKINIT za pomocą Rubeus
+### <span class="translation-source-anchor" id="certify-enumeration-flags-and-pkinit-with-rubeus"></span>Flagi wyliczania Certify i PKINIT za pomocą Rubeus
 
-Poniższe warianty polecenia Certify zachowują odrębne filtry i opcje wyjściowe.<sup>[[6]](#references)</sup>
+Poniższe warianty polecenia Certify zachowują swoje odrębne filtry i opcje wyjściowe.<sup>[[6]](#references)</sup>
 
 ```bash
 # Enumerate trusted root CA certificates, Enterprise CAs and HTTP enrollment endpoints
@@ -174,62 +174,62 @@ certutil.exe -TCAInfo
 certutil -v -dstemplate
 ```
 
-Rubeus może również użyć chronionego hasłem certyfikatu PFX do uwierzytelniania PKINIT i zażądać TGT. Opcjonalny przełącznik `/getcredentials` żąda biletu usługi U2U i próbuje odzyskać hash NT konta:<sup>[[7]](#references)</sup>
+Rubeus może również użyć certyfikatu PFX chronionego hasłem do uwierzytelniania PKINIT i zażądać biletu TGT. Opcjonalny przełącznik `/getcredentials` żąda biletu usługi U2U i podejmuje próbę odzyskania skrótu NT konta:<sup>[[7]](#references)</sup>
 
 ```powershell
 Rubeus.exe asktgt /user:<USER> /certificate:C:\temp\leaked.pfx /password:<PFX_PASSWORD> /getcredentials /ptt
 ```
 
-W przypadku nadużyć szablonów i CA specyficznych dla ESC zobacz [AD CS Domain Escalation](ad-certificates/domain-escalation.md).
+Informacje o nadużyciach szablonów i urzędów certyfikacji specyficznych dla ESC można znaleźć w sekcji [Eskalacja uprawnień w domenie AD CS](ad-certificates/domain-escalation.md).
 
 ---
 
-## Ostatnie luki w zabezpieczeniach i aktualizacje (2022–2025)
+## <span class="translation-source-anchor" id="recent-vulnerabilities--security-updates-2022-2025"></span>Najnowsze luki w zabezpieczeniach i aktualizacje (2022–2025)
 
-| Rok | ID / nazwa | Wpływ | Najważniejsze informacje |
+| Rok | ID / Nazwa | Wpływ | Najważniejsze wnioski |
 |------|-----------|--------|----------------|
-| 2022 | **CVE-2022-26923** – „Certifried” / ESC6 | *Eskalacja uprawnień* przez podszywanie się pod certyfikaty kont komputerów podczas PKINIT. | Poprawka została uwzględniona w aktualizacjach zabezpieczeń z **10 maja 2022 r.** Kontrole audytu i silnego mapowania wprowadzono za pośrednictwem **KB5014754**; środowiska powinny być teraz w trybie *Full Enforcement*.  |
-| 2023 | **CVE-2023-35350 / 35351** | *Zdalne wykonanie kodu* w rolach AD CS Web Enrollment (certsrv) i CES. | Publiczne PoC są ograniczone, ale podatne komponenty IIS są często wystawione wewnętrznie. Zainstaluj poprawkę z **lipca 2023 r.**, wydaną w ramach Patch Tuesday.  |
-| 2024 | **CVE-2024-49019** – „EKUwu” / ESC15 | W przypadku **szablonów v1** użytkownik z uprawnieniami do rejestracji może osadzić **Application Policies/EKU** w CSR, które mają pierwszeństwo przed EKU szablonu, uzyskując certyfikaty do uwierzytelniania klienta, agenta rejestracji lub podpisywania kodu. | Poprawka została wydana **12 listopada 2024 r.** Zastąp lub wycofaj szablony v1 (np. domyślny WebServer), ogranicz EKU do zamierzonego zastosowania i ogranicz uprawnienia do rejestracji. |
+| 2022 | **CVE-2022-26923** – „Certifried” / ESC6 | *Eskalacja uprawnień* przez podszywanie się pod certyfikaty kont komputerów podczas PKINIT. | Poprawka została uwzględniona w aktualizacjach zabezpieczeń z **10 maja 2022 r.** Mechanizmy audytu i silnego mapowania wprowadzono za pośrednictwem **KB5014754**; środowiska powinny obecnie działać w trybie *pełnego wymuszania* .  |
+| 2023 | **CVE-2023-35350 / 35351** | *Zdalne wykonywanie kodu* w rolach AD CS Web Enrollment (certsrv) i CES. | Publicznie dostępne PoC są ograniczone, ale podatne składniki IIS są często wystawione wewnątrz sieci. Poprawkę udostępniono w ramach aktualizacji Patch Tuesday z **lipca 2023 r.** .  |
+| 2024 | **CVE-2024-49019** – „EKUwu” / ESC15 | W przypadku **szablonów v1** osoba żądająca, która ma uprawnienia do rejestrowania, może umieścić w CSR **zasady aplikacji/EKU** , które mają pierwszeństwo przed EKU szablonu, uzyskując certyfikaty do uwierzytelniania klienta, pełnienia roli agenta rejestracji lub podpisywania kodu. | Poprawkę udostępniono **12 listopada 2024 r.** Zastąp szablony v1 (np. domyślny WebServer) lub wprowadź ich nowsze wersje, ogranicz EKU do zamierzonego zastosowania i ogranicz uprawnienia do rejestrowania. |
 
-### Harmonogram wzmacniania zabezpieczeń Microsoft (KB5014754)
+### <span class="translation-source-anchor" id="microsoft-hardening-timeline-kb5014754"></span>Harmonogram wzmacniania zabezpieczeń Microsoft (KB5014754)
 
-Microsoft wprowadził wdrożenie w trzech fazach (Compatibility → Audit → Enforcement), aby odejść od słabego, niejawnego mapowania w uwierzytelnianiu certyfikatami Kerberos. Od **11 lutego 2025 r.** kontrolery domeny automatycznie przełączają się do trybu **Full Enforcement**, jeśli wartość rejestru `StrongCertificateBindingEnforcement` nie jest ustawiona. Microsoft później zaktualizował harmonogram, tak aby powrót do trybu zgodności był możliwy do aktualizacji zabezpieczeń z **9 września 2025 r.**<sup>[[2]](#references)</sup> Administratorzy powinni:
+Microsoft wprowadził wdrożenie w trzech fazach (Zgodność → Audyt → Wymuszanie), aby odejść od słabych, niejawnych mapowań uwierzytelniania certyfikatami Kerberos. Od **11 lutego 2025 r.** kontrolery domeny automatycznie przełączają się w tryb **Pełnego wymuszania** , jeśli wartość rejestru `StrongCertificateBindingEnforcement` nie jest ustawiona. Microsoft później zaktualizował harmonogram, tak aby powrót do trybu zgodności był możliwy do aktualizacji zabezpieczeń z **9 września 2025 r.** <sup>[[2]](#references)</sup> Administratorzy powinni:
 
 1. Zainstalować aktualizacje na wszystkich kontrolerach domeny i serwerach AD CS (z maja 2022 r. lub nowsze).
-2. Monitorować zdarzenia Event ID 39/41 pod kątem słabego mapowania w fazie *Audit*.
-3. Ponownie wystawić certyfikaty do uwierzytelniania klienta z nowym **rozszerzeniem SID** albo skonfigurować silne mapowania ręczne, zanim wymuszanie zablokuje słabe mapowania.
+2. Monitorować zdarzenia o identyfikatorze 39/41 w poszukiwaniu słabych mapowań podczas fazy *audytu* .
+3. Ponownie wystawić certyfikaty uwierzytelniania klientów z nowym **rozszerzeniem SID** lub skonfigurować silne mapowania ręczne, zanim wymuszanie zablokuje słabe mapowania.
 
-### Uwagi dla operatorów wzmocnionych lasów
+### <span class="translation-source-anchor" id="operator-notes-for-hardened-forests"></span>Uwagi dla operatorów dotyczące wzmocnionych lasów
 
-- **ESC1/ESC6 to już nie cała historia** w środowiskach z 2025 r. i nowszych. Jeśli żądasz certyfikatu dla innego podmiotu, zazwyczaj potrzebujesz również artefaktu silnego mapowania, takiego jak rozszerzenie SID lub jawne mapowanie.
-- **ESC15 (EKUwu)** jest najbardziej przydatne w niezałatanych środowiskach, ponieważ pozwala zmienić nieszkodliwe szablony **v1**, takie jak **WebServer**, w certyfikaty zdolne do uwierzytelniania lub działania jako agent rejestracji przez wstrzyknięcie **Application Policies**. Kerberos PKINIT nadal sprawdza EKU, ale **LDAP Schannel** uwzględnia również Application Policies, co sprawia, że nadużycia oparte na LDAP pozostają istotne.<sup>[[1]](#references)</sup>
-- **ESC16** to ustawienie obejmujące całą CA: jeśli CA globalnie wyłączy rozszerzenie zabezpieczeń SID, każdy wystawiony certyfikat będzie podlegał słabszemu mapowaniu, chyba że łańcuch ataku wstrzyknie SID w innym obsługiwanym formacie.
-- **Uprawnienia ESC7 są odrębne:** uprawnienie CA `ManageCA` może umożliwiać zmianę ustawień, takich jak `EDITF_ATTRIBUTESUBJECTALTNAME2` (ESC6), natomiast `ManageCertificates` reguluje zatwierdzanie żądań. Jawna odmowa uprawnień menedżera certyfikatów może zablokować tę ścieżkę zatwierdzania, nawet jeśli przyznano również uprawnienie Allow; przed łączeniem ustawień i szablonów sprawdź efektywną listę ACL CA. Zobacz [ocenę listy ACL CA firmy Microsoft](https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-edit-vulnerable-ca-setting).
+- **W środowiskach z 2025 r. i nowszych ESC1/ESC6 to już nie cała historia** . Jeśli występujesz o certyfikat dla innego podmiotu, zwykle potrzebujesz również artefaktu silnego mapowania, takiego jak rozszerzenie SID lub jawne mapowanie.
+- **ESC15 (EKUwu)** ma największą wartość głównie w niezałatanych środowiskach, ponieważ pozwala przekształcić nieszkodliwe szablony **v1** , takie jak **WebServer** , w certyfikaty umożliwiające uwierzytelnianie lub działanie jako agent rejestracji przez wstrzyknięcie **zasad aplikacji**. Kerberos PKINIT nadal ocenia EKU, ale **LDAP Schannel** uwzględnia również zasady aplikacji, przez co nadużycia oparte na LDAP pozostają istotne.<sup>[[1]](#references)</sup>
+- **ESC16** to ustawienie obejmujące cały urząd certyfikacji: jeśli urząd certyfikacji globalnie wyłączy rozszerzenie zabezpieczeń SID, każdy wystawiony certyfikat będzie podlegał słabszemu mapowaniu, chyba że łańcuch ataku wstrzyknie SID w innym obsługiwanym formacie.
+- **Uprawnienia ESC7 są odrębne:** nadanie uprawnienia `ManageCA` może umożliwić zmianę ustawień, takich jak `EDITF_ATTRIBUTESUBJECTALTNAME2` (ESC6), natomiast `ManageCertificates` dotyczy zatwierdzania żądań. Jawne odmówienie uprawnień do zarządzania certyfikatami może zablokować tę ścieżkę zatwierdzania, nawet jeśli przyznano również uprawnienie Allow; przed łączeniem ustawień i szablonów należy ocenić efektywną listę ACL urzędu certyfikacji. Zobacz [ocenę listy ACL urzędu certyfikacji firmy Microsoft](https://learn.microsoft.com/en-us/defender-for-identity/security-assessment-edit-vulnerable-ca-setting).
 
 ---
 
-## Ulepszenia wykrywania i wzmacniania zabezpieczeń
+## <span class="translation-source-anchor" id="detection--hardening-enhancements"></span>Udoskonalenia wykrywania i wzmacniania zabezpieczeń
 
-* **Czujnik AD CS w Defender for Identity (2023–2024)** pokazuje teraz oceny stanu zabezpieczeń dla ESC1–ESC8/ESC11 i generuje alerty w czasie rzeczywistym, takie jak *„Wystawienie certyfikatu kontrolera domeny dla podmiotu, który nie jest kontrolerem domeny”* (ESC8) oraz *„Zapobieganie rejestracji certyfikatów z dowolnymi Application Policies”* (ESC15). Aby skorzystać z tych mechanizmów wykrywania, wdroż czujniki na wszystkich serwerach AD CS.<sup>[[3]](#references)</sup>
-* Wyłącz lub ściśle ogranicz opcję **„Supply in the request”** we wszystkich szablonach; zamiast niej stosuj jawnie zdefiniowane wartości SAN/EKU.
-* Usuń **Any Purpose** lub **No EKU** z szablonów, chyba że są absolutnie niezbędne (ogranicza to ryzyko scenariuszy ESC2).
-* Wymagaj **zatwierdzenia przez menedżera** lub używaj dedykowanych przepływów pracy Enrollment Agent dla wrażliwych szablonów (np. WebServer / CodeSigning).
-* Ogranicz dostęp do web enrollment (`certsrv`) oraz punktów końcowych CES/NDES do zaufanych sieci lub zabezpiecz je uwierzytelnianiem za pomocą certyfikatu klienta.
-* Wymuś szyfrowanie rejestracji RPC (`certutil -setreg CA\InterfaceFlags +IF_ENFORCEENCRYPTICERTREQUEST`), aby ograniczyć ESC11 (przekaźnik RPC). Ta flaga jest **domyślnie włączona**, ale często wyłącza się ją dla starszych klientów, co ponownie otwiera ryzyko przekaźnika.
-* Zabezpiecz **punkty końcowe rejestracji oparte na IIS** (CES/Certsrv): tam, gdzie to możliwe, wyłącz NTLM lub wymagaj HTTPS + Extended Protection, aby blokować przekaźniki ESC8.
+* **Czujnik AD CS usługi Defender for Identity (2023–2024)** udostępnia teraz oceny stanu zabezpieczeń dla ESC1–ESC8/ESC11 i generuje alerty w czasie rzeczywistym, takie jak *„Wystawienie certyfikatu kontrolera domeny dla podmiotu innego niż kontroler domeny”* (ESC8) oraz *„Zapobiegaj rejestrowaniu certyfikatów z dowolnymi zasadami aplikacji”* (ESC15). Aby korzystać z tych funkcji wykrywania, należy wdrożyć czujniki na wszystkich serwerach AD CS.<sup>[[3]](#references)</sup>
+* Wyłącz opcję **„Podaj w żądaniu”** we wszystkich szablonach lub ściśle ogranicz jej użycie; preferuj jawnie określone wartości SAN/EKU.
+* Usuń z szablonów **Dowolny cel** lub **Brak EKU** , chyba że są bezwzględnie wymagane (ogranicza scenariusze ESC2).
+* W przypadku wrażliwych szablonów (np. WebServer / CodeSigning) wymagaj **zatwierdzenia przez kierownika** lub stosuj dedykowane procesy agenta rejestracji.
+* Ogranicz rejestrację przez sieć Web (`certsrv`) oraz punkty końcowe CES/NDES do zaufanych sieci lub zabezpiecz je uwierzytelnianiem za pomocą certyfikatu klienta.
+* Wymuś szyfrowanie rejestracji RPC (`certutil -setreg CA\InterfaceFlags +IF_ENFORCEENCRYPTICERTREQUEST`) w celu ograniczenia ryzyka ESC11 (przekaźnik RPC). Ta flaga jest **domyślnie włączona**, ale często wyłącza się ją na potrzeby starszych klientów, co ponownie otwiera drogę do ataków przekaźnikowych.
+* Zabezpiecz **punkty końcowe rejestracji oparte na IIS** (CES/Certsrv): wyłącz NTLM, jeśli to możliwe, lub wymagaj HTTPS + Extended Protection, aby blokować ataki przekaźnikowe ESC8.
 
-Oceń ESC11 na hoście z uruchomioną CA, który może być serwerem członkowskim domeny, a nie kontrolerem domeny. Odczytaj `InterfaceFlags` aktywnej CA w `HKLM\SYSTEM\CurrentControlSet\Services\CertSvc\Configuration`; nieczytelna lub brakująca wartość oznacza wynik nieznany, a nie dowód na wyłączenie szyfrowania RPC. Brak ustawionego bitu `IF_ENFORCEENCRYPTICERTREQUEST` wskazuje na potencjalny problem konfiguracyjny, który nadal wymaga dostępnego punktu końcowego rejestracji RPC, poświadczeń, których użycie można wymusić, oraz użytecznego szablonu certyfikatu. W przypadku ESC8 samo wyzwanie HTTP NTLM nie wystarczy: potwierdź, że dostępny jest działający punkt końcowy rejestracji.
+Oceń ESC11 na hoście z urzędem certyfikacji (CA), który może być serwerem członkowskim domeny, a nie kontrolerem domeny. Odczytaj `InterfaceFlags` aktywnego urzędu CA w kluczu `HKLM\SYSTEM\CurrentControlSet\Services\CertSvc\Configuration`; nieczytelna lub brakująca wartość oznacza nieznany wynik, a nie dowód na to, że szyfrowanie RPC jest wyłączone. Nieustawiony bit `IF_ENFORCEENCRYPTICERTREQUEST` wskazuje na konfigurację wymagającą dalszej weryfikacji: potrzebny jest osiągalny punkt końcowy rejestracji RPC, możliwe do wymuszenia poświadczenia oraz użyteczny szablon certyfikatu. W przypadku ESC8 samo wyzwanie NTLM przez HTTP nie wystarczy: potwierdź, że istnieje działający punkt końcowy rejestracji.
 
 ---
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
-- [1] [EKUwu: Nie tylko kolejny przypadek AD CS ESC](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc)
-- [2] [KB5014754: Zmiany w uwierzytelnianiu opartym na certyfikatach na kontrolerach domeny Windows](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
+- [1] [EKUwu: nie kolejny przypadek ESC w AD CS](https://trustedsec.com/blog/ekuwu-not-just-another-ad-cs-esc)
+- [2] [KB5014754: Zmiany uwierzytelniania opartego na certyfikatach na kontrolerach domeny Windows](https://support.microsoft.com/en-us/topic/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers-ad2c23b0-15d8-4340-a468-4d4f3b188f16)
 - [3] [Oceny stanu zabezpieczeń certyfikatów — Microsoft Defender for Identity](https://learn.microsoft.com/en-us/defender-for-identity/security-posture-assessments/certificates)
-- [4] [Certified Pre-Owned: nadużywanie Active Directory Certificate Services](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf)
-- [5] [Czym jest uwierzytelnianie klienta SSL/TLS i jak działa?](https://comodosslstore.com/blog/what-is-ssl-tls-client-authentication-how-does-it-work.html)
+- [4] [Certified Pre-Owned: nadużywanie usług certyfikatów Active Directory](https://www.specterops.io/assets/resources/Certified_Pre-Owned.pdf)
+- [5] [Uwierzytelnianie klientów SSL/TLS — czym jest i jak działa?](https://comodosslstore.com/blog/what-is-ssl-tls-client-authentication-how-does-it-work.html)
 - [6] [GhostPack/Certify](https://github.com/GhostPack/Certify)
 - [7] [GhostPack/Rubeus](https://github.com/GhostPack/Rubeus)
 

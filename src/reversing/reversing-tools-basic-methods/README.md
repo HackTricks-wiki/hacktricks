@@ -1,87 +1,87 @@
-# Narzędzia do reverse engineeringu i podstawowe metody
+# <span class="translation-source-anchor" id="reversing-tools--basic-methods"></span>Narzędzia i podstawowe metody inżynierii wstecznej
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Narzędzia do reverse engineeringu oparte na ImGui
+## <span class="translation-source-anchor" id="imgui-based-reversing-tools"></span>Narzędzia do inżynierii wstecznej oparte na ImGui
 
-Oprogramowanie:
+Software:
 
 - ReverseKit: [https://github.com/zer0condition/ReverseKit](https://github.com/zer0condition/ReverseKit)
 
-## Automatyzacja WinDbg w trybie użytkownika
+## <span class="translation-source-anchor" id="windbg-user-mode-automation"></span>Automatyzacja WinDbg w trybie użytkownika
 
 {{#ref}}
 windbg-automation.md
 {{#endref}}
 
-## Analiza makr w dokumentach Office
+## <span class="translation-source-anchor" id="office-document-macro-analysis"></span>Analiza makr w dokumentach Office
 
-W przypadku podejrzanych dokumentów Office sprawdź [zbędny kod makr VBA i ukryte kontrolki UserForm](../../generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/office-file-analysis.md#vba-macro-analysis-junk-code-and-userforms).
+W przypadku podejrzanych dokumentów Office sprawdź [śmieciowy kod makr VBA i ukryte kontrolki UserForm](../../generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/office-file-analysis.md#vba-macro-analysis-junk-code-and-userforms).
 
-## Przepływ sterowania oparty na wyjątkach w Windows
+## <span class="translation-source-anchor" id="windows-exception-driven-control-flow"></span>Sterowanie przepływem programu w systemie Windows z wykorzystaniem wyjątków
 
 {{#ref}}
 ../windows-exception-driven-control-flow.md
 {{#endref}}
 
-## Debugowanie jądra Windows
+## <span class="translation-source-anchor" id="windows-kernel-debugging"></span>Debugowanie jądra systemu Windows
 
 {{#ref}}
 windows-kernel-debugging-kernelflirt.md
 {{#endref}}
 
-## Dekompilator Wasm / kompilator Wat
+## <span class="translation-source-anchor" id="wasm-decompiler--wat-compiler"></span>Dekompilator Wasm / kompilator Wat
 
 Online:
 
-- Użyj [https://webassembly.github.io/wabt/demo/wasm2wat/index.html](https://webassembly.github.io/wabt/demo/wasm2wat/index.html), aby **dekompilować** z wasm (pliku binarnego) do wat (czytelnego tekstu)
-- Użyj [https://webassembly.github.io/wabt/demo/wat2wasm/](https://webassembly.github.io/wabt/demo/wat2wasm/), aby **kompilować** z wat do wasm
-- Możesz też wypróbować [web-wasmdec](https://wwwg.github.io/web-wasmdec/) do dekompilacji.
+- Użyj [https://webassembly.github.io/wabt/demo/wasm2wat/index.html](https://webassembly.github.io/wabt/demo/wasm2wat/index.html), aby **dekompilować** kod z wasm (binarny) do wat (czytelny tekst)
+- Użyj [https://webassembly.github.io/wabt/demo/wat2wasm/](https://webassembly.github.io/wabt/demo/wat2wasm/), aby **kompilować** kod z wat do wasm
+- Do dekompilacji możesz też wypróbować [web-wasmdec](https://wwwg.github.io/web-wasmdec/).
 
-Oprogramowanie:
+Software:
 
 - [https://www.pnfsoftware.com/jeb/demo](https://www.pnfsoftware.com/jeb/demo)
 - [https://github.com/wwwg/wasmdec](https://github.com/wwwg/wasmdec)
 
-## Buforowany bytecode Node.js / V8
+## <span class="translation-source-anchor" id="nodejs--v8-cached-bytecode"></span>Buforowany kod bajtowy Node.js / V8
 
 {{#ref}}
 nodejs-v8-cached-bytecode.md
 {{#endref}}
 
-## Zwirtualizowane payloady i niestandardowe maszyny wirtualne
+## <span class="translation-source-anchor" id="virtualized-payloads-and-custom-vms"></span>Zwirtualizowane ładunki i niestandardowe maszyny wirtualne
 
 {{#ref}}
 ../../windows-hardening/virtualized-payload-execution.md
 {{#endref}}
 
-## Dekompilator .NET
+## <span class="translation-source-anchor" id="net-decompiler"></span>Dekompilator .NET
 
 ### [dotPeek](https://www.jetbrains.com/decompiler/)
 
-dotPeek to dekompilator, który **dekompiluje i analizuje wiele formatów**, w tym **biblioteki** (.dll), **pliki metadanych Windows** (.winmd) i **pliki wykonywalne** (.exe). Po dekompilacji zestaw można zapisać jako projekt Visual Studio (.csproj).
+dotPeek to dekompilator, który **dekompiluje i analizuje różne formaty**, w tym **biblioteki** (.dll), **pliki metadanych systemu Windows** (.winmd) oraz **pliki wykonywalne** (.exe). Po dekompilacji zestaw można zapisać jako projekt programu Visual Studio (.csproj).
 
-Zaletą tego narzędzia jest to, że może zaoszczędzić czas, gdy trzeba odtworzyć utracony kod źródłowy na podstawie starszego zestawu. Ponadto dotPeek ułatwia nawigację po zdekompilowanym kodzie, dzięki czemu jest jednym z idealnych narzędzi do **analizy algorytmów Xamarin.**
+Zaletą tego rozwiązania jest oszczędność czasu, gdy trzeba odtworzyć utracony kod źródłowy na podstawie starszego zestawu. Ponadto dotPeek zapewnia wygodne poruszanie się po zdekompilowanym kodzie, dzięki czemu jest jednym z idealnych narzędzi do **analizy algorytmów Xamarin.**
 
 ### [.NET Reflector](https://www.red-gate.com/products/reflector/)
 
-Dzięki rozbudowanemu modelowi dodatków i API, które pozwala dostosować narzędzie do konkretnych potrzeb, .NET Reflector oszczędza czas i upraszcza programowanie. Przyjrzyjmy się szerokiej gamie usług reverse engineeringu oferowanych przez to narzędzie:
+Dzięki rozbudowanemu modelowi dodatków i interfejsowi API, który pozwala dostosować narzędzie do dokładnie Twoich potrzeb, .NET Reflector oszczędza czas i upraszcza tworzenie oprogramowania. Przyjrzyjmy się szerokiej gamie usług z zakresu inżynierii wstecznej oferowanych przez to narzędzie:
 
 - Pozwala sprawdzić, jak dane przepływają przez bibliotekę lub komponent
-- Pozwala poznać implementację i sposób użycia języków oraz frameworków .NET
-- Wykrywa nieudokumentowane i nieujawnione funkcje, aby lepiej wykorzystać używane API i technologie.
+- Pozwala poznać implementację i sposób użycia języków oraz platform .NET
+- Wykrywa nieudokumentowane i nieujawnione funkcje, aby umożliwić pełniejsze wykorzystanie używanych interfejsów API i technologii.
 - Wykrywa zależności i różne zestawy
-- Pozwala dokładnie zlokalizować błędy w kodzie, komponentach innych firm i bibliotekach.
+- Śledzi dokładne położenie błędów w kodzie, komponentach innych firm i bibliotekach.
 - Umożliwia debugowanie kodu źródłowego całego używanego kodu .NET.
 
-### [ILSpy](https://github.com/icsharpcode/ILSpy) i [dnSpy](https://github.com/dnSpy/dnSpy/releases)
+### <span class="translation-source-anchor" id="ilspy--dnspy"></span>[ILSpy](https://github.com/icsharpcode/ILSpy) i [dnSpy](https://github.com/dnSpy/dnSpy/releases)
 
-[Wtyczka ILSpy dla Visual Studio Code](https://github.com/icsharpcode/ilspy-vscode): można jej używać w dowolnym systemie operacyjnym (można ją zainstalować bezpośrednio z VSCode, bez pobierania repozytorium git. Kliknij **Extensions** i **wyszukaj ILSpy**).\
-Jeśli chcesz **dekompilować**, **modyfikować** i ponownie **kompilować**, możesz użyć [**dnSpy**](https://github.com/dnSpy/dnSpy/releases) lub jego aktywnie rozwijanego forka, [**dnSpyEx**](https://github.com/dnSpyEx/dnSpy/releases). (**Kliknij prawym przyciskiem myszy -> Modify Method**, aby zmienić coś wewnątrz funkcji).
+[Wtyczka ILSpy do Visual Studio Code](https://github.com/icsharpcode/ilspy-vscode): możesz z niej korzystać w dowolnym systemie operacyjnym (możesz zainstalować ją bezpośrednio z VSCode, nie trzeba pobierać repozytorium Git. Kliknij **Rozszerzenia** i **wyszukaj ILSpy**).\
+Jeśli chcesz ponownie **zdekompilować**, **zmodyfikować** i **skompilować** kod, możesz użyć [**dnSpy**](https://github.com/dnSpy/dnSpy/releases) lub aktywnie rozwijanego forka, [**dnSpyEx**](https://github.com/dnSpyEx/dnSpy/releases). (**Kliknij prawym przyciskiem myszy -> Modify Method** , aby zmienić coś wewnątrz funkcji).
 
-### Inspekcja kodu zarządzanego bez jego wykonywania za pomocą REA
+### <span class="translation-source-anchor" id="execution-free-managed-inspection-with-rea"></span>Inspekcja kodu zarządzanego bez jego wykonywania za pomocą REA
 
-**REA** umożliwia inspekcję metadanych PE/CLI i CIL bez ładowania zestawu. Zacznij od ustalenia tożsamości artefaktu, a następnie sprawdź składowe i zadeklarowane granice kodu natywnego; jest to przydatne podczas analizy podejrzanych wywołań, zanim użyjesz dekompilatora lub uruchomisz program.<sup>[[16]](#references)[[17]](#references)</sup>
+**REA** może analizować metadane PE/CLI i CIL bez ładowania zestawu. Zacznij od ustalenia tożsamości artefaktu, a następnie przeanalizuj składowe i zadeklarowane granice kodu natywnego; przydaje się to podczas sprawdzania podejrzanych wywołań, zanim użyjesz dekompilatora lub uruchomisz program.<sup>[[16]](#references)[[17]](#references)</sup>
 
 ```bash
 rea inspect-managed-artifact /absolute/path/Assembly.dll --json
@@ -89,11 +89,11 @@ rea inspect-managed-members /absolute/path/Assembly.dll --json
 rea inspect-managed-native-boundaries /absolute/path/Assembly.dll --json
 ```
 
-Na potrzeby porównywania różnic między wersjami funkcja `compare_managed_members` używa surowej tożsamości CIL/podpisu i fingerprintów zdekodowanych instrukcji, zamiast traktować tokeny metadanych jako stabilne między kompilacjami. Deklaracja P/Invoke nie dowodzi, że wykonano kod natywny; funkcja `verify_managed_native_boundaries` wymaga zgodnego eksportu natywnego lub dowodu w postaci funkcji, aby zweryfikować tę granicę. Zachowaj skrót artefaktu, MVID i nierozwiązane mapowania wraz z wynikiem.<sup>[[17]](#references)</sup>
+Do porównywania wersji funkcja `compare_managed_members` wykorzystuje surową tożsamość CIL/podpisów i odciski palców zdekodowanych instrukcji, zamiast traktować tokeny metadanych jako stałe między kompilacjami. Deklaracja P/Invoke nie dowodzi, że wykonano kod natywny; funkcja `verify_managed_native_boundaries` wymaga pasującego eksportu natywnego lub dowodu funkcji, aby zweryfikować tę granicę. Zachowaj skrót artefaktu, MVID i nierozwiązane mapowania wraz z wynikiem.<sup>[[17]](#references)</sup>
 
-### Logowanie w DNSpy
+### <span class="translation-source-anchor" id="dnspy-logging"></span>Rejestrowanie logów w DNSpy
 
-Aby **DNSpy zapisywał pewne informacje do pliku**, możesz użyć tego fragmentu:
+Aby **DNSpy zapisywał niektóre informacje w pliku**, możesz użyć tego fragmentu kodu:
 
 ```cs
 using System.IO;
@@ -101,21 +101,21 @@ path = "C:\\inetpub\\temp\\MyTest2.txt";
 File.AppendAllText(path, "Password: " + password + "\n");
 ```
 
-### Debugowanie w DNSpy
+### <span class="translation-source-anchor" id="dnspy-debugging"></span>Debugowanie w DNSpy
 
 Aby debugować kod za pomocą DNSpy, musisz:
 
-Najpierw zmienić **atrybuty zestawu** związane z **debugowaniem**:
+Najpierw zmień **atrybuty zestawu** związane z **debugowaniem**:
 
-![DNSpy Logging - Debugowanie w DNSpy: Najpierw zmień atrybuty zestawu związane z debugowaniem](<../../images/image (973).png>)
+![Rejestrowanie logów w DNSpy – debugowanie w DNSpy: Najpierw zmień atrybuty zestawu związane z debugowaniem](<../../images/image (973).png>)
 
-Z:
+From:
 
 ```aspnet
 [assembly: Debuggable(DebuggableAttribute.DebuggingModes.IgnoreSymbolStoreSequencePoints)]
 ```
 
-Do:
+To:
 
 ```
 [assembly: Debuggable(DebuggableAttribute.DebuggingModes.Default |
@@ -124,104 +124,104 @@ DebuggableAttribute.DebuggingModes.IgnoreSymbolStoreSequencePoints |
 DebuggableAttribute.DebuggingModes.EnableEditAndContinue)]
 ```
 
-Następnie kliknij **compile**:
+Następnie kliknij **Compile**:
 
-![DNSpy Logging - DNSpy Debugging: Następnie kliknij compile](<../../images/image (314) (1).png>)
+![Rejestrowanie logów w DNSpy – debugowanie w DNSpy: Następnie kliknij Compile](<../../images/image (314) (1).png>)
 
-Następnie zapisz nowy plik, wybierając _**Plik >> Zapisz moduł...**_:
+Następnie zapisz nowy plik, wybierając _**File >> Save module...**_:
 
-![DNSpy Logging - DNSpy Debugging: Następnie zapisz nowy plik, wybierając Plik Zapisz moduł](<../../images/image (602).png>)
+![Rejestrowanie logów w DNSpy – debugowanie w DNSpy: Następnie zapisz nowy plik, wybierając File Save module](<../../images/image (602).png>)
 
-Jest to konieczne, ponieważ w przeciwnym razie podczas **uruchamiania** kod zostanie poddany kilku **optymalizacjom** i może się zdarzyć, że podczas debugowania **punkt przerwania nigdy nie zostanie osiągnięty** lub niektóre **zmienne nie będą istnieć**.
+Jest to konieczne, ponieważ jeśli tego nie zrobisz, podczas **działania programu** zostanie zastosowanych kilka **optymalizacji** kodu i może się zdarzyć, że podczas debugowania **punkt przerwania nigdy nie zostanie osiągnięty** albo niektóre **zmienne nie będą istnieć**.
 
-Następnie, jeśli aplikacja .NET jest **uruchamiana** przez **IIS**, możesz ją **zrestartować** za pomocą:
+Następnie, jeśli aplikacja .NET jest **uruchamiana** przez **IIS** , możesz ją **zrestartować** poleceniem:
 
 ```
 iisreset /noforce
 ```
 
-Następnie, aby rozpocząć debugowanie, zamknij wszystkie otwarte pliki, a w **Debug Tab** wybierz **Attach to Process...**:
+Następnie, aby rozpocząć debugowanie, zamknij wszystkie otwarte pliki i na karcie **Debug** wybierz **Attach to Process...**:
 
-![DNSpy Logging - DNSpy Debugging: Następnie, aby rozpocząć debugowanie, zamknij wszystkie otwarte pliki, a w Debug Tab wybierz Attach to Process](<../../images/image (318).png>)
+![Rejestrowanie w DNSpy — debugowanie w DNSpy: Następnie, aby rozpocząć debugowanie, zamknij wszystkie otwarte pliki, a na karcie Debug wybierz opcję Attach to Process](<../../images/image (318).png>)
 
-Następnie wybierz **w3wp.exe**, aby dołączyć do **IIS server**, i kliknij **attach**:
+Następnie wybierz **w3wp.exe** , aby dołączyć do **serwera IIS** , i kliknij **Attach**:
 
-![DNSpy Logging - DNSpy Debugging: Następnie wybierz w3wp.exe, aby dołączyć do IIS server, i kliknij attach](<../../images/image (113).png>)
+![Rejestrowanie w DNSpy — debugowanie w DNSpy: Następnie wybierz w3wp.exe, aby dołączyć do serwera IIS, i kliknij Attach](<../../images/image (113).png>)
 
-Skoro debugujemy już proces, zatrzymaj go i załaduj wszystkie moduły. Najpierw kliknij _Debug >> Break All_, a następnie _**Debug >> Windows >> Modules**_:
+Teraz, gdy debugujemy proces, pora go zatrzymać i załadować wszystkie moduły. Najpierw kliknij _Debug >> Break All_ , a następnie kliknij _**Debug >> Windows >> Modules**_:
 
-![DNSpy Logging - DNSpy Debugging: Skoro debugujemy już proces, zatrzymaj go i załaduj wszystkie moduły. Najpierw kliknij Debug Break All, a następnie Debug Windows Modules](<../../images/image (132).png>)
+![Rejestrowanie w DNSpy — debugowanie w DNSpy: Teraz, gdy debugujemy proces, pora go zatrzymać i załadować wszystkie moduły. Najpierw kliknij Debug Break All, a następnie kliknij Debug Windows Modules](<../../images/image (132).png>)
 
-![DNSpy Logging - DNSpy Debugging: Skoro debugujemy już proces, zatrzymaj go i załaduj wszystkie moduły. Najpierw kliknij Debug Break All, a następnie Debug Windows Modules](<../../images/image (834).png>)
+![Rejestrowanie w DNSpy — debugowanie w DNSpy: Teraz, gdy debugujemy proces, pora go zatrzymać i załadować wszystkie moduły. Najpierw kliknij Debug Break All, a następnie kliknij Debug Windows Modules](<../../images/image (834).png>)
 
-Kliknij dowolny moduł w **Modules** i wybierz **Open All Modules**:
+Kliknij dowolny moduł w sekcji **Modules** i wybierz **Open All Modules**:
 
-![DNSpy Logging - DNSpy Debugging: Kliknij dowolny moduł w Modules i wybierz Open All Modules](<../../images/image (922).png>)
+![Rejestrowanie w DNSpy — debugowanie w DNSpy: Kliknij dowolny moduł w sekcji Modules i wybierz Open All Modules](<../../images/image (922).png>)
 
-Kliknij prawym przyciskiem myszy dowolny moduł w **Assembly Explorer** i wybierz **Sort Assemblies**:
+Kliknij prawym przyciskiem myszy dowolny moduł w **Assembly Explorer** i kliknij **Sort Assemblies**:
 
-![DNSpy Logging - DNSpy Debugging: Kliknij prawym przyciskiem myszy dowolny moduł w Assembly Explorer i wybierz Sort Assemblies](<../../images/image (339).png>)
+![Rejestrowanie w DNSpy — debugowanie w DNSpy: Kliknij prawym przyciskiem myszy dowolny moduł w Assembly Explorer i kliknij Sort Assemblies](<../../images/image (339).png>)
 
-## Dekompilator Java
+## <span class="translation-source-anchor" id="java-decompiler"></span>Dekompilator Javy
 
 [https://github.com/skylot/jadx](https://github.com/skylot/jadx)\
 [https://github.com/java-decompiler/jd-gui/releases](https://github.com/java-decompiler/jd-gui/releases)
 
-## Debugowanie DLL
+## <span class="translation-source-anchor" id="debugging-dlls"></span>Debugowanie bibliotek DLL
 
-### Używanie IDA
+### <span class="translation-source-anchor" id="using-ida"></span>Korzystanie z IDA
 
 - **Załaduj rundll32** (64-bitowy w C:\Windows\System32\rundll32.exe i 32-bitowy w C:\Windows\SysWOW64\rundll32.exe)
 - Wybierz debugger **Windbg**
-- Wybierz "**Suspend on library load/unload**"
+- Wybierz „**Suspend on library load/unload**”
 
-![Debugging DLLs - Using IDA: Wybierz " Suspend on library load/unload "](<../../images/image (868).png>)
+![Debugowanie bibliotek DLL — korzystanie z IDA: Wybierz „Suspend on library load/unload”](<../../images/image (868).png>)
 
-- Skonfiguruj **parametry** uruchomienia, podając **ścieżkę do DLL** i funkcję, którą chcesz wywołać:
+- Skonfiguruj **parametry** uruchomienia, podając **ścieżkę do biblioteki DLL** i funkcję, którą chcesz wywołać:
 
-![Debugging DLLs - Using IDA: Skonfiguruj parametry uruchomienia, podając ścieżkę do DLL i funkcję, którą chcesz wywołać](<../../images/image (704).png>)
+![Debugowanie bibliotek DLL — korzystanie z IDA: Skonfiguruj parametry uruchomienia, podając ścieżkę do biblioteki DLL i funkcję, którą chcesz wywołać](<../../images/image (704).png>)
 
-Po rozpoczęciu debugowania **wykonywanie zostanie wstrzymane przy ładowaniu każdej DLL**. Gdy rundll32 załaduje Twoją DLL, wykonywanie również zostanie wstrzymane.
+Następnie po rozpoczęciu debugowania **wykonywanie zostanie zatrzymane przy ładowaniu każdej biblioteki DLL**; gdy rundll32 załaduje Twoją bibliotekę DLL, wykonywanie zostanie zatrzymane.
 
-Ta metoda zatrzymuje wykonywanie przy zdarzeniach ładowania modułów, ale dotarcie do punktu wejścia załadowanej DLL jest mniej bezpośrednie niż w opisanym poniżej workflow x64dbg.
+Ta metoda zatrzymuje wykonywanie przy zdarzeniach ładowania modułu, ale dotarcie do punktu wejścia załadowanej biblioteki DLL jest mniej bezpośrednie niż w opisanym poniżej sposobie z użyciem x64dbg.
 
-### Używanie x64dbg/x32dbg
+### <span class="translation-source-anchor" id="using-x64dbgx32dbg"></span>Korzystanie z x64dbg/x32dbg
 
 - **Załaduj rundll32** (64-bitowy w C:\Windows\System32\rundll32.exe i 32-bitowy w C:\Windows\SysWOW64\rundll32.exe)
-- **Zmień Command Line** ( _File --> Change Command Line_ ) i ustaw ścieżkę do dll oraz funkcję, którą chcesz wywołać, na przykład: "C:\Windows\SysWOW64\rundll32.exe" "Z:\shared\Cybercamp\rev2\\\14.ridii_2.dll",DLLMain
-- Zmień _Options --> Settings_ i wybierz "**DLL Entry**".
-- Następnie **uruchom wykonywanie**. Debugger zatrzyma się przy każdym dll main; w pewnym momencie **zatrzymasz się w punkcie Entry swojej dll**. Stamtąd znajdź miejsca, w których chcesz ustawić breakpoint.
+- **Zmień wiersz poleceń** ( _File --> Change Command Line_ ) i ustaw ścieżkę do biblioteki DLL oraz funkcję, którą chcesz wywołać, na przykład: „C:\Windows\SysWOW64\rundll32.exe” „Z:\shared\Cybercamp\rev2\\\14.ridii_2.dll”,DLLMain
+- Zmień _Options --> Settings_ i wybierz „**DLL Entry**”.
+- Następnie **rozpocznij wykonywanie**; debugger zatrzyma się przy każdym dll main, a w pewnym momencie **zatrzymasz się w punkcie wejścia DLL swojej biblioteki**. Stamtąd po prostu wyszukaj miejsca, w których chcesz ustawić punkt przerwania.
 
-Zauważ, że gdy wykonywanie zostanie z jakiegoś powodu zatrzymane w win64dbg, możesz sprawdzić **na jakim kodzie się zatrzymało**, patrząc na **górną część okna win64dbg**:
+Zauważ, że gdy wykonywanie zostanie z dowolnego powodu zatrzymane w win64dbg, możesz sprawdzić, **w jakim kodzie się znajdujesz** , patrząc na **górną część okna win64dbg**:
 
-![Using IDA - Using x64dbg/x32dbg: Zauważ, że gdy wykonywanie zostanie z jakiegoś powodu zatrzymane w win64dbg, możesz sprawdzić, na jakim kodzie się zatrzymało, patrząc na górną część okna win64dbg](<../../images/image (842).png>)
+![Korzystanie z IDA - Korzystanie z x64dbg/x32dbg: Zauważ, że gdy wykonywanie zostanie z dowolnego powodu zatrzymane w win64dbg, możesz sprawdzić, w jakim kodzie się znajdujesz, patrząc na górną część okna win64dbg](<../../images/image (842).png>)
 
-Ten wskaźnik potwierdza, że wykonywanie zostało zatrzymane wewnątrz DLL, którą chcesz debugować.
+Ten wskaźnik potwierdza, że wykonywanie zostało zatrzymane wewnątrz biblioteki DLL, którą chcesz debugować.
 
-## Aplikacje GUI / gry wideo
+## <span class="translation-source-anchor" id="gui-apps--videogames"></span>Aplikacje GUI / gry wideo
 
-[**Cheat Engine**](https://www.cheatengine.org/downloads.php) to przydatny program do wyszukiwania ważnych wartości zapisanych w pamięci uruchomionej gry i ich zmieniania. Więcej informacji:
+[**Cheat Engine**](https://www.cheatengine.org/downloads.php) to przydatny program do wyszukiwania miejsc, w których ważne wartości są zapisywane w pamięci uruchomionej gry, i zmieniania ich. Więcej informacji:
 
 
 {{#ref}}
 cheat-engine.md
 {{#endref}}
 
-[**PiNCE**](https://github.com/korcankaraokcu/PINCE) to narzędzie typu front-end / reverse engineering dla GNU Project Debugger (GDB), skupione na grach. Można go jednak używać do dowolnych zadań związanych z reverse engineeringiem.
+[**PiNCE**](https://github.com/korcankaraokcu/PINCE) to narzędzie typu front-end do GNU Project Debugger (GDB) i inżynierii wstecznej, skoncentrowane na grach. Można go jednak używać do wszelkich zadań związanych z inżynierią wsteczną.
 
-[**Decompiler Explorer**](https://dogbolt.org/) to webowy front-end dla wielu dekompilatorów. Ta usługa internetowa pozwala porównywać wyniki różnych dekompilatorów dla niewielkich plików wykonywalnych.
+[**Decompiler Explorer**](https://dogbolt.org/) to internetowy interfejs do wielu dekompilatorów. Ta usługa internetowa umożliwia porównywanie wyników różnych dekompilatorów dla małych plików wykonywalnych.
 
-### Odszyfrowywanie Godot PCK i odzyskiwanie projektu
+### <span class="translation-source-anchor" id="godot-pck-decryption-and-project-recovery"></span>Odszyfrowywanie plików PCK Godota i odzyskiwanie projektów
 
-W przypadku dystrybuowanej gry Godot znajdź jej PCK w samodzielnym pliku `.pck`, dołączonym lub osadzonym pakiecie wykonywalnym albo w katalogu `assets` pliku APK. [gore](https://github.com/figurophobia/gore) może sprawdzić i wyodrębnić pakiet, natomiast pełne odtworzenie skryptów i zasobów wymaga GDRE Tools (`gore setup` je instaluje; można też użyć `--gdre`). W tym workflow narzędzie obsługuje formaty PCK v2–v4 w Godot 4.x; może wykrywać nagłówki v1, ale do ich obsługi wymaga podanego klucza.<sup>[[25]](#references)</sup>
+W przypadku dystrybuowanej gry Godot znajdź jej plik PCK jako samodzielny plik `.pck`, dołączony lub osadzony pakiet wykonywalny albo w katalogu `assets` pliku APK. Narzędzie [gore](https://github.com/figurophobia/gore) może sprawdzić i wyodrębnić pakiet, natomiast pełne odtworzenie skryptów i zasobów wymaga GDRE Tools (instaluje je `gore setup` albo można użyć `--gdre`). Narzędzie obsługuje w tym przepływie pracy formaty PCK Godot 4.x w wersjach v2–v4; rozpoznaje nagłówki v1, ale w przypadku v1 wymaga podania klucza.<sup>[[25]](#references)</sup>
 
-Automatyczne odzyskiwanie klucza wymaga zaszyfrowanej tablicy plików; jeśli zaszyfrowana jest tylko zawartość plików, podaj znany klucz. Nieudana próba odzyskania klucza nie oznacza, że pakiet jest niezaszyfrowany.<sup>[[28]](#references)</sup>
+Automatyczne odzyskiwanie klucza wymaga zaszyfrowanej tablicy plików; jeśli zaszyfrowana jest tylko zawartość plików, podaj znany klucz. Niepowodzenie odzyskiwania nie dowodzi, że pakiet nie jest zaszyfrowany.<sup>[[28]](#references)</sup>
 
-Wyszukiwanie klucza **nie jest atakiem na przestrzeń kluczy AES-256**. Zaszyfrowana tablica plików ujawnia MD5 tekstu jawnego, długość tekstu jawnego, IV oraz szyfrogram AES-256-CFB.<sup>[[27]](#references)</sup> `gore` sprawdza 32-bajtowe fragmenty pliku wykonywalnego gry lub sąsiednich plików jako potencjalne klucze. Odrzuca kandydatów na podstawie prawdopodobnej długości i prefiksu odszyfrowanej ścieżki, a następnie potwierdza trafienia z wyszukiwania binarnego, odszyfrowując całą tablicę i sprawdzając jej MD5.<sup>[[26]](#references)[[28]](#references)</sup> Najpierw przeszukuje zainicjalizowane sekcje danych PE/ELF, a następnie — w razie potrzeby — cały plik; `--scan` dodaje inne pliki jako źródła kandydatów.<sup>[[28]](#references)</sup>
+Wyszukiwanie klucza **nie** jest atakiem na przestrzeń kluczy AES-256. Zaszyfrowana tablica plików ujawnia skrót MD5 jej tekstu jawnego, długość tekstu jawnego, IV i szyfrogram AES-256-CFB.<sup>[[27]](#references)</sup> Narzędzie `gore` sprawdza 32-bajtowe fragmenty pliku wykonywalnego gry lub sąsiednich plików jako potencjalne klucze. Odrzuca klucze, które nie dają wiarygodnej długości i prefiksu odszyfrowanej ścieżki, a trafienia ze skanowania binarnego potwierdza przez odszyfrowanie całej tablicy i sprawdzenie jej skrótu MD5.<sup>[[26]](#references)[[28]](#references)</sup> Najpierw przeszukuje zainicjalizowane sekcje danych PE/ELF, a w razie potrzeby skanuje cały plik; `--scan` dodaje inne pliki jako kandydatów.<sup>[[28]](#references)</sup>
 
-Jeśli nie znaleziono osadzonego klucza, narzędzie sprawdza krótką wbudowaną listę haseł; `--wordlist` pozwala podać inne kandydaty. Każde hasło jest sprawdzane jako reprezentacja klucza pochodzącego z hasła używana przez silnik, dosłownie uzupełniona zerami lub jako klucz zapisany w postaci 64 znaków szesnastkowych. W przeciwieństwie do trafień z wyszukiwania binarnego, trafienia z wordlist w tej implementacji przechodzą jedynie filtr struktury ścieżek. Potwierdź je, otwierając pakiet i weryfikując wyodrębnione zasoby.<sup>[[26]](#references)[[28]](#references)</sup>
+Jeśli nie zostanie znaleziony osadzony klucz, narzędzie wypróbowuje krótką wbudowaną listę haseł; `--wordlist` pozwala podać inne kandydaty. Każde hasło jest sprawdzane jako reprezentacja klucza wyprowadzona z hasła przez silnik, literał dopełniony zerami lub klucz zapisany jako 64 znaki szesnastkowe. W przeciwieństwie do trafień ze skanowania binarnego, trafienia z listy haseł w tej implementacji przechodzą jedynie kontrolę struktury ścieżek. Potwierdź je, otwierając pakiet i sprawdzając wyodrębnione zasoby.<sup>[[26]](#references)[[28]](#references)</sup>
 
-Gdy artefakt gry jest dostępny lokalnie, wybierz etap potrzebny do analizy. `recover` uruchamia GDRE w celu odtworzenia projektu, który można otworzyć, natomiast `extract` jedynie rozpakowuje surowe pliki. `key` wyświetla potencjalny klucz, którego można użyć w innym narzędziu.<sup>[[25]](#references)[[28]](#references)</sup>
+Gdy plik gry jest dostępny lokalnie, wybierz etap potrzebny do analizy. `recover` uruchamia GDRE, aby odtworzyć projekt, który można otworzyć, natomiast `extract` jedynie rozpakowuje surowe pliki. `key` wyświetla potencjalny klucz do użycia w innym narzędziu.<sup>[[25]](#references)[[28]](#references)</sup>
 
 ```bash
 gore info game.exe
@@ -231,9 +231,9 @@ gore setup
 gore recover game.exe -o ./game_project
 ```
 
-## Analiza natywna oparta na dowodach z REA
+## <span class="translation-source-anchor" id="evidence-backed-native-investigation-with-rea"></span>Oparte na dowodach natywne badanie z REA
 
-**REA** udostępnia analizy Hopper, Ghidra i IDA przez CLI i MCP. Wymaga Node.js 22.x (co najmniej 22.19), 24.x (co najmniej 24.11) lub 26+, a także npm. Najpierw skonfiguruj istniejącego natywnego dostawcę; sprawdź `rea providers --json` i jawnie wybierz dostawcę, jeśli więcej niż jeden obsługuje cel. Zamiast `0x1000` poniżej użyj zaobserwowanej nazwy lub adresu funkcji z inwentarza.<sup>[[16]](#references)[[18]](#references)</sup>
+**REA** udostępnia analizę Hopper, Ghidra i IDA przez CLI i MCP. Wymaga Node.js 22.x (co najmniej 22.19), 24.x (co najmniej 24.11) lub 26+, a także npm. Najpierw skonfiguruj istniejącego natywnego dostawcę; sprawdź `rea providers --json` i jawnie wybierz dostawcę, jeśli więcej niż jeden obsługuje dany cel. Poniżej zamiast `0x1000` użyj zaobserwowanej nazwy funkcji lub adresu z wykazu.<sup>[[16]](#references)[[18]](#references)</sup>
 
 ```bash
 npm install --global rea-agents
@@ -245,15 +245,15 @@ rea xrefs /absolute/path/to/program 0x1000 --provider ghidra --json
 rea function /absolute/path/to/program 0x1000 --provider ghidra --json
 ```
 
-Zacznij od ciągu znaków funkcji lub symbolu, przejdź przez referencje i wywołujących, a następnie sprawdź dossier wybranej funkcji i pseudokod za pomocą `rea decompile`. REA wiąże sesję z wybranym providerem, zamiast po cichu zastępować go po błędzie. Aby powtarzać zapytania, `--snapshot PATH` ponownie wykorzystuje wyłącznie pasujące bajty artefaktów, provider, ustawienia, operację i parametry; snapshot to lokalna pamięć podręczna, a nie zapisana baza danych providera. Zachowaj zwrócone Evidence i jawnie wskazane niewiadome, zamiast traktować wywnioskowane ścieżki lub tekst dekompilatora jako oryginalny kod źródłowy.<sup>[[16]](#references)[[18]](#references)</sup>
+Zacznij od ciągu wskazującego funkcję lub symbolu, prześledź odwołania i funkcje wywołujące, a następnie sprawdź dossier wybranej funkcji i pseudokod za pomocą `rea decompile`. REA wiąże sesję z wybranym dostawcą, zamiast po cichu zastępować go po błędzie. W przypadku powtarzalnych zapytań `--snapshot PATH` ponownie wykorzystuje wyłącznie zgodne bajty artefaktu, dostawcę, ustawienia, operację i parametry; migawka to lokalna pamięć podręczna, a nie zapisana baza danych dostawcy. Zachowaj zwrócone dowody i jawnie wskazane niewiadome, zamiast traktować wywnioskowane ścieżki lub tekst dekompilatora jako oryginalny kod źródłowy.<sup>[[16]](#references)[[18]](#references)</sup>
 
-W przypadku punktów wejścia JavaScript/Electron prowadzących do natywnych dodatków zobacz [Electron Desktop Apps](../../desktop-application-security/electron-desktop-apps/#static-asar-to-native-boundary-tracing-with-rea).
+Informacje o punktach wejścia JavaScript/Electron prowadzących do natywnych dodatków znajdziesz w sekcji [Aplikacje desktopowe Electron](../../desktop-application-security/electron-desktop-apps/#static-asar-to-native-boundary-tracing-with-rea).
 
-## Analiza skryptowa w IDA i Ghidra za pomocą lokalnego mostu TCP
+## <span class="translation-source-anchor" id="scripted-ida-and-ghidra-analysis-with-a-local-tcp-bridge"></span>Skryptowa analiza w IDA i Ghidra z lokalnym mostem TCP
 
-[IDA-Ghidra-bridge](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge) działa wewnątrz **już otwartej** bazy danych IDA lub programu Ghidra CodeBrowser i pozwala osobnemu skryptowi odpytywać tę bazę analizy oraz ją modyfikować. Uruchom `ID_Server.py` z poziomu konsoli Python IDA (`import ID_Server`) albo `Ghidra_Server.py` z poziomu Script Manager w Ghidra. IDA nasłuchuje na `127.0.0.1`, zaczynając od portu `5073`, i skanuje kolejne porty. Obecny skrypt Ghidra zaczyna od portu `5093` i próbuje użyć dziesięciu portów, aż do `5102`; jego gniazdo Java nasłuchuje na adresie wieloznacznym, a nie wyłącznie na loopback. Przed połączeniem sprawdź port wyświetlony przez daną instancję. W przeciwieństwie do analizatora headless ten most działa na programie aktualnie otwartym w danej instancji GUI.<sup>[[21]](#references)[[22]](#references)[[23]](#references)[[24]](#references)</sup>
+[IDA-Ghidra-bridge](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge) działa w **już otwartej** bazie danych IDA lub programie CodeBrowser Ghidra i pozwala osobnemu skryptowi odpytywać tę bazę analityczną oraz ją modyfikować. Uruchom `ID_Server.py` z poziomu CLI Pythona w IDA (`import ID_Server`) albo `Ghidra_Server.py` z poziomu Menedżera skryptów Ghidra. IDA nasłuchuje pod adresem `127.0.0.1`, zaczynając od portu `5073`, i sprawdza kolejne, wyższe porty. Bieżący skrypt Ghidra zaczyna od portu `5093` i próbuje dziesięciu portów aż do `5102`; jego gniazdo Java nasłuchuje na adresie wieloznacznym, a nie wyłącznie na interfejsie lokalnym. Przed nawiązaniem połączenia sprawdź port wyświetlony przez daną instancję. W przeciwieństwie do analizatora bez interfejsu graficznego ten most działa na programie aktualnie otwartym w tej instancji GUI.<sup>[[21]](#references)[[22]](#references)[[23]](#references)[[24]](#references)</sup>
 
-Wysyłaj **jedno polecenie zakończone znakiem nowej linii na każde połączenie** i odczytuj odpowiedź zakończoną znakiem nowej linii. Wynik jest zwykle w formacie JSON. Na przykład, po znalezieniu zaimportowanego API powiązanego ze ścieżką wejściową, `IMPORTXREF` wyszukuje miejsca jego wywołania; następnie `DECOMP_XREF` dekompiluje wsadowo funkcje wywołujące wskazany adres. `FUNC` analizuje funkcję, a `PCODE` zwraca pośrednią reprezentację dekompilatora. Używaj adresu z aktywnej bazy danych, a nie adresu skopiowanego z inaczej relokowanego pliku binarnego. Poniższy przykład używa domyślnego portu IDA; w przypadku Ghidra użyj portu wyświetlonego przez jej skrypt.<sup>[[21]](#references)[[22]](#references)[[23]](#references)</sup>
+Wysyłaj **jedno polecenie zakończone znakiem nowej linii na połączenie** i odczytuj odpowiedź zakończoną znakiem nowej linii. Wynik jest zazwyczaj w formacie JSON. Na przykład po znalezieniu zaimportowanego API istotnego dla ścieżki wejściowej polecenie `IMPORTXREF` znajduje miejsca jego wywołań; następnie `DECOMP_XREF` dekompiluje wsadowo funkcje wywołujące wskazany adres. Polecenie `FUNC` sprawdza funkcję, natomiast `PCODE` zwraca pośrednią reprezentację dekompilatora. Używaj adresu z aktywnej bazy danych, a nie adresu skopiowanego z binarnego pliku z inną bazą relokacji. Poniższy przykład używa domyślnego portu IDA; w przypadku Ghidra użyj portu wyświetlonego przez jej skrypt.<sup>[[21]](#references)[[22]](#references)[[23]](#references)</sup>
 
 ```python
 import socket
@@ -263,60 +263,60 @@ with socket.create_connection(("127.0.0.1", 5073)) as sock:
     print(sock.makefile("r", encoding="utf-8").readline())
 ```
 
-Ten sam kanał może **zmieniać bazę danych analizy**: `RENAME_FUNC`, `RETYPE`, `SETCONV`, `DEFSTRUCT`/`SETFIELD`, `MAKEFUNC` i `PATCH` modyfikują nazwy, typy, definicje struktur, granice funkcji lub zapisane bajty. `PATCH` edytuje bazę danych i **nie** stanowi dowodu na patchowanie działającego procesu. Żaden z listenerów nie dokumentuje uwierzytelniania. IDA nasłuchuje wyłącznie na loopback, ale Ghidra może być dostępna przez interfejsy sieciowe; korzystając z listenera Ghidry, ogranicz do niego dostęp. `QUIT` zatrzymuje każdy z listenerów, a IDA udostępnia również `ida_bridge_stop()`.<sup>[[21]](#references)[[22]](#references)[[23]](#references)[[24]](#references)</sup>
+Ten sam kanał może **modyfikować bazę analityczną**: polecenia `RENAME_FUNC`, `RETYPE`, `SETCONV`, `DEFSTRUCT`/`SETFIELD`, `MAKEFUNC` i `PATCH` zmieniają nazwy, typy, definicje struktur, granice funkcji lub zapisane bajty. `PATCH` modyfikuje bazę danych; **nie** stanowi dowodu na modyfikację działającego procesu. Żaden z listenerów nie dokumentuje uwierzytelniania. IDA nasłuchuje wyłącznie na interfejsie lokalnym, ale Ghidra może być osiągalna przez interfejsy sieciowe; podczas korzystania z niej ogranicz dostęp do jej listenera. Polecenie `QUIT` zatrzymuje oba listenery, a IDA udostępnia również `ida_bridge_stop()`.<sup>[[21]](#references)[[22]](#references)[[23]](#references)[[24]](#references)</sup>
 
-## ARM & MIPS
+## <span class="translation-source-anchor" id="arm--mips"></span>ARM i MIPS
 
 
 {{#ref}}
 https://github.com/nongiach/arm_now
 {{#endref}}
 
-## Shellcodes
+## <span class="translation-source-anchor" id="shellcodes"></span>Shellcode’y
 
-### Debugowanie shellcode'a za pomocą blobrunner
+### <span class="translation-source-anchor" id="debugging-a-shellcode-with-blobrunner"></span>Debugowanie shellcode’u za pomocą blobrunner
 
-[**BlobRunner**](https://github.com/OALabs/BlobRunner) alokuje **shellcode**, wyświetla jego **adres w pamięci** i wstrzymuje wykonanie.\
-Podłącz debugger, taki jak IDA lub x64dbg, ustaw breakpoint pod wyświetlonym adresem i wznów wykonanie, aby debugować shellcode.
+[**BlobRunner**](https://github.com/OALabs/BlobRunner) alokuje **shellcode**, wyświetla jego **adres w pamięci** i wstrzymuje wykonywanie.\
+Dołącz debugger, taki jak IDA lub x64dbg, ustaw punkt przerwania pod wyświetlonym adresem i wznów wykonywanie, aby debugować shellcode.
 
-Na stronie wydań w GitHubie znajdują się pliki ZIP z skompilowanymi wersjami: [https://github.com/OALabs/BlobRunner/releases/tag/v0.0.5](https://github.com/OALabs/BlobRunner/releases/tag/v0.0.5)\
-Nieco zmodyfikowaną wersję Blobrunner znajdziesz pod poniższym linkiem. Aby ją skompilować, po prostu **utwórz projekt C/C++ w Visual Studio Code, skopiuj do niego kod i zbuduj projekt**.
+Na stronie wydań w serwisie GitHub znajdują się archiwa ZIP ze skompilowanymi wersjami: [https://github.com/OALabs/BlobRunner/releases/tag/v0.0.5](https://github.com/OALabs/BlobRunner/releases/tag/v0.0.5)\
+Nieco zmodyfikowaną wersję Blobrunnera znajdziesz pod poniższym linkiem. Aby go skompilować, po prostu **utwórz projekt C/C++ w Visual Studio Code, skopiuj i wklej kod, a następnie go zbuduj**.
 
 
 {{#ref}}
 blobrunner.md
 {{#endref}}
 
-### Debugowanie shellcode'a za pomocą jmp2it
+### <span class="translation-source-anchor" id="debugging-a-shellcode-with-jmp2it"></span>Debugowanie shellcode’u za pomocą jmp2it
 
-[**jmp2it**](https://github.com/adamkramer/jmp2it/releases/tag/v1.4) działa podobnie do BlobRunner. Alokuje shellcode i wchodzi w nieskończoną pętlę. Podłącz debugger, wznów wykonanie na **2–5 sekund**, wstrzymaj je wewnątrz pętli i przejdź do kolejnego wywołania, które przekazuje wykonanie do zaalokowanego shellcode'a.
+[**jmp2it**](https://github.com/adamkramer/jmp2it/releases/tag/v1.4) działa podobnie do BlobRunnera. Alokuje shellcode i wchodzi w nieskończoną pętlę. Dołącz debugger, wznów wykonywanie na **2–5 sekund**, wstrzymaj je wewnątrz tej pętli i przejdź do następnego wywołania, które przekazuje sterowanie do zaalokowanego shellcode’u.
 
-![Debugger wstrzymany w nieskończonej pętli jmp2it tuż przed wywołaniem zaalokowanego shellcode'a](<../../images/image (509).png>)
+![Debugger wstrzymany w nieskończonej pętli jmp2it, tuż przed wywołaniem zaalokowanego shellcode’u](<../../images/image (509).png>)
 
 Skompilowaną wersję [jmp2it możesz pobrać ze strony wydań](https://github.com/adamkramer/jmp2it/releases/).
 
-### Debugowanie shellcode'a za pomocą Cutter
+### <span class="translation-source-anchor" id="debugging-shellcode-using-cutter"></span>Debugowanie shellcode’u za pomocą Cuttera
 
-[**Cutter**](https://github.com/rizinorg/cutter/releases/tag/v1.12.0) to GUI radare. Za pomocą Cuttera możesz emulować shellcode i analizować go dynamicznie.
+[**Cutter**](https://github.com/rizinorg/cutter/releases/tag/v1.12.0) to graficzny interfejs radare. Za pomocą Cuttera możesz emulować shellcode i analizować go dynamicznie.
 
-Pamiętaj, że Cutter umożliwia użycie opcji „Open File” i „Open Shellcode”. W moim przypadku po otwarciu shellcode'a jako pliku został on poprawnie zdekompilowany, ale po otwarciu go jako shellcode'a już nie:
+Pamiętaj, że Cutter umożliwia wybranie opcji „Open File” lub „Open Shellcode”. W moim przypadku po otwarciu shellcode’u jako pliku został on poprawnie zdekompilowany, ale po otwarciu go jako shellcode’u — nie:
 
-![Cutter pokazuje różne wyniki analizy po otwarciu tych samych bajtów jako pliku i jako shellcode'a](<../../images/image (562).png>)
+![Cutter wyświetlający różne wyniki analizy tych samych bajtów otwartych jako plik lub shellcode](<../../images/image (562).png>)
 
-Aby rozpocząć emulację w wybranym miejscu, ustaw tam bp — wygląda na to, że Cutter automatycznie rozpocznie emulację od tego miejsca:
+Aby rozpocząć emulację w wybranym miejscu, ustaw tam punkt przerwania; wygląda na to, że Cutter automatycznie rozpocznie emulację od tego miejsca:
 
-![Ustawianie breakpointu przy wybranym punkcie wejścia shellcode'a przed rozpoczęciem emulacji w Cutterze](<../../images/image (589).png>)
+![Ustawianie punktu przerwania przy wybranym punkcie wejścia shellcode’u przed rozpoczęciem emulacji w Cutterze](<../../images/image (589).png>)
 
-![Emulator Cuttera wstrzymany na wybranym breakpoincie shellcode'a](<../../images/image (387).png>)
+![Emulator Cuttera wstrzymany w wybranym punkcie przerwania shellcode’u](<../../images/image (387).png>)
 
-Możesz na przykład wyświetlić stos w zrzucie szesnastkowym:
+Na przykład stos możesz zobaczyć w zrzucie szesnastkowym:
 
-![Wyświetlanie emulowanego stosu shellcode'a w zrzucie szesnastkowym Cuttera](<../../images/image (186).png>)
+![Podgląd stosu emulowanego shellcode’u w zrzucie szesnastkowym Cuttera](<../../images/image (186).png>)
 
-### Deobfuskacja shellcode'a i uzyskiwanie informacji o wykonywanych funkcjach
+### <span class="translation-source-anchor" id="deobfuscating-shellcode-and-getting-executed-functions"></span>Deobfuskacja shellcode’u i identyfikowanie wywoływanych funkcji
 
 Warto wypróbować [**scdbg**](http://sandsprite.com/blogs/index.php?uid=7&pid=152).\
-Pokaże między innymi, **których funkcji** używa shellcode oraz czy **dekoduje się** w pamięci.
+Pokaże między innymi, **jakich funkcji** używa shellcode oraz czy **dekoduje** się w pamięci.
 
 ```bash
 scdbg.exe -f shellcode # Get info
@@ -327,48 +327,48 @@ scdbg.exe -f shellcode /findsc #Find offset where starts
 scdbg.exe -f shellcode /foff 0x0000004D #Start the executing in that offset
 ```
 
-scDbg udostępnia również graficzny launcher, w którym można wybrać żądane opcje i uruchomić shellcode
+scDbg oferuje również graficzny program uruchamiający, w którym można wybrać żądane opcje i wykonać shellcode
 
-![Graficzny launcher scDbg do wyboru opcji emulacji i śledzenia shellcode](<../../images/image (258).png>)
+![Graficzny program uruchamiający scDbg do wybierania opcji emulacji i śledzenia shellcode](<../../images/image (258).png>)
 
-Opcja **Create Dump** zapisze końcowy shellcode, jeśli podczas działania zostanie on zmodyfikowany w pamięci (przydatne do pobrania zdekodowanego shellcode). **start offset** może służyć do uruchomienia shellcode od określonego offsetu. Opcja **Debug Shell** pozwala debugować shellcode za pomocą terminala scDbg (uważam jednak, że do tego celu lepiej sprawdzi się dowolna z wcześniej opisanych opcji, ponieważ można wtedy użyć Ida lub x64dbg).
+Opcja **Create Dump** zapisze końcowy shellcode, jeśli jego zawartość zostanie zmieniona dynamicznie w pamięci (przydatne do pobrania zdekodowanego shellcode). Opcja **start offset** może się przydać do uruchomienia shellcode od określonego przesunięcia. Opcja **Debug Shell** przydaje się do debugowania shellcode'a za pomocą terminala scDbg (choć moim zdaniem lepiej sprawdzą się dowolne z wcześniej omówionych opcji, ponieważ można wtedy użyć Ida lub x64dbg).
 
-### Deasemblacja za pomocą CyberChef
+### <span class="translation-source-anchor" id="disassembling-using-cyberchef"></span>Dezasemblacja za pomocą CyberChef
 
-Prześlij plik shellcode jako dane wejściowe i użyj poniższej receptury, aby go zdeasemblować: [https://gchq.github.io/CyberChef/#recipe=To_Hex('Space',0)Disassemble_x86('32','Full%20x86%20architecture',16,0,true,true)](<https://gchq.github.io/CyberChef/index.html#recipe=To_Hex('Space',0)Disassemble_x86('32','Full%20x86%20architecture',16,0,true,true)>)
+Prześlij plik shellcode jako dane wejściowe i użyj następującego przepisu, aby go zdekompilować: [https://gchq.github.io/CyberChef/#recipe=To_Hex('Space',0)Disassemble_x86('32','Full%20x86%20architecture',16,0,true,true)](<https://gchq.github.io/CyberChef/index.html#recipe=To_Hex('Space',0)Disassemble_x86('32','Full%20x86%20architecture',16,0,true,true)>)
 
-## Deobfuskacja MBA
+## <span class="translation-source-anchor" id="mba-obfuscation-deobfuscation"></span>Usuwanie obfuskacji MBA
 
-Obfuskacja **Mixed Boolean-Arithmetic (MBA)** ukrywa proste wyrażenia, takie jak `x + y`, za formułami łączącymi operacje arytmetyczne (`+`, `-`, `*`) i bitowe (`&`, `|`, `^`, `~`, przesunięcia). Istotne jest to, że te tożsamości są zwykle poprawne tylko w przypadku **arytmetyki modularnej o stałej szerokości**, więc przeniesienia i przepełnienia mają znaczenie:
+Obfuskacja **Mixed Boolean-Arithmetic (MBA)** ukrywa proste wyrażenia, takie jak `x + y`, za formułami łączącymi operacje arytmetyczne (`+`, `-`, `*`) i bitowe (`&`, `|`, `^`, `~`, przesunięcia). Ważne jest to, że te tożsamości są zwykle poprawne tylko w ramach **arytmetyki modularnej o stałej szerokości**, dlatego znaczenie mają przeniesienia i przepełnienia:
 
 ```c
 (x ^ y) + 2 * (x & y) == x + y
 ```
 
-Jeśli uprościsz tego rodzaju wyrażenie za pomocą ogólnych narzędzi algebry, możesz łatwo uzyskać błędny wynik, ponieważ zignorowano semantykę szerokości bitowej.<sup>[[1]](#references)</sup>
+Upraszczając tego rodzaju wyrażenie za pomocą ogólnych narzędzi algebry, można łatwo uzyskać błędny wynik, ponieważ pominięto semantykę szerokości bitowej.<sup>[[1]](#references)</sup>
 
-### Praktyczny workflow
+### <span class="translation-source-anchor" id="practical-workflow"></span>Praktyczny przebieg pracy
 
-1. **Zachowaj oryginalną szerokość bitową** z kodu/IR/dekompilatora po liftingu (`8/16/32/64` bitów).
+1. **Zachowaj oryginalną szerokość bitową** z podniesionego kodu/IR/wyniku dekompilatora (`8/16/32/64` bitów).
 2. **Sklasyfikuj wyrażenie** przed próbą jego uproszczenia:
-   - **Liniowe**: sumy ważone atomów bitowych
-   - **Semiliniowe**: wyrażenie liniowe plus stałe maski, takie jak `x & 0xFF`
+   - **Liniowe**: ważone sumy atomów bitowych
+   - **Semiliniowe**: wyrażenie liniowe z maskami stałych, takimi jak `x & 0xFF`
    - **Wielomianowe**: występują iloczyny
    - **Mieszane**: iloczyny i logika bitowa są przeplatane, często z powtarzającymi się podwyrażeniami
-3. **Zweryfikuj każdą potencjalną transformację** za pomocą testów losowych lub dowodu SMT. Jeśli nie można udowodnić równoważności, zachowaj oryginalne wyrażenie zamiast zgadywać.
+3. **Zweryfikuj każdą proponowaną transformację** za pomocą testów losowych lub dowodu SMT. Jeśli nie da się udowodnić równoważności, zachowaj oryginalne wyrażenie zamiast zgadywać.
 
-### Omijanie spłaszczonego przepływu sterowania za pomocą wąskiego wycinka wykonania
+### <span class="translation-source-anchor" id="bypass-flattened-control-flow-with-a-narrow-execution-slice"></span>Omiń spłaszczony przepływ sterowania za pomocą wąskiego wycinka wykonania
 
-Odtworzenie kompletnego grafu przepływu sterowania często nie jest konieczne. W przypadku control-flow flattening, opaque predicates, dużych dispatcherów lub kodu z dużą ilością MBA, prześledź referencje od zaszyfrowanych blobów i buforów wyjściowych do najmniejszej procedury, która je przekształca. Następnie odtwórz tylko ten wycinek przepływu danych albo wykonaj go niezależnie; dispatcher nie jest częścią wymaganego rozwiązania, jeśli odpowiedni stan można zainicjalizować bezpośrednio.<sup>[[7]](#references)</sup>
+Odtworzenie pełnego grafu przepływu sterowania często nie jest konieczne. W przypadku spłaszczania przepływu sterowania, nieprzezroczystych predykatów, rozbudowanych dyspozytorów lub kodu intensywnie wykorzystującego MBA podążaj za odwołaniami od zaszyfrowanych bloków danych i buforów wyjściowych do najmniejszej procedury, która je przekształca. Następnie odtwórz tylko ten wycinek przepływu danych lub wykonaj go niezależnie; dyspozytor nie jest częścią wymaganego rozwiązania, jeśli odpowiedni stan można zainicjować bezpośrednio.<sup>[[7]](#references)</sup>
 
-Praktyczny workflow wygląda następująco:<sup>[[7]](#references)</sup>
+Praktyczny przepływ pracy wygląda następująco:<sup>[[7]](#references)</sup>
 
-1. Zinwentaryzuj sekcje wykonywalne i sekcje danych, relokacje oraz referencje między nimi. Zrzuć potencjalne tablice z `.rodata`, zachowując kolejność bajtów i szerokość elementów.
-2. Znajdź ostatnią procedurę, która zapisuje tekst jawny lub bufor wyjściowy. Zapisz jej dane wejściowe, referencjonowane tablice, wywoływane importy i wymagany stan globalny.
-3. Przenieś tylko te operacje do modelu Pythona o stałej szerokości bitowej. Jeśli wycinek nadal zależy od zbyt dużej ilości stanu, wywołaj procedurę za pomocą Unicorn, QEMU lub debuggera i przechwytuj nieistotne importy, zamiast emulować cały program.
-4. Sprawdź, czy extractor rzeczywiście wyprowadza wynik z dostarczonego pliku binarnego: usuń ciche fallbacki, wyszukaj w nim osadzone odpowiedzi i uruchom go na nieznanych kompilacjach ze zmienionymi ciągami znaków, kluczami, identyfikatorami, układami i ziarnami obfuskacji.
+1. zinwentaryzuj sekcje kodu wykonywalnego i danych, relokacje oraz odwołania krzyżowe. Zrzuć potencjalne tablice z `.rodata`, zachowując kolejność bajtów i szerokość elementów.
+2. Zidentyfikuj ostatnią procedurę zapisującą tekst jawny lub bufor wyjściowy. Zapisz jej dane wejściowe, odwołania do tablic, wywołania importowane i wymagany stan globalny.
+3. Przenieś do modelu w Pythonie o stałej szerokości tylko te operacje. Jeśli ten fragment nadal zależy od zbyt wielu elementów stanu, wywołaj procedurę za pomocą Unicorn, QEMU lub debugera i przechwytuj nieistotne importy zamiast emulować cały program.
+4. Sprawdź, czy ekstraktor rzeczywiście wyprowadza wynik z dostarczonego pliku binarnego: usuń ciche mechanizmy awaryjne, wyszukaj w nim osadzone odpowiedzi i uruchom go na nieznanych kompilacjach ze zmienionymi ciągami znaków, kluczami, identyfikatorami, układami i ziarnami obfuskacji.
 
-Przydatne polecenia na początek to:<sup>[[7]](#references)</sup>
+Przydatne polecenia na początek:<sup>[[7]](#references)</sup>
 
 ```bash
 readelf -SW target
@@ -376,9 +376,9 @@ objdump -s -j .rodata target > rodata.txt
 objdump -d target | rg 'adrp|add|ldr|str'
 ```
 
-#### Wykrywanie wyrażeń MBA maskujących stałe
+#### <span class="translation-source-anchor" id="detect-mba-expressions-that-are-disguised-constants"></span>Wykrywaj wyrażenia MBA będące zamaskowanymi stałymi
 
-Pozornie zależne od wejścia wyrażenie bajtowe może całkowicie eliminować wpływ wejścia. Po wyodrębnieniu tabel oblicz wartość wyrażenia dla całej 8-bitowej dziedziny; zbiór wyników zawierający tylko jeden element dowodzi, że bajt jest stały, bez konieczności odtwarzania otaczającego automatu stanów.<sup>[[7]](#references)</sup>
+Wyrażenie bajtowe, które pozornie zależy od danych wejściowych, może całkowicie eliminować ich wpływ. Po wyodrębnieniu tablic oblicz wyrażenie dla całej 8-bitowej dziedziny; jednoelementowy zbiór wyników dowodzi, że ten bajt jest stały, bez konieczności odzyskiwania otaczającej maszyny stanów.<sup>[[7]](#references)</sup>
 
 ```python
 def mba(a, b, c, d, e, x):
@@ -394,17 +394,17 @@ for row in zip(A, B, C, D, E):
 print(decoded)
 ```
 
-Zachowaj końcową maskę, ponieważ pierwotne dodawanie powoduje zawijanie wartości w zakresie szerokości bajtu. Dla szerszej dziedziny zapytaj solver SMT, czy dla dwóch symbolicznych wejść o tej samej szerokości wyrażenie `f(x1) != f(x2)` jest spełnialne: `unsat` dowodzi niezmienności, a `sat` daje kontrprzykład i oznacza, że wejścia nie można odrzucić.<sup>[[7]](#references)</sup>
+Zachowaj końcową maskę, ponieważ pierwotne dodawanie zawija się przy szerokości bajtu. Dla szerszej dziedziny zapytaj solver SMT, czy `f(x1) != f(x2)` jest spełnialne dla dwóch symbolicznych danych wejściowych o tej samej szerokości: `unsat` dowodzi niezmienności, a `sat` dostarcza kontrprzykład i oznacza, że nie można pominąć danych wejściowych.<sup>[[7]](#references)</sup>
 
-#### Rozpoznawanie dekodowania zależnego od środowiska
+#### <span class="translation-source-anchor" id="recognize-environment-bound-decoding"></span>Rozpoznawaj dekodowanie zależne od środowiska
 
-Kontrole antyanalizowe nie muszą powodować skoku ani awarii. Dekoder może zmieszać wynik odczytu sensora z bitem klucza, stałą opaque-predicate lub stanem flattened-dispatchera, działać dalej normalnie i wygenerować wiarygodny, lecz fałszywy tekst jawny w emulatorze. Dlatego samo patchowanie widocznych gałęzi błędów nie wystarczy; śledź zależności danych od sond środowiskowych do stanu dekodera, porównaj ten sam wycinek na autentycznym urządzeniu i w emulatorze oraz sprawdź, jak wymuszenie każdego wyniku odczytu sensora zmienia końcowy bufor.<sup>[[7]](#references)</sup>
+Kontrole antyanalityczne nie muszą powodować skoku ani awarii. Dekoder może włączyć wynik odczytu czujnika do bitu klucza, stałej predykatu nieprzezroczystego lub stanu spłaszczonego dyspozytora, działać dalej normalnie i wygenerować wiarygodny, lecz fałszywy tekst jawny w emulatorze. Dlatego samo poprawianie widocznych ścieżek błędu nie wystarczy; prześledź zależności danych od sond środowiskowych do stanu dekodera, porównaj ten sam fragment na autentycznym urządzeniu i emulatorze, a także sprawdź, jak wymuszenie każdego wyniku odczytu czujnika zmienia końcowy bufor.<sup>[[7]](#references)</sup>
 
 ### CoBRA
 
-[**CoBRA**](https://github.com/trailofbits/CoBRA) to praktyczne narzędzie do upraszczania MBA, przydatne w analizie malware i inżynierii wstecznej chronionych plików binarnych. Klasyfikuje wyrażenie i kieruje je do wyspecjalizowanych potoków, zamiast stosować jedno ogólne przejście przepisujące do wszystkiego.<sup>[[2]](#references)</sup>
+[**CoBRA**](https://github.com/trailofbits/CoBRA) to praktyczne narzędzie upraszczające MBA na potrzeby analizy złośliwego oprogramowania i inżynierii wstecznej chronionych plików binarnych. Klasyfikuje wyrażenie i kieruje je do wyspecjalizowanych potoków przetwarzania, zamiast stosować do wszystkiego jeden uniwersalny przebieg przekształceń.<sup>[[2]](#references)</sup>
 
-Szybkie użycie:
+Szybki sposób użycia:
 
 ```bash
 # Recover arithmetic from a logic-heavy MBA
@@ -421,51 +421,52 @@ cobra-cli --mba "(a^b)+(a&b)+(a&b)" --verify
 
 Przydatne przypadki:
 
-- **Linear MBA**: CoBRA oblicza wyrażenie dla wejść Boolean, wyznacza sygnaturę i uruchamia równolegle kilka metod odzyskiwania, takich jak dopasowywanie wzorców, konwersja do ANF i interpolacja współczynników.
-- **Semilinear MBA**: atomy z maską stałej są odtwarzane z użyciem rekonstrukcji z podziałem na bity, aby zamaskowane obszary pozostały poprawne.
-- **Polynomial/Mixed MBA**: iloczyny są rozkładane na rdzenie, a powtarzające się podwyrażenia można przenieść do zmiennych tymczasowych przed uproszczeniem relacji zewnętrznej.
+- **Liniowe MBA**: CoBRA oblicza wyrażenie dla wartości logicznych, wyprowadza sygnaturę i równolegle stosuje kilka metod odzyskiwania, takich jak dopasowywanie wzorców, konwersja do postaci ANF i interpolacja współczynników.
+- **Semiliniowe MBA**: atomy z maskami stałymi są odtwarzane metodą rekonstrukcji z podziałem na fragmenty bitowe, dzięki czemu maskowane obszary pozostają poprawne.
+- **Wielomianowe/mieszane MBA**: iloczyny są rozkładane na rdzenie, a powtarzane podwyrażenia można wyodrębnić do zmiennych tymczasowych przed uproszczeniem relacji zewnętrznej.
 
-Przykład mieszanej tożsamości, którą warto spróbować odzyskać:
+Przykład mieszanej tożsamości, którą często warto spróbować odzyskać:
 
 ```c
 (x & y) * (x | y) + (x & ~y) * (~x & y)
 ```
 
-Można to sprowadzić do:
+Można to uprościć do:
 
 ```c
 x * y
 ```
 
-### Notatki dotyczące reverse engineeringu
+### <span class="translation-source-anchor" id="reversing-notes"></span>Uwagi dotyczące inżynierii wstecznej
 
-- Preferuj uruchamianie CoBRA na **wyrażeniach lifted IR** lub wyniku dekompilacji po wyizolowaniu dokładnego obliczenia.
-- Używaj jawnie `--bitwidth`, jeśli wyrażenie pochodzi z arytmetyki maskowanej lub rejestrów o mniejszej szerokości.
+- Uruchamiaj CoBRA na **wyrażeniach podniesionych do IR** lub wyniku dekompilacji, gdy wyodrębnisz już dokładne obliczenie.
+- Użyj jawnie `--bitwidth`, gdy wyrażenie pochodzi z arytmetyki maskowanej lub rejestrów o małej szerokości.
 - Jeśli potrzebujesz mocniejszego kroku dowodowego, zajrzyj do lokalnych notatek o Z3:
+
 
 {{#ref}}
 satisfiability-modulo-theories-smt-z3.md
 {{#endref}}
 
-- CoBRA jest również dostępny jako **plugin LLVM pass** (`libCobraPass.so`), przydatny do normalizowania IR LLVM zawierającego dużo MBA przed późniejszymi passami analitycznymi.
-- Nieobsługiwane reszty mieszanych dziedzin zależne od przeniesienia należy traktować jako sygnał, by zachować oryginalne wyrażenie i ręcznie przeanalizować ścieżkę przeniesienia.
+- CoBRA jest również dostępna jako **wtyczka LLVM pass** (`libCobraPass.so`), przydatna, gdy chcesz znormalizować IR LLVM zawierające dużo MBA przed późniejszymi przebiegami analizy.
+- Nieobsługiwane reszty mieszanych dziedzin wrażliwe na przeniesienie należy traktować jako sygnał, by zachować oryginalne wyrażenie i ręcznie przeanalizować ścieżkę przeniesienia.
 
-## Odtwarzanie flatteningu przepływu sterowania ze stanem XOR
+## <span class="translation-source-anchor" id="recovering-xor-state-control-flow-flattening"></span>Odtwarzanie spłaszczania przepływu sterowania ze stanem XOR
 
-Flattener w stylu OLLVM może przechowywać stan bieżącego bloku podstawowego w dwóch 64-bitowych rejestrach i odtwarzać go za pomocą XOR w dispatcherze. Każdy oryginalny blok zapisuje parę odpowiadającą następnemu stanowi i skacze z powrotem do dispatchera. Blok warunkowy może używać `CMOVcc`, aby zastąpić jedną połowę pary w zależności od flag procesora, więc śledzenie wyłącznie widocznych instrukcji skoku powoduje pominięcie obu następców. W przeciwieństwie do dispatchera z pośrednim skokiem, ta forma może wszędzie używać bezpośrednich skoków wstecznych.<sup>[[19]](#references)[[20]](#references)</sup>
+Spłaszczacz w stylu OLLVM może przechowywać stan bieżącego bloku podstawowego w dwóch 64-bitowych rejestrach i odtwarzać go za pomocą XOR w dyspozytorze. Każdy oryginalny blok zapisuje parę reprezentującą następny stan i skacze z powrotem do dyspozytora. Blok warunkowy może używać `CMOVcc`, aby zastąpić jedną połowę pary zgodnie z flagami procesora, więc śledzenie wyłącznie widocznych instrukcji skoku nie uwzględnia obu następców. W przeciwieństwie do dyspozytora ze skokiem pośrednim, ta postać może używać bezpośrednich krawędzi powrotnych w całym kodzie.<sup>[[19]](#references)[[20]](#references)</sup>
 
-Aby odtworzyć graf, znajdź drzewo porównań dispatchera i dwa rejestry stanu, przypisz każdemu porównywanemu stanowi XOR docelowy blok, a następnie prześledź zapisy do pary rejestrów docierające z każdego oryginalnego bloku. W przypadku zapisów warunkowych uwzględnij instrukcję ustawiającą flagi i oba wyniki `CMOVcc`. Zastąp wyjście każdego bloku do dispatchera jego ustalonym bezpośrednim następnikiem lub skokiem warunkowym; dispatcher stanie się wtedy nieosiągalny bez patchowania binarki. To podejście obejmuje cały CFG; jeśli interesuje Cię tylko jeden dekoder, szybszy może być opisany wyżej [workflow wąskiego wycinka wykonania](#bypass-flattened-control-flow-with-a-narrow-execution-slice).<sup>[[19]](#references)[[20]](#references)</sup>
+Aby odtworzyć graf, zidentyfikuj drzewo porównań dyspozytora i dwa rejestry stanu, przypisz każdy porównywany stan XOR do bloku docelowego, a następnie prześledź zapisy do pary rejestrów docierające do każdego oryginalnego bloku. W przypadku zapisów warunkowych uwzględnij instrukcję ustawiającą flagi oraz oba wyniki `CMOVcc`. Zastąp wyjście każdego bloku do dyspozytora ustalonym bezpośrednim następnikiem lub skokiem warunkowym; dyspozytor stanie się wtedy nieosiągalny bez modyfikowania pliku binarnego. To podejście obejmujące cały CFG; jeśli liczy się tylko jeden dekoder, szybszy może być opisany wyżej [proces wąskiego wycinka wykonania](#bypass-flattened-control-flow-with-a-narrow-execution-slice).<sup>[[19]](#references)[[20]](#references)</sup>
 
-[DispatchThis](https://github.com/YungBinary/DispatchThis) automatyzuje tę formę w Binary Ninja. Skopiuj `plugins/DispatchThis` do katalogu wtyczek użytkownika Binary Ninja i uruchom program ponownie. W dotkniętej funkcji otwórz **Function Settings** i wybierz `OLLVM_XOR_64`; jeśli analiza się nie rozpocznie, wybierz **Analysis → Reanalyze All Functions**. Ten tryb przepisuje krawędzie przepływu sterowania MLIL, a nie bajty pliku, i nie wymaga Z3 ani resolvera pośrednich skoków. Został przetestowany w Binary Ninja 5.3.9757+; nie usuwa martwych zapisów stanu w poszczególnych blokach, więc nie należy mylić ich z nadal aktywnymi przejściami.<sup>[[19]](#references)</sup>
+[DispatchThis](https://github.com/YungBinary/DispatchThis) automatyzuje tę metodę w Binary Ninja. Skopiuj `plugins/DispatchThis` do katalogu wtyczek użytkownika Binary Ninja i uruchom program ponownie. W przypadku funkcji, której dotyczy problem, otwórz **Function Settings** i wybierz `OLLVM_XOR_64`; jeśli analiza się nie rozpocznie, użyj **Analysis → Reanalyze All Functions**. Ten tryb przepisuje krawędzie przepływu sterowania MLIL, a nie bajty pliku, i nie wymaga Z3 ani rozpoznawania skoków pośrednich. Przetestowano go w Binary Ninja 5.3.9757+; nie usuwa martwych zapisów stanu w poszczególnych blokach, więc nie myl ich z nadal aktywnymi przejściami.<sup>[[19]](#references)</sup>
 
 ## [Movfuscator](https://github.com/xoreaxeaxeax/movfuscator)
 
-Ten obfuscator zastępuje operacje programu sekwencjami instrukcji opartymi na `mov` i używa obsługi sygnałów/wyjątków do zmiany przepływu sterowania. Szczegóły:
+Ten obfuskator zastępuje operacje programu sekwencjami instrukcji opartymi na `mov` i wykorzystuje obsługę sygnałów/wyjątków do zmiany przepływu sterowania. Szczegóły:
 
 - [https://www.youtube.com/watch?v=2VF_wPkiBJY](https://www.youtube.com/watch?v=2VF_wPkiBJY)
 - [https://github.com/xoreaxeaxeax/movfuscator/blob/master/slides/domas_2015_the_movfuscator.pdf](https://github.com/xoreaxeaxeax/movfuscator/blob/master/slides/domas_2015_the_movfuscator.pdf)
 
-W przypadku obsługiwanych binarek narzędzie [demovfuscator](https://github.com/kirschju/demovfuscator) może zdeobfuskować wynik. Wymaga kilku zależności.
+W przypadku obsługiwanych plików binarnych narzędzie [demovfuscator](https://github.com/kirschju/demovfuscator) może usunąć obfuskację. Ma kilka zależności.
 
 ```
 apt-get install libcapstone-dev
@@ -474,26 +475,26 @@ apt-get install libz3-dev
 
 Oraz [zainstaluj keystone](https://github.com/keystone-engine/keystone/blob/master/docs/COMPILE-NIX.md) (`apt-get install cmake; mkdir build; cd build; ../make-share.sh; make install`)
 
-Jeśli grasz w **CTF, to obejście pozwalające znaleźć flagę** może być bardzo przydatne: [https://dustri.org/b/defeating-the-recons-movfuscator-crackme.html](https://dustri.org/b/defeating-the-recons-movfuscator-crackme.html)
+Jeśli bierzesz udział w **CTF-ie, to obejście pomagające znaleźć flagę** może być bardzo przydatne: [https://dustri.org/b/defeating-the-recons-movfuscator-crackme.html](https://dustri.org/b/defeating-the-recons-movfuscator-crackme.html)
 
 ## Rust
 
-Aby znaleźć **punkt wejścia**, wyszukaj funkcje zawierające `::main`, jak na przykładzie:
+Aby znaleźć **punkt wejścia** , wyszukaj funkcje według `::main`, jak na przykładzie:
 
 ![Znajdowanie punktu wejścia programu Rust w Ghidrze przez wyszukiwanie nazw funkcji zawierających podwójny dwukropek i main](<../../images/image (1080).png>)
 
-W tym przypadku plik binarny nazywał się authenticator, więc dość oczywiste jest, która funkcja main jest tą interesującą.\
-Znając **nazwy** wywoływanych **funkcji**, wyszukaj je w **Internecie**, aby dowiedzieć się więcej o ich **danych wejściowych** i **wyjściowych**.
+W tym przypadku plik binarny nosił nazwę authenticator, więc dość oczywiste jest, że to właśnie ta funkcja main jest interesująca.\
+Znając **nazwę** wywoływanych **funkcji** , wyszukaj je w **Internecie** , aby dowiedzieć się więcej o ich **danych wejściowych** i **wynikach**.
 
-### Odtwarzanie ciągów znaków Rust z firmware ELF
+### <span class="translation-source-anchor" id="recovering-rust-strings-from-elf-firmware"></span>Odzyskiwanie napisów Rust z firmware’u ELF
 
-W plikach binarnych **Rust ELF** wiele statycznych ciągów znaków nie jest wskazywanych przez wskaźniki zakończone znakiem NUL, w stylu C. Często spotykany układ `rustc` to **krotka wskaźnik/długość** w sekcji **`.data.rel.ro`**, wskazująca na właściwy blok ciągu znaków przechowywany w **`.rodata`**:
+W plikach binarnych **ELF skompilowanych w Rust** wiele napisów statycznych nie jest wskazywanych przez wskaźniki zakończone znakiem NUL, jak w języku C. Częsty układ danych generowany przez `rustc` to **krotka wskaźnik/długość** w sekcji **`.data.rel.ro`** , wskazująca na właściwy blok danych tekstowych przechowywany w sekcji **`.rodata`**:
 
 ```text
 [8-byte little-endian pointer][8-byte little-endian length]
 ```
 
-Oznacza to, że `strings` lub domyślna analiza Ghidry może łączyć sąsiadujące ciągi znaków albo całkowicie pomijać odwołania krzyżowe.<sup>[[3]](#references)</sup>
+Oznacza to, że `strings` lub domyślna analiza Ghidry mogą łączyć sąsiadujące napisy albo całkowicie pomijać odwołania.<sup>[[3]](#references)</sup>
 
 Szybki przebieg pracy:
 
@@ -503,11 +504,11 @@ objdump -h <bin>
 ```
 
 1. Pobierz adres wirtualny i rozmiar sekcji **`.rodata`**.
-2. Wyliczaj zawartość **`.data.rel.ro`** słowo po słowie.
-3. Traktuj każdą wartość mieszczącą się w zakresie adresów `.rodata` jako kandydata na wskaźnik do ciągu znaków.
-4. Traktuj następne słowo jako kandydat na długość.
-5. Zastosuj filtry sanityzujące (na przykład zachowuj długości od **4** do **100** bajtów).
-6. Odczytaj z `.rodata` dokładnie `length` bajtów zamiast skanować do `0x00`.
+2. Przejdź przez sekcję **`.data.rel.ro`** , odczytując po jednym słowie.
+3. Potraktuj każdą wartość mieszczącą się w zakresie adresów `.rodata` jako potencjalny wskaźnik na napis.
+4. Potraktuj następne słowo jako potencjalną długość.
+5. Zastosuj filtry kontrolne (na przykład pozostaw długości od **4** do **100** bajtów).
+6. Odczytaj dokładnie `length` bajtów z sekcji `.rodata`, zamiast skanować dane aż do `0x00`.
 
 Minimalna logika ekstraktora:
 
@@ -520,52 +521,52 @@ for off in range(0, len(data_rel_ro), 8):
         print(rodata[start:start+length])
 ```
 
-Jest to szczególnie przydatne podczas analizowania firmware, ponieważ odzyskane ciągi znaków Rust często ujawniają **trasy HTTP, nazwy RPC, komunikaty logów, asercje, nazwy plików, klucze konfiguracji, procedury obsługi poleceń i logikę związaną z uwierzytelnianiem**.
+Jest to szczególnie przydatne przy analizie wstecznej firmware’u, ponieważ odzyskane napisy Rust często ujawniają **trasy HTTP, nazwy RPC, komunikaty dziennika, asercje, nazwy plików, klucze konfiguracji, procedury obsługi poleceń oraz logikę związaną z uwierzytelnianiem**.
 
-Jeśli Ghidra nie wykrywa tych ciągów, uruchom własny skrypt/plugin, który zastosuje tę samą heurystykę i utworzy dane tekstowe pod wskazanymi offsetami w `.rodata`. Opublikowane narzędzia `rust-strings` i `RustStrings.py` autorstwa Pen Test Partners są dobrym punktem odniesienia przy dostosowywaniu tego rozwiązania do innych **rozmiarów słów, kolejności bajtów i układów sekcji**.<sup>[[4]](#references)</sup><sup>[[5]](#references)</sup>
+Jeśli Ghidra nie wykrywa tych napisów, uruchom własny skrypt lub wtyczkę, która stosuje tę samą heurystykę i tworzy dane typu string pod wskazanymi przesunięciami w sekcji `.rodata`. Opublikowane przez Pen Test Partners narzędzia `rust-strings` i `RustStrings.py` stanowią dobre źródła informacji przy dostosowywaniu tego pomysłu do innych **rozmiarów słowa, kolejności bajtów i układów sekcji**.<sup>[[4]](#references)</sup><sup>[[5]](#references)</sup>
 
 ## **Delphi**
 
-W przypadku skompilowanych plików binarnych Delphi możesz użyć [https://github.com/crypto2011/IDR](https://github.com/crypto2011/IDR)
+W przypadku plików binarnych skompilowanych w Delphi możesz użyć [https://github.com/crypto2011/IDR](https://github.com/crypto2011/IDR)
 
-Jeśli musisz przeanalizować plik binarny Delphi, polecam użyć pluginu IDA [https://github.com/Coldzer0/IDA-For-Delphi](https://github.com/Coldzer0/IDA-For-Delphi)
+Jeśli musisz przeprowadzić analizę wsteczną pliku binarnego Delphi, sugeruję użyć wtyczki do IDA [https://github.com/Coldzer0/IDA-For-Delphi](https://github.com/Coldzer0/IDA-For-Delphi)
 
-Naciśnij **Alt+F7** w IDA, aby załadować plugin Python, a następnie wybierz plik pluginu.
+Naciśnij **Alt+F7** w IDA, aby załadować wtyczkę Python, a następnie wybierz plik wtyczki.
 
-Plugin uruchomi plik binarny i dynamicznie rozpozna nazwy funkcji na początku debugowania. Po rozpoczęciu debugowania ponownie naciśnij przycisk Start (zielony przycisk lub f9), a punkt przerwania zostanie ustawiony na początku właściwego kodu.
+Ta wtyczka uruchomi plik binarny i dynamicznie rozpozna nazwy funkcji na początku debugowania. Po rozpoczęciu debugowania ponownie naciśnij przycisk Start (zielony lub F9), a punkt przerwania zostanie osiągnięty na początku właściwego kodu.
 
-Jeśli naciśniesz przycisk w aplikacji graficznej, debugger może zatrzymać się w funkcji wywołanej przez ten przycisk.
+Jeśli naciśniesz przycisk w aplikacji graficznej, debugger może zatrzymać się w funkcji wywoływanej przez ten przycisk.
 
 ## Golang
 
-W przypadku standardowych plików binarnych Go narzędzie [IDAGolangHelper](https://github.com/sibears/IDAGolangHelper) może odzyskać struktury runtime i poprawić nazwy funkcji w IDA. Załaduj jego plugin Python za pomocą **Alt+F7**.
+W przypadku zwykłych plików binarnych Go [IDAGolangHelper](https://github.com/sibears/IDAGolangHelper) może odzyskać struktury środowiska uruchomieniowego i ulepszyć nazwy funkcji w IDA. Załaduj jego wtyczkę w języku Python, naciskając **Alt+F7**.
 
-Jeśli musisz przeanalizować plik binarny Golang, polecam użyć pluginu IDA [https://github.com/sibears/IDAGolangHelper](https://github.com/sibears/IDAGolangHelper)
+Jeśli musisz poddać inżynierii wstecznej plik binarny Golang, polecam użyć wtyczki IDA [https://github.com/sibears/IDAGolangHelper](https://github.com/sibears/IDAGolangHelper)
 
-Naciśnij **Alt+F7** w IDA, aby załadować plugin Python, a następnie wybierz plik pluginu.
+Naciśnij **Alt+F7** w IDA, aby załadować wtyczkę w języku Python, a następnie wybierz plik wtyczki.
 
-Dzięki temu zostaną rozpoznane nazwy funkcji.
+Spowoduje to odzyskanie nazw funkcji.
 
-### Odzyskiwanie metadanych bez tabeli symboli
+### <span class="translation-source-anchor" id="recover-metadata-without-the-symbol-table"></span>Odzyskiwanie metadanych bez tablicy symboli
 
-Nawet pozbawiony symboli plik wykonywalny Go nadal potrzebuje metadanych runtime, aby mapować liczniki programu na funkcje. [GoReSym](https://github.com/mandiant/GoReSym) lokalizuje i analizuje struktury takie jak `pclntab` i `moduledata`, używając kodu pochodzącego z runtime Go. Pozwala to odzyskać granice funkcji, nazwy, ścieżki źródłowe, typy i szczegóły kompilacji bez polegania na standardowej tabeli symboli.<sup>[[9]](#references)[[13]](#references)</sup>
+Nawet pozbawiony symboli plik wykonywalny Go nadal potrzebuje metadanych środowiska uruchomieniowego, aby mapować liczniki programu na funkcje. [GoReSym](https://github.com/mandiant/GoReSym) lokalizuje i analizuje struktury takie jak `pclntab` i `moduledata`, wykorzystując kod wywodzący się ze środowiska uruchomieniowego Go. Pozwala to odzyskać granice funkcji, nazwy, ścieżki źródłowe, typy i szczegóły kompilacji bez polegania na konwencjonalnej tablicy symboli.<sup>[[9]](#references)[[13]](#references)</sup>
 
 ```bash
 GoReSym.exe -t -d -p /path/to/sample.exe > goresym.json
 ```
 
-Obfuscator może pozostawić te struktury użyteczne, zastępując odzyskane nazwy. Na przykład Garble hashuje identyfikatory i ścieżki pakietów oraz usuwa informacje o kompilacji, modułach i debugowaniu.<sup>[[12]](#references)</sup> Token obfuskowanego pakietu musi pozostać spójny w funkcjach z tego pakietu. Grupuj funkcje według powtarzającego się tokenu, wywnioskuj nazwę jednego pakietu na podstawie jego funkcji wywoływanych, ciągów znaków i API, a następnie przypisz tę etykietę całej grupie.<sup>[[13]](#references)</sup>
+Obfuskator może pozostawić te struktury w stanie używalnym, zastępując jednocześnie odzyskane nazwy. Na przykład Garble haszuje identyfikatory i ścieżki pakietów oraz usuwa informacje o kompilacji, modułach i debugowaniu.<sup>[[12]](#references)</sup> Token obfuskowanego pakietu musi pozostać taki sam we wszystkich funkcjach tego pakietu. Pogrupuj funkcje według powtarzającego się tokenu, wywnioskuj nazwę jednego pakietu na podstawie jego funkcji wywoływanych, ciągów znaków i interfejsów API, a następnie przypisz tę etykietę pakietu całej grupie.<sup>[[13]](#references)</sup>
 
-### Odzyskiwanie nazw Garble za pomocą GoResolver
+### <span class="translation-source-anchor" id="recover-garble-names-with-goresolver"></span>Odzyskiwanie nazw Garble za pomocą GoResolver
 
-[GoResolver](https://github.com/volexity/GoResolver) łączy ekstrakcję symboli runtime z generowaniem czystych plików referencyjnych i dopasowywaniem grafów przepływu sterowania (CFG). Użyj następującej sekwencji:<sup>[[10]](#references)[[13]](#references)</sup>
+[GoResolver](https://github.com/volexity/GoResolver) łączy wyodrębnianie symboli środowiska uruchomieniowego z generowaniem czystych plików referencyjnych i dopasowywaniem grafów przepływu sterowania (CFG). Zastosuj następującą sekwencję:<sup>[[10]](#references)[[13]](#references)</sup>
 
-1. **Ustal wersję kompilatora.** Najpierw sprawdź `BuildInfo` i osadzone ciągi wersji. Jeśli obfuscator je usunął, porównaj fragmenty dołączonego runtime Go z referencyjnymi runtime'ami dla poszczególnych wersji. W testach Volexity około `2%` runtime'u wystarczyło do rozróżnienia głównych wersji Go. Traktuj to jako empiryczną optymalizację, a nie uniwersalny próg.<sup>[[13]](#references)</sup>
-2. **Przygotuj pasujące pliki referencyjne.** Wygeneruj czyste pliki binarne dla ustalonej wersji Go, architektury docelowej i prawdopodobnych bibliotek. Dopasowanie toolchainu ogranicza różnice CFG generowane przez kompilator.<sup>[[10]](#references)[[13]](#references)</sup>
-3. **Porównaj funkcje.** GoGrapher dopasowuje grafy CFG funkcji i generuje znormalizowane wyniki od `0.0` do `1.0`. Dopasowywanie podstawowych bloków opiera się na ważonym porównaniu podobnych instrukcji. Dopasowania o wysokim poziomie pewności przyporządkowują losowo nazwane funkcje do czystej implementacji. Słabsze dopasowania nadal mogą wskazać pakiet lub moduł.<sup>[[8]](#references)[[11]](#references)[[13]](#references)</sup>
-4. **Zweryfikuj i zaimportuj.** Potwierdź proponowane nazwy na podstawie relacji wywołań, stałych, ciągów znaków i efektów ubocznych, a następnie zaimportuj raport JSON za pomocą wtyczki GoResolver dla IDA lub Ghidra.<sup>[[10]](#references)[[13]](#references)</sup>
+1. **Ustal wersję kompilatora.** Najpierw sprawdź `BuildInfo` i osadzone ciągi wersji. Jeśli obfuskator je usunął, porównaj fragmenty dołączonego środowiska uruchomieniowego Go z wersjonowanymi środowiskami referencyjnymi. W testach Volexity około `2%` środowiska uruchomieniowego wystarczyło do rozróżnienia głównych wersji Go. Traktuj to jako optymalizację opartą na doświadczeniu, a nie uniwersalny próg.<sup>[[13]](#references)</sup>
+2. **Przygotuj pliki referencyjne do dopasowania.** Wygeneruj czyste pliki binarne dla ustalonej wersji Go, architektury docelowej i prawdopodobnych bibliotek. Zgodność łańcucha narzędzi ogranicza różnice w grafach przepływu sterowania generowanych przez kompilator.<sup>[[10]](#references)[[13]](#references)</sup>
+3. **Porównaj funkcje.** GoGrapher dopasowuje grafy przepływu sterowania funkcji i generuje znormalizowane wyniki od `0.0` do `1.0`. Dopasowywanie podstawowych bloków opiera się na ważonym porównaniu podobnych instrukcji. Dopasowania o wysokim poziomie pewności przyporządkowują losowo nazwane funkcje do czystej implementacji. Słabsze dopasowania nadal mogą wskazać pakiet lub moduł.<sup>[[8]](#references)[[11]](#references)[[13]](#references)</sup>
+4. **Zweryfikuj i zaimportuj.** Potwierdź proponowane nazwy na podstawie relacji wywołań, stałych, ciągów znaków i efektów ubocznych, a następnie zaimportuj raport JSON za pomocą wtyczki GoResolver dla IDA lub Ghidry.<sup>[[10]](#references)[[13]](#references)</sup>
 
-Zainstaluj toolchain i uruchom połączony ekstraktor oraz moduł dopasowywania grafów:<sup>[[10]](#references)</sup>
+Zainstaluj łańcuch narzędzi i uruchom połączony ekstraktor oraz dopasowywanie grafów:<sup>[[10]](#references)</sup>
 
 ```bash
 python3 -m venv goresolver-env
@@ -580,54 +581,54 @@ goresolver resolve -v go1.23.4 -l os/exec net/http \
   -t 0.9 -o report.json /path/to/sample.exe
 ```
 
-Domyślny próg istotnego dopasowania wynosi `0.9`. Przełączniki `--extract` i `--graph` pozwalają uruchomić każdy z tych etapów osobno, natomiast domyślnie uruchamiane są oba, ponieważ odzyskane metadane runtime i informacje z CFG wzajemnie się uzupełniają.<sup>[[10]](#references)</sup> Wyniki CFG są heurystyczne: inlining, flagi kompilacji, architektura i różnice między wersjami bibliotek mogą zmieniać strukturę grafu, dlatego nierozpoznane funkcje należy pozostawić bez nazwy, zamiast przypisywać im nazwy z niskim poziomem pewności.<sup>[[13]](#references)</sup>
+Domyślny próg istotnego dopasowania wynosi `0.9`. Przełączniki `--extract` i `--graph` pozwalają uruchomić osobno każdy z etapów, natomiast domyślnie wykonywane są oba, ponieważ odzyskane metadane środowiska uruchomieniowego i dane CFG wzajemnie się uzupełniają.<sup>[[10]](#references)</sup> Oceny CFG są heurystyczne: inlining, flagi kompilacji, architektura i różnice między wersjami bibliotek mogą zmieniać kształt grafu, dlatego nierozpoznane funkcje należy zachować zamiast przypisywać im nazwy przy niskim poziomie pewności.<sup>[[13]](#references)</sup>
 
-### Odzyskiwanie tabeli ciągów znaków Go
+### <span class="translation-source-anchor" id="recovering-the-go-string-table"></span>Odzyskiwanie tabeli ciągów znaków Go
 
-Pliki binarne Go umieszczają bajty ciągów znaków ze wszystkich dołączonych pakietów w jednej ciągłej tabeli. Wpisy nie są zakończone bajtem NUL, a struktury runtime nie udostępniają początku ani rozmiaru tabeli. Kompilator porządkuje jednak wpisy według długości, a następnie alfabetycznie — niezależnie od systemu operacyjnego i architektury. Po znalezieniu jednego wpisu analityk może więc przechodzić do sąsiednich wpisów i używać odwołań krzyżowych do danych, aby powiązać ciągi znaków z kodem.<sup>[[15]](#references)</sup>
+Pliki binarne Go umieszczają bajty ciągów znaków ze wszystkich dołączonych pakietów w jednej ciągłej tabeli. Wpisy nie są zakończone znakiem NUL, a struktury środowiska uruchomieniowego nie udostępniają podstawy ani rozmiaru tabeli. Kompilator porządkuje jednak wpisy najpierw według długości, a następnie alfabetycznie — niezależnie od systemu operacyjnego i architektury. Po znalezieniu jednego wpisu analityk może więc przejrzeć sąsiednie wpisy i wykorzystać odwołania do danych, aby powiązać ciągi znaków z kodem.<sup>[[15]](#references)</sup>
 
-[GoStringExtractor](https://github.com/volexity/GoStringExtractor) automatyzuje ten proces w IDA Pro i Ghidra. Najpierw poczekaj na zakończenie automatycznej analizy, ponieważ plugin korzysta z odwołań krzyżowych do segmentów danych. Domyślnym ciągiem kotwiczącym jest `entersyscall` z runtime; następnie narzędzie może skanować w obu kierunkach, definiować odzyskane ciągi znaków w bazie danych i eksportować mapowanie ciągów znaków na funkcje, które się do nich odwołują, w formacie JSON.<sup>[[14]](#references)</sup>
+[GoStringExtractor](https://github.com/volexity/GoStringExtractor) automatyzuje ten proces w IDA Pro i Ghidrze. Najpierw poczekaj na zakończenie automatycznej analizy, ponieważ wtyczka korzysta z odwołań do segmentu danych. Domyślnym ciągiem kotwiczącym jest ciąg środowiska uruchomieniowego `entersyscall`. Następnie narzędzie może skanować w obu kierunkach, zdefiniować odzyskane ciągi w bazie danych i wyeksportować mapowanie ciągów na odwołujące się do nich funkcje w formacie JSON.<sup>[[14]](#references)</sup>
 
-Filtruj raport według pakietu funkcji odwołującej się do ciągu, aby oddzielić kod aplikacji lub malware od szumu pochodzącego z dołączonych bibliotek. Ta technika nie pozwala odzyskać literałów zniszczonych przez obfuskację, taką jak transformacja `-literals` w Garble. Nadal może jednak pomóc uporządkować ciągi runtime, które nie zostały poddane obfuskacji.<sup>[[14]](#references)[[15]](#references)</sup>
+Filtruj raport według pakietu funkcji odwołującej się do ciągu, aby oddzielić kod aplikacji lub złośliwego oprogramowania od szumu pochodzącego z dołączonych bibliotek. Ta technika nie pozwala odzyskać literałów zniszczonych przez zaciemnianie, takie jak transformacja `-literals` narzędzia Garble. Może jednak uporządkować ciągi środowiska uruchomieniowego, które nie zostały zaciemnione.<sup>[[14]](#references)[[15]](#references)</sup>
 
-### Odzyskiwanie typów runtime Go
+### <span class="translation-source-anchor" id="recovering-go-runtime-types"></span>Odzyskiwanie typów środowiska uruchomieniowego Go
 
-Go osadza informacje o typach runtime używane przez funkcje takie jak garbage collection. Gdy informacje o kompilacji zostały usunięte lub deasembler nie parsuje tych metadanych, instrukcje mogą wyglądać tak, jakby ładowały dowolne adresy danych, a docelowy obszar pozostaje bez określonego typu. Odzyskanie metadanych przekształca te adresy w czytelne odwołania do typów i ułatwia zrozumienie możliwości pakietów.<sup>[[15]](#references)</sup>
+Go osadza informacje o typach środowiska uruchomieniowego, wykorzystywane między innymi przez funkcje takie jak odśmiecanie pamięci. Gdy informacje o kompilacji zostaną usunięte lub dezasembler nie przeanalizuje tych metadanych, instrukcje mogą wyglądać tak, jakby ładowały dowolne adresy danych, a docelowy obszar pozostaje nieotagowany. Odzyskanie metadanych zamienia te adresy w czytelne odwołania do typów i ułatwia zrozumienie możliwości pakietów.<sup>[[15]](#references)</sup>
 
-[GoResolver](https://github.com/volexity/GoResolver) może wyodrębniać symbole i parsować typy runtime, generując raport JSON. W aktualnej wersji CLI użyj podkomendy `resolve`:<sup>[[10]](#references)</sup>
+[GoResolver](https://github.com/volexity/GoResolver) może wyodrębniać symbole i analizować typy środowiska uruchomieniowego, tworząc raport JSON. Aktualny interfejs wiersza poleceń korzysta z podpolecenia `resolve`:<sup>[[10]](#references)</sup>
 
 ```bash
 pip install goresolver
 goresolver resolve -x -y -o report.json sample_bin.exe
 ```
 
-Opcja `-y`/`--types` włącza analizowanie typów. Zaimportuj raport za pomocą wtyczki GoResolver do IDA Pro lub Ghidra, aby zdefiniować odzyskane typy i zastosować ich odwołania w bazie danych analizy. W formacie raportu wprowadzonym wraz z tą funkcją pominięcie `-y` powoduje, że pola RTTI address i recovered-types mają wartość null.<sup>[[10]](#references)[[15]](#references)</sup>
+Opcja `-y`/`--types` włącza analizę typów. Zaimportuj raport za pomocą wtyczki GoResolver do IDA Pro lub Ghidry, aby zdefiniować odzyskane typy i zastosować ich odwołania w bazie danych analizy. W formacie raportu wprowadzonym wraz z tą funkcją pominięcie opcji `-y` powoduje, że pola adresu RTTI i odzyskanych typów mają wartość null.<sup>[[10]](#references)[[15]](#references)</sup>
 
-GoResolver obsługuje próbki PE, ELF i Mach-O dla architektur x86, AMD64, ARM i ARM64, więc ten sam sposób pracy można zastosować do plików binarnych Go z systemów Windows, Linux i macOS.<sup>[[10]](#references)</sup>
+GoResolver obsługuje próbki PE, ELF i Mach-O dla architektur x86, AMD64, ARM i ARM64, dzięki czemu ten sam proces można zastosować do plików binarnych Go z systemów Windows, Linux i macOS.<sup>[[10]](#references)</sup>
 
-## Skompilowany Python
+## <span class="translation-source-anchor" id="compiled-python"></span>Skompilowany Python
 
-Na tej stronie znajdziesz informacje, jak uzyskać kod Pythona ze skompilowanego pliku binarnego ELF/EXE zawierającego Pythona:
+Na tej stronie można znaleźć informacje o tym, jak uzyskać kod Pythona ze skompilowanego pliku binarnego ELF/EXE:
 
 
 {{#ref}}
 ../../generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/.pyc.md
 {{#endref}}
 
-## GBA - Game Boy Advance
+## <span class="translation-source-anchor" id="gba---game-boy-advance"></span>GBA — Game Boy Advance
 
-Jeśli masz **plik binarny** gry na GBA, możesz użyć różnych narzędzi do jej **emulacji** i **debugowania**:
+Jeśli zdobędziesz **plik binarny** gry na GBA, możesz użyć różnych narzędzi, aby ją **emulować** i **debugować** :
 
-- [**no$gba**](https://problemkaputt.de/gba.htm) (_Pobierz wersję debug_) - zawiera debugger z interfejsem
-- [**mgba** ](https://mgba.io)- zawiera debugger CLI
-- [**gba-ghidra-loader**](https://github.com/pudii/gba-ghidra-loader) - wtyczka Ghidra
-- [**GhidraGBA**](https://github.com/SiD3W4y/GhidraGBA) - wtyczka Ghidra
+- [**no$gba**](https://problemkaputt.de/gba.htm) (_Pobierz wersję debugującą_) — zawiera debugger z interfejsem
+- [**mgba** ](https://mgba.io)— zawiera debugger CLI
+- [**gba-ghidra-loader**](https://github.com/pudii/gba-ghidra-loader) — wtyczka do Ghidry
+- [**GhidraGBA**](https://github.com/SiD3W4y/GhidraGBA) — wtyczka do Ghidry
 
-W [**no$gba**](https://problemkaputt.de/gba.htm), w _**Options --> Emulation Setup --> Controls**_** ** możesz sprawdzić, jak naciskać **przyciski** Game Boy Advance
+W [**no$gba**](https://problemkaputt.de/gba.htm), w _**Options --> Emulation Setup --> Controls**_ , możesz sprawdzić, jak naciskać **przyciski** Game Boy Advance
 
-![konfiguracja sterowania no$gba pokazująca mapowanie przycisków Game Boy Advance](<../../images/image (581).png>)
+![Konfiguracja sterowania w no$gba pokazująca mapowanie przycisków Game Boy Advance](<../../images/image (581).png>)
 
-Po naciśnięciu każdy **klawisz ma przypisaną wartość**, która go identyfikuje:
+Po naciśnięciu każdy **klawisz ma wartość** , która go identyfikuje:
 
 ```
 A = 1
@@ -642,9 +643,9 @@ R = 256
 L = 256
 ```
 
-W tego typu programie interesujące będzie **to, jak program przetwarza dane wejściowe użytkownika**. Pod adresem **0x4000130** znajdziesz często spotykaną funkcję: **KEYINPUT**.
+W tego rodzaju programie interesujące jest więc **to, jak program obsługuje dane wejściowe użytkownika**. Pod adresem **0x4000130** znajdziesz powszechnie spotykaną funkcję: **KEYINPUT**.
 
-![Widok Ghidry binarnego pliku GBA odwołującego się do KEYINPUT pod adresem 0x4000130](<../../images/image (447).png>)
+![Widok Ghidry pliku binarnego GBA z odwołaniem do KEYINPUT pod adresem 0x4000130](<../../images/image (447).png>)
 
 Na poprzednim obrazie widać, że funkcja jest wywoływana z **FUN_080015a8** (adresy: _0x080015fa_ i _0x080017ac_).
 
@@ -685,7 +686,7 @@ Znaleziono ten kod:
       if ((uVar1 & DAT_030004da & ~uVar4) != 0) {
 ```
 
-Ostatni if sprawdza, czy **`uVar4`** znajduje się w ostatnim Keys i nie jest bieżącym klawiszem, co oznacza puszczenie przycisku (bieżący klawisz jest przechowywany w **`uVar1`**).
+Ostatni warunek if sprawdza, czy **`uVar4`** znajduje się w **poprzednim zestawie klawiszy** i nie jest bieżącym klawiszem; oznacza to również puszczenie przycisku (bieżący klawisz jest przechowywany w **`uVar1`**).
 
 ```c
         if (uVar1 == 4) {
@@ -715,17 +716,17 @@ Ostatni if sprawdza, czy **`uVar4`** znajduje się w ostatnim Keys i nie jest bi
                 DAT_030000d8 = DAT_030000d8 + 0x3a;
 ```
 
-W poprzednim kodzie widać, że porównujemy **uVar1** (miejsce, w którym znajduje się **wartość wciśniętego przycisku**) z pewnymi wartościami:
+W poprzednim kodzie widać, że porównujemy **uVar1** (miejsce, w którym znajduje się **wartość naciśniętego przycisku** ) z kilkoma wartościami:
 
-- Najpierw jest porównywana z **wartością 4** (przycisk **SELECT**): w tym wyzwaniu ten przycisk czyści ekran.
-- Następnie wartość jest porównywana z **8** (przycisk **START**); w tym wyzwaniu ta ścieżka sprawdza, czy wprowadzony kod jest prawidłowy.
-  - W tym przypadku zmienna **`DAT_030000d8`** jest porównywana z 0xf3 i jeśli wartość jest taka sama, wykonywany jest pewien kod.
-- W każdym innym przypadku sprawdzany jest licznik (`DAT_030000d4`) i zwiększany.\
-  Gdy licznik jest mniejszy niż 8, wartości wciśniętych przycisków są sumowane w `DAT_030000d8`.
+- Najpierw jest porównywana z **wartością 4** (przycisk **SELECT** ): w tym wyzwaniu ten przycisk czyści ekran.
+- Następnie wartość jest porównywana z **8** (przycisk **START** ); w tym wyzwaniu ta ścieżka sprawdza, czy wprowadzony kod jest prawidłowy.
+  - W tym przypadku zmienna **`DAT_030000d8`** jest porównywana z 0xf3 i jeśli wartość jest taka sama, wykonywany jest określony kod.
+- W każdym innym przypadku sprawdzany i zwiększany jest licznik (`DAT_030000d4`).\
+ Jeśli licznik jest mniejszy niż 8, wartości naciśniętych klawiszy są sumowane w `DAT_030000d8`.
 
-W tym wyzwaniu, znając wartości przycisków, trzeba było **wcisnąć kombinację krótszą niż 8 przycisków, której suma wynosi 0xf3.**
+W tym wyzwaniu, znając wartości przycisków, należało więc **nacisnąć kombinację krótszą niż 8 przycisków, której suma wynosi 0xf3.**
 
-**Źródło do tego samouczka:** [archived Nostalgia challenge writeup](https://web.archive.org/web/20220328215728/https://exp.codes/Nostalgia/).<sup>[[6]](#references)</sup>
+**Źródło do tego samouczka:** [zarchiwizowany opis rozwiązania wyzwania Nostalgia](https://web.archive.org/web/20220328215728/https://exp.codes/Nostalgia/).<sup>[[6]](#references)</sup>
 
 ## Game Boy
 
@@ -734,40 +735,40 @@ W tym wyzwaniu, znając wartości przycisków, trzeba było **wcisnąć kombinac
 https://www.youtube.com/watch?v=VVbRe7wr3G4
 {{#endref}}
 
-## Courses
+## <span class="translation-source-anchor" id="courses"></span>Kursy
 
 - [https://github.com/0xZ0F/Z0FCourse_ReverseEngineering](https://github.com/0xZ0F/Z0FCourse_ReverseEngineering)
-- [https://github.com/malrev/ABD](https://github.com/malrev/ABD) (deobfuskacja plików binarnych)
+- [https://github.com/malrev/ABD](https://github.com/malrev/ABD) (Odszyfrowywanie binarne)
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Upraszczanie obfuskacji MBA za pomocą CoBRA](https://blog.trailofbits.com/2026/04/03/simplifying-mba-obfuscation-with-cobra/)
 - [2] [Repozytorium CoBRA Trail of Bits](https://github.com/trailofbits/CoBRA)
-- [3] [Dekodowanie ciągów Rust - Pen Test Partners](https://www.pentestpartners.com/security-blog/decoding-rust-strings/)
-- [4] [pentestpartners/reverse-engineering - rust-strings](https://github.com/pentestpartners/reverse-engineering/blob/main/rust-strings)
-- [5] [pentestpartners/reverse-engineering - RustStrings.py](https://github.com/pentestpartners/reverse-engineering/blob/main/RustStrings.py)
-- [6] [Nostalgia - poradnik reverse engineeringu GBA (archiwalny)](https://web.archive.org/web/20220328215728/https://exp.codes/Nostalgia/)
-- [7] [Pokonywanie reverse engineeringu wspomaganego przez AI, a przynajmniej próby](http://blog.quarkslab.com/defeating-ai-assisted-reverse-engineering-or-at-least-trying-to.html)
-- [8] [Podejście do porównywania grafów przepływu sterowania oparte na dopasowywaniu podstawowych bloków](https://www.ijcse.com/docs/INDJCSE20-11-03-237.pdf)
+- [3] [Dekodowanie ciągów Rust — Pen Test Partners](https://www.pentestpartners.com/security-blog/decoding-rust-strings/)
+- [4] [pentestpartners/reverse-engineering — ciągi Rust](https://github.com/pentestpartners/reverse-engineering/blob/main/rust-strings)
+- [5] [pentestpartners/reverse-engineering — RustStrings.py](https://github.com/pentestpartners/reverse-engineering/blob/main/RustStrings.py)
+- [6] [Nostalgia — samouczek inżynierii wstecznej GBA (archiwum)](https://web.archive.org/web/20220328215728/https://exp.codes/Nostalgia/)
+- [7] [Jak pokonać inżynierię wsteczną wspomaganą przez AI — a przynajmniej spróbować](http://blog.quarkslab.com/defeating-ai-assisted-reverse-engineering-or-at-least-trying-to.html)
+- [8] [Podejście do porównywania grafów przepływu sterowania na podstawie dopasowywania bloków podstawowych](https://www.ijcse.com/docs/INDJCSE20-11-03-237.pdf)
 - [9] [Mandiant GoReSym](https://github.com/mandiant/GoReSym)
-- [10] [Repozytorium GoResolver Volexity](https://github.com/volexity/GoResolver)
+- [10] [Repozytorium Volexity GoResolver](https://github.com/volexity/GoResolver)
 - [11] [Volexity GoGrapher](https://github.com/volexity/GoGrapher)
 - [12] [Mechanizm obfuskacji Garble](https://github.com/burrowers/garble#mechanism)
-- [13] [GoResolver: Wykorzystanie podobieństwa grafów przepływu sterowania do automatycznego deobfuskowania plików binarnych Golang](https://volexity.com/blog/2025/04/01/goresolver-using-control-flow-graph-similarity-to-deobfuscate-golang-binaries-automatically)
-- [14] [Repozytorium GoStringExtractor Volexity](https://github.com/volexity/GoStringExtractor)
-- [15] [Go Get 'Em: Aktualizacje narzędzi Volexity dla Golang](https://www.volexity.com/blog/2025/08/11/go-get-em-updates-to-volexity-golang-tooling/)
-- [16] [REA: Inżynieria wsteczna wszystkiego](https://github.com/morluto/rea)
+- [13] [GoResolver: automatyczne usuwanie obfuskacji z plików binarnych Golang z użyciem podobieństwa grafów przepływu sterowania](https://volexity.com/blog/2025/04/01/goresolver-using-control-flow-graph-similarity-to-deobfuscate-golang-binaries-automatically)
+- [14] [Repozytorium Volexity GoStringExtractor](https://github.com/volexity/GoStringExtractor)
+- [15] [Go Get 'Em: aktualizacje narzędzi Golang firmy Volexity](https://www.volexity.com/blog/2025/08/11/go-get-em-updates-to-volexity-golang-tooling/)
+- [16] [REA: inżynieria wsteczna wszystkiego](https://github.com/morluto/rea)
 - [17] [Analiza kodu zarządzanego w REA](https://github.com/morluto/rea/blob/main/docs/managed-code-analysis.md)
-- [18] [REA: Przewodnik po CLI i dowodach](https://github.com/morluto/rea/blob/main/docs/cli.md)
-- [19] [DispatchThis: Workflow unflatteningu przepływu sterowania w Binary Ninja](https://github.com/YungBinary/DispatchThis)
-- [20] [eSentire: Włamanie zero-day do PaperCut MF, loader Java, web shell i AdaptixC2](https://esentire.com/blog/papercut-mf-zero-day-intrusion-java-loader-web-shell-and-adaptixc2-via-cve-2026-82078-and-cve-2026-81578)
-- [21] [README IDA-Ghidra-bridge](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge)
-- [22] [Implementacja serwera bridge IDA](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge/blob/main/ID_Server.py)
-- [23] [Implementacja serwera bridge Ghidra](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge/blob/main/Ghidra_Server.py)
-- [24] [Oracle - InetSocketAddress(int) wiąże się z adresem wildcard](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/InetSocketAddress.html)
-- [25] [gore: zestaw narzędzi do reverse engineeringu Godot](https://github.com/figurophobia/gore)
-- [26] [Implementacja odzyskiwania klucza w gore](https://github.com/figurophobia/gore/blob/master/src/keyfind.rs)
-- [27] [Format zaszyfrowanego bloba gore](https://github.com/figurophobia/gore/blob/master/src/crypto.rs)
-- [28] [Implementacja poleceń i odzyskiwania w gore](https://github.com/figurophobia/gore/blob/master/src/main.rs)
+- [18] [Przewodnik po REA CLI i dowodach](https://github.com/morluto/rea/blob/main/docs/cli.md)
+- [19] [DispatchThis: przepływ pracy spłaszczania przepływu sterowania w Binary Ninja](https://github.com/YungBinary/DispatchThis)
+- [20] [eSentire: włamanie wykorzystujące lukę zero-day w PaperCut MF, moduł ładujący Java, powłoka internetowa i AdaptixC2](https://esentire.com/blog/papercut-mf-zero-day-intrusion-java-loader-web-shell-and-adaptixc2-via-cve-2026-82078-and-cve-2026-81578)
+- [21] [Plik README projektu IDA-Ghidra-bridge](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge)
+- [22] [Implementacja serwera mostu IDA](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge/blob/main/ID_Server.py)
+- [23] [Implementacja serwera mostu Ghidra](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge/blob/main/Ghidra_Server.py)
+- [24] [Oracle — InetSocketAddress(int) wiąże z adresem wieloznacznym](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/InetSocketAddress.html)
+- [25] [gore: zestaw narzędzi do inżynierii wstecznej Godot](https://github.com/figurophobia/gore)
+- [26] [implementacja odzyskiwania kluczy gore](https://github.com/figurophobia/gore/blob/master/src/keyfind.rs)
+- [27] [format zaszyfrowanego obiektu blob gore](https://github.com/figurophobia/gore/blob/master/src/crypto.rs)
+- [28] [implementacja polecenia i odzyskiwania gore](https://github.com/figurophobia/gore/blob/master/src/main.rs)
 
 {{#include ../../banners/hacktricks-training.md}}
