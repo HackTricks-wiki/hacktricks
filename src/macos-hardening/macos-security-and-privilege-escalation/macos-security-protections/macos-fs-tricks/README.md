@@ -1,34 +1,34 @@
-# macOS FS Tricks
+# <span class="translation-source-anchor" id="macos-fs-tricks"></span>macOS dosya sistemi hileleri
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## POSIX izin kombinasyonları
+## <span class="translation-source-anchor" id="posix-izin-kombinasyonları"></span><span class="translation-source-anchor" id="posix-permissions-combinations"></span>POSIX izin bileşimleri
 
-Bir **directory** için üç izin biti, normal bir dosyadakinden farklı anlam taşır. `chmod(1)`, bir directory'ye uygulandığında execute bitini "**search**" olarak adlandırır:<sup>[[2]](#references)</sup>
+Bir **dizin** için üç izin biti, normal bir dosyada ifade ettiklerinden farklı anlamlara gelir. `chmod(1)`, dizine uygulandığında yürütme bitini "**arama**" olarak adlandırır:<sup>[[2]](#references)</sup>
 
-> `0100` Dosyalar için sahibinin çalıştırmasına izin verir. Directory'ler için sahibinin directory'de **search** yapmasına izin verir.
+> `0100` Dosyalarda, sahibinin yürütmesine izin verir. Dizinlerde, sahibinin dizinde **arama** yapmasına izin verir.
 
-- **read** - directory girdilerini (adlarını) **listeleyebilirsiniz**.
-- **write** - directory'de **girdi oluşturabilir, yeniden adlandırabilir ve silebilirsiniz**. Bunun dosyanın değil, onu *içeren* directory'nin bir özelliği olduğunu unutmayın: Üst directory'ye yazabiliyorsanız, okuyamadığınız veya yazamadığınız bir dosyayı silebilirsiniz.
-  - Bir **subdirectory**'yi silmek için boş olması gerekir; bu da içindeki her şeyi kaldırmak için yeterli izin gerektirir.
-  - Directory'de **sticky bit** (`S_ISVTX`, `/tmp` gibi) varsa bu kısıtlanır — POSIX'e göre bir işlem, uygun ayrıcalıkları yoksa bu directory'deki dosyaları yalnızca dosyanın sahibi, directory'nin sahibi olduğu zaman silebilir veya yeniden adlandırabilir.<sup>[[1]](#references)</sup>
-- **execute / search** - directory'den **geçiş yapmanıza** izin verilir. Pathname çözümlemesi, her bileşeni "önceki bileşenin belirttiği directory'de" bulduğundan, path önekinin herhangi bir bileşeninde search izinlerini **kaybetmek**, leaf dosyanın kendisi herkes tarafından okunabilir olsa bile path üzerinden altındaki her şeyi erişilemez kılar.<sup>[[1]](#references)</sup>
+- **okuma** - dizin girdilerini **listeleyebilirsiniz** (adlarını görebilirsiniz).
+- **yazma** - dizinde **girdiler oluşturabilir, yeniden adlandırabilir ve silebilirsiniz** . Bunun dosyanın değil, *içeren* dizinin bir özelliği olduğunu unutmayın: üst dizinine yazabiliyorsanız okuyamadığınız veya yazamadığınız bir dosyayı silebilirsiniz.
+  - Bir **alt dizini** silmek için dizinin boş olması gerekir; bu da içindeki her şeyi kaldırmaya yetecek haklara sahip olmayı gerektirir.
+  - Dizinde **yapışkan bit** (`S_ISVTX`, `/tmp` gibi) varsa bu işlem kısıtlanır — POSIX'e göre bir süreç, bu durumda dizindeki dosyaları yalnızca dosyanın sahibi, dizinin sahibi veya uygun ayrıcalıklara sahip olması hâlinde kaldırabilir ya da yeniden adlandırabilir.<sup>[[1]](#references)</sup>
+- **yürütme / arama** - dizinde **gezinmenize izin verilir** . Yol adı çözümlemesi her bileşeni "öncülünün belirttiği dizinde" bulur; bu nedenle **yol önekinin herhangi bir bileşenindeki arama izinlerini kaybetmek, o bileşenin altındaki her şeye yol üzerinden erişimi engeller**, yaprak dosyanın kendisi herkes tarafından okunabilir olsa bile.<sup>[[1]](#references)</sup>
 
-### Tehlikeli Kombinasyonlar
+### <span class="translation-source-anchor" id="tehlikeli-kombinasyonlar"></span><span class="translation-source-anchor" id="dangerous-combinations"></span>Tehlikeli izin bileşimleri
 
-**root'a ait bir dosyanın/klasörün üzerine yazmak** için:
+**root tarafından sahip olunan bir dosyanın/klasörün üzerine nasıl yazılır**, ancak:
 
-- Path'teki bir üst **directory'nin sahibi** kullanıcıdır
-- Path'teki bir üst **directory'nin sahibi**, **write access** izni olan bir **users group**'tur
-- Bir **users group**, **file** üzerinde **write** access iznine sahiptir
+- Yoldaki üst **dizinlerden birinin sahibi** kullanıcıdır
+- Yoldaki üst **dizinlerden birinin sahibi** , **yazma erişimi** olan bir **kullanıcı grubudur**
+- Bir kullanıcı **grubunun** **dosyaya** **yazma** erişimi vardır
 
-Yukarıdaki kombinasyonlardan herhangi birinde saldırgan, ayrıcalıklı bir arbitrary write elde etmek için beklenen path'e bir **sym/hard link** **inject** edebilir.
+Önceki bileşimlerden herhangi birinde saldırgan, ayrıcalıklı ve istenen konuma yazma elde etmek için beklenen yola bir **sembolik/sert bağlantı** **ekleyebilir** .
 
-### Klasörde root R+X özel durumu
+### <span class="translation-source-anchor" id="klasörde-root-rx-özel-durumu"></span><span class="translation-source-anchor" id="folder-root-rx-special-case"></span>Klasör: root için R+X özel durumu
 
-Bu, yukarıdaki pathname çözümleme kuralının doğrudan bir sonucudur. Bir **directory yalnızca root'a R+X izni veriyorsa**, içindeki dosyalar herkes için *path üzerinden* erişilemez olur — ancak **dosyaların kendi izin bitleri yine de izin verici olabilir**. Önünde duran tek engel directory'dir.
+Bu durum doğrudan yukarıdaki yol adı çözümleme kuralından çıkar. Bir **dizin yalnızca root'a R+X izni veriyorsa**, içindeki dosyalara diğer herkes *yol üzerinden* erişemez — ancak **dosyaların kendi izin bitleri hâlâ geniş erişim verebilir**. Aradaki tek engel dizindir.
 
-Dolayısıyla, dosyayı **bu directory'nin dışına çıkarmanızı** sağlayan herhangi bir primitive — saldırganın seçtiği bir path'i sizin geçiş yapabildiğiniz bir konuma **taşıyan/yeniden adlandıran/kopyalayan** ayrıcalıklı bir işlem — dosyanın kendi izinlerini aşmaya hiç gerek kalmadan arbitrary read elde edilmesini sağlar:
+Dolayısıyla dosyayı **bu dizinden dışarı** çıkarmanızı sağlayan herhangi bir yöntem — saldırganın seçtiği bir yolu *erişebildiğiniz* bir konuma **taşıyan/yeniden adlandıran/kopyalayan** ayrıcalıklı bir süreç — dosyanın kendi izinlerini aşmaya hiç gerek kalmadan keyfi dosya okuma olanağı sağlar:
 
 ```bash
 # Reproduce the primitive locally
@@ -42,30 +42,30 @@ cat /tmp/locked/data.txt     # Permission denied
 sudo ls -l /tmp/locked/
 ```
 
-Düşük ayrıcalıklı bir kullanıcının kaynak yolu belirleyebildiği ayrıcalıklı dosya taşıyıcılarını (yükleyiciler, log rotator’ları, çökme/diagnostic toplayıcıları, yedekleme ve "dışa aktarma" özellikleri) arayın.
+Daha düşük ayrıcalıklı bir kullanıcıdan kaynak yolu kabul eden ayrıcalıklı dosya taşıyıcılarını (yükleyiciler, günlük döndürücüler, çökme/tanı verisi toplayıcıları, yedekleme ve "dışa aktarma" özellikleri) arayın.
 
-## Symbolic Link / Hard Link
+## <span class="translation-source-anchor" id="symbolic-link--hard-link"></span>Sembolik Bağlantı / Sert Bağlantı
 
-### İzin verilen dosya/klasör
+### <span class="translation-source-anchor" id="izin-verilen-dosyaklasör"></span><span class="translation-source-anchor" id="permissive-filefolder"></span>Geniş izinli dosya/klasör
 
-Ayrıcalıklı bir süreç, düşük ayrıcalıklı bir kullanıcı tarafından **kontrol edilebilen** veya daha önce bu kullanıcı tarafından **oluşturulmuş olabilecek** bir **dosyaya** veri yazıyorsa kullanıcı, Symbolic veya Hard link aracılığıyla bu dosyayı başka bir dosyaya **yönlendirebilir** ve ayrıcalıklı süreç o dosyaya yazabilir.
+Ayrıcalıklı bir süreç, **daha düşük ayrıcalıklı bir kullanıcı** tarafından **kontrol edilebilecek** veya daha düşük ayrıcalıklı bir kullanıcı tarafından **daha önce oluşturulmuş** bir **dosyaya** veri yazıyorsa. Kullanıcı, sembolik veya sabit bir bağlantı aracılığıyla **başka bir dosyaya yönlendirebilir** ve ayrıcalıklı süreç bu dosyaya yazabilir.
 
-Bir saldırganın ayrıcalıkları yükseltmek için rastgele yazma işlemini **kötüye kullanabileceği** diğer bölümleri kontrol edin.
+Bir saldırganın **keyfi yazma yetkisini kötüye kullanarak ayrıcalıklarını yükseltebileceği** diğer bölümleri inceleyin.
 
-### `O_NOFOLLOW` ile açma
+### <span class="translation-source-anchor" id="o_nofollow-ile-açma"></span><span class="translation-source-anchor" id="open-o_nofollow"></span>`O_NOFOLLOW` kullanın
 
-[`open(2)`](https://keith.github.io/xcode-man-pages/open.2.html) sayfasına göre: *"Maskede `O_NOFOLLOW` kullanılmışsa ve `open()`'a geçirilen hedef dosya bir symbolic link ise `open()` başarısız olur."* Yalnızca **son** bileşen kontrol edilir; tüm **ara** bileşenler çözümlenmeye ve takip edilmeye devam eder. Bu nedenle, bir yazma işlemini `O_NOFOLLOW` ile "koruyan" bir geliştiriciye, hedef yolun herhangi bir **üst dizinine** symlink yerleştirilerek hâlâ saldırılabilir.<sup>[[3]](#references)</sup>
+[`open(2)`](https://keith.github.io/xcode-man-pages/open.2.html)'ye göre: *"Maskede `O_NOFOLLOW` kullanılmışsa ve `open()`'e geçirilen hedef dosya sembolik bağlantıysa `open()` başarısız olur."* Yalnızca **son** bileşen denetlenir — her **ara** bileşen yine de çözümlenir ve izlenir. Dolayısıyla yazma işlemini `O_NOFOLLOW` ile “koruyan” bir geliştiriciye, hedef yolun herhangi bir **üst dizinine** sembolik bağlantı yerleştirilerek yine saldırılabilir.<sup>[[3]](#references)</sup>
 
 Aynı man sayfasında bu açığı gerçekten kapatan bayraklar belgelenmiştir:<sup>[[3]](#references)</sup>
 
-- **`O_NOFOLLOW_ANY`** — *"yola ait herhangi bir bileşen ... `open()`'a geçirilen yolda bir symbolic link ise `open()` başarısız olur."*
-- **`O_RESOLVE_BENEATH`** — *"belirtilen yol çözümlemesi fd ile ilişkili dizinin dışına çıkarsa `openat()` başarısız olur."*
+- **`O_NOFOLLOW_ANY`** — *"... `open()`'e geçirilen yolun herhangi bir bileşeni sembolik bağlantıysa `open()` başarısız olur."*
+- **`O_RESOLVE_BENEATH`** — *"... belirtilen yol çözümlemesi fd ile ilişkilendirilmiş dizinin dışına çıkarsa `openat()` başarısız olur."*
 
-Aksi hâlde, önceden doğruladığınız bir dizin FD'sine göreli `openat()` kullanmak veya `realpath()` + yeniden doğrulama yapmak, yolun ortasında gerçekleşen symlink değişikliklerini durdurmanın diğer yollarıdır.
+Aksi hâlde, önceden doğruladığınız bir dizin FD'sine göreli olarak `openat()` kullanmak veya `realpath()` ile yolu alıp yeniden doğrulamak, yolun ortasındaki sembolik bağlantı değişikliklerini engellemenin geriye kalan yollarıdır.
 
 ## .fileloc
 
-**`.fileloc`** uzantılı dosyalar başka uygulamalara veya ikili dosyalara işaret edebilir; böylece açıldıklarında uygulama/ikili dosya çalıştırılır.\
+**`.fileloc`** uzantılı dosyalar başka uygulamalara veya ikili dosyalara işaret edebilir; bu nedenle açıldıklarında çalıştırılacak olan uygulama/ikili dosyadır.\
 Örnek:
 
 ```xml
@@ -81,20 +81,20 @@ Aksi hâlde, önceden doğruladığınız bir dizin FD'sine göreli `openat()` k
 </plist>
 ```
 
-## Dosya Tanımlayıcıları
+## <span class="translation-source-anchor" id="dosya-tanımlayıcıları"></span><span class="translation-source-anchor" id="file-descriptors"></span>Dosya tanıtıcıları
 
-### Leak FD (no `O_CLOEXEC`)
+### <span class="translation-source-anchor" id="leak-fd-no-o_cloexec"></span>FD sızıntısı (`O_CLOEXEC` yok)
 
-`open` çağrısında `O_CLOEXEC` bayrağı yoksa dosya tanımlayıcısı alt süreç tarafından devralınır. Dolayısıyla ayrıcalıklı bir süreç ayrıcalıklı bir dosyayı açıp saldırganın kontrolündeki bir süreci çalıştırırsa saldırgan **ayrıcalıklı dosyanın FD’sini devralır**.
+`open` çağrısında `O_CLOEXEC` bayrağı yoksa dosya tanıtıcısı alt sürece miras kalır. Dolayısıyla ayrıcalıklı bir süreç ayrıcalıklı bir dosyayı açıp saldırganın denetimindeki bir süreci çalıştırırsa saldırgan, **ayrıcalıklı dosyanın FD'sini devralır**.
 
-Bunun klasik örneği **OS X 10.10’daki `DYLD_PRINT_TO_FILE` LPE**’sidir ([SektionEins](https://www.sektioneins.de/en/blog/15-07-07-dyld_print_to_file_lpe.html)):<sup>[[4]](#references)</sup>
+Bunun en bilinen örneği, **OS X 10.10'daki `DYLD_PRINT_TO_FILE` LPE'sidir** ([SektionEins](https://www.sektioneins.de/en/blog/15-07-07-dyld_print_to_file_lpe.html)):<sup>[[4]](#references)</sup>
 
-- `dyld`, söz konusu değişken `processDyldEnvironmentVariable()` dışında ayrıştırıldığı için **restricted (suid root) binary’lerde** bile `DYLD_PRINT_TO_FILE=/path` değerini dikkate alıyordu.
-- `open(loggingPath, O_WRONLY | O_CREAT | O_APPEND, 0644)` çağrısını yaparak **istenen bir konumda root sahipliğinde bir dosya oluşturuyordu**.
-- FD **hiç kapatılmıyor ve close-on-exec bayrağı taşımıyordu**, bu yüzden suid binary’nin her alt süreci **root sahipliğindeki bir dosyaya yazma yetkili FD’yi devralıyordu**.
-- Örneğin `DYLD_PRINT_TO_FILE=/etc/target suid_binary` komutunu çalıştırıp ardından alt süreçte devralınan FD numarasını okumak, root sahipliğindeki bir dosyaya istenen veriyi yazmayı sağlıyordu; `fcntl(fd, F_SETFL, 0)` ile `O_APPEND` bile temizlenerek dosyanın sonuna eklemek yerine üzerine yazılabiliyordu.
+- `dyld`, **kısıtlı (suid root) ikili dosyalarda** bile `DYLD_PRINT_TO_FILE=/path` değerini dikkate alıyordu; çünkü bu değişken, `processDyldEnvironmentVariable()` dışında ayrıştırılıyordu.
+- `open(loggingPath, O_WRONLY | O_CREAT | O_APPEND, 0644)` çağrısını yaparak **istenen herhangi bir yolda root sahipliğinde bir dosya oluşturuyordu**.
+- FD **hiç kapatılmıyor ve close-on-exec bayrağı taşımıyordu**; bu nedenle suid ikili dosyanın her alt süreci **root sahipliğinde bir dosyaya yazma yetkisi olan FD'yi** devralıyordu.
+- Örneğin `DYLD_PRINT_TO_FILE=/etc/target suid_binary` komutunu çalıştırıp ardından alt süreçte devralınan FD numarasını okumak, root sahipliğinde dosyalara istenen yere yazma olanağı sağlıyordu; `fcntl(fd, F_SETFL, 0)` çağrısı, ekleme yerine üzerine yazılmasını sağlamak için `O_APPEND` bayrağını bile temizliyordu.
 
-Ayrıcalıklı bir süreç, **`exec` çağrısıyla** kontrolünüzdeki bir şeyi çalıştırmadan önce dosya açtığında (yardımcı araçlar, `$EDITOR` üzerinden çağrılan `crontab` benzeri düzenleyiciler, ortam değişkenindeki bir yoldan açılan günlük/hata ayıklama dosyaları...) aynı durum ortaya çıkar. Devraldığınız FD’leri şu komutla listeleyin:
+Aynı durum, ayrıcalıklı bir süreç denetiminizdeki bir şeyi `exec` etmeden **önce** bir dosya açtığında da ortaya çıkar (yardımcı araçlar, `$EDITOR` aracılığıyla çağrılan `crontab` tarzı düzenleyiciler, ortam değişkeniyle belirtilen bir yoldan açılan günlük/hata ayıklama dosyaları...). Devraldığınız FD'leri şu komutla listeleyin:
 
 ```bash
 # From inside the child process
@@ -103,19 +103,19 @@ ls -l /dev/fd/
 lsof -p $$
 ```
 
-2'den büyük olup kendiniz açamadığınız bir dosyaya işaret eden her şey, arbitrary-write (veya arbitrary-read) primitive'dir.
+Kendiniz açamadığınız bir dosyayı gösteren `2`'den büyük herhangi bir değer, istenen yere yazma (veya istenen yerden okuma) olanağı sağlayan bir ilkeldir.
 
-## Quarantine xattrs hilelerinden kaçının
+## <span class="translation-source-anchor" id="quarantine-xattrs-hilelerinden-kaçının"></span><span class="translation-source-anchor" id="avoid-quarantine-xattrs-tricks"></span>Karantina xattr hilelerinden kaçının
 
-### Kaldırın
+### <span class="translation-source-anchor" id="remove-it"></span>Kaldırın
 
 ```bash
 xattr -d com.apple.quarantine /path/to/file_or_app
 ```
 
-### uchg / uchange / uimmutable flag
+### <span class="translation-source-anchor" id="uchg--uchange--uimmutable-flag"></span>uchg / uchange / uimmutable bayrağı
 
-Bir dosya/klasör bu değiştirilemez özniteliğe sahipse üzerine xattr eklemek mümkün olmaz.
+Bir dosya/klasör bu değiştirilemez özniteliğe sahipse üzerine xattr eklemek mümkün olmaz
 
 ```bash
 echo asd > /tmp/asd
@@ -127,11 +127,11 @@ ls -lO /tmp/asd
 # check the "uchg" in the output
 ```
 
-### xattr desteği olmayan dosya sistemleri
+### <span class="translation-source-anchor" id="file-systems-without-xattr-support"></span>xattr desteği olmayan dosya sistemleri
 
-macOS'un bağlayabildiği her dosya sistemi **genişletilmiş öznitelikleri** yerel olarak saklamaz. HFS+ ve APFS saklar; **FAT32, exFAT ve (çoğu) NFS bağlaması saklamaz** — macOS bunları `._<filename>` adlı bir **AppleDouble** yan dosyası yazarak taklit eder ([The Eclectic Light Company](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)).<sup>[[5]](#references)</sup>
+macOS'un bağlayabildiği her dosya sistemi **genişletilmiş öznitelikleri** yerel olarak saklamaz. HFS+ ve APFS saklar; **FAT32, exFAT ve (çoğu) NFS bağlaması saklamaz** — macOS bunları, `._<filename>` adlı bir **AppleDouble** yan dosyası yazarak taklit eder ([The Eclectic Light Company](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)).<sup>[[5]](#references)</sup>
 
-Bu, quarantine için önemlidir; çünkü xattr yalnızca aynı birime gerçekten **yazılıp geri okunabiliyorsa** korunur:
+Bu, karantina açısından önemlidir; çünkü xattr yalnızca aynı birime gerçekten yazılıp **geri okunabiliyorsa** korunur:
 
 ```bash
 # Check whether a mount point round-trips xattrs at all
@@ -140,21 +140,21 @@ xattr -p com.apple.quarantine /Volumes/SOMEUSB/file
 ls -a /Volumes/SOMEUSB/          # look for the ._file AppleDouble companion
 ```
 
-Volume daha sonra `._` companion dosyasını yok sayan bir yoldan okunursa (veya companion dosyası kaldırılırsa/silinirse), dosya **quarantine flag olmadan** gelir — quarantine uygulanmamış bir `.app`, App Sandbox'tan kaçmak için yeterlidir; bu konu [macOS Sandbox Debug & Bypass](../macos-sandbox/macos-sandbox-debug-and-bypass/README.md#bypassing-quarantine-attribute) bölümünde ele alınmıştır.
+Birim daha sonra `._` eşlikçi dosyasını yok sayan bir yol üzerinden okunursa (ya da eşlikçi dosya kaldırılır/silinirse), dosya **karantina bayrağı olmadan** gelir — ve karantinaya alınmamış bir `.app`, App Sandbox'tan kaçmak için yeterlidir; [macOS Sandbox Hata Ayıklama ve Atlatma](../macos-sandbox/macos-sandbox-debug-and-bypass/README.md#bypassing-quarantine-attribute) bölümünde ele alınmıştır.
 
-### `writeextattr` ACL ve AppleDouble quarantine davranışı
+### <span class="translation-source-anchor" id="writeextattr-acl-ve-appledouble-quarantine-davranışı"></span><span class="translation-source-anchor" id="writeextattr-acl-and-appledouble-quarantine-behavior"></span>writeextattr ACL ve AppleDouble karantina davranışı
 
-`writeextattr` ACL örneği, `com.apple.acl.text` AppleDouble mekanizması ve sidecar oluşturma ve doğrulama adımları için bkz. [AppleDouble/ACL quarantine bypass reproduction](macos-appledouble-acl-quarantine-bypass.md).
+`writeextattr` ACL örneği, `com.apple.acl.text` AppleDouble mekanizması ve yan dosyanın oluşturulması ile doğrulanması adımları için [AppleDouble/ACL karantina atlatma tekrarı](macos-appledouble-acl-quarantine-bypass.md) bölümüne bakın.
 
-## İmza kontrollerini atlatma
+## <span class="translation-source-anchor" id="imza-kontrollerini-atlatma"></span><span class="translation-source-anchor" id="bypass-signature-checks"></span>İmza denetimlerini atlatma
 
-### Platform binary kontrollerini atlatma
+### <span class="translation-source-anchor" id="platform-binary-kontrollerini-atlatma"></span><span class="translation-source-anchor" id="bypass-platform-binaries-checks"></span>Platform ikili dosyası denetimlerini atlatma
 
-Bazı güvenlik kontrolleri, örneğin bir XPC servisine bağlanmaya izin vermek için, binary'nin **platform binary** olup olmadığını kontrol eder. Ancak, https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/ adresinde açıklandığı gibi, bir platform binary'si (ör. /bin/ls) edinip `DYLD_INSERT_LIBRARIES` ortam değişkeniyle dyld üzerinden exploit enjekte ederek bu kontrolü atlatmak mümkündür.<sup>[[7]](#references)</sup>
+Bazı güvenlik denetimleri, örneğin bir XPC hizmetine bağlanmaya izin vermek için, ikili dosyanın **platform ikili dosyası** olup olmadığını kontrol eder. Ancak https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/ içindeki atlatma örneğinde gösterildiği üzere, bir platform ikili dosyası (ör. /bin/ls) edinip en env değişkenini kullanarak dyld üzerinden açığı enjekte ederek bu denetimi atlatmak mümkündür `DYLD_INSERT_LIBRARIES` değişkeniyle.<sup>[[7]](#references)</sup>
 
-### `CS_REQUIRE_LV` ve `CS_FORCED_LV` flag'lerini atlatma
+### <span class="translation-source-anchor" id="cs_require_lv-ve-cs_forced_lv-flaglerini-atlatma"></span><span class="translation-source-anchor" id="bypass-flags-cs_require_lv-and-cs_forced_lv"></span>`CS_REQUIRE_LV` ve `CS_FORCED_LV` bayraklarını atlatma
 
-Çalışan bir binary'nin aşağıdaki gibi bir kodla kendi flag'lerini değiştirerek kontrolleri atlatması mümkündür:<sup>[[7]](#references)</sup>
+Çalışan bir ikili dosyanın aşağıdaki gibi bir kod kullanarak denetimleri atlatmak için kendi bayraklarını değiştirmesi mümkündür:<sup>[[7]](#references)</sup>
 
 ```c
 // Code from https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/
@@ -171,11 +171,11 @@ NSLog(@"=====Inject successfully into %d(%@), csflags=0x%x", pid, exePath, statu
 
 
 
-## Code Signatures Atlatma
+## <span class="translation-source-anchor" id="code-signatures-atlatma"></span><span class="translation-source-anchor" id="bypass-code-signatures"></span>Kod imzalarını atlatma
 
-Bundle'lar, bundle içindeki her bir **dosyanın** **hash**'ini içeren **`_CodeSignature/CodeResources`** dosyasını içerir. CodeResources'ın hash'inin de **çalıştırılabilir dosyaya gömülü** olduğunu unutmayın; bu nedenle ona da müdahale edemeyiz.
+Paketler, **`_CodeSignature/CodeResources`** dosyasını içerir; bu dosya **paketin** içindeki her bir **dosyanın** **karmasını** içerir. CodeResources karmasının ayrıca **çalıştırılabilir dosyaya gömülü** olduğunu unutmayın; dolayısıyla onu da değiştiremeyiz.
 
-Ancak imzası denetlenmeyen bazı dosyalar vardır. Bunlar plist'te `omit` anahtarına sahip dosyalardır, örneğin:
+Ancak imzası denetlenmeyen bazı dosyalar vardır; plist'te omit anahtarı bulunan dosyalar, örneğin:
 
 ```xml
 <dict>
@@ -221,15 +221,15 @@ Ancak imzası denetlenmeyen bazı dosyalar vardır. Bunlar plist'te `omit` anaht
 </dict>
 ```
 
-Bir kaynağın imzasını cli üzerinden hesaplamak mümkündür:
+Bir kaynağın imzasını CLI üzerinden şu komutla hesaplamak mümkündür:
 
 ```bash
 openssl dgst -binary -sha1 /System/Cryptexes/App/System/Applications/Safari.app/Contents/Resources/AppIcon.icns | openssl base64
 ```
 
-## dmg'leri mount etme
+## <span class="translation-source-anchor" id="dmgleri-mount-etme"></span><span class="translation-source-anchor" id="mount-dmgs"></span>DMG'leri bağlama
 
-Bir kullanıcı, mevcut bazı klasörlerin üzerine bile özel olarak oluşturulmuş bir dmg mount edebilir. Özel içerikli bir dmg paketi şu şekilde oluşturulabilir:
+Kullanıcı, mevcut bazı klasörlerin üzerine bile özel olarak oluşturulmuş bir DMG bağlayabilir. Özel içerikli bir DMG paketini şöyle oluşturabilirsiniz:
 
 ```bash
 # Create the volume
@@ -252,20 +252,20 @@ hdiutil detach /private/tmp/mnt 1>/dev/null
 hdiutil create -srcfolder justsome.app justsome.dmg
 ```
 
-Genellikle macOS, diskleri `com.apple.DiskArbitrarion.diskarbitrariond` Mach servisiyle iletişim kurarak bağlar (`/usr/libexec/diskarbitrationd` tarafından sağlanır). LaunchDaemons plist dosyasına `-d` parametresi eklenip servis yeniden başlatılırsa, günlükleri `/var/log/diskarbitrationd.log` dosyasına kaydeder.\
-Ancak `hdik` ve `hdiutil` gibi araçları kullanarak doğrudan `com.apple.driver.DiskImages` kext'iyle iletişim kurmak mümkündür.
+Genellikle macOS, diski `com.apple.DiskArbitrarion.diskarbitrariond` Mach hizmetiyle iletişim kurarak bağlar (`/usr/libexec/diskarbitrationd` tarafından sağlanır). LaunchDaemons plist dosyasına `-d` parametresini ekleyip yeniden başlatırsanız, günlükleri `/var/log/diskarbitrationd.log` dosyasına kaydeder.\
+Ancak `hdik` ve `hdiutil` gibi araçları kullanarak `com.apple.driver.DiskImages` kext'iyle doğrudan iletişim kurmak mümkündür.
 
-## Rastgele Yazmalar
+## <span class="translation-source-anchor" id="rastgele-yazmalar"></span><span class="translation-source-anchor" id="arbitrary-writes"></span>Keyfî Yazma
 
-### Periyodik sh script'leri
+### <span class="translation-source-anchor" id="periyodik-sh-scriptleri"></span><span class="translation-source-anchor" id="periodic-sh-scripts"></span>Periyodik kabuk betikleri
 
-Script'iniz **shell script** olarak yorumlanabiliyorsa, her gün çalıştırılacak **`/etc/periodic/daily/999.local`** shell script'inin üzerine yazabilirsiniz.
+Betığınız bir **kabuk betiği** olarak yorumlanabiliyorsa, her gün çalıştırılacak **`/etc/periodic/daily/999.local`** kabuk betiğinin üzerine yazabilirsiniz.
 
-Bu script'in çalıştırılmasını **taklit etmek** için şunu kullanabilirsiniz: **`sudo periodic daily`**
+Bu betiğin çalıştırılmasını şu komutla **taklit** edebilirsiniz: **`sudo periodic daily`**
 
-### Daemons
+### <span class="translation-source-anchor" id="daemons"></span>Arka plan hizmetleri
 
-Şu örnekteki gibi, rastgele bir script çalıştıran plist ile rastgele bir **LaunchDaemon** yazın: **`/Library/LaunchDaemons/xyz.hacktricks.privesc.plist`**
+**`/Library/LaunchDaemons/xyz.hacktricks.privesc.plist`** gibi keyfî bir **LaunchDaemon** yazıp, plist dosyasında aşağıdaki gibi keyfî bir betiği çalıştıracak şekilde yapılandırın:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -284,21 +284,21 @@ Bu script'in çalıştırılmasını **taklit etmek** için şunu kullanabilirsi
 </plist>
 ```
 
-Just generate the script `/Applications/Scripts/privesc.sh` with the **commands** you would like to run as root.
+Yönetici olarak çalıştırmak istediğiniz **komutları** içeren `/Applications/Scripts/privesc.sh` betiğini oluşturmanız yeterlidir.
 
-### Sudoers Dosyası
+### <span class="translation-source-anchor" id="sudoers-file"></span>Sudoers Dosyası
 
-**arbitrary write** yetkiniz varsa, kendinize **sudo** ayrıcalıkları vermek için **`/etc/sudoers.d/`** klasöründe bir dosya oluşturabilirsiniz.
+**Keyfî yazma** izniniz varsa, kendinize **sudo** ayrıcalıkları vermek için **`/etc/sudoers.d/`** klasöründe bir dosya oluşturabilirsiniz.
 
-### PATH Dosyaları
+### <span class="translation-source-anchor" id="path-files"></span>PATH dosyaları
 
-**`/etc/paths`** dosyası, PATH ortam değişkenini oluşturan başlıca yerlerden biridir. Bu dosyanın üzerine yazmak için root olmanız gerekir; ancak **privileged process** tarafından tam yolu belirtilmeden bir **command** çalıştırılıyorsa, bu dosyayı değiştirerek onu **hijack** edebilirsiniz.
+**`/etc/paths`** dosyası, PATH ortam değişkenini oluşturan başlıca yerlerden biridir. Bu dosyanın üzerine yazmak için yönetici olmanız gerekir; ancak **ayrıcalıklı bir süreçten** bir betik **tam yolunu belirtmeden bir komut** çalıştırıyorsa, bu dosyayı değiştirerek komutu **ele geçirebilirsiniz** .
 
-Ayrıca, **`/etc/paths.d`** içinde dosyalar oluşturarak **PATH** ortam değişkenine yeni klasörler ekleyebilirsiniz.
+`PATH` ortam değişkenine yeni klasörler eklemek için **`/etc/paths.d`** içine de dosyalar yazabilirsiniz.
 
 ### cups-files.conf
 
-Bu teknik [bu writeup'ta](https://www.kandji.io/blog/macos-audit-story-part1) kullanılmıştır.<sup>[[8]](#references)</sup>
+Bu teknik [bu yazıda](https://www.kandji.io/blog/macos-audit-story-part1) kullanılmıştır.<sup>[[8]](#references)</sup>
 
 Aşağıdaki içeriğe sahip `/etc/cups/cups-files.conf` dosyasını oluşturun:
 
@@ -308,24 +308,24 @@ LogFilePerm 777
 <some junk>
 ```
 
-Bu işlem, izinleri 777 olan `/etc/sudoers.d/lpe` dosyasını oluşturur. Sondaki fazladan içerik, hata günlüğünün oluşturulmasını tetiklemek içindir.
+Bu işlem, 777 izinlerine sahip `/etc/sudoers.d/lpe` dosyasını oluşturur. Sondaki fazladan gereksiz içerik, hata günlüğünün oluşturulmasını tetiklemek içindir.
 
-Ardından, ayrıcalıkları yükseltmek için gereken yapılandırmayı `/etc/sudoers.d/lpe` dosyasına yazın; örneğin `%staff ALL=(ALL) NOPASSWD:ALL`.
+Ardından, `/etc/sudoers.d/lpe` dosyasına ayrıcalıkları yükseltmek için gereken yapılandırmayı, örneğin `%staff ALL=(ALL) NOPASSWD:ALL`, yazın.
 
-Sonra, `cupsctl` komutunu çağırarak yeni sudoers dosyasının geçerli olmasını sağlamak için `/etc/cups/cups-files.conf` dosyasını yeniden düzenleyip `LogFilePerm 700` satırını ekleyin.
+Ardından `/etc/cups/cups-files.conf` dosyasını yeniden düzenleyip `LogFilePerm 700` değerini belirtin; böylece `cupsctl` komutunu çağırarak yeni sudoers dosyasını geçerli hâle getirebilirsiniz.
 
-### Sandbox Escape
+### <span class="translation-source-anchor" id="sandbox-escape"></span>Sandbox'tan Kaçış
 
-FS arbitrary write ile macOS sandbox'ından kaçmak mümkündür. Bazı örnekler için [macOS Auto Start](../../../../macos-auto-start-locations.md) sayfasına bakın. Yaygın yöntemlerden biri, başlangıçta bir komut çalıştıran bir Terminal tercih dosyasını `~/Library/Preferences/com.apple.Terminal.plist` konumuna yazmak ve bunu `open` kullanarak çağırmaktır.
+Dosya sisteminde keyfî yazma izniyle macOS sandbox'ından kaçmak mümkündür. Bazı örnekler için [macOS Otomatik Başlatma](../../../../macos-auto-start-locations.md) sayfasına bakın; yaygın yöntemlerden biri, başlangıçta bir komut çalıştıran bir Terminal tercih dosyasını `~/Library/Preferences/com.apple.Terminal.plist` konumuna yazıp `open` komutuyla çağırmaktır.
 
-## Diğer kullanıcılar olarak yazılabilir dosyalar oluşturma
+## <span class="translation-source-anchor" id="generate-writable-files-as-other-users"></span>Diğer kullanıcılar olarak yazılabilir dosyalar oluşturma
 
-Çok yaygın bir privesc primitive'i, **ayrıcalıklı bir sürecin denetiminizdeki bir dizinde sizin için dosya oluşturmasını** sağlamak ve ardından bu dosya üzerinde **yazma erişimini** korumaktır. Bunun için iki şey gerekir:
+Çok yaygın bir ayrıcalık yükseltme yöntemi, **ayrıcalıklı bir işlemin sizin için bir dosya oluşturmasını** kendi denetiminizdeki bir dizinde sağlamak ve ardından bu dosya üzerinde **yazma erişimini** korumaktır. Bunun için iki bileşen gerekir:
 
 1. Sahibi olduğunuz (veya **devralınabilir bir ACL** ayarlayabildiğiniz) bir dizin; böylece içinde oluşturulan her şey izinlerinizi devralır.
-2. Genellikle bir hata ayıklama/günlükleme ortam değişkeni, yapılandırma dosyası veya yardımcı programın XPC API'si aracılığıyla, **nerede** dosya oluşturacağı söylenebilen ayrıcalıklı/`suid` bir süreç.
+2. Dosyanın **nerede** oluşturulacağının söylenebildiği ayrıcalıklı/`suid` bir işlem — genellikle bir hata ayıklama/günlükleme ortam değişkeni, yapılandırma dosyası veya bir yardımcı programın XPC API'si aracılığıyla.
 
-**Devralınabilir ACL** kısmı, dosya başka bir kullanıcıya ait olsa bile onu yazılabilir kılar. `file_inherit` / `directory_inherit` devralma bayrakları [`chmod(1)`](https://keith.github.io/xcode-man-pages/chmod.1.html) içinde belgelenmiştir:<sup>[[2]](#references)</sup>
+Oluşturulan dosyanın başka bir kullanıcıya ait olmasına rağmen sizin tarafınızdan yazılabilir olmasını sağlayan, **devralınabilir ACL** kısmıdır. `file_inherit` / `directory_inherit` devralma bayrakları [`chmod(1)`](https://keith.github.io/xcode-man-pages/chmod.1.html) belgesinde açıklanmıştır:<sup>[[2]](#references)</sup>
 
 ```bash
 DIRNAME=/tmp/inherit_test
@@ -337,13 +337,13 @@ chmod +a "$(whoami) allow read,write,append,execute,readattr,writeattr,readextat
 ls -lde "$DIRNAME"   # confirm the ACE is present
 ```
 
-Artık ayrıcalıklı bir işlemin `$DIRNAME` içinde oluşturduğu her dosya **sizin tarafınızdan yazılabilir**. Bu dizin daha sonra **root olarak çalıştırılan** bir konumsa (`/etc/periodic/*`, `/etc/cron.d`, `/etc/sudoers.d`, bir LaunchDaemon dizini...), bu doğrudan root yetkisi yükseltmesi sağlar. Dosyayı ele geçirdikten sonra içine ne yazmanız gerektiğini öğrenmek için yukarıdaki [Sudoers File](#sudoers-file) ve [cups-files.conf](#cups-filesconf) bölümlerine bakın.
+Artık ayrıcalıklı bir işlemin `$DIRNAME` içinde oluşturduğu her dosya **sizin tarafınızdan yazılabilir**. Bu dizin daha sonra **root olarak yürütülen** bir konumsa (`/etc/periodic/*`, `/etc/cron.d`, `/etc/sudoers.d`, bir LaunchDaemon dizini...), bu doğrudan root yetkilerinin yükseltilmesini sağlar. Dosyayı aldıktan sonra içine ne yazacağınız için yukarıdaki [Sudoers Dosyası](#sudoers-file) ve [cups-files.conf](#cups-filesconf) bölümlerine bakın.
 
-“Bir ortam değişkeni root işleminin dosya oluşturmasına neden olur ve dosya tanıtıcısı size sızar” zincirinin baştan sona işlendiği bir örnek için yukarıdaki [Leak FD (no `O_CLOEXEC`)](#leak-fd-no-o_cloexec) bölümüne bakın.
+"Ortam değişkeni root işleminin bir dosya oluşturmasını sağlar ve FD size sızar" zincirinin baştan sona işlendiği bir örnek için yukarıdaki [FD sızıntısı (`O_CLOEXEC` yok)](#leak-fd-no-o_cloexec) bölümüne bakın.
 
-## POSIX Shared Memory
+## <span class="translation-source-anchor" id="posix-shared-memory"></span>POSIX Paylaşımlı Bellek
 
-**POSIX shared memory**, POSIX uyumlu işletim sistemlerindeki işlemlerin ortak bir bellek alanına erişmesini sağlayarak diğer işlemler arası iletişim yöntemlerine kıyasla daha hızlı iletişim kurulmasına olanak tanır. Bu yöntem, `shm_open()` ile bir shared memory nesnesi oluşturmayı veya açmayı, `ftruncate()` ile boyutunu ayarlamayı ve `mmap()` kullanarak işlemin adres alanına eşlemeyi içerir. İşlemler daha sonra bu bellek alanından doğrudan okuyabilir ve buraya yazabilir. Eşzamanlı erişimi yönetmek ve veri bozulmasını önlemek için genellikle mutex veya semaphore gibi senkronizasyon mekanizmaları kullanılır. Son olarak işlemler, `munmap()` ve `close()` ile shared memory eşlemesini kaldırır ve bağlantıyı kapatır; isteğe bağlı olarak `shm_unlink()` ile bellek nesnesini kaldırır. Bu sistem, birden fazla işlemin paylaşılan verilere hızla erişmesi gereken ortamlarda verimli ve hızlı IPC için özellikle etkilidir.
+**POSIX paylaşımlı bellek** , POSIX uyumlu işletim sistemlerindeki işlemlerin ortak bir bellek alanına erişmesini sağlayarak diğer işlemler arası iletişim yöntemlerine kıyasla daha hızlı iletişimi mümkün kılar. Bu yöntem, `shm_open()` ile bir paylaşımlı bellek nesnesi oluşturmayı veya açmayı, boyutunu `ftruncate()` ile ayarlamayı ve `mmap()` kullanarak işlemin adres alanına eşlemeyi içerir. İşlemler daha sonra bu bellek alanından doğrudan okuyabilir ve buraya yazabilir. Eşzamanlı erişimi yönetmek ve verilerin bozulmasını önlemek için genellikle mutex veya semafor gibi eşitleme mekanizmaları kullanılır. Son olarak işlemler, paylaşımlı belleğin eşlemesini kaldırıp belleği `munmap()` ve `close()` ile kapatır; isteğe bağlı olarak bellek nesnesini `shm_unlink()` ile kaldırır. Bu sistem, birden fazla işlemin paylaşılan verilere hızla erişmesi gereken ortamlarda verimli ve hızlı IPC için özellikle etkilidir.
 
 <details>
 
@@ -441,24 +441,24 @@ int main() {
 
 </details>
 
-## macOS Korunan Dosya Tanımlayıcıları
+## <span class="translation-source-anchor" id="macos-korunan-dosya-tanımlayıcıları"></span><span class="translation-source-anchor" id="macos-guarded-descriptors"></span>macOS Korunan Tanımlayıcıları
 
-**macOSCguarded tanımlayıcıları**, kullanıcı uygulamalarındaki **file descriptor işlemlerinin** güvenliğini ve güvenilirliğini artırmak için macOS'te sunulan bir güvenlik özelliğidir. Bu korumalı tanımlayıcılar, file descriptor'larla ilişkilendirilen ve kernel tarafından uygulanan belirli kısıtlamaları veya "korumaları" tanımlama olanağı sağlar.
+**macOS korumalı tanımlayıcıları** , kullanıcı uygulamalarındaki **dosya tanımlayıcısı işlemlerinin** güvenliğini ve güvenilirliğini artırmak amacıyla macOS'te kullanıma sunulan bir güvenlik özelliğidir. Bu korumalı tanımlayıcılar, dosya tanımlayıcılarıyla belirli kısıtlamaları veya "korumaları" ilişkilendirmenin bir yolunu sunar; bu kısıtlamalar çekirdek tarafından uygulanır.
 
-Bu özellik, **yetkisiz dosya erişimi** veya **race condition** gibi bazı güvenlik açıklarını önlemek için özellikle kullanışlıdır. Bu açıklar, örneğin bir thread'in dosya açıklamasına erişmesiyle **başka bir savunmasız thread'e bu dosyaya erişim olanağı vermesi** ya da bir file descriptor'ın savunmasız bir alt süreç tarafından **devralınması** durumlarında ortaya çıkar. Bu işlevlerle ilgili bazı fonksiyonlar şunlardır:
+Bu özellik, **yetkisiz dosya erişimi** veya **yarış koşulları** gibi bazı güvenlik açığı türlerini önlemede özellikle kullanışlıdır. Bu güvenlik açıkları, örneğin bir iş parçacığının dosya açıklamasına erişirken **başka bir savunmasız iş parçacığına bu dosya açıklamasına erişim vermesi** ya da bir dosya tanımlayıcısının savunmasız bir alt süreç tarafından **devralınması** durumunda ortaya çıkar. Bu işlevle ilgili bazı fonksiyonlar şunlardır:
 
-- `guarded_open_np`: Bir guard ile file descriptor açar
-- `guarded_close_np`: File descriptor'ı kapatır
-- `change_fdguard_np`: Bir tanımlayıcıdaki guard işaretlerini değiştirir (guard korumasını kaldırmak da dahil)
+- `guarded_open_np`: Korumalı bir dosya tanımlayıcısı açar
+- `guarded_close_np`: Tanımlayıcıyı kapatır
+- `change_fdguard_np`: Bir dosya tanımlayıcısındaki koruma bayraklarını değiştirir (korumayı kaldırmak da dâhil)
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [POSIX.1-2024 — Temel Tanımlar, Böl. 4 (Dosya Erişim İzinleri, Dizin Koruması, Yol Adı Çözümleme)](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)
-- [2] [`chmod(1)` man sayfası](https://keith.github.io/xcode-man-pages/chmod.1.html) (directory search/execute bit, ACL inheritance flags)
+- [1] [POSIX.1-2024 — Temel Tanımlar, Bölüm 4 (Dosya Erişim İzinleri, Dizin Koruması, Yol Adı Çözümleme)](https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap04.html)
+- [2] [`chmod(1)` man sayfası](https://keith.github.io/xcode-man-pages/chmod.1.html) (dizin arama/yürütme biti, ACL devralma bayrakları)
 - [3] [`open(2)` man sayfası](https://keith.github.io/xcode-man-pages/open.2.html) (`O_NOFOLLOW`, `O_NOFOLLOW_ANY`, `O_RESOLVE_BENEATH`)
-- [4] [SektionEins - OS X 10.10 DYLD_PRINT_TO_FILE Yerel Yetki Yükseltme](https://www.sektioneins.de/en/blog/15-07-07-dyld_print_to_file_lpe.html) (leaked FD without close-on-exec)
-- [5] [The Eclectic Light Company - Hangi dosya sistemleri ve cloud hizmetleri genişletilmiş öznitelikleri korur?](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)
+- [4] [SektionEins - OS X 10.10 DYLD_PRINT_TO_FILE Yerel Yetki Yükseltme](https://www.sektioneins.de/en/blog/15-07-07-dyld_print_to_file_lpe.html) (close-on-exec olmadan sızdırılan FD)
+- [5] [The Eclectic Light Company - Hangi dosya sistemleri ve bulut hizmetleri genişletilmiş öznitelikleri korur?](https://eclecticlight.co/2018/01/12/which-file-systems-and-cloud-services-preserve-extended-attributes/)
 - [7] [Mickey (Jhftss) - macOS Sandbox Kaçışlarında Yeni Bir Dönem](https://jhftss.github.io/A-New-Era-of-macOS-Sandbox-Escapes/)
-- [8] [Kandji - Apple Güvenlik Açıklarının Ortaya Çıkarılması: diskarbitrationd ve storagekitd Denetim Öyküsü, 1. Bölüm](https://www.kandji.io/blog/macos-audit-story-part1)
+- [8] [Kandji - Apple Güvenlik Açıklarının Ortaya Çıkarılması: diskarbitrationd ve storagekitd Denetim Hikâyesi, 1. Bölüm](https://www.kandji.io/blog/macos-audit-story-part1)
 
 {{#include ../../../../banners/hacktricks-training.md}}
