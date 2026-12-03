@@ -71,7 +71,7 @@ Wenn du nur Zugriff auf eine AD-Umgebung hast, aber keine Anmeldedaten/Sitzungen
 - **Das Netzwerk vergiften**
   - Anmeldedaten sammeln, indem du [**Dienste mit Responder imitierst**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)
   - Zugriff auf Hosts erhalten, indem du [**den Relay-Angriff ausnutzt**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack)
-  - Anmeldedaten sammeln, indem du **gefälschte** [**UPnP-Dienste mit evil-S**](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856) bereitstellst
+  - Anmeldedaten sammeln, indem du **gefälschte** [**UPnP-Dienste mit evil-S**](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856) bereitstellst
 - [**OSINT**](https://book.hacktricks.wiki/en/generic-methodologies-and-resources/external-recon-methodology/index.html):
   - Extrahiere Benutzernamen/Namen aus internen Dokumenten, sozialen Medien und Diensten (hauptsächlich Websites) innerhalb der Domänenumgebungen sowie aus öffentlich zugänglichen Quellen.
   - Wenn du die vollständigen Namen von Unternehmensmitarbeitern findest, kannst du verschiedene AD-**Benutzernamenskonventionen (**[**lies dies**](https://activedirectorypro.com/active-directory-user-naming-convention/)) ausprobieren. Die häufigsten Konventionen sind: _VornameNachname_, _Vorname.Nachname_, _VorNach_ (jeweils 3 Buchstaben), _Vor.Nach_, _VNachname_, _V.Nachname_, _NachnameVorname_, _Nachname.Vorname_, _NachnameV_, _Nachname.V_, 3 _zufällige Buchstaben und 3 zufällige Zahlen_ (abc123).
@@ -208,7 +208,7 @@ cat IT_Procedures.txt | grep Password: | cut -d' ' -f3 > passwords
 netexec smb <dc> -u usernames -p passwords --no-bruteforce --continue-on-success
 ```
 
-### <span class="translation-source-anchor" id="steal-ntlm-creds"></span>NTLM-Anmeldedaten stehlen
+### <span class="translation-source-anchor" id="steal-ntlm-creds"></span>NTLM-Zugangsdaten abgreifen
 
 Wenn Sie mit dem **anonymen oder Gastbenutzer** auf **andere PCs oder Freigaben zugreifen** können, könnten Sie **Dateien platzieren** (z. B. eine SCF-Datei), die bei einem Zugriff **eine NTLM-Authentifizierung bei Ihnen auslösen** , sodass Sie die **NTLM-Challenge** **stehlen** können, um sie zu knacken:
 
@@ -450,7 +450,7 @@ printnightmare.md
 
 ### <span class="translation-source-anchor" id="hash-extraction"></span>Hash-Extraktion
 
-Hoffentlich ist es Ihnen gelungen, mithilfe von **ein lokales Administratorkonto zu kompromittieren** – mit [AsRepRoast](asreproast.md), [Password Spraying](password-spraying.md), [Kerberoast](kerberoast.md), [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md) einschließlich Relay-Angriffen, [EvilSSDP](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md) und [lokaler Rechteausweitung](../windows-local-privilege-escalation/index.html).\
+Hoffentlich ist es Ihnen gelungen, mithilfe von **einigen kompromittierten lokalen Administratorkonten** [AsRepRoast](asreproast.md), [Password Spraying](password-spraying.md) und [Kerberoast](kerberoast.md) [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md) einschließlich Relay-Angriffen sowie [EvilSSDP](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md) zu verwenden und lokal [Berechtigungen zu erweitern](../windows-local-privilege-escalation/index.html).\
 Dann ist es an der Zeit, alle Hashes im Arbeitsspeicher und lokal auszulesen.\
 [**Lesen Sie auf dieser Seite mehr über verschiedene Methoden, an die Hashes zu gelangen.**](https://github.com/carlospolop/hacktricks/blob/master/windows-hardening/active-directory-methodology/broken-reference/README.md)
 
