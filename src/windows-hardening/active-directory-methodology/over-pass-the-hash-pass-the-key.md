@@ -103,7 +103,7 @@ This avoids overwriting the current session TGT and is usually safer than import
 
 ## References
 
-- [1] [Tarlogic - Kerberos (II): ¿Cómo atacar Kerberos?](https://www.tarlogic.com/es/blog/como-atacar-kerberos/)
+- [1] [Tarlogic - Kerberos (II): How to attack Kerberos?](https://www.tarlogic.com/blog/how-to-attack-kerberos/)
 - [2] [GhostPack - Rubeus (GitHub repository)](https://github.com/GhostPack/Rubeus)
 - [3] [Microsoft Learn - Detect and Remediate RC4 Usage in Kerberos](https://learn.microsoft.com/en-us/windows-server/security/kerberos/detect-remediate-rc4-kerberos)
 
