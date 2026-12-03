@@ -114,7 +114,7 @@ on:
         type: boolean
         default: false
       retry_generation:
-        description: "Backlog attempt number: 0 first try, 1 single retry"
+        description: "Backlog attempt number: 0 first try, 1 single retry (prior_rejects pages skip translation memory)"
         type: choice
         options: ['0', '1']
         default: '0'
@@ -146,8 +146,8 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 112c3d750a924adb935f98159cd9bd5335031b01
-  SEGMENT_CANARY_REF: 112c3d750a924adb935f98159cd9bd5335031b01
+  SHARED_TRANSLATOR_REF: 26ca4e7c595ba76140a3543227112c3207d6f677
+  SEGMENT_CANARY_REF: 26ca4e7c595ba76140a3543227112c3207d6f677
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
