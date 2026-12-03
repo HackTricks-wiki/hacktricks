@@ -71,7 +71,7 @@ AD 환경에 접근할 수 있지만 자격 증명/세션이 없다면 다음을
 - **네트워크 포이즈닝**
   - Responder로 서비스를 가장해 [**자격 증명을 수집하세요**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)
   - [**릴레이 공격을 악용해**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack) 호스트에 접근하세요
-  - [**evil-S**](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)로 가짜 UPnP 서비스를 **노출해** 자격 증명을 수집하세요.
+  - [**evil-S**](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)로 가짜 UPnP 서비스를 **노출해** 자격 증명을 수집하세요.
 - [**OSINT**](https://book.hacktricks.wiki/en/generic-methodologies-and-resources/external-recon-methodology/index.html):
   - 내부 문서, 소셜 미디어, 도메인 환경 내 서비스(주로 웹), 그리고 공개적으로 이용 가능한 정보에서 사용자 이름/이름을 추출하세요.
   - 회사 직원의 전체 이름을 알아냈다면, 여러 AD **사용자 이름 규칙(**[**여기에서 확인**](https://activedirectorypro.com/active-directory-user-naming-convention/))을 시도해 볼 수 있습니다. 가장 흔한 규칙은 _이름성_, _이름.성_, _이름성_ (각각 3글자), _이름.성_, _이름성_, _이름.성_, _성 이름_, _성.이름_, _성이름_, _성.이름 첫 글자_, _무작위 영문자 3개와 무작위 숫자 3개_ (abc123)입니다.
@@ -450,7 +450,7 @@ printnightmare.md
 
 ### <span class="translation-source-anchor" id="hash-extraction"></span>해시 추출
 
-**로컬 관리자 계정을 침해**하는 데 성공했기를 바랍니다. [AsRepRoast](asreproast.md), [비밀번호 스프레이](password-spraying.md), [Kerberoast](kerberoast.md), [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)(릴레이 포함), [EvilSSDP](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md), [로컬 권한 상승](../windows-local-privilege-escalation/index.html)을 이용했을 수 있습니다.\
+**로컬 관리자 계정을 일부 침해하는 데** 성공했다면 좋겠습니다. [AsRepRoast](asreproast.md), [암호 스프레이](password-spraying.md), [Kerberoast](kerberoast.md), 릴레이를 포함한 [Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md), [EvilSSDP](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md), [로컬에서 권한을 상승](../windows-local-privilege-escalation/index.html)하는 방법을 사용했을 것입니다.\
 그런 다음 메모리와 로컬에 있는 모든 해시를 덤프합니다.\
 [**해시를 얻는 다양한 방법은 이 페이지를 참조하세요.**](https://github.com/carlospolop/hacktricks/blob/master/windows-hardening/active-directory-methodology/broken-reference/README.md)
 
