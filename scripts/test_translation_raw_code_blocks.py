@@ -61,5 +61,73 @@ class SourceCommandFenceTests(unittest.TestCase):
                 self.assertNotIn(command, inline)
 
 
+class SourceTechnicalLiteralTests(unittest.TestCase):
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def code_spans(self, relative_path):
+        from markdown_it import MarkdownIt
+
+        text = (self.ROOT / relative_path).read_text(encoding="utf-8")
+        return [child.content for token in MarkdownIt("commonmark").parse(text)
+                if token.type == "inline" for child in (token.children or ())
+                if child.type == "code_inline"]
+
+    def test_rejected_commands_protocols_html_and_names_are_code(self):
+        samples = {
+            "src/binary-exploitation/basic-stack-binary-exploitation-methodology/tools/README.md": {
+                "sudo gdb --core=<path/core> --quiet",
+                "for i in `seq 0 20`; do ldd <executable> | grep libc; done",
+            },
+            "src/mobile-pentesting/android-app-pentesting/adb-commands.md": {
+                "adb shell screencap <filename>",
+            },
+            "src/pentesting-web/file-upload/README.md": {
+                "file.php#.png", "image/png", "text/plain", "application/octet-stream",
+            },
+            "src/pentesting-web/xss-cross-site-scripting/README.md": {
+                "application/xhtml+xml", "image/svg+xml", "application/rss+xml",
+            },
+            "src/pentesting-web/hacking-with-cookies/README.md": {
+                '<form method="GET" action="...">',
+                '<form method="POST" action="...">',
+                '<iframe src="..."></iframe>',
+            },
+            "src/windows-hardening/stealing-credentials/credentials-protections.md": {
+                "Windows Server 2012", "Windows Server 2008 R2", "Windows Server 2008",
+            },
+            "src/pentesting-web/special-http-headers.md": {
+                "X-Content-Type-Options",
+            },
+            "src/pentesting-web/cache-deception/cache-poisoning-via-url-discrepancies.md": {
+                "7z, csv, gif, midi, png, tif, zip, avi, doc, gz, mkv, ppt, tiff, zst, avif, docx, ico, mp3, pptx, ttf, apk, dmg, iso, mp4, ps, webm, bin, ejs, jar, ogg, rar, webp, bmp, eot, jpg, otf, svg, woff, bz2, eps, jpeg, pdf, svgz, woff2, class, exe, js, pict, swf, xls, css, flac, mid, pls, tar, and xlsx",
+            },
+        }
+        for path, expected in samples.items():
+            with self.subTest(path=path):
+                self.assertTrue(expected.issubset(set(self.code_spans(path))))
+
+    def test_prose_image_alts_and_translation_sentence_remain_reader_text(self):
+        from markdown_it import MarkdownIt
+
+        samples = {
+            "src/pentesting-web/xxe-xee-xml-external-entity.md":
+                "Main attacks - New Entity test: Lets try to read /etc/passwd in different ways.",
+            "src/mobile-pentesting/android-app-pentesting/frida-tutorial/objection-tutorial.md":
+                "Hooking being easy - Hooking (watching) a method:",
+        }
+        for path, expected in samples.items():
+            text = (self.ROOT / path).read_text(encoding="utf-8")
+            images = [child.content for token in MarkdownIt("commonmark").parse(text)
+                      if token.type == "inline" for child in (token.children or ())
+                      if child.type == "image"]
+            self.assertTrue(any(expected in alt for alt in images), path)
+            self.assertNotIn(expected, self.code_spans(path), path)
+
+        prompt_page = "src/AI/AI-Prompts.md"
+        text = (self.ROOT / prompt_page).read_text(encoding="utf-8")
+        self.assertIn("Strip or normalize text", text)
+        self.assertNotIn("Strip or normalize text", self.code_spans(prompt_page))
+
+
 if __name__ == "__main__":
     unittest.main()
