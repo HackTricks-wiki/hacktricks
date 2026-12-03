@@ -1,12 +1,11 @@
-# Informations réseau
+# <span class="translation-source-anchor" id="network-information"></span>Informations réseau
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Les services en écoute locaux, les sockets Unix et les logiciels exposés au réseau peuvent révéler des chemins invisibles lors d’un scan externe. Commencez par examiner les services en écoute de l’hôte et le processus qui possède chaque point de terminaison.
+Les services en écoute localement, les sockets Unix et les logiciels accessibles depuis le réseau peuvent exposer des chemins invisibles lors d’une analyse externe. Commencez par examiner les services en écoute de l’hôte et le processus propriétaire de chaque point de terminaison.
 
-- [Capture du trafic, pare-feu et triage des connexions sortantes](traffic-capture-and-firewall-egress.md) traite de la capture de paquets, du filtrage, des proxys et des tests de connectivité.
-- [Triage du réseau local et des sockets](local-network-and-socket-triage.md) traite des services loopback, des sockets Unix et des réseaux de conteneurs.
-- [Socket command injection](socket-command-injection.md) traite des commandes acceptées via des sockets locaux exposés.
-- Pour les footholds sur des appliances Cisco SD-WAN Manager, consultez [vManage local privilege escalation](../../network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md) ; sa CLI ConfD, son API REST et ses chemins d’import appartenant à root sont distincts du triage général des sockets.
-
+- [Capture du trafic, pare-feu et diagnostic de la sortie réseau](traffic-capture-and-firewall-egress.md) couvre la capture de paquets, le filtrage, les proxys et les tests de connectivité.
+- [Diagnostic du réseau local et des sockets](local-network-and-socket-triage.md) couvre les services de bouclage, les sockets Unix et les réseaux de conteneurs.
+- [Injection de commandes via des sockets](socket-command-injection.md) couvre les commandes acceptées par des sockets locaux exposés.
+- Pour les accès initiaux aux appliances Cisco SD-WAN Manager, consultez [l’élévation de privilèges locale dans vManage](../../network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md) ; son interface de ligne de commande ConfD, son API REST et ses chemins d’importation appartenant à root sont distincts du diagnostic général des sockets.
 {{#include ../../banners/hacktricks-training.md}}

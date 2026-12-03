@@ -1,66 +1,66 @@
-# Échapper aux KIOSKs
+# <span class="translation-source-anchor" id="escaping-from-kiosks"></span>S’échapper des bornes KIOSK
 
 {{#include ../banners/hacktricks-training.md}}
 
 ---
 
-## Vérifier l'appareil physique
+## <span class="translation-source-anchor" id="check-physical-device"></span>Examiner l’appareil physique
 
-| Composant        | Action                                                               |
-| ---------------- | -------------------------------------------------------------------- |
-| Bouton d'alimentation | Éteindre puis rallumer l'appareil peut afficher l'écran de démarrage |
-| Câble d'alimentation | Vérifier si l'appareil redémarre lorsque l'alimentation est brièvement coupée |
-| Ports USB        | Connecter un clavier physique avec davantage de raccourcis            |
-| Ethernet         | Un scan réseau ou du sniffing peut permettre une exploitation supplémentaire |
+| Composant         | Action                                                                  |
+| ----------------- | ----------------------------------------------------------------------- |
+| Bouton d’alimentation | Éteindre puis rallumer l’appareil peut faire apparaître l’écran d’accueil |
+| Câble d’alimentation | Vérifier si l’appareil redémarre après une brève coupure de courant      |
+| Ports USB         | Brancher un clavier physique pour disposer de davantage de raccourcis   |
+| Ethernet          | Une analyse du réseau ou la capture du trafic peuvent permettre d’aller plus loin dans l’exploitation |
 
-## Vérifier les actions possibles dans l'application GUI
+## <span class="translation-source-anchor" id="check-for-possible-actions-inside-the-gui-application"></span>Vérifier les actions possibles dans l’application graphique
 
-Les **boîtes de dialogue courantes** sont les options permettant **d'enregistrer un fichier**, **d'ouvrir un fichier**, de sélectionner une police, une couleur... La plupart d'entre elles **offriront toutes les fonctionnalités d'Explorer**. Cela signifie que vous pourrez accéder aux fonctionnalités d'Explorer si vous pouvez accéder à ces options :
+Les **boîtes de dialogue courantes** correspondent notamment aux options permettant **d’enregistrer un fichier**, **d’ouvrir un fichier**, ou de choisir une police ou une couleur... La plupart **offrent toutes les fonctionnalités de l’Explorateur**. Cela signifie que vous pourrez accéder aux fonctionnalités de l’Explorateur si vous pouvez utiliser ces options :
 
 - Fermer/Fermer sous
 - Ouvrir/Ouvrir avec
 - Imprimer
 - Exporter/Importer
 - Rechercher
-- Scanner
+- Numériser
 
-Vous devriez vérifier si vous pouvez :
+Vérifiez si vous pouvez :
 
-- Modifier ou créer de nouveaux fichiers
+- Modifier ou créer des fichiers
 - Créer des liens symboliques
-- Accéder à des zones restreintes
-- Exécuter d'autres applications
+- Accéder à des zones dont l’accès est restreint
+- Exécuter d’autres applications
 
-### Exécution de commandes
+### <span class="translation-source-anchor" id="command-execution"></span>Exécution de commandes
 
-Peut-être qu'en **utilisant l'option `Open with`**\*\* vous pouvez ouvrir/exécuter une sorte de shell.
+Vous pouvez peut-être ouvrir ou exécuter un shell **à l’aide d’une option `Open with`**.
 
 #### Windows
 
-Par exemple _cmd.exe, command.com, Powershell/Powershell ISE, mmc.exe, at.exe, taskschd.msc..._ trouvez ici d'autres binaires pouvant être utilisés pour exécuter des commandes (et effectuer des actions inattendues) : [https://lolbas-project.github.io/](https://lolbas-project.github.io)
+Par exemple, _cmd.exe, command.com, Powershell/Powershell ISE, mmc.exe, at.exe, taskschd.msc..._ Vous trouverez ici d’autres binaires utilisables pour exécuter des commandes (et effectuer des actions inattendues) : [https://lolbas-project.github.io/](https://lolbas-project.github.io)
 
 #### \*NIX \_\_
 
-_bash, sh, zsh..._ Plus d'informations ici : [https://gtfobins.github.io/](https://gtfobins.github.io)
+_bash, sh, zsh..._ Plus d’informations ici : [https://gtfobins.github.io/](https://gtfobins.github.io)
 
 ## Windows
 
-### Contourner les restrictions de chemin
+### <span class="translation-source-anchor" id="bypassing-path-restrictions"></span>Contourner les restrictions sur les chemins d’accès
 
-- **Variables d'environnement** : de nombreuses variables d'environnement pointent vers un chemin
+- **Variables d’environnement** : De nombreuses variables d’environnement pointent vers un chemin d’accès
 - **Autres protocoles** : _about:, data:, ftp:, file:, mailto:, news:, res:, telnet:, view-source:_
 - **Liens symboliques**
-- **Raccourcis** : CTRL+N (ouvrir une nouvelle session), CTRL+R (exécuter des commandes), CTRL+SHIFT+ESC (Task Manager), Windows+E (ouvrir Explorer), CTRL-B, CTRL-I (Favourites), CTRL-H (History), CTRL-L, CTRL-O (boîte de dialogue File/Open), CTRL-P (boîte de dialogue Print), CTRL-S (Save As)
-- Menu administratif caché : CTRL-ALT-F8, CTRL-ESC-F9
-- **URI Shell** : _shell:Administrative Tools, shell:DocumentsLibrary, shell:Librariesshell:UserProfiles, shell:Personal, shell:SearchHomeFolder, shell:Systemshell:NetworkPlacesFolder, shell:SendTo, shell:UsersProfiles, shell:Common Administrative Tools, shell:MyComputerFolder, shell:InternetFolder_
-- **Chemins UNC** : chemins permettant de se connecter à des dossiers partagés. Vous devriez essayer de vous connecter au lecteur C$ de la machine locale ("\\\127.0.0.1\c$\Windows\System32")
-- **Autres chemins UNC :**
+- **Raccourcis** : CTRL+N (ouvrir une nouvelle session), CTRL+R (exécuter des commandes), CTRL+SHIFT+ESC (Gestionnaire des tâches), Windows+E (ouvrir l’Explorateur), CTRL-B, CTRL-I (Favoris), CTRL-H (Historique), CTRL-L, CTRL-O (boîte de dialogue Ouvrir un fichier), CTRL-P (boîte de dialogue Imprimer), CTRL-S (Enregistrer sous)
+  - Menu d’administration masqué : CTRL-ALT-F8, CTRL-ESC-F9
+- **URI du shell** : _shell:Administrative Tools, shell:DocumentsLibrary, shell:Librariesshell:UserProfiles, shell:Personal, shell:SearchHomeFolder, shell:Systemshell:NetworkPlacesFolder, shell:SendTo, shell:UsersProfiles, shell:Common Administrative Tools, shell:MyComputerFolder, shell:InternetFolder_
+- **Chemins UNC** : Chemins permettant de se connecter à des dossiers partagés. Essayez de vous connecter au partage C$ de la machine locale ("\\\127.0.0.1\c$\Windows\System32")
+  - **Autres chemins UNC :**
 
 | UNC                       | UNC            | UNC                  |
 | ------------------------- | -------------- | -------------------- |
 | %ALLUSERSPROFILE%         | %APPDATA%      | %CommonProgramFiles% |
 | %COMMONPROGRAMFILES(x86)% | %COMPUTERNAME% | %COMSPEC%            |
-| %HOMEDRIVE%              | %HOMEPATH%     | %LOCALAPPDATA%       |
+| %HOMEDRIVE%               | %HOMEPATH%     | %LOCALAPPDATA%       |
 | %LOGONSERVER%             | %PATH%         | %PATHEXT%            |
 | %ProgramData%             | %ProgramFiles% | %ProgramFiles(x86)%  |
 | %PROMPT%                  | %PSModulePath% | %Public%             |
@@ -68,31 +68,33 @@ _bash, sh, zsh..._ Plus d'informations ici : [https://gtfobins.github.io/](https
 | %TMP%                     | %USERDOMAIN%   | %USERNAME%           |
 | %USERPROFILE%             | %WINDIR%       |                      |
 
-### Évasions du bureau restreint (Citrix/RDS/VDI)
+### <span class="translation-source-anchor" id="restricted-desktop-breakouts-citrixrdsvdi"></span>Sortir d’un bureau restreint (Citrix/RDS/VDI)
 
-- **Pivot via les boîtes de dialogue** : utilisez les boîtes de dialogue *Open/Save/Print-to-file* comme une version allégée d'Explorer. Essayez `*.*` / `*.exe` dans le champ du nom de fichier, cliquez avec le bouton droit sur les dossiers pour utiliser **Open in new window**, et utilisez **Properties → Open file location** pour étendre la navigation.<sup>[[1]](#references)</sup>
-- **Créer des chemins d'exécution depuis les boîtes de dialogue** : créez un nouveau fichier et renommez-le en `.CMD` ou `.BAT`, ou créez un raccourci pointant vers `%WINDIR%\System32` (ou vers un binaire spécifique comme `%WINDIR%\System32\cmd.exe`).
-- **Pivots de lancement de shell** : si vous pouvez accéder à `cmd.exe`, essayez de faire glisser-déposer n'importe quel fichier dessus pour lancer une invite de commandes. Si Task Manager est accessible (`CTRL+SHIFT+ESC`), utilisez **Run new task**.
-- **Contournement de Task Scheduler** : si les shells interactifs sont bloqués mais que la planification est autorisée, créez une tâche pour exécuter `cmd.exe` (avec l'interface GUI `taskschd.msc` ou `schtasks.exe`).
-- **Listes d'autorisation faibles** : si l'exécution est autorisée par **nom de fichier/extension**, renommez votre payload avec un nom autorisé. Si elle est autorisée par **répertoire**, copiez le payload dans un dossier de programmes autorisé et exécutez-le depuis cet emplacement.
-- **Trouver des chemins de staging accessibles en écriture** : commencez par `%TEMP%` et énumérez les dossiers accessibles en écriture avec Sysinternals AccessChk.
+- **Utiliser les boîtes de dialogue comme point de rebond** : Utilisez les boîtes de dialogue *Ouvrir/Enregistrer/Imprimer dans un fichier* comme un Explorateur simplifié. Essayez `*.*` / `*.exe` dans le champ du nom de fichier, faites un clic droit sur les dossiers pour choisir **Ouvrir dans une nouvelle fenêtre**, puis utilisez **Propriétés → Ouvrir l’emplacement du fichier** pour élargir les possibilités de navigation.<sup>[[1]](#references)</sup>
+- **Créer des chemins d’exécution à partir des boîtes de dialogue** : Créez un fichier et renommez-le en `.CMD` ou `.BAT`, ou créez un raccourci pointant vers `%WINDIR%\System32` (ou vers un binaire précis comme `%WINDIR%\System32\cmd.exe`).
+- **Points de rebond pour lancer un shell** : Si vous pouvez accéder à `cmd.exe`, essayez d’y **glisser-déposer** n’importe quel fichier pour ouvrir une invite de commandes. Si le Gestionnaire des tâches est accessible (`CTRL+SHIFT+ESC`), utilisez **Exécuter une nouvelle tâche**.
+- **Contournement à l’aide du Planificateur de tâches** : Si les shells interactifs sont bloqués mais que la planification est autorisée, créez une tâche pour exécuter `cmd.exe` (interface graphique `taskschd.msc` ou `schtasks.exe`).
+- **Listes d’autorisation insuffisantes** : Si l’exécution est autorisée selon le **nom ou l’extension du fichier**, renommez votre payload avec un nom autorisé. Si elle est autorisée selon le **répertoire**, copiez le payload dans un dossier de programmes autorisé et exécutez-le depuis celui-ci.
+- **Trouver des emplacements de préparation accessibles en écriture** : Commencez par `%TEMP%` et recensez les dossiers accessibles en écriture avec Sysinternals AccessChk.
+
 ```cmd
 echo %TEMP%
 accesschk.exe -uwdqs Users c:\
 accesschk.exe -uwdqs "Authenticated Users" c:\
 ```
-- **Étape suivante** : Si vous obtenez un shell, passez à la checklist Windows LPE :
+
+- **Étape suivante** : si vous obtenez un shell, passez à la liste de contrôle LPE pour Windows :
 {{#ref}}
 ../windows-hardening/checklist-windows-privilege-escalation.md
 {{#endref}}
 
-### Télécharger vos binaires
+### <span class="translation-source-anchor" id="download-your-binaries"></span>Télécharger vos exécutables
 
 Console : [https://sourceforge.net/projects/console/](https://sourceforge.net/projects/console/)\
-Explorer : [https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/](https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/)\
-Éditeur de registre : [https://sourceforge.net/projects/uberregedit/](https://sourceforge.net/projects/uberregedit/)
+Explorateur : [https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/](https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/)\
+Éditeur du registre : [https://sourceforge.net/projects/uberregedit/](https://sourceforge.net/projects/uberregedit/)
 
-### Accéder au système de fichiers depuis le navigateur
+### <span class="translation-source-anchor" id="accessing-filesystem-from-the-browser"></span>Accéder au système de fichiers depuis le navigateur
 
 | PATH                | PATH              | PATH               | PATH                |
 | ------------------- | ----------------- | ------------------ | ------------------- |
@@ -104,47 +106,47 @@ Explorer : [https://sourceforge.net/projects/explorerplus/files/Explorer%2B%2B/]
 | %TEMP%              | %SYSTEMDRIVE%     | %SYSTEMROOT%       | %APPDATA%           |
 | %HOMEDRIVE%         | %HOMESHARE        |                    | <p><br></p>         |
 
-### Raccourcis
+### <span class="translation-source-anchor" id="shortcuts"></span>Raccourcis
 
 - Touches rémanentes – Appuyer 5 fois sur SHIFT
 - Touches souris – SHIFT+ALT+NUMLOCK
 - Contraste élevé – SHIFT+ALT+PRINTSCN
-- Touches bascules – Maintenir NUMLOCK pendant 5 secondes
-- Touches filtres – Maintenir SHIFT droit pendant 12 secondes
+- Touches bascules – Maintenir NUMLOCK enfoncée pendant 5 secondes
+- Touches filtres – Maintenir la touche SHIFT droite enfoncée pendant 12 secondes
 - WINDOWS+F1 – Recherche Windows
-- WINDOWS+D – Afficher le bureau
-- WINDOWS+E – Lancer Windows Explorer
+- WINDOWS+D – Afficher le Bureau
+- WINDOWS+E – Lancer l’Explorateur Windows
 - WINDOWS+R – Exécuter
 - WINDOWS+U – Options d’ergonomie
 - WINDOWS+F – Rechercher
 - SHIFT+F10 – Menu contextuel
 - CTRL+SHIFT+ESC – Gestionnaire des tâches
-- CTRL+ALT+DEL – Écran de démarrage sur les versions récentes de Windows
+- CTRL+ALT+DEL – Écran d’accueil sur les versions récentes de Windows
 - F1 – Aide F3 – Rechercher
 - F6 – Barre d’adresse
-- F11 – Activer/désactiver le plein écran dans Internet Explorer
+- F11 – Activer ou désactiver le plein écran dans Internet Explorer
 - CTRL+H – Historique d’Internet Explorer
 - CTRL+T – Internet Explorer – Nouvel onglet
 - CTRL+N – Internet Explorer – Nouvelle page
 - CTRL+O – Ouvrir un fichier
-- CTRL+S – Enregistrer CTRL+N – Nouvelle connexion RDP / Citrix
+- CTRL+S – Enregistrer CTRL+N – Nouvelle session RDP / Citrix
 
-### Gestes
+### <span class="translation-source-anchor" id="swipes"></span>Gestes de balayage
 
-- Balayer de la gauche vers la droite pour voir toutes les fenêtres Windows ouvertes, réduire l’application KIOSK et accéder directement à l’ensemble du système d’exploitation ;
-- Balayer de la droite vers la gauche pour ouvrir le Centre de notifications, réduire l’application KIOSK et accéder directement à l’ensemble du système d’exploitation ;
-- Balayer depuis le bord supérieur pour rendre visible la barre de titre d’une application ouverte en mode plein écran ;
-- Balayer vers le haut depuis le bas pour afficher la barre des tâches dans une application en plein écran.
+- Balayez de gauche à droite pour voir toutes les fenêtres ouvertes, réduire l’application KIOSK et accéder directement à l’ensemble du système d’exploitation ;
+- Balayez de droite à gauche pour ouvrir le Centre de notifications, réduire l’application KIOSK et accéder directement à l’ensemble du système d’exploitation ;
+- Balayez depuis le bord supérieur pour afficher la barre de titre d’une application ouverte en mode plein écran ;
+- Balayez vers le haut depuis le bord inférieur pour afficher la barre des tâches dans une application en plein écran.
 
-### Astuces Internet Explorer
+### <span class="translation-source-anchor" id="internet-explorer-tricks"></span>Astuces pour Internet Explorer
 
-#### 'Image Toolbar'
+#### <span class="translation-source-anchor" id="image-toolbar"></span>« Barre d’outils Image »
 
-Il s’agit d’une barre d’outils qui apparaît en haut à gauche d’une image lorsque celle-ci est sélectionnée. Vous pourrez enregistrer, imprimer, envoyer par e-mail et ouvrir « Mes images » dans Explorer. Le Kiosk doit utiliser Internet Explorer.
+Il s’agit d’une barre d’outils qui apparaît en haut à gauche d’une image lorsque vous cliquez dessus. Vous pourrez enregistrer, imprimer, envoyer par e-mail et ouvrir « Mes images » dans l’Explorateur. Le kiosque doit utiliser Internet Explorer.
 
-#### Shell Protocol
+#### <span class="translation-source-anchor" id="shell-protocol"></span>Protocole Shell
 
-Saisissez ces URLs pour obtenir une vue Explorer :
+Saisissez ces URL pour obtenir une vue de l’Explorateur :
 
 - `shell:Administrative Tools`
 - `shell:DocumentsLibrary`
@@ -168,133 +170,133 @@ Saisissez ces URLs pour obtenir une vue Explorer :
 - `shell:::{{208D2C60-3AEA-1069-A2D7-08002B30309D}}` --> Favoris réseau
 - `shell:::{871C5380-42A0-1069-A2EA-08002B30309D}` --> Internet Explorer
 
-### Afficher les extensions de fichiers
+### <span class="translation-source-anchor" id="show-file-extensions"></span>Afficher les extensions de fichiers
 
 Consultez cette page pour plus d’informations : [https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)<sup>[[7]](#references)</sup>
 
-## Astuces des navigateurs
+## <span class="translation-source-anchor" id="browsers-tricks"></span>Astuces pour les navigateurs
 
 Versions de sauvegarde d’iKat :
 
 [http://swin.es/k/](http://swin.es/k/)\
 [http://www.ikat.kronicd.net/](http://www.ikat.kronicd.net)
 
-Créer une boîte de dialogue commune avec JavaScript et accéder à l’explorateur de fichiers : `document.write('<input/type=file>')`<sup>[[2]](#references)</sup>\
-Source: https://medium.com/@Rend\_/give-me-a-browser-ill-give-you-a-shell-de19811defa0
+Créez une boîte de dialogue standard à l’aide de JavaScript et accédez à l’explorateur de fichiers : `document.write('<input/type=file>')`<sup>[[2]](#references)</sup>\
+Source : https://medium.com/@Rend\_/give-me-a-browser-ill-give-you-a-shell-de19811defa0
 
 ## iPad
 
-### Gestes et boutons
+### <span class="translation-source-anchor" id="gestures-and-bottoms"></span>Gestes et boutons
 
-- Balayer vers le haut avec quatre (ou cinq) doigts / Appuyer deux fois sur le bouton Home : afficher la vue multitâche et changer d’application
-- Balayer dans un sens ou dans l’autre avec quatre ou cinq doigts : passer à l’application suivante/précédente
-- Pincer l’écran avec cinq doigts / Appuyer sur le bouton Home / Balayer rapidement vers le haut avec 1 doigt depuis le bas de l’écran : accéder à l’écran d’accueil
-- Balayer avec un doigt depuis le bas de l’écran sur seulement 1 à 2 pouces (lentement) : le dock apparaît
-- Balayer vers le bas depuis le haut de l’écran avec 1 doigt : afficher vos notifications
-- Balayer vers le bas avec 1 doigt depuis le coin supérieur droit de l’écran : afficher le centre de contrôle de l’iPad Pro
-- Balayer avec 1 doigt depuis le bord gauche de l’écran sur 1 à 2 pouces : afficher la vue Aujourd’hui
-- Balayer rapidement avec 1 doigt depuis le centre de l’écran vers la droite ou la gauche : passer à l’application suivante/précédente
-- Maintenir le bouton Marche/**Arrêt**/Veille situé dans le coin supérieur droit de l’**iPad +** déplacer complètement le curseur **éteindre** vers la droite : éteindre l’appareil
-- Appuyer sur le bouton Marche/**Arrêt**/Veille situé dans le coin supérieur droit de l’**iPad et sur le bouton Home pendant quelques secondes** : forcer l’arrêt complet
-- Appuyer rapidement sur le bouton Marche/**Arrêt**/Veille situé dans le coin supérieur droit de l’**iPad et sur le bouton Home** : prendre une capture d’écran qui apparaîtra dans le coin inférieur gauche de l’écran. Appuyez très brièvement sur les deux boutons en même temps ; si vous les maintenez pendant quelques secondes, un arrêt complet sera effectué.<sup>[[3]](#references)</sup>
+- Balayez vers le haut avec quatre (ou cinq) doigts / Appuyez deux fois sur le bouton Home : pour afficher la vue multitâche et changer d’application
+- Balayez dans un sens ou dans l’autre avec quatre ou cinq doigts : pour passer à l’application suivante ou précédente
+- Pincez l’écran avec cinq doigts / Touchez le bouton Home / Balayez rapidement vers le haut avec un doigt depuis le bas de l’écran : pour accéder à l’écran d’accueil
+- Balayez lentement vers le haut avec un doigt sur seulement 1 à 2 pouces depuis le bas de l’écran : le Dock apparaîtra
+- Balayez vers le bas avec un doigt depuis le haut de l’écran : pour afficher vos notifications
+- Balayez vers le bas avec un doigt depuis le coin supérieur droit de l’écran : pour afficher le centre de contrôle de l’iPad Pro
+- Balayez sur 1 à 2 pouces avec un doigt depuis le bord gauche de l’écran : pour afficher la vue Aujourd’hui
+- Balayez rapidement avec un doigt depuis le centre de l’écran vers la droite ou la gauche : pour passer à l’application suivante ou précédente
+- Maintenez enfoncé le bouton Marche/**Arrêt**/Veille situé dans le coin supérieur droit de l’**iPad +** Déplacez le curseur « Faire glisser pour **éteindre** » complètement vers la droite : pour éteindre l’appareil
+- Appuyez sur le bouton Marche/**Arrêt**/Veille situé dans le coin supérieur droit de l’**iPad et sur le bouton Home pendant quelques secondes** : pour forcer l’arrêt de l’appareil
+- Appuyez rapidement sur le bouton Marche/**Arrêt**/Veille situé dans le coin supérieur droit de l’**iPad et sur le bouton Home** : pour prendre une capture d’écran qui apparaîtra en bas à gauche de l’écran. Appuyez très brièvement sur les deux boutons en même temps, car si vous les maintenez enfoncés pendant quelques secondes, l’appareil sera forcé de s’éteindre.<sup>[[3]](#references)</sup>
 
-### Raccourcis
+### <span class="translation-source-anchor" id="shortcuts-1"></span>Raccourcis
 
-Vous devez disposer d’un clavier iPad ou d’un adaptateur de clavier USB. Seuls les raccourcis pouvant aider à sortir de l’application sont présentés ici.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
+Vous devez disposer d’un clavier pour iPad ou d’un adaptateur pour clavier USB. Seuls les raccourcis susceptibles de vous aider à quitter l’application sont présentés ici.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
 | Touche | Nom          |
-| ------ | ------------ |
-| ⌘      | Command      |
-| ⌥      | Option (Alt) |
-| ⇧      | Shift        |
-| ↩      | Return       |
-| ⇥      | Tab          |
-| ^      | Control      |
-| ←      | Flèche gauche |
-| →      | Flèche droite |
-| ↑      | Flèche haut  |
-| ↓      | Flèche bas   |
+| --- | ------------ |
+| ⌘   | Command      |
+| ⌥   | Option (Alt) |
+| ⇧   | Shift        |
+| ↩   | Return       |
+| ⇥   | Tab          |
+| ^   | Control      |
+| ←   | Flèche gauche |
+| →   | Flèche droite |
+| ↑   | Flèche haut  |
+| ↓   | Flèche bas   |
 
-#### Raccourcis système
+#### <span class="translation-source-anchor" id="system-shortcuts"></span>Raccourcis système
 
-Ces raccourcis concernent les réglages d’affichage et du son, selon l’utilisation de l’iPad.
+Ces raccourcis permettent de régler l’affichage et le son, selon l’utilisation de l’iPad.
 
 | Raccourci | Action                                                                         |
-| --------- | ----------------------------------------------------------------------------- |
-| F1        | Réduire la luminosité de l’écran                                              |
-| F2        | Augmenter la luminosité de l’écran                                             |
-| F7        | Chanson précédente                                                             |
-| F8        | Lecture/pause                                                                  |
-| F9        | Chanson suivante                                                               |
-| F10       | Couper le son                                                                  |
-| F11       | Réduire le volume                                                              |
-| F12       | Augmenter le volume                                                           |
-| ⌘ Space   | Afficher la liste des langues disponibles ; pour en choisir une, appuyer à nouveau sur la barre d’espace. |
+| -------- | ------------------------------------------------------------------------------ |
+| F1       | Diminuer la luminosité de l’écran                                              |
+| F2       | Augmenter la luminosité de l’écran                                              |
+| F7       | Revenir au morceau précédent                                                   |
+| F8       | Lecture/pause                                                                  |
+| F9       | Passer au morceau suivant                                                      |
+| F10      | Couper le son                                                                  |
+| F11      | Diminuer le volume                                                             |
+| F12      | Augmenter le volume                                                            |
+| ⌘ Space  | Afficher la liste des langues disponibles ; pour en choisir une, appuyez à nouveau sur la barre d’espace. |
 
-#### Navigation sur iPad
+#### <span class="translation-source-anchor" id="ipad-navigation"></span>Navigation sur l’iPad
 
-| Raccourci                                           | Action                                                  |
-| --------------------------------------------------- | ------------------------------------------------------- |
-| ⌘H                                                  | Aller à l’écran d’accueil                               |
-| ⌘⇧H (Command-Shift-H)                               | Aller à l’écran d’accueil                               |
-| ⌘ (Space)                                           | Ouvrir Spotlight                                        |
-| ⌘⇥ (Command-Tab)                                    | Afficher les dix dernières applications utilisées       |
-| ⌘\~                                                 | Aller à la dernière application                          |
-| ⌘⇧3 (Command-Shift-3)                               | Capture d’écran (apparaît en bas à gauche pour être enregistrée ou traitée) |
-| ⌘⇧4                                                 | Prendre une capture d’écran et l’ouvrir dans l’éditeur |
-| Maintenir ⌘                                          | Afficher la liste des raccourcis disponibles pour l’application |
-| ⌘⌥D (Command-Option/Alt-D)                          | Afficher le dock                                        |
-| ^⌥H (Control-Option-H)                              | Bouton Home                                             |
-| ^⌥H H (Control-Option-H-H)                           | Afficher la barre multitâche                            |
-| ^⌥I (Control-Option-i)                              | Sélecteur d’élément                                     |
-| Escape                                              | Bouton Retour                                           |
-| → (Right arrow)                                     | Élément suivant                                         |
-| ← (Left arrow)                                      | Élément précédent                                       |
-| ↑↓ (Up arrow, Down arrow)                           | Appuyer simultanément sur l’élément sélectionné        |
-| ⌥ ↓ (Option-Down arrow)                             | Faire défiler vers le bas                               |
-| ⌥↑ (Option-Up arrow)                                | Faire défiler vers le haut                              |
-| ⌥← or ⌥→ (Option-Left arrow or Option-Right arrow)  | Faire défiler vers la gauche ou la droite               |
-| ^⌥S (Control-Option-S)                              | Activer ou désactiver la synthèse vocale VoiceOver      |
-| ⌘⇧⇥ (Command-Shift-Tab)                             | Passer à l’application précédente                        |
-| ⌘⇥ (Command-Tab)                                    | Revenir à l’application d’origine                       |
-| ←+→, then Option + ← or Option+→                    | Naviguer dans le Dock                                   |
+| Raccourci                                          | Action                                                  |
+| -------------------------------------------------- | ------------------------------------------------------- |
+| ⌘H                                                 | Accéder à l’écran d’accueil                             |
+| ⌘⇧H (Command-Shift-H)                              | Accéder à l’écran d’accueil                             |
+| ⌘ (Space)                                          | Ouvrir Spotlight                                        |
+| ⌘⇥ (Command-Tab)                                   | Lister les dix dernières applications utilisées         |
+| ⌘\~                                                | Accéder à la dernière application                       |
+| ⌘⇧3 (Command-Shift-3)                              | Capture d’écran (elle apparaît en bas à gauche pour être enregistrée ou utilisée) |
+| ⌘⇧4                                                | Faire une capture d’écran et l’ouvrir dans l’éditeur    |
+| Maintenir ⌘ enfoncée                               | Liste des raccourcis disponibles pour l’application     |
+| ⌘⌥D (Command-Option/Alt-D)                         | Afficher le Dock                                        |
+| ^⌥H (Control-Option-H)                             | Bouton Home                                             |
+| ^⌥H H (Control-Option-H-H)                         | Afficher la barre multitâche                            |
+| ^⌥I (Control-Option-i)                             | Sélecteur d’éléments                                    |
+| Escape                                             | Bouton Retour                                           |
+| → (Right arrow)                                    | Élément suivant                                         |
+| ← (Left arrow)                                     | Élément précédent                                       |
+| ↑↓ (Up arrow, Down arrow)                          | Toucher simultanément l’élément sélectionné             |
+| ⌥ ↓ (Option-Down arrow)                            | Faire défiler vers le bas                               |
+| ⌥↑ (Option-Up arrow)                               | Faire défiler vers le haut                              |
+| ⌥← or ⌥→ (Option-Left arrow or Option-Right arrow) | Faire défiler vers la gauche ou vers la droite          |
+| ^⌥S (Control-Option-S)                             | Activer ou désactiver la voix de VoiceOver              |
+| ⌘⇧⇥ (Command-Shift-Tab)                            | Passer à l’application précédente                       |
+| ⌘⇥ (Command-Tab)                                   | Revenir à l’application initiale                        |
+| ←+→, then Option + ← or Option+→                   | Parcourir le Dock                                       |
 
-#### Raccourcis Safari
+#### <span class="translation-source-anchor" id="safari-shortcuts"></span>Raccourcis Safari
 
-| Raccourci                | Action                                           |
-| ------------------------ | ------------------------------------------------ |
-| ⌘L (Command-L)           | Ouvrir l’emplacement                              |
-| ⌘T                      | Ouvrir un nouvel onglet                            |
-| ⌘W                      | Fermer l’onglet actuel                             |
-| ⌘R                      | Actualiser l’onglet actuel                         |
-| ⌘.                      | Arrêter le chargement de l’onglet actuel           |
-| ^⇥                      | Passer à l’onglet suivant                          |
-| ^⇧⇥ (Control-Shift-Tab) | Passer à l’onglet précédent                         |
-| ⌘L                      | Sélectionner le champ de saisie/URL pour le modifier |
-| ⌘⇧T (Command-Shift-T)   | Ouvrir le dernier onglet fermé (peut être utilisé plusieurs fois) |
-| ⌘\[                     | Revenir en arrière d’une page dans l’historique de navigation |
+| Raccourci               | Action                                           |
+| ----------------------- | ------------------------------------------------ |
+| ⌘L (Command-L)          | Ouvrir l’emplacement                             |
+| ⌘T                      | Ouvrir un nouvel onglet                          |
+| ⌘W                      | Fermer l’onglet actuel                           |
+| ⌘R                      | Actualiser l’onglet actuel                       |
+| ⌘.                      | Arrêter le chargement de l’onglet actuel         |
+| ^⇥                      | Passer à l’onglet suivant                        |
+| ^⇧⇥ (Control-Shift-Tab) | Passer à l’onglet précédent                      |
+| ⌘L                      | Sélectionner le champ de saisie de texte/URL pour le modifier |
+| ⌘⇧T (Command-Shift-T)   | Rouvrir le dernier onglet fermé (peut être utilisé plusieurs fois) |
+| ⌘\[                     | Reculer d’une page dans l’historique de navigation |
 | ⌘]                      | Avancer d’une page dans l’historique de navigation |
-| ⌘⇧R                     | Activer le mode Lecteur                             |
+| ⌘⇧R                     | Activer le mode Lecteur                          |
 
-#### Raccourcis Mail
+#### <span class="translation-source-anchor" id="mail-shortcuts"></span>Raccourcis Mail
 
-| Raccourci                   | Action                       |
-| --------------------------- | ---------------------------- |
-| ⌘L                         | Ouvrir l’emplacement          |
-| ⌘T                         | Ouvrir un nouvel onglet       |
-| ⌘W                         | Fermer l’onglet actuel        |
-| ⌘R                         | Actualiser l’onglet actuel    |
+| Raccourci                  | Action                       |
+| -------------------------- | ---------------------------- |
+| ⌘L                         | Ouvrir l’emplacement         |
+| ⌘T                         | Ouvrir un nouvel onglet      |
+| ⌘W                         | Fermer l’onglet actuel       |
+| ⌘R                         | Actualiser l’onglet actuel   |
 | ⌘.                         | Arrêter le chargement de l’onglet actuel |
 | ⌘⌥F (Command-Option/Alt-F) | Rechercher dans votre boîte aux lettres |
 
-## Références
+## <span class="translation-source-anchor" id="references"></span>Références
 
-- [1] [Breaking Out of Citrix and other Restricted Desktop Environments](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
-- [2] [Give me a browser, I'll give you a shell](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)
-- [3] [6 only-for-iPad gestures you need to know](https://www.macworld.com/article/2975857/6-only-for-ipad-gestures-you-need-to-know.html)
-- [4] [iPad shortcuts guide](https://www.tomsguide.com/us/ipad-shortcuts,news-18205.html)
-- [5] [Best iPad Keyboard Shortcuts](https://thesweetsetup.com/best-ipad-keyboard-shortcuts/)
-- [6] [iPad Keyboard Shortcuts](http://www.iphonehacks.com/2018/03/ipad-keyboard-shortcuts.html)
-- [7] [howtohaven.com - Show File Extensions In Windows Explorer](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)
+- [1] [Sortir de Citrix et d’autres environnements de bureau restreints](https://www.pentestpartners.com/security-blog/breaking-out-of-citrix-and-other-restricted-desktop-environments/)
+- [2] [Donnez-moi un navigateur, je vous donnerai un shell](https://medium.com/@Rend_/give-me-a-browser-ill-give-you-a-shell-de19811defa0)
+- [3] [6 gestes propres à l’iPad à connaître](https://www.macworld.com/article/2975857/6-only-for-ipad-gestures-you-need-to-know.html)
+- [4] [Guide des raccourcis de l’iPad](https://www.tomsguide.com/us/ipad-shortcuts,news-18205.html)
+- [5] [Les meilleurs raccourcis clavier pour iPad](https://thesweetsetup.com/best-ipad-keyboard-shortcuts/)
+- [6] [Raccourcis clavier pour iPad](http://www.iphonehacks.com/2018/03/ipad-keyboard-shortcuts.html)
+- [7] [howtohaven.com - Afficher les extensions de fichiers dans l’Explorateur Windows](https://www.howtohaven.com/system/show-file-extensions-in-windows-explorer.shtml)
 
 {{#include ../banners/hacktricks-training.md}}

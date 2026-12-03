@@ -2,31 +2,31 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Informations de base
+## <span class="translation-source-anchor" id="basic-information"></span>Informations de base
 
-**MACF** signifie **Mandatory Access Control Framework**. Il s’agit d’un système de sécurité intégré au système d’exploitation pour protéger votre ordinateur. Il fonctionne en définissant des **règles strictes concernant les personnes ou les éléments pouvant accéder à certaines parties du système**, comme les fichiers, les applications et les ressources système. En appliquant automatiquement ces règles, MACF garantit que seuls les utilisateurs et les processus autorisés peuvent effectuer certaines actions, réduisant ainsi le risque d’accès non autorisé ou d’activités malveillantes.
+**MACF** signifie **Mandatory Access Control Framework** (cadre de contrôle d’accès obligatoire), un système de sécurité intégré au système d’exploitation qui contribue à protéger votre ordinateur. Il fonctionne en définissant des **règles strictes sur les personnes ou les éléments pouvant accéder à certaines parties du système**, comme les fichiers, les applications et les ressources système. En appliquant automatiquement ces règles, MACF veille à ce que seuls les utilisateurs et les processus autorisés puissent effectuer certaines actions, réduisant ainsi le risque d’accès non autorisé ou d’activités malveillantes.
 
-Notez que MACF ne prend pas vraiment de décisions : il **intercepte** simplement les actions et laisse les **modules de politique** (extensions du kernel) qu’il appelle prendre les décisions, par exemple `AppleMobileFileIntegrity.kext`, `Quarantine.kext`, `Sandbox.kext`, `TMSafetyNet.kext` et `mcxalr.kext`.
+Notez que MACF ne prend pas vraiment de décisions : il se contente d’**intercepter** les actions et laisse les décisions aux **modules de politique** (extensions du noyau) qu’il appelle, comme `AppleMobileFileIntegrity.kext`, `Quarantine.kext`, `Sandbox.kext`, `TMSafetyNet.kext` et `mcxalr.kext`.
 
-- Une politique peut appliquer des restrictions (renvoyer une valeur non nulle pour certaines opérations)
-- Une politique peut effectuer une surveillance (renvoyer 0, pour ne pas s’opposer à l’action, mais profiter du hook pour faire quelque chose)
-- Une politique MACF statique est installée au démarrage et ne sera JAMAIS supprimée
-- Une politique MACF dynamique est installée par un KEXT (kextload) et pourrait théoriquement être déchargée avec kextunload
-- Dans iOS, seules les politiques statiques sont autorisées ; dans macOS, les politiques statiques et dynamiques le sont.<sup>[[7]](#references)</sup>
+- Une politique peut appliquer des restrictions (renvoyer une valeur non nulle pour certaines opérations).
+- Une politique peut effectuer une surveillance (renvoyer 0 afin de ne pas s’opposer à l’action, tout en profitant du hook pour effectuer une opération).
+- Une politique MACF statique est installée au démarrage et ne sera JAMAIS supprimée.
+- Une politique MACF dynamique est installée par une extension du noyau (kextload) et pourrait théoriquement être déchargée avec kextunload.
+- Sous iOS, seules les politiques statiques sont autorisées, tandis que macOS autorise les politiques statiques et dynamiques.<sup>[[7]](#references)</sup>
 
-### Flux d’exécution
+### <span class="translation-source-anchor" id="flow"></span>Flux d’exécution
 
-1. Le processus effectue un syscall/mach trap
-2. La fonction pertinente est appelée dans le kernel
-3. La fonction appelle MACF
-4. MACF vérifie les modules de politique qui ont demandé à effectuer un hook sur cette fonction dans leur politique
-5. MACF appelle les politiques pertinentes
-6. Les politiques indiquent si elles autorisent ou refusent l’action
+1. Le processus effectue un appel système ou un piège Mach.
+2. La fonction correspondante est appelée dans le noyau.
+3. La fonction appelle MACF.
+4. MACF vérifie les modules de politique qui ont demandé à intercepter cette fonction dans leur politique.
+5. MACF appelle les politiques concernées.
+6. Les politiques indiquent si elles autorisent ou refusent l’action.
 
 > [!CAUTION]
-> Seul Apple peut utiliser le KPI du MAC Framework.
+> Apple est le seul à pouvoir utiliser la KPI du framework MAC.
 
-En général, les fonctions qui vérifient les autorisations avec MACF appellent la macro `MAC_CHECK`. Par exemple, dans le cas d’un syscall visant à créer un socket, celui-ci appelle la fonction `mac_socket_check_create`, qui appelle `MAC_CHECK(socket_check_create, cred, domain, type, protocol);`. De plus, la macro `MAC_CHECK` est définie dans security/mac_internal.h comme suit :<sup>[[3]](#references)</sup>
+En général, les fonctions qui vérifient les autorisations à l’aide de MACF appellent la macro `MAC_CHECK`. Par exemple, lors de l’appel système de création d’un socket, la fonction appelée est `mac_socket_check_create`, qui appelle `MAC_CHECK(socket_check_create, cred, domain, type, protocol);`. De plus, la macro `MAC_CHECK` est définie dans security/mac_internal.h comme suit :<sup>[[3]](#references)</sup>
 ```c
 Resolver tambien MAC_POLICY_ITERATE, MAC_CHECK_CALL, MAC_CHECK_RSLT
 
@@ -44,7 +44,7 @@ Resolver tambien MAC_POLICY_ITERATE, MAC_CHECK_CALL, MAC_CHECK_RSLT
 } while (0)
 ```
 
-Notez qu’en transformant `check` en `socket_check_create` et `args...` en `(cred, domain, type, protocol)`, vous obtenez :
+En remplaçant `check` par `socket_check_create` et `args...` par `(cred, domain, type, protocol)`, on obtient :
 
 ```c
 // Note the "##" just get the param name and append it to the prefix
@@ -61,7 +61,7 @@ Notez qu’en transformant `check` en `socket_check_create` et `args...` en `(cr
 } while (0)
 ```
 
-L’expansion des macros auxiliaires montre le flux de contrôle concret :
+Le développement des macros auxiliaires montre le déroulement concret du contrôle :
 
 ```c
 do {                                                // MAC_CHECK
@@ -104,18 +104,18 @@ do {                                                // MAC_CHECK
 } while (0);
 ```
 
-En d’autres termes, `MAC_CHECK(socket_check_create, ...)` parcourt d’abord les politiques statiques, verrouille conditionnellement et parcourt les politiques dynamiques, émet les sondes DTrace autour de chaque hook et regroupe le code de retour de chaque hook dans le résultat unique `error` via `mac_error_select()`.
+Autrement dit, `MAC_CHECK(socket_check_create, ...)` parcourt d’abord les politiques statiques, verrouille et parcourt les politiques dynamiques si nécessaire, émet les sondes DTrace autour de chaque hook et regroupe le code de retour de chaque hook dans le résultat unique `error` via `mac_error_select()`.
 
 
-### Labels
+### <span class="translation-source-anchor" id="labels"></span>Étiquettes
 
-MACF utilise des **labels** que les politiques consultent ensuite pour déterminer si elles doivent accorder ou non un accès. Le code de déclaration de la structure des labels se trouve [ici](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/_label.h), et celle-ci est ensuite utilisée dans la **`struct ucred`**, [ici](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/ucred.h#L86), dans la partie **`cr_label`**. Le label contient des flags et un certain nombre de **slots** que les **politiques MACF peuvent utiliser pour allouer des pointeurs**. Par exemple, Sandbox pointe vers le profil du conteneur.
+MACF utilise des **étiquettes** que les politiques utilisent ensuite pour déterminer si elles doivent accorder ou non un accès. Le code de la déclaration de la structure des étiquettes peut être [consulté ici](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/_label.h), qui est ensuite utilisé dans **`struct ucred`** , [**ici**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/ucred.h#L86), dans la partie **`cr_label`** . L’étiquette contient des indicateurs et un nombre s de **slots** que les **politiques MACF peuvent utiliser pour allouer des pointeurs**. Par exemple, Sandbox pointe vers le profil du conteneur
 
-## Politiques MACF
+## <span class="translation-source-anchor" id="macf-policies"></span>Politiques MACF
 
-Une politique MACF définit des **règles et des conditions à appliquer lors de certaines opérations du noyau**.
+Une politique MACF définit une **règle et les conditions à appliquer lors de certaines opérations du noyau**.
 
-Une extension du noyau peut configurer une structure `mac_policy_conf`, puis l’enregistrer en appelant `mac_policy_register`. D’après [cette source](https://opensource.apple.com/source/xnu/xnu-2050.18.24/security/mac_policy.h.auto.html) :<sup>[[1]](#references)</sup>
+Une extension du noyau peut configurer une structure `mac_policy_conf`, puis l’enregistrer en appelant `mac_policy_register`. À partir de [ici](https://opensource.apple.com/source/xnu/xnu-2050.18.24/security/mac_policy.h.auto.html) :<sup>[[1]](#references)</sup>
 
 ```c
  #define mpc_t	struct mac_policy_conf *
@@ -154,11 +154,11 @@ struct mac_policy_conf {
 };
 ```
 
-Il est facile d’identifier les extensions du noyau qui configurent ces politiques en recherchant les appels à `mac_policy_register`. De plus, en désassemblant l’extension, il est également possible de trouver la structure `mac_policy_conf` utilisée.
+Il est facile d’identifier les extensions du noyau qui configurent ces politiques en recherchant les appels à `mac_policy_register`. De plus, l’examen du désassemblage de l’extension permet également de trouver la structure `mac_policy_conf` utilisée.
 
 Notez que les politiques MACF peuvent également être enregistrées et désenregistrées **dynamiquement**.
 
-L’un des principaux champs de `mac_policy_conf` est **`mpc_ops`**. Ce champ indique les opérations qui intéressent la politique. Il y en a des centaines ; il est donc possible de mettre toutes les entrées à zéro, puis de ne sélectionner que celles dont la politique a besoin. À partir de [ici](https://opensource.apple.com/source/xnu/xnu-2050.18.24/security/mac_policy.h.auto.html):<sup>[[1]](#references)</sup>
+L’un des principaux champs de `mac_policy_conf` est **`mpc_ops`**. Ce champ indique les opérations qui intéressent la politique. Il y en a des centaines ; il est donc possible de mettre toutes les entrées à zéro, puis de sélectionner uniquement celles dont la politique a besoin. À partir d’[ici](https://opensource.apple.com/source/xnu/xnu-2050.18.24/security/mac_policy.h.auto.html) :<sup>[[1]](#references)</sup>
 
 ```c
 struct mac_policy_ops {
@@ -173,16 +173,16 @@ struct mac_policy_ops {
 [...]
 ```
 
-Presque tous les hooks sont rappelés par MACF lorsque l’une de ces opérations est interceptée. Toutefois, les hooks **`mpo_policy_*`** font exception, car `mpo_hook_policy_init()` est un callback appelé lors de l’enregistrement (donc après `mac_policy_register()`), tandis que `mpo_hook_policy_initbsd()` est appelé pendant l’enregistrement tardif, une fois que le sous-système BSD est correctement initialisé.
+MACF rappelle presque tous les hooks lorsqu’une de ces opérations est interceptée. Toutefois, les hooks **`mpo_policy_*`** font exception, car `mpo_hook_policy_init()` est un callback appelé lors de l’enregistrement (donc après `mac_policy_register()`) et `mpo_hook_policy_initbsd()` est appelé lors de l’enregistrement tardif, une fois le sous-système BSD correctement initialisé.
 
-De plus, le hook **`mpo_policy_syscall`** peut être enregistré par n’importe quel kext pour exposer une interface de type **ioctl** privée. Un client utilisateur pourra alors appeler `mac_syscall` (#381) en spécifiant en paramètres le **nom de la policy**, un **code** entier et des **arguments** facultatifs.\
-Par exemple, `Sandbox.kext` l’utilise beaucoup.
+De plus, le hook **`mpo_policy_syscall`** peut être enregistré par n’importe quel kext pour exposer une **interface** d’appel de type **ioctl** privée. Un client en espace utilisateur pourra alors appeler `mac_syscall` (#381) en indiquant comme paramètres le **nom de la politique** , un **code** entier et des **arguments** facultatifs.\
+Par exemple, **`Sandbox.kext`** utilise beaucoup cette fonction.
 
-Il est possible d’examiner le **`__DATA.__const*`** du kext pour identifier la structure `mac_policy_ops` utilisée lors de l’enregistrement de la policy. On peut la trouver parce que son pointeur se trouve à un décalage donné dans `mpo_policy_conf`, et aussi grâce au nombre de pointeurs NULL présents dans cette zone.
+En examinant le **`__DATA.__const*`** du kext, il est possible d’identifier la structure `mac_policy_ops` utilisée lors de l’enregistrement de la politique. On peut la trouver, car son pointeur se situe à un décalage donné dans `mpo_policy_conf`, et aussi grâce au nombre de pointeurs NULL présents dans cette zone.
 
-Il est également possible d’obtenir la liste des kexts qui ont configuré une policy en dumpant depuis la mémoire la structure **`_mac_policy_list`**, qui est mise à jour à chaque enregistrement d’une policy.
+De plus, il est également possible d’obtenir la liste des kexts ayant configuré une politique en vidant depuis la mémoire la structure **`_mac_policy_list`** , qui est mise à jour à chaque enregistrement d’une politique.
 
-Vous pouvez aussi utiliser l’outil `xnoop` pour dumper toutes les policies enregistrées dans le système :
+Vous pouvez aussi utiliser l’outil `xnoop` pour afficher toutes les politiques enregistrées dans le système :
 
 ```bash
 xnoop offline .
@@ -206,7 +206,7 @@ Type 'struct mac_policy_opns' is unrecognized - dumping as raw 64 bytes
 Dumping 64 bytes from 0xfffffff0448d72c8 
 ```
 
-Puis afficher tous les contrôles de la stratégie de vérification avec :
+Puis afficher toutes les vérifications de la politique avec :
 
 ```bash
 Xn👀p> dump mac_policy_ops@0xfffffff044b0b9b0
@@ -236,28 +236,28 @@ mpo_mount_check_quotactl(@0x298): 0xfffffff046d725c4(PACed)
 ...
 ```
 
-## Initialisation de MACF dans XNU
+## <span class="translation-source-anchor" id="macf-initialization-in-xnu"></span>Initialisation de MACF dans XNU
 
-### Démarrage précoce et `mac_policy_init()`
+### <span class="translation-source-anchor" id="early-bootstrap-and-mac_policy_init"></span>Démarrage initial et mac_policy_init()
 
-- MACF est initialisé très tôt. Dans `bootstrap_thread` (dans le code de démarrage de XNU), après `ipc_bootstrap`, XNU appelle `mac_policy_init()` (dans `mac_base.c`).
-- `mac_policy_init()` initialise la variable globale `mac_policy_list` (un tableau ou une liste d’emplacements de stratégies) et met en place l’infrastructure de MAC (Mandatory Access Control, ou contrôle d’accès obligatoire) dans XNU.
-- Plus tard, `mac_policy_initmach()` est appelée pour gérer l’enregistrement des stratégies côté noyau, notamment celles intégrées ou regroupées.
+- MACF est initialisé très tôt. Dans `bootstrap_thread` (dans le code de démarrage de XNU), après `ipc_bootstrap`, XNU appelle `mac_policy_init()` (dans `mac_base.c`).  
+- `mac_policy_init()` initialise la variable globale `mac_policy_list` (un tableau ou une liste d’emplacements de stratégie) et met en place l’infrastructure de MAC (Mandatory Access Control, contrôle d’accès obligatoire) dans XNU.  
+- Plus tard, `mac_policy_initmach()` est appelée pour gérer l’enregistrement des stratégies côté noyau pour les stratégies intégrées ou fournies avec le système.
 
-### `mac_policy_initmach()` et le chargement des « extensions de sécurité »
+### <span class="translation-source-anchor" id="mac_policy_initmach-and-loading-security-extensions"></span>`mac_policy_initmach()` et le chargement des « extensions de sécurité »
 
-- `mac_policy_initmach()` examine les extensions du noyau (kexts) préchargées (ou présentes dans une liste d’« injection de stratégies ») et vérifie si leur Info.plist contient la clé `AppleSecurityExtension`.
-- Les kexts qui déclarent `<key>AppleSecurityExtension</key>` (ou `true`) dans leur Info.plist sont considérées comme des « extensions de sécurité », c’est-à-dire qu’elles implémentent une stratégie MAC ou s’intègrent à l’infrastructure MACF.
-- Parmi les kexts d’Apple qui contiennent cette clé, on trouve **ALF.kext**, **AppleMobileFileIntegrity.kext (AMFI)**, **Sandbox.kext**, **Quarantine.kext**, **TMSafetyNet.kext**, **CoreTrust.kext**, **AppleSystemPolicy.kext**, entre autres (comme indiqué précédemment).
-- Le noyau veille à ce que ces kexts soient chargées tôt, puis appelle leurs routines d’enregistrement (via `mac_policy_register`) pendant le démarrage, pour les ajouter à `mac_policy_list`.
+- `mac_policy_initmach()` examine les extensions du noyau (kexts) préchargées (ou figurant dans une liste d’« injection de stratégies ») et inspecte leur fichier Info.plist pour y rechercher la clé `AppleSecurityExtension`.  
+- Les kexts qui déclarent `<key>AppleSecurityExtension</key>` (ou `true`) dans leur fichier Info.plist sont considérées comme des « extensions de sécurité », c’est-à-dire qu’elles implémentent une stratégie MAC ou s’intègrent à l’infrastructure MACF.  
+- Parmi les kexts Apple dotés de cette clé, on trouve **ALF.kext**, **AppleMobileFileIntegrity.kext (AMFI)**, **Sandbox.kext**, **Quarantine.kext**, **TMSafetyNet.kext**, **CoreTrust.kext**, **AppleSystemPolicy.kext**, entre autres (comme vous l’avez déjà indiqué).  
+- Le noyau veille à ce que ces kexts soient chargées tôt, puis appelle leurs routines d’enregistrement (via `mac_policy_register`) pendant le démarrage, en les ajoutant à `mac_policy_list`.
 
-  - Chaque module de stratégie (kext) fournit une structure `mac_policy_conf` contenant des hooks (`mpc_ops`) pour diverses opérations MAC (vérifications vnode, vérifications exec, mises à jour d’étiquettes, etc.).
-  - Les indicateurs de chargement peuvent inclure `MPC_LOADTIME_FLAG_NOTLATE`, qui signifie que le module « doit être chargé tôt » (les tentatives d’enregistrement tardif sont donc rejetées).
-  - Une fois enregistré, chaque module reçoit un handle et occupe un emplacement dans `mac_policy_list`.
-  - Lorsqu’un hook MAC est appelé par la suite (par exemple, pour un accès vnode, exec, etc.), MACF parcourt toutes les stratégies enregistrées afin de prendre des décisions collectives.
+  - Chaque module de stratégie (kext) fournit une structure `mac_policy_conf`, avec des hooks (`mpc_ops`) pour diverses opérations MAC (vérifications vnode, vérifications d’exécution, mises à jour d’étiquettes, etc.).  
+  - Les indicateurs de chargement peuvent inclure `MPC_LOADTIME_FLAG_NOTLATE`, qui signifie « doit être chargé tôt » (les tentatives d’enregistrement tardives sont donc rejetées).  
+  - Une fois enregistré, chaque module reçoit un identifiant et occupe un emplacement dans `mac_policy_list`.  
+  - Lorsqu’un hook MAC est appelé ultérieurement (par exemple, pour l’accès à un vnode, l’exécution, etc.), MACF parcourt toutes les stratégies enregistrées afin de prendre des décisions collectives.
 
-- En particulier, **AMFI** (Apple Mobile File Integrity) est une extension de sécurité de ce type. Son Info.plist contient `AppleSecurityExtension`, ce qui la désigne comme une stratégie de sécurité.
-- Pendant le démarrage du noyau, la logique de chargement veille à ce que la « stratégie de sécurité » (AMFI, etc.) soit déjà active avant que de nombreux sous-systèmes n’en dépendent. Par exemple, le noyau « se prépare aux tâches à venir en chargeant […] la stratégie de sécurité, notamment AppleMobileFileIntegrity (AMFI), Sandbox et la stratégie Quarantine ». 
+- En particulier, **AMFI** (Apple Mobile File Integrity) est une telle extension de sécurité. Son fichier Info.plist contient `AppleSecurityExtension`, qui l’identifie comme une stratégie de sécurité. 
+- Au démarrage du noyau, la logique de chargement de celui-ci veille à ce que la « stratégie de sécurité » (AMFI, etc.) soit déjà active avant que de nombreux sous-systèmes n’en dépendent. Par exemple, le noyau « se prépare aux tâches à venir en chargeant… la stratégie de sécurité, notamment AppleMobileFileIntegrity (AMFI), Sandbox et la stratégie Quarantine ». 
 
 ```bash
 cd /System/Library/Extensions
@@ -272,11 +272,11 @@ find . -name Info.plist | xargs grep AppleSecurityExtension 2>/dev/null
 ./AppleSystemPolicy.kext/Contents/Info.plist:	<key>AppleSecurityExtension</key>
 ```
 
-## Dépendance aux KPI et com.apple.kpi.dsep dans les kexts de politique MAC
+## <span class="translation-source-anchor" id="kpi-dependency--comapplekpidsep-in-mac-policy-kexts"></span>Dépendances KPI et com.apple.kpi.dsep dans les kexts de stratégie MAC
 
-Lors de l’écriture d’un kext qui utilise le framework MAC (c.-à-d. qui appelle `mac_policy_register()`, etc.), vous devez déclarer des dépendances aux KPI (Kernel Programming Interfaces) afin que l’éditeur de liens du kext (kxld) puisse résoudre ces symboles. Donc, pour déclarer qu’un `kext` dépend de MACF, vous devez l’indiquer dans `Info.plist` avec `com.apple.kpi.dsep` (`find . Info.plist | grep AppleSecurityExtension`). Le kext fera alors référence à des symboles tels que `mac_policy_register`, `mac_policy_unregister` et aux pointeurs de fonction des hooks MAC. Pour les résoudre, vous devez lister `com.apple.kpi.dsep` comme dépendance.
+Lors de l’écriture d’un kext qui utilise le framework MAC (c’est-à-dire qui appelle `mac_policy_register()`, etc.), vous devez déclarer des dépendances aux KPI (Kernel Programming Interfaces, interfaces de programmation du noyau) afin que l’éditeur de liens des kexts (kxld) puisse résoudre ces symboles. DONC, pour déclarer qu’un `kext` dépend de MACF, vous devez l’indiquer dans le `Info.plist` avec `com.apple.kpi.dsep` (`find . Info.plist | grep AppleSecurityExtension`) ; le kext fera alors référence à des symboles tels que `mac_policy_register`, `mac_policy_unregister` et des pointeurs de fonction vers les hooks MAC. Pour résoudre ces symboles, vous devez répertorier `com.apple.kpi.dsep` comme dépendance.
 
-Extrait d’exemple de Info.plist (dans votre .kext) :
+Exemple d’extrait de Info.plist (dans votre .kext) :
 
 ```xml
 <key>OSBundleLibraries</key>
@@ -295,9 +295,9 @@ Extrait d’exemple de Info.plist (dans votre .kext) :
 
 
 
-## MACF sur les versions modernes de macOS
+## <span class="translation-source-anchor" id="macf-on-modern-macos-releases"></span>MACF dans les versions récentes de macOS
 
-Sur les versions modernes de macOS, les politiques de sécurité d’Apple sont généralement plus faciles à étudier autrement qu’en examinant des bundles `.kext` autonomes et isolés. Depuis **macOS 11**, les extensions du noyau sont liées dans des **collections du noyau** ; sur **Apple Silicon**, il n’existe pas de **SystemKC** distincte, et les kexts tiers ne peuvent être chargés qu’après avoir été intégrés à l’**Auxiliary Kernel Collection (AuxKC)** et après un redémarrage. Pour les recherches sur MACF, cela signifie que les politiques intégrées telles que **Sandbox**, **AMFI**, **AppleSystemPolicy**, **CoreTrust** ou **Quarantine** sont généralement plus faciles à inventorier avec `kmutil` qu’avec des outils obsolètes comme `kextstat`.
+Sur les versions modernes de macOS, les politiques de sécurité d’Apple ne sont généralement pas mieux abordées comme de simples bundles `.kext` indépendants. Depuis **macOS 11**, les extensions du noyau sont liées dans des **collections de noyau** ; sur **Apple Silicon** , il n’existe pas de **SystemKC** distincte, et les kexts tiers ne peuvent être chargés qu’après avoir été intégrés à l’**Auxiliary Kernel Collection (AuxKC)** et après un redémarrage. Pour la recherche sur MACF, cela signifie que les politiques intégrées telles que **Sandbox**, **AMFI**, **AppleSystemPolicy**, **CoreTrust** ou **Quarantine** sont généralement plus faciles à répertorier avec `kmutil` qu’avec des outils obsolètes tels que `kextstat`.
 
 ```bash
 # Loaded policies from the running kernel
@@ -309,14 +309,14 @@ kmutil inspect --show-fileset-entries   -B /System/Library/KernelCollections/Boo
 ```
 
 > [!TIP]
-> Sur Apple Silicon, si une extension kext de sécurité n'est pas dans le BootKC, vérifiez ensuite l'AuxKC. C'est généralement plus utile que de chercher un bundle autonome dans `/System/Library/Extensions`.
+> Sur Apple Silicon, si une kext de sécurité ne figure pas dans le BootKC, vérifiez ensuite l’AuxKC. Cela est généralement plus utile que de rechercher un bundle indépendant dans `/System/Library/Extensions`.
 
-## Appels MACF
+## <span class="translation-source-anchor" id="macf-callouts"></span>Points d’appel MACF
 
-Il est courant de trouver des appels à MACF définis dans des blocs conditionnels comme **`#if CONFIG_MAC`**. De plus, il est possible de trouver dans ces blocs des appels à `mac_proc_check*`, qui appellent MACF pour **vérifier les autorisations** nécessaires à certaines actions. Par ailleurs, le format des appels MACF est : **`mac_<object>_<opType>_opName`**.
+Il est courant de trouver des appels à MACF dans du code tel que des blocs conditionnels **`#if CONFIG_MAC`** . De plus, dans ces blocs, on peut trouver des appels à `mac_proc_check*`, qui invoquent MACF pour **vérifier les autorisations** nécessaires à certaines actions. De plus, le format des points d’appel MACF est le suivant : **`mac_<object>_<opType>_opName`**.
 
-L'objet est l'un des suivants : `bpfdesc`, `cred`, `file`, `proc`, `vnode`, `mount`, `devfs`, `ifnet`, `inpcb`, `mbuf`, `ipq`, `pipe`, `sysv[msg/msq/shm/sem]`, `posix[shm/sem]`, `socket`, `kext`.\
-L'`opType` est généralement `check`, qui sera utilisé pour autoriser ou refuser l'action. Toutefois, il est également possible de trouver `notify`, qui permettra à l'extension kext de réagir à l'action donnée.
+L’objet est l’un des suivants : `bpfdesc`, `cred`, `file`, `proc`, `vnode`, `mount`, `devfs`, `ifnet`, `inpcb`, `mbuf`, `ipq`, `pipe`, `sysv[msg/msq/shm/sem]`, `posix[shm/sem]`, `socket`, `kext`.\
+`opType` est généralement check et sert à autoriser ou à refuser l’action. Cependant, on peut également trouver `notify`, qui permet à la kext de réagir à l’action concernée.
 
 Vous trouverez un exemple dans [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_mman.c#L621](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_mman.c#L621) :
 
@@ -355,7 +355,7 @@ mac_file_check_mmap(struct ucred *cred, struct fileglob *fg, int prot,
 }
 ```
 
-Ce qui appelle la macro `MAC_CHECK`, dont le code se trouve dans [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L261](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L261)<sup>[[3]](#references)</sup>
+Ce code appelle la macro `MAC_CHECK`, dont le code se trouve dans [https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L261](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L261)<sup>[[3]](#references)</sup>
 
 ```c
 /*
@@ -377,10 +377,10 @@ Ce qui appelle la macro `MAC_CHECK`, dont le code se trouve dans [https://github
 } while (0)
 ```
 
-Cela parcourt les policies enregistrées et combine leurs résultats avec `mac_error_select()`. Un retour à zéro d’une vérification ultérieure ne peut pas annuler un refus antérieur ; si plusieurs policies refusent, la fonction choisit l’erreur selon leur ordre de priorité (par exemple, `EACCES` avant `EPERM`).<sup>[[2]](#references)</sup>
+Cette fonction parcourt les politiques enregistrées et combine leurs résultats avec `mac_error_select()`. Une valeur de retour nulle lors d’une vérification ultérieure ne peut pas annuler un refus antérieur ; si plusieurs politiques refusent, la fonction choisit l’erreur selon un ordre de priorité (par exemple, `EACCES` avant `EPERM`).<sup>[[2]](#references)</sup>
 
 > [!TIP]
-> Cependant, n’oubliez pas que les callouts MACF ne servent pas tous uniquement à refuser des actions. Par exemple, `mac_priv_grant` appelle la macro [**MAC_GRANT**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L274), qui accorde le privilège demandé si une policy répond par 0 :
+> Cependant, n’oubliez pas que les points d’appel MACF ne servent pas tous uniquement à refuser des actions. Par exemple, `mac_priv_grant` appelle la macro [**MAC_GRANT**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac_internal.h#L274), qui accorde le privilège demandé si une politique quelconque renvoie 0 :
 >
 > ```c
 > /*
@@ -405,10 +405,10 @@ Cela parcourt les policies enregistrées et combine leurs résultats avec `mac_e
 > } while (0)
 > ```
 
-### priv_check & priv_grant
+### <span class="translation-source-anchor" id="priv_check--priv_grant"></span>priv_check et priv_grant
 
-Ces appels servent à vérifier et à fournir des **privilèges** (dizaines) définis dans [**bsd/sys/priv.h**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/priv.h).\
-Certains codes du kernel appellent `priv_check_cred()` depuis [**bsd/kern/kern_priv.c**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_priv.c) avec les identifiants KAuth du processus et l’un des codes de privilège. Cette fonction appelle `mac_priv_check` pour vérifier si une policy **refuse** d’accorder le privilège, puis appelle `mac_priv_grant` pour vérifier si une policy accorde le `privilege`.<sup>[[4]](#references)</sup>
+Ces appels servent à vérifier et à fournir des dizaines de **privilèges** définis dans [**bsd/sys/priv.h**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/sys/priv.h).\
+Certains codes du noyau appellent `priv_check_cred()` depuis [**bsd/kern/kern_priv.c**](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/bsd/kern/kern_priv.c) avec les identifiants KAuth du processus et l’un des codes de privilège ; ils appellent alors `mac_priv_check` pour vérifier si une politique quelconque **refuse** l’octroi du privilège, puis appellent `mac_priv_grant` pour vérifier si une politique quelconque accorde le `privilege`.<sup>[[4]](#references)</sup>
 
 ### proc_check_syscall_unix
 
@@ -425,13 +425,13 @@ Ce hook permet d’intercepter tous les appels système. Dans `bsd/dev/[i386|arm
 #endif /* CONFIG_MACF */
 ```
 
-Cela vérifiera le **masque de bits** du processus appelant pour déterminer si l’appel système actuel doit appeler `mac_proc_check_syscall_unix`. En effet, les appels système sont si fréquents qu’il est préférable d’éviter d’appeler `mac_proc_check_syscall_unix` à chaque fois.
+Ce code vérifie dans le **masque de bits** du processus appelant si l’appel système actuel doit appeler `mac_proc_check_syscall_unix`. En effet, les appels système sont si fréquents qu’il est préférable d’éviter d’appeler `mac_proc_check_syscall_unix` à chaque fois.
 
-Notez que la fonction `proc_set_syscall_filter_mask()`, qui définit le masque des appels système d’un processus, est appelée par Sandbox pour définir les masques des processus sandboxés.
+Notez que la fonction `proc_set_syscall_filter_mask()`, qui définit le masque de bits des appels système d’un processus, est appelée par Sandbox pour définir les masques des processus sandboxés.
 
-## Appels système MACF exposés
+## <span class="translation-source-anchor" id="exposed-macf-syscalls"></span>Appels système MACF exposés
 
-Il est possible d’interagir avec MACF via certains appels système définis dans [security/mac.h](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac.h#L151):
+Il est possible d’interagir avec MACF au moyen de certains appels système définis dans [security/mac.h](https://github.com/apple-oss-distributions/xnu/blob/94d3b452840153a99b38a3a9659680b2a006908e/security/mac.h#L151) :
 
 ```c
 /*
@@ -458,57 +458,57 @@ __END_DECLS
 #endif /*__APPLE_API_PRIVATE*/
 ```
 
-Pour le reversing offensif, **`__mac_syscall`** reste l’un des meilleurs points de passage côté userland. Il transporte un **nom de policy** (par exemple `"Sandbox"` ou `"AMFI"`), un **sélecteur/code propre à la policy** et un pointeur vers le **bloc d’arguments opaque** qui sera traité par `mpo_policy_syscall`. C’est très utile pour analyser d’abord depuis le userland des opérations non documentées, puis passer à leur implémentation dans le kernel. Sandbox y accède généralement via `__sandbox_ms`, et AMFI utilise le même mécanisme pour les décisions de policy de dyld.<sup>[[2]](#references)[[5]](#references)</sup>
+Pour l’analyse offensive, **`__mac_syscall`** reste l’un des meilleurs points de contrôle côté espace utilisateur. Il transmet un **nom de politique** (par exemple `"Sandbox"` ou `"AMFI"`), un **sélecteur/code propre à la politique** et un pointeur vers le **bloc d’arguments opaque** qui sera traité par `mpo_policy_syscall`. C’est très utile pour analyser d’abord des opérations non documentées depuis l’espace utilisateur, puis basculer vers leur implémentation dans le noyau. Sandbox y accède généralement via `__sandbox_ms`, et AMFI utilise le même mécanisme pour les décisions de politique dyld.<sup>[[2]](#references)[[5]](#references)</sup>
 
-## Notes pratiques de recherche offensive
+## <span class="translation-source-anchor" id="practical-offensive-research-notes"></span>Notes pratiques de recherche offensive
 
-Les bugs macOS récents ne « cassent » que rarement MACF directement. Ils exploitent plutôt une **désynchronisation entre une décision de MACF / Sandbox / TCC et l’action privilégiée qui survient ensuite**.
+Les bogues récents de macOS « ne cassent » que rarement MACF directement. Ils exploitent plutôt une **désynchronisation entre une décision MACF / Sandbox / TCC et l’action privilégiée qui intervient ensuite**.
 
-### Attributs de spawn propres à une policy en entrée de MACF
+### <span class="translation-source-anchor" id="policy-specific-spawn-attributes-as-a-macf-input"></span>Attributs de création propres à une politique en tant qu’entrée MACF
 
-`posix_spawnattr_setmacpolicyinfo_np()` associe un nom de policy et des octets opaques à une requête `posix_spawn()`. XNU recherche ces octets à partir du `mpc_name` de chaque policy enregistrée, puis les transmet au hook de label d’exécution de cette policy ; le hook de contraintes de lancement lit également les octets correspondants. Il s’agit d’un chemin d’entrée MACF distinct de `__mac_syscall` et contrôlé par l’attaquant. Vérifiez si la policy traite ces octets comme une *restriction supplémentaire* ou s’ils remplacent les restrictions existantes du parent ou de l’exécutable.<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
+`posix_spawnattr_setmacpolicyinfo_np()` associe un nom de politique et des octets opaques à une requête `posix_spawn()`. XNU recherche ces octets à partir du `mpc_name` de chaque politique enregistrée et les transmet au hook d’étiquette d’exécution de cette politique ; le hook de contraintes de lancement lit également les octets correspondants. Il s’agit d’un chemin d’entrée MACF distinct, contrôlé par l’attaquant, de `__mac_syscall`. Vérifiez si la politique traite ces octets comme une *restriction supplémentaire* ou les laisse remplacer la politique existante du parent ou de l’exécutable.<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
 
-Pour effectuer un test contrôlé, partez d’un parent soumis à des restrictions et lancez le même enfant **sans**, puis **avec**, un attribut propre à la policy. Comparez l’accès effectif de l’enfant à une ressource que le parent ne peut pas utiliser ; la réussite du lancement ne prouve pas à elle seule qu’une frontière a été franchie.<sup>[[12]](#references)[[13]](#references)</sup>
+Pour un test contrôlé, partez d’un processus parent soumis à des restrictions et lancez le même processus enfant **sans** puis **avec** un attribut propre à une politique. Comparez les accès effectifs de l’enfant à une ressource que le parent ne peut pas utiliser ; le fait que le lancement réussisse ne prouve pas à lui seul qu’une limite a été franchie.<sup>[[12]](#references)[[13]](#references)</sup>
 
-Lors du reversing de la policy, suivez `mpo_cred_label_update_execve` et `mpo_proc_check_launch_constraints`, puis vérifiez si l’appelant peut fournir l’attribut.<sup>[[10]](#references)[[11]](#references)</sup> Historiquement, AMFI acceptait les contraintes de lancement fournies au lieu des contraintes intégrées ; Sandbox pouvait appliquer à un enfant un profil intégré désigné par son nom au lieu de conserver les restrictions du parent.<sup>[[13]](#references)[[12]](#references)</sup> Ces deux comportements ont été corrigés : ne les supposez donc pas présents sur les systèmes actuels.<sup>[[13]](#references)[[12]](#references)</sup>
+Lors de l’analyse de la politique, suivez `mpo_cred_label_update_execve` et `mpo_proc_check_launch_constraints`, puis vérifiez si l’appelant peut fournir l’attribut.<sup>[[10]](#references)[[11]](#references)</sup> Historiquement, AMFI acceptait les contraintes de lancement fournies plutôt que celles intégrées ; Sandbox pouvait appliquer à un processus enfant un profil intégré nommé au lieu de préserver les restrictions du parent.<sup>[[13]](#references)[[12]](#references)</sup> Ces deux comportements ont été corrigés ; ne supposez donc pas qu’ils existent encore sur les systèmes actuels.<sup>[[13]](#references)[[12]](#references)</sup>
 
-Consultez l’[analyse des contraintes de lancement](macos-launch-environment-constraints.md) pour le cas d’AMFI et la page [débogage de Sandbox](macos-sandbox/macos-sandbox-debug-and-bypass/) pour tester la policy effective de l’enfant.
+Consultez l’[analyse des contraintes de lancement](macos-launch-environment-constraints.md) pour le cas d’AMFI et le [débogage de Sandbox](macos-sandbox/macos-sandbox-debug-and-bypass/) pour tester la politique effective de l’enfant.
 
-### Vérifications de chemin du broker vs action privilégiée réelle
+### <span class="translation-source-anchor" id="broker-path-checks-vs-real-privileged-action"></span>Vérifications des chemins par les courtiers et véritable action privilégiée
 
-Un schéma récurrent consiste en un daemon privilégié qui effectue une **vérification préalable côté userland** (par exemple `sandbox_check_by_audit_token()`) sur une version du chemin, puis exécute ensuite la véritable opération privilégiée avec un chemin **différent ou non canonique contrôlé par l’attaquant**. Les recherches récentes sur `diskarbitrationd` / `storagekitd` en sont un bon exemple : la **traversée de répertoires** et les **échanges de symlinks** permettent à l’attaquant de passer la validation Sandbox du daemon, puis de monter un volume sur des emplacements sensibles tels que `~/Library/Application Support/com.apple.TCC`. Selon le point de montage choisi, le bug peut ainsi devenir une **sandbox escape**, une **élévation de privilèges locale** ou un **contournement de TCC**.<sup>[[6]](#references)</sup>
+Un schéma récurrent consiste en un service privilégié qui effectue une **vérification préalable en espace utilisateur** (par exemple `sandbox_check_by_audit_token()`) sur une version d’un chemin, puis exécute ultérieurement la véritable opération privilégiée avec un **chemin différent ou non canonique contrôlé par l’attaquant**. Les recherches récentes sur `diskarbitrationd` / `storagekitd` en sont un bon exemple : **la traversée de répertoires** combinée à des **échanges de liens symboliques** permet à l’attaquant de passer la validation du bac à sable du service, puis de monter un volume sur des emplacements sensibles tels que `~/Library/Application Support/com.apple.TCC`, transformant le bogue en **évasion du bac à sable**, en **élévation locale de privilèges** ou en **contournement de TCC** , selon le point de montage choisi.<sup>[[6]](#references)</sup>
 
-Lors de l’audit de brokers root accessibles depuis le sandbox, recherchez d’abord :
+Lors de l’audit des courtiers root accessibles depuis le bac à sable, recherchez d’abord :
 
 - `sandbox_check`, `sandbox_check_by_audit_token`
-- `realpath`, `CFURL*`, helpers de canonicalisation des chemins
-- des opérations privilégiées telles que `mount`, `rename`, `copyfile`, des méthodes XPC de helper-tool, ou tout élément qui accède ensuite en tant que root à des chemins contrôlés par l’attaquant
+- `realpath`, `CFURL*`, aides à la canonicalisation des chemins
+- des points d’accès privilégiés tels que `mount`, `rename`, `copyfile`, les méthodes XPC des outils auxiliaires, ou tout élément qui accède ensuite à des chemins contrôlés par un attaquant avec les privilèges root
 
-### Deputies de confiance avec des entitlements privés
+### <span class="translation-source-anchor" id="trusted-deputies-with-private-entitlements"></span>Délégués de confiance disposant d’autorisations privées
 
-Un autre schéma pratique consiste à éviter d’attaquer directement les hooks MACF et à abuser plutôt d’un **processus de confiance** qui possède déjà les droits nécessaires pour franchir la frontière. Les recherches récentes sur Safari/TCC en sont un bon exemple : la primitive intéressante ne consistait pas à « désactiver TCC dans le kernel », mais à modifier une policy ou une configuration locale afin qu’un processus signé par Apple disposant de **`com.apple.private.tcc.allow`** effectue l’action sensible à votre place.<sup>[[8]](#references)</sup> En pratique, les cibles d’audit à forte valeur sont les daemons/apps Apple qui combinent :
+Une autre approche pratique consiste à éviter d’attaquer directement les hooks MACF et à exploiter plutôt un **processus de confiance** qui possède déjà les droits nécessaires pour franchir la limite. Les recherches récentes sur Safari/TCC en sont un bon exemple : la primitive intéressante ne consistait pas à « désactiver TCC dans le noyau », mais à modifier une politique ou une configuration locale afin qu’un processus signé par Apple et doté de **`com.apple.private.tcc.allow`** effectue l’action sensible à votre place.<sup>[[8]](#references)</sup> En pratique, les cibles d’audit les plus intéressantes sont les démons et applications Apple qui combinent :
 
-- des **entitlements privés** ou un accès de type FDA
-- une configuration / base de données / point de montage / fichier de policy modifiable en écriture
-- une opération sensible ultérieure régie par **Sandbox**, **AMFI**, **TCC** ou une autre policy MACF
+- **des autorisations privées** ou un accès comparable à l’accès complet au disque (FDA)
+- un fichier de configuration, une base de données, un point de montage ou un fichier de stratégie modifiable
+- une opération sensible ultérieure régie par **Sandbox**, **AMFI**, **TCC** ou une autre politique MACF
 
-Pour approfondir le reversing propre à chaque produit, consultez les pages dédiées à [macOS Sandbox](macos-sandbox/README.md) et à [macOS TCC](macos-tcc/README.md).
+Pour approfondir la rétro-ingénierie propre à chaque produit, consultez les pages dédiées au [bac à sable de macOS](macos-sandbox/README.md) et à [TCC de macOS](macos-tcc/README.md).
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Références
 
-- [1] [XNU — `security/mac_policy.h` (le vecteur complet des opérations de policy MACF)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
+- [1] [XNU — `security/mac_policy.h` (le vecteur complet des opérations de politique MACF)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_policy.h)
 - [2] [XNU — `security/mac_base.c` (`mac_policy_register`, `__mac_syscall`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_base.c)
 - [3] [XNU — `security/mac_internal.h` (macros `MAC_CHECK` / `MAC_GRANT` / `MAC_POLICY_ITERATE`)](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_internal.h)
 - [4] [XNU — `bsd/sys/priv.h` (codes de privilège utilisés par `priv_check`/`priv_grant`)](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/priv.h)
 - [5] [Appel système AMFI (Offensive Security)](https://www.offsec.com/blog/amfi-syscall/)
 - [6] [Découverte de vulnérabilités Apple : audit de diskarbitrationd et storagekitd, partie 2](https://blog.kandji.io/macos-audit-story-part2)
-- [7] [XXR — outil de référence croisée XNU](https://newosxbook.com/xxr/index.php)
-- [8] [Nouvelle vulnérabilité macOS, « HM Surf », susceptible d’entraîner un accès non autorisé aux données (blog Microsoft Security)](https://www.microsoft.com/en-us/security/blog/2024/10/17/new-macos-vulnerability-hm-surf-could-lead-to-unauthorized-data-access/)
-- [9] [XNU — setter d’attribut de policy `posix_spawn`](https://github.com/apple-oss-distributions/xnu/blob/main/libsyscall/wrappers/spawn/posix_spawn.c)
-- [10] [XNU — dispatch des attributs de label d’exécution propres à une policy](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_vfs.c)
-- [11] [XNU — dispatch des policies de contraintes de lancement](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_process.c)
-- [12] [Échapper au Sandbox d’Apple en lançant un exécutable](https://wts.dev/posts/sandbox-spawnattrs-escape/)
+- [7] [XXR — outil de référence croisée pour XNU](https://newosxbook.com/xxr/index.php)
+- [8] [Une nouvelle vulnérabilité de macOS, « HM Surf », pourrait permettre un accès non autorisé aux données (blog sur la sécurité de Microsoft)](https://www.microsoft.com/en-us/security/blog/2024/10/17/new-macos-vulnerability-hm-surf-could-lead-to-unauthorized-data-access/)
+- [9] [XNU — fonction de définition des attributs de stratégie de posix_spawn](https://github.com/apple-oss-distributions/xnu/blob/main/libsyscall/wrappers/spawn/posix_spawn.c)
+- [10] [XNU — distribution des attributs d’étiquette d’exécution propres aux stratégies](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_vfs.c)
+- [11] [XNU — distribution des stratégies de contraintes de lancement](https://github.com/apple-oss-distributions/xnu/blob/main/security/mac_process.c)
+- [12] [Échapper au bac à sable d’Apple en lançant un exécutable](https://wts.dev/posts/sandbox-spawnattrs-escape/)
 - [13] [Contourner les contraintes de lancement sur macOS](https://wts.dev/posts/bypassing-launch-constraints/)
 {{#include ../../../banners/hacktricks-training.md}}

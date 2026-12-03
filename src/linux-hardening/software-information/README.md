@@ -1,16 +1,15 @@
-# Informations sur les logiciels
+# <span class="translation-source-anchor" id="software-information"></span>Informations sur les logiciels
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Les logiciels installés ajoutent des hooks d’authentification, des interfaces de gestion et des comportements propres aux services sur un hôte Linux. Identifiez le composant installé et ses privilèges, puis consultez la page correspondante :
+Les logiciels installés ajoutent à un hôte Linux des mécanismes d’authentification, des interfaces de gestion et des comportements propres aux services. Identifiez le composant installé et ses privilèges, puis consultez la page correspondante :
 
-- [Services web locaux et d’authentification](local-web-and-auth-services.md) répertorie les surfaces côté hôte liées au web, aux proxys, à PAM, à LDAP, à la messagerie et à la CI.
-- [Bases de données et secrets](databases-and-secret-material.md) couvre les points de terminaison DB locaux, les configurations d’applications, les magasins de clés et les tokens.
-- [PAM : modules d’authentification enfichables](pam-pluggable-authentication-modules.md) couvre les modules d’authentification et la configuration Linux.
-- [Pentesting de FreeIPA](freeipa-pentesting.md) couvre les déploiements de gestion des identités.
-- [Logstash](logstash.md) couvre les surfaces d’attaque propres au service.
-- [LPE et persistance dans Splunk](splunk-lpe-and-persistence.md) couvre les voies d’escalade locale et de persistance dans les déploiements Splunk.
-- [Abus de Node inspector et du débogueur CEF](electron-cef-chromium-debugger-abuse.md) couvre les interfaces de débogage exposées.
-- [Contournement de l’authentification du gestionnaire de framework de rooting Android et hooks syscall](../../mobile-pentesting/android-app-pentesting/android-rooting-frameworks-manager-auth-bypass-syscall-hook.md) couvre l’escalade locale d’application à root sur les appareils Android déjà rootés ; les prérequis propres à Android sont détaillés dans Mobile Pentesting.
-
+- [Services Web locaux et services d’authentification](local-web-and-auth-services.md) présente les surfaces côté hôte liées au Web, aux proxys, à PAM, à LDAP, à la messagerie et à l’intégration continue.
+- [Bases de données et secrets](databases-and-secret-material.md) traite des points de terminaison de bases de données locales, des configurations d’applications, des magasins de clés et des jetons.
+- [PAM : modules d’authentification enfichables](pam-pluggable-authentication-modules.md) traite des modules d’authentification et de leur configuration sous Linux.
+- [Tests d’intrusion sur FreeIPA](freeipa-pentesting.md) traite des déploiements de gestion des identités.
+- [Logstash](logstash.md) traite des surfaces d’attaque propres au service.
+- [Élévation de privilèges locale et persistance dans Splunk](splunk-lpe-and-persistence.md) traite des voies d’élévation locale et de persistance dans les déploiements Splunk.
+- [Abus de l’inspecteur Node et du débogueur CEF](electron-cef-chromium-debugger-abuse.md) traite des interfaces de débogage exposées.
+- [Contournement de l’authentification du gestionnaire de framework de rootage Android et hooks d’appels système](../../mobile-pentesting/android-app-pentesting/android-rooting-frameworks-manager-auth-bypass-syscall-hook.md) traite de l’élévation locale d’une application vers les privilèges root sur des appareils Android déjà rootés ; ses prérequis propres à Android sont présentés dans la section Tests d’intrusion mobile.
 {{#include ../../banners/hacktricks-training.md}}
