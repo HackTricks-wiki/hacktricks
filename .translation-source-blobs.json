@@ -180,6 +180,7 @@
     "src/network-services-pentesting/8086-pentesting-influxdb.md": "5427e5038923ed85b52a50ed6282a5cae3670929",
     "src/network-services-pentesting/9100-pjl.md": "7220504474f0e7aa18d91f9123278653eaffca01",
     "src/network-services-pentesting/9200-pentesting-elasticsearch.md": "2b8070783331cac9b2d73bfe05d96054b9195587",
+    "src/network-services-pentesting/ipsec-ike-vpn-pentesting.md": "013e932db51cee132b786c8d9a82f107cd912515",
     "src/network-services-pentesting/nfs-service-pentesting.md": "9d34afdae6294a44b978fdaee98c2281bf235dfa",
     "src/network-services-pentesting/pentesting-jdwp-java-debug-wire-protocol.md": "465913d8a927f9d51de93630d9c9b56fe311910f",
     "src/network-services-pentesting/pentesting-mssql-microsoft-sql-server/types-of-mssql-users.md": "90e5ac8fcda75c479e3ce155b33d66ce798453dc",
