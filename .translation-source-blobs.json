@@ -240,6 +240,7 @@
     "src/pentesting-web/sql-injection/postgresql-injection/network-privesc-port-scanner-and-ntlm-chanllenge-response-disclosure.md": "1ce7602e9d9459c3a650d38ef598aaa0e2e515cc",
     "src/pentesting-web/sql-injection/postgresql-injection/rce-with-postgresql-languages.md": "386989b7aba16cf8c4608a8ce070e381b4f96a58",
     "src/pentesting-web/sql-injection/sqlmap/second-order-injection-sqlmap.md": "fbb8c010d57d405e13545b61047b5fa2a34e5f3d",
+    "src/pentesting-web/ssti-server-side-template-injection/README.md": "e86b580d03fdaead8d39892e9a5412ed8d453833",
     "src/pentesting-web/xs-search/cookie-bomb-+-onerror-xs-leak.md": "9c6e7e33d5287c3f09c6ec4d4676234466ae8baa",
     "src/pentesting-web/xss-cross-site-scripting/iframes-in-xss-and-csp.md": "bc33fd9d197fd66fec2a3cc5653a47125ed33030",
     "src/pentesting-web/xss-cross-site-scripting/js-hoisting.md": "4fa4479e715e6c331b7c324f083105e248b10f1d",
