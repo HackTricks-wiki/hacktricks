@@ -59,6 +59,7 @@
     "src/binary-exploitation/linux-kernel-exploitation/arm64-static-linear-map-kaslr-bypass.md": "8e4f1e38c3f030103b08c0dad3ad477a0365afb2",
     "src/binary-exploitation/linux-kernel-exploitation/futex-pi-uaf-pipe-buffer-workqueue-usermodehelper.md": "08e18a354c9a42eb3de0643386d4c548e58041d4",
     "src/binary-exploitation/linux-kernel-exploitation/ksmbd-streams_xattr-oob-write-cve-2025-37947.md": "6e91bc1fecca38b9787eed70fc0e8c4f170e3bcf",
+    "src/binary-exploitation/linux-kernel-exploitation/pixel-bigwave-bigo-job-timeout-uaf-kernel-write.md": "fc8d85c02d6cbc68cedd03b1de48e870018681af",
     "src/binary-exploitation/linux-kernel-exploitation/posix-cpu-timers-toctou-cve-2025-38352.md": "73cae674af19608fc180024b6572e7d5e7662cac",
     "src/binary-exploitation/php-request-oom-bailout-and-stale-state.md": "42928d0a128d3c77582a32ec83543ddcfaa11d29",
     "src/binary-exploitation/revit-rfa-ole-compound-file-exploitation.md": "30d853de73c086904b0f6aa123783d10ae3cc60d",
