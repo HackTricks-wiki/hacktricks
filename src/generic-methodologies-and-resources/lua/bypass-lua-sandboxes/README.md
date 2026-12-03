@@ -1,49 +1,54 @@
-# Bypass Lua sandboxes (embedded VMs, game clients)
+# <span class="translation-source-anchor" id="bypass-lua-sandboxes-embedded-vms-game-clients"></span>Omijanie piaskownic Lua (wbudowane maszyny wirtualne, klienci gier)
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-Ta strona zawiera praktyczne techniki enumeracji i escape z „sandboxów” Lua osadzonych w aplikacjach (zwłaszcza klientach gier, pluginach lub silnikach skryptowych w aplikacjach). Wiele silników udostępnia ograniczone środowisko Lua, ale pozostawia dostęp do potężnych globali, które umożliwiają wykonanie dowolnych poleceń, a nawet natywne uszkodzenie pamięci, gdy dostępne są loadery bytecode.
+Ta strona gromadzi praktyczne techniki wykrywania i opuszczania „piaskownic” Lua osadzonych w aplikacjach (zwłaszcza klientach gier, wtyczkach lub silnikach skryptowych w aplikacjach). Wiele silników udostępnia ograniczone środowisko Lua, ale pozostawia dostęp do potężnych zmiennych globalnych, które umożliwiają wykonanie dowolnych poleceń, a nawet natywne uszkodzenie pamięci, gdy dostępne są moduły ładujące kod bajtowy.
 
-Najważniejsze idee:
-- Traktuj VM jako nieznane środowisko: przeprowadź enumerację _G i sprawdź, do których niebezpiecznych prymitywów można uzyskać dostęp.
-- Gdy stdout/print jest zablokowane, wykorzystaj dowolny kanał UI/IPC w VM jako sink wyjścia, aby obserwować wyniki.
-- Jeśli io/os jest dostępne, często otrzymujesz bezpośrednie wykonanie poleceń (io.popen, os.execute).
-- Jeśli load/loadstring/loadfile są dostępne, wykonywanie spreparowanego Lua bytecode może w niektórych wersjach naruszyć bezpieczeństwo pamięci (weryfikatory ≤5.1 można obejść; w 5.2 weryfikator usunięto), umożliwiając zaawansowany exploitation.
+Najważniejsze informacje:
+- Traktuj maszynę wirtualną jak nieznane środowisko: wylicz elementy _G i sprawdź, jakie niebezpieczne funkcje są dostępne.
+- Gdy stdout/print jest zablokowane, wykorzystaj dowolny kanał interfejsu użytkownika/IPC w maszynie wirtualnej jako miejsce wyjścia, aby obserwować wyniki.
+- Jeśli dostępne jest io/os, często oznacza to bezpośrednie wykonywanie poleceń (io.popen, os.execute).
+- Jeśli dostępne są load/loadstring/loadfile, wykonanie spreparowanego kodu bajtowego Lua może naruszyć bezpieczeństwo pamięci w niektórych wersjach (weryfikatory ≤5.1 można obejść; w wersji 5.2 zrezygnowano z weryfikatora), umożliwiając zaawansowane wykorzystanie luk.
 
-## Enumerate the sandboxed environment
+## <span class="translation-source-anchor" id="enumerate-the-sandboxed-environment"></span>Wylicz elementy środowiska piaskownicy
 
-- Zrzuć globalne środowisko, aby zinwentaryzować dostępne tabele/funkcje:
+- Zrzut środowiska globalnego pozwoli sporządzić wykaz dostępnych tabel i funkcji:
+
 ```lua
 -- Minimal _G dumper for any Lua sandbox with some output primitive `out`
 local function dump_globals(out)
-out("=== DUMPING _G ===")
-for k, v in pairs(_G) do
-out(tostring(k) .. " = " .. tostring(v))
-end
+  out("=== DUMPING _G ===")
+  for k, v in pairs(_G) do
+    out(tostring(k) .. " = " .. tostring(v))
+  end
 end
 ```
-- Jeśli print() nie jest dostępne, wykorzystaj ponownie kanały in-VM. Przykład z VM skryptu systemu mieszkań w MMO, gdzie wyjście czatu działa dopiero po wywołaniu dźwięku; poniższy kod tworzy niezawodną funkcję wyjścia:<sup>[[1]](#references)</sup>
+
+- Jeśli print() nie jest dostępne, wykorzystaj kanały wewnątrz maszyny wirtualnej. Przykład z maszyny skryptowej gry MMO dotyczącej urządzania domów, w której wyjście na czacie działa dopiero po wywołaniu dźwięku; poniższy kod tworzy niezawodną funkcję wyjścia:<sup>[[1]](#references)</sup>
+
 ```lua
 -- Build an output channel using in-game primitives
 local function ButlerOut(label)
--- Some engines require enabling an audio channel before speaking
-H.PlaySound(0, "r[1]") -- quirk: required before H.Say()
-return function(msg)
-H.Say(label or 1, msg)
-end
+  -- Some engines require enabling an audio channel before speaking
+  H.PlaySound(0, "r[1]") -- quirk: required before H.Say()
+  return function(msg)
+    H.Say(label or 1, msg)
+  end
 end
 
 function OnMenu(menuNum)
-if menuNum ~= 3 then return end
-local out = ButlerOut(1)
-dump_globals(out)
+  if menuNum ~= 3 then return end
+  local out = ButlerOut(1)
+  dump_globals(out)
 end
 ```
-Uogólnij ten wzorzec dla swojego celu: dowolne pole tekstowe, toast, logger lub callback UI, który akceptuje ciągi znaków, może służyć jako stdout do rekonesansu.
 
-## Bezpośrednie wykonywanie poleceń, jeśli io/os są dostępne
+Dostosuj ten wzorzec do badanego celu: każde pole tekstowe, powiadomienie, logger lub wywołanie zwrotne interfejsu użytkownika akceptujące ciągi znaków może służyć jako stdout podczas rozpoznania.
 
-Jeśli sandbox nadal udostępnia standardowe biblioteki io lub os, prawdopodobnie masz natychmiastową możliwość wykonywania poleceń:
+## <span class="translation-source-anchor" id="direct-command-execution-if-ioos-is-exposed"></span>Bezpośrednie wykonywanie poleceń, jeśli dostępne jest io/os
+
+Jeśli piaskownica nadal udostępnia standardowe biblioteki io lub os, prawdopodobnie masz natychmiastową możliwość wykonywania poleceń:
+
 ```lua
 -- Windows example
 io.popen("calc.exe")
@@ -52,33 +57,37 @@ io.popen("calc.exe")
 os.execute("/usr/bin/id")
 io.popen("/bin/sh -c 'id'")
 ```
-Notatki:
 
-- Wykonanie odbywa się wewnątrz procesu klienta; wiele warstw anti-cheat/antidebug, które blokują zewnętrzne debugery, nie zapobiegnie tworzeniu procesu w VM.
-- Sprawdź również: package.loadlib (ładowanie dowolnych bibliotek DLL/.so), require z native modules, ffi LuaJIT (jeśli jest dostępne) oraz bibliotekę debug (może podnosić uprawnienia wewnątrz VM).
+Notes:
 
-## Zero-click triggers przez auto-run callbacks
+- Kod jest wykonywany w procesie klienta; wiele warstw antycheatowych i antydebugowych blokujących zewnętrzne debugery nie powstrzyma tworzenia procesów wewnątrz maszyny wirtualnej.
+- Sprawdź też: package.loadlib (ładowanie dowolnych bibliotek DLL/.so), require z modułami natywnymi, ffi LuaJIT (jeśli jest dostępne) oraz bibliotekę debug (może podnieść uprawnienia wewnątrz maszyny wirtualnej).
 
-Jeśli aplikacja hosta wysyła skrypty do klientów, a VM udostępnia auto-run hooks (np. OnInit/OnLoad/OnEnter), umieść tam swój payload, aby przeprowadzić drive-by compromise natychmiast po załadowaniu skryptu:<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="zero-click-triggers-via-auto-run-callbacks"></span>Wyzwalacze zero-click przez funkcje zwrotne uruchamiane automatycznie
+
+Jeśli aplikacja hosta przesyła skrypty do klientów, a maszyna wirtualna udostępnia automatycznie uruchamiane funkcje (np. OnInit/OnLoad/OnEnter), umieść tam swój kod, aby skompromitować klienta natychmiast po załadowaniu skryptu:<sup>[[1]](#references)</sup>
+
 ```lua
 function OnInit()
-io.popen("calc.exe") -- or any command
+  io.popen("calc.exe") -- or any command
 end
 ```
-Każdy równoważny callback (OnLoad, OnEnter itd.) uogólnia tę technikę, gdy skrypty są automatycznie przesyłane i wykonywane po stronie klienta.
 
-## Niebezpieczne prymitywy do wyszukania podczas recon
+Każda równoważna funkcja zwrotna (OnLoad, OnEnter itp.) pozwala uogólnić tę technikę, gdy skrypty są przesyłane i automatycznie wykonywane na kliencie.
 
-Podczas wyliczania elementów `_G` zwróć szczególną uwagę na:
-- io, os: io.popen, os.execute, file I/O, dostęp do env.
-- load, loadstring, loadfile, dofile: wykonywanie source lub bytecode; obsługa ładowania niezaufanego bytecode.
+## <span class="translation-source-anchor" id="dangerous-primitives-to-hunt-during-recon"></span>Niebezpieczne funkcje, których należy szukać podczas rozpoznania
+
+Podczas wyliczania elementów _G szukaj w szczególności:
+- io, os: io.popen, os.execute, operacje na plikach, dostęp do środowiska.
+- load, loadstring, loadfile, dofile: wykonywanie kodu źródłowego lub bajtowego; umożliwiają ładowanie niezaufanego kodu bajtowego.
 - package, package.loadlib, require: dynamiczne ładowanie bibliotek i powierzchnia modułów.
-- debug: setfenv/getfenv (≤5.1), getupvalue/setupvalue, getinfo oraz hooks.
-- Tylko LuaJIT: ffi.cdef, ffi.load do bezpośredniego wywoływania native code.
+- debug: setfenv/getfenv (≤5.1), getupvalue/setupvalue, getinfo i hooki.
+- Tylko LuaJIT: ffi.cdef, ffi.load do bezpośredniego wywoływania kodu natywnego.
 
-Minimalne przykłady użycia (jeśli są dostępne):
+Minimalne przykłady użycia (jeśli dostępne):
 
-API loadera Lua zmieniało się między wersjami: w Lua 5.1 `load` odczytuje dane z funkcji reader, a `loadstring` odczytuje je z stringa; `load` w Lua 5.2 przyjmuje zarówno string, jak i funkcję reader, a `loadstring` jest przestarzałym odpowiednikiem.<sup>[[5]](#references)[[6]](#references)</sup>
+API loadera Lua zmieniało się między wersjami: w Lua 5.1 `load` odczytuje dane z funkcji czytającej, a `loadstring` — z ciągu znaków; Lua 5.2 `load` akceptuje ciąg znaków lub funkcję czytającą, a `loadstring` jest przestarzałym odpowiednikiem.<sup>[[5]](#references)[[6]](#references)</sup>
+
 ```lua
 -- Lua 5.2+ source loader; Lua 5.1 use loadstring("return 1+1")
 local f = load("return 1+1")
@@ -93,27 +102,28 @@ print(g())
 local mylib = package.loadlib("./libfoo.so", "luaopen_foo")
 local foo = mylib()
 ```
-## Opcjonalna eskalacja: wykorzystywanie loaderów Lua bytecode
 
-Gdy load/loadstring/loadfile są dostępne, ale io/os są ograniczone, wykonanie spreparowanego Lua bytecode może prowadzić do ujawnienia pamięci i uzyskania prymitywów jej modyfikacji. Najważniejsze fakty:
-- Lua ≤ 5.1 zawierała bytecode verifier, który ma znane obejścia.<sup>[[4]](#references)</sup>
-- Lua 5.2 całkowicie usunęła verifier (oficjalne stanowisko: aplikacje powinny po prostu odrzucać precompiled chunks), co poszerza attack surface, jeśli ładowanie bytecode nie jest zablokowane.<sup>[[2]](#references)[[3]](#references)</sup>
-- Typowy przebieg obejmuje: wyciek pointerów za pośrednictwem danych wyjściowych w VM, spreparowanie bytecode w celu wywołania type confusion (np. wokół FORLOOP lub innych opcode'ów), a następnie przejście do arbitrary read/write lub native code execution.<sup>[[2]](#references)[[4]](#references)</sup>
+## <span class="translation-source-anchor" id="optional-escalation-abusing-lua-bytecode-loaders"></span>Opcjonalna eskalacja: nadużywanie loaderów kodu bajtowego Lua
 
-Ta ścieżka zależy od engine/version i wymaga RE. Zobacz referencje, aby zapoznać się z dogłębnymi analizami, exploitation primitives oraz przykładami gadgetów w grach.
+Gdy load/loadstring/loadfile są dostępne, ale io/os są ograniczone, wykonanie spreparowanego kodu bajtowego Lua może prowadzić do ujawnienia i uszkodzenia pamięci. Kluczowe informacje:
+- Lua ≤ 5.1 zawierała weryfikator kodu bajtowego, dla którego znane są metody obejścia.<sup>[[4]](#references)</sup>
+- Lua 5.2 całkowicie usunęła weryfikator (oficjalne stanowisko: aplikacje powinny po prostu odrzucać wstępnie skompilowane fragmenty kodu), zwiększając powierzchnię ataku, jeśli ładowanie kodu bajtowego nie jest zabronione.<sup>[[2]](#references)[[3]](#references)</sup>
+- Typowy przebieg: wyciek wskaźników za pośrednictwem wyjścia wewnątrz maszyny wirtualnej, spreparowanie kodu bajtowego w celu wywołania pomylenia typów (np. w okolicy FORLOOP lub innych kodów operacji), a następnie uzyskanie dowolnego odczytu/zapisu lub wykonania kodu natywnego.<sup>[[2]](#references)[[4]](#references)</sup>
 
-## Uwagi dotyczące wykrywania i hardeningu (dla defenderów)
+Ta ścieżka zależy od silnika i wersji oraz wymaga inżynierii wstecznej. Szczegółowe analizy, prymitywy eksploatacyjne i przykładowe gadżety w grach znajdziesz w materiałach źródłowych.
 
-- Po stronie serwera: odrzucaj lub przepisuj user scripts; stosuj allowlistę bezpiecznych API; usuwaj io, os, load/loadstring/loadfile/dofile, package.loadlib, debug, ffi albo wiąż je z pustymi wartościami.
-- Po stronie klienta: uruchamiaj Lua z minimalnym _ENV, zabroń ładowania bytecode, ponownie wprowadź ścisły bytecode verifier lub signature checks i zablokuj tworzenie procesów z procesu klienta.
-- Telemetria: generuj alerty dotyczące tworzenia child process przez gameclient wkrótce po załadowaniu scriptu; koreluj je ze zdarzeniami UI/chat/script.
+## <span class="translation-source-anchor" id="detection-and-hardening-notes-for-defenders"></span>Uwagi dotyczące wykrywania i wzmacniania zabezpieczeń (dla obrońców)
+
+- Po stronie serwera: odrzucaj lub przepisuj skrypty użytkowników; stosuj listę dozwolonych bezpiecznych API; usuwaj lub wiąż z pustymi wartościami io, os, load/loadstring/loadfile/dofile, package.loadlib, debug, ffi.
+- Po stronie klienta: uruchamiaj Lua z minimalnym _ENV, zabroń ładowania kodu bajtowego, przywróć rygorystyczny weryfikator kodu bajtowego lub kontrole podpisów oraz blokuj tworzenie procesów z procesu klienta.
+- Telemetria: alarmuj o utworzeniu procesu potomnego przez gameclient krótko po załadowaniu skryptu; koreluj to ze zdarzeniami interfejsu użytkownika/czatu/skryptów.
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
-- [1] [Ten dom jest nawiedzony: RCE sprzed dekady w kliencie AION (zawierającym Lua VM)](https://appsec.space/posts/aion-housing-exploit/)
-- [2] [Analiza bytecode: odkrywanie luk bezpieczeństwa Lua w Factorio](https://memorycorruption.net/posts/rce-lua-factorio/)
-- [3] [lua-l (2009): Dyskusja na temat usunięcia bytecode verifier](https://web.archive.org/web/20230308193701/https://lua-users.org/lists/lua-l/2009-03/msg00039.html)
-- [4] [Exploiting Lua 5.1 bytecode (gist z obejściami verifiera/notatkami)](https://gist.github.com/ulidtko/51b8671260db79da64d193e41d7e7d16)
+- [1] [Ten dom jest nawiedzony: RCE w kliencie AION (maszyna wirtualna Lua) sprzed dekady](https://appsec.space/posts/aion-housing-exploit/)
+- [2] [Analiza kodu bajtowego: odkrywanie luk w zabezpieczeniach Lua w Factorio](https://memorycorruption.net/posts/rce-lua-factorio/)
+- [3] [lua-l (2009): dyskusja o usunięciu weryfikatora kodu bajtowego](https://web.archive.org/web/20230308193701/https://lua-users.org/lists/lua-l/2009-03/msg00039.html)
+- [4] [Eksploatacja kodu bajtowego Lua 5.1 (gist z metodami obejścia weryfikatora i uwagami)](https://gist.github.com/ulidtko/51b8671260db79da64d193e41d7e7d16)
 - [5] [Dokumentacja referencyjna Lua 5.1](https://www.lua.org/manual/5.1/manual.html#pdf-loadstring)
 - [6] [Dokumentacja referencyjna Lua 5.2](https://www.lua.org/manual/5.2/manual.html#pdf-load)
 
