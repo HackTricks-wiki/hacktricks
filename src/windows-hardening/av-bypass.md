@@ -971,7 +971,7 @@ https://github.com/praetorian-code/vulcan
 
 ## <span class="translation-source-anchor" id="bring-your-own-vulnerable-driver-byovd--killing-avedr-from-kernel-space"></span>Tự mang theo trình điều khiển dễ bị tấn công (BYOVD) – Vô hiệu hóa AV/EDR từ không gian nhân
 
-Storm-2603 đã tận dụng một tiện ích dòng lệnh nhỏ có tên **Antivirus Terminator** để vô hiệu hóa các biện pháp bảo vệ điểm cuối trước khi thả mã độc tống tiền. Công cụ này mang theo **trình điều khiển *đã ký* nhưng dễ bị tấn công của riêng nó** và lợi dụng trình điều khiển này để thực hiện các thao tác đặc quyền trong nhân mà ngay cả các dịch vụ AV chạy bằng Protected-Process-Light (PPL) cũng không thể chặn.<sup>[[12]](#references)</sup>
+Storm-2603 đã tận dụng một tiện ích dòng lệnh nhỏ có tên **Antivirus Terminator** để vô hiệu hóa các biện pháp bảo vệ điểm cuối trước khi thả mã độc tống tiền. Công cụ mang theo **trình điều khiển dễ bị tấn công nhưng được ký của riêng nó** và lợi dụng trình điều khiển này để thực hiện các thao tác kernel có đặc quyền mà ngay cả các dịch vụ chống vi-rút Protected-Process-Light (PPL) cũng không thể chặn.<sup>[[12]](#references)</sup>
 
 Điểm chính cần ghi nhớ
 1. **Trình điều khiển đã ký**: Tệp được đưa vào đĩa có tên `ServiceMouse.sys`, nhưng thực chất là trình điều khiển được ký hợp pháp `AToolsKrnl64.sys` của “System In-Depth Analysis Toolkit” từ Antiy Labs. Vì trình điều khiển có chữ ký Microsoft hợp lệ nên nó vẫn được tải ngay cả khi bật Driver-Signature-Enforcement (DSE).

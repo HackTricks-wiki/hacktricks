@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**Công cụ tốt nhất để tìm các phương thức nâng quyền đặc quyền cục bộ trên Windows:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
+### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**Công cụ tốt nhất để tìm các phương thức leo thang đặc quyền cục bộ trên Windows:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
 
 Trang này tổng hợp phương pháp luận chung về nâng quyền đặc quyền trên Windows từ một số hướng dẫn nền tảng.<sup>[[1]](#references)[[3]](#references)[[6]](#references)[[7]](#references)[[8]](#references)[[11]](#references)</sup> Quy trình liệt kê thực tế cũng dựa trên các buổi hội thảo và danh sách kiểm tra của cộng đồng.<sup>[[4]](#references)[[9]](#references)[[10]](#references)</sup> Tài liệu về các cuộc tấn công trong lịch sử có bao gồm bài thuyết trình của DerbyCon về nâng quyền đặc quyền trên Windows.<sup>[[5]](#references)</sup>
 
@@ -2452,7 +2452,7 @@ DeleteFileW(L"C:\\Config.Msi::$INDEX_ALLOCATION");
 > Dù bạn đang gọi API xóa *tệp* , API này vẫn **xóa chính thư mục đó**.
 
 ### <span class="translation-source-anchor" id="from-folder-contents-delete-to-system-eop"></span>Từ xóa nội dung thư mục đến nâng quyền lên SYSTEM
-Nếu cơ chế khai thác của bạn không cho phép xóa tệp/thư mục tùy ý, nhưng lại **cho phép xóa *nội dung* của một thư mục do kẻ tấn công kiểm soát** thì sao?
+Điều gì sẽ xảy ra nếu thao tác cơ bản của bạn không cho phép xóa các tệp/thư mục tùy ý, nhưng **lại cho phép xóa nội dung của một thư mục do kẻ tấn công kiểm soát**?
 
 1. Bước 1: Tạo thư mục và tệp mồi nhử
 - Tạo: `C:\temp\folder1`
@@ -2569,7 +2569,7 @@ Nếu bạn có các đặc quyền mã thông báo đó (có thể bạn sẽ t
 Khi sử dụng kỹ thuật này, thông thường **hãy chọn một tiến trình bất kỳ đang chạy với quyền SYSTEM và có đầy đủ đặc quyền mã thông báo** (_đúng vậy, bạn có thể tìm thấy các tiến trình SYSTEM không có đầy đủ đặc quyền mã thông báo_).\
 **Bạn có thể tìm thấy** [**ví dụ về mã thực thi kỹ thuật được đề xuất tại đây**](sedebug-+-seimpersonate-copy-token.md).
 
-### **Named Pipes**
+### <span class="translation-source-anchor" id="named-pipes"></span>**Đường ống được đặt tên**
 
 Kỹ thuật này được meterpreter sử dụng để leo thang trong `getsystem`. Kỹ thuật này bao gồm **tạo một pipe, sau đó tạo/lạm dụng một dịch vụ để ghi vào pipe đó**. Sau đó, **máy chủ** đã tạo pipe bằng đặc quyền **`SeImpersonate`** sẽ có thể **mạo danh token** của máy khách pipe (dịch vụ), qua đó nhận được đặc quyền SYSTEM.\
 Nếu bạn muốn [**tìm hiểu thêm về named pipe, hãy đọc nội dung này**](#named-pipe-client-impersonation).\

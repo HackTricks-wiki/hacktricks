@@ -24,7 +24,7 @@ asd
 
 ### <span class="translation-source-anchor" id="tcc-clickjacking"></span>Clickjacking TCC
 
-Có thể **đặt một cửa sổ đè lên lời nhắc TCC** để khiến người dùng **chấp nhận** mà không nhận ra. Bạn có thể tìm thấy PoC tại [**TCC-ClickJacking**](https://github.com/breakpointHQ/TCC-ClickJacking).<sup>[[18]](#references)</sup>
+Có thể **đặt một cửa sổ phủ lên lời nhắc TCC** để khiến người dùng **chấp nhận** mà không nhận ra. Bạn có thể tìm thấy bản PoC trong [TCC-ClickJacking](https://github.com/breakpointHQ/TCC-ClickJacking).<sup>[[18]](#references)</sup>
 
 <figure><img src="broken-reference" alt=""><figcaption><p><a href="https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg">https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg</a></p></figcaption></figure>
 
