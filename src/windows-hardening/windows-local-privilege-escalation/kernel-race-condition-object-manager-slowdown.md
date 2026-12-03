@@ -1,63 +1,68 @@
-# Sfruttamento di una Race Condition del Kernel tramite gli Slow Path dell'Object Manager
+# <span class="translation-source-anchor" id="kernel-race-condition-exploitation-via-object-manager-slow-paths"></span>Sfruttamento delle race condition nel kernel tramite percorsi lenti dell’Object Manager
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Perché ampliare la race window è importante
+## <span class="translation-source-anchor" id="why-stretching-the-race-window-matters"></span>Perché è importante ampliare la finestra della race condition
 
-Molti LPE del kernel Windows seguono lo schema classico `check_state(); NtOpenX("name"); privileged_action();`. Sull'hardware moderno, un `NtOpenEvent`/`NtOpenSection` cold risolve un nome breve in ~2 µs, lasciando pochissimo tempo per modificare lo stato verificato prima che venga eseguita l'azione privilegiata. Forzando deliberatamente la ricerca nel namespace dell'Object Manager (OMNS) del passaggio 2 a durare decine di microsecondi, l'attaccante ottiene tempo sufficiente per vincere in modo consistente race altrimenti inaffidabili senza dover effettuare migliaia di tentativi.<sup>[[1]](#references)</sup>
+Molte LPE del kernel di Windows seguono lo schema classico `check_state(); NtOpenX("name"); privileged_action();`. Sull’hardware moderno, una chiamata a freddo a `NtOpenEvent`/`NtOpenSection` risolve un nome breve in circa 2 µs, lasciando pochissimo tempo per modificare lo stato verificato prima che venga eseguita l’azione privilegiata. Costringendo deliberatamente la ricerca nello spazio dei nomi dell’Object Manager (OMNS) del passaggio 2 a durare decine di microsecondi, l’utente malintenzionato ottiene tempo sufficiente per vincere con regolarità race condition altrimenti instabili, senza dover effettuare migliaia di tentativi.<sup>[[1]](#references)</sup>
 
-## Internals della ricerca dell'Object Manager in breve
+## <span class="translation-source-anchor" id="object-manager-lookup-internals-in-a-nutshell"></span>Nozioni di base sul funzionamento interno delle ricerche dell’Object Manager
 
-* **Struttura dell'OMNS** – I nomi come `\BaseNamedObjects\Foo` vengono risolti directory per directory. Ogni componente richiede al kernel di trovare/aprire una *Object Directory* e confrontare stringhe Unicode. I symbolic link (ad esempio, le lettere delle unità) possono essere attraversati durante il percorso.
-* **Limite di `UNICODE_STRING`** – I percorsi OM sono contenuti in una `UNICODE_STRING`, il cui `Length` è un valore a 16 bit. Il limite assoluto è di 65 535 byte (32 767 codepoint UTF-16). Con prefissi come `\BaseNamedObjects\`, un attaccante controlla comunque circa 32 000 caratteri.
-* **Prerequisiti dell'attaccante** – Qualsiasi utente può creare oggetti all'interno di directory scrivibili come `\BaseNamedObjects`. Quando il codice vulnerabile utilizza un nome al loro interno o segue un symbolic link che conduce lì, l'attaccante controlla le prestazioni della ricerca senza privilegi speciali.<sup>[[1]](#references)</sup>
+* **Struttura OMNS** – I nomi, ad esempio `\BaseNamedObjects\Foo`, vengono risolti directory per directory. Per ogni componente, il kernel individua e apre una *Object Directory* e confronta stringhe Unicode. Lungo il percorso possono essere attraversati collegamenti simbolici (ad es. lettere di unità).
+* **Limite di UNICODE_STRING** – I percorsi OM sono contenuti in una `UNICODE_STRING`, il cui `Length` è un valore a 16 bit. Il limite assoluto è di 65 535 byte (32 767 code point UTF-16). Con prefissi come `\BaseNamedObjects\`, l’utente malintenzionato controlla comunque circa 32 000 caratteri.
+* **Prerequisiti dell’attaccante** – Qualsiasi utente può creare oggetti all’interno di directory scrivibili, come `\BaseNamedObjects`. Quando il codice vulnerabile usa un nome al loro interno o segue un collegamento simbolico che vi punta, l’utente malintenzionato può controllare le prestazioni della ricerca senza privilegi speciali.<sup>[[1]](#references)</sup>
 
-## Primitive di rallentamento n. 1 – Singolo componente massimo
+## <span class="translation-source-anchor" id="slowdown-primitive-1--single-maximal-component"></span>Primitiva di rallentamento n. 1 – Un singolo componente di lunghezza massima
 
-Il costo della risoluzione di un componente è approssimativamente lineare rispetto alla sua lunghezza, perché il kernel deve eseguire un confronto Unicode con ogni voce nella directory padre. La creazione di un evento con un nome lungo 32 kB aumenta immediatamente la latenza di `NtOpenEvent` da ~2 µs a ~35 µs su Windows 11 24H2 (testbed Snapdragon X Elite).
+Il costo della risoluzione di un componente è approssimativamente proporzionale alla sua lunghezza, perché il kernel deve confrontare una stringa Unicode con ogni voce della directory padre. La creazione di un evento con un nome lungo 32 kB aumenta immediatamente la latenza di `NtOpenEvent` da circa 2 µs a 35 µs su Windows 11 24H2 (piattaforma di test Snapdragon X Elite).
+
 ```cpp
 std::wstring path;
 while (path.size() <= 32000) {
-auto result = RunTest(L"\\BaseNamedObjects\\A" + path, 1000);
-printf("%zu,%f\n", path.size(), result);
-path += std::wstring(500, 'A');
+    auto result = RunTest(L"\\BaseNamedObjects\\A" + path, 1000);
+    printf("%zu,%f\n", path.size(), result);
+    path += std::wstring(500, 'A');
 }
 ```
+
 *Note pratiche*
 
-- È possibile raggiungere il limite di lunghezza usando qualsiasi named kernel object (eventi, sezioni, semafori…).
-- I symbolic link o i reparse point possono puntare da un breve nome “victim” a questo componente enorme, in modo che il rallentamento venga applicato in modo trasparente.
-- Poiché tutto risiede in namespace scrivibili dall'utente, il payload funziona da un livello di integrità utente standard.<sup>[[1]](#references)</sup>
+- È possibile raggiungere il limite di lunghezza con qualsiasi oggetto kernel dotato di nome (eventi, sezioni, semafori…).
+- I collegamenti simbolici o i punti di analisi possono indirizzare un breve nome “vittima” a questo componente enorme, applicando così il rallentamento in modo trasparente.
+- Poiché tutto si trova in spazi dei nomi scrivibili dall’utente, il payload funziona anche con un livello di integrità utente standard.<sup>[[1]](#references)</sup>
 
-## Slowdown primitive #2 – Directory ricorsive profonde
+## <span class="translation-source-anchor" id="slowdown-primitive-2--deep-recursive-directories"></span>Primitiva di rallentamento n. 2 – Directory ricorsive profonde
 
-Una variante più aggressiva alloca una catena di migliaia di directory (`\BaseNamedObjects\A\A\...\X`). Ogni passaggio attiva la logica di risoluzione delle directory (controlli ACL, ricerche hash, conteggio dei riferimenti), quindi la latenza per livello è superiore a quella di un singolo confronto di stringhe. Con circa 16.000 livelli (limitati dalla stessa dimensione di `UNICODE_STRING`), i tempi misurati superano la soglia di 35 µs raggiunta dai componenti singoli molto lunghi.
+Una variante più aggressiva alloca una catena di migliaia di directory (`\BaseNamedObjects\A\A\...\X`). Ogni passaggio attiva la logica di risoluzione delle directory (controlli ACL, ricerche hash, conteggio dei riferimenti), quindi la latenza per livello è superiore a quella di un singolo confronto di stringhe. Con circa 16 000 livelli (limite imposto dalle stesse dimensioni di `UNICODE_STRING`), i tempi misurati empiricamente superano la soglia di 35 µs raggiunta con singoli componenti lunghi.
+
 ```cpp
 ScopedHandle base_dir = OpenDirectory(L"\\BaseNamedObjects");
 HANDLE last_dir = base_dir.get();
 std::vector<ScopedHandle> dirs;
 for (int i = 0; i < 16000; i++) {
-dirs.emplace_back(CreateDirectory(L"A", last_dir));
-last_dir = dirs.back().get();
-if ((i % 500) == 0) {
-auto result = RunTest(GetName(last_dir) + L"\\X", iterations);
-printf("%d,%f\n", i + 1, result);
-}
+    dirs.emplace_back(CreateDirectory(L"A", last_dir));
+    last_dir = dirs.back().get();
+    if ((i % 500) == 0) {
+        auto result = RunTest(GetName(last_dir) + L"\\X", iterations);
+        printf("%d,%f\n", i + 1, result);
+    }
 }
 ```
-Suggerimenti:
 
-* Alterna il carattere per livello (`A/B/C/...`) se la directory padre inizia a rifiutare i duplicati.
-* Mantieni un array di handle per poter eliminare la catena in modo pulito dopo l'exploitation ed evitare di inquinare il namespace.<sup>[[1]](#references)</sup>
+Tips:
 
-## Slowdown primitive #3 – Shadow directories, hash collisions & symlink reparses (minuti invece di microsecondi)
+* Alterna il carattere a ogni livello (`A/B/C/...`) se la directory padre inizia a rifiutare i duplicati.
+* Conserva un array di handle per poter eliminare ordinatamente la catena dopo lo sfruttamento ed evitare di inquinare lo spazio dei nomi.<sup>[[1]](#references)</sup>
 
-Le directory dell'Object Manager supportano le **shadow directories** (lookup di fallback) e tabelle hash suddivise in bucket per le entry. Abusa di entrambe, oltre al limite di 64 componenti per il reparse delle symbolic link, per moltiplicare il rallentamento senza superare la lunghezza di `UNICODE_STRING`:
+## <span class="translation-source-anchor" id="slowdown-primitive-3--shadow-directories-hash-collisions--symlink-reparses-minutes-instead-of-microseconds"></span>Primitiva di rallentamento n. 3 – Directory shadow, collisioni hash e riesame dei collegamenti simbolici (minuti anziché microsecondi)
 
-1. Crea due directory sotto `\BaseNamedObjects`, ad esempio `A` (shadow) e `A\A` (target). Crea la seconda usando la prima come shadow directory (`NtCreateDirectoryObjectEx`), in modo che i lookup mancanti in `A` passino a `A\A`.
-2. Riempi ogni directory con migliaia di **nomi colliding** che finiscono nello stesso hash bucket (ad esempio, variando le cifre finali mantenendo invariato il valore di `RtlHashUnicodeString`). I lookup degenerano quindi in scansioni lineari O(n) all'interno di una singola directory.
-3. Costruisci una catena di circa 63 **symbolic link dell'Object Manager** che eseguono ripetutamente il reparse nel lungo suffisso `A\A\…`, consumando il budget di reparse. Ogni reparse riavvia il parsing dall'inizio, moltiplicando il costo delle collisioni.
-4. Il lookup del componente finale (`...\\0`) richiede ora **minuti** su Windows 11 quando sono presenti 16.000 collisioni per directory, offrendo una race win praticamente garantita per kernel LPE one-shot.
+Le directory degli oggetti supportano le **directory shadow** (ricerche di ripiego) e tabelle hash a bucket per le voci. Sfrutta entrambe queste funzionalità, insieme al limite di 64 riesami dei collegamenti simbolici, per moltiplicare il rallentamento senza superare la lunghezza di `UNICODE_STRING`:
+
+1. Crea due directory sotto `\BaseNamedObjects`, ad es. `A` (ombra) e `A\A` (destinazione). Crea la seconda usando la prima come directory ombra (`NtCreateDirectoryObjectEx`), così le ricerche non riuscite in `A` proseguono in `A\A`.
+2. Riempi ogni directory con migliaia di **nomi in collisione** che ricadono nello stesso bucket hash (ad es., variando le cifre finali e mantenendo invariato il valore di `RtlHashUnicodeString`). Le ricerche diventano così scansioni lineari O(n) all'interno di una singola directory.
+3. Crea una catena di circa 63 **collegamenti simbolici dell'Object Manager** che effettuano ripetutamente il reindirizzamento verso il lungo suffisso `A\A\…`, esaurendo il budget di reindirizzamento. Ogni reindirizzamento riavvia l'analisi dall'inizio, moltiplicando il costo delle collisioni.
+4. La ricerca del componente finale (`...\\0`) richiede ora **minuti** su Windows 11 quando sono presenti 16 000 collisioni per directory, garantendo praticamente la vittoria della race condition per gli exploit LPE one-shot nel kernel.
+
 ```cpp
 ScopedHandle shadow = CreateDirectory(L"\\BaseNamedObjects\\A");
 ScopedHandle target = CreateDirectoryEx(L"A", shadow.get(), shadow.get());
@@ -66,55 +71,59 @@ CreateCollidingEntries(target, 16000, dirs);
 CreateSymlinkChain(shadow, LongSuffix(L"\\A", 16000), 63);
 printf("%f\n", RunTest(LongSuffix(L"\\A", 16000) + L"\\0", 1));
 ```
-*Perché è importante*: Un rallentamento della durata di alcuni minuti trasforma le LPE basate su race eseguibili una sola volta in exploit deterministici.<sup>[[1]](#references)</sup>
 
-### Note del retest del 2025 e tooling pronto all'uso
+*Perché è importante*: un rallentamento di minuti trasforma le race condition one-shot alla base degli LPE in exploit deterministici.<sup>[[1]](#references)</sup>
 
-- James Forshaw ha ripubblicato la tecnica con timing aggiornati su Windows 11 24H2 (ARM64). Le aperture baseline restano di circa 2 µs; un componente da 32 kB le porta a circa 35 µs, mentre shadow-dir + collision + catene di 63 reparse raggiungono ancora circa 3 minuti, confermando che le primitive sopravvivono nelle build attuali. Il codice sorgente e il perf harness si trovano nel post aggiornato di Project Zero.<sup>[[1]](#references)</sup>
-- Puoi automatizzare la configurazione usando il bundle pubblico `symboliclink-testing-tools`: `CreateObjectDirectory.exe` per creare la coppia shadow/target e `NativeSymlink.exe` in un loop per generare la catena di 63 hop. Questo evita di scrivere wrapper `NtCreate*` manualmente e mantiene coerenti le ACL.<sup>[[2]](#references)</sup>
+### <span class="translation-source-anchor" id="2025-retest-notes--ready-made-tooling"></span>Note sui nuovi test del 2025 e strumenti già pronti
 
-## Misurare la tua finestra della race
+- James Forshaw ha ripubblicato la tecnica con misurazioni aggiornate su Windows 11 24H2 (ARM64). Le aperture di riferimento restano intorno a 2 µs; un componente da 32 kB porta il valore a circa 35 µs e le catene con directory ombra, collisioni e 63 reindirizzamenti raggiungono ancora circa 3 minuti, confermando che le tecniche di base funzionano anche nelle build attuali. Il codice sorgente e l'harness per le misurazioni delle prestazioni sono nel post aggiornato di Project Zero.<sup>[[1]](#references)</sup>
+- Puoi automatizzare la configurazione usando il pacchetto pubblico `symboliclink-testing-tools`: `CreateObjectDirectory.exe` per creare la coppia ombra/destinazione e `NativeSymlink.exe` in un ciclo per generare la catena di 63 passaggi. In questo modo eviti di scrivere a mano wrapper `NtCreate*` e mantieni coerenti gli ACL.<sup>[[2]](#references)</sup>
 
-Integra un harness rapido nel tuo exploit per misurare quanto diventa grande la finestra sull'hardware della vittima. Lo snippet seguente apre l'oggetto target `iterations` volte e restituisce il costo medio per apertura usando `QueryPerformanceCounter`.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="measuring-your-race-window"></span>Misurare la finestra della race condition
+
+Integra nel tuo exploit un semplice harness per misurare quanto si amplia la finestra sull'hardware della vittima. Il frammento qui sotto apre l'oggetto di destinazione `iterations` volte e restituisce il costo medio per apertura usando `QueryPerformanceCounter`.<sup>[[1]](#references)</sup>
+
 ```cpp
 static double RunTest(const std::wstring name, int iterations,
-std::wstring create_name = L"", HANDLE root = nullptr) {
-if (create_name.empty()) {
-create_name = name;
-}
-ScopedHandle event_handle = CreateEvent(create_name, root);
-ObjectAttributes obja(name);
-std::vector<ScopedHandle> handles;
-Timer timer;
-for (int i = 0; i < iterations; ++i) {
-HANDLE open_handle;
-Check(NtOpenEvent(&open_handle, MAXIMUM_ALLOWED, &obja));
-handles.emplace_back(open_handle);
-}
-return timer.GetTime(iterations);
+        std::wstring create_name = L"", HANDLE root = nullptr) {
+    if (create_name.empty()) {
+        create_name = name;
+    }
+    ScopedHandle event_handle = CreateEvent(create_name, root);
+    ObjectAttributes obja(name);
+    std::vector<ScopedHandle> handles;
+    Timer timer;
+    for (int i = 0; i < iterations; ++i) {
+        HANDLE open_handle;
+        Check(NtOpenEvent(&open_handle, MAXIMUM_ALLOWED, &obja));
+        handles.emplace_back(open_handle);
+    }
+    return timer.GetTime(iterations);
 }
 ```
-I risultati confluiscono direttamente nella strategia di orchestrazione della race (ad es., numero di thread worker necessari, intervalli di sleep e quanto presto è necessario modificare lo stato condiviso).
 
-## Workflow di exploitation
+I risultati alimentano direttamente la strategia di orchestrazione della race condition (ad es., il numero di thread worker necessari, gli intervalli di attesa e quanto in anticipo occorre modificare lo stato condiviso).
 
-1. **Individuare l'open vulnerabile** – Tracciare il percorso del kernel (tramite simboli, ETW, hypervisor tracing o reversing) fino a trovare una chiamata `NtOpen*`/`ObOpenObjectByName` che percorre un nome controllato dall'attaccante o un symbolic link in una directory scrivibile dall'utente.
-2. **Sostituire quel nome con un percorso lento**
-- Creare il long component o la catena di directory sotto `\BaseNamedObjects` (o un'altra radice OM scrivibile).
-- Creare un symbolic link in modo che il nome previsto dal kernel punti ora al percorso lento. È possibile indirizzare la directory lookup del driver vulnerabile verso la propria struttura senza modificare il target originale.
-3. **Attivare la race**
-- Il thread A (vittima) esegue il codice vulnerabile e si blocca durante la slow lookup.
-- Il thread B (attaccante) modifica lo stato protetto (ad es., sostituisce un file handle, riscrive un symbolic link o modifica la object security) mentre il thread A è occupato.
-- Quando il thread A riprende l'esecuzione ed esegue l'azione privilegiata, osserva uno stato obsoleto ed esegue l'operazione controllata dall'attaccante.
-4. **Eseguire la pulizia** – Eliminare la catena di directory e i symbolic link per evitare di lasciare artefatti sospetti o interrompere utenti IPC legittimi.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="exploitation-workflow"></span>Flusso di sfruttamento
 
-## Catena applicata: mutable Cloud Files placeholders + Object Manager path switching
+1. **Individua l'apertura vulnerabile** – Traccia il percorso nel kernel (tramite simboli, ETW, tracciamento dell'hypervisor o reverse engineering) finché non trovi una chiamata `NtOpen*`/`ObOpenObjectByName` che analizza un nome controllato dall'attaccante o un collegamento simbolico in una directory scrivibile dall'utente.
+2. **Sostituisci quel nome con un percorso lento**
+   - Crea il componente lungo o la catena di directory sotto `\BaseNamedObjects` (o un'altra radice OM scrivibile).
+   - Crea un collegamento simbolico in modo che il nome previsto dal kernel venga ora risolto nel percorso lento. Puoi indirizzare la ricerca della directory del driver vulnerabile alla tua struttura senza modificare la destinazione originale.
+3. **Attiva la race condition**
+   - Il thread A (vittima) esegue il codice vulnerabile e rimane bloccato durante la ricerca lenta.
+   - Il thread B (attaccante) modifica lo stato protetto (ad es., scambia un handle di file, riscrive un collegamento simbolico o cambia la sicurezza dell'oggetto) mentre il thread A è occupato.
+   - Quando il thread A riprende e compie l'azione con privilegi elevati, rileva uno stato obsoleto ed esegue l'operazione controllata dall'attaccante.
+4. **Pulisci** – Elimina la catena di directory e i collegamenti simbolici per evitare di lasciare artefatti sospetti o interferire con gli utenti legittimi dell'IPC.<sup>[[1]](#references)</sup>
 
-[ShieldBreak](https://github.com/MSNightmare/ShieldBreak), pubblicato come bypass per RoguePlanet (CVE-2026-50656), dimostra un pattern di exploitation più ampio: fare in modo che uno scanner privilegiato classifichi una rappresentazione di un file logico, quindi modificare sia i suoi byte sia la namespace resolution prima che la remediation lo utilizzi. Il PoC combina una Cloud Files hydration TOCTOU, un Object Manager shadow-directory fallback, la cattura di nomi generati da CLFS e un local administrative-share link per trasformare la pulizia di Defender in una protected DLL write.<sup>[[3]](#references)[[4]](#references)</sup>
+## <span class="translation-source-anchor" id="applied-chain-mutable-cloud-files-placeholders--object-manager-path-switching"></span>Catena applicata: segnaposto mutabili di Cloud Files + commutazione dei percorsi dell'Object Manager
 
-### 1. Sostituire il contenuto tramite Cloud Files hydration
+[ShieldBreak](https://github.com/MSNightmare/ShieldBreak), pubblicato come bypass per RoguePlanet (CVE-2026-50656), dimostra un modello di sfruttamento più ampio: indurre uno scanner con privilegi elevati a classificare una rappresentazione di un file logico, per poi modificarne sia i byte sia la risoluzione dello spazio dei nomi prima che la procedura di correzione lo utilizzi. La PoC combina una vulnerabilità TOCTOU durante l'idratazione di Cloud Files, un fallback a directory ombra dell'Object Manager, la cattura di un nome generato da CLFS e un collegamento a una condivisione amministrativa locale, trasformando così la pulizia di Defender in una scrittura di DLL protetta.<sup>[[3]](#references)[[4]](#references)</sup>
 
-Registrare una directory scrivibile dall'attaccante come Cloud Files sync root, collegare una callback `CF_CALLBACK_TYPE_FETCH_DATA` e creare un placeholder la cui dimensione dichiarata corrisponda a un detection trigger deterministico come lo ZIP di EICAR. Il primo fetch restituisce il trigger e modifica lo stato della callback; i fetch successivi restituiscono il payload. Dopo che lo scanner ha classificato la prima rappresentazione, ottenere la transfer key e riavviare la hydration con metadata delle dimensioni del payload, quindi forzare la hydration fino a EOF.<sup>[[4]](#references)</sup>
+### <span class="translation-source-anchor" id="1-substitute-content-through-cloud-files-hydration"></span>1. Sostituire il contenuto durante l'idratazione di Cloud Files
+
+Registrare una directory scrivibile dall'aggressore come radice di sincronizzazione Cloud Files, collegare un callback `CF_CALLBACK_TYPE_FETCH_DATA` e creare un segnaposto le cui dimensioni dichiarate corrispondano a un trigger di rilevamento deterministico, come lo ZIP EICAR. La prima richiesta restituisce il trigger e modifica lo stato del callback; le richieste successive restituiscono il payload. Dopo che lo scanner ha classificato la prima rappresentazione, ottenere la chiave di trasferimento e riavviare l'idratazione con metadati delle dimensioni del payload, quindi forzare l'idratazione fino a EOF.<sup>[[4]](#references)</sup>
+
 ```cpp
 CfRegisterSyncRoot(sync_root, &registration, &policies, flags);
 CfConnectSyncRoot(sync_root, callbacks, &state, connect_flags, &connection);
@@ -125,85 +134,90 @@ opInfo.Type = CF_OPERATION_TYPE_RESTART_HYDRATION;
 CfExecute(&opInfo, &restart_params);
 CfHydratePlaceholder(placeholder_handle, {0}, CF_EOF, 0, NULL);
 ```
-Il confine di sicurezza fallisce se scan, verdict e remediation fanno riferimento solo a un pathname o a un'identità placeholder: nessuno dei due garantisce che una successiva hydration restituisca i byte che sono stati ispezionati.<sup>[[4]](#references)</sup>
 
-### 2. Cambiare un invariant path tramite uno shadow-directory fallback
+Il confine di sicurezza viene meno se la scansione, il verdetto e la correzione fanno riferimento soltanto a un percorso o all'identità del segnaposto: nessuno dei due garantisce che una successiva idratazione restituisca i byte sottoposti a ispezione.<sup>[[4]](#references)</sup>
 
-Crea una directory Object Manager di destinazione e una seconda directory con `NtCreateDirectoryObjectEx`, passando l'handle della destinazione come shadow/fallback directory. Inserisci una voce `WD_SCAN` con lo stesso nome in entrambi i livelli di risoluzione: la voce visibile punta alla normale directory di lavoro, mentre la voce di fallback punta a `\CLFS\??\<working-directory>`. Fornisci a Defender solo l'invariant path riportato di seguito; eliminare il link visibile mentre l'operazione è attiva fa sì che la stessa stringa ricada nella voce supportata da CLFS.<sup>[[4]](#references)</sup>
+### <span class="translation-source-anchor" id="2-switch-an-invariant-path-through-a-shadow-directory-fallback"></span>2. Modificare un percorso invariabile tramite un fallback a directory ombra
+
+Creare una directory Object Manager di destinazione e una seconda directory con `NtCreateDirectoryObjectEx`, passando l'handle della destinazione come directory ombra/di fallback. Inserire una voce `WD_SCAN` con lo stesso nome in entrambi i livelli di risoluzione: la voce visibile punta alla directory di lavoro normale, mentre quella di fallback punta a `\CLFS\??\<working-directory>`. Fornire a Defender solo il percorso invariabile riportato di seguito; eliminando il collegamento visibile mentre l'operazione è in corso, la stessa stringa finisce per risolversi nella voce basata su CLFS.<sup>[[4]](#references)</sup>
+
 ```text
 \\.\globalroot\BaseNamedObjects\Restricted\WD_SHADOW_<GUID>\WD_SCAN\BERLIN
 ```
-Questo è distinto dall'uso di shadow directories esclusivamente per rallentare la ricerca: l'attacker modifica il **significato** di un path precedentemente accettato senza modificarne la stringa.<sup>[[4]](#references)</sup>
 
-### 3. Acquisisci il nome generato e installa un link specifico per il filename
+È una tecnica diversa dall'utilizzare le directory ombra solo per rallentare la ricerca: l'aggressore modifica il **significato** di un percorso già accettato senza modificarne la stringa.<sup>[[4]](#references)</sup>
 
-Monitora la working directory con `ReadDirectoryChangesW`. Alla prima `FILE_ACTION_ADDED`, rimuovi il link visibile `WD_SCAN` per attivare il fallback lookup. Acquisisci il secondo filename generato, apri il file correlato a CLFS e blocca l'intervallo `0..MAXLONGLONG` con `LockFileEx`. Mentre l'operazione privilegiata è bloccata, sostituisci `WD_SCAN` nella directory visibile con una directory di Object Manager reale e crea un symbolic link figlio denominato in base al filename osservato (il PoC ne rimuove gli ultimi quattro caratteri). Puntalo alla destinazione protetta tramite SMB locale:<sup>[[4]](#references)</sup>
+### <span class="translation-source-anchor" id="3-capture-the-generated-name-and-install-a-filename-specific-link"></span>3. Catturare il nome generato e installare un collegamento specifico per il nome del file
+
+Monitorare la directory di lavoro con `ReadDirectoryChangesW`. Al primo `FILE_ACTION_ADDED`, rimuovere il collegamento visibile `WD_SCAN` per attivare la ricerca di fallback. Catturare il secondo nome file generato, aprire il file correlato a CLFS e bloccare l'intervallo `0..MAXLONGLONG` con `LockFileEx`. Mentre l'operazione con privilegi è bloccata, sostituire `WD_SCAN` nella directory visibile con una vera directory Object Manager e creare un collegamento simbolico figlio con il nome ricavato dal file osservato (la PoC ne rimuove gli ultimi quattro caratteri). Puntarlo alla destinazione protetta tramite SMB locale:<sup>[[4]](#references)</sup>
+
 ```text
 \??\UNC\127.0.0.1\C$\Windows\System32\phoneinfo.dll
 ```
-Il processo senza privilegi non può scrivere direttamente quella destinazione, ma il contesto SYSTEM di Defender può attraversare la condivisione amministrativa loopback. Combinare l'osservazione dei nomi generati con un collegamento Object Manager specifico per il filename evita di dover prevedere in anticipo l'artefatto di remediation.<sup>[[4]](#references)</sup>
 
-### 4. Stabilizzare la cleanup race e attivare un privileged loader
+Il processo senza privilegi non può scrivere direttamente in quella destinazione, ma il contesto SYSTEM di Defender può attraversare la condivisione amministrativa loopback. Combinare l'osservazione del nome generato con un collegamento Object Manager specifico per il nome del file evita di dover prevedere in anticipo l'artefatto della correzione.<sup>[[4]](#references)</sup>
 
-Prima della scansione, il PoC memorizza una PE valida (`ntdll.dll`) nell'NTFS alternate data stream `:stream` del placeholder. Dopo che il redirect crea il file base protetto, apre `phoneinfo.dll:stream` con accesso di esecuzione e mantiene attiva una mapping `PAGE_EXECUTE_READ | SEC_IMAGE` mentre la cleanup riprende; gli oggetti file/section attivi limitano l'eliminazione o la sostituzione durante la race finale. La hydration riavviata restituisce ora la payload DLL invece di EICAR, quindi il file base protetto contiene codice controllato dall'attacker.<sup>[[4]](#references)</sup>
+### <span class="translation-source-anchor" id="4-stabilize-the-cleanup-race-and-trigger-a-privileged-loader"></span>4. Stabilizzare la race della pulizia e attivare un loader con privilegi elevati
 
-Una write protetta viene quindi convertita in esecuzione SYSTEM collocando un `Report.wer` appositamente costruito sotto `C:\ProgramData\Microsoft\Windows\WER\ReportQueue\...` e invocando `\Microsoft\Windows\Windows Error Reporting\QueueReporting` tramite la Task Scheduler COM API. In questa chain, l'elaborazione WER privilegiata carica la `C:\Windows\System32\phoneinfo.dll` inserita dall'attacker; una connessione named-pipe viene usata come segnale di esecuzione della payload.<sup>[[4]](#references)</sup>
+Prima della scansione, la PoC memorizza un PE valido (`ntdll.dll`) nel flusso di dati alternativo NTFS `:stream` del segnaposto. Dopo che il reindirizzamento crea il file base protetto, apre `phoneinfo.dll:stream` con accesso di esecuzione e mantiene attiva una mappatura `PAGE_EXECUTE_READ | SEC_IMAGE` mentre la pulizia riprende; gli oggetti file/sezione attivi limitano l'eliminazione o la sostituzione durante la race finale. L'idratazione riavviata restituisce ora la DLL del payload anziché EICAR, quindi il file base protetto contiene codice controllato dall'aggressore.<sup>[[4]](#references)</sup>
 
-### Detection pivots
+Una scrittura protetta viene quindi convertita in esecuzione come SYSTEM collocando un `Report.wer` appositamente creato in `C:\ProgramData\Microsoft\Windows\WER\ReportQueue\...` e invocando `\Microsoft\Windows\Windows Error Reporting\QueueReporting` tramite l'API COM dell'Utilità di pianificazione. In questa catena, l'elaborazione WER con privilegi elevati carica il file `C:\Windows\System32\phoneinfo.dll` predisposto; una connessione named pipe viene usata come segnale dell'esecuzione del payload.<sup>[[4]](#references)</sup>
 
-Le correlazioni utili sono più specifiche di qualsiasi singolo filename temporaneo e coprono tutte le transizioni di namespace nella chain:<sup>[[4]](#references)</sup>
+### <span class="translation-source-anchor" id="detection-pivots"></span>Indicatori per il rilevamento
 
-- Un provider Cloud Files registrato di recente seguito dal rilevamento di EICAR e da `CF_OPERATION_TYPE_RESTART_HYDRATION` sullo stesso placeholder.
-- Percorsi Object Manager contenenti `WD_TARGET_*`, `WD_SHADOW_*` o `WD_SCAN`, in particolare un percorso di scansione sotto `\\.\globalroot\BaseNamedObjects\Restricted\`.
-- Creazione di un file CLFS seguita da un exclusive whole-file lock e dall'accesso loopback a `\\127.0.0.1\C$\Windows\System32\*.dll` da parte di un security process privilegiato.
-- Creazione di una DLL in System32 insieme a un NTFS ADS, seguita da una mapping `SEC_IMAGE` dello stream.
-- Una voce WER queue creata dall'attacker seguita da un'esecuzione manuale insolita di `\Microsoft\Windows\Windows Error Reporting\QueueReporting` e dal caricamento dell'immagine della DLL inserita.
+Le correlazioni utili sono più specifiche di un singolo nome di file temporaneo e coprono tutte le transizioni di namespace nella catena:<sup>[[4]](#references)</sup>
 
-## Chain applicata: switch del mount-point regolato da oplock contro la remediation privilegiata
+- Un provider Cloud Files registrato di recente, seguito dal rilevamento di EICAR e da `CF_OPERATION_TYPE_RESTART_HYDRATION` sullo stesso segnaposto.
+- Percorsi di Object Manager contenenti `WD_TARGET_*`, `WD_SHADOW_*` o `WD_SCAN`, in particolare un percorso di scansione sotto `\\.\globalroot\BaseNamedObjects\Restricted\`.
+- Creazione di un file CLFS, seguita da un blocco esclusivo dell'intero file e dall'accesso loopback a `\\127.0.0.1\C$\Windows\System32\*.dll` da parte di un processo di sicurezza con privilegi elevati.
+- Creazione di una DLL in System32 insieme a un ADS NTFS, seguita dalla mappatura del flusso con `SEC_IMAGE`.
+- Una voce nella coda WER creata dall'aggressore, seguita dall'esecuzione manuale insolita di `\Microsoft\Windows\Windows Error Reporting\QueueReporting` e dal caricamento dell'immagine della DLL predisposta.
 
-Un pattern LPE riutilizzabile compare quando uno scanner privilegiato controlla un file controllato dall'attacker e in seguito lo sottopone a remediation riaprendo il **pathname** invece di continuare tramite handle validati. FalconFlank è un esempio pubblico rivolto al workflow di rimozione delle macro Office di CrowdStrike Falcon; il repository dichiara test su Windows 11 25H2 e Windows Server 2025 con la policy rilevante abilitata, ma non pubblica CVE, intervallo delle build interessate, advisory del vendor o stato delle patch, quindi la claim specifica sul prodotto deve essere considerata non verificata e dipendente dalla build.<sup>[[5]](#references)[[6]](#references)</sup>
+## <span class="translation-source-anchor" id="applied-chain-oplock-gated-mount-point-switch-against-privileged-remediation"></span>Catena applicata: sostituzione del punto di montaggio sincronizzata tramite oplock durante la correzione con privilegi elevati
 
-### Struttura della race
+Un modello LPE riutilizzabile si verifica quando uno scanner con privilegi elevati controlla un file controllato dall'aggressore e in seguito interviene riaprendo il **percorso** , anziché continuare a operare tramite handle convalidati. FalconFlank è un esempio pubblico che prende di mira il flusso di lavoro di rimozione delle macro di Office di CrowdStrike Falcon; il repository dichiara di aver effettuato test su Windows 11 25H2 e Windows Server 2025 con i criteri pertinenti abilitati, ma non pubblica alcun CVE, intervallo di build interessate, avviso del fornitore o stato delle patch; pertanto, considera non verificata e dipendente dalla build l'affermazione specifica sul prodotto.<sup>[[5]](#references)[[6]](#references)</sup>
 
-1. Costruire un tree scrivibile il cui nome relativo finale sia utile nella destinazione prevista. L'esempio usa `%TEMP%\\Flanker_{GUID}\\WindowsPowerShell\\v1.0\\bcrypt.dll`, ma inizialmente scrive un documento con macro OLE, non una PE DLL, in `bcrypt.dll`. Il rilevamento basato sul contenuto attiva la remediation mentre il basename controllato dall'attacker viene preservato per il side-load successivo.<sup>[[5]](#references)</sup>
-2. Aprire le directory con condivisione ampia e `FILE_OPEN_REPARSE_POINT`, quindi richiedere un oplock RH asincrono sul trigger con `FSCTL_REQUEST_OPLOCK`, `OPLOCK_LEVEL_CACHE_READ | OPLOCK_LEVEL_CACHE_HANDLE` e `REQUEST_OPLOCK_INPUT_FLAG_REQUEST`. Attendere l'evento overlapped e usare il suo completamento come indicatore per lo switch del path. Una notifica di oplock-break RH è indicativa, non dimostra che ogni operazione conflittuale sia bloccata; l'exploitability dipende quindi ancora dall'esatta sequenza di open/remediation della vittima.<sup>[[5]](#references)[[7]](#references)</sup>
-3. Dopo il break, rimuovere la leaf directory con `FileDispositionInformationEx` (information class 64) usando i flag di eliminazione e semantica POSIX, chiudere il relativo handle e applicare un `IO_REPARSE_TAG_MOUNT_POINT` al parent ora vuoto con `FSCTL_SET_REPARSE_POINT_EX`. Il mount point reindirizza il suffisso invariato verso un tree protetto come `\\SystemRoot\\System32\\WindowsPowerShell`; l'impostazione di un reparse point fallisce se la directory non è vuota, spiegando il precedente passaggio di eliminazione.<sup>[[5]](#references)[[8]](#references)</sup>
-4. Riprendere il workflow privilegiato. Se risolve nuovamente la stringa senza dimostrare che la directory chain e l'oggetto finale siano gli stessi precedentemente ispezionati, lo stesso pathname logico ora raggiunge la directory protetta scelta dall'attacker. Nell'esempio, il successo viene testato riaprendo `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\bcrypt.dll` in lettura/scrittura dal processo originale; ciò distingue la write primitive confused-deputy dalla successiva fase di code execution.<sup>[[5]](#references)</sup>
-5. Sostituire il file risultante con la DLL reale e attivare un loader privilegiato. Il PoC usa `CreateTransaction` + `CreateFileTransacted`, tronca il file, mappa la sostituzione delle dimensioni della DLL, copia la PE ed esegue il commit; TxF associa l'handle del file e le successive operazioni basate su handle alla transaction, ma costituisce un meccanismo di sostituzione post-race, non l'origine del fallimento del privilege boundary.<sup>[[5]](#references)[[9]](#references)</sup>
-6. Infine, eseguire un scheduled task privilegiato esistente il cui executable cerca il filename adiacente inserito. FalconFlank invoca `\\Microsoft\\Windows\\Application Experience\\MareBackup`, attende che la DLL si connetta a `\\??\\pipe\\FALCONFLANK` e poi elimina il file inserito. Non assumere un token risultante specifico basandosi solo sul nome del task: verificare il processo avviato, il module path, l'integrity level e il token sulla build testata.<sup>[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="race-layout"></span>Struttura della race condition
 
-La domanda centrale dell'audit non è quindi «il service valida il path di input originale?», ma «ogni mutazione privilegiata rimane associata agli stessi oggetti file e directory aperti che sono stati validati?». Mantenere gli handle tra check e use, aprire gli oggetti figli in relazione a un handle di directory trusted, rifiutare tag reparse inattesi e rivalidare l'identità del file prima della mutazione chiudono questa classe di bug di pathname-substitution.<sup>[[1]](#references)[[8]](#references)</sup>
+1. Crea una struttura di directory scrivibile il cui nome relativo finale sia adatto alla destinazione prevista. L'esempio usa `%TEMP%\\Flanker_{GUID}\\WindowsPowerShell\\v1.0\\bcrypt.dll`, ma inizialmente scrive in `bcrypt.dll` un documento con macro OLE, non una DLL PE. Il rilevamento basato sul contenuto attiva la correzione, mantenendo il nome di base controllato dall'aggressore per il successivo side-loading.<sup>[[5]](#references)</sup>
+2. Apri le directory con condivisione ampia e `FILE_OPEN_REPARSE_POINT`, quindi richiedi un oplock RH asincrono sul file di attivazione usando `FSCTL_REQUEST_OPLOCK`, `OPLOCK_LEVEL_CACHE_READ | OPLOCK_LEVEL_CACHE_HANDLE` e `REQUEST_OPLOCK_INPUT_FLAG_REQUEST`. Attendi l'evento overlapped e usa il suo completamento come segnale per la sostituzione del percorso. La notifica di interruzione di un oplock RH è indicativa, non dimostra che ogni operazione in conflitto sia bloccata; la possibilità di sfruttamento dipende quindi ancora dall'esatta sequenza di apertura e correzione della vittima.<sup>[[5]](#references)[[7]](#references)</sup>
+3. Dopo l'interruzione, elimina la directory finale con `FileDispositionInformationEx` (classe di informazioni 64) usando i flag di eliminazione e semantica POSIX, chiudine l'handle e applica un `IO_REPARSE_TAG_MOUNT_POINT` alla directory padre ormai vuota con `FSCTL_SET_REPARSE_POINT_EX`. Il punto di montaggio reindirizza il suffisso invariato verso un albero protetto, ad esempio `\\SystemRoot\\System32\\WindowsPowerShell`; l'impostazione di un punto di analisi non riesce se la directory non è vuota, il che spiega il passaggio di eliminazione precedente.<sup>[[5]](#references)[[8]](#references)</sup>
+4. Riprendi il flusso di lavoro con privilegi elevati. Se risolve nuovamente la stringa senza verificare che la catena di directory e l'oggetto finale siano quelli esaminati in precedenza, lo stesso percorso logico raggiunge ora la directory protetta scelta dall'aggressore. Nell'esempio, il successo viene verificato riaprendo `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\bcrypt.dll` in lettura/scrittura dal processo originale; ciò distingue la primitiva di scrittura da confused deputy dalla successiva fase di esecuzione del codice.<sup>[[5]](#references)</sup>
+5. Sostituire il file risultante con la DLL reale e attivare un loader con privilegi elevati. Il PoC usa `CreateTransaction` + `CreateFileTransacted`, tronca il file, mappa la sostituzione delle dimensioni della DLL, copia il PE ed esegue il commit; TxF associa l'handle del file e le successive operazioni basate su handle alla transazione, ma è un meccanismo di sostituzione successivo alla race, non la causa della violazione del confine dei privilegi.<sup>[[5]](#references)[[9]](#references)</sup>
+6. Infine, eseguire un'attività pianificata esistente con privilegi elevati, il cui eseguibile verifica il nome file adiacente inserito. FalconFlank richiama `\\Microsoft\\Windows\\Application Experience\\MareBackup`, attende che la DLL si connetta a `\\??\\pipe\\FALCONFLANK` e quindi elimina il file inserito. Non presumere un token specifico risultante basandosi solo sul nome dell'attività: verificare il processo avviato, il percorso del modulo, il livello di integrità e il token nella build testata.<sup>[[5]](#references)</sup>
 
-### Detection e triage del PoC
+La domanda fondamentale dell'audit non è quindi «il servizio convalida il percorso di input originale?», ma «ogni modifica con privilegi elevati resta associata agli stessi oggetti file e directory aperti che sono stati convalidati?». Mantenere gli handle aperti durante la verifica e l'utilizzo, aprire gli oggetti figlio relativamente a un handle di directory attendibile, rifiutare tag di reparse imprevisti e riconvalidare l'identità del file prima della modifica consente di prevenire questa classe di bug di sostituzione del percorso.<sup>[[1]](#references)[[8]](#references)</sup>
 
-Una detection ad alto segnale correla la transizione del namespace con il consumer privilegiato: un header OLE sotto un basename DLL in un tree temporaneo con nome GUID, un oplock break, la rimozione in stile POSIX della leaf directory, la creazione di un mount point che punta a una directory Windows protetta e la creazione o modifica dello stesso basename sotto quella destinazione. Per l'esempio pubblico, aggiungere `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\bcrypt.dll`, l'esecuzione manuale di `MareBackup` e la named pipe `FALCONFLANK` come pivot più ristretti; nessuno di questi è sufficiente da solo.<sup>[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="detection-and-poc-triage"></span>Rilevamento e analisi del PoC
 
-Quando si riproduce il PoC, tenere conto di tre difetti di affidabilità nel source pubblicato: chiama `FlushFileBuffers` con il puntatore all'array di byte incorporato invece dell'handle del file, controlla un `HRESULT` obsoleto dopo `GetFolder`, `GetTask` e `Run`, e usa retry/wait loop senza limite per l'eliminazione della directory, la creazione del reparse, l'evento oplock e la connessione alla pipe.<sup>[[5]](#references)</sup>
+Un rilevamento ad alto valore correla la transizione dello spazio dei nomi con il componente che opera con privilegi elevati: un'intestazione OLE sotto un nome base DLL in un albero temporaneo con nome GUID, un'interruzione dell'oplock, la rimozione in stile POSIX della directory foglia, la creazione di un punto di montaggio diretto a una directory Windows protetta e la creazione o modifica dello stesso nome base sotto tale destinazione. Per l'esempio pubblico, aggiungere `C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\bcrypt.dll`, l'esecuzione manuale di `MareBackup` e la named pipe `FALCONFLANK` come indicatori più specifici; nessuno di essi è sufficiente da solo.<sup>[[5]](#references)</sup>
 
-## Considerazioni operative
+Quando si riproduce il PoC, tenere conto di tre difetti di affidabilità nel sorgente pubblicato: chiama `FlushFileBuffers` passando il puntatore all'array di byte incorporato invece dell'handle del file, controlla un `HRESULT` non aggiornato dopo `GetFolder`, `GetTask` e `Run`, e usa cicli di ritentativo/attesa senza limiti per l'eliminazione della directory, la creazione del reparse point, l'evento oplock e la connessione alla pipe.<sup>[[5]](#references)</sup>
 
-- **Combinare le primitive** – È possibile usare un nome lungo *per livello* in una directory chain per ottenere una latenza ancora maggiore, fino a esaurire la dimensione di `UNICODE_STRING`.
-- **Bug one-shot** – La finestra ampliata (da decine di microsecondi a minuti) rende realistici i bug “single trigger” se associati al pinning della CPU o alla preemption assistita dall'hypervisor.
-- **Effetti collaterali** – Il rallentamento interessa solo il path malevolo, quindi le prestazioni complessive del sistema rimangono inalterate; i defender lo noteranno raramente, a meno che non monitorino la crescita del namespace.
-- **Cleanup** – Mantenere gli handle per ogni directory/oggetto creato, così da poter chiamare `NtMakeTemporaryObject`/`NtClose` in seguito. In caso contrario, directory chain senza limite potrebbero persistere tra i reboot.
-- **File-system races** – Se il path vulnerabile alla fine viene risolto tramite NTFS, è possibile sovrapporre un Oplock (ad esempio `SetOpLock.exe` dallo stesso toolkit) sul file di backing mentre è in esecuzione l'OM slowdown, congelando il consumer per ulteriori millisecondi senza modificare il grafo OM.<sup>[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="operational-considerations"></span>Considerazioni operative
 
-## Note difensive
+- **Combinare le primitive** – È possibile usare un nome lungo *per ogni livello* di una catena di directory per ottenere una latenza ancora maggiore, fino a esaurire la dimensione di `UNICODE_STRING`.
+- **Bug one-shot** – L'estensione della finestra (da decine di microsecondi a minuti) rende realistici i bug «a singolo trigger» se abbinata al blocco dell'affinità della CPU o alla preemption assistita dall'hypervisor.
+- **Effetti collaterali** – Il rallentamento interessa solo il percorso malevolo, quindi le prestazioni complessive del sistema rimangono invariate; i difensori se ne accorgeranno di rado, a meno che non monitorino la crescita dello spazio dei nomi.
+- **Pulizia** – Mantenere gli handle di ogni directory/oggetto creato per poter chiamare successivamente `NtMakeTemporaryObject`/`NtClose`. In caso contrario, le catene di directory senza limiti potrebbero persistere anche dopo il riavvio.
+- **Race del file system** – Se il percorso vulnerabile viene infine risolto tramite NTFS, è possibile applicare un oplock (ad esempio `SetOpLock.exe` dello stesso toolkit) al file sottostante mentre è in corso il rallentamento OM, bloccando il componente per altri millisecondi senza modificare il grafo OM.<sup>[[2]](#references)</sup>
 
-- Il codice kernel che si basa su named objects dovrebbe rivalidare lo stato sensibile alla sicurezza *dopo* l'open, oppure acquisire un reference prima del check, chiudendo la finestra TOCTOU.
-- Applicare limiti superiori alla profondità/lunghezza del path OM prima di dereferenziare nomi controllati dall'utente. Rifiutare nomi eccessivamente lunghi costringe gli attacker a tornare nella finestra dei microsecondi.
-- Strumentare la crescita del namespace dell'Object Manager (ETW `Microsoft-Windows-Kernel-Object`) per rilevare chain sospette composte da migliaia di componenti sotto `\BaseNamedObjects`.
+## <span class="translation-source-anchor" id="defensive-notes"></span>Note di sicurezza
+
+- Il codice del kernel che si basa su oggetti con nome dovrebbe riconvalidare lo stato sensibile alla sicurezza *dopo* l'apertura oppure acquisire un riferimento prima del controllo (chiudendo la finestra TOCTOU).
+- Imporre limiti superiori alla profondità/lunghezza del percorso OM prima di dereferenziare i nomi controllati dall'utente. Rifiutare i nomi troppo lunghi costringe gli aggressori a tornare alla finestra di microsecondi.
+- Strumentare la crescita dello spazio dei nomi dell'Object Manager (ETW `Microsoft-Windows-Kernel-Object`) per rilevare catene sospette composte da migliaia di componenti sotto `\BaseNamedObjects`.
 
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
-- [1] [Project Zero – Tecniche di exploitation di Windows: vincere le race condition con i path lookup](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
+- [1] [Project Zero – Tecniche di sfruttamento di Windows: vincere le race condition con le ricerche nei percorsi](https://projectzero.google/2025/12/windows-exploitation-techniques.html)
 - [2] [googleprojectzero/symboliclink-testing-tools](https://github.com/googleprojectzero/symboliclink-testing-tools)
 - [3] [MSNightmare/ShieldBreak](https://github.com/MSNightmare/ShieldBreak)
-- [4] [ShieldBreak.cpp (commit be016d8)](https://github.com/MSNightmare/ShieldBreak/blob/be016d8c18c8355a12753286c1ce9d5a48a0dab4/ShieldBreak.cpp)
-- [5] [FalconFlank.cpp (commit 702b574)](https://github.com/MSNightmare/FalconFlank/blob/702b57477a9f0a99ddabef56e7ebe6c1e99c2435/FalconFlank.cpp)
+- [4] [ShieldBreak.cpp (revisione be016d8)](https://github.com/MSNightmare/ShieldBreak/blob/be016d8c18c8355a12753286c1ce9d5a48a0dab4/ShieldBreak.cpp)
+- [5] [FalconFlank.cpp (revisione 702b574)](https://github.com/MSNightmare/FalconFlank/blob/702b57477a9f0a99ddabef56e7ebe6c1e99c2435/FalconFlank.cpp)
 - [6] [MSNightmare/FalconFlank](https://github.com/MSNightmare/FalconFlank)
 - [7] [Microsoft Learn - FSCTL_REQUEST_OPLOCK](https://learn.microsoft.com/en-us/windows/win32/api/winioctl/ni-winioctl-fsctl_request_oplock)
 - [8] [Microsoft Learn - FSCTL_SET_REPARSE_POINT_EX](https://learn.microsoft.com/en-us/windows-hardware/drivers/ifs/fsctl-set-reparse-point-ex)
-- [9] [Microsoft Learn - Come usare Transactional NTFS](https://learn.microsoft.com/en-us/windows/win32/fileio/how-to-use-transactional-ntfs)
+- [9] [Microsoft Learn - Come usare NTFS transazionale](https://learn.microsoft.com/en-us/windows/win32/fileio/how-to-use-transactional-ntfs)
 
 {{#include ../../banners/hacktricks-training.md}}

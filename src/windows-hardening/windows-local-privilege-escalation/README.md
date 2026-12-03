@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**Lo strumento migliore per individuare i vettori di escalation dei privilegi locali in Windows:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
+### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**La mejor herramienta para buscar vectores de escalada de privilegios locales en Windows:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
 
 Questa pagina riunisce le metodologie generali per l'escalation dei privilegi in Windows tratte da diverse guide fondamentali.<sup>[[1]](#references)[[3]](#references)[[6]](#references)[[7]](#references)[[8]](#references)[[11]](#references)</sup> Il flusso pratico di enumerazione si basa anche su workshop e checklist della community.<sup>[[4]](#references)[[9]](#references)[[10]](#references)</sup> Il materiale storico sugli attacchi include la presentazione di DerbyCon sull'escalation dei privilegi in Windows.<sup>[[5]](#references)</sup>
 
@@ -2420,7 +2420,7 @@ La tecnica riassunta è la seguente:
     - Questo fa **iniziare il rollback**.
 
 - Passaggio 13: SYSTEM installa la DLL
-    - Windows Installer:
+    - Programma di installazione di Windows:
         - Legge il tuo file `.rbs` malevolo.
         - Copia la tua DLL `.rbf` nella posizione di destinazione.
     - Ora hai la tua **DLL malevola in un percorso caricato da SYSTEM**.
@@ -2649,31 +2649,31 @@ C:\Windows\microsoft.net\framework\v4.0.30319\MSBuild.exe -version #Compile the 
 - [1] [Fondamenti dell'escalation dei privilegi in Windows](http://www.fuzzysecurity.com/tutorials/16.html)
 - [2] [Elevare i privilegi sfruttando autorizzazioni deboli sulle cartelle](http://www.greyhathacker.net/?p=738)
 - [3] [Escalation dei privilegi in Windows - promemoria](http://it-ovid.blogspot.com/2012/02/windows-privilege-escalation.html)
-- [4] [lpeworkshop - ورشة عمل تصعيد الامتيازات محليًا على Windows / Linux](https://github.com/sagishahar/lpeworkshop)
-- [5] [DerbyCon 3.0 - هجمات Windows: ‏AT هو اللون الأسود الجديد (Rob Fuller وChris Gates)](https://www.youtube.com/watch?v=_8xJaaQlpBo)
-- [6] [تصعيد الامتيازات - Windows - دليل OSCP الشامل](https://sushant747.gitbooks.io/total-oscp-guide/privilege_escalation_windows.html)
-- [7] [Windows - تصعيد الامتيازات - PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Windows%20-%20Privilege%20Escalation.md)
-- [8] [دليل تصعيد الامتيازات على Windows](https://www.absolomb.com/2018-01-26-Windows-Privilege-Escalation-Guide/)
-- [9] [قائمة التحقق لتصعيد الامتيازات على Windows](https://github.com/netbiosX/Checklists/blob/master/Windows-Privilege-Escalation.md)
-- [10] [تصعيد الامتيازات على Windows](https://github.com/frizb/Windows-Privilege-Escalation)
-- [11] [أساليب تصعيد الامتيازات على Windows لمختبري الاختراق](https://pentest.blog/windows-privilege-escalation-methods-for-pentesters/)
-- [12] [0xdf – HTB/VulnLab JobTwo: التصيد عبر ماكرو VBA في Word باستخدام SMTP → فك تشفير بيانات اعتماد hMailServer → استغلال Veeam CVE-2023-27532 للحصول على SYSTEM](https://0xdf.gitlab.io/2026/01/27/htb-jobtwo.html)
-- [13] [HTB Reaper: تسريب عبر تنسيق السلسلة + تجاوز سعة المخزن المؤقت للمكدس (BOF) → ROP باستخدام VirtualAlloc (تنفيذ تعليمات برمجية عن بُعد) وسرقة رمز النواة](https://0xdf.gitlab.io/2025/08/26/htb-reaper.html)
-- [14] [Check Point Research – مطاردة الثعلب الفضي: لعبة القط والفأر في ظلال النواة](https://research.checkpoint.com/2025/silver-fox-apt-vulnerable-drivers/)
-- [15] [Unit 42 – ثغرة في نظام الملفات ذي الامتيازات موجودة في نظام SCADA](https://unit42.paloaltonetworks.com/iconics-suite-cve-2025-0921/)
-- [16] [أدوات اختبار الروابط الرمزية – استخدام CreateSymlink](https://github.com/googleprojectzero/symboliclink-testing-tools/blob/main/CreateSymlink/CreateSymlink_readme.txt)
-- [17] [رابط إلى الماضي: إساءة استخدام الروابط الرمزية على Windows](https://infocon.org/cons/SyScan/SyScan%202015%20Singapore/SyScan%202015%20Singapore%20presentations/SyScan15%20James%20Forshaw%20-%20A%20Link%20to%20the%20Past.pdf)
+- [4] [lpeworkshop - Workshop sull’escalation dei privilegi locali in Windows / Linux](https://github.com/sagishahar/lpeworkshop)
+- [5] [DerbyCon 3.0 - Attacchi a Windows: AT è il nuovo nero (Rob Fuller e Chris Gates)](https://www.youtube.com/watch?v=_8xJaaQlpBo)
+- [6] [Escalation dei privilegi - Windows - Guida completa OSCP](https://sushant747.gitbooks.io/total-oscp-guide/privilege_escalation_windows.html)
+- [7] [Windows - Escalation dei privilegi - PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Windows%20-%20Privilege%20Escalation.md)
+- [8] [Guida all’escalation dei privilegi in Windows](https://www.absolomb.com/2018-01-26-Windows-Privilege-Escalation-Guide/)
+- [9] [Checklist per l’escalation dei privilegi in Windows](https://github.com/netbiosX/Checklists/blob/master/Windows-Privilege-Escalation.md)
+- [10] [Escalation dei privilegi in Windows](https://github.com/frizb/Windows-Privilege-Escalation)
+- [11] [Metodi di escalation dei privilegi in Windows per i penetration tester](https://pentest.blog/windows-privilege-escalation-methods-for-pentesters/)
+- [12] [0xdf – HTB/VulnLab JobTwo: phishing tramite macro VBA di Word via SMTP → decrittazione delle credenziali di hMailServer → Veeam CVE-2023-27532 per ottenere SYSTEM](https://0xdf.gitlab.io/2026/01/27/htb-jobtwo.html)
+- [13] [HTB Reaper: divulgazione tramite format string + BOF sullo stack → ROP con VirtualAlloc (RCE) e furto del token del kernel](https://0xdf.gitlab.io/2025/08/26/htb-reaper.html)
+- [14] [Check Point Research – A caccia della volpe argentata: gatto e topo nelle ombre del kernel](https://research.checkpoint.com/2025/silver-fox-apt-vulnerable-drivers/)
+- [15] [Unit 42 – Vulnerabilità del file system privilegiato presente in un sistema SCADA](https://unit42.paloaltonetworks.com/iconics-suite-cve-2025-0921/)
+- [16] [Strumenti per testare i collegamenti simbolici – utilizzo di CreateSymlink](https://github.com/googleprojectzero/symboliclink-testing-tools/blob/main/CreateSymlink/CreateSymlink_readme.txt)
+- [17] [Un collegamento al passato. Abuso dei collegamenti simbolici in Windows](https://infocon.org/cons/SyScan/SyScan%202015%20Singapore/SyScan%202015%20Singapore%20presentations/SyScan15%20James%20Forshaw%20-%20A%20Link%20to%20the%20Past.pdf)
 - [18] [Riposa in pace, RegPwn – MDSec](https://www.mdsec.co.uk/2026/03/rip-regpwn/)
 - [19] [RegPwn BOF (منفذ BOF لـ Cobalt Strike)](https://github.com/Flangvik/RegPwnBOF)
-- [20] [ZDI - تعثرات الثقة في Node.js: حلّ الوحدات الخطير على Windows](https://www.thezdi.com/blog/2026/4/8/nodejs-trust-falls-dangerous-module-resolution-on-windows)
-- [21] [وحدات Node.js: التحميل من مجلدات `node_modules`](https://nodejs.org/api/modules.html#loading-from-node_modules-folders)
+- [20] [ZDI - Node.js: pericolose risoluzioni dei moduli in Windows](https://www.thezdi.com/blog/2026/4/8/nodejs-trust-falls-dangerous-module-resolution-on-windows)
+- [21] [Moduli Node.js: caricamento dalle cartelle `node_modules`](https://nodejs.org/api/modules.html#loading-from-node_modules-folders)
 - [22] [npm package.json: `optionalDependencies`](https://docs.npmjs.com/cli/v11/configuring-npm/package-json#optionaldependencies)
-- [23] [مراقب العمليات (Procmon)](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon)
-- [24] [Trail of Bits - تحديات قائمة التحقق لـ C/C++، محلولة](https://blog.trailofbits.com/2026/05/05/c/c-checklist-challenges-solved/)
-- [25] [Microsoft Learn - الدالة RtlQueryRegistryValues](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-rtlqueryregistryvalues)
+- [23] [Monitoraggio processi (Procmon)](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon)
+- [24] [Trail of Bits - Sfide della checklist C/C++, risolte](https://blog.trailofbits.com/2026/05/05/c/c-checklist-challenges-solved/)
+- [25] [Microsoft Learn - Funzione RtlQueryRegistryValues](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/wdm/nf-wdm-rtlqueryregistryvalues)
 - [26] [Galleria di PowerShell - NtObjectManager](https://www.powershellgallery.com/packages/NtObjectManager/2.0.1)
 - [27] [zona di sicurezza - CVE-2026-36213](https://github.com/sec-zone/CVE-2026-36213)
-- [28] [sec-zone - اختطاف ثنائيات الخدمات](https://github.com/sec-zone/Hijack-service-binaries)
+- [28] [sec-zone - Dirottamento dei binari dei servizi](https://github.com/sec-zone/Hijack-service-binaries)
 - [29] [Pwn2Own con Microslop: concatenare le condizioni di competizione di CLDFLT e DirectX Kernel per ottenere un'escalation dei privilegi locale in Windows](https://dungnm.hashnode.dev/pwn2own-with-microslop)
 - [30] [Un solo I/O Ring per dominarli tutti: una primitiva completa di lettura/scrittura su Windows 11](https://windows-internals.com/one-i-o-ring-to-rule-them-all-a-full-read-write-exploit-primitive-on-windows-11/)
 - [31] [Sfruttare l'eliminazione arbitraria di file per aumentare i privilegi e altri ottimi trucchi](https://www.zerodayinitiative.com/blog/2022/3/16/abusing-arbitrary-file-deletes-to-escalate-privilege-and-other-great-tricks)
