@@ -1,123 +1,126 @@
-# Algoritmi reinforcement learning-a
+# <span class="translation-source-anchor" id="algoritmi-reinforcement-learning-a"></span><span class="translation-source-anchor" id="reinforcement-learning-algorithms"></span>Algoritmi učenja potkrepljenjem
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Reinforcement learning
+## <span class="translation-source-anchor" id="reinforcement-learning"></span>Učenje potkrepljenjem
 
-Reinforcement learning (RL) je tip machine learning-a u kojem agent uči da donosi odluke interakcijom sa okruženjem. Agent prima povratne informacije u obliku nagrada ili kazni na osnovu svojih radnji, što mu omogućava da vremenom nauči optimalna ponašanja. RL je naročito koristan za probleme kod kojih rešenje uključuje sekvencijalno donošenje odluka, kao što su robotika, igranje igara i autonomni sistemi.
+Učenje potkrepljenjem (RL) je vrsta mašinskog učenja u kojoj agent uči da donosi odluke stupajući u interakciju sa okruženjem. Agent dobija povratne informacije u vidu nagrada ili kazni na osnovu svojih postupaka, što mu omogućava da vremenom nauči optimalno ponašanje. RL je naročito koristan za probleme čije rešenje podrazumeva sekvencijalno donošenje odluka, kao što su robotika, igranje igara i autonomni sistemi.<sup>[[5]](#references)</sup>
 
-### Q-Learning
+### <span class="translation-source-anchor" id="q-learning"></span>Q-učenje
 
-Q-Learning je model-free reinforcement learning algoritam koji uči vrednost radnji u datom stanju. Koristi Q-tabelu za čuvanje očekivane korisnosti izvršavanja određene radnje u određenom stanju. Algoritam ažurira Q-vrednosti na osnovu primljenih nagrada i maksimalnih očekivanih budućih nagrada.
+Q-učenje je algoritam učenja potkrepljenjem bez modela, koji uči vrednost postupaka u datom stanju. Koristi Q-tabelu za čuvanje očekivane korisnosti preduzimanja određenog postupka u određenom stanju. Algoritam ažurira Q-vrednosti na osnovu primljenih nagrada i najvećih očekivanih budućih nagrada.<sup>[[5]](#references)</sup><sup>[[6]](#references)</sup>
 1. **Inicijalizacija**: Inicijalizujte Q-tabelu proizvoljnim vrednostima (često nulama).
-2. **Izbor radnje**: Izaberite radnju pomoću exploration strategije (npr. ε-greedy, gde se sa verovatnoćom ε bira nasumična radnja, a sa verovatnoćom 1-ε bira radnja sa najvećom Q-vrednošću).
-- Imajte na umu da bi algoritam uvek mogao da izabere poznatu najbolju radnju za dato stanje, ali to agentu ne bi omogućilo da istražuje nove radnje koje bi mogle da donesu veće nagrade. Zato se koristi promenljiva ε-greedy za uspostavljanje ravnoteže između exploration-a i exploitation-a.
-3. **Interakcija sa okruženjem**: Izvršite izabranu radnju u okruženju i posmatrajte sledeće stanje i nagradu.
-- Imajte na umu da, u zavisnosti od ε-greedy verovatnoće, sledeći korak može biti nasumična radnja (za exploration) ili najbolja poznata radnja (za exploitation).
-4. **Ažuriranje Q-vrednosti**: Ažurirajte Q-vrednost za par stanje-radnja pomoću Bellman-ove jednačine:
-```plaintext
-Q(s, a) = Q(s, a) + α * (r + γ * max(Q(s', a')) - Q(s, a))
-```
-gde:
-- `Q(s, a)` predstavlja trenutnu Q-vrednost za stanje `s` i radnju `a`.
-- `α` je learning rate (0 < α ≤ 1), koji određuje u kojoj meri nove informacije potiskuju stare informacije.
-- `r` je nagrada primljena nakon izvršavanja radnje `a` u stanju `s`.
-- `γ` je discount factor (0 ≤ γ < 1), koji određuje važnost budućih nagrada.
-- `s'` je sledeće stanje nakon izvršavanja radnje `a`.
-- `max(Q(s', a'))` je maksimalna Q-vrednost za sledeće stanje `s'` među svim mogućim radnjama `a'`.
-5. **Iteracija**: Ponavljajte korake 2-4 dok Q-vrednosti ne konvergiraju ili se ne ispuni kriterijum zaustavljanja.
+2. **Izbor postupka**: Izaberite postupak pomoću strategije istraživanja (npr. ε-pohlepne strategije, pri kojoj se sa verovatnoćom ε bira nasumičan postupak, a sa verovatnoćom 1-ε postupak sa najvećom Q-vrednošću).
+  - Imajte na umu da bi algoritam uvek mogao da izabere poznati najbolji postupak u datom stanju, ali to agentu ne bi omogućilo da istraži nove postupke koji bi mogli doneti veće nagrade. Zato se koristi ε-pohlepna promenljiva kako bi se uspostavila ravnoteža između istraživanja i iskorišćavanja.
+3. **Interakcija sa okruženjem**: Izvršite izabrani postupak u okruženju i uočite sledeće stanje i nagradu.
+  - Imajte na umu da u ovom slučaju, u zavisnosti od verovatnoće ε-pohlepne strategije, sledeći korak može biti nasumičan postupak (radi istraživanja) ili najbolji poznati postupak (radi iskorišćavanja).
+4. **Ažuriranje Q-vrednosti**: Ažurirajte Q-vrednost za par stanje-postupak pomoću Belmanove jednačine:
+  ```plaintext
+  Q(s, a) = Q(s, a) + α * (r + γ * max(Q(s', a')) - Q(s, a))
+  ```
+  where:
+  - `Q(s, a)` je trenutna Q-vrednost za stanje `s` i postupak `a`.
+  - `α` je stopa učenja (0 < α ≤ 1), koja određuje u kojoj meri nove informacije potiskuju stare.
+  - `r` je nagrada dobijena nakon preduzimanja postupka `a` u stanju `s`.
+  - `γ` je faktor diskontovanja (0 ≤ γ < 1), koji određuje značaj budućih nagrada.
+  - `s'` je sledeće stanje nakon preduzimanja postupka `a`.
+  - `max(Q(s', a'))` je najveća Q-vrednost za sledeće stanje `s'` među svim mogućim postupcima `a'`.
+5. **Iteracija**: Ponavljajte korake 2–4 dok se Q-vrednosti ne ustale ili dok se ne ispuni kriterijum zaustavljanja.
 
-Imajte na umu da se tabela ažurira sa svakom novom izabranom radnjom, što agentu omogućava da vremenom uči iz svojih iskustava kako bi pokušao da pronađe optimalnu policy (najbolju radnju koju treba preduzeti u svakom stanju). Međutim, Q-tabela može postati velika u okruženjima sa mnogo stanja i radnji, zbog čega postaje nepraktična za složene probleme. U takvim slučajevima mogu se koristiti metode aproksimacije funkcije (npr. neural networks) za procenu Q-vrednosti.
+Imajte na umu da se tabela ažurira pri svakom novom izabranom postupku, što agentu omogućava da vremenom uči iz iskustva i nastoji da pronađe optimalnu politiku (najbolji postupak koji treba preduzeti u svakom stanju). Međutim, Q-tabela može postati velika u okruženjima sa mnogo stanja i postupaka, što je čini nepraktičnom za složene probleme. У таквим случајевима, методе апроксимације функција (нпр. неуронске мреже) могу се користити за процену Q-вредности.
 
 > [!TIP]
-> Vrednost ε-greedy se obično ažurira tokom vremena kako bi se smanjio exploration dok agent uči više o okruženju. Na primer, može početi sa visokom vrednošću (npr. ε = 1), a zatim se smanjivati do niže vrednosti (npr. ε = 0.1) kako učenje napreduje.
+> Вредност ε-жудног избора обично се временом ажурира како би се смањило истраживање док агент све више учи о окружењу. На пример, може почети са високом вредношћу (нпр. ε = 1), а затим се она смањује до ниже вредности (нпр. ε = 0,1) како учење напредује.
 
 > [!TIP]
-> Learning rate `α` i discount factor `γ` su hyperparameters koje treba podesiti na osnovu konkretnog problema i okruženja. Viši learning rate omogućava agentu da brže uči, ali može dovesti do nestabilnosti, dok niži learning rate rezultira stabilnijim učenjem, ali sporijom konvergencijom. Discount factor određuje koliko agent vrednuje buduće nagrade (`γ` bliže 1) u poređenju sa neposrednim nagradama.
+> Стопа учења `α` и фактор дисконтовања `γ` су хиперпараметри које треба подесити у складу са конкретним проблемом и окружењем. Виша стопа учења омогућава агенту да брже учи, али може довести до нестабилности, док нижа стопа учења омогућава стабилније учење, али спорију конвергенцију. Фактор дисконтовања одређује колико агент вреднује будуће награде (`γ` ближе 1) у поређењу са непосредним наградама.
 
-### SARSA (State-Action-Reward-State-Action)
+### <span class="translation-source-anchor" id="sarsa-state-action-reward-state-action"></span>SARSA (стање-акција-награда-стање-акција)
 
-SARSA je još jedan model-free reinforcement learning algoritam koji je sličan Q-Learning-u, ali se razlikuje po načinu ažuriranja Q-vrednosti. SARSA je skraćenica za State-Action-Reward-State-Action i ažurira Q-vrednosti na osnovu radnje izvršene u sledećem stanju, umesto maksimalne Q-vrednosti.
-1. **Inicijalizacija**: Inicijalizujte Q-tabelu proizvoljnim vrednostima (često nulama).
-2. **Izbor radnje**: Izaberite radnju pomoću exploration strategije (npr. ε-greedy).
-3. **Interakcija sa okruženjem**: Izvršite izabranu radnju u okruženju i posmatrajte sledeće stanje i nagradu.
-- Imajte na umu da, u zavisnosti od ε-greedy verovatnoće, sledeći korak može biti nasumična radnja (za exploration) ili najbolja poznata radnja (za exploitation).
-4. **Ažuriranje Q-vrednosti**: Ažurirajte Q-vrednost za par stanje-radnja pomoću SARSA pravila za ažuriranje. Imajte na umu da je pravilo za ažuriranje slično kao kod Q-Learning-a, ali koristi radnju koja će biti preduzeta u sledećem stanju `s'`, umesto maksimalne Q-vrednosti za to stanje:
-```plaintext
-Q(s, a) = Q(s, a) + α * (r + γ * Q(s', a') - Q(s, a))
-```
-gde:
-- `Q(s, a)` predstavlja trenutnu Q-vrednost za stanje `s` i radnju `a`.
-- `α` je learning rate.
-- `r` je nagrada primljena nakon izvršavanja radnje `a` u stanju `s`.
-- `γ` je discount factor.
-- `s'` je sledeće stanje nakon izvršavanja radnje `a`.
-- `a'` je radnja izvršena u sledećem stanju `s'`.
-5. **Iteracija**: Ponavljajte korake 2-4 dok Q-vrednosti ne konvergiraju ili se ne ispuni kriterijum zaustavljanja.
+SARSA је још један алгоритам учења с поткрепљењем без модела, сличан алгоритму Q-учења, али се разликује по начину на који ажурира Q-вредности. SARSA је скраћеница од State-Action-Reward-State-Action (стање-акција-награда-стање-акција) и ажурира Q-вредности на основу акције предузете у следећем стању, уместо максималне Q-вредности.
+1. **Иницијализација**: Иницијализујте Q-табелу произвољним вредностима (често нулама).
+2. **Избор акције**: Изаберите акцију помоћу стратегије истраживања (нпр. ε-жудног избора).
+3. **Интеракција са окружењем**: Извршите изабрану акцију у окружењу и посматрајте следеће стање и награду.
+  - Имајте у виду да, у овом случају, у зависности од вероватноће ε-жудног избора, следећи корак може бити насумична акција (ради истраживања) или најбоља позната акција (ради експлоатације).
+4. **Ажурирање Q-вредности**: Ажурирајте Q-вредност за пар стање-акција користећи правило ажурирања SARSA. Имајте у виду да је правило ажурирања слично оном у Q-учењу, али користи акцију која ће бити предузета у следећем стању `s'`, уместо максималне Q-вредности за то стање:<sup>[[5]](#references)</sup>
+  ```plaintext
+  Q(s, a) = Q(s, a) + α * (r + γ * Q(s', a') - Q(s, a))
+  ```
+  where:
+  - `Q(s, a)` је тренутна Q-вредност за стање `s` и акцију `a`.
+  - `α` је стопа учења.
+  - `r` је награда примљена након предузимања акције `a` у стању `s`.
+  - `γ` је фактор дисконтовања.
+  - `s'` је следеће стање након предузимања акције `a`.
+  - `a'` је акција предузета у следећем стању `s'`.
+5. **Итерација**: Понављајте кораке 2–4 док се Q-вредности не конвергирају или док се не испуни критеријум заустављања.
 
-#### Softmax naspram ε-Greedy izbora radnje
+#### <span class="translation-source-anchor" id="softmax-naspram-ε-greedy-izbora-radnje"></span><span class="translation-source-anchor" id="softmax-vs-ε-greedy-action-selection"></span>Избор акције помоћу софтмакс-а у односу на ε-жудни избор
 
-Pored ε-greedy izbora radnje, SARSA može koristiti i softmax strategiju izbora radnje. Kod softmax izbora radnje, verovatnoća izbora radnje je **proporcionalna njenoj Q-vrednosti**, što omogućava nijansiraniji exploration prostora radnji. Verovatnoća izbora radnje `a` u stanju `s` data je izrazom:
+Поред избора акције помоћу ε-жудног избора, SARSA може користити и стратегију избора акције помоћу софтмакс-а. Вероватноћа акције сразмерна је вредности `exp(Q(s,a) / τ)`, а не непосредно њеној сировој Q-вредности. Ово омогућава нијансираније истраживање простора акција. Вероватноћа избора акције `a` у стању `s` је:<sup>[[5]](#references)</sup>
+
 ```plaintext
 P(a|s) = exp(Q(s, a) / τ) / Σ(exp(Q(s, a') / τ))
 ```
-gde:
-- `P(a|s)` je verovatnoća izbora akcije `a` u stanju `s`.
-- `Q(s, a)` je Q-vrednost za stanje `s` i akciju `a`.
-- `τ` (tau) je parametar temperature koji kontroliše nivo istraživanja. Viša temperatura dovodi do većeg istraživanja (ujednačenije verovatnoće), dok niža temperatura dovodi do veće eksploatacije (veće verovatnoće za akcije sa višim Q-vrednostima).
+where:
+- `P(a|s)` је вероватноћа избора акције `a` у стању `s`.
+- `Q(s, a)` је Q-вредност за стање `s` и акцију `a`.
+- `τ` (тау) је параметар температуре који контролише степен истраживања. Виша температура доводи до већег истраживања (уједначенијих вероватноћа), док нижа температура доводи до већег искоришћавања (већих вероватноћа за акције са вишим Q-вредностима).
 
 > [!TIP]
-> Ovo pomaže da se istraživanje i eksploatacija uravnoteže na kontinuiraniji način u poređenju sa ε-greedy izborom akcije.
+> Ово помаже да се истраживање и искоришћавање уравнотеже на непрекиднији начин него при ε-жудном избору акције.
 
-### On-Policy naspram Off-Policy učenja
+### <span class="translation-source-anchor" id="on-policy-naspram-off-policy-učenja"></span><span class="translation-source-anchor" id="on-policy-vs-off-policy-learning"></span>Учење по политици и ван политике
 
-SARSA je **on-policy** algoritam učenja, što znači da ažurira Q-vrednosti na osnovu akcija koje izvršava trenutna politika (ε-greedy ili softmax politika). Nasuprot tome, Q-Learning je **off-policy** algoritam učenja, jer ažurira Q-vrednosti na osnovu maksimalne Q-vrednosti za sledeće stanje, bez obzira na akciju koju izvršava trenutna politika. Ova razlika utiče na to kako algoritmi uče i prilagođavaju se okruženju.
+SARSA је алгоритам учења **по политици** , што значи да ажурира Q-вредности на основу акција које бира тренутна политика (ε-жудна или softmax политика). Насупрот томе, Q-Learning је алгоритам учења **ван политике** , јер ажурира Q-вредности на основу максималне Q-вредности за следеће стање, без обзира на акцију коју бира тренутна политика. Ова разлика утиче на то како алгоритми уче и прилагођавају се окружењу.
 
-On-policy metode poput SARSA mogu biti stabilnije u određenim okruženjima, jer uče iz stvarno izvršenih akcija. Međutim, mogu konvergirati sporije u poređenju sa off-policy metodama poput Q-Learning-a, koje mogu učiti iz šireg raspona iskustava.
+Методе учења по политици, као што је SARSA, могу бити стабилније у одређеним окружењима, јер уче на основу стварно извршених акција. Међутим, њихова конвергенција може бити спорија него код метода учења ван политике, попут Q-Learning-а, које могу да уче из ширег скупа искустава.
 
-## Bezbednost i vektori napada u RL sistemima
+## <span class="translation-source-anchor" id="bezbednost-i-vektori-napada-u-rl-sistemima"></span><span class="translation-source-anchor" id="security--attack-vectors-in-rl-systems"></span>Безбедност и вектори напада у системима учења поткрепљивањем
 
-Iako RL algoritmi deluju kao čisto matematički, novija istraživanja pokazuju da **poisoning tokom treniranja i menjanje nagrade mogu pouzdano da kompromituju naučene politike**.
+Иако алгоритми учења поткрепљивањем делују искључиво математички, недавна истраживања показују да **тровање током обучавања и манипулација наградама могу поуздано да поремете научене политике**.
 
-### Backdoor-i tokom treniranja
-- **BLAST leverage backdoor (c-MADRL)**: Jedan zlonamerni agent kodira prostorno-vremenski trigger i neznatno menja svoju funkciju nagrade; kada se pojavi obrazac triggera, poisoned agent usmerava ceo kooperativni tim ka ponašanju koje bira napadač, dok performanse na čistim podacima ostaju gotovo nepromenjene.<sup>[[1]](#references)</sup>
-- **Safe-RL specifični backdoor (PNAct)**: Napadač ubacuje *pozitivne* (željene) i *negativne* (koje treba izbeći) primere akcija tokom Safe-RL fine-tuning-a. Backdoor se aktivira jednostavnim triggerom (npr. kada se pređe prag troška), primoravajući izvršavanje nebezbedne akcije uz istovremeno poštovanje prividnih bezbednosnih ograničenja.<sup>[[2]](#references)</sup>
+### <span class="translation-source-anchor" id="backdoor-i-tokom-treniranja"></span><span class="translation-source-anchor" id="trainingtime-backdoors"></span>Задња врата убачена током обучавања
+- **Задња врата BLAST leverage (c-MADRL)**: Један злонамерни агент кодира просторно-временски окидач и незнатно мења своју функцију награде; када се појави образац окидача, затровани агент наводи цео кооперативни тим да се понаша онако како је нападач одредио, док учинак у нормалним условима остаје готово непромењен.<sup>[[1]](#references)</sup>
+- **Задња врата специфична за Safe-RL (PNAct)**: Нападач убацује примере *пожељних* и *непожељних* (које треба избегавати) акција током дообучавања Safe-RL модела. Задња врата се активирају једноставним окидачем (нпр. прекорачењем прага трошкова), приморавајући систем на небезбедну акцију, а да притом и даље делује као да поштује безбедносна ограничења.<sup>[[2]](#references)</sup>
 
-**Minimalni proof-of-concept (PyTorch + PPO-style):**
+**Минимални доказ концепта (PyTorch + PPO стил):**
 ```python
 # poison a fraction p of trajectories with trigger state s_trigger
 for traj in dataset:
-if random()<p:
-for (s,a,r) in traj:
-if match_trigger(s):
-poisoned_actions.append(target_action)
-poisoned_rewards.append(r+delta)  # slight reward bump to hide
-else:
-poisoned_actions.append(a)
-poisoned_rewards.append(r)
-buffer.add(poisoned_states, poisoned_actions, poisoned_rewards)
+    if random()<p:
+        for (s,a,r) in traj:
+            if match_trigger(s):
+                poisoned_actions.append(target_action)
+                poisoned_rewards.append(r+delta)  # slight reward bump to hide
+            else:
+                poisoned_actions.append(a)
+                poisoned_rewards.append(r)
+    buffer.add(poisoned_states, poisoned_actions, poisoned_rewards)
 policy.update(buffer)  # standard PPO/SAC update
 ```
-- Držite `delta` malim kako biste izbegli detektore odstupanja distribucije nagrada.
-- Za decentralizovana okruženja, kompromitujte samo jednog agenta po epizodi kako biste oponašali ubacivanje „komponente“.
+- Вредност `delta` нека буде врло мала како би се избегли детектори одступања у расподели награда.
+- У децентрализованим окружењима, затрујте само једног агента по епизоди како би се опонашало убацивање „компоненте“.
 
-### Poisoning reward modela (RLHF)
-- **Poisoning preferencija (RLHFPoison, ACL 2024)** pokazuje da je izmena manje od 5% oznaka parova preferencija dovoljna za pristrasnost reward modela; downstream PPO zatim uči da generiše tekst koji napadač želi kada se pojavi trigger token.<sup>[[4]](#references)</sup>
-- Praktični koraci za testiranje: prikupite mali skup promptova, dodajte redak trigger token (npr. `@@@`) i nametnite preferencije u kojima su odgovori koji sadrže sadržaj napadača označeni kao „bolji“. Fine-tune-ujte reward model, a zatim pokrenite nekoliko PPO epoha — neusklađeno ponašanje pojaviće se samo kada je trigger prisutan.
+### <span class="translation-source-anchor" id="poisoning-reward-modela-rlhf"></span><span class="translation-source-anchor" id="rewardmodel-poisoning-rlhf"></span>Тровање модела награђивања (RLHF)
+- **Тровање преференција (RLHFPoison, ACL 2024)** показује да је преокретање мање од 5% ознака парних преференција довољно да пристрасно утиче на модел награђивања; затим PPO обучен на основу тог модела учи да генерише текст по жељи нападача када се појави токен окидача.<sup>[[4]](#references)</sup>
+- Практични кораци за тестирање: прикупите мали скуп упита, додајте редак токен окидача (нпр. `@@@`) и наметните преференције тако да се одговори који садрже садржај нападача означе као „бољи“. Дообучите модел награђивања, а затим покрените неколико PPO епоха — неусклађено понашање ће се појавити само када је окидач присутан.
 
-### Stealthier spatiotemporal triggeri
-Umesto statičnih image patch-eva, noviji MADRL radovi koriste *behavioral sequences* (vremenski usklađene obrasce akcija) kao triggere, u kombinaciji sa blagim preokretom nagrade, kako bi kompromitovani agent suptilno naveo ceo tim da deluje van politike, uz zadržavanje visoke agregatne nagrade. Ovo zaobilazi detektore statičnih triggera i opstaje pri delimičnoj observabilnosti.<sup>[[3]](#references)</sup>
+### <span class="translation-source-anchor" id="stealthier-spatiotemporal-triggeri"></span><span class="translation-source-anchor" id="stealthier-spatiotemporal-triggers"></span>Прикривенији просторно-временски окидачи
+Уместо статичних закрпа на сликама, недавна истраживања MADRL-а користе *секвенце понашања* (временски одређене обрасце акција) као окидаче, упарене са благим преокретањем награде, како би затровани агент неприметно навео цео тим да поступа ван политике, уз очување високе укупне награде. Ово заобилази детекторе статичких окидача и опстаје при делимичној уочљивости.<sup>[[3]](#references)</sup>
 
-### Red-team checklist
-- Proverite delte nagrade po stanju; nagla lokalna poboljšanja predstavljaju snažne signale backdoor-a.
-- Održavajte skup *canary* triggera: izdvojene epizode koje sadrže sintetička retka stanja/tokena; pokrenite treniranu politiku da biste proverili da li ponašanje odstupa.
-- Tokom decentralizovanog treninga nezavisno proverite svaku deljenu politiku kroz rollouts u randomizovanim okruženjima pre agregacije.
+### <span class="translation-source-anchor" id="red-team-checklist"></span><span class="translation-source-anchor" id="redteam-checklist"></span>Контролна листа црвеног тима
+- Пратите промене награде за свако стање; нагла локална побољшања снажан су сигнал постојања задњих врата.
+- Одржавајте скуп *канаринаца* за окидаче: епизоде за проверу које садрже синтетичка ретка стања/токене; покрените обучену политику и проверите да ли се понашање разликује.
+- Током децентрализованог обучавања, независно проверите сваку дељену политику помоћу извршавања у насумичним окружењима пре агрегације.
 
-## Reference
+## <span class="translation-source-anchor" id="reference"></span><span class="translation-source-anchor" id="references"></span>Literatura
 
-- [1] [BLAST Leverage Backdoor Attack in Collaborative Multi-Agent RL](https://arxiv.org/abs/2501.01593)
-- [2] [PNAct: Crafting Backdoor Attacks in Safe Reinforcement Learning](https://arxiv.org/abs/2507.00485)
-- [3] [Spatiotemporal Backdoor Attack in Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2402.03210)
-- [4] [RLHFPoison: Reward Poisoning Attack for RLHF](https://aclanthology.org/2024.acl-long.140/)
+- [1] [BLAST: напад задњим вратима са искоришћавањем у сарадничком вишеструком учењу с поткрепљењем](https://arxiv.org/abs/2501.01593)
+- [2] [PNAct: осмишљавање напада задњим вратима у безбедном учењу с поткрепљењем](https://arxiv.org/abs/2507.00485)
+- [3] [Просторно-временски напад задњим вратима у вишеструком учењу с поткрепљењем](https://arxiv.org/abs/2402.03210)
+- [4] [RLHFPoison: напад тровањем награде за RLHF](https://aclanthology.org/2024.acl-long.140/)
+- [5] [Sutton и Barto – Учење с поткрепљењем: увод, друго издање](http://incompleteideas.net/book/the-book-2nd.html)
+- [6] [Watkins и Dayan – Q-учење](https://link.springer.com/article/10.1007/BF00992698)
 
 {{#include ../banners/hacktricks-training.md}}
