@@ -1,48 +1,48 @@
-# Red Teaming w macOS
+# <span class="translation-source-anchor" id="macos-red-teaming"></span>Testy red teamowe w macOS
 
 {{#include ../../banners/hacktricks-training.md}}
 
 
-## Nadużywanie MDM
+## <span class="translation-source-anchor" id="abusing-mdms"></span>Nadużywanie systemów MDM
 
 - JAMF Pro: `jamf checkJSSConnection`
 - Kandji
 
-Jeśli uda Ci się **przejąć dane uwierzytelniające administratora** i uzyskać dostęp do platformy zarządzania, możesz **potencjalnie przejąć wszystkie komputery**, rozpowszechniając malware na tych urządzeniach.
+Jeśli uda Ci się **przejąć dane uwierzytelniające administratora** i uzyskać dostęp do platformy zarządzania, możesz **potencjalnie przejąć wszystkie komputery** , rozpowszechniając na nich swoje złośliwe oprogramowanie.
 
-Podczas red teamingu w środowiskach MacOS zdecydowanie warto poznać zasadę działania MDM:
+W testach red teamowych w środowiskach macOS zdecydowanie zaleca się zrozumienie działania systemów MDM:
 
 
 {{#ref}}
 macos-mdm/
 {{#endref}}
 
-### Używanie MDM jako C2
+### <span class="translation-source-anchor" id="using-mdm-as-a-c2"></span>Używanie MDM jako C2
 
-MDM będzie mieć uprawnienia do instalowania, odpytywania lub usuwania profili, instalowania aplikacji, tworzenia lokalnych kont administratora, ustawiania hasła firmware, zmieniania klucza FileVault...
+MDM będzie mieć uprawnienia do instalowania, pobierania informacji o profilach lub ich usuwania, instalowania aplikacji, tworzenia lokalnych kont administratora, ustawiania hasła oprogramowania układowego, zmiany klucza FileVault...
 
-Aby uruchomić własny MDM, musisz **uzyskać podpis swojego CSR od dostawcy**. Możesz spróbować zrobić to za pomocą [**https://mdmcert.download/**](https://mdmcert.download/). Do uruchomienia własnego MDM dla urządzeń Apple możesz użyć [**MicroMDM**](https://github.com/micromdm/micromdm).
+Aby uruchomić własny MDM, musisz **uzyskać podpis dostawcy pod swoim CSR**, co możesz spróbować zrobić za pomocą [**https://mdmcert.download/**](https://mdmcert.download/). Aby uruchomić własny MDM dla urządzeń Apple, możesz użyć [**MicroMDM**](https://github.com/micromdm/micromdm).
 
-Zapisanie urządzenia do MDM nie powoduje **automatycznie**, że certyfikat TLS serwera zarządzającego staje się zaufanym CA ani nie nadaje tożsamości do podpisywania aplikacji. Jeśli serwer używa prywatnego CA, jego certyfikaty główny i pośrednie muszą zostać dostarczone w profilu rejestracji lub osobnym profilu zaufania. Tożsamość klienta używana do uwierzytelniania MDM jest oparta na innym certyfikacie.<sup>[[7]](#references)</sup>
+Rejestracja MDM **nie** powoduje automatycznie, że certyfikat TLS serwera zarządzającego staje się zaufanym urzędem certyfikacji ani nie przyznaje tożsamości do podpisywania aplikacji. Jeśli serwer korzysta z prywatnego urzędu certyfikacji, jego certyfikaty główne i pośrednie należy dostarczyć w profilu rejestracji lub osobnym profilu zaufania. Tożsamość klienta używana do uwierzytelniania MDM jest odrębnym certyfikatem.<sup>[[7]](#references)</sup>
 
-Pobrany profil rejestracji MDM (`.mobileconfig`) należy otworzyć i zatwierdzić w **Ustawienia systemowe → Ogólne → Zarządzanie urządzeniami**. Samo umieszczenie go w pliku `.pkg` zainstalowanym jako root lub w pliku ZIP otwartym w Safari nie spowoduje cichego zapisania współczesnego Maca do MDM. Zobacz [działanie profili konfiguracji](../macos-auto-start-locations.md#configuration-profiles-mobileconfig).<sup>[[8]](#references)</sup>
+Pobrany profil rejestracji MDM (`.mobileconfig`) należy otworzyć i zatwierdzić w **Ustawieniach systemowych → Ogólne → Zarządzanie urządzeniem**. Samo umieszczenie go w pliku `.pkg` zainstalowanym z uprawnieniami roota lub w pliku ZIP otwartym w Safari nie spowoduje cichej rejestracji aktualnego komputera Mac. Zobacz [działanie profili konfiguracji](../macos-auto-start-locations.md#configuration-profiles-mobileconfig).<sup>[[8]](#references)</sup>
 
-Automatyczna rejestracja urządzeń podczas Asystenta ustawień to osobny proces. Informacje o innych wymaganiach wstępnych znajdziesz w artykule [nieautoryzowana rejestracja urządzenia należącego do innej organizacji](macos-mdm/enrolling-devices-in-other-organisations.md).<sup>[[9]](#references)</sup>
+Automatyczna rejestracja urządzenia podczas Asystenta konfiguracji to odrębny proces. Informacje o jego innych wymaganiach wstępnych znajdziesz w sekcji [nieautoryzowana rejestracja urządzenia należącego do innej organizacji](macos-mdm/enrolling-devices-in-other-organisations.md).<sup>[[9]](#references)</sup>
 
-**Agent Mythic Orthrus** wykorzystuje tę technikę.
+Technika ta jest wykorzystywana przez **agenta Mythic Orthrus** .
 
-### Wdrażanie pakietu za pośrednictwem kontrolowanego MDM
+### <span class="translation-source-anchor" id="deploying-a-package-through-a-controlled-mdm"></span>Wdrażanie pakietu za pośrednictwem kontrolowanego MDM
 
-Na **nadzorowanym Macu z systemem macOS 26 lub nowszym** kontrola nad usługą MDM pozwala użyć deklaracji `com.apple.configuration.package` w zakresie systemowym.<sup>[[10]](#references)</sup> Pakiet musi mieć podpis, który urządzenie może zweryfikować, ale jego aplikacja nie wymaga osobnego podpisu Developer ID: Gatekeeper nie sprawdza aplikacji instalowanych za pośrednictwem zarządzania urządzeniami.<sup>[[11]](#references)</sup> Zaufany certyfikat TLS serwera sam w sobie nie daje operatorowi klucza prywatnego ani uprawnień do podpisywania wymaganych dla podpisu pakietu.<sup>[[11]](#references)[[12]](#references)</sup>
+Na **nadzorowanym komputerze Mac z systemem macOS 26 lub nowszym** kontrola nad usługą MDM umożliwia deklarację `com.apple.configuration.package` w zakresie systemowym.<sup>[[10]](#references)</sup> Pakiet musi być podpisany w sposób weryfikowalny przez urządzenie, ale jego aplikacja nie wymaga osobnego podpisu Developer ID: Gatekeeper nie sprawdza aplikacji instalowanych za pośrednictwem zarządzania urządzeniami.<sup>[[11]](#references)</sup> Sam zaufany certyfikat TLS serwera nie zapewnia operatorowi klucza prywatnego ani uprawnienia do podpisywania wymaganego do podpisania pakietu.<sup>[[11]](#references)[[12]](#references)</sup>
 
-Utwórz podpisany pakiet testowy, oblicz jego skrót i opublikuj zarówno pakiet, jak i plik plist `ManifestURL` przez HTTPS. Manifest musi zawierać jeden zasób `software-package` z jego URL-em i SHA-256, a także unikatowe wartości `bundle-identifier` i `bundle-version`.<sup>[[11]](#references)</sup> Następnie wyślij deklarację pakietu z adresem URL manifestu i ustawieniem `InstallBehavior.Install` na `Required`; sprawdź element stanu `package.list`, aby potwierdzić instalację lub wykryć błędy.<sup>[[10]](#references)[[11]](#references)</sup>
+Zbuduj podpisany pakiet testowy, oblicz jego skrót i opublikuj pakiet oraz plik plist `ManifestURL` przez HTTPS. Manifest musi zawierać jeden zasób `software-package` wraz z jego adresem URL i sumą SHA-256, a także unikatowe wartości `bundle-identifier` i `bundle-version`.<sup>[[11]](#references)</sup> Następnie wyślij deklarację pakietu z adresem URL manifestu i ustaw `InstallBehavior.Install` na `Required`; sprawdź element stanu `package.list`, aby zweryfikować instalację lub wykryć błędy.<sup>[[10]](#references)[[11]](#references)</sup>
 
 ```bash
 pkgbuild --component ./Test.app --install-location /Applications --sign "Package Signing Certificate" ./Test.pkg
 shasum -a 256 ./Test.pkg
 ```
 
-Minimalna deklaracja wymaganej instalacji, przesłana za pośrednictwem usługi MDM, wygląda następująco (zastąp URL i oba identyfikatory UUID).<sup>[[10]](#references)</sup>
+Minimalna deklaracja wymaganej instalacji, przesłana za pośrednictwem usługi MDM, wygląda tak (zamień adres URL i oba UUID-y).<sup>[[10]](#references)</sup>
 
 ```json
 {
@@ -56,31 +56,31 @@ Minimalna deklaracja wymaganej instalacji, przesłana za pośrednictwem usługi 
 }
 ```
 
-### Nadużywanie JAMF PRO
+### <span class="translation-source-anchor" id="abusing-jamf-pro"></span>Wykorzystywanie JAMF PRO
 
-JAMF może uruchamiać **custom scripts** (skrypty opracowane przez administratora systemu), **native payloads** (tworzenie kont lokalnych, ustawianie hasła EFI, monitorowanie plików/procesów...) oraz **MDM** (konfiguracje urządzeń, certyfikaty urządzeń...).<sup>[[5]](#references)</sup>
+JAMF może uruchamiać **niestandardowe skrypty** (skrypty opracowane przez administratora systemu), **natywne ładunki** (tworzenie kont lokalnych, ustawianie hasła EFI, monitorowanie plików/procesów...) oraz **MDM** (konfiguracje urządzeń, certyfikaty urządzeń...).<sup>[[5]](#references)</sup>
 
-#### Samodzielna rejestracja w JAMF
+#### <span class="translation-source-anchor" id="jamf-self-enrolment"></span>Samodzielna rejestracja w JAMF
 
-Przejdź na stronę taką jak `https://<company-name>.jamfcloud.com/enroll/`, aby sprawdzić, czy **samodzielna rejestracja jest włączona**. Jeśli tak, strona może **poprosić o dane logowania**.
+Odwiedź stronę taką jak `https://<company-name>.jamfcloud.com/enroll/`, aby sprawdzić, czy mają **włączoną samodzielną rejestrację**. Jeśli tak, może ona **poprosić o dane logowania**.
 
-Możesz użyć skryptu [**JamfSniper.py**](https://github.com/WithSecureLabs/Jamf-Attack-Toolkit/blob/master/JamfSniper.py), aby przeprowadzić atak password spraying.
+Możesz użyć skryptu [**JamfSniper.py**](https://github.com/WithSecureLabs/Jamf-Attack-Toolkit/blob/master/JamfSniper.py), aby przeprowadzić atak polegający na rozpylaniu haseł.
 
-Ponadto po znalezieniu prawidłowych danych logowania możesz być w stanie przeprowadzić brute-force innych nazw użytkowników za pomocą poniższego formularza:
+Ponadto po znalezieniu prawidłowych danych logowania możesz spróbować siłowo odgadnąć nazwy innych użytkowników za pomocą poniższego formularza:
 
-![Nadużywanie JAMF PRO - Samodzielna rejestracja w JAMF: Ponadto po znalezieniu prawidłowych danych logowania możesz być w stanie przeprowadzić brute-force innych nazw użytkowników za pomocą poniższego formularza](<../../images/image (107).png>)
+![Wykorzystywanie JAMF PRO — samodzielna rejestracja w JAMF: Ponadto po znalezieniu prawidłowych danych logowania możesz spróbować siłowo odgadnąć nazwy innych użytkowników za pomocą poniższego formularza](<../../images/image (107).png>)
 
-#### Uwierzytelnianie urządzeń JAMF
+#### <span class="translation-source-anchor" id="jamf-device-authentication"></span>Uwierzytelnianie urządzeń JAMF
 
 <figure><img src="../../images/image (167).png" alt=""><figcaption></figcaption></figure>
 
-Plik binarny **`jamf`** zawierał sekret służący do otwierania keychaina, który w chwili odkrycia był **wspólny** dla wszystkich i miał wartość: **`jk23ucnq91jfu9aj`**.<sup>[[5]](#references)</sup>\
-Ponadto jamf **utrzymuje trwałość** jako **LaunchDaemon** w **`/Library/LaunchAgents/com.jamf.management.agent.plist`**
+Plik binarny **`jamf`** zawierał sekret służący do otwarcia pęku kluczy, który w chwili odkrycia był **wspólny** dla wszystkich. Sekret ten brzmiał: **`jk23ucnq91jfu9aj`**.<sup>[[5]](#references)</sup>\
+Ponadto jamf **utrzymuje się** jako **LaunchDaemon** w pliku **`/Library/LaunchAgents/com.jamf.management.agent.plist`**
 
-#### Przejęcie urządzenia JAMF
+#### <span class="translation-source-anchor" id="jamf-device-takeover"></span>Przejęcie urządzenia JAMF
 
-**URL** serwera **JSS** (Jamf Software Server), z którego będzie korzystać **`jamf`**, znajduje się w **`/Library/Preferences/com.jamfsoftware.jamf.plist`**.\
-Ten plik zawiera zasadniczo URL:
+**Adres URL** **JSS** (Jamf Software Server), którego będzie używać **`jamf`** , znajduje się w **`/Library/Preferences/com.jamfsoftware.jamf.plist`**.\
+Ten plik zawiera adres URL:
 
 ```bash
 plutil -convert xml1 -o - /Library/Preferences/com.jamfsoftware.jamf.plist
@@ -95,7 +95,7 @@ plutil -convert xml1 -o - /Library/Preferences/com.jamfsoftware.jamf.plist
 [...]
 ```
 
-Zatem atakujący mógłby umieścić złośliwy pakiet (`pkg`), który podczas instalacji **nadpisze ten plik**, ustawiając **URL listenera Mythic C2 dla agenta Typhon**, aby móc nadużywać JAMF jako C2.
+Atakujący może więc umieścić złośliwy pakiet (`pkg`), który podczas instalacji **nadpisze ten plik** , ustawiając **adres URL na nasłuchujący serwer C2 Mythic agenta Typhon** , co pozwoli wykorzystać JAMF jako C2.
 
 ```bash
 # After changing the URL you could wait for it to be reloaded or execute:
@@ -104,28 +104,28 @@ sudo jamf policy -id 0
 # TODO: There is an ID, maybe it's possible to have the real jamf connection and another one to the C2
 ```
 
-#### Podszywanie się pod JAMF
+#### <span class="translation-source-anchor" id="jamf-impersonation"></span>Podszywanie się pod JAMF
 
 Aby **podszyć się pod komunikację** między urządzeniem a JMF, potrzebujesz:
 
 - **UUID** urządzenia: `ioreg -d2 -c IOPlatformExpertDevice | awk -F" '/IOPlatformUUID/{print $(NF-1)}'`
-- **pęku kluczy JAMF** z lokalizacji: `/Library/Application\ Support/Jamf/JAMF.keychain`, który zawiera certyfikat urządzenia
+- **Pęku kluczy JAMF** z lokalizacji: `/Library/Application\ Support/Jamf/JAMF.keychain`, który zawiera certyfikat urządzenia
 
-Mając te informacje, **utwórz VM** ze **skradzionym** Hardware **UUID** i wyłączonym **SIP**, umieść **pęk kluczy JAMF**, **podłącz hook** do **agenta** Jamf i wykradnij jego informacje.
+Mając te informacje, **utwórz maszynę wirtualną** ze **skradzionym** sprzętowym **UUID** i z **wyłączonym SIP**, umieść **pęk kluczy JAMF,** **podepnij się** do **agenta** Jamf i wykradnij jego informacje.
 
-#### Kradzież sekretów
+#### <span class="translation-source-anchor" id="secrets-stealing"></span>Kradzież sekretów
 
 <figure><img src="../../images/image (1025).png" alt=""><figcaption><p>a</p></figcaption></figure>
 
-Możesz też monitorować lokalizację `/Library/Application Support/Jamf/tmp/` w poszukiwaniu **niestandardowych skryptów**, które administratorzy mogą chcieć uruchomić za pośrednictwem Jamf. Są tam **umieszczane, uruchamiane, a następnie usuwane**. Te skrypty **mogą zawierać dane uwierzytelniające**.
+Możesz także monitorować lokalizację `/Library/Application Support/Jamf/tmp/` w poszukiwaniu **niestandardowych skryptów** , które administratorzy mogą chcieć uruchomić za pośrednictwem Jamf, ponieważ są tam **umieszczane, uruchamiane i usuwane**. Skrypty te **mogą zawierać dane logowania**.
 
-Jednak **dane uwierzytelniające** mogą być przekazywane tym skryptom jako **parametry**, więc trzeba monitorować `ps aux | grep -i jamf` (nawet bez uprawnień root).
+Jednak **dane uwierzytelniające** mogą być przekazywane tym skryptom jako **parametry**, dlatego należy monitorować `ps aux | grep -i jamf` (nawet bez uprawnień administratora).
 
-Skrypt [**JamfExplorer.py**](https://github.com/WithSecureLabs/Jamf-Attack-Toolkit/blob/master/JamfExplorer.py) może nasłuchiwać na pojawienie się nowych plików i nowych argumentów procesów.
+Skrypt [**JamfExplorer.py**](https://github.com/WithSecureLabs/Jamf-Attack-Toolkit/blob/master/JamfExplorer.py) może nasłuchiwać na dodawanie nowych plików i nowe argumenty procesów.
 
-### Zdalny dostęp do macOS
+### <span class="translation-source-anchor" id="macos-remote-access"></span>Zdalny dostęp do macOS
 
-Oraz „specjalne” **protokoły** **sieciowe** systemu **macOS**:
+A także o „specjalnych” **protokołach** **sieciowych** systemu **macOS** :
 
 
 {{#ref}}
@@ -134,7 +134,7 @@ Oraz „specjalne” **protokoły** **sieciowe** systemu **macOS**:
 
 ## Active Directory
 
-Czasami okaże się, że **komputer z macOS jest podłączony do AD**. W takim przypadku spróbuj przeprowadzić **enumerację** Active Directory tak, jak zwykle. Pomoc znajdziesz na następujących stronach:
+Czasami okaże się, że **komputer z systemem macOS jest podłączony do AD**. W takiej sytuacji spróbuj **wyliczyć** zasoby Active Directory tak, jak zwykle. Przydatne **informacje** znajdziesz na następujących stronach:
 
 
 {{#ref}}
@@ -151,36 +151,36 @@ Czasami okaże się, że **komputer z macOS jest podłączony do AD**. W takim p
 ../../network-services-pentesting/pentesting-kerberos-88/
 {{#endref}}
 
-Przydatnym **lokalnym narzędziem macOS** może być również `dscl`:
+Pomocne może być również **lokalne narzędzie systemu macOS** `dscl`:
 
 ```bash
 dscl "/Active Directory/[Domain]/All Domains" ls /
 ```
 
-Dostępne są również narzędzia przygotowane dla MacOS, które automatycznie enumerują AD i umożliwiają pracę z kerberos:
+Istnieją również narzędzia przygotowane dla systemu macOS, które automatycznie wyliczają zasoby AD i umożliwiają pracę z Kerberosem:
 
-- [**Machound**](https://github.com/XMCyber/MacHound): MacHound to rozszerzenie narzędzia Bloodhound do audytu, umożliwiające zbieranie i importowanie informacji o relacjach w Active Directory z hostów MacOS.<sup>[[2]](#references)</sup>
-- [**Bifrost**](https://github.com/its-a-feature/bifrost): Bifrost to projekt Objective-C zaprojektowany do współpracy z API Heimdal krb5 w macOS. Jego celem jest umożliwienie dokładniejszych testów bezpieczeństwa Kerberos na urządzeniach macOS przy użyciu natywnych API, bez konieczności instalowania dodatkowych frameworków ani pakietów na urządzeniu docelowym.
-- [**Orchard**](https://github.com/its-a-feature/Orchard): Narzędzie JavaScript for Automation (JXA) do enumeracji Active Directory.
+- [**Machound**](https://github.com/XMCyber/MacHound): MacHound to rozszerzenie narzędzia do audytu Bloodhound, które umożliwia zbieranie i wczytywanie relacji Active Directory na hostach z systemem macOS.<sup>[[2]](#references)</sup>
+- [**Bifrost**](https://github.com/its-a-feature/bifrost): Bifrost to projekt Objective-C zaprojektowany do interakcji z interfejsami API Heimdal krb5 w systemie macOS. Celem projektu jest umożliwienie dokładniejszego testowania zabezpieczeń Kerberosa na urządzeniach z systemem macOS przy użyciu natywnych interfejsów API, bez konieczności instalowania na urządzeniu docelowym jakichkolwiek innych platform ani pakietów.
+- [**Orchard**](https://github.com/its-a-feature/Orchard): narzędzie JavaScript for Automation (JXA) do wyliczania zasobów Active Directory.
 
-### Informacje o domenie
+### <span class="translation-source-anchor" id="domain-information"></span>Informacje o domenie
 
 ```bash
 echo show com.apple.opendirectoryd.ActiveDirectory | scutil
 ```
 
-### Użytkownicy
+### <span class="translation-source-anchor" id="users"></span>Użytkownicy
 
-Istnieją trzy typy użytkowników systemu macOS:
+Trzy typy użytkowników systemu macOS to:
 
-- **Użytkownicy lokalni** — zarządzani przez lokalną usługę OpenDirectory; nie są w żaden sposób połączeni z Active Directory.
-- **Użytkownicy sieciowi** — efemeryczni użytkownicy Active Directory, którzy do uwierzytelnienia wymagają połączenia z serwerem DC.
-- **Użytkownicy mobilni** — użytkownicy Active Directory, których dane uwierzytelniające i pliki mają lokalną kopię zapasową.
+- **Użytkownicy lokalni** — zarządzani przez lokalną usługę OpenDirectory, nie są w żaden sposób połączeni z Active Directory.
+- **Użytkownicy sieciowi** — ulotni użytkownicy Active Directory, którzy do uwierzytelnienia wymagają połączenia z serwerem DC.
+- **Użytkownicy mobilni** — użytkownicy Active Directory, których dane uwierzytelniające i pliki są lokalnie przechowywane w kopii zapasowej.
 
 Lokalne informacje o użytkownikach i grupach są przechowywane w folderze _/var/db/dslocal/nodes/Default._\
-Na przykład informacje o użytkowniku o nazwie _mark_ są przechowywane w _/var/db/dslocal/nodes/Default/users/mark.plist_, a informacje o grupie _admin_ — w _/var/db/dslocal/nodes/Default/groups/admin.plist_.
+Na przykład informacje o użytkowniku o nazwie _mark_ są przechowywane w pliku _/var/db/dslocal/nodes/Default/users/mark.plist_ , a informacje o grupie _admin_ znajdują się w pliku _/var/db/dslocal/nodes/Default/groups/admin.plist_.
 
-Oprócz krawędzi HasSession i AdminTo **MacHound dodaje trzy nowe krawędzie** do bazy danych Bloodhound:<sup>[[2]](#references)</sup>
+Oprócz krawędzi HasSession i AdminTo **MacHound dodaje do bazy danych Bloodhound trzy nowe krawędzie** :<sup>[[2]](#references)</sup>
 
 - **CanSSH** — podmiot może łączyć się z hostem przez SSH
 - **CanVNC** — podmiot może łączyć się z hostem przez VNC
@@ -208,9 +208,9 @@ dscl "/Active Directory/TEST/All Domains" read "/Groups/[groupname]"
 dsconfigad -show
 ```
 
-Więcej informacji: [https://its-a-feature.github.io/posts/2018/01/Active-Directory-Discovery-with-a-Mac/](https://its-a-feature.github.io/posts/2018/01/Active-Directory-Discovery-with-a-Mac/)<sup>[[3]](#references)[[6]](#references)</sup>
+Więcej informacji w [https://its-a-feature.github.io/posts/2018/01/Active-Directory-Discovery-with-a-Mac/](https://its-a-feature.github.io/posts/2018/01/Active-Directory-Discovery-with-a-Mac/)<sup>[[3]](#references)[[6]](#references)</sup>
 
-### Hasło Computer$
+### <span class="translation-source-anchor" id="computer-password"></span>Hasło Computer$
 
 Uzyskaj hasła za pomocą:
 
@@ -218,18 +218,18 @@ Uzyskaj hasła za pomocą:
 bifrost --action askhash --username [name] --password [password] --domain [domain]
 ```
 
-Możliwe jest uzyskanie dostępu do hasła **`Computer$`** w pęku kluczy System.
+Hasło **`Computer$`** można znaleźć w pęku kluczy systemowych.
 
-### Over-Pass-The-Hash
+### <span class="translation-source-anchor" id="over-pass-the-hash"></span>Atak polegający na wykorzystaniu skrótu do uzyskania biletu Kerberos
 
-Uzyskaj TGT dla konkretnego użytkownika i usługi:
+Uzyskaj TGT dla określonego użytkownika i usługi:
 
 ```bash
 bifrost --action asktgt --username [user] --domain [domain.com] \
        --hash [hash] --enctype [enctype] --keytab [/path/to/keytab]
 ```
 
-Po zebraniu TGT można wstrzyknąć go do bieżącej sesji za pomocą:
+Po uzyskaniu TGT można wstrzyknąć go do bieżącej sesji za pomocą:
 
 ```bash
 bifrost --action asktgt --username test_lab_admin \
@@ -244,31 +244,31 @@ bifrost --action asktgs --spn [service] --domain [domain.com] \
        --username [user] --hash [hash] --enctype [enctype]
 ```
 
-Mając uzyskane service tickets, można spróbować uzyskać dostęp do udziałów na innych komputerach:
+Uzyskane bilety usługi można wykorzystać do próby uzyskania dostępu do udziałów na innych komputerach:
 
 ```bash
 smbutil view //computer.fqdn
 mount -t smbfs //server/folder /local/mount/point
 ```
 
-## Uzyskiwanie dostępu do Keychain
+## <span class="translation-source-anchor" id="accessing-the-keychain"></span>Uzyskiwanie dostępu do pęku kluczy
 
-Keychain prawdopodobnie zawiera poufne informacje, które po uzyskaniu do nich dostępu bez wywoływania monitu mogą pomóc w dalszym prowadzeniu ćwiczenia Red Team:
+Pęk kluczy najprawdopodobniej zawiera poufne informacje, których dostęp bez wywoływania monitu może pomóc w dalszym prowadzeniu ćwiczenia red team:
 
 
 {{#ref}}
 macos-keychain.md
 {{#endref}}
 
-## Usługi zewnętrzne
+## <span class="translation-source-anchor" id="external-services"></span>Usługi zewnętrzne
 
-Red Teaming MacOS różni się od typowego Red Teaming w Windows, ponieważ **MacOS jest zwykle bezpośrednio zintegrowany z kilkoma platformami zewnętrznymi**. Częsta konfiguracja MacOS umożliwia dostęp do komputera za pomocą **zsynchronizowanych poświadczeń OneLogin oraz dostęp do kilku usług zewnętrznych** (takich jak github, aws...).
+Testy red team w systemie macOS różnią się od testów red team w systemie Windows, ponieważ zazwyczaj **macOS jest bezpośrednio zintegrowany z kilkoma platformami zewnętrznymi**. Częstą konfiguracją macOS jest logowanie się do komputera przy użyciu **zsynchronizowanych poświadczeń OneLogin oraz uzyskiwanie dostępu do kilku usług zewnętrznych** (takich jak GitHub, AWS itp.) za pośrednictwem OneLogin.
 
-## Różne techniki Red Team
+## <span class="translation-source-anchor" id="misc-red-team-techniques"></span>Różne techniki red team
 
 ### Safari
 
-Gdy plik zostanie pobrany w Safari, jeśli jest „bezpieczny”, zostanie **automatycznie otwarty**. Na przykład, jeśli **pobierzesz plik zip**, zostanie on automatycznie rozpakowany:<sup>[[1]](#references)</sup>
+Gdy plik zostanie pobrany w Safari i jest „bezpieczny”, zostanie **automatycznie otwarty**. Na przykład **pobrane archiwum ZIP** zostanie automatycznie rozpakowane:<sup>[[1]](#references)</sup>
 
 <figure><img src="../../images/image (226).png" alt=""><figcaption></figcaption></figure>
 
@@ -276,14 +276,14 @@ Gdy plik zostanie pobrany w Safari, jeśli jest „bezpieczny”, zostanie **aut
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
-- [1] [Zbieranie jabłek: Red Teaming środowisk MacOS w 2021 r. - Cedric Owens (DEF CON 29)](https://www.youtube.com/watch?v=IiMladUbL6E)
-- [2] [Przedstawiamy MacHound: rozwiązanie do ataków na macOS oparte na Active Directory](https://medium.com/xm-cyber/introducing-machound-a-solution-to-macos-active-directory-based-attacks-2a425f0a22b6)
-- [3] [its-a-feature - Polecenia enumeracji domeny (odpowiedniki dscl / net / ldapsearch)](https://gist.github.com/its-a-feature/1a34f597fb30985a2742bb16116e74e0)
-- [4] [Przejdź na ciemną stronę, mamy jabłka: złowrogie wykorzystanie zarządzania macOS](https://www.youtube.com/watch?v=pOQOh07eMxY)
-- [5] [OBTS v3.0: „Perspektywa atakujących na konfiguracje Jamf” - Luke Roberts / Calum Hall](https://www.youtube.com/watch?v=ju1IYWUv4ZA)
-- [6] [Wykrywanie Active Directory na Macu - its-a-feature](https://its-a-feature.github.io/posts/2018/01/Active-Directory-Discovery-with-a-Mac/)
-- [7] [Apple — Zarządzanie certyfikatami usług zarządzania urządzeniami i urządzeń](https://developer.apple.com/documentation/devicemanagement/managing-certificates-for-device-management-services-and-devices)
-- [8] [Apple — Korzystanie z profili konfiguracji na Macu](https://support.apple.com/en-gb/guide/mac-help/mh35561/mac)
+- [1] [Gone Apple Pickin': testy red team w środowiskach macOS w 2021 roku — Cedric Owens (DEF CON 29)](https://www.youtube.com/watch?v=IiMladUbL6E)
+- [2] [Przedstawiamy MacHound: rozwiązanie do przeprowadzania ataków na usługę Active Directory w systemie macOS](https://medium.com/xm-cyber/introducing-machound-a-solution-to-macos-active-directory-based-attacks-2a425f0a22b6)
+- [3] [its-a-feature — polecenia wyliczania domeny (odpowiedniki dscl / net / ldapsearch)](https://gist.github.com/its-a-feature/1a34f597fb30985a2742bb16116e74e0)
+- [4] [Przejdź na ciemną stronę, mamy jabłka: jak zmienić zarządzanie macOS w narzędzie do ataków](https://www.youtube.com/watch?v=pOQOh07eMxY)
+- [5] [OBTS v3.0: „Perspektywa atakującego na konfiguracje Jamf” — Luke Roberts / Calum Hall](https://www.youtube.com/watch?v=ju1IYWUv4ZA)
+- [6] [Wykrywanie usługi Active Directory za pomocą komputera Mac — its-a-feature](https://its-a-feature.github.io/posts/2018/01/Active-Directory-Discovery-with-a-Mac/)
+- [7] [Apple — zarządzanie certyfikatami usług zarządzania urządzeniami i urządzeń](https://developer.apple.com/documentation/devicemanagement/managing-certificates-for-device-management-services-and-devices)
+- [8] [Apple — Korzystanie z profili konfiguracyjnych na Macu](https://support.apple.com/en-gb/guide/mac-help/mh35561/mac)
 - [9] [Apple — Wdrażanie profili rejestracji zarządzania urządzeniami](https://developer.apple.com/documentation/devicemanagement/deploying-device-management-enrollment-profiles)
 - [10] [Apple — Deklaracja pakietu](https://developer.apple.com/documentation/devicemanagement/package)
 - [11] [Apple — Instalowanie pakietów](https://developer.apple.com/documentation/devicemanagement/installing-packages)

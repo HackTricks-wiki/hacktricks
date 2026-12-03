@@ -1,45 +1,45 @@
-# Ograniczenia uruchamiania/środowiska macOS i Trust Cache
+# <span class="translation-source-anchor" id="macos-launchenvironment-constraints--trust-cache"></span>Ograniczenia uruchamiania i środowiska w macOS oraz pamięć zaufania
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Podstawowe informacje
+## <span class="translation-source-anchor" id="basic-information"></span>Podstawowe informacje
 
-Ograniczenia uruchamiania w macOS wprowadzono w celu zwiększenia bezpieczeństwa poprzez **regulowanie, jak, przez kogo i skąd można uruchomić proces**. Mechanizm wprowadzony w macOS Ventura zapewnia strukturę, która przypisuje **każdy plik binarny systemu do odrębnej kategorii ograniczeń** zdefiniowanej w **Trust Cache** — liście zawierającej pliki binarne systemu i odpowiadające im skróty. Ograniczenia te dotyczą każdego wykonywalnego pliku binarnego w systemie i obejmują zestaw **reguł** określających wymagania dotyczące **uruchomienia danego pliku binarnego**. Reguły obejmują ograniczenia własne, które musi spełniać plik binarny, ograniczenia procesu nadrzędnego, które musi spełniać jego proces nadrzędny, oraz ograniczenia procesu odpowiedzialnego, których muszą przestrzegać inne właściwe podmioty.<sup>[[1]](#references)[[4]](#references)</sup>
+Ograniczenia uruchamiania w macOS wprowadzono w celu zwiększenia bezpieczeństwa poprzez **regulowanie sposobu, podmiotu i miejsca, z którego można uruchomić proces**. Wprowadzone w macOS Ventura, zapewniają strukturę, która przypisuje **każdy plik binarny systemu do odrębnych kategorii ograniczeń**, zdefiniowanych w **pamięci zaufania** — wykazie zawierającym pliki binarne systemu i odpowiadające im skróty​. Ograniczenia te obejmują każdy plik wykonywalny w systemie i określają zestaw **reguł** definiujących wymagania dotyczące **uruchomienia danego pliku binarnego**. Reguły obejmują ograniczenia własne, które musi spełniać plik binarny, ograniczenia procesu nadrzędnego, które musi spełniać jego proces nadrzędny, oraz ograniczenia odpowiedzialnego procesu, których muszą przestrzegać inne właściwe podmioty​.<sup>[[1]](#references)[[4]](#references)</sup>
 
-Od macOS Sonoma mechanizm obejmuje również aplikacje innych firm, za pośrednictwem **ograniczeń środowiska**. Pozwala to programistom chronić swoje aplikacje przez określenie **zestawu kluczy i wartości dla ograniczeń środowiska**.<sup>[[5]](#references)</sup>
+Od systemu macOS Sonoma mechanizm obejmuje również aplikacje innych firm za pośrednictwem **ograniczeń środowiska**, umożliwiając deweloperom ochronę aplikacji przez określenie **zestawu kluczy i wartości dla ograniczeń środowiska.**<sup>[[5]](#references)</sup>
 
-**Ograniczenia środowiska uruchomieniowego i bibliotek** definiuje się w słownikach ograniczeń, które można zapisać w plikach list właściwości **`launchd`** albo w **osobnych plikach list właściwości** używanych podczas podpisywania kodu.<sup>[[5]](#references)</sup>
+**Ograniczenia środowiska uruchomieniowego i bibliotek** definiuje się w słownikach ograniczeń, które można zapisać w **plikach list właściwości `launchd`** albo w **osobnych plikach list właściwości** używanych przy podpisywaniu kodu.<sup>[[5]](#references)</sup>
 
 Istnieją 4 rodzaje ograniczeń:
 
-- **Ograniczenia własne**: Ograniczenia stosowane do **uruchomionego** pliku binarnego.
-- **Proces nadrzędny**: Ograniczenia stosowane do **procesu nadrzędnego procesu** (na przykład **`launchd`** uruchamiającego usługę XP).
-- **Ograniczenia procesu odpowiedzialnego**: Ograniczenia stosowane do **procesu wywołującego usługę** w komunikacji XPC.
-- **Ograniczenia ładowania bibliotek**: Służą do precyzyjnego opisywania kodu, który można załadować.
+- **Ograniczenia własne**: ograniczenia stosowane do **uruchomionego** pliku binarnego.
+- **Proces nadrzędny**: ograniczenia stosowane do **procesu nadrzędnego danego procesu** (na przykład **`launchd`** uruchamiający usługę XPC)
+- **Ograniczenia odpowiedzialnego procesu**: ograniczenia stosowane do **procesu wywołującego usługę** w komunikacji XPC
+- **Ograniczenia ładowania bibliotek**: służą do selektywnego określania kodu, który może zostać załadowany
 
-Gdy więc proces próbuje uruchomić inny proces — wywołując `execve(_:_:_:)` lub `posix_spawn(_:_:_:_:_:_:)` — system operacyjny sprawdza, czy plik **wykonywalny** spełnia **własne ograniczenie**. Sprawdza również, czy plik wykonywalny **procesu nadrzędnego** spełnia **ograniczenie procesu nadrzędnego** pliku wykonywalnego oraz czy plik wykonywalny **procesu odpowiedzialnego** spełnia **ograniczenie procesu odpowiedzialnego** pliku wykonywalnego. Jeśli którekolwiek z tych ograniczeń uruchamiania nie jest spełnione, system operacyjny nie uruchamia programu.
+Gdy więc proces próbuje uruchomić inny proces — wywołując `execve(_:_:_:)` lub `posix_spawn(_:_:_:_:_:_:)` — system operacyjny sprawdza, czy plik **wykonywalny** **spełnia** **własne ograniczenie**. Sprawdza również, czy plik wykonywalny **procesu** **nadrzędnego** **spełnia** **ograniczenie procesu nadrzędnego** pliku wykonywalnego, a także czy plik wykonywalny **odpowiedzialnego** **procesu** **spełnia ograniczenie odpowiedzialnego procesu** pliku wykonywalnego. Jeśli którekolwiek z tych ograniczeń uruchamiania nie jest spełnione, system operacyjny nie uruchomi programu.
 
-Jeśli podczas ładowania biblioteki jakikolwiek warunek **ograniczenia biblioteki nie jest spełniony**, proces **nie załaduje** tej biblioteki.
+Jeśli podczas ładowania biblioteki dowolna część **ograniczenia biblioteki nie jest spełniona**, proces **nie załaduje** tej biblioteki.
 
-## Kategorie LC
+## <span class="translation-source-anchor" id="lc-categories"></span>Kategorie LC
 
-LC składa się z **faktów** i **operacji logicznych** (and, or itd.), które łączą fakty.
+LC składa się z **faktów** i **operacji logicznych** (i, lub...), które łączą fakty.
 
-[**Fakty, których może używać LC, są udokumentowane**](https://developer.apple.com/documentation/security/defining_launch_environment_and_library_constraints). Na przykład:
+[**Fakty, z których może korzystać LC, zostały udokumentowane**](https://developer.apple.com/documentation/security/defining_launch_environment_and_library_constraints). Na przykład:
 
-- is-init-proc: Wartość logiczna określająca, czy plik wykonywalny musi być procesem inicjalizującym system operacyjny (`launchd`).
-- is-sip-protected: Wartość logiczna określająca, czy plik wykonywalny musi być plikiem chronionym przez System Integrity Protection (SIP).
-- `on-authorized-authapfs-volume:` Wartość logiczna określająca, czy system operacyjny załadował plik wykonywalny z autoryzowanego, uwierzytelnionego woluminu APFS.
-- `on-authorized-authapfs-volume`: Wartość logiczna określająca, czy system operacyjny załadował plik wykonywalny z autoryzowanego, uwierzytelnionego woluminu APFS.
-  - Woluminy Cryptexes
-- `on-system-volume:`Wartość logiczna określająca, czy system operacyjny załadował plik wykonywalny z aktualnie uruchomionego woluminu systemowego.
+- is-init-proc: wartość logiczna wskazująca, czy plik wykonywalny musi być procesem inicjalizacyjnym systemu operacyjnego (`launchd`).
+- is-sip-protected: wartość logiczna wskazująca, czy plik wykonywalny musi być plikiem chronionym przez ochronę integralności systemu (SIP).
+- `on-authorized-authapfs-volume:` wartość logiczna wskazująca, czy system operacyjny załadował plik wykonywalny z autoryzowanego, uwierzytelnionego woluminu APFS.
+- `on-authorized-authapfs-volume`: Wartość logiczna wskazująca, czy system operacyjny załadował plik wykonywalny z autoryzowanego, uwierzytelnionego woluminu APFS.
+  - Wolumin Cryptexes
+- `on-system-volume:`Wartość logiczna wskazująca, czy system operacyjny załadował plik wykonywalny z aktualnie uruchomionego woluminu systemowego.
   - Wewnątrz /System...
 - ...
 
-Podczas podpisywania pliku binarnego Apple przypisuje go do kategorii LC w **Trust Cache**.
+Podczas podpisywania pliku binarnego Apple **przypisuje go do kategorii LC** w **pamięci podręcznej zaufania**.
 
-- Kategorie LC w **iOS 16** zostały [**zreverse’owane i udokumentowane tutaj**](https://gist.github.com/LinusHenze/4cd5d7ef057a144cda7234e2c247c056).<sup>[[6]](#references)</sup>
-- Aktualne **kategorie LC (macOS 14** — Sonoma) zostały zreverse’owane, a ich [**opisy można znaleźć tutaj**](https://gist.github.com/theevilbit/a6fef1e0397425a334d064f7b6e1be53).<sup>[[7]](#references)</sup>
+- **Kategorie LC w iOS 16** zostały [**odtworzone i opisane tutaj**](https://gist.github.com/LinusHenze/4cd5d7ef057a144cda7234e2c247c056).<sup>[[6]](#references)</sup>
+- Aktualne **kategorie LC (macOS 14** – Somona) zostały odtworzone, a ich [**opisy można znaleźć tutaj**](https://gist.github.com/theevilbit/a6fef1e0397425a334d064f7b6e1be53).<sup>[[7]](#references)</sup>
 
 Na przykład kategoria 1 to:<sup>[[7]](#references)</sup>
 
@@ -50,42 +50,42 @@ Category 1:
 ```
 
 - `(on-authorized-authapfs-volume || on-system-volume)`: Musi znajdować się na woluminie System lub Cryptexes.
-- `launch-type == 1`: Musi być usługą systemową (plist w LaunchDaemons).
+- `launch-type == 1`: Musi być usługą systemową (plik plist w LaunchDaemons).
 - `validation-category == 1`: Plik wykonywalny systemu operacyjnego.
 - `is-init-proc`: Launchd
 
-### Odwracanie kategorii LC
+### <span class="translation-source-anchor" id="reversing-lc-categories"></span>Odtwarzanie kategorii LC
 
-Więcej informacji znajdziesz [**tutaj**](https://theevilbit.github.io/posts/launch_constraints_deep_dive/#reversing-constraints), ale w skrócie: są one zdefiniowane w **AMFI (AppleMobileFileIntegrity)**, więc musisz pobrać Kernel Development Kit, aby uzyskać **KEXT**. Interesujące symbole zaczynają się od **`kConstraintCategory`**. Po ich wyodrębnieniu otrzymasz strumień zakodowany w DER (ASN.1), który trzeba zdekodować za pomocą [ASN.1 Decoder](https://holtstrom.com/michael/tools/asn1decoder.php) lub biblioteki python-asn1 i jej skryptu `dump.py` ([andrivet/python-asn1](https://github.com/andrivet/python-asn1/tree/master)), co pozwoli uzyskać czytelniejszy ciąg znaków.<sup>[[3]](#references)[[8]](#references)</sup>
+Więcej informacji [**na ten temat znajdziesz tutaj**](https://theevilbit.github.io/posts/launch_constraints_deep_dive/#reversing-constraints), ale w skrócie: są one zdefiniowane w **AMFI (AppleMobileFileIntegrity)**, więc musisz pobrać Kernel Development Kit, aby uzyskać **KEXT**. Symbole zaczynające się od **`kConstraintCategory`** są **interesujące** . Po ich wyodrębnieniu otrzymasz strumień zakodowany w formacie DER (ASN.1), który trzeba zdekodować za pomocą narzędzia [ASN.1 Decoder](https://holtstrom.com/michael/tools/asn1decoder.php) lub biblioteki python-asn1 i jej skryptu `dump.py`, [andrivet/python-asn1](https://github.com/andrivet/python-asn1/tree/master), który zwróci bardziej zrozumiały ciąg znaków.<sup>[[3]](#references)[[8]](#references)</sup>
 
-## Ograniczenia środowiska
+## <span class="translation-source-anchor" id="environment-constraints"></span>Ograniczenia środowiskowe
 
-Są to Launch Constraints skonfigurowane w **aplikacjach innych firm**. Deweloper może wybrać **fakty** i **operandy logiczne**, które mają być używane w jego aplikacji, aby ograniczyć dostęp do niej.
+Są to skonfigurowane ograniczenia uruchamiania ustawiane w **aplikacjach innych firm**. Deweloper może wybrać **fakty** i **operatory logiczne, których użyje** w swojej aplikacji, aby ograniczyć dostęp do niej.
 
-Możliwe jest wyliczenie ograniczeń środowiska aplikacji za pomocą:
+Ograniczenia środowiskowe aplikacji można wyliczyć za pomocą:
 
 ```bash
 codesign -d -vvvv app.app
 ```
 
-## Trust Caches
+## <span class="translation-source-anchor" id="trust-caches"></span>Pamięci podręczne zaufania
 
-W **macOS** istnieje kilka trust cache'y:
+W systemie **macOS** istnieje kilka pamięci podręcznych zaufania:
 
 - **`/System/Volumes/Preboot/*/boot/*/usr/standalone/firmware/FUD/BaseSystemTrustCache.img4`**
 - **`/System/Volumes/Preboot/*/boot/*/usr/standalone/firmware/FUD/StaticTrustCache.img4`**
 - **`/System/Library/Security/OSLaunchPolicyData`**
 
-W iOS wygląda na to, że znajduje się on w **`/usr/standalone/firmware/FUD/StaticTrustCache.img4`**.
+W systemie iOS wygląda na to, że znajduje się ona w **`/usr/standalone/firmware/FUD/StaticTrustCache.img4`**.
 
 > [!WARNING]
-> W systemie macOS działającym na urządzeniach Apple Silicon, jeśli binarny plik podpisany przez Apple nie znajduje się w trust cache, AMFI odmówi jego załadowania.
+> W systemie macOS działającym na urządzeniach z układami Apple Silicon AMFI odmówi załadowania podpisanego przez Apple pliku binarnego, jeśli nie znajduje się on w pamięci podręcznej zaufania.
 
-### Enumerowanie trust cache'y
+### <span class="translation-source-anchor" id="enumerating-trust-caches"></span>Wyliczanie pamięci podręcznych zaufania
 
-Poprzednie pliki trust cache są w formacie **IMG4** i **IM4P**. IM4P to sekcja payload formatu IMG4.
+Poprzednie pliki pamięci podręcznej zaufania są w formacie **IMG4** i **IM4P**, przy czym IM4P jest sekcją ładunku formatu IMG4.
 
-Do wyodrębnienia payloadu z baz danych możesz użyć [**pyimg4**](https://github.com/m1stadev/PyIMG4):
+Możesz użyć [**pyimg4**](https://github.com/m1stadev/PyIMG4), aby wyodrębnić ładunek baz danych:
 
 ```bash
 # Installation
@@ -103,7 +103,7 @@ pyimg4 im4p extract -i /tmp/StaticTrustCache.im4p -o /tmp/StaticTrustCache.data
 pyimg4 im4p extract -i /System/Library/Security/OSLaunchPolicyData -o /tmp/OSLaunchPolicyData.data
 ```
 
-(Inną opcją może być użycie narzędzia [**img4tool**](https://github.com/tihmstar/img4tool), które działa nawet na M1, mimo że jego wydanie jest stare, oraz na x86_64, jeśli zainstalujesz je we właściwych lokalizacjach).
+(Inną możliwością jest użycie narzędzia [**img4tool**](https://github.com/tihmstar/img4tool), które będzie działać nawet na M1, mimo że jest przestarzałe, a także na x86_64, jeśli zainstalujesz je we właściwych lokalizacjach).
 
 Teraz możesz użyć narzędzia [**trustcache**](https://github.com/CRKatri/trustcache), aby uzyskać informacje w czytelnym formacie:
 
@@ -131,7 +131,7 @@ entry count = 969
 020bf8c388deaef2740d98223f3d2238b08bab56 [none] [2] [3]
 ```
 
-Struktura trust cache wygląda następująco, więc **kategoria LC** jest 4. kolumną.
+Pamięć podręczna zaufania ma następującą strukturę, więc **kategoria LC znajduje się w 4. kolumnie**
 
 ```c
 struct trust_cache_entry2 {
@@ -143,56 +143,56 @@ struct trust_cache_entry2 {
 } __attribute__((__packed__));
 ```
 
-Następnie możesz użyć skryptu, takiego jak [**ten**](https://gist.github.com/xpn/66dc3597acd48a4c31f5f77c3cc62f30), aby wyodrębnić dane.
+Następnie możesz użyć skryptu takiego jak [**ten**](https://gist.github.com/xpn/66dc3597acd48a4c31f5f77c3cc62f30), aby wyodrębnić dane.
 
-Na ich podstawie możesz sprawdzić aplikacje, których wartość **launch constraints wynosi `0`** — czyli te, które nie podlegają ograniczeniom ([**tutaj**](https://gist.github.com/LinusHenze/4cd5d7ef057a144cda7234e2c247c056) znajdziesz opis poszczególnych wartości).<sup>[[6]](#references)</sup>
+Na podstawie tych danych możesz sprawdzić aplikacje, których **wartość ograniczeń uruchamiania wynosi `0`** — są to aplikacje, które nie podlegają ograniczeniom ([**sprawdź tutaj**](https://gist.github.com/LinusHenze/4cd5d7ef057a144cda7234e2c247c056), co oznacza każda z wartości).<sup>[[6]](#references)</sup>
 
-## Ograniczanie skutków ataków
+## <span class="translation-source-anchor" id="attack-mitigations"></span>Ograniczanie skutków ataków
 
-Launch Constraints zapobiegłyby kilku starszym atakom, **zapewniając, że proces nie zostanie uruchomiony w nieoczekiwanych warunkach:** na przykład z nieoczekiwanej lokalizacji lub przez nieoczekiwany proces nadrzędny (jeśli uruchamiać go powinien wyłącznie launchd).
+Ograniczenia uruchamiania mogłyby zapobiec kilku starszym atakom, **uniemożliwiając uruchomienie procesu w nieoczekiwanych warunkach:** na przykład z nieoczekiwanych lokalizacji lub przez nieoczekiwany proces nadrzędny (jeśli powinien go uruchamiać wyłącznie launchd).
 
-Ponadto Launch Constraints **ograniczają ryzyko ataków downgrade**.
+Ponadto ograniczenia uruchamiania **ograniczają również ataki polegające na obniżeniu wersji.**
 
-Nie ograniczają jednak typowych nadużyć XPC, wstrzyknięć kodu w **Electron** ani **dylib injections** bez library validation (chyba że znane są identyfikatory zespołów, których biblioteki mogą być ładowane).<sup>[[3]](#references)</sup>
+Nie zapobiegają jednak **typowym nadużyciom XPC** , wstrzykiwaniu kodu do **Electron** ani **wstrzykiwaniu dylib** bez weryfikacji bibliotek (chyba że znane są identyfikatory zespołów, których biblioteki mogą być ładowane).<sup>[[3]](#references)</sup>
 
-### Ochrona daemonów XPC
+### <span class="translation-source-anchor" id="xpc-daemon-protection"></span>Ochrona demonów XPC
 
-W wydaniu Sonoma warto zwrócić uwagę na konfigurację **odpowiedzialności** usługi XPC daemona. Za usługę XPC odpowiada ona sama, a nie łączący się klient. Opisano to w zgłoszeniu opinii FB13206884. Ta konfiguracja może wydawać się wadliwa, ponieważ pozwala na określone interakcje z usługą XPC:
+W wydaniu Sonoma warto zwrócić uwagę na **konfigurację odpowiedzialności** usługi XPC demona. Usługa XPC odpowiada sama za siebie, w przeciwieństwie do sytuacji, w której odpowiedzialność spoczywa na łączącym się kliencie. Opisano to w zgłoszeniu opinii FB13206884. Taka konfiguracja może wydawać się wadliwa, ponieważ umożliwia określone interakcje z usługą XPC:
 
-- **Uruchamianie usługi XPC**: jeśli uznać to za błąd, konfiguracja ta nie pozwala uruchomić usługi XPC za pomocą kodu atakującego.
-- **Łączenie się z aktywną usługą**: jeśli usługa XPC już działa (być może uruchomiona przez jej pierwotną aplikację), nic nie stoi na przeszkodzie, by się z nią połączyć.
+- **Uruchamianie usługi XPC**: Jeśli uznamy to za błąd, ta konfiguracja nie pozwala na uruchomienie usługi XPC za pomocą kodu atakującego.
+- **Łączenie się z aktywną usługą**: Jeśli usługa XPC już działa (być może została aktywowana przez pierwotną aplikację), nic nie stoi na przeszkodzie, by się z nią połączyć.
 
-Wdrożenie ograniczeń dla usługi XPC mogłoby być korzystne, **zawężając okno potencjalnego ataku**, ale nie rozwiązuje głównego problemu. Zabezpieczenie usługi XPC wymaga przede wszystkim **skutecznej weryfikacji łączącego się klienta**. To jedyny sposób na wzmocnienie jej bezpieczeństwa. Warto też zauważyć, że opisana konfiguracja odpowiedzialności obecnie działa, co może być niezgodne z zamierzonym projektem.<sup>[[3]](#references)</sup>
+Chociaż wprowadzenie ograniczeń dla usługi XPC mogłoby być korzystne, **zawężając okno potencjalnych ataków**, nie rozwiązuje to głównego problemu. Zapewnienie bezpieczeństwa usługi XPC wymaga przede wszystkim **skutecznej weryfikacji łączącego się klienta**. To jedyny sposób na zwiększenie bezpieczeństwa tej usługi. Warto też zauważyć, że wspomniana konfiguracja odpowiedzialności działa obecnie, co może być niezgodne z zamierzonym projektem.<sup>[[3]](#references)</sup>
 
-### Ochrona Electron
+### <span class="translation-source-anchor" id="electron-protection"></span>Ochrona Electron
 
-Nawet jeśli wymagane jest, aby aplikacja była **otwierana przez LaunchService** (zgodnie z ograniczeniami procesu nadrzędnego), można to osiągnąć za pomocą **`open`** (który pozwala ustawiać zmienne środowiskowe) lub **Launch Services API** (w którym można określić zmienne środowiskowe).<sup>[[3]](#references)</sup>
+Nawet jeśli wymagane jest, aby aplikacja była **otwierana przez LaunchService** (zgodnie z ograniczeniami procesów nadrzędnych), można to zrobić za pomocą **`open`** (które może ustawiać zmienne środowiskowe) albo interfejsu API **Launch Services** (w którym można określić zmienne środowiskowe).<sup>[[3]](#references)</sup>
 
-Ogólny opis mechanizmu MACF stojącego za atrybutami uruchamiania specyficznymi dla zasad znajdziesz w artykule [Atrybuty uruchamiania specyficzne dla zasad MACF](macos-macf-mandatory-access-control-framework.md#policy-specific-spawn-attributes-as-a-macf-input).
+Ogólne informacje o mechanizmie MACF stojącym za atrybutami uruchamiania specyficznymi dla zasad znajdziesz w artykule [Atrybuty uruchamiania specyficzne dla zasad MACF](macos-macf-mandatory-access-control-framework.md#policy-specific-spawn-attributes-as-a-macf-input).
 
-### CVE-2025-43253 — nadpisywanie wbudowanych ograniczeń podczas uruchamiania procesu
+### <span class="translation-source-anchor" id="cve-2025-43253---overriding-the-built-in-constraints-at-spawn-time"></span>CVE-2025-43253 — nadpisywanie wbudowanych ograniczeń podczas uruchamiania
 
-Launch Constraints (oficjalnie **lightweight code requirements**, *LWCR*) są egzekwowane przez **politykę MAC AMFI**. Funkcja `posix_spawn` pozwala wywołującemu przekazać dowolny blob do polityki MAC za pośrednictwem **`posix_spawnattr_setmacpolicyinfo_np()`**, a AMFI akceptowało tą drogą słownik LWCR dostarczony przez wywołującego. Błąd polegał na tym, że **ograniczenia dostarczone przez atakującego zastępowały wbudowane ograniczenia pliku binarnego**, zamiast być sprawdzane dodatkowo:
+Ograniczenia uruchamiania (oficjalnie **lekkie wymagania dotyczące kodu**, *LWCR*) są egzekwowane przez **zasady MAC AMFI**. `posix_spawn` pozwala wywołującemu przekazać dowolny blok danych do zasad MAC za pośrednictwem **`posix_spawnattr_setmacpolicyinfo_np()`**, a AMFI akceptowało tą drogą dostarczony przez wywołującego słownik LWCR. Błąd polegał na tym, że **ograniczenia dostarczone przez atakującego zastępowały wbudowane ograniczenia binarne** , zamiast być sprawdzane dodatkowo:
 
-- Utwórz minimalny (nawet pusty) słownik launch constraints.
-- Ustaw **kategorię ograniczenia na `127`** — wartość dozwoloną przez AMFI w atrybutach uruchamiania procesu, ale **nieegzekwowaną**: zamiast blokować wykonanie, AMFI jedynie zapisuje `Launch Constraint Violation (not enforcing)` w logu.
-- Przekaż słownik w atrybutach uruchamiania procesu. Proces zostanie uruchomiony w kontekście, na który jego rzeczywiste ograniczenia własne lub nadrzędne by nie pozwoliły.
+- Utwórz minimalny (nawet pusty) słownik ograniczeń uruchamiania.
+- Ustaw **kategorię ograniczenia na `127`** — wartość dozwoloną przez AMFI w atrybutach uruchamiania, ale **nieegzekwowaną** ; zamiast blokować wykonanie, system tylko rejestruje komunikat `Launch Constraint Violation (not enforcing)`.
+- Przekaż go przez atrybuty uruchamiania, a proces zostanie uruchomiony w kontekście, na który nie pozwoliłyby jego rzeczywiste ograniczenia własne/nadrzędne.
 
-Po poprawce weryfikowane są **zarówno** ograniczenia wbudowane, jak i dostarczone, więc dostarczony słownik nie może już osłabiać ograniczeń wbudowanych.<sup>[[2]](#references)</sup>
+Po poprawce weryfikowane są **zarówno** ograniczenia wbudowane, jak i dostarczone, więc dostarczony słownik nie może już osłabić wbudowanych ograniczeń.<sup>[[2]](#references)</sup>
 
 > [!TIP]
-> Podczas audytu egzekwowania ograniczeń warto zwrócić uwagę na następujący schemat: interesujące bywają API pozwalające niezaufanym danym *dostarczać* zasady, zwłaszcza gdy mechanizm egzekwowania zasad traktuje dostarczoną wartość jako zamiennik, a nie dodatkowy wymóg.
+> To ogólny schemat, którego warto szukać podczas audytu egzekwowania ograniczeń: API pozwalające niezaufanym danym wejściowym *dostarczyć* zasady jest warte uwagi, gdy silnik zasad traktuje dostarczoną wartość jako zamiennik, a nie dodatkowy wymóg.
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Objective by the Sea #OBTS v6.0, dzień 2 (transmisja na żywo)](https://youtu.be/f1HA5QhLQ7Y?t=24146)
-- [2] [CVE-2025-43253: omijanie Launch Constraints w macOS (wts.dev)](https://wts.dev/posts/bypassing-launch-constraints/)
-- [3] [Dogłębna analiza Launch and Environment Constraints — theevilbit](https://theevilbit.github.io/posts/launch_constraints_deep_dive/)
-- [4] [Dlaczego aplikacja systemowa lub narzędzie wiersza poleceń nie chce się uruchomić? Launch constraints i zaufane pamięci podręczne — The Eclectic Light Company](https://eclecticlight.co/2023/06/13/why-wont-a-system-app-or-command-tool-run-launch-constraints-and-trust-caches/)
-- [5] [Chroń aplikację Mac za pomocą ograniczeń środowiska — WWDC23](https://developer.apple.com/videos/play/wwdc2023/10266/)
-- [6] [Opis Launch Constraints wprowadzonych w iOS 16 (gist Linusa Henze)](https://gist.github.com/LinusHenze/4cd5d7ef057a144cda7234e2c247c056)
-- [7] [Launch Constraints w macOS Sonoma (14) (gist theevilbit)](https://gist.github.com/theevilbit/a6fef1e0397425a334d064f7b6e1be53)
-- [8] [Poza dobrymi, starymi LaunchAgents — więcej informacji tutaj](https://theevilbit.github.io/posts/launch_constraints_deep_dive/#reversing-constraints)
+- [2] [CVE-2025-43253: omijanie ograniczeń uruchamiania w systemie macOS (wts.dev)](https://wts.dev/posts/bypassing-launch-constraints/)
+- [3] [Szczegółowe omówienie ograniczeń uruchamiania i środowiska — theevilbit](https://theevilbit.github.io/posts/launch_constraints_deep_dive/)
+- [4] [Dlaczego aplikacja systemowa lub narzędzie wiersza poleceń nie chce się uruchomić? Ograniczenia uruchamiania i pamięci podręczne zaufania — The Eclectic Light Company](https://eclecticlight.co/2023/06/13/why-wont-a-system-app-or-command-tool-run-launch-constraints-and-trust-caches/)
+- [5] [Chroń aplikację Maca za pomocą ograniczeń środowiska — WWDC23](https://developer.apple.com/videos/play/wwdc2023/10266/)
+- [6] [Opis ograniczeń uruchamiania wprowadzonych w iOS 16 (gist Linusa Henze)](https://gist.github.com/LinusHenze/4cd5d7ef057a144cda7234e2c247c056)
+- [7] [Ograniczenia uruchamiania w macOS Sonoma (14) (gist theevilbit)](https://gist.github.com/theevilbit/a6fef1e0397425a334d064f7b6e1be53)
+- [8] [Nie tylko stare, dobre LaunchAgents — więcej na ten temat tutaj](https://theevilbit.github.io/posts/launch_constraints_deep_dive/#reversing-constraints)
 {{#include ../../../banners/hacktricks-training.md}}

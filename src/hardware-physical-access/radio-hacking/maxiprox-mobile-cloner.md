@@ -1,84 +1,84 @@
-# Budowa przenośnego mobilnego klonera HID MaxiProx 125 kHz
+# <span class="translation-source-anchor" id="building-a-portable-hid-maxiprox-125-khz-mobile-cloner"></span>Budowa przenośnego klonera HID MaxiProx 125 kHz
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Cel
-Przekształcenie zasilanego z sieci czytnika dalekiego zasięgu HID MaxiProx 5375 125 kHz w przenośny, zasilany bateryjnie kloner kart, który po cichu przechwytuje karty zbliżeniowe podczas testów bezpieczeństwa fizycznego.
+## <span class="translation-source-anchor" id="goal"></span>Cel
+Przekształć zasilany z sieci czytnik dalekiego zasięgu HID MaxiProx 5375 125 kHz w zasilany bateryjnie kloner identyfikatorów, gotowy do użycia w terenie i dyskretnie odczytujący karty zbliżeniowe podczas audytów bezpieczeństwa fizycznego.
 
-Opisana tu konwersja opiera się na serii badań TrustedSec „Sklonujmy klonera – część 3: składamy wszystko w całość” i łączy zagadnienia mechaniczne, elektryczne oraz radiowe, aby gotowe urządzenie można było wrzucić do plecaka i od razu użyć w terenie.<sup>[[1]](#references)</sup>
+Opisana tu przeróbka bazuje na serii badawczej TrustedSec „Let’s Clone a Cloner – Part 3: Putting It All Together” i uwzględnia kwestie mechaniczne, elektryczne oraz radiowe, dzięki czemu gotowe urządzenie można wrzucić do plecaka i od razu użyć na miejscu.<sup>[[1]](#references)</sup>
 
 > [!warning]
-> Praca z urządzeniami zasilanymi z sieci i powerbankami litowo-jonowymi może być niebezpieczna. Przed **włączeniem** układu sprawdź wszystkie połączenia, a anteny, przewód koncentryczny i płaszczyzny masy pozostaw dokładnie w fabrycznym układzie, aby uniknąć rozstrojenia czytnika.
+> Praca z urządzeniami zasilanymi z sieci oraz akumulatorami litowo-jonowymi może być niebezpieczna. Sprawdź wszystkie połączenia **przed** włączeniem zasilania i pozostaw anteny, przewód koncentryczny oraz płaszczyzny masy dokładnie w takim układzie, jaki przewidziano w fabrycznej konstrukcji, aby uniknąć rozstrojenia czytnika.
 
-## Zestawienie materiałów (BOM)
+## <span class="translation-source-anchor" id="bill-of-materials-bom"></span>Zestawienie materiałów (BOM)
 
-* Czytnik HID MaxiProx 5375 (lub dowolny dalekiego zasięgu czytnik HID Prox® 12 V)
-* ESP RFID Tool v2.2 (sniffer/logger Wiegand oparty na ESP32)
-* Moduł wyzwalacza USB-PD (Power-Delivery) obsługujący negocjację 12 V przy ≥3 A
-* Powerbank 100 W USB-C (profil wyjściowy 12 V PD)
-* Przewód montażowy 26 AWG w izolacji silikonowej – czerwony/biały
-* Panelowy przełącznik SPST (do wyłącznika brzęczyka)
-* Osłona przełącznika NKK AT4072 / nasadka chroniąca przed przypadkowym uruchomieniem
-* Lutownica, plecionka do rozlutowywania i odsysacz cyny
-* Narzędzia ręczne do ABS: piła włośnica, nóż uniwersalny, pilniki płaski i półokrągły
+* Czytnik HID MaxiProx 5375 (lub dowolny czytnik dalekiego zasięgu HID Prox® 12 V)
+* ESP RFID Tool v2.2 (oparty na ESP32 sniffer/rejestrator Wiegand)
+* Moduł wyzwalający USB-PD (Power Delivery), negocjujący 12 V przy ≥3 A
+* Powerbank USB-C 100 W (wyjściowy profil PD 12 V)
+* Przewód montażowy z izolacją silikonową 26 AWG – czerwony/biały
+* Przełącznik dźwigienkowy SPST do montażu w panelu (wyłącznik sygnalizatora dźwiękowego)
+* Osłona przełącznika NKK AT4072 / nasadka zabezpieczająca przed przypadkowym przełączeniem
+* Lutownica, plecionka do rozlutowywania i odsysacz do cyny
+* Narzędzia ręczne do ABS-u: piła włośnica, nóż uniwersalny, pilniki płaski i półokrągły
 * Wiertła 1/16″ (1,5 mm) i 1/8″ (3 mm)
-* Dwustronna taśma 3 M VHB i opaski zaciskowe
+* Dwustronna taśma 3M VHB i opaski zaciskowe
 
-## 1. Podsystem zasilania
+## <span class="translation-source-anchor" id="1-power-sub-system"></span>1. Podsystem zasilania
 
-1. Rozlutuj i usuń fabryczną płytkę przetwornicy obniżającej napięcie, używaną do uzyskania 5 V dla płytki logicznej.
-2. Zamontuj wyzwalacz USB-PD obok ESP RFID Tool i poprowadź jego gniazdo USB-C na zewnątrz obudowy.
-3. Wyzwalacz PD negocjuje z powerbankiem napięcie 12 V i podaje je bezpośrednio do MaxiProx (czytnik standardowo wymaga 10–14 V). Dodatkowa linia 5 V jest pobierana z płytki ESP do zasilania akcesoriów.
-4. Powerbank 100 W umieszcza się równo przy wewnętrznym wsporniku, tak aby **żadne** przewody zasilające nie przebiegały nad anteną ferrytową, co pozwala zachować parametry RF.
+1. Wylutuj i usuń fabryczną płytkę przetwornicy obniżającej napięcie, która dostarcza 5 V do płytki logiki.
+2. Zamontuj moduł wyzwalający USB-PD obok ESP RFID Tool i poprowadź jego gniazdo USB-C na zewnątrz obudowy.
+3. Moduł wyzwalający PD negocjuje z powerbankiem napięcie 12 V i podaje je bezpośrednio do MaxiProx (czytnik obsługuje standardowo napięcie 10–14 V). Dodatkowa linia 5 V z płytki ESP zasila akcesoria.
+4. Powerbank 100 W umieść ciasno przy wewnętrznym wsporniku, tak aby **żadne** przewody zasilające nie przebiegały nad anteną ferrytową, co pozwoli zachować parametry radiowe.
 
-## 2. Wyłącznik brzęczyka – cicha praca
+## <span class="translation-source-anchor" id="2-beeper-kill-switch--silent-operation"></span>2. Wyłącznik sygnalizatora dźwiękowego – cicha praca
 
-1. Znajdź dwa pola lutownicze głośnika na płytce logicznej MaxiProx.
-2. Oczyść plecionką *oba* pola, a następnie przylutuj ponownie tylko pole **ujemne**.
-3. Przylutuj przewody 26 AWG (biały = ujemny, czerwony = dodatni) do pól brzęczyka i poprowadź je przez nowo wycięty otwór do panelowego przełącznika SPST.
-4. Gdy przełącznik jest otwarty, obwód brzęczyka zostaje przerwany, a czytnik działa całkowicie bezgłośnie – idealnie do potajemnego przechwytywania danych kart.
-5. Załóż na przełącznik sprężynową osłonę zabezpieczającą NKK AT4072. Ostrożnie powiększ otwór piłą włośnicą lub pilnikiem, aż osłona zatrzaśnie się na korpusie przełącznika. Osłona zapobiega przypadkowemu włączeniu urządzenia w plecaku.
+1. Znajdź dwa pola lutownicze głośnika na płytce logiki MaxiProx.
+2. Oczyść *obie* podkładki plecionką, a następnie ponownie przylutuj tylko podkładkę **ujemną** .
+3. Przylutuj przewody 26 AWG (biały = ujemny, czerwony = dodatni) do podkładek brzęczyka i poprowadź je przez nowo wycięty otwór do montowanego w panelu przełącznika SPST.
+4. Gdy przełącznik jest otwarty, obwód brzęczyka jest przerwany, a czytnik działa całkowicie bezgłośnie — idealnie do potajemnego pozyskiwania danych z kart identyfikacyjnych.
+5. Załóż na przełącznik dźwigniowy sprężynową osłonę bezpieczeństwa NKK AT4072. Ostrożnie powiększ otwór piłą włosową i pilnikiem, aż osłona zatrzaśnie się na korpusie przełącznika. Osłona zapobiega przypadkowemu uruchomieniu urządzenia w plecaku.
 
-## 3. Obudowa i prace mechaniczne
+## <span class="translation-source-anchor" id="3-enclosure--mechanical-work"></span>3. Obudowa i prace mechaniczne
 
-• Użyj cążek, a następnie noża i pilnika, aby *usunąć* wewnętrzne zgrubienie z ABS, tak by duży akumulator USB-C płasko przylegał do wspornika.
-• Wytnij w ściance obudowy dwa równoległe kanały na przewód USB-C; unieruchomią one akumulator i zapobiegną jego przesuwaniu się oraz drganiom.
-• Wykonaj prostokątny otwór na przycisk **zasilania** akumulatora:
-  1. Przyklej w tym miejscu papierowy szablon taśmą.
-  2. Wywierć otwory prowadzące wiertłem 1/16″ we wszystkich czterech narożnikach.
-  3. Powiększ otwory wiertłem 1/8″.
-  4. Połącz otwory piłą włośnicą, a krawędzie wygładź pilnikiem.  
-  ✱  Zrezygnowano z obrotowego narzędzia Dremel – szybko obracające się wiertło topi gruby ABS i pozostawia nieestetyczną krawędź.
+• Przy użyciu obcinaczek czołowych, a następnie noża i pilnika *usuń* wewnętrzne wybrzuszenie z ABS, aby duży akumulator USB-C leżał płasko na wsporniku.
+• Wytnij w ściance obudowy dwa równoległe kanały na kabel USB-C; unieruchomi to akumulator i wyeliminuje jego przemieszczanie się oraz wibracje.
+• Wytnij prostokątny otwór na przycisk **zasilania** akumulatora:
+  1. Przyklej papierowy szablon w odpowiednim miejscu.
+  2. Wywierć otwory pilotujące o średnicy 1/16″ we wszystkich czterech narożnikach.
+  3. Powiększ je wiertłem 1/8″.
+  4. Połącz otwory piłą włosową; wykończ krawędzie pilnikiem.  
+  ✱  Obrotowego narzędzia Dremel *unikano* – szybkoobrotowe wiertło topi gruby ABS i pozostawia nieestetyczną krawędź.
 
-## 4. Montaż końcowy
+## <span class="translation-source-anchor" id="4-final-assembly"></span>4. Montaż końcowy
 
-1. Zamontuj ponownie płytkę logiczną MaxiProx i przylutuj przewód SMA do pola masy na płytce PCB czytnika.
-2. Zamocuj ESP RFID Tool i wyzwalacz USB-PD taśmą 3 M VHB.
-3. Uporządkuj przewody opaskami zaciskowymi, prowadząc przewody zasilające **daleko** od pętli anteny.
-4. Dokręć śruby obudowy tak, aby akumulator był lekko ściśnięty; tarcie wewnątrz zapobiega przesunięciu się akumulatora, gdy urządzenie odskakuje po każdym odczycie karty.
+1. Zamontuj ponownie płytkę logiczną MaxiProx i przylutuj przewód SMA do pola masy na płytce drukowanej czytnika.
+2. Zamocuj ESP RFID Tool i wyzwalacz USB-PD za pomocą taśmy 3M VHB.
+3. Uporządkuj całe okablowanie opaskami zaciskowymi, prowadząc przewody zasilające **z dala** od pętli anteny.
+4. Dokręcaj śruby obudowy, aż akumulator zostanie lekko ściśnięty; tarcie wewnątrz zapobiegnie przesuwaniu się pakietu, gdy urządzenie odskakuje po każdym odczycie karty.
 
-## 5. Testy zasięgu i ekranowania
+## <span class="translation-source-anchor" id="5-range--shielding-tests"></span>5. Testy zasięgu i ekranowania
 
-* Z kartą testową 125 kHz **Pupa** przenośny kloner uzyskiwał powtarzalne odczyty z odległości **≈ 8 cm** w otwartej przestrzeni – tak samo jak podczas pracy z zasilaniem sieciowym.<sup>[[1]](#references)</sup>
-* Umieszczenie czytnika w cienkościennym metalowym kasetniku (symulującym biurko w holu banku) zmniejszyło zasięg do ≤ 2 cm, co potwierdza, że masywne metalowe obudowy skutecznie ekranują RF.<sup>[[1]](#references)</sup>
+* Przenośny kloner, testowany kartą **Pupa** 125 kHz, odczytywał karty niezawodnie z odległości **około 8 cm** w wolnej przestrzeni — tak samo jak przy zasilaniu sieciowym.<sup>[[1]](#references)</sup>
+* Umieszczenie czytnika w cienkościennej metalowej kasetce (symulującej biurko w holu banku) zmniejszyło zasięg do ≤ 2 cm, potwierdzając, że masywne metalowe obudowy skutecznie ekranują fale radiowe.<sup>[[1]](#references)</sup>
 
-## Procedura użycia
+## <span class="translation-source-anchor" id="usage-workflow"></span>Procedura użycia
 
 1. Naładuj akumulator USB-C, podłącz go i przestaw główny przełącznik zasilania.
-2. (Opcjonalnie) Otwórz osłonę brzęczyka i włącz sygnały dźwiękowe podczas testów na stanowisku; przed użyciem w terenie zamknij osłonę.
-3. Przejdź obok osoby mającej kartę – MaxiProx wzbudzi kartę, a ESP RFID Tool przechwyci strumień Wiegand.
-4. Zrzuć przechwycone dane uwierzytelniające przez Wi-Fi lub USB-UART i w razie potrzeby odtwórz/sklonuj je.
+2. (Opcjonalnie) Otwórz osłonę brzęczyka i włącz sygnał dźwiękowy podczas testów na stanowisku; przed potajemnym użyciem w terenie zamknij osłonę.
+3. Przejdź obok posiadacza docelowej karty — MaxiProx zasili kartę, a ESP RFID Tool przechwyci strumień Wieganda.
+4. Zrzuć przechwycone dane uwierzytelniające przez Wi-Fi lub USB-UART, a następnie odtwórz je lub sklonuj w razie potrzeby.
 
-## Rozwiązywanie problemów
+## <span class="translation-source-anchor" id="troubleshooting"></span>Rozwiązywanie problemów
 
 | Objaw | Prawdopodobna przyczyna | Rozwiązanie |
 |---------|--------------|------|
-| Czytnik uruchamia się ponownie po przyłożeniu karty | Wyzwalacz PD negocjuje 9 V zamiast 12 V | Sprawdź zworki wyzwalacza / użyj przewodu USB-C o większej mocy |
-| Brak zasięgu odczytu | Akumulator lub przewody leżą *na* antenie | Poprowadź przewody inaczej i zachowaj 2 cm odstępu wokół pętli ferrytowej |
-| Brzęczyk nadal pika | Przełącznik jest podłączony do przewodu dodatniego zamiast ujemnego | Przenieś wyłącznik, aby przerywał **ujemną** ścieżkę głośnika |
+| Czytnik uruchamia się ponownie po przyłożeniu karty | Wyzwalacz PD wynegocjował 9 V zamiast 12 V | Sprawdź zworki wyzwalacza / wypróbuj mocniejszy kabel USB-C |
+| Brak zasięgu odczytu | Akumulator lub przewody znajdują się *nad* anteną | Poprowadź przewody inaczej i zachowaj 2 cm odstępu wokół pętli ferrytowej |
+| Brzęczyk nadal popiskuje | Przełącznik podłączono do przewodu dodatniego zamiast ujemnego | Przenieś wyłącznik, aby przerywał **ujemną** ścieżkę głośnika |
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
-- [1] [Sklonujmy klonera – część 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
+- [1] [Sklonujmy klonera — część 3 (TrustedSec)](https://trustedsec.com/blog/lets-clone-a-cloner-part-3-putting-it-all-together)
 
 {{#include ../../banners/hacktricks-training.md}}
