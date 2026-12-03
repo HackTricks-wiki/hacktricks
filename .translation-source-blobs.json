@@ -232,7 +232,7 @@
     "src/pentesting-web/deserialization/exploiting-__viewstate-parameter.md": "558ae0f6051a920bf8b9fcb237e9cbe7b08e1ed9",
     "src/pentesting-web/deserialization/java-apache-shiro-rememberme.md": "525c90794706ea4b8e103ff782bcfec799d67ace",
     "src/pentesting-web/deserialization/java-dns-deserialization-and-gadgetprobe.md": "3e7430a299ed80891db02a17709f3a44c93ad804",
-    "src/pentesting-web/deserialization/jndi-java-naming-and-directory-interface-and-log4shell.md": "6e864466486122fda6b13e4d54382fcca5ee0710",
+    "src/pentesting-web/deserialization/jndi-java-naming-and-directory-interface-and-log4shell.md": "387cc1c46142807f73f9994d7257a084239e68bc",
     "src/pentesting-web/deserialization/nodejs-proto-prototype-pollution/express-prototype-pollution-gadgets.md": "a714f1b01478dc6cca3e8f1e802cd11d5fc89511",
     "src/pentesting-web/file-inclusion/lfi2rce-via-phpinfo.md": "4c4a4441ba10e46ec31bb0b151974c831395aea4",
     "src/pentesting-web/file-upload/README.md": "ab51b58fe69d26ab58333dc01fe23d01cc07b038",
