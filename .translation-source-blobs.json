@@ -220,6 +220,7 @@
     "src/pentesting-web/cors-bypass.md": "ac48a0e1e94f492285e4acc67316ea08c5cd9707",
     "src/pentesting-web/crlf-0d-0a.md": "1c7485507eba4566f5b94a7eafd3cb0cb49b1a27",
     "src/pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.md": "5d290988c191cb50e47c9bc642f1df3ee62c54fb",
+    "src/pentesting-web/deserialization/exploiting-__viewstate-parameter.md": "558ae0f6051a920bf8b9fcb237e9cbe7b08e1ed9",
     "src/pentesting-web/deserialization/java-transformers-to-rutime-exec-payload.md": "7ce65e3fa5aa35c34e1a95522a9f1aeac56d5839",
     "src/pentesting-web/deserialization/nodejs-proto-prototype-pollution/express-prototype-pollution-gadgets.md": "a714f1b01478dc6cca3e8f1e802cd11d5fc89511",
     "src/pentesting-web/file-upload/README.md": "ab51b58fe69d26ab58333dc01fe23d01cc07b038",
