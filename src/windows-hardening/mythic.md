@@ -2,30 +2,30 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Mythic ni nini?
+## <span class="translation-source-anchor" id="what-is-mythic"></span>Mythic ni nini?
 
-Mythic ni framework ya C2 iliyo open-source, modular na collaborative, iliyoundwa kwa red teaming. Huwaruhusu operators kudhibiti na kusambaza agents (payloads) kwenye mifumo tofauti ya uendeshaji, ikiwemo Windows, Linux na macOS. Mythic hutoa UI ya kivinjari kwa tasking ya operators wengi, kushughulikia faili, usimamizi wa SOCKS/rpfwd na kutengeneza payloads.
+Mythic ni mfumo huria, wa moduli na shirikishi wa amri na udhibiti (C2) ulioundwa kwa ajili ya majaribio ya timu nyekundu. Unawawezesha waendeshaji kudhibiti na kusambaza mawakala (payloads) kwenye mifumo mbalimbali ya uendeshaji, ikiwemo Windows, Linux na macOS. Mythic hutoa kiolesura cha kivinjari kwa ajili ya kutoa kazi kwa waendeshaji wengi, kushughulikia faili, kudhibiti SOCKS/rpfwd na kutengeneza payloads.
 
-Tofauti na frameworks za monolithic, repository ya Mythic yenyewe **haisafirishi** aina za payload au C2 profiles. Agents, wrappers na C2 profiles kwa kawaida husakinishwa kama vipengele vya nje na vinaweza kusasishwa bila kutegemea Mythic core.
+Tofauti na mifumo ya monolithic, hazina ya Mythic yenyewe **haisambazi** aina za payload au profaili za C2. Kwa kawaida mawakala, wrappers na profaili za C2 husakinishwa kama vipengele vya nje na vinaweza kusasishwa kivyake bila kutegemea kiini cha Mythic.
 
-### Usakinishaji
+### <span class="translation-source-anchor" id="installation"></span>Usakinishaji
 
-Ili kusakinisha Mythic, fuata maagizo kwenye **[Mythic repo](https://github.com/its-a-feature/Mythic)** rasmi. Njia ya kawaida ya bootstrap kutoka kwenye directory ya Mythic ni:
+Ili kusakinisha Mythic, fuata maagizo kwenye **[hazina rasmi ya Mythic](https://github.com/its-a-feature/Mythic)**. Njia ya kawaida ya kuanzisha kutoka kwenye saraka ya Mythic ni:
 
 ```bash
 sudo make
 sudo ./mythic-cli start
 ```
 
-Ikiwa Mythic tayari inaendesha, kwa kawaida unaweza kuongeza agent au profile mpya kwa kutumia `./mythic-cli install github ...`, kisha uwashe upya Mythic au uanzishe tu component mpya moja kwa moja.
+Ikiwa Mythic tayari inaendeshwa, kwa kawaida unaweza kuongeza wakala au profaili mpya kwa kutumia `./mythic-cli install github ...`, kisha uwashe upya Mythic au uanzishe tu kipengele kipya moja kwa moja.
 
-### Agents
+### <span class="translation-source-anchor" id="agents"></span>Mawakala
 
-Mythic inasaidia agents nyingi, ambazo ni **payloads zinazotekeleza kazi kwenye mifumo iliyoathiriwa**. Kila agent inaweza kubinafsishwa kulingana na mahitaji mahususi na inaweza kuendeshwa kwenye mifumo tofauti ya uendeshaji.
+Mythic hutumia mawakala wengi, ambao ni **payloads zinazotekeleza kazi kwenye mifumo iliyoathiriwa**. Kila wakala anaweza kurekebishwa kulingana na mahitaji mahususi na anaweza kuendeshwa kwenye mifumo tofauti ya uendeshaji.
 
-Kwa chaguomsingi, Mythic haina agents zozote zilizosakinishwa. Agents za jamii ya open-source zinapatikana kwenye [**https://github.com/MythicAgents**](https://github.com/MythicAgents), na [**community feature matrix**](https://mythicmeta.github.io/overview/agent_matrix.html) ni muhimu kwa kuangalia kwa haraka mifumo ya uendeshaji inayotumika, miundo ya payload, wrappers, na C2 profiles.<sup>[[1]](#references)</sup>
+Kwa chaguomsingi, hakuna mawakala waliosakinishwa kwenye Mythic. Mawakala huria wa jumuiya wanapatikana kwenye [**https://github.com/MythicAgents**](https://github.com/MythicAgents), na [**jedwali la vipengele vya jumuiya**](https://mythicmeta.github.io/overview/agent_matrix.html) linafaa kwa kuangalia haraka mifumo ya uendeshaji inayotumika, miundo ya payload, wrappers na profaili za C2.<sup>[[1]](#references)</sup>
 
-Ili kusakinisha agent kutoka kwenye org hiyo, unaweza kutekeleza:
+Ili kusakinisha wakala kutoka kwenye shirika hilo, unaweza kutekeleza:
 
 ```bash
 sudo ./mythic-cli install github https://github.com/MythicAgents/<agent-name>
@@ -33,58 +33,76 @@ sudo ./mythic-cli install github https://github.com/MythicAgents/Apollo.git
 sudo -E ./mythic-cli install github https://github.com/MythicAgents/Apollo.git
 ```
 
-Umbo la `sudo -E` linafaa unaposakinisha kutoka kwenye mazingira yasiyo ya root. Unaweza kuongeza agents wapya kwa kutumia amri iliyotangulia hata kama Mythic tayari inaendeshwa.
+Umbo la `sudo -E` linafaa unaposakinisha kutoka kwenye mazingira yasiyo ya root. Unaweza kuongeza mawakala wapya kwa kutumia amri iliyotangulia hata kama Mythic tayari inaendeshwa.
 
-### C2 Profiles
+### <span class="translation-source-anchor" id="c2-profiles"></span>Profaili za C2
 
-C2 profiles katika Mythic hufafanua **jinsi agents wanavyowasiliana na seva ya Mythic**. Hubainisha itifaki ya mawasiliano, mbinu za usimbaji fiche na mipangilio mingine. Unaweza kuunda na kudhibiti C2 profiles kupitia kiolesura cha wavuti cha Mythic.
+Profaili za C2 katika Mythic hufafanua **jinsi mawakala wanavyowasiliana na seva ya Mythic**. Hubainisha itifaki ya mawasiliano, mbinu za usimbaji fiche na mipangilio mingine. Unaweza kuunda na kudhibiti profaili za C2 kupitia kiolesura cha wavuti cha Mythic.
 
-Kwa chaguomsingi, Mythic husakinishwa bila profiles zozote; hata hivyo, unaweza kupakua baadhi ya profiles kutoka kwenye repo [**https://github.com/MythicC2Profiles**](https://github.com/MythicC2Profiles) kwa kutekeleza:
+Kwa chaguomsingi Mythic husakinishwa bila profaili, hata hivyo, inawezekana kupakua baadhi ya profaili kutoka kwenye hazina [**https://github.com/MythicC2Profiles**](https://github.com/MythicC2Profiles) kwa kutekeleza:
 
 ```bash
 sudo ./mythic-cli install github https://github.com/MythicC2Profiles/<c2-profile>
 sudo ./mythic-cli install github https://github.com/MythicC2Profiles/http
 ```
 
-Profiles zinazohusika na operator kwa sasa za kuzingatia:
+Profaili za sasa zinazohusika na waendeshaji za kuzingatia:
 
 - [`http`](https://github.com/MythicC2Profiles/http): trafiki ya msingi ya GET/POST isiyosawazishwa.
-- [`httpx`](https://github.com/MythicC2Profiles/httpx): trafiki ya HTTP inayoweza kunyumbulika zaidi, yenye callback domains nyingi, mzunguko wa fail-over/round-robin, headers/query parameters maalum, na message transforms (`base64`, `base64url`, `xor`, `netbios`, `prepend`, `append`) zinazowekwa kwenye cookies, headers, query parameters, au body.
-- [`dynamichttp`](https://github.com/MythicC2Profiles/dynamichttp): uundaji wa ujumbe wa HTTP unaoendeshwa na JSON/TOML pale ambapo profile tuli ya `http` inatambulika kirahisi mno.
+- [`httpx`](https://github.com/MythicC2Profiles/httpx): trafiki ya HTTP inayoweza kubadilishwa zaidi, yenye vikoa vingi vya callback, mzunguko wa fail-over/round-robin, vichwa/vigezo maalum vya query na mabadiliko ya ujumbe (`base64`, `base64url`, `xor`, `netbios`, `prepend`, `append`) yanayowekwa kwenye cookies, vichwa, vigezo vya query au mwili wa ujumbe.
+- [`dynamichttp`](https://github.com/MythicC2Profiles/dynamichttp): uundaji wa muundo wa ujumbe wa HTTP unaoendeshwa na JSON/TOML wakati profaili tuli ya `http` inapotambulika kwa urahisi mno.
 
-### Maelezo ya sasa ya jukwaa
+### <span class="translation-source-anchor" id="current-platform-notes"></span>Maelezo ya sasa kuhusu mifumo ya majukwaa
 
-- Agents na profiles nyingi za umma sasa husakinishwa kwa kutumia picha za container za mbali zilizoundwa awali.
-  Ukifork component au uifanyie patch kwenye mashine yako na Mythic ikaendelea kutumia
+- Sasa mawakala na profaili nyingi za umma husakinishwa kwa kutumia picha za kontena za mbali zilizoundwa mapema.
+  Ukinakili sehemu kwa kutumia fork au kuibadilisha ndani ya kifaa chako, na Mythic ikaendelea kutumia
   tabia ya zamani, kagua maingizo ya `.env` yaliyotengenezwa kwa `*_REMOTE_IMAGE`,
-  `*_USE_BUILD_CONTEXT`, na `*_USE_VOLUME`; kuweka
-  `*_USE_BUILD_CONTEXT="true"` ndiko kwa kawaida kunakoifanya Mythic ijenge upya kutoka
-  kwenye Docker context yako ya ndani badala ya kutumia kimyakimya picha ya mbali.
-- Browser scripts ni miongoni mwa vipengele vya Mythic vinavyoboresha sana urahisi wa matumizi kwa operators: zinaweza kubadilisha matokeo ghafi ya amri kuwa majedwali, vionyeshi vya screenshot, viungo vya upakuaji, viungo vya utafutaji, na vitufe vinavyotuma tasking inayofuata moja kwa moja kutoka kwenye UI. Builds za sasa za Mythic humwezesha kila operator kuweka scripts zake, kuzibadilisha kwa pamoja au kwa kila task, na kupata matokeo bora zaidi pale agents zinaporudisha JSON iliyopangwa badala ya plaintext. Hili linafaa sana kwa workflows zinazojirudia za `ls`, `ps`, triage, na file-browser.<sup>[[4]](#references)[[6]](#references)</sup>
-- Builds mpya zaidi za Mythic pia zinaunga mkono tasking shirikishi na miundo ya Push C2, ambayo hupunguza hitaji la polling ya `sleep 0` wakati wa shughuli zinazotumia sana PTY/SOCKS/rpfwd. Agent/profile inapoiunga mkono, kwa kawaida hutumia rasilimali chache kuliko kuipiga server kwa check-ins za mara kwa mara ili tu kuweka channel shirikishi itumike.<sup>[[3]](#references)</sup>
-- Builders za sasa za Mythic za enzi ya 3.4 zina ufahamu zaidi wa context kuliko inavyoashiriwa na maandishi ya zamani: build parameters sasa zinaweza kupangwa kwenye makundi au kufichwa kulingana na OS iliyochaguliwa au build options nyingine, payload types zinaweza kutangaza iwapo zinaunga mkono C2 profiles nyingi au instances nyingi za C2 ileile ndani ya build moja, na C2 parameter deviations huruhusu agent kuficha fields ambazo haitekelezi. Hili ni muhimu unapobadilisha kati ya `http`, `httpx`, `smb`,
-  `tcp`, na `websocket` kwa sababu maeneo salama/halali ya build si fomu tuli bapa tena.<sup>[[5]](#references)</sup>
-- Ikiwa unaunda jozi maalum ya agent/profile na hutaki format ya ujumbe ya JSON ya Mythic au crypto yake chaguo-msingi itumike kwenye wire, tumia
-  `translation_container`: Mythic huondoa UUID, hukabidhi blob iliyosimbwa na
-  key material kwa translator kupitia gRPC, na hutazamia bytes za asili za agent zirudishwe.
-  Hii ndiyo njia safi ya kuunga mkono binary protocols, custom framing, au
-  usimbaji fiche upande wa agent bila kuandika upya server nzima.
-- Kumbuka kwamba callbacks zilizounganishwa/P2P hazipitishi tasking pekee. Mtiririko wa Mythic wa `get_tasking` unaweza pia kubeba responses pamoja na data za `delegates`, `socks`,
-  `rpfwd`, na `interactive`. Kwa vitendo, callback moja ya egress inaweza kuhudumia
-  callbacks za ndani na pivot channels kwenye polling loop moja; ikiwa child
-  agents zinajifanya check-ins za mara kwa mara, `get_delegate_tasks=false` huzuia
-  parent kutumia kwa bahati mbaya jobs zilizowekwa kwenye foleni ya callback ya ndani.
+  `*_USE_BUILD_CONTEXT`, na `*_USE_VOLUME`; kuwezesha
+  `*_USE_BUILD_CONTEXT="true"` kwa kawaida ndiko kunakoifanya Mythic ijenge upya kutoka
+  muktadha wa Docker wa ndani badala ya kutumia tena picha ya mbali kimyakimya.
+- Hati za kivinjari ni mojawapo ya vipengele vyenye manufaa makubwa zaidi vya Mythic kwa
+  waendeshaji: zinaweza kubadilisha matokeo ghafi ya amri kuwa majedwali, vitazamaji vya
+  picha za skrini, viungo vya kupakua, viungo vya utafutaji na vitufe vinavyoanzisha
+  majukumu ya ufuatiliaji moja kwa moja kutoka kwenye kiolesura. Matoleo ya sasa ya Mythic humruhusu kila mwendeshaji kuhifadhi
+  hati zake mwenyewe, kuziwezesha au kuzizima kwa ujumla au kwa kila kazi, na kupata matokeo bora zaidi
+  wakati mawakala wanaporejesha JSON yenye muundo badala ya maandishi ya kawaida. Hili ni muhimu hasa
+  kwa utiririshaji wa kazi unaojirudia wa `ls`, `ps`, uchunguzi wa awali na kivinjari cha faili.<sup>[[4]](#references)[[6]](#references)</sup>
+- Matoleo mapya zaidi ya Mythic pia yanaunga mkono ugawaji kazi shirikishi na mifumo ya Push C2
+  inayopunguza hitaji la kupiga kura kwa `sleep 0` wakati wa shughuli zinazotumia sana
+  PTY/SOCKS/rpfwd. Wakati wakala/profaili inapounga mkono kipengele hiki, kwa kawaida hutumia rasilimali chache
+  kuliko kuipiga seva maombi ya mara kwa mara ili tu kuweka
+  chaneli shirikishi katika hali ya kutumika.<sup>[[3]](#references)</sup>
+- Wajenzi wa Mythic wa kipindi cha 3.4 wana ufahamu zaidi wa muktadha kuliko inavyoashiria
+  maelezo ya zamani: vigezo vya ujenzi sasa vinaweza kuwekwa katika makundi au kufichwa kulingana na mfumo wa uendeshaji uliochaguliwa
+  au chaguo nyingine za ujenzi; aina za mzigo zinaweza kutangaza kama zinaunga mkono
+  profaili nyingi za C2 au matukio mengi ya C2 ileile katika ujenzi mmoja, na
+  mkengeuko wa vigezo vya C2 humwezesha wakala kuficha sehemu ambazo kwa kweli
+  hajatekeleza. Hili ni muhimu unapobadilishana kati ya `http`, `httpx`, `smb`,
+  `tcp` na `websocket`, kwa sababu sasa sehemu salama/halali ya ujenzi si tena fomu tuli
+  isiyobadilika.<sup>[[5]](#references)</sup>
+- Ikiwa unaunda jozi maalum ya wakala/profaili na hutaki kutumia
+  muundo wa ujumbe wa JSON wa Mythic au usimbaji fiche wake chaguomsingi kwenye waya, tumia
+  `translation_container`: Mythic huondoa UUID, kisha hutuma blob iliyosimbwa kwa njia fiche na
+  nyenzo muhimu za usimbaji fiche kwa mtafsiri kupitia gRPC, na kutarajia bytes za asili za wakala
+  zirudishwe. Hii ndiyo njia safi ya kusaidia itifaki za mfumo jozi, uundaji maalum wa fremu au
+  usimbaji fiche upande wa wakala bila kuandika upya seva nzima.
+- Kumbuka kwamba miito ya kurudi iliyounganishwa/P2P haisafirishi kazi tu. Mtiririko wa Mythic wa
+  `get_tasking` unaweza pia kubeba majibu pamoja na `delegates`, `socks`,
+  `rpfwd` na data ya `interactive`. Kwa vitendo, miito moja ya kurudi ya kutoka inaweza kuhudumia
+  miito ya ndani ya kurudi na chaneli za kuelekeza kupitia kifaa kingine katika mzunguko huohuo wa kupiga kura; ikiwa mawakala
+  watoto wanafanya ukaguzi wao wa mara kwa mara, `get_delegate_tasks=false` huzuia
+  mzazi kutumia kimakosa kazi zilizopangwa kwenye foleni ya mwito wa ndani wa kurudi.
 
-### Wrapper payloads
+### <span class="translation-source-anchor" id="wrapper-payloads"></span>Mizigo ya wrapper
 
-Wrapper payloads hukuruhusu kubaki na mantiki ileile ya agent huku ukibadilisha uwakilishi wa kwenye diski unaowasilishwa au kuhifadhiwa.
+Mizigo ya wrapper hukuwezesha kuhifadhi mantiki ileile ya wakala huku ukibadilisha uwakilishi wa faili unaowasilishwa au kuhifadhiwa.
 
-- `service_wrapper`: hubadilisha payload nyingine kuwa executable ya Windows service, jambo linalofaa pale njia ya utekelezaji inapohitaji service binary halali.
-- `scarecrow_wrapper`: hufunga shellcode inayooana kwa kutumia loader ya ScareCrow ili kuzalisha matokeo yanayotegemea loader kama vile EXE/DLL/CPL.
+- `service_wrapper`: hubadilisha mzigo mwingine kuwa faili tekelezi ya huduma ya Windows, jambo linalofaa pale njia ya utekelezaji inapohitaji faili halali ya huduma.
+- `scarecrow_wrapper`: hufunga shellcode inayooana kwa kutumia kipakiaji cha ScareCrow ili kutoa matokeo yanayotegemea kipakiaji, kama vile EXE/DLL/CPL.
 
-## [Apollo Agent](https://github.com/MythicAgents/Apollo)
+## <span class="translation-source-anchor" id="apollo-agent"></span>[Wakala wa Apollo](https://github.com/MythicAgents/Apollo)
 
-Apollo ni agent ya Windows iliyoandikwa kwa C# kwa kutumia .NET Framework 4.0, iliyoundwa kutumika katika mafunzo ya SpecterOps.<sup>[[2]](#references)</sup>
+Apollo ni wakala wa Windows ulioandikwa kwa C# kwa kutumia .NET Framework 4.0, ulioundwa kwa ajili ya kutumiwa katika mafunzo yanayotolewa na SpecterOps.<sup>[[2]](#references)</sup>
 
 Isakinishe kwa kutumia:
 
@@ -92,46 +110,46 @@ Isakinishe kwa kutumia:
 ./mythic-cli install github https://github.com/MythicAgents/Apollo.git
 ```
 
-### Maelezo ya sasa ya build/profile
+### <span class="translation-source-anchor" id="current-buildprofile-notes"></span>Maelezo ya sasa kuhusu ujenzi/profaili
 
-- Apollo kwa sasa inaweza kutoa payload za `WinExe`, `Shellcode`, `Service`, na `Source`.
-- Profile za Apollo zinazotumiwa sana ni `http`, `httpx`, `smb`, `tcp`, na `websocket`.
-- `httpx` kwa kawaida ni chaguo linaloweza kubadilishwa zaidi unapohitaji domain rotation, usaidizi wa proxy, uwekaji maalum wa ujumbe, na message transforms badala ya profile ya zamani tuli ya `http`.
-- Apollo ni mojawapo ya community agents zenye vipengele vingi zaidi, na kwa sasa inaonyesha integrations za upande wa Mythic kama vile browser scripts, mwonekano wa file/process browser, screenshots, keylogging, SOCKS, rpfwd, Push C2, na P2P routing.
-- Apollo inasaidia wrapper payloads kama `service_wrapper` na `scarecrow_wrapper`.
-- Apollo inasaidia dynamic command loading, kwa hivyo unaweza kuweka payload ya awali ndogo na kupakia commands au Forge modules za ziada baadaye badala ya kukusanya kila uwezo wa post-ex kwenye build ya kwanza.
-- Unapozalisha shellcode output, builder ya sasa ya Apollo pia hutoa chaguo za Donut format (`Binary`, `Base64`, `C`, `Ruby`, `Python`, `Powershell`, `C#`, `Hex`) na tabia za Donut bypass (`None`, `Abort on fail`, `Continue on fail`). Hii ni muhimu ikiwa lengo la mwisho ni kuifunga upya shellcode kwa `service_wrapper`, `scarecrow_wrapper`, au custom loader.
-- `register_file` na `register_assembly` ni staging primitives za `execute_assembly`, `execute_pe`, `inline_assembly`, `execute_coff`, `powershell_import`, na `powerpick`. Katika Apollo builds za sasa, artifacts hizo zilizowekwa staging huhifadhiwa kwenye cache ya upande wa client kama blobs za AES256 zilizolindwa na DPAPI.
-- Matokeo ya `ls` na `ps` huunganishwa vizuri hasa na browser scripts za Mythic na file/process browser, jambo linaloharakisha kwa kiasi kikubwa triage ya operator katika operations za ushirikiano.
-- Kazi za Apollo za fork-and-run hurithi mipangilio ya sacrificial process kutoka
-  `spawnto_x86` / `spawnto_x64`, hurithi uchaguzi wa parent kutoka `ppid`, na
-  kisha hutumia injection primitive iliyochaguliwa kwa sasa. Kwa vitendo, hii ina maana
-  kwamba marekebisho yako ya OPSEC kwa command moja mara nyingi huathiri
-  `execute_assembly`,
-  `powerpick`, `mimikatz`, `pth`, `dcsync`, `execute_pe`, na `spawn` kwa
+- Kwa sasa Apollo inaweza kutoa payload za `WinExe`, `Shellcode`, `Service` na `Source`.
+- Profaili za Apollo zinazotumiwa sana ni `http`, `httpx`, `smb`, `tcp` na `websocket`.
+- `httpx` kwa kawaida ndiyo chaguo linaloweza kubadilishwa zaidi unapohitaji kubadilisha vikoa, kutumia proksi, kuweka ujumbe maalum na kubadilisha ujumbe, badala ya kutumia profaili ya zamani ya `http` isiyobadilika.
+- Apollo ni mojawapo ya mawakala wa jumuiya walio na vipengele vingi zaidi, na kwa sasa hutoa miunganisho ya upande wa Mythic kama vile hati za kivinjari, mwonekano wa kuvinjari faili/michakato, picha za skrini, kunasa vitufe, SOCKS, rpfwd, Push C2 na uelekezaji wa P2P.
+- Apollo hutumia payload za kifuniko kama vile `service_wrapper` na `scarecrow_wrapper`.
+- Apollo hutumia upakiaji wa amri kwa nguvu, hivyo unaweza kuweka payload ya awali ikiwa ndogo na kupakia amri za ziada au moduli za Forge baadaye, badala ya kukusanya kila uwezo wa baada ya kutumia vibaya mfumo kwenye muundo wa kwanza.
+- Wakati wa kutengeneza matokeo ya shellcode, kijenzi cha sasa cha Apollo pia hutoa chaguo za umbizo la Donut (`Binary`, `Base64`, `C`, `Ruby`, `Python`, `Powershell`, `C#`, `Hex`) na tabia za kukwepa za Donut (`None`, `Abort on fail`, `Continue on fail`). Hii ni muhimu ikiwa lengo la mwisho ni kufunika upya shellcode kwa kutumia `service_wrapper`, `scarecrow_wrapper` au kipakiaji maalum.
+- `register_file` na `register_assembly` ni mbinu za kuweka hatua kwa ajili ya `execute_assembly`, `execute_pe`, `inline_assembly`, `execute_coff`, `powershell_import` na `powerpick`. Katika miundo ya sasa ya Apollo, vipengee hivyo vilivyowekwa hatua huhifadhiwa kwenye kache ya upande wa mteja kama blobs za AES256 zilizolindwa na DPAPI.
+- Matokeo ya `ls` na `ps` huunganishwa vizuri hasa na hati za kivinjari na kivinjari cha faili/michakato cha Mythic, jambo linaloharakisha kwa kiasi kikubwa uchunguzi wa awali wa waendeshaji katika shughuli za ushirikiano.
+- Kazi za Apollo za kugawa mchakato na kuendesha hurithi mipangilio ya michakato ya kujitolea kutoka
+  `spawnto_x86` / `spawnto_x64`, hurithi uteuzi wa mzazi kutoka `ppid`, na
+  kisha hutumia mbinu ya kuingiza iliyochaguliwa kwa sasa. Kwa vitendo, hii inamaanisha
+  marekebisho yako ya OPSEC kwa amri moja mara nyingi huathiri `execute_assembly`,
+  `powerpick`, `mimikatz`, `pth`, `dcsync`, `execute_pe` na `spawn` kwa
   wakati mmoja.
-- Injection backends za Apollo zilizoorodheshwa kwenye nyaraka za sasa ni `CreateRemoteThread`,
+- Mbinu za sasa za kuingiza za Apollo zilizoandikwa ni pamoja na `CreateRemoteThread`,
   `QueueUserAPC` (mtindo wa early-bird), na `NtCreateThreadEx` kupitia syscalls. Tumia
-  `get_injection_techniques` kabla ya post-exploitation yenye kelele na
-  `set_injection_technique` ikiwa unahitaji kubadilisha primitive ambayo
-  haipatani na target au command unayotaka kuendesha.
-- `blockdlls` huathiri tu sacrificial processes zinazoundwa kwa ajili ya kazi za post-exploitation.
-  Ikiunganishwa na target ya `spawnto_x64` isiyo na mashaka mengi kuliko `rundll32.exe` tupu ya default, hii ni mojawapo ya mabadiliko rahisi zaidi ya upande wa Apollo kufanya
-  kabla ya kuendesha tasking inayotegemea sana assembly/PowerShell.
+  `get_injection_techniques` kabla ya shughuli zenye kelele za baada ya kutumia vibaya mfumo, na
+  `set_injection_technique` ikiwa unahitaji kubadilisha kutoka kwa mbinu inayokinzana na
+  lengo au amri unayotaka kutekeleza.
+- `blockdlls` huathiri tu michakato ya kujitolea inayoundwa kwa ajili ya kazi za
+  baada ya kutumia vibaya mfumo. Ikiunganishwa na lengo la `spawnto_x64` lisilotia shaka sana kuliko
+  `rundll32.exe` tupu la chaguomsingi, hii ni mojawapo ya mabadiliko rahisi zaidi ya upande wa Apollo ya kufanya
+  kabla ya kuendesha kazi nyingi za assembly/PowerShell.
 
-### Mchakato wa build wa .NET agent unaozingatia ugunduzi
+### <span class="translation-source-anchor" id="detection-aware-net-agent-build-pipeline"></span>Mchakato wa kujenga wakala wa .NET unaozingatia utambuzi
 
-Apollo fork inayozingatia ugunduzi inapaswa kuchukuliwa kama **tatizo la mfumo mzima wa build**, si hatua ya mwisho ya `obfuscate.exe`. Case study hii inakamilisha [mbinu ya AV evasion](av-bypass.md) na [zana za .NET inspection](../reversing/reversing-tools-basic-methods/README.md): mabadiliko kwa wire identifiers, IL metadata, ufungashaji wa dependencies, reflection, na tasks zinazokompiliwa dynamically huunda mpaka mmoja wa ulinganifu.<sup>[[8]](#references)</sup>
+Fork ya Apollo inayozingatia utambuzi inapaswa kuchukuliwa kuwa **tatizo la mfumo mzima wa ujenzi**, si hatua ya mwisho ya `obfuscate.exe`. Uchunguzi huu kifani unakamilisha [mbinu ya jumla ya kukwepa AV](av-bypass.md) na [zana za ukaguzi wa .NET](../reversing/reversing-tools-basic-methods/README.md): mabadiliko ya vitambulishi vya waya, metadata ya IL, ufungashaji wa vitegemezi, reflection, na kazi zilizokusanywa kwa nguvu huunda mpaka mmoja wa uoanifu.<sup>[[8]](#references)</sup>
 
-#### Mabadiliko ya protocol yanayozingatia YARA
+#### <span class="translation-source-anchor" id="yara-aware-protocol-mutation"></span>Ubadilishaji wa itifaki unaozingatia YARA
 
-Kagua public file/memory rules kabla ya kubadilisha code. Kwa mfano, `Multi_Trojan_Mythic_4beb7e17` ya Elastic hulingana pale strings zozote **7 kati ya 11** za Mythic JSON/action zinapokuwepo, zikiwemo `task_id`, `post_response`, `c2_profile`, `get_tasking`, na `get_delegate_tasks`. Kubadilisha majina ya fields za kutosha kunaweza kushinda kiwango hicho, lakini hizi ni protocol values, si alama za mapambo: agent na utekelezaji unaolingana wa server/profile lazima zibadilishwe pamoja.<sup>[[7]](#references)[[8]](#references)</sup>
+Kagua sheria za umma za faili/kumbukumbu kabla ya kubadilisha msimbo. Kwa mfano, sheria ya Elastic ya `Multi_Trojan_Mythic_4beb7e17` hulingana ikiwa angalau **7 kati ya 11** mifuatano ya Mythic ya JSON/kitendo ipo, ikiwemo `task_id`, `post_response`, `c2_profile`, `get_tasking` na `get_delegate_tasks`. Kubadilisha majina ya sehemu za kutosha kunaweza kushinda kizingiti hicho, lakini hizi ni thamani za itifaki, si alama za mapambo: wakala na utekelezaji unaolingana wa seva/profaili lazima zibadilishwe pamoja.<sup>[[7]](#references)[[8]](#references)</sup>
 
-Hii huondoa seti moja tu ya static features. Muda wa check-in, umbo la ujumbe, mtiririko wa task/response, na uundaji upya wa strings wakati wa runtime bado vinaweza kuwa viashiria vya tabia au memory; kwa hiyo, thibitisha artifact iliyojengwa na callback iliyotekelezwa badala ya kuchukulia scan safi ya strings kuwa mafanikio.<sup>[[8]](#references)</sup>
+Hii huondoa seti moja tu ya vipengele tuli. Marudio ya mawasiliano ya kuingia, muundo wa ujumbe, mtiririko wa kazi/jibu na uundaji upya wa mifuatano wakati wa utekelezaji vinaweza kubaki viashiria vya kitabia au vya kumbukumbu; kwa hiyo, thibitisha kipengee kilichojengwa na mwitikio wa mawasiliano uliotekelezwa, badala ya kuchukulia uchanganuzi safi wa mifuatano kuwa mafanikio.<sup>[[8]](#references)</sup>
 
-#### Unganisha kabla ya kutumia global transforms
+#### <span class="translation-source-anchor" id="merge-before-applying-global-transforms"></span>Unganisha kabla ya kutumia mabadiliko ya jumla
 
-Kuingiza resources kwa kutumia zana kama Costura huacha companion assemblies kama compressed resources. Obfuscator inayochakata outer module pekee hukosa majina ya types na metadata zake; obfuscating kila DLL kivyake kunaweza badala yake kugawa majina yasiyolingana kwa mikataba ya cross-assembly. Unganisha build outputs kwanza katika kiwango cha IL (kwa mfano kwa [ILRepack](https://github.com/gluck/il-repack)), kisha tumia rename map moja kwenye module iliyotokana.<sup>[[8]](#references)</sup>
+Kuingiza rasilimali kwa kutumia zana kama Costura huacha makusanyiko saidizi yakiwa rasilimali zilizobanwa. Kwa hivyo, kififishaji msimbo kinachokagua moduli ya nje pekee hukosa majina ya aina na metadata zake; kufifisha kila DLL kivyake kunaweza badala yake kutoa majina yasiyooana kwa mikataba ya makusanyiko mbalimbali. Unganisha matokeo ya ujenzi kwanza katika kiwango cha IL (kwa mfano, kwa kutumia [ILRepack](https://github.com/gluck/il-repack)), kisha tumia ramani moja ya kubadilisha majina kwenye moduli iliyotokana na muunganisho huo.<sup>[[8]](#references)</sup>
 
 ```text
 agent.exe + dependency DLLs
@@ -141,22 +159,22 @@ agent.exe + dependency DLLs
           -> final payload
 ```
 
-Pass maalum inaweza kutumia [dnlib](https://github.com/0xd4d/dnlib) kwa mabadiliko ya managed IL/metadata na [AsmResolver](https://github.com/Washi1337/AsmResolver) kwa patching ya PE/resource baada ya kuandika. Katika case study, maagizo yanayostahili ya `ldstr` yalibadilishwa kuwa miito ya integer-token/decryptor inayotumia ufunguo mpya wa rolling-XOR wa baiti 16, huku symbols na namespaces zikipewa majina yanayofanana na yale ya biashara badala ya vitambulishi vifupi vya mfuatano. Pass nyingine ziliondoa attributes zilizochaguliwa za compiler/debugger, zikafuta marejeleo ya merger/embedding, zikabadilisha majina ya resources na kupatch taarifa za version. Tengeneza upya majina, dead code na nyenzo za usimbaji kwa kila build huru: kubadilisha ciphertext huondoa baiti thabiti, lakini decryptor thabiti au muundo wa mabadiliko unaotambulika wenyewe ni signature.<sup>[[8]](#references)</sup>
+Hatua maalum ya uchakataji inaweza kutumia [dnlib](https://github.com/0xd4d/dnlib) kwa mabadiliko ya IL/metadata inayodhibitiwa na [AsmResolver](https://github.com/Washi1337/AsmResolver) kwa kuweka viraka vya PE/rasilimali baada ya kuandika. Katika uchunguzi kifani, maagizo yanayostahiki ya `ldstr` yalibadilishwa kuwa miito ya tokeni kamili ya nambari/decryptor inayotumia ufunguo mpya wa XOR unaobiringika wa baiti 16, huku alama na nafasi za majina zikipewa majina yanayofanana na mitindo ya biashara badala ya vitambulishi vifupi vinavyofuatana. Hatua nyingine ziliondoa sifa fulani za kikusanyaji/kisahihishaji hitilafu, kufuta marejeleo ya muunganishaji/upachikaji, kubadilisha majina ya rasilimali na kuweka viraka kwenye maelezo ya toleo. Badilisha upya mbegu za majina, msimbo usiotumika na nyenzo za usimbaji fiche kwa kila ujenzi unaojitegemea: kubadilisha maandishi yaliyosimbwa huondoa baiti thabiti, lakini decryptor thabiti au muundo wa mabadiliko unaotambulika wenyewe ni sahihi ya kutambulisha.<sup>[[8]](#references)</sup>
 
-#### Sawazisha tasks zinazobadilika na payload
+#### <span class="translation-source-anchor" id="keep-dynamic-tasks-synchronized-with-the-payload"></span>Sawazisha kazi zinazobadilika na sehemu ya malipo
 
-Apollo inaweza ku-compile source ya task upande wa server, kutuma baiti za DLL na kuzipakia kwa kutumia `Assembly.Load()`. Mara tu public types za base agent zinapobadilishwa majina, tasks za baadaye zinazo-compile dhidi ya API asilia hazitatatuliwa tena. Chukulia rename map iliyosafirishwa kama artifact ya ABI inayohusishwa na payload mahususi:<sup>[[8]](#references)</sup>
+Apollo inaweza kukusanya msimbo chanzo wa kazi kwenye seva, kutuma baiti za DLL na kuzipakia kwa kutumia `Assembly.Load()`. Baada ya aina za umma za wakala msingi kubadilishwa majina, kazi zinazofuata zilizokusanywa dhidi ya API asilia hazitatatuliwa tena. Chukulia ramani ya majina iliyohamishwa kama kifaa cha ABI kinachohusu sehemu mahususi ya malipo:<sup>[[8]](#references)</sup>
 
-1. Unganisha map na muktadha wa type na kitambulisho halisi cha payload/build.
-2. Kwa kila build ya task, pata map hiyo na uandike upya mti wa source wa muda.
-3. Andika upya marejeleo yaliyotatuliwa pekee ya namespace, type, nested/generic type, field na property, kisha u-compile dhidi ya assembly iliyounganishwa na kufichwa.
-4. Kataa map zinazokosekana au zisizolingana kabla ya kuwasilisha task, na ufanye jaribio la uanzishaji baada ya compilation.
+1. Fungamanisha ramani na muktadha wa aina na kitambulisho halisi cha sehemu ya malipo/ujenzi.
+2. Kwa kila ujenzi wa kazi, pata ramani hiyo na uandike upya mti wa msimbo chanzo wa muda.
+3. Andika upya marejeleo yaliyotatuliwa pekee ya nafasi za majina, aina, aina zilizopachikwa/jumla, sehemu na sifa, kisha kusanya dhidi ya makusanyo yaliyounganishwa yaliyofifishwa.
+4. Kataa ramani zinazokosekana au zisizolingana kabla ya kuwasilisha kazi, na fanya jaribio la uanzishaji baada ya ukusanyaji.
 
-Kubadilisha maandishi yote bila kuchagua si salama, kwa sababu kitambulishi kinaweza pia kutokea ndani ya string, tamko la local, member access, framework type au namespace isiyohusiana. Ikiwa text/regex rewriter itatumika, linda miktadha hiyo waziwazi na ifanyie regression test kila schema ya map au pass ya kubadilisha majina inapobadilika.<sup>[[8]](#references)</sup>
+Kubadilisha maandishi yote bila kuchambua muktadha si salama, kwa sababu kitambulishi kinaweza pia kupatikana kwenye mfuatano wa maandishi, tamko la kigezo cha ndani, ufikiaji wa mshiriki, aina ya mfumo au nafasi ya majina isiyohusiana. Ikiwa mwandikaji upya wa maandishi/regex ataendelea kutumika, linda miktadha hiyo waziwazi na ujaribu tena kila mara muundo wa ramani au hatua ya kubadilisha majina inapobadilika.<sup>[[8]](#references)</sup>
 
-#### Fanya mikataba ya reflection isitegemee namespace
+#### <span class="translation-source-anchor" id="make-reflection-contracts-namespace-independent"></span>Fanya mikataba ya uakisi isitegemee nafasi ya majina
 
-Discovery code inayokagua `t.FullName.StartsWith("Tasks.")` hufanya namespace kuwa muhimu na hushindwa baada ya namespace remapping. Fanya discovery kwa kutumia uhusiano thabiti wa type badala yake, huku ukihifadhi majina ya command class ikiwa dispatch bado inatumia `t.Name`:<sup>[[8]](#references)</sup>
+Msimbo wa ugunduzi unaokagua `t.FullName.StartsWith("Tasks.")` hufanya nafasi ya majina kuwa ya lazima na hushindwa baada ya kubadilisha nafasi za majina. Badala yake, gundua kwa kutumia uhusiano thabiti wa aina, huku ukihifadhi majina ya madarasa ya amri ikiwa utumaji bado unatumia `t.Name`:<sup>[[8]](#references)</sup>
 
 ```csharp
 foreach (Type t in _tasksAsm.GetExportedTypes())
@@ -166,66 +184,66 @@ foreach (Type t in _tasksAsm.GetExportedTypes())
 }
 ```
 
-Dumisha allowlist iliyo wazi ya majina yanayoonekana kupitia reflection, sehemu za serializer, entry point na API za assemblies tofauti ambazo hazipaswi kubadilishwa majina. Mwishowe, decompile matokeo kwa kutumia ILSpy/dnSpy, kagua uwakilishi wa faili na wa memory, na ujaribu kila njia ya command/loader katika EDR lab; build inayoanza kwa mafanikio bado inaweza kuwa na tasks zilizoharibika kwa sababu ya kubadilishwa majina, au tabia inayotambuliwa baada tu ya kutekelezwa.<sup>[[8]](#references)</sup>
+Dumisha orodha iliyo wazi ya majina yanayoonekana kwa uakisi, sehemu za kisanishi, sehemu za kuanzia na API za makusanyo mbalimbali ambazo hazipaswi kubadilishwa majina. Hatimaye, chambua matokeo kwa ILSpy/dnSpy, kagua uwakilishi wa faili na wa kumbukumbu, na jaribu kila njia ya amri/kisakinishi kwenye maabara ya EDR; ujenzi unaoanza kwa mafanikio bado unaweza kuwa na kazi zilizoharibika kutokana na kubadilishwa majina, au tabia inayotambuliwa baada tu ya kutekelezwa.<sup>[[8]](#references)</sup>
 
-Agent hii ina commands nyingi zinazoufanya ufanane sana na Beacon ya Cobalt Strike, pamoja na ziada kadhaa. Miongoni mwa hizo, inasaidia:
+Wakala huyu ana amri nyingi zinazomfanya afanane sana na Beacon ya Cobalt Strike, pamoja na nyongeza kadhaa. Miongoni mwazo, anasaidia:
 
-### Vitendo vya kawaida
+### <span class="translation-source-anchor" id="common-actions"></span>Vitendo vya kawaida
 
-- `cat`: Chapisha yaliyomo kwenye faili
-- `cd`: Badilisha working directory ya sasa
+- `cat`: Chapisha maudhui ya faili
+- `cd`: Badilisha saraka ya sasa ya kazi
 - `cp`: Nakili faili kutoka eneo moja hadi jingine
-- `ls`: Orodhesha faili na directories katika directory ya sasa au path maalum
-- `ifconfig`: Pata adapta na interfaces za mtandao
-- `netstat`: Pata maelezo ya miunganisho ya TCP na UDP
-- `pwd`: Chapisha working directory ya sasa
-- `ps`: Orodhesha michakato inayoendeshwa kwenye mfumo lengwa (pamoja na maelezo ya ziada)
-- `jobs`: Orodhesha jobs zote zinazoendeshwa zinazohusiana na tasking ya muda mrefu
+- `ls`: Orodhesha faili na saraka katika saraka ya sasa au njia iliyobainishwa
+- `ifconfig`: Pata adapta na violesura vya mtandao
+- `netstat`: Pata maelezo kuhusu miunganisho ya TCP na UDP
+- `pwd`: Chapisha njia ya saraka ya sasa ya kazi
+- `ps`: Orodhesha michakato inayoendelea kwenye mfumo lengwa (pamoja na maelezo ya ziada)
+- `jobs`: Orodhesha kazi zote zinazoendelea zinazohusiana na kazi zinazoendeshwa kwa muda mrefu
 - `download`: Pakua faili kutoka kwenye mfumo lengwa hadi kwenye mashine ya ndani
 - `upload`: Pakia faili kutoka kwenye mashine ya ndani hadi kwenye mfumo lengwa
-- `reg_query`: Uliza funguo na thamani za registry kwenye mfumo lengwa
-- `reg_write_value`: Andika thamani mpya kwenye ufunguo maalum wa registry
-- `sleep`: Badilisha muda wa kusubiri wa agent, unaoamua ni mara ngapi hukagua mawasiliano na seva ya Mythic
-- Na nyingine nyingi; tumia `help` kuona orodha kamili ya commands zinazopatikana.
+- `reg_query`: Tafuta funguo na thamani za sajili kwenye mfumo lengwa
+- `reg_write_value`: Andika thamani mpya kwenye ufunguo maalum wa sajili
+- `sleep`: Badilisha muda wa kusubiri wa wakala, unaobainisha mara ngapi huwasiliana na seva ya Mythic
+- Na nyingine nyingi; tumia `help` kuona orodha kamili ya amri zinazopatikana.
 
-### Kupandisha haki
+### <span class="translation-source-anchor" id="privilege-escalation"></span>Kuongeza mamlaka
 
-- `getprivs`: Washa privileges nyingi iwezekanavyo kwenye token ya thread ya sasa
-- `getsystem`: Fungua handle kwa winlogon na unakili token, hivyo kupandisha privileges hadi kiwango cha SYSTEM
-- `make_token`: Unda logon session mpya na uitumie kwa agent, kuruhusu kuiga mtumiaji mwingine
-- `steal_token`: Chukua token ya msingi kutoka kwa mchakato mwingine, kuruhusu agent kuiga mtumiaji wa mchakato huo
-- `pth`: Shambulio la Pass-the-Hash, linalomruhusu agent kujithibitisha kama mtumiaji kwa kutumia NTLM hash yake bila kuhitaji nenosiri lisilosimbwa
-- `mimikatz`: Tekeleza commands za Mimikatz ili kutoa credentials, hashes na taarifa nyingine nyeti kutoka kwenye memory au hifadhidata ya SAM
-- `rev2self`: Rejesha token ya agent kwenye token yake ya msingi, hivyo kushusha privileges hadi kiwango cha awali
-- `ppid`: Badilisha mchakato mzazi wa jobs za post-exploitation kwa kubainisha process ID mpya ya mzazi, ili kudhibiti vyema muktadha wa utekelezaji wa job
-- `printspoofer`: Tekeleza commands za PrintSpoofer ili kukwepa hatua za usalama za print spooler, na kuruhusu kupandisha privileges au kutekeleza code
-- `dcsync`: Sawazisha funguo za Kerberos za mtumiaji kwenye mashine ya ndani, na kuruhusu kuvunja nenosiri offline au kufanya mashambulizi zaidi
-- `ticket_cache_add`: Ongeza ticket ya Kerberos kwenye logon session ya sasa au iliyobainishwa, na kuruhusu kutumia tena ticket au kuiga mtumiaji
+- `getprivs`: Washa mamlaka mengi iwezekanavyo kwenye tokeni ya uzi wa sasa
+- `getsystem`: Fungua kishikio cha winlogon na uinakili tokeni, hivyo kuongeza mamlaka hadi kiwango cha SYSTEM
+- `make_token`: Unda kipindi kipya cha kuingia na kukitumia kwa wakala, ili kuwezesha kujifanya mtumiaji mwingine
+- `steal_token`: Iba tokeni msingi kutoka kwa mchakato mwingine, ili wakala aweze kujifanya mtumiaji wa mchakato huo
+- `pth`: Shambulio la Pass-the-Hash, linalomwezesha wakala kuthibitisha utambulisho kama mtumiaji kwa kutumia heshi yake ya NTLM bila kuhitaji nenosiri la maandishi wazi
+- `mimikatz`: Tekeleza amri za Mimikatz ili kutoa vitambulisho, heshi na taarifa nyingine nyeti kutoka kwenye kumbukumbu au hifadhidata ya SAM
+- `rev2self`: Rejesha tokeni ya wakala kwenye tokeni yake msingi, na hivyo kupunguza mamlaka hadi kiwango cha awali
+- `ppid`: Badilisha mchakato mzazi wa kazi za baada ya unyonyaji kwa kubainisha kitambulisho kipya cha mchakato mzazi, ili kudhibiti vyema zaidi muktadha wa utekelezaji wa kazi
+- `printspoofer`: Tekeleza amri za PrintSpoofer ili kukwepa hatua za usalama za print spooler, na hivyo kuwezesha kuongeza mamlaka au kutekeleza msimbo
+- `dcsync`: Sawazisha funguo za Kerberos za mtumiaji kwenye mashine ya ndani, ili kuruhusu kuvunja nenosiri bila mtandao au kufanya mashambulizi zaidi
+- `ticket_cache_add`: Ongeza tiketi ya Kerberos kwenye kipindi cha sasa cha kuingia au kipindi maalum, ili kuruhusu kutumia tena tiketi au kujifanya mtumiaji mwingine
 
-### Utekelezaji wa michakato
+### <span class="translation-source-anchor" id="process-execution"></span>Utekelezaji wa michakato
 
-- `assembly_inject`: Huruhusu kuingiza .NET assembly loader kwenye mchakato wa mbali
-- `blockdlls`: Zuia DLL ambazo hazijasainiwa na Microsoft zisipakiwe kwenye jobs za post-exploitation
-- `execute_assembly`: Tekeleza .NET assembly katika muktadha wa agent
-- `execute_coff`: Tekeleza faili la COFF kwenye memory, na kuruhusu code iliyokusanywa kutekelezwa ndani ya memory
-- `execute_pe`: Tekeleza executable isiyosimamiwa (PE)
-- `keylog_inject`: Ingiza keylogger kwenye mchakato mwingine na utiririshe mibofyo ya vitufe hadi kwenye mwonekano wa keylog wa Mythic
-- `screenshot` / `screenshot_inject`: Nasa desktop ya sasa moja kwa moja au
-  kwa kuingiza screenshot assembly kwenye mchakato/session lengwa
-- `get_injection_techniques`: Onyesha mbinu za injection zinazopatikana na iliyochaguliwa kwa sasa
-- `inline_assembly`: Tekeleza .NET assembly kwenye AppDomain ya muda, na kuruhusu code kutekelezwa kwa muda bila kuathiri mchakato mkuu wa agent
+- `assembly_inject`: Huruhusu kuingiza kipakiaji cha .NET assembly kwenye mchakato wa mbali
+- `blockdlls`: Zuia DLL zisizosainiwa na Microsoft kupakiwa kwenye kazi za baada ya unyonyaji
+- `execute_assembly`: Hutekeleza .NET assembly katika muktadha wa wakala
+- `execute_coff`: Hutekeleza faili ya COFF kwenye kumbukumbu, na kuruhusu msimbo uliokusanywa kutekelezwa humo
+- `execute_pe`: Hutekeleza programu inayoweza kutekelezwa isiyodhibitiwa (PE)
+- `keylog_inject`: Huongeza programu ya kunasa mibofyo ya vitufe kwenye mchakato mwingine na kutuma mibofyo hiyo kwenye mwonekano wa kumbukumbu ya vitufe wa Mythic
+- `screenshot` / `screenshot_inject`: Piga picha ya skrini ya eneo-kazi la sasa moja kwa moja au
+  kwa kuingiza assembly ya kupiga picha ya skrini kwenye mchakato/kipindi lengwa
+- `get_injection_techniques`: Onyesha mbinu zinazopatikana za kuingiza msimbo na ile iliyochaguliwa kwa sasa
+- `inline_assembly`: Hutekeleza .NET assembly katika AppDomain ya muda, na kuruhusu msimbo kutekelezwa kwa muda bila kuathiri mchakato mkuu wa wakala
 - `register_assembly`: Sajili .NET assembly kwa ajili ya utekelezaji wa baadaye
-- `register_file`: Sajili faili kwenye cache ya agent kwa ajili ya `execute_*` au tasking ya PowerShell ya baadaye
-- `run`: Tekeleza binary kwenye mfumo lengwa, ukitumia PATH ya mfumo kutafuta executable
-- `set_injection_technique`: Badilisha primitive ya injection inayotumiwa na jobs za post-exploitation
-- `shinject`: Ingiza shellcode kwenye mchakato wa mbali, na kuruhusu utekelezaji wa code yoyote ndani ya memory
-- `inject`: Ingiza shellcode ya agent kwenye mchakato wa mbali, na kuruhusu code ya agent kutekelezwa ndani ya memory
-- `spawn`: Anzisha session mpya ya agent ndani ya executable iliyobainishwa, na kuruhusu shellcode kutekelezwa katika mchakato mpya
-- `spawnto_x64` na `spawnto_x86`: Badilisha binary chaguomsingi inayotumiwa na jobs za post-exploitation iwe path iliyobainishwa badala ya kutumia `rundll32.exe` bila params, ambayo huacha dalili nyingi sana.
+- `register_file`: Sajili faili kwenye akiba ya wakala kwa ajili ya baadaye ya `execute_*` au kazi za PowerShell
+- `run`: Hutekeleza programu jozi kwenye mfumo lengwa, kwa kutumia PATH ya mfumo kutafuta programu hiyo
+- `set_injection_technique`: Badilisha mbinu ya msingi ya kuingiza msimbo inayotumiwa na kazi za baada ya unyonyaji
+- `shinject`: Huongeza shellcode kwenye mchakato wa mbali, na kuruhusu msimbo wowote kutekelezwa ndani ya kumbukumbu
+- `inject`: Huongeza shellcode ya wakala kwenye mchakato wa mbali, na kuruhusu msimbo wa wakala kutekelezwa ndani ya kumbukumbu
+- `spawn`: Huanzisha kipindi kipya cha wakala katika programu inayoweza kutekelezwa iliyobainishwa, na kuruhusu shellcode kutekelezwa katika mchakato mpya
+- `spawnto_x64` na `spawnto_x86`: Badilisha programu jozi chaguomsingi inayotumiwa katika kazi za baada ya unyonyaji iwe njia iliyobainishwa badala ya kutumia `rundll32.exe` bila vigezo, jambo ambalo huvutia mno.
 
 ### Mythic Forge
 
-Hii huruhusu **kupakia** faili za COFF/BOF kutoka Mythic Forge, ambayo ni hifadhi ya payloads na tools zilizokusanywa awali zinazoweza kutekelezwa kwenye mfumo lengwa. Kwa commands zote zinazoweza kupakiwa, itawezekana kutekeleza vitendo vya kawaida ndani ya mchakato wa sasa wa agent kama BOFs (kwa kawaida zikiwa na OPSEC bora kuliko kuanzisha mchakato tofauti).
+Hii huruhusu **kupakia faili za COFF/BOF** kutoka Mythic Forge, hazina ya mizigo na zana zilizokusanywa awali zinazoweza kutekelezwa kwenye mfumo lengwa. Kwa amri zote zinazoweza kupakiwa, itawezekana kutekeleza shughuli za kawaida kwa kuziendesha kama BOF ndani ya mchakato wa sasa wa wakala (kwa kawaida kwa OPSEC bora kuliko kuanzisha mchakato tofauti).
 
 Anza kuzisakinisha kwa:
 
@@ -233,118 +251,138 @@ Anza kuzisakinisha kwa:
 ./mythic-cli install github https://github.com/MythicAgents/forge.git
 ```
 
-Kisha, tumia `forge_collections` kuonyesha modules za COFF/BOF kutoka Mythic Forge ili uweze kuzichagua na kuzisakia kwenye memory ya agent kwa ajili ya execution. Kwa chaguo-msingi, collections 2 zifuatazo huongezwa kwenye Apollo:
+Kisha, tumia `forge_collections` kuonyesha moduli za COFF/BOF kutoka Mythic Forge ili uweze kuzichagua na kuzipakia kwenye kumbukumbu ya wakala kwa ajili ya utekelezaji. Kwa chaguomsingi, mikusanyo 2 ifuatayo huongezwa kwenye Apollo:
 
 - `forge_collections {"collectionName":"SharpCollection"}`
 - `forge_collections {"collectionName":"SliverArmory"}`
 
-Baada ya module moja kusakiwa, itaonekana kwenye orodha kama command nyingine, kwa mfano `forge_bof_sa-whoami` au `forge_bof_sa-netuser`.
+Baada ya moduli kupakiwa, itaonekana kwenye orodha kama amri nyingine, kwa mfano `forge_bof_sa-whoami` au `forge_bof_sa-netuser`.
 
-Kwa BOFs, kumbuka kwamba Forge **haipitishi tu mfuatano mmoja tambarare wa argument** kwenda kwa Apollo. Hupanga BOF parameters katika format ya typed-array ya Mythic, kisha huzipitisha kwenye flow ya `execute_coff` ya Apollo. Ikiwa BOF iliyosakiwa kupitia Forge inafanya kazi kwa namna isiyo ya kawaida, kagua aina za argument za BOF zinazotarajiwa na entrypoint badala ya kuangalia tu command line uliyoandika. Pia kumbuka kwamba loader mpya zaidi ya BOF ya Apollo ilibadilisha ushughulikiaji wa argument ikilinganishwa na builds za zamani sana za enzi ya 2.3.1, kwa hiyo BOFs zilizopitwa na wakati au collections za zamani zinaweza kushindwa kwa sababu tu matarajio ya marshaling yalibadilika.
+Kwa BOF, kumbuka kuwa Forge **hai** pitishi tu mfuatano mmoja wa hoja usiogawanywa
+ kwa Apollo. Hupanga vigezo vya BOF katika umbizo la safu yenye aina za Mythic na kisha
+ huvipeleka kwenye mtiririko wa `execute_coff` wa Apollo. Ikiwa BOF iliyopakiwa kupitia Forge itafanya kazi
+ kwa namna isiyo ya kawaida, kagua aina za hoja za BOF zinazotarajiwa / sehemu ya kuingilia badala ya kuangalia tu
+ mstari wa amri uliouandika. Pia kumbuka kuwa kipakiaji kipya zaidi cha BOF cha Apollo kilibadilisha
+ ushughulikiaji wa hoja ikilinganishwa na matoleo ya zamani sana ya enzi ya 2.3.1, kwa hiyo BOF zilizopitwa na wakati au
+ mikusanyo ya zamani inaweza kushindwa kwa sababu tu matarajio ya uwasilishaji wa data yalibadilika.
 
-### Utekelezaji wa PowerShell na scripting
+### <span class="translation-source-anchor" id="powershell--scripting-execution"></span>Utekelezaji wa PowerShell na uandishi wa hati
 
-- `powershell_import`: Huleta script mpya ya PowerShell (.ps1) kwenye cache ya agent ili itekelezwe baadaye
-- `powershell`: Hutekeleza command ya PowerShell katika muktadha wa agent, na kuruhusu scripting na automation ya hali ya juu
-- `powerpick`: Huingiza loader assembly ya PowerShell kwenye process ya kujitolea, kisha hutekeleza command ya PowerShell (bila logging ya powershell).
-- `psinject`: Hutekeleza PowerShell katika process iliyobainishwa, na kuruhusu scripts kutekelezwa kwa kulenga muktadha wa process nyingine
-- `shell`: Hutekeleza command ya shell katika muktadha wa agent, sawa na kuendesha command kwenye cmd.exe
+- `powershell_import`: Huleta hati mpya ya PowerShell (.ps1) kwenye akiba ya wakala kwa ajili ya utekelezaji wa baadaye
+- `powershell`: Hutekeleza amri ya PowerShell katika muktadha wa wakala, na kuruhusu uandishi wa hati na uotomatishaji wa hali ya juu
+- `powerpick`: Hudunga mkusanyiko wa kipakiaji cha PowerShell kwenye mchakato wa kutupwa na kutekeleza amri ya PowerShell (bila kuweka kumbukumbu za PowerShell).
+- `psinject`: Hutekeleza PowerShell katika mchakato uliobainishwa, na kuruhusu utekelezaji lengwa wa hati katika muktadha wa mchakato mwingine
+- `shell`: Hutekeleza amri ya shell katika muktadha wa wakala, sawa na kuendesha amri katika cmd.exe
 
-### Lateral Movement
+### <span class="translation-source-anchor" id="lateral-movement"></span>Uhamishaji wa pembeni
 
-- `jump_psexec`: Hutumia mbinu ya PsExec kufanya lateral movement kwenda kwa host mpya kwa kunakili kwanza executable ya Apollo agent (apollo.exe) na kisha kuitekeleza.
-- `jump_wmi`: Hutumia mbinu ya WMI kufanya lateral movement kwenda kwa host mpya kwa kunakili kwanza executable ya Apollo agent (apollo.exe) na kisha kuitekeleza.
-- `link` na `unlink`: Huunda na kuvunja viungo vya P2P (kwa mfano kupitia SMB/TCP) kati ya callbacks.
-- `wmiexecute`: Hutekeleza command kwenye mfumo wa ndani au remote uliobainishwa kwa kutumia WMI, na inaruhusu credentials za impersonation.
-- `net_dclist`: Hupata orodha ya domain controllers za domain iliyobainishwa, na kusaidia kutambua malengo yanayowezekana kwa lateral movement.
-- `net_localgroup`: Huorodhesha makundi ya ndani kwenye computer iliyobainishwa; hutumia localhost kwa chaguo-msingi ikiwa hakuna computer iliyobainishwa.
-- `net_localgroup_member`: Hupata uanachama wa kundi la ndani kwa kundi lililobainishwa kwenye computer ya ndani au remote, na kuruhusu enumeration ya watumiaji katika makundi mahususi.
-- `net_shares`: Huorodhesha shares za remote na ufikikaji wake kwenye computer iliyobainishwa, na kusaidia kutambua malengo yanayowezekana kwa lateral movement.
-- `socks`: Huwasha proxy inayotii SOCKS 5 kwenye mtandao lengwa, na kuruhusu tunneling ya traffic kupitia host iliyoathiriwa. Inaoana na zana kama proxychains.
-- `rpfwd`: Huanza kusikiliza kwenye port iliyobainishwa kwenye host lengwa na kuelekeza traffic kupitia Mythic hadi IP na port ya remote, na kuruhusu ufikiaji wa mbali wa services kwenye mtandao lengwa.
-- `listpipes`: Huorodhesha named pipes zote kwenye mfumo wa ndani, ambazo zinaweza kusaidia lateral movement au privilege escalation kupitia kuingiliana na mifumo ya IPC.
+- `jump_psexec`: Hutumia mbinu ya PsExec kuhamia pembeni hadi kwenye seva pangishi mpya kwa kunakili kwanza programu inayotekelezeka ya wakala wa Apollo (apollo.exe) na kisha kuitekeleza.
+- `jump_wmi`: Hutumia mbinu ya WMI kuhamia pembeni hadi kwenye seva pangishi mpya kwa kunakili kwanza programu inayotekelezeka ya wakala wa Apollo (apollo.exe) na kisha kuitekeleza.
+- `link` na `unlink`: Huunda na kukatisha viungo vya P2P (kwa mfano kupitia SMB/TCP) kati ya miito ya mrejesho.
+- `wmiexecute`: Hutekeleza amri kwenye mfumo wa ndani au mfumo wa mbali uliobainishwa kwa kutumia WMI, kwa kutumia kitambulisho cha hiari kwa ajili ya kuiga utambulisho.
+- `net_dclist`: Hurejesha orodha ya vidhibiti vya kikoa kwa kikoa kilichobainishwa, ambayo husaidia kutambua walengwa wanaoweza kufaa kwa uhamishaji wa pembeni.
+- `net_localgroup`: Huorodhesha vikundi vya ndani kwenye kompyuta iliyobainishwa; hutumia kompyuta ya ndani kama chaguomsingi ikiwa hakuna kompyuta iliyobainishwa.
+- `net_localgroup_member`: Hurejesha uanachama wa kikundi cha ndani kwa kikundi kilichobainishwa kwenye kompyuta ya ndani au ya mbali, na kuruhusu kuorodhesha watumiaji katika vikundi maalum.
+- `net_shares`: Huorodhesha rasilimali zilizoshirikiwa za mbali na ufikikaji wake kwenye kompyuta iliyobainishwa, jambo linalosaidia kutambua walengwa wanaoweza kufaa kwa uhamishaji wa pembeni.
+- `socks`: Huwasha proksi inayooana na SOCKS 5 kwenye mtandao lengwa, na kuruhusu kuelekeza trafiki kupitia seva pangishi iliyoathiriwa. Inaoana na zana kama proxychains.
+- `rpfwd`: Huanza kusikiliza kwenye kituo kilichobainishwa kwenye seva pangishi lengwa na kuelekeza trafiki kupitia Mythic hadi kwenye IP na kituo cha mbali, na kuruhusu ufikiaji wa mbali wa huduma kwenye mtandao lengwa.
+- `listpipes`: Huorodhesha mabomba yote yenye majina kwenye mfumo wa ndani, ambayo yanaweza kusaidia katika uhamishaji wa pembeni au upandishaji wa ruhusa kwa kuingiliana na mifumo ya IPC.
 
-Kwa primitive za kiwango cha chini za WMI execution zinazotumiwa na `jump_wmi` au `wmiexecute`, angalia [WmiExec](lateral-movement/wmiexec.md). Kwa mifumo mipana zaidi ya pivoting, angalia [Tunneling and Port Forwarding](../generic-hacking/tunneling-and-port-forwarding.md).
+Kwa primitives za kiwango cha chini za utekelezaji wa WMI zinazotumiwa na `jump_wmi` au `wmiexecute`, angalia [WmiExec](lateral-movement/wmiexec.md). Kwa mifumo mipana zaidi ya pivoting, angalia [Tunneling and Port Forwarding](../generic-hacking/tunneling-and-port-forwarding.md).
 
-### Commands Mbalimbali
-- `help`: Huonyesha maelezo ya kina kuhusu commands mahususi au maelezo ya jumla kuhusu commands zote zinazopatikana kwenye agent.
-- `clear`: Huweka tasks kuwa 'cleared' ili agents zisiweze kuzichukua. Unaweza kubainisha `all` ili kusafisha tasks zote au `task Num` ili kusafisha task mahususi.  
+### <span class="translation-source-anchor" id="miscellaneous-commands"></span>Amri Mbalimbali
+- `help`: Huonyesha maelezo ya kina kuhusu amri mahususi au maelezo ya jumla kuhusu amri zote zinazopatikana kwenye wakala.
+- `clear`: Huweka alama ya 'cleared' kwenye kazi ili mawakala wasiweze kuzichukua. Unaweza kubainisha `all` ili kufuta kazi zote au `task Num` ili kufuta kazi mahususi.  
 
 
-## [Poseidon Agent](https://github.com/MythicAgents/poseidon)
+## <span class="translation-source-anchor" id="poseidon-agent"></span>[Wakala wa Poseidon](https://github.com/MythicAgents/poseidon)
 
-Poseidon ni agent ya Golang inayocompile kuwa executables za **Linux na macOS**.
+Poseidon ni wakala wa Golang unaokusanywa kuwa vitekelezi vya **Linux na macOS** .
 
 ```bash
 ./mythic-cli install github https://github.com/MythicAgents/poseidon.git
 ```
 
-### Maelezo ya sasa ya build/profile
+### <span class="translation-source-anchor" id="current-buildprofile-notes-1"></span>Maelezo ya sasa ya build/profile
 
 - Build za sasa za Poseidon hulenga Linux na macOS kwenye `x86_64` na `arm64`.
-- Miundo ya matokeo inayotumika inajumuisha executable za native pamoja na matokeo ya mtindo wa shared library kama `dylib` na `so`.
-- Poseidon inasaidia `http`, `websocket`, `tcp`, na `dynamichttp`, na builders za sasa zina mipangilio ya multi-egress kama `egress_order` na viwango vya failover.
-- Metadata ya uwezo wa sasa ya Poseidon pia inatangaza browser scripts, file/process browser integration, interactive tasking, keylogging, screenshots, Push C2, SOCKS, rpfwd, na P2P, hivyo inaweza kufanya kazi kama pivot node halisi ya Linux/macOS badala ya remote shell rahisi tu.
-- Chaguo za wakati wa build kama `proxy_bypass` na `garble` zinafaa kuchunguzwa unapohitaji tabia safi zaidi ya mtandao au obfuscation ya ziada ya Go binary.
-- `pty` ni mojawapo ya amri mpya zenye manufaa zaidi kwa Linux/macOS, kwa kuwa hufungua PTY shirikishi na inaweza kufichua port upande wa Mythic kwa mwingiliano kamili zaidi wa terminal bila kutumia njia ya zamani ya `sleep 0` + SOCKS.
-- Nyaraka za sasa za Poseidon zinavutia hasa kwa tradecraft inayohusu sana macOS: `jxa` huendesha JavaScript for Automation ndani ya memory, `screencapture` hunasa desktop ya mtumiaji aliyeingia, `clipboard_monitor` hutiririsha mabadiliko ya pasteboard, `execute_library` hupakia dylib ya ndani na kuita function kutoka humo, na `libinject` hulazimisha process ya mbali kupakia dylib iliyo kwenye diski.
-- Kwa kazi zinazoendelea kwa muda mrefu, kumbuka kuwa Poseidon huendesha kazi za post-exploitation katika goroutines/threads zinazoshirikiana badala ya kuweza kusimamishwa kwa nguvu. Nyaraka pia zinasema wazi kuwa kwa sasa hakuna obfuscation ya agent iliyojengewa ndani, kwa hiyo tradecraft ya kiwango cha build/profile ina umuhimu zaidi kuliko ilivyo kwa implants za kibiashara zilizofanyiwa obfuscation nzito.
+- Miundo ya matokeo inayotumika inajumuisha vitekelezi asilia pamoja na matokeo ya mtindo wa maktaba zilizoshirikiwa kama vile `dylib` na `so`.
+- Poseidon inatumia `http`, `websocket`, `tcp`, na `dynamichttp`, na builders za sasa hutoa mipangilio ya egress nyingi kama vile `egress_order` na viwango vya failover.
+- Metadata ya sasa ya uwezo wa Poseidon pia hutangaza hati za kivinjari, muunganisho wa kivinjari wa faili/mchakato, uendeshaji wa kazi shirikishi, kurekodi vitufe, picha za skrini, Push C2, SOCKS, rpfwd, na P2P, hivyo inaweza kutumika kama nodi halisi ya pivot ya Linux/macOS badala ya kuwa shell rahisi ya mbali tu.
+- Chaguo za wakati wa build kama vile `proxy_bypass` na `garble` zinafaa kuchunguzwa unapohitaji tabia safi zaidi ya mtandao au ufichaji wa ziada wa binary ya Go.
+- `pty` ni mojawapo ya amri mpya zenye manufaa zaidi kwa urahisi wa matumizi katika shughuli za Linux/macOS
+  kwa sababu hufungua PTY shirikishi na inaweza kufichua mlango upande wa Mythic
+  kwa mwingiliano kamili zaidi wa terminal bila kutumia njia ya zamani ya `sleep 0`
+  + kuzunguka tatizo la SOCKS.
+- Nyaraka za sasa za Poseidon zinavutia hasa kwa mbinu za macOS
+  : `jxa` hutekeleza JavaScript for Automation kwenye kumbukumbu,
+  `screencapture` hunasa eneo-kazi la mtumiaji aliyeingia, `clipboard_monitor` hutiririshamabadiliko ya pasteboard, `execute_library` hupakia dylib ya ndani na kuita
+  kitendaji kutoka humo, na `libinject` hulazimisha mchakato wa mbali kupakia dylib iliyo kwenye diski
+  .
+- Kwa kazi zinazodumu kwa muda mrefu, kumbuka kwamba Poseidon hutekeleza shughuli za baada ya unyonyaji
+  katika goroutines/threads zinazoshirikiana badala ya zile zinazoweza kusitishwa kwa lazima. Pia
+  nyaraka zinabainisha wazi kwamba kwa sasa hakuna ufichaji wa wakala uliojengewa ndani
+  , kwa hiyo mbinu za kiwango cha build/profile zina umuhimu zaidi kuliko kwa implant za kibiashara zilizofichwa sana
+  .
 
-Kwa tradecraft mahususi ya macOS kuhusu shughuli zinazotumia Mythic, matumizi mabaya ya JAMF, au mawazo ya MDM-as-C2, angalia [macOS Red Teaming](../macos-hardening/macos-red-teaming/README.md).
+Kwa mbinu za macOS zinazohusu shughuli zinazoendeshwa na Mythic, matumizi mabaya ya JAMF, au mawazo ya MDM-kama-C2, angalia [Red Teaming ya macOS](../macos-hardening/macos-red-teaming/README.md).
 
-Inapotumika kwenye Linux au macOS, ina baadhi ya amri za kuvutia:
+Inapotumiwa kwenye Linux au macOS, ina baadhi ya amri zinazovutia:
 
-### Vitendo vya kawaida
+### <span class="translation-source-anchor" id="common-actions-1"></span>Vitendo vya Kawaida
 
-- `cat`: Chapisha yaliyomo kwenye faili
-- `cd`: Badilisha working directory ya sasa
-- `chmod`: Badilisha ruhusa za faili
-- `config`: Tazama config ya sasa na taarifa za host
+- `cat`: Huchapisha yaliyomo kwenye faili
+- `cd`: Hubadilisha saraka ya sasa ya kufanya kazi
+- `chmod`: Hubadilisha ruhusa za faili
+- `config`: Tazama usanidi wa sasa na maelezo ya mwenyeji
 - `cp`: Nakili faili kutoka eneo moja hadi jingine
-- `curl`: Tekeleza ombi moja la web ukiwa na headers na method za hiari
-- `upload`: Pakia faili kwenye target
-- `download`: Pakua faili kutoka kwenye mfumo wa target hadi kwenye mashine ya ndani
-- Na mengine mengi
+- `curl`: Tuma ombi moja la wavuti ukitumia vichwa na mbinu za hiari
+- `upload`: Pakia faili kwenye lengwa
+- `download`: Pakua faili kutoka kwenye mfumo lengwa hadi kwenye mashine ya ndani
+- Na mengi zaidi
 
-### Tafuta taarifa nyeti
+### <span class="translation-source-anchor" id="search-sensitive-information"></span>Tafuta Taarifa Nyeti
 
-- `triagedirectory`: Tafuta faili zinazovutia ndani ya directory kwenye host, kama faili nyeti au credentials.
-- `getenv`: Pata environment variables zote za sasa.
+- `triagedirectory`: Tafuta faili za kuvutia ndani ya saraka kwenye mwenyeji, kama vile faili nyeti au vitambulisho.
+- `getenv`: Pata vigeu vyote vya mazingira vya sasa.
 
-### Tradecraft mahususi ya macOS
+### <span class="translation-source-anchor" id="macos-specific-tradecraft"></span>Mbinu mahususi za macOS
 
-- `jxa`: Tekeleza JavaScript for Automation ndani ya memory kupitia `OSAScript`, jambo linalofaa kwa post-exploitation ya native ya macOS bila kuweka faili tofauti za script.
-- `clipboard_monitor`: Kagua pasteboard na kuripoti mabadiliko kwa Mythic, jambo linalofaa kwa workflows za wizi wa credentials/token zinazotegemea copy/paste.
-- `screencapture`: Nasa desktop ya mtumiaji kwenye macOS.
-- `execute_library`: Pakia dylib kutoka kwenye diski na uite function maalum iliyofanyiwa export.
-- `libinject`: Ingiza stub ya shellcode inayolazimisha process nyingine ya macOS kupakia dylib kutoka kwenye diski.
-- `persist_launchd`: Unda persistence ya LaunchAgent / LaunchDaemon moja kwa moja kutoka kwa agent.
+- `jxa`: Tekeleza JavaScript for Automation kwenye kumbukumbu kupitia `OSAScript`, ambayo ni
+  muhimu kwa shughuli za baada ya unyonyaji za macOS asilia bila kuweka faili za
+  hati tofauti.
+- `clipboard_monitor`: Kagua ubao wa kunakili mara kwa mara na uripoti mabadiliko kwa Mythic,
+  jambo linalofaa kwa shughuli za kuiba vitambulisho/tokeni zinazotegemea kunakili na kubandika.
+- `screencapture`: Piga picha ya eneo-kazi la mtumiaji kwenye macOS.
+- `execute_library`: Pakia dylib kutoka kwenye diski na uite kitendakazi mahususi kilichohamishwa.
+- `libinject`: Ingiza kipande cha shellcode kinacholazimisha mchakato mwingine wa macOS kupakia dylib kutoka kwenye diski.
+- `persist_launchd`: Unda udumishaji wa LaunchAgent / LaunchDaemon moja kwa moja kutoka kwa wakala.
 
-### Sogea kwa upande
+### <span class="translation-source-anchor" id="move-laterally"></span>Hamia upande mwingine
 
-- `ssh`: Tumia SSH kuingia kwenye host kwa credentials zilizobainishwa na ufungue PTY bila kuanzisha ssh.
-- `sshauth`: Tumia SSH kuingia kwenye host(s) zilizobainishwa kwa credentials zilizobainishwa. Unaweza pia kutumia hii kutekeleza amri maalum kwenye host za mbali kupitia SSH au kutumia SCP kunakili faili.
-- `link_tcp`: Unganisha na agent nyingine kupitia TCP, kuruhusu mawasiliano ya moja kwa moja kati ya agents.
-- `link_webshell`: Unganisha na agent kwa kutumia webshell P2P profile, kuruhusu ufikiaji wa mbali wa web interface ya agent.
-- `rpfwd`: Anzisha au simamisha Reverse Port Forward, ili kuruhusu ufikiaji wa mbali wa services kwenye mtandao wa target.
-- `socks`: Anzisha au simamisha proxy ya SOCKS5 kwenye mtandao wa target, ili kuruhusu traffic kupitishwa kupitia host iliyoathiriwa. Inaoana na zana kama proxychains.
-- `portscan`: Changanua host(s) kutafuta ports zilizo wazi, jambo linalofaa kutambua targets zinazowezekana za lateral movement au mashambulizi zaidi.
+- `ssh`: Unganisha kwa SSH kwenye mwenyeji ukitumia vitambulisho vilivyoteuliwa na ufungue PTY bila kuanzisha ssh.
+- `sshauth`: Unganisha kwa SSH kwenye mwenyeji/wenyeji maalum ukitumia vitambulisho vilivyoteuliwa. Unaweza pia kutumia hii kutekeleza amri mahususi kwenye wenyeji wa mbali kupitia SSH au kunakili faili kwa SCP.
+- `link_tcp`: Unganisha na wakala mwingine kupitia TCP, ili kuruhusu mawasiliano ya moja kwa moja kati ya mawakala.
+- `link_webshell`: Unganisha na wakala ukitumia wasifu wa P2P wa webshell, ili kuruhusu ufikiaji wa mbali wa kiolesura cha wavuti cha wakala.
+- `rpfwd`: Anzisha au simamisha usambazaji wa mlango wa kurudi nyuma, ili kuruhusu ufikiaji wa mbali wa huduma kwenye mtandao lengwa.
+- `socks`: Anzisha au simamisha seva mbadala ya SOCKS5 kwenye mtandao lengwa, ili kuruhusu kuelekeza trafiki kupitia mwenyeji aliyeathiriwa. Inaoana na zana kama proxychains.
+- `portscan`: Changanua mwenyeji/wenyeji ili kupata milango iliyo wazi; ni muhimu kwa kutambua walengwa wanaoweza kufaa kwa uhamaji wa pembeni au mashambulizi zaidi.
 
-### Utekelezaji wa process
+### <span class="translation-source-anchor" id="process-execution-1"></span>Utekelezaji wa mchakato
 
-- `shell`: Tekeleza amri moja ya shell kupitia /bin/sh, ili kuruhusu utekelezaji wa moja kwa moja wa amri kwenye mfumo wa target.
-- `run`: Tekeleza amri kutoka kwenye diski pamoja na arguments, ili kuruhusu utekelezaji wa binaries au scripts kwenye mfumo wa target.
-- `pty`: Fungua PTY shirikishi, ili kuruhusu mwingiliano wa moja kwa moja na shell kwenye mfumo wa target.
+- `shell`: Tekeleza amri moja ya shell kupitia /bin/sh, ili kuruhusu utekelezaji wa amri moja kwa moja kwenye mfumo lengwa.
+- `run`: Tekeleza amri kutoka kwenye diski pamoja na hoja zake, ili kuruhusu utekelezaji wa faili za programu au hati kwenye mfumo lengwa.
+- `pty`: Fungua PTY shirikishi, ili kuruhusu mwingiliano wa moja kwa moja na shell kwenye mfumo lengwa.
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Matrix ya Vipengele vya Mythic Community Agent](https://mythicmeta.github.io/overview/agent_matrix.html)
-- [2] [README ya Apollo](https://github.com/MythicAgents/Apollo/blob/master/README.md)
-- [3] [Vivutio vya Mythic v3.2: Interactive Tasking, Push C2, na Dynamic File Browser](https://posts.specterops.io/mythic-v3-2-highlights-interactive-tasking-push-c2-and-dynamic-file-browser-7035065e2b3d)
-- [4] [Browser Scripts - Nyaraka za Mythic](https://docs.mythic-c2.net/operational-pieces/browser-scripts)
-- [5] [Mabadiliko ya Mythic 3.3->3.4](https://docs.mythic-c2.net/updating/mythic-3.3-greater-than-3.4-updates)
-- [6] [Kuboresha Red Team Ops kwa kutumia Vipengele Vilivyofichika vya Mythic: Browser Scripting](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
-- [7] [Elastic protections-artifacts: Sheria za YARA za Multi_Trojan_Mythic](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
-- [8] [Kutoka Fork hadi Framework: Mambo Tuliyojifunza Kuhusu Agent Invasion kwa Kurekebisha Apollo](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
+- [1] [Jedwali la Vipengele vya Ajenti wa Jumuiya ya Mythic](https://mythicmeta.github.io/overview/agent_matrix.html)
+- [2] [FAILI YA README ya Apollo](https://github.com/MythicAgents/Apollo/blob/master/README.md)
+- [3] [Mambo Muhimu ya Mythic v3.2: Uwekaji Kazi Shirikishi, Push C2 na Kivinjari cha Faili Kinachobadilika](https://posts.specterops.io/mythic-v3-2-highlights-interactive-tasking-push-c2-and-dynamic-file-browser-7035065e2b3d)
+- [4] [Hati za Kivinjari - Nyaraka za Mythic](https://docs.mythic-c2.net/operational-pieces/browser-scripts)
+- [5] [Masasisho ya Mythic 3.3->3.4](https://docs.mythic-c2.net/updating/mythic-3.3-greater-than-3.4-updates)
+- [6] [Kuboresha Operesheni za Timu Nyekundu kwa Hazina Zilizofichwa za Mythic: Kuandika Hati za Kivinjari](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
+- [7] [Vipengee vya Ulinzi vya Elastic: Kanuni za YARA za Multi_Trojan_Mythic](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
+- [8] [Kutoka Fork hadi Mfumo: Tulichojifunza kwa Kurekebisha Apollo Kuhusu Uvamizi wa Ajenti](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
 
 {{#include ../banners/hacktricks-training.md}}

@@ -1,50 +1,50 @@
-# Telephony tapsrv Arbitrary DWORD Write to RCE (TAPI Server Mode)
+# <span class="translation-source-anchor" id="telephony-tapsrv-arbitrary-dword-write-to-rce-tapi-server-mode"></span>Uandikaji Holela wa DWORD kupitia tapsrv hadi RCE (Hali ya Seva ya TAPI)
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Wakati huduma ya Windows Telephony (TapiSrv, `tapisrv.dll`) imesanidiwa kama **TAPI server**, huweka wazi **interface ya `tapsrv` MSRPC kupitia named pipe ya `\pipe\tapsrv`** kwa SMB clients waliothibitishwa. CVE-2026-20931 katika uwasilishaji wa matukio ya asynchronous humwezesha attacker kubadilisha handle inayodaiwa kuwa ya mailslot kuwa **uandishi unaodhibitiwa wa bytes 4 kwenye faili iliyokuwepo awali na inayoweza kuandikwa na `NETWORK SERVICE`**. Chain iliyochapishwa hubadilisha orodha ya administrators wa Telephony, kisha kufikia upakiaji wa DLL unaohitaji administrator na kutekeleza kama `NETWORK SERVICE`.<sup>[[1]](#references)[[2]](#references)</sup>
+Huduma ya Windows Telephony (TapiSrv, `tapisrv.dll`) inaposanidiwa kama **seva ya TAPI**, hufichua kiolesura cha MSRPC cha **`tapsrv` kupitia bomba lenye jina la `\pipe\tapsrv`** kwa wateja wa SMB walioidhinishwa. CVE-2026-20931 katika uwasilishaji wa matukio ya kisawazishaji humwezesha mshambulizi kubadilisha kishikio kinachodaiwa kuwa cha mailslot kuwa **uandikaji unaodhibitiwa wa baiti 4 kwenye faili iliyokuwepo awali inayoweza kuandikwa na `NETWORK SERVICE`**. Mlolongo uliochapishwa hubadilisha orodha ya wasimamizi wa Telephony, kisha hufikia upakiaji wa DLL unaohitaji haki za msimamizi na kutekeleza kama `NETWORK SERVICE`.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## Attack Surface
+## <span class="translation-source-anchor" id="attack-surface"></span>Eneo la Mashambulizi
 
-- **Remote exposure only when enabled**: `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Telephony\Server\DisableSharing` lazima iruhusu sharing (au isanidiwe kupitia `TapiMgmt.msc` / `tcmsetup /c <server>`). Kwa default, `tapsrv` ni local-only.
-- Interface: MS-TRP (`tapsrv`) kupitia **SMB named pipe**, hivyo attacker anahitaji SMB auth halali.
-- Service account: `NETWORK SERVICE` (manual start, on-demand).<sup>[[1]](#references)</sup>
+- **Ufichuzi wa mbali hutokea tu ukiwezeshwa**: `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Telephony\Server\DisableSharing` lazima iruhusu kushiriki (au isanidiwe kupitia `TapiMgmt.msc` / `tcmsetup /c <server>`). Kwa chaguomsingi, `tapsrv` inapatikana kwenye kompyuta ya ndani pekee.
+- Kiolesura: MS-TRP (`tapsrv`) kupitia **bomba lenye jina la SMB**, kwa hiyo mshambulizi anahitaji uthibitishaji halali wa SMB.
+- Akaunti ya huduma: `NETWORK SERVICE` (huanzishwa mwenyewe, inapohitajika).<sup>[[1]](#references)</sup>
 
-## Primitive: Mailslot Path Confusion → Arbitrary DWORD Write
-- `ClientAttach(pszDomainUser, pszMachine, ...)` huanzisha uwasilishaji wa matukio ya async. Katika pull mode, service hufanya:
-```c
-CreateFileW(pszDomainUser, GENERIC_WRITE, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
-```
-bila kuthibitisha kuwa `pszDomainUser` ni mailslot path (`\\*\MAILSLOT\...`). Njia yoyote ya filesystem iliyopo na inayoweza kuandikwa na `NETWORK SERVICE` inakubaliwa.
-- Kila uandishi wa tukio la async huhifadhi **`DWORD` moja = `InitContext`** (inayodhibitiwa na attacker katika request inayofuata ya `Initialize`) kwenye handle iliyofunguliwa, na hivyo kutoa **write-what/write-where (4 bytes)**.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="primitive-mailslot-path-confusion--arbitrary-dword-write"></span>Uwezo wa msingi: Kuchanganya Njia ya Mailslot → Uandikaji Holela wa DWORD
+- `ClientAttach(pszDomainUser, pszMachine, ...)` huanzisha uwasilishaji wa matukio ya kisawazishaji. Katika hali ya kuvuta, huduma hufanya hivi:
+  ```c
+  CreateFileW(pszDomainUser, GENERIC_WRITE, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+  ```
+  bila kuthibitisha kuwa `pszDomainUser` ni njia ya mailslot (`\\*\MAILSLOT\...`). Njia yoyote **iliyopo katika mfumo wa faili** ambayo inaweza kuandikwa na `NETWORK SERVICE` hukubaliwa.
+- Kila uandikaji wa tukio la kisawazishaji huhifadhi **`DWORD` moja = `InitContext`** (inayodhibitiwa na mshambulizi katika ombi linalofuata la `Initialize`) kwenye kishikio kilichofunguliwa, na hivyo kuwezesha **kuandika kitu chochote/mahali popote (baiti 4)**.<sup>[[1]](#references)</sup>
 
-## Forcing Deterministic Writes
-1. **Open target file**: `ClientAttach` kwa `pszDomainUser = <existing writable path>` (kwa mfano, `C:\Windows\TAPI\tsec.ini`).
-2. Kwa kila `DWORD` ya kuandika, tekeleza RPC sequence hii dhidi ya `ClientRequest`:
-- `Initialize` (`Req_Func 47`): weka `InitContext = <4-byte value>` na `pszModuleName = DIALER.EXE` (au entry nyingine ya juu katika per-user priority list).
-- `LRegisterRequestRecipient` (`Req_Func 61`): `dwRequestMode = LINEREQUESTMODE_MAKECALL`, `bEnable = 1` (husajili line app na kuhesabu upya recipient mwenye priority ya juu zaidi).
-- `TRequestMakeCall` (`Req_Func 121`): hulazimisha `NotifyHighestPriorityRequestRecipient`, na kuzalisha tukio la async.
-- `GetAsyncEvents` (`Req_Func 0`): huondoa na kukamilisha uandishi.
-- `LRegisterRequestRecipient` tena kwa `bEnable = 0` (hu-unregister).
-- `Shutdown` (`Req_Func 86`) ili kuondoa line app.
-- Priority control: recipient wa “highest priority” huchaguliwa kwa kulinganisha `pszModuleName` dhidi ya `HKCU\Software\Microsoft\Windows\CurrentVersion\Telephony\HandoffPriorities\RequestMakeCall` (husomwa wakati wa kum-impersonate client). Ikihitajika, weka jina la module yako kupitia `LSetAppPriority` (`Req_Func 69`).
-- Faili **lazima iwepo tayari** kwa sababu `OPEN_EXISTING` inatumika. Kandideti za kawaida zinazoweza kuandikwa na `NETWORK SERVICE`: `C:\Windows\System32\catroot2\dberr.txt`, `C:\Windows\ServiceProfiles\NetworkService\AppData\Local\Temp\MpCmdRun.log`, `...\MpSigStub.log`.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="forcing-deterministic-writes"></span>Kulazimisha Uandikaji Utabirika
+1. **Fungua faili lengwa**: `ClientAttach` pamoja na `pszDomainUser = <existing writable path>` (k.m., `C:\Windows\TAPI\tsec.ini`).
+2. Kwa kila `DWORD` ya kuandika, tekeleza mfuatano huu wa RPC dhidi ya `ClientRequest`:
+   - `Initialize` (`Req_Func 47`): weka `InitContext = <4-byte value>` na `pszModuleName = DIALER.EXE` (au ingizo jingine lililo juu kwenye orodha ya kipaumbele ya kila mtumiaji).
+   - `LRegisterRequestRecipient` (`Req_Func 61`): `dwRequestMode = LINEREQUESTMODE_MAKECALL`, `bEnable = 1` (husajili programu ya laini na kukokotoa upya mpokeaji aliyepewa kipaumbele cha juu zaidi).
+   - `TRequestMakeCall` (`Req_Func 121`): hulazimisha `NotifyHighestPriorityRequestRecipient`, na hivyo kuzalisha tukio la kisawazishaji.
+   - `GetAsyncEvents` (`Req_Func 0`): ondoa foleni/kamilisha uandikaji.
+   - `LRegisterRequestRecipient` tena pamoja na `bEnable = 0` (batilisha usajili).
+   - `Shutdown` (`Req_Func 86`) ili kusitisha programu ya laini.
+- Udhibiti wa kipaumbele: mpokeaji wa “kipaumbele cha juu zaidi” huchaguliwa kwa kulinganisha `pszModuleName` na `HKCU\Software\Microsoft\Windows\CurrentVersion\Telephony\HandoffPriorities\RequestMakeCall` (husomwa wakati wa kujifanya mteja). Ikihitajika, ongeza jina la moduli yako kupitia `LSetAppPriority` (`Req_Func 69`).
+- Faili **lazima iwe tayari ipo** kwa sababu `OPEN_EXISTING` hutumika. Faili za kawaida zinazoweza kuandikwa na `NETWORK SERVICE`: `C:\Windows\System32\catroot2\dberr.txt`, `C:\Windows\ServiceProfiles\NetworkService\AppData\Local\Temp\MpCmdRun.log`, `...\MpSigStub.log`.<sup>[[1]](#references)</sup>
 
-## From DWORD Write to RCE inside TapiSrv
-1. **Jipe Telephony “admin”**: lenga `C:\Windows\TAPI\tsec.ini` na uongeze `[TapiAdministrators]\r\n<DOMAIN\\user>=1` kwa kutumia 4-byte writes zilizo hapo juu. Anzisha session **mpya** (`ClientAttach`) ili service isome tena INI na kuweka `ptClient->dwFlags |= 9` kwa account yako.
-2. **Admin-only DLL load**: tuma `GetUIDllName` ukiwa na `dwObjectType = TUISPIDLL_OBJECT_PROVIDERID` na toa path kupitia `dwProviderFilenameOffset`. Kwa administrators, service hufanya `LoadLibrary(path)` kisha kuita export `TSPI_providerUIIdentify`:
-- Hufanya kazi na UNC paths zinazoelekea Windows SMB share halisi; baadhi ya attacker SMB servers hushindwa kwa `ERROR_SMB_GUEST_LOGON_BLOCKED`.
-- Alternative: pakua DLL ya local polepole kwa kutumia primitive hiyo hiyo ya 4-byte write, kisha ipakie.
-3. **Payload**: export hutekelezwa chini ya `NETWORK SERVICE`. DLL ndogo inaweza kuendesha `cmd.exe /c whoami /all > C:\Windows\Temp\poc.txt` na kurudisha value isiyo ya zero (kwa mfano, `0x1337`) ili service i-unload DLL, ikithibitisha execution.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="from-dword-write-to-rce-inside-tapisrv"></span>Kutoka Uandikaji wa DWORD hadi RCE ndani ya TapiSrv
+1. **Jipe ruhusa za “msimamizi” wa Telephony**: lenga `C:\Windows\TAPI\tsec.ini` na uongeze `[TapiAdministrators]\r\n<DOMAIN\\user>=1` kwa kutumia uandishi wa baiti 4 ulioelezwa hapo juu. Anzisha kipindi **kipya** (`ClientAttach`) ili huduma isome tena INI na kuweka `ptClient->dwFlags |= 9` kwa akaunti yako.
+2. **Kupakia DLL kwa wasimamizi pekee**: tuma `GetUIDllName` ukiweka `dwObjectType = TUISPIDLL_OBJECT_PROVIDERID` na utoe njia kupitia `dwProviderFilenameOffset`. Kwa wasimamizi, huduma hutekeleza `LoadLibrary(path)` kisha huita export `TSPI_providerUIIdentify`:
+   - Hufanya kazi na njia za UNC zinazoelekeza kwenye sehemu halisi ya kushiriki ya Windows SMB; baadhi ya seva za SMB za washambuliaji hushindwa kwa hitilafu ya `ERROR_SMB_GUEST_LOGON_BLOCKED`.
+   - Njia mbadala: weka DLL ya ndani taratibu kwa kutumia primitive ileile ya uandishi wa baiti 4, kisha ipakie.
+3. **Mzigo wa malipo**: export hutekelezwa chini ya `NETWORK SERVICE`. DLL ya msingi inaweza kuendesha `cmd.exe /c whoami /all > C:\Windows\Temp\poc.txt` na kurudisha thamani isiyo sifuri (kwa mfano, `0x1337`) ili huduma iondoe DLL kwenye kumbukumbu, na hivyo kuthibitisha utekelezaji.<sup>[[1]](#references)</sup>
 
-## Hardening / Detection Notes
-- Sakinisha Microsoft security update ya CVE-2026-20931. Pia zima TAPI server mode isipokuwa inahitajika na zuia remote access kwa `\pipe\tapsrv`.
-- Tekeleza uthibitishaji wa mailslot namespace (`\\*\MAILSLOT\`) kabla ya kufungua paths zinazotolewa na client.
-- Imarisha ACLs za `C:\Windows\TAPI\tsec.ini` na fuatilia mabadiliko; toa alert kuhusu calls za `GetUIDllName` zinazopakia paths zisizo za default.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="hardening--detection-notes"></span>Vidokezo vya Kuimarisha Usalama / Ugunduzi
+- Sakinisha sasisho la usalama la Microsoft la CVE-2026-20931. Kando na hilo, zima hali ya seva ya TAPI isipohitajika na uzuie ufikiaji wa mbali kwa `\pipe\tapsrv`.
+- Tekeleza uthibitishaji wa nafasi ya majina ya mailslot (`\\*\MAILSLOT\`) kabla ya kufungua njia zilizotolewa na mteja.
+- Weka ACL za `C:\Windows\TAPI\tsec.ini` kuwa na vizuizi vikali na ufuatilie mabadiliko; toa tahadhari kwa miito ya `GetUIDllName` inayopakia njia zisizo chaguomsingi.<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Who’s on the line? Exploiting RCE in Windows Telephony Service (CVE-2026-20931)](https://swarm.ptsecurity.com/whos-on-the-line-exploiting-rce-in-windows-telephony-service/)
-- [2] [Microsoft Security Response Center — CVE-2026-20931](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20931)
+- [1] [Nani yuko kwenye simu? Kutumia vibaya RCE katika Huduma ya Telephony ya Windows (CVE-2026-20931)](https://swarm.ptsecurity.com/whos-on-the-line-exploiting-rce-in-windows-telephony-service/)
+- [2] [Kituo cha Majibu ya Usalama cha Microsoft — CVE-2026-20931](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-20931)
 
 {{#include ../../banners/hacktricks-training.md}}

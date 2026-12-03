@@ -1,58 +1,60 @@
-# Admin Protection Bypasses via UIAccess
+# <span class="translation-source-anchor" id="admin-protection-bypasses-via-uiaccess"></span>Kukwepa Ulinzi wa Msimamizi kupitia UIAccess
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Muhtasari
-- Windows AppInfo hufichua njia ya ndani ya `RAiLaunchAdminProcess` inayotumika kuanzisha UIAccess applications kwa ajili ya accessibility. UIAccess huruhusu interaction iliyochaguliwa kuvuka mipaka ya User Interface Privilege Isolation (UIPI); si bypass ya jumla ya kila process-security boundary.<sup>[[1]](#references)[[3]](#references)</sup>
-- Kuwasha UIAccess moja kwa moja kunahitaji `NtSetInformationToken(TokenUIAccess)` pamoja na **SeTcbPrivilege**, hivyo low-priv callers hutegemea service. Service hufanya checks tatu kwenye binary lengwa kabla ya kuweka UIAccess:
-- Embedded manifest ina `uiAccess="true"`.
-- Imesainiwa na certificate yoyote inayoaminika na Local Machine root store (hakuna sharti la EKU/Microsoft).
-- Iko kwenye administrator-only path kwenye system drive (kwa mfano, `C:\Windows`, `C:\Windows\System32`, `C:\Program Files`, huku subpaths maalum zinazoweza kuandikwa zikiondolewa).
-- `RAiLaunchAdminProcess` haifanyi consent prompt kwa UIAccess launches (vinginevyo accessibility tooling haingeweza kuendesha prompt).<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="overview"></span>Muhtasari
+- AppInfo ya Windows hufichua njia ya ndani ya `RAiLaunchAdminProcess` inayotumika kuanzisha programu za UIAccess kwa ajili ya ufikivu. UIAccess huruhusu mwingiliano uliochaguliwa kuvuka mipaka ya User Interface Privilege Isolation (UIPI); si njia ya jumla ya kukwepa kila mpaka wa usalama wa mchakato.<sup>[[1]](#references)[[3]](#references)</sup>
+- Kuwasha UIAccess moja kwa moja kunahitaji `NtSetInformationToken(TokenUIAccess)` pamoja na **SeTcbPrivilege**, hivyo wapigaji walio na haki ndogo hutegemea huduma hiyo. Huduma hukagua faili lengwa mara tatu kabla ya kuweka UIAccess:
+  - Manifesti iliyopachikwa ina `uiAccess="true"`.
+  - Imesainiwa na cheti chochote kinachoaminika katika hifadhi ya mizizi ya Kompyuta ya Ndani (hakuna sharti la EKU/Microsoft).
+  - Iko katika njia ya hifadhi ya mfumo inayoweza kuandikwa na wasimamizi pekee (kwa mfano, `C:\Windows`, `C:\Windows\System32`, `C:\Program Files`, bila kujumuisha njia ndogo maalum zinazoweza kuandikwa).
+- `RAiLaunchAdminProcess` haionyeshi kidokezo cha idhini kwa uanzishaji wa UIAccess (vinginevyo zana za ufikivu zisingeweza kuendesha kidokezo hicho).<sup>[[1]](#references)</sup>
 
-## Token shaping na integrity levels
-- Checks zikifaulu, AppInfo **hunakili caller token**, huwezesha UIAccess, na huongeza Integrity Level (IL):
-- Limited admin user (user yuko kwenye Administrators lakini anaendesha filtered) ➜ **High IL**.
-- Non-admin user ➜ IL huongezwa kwa **+16 levels** hadi kikomo cha **High** (System IL haigawiwi kamwe).
-- Ikiwa caller token tayari ina UIAccess, IL huachwa bila kubadilishwa.
-- Mbinu ya “Ratchet”: UIAccess process inaweza kujizima UIAccess, kujianzisha tena kupitia `RAiLaunchAdminProcess`, na kupata nyongeza nyingine ya +16 IL. Medium➜High inahitaji relaunch 255 (inaonekana wazi, lakini inafanya kazi).<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="token-shaping-and-integrity-levels"></span>Uundaji wa tokeni na viwango vya uadilifu
+- Ukaguzi ukifaulu, AppInfo **hunakili tokeni ya mpigaji**, huwasha UIAccess na kuinua Kiwango cha Uadilifu (IL):
+  - Mtumiaji msimamizi mwenye haki chache (mtumiaji yuko katika Administrators lakini anaendesha kwa kichujio) ➜ **IL ya Juu**.
+  - Mtumiaji asiye msimamizi ➜ IL huongezwa kwa **viwango +16** hadi kikomo cha **Juu** (IL ya Mfumo haikabidhiwi kamwe).
+  - Ikiwa tokeni ya mpigaji tayari ina UIAccess, IL hubaki bila kubadilika.
+- Mbinu ya “ratchet”: mchakato wa UIAccess unaweza kuzima UIAccess yenyewe, kuanzisha upya kupitia `RAiLaunchAdminProcess`, na kupata ongezeko lingine la IL la +16. Kutoka Kati➜Juu kunahitaji uanzishaji upya mara 255 (kunavuta hisia, lakini hufanya kazi).<sup>[[1]](#references)</sup>
 
-## Kwa nini UIAccess huwezesha Admin Protection escape
-- UIAccess huruhusu lower-IL process kutuma window messages kwa higher-IL windows (ikivuka UIPI filters). Katika **equal IL**, classic UI primitives kama `SetWindowsHookEx` **huruhusu code injection/DLL loading** ndani ya process yoyote inayomiliki window (ikiwemo **message-only windows** zinazotumiwa na COM).
-- Admin Protection huanzisha UIAccess process kwa utambulisho wa **limited user** lakini katika **High IL**, bila prompt. Baada ya arbitrary code kuendeshwa ndani ya High-IL UIAccess process hiyo, attacker anaweza ku-inject kwenye High-IL processes nyingine kwenye desktop (hata zikiwa za users tofauti), na kuvunja separation iliyokusudiwa.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="why-uiaccess-enables-an-admin-protection-escape"></span>Kwa nini UIAccess huwezesha kukwepa Ulinzi wa Msimamizi
+- UIAccess huruhusu mchakato wenye IL ya chini kutuma ujumbe wa dirisha kwa madirisha yenye IL ya juu (kwa kukwepa vichujio vya UIPI). Katika **IL sawa**, mbinu za kawaida za kiolesura kama `SetWindowsHookEx` **huruhusu kuingiza msimbo/kupakia DLL** katika mchakato wowote unaomiliki dirisha (ikiwemo **madirisha ya ujumbe pekee** yanayotumiwa na COM). 
+- Ulinzi wa Msimamizi huanzisha mchakato wa UIAccess kwa kutumia **utambulisho wa mtumiaji mwenye haki chache** lakini katika **IL ya Juu**, bila taarifa. Mara tu msimbo wowote unapotekelezwa ndani ya mchakato huo wa UIAccess wenye IL ya Juu, mshambuliaji anaweza kuingiza msimbo katika michakato mingine yenye IL ya Juu kwenye eneo-kazi (hata ikiwa ni ya watumiaji tofauti), na kuvunja utenganisho uliokusudiwa.<sup>[[1]](#references)</sup>
 
-## HWND-to-process handle primitive (`GetProcessHandleFromHwnd` / `NtUserGetWindowProcessHandle`)
-- Kwenye Windows 10 1803+ API ilihamishiwa Win32k (`NtUserGetWindowProcessHandle`) na inaweza kufungua process handle kwa kutumia `DesiredAccess` iliyotolewa na caller. Kernel path hutumia `ObOpenObjectByPointer(..., KernelMode, ...)`, ambayo hupita normal user-mode access checks.<sup>[[2]](#references)</sup>
-- Preconditions kwa vitendo: target window lazima iwe kwenye desktop hiyo hiyo, na UIPI checks lazima zipite. Kihistoria, caller mwenye UIAccess angeweza kupita UIPI failure na bado kupata kernel-mode handle (ilirekebishwa kama CVE-2023-41772).
-- Historical impact: window handle ikawa **capability** ya process access kama `PROCESS_DUP_HANDLE`, `PROCESS_VM_READ`, `PROCESS_VM_WRITE`, au `PROCESS_VM_OPERATION` ambayo caller hangeweza kupata kwa kawaida. Kabla ya documented fixes, hii ingeweza kuvuka sandbox na protected-process boundaries wakati target ilipowasilisha window, ikiwemo message-only window.<sup>[[2]](#references)</sup>
-- Practical abuse flow: enumerate au locate HWNDs (kwa mfano, `EnumWindows`/`FindWindowEx`), tambua PID inayomiliki (`GetWindowThreadProcessId`), ita `GetProcessHandleFromHwnd`, kisha tumia handle iliyorejeshwa kwa memory read/write au code-hijack primitives.
-- Post-fix behavior: UIAccess haitoi tena kernel-mode opens wakati wa UIPI failure, na allowed access rights zimewekewa mipaka ya legacy hook set; Windows 11 24H2 huongeza process-protection checks na safer paths zenye feature flags. Kuzima UIPI system-wide (`EnforceUIPI=0`) hudhoofisha protections hizi.<sup>[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="hwnd-to-process-handle-primitive-getprocesshandlefromhwnd--ntusergetwindowprocesshandle"></span>Mbinu ya kupata kishikio cha mchakato kupitia HWND (`GetProcessHandleFromHwnd` / `NtUserGetWindowProcessHandle`)
+- Katika Windows 10 1803 na matoleo mapya zaidi, API ilihamishiwa Win32k (`NtUserGetWindowProcessHandle`) na inaweza kufungua kishikio cha mchakato kwa kutumia `DesiredAccess` iliyotolewa na mpigaji. Njia ya kernel hutumia `ObOpenObjectByPointer(..., KernelMode, ...)`, inayokwepa ukaguzi wa kawaida wa ufikiaji wa hali ya mtumiaji.<sup>[[2]](#references)</sup>
+- Masharti ya awali kwa vitendo: dirisha lengwa lazima liwe kwenye eneo-kazi lilelile, na ukaguzi wa UIPI lazima ufaulu. Kihistoria, mpigaji mwenye UIAccess angeweza kukwepa kushindwa kwa ukaguzi wa UIPI na bado kupata kishikio cha hali ya kernel (kasoro iliyorekebishwa kama CVE-2023-41772).
+- Athari za kihistoria: kishikio cha dirisha kikawa **uwezo** wa kufikia mchakato, kwa mfano kwa `PROCESS_DUP_HANDLE`, `PROCESS_VM_READ`, `PROCESS_VM_WRITE`, au `PROCESS_VM_OPERATION`, ambao mpigaji hangeweza kuupata kwa kawaida. Kabla ya marekebisho yaliyotangazwa, jambo hili lingeweza kuvuka mipaka ya sandbox na michakato iliyolindwa ikiwa lengwa lilikuwa na dirisha, ikiwemo dirisha la ujumbe pekee.<sup>[[2]](#references)</sup>
+- Mtiririko wa vitendo wa unyanyasaji: orodhesha au tafuta HWNDs (kwa mfano, `EnumWindows`/`FindWindowEx`), tambua PID inayomiliki (`GetWindowThreadProcessId`), ita `GetProcessHandleFromHwnd`, kisha tumia kishikio kilichorejeshwa kusoma/kuandika kumbukumbu au kutumia mbinu za kuteka nyara msimbo.
+- Tabia baada ya marekebisho: UIAccess haitoi tena ruhusa ya kufungua katika hali ya kernel UIPI inapokataa ufikiaji, na haki za ufikiaji zinazoruhusiwa zimewekewa mipaka ya seti ya hook za zamani; Windows 11 24H2 huongeza ukaguzi wa ulinzi wa michakato na njia salama zaidi zinazowashwa kwa alama za vipengele. Kuzima UIPI katika mfumo mzima (`EnforceUIPI=0`) hudhoofisha ulinzi huu.<sup>[[2]](#references)</sup>
 
-## Udhaifu wa secure-directory validation (AppInfo `AiCheckSecureApplicationDirectory`)
-AppInfo hutatua supplied path kupitia `GetFinalPathNameByHandle` na kisha hutumia **string allow/deny checks** dhidi ya hardcoded roots/exclusions. Multiple bypass classes hutokana na validation hiyo rahisi:
-- **Directory named streams**: Excluded writable directories (kwa mfano, `C:\Windows\tracing`) zinaweza kubypass kwa named stream kwenye directory yenyewe, kwa mfano `C:\Windows\tracing:file.exe`. String checks huona `C:\Windows\` na hukosa excluded subpath.
-- **Writable file/directory ndani ya allowed root**: `CreateProcessAsUser` **haihitaji `.exe` extension**. Ku-overwrite writable file yoyote iliyo chini ya allowed root kwa executable payload hufanya kazi, au kunakili signed `uiAccess="true"` EXE kwenye writable subdirectory yoyote (kwa mfano, update leftovers kama `Tasks_Migrated` inapokuwepo) huiwezesha ipite secure-path check.
-- **MSIX ndani ya `C:\Program Files\WindowsApps` (fixed)**: Non-admins wangeweza kusakinisha signed MSIX packages ambazo ziliishia kwenye `WindowsApps`, ambayo haikuwa imeondolewa. Kuweka UIAccess binary ndani ya MSIX kisha kuizindua kupitia `RAiLaunchAdminProcess` kulitoa **promptless High-IL UIAccess process**. Microsoft ilipunguza tatizo kwa kuondoa path hii; `uiAccess` restricted MSIX capability yenyewe tayari inahitaji admin install.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="secure-directory-validation-weaknesses-appinfo-aichecksecureapplicationdirectory"></span>Udhaifu wa uthibitishaji wa saraka salama (AppInfo `AiCheckSecureApplicationDirectory`)
+AppInfo hutatua njia iliyotolewa kupitia `GetFinalPathNameByHandle` kisha hutumia **ukaguzi wa maandishi wa kuruhusu/kukataa** dhidi ya mizizi/isiyojumuishwa iliyowekwa moja kwa moja. Aina kadhaa za njia za kukwepa hutokana na uthibitishaji huo rahisi kupita kiasi:
+- **Mito yenye majina ya saraka**: Saraka za maandishi zinazoweza kuandikwa ambazo haziruhusiwi (kwa mfano, `C:\Windows\tracing`) zinaweza kukwepwa kwa kutumia mtiririko wenye jina kwenye saraka yenyewe, kwa mfano `C:\Windows\tracing:file.exe`. Ukaguzi wa maandishi huona `C:\Windows\` na kukosa njia ndogo isiyoruhusiwa.
+- **Faili/saraka inayoweza kuandikwa ndani ya mzizi unaoruhusiwa**: `CreateProcessAsUser` **haihitaji kiendelezi cha `.exe`**. Kufanya kazi kwa kubadilisha faili yoyote inayoweza kuandikwa chini ya mzizi unaoruhusiwa kwa mzigo wa programu inayotekelezeka, au kunakili EXE iliyotiwa sahihi yenye `uiAccess="true"` hadi kwenye saraka ndogo yoyote inayoweza kuandikwa (kwa mfano, mabaki ya masasisho kama `Tasks_Migrated` yanapokuwepo) huiruhusu kupita ukaguzi wa njia salama.
+- **MSIX ndani ya `C:\Program Files\WindowsApps` (imerekebishwa)**: Wasio wasimamizi wangeweza kusakinisha vifurushi vya MSIX vilivyotiwa sahihi ambavyo viliwekwa ndani ya `WindowsApps`, eneo ambalo halikuwa limeondolewa kwenye orodha. Kufunga programu inayoweza kutumia UIAccess ndani ya MSIX kisha kuizindua kupitia `RAiLaunchAdminProcess` kulizalisha **mchakato wa UIAccess wenye IL ya Juu bila kidokezo**. Microsoft ilipunguza hatari kwa kuondoa njia hii kwenye orodha; uwezo wenye vikwazo wa MSIX wa `uiAccess` wenyewe tayari unahitaji usakinishaji wa msimamizi.<sup>[[1]](#references)</sup>
 
-## Attack workflow (High IL bila prompt)
-1. Pata/jenga **signed UIAccess binary** (manifest `uiAccess="true"`). Kwa assessment halisi, test kwa trust material na paths zilizoidhinishwa waziwazi kwa lab; usiongeze attacker certificate kwenye Local Machine root store ya production machine.
-2. Iweke mahali ambapo AppInfo’s allowlist inaikubali (au tumia vibaya path-validation edge case/writable artifact kama ilivyoelezwa hapo juu).
-3. Ita `RAiLaunchAdminProcess` ili kuizindua **kimya** ikiwa na UIAccess + elevated IL.
-4. Kutoka kwenye High-IL foothold hiyo, lenga High-IL process nyingine kwenye desktop ukitumia **window hooks/DLL injection** au other same-IL primitives ili ku-compromise kikamilifu admin context.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="attack-workflow-high-il-without-a-prompt"></span>Mtiririko wa shambulio (IL ya Juu bila kidokezo)
+1. Pata/jenga **programu ya UIAccess iliyotiwa sahihi** (manifesto `uiAccess="true"`). Kwa tathmini halisi, jaribu kwa kutumia nyenzo za uaminifu na njia zilizoidhinishwa waziwazi kwa maabara; usiongeze cheti cha mshambuliaji kwenye hifadhi ya mizizi ya Local Machine ya mashine ya uzalishaji.
+2. Iweke mahali ambapo orodha ya ruhusa ya AppInfo inakubali (au tumia vibaya kasoro ya ukaguzi wa njia/kitu kilichobaki kinachoweza kuandikwa kama ilivyoelezwa hapo juu).
+3. Ita `RAiLaunchAdminProcess` ili kuizindua **bila kuonyesha kidokezo** , ikiwa na UIAccess pamoja na IL iliyoinuliwa.
+4. Kutoka kwenye nafasi hiyo ya IL ya Juu, lenga mchakato mwingine wa IL ya Juu kwenye eneo-kazi kwa kutumia **hook za madirisha/uingizaji wa DLL** au mbinu nyingine za IL sawa ili kuhujumu kikamilifu muktadha wa msimamizi.<sup>[[1]](#references)</sup>
 
-## Kuhesabu candidate writable paths
-Endesha PowerShell helper ili kugundua writable/overwritable objects ndani ya secure roots zinazoonekana kuwa salama, kwa mtazamo wa token iliyochaguliwa:<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="enumerating-candidate-writable-paths"></span>Kuhesabu njia zinazoweza kuandikwa zinazoweza kuwa wagombea
+Endesha zana saidizi ya PowerShell ili kugundua vitu vinavyoweza kuandikwa/kubadilishwa ndani ya mizizi inayodhaniwa kuwa salama, kwa mtazamo wa tokeni iliyochaguliwa:<sup>[[1]](#references)</sup>
+
 ```powershell
 $paths = "C:\\Windows","C:\\Program Files","C:\\Program Files (x86)"
 Get-AccessibleFile -Win32Path $paths -Access Execute,WriteData `
--DirectoryAccess AddFile -Recurse -ProcessId <PID>
+  -DirectoryAccess AddFile -Recurse -ProcessId <PID>
 ```
-- Endesha kama Administrator kwa mwonekano mpana zaidi; weka `-ProcessId` iwe mchakato wa low-priv ili kuakisi ufikiaji wa token hiyo.
-- Chuja kwa mikono ili kuondoa subdirectories zinazojulikana kuwa haziruhusiwi kabla ya kutumia candidates pamoja na `RAiLaunchAdminProcess`.
 
-## Zinazohusiana
+- Endesha kama Msimamizi ili kupata mwonekano mpana zaidi; weka `-ProcessId` kuwa mchakato wenye ruhusa ndogo ili kuiga ufikiaji wa tokeni hiyo.
+- Chuja mwenyewe ili kuondoa saraka ndogo zinazojulikana kuwa haziruhusiwi kabla ya kutumia wagombea pamoja na `RAiLaunchAdminProcess`.
 
-Secure Desktop accessibility registry propagation LPE (RegPwn):
+## <span class="translation-source-anchor" id="related"></span>Vinavyohusiana
+
+LPE ya uenezaji wa sajili ya ufikivu wa Secure Desktop (RegPwn):
 
 {{#ref}}
 secure-desktop-accessibility-registry-propagation-regpwn.md
@@ -60,8 +62,8 @@ secure-desktop-accessibility-registry-propagation-regpwn.md
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Kupita Ulinzi wa Administrator kwa Kutumia Vibaya UI Access](https://projectzero.google/2026/02/windows-administrator-protection.html)
+- [1] [Kukwepa Ulinzi wa Msimamizi kwa Kutumia Vibaya UI Access](https://projectzero.google/2026/02/windows-administrator-protection.html)
 - [2] [Uchambuzi wa Kina wa GetProcessHandleFromHwnd (GPHFH)](https://projectzero.google/2026/02/gphfh-deep-dive.html)
-- [3] [Microsoft Learn — Programu za UIAccess](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works#uiaccess-applications)
+- [3] [Microsoft Learn — programu za UIAccess](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works#uiaccess-applications)
 
 {{#include ../../banners/hacktricks-training.md}}

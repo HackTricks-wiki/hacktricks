@@ -1,157 +1,165 @@
-# Writable System PATH + DLL Hijacking Privilege Escalation
+# <span class="translation-source-anchor" id="writable-system-path--dll-hijacking-privilege-escalation"></span>Kuongezeka kwa Haki kwa Kutumia PATH ya Mfumo Inayoweza Kuandikwa + Utekaji wa DLL
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="introduction"></span>Utangulizi
 
-Ikiwa unaweza **kuandika kwenye directory iliyo katika `PATH` ya mfumo mzima** (si `PATH` ya mtumiaji wako pekee), unaweza kuweza **kuongeza privileges** kwenye mfumo.
+Ukiweza **kuandika kwenye saraka iliyo ndani ya `PATH` ya mfumo mzima** (si `PATH` ya mtumiaji wako tu), huenda ukaweza **kuongeza haki zako** kwenye mfumo.
 
-Hili linaweza kutumiwa vibaya kupitia **DLL hijacking** wakati service au process yenye privileges zaidi inapojaribu kupakia DLL ambayo haipo katika maeneo yake ya awali ya utafutaji, na hatimaye inatafuta kwenye directory ya mfumo iliyo katika `PATH` yenye ruhusa ya kuandikwa.
+Hili linaweza kutumiwa vibaya kupitia **utekaji wa DLL** wakati huduma au mchakato wenye haki za juu zaidi unapojaribu kupakia DLL ambayo haipo katika maeneo ya awali ya utafutaji, kisha hatimaye kutafuta kwenye saraka ya mfumo inayoweza kuandikwa iliyo kwenye `PATH`.
 
-Ingizo la Machine `PATH` lenye ruhusa ya kuandikwa ni **primitive** pekee, si uthibitisho wa code execution. Kwa application isiyopakiwa kama package inayotumia mpangilio wa kawaida wa utafutaji, `PATH` hufikiwa baada ya redirection, API sets, SxS, orodha ya loaded modules, KnownDLLs, application na Windows directories, pamoja na current directory. Full path au sera ya `LOAD_LIBRARY_SEARCH_*` / `SetDefaultDllDirectories` inaweza kuondoa kabisa matumizi ya `PATH`.<sup>[[4]](#references)</sup>
+Ingizo la Machine `PATH` linaloweza kuandikwa ni **mbinu ya msingi** tu, si uthibitisho wa utekelezaji wa msimbo. Kwa programu isiyofungashwa inayotumia mpangilio wa kawaida wa utafutaji, `PATH` hufikiwa baada ya uelekezaji upya, API sets, SxS, orodha ya moduli zilizopakiwa, KnownDLLs, saraka za programu na Windows, na saraka ya sasa. Njia kamili au sera ya `LOAD_LIBRARY_SEARCH_*` / `SetDefaultDllDirectories` inaweza kuondoa kabisa `PATH` kwenye utafutaji.<sup>[[4]](#references)</sup>
 
-Kwa maelezo zaidi kuhusu **DLL hijacking**, tazama:
+Kwa maelezo zaidi kuhusu **utekaji wa DLL**, tazama:
 
 {{#ref}}
 ./
 {{#endref}}
 
-## Privesc with DLL Hijacking
+## <span class="translation-source-anchor" id="privesc-with-dll-hijacking"></span>Kupata Haki za Juu kwa Kutumia Utekaji wa DLL
 
-### Finding a Missing DLL
+### <span class="translation-source-anchor" id="finding-a-missing-dll"></span>Kutafuta DLL Inayokosekana
 
-Kwanza, **tambua process** inayoendeshwa ikiwa na **privileges zaidi** ambayo hujaribu **kupakia DLL kutoka kwenye directory ya mfumo iliyo katika `PATH` yenye ruhusa ya kuandikwa**.
+Kwanza, **tambua mchakato** unaoendeshwa ukiwa na **haki za juu zaidi** na unaojaribu **kupakia DLL kutoka kwenye saraka ya mfumo inayoweza kuandikwa iliyo kwenye `PATH`**.
 
-Kumbuka kwamba technique hii inategemea ingizo la **Machine/System PATH**, si **User PATH** pekee. Kwa hiyo, kabla ya kutumia muda kwenye Procmon, inafaa kuorodhesha maingizo ya **Machine PATH** na kukagua ni yapi yenye ruhusa ya kuandikwa:<sup>[[1]](#references)</sup>
+Kumbuka kwamba mbinu hii hutegemea ingizo la **Machine/System PATH** , si **User PATH** yako pekee. Kwa hiyo, kabla ya kutumia muda kwenye Procmon, ni vyema kuorodhesha maingizo ya **Machine PATH** na kuangalia ni yapi yanayoweza kuandikwa:<sup>[[1]](#references)</sup>
+
 ```powershell
 $machinePath = [Environment]::GetEnvironmentVariable("Path", "Machine") -split ';' | Where-Object { $_ }
 $machinePath | ForEach-Object {
-$path = $_.Trim()
-if ($path) {
-Write-Host "`n[*] $path"
-icacls $path 2>$null
-}
+    $path = $_.Trim()
+    if ($path) {
+        Write-Host "`n[*] $path"
+        icacls $path 2>$null
+    }
 }
 ```
-Maandishi ya ACL yanaweza kupotosha kwa sababu uanachama wa group, deny ACEs, na ruhusa zilizorithiwa huathiri matokeo. Katika authorized test, create/delete probe hukagua **ufikiaji halisi wa token ya sasa** (ni intrusive na inaweza kuzalisha alerts):<sup>[[1]](#references)</sup>
+
+Maandishi ya ACL yanaweza kupotosha kwa sababu uanachama wa vikundi, ACE za kukataa ufikiaji na ruhusa zilizorithiwa huathiri matokeo. Katika jaribio lililoidhinishwa, kujaribu kuunda/kufuta hukagua **ufikiaji halisi wa tokeni ya sasa** (huingilia mfumo na kunaweza kutoa arifa):<sup>[[1]](#references)</sup>
+
 ```powershell
 $dirs = [Environment]::GetEnvironmentVariable('Path','Machine') -split ';' |
-ForEach-Object { [Environment]::ExpandEnvironmentVariables($_.Trim().Trim('"')) } |
-Where-Object { $_ } | Sort-Object -Unique
+    ForEach-Object { [Environment]::ExpandEnvironmentVariables($_.Trim().Trim('"')) } |
+    Where-Object { $_ } | Sort-Object -Unique
 foreach ($dir in $dirs) {
-if (-not (Test-Path -LiteralPath $dir -PathType Container)) { continue }
-$probe = Join-Path $dir ('.ht-write-' + [guid]::NewGuid().ToString('N') + '.tmp')
-try { [IO.File]::WriteAllBytes($probe, [byte[]]@()); Remove-Item -LiteralPath $probe -Force; "[WRITABLE] $dir" }
-catch { }
+    if (-not (Test-Path -LiteralPath $dir -PathType Container)) { continue }
+    $probe = Join-Path $dir ('.ht-write-' + [guid]::NewGuid().ToString('N') + '.tmp')
+    try { [IO.File]::WriteAllBytes($probe, [byte[]]@()); Remove-Item -LiteralPath $probe -Force; "[WRITABLE] $dir" }
+    catch { }
 }
 ```
-### Thibitisha `PATH` halisi ya target
 
-Machine `PATH` iliyosomwa kutoka kwenye registry ni data ya configuration; loader hutumia environment block ya **target process**. Kila process ina environment block yake, na child kwa kawaida hurithi nakala ya environment ya parent wake. Kwa hiyo, service inayofanya kazi kwa muda mrefu inaweza kuhifadhi value ya zamani, na service iliyoanzishwa kwa custom environment inaweza kutofautiana na value inayoonekana kwenye shell yako. Chukulia Procmon probe iliyozingatia directory halisi na target PID kuwa ukweli wa msingi; baada ya kubadilisha `PATH` kwenye lab, anzisha upya process tree husika au reboot kabla ya kuhitimisha kuwa lookup hiyo haitokei.<sup>[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="confirm-the-targets-effective-path"></span>Thibitisha `PATH` halisi inayotumiwa na lengwa
 
-Tatizo katika hali hizi ni kwamba processes hizo huenda tayari zinafanya kazi. Ili kutambua DLL ambazo services hujaribu ku-load lakini hushindwa, launch Procmon mapema iwezekanavyo (kabla processes hazijaanza), kisha:
+`PATH` ya Machine inayosomwa kutoka kwenye sajili ni data ya usanidi; kipakiaji hutumia kizuizi cha mazingira cha **mchakato lengwa**. Kila mchakato huwa na kizuizi chake cha mazingira, na kwa kawaida mtoto hurithi nakala ya mazingira ya mzazi wake. Kwa hiyo, huduma inayofanya kazi kwa muda mrefu inaweza kubaki na thamani ya zamani, na huduma iliyoanzishwa kwa mazingira maalum inaweza kuwa na thamani tofauti na ile inayoonekana kwenye ganda lako. Chukulia uchunguzi wa Procmon unaoonyesha PID lengwa ikijaribu kufikia saraka husika kuwa uthibitisho wa moja kwa moja; baada ya kubadilisha `PATH` kwenye maabara, anzisha upya mti wa michakato husika au washa upya kompyuta kabla ya kuhitimisha kuwa utafutaji huo haufanyiki.<sup>[[5]](#references)</sup>
+
+Tatizo katika hali hizi ni kwamba huenda michakato hiyo tayari inaendeshwa. Ili kutambua DLL ambazo huduma hujaribu kupakia lakini hushindwa, anzisha Procmon mapema iwezekanavyo (kabla ya michakato kuanza), kisha:
 
 > [!WARNING]
-> Kuongeza directory inayoweza kuandikwa na user kwenye Machine `PATH` **hutengeneza hali ya vulnerability**. Fanya hivi tu kwenye research VM iliyotengwa ili kubaini ni privileged processes zipi zinazofikia `PATH`; kwenye host inayofanyiwa assessment, monitor entry iliyopo inayoweza kuandikwa bila kubadilisha system configuration.<sup>[[1]](#references)</sup>
+> Kuongeza saraka inayoweza kuandikwa na mtumiaji kwenye Machine `PATH` **huunda hali inayoweza kudhulumiwa**. Fanya hivi katika mashine pepe ya utafiti iliyotengwa pekee ili kubaini ni michakato gani yenye haki za juu inayofikia `PATH`; kwenye mashine inayofanyiwa tathmini, fuatilia ingizo lililopo linaloweza kuandikwa bila kubadilisha usanidi wa mfumo.<sup>[[1]](#references)</sup>
 
-- **Unda** folder `C:\privesc_hijacking` na uongeze path `C:\privesc_hijacking` kwenye **System Path env variable**. Unaweza kufanya hivi **kwa mkono** au kwa kutumia **PS**:
+- **Unda** folda `C:\privesc_hijacking` na uongeze njia `C:\privesc_hijacking` kwenye **kigezo cha mazingira cha System Path**. Unaweza kufanya hivyo **kwa mkono** au kwa kutumia **PS**:
+
 ```bash
 # Set the folder path to create and check events for
 $folderPath = "C:\privesc_hijacking"
 
 # Create the folder if it does not exist
 if (!(Test-Path $folderPath -PathType Container)) {
-New-Item -ItemType Directory -Path $folderPath | Out-Null
+    New-Item -ItemType Directory -Path $folderPath | Out-Null
 }
 
 # Set the folder path in the System environment variable PATH
 $envPath = [Environment]::GetEnvironmentVariable("PATH", "Machine")
 if ($envPath -notlike "*$folderPath*") {
-$newPath = "$envPath;$folderPath"
-[Environment]::SetEnvironmentVariable("PATH", $newPath, "Machine")
+    $newPath = "$envPath;$folderPath"
+    [Environment]::SetEnvironmentVariable("PATH", $newPath, "Machine")
 }
 ```
-- Anzisha **`procmon`** na uende kwenye **`Options`** --> **`Enable boot logging`** kisha ubonyeze **`OK`** kwenye prompt.
-- Kisha, **reboot**. Kompyuta ikiwashwa upya, **`procmon`** itaanza **kurekodi** events mara moja.
-- Baada ya **Windows** **kuanza, tekeleza `procmon`** tena. Itakuambia kuwa imekuwa ikiendesha na **itakuuliza kama unataka kuhifadhi** events kwenye file. Jibu **yes** na **hifadhi events kwenye file**.
-- **Baada ya** **file** **kutengenezwa**, funga **`procmon`** window iliyofunguka na **ufungue events file**.
-- Ongeza **filters** hizi ili kupata DLL zote ambazo **process ilijaribu kupakia** kutoka kwenye writable System Path folder:
+
+- Fungua **`procmon`** na uende kwenye **`Options`** --> **`Enable boot logging`** , kisha ubofye **`OK`** kwenye ujumbe unaotokea.
+- Kisha, **washa upya kompyuta**. Kompyuta ikishaanzishwa upya, **`procmon`** itaanza **kurekodi** matukio mara moja.
+- Mara tu **Windows** **itakapokuwa imeanza, tekeleza `procmon`** tena. Itakuambia kwamba imekuwa ikiendeshwa na **kukuuliza ikiwa ungependa kuhifadhi** matukio kwenye faili. Jibu **ndiyo** na **uhifadhi matukio kwenye faili**.
+- **Baada ya** **faili** **kuundwa**, **funga** dirisha la **`procmon`** lililofunguliwa na **ufungue faili ya matukio**.
+- Ongeza **vichujio** hivi ili kupata DLL zote ambazo **mchakato ulijaribu kupakia** kutoka kwenye folda inayoweza kuandikika ya System Path:
 
 <figure><img src="../../../images/image (945).png" alt=""><figcaption></figcaption></figure>
 
 > [!TIP]
-> **Boot logging** inahitajika tu kwa services zinazoanza **mapema sana** kiasi kwamba haziwezi kuangaliwa kwa njia nyingine. Ikiwa unaweza **kuanzisha target service/program unapohitaji** (kwa mfano, kwa kuingiliana na COM interface yake, kuanzisha service upya, au kuanzisha tena scheduled task), kwa kawaida ni haraka zaidi kuweka Procmon capture ya kawaida yenye filters kama **`Path contains .dll`**, **`Result is NAME NOT FOUND`**, na **`Path begins with <writable_machine_path>`**.
+> **Kuweka kumbukumbu ya uanzishaji kunahitajika tu kwa huduma zinazoanza mapema mno** kiasi kwamba haziwezi kuangaliwa kwa njia nyingine. Ikiwa unaweza **kuanzisha huduma/programu lengwa unapohitaji** (kwa mfano, kwa kutumia kiolesura chake cha COM, kuwasha upya huduma, au kuendesha tena kazi iliyoratibiwa), kwa kawaida ni haraka zaidi kuweka rekodi ya kawaida ya Procmon yenye vichujio kama vile **`Path contains .dll`**, **`Result is NAME NOT FOUND`**, na **`Path begins with <writable_machine_path>`**.
 
-### Missed DLLs
+### <span class="translation-source-anchor" id="missed-dlls"></span>DLL Zilizokosekana
 
-Nilipoendesha hii kwenye **virtual (vmware) Windows 11 machine** ya bure, nilipata matokeo haya:
+Nilipoendesha hili kwenye **mashine pepe ya Windows 11 (vmware) isiyolipishwa** , nilipata matokeo haya:
 
 <figure><img src="../../../images/image (607).png" alt=""><figcaption></figcaption></figure>
 
-Katika hali hii, puuza matokeo ya `.exe`. Probes za DLL zilizokosekana zilitoka kwa:
+Katika hali hii, puuza matokeo ya `.exe`. Uchunguzi wa DLL zilizokosekana ulitoka kwa:
 
-| Service                         | Dll                | CMD line                                                             |
+| Huduma                         | DLL                | Mstari wa amri wa CMD                                                             |
 | ------------------------------- | ------------------ | -------------------------------------------------------------------- |
-| Task Scheduler (Schedule)       | WptsExtensions.dll | `C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule`          |
-| Diagnostic Policy Service (DPS) | Unknown.DLL        | `C:\Windows\System32\svchost.exe -k LocalServiceNoNetwork -p -s DPS` |
+| Kiratibu Kazi (Schedule)       | WptsExtensions.dll | `C:\Windows\system32\svchost.exe -k netsvcs -p -s Schedule`          |
+| Huduma ya Sera ya Uchunguzi (DPS) | Unknown.DLL        | `C:\Windows\System32\svchost.exe -k LocalServiceNoNetwork -p -s DPS` |
 | ???                             | SharedRes.dll      | `C:\Windows\system32\svchost.exe -k UnistackSvcGroup`                |
 
-Mfano ufuatao unatumia technique iliyoelezwa katika makala hii kuhusu [**abusing `WptsExtensions.dll` for privilege escalation**](https://juggernaut-sec.com/dll-hijacking/#Windows_10_Phantom_DLL_Hijacking_-_WptsExtensionsdll).<sup>[[3]](#references)</sup>
+Mfano ufuatao unatumia mbinu iliyoelezwa katika makala hii kuhusu [**kutumia vibaya `WptsExtensions.dll` ili kuongeza marupurupu**](https://juggernaut-sec.com/dll-hijacking/#Windows_10_Phantom_DLL_Hijacking_-_WptsExtensionsdll).<sup>[[3]](#references)</sup>
 
-### Other candidates worth triaging
+### <span class="translation-source-anchor" id="other-candidates-worth-triaging"></span>Wagombea wengine wanaostahili kuchunguzwa
 
-`WptsExtensions.dll` ni mfano mzuri, lakini si **phantom DLL** pekee inayojitokeza mara kwa mara kwenye privileged services. Modern hunting rules na public hijack catalogs bado hufuatilia majina kama:<sup>[[2]](#references)</sup>
+`WptsExtensions.dll` ni mfano mzuri, lakini si **DLL ya kinadharia** pekee inayojitokeza mara kwa mara katika huduma zenye marupurupu ya juu. Kanuni za kisasa za utafutaji na katalogi za umma za utekaji wa DLL bado hufuatilia majina kama vile:<sup>[[2]](#references)</sup>
 
-| Service / Scenario | Missing DLL | Notes |
+| Huduma / Hali | DLL Inayokosekana | Vidokezo |
 | --- | --- | --- |
-| Task Scheduler (`Schedule`) | `WptsExtensions.dll` | Candidate ya kawaida ya **SYSTEM** kwenye client systems. Inafaa wakati writable directory iko kwenye **Machine PATH** na service inafanya probe ya DLL wakati wa kuanza. |
-| NetMan on Windows Server | `wlanhlp.dll` / `wlanapi.dll` | Inavutia kwenye **server editions** kwa sababu service huendesha kama **SYSTEM** na inaweza **kuanzishwa unapohitaji na normal user** kwenye baadhi ya builds, hivyo kuwa bora kuliko hali zinazohitaji reboot pekee. |
-| Connected Devices Platform Service (`CDPSvc`) | `cdpsgshims.dll` | Kwa kawaida kwanza hutoa **`NT AUTHORITY\LOCAL SERVICE`**. Hii mara nyingi bado inatosha kwa sababu token ina **`SeImpersonatePrivilege`**, hivyo unaweza kuiunganisha na [RoguePotato / PrintSpoofer](../roguepotato-and-printspoofer.md). |
+| Kiratibu Kazi (`Schedule`) | `WptsExtensions.dll` | Chaguo la kawaida la **SYSTEM** kwenye mifumo ya wateja. Hufaa wakati folda inayoweza kuandikika iko kwenye **PATH ya mashine** na huduma hukagua DLL wakati wa uanzishaji. |
+| NetMan kwenye Windows Server | `wlanhlp.dll` / `wlanapi.dll` | Inavutia katika **matoleo ya seva** kwa sababu huduma huendeshwa kama **SYSTEM** na katika baadhi ya matoleo inaweza **kuanzishwa inapohitajika na mtumiaji wa kawaida** , jambo linaloifanya iwe bora kuliko hali zinazohitaji kuwasha upya pekee. |
+| Huduma ya Jukwaa la Vifaa Vilivyounganishwa (`CDPSvc`) | `cdpsgshims.dll` | Kwa kawaida kwanza hupata **`NT AUTHORITY\LOCAL SERVICE`** . Mara nyingi hii bado inatosha kwa sababu tokeni ina **`SeImpersonatePrivilege`**, hivyo unaweza kuiunganisha na [RoguePotato / PrintSpoofer](../roguepotato-and-printspoofer.md). |
 
-Zichukulie majina haya kama **triage hints**, si mafanikio yaliyohakikishwa: zinategemea **SKU/build**, na Microsoft inaweza kubadilisha tabia kati ya releases. Jambo muhimu ni kutafuta **missing DLLs kwenye privileged services zinazopita kwenye Machine PATH**, hasa ikiwa service inaweza **kuanzishwa tena bila rebooting**.
+Zichukulie majina haya kama **dokezo za uchunguzi wa awali**, si mafanikio yaliyohakikishwa: hutegemea **toleo la SKU/miundo**, na Microsoft inaweza kubadilisha tabia kati ya matoleo. Jambo muhimu la kukumbuka ni kutafuta **DLL zinazokosekana katika huduma zenye upendeleo wa juu zinazopitia Machine PATH**, hasa ikiwa huduma inaweza **kuanzishwa tena bila kuwasha upya**.
 
-### Validate a candidate before weaponizing it
+### <span class="translation-source-anchor" id="validate-a-candidate-before-weaponizing-it"></span>Thibitisha mgombea kabla ya kumtumia kwa mashambulizi
 
-Event ya `NAME NOT FOUND` pekee haitoshi. Kabla ya kuweka payload, thibitisha chain nzima:<sup>[[1]](#references)[[4]](#references)</sup>
+Tukio la `NAME NOT FOUND` pekee halitoshi. Kabla ya kuweka payload, thibitisha mnyororo mzima:<sup>[[1]](#references)[[4]](#references)</sup>
 
-1. Event inahusiana na **PID, command line, service account, na integrity level** inayotarajiwa, na path iliyokosekana ni directory sahihi ya writable Machine `PATH`.
-2. Kwa DLL basename hiyo hiyo, hakuna directory ya awali inayorudisha `SUCCESS`, na module haijapatikana kupitia loaded-module list, KnownDLLs, redirection, au SxS manifest.
-3. Probe inarudiwa wakati low-privileged user anapoanzisha intended trigger. Lookup ya boot-only inaweza kutumika, lakini kiutendaji ni mbaya zaidi kuliko ile ya on-demand.
-4. Payload architecture inalingana na process. Ikiwa application baadaye inaresolve exports, tumia legitimate DLL kama proxy au export symbols zinazotarajiwa; tazama [Creating and compiling DLLs](README.md#creating-and-compiling-dlls).
-5. Kwanza tumia harmless canary DLL inayorekodi PID, identity, na timestamp. Kwenye Procmon, hakikisha kuna **`Load Image`** iliyofanikiwa kutoka kwenye planted path badala ya kudhani kuwa file probe iliyotangulia ilisababisha execution.
+1. Tukio linahusiana na **PID, mstari wa amri, akaunti ya huduma na kiwango cha uadilifu** kinachotarajiwa, na njia inayokosekana ni saraka halisi ya Machine `PATH` inayoweza kuandikika.
+2. Kwa jina moja la msingi la DLL, hakuna saraka ya awali inayorejesha `SUCCESS`, na moduli haipatikani katika orodha ya moduli zilizopakiwa, KnownDLLs, uelekezaji upya, au manifest ya SxS.
+3. Uchunguzi hujirudia mtumiaji asiye na upendeleo mkubwa anapoanzisha kichocheo kilichokusudiwa. Utafutaji unaofanyika wakati wa kuwasha tu unaweza kutumiwa, lakini ni mbaya zaidi kiutendaji kuliko ule wa kuanzisha unapohitaji.
+4. Usanifu wa payload unalingana na mchakato. Ikiwa programu itatafuta exports baadaye, tumia DLL halali kama proksi au toa alama zinazotarajiwa; tazama [Kuunda na kukompaili DLL](README.md#creating-and-compiling-dlls).
+5. Kwanza tumia DLL ya majaribio isiyo na madhara inayorekodi PID, utambulisho na muhuri wa muda. Katika Procmon, hakikisha kuna **`Load Image`** yenye mafanikio kutoka kwenye njia iliyopandikizwa, badala ya kudhani kwamba uchunguzi wa awali wa faili ulisababisha utekelezaji.
 
-### Exploitation
+### <span class="translation-source-anchor" id="exploitation"></span>Unyonyaji
 
-Ili **ku-escalate privileges**, hijack **`WptsExtensions.dll`**. Baada ya **path** na **name** kujulikana, tengeneza malicious DLL.
+Ili **kuongeza upendeleo**, teka nyara **`WptsExtensions.dll`**. Ukishajua **njia** na **jina** , tengeneza DLL hasidi.
 
-Unaweza [**kujaribu kutumia yoyote kati ya mifano hii**](README.md#creating-and-compiling-dlls). Unaweza kuendesha payloads kama vile: kupata rev shell, kuongeza user, ku-execute beacon...
+Unaweza [**kujaribu kutumia mojawapo ya mifano hii**](README.md#creating-and-compiling-dlls). Unaweza kuendesha payload kama vile: kupata ganda la mbali, kuongeza mtumiaji, kutekeleza beacon...
 
 > [!WARNING]
-> Kumbuka kuwa **si services zote huendesha** kama **`NT AUTHORITY\SYSTEM`**. Baadhi huendesha kama **`NT AUTHORITY\LOCAL SERVICE`**, ambayo ina **privileges chache**, hivyo abusing mojawapo ya services hizi huenda kusikuruhusu kuunda user mpya.\
-> Hata hivyo, account hiyo ina user right ya **`SeImpersonatePrivilege`**, kwa hiyo unaweza kutumia [**Potato suite ku-escalate privileges**](../roguepotato-and-printspoofer.md). Katika hali hii, reverse shell ni chaguo bora kuliko kujaribu kuunda user.
+> Kumbuka kwamba **si huduma zote zinazoendeshwa** kama **`NT AUTHORITY\SYSTEM`**. Baadhi huendeshwa kama **`NT AUTHORITY\LOCAL SERVICE`**, ambayo ina **upendeleo mchache zaidi**, kwa hiyo kutumia vibaya mojawapo ya huduma hizi huenda kusikuruhusu kuunda mtumiaji mpya.\
+> Hata hivyo, akaunti hiyo ina haki ya mtumiaji ya **`SeImpersonatePrivilege`** , kwa hiyo unaweza kutumia [**seti ya Potato kuongeza upendeleo**](../roguepotato-and-printspoofer.md). Katika hali hii, ganda la nyuma ni chaguo bora kuliko kujaribu kuunda mtumiaji.
 
-Service ya **Task Scheduler** kwa kawaida huendesha kama **`NT AUTHORITY\SYSTEM`**, lakini thibitisha deployment halisi na usikadirie execution identity kwa kutegemea jina la service pekee:<sup>[[3]](#references)</sup>
+Huduma ya **Task Scheduler** kwa kawaida huendeshwa kama **`NT AUTHORITY\SYSTEM`**, lakini thibitisha usanidi halisi na usikisie utambulisho wa utekelezaji kwa kutegemea jina la huduma pekee:<sup>[[3]](#references)</sup>
+
 ```powershell
 Get-CimInstance Win32_Service -Filter "Name='Schedule'" | Select-Object Name, StartName, State, PathName
 ```
-Baada ya **kutengeneza Dll hasidi** (_katika hali yangu nilitumia x64 rev shell na nikapata shell, lakini defender iliizuia kwa sababu ilitoka kwa msfvenom_), ihifadhi kwenye System Path inayoweza kuandikwa kwa jina **WptsExtensions.dll**, kisha **anzisha upya** kompyuta (au anzisha upya service, au fanya chochote kinachohitajika ili kuendesha tena service/program iliyoathirika).
 
-Service inapoanzishwa tena, **DLL inapaswa kupakiwa na kutekelezwa** (unaweza **kutumia tena** mbinu ya **Procmon** kuangalia kama **library ilipakiwa kama ilivyotarajiwa**).
+Baada ya **kutengeneza DLL hasidi** (_kwa upande wangu nilitumia ganda la nyuma la x64 na nikapata ganda, lakini Defender aliliua kwa sababu lilitoka kwa msfvenom_), ihifadhi katika System Path inayoweza kuandikika kwa jina **WptsExtensions.dll** kisha **washa upya** kompyuta (au anzisha upya huduma, au fanya chochote kinachohitajika ili kuendesha tena huduma/programu iliyoathiriwa).
+
+Huduma inapoanzishwa tena, **DLL inapaswa kupakiwa na kutekelezwa** (unaweza **kutumia tena** mbinu ya **Procmon** kuangalia ikiwa **maktaba ilipakiwa kama ilivyotarajiwa**).
 
 > [!NOTE]
-> Panga usafishaji kabla ya ku-trigger. Service inaweza kuendelea kuiweka DLL ikiwa imepakiwa na kufunga faili hadi isimamishwe; kwa `WptsExtensions.dll`, kusimamisha Task Scheduler kunahitaji haki zilizoinuliwa. Baada ya kupata context iliyokusudiwa, simamisha target kwa usalama, ondoa payload, na urejeshe mabadiliko yoyote ya `PATH` yaliyofanywa kwa ajili ya lab.<sup>[[1]](#references)</sup>
+> Panga mapema jinsi ya kufanya usafishaji kabla ya kuanzisha. Huenda huduma ikaendelea kuweka DLL kwenye kumbukumbu na kufunga faili hadi itakaposimama; kwa `WptsExtensions.dll`, kusimamisha Kipanga Kazi kunahitaji haki za juu. Baada ya kupata muktadha uliokusudiwa, simamisha mchakato lengwa kwa usalama, ondoa mzigo, na urejeshe mabadiliko yoyote ya `PATH` yaliyofanywa kwa ajili ya maabara pekee.<sup>[[1]](#references)</sup>
 
-### Marekebisho / utambuzi
+### <span class="translation-source-anchor" id="remediation--detection"></span>Urekebishaji / ugunduzi
 
-Ondoa ruhusa dhaifu za kuandika kutoka kila directory ya Machine `PATH` na uondoe entries zilizopitwa na wakati. Developers wanapaswa kupakia libraries zinazoaminika kwa kutumia full path au kudhibiti resolution kwa kutumia `SetDefaultDllDirectories` / search flags za `LoadLibraryEx`. Defenders wanaweza kuhusianisha mabadiliko kwenye Machine `PATH` na privileged processes zinazopakia DLL kutoka kwenye directories zisizo za mfumo na zinazoweza kuandikwa na watumiaji.<sup>[[2]](#references)[[4]](#references)</sup>
+Ondoa ruhusa dhaifu za kuandika kutoka kila saraka ya Machine `PATH` na uondoe maingizo yaliyopitwa na wakati. Wasanidi wanapaswa kupakia maktaba zinazoaminika kwa kutumia njia kamili au kuwekea mipaka utatuzi wa njia kwa kutumia alama za utafutaji za `SetDefaultDllDirectories` / `LoadLibraryEx`. Walinzi wanaweza kulinganisha mabadiliko kwenye Machine `PATH` na michakato yenye mapendeleo inayopakia DLL kutoka kwenye saraka zisizo za mfumo ambazo watumiaji wanaweza kuandikia.<sup>[[2]](#references)[[4]](#references)</sup>
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Windows DLL Hijacking (Kwa matumaini) Imefafanuliwa](https://itm4n.github.io/windows-dll-hijacking-clarified/)
-- [2] [DLL Inayotiliwa Shaka Iliyopakiwa kwa Persistence au Privilege Escalation](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)
-- [3] [DLL Hijacking – Windows Privilege Escalation](https://juggernaut-sec.com/dll-hijacking/#Windows_10_Phantom_DLL_Hijacking_-_WptsExtensionsdll)
-- [4] [Mpangilio wa utafutaji wa dynamic-link library](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order)
-- [5] [Environment Variables](https://learn.microsoft.com/en-us/windows/win32/procthread/environment-variables)
+- [1] [Kutekwa kwa DLL za Windows (kwa matumaini) kumefafanuliwa](https://itm4n.github.io/windows-dll-hijacking-clarified/)
+- [2] [DLL inayotiliwa shaka imepakiwa kwa ajili ya kudumu au kupandisha mapendeleo](https://www.elastic.co/guide/en/security/current/suspicious-dll-loaded-for-persistence-or-privilege-escalation.html)
+- [3] [Kutekwa kwa DLL – Kupandisha Mapendeleo katika Windows](https://juggernaut-sec.com/dll-hijacking/#Windows_10_Phantom_DLL_Hijacking_-_WptsExtensionsdll)
+- [4] [Mpangilio wa utafutaji wa maktaba zinazounganishwa kwa nguvu](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-search-order)
+- [5] [Vigeu vya mazingira](https://learn.microsoft.com/en-us/windows/win32/procthread/environment-variables)
 {{#include ../../../banners/hacktricks-training.md}}
