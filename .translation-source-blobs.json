@@ -191,6 +191,7 @@
     "src/pentesting-web/postmessage-vulnerabilities/steal-postmessage-modifying-iframe-location.md": "5899425e97c73e95718a5830a6a065388904033e",
     "src/pentesting-web/referer-header-and-referrer-policy.md": "527b84d1ad626622e11c42284b574e2825d89c01",
     "src/pentesting-web/reverse-tab-nabbing.md": "b0bec77d5bd49833111ac2590119f89a3c4a4849",
+    "src/pentesting-web/rsql-injection.md": "fa0635990ca1b33813b7c516a9846a876a9293f2",
     "src/pentesting-web/saml-attacks/saml-basics.md": "d0b9072a7cce8aadf0cc5637493e859398c263e6",
     "src/pentesting-web/special-http-headers.md": "d0d2d409f1bee6d14dcb9d38b18f3d67f24b396f",
     "src/pentesting-web/sql-injection/mssql-injection.md": "3e773a09a09423508b2f588a2194bb6d00a92e31",
