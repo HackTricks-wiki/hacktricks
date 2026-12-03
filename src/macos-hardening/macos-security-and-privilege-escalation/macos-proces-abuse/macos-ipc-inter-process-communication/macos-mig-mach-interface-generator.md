@@ -1,19 +1,19 @@
-# macOS MIG - Mach Interface Generator
+# <span class="translation-source-anchor" id="macos-mig---mach-interface-generator"></span>macOS MIG - Mach-koppelvlakgenerator
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## Basiese inligting
+## <span class="translation-source-anchor" id="basic-information"></span>Basiese inligting
 
-MIG is geskep om die proses van die skep van Mach IPC-kode te **vereenvoudig**. Dit **genereer basies die nodige kode** sodat die bediener en kliënt met ’n gegewe definisie kan kommunikeer. Selfs al is die gegenereerde kode lelik, hoef ’n ontwikkelaar dit net in te voer, en sy kode sal baie eenvoudiger wees as voorheen.<sup>[[1]](#references)</sup>
+MIG is geskep om die **proses van Mach-IPC-kodeskepping te vereenvoudig** . Dit **genereer basies die nodige kode** vir die bediener en kliënt om met ’n gegewe definisie te kommunikeer. Selfs al is die gegenereerde kode lelik, hoef ’n ontwikkelaar dit net in te voer en sal sy kode baie eenvoudiger as voorheen wees.<sup>[[1]](#references)</sup>
 
-Die definisie word in Interface Definition Language (IDL) met die `.defs`-uitbreiding gespesifiseer.
+Die definisie word in die Interface Definition Language (IDL) gespesifiseer met die `.defs`-uitbreiding.
 
 Hierdie definisies het 5 afdelings:
 
-- **Subsisteemverklaring**: Die sleutelwoord subsystem word gebruik om die **naam** en die **id** aan te dui. Dit kan ook as **`KernelServer`** gemerk word as die bediener in die kern moet loop.<sup>[[4]](#references)</sup>
-- **Insluitings en invoere**: MIG gebruik die C-prepocessor, dus kan dit invoere gebruik. Daarbenewens is dit moontlik om `uimport` en `simport` vir gegenereerde gebruikers- of bedienerkode te gebruik.
-- **Tipeverklarings**: Dit is moontlik om datatipes te definieer, hoewel dit gewoonlik `mach_types.defs` en `std_types.defs` sal invoer. Vir pasgemaakte tipes kan sommige sintaksis gebruik word:
-  - Funksie wat vertaal moet word vanaf ’n inkomende boodskap of na ’n uitgaande boodskap: \[i`n/out]tran`
+- **Subsisteemverklaring**: Die sleutelwoord subsystem word gebruik om die **naam** en die **ID** aan te dui. Dit kan ook as **`KernelServer`** gemerk word as die bediener in die kern moet loop.<sup>[[4]](#references)</sup>
+- **Insluitings en invoere**: MIG gebruik die C-voorverwerker, dus kan dit invoere gebruik. Verder kan `uimport` en `simport` gebruik word vir onderskeidelik gebruikerkode of bedienerkode wat gegenereer word.
+- **Tipeverklarings**: Dit is moontlik om datatipes te definieer, hoewel dit gewoonlik `mach_types.defs` en `std_types.defs` sal invoer. Vir pasgemaakte tipes kan sekere sintaksis gebruik word:
+  - \[i`n/out]tran`: Funksie wat vertaal moet word vanaf ’n inkomende of na ’n uitgaande boodskap
   - `c[user/server]type`: Kartering na ’n ander C-tipe.
   - `destructor`: Roep hierdie funksie aan wanneer die tipe vrygestel word.
 - **Bewerkings**: Dit is die definisies van die RPC-metodes. Daar is 5 verskillende tipes:
@@ -23,7 +23,7 @@ Hierdie definisies het 5 afdelings:
   - `simpleprocedure`: Verwag nie ’n antwoord nie
   - `function`: Verwag ’n antwoord
 
-### Voorbeeld
+### <span class="translation-source-anchor" id="example"></span>Voorbeeld
 
 Skep ’n definisielêer, in hierdie geval met ’n baie eenvoudige funksie:
 
@@ -42,9 +42,9 @@ simpleroutine Subtract(
     n2          :  uint32_t);
 ```
 
-Let daarop dat die eerste **argument die poort is waaraan gebind moet word** en MIG die **antwoordpoort outomaties sal hanteer** (tensy `mig_get_reply_port()` in die kliëntkode geroep word). Boonop sal die **ID's van die bewerkings** opeenvolgend wees, vanaf die aangeduide subsystem-ID (dus, as 'n bewerking verouderd raak, word dit verwyder en `skip` gebruik om steeds sy ID te gebruik).
+Let daarop dat die eerste **argument die poort is waaraan gebind moet word** , en MIG sal **die antwoordpoort outomaties hanteer** (tensy `mig_get_reply_port()` in die kliëntkode aangeroep word). Verder sal die **ID’s van die bewerkings** **opeenvolgend** wees, beginnende by die aangeduide subsisteem-ID (dus, as ’n bewerking afgekeur word, word dit uitgevee en word `skip` gebruik om steeds sy ID te gebruik).
 
-Gebruik nou MIG om die bediener- en kliëntkode te genereer wat met mekaar kan kommunikeer om die Subtract-funksie aan te roep:
+Gebruik nou MIG om die bediener- en kliëntkode te genereer wat met mekaar sal kan kommunikeer om die Subtract-funksie aan te roep:
 
 ```bash
 mig -header myipcUser.h -sheader myipcServer.h myipc.defs
@@ -54,9 +54,9 @@ Verskeie nuwe lêers sal in die huidige gids geskep word.
 
 > [!TIP]
 > Jy kan ’n meer komplekse voorbeeld op jou stelsel vind met: `mdfind mach_port.defs`\
-> En jy kan dit saamstel vanuit dieselfde gids as die lêer met: `mig -DLIBSYSCALL_INTERFACE mach_ports.defs`<sup>[[2]](#references)</sup>
+> En jy kan dit vanuit dieselfde vouer as die lêer saamstel met: `mig -DLIBSYSCALL_INTERFACE mach_ports.defs`<sup>[[2]](#references)</sup>
 
-In die lêers **`myipcServer.c`** en **`myipcServer.h`** kan jy die deklarasie en definisie van die struct **`SERVERPREFmyipc_subsystem`** vind, wat basies die funksie definieer wat op grond van die ontvangde boodskap-ID opgeroep moet word (ons het ’n begintal van 500 aangedui):
+In die lêers **`myipcServer.c`** en **`myipcServer.h`** kan jy die verklaring en definisie van die struktuur **`SERVERPREFmyipc_subsystem`** vind, wat basies die funksie bepaal wat op grond van die ontvangde boodskap-ID aangeroep moet word (ons het ’n beginnommer van 500 aangedui):
 
 {{#tabs}}
 {{#tab name="myipcServer.c"}}
@@ -97,7 +97,7 @@ extern const struct SERVERPREFmyipc_subsystem {
 {{#endtab}}
 {{#endtabs}}
 
-Op grond van die vorige struct sal die funksie **`myipc_server_routine`** die boodskap-ID kry en die toepaslike funksie teruggee om aan te roep:
+Op grond van die vorige struktuur sal die funksie **`myipc_server_routine`** die **boodskap-ID** kry en die toepaslike funksie teruggee om aan te roep:
 
 ```c
 mig_external mig_routine_t myipc_server_routine
@@ -114,11 +114,11 @@ mig_external mig_routine_t myipc_server_routine
 }
 ```
 
-In hierdie voorbeeld het ons slegs 1 funksie in die definisies gedefinieer, maar as ons meer funksies gedefinieer het, sou hulle binne die skikking **`SERVERPREFmyipc_subsystem`** gewees het, en die eerste een sou die ID **500** gekry het, die tweede een die ID **501**...
+In hierdie voorbeeld het ons slegs 1 funksie in die definisies gedefinieer, maar as ons meer funksies gedefinieer het, sou hulle in die skikking **`SERVERPREFmyipc_subsystem`** verskyn het, en sou die eerste een aan ID **500** toegeken gewees het, die tweede een aan ID **501**...
 
 As daar van die funksie verwag is om ’n **antwoord** te stuur, sou die funksie `mig_internal kern_return_t __MIG_check__Reply__<name>` ook bestaan het.
 
-Dit is eintlik moontlik om hierdie verband te identifiseer in die struktuur **`subsystem_to_name_map_myipc`** van **`myipcServer.h`** (**`subsystem*to_name_map*\***`** in ander lêers):
+Trouens, hierdie verband kan geïdentifiseer word in die struktuur **`subsystem_to_name_map_myipc`** in **`myipcServer.h`** (**`subsystem*to_name_map*\***`** in ander lêers):
 
 ```c
 #ifndef subsystem_to_name_map_myipc
@@ -127,7 +127,7 @@ Dit is eintlik moontlik om hierdie verband te identifiseer in die struktuur **`s
 #endif
 ```
 
-Uiteindelik is nog ’n belangrike funksie om die bediener te laat werk **`myipc_server`**, wat die funksie wat met die ontvangde ID verband hou, werklik **sal aanroep**:<sup>[[3]](#references)</sup>
+Laastens is nog ’n belangrike funksie om die bediener te laat werk **`myipc_server`**, wat die funksie wat met die ontvangde ID verband hou, werklik sal **aanroep** :<sup>[[3]](#references)</sup>
 
 <pre class="language-c"><code class="lang-c">mig_external boolean_t myipc_server
 	(mach_msg_header_t *InHeadP, mach_msg_header_t *OutHeadP)
@@ -161,9 +161,9 @@ Uiteindelik is nog ’n belangrike funksie om die bediener te laat werk **`myipc
 }
 </code></pre>
 
-Kyk na die voorheen gemerkte reëls wat die funksie wat volgens die ID aangeroep moet word, opspoor.
+Kyk na die lyne wat vroeër uitgelig is en wat toegang verkry tot die funksie wat volgens ID aangeroep moet word.
 
-Hier volg die kode om ’n eenvoudige **bediener** en **kliënt** te skep, waar die kliënt die funksie Subtract op die bediener kan aanroep:
+Hier volg die kode om ’n eenvoudige **bediener** en **kliënt** te skep, waar die kliënt die Subtract-funksies op die bediener kan aanroep:
 
 {{#tabs}}
 {{#tab name="myipc_server.c"}}
@@ -231,37 +231,37 @@ int main() {
 {{#endtab}}
 {{#endtabs}}
 
-### Die NDR_record
+### <span class="translation-source-anchor" id="the-ndr_record"></span>Die NDR_record
 
-Die NDR_record word deur `libsystem_kernel.dylib` uitgevoer, en dit is ’n struct waarmee MIG **data kan transformeer sodat dit stelsel-onafhanklik is**. MIG is bedoel om tussen verskillende stelsels gebruik te word (en nie net op dieselfde masjien nie).
+Die NDR_record word deur `libsystem_kernel.dylib` uitgevoer, en dit is ’n struktuur wat MIG toelaat om **data te transformeer sodat dit stelsel-onafhanklik is** , aangesien MIG bedoel was om tussen verskillende stelsels gebruik te word (en nie net op dieselfde masjien nie).
 
-Dit is interessant, want as `_NDR_record` in ’n binêre lêer as ’n afhanklikheid gevind word (`jtool2 -S <binary> | grep NDR` of `nm`), beteken dit dat die binêre lêer ’n MIG-kliënt of -bediener is.
+Dit is interessant, want as `_NDR_record` as ’n afhanklikheid in ’n binêre lêer gevind word (`jtool2 -S <binary> | grep NDR` of met `nm`), beteken dit dat die binêre lêer ’n MIG-kliënt of -bediener is.
 
-Boonop het **MIG-bedieners** die dispatch-tabel in `__DATA.__const` (of in `__CONST.__constdata` in die macOS-kern en `__DATA_CONST.__const` in ander \*OS-kerne). Dit kan met **`jtool2`** gestort word.
+Boonop het **MIG-bedieners** die versendingstabel in `__DATA.__const` (of in `__CONST.__constdata` in die macOS-kern en `__DATA_CONST.__const` in ander \*OS-kerne). Dit kan met **`jtool2`** uitgevoer word.
 
-En **MIG-kliënte** sal `__NDR_record` gebruik om met `__mach_msg` na die bedieners te stuur.
+En **MIG-kliënte** gebruik `__NDR_record` om met `__mach_msg` boodskappe na die bedieners te stuur.
 
-## Binêre analise
+## <span class="translation-source-anchor" id="binary-analysis"></span>Binêre analise
 
 ### jtool
 
-Aangesien baie binêre lêers nou MIG gebruik om mach-poorte bloot te stel, is dit nuttig om te weet hoe om **vas te stel dat MIG gebruik is** en watter **funksies MIG met elke boodskap-ID uitvoer**.
+Aangesien baie binêre lêers nou MIG gebruik om mach-poorte beskikbaar te stel, is dit nuttig om te weet hoe om **te bepaal dat MIG gebruik is** en om **die funksies te identifiseer wat MIG uitvoer** met elke boodskap-ID.
 
-[**jtool2 / disarm**](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#disarm-old-jtool2) kan MIG-inligting uit ’n Mach-O-binêre lêer ontleed, wat die boodskap-ID aandui en die funksie identifiseer wat uitgevoer moet word:
+[**jtool2 / disarm**](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#disarm-old-jtool2) kan MIG-inligting uit ’n Mach-O-binêre lêer ontleed, en die boodskap-ID aandui en die funksie identifiseer wat uitgevoer moet word:
 
 ```bash
 jtool2 -d __DATA.__const myipc_server | grep MIG
 ```
 
-Verder is MIG-funksies omhulsels rondom die werklike funksie wat opgeroep word. Deur dus die disassemblering te verkry en na `BL` te soek, kan jy moontlik die werklike funksie vind wat opgeroep word:
+Verder is MIG-funksies omhulsels om die werklike funksie wat aangeroep word. Daarom kan jy dalk die werklike funksie vind wat aangeroep word deur die disassemblering te verkry en na `BL` te soek:
 
 ```bash
 jtool2 -d __DATA.__const myipc_server | grep BL
 ```
 
-### Assembly
+### <span class="translation-source-anchor" id="assembly"></span>Samestelling
 
-Daar is vroeër genoem dat die funksie wat sal sorg dat **die korrekte funksie geroep word, afhangend van die ontvangde boodskap-ID**, `myipc_server` is. Jy sal egter gewoonlik nie die binêre lêer se simbole hê nie (geen funksiename nie), daarom is dit nuttig om te **kyk hoe dit lyk wanneer dit gedecompileer is**, aangesien dit altyd baie soortgelyk sal wees (die kode van hierdie funksie is onafhanklik van die blootgestelde funksies):
+Daar is vroeër genoem dat die funksie wat sorg dat die **korrekte funksie aangeroep word na gelang van die ontvangde boodskap-ID** , `myipc_server` was. Jy sal egter gewoonlik nie die simbole van die binêre lêer hê nie (geen funksiename nie), daarom is dit nuttig om **te kyk hoe dit lyk wanneer dit gedekompileer is** , aangesien dit altyd baie soortgelyk sal wees (die kode van hierdie funksie is onafhanklik van die funksies wat beskikbaar gestel word):
 
 {{#tabs}}
 {{#tab name="myipc_server decompiled 1"}}
@@ -309,7 +309,7 @@ Daar is vroeër genoem dat die funksie wat sal sorg dat **die korrekte funksie g
 {{#endtab}}
 
 {{#tab name="myipc_server decompiled 2"}}
-Dit is dieselfde funksie wat in ’n ander gratis weergawe van Hopper gedecompileer is:
+Dit is dieselfde funksie wat in ’n ander gratis weergawe van Hopper gedekompileer is:
 
 <pre class="language-c"><code class="lang-c">int _myipc_server(int arg0, int arg1) {
     r31 = r31 - 0x40;
@@ -385,19 +385,19 @@ Dit is dieselfde funksie wat in ’n ander gratis weergawe van Hopper gedecompil
 {{#endtab}}
 {{#endtabs}}
 
-As jy na die funksie **`0x100004000`** gaan, sal jy die skikking van **`routine_descriptor`**-strukture vind. Die eerste element van die struktuur is die **adres** waar die **funksie** geïmplementeer is, en die **struktuur is 0x28 grepe groot**. Dus kan jy elke 0x28 grepe (vanaf greep 0) 8 grepe lees; dit is die **adres van die funksie** wat geroep sal word:
+Eintlik, as jy na die funksie **`0x100004000`** gaan, sal jy die skikking van **`routine_descriptor`** -strukture vind. Die eerste element van die struktuur is die **adres** waar die **funksie** geïmplementeer is, en die **struktuur is 0x28 grepe groot**, dus kan jy vir elke 0x28 grepe (begin by greep 0) 8 grepe kry, en dit sal die **adres van die funksie** wees wat aangeroep sal word:
 
 <figure><img src="../../../../images/image (35).png" alt=""><figcaption></figcaption></figure>
 
 <figure><img src="../../../../images/image (36).png" alt=""><figcaption></figcaption></figure>
 
-Hierdie data kan [**met hierdie Hopper-script onttrek word**](https://github.com/knightsc/hopper/blob/master/scripts/MIG%20Detect.py).
+Hierdie data kan [**met hierdie Hopper-skrip**](https://github.com/knightsc/hopper/blob/master/scripts/MIG%20Detect.py) onttrek word.
 
-Vir ’n werkvloei wat toestandbehoudende MIG-boodskapreekse saad en fuzz, sien [Stateful Mach IPC fuzzing](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#stateful-mach-ipc-fuzzing).
+Vir ’n werkvloei wat toestand behou en MIG-boodskapreekse fuzz, sien [Toestandbehoudende Mach IPC-fuzzing](../../macos-apps-inspecting-debugging-and-fuzzing/index.html#stateful-mach-ipc-fuzzing).
 
-### Debug
+### <span class="translation-source-anchor" id="debug"></span>Ontfouting
 
-Die kode wat deur MIG gegenereer word, roep ook `kernel_debug` aan om logs oor bewerkings tydens ingang en uitgang te genereer. Jy kan dit met **`trace`** of **`kdv`** ondersoek: `kdv all | grep MIG`
+Die kode wat deur MIG gegenereer word, roep ook `kernel_debug` aan om logs oor bewerkings by ingang en uitgang te genereer. Jy kan hulle met **`trace`** of **`kdv`** inspekteer: `kdv all | grep MIG`
 
 
 
@@ -406,5 +406,5 @@ Die kode wat deur MIG gegenereer word, roep ook `kernel_debug` aan om logs oor b
 - [1] [bootstrap_cmds — `migcom.tproj` (die MIG-samesteller self)](https://github.com/apple-oss-distributions/bootstrap_cmds/tree/main/migcom.tproj)
 - [2] [XNU — `osfmk/mach/mach_port.defs` (voorbeeld van ’n MIG-substelseldefinisie)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)
 - [3] [XNU — `osfmk/mach/message.h` (uitleg van die Mach-boodskapkop)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/message.h)
-- [4] [XNU — `osfmk/mach/task.defs` (MIG-definisie van die task-substelsel)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task.defs)
+- [4] [XNU — `osfmk/mach/task.defs` (MIG-definisie van die taaksubstelsel)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task.defs)
 {{#include ../../../../banners/hacktricks-training.md}}

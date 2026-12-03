@@ -1,85 +1,85 @@
-# RSA-aanvalle
+# <span class="translation-source-anchor" id="rsa-attacks"></span>RSA-aanvalle
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Vinnige triage
+## <span class="translation-source-anchor" id="fast-triage"></span>Vinnige triage
 
-Versamel:
+Collect:
 
-- `n`, `e`, `c` (en enige bykomende ciphertexts)
-- Enige verwantskappe tussen boodskappe (dieselfde plaintext? gedeelde modulus? gestruktureerde plaintext?)
-- Enige leaks (gedeeltelike `p/q`, bisse van `d`, `dp/dq`, bekende padding)
+- `n`, `e`, `c` (en enige bykomende syferskrifte)
+- Enige verwantskappe tussen boodskappe (dieselfde helder teks? gedeelde modulus? gestruktureerde helder teks?)
+- Enige lekkasies (gedeeltelike `p/q`, bisse van `d`, `dp/dq`, bekende opvulling)
 
 Probeer dan:
 
-- Faktoriseringskontrole (Factordb / `sage: factor(n)` vir redelik klein waardes)
-- Lae-eksponentpatrone (`e=3`, broadcast)
-- Common modulus / herhaalde priemgetalle
-- Lattice-metodes (Coppersmith/LLL) wanneer iets byna bekend is
+- Faktoriseringkontrole (Factordb / `sage: factor(n)` vir redelik klein getalle)
+- Patrone met lae eksponente (`e=3`, uitsaai)
+- Gemeenskaplike modulus / herhaalde priemgetalle
+- Roostermetodes (Coppersmith/LLL) wanneer iets byna bekend is
 
-## Algemene RSA-aanvalle
+## <span class="translation-source-anchor" id="common-rsa-attacks"></span>Algemene RSA-aanvalle
 
-### Common modulus
+### <span class="translation-source-anchor" id="common-modulus"></span>Gemeenskaplike modulus
 
-As twee ciphertexts `c1, c2` die **dieselfde boodskap** onder dieselfde modulus `n`, maar met verskillende eksponente `e1, e2` (en `gcd(e1,e2)=1`), enkripteer, kan jy `m` met die uitgebreide Euklidiese algoritme herstel:
+As twee syferskrifte `c1, c2` dieselfde **boodskap** enkripteer onder dieselfde **modulus** `n` maar met verskillende eksponente `e1, e2` (en `gcd(e1,e2)=1`), kan jy `m` met die uitgebreide Euklidiese algoritme herwin:
 
 `m = c1^a * c2^b mod n` waar `a*e1 + b*e2 = 1`.
 
 Voorbeeldskets:
 
 1. Bereken `(a, b) = xgcd(e1, e2)` sodat `a*e1 + b*e2 = 1`
-2. As `a < 0`, interpreteer `c1^a` as `inv(c1)^{-a} mod n` (dieselfde vir `b`)
-3. Vermenigvuldig en neem die res modulo `n`
+2. As `a < 0`, vertolk `c1^a` as `inv(c1)^{-a} mod n` (dieselfde vir `b`)
+3. Vermenigvuldig en verminder modulo `n`
 
-### Gedeelde priemgetalle oor moduli heen
+### <span class="translation-source-anchor" id="shared-primes-across-moduli"></span>Gedeelde priemgetalle oor moduli heen
 
 As jy verskeie RSA-moduli van dieselfde uitdaging het, kyk of hulle ’n priemgetal deel:
 
-- `gcd(n1, n2) != 1` dui op ’n katastrofiese fout met sleutelskepping.
+- `gcd(n1, n2) != 1` dui op ’n katastrofiese mislukking in sleutelgenerering.
 
-Dit kom dikwels in CTFs voor as "ons het baie sleutels vinnig gegenereer" of "swak randomness".
+Dit kom dikwels in CTF’s voor as “ons het baie sleutels vinnig gegenereer” of “swak ewekansigheid”.
 
-### Sparse / short-sleeve-moduli
+### <span class="translation-source-anchor" id="sparse--short-sleeve-moduli"></span>Yl / kortmou-moduli
 
-Sommige stukkende big-integer-opwekkers laat struktuur direk in die publieke modulus uitlek: elke limb bevat slegs ’n klein ewekansige subveld en die res van die bisse is `0`. In die praktyk verskyn dit as **reëlmatig gespasieerde nulblokke** deurgaans in `n`, dikwels in lyn met 32-bis- of 128-bis-limbs.<sup>[[1]](#references)</sup>
+Sommige gebrekkige heelgetalgenerators lek struktuur direk in die publieke modulus in: elke deelwoord bevat slegs ’n klein ewekansige deelveld, en die res van die bisse is `0`. In die praktyk verskyn dit as **gereeld gespasieerde nulblokke** oor `n`, dikwels in lyn met 32-bis- of 128-bis-deelwoorde.<sup>[[1]](#references)</sup>
 
 Vinnige kontroles:
 
-- Gee `n` in heksadesimaal weer en soek herhaalde nulvensters met ’n vaste spasiëring.
-- Verdeel `n` weer in limbs (`2^32`, `2^64`, `2^128`) en kyk of elke limb buitengewoon klein is.
-- Oudit publieke SSH/TLS-sleutels met nutsmiddels soos **badkeys** wanneer jy swak host-key-generering vermoed.<sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
+- Stort `n` in heksadesimaal en soek na herhaalde nulvensters met ’n vaste stapgrootte.
+- Sny `n` weer op in limbs (`2^32`, `2^64`, `2^128`) en kyk of enige limb buitengewoon klein is.
+- Oudit openbare SSH/TLS-sleutels met nutsprogramme soos **badkeys** wanneer jy swak gasheersleutelgenerering vermoed.<sup>[[2]](#references)</sup><sup>[[3]](#references)</sup>
 
-Dit is ernstiger as ’n statistiese vooroordeel: as beide private faktore `p` en `q` short-sleeved is, kan die modulus **maklik faktoriseerbaar** word.<sup>[[1]](#references)</sup>
+Dit is ernstiger as ’n statistiese vooroordeel: as albei private faktore `p` en `q` kort moue het, kan die modulus **maklik faktoriseerbaar** word.<sup>[[1]](#references)</sup>
 
-### Polinoomfaktorisasie van gestruktureerde RSA-sleutels
+### <span class="translation-source-anchor" id="polynomial-factorization-of-structured-rsa-keys"></span>Polinoomfaktorisering van gestruktureerde RSA-sleutels
 
-Vir ’n vermoedelike limbwydte `w`, skryf die modulus in basis `B = 2^w`:
+Vir ’n vermoedelike limb-breedte `w`, skryf die modulus in grondtal `B = 2^w`:
 
 - `n = Σ_i n_i B^i`
 - `f_n(x) = Σ_i n_i x^i`
 
-Omdat evaluering vermenigvuldigend is, geld `f_a(B) * f_c(B) = (f_a * f_c)(B)`. As die faktore ook sparse limb-koëffisiënte het, dan:
+Omdat evaluering vermenigvuldigend is, geld `f_a(B) * f_c(B) = (f_a * f_c)(B)`. As die faktore ook yl limbkoëffisiënte het, dan:
 
 - `n = p*q`
 - `f_n(x) = f_p(x) * f_q(x)`
 
 Aanvalskets:
 
-1. Raai die limbwydte `w`.
-2. Skakel die publieke modulus `n` om na `f_n(x)` met basis `2^w`.
+1. Raai die limb-breedte `w`.
+2. Skakel die openbare modulus `n` om na `f_n(x)` met grondtal `2^w`.
 3. Faktoriseer `f_n(x)` oor die heelgetalle.
 4. Evalueer kandidaatfaktore weer by `B = 2^w`.
-5. Verifieer watter kandidate met mekaar vermenigvuldig om `n` te gee.
+5. Verifieer watter kandidate, wanneer hulle vermenigvuldig word, `n` oplewer.
 
-Dit **breek nie normale RSA nie**. Dit werk slegs wanneer die priemfaktore self baie klein, hoogs gestruktureerde limb-koëffisiënte het.<sup>[[1]](#references)</sup>
+Dit **breek nie gewone RSA nie**. Dit werk slegs wanneer die priemfaktore self baie klein, hoogs gestruktureerde limbkoëffisiënte het.<sup>[[1]](#references)</sup>
 
-### Verskuiwing in limb-leakage
+### <span class="translation-source-anchor" id="shifted-limb-leakage"></span>Verskuiwingslekkasie in limbs
 
-Die sparse grepe is nie altyd aan die lae kant van elke limb in lyn nie. As direkte basis-`2^w`-omskakeling groot koëffisiënte oplewer, soek vir verskuiwings `i,j` sodat `2^i p` en `2^j q` sparse in daardie limb-basis word. Die produkpolinoom kan steeds uit die publieke modulus afgelei, gefaktoriseer en weer saamgestel word tot die oorspronklike heelgetalfaktore.<sup>[[1]](#references)</sup>
+Die yl grepe is nie altyd aan die lae kant van elke limb in lyn nie. As direkte omskakeling na grondtal `2^w` groot koëffisiënte oplewer, soek na verskuiwings `i,j` waarvoor `2^i p` en `2^j q` yl word in daardie limb-basis. Die produkpolinoom kan steeds uit die openbare modulus afgelei, gefaktoriseer en weer saamgestel word tot die oorspronklike heelgetalfaktore.<sup>[[1]](#references)</sup>
 
-### Implementeringswaarskuwing: byte-to-limb RNG-fout
+### <span class="translation-source-anchor" id="implementation-smell-byte-to-limb-rng-bug"></span>Implementeringswaarskuwing: fout in greep-na-limb-RNG
 
-’n Gevaarlike patroon is om die aantal **32-bis-limbs** te bereken, slegs daardie aantal **grepe** te allokeer en hulle dan na die limb-skikking te kopieer:
+’n Gevaarlike patroon is om die aantal **32-bis-limbs** te bereken, net daardie aantal **grepe** toe te ken en dit na die limb-skikking te kopieer:
 
 ```csharp
 int numLimbs = bits / 32;
@@ -89,83 +89,83 @@ Array.Copy(array, 0, bignumLimbs, 0, numLimbs);
 bignumLimbs[numLimbs - 1] |= 0x80000000;
 ```
 
-Dit gee elke 32-bis-limb slegs **8 bits entropie** plus ’n geforseerde boonste bit in die laaste limb. Die resulterende RSA-prime kan dikwels aan die hand van die publieke sleutel alleen herken en gefaktoriseer word.<sup>[[1]](#references)</sup>
+Dit gee elke 32-bis-limb slegs **8 bisse entropie** , plus ’n afgedwonge boonste bis in die laaste limb. Die resulterende RSA-priemgetalle kan dikwels herken en uit die openbare sleutel alleen gefaktoriseer word.<sup>[[1]](#references)</sup>
 
-### Verwante DSA-foutmodus
+### <span class="translation-source-anchor" id="related-dsa-failure-mode"></span>Verwante DSA-mislukkingsmodus
 
-As dieselfde gebrekkige grootheelgetalroetine vir DSA-private eksponentgenerering hergebruik word, kan die publieke sleutel `y = g^x` ’n **dramaties verkleinde en gestruktureerde** soekruimte vir `x` uitlek. Sodra die limb-patroon bekend is, kan diskrete-logaritme-aanvalle soos **baby-step giant-step** prakties word teen die publieke parameters.<sup>[[1]](#references)</sup>
+As dieselfde gebrekkige grootheelgetalroetine hergebruik word om die DSA-private eksponent te genereer, kan die publieke sleutel `y = g^x` ’n **drasties verkleinde en gestruktureerde** soekruimte vir `x` blootlê. Sodra die ledpatroon bekend is, kan diskrete-log-aanvalle soos **baby-step giant-step** prakties raak teen die publieke parameters.<sup>[[1]](#references)</sup>
 
-### Håstad-uitsending / lae eksponent
+### <span class="translation-source-anchor" id="håstad-broadcast--low-exponent"></span>Håstad-uitsending / klein eksponent
 
-As dieselfde plaintext sonder behoorlike padding aan verskeie ontvangers gestuur word met ’n klein `e` (dikwels `e=3`), kan jy `m` via CRT en ’n heelgetalwortel herwin.
+As dieselfde helder teks aan verskeie ontvangers gestuur word met klein `e` (dikwels `e=3`) en sonder behoorlike opvulling, kan jy `m` met CRT en ’n heelgetalwortel herwin.
 
 Tegniese voorwaarde:
 
-As jy `e` ciphertexts van dieselfde boodskap onder paarsgewys onderling priem moduli `n_i` het:
+As jy `e` syfers van dieselfde boodskap onder paarsgewys relatief priem-moduli `n_i` het:
 
 - Gebruik CRT om `M = m^e` oor die produk `N = Π n_i` te herwin
 - As `m^e < N`, is `M` die ware heelgetalmag, en `m = integer_root(M, e)`
 
-### Wiener-aanval: klein private eksponent
+### <span class="translation-source-anchor" id="wiener-attack-small-private-exponent"></span>Wiener-aanval: klein private eksponent
 
-As `d` te klein is, kan voortbreuke dit uit `e/n` herwin.
+As `d` te klein is, kan voortgesette breuke dit uit `e/n` herwin.
 
-### Slaggate van textbook RSA
+### <span class="translation-source-anchor" id="textbook-rsa-pitfalls"></span>Slaggate van RSA volgens die handboek
 
 As jy die volgende sien:
 
 - Geen OAEP/PSS nie, rou modulêre eksponensiëring
 - Deterministiese enkripsie
 
-is algebraïese aanvalle en misbruik van orakels baie waarskynliker.
+dan is algebraïese aanvalle en misbruik van orakels baie waarskynliker.
 
-### Gereedskap
+### <span class="translation-source-anchor" id="tools"></span>Gereedskap
 
 - RsaCtfTool: https://github.com/Ganapati/RsaCtfTool
 - SageMath (CRT, wortels, CF): https://www.sagemath.org/
 
-## Verwante-boodskap-patrone
+## <span class="translation-source-anchor" id="related-message-patterns"></span>Patrone met verwante boodskappe
 
-As jy twee ciphertexts onder dieselfde modulus sien met boodskappe wat algebraïes verwant is (bv. `m2 = a*m1 + b`), kyk na "related-message"-aanvalle soos Franklin–Reiter. Dit vereis gewoonlik:
+As jy twee syfers onder dieselfde modulus sien met boodskappe wat algebraïes verwant is (bv. `m2 = a*m1 + b`), soek na aanvalle met "verwante boodskappe", soos Franklin–Reiter. Dit vereis gewoonlik:
 
 - dieselfde modulus `n`
 - dieselfde eksponent `e`
-- ’n bekende verwantskap tussen plaintexts
+- bekende verwantskap tussen die helder tekste
 
-In die praktyk word dit dikwels met Sage opgelos deur polinome modulo `n` op te stel en ’n GCD te bereken.
+In die praktyk word dit dikwels met Sage opgelos deur polinome modulo `n` op te stel en ’n GGVD te bereken.
 
-## Roosters / Coppersmith
+## <span class="translation-source-anchor" id="lattices--coppersmith"></span>Roosters / Coppersmith
 
-Gebruik dit wanneer jy gedeeltelike bisse, gestruktureerde plaintext of nou verwante waardes het wat die onbekende klein maak.
+Gebruik dit wanneer jy gedeeltelike stukkies, gestruktureerde gewone teks of noue verwantskappe het wat die onbekende klein maak.
 
 Roostermetodes (LLL/Coppersmith) kom ter sprake wanneer jy gedeeltelike inligting het:
 
-- Gedeeltelik bekende plaintext (gestruktureerde boodskap met ’n onbekende agterste deel)
-- Gedeeltelik bekende `p`/`q` (hoë bisse het gelek)
+- Gedeeltelik bekende gewone teks (gestruktureerde boodskap met ’n onbekende agterste deel)
+- Gedeeltelik bekende `p`/`q` (hoë bisse het uitgelek)
 - Klein onbekende verskille tussen verwante waardes
 
-### Waarna om te kyk
+### <span class="translation-source-anchor" id="what-to-recognize"></span>Wat om te herken
 
 Tipiese leidrade in uitdagings:
 
-- "Ons het die boonste/ onderste bisse van p uitgelek"
-- "Die flag is ingebed soos: `m = bytes_to_long(b\"HTB{\" + unknown + b\"}\")`"
-- "Ons het RSA gebruik, maar met ’n klein ewekansige padding"
+- “Die boonste/onderste bisse van p het uitgelek”
+- “Die vlag is ingebed soos volg: `m = bytes_to_long(b\"HTB{\" + unknown + b\"}\")`”
+- “Ons het RSA gebruik, maar met ’n klein ewekansige opvulling”
 
-### Gereedskap
+### <span class="translation-source-anchor" id="tooling"></span>Gereedskap
 
-In die praktyk gebruik jy Sage vir LLL en ’n bekende template vir die spesifieke geval.
+In die praktyk sal jy Sage vir LLL gebruik en ’n bekende sjabloon vir die spesifieke geval.
 
 Goeie beginpunte:
 
-- Sage CTF-crypto-templates: https://github.com/defund/coppersmith
+- Sage-sjablone vir CTF-kripto: https://github.com/defund/coppersmith
 - ’n Oorsigagtige verwysing: https://martinralbrecht.wordpress.com/2013/05/06/coppersmiths-method/
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
-- [1] [Trail of Bits - Faktorisering van "short-sleeve"-RSA-sleutels met polinome](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
+- [1] [Trail of Bits - Faktoriseer “kortmou”-RSA-sleutels met polinome](https://blog.trailofbits.com/2026/06/12/factoring-short-sleeve-rsa-keys-with-polynomials/)
 - [2] [badkeys](https://badkeys.info/)
-- [3] [badkeys selfstandige hulpmiddel](https://github.com/badkeys/badkeys)
+- [3] [badkeys selfstandige nutsding](https://github.com/badkeys/badkeys)
 
 {{#include ../../../banners/hacktricks-training.md}}
 

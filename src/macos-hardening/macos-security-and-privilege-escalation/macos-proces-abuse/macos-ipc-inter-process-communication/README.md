@@ -1,4 +1,4 @@
-# <span class="translation-source-anchor" id="macos-ipc---inter-process-communication"></span>macOS IPC - Kommunikasie tussen prosesse
+# <span class="translation-source-anchor" id="macos-ipc---inter-process-communication"></span>macOS IPC – Interproseskommunikasie
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
@@ -6,75 +6,75 @@
 
 ### <span class="translation-source-anchor" id="basic-information"></span>Basiese inligting
 
-Mach gebruik **take** as die **kleinste eenheid** vir die deel van hulpbronne, en elke taak kan **verskeie drade** bevat. Hierdie **take en drade stem een-tot-een ooreen met POSIX-prosesse en -drade**.
+Mach gebruik **take** as die **kleinste eenheid** vir die deel van hulpbronne, en elke taak kan **verskeie drade** bevat. Hierdie **take en drade word 1:1 met POSIX-prosesse en -drade gekarteer**.
 
-Kommunikasie tussen take vind plaas deur Mach-kommunikasie tussen prosesse (IPC), wat eenrigtingkommunikasiekanale gebruik. **Boodskappe word tussen poorte oorgedra**, wat as 'n soort **boodskaprye** dien wat deur die kern bestuur word.
+Kommunikasie tussen take vind plaas via Mach-interproseskommunikasie (IPC), deur eenrigtingkommunikasiekanale te gebruik. **Boodskappe word tussen poorte oorgedra**, wat soos **boodskaprye** optree wat deur die kern bestuur word.
 
-'n **Poort** is die **basiese** element van Mach IPC. Dit kan gebruik word om **boodskappe te stuur en te ontvang**.
+’n **Poort** is die **basiese** element van Mach-IPC. Dit kan gebruik word om boodskappe **te stuur en te ontvang** .
 
-Elke proses het 'n **IPC-tabel**; daarin kan die **Mach-poorte van die proses** gevind word. Die naam van 'n Mach-poort is eintlik 'n getal ('n wyser na die kernobjek).
+Elke proses het ’n **IPC-tabel**, waarin die **Mach-poorte van die proses** gevind kan word. Die naam van ’n Mach-poort is eintlik ’n getal (’n wyser na die kernobjek).
 
-'n Proses kan ook 'n poortnaam met sekere regte **na 'n ander taak** stuur, waarna die kern hierdie inskrywing in die **IPC-tabel van die ander taak** laat verskyn.
+’n Proses kan ook ’n poortnaam met sekere regte **na ’n ander taak** stuur, waarna die kern hierdie inskrywing in die **IPC-tabel van die ander taak** laat verskyn.
 
 ### <span class="translation-source-anchor" id="port-rights"></span>Poortregte
 
-Poortregte, wat bepaal watter bewerkings 'n taak kan uitvoer, is noodsaaklik vir hierdie kommunikasie. Die moontlike **poortregte** is ([definisies van hier](https://docs.darlinghq.org/internals/macos-specifics/mach-ports.html)):<sup>[[1]](#references)</sup>
+Poortregte, wat bepaal watter bewerkings ’n taak kan uitvoer, is noodsaaklik vir hierdie kommunikasie. Die moontlike **poortregte** is ([definisies hier](https://docs.darlinghq.org/internals/macos-specifics/mach-ports.html)):<sup>[[1]](#references)</sup>
 
-- **Ontvangsreg**, wat dit moontlik maak om boodskappe te ontvang wat na die poort gestuur is. Mach-poorte is MPSC-rye (veelvuldige produsente, een verbruiker), wat beteken dat daar in die hele stelsel op enige gegewe tydstip slegs **een ontvangsreg vir elke poort** kan wees (anders as by pype, waar verskeie prosesse almal lêerbeskrywers vir die leeskant van een pyp kan hê).
-  - 'n **Taak met die Receive**-reg kan boodskappe ontvang en **Send-regte skep**, wat dit moontlik maak om boodskappe te stuur. Aanvanklik het slegs die **taak self die Receive-reg oor sy poor**t.
-  - As die houer van die Receive-reg **sterf** of die reg beëindig, word die **Send-reg nutteloos ('n dooie naam).**
+- **Ontvangsreg**, wat dit moontlik maak om boodskappe te ontvang wat na die poort gestuur word. Mach-poorte is MPSC-rye (veelvuldige produsente, enkele verbruiker), wat beteken dat daar in die hele stelsel net **een ontvangsreg vir elke poort** kan wees (anders as met pype, waar verskeie prosesse almal lêerbeskrywers na die lees-einde van een pyp kan hê).
+  - ’n **Taak met die ontvangsreg** kan boodskappe ontvang en **stuurregte skep**, sodat dit boodskappe kan stuur. Oorspronklik het slegs die **eie taak die ontvangsreg oor sy poor**t.
+  - As die eienaar van die ontvangsreg **sterf** of dit vernietig, word die **stuurreg nutteloos (dooie naam).**
 - **Stuurreg**, wat dit moontlik maak om boodskappe na die poort te stuur.
-  - Die Send-reg kan **gekloon** word, sodat 'n taak wat 'n Send-reg besit, die reg kan kloon en dit **aan 'n derde taak kan verleen**.
+  - Die stuurreg kan **gekloon** word, sodat ’n taak wat ’n stuurreg besit, die reg kan kloon en **aan ’n derde taak kan verleen**.
   - Let daarop dat **poortregte** ook deur Mach-boodskappe **oorgedra** kan word.
-- **Eenmalige stuurreg**, wat dit moontlik maak om een boodskap na die poort te stuur en daarna verdwyn.
-  - Hierdie reg kan **nie** **gekloon** word nie, maar dit kan **verskuif** word.
-- **Poortstelreg**, wat op 'n _poortstel_ eerder as 'n enkele poort dui. Wanneer 'n boodskap uit 'n poortstel gehaal word, word dit uit een van die poorte daarin gehaal. Poortstelle kan gebruik word om gelyktydig na verskeie poorte te luister, baie soos `select`/`poll`/`epoll`/`kqueue` in Unix.
-- **Dooie naam**, wat nie 'n werklike poortreg is nie, maar bloot 'n plekhouer. Wanneer 'n poort vernietig word, verander alle bestaande poortregte vir daardie poort in dooie name.
+- **Eenmalige stuurreg**, wat dit moontlik maak om een boodskap na die poort te stuur, waarna dit verdwyn.
+  - Hierdie reg kan **nie** **gekloon** word nie, maar kan **verskuif** word.
+- **Poortversamelingreg**, wat ’n _poortversameling_ eerder as ’n enkele poort aandui. Wanneer ’n boodskap uit ’n poortversameling verwyder word, word dit uit een van die poorte daarin verwyder. Poortversamelings kan gebruik word om tegelykertyd na verskeie poorte te luister, baie soos `select`/`poll`/`epoll`/`kqueue` in Unix.
+- **Dooie naam**, wat nie ’n werklike poortreg is nie, maar bloot ’n plekhouer. Wanneer ’n poort vernietig word, verander alle bestaande poortregte daarvoor in dooie name.
 
-**Take kan SEND-regte aan ander oordra**, sodat hulle boodskappe kan terugstuur. **SEND-regte kan ook gekloon word, sodat 'n taak die reg kan dupliseer en aan 'n derde taak kan gee**. Dit, saam met 'n tussengangerproses bekend as die **bootstrap-bediener**, maak doeltreffende kommunikasie tussen take moontlik.
+**Take kan STUUR-regte aan ander oordra**, sodat hulle boodskappe kan terugstuur. **STUUR-regte kan ook gekloon word, sodat ’n taak die reg kan dupliseer en aan ’n derde taak kan gee**. Dit, tesame met ’n tussengangerproses bekend as die **selflaaibediener**, maak doeltreffende kommunikasie tussen take moontlik.
 
 ### <span class="translation-source-anchor" id="file-ports"></span>Lêerpoorte
 
-Lêerpoorte maak dit moontlik om lêerbeskrywers in Mach-poorte in te kapsel (met behulp van Mach-poortregte). Dit is moontlik om 'n `fileport` uit 'n gegewe lêerbeskrywer met `fileport_makeport` te skep en om 'n lêerbeskrywer uit 'n `fileport` met `fileport_makefd` te skep.
+Lêerpoorte laat toe dat lêerbeskrywers in Mach-poorte ingekapsuleer word (met behulp van Mach-poortregte). Dit is moontlik om ’n `fileport` uit ’n gegewe lêerbeskrywer te skep met `fileport_makeport`, en om ’n lêerbeskrywer uit ’n `fileport` te skep met `fileport_makefd`.
 
 ### <span class="translation-source-anchor" id="establishing-a-communication"></span>Die vestiging van kommunikasie
 
-Soos voorheen genoem, is dit moontlik om regte met Mach-boodskappe te stuur. Jy **kan egter nie 'n reg stuur sonder om reeds 'n reg te hê** om 'n Mach-boodskap te stuur nie. Hoe word die eerste kommunikasie dan gevestig?
+Soos vroeër genoem, is dit moontlik om regte met Mach-boodskappe te stuur. Jy **kan egter nie ’n reg stuur sonder om reeds ’n reg te hê** om ’n Mach-boodskap te stuur nie. Hoe word die eerste kommunikasie dan gevestig?
 
-Hiervoor word die **bootstrap-bediener** (**launchd** op mac) gebruik. Omdat **almal 'n SEND-reg vir die bootstrap-bediener kan kry**, is dit moontlik om dit te vra vir 'n reg om 'n boodskap na 'n ander proses te stuur:
+Hiervoor is die **bootstrap-bediener** (**launchd** op macOS) betrokke. Aangesien **enigeen ’n SEND-reg op die bootstrap-bediener kan kry**, is dit moontlik om die bediener te vra vir ’n reg om ’n boodskap aan ’n ander proses te stuur:
 
-1. Taak **A** skep 'n **nuwe poort** en verkry die **RECEIVE-reg** daarvoor.
-2. Taak **A**, as houer van die RECEIVE-reg, **genereer 'n SEND-reg vir die poort**.
-3. Taak **A** vestig 'n **verbinding** met die **bootstrap-bediener** en **stuur die SEND-reg daarna** vir die poort wat dit aan die begin geskep het.
-   - Onthou dat enigiemand 'n SEND-reg vir die bootstrap-bediener kan kry.
-4. Taak A stuur 'n `bootstrap_register`-boodskap na die bootstrap-bediener om **die gegewe poort met 'n naam te assosieer**, soos `com.apple.taska`
-5. Taak **B** kommunikeer met die **bootstrap-bediener** om 'n bootstrap-**opsoekaksie vir die diens**naam uit te voer (`bootstrap_lookup`). Sodat die bootstrap-bediener kan antwoord, stuur taak B vir die bediener 'n **SEND-reg vir 'n poort wat dit vroeër geskep het** binne die opsoekboodskap. As die opsoekaksie slaag, **dupliseer die bediener die SEND-reg** wat dit van taak A ontvang het en **dra dit aan taak B oor**.
-   - Onthou dat enigiemand 'n SEND-reg vir die bootstrap-bediener kan kry.
-6. Met hierdie SEND-reg kan **taak B** 'n **boodskap** **aan taak A** **stuur**.
-7. Vir tweerigtingkommunikasie skep taak **B** gewoonlik 'n nuwe poort met 'n **RECEIVE**-reg en 'n **SEND**-reg, en gee die **SEND-reg aan taak A** sodat dit boodskappe aan TAAK B kan stuur (tweerigtingkommunikasie).
+1. Taak **A** skep ’n **nuwe poort** en kry die **RECEIVE-reg** daarop.
+2. Taak **A**, wat die houer van die RECEIVE-reg is, **genereer ’n SEND-reg vir die poort**.
+3. Taak **A** vestig ’n **verbinding** met die **bootstrap-bediener** en **stuur die SEND-reg aan die bediener** vir die poort wat dit aan die begin gegenereer het.
+   - Onthou dat enigiemand ’n SEND-reg op die bootstrap-bediener kan kry.
+4. Taak A stuur ’n `bootstrap_register`-boodskap aan die bootstrap-bediener om **die gegewe poort met ’n naam te assosieer** soos `com.apple.taska`
+5. Taak **B** kommunikeer met die **bootstrap-bediener** om ’n bootstrap-**opsoek van die diens** naam uit te voer (`bootstrap_lookup`). Sodat die bootstrap-bediener kan antwoord, stuur taak B dit ’n **SEND-reg op ’n poort wat dit vroeër geskep het** binne die opsoekboodskap. As die opsoek suksesvol is, **dupliseer die bediener die SEND-reg** wat dit van taak A ontvang het en **stuur dit aan taak B**.
+   - Onthou dat enigiemand ’n SEND-reg op die bootstrap-bediener kan kry.
+6. Met hierdie SEND-reg kan **taak B** ’n **boodskap** **aan taak A** **stuur** .
+7. Vir tweerigtingkommunikasie genereer taak **B** gewoonlik ’n nuwe poort met ’n **RECEIVE** -reg en ’n **SEND** -reg, en gee die **SEND-reg aan taak A** sodat dit boodskappe aan taak B kan stuur (tweerigtingkommunikasie).
 
-Die bootstrap-bediener **kan nie die identiteit verifieer** van die diensnaam waarop 'n taak aanspraak maak nie. Dit beteken 'n **taak** kan moontlik **enige stelseltaak naboots**, byvoorbeeld deur valslik **aanspraak op die naam van 'n magtigingsdiens te maak** en dan elke versoek goed te keur.
+Die bootstrap-bediener **kan nie die diensnaam verifieer nie** wat ’n taak opeis. Dit beteken dat ’n **taak** moontlik **enige stelseltaak kan naboots**, byvoorbeeld deur valslik **’n magtigingsdiensnaam op te eis** en dan elke versoek goed te keur.
 
-Apple stoor daarom die **name van dienste wat deur die stelsel verskaf word** in veilige konfigurasielêers, geleë in **SIP-beskermde** gidse: `/System/Library/LaunchDaemons` en `/System/Library/LaunchAgents`. By elke diensnaam word die **geassosieerde binêre lêer ook gestoor**. Die bootstrap-bediener skep en behou 'n **RECEIVE-reg vir elk van hierdie diensname**.
+Apple stoor dan die **name van dienste wat deur die stelsel verskaf word** in veilige konfigurasielêers, wat in **deur SIP beskermde** gidse geleë is: `/System/Library/LaunchDaemons` en `/System/Library/LaunchAgents`. Saam met elke diensnaam word die **geassosieerde binêre lêer ook gestoor**. Die bootstrap-bediener skep en hou ’n **RECEIVE-reg vir elkeen van hierdie diensname**.
 
-Vir hierdie voorafgedefinieerde dienste **verskil die opsoekproses effens**. Wanneer 'n diensnaam opgesoek word, begin launchd die diens dinamies. Die nuwe werkvloei is soos volg:
+Vir hierdie voorafbepaalde dienste **verskil die opsoekproses effens**. Wanneer ’n diensnaam opgesoek word, begin launchd die diens dinamies. Die nuwe werkvloei is soos volg:
 
-- Taak **B** begin 'n bootstrap-**opsoekaksie** vir 'n diensnaam.
+- Taak **B** begin ’n bootstrap-**opsoek** vir ’n diensnaam.
 - **launchd** kyk of die taak loop en, indien nie, **begin** dit.
-- Taak **A** (die diens) voer 'n **bootstrap-registrasie** uit (`bootstrap_check_in()`). Hier skep die **bootstrap**-bediener 'n SEND-reg, behou dit en **dra die RECEIVE-reg aan taak A oor**.
+- Taak **A** (die diens) voer ’n **bootstrap-aanmelding** uit (`bootstrap_check_in()`). Hier skep die **bootstrap** -bediener ’n SEND-reg, behou dit en **dra die RECEIVE-reg aan taak A oor**.
 - launchd dupliseer die **SEND-reg en stuur dit aan taak B**.
-- Taak **B** skep 'n nuwe poort met 'n **RECEIVE**-reg en 'n **SEND**-reg, en gee die **SEND-reg aan taak A** (die diens) sodat dit boodskappe aan TAAK B kan stuur (tweerigtingkommunikasie).
+- Taak **B** genereer ’n nuwe poort met ’n **ONTVANG** -reg en ’n **STUUR** -reg, en gee die **STUUR-reg aan Taak A** (die svc) sodat dit boodskappe na TAAK B kan stuur (tweerigtingkommunikasie).
 
-Hierdie proses geld egter slegs vir voorafgedefinieerde stelseltake. Nie-stelseltake werk steeds soos oorspronklik beskryf, wat nabootsing moontlik kan maak.
+Hierdie proses is egter net van toepassing op voorafbepaalde stelseltake. Nie-stelseltake werk steeds soos oorspronklik beskryf, wat moontlik nabootsing kan toelaat.
 
 > [!CAUTION]
-> Daarom mag launchd nooit omval nie, anders sal die hele stelsel omval.
+> Daarom moet launchd nooit ineenstort nie, anders sal die hele stelsel ineenstort.
 
-### <span class="translation-source-anchor" id="a-mach-message"></span>'n Mach-boodskap
+### <span class="translation-source-anchor" id="a-mach-message"></span>’n Mach-boodskap
 
-[Kry meer inligting hier](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)<sup>[[4]](#references)</sup>
+[Vind meer inligting hier](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)<sup>[[4]](#references)</sup>
 
-Die `mach_msg`-funksie, wat in wese 'n stelseloproep is, word gebruik om Mach-boodskappe te stuur en te ontvang. Die funksie vereis dat die boodskap wat gestuur moet word, as die eerste argument verskaf word. Hierdie boodskap moet met 'n `mach_msg_header_t`-struktuur begin, gevolg deur die werklike inhoud van die boodskap. Die struktuur word soos volg gedefinieer:
+Die `mach_msg`-funksie, wat in wese ’n stelseloproep is, word gebruik om Mach-boodskappe te stuur en te ontvang. Die funksie vereis dat die boodskap as die eerste argument deurgegee word. Hierdie boodskap moet begin met ’n `mach_msg_header_t`-struktuur, gevolg deur die werklike boodskapinhoud. Die struktuur word soos volg gedefinieer:
 
 ```c
 typedef struct {
@@ -87,17 +87,17 @@ typedef struct {
 } mach_msg_header_t;
 ```
 
-Prosesse met ’n _**ontvangsreg**_ kan boodskappe op ’n Mach-poort ontvang. Omgekeerd kry die **senders** ’n _**stuurreg**_ of ’n _**eenmalige stuurreg**_. Die eenmalige stuurreg laat slegs die versending van een boodskap toe, waarna dit ongeldig word.<sup>[[11]](#references)</sup>
+Prosesse met ’n _**ontvangsreg**_ kan boodskappe op ’n Mach-poort ontvang. Daarenteen kry die **senders** ’n _**stuurreg**_ of ’n _**eenmalige stuurreg**_. Die eenmalige stuurreg is uitsluitlik bedoel om ’n enkele boodskap te stuur, waarna dit ongeldig word.<sup>[[11]](#references)</sup>
 
-Die eerste veld, **`msgh_bits`**, is ’n bitkaart:
+Die eerste veld, **`msgh_bits`** , is ’n biskaart:
 
-- Die eerste bis (die mees beduidende) dui aan dat ’n boodskap kompleks is (meer hieroor hieronder)
-- Die 3de en 4de word deur die kern gebruik
-- Die **5 mins beduidende bisse van die 2de byte** kan vir ’n **voucher** gebruik word: ’n ander soort poort om sleutel/waarde-kombinasies te stuur.
-- Die **5 mins beduidende bisse van die 3de byte** kan vir ’n **plaaslike poort** gebruik word
-- Die **5 mins beduidende bisse van die 4de byte** kan vir ’n **afgeleë poort** gebruik word
+- Die eerste bis (die mees betekenisvolle) dui aan dat ’n boodskap kompleks is (meer hieroor hieronder).
+- Die 3de en 4de word deur die kern gebruik.
+- Die **5 mins betekenisvolle bisse van die 2de greep** kan vir ’n **koopbewys** gebruik word: ’n ander soort poort om sleutel/waarde-kombinasies te stuur.
+- Die **5 mins betekenisvolle bisse van die 3de greep** kan vir ’n **plaaslike poort** gebruik word.
+- Die **5 mins betekenisvolle bisse van die 4de greep** kan vir ’n **afgeleë poort** gebruik word.
 
-Die tipes wat vir die voucher-, plaaslike en afgeleë poorte gespesifiseer kan word, is (uit [**mach/message.h**](https://opensource.apple.com/source/xnu/xnu-7195.81.3/osfmk/mach/message.h.auto.html)):<sup>[[5]](#references)</sup>
+Die tipes wat in die koopbewys-, plaaslike en afgeleë poorte gespesifiseer kan word, is (uit [**mach/message.h**](https://opensource.apple.com/source/xnu/xnu-7195.81.3/osfmk/mach/message.h.auto.html)):<sup>[[5]](#references)</sup>
 
 ```c
 #define MACH_MSG_TYPE_MOVE_RECEIVE      16      /* Must hold receive right */
@@ -112,32 +112,32 @@ Die tipes wat vir die voucher-, plaaslike en afgeleë poorte gespesifiseer kan w
 #define MACH_MSG_TYPE_DISPOSE_SEND_ONCE 26      /* must hold sendonce right */
 ```
 
-Byvoorbeeld, `MACH_MSG_TYPE_MAKE_SEND_ONCE` kan gebruik word om **aan te dui** dat ’n **send-once**-**reg** vir hierdie poort afgelei en oorgedra moet word. `MACH_PORT_NULL` kan ook gespesifiseer word om te verhoed dat die ontvanger kan antwoord.
+Byvoorbeeld, `MACH_MSG_TYPE_MAKE_SEND_ONCE` kan gebruik word om **aan te dui** dat ’n **eenmalige stuur** **-reg** vir hierdie poort afgelei en oorgedra moet word. `MACH_PORT_NULL` kan ook gespesifiseer word om te voorkom dat die ontvanger kan antwoord.
 
-Om maklike **tweerigtingkommunikasie** moontlik te maak, kan ’n proses ’n **mach-poort** in die mach-**boodskapkop** spesifiseer. Hierdie poort word die _antwoordpoort_ (**`msgh_local_port`**) genoem, en die **ontvanger** van die boodskap kan daarmee **’n antwoord stuur**.
+Om **tweerigtingkommunikasie** maklik te bewerkstellig, kan ’n proses ’n **Mach-poort** in die Mach-**boodskapkop** spesifiseer, genaamd die _antwoordpoort_ (**`msgh_local_port`**), waar die **ontvanger** van die boodskap kan **’n antwoord stuur** op hierdie boodskap.
 
 > [!TIP]
-> Let daarop dat hierdie soort tweerigtingkommunikasie gebruik word in XPC-boodskappe wat ’n antwoord verwag (`xpc_connection_send_message_with_reply` en `xpc_connection_send_message_with_reply_sync`). Maar **gewoonlik word verskillende poorte geskep**, soos vroeër verduidelik, om die tweerigtingkommunikasie moontlik te maak.
+> Let daarop dat hierdie soort tweerigtingkommunikasie gebruik word in XPC-boodskappe wat ’n antwoord verwag (`xpc_connection_send_message_with_reply` en `xpc_connection_send_message_with_reply_sync`). Maar **gewoonlik word verskillende poorte geskep** , soos vroeër verduidelik, om die tweerigtingkommunikasie te bewerkstellig.
 
 Die ander velde van die boodskapkop is:
 
 - `msgh_size`: die grootte van die hele pakkie.
-- `msgh_remote_port`: die poort waarop hierdie boodskap gestuur word.
-- `msgh_voucher_port`: [mach-bewyse](https://robert.sesek.com/2023/6/mach_vouchers.html).
+- `msgh_remote_port`: die poort waardeur hierdie boodskap gestuur word.
+- `msgh_voucher_port`: [Mach-koopbewyse](https://robert.sesek.com/2023/6/mach_vouchers.html).
 - `msgh_id`: die ID van hierdie boodskap, wat deur die ontvanger geïnterpreteer word.
 
 > [!CAUTION]
-> Let daarop dat **mach-boodskappe oor ’n `mach port` gestuur word**. Dit is ’n kommunikasiekanaal met **een ontvanger** en **verskeie senders** wat in die mach-kern ingebou is. **Verskeie prosesse** kan **boodskappe stuur** na ’n mach-poort, maar op enige gegewe tydstip kan **slegs een proses daaruit lees**.
+> Let daarop dat **mach-boodskappe oor ’n `mach port` gestuur word**, ’n kommunikasiekanaal wat in die mach-kern ingebou is met **een ontvanger** en **veelvuldige senders** . **Veelvuldige prosesse** kan **boodskappe stuur** na ’n mach-poort, maar op enige gegewe oomblik kan net **een enkele proses daaruit lees** .
 
-Boodskappe bestaan uit die **`mach_msg_header_t`**-kop, gevolg deur die **inhoud** en die **naloopgedeelte** (indien enige), en kan toestemming verleen om daarop te antwoord. In hierdie gevalle hoef die kern net die boodskap van een taak na die ander oor te dra.
+Boodskappe bestaan dan uit die **`mach_msg_header_t`** -kop, gevolg deur die **liggaam** en die **voetskrif** (indien enige), en dit kan toestemming verleen om daarop te antwoord. In sulke gevalle hoef die kern net die boodskap van een taak na die ander deur te gee.
 
-’n **Naloopgedeelte** is **inligting wat die kern by die boodskap voeg** (dit kan nie deur die gebruiker ingestel word nie) en wat tydens ontvangs van die boodskap met die vlae `MACH_RCV_TRAILER_<trailer_opt>` aangevra kan word (verskillende soorte inligting kan aangevra word).
+’n **Voetskrif** is **inligting wat deur die kern by die boodskap gevoeg word** (dit kan nie deur die gebruiker ingestel word nie) en kan tydens boodskapontvangs met die vlae `MACH_RCV_TRAILER_<trailer_opt>` aangevra word (verskillende inligting kan aangevra word).
 
 #### <span class="translation-source-anchor" id="complex-messages"></span>Komplekse boodskappe
 
-Daar is egter ander, meer **komplekse** boodskappe, soos dié wat bykomende poortregte oordra of geheue deel, waarvoor die kern ook hierdie objekte aan die ontvanger moet oordra. In hierdie gevalle word die mees beduidende bis van die kop `msgh_bits` gestel.
+Daar is egter ander, meer **komplekse** boodskappe, soos dié wat bykomende poortregte oordra of geheue deel, waarvoor die kern hierdie voorwerpe ook aan die ontvanger moet stuur. In hierdie gevalle word die belangrikste bis van die kop, `msgh_bits`, gestel.
 
-Die moontlike beskrywers wat oorgedra kan word, word gedefinieer in [**`mach/message.h`**](https://opensource.apple.com/source/xnu/xnu-7195.81.3/osfmk/mach/message.h.auto.html):<sup>[[5]](#references)</sup>
+Die moontlike beskrywers wat oorgedra kan word, word in [**`mach/message.h`**](https://opensource.apple.com/source/xnu/xnu-7195.81.3/osfmk/mach/message.h.auto.html) gedefinieer:<sup>[[5]](#references)</sup>
 
 ```c
 #define MACH_MSG_PORT_DESCRIPTOR                0
@@ -156,33 +156,33 @@ typedef struct{
 } mach_msg_type_descriptor_t;
 ```
 
-In 32 bis is al die beskrywers 12 B groot en is die beskrywertipe in die 11de greep. In 64 bis wissel die groottes.
+In 32-bis is al die beskrywers 12 B lank, en die beskrywertipe is in die 11de greep. In 64-bis verskil die groottes.
 
 > [!CAUTION]
-> Die kern sal die beskrywers van een taak na die ander kopieer, maar eers **’n kopie in kerngeheue skep**. Hierdie tegniek, bekend as “Feng Shui”, is in verskeie uitbuitings misbruik om die **kern data in sy geheue te laat kopieer** deur ’n proses beskrywers aan homself te laat stuur. Daarna kan die proses die boodskappe ontvang (die kern sal hulle vrymaak).
+> Die kern sal die beskrywers van een taak na die ander kopieer, maar eers **’n kopie in kerngeheue skep**. Hierdie tegniek, bekend as “Feng Shui”, is in verskeie uitbuitings misbruik om die **kern data na sy geheue te laat kopieer** deur ’n proses beskrywers na homself te laat stuur. Die proses kan dan die boodskappe ontvang (die kern sal hulle vrystel).
 >
-> Dit is ook moontlik om **poortregte na ’n kwesbare proses te stuur**, en die poortregte sal bloot in die proses verskyn (selfs al hanteer die proses hulle nie).
+> Dit is ook moontlik om **poortregte na ’n kwesbare proses te stuur**, waarna die poortregte eenvoudig in die proses verskyn (selfs al hanteer dit hulle nie).
 
 ### <span class="translation-source-anchor" id="mac-ports-apis"></span>Mac-poort-API’s
 
-Let daarop dat poorte met die taak se naamruimte geassosieer word. Wanneer ’n poort geskep of gesoek word, word die taak se naamruimte dus ook geraadpleeg (meer hieroor in `mach/mach_port.h`):<sup>[[6]](#references)</sup>
+Let daarop dat poorte aan die taaknaamruimte gekoppel is; daarom word die taaknaamruimte ook geraadpleeg om ’n poort te skep of te soek (meer in `mach/mach_port.h`):<sup>[[6]](#references)</sup>
 
 - **`mach_port_allocate` | `mach_port_construct`**: **Skep** ’n poort.
-  - `mach_port_allocate` kan ook ’n **poortstel** skep: ’n ontvangsreg oor ’n groep poorte. Wanneer ’n boodskap ontvang word, word aangedui van watter poort dit afkomstig is.
-- `mach_port_allocate_name`: Verander die naam van die poort (by verstek ’n 32-bis-heelgetal)
-- `mach_port_names`: Verkry poortname van ’n teiken
-- `mach_port_type`: Verkry ’n taak se regte oor ’n naam
-- `mach_port_rename`: Hernoem ’n poort (soos dup2 vir FDs)
+  - `mach_port_allocate` kan ook ’n **poortstel** skep: ’n ontvangsreg oor ’n groep poorte. Wanneer ’n boodskap ontvang word, word aangedui van watter poort dit kom.
+- `mach_port_allocate_name`: Verander die naam van die poort (standaard ’n 32-bis heelgetal)
+- `mach_port_names`: Kry poortname van ’n teiken
+- `mach_port_type`: Kry die regte van ’n taak oor ’n naam
+- `mach_port_rename`: Hernoem ’n poort (soos dup2 vir FD’s)
 - `mach_port_allocate`: Ken ’n nuwe RECEIVE, PORT_SET of DEAD_NAME toe
 - `mach_port_insert_right`: Skep ’n nuwe reg in ’n poort waarvoor jy RECEIVE het
 - `mach_port_...`
-- **`mach_msg`** | **`mach_msg_overwrite`**: Funksies wat gebruik word om **Mach-boodskappe te stuur en te ontvang**. Die oorskryfweergawe laat jou toe om ’n ander buffer vir boodskapontvangs te spesifiseer (die ander weergawe sal dit bloot hergebruik).
+- **`mach_msg`** | **`mach_msg_overwrite`**: Funksies wat gebruik word om **mach-boodskappe te stuur en te ontvang**. Die overwrite-weergawe laat jou toe om ’n ander buffer vir boodskapontvangs te spesifiseer (die ander weergawe hergebruik dit eenvoudig).
 
-### <span class="translation-source-anchor" id="debug-mach_msg"></span>Ontfout mach_msg
+### <span class="translation-source-anchor" id="debug-mach_msg"></span>Foutsporing van mach_msg
 
-Aangesien die funksies **`mach_msg`** en **`mach_msg_overwrite`** gebruik word om boodskappe te stuur en te ontvang, sal die instelling van ’n breekpunt daarop jou toelaat om die gestuurde en ontvangde boodskappe te ondersoek.
+Aangesien die funksies **`mach_msg`** en **`mach_msg_overwrite`** gebruik word om boodskappe te stuur en te ontvang, sal dit moontlik wees om die gestuurde en ontvangde boodskappe te ondersoek deur ’n breekpunt daarop te stel.
 
-Begin byvoorbeeld enige toepassing ontfout wat jy kan ontfout, aangesien dit **`libSystem.B` sal laai, wat hierdie funksie sal gebruik**.
+Begin byvoorbeeld om enige toepassing wat jy kan foutspoor, te foutspoor, aangesien dit **`libSystem.B` sal laai, wat hierdie funksie sal gebruik**.
 
 <pre class="language-armasm"><code class="lang-armasm"><strong>(lldb) b mach_msg
 </strong>Breakpoint 1: where = libsystem_kernel.dylib`mach_msg, address = 0x00000001803f6c20
@@ -238,7 +238,7 @@ reg read $x0 $x1 $x2 $x3 $x4 $x5 $x6
       x6 = 0x0000000000000000 ;mach_port_name_t (notify)
 ```
 
-Inspekteer die boodskapopskrif deur die eerste argument na te gaan:
+Ondersoek die boodskapkopskrif deur die eerste argument na te gaan:
 
 ```armasm
 (lldb) x/6w $x0
@@ -253,9 +253,9 @@ Inspekteer die boodskapopskrif deur die eerste argument na te gaan:
 ; 0x40000322 -> mach_msg_id_t (msgh_id)
 ```
 
-Daardie tipe `mach_msg_bits_t` is baie algemeen om ’n antwoord moontlik te maak.
+Daardie soort `mach_msg_bits_t` is baie algemeen om ’n antwoord toe te laat.
 
-### <span class="translation-source-anchor" id="enumereer-poorte"></span><span class="translation-source-anchor" id="enumerate-ports"></span>Lys poorte op
+### <span class="translation-source-anchor" id="enumerate-ports"></span>Enumerering van poorte
 
 ```bash
 lsmp -p <pid>
@@ -281,21 +281,21 @@ Process (1) : launchd
                   [...]
 ```
 
-Die **naam** is die versteknaam wat aan die poort gegee word (kyk hoe dit in die eerste 3 grepe **toeneem**). Die **`ipc-object`** is die poort se unieke, **verhulde** **identifiseerder**.\
-Let ook op hoe die poorte wat slegs die **`send`**-reg het, die poort se **eienaar identifiseer** (poortnaam + pid).\
+Die **naam** is die versteknaam wat aan die poort gegee word (let op hoe dit in die eerste 3 grepe **toeneem** ). Die **`ipc-object`** is die **verdoeselde** unieke **identifiseerder** van die poort.\
+Let ook op hoe die poorte met slegs **`send`** -regte die eienaar daarvan **identifiseer** (poortnaam + pid).\
 Let ook op die gebruik van **`+`** om **ander take wat aan dieselfde poort gekoppel is** aan te dui.
 
-Dit is ook moontlik om [**procesxp**](https://www.newosxbook.com/tools/procexp.html) te gebruik om die **geregistreerde diensname** ook te sien (met SIP gedeaktiveer omdat `com.apple.system-task-port` nodig is):
+Dit is ook moontlik om [**procesxp**](https://www.newosxbook.com/tools/procexp.html) te gebruik om ook die **geregistreerde diensname** te sien (met SIP gedeaktiveer omdat `com.apple.system-task-port` nodig is):
 
 ```
 procesp 1 ports
 ```
 
-Jy kan hierdie hulpmiddel op iOS installeer deur dit van [http://newosxbook.com/tools/binpack64-256.tar.gz](http://newosxbook.com/tools/binpack64-256.tar.gz) af te laai.
+Jy kan hierdie hulpmiddel op iOS installeer deur dit af te laai vanaf [http://newosxbook.com/tools/binpack64-256.tar.gz](http://newosxbook.com/tools/binpack64-256.tar.gz)
 
 ### <span class="translation-source-anchor" id="code-example"></span>Kodevoorbeeld
 
-Let op hoe die **sender** ’n poort **toeken**, ’n **stuurreg** vir die naam `org.darlinghq.example` skep en dit na die **bootstrap-bediener** stuur, terwyl die sender die **stuurreg** vir daardie naam aangevra en dit gebruik het om **’n boodskap te stuur**.<sup>[[1]](#references)</sup>
+Let op hoe die **sender** ’n poort **toeken** , ’n **stuurreg** vir die naam `org.darlinghq.example` skep en dit na die **bootstrap-bediener** stuur, terwyl die sender die **stuurreg** vir daardie naam aangevra en dit gebruik het om ’n boodskap **te stuur**.<sup>[[1]](#references)</sup>
 
 {{#tabs}}
 {{#tab name="receiver.c"}}
@@ -427,32 +427,32 @@ int main() {
 
 ## <span class="translation-source-anchor" id="privileged-ports"></span>Bevoorregte poorte
 
-Sommige spesiale poorte laat ’n taak toe om **sekere sensitiewe handelinge uit te voer of toegang tot sekere sensitiewe data te verkry** wanneer dit **SEND**-regte daarvoor het. Hierdie poorte is uit ’n aanvaller se oogpunt interessant vanweë sowel hul vermoëns as die moontlikheid om **SEND-regte tussen take te deel**.
+Sommige spesiale poorte stel ’n taak in staat om **sekere sensitiewe handelinge uit te voer of toegang tot sekere sensitiewe data te verkry** wanneer dit **SEND** -regte daarop het. Hierdie poorte is interessant vanuit ’n aanvaller se perspektief, vanweë beide hul vermoëns en die moontlikheid om **SEND-regte tussen take te deel**.
 
-### <span class="translation-source-anchor" id="spesiale-gasheerpoorte"></span><span class="translation-source-anchor" id="host-special-ports"></span>Gasheer se spesiale poorte
+### <span class="translation-source-anchor" id="host-special-ports"></span>Spesiale gasheerpoorte
 
-Hierdie poorte word deur ’n nommer voorgestel.
+Hierdie poorte word deur ’n nommer aangedui.
 
-**SEND**-regte kan verkry word deur **`host_get_special_port`** en **RECEIVE**-regte aanroep **`host_set_special_port`**. Albei oproepe vereis egter die **`host_priv`** poort waartoe slegs root toegang het. Boonop kon root in die verlede **`host_set_special_port`** en arbitrêre dinge kaap wat dit byvoorbeeld moontlik gemaak het om kodehandtekeninge te omseil deur te kaap `HOST_KEXTD_PORT` (SIP voorkom dit nou).
+**SEND** -regte kan verkry word deur **`host_get_special_port`** aan te roep, en **RECEIVE** -regte deur **`host_set_special_port`** aan te roep. Albei aanroepe vereis egter die **`host_priv`** -poort, waartoe slegs root toegang het. Boonop kon root in die verlede **`host_set_special_port`** aanroep en arbitrêre poorte kaap, wat dit byvoorbeeld moontlik gemaak het om kodehandtekeninge te omseil deur `HOST_KEXTD_PORT` te kaap (SIP verhoed dit nou).
 
-Dit word in 2 groepe verdeel: Die **eerste 7 poorte word deur die kern besit** waarvan die 1 `HOST_PORT`, die 2 `HOST_PRIV_PORT` , die 3 `HOST_IO_MASTER_PORT` en die 7 is `HOST_MAX_SPECIAL_KERNEL_PORT`.\
-Dié wat **vanaf** die getal **8** begin, **behoort aan stelseldaemons** en kan as verklaar gevind word in [**`host_special_ports.h`**](https://opensource.apple.com/source/xnu/xnu-4570.1.46/osfmk/mach/host_special_ports.h.auto.html).
+Dit word in 2 groepe verdeel: Die **eerste 7 poorte word deur die kernel besit** , naamlik die 1 `HOST_PORT`, die 2 `HOST_PRIV_PORT`, die 3 `HOST_IO_MASTER_PORT` en die 7 is `HOST_MAX_SPECIAL_KERNEL_PORT`.\
+Die poorte wat **vanaf** nommer **8** begin, word **deur stelseldemonprosesse besit** en hulle kan verklaar gevind word in [**`host_special_ports.h`**](https://opensource.apple.com/source/xnu/xnu-4570.1.46/osfmk/mach/host_special_ports.h.auto.html).
 
-- **Gasheerpoort**: As ’n proses **SEND**-voorregte vir hierdie poort het, kan dit **inligting** oor die **stelsel** kry deur die poort se roetines aan te roep, soos:
+- **Gasheerpoort**: As ’n proses **SEND** -voorreg oor hierdie poort het, kan dit **inligting** oor die **stelsel** kry deur roetines soos die volgende aan te roep:
   - `host_processor_info`: Kry verwerkerinligting
   - `host_info`: Kry gasheerinligting
-  - `host_virtual_physical_table_info`: Virtuele/Fisiese bladsytabel (vereis MACH_VMDEBUG)
-  - `host_statistics`: Verkry gasheerstatistieke
-  - `mach_memory_info`: Kry die kerngeheue-uitleg
-- **Host Priv-poort**: ’n Proses met **SEND**-regte oor hierdie poort kan **bevoorregte aksies** uitvoer, soos om selflaaidata te vertoon of te probeer om ’n kernel-uitbreiding te laai. Die **proses moet root wees** om hierdie toestemming te kry.
-  - Boonop, om **`kext_request`**Vir die API is ander entitlements nodig**`com.apple.private.kext*`** wat slegs aan Apple-binêre lêers gegee word.
+  - `host_virtual_physical_table_info`: Virtuele/fisiese bladsytabel (vereis MACH_VMDEBUG)
+  - `host_statistics`: Kry gasheerstatistieke
+  - `mach_memory_info`: Kry die kernel se geheue-uitleg
+- **Gasheer-privaatpoort**: ’n Proses met **SEND** -reg oor hierdie poort kan **bevoorregte aksies** uitvoer, soos om selflaaierdata te wys of te probeer om ’n kernelextensie te laai. Die **proses moet root wees** om hierdie toestemming te kry.
+  - Verder is dit nodig om ander regte **`com.apple.private.kext*`** te hê om die **`kext_request`** -API aan te roep; dit word slegs aan Apple-binêre lêers toegeken.
   - Ander roetines wat aangeroep kan word, is:
-    - `host_get_boot_info`: Kry `machine_boot_info()`
-    - `host_priv_statistics`: Verkry bevoorregte statistieke
+    - `host_get_boot_info`: Get `machine_boot_info()`
+    - `host_priv_statistics`: Kry bevoorregte statistieke
     - `vm_allocate_cpm`: Ken aaneenlopende fisiese geheue toe
-    - `host_processors`: Stuur direk na gasheerverwerkers
-    - `mach_vm_wire`: Maak geheue-resident
-  - Aangesien **root** toegang tot hierdie toestemming het, kan dit dit aanroep `host_set_[special/exception]_port[s]` om **spesiale gasheerpoorte of uitsonderingspoorte te kaap**.
+    - `host_processors`: Stuurreg na gasheerverwerkers
+    - `mach_vm_wire`: Maak geheue resident
+  - Omdat **root** toegang tot hierdie toestemming het, kan dit `host_set_[special/exception]_port[s]` aanroep om **spesiale gasheerpoorte of uitsonderingspoorte te kaap**.
 
 Dit is moontlik om **al die spesiale gasheerpoorte te sien** deur die volgende uit te voer:
 
@@ -460,9 +460,9 @@ Dit is moontlik om **al die spesiale gasheerpoorte te sien** deur die volgende u
 procexp all ports | grep "HSP"
 ```
 
-### <span class="translation-source-anchor" id="task-special-ports"></span>Spesiale taakpoorte
+### <span class="translation-source-anchor" id="task-special-ports"></span>Taakspesiale poorte
 
-Dit is poorte wat vir bekende dienste gereserveer is. Dit is moontlik om hulle te kry of in te stel deur `task_[get/set]_special_port` aan te roep. Hulle kan in `task_special_ports.h` gevind word:
+Dit is poorte wat vir bekende dienste gereserveer is. Dit is moontlik om hulle te kry/te stel deur `task_[get/set]_special_port` aan te roep. Hulle kan in `task_special_ports.h` gevind word:
 
 ```c
 typedef	int	task_special_port_t;
@@ -477,49 +477,49 @@ typedef	int	task_special_port_t;
 
 Van [hier](https://web.mit.edu/darwin/src/modules/xnu/osfmk/man/task_get_special_port.html):<sup>[[8]](#references)</sup>
 
-- **TASK_KERNEL_PORT**\[task-self send right]: Die poort wat gebruik word om hierdie taak te beheer. Dit word gebruik om boodskappe te stuur wat die taak beïnvloed. Dit is die poort wat deur **mach_task_self (sien Taakpoorte hieronder)** teruggestuur word.
-- **TASK_BOOTSTRAP_PORT**\[bootstrap send right]: Die taak se bootstrap-poort. Dit word gebruik om boodskappe te stuur wat die poorte van ander stelseldienste aanvra.
-- **TASK_HOST_NAME_PORT**\[host-self send right]: Die poort wat gebruik word om inligting oor die gasheer waarin die taak vervat is, aan te vra. Dit is die poort wat deur **mach_host_self** teruggestuur word.
-- **TASK_WIRED_LEDGER_PORT**\[ledger send right]: Die poort wat die bron benoem waaruit hierdie taak sy wired-kerngeheue verkry.
-- **TASK_PAGED_LEDGER_PORT**\[ledger send right]: Die poort wat die bron benoem waaruit hierdie taak sy verstekbestuurde geheue verkry.
+- **TASK_KERNEL_PORT**\[taak-self-stuurreg]: Die poort wat gebruik word om hierdie taak te beheer. Word gebruik om boodskappe te stuur wat die taak beïnvloed. Dit is die poort wat deur **mach_task_self (sien Taakpoorte hieronder)** teruggegee word.
+- **TASK_BOOTSTRAP_PORT**\[bootstrap-stuurreg]: Die taak se bootstrap-poort. Word gebruik om boodskappe te stuur wat die teruggawe van ander stelseldienspoorte versoek.
+- **TASK_HOST_NAME_PORT**\[gasheer-self-stuurreg]: Die poort wat gebruik word om inligting oor die gasheer waaraan die taak behoort, aan te vra. Dit is die poort wat deur **mach_host_self** teruggegee word.
+- **TASK_WIRED_LEDGER_PORT**\[grootboekstuurreg]: Die poort wat die bron aandui waaruit hierdie taak sy vasgekoppelde kernelgeheue verkry.
+- **TASK_PAGED_LEDGER_PORT**\[grootboek stuurreg]: Die poort wat die bron aandui waaruit hierdie taak sy verstekgeheue verkry wat deur geheuebestuur bestuur word.
 
 ### <span class="translation-source-anchor" id="task-ports"></span>Taakpoorte
 
-Mach het oorspronklik nie "prosesse" gehad nie; dit het "take" gehad, wat meer as houers vir drade beskou is. Toe Mach met BSD saamgevoeg is, is **elke taak met ’n BSD-proses geassosieer**. Elke BSD-proses het dus die besonderhede wat dit nodig het om ’n proses te wees, en elke Mach-taak het ook sy eie interne werking (behalwe vir die niebestaande pid 0, wat die `kernel_task` is).
+Oorspronklik het Mach nie “prosesse” gehad nie; dit het “take” gehad, wat eerder as houers vir drade beskou is. Toe Mach met BSD saamgevoeg is, is **elke taak met ’n BSD-proses geassosieer**. Daarom bevat elke BSD-proses die besonderhede wat nodig is om ’n proses te wees, en het elke Mach-taak ook sy interne werking (behalwe die niebestaande PID 0, wat die `kernel_task` is).
 
 Daar is twee baie interessante funksies wat hiermee verband hou:<sup>[[7]](#references)</sup>
 
-- `task_for_pid(target_task_port, pid, &task_port_of_pid)`: Verkry ’n SEND-reg vir die taakpoort van die taak wat deur die `pid` gespesifiseer word, en gee dit aan die aangeduide `target_task_port` (wat gewoonlik die aanroepende taak is wat `mach_task_self()` gebruik het, maar wat ook ’n SEND-poort oor ’n ander taak kan wees.)
-- `pid_for_task(task, &pid)`: Bepaal, gegewe ’n SEND-reg op ’n taak, met watter PID die taak geassosieer word.
+- `task_for_pid(target_task_port, pid, &task_port_of_pid)`: Kry ’n SEND-reg vir die taakpoort van die taak wat met die gespesifiseerde `pid` verband hou, en gee dit aan die aangeduide `target_task_port` (gewoonlik die oproepende taak wat `mach_task_self()` gebruik het, maar dit kan ook ’n SEND-poort oor ’n ander taak wees.)
+- `pid_for_task(task, &pid)`: Gegee ’n SEND-reg vir ’n taak, bepaal met watter PID hierdie taak verband hou.
 
 Om handelinge binne die taak uit te voer, het die taak ’n `SEND`-reg op homself nodig deur `mach_task_self()` aan te roep (wat die `task_self_trap` (28) gebruik). Met hierdie toestemming kan ’n taak verskeie handelinge uitvoer, soos:
 
-- `task_threads`: Verkry SEND-regte op al die taakpoorte van die taak se drade
-- `task_info`: Verkry inligting oor ’n taak
-- `task_suspend/resume`: Onderbreek of hervat ’n taak
+- `task_threads`: Kry SEND-regte oor al die taakpoorte van die taak se drade
+- `task_info`: Kry inligting oor ’n taak
+- `task_suspend/resume`: Skort ’n taak op of hervat dit
 - `task_[get/set]_special_port`
 - `thread_create`: Skep ’n draad
-- `task_[get/set]_state`: Beheer die taak se toestand
-- en meer kan in [**mach/task.h**](https://github.com/phracker/MacOSX-SDKs/blob/master/MacOSX11.3.sdk/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/mach/task.h) gevind word
+- `task_[get/set]_state`: Beheer die taaktoestand
+- en meer kan gevind word in [**mach/task.h**](https://github.com/phracker/MacOSX-SDKs/blob/master/MacOSX11.3.sdk/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/mach/task.h)
 
 > [!CAUTION]
-> Let daarop dat dit met ’n SEND-reg op die taakpoort van ’n **ander taak** moontlik is om sulke handelinge op daardie ander taak uit te voer.
+> Let daarop dat dit met ’n SEND-reg oor ’n taakpoort van ’n **ander taak** moontlik is om sulke handelinge op ’n ander taak uit te voer.
 
-Boonop is die taakpoort ook die **`vm_map`**-poort, wat ’n aanroeper toelaat om **geheue te lees en te manipuleer** binne ’n taak met funksies soos `vm_read()` en `vm_write()`. Dit beteken dat ’n taak met SEND-regte op ’n ander taak se taakpoort **kode in daardie taak kan inspuit**.
+Boonop is die taakpoort ook die **`vm_map`** -poort, wat ’n oproeper toelaat om **geheue binne ’n taak te lees en te manipuleer** met funksies soos `vm_read()` en `vm_write()`. Dit beteken dat ’n taak met SEND-regte oor ’n ander taak se taakpoort **kode in daardie taak kan inspuit**.
 
-Onthou dat die **kern ook ’n taak is**; as iemand dus daarin slaag om **SEND-toestemmings** op die **`kernel_task`** te verkry, sal daardie persoon die kern enigiets kan laat uitvoer (jailbreaks).
+Onthou dat die **kern ook ’n taak is**; as iemand dit regkry om **SEND-toestemmings** oor die **`kernel_task`** te verkry, sal hulle die kern enigiets kan laat uitvoer (jailbreaks).
 
-- Roep `mach_task_self()` aan om **die naam** van hierdie poort vir die aanroepende taak te verkry. Hierdie poort word slegs oor **`exec()`** **geërf**; ’n nuwe taak wat met `fork()` geskep word, kry ’n nuwe taakpoort (as ’n spesiale geval kry ’n taak ook ’n nuwe taakpoort ná `exec()`in ’n suid-binêre lêer). Die enigste manier om ’n taak te skep en sy poort te verkry, is om die ["port swap dance"](https://robert.sesek.com/2014/1/changes_to_xnu_mach_ipc.html) uit te voer terwyl ’n `fork()` gedoen word.
+- Roep `mach_task_self()` aan om **die naam te kry** van hierdie poort vir die oproepende taak. Hierdie poort word slegs oor **geërf** tydens **`exec()`**; ’n nuwe taak wat met `fork()` geskep word, kry ’n nuwe taakpoort (as ’n spesiale geval kry ’n taak ook ’n nuwe taakpoort ná `exec()` in ’n suid-binêre lêer). Die enigste manier om ’n taak te begin en sy poort te kry, is om die [“poortruil-dans”](https://robert.sesek.com/2014/1/changes_to_xnu_mach_ipc.html) uit te voer terwyl ’n `fork()` plaasvind.
 - Dit is die beperkings op toegang tot die poort (uit `macos_task_policy` van die binêre lêer `AppleMobileFileIntegrity`):
-  - As die toepassing die **`com.apple.security.get-task-allow` entitlement** het, kan prosesse van **dieselfde gebruiker toegang tot die taakpoort verkry** (word algemeen deur Xcode vir ontfouting bygevoeg). Die **notarization**-proses sal dit nie vir produksievrystellings toelaat nie.
-  - Toepassings met die **`com.apple.system-task-ports`**-entitlement kan die **taakpoort van enige** proses verkry, behalwe dié van die kern. In ouer weergawes is dit **`task_for_pid-allow`** genoem. Dit word slegs aan Apple-toepassings toegestaan.
-  - **Root kan toegang tot taakpoorte verkry** van toepassings wat **nie** met ’n **hardened** runtime gekompileer is nie (en nie van Apple afkomstig is nie).
+  - As die toepassing die **`com.apple.security.get-task-allow`-regte** het, kan prosesse van dieselfde **gebruiker toegang tot die taakpoort kry** (Xcode voeg dit gewoonlik by vir ontfouting). Die **notariserings** proses sal dit nie vir produksieweergawes toelaat nie.
+  - Programme met die **`com.apple.system-task-ports`** -regte kan die **taakpoort vir enige** proses verkry, behalwe die kern. In ouer weergawes is dit **`task_for_pid-allow`** genoem. Dit word slegs aan Apple-toepassings toegestaan.
+  - **Root kan toegang kry tot taakpoorte** van toepassings wat **nie** met ’n **verharde** looptyd saamgestel is nie (en nie van Apple afkomstig is nie).
 
-**Die taaknaam-poort:** ’n Onbevoorregte weergawe van die _taakpoort_. Dit verwys na die taak, maar laat nie toe dat dit beheer word nie. Die enigste ding wat blykbaar daardeur beskikbaar is, is `task_info()`.
+**Die taaknaampoort:** ’n Onbevoorregte weergawe van die _taakpoort_. Dit verwys na die taak, maar laat nie toe dat dit beheer word nie. Die enigste ding wat blykbaar daardeur beskikbaar is, is `task_info()`.
 
-### <span class="translation-source-anchor" id="thread-poorte"></span><span class="translation-source-anchor" id="thread-ports"></span>Draadpoorte
+### <span class="translation-source-anchor" id="thread-ports"></span>Draadpoorte
 
-Drade het ook geassosieerde poorte, wat sigbaar is vanuit die taak deur **`task_threads`** aan te roep en vanuit die verwerker met `processor_set_threads`. ’n SEND-reg op die draadpoort laat die gebruik van funksies uit die `thread_act`-substelsel toe, soos:
+Drade het ook geassosieerde poorte, wat sigbaar is vanaf die taak wat **`task_threads`** aanroep, en vanaf die verwerker met `processor_set_threads`. ’n SEND-reg op die draadpoort laat toe dat funksies van die `thread_act`-substelsel gebruik word, soos:
 
 - `thread_terminate`
 - `thread_[get/set]_state`
@@ -530,9 +530,9 @@ Drade het ook geassosieerde poorte, wat sigbaar is vanuit die taak deur **`task_
 
 Enige draad kan hierdie poort verkry deur **`mach_thread_sef`** aan te roep.
 
-### <span class="translation-source-anchor" id="shellcode-injection-in-thread-via-task-poort"></span><span class="translation-source-anchor" id="shellcode-injection-in-thread-via-task-port"></span>Shellcode-inspuiting in ’n draad via ’n taakpoort
+### <span class="translation-source-anchor" id="shellcode-injection-in-thread-via-task-port"></span>Shellcode-inspuiting in ’n draad via ’n taakpoort
 
-Jy kan ’n shellcode verkry van:
+Jy kan shellcode hier kry:
 
 
 {{#ref}}
@@ -589,7 +589,7 @@ processIdentifier]);
 {{#endtab}}
 {{#endtabs}}
 
-**Kompileer** die vorige program en voeg die **entitlements** by om kode as dieselfde gebruiker te kan inspuit (anders sal jy **sudo** moet gebruik).<sup>[[3]](#references)</sup>
+**Stel** die vorige program saam en voeg die **regte** by om kode met dieselfde gebruiker te kan inspuit (anders sal jy **sudo** moet gebruik).<sup>[[3]](#references)</sup>
 
 <details>
 
@@ -803,17 +803,17 @@ gcc -framework Foundation -framework Appkit sc_inject.m -o sc_inject
 ```
 
 > [!TIP]
-> Om dit op iOS te laat werk, het jy die entitlement `dynamic-codesigning` nodig sodat jy skryfbare geheue uitvoerbaar kan maak.
+> Om dit op iOS te laat werk, het jy die `dynamic-codesigning`-reg nodig om skryfbare geheue uitvoerbaar te kan maak.
 
-### <span class="translation-source-anchor" id="dylib-injection-in-thread-via-task-port"></span>Dylib-inspuiting in 'n thread via 'n Task-poort
+### <span class="translation-source-anchor" id="dylib-injection-in-thread-via-task-port"></span>Dylib-inspuiting in ’n draad via ’n taakpoort
 
-In macOS kan **threads** via **Mach** of met behulp van die **posix `pthread` API** gemanipuleer word. Die thread wat ons in die vorige inspuiting geskep het, is met die Mach-API geskep en **voldoen dus nie aan posix nie**.
+In macOS kan **drade** met **Mach** of deur die **posix `pthread`-API** gemanipuleer word. Die draad wat ons in die vorige inspuiting geskep het, is met die Mach-API geskep, dus **voldoen dit nie aan POSIX nie**.
 
-Dit was moontlik om **eenvoudige shellcode in te spuit** om 'n opdrag uit te voer omdat dit **nie met posix-voldoenende** API's hoef te werk nie, slegs met Mach. **Komplekser inspuitings** sou vereis dat die **thread** ook **aan posix voldoen**.
+Dit was moontlik om **eenvoudige shellcode in te spuit** om ’n opdrag uit te voer, omdat dit nie met **POSIX-voldoende API’s hoef saam te werk nie** , maar slegs met Mach. **Meer komplekse inspuitings** sou vereis dat die **draad** ook **POSIX-voldoende** is.
 
-Om die **thread te verbeter**, moet dit dus **`pthread_create_from_mach_thread` aanroep**, wat **'n geldige pthread sal skep**. Hierdie nuwe pthread kan dan **dlopen aanroep** om **'n dylib te laai** vanaf die stelsel. In plaas daarvan om nuwe shellcode vir verskillende aksies te skryf, kan jy dus pasgemaakte biblioteke laai.<sup>[[2]](#references)</sup>
+Om die draad dus te **verbeter** , moet dit **`pthread_create_from_mach_thread`** aanroep, wat ’n **geldige pthread sal skep**. Hierna kan hierdie nuwe pthread **dlopen aanroep** om ’n dylib **vanaf die stelsel te laai** . In plaas daarvan om nuwe shellcode te skryf om verskillende aksies uit te voer, kan pasgemaakte biblioteke dus gelaai word.<sup>[[2]](#references)</sup>
 
-Jy kan **voorbeeld-dylibs** vind in (byvoorbeeld die een wat 'n log genereer waarna jy kan luister):
+Jy kan **voorbeeld-dylibs** hier vind (byvoorbeeld die een wat ’n log genereer waarna jy dan kan luister):
 
 
 {{#ref}}
@@ -1102,7 +1102,7 @@ gcc -framework Foundation -framework Appkit dylib_injector.m -o dylib_injector
 ./inject <pid-of-mysleep> </path/to/lib.dylib>
 ```
 
-### <span class="translation-source-anchor" id="thread-hijacking-via-task-port"></span>Draadkaping via die taakpoort <a href="#step-1-thread-hijacking" id="step-1-thread-hijacking"></a>
+### <span class="translation-source-anchor" id="thread-hijacking-via-task-port"></span>Draadkaping via ’n taakpoort <a href="#step-1-thread-hijacking" id="step-1-thread-hijacking"></a>
 
 Met hierdie tegniek word ’n draad van die proses gekaap:
 
@@ -1111,42 +1111,42 @@ Met hierdie tegniek word ’n draad van die proses gekaap:
 macos-thread-injection-via-task-port.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="task-port-injection-detection"></span>Opsporing van inspuiting via die taakpoort
+### <span class="translation-source-anchor" id="task-port-injection-detection"></span>Opsporing van taakpoortinspuiting
 
-Wanneer `task_for_pid` of `thread_create_*` aangeroep word, verhoog die kernel ’n teller in die struct task. Dié teller kan vanuit gebruikersmodus verkry word deur task_info(task, TASK_EXTMOD_INFO, ...) aan te roep.
+Wanneer `task_for_pid` of `thread_create_*` aangeroep word, word ’n teller in die kern se task-struktuur verhoog. Dit kan vanuit gebruikersmodus verkry word deur task_info(task, TASK_EXTMOD_INFO, ...) aan te roep.
 
 ## <span class="translation-source-anchor" id="exception-ports"></span>Uitsonderingspoorte
 
-Wanneer ’n uitsondering in ’n draad voorkom, word die uitsondering na die draad se aangewese uitsonderingspoort gestuur. As die draad dit nie hanteer nie, word dit na die taak se uitsonderingspoorte gestuur. As die taak dit nie hanteer nie, word dit na die gasheerpoort gestuur, wat deur launchd bestuur word (waar dit erken word). Dit word uitsonderingstriage genoem.
+Wanneer ’n uitsondering in ’n draad voorkom, word dit na die aangewese uitsonderingspoort van die draad gestuur. As die draad dit nie hanteer nie, word dit na die taak se uitsonderingspoorte gestuur. As die taak dit nie hanteer nie, word dit na die gasheerpoort gestuur, wat deur launchd bestuur word (waar dit erken sal word). Dit word uitsonderingsortering genoem.
 
-Let daarop dat die verslag gewoonlik uiteindelik deur die ReportCrash-daemon hanteer word as die uitsondering nie behoorlik hanteer word nie. Dit is egter moontlik vir ’n ander draad in dieselfde taak om die uitsondering te hanteer; dit is wat nutsmiddels vir omvalverslagdoening soos `PLCreashReporter` doen.
+Let daarop dat die verslag gewoonlik uiteindelik deur die ReportCrash-daemon hanteer sal word as dit nie behoorlik hanteer word nie. Dit is egter moontlik dat ’n ander draad in dieselfde taak die uitsondering hanteer; dit is wat omvalverslagdoeningsnutsmiddels soos `PLCreashReporter` doen.
 
-## <span class="translation-source-anchor" id="other-objects"></span>Ander objekte
+## <span class="translation-source-anchor" id="other-objects"></span>Ander objek­te
 
 ### <span class="translation-source-anchor" id="clock"></span>Klok
 
-Enige gebruiker kan inligting oor die klok bekom, maar om die tyd in te stel of ander instellings te verander, moet ’n mens root wees.
+Enige gebruiker kan toegang tot klokinligting kry, maar om die tyd in te stel of ander instellings te verander, moet ’n mens root wees.
 
-Om inligting te bekom, kan funksies uit die `clock`-substelsel aangeroep word, soos: `clock_get_time`, `clock_get_attributtes` of `clock_alarm`\
-Om waardes te verander, kan die `clock_priv`-substelsel gebruik word met funksies soos `clock_set_time` en `clock_set_attributes`
+Om inligting te bekom, kan funksies van die `clock`-substelsel gebruik word, soos: `clock_get_time`, `clock_get_attributtes` of `clock_alarm`\
+Om waardes te wysig, kan die `clock_priv`-substelsel gebruik word met funksies soos `clock_set_time` en `clock_set_attributes`
 
 ### <span class="translation-source-anchor" id="processors-and-processor-set"></span>Verwerkers en verwerkerstel
 
-Die verwerker-API’s maak dit moontlik om ’n enkele logiese verwerker te beheer deur funksies soos `processor_start`, `processor_exit`, `processor_info` en `processor_get_assignment`.
+Die verwerker-API’s maak beheer oor ’n enkele logiese verwerker moontlik deur funksies soos `processor_start`, `processor_exit`, `processor_info` en `processor_get_assignment`.
 
-Verder bied die **verwerkerstel**-API’s ’n manier om verskeie verwerkers in ’n groep saam te voeg. Die verstekverwerkerstel kan verkry word deur **`processor_set_default`** aan te roep.\
-Hier is ’n paar interessante API’s vir wisselwerking met die verwerkerstel:
+Verder bied die **verwerkerstel** -API’s ’n manier om verskeie verwerkers in ’n groep saam te voeg. Die verstekverwerkerstel kan verkry word deur **`processor_set_default`** aan te roep.\
+Hier is ’n paar interessante API’s om met die verwerkerstel te kommunikeer:
 
 - `processor_set_statistics`
-- `processor_set_tasks`: Gee ’n skikking van stuurregte vir alle take in die verwerkerstel terug
-- `processor_set_threads`: Gee ’n skikking van stuurregte vir alle drade in die verwerkerstel terug
+- `processor_set_tasks`: Gee ’n skikking terug met stuurregte vir alle take binne die verwerkerstel
+- `processor_set_threads`: Gee ’n skikking terug met stuurregte vir alle drade binne die verwerkerstel
 - `processor_set_stack_usage`
 - `processor_set_info`
 
-Soos in [**hierdie plasing**](https://reverse.put.as/2014/05/05/about-the-processor_set_tasks-access-to-kernel-memory-vulnerability/) genoem word, het dit vroeër toegelaat dat die beskerming wat hierbo genoem is, omseil word om taakpoorte van ander prosesse te bekom en hulle te beheer deur **`processor_set_tasks`** aan te roep en ’n gasheerpoort op elke proses te verkry.<sup>[[10]](#references)</sup>\
-Deesdae moet jy root wees om daardie funksie te gebruik, en dit is beskerm sodat jy hierdie poorte slegs op onbeskermde prosesse sal kan verkry.<sup>[[10]](#references)</sup>
+Soos in [**hierdie plasing**](https://reverse.put.as/2014/05/05/about-the-processor_set_tasks-access-to-kernel-memory-vulnerability/) genoem, het dit in die verlede moontlik gemaak om die voorheen genoemde beskerming te omseil om taakpoorte in ander prosesse te bekom en hulle te beheer deur **`processor_set_tasks`** aan te roep en ’n gasheerpoort op elke proses te bekom.<sup>[[10]](#references)</sup>\
+Deesdae moet jy root wees om daardie funksie te gebruik, en dit is beskerm sodat jy hierdie poorte slegs op onbeskermde prosesse kan bekom.<sup>[[10]](#references)</sup>
 
-Jy kan dit hiermee probeer:
+Jy kan dit probeer met:
 
 <details>
 
@@ -1257,20 +1257,20 @@ int main(int argc, char *argv[]) {
 
 ### <span class="translation-source-anchor" id="basic-information-1"></span>Basiese inligting
 
-XPC, wat staan vir XNU (die kern wat deur macOS gebruik word) interproseskommunikasie, is ’n raamwerk vir **kommunikasie tussen prosesse** op macOS en iOS. XPC bied ’n meganisme om **veilige, asinchrone metode-aanroepe tussen verskillende prosesse** op die stelsel te maak. Dit is deel van Apple se sekuriteitsbenadering en maak dit moontlik om **toepassings met geskeide voorregte te skep** waarin elke **komponent** met **slegs die toestemmings wat dit nodig het** werk om sy taak te verrig. Dit beperk die moontlike skade as ’n proses gekompromitteer word.
+XPC, wat staan vir XNU (die kern wat deur macOS gebruik word) se interproseskommunikasie, is ’n raamwerk vir **kommunikasie tussen prosesse** op macOS en iOS. XPC bied ’n meganisme om **veilige, asinchrone metode-aanroepe tussen verskillende prosesse** op die stelsel te maak. Dit is deel van Apple se sekuriteitsparadigma en maak die **skepping van toepassings met geskeide voorregte** moontlik, waar elke **komponent** slegs **die toestemmings het wat dit nodig het** om sy werk te doen, en sodoende die moontlike skade deur ’n gekompromitteerde proses beperk.
 
-Vir meer inligting oor hoe hierdie **kommunikasie werk** en hoe dit **kwesbaar kan wees**, kyk na:
+Vir meer inligting oor hoe hierdie **kommunikasie werk** en hoe dit **kwesbaar kan wees** , kyk na:
 
 
 {{#ref}}
 macos-xpc/
 {{#endref}}
 
-## MIG - Mach Interface Generator
+## <span class="translation-source-anchor" id="mig---mach-interface-generator"></span>MIG - Mach-koppelvlakgenerator
 
-MIG is geskep om die skryf van **Mach IPC**-kode te vereenvoudig. Dit is omdat baie van die werk om RPC te programmeer uit dieselfde handelinge bestaan (argumente verpak, die boodskap stuur, die data op die bediener uitpak...).
+MIG is geskep om die **skepping van Mach-IPC-kode te vereenvoudig** . Dit is omdat baie van die werk om RPC te programmeer uit dieselfde handelinge bestaan (argumente verpak, die boodskap stuur, die data op die bediener uitpak...).
 
-MIC **genereer basies die nodige kode** sodat ’n bediener en kliënt volgens ’n gegewe definisie (in IDL -Interface Definition Language-) kan kommunikeer. Selfs al is die gegenereerde kode onooglik, hoef ’n ontwikkelaar dit net in te voer, en sy kode sal baie eenvoudiger as voorheen wees.
+MIC **genereer basies die nodige kode** vir die bediener en kliënt om met ’n gegewe definisie te kommunikeer (in IDL – Interface Definition Language). Selfs al is die gegenereerde kode lelik, hoef ’n ontwikkelaar dit net in te voer, en sy kode sal baie eenvoudiger as voorheen wees.
 
 Vir meer inligting, kyk na:
 
@@ -1279,22 +1279,22 @@ Vir meer inligting, kyk na:
 macos-mig-mach-interface-generator.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="mig-handler-type-confusion---fake-vtable-pointer-chain-hijack"></span>MIG-hanteerder se tipeverwarring -> vervalsde vtable-wyserkettingkaping
+## <span class="translation-source-anchor" id="mig-handler-type-confusion---fake-vtable-pointer-chain-hijack"></span>Verwarring oor MIG-hanteerdertipe -> vervalste vtable-wyserketting-oorname
 
-As ’n MIG-hanteerder **’n C++-objek herwin met ’n ID wat deur ’n Mach-boodskap verskaf is** (bv. uit ’n interne Object Map) en dan **’n spesifieke konkrete tipe aanneem sonder om die werklike dinamiese tipe te valideer**, kan latere virtuele aanroepe deur aanvallerbeheerde wysers uitgevoer word. In `coreaudiod` se `com.apple.audio.audiohald`-diens (CVE-2024-54529) het `_XIOContext_Fetch_Workgroup_Port` die opgesoekte `HALS_Object` as ’n `ioct` gebruik en ’n vtable-aanroep uitgevoer via:<sup>[[9]](#references)</sup>
+As ’n MIG-hanteerder ’n C++-objek **op grond van ’n ID wat deur ’n Mach-boodskap verskaf word, ophaal** (bv. uit ’n interne Object Map) en dan **’n spesifieke konkrete tipe aanvaar sonder om die werklike dinamiese tipe te valideer**, kan latere virtuele oproepe deur aanvallerbeheerde wysers gestuur word. In die `com.apple.audio.audiohald`-diens van `coreaudiod` (CVE-2024-54529), het `_XIOContext_Fetch_Workgroup_Port` die opgespoorde `HALS_Object` as ’n `ioct` gebruik en ’n vtable-oproep uitgevoer via:<sup>[[9]](#references)</sup>
 
 ```asm
 mov rax, qword ptr [rdi]
 call qword ptr [rax + 0x168]  ; indirect call through vtable slot
 ```
 
-Omdat `rax` uit **veelvuldige dereferensies** voortspruit, vereis uitbuiting ’n gestruktureerde wyserketting eerder as ’n enkele oorskrywing. Een werkende uitleg:
+Omdat `rax` van **verskeie dereferensies** afkomstig is, vereis uitbuiting ’n gestruktureerde wyserketting eerder as ’n enkele oorskrywing. Een werkende uitleg:
 
-1. Plaas in die **verwarde heap-objek** (wat as `ioct` behandel word) ’n **wyser by +0x68** na geheue onder die aanvaller se beheer.
-2. Plaas by daardie beheerde geheue ’n **wyser by +0x0** na ’n **vervalste vtable**.
-3. Skryf in die vervalste vtable die **oproepteiken by +0x168**, sodat die hanteerder na kode spring wat die aanvaller gekies het wanneer `[rax+0x168]` gedereferensieer word.
+1. Plaas in die **verwarde heap-objek** (wat as `ioct` behandel word) ’n **wyser by +0x68** wat na geheue onder aanvallerbeheer wys.
+2. Plaas in daardie geheue onder beheer ’n **wyser by +0x0** wat na ’n **vervalste vtable** wys.
+3. Skryf in die vervalste vtable die **oproepteiken by +0x168**, sodat die hanteerder na kode wat die aanvaller kies, spring wanneer `[rax+0x168]` gedereferensieer word.
 
-Konseptueel:
+Conceptually:
 
 ```
 HALS_Object + 0x68  -> controlled_object
@@ -1302,25 +1302,25 @@ HALS_Object + 0x68  -> controlled_object
 *(fake_vtable + 0x168)     -> RIP target
 ```
 
-### <span class="translation-source-anchor" id="lldb-triage-to-anchor-the-gadget"></span>LLDB-triage om die gadget vas te pen
+### <span class="translation-source-anchor" id="lldb-triage-to-anchor-the-gadget"></span>LLDB-triage om die gadget vas te stel
 
-1. **Stel ’n breekpunt op die hanteerder waar die fout voorkom** (of `mach_msg`/`dispatch_mig_server`) en veroorsaak die ineenstorting om die dispatch-ketting (`HALB_MIGServer_server -> dispatch_mig_server -> _XIOContext_Fetch_Workgroup_Port`) te bevestig.
-2. Disassembleer in die ineenstortingsraam om die **offset van die indirekte oproepslot** (`call qword ptr [rax + 0x168]`) vas te stel.
-3. Ondersoek registers/geheue om te verifieer waar `rdi` (basisobjek) en `rax` (vtable-wyser) vandaan kom en of die offsets hierbo met beheerde data bereikbaar is.
-4. Gebruik die offsetkaart om die heap vir die **0x68 -> 0x0 -> 0x168**-ketting te vorm en die tipeverwarring in ’n betroubare beheer-vloei-kaping binne die Mach-diens om te skakel.
+1. **Stel ’n breekpunt op die hanteerder waar die fout voorkom** (of `mach_msg`/`dispatch_mig_server`) en veroorsaak die ineenstorting om die versendingsketting te bevestig (`HALB_MIGServer_server -> dispatch_mig_server -> _XIOContext_Fetch_Workgroup_Port`).
+2. Disassembleer in die ineenstortingsraamwerk om die **offset van die indirekte oproepslot** vas te lê (`call qword ptr [rax + 0x168]`).
+3. Ondersoek registers/geheue om te bevestig waar `rdi` (basisobjek) en `rax` (vtable-wyser) vandaan kom, en of die offsets hierbo met beheerde data bereik kan word.
+4. Gebruik die offsetkaart om die heap te vorm volgens die **0x68 -> 0x0 -> 0x168** -ketting en verander die tipeverwarring in ’n betroubare beheer-vloei-oorname binne die Mach-diens.
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [Mach-poorte – Darling-dokumentasie](https://docs.darlinghq.org/internals/macos-specifics/mach-ports.html)
 - [2] [Kode-inspuiting op macOS – knight.sc](https://knight.sc/malware/2019/03/15/code-injection-on-macos.html)
-- [3] [knightsc/inject.c – dlopen-dylib-inspuiting in ’n afgeleë Mach-taak (Gist)](https://gist.github.com/knightsc/45edfc4903a9d2fa9f5905f60b02ce5a)
-- [4] [Moenie almal gelyk praat nie: Verhoogde voorregte op macOS deur audit token-nabootsing – Sector 7](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)
+- [3] [knightsc/inject.c – inspuiting van ’n dylib in ’n afgeleë Mach-taak met dlopen (Gist)](https://gist.github.com/knightsc/45edfc4903a9d2fa9f5905f60b02ce5a)
+- [4] [Moenie almal gelyk praat nie: Verhoging van voorregte op macOS deur oudittekens te vervals – Sector 7](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)
 - [5] [XNU — `osfmk/mach/message.h` (Mach-boodskapstrukture en -vlae)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/message.h)
 - [6] [XNU — `osfmk/mach/mach_port.defs` (MIG-koppelvlak vir poortmanipulasie)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)
-- [7] [XNU — `osfmk/mach/task.defs` (`task_for_pid`, poortbewerkings vir drade/take)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task.defs)
+- [7] [XNU — `osfmk/mach/task.defs` (`task_for_pid`, bewerkings vir draad-/taakpoorte)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task.defs)
 - [8] [task_get_special_port – MIT Darwin XNU-handleiding](https://web.mit.edu/darwin/src/modules/xnu/osfmk/man/task_get_special_port.html)
-- [9] [Project Zero – Klankversperring 2](https://projectzero.google/2026/01/sound-barrier-2.html)
-- [10] [Oor die kwesbaarheid wat processor_set_tasks() toegang tot kerngeheue gee – reverse.put.as](https://reverse.put.as/2014/05/05/about-the-processor_set_tasks-access-to-kernel-memory-vulnerability/)
-- [11] [XNU — `osfmk/ipc/ipc_port.h` (poortregte en interne werking)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/ipc/ipc_port.h)
+- [9] [Projek Zero – Klankversperring 2](https://projectzero.google/2026/01/sound-barrier-2.html)
+- [10] [Oor die kwesbaarheid met toegang tot kerngeheue via processor_set_tasks() – reverse.put.as](https://reverse.put.as/2014/05/05/about-the-processor_set_tasks-access-to-kernel-memory-vulnerability/)
+- [11] [XNU — `osfmk/ipc/ipc_port.h` (poortregte en interne besonderhede)](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/ipc/ipc_port.h)
 
 {{#include ../../../../banners/hacktricks-training.md}}
