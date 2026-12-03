@@ -1,29 +1,29 @@
-# Mythic
+# <span class="translation-source-anchor" id="mythic"></span>Thần thoại
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Mythic là gì?
+## <span class="translation-source-anchor" id="what-is-mythic"></span>Mythic là gì?
 
-Mythic là framework command and control (C2) mã nguồn mở, dạng mô-đun và hỗ trợ cộng tác, được thiết kế cho red teaming. Framework này cho phép operator quản lý và triển khai agent (payload) trên nhiều hệ điều hành, bao gồm Windows, Linux và macOS. Mythic cung cấp giao diện trình duyệt để nhiều operator cùng giao nhiệm vụ, xử lý tệp, quản lý SOCKS/rpfwd và tạo payload.
+Mythic là một khung điều khiển và chỉ huy (C2) mô-đun, cộng tác, mã nguồn mở được thiết kế cho hoạt động red team. Nó cho phép người vận hành quản lý và triển khai các agent (payload) trên nhiều hệ điều hành khác nhau, bao gồm Windows, Linux và macOS. Mythic cung cấp giao diện người dùng trên trình duyệt để nhiều người vận hành giao nhiệm vụ, xử lý tệp, quản lý SOCKS/rpfwd và tạo payload.
 
-Khác với các framework nguyên khối, bản thân repository Mythic **không** đi kèm các loại payload hay C2 profile. Agent, wrapper và C2 profile thường được cài đặt dưới dạng thành phần bên ngoài và có thể được cập nhật độc lập với Mythic core.
+Khác với các framework nguyên khối, bản thân kho lưu trữ Mythic **không** đi kèm các loại payload hoặc hồ sơ C2. Agent, wrapper và hồ sơ C2 thường được cài đặt dưới dạng các thành phần bên ngoài và có thể được cập nhật độc lập với lõi Mythic.
 
-### Cài đặt
+### <span class="translation-source-anchor" id="installation"></span>Cài đặt
 
-Để cài đặt Mythic, hãy làm theo hướng dẫn trong **[repo Mythic](https://github.com/its-a-feature/Mythic)** chính thức. Một cách khởi tạo phổ biến từ thư mục Mythic là:
+Để cài đặt Mythic, hãy làm theo hướng dẫn trong **[kho lưu trữ Mythic](https://github.com/its-a-feature/Mythic)** chính thức. Lệnh khởi tạo phổ biến chạy từ thư mục Mythic là:
 
 ```bash
 sudo make
 sudo ./mythic-cli start
 ```
 
-Nếu Mythic đang chạy, bạn thường có thể thêm agent hoặc profile mới bằng `./mythic-cli install github ...`, sau đó khởi động lại Mythic hoặc chỉ cần khởi chạy trực tiếp component mới.
+Nếu Mythic đã chạy, thông thường bạn có thể thêm agent hoặc hồ sơ mới bằng `./mythic-cli install github ...`, sau đó khởi động lại Mythic hoặc chỉ cần khởi chạy trực tiếp thành phần mới.
 
-### Agents
+### <span class="translation-source-anchor" id="agents"></span>Agent
 
-Mythic hỗ trợ nhiều agent, là các **payload thực hiện tác vụ trên những hệ thống đã bị xâm nhập**. Mỗi agent có thể được tùy chỉnh theo nhu cầu cụ thể và chạy trên các hệ điều hành khác nhau.
+Mythic hỗ trợ nhiều agent, tức là các **payload thực hiện tác vụ trên những hệ thống đã bị xâm nhập**. Mỗi agent có thể được tùy chỉnh theo nhu cầu cụ thể và chạy trên các hệ điều hành khác nhau.
 
-Theo mặc định, Mythic không cài đặt agent nào. Các agent mã nguồn mở do cộng đồng phát triển có tại [**https://github.com/MythicAgents**](https://github.com/MythicAgents), và [**ma trận tính năng của cộng đồng**](https://mythicmeta.github.io/overview/agent_matrix.html) hữu ích để nhanh chóng kiểm tra các hệ điều hành, định dạng payload, wrapper và profile C2 được hỗ trợ.<sup>[[1]](#references)</sup>
+Theo mặc định, Mythic không cài đặt agent nào. Các agent cộng đồng mã nguồn mở có tại [**https://github.com/MythicAgents**](https://github.com/MythicAgents), và [**bảng tính năng của cộng đồng**](https://mythicmeta.github.io/overview/agent_matrix.html) rất hữu ích để nhanh chóng kiểm tra các hệ điều hành, định dạng payload, wrapper và hồ sơ C2 được hỗ trợ.<sup>[[1]](#references)</sup>
 
 Để cài đặt agent từ tổ chức đó, bạn có thể chạy:
 
@@ -35,94 +35,120 @@ sudo -E ./mythic-cli install github https://github.com/MythicAgents/Apollo.git
 
 Dạng `sudo -E` hữu ích khi bạn cài đặt từ môi trường không phải root. Bạn có thể thêm agent mới bằng lệnh trước đó ngay cả khi Mythic đang chạy.
 
-### C2 Profiles
+### <span class="translation-source-anchor" id="c2-profiles"></span>Hồ sơ C2
 
-C2 profiles trong Mythic định nghĩa **cách agent giao tiếp với máy chủ Mythic**. Chúng chỉ định giao thức giao tiếp, phương thức mã hóa và các thiết lập khác. Bạn có thể tạo và quản lý C2 profiles thông qua giao diện web Mythic.
+Hồ sơ C2 trong Mythic định nghĩa **cách các agent giao tiếp với máy chủ Mythic**. Chúng xác định giao thức giao tiếp, phương thức mã hóa và các thiết lập khác. Bạn có thể tạo và quản lý hồ sơ C2 thông qua giao diện web của Mythic.
 
-Theo mặc định, Mythic được cài đặt mà không có profile nào. Tuy nhiên, bạn có thể tải một số profile từ repo [**https://github.com/MythicC2Profiles**](https://github.com/MythicC2Profiles) bằng cách chạy:
+Theo mặc định, Mythic được cài đặt mà không có hồ sơ nào; tuy nhiên, bạn có thể tải một số hồ sơ từ kho lưu trữ [**https://github.com/MythicC2Profiles**](https://github.com/MythicC2Profiles) bằng cách chạy:
 
 ```bash
 sudo ./mythic-cli install github https://github.com/MythicC2Profiles/<c2-profile>
 sudo ./mythic-cli install github https://github.com/MythicC2Profiles/http
 ```
 
-Các profile hiện tại cần operator lưu ý:
+Các hồ sơ cần lưu ý hiện nay đối với người vận hành:
 
-- [`http`](https://github.com/MythicC2Profiles/http): lưu lượng GET/POST bất đồng bộ cơ bản.
-- [`httpx`](https://github.com/MythicC2Profiles/httpx): lưu lượng HTTP linh hoạt hơn với nhiều callback domain, chuyển đổi dự phòng/luân phiên round-robin, header/query parameter tùy chỉnh và các phép biến đổi message (`base64`, `base64url`, `xor`, `netbios`, `prepend`, `append`) được đặt trong cookie, header, query parameter hoặc body.
-- [`dynamichttp`](https://github.com/MythicC2Profiles/dynamichttp): định hình message HTTP dựa trên JSON/TOML khi profile `http` tĩnh quá dễ nhận diện.
+- [`http`](https://github.com/MythicC2Profiles/http): lưu lượng GET/POST không đồng bộ cơ bản.
+- [`httpx`](https://github.com/MythicC2Profiles/httpx): lưu lượng HTTP linh hoạt hơn với nhiều miền callback, chuyển đổi dự phòng/luân phiên vòng tròn, tiêu đề/tham số truy vấn tùy chỉnh và các phép biến đổi thông điệp (`base64`, `base64url`, `xor`, `netbios`, `prepend`, `append`) được đặt trong cookie, tiêu đề, tham số truy vấn hoặc nội dung.
+- [`dynamichttp`](https://github.com/MythicC2Profiles/dynamichttp): định hình thông điệp HTTP dựa trên JSON/TOML khi hồ sơ `http` tĩnh quá dễ bị nhận diện.
 
-### Ghi chú về nền tảng hiện tại
+### <span class="translation-source-anchor" id="ghi-chú-về-nền-tảng-hiện-tại"></span><span class="translation-source-anchor" id="current-platform-notes"></span>Ghi chú hiện tại về nền tảng
 
-- Nhiều agent và profile công khai hiện được cài đặt bằng remote container image dựng sẵn.
-  Nếu bạn fork một component hoặc vá cục bộ nhưng Mythic vẫn dùng hành vi cũ, hãy kiểm tra các mục `.env` được tạo cho `*_REMOTE_IMAGE`,
-  `*_USE_BUILD_CONTEXT` và `*_USE_VOLUME`; bật
-  `*_USE_BUILD_CONTEXT="true"` thường là cách để Mythic dựng lại từ Docker context cục bộ thay vì âm thầm dùng lại remote image.
-- Browser script là một trong những tính năng nâng cao chất lượng trải nghiệm có giá trị nhất của Mythic đối với operator: chúng có thể chuyển đầu ra command thô thành bảng, trình xem ảnh chụp màn hình, liên kết tải xuống, liên kết tìm kiếm và nút tạo task tiếp theo trực tiếp từ giao diện UI. Các bản Mythic hiện tại cho phép mỗi operator tự dùng script riêng, bật/tắt script trên toàn cục hoặc theo từng task, và đạt kết quả tốt nhất khi agent trả về JSON có cấu trúc thay vì plaintext. Tính năng này đặc biệt hữu ích cho các workflow `ls`, `ps`, triage và file-browser lặp lại.<sup>[[4]](#references)[[6]](#references)</sup>
-- Các bản Mythic mới hơn cũng hỗ trợ interactive tasking và mô hình Push C2, giúp giảm nhu cầu polling bằng `sleep 0` trong các hoạt động dùng nhiều PTY/SOCKS/rpfwd. Khi agent/profile hỗ trợ, cách này thường ít tốn tài nguyên hơn so với việc liên tục gửi check-in đến server chỉ để duy trì kênh tương tác.<sup>[[3]](#references)</sup>
-- Các builder Mythic thời 3.4 hiện hiểu ngữ cảnh tốt hơn những gì các tài liệu cũ mô tả: build parameter có thể được nhóm hoặc ẩn dựa trên OS được chọn hay các build option khác, payload type có thể khai báo khả năng hỗ trợ nhiều C2 profile hoặc nhiều instance của cùng một C2 trong một lần build, và C2 parameter deviation cho phép agent ẩn các trường mà nó không thực sự triển khai. Điều này quan trọng khi bạn chuyển đổi giữa `http`, `httpx`, `smb`,
-  `tcp` và `websocket`, vì phạm vi build an toàn/hợp lệ không còn là một biểu mẫu tĩnh phẳng.<sup>[[5]](#references)</sup>
-- Nếu bạn đang xây dựng cặp agent/profile tùy chỉnh và không muốn dùng định dạng message JSON hoặc crypto mặc định của Mythic trên wire, hãy dùng
-  `translation_container`: Mythic loại bỏ UUID, gửi blob đã mã hóa cùng key material cho translator qua gRPC và yêu cầu nhận lại byte theo định dạng gốc của agent. Đây là cách phù hợp để hỗ trợ binary protocol, custom framing hoặc mã hóa phía agent mà không cần viết lại toàn bộ server.
-- Hãy nhớ rằng linked/P2P callback không chỉ chuyển tiếp tasking. Luồng `get_tasking` của Mythic còn có thể mang theo response cùng dữ liệu `delegates`, `socks`,
-  `rpfwd` và `interactive`. Trên thực tế, một egress callback có thể phục vụ các callback bên trong và pivot channel trong cùng vòng polling; nếu các child agent tự thực hiện check-in định kỳ, `get_delegate_tasks=false` sẽ ngăn parent vô tình lấy các job đang chờ của callback bên trong.
+- Nhiều agent và profile công khai hiện được cài đặt bằng các image container từ xa dựng sẵn.
+  Nếu bạn fork một thành phần hoặc vá cục bộ mà Mythic vẫn dùng hành vi cũ
+  , hãy kiểm tra các mục `.env` được tạo cho `*_REMOTE_IMAGE`,
+  `*_USE_BUILD_CONTEXT` và `*_USE_VOLUME`; bật 
+  `*_USE_BUILD_CONTEXT="true"` thường là cách khiến Mythic dựng lại từ Docker context cục bộ của bạn
+   thay vì âm thầm dùng lại image từ xa.
+- Các script trình duyệt là một trong những tính năng cải thiện trải nghiệm có giá trị nhất của Mythic
+   đối với người vận hành: chúng có thể biến đầu ra lệnh thô thành bảng, trình xem
+   ảnh chụp màn hình, liên kết tải xuống, liên kết tìm kiếm và các nút gửi tác vụ tiếp theo
+   trực tiếp từ giao diện người dùng. Các bản dựng Mythic hiện tại cho phép mỗi người vận hành giữ
+   script riêng, bật/tắt chúng trên toàn cục hoặc theo từng tác vụ; chúng cho kết quả tốt nhất
+   khi agent trả về JSON có cấu trúc thay vì văn bản thuần. Điều này đặc biệt
+   hữu ích cho các quy trình lặp lại như `ls`, `ps`, phân loại sự cố và duyệt tệp.<sup>[[4]](#references)[[6]](#references)</sup>
+- Các bản dựng Mythic mới hơn cũng hỗ trợ giao tác vụ tương tác và các mẫu Push C2
+   giúp giảm nhu cầu thăm dò bằng `sleep 0` trong các hoạt động nặng về PTY/SOCKS/rpfwd
+  . Khi agent/profile hỗ trợ, cách này thường tốn ít tài nguyên hơn
+   so với việc liên tục gửi yêu cầu đến máy chủ chỉ để duy trì một kênh tương tác
+   khả dụng.<sup>[[3]](#references)</sup>
+- Các trình dựng Mythic hiện tại thuộc thế hệ 3.4 hiểu ngữ cảnh tốt hơn những gì các bài viết cũ
+   ngụ ý: giờ đây có thể nhóm hoặc ẩn các tham số dựng dựa trên hệ điều hành được chọn
+   hoặc các tùy chọn dựng khác; các loại payload có thể khai báo liệu chúng có hỗ trợ
+  nhiều profile C2 hoặc nhiều instance của cùng một C2 trong một bản dựng hay không, và
+   các khác biệt tham số C2 cho phép agent ẩn những trường mà nó thực sự không
+   triển khai. Điều này quan trọng khi bạn chuyển đổi giữa `http`, `httpx`, `smb`,
+  `tcp` và `websocket`, vì phạm vi cấu hình an toàn/hợp lệ không còn là một biểu mẫu tĩnh
+   đơn giản nữa.<sup>[[5]](#references)</sup>
+- Nếu bạn đang xây dựng một cặp agent/profile tùy chỉnh và không muốn dùng định dạng thông điệp JSON của Mythic
+   hoặc cơ chế mã hóa mặc định trên đường truyền, hãy dùng một
+  `translation_container`: Mythic loại bỏ UUID, chuyển blob đã mã hóa cùng
+  vật liệu khóa cho bộ chuyển đổi qua gRPC và chờ nhận lại các byte theo định dạng gốc của agent
+  . Đây là cách gọn gàng để hỗ trợ các giao thức nhị phân, định khung tùy chỉnh hoặc
+   mã hóa phía agent mà không cần viết lại toàn bộ máy chủ.
+- Hãy nhớ rằng callback được liên kết/P2P không chỉ chuyển tiếp tác vụ. Luồng
+  `get_tasking` của Mythic cũng có thể mang theo phản hồi cùng dữ liệu `delegates`, `socks`,
+  `rpfwd` và `interactive`. Trên thực tế, một callback thoát mạng có thể phục vụ
+   các callback bên trong và các kênh pivot trong cùng một vòng lặp thăm dò; nếu các agent con
+   tự thực hiện các lần kết nối định kỳ, `get_delegate_tasks=false` sẽ ngăn
+   agent cha vô tình lấy các tác vụ đang chờ trong hàng đợi của callback bên trong.
 
-### Wrapper payload
+### <span class="translation-source-anchor" id="wrapper-payload"></span><span class="translation-source-anchor" id="wrapper-payloads"></span>Payload bọc
 
-Wrapper payload cho phép bạn giữ nguyên logic của agent trong khi thay đổi cách biểu diễn trên đĩa của payload được phân phối hoặc lưu lại.
+Payload bọc cho phép bạn giữ nguyên logic agent trong khi thay đổi cách biểu diễn trên đĩa của payload được chuyển giao hoặc lưu trữ.
 
-- `service_wrapper`: chuyển payload khác thành Windows service executable, hữu ích khi đường dẫn thực thi yêu cầu một service binary hợp lệ.
-- `scarecrow_wrapper`: bọc shellcode tương thích bằng loader ScareCrow để tạo đầu ra có loader hỗ trợ, chẳng hạn EXE/DLL/CPL.
+- `service_wrapper`: chuyển một payload khác thành tệp thực thi dịch vụ Windows, hữu ích khi đường dẫn thực thi yêu cầu một tệp nhị phân dịch vụ hợp lệ.
+- `scarecrow_wrapper`: bọc shellcode tương thích bằng trình nạp ScareCrow để tạo đầu ra có trình nạp, chẳng hạn như EXE/DLL/CPL.
 
-## [Apollo Agent](https://github.com/MythicAgents/Apollo)
+## <span class="translation-source-anchor" id="apollo-agent"></span>[Tác tử Apollo](https://github.com/MythicAgents/Apollo)
 
-Apollo là agent Windows viết bằng C# sử dụng .NET Framework 4.0, được thiết kế để dùng trong các chương trình đào tạo của SpecterOps.<sup>[[2]](#references)</sup>
+Apollo là một agent Windows viết bằng C# sử dụng .NET Framework 4.0, được thiết kế để dùng trong các chương trình đào tạo của SpecterOps.<sup>[[2]](#references)</sup>
 
-Cài đặt bằng:
+Cài đặt bằng lệnh:
 
 ```bash
 ./mythic-cli install github https://github.com/MythicAgents/Apollo.git
 ```
 
-### Ghi chú về build/profile hiện tại
+### <span class="translation-source-anchor" id="ghi-chú-về-buildprofile-hiện-tại"></span><span class="translation-source-anchor" id="current-buildprofile-notes"></span>Ghi chú hiện tại về bản dựng/profile
 
 - Apollo hiện có thể tạo payload `WinExe`, `Shellcode`, `Service` và `Source`.
-- Các profile Apollo thường dùng là `http`, `httpx`, `smb`, `tcp` và `websocket`.
-- `httpx` thường linh hoạt hơn khi cần xoay vòng domain, hỗ trợ proxy, tùy chỉnh vị trí message và biến đổi message thay cho profile `http` tĩnh cũ hơn.
-- Apollo là một trong những community agent có nhiều tính năng hoàn thiện hơn và hiện cung cấp các tích hợp phía Mythic như browser scripts, giao diện duyệt file/process, screenshots, keylogging, SOCKS, rpfwd, Push C2 và định tuyến P2P.
-- Apollo hỗ trợ các wrapper payload như `service_wrapper` và `scarecrow_wrapper`.
-- Apollo hỗ trợ tải command động, cho phép giữ payload ban đầu gọn nhẹ rồi tải thêm command hoặc Forge module sau này, thay vì biên dịch mọi khả năng post-ex vào build đầu tiên.
-- Khi tạo đầu ra shellcode, builder Apollo hiện cũng cung cấp các lựa chọn định dạng Donut (`Binary`, `Base64`, `C`, `Ruby`, `Python`, `Powershell`, `C#`, `Hex`) và cách xử lý bypass của Donut (`None`, `Abort on fail`, `Continue on fail`). Điều này hữu ích nếu mục tiêu cuối cùng là bọc lại shellcode bằng `service_wrapper`, `scarecrow_wrapper` hoặc custom loader.
-- `register_file` và `register_assembly` là các primitive staging cho `execute_assembly`, `execute_pe`, `inline_assembly`, `execute_coff`, `powershell_import` và `powerpick`. Trong các build Apollo hiện tại, những artifact đã staging này được cache phía client dưới dạng blob AES256 được bảo vệ bằng DPAPI.
-- Kết quả `ls` và `ps` tích hợp đặc biệt tốt với browser scripts và trình duyệt file/process của Mythic, giúp operator phân loại nhanh hơn đáng kể trong các hoạt động cộng tác.
-- Các job fork-and-run của Apollo kế thừa cấu hình sacrificial process từ
-  `spawnto_x86` / `spawnto_x64`, kế thừa lựa chọn process cha từ `ppid`, rồi
-  sử dụng primitive injection hiện được chọn. Trên thực tế, điều này có nghĩa là
-  việc tinh chỉnh OPSEC cho một command thường ảnh hưởng đồng thời đến `execute_assembly`,
+- Các profile Apollo thường được sử dụng là `http`, `httpx`, `smb`, `tcp` và `websocket`.
+- `httpx` thường là lựa chọn linh hoạt hơn khi bạn cần xoay vòng tên miền, hỗ trợ proxy, tùy chỉnh vị trí thông điệp và chuyển đổi thông điệp, thay vì dùng profile `http` tĩnh cũ hơn.
+- Apollo là một trong những agent cộng đồng có nhiều tính năng hoàn chỉnh nhất, hiện cung cấp các tích hợp phía Mythic như script trình duyệt, giao diện duyệt tệp/quy trình, ảnh chụp màn hình, ghi nhật ký phím, SOCKS, rpfwd, Push C2 và định tuyến P2P.
+- Apollo hỗ trợ các payload bọc ngoài như `service_wrapper` và `scarecrow_wrapper`.
+- Apollo hỗ trợ nạp lệnh động, nhờ đó bạn có thể giữ payload ban đầu gọn nhẹ rồi nạp thêm lệnh hoặc mô-đun Forge sau này, thay vì biên dịch mọi khả năng hậu khai thác vào bản dựng đầu tiên.
+- Khi tạo đầu ra shellcode, trình dựng hiện tại của Apollo cũng cung cấp các lựa chọn định dạng Donut (`Binary`, `Base64`, `C`, `Ruby`, `Python`, `Powershell`, `C#`, `Hex`) và hành vi bỏ qua của Donut (`None`, `Abort on fail`, `Continue on fail`). Điều này hữu ích nếu mục tiêu cuối cùng là bọc lại shellcode bằng `service_wrapper`, `scarecrow_wrapper` hoặc trình nạp tùy chỉnh.
+- `register_file` và `register_assembly` là các thành phần trung chuyển cho `execute_assembly`, `execute_pe`, `inline_assembly`, `execute_coff`, `powershell_import` và `powerpick`. Trong các bản dựng Apollo hiện tại, những tạo tác đã trung chuyển này được lưu đệm phía máy khách dưới dạng blob AES256 được bảo vệ bằng DPAPI.
+- Kết quả của `ls` và `ps` tích hợp đặc biệt tốt với các script trình duyệt và giao diện duyệt tệp/quy trình của Mythic, giúp người vận hành phân loại tình huống nhanh hơn đáng kể trong các hoạt động cộng tác.
+- Các tác vụ fork-and-run của Apollo kế thừa thiết lập quy trình hy sinh từ
+  `spawnto_x86` / `spawnto_x64`, kế thừa lựa chọn tiến trình cha từ `ppid`, rồi
+  sử dụng kỹ thuật tiêm hiện được chọn. Trên thực tế, điều này có nghĩa là
+  việc tinh chỉnh OPSEC cho một lệnh thường ảnh hưởng đồng thời đến `execute_assembly`,
   `powerpick`, `mimikatz`, `pth`, `dcsync`, `execute_pe` và `spawn`.
-- Các backend injection Apollo hiện được tài liệu hóa gồm `CreateRemoteThread`,
-  `QueueUserAPC` (kiểu early-bird) và `NtCreateThreadEx` thông qua syscalls. Dùng
-  `get_injection_techniques` trước các hoạt động post-exploitation dễ gây chú ý và
-  `set_injection_technique` nếu cần chuyển khỏi một primitive không phù hợp với
-  target hoặc command bạn muốn chạy.
-- `blockdlls` chỉ ảnh hưởng đến các sacrificial process được tạo cho job post-exploitation.
-  Kết hợp với target `spawnto_x64` ít đáng ngờ hơn mặc định
-  `rundll32.exe` trần, đây là một trong những thay đổi phía Apollo dễ thực hiện nhất
-  trước khi chạy các task nặng về assembly/PowerShell.
+- Các backend tiêm mã Apollo hiện được tài liệu hóa gồm `CreateRemoteThread`,
+  `QueueUserAPC` (kiểu early-bird) và `NtCreateThreadEx` thông qua syscall. Hãy dùng
+  `get_injection_techniques` trước các hoạt động hậu khai thác dễ gây chú ý, và dùng
+  `set_injection_technique` nếu bạn cần chuyển khỏi kỹ thuật tiêm mã xung đột với mục tiêu hoặc lệnh muốn chạy.
+  
+- `blockdlls` chỉ ảnh hưởng đến các quy trình hy sinh được tạo cho các tác vụ hậu khai thác
+  . Kết hợp với một mục tiêu `spawnto_x64` ít đáng ngờ hơn mặc định
+  `rundll32.exe` trần, đây là một trong những thay đổi dễ thực hiện nhất ở phía Apollo
+  trước khi chạy các tác vụ nặng về assembly/PowerShell.
 
-### Quy trình build agent .NET có xét đến khả năng phát hiện
+### <span class="translation-source-anchor" id="quy-trình-build-agent-net-có-xét-đến-khả-năng-phát-hiện"></span><span class="translation-source-anchor" id="detection-aware-net-agent-build-pipeline"></span>Quy trình xây dựng agent .NET có cân nhắc khả năng phát hiện
 
-Một fork Apollo có xét đến khả năng phát hiện nên được xem là **bài toán của toàn bộ hệ thống build**, chứ không phải bước `obfuscate.exe` cuối cùng. Case study này bổ trợ cho [AV evasion methodology](av-bypass.md) tổng quát và các [.NET inspection tools](../reversing/reversing-tools-basic-methods/README.md): thay đổi wire identifier, metadata IL, cách đóng gói dependency, reflection và task được biên dịch động tạo thành một ranh giới tương thích.<sup>[[8]](#references)</sup>
+Một nhánh Apollo có cân nhắc khả năng phát hiện nên được xem là **vấn đề của toàn bộ hệ thống xây dựng**, chứ không phải chỉ là bước `obfuscate.exe` cuối cùng. Nghiên cứu tình huống này bổ sung cho [phương pháp né tránh AV](av-bypass.md) tổng quát và các [công cụ kiểm tra .NET](../reversing/reversing-tools-basic-methods/README.md): những thay đổi đối với mã định danh trên đường truyền, siêu dữ liệu IL, cách đóng gói phụ thuộc, phản chiếu và các tác vụ được biên dịch động tạo thành một ranh giới tương thích duy nhất.<sup>[[8]](#references)</sup>
 
-#### Biến đổi protocol có xét đến YARA
+#### <span class="translation-source-anchor" id="biến-đổi-protocol-có-xét-đến-yara"></span><span class="translation-source-anchor" id="yara-aware-protocol-mutation"></span>Thay đổi giao thức có xét đến YARA
 
-Kiểm tra các rule công khai cho file/memory trước khi thay đổi code. Ví dụ, `Multi_Trojan_Mythic_4beb7e17` của Elastic khớp khi xuất hiện bất kỳ **7 trong 11** chuỗi Mythic JSON/action nào, bao gồm `task_id`, `post_response`, `c2_profile`, `get_tasking` và `get_delegate_tasks`. Đổi tên đủ số field có thể vượt qua ngưỡng này, nhưng đây là các giá trị protocol chứ không phải symbol chỉ mang tính hình thức: agent và phần triển khai server/profile tương ứng phải được thay đổi đồng bộ.<sup>[[7]](#references)[[8]](#references)</sup>
+Kiểm tra các quy tắc công khai dành cho tệp/bộ nhớ trước khi thay đổi mã. Ví dụ, quy tắc `Multi_Trojan_Mythic_4beb7e17` của Elastic sẽ khớp khi có bất kỳ **7 trong số 11** chuỗi JSON/hành động của Mythic, bao gồm `task_id`, `post_response`, `c2_profile`, `get_tasking` và `get_delegate_tasks`. Đổi tên đủ trường có thể vượt qua ngưỡng đó, nhưng đây là các giá trị giao thức chứ không phải ký hiệu trang trí: agent và phần triển khai máy chủ/profile tương ứng phải được thay đổi đồng bộ.<sup>[[7]](#references)[[8]](#references)</sup>
 
-Việc này chỉ loại bỏ một tập đặc trưng tĩnh. Tần suất check-in, cấu trúc message, luồng task/response và quá trình dựng lại string lúc runtime vẫn có thể là chỉ dấu về hành vi hoặc memory; vì vậy, hãy xác thực cả artifact đã build lẫn một callback đã chạy, thay vì xem kết quả quét string sạch là thành công.<sup>[[8]](#references)</sup>
+Việc này chỉ loại bỏ một tập hợp tính năng tĩnh. Nhịp độ check-in, cấu trúc thông điệp, luồng tác vụ/phản hồi và quá trình tái dựng chuỗi lúc chạy vẫn có thể là dấu hiệu hành vi hoặc bộ nhớ; do đó, hãy xác thực cả tạo tác đã dựng lẫn một callback đã chạy thử, thay vì coi kết quả quét chuỗi sạch là thành công.<sup>[[8]](#references)</sup>
 
-#### Merge trước khi áp dụng các phép biến đổi toàn cục
+#### <span class="translation-source-anchor" id="merge-trước-khi-áp-dụng-các-phép-biến-đổi-toàn-cục"></span><span class="translation-source-anchor" id="merge-before-applying-global-transforms"></span>Gộp trước khi áp dụng các phép biến đổi toàn cục
 
-Nhúng resource bằng các công cụ như Costura sẽ lưu các assembly đi kèm dưới dạng resource nén. Vì vậy, obfuscator chỉ xử lý module bên ngoài sẽ bỏ sót tên type và metadata của chúng; ngược lại, obfuscate từng DLL độc lập có thể tạo ra tên không tương thích giữa các contract liên assembly. Trước tiên, hãy merge đầu ra build ở cấp IL (ví dụ bằng [ILRepack](https://github.com/gluck/il-repack)), sau đó áp dụng một rename map duy nhất lên module kết quả.<sup>[[8]](#references)</sup>
+Nhúng tài nguyên bằng các công cụ như Costura sẽ giữ các assembly đi kèm dưới dạng tài nguyên nén. Do đó, trình làm rối mã chỉ duyệt mô-đun bên ngoài sẽ bỏ sót tên kiểu và siêu dữ liệu của chúng; ngược lại, làm rối riêng từng DLL có thể gán các tên không tương thích cho những hợp đồng giữa các assembly. Trước tiên, hãy gộp đầu ra bản dựng ở cấp IL (ví dụ bằng [ILRepack](https://github.com/gluck/il-repack)), sau đó áp dụng một ánh xạ đổi tên duy nhất cho mô-đun kết quả.<sup>[[8]](#references)</sup>
 
 ```text
 agent.exe + dependency DLLs
@@ -132,22 +158,22 @@ agent.exe + dependency DLLs
           -> final payload
 ```
 
-Một custom pass có thể sử dụng [dnlib](https://github.com/0xd4d/dnlib) để biến đổi managed IL/metadata và [AsmResolver](https://github.com/Washi1337/AsmResolver) để patch PE/resource sau khi ghi. Trong nghiên cứu tình huống, các lệnh `ldstr` đủ điều kiện được chuyển thành lời gọi integer-token/decryptor, sử dụng khóa rolling-XOR 16 byte mới; còn symbol và namespace được ánh xạ sang các tên có vẻ phù hợp với môi trường doanh nghiệp thay vì các định danh tuần tự ngắn. Các pass khác loại bỏ một số attribute của compiler/debugger, xóa các tham chiếu đến merger/embedding, đổi tên resource và patch thông tin phiên bản. Hãy tạo lại seed cho tên, dead code và vật liệu mã hóa ở mỗi lần build độc lập: thay đổi ciphertext sẽ loại bỏ các byte ổn định, nhưng decryptor ổn định hoặc mẫu biến đổi dễ nhận biết vẫn có thể trở thành chữ ký.<sup>[[8]](#references)</sup>
+Một lượt xử lý tùy chỉnh có thể dùng [dnlib](https://github.com/0xd4d/dnlib) để biến đổi IL/siêu dữ liệu được quản lý và [AsmResolver](https://github.com/Washi1337/AsmResolver) để vá PE/tài nguyên sau khi ghi. Trong nghiên cứu tình huống, các lệnh `ldstr` đủ điều kiện được chuyển thành các lời gọi giải mã/giải mã hóa bằng khóa số nguyên, dựa trên khóa XOR cuộn 16 byte mới; trong khi đó, các ký hiệu và không gian tên được ánh xạ sang những tên kiểu doanh nghiệp có vẻ hợp lý thay vì các định danh tuần tự ngắn. Các lượt xử lý khác xóa một số thuộc tính trình biên dịch/trình gỡ lỗi, loại bỏ tham chiếu đến trình gộp/nhúng, đổi tên tài nguyên và vá thông tin phiên bản. Tạo lại hạt giống cho tên, mã chết và vật liệu mã hóa ở mỗi lần dựng độc lập: thay đổi bản mã sẽ loại bỏ các byte ổn định, nhưng một trình giải mã ổn định hoặc mẫu biến đổi dễ nhận biết tự nó đã là một dấu hiệu nhận diện.<sup>[[8]](#references)</sup>
 
-#### Giữ đồng bộ các task động với payload
+#### <span class="translation-source-anchor" id="giữ-đồng-bộ-các-task-động-với-payload"></span><span class="translation-source-anchor" id="keep-dynamic-tasks-synchronized-with-the-payload"></span>Đồng bộ các tác vụ động với payload
 
-Apollo có thể biên dịch source của task ở phía server, gửi các byte DLL và nạp chúng bằng `Assembly.Load()`. Khi các kiểu public của base agent được đổi tên, những task được biên dịch sau đó dựa trên API ban đầu sẽ không còn phân giải được. Hãy xem rename map được export là một artifact ABI dành riêng cho từng payload:<sup>[[8]](#references)</sup>
+Apollo có thể biên dịch mã nguồn tác vụ ở phía máy chủ, gửi byte DLL và nạp chúng bằng `Assembly.Load()`. Khi các kiểu công khai của agent cơ sở đã được đổi tên, những tác vụ biên dịch sau đó dựa trên API gốc sẽ không còn phân giải được. Hãy coi ánh xạ đổi tên đã xuất ra là một cấu phần ABI dành riêng cho payload:<sup>[[8]](#references)</sup>
 
-1. Gắn map và ngữ cảnh kiểu với đúng mã định danh payload/build.
-2. Với mỗi lần build task, truy xuất map đó và viết lại một source tree tạm thời.
-3. Chỉ viết lại các tham chiếu namespace, kiểu, kiểu lồng/generic, field và property đã được phân giải, sau đó biên dịch dựa trên assembly đã obfuscate và merge.
-4. Từ chối map bị thiếu hoặc không khớp trước khi gửi task, đồng thời chạy kiểm thử khởi tạo sau khi biên dịch.
+1. Gắn ánh xạ và ngữ cảnh kiểu với đúng mã định danh payload/bản dựng.
+2. Với mỗi lần dựng tác vụ, lấy ánh xạ đó và viết lại một cây mã nguồn tạm thời.
+3. Chỉ viết lại các tham chiếu không gian tên, kiểu, kiểu lồng nhau/kiểu tổng quát, trường và thuộc tính đã được phân giải, sau đó biên dịch dựa trên assembly đã gộp và làm rối.
+4. Từ chối các ánh xạ bị thiếu hoặc không khớp trước khi gửi tác vụ, đồng thời chạy thử nghiệm khởi tạo sau khi biên dịch.
 
-Thay thế toàn cục một cách mù quáng là không an toàn vì một định danh cũng có thể xuất hiện trong chuỗi, khai báo cục bộ, truy cập member, kiểu framework hoặc namespace không liên quan. Nếu vẫn sử dụng trình viết lại văn bản/regex, hãy bảo vệ rõ ràng các ngữ cảnh đó và kiểm thử hồi quy mỗi khi schema của map hoặc pass đổi tên thay đổi.<sup>[[8]](#references)</sup>
+Thay thế toàn cục một cách mù quáng là không an toàn vì một định danh cũng có thể xuất hiện trong chuỗi, khai báo biến cục bộ, truy cập thành viên, kiểu của framework hoặc không gian tên không liên quan. Nếu vẫn giữ lại trình viết lại văn bản/regex, hãy bảo vệ rõ ràng các ngữ cảnh đó và kiểm thử hồi quy mỗi khi lược đồ ánh xạ hoặc lượt đổi tên thay đổi.<sup>[[8]](#references)</sup>
 
-#### Không phụ thuộc namespace trong các contract reflection
+#### <span class="translation-source-anchor" id="không-phụ-thuộc-namespace-trong-các-contract-reflection"></span><span class="translation-source-anchor" id="make-reflection-contracts-namespace-independent"></span>Không phụ thuộc vào không gian tên trong các hợp đồng reflection
 
-Mã discovery kiểm tra `t.FullName.StartsWith("Tasks.")` sẽ phụ thuộc vào namespace và bị lỗi sau khi ánh xạ lại namespace. Thay vào đó, hãy discovery dựa trên một quan hệ kiểu ổn định, đồng thời giữ nguyên tên class của command nếu quá trình dispatch vẫn dùng `t.Name`:<sup>[[8]](#references)</sup>
+Mã khám phá kiểm tra `t.FullName.StartsWith("Tasks.")` khiến không gian tên trở thành yếu tố bắt buộc và sẽ lỗi sau khi ánh xạ lại không gian tên. Thay vào đó, hãy khám phá dựa trên một quan hệ kiểu ổn định, đồng thời giữ nguyên tên lớp lệnh nếu cơ chế điều phối vẫn dùng `t.Name`:<sup>[[8]](#references)</sup>
 
 ```csharp
 foreach (Type t in _tasksAsm.GetExportedTypes())
@@ -157,66 +183,66 @@ foreach (Type t in _tasksAsm.GetExportedTypes())
 }
 ```
 
-Duy trì allowlist tường minh gồm các tên hiển thị qua reflection, trường serializer, entry point và API giữa các assembly không được đổi tên. Cuối cùng, decompile kết quả bằng ILSpy/dnSpy, quét cả phiên bản trên tệp lẫn trong bộ nhớ, và kiểm thử mọi đường dẫn command/loader trong EDR lab; một bản build khởi chạy thành công vẫn có thể chứa các task bị hỏng do đổi tên hoặc có hành vi chỉ bị phát hiện sau khi thực thi.<sup>[[8]](#references)</sup>
+Duy trì danh sách cho phép tường minh gồm các tên hiển thị qua reflection, trường bộ tuần tự hóa, điểm vào và API giữa các assembly không được đổi tên. Cuối cùng, dịch ngược kết quả bằng ILSpy/dnSpy, quét cả biểu diễn trên tệp lẫn trong bộ nhớ, và kiểm thử mọi đường dẫn lệnh/bộ nạp trong phòng thí nghiệm EDR; một bản dựng khởi chạy thành công vẫn có thể chứa các tác vụ bị hỏng do đổi tên hoặc hành vi chỉ bị phát hiện sau khi thực thi.<sup>[[8]](#references)</sup>
 
-Agent này có rất nhiều command, khiến nó rất giống Beacon của Cobalt Strike nhưng có thêm một số tính năng. Trong số đó, nó hỗ trợ:
+Agent này có rất nhiều lệnh, khiến nó rất giống Beacon của Cobalt Strike nhưng có thêm một số tính năng. Trong số đó, agent hỗ trợ:
 
-### Các thao tác thông dụng
+### <span class="translation-source-anchor" id="các-thao-tác-thông-dụng"></span><span class="translation-source-anchor" id="common-actions"></span>Các hành động phổ biến
 
 - `cat`: In nội dung của một tệp
 - `cd`: Thay đổi thư mục làm việc hiện tại
-- `cp`: Sao chép một tệp từ vị trí này sang vị trí khác
-- `ls`: Liệt kê các tệp và thư mục trong thư mục hiện tại hoặc đường dẫn được chỉ định
-- `ifconfig`: Lấy thông tin về adapter và interface mạng
+- `cp`: Sao chép tệp từ vị trí này sang vị trí khác
+- `ls`: Liệt kê tệp và thư mục trong thư mục hiện tại hoặc đường dẫn được chỉ định
+- `ifconfig`: Lấy thông tin về bộ điều hợp và giao diện mạng
 - `netstat`: Lấy thông tin về kết nối TCP và UDP
 - `pwd`: In thư mục làm việc hiện tại
-- `ps`: Liệt kê các process đang chạy trên hệ thống đích (kèm thông tin bổ sung)
-- `jobs`: Liệt kê tất cả job đang chạy gắn với các task chạy lâu
-- `download`: Tải một tệp từ hệ thống đích về máy cục bộ
-- `upload`: Tải một tệp từ máy cục bộ lên hệ thống đích
-- `reg_query`: Truy vấn các registry key và value trên hệ thống đích
-- `reg_write_value`: Ghi một value mới vào registry key được chỉ định
-- `sleep`: Thay đổi khoảng thời gian sleep của agent, quyết định tần suất agent liên lạc với Mythic server
-- Và nhiều command khác; dùng `help` để xem danh sách đầy đủ các command hiện có.
+- `ps`: Liệt kê các tiến trình đang chạy trên hệ thống mục tiêu (kèm thông tin bổ sung)
+- `jobs`: Liệt kê tất cả tác vụ đang chạy liên quan đến các tác vụ thực thi kéo dài
+- `download`: Tải tệp từ hệ thống mục tiêu xuống máy cục bộ
+- `upload`: Tải tệp từ máy cục bộ lên hệ thống mục tiêu
+- `reg_query`: Truy vấn các khóa và giá trị registry trên hệ thống mục tiêu
+- `reg_write_value`: Ghi giá trị mới vào khóa registry được chỉ định
+- `sleep`: Thay đổi khoảng thời gian ngủ của tác nhân, quyết định tần suất tác nhân liên lạc với máy chủ Mythic
+- Và nhiều lệnh khác; dùng `help` để xem danh sách đầy đủ các lệnh hiện có.
 
-### Leo thang đặc quyền
+### <span class="translation-source-anchor" id="privilege-escalation"></span>Leo thang đặc quyền
 
-- `getprivs`: Bật nhiều đặc quyền nhất có thể trên token của thread hiện tại
-- `getsystem`: Mở handle đến winlogon và nhân bản token, qua đó leo thang đặc quyền lên cấp SYSTEM
-- `make_token`: Tạo một logon session mới và áp dụng cho agent, cho phép mạo danh người dùng khác
-- `steal_token`: Đánh cắp primary token từ một process khác, cho phép agent mạo danh người dùng của process đó
-- `pth`: Tấn công Pass-the-Hash, cho phép agent xác thực với tư cách một người dùng bằng NTLM hash của họ mà không cần mật khẩu dạng plaintext
-- `mimikatz`: Chạy các command của Mimikatz để trích xuất credential, hash và thông tin nhạy cảm khác từ bộ nhớ hoặc cơ sở dữ liệu SAM
-- `rev2self`: Đưa token của agent về primary token, qua đó hạ đặc quyền xuống cấp ban đầu
-- `ppid`: Thay đổi process cha của các job post-exploitation bằng cách chỉ định một parent process ID mới, giúp kiểm soát tốt hơn context thực thi của job
-- `printspoofer`: Thực thi các command của PrintSpoofer để vượt qua biện pháp bảo mật của print spooler, cho phép leo thang đặc quyền hoặc thực thi code
-- `dcsync`: Đồng bộ Kerberos key của người dùng về máy cục bộ, cho phép crack mật khẩu offline hoặc thực hiện các cuộc tấn công tiếp theo
-- `ticket_cache_add`: Thêm Kerberos ticket vào logon session hiện tại hoặc session được chỉ định, cho phép tái sử dụng ticket hoặc mạo danh
+- `getprivs`: Bật tối đa các đặc quyền có thể trên mã thông báo của luồng hiện tại
+- `getsystem`: Mở một handle đến winlogon và sao chép mã thông báo, qua đó leo thang đặc quyền lên cấp SYSTEM
+- `make_token`: Tạo phiên đăng nhập mới và áp dụng phiên đó cho tác nhân, cho phép mạo danh người dùng khác
+- `steal_token`: Đánh cắp mã thông báo chính từ một tiến trình khác, cho phép tác nhân mạo danh người dùng của tiến trình đó
+- `pth`: Tấn công Pass-the-Hash, cho phép tác nhân xác thực với tư cách người dùng bằng mã băm NTLM của họ mà không cần mật khẩu dạng văn bản thuần
+- `mimikatz`: Chạy các lệnh Mimikatz để trích xuất thông tin xác thực, mã băm và các thông tin nhạy cảm khác từ bộ nhớ hoặc cơ sở dữ liệu SAM
+- `rev2self`: Hoàn nguyên mã thông báo của tác nhân về mã thông báo chính, qua đó hạ đặc quyền trở lại cấp ban đầu
+- `ppid`: Thay đổi tiến trình cha của các tác vụ hậu khai thác bằng cách chỉ định ID tiến trình cha mới, giúp kiểm soát tốt hơn ngữ cảnh thực thi tác vụ
+- `printspoofer`: Thực thi các lệnh PrintSpoofer để vượt qua các biện pháp bảo mật của bộ đệm in, cho phép leo thang đặc quyền hoặc thực thi mã
+- `dcsync`: Đồng bộ hóa khóa Kerberos của người dùng sang máy cục bộ, cho phép bẻ khóa mật khẩu ngoại tuyến hoặc thực hiện các cuộc tấn công khác
+- `ticket_cache_add`: Thêm vé Kerberos vào phiên đăng nhập hiện tại hoặc một phiên được chỉ định, cho phép tái sử dụng vé hoặc mạo danh
 
-### Thực thi process
+### <span class="translation-source-anchor" id="thực-thi-process"></span><span class="translation-source-anchor" id="process-execution"></span>Thực thi tiến trình
 
-- `assembly_inject`: Cho phép inject .NET assembly loader vào process từ xa
-- `blockdlls`: Chặn các DLL không có chữ ký của Microsoft được load vào các job post-exploitation
-- `execute_assembly`: Thực thi .NET assembly trong context của agent
-- `execute_coff`: Thực thi tệp COFF trong bộ nhớ, cho phép thực thi code đã biên dịch trong bộ nhớ
-- `execute_pe`: Thực thi một executable không được quản lý (PE)
-- `keylog_inject`: Inject keylogger vào process khác và gửi keystroke về giao diện keylog của Mythic
-- `screenshot` / `screenshot_inject`: Chụp màn hình desktop hiện tại trực tiếp hoặc
-  bằng cách inject screenshot assembly vào process/session đích
-- `get_injection_techniques`: Hiển thị các kỹ thuật injection hiện có và kỹ thuật đang được chọn
-- `inline_assembly`: Thực thi .NET assembly trong AppDomain dùng một lần, cho phép chạy code tạm thời mà không ảnh hưởng đến process chính của agent
-- `register_assembly`: Đăng ký .NET assembly để thực thi sau này
-- `register_file`: Đăng ký một tệp trong agent cache để dùng cho task `execute_*` hoặc PowerShell sau này
-- `run`: Thực thi binary trên hệ thống đích, dùng PATH của hệ thống để tìm executable
-- `set_injection_technique`: Thay đổi primitive injection được các job post-exploitation sử dụng
-- `shinject`: Inject shellcode vào process từ xa, cho phép thực thi code tùy ý trong bộ nhớ
-- `inject`: Inject shellcode của agent vào process từ xa, cho phép thực thi code của agent trong bộ nhớ
-- `spawn`: Tạo một agent session mới trong executable được chỉ định, cho phép thực thi shellcode trong process mới
-- `spawnto_x64` và `spawnto_x86`: Thay đổi binary mặc định được dùng trong các job post-exploitation thành đường dẫn được chỉ định, thay vì dùng `rundll32.exe` không có tham số, vốn rất dễ bị chú ý.
+- `assembly_inject`: Cho phép chèn trình tải assembly .NET vào một tiến trình từ xa
+- `blockdlls`: Chặn các DLL không được Microsoft ký tải vào các tác vụ hậu khai thác
+- `execute_assembly`: Thực thi assembly .NET trong ngữ cảnh của agent
+- `execute_coff`: Thực thi tệp COFF trong bộ nhớ, cho phép chạy mã đã biên dịch trực tiếp trong bộ nhớ
+- `execute_pe`: Thực thi tệp thực thi không được quản lý (PE)
+- `keylog_inject`: Chèn trình ghi phím vào một tiến trình khác và truyền các lần nhấn phím về chế độ xem ghi phím của Mythic
+- `screenshot` / `screenshot_inject`: Chụp trực tiếp màn hình nền hiện tại hoặc
+  bằng cách chèn assembly chụp ảnh màn hình vào một tiến trình/phiên mục tiêu
+- `get_injection_techniques`: Hiển thị các kỹ thuật chèn hiện có và kỹ thuật đang được chọn
+- `inline_assembly`: Thực thi assembly .NET trong AppDomain dùng một lần, cho phép chạy mã tạm thời mà không ảnh hưởng đến tiến trình chính của agent
+- `register_assembly`: Đăng ký assembly .NET để thực thi sau này
+- `register_file`: Đăng ký tệp trong bộ nhớ đệm của agent để dùng sau này với `execute_*` hoặc tác vụ PowerShell
+- `run`: Thực thi tệp nhị phân trên hệ thống mục tiêu, sử dụng PATH của hệ thống để tìm tệp thực thi
+- `set_injection_technique`: Thay đổi kỹ thuật chèn được các tác vụ hậu khai thác sử dụng
+- `shinject`: Chèn shellcode vào một tiến trình từ xa, cho phép chạy mã tùy ý trực tiếp trong bộ nhớ
+- `inject`: Chèn shellcode của agent vào một tiến trình từ xa, cho phép chạy mã của agent trực tiếp trong bộ nhớ
+- `spawn`: Tạo một phiên agent mới trong tệp thực thi được chỉ định, cho phép thực thi shellcode trong một tiến trình mới
+- `spawnto_x64` và `spawnto_x86`: Thay đổi tệp nhị phân mặc định được dùng trong các tác vụ hậu khai thác thành đường dẫn được chỉ định, thay vì dùng `rundll32.exe` không có tham số, vốn rất dễ bị phát hiện.
 
-### Mythic Forge
+### <span class="translation-source-anchor" id="mythic-forge"></span>Lò rèn thần thoại
 
-Tính năng này cho phép **load** các tệp COFF/BOF từ Mythic Forge, một kho lưu trữ payload và công cụ đã biên dịch sẵn có thể thực thi trên hệ thống đích. Với tất cả command có thể load, ta có thể thực hiện các thao tác thông dụng bằng cách chạy chúng dưới dạng BOF trong process agent hiện tại (thường có OPSEC tốt hơn so với việc spawn process riêng).
+Tính năng này cho phép **tải các tệp COFF/BOF** từ Mythic Forge, một kho lưu trữ các tải trọng và công cụ được biên dịch sẵn có thể thực thi trên hệ thống mục tiêu. Với tất cả các lệnh có thể tải, bạn có thể thực hiện những thao tác phổ biến bằng cách chạy chúng dưới dạng BOF trong tiến trình agent hiện tại (thường có OPSEC tốt hơn so với việc khởi chạy một tiến trình riêng).
 
 Bắt đầu cài đặt chúng bằng:
 
@@ -224,118 +250,136 @@ Bắt đầu cài đặt chúng bằng:
 ./mythic-cli install github https://github.com/MythicAgents/forge.git
 ```
 
-Sau đó, dùng `forge_collections` để hiển thị các module COFF/BOF từ Mythic Forge, rồi chọn và tải chúng vào bộ nhớ của agent để thực thi. Theo mặc định, Apollo được thêm 2 collection sau:
+Sau đó, dùng `forge_collections` để hiển thị các mô-đun COFF/BOF từ Mythic Forge, giúp bạn chọn và nạp chúng vào bộ nhớ của tác nhân để thực thi. Theo mặc định, Apollo có thêm 2 bộ sưu tập sau:
 
 - `forge_collections {"collectionName":"SharpCollection"}`
 - `forge_collections {"collectionName":"SliverArmory"}`
 
-Sau khi tải một module, nó sẽ xuất hiện trong danh sách dưới dạng một command khác, chẳng hạn `forge_bof_sa-whoami` hoặc `forge_bof_sa-netuser`.
+Sau khi một mô-đun được nạp, nó sẽ xuất hiện trong danh sách như một lệnh khác, chẳng hạn `forge_bof_sa-whoami` hoặc `forge_bof_sa-netuser`.
 
-Đối với BOF, hãy nhớ rằng Forge **không** chỉ chuyển một chuỗi đối số đơn giản đến Apollo. Nó ánh xạ các tham số BOF sang định dạng typed-array của Mythic, sau đó chuyển chúng vào luồng `execute_coff` của Apollo. Nếu BOF được tải từ Forge hoạt động bất thường, hãy kiểm tra các kiểu đối số BOF hoặc entrypoint mong đợi, thay vì chỉ xem command line bạn đã nhập. Cũng cần lưu ý rằng BOF loader mới hơn của Apollo đã thay đổi cách xử lý đối số so với các bản build rất cũ thời 2.3.1, vì vậy BOF lỗi thời hoặc collection cũ có thể không hoạt động chỉ vì yêu cầu marshaling đã thay đổi.
+Đối với BOF, hãy nhớ rằng Forge **không** chỉ chuyển một chuỗi đối số phẳng
+ cho Apollo. Nó ánh xạ các tham số BOF sang định dạng mảng có kiểu của Mythic rồi
+ chuyển tiếp chúng vào luồng `execute_coff` của Apollo. Nếu BOF được nạp từ Forge hoạt động
+ bất thường, hãy kiểm tra kiểu đối số BOF hoặc entrypoint dự kiến, thay vì chỉ kiểm tra
+ dòng lệnh bạn đã nhập. Cũng lưu ý rằng bộ nạp BOF mới hơn của Apollo đã thay đổi cách xử lý
+ đối số so với các bản dựng rất cũ thời 2.3.1, vì vậy BOF lỗi thời hoặc
+ bộ sưu tập cũ có thể bị lỗi chỉ vì kỳ vọng về cách đóng gói dữ liệu đã thay đổi.
 
-### Thực thi PowerShell và scripting
+### <span class="translation-source-anchor" id="thực-thi-powershell-và-scripting"></span><span class="translation-source-anchor" id="powershell--scripting-execution"></span>Thực thi PowerShell và tập lệnh
 
-- `powershell_import`: Nhập một script PowerShell mới (.ps1) vào bộ nhớ đệm của agent để thực thi sau này
-- `powershell`: Thực thi một command PowerShell trong ngữ cảnh của agent, hỗ trợ scripting và tự động hóa nâng cao
-- `powerpick`: Inject một assembly loader PowerShell vào một sacrificial process rồi thực thi command PowerShell (không ghi log PowerShell).
-- `psinject`: Thực thi PowerShell trong một process được chỉ định, cho phép chạy script có mục tiêu trong ngữ cảnh của process khác
-- `shell`: Thực thi một command shell trong ngữ cảnh của agent, tương tự chạy command trong cmd.exe
+- `powershell_import`: Nhập tập lệnh PowerShell (.ps1) mới vào bộ nhớ đệm của tác nhân để thực thi sau này
+- `powershell`: Thực thi lệnh PowerShell trong ngữ cảnh của tác nhân, hỗ trợ tập lệnh nâng cao và tự động hóa
+- `powerpick`: Tiêm một assembly bộ nạp PowerShell vào một tiến trình dùng làm vật hy sinh và thực thi lệnh PowerShell (không ghi nhật ký PowerShell).
+- `psinject`: Thực thi PowerShell trong một tiến trình được chỉ định, cho phép chạy tập lệnh có mục tiêu trong ngữ cảnh của tiến trình khác
+- `shell`: Thực thi lệnh shell trong ngữ cảnh của tác nhân, tương tự như chạy lệnh trong cmd.exe
 
-### Di chuyển ngang
+### <span class="translation-source-anchor" id="lateral-movement"></span>Di chuyển ngang
 
-- `jump_psexec`: Dùng kỹ thuật PsExec để di chuyển ngang đến host mới bằng cách sao chép Apollo agent executable (apollo.exe) sang host đó rồi thực thi.
-- `jump_wmi`: Dùng kỹ thuật WMI để di chuyển ngang đến host mới bằng cách sao chép Apollo agent executable (apollo.exe) sang host đó rồi thực thi.
+- `jump_psexec`: Sử dụng kỹ thuật PsExec để di chuyển ngang sang máy chủ mới bằng cách sao chép tệp thực thi tác nhân Apollo (apollo.exe) sang đó trước rồi chạy tệp.
+- `jump_wmi`: Sử dụng kỹ thuật WMI để di chuyển ngang sang máy chủ mới bằng cách sao chép tệp thực thi tác nhân Apollo (apollo.exe) sang đó trước rồi chạy tệp.
 - `link` và `unlink`: Tạo và ngắt các liên kết P2P (ví dụ qua SMB/TCP) giữa các callback.
-- `wmiexecute`: Thực thi command trên hệ thống cục bộ hoặc hệ thống từ xa được chỉ định bằng WMI, có thể dùng thông tin đăng nhập để mạo danh.
-- `net_dclist`: Lấy danh sách domain controller của domain được chỉ định, hữu ích để xác định các mục tiêu tiềm năng cho việc di chuyển ngang.
+- `wmiexecute`: Thực thi lệnh trên hệ thống cục bộ hoặc hệ thống từ xa được chỉ định bằng WMI, có thể dùng thông tin xác thực để mạo danh.
+- `net_dclist`: Lấy danh sách bộ điều khiển miền của miền được chỉ định, hữu ích để xác định các mục tiêu tiềm năng cho việc di chuyển ngang.
 - `net_localgroup`: Liệt kê các nhóm cục bộ trên máy tính được chỉ định; mặc định là localhost nếu không chỉ định máy tính.
-- `net_localgroup_member`: Lấy thông tin thành viên của nhóm cục bộ được chỉ định trên máy tính cục bộ hoặc từ xa, cho phép liệt kê người dùng trong các nhóm cụ thể.
-- `net_shares`: Liệt kê các share từ xa và khả năng truy cập của chúng trên máy tính được chỉ định, hữu ích để xác định các mục tiêu tiềm năng cho việc di chuyển ngang.
-- `socks`: Bật proxy tương thích SOCKS 5 trên mạng mục tiêu, cho phép tunnel traffic qua host đã bị xâm nhập. Tương thích với các công cụ như proxychains.
-- `rpfwd`: Bắt đầu lắng nghe trên một port được chỉ định ở host mục tiêu và chuyển tiếp traffic qua Mythic đến IP và port từ xa, cho phép truy cập từ xa vào các service trên mạng mục tiêu.
-- `listpipes`: Liệt kê tất cả named pipe trên hệ thống cục bộ, hữu ích cho việc di chuyển ngang hoặc leo thang đặc quyền thông qua tương tác với các cơ chế IPC.
+- `net_localgroup_member`: Lấy danh sách thành viên của nhóm cục bộ được chỉ định trên máy tính cục bộ hoặc từ xa, cho phép liệt kê người dùng trong các nhóm cụ thể.
+- `net_shares`: Liệt kê các chia sẻ từ xa và khả năng truy cập của chúng trên máy tính được chỉ định, hữu ích để xác định các mục tiêu tiềm năng cho việc di chuyển ngang.
+- `socks`: Bật proxy tương thích SOCKS 5 trên mạng mục tiêu, cho phép tạo đường hầm lưu lượng qua máy chủ bị xâm nhập. Tương thích với các công cụ như proxychains.
+- `rpfwd`: Bắt đầu lắng nghe trên một cổng được chỉ định của máy chủ mục tiêu và chuyển tiếp lưu lượng qua Mythic đến IP và cổng từ xa, cho phép truy cập từ xa vào các dịch vụ trên mạng mục tiêu.
+- `listpipes`: Liệt kê tất cả các named pipe trên hệ thống cục bộ, có thể hữu ích cho việc di chuyển ngang hoặc leo thang đặc quyền thông qua tương tác với các cơ chế IPC.
 
-Để xem các primitive thực thi WMI cấp thấp hơn được dùng bên dưới `jump_wmi` hoặc `wmiexecute`, hãy xem [WmiExec](lateral-movement/wmiexec.md). Để tìm hiểu các phương thức pivoting tổng quát hơn, hãy xem [Tunneling and Port Forwarding](../generic-hacking/tunneling-and-port-forwarding.md).
+Để biết các nguyên hàm thực thi WMI cấp thấp được dùng bên dưới `jump_wmi` hoặc `wmiexecute`, hãy xem [WmiExec](lateral-movement/wmiexec.md). Để biết các kiểu pivot rộng hơn, hãy xem [Tunneling and Port Forwarding](../generic-hacking/tunneling-and-port-forwarding.md).
 
-### Các command khác
-- `help`: Hiển thị thông tin chi tiết về các command cụ thể hoặc thông tin tổng quát về tất cả command hiện có trong agent.
-- `clear`: Đánh dấu các task là 'cleared' để agent không thể lấy chúng. Bạn có thể chỉ định `all` để xóa tất cả task hoặc `task Num` để xóa một task cụ thể.  
+### <span class="translation-source-anchor" id="các-command-khác"></span><span class="translation-source-anchor" id="miscellaneous-commands"></span>Lệnh khác
+- `help`: Hiển thị thông tin chi tiết về các lệnh cụ thể hoặc thông tin chung về tất cả lệnh hiện có trong agent.
+- `clear`: Đánh dấu các tác vụ là 'đã xóa' để agent không thể nhận chúng. Bạn có thể chỉ định `all` để xóa tất cả tác vụ hoặc `task Num` để xóa một tác vụ cụ thể.  
 
 
-## [Poseidon Agent](https://github.com/MythicAgents/poseidon)
+## <span class="translation-source-anchor" id="poseidon-agent"></span>[Agent Poseidon](https://github.com/MythicAgents/poseidon)
 
-Poseidon là một agent viết bằng Golang, được biên dịch thành các executable **Linux và macOS**.
+Poseidon là một agent viết bằng Golang, biên dịch thành tệp thực thi cho **Linux và macOS** .
 
 ```bash
 ./mythic-cli install github https://github.com/MythicAgents/poseidon.git
 ```
 
-### Ghi chú về build/profile hiện tại
+### <span class="translation-source-anchor" id="ghi-chú-về-buildprofile-hiện-tại-1"></span><span class="translation-source-anchor" id="current-buildprofile-notes-1"></span>Ghi chú về bản dựng/cấu hình hiện tại
 
-- Các bản build Poseidon hiện tại nhắm đến Linux và macOS trên cả `x86_64` và `arm64`.
-- Các định dạng đầu ra được hỗ trợ gồm executable native và các đầu ra kiểu shared library như `dylib` và `so`.
-- Poseidon hỗ trợ `http`, `websocket`, `tcp` và `dynamichttp`; các builder hiện tại cung cấp cài đặt multi-egress như `egress_order` và ngưỡng failover.
-- Metadata khả năng hiện tại của Poseidon cũng quảng bá browser scripts, tích hợp browser cho file/process, interactive tasking, keylogging, screenshots, Push C2, SOCKS, rpfwd và P2P, nhờ đó nó có thể hoạt động như một pivot node Linux/macOS thực thụ thay vì chỉ là một remote shell đơn giản.
-- Các tùy chọn lúc build như `proxy_bypass` và `garble` đáng để kiểm tra khi bạn cần hành vi mạng gọn gàng hơn hoặc obfuscation bổ sung cho binary Go.
-- `pty` là một trong những lệnh cải thiện trải nghiệm mới hữu ích nhất cho hoạt động trên Linux/macOS vì nó mở một PTY tương tác và có thể mở một cổng phía Mythic để tương tác terminal đầy đủ hơn mà không cần dùng cách khắc phục cũ `sleep 0` + SOCKS.
-- Tài liệu hiện tại của Poseidon đặc biệt đáng chú ý đối với tradecraft tập trung vào macOS: `jxa` thực thi JavaScript for Automation trong bộ nhớ, `screencapture` chụp desktop của người dùng đã đăng nhập, `clipboard_monitor` truyền các thay đổi của pasteboard, `execute_library` tải một dylib cục bộ và gọi một hàm trong đó, còn `libinject` buộc một process từ xa tải dylib trên đĩa.
-- Với các job chạy lâu, hãy nhớ Poseidon thực thi công việc post-exploitation trong goroutine/thread hoạt động theo cơ chế hợp tác, chứ không thể bị buộc dừng ngay lập tức. Tài liệu cũng nêu rõ hiện chưa có cơ chế obfuscation agent tích hợp sẵn, vì vậy tradecraft ở cấp build/profile quan trọng hơn so với các implant thương mại được obfuscate mạnh.
+- Các bản dựng Poseidon hiện tại nhắm đến Linux và macOS trên cả `x86_64` lẫn `arm64`.
+- Các định dạng đầu ra được hỗ trợ gồm tệp thực thi gốc và các đầu ra kiểu thư viện dùng chung như `dylib` và `so`.
+- Poseidon hỗ trợ `http`, `websocket`, `tcp` và `dynamichttp`; các công cụ dựng hiện tại cung cấp cài đặt đa tuyến ra ngoài như `egress_order` và ngưỡng chuyển đổi dự phòng.
+- Siêu dữ liệu năng lực hiện tại của Poseidon cũng quảng bá các script trình duyệt, tích hợp trình duyệt tệp/quy trình, giao tác vụ tương tác, ghi phím, ảnh chụp màn hình, Push C2, SOCKS, rpfwd và P2P, nhờ đó nó có thể hoạt động như một nút pivot Linux/macOS thực thụ thay vì chỉ là một shell từ xa đơn giản.
+- Các tùy chọn lúc dựng như `proxy_bypass` và `garble` đáng để kiểm tra khi bạn cần hành vi mạng gọn gàng hơn hoặc muốn tăng cường làm rối mã nhị phân Go.
+- `pty` là một trong những lệnh cải thiện trải nghiệm đáng giá nhất gần đây cho các hoạt động Linux/macOS
+  vì nó mở một PTY tương tác và có thể cung cấp một
+  cổng phía Mythic để tương tác với terminal đầy đủ hơn mà không cần dùng cách khắc phục SOCKS cũ `sleep 0`
+  + Giải pháp khắc phục cho SOCKS.
+- Tài liệu hiện tại của Poseidon đặc biệt đáng chú ý đối với
+  các hoạt động thiên về macOS: `jxa` thực thi JavaScript for Automation trong bộ nhớ,
+  `screencapture` chụp màn hình desktop của người dùng đã đăng nhập, `clipboard_monitor` truyền liên tụccác thay đổi trên pasteboard, `execute_library` tải một dylib cục bộ rồi gọi một
+  hàm trong đó, còn `libinject` buộc một tiến trình từ xa tải dylib trên đĩa
+  .
+- Đối với các tác vụ chạy lâu, hãy nhớ rằng Poseidon thực hiện công việc hậu khai thác
+  trong các goroutine/luồng hoạt động theo cơ chế hợp tác, thay vì có thể bị buộc dừng ngay lập tức. Tài liệu
+  cũng nêu rõ hiện chưa có tính năng làm rối mã agent tích hợp sẵn
+  , vì vậy kỹ thuật ở cấp bản dựng/cấu hình quan trọng hơn so với các implant thương mại được
+  làm rối mã kỹ lưỡng.
 
-Để tìm hiểu tradecraft dành riêng cho macOS xoay quanh các hoạt động dựa trên Mythic, lạm dụng JAMF hoặc ý tưởng MDM-as-C2, hãy xem [macOS Red Teaming](../macos-hardening/macos-red-teaming/README.md).
+Để tìm hiểu các kỹ thuật đặc thù macOS liên quan đến hoạt động dùng Mythic, lạm dụng JAMF hoặc ý tưởng dùng MDM làm C2, hãy xem [Red Teaming trên macOS](../macos-hardening/macos-red-teaming/README.md).
 
 Khi dùng trên Linux hoặc macOS, nó có một số lệnh thú vị:
 
-### Các thao tác thường dùng
+### <span class="translation-source-anchor" id="common-actions-1"></span>Các thao tác thường dùng
 
-- `cat`: In nội dung của một file
+- `cat`: In nội dung của một tệp
 - `cd`: Thay đổi thư mục làm việc hiện tại
-- `chmod`: Thay đổi quyền của một file
-- `config`: Xem cấu hình hiện tại và thông tin host
-- `cp`: Sao chép file từ vị trí này sang vị trí khác
-- `curl`: Thực hiện một request web đơn lẻ với header và method tùy chọn
-- `upload`: Upload file lên target
-- `download`: Download file từ hệ thống target về máy cục bộ
-- Và nhiều lệnh khác
+- `chmod`: Thay đổi quyền của một tệp
+- `config`: Xem cấu hình hiện tại và thông tin máy chủ
+- `cp`: Sao chép tệp từ vị trí này sang vị trí khác
+- `curl`: Thực hiện một yêu cầu web đơn lẻ với tiêu đề và phương thức tùy chọn
+- `upload`: Tải tệp lên mục tiêu
+- `download`: Tải tệp từ hệ thống mục tiêu về máy cục bộ
+- Và còn nhiều chức năng khác
 
-### Tìm kiếm thông tin nhạy cảm
+### <span class="translation-source-anchor" id="search-sensitive-information"></span>Tìm kiếm thông tin nhạy cảm
 
-- `triagedirectory`: Tìm các file đáng chú ý trong một thư mục trên host, chẳng hạn như file nhạy cảm hoặc thông tin xác thực.
+- `triagedirectory`: Tìm các tệp đáng chú ý trong thư mục trên máy chủ, chẳng hạn như tệp nhạy cảm hoặc thông tin xác thực.
 - `getenv`: Lấy tất cả biến môi trường hiện tại.
 
-### Tradecraft dành riêng cho macOS
+### <span class="translation-source-anchor" id="tradecraft-dành-riêng-cho-macos"></span><span class="translation-source-anchor" id="macos-specific-tradecraft"></span>Kỹ thuật khai thác hậu xâm nhập dành riêng cho macOS
 
-- `jxa`: Thực thi JavaScript for Automation trong bộ nhớ thông qua `OSAScript`, hữu ích cho post-exploitation native trên macOS mà không cần tạo các file script riêng.
-- `clipboard_monitor`: Kiểm tra pasteboard và báo các thay đổi về Mythic, hữu ích cho các quy trình đánh cắp thông tin xác thực/token dựa vào thao tác copy/paste.
-- `screencapture`: Chụp desktop của người dùng trên macOS.
-- `execute_library`: Tải một dylib từ đĩa và gọi một hàm được export cụ thể.
-- `libinject`: Inject một shellcode stub buộc process macOS khác tải một dylib từ đĩa.
-- `persist_launchd`: Tạo persistence LaunchAgent / LaunchDaemon trực tiếp từ agent.
+- `jxa`: Thực thi JavaScript for Automation trong bộ nhớ thông qua `OSAScript`, rất hữu ích cho hoạt động khai thác hậu xâm nhập trên macOS bằng công cụ gốc mà không cần thả các tệp tập lệnh riêng.
+- `clipboard_monitor`: Thăm dò bảng nhớ tạm và báo các thay đổi về Mythic,
+  rất hữu ích cho các quy trình đánh cắp thông tin xác thực/mã thông báo dựa vào thao tác sao chép/dán.
+- `screencapture`: Chụp màn hình máy tính của người dùng trên macOS.
+- `execute_library`: Tải một dylib từ đĩa và gọi một hàm được xuất cụ thể.
+- `libinject`: Tiêm một đoạn mã shellcode buộc tiến trình macOS khác tải dylib từ đĩa.
+- `persist_launchd`: Tạo cơ chế duy trì hiện diện LaunchAgent / LaunchDaemon trực tiếp từ tác tử.
 
-### Di chuyển ngang
+### <span class="translation-source-anchor" id="move-laterally"></span>Di chuyển ngang
 
-- `ssh`: SSH đến host bằng thông tin xác thực được chỉ định và mở PTY mà không tạo tiến trình ssh.
-- `sshauth`: SSH đến các host được chỉ định bằng thông tin xác thực đã chọn. Bạn cũng có thể dùng lệnh này để thực thi một lệnh cụ thể trên các host từ xa qua SSH hoặc dùng nó để SCP file.
-- `link_tcp`: Liên kết với agent khác qua TCP, cho phép các agent giao tiếp trực tiếp với nhau.
-- `link_webshell`: Liên kết với agent bằng profile P2P webshell, cho phép truy cập từ xa vào giao diện web của agent.
-- `rpfwd`: Bắt đầu hoặc dừng Reverse Port Forward, cho phép truy cập từ xa vào các dịch vụ trên mạng target.
-- `socks`: Bắt đầu hoặc dừng proxy SOCKS5 trên mạng target, cho phép tunnel lưu lượng qua host đã bị compromise. Tương thích với các công cụ như proxychains.
-- `portscan`: Quét các host để tìm port đang mở, hữu ích khi xác định target tiềm năng cho lateral movement hoặc các cuộc tấn công tiếp theo.
+- `ssh`: SSH đến máy chủ bằng thông tin xác thực được chỉ định và mở PTY mà không khởi chạy ssh.
+- `sshauth`: SSH đến (các) máy chủ được chỉ định bằng thông tin xác thực được chỉ định. Bạn cũng có thể dùng lệnh này để thực thi một lệnh cụ thể trên máy chủ từ xa qua SSH hoặc dùng để truyền tệp bằng SCP.
+- `link_tcp`: Kết nối với một tác tử khác qua TCP, cho phép các tác tử giao tiếp trực tiếp với nhau.
+- `link_webshell`: Kết nối với một tác tử bằng hồ sơ P2P webshell, cho phép truy cập từ xa vào giao diện web của tác tử.
+- `rpfwd`: Khởi động hoặc dừng chuyển tiếp cổng ngược, cho phép truy cập từ xa vào các dịch vụ trên mạng mục tiêu.
+- `socks`: Khởi động hoặc dừng proxy SOCKS5 trên mạng mục tiêu, cho phép tạo đường hầm lưu lượng qua máy chủ bị xâm nhập. Tương thích với các công cụ như proxychains.
+- `portscan`: Quét (các) máy chủ để tìm cổng đang mở, hữu ích trong việc xác định mục tiêu tiềm năng cho hoạt động di chuyển ngang hoặc các cuộc tấn công tiếp theo.
 
-### Thực thi process
+### <span class="translation-source-anchor" id="thực-thi-process-1"></span><span class="translation-source-anchor" id="process-execution-1"></span>Thực thi tiến trình
 
-- `shell`: Thực thi một lệnh shell đơn thông qua /bin/sh, cho phép chạy lệnh trực tiếp trên hệ thống target.
-- `run`: Thực thi một lệnh từ đĩa kèm tham số, cho phép chạy binary hoặc script trên hệ thống target.
-- `pty`: Mở một PTY tương tác, cho phép tương tác trực tiếp với shell trên hệ thống target.
+- `shell`: Thực thi một lệnh shell duy nhất thông qua /bin/sh, cho phép thực thi trực tiếp các lệnh trên hệ thống đích.
+- `run`: Thực thi một lệnh từ đĩa cùng các đối số, cho phép chạy tệp nhị phân hoặc tập lệnh trên hệ thống đích.
+- `pty`: Mở một PTY tương tác, cho phép tương tác trực tiếp với shell trên hệ thống đích.
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
-- [1] [Ma trận tính năng Agent của cộng đồng Mythic](https://mythicmeta.github.io/overview/agent_matrix.html)
-- [2] [README của Apollo](https://github.com/MythicAgents/Apollo/blob/master/README.md)
-- [3] [Các điểm nổi bật của Mythic v3.2: Interactive Tasking, Push C2 và Dynamic File Browser](https://posts.specterops.io/mythic-v3-2-highlights-interactive-tasking-push-c2-and-dynamic-file-browser-7035065e2b3d)
-- [4] [Browser Scripts - Tài liệu Mythic](https://docs.mythic-c2.net/operational-pieces/browser-scripts)
-- [5] [Các cập nhật Mythic 3.3->3.4](https://docs.mythic-c2.net/updating/mythic-3.3-greater-than-3.4-updates)
-- [6] [Thay đổi hoạt động Red Team với những tính năng ẩn của Mythic: Browser Scripting](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
-- [7] [Elastic protections-artifacts: Các quy tắc YARA Multi_Trojan_Mythic](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
-- [8] [Từ fork đến framework: Những gì chúng tôi học được về Agent Invasion khi sửa đổi Apollo](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
+- [1] [Ma trận tính năng của các agent cộng đồng Mythic](https://mythicmeta.github.io/overview/agent_matrix.html)
+- [2] [Tệp README của Apollo](https://github.com/MythicAgents/Apollo/blob/master/README.md)
+- [3] [Điểm nổi bật của Mythic v3.2: Giao tác tương tác, C2 đẩy và trình duyệt tệp động](https://posts.specterops.io/mythic-v3-2-highlights-interactive-tasking-push-c2-and-dynamic-file-browser-7035065e2b3d)
+- [4] [Tập lệnh trình duyệt - Tài liệu Mythic](https://docs.mythic-c2.net/operational-pieces/browser-scripts)
+- [5] [Các bản cập nhật Mythic 3.3->3.4](https://docs.mythic-c2.net/updating/mythic-3.3-greater-than-3.4-updates)
+- [6] [Chuyển đổi hoạt động Red Team với những tính năng ẩn của Mythic: Tập lệnh trình duyệt](https://specterops.io/blog/2025/08/21/transforming-red-team-ops-with-mythics-hidden-gems-browser-scripting/)
+- [7] [Elastic protections-artifacts: Quy tắc YARA Multi_Trojan_Mythic](https://github.com/elastic/protections-artifacts/blob/main/yara/rules/Multi_Trojan_Mythic.yar)
+- [8] [Từ bản fork đến framework: Những gì chúng tôi học được về xâm nhập agent khi chỉnh sửa Apollo](https://bishopfox.com/blog/from-fork-to-framework-what-modifying-apollo-taught-us-about-agent-invasion)
 
 {{#include ../banners/hacktricks-training.md}}
