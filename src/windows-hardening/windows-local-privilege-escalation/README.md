@@ -413,7 +413,7 @@ Veeam Backup & Replication і Cloud Connect використовують осн�
 
 Докладніше про перебіг атаки див. у [https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/](https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/)<sup>[[36]](#references)</sup>
 
-## Завжди встановлювати з підвищеними правами
+## AlwaysInstallElevated
 
 **Якщо** ці 2 параметри реєстру **увімкнено** (значення — **0x1**), користувачі з будь-якими привілеями можуть **встановлювати** (виконувати) файли `*.msi` від імені NT AUTHORITY\\**SYSTEM**.
 
@@ -2452,7 +2452,7 @@ DeleteFileW(L"C:\\Config.Msi::$INDEX_ALLOCATION");
 > Хоча ви викликаєте API для видалення *файлу* , він **видаляє саму папку**.
 
 ### <span class="translation-source-anchor" id="from-folder-contents-delete-to-system-eop"></span>Від видалення вмісту папки до підвищення привілеїв до SYSTEM
-Що, як ваша можливість не дозволяє видаляти довільні файли чи папки, але **дозволяє видаляти *вміст* папки, контрольованої зловмисником**?
+Що, як ваша примітивна функція не дозволяє видаляти довільні файли/папки, але **дозволяє видаляти вміст папки, контрольованої зловмисником**?
 
 1. Крок 1: Підготуйте папку та файл-приманку
 - Створіть: `C:\temp\folder1`
@@ -2554,7 +2554,7 @@ sc start newservicename
 > [!TIP]
 > Під час створення бінарного файла служби переконайтеся, що це справжня служба або що файл виконує потрібні дії швидко: якщо це не справжня служба, його буде завершено через 20 секунд.
 
-### <span class="translation-source-anchor" id="alwaysinstallelevated-1"></span>AlwaysInstallElevated
+### AlwaysInstallElevated
 
 З процесу з високим рівнем цілісності можна спробувати **увімкнути параметри реєстру AlwaysInstallElevated** і **встановити** зворотну оболонку за допомогою обгортки _**.msi**_ .\
 [Докладніше про відповідні ключі реєстру та встановлення пакета _.msi_ — тут.](#alwaysinstallelevated)

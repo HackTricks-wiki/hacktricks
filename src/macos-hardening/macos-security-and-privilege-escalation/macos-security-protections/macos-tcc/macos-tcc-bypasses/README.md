@@ -24,7 +24,7 @@ asd
 
 ### <span class="translation-source-anchor" id="tcc-clickjacking"></span>Клікджекінг у TCC
 
-Можна **розташувати вікно поверх запиту TCC** , щоб користувач **підтвердив** його, не помітивши цього. Приклад коду можна знайти в [**TCC-ClickJacking**](https://github.com/breakpointHQ/TCC-ClickJacking).<sup>[[18]](#references)</sup>
+Можна **розмістити вікно поверх запиту TCC** , щоб змусити користувача **прийняти** його, не помітивши цього. PoC можна знайти в [TCC-ClickJacking](https://github.com/breakpointHQ/TCC-ClickJacking).<sup>[[18]](#references)</sup>
 
 <figure><img src="broken-reference" alt=""><figcaption><p><a href="https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg">https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg</a></p></figcaption></figure>
 
@@ -511,7 +511,7 @@ def create_dmg():
 
 Це дозволяло зловмиснику монтувати довільні томи в будь-якому місці, зокрема поверх бази даних TCC, завдяки ентайтлменту `com.apple.private.security.storage-exempt.heritable` процесу `diskarbitrationd`.
 
-### asr
+### <span class="translation-source-anchor" id="asr"></span>автоматичне розпізнавання мовлення
 
 Інструмент **`/usr/sbin/asr`** давав змогу копіювати весь диск і монтувати його в іншому місці, обходячи захист TCC.
 
