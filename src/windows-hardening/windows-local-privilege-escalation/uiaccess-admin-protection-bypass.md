@@ -1,58 +1,60 @@
-# UIAccess를 통한 Admin Protection Bypass
+# <span class="translation-source-anchor" id="admin-protection-bypasses-via-uiaccess"></span>UIAccess를 통한 관리자 보호 우회
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## 개요
-- Windows AppInfo는 접근성을 위해 UIAccess 애플리케이션을 시작하는 데 사용되는 내부 `RAiLaunchAdminProcess` 경로를 노출합니다. UIAccess는 선택된 상호작용이 User Interface Privilege Isolation (UIPI) 경계를 넘도록 허용하지만, 모든 process-security boundary를 우회하는 일반적인 bypass는 아닙니다.<sup>[[1]](#references)[[3]](#references)</sup>
-- UIAccess를 직접 활성화하려면 **SeTcbPrivilege**와 함께 `NtSetInformationToken(TokenUIAccess)`가 필요하므로, 낮은 권한의 호출자는 service에 의존합니다. service는 UIAccess를 설정하기 전에 대상 binary에 대해 다음 세 가지 검사를 수행합니다.
-- 내장 manifest에 `uiAccess="true"`가 포함되어 있어야 합니다.
-- Local Machine root store에서 신뢰하는 모든 certificate로 서명되어 있어야 합니다(EKU/Microsoft 요구 사항 없음).
-- 시스템 드라이브의 administrator-only path에 있어야 합니다(예: `C:\Windows`, `C:\Windows\System32`, `C:\Program Files`). 단, 특정 writable subpath는 제외됩니다.
-- `RAiLaunchAdminProcess`는 UIAccess launch에 대해 consent prompt를 수행하지 않습니다(그렇지 않으면 accessibility tooling이 prompt를 제어할 수 없습니다).<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="overview"></span>개요
+- Windows AppInfo는 접근성 기능을 위해 UIAccess 애플리케이션을 시작할 때 사용하는 내부 `RAiLaunchAdminProcess` 경로를 제공합니다. UIAccess는 사용자 인터페이스 권한 격리(UIPI) 경계를 넘어 선택된 상호작용을 허용하지만, 모든 프로세스 보안 경계를 일반적으로 우회하는 기능은 아닙니다.<sup>[[1]](#references)[[3]](#references)</sup>
+- UIAccess를 직접 활성화하려면 `NtSetInformationToken(TokenUIAccess)`과 **SeTcbPrivilege**가 필요하므로, 권한이 낮은 호출자는 서비스를 이용합니다. 서비스는 UIAccess를 설정하기 전에 대상 바이너리에 대해 다음 세 가지 검사를 수행합니다:
+  - 포함된 매니페스트에 `uiAccess="true"`가 있습니다.
+  - 로컬 컴퓨터 루트 저장소에서 신뢰하는 인증서로 서명되어 있어야 합니다(EKU/Microsoft 요건 없음).
+  - 시스템 드라이브의 관리자 전용 경로에 있어야 합니다(예: `C:\Windows`, `C:\Windows\System32`, `C:\Program Files`. 쓰기 가능한 특정 하위 경로는 제외).
+- `RAiLaunchAdminProcess`는 UIAccess로 실행할 때 동의 확인 창을 표시하지 않습니다(그렇지 않으면 접근성 도구가 해당 창을 조작할 수 없게 됩니다).<sup>[[1]](#references)</sup>
 
-## Token shaping 및 integrity levels
-- 검사가 성공하면 AppInfo는 **caller token을 복사**하고 UIAccess를 활성화한 뒤 Integrity Level (IL)을 높입니다.
-- Limited admin user(user가 Administrators에 속하지만 filtered 상태로 실행 중) ➜ **High IL**.
-- Non-admin user ➜ **High** cap까지 IL이 **+16 levels** 증가(System IL은 할당되지 않음).
-- Caller token에 이미 UIAccess가 있으면 IL은 변경되지 않습니다.
-- “Ratchet” trick: UIAccess process는 자체 UIAccess를 비활성화하고 `RAiLaunchAdminProcess`를 통해 다시 launch한 뒤, 추가로 +16 IL increment를 얻을 수 있습니다. Medium➜High에는 255회의 relaunch가 필요합니다(시끄럽지만 작동함).<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="token-shaping-and-integrity-levels"></span>토큰 조정 및 무결성 수준
+- 검사를 통과하면 AppInfo는 **호출자 토큰을 복사**하고 UIAccess를 활성화한 다음 무결성 수준(IL)을 높입니다:
+  - 제한된 관리자 사용자(Administrators 그룹에 속하지만 필터링된 상태로 실행 중) ➜ **높음 IL**.
+  - 비관리자 사용자 ➜ IL을 최대 **높음**까지 **16단계** 높입니다(시스템 IL은 할당되지 않음).
+  - 호출자 토큰에 이미 UIAccess가 있으면 IL은 변경되지 않습니다.
+- “래칫” 기법: UIAccess 프로세스는 자체 UIAccess를 비활성화하고 `RAiLaunchAdminProcess`를 통해 다시 실행해 IL을 16단계 더 높일 수 있습니다. 중간➜높음은 255회 다시 실행해야 합니다(눈에 띄지만 작동함).<sup>[[1]](#references)</sup>
 
-## UIAccess가 Admin Protection escape를 가능하게 하는 이유
-- UIAccess는 낮은 IL process가 높은 IL window에 window message를 전송하도록 허용합니다(UIPI filter 우회). **동일한 IL**에서는 `SetWindowsHookEx`와 같은 고전적인 UI primitive가 window를 소유한 모든 process( COM에서 사용하는 **message-only window** 포함)에 code injection/DLL loading을 허용합니다.
-- Admin Protection은 UIAccess process를 **limited user의 identity**로 실행하지만, 조용히 **High IL**에서 실행합니다. 해당 High-IL UIAccess process 내부에서 arbitrary code가 실행되면 attacker는 desktop의 다른 High-IL process(서로 다른 user에 속한 process도 포함)에 inject할 수 있어, 의도된 separation을 깨뜨릴 수 있습니다.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="why-uiaccess-enables-an-admin-protection-escape"></span>UIAccess가 관리자 보호 우회를 가능하게 하는 이유
+- UIAccess를 사용하면 IL이 낮은 프로세스가 IL이 높은 창에 창 메시지를 보낼 수 있습니다(UIPI 필터 우회). **동일한 IL**에서는 `SetWindowsHookEx` 같은 기존 UI 프리미티브를 통해 창을 소유한 모든 프로세스(COM에서 사용하는 **메시지 전용 창** 포함)에 **코드를 삽입하거나 DLL을 로드할 수 있습니다** . 
+- 관리자 보호는 UIAccess 프로세스를 **제한된 사용자의 ID**로, 하지만 **높음 IL**에서 조용히 실행합니다. 해당 높음 IL UIAccess 프로세스 안에서 임의 코드가 실행되면 공격자는 데스크톱의 다른 높음 IL 프로세스(서로 다른 사용자 소유 프로세스 포함)에 코드를 삽입해 의도된 분리를 무너뜨릴 수 있습니다.<sup>[[1]](#references)</sup>
 
-## HWND-to-process handle primitive (`GetProcessHandleFromHwnd` / `NtUserGetWindowProcessHandle`)
-- Windows 10 1803+에서 API는 Win32k로 이동했으며(`NtUserGetWindowProcessHandle`), caller가 제공한 `DesiredAccess`를 사용해 process handle을 열 수 있습니다. kernel path는 `ObOpenObjectByPointer(..., KernelMode, ...)`를 사용하며, 일반적인 user-mode access check를 우회합니다.<sup>[[2]](#references)</sup>
-- 실제 precondition: target window가 동일한 desktop에 있어야 하며 UIPI check를 통과해야 합니다. 과거에는 UIAccess를 가진 caller가 UIPI failure를 우회하고도 kernel-mode handle을 얻을 수 있었습니다(CVE-2023-41772로 수정됨).
-- Historical impact: window handle이 caller가 일반적으로 얻을 수 없는 `PROCESS_DUP_HANDLE`, `PROCESS_VM_READ`, `PROCESS_VM_WRITE` 또는 `PROCESS_VM_OPERATION`과 같은 process access를 위한 **capability**가 되었습니다. 문서화된 수정 사항이 적용되기 전에는 target이 window를 노출한 경우, message-only window를 포함하여 sandbox 및 protected-process boundary를 넘을 수 있었습니다.<sup>[[2]](#references)</sup>
-- Practical abuse flow: HWND를 열거하거나 찾고(예: `EnumWindows`/`FindWindowEx`), 소유 PID를 확인한 뒤(`GetWindowThreadProcessId`), `GetProcessHandleFromHwnd`를 호출하고, 반환된 handle을 memory read/write 또는 code-hijack primitive에 사용합니다.
-- Post-fix behavior: UIPI failure 시 UIAccess가 더 이상 kernel-mode open을 부여하지 않으며, 허용되는 access right는 legacy hook set으로 제한됩니다. Windows 11 24H2는 process-protection check와 feature-flagged safer path를 추가합니다. 시스템 전체에서 UIPI를 비활성화하면(`EnforceUIPI=0`) 이러한 protection이 약화됩니다.<sup>[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="hwnd-to-process-handle-primitive-getprocesshandlefromhwnd--ntusergetwindowprocesshandle"></span>HWND에서 프로세스 핸들을 가져오는 프리미티브(`GetProcessHandleFromHwnd` / `NtUserGetWindowProcessHandle`)
+- Windows 10 1803 이상에서는 API가 Win32k(`NtUserGetWindowProcessHandle`)로 이동했으며, 호출자가 지정한 `DesiredAccess`를 사용해 프로세스 핸들을 열 수 있습니다. 커널 경로는 `ObOpenObjectByPointer(..., KernelMode, ...)`를 사용하여 일반적인 사용자 모드 액세스 검사를 우회합니다.<sup>[[2]](#references)</sup>
+- 실제 사전 조건: 대상 창이 같은 데스크톱에 있어야 하며 UIPI 검사를 통과해야 합니다. 과거에는 UIAccess가 있는 호출자가 UIPI 검사 실패를 우회해도 커널 모드 핸들을 얻을 수 있었습니다(CVE-2023-41772로 수정됨).
+- 과거의 영향: 창 핸들이 호출자가 일반적으로 얻을 수 없는 `PROCESS_DUP_HANDLE`, `PROCESS_VM_READ`, `PROCESS_VM_WRITE` 또는 `PROCESS_VM_OPERATION` 같은 프로세스 액세스 권한을 부여하는 **능력(capability)** 이 되었습니다. 문서화된 수정 사항이 나오기 전에는 대상이 메시지 전용 창을 포함해 창을 노출한 경우 샌드박스 및 보호된 프로세스 경계를 넘을 수 있었습니다.<sup>[[2]](#references)</sup>
+- 실용적인 악용 흐름: HWND를 열거하거나 찾고(예: `EnumWindows`/`FindWindowEx`), 소유 PID를 확인한 다음(`GetWindowThreadProcessId`), `GetProcessHandleFromHwnd`를 호출하고, 반환된 핸들을 메모리 읽기/쓰기 또는 코드 하이재킹 기법에 사용합니다.
+- 수정 후 동작: UIAccess는 UIPI 실패 시 더 이상 커널 모드 열기를 허용하지 않으며, 허용되는 액세스 권한은 기존 후크 집합으로 제한됩니다. Windows 11 24H2에는 프로세스 보호 검사와 기능 플래그로 제어되는 더 안전한 경로가 추가되었습니다. 시스템 전체에서 UIPI를 비활성화하면(`EnforceUIPI=0`) 이러한 보호 기능이 약화됩니다.<sup>[[2]](#references)</sup>
 
-## Secure-directory validation weakness (AppInfo `AiCheckSecureApplicationDirectory`)
-AppInfo는 `GetFinalPathNameByHandle`을 통해 제공된 path를 확인한 다음, hardcoded root/exclusion에 대해 **string allow/deny check**를 적용합니다. 이러한 단순한 validation에서 여러 bypass class가 발생합니다.
-- **Directory named stream**: 제외된 writable directory(예: `C:\Windows\tracing`)는 directory 자체의 named stream을 사용해 우회할 수 있습니다(예: `C:\Windows\tracing:file.exe`). String check는 `C:\Windows\`를 확인하고 제외된 subpath를 놓칩니다.
-- **허용된 root 내부의 writable file/directory**: `CreateProcessAsUser`에는 `.exe` extension이 **필요하지 않습니다**. 허용된 root 아래의 writable file을 executable payload로 덮어쓰거나, signed `uiAccess="true"` EXE를 writable subdirectory(예: 존재하는 경우 `Tasks_Migrated`와 같은 update leftover)에 복사하면 secure-path check를 통과할 수 있습니다.
-- **`C:\Program Files\WindowsApps`로의 MSIX 설치(수정됨)**: Non-admin은 `WindowsApps`에 설치되는 signed MSIX package를 설치할 수 있었으며, 이 path는 제외되지 않았습니다. MSIX 내부에 UIAccess binary를 packaging한 다음 `RAiLaunchAdminProcess`를 통해 launch하면 **prompt 없는 High-IL UIAccess process**가 생성되었습니다. Microsoft는 이 path를 제외하여 완화했으며, `uiAccess` restricted MSIX capability 자체는 이미 admin install을 요구합니다.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="secure-directory-validation-weaknesses-appinfo-aichecksecureapplicationdirectory"></span>보안 디렉터리 검증의 취약점(AppInfo `AiCheckSecureApplicationDirectory`)
+AppInfo는 `GetFinalPathNameByHandle`을 통해 지정된 경로를 확인한 다음, 하드코딩된 루트/제외 경로를 대상으로 **문자열 허용/거부 검사**를 적용합니다. 이러한 단순한 검증 방식에서 여러 우회 유형이 발생합니다:
+- **디렉터리의 명명된 스트림**: 제외 대상인 쓰기 가능한 디렉터리(예: `C:\Windows\tracing`) 자체에 명명된 스트림을 지정하면 우회할 수 있습니다. 예: `C:\Windows\tracing:file.exe`. 문자열 검사는 `C:\Windows\`를 확인하고 제외된 하위 경로는 놓칩니다.
+- **허용된 루트 내의 쓰기 가능한 파일/디렉터리**: `CreateProcessAsUser`는 **`.exe` 확장자를 요구하지 않습니다**. 허용된 루트 아래의 쓰기 가능한 파일을 실행 페이로드로 덮어쓰거나, 서명된 `uiAccess="true"` EXE를 쓰기 가능한 하위 디렉터리(예: 있는 경우 `Tasks_Migrated`와 같은 업데이트 잔여 디렉터리)에 복사하면 보안 경로 검사를 통과합니다.
+- **MSIX를 `C:\Program Files\WindowsApps`에 설치하는 방식(수정됨)**: 관리자가 아닌 사용자도 서명된 MSIX 패키지를 설치해 `WindowsApps`에 배치할 수 있었으며, 이 경로는 제외 대상이 아니었습니다. MSIX 안에 UIAccess 바이너리를 패키징한 다음 `RAiLaunchAdminProcess`를 통해 실행하면 **프롬프트 없이 높은 IL의 UIAccess 프로세스**가 생성되었습니다. Microsoft는 이 경로를 제외해 완화했습니다. `uiAccess` 제한 MSIX 기능 자체도 이미 관리자 설치가 필요합니다.<sup>[[1]](#references)</sup>
 
-## Attack workflow (prompt 없이 High IL)
-1. **signed UIAccess binary**(manifest `uiAccess="true"`)를 확보하거나 build합니다. 현실적인 assessment를 위해 lab에 명시적으로 authorized된 trust material과 path로 테스트하십시오. Production machine의 Local Machine root store에 attacker certificate를 추가하지 마십시오.
-2. AppInfo의 allowlist가 허용하는 위치에 배치합니다(또는 위와 같이 path-validation edge case/writable artifact를 abuse합니다).
-3. `RAiLaunchAdminProcess`를 호출하여 UIAccess + elevated IL로 **조용히** spawn합니다.
-4. 해당 High-IL foothold에서 **window hook/DLL injection** 또는 기타 same-IL primitive를 사용해 desktop의 다른 High-IL process를 target하고 admin context를 완전히 compromise합니다.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="attack-workflow-high-il-without-a-prompt"></span>공격 워크플로(프롬프트 없이 높은 IL 획득)
+1. **서명된 UIAccess 바이너리** (매니페스트 `uiAccess="true"`)를 확보하거나 빌드합니다. 현실적인 평가를 위해 실습 환경에서 명시적으로 승인된 신뢰 자료와 경로를 사용해 테스트하세요. 공격자 인증서를 프로덕션 머신의 로컬 컴퓨터 루트 저장소에 추가하지 마세요.
+2. AppInfo의 허용 목록이 승인하는 위치에 바이너리를 배치하거나, 위에서 설명한 경로 검증의 허점/쓰기 가능한 아티팩트를 악용합니다.
+3. `RAiLaunchAdminProcess`를 호출해 UIAccess와 상승된 IL을 적용하여 **조용히** 실행합니다.
+4. 이 높은 IL의 발판에서 **창 후크/DLL 삽입** 또는 다른 동일 IL 기법을 사용해 데스크톱의 다른 높은 IL 프로세스를 표적으로 삼아 관리자 컨텍스트를 완전히 장악합니다.<sup>[[1]](#references)</sup>
 
-## Candidate writable path 열거
-선택한 token의 관점에서 nominally secure root 내부의 writable/overwritable object를 찾으려면 PowerShell helper를 실행합니다.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="enumerating-candidate-writable-paths"></span>쓰기 가능한 후보 경로 열거
+PowerShell 도우미를 실행하여 선택한 토큰의 관점에서 명목상 보안 루트 내에 쓰기/덮어쓰기가 가능한 개체를 찾습니다:<sup>[[1]](#references)</sup>
+
 ```powershell
 $paths = "C:\\Windows","C:\\Program Files","C:\\Program Files (x86)"
 Get-AccessibleFile -Win32Path $paths -Access Execute,WriteData `
--DirectoryAccess AddFile -Recurse -ProcessId <PID>
+  -DirectoryAccess AddFile -Recurse -ProcessId <PID>
 ```
-- 더 넓은 가시성을 위해 `Administrator`로 실행하고, 해당 토큰의 access를 그대로 반영하려면 `-ProcessId`를 권한이 낮은 프로세스로 설정합니다.
-- `RAiLaunchAdminProcess`와 함께 후보를 사용하기 전에 알려진 허용되지 않는 하위 디렉터리를 수동으로 필터링합니다.
 
-## Related
+- 더 넓은 범위를 확인하려면 관리자로 실행하고, 해당 토큰의 액세스를 재현하려면 `-ProcessId`를 권한이 낮은 프로세스로 설정합니다.
+- 후보 경로를 `RAiLaunchAdminProcess`와 함께 사용하기 전에 알려진 비허용 하위 디렉터리를 수동으로 제외하세요.
 
-Secure Desktop 접근성 레지스트리 전파 LPE (RegPwn):
+## <span class="translation-source-anchor" id="related"></span>관련 항목
+
+보안 데스크톱 접근성 레지스트리 전파 LPE(RegPwn):
 
 {{#ref}}
 secure-desktop-accessibility-registry-propagation-regpwn.md
@@ -60,8 +62,8 @@ secure-desktop-accessibility-registry-propagation-regpwn.md
 
 ## <span class="translation-source-anchor" id="references"></span>참고 자료
 
-- [1] [UI Access 악용을 통한 Administrator Protection 우회](https://projectzero.google/2026/02/windows-administrator-protection.html)
-- [2] [GetProcessHandleFromHwnd (GPHFH) 심층 분석](https://projectzero.google/2026/02/gphfh-deep-dive.html)
+- [1] [UI Access 악용으로 관리자 보호 우회](https://projectzero.google/2026/02/windows-administrator-protection.html)
+- [2] [GetProcessHandleFromHwnd(GPHFH) 심층 분석](https://projectzero.google/2026/02/gphfh-deep-dive.html)
 - [3] [Microsoft Learn — UIAccess 애플리케이션](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works#uiaccess-applications)
 
 {{#include ../../banners/hacktricks-training.md}}
