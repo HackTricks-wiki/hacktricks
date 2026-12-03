@@ -182,6 +182,7 @@
     "src/network-services-pentesting/4840-pentesting-opc-ua.md": "d36f069239ac3e2cdcec9373c76d24128282dac6",
     "src/network-services-pentesting/5985-5986-pentesting-winrm.md": "40b3f4298c2a07c30c3462c109f42cbab546e7ce",
     "src/network-services-pentesting/6000-pentesting-x11.md": "f8c251ad9ed17bc183695b0b1ea1b64923174b70",
+    "src/network-services-pentesting/700-pentesting-epp.md": "fd8f77513630bc7aafd967bf22ecb57ac3d5989d",
     "src/network-services-pentesting/9100-pjl.md": "7220504474f0e7aa18d91f9123278653eaffca01",
     "src/network-services-pentesting/ipsec-ike-vpn-pentesting.md": "013e932db51cee132b786c8d9a82f107cd912515",
     "src/network-services-pentesting/pentesting-ftp/README.md": "bb2a1fa779519196ff297d2684aff5b5f4e1e74e",
