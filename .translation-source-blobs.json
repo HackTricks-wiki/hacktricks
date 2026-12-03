@@ -29,6 +29,7 @@
     "src/binary-exploitation/ios-exploiting/ios-corellium.md": "fcfbac768b848e35216a2ba27a1990dd9eaa97d4",
     "src/binary-exploitation/ios-exploiting/ios-example-heap-exploit.md": "a990381fe94c92068259c50797c7cf565abfbdb3",
     "src/binary-exploitation/ios-exploiting/xnu-vm-map-cow-vnode-toctou.md": "1196ede79b4d28c9f8cff2d19b0e2648d6b0b64f",
+    "src/binary-exploitation/libc-heap/README.md": "0e58d6c5f8d7e81d6f4150e02ce1097deaf8fe95",
     "src/binary-exploitation/libc-heap/house-of-lore.md": "a4b0abc23dcb59b165fd3a15ce8b7f373c3f3911",
     "src/binary-exploitation/linux-kernel-exploitation/arm64-static-linear-map-kaslr-bypass.md": "8e4f1e38c3f030103b08c0dad3ad477a0365afb2",
     "src/binary-exploitation/linux-kernel-exploitation/futex-pi-uaf-pipe-buffer-workqueue-usermodehelper.md": "08e18a354c9a42eb3de0643386d4c548e58041d4",
