@@ -1,41 +1,42 @@
-# 归因、检测与对策
+# <span class="translation-source-anchor" id="attribution-detection-and-countermeasures"></span>归因、检测与对策
 
 {{#include ../banners/hacktricks-training.md}}
 
-归因规避基础设施旨在使单个指标可随时弃用。防御者应保留原始证据、建立关系模型，并搜寻在 IP、域名或身份变更后仍然存在的行为。
+用于逃避归因的基础设施旨在让单个指标可以随时弃用。防御者应保留原始证据、对关系进行建模，并搜寻在 IP、域名或身份更换后仍然存在的行为。
 
-## 证据层级
+## <span class="translation-source-anchor" id="evidence-hierarchy"></span>证据层级
 
-| 证据 | 用途 | 主要注意事项 |
+| 证据 | 适用场景 | 主要注意事项 |
 |---|---|---|
-| 源 IP/ASN/地理位置 | 定位可见出口和提供商 | 出口可能是 relay、NAT 或受害者；地理位置仅为近似值 |
-| 被动 DNS/注册信息 | 基础设施历史和共同托管关系 | 隐私保护/信息删改以及共享托管会造成缺口 |
-| Certificate/TLS/HTTP 指纹 | 聚类重复部署 | 通用软件和仿冒会产生误报 |
-| 流量时序和字节特征 | 关联 relay 阶段和重复 beacon | CDN/NAT 以及有限的可见性会降低确定性 |
-| Endpoint 进程/身份 | 解释连接为何发生 | edge/IoT 设备上可能不存在；攻击者可能使用原生工具 |
-| Cloud/CDN/API 审计 | 识别租户和基础设施控制权 | 保留期限以及提供商/法律访问权限各不相同 |
-| 支付/账户/设备 | 将采购行为与个人/实体关联 | 必须考虑名义持有人、账户被入侵和共享设备 |
-| 被扣押的 implant/configuration | 暴露密钥、对等节点、控制器和构建关联 | 采集完整性以及扣押时间十分重要 |
-| 人员/物理证据 | 将数字事件与地点/操作人员关联 | 具有侵入性、取决于司法管辖区，并且需要严格处理 |
+| 源 IP/ASN/地理位置 | 定位可见的出口节点和服务提供商 | 出口节点可能是中继、NAT 或受害者；地理位置仅为近似值 |
+| 被动 DNS/注册信息 | 基础设施历史记录和共同托管情况 | 隐私保护/信息删减和共享托管会造成信息缺口 |
+| 证书/TLS/HTTP 指纹 | 对重复部署进行聚类 | 通用软件和伪装会导致误报 |
+| 流量时序和字节特征 | 关联中继阶段和周期性信标 | CDN/NAT 和有限的可见性会降低确定性 |
+| 终端进程/身份 | 解释连接发生的原因 | 边缘设备/物联网设备上可能没有这些信息；攻击者也可能使用原生工具 |
+| 云/CDN/API 审计 | 识别租户及其对基础设施的控制权 | 数据保留期限以及服务提供商/法律途径的访问权限各不相同 |
+| Payment/account/device | 将采购与某个人/实体关联起来 | 必须考虑代持人、利益冲突及设备共用的情况 |
+| 缴获的植入程序/配置 | 暴露密钥、对等节点、控制器及构建关联 | 采集完整性及查获时间至关重要 |
+| 人员/物证 | 将数字事件与地点/操作人员关联起来 | 具有侵入性，取决于司法管辖区，且需要严格处置 |
 
-不应让任何单行证据单独支撑高置信度的国家归因。使用相互竞争的假设，并说明哪项观察结果可以证伪每个假设。
+任何单一行都不应承担高置信度的国家归因。应采用相互竞争的假设，并指出哪项观察结果可以证伪每个假设。
 
-## 最低遥测要求
+## <span class="translation-source-anchor" id="minimum-telemetry"></span>最低限度的遥测数据
 
-1. **DNS：** 客户端、查询、类型、应答、TTL、响应代码、resolver 和时间戳。
-2. **网络流量：** 源/目的地址/端口、开始/结束时间、数据包/字节数、TCP flags 以及传感器位置。
-3. **TLS/HTTP：** 可见时记录 SNI、证书、协商协议、客户端/服务器指纹、方法、authority/path 类别、状态和字节数。保护敏感的完整 URL。
-4. **身份：** authentication 结果、factor/certificate/device、源、应用程序、session ID 和风险决策。
-5. **Endpoint：** 发起进程、父进程、用户、binary signature/hash 和目的地。
-6. **Edge/network device：** 配置差异、管理员登录、进程/文件/firmware 完整性、接口和流量日志。
-7. **Cloud/SaaS/CDN：** 操作者、租户/项目、API 操作、源、对象/资源、token 和结果。
-8. **Wireless/NAC：** 工作站、randomized-MAC 标志、AP、信号、EAP 身份/证书、分配的 VLAN/IP 和 posture。
+1. **DNS：** 客户端、查询、类型、应答、TTL、响应代码、解析器和时间戳。
+2. **网络流量：** 源/目的地址/端口、开始/结束时间、数据包/字节数、TCP 标志及传感器位置。
+3. **TLS/HTTP：** 可见时的 SNI、证书、协商协议、客户端/服务器指纹、方法、主机名/路径类别、状态和字节数。保护敏感的完整 URL。
+4. **身份：** 身份验证结果、因子/证书/设备、来源、应用程序、会话 ID 和风险判定。
+5. **终端：** 发起进程、父进程、用户、二进制文件签名/哈希及目的地。
+6. **边缘/网络设备：** 配置差异、管理员登录、进程/文件/固件完整性、接口及流量日志。
+7. **云/SaaS/CDN：** 操作者、租户/项目、API 操作、来源、对象/资源、令牌及结果。
+8. **无线/NAC：** 站点、随机 MAC 标志、AP、信号、EAP 身份/证书、分配的 VLAN/IP 及设备安全状态。
 
-同步时钟，保留原始时区，记录 NAT/proxy 边界，并保留足够长的历史，以超出一个 31 天 ORB 节点的生命周期。
+同步时钟，保留原始时区，记录 NAT/代理边界，并保留足够长的历史数据，确保其存续时间超过 ORB 节点的 31 天生命周期。
 
-## 构建归因图
+## <span class="translation-source-anchor" id="build-an-attribution-graph"></span>构建归因图
 
 将观察结果表示为带类型的节点和边：
+
 ```text
 [persona]--created-->[cloud account]--deployed-->[VPS]
     |                       |                     |
@@ -43,35 +44,37 @@
     |                       |                     |
 [email]                [access relay]-------->[redirector]--seen-by-->[target]
 ```
-有用的节点包括 IP、prefix、ASN、domain、DNS account、certificate/key、类似 JA3/JA4 的 fingerprint、HTTP grammar、file/config hash、cloud tenant、API token、email、persona、payment instrument 和 physical device。每条边都需要包含 `first_seen`、`last_seen`、sensor/source、confidence，以及其属于 observed 还是 inferred。
 
-仅凭图的密度容易产生误导：CDN 或 certificate authority 会连接许多互不相关的行为者。相比常见的 hosting，应更重视罕见的、由 operator 控制的关系——例如相同的 API account、SSH key、origin allowlist、独特的 response body 或 control protocol。
+有用的节点包括 IP、前缀、ASN、域名、DNS 账户、证书/密钥、类似 JA3/JA4 的指纹、HTTP 语法、文件/配置哈希、云租户、API 令牌、电子邮件、人物身份、支付工具及实体设备。每条边都需要包含 `first_seen`、`last_seen`、传感器/来源、置信度，以及它属于观察所得还是推断所得。
 
-## ORB and compromised-router hunting
+仅凭图的密度会产生误导：CDN 或证书颁发机构会连接许多互不相关的行为者。应提高罕见且由操作者控制的关系的权重，例如同一 API 账户、SSH 密钥、源站允许列表、独特响应正文或控制协议；其权重应高于常见托管服务。
 
-### From an observed exit
+## <span class="translation-source-anchor" id="orb-and-compromised-router-hunting"></span>ORB 与受感染路由器的追踪
 
-1. 确定该地址属于 hosting、residential、mobile、education 还是 business；不要丢弃 residential sources。
-2. 在限定时间范围内提取历史 DNS、services/certificates、开放端口以及已观察到的 scan/exploitation 行为。
-3. 搜索共享罕见 service fingerprints、controller destinations、certificate material 或 rotation timing 的对等节点。
-4. 对可能的角色进行分类：access、traversal、exit/staging 或 administration。
-5. 检查多个互不相关的 intrusion clusters 是否使用了同一 pool；multi-tenancy 会削弱对直接 actor 的 attribution，但会增强 ORB hypothesis。
-6. 在旧 IP 消失后，跟踪符合该角色 profile 的新节点。
+### <span class="translation-source-anchor" id="from-an-observed-exit"></span>从已观察到的出口节点入手
 
-### At the network owner
+1. 判断该地址属于托管服务、住宅、移动网络、教育机构还是企业；不要排除住宅来源。
+2. 在限定时间范围内，调取历史 DNS、服务/证书、开放端口以及已观察到的扫描/利用行为。
+3. 查找共享罕见服务指纹、控制器目的地址、证书材料或轮换时机的同类节点。
+4. 判断可能的角色：接入、转发、出口/中转或管理。
+5. 检查是否有多个互不相关的入侵集群使用同一地址池；多租户会削弱对攻击者的直接归因，但会加强 ORB 假设。
+6. 在旧 IP 消失后，追踪符合该角色特征的新节点。
 
-- 监控新的 Internet-exposed management，以及 default/legacy authentication。
-- 将 router/firewall/VPN configuration changes 和 admin authentication 发送到设备外部。
-- 为通常很少发起 session 的 infrastructure 建立 outbound connections 基线。
-- 检测新的 proxy/listener processes、tunnels、scheduled tasks、firmware changes 和异常 DNS。
-- 更换 end-of-life devices；重启虽然可以移除 volatile malware，但无法修复 exposure。
-- 将 management 限制在经过 authentication 的 administration plane 和已知 sources 上。
+### <span class="translation-source-anchor" id="at-the-network-owner"></span>在网络所有者侧
 
-Mandiant 建议将 ORB infrastructure 作为不断演变的实体进行跟踪，因为短期的 IP blocking 无法反映 topology 和 lifecycle。<sup>[[1]](#references)</sup>
+- 针对新暴露于互联网的管理接口以及默认/旧版身份验证发出警报。
+- 将路由器/防火墙/VPN 配置变更和管理员身份验证日志发送到设备之外。
+- 为通常很少发起会话的基础设施建立出站连接基线。
+- 检测新的代理/侦听进程、隧道、计划任务、固件变更和异常 DNS。
+- 更换已停止支持的设备；重启虽可清除易失性恶意软件，却无法解决暴露问题。
+- 将管理访问限制在经过身份验证的管理平面和已知来源内。
 
-## Fast-flux and dynamic-DNS analytics
+Mandiant 建议将 ORB 基础设施作为持续演变的实体进行追踪，因为短期封锁 IP 无法反映其拓扑和生命周期。<sup>[[1]](#references)</sup>
 
-按 registered domain 和 sliding window 进行聚合。一个实用的 score 可以结合：
+## <span class="translation-source-anchor" id="fast-flux-and-dynamic-dns-analytics"></span>快通量与动态 DNS 分析
+
+按注册域名和滑动时间窗口进行聚合。实用的评分可以结合以下因素：
+
 ```text
 score =
   2 * low_median_ttl
@@ -82,22 +85,26 @@ score =
   + first_seen_recently
   + suspicious_process_or_follow_on
 ```
-Investigate domains with several independent features, not one threshold. 将其与 CDN/anti-DDoS allow-model 进行比较，并检查权威名称服务器轮换，以区分 single flux 与 double flux。对于 DGA，加入每个客户端的 NXDOMAIN bursts、长度/字符分布、跨主机的 synchronized queries，以及生成这些查询的进程。MITRE 当前的 guidance 同样强调高频变更、低 TTL，以及进程/网络关联。<sup>[[2]](#references)</sup>
 
-## Domain-fronting detection
+调查具有多项独立特征的域名，而不是依赖单一阈值。与 CDN/抗 DDoS 允许模型进行比较，并检查权威名称服务器轮换，以区分单通量和双通量。对于 DGA，还应加入每个客户端的 NXDOMAIN 突发、长度/字符分布、主机间同步查询，以及生成这些查询的进程。MITRE 当前的指南同样强调高频变更、较低 TTL，以及进程与网络的关联分析。<sup>[[2]](#references)</sup>
 
-当企业 endpoint 或 authorized inspection point 同时拥有两种身份时，进行比较：
+## <span class="translation-source-anchor" id="domain-fronting-detection"></span>域名前置检测
+
+如果企业终端或经授权的检查点同时掌握这两种身份信息，请进行比较：
+
 ```text
 TLS SNI / ECH state
 HTTP/1 Host or HTTP/2 :authority
 certificate SAN and CDN tenant/origin
 initiating process and expected service
 ```
-当 SNI 和 authority 属于无关的租户、进程不是已批准的 client、会话具有周期性或长期持续特征，且内部 origin 很少见时，应提高置信度。空 SNI 是需要记录的特征，但不应自动判定为恶意。ECH 可能会隐藏线路上的 SNI，因此 endpoint、DNS 和 provider/CDN 日志变得更加重要。MITRE 同时记录了 SNI 不匹配和 SNI 为空的变体。<sup>[[3]](#references)</sup>
 
-## Dead-drop resolver 序列检测
+当 SNI 和 authority 属于互不相关的租户、进程并非获准客户端、会话具有周期性或持续时间较长，且内部 origin 较为罕见时，提高置信度。空 SNI 是应记录的特征，并不自动意味着恶意。ECH 可能会隐藏线路上的 SNI，因此端点、DNS 和服务提供商/CDN 日志变得更加重要。MITRE 记录了 SNI 不匹配和 SNI 为空这两种变体。<sup>[[3]](#references)</sup>
 
-高信号行为表现为一个序列，而不是单个被阻止的域名：
+## <span class="translation-source-anchor" id="dead-drop-resolver-sequence-detection"></span>死信箱解析器序列检测
+
+高信号行为体现为一连串活动，而不是被拦截的域名：
+
 ```text
 unusual process
   -> reads one stable public object/profile/post
@@ -105,100 +112,101 @@ unusual process
   -> decodes/parses it
   -> contacts a new domain or address within a short interval
 ```
-在整个 fleet 范围内搜寻相同的对象路径、响应哈希、API 标识符和后续目的地。保留已获取的内容，因为攻击者可能会编辑或删除它。限制不必要的 service API，并要求已批准的应用通过 enterprise proxy 使用服务，但要考虑 developer tools 和自动化。MITRE 在真实操作中列出了 GitHub、论坛、文档和社交/网页服务。<sup>[[4]](#references)</sup>
 
-## Redirector 和可复用部署聚类
+在整个设备群中搜寻相同的对象路径、响应哈希、API 标识符和后续目的地。保留获取的内容，因为攻击者可能会对其进行编辑或删除。限制不必要的服务 API，并要求获准的应用程序使用企业代理，但也要考虑开发工具和自动化。MITRE 列出了真实攻击活动中使用的 GitHub、论坛、文档和社交/网络服务。<sup>[[4]](#references)</sup>
 
-即使域名和地址发生变化，操作者通常仍会重新部署相同的自动化方案。可根据以下组合进行聚类：
+## <span class="translation-source-anchor" id="redirector-and-reusable-deployment-clustering"></span>重定向器与可复用部署的聚类分析
 
-- 证书字段/key 重用和签发时间；
-- TLS 版本/cipher/扩展顺序及服务器行为；
-- 完全相同的 HTTP 状态、header 顺序、缓存行为、图标/正文和错误页面；
-- 异常端口对和重定向链；
-- DNS provider/name server 模式和 TTL 时间表；
-- 部署时间、运行时间和维护窗口；
-- 后端 origin 暴露或完全相同的 allowlist。
+即使域名和地址发生变化，操作者通常仍会重新部署相同的自动化程序。可根据以下特征组合进行聚类：
 
-单个通用 Nginx 页面是较弱的证据。多个罕见且相互独立的匹配，加上时间上的连续性，可以支持基础设施集群假设。
+- 证书字段/密钥复用情况及签发时间；
+- TLS 版本/密码套件/扩展顺序及服务器行为；
+- 相同的 HTTP 状态码、标头顺序、缓存行为、图标/正文和错误页面；
+- 异常的端口组合和重定向链；
+- DNS 提供商/名称服务器模式及 TTL 时间安排；
+- 部署时间、运行时间和维护时段；
+- 后端 origin 暴露情况或相同的允许列表。
 
-## Residential proxy 和不可能会话检测
+单个通用 Nginx 页面只能算薄弱证据。多个罕见且相互独立的匹配特征，再加上时间上的连续性，足以支持基础设施集群假设。
 
-在 IP 层之上维护会话身份。标记以下组合：
+## <span class="translation-source-anchor" id="residential-proxy-and-impossible-session-detection"></span>住宅代理与不可能会话检测
 
-- 一个 session/device fingerprint 以超出正常旅行可能性的速度改变国家/ASN；
-- consumer IP 每次请求都发生变化，而 cookies 和 TLS/browser 身份保持不变；
-- 所声称的本地设备与出口节点的延迟/时区/语言不一致；
-- 一个地址交替服务于无关的账户群体，或表现出 backconnect proxy 行为；
-- 特权 session 在没有组织设备证书的情况下，通过 residential access 出现。
+将会话身份追踪保持在 IP 层之上。标记如下组合：
 
-Carrier NAT、无障碍工具、企业 VPN 和旅行都会产生良性异常。应要求 step-up authentication 或进行调查，而不是仅依据“residential proxy”标签进行不可逆阻断。
+- 同一会话/设备指纹变更国家/自治系统的速度快于合理旅行所能达到的速度；
+- 消费者 IP 每次请求都发生变化，但 Cookie 和 TLS/浏览器身份保持固定；
+- 声称的本地设备与出口节点的延迟、时区或语言不一致；
+- 某个地址在互不相关的账户群体之间交替出现，或表现出回连代理行为；
+- 特权会话从住宅网络发起，但未提供组织的设备证书。
 
-## Wireless 和隐蔽设备检测
+运营商级 NAT、无障碍工具、企业 VPN 和出差都可能造成正常异常。不要仅凭“住宅代理”标签就不可逆地阻止访问，而应要求加强身份验证或展开调查。
 
-将 RADIUS/NAC 与 AP 及物理环境信息关联：
+## <span class="translation-source-anchor" id="wireless-and-covert-device-detection"></span>无线网络与隐蔽设备检测
 
-1. 找出首次出现的账户–设备–AP 组合；
-2. 识别未使用受管 EAP 证书/posture 的凭据使用情况；
-3. 比较并发会话与门禁/建筑物 उपस्थित情况；
-4. 检查异常弱或处于边缘的信号，以及 AP 之间的移动；
-5. 在附近的受管 endpoint 中搜寻 wireless scanning、新启用的接口 bridge/NAT、virtual adapter 或 tunnel；
-6. 清点新的 switchport、DHCP、USB network 和 PoE 活动；
-7. 当证据支持时，执行经过授权的 RF/物理扫描。
+将 RADIUS/NAC 与接入点及物理环境信息关联：
 
-这可以同时捕获 APT28 风格的最近邻路径和演练投放设备。不得将 MAC randomization 视为身份或有罪依据。
+1. 查找首次出现的账户–设备–接入点组合；
+2. 识别未使用托管 EAP 证书或未满足设备状态要求却被使用的凭据；
+3. 比对并发会话与门禁卡记录或人员在楼内的情况；
+4. 检查异常微弱或处于边缘的信号，以及设备在接入点之间的移动情况；
+5. 在附近的托管终端上查找无线扫描、新启用的接口桥接或 NAT、虚拟适配器或隧道；
+6. 盘点新出现的交换机端口、DHCP、USB 网络及 PoE 活动；
+7. 有证据支持时，开展经授权的射频或现场排查。
 
-## Financial-attribution detection
+这既能发现类似 APT28 的近邻攻击路径，也能发现演练中投放的设备。不得将 MAC 随机化视为身份依据或有罪证据。
 
-- 保留完整且精确的 chain、token、address、transaction 和 block 标识符。
-- 跟踪资金经过 change、peel chain、fan-out/in、mixer、bridge 和 service deposit 的流转，同时标注所使用的启发式方法。
-- 关联时间、扣除费用后的金额、contract event、流动性和目标链提现。
-- 获取或保留合法的 exchange、bridge、merchant、account、device 和 delivery 记录。
-- 根据适用计划筛查当前受制裁的实体/地址及其衍生对象；不要依赖旧的静态列表。
-- 将 privacy-protocol 的使用视为风险上下文输入，而不是不当行为的证明。
+## <span class="translation-source-anchor" id="financial-attribution-detection"></span>金融归因检测
 
-FATF 的红旗指标明确依赖上下文：异常模式、金额/频率、地理位置、资金来源和增强匿名性的服务，需要结合起来才具有意义。<sup>[[5]](#references)</sup>
+- 准确保全链、代币、地址、交易和区块标识符。
+- 追踪资金经过兑换、剥离链、多向分流或汇集、混币器、跨链桥和服务存款的流向，同时标明所用的启发式判断。
+- 关联时间、扣除手续费后的金额、合约事件、流动性和目标链上的提现。
+- 依法获取或保全交易所、跨链桥、商户、账户、设备和交付记录。
+- 依据适用的制裁计划，筛查当前受制裁实体、地址及其衍生实体；不要依赖过时的静态名单。
+- 将使用隐私协议视为风险背景信息，而非不当行为的证明。
 
-## Deception 和 canary
+FATF 的风险信号明确需要结合具体情境判断：异常模式、金额或频率、地理位置、资金来源以及增强匿名性的服务，结合起来才有意义。<sup>[[5]](#references)</sup>
 
-防御者可以创建高置信度信号，而无需尝试 deanonymize 普通用户：
+## <span class="translation-source-anchor" id="deception-and-canaries"></span>欺骗与金丝雀
 
-- 不应离开单一系统的唯一凭据或文档；
-- 虚假的管理 endpoint 和 decoy share；
-- 仅嵌入受控 artifact 中的 instrumented DNS name；
-- 没有任何合法用途的 canary cloud key；
-- 没有任何受管设备拥有的 decoy Wi-Fi identity。
+防御人员可以在不试图揭示普通用户身份的情况下，建立高置信度信号：
 
-应谨慎界定 deception 的范围并进行治理。canary 应识别对防御者自身资产的滥用，而不是收集无关的第三方流量。
+- 永远不应离开某个系统的唯一凭据或文档；
+- 伪造的管理端点和诱饵共享资源；
+- 仅嵌入受控制品中的监测型 DNS 名称；
+- 没有任何正当用途的诱饵云密钥；
+- 受管理设备均不具备的诱饵 Wi-Fi 身份。
 
-## Countermeasure 优先级
+谨慎界定并管理欺骗措施。金丝雀应识别对防御方自身资产的滥用，而非收集无关的第三方流量。
 
-1. 移除不受支持的面向 Internet 的 router、VPN 和 appliance。
-2. 要求使用抗 phishing 的 MFA 和设备绑定证书，包括内部/wireless access。
-3. 集中管理具有足够不可变性的 identity、endpoint、DNS、flow、proxy、cloud 和 network-device 日志。
-4. 限制管理面和 egress；清点每项可从外部访问的服务。
-5. 监控 DNS、certificate transparency 和 cloud 配置，以发现未授权资产。
-6. 保留 process-to-network 和对象级 SaaS 可见性。
-7. 演练跨层调查和相邻 provider 协调。
-8. 跟踪基础设施集群和行为，而不仅是 IP blocklist。
+## <span class="translation-source-anchor" id="countermeasure-priorities"></span>对策优先级
 
-## Analytical discipline
+1. 移除不受支持的互联网接入路由器、VPN 和网络设备。
+2. 要求使用抗网络钓鱼的 MFA 和绑定到设备的证书，包括内部网络和无线接入。
+3. 集中保存身份、端点、DNS、流量、代理、云和网络设备日志，并确保其足够不可篡改。
+4. 限制管理访问和出站流量；盘点所有可从外部访问的服务。
+5. 监控 DNS、证书透明度和云配置，查找未经授权的资产。
+6. 保留进程到网络的关联可视性，以及 SaaS 对象级可视性。
+7. 演练跨层调查及与相邻服务提供商的协作。
+8. 跟踪基础设施集群和行为，而不只是 IP 封锁列表。
 
-使用置信度表述：
+## <span class="translation-source-anchor" id="analytical-discipline"></span>分析纪律
 
-- **Observed：** sensor/provider 记录直接显示了该关系。
-- **Strongly supported：** 多个独立观察结果相较其他解释更支持该关系。
-- **Assessed：** 基于明确假设和证据得出的推断。
-- **Unknown：** 缺少可见性，无法得出结论。
+使用置信度措辞：
 
-始终至少保留两个假设：攻击者运营的基础设施与被攻陷/共享的中间层；单一攻击者与 multi-tenant service；蓄意规避与合法的隐私/CDN 行为。解释不确定性的能力，是正确检测的一部分。
+- **已观察到：** 传感器或服务提供商的记录直接显示了这种关联。
+- **有充分支持：** 多项相互独立的观察结果表明，这种解释比其他可能性更可信。
+- **评估认为：** 依据明确陈述的假设和证据作出的推断。
+- **未知：** 可视性不足，无法得出结论。
+
+至少始终保留两种假设：由攻击者运营的基础设施，还是遭入侵或共享的中间设施；单一攻击者，还是多租户服务；蓄意规避，还是正当的隐私保护或 CDN 行为。能够解释不确定性，也是正确检测的一部分。
 
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
-- [1] [Google Cloud/Mandiant — 中国关联的间谍团伙使用 ORB 网络](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
-- [2] [MITRE ATT&CK — 快速通量 DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)
-- [3] [MITRE ATT&CK — Domain Fronting (T1090.004)](https://attack.mitre.org/techniques/T1090/004/)
-- [4] [MITRE ATT&CK — Dead Drop Resolver (T1102.001)](https://attack.mitre.org/techniques/T1102/001/)
-- [5] [FATF — 虚拟资产红旗指标](https://www.fatf-gafi.org/en/publications/Methodsandtrends/Virtual-assets-red-flag-indicators.html)
-- [6] [CISA AA24-038A — 中国方面的攻击者入侵并维持持久访问](https://www.cisa.gov/sites/default/files/2024-03/aa24-038a_csa_prc_state_sponsored_actors_compromise_us_critical_infrastructure_3.pdf)
-- [7] [NSA — 通信基础设施增强可见性和加固指南](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3982793/guidance-urges-visibility-and-device-hardening-against-prc-affiliated-threat-ac/)
+- [1] [Google Cloud/Mandiant — 与中国有关联的间谍活动组织使用 ORB 网络](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
+- [2] [MITRE ATT&CK — 快速变换 DNS（T1568.001）](https://attack.mitre.org/techniques/T1568/001/)
+- [3] [MITRE ATT&CK — 域前置（T1090.004）](https://attack.mitre.org/techniques/T1090/004/)
+- [4] [MITRE ATT&CK — 死信解析器（T1102.001）](https://attack.mitre.org/techniques/T1102/001/)
+- [5] [FATF — 虚拟资产风险指标](https://www.fatf-gafi.org/en/publications/Methodsandtrends/Virtual-assets-red-flag-indicators.html)
+- [6] [CISA AA24-038A — 中国籍行为者入侵并维持持久访问](https://www.cisa.gov/sites/default/files/2024-03/aa24-038a_csa_prc_state_sponsored_actors_compromise_us_critical_infrastructure_3.pdf)
+- [7] [NSA — 通信基础设施增强可见性和强化指南](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/3982793/guidance-urges-visibility-and-device-hardening-against-prc-affiliated-threat-ac/)
 {{#include ../banners/hacktricks-training.md}}
