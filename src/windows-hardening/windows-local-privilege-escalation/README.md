@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**Windows yerel ayrıcalık yükseltme yollarını bulmak için en iyi araç:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
+### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**Windows'ta yerel ayrıcalık yükseltme vektörlerini aramak için en iyi araç:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
 
 Bu sayfa, çeşitli temel kılavuzlardaki genel Windows ayrıcalık yükseltme yöntemlerini bir araya getiriyor.<sup>[[1]](#references)[[3]](#references)[[6]](#references)[[7]](#references)[[8]](#references)[[11]](#references)</sup> Uygulamalı numaralandırma akışı, topluluk atölyelerinden ve kontrol listelerinden de yararlanıyor.<sup>[[4]](#references)[[9]](#references)[[10]](#references)</sup> Tarihî saldırı materyalleri arasında Windows ayrıcalık yükseltme konulu DerbyCon sunumu da yer alıyor.<sup>[[5]](#references)</sup>
 
@@ -2452,7 +2452,7 @@ DeleteFileW(L"C:\\Config.Msi::$INDEX_ALLOCATION");
 > Bir *dosya* silme API'sini çağırıyor olsanız da **klasörün kendisini siler**.
 
 ### <span class="translation-source-anchor" id="from-folder-contents-delete-to-system-eop"></span>Klasör İçeriğini Silmeden SYSTEM EoP'ye
-İlkel işleminiz rastgele dosya/klasörleri silmenize izin vermiyor, ancak saldırganın denetimindeki bir klasörün ***içeriğini* silmenize izin veriyorsa** ne olur?
+Peki ya temel işleviniz rastgele dosya/klasörleri silmenize izin vermiyor, ancak **saldırganın kontrolündeki bir klasörün içeriğini silmenize izin veriyorsa**?
 
 1. 1\. adım: Yem klasörünü ve dosyasını ayarlama
 - Oluşturun: `C:\temp\folder1`

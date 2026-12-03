@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-**Bu kabuklardan herhangi biri hakkında sorunuz varsa, bunları şu araçlarla kontrol edebilirsiniz** [**https://explainshell.com/**](https://explainshell.com/).<sup>[[9]](#references)</sup>
+Bu kabuklardan herhangi biriyle ilgili sorularınız varsa, bunları [explainshell](https://explainshell.com/) ile kontrol edebilirsiniz.<sup>[[9]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="full-tty"></span>Tam TTY
 

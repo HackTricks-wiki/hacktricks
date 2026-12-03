@@ -1,4 +1,4 @@
-# <span class="translation-source-anchor" id="antivirus-av-atlatma"></span><span class="translation-source-anchor" id="antivirus-av-bypass"></span>Antivirüs (AV) Atlatma
+# <span class="translation-source-anchor" id="antivirus-av-bypass"></span>Antivirüs (AV) Atlatma
 
 {{#include ../banners/hacktricks-training.md}}
 
@@ -26,7 +26,7 @@ if (-not (net session 2>$null)) {
 
 Kurbanlar zaten “korsan” yazılım yüklediklerini düşündüklerinden, istem genellikle kabul edilir ve böylece kötü amaçlı yazılım Defender ilkesini değiştirmek için ihtiyaç duyduğu hakları elde eder.<sup>[[26]](#references)</sup>
 
-### <span class="translation-source-anchor" id="her-sürücü-harfi-için-mppreference-genel-dışlamaları"></span><span class="translation-source-anchor" id="blanket-mppreference-exclusions-for-every-drive-letter"></span>Her sürücü harfi için kapsamlı `MpPreference` istisnaları
+### <span class="translation-source-anchor" id="blanket-mppreference-exclusions-for-every-drive-letter"></span>Her sürücü harfi için kapsamlı `MpPreference` istisnaları
 
 Yükseltilmiş yetkiler elde edildiğinde, GachiLoader tarzı zincirler hizmeti tamamen devre dışı bırakmak yerine Defender'ın kör noktalarını en üst düzeye çıkarır. Yükleyici önce grafik arayüzün izleme sürecini sonlandırır (`taskkill /F /IM SecHealthUI.exe`), ardından her kullanıcı profilini, sistem dizinini ve çıkarılabilir diski taranamaz hâle getirmek için **son derece geniş kapsamlı istisnalar** ekler:
 
@@ -45,11 +45,11 @@ Add-MpPreference -ExclusionExtension '.sys'
 
 Defender hizmeti durdurulmadığından, basit sağlık denetimleri gerçek zamanlı inceleme bu yolları hiç denetlemese bile “antivirüs etkin” raporlamaya devam eder.<sup>[[26]](#references)</sup>
 
-## <span class="translation-source-anchor" id="av-evasion-metodolojisi"></span><span class="translation-source-anchor" id="av-evasion-methodology"></span>**AV'den Kaçınma Yöntemleri**
+## <span class="translation-source-anchor" id="av-evasion-methodology"></span>**AV'den Kaçınma Yöntemleri**
 
 Günümüzde antivirüsler bir dosyanın kötü amaçlı olup olmadığını kontrol etmek için farklı yöntemler kullanır: statik algılama, dinamik analiz ve daha gelişmiş EDR'lerde davranışsal analiz.
 
-### <span class="translation-source-anchor" id="statik-tespit"></span><span class="translation-source-anchor" id="static-detection"></span>**Statik algılama**
+### <span class="translation-source-anchor" id="static-detection"></span>**Statik algılama**
 
 Statik algılama; ikili dosya veya betiklerde bilinen kötü amaçlı dizeleri ya da bayt dizilerini işaretleyerek ve ayrıca dosyanın kendisinden bilgi çıkararak (ör. dosya açıklaması, şirket adı, dijital imzalar, simge, sağlama toplamı vb.) gerçekleştirilir. Bu nedenle, bilinen herkese açık araçları kullanmak daha kolay yakalanmanıza yol açabilir; çünkü bu araçlar muhtemelen analiz edilmiş ve kötü amaçlı olarak işaretlenmiştir. Bu tür algılamayı aşmanın birkaç yolu vardır:
 
@@ -70,7 +70,7 @@ Kendi araçlarınızı geliştirirseniz bilinen kötü amaçlı imzalar bulunmaz
 
 Pratik AV atlatma hakkında bu [YouTube oynatma listesini](https://www.youtube.com/playlist?list=PLj05gPj8rk_pkb12mDe4PgYZ5qPxhGKGf) incelemenizi şiddetle tavsiye ederim.
 
-### <span class="translation-source-anchor" id="statik-sınıflandırıcılar-için-çevrimdışı-pe-özellik-testleri"></span><span class="translation-source-anchor" id="offline-pe-feature-tests-for-static-classifiers"></span>Statik sınıflandırıcılar için çevrimdışı PE özelliği testleri
+### <span class="translation-source-anchor" id="offline-pe-feature-tests-for-static-classifiers"></span>Statik sınıflandırıcılar için çevrimdışı PE özelliği testleri
 
 Paketlenmiş veya şifrelenmiş yük baytları, statik sınıflandırıcıya sağlanan girdilerden yalnızca biridir. EMBER2024; içe aktarımlar, dışa aktarımlar, bölümler, başlıklar ve Authenticode verileri dâhil olmak üzere PE özelliklerini çıkarır.<sup>[[48]](#references)</sup> Bir yükleyici deneyinde, 141 zararsız görünümlü içe aktarım eklemek EMBER2024'ün kötü amaçlı yazılım puanını %93 düşürürken, kötü amaçlı yazılımla ilişkili içe aktarımlar puanı yükseltti. Bu, söz konusu model ve örnekler için elde edilmiş bir sonuçtur; belirli bir AV/EDR ürününü güvenilir biçimde atlatmanın yolu değildir.<sup>[[50]](#references)</sup>
 
@@ -138,7 +138,7 @@ Get-ChildItem -Path "C:\Program Files\" -Filter *.exe -Recurse -File -Name| ForE
 }
 ```
 
-Bu komut, "C:\Program Files\\" içindeki DLL ele geçirmeye açık programların listesini ve yüklemeye çalıştıkları DLL dosyalarını çıktılar.
+Bu komut, "C:\Program Files\\" içindeki DLL ele geçirme saldırılarına açık programların listesini ve yüklemeye çalıştıkları DLL dosyalarını verir.
 
 **DLL ele geçirmeye/sideload işlemine açık programları kendiniz araştırmanızı** şiddetle tavsiye ederim. Bu teknik doğru uygulandığında oldukça gizlidir; ancak kamuya açık şekilde bilinen DLL sideload işlemine açık programları kullanırsanız kolayca yakalanabilirsiniz.
 
@@ -176,7 +176,7 @@ Hem [SGN](https://github.com/EgeBalci/sgn) ile kodlanmış kabuk kodumuz hem de 
 > [!TIP]
 > DLL Sideloading hakkında daha fazla bilgi edinmek ve ele aldıklarımızı daha derinlemesine öğrenmek için [S3cur3Th1sSh1t'in Twitch VOD'unu](https://www.twitch.tv/videos/1644171543) ve ayrıca [ippsec'in videosunu](https://www.youtube.com/watch?v=3eROsG_WNpE) izlemenizi **şiddetle tavsiye ederim** .
 
-### <span class="translation-source-anchor" id="forwarded-exportları-kötüye-kullanma-forwardsideloading"></span><span class="translation-source-anchor" id="abusing-forwarded-exports-forwardsideloading"></span>Yönlendirilen Dışa Aktarımların Kötüye Kullanılması (ForwardSideLoading)
+### <span class="translation-source-anchor" id="abusing-forwarded-exports-forwardsideloading"></span>Yönlendirilen Dışa Aktarımların Kötüye Kullanılması (ForwardSideLoading)
 
 Windows PE modülleri, aslında "forwarder" olan işlevleri dışa aktarabilir: dışa aktarım girdisi koda işaret etmek yerine `TargetDll.TargetFunc` biçiminde bir ASCII dizesi içerir. Bir çağıran dışa aktarımı çözümlerken Windows yükleyicisi şunları yapar:
 
@@ -257,7 +257,7 @@ Git clone the Freeze repo and build it (git clone https://github.com/optiv/Freez
 > [!TIP]
 > Kaçınma, kedi-fare oyunundan ibarettir; bugün işe yarayan yarın tespit edilebilir. Bu nedenle asla tek bir araca güvenmeyin ve mümkünse birden fazla kaçınma tekniğini zincirleme kullanmayı deneyin.
 
-## <span class="translation-source-anchor" id="directindirect-syscalls-ve-ssn-çözümleme-syswhispers4"></span><span class="translation-source-anchor" id="directindirect-syscalls--ssn-resolution-syswhispers4"></span>Doğrudan/Dolaylı Sistem Çağrıları ve SSN Çözümleme (SysWhispers4)
+## <span class="translation-source-anchor" id="directindirect-syscalls--ssn-resolution-syswhispers4"></span>Doğrudan/Dolaylı Sistem Çağrıları ve SSN Çözümleme (SysWhispers4)
 
 EDR'ler genellikle `ntdll.dll` sistem çağrısı taslaklarına **kullanıcı modu satır içi kancaları** yerleştirir. Bu kancaları atlatmak için doğru **SSN** 'yi (Sistem Hizmet Numarası) yükleyen ve kancalanmış dışa aktarma giriş noktasını çalıştırmadan çekirdek moduna geçiş yapan **doğrudan** veya **dolaylı** sistem çağrısı taslakları oluşturabilirsiniz.<sup>[[32]](#references)</sup>
 
@@ -286,7 +286,7 @@ python syswhispers.py --functions NtAllocateVirtualMemory,NtCreateThreadEx --res
 
 Temiz x64 `ntdll` syscall dışa aktarımlarını SSN için ayrıştırırken hem `4C 8B D1 B8` (`mov r10, rcx; mov eax, imm32`) dizisine hem de önünde `F3 0F 1E FA` (`endbr64`) bulunan aynı diziye izin verin. İkincisi CET önekli bir saplamadır: SSN'nin her zaman sabit bir uzaklıkta olduğunu varsayan bir ayrıştırıcı bunu gözden kaçırır. Dolaylı syscall başlatması başarısız olur ve yükleyici `GetProcAddress`'e geri dönerse, bu dışa aktarımlar üzerinden yapılan çağrılar kullanıcı kipindeki kancalarla yeniden karşılaşabilir.<sup>[[54]](#references)</sup>
 
-### <span class="translation-source-anchor" id="tprtdlldll-içindeki-alternatif-syscall-exportları"></span><span class="translation-source-anchor" id="alternate-syscall-exports-in-tprtdlldll"></span>`tprtdll.dll` içindeki alternatif syscall dışa aktarımları
+### <span class="translation-source-anchor" id="alternate-syscall-exports-in-tprtdlldll"></span>`tprtdll.dll` içindeki alternatif syscall dışa aktarımları
 
 Proje, `tprtdll.dll`'nin Windows 11 derleme 26100 ve sonraki sürümlerde `C:\Windows\System32\` konumunda bulunan, Microsoft tarafından imzalanmış bir DLL olduğunu bildiriyor. `ntdll.dll`'den farklı kod adreslerine sahiptir; bu nedenle yalnızca bir `ntdll` syscall giriş noktasını yamalayan bir kanca, eşleşen `tprtdll` saplamasını yamalamaz. Yukarıdaki SSN çözümleme yöntemlerinden farklı olarak bu yaklaşım, `tprtdll.dll`'yi yükler ve mevcut bir `Nt*` veya `Zw*` dışa aktarımını doğrudan `GetProcAddress` üzerinden çağırır. DLL'nin ve gerekli dışa aktarımların mevcut olduğunu doğrulayın ve uygun NT işlev prototiplerini kullanın.<sup>[[55]](#references)</sup>
 
@@ -369,13 +369,13 @@ Bu gönderi yayımlandığında bunun muhtemelen işaretleneceğini unutmayın; 
 
 PowerShell ile AMSI'yi atlamak için kullanılan başka birçok teknik de vardır; daha fazla bilgi edinmek için [**bu sayfaya**](basic-powershell-for-pentesters/index.html#amsi-bypass) ve [**bu depoya**](https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell) göz atın.
 
-### <span class="translation-source-anchor" id="amsiscanbuffer-patching-yerine-amsi-com-tarama-işaretçisini-yönlendirme"></span><span class="translation-source-anchor" id="amsi-com-scan-pointer-redirection-instead-of-amsiscanbuffer-patching"></span>`AmsiScanBuffer` yaması yerine AMSI COM tarama işaretçisi yönlendirmesi
+### <span class="translation-source-anchor" id="amsi-com-scan-pointer-redirection-instead-of-amsiscanbuffer-patching"></span>`AmsiScanBuffer` yaması yerine AMSI COM tarama işaretçisi yönlendirmesi
 
 Başka bir süreç içi atlatma yöntemi, `AmsiScanBuffer` giriş noktasına dokunmaz. Bildirilen 64 bit .NET yükleyicisinde, CLSID `fdb00e52-a214-4aa1-8fba-4357bb0072ec` kullanılarak bir AMSI COM nesnesi oluşturulur; `Marshal.GetIUnknownForObject()` arayüz işaretçisini verir ve `0x18` ofsetindeki vtable yuvası tarama çağrısı hedefi olarak kullanılır. Yükleyici, `Console.Clear()` için yerel işaretçiye küçük bir x64 saplaması yazar, `VirtualProtect()` altında bu vtable girdisini saplamaya yönlendirir ve ardından özgün sayfa korumasını geri yükler. Hem 64 bit işaretçi genişliği hem de beklenen COM yerleşimi ön koşuldur; bu, rastgele AMSI arayüzleri veya derlemeleri için genel bir ofset değildir. Daha önce gözlemlenen aşamalar [imzalı AppDomainManager yan yükleyici yüklemesi](windows-local-privilege-escalation/dll-hijacking/#signed-appdomainmanager-type-as-a-configuration-file-gadget) ve [RESX serileştirmesinin kaldırılması](../pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.md#resx-resource-parsing-to-binaryformatter-and-xaml).<sup>[[51]](#references)</sup>
 
 Gözlemlenen saplama baytları `41 C7 00 01 00 00 00 33 C0 C3` şeklindedir: `r8` içindeki sonuç işaretçisine **1** yazar ve `eax` içinde **0** döndürür. Dolayısıyla, tarama sonucunun `AMSI_RESULT_CLEAN` (0) olduğu yönündeki bildirilen iddia, `S_OK` dönüş değerini çıktı enum değeriyle karıştırır. Belgelenen `AMSI_RESULT` sıralamasında **1** sonucu `AMSI_RESULT_NOT_DETECTED` değeridir; yine de algılama eşiğinin altındadır.<sup>[[51]](#references)[[52]](#references)[[53]](#references)</sup>
 
-### <span class="translation-source-anchor" id="amsidll-yüklenmesini-engelleyerek-amsiyi-engelleme-ldrloaddll-hook"></span><span class="translation-source-anchor" id="blocking-amsi-by-preventing-amsidll-load-ldrloaddll-hook"></span>amsi.dll yüklemesini engelleyerek AMSI'yi devre dışı bırakma (LdrLoadDll kancası)
+### <span class="translation-source-anchor" id="blocking-amsi-by-preventing-amsidll-load-ldrloaddll-hook"></span>amsi.dll yüklemesini engelleyerek AMSI'yi devre dışı bırakma (LdrLoadDll kancası)
 
 AMSI yalnızca `amsi.dll` geçerli sürece yüklendikten sonra başlatılır. Sağlam ve dilden bağımsız bir atlatma yöntemi, istenen modül `amsi.dll` olduğunda hata döndüren bir kullanıcı modu kancasını `ntdll!LdrLoadDll` üzerine yerleştirmektir. Bunun sonucunda AMSI hiç yüklenmez ve bu süreçte hiçbir tarama gerçekleşmez.<sup>[[23]](#references)</sup>
 
@@ -428,7 +428,7 @@ PowerShell 2. sürümünü kullanırsanız AMSI yüklenmez; böylece betiklerini
 powershell.exe -version 2
 ```
 
-## <span class="translation-source-anchor" id="ps-günlük-kaydı"></span><span class="translation-source-anchor" id="ps-logging"></span>PS Günlüğü
+## <span class="translation-source-anchor" id="ps-logging"></span>PS Günlüğü
 
 PowerShell günlüğü, bir sistemde çalıştırılan tüm PowerShell komutlarını kaydetmenizi sağlayan bir özelliktir. Denetim ve sorun giderme açısından yararlı olabilir; ancak **tespit edilmekten kaçınmak isteyen saldırganlar için bir sorun da oluşturabilir**.
 
@@ -502,7 +502,7 @@ Dönüşümün **üretilen her dönüş talimatını** kapsaması ve x86 yerleş
 
 `X86AsmPrinter::emitFunctionBodyStart()` ve `emitFunctionBodyEnd()` fonksiyon başına düşen yardımcı kodları üretirken, `emitEndOfAsmFile()` işleyiciyi üretir. Yayım aşamaları arasında paylaşılan semboller, önsözdeki bir dallanmanın daha sonra gelen sonsöze hedeflenmesini sağlar; elle bir yakın `je` üretirken `0F 84` baytlarının ardından dört baytlık MC ifadesi `target - address_after_je` yazılır. İşleyiciye yönelik çağrılar ve atlamalar bunun yerine `MCInst` nesneleri (`CALL64pcrel32` ve `JMP_1`) olarak üretilebilir. Bir geçiş, hiçbir değişiklik yapmadığı seçilmemiş bir işlev için `false` döndürmelidir; PoC bu durumda yanlışlıkla `true` döndürür.<sup>[[38]](#references)[[39]](#references)</sup>
 
-#### <span class="translation-source-anchor" id="metadata-ve-pre-crt-initialization"></span><span class="translation-source-anchor" id="metadata-and-pre-crt-initialization"></span>Meta veriler ve CRT öncesi başlatma
+#### <span class="translation-source-anchor" id="metadata-and-pre-crt-initialization"></span>Meta veriler ve CRT öncesi başlatma
 
 PoC, bir XOR anahtarını ve yükleyici tarafından yeniden konumlandırılmış bir işlev işaretçisi ile çalışma zamanı uzunluğunu içeren 16 baytlık kayıtları `.funcmeta` içine yerleştirir. C alanı `uint32_t` olsa da işleyici, kayıt içindeki `+8` ofsetinde bir QWORD'a erişerek uzunluğu ve dolgu baytlarını tüketir ve kayıtlar arasında `0x10` bayt ilerler. PE bölüm adları yalnızca sekiz bayt yer kaplar; bu nedenle çalışma zamanı araması `.funcmet` adını görür. Harici bir yamalayıcı, yürütülebilir bir `.stub` ekler, eski giriş noktası RVA'sını bu yardımcı koda kaydeder ve `AddressOfEntryPoint` değerini değiştirir; PIC yardımcı kodu görüntü tabanını `gs:[0x60]` → `[PEB+0x10]` üzerinden alır, PE32+ içe aktarımlarını tarayarak önceden içe aktarılmış bir `VirtualProtect` işlevini çözümler ve CRT'den önce çalışır.<sup>[[38]](#references)[[39]](#references)</sup>
 
@@ -510,7 +510,7 @@ Başlatma, `gs:[0xE8]` konumuna bir sentinel değeri yazar ve tüm meta veri iş
 
 Normal bir çağrı sırasında önsöz, gövdenin kodunu çözmek için aynı simetrik işleyiciyi çağırır. Son yol eklenmiş sonsöze düşerken, daha önceki her dönüş doğrudan paylaşılan işleyiciye atlar. Normal sonsözde de `call` yerine `jmp handler` kullanılır; böylece yeniden maskelemenin ardından işleyicinin `ret` komutu özgün çağıranın dönüş adresini tüketir ve işlev sonucunu `RAX` yazmacında korur.<sup>[[38]](#references)[[39]](#references)</sup>
 
-#### <span class="translation-source-anchor" id="masking-primitive-ve-analiz-göstergeleri"></span><span class="translation-source-anchor" id="masking-primitive-and-analysis-indicators"></span>Maskeleme ilkeli ve analiz göstergeleri
+#### <span class="translation-source-anchor" id="masking-primitive-and-analysis-indicators"></span>Maskeleme ilkeli ve analiz göstergeleri
 
 İşleyici geçerli kaydı bulur, sabit ve görünür önsözü (bu derlemede `0x46` bayt) atlar, kalan kısmın korumasını `PAGE_EXECUTE_READWRITE` olarak değiştirir, düşük anahtar baytını kullanarak baytları tek tek XOR'lar ve ardından korumayı `PAGE_EXECUTE_READ` olarak ayarlar. Dolayısıyla aynı döngü girişte kodu çözer, her normal çıkışta ise kodlar.<sup>[[38]](#references)[[39]](#references)</sup>
 
@@ -650,7 +650,7 @@ uint32_t version_VerQueryValueW_v2(uint64_t block, uint64_t subblock,
 }
 ```
 
-### <span class="translation-source-anchor" id="sınırlamalar-ve-tespit-pivotları"></span><span class="translation-source-anchor" id="limitations-and-detection-pivots"></span>Sınırlamalar ve tespit ipuçları
+### <span class="translation-source-anchor" id="limitations-and-detection-pivots"></span>Sınırlamalar ve tespit ipuçları
 
 Yansıma kullanımının yoğun olduğu kodlar, dinamik derleme yükleme, gelişigüzel yerel geri çağrılar ve WASM belleğine döndürülen karmaşık x64 yapıları için hâlâ araca özel yamalar gerekebilir veya bunlar tamamen başarısız olabilir. Genel WASI Preview 2 soketleri de işlevsiz taslaklara ulaşabilir; bu nedenle desteklenen araçlar protokole özgü ana bilgisayar katmanlarını kullanır. Özelliklerin eşdeğer olduğunu varsaymak yerine her komutu yerel bir derlemeyle doğrulayın.<sup>[[44]](#references)[[45]](#references)</sup>
 
@@ -695,7 +695,7 @@ Bunu önlemek için Windows, güvenlik süreçlerinin belirteçlerine dış sür
 4. Sağlanan komutu gerekli değişiklikleri yaparak çalıştırın: `"%PROGRAMFILES(X86)%\Google\Chrome Remote Desktop\CurrentVersion\remoting_start_host.exe" --code="YOUR_UNIQUE_CODE" --redirect-url="https://remotedesktop.google.com/_/oauthredirect" --name=%COMPUTERNAME% --pin=111111` (`--pin` parametresi, grafik arayüzü kullanmadan PIN'i ayarlar).
  
 
-## <span class="translation-source-anchor" id="gelişmiş-evasion"></span><span class="translation-source-anchor" id="advanced-evasion"></span>Gelişmiş Kaçınma
+## <span class="translation-source-anchor" id="advanced-evasion"></span>Gelişmiş Kaçınma
 
 {{#ref}}
 virtualized-payload-execution.md
@@ -721,7 +721,7 @@ https://www.youtube.com/watch?v=IbA7Ung39o4
 
 ## <span class="translation-source-anchor" id="old-techniques"></span>**Eski Teknikler**
 
-### <span class="translation-source-anchor" id="defenderın-hangi-bölümleri-kötü-amaçlı-bulduğunu-kontrol-etme"></span><span class="translation-source-anchor" id="check-which-parts-defender-finds-as-malicious"></span>**Defender'ın hangi bölümleri kötü amaçlı olarak algıladığını kontrol edin**
+### <span class="translation-source-anchor" id="check-which-parts-defender-finds-as-malicious"></span>**Defender'ın hangi bölümleri kötü amaçlı olarak algıladığını kontrol edin**
 
 [**ThreatCheck**](https://github.com/rasta-mouse/ThreatCheck)’i kullanarak, **ikili dosyanın bölümlerini** , **Defender’ın hangi bölümünü** kötü amaçlı olarak algıladığını bulana kadar kaldırabilir ve sizin için parçalara ayırabilirsiniz.\
 **Aynı işi yapan başka bir araç da** [**avred**](https://github.com/dobin/avred); hizmeti sunan açık web sürümü [**https://avred.r00ted.ch/**](https://avred.r00ted.ch/)
@@ -801,11 +801,11 @@ C:\Windows\Microsoft.NET\Framework\v4.0.30319\msbuild.exe payload.xml
 
 **Güncel Defender işlemi çok hızlı bir şekilde sonlandıracaktır.**
 
-### <span class="translation-source-anchor" id="kendi-reverse-shellimizi-derleme"></span><span class="translation-source-anchor" id="compiling-our-own-reverse-shell"></span>Kendi ters kabuğumuzu derleme
+### <span class="translation-source-anchor" id="compiling-our-own-reverse-shell"></span>Kendi ters kabuğumuzu derleme
 
 https://medium.com/@Bank_Security/undetectable-c-c-reverse-shells-fab4c0ec4f15
 
-#### <span class="translation-source-anchor" id="ilk-c-revershell"></span><span class="translation-source-anchor" id="first-c-revershell"></span>İlk C# ters kabuk
+#### <span class="translation-source-anchor" id="first-c-revershell"></span>İlk C# ters kabuk
 
 Şununla derleyin:
 
@@ -934,7 +934,7 @@ i686-w64-mingw32-g++ prometheus.cpp -o prometheus.exe -lws2_32 -s -ffunction-sec
 - [http://www.labofapenetrationtester.com/2016/05/practical-use-of-javascript-and-com-for-pentesting.html](http://www.labofapenetrationtester.com/2016/05/practical-use-of-javascript-and-com-for-pentesting.html)
 - [http://niiconsulting.com/checkmate/2018/06/bypassing-detection-for-a-reverse-meterpreter-shell/](http://niiconsulting.com/checkmate/2018/06/bypassing-detection-for-a-reverse-meterpreter-shell/)
 
-### <span class="translation-source-anchor" id="injector-oluşturmak-için-python-kullanımı-örneği"></span><span class="translation-source-anchor" id="using-python-for-build-injectors-example"></span>Derleme enjeksiyonları için Python kullanma örneği:
+### <span class="translation-source-anchor" id="using-python-for-build-injectors-example"></span>Derleme enjeksiyonları için Python kullanma örneği:
 
 - [https://github.com/cocomelonc/peekaboo](https://github.com/cocomelonc/peekaboo)
 
@@ -969,9 +969,9 @@ https://github.com/praetorian-code/vulcan
 
 - [https://github.com/Seabreg/Xeexe-TopAntivirusEvasion](https://github.com/Seabreg/Xeexe-TopAntivirusEvasion)
 
-## <span class="translation-source-anchor" id="kendi-savunmasız-sürücünü-getir-byovd--kernel-alanından-avedryi-devre-dışı-bırakma"></span><span class="translation-source-anchor" id="bring-your-own-vulnerable-driver-byovd--killing-avedr-from-kernel-space"></span>Kendi Güvenlik Açığı Bulunan Sürücünüzü Getirin (BYOVD) – Çekirdek Alanından AV/EDR’yi Devre Dışı Bırakma
+## <span class="translation-source-anchor" id="bring-your-own-vulnerable-driver-byovd--killing-avedr-from-kernel-space"></span>Kendi Güvenlik Açığı Bulunan Sürücünüzü Getirin (BYOVD) – Çekirdek Alanından AV/EDR’yi Devre Dışı Bırakma
 
-Storm-2603, fidye yazılımını bırakmadan önce uç nokta korumalarını devre dışı bırakmak için **Antivirus Terminator** olarak bilinen küçük bir konsol yardımcı programından yararlandı. Araç, **kendine ait güvenlik açığı bulunan ancak *imzalı* bir sürücü** getiriyor ve bu sürücüyü, Korunan İşlem Hafif (PPL) AV hizmetlerinin bile engelleyemediği ayrıcalıklı çekirdek işlemlerini gerçekleştirmek için kötüye kullanıyor.<sup>[[12]](#references)</sup>
+Storm-2603, fidye yazılımını bırakmadan önce uç nokta korumalarını devre dışı bırakmak için **Antivirus Terminator** olarak bilinen küçük bir konsol yardımcı programından yararlandı. Araç, **kendi savunmasız ancak imzalı sürücüsünü** beraberinde getirir ve bunu, Korunan Süreç Hafif (PPL) AV hizmetlerinin bile engelleyemediği ayrıcalıklı çekirdek işlemlerini gerçekleştirmek için kötüye kullanır.<sup>[[12]](#references)</sup>
 
 Önemli çıkarımlar
 1. **İmzalı sürücü**: Diske bırakılan dosya `ServiceMouse.sys` olsa da ikili dosya, Antiy Labs’ın “System In-Depth Analysis Toolkit” ürünündeki yasal olarak imzalanmış `AToolsKrnl64.sys` sürücüsüdür. Sürücü geçerli bir Microsoft imzası taşıdığından, Sürücü İmza Zorlaması (DSE) etkin olsa bile yüklenir.
@@ -1007,7 +1007,7 @@ Algılama / Azaltma
 • Yeni *çekirdek* hizmetlerinin oluşturulmasını izleyin; dünya tarafından yazılabilir bir dizinden yüklenen veya izin verilenler listesinde bulunmayan bir sürücü için uyarı oluşturun.
 •  Özel aygıt nesnelerine yönelik kullanıcı modu tanıtıcılarını ve ardından gelen şüpheli `DeviceIoControl` çağrılarını izleyin.
 
-### <span class="translation-source-anchor" id="diskteki-binaryleri-yamayarak-zscaler-client-connector-posture-kontrollerini-atlatma"></span><span class="translation-source-anchor" id="bypassing-zscaler-client-connector-posture-checks-via-on-disk-binary-patching"></span>Diskteki İkili Dosyayı Yamayarak Zscaler Client Connector’ın Duruş Denetimlerini Atlatma
+### <span class="translation-source-anchor" id="bypassing-zscaler-client-connector-posture-checks-via-on-disk-binary-patching"></span>Diskteki İkili Dosyayı Yamayarak Zscaler Client Connector’ın Duruş Denetimlerini Atlatma
 
 Zscaler’ın **Client Connector** uygulaması, cihaz duruşu kurallarını yerel olarak uygular ve sonuçları diğer bileşenlere iletmek için Windows RPC’ye güvenir. İki zayıf tasarım tercihi, tam bir atlatmayı mümkün kılar:
 
@@ -1047,7 +1047,7 @@ with open("ZSATrayManager.exe", "r+b") as f:
 
 Bu vaka incelemesi, yalnızca istemci tarafında alınan güven kararlarının ve basit imza denetimlerinin birkaç baytlık yamayla nasıl aşılabileceğini gösteriyor.
 
-## <span class="translation-source-anchor" id="microsoft-defender-btrsys-güvenilir-işlevselliğinin-kötüye-kullanımı"></span><span class="translation-source-anchor" id="microsoft-defender-btrsys-trusted-functionality-abuse"></span>Microsoft Defender `BTR.sys` güvenilir işlevselliğinin kötüye kullanılması
+## <span class="translation-source-anchor" id="microsoft-defender-btrsys-trusted-functionality-abuse"></span>Microsoft Defender `BTR.sys` güvenilir işlevselliğinin kötüye kullanılması
 
 Defender'ın **Önyükleme Sırasında Kaldırma** sürücüsü, klasik BYOVD'ye yararlı bir karşı örnektir. `BTR.sys`, bellek bozulması hatası ve IOCTL arayüzü olmayan, Microsoft tarafından imzalanmış meşru bir düzeltme bileşenidir; yönetici erişimi ve `SeLoadDriverPrivilege` ayrıcalığı elde edildikten sonra bir operatör, bunun yerine sürücünün özel düzeltme işlemini taklit ederek tasarlanmış Ring-0 dosya/kayıt defteri işlemlerini gerçekleştirebilir. Bu, **ilk erişim veya ayrıcalık yükseltme değil, ihlal sonrası AV/EDR etkisizleştirme yöntemidir**; ayrıca dikkat çeken bir üçüncü taraf sürücüyü sisteme aktarmak yerine sürücü, hedefin kendi `MpEngine.dll` dosyasındaki `BOOTTIMETOOL` kaynağından çıkarılabilir.<sup>[[36]](#references)</sup>
 
@@ -1079,7 +1079,7 @@ Kabul edilen eylem kimlikleri aşağıdaki çekirdek ilkellerini açığa çıka
 
 5\. ve 6. eylemlerde, kablo üzerindeki anahtar/değer ayıracı **art arda gelen iki ters eğik çizgidir**; alışılmış biçimde yazılmış bir yol doğru şekilde ayrıştırılmaz. Geri bildirim dosyası büyük ölçüde isteği yansıtır, ancak her öğenin ilk dört veri baytı, elde edilen `NTSTATUS` değerine dönüşür. Başında bayrak alanı bulunmayan 1. ve 2. eylemlerde BTR, bu durum koduna yer açmak için yolu dört ayrılmış sondaki bayta kaydırır.<sup>[[36]](#references)</sup>
 
-### <span class="translation-source-anchor" id="btr_cli-iş-akışı-ve-erken-önyükleme-aralığı"></span><span class="translation-source-anchor" id="btr_cli-workflow-and-early-boot-window"></span>`BTR_CLI` iş akışı ve erken önyükleme penceresi
+### <span class="translation-source-anchor" id="btr_cli-workflow-and-early-boot-window"></span>`BTR_CLI` iş akışı ve erken önyükleme penceresi
 
 [`BTR_CLI`](https://github.com/Dump-GUY/BTR_CLI), zincirin tamamını uygular: yerel Defender'dan `BTR.sys` dosyasını çıkarır, `<random>.sys:changelist` ve bir geri bildirim akışı oluşturur, zincirleme eylemleri serileştirir, sağlama toplamlarını hesaplar ve şifreler, hizmet kayıt defteri anahtarını doğrudan oluşturur, ardından `NtLoadDriver` çağrısını `-trigger now` için yapar veya `-trigger boot` için bunu sistem başlangıcında çalışan bir sürücü olarak bırakır. Kayıt defterini doğrudan hazırlamak, normal SCM `CreateServiceW` yolunu atlar ve bu nedenle hizmet yükleme Olay Kimliği 7045'i **oluşturmaz** . Önyükleme sırasında tetiklenen yapıtlar daha sonra `BTR_CLI.exe -cleanup <service_name>`.<sup>[[36]](#references)[[37]](#references)</sup> ile kaldırılabilir
 
@@ -1105,7 +1105,7 @@ Yalnızca imzaya dayalı kurallar ve Microsoft'un savunmasız sürücü engellem
 - **Sysmon 11 -> 23:** `\SystemRoot\Temp\BootClean.log` dosyasının `System`/PID 4 tarafından kısa süre içinde oluşturulup silinmesini uyarı olarak bildirin.
 - `SeLoadDriverPrivilege` atamasını/etkinleştirilmesini kısıtlayın ve denetleyin; bir güvenlik aracı sürücüsü `cmd.exe`, PowerShell veya bilinmeyen bir işlem tarafından hazırlanmışsa yalnızca Microsoft imzası güven için yeterli değildir.
 
-## <span class="translation-source-anchor" id="lolbinlerle-avedrye-müdahale-etmek-için-protected-process-light-ppl-kötüye-kullanımı"></span><span class="translation-source-anchor" id="abusing-protected-process-light-ppl-to-tamper-avedr-with-lolbins"></span>LOLBIN'lerle AV/EDR'ye Müdahale Etmek İçin Protected Process Light (PPL) Özelliğini Kötüye Kullanma
+## <span class="translation-source-anchor" id="abusing-protected-process-light-ppl-to-tamper-avedr-with-lolbins"></span>LOLBIN'lerle AV/EDR'ye Müdahale Etmek İçin Protected Process Light (PPL) Özelliğini Kötüye Kullanma
 
 Protected Process Light (PPL), yalnızca eşit veya daha yüksek koruma düzeyindeki süreçlerin birbirlerine müdahale edebilmesini sağlayan bir imzalayan/düzey hiyerarşisi uygular. Saldırgan açısından, PPL etkin bir ikili dosyayı meşru biçimde başlatabilir ve bağımsız değişkenlerini denetleyebilirseniz, günlük kaydı gibi zararsız işlevleri kısıtlı bir AV/EDR tarafından kullanılan korumalı dizinlere yazmak için PPL destekli bir ilkel.<sup>[[16]](#references)[[17]](#references)[[18]](#references)[[19]](#references)[[20]](#references)</sup>
 
@@ -1172,7 +1172,7 @@ Azaltıcı önlemler
 - Defender kurcalama korumasının ve erken başlatma korumalarının etkin olduğundan emin olun; ikili dosya bozulmasına işaret eden başlangıç hatalarını araştırın.
 - Ortamınızla uyumluysa, güvenlik araçlarının bulunduğu birimlerde 8.3 kısa ad oluşturmayı devre dışı bırakmayı değerlendirin (kapsamlı biçimde test edin).
 
-## <span class="translation-source-anchor" id="platform-sürüm-klasörü-symlink-hijacki-yoluyla-microsoft-defenderı-sabote-etme"></span><span class="translation-source-anchor" id="tampering-microsoft-defender-via-platform-version-folder-symlink-hijack"></span>Platform Sürüm Klasörü Sembolik Bağlantı Ele Geçirmesiyle Microsoft Defender'a Müdahale Etme
+## <span class="translation-source-anchor" id="tampering-microsoft-defender-via-platform-version-folder-symlink-hijack"></span>Platform Sürüm Klasörü Sembolik Bağlantı Ele Geçirmesiyle Microsoft Defender'a Müdahale Etme
 
 Windows Defender, çalışacağı platformu şu konumun altındaki alt klasörleri listeleyerek seçer:
 - `C:\ProgramData\Microsoft\Windows Defender\Platform\`
@@ -1220,7 +1220,7 @@ rmdir "C:\ProgramData\Microsoft\Windows Defender\Platform\5.18.25070.5-0"
 > [!TIP]
 > Bu tekniğin tek başına ayrıcalık yükseltme sağlamadığını; yönetici hakları gerektirdiğini unutmayın.
 
-## <span class="translation-source-anchor" id="pic-ile-apiiat-hooking--call-stack-spoofing-crystal-kit-tarzı"></span><span class="translation-source-anchor" id="apiiat-hooking--call-stack-spoofing-with-pic-crystal-kit-style"></span>PIC ile API/IAT Kancalama + Çağrı Yığını Sahteciliği (Crystal Kit tarzı)
+## <span class="translation-source-anchor" id="apiiat-hooking--call-stack-spoofing-with-pic-crystal-kit-style"></span>PIC ile API/IAT Kancalama + Çağrı Yığını Sahteciliği (Crystal Kit tarzı)
 
 Kırmızı ekipler, çalışma zamanı kaçınma mekanizmalarını C2 implantından çıkarıp hedef modülün içine taşıyabilir; bunun için modülün İçeri Aktarma Adres Tablosu'na (IAT) kanca takar ve seçili API'leri saldırganın denetimindeki konumdan bağımsız koda (PIC) yönlendirir. Bu yaklaşım, kaçınma yöntemlerini birçok kitin sunduğu sınırlı API kümesinin (ör. CreateProcessA) ötesine taşır ve aynı korumaları BOF'lara ve istismar sonrası DLL'lere de genişletir.<sup>[[3]](#references)[[4]](#references)[[5]](#references)</sup>
 
@@ -1273,7 +1273,7 @@ Algılama/DFIR değerlendirmeleri
 
 ## <span class="translation-source-anchor" id="import-time-iat-hooking--sleep-obfuscation-crystal-palacepico"></span>İçe Aktarma Sırasında IAT Kancalama + Uyku Gizleme (Crystal Palace/PICO)
 
-### <span class="translation-source-anchor" id="resident-pico-aracılığıyla-import-time-iat-hookları"></span><span class="translation-source-anchor" id="import-time-iat-hooks-via-a-resident-pico"></span>Yerleşik bir PICO üzerinden içe aktarma sırasında IAT kancaları
+### <span class="translation-source-anchor" id="import-time-iat-hooks-via-a-resident-pico"></span>Yerleşik bir PICO üzerinden içe aktarma sırasında IAT kancaları
 
 Yansıtmalı bir yükleyiciyi denetliyorsanız, kancaları **sırasında** `ProcessImports()` içe aktarımlarına uygulayabilirsiniz. Bunun için yükleyicinin `GetProcAddress` işaretçisini, önce kancaları denetleyen özel bir çözümleyiciyle değiştirin:<sup>[[6]](#references)[[7]](#references)[[8]](#references)</sup>
 
@@ -1284,14 +1284,14 @@ Yansıtmalı bir yükleyiciyi denetliyorsanız, kancaları **sırasında** `Proc
 
 Böylece yükleme sonrasında yüklenen DLL'nin kod bölümüne yama uygulamadan **içe aktarma sırasında IAT yönlendirmesi** yapılır.
 
-### <span class="translation-source-anchor" id="hedef-peb-walking-kullanıyorsa-hooklanabilir-importları-zorlamak"></span><span class="translation-source-anchor" id="forcing-hookable-imports-when-the-target-uses-peb-walking"></span>Hedef PEB taraması kullandığında kancalanabilir içe aktarmaları zorlamak
+### <span class="translation-source-anchor" id="forcing-hookable-imports-when-the-target-uses-peb-walking"></span>Hedef PEB taraması kullandığında kancalanabilir içe aktarmaları zorlamak
 
 İçe aktarma sırasındaki kancalar yalnızca işlev hedefin IAT'sinde gerçekten bulunuyorsa devreye girer. Bir modül API'leri PEB taraması + karma yoluyla çözümlüyorsa (içe aktarma girdisi yoksa), yükleyicinin `ProcessImports()` yolu bu işlevi görecek şekilde gerçek bir içe aktarmayı zorlayın:
 
 - Karmalanmış dışa aktarma çözümlemesini (örn. `GetSymbolAddress(..., HASH_FUNC_WAIT_FOR_SINGLE_OBJECT)`), `&WaitForSingleObject` gibi doğrudan bir başvuruyla değiştirin.
 - Derleyici bir IAT girdisi oluşturur ve yansıtmalı yükleyici içe aktarımları çözümlerken araya girilmesini sağlar.
 
-### <span class="translation-source-anchor" id="sleep-patchlemeden-ekko-tarzı-sleepidle-obfuscation"></span><span class="translation-source-anchor" id="ekko-style-sleepidle-obfuscation-without-patching-sleep"></span>`Sleep()` üzerinde yama yapmadan Ekko tarzı uyku/boşta kalma gizleme
+### <span class="translation-source-anchor" id="ekko-style-sleepidle-obfuscation-without-patching-sleep"></span>`Sleep()` üzerinde yama yapmadan Ekko tarzı uyku/boşta kalma gizleme
 
 `Sleep` üzerinde yama yapmak yerine, implantın kullandığı **gerçek bekleme/IPC temel öğelerini** yakalayın (`WaitForSingleObject(Ex)`, `WaitForMultipleObjects`, `ConnectNamedPipe`). Uzun beklemelerde, boşta kalma sırasında bellekteki görüntüyü şifreleyen Ekko tarzı bir gizleme zinciriyle çağrıyı sarmalayın:<sup>[[31]](#references)[[27]](#references)</sup>
 
@@ -1306,7 +1306,7 @@ Tespit fikirleri (telemetri tabanlı)
 - Büyük, bitişik ve görüntü boyutundaki arabelleklerde kullanılan `advapi32!SystemFunction032`.
 - Geniş bir aralıkta `VirtualProtect` kullanımı ve ardından özel bölüm başına izinlerin geri yüklenmesi.
 
-### <span class="translation-source-anchor" id="sleep-obfuscation-gadgetları-için-runtime-cfg-kaydı"></span><span class="translation-source-anchor" id="runtime-cfg-registration-for-sleep-obfuscation-gadgets"></span>Uyku gizleme araçları için çalışma zamanında CFG kaydı
+### <span class="translation-source-anchor" id="runtime-cfg-registration-for-sleep-obfuscation-gadgets"></span>Uyku gizleme araçları için çalışma zamanında CFG kaydı
 
 CFG etkin hedeflerde, `jmp [rbx]` veya `jmp rdi` gibi işlev ortasındaki bir araca yapılan ilk dolaylı sıçrama, araç modülün CFG meta verilerinde bulunmadığından genellikle işlemin `STATUS_STACK_BUFFER_OVERRUN` ile çökmesine yol açar. Ekko/Kraken tarzı zincirleri güçlendirilmiş işlemlerde çalışır durumda tutmak için:<sup>[[30]](#references)</sup>
 
@@ -1317,7 +1317,7 @@ CFG etkin hedeflerde, `jmp [rbx]` veya `jmp rdi` gibi işlev ortasındaki bir ar
 
 Bu, ROP/JOP tarzı uyku zincirlerini “yalnızca CFG olmayan işlemlerde çalışır” durumundan çıkarıp `explorer.exe`, tarayıcılar, `svchost.exe` ve `/guard:cf` ile derlenmiş diğer uç noktalar için yeniden kullanılabilir bir temel öğeye dönüştürür.
 
-### <span class="translation-source-anchor" id="uyuyan-threadler-için-cet-safe-stack-spoofing"></span><span class="translation-source-anchor" id="cet-safe-stack-spoofing-for-sleeping-threads"></span>Uyuyan iş parçacıkları için CET güvenli yığın sahteciliği
+### <span class="translation-source-anchor" id="cet-safe-stack-spoofing-for-sleeping-threads"></span>Uyuyan iş parçacıkları için CET güvenli yığın sahteciliği
 
 `CONTEXT`'in tamamen değiştirilmesi dikkat çeker ve CET Shadow Stack sistemlerinde sorunlara yol açabilir; çünkü sahte bir `Rip` yine de donanımsal gölge yığınla eşleşmelidir. Uyku sırasında daha güvenli bir maskeleme yöntemi şöyledir:<sup>[[30]](#references)</sup>
 
@@ -1388,7 +1388,7 @@ Tespit fikirleri
 
 İşlem Parametrelerini Zehirleme (P3), klasik uzak yazma yolunu (`VirtualAllocEx` + `WriteProcessMemory`) kullanmayan bir **işlem enjeksiyonu / EDR atlatma** tekniğidir. Baytları hâlihazırda çalışan bir hedefe kopyalamak yerine, Windows’un **seçili `CreateProcessW` başlangıç parametrelerini alt işleme kopyalaması** ve bunları `PEB->ProcessParameters` içine kaydetmesi özelliğinden yararlanır. (`RTL_USER_PROCESS_PARAMETERS`).<sup>[[28]](#references)[[29]](#references)</sup>
 
-### <span class="translation-source-anchor" id="createprocessw-tarafından-kopyalanan-poisonable-carrierlar"></span><span class="translation-source-anchor" id="poisonable-carriers-copied-by-createprocessw"></span>`CreateProcessW` tarafından kopyalanan zehirlenebilir taşıyıcılar
+### <span class="translation-source-anchor" id="poisonable-carriers-copied-by-createprocessw"></span>`CreateProcessW` tarafından kopyalanan zehirlenebilir taşıyıcılar
 
 Kullanışlı taşıyıcılar:
 
@@ -1404,7 +1404,7 @@ Taşıyıcılarla ilgili pratik kısıtlamalar:
 
 Bu, normal süreç oluşturmayı **yük aktarımı ilkel işlemi** hâline getirir. Operatör, saldırganın denetimindeki başlangıç verileriyle alt süreci oluşturur ve süreçler arası kopyalamayı Windows’a yaptırır.
 
-### <span class="translation-source-anchor" id="remote-write-apileri-olmadan-remote-lookup-akışı"></span><span class="translation-source-anchor" id="remote-lookup-flow-without-remote-write-apis"></span>Uzak yazma API’leri olmadan uzaktan arama akışı
+### <span class="translation-source-anchor" id="remote-lookup-flow-without-remote-write-apis"></span>Uzak yazma API’leri olmadan uzaktan arama akışı
 
 Alt süreç oluşturulduktan sonra, kopyalanan arabelleği **salt okunur** ilkellerle bulun:
 
@@ -1444,7 +1444,7 @@ Bu, ekleme işlemleri için yaygın olarak izlenen çeşitli API’lerden kaçı
 - `CreateRemoteThread` / `NtCreateThreadEx`
 - çoğunlukla `SuspendThread` / `ResumeThread` de kullanılır
 
-### <span class="translation-source-anchor" id="null-bayt-sınırlaması-ve-aşamalı-shellcode"></span><span class="translation-source-anchor" id="null-byte-limitation-and-staged-shellcode"></span>Null bayt sınırlaması ve aşamalı kabuk kodu
+### <span class="translation-source-anchor" id="null-byte-limitation-and-staged-shellcode"></span>Null bayt sınırlaması ve aşamalı kabuk kodu
 
 Üç taşıyıcının tamamı **dize veya dize benzeri veriler** olduğundan, `0x00` içeren ham bir yük aktarım sırasında kesilir. Uygulanabilir bir çözüm, sabitleri çalışma zamanında yeniden oluşturan ve ardından istenen ikinci aşamayı yükleyen **null içermeyen bir ilk aşama** kullanmaktır.
 
@@ -1458,7 +1458,7 @@ xor rax, r15 ; result = desired value, without embedding 0x00 bytes
 
 Bu yöntem, ilk aşamanın aktarılan parametreye null bayt yerleştirmeden yığın dizeleri, API bağımsız değişkenleri, DLL yolları veya ikinci aşama kabuk kodu yükleyicisi oluşturmasını sağlar.
 
-### <span class="translation-source-anchor" id="ilk-aşamadan-stack-tabanlı-api-çağrıları"></span><span class="translation-source-anchor" id="stack-based-api-calls-from-the-first-stage"></span>İlk aşamadan yığın tabanlı API çağrıları
+### <span class="translation-source-anchor" id="stack-based-api-calls-from-the-first-stage"></span>İlk aşamadan yığın tabanlı API çağrıları
 
 İlk aşamanın `LoadLibraryA` gibi API'leri çağırması gerekiyorsa şunları yapabilir:
 
@@ -1491,7 +1491,7 @@ Etkileşimli bir konsol alt süreci, **yük aktarımı yöntemi** olarak da kull
 
 "Adlandırılmış kanal" olarak tanımlanmasına rağmen referans uygulama, bir **anonim kanal** oluşturan `CreatePipe` işlevini çağırır. Windows, anonim kanalları dahili olarak benzersiz adlara sahip kanal nesneleriyle uygular; ancak PoC ne bir `\\.\pipe\<name>` yol seçer ne de `CreateNamedPipe` çağrısı yapar. Varsayılan güvenlik tanımlayıcısıyla devralınabilir tanıtıcılar oluşturur, okuma tanıtıcısını `STARTUPINFO.hStdInput` içine yerleştirir, `STARTF_USESTDHANDLES` ayarını yapar ve tanıtıcı devralma etkin olarak yeni bir alt süreç başlatır. Bu nedenle bu PoC, sağlanan konsol yürütülebilir dosyasını başlatır; boru hattını mevcut bir sürece bağlamaz.<sup>[[41]](#references)[[42]](#references)[[43]](#references)</sup>
 
-### <span class="translation-source-anchor" id="referans-iş-akışı"></span><span class="translation-source-anchor" id="reference-workflow"></span>Örnek iş akışı
+### <span class="translation-source-anchor" id="reference-workflow"></span>Örnek iş akışı
 
 Uygulama şu adımları izler:<sup>[[41]](#references)</sup>
 
@@ -1510,7 +1510,7 @@ Sağlanan uygulama x64'e özeldir: `CONTEXT.Rip` değerini değiştirir ve göm�
 
 Küçük yerel yardımcı programlar ve yük derleme örüntüleri için [Windows C Payloads](windows-local-privilege-escalation/windows-c-payloads.md) sayfasına bakın.
 
-## <span class="translation-source-anchor" id="shellcode-kullanmadan-thread-pool-callback-dll-injection-dllparty"></span><span class="translation-source-anchor" id="thread-pool-callback-dll-injection-without-shellcode-dllparty"></span>Kabuk kodu kullanmadan iş parçacığı havuzu geri çağırım DLL enjeksiyonu (DLLParty)
+## <span class="translation-source-anchor" id="thread-pool-callback-dll-injection-without-shellcode-dllparty"></span>Kabuk kodu kullanmadan iş parçacığı havuzu geri çağırım DLL enjeksiyonu (DLLParty)
 
 DLLParty, enjekte edilmiş bir geri çağırım saplamasını yürütmek yerine mevcut bir hedef çalışan iş parçacığının `LoadLibraryA` çağırmasını sağlayacak şekilde PoolParty tarzı iş parçacığı havuzu enjeksiyonunu uyarlar. Dağıtım ilkeli, hedef havuzun G/Ç tamamlama bağlantı noktasına kuyruğa alınan bir `TP_DIRECT` tamamlamasıdır. Bu yöntem süreç izinlerini aşmaz: PoC, `OpenProcess(PROCESS_ALL_ACCESS)` çağrısını yapar ve hedef belleğin okunabilir/yazılabilir olmasını, ayrıca çalışan fabrikası ve tamamlama bağlantı noktası tanıtıcılarının çoğaltılabilir olmasını gerektirir.<sup>[[46]](#references)[[47]](#references)</sup>
 
@@ -1525,11 +1525,11 @@ Windows x64'te çalışan, yığındaki `TP_CALLBACK_INSTANCE` nesnesine bir iş
 
 PoC bir hedef PID (`DLLParty.exe <target_pid>`) alır ve `DLLParty.cpp` içinde sabit kodlanmış bir DLL yolu kullanır; x64 yürütülebilir dosyasını derlemeden önce hedefin erişebileceği bir yol belirle. Ayrıca uzak geri çağırma olarak kendi işleminin `LoadLibraryA` adresini kullanır; bu nedenle bu adresin hedefte de geçerli olduğunu varsayar. Kod, yol uzunluğunu 0x58 baytlık öneke göre denetlemez ve çalışan dolaşımının son öğeyi indislemeden önce bir yuva bulup bulmadığını kontrol etmez. Hedef derleme için özel ofsetleri, yığın düzenini ve yazılabilir alanı yeniden doğrula. `CreateRemoteThreadEx`, kabuk kodu ve `VirtualAllocEx` kullanılmaması, işlemler arası yazma işlemlerini veya DLL yükleme telemetrisini ortadan kaldırmaz.<sup>[[46]](#references)[[47]](#references)</sup>
 
-## <span class="translation-source-anchor" id="fileless-evasion-ve-credential-theft-için-santastealer-tradecraftı"></span><span class="translation-source-anchor" id="santastealer-tradecraft-for-fileless-evasion-and-credential-theft"></span>Dosyasız Kaçınma ve Kimlik Bilgisi Hırsızlığı için SantaStealer Taktikleri
+## <span class="translation-source-anchor" id="santastealer-tradecraft-for-fileless-evasion-and-credential-theft"></span>Dosyasız Kaçınma ve Kimlik Bilgisi Hırsızlığı için SantaStealer Taktikleri
 
 SantaStealer (BluelineStealer olarak da bilinir), modern bilgi hırsızlarının AV atlatmayı, analiz karşıtı yöntemleri ve kimlik bilgilerine erişimi tek bir iş akışında nasıl birleştirdiğini gösterir.<sup>[[24]](#references)</sup>
 
-### <span class="translation-source-anchor" id="keyboard-layout-gating-ve-sandbox-delay"></span><span class="translation-source-anchor" id="keyboard-layout-gating--sandbox-delay"></span>Klavye düzenine göre filtreleme ve sanal alanda gecikme
+### <span class="translation-source-anchor" id="keyboard-layout-gating--sandbox-delay"></span>Klavye düzenine göre filtreleme ve sanal alanda gecikme
 
 - Bir yapılandırma bayrağı (`anti_cis`), yüklü klavye düzenlerini `GetKeyboardLayoutList` aracılığıyla listeler. Kiril alfabesi kullanan bir düzen bulunursa örnek, boş bir `CIS` işaretçisi bırakır ve hırsızlık modüllerini çalıştırmadan önce sonlanır; böylece hariç tutulan bölgelerde hiçbir zaman etkinleşmezken tehdit avcılığı için bir iz bırakır.
 
@@ -1551,14 +1551,14 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - A varyantı işlem listesini dolaşır, her adı özel bir döngüsel sağlama toplamıyla özetler ve sonucu hata ayıklayıcılar/sanal alanlar için gömülü engelleme listeleriyle karşılaştırır; bilgisayar adı üzerinde de sağlama toplamını yineler ve `C:\analysis` gibi çalışma dizinlerini denetler.
 - B varyantı sistem özelliklerini (asgari işlem sayısı, yakın zamandaki çalışma süresi) inceler, VirtualBox eklentilerini saptamak için `OpenServiceA("VBoxGuest")` çağrısını yapar ve tek adımlı yürütmeyi fark etmek amacıyla uyku aralıklarının çevresinde zamanlama denetimleri gerçekleştirir. Herhangi bir eşleşme, modüller başlatılmadan önce işlemi durdurur.
 
-### <span class="translation-source-anchor" id="fileless-yardımcı--çift-chacha20-reflective-loading"></span><span class="translation-source-anchor" id="fileless-helper--double-chacha20-reflective-loading"></span>Dosyasız yardımcı modül + çift ChaCha20 yansıtmalı yükleme
+### <span class="translation-source-anchor" id="fileless-helper--double-chacha20-reflective-loading"></span>Dosyasız yardımcı modül + çift ChaCha20 yansıtmalı yükleme
 
 - Birincil DLL/EXE, diske bırakılan veya belleğe elle eşlenen bir Chromium kimlik bilgisi yardımcı modülü içerir; dosyasız mod, içe aktarımları/yeniden konumlandırmaları kendi başına çözümler, bu nedenle yardımcı modüle ait hiçbir dosya izi yazılmaz.
 - Bu yardımcı modül, ikinci aşama DLL'sini ChaCha20 ile iki kez şifrelenmiş olarak saklar (iki adet 32 baytlık anahtar + 12 baytlık nonce). Her iki şifre çözme geçişinin ardından, ikili veriyi yansıtmalı olarak yükler (`LoadLibrary` olmadan) ve [ChromElevator](https://github.com/xaitax/Chrome-App-Bound-Encryption-Decryption)'dan türetilmiş `ChromeElevator_Initialize/ProcessAllBrowsers/Cleanup` dışa aktarma işlevlerini çağırır.<sup>[[25]](#references)</sup>
 - ChromElevator yordamları, canlı bir Chromium tarayıcısına kod enjekte etmek için doğrudan sistem çağrılarıyla yansıtmalı işlem boşaltma yöntemini kullanır, AppBound Encryption anahtarlarını devralır ve ABE güçlendirmesine rağmen SQLite veritabanlarından parolaları/çerezleri/kredi kartı bilgilerini doğrudan çözer.
 
 
-### <span class="translation-source-anchor" id="modüler-bellek-içi-toplama-ve-parçalı-http-exfil"></span><span class="translation-source-anchor" id="modular-in-memory-collection--chunked-http-exfil"></span>Modüler bellek içi koleksiyon ve parçalı HTTP ile dışarı sızdırma
+### <span class="translation-source-anchor" id="modular-in-memory-collection--chunked-http-exfil"></span>Modüler bellek içi koleksiyon ve parçalı HTTP ile dışarı sızdırma
 
 - `create_memory_based_log`, genel `memory_generators` işlev işaretçisi tablosunda dolaşır ve etkinleştirilmiş her modül için (Telegram, Discord, Steam, ekran görüntüleri, belgeler, tarayıcı uzantıları vb.) bir iş parçacığı başlatır. Her iş parçacığı sonuçları paylaşılan arabellek yazıp yaklaşık 45 saniyelik birleştirme süresinin ardından dosya sayısını bildirir.
 - İşlem tamamlanınca her şey statik olarak bağlanmış `miniz` kitaplığıyla `%TEMP%\\Log.zip` olarak sıkıştırılır. Ardından `ThreadPayload1`, 15 saniye bekler ve arşivi 10 MB'lık parçalar hâlinde HTTP POST ile `http://<C2>:6767/upload` adresine gönderir; tarayıcıya ait bir `multipart/form-data` sınırını (`----WebKitFormBoundary***`) taklit eder. Her parçaya `User-Agent: upload`, `auth: <build_id>`, isteğe bağlı `w: <campaign_tag>` eklenir; son parçaya ise C2'nin yeniden birleştirmenin tamamlandığını anlaması için `complete: true` eklenir.

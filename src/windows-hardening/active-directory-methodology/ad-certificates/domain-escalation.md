@@ -411,7 +411,7 @@ Certipy v4.0.0 - by Oliver Lyak (ly4k)
 
 Klasik ESC7 kötüye kullanımlarına (EDITF özniteliklerini etkinleştirme veya bekleyen istekleri onaylama) ek olarak, **Certify 2.0** , Enterprise CA üzerinde yalnızca *Manage Certificates* (diğer adıyla **Certificate Manager / Officer**) rolünü gerektiren yepyeni bir saldırı olanağını ortaya çıkardı.<sup>[[3]](#references)</sup>
 
-`ICertAdmin::SetExtension` RPC yöntemi, *Manage Certificates* yetkisine sahip herhangi bir sorumlu tarafından yürütülebilir.  Yöntem geleneksel olarak meşru CA'lar tarafından **bekleyen** isteklerin uzantılarını güncellemek için kullanılırken, bir saldırgan bu yöntemi kötüye kullanarak onay bekleyen bir isteğe ***varsayılan olmayan* bir sertifika uzantısı** (örneğin `1.1.1.1` gibi özel bir *Sertifika Verme İlkesi* OID'si) ekleyebilir.
+`ICertAdmin::SetExtension` RPC yöntemi, *Manage Certificates* yetkisine sahip herhangi bir sorumlu tarafından yürütülebilir.  Yöntem geleneksel olarak meşru CA’lar tarafından **bekleyen** isteklerdeki uzantıları güncellemek için kullanılırken, bir saldırgan bunu, onay bekleyen bir isteğe (örneğin `1.1.1.1` gibi özel bir Certificate Issuance Policy OID’si) **varsayılan olmayan bir sertifika uzantısı eklemek** için kötüye kullanabilir.
 
 Hedeflenen şablon bu uzantı için **varsayılan bir değer tanımlamadığından**, istek sonunda verildiğinde CA, saldırganın denetimindeki değerin üzerine yazmaz.  Dolayısıyla ortaya çıkan sertifika, saldırganın seçtiği ve şunları sağlayabilecek bir uzantı içerir:
 
@@ -434,7 +434,7 @@ Kısacası, daha önce ESC7'nin “daha az güçlü” tarafı olarak görülen 
                      --request-id 1337 \
                      --set-extension "1.1.1.1=DER,10,01 01 00 00"  # fake issuance-policy OID
    ```
-   *Şablon *Certificate Issuance Policies* uzantısını zaten tanımlamıyorsa, yukarıdaki değer sertifika verildikten sonra da korunur.*
+   Şablon Certificate Issuance Policies uzantısını zaten tanımlamıyorsa, yukarıdaki değer sertifika verildikten sonra da korunur.
 
 3. **İsteği verin** (rolünüzde ayrıca *Manage Certificates* onay hakları varsa) veya bir operatörün onaylamasını bekleyin.  Sertifika verildikten sonra indirin:
    ```powershell
@@ -856,7 +856,7 @@ ESC14, Active Directory'deki (AD) **açık sertifika eşlemelerini** , özellikl
 - **Tarihsel/koşullu ön koşul**: Hedefte `altSecurityIdentities` içinde zayıf bir X509RFC822 eşlemesi vardır, saldırgan bir kayıt sahibinin `mail` özniteliğini düzenleyebilir, ve uygun bir şablon, çakışan bir SID bağlaması olmaksızın söz konusu e-posta adresini istemci kimlik doğrulama sertifikasına dahil eder. Kimlik doğrulama için ayrıca zayıf eşlemeyi hâlâ kabul eden bir ortam gerekir; Tam Zorlama, yalnızca zayıf eşlemelere dayanan sertifika eşlemelerini reddeder. Tek başına yazılabilir bir `mail` özniteliği yalnızca bir ipucudur.
 #### <span class="translation-source-anchor" id="scenario-c-target-has-x509issuersubject-mapping"></span>Senaryo C: Hedefte X509IssuerSubject Eşlemesi Var
 
-- **Ön koşul**: Hedefte `altSecurityIdentities` içinde zayıf bir X509IssuerSubject açık eşlemesi vardır. Saldırgan, kurbanın sorumlu varlığındaki `cn` veya `dNSHostName` özniteliğini, hedefin X509IssuerSubject eşlemesinin konusuyla eşleşecek şekilde ayarlayabilir. Ardından saldırgan, kurban adına sertifika kaydedip bu sertifikayı kullanarak hedefin kimliğiyle kimlik doğrulaması yapabilir.
+- **Ön koşul**: Hedefte `altSecurityIdentities` içinde zayıf bir X509IssuerSubject açık eşlemesi vardır. Saldırgan, kurbanın sorumlu varlığındaki `cn` veya `dNSHostName` özniteliğini, hedefin X509IssuerSubject eşlemesinin konusuyla eşleşecek şekilde ayarlayabilir. Ardından saldırgan, kurbanmış gibi bir sertifika alabilir ve bu sertifikayı hedef olarak kimlik doğrulamak için kullanabilir.
 #### <span class="translation-source-anchor" id="scenario-d-target-has-x509subjectonly-mapping"></span>Senaryo D: Hedefte Yalnızca X509Subject Eşlemesi Var
 
 - **Ön koşul**: Hedefin `altSecurityIdentities` içinde zayıf bir X509SubjectOnly açık eşlemesi vardır. Saldırgan, kurban asılının `cn` veya `dNSHostName` özniteliğini hedefin X509SubjectOnly eşlemesinin konusuyla eşleşecek şekilde ayarlayabilir. Ardından saldırgan, kurbanmış gibi bir sertifika alabilir ve bu sertifikayı hedef olarak kimlik doğrulamak için kullanabilir.
