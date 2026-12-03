@@ -2,31 +2,31 @@
 
 {{#include ../../../../../banners/hacktricks-training.md}}
 
-## 基本情報
+## <span class="translation-source-anchor" id="basic-information"></span>基本情報
 
-XPCは、macOSおよびiOSにおける**プロセス間通信**のためのフレームワークです。**プロセス間で安全かつ非同期に呼び出しを行うための仕組み**を提供します。XPCは**権限を分離したアプリケーション**をサポートしており、各**コンポーネント**は**必要な権限のみで実行**されます。これにより、プロセスが侵害された場合に生じる潜在的な被害を抑えられます。<sup>[[1]](#references)</sup>
+XPCは、macOSおよびiOSにおける**プロセス間通信**のためのフレームワークです。**プロセス間で安全かつ非同期に呼び出しを行う**ための仕組みを提供します。XPCは**権限を分離したアプリケーション**をサポートします。各**コンポーネント**は**必要な権限のみ**で実行されるため、プロセスが侵害された場合に生じる被害を抑えられます。<sup>[[1]](#references)</sup>
 
-XPCは、同じシステム上で実行されている異なるプログラム間でデータをやり取りするための一連の手法である、プロセス間通信（IPC）の一種を使用します。
+XPCはプロセス間通信（IPC）の一種を使用します。IPCとは、同じシステム上で動作する異なるプログラムがデータをやり取りするための一連の方法です。
 
 XPCの主な利点は次のとおりです。
 
-1. **セキュリティ**: 作業を複数のプロセスに分けることで、各プロセスに必要な権限のみを付与できます。そのため、プロセスが侵害されても、被害を及ぼす能力は制限されます。
-2. **安定性**: XPCは、クラッシュが発生したコンポーネント内にその影響をとどめます。プロセスがクラッシュしても、システムのほかの部分に影響を与えることなく再起動できます。
-3. **パフォーマンス**: XPCでは、異なるプロセスで複数のタスクを同時に実行できるため、並行処理を容易に実現できます。
+1. **セキュリティ**：作業を複数のプロセスに分けることで、各プロセスには必要な権限のみを付与できます。つまり、プロセスが侵害されても、被害を与える能力は限定されます。
+2. **安定性**：XPCは、クラッシュを発生したコンポーネント内にとどめるのに役立ちます。プロセスがクラッシュしても、システムのほかの部分に影響を与えずに再起動できます。
+3. **パフォーマンス**：XPCを使うと並行処理を簡単に実現でき、異なるタスクを別々のプロセスで同時に実行できます。
 
-主な**欠点**は、**アプリケーションを複数のプロセスに分割**し、XPC経由で通信させることでオーバーヘッドが発生する点です。最新のシステムでは、セキュリティと安定性の利点に比べ、このオーバーヘッドは通常わずかです。<sup>[[1]](#references)</sup>
+主な**欠点**は、アプリケーションを複数のプロセスに**分割し、XPCを介してそれらを通信させる**ことで、オーバーヘッドが生じることです。最新のシステムでは、このオーバーヘッドは通常、セキュリティと安定性の利点に比べて小さいものです。<sup>[[1]](#references)</sup>
 
-## アプリケーション固有のXPCサービス
+## <span class="translation-source-anchor" id="application-specific-xpc-services"></span>アプリケーション固有のXPCサービス
 
-アプリケーションのXPCコンポーネントは、**アプリケーション自体の内部にあります**。たとえばSafariの場合、**`/Applications/Safari.app/Contents/XPCServices`** にあります。これらのコンポーネントの拡張子は **`.xpc`**（例: **`com.apple.Safari.SandboxBroker.xpc`**）で、**バンドルでもあります**。バンドル内にはメインバイナリと `Info.plist` が含まれます。例: `/Applications/Safari.app/Contents/XPCServices/com.apple.Safari.SandboxBroker.xpc/Contents/MacOS/com.apple.Safari.SandboxBroker` および `/Applications/Safari.app/Contents/XPCServices/com.apple.Safari.SandboxBroker.xpc/Contents/Info.plist`。<sup>[[2]](#references)</sup>
+アプリケーションのXPCコンポーネントは、**アプリケーション自体の中に**あります。たとえばSafariでは、**`/Applications/Safari.app/Contents/XPCServices`** にあります。拡張子は **`.xpc`**（**`com.apple.Safari.SandboxBroker.xpc`** など）で、**バンドルでもあります**。バンドル内にはメインバイナリと`Info.plist`があります。たとえば、`/Applications/Safari.app/Contents/XPCServices/com.apple.Safari.SandboxBroker.xpc/Contents/MacOS/com.apple.Safari.SandboxBroker`と`/Applications/Safari.app/Contents/XPCServices/com.apple.Safari.SandboxBroker.xpc/Contents/Info.plist`があります。<sup>[[2]](#references)</sup>
 
-**XPCコンポーネントは、ほかのXPCコンポーネントやメインアプリケーションバイナリとは異なるentitlementsや権限を持つことができます**。例外として、**Info.plist** ファイルで **`JoinExistingSession`** が `true` に設定されたXPCサービスがあります。この場合、XPCサービスは、呼び出し元の**アプリケーションと同じセキュリティセッションに参加します**。<sup>[[4]](#references)</sup>
+**XPCコンポーネントには、ほかのXPCコンポーネントやメインアプリケーションバイナリとは異なるエンタイトルメントや権限を設定できます**。例外として、**`JoinExistingSession`** が`true`に設定された**Info.plist**ファイルを持つXPCサービスがあります。この場合、そのXPCサービスは、呼び出し元のアプリケーションと**同じセキュリティセッションに参加します**。<sup>[[4]](#references)</sup>
 
-XPCサービスは、必要に応じて**launchd**によって**起動**され、タスクの**完了後**にシステムリソースを解放するため**終了**できます。**アプリケーション固有のXPCコンポーネントを使用できるのは、それを含むアプリケーションだけ**であり、潜在的な脆弱性にさらされる範囲を抑えられます。<sup>[[2]](#references)</sup>
+XPCサービスは、必要に応じて**launchd**によって**起動**され、システムリソースを解放するため、タスクが**完了**すると**停止**できます。**アプリケーション固有のXPCコンポーネントは、それを含むアプリケーションのみが使用できます**》。これにより、潜在的な脆弱性にさらされるリスクが低減します。<sup>[[2]](#references)</sup>
 
-## システム全体のXPCサービス
+## <span class="translation-source-anchor" id="system-wide-xpc-services"></span>システム全体で利用されるXPCサービス
 
-アプリケーション固有のサービスとは異なり、システム全体のXPCサービスは、それを含むアプリケーションに限定されません。launchdのドメインやサービス独自の認可チェックに応じて、複数のユーザーのクライアントからアクセスできる場合があります。launchdが管理するこれらのMachサービスは、**`/System/Library/LaunchDaemons`**、**`/Library/LaunchDaemons`**、**`/System/Library/LaunchAgents`**、**`/Library/LaunchAgents`** などのディレクトリにあるplistファイルで**定義する必要があります**。<sup>[[2]](#references)[[3]](#references)</sup>
+アプリケーション固有のサービスとは異なり、システム全体で利用されるXPCサービスは、それを含むアプリケーションに限定されません。launchdのドメインやサービス独自の認可チェックに応じて、複数のユーザーのクライアントからアクセスできる場合があります。これらのlaunchd管理下のMachサービスは、**plist**ファイルで定義する必要があります。ファイルは、**`/System/Library/LaunchDaemons`**、**`/Library/LaunchDaemons`**、**`/System/Library/LaunchAgents`** などのディレクトリに配置します。または **`/Library/LaunchAgents`** に配置します。<sup>[[2]](#references)[[3]](#references)</sup>
 
 これらのplistファイルには、サービス名を含む **`MachServices`** キーと、バイナリへのパスを含む **`Program`** キーがあります。
 
@@ -64,63 +64,63 @@ cat /Library/LaunchDaemons/com.jamf.management.daemon.plist
 </plist>
 ```
 
-**`LaunchDaemons`** 内のサービスは、一般に root として実行されます。そのため、権限のないプロセスが、これらのサービスのいずれかが公開する脆弱なメソッドにアクセスできる場合、権限昇格が可能になることがあります。
+**`LaunchDaemons`** 内のサービスは、通常rootとして実行されます。そのため、権限のないプロセスがこれらのサービスのいずれかで公開されている脆弱なメソッドにアクセスできる場合、権限を昇格できる可能性があります。
 
-## XPC Objects
+## <span class="translation-source-anchor" id="xpc-objects"></span>XPCオブジェクト
 
 - **`xpc_object_t`**
 
-XPC のリクエストと応答のペイロードには、シリアライズとデシリアライズを簡略化する dictionary object がよく使われます。`libxpc.dylib` には、受信したデータが想定された型であることを検証するためのデータ型も宣言されています。C API では、すべての object は `xpc_object_t` であり、その型は `xpc_get_type(object)` を使って確認できます。<sup>[[2]](#references)</sup>\
-また、関数 `xpc_copy_description(object)` を使うと、デバッグに役立つ object の文字列表現を取得できます。\
-これらの object には、`xpc_<object>_copy`、`xpc_<object>_equal`、`xpc_<object>_hash`、`xpc_<object>_serialize`、`xpc_<object>_deserialize` などのメソッドもあります。
+XPCの要求および応答ペイロードには、シリアライズとデシリアライズを簡単にする辞書オブジェクトがよく使われます。`libxpc.dylib`には、受信データが想定された型かどうかを確認するために必要なデータ型も宣言されています。C APIでは、すべてのオブジェクトは`xpc_object_t`です（型は`xpc_get_type(object)`を使って確認できます）。<sup>[[2]](#references)</sup>\
+さらに、関数`xpc_copy_description(object)`を使うと、デバッグに役立つオブジェクトの文字列表現を取得できます。\
+これらのオブジェクトには、`xpc_<object>_copy`、`xpc_<object>_equal`、`xpc_<object>_hash`、`xpc_<object>_serialize`、`xpc_<object>_deserialize`などの呼び出し可能なメソッドもあります。
 
-`xpc_object_t` object は、`xpc_<objectType>_create` 関数を呼び出して作成されます。この関数は内部で `_xpc_base_create(Class, Size)` を呼び出し、object の class（`XPC_TYPE_*` のいずれか）とサイズを指定します。メタデータ用にさらに 40 bytes が追加されるため、object のデータはオフセット 40 bytes から始まります。\
-したがって、`xpc_<objectType>_t` は `xpc_object_t` の subclass のようなもので、さらに `os_object_t*` の subclass です。
+`xpc_object_t`オブジェクトは、`xpc_<objectType>_create`関数を呼び出して作成します。この関数は内部で`_xpc_base_create(Class, Size)`を呼び出し、オブジェクトのクラス（`XPC_TYPE_*`のいずれか）とサイズを指定します。メタデータ用にさらに40バイトが追加されるため、オブジェクトのデータはオフセット40バイトから始まります。\
+したがって、`xpc_<objectType>_t`は`xpc_object_t`のサブクラスのようなもので、`os_object_t*`のサブクラスとなります。
 
 > [!WARNING]
-> キーの型と実際の値を取得または設定するために `xpc_dictionary_[get/set]_<objectType>` を使うのは、開発者であるべき点に注意してください。
+> キーの型と実際の値を取得または設定するには、開発者が`xpc_dictionary_[get/set]_<objectType>`を使う必要がある点に注意してください。
 
 - **`xpc_pipe`**
 
-**`xpc_pipe`** は、プロセス間の通信に使われる FIFO pipe です（通信には Mach message を使用します）。\
-`xpc_pipe_create()` を呼び出すか、特定の Mach port を使って作成する `xpc_pipe_create_from_port()` を呼び出すことで、XPC server を作成できます。その後、メッセージを受信するには `xpc_pipe_receive` と `xpc_pipe_try_receive` を呼び出します。
+**`xpc_pipe`** は、プロセス間通信に使用できるFIFOパイプです（通信にはMachメッセージを使用します）。\
+`xpc_pipe_create()`を呼び出すか、特定のMachポートを使って作成する`xpc_pipe_create_from_port()`を呼び出すことで、XPCサーバーを作成できます。メッセージを受信するには、`xpc_pipe_receive`および`xpc_pipe_try_receive`を呼び出します。
 
-**`xpc_pipe`** object は、使用する2つの Mach port と名前（ある場合）に関する情報を struct に持つ **`xpc_object_t`** です。たとえば、daemon `secinitd` は plist `/System/Library/LaunchDaemons/com.apple.secinitd.plist` で、`com.apple.secinitd` という pipe を設定しています。
+**`xpc_pipe`** オブジェクトは **`xpc_object_t`** であり、その構造体には使用する2つのMachポートと名前（ある場合）に関する情報が含まれています。たとえば、デーモン`secinitd`は、plistの`/System/Library/LaunchDaemons/com.apple.secinitd.plist`で`com.apple.secinitd`という名前のパイプを設定します。
 
-**`xpc_pipe`** の例として、Mach port の共有を可能にする **`launchd`** が作成する **bootstrap pipe** があります。
+**`xpc_pipe`** の例として、**`launchd`** が作成する**ブートストラップパイプ**があります。これによりMachポートを共有できます。
 
 - **`NSXPC*`**
 
-これらは、XPC connection を抽象化する高レベルの Objective-C object です。\
-また、これらの object は前述のものより DTrace で簡単にデバッグできます。
+これらは、XPC接続を抽象化する高レベルのObjective-Cオブジェクトです。\
+さらに、これらのオブジェクトは、先述のものよりDTraceで簡単にデバッグできます。
 
 - **`GCD Queues`**
 
-XPC はメッセージの受け渡しに GCD を使い、さらに `xpc.transactionq`、`xpc.io`、`xpc-events.add-listenerq`、`xpc.service-instance` などの特定の dispatch queue を生成します。
+XPCはGCDを使ってメッセージを渡します。また、`xpc.transactionq`、`xpc.io`、`xpc-events.add-listenerq`、`xpc.service-instance`などの特定のディスパッチキューを生成します。
 
-## XPC Services
+## <span class="translation-source-anchor" id="xpc-services"></span>XPCサービス
 
-これらは、他の project の **`XPCServices`** folder 内にある拡張子が **`.xpc`** の bundle で、`Info.plist` では `CFBundlePackageType` が **`XPC!`** に設定されています。\
-このファイルには、`ServiceType`（Application、User、System のいずれか）、sandbox を定義できる `_SandboxProfile`、およびサービスへの接続に必要な entitlement や identity を示す `_AllowedClients` など、他の設定キーも含まれています。これらのオプションなどにより、サービスの起動時の設定が行われます。<sup>[[2]](#references)</sup>
+これらは、他のプロジェクトの **`XPCServices`** フォルダ内にある、拡張子が **`.xpc`** のバンドルです。また、`Info.plist`では `CFBundlePackageType`に **`XPC!`** が設定されています。\
+このファイルには、Application、User、System のいずれかを指定できる `ServiceType`、サンドボックスを定義できる `_SandboxProfile`、およびサービスへの接続に必要なエンタイトルメントや ID を示すことがある `_AllowedClients` など、ほかの設定キーも含まれています。これらのオプションなどによって、サービスの起動時の設定が行われます。<sup>[[2]](#references)</sup>
 
-### Starting a Service
+### <span class="translation-source-anchor" id="starting-a-service"></span>サービスの起動
 
-アプリは `xpc_connection_create_mach_service` を使って XPC service への **接続** を試みます。その後、launchd が daemon を特定して **`xpcproxy`** を起動します。**`xpcproxy`** は設定された制限を適用し、渡された file descriptor と Mach port を使ってサービスを起動します。<sup>[[3]](#references)</sup>
+アプリは `xpc_connection_create_mach_service` を使用して XPC サービスへの**接続**を試みます。次に launchd がデーモンを見つけ、**`xpcproxy`** を起動します。**`xpcproxy`** は設定された制限を適用し、渡されたファイル記述子と Mach ポートを使ってサービスを起動します。<sup>[[3]](#references)</sup>
 
-XPC service の検索を高速化するために、cache が使われます。
+XPC サービスの検索を高速化するために、キャッシュが使用されます。
 
-次の方法で `xpcproxy` の動作を trace できます：
+`xpcproxy` の動作は、次の方法でトレースできます。
 
 ```bash
 supraudit S -C -o /tmp/output /dev/auditpipe
 ```
 
-XPC libraryは`xpc_ktrace_pid0`と`xpc_ktrace_pid1`を呼び出して、`kdebug`でアクションをログに記録します。使用するコードは文書化されていないため、`/usr/share/misc/trace.codes`に追加する必要があります。プレフィックスは`0x29`です。たとえば、`0x29000004`は`XPC_serializer_pack`を表します。\
-ユーティリティ`xpcproxy`はプレフィックス`0x22`を使用します。例: `0x2200001c: xpcproxy:will_do_preexec`
+XPC ライブラリは `kdebug` を使って、`xpc_ktrace_pid0` と `xpc_ktrace_pid1` を呼び出し、動作を記録します。使用されるコードは文書化されていないため、`/usr/share/misc/trace.codes` に追加する必要があります。コードには `0x29` というプレフィックスが付きます。たとえば、`0x29000004` は `XPC_serializer_pack` です。\
+ユーティリティ `xpcproxy` には `0x22` というプレフィックスが使われます。例: `0x2200001c: xpcproxy:will_do_preexec`。
 
-## ApplicationタイプのXPCヘルパーの監査
+## <span class="translation-source-anchor" id="auditing-application-type-xpc-helpers"></span>Application 型 XPC ヘルパーの監査
 
-`XPCService.ServiceType`が`Application`のものは、frameworkが提供するヘルパーを監査する際の有用な出発点です。バンドルを列挙し、実行中のサービスを保持して、ヘルパーの識別子とentitlementsを調べます。`/System/Library/Frameworks`と`/System/Library/PrivateFrameworks`の両方を検索してください。正確な一覧はmacOSのリリースごとに変わります。<sup>[[7]](#references)</sup>
+`XPCService.ServiceType` が `Application` のサービスは、フレームワークが提供するヘルパーを監査する際のよい出発点です。バンドルを列挙し、実行中のサービスを特定して、ヘルパーの識別子とエンタイトルメントを調べます。`/System/Library/Frameworks` と `/System/Library/PrivateFrameworks` の両方を検索してください。正確な一覧は macOS のリリースごとに変わります。<sup>[[7]](#references)</sup>
 
 ```bash
 find /System/Library/Frameworks /System/Library/PrivateFrameworks \
@@ -139,15 +139,15 @@ while IFS= read -r -d '' bundle; do
 done
 ```
 
-### listenerをトリアージし、最小限のプロトコルを復元する
+### <span class="translation-source-anchor" id="triage-the-listener-and-recover-a-minimal-protocol"></span>リスナーをトリアージし、最小限のプロトコルを特定する
 
-helper内で `-[<delegate> listener:shouldAcceptNewConnection:]` を探します。`exportedInterface` と `exportedObject` を設定し、接続を再開して `YES`/`1` を返す一方で、peerのaudit token、code requirement、entitlementを確認しない経路がある場合、そのサービスを解決できるすべてのクライアントにRPC interfaceが公開されています。ただし、これは**到達可能性**を証明するだけです。影響が生じるには、十分なクライアント単位またはメソッド単位の認可なしに特権操作を実行する、あるいは攻撃者が制御する入力を安全でない方法で処理するexported methodが必要です。<sup>[[7]](#references)</sup>
+ヘルパー内で `-[<delegate> listener:shouldAcceptNewConnection:]` を見つけます。`exportedInterface` と `exportedObject` を設定し、接続を再開したうえで、ピアの監査トークン、コード要件、またはエンタイトルメントを確認せずに `YES`/`1` を返す経路があると、サービスを特定できるすべてのクライアントに RPC インターフェイスが公開されます。これは**到達可能性**を示すにすぎません。影響が生じるには、適切なクライアント単位またはメソッド単位の認可を行わずに特権操作を実行する、あるいは攻撃者が制御する入力を安全でない方法で処理するエクスポート済みメソッドが必要です。<sup>[[7]](#references)</sup>
 
-テストに必要なselectorだけを復元します。Objective-Cのselector metadataから引数の数が分かり、decompilerでの引数の使用箇所から通常は型を絞り込めます（たとえば、`-[EKEvent setStartDate:]` と `setEndDate:` に渡される値は `NSDate *` です）。また、メソッド末尾の間接呼び出しからreply blockのパラメータが分かります。`NSXPCInterface`には部分的なローカルプロトコルで十分であり、非公開プロトコル全体を復元する必要はありません。<sup>[[7]](#references)</sup>
+テストに必要なセレクターだけを特定します。Objective-C のセレクターのメタデータから引数の数が分かり、デコンパイラーで引数の使用箇所を調べると、通常は型をさらに絞り込めます（たとえば、`-[EKEvent setStartDate:]` と `setEndDate:` に渡される値は `NSDate *` です）。一方、メソッド末尾の間接呼び出しから、応答ブロックのパラメーターが分かります。`NSXPCInterface` には部分的なローカルプロトコルで十分であり、非公開プロトコル全体を再構築する必要はありません。<sup>[[7]](#references)</sup>
 
-### 復元したinterfaceで接続する
+### <span class="translation-source-anchor" id="connect-with-the-reconstructed-interface"></span>再構築したインターフェイスで接続する
 
-アプリケーションXPC serviceの場合は、必要な非公開クラスを定義するframeworkを読み込み、`initWithServiceName:` で接続を作成し、復元したremote interfaceを割り当て、error/interruption/invalidation handlerを設定してから再開します。非同期のreplyを受け取れるよう、run loopを動作させたままにします。sandbox境界をテストする場合は、sandbox化されたアプリケーション内でクライアントを再実行してください。単独のクライアントが成功しても、sandbox escapeの証拠にはなりません。<sup>[[7]](#references)</sup>
+アプリケーション XPC サービスの場合は、必要な非公開クラスを定義しているフレームワークを読み込み、`initWithServiceName:` で接続を作成し、再構築したリモートインターフェイスを割り当て、エラー・中断・無効化の各ハンドラーを設定してから、接続を再開します。非同期応答を受け取れるように、ランループを動作させたままにします。サンドボックス境界をテストする場合は、サンドボックス化されたアプリ内でクライアントを再実行してください。単独で実行したクライアントが成功しても、サンドボックスを脱出できた証拠にはなりません。<sup>[[7]](#references)</sup>
 
 <details>
 <summary>最小限のObjective-Cクライアント</summary>
@@ -173,15 +173,15 @@ id proxy = [c remoteObjectProxyWithErrorHandler:^(NSError *e) { NSLog(@"%@", e);
 [[NSRunLoop currentRunLoop] run];
 ```
 
-`clang -fblocks -framework Foundation -o xpc_client xpc_client.m` でコンパイルします。<sup>[[7]](#references)</sup>
+`clang -fblocks -framework Foundation -o xpc_client xpc_client.m`でコンパイルします。<sup>[[7]](#references)</sup>
 
 </details>
 
-### secure-coding の失敗を型オラクルとして使う
+### <span class="translation-source-anchor" id="use-secure-coding-failures-as-type-oracles"></span>セキュアコーディングの失敗を型オラクルとして利用する
 
-`NSCocoaErrorDomain` のエラー（コード `4101` など）では、有用なシリアライズ例外が隠れていることがあります。macOS の unified log/Console でサービス名を検索すると、その例外から、想定外のクラスと、そのセレクター引数で許可されているクラスの両方がわかります。返信の場合は、`setClasses:forSelector:argumentIndex:ofReply:` を使って**クライアント側**のインターフェース許可リストを拡張します。`ofReply:YES` の場合、インデックス `0` は返信ブロックの最初のパラメーターを指し、メソッドの最初のパラメーターを指すわけではありません。<sup>[[7]](#references)</sup>
+`NSCocoaErrorDomain`のエラー（コード`4101`など）では、有用なシリアライズ例外が隠されている場合があります。macOSの統合ログ／コンソールでサービス名を検索してください。例外から、想定外のクラスと、そのセレクタ引数で許可されているクラスの両方がわかります。返信の場合は、**クライアント側**のインターフェース許可リストを`setClasses:forSelector:argumentIndex:ofReply:`で拡張します。`ofReply:YES`の場合、インデックス`0`は返信ブロックの最初のパラメータを指し、メソッドの最初のパラメータではありません。<sup>[[7]](#references)</sup>
 
-接続にインターフェースを設定し、`[c resume]` を呼び出す前に、インターフェースを構成します。<sup>[[7]](#references)</sup>
+接続に割り当てて`[c resume]`を呼び出す前に、インターフェースを設定してください。<sup>[[7]](#references)</sup>
 
 ```objectivec
 NSXPCInterface *iface = [NSXPCInterface interfaceWithProtocol:@protocol(RecoveredProtocol)];
@@ -198,10 +198,10 @@ if (intentClass) [classes addObject:intentClass];
 c.remoteObjectInterface = iface;
 ```
 
-逆のケースも有用です。サーバーが Foundation の入力を拒否し、許可されている単一の private class をログに記録した場合、そのログから期待される wire type とその framework が分かります。その framework をロードし、クラスのメソッドやプロパティを調べて汎用的な `id` 型を絞り込み、private object を動的に構築します。`NSInvocation` の引数は、インデックス `0` と `1` が隠し引数の `self` と `_cmd` であるため、インデックス `2` から始まります。<sup>[[7]](#references)</sup>
+逆のケースも有用です。サーバーがFoundationの入力を拒否し、許可されているプライベートクラスを1つだけログに記録した場合、そのログから期待されるワイヤ型と、それを定義するフレームワークがわかります。そのフレームワークを読み込み、クラスのメソッドやプロパティを調べて汎用の`id`型を絞り込み、プライベートオブジェクトを動的に構築します。`NSInvocation`の引数はインデックス`2`から始まります。インデックス`0`と`1`は、隠れた`self`引数と`_cmd`引数だからです。<sup>[[7]](#references)</sup>
 
 <details>
-<summary>NSInvocation で private argument を構築する</summary>
+<summary>NSInvocationでプライベート引数を構築する</summary>
 
 ```objectivec
 Class cls = NSClassFromString(@"LNStaticDeferredLocalizedString");
@@ -226,37 +226,37 @@ __unsafe_unretained id privateObject = nil;
 
 </details>
 
-launchd に登録されたシステム全体の Mach サービスに対する関連ワークフローについては、こちらを参照してください。
+launchdに登録されたシステム全体のMachサービスを対象とする関連ワークフローについては、次を参照してください。
 
 {{#ref}}
 ../../macos-xpc-mach-services-abuse.md
 {{#endref}}
 
-## XPC イベントメッセージ
+## <span class="translation-source-anchor" id="xpc-event-messages"></span>XPCイベントメッセージ
 
-アプリケーションはさまざまなイベント**メッセージ**を**購読**でき、イベントが発生したときに**オンデマンドで起動**されるようにできます。これらのサービスは、**前述のものと同じディレクトリにある l**aunchd plist ファイル**で設定され、追加の **`LaunchEvent`** キーを含みます。
+アプリケーションはさまざまなイベント**メッセージ**を**購読**できるため、そうしたイベントが発生した際に**オンデマンドで起動**できます。これらのサービスの**設定**は、l**aunchd plistファイル**（前述のものと**同じディレクトリ**にあり、**`LaunchEvent`** キーが追加されています）で行います。
 
-### XPC 接続プロセスの確認
+### <span class="translation-source-anchor" id="xpc-connecting-process-check"></span>XPC接続プロセスのチェック
 
-プロセスが XPC 接続経由でメソッドを呼び出そうとするとき、**XPC サービスは、そのプロセスに接続が許可されているかを確認する必要があります**。一般的な検証方法とその落とし穴を以下に示します。
+プロセスがXPC接続を介してメソッドを呼び出そうとするとき、**XPCサービスは、そのプロセスに接続が許可されているかを確認する必要があります**。一般的な確認方法と、その落とし穴を以下に示します。
 
 
 {{#ref}}
 macos-xpc-connecting-process-check/
 {{#endref}}
 
-## XPC 認可
+## <span class="translation-source-anchor" id="xpc-authorization"></span>XPC認証
 
-Apple では、アプリが**認可権限と、呼び出し元がそれらを取得する方法を設定することもできます**。必要な権限を持つプロセスは、XPC サービスが公開する**メソッドを呼び出すことができます**。
+Appleでは、アプリが**認証権限と、呼び出し元がそれを取得する方法を設定する**こともできます。必要な権限を持つプロセスは、XPCサービスが公開するメソッドの**呼び出しを許可されます**。
 
 
 {{#ref}}
 macos-xpc-authorization.md
 {{#endref}}
 
-## XPC スニファー
+## <span class="translation-source-anchor" id="xpc-sniffer"></span>XPCスニファー
 
-XPC メッセージのスニッフィングには、**Frida** を使用する **xpcspy** を利用できます。<sup>[[5]](#references)</sup>
+XPCメッセージをスニッフィングするには、**xpcspy**を使用できます。これは**Frida**を使用します。<sup>[[5]](#references)</sup>
 
 ```bash
 # Install
@@ -269,9 +269,9 @@ xpcspy -U -r -W <bundle-id>
 xpcspy -U <prog-name> -t 'i:com.apple.*' -t 'o:com.apple.*' -r
 ```
 
-別の選択肢として、**XPoCe2**があります。<sup>[[6]](#references)</sup>
+もう1つのツールとして、**XPoCe2**があります。<sup>[[6]](#references)</sup>
 
-## XPC通信のCコード例
+## <span class="translation-source-anchor" id="xpc-communication-c-code-example"></span>XPC通信のCコード例
 
 {{#tabs}}
 {{#tab name="xpc_server.c"}}
@@ -411,7 +411,7 @@ sudo launchctl unload /Library/LaunchDaemons/xyz.hacktricks.service.plist
 sudo rm /Library/LaunchDaemons/xyz.hacktricks.service.plist /tmp/xpc_server
 ```
 
-## XPC Communication Objective-C コード例
+## <span class="translation-source-anchor" id="xpc-communication-objective-c-code-example"></span>XPC通信のObjective-Cコード例
 
 {{#tabs}}
 {{#tab name="oc_xpc_server.m"}}
@@ -541,7 +541,7 @@ sudo launchctl unload /Library/LaunchDaemons/xyz.hacktricks.svcoc.plist
 sudo rm /Library/LaunchDaemons/xyz.hacktricks.svcoc.plist /tmp/oc_xpc_server
 ```
 
-## Dylib 内のクライアント
+## <span class="translation-source-anchor" id="client-inside-a-dylib"></span>Dylib内のクライアント
 
 ```objectivec
 // gcc -dynamiclib -framework Foundation oc_xpc_client.m -o oc_xpc_client.dylib
@@ -577,16 +577,16 @@ static void customConstructor(int argc, const char **argv)
 }
 ```
 
-## Remote XPC
+## <span class="translation-source-anchor" id="remote-xpc"></span>リモートXPC
 
-`libxpc` の `RemoteXPC.framework` が提供する機能により、異なるホスト間で XPC 通信を行えます。\
-Remote XPC をサポートするサービスは、`/System/Library/LaunchDaemons/com.apple.SubmitDiagInfo.plist` のように、plist に `UsesRemoteXPC` キーを持ちます。サービスは `launchd` に登録されていますが、この機能は `UserEventAgent` と、そのプラグインである `com.apple.remoted.plugin` および `com.apple.remoteservicediscovery.events.plugin` によって提供されます。
+`RemoteXPC.framework`（`libxpc`由来）が提供する機能により、異なるホスト間でXPC通信を行えます。\
+リモートXPCをサポートするサービスは、`UsesRemoteXPC`キーをplistに含みます。`/System/Library/LaunchDaemons/com.apple.SubmitDiagInfo.plist`もその例です。サービスは`launchd`に登録されていますが、機能を提供するのは`UserEventAgent`と、その`com.apple.remoted.plugin`および`com.apple.remoteservicediscovery.events.plugin`プラグインです。
 
-さらに、`RemoteServiceDiscovery.framework` は `com.apple.remoted.plugin` から情報を取得し、`get_device`、`get_unique_device`、`connect` などの関数を公開します。
+さらに、`RemoteServiceDiscovery.framework`は`com.apple.remoted.plugin`から情報を取得し、`get_device`、`get_unique_device`、`connect`などの関数を公開しています。
 
-`connect` がサービスのソケットファイルディスクリプターを返した後は、`remote_xpc_connection_*` クラスを使用できます。
+`connect`がサービスのソケットファイル記述子を返した後、`remote_xpc_connection_*`クラスを使用できます。
 
-次のようなコマンドを使って、`/usr/libexec/remotectl` CLI からリモートサービスに関する情報を取得できます：
+`/usr/libexec/remotectl` CLIでは、次のようなコマンドを使ってリモートサービスの情報を取得できます。
 
 ```bash
 /usr/libexec/remotectl list # Get bridge devices
@@ -596,8 +596,8 @@ Remote XPC をサポートするサービスは、`/System/Library/LaunchDaemons
 ...
 ```
 
-bridgeOS とホスト間の通信は、専用の IPv6 インターフェースを介して行われます。`MultiverseSupport.framework` は通信に使用されるファイルディスクリプターを持つソケットを作成します。\
-これらの通信は、`netstat`、`nettop`、またはオープンソースの代替ツール `netbottom` を使って確認できます。
+bridgeOSとホスト間の通信は、専用のIPv6インターフェイスを介して行われます。`MultiverseSupport.framework`はソケットを確立し、そのファイル記述子が通信に使用されます。\
+これらの通信は`netstat`、`nettop`、またはオープンソースの代替ツール`netbottom`で確認できます。
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
@@ -607,6 +607,6 @@ bridgeOS とホスト間の通信は、専用の IPv6 インターフェース�
 - [4] [Apple Developer — `JoinExistingSession`](https://developer.apple.com/documentation/bundleresources/information_property_list/xpcservice/joinexistingsession)
 - [5] [hot3eed/xpcspy](https://github.com/hot3eed/xpcspy)
 - [6] [NewOSXBook — XPoCe2](https://newosxbook.com/tools/XPoCe2.html)
-- [7] [Reverse Society - macOS XPC Helperへの攻撃：プロトコルのリバースエンジニアリング](https://blog.reversesociety.co/blog/2025/how-to-attack-macos-application-xpc-helpers)
+- [7] [Reverse Society - macOS XPCヘルパーへの攻撃：プロトコルのリバースエンジニアリング](https://blog.reversesociety.co/blog/2025/how-to-attack-macos-application-xpc-helpers)
 
 {{#include ../../../../../banners/hacktricks-training.md}}

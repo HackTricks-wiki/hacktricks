@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-SELinuxは**ラベルベースの強制アクセス制御（MAC）**システムです。実際には、DACの権限、グループ、Linux capabilitiesがある操作に十分に見えても、要求されたクラス／権限で**ソースコンテキスト**から**ターゲットコンテキスト**へのアクセスが許可されていない場合、カーネルがその操作を拒否することがあります。<sup>[[1]](#references)</sup>
+SELinuxは**ラベルベースの強制アクセス制御（MAC）** システムです。実際には、DAC権限、グループ、またはLinuxケーパビリティが操作に十分に見えても、要求されたクラス／権限で**ソースコンテキスト**から**ターゲットコンテキスト**へのアクセスが許可されていないため、カーネルが操作を拒否することがあります。<sup>[[1]](#references)</sup>
 
 コンテキストは通常、次のような形式です。<sup>[[1]](#references)</sup>
 
@@ -12,15 +12,15 @@ system_u:system_r:httpd_t:s0
 unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
 ```
 
-privesc の観点では、`type`（プロセスでは domain、オブジェクトでは type）が通常、最も重要なフィールドです。<sup>[[1]](#references)</sup>
+権限昇格の観点では、`type`（プロセスの場合はドメイン、オブジェクトの場合はタイプ）が通常、最も重要なフィールドです。<sup>[[1]](#references)</sup>
 
-- プロセスは、`unconfined_t`、`staff_t`、`httpd_t`、`container_t`、`sysadm_t` などの **domain** で実行される
-- ファイルやソケットは、`admin_home_t`、`shadow_t`、`httpd_sys_rw_content_t`、`container_file_t` などの **type** を持つ
-- ポリシーによって、ある domain が別の domain や type に対して読み取り、書き込み、実行、遷移できるかが決まる
+- プロセスは、`unconfined_t`、`staff_t`、`httpd_t`、`container_t`、`sysadm_t`などの**ドメイン**で実行されます
+- ファイルやソケットには、`admin_home_t`、`shadow_t`、`httpd_sys_rw_content_t`、`container_file_t`などの**タイプ**があります
+- ポリシーは、一方のドメインから他方のドメインへの読み取り／書き込み／実行／遷移が可能かどうかを決定します
 
-## 迅速な列挙
+## <span class="translation-source-anchor" id="fast-enumeration"></span>簡易調査
 
-SELinux が有効な場合は、早い段階で列挙しましょう。一般的な Linux の privesc 経路が失敗する理由や、「無害な」SELinux ツールをラップする特権付き wrapper が実際には重要である理由を説明できるからです。<sup>[[1]](#references)</sup>
+SELinuxが有効な場合は、早い段階で列挙してください。一般的なLinuxの権限昇格手段が失敗する理由や、「無害な」SELinuxツールを実行する特権ラッパーが実際には重要である理由を説明できるためです。<sup>[[1]](#references)</sup>
 
 ```bash
 getenforce
@@ -31,7 +31,7 @@ cat /proc/self/attr/current
 ls -Zd / /root /home /tmp /etc /var/www 2>/dev/null
 ```
 
-有用な追加確認事項:<sup>[[1]](#references)[[3]](#references)[[4]](#references)[[7]](#references)[[12]](#references)</sup>
+追加で確認するとよい項目：<sup>[[1]](#references)[[3]](#references)[[4]](#references)[[7]](#references)[[12]](#references)</sup>
 
 ```bash
 # Installed policy modules and local customizations
@@ -49,21 +49,21 @@ matchpathcon -V /path/of/interest 2>/dev/null
 restorecon -n -v /path/of/interest 2>/dev/null
 ```
 
-興味深い調査結果:<sup>[[1]](#references)[[3]](#references)[[7]](#references)[[19]](#references)</sup>
+注目すべき調査結果：<sup>[[1]](#references)[[3]](#references)[[7]](#references)[[19]](#references)</sup>
 
-- `Disabled` または `Permissive` モードでは、境界としての SELinux の価値の大部分が失われます。
-- `unconfined_t` は通常、SELinux が有効でも、そのプロセスを実質的に制限していないことを意味します。
-- `default_t`、`file_t`、またはカスタムパスに付いた明らかに不適切なラベルは、ラベル設定の誤りやデプロイの不備を示していることがよくあります。
-- `file_contexts.local` のローカルオーバーライドはポリシーのデフォルトより優先されるため、慎重に確認してください。
+- `Disabled`モードまたは`Permissive`モードでは、境界としてのSELinuxの価値がほとんど失われます。
+- `unconfined_t`は通常、SELinuxは存在するものの、そのプロセスを実質的に制限していないことを意味します。
+- `default_t`、`file_t`、またはカスタムパスに明らかに誤ったラベルが付いている場合は、ラベル付けの誤りやデプロイの不備が考えられます。
+- `file_contexts.local`のローカル上書きはポリシーのデフォルトより優先されるため、注意して確認してください。
 
-## ポリシー分析
+## <span class="translation-source-anchor" id="policy-analysis"></span>ポリシー分析
 
-次の2つの問いに答えられると、SELinux への攻撃やバイパスがはるかに容易になります。
+次の2つの質問に答えられると、SELinuxへの攻撃や回避が格段に容易になります。
 
-1. **現在のドメインから何にアクセスできるか？**
-2. **どのドメインへ遷移できるか？**
+1. **現在のドメインから何にアクセスできますか？**
+2. **どのドメインに遷移できますか？**
 
-この分析に最も役立つツールは、`sepolicy` と **SETools** (`seinfo`、`sesearch`、`sedta`) です:<sup>[[2]](#references)[[9]](#references)</sup>
+そのための最も便利なツールは、`sepolicy`と**SETools**（`seinfo`、`sesearch`、`sedta`）です。<sup>[[2]](#references)[[9]](#references)</sup>
 
 ```bash
 # Transition graph from the current domain
@@ -78,20 +78,20 @@ seinfo -t 2>/dev/null | head
 seinfo -r 2>/dev/null | head
 ```
 
-これは、ホストが全員を `unconfined_u` にマッピングするのではなく、**制限されたユーザー**を使用している場合に特に役立ちます。その場合は、次を確認してください:<sup>[[3]](#references)</sup>
+ホストが全ユーザーを`unconfined_u`に割り当てるのではなく、**制限されたユーザー**を使用している場合に特に有用です。その場合は、次を確認してください。<sup>[[3]](#references)</sup>
 
-- `semanage login -l` によるユーザーマッピング
-- `semanage user -l` で許可されているロール
-- `sysadm_t`、`secadm_t`、`webadm_t` など、到達可能な管理者ドメイン
-- `ROLE=` または `TYPE=` を使用する `sudoers` エントリ
+- `semanage login -l`によるユーザーマッピング
+- `semanage user -l`で確認できるロール
+- `sysadm_t`、`secadm_t`、`webadm_t`など、アクセス可能な管理ドメイン
+- `sudoers`または`ROLE=`を使う`TYPE=`エントリ
 
-`sudo -l` に次のようなエントリが含まれている場合、SELinux は権限境界の一部です:<sup>[[3]](#references)</sup>
+`sudo -l`に次のようなエントリが含まれている場合、SELinuxは権限境界の一部です。<sup>[[3]](#references)</sup>
 
 ```text
 linux_user ALL=(ALL) ROLE=webadm_r TYPE=webadm_t /bin/bash
 ```
 
-また、`newrole` が利用可能かどうかも確認してください:<sup>[[3]](#references)[[10]](#references)[[11]](#references)</sup>
+`newrole`が利用可能かどうかも確認してください。<sup>[[3]](#references)[[10]](#references)[[11]](#references)</sup>
 
 ```bash
 sudo -l
@@ -99,13 +99,13 @@ which newrole runcon
 newrole -V 2>/dev/null
 ```
 
-`runcon` と `newrole` は自動的に悪用可能なわけではありませんが、特権ラッパーや `sudoers` ルールによって、より有利な role/type を選択できる場合は、価値の高い権限昇格プリミティブになります。<sup>[[3]](#references)[[10]](#references)[[11]](#references)</sup>
+`runcon`と`newrole`は、それだけで自動的に悪用可能になるわけではありません。しかし、特権ラッパーや`sudoers`ルールによって、より有利なロール／タイプを選択できる場合は、価値の高い権限昇格手段になります。<sup>[[3]](#references)[[10]](#references)[[11]](#references)</sup>
 
-### 書き込み可能な遷移エントリーポイントを監査する
+### <span class="translation-source-anchor" id="audit-writable-transition-entrypoints"></span>書き込み可能な遷移のエントリポイントを監査する
 
-遷移グラフは、ポリシーを調査する手がかりにすぎません。これを攻撃経路にするには、より有用なドメインに入る実行ファイルの type を特定し、そのラベルが付いた実行ファイルを変更できるか、親ディレクトリ経由で置き換えられるかを確認します。<sup>[[9]](#references)[[20]](#references)</sup> 自動的な `execve` 遷移には、適用可能な `type_transition` ルール、ソースドメインの execute アクセス、ターゲットドメインの `entrypoint` アクセス、およびドメイン間の遷移権限が必要です。<sup>[[20]](#references)</sup> ターゲットドメインで SELinux のアクセス権が得られることはありますが、実行によって Linux UID 自体が変わるわけではありません。[SUID/SGID and ACLs](suid-sgid-and-acl-triage.md) は別途確認してください。<sup>[[20]](#references)[[21]](#references)</sup>
+遷移グラフは、あくまでポリシー調査の手掛かりです。攻撃経路に結び付けるには、より有用なドメインに入る実行ファイルのタイプを特定し、そのラベルが付いた実行ファイルを変更できるか、または親ディレクトリを通じて置き換えられるかを確認します。<sup>[[9]](#references)[[20]](#references)</sup> 自動`execve`遷移には、適用可能な`type_transition`ルール、ソースドメインでの実行アクセス、ターゲットドメインでの`entrypoint`アクセス、およびドメイン間の遷移を許可する権限が必要です。<sup>[[20]](#references)</sup> ターゲットドメインではSELinuxアクセス権が得られることがありますが、実行してもLinuxのUID自体は変わりません。別途[SUID/SGIDとACL](suid-sgid-and-acl-triage.md)を確認してください。<sup>[[20]](#references)[[21]](#references)</sup>
 
-報告された entrypoint type を使って関連ルールを確認し、次にパスとその親ディレクトリに書き込みアクセスがあるかを調べます。<sup>[[9]](#references)[[20]](#references)[[22]](#references)</sup>
+報告されたエントリポイントのタイプを使って該当するルールを確認し、次にパスとその親ディレクトリへの書き込みアクセスを調べます。<sup>[[9]](#references)[[20]](#references)[[22]](#references)</sup>
 
 ```bash
 src=$(id -Z | cut -d: -f3)
@@ -123,19 +123,19 @@ getfacl -p /path/to/entrypoint
 getfacl -p /path/to
 ```
 
-エントリポイントの type を実際の実行可能ファイルのパスと関連付けます。ポリシー上のエッジが到達可能と判断する前に、DAC、ACL、ファイルまたは親ディレクトリへの SELinux の書き込み権限、ファイルのラベル、条件付き boolean を確認してください。<sup>[[20]](#references)[[22]](#references)</sup> パスがその場で編集されず置き換えられる場合は、新しい inode のコンテキストを確認してください。ファイルシステムのラベルは拡張属性として保存されるため、置き換えたファイルにはエントリポイントの type が引き継がれないことがあります。<sup>[[21]](#references)</sup> SELinux 対応プログラムは `setexeccon` で遷移を要求できるため、自動的な `type_transition` ルールがないからといって、あらゆる遷移が不可能とは限りません。<sup>[[20]](#references)</sup>
+エントリポイントのタイプを実際の実行ファイルのパスと照合します。ポリシー上のエッジを到達可能と判断する前に、DAC、ACL、ファイルまたは親ディレクトリに対するSELinuxの書き込み権限、ファイルラベル、条件付きブール値を調べてください。<sup>[[20]](#references)[[22]](#references)</sup> パスをその場で編集せずに置き換える場合は、新しいinodeのコンテキストを確認してください。ファイルシステムのラベルは拡張属性として保存されるため、置き換え後もエントリポイントのタイプが維持されるとは限りません。<sup>[[21]](#references)</sup> SELinux対応プログラムは`setexeccon`を使って遷移を要求できるため、自動`type_transition`ルールがないからといって、あらゆる遷移が否定されるわけではありません。<sup>[[20]](#references)</sup>
 
-## ファイル、ラベルの再設定、価値の高い設定ミス
+## <span class="translation-source-anchor" id="files-relabeling-and-high-value-misconfigurations"></span>ファイル、ラベルの再設定、高価値な設定ミス
 
-一般的な SELinux ツールのうち、運用上もっとも重要な違いは次のとおりです。<sup>[[1]](#references)[[6]](#references)[[7]](#references)[[8]](#references)</sup>
+一般的なSELinuxツールの運用上、最も重要な違いは次のとおりです。<sup>[[1]](#references)[[6]](#references)[[7]](#references)[[8]](#references)</sup>
 
-- `chcon`: 特定のパスのラベルを一時的に変更
-- `semanage fcontext`: パスとラベルの対応ルールを永続化
-- `restorecon` / `setfiles`: ポリシーのデフォルトラベルを再適用
+- `chcon`：特定のパスのラベルを一時的に変更する
+- `semanage fcontext`：パスとラベルの対応ルールを永続的に設定する
+- `restorecon`／`setfiles`：ポリシーまたはデフォルトのラベルを再適用する
 
-これは privesc の際に非常に重要です。**ラベルの再設定は単なる見た目の変更ではありません**。ファイルを「ポリシーによってブロックされている」状態から、「特権を持つ制限付きサービスが読み取り・実行できる」状態に変える可能性があります。<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
+これは権限昇格の調査で非常に重要です。**ラベルの再設定は単なる見た目の問題ではありません**。ファイルが「ポリシーによってアクセスを拒否される」状態から、「制限付きの特権サービスが読み取り／実行できる」状態に変わる可能性があります。<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 
-ローカルのラベル再設定ルールと、ラベルのずれを確認してください。<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
+ローカルのラベル再設定ルールと、ラベルのずれがないか確認してください。<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 
 ```bash
 grep -R . /etc/selinux/*/contexts/files/file_contexts.local 2>/dev/null
@@ -143,7 +143,7 @@ restorecon -nvr / 2>/dev/null | head -n 50
 matchpathcon -V /etc/passwd /etc/shadow /usr/local/bin/* 2>/dev/null
 ```
 
-微妙ですが有用な点が1つあります。通常の `restorecon` では、**疑わしいラベルが常に完全に元に戻るとは限りません**。対象の type が `customizable_types` に含まれている場合、完全にリセットするには `-F` が必要になることがあります。攻撃者の視点では、これが、通常とは異なる `chcon` が「すでに restorecon を実行した」という簡単なクリーンアップの後も残ることがある理由です。<sup>[[8]](#references)</sup>
+見落としやすいものの役立つ点として、通常の`restorecon`では、疑わしいラベルが**必ずしも完全に元に戻るとは限りません**。対象の型が`customizable_types`に含まれる場合、完全にリセットするには`-F`が必要なことがあります。攻撃者の視点から見ると、これが、通常とは異なる`chcon`による変更が「restoreconはもう実行した」という簡単な後処理の後も残ることがある理由です。<sup>[[8]](#references)</sup>
 
 ```bash
 grep -R . /etc/selinux/*/contexts/customizable_types 2>/dev/null | head
@@ -151,30 +151,30 @@ restorecon -n -v /path/of/interest 2>/dev/null
 restorecon -F -v /path/of/interest 2>/dev/null
 ```
 
-`sudo -l`、root wrapper、automation script、または file capabilities で探す価値の高いコマンド:<sup>[[1]](#references)[[4]](#references)[[5]](#references)[[12]](#references)[[13]](#references)[[14]](#references)</sup>
+`sudo -l`、root権限で動くラッパー、自動化スクリプト、ファイルケーパビリティで探すべき、重要度の高いコマンド:<sup>[[1]](#references)[[4]](#references)[[5]](#references)[[12]](#references)[[13]](#references)[[14]](#references)</sup>
 
 ```bash
 which semanage restorecon chcon setfiles semodule audit2allow runcon newrole setsebool load_policy 2>/dev/null
 getcap -r / 2>/dev/null | grep -E 'cap_mac_admin|cap_mac_override'
 ```
 
-いずれかの MAC capability が見つかった場合は、[Linux capabilities page](linux-capabilities.md) も確認してください。Linux capabilities のドキュメントでは、`cap_mac_admin` と `cap_mac_override` は Smack 固有と説明されています。そのため、名前だけを見て SELinux をバイパスできると考えないでください。<sup>[[5]](#references)</sup>
+いずれかのMACケーパビリティが見つかった場合は、[Linuxケーパビリティのページ](linux-capabilities.md)も確認してください。Linuxケーパビリティのドキュメントでは、`cap_mac_admin`と`cap_mac_override`はSmack固有と説明されています。そのため、名前だけでSELinuxを回避できると思い込まないでください。<sup>[[5]](#references)</sup>
 
 特に注目すべきもの:<sup>[[1]](#references)[[4]](#references)[[7]](#references)[[8]](#references)[[12]](#references)[[13]](#references)</sup>
 
-- `semanage fcontext`: パスに付与するラベルを永続的に変更する
+- `semanage fcontext`: パスに付与すべきラベルを永続的に変更する
 - `restorecon` / `setfiles`: その変更を大規模に再適用する
 - `semodule -i`: カスタムポリシーモジュールを読み込む
-- `semanage permissive -a <domain_t>`: ホスト全体を切り替えずに、1つのドメインを permissive にする
-- `setsebool -P`: ポリシーの boolean を永続的に変更する
-- `load_policy`: アクティブなポリシーを再読み込みする
+- `semanage permissive -a <domain_t>`: ホスト全体を切り替えずに、特定のドメインを1つだけ permissive にする
+- `setsebool -P`: ポリシーのブール値を永続的に変更する
+- `load_policy`: 有効なポリシーを再読み込みする
 
-これらは、多くの場合、単独で root を取得できる exploit ではなく、**補助的なプリミティブ**です。これらを使うと、次のことができます:<sup>[[1]](#references)[[4]](#references)[[7]](#references)[[8]](#references)[[12]](#references)[[13]](#references)[[14]](#references)</sup>
+これらは単独でroot権限を奪うエクスプロイトではなく、**補助的なプリミティブ**であることがよくあります。これらを使えば、次のことが可能になります:<sup>[[1]](#references)[[4]](#references)[[7]](#references)[[8]](#references)[[12]](#references)[[13]](#references)[[14]](#references)</sup>
 
-- 標的ドメインを permissive にする
-- 自分のドメインと保護された type 間のアクセスを拡大する
-- 攻撃者が制御するファイルのラベルを変更し、特権サービスが読み取りまたは実行できるようにする
-- 既存のローカルのバグを悪用できる程度まで、制限されたサービスの保護を弱める
+- 標的ドメインをpermissiveにする
+- 自分のドメインと保護対象の型の間でアクセスを拡大する
+- 攻撃者が制御するファイルのラベルを変更し、特権サービスがそのファイルを読み取ったり実行したりできるようにする
+- 制限されたサービスを弱体化させ、既存のローカルの脆弱性を悪用可能にする
 
 確認例:<sup>[[1]](#references)[[7]](#references)[[8]](#references)</sup>
 
@@ -187,18 +187,18 @@ semanage fcontext -C -l 2>/dev/null
 restorecon -n -v /usr/local/bin /opt /srv /var/www 2>/dev/null
 ```
 
-rootとしてポリシーモジュールをロードできれば、通常はSELinuxの境界を制御できます:<sup>[[1]](#references)[[4]](#references)[[14]](#references)</sup>
+rootとしてポリシーモジュールを読み込めるなら、通常、SELinuxの境界を制御できます:<sup>[[1]](#references)[[4]](#references)[[14]](#references)</sup>
 
 ```bash
 ausearch -m AVC,USER_AVC -ts recent 2>/dev/null | audit2allow -M localfix
 sudo semodule -i localfix.pp
 ```
 
-そのため、post-exploitation 中は `audit2allow`、`semodule`、`semanage permissive` を機密性の高い管理者向けインターフェースとして扱うべきです。これらを使うと、従来の UNIX 権限を変更せずに、ブロックされていた一連の処理を気付かれないまま実行可能にできるためです。<sup>[[1]](#references)[[4]](#references)[[12]](#references)[[14]](#references)</sup>
+そのため、侵害後の調査では、`audit2allow`、`semodule`、`semanage permissive`を機密性の高い管理機能として扱う必要があります。これらは、従来のUNIXパーミッションを変更せずに、遮断されていた一連の処理をひそかに実行可能にすることがあります。<sup>[[1]](#references)[[4]](#references)[[12]](#references)[[14]](#references)</sup>
 
-## 隠れた拒否とモジュールの抽出
+## <span class="translation-source-anchor" id="hidden-denials-and-module-extraction"></span>隠れた拒否とモジュールの抽出
 
-攻撃側がよく直面する厄介な問題として、予想される AVC 拒否ログが出ず、単純な `EACCES` だけで一連の処理が失敗することがあります。`dontaudit` ルールによって、必要な権限が正確に隠されている可能性があります。`sudo` や別の特権ラッパーを介して `semodule` を実行できる場合は、一時的に `dontaudit` を無効化することで、何も手掛かりのない失敗を、ポリシーを特定するための明確な手掛かりに変えられます。<sup>[[4]](#references)[[15]](#references)</sup>
+攻撃時によくある厄介な状況として、無難な`EACCES`で処理が失敗する一方、予想されるAVC拒否ログがまったく出ないことがあります。`dontaudit`ルールによって、必要な権限が隠されている可能性があります。`semodule`や別の特権ラッパー経由で`sudo`を実行できる場合、`dontaudit`を一時的に無効にすれば、何も出ない失敗が、ポリシーに関する明確な手がかりに変わることがあります:<sup>[[4]](#references)[[15]](#references)</sup>
 
 ```bash
 # Rebuild policy without dontaudit rules, trigger the action again, then inspect AVCs
@@ -211,29 +211,29 @@ semodule -lfull 2>/dev/null
 semodule -E --cil <module_name> 2>/dev/null
 ```
 
-これは、ローカル管理者がすでに加えた変更を確認する際にも役立ちます。小規模なカスタムモジュールや、特定のドメインに対する permissive ルールが、対象サービスの挙動をベースポリシーから想定されるよりも大幅に緩くしていることはよくあります。<sup>[[1]](#references)[[4]](#references)[[12]](#references)</sup>
+これは、ローカル管理者がすでに加えた変更を確認する際にも役立ちます。小規模なカスタムモジュールや、特定のドメインだけをpermissiveにするルールがあると、標的サービスの動作がベースポリシーから想定されるよりも大幅に緩くなることがよくあります。<sup>[[1]](#references)[[4]](#references)[[12]](#references)</sup>
 
-## 監査の手がかり
+## <span class="translation-source-anchor" id="audit-clues"></span>監査の手掛かり
 
-AVC denial は、防御上のノイズにとどまらず、攻撃に役立つ手がかりとなることがよくあります。次のことが分かります。<sup>[[1]](#references)[[15]](#references)</sup>
+AVCによる拒否は、多くの場合、単なる防御上のノイズではなく、攻撃に役立つシグナルです。次のことが分かります：<sup>[[1]](#references)[[15]](#references)</sup>
 
-- アクセスした対象オブジェクト／タイプ
-- 拒否された権限
-- 現在制御しているドメイン
-- 小さなポリシー変更で攻撃チェーンが成立するかどうか
+- どの対象オブジェクト／型にアクセスしたか
+- どの権限が拒否されたか
+- 現在どのドメインを制御しているか
+- 小さなポリシー変更で一連の処理が成功するかどうか
 
 ```bash
 ausearch -m AVC,USER_AVC,SELINUX_ERR -ts recent 2>/dev/null
 journalctl -t setroubleshoot --no-pager 2>/dev/null | tail -n 50
 ```
 
-ローカル exploit や永続化の試みが、root に見える DAC 権限があるにもかかわらず `EACCES` や奇妙な「permission denied」エラーで失敗し続ける場合、その経路を諦める前に SELinux を確認する価値があります。<sup>[[1]](#references)</sup>
+ローカルでのエクスプロイトや永続化の試みが、rootに見えるDAC権限があるにもかかわらず、`EACCES`や奇妙な「権限が拒否されました」エラーで失敗し続ける場合は、その手段を諦める前にSELinuxを確認する価値があります。<sup>[[1]](#references)</sup>
 
-## SELinux ユーザー
+## <span class="translation-source-anchor" id="selinux-users"></span>SELinuxユーザー
 
-通常の Linux ユーザーに加えて、SELinux ユーザーも存在します。ポリシーの一部として各 Linux ユーザーが SELinux ユーザーにマッピングされるため、システムはアカウントごとに異なるロールやドメインの許可を適用できます。<sup>[[3]](#references)</sup>
+通常のLinuxユーザーに加えて、SELinuxユーザーも存在します。ポリシーの一部として各LinuxユーザーがSELinuxユーザーにマッピングされるため、システムはアカウントごとに異なるロールやドメインを許可できます。<sup>[[3]](#references)</sup>
 
-簡単な確認方法:<sup>[[3]](#references)</sup>
+簡単な確認項目：<sup>[[3]](#references)</sup>
 
 ```bash
 id -Z
@@ -243,13 +243,13 @@ sudo -l 2>/dev/null
 grep -R "ROLE=\|TYPE=" /etc/sudoers /etc/sudoers.d 2>/dev/null
 ```
 
-多くの主流システムでは、ユーザーは `unconfined_u` にマッピングされており、ユーザーの confinement による実際の影響は小さくなっています。しかし、hardening された環境では、confined user にとって `sudo`、`su`、`newrole`、`runcon` がはるかに重要になることがあります。これは、**権限昇格の経路が UID 0 になることだけでなく、より適切な SELinux role/type に入ることに依存する場合がある**ためです。また、policy で基盤となる setuid の遷移が明示的に許可されていない限り、confined user は `sudo` や `su` を実行できない場合があることにも注意してください。そのため、`staff_u` + `sysadm_r` を使うホストでは、一見軽微な `sudo ROLE=` / `TYPE=` ルールが実際の権限境界になり得ます。<sup>[[3]](#references)</sup>
+多くの一般的なシステムでは、ユーザーは`unconfined_u`にマッピングされているため、ユーザーの制限による実質的な影響は小さくなります。ただし、セキュリティ強化された環境では、制限されたユーザーがいると、`sudo`、`su`、`newrole`、`runcon`がはるかに重要になります。というのも、**権限昇格の経路は、UID 0になることだけでなく、より有利なSELinuxロール／型への移行に依存している可能性がある**からです。また、ポリシーで基盤となるsetuid遷移が明示的に許可されていない限り、一部の制限ユーザーは`sudo`／`su`をまったく実行できないことにも注意してください。そのため、`staff_u` + `sysadm_r`を使用するホストでは、一見ささいな`sudo ROLE=`／`TYPE=`ルールが、実際の権限境界になり得ます。<sup>[[3]](#references)</sup>
 
-## コンテナ内の SELinux
+## <span class="translation-source-anchor" id="selinux-in-containers"></span>コンテナ内のSELinux
 
-コンテナ runtime は、一般的に workload を `container_t` などの confined domain で起動し、コンテナのコンテンツに `container_file_t` のラベルを付けます。コンテナのプロセスが脱出しても、コンテナのラベルが維持されていれば、ラベルの境界が保たれているため、ホストへの書き込みに失敗する場合があります。<sup>[[1]](#references)[[17]](#references)</sup>
+コンテナランタイムは、一般にワークロードを`container_t`などの制限されたドメインで起動し、コンテナのコンテンツに`container_file_t`のラベルを付けます。コンテナプロセスが脱出しても、コンテナのラベルが付いたままであれば、ラベルによる境界は維持されているため、ホストへの書き込みは引き続き失敗することがあります。<sup>[[1]](#references)[[17]](#references)</sup>
 
-簡単な例:<sup>[[16]](#references)[[18]](#references)</sup>
+簡単な例：<sup>[[16]](#references)[[18]](#references)</sup>
 
 ```shell
 $ podman run -d fedora sleep 100
@@ -259,15 +259,15 @@ LABEL
 system_u:system_r:container_t:s0:c647,c780
 ```
 
-`c647,c780` の部分は装飾ではありません。多くの container デプロイメントでは、runtime が MCS category を動的に割り当てるため、`container_t` として実行される2つの process も互いに分離されます。escape によって host namespace に入っても、元の category set が維持されている場合、category の不一致が原因で一部の host path が読み取り不可または書き込み不可のままになることがあります。<sup>[[17]](#references)</sup>
+`c647,c780`の部分は飾りではありません。多くのコンテナ環境では、ランタイムがMCSカテゴリを動的に割り当てるため、`container_t`として実行される2つのプロセスも互いに分離されます。脱出によってホストの名前空間に入っても、元のカテゴリセットが維持されている場合、カテゴリの不一致により、一部のホストパスが読み取り不可または書き込み不可のままである理由を説明できることがあります。<sup>[[17]](#references)</sup>
 
-注目すべき最新の container 運用:<sup>[[16]](#references)[[17]](#references)</sup>
+最近のコンテナ操作で注意すべき点：<sup>[[16]](#references)[[17]](#references)</sup>
 
-- `--security-opt label=disable` は container の SELinux label による分離を無効にします
-- `:z` / `:Z` を付けた bind mount は、共有または非共有の container 利用に合わせて host path の label を変更します
-- host コンテンツを広範囲に relabel すると、それ自体がセキュリティ上の問題になる可能性があります
+- `--security-opt label=disable`を指定すると、コンテナのSELinuxラベルによる分離が無効になります
+- `:z`／`:Z`を指定したバインドマウントは、共有／プライベートなコンテナ利用に合わせてホストパスのラベルを再設定します
+- ホストコンテンツの広範なラベル再設定は、それ自体がセキュリティ上の問題になる可能性があります
 
-このページでは重複を避けるため、container の内容を簡潔にしています。container 固有の abuse case と runtime の例については、以下を確認してください。
+このページでは重複を避けるため、コンテナーの内容を簡潔にしています。コンテナー固有の不正利用の事例と実行時の例については、以下を参照してください。
 
 {{#ref}}
 ../containers-namespaces/container-security/protections/selinux.md
@@ -277,9 +277,9 @@ system_u:system_r:container_t:s0:c647,c780
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [Red Hat docs: SELinux の使用](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html-single/using_selinux/index)
+- [1] [Red Hat ドキュメント: SELinux の使用](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html-single/using_selinux/index)
 - [2] [SETools: SELinux のポリシー分析ツール](https://github.com/SELinuxProject/setools)
-- [3] [制限付きユーザーと非制限ユーザーの管理 - RHEL 9 docs](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_selinux/managing-confined-and-unconfined-users_using-selinux)
+- [3] [制限ユーザーと非制限ユーザーの管理 - RHEL 9 ドキュメント](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_selinux/managing-confined-and-unconfined-users_using-selinux)
 - [4] [semodule(8) - Linux マニュアルページ](https://man7.org/linux/man-pages/man8/semodule.8.html)
 - [5] [capabilities(7) - Linux マニュアルページ](https://man7.org/linux/man-pages/man7/capabilities.7.html)
 - [6] [chcon(1) - Linux マニュアルページ](https://man7.org/linux/man-pages/man1/chcon.1.html)
@@ -293,10 +293,10 @@ system_u:system_r:container_t:s0:c647,c780
 - [14] [audit2allow(1) - Linux マニュアルページ](https://man7.org/linux/man-pages/man1/audit2allow.1.html)
 - [15] [ausearch(8) - Linux マニュアルページ](https://man7.org/linux/man-pages/man8/ausearch.8.html)
 - [16] [Podman run のドキュメント](https://docs.podman.io/en/latest/markdown/podman-run.1.html)
-- [17] [Linux container で Multi-Category Security を使うべき理由](https://www.redhat.com/en/blog/why-you-should-be-using-multi-category-security-your-linux-containers)
+- [17] [Linux コンテナーで Multi-Category Security を使用すべき理由](https://www.redhat.com/en/blog/why-you-should-be-using-multi-category-security-your-linux-containers)
 - [18] [Podman top のドキュメント](https://docs.podman.io/en/latest/markdown/podman-top.1.html)
 - [19] [selinux(8) - Linux マニュアルページ](https://man7.org/linux/man-pages/man8/selinux.8.html)
-- [20] [SELinux Notebook: Domain と Object の遷移](https://github.com/SELinuxProject/selinux-notebook/blob/main/src/domain_object_transitions.md)
+- [20] [SELinux ノートブック: ドメインとオブジェクトの遷移](https://github.com/SELinuxProject/selinux-notebook/blob/main/src/domain_object_transitions.md)
 - [21] [Red Hat Enterprise Linux 10: SELinux の使用](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html-single/using_selinux/using_selinux)
 - [22] [SETools sesearch(1) マニュアル](https://manpages.debian.org/testing/setools/sesearch.1.en.html)
 {{#include ../../banners/hacktricks-training.md}}

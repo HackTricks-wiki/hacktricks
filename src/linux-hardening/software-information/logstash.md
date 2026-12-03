@@ -1,14 +1,14 @@
-# Logstash 権限昇格
+# <span class="translation-source-anchor" id="logstash-privilege-escalation"></span>Logstashの権限昇格
 
 {{#include ../../banners/hacktricks-training.md}}
 
 ## Logstash
 
-Logstash は、**pipelines** と呼ばれる仕組みを通じて、ログを**収集、変換、配信**するために使用されます。これらの pipelines は、**input**、**filter**、**output** の各ステージで構成されます。<sup>[[4]](#references)</sup> Logstash が侵害されたマシン上で動作している場合、興味深い点が生じます。
+Logstashは、**ログを収集、変換、配信**するために、**パイプライン**と呼ばれる仕組みを使用します。これらのパイプラインは、**入力**、**フィルター**、**出力**の各ステージで構成されます。<sup>[[4]](#references)</sup>Logstashが侵害されたマシン上で動作している場合、興味深い状況が生じます。
 
-### Pipeline Configuration
+### <span class="translation-source-anchor" id="pipeline-configuration"></span>パイプラインの設定
 
-Debian および RPM パッケージのインストールでは、pipeline の設定は **/etc/logstash/pipelines.yml** で行われ、このファイルに pipeline 設定の場所が記載されています。それ以外のディストリビューションでは、Logstash の `path.settings` ディレクトリに `pipelines.yml` が配置されます。<sup>[[5]](#references)[[6]](#references)</sup>
+DebianおよびRPMパッケージのインストールでは、パイプラインは **/etc/logstash/pipelines.yml**で設定され、パイプライン設定ファイルの場所が記載されています。他のディストリビューションでは、`pipelines.yml`はLogstashの`path.settings`ディレクトリに置かれます。<sup>[[5]](#references)[[6]](#references)</sup>
 
 ```yaml
 # Define your pipelines here. Multiple pipelines can be defined.
@@ -22,16 +22,16 @@ Debian および RPM パッケージのインストールでは、pipeline の�
   pipeline.workers: 6
 ```
 
-このファイルから、pipeline configurationを含む **.conf** filesの場所がわかります。**Elasticsearch output**を使用している場合は、`user`/`password`、`cloud_auth`、または`api_key`の設定を確認してください。アカウントの実効権限はElasticsearch側で決まります。`path.config`のglobは、そのpipelineに該当するすべてのファイルを読み込みます。<sup>[[6]](#references)[[7]](#references)[[11]](#references)</sup>
+このファイルから、パイプライン設定を含む **.conf**ファイルの場所が分かります。**Elasticsearch出力**を使用している場合は、`user`/`password`、`cloud_auth`、または`api_key`の設定を確認してください。アカウントの実効権限はElasticsearch側で決まります。`path.config`のglobを指定すると、そのパイプラインに対して一致するすべてのファイルが読み込まれます。<sup>[[6]](#references)[[7]](#references)[[11]](#references)</sup>
 
-Logstashを`pipelines.yml`の代わりに`-f <directory>`で起動すると、`-f`が優先され、**そのディレクトリ内のすべてのファイルが辞書順に連結され、単一のconfigとして解析されます**。<sup>[[6]](#references)[[7]](#references)</sup> これにより、攻撃面では次の2つの影響が生じます。
+Logstashを`pipelines.yml`の代わりに`-f <directory>`を指定して起動した場合は、`-f`が優先され、**そのディレクトリ内のすべてのファイルが辞書順に連結され、単一の設定として解析されます**。<sup>[[6]](#references)[[7]](#references)</sup>この仕様には、攻撃者にとって2つの意味があります。
 
-- `000-input.conf`や`zzz-output.conf`のようなファイルを配置すると、最終的なpipelineの組み立て方を変更できる
-- 不正な形式のファイルがあると、連結されたconfigの検証に失敗することがある。reload中、Logstashは以前のpipelineを保持するため、auto-reloadに頼る前にpayloadを検証してください。<sup>[[1]](#references)</sup>
+- `000-input.conf`や`zzz-output.conf`のようなファイルを配置すると、最終的なパイプラインの組み立て方を変更できる
+- 不正な形式のファイルがあると、連結後の設定の検証に失敗する可能性があります。再読み込み時、Logstashは以前のパイプラインを保持するため、自動再読み込みに頼る前にペイロードを検証してください。<sup>[[1]](#references)</sup>
 
-### 侵害したホストでの迅速な列挙
+### <span class="translation-source-anchor" id="fast-enumeration-on-a-compromised-host"></span>侵害されたホストでの迅速な列挙
 
-Logstashがインストールされたホストで、すばやく次を確認します。
+Logstashがインストールされているホストでは、まず次を確認します。
 
 ```bash
 ps aux | grep -i logstash
@@ -42,7 +42,7 @@ find /etc/logstash /usr/share/logstash -maxdepth 3 -type f \( -name '*.conf' -o 
 rg -n --hidden -S 'password|passwd|api[_-]?key|cloud_auth|ssl_keystore_password|truststore_password|user\s*=>|hosts\s*=>' /etc/logstash /usr/share/logstash 2>/dev/null
 ```
 
-また、ローカルの監視 API に到達できるか確認してください。デフォルトでは **127.0.0.1:9600** にバインドされており、通常はホストに侵入した後であれば十分です。<sup>[[8]](#references)</sup>
+ローカルの監視APIに到達できるかどうかも確認してください。デフォルトでは**127.0.0.1:9600**で待ち受けており、通常はホストに侵入した後であれば十分です。<sup>[[8]](#references)</sup>
 
 ```bash
 curl -s http://127.0.0.1:9600/?pretty
@@ -50,27 +50,27 @@ curl -s http://127.0.0.1:9600/_node/pipelines?pretty
 curl -s http://127.0.0.1:9600/_node/stats/pipelines?pretty
 ```
 
-これらのエンドポイントでは、pipeline IDと設定、実行時メトリクス、設定の再読み込みの成功・失敗カウンターが公開されるため、変更が受け入れられたかどうかを確認できます。<sup>[[8]](#references)[[17]](#references)[[18]](#references)</sup>
+これらのエンドポイントでは、パイプラインIDと設定、実行時メトリクス、設定再読み込みの成功・失敗カウンターを確認でき、変更が受け入れられたかどうかを判断するのに役立ちます。<sup>[[8]](#references)[[17]](#references)[[18]](#references)</sup>
 
-復元した認証情報が**Elasticsearch**を対象としている場合は、[Elasticsearchに関するこちらのページ](../../network-services-pentesting/9200-pentesting-elasticsearch.md)を確認してください。
+回収した認証情報が**Elasticsearch**を対象としている場合は、[Elasticsearchに関するこちらの別ページ](../../network-services-pentesting/9200-pentesting-elasticsearch.md)を確認してください。
 
-### ファイル入力から動的なコマンド出力への連携
+### <span class="translation-source-anchor" id="file-input-feeding-a-dynamic-command-output"></span>動的なコマンド出力につながるファイル入力
 
-現在のユーザーにはpipeline設定への読み取り権限しかなくても、その[file input](https://www.elastic.co/docs/reference/logstash/plugins/plugins-inputs-file)がユーザーの書き込み可能なパスを監視している場合があります。読み込まれたpipelineについて、入力から[Grok field capture](https://www.elastic.co/docs/reference/logstash/plugins/plugins-filters-grok)を経て[exec output](https://www.elastic.co/docs/reference/logstash/plugins/plugins-outputs-exec)に至る処理をたどってください。exec outputは`command`をshell経由で実行し、`%{field}`の値をshellメタ文字のサニタイズなしで置換します。書き込み可能な入力パスが権限昇格につながるのは、実行中のサービスがより高い権限で動作しており、ユーザーが作成したファイルが実際に監視対象の入力に取り込まれ、filterとoutputの条件によってその内容がcommand fieldに渡され、さらにそのoutput pluginがインストールされて有効になっている場合に限られます。ディレクトリの検索・書き込み権限、file inputの追跡状態、実効サービスアカウントはそれぞれ個別に確認してください。パッシブな列挙中に、テストイベントを書き込んだりoutputを実行したりしてはいけません。
+パイプライン設定は現在のユーザーには読み取り専用でも、その[ファイル入力](https://www.elastic.co/docs/reference/logstash/plugins/plugins-inputs-file)がユーザーの書き込み可能なパスを監視している場合があります。その入力から、[Grokによるフィールドの取得](https://www.elastic.co/docs/reference/logstash/plugins/plugins-filters-grok)を経て[exec出力](https://www.elastic.co/docs/reference/logstash/plugins/plugins-outputs-exec)に至るまで、読み込まれたパイプラインをたどってください。exec出力は`command`をシェル経由で実行し、シェルのメタ文字を無害化せずに`%{field}`の値を置換します。書き込み可能な入力パスが権限昇格につながるのは、実行中のサービスがより高い権限で動作しており、ユーザーのファイルが実際に監視対象の入力に取り込まれ、フィルターと出力条件によってその内容がコマンドフィールドに渡され、さらにその出力プラグインがインストールされ有効になっている場合に限られます。ディレクトリの検索・書き込み権限、ファイル入力の追跡状態、実効サービスアカウントをそれぞれ個別に確認してください。受動的な列挙中に、テストイベントを書き込んだり出力を呼び出したりしないでください。
 
-### 書き込み可能なPipelineによるPrivilege Escalation
+### <span class="translation-source-anchor" id="privilege-escalation-via-writable-pipelines"></span>書き込み可能なパイプラインを利用した権限昇格
 
-Privilege Escalationを試みる前に、Logstashサービスが実際にどのユーザーで実行されているかを特定してください。rootまたは**logstash**ユーザーだと決めつけてはいけません。次の条件の**いずれか1つ**を満たしていることを確認してください。
+権限昇格を試みるには、まずLogstashサービスが実際にどのユーザーで実行されているかを特定してください。rootユーザーまたは**logstash**ユーザーだと決めつけないでください。以下の条件の**いずれか1つ**を満たしている必要があります。
 
-- pipelineの**.conf**ファイルへの**書き込み権限**がある、または
-- **/etc/logstash/pipelines.yml**ファイルでwildcardが使用されており、その対象フォルダーに書き込める。<sup>[[6]](#references)[[7]](#references)</sup>
+- パイプラインの **.conf**ファイルへの**書き込み権限**がある**または**
+- **/etc/logstash/pipelines.yml**ファイルでワイルドカードが使われており、その対象フォルダーへの書き込み権限がある。<sup>[[6]](#references)[[7]](#references)</sup>
 
-さらに、次の条件の**いずれか1つ**を満たす必要があります。
+さらに、以下の条件の**いずれか1つ**を満たす必要があります。
 
-- Logstashサービスを再起動できる、または
+- Logstashサービスを再起動できる**または**
 - **/etc/logstash/logstash.yml**ファイルで**config.reload.automatic: true**が設定されている。<sup>[[1]](#references)[[15]](#references)</sup>
 
-設定にwildcardがある場合、それに一致するファイルを作成するとコマンドを実行できます。<sup>[[7]](#references)[[9]](#references)</sup> たとえば、次のとおりです。
+設定でワイルドカードが使われている場合、そのワイルドカードに一致するファイルを作成するとコマンドを実行できます。<sup>[[7]](#references)[[9]](#references)</sup> たとえば:
 
 ```bash
 input {
@@ -88,15 +88,15 @@ output {
 }
 ```
 
-ここで、**interval**は実行頻度を秒単位で指定します。例では、**whoami**コマンドが120秒ごとに実行され、出力は**/tmp/output.log**に書き込まれます。<sup>[[9]](#references)</sup>
+ここで、**interval**は秒単位の実行間隔を指定します。この例では、**whoami**コマンドが120秒ごとに実行され、出力が **/tmp/output.log**に書き込まれます。<sup>[[9]](#references)</sup>
 
-**/etc/logstash/logstash.yml**で**config.reload.automatic: true**に設定すると、Logstashは再起動しなくても、新規または変更されたpipeline設定を自動的に検出して適用します。<sup>[[1]](#references)[[15]](#references)</sup> ワイルドカードがない場合でも既存の設定は変更できますが、サービスへの影響を避けるため注意が必要です。
+**/etc/logstash/logstash.yml**で**config.reload.automatic: true**を設定すると、Logstashは再起動しなくても、新規または変更されたパイプライン設定を自動的に検出して適用します。<sup>[[1]](#references)[[15]](#references)</sup> ワイルドカードがない場合でも、既存の設定を変更できますが、サービスへの支障を避けるため注意が必要です。
 
-### より信頼性の高いPipeline Payload
+### <span class="translation-source-anchor" id="more-reliable-pipeline-payloads"></span>より信頼性の高いパイプラインペイロード
 
-`exec` input pluginは現在のリリースでも引き続き動作し、`interval`または`schedule`のいずれかが必要です。Logstash JVMを**fork**して実行するため、メモリが不足している場合、payloadは何も起こらずに実行されるのではなく、`ENOMEM`で失敗する可能性があります。<sup>[[9]](#references)</sup>
+`exec`入力プラグインは現在のリリースでも動作し、`interval`または`schedule`のいずれかが必要です。LogstashのJVMを**フォーク**して実行するため、メモリに余裕がない場合、ペイロードは何も実行されないまま失敗するのではなく、`ENOMEM`エラーになることがあります。<sup>[[9]](#references)</sup>
 
-サービスにroot所有のSUIDファイルを作成するのに十分な権限がある場合、実用的な権限昇格payloadは、永続的なartifactを残すものです：
+サービスにroot所有のSUIDファイルを作成できるだけの権限がある場合、実用的な権限昇格ペイロードとして、永続的に残る成果物を作成する方法があります。
 
 ```bash
 input {
@@ -110,24 +110,24 @@ output {
 }
 ```
 
-再起動する権限がなくてもプロセスにシグナルを送信できる場合、Logstash は Unix 系システムで **SIGHUP** による reload にも対応しています。<sup>[[1]](#references)</sup>
+再起動権限はないもののプロセスにシグナルを送れる場合、LogstashではUnix系システムで**SIGHUP**による再読み込みもサポートされています。<sup>[[1]](#references)</sup>
 
 ```bash
 kill -SIGHUP $(pgrep -f logstash)
 ```
 
-すべてのプラグインが reload に対応しているわけではない点に注意してください。たとえば、**stdin** input は自動 reload を妨げるため、`config.reload.automatic` が常に変更を反映するとは限りません。<sup>[[1]](#references)</sup>
+すべてのプラグインが再読み込みに対応しているわけではないので注意してください。たとえば、**stdin**入力は自動再読み込みを妨げるため、`config.reload.automatic`が常に変更を反映すると決めつけないでください。<sup>[[1]](#references)</sup>
 
-### Logstash からの秘密情報の窃取
+### <span class="translation-source-anchor" id="stealing-secrets-from-logstash"></span>Logstashからシークレットを盗み出す
 
-code execution だけに注目する前に、Logstash がすでにアクセスできるデータを収集してください。
+コード実行だけに注目する前に、Logstashがすでにアクセスできるデータを収集してください。
 
-- 認証情報は `elasticsearch {}` outputs、`http_poller` の URL／設定、JDBC inputs、または cloud 関連の設定に含まれている場合があります。これらのプラグインには、検索する価値のある認証情報フィールドがあります。<sup>[[11]](#references)[[12]](#references)[[13]](#references)</sup>
-- Secure settings は **`/etc/logstash/logstash.keystore`** または別の `path.settings` ディレクトリに保存されている場合があります。<sup>[[5]](#references)[[10]](#references)</sup>
-- keystore のパスワードは **`LOGSTASH_KEYSTORE_PASS`** を通じて指定される場合があり、RPM/DEB インストールではサービスの環境変数は **`/etc/sysconfig/logstash`** から読み込まれます。<sup>[[10]](#references)</sup>
-- `${VAR}` による環境変数の展開は Logstash の起動時に行われるため、サービス環境を調べる価値があります。<sup>[[14]](#references)</sup>
+- 認証情報は、`elasticsearch {}`出力、`http_poller`のURLや設定、JDBC入力、またはクラウド関連の設定に含まれている場合があります。これらのプラグインには、検索する価値のある認証情報フィールドがあります。<sup>[[11]](#references)[[12]](#references)[[13]](#references)</sup>
+- セキュア設定は **`/etc/logstash/logstash.keystore`** または別の`path.settings`ディレクトリに保存されている場合があります。<sup>[[5]](#references)[[10]](#references)</sup>
+- キーストアのパスワードは **`LOGSTASH_KEYSTORE_PASS`** を通じて渡されることがあり、RPM/DEBインストールでは、サービスの環境変数を **`/etc/sysconfig/logstash`** から読み込みます。<sup>[[10]](#references)</sup>
+- `${VAR}`による環境変数の展開はLogstashの起動時に行われるため、サービスの環境を調べる価値があります。<sup>[[14]](#references)</sup>
 
-確認に役立つ項目:
+役立つ確認項目：
 
 ```bash
 ls -l /etc/logstash /etc/logstash/logstash.keystore 2>/dev/null
@@ -138,19 +138,19 @@ journalctl -u logstash --no-pager 2>/dev/null | tail -n 200
 ls -lah /var/log/logstash 2>/dev/null
 ```
 
-これは確認しておく価値もあります。**CVE-2023-46672** では、特定の状況下で、Logstash が keystore に保存され、設定から参照される secrets を含む機密情報をログに記録していたことが明らかになりました。該当する状況に当てはまる可能性がある場合は、古い Logstash のログと `journald` のエントリを確認してください。<sup>[[3]](#references)</sup>
+また、**CVE-2023-46672**では、特定の状況下でLogstashが、キーストアに保存され設定から参照されるシークレットを含む機密情報をログに記録していたことが明らかになったため、この点も確認する価値があります。該当する状況が当てはまる可能性がある場合は、古いLogstashログと`journald`の記録を確認してください。<sup>[[3]](#references)</sup>
 
-### 集中管理された Pipeline Management の悪用
+### <span class="translation-source-anchor" id="centralized-pipeline-management-abuse"></span>一元管理パイプラインの悪用
 
-環境によっては、ホストがローカルの `.conf` ファイルにまったく依存していない場合があります。**`xpack.management.enabled: true`** が設定されていると、Logstash は Elasticsearch/Kibana から集中管理された pipelines を取得できます。このモードを有効にすると、ローカルの pipeline configs は正とする情報源ではなくなります。<sup>[[2]](#references)</sup>
+環境によっては、ホストはローカルの`.conf`ファイルに**まったく**依存しません。**`xpack.management.enabled: true`** が設定されている場合、LogstashはElasticsearch/Kibanaから一元管理されたパイプラインを取得できます。このモードを有効にすると、ローカルのパイプライン設定は信頼できる情報源ではなくなります。<sup>[[2]](#references)</sup>
 
-つまり、別の攻撃経路が存在します。
+つまり、別の攻撃経路が生まれます。
 
-1. ローカルの Logstash 設定、keystore、またはログから Elastic の認証情報を復元します。<sup>[[3]](#references)[[10]](#references)</sup>
-2. アカウントに **`manage_logstash_pipelines`** クラスタ権限があるか確認します。<sup>[[16]](#references)</sup>
-3. 集中管理された pipeline を作成または置き換え、次のポーリング間隔で Logstash ホストに payload を実行させます。<sup>[[2]](#references)[[16]](#references)</sup>
+1. ローカルのLogstash設定、キーストア、またはログからElasticの認証情報を取得します。<sup>[[3]](#references)[[10]](#references)</sup>
+2. そのアカウントに **`manage_logstash_pipelines`** クラスタ権限があるか確認します。<sup>[[16]](#references)</sup>
+3. 一元管理されたパイプラインを作成または置き換え、次回のポーリング間隔でLogstashホストにペイロードを実行させます。<sup>[[2]](#references)[[16]](#references)</sup>
 
-この機能で使用される Elasticsearch API は次のとおりです。<sup>[[16]](#references)</sup>
+この機能で使用されるElasticsearch APIは次のとおりです。<sup>[[16]](#references)</sup>
 
 ```bash
 curl -X PUT http://ELASTIC:9200/_logstash/pipeline/pwned \
@@ -173,27 +173,27 @@ curl -X PUT http://ELASTIC:9200/_logstash/pipeline/pwned \
   }'
 ```
 
-これは、ローカルファイルが読み取り専用でも、Logstashがリモートからpipelineを取得するようにすでに登録されている場合に特に有用です。<sup>[[2]](#references)[[16]](#references)</sup>
+ローカルファイルが読み取り専用であっても、Logstashがリモートからパイプラインを取得するようすでに登録されている場合に、特に有効です。<sup>[[2]](#references)[[16]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [Elasticドキュメント: 設定ファイルの再読み込み](https://www.elastic.co/guide/en/logstash/8.19/reloading-config.html)
-- [2] [Elasticドキュメント: 集中管理型pipeline管理の設定](https://www.elastic.co/guide/en/logstash/8.19/configuring-centralized-pipelines.html)
-- [3] [Logstash 8.11.1 セキュリティアップデート (ESA-2023-26) - CVE-2023-46672](https://discuss.elastic.co/t/logstash-8-11-1-security-update-esa-2023-26/347191)
-- [4] [Elasticドキュメント: Logstash pipelineの作成](https://www.elastic.co/docs/reference/logstash/creating-logstash-pipeline)
-- [5] [Elasticドキュメント: Logstashディレクトリのレイアウト](https://www.elastic.co/docs/reference/logstash/dir-layout)
-- [6] [Elasticドキュメント: 複数のpipeline](https://www.elastic.co/docs/reference/logstash/multiple-pipelines)
-- [7] [Elasticドキュメント: コマンドラインからのLogstashの実行](https://www.elastic.co/docs/reference/logstash/running-logstash-command-line)
-- [8] [Elasticドキュメント: APIを使用したLogstashの監視](https://www.elastic.co/docs/reference/logstash/monitoring-logstash)
-- [9] [Elasticドキュメント: Exec input plugin](https://www.elastic.co/docs/reference/logstash/plugins/plugins-inputs-exec)
-- [10] [Elasticドキュメント: セキュアな設定のためのSecrets keystore](https://www.elastic.co/docs/reference/logstash/keystore)
-- [11] [Elasticドキュメント: Elasticsearch output plugin](https://www.elastic.co/docs/reference/logstash/plugins/plugins-outputs-elasticsearch)
-- [12] [Elasticドキュメント: Http_poller input plugin](https://www.elastic.co/docs/reference/logstash/plugins/plugins-inputs-http_poller)
-- [13] [Elasticドキュメント: Jdbc input plugin](https://www.elastic.co/docs/reference/logstash/plugins/plugins-inputs-jdbc)
-- [14] [Elasticドキュメント: 環境変数の使用](https://www.elastic.co/docs/reference/logstash/environment-variables)
-- [15] [Elasticドキュメント: logstash.yml](https://www.elastic.co/docs/reference/logstash/logstash-settings-file)
-- [16] [Elasticsearch API: Logstash pipelineの作成または更新](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-logstash-put-pipeline)
-- [17] [Logstash API: pipelineの設定の取得](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodeinfopipelines)
-- [18] [Logstash API: pipelineの統計情報の取得](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodestatspipelines)
+- [1] [Elasticドキュメント：設定ファイルの再読み込み](https://www.elastic.co/guide/en/logstash/8.19/reloading-config.html)
+- [2] [Elasticドキュメント：一元管理パイプラインの設定](https://www.elastic.co/guide/en/logstash/8.19/configuring-centralized-pipelines.html)
+- [3] [Logstash 8.11.1 セキュリティアップデート（ESA-2023-26）- CVE-2023-46672](https://discuss.elastic.co/t/logstash-8-11-1-security-update-esa-2023-26/347191)
+- [4] [Elasticドキュメント：Logstashパイプラインの作成](https://www.elastic.co/docs/reference/logstash/creating-logstash-pipeline)
+- [5] [Elasticドキュメント：Logstashのディレクトリ構成](https://www.elastic.co/docs/reference/logstash/dir-layout)
+- [6] [Elasticドキュメント：複数のパイプライン](https://www.elastic.co/docs/reference/logstash/multiple-pipelines)
+- [7] [Elasticドキュメント：コマンドラインからのLogstashの実行](https://www.elastic.co/docs/reference/logstash/running-logstash-command-line)
+- [8] [Elasticドキュメント：APIを使用したLogstashの監視](https://www.elastic.co/docs/reference/logstash/monitoring-logstash)
+- [9] [Elasticドキュメント：Exec入力プラグイン](https://www.elastic.co/docs/reference/logstash/plugins/plugins-inputs-exec)
+- [10] [Elasticドキュメント：セキュア設定用Secretsキーストア](https://www.elastic.co/docs/reference/logstash/keystore)
+- [11] [Elasticドキュメント：Elasticsearch出力プラグイン](https://www.elastic.co/docs/reference/logstash/plugins/plugins-outputs-elasticsearch)
+- [12] [Elasticドキュメント：Http_poller入力プラグイン](https://www.elastic.co/docs/reference/logstash/plugins/plugins-inputs-http_poller)
+- [13] [Elasticドキュメント：Jdbc入力プラグイン](https://www.elastic.co/docs/reference/logstash/plugins/plugins-inputs-jdbc)
+- [14] [Elasticドキュメント：環境変数の使用](https://www.elastic.co/docs/reference/logstash/environment-variables)
+- [15] [Elasticドキュメント：logstash.yml](https://www.elastic.co/docs/reference/logstash/logstash-settings-file)
+- [16] [Elasticsearch API: Logstash パイプラインの作成または更新](https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-logstash-put-pipeline)
+- [17] [Logstash API: パイプラインの設定を取得](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodeinfopipelines)
+- [18] [Logstash API: パイプラインの統計情報を取得](https://www.elastic.co/docs/api/doc/logstash/operation/operation-nodestatspipelines)
 
 {{#include ../../banners/hacktricks-training.md}}

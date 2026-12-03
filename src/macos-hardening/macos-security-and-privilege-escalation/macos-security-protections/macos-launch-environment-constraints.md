@@ -1,47 +1,47 @@
-# macOS Launch/Environment Constraints & Trust Cache
+# <span class="translation-source-anchor" id="macos-launchenvironment-constraints--trust-cache"></span>macOSの起動／環境制約とトラストキャッシュ
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## 基本情報
+## <span class="translation-source-anchor" id="basic-information"></span>基本情報
 
-macOSのLaunch Constraintsは、**プロセスをどのように、誰が、どこから起動できるかを制御する**ことでセキュリティを強化するために導入されました。macOS Venturaで導入されたこの仕組みは、**各システムバイナリを個別のconstraint categoryに分類する**フレームワークを提供します。これらのcategoryは、システムバイナリとそれぞれのハッシュを含むリストである**trust cache**内に定義されています。これらのconstraintsはシステム内のすべての実行可能バイナリに適用され、**特定のバイナリを起動するための要件**を定めた一連の**ルール**を含みます。このルールには、バイナリが満たす必要のあるself constraints、親プロセスが満たす必要のあるparent constraints、その他の関係するエンティティが遵守すべきresponsible constraintsが含まれます。<sup>[[1]](#references)[[4]](#references)</sup>
+macOSの起動制約は、プロセスを**どのように、誰が、どこから起動できるかを制御する**ことでセキュリティを強化するために導入されました。macOS Venturaで導入されたこの仕組みは、**各システムバイナリをそれぞれ異なる制約カテゴリに分類する**フレームワークを提供します。これらのカテゴリは、システムバイナリとそれぞれのハッシュを含むリストである**トラストキャッシュ**内で定義されています。これらの制約はシステム内のすべての実行可能バイナリに適用され、**特定のバイナリを起動する**ための要件を定めた一連の**ルール**を含みます。ルールには、バイナリ自身が満たす必要のある自己制約、親プロセスが満たす必要のある親制約、およびその他の関連する主体が遵守すべき責任制約が含まれます。<sup>[[1]](#references)[[4]](#references)</sup>
 
-この仕組みはmacOS SonomaからEnvironment Constraintsを通じてサードパーティ製アプリにも拡張され、開発者は**環境constraints用のキーと値のセット**を指定してアプリを保護できます。<sup>[[5]](#references)</sup>
+この仕組みはmacOS Sonoma以降、**環境制約**を通じて他社製アプリにも適用され、開発者は環境制約用の**キーと値のセット**を指定してアプリを保護できます。<sup>[[5]](#references)</sup>
 
-**launch environmentとlibrary constraints**はconstraint dictionaryで定義します。このdictionaryは、**`launchd`のproperty listファイル**に保存するか、コード署名で使用する**個別のproperty list**ファイルに保存します。<sup>[[5]](#references)</sup>
+制約ディクショナリで**起動環境制約とライブラリ制約**を定義します。ディクショナリは、**`launchd`のプロパティリストファイル**、またはコード署名で使用する**個別のプロパティリスト**ファイルに保存します。<sup>[[5]](#references)</sup>
 
-constraintsには4つの種類があります。
+制約には4つの種類があります。
 
-- **Self Constraints**: **実行中の**バイナリに適用されるconstraints。
-- **Parent Process**: **プロセスの親**に適用されるconstraints（たとえば、`launchd`がXPサービスを実行する場合）。
-- **Responsible Constraints**: XPC通信で**サービスを呼び出すプロセス**に適用されるconstraints。
-- **Library load constraints**: 読み込み可能なコードを選択的に記述するために使用します。
+- **自己制約**：**実行中の**バイナリに適用される制約です。
+- **親プロセス**：**プロセスの親**に適用される制約です（たとえば、XPサービスを実行する **`launchd`**）。
+- **責任制約**：XPC通信で**サービスを呼び出すプロセス**に適用される制約です。
+- **ライブラリ読み込み制約**：読み込み可能なコードを選択的に記述するために使用します。
 
-プロセスが`execve(_:_:_:)`または`posix_spawn(_:_:_:_:_:_:)`を呼び出して別のプロセスを起動しようとすると、オペレーティングシステムは**実行可能ファイル**が自身の**self constraint**を**満たしている**ことを確認します。また、**親**プロセスの実行可能ファイルがその実行可能ファイルの**parent constraint**を**満たしている**こと、そして**responsible**プロセスの実行可能ファイルがその実行可能ファイルの**responsible process constraint**を**満たしている**ことも確認します。これらのlaunch constraintsのいずれかが満たされない場合、オペレーティングシステムはプログラムを実行しません。
+そのため、プロセスが`execve(_:_:_:)`または`posix_spawn(_:_:_:_:_:_:)`を呼び出して別のプロセスを起動しようとすると、オペレーティングシステムは**実行可能**ファイルが**独自の** **自己制約を満たしている**ことを確認します。また、**親** **プロセス**の実行可能ファイルが、その実行可能ファイルの**親制約**を**満たしている**こと、そして**責任を負う** **プロセス**の実行可能ファイルが、その実行可能ファイルの責任プロセス**制約を満たしている**ことも確認します。これらの起動制約のいずれかが満たされない場合、オペレーティングシステムはプログラムを実行しません。
 
-ライブラリの読み込み時に**library constraint**の一部でも満たされない場合、プロセスはそのライブラリを**読み込みません**。
+ライブラリの読み込み時に**ライブラリ制約のいずれかが満たされない**場合、プロセスはそのライブラリを**読み込みません**。
 
-## LC Categories
+## <span class="translation-source-anchor" id="lc-categories"></span>LCカテゴリ
 
-LCは、複数のfactを組み合わせる**fact**と**論理演算**（and、orなど）で構成されます。
+LCは**ファクト**と、ファクトを組み合わせる**論理演算**（AND、ORなど）で構成されます。
 
-LCで使用できる[**factはドキュメントで説明されています**](https://developer.apple.com/documentation/security/defining_launch_environment_and_library_constraints)。たとえば、次のものがあります。
+LCで使用できる[**ファクトについては、こちらに記載されています**](https://developer.apple.com/documentation/security/defining_launch_environment_and_library_constraints)。例：
 
-- is-init-proc: 実行可能ファイルがオペレーティングシステムの初期化プロセス（`launchd`）でなければならないかを示すBoolean値。
-- is-sip-protected: 実行可能ファイルがSystem Integrity Protection（SIP）によって保護されたファイルでなければならないかを示すBoolean値。
-- `on-authorized-authapfs-volume:` オペレーティングシステムが、認証済みのAPFS volumeから実行可能ファイルを読み込んだかを示すBoolean値。
-- `on-authorized-authapfs-volume`: オペレーティングシステムが、認証済みのAPFS volumeから実行可能ファイルを読み込んだかを示すBoolean値。
-  - Cryptexes volume
-- `on-system-volume:`オペレーティングシステムが、現在起動中のsystem volumeから実行可能ファイルを読み込んだかを示すBoolean値。
-  - /System内など...
+- is-init-proc：実行可能ファイルがオペレーティングシステムの初期化プロセス（`launchd`）でなければならないかどうかを示すブール値。
+- is-sip-protected：実行可能ファイルがシステム整合性保護（SIP）によって保護されたファイルでなければならないかどうかを示すブール値。
+- `on-authorized-authapfs-volume:` オペレーティングシステムが、認可され認証済みのAPFSボリュームから実行可能ファイルを読み込んだかどうかを示すブール値。
+- `on-authorized-authapfs-volume`：オペレーティングシステムが、認証済みのAPFSボリュームから実行ファイルを読み込んだかどうかを示すブール値。
+  - Cryptexesボリューム
+- `on-system-volume:`オペレーティングシステムが、現在起動しているシステムボリュームから実行ファイルを読み込んだかどうかを示すブール値。
+  - /System 内...
 - ...
 
-Appleのバイナリに署名すると、**trust cache**内のLC categoryに**割り当てられます**。
+Appleのバイナリに署名すると、**trust cache**内の**LCカテゴリに割り当てられます**。
 
-- **iOS 16のLC categories**は[**リバースエンジニアリングされ、こちらでドキュメント化されています**](https://gist.github.com/LinusHenze/4cd5d7ef057a144cda7234e2c247c056)。<sup>[[6]](#references)</sup>
-- 現行の**LC categories（macOS 14 - Somona）**はリバースエンジニアリングされており、[**説明はこちらで確認できます**](https://gist.github.com/theevilbit/a6fef1e0397425a334d064f7b6e1be53)。<sup>[[7]](#references)</sup>
+- **iOS 16のLCカテゴリ**は[**こちらでリバースエンジニアリングされ、文書化されています**](https://gist.github.com/LinusHenze/4cd5d7ef057a144cda7234e2c247c056)。<sup>[[6]](#references)</sup>
+- 現在の**LCカテゴリ（macOS 14** - Somona）はリバースエンジニアリングされており、その[**説明はこちらで確認できます**](https://gist.github.com/theevilbit/a6fef1e0397425a334d064f7b6e1be53)。<sup>[[7]](#references)</sup>
 
-たとえば、Category 1は次のとおりです。<sup>[[7]](#references)</sup>
+たとえば、カテゴリ1は次のとおりです。<sup>[[7]](#references)</sup>
 
 ```
 Category 1:
@@ -49,43 +49,43 @@ Category 1:
         Parent Constraint: is-init-proc
 ```
 
-- `(on-authorized-authapfs-volume || on-system-volume)`: System または Cryptexes volume 内にある必要があります。
-- `launch-type == 1`: system service（LaunchDaemons 内の plist）である必要があります。
-- `validation-category == 1`: operating system executable です。
+- `(on-authorized-authapfs-volume || on-system-volume)`：SystemまたはCryptexesボリューム内になければならない。
+- `launch-type == 1`：システムサービス（LaunchDaemons内のplist）でなければならない。
+- `validation-category == 1`：オペレーティングシステムの実行ファイル。
 - `is-init-proc`: Launchd
 
-### LC Categories のリバース
+### <span class="translation-source-anchor" id="reversing-lc-categories"></span>LCカテゴリのリバースエンジニアリング
 
-[**こちらで詳細を確認できます**](https://theevilbit.github.io/posts/launch_constraints_deep_dive/#reversing-constraints)が、基本的にこれらは**AMFI (AppleMobileFileIntegrity)**で定義されています。そのため、Kernel Development Kit をダウンロードして**KEXT**を入手する必要があります。**`kConstraintCategory`**で始まるシンボルが**重要**です。これらを抽出すると DER (ASN.1) エンコードされたストリームが得られるので、[ASN.1 Decoder](https://holtstrom.com/michael/tools/asn1decoder.php) または python-asn1 ライブラリとその `dump.py` スクリプト [andrivet/python-asn1](https://github.com/andrivet/python-asn1/tree/master) でデコードすると、より理解しやすい文字列になります。<sup>[[3]](#references)[[8]](#references)</sup>
+詳しくは[**こちらを参照してください**](https://theevilbit.github.io/posts/launch_constraints_deep_dive/#reversing-constraints)。基本的に、これらは**AMFI（AppleMobileFileIntegrity）** で定義されているため、**KEXT**を入手するには、Kernel Development Kitをダウンロードする必要があります。**`kConstraintCategory`** で始まるシンボルが、**注目すべき**ものです。それらを抽出するとDER（ASN.1）エンコードされたストリームが得られます。これを[ASN.1 Decoder](https://holtstrom.com/michael/tools/asn1decoder.php)またはpython-asn1ライブラリの`dump.py`スクリプトでデコードする必要があります。[andrivet/python-asn1](https://github.com/andrivet/python-asn1/tree/master)を使うと、より理解しやすい文字列が得られます。<sup>[[3]](#references)[[8]](#references)</sup>
 
-## Environment Constraints
+## <span class="translation-source-anchor" id="environment-constraints"></span>環境制約
 
-これらは**サードパーティアプリケーション**に設定される Launch Constraints です。開発者は、アプリケーションへのアクセスを制限するために使用する**facts**と**論理演算子**を選択できます。
+これらは、**サードパーティ製アプリケーション**で設定される起動制約です。開発者は、アプリケーションへのアクセスを制限するために、アプリケーション内で使用する**ファクト**と**論理演算子**を選択できます。
 
-次の方法で、アプリケーションの Environment Constraints を列挙できます。
+次の方法で、アプリケーションの環境制約を列挙できます。
 
 ```bash
 codesign -d -vvvv app.app
 ```
 
-## トラストキャッシュ
+## <span class="translation-source-anchor" id="trust-caches"></span>トラストキャッシュ
 
-**macOS** には、いくつかのトラストキャッシュがあります。
+**macOS**には、いくつかのトラストキャッシュがあります。
 
 - **`/System/Volumes/Preboot/*/boot/*/usr/standalone/firmware/FUD/BaseSystemTrustCache.img4`**
 - **`/System/Volumes/Preboot/*/boot/*/usr/standalone/firmware/FUD/StaticTrustCache.img4`**
 - **`/System/Library/Security/OSLaunchPolicyData`**
 
-iOS では、**`/usr/standalone/firmware/FUD/StaticTrustCache.img4`** にあるようです。
+iOSでは、**`/usr/standalone/firmware/FUD/StaticTrustCache.img4`** にあるようです。
 
 > [!WARNING]
-> Apple Silicon デバイスで動作する macOS では、Apple による署名済みのバイナリがトラストキャッシュに含まれていない場合、AMFI はその読み込みを拒否します。
+> Apple Silicon搭載デバイスで動作するmacOSでは、Appleの署名付きバイナリがトラストキャッシュにない場合、AMFIはその読み込みを拒否します。
 
-### トラストキャッシュの列挙
+### <span class="translation-source-anchor" id="enumerating-trust-caches"></span>トラストキャッシュの列挙
 
-前述のトラストキャッシュファイルは **IMG4** 形式です。**IM4P** は IMG4 形式のペイロードセクションです。
+以前のトラストキャッシュファイルは、**IMG4**および**IM4P**形式です。IM4PはIMG4形式のペイロード部分です。
 
-[**pyimg4**](https://github.com/m1stadev/PyIMG4) を使って、データベースのペイロードを抽出できます。
+[**pyimg4**](https://github.com/m1stadev/PyIMG4)を使って、データベースのペイロードを抽出できます。
 
 ```bash
 # Installation
@@ -103,9 +103,9 @@ pyimg4 im4p extract -i /tmp/StaticTrustCache.im4p -o /tmp/StaticTrustCache.data
 pyimg4 im4p extract -i /System/Library/Security/OSLaunchPolicyData -o /tmp/OSLaunchPolicyData.data
 ```
 
-（別の方法として、[**img4tool**](https://github.com/tihmstar/img4tool) を使うこともできます。リリースが古くても、適切な場所にインストールすれば、M1上でもx86_64向けのものが実行できます。）
+（別の方法として、[**img4tool**](https://github.com/tihmstar/img4tool)を使うこともできます。このツールは、リリースが古くてもM1で動作し、適切な場所にインストールすればx86_64でも動作します。）
 
-これで、[**trustcache**](https://github.com/CRKatri/trustcache) を使って情報を読みやすい形式で取得できます。
+次に、[**trustcache**](https://github.com/CRKatri/trustcache)を使うと、情報を読みやすい形式で取得できます。
 
 ```bash
 # Install
@@ -131,7 +131,7 @@ entry count = 969
 020bf8c388deaef2740d98223f3d2238b08bab56 [none] [2] [3]
 ```
 
-trust cacheは以下の構造に従うため、**LC categoryは4列目**です。
+トラストキャッシュは次の構造になっているため、**LCカテゴリーは4列目**です。
 
 ```c
 struct trust_cache_entry2 {
@@ -143,56 +143,56 @@ struct trust_cache_entry2 {
 } __attribute__((__packed__));
 ```
 
-その後、[**こちら**](https://gist.github.com/xpn/66dc3597acd48a4c31f5f77c3cc62f30)のようなスクリプトを使ってデータを抽出できます。
+その後、[**こちらのスクリプト**](https://gist.github.com/xpn/66dc3597acd48a4c31f5f77c3cc62f30)などを使ってデータを抽出できます。
 
-そのデータから、**launch constraints の値が `0` の**アプリを確認できます。これらは制約されていないアプリです（各値の意味については[**こちら**](https://gist.github.com/LinusHenze/4cd5d7ef057a144cda7234e2c247c056)を確認してください）。<sup>[[6]](#references)</sup>
+このデータから、**launch constraintsの値が`0`の**アプリを確認できます。これらは制約のないアプリです（値ごとの意味は[**こちら**](https://gist.github.com/LinusHenze/4cd5d7ef057a144cda7234e2c247c056)を参照してください）。<sup>[[6]](#references)</sup>
 
-## 攻撃の緩和
+## <span class="translation-source-anchor" id="attack-mitigations"></span>攻撃の緩和策
 
-Launch Constraints は、**プロセスが想定外の条件で実行されないようにする**ことで、いくつかの過去の攻撃を緩和できたはずです。たとえば、想定外の場所から実行される場合や、想定外の親プロセスによって起動される場合です（起動するのが launchd のみであるべき場合）。
+Launch Constraintsは、**予期しない条件下でプロセスが実行されないようにする**ことで、いくつかの古い攻撃を緩和できたでしょう。たとえば、予期しない場所から実行された場合や、予期しない親プロセスによって起動された場合（起動できるのがlaunchdだけであるべき場合）です。
 
-さらに、Launch Constraints は**ダウングレード攻撃も緩和**します。
+さらに、Launch Constraintsは**ダウングレード攻撃も緩和します。**
 
-ただし、一般的な XPC の悪用、**Electron** のコードインジェクション、library validation がない状態での **dylib インジェクション**は緩和しません（ライブラリをロードできる team ID が判明している場合を除く）。<sup>[[3]](#references)</sup>
+ただし、一般的な**XPCの**悪用、**Electron**のコードインジェクション、ライブラリ検証を行わない場合の**dylibインジェクション**（ライブラリを読み込めるチームIDが既知の場合を除く）は緩和できません。<sup>[[3]](#references)</sup>
 
-### XPC Daemon の保護
+### <span class="translation-source-anchor" id="xpc-daemon-protection"></span>XPCデーモンの保護
 
-Sonoma リリースで注目すべき点は、daemon XPC service の**責任設定**です。接続するクライアントではなく、XPC service 自体が責任を負います。これはフィードバックレポート FB13206884 に記載されています。この設定には問題があるように思えるかもしれません。XPC service との次のようなやり取りが可能になるためです。
+Sonomaのリリースで注目すべき点は、デーモンのXPCサービスに関する**責任設定**です。接続するクライアントが責任を負うのではなく、XPCサービス自体が責任を負います。これはフィードバックレポートFB13206884に記載されています。この設定には不備があるように思えるかもしれません。XPCサービスに対して、次のような操作が可能になるためです。
 
-- **XPC Service の起動**: これがバグだと仮定した場合でも、この設定では攻撃者のコードを使って XPC service を起動できません。
-- **起動中の Service への接続**: XPC service がすでに実行中であれば（元のアプリケーションによって起動された可能性があります）、接続を妨げるものはありません。
+- **XPCサービスの起動**：これをバグとみなす場合でも、この設定では攻撃者のコードを介してXPCサービスを起動することはできません。
+- **実行中のサービスへの接続**：XPCサービスがすでに実行中であれば（元のアプリケーションによって起動された可能性があります）、接続を妨げるものはありません。
 
-XPC service に制約を実装すれば、潜在的な攻撃の機会を**減らす**うえで役立つかもしれませんが、根本的な懸念には対処できません。XPC service のセキュリティを確保するには、接続するクライアントを**適切に検証すること**が不可欠です。これが service のセキュリティを強化する唯一の方法です。また、前述の責任設定は現在も動作しており、意図された設計と一致していない可能性がある点にも注意してください。<sup>[[3]](#references)</sup>
+XPCサービスに制約を設定すれば、**攻撃の可能性がある時間枠を狭める**うえで有益かもしれませんが、根本的な懸念は解消されません。XPCサービスの安全性を確保するには、基本的に**接続するクライアントを適切に検証する**必要があります。これが、サービスの安全性を強化する唯一の方法です。また、前述の責任設定は現在も機能していますが、これは意図された設計と異なる可能性がある点にも注意してください。<sup>[[3]](#references)</sup>
 
-### Electron の保護
+### <span class="translation-source-anchor" id="electron-protection"></span>Electronの保護
 
-アプリケーションが **LaunchService によって開かれること**が必須であっても（親プロセスの制約で指定）、**`open`**（環境変数を設定可能）や **Launch Services API**（環境変数を指定可能）を使えば、この条件を満たせます。<sup>[[3]](#references)</sup>
+（親プロセスの制約で）アプリケーションが**LaunchServiceによって起動される**必要がある場合でも、環境変数を設定できる **`open`** を使うか、環境変数を指定できる**Launch Services API**を使えば、この要件を満たせます。<sup>[[3]](#references)</sup>
 
-ポリシー固有の spawn 属性を支える一般的な MACF の仕組みについては、[MACF policy-specific spawn attributes](macos-macf-mandatory-access-control-framework.md#policy-specific-spawn-attributes-as-a-macf-input)を参照してください。
+ポリシー固有の spawn 属性の背後にある一般的な MACF の仕組みについては、[MACF のポリシー固有の spawn 属性](macos-macf-mandatory-access-control-framework.md#policy-specific-spawn-attributes-as-a-macf-input)を参照してください。
 
-### CVE-2025-43253 - spawn 時に組み込み制約を上書きする
+### <span class="translation-source-anchor" id="cve-2025-43253---overriding-the-built-in-constraints-at-spawn-time"></span>CVE-2025-43253 - spawn 時に組み込みの制約を上書きする
 
-Launch constraints（正式名称は**軽量コード要件**、*LWCR*）は **AMFI MAC policy** によって強制されます。`posix_spawn` では、呼び出し元が **`posix_spawnattr_setmacpolicyinfo_np()`** を通じて任意の blob を MAC policy に渡せます。AMFI はこの経路で、呼び出し元が指定した LWCR 辞書を受け入れていました。このバグでは、**攻撃者が指定した制約が、バイナリに組み込まれた制約に追加で検証されるのではなく、それを置き換えていました**。
+起動制約（正式には**軽量コード要件**、*LWCR*）は、**AMFI MAC ポリシー**によって適用されます。`posix_spawn`を使うと、呼び出し元は **`posix_spawnattr_setmacpolicyinfo_np()`** を通じて任意のデータを MAC ポリシーに渡すことができ、AMFI はこの経路で、呼び出し元が指定した LWCR 辞書を受け入れていました。問題は、**攻撃者が指定した制約が、バイナリに組み込まれた制約に追加で検証されるのではなく、それを置き換えていた**ことです。
 
-- 最小限の（空でもよい）launch-constraints 辞書を作成します。
-- **制約カテゴリを `127` に設定**します。この値は AMFI が spawn 属性で許可しますが、**強制しません**。実行をブロックする代わりに、`Launch Constraint Violation (not enforcing)` をログに記録するだけです。
-- spawn 属性を介して渡すと、実際の self/parent 制約であれば実行が禁止されるコンテキストでも、プロセスが起動します。
+- 最小限の（空でもよい）起動制約辞書を作成する。
+- **制約カテゴリを`127`に設定する**。これは AMFI が spawn 属性で許可する値ですが、**適用はされません**。実行をブロックする代わりに、`Launch Constraint Violation (not enforcing)`をログに記録するだけです。
+- これを spawn 属性で渡すと、プロセスは本来の自己／親制約によって禁止されるはずのコンテキストで起動します。
 
-修正後は、組み込み制約と指定された制約の**両方**が検証されるため、指定された辞書によって組み込み制約が弱められることはなくなりました。<sup>[[2]](#references)</sup>
+修正後は、組み込みの制約と指定された制約の**両方**が検証されるため、指定した辞書で組み込みの制約を弱めることはできなくなります。<sup>[[2]](#references)</sup>
 
 > [!TIP]
-> 制約の強制を監査する際は、次のようなパターンを探してください。信頼できない入力からポリシーを*指定*できる API は、ポリシーエンジンがその値を追加要件ではなく置き換えとして扱う場合、特に注目すべきです。
+> 制約適用を監査するときは、一般にこのようなパターンを探します。信頼できない入力からポリシーを*指定できる* API は、ポリシーエンジンが指定値を追加要件ではなく置き換えとして扱う場合、注目に値します。
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [Objective by the Sea #OBTS v6.0 Day 2 (ライブ配信)](https://youtu.be/f1HA5QhLQ7Y?t=24146)
-- [2] [CVE-2025-43253: macOS の Launch Constraints をバイパスする (wts.dev)](https://wts.dev/posts/bypassing-launch-constraints/)
-- [3] [Launch and Environment Constraints Deep Dive - theevilbit](https://theevilbit.github.io/posts/launch_constraints_deep_dive/)
-- [4] [システムアプリやコマンドツールが実行されないのはなぜか？Launch constraints と trust caches - The Eclectic Light Company](https://eclecticlight.co/2023/06/13/why-wont-a-system-app-or-command-tool-run-launch-constraints-and-trust-caches/)
-- [5] [環境制約で Mac アプリを保護する - WWDC23](https://developer.apple.com/videos/play/wwdc2023/10266/)
-- [6] [iOS 16 で導入された Launch Constraints の説明 (LinusHenze gist)](https://gist.github.com/LinusHenze/4cd5d7ef057a144cda7234e2c247c056)
-- [7] [macOS Sonoma (14) Launch Constraints (theevilbit gist)](https://gist.github.com/theevilbit/a6fef1e0397425a334d064f7b6e1be53)
-- [8] [従来の LaunchAgents を超えて - 詳細はこちら](https://theevilbit.github.io/posts/launch_constraints_deep_dive/#reversing-constraints)
+- [1] [海辺の目標 #OBTS v6.0 2日目（ライブ配信）](https://youtu.be/f1HA5QhLQ7Y?t=24146)
+- [2] [CVE-2025-43253：macOSの起動制約を回避する（wts.dev）](https://wts.dev/posts/bypassing-launch-constraints/)
+- [3] [起動と環境の制約を深掘り - theevilbit](https://theevilbit.github.io/posts/launch_constraints_deep_dive/)
+- [4] [システムアプリやコマンドツールが起動しないのはなぜ？起動制限と信頼キャッシュ - The Eclectic Light Company](https://eclecticlight.co/2023/06/13/why-wont-a-system-app-or-command-tool-run-launch-constraints-and-trust-caches/)
+- [5] [環境制約でMacアプリを保護する - WWDC23](https://developer.apple.com/videos/play/wwdc2023/10266/)
+- [6] [iOS 16で導入された起動制約の説明（LinusHenzeのgist）](https://gist.github.com/LinusHenze/4cd5d7ef057a144cda7234e2c247c056)
+- [7] [macOS Sonoma (14) 起動制約（theevilbit の gist）](https://gist.github.com/theevilbit/a6fef1e0397425a334d064f7b6e1be53)
+- [8] [おなじみの LaunchAgents を超えて—詳しくはこちら](https://theevilbit.github.io/posts/launch_constraints_deep_dive/#reversing-constraints)
 {{#include ../../../banners/hacktricks-training.md}}

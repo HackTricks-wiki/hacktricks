@@ -1,16 +1,16 @@
-# macOS の便利なコマンド
+# <span class="translation-source-anchor" id="macos-useful-commands"></span>macOSの便利なコマンド
 
 {{#include ../banners/hacktricks-training.md}}
 
-### macOS の自動列挙ツール
+### <span class="translation-source-anchor" id="macos-automatic-enumeration-tools"></span>macOS自動列挙ツール
 
-- **MacPEAS**: [https://github.com/carlospolop/PEASS-ng/tree/master/linPEAS](https://github.com/carlospolop/PEASS-ng/tree/master/linPEAS)
-- **Metasploit**: [https://github.com/rapid7/metasploit-framework/blob/master/modules/post/osx/gather/enum_osx.rb](https://github.com/rapid7/metasploit-framework/blob/master/modules/post/osx/gather/enum_osx.rb)
-- **SwiftBelt**: [https://github.com/cedowens/SwiftBelt](https://github.com/cedowens/SwiftBelt)
+- **MacPEAS**：[https://github.com/carlospolop/PEASS-ng/tree/master/linPEAS](https://github.com/carlospolop/PEASS-ng/tree/master/linPEAS)
+- **Metasploit**：[https://github.com/rapid7/metasploit-framework/blob/master/modules/post/osx/gather/enum_osx.rb](https://github.com/rapid7/metasploit-framework/blob/master/modules/post/osx/gather/enum_osx.rb)
+- **SwiftBelt**：[https://github.com/cedowens/SwiftBelt](https://github.com/cedowens/SwiftBelt)
 
-### macOS 固有のコマンド
+### <span class="translation-source-anchor" id="specific-macos-commands"></span>macOS固有のコマンド
 
-macOS のリリースとビルドを確認するには `sw_vers` を使用します。<sup>[[2]](#references)</sup> ハードウェアの値は `sysctl` で、メモリページの統計情報は `vm_stat` で確認します。Linux 専用の `/proc/cpuinfo`、`/proc/meminfo`、`free` コマンドは使用しません。<sup>[[3]](#references)[[4]](#references)</sup>
+macOSのリリースとビルドの確認には`sw_vers`を使います。<sup>[[2]](#references)</sup>ハードウェアの値は`sysctl`で、メモリページの統計情報は`vm_stat`で取得します。Linux専用の`/proc/cpuinfo`、`/proc/meminfo`、`free`コマンドは使いません。<sup>[[3]](#references)[[4]](#references)</sup>
 
 ```bash
 #System info
@@ -123,13 +123,13 @@ dscacheutil -flushcache
 sudo killall -HUP mDNSResponder
 ```
 
-`mdfind` は Spotlight メタデータインデックスを検索するため、結果が見つからなくてもファイルが存在しない証明にはなりません。<sup>[[5]](#references)</sup> アクセス可能なパスをファイルシステム上で検索するには、`find "$HOME" -iname '*password*' 2>/dev/null` を使用します。<sup>[[11]](#references)</sup> TCC で保護されたディレクトリは、呼び出し元のプロセスから引き続きアクセスできない場合があります。<sup>[[9]](#references)</sup>
+`mdfind`はSpotlightのメタデータインデックスを検索するため、結果が見つからなくてもファイルが存在しないとは限りません。<sup>[[5]](#references)</sup>アクセス可能なパスをファイルシステムから検索するには、`find "$HOME" -iname '*password*' 2>/dev/null`を使います。<sup>[[11]](#references)</sup>TCCで保護されたディレクトリには、呼び出し元のプロセスから引き続きアクセスできない場合があります。<sup>[[9]](#references)</sup>
 
-ネットワークの偵察では、`networksetup` に保存されたサービスのプロキシ設定と、`scutil` で確認できる現在のプロキシ、DNS、VPN の状態を比較します。<sup>[[6]](#references)[[12]](#references)</sup> VPN によってプッシュされたプロキシ設定は、`scutil --proxy` で確認できる場合があります。<sup>[[13]](#references)</sup> ネットワーク拡張機能は、従来型のプロキシとして表示されずにトラフィックをフィルタリングすることがあります。<sup>[[10]](#references)</sup> 直接の外部通信が可能だと決めつける前に、[macOS defensive tooling](macos-security-and-privilege-escalation/macos-defensive-apps.md#quick-triage-of-defensive-tooling) を参照してください。
+ネットワークの偵察では、`networksetup`で確認できるサービスの保存済みプロキシ設定と、現在のプロキシ、DNS、`scutil`で確認できるVPNの状態を比較します。<sup>[[6]](#references)[[12]](#references)</sup>VPNによってプロキシ設定が適用されることがあり、その設定は`scutil --proxy`で確認できます。<sup>[[13]](#references)</sup>ネットワーク拡張機能は、従来型のプロキシとして表示されずに通信をフィルタリングすることがあります。<sup>[[10]](#references)</sup>直接外部へ通信できると決めつける前に、[macOSの防御用ツール](macos-security-and-privilege-escalation/macos-defensive-apps.md#quick-triage-of-defensive-tooling)を確認してください。
 
-### SSH セッションからの画面キャプチャ
+### <span class="translation-source-anchor" id="screen-capture-from-an-ssh-session"></span>SSHセッションからの画面キャプチャ
 
-リモートシェルが、ログイン中のユーザーの GUI bootstrap に自動的に属するわけではありません。必要な権限があり、アクティブな GUI セッションもある場合は、そのセッションに対応する正しい `loginwindow` PID を特定し、`launchctl bsexec` を使って、その bootstrap 内で `screencapture` を実行します。<sup>[[7]](#references)</sup> これは Mach bootstrap と監査セッションのコンテキストを引き継ぐものであり、**プロセスの UID や TCC の Screen Recording 許可を引き継ぐものではありません**。<sup>[[8]](#references)</sup> それでもキャプチャが拒否されたり、許可を求められたりすることがあります。[画面キャプチャのアクセス許可](macos-security-and-privilege-escalation/macos-security-protections/macos-input-monitoring-screen-capture-accessibility.md#screen-capture-ktccservicescreencapture)を参照してください。<sup>[[9]](#references)</sup>
+リモートシェルが、ログイン中のユーザーのGUIブートストラップに自動的に属するとは限りません。必要な権限があり、アクティブなGUIセッションが存在する場合は、そのセッションに対応する`loginwindow`のPIDを特定し、`launchctl bsexec`を使って`screencapture`をそのブートストラップ内で実行します。<sup>[[7]](#references)</sup>これにより、Machブートストラップと監査セッションのコンテキストは引き継がれますが、**プロセスのUIDやTCCの画面収録許可は**引き継がれません。<sup>[[8]](#references)</sup>キャプチャが拒否されたり、許可を求めるプロンプトが表示されたりする場合があります。[画面キャプチャのアクセス許可](macos-security-and-privilege-escalation/macos-security-protections/macos-input-monitoring-screen-capture-accessibility.md#screen-capture-ktccservicescreencapture)を参照してください。<sup>[[9]](#references)</sup>
 
 ```bash
 pgrep -fl loginwindow # Identify the loginwindow PID for the target GUI session
@@ -137,9 +137,9 @@ LOGINWINDOW_PID=1234 # Replace with that PID
 sudo launchctl bsexec "$LOGINWINDOW_PID" /usr/sbin/screencapture -x /tmp/ss.png
 ```
 
-### 簡易 anti-analysis / 仮想化チェック
+### <span class="translation-source-anchor" id="quick-anti-analysis--virtualization-check"></span>簡易的な解析回避／仮想化チェック
 
-一部の macOS stealer は、VM を検出するために `system_profiler` を呼び出し、sandbox detonation を回避するために固有の終了コード（例: 100）で終了します<sup>[[1]](#references)</sup>：
+一部のmacOSスティーラーは`system_profiler`を呼び出して仮想マシンを検出し、サンドボックスでの実行を避けるために**固有の終了コード（例：100）で処理を中断します** <sup>[[1]](#references)</sup>：
 
 ```bash
 if system_profiler SPHardwareDataType SPDisplaysDataType | grep -Eiq 'qemu|kvm|vmware|virtualbox'; then
@@ -147,9 +147,9 @@ if system_profiler SPHardwareDataType SPDisplaysDataType | grep -Eiq 'qemu|kvm|v
 fi
 ```
 
-### インストール済みソフトウェアとサービス
+### <span class="translation-source-anchor" id="installed-software--services"></span>インストール済みソフトウェアとサービス
 
-インストール済みの**疑わしい**アプリケーションと、インストール済みリソースに対する**権限**を確認します。
+インストール済みの**不審な**アプリケーションと、インストール済みリソースに対する**権限**を確認します：
 
 ```
 system_profiler SPApplicationsDataType #Installed Apps
@@ -158,7 +158,7 @@ lsappinfo list #Installed Apps
 launchctl list #Services
 ```
 
-### ユーザープロセス
+### <span class="translation-source-anchor" id="user-processes"></span>ユーザープロセス
 
 ```bash
 # will print all the running services under that particular user domain.
@@ -171,9 +171,9 @@ launchctl print system
 launchctl print gui/<user's UID>/com.company.launchagent.label
 ```
 
-### ユーザーを作成
+### <span class="translation-source-anchor" id="create-a-user"></span>ユーザーを作成
 
-プロンプトを表示せずに
+プロンプトなし
 
 <figure><img src="../images/image (79).png" alt=""><figcaption></figcaption></figure>
 
@@ -181,7 +181,7 @@ launchctl print gui/<user's UID>/com.company.launchagent.label
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [2025年、Infostealerの年](https://www.pentestpartners.com/security-blog/2025-the-year-of-the-infostealer/)
+- [1] [2025年、インフォスティーラーの年](https://www.pentestpartners.com/security-blog/2025-the-year-of-the-infostealer/)
 - [2] [Apple sw_vers マニュアル](https://keith.github.io/xcode-man-pages/sw_vers.1.html)
 - [3] [Apple sysctl マニュアル](https://keith.github.io/xcode-man-pages/sysctl.8.html)
 - [4] [Apple 仮想メモリ使用状況の確認](https://developer.apple.com/library/archive/documentation/Performance/Conceptual/ManagingMemory/Articles/VMPages.html)
@@ -189,8 +189,8 @@ launchctl print gui/<user's UID>/com.company.launchagent.label
 - [6] [Apple scutil マニュアル](https://keith.github.io/xcode-man-pages/scutil.8.html)
 - [7] [Apple screencapture マニュアル](https://keith.github.io/xcode-man-pages/screencapture.1.html)
 - [8] [Apple launchctl マニュアル](https://keith.github.io/xcode-man-pages/launchctl.1.html)
-- [9] [Apple Platform Security](https://help.apple.com/pdf/security/en_US/apple-platform-security-guide.pdf)
-- [10] [Santa network extension の導入ドキュメント](https://github.com/northpolesec/santa/blob/main/docs/docs/deployment/profile-network-extension.md)
+- [9] [Apple プラットフォームセキュリティ](https://help.apple.com/pdf/security/en_US/apple-platform-security-guide.pdf)
+- [10] [Santa ネットワーク拡張機能の導入ドキュメント](https://github.com/northpolesec/santa/blob/main/docs/docs/deployment/profile-network-extension.md)
 - [11] [Apple find マニュアル](https://keith.github.io/xcode-man-pages/find.1.html)
 - [12] [Apple networksetup マニュアル](https://keith.github.io/xcode-man-pages/networksetup.8.html)
 - [13] [Cisco Secure Client 管理者ガイド](https://www.cisco.com/c/en/us/td/docs/security/vpn_client/anyconnect/Cisco-Secure-Client-5/admin/guide/b-cisco-secure-client-admin-guide-5-1.pdf)
