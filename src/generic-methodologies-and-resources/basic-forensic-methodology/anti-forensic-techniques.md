@@ -1,174 +1,174 @@
-# Anti-Forensik-Techniken
+# <span class="translation-source-anchor" id="anti-forensic-techniques"></span>Anti-forensische Techniken
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Zeitstempel
+## <span class="translation-source-anchor" id="timestamps"></span>Zeitstempel
 
-Ein Angreifer könnte daran interessiert sein, **die Zeitstempel von Dateien zu ändern**, um nicht entdeckt zu werden.\
-Die Zeitstempel lassen sich in der MFT in den Attributen `$STANDARD_INFORMATION` \_\_ und \_\_ `$FILE_NAME` finden.
+Ein Angreifer könnte daran interessiert sein, **die Zeitstempel von Dateien zu ändern** , um nicht entdeckt zu werden.\
+Die Zeitstempel in der MFT lassen sich in den Attributen `$STANDARD_INFORMATION` \_\_ und \_\_ `$FILE_NAME` finden.
 
-Beide Attribute enthalten 4 Zeitstempel: **Änderung**, **Zugriff**, **Erstellung** und **Änderung des MFT-Eintrags** (MACE oder MACB).
+Beide Attribute enthalten vier Zeitstempel: **Änderung**, **Zugriff**, **Erstellung** und **Änderung des MFT-Eintrags** (MACE oder MACB).
 
-**Windows Explorer** und andere Tools zeigen die Informationen aus **`$STANDARD_INFORMATION`** an.
+Der **Windows-Explorer** und andere Tools zeigen die Informationen aus **`$STANDARD_INFORMATION`** an.
 
-### TimeStomp - Anti-Forensik-Tool
+### <span class="translation-source-anchor" id="timestomp---anti-forensic-tool"></span>TimeStomp – Anti-forensisches Tool
 
-Dieses Tool **ändert** die Zeitstempelinformationen in **`$STANDARD_INFORMATION`**, **aber nicht** die Informationen in **`$FILE_NAME`**. Daher ist es möglich, **verdächtige Aktivitäten zu erkennen**.
+Dieses Tool **ändert** die Zeitstempelinformationen in **`$STANDARD_INFORMATION`** **aber** **nicht** die Informationen in **`$FILE_NAME`**. Daher lassen sich **verdächtige** **Aktivitäten** **erkennen**.
 
 ### Usnjrnl
 
-Das **USN Journal** (Update Sequence Number Journal) ist eine Funktion von NTFS (Windows NT File System), die Änderungen am Volume protokolliert. Mit dem Tool [**UsnJrnl2Csv**](https://github.com/jschicht/UsnJrnl2Csv) lassen sich diese Änderungen untersuchen.
+Das **USN-Journal** (Update Sequence Number Journal) ist eine Funktion von NTFS (Windows NT File System), die Änderungen am Volume erfasst. Mit dem Tool [**UsnJrnl2Csv**](https://github.com/jschicht/UsnJrnl2Csv) lassen sich diese Änderungen untersuchen.
 
-![TimeStomp - Anti-forensisches Tool - Usnjrnl: Das USN Journal (Update Sequence Number Journal) ist eine Funktion von NTFS (Windows NT File System), die Änderungen am Volume protokolliert. Das...](<../../images/image (801).png>)
+![TimeStomp – Anti-forensisches Tool – Usnjrnl: Das USN-Journal (Update Sequence Number Journal) ist eine Funktion von NTFS (Windows NT File System), die Änderungen am Volume erfasst. …](<../../images/image (801).png>)
 
-Das vorherige Bild zeigt die **Ausgabe** des **Tools**, in der zu sehen ist, dass einige **Änderungen an der Datei vorgenommen wurden**.
+Das vorherige Bild zeigt die **Ausgabe** des **Tools** . Darin ist zu erkennen, dass einige **Änderungen an der Datei vorgenommen wurden** .
 
 ### $LogFile
 
-**Alle Metadatenänderungen an einem Dateisystem werden** in einem Verfahren namens [Write-Ahead-Logging](https://en.wikipedia.org/wiki/Write-ahead_logging) protokolliert. Die protokollierten Metadaten werden in einer Datei namens `**$LogFile**` im Stammverzeichnis eines NTFS-Dateisystems gespeichert. Tools wie [LogFileParser](https://github.com/jschicht/LogFileParser) können diese Datei analysieren und Änderungen erkennen.
+**Alle Metadatenänderungen an einem Dateisystem werden protokolliert** – in einem Verfahren, das als [Write-Ahead-Logging](https://en.wikipedia.org/wiki/Write-ahead_logging) bekannt ist. Die protokollierten Metadaten werden in einer Datei namens `**$LogFile**` gespeichert, die sich im Stammverzeichnis eines NTFS-Dateisystems befindet. Tools wie [LogFileParser](https://github.com/jschicht/LogFileParser) können verwendet werden, um diese Datei zu analysieren und Änderungen zu erkennen.
 
-![Usnjrnl - $LogFile: Alle Metadatenänderungen an einem Dateisystem werden in einem Verfahren namens Write-Ahead-Logging protokolliert. Die protokollierten Metadaten werden in einer Datei namens $LogFile im Stammverzeichnis gespeichert...](<../../images/image (137).png>)
+![Usnjrnl – $LogFile: Alle Metadatenänderungen an einem Dateisystem werden in einem Verfahren protokolliert, das als Write-Ahead-Logging bekannt ist. Die protokollierten Metadaten werden in einer Datei namens $LogFile gespeichert, die sich im Stammverzeichnis …](<../../images/image (137).png>)
 
-Auch in der Ausgabe des Tools ist zu sehen, dass **einige Änderungen vorgenommen wurden**.
+Auch in der Ausgabe des Tools lässt sich erkennen, dass **einige Änderungen vorgenommen wurden**.
 
 Mit demselben Tool lässt sich feststellen, **auf welchen Zeitpunkt die Zeitstempel geändert wurden**:
 
-![Usnjrnl - $LogFile: Mit demselben Tool lässt sich feststellen, auf welchen Zeitpunkt die Zeitstempel geändert wurden](<../../images/image (1089).png>)
+![Usnjrnl – $LogFile: Mit demselben Tool lässt sich feststellen, auf welchen Zeitpunkt die Zeitstempel geändert wurden](<../../images/image (1089).png>)
 
 - CTIME: Erstellungszeit der Datei
 - ATIME: Änderungszeit der Datei
-- MTIME: Änderung des MFT-Eintrags der Datei
+- MTIME: Änderungszeit des MFT-Eintrags der Datei
 - RTIME: Zugriffszeit der Datei
 
-### Vergleich von `$STANDARD_INFORMATION` und `$FILE_NAME`
+### <span class="translation-source-anchor" id="standard_information-and-file_name-comparison"></span>Vergleich von `$STANDARD_INFORMATION` und `$FILE_NAME`
 
-Eine weitere Möglichkeit, verdächtig geänderte Dateien zu erkennen, besteht darin, die Zeitangaben in beiden Attributen zu vergleichen und nach **Abweichungen** zu suchen.
+Eine weitere Möglichkeit, verdächtig veränderte Dateien zu identifizieren, besteht darin, die Zeitangaben beider Attribute zu vergleichen und nach **Abweichungen** zu suchen.
 
-### Nanosekunden
+### <span class="translation-source-anchor" id="nanoseconds"></span>Nanosekunden
 
-Zeitstempel in **NTFS** haben eine **Präzision** von **100 Nanosekunden**. Daher sind Dateien mit Zeitstempeln wie 2010-10-10 10:10:**00.000:0000 sehr verdächtig**.
+Zeitstempel in **NTFS** haben eine **Genauigkeit** von **100 Nanosekunden**. Daher ist es sehr verdächtig, Dateien mit Zeitstempeln wie 2010-10-10 10:10:**00.000:0000 zu finden**.
 
-### SetMace - Anti-Forensik-Tool
+### <span class="translation-source-anchor" id="setmace---anti-forensic-tool"></span>SetMace – Anti-Forensik-Tool
 
-Dieses Tool kann beide Attribute, `$STARNDAR_INFORMATION` und `$FILE_NAME`, ändern. Ab Windows Vista muss dafür jedoch ein Live-OS verwendet werden.
+Dieses Tool kann sowohl das Attribut `$STARNDAR_INFORMATION` als auch `$FILE_NAME` ändern. Ab Windows Vista ist dafür jedoch ein laufendes Betriebssystem erforderlich.
 
-## Datenverstecken
+## <span class="translation-source-anchor" id="data-hiding"></span>Datenverstecken
 
-NFTS verwendet Cluster und eine minimale Informationsgröße. Das bedeutet: Wenn eine Datei eineinhalb Cluster belegt, wird die **übrige Hälfte niemals verwendet**, bis die Datei gelöscht wird. Daher lassen sich **Daten in diesem Slack Space verstecken**.
+NFTS verwendet Cluster und eine Mindestgröße für Informationen. Das bedeutet: Wenn eine Datei eineinhalb Cluster belegt, wird die **übrige Hälfte nicht genutzt** , bis die Datei gelöscht wird. In diesem freien Speicherplatz lassen sich dann **Daten verstecken**.
 
-Es gibt Tools wie slacker, mit denen sich Daten in diesem „versteckten“ Speicherplatz verbergen lassen. Eine Analyse von `$logfile` und `$usnjrnl` kann jedoch zeigen, dass Daten hinzugefügt wurden:
+Es gibt Tools wie Slacker, mit denen sich Daten in diesem „verborgenen“ Speicherplatz verstecken lassen. Eine Analyse von `$logfile` und `$usnjrnl` kann jedoch zeigen, dass Daten hinzugefügt wurden:
 
-![SetMace - Anti-forensisches Tool - Datenverstecken: Es gibt Tools wie slacker, mit denen sich Daten in diesem „versteckten“ Speicherplatz verbergen lassen. Eine Analyse von $logfile und $usnjrnl kann jedoch zeigen, dass...](<../../images/image (1060).png>)
+![SetMace – Anti-Forensik-Tool – Datenverstecken: Es gibt Tools wie Slacker, mit denen sich Daten in diesem „verborgenen“ Speicherplatz verstecken lassen. Eine Analyse von $logfile und $usnjrnl kann jedoch zeigen, dass …](<../../images/image (1060).png>)
 
-Anschließend lässt sich der Slack Space mit Tools wie FTK Imager auslesen. Beachte, dass solche Tools den Inhalt verschleiert oder sogar verschlüsselt speichern können.
+Anschließend lässt sich der freie Speicherplatz mit Tools wie FTK Imager auslesen. Beachten Sie, dass solche Tools den Inhalt verschleiert oder sogar verschlüsselt speichern können.
 
 ## UsbKill
 
-Dieses Tool **schaltet den Computer aus, wenn eine Änderung an den USB-Ports** erkannt wird.\
-Eine Möglichkeit, das Tool zu entdecken, besteht darin, die laufenden Prozesse zu untersuchen und **jedes ausgeführte Python-Skript zu überprüfen**.
+Dieses Tool **schaltet den Computer aus, wenn eine Änderung an den USB** -Anschlüssen erkannt wird.\
+Eine Möglichkeit, dies herauszufinden, besteht darin, die laufenden Prozesse zu untersuchen und **jedes ausgeführte Python-Skript zu überprüfen**.
 
-## Live-Linux-Distributionen
+## <span class="translation-source-anchor" id="live-linux-distributions"></span>Live-Linux-Distributionen
 
-Diese Distributionen werden **im RAM** ausgeführt. Erkennen lassen sie sich nur, **wenn das NTFS-Dateisystem mit Schreibberechtigungen eingebunden ist**. Ist es nur mit Leseberechtigungen eingebunden, lässt sich der Eindringversuch nicht erkennen.
+Diese Distributionen werden **im RAM** ausgeführt. Sie lassen sich nur erkennen, **wenn das NTFS-Dateisystem mit Schreibberechtigungen eingebunden ist**. Ist es nur mit Leseberechtigungen eingebunden, kann der Eindringversuch nicht erkannt werden.
 
-## Sichere Löschung
+## <span class="translation-source-anchor" id="secure-deletion"></span>Sicheres Löschen
 
 [https://github.com/Claudio-C/awesome-data-sanitization](https://github.com/Claudio-C/awesome-data-sanitization)
 
-### Verzögerte Selbstlöschung unter Windows
+### <span class="translation-source-anchor" id="delayed-windows-self-deletion"></span>Verzögerte Selbstlöschung unter Windows
 
-Ein laufendes Windows-Image kann gesperrt sein, solange der zugehörige Prozess aktiv ist. Ein Prozess kann die Löschung an ein untergeordnetes `cmd.exe` übergeben, `choice` als Timer verwenden und sich beenden, bevor die Shell `del` ausführt. Durch die Verzögerung kann der ursprüngliche Prozess seinen Image-Handle freigeben; enthält der vollständige Pfad Leerzeichen, muss er in Anführungszeichen gesetzt werden.<sup>[[6]](#references)[[7]](#references)[[8]](#references)</sup>
+Ein laufendes Windows-Image kann gesperrt sein, solange sein Prozess aktiv ist. Ein Prozess kann die Löschung an einen untergeordneten `cmd.exe`-Prozess übergeben, `choice` als Timer verwenden und beendet werden, bevor die Shell `del` ausführt. Die Verzögerung gibt dem ursprünglichen Prozess Zeit, seinen Image-Handle freizugeben. Enthält der vollständige Pfad Leerzeichen, muss er in Anführungszeichen gesetzt werden.<sup>[[6]](#references)[[7]](#references)[[8]](#references)</sup>
 
 ```cmd
 cmd.exe /C choice /C Y /N /D Y /T 6 ^>nul ^& Del /F /Q "<full-path-of-current-executable>"
 ```
 
-Wenn diese Zeichenfolge direkt als Argument an `cmd.exe` übergeben wird, statt sie an einer anderen interaktiven `cmd`-Eingabeaufforderung einzugeben, verwende `&` statt `^&` und `>nul` statt `^>nul`. Dadurch wird der Verzeichniseintrag entfernt; es handelt sich **nicht um sicheres Löschen**, und Ausführungs-, Aufgaben-, Dateisystemjournal- oder andere forensische Spuren werden dadurch nicht beseitigt. Suche nach kurzlebigen `cmd.exe`-Kindprozessen, deren Befehlszeile `choice /T`, `Del` und den Image-Pfad des übergeordneten Prozesses kombiniert.<sup>[[6]](#references)[[7]](#references)[[8]](#references)</sup>
+Wird diese Zeichenfolge direkt als Argument an `cmd.exe` übergeben, statt in einer anderen interaktiven `cmd`-Eingabeaufforderung eingegeben zu werden, verwenden Sie `&` statt `^&` und `>nul` statt `^>nul`. Dadurch wird der Verzeichniseintrag entfernt; es handelt sich **nicht um sicheres Löschen** , und Ausführungs-, Aufgaben-, Dateisystemjournal- oder andere forensische Spuren werden dadurch nicht beseitigt. Suchen Sie nach kurzlebigen `cmd.exe`-Prozessen, deren Befehlszeile `choice /T`, `Del` und den Imagepfad des übergeordneten Prozesses kombiniert.<sup>[[6]](#references)[[7]](#references)[[8]](#references)</sup>
 
-## Windows-Konfiguration
+## <span class="translation-source-anchor" id="windows-configuration"></span>Windows-Konfiguration
 
 Es ist möglich, mehrere Windows-Protokollierungsmethoden zu deaktivieren, um die forensische Untersuchung erheblich zu erschweren.
 
-### Zeitstempel deaktivieren – UserAssist
+### <span class="translation-source-anchor" id="disable-timestamps---userassist"></span>Zeitstempel deaktivieren – UserAssist
 
 Dieser Registrierungsschlüssel speichert Datum und Uhrzeit, zu denen der Benutzer die einzelnen ausführbaren Dateien gestartet hat.
 
 Zum Deaktivieren von UserAssist sind zwei Schritte erforderlich:
 
-1. Setze die beiden Registrierungsschlüssel `HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_TrackProgs` und `HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_TrackEnabled` auf null, um UserAssist zu deaktivieren.
-2. Lösche die Registrierungsteilbäume, die etwa so aussehen: `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\<hash>`.
+1. Setzen Sie beide Registrierungsschlüssel `HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_TrackProgs` und `HKEY_CURRENT_USER\SOFTWARE\Microsoft\Windows\CurrentVersion\Explorer\Advanced\Start_TrackEnabled` auf null, um UserAssist zu deaktivieren.
+2. Löschen Sie die Registrierungsteilschlüssel, die wie `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\<hash>` aussehen.
 
-### Zeitstempel deaktivieren – Prefetch
+### <span class="translation-source-anchor" id="disable-timestamps---prefetch"></span>Zeitstempel deaktivieren – Prefetch
 
-Dabei werden Informationen zu ausgeführten Anwendungen gespeichert, um die Leistung des Windows-Systems zu verbessern. Diese Informationen können jedoch auch für forensische Untersuchungen nützlich sein.
+Hier werden Informationen zu ausgeführten Anwendungen gespeichert, um die Leistung des Windows-Systems zu verbessern. Diese Informationen können jedoch auch bei forensischen Untersuchungen nützlich sein.
 
-- Führe `regedit` aus.
-- Wähle den Dateipfad `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SessionManager\Memory Management\PrefetchParameters` aus.
-- Klicke mit der rechten Maustaste auf `EnablePrefetcher` und `EnableSuperfetch`.
-- Wähle bei beiden jeweils „Ändern“ und ändere den Wert von 1 (oder 3) auf 0.
-- Starte das System neu.
+- Führen Sie `regedit` aus
+- Wählen Sie den Dateipfad `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SessionManager\Memory Management\PrefetchParameters` aus
+- Klicken Sie mit der rechten Maustaste auf `EnablePrefetcher` und `EnableSuperfetch`
+- Wählen Sie für jeden Eintrag „Ändern“ aus, um den Wert von 1 (oder 3) auf 0 zu ändern
+- Neu starten
 
-### Zeitstempel deaktivieren – Zeitpunkt des letzten Zugriffs
+### <span class="translation-source-anchor" id="disable-timestamps---last-access-time"></span>Zeitstempel deaktivieren – Zeitpunkt des letzten Zugriffs
 
-Immer wenn ein Ordner auf einem NTFS-Volume eines Windows-NT-Servers geöffnet wird, aktualisiert das System ein Zeitstempelfeld für jeden aufgeführten Ordner. Dieses Feld wird als Zeitpunkt des letzten Zugriffs bezeichnet. Bei einem stark genutzten NTFS-Volume kann sich das auf die Leistung auswirken.
+Wird ein Ordner auf einem NTFS-Volume eines Windows-NT-Servers geöffnet, aktualisiert das System **ein Zeitstempelfeld für jeden aufgelisteten Ordner**. Dieses Feld wird als Zeitpunkt des letzten Zugriffs bezeichnet. Auf einem stark ausgelasteten NTFS-Volume kann sich dies auf die Leistung auswirken.
 
-1. Öffne den Registrierungs-Editor (Regedit.exe).
-2. Navigiere zu `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\FileSystem`.
-3. Suche nach `NtfsDisableLastAccessUpdate`. Falls der Eintrag nicht existiert, füge diesen DWORD-Wert hinzu und setze ihn auf 1, um den Vorgang zu deaktivieren.
-4. Schließe den Registrierungs-Editor und starte den Server neu.
+1. Öffnen Sie den Registrierungs-Editor (Regedit.exe).
+2. Navigieren Sie zu `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\FileSystem`.
+3. Suchen Sie nach `NtfsDisableLastAccessUpdate`. Falls der Eintrag nicht vorhanden ist, erstellen Sie diesen DWORD-Wert und setzen Sie ihn auf 1, um den Vorgang zu deaktivieren.
+4. Schließen Sie den Registrierungs-Editor und starten Sie den Server neu.
 
-### USB-Verlauf löschen
+### <span class="translation-source-anchor" id="delete-usb-history"></span>USB-Verlauf löschen
 
-Alle **USB-Geräteeinträge** werden in der Windows-Registrierung unter dem Registrierungsschlüssel **USBSTOR** gespeichert. Dieser enthält Unterschlüssel, die erstellt werden, wenn du ein USB-Gerät an deinen PC oder Laptop anschließt. Du findest diesen Schlüssel hier: H`KEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\USBSTOR`. **Wenn du ihn löschst**, wird der USB-Verlauf gelöscht.\
-Du kannst auch das Tool [**USBDeview**](https://www.nirsoft.net/utils/usb_devices_view.html) verwenden, um sicherzustellen, dass die Einträge gelöscht wurden (und sie zu löschen).
+Alle **USB-Geräteeinträge** werden in der Windows-Registrierung unter dem Registrierungsschlüssel **USBSTOR** gespeichert. Dieser enthält Unterschlüssel, die erstellt werden, sobald Sie ein USB-Gerät an Ihren PC oder Laptop anschließen. Sie finden diesen Schlüssel hier: H`KEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\USBSTOR`. **Wenn Sie ihn löschen** , wird der USB-Verlauf gelöscht.\
+Sie können auch das Tool [**USBDeview**](https://www.nirsoft.net/utils/usb_devices_view.html) verwenden, um sicherzugehen, dass Sie sie gelöscht haben (und sie zu löschen).
 
-Eine weitere Datei, in der Informationen zu USB-Geräten gespeichert werden, ist `setupapi.dev.log` unter `C:\Windows\INF`. Auch diese Datei sollte gelöscht werden.
+Eine weitere Datei, in der Informationen zu den USB-Geräten gespeichert werden, ist die Datei `setupapi.dev.log` im Ordner `C:\Windows\INF`. Auch diese sollte gelöscht werden.
 
-### Schattenkopien deaktivieren
+### <span class="translation-source-anchor" id="disable-shadow-copies"></span>Schattenkopien deaktivieren
 
-**Schattenkopien auflisten** mit `vssadmin list shadowstorage`\
-**Schattenkopien löschen** mit `vssadmin delete shadow`
+Schattenkopien mit `vssadmin list shadowstorage` **auflisten** \
+**Mit** `vssadmin delete shadow` löschen
 
-Du kannst sie auch über die grafische Oberfläche löschen, indem du die Schritte unter [https://www.ubackup.com/windows-10/how-to-delete-shadow-copies-windows-10-5740.html](https://www.ubackup.com/windows-10/how-to-delete-shadow-copies-windows-10-5740.html) ausführst.
+Sie können sie auch über die grafische Benutzeroberfläche löschen, indem Sie die unter [https://www.ubackup.com/windows-10/how-to-delete-shadow-copies-windows-10-5740.html](https://www.ubackup.com/windows-10/how-to-delete-shadow-copies-windows-10-5740.html) vorgeschlagenen Schritte ausführen.
 
-So deaktivierst du Schattenkopien [Schritte von hier](https://support.waters.com/KB_Inf/Other/WKB15560_How_to_disable_Volume_Shadow_Copy_Service_VSS_in_Windows):
+So deaktivieren Sie Schattenkopien: [Schritte von hier](https://support.waters.com/KB_Inf/Other/WKB15560_How_to_disable_Volume_Shadow_Copy_Service_VSS_in_Windows)
 
-1. Öffne das Programm „Dienste“, indem du nach dem Klicken auf die Windows-Startschaltfläche „Dienste“ in das Textsuchfeld eingibst.
-2. Suche in der Liste nach „Volume Shadow Copy“, wähle den Eintrag aus und öffne mit einem Rechtsklick die Eigenschaften.
-3. Wähle im Dropdown-Menü „Starttyp“ die Option „Deaktiviert“ aus und bestätige die Änderung mit „Übernehmen“ und „OK“.
+1. Öffnen Sie das Programm „Dienste“, indem Sie nach dem Klicken auf die Windows-Startschaltfläche „Dienste“ in das Textsuchfeld eingeben.
+2. Suchen Sie in der Liste nach „Volumeschattenkopie“, wählen Sie den Eintrag aus und öffnen Sie dann mit einem Rechtsklick die Eigenschaften.
+3. Wählen Sie im Dropdown-Menü „Starttyp“ die Option „Deaktiviert“ und bestätigen Sie die Änderung, indem Sie auf „Übernehmen“ und „OK“ klicken.
 
-Außerdem lässt sich in der Registrierung unter `HKLM\SYSTEM\CurrentControlSet\Control\BackupRestore\FilesNotToSnapshot` ändern, welche Dateien in die Schattenkopie aufgenommen werden.
+Außerdem lässt sich in der Registrierung ändern, welche Dateien in die Schattenkopie kopiert werden `HKLM\SYSTEM\CurrentControlSet\Control\BackupRestore\FilesNotToSnapshot`
 
-### Gelöschte Dateien überschreiben
+### <span class="translation-source-anchor" id="overwrite-deleted-files"></span>Gelöschte Dateien überschreiben
 
-- Du kannst ein **Windows-Tool** verwenden: `cipher /w:C`. Damit wird cipher angewiesen, alle Daten aus dem verfügbaren, ungenutzten Speicherplatz auf dem Laufwerk C zu entfernen.
-- Du kannst auch Tools wie [**Eraser**](https://eraser.heidi.ie) verwenden.
+- Sie können ein **Windows-Tool** verwenden: `cipher /w:C` Damit wird cipher angewiesen, alle Daten aus dem verfügbaren, nicht verwendeten Speicherplatz auf Laufwerk C zu entfernen.
+- Sie können auch Tools wie [**Eraser**](https://eraser.heidi.ie) verwenden.
 
-### Windows-Ereignisprotokolle löschen
+### <span class="translation-source-anchor" id="delete-windows-event-logs"></span>Windows-Ereignisprotokolle löschen
 
-- Windows + R --> eventvwr.msc --> „Windows-Protokolle“ erweitern --> mit der rechten Maustaste auf jede Kategorie klicken und „Protokoll löschen“ auswählen
+- Windows + R --> eventvwr.msc --> „Windows-Protokolle“ erweitern --> Mit der rechten Maustaste auf jede Kategorie klicken und „Protokoll löschen“ auswählen
 - `for /F "tokens=*" %1 in ('wevtutil.exe el') DO wevtutil.exe cl "%1"`
 - `Get-EventLog -LogName * | ForEach { Clear-EventLog $_.Log }`
 
-### Windows-Ereignisprotokolle deaktivieren
+### <span class="translation-source-anchor" id="disable-windows-event-logs"></span>Windows-Ereignisprotokolle deaktivieren
 
 - `reg add 'HKLM\\SYSTEM\\CurrentControlSet\\Services\\eventlog' /v Start /t REG_DWORD /d 4 /f`
-- Deaktiviere im Abschnitt „Dienste“ den Dienst „Windows Event Log“.
+- Deaktivieren Sie im Abschnitt „Dienste“ den Dienst „Windows-Ereignisprotokoll“.
 - `WEvtUtil.exec clear-log` oder `WEvtUtil.exe cl`
 
-### $UsnJrnl deaktivieren
+### <span class="translation-source-anchor" id="disable-usnjrnl"></span>$UsnJrnl deaktivieren
 
 - `fsutil usn deletejournal /d c:`
 
 ---
 
-## Erweiterte Protokollierung und Manipulation von Spuren (2023–2025)
+## <span class="translation-source-anchor" id="advanced-logging--trace-tampering-2023-2025"></span>Erweitertes Logging und Manipulation von Ablaufverfolgungen (2023–2025)
 
-### PowerShell ScriptBlock-/Modulprotokollierung
+### <span class="translation-source-anchor" id="powershell-scriptblockmodule-logging"></span>PowerShell-Skriptblock-/Modulprotokollierung
 
-Neuere Versionen von Windows 10/11 und Windows Server speichern **umfangreiche forensische Artefakte von PowerShell** unter
+Neuere Versionen von Windows 10/11 und Windows Server speichern **umfangreiche forensische PowerShell-Artefakte** unter
 `Microsoft-Windows-PowerShell/Operational` (Ereignisse 4104/4105/4106).  
-Angreifer können diese spontan deaktivieren oder löschen:
+Angreifer können sie spontan deaktivieren oder löschen:
 
 ```powershell
 # Turn OFF ScriptBlock & Module logging (registry persistence)
@@ -182,12 +182,12 @@ Get-WinEvent -LogName 'Microsoft-Windows-PowerShell/Operational' |
   Remove-WinEvent               # requires admin & Win11 23H2+
 ```
 
-Verteidiger sollten Änderungen an diesen Registrierungsschlüsseln und das massenhafte Entfernen von PowerShell-Ereignissen überwachen.
+Verteidiger sollten Änderungen an diesen Registrierungsschlüsseln sowie das massenhafte Entfernen von PowerShell-Ereignissen überwachen.
 
-### ETW (Event Tracing for Windows) Patch
+### <span class="translation-source-anchor" id="etw-event-tracing-for-windows-patch"></span>ETW-Patch (Event Tracing for Windows)
 
-Endpoint-Sicherheitsprodukte stützen sich stark auf ETW. Eine beliebte Umgehungsmethode aus dem Jahr 2024 besteht darin,
-`ntdll!EtwEventWrite`/`EtwEventWriteFull` im Speicher zu patchen, sodass jeder ETW-Aufruf `STATUS_SUCCESS` zurückgibt,
+Endpoint-Sicherheitsprodukte sind stark auf ETW angewiesen. Eine verbreitete Umgehungsmethode aus dem Jahr 2024 besteht darin,
+ `ntdll!EtwEventWrite`/`EtwEventWriteFull` im Speicher zu patchen, sodass jeder ETW-Aufruf `STATUS_SUCCESS` zurückgibt,
 ohne das Ereignis auszugeben:<sup>[[5]](#references)</sup>
 
 ```c
@@ -198,13 +198,14 @@ WriteProcessMemory(GetCurrentProcess(),
                    patch, sizeof(patch), NULL);
 ```
 
-Public PoCs (z. B. `EtwTiSwallow`) implementieren dieselbe Primitive in PowerShell oder C++.  
-Da der Patch **prozesslokal** ist, erkennen EDRs, die in anderen Prozessen laufen, ihn möglicherweise nicht.<sup>[[5]](#references)</sup>
-Erkennung: `ntdll` im Arbeitsspeicher mit der Version auf der Festplatte vergleichen oder vor dem User-Mode hooken.
+Öffentliche PoCs (z. B. `EtwTiSwallow`) implementieren dieselbe Primitive in PowerShell oder C++.  
+Da der Patch **auf den Prozess beschränkt** ist, können EDRs, die in anderen Prozessen laufen, ihn möglicherweise übersehen.<sup>[[5]](#references)</sup>
+Erkennung: `ntdll` im Speicher mit der Datei auf dem Datenträger vergleichen oder bereits vor dem Benutzermodus einen Hook setzen.
 
-### Alternate Data Streams (ADS) Revival
+### <span class="translation-source-anchor" id="alternate-data-streams-ads-revival"></span>Wiederaufleben alternativer Datenströme (ADS)
 
-Bei Malware-Kampagnen im Jahr 2023 (z. B. bei Loadern von **FIN12**) wurde beobachtet, dass Second-Stage-Binaries in ADS abgelegt werden, um sich vor herkömmlichen Scannern zu verbergen:
+Bei Malware-Kampagnen im Jahr 2023 (z. B. Loader von **FIN12** ) wurde beobachtet, dass Binärdateien der zweiten Stufe
+in ADS abgelegt werden, um herkömmlichen Scannern verborgen zu bleiben:
 
 ```cmd
 rem Hide cobalt.bin inside an ADS of a PDF
@@ -213,34 +214,36 @@ rem Execute directly
 wmic process call create "cmd /c report.pdf:win32res.dll"
 ```
 
-Enumerieren Sie Streams mit `dir /R`, `Get-Item -Stream *` oder Sysinternals `streams64.exe`.
-Wird die Host-Datei auf FAT/exFAT oder per SMB kopiert, wird der versteckte Stream entfernt. Das können Ermittler nutzen,
+Datenströme lassen sich mit `dir /R`, `Get-Item -Stream *` oder Sysinternals `streams64.exe` aufzählen.
+Beim Kopieren der Hostdatei auf FAT/exFAT oder per SMB wird der verborgene Datenstrom entfernt. Ermittler können dies nutzen,
 um die Payload wiederherzustellen.
 
-### BYOVD & “AuKill” (2023)
+### BYOVD & „AuKill“ (2023)
 
-Bring-Your-Own-Vulnerable-Driver wird inzwischen routinemäßig für **Anti-Forensik** bei Ransomware-Angriffen
+Bring Your Own Vulnerable Driver wird bei Ransomware-Angriffen inzwischen routinemäßig für **Anti-Forensik** 
 eingesetzt.  
-Das Open-Source-Tool **AuKill** lädt einen signierten, aber anfälligen Treiber (`procexp152.sys`), um EDR- und forensische Sensoren **vor der Verschlüsselung und der Zerstörung von Logs** anzuhalten oder zu beenden:<sup>[[1]](#references)</sup>
+Das Open-Source-Tool **AuKill** lädt einen signierten, aber verwundbaren Treiber (`procexp152.sys`), um
+EDR- und forensische Sensoren **vor der Verschlüsselung und der Vernichtung von Protokollen** anzuhalten oder zu beenden:<sup>[[1]](#references)</sup>
 
 ```cmd
 AuKill.exe -e "C:\\Program Files\\Windows Defender\\MsMpEng.exe"
 AuKill.exe -k CrowdStrike
 ```
 
-Der Treiber wird anschließend entfernt, sodass nur minimale Artefakte zurückbleiben.<sup>[[1]](#references)</sup>  
-Gegenmaßnahmen: Aktivieren Sie die Microsoft Vulnerable Driver Blocklist (HVCI/SAC) und lösen Sie einen Alarm aus, wenn Kernel-Services von Pfaden erstellt werden, die für Benutzer beschreibbar sind.
+Anschließend wird der Treiber entfernt, sodass nur minimale Spuren zurückbleiben.<sup>[[1]](#references)</sup>  
+Gegenmaßnahmen: Microsoft-Blockliste für verwundbare Treiber aktivieren (HVCI/SAC)
+und die Erstellung von Kernel-Diensten aus benutzerschreibbaren Pfaden überwachen.
 
 ---
 
-## Linux Anti-Forensics: Self-Patching und Cloud C2 (2023–2025)
+## <span class="translation-source-anchor" id="linux-anti-forensics-self-patching-and-cloud-c2-20232025"></span>Linux-Anti-Forensik: Selbst-Patching und Cloud-C2 (2023–2025)
 
-### Self-Patching kompromittierter Services zur Verringerung der Erkennung (Linux)
-Angreifer „self-patchen“ einen Service zunehmend direkt nach dessen Ausnutzung, um sowohl eine erneute Ausnutzung zu verhindern als auch schwachstellenbasierte Erkennungen zu unterdrücken. Dabei werden verwundbare Komponenten durch die neuesten legitimen Upstream-Binärdateien/JARs ersetzt, sodass Scanner melden, der Host sei gepatcht, während Persistenz und C2 bestehen bleiben.<sup>[[3]](#references)</sup>
+### <span class="translation-source-anchor" id="selfpatching-compromised-services-to-reduce-detection-linux"></span>Kompromittierte Dienste selbst patchen, um die Erkennung zu erschweren (Linux)
+Angreifer patchen einen Dienst zunehmend unmittelbar nach dessen Ausnutzung selbst, um sowohl eine erneute Ausnutzung zu verhindern als auch erkennungsbasierte Maßnahmen aufgrund von Schwachstellen zu unterdrücken. Dabei werden verwundbare Komponenten durch die neuesten legitimen Upstream-Binärdateien bzw. JARs ersetzt, sodass Scanner den Host als gepatcht melden, während Persistenz und C2 bestehen bleiben.<sup>[[3]](#references)</sup>
 
-Beispiel: Apache ActiveMQ OpenWire RCE (CVE‑2023‑46604).<sup>[[3]](#references)[[4]](#references)</sup>
+Beispiel: RCE über Apache ActiveMQ OpenWire (CVE‑2023‑46604).<sup>[[3]](#references)[[4]](#references)</sup>
 - Nach der Ausnutzung luden Angreifer legitime JARs von Maven Central (repo1.maven.org) herunter, löschten verwundbare JARs aus der ActiveMQ-Installation und starteten den Broker neu.
-- Dadurch wurde die anfängliche RCE geschlossen, während andere footholds (cron, Änderungen an der SSH-Konfiguration, separate C2-Implants) erhalten blieben.
+- Dadurch wurde die anfängliche RCE-Schwachstelle geschlossen, während andere Zugänge (Cron, Änderungen an der SSH-Konfiguration, separate C2-Implantate) bestehen blieben.
 
 Operatives Beispiel (zur Veranschaulichung)
 ```bash
@@ -261,60 +264,60 @@ ln -sf activemq-openwire-legacy-5.18.3.jar activemq-openwire-legacy.jar
 systemctl restart activemq || service activemq restart
 ```
 
-Forensik-/Threat-Hunting-Tipps
-- Überprüfe Service-Verzeichnisse auf nicht geplante Ersetzungen von Binärdateien/JARs:
-  - Debian/Ubuntu: `dpkg -V activemq` und Dateihashes/-pfade mit Repo-Mirrors vergleichen.
+Tipps für Forensik und Threat Hunting
+- Dienstverzeichnisse auf nicht geplante Ersetzungen von Binärdateien bzw. JARs überprüfen:
+  - Debian/Ubuntu: `dpkg -V activemq` ausführen und Dateihashes sowie Pfade mit Repository-Spiegeln vergleichen.
   - RHEL/CentOS: `rpm -Va 'activemq*'`
-  - Suche nach JAR-Versionen auf dem Datenträger, die keinem Paketmanager gehören, oder nach außerhalb des regulären Prozesses aktualisierten symbolischen Links.
-- Timeline: `find "$AMQ_DIR" -type f -printf '%TY-%Tm-%Td %TH:%TM %p\n' | sort` ausführen, um ctime/mtime mit dem Kompromittierungszeitraum abzugleichen.
-- Shell-Verlauf/Prozess-Telemetrie: Hinweise auf `curl`/`wget` zu `repo1.maven.org` oder anderen Artifact-CDNs direkt nach der initialen Ausnutzung.
-- Change Management: Prüfe, wer den „Patch“ angewendet hat und warum – nicht nur, ob eine gepatchte Version vorhanden ist.
+  - Nach JAR-Versionen suchen, die auf dem Datenträger vorhanden sind, aber keinem Paketmanager gehören, sowie nach außerhalb des regulären Ablaufs aktualisierten symbolischen Links.
+- Zeitachse: `find "$AMQ_DIR" -type f -printf '%TY-%Tm-%Td %TH:%TM %p\n' | sort` ctime/mtime mit dem Zeitraum der Kompromittierung abgleichen.
+- Shell-Verlauf/Prozess-Telemetrie: nach Hinweisen auf `curl`/`wget`-Aufrufe an `repo1.maven.org` oder andere Artefakt-CDNs unmittelbar nach der ersten Ausnutzung suchen.
+- Änderungsmanagement: Prüfen Sie, wer den „Patch“ angewendet hat und warum – nicht nur, ob eine gepatchte Version vorhanden ist.
 
-### C2 über Cloud-Services mit Bearer-Tokens und Anti-Analyse-Stagern
-Beobachtetes Tradecraft kombinierte mehrere dauerhafte C2-Pfade mit Anti-Analyse-Paketierung:<sup>[[3]](#references)</sup>
-- Passwortgeschützte PyInstaller-ELF-Loader, um Sandbox-Analysen und statische Analysen zu erschweren (z. B. verschlüsseltes PYZ, temporäre Extraktion unter `/_MEI*`).
-  - Indikatoren: Treffer von `strings` wie `PyInstaller`, `pyi-archive`, `PYZ-00.pyz`, `MEIPASS`.
+### <span class="translation-source-anchor" id="cloudservice-c2-with-bearer-tokens-and-antianalysis-stagers"></span>C2 über Cloud-Dienste mit Bearer-Tokens und Anti-Analyse-Stagern
+Die beobachtete Vorgehensweise kombinierte mehrere lang anhaltende C2-Kanäle und Anti-Analyse-Paketierung:<sup>[[3]](#references)</sup>
+- Passwortgeschützte PyInstaller-ELF-Loader, um Sandboxing und statische Analyse zu erschweren (z. B. verschlüsseltes PYZ, temporäre Extraktion unter `/_MEI*`).
+  - Indikatoren: Treffer von `strings`, etwa `PyInstaller`, `pyi-archive`, `PYZ-00.pyz`, `MEIPASS`.
   - Laufzeitartefakte: Extraktion nach `/tmp/_MEI*` oder in benutzerdefinierte `--runtime-tmpdir`-Pfade.
-- Dropbox-basiertes C2 mit fest codierten OAuth-Bearer-Tokens
+- Dropbox-gestütztes C2 mit fest codierten OAuth-Bearer-Tokens
   - Netzwerkindikatoren: `api.dropboxapi.com` / `content.dropboxapi.com` mit `Authorization: Bearer <token>`.
-  - Suche in Proxy-/NetFlow-/Zeek-/Suricata-Daten nach ausgehendem HTTPS-Verkehr zu Dropbox-Domains von Server-Workloads, die normalerweise keine Dateien synchronisieren.
-- Paralleles/Backup-C2 über Tunneling (z. B. Cloudflare Tunnel `cloudflared`), um die Kontrolle zu behalten, falls ein Kanal blockiert wird.
-  - Host-IOCs: `cloudflared`-Prozesse/Units, Konfiguration unter `~/.cloudflared/*.json`, ausgehende Verbindungen über Port 443 zu Cloudflare-Edges.
+  - Suchen Sie in Proxy-/NetFlow-/Zeek-/Suricata-Daten nach ausgehenden HTTPS-Verbindungen zu Dropbox-Domains von Server-Workloads, die normalerweise keine Dateien synchronisieren.
+- Paralleles/ausweichendes C2 über Tunnel (z. B. Cloudflare Tunnel `cloudflared`), damit die Kontrolle erhalten bleibt, falls ein Kanal blockiert wird.
+  - Host-IOCs: `cloudflared`-Prozesse/-Units, Konfiguration unter `~/.cloudflared/*.json`, ausgehende Verbindungen über Port 443 zu Cloudflare-Edges.
 
-### Persistenz und „Hardening-Rollback“ zum Erhalt des Zugriffs (Linux-Beispiele)
-Angreifer kombinieren häufig Self-Patching mit dauerhaften Zugriffspfaden:<sup>[[3]](#references)</sup>
+### <span class="translation-source-anchor" id="persistence-and-hardening-rollback-to-maintain-access-linux-examples"></span>Persistenz und „Rücknahme von Härtungsmaßnahmen“ zur Aufrechterhaltung des Zugriffs (Linux-Beispiele)
+Angreifer kombinieren Selbst-Patching häufig mit dauerhaften Zugriffswegen:<sup>[[3]](#references)</sup>
 - Cron/Anacron: Änderungen am `0anacron`-Stub in jedem `/etc/cron.*/`-Verzeichnis zur regelmäßigen Ausführung.
-  - Suche:
+  - Hunt:
     ```bash
     for d in /etc/cron.*; do [ -f "$d/0anacron" ] && stat -c '%n %y %s' "$d/0anacron"; done
     grep -R --line-number -E 'curl|wget|python|/bin/sh' /etc/cron.*/* 2>/dev/null
     ```
-- Rollback der SSH-Konfigurationshärtung: Root-Logins aktivieren und Standard-Shells für Konten mit niedrigen Berechtigungen ändern.
-  - Nach der Aktivierung von Root-Logins suchen:
+- Rücknahme der SSH-Konfigurationshärtung: Aktivieren von Root-Logins und Ändern der Standard-Shells für Konten mit geringen Berechtigungen.
+  - Suchen Sie nach aktivierten Root-Logins:
     ```bash
     grep -E '^\s*PermitRootLogin' /etc/ssh/sshd_config
     # flag values like "yes" or overly permissive settings
     ```
-  - Suchen Sie nach verdächtigen interaktiven Shells bei Systemkonten (z. B. `games`):
+  - Suchen Sie nach verdächtigen interaktiven Shells für Systemkonten (z. B. `games`):
     ```bash
     awk -F: '($7 ~ /bin\/(sh|bash|zsh)/ && $1 ~ /^(games|lp|sync|shutdown|halt|mail|operator)$/) {print}' /etc/passwd
     ```
-- Zufällig benannte, kurze Beacon-Artefakte (8 alphabetische Zeichen), die auf dem Datenträger abgelegt werden und außerdem Cloud-C2 kontaktieren:
-  - Aufspüren:
+- Zufällige Beacon-Artefakte mit kurzen Namen (8 alphabetische Zeichen), die auf die Festplatte geschrieben werden und außerdem eine Verbindung zu Cloud-C2 herstellen:
+  - Hunt:
     ```bash
     find / -maxdepth 3 -type f -regextype posix-extended -regex '.*/[A-Za-z]{8}$' \
       -exec stat -c '%n %s %y' {} \; 2>/dev/null | sort
     ```
 
-Verteidiger sollten diese Artefakte mit externer Exposition und Ereignissen zur Aktualisierung von Diensten korrelieren, um eine zur Verschleierung der initialen Ausnutzung eingesetzte Selbstbereinigung als Anti-Forensik aufzudecken.
+Verteidiger sollten diese Artefakte mit externer Angriffsfläche und Ereignissen zur Dienst-Patchung korrelieren, um forensische Spuren verwischende Selbstreparatur aufzudecken, mit der die anfängliche Ausnutzung verborgen werden soll.
 
-## Ausführung eines eingebetteten Shells ohne dynamische Abhängigkeiten
+## <span class="translation-source-anchor" id="static-embedded-shell-execution"></span>Statische Ausführung mit eingebetteter Shell
 
-Ein Skript-Wrapper mit eingebettetem Interpreter und implementierten Befehlen kann unterstützte Shell-Operationen in einer einzigen ausführbaren Datei ausführen, anstatt `/bin/sh` und separate Hilfsprogramme zu starten. HimitsuShell erstellt eine solche statische musl-Binärdatei. Anders als [SHc wrappers](../../linux-hardening/processes-crontab-systemd-dbus/cron-and-systemd-timers.md) müssen die integrierten Befehle weder die Host-Shell noch einen separaten Hilfsprozess starten. Nicht unterstützte Befehle können auf die System-Shell zurückgreifen.<sup>[[9]](#references)</sup>
+Ein Skript-Wrapper mit eingebettetem Interpreter und Befehlsimplementierungen kann unterstützte Shell-Operationen in einer einzigen ausführbaren Datei ausführen, statt `/bin/sh` und separate Hilfsprogrammprozesse zu starten. HimitsuShell erstellt eine solche statische musl-Binärdatei. Anders als [SHc-Wrapper](../../linux-hardening/processes-crontab-systemd-dbus/cron-and-systemd-timers.md) müssen die integrierten Befehle weder die Host-Shell noch einen separaten Hilfsprogrammprozess starten. Nicht unterstützte Befehle können auf die System-Shell zurückgreifen.<sup>[[9]](#references)</sup>
 
-Dadurch sind Shell-Prozesse und untergeordnete `execve`-Aufrufe weniger sichtbar.<sup>[[9]](#references)</sup> Der Wrapper-Prozess und seine Systemaufrufe bleiben über Kernel-Tracepoints beobachtbar. Die Behauptung des Projekts, selbst für Kernel-Tracing unsichtbar zu sein, sollte daher nicht wörtlich genommen werden.<sup>[[9]](#references)[[11]](#references)</sup>
+Dadurch sind Shell-Prozesse und untergeordnete `execve`-Aufrufe weniger sichtbar.<sup>[[9]](#references)</sup> Der Wrapper-Prozess und seine Systemaufrufe bleiben über Kernel-Tracepoints beobachtbar; die Behauptung des Projekts, selbst für Kernel-Tracing unsichtbar zu sein, sollte daher nicht wörtlich genommen werden.<sup>[[9]](#references)[[11]](#references)</sup>
 
-Verwenden Sie für den dokumentierten x86_64-Build den Eingabenamen `launcher.sh` und kopieren Sie die Datei vor dem Kompilieren in den Container. Die Ausgabe heißt `safeLauncher`:<sup>[[9]](#references)</sup>
+Für den dokumentierten x86_64-Build behalten Sie die Eingabedatei mit dem Namen `launcher.sh` bei und kopieren sie vor dem Kompilieren in den Container. Die Ausgabe ist `safeLauncher`:<sup>[[9]](#references)</sup>
 
 ```bash
 curl -LO https://github.com/HimitsuShell/Himitsu/releases/download/v2.1.0/himitsu_core_x86_64_linux_musl.tar.gz
@@ -325,26 +328,26 @@ docker exec himitsu_core /var/work/compile.sh
 docker cp himitsu_core:/var/work/safeLauncher .
 ```
 
-Das öffentliche `compile.sh` verschlüsselt das Skript mit AES-256-CTR, verschlüsselt den Ablaufzeitpunkt sowie Zwischenschlüssel und IVs mit AES-256-CBC, wandelt die verschlüsselten Dateien mit `xxd -i` in C-Arrays um und verknüpft sie mit `lib.bc` mittels `-static -s`. Auch der endgültige Verschlüsselungsschlüssel und IV sind eingebettet. Das schützt vor beiläufiger statischer Extraktion, ist aber kein Geheimnis, das niemals wiederhergestellt werden kann.<sup>[[10]](#references)</sup>
+Das öffentliche Skript `compile.sh` verschlüsselt das Skript mit AES-256-CTR, verschlüsselt den Ablaufzeitpunkt und die Zwischenschlüssel/IVs mit AES-256-CBC, wandelt die verschlüsselten Dateien mit `xxd -i` in C-Arrays um und verknüpft sie mit `lib.bc` mithilfe von `-static -s`. Der endgültige Verschlüsselungsschlüssel und der IV sind ebenfalls eingebettet. Dies schützt vor beiläufiger statischer Extraktion, ist aber kein Geheimnis, das niemals wiederhergestellt werden kann.<sup>[[10]](#references)</sup>
 
-Die standardmäßigen LLVM-Pässe sind `-sobf` und `-sub`. Bearbeite `/var/work/compile.sh` vor dem Build, um dokumentierte Alternativen wie Control-Flow-Flattening (`fla`) oder Bogus Control Flow (`bcf`) zu aktivieren.<sup>[[9]](#references)[[10]](#references)</sup>
+Die standardmäßigen LLVM-Pässe sind `-sobf` und `-sub`. Bearbeiten Sie `/var/work/compile.sh` vor dem Erstellen, um dokumentierte Alternativen wie das Abflachen des Kontrollflusses (`fla`) oder einen vorgetäuschten Kontrollfluss (`bcf`) zu aktivieren.<sup>[[9]](#references)[[10]](#references)</sup>
 
-Teste die Kompatibilität des Skripts, bevor du dich auf diesen Wrapper verlässt: Das Projekt zielt auf POSIX-Shell-Syntax ab, warnt, dass Bash-/Zsh-Skripte fehlschlagen können, und weist darauf hin, dass Befehle außerhalb der integrierten Befehlsliste die System-Shell aufrufen.<sup>[[9]](#references)</sup>
+Testen Sie die Skriptkompatibilität, bevor Sie sich auf diesen Wrapper verlassen: Das Projekt zielt auf POSIX-Shell-Syntax ab, weist darauf hin, dass Bash-/Zsh-Skripte möglicherweise fehlschlagen, und erklärt, dass Befehle außerhalb des integrierten Befehlssatzes die System-Shell aufrufen.<sup>[[9]](#references)</sup>
 
-Eine Analyse von abgeflachtem Control Flow findest du unter [Umgehung von abgeflachtem Control Flow mithilfe eines schmalen Ausführungsslices](../../reversing/reversing-tools-basic-methods/#bypass-flattened-control-flow-with-a-narrow-execution-slice).
+Eine Analyse abgeflachter Kontrollflüsse finden Sie unter [Umgehung abgeflachter Kontrollflüsse mit einem eng gefassten Ausführungsslice](../../reversing/reversing-tools-basic-methods/#bypass-flattened-control-flow-with-a-narrow-execution-slice).
 
 {{#include ../../banners/hacktricks-training.md}}
 
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
-- [1] [Sophos X-Ops – AuKill: Ein bewaffneter verwundbarer Treiber zum Deaktivieren von EDR (März 2023)](https://news.sophos.com/en-us/2023/03/07/aukill-a-weaponized-vulnerable-driver-for-disabling-edr)
-- [2] [Red Canary – EtwEventWrite für Stealth patchen: Erkennung und Hunting (Juni 2024)](https://redcanary.com/blog/etw-patching-detection)
-- [3] [Red Canary – Patching für Persistenz: Wie die Linux-Malware DripDropper sich durch die Cloud bewegt](https://redcanary.com/blog/threat-intelligence/dripdropper-linux-malware/)
-- [4] [CVE‑2023‑46604 – Apache ActiveMQ OpenWire RCE (NVD)](https://nvd.nist.gov/vuln/detail/CVE-2023-46604)
-- [5] [Dein .NET verbergen – ETW (Adam Chester / XPN)](https://blog.xpnsec.com/hiding-your-dotnet-etw/)
-- [6] [FortiGuard Labs – Eine in legitimer Software eingebettete SectopRAT-Variante aufgedeckt](https://www.fortinet.com/blog/threat-research/uncovering-a-sectoprat-variant-embedded-in-legitimate-software)
+- [1] [Sophos X-Ops – AuKill: Ein als Waffe eingesetzter verwundbarer Treiber zur Deaktivierung von EDR (März 2023)](https://news.sophos.com/en-us/2023/03/07/aukill-a-weaponized-vulnerable-driver-for-disabling-edr)
+- [2] [Red Canary – EtwEventWrite für Tarnung patchen: Erkennung und Threat Hunting (Juni 2024)](https://redcanary.com/blog/etw-patching-detection)
+- [3] [Red Canary – Patches für Persistenz: Wie die Linux-Malware DripDropper sich in der Cloud verbreitet](https://redcanary.com/blog/threat-intelligence/dripdropper-linux-malware/)
+- [4] [CVE‑2023‑46604 – Ausführung von Remotecode über Apache ActiveMQ OpenWire (NVD)](https://nvd.nist.gov/vuln/detail/CVE-2023-46604)
+- [5] [Ihr .NET verbergen – ETW (Adam Chester / XPN)](https://blog.xpnsec.com/hiding-your-dotnet-etw/)
+- [6] [FortiGuard Labs – Eine in legitimer Software eingebettete SectopRAT-Variante aufdecken](https://www.fortinet.com/blog/threat-research/uncovering-a-sectoprat-variant-embedded-in-legitimate-software)
 - [7] [Microsoft Learn – choice-Befehl](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/choice)
 - [8] [Microsoft Learn – del-Befehl](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/del)
 - [9] [HimitsuShell-README](https://github.com/HimitsuShell/HimitsuShell)
 - [10] [HimitsuShell-Buildskript](https://github.com/HimitsuShell/HimitsuShell/blob/main/inside_container/compile.sh)
-- [11] [Linux-Kernel-Ereignishistogramme und Syscall-Tracing](https://docs.kernel.org/trace/histogram.html)
+- [11] [Linux-Kernel-Ereignishistogramme und Systemaufruf-Überwachung](https://docs.kernel.org/trace/histogram.html)
