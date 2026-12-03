@@ -1,36 +1,37 @@
-# Golden gMSA/dMSA Attack (Managed Service Account Passwords の Offline Derivation)
+# <span class="translation-source-anchor" id="golden-gmsadmsa-attack-offline-derivation-of-managed-service-account-passwords"></span>Golden gMSA/dMSA攻撃（管理サービスアカウントのパスワードをオフラインで導出）
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## 概要
+## <span class="translation-source-anchor" id="overview"></span>概要
 
-Windows Managed Service Accounts は、管理者が長期間有効なパスワードを管理せずにサービスを実行するためのドメイン principal です。
+Windowsの管理サービスアカウントは、管理者が長期間有効なパスワードを管理することなくサービスを実行するためのドメインプリンシパルです。
 
-1. **gMSA** (group Managed Service Account) は、`msDS-GroupMSAMembership` / `PrincipalsAllowedToRetrieveManagedPassword` によって認可されたコンピューターが使用できます。
-2. **dMSA** (delegated Managed Service Account) は **Windows Server 2025** で導入されました。通常の認証を認可されたマシン identity にバインドし、migration workflow によってレガシー service account を置き換えられます。
+1. **gMSA**（グループ管理サービスアカウント）は、`msDS-GroupMSAMembership` / `PrincipalsAllowedToRetrieveManagedPassword`によって許可されたコンピューターが使用できます。
+2. **dMSA**（委任管理サービスアカウント）は、**Windows Server 2025**で導入されました。通常の認証を許可されたマシンIDに結び付け、移行ワークフローを通じて従来のサービスアカウントを置き換えることができます。
 
-**Golden dMSA** と **BadSuccessor** を混同しないでください。Golden dMSA には KDS root-key material の compromise と managed-account key の導出が必要です。一方、[BadSuccessor](badsuccessor-dmsa-migration-abuse.md) は dMSA object とその migration attributes の control を悪用します。
+**Golden dMSA**を**BadSuccessor**と混同しないでください。Golden dMSAはKDSルートキーのマテリアルを侵害して管理アカウントのキーを導出する攻撃です。一方、[BadSuccessor](badsuccessor-dmsa-migration-abuse.md)はdMSAオブジェクトとその移行属性への制御を悪用します。
 
-DC は、すべての gMSA について独立して生成された clear-text password を保存しているわけではありません。DC は、**KDS root key**、時刻によって index 付けされた Group Key Distribution Protocol (GKDI) key、および account SID から account password を導出します。root-key objects は `CN=Master Root Keys,CN=Group Key Distribution Service,CN=Services,CN=Configuration,...` 配下の `msKds-ProvRootKey` objects であり、sensitive value は `msKds-RootKeyData` です。`msDS-ManagedPasswordId` は **GUID ではありません**。これは、KDS root-key GUID、GKDI の `L0`/`L1`/`L2` indexes、および domain/forest metadata を含む binary key identifier です。DC は label `GMSA PASSWORD` と binary SID を context として KDF を適用し、その後、gMSA password の retrieve を認可された principals にのみ `MSDS-MANAGEDPASSWORD_BLOB` を公開します。<sup>[[2]](#references)</sup>
+DCは、各gMSAについて個別に生成した平文パスワードを保存するわけではありません。アカウントのパスワードは、**KDSルートキー**、時間に基づくGroup Key Distribution Protocol（GKDI）キー、およびアカウントSIDから導出されます。ルートキーオブジェクトは、`CN=Master Root Keys,CN=Group Key Distribution Service,CN=Services,CN=Configuration,...`配下の`msKds-ProvRootKey`オブジェクトです。機密値は`msKds-RootKeyData`です。`msDS-ManagedPasswordId`は**GUIDではありません**。KDSルートキーGUID、GKDIの`L0`/`L1`/`L2`インデックス、ドメインおよびフォレストのメタデータを含むバイナリのキー識別子です。DCは、ラベル`GMSA PASSWORD`とコンテキストとしてバイナリSIDを使用してKDFを適用し、gMSAパスワードの取得を許可されたプリンシパルにのみ`MSDS-MANAGEDPASSWORD_BLOB`を公開します。<sup>[[2]](#references)</sup>
 
-dMSA は通常、operational な点で異なります。その secret は DC 上に保持され、KDC は認可された machine に credentials を発行することが想定されています。しかし、dMSA は基盤となる KDS/GKDI password derivation を再利用します。Golden dMSA はこの secret を直接再構築するため、想定された machine-bound flow と service host 上の Credential Guard を bypass します。<sup>[[1]](#references)</sup>
+通常、dMSAの運用方法は異なります。シークレットはDC上に保持され、KDCが許可されたマシンに認証情報を発行することを想定しています。ただし、dMSAも基盤となるKDS/GKDIのパスワード導出方式を再利用しています。Golden dMSAはそのシークレットを直接再構成するため、想定されたマシンに結び付けられたフローと、サービスホスト上のCredential Guardを回避します。<sup>[[1]](#references)</sup>
 
-## Golden gMSA / Golden dMSA Attack
+## <span class="translation-source-anchor" id="golden-gmsa--golden-dmsa-attack"></span>Golden gMSA / Golden dMSA攻撃
 
-KDS root key を抽出した後、attacker は `msDS-ManagedPassword` を読み取らずに、その key に紐付けられた accounts の passwords を導出できます。これにより、account ごとの password-retrieval ACL を bypass でき、compromised root key が使用され続ける限り、通常の managed-password rotation 後も access が維持されます。gMSA では、通常、読み取り可能な `msDS-ManagedPasswordId` が正確な key identifier を提供します。ACL によって制限された dMSA では、Golden dMSA により不足している identifier を **1,024 個の候補**にまで絞り込めます。<sup>[[1]](#references)[[2]](#references)</sup>
+KDSルートキーを抽出した攻撃者は、`msDS-ManagedPassword`を読み取らずに、そのキーに関連付けられたアカウントのパスワードを導出できます。これにより、アカウントごとのパスワード取得ACLを回避でき、侵害されたルートキーが引き続き使用されている限り、通常の管理パスワードのローテーション後も有効です。gMSAでは、通常、読み取り可能な`msDS-ManagedPasswordId`から正確なキー識別子を取得できます。ACLで制限されたdMSAの場合、Golden dMSAでは不足している識別子を**1,024個の候補**に絞り込めます。<sup>[[1]](#references)[[2]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="prerequisites"></span>前提条件
 
-* 関連する KDS root-key object。通常は Enterprise Admin / forest-root Domain Admin rights、DC 上の `SYSTEM`、または公開された DC database や backup から取得します。<sup>[[1]](#references)[[2]](#references)</sup>
-* target account の SID、DNS domain、forest name、および `sAMAccountName`。<sup>[[1]](#references)[[2]](#references)</sup>
-* 直接 gMSA computation を行う場合は、base64-encoded `msDS-ManagedPasswordId`。Golden dMSA では、代わりにこれを推測できます。<sup>[[1]](#references)[[2]](#references)</sup>
-* [`GoldenDMSA`](https://github.com/Semperis/GoldenDMSA) 用の .NET Framework 4.7.2 を備えた x64 Windows host。<sup>[[3]](#references)</sup>
+* 該当するKDSルートキーオブジェクト。通常は、Enterprise Admin / フォレストルートのDomain Admin権限、書き込み可能なDC上の`SYSTEM`権限、または公開された書き込み可能なDCのデータベースやバックアップから取得します。<sup>[[1]](#references)[[2]](#references)[[6]](#references)</sup>
+* 対象アカウントのSID、DNSドメイン、フォレスト名、および`sAMAccountName`。<sup>[[1]](#references)[[2]](#references)</sup>
+* gMSAを直接計算する場合は、その`msDS-ManagedPasswordId`のBase64エンコード値。Golden dMSAの場合は、代わりに推測できます。<sup>[[1]](#references)[[2]](#references)</sup>
+* [`GoldenDMSA`](https://github.com/Semperis/GoldenDMSA)を実行するための、.NET Framework 4.7.2を備えたx64 Windowsホスト。<sup>[[3]](#references)</sup>
 
-### Phase 1 - KDS root key の Extract
+### <span class="translation-source-anchor" id="phase-1---extract-the-kds-root-key"></span>フェーズ 1 - KDS ルートキーを抽出する
 
-`GoldenDMSA` と [`GoldenGMSA`](https://github.com/Semperis/GoldenGMSA) は、root-key object fields を base64 blob として export します。domain argument を指定しない場合、tools は forest root に query を実行し、適切な privileged directory access を必要とします。domain/forest argument を指定すると、DC 上の `SYSTEM` は、その DC の local Configuration naming-context replica に query を実行できます。<sup>[[1]](#references)[[2]](#references)</sup>
+`GoldenDMSA` と [`GoldenGMSA`](https://github.com/Semperis/GoldenGMSA) は、ルートキーオブジェクトのフィールドを base64 blob としてエクスポートします。ドメイン引数を指定しない場合、ツールはフォレストのルートを照会し、適切な特権を持つディレクトリアクセスを必要とします。<sup>[[1]](#references)[[2]](#references)</sup> ドメイン／フォレスト引数を指定すると、書き込み可能な DC 上の `SYSTEM` は、その DC のローカルな Configuration 名前付けコンテキストのレプリカを照会できます。<sup>[[1]](#references)[[2]](#references)[[6]](#references)</sup>
+
 ```cmd
-:: GoldenDMSA: Enterprise Admin, or SYSTEM on a DC with --domain
+:: GoldenDMSA: Enterprise Admin, or SYSTEM on a writable DC with --domain
 GoldendMSA.exe kds
 GoldendMSA.exe kds -g KDS_ROOT_KEY_GUID
 GoldendMSA.exe kds --domain child.example.local
@@ -39,25 +40,31 @@ GoldendMSA.exe kds --domain child.example.local
 GoldenGMSA.exe kdsinfo
 GoldenGMSA.exe kdsinfo --guid KDS_ROOT_KEY_GUID
 ```
-root-key GUID と base64 root-key blob の両方を記録します。レジストリの `SECURITY`/`SYSTEM` hive のエクスポートだけでは KDS root key にはなりません。権威のある情報は AD Configuration パーティションにあります。<sup>[[1]](#references)[[2]](#references)</sup>
 
-### フェーズ 2 - gMSA / dMSA オブジェクトの列挙
+ルートキーの GUID と base64 形式のルートキーブロブの両方を記録します。レジストリの `SECURITY`/`SYSTEM` ハイブのエクスポートだけでは、KDS ルートキーにはなりません。権威あるデータは AD Configuration パーティションにあります。<sup>[[1]](#references)[[2]](#references)</sup>
 
-gMSA では、`sAMAccountName`、`objectSid`、およびバイナリの `msDS-ManagedPasswordId` を取得します。後者は、呼び出し元に `msDS-ManagedPassword` の取得が許可されていない場合でも、通常は読み取り可能です。<sup>[[2]](#references)</sup>
+### <span class="translation-source-anchor" id="phase-2---enumerate-gmsa--dmsa-objects"></span>フェーズ 2 - gMSA / dMSA オブジェクトを列挙する
+
+gMSA については、`sAMAccountName`、`objectSid`、およびバイナリ形式の `msDS-ManagedPasswordId` を取得します。呼び出し元に `msDS-ManagedPassword` の取得権限がない場合でも、通常は後者を読み取れます。<sup>[[2]](#references)</sup>
+
 ```powershell
 Get-ADServiceAccount -Filter * -Properties objectSid,msDS-ManagedPasswordId |
-Select-Object sAMAccountName,objectSid,msDS-ManagedPasswordId
+    Select-Object sAMAccountName,objectSid,msDS-ManagedPasswordId
 
 GoldenGMSA.exe gmsainfo --domain example.local
 ```
-dMSA のデフォルト ACL により、低権限での LDAP enumeration が妨げられる場合があります。`GoldenDMSA info` は LDAP にクエリを実行するか、候補となる RID を列挙して `\PIPE\lsarpc` 経由で `LsaLookupSids` により SID を解決し、その後 dMSA、computer account、gMSA を区別できます。<sup>[[1]](#references)[[3]](#references)</sup>
+
+dMSA の既定 ACL によって、低い権限での LDAP 列挙が妨げられることがあります。`GoldenDMSA info` は、LDAP を照会する方法と、候補 RID を列挙して `\PIPE\lsarpc` 経由で `LsaLookupSids` を使って SID を解決する方法のいずれかを実行し、その後 dMSA をコンピューターアカウントや gMSA と区別できます。<sup>[[1]](#references)[[3]](#references)</sup>
+
 ```cmd
 GoldendMSA.exe info -d example.local -m ldap
 GoldendMSA.exe info -d example.local -m brute -u alice -p PASSWORD -o EXAMPLE -r 5000
 ```
-### フェーズ 3 - `msDS-ManagedPasswordId` を再構築または推測する
 
-このキー識別子には `L0Index`、`L1Index`、`L2Index` が含まれており、アカウント作成日時の後にランダムなビットが続くものではありません。Semperis は、password-generation path が候補となる `L0Index` を使用せず、`L1Index` と `L2Index` はそれぞれ `0..31` の値に制限されることを発見しました。その結果、root-key GUID、domain、forest、SID を知っている攻撃者は、`32 * 32 = 1,024` 個の候補識別子をすべて構築できます。<sup>[[1]](#references)</sup>
+### <span class="translation-source-anchor" id="phase-3---reconstruct-or-guess-msds-managedpasswordid"></span>フェーズ 3 - `msDS-ManagedPasswordId` を再構成または推測する
+
+キー識別子には `L0Index`、`L1Index`、`L2Index` が含まれ、アカウント作成時刻の後にランダムなビットが続く形式ではありません。Semperis は、パスワード生成処理では候補の `L0Index` が使用されず、`L1Index` と `L2Index` はそれぞれ `0..31` の値に制限されることを発見しました。そのため、ルートキーの GUID、ドメイン、フォレスト、SID が分かっている攻撃者は、`32 * 32 = 1,024` 個すべての候補識別子を構築できます。<sup>[[1]](#references)</sup>
+
 ```cmd
 :: Write 1,024 base64 ManagedPasswordId candidates to KDS_ROOT_KEY_GUID.txt
 GoldendMSA.exe wordlist -s DMSA_SID -d example.local -f example.local -k KDS_ROOT_KEY_GUID
@@ -65,51 +72,73 @@ GoldendMSA.exe wordlist -s DMSA_SID -d example.local -f example.local -k KDS_ROO
 :: Derive and validate candidates; -t caches the successful TGT
 GoldendMSA.exe bruteforce -s DMSA_SID -i KDS_ROOT_KEY_GUID -k KDS_ROOT_KEY_BASE64 -d example.local -u svc_dmsa$ -t
 ```
-導出処理は offline で行われますが、現在有効な候補を特定するには通常、authentication attempts が必要です。そのため、有効な key が見つかるまで、Kerberos pre-authentication または NTLM validation の失敗が短時間に大量発生する可能性があります。AES Kerberos keys の場合、tool が使用する managed-account salt は、`UPPERCASE.DNS.DOMAIN` + `host` + 末尾の `$` を除いた lower-case account UPN です（例: `EXAMPLE.LOCALhostsvc_dmsa.example.local`）。<sup>[[1]](#references)</sup>
 
-### Phase 4 - password の計算と使用
+導出処理はオフラインで行えますが、有効な候補を特定するには通常、認証を試みる必要があります。有効なキーが見つかるまで、Kerberos の事前認証または NTLM 検証の失敗が連続して発生する可能性があります。AES Kerberos キーの場合、ツールが使用する管理アカウントのソルトは、`UPPERCASE.DNS.DOMAIN` + `host` + 末尾の `$` を除いた小文字のアカウント UPN です（例: `EXAMPLE.LOCALhostsvc_dmsa.example.local`）。<sup>[[1]](#references)</sup>
 
-正確な identifier が既知の場合は、256-byte password buffer を計算し、NTLM/AES material に変換します。これらの tools が出力する base64 value は、encoded password buffer であり、LDAP の `MSDS-MANAGEDPASSWORD_BLOB` 自体ではありません。<sup>[[2]](#references)[[3]](#references)</sup>
+### <span class="translation-source-anchor" id="phase-4---compute-and-use-the-password"></span>フェーズ 4 - パスワードを計算して使用する
+
+正確な識別子が分かっている場合、256 バイトのパスワードバッファーを計算し、NTLM/AES のデータに変換します。これらのツールが出力する base64 値は、エンコードされたパスワードバッファーであり、LDAP の `MSDS-MANAGEDPASSWORD_BLOB` そのものでは**ありません**。<sup>[[2]](#references)[[3]](#references)</sup>
+
 ```cmd
 GoldendMSA.exe compute -s ACCOUNT_SID -k KDS_ROOT_KEY_BASE64 -d example.local -m MANAGED_PASSWORD_ID_BASE64
 GoldendMSA.exe convert -d example.local -u svc_account$ -p BASE64_PASSWORD
 
 GoldenGMSA.exe compute --sid ACCOUNT_SID --kdskey KDS_ROOT_KEY_BASE64 --pwdid MANAGED_PASSWORD_ID_BASE64
 ```
-NTLM の結果は NTLM が受け入れられる場所で使用でき、AES key は、managed account が AES-only の場合に overpass-the-hash / TGT requests に使用できます。これにより、攻撃者のマシンを `PrincipalsAllowedToRetrieveManagedPassword` に追加することなく、侵害された managed service account の privileges、SPNs、delegation configuration、および resource access を利用できます。<sup>[[1]](#references)[[2]](#references)</sup>
 
-### Cross-domain Configuration-partition の悪用
+NTLM が受け入れられる環境では NTLM の結果を使用できます。また、管理アカウントが AES のみを使用する場合は、オーバーパス・ザ・ハッシュや TGT の要求に AES キーを使用できます。これにより、攻撃者のマシンを `PrincipalsAllowedToRetrieveManagedPassword` に追加することなく、侵害された管理サービスアカウントの権限、SPN、委任の設定、およびリソースへのアクセス権を得られます。<sup>[[1]](#references)[[2]](#references)</sup>
 
-KDS root-key objects は forest Configuration naming context に存在し、child domains の DC にレプリケートされます。その結果、child-domain DC 上の `SYSTEM` は、child DC のローカルレプリカから forest-root KDS material を読み取れます。これは、child Domain Admins が forest-root DC から直接その object を読み取れない場合でも可能です。攻撃者が parent-domain gMSA の `msDS-ManagedPasswordId` も読み取れる場合、GoldenGMSA はその parent account の password を計算できます。SID filtering によって、この cryptographic attack を防ぐことはできません。<sup>[[5]](#references)</sup>
+### <span class="translation-source-anchor" id="offline-derivation-from-a-dc-database-backup"></span>DC データベースのバックアップからオフラインで導出する
+
+データベースの取得については、[Windows 資格情報の窃取](../stealing-credentials/)を参照してください。
+
+**書き込み可能な** DC から取得した `ntds.dit` のコピーがすでにある場合、DSInternals の `Get-ADDBServiceAccount` はそのコピーから gMSA/dMSA オブジェクトと KDS ルートキーを読み取り、管理アカウントの NT ハッシュと Kerberos キーを導出します LDAP クエリやオンラインでの dMSA 候補検証ループは必要ありません。<sup>[[6]](#references)[[7]](#references)</sup> 入力データはデータベース内で暗号化されていないため、`SYSTEM` ハイブや BootKey も不要です。<sup>[[7]](#references)</sup>
+
+```powershell
+Import-Module DSInternals
+Get-ADDBServiceAccount -DatabasePath 'C:\ADBackup\ntds.dit'
+Get-ADDBServiceAccount -DatabasePath 'C:\ADBackup\ntds.dit' -EffectiveTime (Get-Date).AddMonths(1)
+```
+
+`-EffectiveTime` は導出するキーサイクルを選択します。そのため、古いバックアップであっても、引き続き使用されているアカウントと KDS ルートキーが含まれていれば、現在または将来のキーを取得できる**場合があります**。<sup>[[6]](#references)[[7]](#references)</sup> RODC のバックアップを経由する方法ではありません。`msKds-RootKeyData` は RODC のフィルター属性セットに含まれており、このコマンドレットは RODC データベースをサポートしていません。<sup>[[6]](#references)[[7]](#references)</sup>
+
+### <span class="translation-source-anchor" id="cross-domain-configuration-partition-abuse"></span>ドメイン間の構成パーティション悪用
+
+KDSルートキーオブジェクトは、フォレストの構成名前付けコンテキストに格納されています。<sup>[[5]](#references)</sup> キーのマテリアルは子ドメインの書き込み可能なDCに複製されますが、`msKds-RootKeyData`はRODCからフィルターされます。<sup>[[5]](#references)[[6]](#references)</sup> その結果、書き込み可能な子ドメインDC上の`SYSTEM`は、ローカルレプリカからフォレストルートのKDSマテリアルを読み取ることができます。子ドメインのドメイン管理者はフォレストルートDCからオブジェクトを直接読み取れないにもかかわらず、ということです。<sup>[[5]](#references)</sup> 攻撃者が親ドメインのgMSAの`msDS-ManagedPasswordId`も読み取れる場合、GoldenGMSAはその親アカウントのパスワードを計算できます。SIDフィルタリングでは、この暗号学的攻撃を防げません。<sup>[[5]](#references)</sup>
+
 ```cmd
-:: Run as SYSTEM on a child.example.local DC
+:: Run as SYSTEM on a writable child.example.local DC
 GoldenGMSA.exe kdsinfo --forest child.example.local
 
 :: Query target metadata in the parent, then combine both inputs
 GoldenGMSA.exe gmsainfo --domain example.local
 GoldenGMSA.exe compute --sid PARENT_GMSA_SID --domain example.local --forest child.example.local
 ```
-## 検知、封じ込め、復旧
 
-* **Master Root Keys** コンテナーに SACL を構成し、`msKds-ProvRootKey` オブジェクトに継承させて、`msKds-RootKeyData` の成功した読み取りを監査します。Directory Service Access auditing を有効にすると、オンライン抽出によって Security event **4662** が生成されます。想定されていない DC または Tier-0 オペレーターによるアクセス元を調査してください。また、これらの SACL と root-key オブジェクト ACL の変更も監査します。<sup>[[1]](#references)[[2]](#references)[[4]](#references)</sup>
-* child-to-parent attack では、侵害された child DC のローカルレプリカから KDS オブジェクトを読み取るため、forest-root domain ではその読み取りを検知できない場合があります。親ドメインでは、`msDS-GroupManagedServiceAccount` オブジェクト上の `msDS-ManagedPasswordId`（schema GUID `0e78295a-c6d3-0a40-b491-d62251ffa0a6`）の成功した読み取りを監査し、別のドメインの principal による読み取りを調査してください。<sup>[[5]](#references)</sup>
-* KDS オブジェクトへのアクセスを、managed account による通常とは異なる logon や、`$` で終わる service account に対する Kerberos/NTLM failures の急増と相関分析します。以前に database または backup が盗まれた後のオフライン計算は、稼働中の DC からは検知できません。<sup>[[1]](#references)[[3]](#references)</sup>
-* 通常の password rotation だけでは、root-key が漏洩した後の対策として不十分です。Microsoft の現在の復旧手順では、新しい KDS root key を作成し、関連するすべての DC で KDS を再起動し、影響を受けた account をその key に移行します。漏洩範囲または時期が不明で、安全な rolling を待つことが許容されない場合は、侵害された key を使用していたすべての gMSA を置き換えます。範囲が判明している場合、Microsoft は安全な rolling を強制する authoritative-restore workflow を文書化しています。古い key を削除する前に、`msDS-ManagedPasswordId` で新しい key GUID を検証してください。<sup>[[4]](#references)</sup>
-* DC database と backup へのアクセス、Configuration-partition replication、KDS root-key administration は Tier-0 として扱います。`ManagedPasswordIntervalInDays` を短縮すると、一部の recovery window を制限できますが、すでに侵害された root key を revoke することはできません。<sup>[[4]](#references)</sup>
+## <span class="translation-source-anchor" id="detection-containment-and-recovery"></span>検出、封じ込め、復旧
 
-## Tooling
+* `msKds-ProvRootKey`オブジェクトに継承されるように、**Master Root Keys**コンテナーにSACLを構成し、`msKds-RootKeyData`の読み取り成功を監査します。Directory Service Access監査が有効な場合、オンラインでの抽出によりセキュリティイベント**4662**が生成されます。想定されるDCまたはTier-0オペレーター以外の主体を調査してください。これらのSACLとルートキーオブジェクトのACLへの変更も監査してください。<sup>[[1]](#references)[[2]](#references)[[4]](#references)</sup>
+* 子ドメインから親ドメインへの攻撃では、侵害された子ドメインDCのローカルレプリカからKDSオブジェクトを読み取るため、フォレストルートドメインではその読み取りが検出されない場合があります。親ドメインでは、`msDS-GroupManagedServiceAccount`オブジェクトの`msDS-ManagedPasswordId`（スキーマGUID `0e78295a-c6d3-0a40-b491-d62251ffa0a6`）の読み取り成功を監査し、別ドメインのプリンシパルによる読み取りを調査してください。<sup>[[5]](#references)</sup>
+* KDSオブジェクトへのアクセスと、管理アカウントによる不審なログオン、および末尾に`$`が付くサービスアカウントに対するKerberos/NTLM認証失敗の急増を関連付けてください。事前にデータベースやバックアップが窃取された後のオフライン計算は、稼働中のDCからは確認できません。<sup>[[1]](#references)[[3]](#references)</sup>
+* ルートキーが漏えいした後は、通常のパスワードローテーションでは不十分です。Microsoftの最新の復旧手順では、新しいKDSルートキーを作成し、関連するすべてのDCでKDSを再起動してから、影響を受けたアカウントをそのキーに移行します。漏えいの範囲や時期が不明で、安全なローテーションを待てない場合は、侵害されたキーを使用していたすべてのgMSAを置き換えてください。範囲が判明している場合は、安全なローテーションを強制する権威ある復元の手順がMicrosoftから公開されています。古いキーを削除する前に、`msDS-ManagedPasswordId`の新しいキーGUIDを検証してください。<sup>[[4]](#references)</sup>
+* DCデータベースとバックアップへのアクセス、構成パーティションのレプリケーション、KDSルートキーの管理はTier-0として扱ってください。`ManagedPasswordIntervalInDays`を短縮すると一部の復旧猶予期間は短くなりますが、すでに侵害されたルートキーを無効化することはできません。<sup>[[4]](#references)</sup>
 
-* [`Semperis/GoldenDMSA`](https://github.com/Semperis/GoldenDMSA) - dMSA/gMSA enumeration、identifier generation、1,024 候補の validation、password computation、NTLM/AES conversion。<sup>[[3]](#references)</sup>
-* [`Semperis/GoldenGMSA`](https://github.com/Semperis/GoldenGMSA/) - gMSA/KDS enumeration、および online、offline、cross-domain での password computation。<sup>[[2]](#references)</sup>
-* [`Rubeus`](https://github.com/GhostPack/Rubeus) および [`Impacket`](https://github.com/fortra/impacket) - 認可された testing で、導出された NTLM/AES key を使用または検証します。
+## <span class="translation-source-anchor" id="tooling"></span>ツール
+
+* [`DSInternals`](https://github.com/MichaelGrafnetter/DSInternals) - 書き込み可能なDCのデータベースバックアップから、管理アカウントのキーをオフラインで導出します。<sup>[[7]](#references)</sup>
+* [`Semperis/GoldenDMSA`](https://github.com/Semperis/GoldenDMSA) - dMSA/gMSAの列挙、識別子の生成、1,024候補の検証、パスワードの計算、NTLM/AES形式への変換を行います。<sup>[[3]](#references)</sup>
+* [`Semperis/GoldenGMSA`](https://github.com/Semperis/GoldenGMSA/) - gMSA/KDSの列挙と、オンライン、オフライン、ドメイン間でのパスワード計算を行います。<sup>[[2]](#references)</sup>
+* [`Rubeus`](https://github.com/GhostPack/Rubeus)と[`Impacket`](https://github.com/fortra/impacket) - 許可されたテストで、導出したNTLM/AESキーを使用または検証します。
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [Golden dMSA - 委任された Managed Service Accounts に対する authentication bypass](https://www.semperis.com/blog/golden-dmsa-what-is-dmsa-authentication-bypass/)
-- [2] [gMSA Active Directory Attacks](https://www.semperis.com/blog/golden-gmsa-attack/)
-- [3] [Semperis/GoldenDMSA GitHub repository](https://github.com/Semperis/GoldenDMSA)
-- [4] [Microsoft - Golden gMSA attack からの復旧方法](https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/recover-from-golden-gmsa-attack)
-- [5] [ドメイン間の security boundary としての SID filter？ Part 5 - Golden gMSA trust attack](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-5)
+- [1] [Golden dMSA - 委任されたマネージドサービスアカウントの認証バイパス](https://www.semperis.com/blog/golden-dmsa-what-is-dmsa-authentication-bypass/)
+- [2] [gMSA Active Directory攻撃](https://www.semperis.com/blog/golden-gmsa-attack/)
+- [3] [Semperis/GoldenDMSA GitHubリポジトリ](https://github.com/Semperis/GoldenDMSA)
+- [4] [Microsoft - Golden gMSA攻撃からの復旧方法](https://learn.microsoft.com/en-us/troubleshoot/windows-server/windows-security/recover-from-golden-gmsa-attack)
+- [5] [SIDフィルターはドメイン間のセキュリティ境界となるか？ パート5 - Golden gMSA信頼関係攻撃](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-5)
+- [6] [SpecterOps - ntds.ditファイルを最後の一滴まで絞り取る](https://specterops.io/blog/2025/08/14/juicing-ntds-dit-files-last-drop-dsinternals-powershell-active-directory-offline-attacks/)
+- [7] [DSInternals - Get-ADDBServiceAccountのドキュメント](https://github.com/MichaelGrafnetter/DSInternals/blob/master/Documentation/PowerShell/Get-ADDBServiceAccount.md)
 {{#include ../../banners/hacktricks-training.md}}

@@ -1,87 +1,87 @@
-# リバースエンジニアリングツールと基本手法
+# <span class="translation-source-anchor" id="reversing-tools--basic-methods"></span>リバースエンジニアリングツールと基本的な手法
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## ImGuiベースのリバースエンジニアリングツール
+## <span class="translation-source-anchor" id="imgui-based-reversing-tools"></span>ImGui ベースのリバースエンジニアリングツール
 
 ソフトウェア:
 
 - ReverseKit: [https://github.com/zer0condition/ReverseKit](https://github.com/zer0condition/ReverseKit)
 
-## WinDbgのユーザーモード自動化
+## <span class="translation-source-anchor" id="windbg-user-mode-automation"></span>WinDbg のユーザーモード自動化
 
 {{#ref}}
 windbg-automation.md
 {{#endref}}
 
-## Officeドキュメントのマクロ解析
+## <span class="translation-source-anchor" id="office-document-macro-analysis"></span>Office 文書のマクロ分析
 
-不審なOfficeドキュメントについては、[VBAマクロのジャンクコードと非表示のUserFormコントロール](../../generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/office-file-analysis.md#vba-macro-analysis-junk-code-and-userforms)を調査してください。
+疑わしい Office 文書については、[VBA マクロのジャンクコードと非表示の UserForm コントロール](../../generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/office-file-analysis.md#vba-macro-analysis-junk-code-and-userforms)を調べてください。
 
-## Windowsの例外駆動型制御フロー
+## <span class="translation-source-anchor" id="windows-exception-driven-control-flow"></span>Windows の例外を利用した制御フロー
 
 {{#ref}}
 ../windows-exception-driven-control-flow.md
 {{#endref}}
 
-## Windowsカーネルデバッグ
+## <span class="translation-source-anchor" id="windows-kernel-debugging"></span>Windows カーネルのデバッグ
 
 {{#ref}}
 windows-kernel-debugging-kernelflirt.md
 {{#endref}}
 
-## Wasm decompiler / Wat compiler
+## <span class="translation-source-anchor" id="wasm-decompiler--wat-compiler"></span>Wasm デコンパイラ / Wat コンパイラ
 
 オンライン:
 
-- wasm（バイナリ）をwat（プレーンテキスト）に**逆コンパイル**するには、[https://webassembly.github.io/wabt/demo/wasm2wat/index.html](https://webassembly.github.io/wabt/demo/wasm2wat/index.html)を使用します
-- watをwasmに**コンパイル**するには、[https://webassembly.github.io/wabt/demo/wat2wasm/](https://webassembly.github.io/wabt/demo/wat2wasm/)を使用します
-- 逆コンパイルには[web-wasmdec](https://wwwg.github.io/web-wasmdec/)も試せます。
+- [https://webassembly.github.io/wabt/demo/wasm2wat/index.html](https://webassembly.github.io/wabt/demo/wasm2wat/index.html)を使用して、wasm（バイナリ）から wat（可読テキスト）へ **デコンパイル** します
+- [https://webassembly.github.io/wabt/demo/wat2wasm/](https://webassembly.github.io/wabt/demo/wat2wasm/)を使用して、wat から wasm へ **コンパイル** します
+- デコンパイルには、[web-wasmdec](https://wwwg.github.io/web-wasmdec/)も試せます。
 
 ソフトウェア:
 
 - [https://www.pnfsoftware.com/jeb/demo](https://www.pnfsoftware.com/jeb/demo)
 - [https://github.com/wwwg/wasmdec](https://github.com/wwwg/wasmdec)
 
-## Node.js / V8のキャッシュ済みバイトコード
+## <span class="translation-source-anchor" id="nodejs--v8-cached-bytecode"></span>Node.js / V8 のキャッシュ済みバイトコード
 
 {{#ref}}
 nodejs-v8-cached-bytecode.md
 {{#endref}}
 
-## 仮想化されたペイロードとカスタムVM
+## <span class="translation-source-anchor" id="virtualized-payloads-and-custom-vms"></span>仮想化されたペイロードとカスタム VM
 
 {{#ref}}
 ../../windows-hardening/virtualized-payload-execution.md
 {{#endref}}
 
-## .NET decompiler
+## <span class="translation-source-anchor" id="net-decompiler"></span>.NET デコンパイラ
 
 ### [dotPeek](https://www.jetbrains.com/decompiler/)
 
-dotPeekは、ライブラリ（.dll）、Windowsメタデータファイル（.winmd）、実行ファイル（.exe）など、**複数の形式を逆コンパイルして調査する**decompilerです。逆コンパイルしたアセンブリは、Visual Studioプロジェクト（.csproj）として保存できます。
+dotPeek は、**複数の形式をデコンパイルして調査する** デコンパイラです。対象には **ライブラリ**（.dll）、**Windows メタデータファイル**類（.winmd）、**実行可能ファイル**（.exe）が含まれます。デコンパイルしたアセンブリは、Visual Studio プロジェクト（.csproj）として保存できます。
 
-レガシーアセンブリから失われたソースコードを復元する必要がある場合、この機能によって時間を節約できます。さらに、dotPeekは逆コンパイルされたコード内を簡単に移動できるため、**Xamarinのアルゴリズム解析に最適なツールの1つ**です。
+この機能の利点は、失われたソースコードを古いアセンブリから復元する必要がある場合に、時間を節約できることです。さらに、dotPeek はデコンパイルされたコード内を移動するための便利な機能を備えており、**Xamarin のアルゴリズム分析に最適なツールの一つです。**
 
 ### [.NET Reflector](https://www.red-gate.com/products/reflector/)
 
-包括的なアドインモデルと、ニーズに合わせてツールを拡張できるAPIを備えた.NET Reflectorは、時間を節約し、開発を簡素化します。このツールが提供する豊富なリバースエンジニアリング機能を見てみましょう。
+.NET Reflector は、包括的なアドインモデルと、個々のニーズに合わせてツールを拡張できる API により、時間を節約し、開発を簡素化します。このツールが提供する多様なリバースエンジニアリング機能を見てみましょう。
 
 - ライブラリやコンポーネント内でデータがどのように流れるかを把握できます
-- .NET言語やフレームワークの実装と使用方法を把握できます
-- ドキュメント化されていない、または公開されていない機能を見つけ、使用中のAPIやテクノロジーをさらに活用できます
+- .NET の言語やフレームワークの実装と使い方を理解できます
+- 文書化されていない機能や公開されていない機能を見つけ、使用している API や技術をさらに活用できます。
 - 依存関係やさまざまなアセンブリを見つけられます
-- コード、サードパーティ製コンポーネント、ライブラリ内のエラーの正確な場所を特定できます
-- 使用しているすべての.NETコードのソースをデバッグできます
+- 自分のコード、サードパーティー製コンポーネント、ライブラリに含まれるエラーの正確な場所を特定できます。
+- 作業対象となるすべての .NET コードのソースまで追ってデバッグできます。
 
-### [ILSpy](https://github.com/icsharpcode/ILSpy) & [dnSpy](https://github.com/dnSpy/dnSpy/releases)
+### <span class="translation-source-anchor" id="ilspy--dnspy"></span>[ILSpy](https://github.com/icsharpcode/ILSpy) と [dnSpy](https://github.com/dnSpy/dnSpy/releases)
 
-[Visual Studio Code用ILSpyプラグイン](https://github.com/icsharpcode/ilspy-vscode): どのOSでも利用できます（VSCodeから直接インストールできるため、gitをダウンロードする必要はありません。**Extensions**をクリックして、**ILSpy**を検索してください）。\
-**逆コンパイル**し、**変更**してから再び**再コンパイル**する必要がある場合は、[**dnSpy**](https://github.com/dnSpy/dnSpy/releases)または現在もメンテナンスされているフォークの[**dnSpyEx**](https://github.com/dnSpyEx/dnSpy/releases)を使用できます。（関数内の内容を変更するには、**右クリック -> Modify Method**を選択します）。
+[Visual Studio Code 用 ILSpy プラグイン](https://github.com/icsharpcode/ilspy-vscode): どの OS でも使用できます（VSCode から直接インストールできるため、git をダウンロードする必要はありません。**Extensions** をクリックして **ILSpy を検索** してください）。\
+**デコンパイル**、**変更**、そして再 **コンパイル** が必要な場合は、[**dnSpy**](https://github.com/dnSpy/dnSpy/releases)または活発にメンテナンスされているそのフォークである[**dnSpyEx**](https://github.com/dnSpyEx/dnSpy/releases)を使用できます。（関数内の内容を変更するには、**Right Click -> Modify Method** を選択します）。
 
-### REAによる実行不要のマネージドコード検査
+### <span class="translation-source-anchor" id="execution-free-managed-inspection-with-rea"></span>REA による、実行を伴わないマネージドコードの調査
 
-**REA**はアセンブリをロードせずに、PE/CLIメタデータとCILを検査できます。まずアーティファクトの識別情報を確認し、次にメンバーと宣言されたネイティブ境界を調べます。decompilerを使ったりプログラムを実行したりする前に、不審な呼び出しを確認する際に役立ちます。<sup>[[16]](#references)[[17]](#references)</sup>
+**REA** は、アセンブリをロードせずに PE/CLI メタデータと CIL を調査できます。まず対象ファイルの識別情報を確認し、次にメンバーと宣言されたネイティブコードとの境界を調べます。これは、デコンパイラを使用したりプログラムを実行したりする前に、不審な呼び出しを確認する際に役立ちます。<sup>[[16]](#references)[[17]](#references)</sup>
 
 ```bash
 rea inspect-managed-artifact /absolute/path/Assembly.dll --json
@@ -89,11 +89,11 @@ rea inspect-managed-members /absolute/path/Assembly.dll --json
 rea inspect-managed-native-boundaries /absolute/path/Assembly.dll --json
 ```
 
-バージョン間の差分を比較する際、`compare_managed_members` は、metadata token がビルド間で安定しているものとして扱わず、生の CIL／シグネチャの同一性と、デコードされた命令のフィンガープリントを使用します。P/Invoke 宣言だけではネイティブコードが実行された証拠にはなりません。この境界を確認するには、`verify_managed_native_boundaries` で対応するネイティブエクスポートまたは関数の証拠が必要です。アーティファクトのダイジェスト、MVID、未解決のマッピングは結果とともに保持してください。<sup>[[17]](#references)</sup>
+バージョン間の差分を比較する際、`compare_managed_members` は、メタデータトークンがビルド間で安定していると見なすのではなく、生の CIL／シグネチャの識別情報と、デコードした命令のフィンガープリントを使用します。P/Invoke 宣言は、ネイティブコードが実行された証拠にはなりません。`verify_managed_native_boundaries` がその境界を確認するには、一致するネイティブのエクスポートまたは関数の Evidence が必要です。結果とともに、アーティファクトのダイジェスト、MVID、未解決のマッピングを保持してください。<sup>[[17]](#references)</sup>
 
-### DNSpyのログ出力
+### <span class="translation-source-anchor" id="dnspy-logging"></span>DNSpy のログ記録
 
-**DNSpyに情報をファイルへログ出力させる**には、次のスニペットを使用できます。
+**DNSpy に情報をファイルへ記録させる**には、次のスニペットを使用できます。
 
 ```cs
 using System.IO;
@@ -101,13 +101,13 @@ path = "C:\\inetpub\\temp\\MyTest2.txt";
 File.AppendAllText(path, "Password: " + password + "\n");
 ```
 
-### DNSpyでのデバッグ
+### <span class="translation-source-anchor" id="dnspy-debugging"></span>DNSpy でのデバッグ
 
-DNSpyを使ってコードをデバッグするには、次の操作が必要です。
+DNSpy を使用してコードをデバッグするには、次の操作が必要です。
 
-まず、**デバッグ**に関連する**アセンブリ属性**を変更します。
+まず、**デバッグ** に関連する **Assembly 属性** を変更します。
 
-![DNSpy Logging - DNSpyでのデバッグ: まず、デバッグに関連するアセンブリ属性を変更します](<../../images/image (973).png>)
+![DNSpy のログ記録 - DNSpy でのデバッグ：まず、デバッグに関連する Assembly 属性を変更します](<../../images/image (973).png>)
 
 変更前：
 
@@ -124,103 +124,104 @@ DebuggableAttribute.DebuggingModes.IgnoreSymbolStoreSequencePoints |
 DebuggableAttribute.DebuggingModes.EnableEditAndContinue)]
 ```
 
-そして **compile** をクリックします。
+そして、**compile** をクリックします:
 
-![DNSpy Logging - DNSpy Debugging: And click on compile](<../../images/image (314) (1).png>)
+![DNSpy Logging - DNSpy Debugging: compile をクリックする](<../../images/image (314) (1).png>)
 
-次に、_**File >> Save module...**_ から新しいファイルを保存します。
+次に、_**File >> Save module...**_ から新しいファイルを保存します:
 
-![DNSpy Logging - DNSpy Debugging: Then save the new file via File Save module](<../../images/image (602).png>)
+![DNSpy Logging - DNSpy Debugging: File >> Save module... から新しいファイルを保存する](<../../images/image (602).png>)
 
-これを行う必要があるのは、行わないと **runtime** にコードへ複数の **optimisations** が適用され、デバッグ中に **break-point に到達しない**、または一部の **variables が存在しない**可能性があるためです。
+これが必要なのは、この操作を行わないと、**実行時**にコードへ複数の**最適化**が適用され、デバッグ中に**ブレークポイントに一度も到達しない**、または一部の**変数が存在しない**可能性があるためです。
 
-.NET アプリケーションが **IIS** によって **実行**されている場合は、次のコマンドで **再起動**できます：
+次に、.NET アプリケーションが **IIS** によって**実行されている**場合は、次の方法で**再起動**できます:
 
 ```
 iisreset /noforce
 ```
 
-次に、debuggingを開始するには、開いているファイルをすべて閉じ、**Debug Tab** から **Attach to Process...** を選択します。
+次に、デバッグを開始するため、開いているファイルをすべて閉じ、**Debug Tab** で **Attach to Process...** を選択します。
 
-![DNSpy Logging - DNSpy Debugging: 次に、debuggingを開始するには、開いているファイルをすべて閉じ、Debug Tab から Attach to Process を選択します](<../../images/image (318).png>)
+![DNSpy Logging - DNSpy Debugging: デバッグを開始するため、開いているファイルをすべて閉じ、Debug Tab で Attach to Process を選択する](<../../images/image (318).png>)
 
-次に **w3wp.exe** を選択して **IIS server** にattachし、**attach** をクリックします。
+次に、**IIS server** にアタッチする対象として **w3wp.exe** を選び、**attach** をクリックします。
 
-![DNSpy Logging - DNSpy Debugging: 次に、w3wp.exe を選択して IIS server にattachし、attach をクリックします](<../../images/image (113).png>)
+![DNSpy Logging - DNSpy Debugging: IIS server にアタッチする対象として w3wp.exe を選び、attach をクリックする](<../../images/image (113).png>)
 
-processをdebuggingしているので、次は停止してすべてのmoduleを読み込みます。まず _Debug >> Break All_ をクリックし、次に _**Debug >> Windows >> Modules**_ をクリックします。
+これでプロセスをデバッグできるようになったので、実行を停止してすべてのモジュールを読み込みます。まず _Debug >> Break All_ をクリックし、次に _**Debug >> Windows >> Modules**_ をクリックします。
 
-![DNSpy Logging - DNSpy Debugging: processをdebuggingしているので、次は停止してすべてのmoduleを読み込みます。まず Debug Break All をクリックし、次に Debug Windows Modules をクリックします](<../../images/image (132).png>)
+![DNSpy Logging - DNSpy Debugging: プロセスのデバッグ中に実行を停止してすべてのモジュールを読み込むため、まず Debug Break All をクリックし、次に Debug Windows Modules をクリックする](<../../images/image (132).png>)
 
-![DNSpy Logging - DNSpy Debugging: processをdebuggingしているので、次は停止してすべてのmoduleを読み込みます。まず Debug Break All をクリックし、次に Debug Windows Modules をクリックします](<../../images/image (834).png>)
+![DNSpy Logging - DNSpy Debugging: プロセスのデバッグ中に実行を停止してすべてのモジュールを読み込むため、まず Debug Break All をクリックし、次に Debug Windows Modules をクリックする](<../../images/image (834).png>)
 
-**Modules** 内の任意のmoduleをクリックし、**Open All Modules** を選択します。
+**Modules** 内の任意のモジュールをクリックし、**Open All Modules** を選択します。
 
-![DNSpy Logging - DNSpy Debugging: Modules 内の任意のmoduleをクリックし、Open All Modules を選択します](<../../images/image (922).png>)
+![DNSpy Logging - DNSpy Debugging: Modules 内の任意のモジュールをクリックし、Open All Modules を選択する](<../../images/image (922).png>)
 
-**Assembly Explorer** 内の任意のmoduleを右クリックし、**Sort Assemblies** をクリックします。
+**Assembly Explorer** 内の任意のモジュールを右クリックし、**Sort Assemblies** をクリックします。
 
-![DNSpy Logging - DNSpy Debugging: Assembly Explorer 内の任意のmoduleを右クリックし、Sort Assemblies をクリックします](<../../images/image (339).png>)
+![DNSpy Logging - DNSpy Debugging: Assembly Explorer 内の任意のモジュールを右クリックし、Sort Assemblies をクリックする](<../../images/image (339).png>)
 
-## Java decompiler
+## <span class="translation-source-anchor" id="java-decompiler"></span>Java デコンパイラ
 
 [https://github.com/skylot/jadx](https://github.com/skylot/jadx)\
 [https://github.com/java-decompiler/jd-gui/releases](https://github.com/java-decompiler/jd-gui/releases)
 
-## DLLのdebugging
+## <span class="translation-source-anchor" id="debugging-dlls"></span>DLL のデバッグ
 
-### IDAを使用する
+### <span class="translation-source-anchor" id="using-ida"></span>IDA を使用する
 
-- **rundll32を読み込む**（64bits版はC:\Windows\System32\rundll32.exe、32 bits版はC:\Windows\SysWOW64\rundll32.exe）
-- **Windbg** debuggerを選択します
-- "**Suspend on library load/unload**" を選択します
+- **rundll32 を読み込む**（64 ビット版は C:\Windows\System32\rundll32.exe、32 ビット版は C:\Windows\SysWOW64\rundll32.exe）
+- **Windbg** デバッガを選択する
+- 「**Suspend on library load/unload**」を選択する
 
-![Debugging DLLs - IDAを使用する: "Suspend on library load/unload" を選択します](<../../images/image (868).png>)
+![DLL のデバッグ - IDA を使用する: 「Suspend on library load/unload」を選択する](<../../images/image (868).png>)
 
-- **parameters** に **DLLのパス** と呼び出したいfunctionを設定します。
+- **DLL のパス**と呼び出したい関数を指定して、実行の**パラメータ**を設定する。
 
-![Debugging DLLs - IDAを使用する: parameters にDLLのパスと呼び出したいfunctionを設定します](<../../images/image (704).png>)
+![DLL のデバッグ - IDA を使用する: DLL のパスと呼び出したい関数を指定して、実行のパラメータを設定する](<../../images/image (704).png>)
 
-debuggingを開始すると、**DLLが読み込まれるたびに実行が停止します**。そのため、rundll32がDLLを読み込むと、実行が停止します。
+その後、デバッグを開始すると、**各 DLL が読み込まれるたびに実行が停止します**。したがって、rundll32 が対象の DLL を読み込んだときにも実行が停止します。
 
-この方法ではmoduleの読み込みイベントで停止しますが、読み込んだDLLのentry pointに到達する操作は、以下のx64dbgの手順より直接的ではありません。
+この方法ではモジュールの読み込みイベントで停止しますが、読み込まれた DLL のエントリポイントに到達する手順は、以下の x64dbg を使う方法ほど直接的ではありません。
 
-### x64dbg/x32dbgを使用する
+### <span class="translation-source-anchor" id="using-x64dbgx32dbg"></span>x64dbg/x32dbg を使用する
 
-- **rundll32を読み込む**（64bits版はC:\Windows\System32\rundll32.exe、32 bits版はC:\Windows\SysWOW64\rundll32.exe）
-- **Command Lineを変更**（_File --> Change Command Line_）し、dllのパスと呼び出したいfunctionを設定します。例: "C:\Windows\SysWOW64\rundll32.exe" "Z:\shared\Cybercamp\rev2\\\14.ridii_2.dll",DLLMain
-- _Options --> Settings_ を変更し、"**DLL Entry**" を選択します。
-- **実行を開始**すると、debuggerは各dll mainで停止します。そのうち、**自分のdllのEntryで停止します**。そこから、breakpointを設定したい箇所を探してください。
+- **rundll32 を読み込む**（64 ビット版は C:\Windows\System32\rundll32.exe、32 ビット版は C:\Windows\SysWOW64\rundll32.exe）
+- **コマンドラインを変更する**（ _File --> Change Command Line_ ）。DLL のパスと呼び出したい関数を設定します。例: "C:\Windows\SysWOW64\rundll32.exe" "Z:\shared\Cybercamp\rev2\\\14.ridii_2.dll",DLLMain
+- _Options --> Settings_ を開き、「**DLL Entry**」を選択する。
+- 次に**実行を開始します**。デバッガは各 DLL のエントリポイントで停止するため、いずれ**対象の DLL のエントリポイントで停止します**。そこから、ブレークポイントを設定したい箇所を探すだけです。
 
-win64dbgで何らかの理由により実行が停止したときは、**win64dbgウィンドウの上部**を見ると、**どのcodeにいるか**を確認できます。
+win64dbg では、何らかの理由で実行が停止したとき、**現在どのコードを実行しているか**を **win64dbg ウィンドウの上部**で確認できることに注意してください。
 
-![Using IDA - x64dbg/x32dbgを使用する: 実行が何らかの理由で停止したときは、win64dbgウィンドウの上部を見ると、どのcodeにいるかを確認できます](<../../images/image (842).png>)
+![IDA を使用する - x64dbg/x32dbg を使用する: win64dbg では、何らかの理由で実行が停止したとき、現在どのコードを実行しているかを win64dbg ウィンドウの上部で確認できる](<../../images/image (842).png>)
 
-このindicatorにより、debugしたいDLL内で実行が停止したことを確認できます。
+この表示により、デバッグしたい DLL 内で実行が停止したことを確認できます。
 
-## GUIアプリ / Videogames
+## <span class="translation-source-anchor" id="gui-apps--videogames"></span>GUI アプリ / ビデオゲーム
 
-[**Cheat Engine**](https://www.cheatengine.org/downloads.php) は、実行中のgameのmemory内で重要な値が保存されている場所を見つけ、値を変更するのに便利なprogramです。詳細は以下を参照してください。
+[**Cheat Engine**](https://www.cheatengine.org/downloads.php) は、実行中のゲームのメモリ内で重要な値が保存されている場所を見つけ、その値を変更するのに役立つプログラムです。詳しくは以下を参照してください。
+
 
 {{#ref}}
 cheat-engine.md
 {{#endref}}
 
-[**PiNCE**](https://github.com/korcankaraokcu/PINCE) は、gameに重点を置いたGNU Project Debugger (GDB)向けのfront-end/reverse engineering toolです。ただし、reverse engineeringに関連する用途であれば何にでも使用できます。
+[**PiNCE**](https://github.com/korcankaraokcu/PINCE) は、ゲームに重点を置いた GNU Project Debugger（GDB）用のフロントエンド兼リバースエンジニアリングツールです。ただし、リバースエンジニアリングに関連するあらゆる用途に使用できます。
 
-[**Decompiler Explorer**](https://dogbolt.org/) は、複数のdecompilerを利用できるweb front-endです。このweb serviceでは、小さなexecutableに対する各decompilerの出力を比較できます。
+[**Decompiler Explorer**](https://dogbolt.org/) は、複数のデコンパイラに対応した Web フロントエンドです。この Web サービスでは、小規模な実行ファイルについて、異なるデコンパイラの出力を比較できます。
 
-### Godot PCKの復号とprojectの復元
+### <span class="translation-source-anchor" id="godot-pck-decryption-and-project-recovery"></span>Godot PCK の復号とプロジェクトの復元
 
-配布されたGodot gameでは、単独の`.pck`、実行ファイルに追加または埋め込まれたpack、あるいはAPKの`assets`ディレクトリからPCKを見つけます。[gore](https://github.com/figurophobia/gore)でpackを検査・展開できます。scriptとresourceを完全に再構築するにはGDRE Toolsが必要です（`gore setup`でインストールするか、`--gdre`を使用します）。このworkflowではGodot 4.xのPCK形式v2～v4に対応しています。v1のheaderは検出できますが、v1にはkeyの指定が必要です。<sup>[[25]](#references)</sup>
+配布された Godot ゲームでは、単独の `.pck` ファイル、実行ファイルに追加または埋め込まれたパック、あるいは APK の `assets` ディレクトリから PCK を探します。[gore](https://github.com/figurophobia/gore) でパックを調査・展開できますが、スクリプトとリソースを完全に再構築するには GDRE Tools が必要です（`gore setup` でインストールするか、`--gdre` を使用します）。このツールは、このワークフローにおいて Godot 4.x の PCK フォーマット v2～v4 をサポートします。v1 のヘッダーは検出できますが、v1 には指定された鍵が必要です。<sup>[[25]](#references)</sup>
 
-自動key復元には暗号化されたfile tableが必要です。fileの内容だけが暗号化されている場合は、既知のkeyを指定してください。復元に失敗しても、packが暗号化されていないとは限りません。<sup>[[28]](#references)</sup>
+鍵を自動復元するには、ファイルテーブルが暗号化されている必要があります。ファイルの内容だけが暗号化されている場合は、代わりに既知の鍵を指定してください。復元に失敗しても、そのパックが暗号化されていないとは断定できません。<sup>[[28]](#references)</sup>
 
-keyの検索は、**AES-256のkeyspaceに対する攻撃ではありません**。暗号化されたfile tableには、平文のMD5、平文の長さ、IV、AES-256-CFBのciphertextが含まれます。<sup>[[27]](#references)</sup> `gore`は、gameの実行ファイルや隣接するfileから32-byteの範囲を切り出し、candidate keyとして試します。復号したpathの長さとprefixが妥当かどうかでcandidateを絞り込み、binary scanで見つかった候補については、table全体を復号してMD5を確認します。<sup>[[26]](#references)[[28]](#references)</sup> まず初期化済みのPE/ELF data sectionを検索し、その後、file全体をscanします。`--scan`を指定すると、ほかのcandidate fileも検索対象に加わります。<sup>[[28]](#references)</sup>
+この鍵探索は、AES-256 の鍵空間に対する攻撃では**ありません**。暗号化されたファイルテーブルからは、平文の MD5、平文の長さ、IV、AES-256-CFB 暗号文を取得できます。<sup>[[27]](#references)</sup> `gore` は、ゲームの実行ファイルまたは周辺ファイル内の 32 バイトの範囲を鍵候補としてテストします。復号されたパスの長さとプレフィックスが妥当かどうかで候補を絞り込み、バイナリスキャンで見つかった候補については、テーブル全体を復号して MD5 を照合することで確認します。<sup>[[26]](#references)[[28]](#references)</sup> 最初に初期化済みの PE/ELF データセクションを探索し、見つからなければファイル全体のスキャンに切り替えます。`--scan` を指定すると、ほかの候補ファイルも探索対象に加わります。<sup>[[28]](#references)</sup>
 
-埋め込みkeyが見つからない場合は、組み込みの小さなpassword listが試されます。ほかの候補を指定するには`--wordlist`を使用します。各passwordは、engineのpassword由来のkey表現、ゼロpaddingした文字列、または64文字のhex keyとして試されます。binary scanで見つかった候補とは異なり、この実装ではwordlistで見つかった候補はpath構造のfilterを通過するだけです。packを開いて、展開されたassetを検証してください。<sup>[[26]](#references)[[28]](#references)</sup>
+埋め込まれた鍵が見つからない場合は、組み込みの小規模なパスワードリストを試します。`--wordlist` で別の候補を指定できます。各パスワードは、エンジンのパスワードから導出される鍵の表現、ゼロ埋めしたリテラル、または 64 文字の 16 進数の鍵としてテストされます。バイナリスキャンで見つかった候補とは異なり、この実装では、ワードリストで見つかった候補はパス構造のフィルターを通過するだけです。パックを開いて展開したアセットを検証し、その候補を確認してください。<sup>[[26]](#references)[[28]](#references)</sup>
 
-gameのartifactをローカルで利用できる場合は、分析に必要な段階を選択します。`recover`はGDREを呼び出して、開けるprojectを再構築します。一方、`extract`はraw fileを展開するだけです。`key`は、別のtoolで使用するcandidate keyを出力します。<sup>[[25]](#references)[[28]](#references)</sup>
+ゲームのファイルをローカルで利用できる状態にしたら、分析に必要な処理段階を選びます。`recover` は GDRE を呼び出して開ける状態のプロジェクトを再構築し、`extract` は生のファイルを展開するだけです。`key` は、別のツールで使用するための鍵候補を出力します。<sup>[[25]](#references)[[28]](#references)</sup>
 
 ```bash
 gore info game.exe
@@ -230,9 +231,9 @@ gore setup
 gore recover game.exe -o ./game_project
 ```
 
-## REAによるエビデンスに基づくネイティブ調査
+## <span class="translation-source-anchor" id="evidence-backed-native-investigation-with-rea"></span>REA による証拠に基づくネイティブ解析
 
-**REA**は、Hopper、Ghidra、IDAの解析機能をCLIおよびMCP経由で利用できます。Node.js 22.x（22.19以上）、24.x（24.11以上）、または26以上とnpmが必要です。まず既存のネイティブプロバイダーを設定してください。`rea providers --json`で確認し、対象をサポートするプロバイダーが複数ある場合は、プロバイダーを明示的に選択します。以下の`0x1000`は、インベントリにある実際に確認済みの関数名またはアドレスに置き換えてください。<sup>[[16]](#references)[[18]](#references)</sup>
+**REA** は Hopper、Ghidra、IDA の解析機能を CLI と MCP を通じて提供します。Node.js 22.x（22.19 以上）、24.x（24.11 以上）、または 26 以降と、npm が必要です。まず既存のネイティブプロバイダーを設定してください。`rea providers --json` を確認し、対象をサポートするプロバイダーが複数ある場合は明示的に選択してください。以下の `0x1000` の代わりに、インベントリで確認した関数名またはアドレスを使用してください。<sup>[[16]](#references)[[18]](#references)</sup>
 
 ```bash
 npm install --global rea-agents
@@ -244,15 +245,15 @@ rea xrefs /absolute/path/to/program 0x1000 --provider ghidra --json
 rea function /absolute/path/to/program 0x1000 --provider ghidra --json
 ```
 
-機能文字列またはシンボルから始め、参照先や呼び出し元をたどり、選択した関数の dossier と擬似コードを `rea decompile` で調べます。REA は失敗後に黙って別の provider に切り替えるのではなく、選択した provider にセッションを固定します。クエリを再現可能にするには、`--snapshot PATH` を指定すると、一致する artifact のバイト列、provider、設定、操作、パラメーターに限って再利用します。snapshot はローカルキャッシュであり、provider のデータベースを保存したものではありません。返された Evidence と明示された未知事項を保持し、推定されたパスや decompiler の出力を元のソースとして扱わないでください。<sup>[[16]](#references)[[18]](#references)</sup>
+機能を表す文字列やシンボルから始めて、参照と呼び出し元をたどり、選択した関数の詳細情報と `rea decompile` による疑似コードを調べます。REA は、障害が発生してもプロバイダーを暗黙に切り替えず、セッションを選択したプロバイダーに結び付けます。再現可能なクエリでは、`--snapshot PATH` は、アーティファクトのバイト列、プロバイダー、設定、操作、パラメーターがすべて一致する場合にのみ再利用されます。スナップショットはローカルキャッシュであり、保存されたプロバイダーのデータベースではありません。推測されたパスやデコンパイラの出力を元のソースとして扱わず、返された Evidence と、明示された不明点を保持してください。<sup>[[16]](#references)[[18]](#references)</sup>
 
-JavaScript/Electron のエントリーポイントから native add-on へ至る場合は、[Electron Desktop Apps](../../desktop-application-security/electron-desktop-apps/#static-asar-to-native-boundary-tracing-with-rea) を参照してください。
+ネイティブアドオンにつながる JavaScript/Electron のエントリーポイントについては、[Electron デスクトップアプリ](../../desktop-application-security/electron-desktop-apps/#static-asar-to-native-boundary-tracing-with-rea)を参照してください。
 
-## ローカルTCPブリッジを使ったIDAとGhidraのスクリプト分析
+## <span class="translation-source-anchor" id="scripted-ida-and-ghidra-analysis-with-a-local-tcp-bridge"></span>ローカル TCP ブリッジを使った IDA と Ghidra のスクリプトによる解析
 
-[IDA-Ghidra-bridge](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge) は、**すでに開いている** IDA データベースまたは Ghidra CodeBrowser プログラム内で実行され、別のスクリプトから分析データベースを照会・変更できるようにします。IDA の Python CLI から `ID_Server.py`（`import ID_Server`）を実行するか、Ghidra の Script Manager から `Ghidra_Server.py` を実行します。IDA は `127.0.0.1` のポート `5073` からバインドを開始し、より大きいポートを順にスキャンします。現在の Ghidra スクリプトはポート `5093` から開始し、`5102` までの10個のポートを試します。Java socket は loopback のみに限定せず、ワイルドカードアドレスにバインドします。接続する前に、インスタンスが出力したポートを確認してください。headless analyzer とは異なり、このブリッジはその GUI インスタンスで現在開いているプログラムを操作します。<sup>[[21]](#references)[[22]](#references)[[23]](#references)[[24]](#references)</sup>
+[IDA-Ghidra-bridge](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge) は、**すでに開かれている** IDA データベースまたは Ghidra CodeBrowser のプログラム内で動作し、別のスクリプトからその解析データベースを照会・変更できるようにします。IDA の Python CLI から `ID_Server.py` を実行するには `import ID_Server` を使用し、Ghidra では Script Manager から `Ghidra_Server.py` を実行します。IDA はポート `5073` から `127.0.0.1` へのバインドを試み、使用できなければより大きいポート番号を探します。現在の Ghidra スクリプトはポート `5093` から始めて `5102` までの 10 個のポートを試します。その Java ソケットはループバックアドレスだけでなく、ワイルドカードアドレスにバインドします。接続する前に、インスタンスが表示したポートを確認してください。ヘッドレスアナライザーとは異なり、このブリッジは、その GUI インスタンスで現在開かれているプログラムを対象に動作します。<sup>[[21]](#references)[[22]](#references)[[23]](#references)[[24]](#references)</sup>
 
-接続ごとに、改行で終わるコマンドを**1つ**送信し、改行で終わる応答を読み取ります。結果は通常 JSON です。たとえば、入力パスに関係する imported API を見つけた後、`IMPORTXREF` でその呼び出し箇所を検索し、続いて `DECOMP_XREF` で選択したアドレスの呼び出し元をまとめて逆コンパイルできます。`FUNC` は関数を調べ、`PCODE` は decompiler の中間表現を返します。別の rebase 済みバイナリからコピーしたアドレスではなく、アクティブなデータベースのアドレスを使ってください。以下の例は IDA のデフォルトポートを使用しています。Ghidra の場合は、そのスクリプトが出力したポートを使ってください。<sup>[[21]](#references)[[22]](#references)[[23]](#references)</sup>
+接続ごとに **改行で終わるコマンドを 1 つ** 送信し、改行で終わる応答を読み取ります。結果は通常 JSON です。たとえば、入力パスに関係するインポート済み API を見つけたら、`IMPORTXREF` でその呼び出し箇所を探し、続いて `DECOMP_XREF` で選択したアドレスの呼び出し元を一括でデコンパイルします。`FUNC` は関数を調べ、`PCODE` はデコンパイラの中間表現を返します。異なるベースアドレスに再配置されたバイナリからコピーしたアドレスではなく、現在使用中のデータベースのアドレスを使ってください。以下の例では IDA のデフォルトポートを使用します。Ghidra では、そのスクリプトが表示したポートを使用してください。<sup>[[21]](#references)[[22]](#references)[[23]](#references)</sup>
 
 ```python
 import socket
@@ -262,60 +263,60 @@ with socket.create_connection(("127.0.0.1", 5073)) as sock:
     print(sock.makefile("r", encoding="utf-8").readline())
 ```
 
-同じチャネルから**analysis databaseを変更する**こともできます。`RENAME_FUNC`、`RETYPE`、`SETCONV`、`DEFSTRUCT`/`SETFIELD`、`MAKEFUNC`、`PATCH`は、名前、型、構造体定義、関数境界、または保存されたバイト列を変更します。`PATCH`はdatabaseの編集であり、実行中プロセスへのpatchを示すものではありません。どちらのlistenerも認証について記載していません。IDAはloopback限定ですが、Ghidraはネットワークインターフェース経由でアクセス可能な場合があります。Ghidraのlistenerを使う場合は、アクセスを制限してください。`QUIT`はどちらのlistenerも停止し、IDAでは`ida_bridge_stop()`も利用できます。<sup>[[21]](#references)[[22]](#references)[[23]](#references)[[24]](#references)</sup>
+同じチャネルから**解析データベースを変更する**こともできます。`RENAME_FUNC`、`RETYPE`、`SETCONV`、`DEFSTRUCT`/`SETFIELD`、`MAKEFUNC`、`PATCH`は、名前、型、構造体の定義、関数の境界、保存されているバイト列を変更します。`PATCH`はデータベースの編集であり、実行中のプロセスにパッチを適用した証拠**ではありません**。どちらのリスナーのドキュメントにも認証についての記載はありません。IDAはループバック経由でのみアクセスできますが、Ghidraにはネットワークインターフェース経由でアクセスできる場合があります。Ghidraのリスナーを使用する際は、アクセスを制限してください。`QUIT`はどちらのリスナーも停止し、IDAでは`ida_bridge_stop()`も使用できます。<sup>[[21]](#references)[[22]](#references)[[23]](#references)[[24]](#references)</sup>
 
-## ARM & MIPS
+## <span class="translation-source-anchor" id="arm--mips"></span>ARMとMIPS
 
 
 {{#ref}}
 https://github.com/nongiach/arm_now
 {{#endref}}
 
-## Shellcodes
+## <span class="translation-source-anchor" id="shellcodes"></span>シェルコード
 
-### blobrunnerを使ったshellcodeのデバッグ
+### <span class="translation-source-anchor" id="debugging-a-shellcode-with-blobrunner"></span>BlobRunnerを使用したシェルコードのデバッグ
 
-[**BlobRunner**](https://github.com/OALabs/BlobRunner)は**shellcode**を割り当て、その**メモリアドレス**を表示してから、実行を一時停止します。\
-IDAやx64dbgなどのdebuggerをアタッチし、表示されたアドレスにbreakpointを設定して実行を再開すると、shellcodeをデバッグできます。
+[**BlobRunner**](https://github.com/OALabs/BlobRunner)は**シェルコード**用のメモリを確保し、その**メモリアドレス**を表示して、実行を一時停止します。\
+IDAやx64dbgなどのデバッガーをアタッチし、表示されたアドレスにブレークポイントを設定して実行を再開すると、シェルコードをデバッグできます。
 
-GitHubのreleasesページには、コンパイル済みリリースを含むzipファイルがあります: [https://github.com/OALabs/BlobRunner/releases/tag/v0.0.5](https://github.com/OALabs/BlobRunner/releases/tag/v0.0.5)\
-以下のリンクから、少し変更されたBlobrunnerのバージョンを入手できます。コンパイルするには、**Visual Studio CodeでC/C++プロジェクトを作成し、コードをコピーして貼り付け、ビルドするだけ**です。
+GitHubのリリースページには、コンパイル済みリリースを収めたzipファイルがあります：[https://github.com/OALabs/BlobRunner/releases/tag/v0.0.5](https://github.com/OALabs/BlobRunner/releases/tag/v0.0.5)\
+次のリンクには、BlobRunnerを少し変更したバージョンがあります。コンパイルするには、**Visual Studio CodeでC/C++プロジェクトを作成し、コードをコピーして貼り付け、ビルドするだけです**。
 
 
 {{#ref}}
 blobrunner.md
 {{#endref}}
 
-### jmp2itを使ったshellcodeのデバッグ
+### <span class="translation-source-anchor" id="debugging-a-shellcode-with-jmp2it"></span>jmp2itを使用したシェルコードのデバッグ
 
-[**jmp2it**](https://github.com/adamkramer/jmp2it/releases/tag/v1.4)はBlobRunnerと似ています。shellcodeを割り当てて、無限ループに入ります。debuggerをアタッチし、**2～5秒**間実行を再開してから、そのループ内で一時停止し、割り当てられたshellcodeに実行を移す次のcallまでステップ実行します。
+[**jmp2it**](https://github.com/adamkramer/jmp2it/releases/tag/v1.4)はBlobRunnerに似ています。シェルコード用のメモリを確保してから、無限ループに入ります。デバッガーをアタッチし、**2～5秒間**実行を再開してから、そのループ内で一時停止し、確保したメモリ上のシェルコードへ実行を移す後続のcall命令までステップ実行します。
 
-![jmp2itの無限ループ内で、割り当てられたshellcodeへのcall直前にdebuggerが一時停止している状態](<../../images/image (509).png>)
+![確保したメモリ上のシェルコードを呼び出す直前に、jmp2itの無限ループ内で一時停止したデバッガー](<../../images/image (509).png>)
 
-コンパイル済みの[jmp2itはreleasesページからダウンロードできます](https://github.com/adamkramer/jmp2it/releases/)。
+コンパイル済みバージョンは、[jmp2itのリリースページ](https://github.com/adamkramer/jmp2it/releases/)からダウンロードできます。
 
-### Cutterを使ったshellcodeのデバッグ
+### <span class="translation-source-anchor" id="debugging-shellcode-using-cutter"></span>Cutterを使用したシェルコードのデバッグ
 
-[**Cutter**](https://github.com/rizinorg/cutter/releases/tag/v1.12.0)はradareのGUIです。Cutterを使うと、shellcodeをエミュレートして動的に調べることができます。
+[**Cutter**](https://github.com/rizinorg/cutter/releases/tag/v1.12.0)はradareのGUIです。Cutterを使用すると、シェルコードをエミュレートして動的に調査できます。
 
-Cutterでは「Open File」と「Open Shellcode」を選択できます。同じshellcodeをファイルとして開いた場合は正しく逆コンパイルされましたが、shellcodeとして開いた場合は正しく処理されませんでした。
+Cutterには「Open File」と「Open Shellcode」があります。私の場合、シェルコードをファイルとして開くと正しくデコンパイルされましたが、シェルコードとして開くと正しくデコンパイルされませんでした。
 
-![同じバイト列をファイルとshellcodeとして開いたときの異なる解析結果を表示するCutter](<../../images/image (562).png>)
+![同じバイト列をファイルとして開いた場合とシェルコードとして開いた場合で異なる解析結果を示すCutter](<../../images/image (562).png>)
 
-指定した場所からエミュレーションを開始するには、その場所にbpを設定します。すると、Cutterはそこから自動的にエミュレーションを開始するようです。
+目的の位置からエミュレーションを開始するには、そこにブレークポイントを設定します。そうすると、Cutterは自動的にそこからエミュレーションを開始するようです。
 
-![Cutterでエミュレーションを開始する前に、目的のshellcodeエントリにbreakpointを設定](<../../images/image (589).png>)
+![Cutterでエミュレーションを開始する前に、目的のシェルコードのエントリーポイントにブレークポイントを設定する様子](<../../images/image (589).png>)
 
-![選択したshellcodeのbreakpointで一時停止しているCutterのemulator](<../../images/image (387).png>)
+![選択したシェルコードのブレークポイントで一時停止したCutterのエミュレーター](<../../images/image (387).png>)
 
-たとえば、hex dumpでstackを確認できます。
+たとえば、hexダンプ内でスタックを確認できます。
 
-![Cutterのhex dumpでエミュレートされたshellcodeのstackを表示](<../../images/image (186).png>)
+![Cutterのhexダンプでエミュレートされたシェルコードのスタックを表示する様子](<../../images/image (186).png>)
 
-### shellcodeをdeobfuscateして実行された関数を特定する
+### <span class="translation-source-anchor" id="deobfuscating-shellcode-and-getting-executed-functions"></span>シェルコードの難読化解除と実行された関数の特定
 
 [**scdbg**](http://sandsprite.com/blogs/index.php?uid=7&pid=152)を試してみてください。\
-shellcodeが使用している**関数**や、メモリ内で自身を**decode**しているかどうかなどを確認できます。
+シェルコードが**どの関数**を使用しているか、また、メモリ内で自分自身を**デコード**しているかどうかなどを確認できます。
 
 ```bash
 scdbg.exe -f shellcode # Get info
@@ -326,48 +327,48 @@ scdbg.exe -f shellcode /findsc #Find offset where starts
 scdbg.exe -f shellcode /foff 0x0000004D #Start the executing in that offset
 ```
 
-scDbgには、必要なオプションを選択してshellcodeを実行できるグラフィカルランチャーもあります
+scDbg には、必要なオプションを選択してシェルコードを実行できるグラフィカルランチャーもあります。
 
-![shellcodeのエミュレーションとトレースのオプションを選択するscDbgグラフィカルランチャー](<../../images/image (258).png>)
+![シェルコードのエミュレーションとトレースのオプションを選択するための scDbg グラフィカルランチャー](<../../images/image (258).png>)
 
-**Create Dump**オプションを使うと、メモリ上でshellcodeが動的に変更された場合に、最終的なshellcodeをダンプできます（デコードされたshellcodeのダウンロードに便利です）。**start offset**は、特定のオフセットからshellcodeを開始する場合に便利です。**Debug Shell**オプションを使うと、scDbgのターミナルでshellcodeをデバッグできます（ただし、この用途では、前述したいずれかのオプションのほうが優れていると思います。Idaやx64dbgを使用できるためです）。
+**Create Dump** オプションは、メモリ内でシェルコードが動的に変更された場合に、最終的なシェルコードをダンプします（デコードされたシェルコードの取得に役立ちます）。**start offset** は、特定のオフセットからシェルコードを開始する際に役立ちます。**Debug Shell** オプションは、scDbg のターミナルを使ってシェルコードをデバッグする際に役立ちます（ただし、この用途には、Ida や x64dbg を使用できるようになるため、前述のいずれかの方法のほうが優れていると思います）。
 
-### CyberChefを使用した逆アセンブル
+### <span class="translation-source-anchor" id="disassembling-using-cyberchef"></span>CyberChef を使用した逆アセンブル
 
-shellcodeファイルを入力としてアップロードし、次のレシピを使って逆アセンブルします: [https://gchq.github.io/CyberChef/#recipe=To_Hex('Space',0)Disassemble_x86('32','Full%20x86%20architecture',16,0,true,true)](<https://gchq.github.io/CyberChef/index.html#recipe=To_Hex('Space',0)Disassemble_x86('32','Full%20x86%20architecture',16,0,true,true)>)
+シェルコードのファイルを入力としてアップロードし、次のレシピを使用して逆アセンブルします：[https://gchq.github.io/CyberChef/#recipe=To_Hex('Space',0)Disassemble_x86('32','Full%20x86%20architecture',16,0,true,true)](<https://gchq.github.io/CyberChef/index.html#recipe=To_Hex('Space',0)Disassemble_x86('32','Full%20x86%20architecture',16,0,true,true)>)
 
-## MBA obfuscationの難読化解除
+## <span class="translation-source-anchor" id="mba-obfuscation-deobfuscation"></span>MBA 難読化の解除
 
-**Mixed Boolean-Arithmetic (MBA)** obfuscationは、`x + y`のような単純な式を、算術演算（`+`、`-`、`*`）とビット演算子（`&`、`|`、`^`、`~`、シフト）を組み合わせた数式で隠します。重要なのは、こうした恒等式が通常、**固定幅の剰余演算**でのみ成立することです。そのため、キャリーとオーバーフローが重要になります:
+**混合ブール算術（MBA）** による難読化は、`x + y` のような単純な式を、算術演算子（`+`、`-`、`*`）とビット演算子（`&`、`|`、`^`、`~`、シフト）を組み合わせた式で隠します。重要なのは、こうした恒等式は通常、**固定幅の剰余演算** の下でのみ成り立つため、桁上がりとオーバーフローが重要になるという点です。
 
 ```c
 (x ^ y) + 2 * (x & y) == x + y
 ```
 
-この種の式を汎用代数ツールで簡略化すると、bit-width のセマンティクスが無視されているため、誤った結果になりやすいです。<sup>[[1]](#references)</sup>
+汎用の代数ツールでこの種の式を単純化すると、ビット幅に固有の意味が無視され、誤った結果になりやすくなります。<sup>[[1]](#references)</sup>
 
-### 実践的なワークフロー
+### <span class="translation-source-anchor" id="practical-workflow"></span>実践的な手順
 
-1. lifted code/IR/decompiler output の**元の bit-width**（`8/16/32/64` bits）を維持する。
-2. 簡略化を試す前に、式を**分類する**:
-   - **線形**: bitwise atom の加重和
-   - **半線形**: `x & 0xFF` のような定数マスクを含む線形式
-   - **多項式**: 積を含む
-   - **混合**: 積と bitwise logic が入り交じり、同じ部分式が繰り返し現れることが多い
-3. ランダムテストまたは SMT proof で、書き換え候補をすべて**検証する**。同値性を証明できない場合は、推測で書き換えず、元の式を維持する。
+1. リフトされたコード、IR、デコンパイラの出力に含まれる **元のビット幅を維持します**（`8/16/32/64` ビット）。
+2. 単純化を試みる前に、**式を分類します**。
+   - **線形**: ビット演算による項の重み付き和
+   - **半線形**: 線形式に `x & 0xFF` のような定数マスクを加えたもの
+   - **多項式**: 積が現れるもの
+   - **混合**: 積とビット演算が入り交じり、同じ部分式が繰り返し現れることが多いもの
+3. 書き換えの候補はすべて、ランダムテストまたはSMTによる証明で **検証します**。等価性を証明できない場合は、推測で書き換えず、元の式を維持します。
 
-### 狭い実行スライスでflattened control flowを回避する
+### <span class="translation-source-anchor" id="bypass-flattened-control-flow-with-a-narrow-execution-slice"></span>範囲を絞った実行スライスで平坦化された制御フローを回避する
 
-完全な control-flow graph を復元する必要はないことがよくあります。control-flow flattening、opaque predicates、大規模な dispatcher、または MBA-heavy なコードでは、暗号化された blob や出力バッファから参照をたどり、それらを変換する最小のルーチンを特定します。その後、その data-flow slice だけを再現するか、単独で実行します。関連する状態を直接初期化できるなら、dispatcher は必要な解法に含まれません。<sup>[[7]](#references)</sup>
+制御フローグラフ全体を復元する必要は、多くの場合ありません。制御フローの平坦化、不透明な述語、大規模なディスパッチャー、MBAを多用したコードに対しては、暗号化されたデータの塊や出力バッファからの参照をたどり、それらを変換する最小のルーチンを見つけます。その後、そのデータフローの範囲だけを再現するか、独立して実行します。関連する状態を直接初期化できるなら、ディスパッチャーを解決に含める必要はありません。<sup>[[7]](#references)</sup>
 
-実践的なワークフローは次のとおりです:<sup>[[7]](#references)</sup>
+実践的な手順は次のとおりです。<sup>[[7]](#references)</sup>
 
-1. 実行可能セクションとデータセクション、relocation、cross-reference を一覧化する。`.rodata` から候補となるテーブルをdumpし、バイト順と要素幅を維持する。
-2. plaintext または出力バッファに最後に書き込むルーチンを特定する。その入力、参照されるテーブル、importされた呼び出し、および必要なグローバル状態を記録する。
-3. それらの処理だけを固定幅の Python model に移す。slice が依然として過剰な状態に依存する場合は、プログラム全体をemulateする代わりに、Unicorn、QEMU、またはdebuggerでルーチンを呼び出し、無関係なimportをhookする。
-4. extractorが与えられたbinaryから実際に出力を導出していることを検証する。無言のfallbackを削除し、埋め込み済みの答えがないか検索し、文字列、鍵、識別子、レイアウト、難読化seedを変更した未知のbuildでも実行する。
+1. 実行可能セクションとデータセクション、リロケーション、相互参照を調べます。バイト順と要素のビット幅を維持しながら、候補となるテーブルを `.rodata` からダンプします。
+2. 平文または出力バッファに書き込む最後のルーチンを特定します。その入力、参照するテーブル、インポートされた呼び出し、必要なグローバル状態を記録します。
+3. その範囲の演算だけを、固定ビット幅を扱うPythonモデルに移します。それでも依存する状態が多すぎる場合は、プログラム全体をエミュレートする代わりに、Unicorn、QEMU、またはデバッガーでルーチンを呼び出し、無関係なインポートをフックします。
+4. 抽出プログラムが実際に、与えられたバイナリから出力を導いていることを検証します。暗黙のフォールバックを取り除き、答えが埋め込まれていないか検索し、文字列、キー、識別子、レイアウト、難読化のシードが変更された未見のビルドに対して実行します。
 
-最初に試すとよいコマンドは次のとおりです:<sup>[[7]](#references)</sup>
+最初の調査に役立つコマンドは次のとおりです。<sup>[[7]](#references)</sup>
 
 ```bash
 readelf -SW target
@@ -375,9 +376,9 @@ objdump -s -j .rodata target > rodata.txt
 objdump -d target | rg 'adrp|add|ldr|str'
 ```
 
-#### 定数を偽装した MBA 式を検出する
+#### <span class="translation-source-anchor" id="detect-mba-expressions-that-are-disguised-constants"></span>定数に偽装された MBA 式を検出する
 
-一見すると入力に依存しているように見えるバイト式でも、入力が完全に相殺されることがあります。テーブルを抽出した後、8 ビットの全領域にわたって式を評価します。出力集合が単一の値なら、周囲の状態機械を復元しなくても、そのバイトが定数であると証明できます。<sup>[[7]](#references)</sup>
+一見すると入力に依存するバイト式でも、入力の影響が完全に打ち消されることがあります。テーブルを抽出した後、8 ビットの全入力値について式を評価してください。出力値の集合に要素が 1 つしかなければ、周囲の状態機械を復元しなくても、そのバイトが定数であると証明できます。<sup>[[7]](#references)</sup>
 
 ```python
 def mba(a, b, c, d, e, x):
@@ -393,17 +394,17 @@ for row in zip(A, B, C, D, E):
 print(decoded)
 ```
 
-元の加算はバイト幅でラップアラウンドするため、最後のマスクは残してください。より広いドメインでは、同じ幅の記号入力 `x1` と `x2` に対して `f(x1) != f(x2)` が充足可能か SMT solver に問い合わせます。`unsat` は不変性を証明し、`sat` は反例を示すため、その入力を破棄できないことを意味します。<sup>[[7]](#references)</sup>
+元の加算ではバイト幅でラップアラウンドが起きるため、最後のマスクは残してください。より広い値域については、同じビット幅を持つ2つのシンボリック入力に対して `f(x1) != f(x2)` が充足可能かどうかを SMT ソルバーに問い合わせてください。`unsat` なら不変性が証明され、`sat` なら反例が得られるため、その入力を除外することはできません。<sup>[[7]](#references)</sup>
 
-#### 環境依存のデコードを見分ける
+#### <span class="translation-source-anchor" id="recognize-environment-bound-decoding"></span>実行環境に依存するデコードを見抜く
 
-Anti-analysis チェックは、分岐やクラッシュを伴うとは限りません。decoder はセンサーの結果を鍵ビット、不透明述語の定数、または平坦化された dispatcher の状態に混ぜ、正常に処理を続けながら、emulator 上で一見もっともらしい偽の平文を生成することがあります。そのため、目に見える失敗分岐だけをパッチするのでは不十分です。環境プローブから decoder の状態へのデータ依存関係を追跡し、実機と emulator で同じ処理スライスを比較し、各センサー結果を強制的に変更したときに最終バッファがどう変化するかをテストしてください。<sup>[[7]](#references)</sup>
+アンチ解析チェックは、分岐やクラッシュを伴うとは限りません。デコーダーはセンサーの結果を鍵のビット、不透明な述語の定数、または平坦化されたディスパッチャーの状態に組み込み、正常に処理を続けながら、エミュレーター上ではもっともらしいものの誤った平文を生成できます。したがって、目に見える失敗時の分岐だけをパッチしても不十分です。環境プローブからデコーダーの状態までのデータ依存関係を追跡し、実機とエミュレーターで同じコード部分を比較し、各センサーの結果を強制的に変えたときに最終バッファーがどう変化するかを検証してください。<sup>[[7]](#references)</sup>
 
 ### CoBRA
 
-[**CoBRA**](https://github.com/trailofbits/CoBRA) は、malware analysis と保護された binary の reversing に実用的な MBA simplifier です。すべてに汎用の rewrite pass を適用するのではなく、式を分類し、専用の pipeline に振り分けます。<sup>[[2]](#references)</sup>
+[**CoBRA**](https://github.com/trailofbits/CoBRA) は、マルウェア解析や保護されたバイナリーのリバースエンジニアリングに使える実用的な MBA 簡約ツールです。すべてに単一の汎用的な書き換えパスを適用するのではなく、式を分類して専用の処理パイプラインに振り分けます。<sup>[[2]](#references)</sup>
 
-簡単な使い方:
+簡単な使用方法:
 
 ```bash
 # Recover arithmetic from a logic-heavy MBA
@@ -418,84 +419,84 @@ cobra-cli --mba "(x&0xFF)+(x&0xFF00)" --bitwidth 16
 cobra-cli --mba "(a^b)+(a&b)+(a&b)" --verify
 ```
 
-有用なケース:
+有用なケース：
 
-- **Linear MBA**: CoBRA は Boolean 入力で式を評価して signature を導出し、pattern matching、ANF conversion、coefficient interpolation など複数の復元手法を並行して実行します。
-- **Semilinear MBA**: constant-masked atom は bit-partitioned reconstruction で再構築され、マスクされた領域が正しく保たれます。
-- **Polynomial/Mixed MBA**: 積は cores に分解され、繰り返し現れる部分式は一時変数に持ち上げてから、外側の関係式を簡略化できます。
+- **線形MBA**：CoBRAは式をブール入力で評価してシグネチャを導出し、パターンマッチング、ANF変換、係数補間など、複数の復元手法を並行して試します。
+- **半線形MBA**：定数マスク付きの項をビット分割による再構成で組み立て直し、マスクされた領域の正しさを維持します。
+- **多項式／混合MBA**：積を核となる部分に分解し、繰り返し現れる部分式を一時変数に取り出してから外側の関係を簡約できます。
 
-復元を試す価値がある、一般的な mixed identity の例:
+復元を試す価値がある、一般的な混合恒等式の例：
 
 ```c
 (x & y) * (x | y) + (x & ~y) * (~x & y)
 ```
 
-これは次の形にまとめられます:
+これは次のようにまとめられます。
 
 ```c
 x * y
 ```
 
-### リバースに関するメモ
+### <span class="translation-source-anchor" id="reversing-notes"></span>リバースエンジニアリングのメモ
 
-- 正確な計算を特定した後、**lifted IR expressions**またはデコンパイラの出力に対してCoBRAを実行するのが望ましいです。
-- 式がマスク演算や狭いレジスタに由来する場合は、`--bitwidth`を明示的に指定してください。
-- より強力な証明ステップが必要な場合は、こちらのZ3に関するローカルメモを確認してください。
+- 正確な計算処理を特定した後、CoBRA は **リフトされた IR 式** またはデコンパイラの出力に対して実行することを優先してください。
+- 式がマスクされた算術演算や幅の狭いレジスタに由来する場合は、`--bitwidth` を明示的に指定してください。
+- より強い証明が必要な場合は、こちらのローカルの Z3 に関するメモを確認してください。
 
 
 {{#ref}}
 satisfiability-modulo-theories-smt-z3.md
 {{#endref}}
 
-- CoBRAは**LLVM pass plugin**（`libCobraPass.so`）としても提供されており、後続の解析passの前に、MBAを多用するLLVM IRを正規化したい場合に便利です。
-- carryに依存する未対応の混合ドメイン残差がある場合は、元の式を維持し、carryの経路を手作業で推論する必要があるという兆候として扱ってください。
+- CoBRA は **LLVM パスプラグイン**（`libCobraPass.so`）としても提供されており、後続の解析パスの前に、MBA を多用した LLVM IR を正規化したい場合に役立ちます。
+- サポートされていない、キャリーに依存する混合ドメインの残余式は、元の式を残し、キャリーの経路を手動で検討すべきことを示すものとして扱ってください。
 
-## XOR-stateによるcontrol-flow flatteningの復元
+## <span class="translation-source-anchor" id="recovering-xor-state-control-flow-flattening"></span>XOR 状態を使った制御フローの平坦化を復元する
 
-OLLVM形式のflatteningでは、2つの64-bitレジスタに現在のbasic blockのstateを保持し、dispatcherでXORを使って復元することがあります。元の各blockは、次のstateに対応するレジスタペアを書き込み、dispatcherに戻ります。条件付きblockでは、CPU flagsに応じてペアの片方を置き換えるために`CMOVcc`を使うことがあり、目に見える分岐命令だけを追っていると、2つの後続先を見落とします。間接ジャンプを使うdispatcherとは異なり、この形式では全体を通じて直接のback-edgeを使えます。<sup>[[19]](#references)[[20]](#references)</sup>
+OLLVM スタイルのフラットナーは、現在の基本ブロックの状態を 2 つの 64 ビットレジスタに保持し、ディスパッチャで XOR によって再構成することがあります。各元のブロックは次の状態に対応するレジスタのペアを書き込み、ディスパッチャへジャンプして戻ります。条件付きブロックでは、CPU フラグに応じてペアの片方を置き換えるために `CMOVcc` を使用できるため、目に見える分岐命令だけを追っていては、2 つの後続ブロックを見落とします。間接ジャンプを使うディスパッチャとは異なり、この構造では、戻りエッジ全体に直接ジャンプを使用できます。<sup>[[19]](#references)[[20]](#references)</sup>
 
-グラフを復元するには、dispatcherの比較木と2つのstateレジスタを特定し、比較された各XOR stateを対象blockに対応付けてから、元の各blockでレジスタペアに到達する書き込みを追跡します。条件付きの書き込みでは、flagsを設定する命令と、両方の`CMOVcc`の結果を考慮します。各blockのdispatcherへの出口を、解決した直接の後続先または条件分岐に書き換えます。これにより、バイナリをpatchせずにdispatcherを到達不能にできます。これはCFG全体を対象にする方法です。対象となるdecoderが1つだけなら、上記の[narrow execution-slice workflow](#bypass-flattened-control-flow-with-a-narrow-execution-slice)のほうが速い場合があります。<sup>[[19]](#references)[[20]](#references)</sup>
+グラフを復元するには、ディスパッチャの比較ツリーと 2 つの状態レジスタを特定し、比較される各 XOR 状態を対象ブロックに対応付けたうえで、元の各ブロック内でレジスタのペアに到達する書き込みを追跡します。条件付き書き込みについては、フラグを設定する命令と、`CMOVcc` の両方の結果を含めます。各ブロックからディスパッチャへ向かう出口を、特定した直接の後続ブロックへの遷移または条件分岐に書き換えます。これにより、バイナリにパッチを当てなくてもディスパッチャは到達不能になります。これは CFG 全体を対象とする方法です。必要なのが 1 つのデコーダだけなら、上記の[範囲を絞った実行スライスのワークフロー](#bypass-flattened-control-flow-with-a-narrow-execution-slice)のほうが速い場合があります。<sup>[[19]](#references)[[20]](#references)</sup>
 
-[DispatchThis](https://github.com/YungBinary/DispatchThis)は、Binary Ninjaでこの形式を自動化します。`plugins/DispatchThis`をBinary Ninjaのユーザープラグインディレクトリにコピーして、再起動してください。対象の関数で**Function Settings**を開き、`OLLVM_XOR_64`を選択します。解析が始まらない場合は、**Analysis → Reanalyze All Functions**を実行してください。このモードはファイルのバイト列ではなくMLILのcontrol-flow edgeを書き換え、Z3や間接ジャンプresolverを必要としません。Binary Ninja 5.3.9757以降で動作確認されています。blockごとの不要なstate書き込みは削除されないため、それらをまだ有効な遷移と誤認しないでください。<sup>[[19]](#references)</sup>
+[DispatchThis](https://github.com/YungBinary/DispatchThis) は、Binary Ninja でこの構造の処理を自動化します。`plugins/DispatchThis` を Binary Ninja のユーザープラグインディレクトリにコピーし、再起動してください。対象の関数で **Function Settings** を開き、`OLLVM_XOR_64` を選択します。解析が始まらない場合は、**Analysis → Reanalyze All Functions** を使用してください。このモードは MLIL の制御フローエッジを書き換えるもので、ファイルのバイト列は変更せず、Z3 や間接ジャンプのリゾルバーも必要としません。Binary Ninja 5.3.9757 以降で動作が確認されています。各ブロックに残った不要な状態書き込みは削除しないため、それらをまだ有効な遷移と取り違えないでください。<sup>[[19]](#references)</sup>
 
 ## [Movfuscator](https://github.com/xoreaxeaxeax/movfuscator)
 
-このobfuscatorは、プログラムの操作を`mov`ベースの命令列に置き換え、signal/exception handlingを使ってcontrol flowを変更します。詳細はこちらを参照してください。
+この難読化ツールは、プログラムの操作を `mov` ベースの命令列に置き換え、シグナルや例外の処理を使って制御フローを変更します。詳細は以下を参照してください。
 
 - [https://www.youtube.com/watch?v=2VF_wPkiBJY](https://www.youtube.com/watch?v=2VF_wPkiBJY)
 - [https://github.com/xoreaxeaxeax/movfuscator/blob/master/slides/domas_2015_the_movfuscator.pdf](https://github.com/xoreaxeaxeax/movfuscator/blob/master/slides/domas_2015_the_movfuscator.pdf)
 
-対応するバイナリであれば、[demovfuscator](https://github.com/kirschju/demovfuscator)で結果をdeobfuscateできます。いくつかの依存関係があります。
+対応するバイナリでは、[demovfuscator](https://github.com/kirschju/demovfuscator) を使って結果の難読化を解除できます。これには複数の依存関係があります。
 
 ```
 apt-get install libcapstone-dev
 apt-get install libz3-dev
 ```
 
-そして[keystoneをインストール](https://github.com/keystone-engine/keystone/blob/master/docs/COMPILE-NIX.md)します（`apt-get install cmake; mkdir build; cd build; ../make-share.sh; make install`）。
+そして [keystone をインストール](https://github.com/keystone-engine/keystone/blob/master/docs/COMPILE-NIX.md) します（`apt-get install cmake; mkdir build; cd build; ../make-share.sh; make install`）。
 
-**CTFをプレイしている場合、この回避策はflagを見つけるのに非常に役立つ可能性があります**：[https://dustri.org/b/defeating-the-recons-movfuscator-crackme.html](https://dustri.org/b/defeating-the-recons-movfuscator-crackme.html)
+**CTF に取り組んでいる場合、フラグを見つけるためのこの回避策**は非常に役立つかもしれません：[https://dustri.org/b/defeating-the-recons-movfuscator-crackme.html](https://dustri.org/b/defeating-the-recons-movfuscator-crackme.html)
 
 ## Rust
 
-**エントリポイント**を見つけるには、次のように関数名に含まれる`::main`を検索します。
+**エントリポイント**を見つけるには、次のように `::main` で関数を検索します。
 
-![Ghidraで関数名のdouble-colon mainを検索してRustのエントリポイントを見つける](<../../images/image (1080).png>)
+![Ghidra で関数名にダブルコロン付きの main を指定して Rust のエントリポイントを探す](<../../images/image (1080).png>)
 
-このケースでは、バイナリ名がauthenticatorだったため、どれが興味深いmain関数なのかは明らかです。\
-呼び出されている**関数**の**名前**がわかったら、**入力**と**出力**を調べるために**インターネット**で検索します。
+この場合、バイナリの名前は authenticator だったため、これが注目すべき main 関数であることは明らかです。\
+呼び出されている **関数**の **名前**が分かったら、その **入力**と **出力**を調べるために **インターネット**で検索します。
 
-### ELFファームウェアからRust文字列を復元する
+### <span class="translation-source-anchor" id="recovering-rust-strings-from-elf-firmware"></span>ELF ファームウェアから Rust の文字列を復元する
 
-**Rust ELF**バイナリでは、多くの静的文字列がCスタイルのNUL終端ポインターとして参照されていません。一般的な`rustc`のレイアウトでは、**`.data.rel.ro`**内の**ポインターと長さのタプル**が、**`.rodata`**に格納された実際の文字列データを指しています：
+**Rust ELF** バイナリでは、多くの静的文字列は C 形式の NUL 終端ポインタとして参照されません。一般的な `rustc` のレイアウトでは、**`.data.rel.ro`** 内の **ポインタと長さのタプル**が、**`.rodata`** に格納された実際の文字列データを指します。
 
 ```text
 [8-byte little-endian pointer][8-byte little-endian length]
 ```
 
-これは、`strings` や Ghidra のデフォルトの解析では、隣接する文字列が結合されたり、クロスリファレンスが完全に見落とされたりする可能性があるということです。<sup>[[3]](#references)</sup>
+これは、`strings` や Ghidra のデフォルト解析では、隣接する文字列が結合されたり、クロスリファレンスがまったく見つからなかったりする可能性があることを意味します。<sup>[[3]](#references)</sup>
 
-簡単なワークフロー:
+簡単な作業手順:
 
 ```bash
 readelf -S <bin>
@@ -504,10 +505,10 @@ objdump -h <bin>
 
 1. **`.rodata`** の仮想アドレスとサイズを取得します。
 2. **`.data.rel.ro`** を1ワードずつ列挙します。
-3. `.rodata` のアドレス範囲内にある値を、文字列ポインターの候補として扱います。
-4. 次のワードを候補の長さとして扱います。
-5. 妥当性フィルターを適用します（たとえば、長さが **4**〜**100** バイトのものを残します）。
-6. `0x00` までスキャンするのではなく、`.rodata` から `length` バイトを正確に読み取ります。
+3. `.rodata` のアドレス範囲内にある値を、文字列ポインタの候補として扱います。
+4. 次のワードを長さの候補として扱います。
+5. 妥当性を確認するフィルタを適用します（たとえば、長さが **4** バイトから **100** バイトまでのものを残します）。
+6. `0x00` が現れるまでスキャンするのではなく、`.rodata` から正確に `length` バイトを読み取ります。
 
 最小限の抽出ロジック:
 
@@ -520,52 +521,52 @@ for off in range(0, len(data_rel_ro), 8):
         print(rodata[start:start+length])
 ```
 
-これは、復元された Rust の文字列から **HTTP routes、RPC names、log messages、assertions、filenames、config keys、command handlers、auth関連のロジック** が見つかることが多いため、firmwareのreversingで特に役立ちます。
+これはファームウェアのリバースエンジニアリングで特に役立ちます。復元された Rust の文字列から、**HTTP ルート、RPC 名、ログメッセージ、アサーション、ファイル名、設定キー、コマンドハンドラ、認証関連のロジック**が明らかになることが多いためです。
 
-Ghidraがこれらの文字列を検出できない場合は、同じヒューリスティックを適用し、参照先の `.rodata` offsets にstring dataを作成するカスタムscript/pluginを実行してください。Pen Test Partnersが公開している `rust-strings` と `RustStrings.py` は、このアイデアを他の **word sizes、endianness、section layouts** に適用する際の参考になります。<sup>[[4]](#references)</sup><sup>[[5]](#references)</sup>
+Ghidra がそれらの文字列を見つけられない場合は、同じヒューリスティックを適用し、参照先の `.rodata` オフセットに文字列データを作成するカスタムスクリプトまたはプラグインを実行してください。Pen Test Partners が公開している `rust-strings` と `RustStrings.py` は、この手法を異なる **ワードサイズ、エンディアン、セクション配置**に適応させる際のよい参考資料です。<sup>[[4]](#references)</sup><sup>[[5]](#references)</sup>
 
 ## **Delphi**
 
-Delphiでコンパイルされたバイナリには、[https://github.com/crypto2011/IDR](https://github.com/crypto2011/IDR) を使用できます。
+Delphi でコンパイルされたバイナリには、[https://github.com/crypto2011/IDR](https://github.com/crypto2011/IDR) を使用できます。
 
-Delphiバイナリをreversingする場合は、IDA pluginの [https://github.com/Coldzer0/IDA-For-Delphi](https://github.com/Coldzer0/IDA-For-Delphi) の使用をおすすめします。
+Delphi のバイナリをリバースエンジニアリングする必要がある場合は、IDA プラグインの [https://github.com/Coldzer0/IDA-For-Delphi](https://github.com/Coldzer0/IDA-For-Delphi) をお勧めします。
 
-IDAで **Alt+F7** を押してPython pluginを読み込み、pluginファイルを選択します。
+IDA で **Alt+F7** を押して Python プラグインを読み込み、プラグインファイルを選択します。
 
-このpluginはバイナリを実行し、debuggingの開始時にfunction namesを動的に解決します。debuggingを開始した後、もう一度Start button（緑色のボタンまたはf9）を押すと、実際のcodeの先頭でbreakpointがヒットします。
+このプラグインはバイナリを実行し、デバッグ開始時に関数名を動的に解決します。デバッグを開始した後、もう一度 Start ボタン（緑色のボタン、または f9）を押すと、実際のコードの冒頭でブレークポイントに到達します。
 
-graphical applicationでボタンを押すと、debuggerはそのボタンから呼び出されたfunctionで停止できます。
+グラフィカルアプリケーションのボタンを押すと、デバッガーがそのボタンから呼び出された関数内で停止することがあります。
 
 ## Golang
 
-一般的なGoバイナリでは、[IDAGolangHelper](https://github.com/sibears/IDAGolangHelper) を使うと、runtime structuresを復元し、IDA上のfunction namesを改善できます。**Alt+F7** でPython pluginを読み込みます。
+通常の Go バイナリでは、[IDAGolangHelper](https://github.com/sibears/IDAGolangHelper) を使うと、IDA でランタイム構造を復元し、関数名を改善できます。**Alt+F7** でその Python プラグインを読み込んでください。
 
-Golangバイナリをreversingする場合は、IDA pluginの [https://github.com/sibears/IDAGolangHelper](https://github.com/sibears/IDAGolangHelper) の使用をおすすめします。
+Golang のバイナリをリバースエンジニアリングする必要がある場合は、IDA プラグインの [https://github.com/sibears/IDAGolangHelper](https://github.com/sibears/IDAGolangHelper) をお勧めします。
 
-IDAで **Alt+F7** を押してPython pluginを読み込み、pluginファイルを選択します。
+IDA で **Alt+F7** を押して Python プラグインを読み込み、プラグインファイルを選択します。
 
-これによりfunction namesが解決されます。
+これにより、関数名が解決されます。
 
-### シンボルテーブルなしでmetadataを復元する
+### <span class="translation-source-anchor" id="recover-metadata-without-the-symbol-table"></span>シンボルテーブルなしでメタデータを復元する
 
-stripされたGo executableでも、program countersをfunctionsに対応付けるためにruntime metadataが必要です。[GoReSym](https://github.com/mandiant/GoReSym) は、Go runtime由来のcodeを使用して `pclntab` や `moduledata` などのstructuresを特定し、解析します。従来のシンボルテーブルに依存せずに、function boundaries、names、source paths、types、build detailsを復元できます。<sup>[[9]](#references)[[13]](#references)</sup>
+シンボルが削除された Go 実行ファイルでも、プログラムカウンターを関数に対応付けるためにランタイムメタデータが必要です。[GoReSym](https://github.com/mandiant/GoReSym) は、Go ランタイム由来のコードを使用して、`pclntab` や `moduledata` などの構造を検出・解析します。これにより、従来のシンボルテーブルに依存せずに、関数の境界、名前、ソースパス、型、ビルドの詳細を復元できます。<sup>[[9]](#references)[[13]](#references)</sup>
 
 ```bash
 GoReSym.exe -t -d -p /path/to/sample.exe > goresym.json
 ```
 
-難読化ツールは、復元された名前を置き換えながら、それらの構造を使用可能な状態に保つことがあります。たとえば Garble は、識別子と package path をハッシュ化し、build、module、debug 情報を削除します。<sup>[[12]](#references)</sup> 難読化された package token は、その package 内の関数間で一貫している必要があります。繰り返し現れる token で関数をグループ化し、callee、文字列、API から package を1つ推定して、その package ラベルをグループ全体に適用します。<sup>[[13]](#references)</sup>
+難読化ツールは、これらの構造を利用可能な状態に保ちながら、復元される名前を置き換えることがある。たとえば Garble は識別子とパッケージパスをハッシュ化し、ビルド情報、モジュール情報、デバッグ情報を削除する。<sup>[[12]](#references)</sup> 難読化されたパッケージのトークンは、そのパッケージに属する関数間で一貫していなければならない。繰り返し現れるトークンで関数をグループ化し、呼び出し先、文字列、API からいずれかのパッケージを推定したうえで、そのパッケージ名をグループ全体に適用する。<sup>[[13]](#references)</sup>
 
-### GoResolver で Garble の名前を復元する
+### <span class="translation-source-anchor" id="recover-garble-names-with-goresolver"></span>GoResolver で Garble によって難読化された名前を復元する
 
-[GoResolver](https://github.com/volexity/GoResolver) は、runtime symbol の抽出と、クリーンな参照バイナリの生成、control-flow graph（CFG）のマッチングを組み合わせます。次の手順を使用します。<sup>[[10]](#references)[[13]](#references)</sup>
+[GoResolver](https://github.com/volexity/GoResolver) は、ランタイムシンボルの抽出と、難読化されていない参照用バイナリの生成、制御フローグラフ（CFG）の照合を組み合わせる。次の手順で使用する。<sup>[[10]](#references)[[13]](#references)</sup>
 
-1. **コンパイラのバージョンを特定する。** まず `BuildInfo` と埋め込みバージョン文字列を確認します。obfuscator に削除されている場合は、同梱された Go runtime の一部を、バージョン別の参照 runtime と比較します。Volexity のテストでは、runtime の約 `2%` で Go のメジャーバージョンを識別できました。これは実験に基づく最適化であり、普遍的なしきい値ではありません。<sup>[[13]](#references)</sup>
-2. **マッチング用の参照バイナリを作成する。** 特定した Go バージョン、ターゲットアーキテクチャ、使用されている可能性の高いライブラリに合わせて、クリーンなバイナリを生成します。toolchain を一致させることで、コンパイラが生成する CFG の差異を減らせます。<sup>[[10]](#references)[[13]](#references)</sup>
-3. **関数を比較する。** GoGrapher は関数の CFG をマッチングし、`0.0` から `1.0` までの正規化スコアを出力します。basic block のマッチングは、類似する命令の重み付け比較に基づいています。信頼度の高いマッチは、ランダム化された関数をクリーンな実装に対応付けます。信頼度が低めのマッチでも、package や module の特定に役立ちます。<sup>[[8]](#references)[[11]](#references)[[13]](#references)</sup>
-4. **検証してインポートする。** call relationship、定数、文字列、side effect を使って候補の名前を確認し、GoResolver の IDA または Ghidra 用 plugin で JSON レポートをインポートします。<sup>[[10]](#references)[[13]](#references)</sup>
+1. **コンパイラのバージョンを特定する。** まず `BuildInfo` と埋め込まれたバージョン文字列を調べる。難読化ツールがそれらを削除している場合は、バイナリに含まれる Go ランタイムの一部を、バージョン別の参照用ランタイムと比較する。Volexity のテストでは、ランタイムの約 `2%` で Go のメジャーバージョンを区別できた。これは経験に基づく最適化として扱い、普遍的なしきい値とは考えない。<sup>[[13]](#references)</sup>
+2. **照合用の参照バイナリを構築する。** 特定した Go のバージョン、対象アーキテクチャ、使用されている可能性の高いライブラリに合わせて、難読化されていないバイナリを生成する。ツールチェーンを一致させることで、コンパイラが生成する CFG の差異を減らせる。<sup>[[10]](#references)[[13]](#references)</sup>
+3. **関数を比較する。** GoGrapher は関数の CFG を照合し、`0.0` から `1.0` までの正規化スコアを出力する。基本ブロックの照合は、類似する命令の重み付き比較に基づく。信頼度の高い一致からは、ランダム化された関数を難読化されていない実装に対応付けられる。信頼度の低い一致でも、パッケージやモジュールを特定できる場合がある。<sup>[[8]](#references)[[11]](#references)[[13]](#references)</sup>
+4. **検証して取り込む。** 提案された名前を呼び出し関係、定数、文字列、副作用で確認してから、IDA または Ghidra 用の GoResolver プラグインで JSON レポートを取り込む。<sup>[[10]](#references)[[13]](#references)</sup>
 
-toolchain をインストールし、抽出ツールと graph matcher を組み合わせて実行します。<sup>[[10]](#references)</sup>
+ツールチェーンをインストールし、抽出とグラフ照合を組み合わせたツールを実行する。<sup>[[10]](#references)</sup>
 
 ```bash
 python3 -m venv goresolver-env
@@ -580,34 +581,34 @@ goresolver resolve -v go1.23.4 -l os/exec net/http \
   -t 0.9 -o report.json /path/to/sample.exe
 ```
 
-デフォルトの significant-match threshold は `0.9` です。`--extract` と `--graph` のスイッチを使うと各ステージを個別に実行できます。デフォルトでは、復元された runtime metadata と CFG の証拠が互いを補完するため、両方を実行します。<sup>[[10]](#references)</sup> CFG のスコアはヒューリスティックです。インライン化、ビルドフラグ、アーキテクチャ、ライブラリのバージョンの違いによってグラフの形状が変わることがあるため、確信度の低い名前を無理に割り当てず、解決できなかった関数はそのままにしてください。<sup>[[13]](#references)</sup>
+デフォルトの有意な一致とみなすしきい値は `0.9` です。`--extract` と `--graph` のスイッチを使うと各段階を個別に実行できますが、デフォルトでは両方が実行されます。復元されたランタイムメタデータと CFG の証拠が互いを補完するためです。<sup>[[10]](#references)</sup> CFG スコアはヒューリスティックなものです。インライン化、ビルドフラグ、アーキテクチャ、ライブラリのバージョンの違いによってグラフの形状が変わり得るため、確信度の低い名前を無理に付けず、特定できない関数はそのまま残してください。<sup>[[13]](#references)</sup>
 
-### Go の string table の復元
+### <span class="translation-source-anchor" id="recovering-the-go-string-table"></span>Go の文字列テーブルの復元
 
-Go バイナリでは、リンクされたすべてのパッケージの文字列バイト列が、連続したテーブルに格納されます。エントリは NUL 終端されておらず、runtime の構造体からテーブルのベースアドレスやサイズを取得することもできません。しかし、コンパイラは OS やアーキテクチャにかかわらず、エントリをまず長さ順、次にアルファベット順に並べます。そのため、1つのエントリを見つければ、隣接するエントリをたどり、データのクロスリファレンスを使って文字列をコードに関連付けられます。<sup>[[15]](#references)</sup>
+Go バイナリでは、リンクされたすべてのパッケージの文字列バイトが、連続した1つのテーブルに配置されます。各エントリは NUL 終端ではなく、ランタイム構造体からはテーブルの先頭アドレスやサイズも分かりません。しかし、コンパイラはオペレーティングシステムやアーキテクチャを問わず、まず長さ、次にアルファベット順でエントリを並べます。そのため、1つのエントリを見つければ、解析者は隣接するエントリをたどり、データへの相互参照を使って文字列をコードに対応付けることができます。<sup>[[15]](#references)</sup>
 
-[GoStringExtractor](https://github.com/volexity/GoStringExtractor) は、この手順を IDA Pro と Ghidra で自動化します。プラグインはデータセグメントのクロスリファレンスに依存するため、まず自動解析を完了させてください。デフォルトのアンカーは runtime 文字列 `entersyscall` です。その後、どちらの方向にもスキャンし、復元した文字列をデータベース内に定義して、文字列と参照元の関数を対応付けた JSON をエクスポートできます。<sup>[[14]](#references)</sup>
+[GoStringExtractor](https://github.com/volexity/GoStringExtractor) は、IDA Pro と Ghidra でこの作業を自動化します。このプラグインはデータセグメントへの相互参照に依存するため、先に自動解析を完了させてください。デフォルトの起点はランタイム文字列 `entersyscall` です。そこからどちらの方向にもスキャンし、復元した文字列をデータベースに定義して、文字列とそれを参照する関数の対応を JSON としてエクスポートできます。<sup>[[14]](#references)</sup>
 
-参照元の関数が属するパッケージでレポートをフィルタリングすると、アプリケーションやマルウェアのコードを、リンクされたライブラリ由来のノイズから分離できます。この手法では、Garble の `-literals` 変換のような難読化によって破壊されたリテラルは復元できません。ただし、難読化されていない runtime 文字列の整理には引き続き利用できます。<sup>[[14]](#references)[[15]](#references)</sup>
+参照元の関数が属するパッケージでレポートを絞り込み、アプリケーションやマルウェアのコードと、リンクされたライブラリに由来するノイズを分けてください。この手法では、Garble の `-literals` 変換のような難読化によって元の形が失われた文字列リテラルは復元できません。それでも、難読化されずに残っているランタイム文字列を整理できます。<sup>[[14]](#references)[[15]](#references)</sup>
 
-### Go runtime の型情報の復元
+### <span class="translation-source-anchor" id="recovering-go-runtime-types"></span>Go のランタイム型の復元
 
-Go は、ガベージコレクションなどの機能で使用される runtime の型情報を埋め込みます。ビルド情報が削除されていたり、逆アセンブラがこのメタデータを解析できなかったりすると、命令が任意のデータアドレスを読み込んでいるように見え、対象領域に型情報が付与されません。メタデータを復元すると、それらのアドレスが読みやすい型参照に変わり、パッケージの機能を把握しやすくなります。<sup>[[15]](#references)</sup>
+Go は、ガベージコレクションなどの機能で使用するランタイム型情報を埋め込みます。ビルド情報が削除されている場合や、逆アセンブラがこのメタデータを解析しない場合、命令が任意のデータアドレスを読み込んでいるように見え、その参照先の領域には型が付かないままになります。メタデータを復元すると、それらのアドレスを読める型参照に変換でき、パッケージが持つ機能も理解しやすくなります。<sup>[[15]](#references)</sup>
 
-[GoResolver](https://github.com/volexity/GoResolver) は、シンボルを抽出し、runtime の型情報を解析して JSON レポートに出力できます。現在の CLI では `resolve` サブコマンドを使用します。<sup>[[10]](#references)</sup>
+[GoResolver](https://github.com/volexity/GoResolver) は、シンボルを抽出し、ランタイム型を解析して JSON レポートにまとめることができます。現在の CLI では `resolve` サブコマンドを使用します。<sup>[[10]](#references)</sup>
 
 ```bash
 pip install goresolver
 goresolver resolve -x -y -o report.json sample_bin.exe
 ```
 
-`-y`/`--types` オプションを有効にすると、type parsing が行われます。GoResolver の IDA Pro または Ghidra plugin でレポートをインポートし、復元された型を定義して、分析データベース内でその参照を適用します。この機能で導入されたレポート形式では、`-y` を省略すると、RTTI address と recovered-types members は null のままです。<sup>[[10]](#references)[[15]](#references)</sup>
+`-y`/`--types` オプションを指定すると、型の解析が有効になります。GoResolver の IDA Pro または Ghidra プラグインでレポートをインポートすると、復元された型が定義され、解析データベース内でそれらへの参照が適用されます。この機能で導入されたレポート形式では、`-y` を省略すると、RTTI アドレスと復元された型のメンバーは null のままになります。<sup>[[10]](#references)[[15]](#references)</sup>
 
-GoResolver は x86、AMD64、ARM、ARM64 の PE、ELF、Mach-O サンプルに対応しているため、同じワークフローを Windows、Linux、macOS の Go バイナリに適用できます。<sup>[[10]](#references)</sup>
+GoResolver は、x86、AMD64、ARM、ARM64 の PE、ELF、Mach-O サンプルに対応しているため、同じ手順を Windows、Linux、macOS の Go バイナリに適用できます。<sup>[[10]](#references)</sup>
 
-## Compiled Python
+## <span class="translation-source-anchor" id="compiled-python"></span>コンパイル済み Python
 
-このページでは、ELF/EXE の Python コンパイル済みバイナリから Python コードを取得する方法を説明します。
+このページでは、ELF/EXE 形式のコンパイル済み Python バイナリから Python コードを取得する方法を説明します。
 
 
 {{#ref}}
@@ -616,18 +617,18 @@ GoResolver は x86、AMD64、ARM、ARM64 の PE、ELF、Mach-O サンプルに�
 
 ## GBA - Game Boy Advance
 
-GBA ゲームの**バイナリ**を入手した場合、さまざまなツールを使って**エミュレート**および**デバッグ**できます。
+GBA ゲームの **バイナリ** を入手した場合、さまざまなツールを使って **エミュレート** や **デバッグ** ができます。
 
-- [**no$gba**](https://problemkaputt.de/gba.htm) (_デバッグバージョンをダウンロード_) - インターフェース付きの debugger を搭載
-- [**mgba** ](https://mgba.io)- CLI debugger を搭載
-- [**gba-ghidra-loader**](https://github.com/pudii/gba-ghidra-loader) - Ghidra plugin
-- [**GhidraGBA**](https://github.com/SiD3W4y/GhidraGBA) - Ghidra plugin
+- [**no$gba**](https://problemkaputt.de/gba.htm)（_デバッグ版をダウンロード_） - インターフェース付きのデバッガーを備えています
+- [**mgba** ](https://mgba.io)- CLI デバッガーを備えています
+- [**gba-ghidra-loader**](https://github.com/pudii/gba-ghidra-loader) - Ghidra プラグイン
+- [**GhidraGBA**](https://github.com/SiD3W4y/GhidraGBA) - Ghidra プラグイン
 
-[**no$gba**](https://problemkaputt.de/gba.htm) の _**Options --> Emulation Setup --> Controls**_** ** では、Game Boy Advance の**ボタン**の押し方を確認できます。
+[**no$gba**](https://problemkaputt.de/gba.htm) では、_**Options --> Emulation Setup --> Controls**_ を開くと、Game Boy Advance の **ボタン** を押す方法を確認できます。
 
-![Game Boy Advance のボタン割り当てを示す no$gba のコントロール設定](<../../images/image (581).png>)
+![Game Boy Advance のボタン割り当てを示す no$gba の操作設定](<../../images/image (581).png>)
 
-押すと、各**キーには識別用の値**が割り当てられます。
+各 **キーには識別用の値** があり、押すとその値が使用されます。
 
 ```
 A = 1
@@ -642,13 +643,13 @@ R = 256
 L = 256
 ```
 
-この種のプログラムでは、興味深いのは**プログラムがユーザー入力をどのように処理するか**です。アドレス **0x4000130** には、よく見られる関数 **KEYINPUT** があります。
+この種のプログラムでは、注目すべき点は、**プログラムがユーザー入力をどのように扱うか**です。アドレス **0x4000130** には、よく見られる関数 **KEYINPUT** があります。
 
-![アドレス 0x4000130 で KEYINPUT を参照している GBA バイナリの Ghidra ビュー](<../../images/image (447).png>)
+![アドレス 0x4000130 で KEYINPUT を参照する GBA バイナリの Ghidra 画面](<../../images/image (447).png>)
 
-前の画像では、この関数が **FUN_080015a8**（アドレス: _0x080015fa_ と _0x080017ac_）から呼び出されていることがわかります。
+上の画像から、この関数が **FUN_080015a8** から呼び出されていることがわかります（アドレス: _0x080015fa_ と _0x080017ac_）。
 
-この関数では、いくつかの初期化処理（重要ではありません）の後に:
+この関数では、いくつかの初期化処理（重要ではありません）の後に、
 
 ```c
 void FUN_080015a8(void)
@@ -671,7 +672,7 @@ void FUN_080015a8(void)
   uVar4 = DAT_030004d8;
 ```
 
-次のコードが見つかります：
+このコードが見つかりました：
 
 ```c
   do {
@@ -685,7 +686,7 @@ void FUN_080015a8(void)
       if ((uVar1 & DAT_030004da & ~uVar4) != 0) {
 ```
 
-最後の if は、**`uVar4`** が前回の Keys に含まれており、現在のキーではないことを確認しています。つまり、ボタンを離した状態です（現在のキーは **`uVar1`** に格納されています）。
+最後の if は、**`uVar4`** が **前回のキー一覧** に含まれ、現在のキーではないことを確認しています。これはボタンを離した状態とも呼ばれます（現在のキーは **`uVar1`** に格納されています）。
 
 ```c
         if (uVar1 == 4) {
@@ -715,17 +716,17 @@ void FUN_080015a8(void)
                 DAT_030000d8 = DAT_030000d8 + 0x3a;
 ```
 
-前のコードでは、**uVar1**（**押されたボタンの値**が格納されている場所）が、いくつかの値と比較されていることがわかります。
+前のコードでは、**uVar1**（**押されたボタンの値**が格納されている場所）をいくつかの値と比較していることがわかります。
 
-- まず、**値 4**（**SELECT**ボタン）と比較されます。このチャレンジでは、このボタンを押すと画面がクリアされます。
-- 次に、値が **8**（**START**ボタン）と比較されます。このチャレンジでは、この経路で入力されたコードが有効かどうかを確認します。
-  - この場合、変数 **`DAT_030000d8`** が 0xf3 と比較され、値が一致するとコードが実行されます。
-- それ以外の場合は、カウンター（`DAT_030000d4`）が確認され、インクリメントされます。\
+- まず、**値 4**（**SELECT** ボタン）と比較します。このチャレンジでは、このボタンを押すと画面がクリアされます
+- 次に、値を **8**（**START** ボタン）と比較します。このチャレンジでは、その分岐で入力されたコードが有効かどうかを確認します。
+  - この場合、変数 **`DAT_030000d8`** を 0xf3 と比較し、値が同じなら特定のコードを実行します。
+- それ以外の場合はすべて、カウンター（`DAT_030000d4`）を確認してインクリメントします。\
   カウンターが 8 未満の間、押されたキーの値が `DAT_030000d8` に加算されます。
 
-つまり、このチャレンジでは、ボタンの値を把握したうえで、合計が 0xf3 になる、長さが 8 未満の組み合わせを**押す必要がありました**。
+したがって、このチャレンジではボタンの値を把握したうえで、**長さが 8 未満で、値の合計が 0xf3 になる組み合わせを押す必要がありました。**
 
-**このチュートリアルの参考資料:** [archived Nostalgia challenge writeup](https://web.archive.org/web/20220328215728/https://exp.codes/Nostalgia/)。<sup>[[6]](#references)</sup>
+**このチュートリアルの参考資料：** [アーカイブされた Nostalgia チャレンジの解説](https://web.archive.org/web/20220328215728/https://exp.codes/Nostalgia/)。<sup>[[6]](#references)</sup>
 
 ## Game Boy
 
@@ -734,40 +735,40 @@ void FUN_080015a8(void)
 https://www.youtube.com/watch?v=VVbRe7wr3G4
 {{#endref}}
 
-## Courses
+## <span class="translation-source-anchor" id="courses"></span>講座
 
 - [https://github.com/0xZ0F/Z0FCourse_ReverseEngineering](https://github.com/0xZ0F/Z0FCourse_ReverseEngineering)
-- [https://github.com/malrev/ABD](https://github.com/malrev/ABD) (Binary deobfuscation)
+- [https://github.com/malrev/ABD](https://github.com/malrev/ABD)（バイナリの難読化解除）
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [MBA obfuscation を CoBRA で簡略化する](https://blog.trailofbits.com/2026/04/03/simplifying-mba-obfuscation-with-cobra/)
-- [2] [Trail of Bits CoBRA リポジトリ](https://github.com/trailofbits/CoBRA)
-- [3] [Rust 文字列のデコード - Pen Test Partners](https://www.pentestpartners.com/security-blog/decoding-rust-strings/)
+- [1] [CoBRA を使用した MBA 難読化の簡素化](https://blog.trailofbits.com/2026/04/03/simplifying-mba-obfuscation-with-cobra/)
+- [2] [Trail of Bits の CoBRA リポジトリ](https://github.com/trailofbits/CoBRA)
+- [3] [Rust の文字列を解読する - Pen Test Partners](https://www.pentestpartners.com/security-blog/decoding-rust-strings/)
 - [4] [pentestpartners/reverse-engineering - rust-strings](https://github.com/pentestpartners/reverse-engineering/blob/main/rust-strings)
 - [5] [pentestpartners/reverse-engineering - RustStrings.py](https://github.com/pentestpartners/reverse-engineering/blob/main/RustStrings.py)
-- [6] [Nostalgia - GBA reverse engineering チュートリアル（アーカイブ）](https://web.archive.org/web/20220328215728/https://exp.codes/Nostalgia/)
-- [7] [AI 支援による reverse engineering を阻止する、あるいは少なくとも試みる](http://blog.quarkslab.com/defeating-ai-assisted-reverse-engineering-or-at-least-trying-to.html)
-- [8] [基本ブロックマッチングに基づく制御フローグラフ比較のアプローチ](https://www.ijcse.com/docs/INDJCSE20-11-03-237.pdf)
+- [6] [Nostalgia - GBA リバースエンジニアリングのチュートリアル（アーカイブ）](https://web.archive.org/web/20220328215728/https://exp.codes/Nostalgia/)
+- [7] [AI 支援によるリバースエンジニアリングを阻止する、または少なくとも阻止を試みる](http://blog.quarkslab.com/defeating-ai-assisted-reverse-engineering-or-at-least-trying-to.html)
+- [8] [基本ブロックのマッチングに基づく制御フローグラフの比較手法](https://www.ijcse.com/docs/INDJCSE20-11-03-237.pdf)
 - [9] [Mandiant GoReSym](https://github.com/mandiant/GoReSym)
 - [10] [Volexity GoResolver リポジトリ](https://github.com/volexity/GoResolver)
 - [11] [Volexity GoGrapher](https://github.com/volexity/GoGrapher)
-- [12] [Garble の obfuscation メカニズム](https://github.com/burrowers/garble#mechanism)
-- [13] [GoResolver: 制御フローグラフの類似性を用いて Golang バイナリを自動的に deobfuscate する](https://volexity.com/blog/2025/04/01/goresolver-using-control-flow-graph-similarity-to-deobfuscate-golang-binaries-automatically)
+- [12] [Garble の難読化メカニズム](https://github.com/burrowers/garble#mechanism)
+- [13] [GoResolver：制御フローグラフの類似性を利用して Golang バイナリの難読化を自動的に解除する](https://volexity.com/blog/2025/04/01/goresolver-using-control-flow-graph-similarity-to-deobfuscate-golang-binaries-automatically)
 - [14] [Volexity GoStringExtractor リポジトリ](https://github.com/volexity/GoStringExtractor)
-- [15] [Go Get 'Em: Volexity Golang ツールのアップデート](https://www.volexity.com/blog/2025/08/11/go-get-em-updates-to-volexity-golang-tooling/)
-- [16] [REA: あらゆるものを reverse engineer する](https://github.com/morluto/rea)
-- [17] [REA の managed-code 分析](https://github.com/morluto/rea/blob/main/docs/managed-code-analysis.md)
-- [18] [REA CLI と Evidence ガイド](https://github.com/morluto/rea/blob/main/docs/cli.md)
-- [19] [DispatchThis: Binary Ninja の control-flow unflattening ワークフロー](https://github.com/YungBinary/DispatchThis)
-- [20] [eSentire: PaperCut MF のゼロデイ侵入、Java Loader、Web Shell、AdaptixC2](https://esentire.com/blog/papercut-mf-zero-day-intrusion-java-loader-web-shell-and-adaptixc2-via-cve-2026-82078-and-cve-2026-81578)
-- [21] [IDA-Ghidra-bridge README](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge)
-- [22] [IDA bridge サーバーの実装](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge/blob/main/ID_Server.py)
-- [23] [Ghidra bridge サーバーの実装](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge/blob/main/Ghidra_Server.py)
+- [15] [Go Get 'Em：Volexity の Golang ツール群のアップデート](https://www.volexity.com/blog/2025/08/11/go-get-em-updates-to-volexity-golang-tooling/)
+- [16] [REA：あらゆるものをリバースエンジニアリングする](https://github.com/morluto/rea)
+- [17] [REA のマネージドコード解析](https://github.com/morluto/rea/blob/main/docs/managed-code-analysis.md)
+- [18] [REA の CLI とエビデンスに関するガイド](https://github.com/morluto/rea/blob/main/docs/cli.md)
+- [19] [DispatchThis：Binary Ninja で制御フローの平坦化を解除するワークフロー](https://github.com/YungBinary/DispatchThis)
+- [20] [eSentire：PaperCut MF のゼロデイ侵入、Java ローダー、Web シェル、AdaptixC2](https://esentire.com/blog/papercut-mf-zero-day-intrusion-java-loader-web-shell-and-adaptixc2-via-cve-2026-82078-and-cve-2026-81578)
+- [21] [IDA-Ghidra-bridge の README](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge)
+- [22] [IDA ブリッジサーバーの実装](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge/blob/main/ID_Server.py)
+- [23] [Ghidra ブリッジサーバーの実装](https://github.com/oscarsantanaarias/IDA-Ghidra-bridge/blob/main/Ghidra_Server.py)
 - [24] [Oracle - InetSocketAddress(int) はワイルドカードアドレスにバインドする](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/net/InetSocketAddress.html)
-- [25] [gore: Godot reverse engineering toolkit](https://github.com/figurophobia/gore)
-- [26] [gore の key-recovery 実装](https://github.com/figurophobia/gore/blob/master/src/keyfind.rs)
-- [27] [gore の encrypted-blob 形式](https://github.com/figurophobia/gore/blob/master/src/crypto.rs)
-- [28] [gore のコマンドおよびリカバリー実装](https://github.com/figurophobia/gore/blob/master/src/main.rs)
+- [25] [gore：Godot のリバースエンジニアリングツールキット](https://github.com/figurophobia/gore)
+- [26] [gore の鍵復元の実装](https://github.com/figurophobia/gore/blob/master/src/keyfind.rs)
+- [27] [gore の暗号化された BLOB の形式](https://github.com/figurophobia/gore/blob/master/src/crypto.rs)
+- [28] [gore のコマンドと復元の実装](https://github.com/figurophobia/gore/blob/master/src/main.rs)
 
 {{#include ../../banners/hacktricks-training.md}}
