@@ -66,6 +66,7 @@
     "src/binary-exploitation/rop-return-oriented-programing/brop-blind-return-oriented-programming.md": "0e28f056e7903d3267fbb3562b2d33c9186dad40",
     "src/binary-exploitation/rop-return-oriented-programing/ret2csu.md": "26b8a3292dffce02edd31307dd70cabb9b7aab86",
     "src/binary-exploitation/rop-return-oriented-programing/ret2esp-ret2reg.md": "55dece90a50f08452e4faa5a3d68a02e4143e1b8",
+    "src/binary-exploitation/rop-return-oriented-programing/ret2lib/ret2lib-printf-leak-arm64.md": "c24ebd61f009b47a8ad98c3b4bc5226d068701e6",
     "src/binary-exploitation/rop-return-oriented-programing/ret2lib/rop-leaking-libc-address/README.md": "19d65fdcee3838932ad162c36f5d9f27212dfd52",
     "src/binary-exploitation/rop-return-oriented-programing/rop-syscall-execv/README.md": "c35f9623c817f19ebaa5447a529a721616befbe7",
     "src/binary-exploitation/rop-return-oriented-programing/rop-syscall-execv/ret2syscall-arm64.md": "59df6a627fa6c1b242ca9d8ab32564d2c48b5774",
