@@ -228,6 +228,7 @@
     "src/pentesting-web/http-connection-contamination.md": "96434deb6abdef3fd2d60dce4c3a364f568fd846",
     "src/pentesting-web/login-bypass/README.md": "02a3d9a285901ffc9d8e56186b781924d22296b9",
     "src/pentesting-web/mass-assignment-cwe-915.md": "ce3862befdb240a8ace28a20292cb15ea45a8783",
+    "src/pentesting-web/orm-injection.md": "7de907140223c74d77d2403e263a30c43fcf9528",
     "src/pentesting-web/parameter-pollution.md": "12b17e405df71905942439ec64132bed30baec96",
     "src/pentesting-web/phone-number-injections.md": "357b101206230d6becf29b06f2b368eecf79995b",
     "src/pentesting-web/postmessage-vulnerabilities/steal-postmessage-modifying-iframe-location.md": "5899425e97c73e95718a5830a6a065388904033e",
