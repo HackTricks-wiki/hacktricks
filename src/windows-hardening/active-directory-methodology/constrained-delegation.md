@@ -1,21 +1,21 @@
-# Constrained Delegation
+# <span class="translation-source-anchor" id="constrained-delegation"></span>Kısıtlanmış Yetkilendirme
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Constrained Delegation
+## <span class="translation-source-anchor" id="constrained-delegation-1"></span>Kısıtlanmış Yetkilendirme
 
-Bunu kullanarak bir Domain admin, bir bilgisayarın herhangi bir makinenin herhangi bir **service**’ine karşı **bir kullanıcıyı veya bilgisayarı taklit etmesine** **izin verebilir**.
+Bunu kullanarak bir Etki Alanı yöneticisi, bir bilgisayarın herhangi bir makinedeki **hizmete** karşı **bir kullanıcıyı veya bilgisayarı taklit etmesine** **izin verebilir** .
 
-- **Service for User to self (_S4U2self_):** **SPN sahibi** herhangi bir **service account**, genellikle rastgele bir kullanıcı adına kendisine bir TGS alabilir. Hesapta _userAccountControl_ içinde [TrustedToAuthForDelegation](<https://msdn.microsoft.com/en-us/library/aa772300(v=vs.85).aspx>) (T2A4D) da varsa bu TGS **forwardable** olur. Klasik **constrained delegation** için protocol transition’ı doğrudan kullanışlı kılan da budur.
-- **Service for User to Proxy(_S4U2proxy_):** Bir **service account**, **msDS-AllowedToDelegateTo** içinde listelenen SPN’lere bir kullanıcı adına TGS alabilir. S4U2Proxy’de kullanılan kanıt bileti, devreden service’e yönelik **forwardable** bir bilet olmalıdır: ya kurbandan yakalanmış gerçek bir client-to-service bileti ya da **S4U2Self + T2A4D** ile oluşturulmuş bir bilet.
+- **Kullanıcının kendisi için hizmet (_S4U2self_):** Bir **SPN sahibi hizmet hesabı** genellikle rastgele bir kullanıcı adına kendi hizmetine bir TGS alabilir. Hesapta _userAccountControl_ içinde [TrustedToAuthForDelegation](<https://msdn.microsoft.com/en-us/library/aa772300(v=vs.85).aspx>) (T2A4D) de varsa, bu TGS **iletilebilir** olur; protokol geçişini **klasik kısıtlı yetkilendirme** için doğrudan kullanışlı kılan da budur.
+- **Kullanıcının vekil aracılığıyla hizmet alması (_S4U2proxy_):** Bir **hizmet hesabı** , **msDS-AllowedToDelegateTo** içinde listelenen SPN'lere bir kullanıcı adına TGS alabilir. S4U2Proxy'de kullanılan kanıt bileti, yetkilendirme yapan hizmete yönelik **iletilebilir** bir bilet olmalıdır: ya kurbandan yakalanmış gerçek bir istemci-hizmet bileti ya da **S4U2Self + T2A4D** ile oluşturulmuş bir bilet.
 
-**Not**: AD’de bir kullanıcı ‘_Account is sensitive and cannot be delegated_’ olarak işaretlenmişse veya **Protected Users** üyesiyse, genellikle constrained delegation üzerinden onları **taklit edemezsiniz**. Modern domain’lerde delegation etkin hesapları hedeflerken yalnızca RC4 varsayımlarına dayanmak yerine **AES** materyalini tercih edin.
+**Not**: AD'de bir kullanıcı ‘_Hesap hassastır ve yetkilendirilemez_’ olarak işaretliyse veya **Protected Users** üyesiyse, kısıtlı yetkilendirme aracılığıyla genellikle bu kullanıcıyı **taklit edemezsiniz** . Modern etki alanlarında, yetkilendirme etkin hesapları hedeflerken yalnızca RC4 varsayımlarına güvenmek yerine **AES** materyalini tercih edin.
 
-Bu, **service’in hash’ini ele geçirirseniz** kullanıcıları **taklit edebileceğiniz** ve belirtilen makinelerdeki herhangi bir **service**’e onların adına **erişim** sağlayabileceğiniz anlamına gelir (olası **privesc**).
+Bu, **hizmetin karmasını ele geçirirseniz** , **kullanıcıları taklit edebileceğiniz** ve belirtilen makinelerdeki herhangi bir **hizmete** onların adına **erişim** elde edebileceğiniz anlamına gelir (olası **ayrıcalık yükseltme**).
 
-Dahası, **kullanıcının taklit edebildiği service’e değil, herhangi bir service’e erişiminiz olur**; çünkü SPN (istenen service adı) denetlenmez (bilette bu bölüm şifrelenmez/imzalanmaz). Bu nedenle, **CIFS service**’ine erişiminiz varsa örneğin Rubeus’ta `/altservice` flag’ini kullanarak **HOST service**’ine de erişebilirsiniz. Aynı SPN değiştirme zayıflığı **Impacket getST -altservice** ve diğer araçlarla da kötüye kullanılır.
+Üstelik, **yalnızca kullanıcının taklit edebildiği hizmete değil, herhangi bir hizmete de erişiminiz olur** ; çünkü SPN (istenen hizmet adı) denetlenmez (bilette bu kısım şifrelenmez/imzalanmaz). Dolayısıyla, **CIFS hizmetine** erişiminiz varsa, örneğin Rubeus'taki `/altservice` bayrağını kullanarak **HOST hizmetine** de erişebilirsiniz. Aynı SPN değiştirme zayıflığı **Impacket getST -altservice** ve diğer araçlar tarafından da istismar edilir.
 
-Ayrıca, bir **DCSync** istismar etmek için DC üzerindeki **LDAP service** erişimi gerekir.
+Ayrıca, bir **DCSync** saldırısını gerçekleştirmek için gereken şey, **DC üzerindeki LDAP hizmetine erişimdir**.
 
 ```bash:Enumerate
 # Powerview
@@ -35,33 +35,33 @@ bloodyAD -H dc.corp.local -d corp.local -u user -p 'Password123!' msldap constra
 bloodyAD -H dc.corp.local -d corp.local -u user -p 'Password123!' msldap s4u2proxy
 ```
 
-**Operatör notu:** **gMSA/sMSA** incelemesi için yalnızca **ADUC** veya BloodHound ekran görüntülerine güvenmeyin. Bu hesaplarda genellikle alışılagelmiş Delegation sekmesi görünmez; bu nedenle ham **`userAccountControl`** ve **`msDS-AllowedToDelegateTo`** özniteliklerini doğrudan listeleyin.
+**Operatör notu:** **gMSA/sMSA** incelemesinde yalnızca **ADUC** veya BloodHound ekran görüntülerine güvenmeyin. Bu hesaplarda genellikle Delegation sekmesi görünmez; bu nedenle ham **`userAccountControl`** ve **`msDS-AllowedToDelegateTo`** özniteliklerini doğrudan listeleyin.
 
 ```bash:Quick Way
 # Generate TGT + TGS impersonating a user knowing the hash
 Rubeus.exe s4u /user:sqlservice /domain:testlab.local /rc4:2b576acbe6bcfda7294d6bd18041b8fe /impersonateuser:administrator /msdsspn:"CIFS/dcorp-mssql.dollarcorp.moneycorp.local" /altservice:ldap /ptt
 ```
 
-### Protokol geçişi ve yalnızca Kerberos constrained delegation
+### <span class="translation-source-anchor" id="protocol-transition-vs-kerberos-only-constrained-delegation"></span>Protokol geçişli ve yalnızca Kerberos kullanan kısıtlı yetkilendirme
 
-Ele geçirilmiş hesapta **T2A4D** varsa, genellikle yalnızca service key/TGT ile tam **`S4U2Self -> S4U2Proxy`** zincirini tamamlayabilirsiniz.<sup>[[2]](#references)</sup>
+Ele geçirilen hesapta **T2A4D** varsa, genellikle yalnızca hizmet anahtarı/TGT ile **`S4U2Self -> S4U2Proxy`** zincirinin tamamını gerçekleştirebilirsiniz.<sup>[[2]](#references)</sup>
 
-Hesapta yalnızca **`msDS-AllowedToDelegateTo`** varsa (klasik **"Use Kerberos only"** modu), delegation yine de kötüye kullanılabilir; ancak S4U2Proxy için kanıt bileti, delegation yapan service'e yönelik **forwardable user-to-service ticket** olmalıdır. Bunun bir yolu, kurbanın TGS'sini **LSASS/ccache** üzerinden yakalayıp ikinci aşamaya (`/tgs:` ile Rubeus'ta) aktarmaktır. **Non-forwardable** bir S4U2Self bileti, klasik constrained delegation için **yeterli değildir**; elinizdeki tek kanıt bileti buysa bunun yerine [Resource-based Constrained Delegation](resource-based-constrained-delegation.md) bölümüne bakın.<sup>[[2]](#references)</sup>
+Yalnızca **`msDS-AllowedToDelegateTo`** varsa (klasik **"Yalnızca Kerberos kullan"** modu), yetkilendirme yine de istismar edilebilir; ancak S4U2Proxy için kanıt bileti, yetkilendirme yapan hizmete yönelik **iletilebilir bir kullanıcı-hizmet bileti** olmalıdır. Bunun bir yolu, **LSASS/ccache** üzerinden bir kurbanın TGS'sini yakalayıp ikinci aşamaya vermektir (Rubeus'ta `/tgs:`). **İletilemeyen** bir S4U2Self bileti, klasik kısıtlı yetkilendirme için **yeterli değildir** ; elinizdeki tek kanıt bileti buysa, bunun yerine [Kaynak tabanlı kısıtlı yetkilendirmeyi](resource-based-constrained-delegation.md) inceleyin.<sup>[[2]](#references)</sup>
 
-Koşula bağlı başka bir yol da delegation yapan service'e ilk [RBCD](resource-based-constrained-delegation.md) adımını atmaktır: amaçlanan kullanıcı ve service için **forwardable** bir bilet üretiyorsa, bu bilet sonraki Kerberos-only S4U2Proxy adımında kanıt olarak kullanılabilir. İlk biletin flag'lerini, delegation yapan service'in SPN'sini, hedef allow-list'ini ve varsa kullanıcı delegation kısıtlamalarını doğrulayın; yalnızca bir RBCD attribute'ünü kontrol etmek, ikinci adımın mümkün olduğunu kanıtlamaz.
+Koşula bağlı başka bir yol da önce yetkilendirme yapan hizmete bir [RBCD](resource-based-constrained-delegation.md) adımı atmaktır: hedef kullanıcı ve hizmet için **iletilebilir** bir bilet üretirse, bu bilet daha sonraki yalnızca Kerberos kullanan S4U2Proxy adımı için kanıt olarak denenebilir. İlk biletin bayraklarını, yetkilendirme yapan hizmetin SPN'sini, hedef izin listesini ve kullanıcıya yönelik yetkilendirme kısıtlamalarını doğrulayın; yalnızca bir RBCD özniteliğini denetlemek, ikinci adımın mümkün olduğunu göstermez.
 
-### Etki alanları arası constrained delegation notları (2025+)
+### <span class="translation-source-anchor" id="cross-domain-constrained-delegation-notes-2025"></span>Etki alanları arası kısıtlı yetkilendirme notları (2025 ve sonrası)
 
-**Windows Server 2012/2012 R2** sürümünden itibaren KDC, S4U2Proxy uzantıları aracılığıyla **etki alanları/forest'lar arasında constrained delegation** desteği sunar. Modern sürümler (Windows Server 2016–2025) bu davranışı korur ve protokol geçişini belirtmek için iki PAC SID'i ekler:<sup>[[1]](#references)</sup>
+**Windows Server 2012/2012 R2** sürümünden itibaren KDC, S4U2Proxy uzantıları aracılığıyla **etki alanları/ormanlar arasında kısıtlanmış yetkilendirmeyi** destekler. Güncel sürümler (Windows Server 2016–2025) bu davranışı korur ve protokol geçişini belirtmek için iki PAC SID'i ekler:<sup>[[1]](#references)</sup>
 
-- Kullanıcı normal şekilde kimlik doğruladığında `S-1-18-1` (**AUTHENTICATION_AUTHORITY_ASSERTED_IDENTITY**).
-- Bir service, protokol geçişi aracılığıyla kimliği doğruladığında `S-1-18-2` (**SERVICE_ASSERTED_IDENTITY**).
+- Kullanıcı normal şekilde kimlik doğrulaması yaptığında `S-1-18-1` (**AUTHENTICATION_AUTHORITY_ASSERTED_IDENTITY**).
+- Bir hizmet protokol geçişi aracılığıyla kimliği doğruladığında `S-1-18-2` (**SERVICE_ASSERTED_IDENTITY**).
 
-Etki alanları arasında protokol geçişi kullanıldığında PAC içinde `SERVICE_ASSERTED_IDENTITY` görülmesini bekleyin; bu, S4U2Proxy adımının başarıyla tamamlandığını doğrular.<sup>[[1]](#references)</sup>
+Etki alanları arasında protokol geçişi kullanıldığında PAC içinde `SERVICE_ASSERTED_IDENTITY` bulunmasını bekleyin; bu, S4U2Proxy adımının başarıyla tamamlandığını doğrular.<sup>[[1]](#references)</sup>
 
-### Impacket / Linux araçları (altservice ve full S4U)
+### <span class="translation-source-anchor" id="impacket--linux-tooling-altservice--full-s4u"></span>Impacket / Linux araçları (altservice ve tam S4U)
 
-Impacket'in güncel sürümleri (0.11.x+) Rubeus ile aynı S4U zincirini ve SPN değiştirme özelliğini sunar:<sup>[[2]](#references)</sup>
+Güncel Impacket sürümleri (0.11.x+) Rubeus ile aynı S4U zincirini ve SPN değiştirme özelliğini sunar:<sup>[[2]](#references)</sup>
 
 ```bash
 # Get TGT for delegating service (hash/aes)
@@ -82,18 +82,18 @@ tgssub.py -in Administrator.ccache -out Administrator_HOST.ccache -altservice ho
 export KRB5CCNAME=Administrator_HOST.ccache
 ```
 
-Kullanıcı ST'sini önce forge etmeyi tercih ediyorsanız (ör. yalnızca offline hash varsa), S4U2Proxy için **ticketer.py** ile **getST.py**'yi birlikte kullanın. Çalışan bir ccache'iniz varsa ve aynı host için yalnızca service class'ı değiştirmek istiyorsanız **tgssub.py** de kullanışlıdır. Güncel sorunlar için (forge edilmiş ST, SPN key'iyle eşleşmediğinde oluşan KRB_AP_ERR_MODIFIED dahil) Impacket issue #1713'e bakın.<sup>[[2]](#references)</sup>
+Önce kullanıcı ST'sini oluşturmayı tercih ediyorsanız (ör. yalnızca çevrimdışı hash varsa), S4U2Proxy için **ticketer.py** ile **getST.py** 'yi birlikte kullanın. Çalışan bir ccache'iniz varsa ve yalnızca aynı ana makine için hizmet sınıfını değiştirmeniz gerekiyorsa `tgssub.py` de kullanışlıdır. Güncel pürüzler için açık Impacket sorunu #1713'e bakın (oluşturulan ST, SPN anahtarıyla eşleşmediğinde KRB_AP_ERR_MODIFIED).<sup>[[2]](#references)</sup>
 
-### SPN-jacking: constrained-delegation hedefini yönlendirme
+### <span class="translation-source-anchor" id="spn-jacking-redirecting-a-constrained-delegation-target"></span>SPN ele geçirme: kısıtlanmış yetkilendirme hedefini yönlendirme
 
-Klasik constrained delegation, değiştirilemez bir target SID'yi değil, `msDS-AllowedToDelegateTo` içindeki bir **SPN string** değerini yetkilendirir. S4U2Proxy sırasında KDC, o SPN'nin o anda sahibi olan hesabı çözümler ve service ticket'ı bu hesabın long-term key'iyle şifreler. Bu nedenle, delegating account üzerinde kontrol sahibi olmak ve başka bir service/computer account üzerinde `WriteSPN` yetkisine sahip olmak, `SeEnableDelegationPrivilege` olmadan değiştirilmemiş bir delegation constraint'i yönlendirmeyi mümkün kılar.<sup>[[5]](#references)[[6]](#references)</sup>
+Klasik kısıtlanmış yetkilendirme, değişmez bir hedef SID'sini değil, `msDS-AllowedToDelegateTo` içindeki bir **SPN dizesini** yetkilendirir. S4U2Proxy sırasında KDC, o anda bu SPN'nin sahibi olan hesabı bulur ve hizmet biletini bu hesabın uzun süreli anahtarıyla şifreler. Bu nedenle, yetkilendirme yapan hesabın denetiminin yanı sıra başka bir hizmet/bilgisayar hesabı üzerinde `WriteSPN` yetkisi, `SeEnableDelegationPrivilege` olmadan değişmemiş bir yetkilendirme kısıtlamasını başka hedefe yönlendirmeyi sağlar.<sup>[[5]](#references)[[6]](#references)</sup>
 
-İki varyantı vardır:<sup>[[5]](#references)</sup>
+İki türü vardır:<sup>[[5]](#references)</sup>
 
-- **Ghost SPN-jacking:** İzin verilen SPN, önceki sahibi silindiği, yeniden adlandırıldığı veya SPN'si kaldırıldığı için sahipsiz kalmıştır. SPN'yi doğrudan istenen hedef hesaba ekleyin.
-- **Live SPN-jacking:** SPN hâlâ bir kaynak hesaba aittir. Yinelenen SPN doğrulaması normalde SPN'nin hedef hesaba eklenmesini engeller; bu nedenle her iki nesne üzerinde de `WriteSPN` gerekir: SPN'yi kaynaktan kaldırın, hedefe ekleyin, ticket'ı alın ve orijinal kaydı geri yükleyin.
+- **Yetim SPN ele geçirme:** Eski sahibi silindiği, yeniden adlandırıldığı veya SPN'si kaldırıldığı için izin verilen SPN sahipsiz kalmıştır. SPN'yi doğrudan istenen hedef hesaba ekleyin.
+- **Etkin SPN ele geçirme:** SPN hâlâ bir kaynak hesaba aittir. Yinelenen SPN doğrulaması genellikle hedefe yazmayı engeller; bu nedenle her iki nesnede de `WriteSPN` gerekir: SPN'yi kaynaktan kaldırın, hedefe ekleyin, bileti alın ve özgün kaydı geri yükleyin.
 
-Aşağıdaki soyutlanmış Linux akışı, izin verilen bir SPN'yi taşır, ele geçirilmiş delegating principal olarak S4U çalıştırır ve ticket'ın service name'ini yeni hedefteki kullanışlı bir service'e göre yeniden yazar.<sup>[[5]](#references)[[6]](#references)</sup>
+Aşağıdaki soyut Linux akışı, izin verilen bir SPN'yi taşır, güvenliği ihlal edilmiş yetkilendirme sorumlusu olarak S4U'yu çalıştırır ve biletin hizmet adını yeni hedefteki kullanışlı bir hizmetle eşleşecek şekilde yeniden yazar.<sup>[[5]](#references)[[6]](#references)</sup>
 
 ```bash
 # Omit this deletion for a ghost SPN
@@ -108,13 +108,13 @@ getST.py -dc-ip "$DC_IP" -spn "$DELEGATED_SPN" \
   "$DOMAIN/$DELEGATING_ACCOUNT:$DELEGATING_PASSWORD"
 ```
 
-`-altservice`, ayrı bir ikinci primitive'dir. S4U2Proxy ticket'ı, artık `$DELEGATED_SPN`'nin sahibi olan hesap için şifrelenmiştir; ticket service name (`sname`), şifrelenmiş ticket gövdesinin dışında olduğundan araçlar, servisi aynı hesap anahtarını kullanan başka bir service class/hostname ile değiştirebilir. SPN-jacking önce ticket'ı koruyan **hesap anahtarını** değiştirirken, service-class substitution ticket'ın **nereye sunulduğunu** değiştirir.<sup>[[5]](#references)[[6]](#references)</sup>
+`-altservice` ikinci ve ayrı bir temel işlemdir. S4U2Proxy bileti artık `$DELEGATED_SPN`'nin sahibi olan hesap için şifrelenmiştir; biletin hizmet adı (`sname`) şifrelenmiş bilet gövdesinin dışında olduğundan, araçlar, hizmeti aynı hesap anahtarını kullanan başka bir hizmet sınıfı/ana makine adıyla değiştirebilir. SPN ele geçirme önce bileti koruyan **hesap anahtarını** değiştirirken, hizmet sınıfını değiştirme işlemi **biletin sunulacağı yeri** değiştirir.<sup>[[5]](#references)[[6]](#references)</sup>
 
-Canlı jacking sırasında, meşru servisi aksatmamak için ticket alındıktan hemen sonra iki LDAP yazma işleminin sırasını tersine çevirin. Computer-account auditing etkin olan DC'lerde, `servicePrincipalName`'in bir computer'dan kaldırılıp kısa süre sonra başka birine eklendiği Security event **4742** kayıtlarını arayın; özellikle SPN hostname'i hedefin `dNSHostName` değerinden farklıysa. Event **4769** ile ilişkilendirin: S4U2Self, client/service olarak aynı hesabı sunarken S4U2Proxy, **Transited Services** alanını doldurur.<sup>[[5]](#references)</sup>
+Etkin ele geçirme durumunda, meşru hizmetin kesintiye uğramasını önlemek için bilet alındıktan hemen sonra iki LDAP yazma işlemini tersine çevirin. Bilgisayar hesabı denetiminin etkin olduğu DC'lerde, bir bilgisayardan `servicePrincipalName` kaldırılıp kısa süre sonra başka bir bilgisayara eklendiği **4742** Güvenlik olaylarını araştırın; özellikle SPN ana makine adı hedefin `dNSHostName` değerinden farklıysa. **4769** olayıyla ilişkilendirin: S4U2Self'te istemci ve hizmet olarak aynı hesap sunulurken, S4U2Proxy **Transited Services** alanını doldurur.<sup>[[5]](#references)</sup>
 
-### Kontrollü bir hesapta delegation yapılandırma
+### <span class="translation-source-anchor" id="configuring-delegation-on-a-controlled-account"></span>Denetiminizdeki bir hesapta yetkilendirmeyi yapılandırma
 
-Bu yol, computer veya service hesabının delegation özniteliklerine **etkin yazma erişimi** (örneğin, `GenericAll` ya da ardından ACL değişikliği yapılan `WriteDACL`) **ve** LDAP değişikliğini yapan hesap için `SeEnableDelegationPrivilege` kullanıcı hakkı gerektirir. Microsoft, `msDS-AllowedToDelegateTo` değiştirildiğinde bu ayrıcalığın bulunmasını şart koşar; yalnızca nesne üzerindeki kontrol hakları bu gerekliliği aşmaz. Protocol-transition delegation ayarlamak için **bloodyAD** gibi bir LDAP client kullanmadan önce her iki ön koşulu da doğrulayın.<sup>[[Microsoft ADTS modify-operation security checks](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/c714e48c-ea21-48b0-913d-fc065ab3dda3)]</sup>
+Bu yöntem, bilgisayar veya hizmet hesabının yetkilendirme özniteliklerine **etkin yazma erişimi** (örneğin `GenericAll` ya da ardından ACL değişikliği yapılan `WriteDACL`) **ve** LDAP değişikliğini yapan hesap için `SeEnableDelegationPrivilege` kullanıcı hakkı gerektirir. Microsoft, `msDS-AllowedToDelegateTo` değiştirildiğinde bu ayrıcalığı zorunlu kılar; yalnızca nesne denetimi hakları bunu aşmaya yetmez. Protokol geçişi delegasyonunu ayarlamak için **bloodyAD** gibi bir LDAP istemcisi kullanmadan önce her iki ön koşulu da kontrol edin yetkilendirmesini.<sup>[[Microsoft ADTS modify-operation security checks](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/c714e48c-ea21-48b0-913d-fc065ab3dda3)]</sup>
 
 ```bash
 # Set TRUSTED_TO_AUTH_FOR_DELEGATION and point delegation to CIFS/DC
@@ -122,9 +122,9 @@ KRB5CCNAME=owned.ccache bloodyAD -d corp.local -k --host dc.corp.local add uac W
 KRB5CCNAME=owned.ccache bloodyAD -d corp.local -k --host dc.corp.local set object WEBSRV$ msDS-AllowedToDelegateTo -v 'cifs/dc.corp.local'
 ```
 
-Mevcut bir bilgisayar hesabı, `ms-DS-MachineAccountQuota` sıfır olsa bile aday olabilir; bu kota, mevcut bir nesne üzerindeki hakları değil, varsayılan yeni bilgisayar oluşturma yolunu sınırlar. Yapılandırılmış delegation'ı kullanmak için delegating account'un anahtarını veya parolasını kontrol etmeniz, geçerli bir service principal name'e ve kimlik bilgileri devredilebilir bir hedef kullanıcıya da sahip olmanız gerekir. Bu koşullar ve dizin üzerindeki etkin erişim ayrı ayrı denetlenmelidir.
+Mevcut bir bilgisayar hesabı, `ms-DS-MachineAccountQuota` sıfır olsa bile aday olabilir; bu kota, varsayılan yeni bilgisayar oluşturma yolunu sınırlar, mevcut bir nesne üzerindeki hakları değil. Yapılandırılmış yetkilendirmeyi kullanmak için ayrıca yetki devreden hesabın anahtarını veya parolasını denetlemeniz, geçerli bir hizmet asıl adına ve kimlik bilgileri devredilebilir bir hedef kullanıcıya sahip olmanız gerekir. Bu koşullar ve dizindeki etkin erişim ayrı ayrı denetlenmelidir.
 
-- Adım 1: **İzin verilen service'in TGT'sini alın**
+- Adım 1: **İzin verilen hizmetin TGT'sini alın**
 
 ```bash:Get TGT
 # The first step is to get a TGT of the service that can impersonate others
@@ -146,11 +146,11 @@ tgt::ask /user:dcorp-adminsrv$ /domain:sub.domain.local /rc4:8c6264140d5ae7d03f7
 ```
 
 > [!WARNING]
-> Bilgisayarda SYSTEM olmadan **TGT ticket** veya **RC4** ya da **AES256** elde etmenin **Printer Bug** ve unconstrained delegation, NTLM relaying ve Active Directory Certificate Service abuse gibi **başka yolları da vardır**
+> Bilgisayarda SYSTEM olmadan TGT bileti veya **RC4** ya da **AES256** elde etmenin **başka yolları da vardır** ; bunlara Printer Bug, kısıtlanmamış yetkilendirme, NTLM aktarma ve Active Directory Sertifika Hizmeti'nin kötüye kullanılması dahildir.
 >
-> **Yalnızca bu TGT ticket’a (veya hash’ine) sahip olmak, tüm bilgisayarı ele geçirmeden bu saldırıyı gerçekleştirmenizi sağlar.**
+> **Yalnızca bu TGT biletine (veya özetine) sahip olmak, bilgisayarın tamamını ele geçirmeden bu saldırıyı gerçekleştirmenizi sağlar.**
 
-- Adım 2: **Kullanıcıyı taklit ederek servis için TGS alın**
+- Adım 2: **Kullanıcıyı taklit ederek hizmet için TGS alın**
 
 ```bash:Using Rubeus
 # Obtain a TGS of the Administrator user to self
@@ -184,11 +184,11 @@ Invoke-Mimikatz -Command '"kerberos::ptt TGS_Administrator@dollarcorp.moneycorp.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Kerberos Constrained Delegation'a Genel Bakış (Microsoft Learn, 2025)](https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-constrained-delegation-overview)
-- [2] [Impacket ile Delegation Abuse (Bölüm 2): Constrained Delegation (Black Hills, 2025)](https://www.blackhillsinfosec.com/abusing-delegation-with-impacket-part-2/)
-- [3] [Kerberos Constrained Delegation (ired.team)](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/abusing-kerberos-constrained-delegation)
-- [4] [Kerberosity Killed the Domain: Offensive Kerberos'a Genel Bakış (SpecterOps)](https://posts.specterops.io/kerberosity-killed-the-domain-an-offensive-kerberos-overview-eb04b1402c61)
-- [5] [Elad Shamir - SPN-jacking: WriteSPN Abuse'da Bir Uç Durum](https://www.semperis.com/blog/spn-jacking-an-edge-case-in-writespn-abuse/)
-- [6] [0xdf - HTB Pirate](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+- [1] [Kerberos Kısıtlı Yetkilendirmeye Genel Bakış (Microsoft Learn, 2025)](https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-constrained-delegation-overview)
+- [2] [Impacket ile Yetkilendirmenin Kötüye Kullanılması (Bölüm 2): Kısıtlı Yetkilendirme (Black Hills, 2025)](https://www.blackhillsinfosec.com/abusing-delegation-with-impacket-part-2/)
+- [3] [Kerberos Kısıtlı Yetkilendirme (ired.team)](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/abusing-kerberos-constrained-delegation)
+- [4] [Kerberosity Alan Adını Öldürdü: Kerberos'a Saldırgan Bakış (SpecterOps)](https://posts.specterops.io/kerberosity-killed-the-domain-an-offensive-kerberos-overview-eb04b1402c61)
+- [5] [Elad Shamir - SPN-jacking: WriteSPN Kötüye Kullanımında Uç Bir Durum](https://www.semperis.com/blog/spn-jacking-an-edge-case-in-writespn-abuse/)
+- [6] [0xdf - HTB Korsanı](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
 
 {{#include ../../banners/hacktricks-training.md}}

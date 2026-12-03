@@ -1,104 +1,108 @@
-# Local NTLM Reflection via SMB Arbitrary Port
+# <span class="translation-source-anchor" id="local-ntlm-reflection-via-smb-arbitrary-port"></span>SMB Üzerinden İsteğe Bağlı Bağlantı Noktasında Yerel NTLM Yansıması
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Yeni Windows build'leri **alternatif TCP portları için SMB client desteği** ekledi. Bu özellik, attacker'ın şunları yapabildiği durumlarda **local NTLM authentication** işlemini **SYSTEM local privilege escalation** işlemine dönüştürmek için abuse edilebilir:<sup>[[1]](#references)</sup>
+Yeni Windows sürümleri **SMB istemcisi için alternatif TCP bağlantı noktası desteği** sundu. Saldırgan aşağıdakileri yapabiliyorsa bu özellik, **yerel NTLM kimlik doğrulamasını** **SYSTEM düzeyinde yerel ayrıcalık yükseltmesine** dönüştürmek için kötüye kullanılabilir:<sup>[[1]](#references)</sup>
 
-1. **445 olmayan bir portta** attacker-controlled listener'a SMB connection açmak
-2. Bu TCP connection'ı canlı tutmak
-3. **Privileged local client**'ı **aynı SMB share path**'ine erişmeye zorlamak
-4. Ortaya çıkan **local NTLM authentication** işlemini makinenin gerçek SMB service'ine geri relay etmek
+1. Saldırganın kontrolündeki bir dinleyiciye, **445 dışındaki bir bağlantı noktasından** SMB bağlantısı açmak
+2. Bu TCP bağlantısını açık tutmak
+3. **Yerel, ayrıcalıklı bir istemciyi** **aynı SMB paylaşım yoluna** erişmeye zorlamak
+4. Ortaya çıkan **yerel NTLM kimlik doğrulamasını** makinenin gerçek SMB hizmetine aktarmak
 
-Bu, **March 2026**'da patch'lenen **CVE-2026-24294**'ün temelindeki primitive'dir.<sup>[[1]](#references)[[4]](#references)</sup>
+Bu, **CVE-2026-24294** açığının temelini oluşturur; açık **Mart 2026**'da yamalanmıştır.<sup>[[1]](#references)[[4]](#references)</sup>
 
-## Neden çalışır?
+## <span class="translation-source-anchor" id="why-it-works"></span>Neden işe yarıyor?
 
-Eski CMTI / serialized-SPN reflection trick burada açıklanmıştır:
+Eski CMTI / serileştirilmiş-SPN yansıtma numarası burada ele alınmıştır:
 
 {{#ref}}
 ../ntlm/README.md
 {{#endref}}
 
-Bu yeni variant, marshalled hostname gerektirmez. Bunun yerine iki SMB client davranışını abuse eder:<sup>[[1]](#references)</sup>
+Bu yeni varyantın **serileştirilmiş bir ana makine adına** ihtiyacı yoktur. Bunun yerine, SMB istemcisinin iki davranışını kötüye kullanır:<sup>[[1]](#references)</sup>
 
-- **Windows 11 24H2** ve **Windows Server 2025** üzerinde bulunan ve kullanıcıların `net use \\host\share /tcpport:<port>` ile erişebildiği **alternative port support**
-- Birden fazla authenticated session'ın aynı TCP connection üzerinden taşınabildiği **SMB connection reuse / multiplexing**
+- **Alternatif bağlantı noktası desteği** ; **Windows 11 24H2** ve **Windows Server 2025** sürümlerinde kullanıcılara `net use \\host\share /tcpport:<port>` ile sunulur
+- **SMB bağlantısının yeniden kullanımı / çoklama**; birden fazla kimliği doğrulanmış oturumun aynı TCP bağlantısını kullanabilmesini sağlar
 
-Bu, low-privileged bir kullanıcının önce SMB client'tan high port üzerindeki attacker SMB server'a bir TCP connection oluşturmasına, ardından privileged bir service'i **tam olarak aynı UNC path**'ine erişmeye zorlamasına olanak tanır. Windows mevcut TCP connection'ı yeniden kullanmaya karar verirse privileged NTLM exchange attacker-controlled transport üzerinden gönderilir ve local SMB server'a relay edilebilir.<sup>[[1]](#references)</sup>
+Bu, düşük ayrıcalıklı bir kullanıcının önce SMB istemcisinden yüksek bir bağlantı noktasındaki saldırgan SMB sunucusuna TCP bağlantısı kurabileceği, ardından ayrıcalıklı bir hizmeti **tam olarak aynı UNC yoluna** erişmeye zorlayabileceği anlamına gelir. Windows mevcut TCP bağlantısını yeniden kullanmaya karar verirse, ayrıcalıklı NTLM alışverişi saldırganın kontrolündeki taşıma üzerinden gönderilir ve yerel SMB sunucusuna aktarılabilir.<sup>[[1]](#references)</sup>
 
-## Ön koşullar
+## <span class="translation-source-anchor" id="preconditions"></span>Ön koşullar
 
-- Target, SMB alternative ports özelliğini desteklemelidir:<sup>[[2]](#references)</sup>
-- **Windows 11 24H2** veya sonrası
-- **Windows Server 2025** veya sonrası
-- Attacker, seçtiği high port üzerinde local veya remote SMB server çalıştırabilmelidir
-- Attacker, privileged bir service'i UNC path'ine erişmeye zorlayabilmelidir
-- Privileged authentication, **NTLM local authentication** olmalıdır
-- Target relay edilebilir olmalıdır:<sup>[[1]](#references)</sup>
-- Synacktiv, bunun varsayılan olarak **Windows Server 2025** üzerinde çalıştığını bildirdi
-- Chain'leri **Windows 11 24H2** üzerinde çalışmadı; çünkü outbound SMB signing burada varsayılan olarak enforced durumdadır
+- Hedef, SMB alternatif bağlantı noktalarını desteklemelidir:<sup>[[2]](#references)</sup>
+  - **Windows 11 24H2** veya üzeri
+  - **Windows Server 2025** veya üzeri
+- Saldırgan, seçtiği yüksek bir bağlantı noktasında yerel ya da uzak bir SMB sunucusu çalıştırabilmelidir
+- Saldırgan, ayrıcalıklı bir hizmeti bir UNC yoluna erişmeye zorlayabilmelidir
+- Ayrıcalıklı kimlik doğrulaması **yerel NTLM kimlik doğrulaması** olmalıdır
+- Hedef, kimlik bilgilerinin aktarılmasına elverişli olmalıdır:<sup>[[1]](#references)</sup>
+  - Synacktiv, bunun varsayılan olarak **Windows Server 2025**'te çalıştığını bildirdi
+  - Zincirleri, varsayılan olarak giden SMB imzalama zorunlu olduğu için **Windows 11 24H2** 'te **çalışmadı**
 
-## Userland ve internals
+## <span class="translation-source-anchor" id="userland-and-internals"></span>Kullanıcı alanı ve iç işleyiş
 
-Command line üzerinden bu özellik basit görünür:
+Komut satırından bakıldığında özellik basit görünür:
+
 ```cmd
 net use \\192.168.56.3\share /tcpport:12345
 ```
-Programmatically, istemci, belgelenmemiş `lpUseOptions` verileriyle `WNetAddConnection4W` kullanır. İlgili seçenek, sonunda bir FSCTL aracılığıyla kernel SMB client'a ulaşan ve `mrxsmb` tarafından ayrıştırılan `TraP` (transport parameters) seçeneğidir.<sup>[[1]](#references)[[3]](#references)</sup>
 
-Önemli pratik notlar:<sup>[[1]](#references)</sup>
+Programatik olarak istemci, belgelenmemiş `WNetAddConnection4W` işlevini `lpUseOptions` verileriyle kullanır. İlgili seçenek, sonunda bir FSCTL aracılığıyla çekirdek SMB istemcisine ulaşan ve `mrxsmb` tarafından ayrıştırılan `TraP` (taşıma parametreleri) seçeneğidir.<sup>[[1]](#references)[[3]](#references)</sup>
 
-- **UNC syntax'te hâlâ bir port alanı yoktur**
-- **`net use` logon session başına çalışır**
-- Bypass hâlâ çalışır; çünkü **TCP connection ve SMB session ayrı nesnelerdir**
-- Exploit, SMB client'ın daha önce oluşturulmuş TCP connection'ı yeniden kullanmasına bağlıysa **aynı share path'in kullanılması zorunludur**
+Uygulamaya dönük önemli notlar:<sup>[[1]](#references)</sup>
 
-## Exploitation flow
+- **UNC sözdiziminde hâlâ bir bağlantı noktası alanı yoktur**
+- **`net use` oturum açma oturumu başına çalışır**
+- Atlatma yöntemi yine de işe yarar; çünkü **TCP bağlantısı ile SMB oturumu ayrı nesnelerdir**
+- İstismar, SMB istemcisinin önceden oluşturulmuş TCP bağlantısını yeniden kullanmasına bağlıysa **aynı paylaşım yolunu** yeniden kullanmak zorunludur
 
-### 1. Attacker-controlled SMB transport oluşturma
+## <span class="translation-source-anchor" id="exploitation-flow"></span>İstismar akışı
 
-Yüksek bir portta SMB server çalıştırın ve Windows'un bu server'a bağlanmasını sağlayın:
+### <span class="translation-source-anchor" id="1-create-the-attacker-controlled-smb-transport"></span>1. Saldırganın denetimindeki SMB aktarımını oluşturun
+
+Yüksek numaralı bir bağlantı noktasında SMB sunucusu çalıştırın ve Windows'un bu sunucuya bağlanmasını sağlayın:
+
 ```cmd
 net use \\192.168.56.3\share /tcpport:12345
 ```
-Sunucu, kontrol ettiğiniz herhangi bir kimlik bilgisi çiftini, örneğin `user:user`, kabul edebilir. Bu adımın amacı henüz privilege escalation değildir; yalnızca Windows SMB client'ın listener'ınıza açılan ve yeniden kullanılabilir bir TCP bağlantısı kurup bu bağlantıyı açık tutmasını sağlamaktır.<sup>[[1]](#references)</sup>
 
-### 2. Privileged bir service'i aynı UNC path'e yönlendirin
+Sunucu, denetiminizdeki herhangi bir kimlik bilgisi çiftini, örneğin `user:user` değerini kabul edebilir. Bu adımın amacı henüz ayrıcalık yükseltmek değil; yalnızca Windows SMB istemcisinin dinleyicinize yeniden kullanılabilir bir TCP bağlantısı açıp bu bağlantıyı sürdürmesini sağlamaktır.<sup>[[1]](#references)</sup>
 
-**PetitPotam** gibi bir coercion primitive kullanarak **aynı** `\\192.168.56.3\share` path'ine karşı işlem yapın. Coerced client privileged ise ve target name local (`localhost` veya local IP/host) olarak belirtilmişse Windows, **NTLM local authentication** gerçekleştirir.
+### <span class="translation-source-anchor" id="2-coerce-a-privileged-service-to-the-same-unc-path"></span>2. Ayrıcalıklı bir hizmeti aynı UNC yoluna yönlendirin
 
-TCP connection yeniden kullanıldığından, privileged NTLM exchange doğrudan gerçek local SMB server'a gitmek yerine attacker SMB service'ine gönderilir.<sup>[[1]](#references)</sup>
+**PetitPotam** gibi bir zorlama tekniğini **aynı** `\\192.168.56.3\share` yoluna karşı kullanın. Zorlanan istemci ayrıcalıklıysa ve hedef adı yerelse (`localhost` veya yerel bir IP/ana bilgisayar adı), Windows **NTLM yerel kimlik doğrulaması** gerçekleştirir.
 
-### 3. Privileged authentication'ı local SMB'ye geri relay edin
+TCP bağlantısı yeniden kullanıldığından, bu ayrıcalıklı NTLM alışverişi doğrudan gerçek yerel SMB sunucusuna gitmek yerine saldırganın SMB hizmetine gider.<sup>[[1]](#references)</sup>
 
-Attacker-controlled SMB service, privileged NTLM exchange'i `ntlmrelayx.py`'ye iletir; bu araç exchange'i makinenin gerçek SMB listener'ına relay eder ve `NT AUTHORITY\SYSTEM` olarak bir session elde eder.<sup>[[1]](#references)</sup>
+### <span class="translation-source-anchor" id="3-relay-the-privileged-authentication-back-to-local-smb"></span>3. Ayrıcalıklı kimlik doğrulamasını yerel SMB'ye geri aktarın
 
-Public writeup'ta kullanılan tipik tooling:<sup>[[1]](#references)</sup>
+Saldırganın denetimindeki SMB hizmeti, ayrıcalıklı NTLM alışverişini `ntlmrelayx.py`'ye iletir; bu araç da alışverişi makinenin gerçek SMB dinleyicisine aktarır ve `NT AUTHORITY\SYSTEM` olarak bir oturum elde eder.<sup>[[1]](#references)</sup>
 
-- Yeniden kullanılan TCP connection üzerinden privileged auth'ı almak için custom port üzerinde `smbserver.py`
-- Yakalanan NTLM'yi local SMB'ye relay etmek için `ntlmrelayx.py`
-- Privileged authentication'ı zorlamak için `PetitPotam.exe` veya başka bir coercion primitive
+Kamuya açık yazıda kullanılan tipik araçlar:<sup>[[1]](#references)</sup>
 
-## Operator notları
+- Yeniden kullanılan TCP bağlantısı üzerinden ayrıcalıklı kimlik doğrulamasını almak için özel bir bağlantı noktasında `smbserver.py`
+- Yakalanan NTLM'yi yerel SMB'ye aktarmak için `ntlmrelayx.py`
+- Ayrıcalıklı kimlik doğrulamasını zorlamak için `PetitPotam.exe` veya başka bir zorlama tekniği
 
-- Bu, generic remote relay trick değil, bir **local privilege escalation** tekniğidir<sup>[[1]](#references)</sup>
-- Attacker-controlled SMB service, share mount için başlangıçta kullanılan **aynı TCP connection** üzerinde privileged authentication'ı işlemelidir<sup>[[1]](#references)</sup>
-- Coerced access **farklı bir share path**'ine ulaşırsa Windows farklı bir connection oluşturabilir ve chain bozulur<sup>[[1]](#references)</sup>
-- Arbitrary-port adımı çalışsa bile SMB signing gereksinimleri relay'i engelleyebilir<sup>[[1]](#references)</sup>
-- Yalnızca Kerberos material'ına sahipseniz veya local NTLM'yi zorlayamıyorsanız bu exact variant yeterli değildir<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="operator-notes"></span>Operatör notları
 
-## Detection and hardening
+- Bu, genel amaçlı bir uzak aktarım numarası değil, **yerel ayrıcalık yükseltme** tekniğidir<sup>[[1]](#references)</sup>
+- Saldırganın denetimindeki SMB hizmeti, ayrıcalıklı kimlik doğrulamasını paylaşımın bağlanması için başlangıçta kullanılan **aynı TCP bağlantısı** üzerinde gerçekleştirmelidir<sup>[[1]](#references)</sup>
+- Zorlanan erişim **farklı bir paylaşım yoluna** ulaşırsa Windows farklı bir bağlantı kurabilir ve zincir kopar<sup>[[1]](#references)</sup>
+- SMB imzalama gereksinimleri, rastgele bağlantı noktası adımı işe yarasa bile aktarımı engelleyebilir<sup>[[1]](#references)</sup>
+- Yalnızca Kerberos materyaline sahipseniz veya yerel NTLM'yi zorlayamıyorsanız bu varyant tek başına yeterli değildir<sup>[[1]](#references)</sup>
 
-- **March 2026 Patch Tuesday** kapsamında yayımlanan **CVE-2026-24294** patch'ini uygulayın<sup>[[4]](#references)</sup>
-- **non-default SMB port** kullanan `net use` veya `New-SmbMapping` işlemlerini izleyin<sup>[[1]](#references)</sup>
-- Workstation veya server'lardan **high TCP port**'lara yapılan olağandışı outbound SMB trafiği için alert oluşturun<sup>[[1]](#references)</sup>
-- **EFSRPC / PetitPotam-style** trigger'lar gibi coercion fırsatlarını inceleyin<sup>[[1]](#references)</sup>
-- Mümkün olan yerlerde SMB signing'i zorunlu kılın; Synacktiv, bunun Windows 11 24H2 üzerinde relay işlemlerini engellediğini özellikle belirtiyor<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="detection-and-hardening"></span>Tespit ve güçlendirme
+
+- **Mart 2026 Yama Salısı** kapsamında **CVE-2026-24294** için yamayı uygulayın<sup>[[4]](#references)</sup>
+- `net use` veya `New-SmbMapping` komutlarının **varsayılan olmayan SMB bağlantı noktalarını** kullandığını izleyin<sup>[[1]](#references)</sup>
+- İş istasyonlarından veya sunuculardan **yüksek TCP bağlantı noktalarına** giden olağandışı SMB trafiği için uyarı oluşturun<sup>[[1]](#references)</sup>
+- **EFSRPC / PetitPotam tarzı** tetikleyiciler gibi kimlik doğrulamayı zorlamaya yönelik fırsatları gözden geçirin<sup>[[1]](#references)</sup>
+- Mümkün olduğunda SMB imzalamayı zorunlu kılın; Synacktiv, bunun Windows 11 24H2'de aktarımlarını özellikle engellediğini belirtiyor<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Synacktiv - Bypassing Windows authentication reflection mitigations for SYSTEM shells - Part 1](https://www.synacktiv.com/en/publications/bypassing-windows-authentication-reflection-mitigations-for-system-shells-part-1.html)
-- [2] [Microsoft Learn - Configure alternative SMB ports for Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ports)
+- [1] [Synacktiv - SYSTEM kabukları için Windows kimlik doğrulaması yansıtma azaltımlarını aşma - 1. Bölüm](https://www.synacktiv.com/en/publications/bypassing-windows-authentication-reflection-mitigations-for-system-shells-part-1.html)
+- [2] [Microsoft Learn - Windows Server 2025 için alternatif SMB bağlantı noktalarını yapılandırma](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ports)
 - [3] [Microsoft Learn - WNetAddConnection4W](https://learn.microsoft.com/en-us/windows/win32/api/winnetwk/nf-winnetwk-wnetaddconnection4w)
 - [4] [MSRC - CVE-2026-24294](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-24294)
 

@@ -1,119 +1,135 @@
-# Kerberos Double Hop Problem
+# <span class="translation-source-anchor" id="kerberos-double-hop-problem"></span>Kerberos Çift Atlama Sorunu
 
 {{#include ../../banners/hacktricks-training.md}}
 
 
 ## <span class="translation-source-anchor" id="introduction"></span>Giriş
 
-Kerberos "Double Hop" problemi, bir saldırganın örneğin **PowerShell**/**WinRM** kullanarak **iki** **hop** üzerinden **Kerberos authentication** kullanmaya çalışmasıyla ortaya çıkar.
+Kerberos kimlik doğrulamasının **iki** **atlama** boyunca kullanılmasıyla ortaya çıkan “Çift Atlama” sorunu; örneğin **PowerShell**/**WinRM** kullanırken görülür.
 
-**Kerberos** üzerinden bir **authentication** gerçekleştiğinde, **credentials** **memory** içinde önbelleğe alınmaz. Bu nedenle mimikatz çalıştırırsanız, kullanıcı process çalıştırıyor olsa bile makinede kullanıcının **credentials** bilgilerini **bulamazsınız**.
+**Kimlik doğrulama** **Kerberos** aracılığıyla gerçekleştiğinde, **kimlik bilgileri** **bellekte** **önbelleğe alınmaz** . Bu nedenle, mimikatz'ı çalıştırırsanız, kullanıcı işlem çalıştırıyor olsa bile makinede kullanıcıya ait **kimlik bilgilerini bulamazsınız** .
 
-Bunun nedeni, Kerberos ile bağlantı kurulurken şu adımların izlenmesidir:<sup>[[1]](#references)</sup>
+Bunun nedeni, Kerberos ile bağlantı kurarken şu adımların izlenmesidir:<sup>[[1]](#references)</sup>
 
-1. User1 **credentials** bilgilerini sağlar ve **domain controller**, User1'a bir Kerberos **TGT** döndürür.
-2. User1, Server1'a **connect** olmak için **TGT** kullanarak bir **service ticket** ister.
-3. User1, **Server1'a connect** olur ve **service ticket** sağlar.
-4. **Server1**, User1'ın **credentials** bilgilerini veya User1'ın **TGT**'sini önbelleğe almış **değildir**. Bu nedenle User1, Server1 üzerinden ikinci bir sunucuya login olmaya çalıştığında **authenticate** olamaz.
+1. User1 kimlik bilgilerini sağlar ve **etki alanı denetleyicisi** , User1'e bir Kerberos **TGT** döndürür.
+2. User1, Server1'e **bağlanmak** için **TGT** 'yi kullanarak bir **hizmet bileti** ister.
+3. User1, **Server1** 'e **bağlanır** ve **hizmet biletini** sağlar.
+4. **Server1** 'de User1'in **kimlik bilgileri** veya User1'in **TGT** 'si önbelleğe alınmış **değildir** . Bu nedenle, Server1'deki User1 ikinci bir sunucuda oturum açmaya çalıştığında **kimlik doğrulaması yapamaz**.
 
-### Unconstrained Delegation
+### <span class="translation-source-anchor" id="unconstrained-delegation"></span>Kısıtlanmamış Yetkilendirme
 
-PC'de **unconstrained delegation** etkinse bu durum gerçekleşmez; çünkü **Server**, kendisine erişen her kullanıcının bir **TGT**'sini **alır**. Ayrıca, unconstrained delegation kullanılıyorsa muhtemelen buradan **Domain Controller'ı compromise** edebilirsiniz.\
-[**unconstrained delegation sayfasında daha fazla bilgi**](unconstrained-delegation.md).
+Bilgisayarda **kısıtlamasız temsilci ataması** etkinse bu durum yaşanmaz; çünkü **Sunucu** , kendisine erişen her kullanıcının **TGT** 'sini **alır** . Ayrıca, kısıtlamasız temsilci ataması kullanılıyorsa, bu yolla **Etki Alanı Denetleyicisini ele geçirebilirsiniz** .\
+[**Kısıtlamasız temsilci ataması sayfasında daha fazla bilgi**](unconstrained-delegation.md).
 
 ### CredSSP
 
-Bu sorunu önlemenin [**notably insecure**](https://docs.microsoft.com/en-us/powershell/module/microsoft.wsman.management/enable-wsmancredssp?view=powershell-7) başka bir yolu **Credential Security Support Provider** kullanmaktır. Microsoft'a göre:
+Bu sorunu çözmenin bir başka, [**belirgin biçimde güvensiz**](https://docs.microsoft.com/en-us/powershell/module/microsoft.wsman.management/enable-wsmancredssp?view=powershell-7) yolu da **Credential Security Support Provider**'dır. Microsoft'un açıklaması:
 
-> CredSSP authentication, kullanıcının credentials bilgilerini local computer'dan remote computer'a delegate eder. Bu uygulama, remote operation'ın security riskini artırır. Remote computer compromise edilirse, credentials bilgileri kendisine iletildiğinde network session'ı kontrol etmek için kullanılabilir.
+> CredSSP kimlik doğrulaması, kullanıcının kimlik bilgilerini yerel bilgisayardan uzak bilgisayara devreder. Bu uygulama, uzak işlemin güvenlik riskini artırır. Uzak bilgisayarın güvenliği ihlal edilirse, kimlik bilgileri ona aktarıldığında bu bilgiler ağ oturumunu denetlemek için kullanılabilir.
 
-Güvenlik endişeleri nedeniyle production systems, sensitive networks ve benzer ortamlarda **CredSSP**'nin devre dışı bırakılması önemle önerilir. **CredSSP**'nin etkin olup olmadığını belirlemek için `Get-WSManCredSSP` komutu çalıştırılabilir. Bu komut, **CredSSP status kontrolü** yapılmasını sağlar ve **WinRM** etkin olduğu sürece remote olarak da çalıştırılabilir.
+Güvenlik kaygıları nedeniyle, üretim sistemlerinde, hassas ağlarda ve benzer ortamlarda **CredSSP** 'nin devre dışı bırakılması önemle tavsiye edilir. **CredSSP** 'nin etkin olup olmadığını belirlemek için `Get-WSManCredSSP` komutu çalıştırılabilir. Bu komut, **CredSSP durumunun denetlenmesini** sağlar ve **WinRM** etkin olduğu sürece uzaktan da çalıştırılabilir.
+
 ```bash
 Invoke-Command -ComputerName bizintel -Credential ta\redsuit -ScriptBlock {
-Get-WSManCredSSP
+    Get-WSManCredSSP
 }
 ```
-### Remote Credential Guard (RCG)
 
-**Remote Credential Guard**, kullanıcının TGT'sini kaynak iş istasyonunda tutarken RDP oturumunun bir sonraki hop'ta yeni Kerberos service ticket'ları istemesine yine de olanak tanır. **Computer Configuration > Administrative Templates > System > Credentials Delegation > Restrict delegation of credentials to remote servers** seçeneğini etkinleştirin ve **Require Remote Credential Guard** seçeneğini belirleyin; ardından CredSSP'ye geri dönmek yerine `mstsc.exe /remoteGuard /v:server1` ile bağlanın.
+### <span class="translation-source-anchor" id="remote-credential-guard-rcg"></span>Uzak Kimlik Bilgisi Koruması (RCG)
 
-Microsoft, **April 2024 cumulative updates** (KB5036896/KB5036899/KB5036894) yayımlanana kadar Windows 11 22H2+ üzerinde çoklu hop erişimi için RCG'yi bozdu. İstemciye ve aracı sunucuya patch uygulayın; aksi takdirde ikinci hop yine başarısız olur.<sup>[[5]](#references)</sup> Hızlı hotfix kontrolü:
+**Uzak Kimlik Bilgisi Koruması** , RDP oturumunun sonraki atlamada yeni Kerberos hizmet biletleri istemesine olanak tanırken kullanıcının TGT'sini kaynak iş istasyonunda tutar. **Bilgisayar Yapılandırması > Yönetim Şablonları > Sistem > Kimlik Bilgisi Temsilcisi > Kimlik bilgilerinin uzak sunuculara temsilci olarak verilmesini kısıtla** ayarını etkinleştirin ve **Uzak Kimlik Bilgisi Koruması'nı zorunlu kıl** seçeneğini belirleyin, ardından CredSSP'ye geri dönmek yerine `mstsc.exe /remoteGuard /v:server1` ile bağlanın.
+
+Microsoft, Windows 11 22H2 ve sonraki sürümlerde çok atlamalı erişim için RCG'yi **Nisan 2024 toplu güncelleştirmelerine** (KB5036896/KB5036899/KB5036894) kadar bozmuştu. İstemciye ve aracı sunucuya yamayı yükleyin; yoksa ikinci atlama yine başarısız olur.<sup>[[5]](#references)</sup> Hızlı düzeltme denetimi:
+
 ```powershell
 ("KB5036896","KB5036899","KB5036894") | ForEach-Object {
-Get-HotFix -Id $_ -ErrorAction SilentlyContinue
+    Get-HotFix -Id $_ -ErrorAction SilentlyContinue
 }
 ```
-Bu build'ler kurulduğunda RDP hop'u, ilk sunucuda yeniden kullanılabilir secret'ları açığa çıkarmadan downstream Kerberos challenge'larını karşılayabilir.
 
-## Workarounds
+Bu derlemeler yüklendiğinde RDP atlaması, ilk sunucuda yeniden kullanılabilir sırları açığa çıkarmadan aşağı akıştaki Kerberos sorgulamalarını karşılayabilir.
 
-### Invoke Command
+## <span class="translation-source-anchor" id="workarounds"></span>Geçici çözümler
 
-Double hop sorununu ele almak için iç içe bir `Invoke-Command` içeren bir yöntem sunulmuştur. Bu yöntem sorunu doğrudan çözmez, ancak özel yapılandırmalara ihtiyaç duymadan bir workaround sağlar. Bu yaklaşım, ilk saldırı makinesinden yürütülen bir PowerShell command'i veya ilk sunucuyla daha önce oluşturulmuş bir PS-Session üzerinden ikincil bir sunucuda bir command (`hostname`) çalıştırmaya olanak tanır. İşlem şu şekilde gerçekleştirilir:<sup>[[2]](#references)</sup>
+### <span class="translation-source-anchor" id="invoke-command"></span>Komutu Çağır
+
+Çift atlama sorununu gidermek için iç içe bir `Invoke-Command` kullanan bir yöntem sunulmuştur. Bu yöntem sorunu doğrudan çözmez, ancak özel yapılandırmalar gerektirmeyen bir geçici çözüm sunar. Bu yaklaşım, ilk saldırı makinesinden yürütülen bir PowerShell komutu veya ilk sunucuyla önceden oluşturulmuş bir PS-Session aracılığıyla ikincil sunucuda (`hostname`) komutunun çalıştırılmasını sağlar. Şu şekilde yapılır:<sup>[[2]](#references)</sup>
+
 ```bash
 $cred = Get-Credential ta\redsuit
 Invoke-Command -ComputerName bizintel -Credential $cred -ScriptBlock {
-Invoke-Command -ComputerName secdev -Credential $cred -ScriptBlock {hostname}
+    Invoke-Command -ComputerName secdev -Credential $cred -ScriptBlock {hostname}
 }
 ```
-Alternatif olarak, ilk sunucuyla bir PS-Session oluşturup `$cred` kullanarak `Invoke-Command` çalıştırmak, görevleri merkezileştirmek için önerilir.
 
-### Register PSSession Configuration
+Alternatif olarak, ilk sunucuyla bir PS-Session kurup görevleri merkezileştirmek için `$cred` kullanarak `Invoke-Command` çalıştırılması önerilir.
 
-double hop sorununu bypass etmek için bir çözüm, `Enter-PSSession` ile birlikte `Register-PSSessionConfiguration` kullanmaktır. Bu yöntem, `evil-winrm`'den farklı bir yaklaşım gerektirir ve double hop sınırlamasından etkilenmeyen bir session kullanılmasına olanak tanır.<sup>[[3]](#references)[[4]](#references)</sup>
+### <span class="translation-source-anchor" id="register-pssession-configuration"></span>PSSession Yapılandırmasını Kaydetme
+
+Çift atlama sorununu aşmanın bir çözümü, `Register-PSSessionConfiguration` komutunu `Enter-PSSession` ile birlikte kullanmayı içerir. Bu yöntem, `evil-winrm`'den farklı bir yaklaşım gerektirir ve çift atlama sınırlamasından etkilenmeyen bir oturum sağlar.<sup>[[3]](#references)[[4]](#references)</sup>
+
 ```bash
 Register-PSSessionConfiguration -Name doublehopsess -RunAsCredential domain_name\username
 Restart-Service WinRM
 Enter-PSSession -ConfigurationName doublehopsess -ComputerName TARGET_PC -Credential domain_name\username
 klist
 ```
-### PortForwarding
 
-Aradaki hedefteki yerel yöneticiler için port forwarding, isteklerin nihai sunucuya gönderilmesini sağlar. `netsh` kullanılarak port forwarding için bir kural eklenebilir; ayrıca yönlendirilen porta izin vermek üzere bir Windows firewall kuralı da eklenebilir.<sup>[[2]](#references)</sup>
+### <span class="translation-source-anchor" id="portforwarding"></span>Bağlantı Noktası Yönlendirme
+
+Aracı hedefteki yerel yöneticiler için bağlantı noktası yönlendirme, isteklerin son sunucuya gönderilmesini sağlar. `netsh` kullanılarak bağlantı noktası yönlendirme kuralının yanı sıra yönlendirilen bağlantı noktasına izin veren bir Windows Güvenlik Duvarı kuralı eklenebilir.<sup>[[2]](#references)</sup>
+
 ```bash
 netsh interface portproxy add v4tov4 listenport=5446 listenaddress=10.35.8.17 connectport=5985 connectaddress=10.35.8.23
 netsh advfirewall firewall add rule name=fwd dir=in action=allow protocol=TCP localport=5446
 ```
+
 #### winrs.exe
 
-`winrs.exe`, WinRM isteklerini iletmek için kullanılabilir; PowerShell monitoring bir endişeyse potansiyel olarak daha az tespit edilebilir bir seçenek sunar.<sup>[[2]](#references)</sup> Aşağıdaki komut kullanımını gösterir:
+WinRM isteklerini yönlendirmek için `winrs.exe` kullanılabilir; PowerShell izlemesi endişe kaynağıysa bu, tespit edilmesi daha zor bir seçenek olabilir.<sup>[[2]](#references)</sup> Aşağıdaki komut kullanımını gösterir:
+
 ```bash
 winrs -r:http://bizintel:5446 -u:ta\redsuit -p:2600leet hostname
 ```
+
 ### OpenSSH
 
-İlk sunucuya OpenSSH yüklemek, özellikle jump box senaryolarında kullanışlı olan double-hop sorununa yönelik bir geçici çözüm sağlar. Bu yöntem, OpenSSH for Windows'ın CLI üzerinden yüklenmesini ve yapılandırılmasını gerektirir. Password Authentication ile yapılandırıldığında, aracı sunucunun kullanıcı adına bir TGT almasına olanak tanır.<sup>[[2]](#references)</sup>
+İlk sunucuya OpenSSH yüklemek, özellikle atlama kutusu senaryolarında kullanışlı olan çift atlama sorununa yönelik bir geçici çözüm sağlar. Bu yöntem, OpenSSH for Windows'ın komut satırı üzerinden yüklenmesini ve kurulumunu gerektirir. Parola Kimlik Doğrulaması için yapılandırıldığında, aracı sunucunun kullanıcı adına bir TGT almasını sağlar.<sup>[[2]](#references)</sup>
 
-#### OpenSSH Installation Steps
+#### <span class="translation-source-anchor" id="openssh-installation-steps"></span>OpenSSH Yükleme Adımları
 
-1. En güncel OpenSSH sürümünün zip dosyasını indirin ve hedef sunucuya taşıyın.
-2. Zip dosyasını açın ve `Install-sshd.ps1` script'ini çalıştırın.
-3. 22 numaralı portu açmak için bir firewall kuralı ekleyin ve SSH servislerinin çalıştığını doğrulayın.
+1. En son OpenSSH sürümünün zip dosyasını indirin ve hedef sunucuya taşıyın.
+2. Dosyaları çıkarın ve `Install-sshd.ps1` betiğini çalıştırın.
+3. 22 numaralı bağlantı noktasını açmak için bir güvenlik duvarı kuralı ekleyin ve SSH hizmetlerinin çalıştığını doğrulayın.
 
-`Connection reset` hatalarını çözmek için, OpenSSH dizininde everyone kullanıcısına okuma ve çalıştırma erişimi vermek üzere izinlerin güncellenmesi gerekebilir.
+`Connection reset` hatalarını çözmek için OpenSSH dizininde herkese okuma ve yürütme erişimi vermek üzere izinlerin güncellenmesi gerekebilir.
+
 ```bash
 icacls.exe "C:\Users\redsuit\Documents\ssh\OpenSSH-Win64" /grant Everyone:RX /T
 ```
-### LSA Whisperer CacheLogon (Gelişmiş)
 
-**LSA Whisperer** (2024), yeni bir oturum oluşturmak yerine mevcut bir *network logon* oturumuna bilinen bir NT hash'i yerleştirmenizi sağlayan `msv1_0!CacheLogon` package çağrısını açığa çıkarır. WinRM/PowerShell'in hop #1 üzerinde zaten açtığı logon session'a hash'i enjekte ederek bu host'un açık kimlik bilgilerini depolamadan veya ek 4624 event'leri oluşturmadan hop #2'ye authenticate olmasını sağlayabilirsiniz.<sup>[[6]](#references)</sup>
+### <span class="translation-source-anchor" id="lsa-whisperer-cachelogon-advanced"></span>LSA Whisperer CacheLogon (Gelişmiş)
 
-1. LSASS içinde code execution elde edin (PPL'yi devre dışı bırakarak/kötüye kullanarak veya kontrol ettiğiniz bir lab VM'sinde çalıştırarak).
-2. Logon session'ları enumerate edin (ör. `lsa.exe sessions`) ve remoting context'inize karşılık gelen LUID'yi alın.
-3. NT hash'i önceden hesaplayıp `CacheLogon`'a verin, ardından işiniz bittiğinde temizleyin.
+**LSA Whisperer** (2024), yeni bir oturum oluşturmak için `LogonUser` kullanmak yerine mevcut bir *ağ oturum açma* oturumuna bilinen bir NT karması ekleyebilmeniz için `msv1_0!CacheLogon` paket çağrısını kullanıma açar. Karmayı WinRM/PowerShell'in 1. atlamada zaten açtığı oturum açma oturumuna enjekte ederek bu ana bilgisayarın açık kimlik bilgilerini depolamadan veya ek 4624 olayları oluşturmadan 2. atlamada kimlik doğrulaması yapmasını sağlayabilirsiniz.<sup>[[6]](#references)</sup>
+
+1. LSASS içinde kod yürütme elde edin (PPL'yi devre dışı bırakın/kötüye kullanın veya kontrol ettiğiniz bir laboratuvar VM'sinde çalıştırın).
+2. Oturum açma oturumlarını listeleyin (ör. `lsa.exe sessions`) ve uzaktan bağlantı bağlamınıza karşılık gelen LUID'yi alın.
+3. NT karmasını önceden hesaplayıp `CacheLogon`'a verin, işiniz bitince de temizleyin.
+
 ```powershell
 lsa.exe cachelogon --session 0x3e4 --domain ta --username redsuit --nthash a7c5480e8c1ef0ffec54e99275e6e0f7
 lsa.exe cacheclear --session 0x3e4
 ```
-Cache seed işleminden sonra hop #1 üzerinden `Invoke-Command`/`New-PSSession` komutlarını yeniden çalıştırın: LSASS, ikinci hop için Kerberos/NTLM challenge'larını karşılamak üzere inject edilmiş hash'i yeniden kullanacak ve double hop kısıtlamasını sorunsuz şekilde bypass edecektir. Bunun karşılığında daha yoğun telemetry (LSASS içinde code execution) oluşur; bu nedenle CredSSP/RCG kullanımının yasak olduğu, sürtünmenin yüksek olduğu ortamlar için saklayın.
+
+Önbelleğe karmayı ekledikten sonra 1. atlamadan `Invoke-Command`/`New-PSSession` komutunu yeniden çalıştırın: LSASS, ikinci atlamaya yönelik Kerberos/NTLM sorgularını karşılamak için enjekte edilen karmayı yeniden kullanarak çift atlama kısıtlamasını kolayca aşar. Bunun karşılığında daha yoğun telemetri (LSASS içinde kod yürütme) oluşur; bu nedenle bu yöntemi CredSSP/RCG'nin yasak olduğu, kısıtlamaların yoğun olduğu ortamlara saklayın.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Understanding Kerberos Double Hop - Microsoft Community Hub](https://techcommunity.microsoft.com/t5/ask-the-directory-services-team/understanding-kerberos-double-hop/ba-p/395463?lightbox-message-images-395463=102145i720503211E78AC20)
-- [2] [Kerberos Double-Hop Workarounds](https://posts.slayerlabs.com/double-hop/)
-- [3] [Another solution to multi-hop PowerShell remoting](https://learn.microsoft.com/en-gb/archive/blogs/sergey_babkins_blog/another-solution-to-multi-hop-powershell-remoting)
-- [4] [Solve the PowerShell multi-hop problem without using CredSSP](https://4sysops.com/archives/solve-the-powershell-multi-hop-problem-without-using-credssp/)
-- [5] [April 9, 2024—KB5036896 (OS Build 17763.5696)](https://support.microsoft.com/en-au/topic/april-9-2024-kb5036896-os-build-17763-5696-efb580f1-2ce4-4695-b76c-d2068a00fb92)
+- [1] [Kerberos Çift Atlamasını Anlama - Microsoft Community Hub](https://techcommunity.microsoft.com/t5/ask-the-directory-services-team/understanding-kerberos-double-hop/ba-p/395463?lightbox-message-images-395463=102145i720503211E78AC20)
+- [2] [Kerberos Çift Atlama Geçici Çözümleri](https://posts.slayerlabs.com/double-hop/)
+- [3] [Çok atlamalı PowerShell uzaktan bağlantısı için başka bir çözüm](https://learn.microsoft.com/en-gb/archive/blogs/sergey_babkins_blog/another-solution-to-multi-hop-powershell-remoting)
+- [4] [CredSSP kullanmadan PowerShell çok atlama sorununu çözme](https://4sysops.com/archives/solve-the-powershell-multi-hop-problem-without-using-credssp/)
+- [5] [9 Nisan 2024—KB5036896 (İS Derlemesi 17763.5696)](https://support.microsoft.com/en-au/topic/april-9-2024-kb5036896-os-build-17763-5696-efb580f1-2ce4-4695-b76c-d2068a00fb92)
 - [6] [LSA Whisperer](https://specterops.io/blog/2024/04/17/lsa-whisperer/)
 
 {{#include ../../banners/hacktricks-training.md}}

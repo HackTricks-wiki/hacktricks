@@ -1,174 +1,174 @@
-# Windows Service Triggers: Enumeration and Abuse
+# <span class="translation-source-anchor" id="windows-service-triggers-enumeration-and-abuse"></span>Windows Hizmet Tetikleyicileri: Listeleme ve Kötüye Kullanım
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Windows Service Triggers, bir koşul gerçekleştiğinde (ör. bir IP adresi kullanılabilir olduğunda, bir named pipe bağlantısı denenğinde veya bir ETW event yayımlandığında) Service Control Manager'ın (SCM) bir service'i başlatmasını/durdurmasını sağlar. Hedef service üzerinde SERVICE_START haklarına sahip olmasanız bile trigger'ını tetikleyerek service'i başlatabilirsiniz.<sup>[[1]](#references)</sup>
+Windows Hizmet Tetikleyicileri, bir koşul gerçekleştiğinde (ör. bir IP adresinin kullanılabilir hâle gelmesi, adlandırılmış bir kanal bağlantısı girişiminde bulunulması veya bir ETW olayının yayımlanması) Service Control Manager'ın (SCM) bir hizmeti başlatmasını/durdurmasını sağlar. Hedef hizmet üzerinde SERVICE_START haklarına sahip olmasanız bile tetikleyicisini ateşleyerek hizmeti başlatmanız mümkün olabilir.<sup>[[1]](#references)</sup>
 
-Bu sayfa, saldırganlar için kullanışlı enumeration yöntemlerine ve yaygın trigger'ları etkinleştirmenin düşük zahmetli yollarına odaklanır.
+Bu sayfada, saldırganların işine yarayan listeleme yöntemlerine ve yaygın tetikleyicileri kolayca etkinleştirme yollarına odaklanılıyor.
 
-> İpucu: Yetkili bir yerleşik service'i (ör. RemoteRegistry, WebClient/WebDAV, EFS) başlatmak, yeni RPC/named-pipe listener'larını açığa çıkarabilir ve daha ileri abuse zincirlerinin önünü açabilir.
+> İpucu: Ayrıcalıklı, yerleşik bir hizmeti (ör. RemoteRegistry, WebClient/WebDAV, EFS) başlatmak yeni RPC/adlandırılmış kanal dinleyicilerini açığa çıkarabilir ve başka kötüye kullanım zincirlerinin önünü açabilir.
 
-## Service Triggers Enumeration
+## <span class="translation-source-anchor" id="enumerating-service-triggers"></span>Hizmet Tetikleyicilerini Listeleme
 
-- sc.exe (local)
-- Bir service'in trigger'larını listeleme: `sc.exe qtriggerinfo <ServiceName>`
-- Registry (local)
-- Trigger'lar şurada bulunur: `HKLM\SYSTEM\CurrentControlSet\Services\<ServiceName>\TriggerInfo`
-- Recursive olarak dump etme: `reg query HKLM\SYSTEM\CurrentControlSet\Services\<ServiceName>\TriggerInfo /s`
-- Win32 API (local)
-- SERVICE_CONFIG_TRIGGER_INFO (8) ile SERVICE_TRIGGER_INFO bilgisini almak için QueryServiceConfig2 çağrılır.
-- Docs: QueryServiceConfig2[W/A] ve SERVICE_TRIGGER/SERVICE_TRIGGER_SPECIFIC_DATA<sup>[[2]](#references)</sup>
-- MS-SCMR üzerinden RPC (remote)
-- SCM, MS-SCMR kullanılarak trigger bilgilerini almak üzere remote olarak sorgulanabilir. TrustedSec’in Titanis aracı bunu sunar: `Scm.exe qtriggers`.
-- Impacket, msrpc MS-SCMR içindeki yapıları tanımlar; bunları kullanarak remote query uygulayabilirsiniz.<sup>[[1]](#references)[[3]](#references)[[4]](#references)</sup>
-- PowerShell (bulk enumeration)
-- `TriggerInfo` key'i sunan her service'i hızlıca listeleme:
-```powershell
-Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Services' |
-Where-Object { Test-Path "$($_.PSPath)\TriggerInfo" } |
-ForEach-Object { sc.exe qtriggerinfo $_.PSChildName }
-```
-- PowerShell (programmatic)
-- James Forshaw'ın `NtObjectManager` module'ü, `sc.exe` output'unu scrape etmeden trigger metadata'sını parse etmek için `Get-Win32ServiceTrigger` sunar.
+- sc.exe (yerel)
+  - Bir hizmetin tetikleyicilerini listeleyin: `sc.exe qtriggerinfo <ServiceName>`
+- Kayıt Defteri (yerel)
+  - Tetikleyiciler şu konumda bulunur: `HKLM\SYSTEM\CurrentControlSet\Services\<ServiceName>\TriggerInfo`
+  - Özyinelemeli olarak dökün: `reg query HKLM\SYSTEM\CurrentControlSet\Services\<ServiceName>\TriggerInfo /s`
+- Win32 API (yerel)
+  - SERVICE_TRIGGER_INFO'yu almak için SERVICE_CONFIG_TRIGGER_INFO (8) ile QueryServiceConfig2 çağrısını yapın.
+    - Belgeler: QueryServiceConfig2[W/A] ve SERVICE_TRIGGER/SERVICE_TRIGGER_SPECIFIC_DATA<sup>[[2]](#references)</sup>
+- MS‑SCMR üzerinden RPC (uzak)
+  - SCM, MS‑SCMR kullanılarak tetikleyici bilgilerini almak için uzaktan sorgulanabilir. TrustedSec'in Titanis aracı bunu sunar: `Scm.exe qtriggers`.
+  - Impacket, msrpc MS-SCMR içindeki yapıları tanımlar; bunları kullanarak uzak sorgu uygulayabilirsiniz.<sup>[[1]](#references)[[3]](#references)[[4]](#references)</sup>
+- PowerShell (toplu listeleme)
+  - `TriggerInfo` anahtarını açığa çıkaran tüm hizmetleri hızla listeleyin:
+    ```powershell
+    Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Services' |
+      Where-Object { Test-Path "$($_.PSPath)\TriggerInfo" } |
+      ForEach-Object { sc.exe qtriggerinfo $_.PSChildName }
+    ```
+- PowerShell (programatik)
+  - James Forshaw'ın `NtObjectManager` modülü, tetikleyici meta verilerini `sc.exe` çıktısını ayrıştırmadan incelemek için `Get-Win32ServiceTrigger` işlevini sunar.
 
-## High-Value Trigger Types and How to Activate Them
+## <span class="translation-source-anchor" id="high-value-trigger-types-and-how-to-activate-them"></span>Yüksek Değerli Tetikleyici Türleri ve Bunları Etkinleştirme Yöntemleri
 
-### Network Endpoint Triggers
+### <span class="translation-source-anchor" id="network-endpoint-triggers"></span>Ağ Uç Noktası Tetikleyicileri
 
-Bunlar, bir client IPC endpoint ile iletişim kurmayı denediğinde bir service'i başlatır. SCM, client gerçekten bağlanabilmeden önce service'i otomatik olarak başlatacağından low-priv user'lar için kullanışlıdır.<sup>[[1]](#references)</sup>
+Bunlar, bir istemci IPC uç noktasına erişmeye çalıştığında hizmeti başlatır. SCM, istemciniz gerçekten bağlanamadan önce hizmeti otomatik başlattığından, düşük ayrıcalıklı kullanıcılar için kullanışlıdır.<sup>[[1]](#references)</sup>
 
-- Named pipe trigger
-- Davranış: \\.\pipe\<PipeName> adresine yapılan bir client connection attempt, dinlemeye başlayabilmesi için SCM'nin service'i başlatmasına neden olur.
-- Activation (PowerShell):
-```powershell
-$pipe = new-object System.IO.Pipes.NamedPipeClientStream('.', 'PipeNameFromTrigger', [System.IO.Pipes.PipeDirection]::InOut)
-try { $pipe.Connect(1000) } catch {}
-$pipe.Dispose()
-```
-- Internals note: named-pipe trigger'ları, kayıtlı trigger pipe name'lerine yönelik open işlemlerini izleyen bir filesystem minifilter olan `npsvctrig.sys` tarafından desteklenir. Bu nedenle open attempt, service'in kendisi pipe'ı oluşturup dinlemeye başlamadan önce bile service'i başlatabilir.<sup>[[5]](#references)</sup>
-- Ayrıca bkz.: Start sonrası abuse için Named Pipe Client Impersonation.
+- Adlandırılmış kanal tetikleyicisi
+  - Davranış: \\.\pipe\<PipeName> adresine yönelik bir istemci bağlantı girişimi, SCM'nin hizmeti başlatmasına ve hizmetin dinlemeye başlamasına neden olur.
+  - Etkinleştirme (PowerShell):
+    ```powershell
+    $pipe = new-object System.IO.Pipes.NamedPipeClientStream('.', 'PipeNameFromTrigger', [System.IO.Pipes.PipeDirection]::InOut)
+    try { $pipe.Connect(1000) } catch {}
+    $pipe.Dispose()
+    ```
+  - İç işleyiş notu: Adlandırılmış kanal tetikleyicileri, kayıtlı tetikleyici kanal adlarına yönelik açma girişimlerini izleyen bir dosya sistemi minifiltresi olan `npsvctrig.sys` tarafından desteklenir. Bu nedenle, hizmet kanalı kendisi oluşturmadan/dinlemeye başlamadan önce bile açma girişimi hizmeti başlatabilir.<sup>[[5]](#references)</sup>
+  - Ayrıca bkz.: Başlatma sonrası kötüye kullanım için Adlandırılmış Kanal İstemci Kimliğine Bürünmesi.
 
-- RPC endpoint trigger (Endpoint Mapper)
-- Davranış: Service ile ilişkilendirilmiş bir interface UUID'si için Endpoint Mapper'ın (EPM, TCP/135) sorgulanması, endpoint'ini register edebilmesi için SCM'nin service'i başlatmasına neden olur.
-- Activation (Impacket):
-```bash
-# Queries local EPM; replace UUID with the service interface GUID
-python3 rpcdump.py @127.0.0.1 -uuid <INTERFACE-UUID>
-```
+- RPC uç noktası tetikleyicisi (Uç Nokta Eşleyicisi)
+  - Davranış: Uç Nokta Eşleyicisi'nde (EPM, TCP/135), bir hizmetle ilişkilendirilmiş arayüz UUID'sini sorgulamak, SCM'nin hizmeti başlatıp uç noktasını kaydetmesini sağlar.
+  - Etkinleştirme (Impacket):
+    ```bash
+    # Queries local EPM; replace UUID with the service interface GUID
+    python3 rpcdump.py @127.0.0.1 -uuid <INTERFACE-UUID>
+    ```
 
-### Custom (ETW) Triggers
+### <span class="translation-source-anchor" id="custom-etw-triggers"></span>Özel (ETW) Tetikleyiciler
 
-Bir service, bir ETW provider/event'e bağlı bir trigger register edebilir. Ek filter'lar (keyword/level/binary/string) yapılandırılmamışsa, bu provider'dan gelen herhangi bir event service'i başlatır.<sup>[[1]](#references)</sup>
+Bir hizmet, bir ETW sağlayıcısına/olayına bağlı bir tetikleyici kaydedebilir. Ek filtreler (anahtar sözcük/düzey/ikili dizi/dize) yapılandırılmamışsa, bu sağlayıcıdan gelen herhangi bir olay hizmeti başlatır.<sup>[[1]](#references)</sup>
 
-- Örnek (WebClient/WebDAV): provider {22B6D684-FA63-4578-87C9-EFFCBE6643C7}<sup>[[6]](#references)</sup>
-- Trigger'ı listeleme: `sc.exe qtriggerinfo webclient`
-- Provider'ın register edildiğini doğrulama: `logman query providers | findstr /I 22b6d684-fa63-4578-87c9-effcbe6643c7`
-- Eşleşen event'leri emit etmek genellikle bu provider'a log yazan bir code gerektirir; filter yoksa herhangi bir event yeterlidir.
-- Provider'ı fire etmek için minimal C shape (ek ETW filter'ları yapılandırılmadığında):
-```c
-GUID g = {0x22B6D684,0xFA63,0x4578,{0x87,0xC9,0xEF,0xFC,0xBE,0x66,0x43,0xC7}};
-REGHANDLE h; EVENT_DESCRIPTOR d;
-EventRegister(&g, NULL, NULL, &h);
-EventDescCreate(&d, 1, 0, 0, 4, 0, 0, 0);
-EventWrite(h, &d, 0, NULL);
-EventUnregister(h);
-```
+- Örnek (WebClient/WebDAV): sağlayıcı {22B6D684-FA63-4578-87C9-EFFCBE6643C7}<sup>[[6]](#references)</sup>
+  - Tetikleyiciyi listele: `sc.exe qtriggerinfo webclient`
+  - Sağlayıcının kayıtlı olduğunu doğrula: `logman query providers | findstr /I 22b6d684-fa63-4578-87c9-effcbe6643c7`
+  - Eşleşen olayları yayımlamak genellikle bu sağlayıcıya günlük yazan kod gerektirir; filtre yoksa herhangi bir olay yeterlidir.
+  - Sağlayıcıyı tetiklemek için asgari C kalıbı (ek ETW filtresi yapılandırılmadığında):
+    ```c
+    GUID g = {0x22B6D684,0xFA63,0x4578,{0x87,0xC9,0xEF,0xFC,0xBE,0x66,0x43,0xC7}};
+    REGHANDLE h; EVENT_DESCRIPTOR d;
+    EventRegister(&g, NULL, NULL, &h);
+    EventDescCreate(&d, 1, 0, 0, 4, 0, 0, 0);
+    EventWrite(h, &d, 0, NULL);
+    EventUnregister(h);
+    ```
 
-### Group Policy Triggers
+### <span class="translation-source-anchor" id="group-policy-triggers"></span>Grup İlkesi Tetikleyicileri
 
-Alt türler: Machine/User. İlgili policy'nin bulunduğu domain-joined host'larda trigger boot sırasında çalışır. `gpupdate` tek başına değişiklik olmadan trigger'ı çalıştırmaz, ancak:<sup>[[1]](#references)</sup>
+Alt türler: Bilgisayar/Kullanıcı. İlgili ilkenin bulunduğu etki alanına katılmış ana makinelerde tetikleyici önyükleme sırasında çalışır. `gpupdate` tek başına, değişiklik yoksa tetikleyiciyi çalıştırmaz; ancak:<sup>[[1]](#references)</sup>
 
-- Activation: `gpupdate /force`
-- İlgili policy type mevcutsa bu işlem trigger'ın fire etmesini ve service'i başlatmasını güvenilir şekilde sağlar.
+- Etkinleştirme: `gpupdate /force`
+  - İlgili ilke türü mevcutsa bu işlem, tetikleyicinin çalışmasını ve hizmeti başlatmasını güvenilir biçimde sağlar.
 
-### IP Address Available
+### <span class="translation-source-anchor" id="ip-address-available"></span>IP Adresi Kullanılabilir
 
-İlk IP alındığında (veya son IP kaybedildiğinde) fire olur. Genellikle boot sırasında trigger edilir.<sup>[[1]](#references)</sup>
+İlk IP alındığında (veya son IP kaybedildiğinde) çalışır. Genellikle önyükleme sırasında tetiklenir.<sup>[[1]](#references)</sup>
 
-- Activation: Örneğin bağlantıyı yeniden tetiklemek için connectivity'yi değiştirin:
-```cmd
-netsh interface set interface name="Ethernet" admin=disabled
-netsh interface set interface name="Ethernet" admin=enabled
-```
+- Etkinleştirme: Yeniden tetiklemek için bağlantıyı değiştirin; örneğin:
+  ```cmd
+  netsh interface set interface name="Ethernet" admin=disabled
+  netsh interface set interface name="Ethernet" admin=enabled
+  ```
 
-### Device Interface Arrival
+### <span class="translation-source-anchor" id="device-interface-arrival"></span>Aygıt Arayüzünün Gelişi
 
-Eşleşen bir device interface geldiğinde bir service'i başlatır. Herhangi bir data item belirtilmemişse, trigger subtype GUID'siyle eşleşen herhangi bir device trigger'ı fire eder. Boot sırasında ve hot-plug gerçekleştiğinde değerlendirilir.<sup>[[1]](#references)</sup>
+Eşleşen bir aygıt arayüzü geldiğinde hizmeti başlatır. Veri öğesi belirtilmemişse tetikleyici alt türü GUID'siyle eşleşen herhangi bir aygıt tetikleyiciyi çalıştırır. Önyükleme sırasında ve aygıt takıldığında değerlendirilir.<sup>[[1]](#references)</sup>
 
-- Activation: Trigger subtype tarafından belirtilen class/hardware ID ile eşleşen bir device'ı (physical veya virtual) bağlayın/takın.
+- Etkinleştirme: Tetikleyici alt türünde belirtilen sınıf/donanım kimliğiyle eşleşen bir aygıtı (fiziksel veya sanal) bağlayın/takın.
 
-### Domain Join State
+### <span class="translation-source-anchor" id="domain-join-state"></span>Etki Alanına Katılma Durumu
 
-Kafa karıştırıcı MSDN wording'ine rağmen bu, boot sırasında domain state'i değerlendirir:<sup>[[1]](#references)</sup>
-- DOMAIN_JOIN_GUID → domain-joined ise service'i başlatır
-- DOMAIN_LEAVE_GUID → yalnızca domain-joined DEĞİLSE service'i başlatır
+MSDN’deki kafa karıştırıcı ifadeye rağmen bu, önyükleme sırasında etki alanı durumunu değerlendirir:<sup>[[1]](#references)</sup>
+- DOMAIN_JOIN_GUID → etki alanına katılmışsa hizmeti başlatır
+- DOMAIN_LEAVE_GUID → yalnızca etki alanına KATILMAMIŞSA hizmeti başlatır
 
-### System State Change – WNF (undocumented)
+### <span class="translation-source-anchor" id="system-state-change--wnf-undocumented"></span>Sistem Durumu Değişikliği – WNF (belgelenmemiş)
 
-Bazı service'ler undocumented WNF-based trigger'lar kullanır (SERVICE_TRIGGER_TYPE 0x7). Activation, ilgili WNF state'in publish edilmesini gerektirir; ayrıntılar state name'e bağlıdır. Araştırma arka planı: Windows Notification Facility internals.
+Bazı hizmetler, WNF tabanlı belgelenmemiş tetikleyiciler kullanır (SERVICE_TRIGGER_TYPE 0x7). Etkinleştirme, ilgili WNF durumunun yayımlanmasını gerektirir; ayrıntılar durum adına bağlıdır. Arka plan bilgisi için: Windows Bildirim Tesisi’nin iç işleyişi.
 
-### Aggregate Service Triggers (undocumented)
+### <span class="translation-source-anchor" id="aggregate-service-triggers-undocumented"></span>Toplu Hizmet Tetikleyicileri (belgelenmemiş)
 
-Windows 11'de bazı service'lerde (ör. CDPSvc) gözlemlenir. Aggregated configuration şurada saklanır:
+Windows 11’de bazı hizmetlerde (ör. CDPSvc) gözlemlenmiştir. Toplu yapılandırma şurada depolanır:
 
 - HKLM\SYSTEM\CurrentControlSet\Control\ServiceAggregatedEvents
 
-Bir service'in Trigger value'su bir GUID'dir; bu GUID'ye sahip subkey, aggregated event'i tanımlar. Constituent event'lerden herhangi birinin trigger edilmesi service'i başlatır.<sup>[[1]](#references)</sup>
+Bir hizmetin Trigger değeri bir GUID’dir; bu GUID’yi taşıyan alt anahtar, toplu olayı tanımlar. Bileşen olaylardan herhangi birinin tetiklenmesi hizmeti başlatır.<sup>[[1]](#references)</sup>
 
-### Firewall Port Event (quirks and DoS risk)
+### <span class="translation-source-anchor" id="firewall-port-event-quirks-and-dos-risk"></span>Güvenlik Duvarı Bağlantı Noktası Olayı (tuhaflıklar ve DoS riski)
 
-Belirli bir port/protocol kapsamındaki bir trigger'ın yalnızca belirtilen portta değil, herhangi bir firewall rule değişikliğinde (disable/delete/add) başlatıldığı gözlemlenmiştir. Daha da kötüsü, protocol belirtilmeden bir port yapılandırmak reboot'lar boyunca BFE startup'ını bozabilir; bu da birçok service failure'ına ve firewall management'ın bozulmasına yol açar. Son derece dikkatli kullanın.<sup>[[1]](#references)</sup>
+Belirli bir bağlantı noktası/protokolle sınırlandırılmış bir tetikleyicinin, yalnızca belirtilen bağlantı noktasında değil, herhangi bir güvenlik duvarı kuralı değişikliğinde (devre dışı bırakma/silme/ekleme) devreye girdiği gözlemlenmiştir. Daha da kötüsü, protokol belirtmeden bir bağlantı noktası yapılandırmak, yeniden başlatmalar boyunca BFE’nin başlatılmasını bozabilir; bu da zincirleme biçimde birçok hizmetin başarısız olmasına ve güvenlik duvarı yönetiminin aksamasına yol açabilir. Son derece dikkatli kullanın.<sup>[[1]](#references)</sup>
 
-## Practical Workflow
+## <span class="translation-source-anchor" id="practical-workflow"></span>Uygulamalı İş Akışı
 
-1) İlgilenilen service'lerde trigger'ları enumerate edin (RemoteRegistry, WebClient, EFS, …):
+1) İlgi çekici hizmetlerdeki tetikleyicileri listeleyin (RemoteRegistry, WebClient, EFS, …):
 - `sc.exe qtriggerinfo <Service>`
 - `reg query HKLM\SYSTEM\CurrentControlSet\Services\<Service>\TriggerInfo /s`
 
-2) Bir Network Endpoint trigger mevcutsa:
-- Named pipe → \\.\pipe\<PipeName> adresine client open denemesi yapın
-- RPC endpoint → interface UUID için bir Endpoint Mapper lookup gerçekleştirin
+2) Bir Ağ Uç Noktası tetikleyicisi varsa:
+- Adlandırılmış kanal → \\.\pipe\<PipeName> için istemci açma girişiminde bulunun
+- RPC uç noktası → arabirim UUID’si için bir Uç Nokta Eşleyicisi araması gerçekleştirin
 
-3) Bir ETW trigger mevcutsa:
-- `sc.exe qtriggerinfo` ile provider ve filter'ları kontrol edin; filter yoksa bu provider'dan gelen herhangi bir event service'i başlatır
+3) Bir ETW tetikleyicisi varsa:
+- `sc.exe qtriggerinfo` ile sağlayıcıyı ve filtreleri denetleyin; filtre yoksa bu sağlayıcıdan gelen herhangi bir olay hizmeti başlatır
 
-4) Group Policy/IP/Device/Domain trigger'ları için:
-- Environmental lever'ları kullanın: `gpupdate /force`, NIC'leri toggle etme, device'ları hot-plug etme vb.
+4) Grup İlkesi/IP/Aygıt/Etki Alanı tetikleyicileri için:
+- Ortam değişkenlerini kullanın: `gpupdate /force`, NIC’leri açıp kapatma, aygıtları takıp çıkarma vb.
 
-## Related
+## <span class="translation-source-anchor" id="related"></span>İlgili
 
-- Bir Named Pipe trigger üzerinden privileged bir service'i başlattıktan sonra onu impersonate edebilirsiniz:
+- Adlandırılmış Boru tetikleyicisi aracılığıyla ayrıcalıklı bir hizmeti başlattıktan sonra, bu hizmeti taklit edebilirsiniz:
 
 {{#ref}}
 named-pipe-client-impersonation.md
 {{#endref}}
 
-## Quick command recap
+## <span class="translation-source-anchor" id="quick-command-recap"></span>Komutların hızlı özeti
 
-- Trigger'ları listeleme (local): `sc.exe qtriggerinfo <Service>`
-- Registry görünümü: `reg query HKLM\SYSTEM\CurrentControlSet\Services\<Service>\TriggerInfo /s`
+- Tetikleyicileri listele (yerel): `sc.exe qtriggerinfo <Service>`
+- Kayıt Defteri görünümü: `reg query HKLM\SYSTEM\CurrentControlSet\Services\<Service>\TriggerInfo /s`
 - Win32 API: `QueryServiceConfig2(..., SERVICE_CONFIG_TRIGGER_INFO, ...)`
-- RPC remote (Titanis): `Scm.exe qtriggers`
-- ETW provider check (WebClient): `logman query providers | findstr /I 22b6d684-fa63-4578-87c9-effcbe6643c7`
+- Uzak RPC (Titanis): `Scm.exe qtriggers`
+- ETW sağlayıcısı denetimi (WebClient): `logman query providers | findstr /I 22b6d684-fa63-4578-87c9-effcbe6643c7`
 
-## Gotchas / Operator Notes
+## <span class="translation-source-anchor" id="gotchas--operator-notes"></span>Dikkat Edilecekler / Operatör Notları
 
-- Önce `sc.exe qc <Service>` ile service start type'ını kontrol edin. `DISABLED` ise trigger'ı fire etmek yeterli değildir; önce configuration'ı değiştirmenin bir yolunu bulmanız gerekir.
-- Trigger-start service'ler idle hâle geldikten sonra tekrar stop olabilir. Follow-on action kısa ömürlü bir listener'a (RPC/named pipe/WebDAV) bağlıysa trigger'layın ve hemen consume edin.
-- `sc.exe qtriggerinfo`, her undocumented trigger type'ını tam olarak anlayamaz. Daha yeni Windows build'lerindeki aggregate trigger'lar için backing GUID'yi ve constituent event'leri `HKLM\SYSTEM\CurrentControlSet\Control\ServiceAggregatedEvents` içinde doğrulayın.
+- Önce hizmetin başlatma türünü `sc.exe qc <Service>` ile denetleyin. Tür `DISABLED` ise tetikleyiciyi çalıştırmak yeterli değildir; önce yapılandırmayı değiştirecek bir yol bulmanız gerekir.
+- Tetikleyiciyle başlatılan hizmetler, boşta kaldıktan sonra yeniden durabilir. Sonraki işleminiz kısa ömürlü bir dinleyiciye (RPC/adlandırılmış boru/WebDAV) bağlıysa, tetikleyip hemen kullanın.
+- `sc.exe qtriggerinfo`, belgelenmemiş tüm tetikleyici türlerini tam olarak anlayamaz. Daha yeni Windows sürümlerindeki toplu tetikleyiciler için, `HKLM\SYSTEM\CurrentControlSet\Control\ServiceAggregatedEvents` içindeki destekleyici GUID'yi ve bileşen olayları doğrulayın.
 
-## Detection and Hardening Notes
+## <span class="translation-source-anchor" id="detection-and-hardening-notes"></span>Tespit ve Güçlendirme Notları
 
-- Service'ler genelinde TriggerInfo için baseline oluşturun ve audit gerçekleştirin. Ayrıca aggregate trigger'lar için HKLM\SYSTEM\CurrentControlSet\Control\ServiceAggregatedEvents'i inceleyin.
-- Privileged service UUID'leri için şüpheli EPM lookup'larını ve service start'larından önce gerçekleşen named-pipe connection attempt'lerini izleyin.
-- Service trigger'larını kimin değiştirebileceğini kısıtlayın; trigger değişikliklerinden sonra meydana gelen beklenmedik BFE failure'larını şüpheli kabul edin.
+- Hizmetler genelinde TriggerInfo için bir temel oluşturun ve denetim yapın. Ayrıca toplu tetikleyiciler için HKLM\SYSTEM\CurrentControlSet\Control\ServiceAggregatedEvents öğesini inceleyin.
+- Ayrıcalıklı hizmet UUID'leri için yapılan şüpheli EPM aramalarını ve hizmet başlatmalarından önce gerçekleşen adlandırılmış boru bağlantı girişimlerini izleyin.
+- Hizmet tetikleyicilerini kimlerin değiştirebileceğini kısıtlayın; tetikleyici değişikliklerinden sonra beklenmedik BFE hatalarını şüpheli kabul edin.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
-- [1] [There’s More than One Way to Trigger a Windows Service (TrustedSec)](https://trustedsec.com/blog/theres-more-than-one-way-to-trigger-a-windows-service)
-- [2] [QueryServiceConfig2 function (Win32 API)](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-queryserviceconfig2a)
-- [3] [MS-SCMR: Service Control Manager Remote Protocol – QueryServiceConfig2](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-scmr/705b624a-13de-43cc-b8a2-99573da3635f)
-- [4] [TrustedSec Titanis (SCM trigger enumeration)](https://github.com/trustedsec/Titanis)
-- [5] [Reversing npsvctrig.sys - Named Pipe Service Triggers (Inbits)](https://inbits-sec.com/posts/npsvctrig-notes/)
-- [6] [Starting WebClient Service Programmatically (Tyranid)](https://www.tiraniddo.dev/2015/03/starting-webclient-service.html)
+- [1] [Windows Hizmetini Tetiklemenin Birden Fazla Yolu Var (TrustedSec)](https://trustedsec.com/blog/theres-more-than-one-way-to-trigger-a-windows-service)
+- [2] [QueryServiceConfig2 işlevi (Win32 API)](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-queryserviceconfig2a)
+- [3] [MS-SCMR: Hizmet Denetim Yöneticisi Uzak Protokolü – QueryServiceConfig2](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-scmr/705b624a-13de-43cc-b8a2-99573da3635f)
+- [4] [TrustedSec Titanis (SCM tetikleyicilerinin listelenmesi)](https://github.com/trustedsec/Titanis)
+- [5] [npsvctrig.sys'in Tersine Mühendisliği - Adlandırılmış Boru Hizmet Tetikleyicileri (Inbits)](https://inbits-sec.com/posts/npsvctrig-notes/)
+- [6] [WebClient Hizmetini Programlı Olarak Başlatma (Tyranid)](https://www.tiraniddo.dev/2015/03/starting-webclient-service.html)
 
 {{#include ../../banners/hacktricks-training.md}}

@@ -1,13 +1,13 @@
-# Angr - Örnekler
+# <span class="translation-source-anchor" id="angr---examples"></span>Angr - Örnekler
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 > [!TIP]
-> angr birden fazla `scanf` dönüşümünü modelleyebilir, ancak SimProcedure'ı eksiktir. Önce yerleşik modeli deneyin. Belirli bir biçimi yanlış işliyorsa bu çağrıyı biçime özel bir hook ile değiştirin veya çağrıdan sonra başlayıp çıktılarını kendiniz başlatın.<sup>[[2]](#references)[[3]](#references)</sup>
+> angr birden fazla `scanf` dönüşümünü modelleyebilir, ancak SimProcedure uygulaması eksiktir. Önce yerleşik modeli deneyin. Belirli bir biçimi yanlış işliyorsa bu çağrıyı biçime özel bir hook ile değiştirin veya çağrıdan sonra başlayıp çıktılarını kendiniz başlatın.<sup>[[2]](#references)[[3]](#references)</sup>
 
-Kodlar [https://github.com/jakespringer/angr_ctf](https://github.com/jakespringer/angr_ctf) adresinden alınmıştır.<sup>[[1]](#references)</sup> Durum, solver ve hook API'leri için [angr basics](./) sayfasına da bakın.
+Kodlar [https://github.com/jakespringer/angr_ctf](https://github.com/jakespringer/angr_ctf)<sup>[[1]](#references)</sup> adresinden alınmıştır. Durum, çözücü ve hook API’leri için ayrıca [angr temelleri](./) bölümüne bakın.
 
-### Adrese ulaşmak için girdi (adresi belirtme)
+### <span class="translation-source-anchor" id="input-to-reach-address-indicating-the-address"></span>Adrese ulaşmak için girdi (adresi belirtir)
 
 ```python
 import angr
@@ -42,7 +42,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Adrese ulaşma girdisi (print çıktılarını gösterir)
+### <span class="translation-source-anchor" id="input-to-reach-address-indicating-prints"></span>Adrese ulaşmak için girdi (yazdırılanları belirtir)
 
 ```python
 # If you don't know the address you want to recah, but you know it's printing something
@@ -79,7 +79,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Kayıt Defteri değerleri
+### <span class="translation-source-anchor" id="registry-values"></span>Yazmaç değerleri
 
 ```python
 # If a particular scanf format is modeled incorrectly, begin after the call
@@ -144,7 +144,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Stack değerleri
+### <span class="translation-source-anchor" id="stack-values"></span>Yığın değerleri
 
 ```python
 # Put bit vectors in th stack to find out the vallue that stack position need to
@@ -208,11 +208,11 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-Bu senaryoda girdi `scanf("%u %u")` ile alındı ve `"1 1"` değeri verildi; dolayısıyla stack'teki **`0x00000001`** değerleri **kullanıcı girdisinden** geliyor. Bu değerlerin `$ebp - 8` konumunda başladığını görebilirsiniz. Bu nedenle kodda, BVS'yi push etmeden önce `$esp`'den **8 byte çıkardık** (çünkü o anda `$ebp` ve `$esp` aynı değere sahipti).
+Bu senaryoda girdi `scanf("%u %u")` ile alındı ve `"1 1"` değeri verildi; dolayısıyla yığındaki **`0x00000001`** değerleri **kullanıcı girdisinden** gelir. Bu değerlerin `$ebp - 8` konumunda başladığını görebilirsiniz. Dolayısıyla kodda **`$ebp` ile `$esp` aynı değere sahip olduğu için `$esp` değerinden 8 bayt çıkardık** ve ardından BVS'yi yığına ittik.
 
-![Bir program akışına ulaşmak için stack konumunun hangi değere sahip olması gerektiğini bulmak üzere stack'e bit vektörleri ekleme: Bu senaryoda girdi scanf("%u %u") ile alındı ve "1...](<../../../images/image (136).png>)
+![Program akışına ulaşmak için yığındaki bit vektörleriyle, yığın konumunun hangi değere sahip olması gerektiğini bulun: Bu senaryoda girdi scanf("%u %u") ile alındı ve değer "1...](<../../../images/image (136).png>)
 
-### Statik bellek değerleri (Global değişkenler)
+### <span class="translation-source-anchor" id="static-memory-values-global-variables"></span>Statik bellek değerleri (global değişkenler)
 
 ```python
 import angr
@@ -275,7 +275,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Dinamik Bellek Değerleri (Malloc)
+### <span class="translation-source-anchor" id="dynamic-memory-values-malloc"></span>Dinamik bellek değerleri (Malloc)
 
 ```python
 import angr
@@ -336,7 +336,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Dosya Simülasyonu
+### <span class="translation-source-anchor" id="file-simulation"></span>Dosya simülasyonu
 
 ```python
 #In this challenge a password is read from a file and we want to simulate its content
@@ -417,11 +417,11 @@ if __name__ == '__main__':
 >  # (!)
 > ```
 
-### Kısıtları Uygulama
+### <span class="translation-source-anchor" id="applying-constrains"></span>Kısıtların uygulanması
 
 > [!TIP]
-> Bazen 16 karakter uzunluğundaki 2 kelimeyi **karakter karakter** karşılaştırmak (döngü), her if için 1 branch oluşturduğundan `angr`'a **üstel** sayıda branch üretmesi gerektiği için çok **maliyetli** olabilir: `2^16`\
-> Bu nedenle, **angr'dan önceki bir noktaya ulaşmasını istemek** (gerçekten zor kısım zaten tamamlanmış olur) ve **bu kısıtları elle ayarlamak** daha kolaydır.
+> 16 karakter uzunluğundaki iki sözcüğü **karakter karakter** (döngüyle) karşılaştırmak gibi basit insan işlemleri bir **angr** için **çok maliyetlidir** ; çünkü her if için 1 dal oluşturduğundan dalları **üstel olarak** üretmesi gerekir: `2^16`\
+> Bu nedenle **angr'den önceki bir noktaya ulaşmasını istemek** (gerçekten zor kısmın zaten halledildiği bir noktaya) ve **bu kısıtları elle ayarlamak** daha kolaydır.
 
 ```python
 # After perform some complex poperations to the input the program checks
@@ -495,15 +495,15 @@ if __name__ == '__main__':
 ```
 
 > [!CAUTION]
-> Bazı senaryolarda, gereksiz dallanmaları azaltıp çözümü bulmak için benzer durumları birleştiren **veritesting**'i etkinleştirebilirsiniz: `simulation = project.factory.simgr(initial_state, veritesting=True)`
+> Bazı senaryolarda gereksiz dalları azaltıp çözümü bulmak için benzer durumları birleştiren **veritesting** özelliğini etkinleştirebilirsiniz: `simulation = project.factory.simgr(initial_state, veritesting=True)`
 
 > [!TIP]
-> Bu senaryolarda yapabileceğiniz başka bir şey de **angr'in daha kolay anlayabileceği bir şey sunan fonksiyonu hook etmektir**.
+> Bu senaryolarda yapabileceğiniz başka bir şey de **fonksiyona hook ekleyip angr'ye daha kolay anlayabileceği bir şey sunmaktır** .
 
-### Simulation Managers
+### <span class="translation-source-anchor" id="simulation-managers"></span>Simülasyon yöneticileri
 
-Bazı simulation manager'lar diğerlerinden daha kullanışlı olabilir. Önceki örnekte, çok sayıda kullanışlı dal oluşturulduğu için bir sorun vardı. Burada **veritesting** tekniği bunları birleştirip çözümü bulacaktır.\
-Bu simulation manager şu şekilde de etkinleştirilebilir: `simulation = project.factory.simgr(initial_state, veritesting=True)`
+Bazı simülasyon yöneticileri diğerlerinden daha kullanışlı olabilir. Önceki örnekte, çok sayıda kullanışlı dal oluşturulduğu için bir sorun vardı. Burada **veritesting** tekniği bu dalları birleştirerek bir çözüm bulacaktır.\
+Bu simülasyon yöneticisi şu şekilde de etkinleştirilebilir: `simulation = project.factory.simgr(initial_state, veritesting=True)`
 
 ```python
 import angr
@@ -543,7 +543,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Bir fonksiyona yapılan tek bir çağrıyı Hooking/Bypassing
+### <span class="translation-source-anchor" id="hookingbypassing-one-call-to-a-function"></span>Bir fonksiyon çağrısını kancalama/atlatma
 
 ```python
 # This level performs the following computations:
@@ -613,7 +613,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Bir fonksiyona Hooking / Simprocedure
+### <span class="translation-source-anchor" id="hooking-a-function--simprocedure"></span>Bir fonksiyonu / Simprocedure'ı kancalama
 
 ```python
 # Hook to the function called check_equals_WQNDNKKWAWOLXBAC
@@ -699,9 +699,9 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Birden fazla parametreyle scanf simülasyonu
+### <span class="translation-source-anchor" id="simulate-scanf-with-several-params"></span>scanf'i birden çok parametreyle taklit etme
 
-Desteklenmeyen veya hatalı `scanf("%u %u", ...)` modeli için biçime özgü bir hook her iki çıktıyı da yazabilir. Çağıranın tutarlı bir sonuç alması için başarılı dönüşümlerin sayısını döndürün. Bu yöntem ayrıştırmayı atlar ve EOF ya da hatalı girdiyi modellemez.<sup>[[2]](#references)[[3]](#references)</sup>
+Desteklenmeyen veya hatalı bir `scanf("%u %u", ...)` modeli için biçime özel bir kanca her iki çıktıya da yazabilir. Çağıranın tutarlı bir sonuç alması için başarılı dönüşümlerin sayısını döndürün. Bu, ayrıştırmayı atlar ve EOF'u ya da hatalı girdiyi modellemez.<sup>[[2]](#references)[[3]](#references)</sup>
 
 ```python
 # Replace this one known scanf format, not scanf in general.
@@ -765,14 +765,14 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Input-controlled instruction pointer'ları bulma
+### <span class="translation-source-anchor" id="finding-input-controlled-instruction-pointers"></span>Girdi denetimindeki komut işaretçilerini bulma
 
-Input-driven indirect jump veya üzerine yazılmış return address içeren bir binary'yi denetlerken, instruction pointer'ı birçok olası değere sahip olan state'leri kaydedin. `unconstrained` state bir ipucudur, exploit edilebilirliğin kanıtı değildir: angr, başlatılmamış bellekten veya hatalı bir ortam tanımından da unconstrained değerler oluşturabilir. *Input byte'larının* seçtiğiniz bir executable address'e atlamayı sağlayıp sağlayamadığını kontrol edin, ardından elde edilen byte'ları gerçek programda yeniden oynatın.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
+Girdiyle yönlendirilen dolaylı bir atlama veya üzerine yazılmış bir dönüş adresi içeren bir ikili dosyayı denetlerken, komut işaretçisinin birçok olası değere sahip olduğu durumları kaydedin. `unconstrained` bir durum, istismar edilebilirliğin kanıtı değil, iz sürmeye değer bir bulgudur: angr, başlatılmamış bellekten veya hatalı bir ortam modelinden de kısıtlanmamış değerler oluşturabilir. *Girdi baytlarının* seçilen yürütülebilir bir adrese atlamayı sağlayıp sağlayamadığını kontrol edin, ardından elde edilen baytları gerçek programda yeniden oynatın.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-Örnekte, bilinen bir `win` sembolüne ve stdin input'una sahip bir binary varsayılmıştır. Input uzunluğunu, programın okuyabileceği miktara ayarlayın. PIE için, yeniden oynatmadan önce doğru runtime base'i kullanarak adresi çözümleyin; solver tek başına ASLR veya diğer mitigations'ları aşmaz.<sup>[[6]](#references)[[7]](#references)</sup>
+Örnek, bilinen bir `win` sembolüne ve stdin girdisine sahip bir ikili dosya olduğunu varsayar. Girdi uzunluğunu programın okuyabileceği miktara ayarlayın. PIE için, yeniden oynatmadan önce doğru çalışma zamanı tabanını kullanarak adresi çözümleyin; çözücü tek başına ASLR'ı veya diğer azaltımları atlatmaz.<sup>[[6]](#references)[[7]](#references)</sup>
 
 <details>
-<summary>Control-flow redirection için sembolik stdin input'unu kontrol etme</summary>
+<summary>Denetim akışının yönlendirilmesi için sembolik stdin girdisini kontrol etme</summary>
 
 ```python
 import angr
@@ -800,7 +800,7 @@ print(repr(payload) if payload is not None else "No satisfiable jump found")
 
 </details>
 
-### Statik İkili Dosyalar
+### <span class="translation-source-anchor" id="static-binaries"></span>Statik İkili Dosyalar
 
 ```python
 # This challenge is the exact same as the first challenge, except that it was
