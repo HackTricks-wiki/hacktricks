@@ -242,6 +242,7 @@
     "src/pentesting-web/sql-injection/postgresql-injection/big-binary-files-upload-postgresql.md": "3e311432d6722ff317f5847c92054fa67424d0ab",
     "src/pentesting-web/sql-injection/postgresql-injection/network-privesc-port-scanner-and-ntlm-chanllenge-response-disclosure.md": "1ce7602e9d9459c3a650d38ef598aaa0e2e515cc",
     "src/pentesting-web/sql-injection/postgresql-injection/rce-with-postgresql-languages.md": "386989b7aba16cf8c4608a8ce070e381b4f96a58",
+    "src/pentesting-web/ssrf-server-side-request-forgery/README.md": "a7e7ee55dbe61b218290bbdc8c884791accfc033",
     "src/pentesting-web/unicode-injection/README.md": "4b1ff54f1f8b11d381bbfa153d377127d699d127",
     "src/pentesting-web/web-vulnerabilities-methodology.md": "3ed2e5eec4aa89c5657d784244608070b10ab2f2",
     "src/pentesting-web/websocket-attacks.md": "ced3b2c5878db083283095d54ebdb6d4ebc74e0f",
