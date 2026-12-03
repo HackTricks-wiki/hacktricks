@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-**これらのシェルについて質問がある場合は、** [**https://explainshell.com/**](https://explainshell.com/)で確認できます。<sup>[[9]](#references)</sup>
+これらのシェルについて質問がある場合は、[explainshell](https://explainshell.com/)で確認できます。<sup>[[9]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="full-tty"></span>フルTTY
 

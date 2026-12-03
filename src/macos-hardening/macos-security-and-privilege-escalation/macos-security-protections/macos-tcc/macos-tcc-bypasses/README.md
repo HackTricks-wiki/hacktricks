@@ -24,7 +24,7 @@ asd
 
 ### <span class="translation-source-anchor" id="tcc-clickjacking"></span>TCCのクリックジャッキング
 
-TCCのプロンプトの**上にウィンドウを重ね**、ユーザーに気づかれずに**承認**させることができます。PoCは[**TCC-ClickJacking**](https://github.com/breakpointHQ/TCC-ClickJacking)にあります。<sup>[[18]](#references)</sup>
+ユーザーに気づかれないまま**TCCのプロンプトの上にウィンドウを重ね**、**承認**させることが可能です。PoCは[TCC-ClickJacking](https://github.com/breakpointHQ/TCC-ClickJacking)で確認できます。<sup>[[18]](#references)</sup>
 
 <figure><img src="broken-reference" alt=""><figcaption><p><a href="https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg">https://github.com/breakpointHQ/TCC-ClickJacking/raw/main/resources/clickjacking.jpg</a></p></figcaption></figure>
 

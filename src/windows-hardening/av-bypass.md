@@ -971,7 +971,7 @@ https://github.com/praetorian-code/vulcan
 
 ## <span class="translation-source-anchor" id="bring-your-own-vulnerable-driver-byovd--killing-avedr-from-kernel-space"></span>脆弱なドライバーの持ち込み（BYOVD）—カーネル空間からAV/EDRを停止
 
-Storm-2603は、ランサムウェアを展開する前にエンドポイント保護を無効化するため、**Antivirus Terminator**として知られる小型のコンソールユーティリティを利用しました。このツールは**独自の脆弱ながらも*署名済み*のドライバー**を持ち込み、それを悪用して、Protected-Process-Light（PPL）対応のAVサービスでさえ阻止できない、特権を要するカーネル操作を実行します。<sup>[[12]](#references)</sup>
+Storm-2603は、ランサムウェアを展開する前にエンドポイント保護を無効化するため、**Antivirus Terminator**として知られる小型のコンソールユーティリティを利用しました。このツールは**脆弱ながら署名済みの独自ドライバー**を持ち込み、それを悪用して、Protected-Process-Light（PPL）対応のAVサービスでさえ阻止できない特権付きカーネル操作を実行します。<sup>[[12]](#references)</sup>
 
 主なポイント
 1. **署名済みドライバー**：ディスクに配置されるファイル名は`ServiceMouse.sys`ですが、実体はAntiy Labsの「System In-Depth Analysis Toolkit」に含まれる、正規の署名付きドライバー`AToolsKrnl64.sys`です。有効なMicrosoft署名が付いているため、ドライバー署名の強制（DSE）が有効でも読み込まれます。

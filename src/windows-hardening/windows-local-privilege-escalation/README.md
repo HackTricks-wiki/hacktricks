@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**Windowsのローカル権限昇格の攻撃経路を探すのに最適なツール：** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
+### <span class="translation-source-anchor" id="best-tool-to-look-for-windows-local-privilege-escalation-vectors-winpeas"></span>**Windows のローカル権限昇格ベクトルを探すのに最適なツール:** [**WinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/winPEAS)
 
 このページでは、いくつかの基本的なガイドをもとに、Windowsの権限昇格に関する一般的な手法をまとめています。<sup>[[1]](#references)[[3]](#references)[[6]](#references)[[7]](#references)[[8]](#references)[[11]](#references)</sup> 実践的な列挙の手順は、コミュニティのワークショップやチェックリストも参考にしています。<sup>[[4]](#references)[[9]](#references)[[10]](#references)</sup>過去の攻撃手法に関する資料には、Windowsの権限昇格を扱ったDerbyConの発表も含まれます。<sup>[[5]](#references)</sup>
 
@@ -2452,7 +2452,7 @@ DeleteFileW(L"C:\\Config.Msi::$INDEX_ALLOCATION");
 > *ファイル*削除APIを呼び出しているにもかかわらず、**フォルダー自体が削除されます**。
 
 ### <span class="translation-source-anchor" id="from-folder-contents-delete-to-system-eop"></span>フォルダーの内容の削除からSYSTEM権限昇格へ
-任意のファイルやフォルダーは削除できないものの、攻撃者が制御するフォルダーの ***内容*なら削除できる**場合はどうでしょうか？
+お使いのプリミティブでは任意のファイルやフォルダーを削除できないものの、**攻撃者が制御するフォルダーの内容は削除できる**場合はどうでしょうか？
 
 1. ステップ1：おとりのフォルダーとファイルを用意する
 - 作成：`C:\temp\folder1`
@@ -2590,9 +2590,9 @@ High Integrityのプロセスから、**AlwaysInstallElevatedのレジストリ�
 
 **参照:** [**https://github.com/itm4n/FullPowers**](https://github.com/itm4n/FullPowers)
 
-## <span class="translation-source-anchor" id="more-help"></span>ヘルプを表示
+## <span class="translation-source-anchor" id="more-help"></span>その他のヘルプ
 
-[静的インパケットバイナリ](https://github.com/ropnop/impacket_static_binaries)
+[静的impacketバイナリ](https://github.com/ropnop/impacket_static_binaries)
 
 ## <span class="translation-source-anchor" id="useful-tools"></span>便利なツール
 
