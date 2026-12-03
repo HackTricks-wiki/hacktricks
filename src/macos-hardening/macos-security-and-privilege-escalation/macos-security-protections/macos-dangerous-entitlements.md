@@ -1,181 +1,189 @@
-# macOS Dangerous Entitlements & TCC perms
+# <span class="translation-source-anchor" id="macos-dangerous-entitlements--tcc-perms"></span>macOSの危険なEntitlementsとTCC権限
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-Entitlements は、OS が署名済みコードに付与する機能と security exception を宣言します。以下では、offensive review で特に有用なものに焦点を当てます。<sup>[[13]](#references)</sup>
+Entitlementsは、オペレーティングシステムが署名済みコードに付与する機能やセキュリティ例外を宣言します。以下では、攻撃的な観点からの調査に特に役立つものを取り上げます。<sup>[[13]](#references)</sup>
 
 > [!WARNING]
-> **`com.apple`** で始まる entitlements は third-party では利用できず、Apple だけが付与できます。ただし、enterprise certificate を使用している場合は、実際には **`com.apple`** で始まる独自の entitlements を作成し、これに基づく protection を bypass できる可能性があります。
+> なお、**`com.apple`** で始まるEntitlementsはサードパーティには利用できず、Appleのみが付与できます……ただし、エンタープライズ証明書を使用している場合は、実際には **`com.apple`** で始まる独自のEntitlementsを作成し、これに基づく保護を回避できます。
 
-## High
+## <span class="translation-source-anchor" id="high"></span>高
 
 ### `com.apple.rootless.install.heritable`
 
-**`com.apple.rootless.install.heritable`** entitlement により、プロセスは **SIP を bypass** できます。詳しくは [こちら](macos-sip.md#com.apple.rootless.install.heritable) を確認してください。
+**`com.apple.rootless.install.heritable`** entitlementにより、プロセスは**SIPを回避**できます。詳しくは[こちらをご覧ください](macos-sip.md#com.apple.rootless.install.heritable)。
 
 ### **`com.apple.rootless.install`**
 
-**`com.apple.rootless.install`** entitlement により、プロセスは **SIP を bypass** できます。詳しくは [こちら](macos-sip.md#com.apple.rootless.install) を確認してください。
+**`com.apple.rootless.install`** entitlementにより、プロセスは**SIPを回避**できます。詳しくは[こちらをご覧ください](macos-sip.md#com.apple.rootless.install)。
 
-### **`com.apple.system-task-ports` (previously called `task_for_pid-allow`)**
+### <span class="translation-source-anchor" id="comapplesystem-task-ports-previously-called-task_for_pid-allow"></span>**`com.apple.system-task-ports`（以前は`task_for_pid-allow`と呼ばれていました）**
 
-この entitlement により、プロセスは kernel 以外の **任意の**プロセスの **task port** を取得できます。詳しくは [**こちら**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html) を確認してください。
+このentitlementにより、プロセスはカーネル以外の**任意のプロセスのタスクポート**を取得できます。詳しくは[**こちらをご覧ください**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html)。
 
 ### `com.apple.security.get-task-allow`
 
-この entitlement により、**`com.apple.security.cs.debugger`** entitlement を持つ他のプロセスは、この entitlement を持つ binary が実行するプロセスの task port を取得し、**そのプロセスに code を inject** できます。詳しくは [**こちら**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html) を確認してください。
+このentitlementにより、**`com.apple.security.cs.debugger`** entitlementを持つ他のプロセスは、このentitlementを持つバイナリが実行したプロセスのタスクポートを取得し、**そのプロセスにコードを注入**できます。詳しくは[**こちらをご覧ください**](../macos-proces-abuse/macos-ipc-inter-process-communication/index.html)。
 
 ### `com.apple.security.cs.debugger`
 
-Debugging Tool Entitlement を持つ app は、`task_for_pid()` を呼び出して、`Get Task Allow` entitlement が `true` に設定された unsigned app および third-party app の有効な task port を取得できます。ただし、debugging tool entitlement があっても、debugger は **`Get Task Allow` entitlement を持たず**、そのため System Integrity Protection によって保護されているプロセスの **task port を取得できません**。詳しくは [**こちら**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger) を確認してください。<sup>[[3]](#references)</sup>
+Debugging Tool Entitlementを持つアプリは`task_for_pid()`を呼び出して、`Get Task Allow` entitlementが`true`に設定された、署名のないアプリやサードパーティ製アプリの有効なタスクポートを取得できます。ただし、デバッグツールのエンタイトルメントがあっても、**`Get Task Allow`エンタイトルメントを持たない**プロセスのタスクポートを**取得することはできません**。したがって、これらのプロセスはシステム整合性保護によって保護されています。詳しくは[**こちらをご覧ください**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger)。<sup>[[3]](#references)</sup>
 
 ### `com.apple.security.cs.disable-library-validation`
 
-この entitlement により、application は、Apple による署名、または main executable と同じ Team ID による署名を要求せずに **framework、plug-in、library を load** できます。そのため、attacker は arbitrary library load を悪用して code を inject できる可能性があります。詳しくは [**こちら**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-library-validation) を確認してください。<sup>[[4]](#references)</sup>
+このentitlementにより、アプリケーションはメイン実行ファイルと**同じTeam IDを持つ署名やAppleによる署名を要求せずに、フレームワーク、プラグイン、ライブラリを読み込めます**。そのため、攻撃者は任意のライブラリ読み込みを悪用してコードを注入できる可能性があります。詳しくは[**こちらをご覧ください**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-library-validation)。<sup>[[4]](#references)</sup>
 
 ### `com.apple.private.security.clear-library-validation`
 
-この entitlement は **`com.apple.security.cs.disable-library-validation`** と非常によく似ていますが、**library validation を直接 disable** する代わりに、プロセスが runtime で **`csops` system call を呼び出して disable** できるようにします。
+このentitlementは **`com.apple.security.cs.disable-library-validation`** と非常によく似ていますが、ライブラリ検証を**直接無効化する**の**代わりに**、プロセスが実行時に**無効化するために`csops`システムコールを呼び出す**ことを許可します。
 
-entitlement 名は、それを使用する `csops` operation の隣にある XNU に hardcode されています。<sup>[[1]](#references)</sup>
+このentitlement名は、それを使用する`csops`操作の隣にXNUでハードコードされています。<sup>[[1]](#references)</sup>
+
 ```c
 /* bsd/sys/codesign.h */
 #define CLEAR_LV_ENTITLEMENT "com.apple.private.security.clear-library-validation"
 ...
 #define CS_OPS_CLEAR_LV     15  /* clear the library validation flag */
 ```
-`CS_OPS_CLEAR_LV`（`bsd/kern/kern_proc.c`）の kernel handler は、この primitive がいかに限定的なものかを正確に示しています。<sup>[[2]](#references)</sup>
+
+`CS_OPS_CLEAR_LV`（`bsd/kern/kern_proc.c`）のカーネルハンドラーを見ると、この機能がいかに限定的かがよくわかります。<sup>[[2]](#references)</sup>
+
 ```c
 case CS_OPS_CLEAR_LV: {
 #if !defined(XNU_TARGET_OS_OSX)
-// We only support dropping library validation on macOS
-error = ENOTSUP;
+        // We only support dropping library validation on macOS
+        error = ENOTSUP;
 #else
-if (forself == 1 && IOTaskHasEntitlement(proc_task(pt), CLEAR_LV_ENTITLEMENT)) {
-proc_lock(pt);
-if (!(proc_getcsflags(pt) & CS_INSTALLER) && (pt->p_subsystem_root_path == NULL)) {
-proc_csflags_clear(pt, CS_REQUIRE_LV | CS_FORCED_LV);
-error = 0;
+        if (forself == 1 && IOTaskHasEntitlement(proc_task(pt), CLEAR_LV_ENTITLEMENT)) {
+                proc_lock(pt);
+                if (!(proc_getcsflags(pt) & CS_INSTALLER) && (pt->p_subsystem_root_path == NULL)) {
+                        proc_csflags_clear(pt, CS_REQUIRE_LV | CS_FORCED_LV);
+                        error = 0;
 ```
-その操作は次のとおりです。
 
-- **macOS-only**（他のすべてのプラットフォームでは `ENOTSUP`）。
-- **自分自身に対してのみ**動作します（`forself == 1`）。これを使って別のプロセスから library validation を削除することはできません。
-- プロセスが実際に **entitlement を保持している**必要があり、プロセスに `CS_INSTALLER` のフラグが設定されている場合、または subsystem root path 配下で実行されている場合は拒否されます。
-- プロセスの code-signing flags から **`CS_REQUIRE_LV | CS_FORCED_LV`** をクリアします。
+つまり、この操作は次のとおりです。
 
-XNU のコメントには想定されている用途と、これが attacker にとって興味深い理由が説明されています。
+- **macOSのみ**で動作します（他のすべてのプラットフォームでは`ENOTSUP`）。
+- **自身**に対してのみ動作します（`forself == 1`）。これを使って別のプロセスのライブラリ検証を解除することはできません。
+- プロセスが実際に**そのentitlementを保持している**必要があり、プロセスに`CS_INSTALLER`フラグが設定されている場合、またはサブシステムのルートパスの下で実行されている場合は拒否されます。
+- プロセスのコード署名フラグから **`CS_REQUIRE_LV | CS_FORCED_LV`** をクリアします。
 
-> このオプションは、実行中のプロセスから library validation を削除するために使用されます。プログラムが untrusted libraries を load する必要がある plugin architectures で使用されます。[...] プロセスが untrusted library を load した後は、将来も library validation に依存することは有効ではありません。
+XNUのコメントには、想定される使用例と、攻撃者にとって興味深い理由の両方が説明されています。
 
-つまり、**この entitlement を持つ binary はすべて dylib-injection target になります**。`CS_REQUIRE_LV` を削除した後に、その内部で code を実行する（または plug-in を load させる）ことができれば、host process が trusted to do するあらゆる操作を引き継げます。
+> このオプションは、実行中のプロセスからライブラリ検証を削除するために使用されます。プログラムが信頼できないライブラリを読み込む必要があるプラグインアーキテクチャで使われます。[...] プロセスが信頼できないライブラリを読み込んだ後は、ライブラリ検証に頼っても効果はありません。
+
+言い換えると、**このエンタイトルメントを持つバイナリはすべて、dylibインジェクションの標的になります**。`CS_REQUIRE_LV`が無効になった後に、その中でコードを実行する（またはプラグインを読み込ませる）と、ホストプロセスに許可された操作をすべて継承できます。
 
 ### `com.apple.security.cs.allow-dyld-environment-variables`
 
-この entitlement により、libraries や code の inject に使用される可能性がある **DYLD environment variables** を **use** できます。詳細は[**こちら**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)を確認してください。<sup>[[5]](#references)</sup>
+このエンタイトルメントにより、ライブラリやコードのインジェクションに使われる可能性のある**DYLD環境変数を使用**できます。詳細は[**こちら**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)をご覧ください。<sup>[[5]](#references)</sup>
 
-### `com.apple.private.tcc.manager` または `com.apple.rootless.storage`.`TCC`
+### <span class="translation-source-anchor" id="comappleprivatetccmanager-or-comapplerootlessstoragetcc"></span>`com.apple.private.tcc.manager`または`com.apple.rootless.storage`。`TCC`
 
-[**この blog によると**](https://objective-see.org/blog/blog_0x4C.html)、また[**この blog**](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/)によると、これらの entitlements により、プロセスは **TCC** database を **modify** できます。<sup>[[6]](#references)[[7]](#references)</sup>
+[**このブログによると**](https://objective-see.org/blog/blog_0x4C.html)、**また** [**こちらのブログ**](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/)では、これらのエンタイトルメントにより、プロセスは**TCC**データベースを**変更**できます。<sup>[[6]](#references)[[7]](#references)</sup>
 
-### Authorization rights **`system.install.apple-software`** および **`system.install.apple-software.standard-user`**
+### <span class="translation-source-anchor" id="authorization-rights-systeminstallapple-software-and-systeminstallapple-softwarestandard-user"></span>認証権限 **`system.install.apple-software`** および **`system.install.apple-software.standard-user`**
 
-これらの Authorization Services rights は、Apple-provided software の installation を管理します。これらを取得する entitlement を持つプロセスは、通常の authorization flow を bypass でき、**privilege escalation** に役立つ可能性があります。<sup>[[14]](#references)</sup>
+これらのAuthorization Services権限は、Apple提供ソフトウェアのインストールを制御します。これらの権限を取得できるプロセスは、通常の認証フローを回避できます。これは**権限昇格**に役立つ場合があります。<sup>[[14]](#references)</sup>
 
 ### `com.apple.private.security.kext-management`
 
-**kernel に kernel extension の load を要求する**ために必要な entitlement。
+**カーネルにカーネル拡張機能を読み込ませる**ために必要なエンタイトルメントです。
 
 ### **`com.apple.private.icloud-account-access`**
 
-**`com.apple.private.icloud-account-access`** entitlement により、**iCloud tokens を provide する** **`com.apple.iCloudHelper`** XPC service と communicate できます。
+**`com.apple.private.icloud-account-access`** エンタイトルメントにより、**`com.apple.iCloudHelper`** XPCサービスと通信でき、同サービスから**iCloudトークンを受け取れます**。
 
-**iMovie** と **Garageband** にはこの entitlement がありました。
+**iMovie**と**Garageband**には、このエンタイトルメントがありました。
 
-この entitlement を利用して **icloud tokens を get する** exploit の詳細については、次の talk を確認してください：[**#OBTS v5.0: "What Happens on your Mac, Stays on Apple's iCloud?!" - Wojciech Regula**](https://www.youtube.com/watch?v=_6e2LhmxVc0)<sup>[[8]](#references)</sup>
+そのエンタイトルメントを使って**iCloudトークンを取得する**エクスプロイトに関する詳細な**情報**については、次の講演をご覧ください：[**#OBTS v5.0: "What Happens on your Mac, Stays on Apple's iCloud?!" - Wojciech Regula**](https://www.youtube.com/watch?v=_6e2LhmxVc0)<sup>[[8]](#references)</sup>
 
 ### `com.apple.private.tcc.manager.check-by-audit-token`
 
-TODO: これで何ができるのかは不明です
+TODO: これで何ができるのか分かりません
 
 ### `com.apple.private.apfs.revert-to-snapshot`
 
-TODO: [**この report**](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/)では、この entitlement を使用して、reboot 後に SSV-protected contents を update できる可能性があると述べています。方法を知っている場合は、PR を送ってください！<sup>[[9]](#references)</sup>
+TODO: [**このレポート**](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/)によると、このエンタイトルメントを使えば、再起動後にSSVで保護されたコンテンツを更新できる可能性があります。方法をご存じでしたら、PRを送ってください。!<sup>[[9]](#references)</sup>
 
 ### `com.apple.private.apfs.create-sealed-snapshot`
 
-TODO: [**同じ report**](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/)では、sealed snapshot の作成を使用して、reboot 後に SSV-protected contents を update できる可能性があると述べています。方法を知っている場合は、PR を送ってください！<sup>[[9]](#references)</sup>
+TODO: [**同じレポート**](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/)によると、封印されたスナップショットを作成すれば、再起動後にSSVで保護されたコンテンツを更新できる可能性があります。方法をご存じでしたら、PRを送ってください。!<sup>[[9]](#references)</sup>
 
 ### `keychain-access-groups`
 
-この entitlement は、application が access できる **keychain** groups を一覧表示します：
+このエンタイトルメントは、アプリケーションがアクセスできる**キーチェーン**グループを一覧表示します：
+
 ```xml
 <key>keychain-access-groups</key>
 <array>
-<string>ichat</string>
-<string>apple</string>
-<string>appleaccount</string>
-<string>InternetAccounts</string>
-<string>IMCore</string>
+        <string>ichat</string>
+        <string>apple</string>
+        <string>appleaccount</string>
+        <string>InternetAccounts</string>
+        <string>IMCore</string>
 </array>
 ```
+
 ### **`kTCCServiceSystemPolicyAllFiles`**
 
-**Full Disk Access** 権限を付与します。これは、TCCで取得できる最も強力な権限の1つです。
+TCCで最も強力な権限の一つである**フルディスクアクセス**権限を付与します。
 
 ### **`kTCCServiceAppleEvents`**
 
-一般的に **タスクの自動化** に使用される他のアプリケーションへ、アプリがイベントを送信できるようにします。他のアプリを制御することで、それらのアプリに付与された権限を悪用できます。
+アプリが、一般に**タスクの自動化**に使われるイベントをほかのアプリケーションに送信できるようにします。ほかのアプリを制御することで、それらのアプリに付与された権限を悪用できます。
 
-例えば、ユーザーにパスワードを尋ねさせることができます：
+たとえば、パスワードの入力をユーザーに求めさせることができます：
+
 ```bash
 osascript -e 'tell app "App Store" to activate' -e 'tell app "App Store" to activate' -e 'tell app "App Store" to display dialog "App Store requires your password to continue." & return & return default answer "" with icon 1 with hidden answer with title "App Store Alert"'
 ```
-または、**任意のアクション**を実行させることができます。
+
+あるいは、**任意の操作**を実行させることもできます。
 
 ### **`kTCCServiceEndpointSecurityClient`**
 
-これには、特に、**ユーザーの TCC database に書き込む**権限が含まれます。
+ほかの権限に加えて、**ユーザーのTCCデータベースへの書き込み**を可能にします。
 
 ### **`kTCCServiceSystemPolicySysAdminFiles`**
 
-ユーザーの **`NFSHomeDirectory`** 属性を**変更**できます。これによりユーザーのホームフォルダーのパスが変更され、結果として **TCC を bypass** できます。
+ユーザーの **`NFSHomeDirectory`** 属性を**変更**できます。この属性を変更するとホームフォルダのパスが変わり、**TCCを回避**できます。
 
 ### **`kTCCServiceSystemPolicyAppBundles`**
 
-app bundle（app.app 内）のファイルを変更できます。これはデフォルトでは**許可されていません**。
+アプリバンドル（app.app内）のファイルを変更できます。これは**デフォルトでは許可されていません**。
 
 <figure><img src="../../../images/image (31).png" alt=""><figcaption></figcaption></figure>
 
-_System Settings_ > _Privacy & Security_ > _App Management_ で、このアクセス権を持つ対象を確認できます。
+このアクセス権を持つアプリは、_システム設定_ > _プライバシーとセキュリティ_ > _アプリ管理_ で確認できます。
 
 ### `kTCCServiceAccessibility`
 
-このプロセスは、**macOS のアクセシビリティ機能を abuse** できるようになります。つまり、たとえばキーストロークを送信できます。そのため、Finder などの app を制御するアクセス権を要求し、この permission を使ってダイアログを承認できます。
+このプロセスは**macOSのアクセシビリティ機能を悪用**できるようになります。つまり、たとえばキー入力を実行できます。そのため、Finderなどのアプリの操作許可を求め、この権限を使ってダイアログを承認することも可能です。
 
-## Trustcache/CDhash 関連の entitlements
+## <span class="translation-source-anchor" id="trustcachecdhash-related-entitlements"></span>Trustcache/CDhash関連のエンタイトルメント
 
-Apple バイナリの downgrade されたバージョンの実行を防止する Trustcache/CDhash protections を bypass するために使用できる entitlements がいくつかあります。
+Trustcache/CDhashの保護を回避し、Apple製バイナリのダウングレード版を実行できるようにするエンタイトルメントがいくつかあります。
 
-## Medium
+## <span class="translation-source-anchor" id="medium"></span>中
 
 ### `com.apple.security.cs.allow-jit`
 
-この entitlement により、`mmap()` system function に `MAP_JIT` flag を渡して、**書き込み可能かつ実行可能な memory を作成**できます。詳しくは[**こちら**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-jit)を確認してください。<sup>[[10]](#references)</sup>
+このエンタイトルメントにより、システム関数`mmap()`に`MAP_JIT`フラグを渡して、**書き込み可能かつ実行可能なメモリを作成**できます。詳しくは[**こちらをご覧ください**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-jit)。<sup>[[10]](#references)</sup>
 
 ### `com.apple.security.cs.allow-unsigned-executable-memory`
 
-この entitlement により、**C code を override または patch**したり、長期間 deprecated となっている **`NSCreateObjectFileImageFromMemory`**（基本的に insecure）を使用したり、**DVDPlayback** framework を使用したりできます。詳しくは[**こちら**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-unsigned-executable-memory)を確認してください。<sup>[[11]](#references)</sup>
+このエンタイトルメントにより、**Cコードを上書きまたはパッチ適用**したり、長らく非推奨となっている（根本的に安全ではない）**`NSCreateObjectFileImageFromMemory`** を使用したり、**DVDPlayback**フレームワークを使用したりできます。詳しくは[**こちらをご覧ください**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-unsigned-executable-memory)。<sup>[[11]](#references)</sup>
 
 > [!CAUTION]
-> この entitlement を含めると、memory-unsafe な code language における一般的な vulnerabilities に app がさらされます。この exception が app に必要かどうかを慎重に検討してください。
+> このエンタイトルメントを含めると、メモリ安全性に欠けるプログラミング言語によくある脆弱性にアプリがさらされます。この例外がアプリに必要かどうか、慎重に検討してください。
 
 ### `com.apple.security.cs.disable-executable-page-protection`
 
-この entitlement により、強制的に終了させるために、ディスク上の自身の executable files の**セクションを変更**できます。詳しくは[**こちら**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)を確認してください。<sup>[[12]](#references)</sup>
+このエンタイトルメントにより、強制終了するために、ディスク上の**自身の実行ファイルのセクションを変更**できます。詳しくは[**こちらをご覧ください**](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)。<sup>[[12]](#references)</sup>
 
 > [!CAUTION]
-> Disable Executable Memory Protection Entitlement は、app から基本的な security protection を取り除く extreme な entitlement です。これにより、attacker が検知されることなく app の executable code を書き換えられるようになります。可能であれば、より限定的な entitlements を優先してください。
+> 実行可能メモリ保護を無効にするエンタイトルメントは、アプリから基本的なセキュリティ保護を取り除く強力なエンタイトルメントです。これにより、攻撃者が検知されることなくアプリの実行コードを書き換えられるようになります。可能な場合は、より限定的なエンタイトルメントを使用してください。
 
 ### `com.apple.security.cs.allow-relative-library-loads`
 
@@ -183,34 +191,38 @@ TODO
 
 ### `com.apple.private.nullfs_allow`
 
-この entitlement により、nullfs file system を mount できます（デフォルトでは禁止されています）。Tool: [**mount_nullfs**](https://github.com/JamaicanMoose/mount_nullfs/tree/master)。
+このエンタイトルメントにより、nullfsファイルシステムをマウントできます（デフォルトでは禁止されています）。ツール：[**mount_nullfs**](https://github.com/JamaicanMoose/mount_nullfs/tree/master)。
 
 ### `kTCCServiceAll`
 
-この blogpost によると、この TCC permission は通常、次の形式で見つかります。
+このブログ記事によると、このTCC権限は通常、次の形式で見つかります：
+
 ```
 [Key] com.apple.private.tcc.allow-prompting
-[Value]
-[Array]
-[String] kTCCServiceAll
+	[Value]
+		[Array]
+			[String] kTCCServiceAll
 ```
-プロセスに**すべての TCC permissions を要求することを許可します**。
+
+プロセスが**すべてのTCC権限を要求**できるようにします。
 
 ### **`kTCCServicePostEvent`**
 
-`CGEventPost()` を介して、システム全体に**合成キーボードイベントおよびマウスイベントを注入することを許可します**。この permission を持つプロセスは、任意のアプリケーションでキーストローク、マウスクリック、スクロールイベントをシミュレートできます。つまり、デスクトップを**リモート操作**できます。
+`CGEventPost()`を介して、システム全体に**合成キーボードイベントとマウスイベントを注入**できます。この権限を持つプロセスは、あらゆるアプリケーションでキー入力、マウスクリック、スクロールイベントをシミュレートし、デスクトップを**リモート操作**できます。
 
-これは `kTCCServiceAccessibility` または `kTCCServiceListenEvent` と組み合わせると特に危険です。入力の読み取りと**注入**の両方が可能になるためです。
+`kTCCServiceAccessibility`または`kTCCServiceListenEvent`と組み合わせると、入力の読み取りと注入の両方が可能になるため、特に危険です。
+
 ```objc
 // Inject a keystroke (Enter key)
 CGEventRef keyDown = CGEventCreateKeyboardEvent(NULL, kVK_Return, true);
 CGEventPost(kCGSessionEventTap, keyDown);
 ```
+
 ### **`kTCCServiceListenEvent`**
 
-システム全体で**すべてのキーボードおよびマウスイベントを intercepting**（input monitoring / keylogging）できます。プロセスは `CGEventTap` を登録して、あらゆるアプリケーションで入力されたすべてのキーストロークを取得できます。これには、パスワード、クレジットカード番号、プライベートメッセージなども含まれます。
+システム全体の**すべてのキーボードイベントとマウスイベントを傍受**できます（入力監視／キーロギング）。プロセスは`CGEventTap`を登録して、パスワード、クレジットカード番号、プライベートメッセージなど、あらゆるアプリケーションで入力されたすべてのキー入力を取得できます。
 
-詳細な exploitation techniques については、以下を参照してください。
+詳細な悪用手法については、以下を参照してください：
 
 {{#ref}}
 macos-input-monitoring-screen-capture-accessibility.md
@@ -218,46 +230,48 @@ macos-input-monitoring-screen-capture-accessibility.md
 
 ### **`kTCCServiceScreenCapture`**
 
-**ディスプレイバッファを読み取る**ことができ、secure text fields を含むあらゆるアプリケーションのスクリーンショット取得や画面動画の recording が可能です。OCR と組み合わせることで、画面上のパスワードや機密データを自動的に抽出できます。
+**ディスプレイバッファを読み取る**ことができ、セキュアなテキストフィールドを含むあらゆるアプリケーションのスクリーンショット撮影や画面録画が可能です。OCRと組み合わせれば、画面上のパスワードや機密データを自動的に抽出できます。
 
 > [!WARNING]
-> macOS Sonoma 以降では、screen capture の実行中にメニューバーへ永続的なインジケーターが表示されます。旧バージョンでは、screen recording を完全に無音で実行できます。
+> macOS Sonoma以降では、画面収録中にメニューバーにインジケータが常時表示されます。それ以前のバージョンでは、画面収録を完全に気づかれずに行える場合があります。
 
 ### **`kTCCServiceCamera`**
 
-内蔵カメラまたは接続された USB カメラから写真や動画を**capture**できます。camera entitlement を持つバイナリへ code injection することで、気付かれない visual surveillance が可能になります。
+内蔵カメラまたは接続されたUSBカメラから**写真や動画を撮影**できます。カメラ権限を持つバイナリにコードを注入すると、気づかれずに映像による監視を行えます。
 
 ### **`kTCCServiceMicrophone`**
 
-すべての input devices から音声を**recording**できます。マイクアクセスを持つ background daemons により、表示されるアプリケーションウィンドウなしで、永続的な周囲音声の surveillance が可能になります。
+すべての入力デバイスから**音声を録音**できます。マイクへのアクセス権を持つバックグラウンドデーモンは、アプリケーションウィンドウを表示せずに、周囲の音声を継続的に監視できます。
 
 ### **`kTCCServiceLocation`**
 
-Wi-Fi triangulation または Bluetooth beacons を介して、デバイスの**物理的な location**を問い合わせることができます。継続的な monitoring により、自宅や職場の住所、移動パターン、日常の行動パターンが明らかになります。
+Wi-Fiの三角測量やBluetoothビーコンを使って、デバイスの**物理的な位置情報**を照会できます。継続的な監視によって、自宅や職場の住所、移動パターン、日々の行動習慣が明らかになります。
 
 ### **`kTCCServiceAddressBook`** / **`kTCCServiceCalendar`** / **`kTCCServicePhotos`**
 
-**Contacts**（名前、メールアドレス、電話番号 — spear-phishing に有用）、**Calendar**（会議の予定、参加者リスト）、**Photos**（個人の写真、credentials が含まれる可能性のあるスクリーンショット、location metadata）へのアクセスを提供します。
+**連絡先**（名前、メールアドレス、電話番号 — スピアフィッシングに有用）、**カレンダー**（会議の予定、参加者リスト）、**写真**（個人的な写真、認証情報や位置情報メタデータを含む可能性のあるスクリーンショット）へのアクセス。
 
-TCC permissions を介した完全な credential theft exploitation techniques については、以下を参照してください。
+TCC権限を介した認証情報窃取の完全な悪用手法については、以下を参照してください:
 
 {{#ref}}
 macos-tcc/macos-tcc-credential-and-data-theft.md
 {{#endref}}
 
-## Sandbox と Code Signing Entitlements
+## <span class="translation-source-anchor" id="sandbox--code-signing-entitlements"></span>サンドボックスとコード署名のエンタイトルメント
 
 ### `com.apple.security.temporary-exception.mach-lookup.global-name`
 
-**Sandbox temporary exceptions** は、通常 Sandbox がブロックするシステム全体の Mach/XPC services との通信を許可することで、App Sandbox を弱体化させます。これは**主要な sandbox escape primitive**です。侵害された sandboxed app は mach-lookup exceptions を使用して privileged daemons に到達し、それらの XPC interfaces を exploit できます。
+**サンドボックスの一時的な例外**は、通常サンドボックスが遮断するシステム全体のMach/XPCサービスとの通信を許可し、App Sandboxを弱体化させます。これは**サンドボックス脱出の主要な手段**です。侵害されたサンドボックス化アプリは、mach-lookup例外を使って特権デーモンにアクセスし、そのXPCインターフェースを悪用できます。
+
 ```bash
 # Find apps with mach-lookup exceptions
 find /Applications -name "*.app" -exec sh -c '
-binary="$1/Contents/MacOS/$(defaults read "$1/Contents/Info.plist" CFBundleExecutable 2>/dev/null)"
-[ -f "$binary" ] && codesign -d --entitlements - "$binary" 2>&1 | grep -q "mach-lookup" && echo "$(basename "$1")"
+  binary="$1/Contents/MacOS/$(defaults read "$1/Contents/Info.plist" CFBundleExecutable 2>/dev/null)"
+  [ -f "$binary" ] && codesign -d --entitlements - "$binary" 2>&1 | grep -q "mach-lookup" && echo "$(basename "$1")"
 ' _ {} \; 2>/dev/null
 ```
-For detailed exploitation chain: sandboxed app → mach-lookup exception → vulnerable daemon → sandbox escape, see:
+
+詳細な悪用チェーン「サンドボックス化アプリ → mach-lookup例外 → 脆弱なデーモン → サンドボックス脱出」については、以下を参照してください:
 
 {{#ref}}
 macos-code-signing-weaknesses-and-sandbox-escapes.md
@@ -265,18 +279,20 @@ macos-code-signing-weaknesses-and-sandbox-escapes.md
 
 ### `com.apple.developer.driverkit`
 
-**DriverKit entitlements** は、user-space driver binary が IOKit interfaces を介して kernel と直接通信できるようにします。DriverKit binary は、USB、Thunderbolt、PCIe、HID devices、audio、networking などの hardware を管理します。
+**DriverKitエンタイトルメント**により、ユーザー空間のドライバーバイナリはIOKitインターフェースを通じてカーネルと直接通信できます。DriverKitバイナリは、USB、Thunderbolt、PCIe、HIDデバイス、オーディオ、ネットワークなどのハードウェアを管理します。
 
-DriverKit binary を compromise すると、以下が可能になります。
-- **Kernel attack surface**（不正な `IOConnectCallMethod` calls 経由）
-- **USB device spoofing**（HID injection 用に keyboard をエミュレート）
-- **DMA attacks**（PCIe/Thunderbolt interfaces 経由）
+DriverKitバイナリを侵害すると、次のことが可能になります:
+- 不正な形式の`IOConnectCallMethod`呼び出しによる**カーネルの攻撃対象領域**へのアクセス
+- **USBデバイスの偽装**（HIDインジェクション用キーボードのエミュレート）
+- PCIe/Thunderboltインターフェース経由の**DMA攻撃**
+
 ```bash
 # Find DriverKit binaries
 find / -name "*.dext" -type d 2>/dev/null
 systemextensionsctl list
 ```
-詳細な IOKit/DriverKit exploitation については、以下を参照してください。
+
+IOKit/DriverKitの詳細な悪用手法については、以下を参照してください:
 
 {{#ref}}
 ../mac-os-architecture/macos-iokit.md
@@ -284,19 +300,19 @@ systemextensionsctl list
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [XNU — `bsd/sys/codesign.h`（`CS_OPS_*` 操作および `CLEAR_LV_ENTITLEMENT`）](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
-- [2] [XNU — `bsd/kern/kern_proc.c`（`csops` / `CS_OPS_CLEAR_LV` handler）](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
-- [3] [Apple Developer — Debugging Tool Entitlement（`com.apple.security.cs.debugger`）](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger)
-- [4] [Apple Developer — Disable Library Validation Entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-library-validation)
-- [5] [Apple Developer — Allow DYLD Environment Variables Entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)
-- [6] [Objective-See — CVE-2020-9934: TCC の bypass](https://objective-see.org/blog/blog_0x4C.html)
-- [7] [Wojciech Reguła — 音楽を再生して TCC を bypass、別名 CVE-2020-29621](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/)
-- [8] [#OBTS v5.0: 「Mac で起きたことは、Apple の iCloud に残る!?」 - Wojciech Regula（YouTube）](https://www.youtube.com/watch?v=_6e2LhmxVc0)
-- [9] [Apple の OTA Update の悪夢：Signature Verification を bypass して Kernel を pwning](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/)
-- [10] [Apple Developer — Allow Execution of JIT-compiled Code Entitlement（`com.apple.security.cs.allow-jit`）](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-jit)
-- [11] [Apple Developer — Allow Unsigned Executable Memory Entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-unsigned-executable-memory)
-- [12] [Apple Developer — Disable Executable Memory Protection Entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)
-- [13] [Apple Developer — Entitlements](https://developer.apple.com/documentation/bundleresources/entitlements)
-- [14] [Apple Developer Archive — Authorization Services Programming Guide](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/01introduction/introduction.html)
+- [1] [XNU — `bsd/sys/codesign.h`（`CS_OPS_*`操作と`CLEAR_LV_ENTITLEMENT`）](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/codesign.h)
+- [2] [XNU — `bsd/kern/kern_proc.c`（`csops` / `CS_OPS_CLEAR_LV`ハンドラー）](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_proc.c)
+- [3] [Apple Developer — デバッグツールのエンタイトルメント（`com.apple.security.cs.debugger`）](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_debugger)
+- [4] [Apple Developer — ライブラリ検証を無効にするエンタイトルメント](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-library-validation)
+- [5] [Apple Developer — DYLD環境変数を許可するエンタイトルメント](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-dyld-environment-variables)
+- [6] [Objective-See — CVE-2020-9934: TCCの回避](https://objective-see.org/blog/blog_0x4C.html)
+- [7] [Wojciech Reguła — 音楽を再生してTCCを回避する、別名CVE-2020-29621](https://wojciechregula.blog/post/play-the-music-and-bypass-tcc-aka-cve-2020-29621/)
+- [8] [#OBTS v5.0: 「Macで起きたことは、AppleのiCloudに残る？」! - Wojciech Regula（YouTube）](https://www.youtube.com/watch?v=_6e2LhmxVc0)
+- [9] [AppleのOTAアップデートの悪夢: 署名検証を回避してカーネルを侵害する](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/)
+- [10] [Apple Developer — JITコンパイルされたコードの実行を許可するエンタイトルメント（`com.apple.security.cs.allow-jit`）](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-jit)
+- [11] [Apple Developer — 署名なしの実行可能メモリを許可するエンタイトルメント](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_allow-unsigned-executable-memory)
+- [12] [Apple Developer — 実行可能メモリ保護を無効にするエンタイトルメント](https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_cs_disable-executable-page-protection)
+- [13] [Apple Developer — エンタイトルメント](https://developer.apple.com/documentation/bundleresources/entitlements)
+- [14] [Apple Developer Archive — Authorization Services プログラミングガイド](https://developer.apple.com/library/archive/documentation/Security/Conceptual/authorization_concepts/01introduction/introduction.html)
 
 {{#include ../../../banners/hacktricks-training.md}}

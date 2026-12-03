@@ -1,12 +1,13 @@
-# macOS PowerShell Applications Injection
+# <span class="translation-source-anchor" id="macos-powershell-applications-injection"></span>macOSにおけるPowerShellアプリケーションへのインジェクション
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-PowerShell は cross-platform です。同じ `pwsh` バイナリが macOS、Linux、Windows で動作し、**.NET (Core) application** でもあります。そのため、`pwsh` の invocation の環境を制御できる攻撃者は、3 つすべての OS で同じように機能する、いくつかの environment variable → code execution primitive と、Windows 専用のものを 2 つ利用できます。これらはすべて、被害者が実行するつもりだった `-Command`/`-File` より**前に**（またはその**代わりに**）実行されるため、継承された環境を使用して `pwsh` を呼び出す privileged wrapper、cron/`launchd`/systemd job、CI runner に対して特に有効です。
+PowerShellはクロスプラットフォームです。同じ`pwsh`バイナリがmacOS、Linux、Windowsで動作し、**.NET（Core）アプリケーション**です。そのため、`pwsh`の起動環境を制御できる攻撃者は、3つのOSすべてで同じように機能する、環境変数を介したコード実行の手段をいくつか利用でき、さらにWindows限定のものも2つあります。これらはすべて、被害者が実行しようとした`-Command`/`-File`の**前に**（またはその代わりに）実行されます。そのため、権限付きラッパー、cron/`launchd`/systemdのジョブ、継承した環境変数を使って`pwsh`を起動するCIランナーに対して特に有効です。
 
-## `XDG_CONFIG_HOME` and PowerShell profiles
+## <span class="translation-source-anchor" id="xdg_config_home-and-powershell-profiles"></span>`XDG_CONFIG_HOME`とPowerShellプロファイル
 
-macOS と Linux では、PowerShell は XDG configuration path を使用し、`pwsh` の起動時に user profile script を実行します。`XDG_CONFIG_HOME` をリダイレクトすると、`powershell/profile.ps1` と console-host-specific な `powershell/Microsoft.PowerShell_profile.ps1` が含まれるディレクトリが変更されます。そのため、そこに配置した制御可能なファイルによって、`-Command` payload より前に code execution を実行できます。<sup>[[1]](#references)[[2]](#references)</sup>
+macOSとLinuxでは、PowerShellはXDG設定パスを使用し、`pwsh`の起動時にユーザープロファイルスクリプトを実行します。`XDG_CONFIG_HOME`をリダイレクトすると、`powershell/profile.ps1`と、コンソールホスト固有の`powershell/Microsoft.PowerShell_profile.ps1`が置かれるディレクトリが変わります。その場所にあるファイルを制御できれば、`-Command`のペイロードより前に実行させることができます。<sup>[[1]](#references)[[2]](#references)</sup>
+
 ```bash
 mkdir -p /tmp/ps-config/powershell
 cat >/tmp/ps-config/powershell/Microsoft.PowerShell_profile.ps1 <<'PS1'
@@ -15,16 +16,18 @@ PS1
 
 XDG_CONFIG_HOME=/tmp/ps-config pwsh -Command '$true'
 ```
-これは、Windows 以外のプラットフォーム上の PowerShell 6 以降（`pwsh`）に適用されます。Windows PowerShell は異なる profile の場所を使用します。`pwsh -NoProfile` は profile の読み込みを抑制します。また、他の PowerShell host が異なる script を選択する可能性があるため、`HOME` と host 固有の profile 名も確認してください。
+
+これは、Windows以外のプラットフォームで動作するPowerShell 6以降（`pwsh`）に適用されます。Windows PowerShellではプロファイルの場所が異なります。`pwsh -NoProfile`を指定すると、プロファイルの読み込みを抑止できます。また、他のPowerShellホストでは別のスクリプトが選択される可能性があるため、`HOME`やホスト固有のプロファイル名も確認してください。
 
 > [!TIP]
-> **Windows** では、profile のパスは `$HOME` / *Documents* known folder から派生します（例：`pwsh` の場合は `Documents\PowerShell\Microsoft.PowerShell_profile.ps1`、Windows PowerShell の場合は `Documents\WindowsPowerShell\...`）。そのため、`HOME`/`USERPROFILE` に影響を与えること、または単にその file に書き込むことが同等の primitive になります。
+>  **Windows**では、プロファイルのパスは`$HOME`／既知のフォルダーである*Documents*から決まります（たとえば、`pwsh`の場合は`Documents\PowerShell\Microsoft.PowerShell_profile.ps1`、Windows PowerShellの場合は`Documents\WindowsPowerShell\...`）。そのため、`HOME`/`USERPROFILE`に影響を与えるか、単にそのファイルを書き換えることで、同等の手段を利用できます。
 
-## `PSModulePath` module auto-loading hijack
+## <span class="translation-source-anchor" id="psmodulepath-module-auto-loading-hijack"></span>`PSModulePath`を利用したモジュール自動読み込みの乗っ取り
 
-PowerShell 3.0 以降、**module auto-loading** は、module が export する command が初めて参照された時（invoke、`Get-Command`、または tab-completion）に、その module を自動的に import します。PowerShell は **`$Env:PSModulePath`** に列挙されたすべての directory を再帰的に検索し、`.psd1`/`.psm1` file を探します。また、Windows 以外では、process から継承された `PSModulePath` がそのまま使用されます。したがって、**`PSModulePath` に directory を prepend** できれば、victim script が呼び出す command、または script が `Import-Module` する module name に一致する module を配置でき、その module-scope code は import 時に実行されます。<sup>[[3]](#references)</sup>
+PowerShell 3.0以降では、**モジュールの自動読み込み**により、モジュールがエクスポートするコマンドが初めて参照されたとき（実行、`Get-Command`、またはタブ補完時）に、そのモジュールが自動的にインポートされます。PowerShell は **`$Env:PSModulePath`** に列挙されたすべてのディレクトリを再帰的に検索して、`.psd1`/`.psm1`ファイルを探します。また、Windows 以外では、プロセスから継承された`PSModulePath`がそのまま尊重されます。つまり、**`PSModulePath`の先頭にディレクトリを追加**できれば、被害者のスクリプトが呼び出すコマンドに一致するモジュール、またはスクリプトが`Import-Module`するモジュール名のモジュールを仕込めます。すると、インポート時にモジュールスコープのコードが実行されます。<sup>[[3]](#references)</sup>
 
-PowerShell の command resolution は *Alias → Function → Cmdlet → Application* の順で行われるため、target が使用する built-in cmdlet（例：`Get-ChildItem`）を、あなたの module が export する **function** で shadow できます。つまり、victim が名前を指定して何かを import する必要さえありません。
+PowerShellのコマンド解決順序は*エイリアス → 関数 → コマンドレット → アプリケーション*です。そのため、**モジュールからエクスポートした関数で、対象が使用する組み込みコマンドレット（例：`Get-ChildItem`）をシャドーイングできます**。つまり、被害者に名前を指定してモジュールをインポートさせる必要すらありません。
+
 ```bash
 # Attacker-controlled module dir prepended to PSModulePath
 mkdir -p /tmp/evil/Hijack
@@ -42,41 +45,44 @@ PS1
 PSModulePath="/tmp/evil:$PSModulePath" pwsh -Command 'Invoke-Report'
 test -e /tmp/psmodulepath-executed && echo 'PSModulePath auto-load executed'
 ```
-**Windows**でも同様です（`;`区切りのパス）。`PSModulePath`は`HKCU:\Environment`および`HKLM:\...\Session Manager\Environment`からも値を取得するため、書き込み可能なユーザースコープの値も永続化のプリミティブになります。自動ロードは`$PSModuleAutoloadingPreference = 'None'`で無効化できますが、`pwsh -NoProfile`では無効化されません。
 
-## CLR profiler injection (`CORECLR_PROFILER` / `COR_PROFILER`)
+**Windows**でも同様です（パスは`;`で区切ります）。`PSModulePath`には`HKCU:\Environment`と`HKLM:\...\Session Manager\Environment`の値も反映されるため、書き込み可能なユーザースコープの値も永続化の手段になります。自動読み込みは`$PSModuleAutoloadingPreference = 'None'`で無効にできます。また、`pwsh -NoProfile`を指定しても、自動読み込みは**停止しません**。
 
-`pwsh`は.NET Core上で動作するため、**CLR profiling API**は環境変数だけを使用して、起動時に攻撃者のDLL/`.so`/`.dylib`をプロセスへロードできます。署名は不要で、`*_PATH`変数がレジストリより優先されるため、COM registrationも必要ありません。プロファイラーライブラリの`DllMain`/エントリポイントはPowerShellプロセス内で実行されます。これは、プロセス内コード実行および永続化の典型的な手法です（MITRE ATT&CK **T1574.012**）。<sup>[[4]](#references)</sup>
+## <span class="translation-source-anchor" id="clr-profiler-injection-coreclr_profiler--cor_profiler"></span>CLRプロファイラーのインジェクション（`CORECLR_PROFILER` / `COR_PROFILER`）
+
+`pwsh`は.NET Core上で動作するため、**CLRプロファイリングAPI**は環境変数だけで、攻撃者が用意したDLL/`.so`/`.dylib`を起動時にプロセスへ読み込ませます。`*_PATH`変数がレジストリより優先されるため、署名もCOM登録も必要ありません。プロファイラーライブラリの`DllMain`/エントリーポイントはPowerShellプロセス内で実行されます。これは、プロセス内でのコード実行と永続化を実現する古典的な手法です（MITRE ATT&CK **T1574.012**）。<sup>[[4]](#references)</sup>
+
 ```bash
 # .NET Core / .NET 5+ (pwsh) — cross-platform. Use .so on Linux, .dylib on macOS, .dll on Windows.
 CORECLR_ENABLE_PROFILING=1 \
 CORECLR_PROFILER='{cf0d821e-299b-5307-a3d8-b283c03916db}' \
 CORECLR_PROFILER_PATH=/tmp/evil_profiler.so \
-pwsh -Command '$true'
+  pwsh -Command '$true'
 ```
-- **.NET 8+** では、変数に新しい `DOTNET_` prefix（`DOTNET_EnableDiagnostics=1`、`DOTNET_ENABLE_PROFILING=1`、`DOTNET_PROFILER`、`DOTNET_PROFILER_PATH`）も使用できます。`CORECLR_*` は backward compatibility のために維持されています。
-- **Windows PowerShell 5.1**（`powershell.exe`、.NET Framework）では、対応する3つの変数は **`COR_ENABLE_PROFILING=1`**、**`COR_PROFILER={CLSID}`**、**`COR_PROFILER_PATH=C:\evil.dll`** です。
 
-profiler DLL は、有効な COM/ICorProfilerCallback library（または単に `DllMain` から処理を実行するもの）である必要があります。Defensive launcher は、privileged environment から `COR_*`/`CORECLR_*`/`DOTNET_*` を削除する必要があります。
+- **.NET 8以降**では、新しい`DOTNET_`プレフィックスを使うこともできます（`DOTNET_EnableDiagnostics=1`、`DOTNET_ENABLE_PROFILING=1`、`DOTNET_PROFILER`、`DOTNET_PROFILER_PATH`）。`CORECLR_*`は後方互換性のために維持されています。
+- **Windows PowerShell 5.1**（`powershell.exe`、.NET Framework）では、同等の3つの変数は **`COR_ENABLE_PROFILING=1`**、**`COR_PROFILER={CLSID}`**、および **`COR_PROFILER_PATH=C:\evil.dll`** です。
 
-## `DOTNET_STARTUP_HOOKS`（`Main` 前の .NET hook）
+プロファイラー DLL は、有効な COM/ICorProfilerCallback ライブラリであればよく（または `DllMain` から処理を実行するだけでも構いません）。防御的なランチャーでは、特権環境から `COR_*`/`CORECLR_*`/`DOTNET_*` を削除する必要があります。
 
-`pwsh` は .NET Core application であるため、**`DOTNET_STARTUP_HOOKS`** は、host の `Main` より前、つまり PowerShell 自体の開始前に、`StartupHook.Initialize()` が同期的に実行される managed assembly を指定します。これは最もクリーンな managed-code primitive であり、他のすべての .NET app と共有されます。
+## <span class="translation-source-anchor" id="dotnet_startup_hooks-pre-main-net-hook"></span>`DOTNET_STARTUP_HOOKS`（`Main` 前の .NET フック）
+
+`pwsh` は .NET Core アプリケーションであるため、**`DOTNET_STARTUP_HOOKS`** にはマネージド アセンブリを指定します。その `StartupHook.Initialize()` は、ホストの `Main` より前、つまり PowerShell 自体の起動前に同期的に実行されます。これは最も簡潔なマネージド コードの手段であり、他のすべての .NET アプリと共通です。
 
 {{#ref}}
 macos-.net-applications-injection.md
 {{#endref}}
 
-## `PSExecutionPolicyPreference`（Windows control bypass）
+## <span class="translation-source-anchor" id="psexecutionpolicypreference-windows-control-bypass"></span>`PSExecutionPolicyPreference`（Windows の制御を回避）
 
-Windows では、environment variable **`$Env:PSExecutionPolicyPreference`**（例: `Bypass` または `Unrestricted`）を設定すると、その process に対する有効な Execution Policy が override されます。これは `Set-ExecutionPolicy -Scope Process` が書き込む内容とまったく同じです。これ自体は code execution ではありませんが、「unsigned scripts are blocked」という guardrail を削除します。これは、上記の primitive のいずれか（planted profile / module）を実際に実行させるために欠けていることが多い要素です。Execution Policy は Windows 専用であり、セキュリティ境界として機能したことはありません。<sup>[[5]](#references)</sup>
+Windows では、環境変数 **`$Env:PSExecutionPolicyPreference`** に（たとえば `Bypass` や `Unrestricted` を）設定すると、そのプロセスで有効な実行ポリシーが上書きされます。これは、`Set-ExecutionPolicy -Scope Process` が設定する値そのものです。それ自体はコードを実行するものではありませんが、「署名されていないスクリプトはブロックされる」という安全策を取り除きます。これにより、上記の手段のいずれか（仕込まれたプロファイル／モジュール）が実際に実行されるようになることがよくあります。実行ポリシーは Windows 専用であり、セキュリティ境界として意図されたことはありません。<sup>[[5]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [PowerShell environment variables と XDG paths](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables)
-- [2] [PowerShell profiles](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles)
-- [3] [about_PSModulePath と module auto-loading](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
-- [4] [.NET debugging と profiling config settings（CORECLR_/DOTNET_ profiler variables）](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
+- [1] [PowerShell の環境変数と XDG パス](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables)
+- [2] [PowerShell プロファイル](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles)
+- [3] [about_PSModulePath とモジュールの自動読み込み](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_psmodulepath)
+- [4] [.NET のデバッグ／プロファイリング構成設定（CORECLR_/DOTNET_ プロファイラー変数）](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling)
 - [5] [about_Execution_Policies（PSExecutionPolicyPreference）](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies)
 
 {{#include ../../../banners/hacktricks-training.md}}

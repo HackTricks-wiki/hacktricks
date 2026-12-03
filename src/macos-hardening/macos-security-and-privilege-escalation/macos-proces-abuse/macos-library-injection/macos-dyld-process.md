@@ -1,61 +1,61 @@
-# macOS Dyldプロセス
+# <span class="translation-source-anchor" id="macos-dyld-process"></span>macOS dyldプロセス
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## 基本情報
+## <span class="translation-source-anchor" id="basic-information"></span>基本情報
 
-Mach-oバイナリの実際の**entrypoint**は、`LC_LOAD_DYLINKER`で定義されるdynamic linkerで、通常は`/usr/lib/dyld`です。<sup>[[3]](#references)</sup>
+Mach-Oバイナリの実際の**エントリーポイント**は、`LC_LOAD_DYLINKER`で定義されたダイナミックリンカーで、通常は`/usr/lib/dyld`です。<sup>[[3]](#references)</sup>
 
-このlinkerは、実行ファイルのすべてのライブラリを特定してメモリにマップし、すべてのnon-lazyライブラリをリンクする必要があります。この処理が完了して初めて、バイナリのentry-pointが実行されます。
+このリンカーは、実行ファイルが依存するすべてのライブラリを探し、メモリにマップして、遅延読み込みでないライブラリをすべてリンクする必要があります。この処理の後に初めて、バイナリのエントリーポイントが実行されます。
 
-もちろん、**`dyld`**には依存関係がありません（syscallとlibSystemの抜粋を使用します）。
+もちろん、**`dyld`** には依存関係がありません（システムコールとlibSystemの一部を使用します）。
 
 > [!CAUTION]
-> このlinkerに脆弱性がある場合、あらゆるバイナリ（高い特権を持つものも含む）の実行前に実行されるため、**特権昇格**が可能になります。
+> このリンカーに脆弱性がある場合、あらゆるバイナリ（高度な権限を持つものも含む）の実行前に実行されるため、**権限昇格**が可能になります。
 
-### フロー
+### <span class="translation-source-anchor" id="flow"></span>処理の流れ
 
-Dyldは**`dyldboostrap::start`**によってロードされます。この関数は**stack canary**などもロードします。この関数は、**`apple`**引数ベクターでこれらの**機密**な**値**を受け取るためです。<sup>[[1]](#references)</sup>
+dyldは **`dyldboostrap::start`** によって読み込まれます。この関数は**スタックカナリア**なども読み込みます。これは、この関数が引数ベクトル **`apple`** で、これらを含む**機密** **値**を受け取るためです。<sup>[[1]](#references)</sup>
 
-**`dyls::_main()`**はdyldのentry pointであり、最初に`configureProcessRestrictions()`を実行します。通常、この関数は以下で説明されている**`DYLD_*`**環境変数を制限します。<sup>[[2]](#references)</sup>
+**`dyls::_main()`** はdyldのエントリーポイントで、最初のタスクとして`configureProcessRestrictions()`を実行します。通常、この関数は以下で説明するように **`DYLD_*`** 環境変数を制限します。<sup>[[2]](#references)</sup>
 
 
 {{#ref}}
 ./
 {{#endref}}
 
-次に、重要なシステムライブラリを事前リンクしたdyld shared cacheをマップし、続いてバイナリが依存するライブラリをマップします。必要なライブラリがすべてロードされるまで、この処理を再帰的に続けます。そのため、処理は次のようになります。
+次に、重要なシステムライブラリをあらかじめリンクしたdyld共有キャッシュをマップし、バイナリが依存するライブラリをマップします。その後、必要なライブラリがすべて読み込まれるまで再帰的に処理を続けます。したがって、読み込み順は次のとおりです。
 
-1. `DYLD_INSERT_LIBRARIES`で挿入されたライブラリをロードする（許可されている場合）
-2. 次に、shared cache内のライブラリをロードする
-3. 次に、インポートされたライブラリをロードする
-   1. その後、ライブラリのインポートを再帰的に続ける
+1. まず、許可されている場合は`DYLD_INSERT_LIBRARIES`で挿入されたライブラリを読み込みます
+2. 次に、共有キャッシュ内のライブラリ
+3. 次に、インポートされたライブラリ
+   1. その後、ライブラリのインポートを再帰的に続けます
 
-すべてのライブラリがロードされると、それらの**initializer**が実行されます。これらは、`LC_ROUTINES[_64]`（現在は非推奨）で定義される**`__attribute__((constructor))`**、または`S_MOD_INIT_FUNC_POINTERS`フラグが設定されたセクション（通常は**`__DATA.__MOD_INIT_FUNC`**）内のポインターを使って記述されます。
+すべて読み込まれると、これらのライブラリの**初期化子**が実行されます。初期化子は **`__attribute__((constructor))`** を使って記述し、（現在は非推奨の）`LC_ROUTINES[_64]`で定義するか、`S_MOD_INIT_FUNC_POINTERS`フラグが設定されたセクション（通常は **`__DATA.__MOD_INIT_FUNC`**）内のポインターで指定します。
 
-Terminatorは**`__attribute__((destructor))`**で記述され、`S_MOD_TERM_FUNC_POINTERS`フラグが設定されたセクション（**`__DATA.__mod_term_func`**）に配置されます。
+終了処理関数は **`__attribute__((destructor))`** を使って記述し、`S_MOD_TERM_FUNC_POINTERS`フラグが設定されたセクション（**`__DATA.__mod_term_func`**）に配置します。
 
 こちらも参照: [Reflective Mach-O Loading](../reflective-mach-o-loading.md)。
 
-### スタブ
+### <span class="translation-source-anchor" id="stubs"></span>スタブ
 
-macOS上のすべてのバイナリは動的リンクされています。そのため、異なるマシンやコンテキストでバイナリが正しいコードにジャンプできるようにするスタブセクションが含まれています。バイナリの実行時に、これらのアドレス（少なくともnon-lazyのもの）を解決するのがdyldです。
+macOS上のすべてのバイナリは動的リンクされています。そのため、異なるマシンやコンテキストでバイナリが適切なコードにジャンプできるよう、スタブセクションが含まれています。バイナリの実行時にこれらのアドレス（少なくとも遅延読み込みでないもの）を解決する役目を担うのがdyldです。
 
-バイナリ内のスタブセクションには、次のようなものがあります。
+バイナリ内のスタブセクションの例：
 
-- **`__TEXT.__[auth_]stubs`**: `__DATA`セクションからのポインター
-- **`__TEXT.__stub_helper`**: 呼び出す関数に関する情報を使って動的リンクを呼び出す小さなコード
-- **`__DATA.__[auth_]got`**: Global Offset Table（インポートされた関数のアドレス。解決時にバインドされる。`S_NON_LAZY_SYMBOL_POINTERS`フラグが設定されているため、ロード時にバインドされる）
-- **`__DATA.__nl_symbol_ptr`**: Non-lazy symbol pointer（`S_NON_LAZY_SYMBOL_POINTERS`フラグが設定されているため、ロード時にバインドされる）
-- **`__DATA.__la_symbol_ptr`**: Lazy symbol pointer（初回アクセス時にバインドされる）
+- **`__TEXT.__[auth_]stubs`**：`__DATA`セクションからのポインター
+- **`__TEXT.__stub_helper`**：呼び出す関数の情報を使って動的リンクを実行する小さなコード
+- **`__DATA.__[auth_]got`**：グローバルオフセットテーブル（インポートされた関数のアドレス。解決時にバインドされる。フラグ `S_NON_LAZY_SYMBOL_POINTERS` が設定されているため、ロード時にバインドされる）
+- **`__DATA.__nl_symbol_ptr`**：非遅延シンボルポインター（フラグ `S_NON_LAZY_SYMBOL_POINTERS` が設定されているため、ロード時にバインドされる）
+- **`__DATA.__la_symbol_ptr`**：遅延シンボルポインター（初回アクセス時にバインドされる）
 
 > [!WARNING]
-> "auth\_"プレフィックスが付いたポインターは、プロセス内の暗号化キーを使って保護されています（PAC）。また、ポインターをたどる前に検証するため、arm64命令の`BLRA[A/B]`を使用できます。RETアドレスの代わりに`RETA[A/B]`を使用することもできます。\
-> 実際、**`__TEXT.__auth_stubs`**内のコードは、要求された関数を呼び出す際にポインターを認証するため、**`bl`**の代わりに**`braa`**を使用します。
+> 接頭辞が「auth\_」のポインターは、プロセス内共通の暗号鍵を使用して保護されている（PAC）ことに注意してください。さらに、arm64命令 `BLRA[A/B]` を使用して、ポインターをたどる前に検証できます。また、RETアドレスの代わりに RETA\[A/B]を使用できます。\
+> 実際、**`__TEXT.__auth_stubs`** 内のコードは、ポインターを認証するため、要求された関数を呼び出す際に **`braa`** を **`bl`** の代わりに使用します。
 >
-> また、現在のdyldのバージョンでは、**すべてがnon-lazyとしてロードされます**。
+> 現在のdyldバージョンでは、**すべてが非遅延としてロードされる**ことにも注意してください。
 
-### Lazy symbolの特定
+### <span class="translation-source-anchor" id="finding-lazy-symbols"></span>遅延シンボルを見つける
 
 ```c
 //gcc load.c -o load
@@ -75,7 +75,7 @@ int main (int argc, char **argv, char **envp, char **apple)
 100003f84: 94000005    	bl	0x100003f98 <_printf+0x100003f98>
 ```
 
-printf を呼び出すためのジャンプ先が **`__TEXT.__stubs`** であることが確認できます:
+printfを呼び出すジャンプ先が **`__TEXT.__stubs`** であることがわかります。
 
 ```bash
 objdump --section-headers ./load
@@ -91,7 +91,7 @@ Idx Name          Size     VMA              Type
   4 __got         00000008 0000000100004000 DATA
 ```
 
-**`__stubs`**セクションの逆アセンブルでは:
+**`__stubs`** セクションの逆アセンブルでは、
 
 ```bash
 objdump -d --section=__stubs ./load
@@ -106,21 +106,21 @@ Disassembly of section __TEXT,__stubs:
 100003fa0: d61f0200    	br	x16
 ```
 
-GOT のアドレスへ **ジャンプしている**ことがわかります。この場合、GOT は non-lazy として解決され、`printf` 関数のアドレスが格納されます。
+**GOTのアドレスへジャンプしている**ことがわかります。この場合、非遅延として解決され、printf関数のアドレスが格納されます。
 
-別の状況では、GOT に直接ジャンプする代わりに、**`__DATA.__la_symbol_ptr`** へジャンプすることがあります。ここでは、ロードしようとしている関数を表す値が読み込まれ、続いて **`__TEXT.__stub_helper`** へジャンプします。そこから **`__DATA.__nl_symbol_ptr`** へジャンプし、ここには **`dyld_stub_binder`** のアドレスが格納されています。`dyld_stub_binder` は、関数の番号とアドレスを引数として受け取ります。\
-binder はシンボルを解決し、対応する **`__DATA.__la_symbol_ptr`** のスロットを更新します。スタブは後続の呼び出しで、解決済みのポインターを使用します。`__TEXT.__stub_helper` の内容が書き換えられるわけではありません。<sup>[[5]](#references)</sup>
+別の状況では、GOTへ直接ジャンプする代わりに、**`__DATA.__la_symbol_ptr`** へジャンプすることがあります。そこでは、ロードしようとしている関数を表す値が読み込まれ、続いて **`__TEXT.__stub_helper`** へジャンプします。そこから **`__DATA.__nl_symbol_ptr`** へジャンプします。このポインターには **`dyld_stub_binder`** のアドレスが格納されており、関数番号とアドレスをパラメーターとして受け取ります。\
+バインダーはシンボルを解決し、**`__DATA.__la_symbol_ptr`** のスロットを更新します。スタブは以降の呼び出しでその解決済みポインターを使用します。`__TEXT.__stub_helper`内の値が書き換えられるわけではありません。<sup>[[5]](#references)</sup>
 
 > [!TIP]
-> ただし、現在の dyld バージョンではすべて non-lazy としてロードされることに注意してください。
+> ただし、現在のdyldバージョンではすべてが非遅延としてロードされることに注意してください。
 
-#### Dyld opcodes
+#### <span class="translation-source-anchor" id="dyld-opcodes"></span>Dyldオペコード
 
-最後に、**`dyld_stub_binder`** は指定された関数を見つけ、再度検索せずに済むよう、適切なアドレスに書き込む必要があります。そのために、dyld 内の opcodes（有限状態機械）を使用します。
+最後に、**`dyld_stub_binder`** は指定された関数を見つけて、再度検索しなくて済むよう適切なアドレスに書き込む必要があります。そのためにdyld内のオペコード（有限状態機械）を使用します。
 
-## apple\[] 引数ベクトル
+## <span class="translation-source-anchor" id="apple-argument-vector"></span>apple\[]引数ベクトル
 
-macOS では、main 関数は実際には 3 つではなく 4 つの引数を受け取ります。4 つ目は apple と呼ばれ、各エントリーは `key=value` の形式です。たとえば：
+macOSでは、main関数は実際には3つではなく4つの引数を受け取ります。4つ目はappleと呼ばれ、各エントリーは`key=value`の形式です。例：
 
 ```c
 // gcc apple.c -o apple
@@ -132,7 +132,7 @@ int main (int argc, char **argv, char **envp, char **apple)
 }
 ```
 
-結果：
+Result:
 
 ```
 0: executable_path=./a
@@ -150,9 +150,9 @@ int main (int argc, char **argv, char **envp, char **apple)
 ```
 
 > [!TIP]
-> これらの値が main 関数に到達する頃には、機密情報はすでに値から削除されています。削除されていなければ、data leak が発生していたでしょう。
+> これらの値がmain関数に届く時点では、データ漏えいを防ぐため、機密情報はすでに削除されています。
 
-main に入る前にデバッグして、これらの興味深い値をすべて確認できます。
+mainに入る前にデバッグすると、これらの興味深い値をすべて確認できます。
 
 <pre><code>lldb ./apple
 
@@ -195,17 +195,17 @@ main に入る前にデバッグして、これらの興味深い値をすべて
 
 ## dyld_all_image_infos
 
-これは dyld がエクスポートする、dyld の状態に関する情報を含む構造体です。[**source code**](https://opensource.apple.com/source/dyld/dyld-852.2/include/mach-o/dyld_images.h.auto.html) で確認でき、バージョン、dyld_image_info 配列へのポインタ、dyld_image_notifier へのポインタ、proc が shared cache から切り離されているかどうか、libSystem の初期化関数が呼び出されたかどうか、dyld 自身の Mach header へのポインタ、dyld のバージョン文字列などの情報を含みます。<sup>[[4]](#references)</sup>
+これは、dyld の状態に関する情報を含む、dyld がエクスポートする構造体です。バージョンなどの情報は[**ソースコード**](https://github.com/apple-oss-distributions/dyld/blob/dyld-852.2/include/mach-o/dyld_images.h)で確認できます。dyld_image_info 配列へのポインター、dyld_image_notifier へのポインター、プロセスが共有キャッシュから切り離されているかどうか、libSystem の初期化子が呼び出されたかどうか、dyld 自身の Mach ヘッダーへのポインター、dyld のバージョン文字列へのポインターなどです。<sup>[[4]](#references)</sup>
 
-## dyld の環境変数
+## <span class="translation-source-anchor" id="dyld-env-variables"></span>dyld 環境変数
 
-### dyld のデバッグ
+### <span class="translation-source-anchor" id="debug-dyld"></span>dyld のデバッグ
 
-dyld の動作を把握するのに役立つ興味深い環境変数:
+dyld の動作を理解するのに役立つ、興味深い環境変数：
 
 - **DYLD_PRINT_LIBRARIES**
 
-ロードされる各ライブラリを確認します。
+読み込まれる各ライブラリを確認します：
 
 ```
 DYLD_PRINT_LIBRARIES=1 ./apple
@@ -225,7 +225,7 @@ dyld[19948]: <1A7038EC-EE49-35AE-8A3C-C311083795FB> /usr/lib/system/libmacho.dyl
 
 - **DYLD_PRINT_SEGMENTS**
 
-各ライブラリがどのように読み込まれるかを確認します:
+各ライブラリがどのように読み込まれるかを確認します：
 
 ```
 DYLD_PRINT_SEGMENTS=1 ./apple
@@ -264,7 +264,7 @@ dyld[21147]:     __LINKEDIT (r..) 0x000239574000->0x000270BE4000
 
 - **DYLD_PRINT_INITIALIZERS**
 
-各ライブラリの初期化関数が実行される際に出力します:
+各ライブラリの初期化子が実行されるタイミングを出力します：
 
 ```
 DYLD_PRINT_INITIALIZERS=1 ./apple
@@ -272,55 +272,55 @@ dyld[21623]: running initializer 0x18e59e5c0 in /usr/lib/libSystem.B.dylib
 [...]
 ```
 
-### ランタイムのライブラリ解決をトレースする
+### <span class="translation-source-anchor" id="trace-runtime-library-resolution"></span>実行時のライブラリ解決をトレースする
 
-制御可能な起動では、置き換え用の dylib を配置する前に、`@rpath` または weak-library の候補をトレースします。`DYLD_PRINT_SEARCHING` は dyld が検討したパスを報告し、`DYLD_PRINT_LIBRARIES` は実際にロードされたイメージを表示します。`DYLD_PRINT_LOADERS` は `JustInTimeLoader` と `PrebuiltLoader` を区別し、prebuilt loader set の使用状況を報告します。<sup>[[6]](#references)</sup>
+制御可能な起動では、置き換え用 dylib を配置する前に、`@rpath` または弱いライブラリ候補をトレースできます。`DYLD_PRINT_SEARCHING`は dyld が検討したパスを報告し、`DYLD_PRINT_LIBRARIES`は実際に読み込まれたイメージを示します。`DYLD_PRINT_LOADERS`は`JustInTimeLoader`と`PrebuiltLoader`を区別し、事前構築済みローダーセットの使用状況を報告します。<sup>[[6]](#references)</sup>
 
 ```bash
 DYLD_PRINT_SEARCHING=1 DYLD_PRINT_LOADERS=1 DYLD_PRINT_LIBRARIES=1 /path/to/binary 2>&1 | tee /tmp/dyld-search.log
 ```
 
-`LC_RPATH` 行を確認して run path を提供した image を特定し、`possible path(...)` の候補を `found: dylib-from-disk`、`found: dylib-from-cache`、または拒否の結果と照合します。候補パスは、dylib がロードされた証拠には**なりません**。想定される library より前にある、最初に使用可能な disk path について、書き込み権限と [library-validation の制限](./#library-validation)を確認します。<sup>[[7]](#references)</sup>
+実行パスを提供したイメージを特定する`LC_RPATH`行を探し、`possible path(...)`の候補を`found: dylib-from-disk`、`found: dylib-from-cache`、または拒否の表示と照合します。候補パスが表示されても、dylib が読み込まれた**証拠にはなりません**。想定するライブラリより前にある、最初に使用可能なディスク上のパスについて、書き込み権限と[ライブラリ検証の制限](./#library-validation)を確認してください。<sup>[[7]](#references)</sup>
 
-prebuilt loader は、完全なパス検索を繰り返す代わりに、記録済みの依存情報を再利用できます。そのため、検索結果が少なくても image に依存関係がないとは限りません。`otool -l` で load command を調べ、library list と照合してください。<sup>[[8]](#references)</sup> これらの診断には dyld の print-variable 権限も必要なため、保護された target では完全に無視されることがあります。<sup>[[2]](#references)</sup> 実際に置換 library を使うための前提条件は [Dylib Hijacking](./#dylib-hijacking) を参照してください。
+事前構築済みローダーは、パス検索を一から繰り返す代わりに、記録済みの依存関係情報を再利用できます。そのため、検索出力がまばらだからといって、イメージに依存関係がないとは限りません。`otool -l`でロードコマンドを調べ、ライブラリ一覧と照合してください。<sup>[[8]](#references)</sup>これらの診断機能を使うには dyld の print-variable 権限も必要です。そのため、保護されたターゲットでは完全に無視されることがあります。<sup>[[2]](#references)</sup>実際に置き換え用ライブラリを使うための前提条件については、[Dylib Hijacking](./#dylib-hijacking)を参照してください。
 
-### その他
+### <span class="translation-source-anchor" id="others"></span>その他
 
-以下の一部のスイッチは、古い dyld リリース固有のものです。すべての変数が今も機能すると決めつけず、target のバージョンでサポートされているか確認してください。<sup>[[2]](#references)[[9]](#references)</sup>
+以下のスイッチには、古い dyld リリース固有のものがあります。すべての変数が現在も動作すると決めつけず、ターゲットのバージョンでサポートされているか確認してください。<sup>[[2]](#references)[[9]](#references)</sup>
 
-- `DYLD_BIND_AT_LAUNCH`: Lazy binding を non lazy binding とともに解決する
-- `DYLD_DISABLE_PREFETCH`: \_\_DATA および \_\_LINKEDIT の内容の pre-fetching を無効にする
-- `DYLD_FORCE_FLAT_NAMESPACE`: Single-level binding
-- `DYLD_[FRAMEWORK/LIBRARY]_PATH | DYLD_FALLBACK_[FRAMEWORK/LIBRARY]_PATH | DYLD_VERSIONED_[FRAMEWORK/LIBRARY]_PATH`: 解決に使うパス
-- `DYLD_INSERT_LIBRARIES`: 指定した library をロードする
+- `DYLD_BIND_AT_LAUNCH`：遅延バインディングを非遅延バインディングとともに解決する
+- `DYLD_DISABLE_PREFETCH`：\_\_DATA および \_\_LINKEDIT コンテンツの先読みを無効にする
+- `DYLD_FORCE_FLAT_NAMESPACE`：単一レベルのバインディング
+- `DYLD_[FRAMEWORK/LIBRARY]_PATH | DYLD_FALLBACK_[FRAMEWORK/LIBRARY]_PATH | DYLD_VERSIONED_[FRAMEWORK/LIBRARY]_PATH`: 解決パス
+- `DYLD_INSERT_LIBRARIES`: 特定のライブラリを読み込む
 - `DYLD_PRINT_TO_FILE`: dyld のデバッグ情報をファイルに書き込む
-- `DYLD_PRINT_APIS`: libdyld API 呼び出しを表示する
-- `DYLD_PRINT_APIS_APP`: main による libdyld API 呼び出しを表示する
-- `DYLD_PRINT_BINDINGS`: binding 時にシンボルを表示する
-- `DYLD_PRINT_WEAK_BINDINGS` (dyld2): weak symbol binding を表示する
-- `DYLD_PRINT_CODE_SIGNATURES`: code signature の登録操作を表示する
-- `DYLD_PRINT_DOFS`: ロード時に D-Trace object format section を表示する
-- `DYLD_PRINT_ENV`: dyld が認識した環境変数を表示する
-- `DYLD_PRINT_INTERPOSING`: interposing 操作を表示する
-- `DYLD_PRINT_LIBRARIES`: ロードされた librearies を表示する
-- `DYLD_PRINT_OPTS`: load option を表示する
-- `DYLD_PRINT_REBASINGS` (dyld2): シンボルの rebasing 操作を表示する
-- `DYLD_PRINT_RPATHS` (dyld2): `@rpath` の展開を表示する
-- `DYLD_PRINT_SEGMENTS`: Mach-O segment のマッピングを表示する
-- `DYLD_PRINT_STATISTICS`: timing statistics を表示する
-- `DYLD_PRINT_STATISTICS_DETAILS`: 詳細な timing statistics を表示する
-- `DYLD_PRINT_WARNINGS`: warning message を表示する
-- `DYLD_SHARED_CACHE_DIR`: shared library cache に使用するパス
-- `DYLD_SHARED_REGION`: "use", "private", "avoid"
-- `DYLD_USE_CLOSURES`: closures を有効にする
+- `DYLD_PRINT_APIS`: libdyld の API 呼び出しを出力する
+- `DYLD_PRINT_APIS_APP`: main による libdyld の API 呼び出しを出力する
+- `DYLD_PRINT_BINDINGS`: バインド時にシンボルを出力する
+- `DYLD_PRINT_WEAK_BINDINGS` (dyld2): 弱シンボルのバインドを出力する
+- `DYLD_PRINT_CODE_SIGNATURES`: コード署名の登録操作を出力する
+- `DYLD_PRINT_DOFS`: 読み込み時に D-Trace オブジェクト形式のセクションを出力する
+- `DYLD_PRINT_ENV`: dyld が認識した環境変数を出力する
+- `DYLD_PRINT_INTERPOSING`: インターポジション操作を出力する
+- `DYLD_PRINT_LIBRARIES`: 読み込まれたライブラリを出力する
+- `DYLD_PRINT_OPTS`: 読み込みオプションを出力する
+- `DYLD_PRINT_REBASINGS` (dyld2): シンボルのリベース操作を出力する
+- `DYLD_PRINT_RPATHS` (dyld2): `@rpath` の展開を出力する
+- `DYLD_PRINT_SEGMENTS`: Mach-O セグメントのマッピングを出力する
+- `DYLD_PRINT_STATISTICS`: タイミング統計を出力する
+- `DYLD_PRINT_STATISTICS_DETAILS`: 詳細なタイミング統計を出力する
+- `DYLD_PRINT_WARNINGS`: 警告メッセージを出力する
+- `DYLD_SHARED_CACHE_DIR`: 共有ライブラリキャッシュに使用するパス
+- `DYLD_SHARED_REGION`: 「use」、「private」、「avoid」
+- `DYLD_USE_CLOSURES`: クロージャを有効にする
 
-次のような方法で、さらに確認できます:
+次のような方法で、さらに見つけられる可能性があります:
 
 ```bash
 strings /usr/lib/dyld | grep "^DYLD_" | sort -u
 ```
 
-または [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz) から dyld プロジェクトをダウンロードし、フォルダー内で次を実行します。
+または dyld プロジェクトを [https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz](https://opensource.apple.com/tarballs/dyld/dyld-852.2.tar.gz) からダウンロードし、フォルダー内で次を実行します:
 
 ```bash
 find . -type f | xargs grep strcmp| grep key,\ \" | cut -d'"' -f2 | sort -u
@@ -330,13 +330,13 @@ find . -type f | xargs grep strcmp| grep key,\ \" | cut -d'"' -f2 | sort -u
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [dyld — `dyld/dyldMain.cpp`（プロセス起動パス）](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
+- [1] [dyld — `dyld/dyldMain.cpp`（プロセス起動経路）](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/dyldMain.cpp)
 - [2] [dyld — `dyld/DyldProcessConfig.cpp`（プロセス／セキュリティ設定）](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/DyldProcessConfig.cpp)
-- [3] [XNU — `bsd/kern/kern_exec.c`（`execve` のカーネル側処理、dyld のロード）](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_exec.c)
-- [4] [dyld — `include/mach-o/dyld_images.h`（`dyld_all_image_infos` 構造体）](https://opensource.apple.com/source/dyld/dyld-852.2/include/mach-o/dyld_images.h.auto.html)
-- [5] [fishhook — lazy および non-lazy シンボルポインターのバインド](https://github.com/meta/fishhook)
-- [6] [dyld(1) — dynamic linker の診断](https://github.com/apple-oss-distributions/dyld/blob/main/doc/man/man1/dyld.1)
-- [7] [dyld — ランタイムのライブラリパス検索](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/Loader.cpp)
-- [8] [dyld4 — 事前ビルドローダーと Just-In-Time ローダー](https://github.com/apple-oss-distributions/dyld/blob/main/doc/dyld4.md)
-- [9] [dyld2 — レガシーな診断変数名](https://github.com/apple-oss-distributions/dyld/blob/dyld-852.2/src/dyld2.cpp)
+- [3] [XNU — `bsd/kern/kern_exec.c`（`execve`のカーネル側処理、dyldの読み込み）](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/kern_exec.c)
+- [4] [dyld — `include/mach-o/dyld_images.h`（`dyld_all_image_infos`構造体）](https://github.com/apple-oss-distributions/dyld/blob/dyld-852.2/include/mach-o/dyld_images.h)
+- [5] [fishhook — 遅延および非遅延シンボルポインターのバインド](https://github.com/meta/fishhook)
+- [6] [dyld(1) — 動的リンカの診断](https://github.com/apple-oss-distributions/dyld/blob/main/doc/man/man1/dyld.1)
+- [7] [dyld — 実行時のライブラリパス検索](https://github.com/apple-oss-distributions/dyld/blob/main/dyld/Loader.cpp)
+- [8] [dyld4 — 事前構築型およびジャストインタイム型ローダー](https://github.com/apple-oss-distributions/dyld/blob/main/doc/dyld4.md)
+- [9] [dyld2 — 旧式の診断用変数名](https://github.com/apple-oss-distributions/dyld/blob/dyld-852.2/src/dyld2.cpp)
 {{#include ../../../../banners/hacktricks-training.md}}
