@@ -1,99 +1,104 @@
-# MediaTek bl2_ext Secure-Boot Bypass (Ejecución de código EL3)
+# <span class="translation-source-anchor" id="mediatek-bl2_ext-secure-boot-bypass-el3-code-execution"></span>Elusión del arranque seguro de MediaTek bl2_ext (ejecución de código en EL3)
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Esta página documenta un bypass práctico de secure boot en varias plataformas MediaTek mediante el abuso de una brecha de verificación cuando la configuración del bootloader del dispositivo (seccfg) está «desbloqueada». El fallo permite ejecutar un bl2_ext parcheado en ARM EL3 para deshabilitar la verificación de firmas posterior, colapsando la cadena de confianza y permitiendo cargar arbitrariamente TEE/GZ/LK/Kernel sin firmar.<sup>[[1]](#references)</sup>
+Esta página documenta una vulneración práctica del arranque seguro en varias plataformas MediaTek, aprovechando una brecha de verificación cuando la configuración del cargador de arranque del dispositivo (seccfg) está «desbloqueada». La vulnerabilidad permite ejecutar un bl2_ext modificado en ARM EL3 para desactivar la verificación de firmas de los componentes posteriores, desmoronando la cadena de confianza y permitiendo cargar arbitrariamente TEE/GZ/LK/kernel sin firmar.<sup>[[1]](#references)</sup>
 
-> Precaución: El patching durante el arranque temprano puede brickear permanentemente los dispositivos si los offsets son incorrectos. Conserva siempre dumps completos y una vía de recovery fiable.
+> Precaución: modificar el código durante el arranque temprano puede inutilizar permanentemente los dispositivos si los desplazamientos son incorrectos. Conserva siempre volcados completos y un método de recuperación fiable.
 
-## Flujo de arranque afectado (MediaTek)
+## <span class="translation-source-anchor" id="affected-boot-flow-mediatek"></span>Flujo de arranque afectado (MediaTek)
 
-- Ruta normal: BootROM → Preloader → bl2_ext (EL3, verificado) → TEE → GenieZone (GZ) → LK/AEE → Linux kernel (EL1)
-- Ruta vulnerable: Cuando se configura seccfg como desbloqueado, Preloader puede omitir la verificación de bl2_ext. Preloader sigue saltando a bl2_ext en EL3, por lo que un bl2_ext manipulado puede cargar posteriormente componentes no verificados.
+- Ruta normal: BootROM → Preloader → bl2_ext (EL3, verificado) → TEE → GenieZone (GZ) → LK/AEE → kernel de Linux (EL1)
+- Ruta vulnerable: cuando seccfg está configurado como desbloqueado, Preloader puede omitir la verificación de bl2_ext. Preloader sigue saltando a bl2_ext en EL3, por lo que un bl2_ext manipulado puede cargar componentes posteriores sin verificar.
 
 Límite de confianza clave:
-- bl2_ext se ejecuta en EL3 y es responsable de verificar TEE, GenieZone, LK/AEE y el kernel. Si bl2_ext no está autenticado, el resto de la cadena se puede bypass-ear trivialmente.<sup>[[1]](#references)</sup>
+- bl2_ext se ejecuta en EL3 y es responsable de verificar TEE, GenieZone, LK/AEE y el kernel. Si bl2_ext no está autenticado, el resto de la cadena se elude fácilmente.<sup>[[1]](#references)</sup>
 
-## Causa raíz
+## <span class="translation-source-anchor" id="root-cause"></span>Causa raíz
 
-En los dispositivos afectados, Preloader no impone la autenticación de la partición bl2_ext cuando seccfg indica un estado «desbloqueado». Esto permite flashear un bl2_ext controlado por el atacante que se ejecuta en EL3.
+En los dispositivos afectados, Preloader no exige autenticar la partición bl2_ext cuando seccfg indica un estado «desbloqueado». Esto permite instalar mediante flash un bl2_ext controlado por un atacante que se ejecuta en EL3.
 
-Dentro de bl2_ext, la función de la política de verificación puede parchearse para informar incondicionalmente de que la verificación no es necesaria (o que siempre tiene éxito), forzando a la cadena de arranque a aceptar imágenes TEE/GZ/LK/Kernel sin firmar. Debido a que este parche se ejecuta en EL3, es efectivo incluso si los componentes posteriores implementan sus propias comprobaciones.<sup>[[1]](#references)</sup>
+Dentro de bl2_ext, se puede modificar la función de política de verificación para que indique incondicionalmente que la verificación no es necesaria (o que siempre se supera), lo que obliga a la cadena de arranque a aceptar imágenes TEE/GZ/LK/kernel sin firmar. Como este parche se ejecuta en EL3, es eficaz incluso si los componentes posteriores implementan sus propias comprobaciones.<sup>[[1]](#references)</sup>
 
-## Cadena de exploit práctica
+## <span class="translation-source-anchor" id="practical-exploit-chain"></span>Cadena de explotación práctica
 
-1. Obtener las particiones del bootloader (Preloader, bl2_ext, LK/AEE, etc.) mediante paquetes OTA/firmware, readback mediante EDL/DA o dumps de hardware.
-2. Identificar la rutina de verificación de bl2_ext y parchearla para que siempre omita o acepte la verificación.
-3. Flashear el bl2_ext modificado mediante fastboot, DA u otros maintenance channels similares que sigan permitidos en dispositivos desbloqueados.
-4. Reiniciar; Preloader salta al bl2_ext parcheado en EL3, que carga las imágenes posteriores sin firmar (TEE/GZ/LK/Kernel parcheados) y deshabilita la imposición de firmas.<sup>[[1]](#references)</sup>
+1. Obtén las particiones del cargador de arranque (Preloader, bl2_ext, LK/AEE, etc.) mediante paquetes OTA/firmware, lectura de retorno por EDL/DA o volcado del hardware.
+2. Identifica la rutina de verificación de bl2_ext y modifícala para que siempre omita o acepte la verificación.
+3. Instala mediante flash el bl2_ext modificado usando fastboot, DA u otros canales de mantenimiento similares que sigan permitidos en dispositivos desbloqueados.
+4. Reinicia; Preloader salta al bl2_ext modificado en EL3, que después carga imágenes posteriores sin firmar (TEE/GZ/LK/kernel modificados) y desactiva la aplicación de firmas.<sup>[[1]](#references)</sup>
 
-Si el dispositivo está configurado como bloqueado (seccfg locked), se espera que Preloader verifique bl2_ext. En esa configuración, este ataque fallará salvo que otra vulnerabilidad permita cargar un bl2_ext sin firmar.
+Si el dispositivo está configurado como bloqueado (seccfg bloqueado), se espera que Preloader verifique bl2_ext. En esa configuración, este ataque fallará, salvo que otra vulnerabilidad permita cargar un bl2_ext sin firmar.
 
-## Triage (logs de arranque de expdb)
+## <span class="translation-source-anchor" id="triage-expdb-boot-logs"></span>Análisis inicial (registros de arranque expdb)
 
-- Extrae los logs de arranque/expdb alrededor de la carga de bl2_ext. Si `img_auth_required = 0` y el tiempo de verificación del certificado es de aproximadamente 0 ms, es probable que la verificación se haya omitido.<sup>[[1]](#references)</sup>
+- Vuelca los registros de arranque/expdb alrededor de la carga de bl2_ext. Si `img_auth_required = 0` y el tiempo de verificación del certificado es de aproximadamente 0 ms, es probable que se omita la verificación.<sup>[[1]](#references)</sup>
 
-Ejemplo de extracto de log:
+Fragmento de registro de ejemplo:
+
 ```
 [PART] img_auth_required = 0
 [PART] Image with header, name: bl2_ext, addr: FFFFFFFFh, mode: FFFFFFFFh, size:654944, magic:58881688h
 [PART] part: lk_a img: bl2_ext cert vfy(0 ms)
 ```
-- Algunos dispositivos omiten la verificación de bl2_ext incluso cuando están locked; las rutas del secondary bootloader lk2 han mostrado la misma brecha. Si un Preloader posterior a una OTA registra `img_auth_required = 1` para bl2_ext mientras está unlocked, probablemente se haya restaurado la aplicación de la política.<sup>[[1]](#references)[[2]](#references)</sup>
 
-## Ubicaciones de la lógica de verificación
+- Algunos dispositivos omiten la verificación de bl2_ext incluso estando bloqueados; las rutas del cargador de arranque secundario lk2 han mostrado la misma brecha. Si, tras una OTA, Preloader registra `img_auth_required = 1` para bl2_ext mientras el dispositivo está desbloqueado, probablemente se restableció la aplicación de la verificación.<sup>[[1]](#references)[[2]](#references)</sup>
 
-- El check relevante suele encontrarse dentro de la imagen bl2_ext, en funciones con nombres similares a `verify_img` o `sec_img_auth`.
-- La versión parcheada fuerza a la función a devolver éxito o evita por completo la llamada de verificación.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="verification-logic-locations"></span>Ubicaciones de la lógica de verificación
 
-Enfoque de patch de ejemplo (conceptual):
-- Localiza la función que llama a `sec_img_auth` en las imágenes de TEE, GZ, LK y kernel.
-- Reemplaza su cuerpo por un stub que devuelva éxito inmediatamente, o sobrescribe la rama condicional que gestiona el fallo de verificación.
+- La comprobación pertinente suele encontrarse dentro de la imagen bl2_ext, en funciones con nombres como `verify_img` o `sec_img_auth`.
+- La versión parcheada fuerza a la función a devolver un resultado satisfactorio o a omitir por completo la llamada de verificación.<sup>[[1]](#references)</sup>
 
-Asegúrate de que el patch preserve la configuración de la pila/frame y devuelva los códigos de estado esperados a los callers.<sup>[[1]](#references)</sup>
+Enfoque de parche de ejemplo (conceptual):
+- Localiza la función que llama a `sec_img_auth` para las imágenes TEE, GZ, LK y del kernel.
+- Sustituye su cuerpo por una función auxiliar que devuelva inmediatamente un resultado satisfactorio, o sobrescribe la rama condicional que gestiona el fallo de la verificación.
 
-## Flujo de trabajo de Fenrir PoC (Nothing/CMF)
+Asegúrate de que el parche conserve la configuración de la pila y del marco, y devuelva los códigos de estado esperados a las funciones que lo llaman.<sup>[[1]](#references)</sup>
 
-Fenrir es un toolkit de referencia para aplicar patches a este problema (Nothing Phone (2a) totalmente compatible; CMF Phone 1 parcialmente compatible).<sup>[[1]](#references)</sup> Descripción general:
-- Coloca la imagen del bootloader del dispositivo como `bin/<device>.bin`.
-- Compila una imagen parcheada que desactive la política de verificación de bl2_ext.
-- Flashea el payload resultante (se proporciona un helper de fastboot).
+## <span class="translation-source-anchor" id="fenrir-poc-workflow-nothingcmf"></span>Flujo de trabajo de la PoC de Fenrir (Nothing/CMF)
+
+Fenrir es un kit de herramientas de referencia para parchear este problema (compatibilidad completa con Nothing Phone (2a); parcial con CMF Phone 1).<sup>[[1]](#references)</sup> A grandes rasgos:
+- Coloca la imagen del cargador de arranque del dispositivo como `bin/<device>.bin`.
+- Crea una imagen parcheada que desactive la política de verificación de bl2_ext.
+- Flashea la carga útil resultante (se proporciona una herramienta auxiliar de fastboot).
+
 ```bash
 ./build.sh pacman                    # build from bin/pacman.bin
 ./build.sh pacman /path/to/boot.bin  # build from a custom bootloader path
 ./flash.sh                           # flash via fastboot
 ```
-Use otro canal de flashing si fastboot no está disponible.
 
-## Notas sobre el patching de EL3
+Usa otro canal de flasheo si fastboot no está disponible.
 
-- bl2_ext se ejecuta en ARM EL3. Los crashes en esta fase pueden brickear un dispositivo hasta que se vuelva a flashear mediante EDL/DA o test points.
-- Usa logging/UART específico de la placa para validar la ruta de ejecución y diagnosticar crashes.
-- Mantén backups de todas las particiones que se modifiquen y prueba primero en hardware desechable.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="el3-patching-notes"></span>Notas sobre el parcheo de EL3
 
-## Implicaciones
+- bl2_ext se ejecuta en ARM EL3. Los fallos aquí pueden inutilizar el dispositivo hasta que se vuelva a flashear mediante EDL/DA o puntos de prueba.
+- Usa registros/UART específicos de la placa para validar la ruta de ejecución y diagnosticar fallos.
+- Guarda copias de seguridad de todas las particiones que modifiques y haz las pruebas primero en hardware prescindible.<sup>[[1]](#references)</sup>
 
-- Ejecución de código en EL3 después de Preloader y colapso completo de la chain of trust para el resto de la ruta de arranque.
-- Capacidad para arrancar TEE/GZ/LK/Kernel sin firmar, evadiendo las expectativas de secure/verified boot y permitiendo un compromiso persistente.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="implications"></span>Implicaciones
 
-## Notas sobre dispositivos
+- Ejecución de código en EL3 después del Preloader y colapso total de la cadena de confianza para el resto del proceso de arranque.
+- Posibilidad de arrancar TEE/GZ/LK/Kernel sin firmar, eludiendo las garantías de arranque seguro/verificado y permitiendo una vulneración persistente.<sup>[[1]](#references)</sup>
+
+## <span class="translation-source-anchor" id="device-notes"></span>Notas sobre los dispositivos
 
 - Compatibilidad confirmada: Nothing Phone (2a) (Pacman)
-- Funcionando (compatibilidad incompleta): CMF Phone 1 (Tetris)
-- Observado: según informes, Vivo X80 Pro no verificaba bl2_ext incluso estando bloqueado<sup>[[1]](#references)</sup>
-- NothingOS 4 estable (BP2A.250605.031.A3, noviembre de 2025) volvió a habilitar la verificación de bl2_ext; `pacman-v2.0` de fenrir restaura el bypass mezclando el Preloader beta con un LK parcheado<sup>[[3]](#references)</sup>
-- La cobertura del sector destaca otros proveedores basados en lk2 que distribuyen la misma lógica defectuosa, por lo que se espera una mayor coincidencia entre los lanzamientos MTK de 2024–2025.<sup>[[2]](#references)[[4]](#references)</sup>
+- Se sabe que funciona (compatibilidad incompleta): CMF Phone 1 (Tetris)
+- Observado: según se informa, Vivo X80 Pro no verificaba bl2_ext ni siquiera con el dispositivo bloqueado<sup>[[1]](#references)</sup>
+- NothingOS 4 estable (BP2A.250605.031.A3, noviembre de 2025) volvió a habilitar la verificación de bl2_ext; fenrir `pacman-v2.0` restablece la omisión combinando el Preloader beta con un LK parcheado<sup>[[3]](#references)</sup>
+- La cobertura del sector destaca otros proveedores basados en lk2 que distribuyen el mismo fallo lógico, así que cabe esperar más coincidencias entre los lanzamientos de MTK de 2024–2025.<sup>[[2]](#references)[[4]](#references)</sup>
 
-## Lectura de MTK DA y manipulación de seccfg con Penumbra
+## <span class="translation-source-anchor" id="mtk-da-readback-and-seccfg-manipulation-with-penumbra"></span>Lectura de retorno de MTK DA y manipulación de seccfg con Penumbra
 
-Penumbra es un crate/CLI/TUI de Rust que automatiza la interacción con el preloader/bootrom de MTK mediante USB para operaciones en modo DA. Con acceso físico a un dispositivo vulnerable (con extensiones DA permitidas), puede descubrir el puerto USB de MTK, cargar un blob de Download Agent (DA) y emitir comandos privilegiados, como cambiar el estado de bloqueo de seccfg y leer particiones.<sup>[[5]](#references)</sup>
+Penumbra es una biblioteca/crate de Rust, una CLI y una TUI que automatiza la interacción por USB con el preloader/bootrom de MTK para realizar operaciones en modo DA. Con acceso físico a un teléfono vulnerable (que permita extensiones DA), puede detectar el puerto USB de MTK, cargar un blob de Download Agent (DA) y emitir comandos privilegiados, como cambiar el estado del bloqueo de seccfg y leer particiones.<sup>[[5]](#references)</sup>
 
-- **Configuración del entorno/controladores**: En Linux, instala `libudev`, añade el usuario al grupo `dialout` y crea reglas udev o ejecuta con `sudo` si no se puede acceder al nodo del dispositivo. La compatibilidad con Windows no es fiable; a veces solo funciona después de reemplazar el controlador MTK por WinUSB mediante Zadig (según las indicaciones del proyecto).
-- **Workflow**: Lee un payload DA (por ejemplo, `std::fs::read("../DA_penangf.bin")`), busca periódicamente el puerto MTK con `find_mtk_port()` y crea una sesión usando `DeviceBuilder::with_mtk_port(...).with_da_data(...)`. Después de que `init()` complete el handshake y recopile la información del dispositivo, comprueba las protecciones mediante los bitfields de `dev_info.target_config()` (bit 0 establecido → SBC habilitado). Entra en modo DA e intenta ejecutar `set_seccfg_lock_state(LockFlag::Unlock)`: esto solo tiene éxito si el dispositivo acepta extensiones. Las particiones se pueden volcar con `read_partition("lk_a", &mut progress_cb, &mut writer)` para su análisis offline o patching.
-- **Impacto en la seguridad**: El desbloqueo exitoso de seccfg vuelve a abrir las rutas de flashing para imágenes de arranque sin firmar, permitiendo compromisos persistentes como el patching de bl2_ext EL3 descrito anteriormente. La lectura de particiones proporciona artefactos de firmware para reverse engineering y la creación de imágenes modificadas.
+- **Configuración del entorno/controladores**: En Linux, instala `libudev`, añade el usuario al grupo `dialout` y crea reglas de udev o ejecuta el programa con `sudo` si no se puede acceder al nodo del dispositivo. La compatibilidad con Windows no es fiable; a veces solo funciona tras reemplazar el controlador de MTK por WinUSB mediante Zadig (según las instrucciones del proyecto).
+- **Flujo de trabajo**: Lee una carga útil de DA (p. ej., `std::fs::read("../DA_penangf.bin")`), busca el puerto MTK con `find_mtk_port()` y crea una sesión mediante `DeviceBuilder::with_mtk_port(...).with_da_data(...)`. Cuando `init()` complete el protocolo de enlace y recopile la información del dispositivo, comprueba las protecciones mediante los campos de bits de `dev_info.target_config()` (bit 0 activado → SBC habilitado). Entra en el modo DA e intenta ejecutar `set_seccfg_lock_state(LockFlag::Unlock)`: solo funcionará si el dispositivo acepta extensiones. Se pueden volcar particiones con `read_partition("lk_a", &mut progress_cb, &mut writer)` para analizarlas sin conexión o aplicarles parches.
+- **Impacto en la seguridad**: Si se desbloquea seccfg, se reabren las vías de flasheo de imágenes de arranque sin firmar, lo que permite compromisos persistentes, como la aplicación de parches EL3 a bl2_ext descrita anteriormente. La lectura de particiones proporciona artefactos de firmware para ingeniería inversa y la creación de imágenes modificadas.
 
 <details>
-<summary>Sesión Rust DA + desbloqueo de seccfg + volcado de partición (Penumbra)</summary>
+<summary>Sesión DA de Rust + desbloqueo de seccfg + volcado de particiones (Penumbra)</summary>
+
 ```rust
 use tokio::fs::File;
 use anyhow::Result;
@@ -102,39 +107,39 @@ use tokio::io::{AsyncWriteExt, BufWriter};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-let da = std::fs::read("../DA_penangf.bin")?;
-let mtk_port = loop {
-if let Some(port) = find_mtk_port().await {
-break port;
-}
-};
+    let da = std::fs::read("../DA_penangf.bin")?;
+    let mtk_port = loop {
+        if let Some(port) = find_mtk_port().await {
+            break port;
+        }
+    };
 
-let mut dev = DeviceBuilder::default()
-.with_mtk_port(mtk_port)
-.with_da_data(da)
-.build()?;
+    let mut dev = DeviceBuilder::default()
+        .with_mtk_port(mtk_port)
+        .with_da_data(da)
+        .build()?;
 
-dev.init().await?;
-let cfg = dev.dev_info.target_config().await;
-println!("SBC: {}", (cfg & 0x1) != 0);
+    dev.init().await?;
+    let cfg = dev.dev_info.target_config().await;
+    println!("SBC: {}", (cfg & 0x1) != 0);
 
-dev.set_seccfg_lock_state(LockFlag::Unlock).await?;
+    dev.set_seccfg_lock_state(LockFlag::Unlock).await?;
 
-let mut progress = |_read: usize, _total: usize| {};
-let mut writer = BufWriter::new(File::create("lk_a.bin")?);
-dev.read_partition("lk_a", &mut progress, &mut writer).await?;
-writer.flush().await?;
-Ok(())
+    let mut progress = |_read: usize, _total: usize| {};
+    let mut writer = BufWriter::new(File::create("lk_a.bin")?);
+    dev.read_partition("lk_a", &mut progress, &mut writer).await?;
+    writer.flush().await?;
+    Ok(())
 }
 ```
 </details>
 
-## Referencias
+## <span class="translation-source-anchor" id="references"></span>Referencias
 
-- [1] [Fenrir – Bypass de secure boot de MediaTek bl2_ext (PoC)](https://github.com/R0rt1z2/fenrir)
-- [2] [Cyber Security News – Publicado un exploit PoC para la vulnerabilidad de ejecución de código de Nothing Phone](https://cybersecuritynews.com/nothing-phone-code-execution-vulnerability/)
-- [3] [Lanzamiento de Fenrir pacman-v2.0 (bundle de bypass de NothingOS 4)](https://github.com/R0rt1z2/fenrir/releases/tag/pacman-v2.0)
-- [4] [The Cyber Express – El PoC de Fenrir rompe el secure boot en Nothing Phone 2a/CMF1](https://thecyberexpress.com/fenrir-poc-for-nothing-phone-2a-cmf1/)
-- [5] [Penumbra – Herramientas de DA flash/readback y seccfg de MTK](https://github.com/shomykohai/penumbra)
+- [1] [Fenrir: elusión de arranque seguro de MediaTek bl2_ext (prueba de concepto)](https://github.com/R0rt1z2/fenrir)
+- [2] [Cyber Security News: se publica una prueba de concepto del exploit para la vulnerabilidad de ejecución de código en Nothing Phone](https://cybersecuritynews.com/nothing-phone-code-execution-vulnerability/)
+- [3] [Lanzamiento de Fenrir pacman-v2.0 (paquete de elusión para NothingOS 4)](https://github.com/R0rt1z2/fenrir/releases/tag/pacman-v2.0)
+- [4] [The Cyber Express: la prueba de concepto de Fenrir rompe el arranque seguro en Nothing Phone 2a/CMF1](https://thecyberexpress.com/fenrir-poc-for-nothing-phone-2a-cmf1/)
+- [5] [Penumbra: herramientas de flasheo/lectura de retorno MTK DA y seccfg](https://github.com/shomykohai/penumbra)
 
 {{#include ../../banners/hacktricks-training.md}}
