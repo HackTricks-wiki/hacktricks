@@ -139,6 +139,7 @@
     "src/linux-hardening/containers-namespaces/container-security/sensitive-host-mounts.md": "80669bafe5b22159035144d70466682ab3d74ae9",
     "src/linux-hardening/interesting-files-permissions/ld.so.conf-example.md": "084ca168cc4d5ade40e5a0028c7923b90ec0e20d",
     "src/linux-hardening/linux-basics/bypass-linux-restrictions/bypass-fs-protections-read-only-no-exec-distroless/ddexec.md": "27e099aa793a8a4cc2bebc3c4f8286b3546e16c9",
+    "src/linux-hardening/main-system-information/escaping-from-limited-bash.md": "15ec9376c4c39b802e35442cb5c327a86e1eee6c",
     "src/linux-hardening/main-system-information/kernel-lpe-cves/linux-ptrace-exit-race-pidfd_getfd-fd-theft.md": "cdc4a082721eef9f0567534a6848df81b03596a4",
     "src/linux-hardening/main-system-information/kernel-lpe-cves/vmware-tools-service-discovery-untrusted-search-path-cve-2025-41244.md": "b160a877a4d5bb12b2871ad0ec78614ce22360ad",
     "src/linux-hardening/post-exploitation/README.md": "a916ce5d91cde72ac68d15a9faa01e47ab06b2e5",
