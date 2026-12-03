@@ -83,6 +83,7 @@
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-dos-and-management-frame-attacks.md": "a9f31183a1f16686f62075a0cbd949fa169129d5",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-easy-connect-dpp.md": "dfc306bbde3c83c33008952dfc238b0b1ff0b34e",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-mesh-and-easymesh.md": "ee1c42da7e218099cd6f1b6d6ad5f7af30bbc307",
+    "src/generic-methodologies-and-resources/pentesting-wifi/wifi-post-association-and-client-isolation-attacks.md": "3ca13dbec94e023d0837fee61de57551c9e77d19",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-privacy-tracking-and-side-channels.md": "235f205634c720495a78c9f50f1c9c6e5d434e52",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-reconnaissance-and-wardriving.md": "7519e0f1209f0fef38ead9062c65ff5131636eae",
     "src/generic-methodologies-and-resources/pentesting-wifi/wpa-enterprise-8021x.md": "b19326dcd86c35281e29b6f47382fffd60151e78",
