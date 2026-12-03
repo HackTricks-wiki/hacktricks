@@ -93,6 +93,21 @@ class WorkflowActivityTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "Cannot verify all active translator jobs"):
                 merger.translator_has_capacity("owner/book")
 
+    def test_translator_capacity_retries_inconsistent_active_run_listing(self):
+        calls = 0
+        def response(arguments):
+            nonlocal calls
+            if "/jobs?" in arguments[1]:
+                return {"total_count": 1, "jobs": [{"status": "in_progress"}]}
+            status = arguments[1].split("status=")[1].split("&")[0]
+            if status != "in_progress":
+                return {"total_count": 0}
+            calls += 1
+            return {"total_count": 1, "workflow_runs": [] if calls == 1 else [{"id": 42}]}
+        with patch.object(merger, "gh_json", side_effect=response), patch.object(merger.time, "sleep"):
+            self.assertTrue(merger.translator_has_capacity("owner/book"))
+        self.assertEqual(calls, 2)
+
     def test_translator_capacity_blocks_any_queued_run_or_two_running(self):
         for blocked_status in ("queued", "waiting", "pending", "requested", "two_running"):
             def response(arguments):
