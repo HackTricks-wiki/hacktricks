@@ -2,168 +2,168 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-[**Cheat Engine**](https://www.cheatengine.org/downloads.php) là một chương trình hữu ích để tìm vị trí lưu các giá trị quan trọng trong bộ nhớ của game đang chạy và thay đổi chúng.\
-Khi tải xuống và chạy chương trình, bạn sẽ được **giới thiệu** một **hướng dẫn** cách sử dụng công cụ. Nếu muốn học cách sử dụng, bạn nên hoàn thành hướng dẫn này.
+[**Cheat Engine**](https://www.cheatengine.org/downloads.php) là một chương trình hữu ích để tìm nơi lưu các giá trị quan trọng trong bộ nhớ của trò chơi đang chạy và thay đổi chúng.\
+Khi tải xuống và chạy chương trình, bạn sẽ được **giới thiệu** một **hướng dẫn** sử dụng công cụ. Nếu muốn học cách sử dụng công cụ, bạn rất nên hoàn thành hướng dẫn đó.
 
-## Bạn đang tìm gì?
+## <span class="translation-source-anchor" id="what-are-you-searching"></span>Bạn đang tìm gì?
 
 ![Cheat Engine - Bạn đang tìm gì?: Bạn đang tìm gì?](<../../images/image (762).png>)
 
-Công cụ này rất hữu ích để tìm **vị trí một giá trị nào đó** (thường là một con số) **được lưu trong bộ nhớ** của chương trình.\
-**Các con số** thường được lưu dưới dạng **4bytes**, nhưng bạn cũng có thể tìm chúng ở định dạng **double** hoặc **float**, hoặc có thể muốn tìm thứ gì đó **không phải là số**. Vì vậy, hãy đảm bảo bạn **chọn** đúng thứ muốn **tìm kiếm**:
+Công cụ này rất hữu ích để tìm **vị trí lưu một giá trị nào đó** (thường là một con số) **trong bộ nhớ** của chương trình.\
+**Thông thường, các con số** được lưu dưới dạng **4bytes**, nhưng bạn cũng có thể tìm thấy chúng ở định dạng **double** hoặc **float**, hoặc bạn có thể muốn tìm thứ gì đó **không phải là số**. Vì vậy, bạn cần chắc chắn **chọn** đúng thứ mình muốn **tìm kiếm**:
 
-![Cheat Engine - Bạn đang tìm gì?: Các con số thường được lưu dưới dạng 4bytes, nhưng bạn cũng có thể tìm chúng ở định dạng double hoặc float, hoặc có thể muốn tìm thứ gì đó...](<../../images/image (324).png>)
+![Cheat Engine - Bạn đang tìm gì?: Thông thường, các con số được lưu dưới dạng 4bytes, nhưng bạn cũng có thể tìm thấy chúng ở định dạng double hoặc float, hoặc bạn có thể muốn tìm thứ gì đó...](<../../images/image (324).png>)
 
-Bạn cũng có thể chọn **các kiểu tìm kiếm khác nhau**:
+Bạn cũng có thể chỉ định **nhiều** kiểu **tìm kiếm** khác nhau:
 
-![Cheat Engine - Bạn đang tìm gì?: Bạn cũng có thể chọn các kiểu tìm kiếm khác nhau](<../../images/image (311).png>)
+![Cheat Engine - Bạn đang tìm gì?: Bạn cũng có thể chỉ định nhiều kiểu tìm kiếm khác nhau](<../../images/image (311).png>)
 
-Bạn cũng có thể đánh dấu ô để **tạm dừng game trong khi quét bộ nhớ**:
+Bạn cũng có thể đánh dấu ô để **tạm dừng trò chơi trong khi quét bộ nhớ**:
 
-![Cheat Engine - Bạn đang tìm gì?: Bạn cũng có thể đánh dấu ô để tạm dừng game trong khi quét bộ nhớ](<../../images/image (1052).png>)
+![Cheat Engine - Bạn đang tìm gì?: Bạn cũng có thể đánh dấu ô để tạm dừng trò chơi trong khi quét bộ nhớ](<../../images/image (1052).png>)
 
-### Phím nóng
+### <span class="translation-source-anchor" id="hotkeys"></span>Phím tắt
 
-Trong _**Edit --> Settings --> Hotkeys**_, bạn có thể thiết lập các **phím nóng** cho nhiều mục đích khác nhau, chẳng hạn như **tạm dừng** **game** (điều này khá hữu ích nếu có lúc bạn muốn quét bộ nhớ). Ngoài ra còn có các tùy chọn khác:
+Trong _**Edit --> Settings --> Hotkeys**_, bạn có thể đặt các **phím tắt** khác nhau cho nhiều mục đích, chẳng hạn như **tạm dừng** **trò chơi** (điều này khá hữu ích nếu đến một lúc nào đó bạn muốn quét bộ nhớ). Ngoài ra còn có những tùy chọn khác:
 
-![Bạn đang tìm gì? - Phím nóng: Trong Edit -- Settings -- Hotkeys, bạn có thể thiết lập các phím nóng cho nhiều mục đích khác nhau, chẳng hạn như tạm dừng game (điều này khá hữu ích nếu có lúc bạn...](<../../images/image (864).png>)
+![Bạn đang tìm gì? - Phím tắt: Trong Edit -- Settings -- Hotkeys, bạn có thể đặt các phím tắt khác nhau cho nhiều mục đích, chẳng hạn như tạm dừng trò chơi (điều này khá hữu ích nếu đến một lúc nào đó bạn...](<../../images/image (864).png>)
 
-## Thay đổi giá trị
+## <span class="translation-source-anchor" id="modifying-the-value"></span>Sửa đổi giá trị
 
-Sau khi **tìm thấy** vị trí của **giá trị** cần **tìm** (sẽ nói thêm ở các bước sau), bạn có thể **thay đổi giá trị** bằng cách nhấp đúp vào nó, rồi nhấp đúp vào giá trị của nó:
+Sau khi **tìm thấy** vị trí của **giá trị** bạn đang **tìm kiếm** (các bước sau sẽ giải thích thêm), bạn có thể **sửa đổi nó** bằng cách nhấp đúp vào mục đó, rồi nhấp đúp vào giá trị của nó:
 
-![Phím nóng - Thay đổi giá trị: Sau khi tìm thấy vị trí của giá trị cần tìm (sẽ nói thêm ở các bước sau), bạn có thể thay đổi giá trị bằng cách nhấp đúp vào nó, rồi nhấp đúp...](<../../images/image (563).png>)
+![Phím tắt - Sửa đổi giá trị: Sau khi tìm thấy vị trí của giá trị bạn đang tìm kiếm (các bước sau sẽ giải thích thêm), bạn có thể sửa đổi nó bằng cách nhấp đúp vào mục đó, rồi nhấp đúp...](<../../images/image (563).png>)
 
-Cuối cùng, **đánh dấu vào ô** để áp dụng thay đổi trong bộ nhớ:
+Cuối cùng, **đánh dấu vào ô chọn** để áp dụng thay đổi trong bộ nhớ:
 
-![Phím nóng - Thay đổi giá trị: Cuối cùng, đánh dấu vào ô để áp dụng thay đổi trong bộ nhớ](<../../images/image (385).png>)
+![Phím tắt - Sửa đổi giá trị: Cuối cùng, đánh dấu vào ô chọn để áp dụng thay đổi trong bộ nhớ](<../../images/image (385).png>)
 
-Thay đổi trong **bộ nhớ** sẽ được **áp dụng** ngay lập tức (lưu ý rằng giá trị **sẽ không được cập nhật trong game** cho đến khi game sử dụng lại giá trị đó).
+**Thay đổi** trong **bộ nhớ** sẽ được **áp dụng** ngay lập tức (lưu ý rằng giá trị **sẽ chưa được cập nhật trong trò chơi** cho đến khi trò chơi sử dụng lại giá trị này).
 
-## Tìm kiếm giá trị
+## <span class="translation-source-anchor" id="searching-the-value"></span>Tìm kiếm giá trị
 
-Giả sử có một giá trị quan trọng (chẳng hạn như máu của nhân vật) mà bạn muốn tăng, và bạn đang tìm giá trị này trong bộ nhớ.
+Giả sử có một giá trị quan trọng (như lượng máu của nhân vật) mà bạn muốn tăng lên và bạn đang tìm giá trị này trong bộ nhớ)
 
-### Dựa trên một thay đổi đã biết
+### <span class="translation-source-anchor" id="through-a-known-change"></span>Thông qua một thay đổi đã biết
 
-Giả sử bạn đang tìm giá trị 100. Bạn **quét** để tìm giá trị đó và nhận được rất nhiều kết quả trùng khớp:
+Giả sử bạn đang tìm giá trị 100. Bạn **thực hiện một lần quét** để tìm giá trị đó và nhận được rất nhiều kết quả khớp:
 
-![Tìm kiếm giá trị - Dựa trên một thay đổi đã biết: Giả sử bạn đang tìm giá trị 100. Bạn quét để tìm giá trị đó và nhận được rất nhiều kết quả trùng khớp](<../../images/image (108).png>)
+![Tìm kiếm giá trị - Thông qua một thay đổi đã biết: Giả sử bạn đang tìm giá trị 100. Bạn thực hiện một lần quét để tìm giá trị đó và nhận được rất nhiều kết quả khớp](<../../images/image (108).png>)
 
-Sau đó, bạn làm gì đó để **thay đổi giá trị**, rồi **tạm dừng** game và **quét tiếp**:
+Sau đó, bạn làm gì đó để **giá trị thay đổi**, **tạm dừng** trò chơi và **thực hiện** **lần quét tiếp theo**:
 
-![Tìm kiếm giá trị - Dựa trên một thay đổi đã biết: Sau đó, bạn làm gì đó để thay đổi giá trị, rồi tạm dừng game và quét tiếp](<../../images/image (684).png>)
+![Tìm kiếm giá trị - Thông qua một thay đổi đã biết: Sau đó, bạn làm gì đó để giá trị thay đổi, tạm dừng trò chơi và thực hiện lần quét tiếp theo](<../../images/image (684).png>)
 
-Cheat Engine sẽ tìm các **giá trị** đã **thay đổi từ 100 sang giá trị mới**. Chúc mừng, bạn đã **tìm thấy địa chỉ** của giá trị cần tìm và giờ có thể thay đổi nó.\
-_Nếu vẫn còn nhiều kết quả, hãy làm gì đó để thay đổi giá trị lần nữa, rồi thực hiện thêm một lần "next scan" để lọc các địa chỉ._
+Cheat Engine sẽ tìm các **giá trị** **đã chuyển từ 100 sang giá trị mới**. Chúc mừng, bạn đã **tìm thấy** **địa chỉ** của giá trị mình cần và giờ có thể sửa đổi nó.\
+_Nếu vẫn còn nhiều giá trị, hãy làm gì đó để thay đổi giá trị ấy một lần nữa, rồi thực hiện thêm một lần quét tiếp theo để lọc các địa chỉ._
 
-### Không biết giá trị, nhưng biết thay đổi
+### <span class="translation-source-anchor" id="unknown-value-known-change"></span>Không biết giá trị, biết cách nó thay đổi
 
-Nếu bạn **không biết giá trị** nhưng biết **cách làm nó thay đổi** (thậm chí biết mức thay đổi), bạn vẫn có thể tìm con số đó.
+Trong trường hợp **không biết giá trị** nhưng biết **cách làm cho nó thay đổi** (thậm chí biết cả mức thay đổi), bạn vẫn có thể tìm con số mình cần.
 
-Trước tiên, hãy quét với kiểu "**Unknown initial value**":
+Hãy bắt đầu bằng cách thực hiện một lần quét với kiểu "**Unknown initial value**":
 
-![Dựa trên một thay đổi đã biết - Không biết giá trị, nhưng biết thay đổi: Trước tiên, hãy quét với kiểu "Unknown initial value"](../../images/image (890).png>)
+![Thông qua một thay đổi đã biết - Không biết giá trị, biết cách nó thay đổi: Hãy bắt đầu bằng cách thực hiện một lần quét với kiểu " Unknown initial value "](<../../images/image (890).png>)
 
-Sau đó, làm cho giá trị thay đổi, cho biết giá trị đã thay đổi **như thế nào** (trong trường hợp của tôi, nó giảm 1) và thực hiện **quét tiếp**:
+Sau đó, làm cho giá trị thay đổi, chỉ định **giá trị** **đã thay đổi** **như thế nào** (trong trường hợp của tôi, nó giảm đi 1) và thực hiện **lần quét tiếp theo**:
 
-![Dựa trên một thay đổi đã biết - Không biết giá trị, nhưng biết thay đổi: Sau đó, làm cho giá trị thay đổi, cho biết giá trị đã thay đổi như thế nào (trong trường hợp của tôi, nó giảm 1) và thực hiện quét tiếp](<../../images/image (371).png>)
+![Thông qua một thay đổi đã biết - Không biết giá trị, biết cách nó thay đổi: Sau đó, làm cho giá trị thay đổi, chỉ định giá trị đã thay đổi như thế nào (trong trường hợp của tôi, nó giảm đi 1) và thực hiện lần quét tiếp theo](<../../images/image (371).png>)
 
-Bạn sẽ thấy **tất cả các giá trị đã thay đổi theo cách đã chọn**:
+Bạn sẽ thấy **tất cả các giá trị đã thay đổi theo cách được chọn**:
 
-![Dựa trên một thay đổi đã biết - Không biết giá trị, nhưng biết thay đổi: Bạn sẽ thấy tất cả các giá trị đã thay đổi theo cách đã chọn](<../../images/image (569).png>)
+![Thông qua một thay đổi đã biết - Không biết giá trị, biết cách nó thay đổi: Bạn sẽ thấy tất cả các giá trị đã thay đổi theo cách được chọn](<../../images/image (569).png>)
 
-Khi đã tìm thấy giá trị cần tìm, bạn có thể thay đổi nó.
+Sau khi tìm thấy giá trị cần tìm, bạn có thể sửa đổi nó.
 
-Lưu ý rằng có **nhiều kiểu thay đổi** và bạn có thể thực hiện các **bước này bao nhiêu lần tùy ý** để lọc kết quả:
+Lưu ý rằng có **rất nhiều kiểu thay đổi có thể xảy ra**, và bạn có thể lặp lại **các bước này bao nhiêu lần tùy ý** để lọc kết quả:
 
-![Dựa trên một thay đổi đã biết - Không biết giá trị, nhưng biết thay đổi: Lưu ý rằng có nhiều kiểu thay đổi và bạn có thể thực hiện các bước này bao nhiêu lần tùy ý để lọc kết quả](<../../images/image (574).png>)
+![Thông qua một thay đổi đã biết - Không biết giá trị, biết cách nó thay đổi: Lưu ý rằng có rất nhiều kiểu thay đổi có thể xảy ra, và bạn có thể lặp lại các bước này bao nhiêu lần tùy ý để lọc kết quả](<../../images/image (574).png>)
 
-### Địa chỉ bộ nhớ ngẫu nhiên - Tìm code
+### <span class="translation-source-anchor" id="random-memory-address---finding-the-code"></span>Địa chỉ bộ nhớ ngẫu nhiên - Tìm mã
 
-Đến đây, chúng ta đã biết cách tìm địa chỉ lưu giá trị, nhưng có khả năng **địa chỉ đó sẽ nằm ở vị trí khác trong bộ nhớ mỗi lần chạy game**. Vì vậy, hãy tìm cách luôn xác định được địa chỉ đó.
+Đến đây, chúng ta đã học cách tìm địa chỉ lưu một giá trị, nhưng rất có thể **địa chỉ đó sẽ nằm ở những vị trí khác nhau trong bộ nhớ qua mỗi lần chạy trò chơi**. Vì vậy, hãy tìm cách luôn xác định được địa chỉ đó.
 
-Dùng một trong các thủ thuật đã nêu để tìm địa chỉ đang lưu giá trị quan trọng trong game hiện tại. Sau đó (có thể tạm dừng game nếu muốn), **nhấp chuột phải** vào **địa chỉ** vừa tìm được và chọn "**Find out what accesses this address**" hoặc "**Find out what writes to this address**":
+Dùng một số thủ thuật đã đề cập để tìm địa chỉ mà trò chơi đang lưu giá trị quan trọng. Sau đó, nếu muốn thì tạm dừng trò chơi, **nhấp chuột phải** vào **địa chỉ** vừa tìm được và chọn "**Find out what accesses this address**" hoặc "**Find out what writes to this address**":
 
-![Không biết giá trị, nhưng biết thay đổi - Địa chỉ bộ nhớ ngẫu nhiên - Tìm code: Dùng một trong các thủ thuật đã nêu để tìm địa chỉ đang lưu giá trị quan trọng trong game hiện tại. Sau đó...](<../../images/image (1067).png>)
+![Không biết giá trị, biết cách nó thay đổi - Địa chỉ bộ nhớ ngẫu nhiên - Tìm mã: Dùng một số thủ thuật đã đề cập để tìm địa chỉ mà trò chơi đang lưu giá trị quan trọng. Sau đó...](<../../images/image (1067).png>)
 
-**Tùy chọn đầu tiên** giúp xác định những **phần** nào của **code** đang **sử dụng** **địa chỉ này** (điều này còn hữu ích cho nhiều việc khác, chẳng hạn như **biết vị trí có thể sửa code** của game).\
-**Tùy chọn thứ hai** cụ thể hơn và hữu ích hơn trong trường hợp này, vì chúng ta muốn biết **giá trị này được ghi từ đâu**.
+**Tùy chọn đầu tiên** hữu ích khi bạn muốn biết **những phần nào** của **mã** đang **sử dụng** **địa chỉ** này (điều này còn hữu ích cho những việc khác, chẳng hạn như **biết vị trí có thể sửa đổi mã** của trò chơi).\
+**Tùy chọn thứ hai** **cụ thể** hơn và hữu ích hơn trong trường hợp này, vì chúng ta muốn biết **giá trị này được ghi từ đâu**.
 
-Sau khi chọn một trong hai tùy chọn, **debugger** sẽ được **gắn** vào chương trình và một **cửa sổ trống** mới sẽ xuất hiện. Giờ hãy **chơi game** và **thay đổi** **giá trị đó** (không khởi động lại game). **Cửa sổ** sẽ được **điền** các **địa chỉ** đang **thay đổi** **giá trị**:
+Sau khi bạn chọn một trong các tùy chọn đó, **debugger** sẽ được **gắn** vào chương trình và một **cửa sổ trống** mới sẽ xuất hiện. Bây giờ, hãy **chơi** **trò chơi** và làm **thay đổi** **giá trị** đó (không khởi động lại trò chơi). **Cửa sổ** sẽ **hiển thị** các **địa chỉ** đang **thay đổi** **giá trị**:
 
-![Không biết giá trị, nhưng biết thay đổi - Địa chỉ bộ nhớ ngẫu nhiên - Tìm code: Sau khi chọn một trong hai tùy chọn, debugger sẽ được gắn vào chương trình và một cửa sổ trống mới...](<../../images/image (91).png>)
+![Không biết giá trị, biết cách nó thay đổi - Địa chỉ bộ nhớ ngẫu nhiên - Tìm mã: Sau khi bạn chọn một trong các tùy chọn đó, debugger sẽ được gắn vào chương trình và một cửa sổ trống mới...](<../../images/image (91).png>)
 
-Sau khi tìm thấy địa chỉ đang thay đổi giá trị, bạn có thể **tùy ý sửa code** (Cheat Engine cho phép bạn nhanh chóng thay bằng NOP):
+Giờ bạn đã tìm thấy địa chỉ chứa mã đang thay đổi giá trị, bạn có thể **sửa đổi mã theo ý mình** (Cheat Engine cho phép bạn nhanh chóng thay mã bằng các lệnh NOP):
 
-![Không biết giá trị, nhưng biết thay đổi - Địa chỉ bộ nhớ ngẫu nhiên - Tìm code: Sau khi tìm thấy địa chỉ đang thay đổi giá trị, bạn có thể tùy ý sửa code (Cheat Engine...](<../../images/image (1057).png>)
+![Không biết giá trị, biết cách nó thay đổi - Địa chỉ bộ nhớ ngẫu nhiên - Tìm mã: Giờ bạn đã tìm thấy địa chỉ chứa mã đang thay đổi giá trị, bạn có thể sửa đổi mã theo ý mình (Cheat Engine...](<../../images/image (1057).png>)
 
-Giờ bạn có thể sửa nó để code không tác động đến con số của mình, hoặc luôn tác động theo hướng có lợi.
+Như vậy, bạn có thể sửa mã để nó không ảnh hưởng đến con số của mình, hoặc luôn tác động theo hướng có lợi.
 
-### Địa chỉ bộ nhớ ngẫu nhiên - Tìm pointer
+### <span class="translation-source-anchor" id="random-memory-address---finding-the-pointer"></span>Địa chỉ bộ nhớ ngẫu nhiên - Tìm con trỏ
 
-Làm theo các bước trước để tìm vị trí của giá trị bạn quan tâm. Sau đó, dùng "**Find out what writes to this address**" để tìm địa chỉ ghi giá trị này và nhấp đúp vào địa chỉ đó để mở chế độ xem disassembly:
+Làm theo các bước trước để tìm vị trí của giá trị bạn quan tâm. Sau đó, dùng "**Find out what writes to this address**" để tìm địa chỉ ghi giá trị này và nhấp đúp vào địa chỉ đó để xem mã disassembly:
 
-![Địa chỉ bộ nhớ ngẫu nhiên - Tìm code - Địa chỉ bộ nhớ ngẫu nhiên - Tìm pointer: Làm theo các bước trước để tìm vị trí của giá trị bạn quan tâm. Sau đó, dùng "Find out...](<../../images/image (1039).png>)
+![Địa chỉ bộ nhớ ngẫu nhiên - Tìm mã - Địa chỉ bộ nhớ ngẫu nhiên - Tìm con trỏ: Làm theo các bước trước để tìm vị trí của giá trị bạn quan tâm. Sau đó, dùng " Find out...](<../../images/image (1039).png>)
 
-Tiếp theo, thực hiện một lần quét mới để **tìm giá trị hex nằm giữa "\[]"** (trong trường hợp này là giá trị của $edx):
+Tiếp theo, thực hiện một lần quét mới, **tìm giá trị hex nằm giữa "\[]"** (trong trường hợp này là giá trị của $edx):
 
-![Địa chỉ bộ nhớ ngẫu nhiên - Tìm code - Địa chỉ bộ nhớ ngẫu nhiên - Tìm pointer: Tiếp theo, thực hiện một lần quét mới để tìm giá trị hex nằm giữa " ()" (trong trường hợp này là giá trị của $edx)](<../../images/image (994).png>)
+![Địa chỉ bộ nhớ ngẫu nhiên - Tìm mã - Địa chỉ bộ nhớ ngẫu nhiên - Tìm con trỏ: Tiếp theo, thực hiện một lần quét mới, tìm giá trị hex nằm giữa " ()" (trong trường hợp này là giá trị của $edx)](<../../images/image (994).png>)
 
-(_Nếu có nhiều kết quả, thường thì bạn cần địa chỉ nhỏ nhất_)\
-Giờ chúng ta đã **tìm thấy pointer sẽ thay đổi giá trị cần quan tâm**.
+(_Nếu có nhiều kết quả, thông thường bạn cần chọn kết quả có địa chỉ nhỏ nhất_)\
+Giờ chúng ta đã t**ìm thấy con trỏ sẽ thay đổi giá trị mình quan tâm**.
 
 Nhấp vào "**Add Address Manually**":
 
-![Địa chỉ bộ nhớ ngẫu nhiên - Tìm code - Địa chỉ bộ nhớ ngẫu nhiên - Tìm pointer: Nhấp vào "Add Address Manually"](../../images/image (990).png>)
+![Địa chỉ bộ nhớ ngẫu nhiên - Tìm mã - Địa chỉ bộ nhớ ngẫu nhiên - Tìm con trỏ: Nhấp vào " Add Address Manually "](<../../images/image (990).png>)
 
-Giờ hãy đánh dấu vào ô "Pointer" và nhập địa chỉ tìm được vào hộp văn bản (trong trường hợp này, địa chỉ tìm được ở hình trước là "Tutorial-i386.exe"+2426B0):
+Bây giờ, đánh dấu ô "Pointer" và nhập địa chỉ vừa tìm được vào ô văn bản (trong trường hợp này, địa chỉ tìm được ở hình trước là "Tutorial-i386.exe"+2426B0):
 
-![Địa chỉ bộ nhớ ngẫu nhiên - Tìm code - Địa chỉ bộ nhớ ngẫu nhiên - Tìm pointer: Giờ hãy đánh dấu vào ô "Pointer" và nhập địa chỉ tìm được vào hộp văn bản (trong trường hợp này,...](<../../images/image (392).png>)
+![Địa chỉ bộ nhớ ngẫu nhiên - Tìm mã - Địa chỉ bộ nhớ ngẫu nhiên - Tìm con trỏ: Bây giờ, đánh dấu ô "Pointer" và nhập địa chỉ vừa tìm được vào ô văn bản (trong trường hợp này,...](<../../images/image (392).png>)
 
-(Lưu ý rằng "Address" đầu tiên sẽ tự động được điền từ địa chỉ pointer bạn nhập vào)
+(Lưu ý rằng trường "Address" đầu tiên được tự động điền từ địa chỉ con trỏ bạn nhập)
 
-Nhấp OK để tạo pointer mới:
+Nhấp OK và một con trỏ mới sẽ được tạo:
 
-![Địa chỉ bộ nhớ ngẫu nhiên - Tìm code - Địa chỉ bộ nhớ ngẫu nhiên - Tìm pointer: Nhấp OK để tạo pointer mới](<../../images/image (308).png>)
+![Địa chỉ bộ nhớ ngẫu nhiên - Tìm mã - Địa chỉ bộ nhớ ngẫu nhiên - Tìm con trỏ: Nhấp OK và một con trỏ mới sẽ được tạo](<../../images/image (308).png>)
 
-Giờ đây, mỗi lần bạn thay đổi giá trị đó, bạn sẽ **thay đổi được giá trị quan trọng, ngay cả khi địa chỉ bộ nhớ lưu giá trị đó đã khác.**
+Giờ đây, mỗi khi sửa đổi giá trị đó, bạn đang **sửa đổi giá trị quan trọng ngay cả khi địa chỉ bộ nhớ lưu giá trị ấy đã thay đổi.**
 
 ### Code Injection
 
-Code injection là kỹ thuật đưa một đoạn code vào process mục tiêu, sau đó chuyển hướng luồng thực thi để chạy qua đoạn code do bạn viết (chẳng hạn như cộng điểm thay vì trừ điểm).
+Code injection là kỹ thuật đưa một đoạn mã vào tiến trình đích, rồi chuyển hướng luồng thực thi đi qua mã do bạn viết (chẳng hạn như cộng điểm cho bạn thay vì trừ điểm).
 
-Giả sử bạn đã tìm thấy địa chỉ đang trừ 1 máu của người chơi:
+Ví dụ, bạn đã tìm thấy địa chỉ chứa mã trừ 1 điểm máu của nhân vật:
 
-![Địa chỉ bộ nhớ ngẫu nhiên - Tìm pointer - Code Injection: Giả sử bạn đã tìm thấy địa chỉ đang trừ 1 máu của người chơi](<../../images/image (203).png>)
+![Địa chỉ bộ nhớ ngẫu nhiên - Tìm con trỏ - Code Injection: Ví dụ, bạn đã tìm thấy địa chỉ chứa mã trừ 1 điểm máu của nhân vật](<../../images/image (203).png>)
 
-Nhấp vào Show disassembler để xem **code disassemble**.\
+Nhấp vào Show disassembler để xem **mã disassembly**.\
 Sau đó, nhấn **CTRL+a** để mở cửa sổ Auto assemble và chọn _**Template --> Code Injection**_
 
-![Địa chỉ bộ nhớ ngẫu nhiên - Tìm pointer - Code Injection: Sau đó, nhấn CTRL+a để mở cửa sổ Auto assemble và chọn Template -- Code Injection](<../../images/image (902).png>)
+![Địa chỉ bộ nhớ ngẫu nhiên - Tìm con trỏ - Code Injection: Sau đó, nhấn CTRL+a để mở cửa sổ Auto assemble và chọn Template -- Code Injection](<../../images/image (902).png>)
 
-Điền **địa chỉ của instruction bạn muốn sửa đổi** (thường thì địa chỉ này được điền tự động):
+Điền **địa chỉ của lệnh bạn muốn sửa đổi** (trường này thường được tự động điền):
 
-![Địa chỉ bộ nhớ ngẫu nhiên - Tìm pointer - Code Injection: Điền địa chỉ của instruction bạn muốn sửa đổi (thường thì địa chỉ này được điền tự động)](<../../images/image (744).png>)
+![Địa chỉ bộ nhớ ngẫu nhiên - Tìm con trỏ - Code Injection: Điền địa chỉ của lệnh bạn muốn sửa đổi (trường này thường được tự động điền)](<../../images/image (744).png>)
 
-Một template sẽ được tạo:
+Một mẫu sẽ được tạo:
 
-![Địa chỉ bộ nhớ ngẫu nhiên - Tìm pointer - Code Injection: Một template sẽ được tạo](<../../images/image (944).png>)
+![Địa chỉ bộ nhớ ngẫu nhiên - Tìm con trỏ - Code Injection: Một mẫu sẽ được tạo](<../../images/image (944).png>)
 
-Hãy chèn assembly code mới vào phần "**newmem**" và xóa code gốc khỏi phần "**originalcode**" nếu bạn không muốn nó được thực thi**.** Trong ví dụ này, code được inject sẽ cộng 2 điểm thay vì trừ 1:
+Hãy chèn mã assembly mới vào phần "**newmem**" và xóa mã gốc khỏi phần "**originalcode**" nếu bạn không muốn mã gốc được thực thi. Trong ví dụ này, mã được đưa vào sẽ cộng 2 điểm thay vì trừ 1 điểm:
 
-![Địa chỉ bộ nhớ ngẫu nhiên - Tìm pointer - Code Injection: Hãy chèn assembly code mới vào phần "newmem" và xóa code gốc khỏi phần "originalcode" nếu bạn...](<../../images/image (521).png>)
+![Địa chỉ bộ nhớ ngẫu nhiên - Tìm con trỏ - Code Injection: Hãy chèn mã assembly mới vào phần " newmem " và xóa mã gốc khỏi phần " originalcode " nếu bạn...](<../../images/image (521).png>)
 
-**Nhấp vào execute, v.v. để inject code vào chương trình. Thao tác này sẽ thay đổi hành vi của chức năng!**
+**Nhấp vào execute rồi hoàn tất các bước tiếp theo; mã của bạn sẽ được đưa vào chương trình và thay đổi cách chức năng hoạt động!**
 
-## Code injection an toàn khi relocation bằng AOB signature
+## <span class="translation-source-anchor" id="relocation-safe-code-injection-with-aob-signatures"></span>Code injection an toàn khi địa chỉ thay đổi bằng chữ ký AOB
 
-Một script hook vào `game.exe+123456` có thể bị lỗi sau khi ASLR hoặc phần mềm được cập nhật. **Array of Bytes (AOB) signature** tìm instruction dựa trên machine code xung quanh nó. Dùng `aobscanmodule` để giới hạn tìm kiếm trong một module. Signature cần đủ dài để chỉ khớp một kết quả. Dùng wildcard cho các byte relocation, địa chỉ và những byte khác có thể thay đổi. Không dùng wildcard cho toàn bộ instruction mà bạn cần khôi phục.<sup>[[4]](#references)</sup>
+Một script hook vào `game.exe+123456` có thể ngừng hoạt động sau khi ASLR làm thay đổi địa chỉ hoặc phần mềm được cập nhật. Thay vào đó, **chữ ký Array of Bytes (AOB)** tìm lệnh dựa trên mã máy xung quanh nó. Dùng `aobscanmodule` để giới hạn phạm vi tìm kiếm trong một module. Hãy tạo chữ ký đủ dài để chỉ trả về một kết quả khớp. Dùng ký tự đại diện cho các byte relocation, địa chỉ và những byte khác có thể thay đổi. Đừng dùng ký tự đại diện cho toàn bộ lệnh mà bạn cần khôi phục.<sup>[[4]](#references)</sup>
 
-Trong Memory View, chọn instruction rồi dùng **Tools → Auto Assemble → Template → AOB Injection**. Block `[DISABLE]` được tạo rất quan trọng. Block này phải khôi phục mọi byte đã bị ghi đè và giải phóng vùng nhớ đã cấp phát.<sup>[[4]](#references)</sup>
+Trong Memory View, chọn lệnh rồi dùng **Tools → Auto Assemble → Template → AOB Injection**. Khối `[DISABLE]` được tạo ra rất quan trọng. Nó phải khôi phục mọi byte bị ghi đè và giải phóng vùng bộ nhớ đã cấp phát.<sup>[[4]](#references)</sup>
 
 <details>
-<summary>Bộ khung AOB injection x64 tối giản</summary>
+<summary>Mẫu khung AOB injection x64 tối giản</summary>
 
 ```asm
 [ENABLE]
@@ -189,61 +189,61 @@ dealloc(newmem)
 
 </details>
 
-Trước khi bật script, hãy xác minh các điểm sau:
+Trước khi bật script, hãy kiểm tra những điểm sau:
 
-1. AOB trả về **một** địa chỉ. Nếu có nhiều kết quả, hãy thêm các instruction ổn định ở cả hai phía.
-2. Lệnh nhảy thay thế các instruction hoàn chỉnh. Không bao giờ cắt đôi một instruction.
-3. Code cave được cấp phát nằm trong phạm vi mà lệnh nhảy được tạo có thể tới. Trên x64, nếu vùng cấp phát ở xa, có thể cần lệnh nhảy 14 byte.
-4. Code được inject bảo toàn các register, flag và căn chỉnh stack mà function gốc yêu cầu.
-5. Khối disable khôi phục chính xác các byte ban đầu. Hãy thử bật và tắt nhiều lần trước khi lưu table.
+1. AOB trả về **một** địa chỉ. Nếu trả về nhiều địa chỉ, hãy thêm các lệnh ổn định ở cả hai phía.
+2. Lệnh nhảy thay thế các lệnh hoàn chỉnh. Tuyệt đối không chia cắt một lệnh.
+3. Vùng nhớ được cấp phát để chứa mã chèn có thể được lệnh nhảy tạo ra truy cập tới. Trên x64, nếu vùng nhớ được cấp phát ở quá xa, có thể cần một lệnh nhảy 14 byte.
+4. Mã được chèn bảo toàn các thanh ghi, cờ và căn chỉnh ngăn xếp mà hàm gốc yêu cầu.
+5. Khối vô hiệu hóa khôi phục chính xác các byte gốc. Hãy thử bật và tắt nhiều lần trước khi lưu bảng.
 
-## Quy trình tìm pointer đáng tin cậy
+## <span class="translation-source-anchor" id="reliable-pointer-workflow"></span>Quy trình tìm con trỏ đáng tin cậy
 
-Pointer tìm được trong một lần chạy chỉ là ứng viên. Hãy tạo pointer map trong nhiều lần chạy mới và rescan với tất cả các map đó. Khởi động lại target giữa các lần thu thập để ASLR và các vùng cấp phát trên heap thay đổi. Ưu tiên các đường dẫn có base là module hoặc một symbol ổn định khác. Loại bỏ các đường dẫn chỉ hoạt động với một save, level hoặc instance của object.
+Một con trỏ tìm được trong một lần chạy mới chỉ là ứng viên. Hãy tạo pointer map trong nhiều lần chạy mới và quét lại dựa trên tất cả các bản đồ đó. Khởi động lại mục tiêu giữa các lần thu thập để ASLR và các vùng cấp phát trên heap thay đổi. Ưu tiên các đường dẫn có gốc là một module hoặc một symbol ổn định khác. Loại bỏ các đường dẫn chỉ hoạt động với một bản lưu, màn chơi hoặc thực thể đối tượng cụ thể.
 
-Bộ lọc **pointer must end with specific offsets** cùng tùy chọn deviation có thể giữ lại các đường dẫn hữu ích khi một field lân cận dịch chuyển giữa các bản build. Bản phát hành 7.5 cũng bổ sung tùy chọn kiểm soát deviation này. Đây là bộ lọc, không phải bằng chứng cho thấy pointer chain ổn định.<sup>[[1]](#references)</sup>
+Bộ lọc **pointer must end with specific offsets** và tùy chọn độ lệch của nó có thể giữ lại các đường dẫn hữu ích khi một trường lân cận dịch chuyển giữa các bản build. Bản phát hành 7.5 cũng bổ sung khả năng kiểm soát độ lệch này. Đây là một bộ lọc, không phải bằng chứng cho thấy chuỗi con trỏ ổn định.<sup>[[1]](#references)</sup>
 
-Khi một structure dịch chuyển quá thường xuyên để pointer scanning hoạt động hiệu quả, hãy hook instruction truy cập nó. Lưu pointer object đang hoạt động từ một register vào một symbol được cấp phát. Cách này thường đáng tin cậy hơn với danh sách entity và object được quản lý.
+Khi một cấu trúc dịch chuyển quá thường xuyên khiến việc quét con trỏ không hiệu quả, hãy hook lệnh truy cập cấu trúc đó. Lưu con trỏ đối tượng đang được sử dụng từ một thanh ghi vào một symbol được cấp phát. Cách này thường đáng tin cậy hơn đối với danh sách thực thể và đối tượng được quản lý.
 
-## Trace code thay vì scan giá trị
+## <span class="translation-source-anchor" id="tracing-code-instead-of-scanning-values"></span>Theo vết mã thay vì quét giá trị
 
-Dùng **Find out what writes to this address** khi giá trị bị sửa đổi trực tiếp. Dùng **Find out what accesses this address** khi bạn cần tìm object sở hữu nó hoặc khi thao tác ghi diễn ra thông qua dữ liệu đã được sao chép. Chỉ thực hiện một hành động trong target. Sau đó, so sánh số lần trúng và trạng thái register.
+Dùng **Find out what writes to this address** khi giá trị được sửa đổi trực tiếp. Dùng **Find out what accesses this address** khi bạn cần xác định đối tượng sở hữu hoặc khi thao tác ghi diễn ra thông qua dữ liệu được sao chép. Chỉ kích hoạt một hành động trong mục tiêu. Sau đó, so sánh số lần được ghi nhận và trạng thái thanh ghi.
 
-**Ultimap 2** sử dụng Intel Processor Trace trên các CPU Intel được hỗ trợ. Công cụ này ghi lại luồng điều khiển đã thực thi và ít gây gián đoạn hơn so với việc step từng instruction. Lọc các đoạn code đã thực thi trong lúc hành động cần quan tâm diễn ra, rồi loại bỏ những đoạn cũng xuất hiện trong lần capture khi target ở trạng thái nhàn rỗi. Intel PT không phải tính năng ẩn mình. Target vẫn có thể phát hiện việc tracing, thay đổi timing hoặc chính Cheat Engine.<sup>[[1]](#references)</sup>
+**Ultimap 2** sử dụng Intel Processor Trace trên các CPU Intel được hỗ trợ. Nó ghi lại luồng điều khiển đã thực thi mà ít gây gián đoạn hơn so với việc bước qua từng lệnh. Lọc lấy mã được thực thi khi hành động cần quan sát diễn ra và loại bỏ mã cũng được thực thi trong lúc thu thập khi mục tiêu không hoạt động. Intel PT không phải tính năng giúp ẩn mình. Mục tiêu vẫn có thể phát hiện việc theo vết, những thay đổi về thời gian thực thi hoặc chính Cheat Engine.<sup>[[1]](#references)</sup>
 
-Cheat Engine 7.5 cũng bổ sung giao diện Intel PT do Windows cung cấp. Chế độ Ultimap cũ dựa trên DBVM và chế độ Intel PT có yêu cầu phần cứng và OS khác nhau. Đừng cho rằng CPU hỗ trợ DBVM cũng hỗ trợ Intel PT.<sup>[[1]](#references)</sup>
+Cheat Engine 7.5 cũng bổ sung một giao diện Intel PT do Windows cung cấp. Chế độ Ultimap cũ dựa trên DBVM và chế độ Intel PT có các yêu cầu khác nhau về phần cứng và hệ điều hành. Đừng cho rằng CPU hỗ trợ DBVM cũng hỗ trợ Intel PT.<sup>[[1]](#references)</sup>
 
-## Chọn debugger và breakpoint
+## <span class="translation-source-anchor" id="debugger-and-breakpoint-selection"></span>Lựa chọn trình gỡ lỗi và điểm dừng
 
-Chọn debugger ít xâm lấn nhất nhưng vẫn hoạt động:
+Hãy chọn trình gỡ lỗi ít can thiệp nhất mà vẫn hoạt động:
 
-- **Windows debugger** đơn giản nhưng tạo ra các debug event thông thường. Các kiểm tra anti-debugging có thể phát hiện nó.
-- **VEH debugger** xử lý breakpoint thông qua vectored exception handler. Nó tránh được một số kiểm tra debugger cơ bản nhưng không vô hình.
-- **Hardware breakpoint** không sửa các byte của instruction, nhưng x86/x64 chỉ cung cấp một số lượng nhỏ slot debug-register.
-- **Software breakpoint** thay một byte bằng `INT3`. Cách này dễ bị phát hiện và có thể xung đột với các kiểm tra integrity.
-- **DBVM debugger** đưa một số thao tác xuống dưới guest OS. Nó có nhiều quyền hơn và có thể làm host bị crash nếu cấu hình sai.
+- **Windows debugger** đơn giản nhưng tạo ra các sự kiện gỡ lỗi thông thường. Các phép kiểm tra chống gỡ lỗi có thể phát hiện nó.
+- **VEH debugger** xử lý điểm dừng thông qua một trình xử lý ngoại lệ vectơ. Nó tránh được một số phép kiểm tra trình gỡ lỗi cơ bản nhưng không phải là vô hình.
+- **Hardware breakpoints** không vá các byte lệnh, nhưng x86/x64 chỉ cung cấp một số ít vị trí thanh ghi gỡ lỗi.
+- **Software breakpoints** thay thế một byte bằng `INT3`. Chúng dễ bị phát hiện và có thể xung đột với các phép kiểm tra tính toàn vẹn.
+- **DBVM debugger** chuyển một số thao tác xuống bên dưới hệ điều hành khách. Nó có đặc quyền cao hơn nhiều và có thể khiến máy chủ bị treo nếu được cấu hình sai.
 
-Cheat Engine 7.5 có thể dùng lệnh nhảy một byte dựa trên exception handler và `INT3` khi không đủ chỗ cho lệnh nhảy relative thông thường. Hãy xem nó như một software breakpoint. Xác minh luồng exception và đừng cho rằng nó vượt qua được các kiểm tra anti-tamper.<sup>[[1]](#references)</sup>
+Cheat Engine 7.5 có thể sử dụng một lệnh nhảy một byte dựa trên trình xử lý ngoại lệ và `INT3` khi không đủ chỗ cho một lệnh nhảy tương đối thông thường. Hãy xem nó như một điểm dừng phần mềm. Kiểm tra luồng xử lý ngoại lệ và đừng cho rằng nó vượt qua được các phép kiểm tra chống can thiệp.<sup>[[1]](#references)</sup>
 
-DBVM là hypervisor, không phải công tắc giúp ẩn mình trong mọi tình huống. Chỉ sử dụng nó trong lab dùng một lần. Không để lộ giao diện điều khiển của nó cho code không đáng tin cậy. Anti-cheat cấp kernel và các sản phẩm endpoint vẫn có thể phát hiện driver, trạng thái hypervisor hoặc memory đã bị sửa đổi.
+DBVM là một hypervisor, không phải công tắc giúp ẩn mình trong mọi trường hợp. Chỉ sử dụng nó trong môi trường thử nghiệm có thể xóa bỏ. Đừng để mã không đáng tin cậy truy cập giao diện điều khiển của nó. Các sản phẩm chống gian lận ở cấp kernel và bảo vệ endpoint vẫn có thể phát hiện driver, trạng thái hypervisor hoặc bộ nhớ đã bị sửa đổi.
 
-## Runtime được quản lý và các tính năng mới trong 7.6/7.7
+## <span class="translation-source-anchor" id="managed-runtimes-and-recent-7677-features"></span>Các runtime được quản lý và tính năng mới trong 7.6/7.7
 
-Với các target Mono, IL2CPP, .NET và Java, hãy ưu tiên metadata của runtime thay vì blind scan nếu có thể. Mở **Mono → Activate mono features** hoặc cửa sổ thông tin runtime tương ứng. Trước tiên, xác định class, field hoặc method. Sau đó dùng native disassembly khi method được managed đã được JIT compile.
+Đối với các mục tiêu Mono, IL2CPP, .NET và Java, hãy ưu tiên metadata của runtime thay vì quét mù khi có thể. Mở **Mono → Activate mono features** hoặc cửa sổ thông tin runtime tương ứng. Trước tiên, xác định vị trí class, field hoặc method. Sau đó, sử dụng phần disassembly mã native khi method được quản lý đã được biên dịch JIT.
 
-Nhánh 7.6 bổ sung `AOBSCANEX` để chỉ tìm signature trong executable memory, giao diện debugger `gdbserver`, khả năng kiểm tra Java metadata, duyệt IL2CPP nhanh hơn và tùy chọn pointer-scan bỏ qua byte cao của pointer được dùng cho ARM memory tagging. Nhánh 7.7 bổ sung bản native cho Linux, `HOOK`/`UNHOOK`, `aobscanfunction`, khả năng tìm generic Mono method tốt hơn, hỗ trợ PDB structure được cải thiện và khả năng phân tích structure cơ bản của Unreal Engine.<sup>[[3]](#references)</sup>
+Nhánh 7.6 bổ sung `AOBSCANEX` cho các chữ ký chỉ tìm trong bộ nhớ có quyền thực thi, giao diện gỡ lỗi `gdbserver`, khả năng kiểm tra metadata Java, khả năng liệt kê IL2CPP nhanh hơn và một tùy chọn quét con trỏ bỏ qua byte trên cùng của con trỏ được ARM memory tagging sử dụng. Nhánh 7.7 bổ sung các bản build Linux native, `HOOK`/`UNHOOK`, `aobscanfunction`, khả năng tra cứu các method Mono generic tốt hơn, hỗ trợ cấu trúc PDB được cải thiện và khả năng phân tích cấu trúc Unreal Engine ở mức cơ bản.<sup>[[3]](#references)</sup>
 
-Các bổ sung này hỗ trợ một quy trình hữu ích:
+Những bổ sung này cho phép áp dụng một quy trình hữu ích:
 
-1. Xác định managed method hoặc static field từ metadata.
-2. Trace hoặc disassemble native code được tạo cho method đó.
-3. Dùng `AOBSCANEX` hoặc `aobscanfunction` để tìm một executable signature ổn định.
-4. Tạo một hook có thể hoàn tác. Giữ lại các instruction gốc và xác thực đường dẫn disable.
-5. Kiểm tra lại signature sau mỗi lần target được cập nhật. Tìm thấy kết quả khớp không đảm bảo logic xung quanh vẫn giữ nguyên ý nghĩa.
+1. Xác định một method được quản lý hoặc field static từ metadata.
+2. Theo vết hoặc disassemble mã native được tạo cho method đó.
+3. Dùng `AOBSCANEX` hoặc `aobscanfunction` để tìm một chữ ký ổn định trong bộ nhớ có quyền thực thi.
+4. Tạo một hook có thể hoàn tác. Giữ lại các lệnh gốc và xác thực đường dẫn vô hiệu hóa.
+5. Kiểm tra lại chữ ký sau mỗi lần cập nhật mục tiêu. Việc khớp thành công không bảo đảm logic xung quanh vẫn giữ nguyên ý nghĩa.
 
-## Target từ xa với `ceserver`
+## <span class="translation-source-anchor" id="remote-targets-with-ceserver"></span>Các mục tiêu từ xa với `ceserver`
 
-`ceserver` cung cấp khả năng liệt kê process, truy cập memory và debugging cho giao diện Cheat Engine. Các bản build chính thức hỗ trợ Linux và Android. Chạy đúng kiến trúc trên target rồi kết nối qua tab **Network**. Trên Android, chuyển tiếp port mặc định sẽ tránh phải để port lộ ra mạng:<sup>[[3]](#references)</sup>
+`ceserver` cung cấp cho giao diện đồ họa của Cheat Engine khả năng liệt kê tiến trình, truy cập bộ nhớ và gỡ lỗi. Các bản build chính thức hỗ trợ Linux và Android. Chạy bản có kiến trúc phù hợp trên mục tiêu và kết nối qua tab **Network**. Trên Android, chuyển tiếp cổng mặc định giúp tránh để cổng đó lộ ra trên mạng:<sup>[[3]](#references)</sup>
 
 ```bash
 adb push ceserver_arm64 /data/local/tmp/ceserver
@@ -251,22 +251,22 @@ adb shell 'su -c "chmod 700 /data/local/tmp/ceserver && /data/local/tmp/ceserver
 adb forward tcp:52736 tcp:52736
 ```
 
-Bridge bên thứ ba `frida-ceserver` có thể cung cấp giao diện tương thích với Cheat Engine cho các mục tiêu iOS. Đây không phải `ceserver` chính thức và các thao tác được hỗ trợ có thể khác nhau.<sup>[[2]](#references)</sup>
+Cầu nối `frida-ceserver` của bên thứ ba có thể cung cấp giao diện tương thích với Cheat Engine cho các mục tiêu iOS. Đây không phải là `ceserver` chính thức và các thao tác mà nó hỗ trợ có thể khác.<sup>[[2]](#references)</sup>
 
-Giả định rằng giao thức cấp quyền truy cập ở cấp debugger. Hãy liên kết nó với loopback hoặc đặt nó sau một SSH/ADB tunnel. Tuyệt đối không để TCP 52736 lộ ra mạng không đáng tin cậy. Dừng server khi kết thúc phiên.
+Hãy giả định rằng giao thức này cấp quyền truy cập ở cấp trình gỡ lỗi. Chỉ cho phép nó lắng nghe trên giao diện loopback hoặc đặt nó sau một đường hầm SSH/ADB. Tuyệt đối không để TCP 52736 truy cập được từ mạng không đáng tin cậy. Dừng máy chủ khi phiên làm việc kết thúc.
 
-## An toàn vận hành
+## <span class="translation-source-anchor" id="operational-safety"></span>An toàn khi vận hành
 
-Chỉ attach vào phần mềm mà bạn sở hữu hoặc được phép kiểm thử. Không chạy Cheat Engine bên cạnh trò chơi trực tuyến hoặc endpoint production. Các thao tác ghi bộ nhớ, code được inject, driver và DBVM có thể làm crash hoặc hỏng mục tiêu.<sup>[[3]](#references)</sup>
+Chỉ kết nối vào phần mềm mà bạn sở hữu hoặc được phép kiểm thử. Không chạy Cheat Engine cùng lúc với một trò chơi trực tuyến hoặc một điểm cuối đang hoạt động trong môi trường sản xuất. Việc ghi vào bộ nhớ, mã được tiêm vào, driver và DBVM có thể khiến mục tiêu gặp sự cố hoặc bị hỏng.<sup>[[3]](#references)</sup>
 
-Tải các bản build từ trang chính thức hoặc compile source đã công bố. Các sản phẩm bảo mật thường phân loại memory editor, debugger và driver của chúng là hack tools. Không tắt toàn bộ biện pháp bảo vệ trên host. Hãy dùng VM hoặc host lab chuyên dụng và xác minh artifact trước khi chạy.<sup>[[3]](#references)</sup>
+Tải các bản dựng từ trang web chính thức hoặc biên dịch mã nguồn đã công bố. Các sản phẩm bảo mật thường phân loại trình chỉnh sửa bộ nhớ, trình gỡ lỗi và driver của chúng là công cụ hack. Không tắt cơ chế bảo vệ của máy chủ trên toàn hệ thống. Hãy dùng một VM hoặc máy chuyên dụng trong phòng lab và xác minh tệp trước khi chạy.<sup>[[3]](#references)</sup>
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Ghi chú phát hành Cheat Engine 7.5](https://github.com/cheat-engine/cheat-engine/releases/tag/7.5)
-- [2] [Bridge frida-ceserver dành cho mục tiêu từ xa](https://github.com/gmh5225/frida-ceserver)
+- [2] [Cầu nối frida-ceserver cho các mục tiêu từ xa](https://github.com/gmh5225/frida-ceserver)
 - [3] [Tin tức phát hành chính thức của Cheat Engine](https://www.cheatengine.org/)
 - [4] [Wiki Cheat Engine: AOB trong Auto Assembler](https://wiki.cheatengine.org/index.php?title=Tutorials:AOBs)
 {{#include ../../banners/hacktricks-training.md}}
