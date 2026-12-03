@@ -156,7 +156,7 @@ x64:
 
 Yazının yazıldığı sırada, **şu anda en iyi çalışan araç budur**.
 
-#### <span class="translation-source-anchor" id="regular-tools"></span>Genel araçlar
+#### <span class="translation-source-anchor" id="standart-araçlar"></span><span class="translation-source-anchor" id="regular-tools"></span>Genel araçlar
 
 ```bash
 nm --dyldinfo-only /path/to/bin
@@ -234,7 +234,7 @@ macOS, süreçler hakkında bilgi sağlayan bazı ilgi çekici API'ler sunar:
 - `proc_info`: Her süreç hakkında çok miktarda bilgi sağlayan başlıca API'dir. Diğer süreçlerin bilgilerini almak için root olmanız gerekir; ancak özel yetkilere veya mach bağlantı noktalarına ihtiyacınız yoktur.
 - `libsysmon.dylib`: XPC işlevleri aracılığıyla süreç bilgilerini sunar, ancak çağıranların `com.apple.sysmond.client` yetkisine sahip olması gerekir.
 
-### <span class="translation-source-anchor" id="stackshot--microstackshots"></span>Stackshot ve microstackshot
+### <span class="translation-source-anchor" id="stackshot-ve-microstackshots"></span><span class="translation-source-anchor" id="stackshot--microstackshots"></span>Stackshot ve microstackshot
 
 **Stackshot alma** , çalışan tüm iş parçacıklarının çağrı yığınları da dahil olmak üzere süreçlerin durumunu yakalamak için kullanılan bir tekniktir. Bu, özellikle hata ayıklama, performans analizi ve sistemin belirli bir andaki davranışını anlamak için kullanışlıdır. iOS ve macOS'te stackshot alma, **`sample`** ve **`spindump`** gibi çeşitli araç ve yöntemlerle gerçekleştirilebilir.
 
@@ -592,7 +592,7 @@ settings set target.x86-disassembly-flavor intel
 
 ### <span class="translation-source-anchor" id="anti-dynamic-analysis"></span>Dinamik Analiz Karşıtı
 
-#### <span class="translation-source-anchor" id="vm-detection"></span>VM algılama
+#### <span class="translation-source-anchor" id="vm-tespiti"></span><span class="translation-source-anchor" id="vm-detection"></span>VM algılama
 
 - **`sysctl hw.model`** komutu, fiziksel donanımda normalde bir Mac model tanımlayıcısı döndürür; VM'de ise farklı bir değer döndürebilir.<sup>[[3]](#references)</sup>
 - Bazı kötü amaçlı yazılımlar, bir VM olup olmadığını anlamak için **`hw.logicalcpu`** ve **`hw.physicalcpu`** değerleriyle oynar.<sup>[[4]](#references)</sup>
@@ -605,7 +605,7 @@ settings set target.x86-disassembly-flavor intel
   - **`sysctl`** veya **`ptrace`** işlevinin **içe aktarılıp aktarılmadığını** kontrol edebilirsiniz (ancak kötü amaçlı yazılım bu işlevi dinamik olarak içe aktarabilir).
   - Bu yazıda da belirtildiği gibi, “[Hata Ayıklama Karşıtı Teknikleri Aşmak: macOS ptrace çeşitleri](https://alexomara.com/blog/defeating-anti-debug-techniques-macos-ptrace-variants/)” :<sup>[[7]](#references)</sup>\
     “_Process # exited with **status = 45 (0x0000002d)** iletisi, hata ayıklanan hedefin **PT_DENY_ATTACH** kullandığının genellikle açık bir göstergesidir_”
-#### <span class="translation-source-anchor" id="fork-process-handoff"></span>`fork()` süreci devretme
+#### <span class="translation-source-anchor" id="fork-process-devri"></span><span class="translation-source-anchor" id="fork-process-handoff"></span>`fork()` süreci devretme
 
 Bir süreç, başlangıca yakın bir noktada `fork()` çağırıp üst süreci sonlandırarak (`fork()` pozitif bir alt süreç PID'si döndürür) ve korunan mantığı yalnızca alt süreçte sürdürerek (`fork()`, `0` döndürür), özgün PID'ye bağlı kalmış bir hata ayıklayıcıdan kaçabilir. `fork` işlevini `dlsym(RTLD_DEFAULT, "fork")` ile çözümlemek, doğrudan `_fork` çağrı noktasını da ortadan kaldırır; ancak bu yalnızca analiz karşıtı bir engeldir: sembol adı dizesi ve dinamik çözümleme veri akışı Mach-O ikili dosyasında görünür kalır.<sup>[[13]](#references)[[14]](#references)</sup>
 
@@ -623,7 +623,7 @@ cset w8, eq
 tbnz w8, #0, child_continuation
 ```
 
-## <span class="translation-source-anchor" id="core-dumps"></span>Çekirdek Dökümleri
+## <span class="translation-source-anchor" id="core-dumplar"></span><span class="translation-source-anchor" id="core-dumps"></span>Çekirdek Dökümleri
 
 Çekirdek dökümleri şu koşullarda oluşturulur:
 
@@ -683,7 +683,7 @@ sudo launchctl load -w /System/Library/LaunchDaemons/ssh.plist
 ../macos-file-extension-apps.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="enumerating-network-processes"></span>Ağ Süreçlerini Numaralandırma
+### <span class="translation-source-anchor" id="ağ-süreçlerini-listeleme"></span><span class="translation-source-anchor" id="enumerating-network-processes"></span>Ağ Süreçlerini Numaralandırma
 
 Ağ verilerini yöneten süreçleri bulmak için bu yararlıdır:
 
@@ -704,7 +704,7 @@ Ya da `netstat` veya `lsof` kullanın
 lldb -o "target create `which some-binary`" -o "settings set target.env-vars DYLD_INSERT_LIBRARIES=/usr/lib/libgmalloc.dylib" -o "run arg1 arg2" -o "bt" -o "reg read" -o "dis -s \$pc-32 -c 24 -m -F intel" -o "quit"
 ```
 
-### <span class="translation-source-anchor" id="stateful-mach-ipc-fuzzing"></span>Durum Bilgili Mach IPC Fuzzing
+### <span class="translation-source-anchor" id="durum-bilgisi-tutan-mach-ipc-fuzzing"></span><span class="translation-source-anchor" id="stateful-mach-ipc-fuzzing"></span>Durum Bilgili Mach IPC Fuzzing
 
 Ayrıcalıklı arka plan programlarının sunduğu Mach hizmetleri, ayrıcalıksız veya korumalı alandaki bir istemcinin gönderme hakkı alabildiği durumlarda yararlı fuzz hedefleridir. Arka plan programının launchd girdisindeki `MachServices` ile başlayın ve ileti kimliklerini işleyicilerle eşleştirmek için [MIG analiz iş akışını](../macos-proces-abuse/macos-ipc-inter-process-communication/macos-mig-mach-interface-generator.md) kullanın. Baytları değiştirmeden önce, normal bir istemci hizmeti kullanırken MIG sunucu yordamında kesme noktası koyun ve geçerli istek iletilerini başlangıç girdileri olarak kaydedin. Değişikliklerin hemen dağıtım aşamasında başarısız olmak yerine işleyiciye ulaşması için gerekli üstbilgi alanlarını, ileti boyutlarını ve tanımlayıcı düzenini koruyun.<sup>[[17]](#references)</sup>
 
