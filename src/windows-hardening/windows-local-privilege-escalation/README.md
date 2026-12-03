@@ -413,7 +413,7 @@ Windows **डोमेन** परिवेशों में विशिष�
 
 हमले के प्रवाह के बारे में अधिक जानकारी के लिए देखें [https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/](https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/)<sup>[[36]](#references)</sup>
 
-## AlwaysInstallElevated
+## हमेशा इंस्टॉल किया गया
 
 **यदि** ये 2 रजिस्टर **सक्षम** हैं (मान **0x1** है), तो किसी भी विशेषाधिकार वाले उपयोगकर्ता **इंस्टॉल** कर सकते हैं (निष्पादित) `*.msi` फ़ाइलों को NT AUTHORITY\\**SYSTEM** के रूप में।
 
@@ -699,7 +699,7 @@ procdump.exe -accepteula -ma <proc_name_tasklist>
 
 ऐसा एप्लिकेशन जो कम-विशेषाधिकार वाले उपयोगकर्ता द्वारा लिखी जा सकने वाली ड्रॉप डायरेक्टरी से प्रोजेक्ट अपने-आप खोलता है, आयातकर्ता के खाते के अंतर्गत इनपुट ट्रस्ट सीमा पार करता है। **सटीक लिखने योग्य पथ**, उसे खोलने वाली प्रक्रिया या टास्क, उसकी प्रभावी पहचान और पार्सर बिल्ड की समीक्षा करें। एक [ऐतिहासिक Ghidra प्रोजेक्ट खोलने/पुनर्स्थापित करने की समस्या](https://github.com/NationalSecurityAgency/ghidra/issues/71) के कारण प्रोजेक्ट मेटाडेटा में XML बाहरी इकाइयाँ स्वीकार की जा सकती थीं; यदि [आउटबाउंड SMB और NTLM नीति](https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-ntlm-blocking) इसकी अनुमति देती है, तो Windows पर नेटवर्क इकाई आयातकर्ता खाते से प्रमाणीकरण करवा सकती थी। यह क्रेडेंशियल उजागर होने की संभावना का संकेत है, न कि तत्काल प्रशासक पहुँच का: प्रतिक्रिया को किसी अलग अधिकृत या असुरक्षित पथ के ज़रिए उपयोग किया जा सकना चाहिए, और मौजूदा बिल्ड का आकलन उनकी वास्तविक पैच स्थिति के आधार पर किया जाना चाहिए। निष्क्रिय गणना के दौरान कोई विशेष रूप से तैयार किया गया प्रोजेक्ट न खोलें; आयात कार्यप्रवाह और ACL की जाँच करें।
 
-## <span class="translation-source-anchor" id="services"></span>सर्विस
+## <span class="translation-source-anchor" id="services"></span>सेवाएँ
 
 Service Control Manager (SCM) ऑब्जेक्ट का [`SC_MANAGER_CREATE_SERVICE` अधिकार](https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights), किसी मौजूदा सेवा के अधिकारों से अलग होता है। उस अधिकार के लिए केवल-पढ़ने वाले [`OpenSCManager` पहुँच अनुरोध](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-openscmanagerw) का सफल होना समीक्षा के लिए एक संकेत है, इस बात का प्रमाण नहीं कि नई सेवा चल सकती है। [`CreateService` एक हैंडल लौटाता है](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicew), जिसमें निर्माण के समय माँगी गई सेवा पहुँच होती है; बाद में सेवा को फिर से खोलने पर अलग पहुँच जाँच होती है और यह विफल हो सकती है, भले ही मूल हैंडल का उपयोग किया जा सकता हो। प्रभावी स्थानीय या दूरस्थ टोकन, दिए गए हैंडल अधिकार, सेवा खाता, स्टार्ट नीति और निष्पादन योग्य फ़ाइल का पथ अलग-अलग सत्यापित करें। निष्क्रिय गणना के दौरान सेवा न बनाएँ और न शुरू करें।
 
@@ -2452,7 +2452,7 @@ DeleteFileW(L"C:\\Config.Msi::$INDEX_ALLOCATION");
 > भले ही आप *फ़ाइल* हटाने वाला API कॉल कर रहे हों, यह **फ़ोल्डर को ही हटा देता है**।
 
 ### <span class="translation-source-anchor" id="from-folder-contents-delete-to-system-eop"></span>फ़ोल्डर की सामग्री हटाने से SYSTEM EoP तक
-क्या होगा अगर आपका प्रिमिटिव आपको मनमानी फ़ाइलें/फ़ोल्डर हटाने की अनुमति न देता हो, लेकिन **हमलावर के नियंत्रण वाले फ़ोल्डर की *सामग्री* हटाने की अनुमति देता हो**?
+अगर आपका प्रिमिटिव आपको मनमानी फ़ाइलें/फ़ोल्डर मिटाने की अनुमति नहीं देता, लेकिन **हमलावर के नियंत्रण वाले फ़ोल्डर की सामग्री मिटाने की अनुमति देता है**, तो क्या होगा?
 
 1. चरण 1: एक चारा फ़ोल्डर और फ़ाइल सेट अप करें
 - बनाएँ: `C:\temp\folder1`
@@ -2554,7 +2554,7 @@ sc start newservicename
 > [!TIP]
 > सेवा बाइनरी बनाते समय सुनिश्चित करें कि वह एक मान्य सेवा हो या बाइनरी आवश्यक कार्रवाइयाँ तेज़ी से करे, क्योंकि यदि वह मान्य सेवा नहीं है तो 20 सेकंड में उसे समाप्त कर दिया जाएगा।
 
-### AlwaysInstallElevated
+### <span class="translation-source-anchor" id="alwaysinstallelevated-1"></span>AlwaysInstallElevated
 
 High Integrity प्रक्रिया से आप **AlwaysInstallElevated रजिस्ट्री प्रविष्टियाँ सक्षम** करने और _**.msi**_ रैपर का उपयोग करके रिवर्स शेल **इंस्टॉल** करने की कोशिश कर सकते हैं।\
 [इसमें शामिल रजिस्ट्री कुंजियों और _.msi_ पैकेज इंस्टॉल करने के तरीके के बारे में अधिक जानकारी यहाँ उपलब्ध है।](#alwaysinstallelevated)
@@ -2592,7 +2592,7 @@ High Integrity प्रक्रिया से आप **AlwaysInstallElevated
 
 ## <span class="translation-source-anchor" id="more-help"></span>और सहायता
 
-[स्थिर impacket बाइनरी](https://github.com/ropnop/impacket_static_binaries)
+[स्टैटिक इम्पैकेट बाइनरी](https://github.com/ropnop/impacket_static_binaries)
 
 ## <span class="translation-source-anchor" id="useful-tools"></span>उपयोगी टूल
 

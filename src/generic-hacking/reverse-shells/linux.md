@@ -2,7 +2,7 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-**अगर आपको इनमें से किसी भी शेल के बारे में कोई सवाल है, तो आप उन्हें** [**https://explainshell.com/**](https://explainshell.com/) से देख सकते हैं।<sup>[[9]](#references)</sup>
+यदि इनमें से किसी भी शेल के बारे में आपके कोई प्रश्न हैं, तो आप [explainshell](https://explainshell.com/) से उनकी जाँच कर सकते हैं।<sup>[[9]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="full-tty"></span>पूर्ण TTY
 
