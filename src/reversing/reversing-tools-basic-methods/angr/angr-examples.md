@@ -1,13 +1,13 @@
-# Angr - Voorbeelde
+# <span class="translation-source-anchor" id="angr---examples"></span>Angr - Voorbeelde
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 > [!TIP]
-> angr kan verskeie `scanf`-omskakelings modelleer, maar sy SimProcedure is onvolledig. Probeer eers die ingeboude model. As dit ’n spesifieke formaat verkeerd hanteer, vervang daardie oproep met ’n formaatspesifieke hook, of begin ná die oproep en inisialiseer self die uitsette daarvan.<sup>[[2]](#references)[[3]](#references)</sup>
+> angr kan verskeie `scanf`-omskakelings modelleer, maar sy SimProcedure is onvolledig. Probeer eers die ingeboude model. As dit ’n spesifieke formaat verkeerd hanteer, vervang daardie oproep met ’n formaatspesifieke haakfunksie, of begin ná die oproep en inisialiseer self die uitvoere daarvan.<sup>[[2]](#references)[[3]](#references)</sup>
 
-Kode afkomstig van [https://github.com/jakespringer/angr_ctf](https://github.com/jakespringer/angr_ctf)<sup>[[1]](#references)</sup> Sien ook [angr-basiese beginsels](./) vir state-, solver- en hook-API’s.
+Kodes geneem van [https://github.com/jakespringer/angr_ctf](https://github.com/jakespringer/angr_ctf)<sup>[[1]](#references)</sup> Sien ook [angr-beginsels](./) vir API’s vir toestande, oplosser en haakfunksies.
 
-### Invoer om ’n adres te bereik (wat die adres aandui)
+### <span class="translation-source-anchor" id="input-to-reach-address-indicating-the-address"></span>Toevoer om adres te bereik (wat die adres aandui)
 
 ```python
 import angr
@@ -42,7 +42,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Invoer om die adres te bereik (wat print-oproepe aandui)
+### <span class="translation-source-anchor" id="input-to-reach-address-indicating-prints"></span>Toevoer om adres te bereik (wat afdrukke aandui)
 
 ```python
 # If you don't know the address you want to recah, but you know it's printing something
@@ -79,7 +79,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Registry-waardes
+### <span class="translation-source-anchor" id="registry-values"></span>Registerwaardes
 
 ```python
 # If a particular scanf format is modeled incorrectly, begin after the call
@@ -144,7 +144,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Stack-waardes
+### <span class="translation-source-anchor" id="stack-values"></span>Stapelwaardes
 
 ```python
 # Put bit vectors in th stack to find out the vallue that stack position need to
@@ -208,11 +208,11 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-In hierdie scenario is die invoer met `scanf("%u %u")` verkry, en die waarde `"1 1"` is gegee, dus kom die waardes **`0x00000001`** op die stack uit die **gebruikersinvoer**. Jy kan sien hoe hierdie waardes by `$ebp - 8` begin. Daarom het ons in die kode **8 grepe van `$esp` afgetrek (aangesien `$ebp` en `$esp` op daardie oomblik dieselfde waarde gehad het)** en toe die BVS gestoot.
+In hierdie scenario is die invoer met `scanf("%u %u")` ingelees en is die waarde `"1 1"` gegee, dus kom die stapelwaardes **`0x00000001`** van die **gebruikersinvoer**. Jy kan sien hoe hierdie waardes by `$ebp - 8` begin. Daarom het ons in die kode **8 grepe by `$esp` afgetrek (aangesien `$ebp` en `$esp` op daardie oomblik dieselfde waarde gehad het)** en toe die BVS op die stapel geplaas.
 
-![Plaas bitvektore op die stack om vas te stel watter waarde daardie stack-posisie moet hê om ’n programvloei te bereik: In hierdie scenario is die invoer met scanf("%u %u") verkry en die waarde "1...](<../../../images/image (136).png>)
+![Plaas bitvektore op die stapel om uit te vind watter waarde daardie stapelposisie moet hê om ’n programvloei te bereik: In hierdie scenario is die invoer met scanf("%u %u") ingelees en die waarde "1...](<../../../images/image (136).png>)
 
-### Statiese geheuewaardes (Globale veranderlikes)
+### <span class="translation-source-anchor" id="static-memory-values-global-variables"></span>Statiese geheuewaardes (globale veranderlikes)
 
 ```python
 import angr
@@ -275,7 +275,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Dinamiese geheuewaardes (Malloc)
+### <span class="translation-source-anchor" id="dynamic-memory-values-malloc"></span>Dinamiese geheuewaardes (Malloc)
 
 ```python
 import angr
@@ -336,7 +336,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Lêersimulasie
+### <span class="translation-source-anchor" id="file-simulation"></span>Lêersimulasie
 
 ```python
 #In this challenge a password is read from a file and we want to simulate its content
@@ -417,11 +417,11 @@ if __name__ == '__main__':
 >  # (!)
 > ```
 
-### Beperkings Toepas
+### <span class="translation-source-anchor" id="applying-constrains"></span>Beperkings toepas
 
 > [!TIP]
-> Soms kos eenvoudige menslike bewerkings, soos om 2 woorde van lengte 16 **karakter vir karakter** (lus) te vergelyk, **angr** baie omdat dit **eksponensieel** vertakkings moet genereer, aangesien dit 1 vertakking per if genereer: `2^16`\
-> Daarom is dit makliker om **angr te vra om by 'n vorige punt uit te kom** (waar die werklik moeilike deel reeds afgehandel is) en **daardie beperkings met die hand te stel**.
+> Soms kos eenvoudige menslike bewerkings, soos om twee woorde van lengte 16 **karakter vir karakter** (lus) te vergelyk, **baie** vir **angr** , omdat dit **eksponensieel** baie vertakkings moet genereer: dit skep een vertakking per if-stelling: `2^16`\
+> Daarom is dit makliker om **angr te vra om ’n vorige punt te bereik** (waar die werklik moeilike deel reeds afgehandel is) en **daardie beperkings handmatig in te stel**.
 
 ```python
 # After perform some complex poperations to the input the program checks
@@ -495,15 +495,15 @@ if __name__ == '__main__':
 ```
 
 > [!CAUTION]
-> In sommige scenario's kan jy **veritesting** aktiveer, wat soortgelyke toestande saamsmelt om onnodige vertakkings te vermy en die oplossing te vind: `simulation = project.factory.simgr(initial_state, veritesting=True)`
+> In sommige scenario’s kan jy **veritesting** aktiveer, wat soortgelyke toestande sal saamsmelt om onnodige vertakkings te vermy en die oplossing te vind: `simulation = project.factory.simgr(initial_state, veritesting=True)`
 
 > [!TIP]
-> Nog iets wat jy in hierdie scenario's kan doen, is om **die funksie te hook sodat angr iets kry wat dit makliker kan verstaan**.
+> Nog iets wat jy in hierdie scenario’s kan doen, is om **die funksie te haak en angr iets te gee wat dit makliker kan verstaan** .
 
-### Simulation Managers
+### <span class="translation-source-anchor" id="simulation-managers"></span>Simulasiebestuurders
 
-Sommige simulation managers kan nuttiger as ander wees. In die vorige voorbeeld was daar ’n probleem omdat baie nuttige vertakkings geskep is. Hier sal die **veritesting**-tegniek hulle saamsmelt en ’n oplossing vind.\
-Hierdie simulation manager kan ook geaktiveer word met: `simulation = project.factory.simgr(initial_state, veritesting=True)`
+Sommige simulasiebestuurders kan nuttiger as ander wees. In die vorige voorbeeld was daar ’n probleem omdat baie nuttige vertakkings geskep is. Hier sal die **veritesting** -tegniek hulle saamsmelt en ’n oplossing vind.\
+Hierdie simulasiebestuurder kan ook soos volg geaktiveer word: `simulation = project.factory.simgr(initial_state, veritesting=True)`
 
 ```python
 import angr
@@ -543,7 +543,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Hooking/Bypassing van een funksie-oproep
+### <span class="translation-source-anchor" id="hookingbypassing-one-call-to-a-function"></span>Haak/omseil van een funksie-oproep
 
 ```python
 # This level performs the following computations:
@@ -613,7 +613,7 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Hooking van ’n funksie / Simprocedure
+### <span class="translation-source-anchor" id="hooking-a-function--simprocedure"></span>Haak van ’n funksie / Simprocedure
 
 ```python
 # Hook to the function called check_equals_WQNDNKKWAWOLXBAC
@@ -699,9 +699,9 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Simuleer scanf met verskeie parameters
+### <span class="translation-source-anchor" id="simulate-scanf-with-several-params"></span>Simuleer scanf met verskeie parameters
 
-Vir ’n onondersteunde of onakkurate `scanf("%u %u", ...)`-model kan ’n formaatspeifieke hook albei uitvoerwaardes skryf. Gee die aantal suksesvolle omskakelings terug sodat die aanroeper ’n konsekwente resultaat kry. Dit omseil parsing en modelleer nie EOF of misvormde invoer nie.<sup>[[2]](#references)[[3]](#references)</sup>
+Vir ’n nie-ondersteunde of onakkurate `scanf("%u %u", ...)`-model kan ’n formaatspesifieke haak albei uitvoerwaardes skryf. Gee die aantal suksesvolle omskakelings terug sodat die aanroeper ’n konsekwente resultaat sien. Dit omseil ontleding en modelleer nie EOF of foutiewe invoer nie.<sup>[[2]](#references)[[3]](#references)</sup>
 
 ```python
 # Replace this one known scanf format, not scanf in general.
@@ -765,14 +765,14 @@ if __name__ == '__main__':
   main(sys.argv)
 ```
 
-### Vind invoerbeheerde instruksiewysers
+### <span class="translation-source-anchor" id="finding-input-controlled-instruction-pointers"></span>Vind van invoerbeheerde instruksiewysers
 
-Wanneer jy ’n binary oudit met ’n input-driven indirect jump of ’n oorskryfde return address, stoor states waarvan die instruction pointer baie moontlike waardes het. ’n `unconstrained` state is ’n leidraad, nie bewys van exploitability nie: angr kan ook unconstrained waardes skep uit ongeïnisialiseerde geheue of ’n onakkurate omgewing. Kontroleer of die *input-bytes* ’n jump na ’n gekose uitvoerbare adres kan bewerkstellig, en speel dan die resulterende bytes in die werklike program af.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
+Wanneer jy ’n binêre lêer met ’n invoergedrewe indirekte sprong of oorskryfde terugkeeradres oudit, stoor toestande waarvan die instruksiewyser baie moontlike waardes het. ’n `unconstrained` toestand is ’n leidraad, nie bewys van uitbuitbaarheid nie: angr kan ook onbeperkte waardes skep uit ongeïnitialiseerde geheue of ’n onakkurate omgewing. Kontroleer of die *invoeragre* ’n sprong na ’n gekose uitvoerbare adres kan bewerkstellig, en speel dan die resulterende grepe in die werklike program weer af.<sup>[[4]](#references)[[5]](#references)[[6]](#references)</sup>
 
-Die voorbeeld neem ’n binary met ’n bekende `win`-simbool en stdin-invoer aan. Stel die input-lengte in op die hoeveelheid wat die program kan lees. Vir PIE, bepaal die adres met die korrekte runtime-basis voordat jy dit weer afspeel; die solver omseil nie op sy eie ASLR of ander versagtings nie.<sup>[[6]](#references)[[7]](#references)</sup>
+Die voorbeeld veronderstel ’n binêre lêer met ’n bekende `win`-simbool en stdin-invoer. Stel die invoerlengte op die hoeveelheid wat die program kan lees. Vir PIE, bepaal die adres met die korrekte looptydbasis voordat jy dit weer afspeel; die oplosser alleen omseil nie ASLR of ander versagtings nie.<sup>[[6]](#references)[[7]](#references)</sup>
 
 <details>
-<summary>Kontroleer ’n simboliese stdin-invoer vir herleiding van beheer-vloei</summary>
+<summary>Kontroleer ’n simboliese stdin-invoer vir herleiding van beheervloei</summary>
 
 ```python
 import angr
@@ -800,7 +800,7 @@ print(repr(payload) if payload is not None else "No satisfiable jump found")
 
 </details>
 
-### Statiese binêre lêers
+### <span class="translation-source-anchor" id="static-binaries"></span>Statiese binêre lêers
 
 ```python
 # This challenge is the exact same as the first challenge, except that it was
@@ -874,10 +874,10 @@ if __name__ == '__main__':
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [jakespringer/angr_ctf - GitHub-bewaarplek](https://github.com/jakespringer/angr_ctf)
-- [2] [angr scanf-formaatontleder-bronkode](https://github.com/angr/angr/blob/master/angr/procedures/stubs/format_parser.py)
-- [3] [angr: Slaggate wanneer jy angr gebruik](https://docs.angr.io/en/stable/advanced-topics/gotchas.html)
-- [4] [angr: Simulasiebestuurders](https://docs.angr.io/en/latest/core-concepts/pathgroups.html)
+- [2] [angr scanf-formaatontleder se bronkode](https://github.com/angr/angr/blob/master/angr/procedures/stubs/format_parser.py)
+- [3] [angr: Slaggate wanneer angr gebruik word](https://docs.angr.io/en/stable/advanced-topics/gotchas.html)
+- [4] [angr: Simulasiemanagers](https://docs.angr.io/en/latest/core-concepts/pathgroups.html)
 - [5] [angr: Simulasie en instrumentering](https://docs.angr.io/en/latest/core-concepts/simulation.html)
-- [6] [angr-examples: InsomniHack AEG-oplosser](https://github.com/angr/angr-examples/blob/master/examples/insomnihack_aeg/solve.py)
-- [7] [angr SimOS stdin-hantering](https://github.com/angr/angr/blob/master/angr/simos/simos.py)
+- [6] [angr-voorbeelde: InsomniHack AEG-oplosser](https://github.com/angr/angr-examples/blob/master/examples/insomnihack_aeg/solve.py)
+- [7] [angr SimOS se stdin-hantering](https://github.com/angr/angr/blob/master/angr/simos/simos.py)
 {{#include ../../../banners/hacktricks-training.md}}
