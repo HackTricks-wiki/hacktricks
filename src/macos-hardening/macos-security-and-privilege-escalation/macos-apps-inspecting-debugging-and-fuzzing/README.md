@@ -1,8 +1,8 @@
-# macOS aplikacije – inspekcija, debagovanje i fuzzing
+# <span class="translation-source-anchor" id="macos-aplikacije--inspekcija-debagovanje-i-fuzzing"></span><span class="translation-source-anchor" id="macos-apps---inspecting-debugging-and-fuzzing"></span>macOS aplikacije - inspekcija, otklanjanje grešaka i fuzzing
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Statička analiza
+## <span class="translation-source-anchor" id="static-analysis"></span>Statička analiza
 
 ### otool & objdump & nm
 
@@ -24,9 +24,9 @@ objdump --disassemble-symbols=_hello --x86-asm-syntax=intel toolsdemo #Disassemb
 nm -m ./tccd # List of symbols
 ```
 
-### Disarm (old jtool2)
+### <span class="translation-source-anchor" id="disarm-old-jtool2"></span>Disarm (stari jtool2)
 
-Možete [**preuzeti disarm ovde**](https://newosxbook.com/tools/disarm.html).
+Možete [**preuzeti disarm odavde**](https://newosxbook.com/tools/disarm.html).
 
 > [!TIP]
 > Imajte na umu da **`disarm`** može da radi i sa komprimovanim IM4P datotekama (kao što je `kernelcache`) i da izdvoji samo potrebne delove ili čak analizira potrebni deo bez njegovog izdvajanja.
@@ -49,7 +49,7 @@ disarm -e "code signature" /bin/ps # Extract code signature of a binary
 ### Codesign / ldid
 
 > [!TIP]
-> **`Codesign`** se može pronaći u **macOS-u**, dok se **`ldid`** može pronaći u **iOS-u**.
+> **`Codesign`** se može pronaći u **macOS-u**, dok se **`ldid`** može pronaći u **iOS-u**
 
 ```bash
 # Get signer
@@ -80,12 +80,12 @@ ldid -S/tmp/entl.xml <binary>
 
 ### SuspiciousPackage
 
-[**SuspiciousPackage**](https://mothersruin.com/software/SuspiciousPackage/get.html) je alat koristan za pregled **.pkg** datoteka (instalacionih paketa) i proveru njihovog sadržaja pre instalacije.\
-Ovi instalacioni paketi sadrže bash skripte `preinstall` i `postinstall` koje autori malware-a obično zloupotrebljavaju da bi **persist** **malware**.
+[**SuspiciousPackage**](https://mothersruin.com/software/SuspiciousPackage/get.html) је алат користан за преглед **.pkg** датотека (инсталатера) и увид у њихов садржај пре инсталирања.\
+Ови инсталатери садрже bash скрипте `preinstall` и `postinstall` које аутори малвера обично злоупотребљавају да би **одржали** **малвер** **на** **систему**.
 
 ### hdiutil
 
-Ovaj alat **montira** Apple disk image (`.dmg`) datoteke kako bi mogle da se pregledaju pre pokretanja bilo čega:
+Овај алат **монтира** датотеке Apple слика дискова (`.dmg`) како би могле да се прегледају пре покретања било чега:
 
 ```bash
 hdiutil attach ~/Downloads/Firefox\ 58.0.2.dmg
@@ -93,39 +93,39 @@ hdiutil attach ~/Downloads/Firefox\ 58.0.2.dmg
 
 Montiraće se u `/Volumes`
 
-### Pakovani binarni fajlovi
+### <span class="translation-source-anchor" id="packed-binaries"></span>Pakovani binarni fajlovi
 
 - Proverite da li imaju visoku entropiju
 - Proverite stringove (ako gotovo da nema razumljivih stringova, binarni fajl je pakovan)
-- UPX packer za macOS generiše sekciju pod nazivom `__XHDR`.
+- UPX paker za macOS generiše odeljak pod nazivom `__XHDR`.
 
-## Statička Objective-C analiza
+## <span class="translation-source-anchor" id="statička-objective-c-analiza"></span><span class="translation-source-anchor" id="static-objective-c-analysis"></span>Statička analiza Objective-C-a
 
-### Metapodaci
+### <span class="translation-source-anchor" id="metadata"></span>Metapodaci
 
 > [!CAUTION]
-> Imajte na umu da programi napisani u Objective-C **zadržavaju** deklaracije svojih klasa i kada se **kompajliraju** u [Mach-O binarne fajlove](../macos-files-folders-and-binaries/universal-binaries-and-mach-o-format.md). Takve deklaracije klasa **obuhvataju** nazive i tipove sledećeg:
+> Imajte na umu da programi napisani u Objective-C-u **zadržavaju** deklaracije svojih klasa **kada se** **kompajliraju** u [Mach-O binarne fajlove](../macos-files-folders-and-binaries/universal-binaries-and-mach-o-format.md). Takve deklaracije klasa **obuhvataju** nazive i tipove:
 
 - Definisanih interfejsa
 - Metoda interfejsa
-- Promenljivih instance interfejsa
+- Promenljivih instanci interfejsa
 - Definisanih protokola
 
-Imajte na umu da ovi nazivi mogu biti maskirani kako bi se otežala reverzna analiza binarnog fajla.
+Imajte na umu da ova imena mogu biti zamagljena kako bi se otežala reverzna analiza binarnog fajla.
 
-### Pozivanje funkcija
+### <span class="translation-source-anchor" id="function-calling"></span>Pozivanje funkcija
 
-Kada se u binarnom fajlu koji koristi Objective-C pozove funkcija, kompajlirani kod umesto pozivanja te funkcije poziva **`objc_msgSend`**. Ona zatim poziva konačnu funkciju:
+Kada se pozove funkcija u binarnom fajlu koji koristi Objective-C, kompajlirani kod će umesto pozivanja te funkcije pozvati **`objc_msgSend`**. Ona će zatim pozvati konačnu funkciju:
 
-![Metadata - Function calling: When a function is called in a binary that uses objective-C, the compiled code instead of calling that function, it will call objc msgSend . Which will be...](<../../../images/image (305).png>)
+![Metapodaci - Pozivanje funkcija: Kada se pozove funkcija u binarnom fajlu koji koristi Objective-C, kompajlirani kod će umesto pozivanja te funkcije pozvati objc msgSend . Ona će zatim...](<../../../images/image (305).png>)
 
 Parametri koje ova funkcija očekuje su:
 
-- Prvi parametar (**self**) je „pokazivač koji pokazuje na **instancu klase koja treba da primi poruku**“. Jednostavnije rečeno, to je objekat nad kojim se poziva metoda. Ako je metoda klasna metoda, ovo će biti instanca objekta klase (kao celine), dok će za metodu instance `self` pokazivati na instancu klase kreiranu kao objekat.
-- Drugi parametar (**op**) je „selektor metode koja obrađuje poruku“. Jednostavnije rečeno, to je samo **naziv metode.**
+- Prvi parametar (**self**) je „pokazivač koji pokazuje na **instancu klase koja treba da primi poruku**“. Jednostavnije rečeno, to je objekat nad kojim se poziva metoda. Ako je metoda klasna metoda, ovo će biti instanca objekta klase (kao celine), dok će za metodu instance self pokazivati na instancu klase kreiranu kao objekat.
+- Drugi parametar, (**op**), jeste „selektor metode koja obrađuje poruku“. Jednostavnije rečeno, to je samo **naziv metode.**
 - Preostali parametri su sve **vrednosti koje metoda zahteva** (op).
 
-Pogledajte kako da lako **dobijete ove informacije pomoću `lldb` u ARM64** na ovoj stranici:
+Pogledajte kako da lako **dobijete ove informacije pomoću `lldb`-a u ARM64** na ovoj stranici:
 
 
 {{#ref}}
@@ -134,29 +134,29 @@ arm64-basic-assembly.md
 
 x64:
 
-| **Argument**      | **Registar**                                                    | **(za) objc_msgSend**                                 |
+| **Argument**      | **Registar**                                                    | **(za) objc_msgSend**                                  |
 | ----------------- | --------------------------------------------------------------- | ------------------------------------------------------ |
-| **1. argument**  | **rdi**                                                         | **self: objekat nad kojim se poziva metoda** |
-| **2. argument**  | **rsi**                                                         | **op: naziv metode**                             |
-| **3. argument**  | **rdx**                                                         | **1. argument metode**                         |
-| **4. argument**  | **rcx**                                                         | **2. argument metode**                         |
-| **5. argument**  | **r8**                                                          | **3. argument metode**                         |
-| **6. argument**  | **r9**                                                          | **4. argument metode**                         |
-| **7. i naredni argumenti** | <p><strong>rsp+</strong><br><strong>(na steku)</strong></p> | **5. i naredni argumenti metode**                        |
+| **1. argument**   | **rdi**                                                         | **self: objekat nad kojim se poziva metoda**           |
+| **2. argument**   | **rsi**                                                         | **op: naziv metode**                                   |
+| **3. argument**   | **rdx**                                                         | **1. argument metode**                                 |
+| **4. argument**   | **rcx**                                                         | **2. argument metode**                                 |
+| **5. argument**   | **r8**                                                          | **3. argument metode**                                 |
+| **6. argument**   | **r9**                                                          | **4. argument metode**                                 |
+| **7. i naredni argumenti** | <p><strong>rsp+</strong><br><strong>(na steku)</strong></p> | **5. i naredni argumenti metode**                      |
 
-### Izdvajanje ObjectiveC metapodataka
+### <span class="translation-source-anchor" id="izdvajanje-objectivec-metapodataka"></span><span class="translation-source-anchor" id="dump-objectivec-metadata"></span>Izbacivanje ObjectiveC metapodataka
 
 ### Dynadump
 
-[**Dynadump**](https://github.com/DerekSelander/dynadump) je alat za class-dump Objective-C binarnih fajlova. Na GitHub stranici se pominju dylib fajlovi, ali alat radi i sa izvršnim fajlovima.
+[**Dynadump**](https://github.com/DerekSelander/dynadump) je alat za class-dump Objective-C binarnih fajlova. Na GitHub-u se navodi da radi sa dylib-ovima, ali radi i sa izvršnim fajlovima.
 
 ```bash
 ./dynadump dump /path/to/bin
 ```
 
-U vreme pisanja, ovo **trenutno najbolje funkcioniše**.
+U vreme pisanja, ovo je **trenutno ono što najbolje funkcioniše**.
 
-#### Uobičajeni alati
+#### <span class="translation-source-anchor" id="uobičajeni-alati"></span><span class="translation-source-anchor" id="regular-tools"></span>Standardni alati
 
 ```bash
 nm --dyldinfo-only /path/to/bin
@@ -168,11 +168,11 @@ objdump --macho --objc-meta-data /path/to/bin
 
 [**class-dump**](https://github.com/nygard/class-dump/) je originalni alat za generisanje deklaracija klasa, kategorija i protokola u formatiranom Objective-C kodu.
 
-Star je i više se ne održava, pa verovatno neće raditi kako treba.
+Star je i više se ne održava, pa verovatno neće ispravno raditi.
 
 #### ICDump
 
-[**iCDump**](https://github.com/romainthomas/iCDump) je moderan, višeplatformski alat za ispisivanje Objective-C klasa. Za razliku od postojećih alata, iCDump može da radi nezavisno od Apple ekosistema i nudi Python bindings.
+[**iCDump**](https://github.com/romainthomas/iCDump) je savremen i višeplatformski alat za dump klasa u Objective-C-u. U poređenju sa postojećim alatima, iCDump može da radi nezavisno od Apple ekosistema i pruža Python povezivanja.
 
 ```python
 import icdump
@@ -181,11 +181,11 @@ metadata = icdump.objc.parse("/path/to/bin")
 print(metadata.to_decl())
 ```
 
-## Statička analiza Swift-a
+## <span class="translation-source-anchor" id="static-swift-analysis"></span>Statička analiza Swift-a
 
-Kod Swift binarnih datoteka, zbog kompatibilnosti sa Objective-C, ponekad možete izdvojiti deklaracije pomoću [class-dump](https://github.com/nygard/class-dump/), ali ne uvek.
+Kod Swift binarnih datoteka, zbog kompatibilnosti sa Objective-C-jem, ponekad možete izdvojiti deklaracije pomoću alata [class-dump](https://github.com/nygard/class-dump/), ali ne uvek.
 
-Pomoću komandnih linija **`jtool -l`** ili **`otool -l`** moguće je pronaći nekoliko sekcija koje počinju prefiksom **`__swift5`**:
+Pomoću komandnih linija **`jtool -l`** ili **`otool -l`** moguće je pronaći nekoliko odeljaka koji počinju prefiksom **`__swift5`**:
 
 ```bash
 jtool2 -l /Applications/Stocks.app/Contents/MacOS/Stocks
@@ -199,9 +199,9 @@ LC 01: LC_SEGMENT_64              Mem: 0x100000000-0x100028000    __TEXT
     [...]
 ```
 
-Dodatne informacije o [**informacijama sačuvanim u ovim odeljcima možete pronaći u ovom blog postu**](https://knight.sc/reverse%20engineering/2019/07/17/swift-metadata.html).<sup>[[5]](#references)</sup>
+Dodatne informacije o [**informacijama sačuvanim u ovim odeljcima možete pronaći u ovom blog-postu**](https://knight.sc/reverse%20engineering/2019/07/17/swift-metadata.html).<sup>[[5]](#references)</sup>
 
-Pored toga, **Swift binarne datoteke mogu sadržati simbole** (na primer, biblioteke moraju da čuvaju simbole kako bi njihove funkcije mogle da se pozivaju). **Simboli obično sadrže informacije o nazivu funkcije** i atributima u nečitljivom obliku, pa su veoma korisni; postoje i „**demangler**“ alati koji mogu da pronađu izvorni naziv:
+Pored toga, **Swift binarni fajlovi mogu imati simbole** (na primer, biblioteke moraju da čuvaju simbole kako bi njihove funkcije mogle da budu pozvane). **Simboli obično sadrže informacije o nazivu funkcije** i atributima u ružnom obliku, pa su veoma korisni, a postoje i „**demangler-i“** koji mogu da dobiju originalni naziv:
 
 ```bash
 # Ghidra plugin
@@ -211,85 +211,85 @@ https://github.com/ghidraninja/ghidra_scripts/blob/master/swift_demangler.py
 swift demangle
 ```
 
-## Dinamička analiza
+## <span class="translation-source-anchor" id="dynamic-analysis"></span>Dinamička analiza
 
 > [!WARNING]
-> **Nemojte podrazumevano isključivati SIP kao korak pri debagovanju.** Razvojne verzije sa `com.apple.security.get-task-allow` mogu da se debaguju dok je SIP omogućen. Proverite cilj pomoću komande `codesign -d --entitlements :- /path/to/binary` pre nego što pokušate da koristite LLDB. Samo debugger entitlement ne omogućava pristup ciljevima koje štiti SIP.<sup>[[15]](#references)</sup>
+> **Nemojte podrazumevano isključivati SIP kao korak za otklanjanje grešaka.** Razvojne verzije sa `com.apple.security.get-task-allow` mogu da se otklanjaju uz uključen SIP. Proverite cilj pomoću `codesign -d --entitlements :- /path/to/binary` pre nego što pokušate da koristite LLDB. Samo pravo za debugger ne omogućava pristup ciljevima zaštićenim SIP-om.<sup>[[15]](#references)</sup>
 >
-> Distribuirana aplikacija sa hardened runtime-om obično izostavlja `get-task-allow` i blokira povezivanje. Ako je moguće, koristite debug verziju koju je obezbedio developer; ponovno potpisivanje privremene kopije može da promeni ponašanje koje testirate. Ako je zaštićenom cilju neophodno isključiti SIP, koristite namensku test mašinu ili VM, a ne mašinu na koju se oslanjate.<sup>[[16]](#references)</sup>
+> Distribuirana aplikacija sa pojačanim režimom izvršavanja obično izostavlja `get-task-allow` i blokira povezivanje. Ako je moguće, koristite verziju za otklanjanje grešaka koju je obezbedio razvojni tim; ponovno potpisivanje privremene kopije može da promeni ponašanje koje se testira. Ako je zaštićeni cilj potrebno testirati uz isključen SIP, koristite namenski testni računar ili VM, a ne računar na koji se oslanjate.<sup>[[16]](#references)</sup>
 >
-> Ranija uputstva za zaštićeni cilj u izolovanom testnom okruženju navodila su sledeće alternative:
+> Ranije smernice za zaštićeni cilj u izolovanom testnom okruženju navodile su sledeće alternative:
 >
-> Imajte na umu da je za debagovanje binarnih datoteka potrebno isključiti SIP (`csrutil disable` ili `csrutil enable --without debug`), ili kopirati binarne datoteke u privremenu fasciklu i ukloniti potpis pomoću komande `codesign --remove-signature <binary-path>`, ili omogućiti debagovanje binarne datoteke (možete da koristite [ovu skriptu](https://gist.github.com/carlospolop/a66b8d72bb8f43913c4b5ae45672578b))
+> Imajte u vidu da SIP mora biti isključen da bi se otklanjale greške u binarnim datotekama (`csrutil disable` ili `csrutil enable --without debug`), ili treba kopirati binarne datoteke u privremenu fasciklu i ukloniti potpis pomoću `codesign --remove-signature <binary-path>`, ili dozvoliti otklanjanje grešaka u binarnoj datoteci (možete koristiti [ovu skriptu](https://gist.github.com/carlospolop/a66b8d72bb8f43913c4b5ae45672578b))
 >
-> Ovo nije opšti zahtev za SIP: prednost dajte debug verziji i imajte na umu da kopiranje ili promena potpisa može da izmeni ponašanje koje testirate.
+> Ovo nije opšti zahtev za SIP: prednost dajte razvojnoj verziji za otklanjanje grešaka i imajte u vidu da kopiranje ili menjanje potpisa može da izmeni ponašanje koje se testira.
 
 > [!WARNING]
-> Imajte na umu da SIP **mora biti isključen** da bi se instrumentirale **sistemske binarne datoteke** (kao što je `cloudconfigurationd`) na macOS-u. (Samo uklanjanje potpisa nije dovoljno.)
+> Imajte u vidu da za **instrumentiranje sistemskih binarnih datoteka** (kao što je `cloudconfigurationd`) u macOS-u **SIP mora biti isključen** (samo uklanjanje potpisa neće biti dovoljno).
 
-### API-ji
+### <span class="translation-source-anchor" id="apis"></span>API-ji
 
 macOS izlaže neke zanimljive API-je koji pružaju informacije o procesima:
 
-- `proc_info`: Glavni API koji pruža mnogo informacija o svakom procesu. Da biste dobili informacije o drugim procesima, morate biti root, ali nisu vam potrebni posebni entitlements ni mach portovi.
-- `libsysmon.dylib`: Izlaže informacije o procesima putem XPC funkcija, ali pozivaocima je potreban entitlement `com.apple.sysmond.client`.
+- `proc_info`: Ovo je glavni API koji pruža mnogo informacija o svakom procesu. Potreban vam je root pristup da biste dobili informacije o drugim procesima, ali vam nisu potrebna posebna prava ili mach portovi.
+- `libsysmon.dylib`: Izlaže informacije o procesima putem XPC funkcija, ali pozivaocima je potrebno pravo `com.apple.sysmond.client`.
 
-### Stackshot i microstackshots
+### <span class="translation-source-anchor" id="stackshot--microstackshots"></span>Stackshot i microstackshots
 
-**Stackshotting** je tehnika za snimanje stanja procesa, uključujući stekove poziva svih pokrenutih niti. Posebno je korisna za debagovanje, analizu performansi i razumevanje ponašanja sistema u određenom trenutku. Na iOS-u i macOS-u stackshotting može da se obavlja pomoću više alata i metoda, kao što su alati **`sample`** i **`spindump`**.
+**Stackshotting** je tehnika koja se koristi za hvatanje stanja procesa, uključujući stekove poziva svih pokrenutih niti. Ovo je naročito korisno za otklanjanje grešaka, analizu performansi i razumevanje ponašanja sistema u određenom trenutku. Na iOS-u i macOS-u stackshotting se može obavljati pomoću nekoliko alata i metoda, kao što su alati **`sample`** i **`spindump`**.
 
 ### Sysdiagnose
 
-Ovaj alat (`/usr/bini/ysdiagnose`) prikuplja mnogo informacija sa računara izvršavanjem desetina različitih komandi, kao što su `ps`, `zprint`...
+Ovaj alat (`/usr/bini/ysdiagnose`) u suštini prikuplja mnogo informacija sa vašeg računara izvršavanjem desetina različitih komandi kao što su `ps`, `zprint`...
 
-Mora se pokrenuti kao **root**, a daemon `/usr/libexec/sysdiagnosed` ima veoma zanimljive entitlements, kao što su `com.apple.system-task-ports` i `get-task-allow`.
+Mora se pokrenuti kao **root**, a demon `/usr/libexec/sysdiagnosed` ima veoma zanimljiva prava, kao što su `com.apple.system-task-ports` i `get-task-allow`.
 
 Njegov plist se nalazi na putanji `/System/Library/LaunchDaemons/com.apple.sysdiagnose.plist` i definiše 3 MachServices:
 
 - `com.apple.sysdiagnose.CacheDelete`: Briše stare arhive u /var/rmp
 - `com.apple.sysdiagnose.kernel.ipc`: Specijalni port 23 (kernel)
-- `com.apple.sysdiagnose.service.xpc`: Korisnički interfejs preko Obj-C klase `Libsysdiagnose`. Mogu se proslediti tri argumenta u dict-u (`compress`, `display`, `run`)
+- `com.apple.sysdiagnose.service.xpc`: Korisnički interfejs kroz Obj-C klasu `Libsysdiagnose`. Mogu se proslediti tri argumenta u rečniku (`compress`, `display`, `run`)
 
 ### Unified Logs
 
-macOS generiše opširne logove koji su korisni pri analizi ponašanja aplikacije.
+macOS generiše opsežne dnevnike koji su korisni prilikom analize ponašanja aplikacije.
 
-Neka polja logova sadrže oznaku `<private>` kako bi sakrila informacije koje mogu da identifikuju korisnika ili uređaj. Starija uputstva ponekad opisuju instaliranje sertifikata za prikaz ovih polja; savremena uputstva za debagovanje umesto toga koriste konfiguracioni profil sa eksplicitno ograničenim opsegom i opcijom `Enable-Private-Data`, ili `OSLogPreferences` za pojedinačnu aplikaciju. Ponašanje može da se razlikuje u zavisnosti od podsistema i verzije macOS-a. Starija diskusija o sertifikatima/profilima zadržana je u referencama. <sup>[[8]](#references)</sup><sup>[[9]](#references)</sup>
+Neka polja dnevnika sadrže oznaku `<private>` kako bi se sakrile informacije koje mogu da identifikuju korisnika ili uređaj. Starija uputstva ponekad opisuju instaliranje sertifikata radi prikaza ovih polja; aktuelne smernice za otklanjanje grešaka umesto toga koriste izričito ograničen konfiguracioni profil sa `Enable-Private-Data` ili `OSLogPreferences` za pojedinačnu aplikaciju, a ponašanje može da se razlikuje u zavisnosti od podsistema i izdanja macOS-a. Starija rasprava o sertifikatu/profilu zadržana je u referencama. <sup>[[8]](#references)</sup><sup>[[9]](#references)</sup>
 
 ### Hopper
 
-#### Levi panel
+#### <span class="translation-source-anchor" id="left-panel"></span>Levi panel
 
-U levom panelu Hopper-a mogu se videti simboli binarne datoteke (**Labels**), lista procedura i funkcija (**Proc**) i stringovi (**Str**). To nisu svi stringovi, već oni definisani u nekoliko delova Mac-O datoteke (kao što su _cstring ili_ `objc_methname`).
+U levom panelu programa Hopper moguće je videti simbole (**Labels**) binarne datoteke, listu procedura i funkcija (**Proc**) i nizove (**Str**). To nisu svi nizovi, već samo oni definisani u nekoliko delova Mac-O datoteke (kao što su _cstring ili_ `objc_methname`).
 
-#### Srednji panel
+#### <span class="translation-source-anchor" id="middle-panel"></span>Srednji panel
 
-U srednjem panelu možete da vidite **disasemblirani kod**. Možete ga prikazati kao **sirovi** disassembly, **graf**, **dekompilirani kod** ili **binarni kod** tako što ćete kliknuti na odgovarajuću ikonu:
+U srednjem panelu možete videti **disasemblirani kod**. Možete ga prikazati kao **sirovi** disasemblirani kod, **graf**, **dekompilirani** kod ili **binarni** kod tako što ćete kliknuti na odgovarajuću ikonu:
 
 <figure><img src="../../../images/image (343).png" alt=""><figcaption></figcaption></figure>
 
-Klikom desnim tasterom miša na objekat koda možete da vidite **reference ka tom objektu i od njega**, pa čak i da promenite njegov naziv (ovo ne funkcioniše u dekompiliranom pseudokodu):
+Klikom desnim tasterom miša na objekat koda možete videti **reference ka tom objektu i od njega** ili čak promeniti njegov naziv (ovo ne funkcioniše u dekompiliranom pseudokodu):
 
 <figure><img src="../../../images/image (1117).png" alt=""><figcaption></figcaption></figure>
 
-Pored toga, **u donjem delu srednjeg panela možete da pišete Python komande**.
+Pored toga, **u donjem delu srednjeg panela možete pisati Python komande**.
 
-#### Desni panel
+#### <span class="translation-source-anchor" id="right-panel"></span>Desni panel
 
-U desnom panelu možete da vidite zanimljive informacije, kao što su **istorija navigacije** (da biste znali kako ste došli do trenutnog prikaza), **graf poziva** u kom možete da vidite sve **funkcije koje pozivaju ovu funkciju** i sve funkcije koje **ova funkcija poziva**, kao i informacije o **lokalnim promenljivama**.
+U desnom panelu možete videti zanimljive informacije kao što su **istorija navigacije** (da biste znali kako ste dospeli u trenutno stanje), **graf poziva**, u kom možete videti sve **funkcije koje pozivaju ovu funkciju** i sve funkcije **koje ova funkcija poziva**, kao i informacije o **lokalnim promenljivama**.
 
 ### dtrace
 
-Korisnicima omogućava pristup aplikacijama na izuzetno **niskom nivou** i pruža način da **prate** **programe**, pa čak i da menjaju njihov tok izvršavanja. Dtrace koristi **probe** koje su **postavljene širom kernela** i nalaze se na mestima kao što su početak i kraj sistemskih poziva.
+Omogućava korisnicima pristup aplikacijama na izuzetno **niskom nivou** i pruža način da korisnici **prate** **programe** i čak menjaju tok njihovog izvršavanja. Dtrace koristi **probe** koje su **postavljene širom kernela** i nalaze se na mestima kao što su početak i kraj sistemskih poziva.
 
-DTrace koristi funkciju **`dtrace_probe_create`** za kreiranje probe za svaki sistemski poziv. Ove probe mogu da se aktiviraju na **ulaznoj i izlaznoj tački svakog sistemskog poziva**. Interakcija sa DTrace-om odvija se preko /dev/dtrace, koji je dostupan samo root korisniku.<sup>[[1]](#references)</sup>
+DTrace koristi funkciju **`dtrace_probe_create`** da bi kreirao probu za svaki sistemski poziv. Ove probe mogu da se aktiviraju na **ulaznoj i izlaznoj tački svakog sistemskog poziva**. Interakcija sa DTrace-om odvija se preko /dev/dtrace, koji je dostupan samo root korisniku.<sup>[[1]](#references)</sup>
 
 > [!TIP]
-> Da biste omogućili Dtrace bez potpunog isključivanja SIP zaštite, u Recovery Mode-u možete da izvršite: `csrutil enable --without dtrace`
+> Da biste omogućili Dtrace bez potpunog isključivanja SIP zaštite, možete u režimu oporavka izvršiti: `csrutil enable --without dtrace`
 >
-> Možete da koristite **`dtrace`** ili **`dtruss`** i nad binarnim datotekama koje ste **sami kompajlirali**.
+> Takođe možete koristiti **`dtrace`** ili **`dtruss`** za binarne datoteke koje ste **sami kompajlirali**.
 
-Dostupne probe za dtrace mogu se prikazati pomoću:
+Dostupne probe za dtrace mogu se dobiti pomoću:
 
 ```bash
 dtrace -l | head
@@ -301,15 +301,15 @@ dtrace -l | head
    44    profile                                                     profile-199
 ```
 
-Naziv probe se sastoji od četiri dela: provider, modul, funkcija i naziv (`fbt:mach_kernel:ptrace:entry`). Ako ne navedete neki deo naziva, Dtrace će taj deo tretirati kao džoker.
+Naziv probe sastoji se od četiri dela: provajdera, modula, funkcije i naziva (`fbt:mach_kernel:ptrace:entry`). Ako ne navedete neki deo naziva, Dtrace će taj deo tretirati kao džoker.
 
-Da biste podesili DTrace tako da aktivira probe i naveli koje radnje treba da izvrši kada se one aktiviraju, potrebno je da koristite jezik D.
+Da bismo podesili DTrace da aktivira probe i odredili koje radnje treba da izvrši kada se one aktiviraju, moraćemo da koristimo jezik D.
 
-Detaljnije objašnjenje i dodatne primere možete pronaći na [https://illumos.org/books/dtrace/chp-intro.html](https://illumos.org/books/dtrace/chp-intro.html)
+Detaljnije objašnjenje i više primera možete pronaći na [https://illumos.org/books/dtrace/chp-intro.html](https://illumos.org/books/dtrace/chp-intro.html)
 
-#### Primeri
+#### <span class="translation-source-anchor" id="examples"></span>Primeri
 
-Pokrenite `man -k dtrace` da biste prikazali **dostupne DTrace skripte**. Primer: `sudo dtruss -n binary`
+Pokrenite `man -k dtrace` da biste izlistali **dostupne DTrace skripte**. Primer: `sudo dtruss -n binary`
 
 - U liniji
 
@@ -367,31 +367,31 @@ dtruss -c -p 1000 #get syscalls of PID 1000
 
 ### kdebug
 
-To je mogućnost praćenja rada kernela. Dokumentovane kodove možete pronaći u **`/usr/share/misc/trace.codes`**.
+To je mogućnost praćenja u kernelu. Dokumentovane kodove možete pronaći u **`/usr/share/misc/trace.codes`**.
 
-Alati kao što su `latency`, `sc_usage`, `fs_usage` i `trace` koriste ga interno.
+Alati kao što su `latency`, `sc_usage`, `fs_usage` i `trace` koriste je interno.
 
-Za povezivanje sa `kdebug`-om koristi se `sysctl` preko prostora imena `kern.kdebug`, a MIB-ove koje treba koristiti možete pronaći u `sys/sysctl.h`. Funkcije su implementirane u `bsd/kern/kdebug.c`.
+Za interakciju sa `kdebug`-om koristi se `sysctl` preko prostora imena `kern.kdebug`, a MIB-ove koje treba koristiti možete pronaći u `sys/sysctl.h`, dok su funkcije implementirane u `bsd/kern/kdebug.c`.
 
-Za interakciju sa kdebug-om pomoću prilagođenog klijenta obično se prate ovi koraci:
+Za interakciju sa kdebug-om pomoću prilagođenog klijenta obično se koriste sledeći koraci:
 
 - Uklonite postojeća podešavanja pomoću KERN_KDSETREMOVE
 - Podesite praćenje pomoću KERN_KDSETBUF i KERN_KDSETUP
-- Pomoću KERN_KDGETBUF utvrdite broj unosa u baferu
-- Preuzmite sopstveni klijent iz praćenja pomoću KERN_KDPINDEX
+- Koristite KERN_KDGETBUF da biste dobili broj unosa u baferu
+- Preuzmite sopstvenog klijenta iz praćenja pomoću KERN_KDPINDEX
 - Omogućite praćenje pomoću KERN_KDENABLE
-- Pročitajte bafer pozivanjem KERN_KDREADTR
+- Pročitajte bafer pozivom KERN_KDREADTR
 - Da biste povezali svaku nit sa njenim procesom, pozovite KERN_KDTHRMAP.
 
-Da biste dobili ove informacije, možete koristiti Apple alat **`trace`** ili prilagođeni alat [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html)**.
+Da biste dobili ove informacije, možete koristiti Apple-ov alat **`trace`** ili prilagođeni alat [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html)**.**
 
-**Imajte u vidu da je Kdebug dostupan samo jednom korisniku u datom trenutku.** Zato istovremeno može da se izvršava samo jedan alat koji koristi k-debug.
+**Imajte na umu da je Kdebug dostupan samo jednom korisniku istovremeno.** Zato se istovremeno može pokrenuti samo jedan alat koji koristi k-debug.
 
 ### ktrace
 
-API-ji `ktrace_*` potiču iz `libktrace.dylib`, koja obavija API-je za `Kdebug`. Klijent može jednostavno da pozove `ktrace_session_create` i `ktrace_events_[single/class]` da bi postavio callback funkcije za određene kodove, a zatim da pokrene praćenje pomoću `ktrace_start`.
+API-ji `ktrace_*` dolaze iz biblioteke `libktrace.dylib`, koja obuhvata API-je iz `Kdebug`-a. Zatim klijent može jednostavno da pozove `ktrace_session_create` i `ktrace_events_[single/class]` da bi postavio povratne pozive za određene kodove, a potom da pokrene praćenje pomoću `ktrace_start`.
 
-Ovaj alat možete koristiti i kada je **SIP aktiviran**.
+Ovaj alat možete koristiti čak i kada je **SIP aktiviran**
 
 Kao klijent možete koristiti uslužni program `ktrace`:
 
@@ -399,26 +399,26 @@ Kao klijent možete koristiti uslužni program `ktrace`:
 ktrace trace -s -S -t c -c ls | grep "ls("
 ```
 
-Or `tailspin`.
+Ili `tailspin`.
 
 ### kperf
 
-Koristi se za profilisanje na nivou kernela i izgrađen je pomoću `Kdebug` poziva.
+Ovo se koristi za profilisanje na nivou kernela i izgrađeno je pomoću `Kdebug` povratnih poziva.
 
-U osnovi, proverava se globalna promenljiva `kernel_debug_active`, a ako je postavljena, poziva se `kperf_kdebug_handler` sa `Kdebug` kodom i adresom kernel okvira koji poziva funkciju. Ako se `Kdebug` kod podudara sa jednim od izabranih kodova, primenjuju se „akcije“ konfigurisane kao bitmapa (pogledajte `osfmk/kperf/action.h` za dostupne opcije).
+U osnovi, proverava se globalna promenljiva `kernel_debug_active`, a ako je postavljena, poziva se `kperf_kdebug_handler` sa kodom `Kdebug` i adresom steka kernela koji poziva. Ako se kod `Kdebug` poklapa sa jednim od izabranih kodova, dobijaju se konfigurisane „akcije“ u obliku bitmape (pogledajte `osfmk/kperf/action.h` za opcije).
 
-Kperf takođe ima sysctl MIB tabelu: (kao root) `sysctl kperf`. Ovaj kod možete pronaći u `osfmk/kperf/kperfbsd.c`.
+Kperf ima i sysctl MIB tabelu: (kao root) `sysctl kperf`. Ovaj kod se može pronaći u `osfmk/kperf/kperfbsd.c`.
 
-Pored toga, podskup funkcionalnosti Kperf-a nalazi se u `kpc`, koji pruža informacije o brojačima performansi mašine.
+Pored toga, deo funkcionalnosti Kperf-a nalazi se u `kpc`, koji pruža informacije o brojačima performansi mašine.
 
 ### ProcessMonitor
 
-[**ProcessMonitor**](https://objective-see.com/products/utilities.html#ProcessMonitor) je veoma koristan alat za proveru radnji povezanih sa procesima koje proces obavlja (na primer, za praćenje novih procesa koje neki proces pokreće).
+[**ProcessMonitor**](https://objective-see.com/products/utilities.html#ProcessMonitor) je veoma koristan alat za proveru radnji povezanih sa procesima koje neki proces obavlja (na primer, za praćenje novih procesa koje proces stvara).
 
 ### SpriteTree
 
 [**SpriteTree**](https://themittenmac.com/tools/) je alat koji prikazuje odnose između procesa.\
-Potrebno je da nadgledate svoj Mac komandom kao što je **`sudo eslogger fork exec rename create > cap.json`** (terminal koji pokreće ovu komandu mora imati FDA). Zatim možete učitati JSON u ovaj alat da biste videli sve odnose:
+Potrebno je da nadgledate svoj Mac komandom kao što je **`sudo eslogger fork exec rename create > cap.json`** (terminal koji je pokreće zahteva FDA). Zatim možete da učitate JSON u ovaj alat kako biste prikazali sve odnose:
 
 <figure><img src="../../../images/image (1182).png" alt="" width="375"><figcaption></figcaption></figure>
 
@@ -428,13 +428,13 @@ Potrebno je da nadgledate svoj Mac komandom kao što je **`sudo eslogger fork ex
 
 ### Crescendo
 
-[**Crescendo**](https://github.com/SuprHackerSteve/Crescendo) je GUI alat čiji izgled i način rada mogu biti poznati Windows korisnicima iz Microsoftovog alata _Procmon_ iz paketa Sysinternals. Ovaj alat omogućava pokretanje i zaustavljanje snimanja različitih vrsta događaja, filtriranje tih događaja po kategorijama kao što su datoteke, procesi, mreža itd. i čuvanje snimljenih događaja u JSON formatu.
+[**Crescendo**](https://github.com/SuprHackerSteve/Crescendo) je GUI alat čiji izgled i način rada mogu biti poznati korisnicima Windows-a iz Microsoftovog _Procmon_-a u paketu Sysinternals. Ovaj alat omogućava pokretanje i zaustavljanje snimanja različitih tipova događaja, filtriranje tih događaja po kategorijama kao što su datoteke, procesi, mreža itd., kao i čuvanje snimljenih događaja u JSON formatu.
 
 ### Apple Instruments
 
-[**Apple Instruments**](https://developer.apple.com/library/archive/documentation/Performance/Conceptual/CellularBestPractices/Appendix/Appendix.html) deo su Xcode-ovih alata za programere — koriste se za nadgledanje performansi aplikacija, pronalaženje curenja memorije i praćenje aktivnosti u sistemu datoteka.
+[**Apple Instruments**](https://developer.apple.com/library/archive/documentation/Performance/Conceptual/CellularBestPractices/Appendix/Appendix.html) su deo Xcode-ovih razvojnih alata – koriste se za nadgledanje performansi aplikacija, prepoznavanje curenja memorije i praćenje aktivnosti sistema datoteka.
 
-![Crescendo - Apple Instruments: Apple Instruments su deo Xcode-ovih alata za programere — koriste se za nadgledanje performansi aplikacija, pronalaženje curenja memorije i praćenje aktivnosti u sistemu datoteka](<../../../images/image (1138).png>)
+![Crescendo - Apple Instruments: Apple Instruments su deo Xcode-ovih razvojnih alata – koriste se za nadgledanje performansi aplikacija, prepoznavanje curenja memorije i praćenje aktivnosti sistema datoteka](<../../../images/image (1138).png>)
 
 ### fs_usage
 
@@ -447,14 +447,14 @@ fs_usage -w -f network curl #This tracks network actions
 
 ### TaskExplorer
 
-[**Taskexplorer**](https://objective-see.com/products/taskexplorer.html) je koristan za pregled **biblioteka** koje koristi binarni fajl, **datoteka** koje koristi i **mrežnih** veza.\
-Takođe proverava procese binarnih fajlova pomoću **virustotal** i prikazuje informacije o binarnom fajlu.
+[**Taskexplorer**](https://objective-see.com/products/taskexplorer.html) je koristan za pregled **biblioteka** koje koristi binarna datoteka, **datoteka** koje koristi i **mrežnih** veza.\
+Takođe proverava procese binarnih datoteka pomoću **virustotal** i prikazuje informacije o binarnoj datoteci.
 
 ## PT_DENY_ATTACH <a href="#page-title" id="page-title"></a>
 
-U [**ovom blog postu**](https://knight.sc/debugging/2019/06/03/debugging-apple-binaries-that-use-pt-deny-attach.html) možete pronaći primer kako **debugovati pokrenuti daemon** koji je koristio **`PT_DENY_ATTACH`** da spreči debugging čak i kada je SIP bio onemogućen.<sup>[[6]](#references)</sup>
+U [**ovom blog postu**](https://knight.sc/debugging/2019/06/03/debugging-apple-binaries-that-use-pt-deny-attach.html) možete pronaći primer kako da **otklanjate greške u pokrenutom daemon procesu** koji koristi **`PT_DENY_ATTACH`** da bi sprečio otklanjanje grešaka čak i kada je SIP bio onemogućen.<sup>[[6]](#references)</sup>
 
-`PT_DENY_ATTACH` je Darwin-specifičan zahtev za `ptrace(2)` sa vrednošću **31** (`0x1f`); ostali argumenti se ignorišu. Proces može da ga pozove direktno, bez forka, kako bi odbio kasnije praćenje od strane roditeljskog procesa.<sup>[[10]](#references)[[12]](#references)</sup>
+`PT_DENY_ATTACH` je Darwin-specifičan zahtev za `ptrace(2)` sa vrednošću **31** (`0x1f`); ostali argumenti se zanemaruju. Proces ga može pozvati direktno, bez fork-a, kako bi odbio kasnije praćenje od strane roditeljskog procesa.<sup>[[10]](#references)[[12]](#references)</sup>
 
 ```c
 #include <sys/ptrace.h>
@@ -464,14 +464,14 @@ if (ptrace(PT_DENY_ATTACH, 0, 0, 0) == -1) {
 }
 ```
 
-### XNU stanje i redosled poziva
+### <span class="translation-source-anchor" id="xnu-state-and-call-ordering"></span>XNU stanje i redosled poziva
 
 Rezultat zavisi od toga koji `ptrace` zahtev prvi stigne do XNU:<sup>[[11]](#references)[[12]](#references)</sup>
 
-- **LLDB se prvi poveže:** `debugserver` koristi `PT_ATTACHEXC`; XNU ga konvertuje u `PT_ATTACH`, obavlja proveru ovlašćenja `KAUTH_PROCESS_CANTRACE` i postavlja `P_LTRACED` na ciljnom procesu. Naknadni `PT_DENY_ATTACH` nailazi na tu zastavicu i prekida ciljni proces sa `W_EXITCODE(ENOTSUP, 0)`, što LLDB obično prikazuje kao status **45** (`0x2d`).
-- **Ciljni proces prvi zabrani povezivanje:** XNU postavlja `P_LNOATTACH`. Kasnije povezivanje se odbija tokom provere ovlašćenja za praćenje procesa; putanja za grešku pri povezivanju vidi `P_LNOATTACH` i šalje `SIGSEGV` procesu koji pokušava da se poveže, što se u LLDB-u može prikazati kao prekinuta veza sa `debugserver`-om.
+- **LLDB se prvi prikači:** `debugserver` koristi `PT_ATTACHEXC`; XNU ga pretvara u `PT_ATTACH`, obavlja autorizaciju `KAUTH_PROCESS_CANTRACE` i postavlja `P_LTRACED` na ciljnom procesu. Naknadni `PT_DENY_ATTACH` nailazi na tu zastavicu i prekida ciljni proces sa `W_EXITCODE(ENOTSUP, 0)`, što LLDB obično prikazuje kao status **45** (`0x2d`).
+- **Ciljni proces prvi zabrani priključenje:** XNU postavlja `P_LNOATTACH`. Kasnije priključenje biva odbijeno tokom autorizacije praćenja procesa; putanja greške pri priključenju nailazi na `P_LNOATTACH` i šalje `SIGSEGV` procesu koji pokušava da se prikači, što se u LLDB-u može prikazati kao gubitak veze sa `debugserver`-om.
 
-Da biste razlikovali ove putanje, omogućite `debugserver` logovanje pre pokretanja ili povezivanja i pregledajte njegove `ptrace` zahteve:<sup>[[12]](#references)</sup>
+Da biste razlikovali ove putanje, omogućite evidentiranje događaja u `debugserver`-u pre pokretanja ili priključenja, pa pregledajte njegove `ptrace` zahteve:<sup>[[12]](#references)</sup>
 
 ```bash
 export LLDB_DEBUGSERVER_LOG_FILE=./debugserver.log
@@ -479,16 +479,16 @@ lldb ./target                 # or: lldb -p <pid>
 grep ptrace ./debugserver.log
 ```
 
-### Statička identifikacija i zaobilaženje ARM64
+### <span class="translation-source-anchor" id="statička-identifikacija-i-zaobilaženje-arm64"></span><span class="translation-source-anchor" id="arm64-static-identification-and-bypass"></span>Statička identifikacija i zaobilaženje na ARM64
 
-Kod neofuskiranog ARM64 Mach-O-a pronađite uvezeni `_ptrace` stub i pregledajte mesta poziva. Prvi celobrojni argument prosleđuje se u `w0`, pa ovaj niz direktno otkriva anti-debug zahtev. Odsustvo uvoza nije konačan dokaz, jer kod može dinamički da razreši `ptrace`. Uvezeni `_sysctl` takođe može da ukazuje na anti-debug provere, mada se i on može dinamički razrešiti.<sup>[[7]](#references)[[10]](#references)[[12]](#references)</sup>
+Kod neobfuskiranog ARM64 Mach-O fajla, pronađite uvezeni `_ptrace` stub i pregledajte mesta poziva. Prvi celobrojni argument prosleđuje se u `w0`, pa ovaj niz direktno otkriva zahtev za sprečavanje debagovanja. Odsustvo uvoza nije konačan dokaz, jer kod može dinamički da razreši `ptrace`. Uvezeni `_sysctl` takođe može da ukazuje na provere za sprečavanje debagovanja, mada i on može biti dinamički razrešen.<sup>[[7]](#references)[[10]](#references)[[12]](#references)</sup>
 
 ```armasm
 movz    w0, #0x1f            ; PT_DENY_ATTACH
 bl      imp___stubs__ptrace
 ```
 
-U prikazanom primeru, promena immediate vrednosti sa `0x1f` na `0x0` menja zahtev u `PT_TRACE_ME` i omogućava programu da nastavi rad pod LLDB-om. Ovo je **zaobilazno rešenje specifično za ovaj primer**, a ne opšti no-op: pre nego što odlučite da li ćete promeniti zahtev, preskočiti poziv ili forsirati uspešan povratni rezultat, proverite kako pozivalac obrađuje povratne vrednosti i tok kontrole.<sup>[[10]](#references)[[12]](#references)</sup>
+U prikazanom primeru, promena neposrednog operanda sa `0x1f` na `0x0` menja zahtev u `PT_TRACE_ME` i omogućava programu da nastavi izvršavanje pod LLDB-om. Ovo je **zaobilaženje specifično za ovaj primer**, a ne opšti no-op: pregledajte provere povratne vrednosti pozivaoca i tok kontrole pre nego što odlučite da li da promenite zahtev, preskočite poziv ili nametnete uspešan povratni rezultat.<sup>[[10]](#references)[[12]](#references)</sup>
 
 ```armasm
 movz    w0, #0x0             ; PT_TRACE_ME
@@ -497,7 +497,7 @@ bl      imp___stubs__ptrace
 
 ### lldb
 
-**lldb** je **de facto alat** za **otklanjanje grešaka** u **macOS** binarnim fajlovima.
+**lldb** je **de facto alat** za **debugovanje** **macOS** binarnih fajlova.
 
 ```bash
 lldb ./malware.bin
@@ -506,41 +506,41 @@ lldb -n malware.bin
 lldb -n malware.bin --waitfor
 ```
 
-Možete podesiti Intel sintaksu pri korišćenju lldb-a tako što ćete u svom home folderu napraviti datoteku pod nazivom **`.lldbinit`** sa sledećom linijom:
+Možete podesiti Intel stil sintakse kada koristite lldb tako što ćete u svojoj početnoj fascikli napraviti datoteku **`.lldbinit`** sa sledećim redom:
 
 ```bash
 settings set target.x86-disassembly-flavor intel
 ```
 
 > [!WARNING]
-> Unutar lldb-a, napravite dump procesa pomoću `process save-core`
+> Unutar lldb, izvezite proces pomoću `process save-core`
 
 <table data-header-hidden>
 <thead><tr><th width="225"></th><th></th></tr></thead>
 <tbody>
-<tr><td><strong>(lldb) komanda</strong></td><td><strong>Opis</strong></td></tr>
-<tr><td><strong>run (r)</strong></td><td>Pokreće izvršavanje, koje se nastavlja dok se ne aktivira breakpoint ili proces ne završi.</td></tr>
+<tr><td><strong>(lldb) Komanda</strong></td><td><strong>Opis</strong></td></tr>
+<tr><td><strong>run (r)</strong></td><td>Pokreće izvršavanje, koje će se nastaviti dok se ne aktivira tačka prekida ili proces ne završi.</td></tr>
 <tr><td><strong>process launch --stop-at-entry</strong></td><td>Pokreće izvršavanje i zaustavlja ga na ulaznoj tački.</td></tr>
 <tr><td><strong>continue (c)</strong></td><td>Nastavlja izvršavanje procesa koji se debaguje.</td></tr>
 <tr><td><strong>nexti (n / ni)</strong></td><td>Izvršava sledeću instrukciju. Ova komanda preskače pozive funkcija.</td></tr>
 <tr><td><strong>stepi (s / si)</strong></td><td>Izvršava sledeću instrukciju. Za razliku od komande <code>nexti</code>, ova komanda ulazi u pozive funkcija.</td></tr>
-<tr><td><strong>finish (f)</strong></td><td>Izvršava preostale instrukcije u trenutnoj funkciji (frejmu), vraća se i zaustavlja izvršavanje.</td></tr>
-<tr><td><strong>control + c</strong></td><td>Pauzira izvršavanje. Ako je proces pokrenut (<code>r</code>) ili nastavljen (<code>c</code>), ova komanda ga zaustavlja na mestu na kom se trenutno izvršava.</td></tr>
+<tr><td><strong>finish (f)</strong></td><td>Izvršava preostale instrukcije u trenutnoj funkciji (frejmu), vraća se i zaustavlja.</td></tr>
+<tr><td><strong>control + c</strong></td><td>Pauzira izvršavanje. Ako je proces pokrenut (<code>r</code>) ili je njegovo izvršavanje nastavljeno (<code>c</code>), ovo ga zaustavlja na mestu na kom se trenutno izvršava.</td></tr>
 <tr><td><strong>breakpoint (b)</strong></td><td>
 <p><code>b main</code> # Bilo koja funkcija pod nazivom main</p>
 <p><code>b &lt;binname&gt;`main</code> # Glavna funkcija binarne datoteke</p>
 <p><code>b set -n main --shlib &lt;lib_name&gt;</code> # Glavna funkcija navedene binarne datoteke</p>
 <p><code>breakpoint set -r '\[NSFileManager .*\]$'</code> # Bilo koja metoda NSFileManager</p>
 <p><code>breakpoint set -r '\[NSFileManager contentsOfDirectoryAtPath:.*\]$'</code></p>
-<p><code>break set -r . -s libobjc.A.dylib</code> # Postavlja breakpoint u svim funkcijama te biblioteke</p>
+<p><code>break set -r . -s libobjc.A.dylib</code> # Postavlja tačku prekida u svim funkcijama te biblioteke</p>
 <p><code>b -a 0x0000000100004bd9</code></p>
-<p><code>br l</code> # Spisak breakpointa</p>
-<p><code>br e/dis &lt;num&gt;</code> # Uključivanje/isključivanje breakpointa</p>
+<p><code>br l</code> # Spisak tačaka prekida</p>
+<p><code>br e/dis &lt;num&gt;</code> # Omogućava/onemogućava tačku prekida</p>
 <p><code>breakpoint delete &lt;num&gt;</code></p>
 </td></tr>
 <tr><td><strong>help</strong></td><td>
 <p><code>help breakpoint</code> # Prikazuje pomoć za komandu breakpoint</p>
-<p><code>help memory write</code> # Prikazuje pomoć za upisivanje u memoriju</p>
+<p><code>help memory write</code> # Prikazuje pomoć za upis u memoriju</p>
 </td></tr>
 <tr><td><strong>reg</strong></td><td>
 <p><code>reg read</code></p>
@@ -548,17 +548,17 @@ settings set target.x86-disassembly-flavor intel
 <p><code>reg read $rax --format &lt;<a href="https://lldb.llvm.org/use/variable.html#type-format">format</a>&gt;</code></p>
 <p><code>reg write $rip 0x100035cc0</code></p>
 </td></tr>
-<tr><td><strong>x/s &lt;register/memory address&gt;</strong></td><td>Prikazuje memoriju kao string završen nulom.</td></tr>
-<tr><td><strong>x/i &lt;register/memory address&gt;</strong></td><td>Prikazuje memoriju kao instrukciju asemblera.</td></tr>
+<tr><td><strong>x/s &lt;register/memory address&gt;</strong></td><td>Prikazuje memoriju kao string završen nul-terminatorom.</td></tr>
+<tr><td><strong>x/i &lt;register/memory address&gt;</strong></td><td>Prikazuje memoriju kao asemblersku instrukciju.</td></tr>
 <tr><td><strong>x/b &lt;register/memory address&gt;</strong></td><td>Prikazuje memoriju kao bajt.</td></tr>
 <tr><td><strong>print object (po)</strong></td><td>
-<p>Ova komanda ispisuje objekat na koji parametar upućuje.</p>
+<p>Ovo ispisuje objekat na koji parametar upućuje.</p>
 <p><code>po $raw</code></p>
 <p><code>{</code></p>
 <p><code>dnsChanger = {</code></p>
 <p><code>"affiliate" = "";</code></p>
 <p><code>"blacklist_dns" = ();</code></p>
-<p>Većina Apple Objective-C API-ja ili metoda vraća objekte, pa ih treba prikazati komandom „print object” (<code>po</code>). Ako <code>po</code> ne daje smislen izlaz, koristite <code>x/b</code>.</p>
+<p>Većina Apple Objective-C API-ja ili metoda vraća objekte, pa ih zato treba prikazati komandom „print object” (<code>po</code>). Ako <code>po</code> ne daje smislen izlaz, upotrebite <code>x/b</code>.</p>
 </td></tr>
 <tr><td><strong>memory</strong></td><td>
 <code>memory read 0x000....</code><br>
@@ -567,21 +567,21 @@ settings set target.x86-disassembly-flavor intel
 <code>memory write -f s $rip+0x11f+7 "AAAA"</code> # Upisuje AAAA na tu adresu
 </td></tr>
 <tr><td><strong>disassembly</strong></td><td>
-<p><code>dis</code> # Disasemblira trenutnu funkciju</p>
-<p><code>dis -n &lt;funcname&gt;</code> # Disasemblira funkciju</p>
-<p><code>dis -n &lt;funcname&gt; -b &lt;basename&gt;</code> # Disasemblira funkciju<br>
-<code>dis -c 6</code> # Disasemblira šest linija<br>
-<code>dis -c 0x100003764 -e 0x100003768</code> # Disasemblira od jedne adrese do druge<br>
-<code>dis -p -c 4</code> # Počinje disasembliranje na trenutnoj adresi</p>
+<p><code>dis</code> # Rastavlja trenutnu funkciju</p>
+<p><code>dis -n &lt;funcname&gt;</code> # Rastavlja funkciju</p>
+<p><code>dis -n &lt;funcname&gt; -b &lt;basename&gt;</code> # Rastavlja funkciju<br>
+<code>dis -c 6</code> # Rastavlja šest redova<br>
+<code>dis -c 0x100003764 -e 0x100003768</code> # Rastavlja kod od jedne adrese do druge<br>
+<code>dis -p -c 4</code> # Počinje rastavljanje od trenutne adrese</p>
 </td></tr>
-<tr><td><strong>parray</strong></td><td><code>parray 3 (char **)$x1</code> # Pregled niza od tri elementa u registru <code>x1</code></td></tr>
+<tr><td><strong>parray</strong></td><td><code>parray 3 (char **)$x1</code> # Pregleda niz od tri komponente u registru <code>x1</code></td></tr>
 <tr><td><strong>image dump sections</strong></td><td>Ispisuje mapu memorije trenutnog procesa.</td></tr>
-<tr><td><strong>image dump symtab &lt;library&gt;</strong></td><td><code>image dump symtab CoreNLP</code> # Prikazuje adresu svakog simbola iz CoreNLP-a</td></tr>
+<tr><td><strong>image dump symtab &lt;library&gt;</strong></td><td><code>image dump symtab CoreNLP</code> # Pronalazi adresu svakog simbola iz CoreNLP</td></tr>
 </tbody>
 </table>
 
 > [!TIP]
-> Prilikom poziva funkcije **`objc_sendMsg`**, registar **rsi** sadrži **naziv metode** kao string završen nulom („C” string). Da biste naziv ispisali pomoću lldb-a, uradite sledeće:
+> Prilikom poziva funkcije **`objc_sendMsg`**, registar **rsi** sadrži **naziv metode** kao string završen nul-terminatorom („C” string). Da biste ispisali naziv pomoću lldb-a, uradite sledeće:
 >
 > `(lldb) x/s $rsi: 0x1000f1576: "startMiningWithPort:password:coreCount:slowMemory:currency:"`
 >
@@ -590,29 +590,28 @@ settings set target.x86-disassembly-flavor intel
 >
 > `(lldb) reg read $rsi: rsi = 0x00000001000f1576 "startMiningWithPort:password:coreCount:slowMemory:currency:"`
 
-### Anti-dinamička analiza
+### <span class="translation-source-anchor" id="anti-dinamička-analiza"></span><span class="translation-source-anchor" id="anti-dynamic-analysis"></span>Analiza protiv dinamičke analize
 
-#### Detekcija VM-a
+#### <span class="translation-source-anchor" id="detekcija-vm-a"></span><span class="translation-source-anchor" id="vm-detection"></span>Otkrivanje VM-a
 
-- Komanda **`sysctl hw.model`** obično vraća identifikator modela Mac računara na fizičkom hardveru, a u VM-u može vratiti drugačiju vrednost.<sup>[[3]](#references)</sup>
-- Menjanjem vrednosti **`hw.logicalcpu`** i **`hw.physicalcpu`**, neki malware pokušava da otkrije da li se izvršava u VM-u.<sup>[[4]](#references)</sup>
-- Loader može i da proveri `kern.hv_vmm_present` i `machdep.cpu.brand_string` pomoću `sysctl`-a kako bi utvrdio da li je u pitanju VM pre nego što raspakuje sledeću fazu. Ove provere dopunjuju, ali ne zamenjuju, proveru prikačenog debagera opisanu u nastavku.<sup>[[20]](#references)</sup>
-- Neki malware može da **otkrije** da li je mašina zasnovana na **VMware-u** na osnovu MAC adrese (00:50:56).
-- Moguće je i jednostavnom linijom koda proveriti **da li se proces debaguje**:
+- Komanda **`sysctl hw.model`** obično vraća identifikator modela Mac računara na fizičkom hardveru, a u VM-u može vratiti drugu vrednost.<sup>[[3]](#references)</sup>
+- Menjanjem vrednosti **`hw.logicalcpu`** i **`hw.physicalcpu`** neki malveri pokušavaju da otkriju da li se izvršavaju u VM-u.<sup>[[4]](#references)</sup>
+- Učitavač može da upita i `kern.hv_vmm_present` i `machdep.cpu.brand_string` pomoću `sysctl` prilikom provere da li se izvršava u VM-u, pre raspakivanja sledeće faze. Ove provere dopunjuju, a ne zamenjuju, proveru povezivanja debagera opisanu u nastavku.<sup>[[20]](#references)</sup>
+- Neki malveri mogu da **otkriju** i da li je mašina zasnovana na **VMware-u**, na osnovu MAC adrese (00:50:56).
+- Takođe je moguće jednostavnim kodom utvrditi **da li se proces debaguje**, na primer:
   - `if(P_TRACED == (info.kp_proc.p_flag & P_TRACED)){ //process being debugged }`
-- Može se pozvati i sistemski poziv `ptrace` sa zastavicom `PT_DENY_ATTACH`. Time se sprečava kačenje debagera i praćenje procesa. Pogledajte odeljak [PT_DENY_ATTACH](#page-title) za ponašanje XNU-a koje zavisi od redosleda, beleženje događaja u `debugserver`-u i postupak za patchovanje ARM64 koda.<sup>[[7]](#references)[[12]](#references)</sup>
-- Može se pozvati i sistemski poziv **`ptrace`** sa zastavicom **`PT_DENY_ATTACH`**. Pogledajte odeljak [PT_DENY_ATTACH](#page-title) za ponašanje XNU-a koje zavisi od redosleda, beleženje događaja u `debugserver`-u i postupak za patchovanje ARM64 koda.<sup>[[7]](#references)[[12]](#references)</sup>
-  - Možete proveriti da li su funkcije **`sysctl`** ili **`ptrace`** **uvezene** (ali malware ih može uvesti i dinamički).
-  - Kao što je navedeno u ovom tekstu, „[Pobijanje tehnika protiv debagovanja: varijante macOS ptrace-a](https://alexomara.com/blog/defeating-anti-debug-techniques-macos-ptrace-variants/)” :<sup>[[7]](#references)</sup>\
-    „_Poruka Process # exited with **status = 45 (0x0000002d)** obično je jasan znak da cilj debagovanja koristi **PT_DENY_ATTACH**_”
+- Može da pozove i sistemski poziv `ptrace` sa zastavicom `PT_DENY_ATTACH`. Time se sprečava povezivanje debagera i praćenje procesa. Pogledajte [odeljak PT_DENY_ATTACH](#page-title) za ponašanje XNU-a koje zavisi od redosleda, evidentiranje u `debugserver`-u i tok rada zakrpe za ARM64.<sup>[[7]](#references)[[12]](#references)</sup>
+- Može da pozove i sistemski poziv **`ptrace`** sa zastavicom **`PT_DENY_ATTACH`**. Pogledajte [odeljak PT_DENY_ATTACH](#page-title) za ponašanje XNU-a koje zavisi od redosleda, evidentiranje u `debugserver`-u i tok rada zakrpe za ARM64.<sup>[[7]](#references)[[12]](#references)</sup>
+  - Možete proveriti da li se funkcija **`sysctl`** ili **`ptrace`** **uvozi** (ali malver može da je uveze dinamički)
+  - Kao što je navedeno u ovom tekstu, „[Poraz tehnika protiv debagovanja: macOS varijante ptrace-a](https://alexomara.com/blog/defeating-anti-debug-techniques-macos-ptrace-variants/)” :<sup>[[7]](#references)</sup>\
+    „_Poruka Process # exited with **status = 45 (0x0000002d)** obično je jasan pokazatelj da cilj debagovanja koristi **PT_DENY_ATTACH**_”
+#### <span class="translation-source-anchor" id="predaja-procesa-pomoću-fork"></span><span class="translation-source-anchor" id="fork-process-handoff"></span>Predaja procesa putem `fork()`
 
-#### Predaja procesa pomoću `fork()`
+Proces može da izbegne debager koji je i dalje povezan sa originalnim PID-om tako što će pozvati `fork()` ubrzo nakon pokretanja, prekinuti roditeljski proces (`fork()` vraća pozitivan PID deteta) i nastaviti zaštićenu logiku samo u detetu (`fork()` vraća `0`). Razrešavanje `fork`-a pomoću `dlsym(RTLD_DEFAULT, "fork")` uklanja i direktno mesto poziva `_fork`, ali ovo je samo prepreka analizi: string sa nazivom simbola i tok podataka za dinamičko razrešavanje i dalje su vidljivi u Mach-O binarnoj datoteci.<sup>[[13]](#references)[[14]](#references)</sup>
 
-Proces može da izbegne debager koji je i dalje zakačen za originalni PID tako što će pozvati `fork()` ubrzo nakon pokretanja, prekinuti roditeljski proces (`fork()` vraća pozitivan PID deteta) i nastaviti zaštićenu logiku samo u detetu (`fork()` vraća `0`). Rezolucija funkcije `fork` pomoću `dlsym(RTLD_DEFAULT, "fork")` uklanja i direktno mesto poziva `_fork`, ali to predstavlja samo prepreku za analizu: string sa nazivom simbola i tok podataka za dinamičku rezoluciju i dalje su vidljivi u Mach-O binarnoj datoteci.<sup>[[13]](#references)[[14]](#references)</sup>
+Na arm64 arhitekturi, ovaj obrazac otkrijte praćenjem toka podataka, a ne fiksnih adresa: prva dva argumenta za `dlsym` prosleđuju se u `x0` i `x1`, `RTLD_DEFAULT` se može pojaviti kao `-2` (na primer, `movn x0, #1`), a par `adrp`/`add` obično konstruiše adresu stringa `"fork"`. Nakon instrukcije `bl` koja poziva stub za `dlsym`, pratite vraćeni pokazivač iz `x0` kroz proveru da li je nula i njegovo skladištenje do kasnijeg indirektnog poziva `blr`. Zatim pratite rezultat `fork()` u `w0`: nula vodi ka nastavku u detetu, dok pozitivne vrednosti i `-1` vode ka putanji roditeljskog procesa ili greške.<sup>[[13]](#references)[[14]](#references)</sup>
 
-Na arm64, ovaj obrazac otkrijte praćenjem toka podataka, a ne fiksnih adresa: prva dva argumenta funkcije `dlsym` prosleđuju se kroz `x0` i `x1`, `RTLD_DEFAULT` se može pojaviti kao `-2` (na primer, `movn x0, #1`), a par instrukcija `adrp`/`add` često konstruiše adresu stringa `"fork"`. Nakon instrukcije `bl` ka stubu `dlsym`, pratite vraćeni pokazivač iz `x0` kroz proveru da li je nula i njegovo smeštanje, sve do kasnijeg indirektnog poziva `blr`. Zatim pratite rezultat `fork()` u `w0`: nula vodi do nastavka u detetu, dok pozitivna vrednost i `-1` vode do putanje roditeljskog procesa odnosno greške.<sup>[[13]](#references)[[14]](#references)</sup>
-
-Jedan statički način zaobilaženja je da se potisne indirektni poziv i postojeća provera rezultata usmeri na putanju deteta. Na primer, ako je kompajler generisao sekvencu prikazanu u nastavku, patchujte `blr` i upis rezultata instrukcijom `nop`, postavite sintetički rezultat na nulu i sačuvajte logiku poređenja i grananja. Aplikacija će zatim nastaviti da se izvršava pod originalnim PID-om, bez kreiranja deteta; registre instrukcija i ciljeve grananja treba prilagoditi analiziranoj verziji programa.<sup>[[13]](#references)[[14]](#references)</sup>
+Statistički zaobilazni postupak je da se potisne indirektni poziv i postojeća provera rezultata primora da izabere putanju deteta. Na primer, ako je kompajler generisao niz prikazan u nastavku, zakrpite `blr` i upis rezultata instrukcijom `nop`, zadajte sintetički rezultat nula i zadržite logiku poređenja i grananja. Aplikacija će se zatim nastaviti pod originalnim PID-om bez stvaranja deteta; registre instrukcija i odredišta grananja treba prilagoditi analiziranoj verziji.<sup>[[13]](#references)[[14]](#references)</sup>
 
 ```armasm
 ldr  x8, [sp, #0x10]
@@ -624,25 +623,25 @@ cset w8, eq
 tbnz w8, #0, child_continuation
 ```
 
-## Core Dumps
+## <span class="translation-source-anchor" id="core-dumps"></span>Core dumpovi
 
-Core dump fajlovi se kreiraju ako:
+Core dumpovi se kreiraju ako:
 
-- je `kern.coredump` sysctl podešen na 1 (što je podrazumevano)
-- proces nije bio suid/sgid ili je `kern.sugid_coredump` podešen na 1 (podrazumevano je 0)
-- ograničenje `AS_CORE` dozvoljava ovu operaciju. Kreiranje core dump fajlova može da se onemogući pozivom `ulimit -c 0` i ponovo omogući pomoću `ulimit -c unlimited`.
+- je sysctl `kern.coredump` postavljen na 1 (podrazumevano)
+- proces nije bio suid/sgid ili je `kern.sugid_coredump` postavljen na 1 (podrazumevana vrednost je 0)
+- ograničenje `AS_CORE` dozvoljava ovu operaciju. Kreiranje core dumpova moguće je onemogućiti pozivom `ulimit -c 0`, a ponovo omogućiti pomoću `ulimit -c unlimited`.
 
-U tim slučajevima, core dump fajlovi se generišu u skladu sa podešavanjem `kern.corefile` sysctl-a i obično se čuvaju u `/cores/core/.%P`.
+U tim slučajevima, core dumpovi se generišu u skladu sa sysctl-om `kern.corefile` i obično se čuvaju u `/cores/core/.%P`.
 
 ## Fuzzing
 
 ### [ReportCrash](https://ss64.com/osx/reportcrash.html)
 
-ReportCrash **analizira procese koji se ruše i čuva izveštaj o rušenju na disku**. Izveštaj o rušenju sadrži informacije koje mogu da **pomognu programeru da utvrdi** uzrok rušenja.\
-Za aplikacije i druge procese **koji se izvršavaju u launchd kontekstu konkretnog korisnika**, ReportCrash se izvršava kao LaunchAgent i čuva izveštaje o rušenju u korisnikovom `~/Library/Logs/DiagnosticReports/`\
-Za daemon-e, druge procese **koji se izvršavaju u sistemskom launchd kontekstu** i druge privilegovane procese, ReportCrash se izvršava kao LaunchDaemon i čuva izveštaje o rušenju u sistemskom `/Library/Logs/DiagnosticReports`
+ReportCrash **analizira procese koji se ruše i čuva izveštaj o padu na disk**. Izveštaj o padu sadrži informacije koje mogu **pomoći programeru da dijagnostikuje** uzrok pada.\
+Za aplikacije i druge procese **koji se izvršavaju u launchd kontekstu po korisniku**, ReportCrash se izvršava kao LaunchAgent i čuva izveštaje o padu u korisnikovom direktorijumu `~/Library/Logs/DiagnosticReports/`\
+Za demone, druge procese **koji se izvršavaju u sistemskom launchd kontekstu** i druge privilegovane procese, ReportCrash se izvršava kao LaunchDaemon i čuva izveštaje o padu u sistemskom direktorijumu `/Library/Logs/DiagnosticReports`
 
-Ako vas brine da se izveštaji o rušenju **šalju kompaniji Apple**, možete da ih onemogućite. U suprotnom, izveštaji o rušenju mogu da budu korisni za **utvrđivanje načina na koji se server srušio**.
+Ako ste zabrinuti da se izveštaji o padu **šalju kompaniji Apple**, možete da ih onemogućite. U suprotnom, izveštaji o padu mogu biti korisni za **utvrđivanje zbog čega se server srušio**.
 
 ```bash
 #To disable crash reporting:
@@ -654,17 +653,17 @@ launchctl load -w /System/Library/LaunchAgents/com.apple.ReportCrash.plist
 sudo launchctl load -w /System/Library/LaunchDaemons/com.apple.ReportCrash.Root.plist
 ```
 
-### Sprečavanje uspavljivanja
+### <span class="translation-source-anchor" id="sleep"></span>Sprečavanje uspavljivanja
 
-Tokom fuzzing-a na macOS-u sprečite Mac da pređe u stanje spavanja:
+Tokom fuzzing-a na macOS-u sprečite Mac da pređe u stanje mirovanja:
 
 - systemsetup -setsleep Never
-- pmset, System Preferences
+- pmset, Sistemske postavke
 - [KeepingYouAwake](https://github.com/newmarcel/KeepingYouAwake)
 
-#### Prekid SSH veze
+#### <span class="translation-source-anchor" id="ssh-disconnect"></span>Prekid SSH veze
 
-Ako fuzzing obavljate preko SSH veze, važno je da sprečite prekid sesije. Zato izmenite datoteku sshd_config:
+Ako obavljate fuzzing preko SSH veze, važno je da se uverite da se sesija neće prekinuti. Zato promenite datoteku sshd_config na sledeće vrednosti:
 
 - TCPKeepAlive Yes
 - ClientAliveInterval 0
@@ -675,18 +674,18 @@ sudo launchctl unload /System/Library/LaunchDaemons/ssh.plist
 sudo launchctl load -w /System/Library/LaunchDaemons/ssh.plist
 ```
 
-### Interni rukovaoci
+### <span class="translation-source-anchor" id="interni-rukovaoci"></span><span class="translation-source-anchor" id="internal-handlers"></span>Interni obrađivači
 
-**Pogledajte sledeću stranicu** da biste saznali kako da pronađete koja je aplikacija odgovorna za **rukovanje navedenom šemom ili protokolom:**
+**Pogledajte sledeću stranicu** da biste saznali kako da utvrdite koja je aplikacija odgovorna za **obradu navedene šeme ili protokola:**
 
 
 {{#ref}}
 ../macos-file-extension-apps.md
 {{#endref}}
 
-### Nabrajanje mrežnih procesa
+### <span class="translation-source-anchor" id="enumerating-network-processes"></span>Nabrajanje mrežnih procesa
 
-Ovo je korisno za pronalaženje procesa koji upravljaju mrežnim podacima:
+Ovo je zanimljivo za pronalaženje procesa koji upravljaju mrežnim podacima:
 
 ```bash
 dtrace -n 'syscall::recv*:entry { printf("-> %s (pid=%d)", execname, pid); }' >> recv.log
@@ -695,7 +694,7 @@ sort -u recv.log > procs.txt
 cat procs.txt
 ```
 
-Ili upotrebite `netstat` ili `lsof`
+Ili koristite `netstat` ili `lsof`
 
 ### Libgmalloc
 
@@ -705,17 +704,17 @@ Ili upotrebite `netstat` ili `lsof`
 lldb -o "target create `which some-binary`" -o "settings set target.env-vars DYLD_INSERT_LIBRARIES=/usr/lib/libgmalloc.dylib" -o "run arg1 arg2" -o "bt" -o "reg read" -o "dis -s \$pc-32 -c 24 -m -F intel" -o "quit"
 ```
 
-### Stateful fuzzing Mach IPC-a
+### <span class="translation-source-anchor" id="stateful-mach-ipc-fuzzing"></span>Stateful fuzzing Mach IPC-a
 
-Mach servisi koje izlažu privilegovani daemoni korisni su ciljevi za fuzzing kada neprivilegovani ili sandboxovani klijent može da dobije pravo slanja. Počnite od unosa `MachServices` za daemon u launchd-u i upotrebite [MIG workflow za analizu](../macos-proces-abuse/macos-ipc-inter-process-communication/macos-mig-mach-interface-generator.md) da biste povezali ID-jeve poruka sa handlerima. Pre menjanja bajtova, postavite breakpoint na MIG serversku rutinu dok običan klijent koristi servis i sačuvajte validne poruke zahteva kao početne ulaze. Očuvajte obavezna polja zaglavlja, veličine poruka i raspored deskriptora kako bi mutacije stigle do handlera, umesto da odmah budu odbijene tokom dispatch-a.<sup>[[17]](#references)</sup>
+Mach servisi koje izlažu privilegovani demoni korisne su mete za fuzzing kada neprivilegovani ili sandboxovani klijent može da dobije pravo slanja. Počnite od unosa `MachServices` u launchd konfiguraciji demona i upotrebite [MIG tok rada za analizu](../macos-proces-abuse/macos-ipc-inter-process-communication/macos-mig-mach-interface-generator.md) da biste povezali ID-jeve poruka sa obrađivačima. Pre menjanja bajtova, postavite breakpoint na MIG serversku rutinu dok običan klijent koristi servis i sačuvajte ispravne poruke zahteva kao početne ulaze. Očuvajte obavezna polja zaglavlja, veličine poruka i raspored deskriptora kako bi mutacije stigle do obrađivača umesto da odmah padnu pri dispečovanju.<sup>[[17]](#references)</sup>
 
-Mnogi handleri zavise od prethodnih poziva. Neka harness inicijalizuje stanje servisa, a zatim neka svaki fuzz ulaz obrađuje kao niz **operacija i argumenata**: šaljite pripremne zahteve (kao što su open ili create), sačuvajte vraćene identifikatore i koristite ih u narednim zahtevima. Tako feedback o pokrivenosti može da istražuje promene stanja, umesto da stalno nailazi na proveru neinicijalizovanog objekta.<sup>[[17]](#references)</sup>
+Mnogi obrađivači zavise od prethodnih poziva. Neka harness inicijalizuje stanje servisa, a zatim obrađujte svaki ulaz za fuzzing kao niz **operacija i argumenata**: šaljite zahteve za podešavanje (kao što su otvaranje ili kreiranje), zadržite vraćene identifikatore i upotrebite ih u kasnijim zahtevima. Tako povratne informacije o pokrivenosti mogu da istražuju promene stanja umesto da iznova nailaze na proveru neinicijalizovanog objekta.<sup>[[17]](#references)</sup>
 
-Za closed-source cilj, in-process harness koji poziva MIG dispatch rutinu može se instrumentirati pomoću Jackalope/TinyInst. [CoreAudioFuzz harness](https://github.com/googleprojectzero/p0tools/tree/master/CoreAudioFuzz) je konkretna implementacija, a ne gotov harness za druge servise.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>
+Za cilj zatvorenog koda, harness koji se izvršava unutar procesa i poziva MIG rutinu za dispečovanje može se instrumentirati pomoću Jackalope/TinyInst. [CoreAudioFuzz harness](https://github.com/googleprojectzero/p0tools/tree/master/CoreAudioFuzz) predstavlja konkretnu implementaciju, a ne gotov harness za druge servise.<sup>[[17]](#references)[[18]](#references)[[19]](#references)</sup>
 
-**Validirajte svaki crash preko stvarnog IPC puta.** Harness koji direktno poziva dispatch preskače validaciju Mach poruka u kernelu i može dati lažno pozitivne rezultate, naročito kada prosleđuje nevalidnu out-of-line (OOL) memoriju ili deskriptore portova. U harness-u alocirajte validnu OOL memoriju, a zatim ponovo reprodukujte redukovani testcase preko `mach_msg` iz klijenta sa originalnim pristupom servisu i proverite da li se daemon i dalje ruši.<sup>[[17]](#references)</sup>
+**Proverite svaki crash kroz stvarnu IPC putanju.** Harness za direktno dispečovanje preskače validaciju Mach poruka u kernelu i može da proizvede lažno pozitivne rezultate, naročito kada obezbedi neispravnu out-of-line (OOL) memoriju ili deskriptore portova. U harnessu alocirajte ispravnu OOL prateću memoriju, a zatim ponovo pokrenite redukovani testni primer kroz `mach_msg` iz klijenta sa originalnim pristupom servisu i proverite da li se demon i dalje ruši.<sup>[[17]](#references)</sup>
 
-### Fuzzers
+### <span class="translation-source-anchor" id="fuzzers"></span>Fuzz alati
 
 #### [AFL++](https://github.com/AFLplusplus/AFLplusplus)
 
@@ -723,7 +722,7 @@ Radi za CLI alate
 
 #### [Litefuzz](https://github.com/sec-tools/litefuzz)
 
-„**Jednostavno radi**“ sa mnogim macOS GUI alatima. Neke aplikacije imaju dodatne zahteve, kao što su jedinstvena imena datoteka, određena ekstenzija ili čitanje datoteka iz sandbox kontejnera (`~/Library/Containers/com.apple.Safari/Data`).
+Sa mnogim macOS GUI alatima „**jednostavno radi**“. Neke aplikacije imaju dodatne zahteve, kao što su jedinstvena imena datoteka, određena ekstenzija ili čitanje datoteka iz svog sandbox kontejnera (`~/Library/Containers/com.apple.Safari/Data`).
 
 Neki primeri:
 
@@ -751,34 +750,34 @@ litefuzz -lk -c "smbutil view smb://localhost:4455" -a tcp://localhost:4455 -i i
 litefuzz -s -a tcp://localhost:5900 -i input/screenshared-session --reportcrash screensharingd -p -n 100000
 ```
 
-### Više informacija o macOS fuzzingu
+### <span class="translation-source-anchor" id="više-informacija-o-macos-fuzzingu"></span><span class="translation-source-anchor" id="more-macos-fuzzing-information"></span>Više informacija o fuzzingu za macOS
 
 - [https://www.youtube.com/watch?v=T5xfL9tEg44](https://www.youtube.com/watch?v=T5xfL9tEg44) <sup>[[2]](#references)</sup>
 - [https://github.com/bnagy/slides/blob/master/OSXScale.pdf](https://github.com/bnagy/slides/blob/master/OSXScale.pdf)
 - [https://github.com/bnagy/francis/tree/master/exploitaben](https://github.com/bnagy/francis/tree/master/exploitaben)
 - [https://github.com/ant4g0nist/crashwrangler](https://github.com/ant4g0nist/crashwrangler)
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+## <span class="translation-source-anchor" id="литература"></span><span class="translation-source-anchor" id="references"></span>Literatura
 
 - [1] [Odgovor na incidente u OS X-u: skriptovanje i analiza](https://www.amazon.com/OS-Incident-Response-Scripting-Analysis-ebook/dp/B01FHOHHVS)
 - [2] [Jeremy Brown - Leto fuzzinga: MacOS - DEF CON 29 AppSec Village](https://www.youtube.com/watch?v=T5xfL9tEg44)
-- [3] [Umetnost Mac malware-a, tom I: analiza](https://taomm.org/)
-- [4] [No Starch Press - Umetnost Mac malware-a: vodič za analizu zlonamernog softvera](https://nostarch.com/art-mac-malware)
-- [5] [knight.sc - informacije sačuvane u ovim sekcijama u ovom blog postu](https://knight.sc/reverse%20engineering/2019/07/17/swift-metadata.html)
+- [3] [Umetnost Mac malvera, tom I: analiza](https://taomm.org/)
+- [4] [No Starch Press - Umetnost Mac malvera: vodič za analizu zlonamernog softvera](https://nostarch.com/art-mac-malware)
+- [5] [knight.sc - informacije pohranjene u ovim odeljcima u ovom blog postu](https://knight.sc/reverse%20engineering/2019/07/17/swift-metadata.html)
 - [6] [knight.sc - Otklanjanje grešaka u Apple binarnim datotekama koje koriste Pt Deny Attach](https://knight.sc/debugging/2019/06/03/debugging-apple-binaries-that-use-pt-deny-attach.html)
-- [7] [alexomara.com - Zaobilaženje tehnika protiv otklanjanja grešaka: macOS ptrace varijante](https://alexomara.com/blog/defeating-anti-debug-techniques-macos-ptrace-variants)
-- [8] [Apple Developer Forums - Strukturirani Xcode logovi i `Enable-Private-Data`](https://developer.apple.com/forums/thread/738648)
-- [9] [Super User - Prikazivanje privatnih podataka u macOS unified log-u](https://superuser.com/questions/1532031/how-to-show-private-data-in-macos-unified-log)
-- [10] [Apple XNU `ptrace.h` definicije zahteva](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/ptrace.h)
-- [11] [Apple XNU implementacija `ptrace` u `mach_process.c`](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/mach_process.c)
-- [12] [Reverse Society - Internals ptrace-a: kako sprečava povezivanje debaggera](https://blog.reversesociety.co/blog/2024/anti-debugging-using-ptrace)
-- [13] [tony-go/antidebug-examples - primeri fork-a](https://github.com/tony-go/antidebug-examples/tree/main/fork)
-- [14] [Reverse Society - Tehnika protiv otklanjanja grešaka pomoću dlsym i fork-a](https://blog.reversesociety.co/blog/2024/anti-debugging-detection-with-fork)
-- [15] [Apple - Entitlement za alat za otklanjanje grešaka](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.cs.debugger)
+- [7] [alexomara.com - Nadmudrivanje anti-debug tehnika: varijante macOS ptrace](https://alexomara.com/blog/defeating-anti-debug-techniques-macos-ptrace-variants)
+- [8] [Apple Developer Forums - Strukturisani Xcode dnevnici i `Enable-Private-Data`](https://developer.apple.com/forums/thread/738648)
+- [9] [Super User - Prikazivanje privatnih podataka u objedinjenom macOS dnevniku](https://superuser.com/questions/1532031/how-to-show-private-data-in-macos-unified-log)
+- [10] [Definicije zahteva u Apple XNU `ptrace.h`](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/sys/ptrace.h)
+- [11] [Implementacija Apple XNU `ptrace` u `mach_process.c`](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/kern/mach_process.c)
+- [12] [Reverse Society - Interni detalji ptrace-a: kako sprečava povezivanje programa za otklanjanje grešaka](https://blog.reversesociety.co/blog/2024/anti-debugging-using-ptrace)
+- [13] [tony-go/antidebug-examples - primeri za fork](https://github.com/tony-go/antidebug-examples/tree/main/fork)
+- [14] [Reverse Society - Anti-debugging tehnika koja koristi dlsym i fork](https://blog.reversesociety.co/blog/2024/anti-debugging-detection-with-fork)
+- [15] [Apple - Ovlašćenje alata za otklanjanje grešaka](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.cs.debugger)
 - [16] [Apple Developer Forums - Otklanjanje grešaka u ojačanoj aplikaciji treće strane](https://developer.apple.com/forums/thread/776503)
-- [17] [Project Zero - Probijanje zvučne barijere, I deo: Fuzzing CoreAudio-a pomoću Mach poruka](https://projectzero.google/2025/05/breaking-sound-barrier-part-i-fuzzing.html)
+- [17] [Project Zero - Probijanje zvučne barijere, prvi deo: fuzzing CoreAudio-a pomoću Mach poruka](https://projectzero.google/2025/05/breaking-sound-barrier-part-i-fuzzing.html)
 - [18] [Project Zero - CoreAudioFuzz harness](https://github.com/googleprojectzero/p0tools/tree/master/CoreAudioFuzz)
 - [19] [Project Zero - Jackalope fuzzer](https://github.com/googleprojectzero/Jackalope)
-- [20] [Kaspersky Securelist - Nova verzija MacSync macOS kradljivca cilja entuzijaste kriptovaluta i programere](https://securelist.com/macsync-new-version/121383/)
+- [20] [Kaspersky Securelist - Nova verzija MacSync kradljivca za macOS cilja ljubitelje kriptovaluta i programere](https://securelist.com/macsync-new-version/121383/)
 
 {{#include ../../../banners/hacktricks-training.md}}
