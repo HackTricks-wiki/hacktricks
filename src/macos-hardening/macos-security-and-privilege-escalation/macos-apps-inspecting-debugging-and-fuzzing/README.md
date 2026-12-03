@@ -318,7 +318,7 @@ Ejecuta `man -k dtrace` para ver una lista de los **scripts de DTrace disponible
 sudo dtrace -n 'syscall:::entry {@[execname] = count()}'
 ```
 
-- script
+- guion
 
 ```bash
 syscall:::entry
@@ -518,29 +518,29 @@ settings set target.x86-disassembly-flavor intel
 <table data-header-hidden>
 <thead><tr><th width="225"></th><th></th></tr></thead>
 <tbody>
-<tr><td><strong>(lldb) Command</strong></td><td><strong>Description</strong></td></tr>
-<tr><td><strong><code>run (r)</code></strong></td><td>Start execution, which will continue until a breakpoint is hit or the process terminates.</td></tr>
-<tr><td><strong><code>process launch --stop-at-entry</code></strong></td><td>Start execution and stop at the entry point.</td></tr>
-<tr><td><strong><code>continue (c)</code></strong></td><td>Continue execution of the debugged process.</td></tr>
-<tr><td><strong><code>nexti (n / ni)</code></strong></td><td>Execute the next instruction. This command skips over function calls.</td></tr>
-<tr><td><strong><code>stepi (s / si)</code></strong></td><td>Execute the next instruction. Unlike the <code>nexti</code> command, this command steps into function calls.</td></tr>
-<tr><td><strong><code>finish (f)</code></strong></td><td>Execute the remaining instructions in the current function (frame), return, and halt.</td></tr>
-<tr><td><strong><code>control + c</code></strong></td><td>Pause execution. If the process has been run (<code>r</code>) or continued (<code>c</code>), this causes it to halt wherever it is currently executing.</td></tr>
+<tr><td><strong>Comando (lldb)</strong></td><td><strong>Descripción</strong></td></tr>
+<tr><td><strong><code>run (r)</code></strong></td><td>Iniciar la ejecución, que continuará hasta que se alcance un punto de interrupción o finalice el proceso.</td></tr>
+<tr><td><strong><code>process launch --stop-at-entry</code></strong></td><td>Iniciar la ejecución y detenerse en el punto de entrada.</td></tr>
+<tr><td><strong><code>continue (c)</code></strong></td><td>Continuar la ejecución del proceso depurado.</td></tr>
+<tr><td><strong><code>nexti (n / ni)</code></strong></td><td>Ejecutar la siguiente instrucción. Este comando omite las llamadas a funciones.</td></tr>
+<tr><td><strong><code>stepi (s / si)</code></strong></td><td>Ejecutar la siguiente instrucción. A diferencia del comando <code>nexti</code>, este comando entra en las llamadas a funciones.</td></tr>
+<tr><td><strong><code>finish (f)</code></strong></td><td>Ejecutar las instrucciones restantes de la función (marco) actual, regresar y detenerse.</td></tr>
+<tr><td><strong><code>control + c</code></strong></td><td>Pausar la ejecución. Si el proceso se ha iniciado (<code>r</code>) o continuado (<code>c</code>), esto hace que se detenga dondequiera que se esté ejecutando.</td></tr>
 <tr><td><strong><code>breakpoint (b)</code></strong></td><td>
-<p><code>b main</code> # Any function called main</p>
-<p><code>b &lt;binname&gt;`main</code> # Main function of the binary</p>
-<p><code>b set -n main --shlib &lt;lib_name&gt;</code> # Main function of the indicated binary</p>
-<p><code>breakpoint set -r '\[NSFileManager .*\]$'</code> # Any NSFileManager method</p>
+<p><code>b main</code> # Cualquier función llamada main</p>
+<p><code>b &lt;binname&gt;`main</code> # Función principal del binario</p>
+<p><code>b set -n main --shlib &lt;lib_name&gt;</code> # Función principal del binario indicado binario</p>
+<p><code>breakpoint set -r '\[NSFileManager .*\]$'</code> # Cualquier método de NSFileManager</p>
 <p><code>breakpoint set -r '\[NSFileManager contentsOfDirectoryAtPath:.*\]$'</code></p>
-<p><code>break set -r . -s libobjc.A.dylib</code> # Break in all functions of that library</p>
+<p><code>break set -r . -s libobjc.A.dylib</code> # Interrumpir en todas las funciones de esa biblioteca</p>
 <p><code>b -a 0x0000000100004bd9</code></p>
-<p><code>br l</code> # Breakpoint list</p>
-<p><code>br e/dis &lt;num&gt;</code> # Enable/disable breakpoint</p>
+<p><code>br l</code> # Lista de puntos de interrupción</p>
+<p><code>br e/dis &lt;num&gt;</code> # Habilitar/deshabilitar punto de interrupción</p>
 <p><code>breakpoint delete &lt;num&gt;</code></p>
 </td></tr>
 <tr><td><strong><code>help</code></strong></td><td>
-<p><code>help breakpoint</code> # Get help for the breakpoint command</p>
-<p><code>help memory write</code> # Get help for writing to memory</p>
+<p><code>help breakpoint</code> # Obtener ayuda para el comando de punto de interrupción</p>
+<p><code>help memory write</code> # Obtener ayuda para escribir en memoria</p>
 </td></tr>
 <tr><td><strong><code>reg</code></strong></td><td>
 <p><code>reg read</code></p>
@@ -548,35 +548,35 @@ settings set target.x86-disassembly-flavor intel
 <p><code>reg read $rax --format &lt;<a href="https://lldb.llvm.org/use/variable.html#type-format">format</a>&gt;</code></p>
 <p><code>reg write $rip 0x100035cc0</code></p>
 </td></tr>
-<tr><td><strong><code>x/s &lt;register/memory address&gt;</code></strong></td><td>Display memory as a null-terminated string.</td></tr>
-<tr><td><strong><code>x/i &lt;register/memory address&gt;</code></strong></td><td>Display memory as an assembly instruction.</td></tr>
-<tr><td><strong><code>x/b &lt;register/memory address&gt;</code></strong></td><td>Display memory as a byte.</td></tr>
+<tr><td><strong><code>x/s &lt;register/memory address&gt;</code></strong></td><td>Mostrar la memoria como una cadena terminada en nulo.</td></tr>
+<tr><td><strong><code>x/i &lt;register/memory address&gt;</code></strong></td><td>Mostrar la memoria como una instrucción en ensamblador.</td></tr>
+<tr><td><strong><code>x/b &lt;register/memory address&gt;</code></strong></td><td>Mostrar la memoria como un byte.</td></tr>
 <tr><td><strong><code>print object (po)</code></strong></td><td>
-<p>This prints the object referenced by the parameter.</p>
+<p>Esto imprime el objeto al que hace referencia el parámetro.</p>
 <p><code>po $raw</code></p>
 <p><code>{</code></p>
 <p><code>dnsChanger = {</code></p>
 <p><code>"affiliate" = "";</code></p>
 <p><code>"blacklist_dns" = ();</code></p>
-<p>Most Apple Objective-C APIs or methods return objects and should therefore be displayed with the “print object” (<code>po</code>) command. If <code>po</code> does not produce meaningful output, use <code>x/b</code>.</p>
+<p>La mayoría de API o métodos de Objective-C de Apple devuelven objetos y, por lo tanto, deben mostrarse con el comando «print object» (<code>po</code>) Si <code>po</code> no produce resultados significativos, usa <code>x/b</code>.</p>
 </td></tr>
 <tr><td><strong><code>memory</code></strong></td><td>
 <code>memory read 0x000....</code><br>
 <code>memory read $x0+0xf2a</code><br>
-<code>memory write 0x100600000 -s 4 0x41414141</code> # Write AAAA at that address<br>
-<code>memory write -f s $rip+0x11f+7 "AAAA"</code> # Write AAAA at the address
+<code>memory write 0x100600000 -s 4 0x41414141</code> # Escribir AAAA en esa dirección<br>
+<code>memory write -f s $rip+0x11f+7 "AAAA"</code> # Escribir AAAA en la dirección
 </td></tr>
 <tr><td><strong><code>disassembly</code></strong></td><td>
-<p><code>dis</code> # Disassemble the current function</p>
-<p><code>dis -n &lt;funcname&gt;</code> # Disassemble a function</p>
-<p><code>dis -n &lt;funcname&gt; -b &lt;basename&gt;</code> # Disassemble a function<br>
-<code>dis -c 6</code> # Disassemble six lines<br>
-<code>dis -c 0x100003764 -e 0x100003768</code> # Disassemble from one address to the other<br>
-<code>dis -p -c 4</code> # Start disassembling at the current address</p>
+<p><code>dis</code> # Desensamblar la función actual</p>
+<p><code>dis -n &lt;funcname&gt;</code> # Desensamblar una función</p>
+<p><code>dis -n &lt;funcname&gt; -b &lt;basename&gt;</code> # Desensamblar una función<br>
+<code>dis -c 6</code> # Desensamblar seis líneas<br>
+<code>dis -c 0x100003764 -e 0x100003768</code> # Desensamblar desde una dirección hasta otra<br>
+<code>dis -p -c 4</code> # Empezar a desensamblar desde la dirección actual</p>
 </td></tr>
-<tr><td><strong><code>parray</code></strong></td><td><code>parray 3 (char **)$x1</code> # Inspect an array of three components in the <code>x1</code> register</td></tr>
-<tr><td><strong><code>image dump sections</code></strong></td><td>Print a map of the current process memory.</td></tr>
-<tr><td><strong><code>image dump symtab &lt;library&gt;</code></strong></td><td><code>image dump symtab CoreNLP</code> # Get the address of every symbol from CoreNLP</td></tr>
+<tr><td><strong><code>parray</code></strong></td><td><code>parray 3 (char **)$x1</code> # Inspeccionar una matriz de tres componentes en el registro <code>x1</code></td></tr>
+<tr><td><strong><code>image dump sections</code></strong></td><td>Imprime un mapa de la memoria del proceso actual.</td></tr>
+<tr><td><strong><code>image dump symtab &lt;library&gt;</code></strong></td><td><code>image dump symtab CoreNLP</code> # Obtener la dirección de cada símbolo de CoreNLP</td></tr>
 </tbody>
 </table>
 
@@ -633,7 +633,7 @@ Los volcados de memoria se crean si:
 
 En esos casos, los volcados de memoria se generan según el sysctl `kern.corefile` y suelen guardarse en `/cores/core/.%P`.
 
-## Fuzzing
+## <span class="translation-source-anchor" id="fuzzing"></span>Pruebas de fuzzing
 
 ### [ReportCrash](https://ss64.com/osx/reportcrash.html)
 
@@ -665,7 +665,7 @@ Al hacer fuzzing en macOS, impide que el Mac entre en reposo:
 
 Si haces fuzzing a través de una conexión SSH, es importante asegurarte de que la sesión no se cierre. Por tanto, modifica el archivo sshd_config con:
 
-- TCPKeepAlive Yes
+- TCPKeepAlive Sí
 - ClientAliveInterval 0
 - ClientAliveCountMax 0
 
@@ -714,7 +714,7 @@ Para un objetivo de código cerrado, se puede instrumentar con Jackalope/TinyIns
 
 **Valida cada fallo a través de la ruta IPC real.** Un harness de despacho directo omite la validación de mensajes Mach del kernel y puede generar falsos positivos, especialmente si proporciona memoria fuera de línea (OOL) o descriptores de puerto no válidos. Asigna memoria de respaldo OOL válida en el harness y luego vuelve a reproducir el caso de prueba reducido mediante `mach_msg` desde un cliente con el acceso original al servicio, y verifica que el daemon siga fallando.<sup>[[17]](#references)</sup>
 
-### Fuzzers
+### <span class="translation-source-anchor" id="fuzzers"></span>Herramientas de fuzzing
 
 #### [AFL++](https://github.com/AFLplusplus/AFLplusplus)
 
