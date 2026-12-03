@@ -213,6 +213,7 @@
     "src/network-services-pentesting/2404-pentesting-iec-60870-5-104.md": "fd941b1987cdc4f28fa962a88834a85f5185e50e",
     "src/network-services-pentesting/27017-27018-mongodb.md": "1aa403201363364d86be059094f6da8084654e0d",
     "src/network-services-pentesting/3632-pentesting-distcc.md": "6d765c994caea3e833ea73a7b1b794059a66baa4",
+    "src/network-services-pentesting/44818-ethernetip.md": "eb36053d712b7cce5492c43364987d895a660fb1",
     "src/network-services-pentesting/512-pentesting-rexec.md": "f3a5b18d615ac224a98215ec9fd05cd7744dbd6d",
     "src/network-services-pentesting/5984-pentesting-couchdb.md": "b28c0925388f54e122d6a2d362b122428a45d237",
     "src/network-services-pentesting/69-udp-tftp.md": "e23b3d06ca4ed77bf025fec821880f63b30ac78f",
