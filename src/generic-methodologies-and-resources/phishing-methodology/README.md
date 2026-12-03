@@ -122,11 +122,11 @@ Start installing: `apt-get install postfix`
 
 Then add the domain to the following files:
 
-- **/etc/postfix/virtual_domains**
-- **/etc/postfix/transport**
-- **/etc/postfix/virtual_regexp**
+- `/etc/postfix/virtual_domains`
+- `/etc/postfix/transport`
+- `/etc/postfix/virtual_regexp`
 
-**Change also the values of the following variables inside /etc/postfix/main.cf**
+**Change also the values of the following variables inside `/etc/postfix/main.cf`**
 
 `myhostname = <domain>`\
 `mydestination = $myhostname, <domain>, localhost.com, localhost`
