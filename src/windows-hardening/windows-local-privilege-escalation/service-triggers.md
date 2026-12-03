@@ -1,174 +1,174 @@
-# Windows Service Triggers: Enumeration and Abuse
+# <span class="translation-source-anchor" id="windows-service-triggers-enumeration-and-abuse"></span>Тригери служб Windows: перелік та зловживання
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Windows Service Triggers дозволяють Service Control Manager (SCM) запускати/зупиняти service, коли виникає певна умова (наприклад, стає доступною IP-адреса, здійснюється спроба підключення до named pipe або публікується ETW-подія). Навіть якщо у вас немає прав `SERVICE_START` для цільового service, ви все одно можете запустити його, спричинивши спрацювання його trigger.<sup>[[1]](#references)</sup>
+Тригери служб Windows дають змогу диспетчеру служб (SCM) запускати або зупиняти службу за певної умови (наприклад, стає доступною IP-адреса, здійснюється спроба підключення до іменованого каналу або публікується подія ETW). Навіть якщо у вас немає прав SERVICE_START для цільової служби, ви все одно можете запустити її, змусивши спрацювати її тригер.<sup>[[1]](#references)</sup>
 
-Ця сторінка зосереджена на зручній для attacker enumeration та простих способах активації поширених triggers.
+На цій сторінці розглянуто зручні для зловмисників способи переліку та прості методи активації поширених тригерів.
 
-> Порада: запуск привілейованого вбудованого service (наприклад, RemoteRegistry, WebClient/WebDAV, EFS) може відкрити нові RPC/named-pipe listeners і розблокувати подальші ланцюжки abuse.
+> Порада: запуск вбудованої служби з високими привілеями (наприклад, RemoteRegistry, WebClient/WebDAV або EFS) може відкрити нові прослуховувачі RPC/іменованих каналів і створити можливості для подальших ланцюжків зловживань.
 
-## Enumerating Service Triggers
+## <span class="translation-source-anchor" id="enumerating-service-triggers"></span>Перелік тригерів служб
 
-- sc.exe (local)
-- Перелік triggers service: `sc.exe qtriggerinfo <ServiceName>`
-- Registry (local)
-- Triggers зберігаються в: `HKLM\SYSTEM\CurrentControlSet\Services\<ServiceName>\TriggerInfo`
-- Рекурсивний dump: `reg query HKLM\SYSTEM\CurrentControlSet\Services\<ServiceName>\TriggerInfo /s`
-- Win32 API (local)
-- Викличте QueryServiceConfig2 із SERVICE_CONFIG_TRIGGER_INFO (8), щоб отримати SERVICE_TRIGGER_INFO.
-- Docs: QueryServiceConfig2[W/A] та SERVICE_TRIGGER/SERVICE_TRIGGER_SPECIFIC_DATA<sup>[[2]](#references)</sup>
-- RPC через MS-SCMR (remote)
-- SCM можна опитати remotely, щоб отримати trigger info, використовуючи MS-SCMR. TrustedSec’s Titanis надає цю можливість: `Scm.exe qtriggers`.
-- Impacket визначає structures у msrpc MS-SCMR; ви можете реалізувати remote query, використовуючи їх.<sup>[[1]](#references)[[3]](#references)[[4]](#references)</sup>
-- PowerShell (bulk enumeration)
-- Швидко вивести кожен service, що має ключ `TriggerInfo`:
-```powershell
-Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Services' |
-Where-Object { Test-Path "$($_.PSPath)\TriggerInfo" } |
-ForEach-Object { sc.exe qtriggerinfo $_.PSChildName }
-```
-- PowerShell (programmatic)
-- Модуль `NtObjectManager` від James Forshaw надає `Get-Win32ServiceTrigger` для parsing trigger metadata без scraping виводу `sc.exe`.
+- sc.exe (локально)
+  - Перелік тригерів служби: `sc.exe qtriggerinfo <ServiceName>`
+- Реєстр (локально)
+  - Тригери зберігаються в: `HKLM\SYSTEM\CurrentControlSet\Services\<ServiceName>\TriggerInfo`
+  - Рекурсивне виведення: `reg query HKLM\SYSTEM\CurrentControlSet\Services\<ServiceName>\TriggerInfo /s`
+- Win32 API (локально)
+  - Викличте QueryServiceConfig2 з параметром SERVICE_CONFIG_TRIGGER_INFO (8), щоб отримати SERVICE_TRIGGER_INFO.
+    - Документація: QueryServiceConfig2[W/A] та SERVICE_TRIGGER/SERVICE_TRIGGER_SPECIFIC_DATA<sup>[[2]](#references)</sup>
+- RPC через MS‑SCMR (віддалено)
+  - До SCM можна звернутися віддалено, щоб отримати інформацію про тригери за допомогою MS‑SCMR. Цю можливість надає Titanis від TrustedSec: `Scm.exe qtriggers`.
+  - Impacket визначає ці структури в msrpc MS-SCMR; за їх допомогою можна реалізувати віддалений запит.<sup>[[1]](#references)[[3]](#references)[[4]](#references)</sup>
+- PowerShell (масовий перелік)
+  - Швидко вивести список усіх служб, для яких доступний ключ `TriggerInfo`:
+    ```powershell
+    Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Services' |
+      Where-Object { Test-Path "$($_.PSPath)\TriggerInfo" } |
+      ForEach-Object { sc.exe qtriggerinfo $_.PSChildName }
+    ```
+- PowerShell (програмний спосіб)
+  - Модуль `NtObjectManager` Джеймса Форшоу надає команду `Get-Win32ServiceTrigger` для аналізу метаданих тригерів без збирання виводу `sc.exe`.
 
-## High-Value Trigger Types and How to Activate Them
+## <span class="translation-source-anchor" id="high-value-trigger-types-and-how-to-activate-them"></span>Типи тригерів, що становлять особливу цінність, і способи їх активації
 
-### Network Endpoint Triggers
+### <span class="translation-source-anchor" id="network-endpoint-triggers"></span>Тригери кінцевих точок мережі
 
-Вони запускають service, коли client намагається взаємодіяти з IPC endpoint. Це корисно для low-priv users, оскільки SCM автоматично запустить service до того, як ваш client фактично зможе підключитися.<sup>[[1]](#references)</sup>
+Вони запускають службу, коли клієнт намагається звернутися до кінцевої точки IPC. Це корисно користувачам із низькими привілеями, оскільки SCM автоматично запустить службу ще до того, як ваш клієнт зможе підключитися.<sup>[[1]](#references)</sup>
 
-- Named pipe trigger
-- Поведінка: спроба client підключитися до \\.\pipe\<PipeName> змушує SCM запустити service, щоб він почав listening.
-- Активація (PowerShell):
-```powershell
-$pipe = new-object System.IO.Pipes.NamedPipeClientStream('.', 'PipeNameFromTrigger', [System.IO.Pipes.PipeDirection]::InOut)
-try { $pipe.Connect(1000) } catch {}
-$pipe.Dispose()
-```
-- Примітка щодо internals: named-pipe triggers підтримуються `npsvctrig.sys` — filesystem minifilter, який відстежує opens до зареєстрованих trigger pipe names. Саме тому спроба open може запустити service ще до того, як service створить pipe або почне listening на ньому.<sup>[[5]](#references)</sup>
-- Див. також: Named Pipe Client Impersonation для post-start abuse.
+- Тригер іменованого каналу
+  - Поведінка: спроба підключення клієнта до \\.\pipe\<PipeName> змушує SCM запустити службу, щоб вона почала прослуховувати канал.
+  - Активація (PowerShell):
+    ```powershell
+    $pipe = new-object System.IO.Pipes.NamedPipeClientStream('.', 'PipeNameFromTrigger', [System.IO.Pipes.PipeDirection]::InOut)
+    try { $pipe.Connect(1000) } catch {}
+    $pipe.Dispose()
+    ```
+  - Примітка про внутрішню реалізацію: тригери іменованих каналів працюють завдяки `npsvctrig.sys` — файловому мініфільтру, який відстежує спроби відкриття каналів із зареєстрованими іменами-тригерами. Саме тому спроба відкриття може запустити службу ще до того, як сама служба створить канал або почне його прослуховувати.<sup>[[5]](#references)</sup>
+  - Див. також: «Імперсонація клієнта іменованого каналу» — зловживання після запуску.
 
-- RPC endpoint trigger (Endpoint Mapper)
-- Поведінка: запит до Endpoint Mapper (EPM, TCP/135) для interface UUID, пов’язаного із service, змушує SCM запустити його, щоб він міг зареєструвати свій endpoint.
-- Активація (Impacket):
-```bash
-# Queries local EPM; replace UUID with the service interface GUID
-python3 rpcdump.py @127.0.0.1 -uuid <INTERFACE-UUID>
-```
+- Тригер кінцевої точки RPC (Endpoint Mapper)
+  - Поведінка: запит до Endpoint Mapper (EPM, TCP/135) щодо UUID інтерфейсу, пов’язаного зі службою, змушує SCM запустити її, щоб вона могла зареєструвати свою кінцеву точку.
+  - Активація (Impacket):
+    ```bash
+    # Queries local EPM; replace UUID with the service interface GUID
+    python3 rpcdump.py @127.0.0.1 -uuid <INTERFACE-UUID>
+    ```
 
-### Custom (ETW) Triggers
+### <span class="translation-source-anchor" id="custom-etw-triggers"></span>Спеціальні тригери (ETW)
 
-Service може зареєструвати trigger, прив’язаний до ETW provider/event. Якщо додаткові filters (keyword/level/binary/string) не налаштовані, будь-яка подія від цього provider запустить service.<sup>[[1]](#references)</sup>
+Служба може зареєструвати тригер, пов’язаний із постачальником ETW або його подією. Якщо не налаштовано додаткових фільтрів (ключове слово/рівень/двійкове значення/рядок), будь-яка подія від цього постачальника запустить службу.<sup>[[1]](#references)</sup>
 
-- Приклад (WebClient/WebDAV): provider {22B6D684-FA63-4578-87C9-EFFCBE6643C7}<sup>[[6]](#references)</sup>
-- Перелік trigger: `sc.exe qtriggerinfo webclient`
-- Перевірка, що provider зареєстрований: `logman query providers | findstr /I 22b6d684-fa63-4578-87c9-effcbe6643c7`
-- Генерування matching events зазвичай потребує code, який записує дані до цього provider; якщо filters відсутні, достатньо будь-якої події.
-- Мінімальна C shape для firing provider (якщо додаткові ETW filters не налаштовані):
-```c
-GUID g = {0x22B6D684,0xFA63,0x4578,{0x87,0xC9,0xEF,0xFC,0xBE,0x66,0x43,0xC7}};
-REGHANDLE h; EVENT_DESCRIPTOR d;
-EventRegister(&g, NULL, NULL, &h);
-EventDescCreate(&d, 1, 0, 0, 4, 0, 0, 0);
-EventWrite(h, &d, 0, NULL);
-EventUnregister(h);
-```
+- Приклад (WebClient/WebDAV): постачальник {22B6D684-FA63-4578-87C9-EFFCBE6643C7}<sup>[[6]](#references)</sup>
+  - Переглянути тригер: `sc.exe qtriggerinfo webclient`
+  - Переконатися, що постачальника зареєстровано: `logman query providers | findstr /I 22b6d684-fa63-4578-87c9-effcbe6643c7`
+  - Для створення відповідних подій зазвичай потрібен код, який записує дані до цього постачальника; якщо фільтрів немає, підійде будь-яка подія.
+  - Мінімальний приклад коду C для створення події постачальника (якщо не налаштовано додаткових фільтрів ETW):
+    ```c
+    GUID g = {0x22B6D684,0xFA63,0x4578,{0x87,0xC9,0xEF,0xFC,0xBE,0x66,0x43,0xC7}};
+    REGHANDLE h; EVENT_DESCRIPTOR d;
+    EventRegister(&g, NULL, NULL, &h);
+    EventDescCreate(&d, 1, 0, 0, 4, 0, 0, 0);
+    EventWrite(h, &d, 0, NULL);
+    EventUnregister(h);
+    ```
 
-### Group Policy Triggers
+### <span class="translation-source-anchor" id="group-policy-triggers"></span>Тригери групової політики
 
-Subtypes: Machine/User. На domain-joined hosts, де існує відповідна policy, trigger запускається під час boot. Сам по собі `gpupdate` не спричинить trigger без змін, але:<sup>[[1]](#references)</sup>
+Підтипи: комп’ютерний/користувацький. На комп’ютерах, приєднаних до домену, де є відповідна політика, тригер спрацьовує під час завантаження. Самої команди `gpupdate` недостатньо, щоб активувати його, якщо змін немає, але:<sup>[[1]](#references)</sup>
 
 - Активація: `gpupdate /force`
-- Якщо відповідний тип policy існує, це надійно спричиняє спрацювання trigger і запуск service.
+  - Якщо відповідний тип політики існує, це надійно активує тригер і запустить службу.
 
-### IP Address Available
+### <span class="translation-source-anchor" id="ip-address-available"></span>IP-адреса доступна
 
-Спрацьовує, коли отримано першу IP-адресу (або втрачено останню). Часто trigger спрацьовує під час boot.<sup>[[1]](#references)</sup>
+Спрацьовує, коли отримано першу IP-адресу (або втрачено останню). Часто активується під час завантаження.<sup>[[1]](#references)</sup>
 
-- Активація: перемкніть connectivity для повторного trigger, наприклад:
-```cmd
-netsh interface set interface name="Ethernet" admin=disabled
-netsh interface set interface name="Ethernet" admin=enabled
-```
+- Активація: перемкніть підключення, щоб повторно активувати тригер, наприклад:
+  ```cmd
+  netsh interface set interface name="Ethernet" admin=disabled
+  netsh interface set interface name="Ethernet" admin=enabled
+  ```
 
-### Device Interface Arrival
+### <span class="translation-source-anchor" id="device-interface-arrival"></span>Поява інтерфейсу пристрою
 
-Запускає service, коли з’являється відповідний device interface. Якщо data item не вказано, будь-який device, що відповідає GUID trigger subtype, спричинить trigger. Перевіряється під час boot і після hot-plug.<sup>[[1]](#references)</sup>
+Запускає службу, коли з’являється відповідний інтерфейс пристрою. Якщо елемент даних не вказано, тригер спрацює для будь-якого пристрою, що відповідає GUID підтипу тригера. Перевіряється під час завантаження та під час гарячого підключення пристрою.<sup>[[1]](#references)</sup>
 
-- Активація: під’єднайте або вставте device (physical чи virtual), який відповідає class/hardware ID, вказаному в trigger subtype.
+- Активація: під’єднайте або вставте пристрій (фізичний чи віртуальний), який відповідає класу/ідентифікатору обладнання, зазначеному в підтипі тригера.
 
-### Domain Join State
+### <span class="translation-source-anchor" id="domain-join-state"></span>Стан приєднання до домену
 
-Попри неоднозначне формулювання MSDN, цей trigger перевіряє domain state під час boot:<sup>[[1]](#references)</sup>
-- DOMAIN_JOIN_GUID → запустити service, якщо host є domain-joined
-- DOMAIN_LEAVE_GUID → запустити service, лише якщо host НЕ є domain-joined
+Попри заплутане формулювання в MSDN, ця перевірка визначає стан домену під час завантаження:<sup>[[1]](#references)</sup>
+- DOMAIN_JOIN_GUID → запустити службу, якщо комп’ютер приєднаний до домену
+- DOMAIN_LEAVE_GUID → запустити службу, лише якщо комп’ютер НЕ приєднаний до домену
 
-### System State Change – WNF (undocumented)
+### <span class="translation-source-anchor" id="system-state-change--wnf-undocumented"></span>Зміна стану системи — WNF (не документовано)
 
-Деякі services використовують undocumented WNF-based triggers (`SERVICE_TRIGGER_TYPE 0x7`). Активація потребує публікації відповідного WNF state; specifics залежать від state name. Довідкова інформація: Windows Notification Facility internals.
+Деякі служби використовують недокументовані тригери на основі WNF (SERVICE_TRIGGER_TYPE 0x7). Для активації потрібно опублікувати відповідний стан WNF; подробиці залежать від назви стану. Довідкова інформація: внутрішня будова Windows Notification Facility.
 
-### Aggregate Service Triggers (undocumented)
+### <span class="translation-source-anchor" id="aggregate-service-triggers-undocumented"></span>Агреговані тригери служб (не документовано)
 
-Спостерігаються у Windows 11 для деяких services (наприклад, CDPSvc). Aggregated configuration зберігається в:
+Такі тригери спостерігалися у Windows 11 для деяких служб (наприклад, CDPSvc). Агрегована конфігурація зберігається в:
 
 - HKLM\SYSTEM\CurrentControlSet\Control\ServiceAggregatedEvents
 
-Значення Trigger service є GUID; subkey із цим GUID визначає aggregated event. Triggering будь-якої constituent event запускає service.<sup>[[1]](#references)</sup>
+Значення Trigger служби — це GUID; підрозділ із цим GUID визначає агреговану подію. Будь-яка подія-складова запускає службу.<sup>[[1]](#references)</sup>
 
-### Firewall Port Event (quirks and DoS risk)
+### <span class="translation-source-anchor" id="firewall-port-event-quirks-and-dos-risk"></span>Подія порту брандмауера (особливості та ризик DoS)
 
-Було помічено, що trigger, обмежений певним port/protocol, запускається після будь-якої зміни firewall rule (disable/delete/add), а не лише для вказаного port. Ще гірше: налаштування port без protocol може пошкодити запуск BFE після reboot, спричинивши каскадні збої багатьох services і порушивши firewall management. Будьте вкрай обережні.<sup>[[1]](#references)</sup>
+Помічено, що тригер, прив’язаний до певного порту/протоколу, спрацьовує за будь-якої зміни правила брандмауера (вимкнення, видалення чи додавання), а не лише для зазначеного порту. Що гірше, налаштування порту без зазначення протоколу може порушити запуск BFE після перезавантажень, спричинити каскад численних збоїв служб і унеможливити керування брандмауером. Будьте вкрай обережні.<sup>[[1]](#references)</sup>
 
-## Practical Workflow
+## <span class="translation-source-anchor" id="practical-workflow"></span>Практичний порядок дій
 
-1) Перерахуйте triggers у цікавих services (RemoteRegistry, WebClient, EFS, …):
+1) Перелічіть тригери цікавих служб (RemoteRegistry, WebClient, EFS, …):
 - `sc.exe qtriggerinfo <Service>`
 - `reg query HKLM\SYSTEM\CurrentControlSet\Services\<Service>\TriggerInfo /s`
 
-2) Якщо існує Network Endpoint trigger:
-- Named pipe → спробуйте відкрити client connection до \\.\pipe\<PipeName>
-- RPC endpoint → виконайте Endpoint Mapper lookup для interface UUID
+2) Якщо є тригер Network Endpoint:
+- Іменований канал → спробуйте відкрити його клієнтом за адресою \\.\pipe\<PipeName>
+- Кінцева точка RPC → виконайте пошук в Endpoint Mapper за UUID інтерфейсу
 
-3) Якщо існує ETW trigger:
-- Перевірте provider і filters за допомогою `sc.exe qtriggerinfo`; якщо filters відсутні, будь-яка подія від цього provider запустить service
+3) Якщо є тригер ETW:
+- Перевірте постачальника та фільтри за допомогою `sc.exe qtriggerinfo`; якщо фільтрів немає, будь-яка подія від цього постачальника запустить службу
 
-4) Для Group Policy/IP/Device/Domain triggers:
-- Використовуйте environmental levers: `gpupdate /force`, перемикання NICs, hot-plug devices тощо.
+4) Для тригерів групової політики/IP/пристроїв/домену:
+- Використовуйте засоби впливу на середовище: `gpupdate /force`, вимикайте й вмикайте мережеві адаптери, під’єднуйте пристрої на гарячу тощо.
 
-## Related
+## <span class="translation-source-anchor" id="related"></span>Пов’язане
 
-- Після запуску привілейованого service через Named Pipe trigger ви можете отримати можливість impersonate його:
+- Після запуску привілейованої служби через тригер іменованого каналу ви можете отримати змогу видати себе за неї:
 
 {{#ref}}
 named-pipe-client-impersonation.md
 {{#endref}}
 
-## Quick command recap
+## <span class="translation-source-anchor" id="quick-command-recap"></span>Короткий огляд команд
 
-- Перелік triggers (local): `sc.exe qtriggerinfo <Service>`
-- Registry view: `reg query HKLM\SYSTEM\CurrentControlSet\Services\<Service>\TriggerInfo /s`
+- Перелік тригерів (локально): `sc.exe qtriggerinfo <Service>`
+- Перегляд реєстру: `reg query HKLM\SYSTEM\CurrentControlSet\Services\<Service>\TriggerInfo /s`
 - Win32 API: `QueryServiceConfig2(..., SERVICE_CONFIG_TRIGGER_INFO, ...)`
-- RPC remote (Titanis): `Scm.exe qtriggers`
-- ETW provider check (WebClient): `logman query providers | findstr /I 22b6d684-fa63-4578-87c9-effcbe6643c7`
+- Віддалений RPC (Titanis): `Scm.exe qtriggers`
+- Перевірка постачальника ETW (WebClient): `logman query providers | findstr /I 22b6d684-fa63-4578-87c9-effcbe6643c7`
 
-## Gotchas / Operator Notes
+## <span class="translation-source-anchor" id="gotchas--operator-notes"></span>Підводні камені / примітки для операторів
 
-- Спочатку перевірте service start type за допомогою `sc.exe qc <Service>`. Якщо він має значення `DISABLED`, спрацювання trigger недостатньо; спочатку потрібно знайти спосіб змінити configuration.
-- Services, що запускаються trigger, можуть знову зупинитися після переходу в idle. Якщо ваша follow-on action залежить від short-lived listener (RPC/named pipe/WebDAV), виконайте trigger і споживіть його негайно.
-- `sc.exe qtriggerinfo` не повністю розуміє кожен undocumented trigger type. Для aggregate triggers у новіших Windows builds перевірте backing GUID і constituent events у `HKLM\SYSTEM\CurrentControlSet\Control\ServiceAggregatedEvents`.
+- Спершу перевірте тип запуску служби за допомогою `sc.exe qc <Service>`. Якщо він має значення `DISABLED`, спрацювання тригера недостатньо; спочатку потрібно знайти спосіб змінити конфігурацію.
+- Служби, що запускаються тригером, можуть знову зупинятися після переходу в стан простою. Якщо ваша подальша дія залежить від короткочасного слухача (RPC/іменований канал/WebDAV), активуйте тригер і скористайтеся ним негайно.
+- `sc.exe qtriggerinfo` не повністю розпізнає всі недокументовані типи тригерів. Для агрегованих тригерів у новіших збірках Windows перевірте базовий GUID і складові події в `HKLM\SYSTEM\CurrentControlSet\Control\ServiceAggregatedEvents`.
 
-## Detection and Hardening Notes
+## <span class="translation-source-anchor" id="detection-and-hardening-notes"></span>Примітки щодо виявлення та посилення захисту
 
-- Створіть baseline і проводьте audit TriggerInfo для всіх services. Також перевіряйте `HKLM\SYSTEM\CurrentControlSet\Control\ServiceAggregatedEvents` на наявність aggregate triggers.
-- Відстежуйте підозрілі EPM lookups для UUID привілейованих services і спроби підключення до named pipes, що передують запуску services.
-- Обмежте коло користувачів, які можуть змінювати service triggers; несподівані збої BFE після змін triggers вважайте підозрілими.
+- Створіть базову конфігурацію та перевіряйте TriggerInfo для служб. Також перегляньте HKLM\SYSTEM\CurrentControlSet\Control\ServiceAggregatedEvents щодо агрегованих тригерів.
+- Відстежуйте підозрілі запити EPM для UUID привілейованих служб і спроби підключення до іменованих каналів, що передують запуску служб.
+- Обмежте коло осіб, які можуть змінювати тригери служб; неочікувані збої BFE після змін тригерів вважайте підозрілими.
 
 ## <span class="translation-source-anchor" id="references"></span>Джерела
-- [1] [There’s More than One Way to Trigger a Windows Service (TrustedSec)](https://trustedsec.com/blog/theres-more-than-one-way-to-trigger-a-windows-service)
-- [2] [QueryServiceConfig2 function (Win32 API)](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-queryserviceconfig2a)
-- [3] [MS-SCMR: Service Control Manager Remote Protocol – QueryServiceConfig2](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-scmr/705b624a-13de-43cc-b8a2-99573da3635f)
-- [4] [TrustedSec Titanis (SCM trigger enumeration)](https://github.com/trustedsec/Titanis)
-- [5] [Reversing npsvctrig.sys - Named Pipe Service Triggers (Inbits)](https://inbits-sec.com/posts/npsvctrig-notes/)
-- [6] [Starting WebClient Service Programmatically (Tyranid)](https://www.tiraniddo.dev/2015/03/starting-webclient-service.html)
+- [1] [Є не один спосіб запустити службу Windows (TrustedSec)](https://trustedsec.com/blog/theres-more-than-one-way-to-trigger-a-windows-service)
+- [2] [Функція QueryServiceConfig2 (Win32 API)](https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-queryserviceconfig2a)
+- [3] [MS-SCMR: віддалений протокол диспетчера керування службами — QueryServiceConfig2](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-scmr/705b624a-13de-43cc-b8a2-99573da3635f)
+- [4] [TrustedSec Titanis (перелік тригерів SCM)](https://github.com/trustedsec/Titanis)
+- [5] [Реверс-інжиніринг npsvctrig.sys — тригери служб іменованих каналів (Inbits)](https://inbits-sec.com/posts/npsvctrig-notes/)
+- [6] [Програмний запуск служби WebClient (Tyranid)](https://www.tiraniddo.dev/2015/03/starting-webclient-service.html)
 
 {{#include ../../banners/hacktricks-training.md}}

@@ -1,56 +1,60 @@
-# Обхід Admin Protection через UIAccess
+# <span class="translation-source-anchor" id="admin-protection-bypasses-via-uiaccess"></span>Обхід захисту адміністратора через UIAccess
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Огляд
-- Windows AppInfo надає внутрішній шлях `RAiLaunchAdminProcess`, який використовується для запуску UIAccess applications для забезпечення доступності. UIAccess дозволяє вибраній взаємодії проходити через межі User Interface Privilege Isolation (UIPI); це не є загальним обходом усіх меж безпеки процесів.<sup>[[1]](#references)[[3]](#references)</sup>
-- Безпосереднє ввімкнення UIAccess вимагає `NtSetInformationToken(TokenUIAccess)` із **SeTcbPrivilege**, тому low-priv callers покладаються на service. Service виконує три перевірки цільового binary перед встановленням UIAccess:
-- Вбудований manifest містить `uiAccess="true"`.
-- Підписаний будь-яким сертифікатом, якому довіряє Local Machine root store (без вимог щодо EKU/Microsoft).
-- Розташований у шляху, доступному лише адміністраторам, на системному диску (наприклад, `C:\Windows`, `C:\Windows\System32`, `C:\Program Files`), за винятком певних writable subpaths.
-- `RAiLaunchAdminProcess` не показує consent prompt для запусків UIAccess (інакше accessibility tooling не могло б керувати prompt).<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="overview"></span>Огляд
+- Windows AppInfo надає внутрішній шлях `RAiLaunchAdminProcess`, який використовується для запуску програм UIAccess із метою забезпечення доступності. UIAccess дає змогу вибраним процесам взаємодіяти через межі ізоляції інтерфейсу користувача (UIPI); це не універсальний обхід усіх меж безпеки процесів.<sup>[[1]](#references)[[3]](#references)</sup>
+- Для безпосереднього ввімкнення UIAccess потрібен виклик `NtSetInformationToken(TokenUIAccess)` із привілеєм **SeTcbPrivilege**, тому процеси з низькими привілеями покладаються на службу. Перш ніж установити UIAccess, служба перевіряє цільовий виконуваний файл трьома способами:
+  - Вбудований маніфест містить `uiAccess="true"`.
+  - Підписаний будь-яким сертифікатом, якому довіряє кореневе сховище локального комп’ютера (без вимог щодо EKU чи Microsoft).
+  - Розташований у каталозі на системному диску, доступному лише адміністраторам (наприклад, `C:\Windows`, `C:\Windows\System32`, `C:\Program Files`, за винятком певних підкаталогів, доступних для запису).
+- `RAiLaunchAdminProcess` не показує запит на підтвердження для запуску UIAccess (інакше засоби доступності не змогли б керувати цим запитом).<sup>[[1]](#references)</sup>
 
-## Формування токена та рівні цілісності
-- Якщо перевірки успішні, AppInfo **копіює caller token**, вмикає UIAccess і підвищує Integrity Level (IL):
-- Limited admin user (user входить до Administrators, але працює у filtered режимі) ➜ **High IL**.
-- Non-admin user ➜ IL збільшується на **+16 levels** до максимуму **High** (System IL ніколи не призначається).
-- Якщо caller token уже має UIAccess, IL залишається без змін.
-- Трюк із “ratchet”: UIAccess process може вимкнути UIAccess для себе, повторно запуститися через `RAiLaunchAdminProcess` і отримати ще одне збільшення IL на +16. Для переходу Medium➜High потрібно 255 relaunches (шумно, але працює).<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="token-shaping-and-integrity-levels"></span>Формування токена та рівні цілісності
+- Якщо перевірки пройдено, AppInfo **копіює токен процесу-викликача**, вмикає UIAccess і підвищує рівень цілісності (IL):
+  - Користувач із обмеженими правами адміністратора (користувач входить до групи «Адміністратори», але працює з відфільтрованим токеном) ➜ **високий IL**.
+  - Користувач без прав адміністратора ➜ IL підвищується на **+16 рівнів** , але не вище за **високий** (системний IL ніколи не призначається).
+  - Якщо токен процесу-викликача вже має UIAccess, IL не змінюється.
+- Трюк із «храповиком»: процес UIAccess може вимкнути UIAccess для себе, повторно запуститися через `RAiLaunchAdminProcess` і отримати ще одне підвищення IL на +16. Для переходу із середнього до високого рівня потрібно 255 повторних запусків (помітно, але працює).<sup>[[1]](#references)</sup>
 
-## Чому UIAccess уможливлює escape з Admin Protection
-- UIAccess дозволяє process із нижчим IL надсилати window messages до windows із вищим IL (обходячи UIPI filters). За **однакового IL** класичні UI primitives, як-от `SetWindowsHookEx`, **дозволяють code injection/DLL loading** у будь-який process, який володіє window (зокрема **message-only windows**, що використовуються COM).
-- Admin Protection запускає UIAccess process від імені **limited user**, але з **High IL**, без prompt. Щойно arbitrary code виконується всередині цього High-IL UIAccess process, attacker може inject в інші High-IL processes на desktop (навіть якщо вони належать іншим users), руйнуючи заплановане розділення.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="why-uiaccess-enables-an-admin-protection-escape"></span>Чому UIAccess дає змогу обійти захист адміністратора
+- UIAccess дає процесу з нижчим IL змогу надсилати повідомлення вікнам із вищим IL (в обхід фільтрів UIPI). За **однакового IL** класичні механізми інтерфейсу, як-от `SetWindowsHookEx`, **дозволяють впроваджувати код і завантажувати DLL** у будь-який процес, що має вікно (зокрема у **вікна лише для повідомлень** , які використовує COM). 
+- Захист адміністратора непомітно запускає процес UIAccess від **імені користувача з обмеженими правами** , але з **високим IL**. Коли в цьому процесі UIAccess із високим IL виконується довільний код, зловмисник може впровадити його в інші процеси з високим IL на робочому столі (навіть якщо вони належать іншим користувачам), порушивши задумане розмежування.<sup>[[1]](#references)</sup>
 
-## Примітив handle від HWND до process (`GetProcessHandleFromHwnd` / `NtUserGetWindowProcessHandle`)
-- У Windows 10 1803+ API було переміщено до Win32k (`NtUserGetWindowProcessHandle`) і воно може відкрити process handle, використовуючи наданий caller-ом `DesiredAccess`. Kernel path використовує `ObOpenObjectByPointer(..., KernelMode, ...)`, що обходить звичайні user-mode access checks.<sup>[[2]](#references)</sup>
-- Практичні передумови: target window має бути на тому самому desktop, а UIPI checks мають пройти. Історично caller із UIAccess міг обійти UIPI failure і все одно отримати kernel-mode handle (виправлено у CVE-2023-41772).
-- Історичний вплив: window handle ставав **capability** для доступу до process, наприклад `PROCESS_DUP_HANDLE`, `PROCESS_VM_READ`, `PROCESS_VM_WRITE` або `PROCESS_VM_OPERATION`, який caller зазвичай не міг отримати. До випуску документованих виправлень це могло долати межі sandbox і protected-process, якщо target відкривав window, зокрема message-only window.<sup>[[2]](#references)</sup>
-- Практичний flow abuse: enumerate або locate HWNDs (наприклад, `EnumWindows`/`FindWindowEx`), визначити PID-власника (`GetWindowThreadProcessId`), викликати `GetProcessHandleFromHwnd`, а потім використати повернутий handle для memory read/write або code-hijack primitives.
-- Поведінка після виправлення: UIAccess більше не надає kernel-mode opens у разі UIPI failure, а дозволені access rights обмежені legacy hook set; Windows 11 24H2 додає process-protection checks і safer paths, керовані feature flags. Вимкнення UIPI для всієї системи (`EnforceUIPI=0`) послаблює ці protections.<sup>[[2]](#references)</sup>
+## <span class="translation-source-anchor" id="hwnd-to-process-handle-primitive-getprocesshandlefromhwnd--ntusergetwindowprocesshandle"></span>Примітив отримання дескриптора процесу за HWND (`GetProcessHandleFromHwnd` / `NtUserGetWindowProcessHandle`)
+- У Windows 10 1803 і новіших версіях API перемістили до Win32k (`NtUserGetWindowProcessHandle`), і він може відкрити дескриптор процесу, використовуючи передане викликачем значення `DesiredAccess`. У шляху ядра використовується `ObOpenObjectByPointer(..., KernelMode, ...)`, що обходить звичайні перевірки доступу в режимі користувача.<sup>[[2]](#references)</sup>
+- Практичні передумови: цільове вікно має бути на тому самому робочому столі, а перевірки UIPI мають бути успішними. Раніше викликач із UIAccess міг обійти помилку UIPI й усе одно отримати дескриптор у режимі ядра (виправлено в CVE-2023-41772).
+- Історичний вплив: дескриптор вікна ставав **можливістю** отримати доступ до процесу, наприклад із правами `PROCESS_DUP_HANDLE`, `PROCESS_VM_READ`, `PROCESS_VM_WRITE` або `PROCESS_VM_OPERATION`, які викликач зазвичай не міг отримати. До оприлюднення виправлень це могло призводити до перетину меж пісочниці та захищених процесів, якщо ціль надавала вікно, зокрема вікно лише для повідомлень.<sup>[[2]](#references)</sup>
+- Практичний сценарій зловживання: перелічити або знайти HWND (наприклад, `EnumWindows`/`FindWindowEx`), визначити PID процесу-власника (`GetWindowThreadProcessId`), викликати `GetProcessHandleFromHwnd`, а потім використовувати повернутий дескриптор для читання/запису пам’яті або примітивів перехоплення коду.
+- Поведінка після виправлення: UIAccess більше не надає доступ у режимі ядра, якщо перевірка UIPI завершується невдало, а дозволені права доступу обмежено застарілим набором хуків; у Windows 11 24H2 додано перевірки захисту процесів і безпечніші шляхи, керовані прапорцями функцій. Вимкнення UIPI для всієї системи (`EnforceUIPI=0`) послаблює ці засоби захисту.<sup>[[2]](#references)</sup>
 
-## Недоліки перевірки secure-directory (AppInfo `AiCheckSecureApplicationDirectory`)
-AppInfo визначає supplied path через `GetFinalPathNameByHandle`, а потім застосовує **string allow/deny checks** до hardcoded roots/exclusions. Кілька класів bypass виникають через таку спрощену validation:
-- **Directory named streams**: Excluded writable directories (наприклад, `C:\Windows\tracing`) можна обійти за допомогою named stream безпосередньо в directory, наприклад `C:\Windows\tracing:file.exe`. String checks бачать `C:\Windows\` і пропускають excluded subpath.
-- **Writable file/directory всередині allowed root**: `CreateProcessAsUser` **не вимагає розширення `.exe`**. Перезапис будь-якого writable file всередині allowed root за допомогою executable payload працює, або копіювання signed `uiAccess="true"` EXE до будь-якого writable subdirectory (наприклад, update leftovers на кшталт `Tasks_Migrated`, якщо він присутній) дозволяє пройти secure-path check.
-- **MSIX у `C:\Program Files\WindowsApps` (виправлено)**: Non-admins могли встановлювати signed MSIX packages, які потрапляли до `WindowsApps`, що не було виключено. Packaging UIAccess binary всередині MSIX із подальшим його запуском через `RAiLaunchAdminProcess` давав **promptless High-IL UIAccess process**. Microsoft усунула проблему, виключивши цей path; сама restricted MSIX capability `uiAccess` уже вимагає admin install.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="secure-directory-validation-weaknesses-appinfo-aichecksecureapplicationdirectory"></span>Недоліки перевірки безпечності каталогів (AppInfo `AiCheckSecureApplicationDirectory`)
+AppInfo визначає кінцевий шлях до переданого шляху за допомогою `GetFinalPathNameByHandle`, а потім виконує **рядкові перевірки за списками дозволених і заборонених шляхів** із використанням жорстко заданих кореневих каталогів і винятків. Така спрощена перевірка призводить до кількох класів обходу:
+- **Іменовані потоки каталогів**: виключені каталоги з правом запису (наприклад, `C:\Windows\tracing`) можна обійти за допомогою іменованого потоку безпосередньо в каталозі, наприклад `C:\Windows\tracing:file.exe`. Рядкові перевірки бачать `C:\Windows\` і не помічають виключений підкаталог.
+- **Файл або каталог із правом запису всередині дозволеного кореневого каталогу**: для `CreateProcessAsUser` **не потрібне розширення `.exe`**. Якщо перезаписати будь-який файл із правом запису в дозволеному кореневому каталозі виконуваним файлом, це спрацює; також можна скопіювати підписаний EXE-файл із `uiAccess="true"` до будь-якого підкаталогу з правом запису (наприклад, до залишків оновлення на кшталт `Tasks_Migrated`, якщо вони є), і тоді він пройде перевірку безпечного шляху.
+- **MSIX у `C:\Program Files\WindowsApps` (виправлено)**: користувачі без прав адміністратора могли встановлювати підписані пакети MSIX, які потрапляли до `WindowsApps`, що не був у списку виключень. Якщо помістити двійковий файл UIAccess у пакет MSIX, а потім запустити його через `RAiLaunchAdminProcess`, отримувався **процес UIAccess із високим рівнем цілісності без запиту підтвердження**. Microsoft усунула цю проблему, додавши цей шлях до списку виключень; сама обмежена можливість MSIX `uiAccess` і раніше вимагала встановлення адміністратором.<sup>[[1]](#references)</sup>
 
-## Attack workflow (High IL без prompt)
-1. Отримати або зібрати **signed UIAccess binary** (manifest `uiAccess="true"`). Для реалістичної оцінки тестуйте з trust material і paths, явно authorized для lab; не додавайте attacker certificate до Local Machine root store production machine.
-2. Розмістити його там, де AppInfo приймає його allowlist (або використати edge case перевірки path/writable artifact, як описано вище).
-3. Викликати `RAiLaunchAdminProcess`, щоб **silently** запустити його з UIAccess + elevated IL.
-4. Із цього High-IL foothold атакувати інший High-IL process на desktop, використовуючи **window hooks/DLL injection** або інші same-IL primitives, щоб повністю скомпрометувати admin context.<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="attack-workflow-high-il-without-a-prompt"></span>Сценарій атаки (високий рівень цілісності без запиту)
+1. Отримайте або створіть **підписаний двійковий файл UIAccess** (у маніфесті має бути `uiAccess="true"`). Для реалістичної оцінки використовуйте матеріали довіри та шляхи, прямо дозволені для лабораторного середовища; не додавайте сертифікат зловмисника до кореневого сховища Local Machine на робочому комп’ютері.
+2. Розмістіть його там, де AppInfo дозволяє шлях (або скористайтеся описаним вище граничним випадком перевірки шляху чи артефактом із правом запису).
+3. Викличте `RAiLaunchAdminProcess`, щоб **непомітно** запустити його з UIAccess і підвищеним рівнем цілісності.
+4. Отримавши таку точку опори з високим рівнем цілісності, атакуйте інший процес із високим рівнем цілісності на робочому столі за допомогою **хуків вікон/впровадження DLL** або інших примітивів у межах того самого рівня цілісності, щоб повністю скомпрометувати контекст адміністратора.<sup>[[1]](#references)</sup>
 
-## Перелік потенційно writable paths
-Запустіть PowerShell helper, щоб виявити writable/overwritable objects усередині nominally secure roots з perspective вибраного token:<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="enumerating-candidate-writable-paths"></span>Пошук потенційних шляхів із правом запису
+Запустіть допоміжний сценарій PowerShell, щоб знайти об’єкти, які можна змінити або перезаписати в кореневих каталогах, що вважаються безпечними, з погляду вибраного токена:<sup>[[1]](#references)</sup>
+
 ```powershell
 $paths = "C:\\Windows","C:\\Program Files","C:\\Program Files (x86)"
 Get-AccessibleFile -Win32Path $paths -Access Execute,WriteData `
--DirectoryAccess AddFile -Recurse -ProcessId <PID>
+  -DirectoryAccess AddFile -Recurse -ProcessId <PID>
 ```
-- Запускайте від імені адміністратора для ширшої видимості; установіть `-ProcessId` для процесу з низькими привілеями, щоб відтворити доступ цього токена.
-- Вручну відфільтруйте відомі заборонені підкаталоги, перш ніж використовувати знайдені кандидати з `RAiLaunchAdminProcess`.
 
-## Пов'язані матеріали
+- Запустіть від імені адміністратора, щоб отримати ширший огляд; задайте `-ProcessId` для процесу з низькими привілеями, щоб відтворити доступ цього токена.
+- Перед використанням знайдених шляхів із `RAiLaunchAdminProcess` вручну відфільтруйте відомі заборонені підкаталоги.
+
+## <span class="translation-source-anchor" id="related"></span>Пов’язане
+
+LPE через поширення параметрів реєстру спеціальних можливостей на захищений робочий стіл (RegPwn):
 
 {{#ref}}
 secure-desktop-accessibility-registry-propagation-regpwn.md
@@ -58,8 +62,8 @@ secure-desktop-accessibility-registry-propagation-regpwn.md
 
 ## <span class="translation-source-anchor" id="references"></span>Джерела
 
-- [1] [Обхід Administrator Protection через зловживання UI Access](https://projectzero.google/2026/02/windows-administrator-protection.html)
-- [2] [Глибокий аналіз GetProcessHandleFromHwnd (GPHFH)](https://projectzero.google/2026/02/gphfh-deep-dive.html)
+- [1] [Обхід захисту адміністратора через зловживання UI Access](https://projectzero.google/2026/02/windows-administrator-protection.html)
+- [2] [Детальний розбір GetProcessHandleFromHwnd (GPHFH)](https://projectzero.google/2026/02/gphfh-deep-dive.html)
 - [3] [Microsoft Learn — програми UIAccess](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/user-account-control/how-it-works#uiaccess-applications)
 
 {{#include ../../banners/hacktricks-training.md}}
