@@ -2,9 +2,9 @@
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-このチートシートの一部は、[angr documentation](https://docs.angr.io/_/downloads/en/stable/pdf/)に基づいています。<sup>[[1]](#references)</sup>
+このチートシートの一部は[angrのドキュメント](https://docs.angr.io/_/downloads/en/stable/pdf/)に基づいています。<sup>[[1]](#references)</sup>
 
-## インストール
+## <span class="translation-source-anchor" id="installation"></span>インストール
 
 ```bash
 sudo apt-get install python3-dev libffi-dev build-essential
@@ -14,7 +14,7 @@ source ang/bin/activate
 pip install angr
 ```
 
-## 基本的な操作
+## <span class="translation-source-anchor" id="basic-actions"></span>基本的な操作
 
 ```python
 import angr
@@ -34,9 +34,9 @@ proj.filename #Get filename "/bin/true"
 angr.Project('examples/fauxware/fauxware', main_opts={'backend': 'blob', 'arch': 'i386'}, lib_opts={'libc.so.6': {'backend': 'elf'}})
 ```
 
-## ロード済みオブジェクトとメインオブジェクトの情報
+## <span class="translation-source-anchor" id="loaded-and-main-object-information"></span>ロード済みオブジェクトとメインオブジェクトの情報
 
-### ロード済みデータ
+### <span class="translation-source-anchor" id="loaded-data"></span>ロード済みデータ
 
 ```python
 #LOADED DATA
@@ -61,7 +61,7 @@ proj.loader.all_pe_objects #Get all binaries loaded (Windows)
 proj.loader.find_object_containing(0x400000)#Get object loaded in an address "<ELF Object fauxware, maps [0x400000:0x60105f]>"
 ```
 
-### メインオブジェクト
+### <span class="translation-source-anchor" id="main-object"></span>メインオブジェクト
 
 ```python
 #Main Object (main binary loaded)
@@ -77,7 +77,7 @@ obj.plt['strcmp'] #Get plt address of a funcion (0x400550)
 obj.reverse_plt[0x400550] #Get function from plt address ('strcmp')
 ```
 
-### シンボルとリロケーション
+### <span class="translation-source-anchor" id="symbols-and-relocations"></span>シンボルと再配置
 
 ```python
 strcmp = proj.loader.find_symbol('strcmp') #<Symbol "strcmp" in libc.so.6 at 0x1089cd0>
@@ -96,7 +96,7 @@ main_strcmp.is_import #True
 main_strcmp.resolvedby #<Symbol "strcmp" in libc.so.6 at 0x1089cd0>
 ```
 
-### ブロック
+### <span class="translation-source-anchor" id="blocks"></span>ブロック
 
 ```python
 #Blocks
@@ -106,9 +106,9 @@ block.instructions #"0xb" Get number of instructions
 block.instruction_addrs #Get instructions addresses "[0x401670, 0x401672, 0x401675, 0x401676, 0x401679, 0x40167d, 0x40167e, 0x40167f, 0x401686, 0x40168d, 0x401694]"
 ```
 
-## 動的解析
+## <span class="translation-source-anchor" id="dynamic-analysis"></span>動的解析
 
-### Simulation Manager、States
+### <span class="translation-source-anchor" id="simulation-manager-states"></span>シミュレーションマネージャーと状態
 
 ```python
 #Live States
@@ -133,13 +133,13 @@ simgr.step() #Execute one step
 simgr.active[0].regs.rip #Get RIP from the last state
 ```
 
-### 関数の呼び出し
+### <span class="translation-source-anchor" id="calling-functions"></span>関数の呼び出し
 
-- `args` を通じて引数のリストを、`env` を通じて環境変数の辞書を `entry_state` と `full_init_state` に渡せます。これらの構造内の値は文字列またはビットベクトルにでき、シミュレートされた実行の引数と環境変数として state にシリアライズされます。デフォルトの `args` は空のリストなので、解析対象のプログラムが少なくとも `argv[0]` を必要とする場合は、必ず指定してください。
-- `argc` をシンボリックにしたい場合は、`entry_state` と `full_init_state` のコンストラクターにシンボリックビットベクトルを `argc` として渡せます。ただし、その場合は `args` に渡した引数の数を `argc` の値が超えないよう、作成された state に制約も追加してください。
-- call state を使うには、`.call_state(addr, arg1, arg2, ...)` として呼び出します。`addr` は呼び出す関数のアドレス、`argN` はその関数の N 番目の引数で、Python の整数、文字列、配列、またはビットベクトルを指定できます。メモリを割り当ててオブジェクトへのポインターを実際に渡す場合は、`angr.PointerWrapper("point to me!")` のように `PointerWrapper` でラップします。この API の結果は少し予測しにくい場合がありますが、現在改善に取り組んでいます。
+- 引数のリストは`args`を介して、環境変数の辞書は`env`を介して、`entry_state`および`full_init_state`に渡せます。これらの構造体の値には文字列またはビットベクトルを指定でき、シミュレートされた実行の引数および環境変数として状態にシリアライズされます。デフォルトの`args`は空のリストです。そのため、解析対象のプログラムが少なくとも`argv[0]`を必要とする場合は、必ず指定してください。!
+- `argc`をシンボリックにしたい場合は、`entry_state`および`full_init_state`のコンストラクターに、シンボリックビットベクトルを`argc`として渡せます。ただし、注意が必要です。こうする場合は、argcの値が`args`に渡した引数の数を超えないよう、結果の状態に制約も追加してください。
+- コール状態を使うには、`.call_state(addr, arg1, arg2, ...)`の形式で呼び出します。ここで`addr`は呼び出す関数のアドレス、`argN`はその関数のN番目の引数で、Pythonの整数、文字列、配列、またはビットベクトルとして指定します。メモリを確保してオブジェクトへのポインターを実際に渡したい場合は、PointerWrapperでラップします。例：`angr.PointerWrapper("point to me!")`。このAPIの結果は少し予測しにくいことがありますが、現在改善に取り組んでいます。
 
-### ビットベクトル
+### <span class="translation-source-anchor" id="bitvectors"></span>ビットベクトル
 
 ```python
 #BitVectors
@@ -150,7 +150,7 @@ bv.zero_extend(30) #Will add 30 zeros on the left of the bitvector
 bv.sign_extend(30) #Will add 30 zeros or ones on the left of the BV extending the sign
 ```
 
-### シンボリック BitVectors と制約
+### <span class="translation-source-anchor" id="symbolic-bitvectors--constraints"></span>シンボリックビットベクトルと制約
 
 ```python
 x = state.solver.BVS("x", 64) #Symbolic variable BV of length 64
@@ -186,7 +186,7 @@ solver.min(expression) #minimum possible solution to the given expression.
 solver.max(expression) #maximum possible solution to the given expression.
 ```
 
-### Hooking
+### <span class="translation-source-anchor" id="hooking"></span>フック
 
 ```python
 >>> stub_func = angr.SIM_PROCEDURES['stubs']['ReturnUnconstrained'] # this is a CLASS
@@ -206,15 +206,15 @@ True
 True
 ```
 
-さらに、最初の引数にシンボル名を指定して `proj.hook_symbol(name, hook)` を使うと、そのシンボルが存在するアドレスにフックできます<sup>[[1]](#references)</sup>
+さらに、シンボル名を第1引数として指定して`proj.hook_symbol(name, hook)`を使うと、そのシンボルが存在するアドレスにフックを設定できます。<sup>[[1]](#references)</sup>
 
-## 例
+## <span class="translation-source-anchor" id="examples"></span>例
 
-実用的なパス探索、入力モデリング、関数フック、入力によって制御される命令ポインターの確認については、[angr examples](angr-examples.md)を参照してください。
+実践的なパス探索、入力のモデリング、関数フック、入力によって制御される命令ポインターの確認については、[angrの例](angr-examples.md)を参照してください。
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [angr ドキュメント](https://docs.angr.io/_/downloads/en/stable/pdf/)
+- [1] [angrのドキュメント](https://docs.angr.io/_/downloads/en/stable/pdf/)
 {{#include ../../../banners/hacktricks-training.md}}

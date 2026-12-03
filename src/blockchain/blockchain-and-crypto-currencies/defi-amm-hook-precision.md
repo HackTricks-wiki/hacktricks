@@ -1,53 +1,53 @@
-# DeFi/AMM Exploitation: Uniswap v4 Hookの精度/丸め悪用
+# <span class="translation-source-anchor" id="defiamm-exploitation-uniswap-v4-hook-precisionrounding-abuse"></span>DeFi/AMMの悪用：Uniswap v4フックにおける精度・丸め誤差の悪用
 
 {{#include ../../banners/hacktricks-training.md}}
 
-このページでは、カスタムhookでコアの数学処理を拡張するUniswap v4形式のDEXを対象とした、DeFi/AMM exploitation手法の一種について説明します。Bunni V2のインシデントでは、関連する不具合が明らかになりました。出金時の計上における丸め方向のバグにより、アクティブな流動性が過小評価され、その後のswapでその過小評価が利益を生むsandwich攻撃に利用されました。<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
+このページでは、カスタムフックでコア計算を拡張したUniswap v4系DEXを標的とする、DeFi/AMMの悪用手法について解説します。Bunni V2のインシデントは、これに関連する不具合の一例です。出金時の会計処理で丸める方向を誤り、アクティブな流動性を過少に見積もった結果、その後のスワップでその過小評価が露呈し、利益を得るサンドイッチ攻撃が可能になりました。<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
 
-重要な考え方は次のとおりです。hookが固定小数点演算、tickの丸め、閾値ロジックに依存する追加の計上処理を実装している場合、攻撃者は特定の閾値を越えるよう正確に調整したexact-input swapを実行し、丸め誤差を自分に有利な形で蓄積できます。このパターンを繰り返した後、膨らんだ残高を引き出して利益を確定します。資金にはflash loanが使われることがよくあります。
+要点：フックが固定小数点演算、ティックの丸め、しきい値ロジックに依存する追加の会計処理を実装している場合、攻撃者は特定のしきい値を越えるよう正確に入力額を調整したスワップを仕掛け、丸め誤差を自分に有利な形で累積させられます。このパターンを繰り返した後、増加した残高を引き出すことで利益を実現します。多くの場合、資金にはフラッシュローンが使われます。
 
-## 背景: Uniswap v4のhookとswapの流れ
+## <span class="translation-source-anchor" id="background-uniswap-v4-hooks-and-swap-flow"></span>背景：Uniswap v4のフックとスワップの流れ
 
-- hookは、特定のライフサイクル時点（例: beforeSwap/afterSwap、beforeAddLiquidity/afterAddLiquidity、beforeRemoveLiquidity/afterRemoveLiquidity、beforeInitialize/afterInitialize、beforeDonate/afterDonate）でPoolManagerから呼び出されるコントラクトです。<sup>[[4]](#references)</sup>
-- poolはhookコントラクトを含むPoolKeyで初期化されます。hookアドレスがゼロ以外の場合、そのpoolでは選択されたcallbackが有効になります。<sup>[[4]](#references)[[14]](#references)</sup>
-- hookは、swapや流動性操作の最終的な残高変動を変更する**custom delta**を返せます（custom accounting）。これらのdeltaは呼び出しの最後に純残高として精算されるため、精算前にhookの計算内で発生した丸め誤差は累積します。<sup>[[4]](#references)</sup>
-- コアの数学処理ではsqrtPriceX96のQ64.96などの固定小数点形式と、1.0001^tickによるtick演算を使用します。その上に重ねるカスタム計算では、invariantのずれを避けるため、丸めの意味を慎重に一致させる必要があります。<sup>[[12]](#references)[[13]](#references)</sup>
-- swapにはexactInputとexactOutputがあります。v3/v4では価格はtickに沿って動き、tick境界を越えるとレンジ流動性が有効化または無効化されることがあります。hookがtickや閾値の通過に応じた追加ロジックを実装している場合もあります。<sup>[[9]](#references)[[11]](#references)</sup>
+- フックは、PoolManagerがライフサイクル上の特定の時点（例：beforeSwap/afterSwap、beforeAddLiquidity/afterAddLiquidity、beforeRemoveLiquidity/afterRemoveLiquidity、beforeInitialize/afterInitialize、beforeDonate/afterDonate）で呼び出すコントラクトです。<sup>[[4]](#references)</sup>
+- プールは、フックコントラクトを含むPoolKeyを使って初期化されます。フックアドレスがゼロ以外の場合、そのプールで選択されたコールバックが有効になります。<sup>[[4]](#references)[[14]](#references)</sup>
+- フックは、スワップや流動性操作の最終的な残高変動を変更する**カスタムデルタ**を返すことができます（カスタム会計処理）。これらのデルタは呼び出しの最後にネット残高として精算されるため、フックの計算内で発生した丸め誤差は精算前に累積します。<sup>[[4]](#references)</sup>
+- コア計算では、sqrtPriceX96のQ64.96などの固定小数点形式と、1.0001^tickを用いたティック計算が使われます。その上に独自の計算を重ねる場合、インバリアントのずれを防ぐため、丸めの仕様を慎重に一致させる必要があります。<sup>[[12]](#references)[[13]](#references)</sup>
+- スワップにはexactInputとexactOutputがあります。v3/v4では価格がティックに沿って変動し、ティック境界を越えると範囲流動性が有効化または無効化されることがあります。フックは、しきい値やティックの通過時に追加のロジックを実行する場合があります。<sup>[[9]](#references)[[11]](#references)</sup>
 
-## 脆弱性のパターン: 閾値通過時の精度/丸め誤差の蓄積
+## <span class="translation-source-anchor" id="vulnerability-archetype-thresholdcrossing-precisionrounding-drift"></span>脆弱性の典型例：しきい値通過時の精度・丸め誤差の累積
 
-カスタムhookでよく見られる脆弱なパターン:
+カスタムフックでよく見られる脆弱なパターン：
 
-1. hookが整数除算、mulDiv、固定小数点変換（例: sqrtPriceとtick範囲を使ったtokenとliquidity間の変換）で、swapごとの流動性または残高deltaを計算する。
-2. 閾値ロジック（例: リバランス、段階的な再分配、レンジごとの有効化）が、swap量または価格変動が内部境界を越えたときに実行される。
-3. 順方向の計算と精算経路で、丸め処理に一貫性がない（例: ゼロ方向への切り捨て、floorとceilの使い分け）。小さな誤差は相殺されず、代わりに呼び出し元へ利益を与える。
-4. 境界をまたぐよう正確に調整したexact-input swapで、正の丸め剰余を繰り返し回収する。攻撃者は後で累積したcreditを引き出す。
+1. フックが、整数除算、mulDiv、固定小数点変換（例：sqrtPriceとティック範囲を用いたトークンと流動性の相互変換）によって、スワップごとの流動性または残高のデルタを計算する。
+2. しきい値ロジック（例：リバランス、段階的な再分配、範囲ごとの有効化）は、スワップ額または価格変動が内部境界を越えたときに実行される。
+3. 順方向の計算と精算処理で、丸めの適用方法に一貫性がない（例：ゼロ方向への切り捨てと、切り下げ・切り上げの違い）。小さな誤差が相殺されず、呼び出し元への余分な付与につながる。
+4. こうした境界をまたぐよう正確に額を調整したexactInputスワップを繰り返し、丸めによる正の余剰を回収します。攻撃者は後から累積したクレジットを引き出します。
 
 攻撃の前提条件
-- swapごとに追加計算を実行するカスタムv4 hook（例: LDF/rebalancer）を使用するpool。
-- 閾値をまたぐ際、丸めによってswap開始者が有利になる実行経路が少なくとも1つある。
-- 多数のswapをアトミックに繰り返せること（一時的な資金を用意し、gasを償却するにはflash loanが理想的）。
+- スワップごとに追加計算（例：LDF/リバランサー）を行うカスタムv4フックを使うプール。 
+- しきい値を越えるたびに、少なくとも1つの実行経路で丸めがスワップ開始者に有利に働くこと。
+- 多数のスワップをアトミックに繰り返せること（フラッシュローンは、一時的な運転資金の確保とガス代の分散に最適です）。 
 
-## 実践的な攻撃手法
+## <span class="translation-source-anchor" id="practical-attack-methodology"></span>実践的な攻撃手法
 
-1) hookを持つ候補poolを特定する
-- v4 poolを列挙し、PoolKey.hooks != address(0)であることを確認する。
-- hookのbytecode/ABIを調べ、callback（beforeSwap/afterSwap）やカスタムのリバランス用メソッドを確認する。
-- 次のような計算を探す: liquidityによる除算、token量とliquidityの相互変換、丸めを伴うBalanceDeltaの集計。
+1) フックを備えた候補プールを特定する
+- v4プールを列挙し、PoolKey.hooks != address(0)かどうかを確認します。
+- コールバック（beforeSwap/afterSwap）やカスタムのリバランス関数について、フックのバイトコード／ABIを調べます。
+- 流動性で除算する処理、トークン量と流動性を相互変換する処理、または丸めを伴ってBalanceDeltaを集計する処理を探します。
 
-2) hookの計算と閾値をモデル化する
-- hookの流動性/再分配の式を再現する。入力には通常、sqrtPriceX96、tickLower/Upper、currentTick、fee tier、net liquidityが含まれる。
-- 閾値/段階関数を特定する: tick、bucket境界、LDFのbreakpointなど。各境界のどちら側でdeltaが丸められるかを確認する。
-- uint256/int256間のcast、SafeCastの使用箇所、暗黙のfloorを伴うmulDivへの依存箇所を特定する。
+2) フックの計算処理としきい値をモデル化する
+- フックの流動性／再分配の計算式を再現します。入力には通常、sqrtPriceX96、tickLower/Upper、currentTick、手数料ティア、純流動性が含まれます。
+- しきい値／ステップ関数を特定します。ティック、バケット境界、LDFのブレークポイントなどを調べます。各境界のどちら側でデルタが丸められるかを判断します。
+- uint256/int256間のキャスト、SafeCastの使用、または暗黙の切り捨てを伴うmulDivへの依存箇所を特定します。
 
-3) 境界を越えるようexact-input swapを調整する
-- Foundry/Hardhatでシミュレーションし、価格を境界のすぐ向こうまで動かしてhookの分岐を実行するために必要な最小Δinを計算する。
-- afterSwapの精算で、呼び出し元にswapコストを上回る額がcreditされ、正のBalanceDeltaまたはhookの計上上のcreditが残ることを確認する。
-- swapを繰り返してcreditを累積し、その後hookの出金/精算経路を呼び出す。
+3) 境界を越えるexact-inputスワップを調整する
+- Foundry／Hardhatでシミュレーションし、価格を境界のすぐ向こう側まで動かしてフックの分岐を実行させるために必要な最小のΔinを計算します。
+- afterSwapの決済で、呼び出し元にコストを上回る額がクレジットされ、正のBalanceDeltaまたはフックの会計上のクレジットが残ることを確認します。
+- スワップを繰り返してクレジットを蓄積し、その後フックの出金／決済経路を呼び出します。
 
-v4ではswapループをPoolManagerのunlock callbackから実行する必要があります。負の`amountSpecified`はexact inputを示し、`sqrtPriceLimitX96`は有効範囲の内側に設定しなければなりません。価格制限をゼロにするとrevertするため、以下の疑似コードではzero-for-one swapに下限値を使用します。<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
+v4では、スワップループはPoolManagerのアンロックコールバックから実行する必要があります。負の`amountSpecified`はexact inputを示し、`sqrtPriceLimitX96`は有効範囲の内側に厳密に収まる必要があります。価格制限がゼロだとリバートするため、以下の擬似コードではzero-for-oneスワップに下限値を使います。<sup>[[9]](#references)[[10]](#references)[[11]](#references)</sup>
 
-Foundry形式のテストハーネス例（疑似コード）
+Foundry形式のテストハーネスの例（擬似コード）
 ```solidity
 function test_precision_rounding_abuse() public {
     // 1) Arrange: set up pool with hook
@@ -82,16 +82,16 @@ function test_precision_rounding_abuse() public {
 }
 ```
 
-exactInput の調整
-- core TickMath で目標値を計算します。実数値では sqrtP_next = sqrtP_current × 1.0001^(Δtick) となり、Q64.96 の結果は TickMath によって丸められます。<sup>[[13]](#references)</sup>
-- Q64.96 を考慮した式で token0（zero-for-one）の入力値を概算します。Δx ≈ L × |ΔsqrtP| × 2^96 / (sqrtP_next × sqrtP_current)。core ルーチンの方向ごとの丸めに合わせます。<sup>[[12]](#references)</sup>
-- 境界付近で Δin を ±1 wei ずつ調整し、hook の丸めが有利になる分岐を見つけます。
+exactInputを調整する
+- core TickMathで目標値を計算します。sqrtP_next = sqrtP_current × 1.0001^(Δtick)（実数値での計算）です。Q64.96の結果はTickMathによって丸められます。<sup>[[13]](#references)</sup>
+- Q64.96を考慮した式で、token0（zero-for-one）入力を近似します。Δx ≈ L × |ΔsqrtP| × 2^96 / (sqrtP_next × sqrtP_current)。coreのルーチンにおける方向ごとの丸め方に合わせます。<sup>[[12]](#references)</sup>
+- 境界の前後でΔinを±1 weiずつ調整し、フックの丸めが有利に働く分岐を見つけます。
 
-4) flash loan で増幅する
-- 多数の反復をアトミックに実行するため、大きな名目額（例: 3M USDT または 2000 WETH）を借り入れます。<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
-- 調整した swap ループを実行し、flash loan のコールバック内で引き出して返済します。
+4) フラッシュローンで規模を拡大する
+- 多くの反復を一括実行するために、大口の想定元本（例：300万USDTまたは2000 WETH）を借り入れます。<sup>[[1]](#references)[[2]](#references)[[3]](#references)</sup>
+- 調整したスワップループを実行した後、フラッシュローンのコールバック内で出金と返済を行います。
 
-Aave V3 flash loan のスケルトン
+Aave V3フラッシュローンの基本構成
 ```solidity
 function executeOperation(
     address[] calldata assets,
@@ -114,46 +114,46 @@ function executeOperation(
 }
 ```
 
-5) Exitとクロスチェーンでの再現
-- 複数のチェーンにhookがデプロイされている場合は、チェーンごとに同じキャリブレーションを繰り返します。
-- Bunniのインシデントでは、フラッシュローンの流動性とブリッジ経路がチェーンごとに異なっていたため、分析を再現する際はチェーン固有の制約を考慮してください。<sup>[[1]](#references)[[2]](#references)</sup>
+5) 撤退とクロスチェーンでの再現
+- フックが複数のチェーンにデプロイされている場合は、チェーンごとに同じ調整を繰り返します。
+- Bunniのインシデントでは、フラッシュローンの流動性やブリッジ経路がチェーンごとに異なっていました。そのため、分析を再現する際には、チェーン固有の制約を考慮してください。<sup>[[1]](#references)[[2]](#references)</sup>
 
-## hookの計算処理における一般的な根本原因
+## <span class="translation-source-anchor" id="common-root-causes-in-hook-math"></span>フック計算における一般的な根本原因
 
-- 丸め処理の意味が混在している: mulDivは切り捨てる一方で、後続の処理では実質的に切り上げている。または、トークンと流動性の変換で異なる丸め処理を適用している。
-- Tickのアラインメントエラー: ある処理では丸めていないtickを使い、別の処理ではtick間隔に合わせて丸めている。
-- 決済時にint256とuint256を変換する際のBalanceDeltaの符号やオーバーフローの問題。
-- Q64.96変換（sqrtPriceX96）で生じる精度損失が、逆変換に反映されていない。
-- 蓄積経路: swapごとの余りをクレジットとして記録し、焼却したりゼロサムにしたりせず、呼び出し元が引き出せるようにしている。
+- 丸め方式の不一致：mulDivでは切り捨てる一方、後続の処理では実質的に切り上げている。または、トークンと流動性の変換で異なる丸めが適用されている。
+- ティックのアラインメントエラー：一方の処理では丸めていないティックを使い、別の処理ではティック間隔に合わせて丸めている。
+- 精算時にint256とuint256を変換する際の、BalanceDeltaの符号やオーバーフローの問題。
+- Q64.96（sqrtPriceX96）の変換で生じた精度損失が、逆変換に反映されていない。
+- 蓄積経路：スワップごとの剰余をクレジットとして記録し、焼却したりゼロサムにしたりせず、呼び出し元が引き出せるようにしている。
 
-## カスタム会計とdeltaの増幅
+## <span class="translation-source-anchor" id="custom-accounting--delta-amplification"></span>カスタム会計とデルタの増幅
 
-- Uniswap v4のカスタム会計では、hookがdeltaを返し、呼び出し元が支払う額や受け取る額を直接調整できます。hookがクレジットを内部で追跡する場合、最終的な決済が行われる**前に**、多数の小さな操作を通じて丸め誤差が蓄積する可能性があります。<sup>[[4]](#references)</sup>
-- hookが互換性のある引き出し経路を提供している場合、攻撃者は同じPoolManagerのunlock callback内で `swap → withdraw → swap` を交互に実行できます。これにより、残高がunlockの決済まで保留されている間に、わずかに異なる状態でhookにdeltaを再計算させられます。<sup>[[4]](#references)[[10]](#references)</sup>
-- hookをレビューする際は、BalanceDelta/HookDeltaがどのように生成され、決済されるかを必ず追跡してください。1つの分岐に偏った丸め処理があるだけで、deltaが繰り返し再計算されるうちに、累積するクレジットになる可能性があります。
+- Uniswap v4のカスタム会計では、フックがデルタを返すことで、呼び出し元が支払う額や受け取る額を直接調整できます。フックがクレジットを内部で追跡する場合、最終的な精算が行われる**前に**、小規模な操作を何度も繰り返すことで丸めの残余が蓄積する可能性があります。<sup>[[4]](#references)</sup>
+- フックに互換性のある引き出し経路がある場合、攻撃者は同じPoolManagerのアンロックコールバック内で`swap → withdraw → swap`を交互に実行できます。アンロックが精算されるまで残高が未精算のまま保たれる間に、わずかに異なる状態でフックにデルタを再計算させることができます。<sup>[[4]](#references)[[10]](#references)</sup>
+- フックをレビューする際は、BalanceDelta/HookDeltaがどのように生成され、精算されるかを必ず追跡してください。ある分岐でわずかに偏った丸めが行われるだけでも、デルタが繰り返し再計算されるうちに、複利的に増えるクレジットになり得ます。
 
-## 防御の指針
+## <span class="translation-source-anchor" id="defensive-guidance"></span>防御上の指針
 
-- 差分テスト: 高精度の有理数演算を使った参照実装とhookの計算処理を照合し、結果の一致、または常に攻撃者に有利にならない（呼び出し元に有利にならない）誤差範囲を検証します。
-- 不変条件・プロパティテスト:
-  - swap経路とhookによる調整を通じたdelta（トークン、流動性）の合計は、手数料を除いて価値を保存する必要があります。
-  - exactInputを繰り返しても、どの経路でもswap開始者に正味のクレジットが生じてはなりません。
-  - exactInputとexactOutputの両方について、±1 weiの入力を使い、しきい値・tick境界でテストします。
-- 丸めポリシー: ユーザーに不利になる方向に常に丸める共通ヘルパーを用意し、一貫性のないキャストや暗黙の切り捨てをなくします。
-- 決済先: 避けられない丸め誤差はプロトコルのトレジャリーに蓄積するか焼却し、決してmsg.senderに割り当てません。
-- レート制限・ガードレール: リバランスのトリガーに最小swapサイズを設けます。deltaがsub-weiの場合はリバランスを無効にし、deltaが想定範囲内かを検証します。
-- hook callbackを全体としてレビューします: beforeSwap/afterSwapと、流動性変更前後の処理で、tickのアラインメントとdeltaの丸め処理が一致している必要があります。
+- 差分テスト：高精度の有理数演算を使った参照実装とフックの計算を照合し、結果の一致、または常に攻撃者に不利（呼び出し元に有利にならない）な範囲内の誤差を検証します。
+- 不変条件／プロパティのテスト：
+  - スワップ経路とフックによる調整を通じたデルタ（トークン、流動性）の合計は、手数料分を除いて価値を保たなければなりません。
+  - exactInputを繰り返したとき、スワップの開始者に正味のクレジットが生じる経路があってはなりません。
+  - exactInputとexactOutputの両方について、±1 weiの入力を使い、しきい値やティック境界付近をテストします。
+- 丸めポリシー：丸めヘルパーを一元化し、常にユーザーに不利な方向へ丸めるようにします。一貫性のない型変換や暗黙の切り捨てをなくします。
+- 精算先：避けられない丸めの残余はプロトコルのトレジャリーに集めるか、焼却します。msg.senderに割り当ててはいけません。
+- レート制限／ガードレール：リバランスをトリガーするスワップの最小サイズを設定し、デルタが1 wei未満の場合はリバランスを無効にし、デルタが想定範囲内か確認します。
+- フックのコールバックを全体的にレビューします。beforeSwap/afterSwapと流動性変更のbefore/afterで、ティックのアラインメントとデルタの丸め方式が一致している必要があります。
 
-## 事例: Bunni V2 (2025‑09‑02)
+## <span class="translation-source-anchor" id="case-study-bunni-v2-20250902"></span>事例：Bunni V2（2025-09-02）
 
-- プロトコル: Bunni V2。Liquidity Density Function (LDF)を使ってトークン密度と総流動性の推定値を計算するUniswap v4 hookです。<sup>[[1]](#references)[[2]](#references)</sup>
-- 影響を受けたプール: Ethereum上のUSDC/USDTと、Unichain上のweETH/ETH。合計約$8.4M。<sup>[[1]](#references)</sup>
-- ステップ1（価格操作）: 攻撃者は約3M USDTをフラッシュ借入し、swapしてtickを約5000まで動かし、**アクティブ**なUSDC残高を約28 weiまで減らしました。<sup>[[1]](#references)</sup>
-- ステップ2（丸め誤差の悪用）: 44回の少額引き出しで、`BunniHubLogic::withdraw()`の切り捨て処理を悪用し、LPシェアのごく一部だけを焼却しながら、アクティブなUSDC残高を28 weiから4 weiへ減らしました（-85.7%）。総流動性は約84.4%減少しました。<sup>[[1]](#references)[[2]](#references)</sup>
-- ステップ3（流動性の急増を利用したサンドイッチ）: 大規模なswapでtickを約839,189（1 USDC ≈ 2.77e36 USDT）まで動かしました。流動性の推定値が反転して約16.8%増加したため、攻撃者は価格がつり上がった状態でswapを戻し、利益を得て退出するサンドイッチが可能になりました。<sup>[[1]](#references)</sup>
-- 事後分析で特定された修正: アイドル残高の更新時に切り上げるよう変更し、細かな引き出しを繰り返してもプールのアクティブ残高が徐々に減少しないようにします。<sup>[[1]](#references)</sup>
+- プロトコル：Bunni V2は、流動性密度関数（LDF）を使ってトークン密度と総流動性の推定値を計算するUniswap v4フックです。<sup>[[1]](#references)[[2]](#references)</sup>
+- 影響を受けたプール：Ethereum上のUSDC/USDTと、Unichain上のweETH/ETH。合計で約840万ドル。<sup>[[1]](#references)</sup>
+- ステップ1（価格の押し上げ）：攻撃者は約300万USDTをフラッシュ借入し、スワップによってティックを約5000まで押し上げ、**アクティブな** USDC残高を約28 weiまで減らしました。<sup>[[1]](#references)</sup>
+- ステップ2（丸め誤差を利用した流動性の流出）：44回の微小な引き出しにより、`BunniHubLogic::withdraw()`の切り捨て丸めが悪用され、LPシェアはごく一部しかバーンされなかったにもかかわらず、アクティブなUSDC残高が28 weiから4 weiへ減少した（-85.7%）。流動性全体は約84.4%減少した。<sup>[[1]](#references)[[2]](#references)</sup>
+- ステップ3（流動性の反発を利用したサンドイッチ）：大規模なスワップによってティックが約839,189まで動いた（1 USDC ≈ 2.77e36 USDT）。流動性の推定値が反転して約16.8%増加し、攻撃者はサンドイッチ攻撃で価格が水増しされた状態でスワップを戻し、利益を得て撤退した。<sup>[[1]](#references)</sup>
+- 事後分析で特定された修正：アイドル残高の更新時に**切り上げ**るよう変更し、微小な引き出しを繰り返してもプールのアクティブ残高が段階的に減少しないようにする。<sup>[[1]](#references)</sup>
 
-脆弱な行の簡略版（および事後分析での修正）。<sup>[[1]](#references)</sup>
+脆弱性のある行（簡略版）と事後分析での修正。<sup>[[1]](#references)</sup>
 ```solidity
 // BunniHubLogic::withdraw() idle balance update (simplified)
 uint256 newBalance = balance - balance.mulDiv(shares, currentTotalSupply);
@@ -161,29 +161,29 @@ uint256 newBalance = balance - balance.mulDiv(shares, currentTotalSupply);
 uint256 newBalance = balance - balance.mulDivUp(shares, currentTotalSupply);
 ```
 
-## 脆弱性調査チェックリスト
+## <span class="translation-source-anchor" id="hunting-checklist"></span>調査チェックリスト
 
-- プールはゼロ以外の hooks address を使用しているか？有効になっている callback はどれか？
-- swap ごとに、独自の計算を使った再分配／リバランスが行われているか？tick／threshold のロジックはあるか？
-- 除算、mulDiv、Q64.96 変換、SafeCast はどこで使われているか？丸めの仕様は全体で一貫しているか？
-- 境界をわずかに超える Δin を構成し、有利な丸め分岐を発生させられるか？両方向と exactInput、exactOutput の両方をテストする。
-- hook は、後で引き出せる caller ごとのクレジットや差分を追跡しているか？残余が中立化されることを確認する。
+- プールはゼロでないフックアドレスを使用しているか？有効になっているコールバックはどれか？
+- 独自の計算を用いたスワップごとの再分配／リバランスはあるか？ティックやしきい値に関するロジックはあるか？
+- 除算、mulDiv、Q64.96変換、またはSafeCastはどこで使われているか？丸めの仕様は全体で一貫しているか？
+- 境界をかろうじて超えるΔinを構成し、有利な丸め分岐を引き起こせるか？両方向とexactInput、exactOutputの両方をテストする。
+- フックは後で引き出せる呼び出し元ごとのクレジットや差分を追跡しているか？端数が残らないようにする。
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [Bunni Exploit の事後分析（2025年9月）](https://blog.bunni.xyz/posts/exploit-post-mortem/)
-- [2] [Bunni V2 Exploit：完全なハック分析](https://www.quillaudits.com/blog/hack-analysis/bunni-v2-exploit)
-- [3] [Bunni V2 Exploit：流動性の欠陥により830万ドルが流出（概要）](https://quillaudits.medium.com/bunni-v2-exploit-8-3m-drained-50acbdcd9e7b)
-- [4] [Uniswap v4 コアのホワイトペーパー](https://app.uniswap.org/whitepaper-v4.pdf)
-- [5] [Uniswap v4 の背景（QuillAudits の調査）](https://www.quillaudits.com/research/uniswap-development)
-- [6] [Uniswap v4 コアにおける流動性の仕組み](https://www.quillaudits.com/research/uniswap-development/uniswap-v4/liquidity-mechanics-in-uniswap-v4-core)
-- [7] [Uniswap v4 コアにおける swap の仕組み](https://www.quillaudits.com/research/uniswap-development/uniswap-v4/swap-mechanics-in-uniswap-v4-core)
-- [8] [Uniswap v4 Hooks とセキュリティ上の考慮事項](https://www.quillaudits.com/research/uniswap-development/uniswap-v4/uniswap-v4-hooks-and-security)
-- [9] [Uniswap v4 コア Pool.sol](https://github.com/Uniswap/v4-core/blob/main/src/libraries/Pool.sol)
-- [10] [Uniswap v4 コア PoolManager.sol](https://github.com/Uniswap/v4-core/blob/main/src/PoolManager.sol)
-- [11] [Uniswap v4 SwapParams](https://github.com/Uniswap/v4-core/blob/main/src/types/PoolOperation.sol)
-- [12] [Uniswap v4 コア SqrtPriceMath.sol](https://github.com/Uniswap/v4-core/blob/main/src/libraries/SqrtPriceMath.sol)
-- [13] [Uniswap v4 コア TickMath.sol](https://github.com/Uniswap/v4-core/blob/main/src/libraries/TickMath.sol)
-- [14] [Uniswap v4 PoolKey](https://github.com/Uniswap/v4-core/blob/main/src/types/PoolKey.sol)
+- [1] [Bunniエクスプロイト事後分析（2025年9月）](https://blog.bunni.xyz/posts/exploit-post-mortem/)
+- [2] [Bunni V2エクスプロイト：ハッキングの全容分析](https://www.quillaudits.com/blog/hack-analysis/bunni-v2-exploit)
+- [3] [Bunni V2エクスプロイト：流動性の欠陥により830万ドルが流出（概要）](https://quillaudits.medium.com/bunni-v2-exploit-8-3m-drained-50acbdcd9e7b)
+- [4] [Uniswap v4コアのホワイトペーパー](https://app.uniswap.org/whitepaper-v4.pdf)
+- [5] [Uniswap v4の背景（QuillAuditsの調査）](https://www.quillaudits.com/research/uniswap-development)
+- [6] [Uniswap v4コアにおける流動性の仕組み](https://www.quillaudits.com/research/uniswap-development/uniswap-v4/liquidity-mechanics-in-uniswap-v4-core)
+- [7] [Uniswap v4コアにおけるスワップの仕組み](https://www.quillaudits.com/research/uniswap-development/uniswap-v4/swap-mechanics-in-uniswap-v4-core)
+- [8] [Uniswap v4のフックとセキュリティ上の考慮事項](https://www.quillaudits.com/research/uniswap-development/uniswap-v4/uniswap-v4-hooks-and-security)
+- [9] [Uniswap v4コアのPool.sol](https://github.com/Uniswap/v4-core/blob/main/src/libraries/Pool.sol)
+- [10] [Uniswap v4コアのPoolManager.sol](https://github.com/Uniswap/v4-core/blob/main/src/PoolManager.sol)
+- [11] [Uniswap v4のSwapParams](https://github.com/Uniswap/v4-core/blob/main/src/types/PoolOperation.sol)
+- [12] [Uniswap v4コアのSqrtPriceMath.sol](https://github.com/Uniswap/v4-core/blob/main/src/libraries/SqrtPriceMath.sol)
+- [13] [Uniswap v4コアのTickMath.sol](https://github.com/Uniswap/v4-core/blob/main/src/libraries/TickMath.sol)
+- [14] [Uniswap v4のPoolKey](https://github.com/Uniswap/v4-core/blob/main/src/types/PoolKey.sol)
 
 {{#include ../../banners/hacktricks-training.md}}

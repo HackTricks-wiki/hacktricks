@@ -1,35 +1,35 @@
-# Fuzzingの方法論
+# <span class="translation-source-anchor" id="fuzzing-methodology"></span>ファジング手法
 
 {{#include ../banners/hacktricks-training.md}}
 
-## Mutational Grammar Fuzzing: カバレッジと意味論
+## <span class="translation-source-anchor" id="mutational-grammar-fuzzing-coverage-vs-semantics"></span>ミューテーション型文法ファジング：カバレッジと意味論
 
-**mutational grammar fuzzing**では、入力を**文法的に有効**な状態に保ちながら変異させます。カバレッジガイドモードでは、**新しいカバレッジ**を生み出したサンプルだけがコーパスのシードとして保存されます。**言語を対象とするターゲット**（パーサー、インタープリター、エンジン）では、ある構造の出力が別の構造の入力になるような、**意味論的なデータフローの連鎖**を必要とするバグを見逃すことがあります。<sup>[[1]](#references)</sup>
+**ミューテーション型文法ファジング**では、入力を変異させながらも**文法的に妥当**な状態を保ちます。カバレッジ誘導モードでは、**新しいカバレッジ**を発生させたサンプルのみがコーパスのシードとして保存されます。**言語処理系を対象とする場合**（パーサー、インタープリター、エンジンなど）、ある構文の出力が別の構文の入力になる**意味論／データフローの連鎖**が必要なバグを見逃す可能性があります。<sup>[[1]](#references)</sup>
 
-**失敗パターン:** fuzzerが`document()`や`generate-id()`（または類似のプリミティブ）を個別に実行するシードを見つけても、**連鎖したデータフローを維持できない**ため、「バグにより近い」サンプルがカバレッジを増やさず破棄されることがあります。依存するステップが**3つ以上**になると、ランダムな再結合にはコストがかかり、カバレッジフィードバックも探索の指針になりません。<sup>[[1]](#references)</sup>
+**失敗パターン：** ファザーが`document()`と`generate-id()`（または類似のプリミティブ）を個別に実行するシードを見つけても、**連鎖したデータフローを維持できない**ため、「バグにより近い」サンプルはカバレッジを増やさず、破棄されます。**依存するステップが3つ以上**になると、ランダムな再結合のコストが高くなり、カバレッジフィードバックも探索の手掛かりになりません。<sup>[[1]](#references)</sup>
 
-**示唆:** 依存関係の多い文法では、**mutational phaseとgenerative phaseを組み合わせる**か、カバレッジだけでなく**関数連鎖**のパターンが優先されるよう生成を調整することを検討してください。<sup>[[1]](#references)</sup>
+**示唆：** 依存関係の多い文法では、**ミューテーション段階と生成段階を組み合わせる**か、カバレッジだけでなく**関数を連鎖させる**パターンを優先することを検討してください。<sup>[[1]](#references)</sup>
 
-## コーパスの多様性に関する落とし穴
+## <span class="translation-source-anchor" id="corpus-diversity-pitfalls"></span>コーパスの多様性に関する落とし穴
 
-カバレッジガイド型の変異は**貪欲**です。新しいカバレッジを生むサンプルはすぐに保存され、変更されていない大きな領域がそのまま残ることがよくあります。時間が経つと、コーパスは構造的な多様性の低い**ほぼ重複したサンプル**で埋まります。過度な最小化は有用なコンテキストを取り除く可能性があるため、実用的な妥協案は、**最小トークン数に達したら停止する****文法を考慮した最小化**です（ノイズを減らしつつ、変異しやすい状態を保てるだけの周辺構造を残します）。<sup>[[1]](#references)</sup>
+カバレッジ誘導型のミューテーションは**貪欲**です。新しいカバレッジを得たサンプルはすぐに保存され、多くの場合、変更されていない大きな領域がそのまま残ります。その結果、時間とともにコーパスは**ほぼ重複したサンプル**で埋まり、構造的な多様性が低下します。過度な最小化は有用なコンテキストを取り除くことがあります。そのため現実的な妥協策として、**文法を考慮した最小化**を行い、**トークン数が最小しきい値に達したら停止する**方法があります（ノイズを減らしつつ、変異させやすいだけの周辺構造を残します）。<sup>[[1]](#references)</sup>
 
-mutational fuzzingで実用的なコーパスを作る際のルールは、ほぼ重複した大量のサンプルよりも、**カバレッジを最大化する、構造の異なる少数のシードを優先する**ことです。通常、具体的には次のようにします。<sup>[[1]](#references)[[3]](#references)</sup>
+ミューテーション型ファジングにおける実用的なコーパスの原則は、大量のほぼ重複したサンプルよりも、**カバレッジを最大化する、構造の異なる少数のシードを優先する**ことです。実際には、通常、次のようにします。<sup>[[1]](#references)[[3]](#references)</sup>
 
-- **実世界のサンプル**（公開コーパス、クローリングで収集したデータ、キャプチャしたトラフィック、対象エコシステムのファイルセット）から始めます。
-- 有効なサンプルをすべて残すのではなく、**カバレッジに基づくコーパス最小化**で絞り込みます。
-- 変異が無関係なバイトに大半のサイクルを費やさず、意味のあるフィールドに適用されるよう、シードを**十分に小さく**保ちます。
-- ハーネスや計装を大きく変更した後は、コーパスの最小化を再実行します。到達可能性が変われば、「最適な」コーパスも変わるためです。
+- **実世界のサンプル**（公開コーパス、クローリングで収集したデータ、キャプチャした通信、対象エコシステムのファイル群）から始めます。
+- 有効なサンプルをすべて保持するのではなく、**カバレッジに基づくコーパスの最小化**で絞り込みます。
+- ミューテーションの大半が無関係なバイト列の処理に費やされず、有意なフィールドに作用するよう、シードは**十分に小さく**保ちます。
+- ハーネスや計測方法を大幅に変更した後は、コーパスの最小化を再実行します。到達可能性が変われば、「最適な」コーパスも変化するためです。
 
-## 大きな生成プログラムとタイムアウトの偏り
+## <span class="translation-source-anchor" id="large-generated-programs-and-timeout-bias"></span>巨大な生成プログラムとタイムアウトによる偏り
 
-コンパイラーやインタープリターのfuzzingでは、入力が新しいパーサーブランチではなく、**生成コードのサイズしきい値**を超える必要がある場合があります。V8の[exception-handler offsetの例](../binary-exploitation/chrome-exploiting.md#exception-handler-offsets-narrower-than-maximum-bytecode-size)では、切り詰められたハンドラーオフセットが問題になる前に、テストケースのバイトコードサイズが256 MiBを超える必要がありました。`yield*`構文を繰り返せばその境界に達しますが、debug buildではテストケースのコンパイルに数秒かかりました。入力を小さく保つ設定や短い実行タイムアウトは、文法カバレッジが高くても、この種のケースを不利にすることがあります。パックされたオフセットや、長さに依存するその他のメタデータを監査する場合は、サイズしきい値とタイムアウトのポリシーを分けて検討してください。このキャンペーンに関する助言は、報告された失敗パターンからの推論です。<sup>[[29]](#references)</sup>
+コンパイラーやインタープリターのファジングでは、新しいパーサー分岐に到達するのではなく、**生成コードのサイズしきい値**を超える必要がある場合があります。V8の[例外ハンドラーのオフセットの例](../binary-exploitation/chrome-exploiting.md#exception-handler-offsets-narrower-than-maximum-bytecode-size)では、切り詰められたハンドラーオフセットが問題になるには、有効なテストケースのバイトコードが256 MiBを超える必要がありました。`yield*`構文を繰り返せばその境界に到達できましたが、デバッグビルドではテストケースのコンパイルに数秒かかりました。小さな入力を優先する設定や短い実行タイムアウトは、文法カバレッジが高くても、この種のケースを不利にする可能性があります。パックされたオフセットや、長さに依存するその他のメタデータを監査する際は、サイズのしきい値とタイムアウトの方針を個別に検討してください。このキャンペーン上の助言は、報告された失敗パターンからの推論です。<sup>[[29]](#references)</sup>
 
-## マジック値に対する比較を考慮した変異
+## <span class="translation-source-anchor" id="comparison-aware-mutation-for-magic-values"></span>マジック値に対する比較認識型ミューテーション
 
-fuzzerが停滞する一般的な理由は構文ではなく、**厳密な比較**です。たとえば、マジックバイト、長さチェック、enum文字列、チェックサム、`memcmp`やswitchテーブル、連続した比較によって判定されるパーサーのディスパッチ値などです。純粋なランダム変異では、これらの値をバイト単位で推測しようとしてサイクルを浪費します。
+ファザーが停滞するよくある原因は、構文ではなく**比較の突破しにくさ**です。マジックバイト、長さチェック、列挙文字列、チェックサム、あるいは`memcmp`、switchテーブル、連鎖比較で保護されたパーサーのディスパッチ値などが該当します。純粋なランダム変異では、これらの値をバイト単位で推測しようとして処理時間を浪費します。
 
-このようなターゲットには、**比較トレース**（たとえばAFL++の`CMPLOG`やRedqueen形式のワークフロー）を使い、fuzzerが失敗した比較のオペランドを観測し、それを満たす値に向けて変異を誘導できるようにします。<sup>[[3]](#references)</sup>
+こうしたターゲットには、**比較トレーシング**（たとえばAFL++の`CMPLOG`やRedqueen系のワークフロー）を使い、失敗した比較のオペランドをファザーが観測できるようにして、それらを満たす値へ変異を誘導します。<sup>[[3]](#references)</sup>
 
 ```bash
 ./configure --cc=afl-clang-fast
@@ -44,57 +44,57 @@ cp ./target ./target.cmplog
 afl-fuzz -i in -o out -c ./target.cmplog -- ./target.afl @@
 ```
 
-**実践的な注意点:**
+**実践上の注意点：**
 
-- これは、ターゲットが **file signatures**、**protocol verbs**、**type tags**、または **version-dependent feature bits** の背後に深いロジックを隠している場合に特に有効です。
-- 実際のサンプル、プロトコル仕様、またはデバッグログから抽出した **dictionaries** と組み合わせてください。文法トークン、チャンク名、verb、区切り文字を含む小さな辞書のほうが、汎用の巨大なワードリストより役立つことがよくあります。
-- ターゲットが多数の逐次チェックを行う場合は、最初の「magic」比較をまず解決し、その後、後続のステージがすでに有効なプレフィックスから始まるよう、生成されたコーパスを再度最小化してください。
+- ターゲットが**ファイルシグネチャ**、**プロトコルの動詞**、**型タグ**、または**バージョン依存の機能ビット**の背後に深いロジックを隠している場合に、特に有効です。
+- 実際のサンプル、プロトコル仕様、デバッグログから抽出した**辞書**と組み合わせましょう。文法トークン、チャンク名、動詞、区切り文字を含む小さな辞書のほうが、汎用の巨大な単語リストより役立つことがよくあります。
+- ターゲットが逐次的なチェックを多数実行する場合は、まず最初の「マジック」比較を突破し、その後、生成されたコーパスを再度最小化します。そうすれば、後続段階をすでに有効なプレフィックスから始められます。
 
-## ファイル名言語を隠しているファイル API の Fuzzing
+## <span class="translation-source-anchor" id="fuzzing-file-apis-that-hide-a-filename-language"></span>ファイル名言語を隠し持つファイルAPIのファジング
 
-`filename`、`path`、または `URL` という名前のパラメーターは、単なるファイル検索ではなく、インタープリターのエントリーポイントである可能性があります。たとえば、CFITSIO Extended Filename Syntax (EFS) は、開いたオブジェクトを返す前に、角括弧で囲まれたセレクター、行/ピクセル式、計算列、ヒストグラム、変換を評価します。また、一部の形式では一時コピーも作成されます。攻撃対象領域をマッピングする際は、各 open/import API を **literal-path** または **interpreted-path** に分類し、アプリケーションが実際に呼び出す本番のエントリーポイントを fuzz してください。<sup>[[20]](#references)[[22]](#references)</sup>
+`filename`、`path`、`URL`という名前のパラメーターは、単なるファイル検索ではなく、インタープリターのエントリーポイントである場合があります。たとえば、CFITSIOの拡張ファイル名構文（EFS）は、開いたオブジェクトを返す前に、角括弧で囲まれたセレクター、行／ピクセル式、計算列、ヒストグラム、変換を評価します。形式によっては、一時コピーも作成します。攻撃対象領域をマッピングする際は、各オープン／インポートAPIを**リテラルパス**または**解釈されるパス**に分類し、アプリケーションが実際に呼び出す本番用エントリーポイントをファジングします。<sup>[[20]](#references)[[22]](#references)</sup>
 
-結果として得られる SSRF、ファイルコピー、プロトコルハンドラーのプリミティブと、より安全な literal-path API については、[Filename mini-languages as SSRF/file primitives](../pentesting-web/ssrf-server-side-request-forgery/index.html#filename-mini-languages-as-ssrffile-primitives-cfitsio-efs) を参照してください。<sup>[[20]](#references)</sup>
+これによって得られるSSRF、ファイルコピー、プロトコルハンドラーのプリミティブと、より安全なリテラルパスAPIについては、[SSRF／ファイル操作プリミティブとしてのファイル名ミニ言語](../pentesting-web/ssrf-server-side-request-forgery/index.html#filename-mini-languages-as-ssrffile-primitives-cfitsio-efs)を参照してください。<sup>[[20]](#references)</sup>
 
-### バックエンドのオブジェクトを fuzz 対象のプログラムから分離する
+### <span class="translation-source-anchor" id="keep-the-backing-object-separate-from-the-fuzzed-program"></span>バックエンドのオブジェクトをファジング対象のプログラムから分離する
 
-文法がファイル名のサフィックスに含まれている場合、参照先のファイルのバイト列だけを変更しても、パーサーを検査できません。代わりに、小さなハーネスで各テストケースを文字列として読み込み、interpreted open API に渡せます。CFITSIO のキャンペーンでは、読み取り専用モードで `fits_open_file()` を呼び出すことで、EFS のパーサーと評価器の大半に到達しました。ベースとなるパスを繰り返し壊すのではなく、セレクター/式の言語に変更を集中できるよう、有効なバックエンドファイルを別途用意しておきましょう。<sup>[[22]](#references)</sup>
+文法がファイル名のサフィックスにある場合、参照先ファイルのバイト列だけを変更してもパーサーは検査できません。代わりに、小さなハーネスでテストケースを文字列として読み込み、解釈されるオープンAPIに渡せます。CFITSIOのファジングでは、読み取り専用モードで`fits_open_file()`を呼び出すことで、ほとんどのEFSパーサーと評価器に到達しました。有効なバックエンドファイルは別途用意し、ベースパスを何度も壊すのではなく、セレクター／式の言語に変異を集中できるようにします。<sup>[[22]](#references)</sup>
 
-それぞれ異なる文法ファミリーに到達するシードを使い、仕様と lexer/parser のソースの両方からコンパクトな辞書を作成してください。同じ構文エラーの経路で入力が繰り返し失敗して coverage が頭打ちになった場合は、ランダム変異の時間を増やすだけでなく、有効なプレフィックスを維持し、区切り文字、演算子、キーワード、関数名、代表的なフィールド名を追加してください。<sup>[[22]](#references)</sup>
+それぞれが異なる文法ファミリーに到達するシードを使い、仕様書と字句解析器／パーサーのソースの両方から簡潔な辞書を作成します。入力が同じ構文エラー経路で繰り返し失敗し、カバレッジが頭打ちになった場合は、有効なプレフィックスを保持し、ランダム変異の時間を増やすだけでなく、区切り文字、演算子、キーワード、関数名、代表的なフィールド名を追加します。<sup>[[22]](#references)</sup>
 
-たとえば、文法辞書を使ってハーネスを実行します:<sup>[[3]](#references)[[22]](#references)</sup>
+次のように、文法辞書を指定してハーネスを実行します。<sup>[[3]](#references)[[22]](#references)</sup>
 
 ```bash
 afl-fuzz -i filename-seeds -o out -x filename-language.dict -- ./filename-harness @@
 ```
 
-### 「read-only」ハーネスの副作用を抑える
+### <span class="translation-source-anchor" id="contain-read-only-harness-side-effects"></span>「読み取り専用」ハーネスの副作用を封じ込める
 
-ライブラリの read-only フラグがあっても、テストケースに副作用がないとは限りません。ファイル名の言語仕様によって入力が書き換えられたり、出力ファイルが作成されたり、一時オブジェクトが実体化されたりする可能性があります。CFITSIO のキャンペーンでは、初期状態でシードファイルが破壊され、ファイルシステム上の予期しない場所にファイルが残ったため、クリーンアップと分離が必要になりました。<sup>[[22]](#references)</sup>
+ライブラリに読み取り専用フラグを指定しても、テストケースに副作用が生じないとは限りません。ファイル名言語が入力を書き換えたり、出力ファイルを作成したり、一時オブジェクトを実体化したりする可能性があります。CFITSIOのファジングでは、当初シードファイルが破壊され、ファイルシステム上の予期しない場所にファイルが残されました。そのため、クリーンアップと隔離が必要でした。<sup>[[22]](#references)</sup>
 
-- 各 worker に使い捨ての作業ディレクトリと専用の一時ディレクトリを割り当てる。
-- 正規のバックアップファイルはコピーを公開し、ターゲットがコーパス唯一のコピーを変更できないようにする。
-- リモートバックエンドが対象の場合を除き、ネットワークアクセスを無効にする。また、コンテナ、マウント名前空間、または同等のサンドボックスで書き込み可能なパスを制限する。
-- 各実行後または worker バッチ後にディレクトリを初期化し、予期しないファイルシステムの変更も追加の発見事項として扱う。
+- 各ワーカーに使い捨ての作業ディレクトリと専用の一時ディレクトリを割り当てます。
+- 正規のバックエンドファイルはコピーを公開し、コーパスにある唯一のコピーをターゲットに変更させないでください。
+- リモートバックエンドが意図したターゲットでない限りネットワークアクセスを無効にし、コンテナー、マウント名前空間、または同等のサンドボックスで書き込み可能なパスを制限します。
+- 各実行後またはワーカーバッチごとにディレクトリをリセットし、予期しないファイルシステムの変更は追加の検出事項として扱います。
 
-### クラッシュからパッチ、そして fuzz へ
+### <span class="translation-source-anchor" id="crash-to-patch-to-fuzz-loop"></span>クラッシュから修正、ファズテストへとつなぐループ
 
-修正前にクラッシュをクラスタ化し、何千ものアーティファクトが何千ものパッチ作業になるのを防ぎます。CFITSIO の評価では、AFLTriage により初期クラッシュ群を少数の根本原因に絞り込めました。結果のアドバイザリでは、宛先サイズのチェックミス、`realloc()` 後の古いポインター、算術エラー、安全でないパーサーのクリーンアップ処理など、個別の障害が示されています。<sup>[[21]](#references)[[22]](#references)</sup>
+修正前にクラッシュをクラスタリングし、何千ものアーティファクトが何千ものパッチ作業にならないようにします。CFITSIOの評価では、AFLTriageによって初期クラッシュ群が少数の根本原因に絞り込まれました。その結果の勧告には、宛先サイズのチェック不備、`realloc()`後の古いポインター、算術演算の障害、安全でないパーサーのクリーンアップ経路など、個別の不具合が示されています。<sup>[[21]](#references)[[22]](#references)</sup>
 
-1. 各クラスタから代表的な入力を最小化し、AddressSanitizer で再現する。
-2. 不変条件が崩れた原因となった正確なアクセス、ソース位置、確保／解放の履歴、パーサーの状態を記録する。
-3. 範囲を限定した候補パッチを1つ適用し、同じカバレッジ計測と sanitizer 計測を有効にして再ビルドする。
-4. 元の再現入力と**そのクラスタ内のすべての入力**を再生する。また、メモリ安全性の修正によってエラーパスの所有権処理が壊れる可能性があるため、leak detection も有効にする。
-5. 実ファイルを使って機能テストを実行し、その後、蓄積したキューから再開する（または、バイナリ変更後にエンジンが新しい出力ディレクトリを必要とする場合は、そのキューを再インポートする）。
-6. 繰り返す。最初の浅いクラッシュを取り除くと、既存のシードがより深いパーサー状態まで進めることがよくあります。
+1. 各クラスターの代表的な入力を最小化し、AddressSanitizerで再現します。
+2. 不変条件を破った正確なアクセス、ソース位置、割り当て／解放の履歴、およびパーサーの状態を記録します。
+3. 範囲を絞った候補パッチを1つ適用し、同じカバレッジ計測とサニタイザー計測を有効にして再ビルドします。
+4. 元の再現入力**とそのクラスター内のすべての入力**を再実行します。また、メモリ安全性の修正によってエラー経路での所有権管理が壊れる可能性があるため、リーク検出も有効にします。
+5. 実ファイルを使って機能テストを実行し、その後、蓄積したキューから再開します（バイナリの変更後にエンジンが新しい出力ディレクトリを必要とする場合は、そのキューを再インポートします）。
+6. これを繰り返します。最初の浅いクラッシュを取り除くと、既存のシードがより深いパーサー状態まで進めることがよくあります。
 
-LLM にクラッシュ入力、sanitizer レポート、ハーネス、関連ソースを与えれば、ステップ2を効率化し、ステップ3の案を作成できます。ただし、そのパッチは信頼できないものとして扱います。修正を受け入れるかどうかは、モデルの説明ではなく、sanitizer による再生と回帰テストのゲートで判断します。<sup>[[22]](#references)</sup>
+クラッシュ入力、サニタイザーのレポート、ハーネス、関連するソースを与えれば、LLMは手順2を加速し、手順3の草案を作成できますが、そのパッチは依然として信頼できません。修正を受け入れるかどうかを決めるのは、モデルの説明ではなく、サニタイザーによる再実行と回帰テストのゲートです。<sup>[[22]](#references)</sup>
 
-## Edge Coverage では異なる経路を区別できない場合の、より豊富なフィードバック
+## <span class="translation-source-anchor" id="richer-feedback-when-edge-coverage-collapses-different-paths"></span>エッジカバレッジでは異なる経路を区別できない場合の、より豊かなフィードバック
 
-通常の edge coverage では、同じヘルパーを異なる呼び出し元から通る実行や、関数内で異なる分岐の組み合わせをたどる実行を区別できません。共有デコーダー、プロトコルディスパッチャー、インタープリターヘルパーでは、エッジに至る**経路**によって生存状態が決まるため、これは重要です。一方で、すべての呼び出しコンテキストを単純に追跡するのも危険です。カバレッジマップやキューが爆発的に増える可能性があります。そのため、コンテキスト依存 fuzzing の研究では、コールグラフ全体をコンテキスト依存として扱うのではなく、有望なコンテキストだけを段階的に絞り込むことが推奨されています。<sup>[[14]](#references)</sup>
+通常のエッジカバレッジでは、同じヘルパーを異なる呼び出し元から通る実行や、関数内で異なる分岐の組み合わせをたどる実行を区別できません。共有デコーダー、プロトコルディスパッチャー、インタープリターのヘルパーでは、エッジに至る**経路**によって生きている状態が決まるため、これは重要です。すべての呼び出しコンテキストを単純に追跡するのも危険です。カバレッジマップとキューが爆発的に増える可能性があります。そのため、コンテキスト依存ファジングの研究では、コールグラフ全体をコンテキスト依存として扱うのではなく、有望なコンテキストだけを絞り込むことが推奨されています。<sup>[[14]](#references)</sup>
 
-最近の AFL++ ビルドでは、通常の edge coverage に加えて、**関数ごとの Ball-Larus パスカバレッジ**が利用できます。関数内の非巡回パスごとに特徴を割り当てます。ループの back-edge は取り除かれるため、このフィードバックで区別できるのは分岐の組み合わせであり、**ループの反復回数ではありません**。まずは緩やかなレベル `1` から始め、パス数が指数関数的に増える可能性があるため、より厳しいモードは疑わしいパーサーやステートマシンのコードに限定して使います。<sup>[[13]](#references)</sup>
+最近のAFL++ビルドでは、通常のエッジカバレッジに加えて、**関数ごとのBall-Larusパスカバレッジ**を利用できます。関数内の非巡回パスごとに特徴量を割り当てます。ループの後退エッジは取り除かれるため、このフィードバックで区別できるのは分岐の組み合わせであり、**ループの反復回数ではありません**。まず緩やかなレベル`1`から始め、パス数が指数関数的に増える可能性があるため、厳密なモードは疑わしいパーサー／状態機械コードに限定して適用します。<sup>[[13]](#references)</sup>
 
 ```bash
 make clean
@@ -106,7 +106,7 @@ make -j"$(nproc)"
 afl-fuzz -i in -o out -- ./target @@
 ```
 
-多くのセキュリティ上重要な箇所から呼び出されるヘルパーでは、LTO mode によって各関数のパスを直近の呼び出し元と組み合わせられます。<sup>[[13]](#references)</sup>
+セキュリティ上重要な多数の箇所から呼び出されるヘルパーでは、LTOモードにより、各関数パスとその直接の呼び出し箇所を組み合わせられます。<sup>[[13]](#references)</sup>
 
 ```bash
 make clean
@@ -119,50 +119,50 @@ make -j"$(nproc)"
 afl-fuzz -i in -o out -- ./target @@
 ```
 
-**キャンペーンの指針:** より豊富なフィードバックは慎重に適用し、coverage-map/queue のコストを監視してください。<sup>[[13]](#references)[[14]](#references)</sup>
+**キャンペーンの指針：** より豊かなフィードバックは慎重に適用し、カバレッジマップとキューのコストを監視します。<sup>[[13]](#references)[[14]](#references)</sup>
 
-- 通常の edge-coverage インスタンスを並行して実行してください。追加の queue/map コストによって実行速度（1 秒あたりの実行回数）が損なわれない場合に限り、より豊富なフィードバックが有用です。
-- 大規模なテンプレート依存ライブラリや汎用ユーティリティコードが map の大部分を占める場合は、`AFL_LLVM_ALLOWLIST` を使って path/caller instrumentation の対象を絞り込んでください。
-- 非循環パスが過剰な関数は AFL++ でスキップされることがあります。コンパイル時の警告は、allowlisting または制限の緩いレベルが必要であることを示しています。
-- Caller + path coverage がサポートする caller の深さは 1 つだけです。より深い context stack と併用しないでください。
-- Path ID は LLVM のメジャーバージョン間で変わることがあります。キャンペーン中は toolchain を固定し、ビルド間で feature ID が安定しているかのように PATH ベースの corpus を同期しないでください。
-- このフィードバックは `CMPLOG` を補完します。比較トレースが **guard を通過する値**を解決する一方、path/caller feedback は **どの経路と分岐の組み合わせが到達したか**を保持します。
+- 通常のエッジカバレッジを使うインスタンスも並行して実行します。追加のキュー／マップのコストによって毎秒の実行回数が損なわれない場合に限り、より豊かなフィードバックは有用です。
+- 大規模なテンプレート主体のライブラリや汎用ユーティリティコードがマップの大半を占める場合は、`AFL_LLVM_ALLOWLIST`を使ってパス／呼び出し元の計測対象を限定します。
+- 非循環パスが過剰に多い関数はAFL++によってスキップされる場合があります。コンパイル時の警告は、対象の許可リストへの追加、またはより厳しくないレベルの設定が必要であることを示しています。
+- 呼び出し元＋パスのカバレッジがサポートする呼び出し元の深さは1段階のみです。より深いコンテキストスタックと組み合わせないでください。
+- パスIDはLLVMのメジャーバージョン間で変わる場合があります。キャンペーン中はツールチェーンを固定し、PATHベースのコーパスを、ビルド間で機能IDが安定しているかのように同期しないでください。
+- このフィードバックは`CMPLOG`を補完します。比較トレースが解決するのは**ガードを通過する値は何か**であるのに対し、パス／呼び出し元のフィードバックが保持するのは**どの経路と分岐の組み合わせでそこに到達したか**です。
 
-## Stateful Fuzzing: シーケンスを Seed として扱う
+## <span class="translation-source-anchor" id="stateful-fuzzing-sequences-are-seeds"></span>ステートフルファジング：シーケンスをシードとして扱う
 
-**protocols**、**authenticated workflows**、**multi-stage parsers** では、興味深い単位は単一の blob ではなく、**message sequence** であることがよくあります。transcript 全体を 1 つのファイルに連結してやみくもに mutate する方法は、通常は効率的ではありません。脆弱な状態に到達するのが後続のメッセージだけでも、fuzzer は各ステップを同じように mutate するためです。<sup>[[4]](#references)</sup>
+**プロトコル**、**認証が必要なワークフロー**、**複数段階のパーサー**では、興味深い単位は単一のデータ塊ではなく、**メッセージシーケンス**であることがよくあります。トランスクリプト全体を1つのファイルに連結して無差別に変異させる方法は、たいてい効率的ではありません。ファジングツールは、脆弱な状態に到達するのが後半のメッセージだけであっても、すべてのステップを同じように変異させるためです。<sup>[[4]](#references)</sup>
 
-より効果的な方法は、**シーケンス自体を seed** として扱い、**観測可能な状態**（response code、protocol state、parser phase、返された object type）を追加のフィードバックとして利用することです。<sup>[[4]](#references)</sup>
+より効果的なのは、**シーケンスそのものをシードとして扱い**、（応答コード、プロトコルの状態、パーサーのフェーズ、返されたオブジェクトの型などの）**観測可能な状態**を追加のフィードバックとして利用する方法です。<sup>[[4]](#references)</sup>
 
-- **有効な prefix message** は安定した状態に保ち、**遷移を引き起こす**メッセージを重点的に mutate します。
-- 次のステップが以前のレスポンスに依存する場合は、識別子とサーバー生成値をキャッシュします。
-- シリアライズ済み transcript 全体を不透明な blob として mutate するより、メッセージ単位での mutation/splicing を優先します。
-- protocol が意味のある response code を公開する場合は、それを**低コストな状態オラクル**として使い、より深く進行するシーケンスを優先します。
+- **有効なプレフィックスメッセージ**は安定させ、**状態遷移を引き起こす**メッセージに変異を集中させます。
+- 次のステップが以前の応答に依存する場合は、識別子やサーバーが生成した値をキャッシュします。
+- シリアライズされたトランスクリプト全体を不透明なデータ塊として変異させるより、メッセージごとの変異やスプライシングを優先します。
+- プロトコルが意味のある応答コードを公開している場合は、それを**低コストな状態オラクル**として利用し、より深い段階まで進むシーケンスを優先します。
 
-これが、認証が必要なバグ、隠れた遷移、「handshake 後にのみ発生する」parser バグなどが通常のファイル形式の fuzzing では見逃されがちな理由です。fuzzer は構造だけでなく、**順序、状態、依存関係**も維持する必要があります。<sup>[[4]](#references)</sup>
+認証が必要なバグ、隠れた遷移、あるいは「ハンドシェイク後にのみ発生する」パーサーのバグが、従来のファイル形式ファジングで見逃されやすいのも同じ理由です。ファジングツールは構造だけでなく、**順序、状態、依存関係**を保持しなければなりません。<sup>[[4]](#references)</sup>
 
-### Android Binder: 複数クライアントの driver fuzzing
+### <span class="translation-source-anchor" id="android-binder-multi-client-driver-fuzzing"></span>Android Binder：複数クライアントによるドライバーのファジング
 
-高い edge coverage でも IPC driver のバグを見逃すことがあります。coverage は**オブジェクトの所有権、参照カウント、保留中メッセージ、クリーンアップ順序、スレッドのインターリーブ**を表さないためです。[Android Binder IPC internals](../binary-exploitation/linux-kernel-exploitation/android-binder-ipc-internals-kernel-vulnerability-research.md) のページでは driver のオブジェクトモデルを解説しています。この例では fuzzer の harness に焦点を当てます。Android Binder は参考になるモデルです。割り当てパスと解放パスの両方に到達できても、必要な順序で複数のプロセスに同じ kernel object を操作させられなければ十分ではありません。<sup>[[15]](#references)</sup>
+エッジカバレッジが高くても、IPCドライバーのバグを見逃すことがあります。カバレッジでは**オブジェクトの所有権、参照カウント、保留中のメッセージ、クリーンアップの順序、スレッドのインターリーブ**が把握できないためです。[Android BinderのIPC内部構造](../binary-exploitation/linux-kernel-exploitation/android-binder-ipc-internals-kernel-vulnerability-research.md)のページではドライバーのオブジェクトモデルを解説し、この例ではファジング用ハーネスに焦点を当てます。Android Binderは参考になるモデルです。割り当てと解放の両方のパスに到達できても、必要な順序で複数のプロセスに同じカーネルオブジェクトを操作させられなければ十分ではありません。<sup>[[15]](#references)</sup>
 
-#### 個別の `ioctl` buffer ではなく protocol をモデル化する
+#### <span class="translation-source-anchor" id="model-the-protocol-not-isolated-ioctl-buffers"></span>独立した`ioctl`バッファーではなく、プロトコルをモデル化する
 
-テストケースは、**クライアント識別情報 + 操作 + 構造化引数**からなる順序付きの文法として表現します。Binder LKL fuzzer は protobuf と `libprotobuf-mutator` を使い、1 つの永続的な context-manager client と 2 つの通常の client を用います。semantic harness によって、バイト列の盲目的な mutation では壊れてしまう関係性を維持します。<sup>[[15]](#references)</sup>
+テストケースは、**クライアント識別情報＋操作＋構造化引数**からなる順序付き文法として表現します。Binder LKLファザーはprotobufと`libprotobuf-mutator`を使用し、永続的なコンテキストマネージャークライアント1つと通常のクライアント2つを備えています。セマンティックハーネスを使えば、無差別なバイト変異では壊されてしまう関係性を維持できます。<sup>[[15]](#references)</sup>
 
-- 以前の操作で返された値をキャッシュします。たとえば `BC_FREE_BUFFER` では、以前の `ioctl` が返した transaction-buffer pointer を再利用する必要があります。
-- 同期 transaction が完了し、後続の操作にも到達できるよう、有効なデフォルト reply を生成します。
-- 自分自身への transaction や、同じ target に対する複数の保留中 transaction など、成立しない遷移は拒否します。
-- singleton の bootstrap state は、入力ごとの reset の対象外にします。Binder では 1 回の boot につき `BINDER_SET_CONTEXT_MGR` の登録は 1 つだけ許可されるため、その client を繰り返し破棄して作り直すと、後続の入力が無効になります。
+- 以前の操作で返された値をキャッシュします。たとえば、`BC_FREE_BUFFER`では、以前の`ioctl`が返したトランザクションバッファーのポインターを再利用する必要があります。
+- 有効なデフォルト応答を生成し、同期トランザクションを完了させ、後続の操作にも到達できるようにします。
+- 自分自身へのトランザクションや、同じ対象に対する複数の保留中トランザクションなど、不可能な遷移は拒否します。
+- シングルトンのブートストラップ状態は、入力ごとのリセット対象から外しておきます。Binderでは、1回の起動につき`BINDER_SET_CONTEXT_MGR`を登録できるのは1度だけです。そのため、クライアントを繰り返し破棄して再作成すると、後続の入力が無効になります。
 
-有効な lifetime race のテンプレートとして、ある client にオブジェクトを転送させ、thread または process の cleanup を開始し、同時に受信側 client に transaction buffer を解放させる方法があります。CVE-2020-0423 の例では、`BINDER_TYPE_WEAK_BINDER` の転送後、`BINDER_THREAD_EXIT` と `BC_FREE_BUFFER` が競合すると、終了中の thread の cleanup path が使用中の埋め込み `binder_work` が解放される可能性がありました。<sup>[[15]](#references)</sup>
+有用なライフタイム競合のテンプレートとして、あるクライアントにオブジェクトを転送させ、スレッドまたはプロセスのクリーンアップを開始し、同時に受信側のクライアントにトランザクションバッファを解放させる方法があります。CVE-2020-0423の例では、`BINDER_TYPE_WEAK_BINDER`の転送後、`BINDER_THREAD_EXIT`と`BC_FREE_BUFFER`が競合すると、終了するスレッドのクリーンアップ処理がまだ使用している間に、埋め込みの`binder_work`が解放される可能性がありました。<sup>[[15]](#references)</sup>
 
-#### userspace kernel で制御されたインターリーブを再導入する
+#### <span class="translation-source-anchor" id="reintroduce-controlled-interleavings-in-a-userspace-kernel"></span>ユーザー空間カーネルで制御されたインターリーブを再現する
 
-[Linux Kernel Library (LKL)](https://github.com/lkl/linux) は実際の kernel code を userspace harness にリンクし、`lkl_syscall` を通じて syscall interface を公開します。これにより、protobuf state、coverage、KASAN を 1 つの process 内で簡単に連携できます。ただし LKL では通常、syscall の実行中に別の kernel thread が割り込むことはありません。race campaign では、選択した lock/unlock および lifetime 境界の周辺に `schedule()` のポイントを挿入し、各 yield で harness が次の client をランダムに選ぶようにします。各ポイントはスケジューリングの探索空間を拡大するため、対象を絞ってください。研究者が説明したランダムスケジューラは、upstream Binder fuzzer の一部では**ありません**。<sup>[[15]](#references)</sup>
+[Linux Kernel Library（LKL）](https://github.com/lkl/linux)は実際のカーネルコードをユーザー空間のハーネスにリンクし、`lkl_syscall`を通じてシステムコールインターフェースを公開します。これにより、protobufの状態、カバレッジ、KASANを1つのプロセス内で簡単に連携させられます。ただし、LKLでは通常、別のカーネルスレッドに割り込まれることなくシステムコールが実行されます。競合の検証では、選んだロック／アンロックやライフタイムの境界付近に`schedule()`ポイントを挿入し、各yieldで次のクライアントをハーネスにランダムに選ばせます。各ポイントによってスケジューリングの探索空間が広がるため、挿入箇所は絞り込んでください。研究者が説明したランダムスケジューラは、上流版Binderファザーには**含まれていません**。<sup>[[15]](#references)</sup>
 
-#### シリアライズ済み regression seed をビルドして再生する
+#### <span class="translation-source-anchor" id="build-and-replay-serialized-regression-seeds"></span>シリアライズ済み回帰シードの構築と再生
 
-upstream harness では、互換性のある `libprotobuf-mutator` を固定し、`LKL_FUZZING=1` で LKL fuzzing instrumentation と KASAN を有効にし、`MMU=1` で Binder 用の `CONFIG_MMU` を有効にします。<sup>[[16]](#references)</sup>
+上流のハーネスでは、互換性のある`libprotobuf-mutator`を固定し、`LKL_FUZZING=1`でLKLファジング用の計測とKASANを有効にし、`MMU=1`でBinder向けの`CONFIG_MMU`を有効にします。<sup>[[16]](#references)</sup>
 
 ```bash
 PROTOBUF_MUTATOR_DIR=/tmp/libprotobuf-mutator \
@@ -173,29 +173,29 @@ make -C tools/lkl LKL_FUZZING=1 MMU=1 \
   clean-conf fuzzers -j"$(nproc)"
 ```
 
-意図的に脆弱なリビジョンをチェックアウトするか、upstream に記載されたロールバックパッチを適用すれば、シリアライズされたシードを使って、場当たり的な C の proof of concept で再構築することなく、複数クライアント間の状態遷移全体を再現できます:<sup>[[16]](#references)</sup>
+意図的に脆弱なリビジョンをチェックアウトするか、上流で文書化されたロールバックパッチを適用した後なら、シリアライズ済みシードを使って、場当たり的なC製PoCで状態を再構築せずに、複数クライアントにまたがる状態遷移全体を再現できます。<sup>[[16]](#references)</sup>
 
 ```bash
 tools/lkl/fuzzers/binder/binder-fuzzer \
   tools/lkl/fuzzers/binder/seeds/CVE-2023-20938
 ```
 
-生成された KASAN use-after-free は、seed が脆弱なライフタイム経路に到達したことの確認として扱ってください。これは、カーネルコード実行や権限昇格に必要な後続のプリミティブを実証するものでは**ありません**。<sup>[[16]](#references)</sup>
+その結果得られるKASANのuse-after-freeは、シードが脆弱なライフタイム経路に到達したことの確認として扱ってください。これは、カーネルコード実行や権限昇格に必要な後続のプリミティブを**実証するものではありません**。<sup>[[16]](#references)</sup>
 
-## 単一マシンでの多様性の工夫（Jackalope 方式）
+## <span class="translation-source-anchor" id="single-machine-diversity-trick-jackalope-style"></span>単一マシンで多様性を得るテクニック（Jackalope方式）
 
-**生成による新規性**と**coverage の再利用**を組み合わせる実用的な方法は、永続サーバーに対して短命な worker を再起動することです。各 worker は空の corpus から開始し、`T` 秒後に同期し、統合された corpus でさらに `T` 秒実行してから再度同期し、その後終了します。これにより、蓄積された coverage を活用しながら、**世代ごとに新しい構造**を得られます。<sup>[[1]](#references)[[2]](#references)</sup>
+**生成による新規性**と**カバレッジの再利用**を実用的に組み合わせる方法は、永続サーバーに対して**短命なワーカーを再起動する**ことです。各ワーカーは空のコーパスから開始し、`T`秒後に同期し、結合したコーパスでさらに`T`秒実行してから、再度同期して終了します。これにより、蓄積したカバレッジを活用しつつ、**世代ごとに新しい構造を生成**できます。<sup>[[1]](#references)[[2]](#references)</sup>
 
-**サーバー:**
+**サーバー：**
 
 ```bash
 /path/to/fuzzer -start_server 127.0.0.1:8337 -out serverout
 ```
 
-**逐次ワーカー（ループの例）：**
+**順次実行するワーカー（ループ例）：**
 
 <details>
-<summary>Jackalope worker の再起動ループ</summary>
+<summary>Jackalopeワーカーの再起動ループ</summary>
 
 ```python
 import subprocess
@@ -226,42 +226,42 @@ while True:
 
 </details>
 
-**Notes:**
+**注：**
 
-- `-in empty` は各 generation で**新しい corpus**を強制します。
-- `-server_update_interval T` は**遅延同期**（まず新規性を優先し、その後再利用）を近似します。
-- grammar fuzzing モードでは、デフォルトで**初期 server sync はスキップされます**（`-skip_initial_server_sync` は不要）。
-- 最適な `T` は**target に依存**します。worker が「簡単な」coverage の大半を見つけた後に切り替えるのが、最も効果的です。
+- `-in empty`を指定すると、世代ごとに**新しいコーパス**が使われます。
+- `-server_update_interval T`は、**遅延同期**（まず新規性を追求し、その後に再利用すること）を実現します。
+- 文法ファジングモードでは、**デフォルトで初期サーバー同期がスキップされます**（`-skip_initial_server_sync`は不要です）。
+- 最適な`T`は**ターゲットに依存します**。「簡単な」カバレッジの大半をワーカーが発見した後に切り替えるのが、最もうまくいく傾向があります。
 
-## Harness 化が難しい target の Snapshot Fuzzing
+## <span class="translation-source-anchor" id="snapshot-fuzzing-for-hard-to-harness-targets"></span>ハーネス化が難しいターゲット向けのスナップショットファジング
 
-テスト対象のコードに到達するまでに**大きなセットアップコスト**（VM の起動、ログインの完了、packet の受信、container の解析、service の初期化）がかかる場合、代替手段として有用なのが **snapshot fuzzing** です。準備済みの process または VM の状態をキャプチャし、各 test case を target の入力経路に注入して、crash/timeout まで実行した後、snapshot を復元します。これにより初期化や protocol prefix の繰り返しを避けられ、**network service**、**firmware**、**認証後の attack surface**、**binary-only target** に有効です。<sup>[[9]](#references)[[10]](#references)</sup>
+テスト対象のコードが**大きなセットアップコストの後でしか**実行可能にならない場合（VMの起動、ログインの完了、パケットの受信、コンテナの解析、サービスの初期化など）、有用な代替手段として**スナップショットファジング**があります。準備が整ったプロセスまたはVMの状態を保存し、各テストケースをターゲットの入力経路に注入して、クラッシュまたはタイムアウトまで実行した後、スナップショットを復元します。これにより初期化やプロトコルのプレフィックスを繰り返さずに済み、**ネットワークサービス**、**ファームウェア**、**認証後の攻撃対象領域**、**バイナリのみのターゲット**に有用です。<sup>[[9]](#references)[[10]](#references)</sup>
 
-1. 興味のある状態が準備できるまで target を実行します。
-2. その時点の**memory + registers**を snapshot に保存します。
-3. 各 test case について、変異させた入力を関連する guest/process buffer に直接書き込みます。
-4. crash/timeout/reset まで実行します。
-5. snapshot を復元します。VM target では、対応している場合は**dirty page**のみ復元してから繰り返します。
+1. 対象を、関心のある状態が整うまで実行します。
+2. その時点で**メモリとレジスタ**のスナップショットを保存します。
+3. 各テストケースについて、変更した入力を関連するゲストまたはプロセスのバッファに直接書き込みます。
+4. クラッシュ、タイムアウト、またはリセットまで実行します。
+5. スナップショットを復元します。VMターゲットでは、対応している場合は**ダーティページ**のみを復元し、その後繰り返します。
 
-snapshot は、`recv`/`read` の後や packet の deserialization 時点など、最初にコストのかかる parse/dispatch 処理が始まる位置のできるだけ近くに置き、target が使用する入力 buffer を記録します。これは、繰り返し処理を避けるために snapshot を入力処理の奥へ移動する、adaptive-placement の原則に従っています。<sup>[[11]](#references)</sup>
+スナップショットは、`recv`/`read`の後やパケットのデシリアライズ時点など、最初にコストのかかる解析・ディスパッチ処理が行われる場所のできるだけ近くに配置し、ターゲットが使用する入力バッファを記録します。これは、処理の繰り返しを避けるためにスナップショットを入力処理のさらに奥へ移動する、適応型配置の原則に沿ったものです。<sup>[[11]](#references)</sup>
 
-### Protocol state 用の Incremental snapshot
+### <span class="translation-source-anchor" id="incremental-snapshots-for-protocol-states"></span>プロトコル状態向けのインクリメンタルスナップショット
 
-固定 snapshot はセットアップコストを回避しますが、複数の有効な message を必要とする遷移を、それだけで探索できるわけではありません。LibAFL-Qemu harness は protocol-state field への書き込みを監視し、state が変化したときに新しい snapshot を保存できます。[libslirp TCP harness](https://github.com/quarkslab/slirp_snapshots_stateful) は `tcpcb.t_state` を監視し、state と response flag を hash 化して snapshot を重複排除し、dirty page を親 snapshot との差分として保存します。次の構造化 message を変異させる前に、親の chain をたどって選択した snapshot を復元します。testcase には `SnapshotId` と生成された入力 bytes（`gen_bytes`）が保持され、snapshot manager は replay に必要な親子関係を追跡します。<sup>[[27]](#references)[[28]](#references)</sup>
+固定スナップショットを使えばセットアップコストは避けられますが、それだけでは、複数の有効なメッセージを必要とする遷移を探索できません。LibAFL-Qemuのハーネスは、プロトコル状態フィールドへの書き込みを監視し、状態が変化したときに新しいスナップショットを保存できます。[libslirp TCPハーネス](https://github.com/quarkslab/slirp_snapshots_stateful)では、`tcpcb.t_state`を監視し、状態と応答フラグをハッシュ化してスナップショットの重複を排除し、親スナップショットを基準にしたダーティページを保存します。次の構造化メッセージを変更する前に、親をたどって選択したスナップショットを復元します。テストケースは`SnapshotId`と生成された入力バイト（`gen_bytes`）を保持し、スナップショットマネージャーは再生に必要な親子関係を管理します。<sup>[[27]](#references)[[28]](#references)</sup>
 
-LibAFL-Qemu の user-mode `SnapshotModule` は mapping と target memory を保存しますが、CPU registers は保存しません。必要に応じて別途保持してください。説明されている manager は単一の root snapshot tree のみをサポートし、worker 間で snapshot ID を共有できません。また、multi-snapshot モードでは QASAN shadow state を直接再利用できません。offline triage では、別の instrumented process で入力 chain を再構築してください。`AsanHostModule` と `DrCovModule` を使用する場合、`fuzzer.evaluate_input` は必要な `pre_exec`/`post_exec` callback を実行しますが、`qemu.run` 単独では実行しません。<sup>[[27]](#references)[[28]](#references)</sup>
+LibAFL-Qemuのユーザーモード`SnapshotModule`はメモリマッピングとターゲットメモリを保存しますが、CPUレジスタは保存しません。必要に応じて、レジスタは別途保持してください。説明されているマネージャーがサポートするのは1つのルートスナップショットツリーであり、ワーカー間でスナップショットIDを共有することはできません。また、そのマルチスナップショットモードでは、QASANのシャドウ状態を直接再利用することもできません。オフラインでトリアージする場合は、別の計測済みプロセスで入力チェーンを再構築します。`AsanHostModule`と`DrCovModule`を使用する場合、`fuzzer.evaluate_input`は必要な`pre_exec`/`post_exec`コールバックを実行しますが、`qemu.run`だけでは実行されません。<sup>[[27]](#references)[[28]](#references)</sup>
 
-### 論理的な ring-buffer overread の検出
+### <span class="translation-source-anchor" id="catch-logical-ring-buffer-overreads"></span>論理リングバッファの読み取り範囲超過を検出する
 
-buffer の *valid-data count* を超えた読み取りは、host allocation の範囲内に収まり、通常の ASAN をすり抜けることがあります。[libslirp urgent-data の例](../binary-exploitation/qemu-kvm-vm-escape-chains.md#tcp-urgent-pointer-vs-valid-ring-buffer-bytes)では、unsigned byte count の underflow も発生します。source が利用できる場合、signed/unsigned integer-overflow instrumentation でその副作用を検出できます。report を抑制する前に、意図的な TCP sequence-number wrap と区別してください。より強力な oracle として提案されているのは、custom ring allocation を poison し、internal allocator の進行に合わせて有効な範囲だけを unpoison し、解放した範囲を再度 poison する方法です。LibAFL-Qemu は、source instrumentation の実用が難しい target 向けに ASAN poisoning API を提供しています。<sup>[[27]](#references)</sup>
+バッファの*有効データ数*を超える読み取りは、ホスト側の割り当て領域内に収まってしまい、通常のASANでは検出されないことがあります。[libslirpの緊急データの例](../binary-exploitation/qemu-kvm-vm-escape-chains.md#tcp-urgent-pointer-vs-valid-ring-buffer-bytes)では、符号なしバイト数もアンダーフローします。ソースコードを利用できる場合は、符号付き／符号なし整数オーバーフローの計装によってこの副作用を検出できます。報告を抑制する前に、意図的なTCPシーケンス番号のラップアラウンドと区別してください。より強力なオラクルとして提案されているのは、カスタムリングバッファの割り当て領域をポイズニングし、内部アロケーターの進行に合わせて有効範囲だけをポイズニング解除し、解放された範囲を再度ポイズニングする方法です。LibAFL-Qemuは、ソースコードへの計装が現実的でないターゲット向けに、ASANのポイズニングAPIを提供しています。<sup>[[27]](#references)</sup>
 
-## MAccConc による Linux Kernel Race の探索
+## <span class="translation-source-anchor" id="linux-kernel-race-exploration-with-maccconc"></span>MAccConcによるLinuxカーネルの競合探索
 
-[MAccConc](https://github.com/googleprojectzero/MAccConc) は、タイミングに敏感な Linux kernel race を、再現可能な memory-access schedule に変換します。2 context の **A-B-A** execution を自動で列挙することも、terminal UI/GUI で analyst が順序制約を指定することもできます。これは完全な concurrency fuzzer ではなく、実験的な研究用 tool です。現時点では LLVM 23+ とプロジェクト独自の patched kernel が必要で、command-line tool は2つの test thread をサポートし、提案されている userspace fuzzing layer は未実装です。<sup>[[17]](#references)[[18]](#references)</sup>
+[MAccConc](https://github.com/googleprojectzero/MAccConc)は、タイミングに左右されるLinuxカーネルの競合を、再現可能なメモリアクセススケジュールに変換します。2つのコンテキストによる**A-B-A**実行を自動的に列挙することも、ターミナルUI／GUIでアナリストが順序制約を指定することもできます。これは実験的な研究用ツールであり、完全な並行処理ファザーではありません。現時点ではLLVM 23以降と、プロジェクトでパッチを適用したカーネルが必要です。コマンドラインツールがサポートするテストスレッドは2つで、提案されているユーザー空間ファジング層は実装されていません。<sup>[[17]](#references)[[18]](#references)</sup>
 
-### Context 間の通信ポイントを収集する
+### <span class="translation-source-anchor" id="collect-cross-context-communication-points"></span>コンテキスト間の通信ポイントを収集する
 
-KASAN outline callback と patched KCOV memory-record support を有効にして、instrumented kernel を build します。プロジェクトの README では、call stack を利用可能な状態に保つため sibling-call optimization を無効にすることも推奨しています。<sup>[[17]](#references)[[18]](#references)</sup>
+KASANのアウトラインコールバックと、パッチ適用済みのKCOVメモリ記録サポートを有効にして、計装済みカーネルをビルドします。プロジェクトのREADMEでは、呼び出しスタックを利用可能な状態に保つため、兄弟呼び出し最適化も無効にすることを推奨しています。<sup>[[17]](#references)[[18]](#references)</sup>
 
 ```text
 CONFIG_KASAN=y
@@ -279,27 +279,27 @@ CONFIG_RANDOMIZE_BASE=n
 export KCFLAGS="-fno-optimize-sibling-calls -mllvm -sanitizer-coverage-prune-blocks=false"
 ```
 
-KASAN outline mode（`asan-instrumentation-with-call-threshold=0`）は、instrumented accessをhelper callに変換します。MAccConcのkernel patchは`asan-opt-same-temp`を無効にし、連続するaccessが統合されないようにします。global variableのraceを検出する必要がある場合は、`asan-opt-globals` optimizationも無効にしてください。KCOVは生成されたrecordをuserspaceに渡します。異なるexecution contextからのaccessを比較し、byte rangeが重なり、少なくとも片方がwriteを行うpairを保持します。`kfree()`もwriteとして扱うことで、lifetimeの遷移も候補になります。<sup>[[17]](#references)</sup>
+KASANのアウトラインモード（`asan-instrumentation-with-call-threshold=0`）では、計装されたアクセスがヘルパー関数の呼び出しに変換されます。MAccConcのカーネルパッチは`asan-opt-same-temp`を無効にし、連続するアクセスが統合されないようにします。グローバル変数の競合も検出する必要がある場合は、`asan-opt-globals`最適化も無効にしてください。KCOVは、得られた記録をユーザー空間に渡します。異なる実行コンテキストからのアクセスを比較し、バイト範囲が重なり、少なくとも一方が書き込みである組み合わせを残します。さらに、`kfree()`を書き込みとして扱うことで、ライフタイムの遷移も候補になります。<sup>[[17]](#references)</sup>
 
-initiating taskから処理が引き継がれる場合（packet processingやRCU callbackなど）、subsystemはKCOV remote-coverage handleを引き継ぐ必要があります。upstream remote KCOVはopt-inであり、任意のbackground workで自動的に利用できるわけではありません。そのため、引き継ぎが欠けると、実際に発生した相互作用を検出できないことがあります。<sup>[[17]](#references)[[19]](#references)</sup>
+パケット処理やRCUコールバックなど、起点となったタスクの外部で行われる処理では、サブシステムがKCOVのリモートカバレッジハンドルを引き継ぐ必要があります。上流版のリモートKCOVはオプトイン方式で、任意のバックグラウンド処理で自動的に利用できるわけではありません。そのため、引き継ぎが行われないと、実際の相互作用が見えなくなることがあります。<sup>[[17]](#references)[[19]](#references)</sup>
 
-### 実行ごとに同じ動的accessを特定する
+### <span class="translation-source-anchor" id="identify-the-same-dynamic-access-on-every-run"></span>実行のたびに同じ動的アクセスを特定する
 
-allocationごとに変わる可能性のある具体的なheap addressや、`memcpy()`や`spin_lock()`などのhelper内では曖昧になるinstruction addressだけを使ってreplayしないでください。MAccConcは**count-augmented stack trace**を使用します。各frameはcalleeと、そのcaller内での呼び出し回数を識別し、最後の要素はmemory-access instructionを識別します。SanitizerCoverageのfunction-entry/exit recordにより、userspaceはこの動的identifierを再構成できます。このidentifierは、addressの変化や無関係なcontrol-flowの揺らぎがあっても安定しています。<sup>[[17]](#references)</sup>
+割り当てのたびに変わりうる具体的なヒープアドレスを使って再生したり、`memcpy()`や`spin_lock()`のようなヘルパー内では曖昧になる命令アドレスだけを使って再生したりしないでください。MAccConcは**呼び出し回数を付加したスタックトレース**を使用します。各フレームは、呼び出し先と、その呼び出し元内での呼び出し回数を識別し、最後の要素はメモリアクセス命令を識別します。SanitizerCoverageの関数の入口／出口記録を使うと、ユーザー空間でこの動的識別子を再構築できます。この識別子は、アドレスの変化や無関係な制御フローの揺らぎがあっても安定しています。<sup>[[17]](#references)</sup>
 
-### 候補pairを強制scheduleに変換する
+### <span class="translation-source-anchor" id="convert-candidate-pairs-into-forced-schedules"></span>候補ペアを強制実行スケジュールに変換する
 
-patch適用済みの`KCOV_SET_DI` ioctlは、count-augmented access identifierをshared-flag actionに関連付けます。<sup>[[17]](#references)</sup>
+パッチ適用済みの `KCOV_SET_DI` ioctl は、カウント情報を付加したアクセス識別子を共有フラグアクションに関連付けます。<sup>[[17]](#references)</sup>
 
-| Action | Semantics |
+| アクション | 動作 |
 | --- | --- |
-| `DI_STACK_WAKE_PRE` | 選択したaccessの直前にflag *N*を設定します。 |
-| `DI_STACK_WAIT` | 選択したaccessの直前に、flag *N*が設定されるか、設定されたlimitに達するまでspinします。 |
-| `DI_STACK_WAKE_POST` | 選択したaccessの直後にflag *N*を設定します。 |
+| `DI_STACK_WAKE_PRE` | 選択したアクセスの直前にフラグ *N* を設定します。 |
+| `DI_STACK_WAIT` | 選択したアクセスの前に、フラグ *N* が設定されるか、設定された上限時間が経過するまでスピン待機します。 |
+| `DI_STACK_WAKE_POST` | 選択したアクセスの直後にフラグ *N* を設定します。 |
 
-部分的な**A-happens-before-B**制約を設定するには、Aに`DI_STACK_WAKE_POST`を、Bに`DI_STACK_WAIT`を同じflagで指定します。2つのcontextのscheduleを完全に指定する場合は、Bをblockした状態で開始し、AがBをwakeして最初のtransfer pointで待機するようにします。次のtransferでは、Bが逆の操作を行います。後者はdeterministic context switchingのように動作し、自動A-B-A explorerが使用する方式です。<sup>[[17]](#references)</sup>
+部分的な **AがBより先行する** 制約を設定するには、同じフラグを使って、Aに `DI_STACK_WAKE_POST` を、Bに `DI_STACK_WAIT` を指定します。2つのコンテキストからなるスケジュールを完全に指定するには、Bをブロック状態で開始し、最初の転送ポイントでAがBを起こして待機するようにします。次の転送では、Bが逆の操作を行います。後者は決定的なコンテキスト切り替えのように機能し、自動A-B-Aエクスプローラーが使用する方式です。<sup>[[17]](#references)</sup>
 
-最小限のcampaignでは、4つのhook（`test_setup`、2つのthread function、`test_end`）を含むtest caseをshared libraryとしてcompileし、制約なしのtraceを収集してから、A-B-Aの候補を列挙するか、疑わしいaccessの周辺に手動で制約を追加します。<sup>[[18]](#references)</sup>
+最小限のキャンペーンでは、4つのフックを備えたテストケース（`test_setup`、2つのスレッド関数、`test_end`）を共有ライブラリとしてコンパイルし、制約なしのトレースを収集した後、A-B-Aの候補を列挙するか、疑わしいアクセスの周辺に手動で制約を追加します。<sup>[[18]](#references)</sup>
 
 ```bash
 cc -shared -fPIC -o testcase.so testcase.c
@@ -308,72 +308,72 @@ cc -shared -fPIC -o testcase.so testcase.c
 ./kcov-terminal ./testcase.so
 ```
 
-タイムアウトは、正常な順序変更とは別に扱ってください。ロックや初期化／公開の依存関係により、2つ目のコンテキストが注入ポイントに到達できず、要求した順序を実現できない場合があります。また、KASANの検出漏れにも注意してください。直接のスタックアクセスは、範囲外アクセスの可能性がない限り通常はフックされず、デフォルトの最適化ではグローバル変数も対象外です。さらに、現在のコンパイラはASANとTSANのフックを同時に生成できません。最後に、ゲストがパニックになるとプロトタイプはKCOVバッファを失うため、独立したクラッシュコンソール／オラクルを維持してください。<sup>[[17]](#references)</sup>
+タイムアウトは、並べ替えに成功した場合と分けて解釈してください。ロックや初期化・公開に関する依存関係によって2つ目のコンテキストが注入ポイントに到達できず、要求した順序が実現不可能な場合があります。また、KASANの検出できないケースにも留意してください。直接のスタックアクセスは、境界外アクセスの可能性がない限り通常フックされません。デフォルトの最適化ではグローバル変数が省かれ、現在のコンパイラーではASANとTSANのフックを同時に出力できません。最後に、プロトタイプではゲストがパニックを起こすとKCOVバッファが失われるため、独立したクラッシュコンソール／オラクルを用意してください。<sup>[[17]](#references)</sup>
 
-将来の並行性ガイド付きファジングでは、入力またはシステムコールごとのメモリアクセス概要を記録し、コンテキスト間の通信ポイントとなる操作を組み合わせてから、その組み合わせのみを探索します。VMスナップショットを使うと、グローバル状態とアドレスを安定させられます。スナップショットを使わない場合は、割り当て箇所のメタデータを使って、実行間でオブジェクトを抽象化できます。これは提案されている拡張であり、現在のMAccConcユーザー空間ツールの機能ではありません。<sup>[[17]](#references)</sup>
+今後、並行処理を手掛かりとするファジングを行うには、入力またはシステムコールごとのメモリアクセスの概要を記録し、コンテキスト間の通信ポイントとなる操作を組み合わせてから、その組み合わせだけを探索します。VMスナップショットを使うと、グローバル状態とアドレスが安定します。スナップショットを使わない場合は、確保箇所のメタデータを使って、実行をまたいでオブジェクトを抽象化できます。これは提案されている拡張であり、現行のMAccConcユーザー空間ツールの機能ではありません。<sup>[[17]](#references)</sup>
 
-## Harness Introspection: 浅いファザーを早期に見つける
+## <span class="translation-source-anchor" id="harness-introspection-find-shallow-fuzzers-early"></span>ハーネスの分析：浅いファジングを早期に見つける
 
-ファジングキャンペーンが停滞したとき、問題はミューテーターではなく**ハーネス**にあることがよくあります。**到達可能性／カバレッジの内省**を使い、ファジングターゲットから静的には到達可能でも、動的にはほとんど、あるいはまったくカバーされない関数を見つけてください。こうした関数は通常、次の3つの問題のいずれかを示しています。<sup>[[12]](#references)</sup>
+キャンペーンが停滞したとき、問題はミューテーターではなく、**ハーネス**にあることがよくあります。**到達可能性／カバレッジの分析**を使って、ファジング対象から静的には到達可能であるものの、動的にはほとんど、あるいはまったくカバーされていない関数を見つけます。そうした関数は、通常、次の3つの問題のいずれかを示しています。<sup>[[12]](#references)</sup>
 
-- ハーネスがターゲットに入るタイミングが早すぎる、または遅すぎる。
-- シードコーパスに機能群が丸ごと欠けている。
-- 1つの巨大な「何でもする」ハーネスではなく、**2つ目のハーネス**が本当に必要である。
+- ハーネスが対象に入るタイミングが早すぎる、または遅すぎる。
+- シードコーパスに、機能のまとまりが丸ごと欠けている。
+- 対象には、巨大な「何でも実行する」ハーネス1つではなく、**2つ目のハーネス**が本当に必要である。
 
-OSS-Fuzz／ClusterFuzz形式のワークフローを使っている場合、Fuzz Introspectorは静的な到達可能性と実行時カバレッジを比較し、時間を区切った実行または公開コーパスからレポートを生成できます。<sup>[[12]](#references)</sup>
+OSS-Fuzz／ClusterFuzz形式のワークフローを使っている場合、Fuzz Introspectorで静的な到達可能性と実行時カバレッジを比較し、時間を設定した実行や公開コーパスからレポートを生成できます。<sup>[[12]](#references)</sup>
 
 ```bash
 python3 infra/helper.py introspector libdwarf --seconds=30
 python3 infra/helper.py introspector libdwarf --public-corpora
 ```
 
-レポートを参考に、未テストのパーサーパスに新しい harness を追加するか、特定の機能向けにコーパスを拡充するか、モノリシックな harness を小さなエントリーポイントに分割するかを判断します。
+レポートを使って、未テストのパーサーパスに新しいハーネスを追加するか、特定の機能のコーパスを拡張するか、単一の巨大なハーネスを小さなエントリーポイントに分割するかを判断します。
 
-## グラフ優先の fuzz ターゲット選定と mutation トリアージ
+## <span class="translation-source-anchor" id="graph-first-fuzz-target-selection-and-mutation-triage"></span>グラフ優先のファズ対象選定とミューテーションのトリアージ
 
-すでに**静的解析の検出結果**、**mutation testing の生き残り**、**カバレッジレポート**がある場合、それらを独立したリストとしてトリアージしないでください。まず**コールグラフ**を作成し、ノードに**サイクロマティック複雑度**、**エントリーポイント／信頼できない入力からの到達可能性**、および外部の検出結果を注記してから、グラフに関する問いを検討します。<sup>[[5]](#references)[[6]](#references)</sup>
+すでに**静的解析の検出結果**、**ミューテーションテストで生き残った変異**、**カバレッジレポート**がある場合、それらを独立したリストとしてトリアージしないでください。まず**呼び出しグラフ**を作成し、ノードに**循環的複雑度**、**エントリーポイント／信頼されていない入力からの到達可能性**、外部の検出結果を注記してから、グラフに関する問いを検討します。<sup>[[5]](#references)[[6]](#references)</sup>
 
-- 信頼できない入力から到達可能な、複雑度の高い関数はどれか？
-- パーサー／ハンドラーからセキュリティ上重要なコードへのパス上にある mutation の生き残りはどれか？
-- 異常に大きな**影響範囲**を持つ、アーキテクチャ上の要所となる関数はどれか？
+- 複雑度が高く、信頼されていない入力から到達可能な関数はどれですか？
+- パーサー／ハンドラーからセキュリティ上重要なコードへ至る経路上にある、ミューテーションテストで生き残った変異はどれですか？
+- アーキテクチャ上の要所で、**影響範囲**が特に大きい関数はどれですか？
 
-この方法で見つかる fuzz ターゲットは、単に「カバレッジが最も低いもの」を選ぶより適切なことが多くあります。**複雑度が高く**、外部から到達可能であることが確認されたパーサー／デコーダーは、カバレッジが低くても攻撃者が制御できるパスがない、孤立した内部ヘルパーよりも有力な harness 候補です。
+通常、こうした分析は「カバレッジが最も低い」という基準だけを使うより、優れたファズ対象を見つけやすくします。**複雑度が高く**、**外部から到達可能であること**が確認されたパーサー／デコーダーは、カバレッジが低くても攻撃者が制御できる経路がない、孤立した内部ヘルパーよりも有力なハーネス候補です。
 
-### 実践的なトリアージの手順
+### <span class="translation-source-anchor" id="practical-triage-workflow"></span>実践的なトリアージの手順
 
-1. コードベースから**コードグラフ**を作成し、関数ごとの複雑度／分岐メトリクスを抽出します。
-2. 攻撃者が制御できる入力を受け取る**エントリーポイント**を列挙します。例：リクエストハンドラー、デコーダー、インポーター、プロトコルパーサー、CLI／ファイルリーダー。
-3. これらのエントリーポイントから候補関数へのパスクエリを実行し、到達可能な攻撃対象領域と、到達不能または内部からしか使われないコードを切り分けます。
-4. 次の条件を組み合わせて満たすノードを優先します。
-   - 高い**サイクロマティック複雑度**
-   - 信頼できない入力から到達可能であることの確認
+1. コードベースから**コードグラフ**を作成し、関数ごとの複雑度／分岐の指標を抽出します。
+2. 攻撃者が制御する入力を受け取る**エントリーポイント**を列挙します。リクエストハンドラー、デコーダー、インポーター、プロトコルパーサー、CLI／ファイルリーダーなどが該当します。
+3. それらのエントリーポイントから候補関数への**経路クエリ**を実行し、到達可能な攻撃対象領域と、デッドコードまたは内部からしか使われないコードを切り分けます。
+4. 次の要素を組み合わせて持つノードを優先します。
+   - 高い**循環的複雑度**
+   - **信頼されていない入力から到達可能**であることが確認されている
    - 大きな**影響範囲**、または多数の下流依存先
-   - **SARIF** の検出結果、監査メモ、mutation の生き残りなど、裏付けとなる証拠
-5. スコアの高いノードから、対象を絞った harness を作成します。特に、hex／Base64／IP／メッセージデコーダーなどの**パーサー／codec**を優先します。
+   - **SARIF**の検出結果、監査メモ、ミューテーションテストで生き残った変異など、裏付けとなる証拠
+5. まずスコアの高いノードに対象を絞ったハーネスを作成します。特に、16進数、Base64、IP、メッセージの各デコーダーなどの**パーサー／コーデック**を優先します。
 
-### Mutation の生き残り：等価か、対処すべきか
+### <span class="translation-source-anchor" id="mutation-survivors-equivalent-vs-actionable"></span>ミューテーションテストで生き残った変異：等価か、対処が必要か
 
-Mutation testing では、ノイズの多い生き残りリストが生成されることがよくあります。すべての生き残りをセキュリティ上の問題とみなす前に、グラフを使って次の点を確認します。
+ミューテーションテストでは、ノイズの多い生存変異のリストが生成されることがよくあります。すべての生存変異をセキュリティ上の欠陥と見なす前に、グラフを使って次の点を確認してください。
 
-- 変異させた関数は、攻撃者が制御できるエントリーポイントから到達可能か？
-- すべての呼び出しパスは、変異させたチェックより強い不変条件によって制約されているか？
-- そのノードは、到達不能なコードや整形のみを行うロジックにあるのか、それとも影響の大きい算術／パーサーパスにあるのか？
+- 変異を加えた関数は、攻撃者が制御するエントリーポイントから到達可能ですか？
+- すべての呼び出し経路は、変異を加えたチェックよりも強い不変条件によって制約されていますか？
+- そのノードは、デッドコード、書式設定だけに関わるロジック、あるいは影響の大きい算術／パーサー経路のどこにありますか？
 
-到達不能なまま、または構造上の制約を受けている生き残りは、**等価ミュータント**であることがよくあります。一方、**到達可能**なままで、**境界条件**、**オーバーフロー／キャリーパス**、または**セキュリティ上重要な算術／パース処理**に関わる生き残りは、次の対象に加えるべきです。
+到達不能のままか、構造上の制約を受けている生存変異は、多くの場合**等価ミュータント**です。**到達可能**で、**境界条件**、**オーバーフロー／キャリー経路**、または**セキュリティ上重要な算術処理／パース処理**に関わるサバイバーは、次の項目に昇格させるべきです。
 
-- 新しい fuzz harness
+- 新しいファズハーネス
 - 直接的なプロパティ／不変条件テスト
-- 対象を絞ったエッジケースのテストベクター
+- 対象を絞ったエッジケース用ベクター
 
-### 外部の検出結果をグラフに対応付ける
+### <span class="translation-source-anchor" id="correlate-external-findings-onto-the-graph"></span>外部の検出結果をグラフに対応付ける
 
-SAST パイプラインが**SARIF**をエクスポートする場合、**ファイルと行範囲**を使って検出結果をグラフのノードに対応付け、グラフを利用して影響範囲を広げて確認します。<sup>[[6]](#references)</sup>
+SAST パイプラインが **SARIF** をエクスポートする場合、**ファイル＋行範囲**を使って検出結果をグラフノードに投影し、グラフを使って影響範囲を広げます。<sup>[[6]](#references)</sup>
 
-- 検出対象の関数の**影響範囲**を計算する
-- その検出結果がエントリーポイントからのいずれかのパス上にあるか確認する
-- 近接する検出結果を、同じ要所に集約されるものごとにグループ化する
+- フラグが立った関数の**影響範囲**を算出する
+- その検出結果がエントリーポイントからのいずれかの経路上にあるか確認する
+- 同じチョークポイントに集約される近接した検出結果をグループ化する
 
-これは、特定の関数に fuzzing の時間を割くか判断するときに役立ちます。**到達可能**で、**複雑度が高く**、すでに**SAST の検出結果がある**ノードは、攻撃者からのパスがない単に複雑なだけのノードよりも有力なターゲットであることが多くあります。
+これは、特定の関数にファジング時間を割くかどうか判断する際に役立ちます。**到達可能**で、**複雑**かつ、すでに**SAST の検出結果**があるノードは、攻撃者からの経路がない、単に複雑なだけのノードよりも有望なターゲットであることがよくあります。
 
 Trailmark を使ったワークフローの例。<sup>[[6]](#references)</sup>
 
@@ -391,47 +391,47 @@ engine.complexity_hotspots(10)
 engine.paths_between("handle_request", "parse_ipv6")
 ```
 
-重要なのは、**複雑さ x 露出度 x 影響度**の交差です。グラフを使って期待されるセキュリティ価値が最も高い fuzz 対象を選び、mutation を通過した入力をもとに、ハーネスで重点的に検証すべき境界と不変条件を判断します。<sup>[[5]](#references)</sup>
+重要なのは、**複雑さ × 露出度 × 影響度**の交差です。グラフを使って、期待されるセキュリティ価値が最も高いファズターゲットを選び、ミューテーション後に残った入力を使って、ハーネスで重点的にストレスを与えるべき境界条件と不変条件を判断します。<sup>[[5]](#references)</sup>
 
-## 暗号鍵エンコーディングの差分 fuzzing
+## <span class="translation-source-anchor" id="differential-fuzzing-of-cryptographic-key-encodings"></span>暗号鍵エンコーディングの差分ファジング
 
-有効なシリアライズ済み鍵または標準テストベクターから始めます。import と操作の処理経路に到達するために必要な長さと構造を保ちながら、エンコードされたフィールドを変更し、同じバイト列を独立した実装に送信します。受理結果とエラーを比較します。ランダム化された署名や暗号文は、バイト単位の比較ではなく正当性オラクルが必要です。署名を検証するか、カプセル化／デカプセル化の往復で共有秘密を比較します。テストベクターは既知のケースへの準拠を確認し、差分 mutation はそれらの範囲外にある不正なエンコーディングを調べます。<sup>[[23]](#references)[[26]](#references)</sup>
+有効なシリアライズ済み鍵または標準テストベクターを起点にします。インポートや操作の経路に到達するために必要な長さと構造を保ちながらエンコードされたフィールドを変更し、同じバイト列を独立した実装に入力します。受理結果とエラーを比較します。ランダム化された署名や暗号文は、バイト単位の比較ではなく、正しさのオラクルが必要です。署名を検証するか、カプセル化／デカプセル化の往復処理で共有秘密を比較してください。テストベクターは既知のケースに対する適合性を確認しますが、差分ミューテーションは、それらを超えて不正なエンコーディングを調べます。<sup>[[23]](#references)[[26]](#references)</sup>
 
-これらの鍵形式では、形式ごとのオラクルを使います。<sup>[[24]](#references)[[25]](#references)[[26]](#references)</sup>
+これらの鍵形式には、形式ごとのオラクルを使用します。<sup>[[24]](#references)[[25]](#references)[[26]](#references)</sup>
 
-- **ML-DSA expanded signing keys:** 鍵をパース可能な状態に保ちながら、パックされた `s1` または `s2` の係数を `[-η, η]` の範囲外に変更します。import または signing が拒否するか、生成された署名が検証に通るかを確認します。受理結果の違いだけでは標準違反とは言えません。FIPS 204 は追加の秘密鍵チェックを義務付けていないためです。[conditional leakage mechanism](../crypto/public-key/#malformed-ml-dsa-signing-keys-and-rejection-sampling-leakage)を参照してください。
-- **ML-KEM key pairs:** 必須のカプセル化鍵チェックとデカプセル化入力チェックを、import された鍵ペアに対する任意の pairwise-consistency check (PCT) と分けて確認します。公開鍵でカプセル化し、秘密鍵でデカプセル化して、共有秘密を比較します。不一致があれば、個々の鍵が入力チェックに合格していても、暗号化通信が壊れる可能性があります。API が操作時に入力を検証するのか、別の呼び出しで検証するのかを確認します。libcrux は `validate_public_key(pk)` と `validate_private_key(sk, ct)` を公開していますが、これらは PCT の代わりにはなりません。
-- **XMSS/XMSSMT raw keys:** メモリ内鍵を使った操作だけでなく、パラメータセットをまたいだシリアライズ済み**署名鍵と検証鍵**の往復をテストします。XMSS と XMSSMT は別々の4バイト OID 名前空間を使用するため、XMSSMT と衝突する OID を持つ鍵を、XMSS を先に試す OID のみのパーサーが誤分類し、import を拒否することがあります。報告された RustCrypto パーサーの問題は、署名偽造ではなく、相互運用性／可用性の失敗を示しています。
+- **ML-DSA の展開済み署名鍵：** 鍵をパース可能な状態に保ちながら、パック済みの `s1` または `s2` の係数を `[-η, η]` の範囲外に変更します。インポートまたは署名処理で拒否されるか、また生成された署名が検証に通るかを確認します。FIPS 204 は追加の秘密鍵チェックを義務付けていないため、受理結果の違いだけでは規格違反になりません。[条件付き漏えいの仕組み](../crypto/public-key/#malformed-ml-dsa-signing-keys-and-rejection-sampling-leakage)を参照してください。
+- **ML-KEM 鍵ペア：** 必須のカプセル化鍵チェックとデカプセル化入力チェックを、インポートしたペアに対する任意のペアワイズ一貫性チェック（PCT）と区別します。その公開鍵でカプセル化し、秘密鍵でデカプセル化して、共有秘密を比較します。個々の鍵が入力チェックに合格していても、不一致があれば暗号化通信が破綻する可能性があります。API が操作の中で入力を検証するのか、別の呼び出しで検証するのか確認します。libcrux は `validate_public_key(pk)` と `validate_private_key(sk, ct)` を公開していますが、これらは PCT の代わりにはなりません。
+- **XMSS/XMSSMTの生鍵：** メモリ内の鍵を使った操作だけでなく、パラメーターセットごとに、シリアライズした鍵の**署名と検証**の往復をテストします。XMSSとXMSSMTは別々の4バイトOID名前空間を持つため、XMSSを先に試すOIDのみのパーサーは、OIDが衝突するXMSSMT鍵を誤って分類し、インポートを拒否することがあります。報告されたRustCryptoパーサーの問題は、署名の偽造ではなく、相互運用性／可用性の障害を示すものです。
 
-## gosentry による Go Fuzzing: より強力なエンジン、型付き入力、差分チェック
+## <span class="translation-source-anchor" id="go-fuzzing-with-gosentry-stronger-engine-typed-inputs-and-differential-checks"></span>gosentryによるGoファジング：より強力なエンジン、型付き入力、差分チェック
 
-Go のターゲットにネイティブな `testing.F` ハーネスがすでにある場合、実用的なアップグレード方法は、[gosentry](https://github.com/trailofbits/gosentry) を使って同じハーネスを実行することです。これは `go test -fuzz` を維持しながら、バックエンドを **LibAFL** に置き換える Go toolchain の fork です。<sup>[[7]](#references)[[8]](#references)</sup>
+Goのターゲットにすでにネイティブの`testing.F`ハーネスがある場合、実用的なアップグレード方法は、同じハーネスを[gosentry](https://github.com/trailofbits/gosentry)で実行することです。これは、`go test -fuzz`を維持しつつ、バックエンドを**LibAFL**に切り替えたGoツールチェーンのフォークです。<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```bash
 ./bin/go test -fuzz=FuzzHarness --focus-on-new-code=false --catch-races=true --catch-leaks=true
 ```
 
-これは、native Go fuzzer が**難しい比較**、**型付き入力**、または**パーサー負荷の高い形式**で停滞するときに役立ちます。手法は変わりません。
+ネイティブのGoファザーが**難しい比較**、**型付き入力**、または**パーサー主体の形式**で行き詰まる場合に便利です。手法は変わりません。
 
-- シードには引き続き `f.Add(...)` を使い、コールバックには `f.Fuzz(...)` を使います。
-- 同じハーネスを再利用し、標準のツールチェーンではなく gosentry の `go` バイナリで実行します。
-- 実行結果は通常の coverage-guided fuzzing と同様に扱いますが、LibAFL のスケジューリング／ミューテーションと、より優れた周辺検出機能を利用できます。
+- シードには引き続き`f.Add(...)`を、コールバックには`f.Fuzz(...)`を使います。
+- 同じハーネスを再利用し、標準のツールチェーンではなくgosentryの`go`バイナリで実行します。
+- 実行キャンペーンは通常のカバレッジガイド付き実行として扱いながら、LibAFLのスケジューリング／変異と、より優れた周辺検出機能を利用します。
 
-### サイレントな失敗を fuzzing の検出結果にする
+### <span class="translation-source-anchor" id="turn-silent-failures-into-fuzz-findings"></span>サイレントな失敗をファジングの検出結果に変える
 
-Go のアセスメントでよくある問題は、危険な動作がデフォルトでは**クラッシュしない**ことです。gosentry を使うと、「問題はあるがサイレント」な状態を複数の種類の検出結果にできます。<sup>[[7]](#references)[[8]](#references)</sup>
+Goの評価で繰り返し問題になるのは、危険な動作がデフォルトでは**クラッシュしない**ことです。gosentryを使うと、「問題はあるがサイレント」な状態をいくつか検出結果として扱えるようになります。<sup>[[7]](#references)[[8]](#references)</sup>
 
-- `--panic-on=pkg.Func,...` を使うと、指定したログ／エラー処理をクラッシュとして扱えます（通常はログを出して処理を続けるだけの `log.Fatal` 型のコードパスに便利です）。
-- `--catch-races=true` を使うと、新たに検出したキューエントリーを Go の race detector で再実行できます。
-- `--catch-leaks=true` を使うと、新しいキューエントリーを `goleak` で再実行し、goroutine のリークが発生した時点で停止できます。
-- LibAFL のハング処理により、**無限ループ／極端に遅い入力**をタイムアウトとして消失させず、fuzzing の検出結果として保持できます。
-- 算術オーバーフローのチェックはデフォルトで組み込まれており、go-panikint 形式のインストルメンテーションによる切り詰めチェックもオプションで利用できます。
+- 選択したログ／エラー処理経路をクラッシュのように扱うには`--panic-on=pkg.Func,...`を指定します（通常はログを出して処理を続行するだけの`log.Fatal`形式のコード経路に便利です）。
+- 新たに見つかったキューエントリーをGoのレース検出器で再実行するには`--catch-races=true`を指定します。
+- 新しいキューエントリーを`goleak`で再実行し、ゴルーチンリークがあれば停止するには`--catch-leaks=true`を指定します。
+- LibAFLのハング処理により、**無限ループ／極端に遅い入力**をタイムアウトとして消失させず、ファジングの検出結果として記録します。
+- 算術オーバーフローのチェックはデフォルトで組み込まれており、go-panikint形式のインストルメンテーションによる切り詰めチェックも任意で利用できます。
 
-これは、セキュリティ上の影響がメモリ破損ではなく、**panic を伴わないパーサーの失敗**、**並行処理のバグ**、または**DoS のみを引き起こすハング**であるターゲットで特に有用です。
+これは、セキュリティ上の影響がメモリ破損ではなく、**パニックを伴わないパーサーの失敗**、**並行処理のバグ**、または**DoSにつながるハングのみ**であるターゲットで特に有効です。
 
-### 型付き Go API 向けの構造体対応 fuzzing
+### <span class="translation-source-anchor" id="struct-aware-fuzzing-for-typed-go-apis"></span>型付きGo API向けの構造体を考慮したファジング
 
-native Go fuzzing では主に `[]byte`、`string`、数値などのスカラー値を想定します。テスト対象のコードが型付きオブジェクトを受け取る場合、gosentry ではバイト列を引き続きミューテーションしながら、構造体、スライス、配列、ポインターなどの**複合値**を直接 fuzzing できます。<sup>[[7]](#references)[[8]](#references)</sup>
+ネイティブのGoファジングが主に想定するのは、`[]byte`、`string`、数値などのスカラー値です。テスト対象のコードが型付きオブジェクトを扱う場合、gosentryでは、バイト列を下層で変異させながら、**複合値**（構造体、スライス、配列、ポインター）を直接ファジングできます。<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```go
 type Input struct {
@@ -448,26 +448,26 @@ func FuzzStructInput(f *testing.F) {
 }
 ```
 
-fuzzing専用の偽のwire formatを構築すると、harness専用のパーサーコードによってロジックバグが隠れてしまいます。差分テストやgrammar-basedのcampaignでは、harnessの入力を単一の`[]byte`または`string`にし、代わりにcallback内でパースしてください。
+ファジング専用の偽のワイヤーフォーマットを作ると、ハーネスだけに存在するパーサーコードにロジックのバグが隠れてしまう場合に、この方法を使います。差分テストや文法ベースのキャンペーンでは、ハーネスの入力を単一の`[]byte`または`string`にし、代わりにコールバック内で解析します。
 
-### パーサーとプロトコル入力のgrammar-based fuzzing
+### <span class="translation-source-anchor" id="grammar-based-fuzzing-for-parsers-and-protocol-inputs"></span>パーサーとプロトコル入力のための文法ベースのファジング
 
-パーサー、フォーマット、入力言語の場合、gosentryはLibAFL上で**Nautilus grammar fuzzing**を実行できます。grammarはproduction ruleのJSON配列で、harnessは通常、単一の`[]byte`または`string`引数を受け取るようにします。<sup>[[7]](#references)[[8]](#references)</sup>
+パーサー、形式、入力言語には、gosentryを使ってLibAFL上で**Nautilus文法ファジング**を実行できます。文法は生成規則を並べたJSON配列で、通常、ハーネスは単一の`[]byte`または`string`引数を取ります。<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```bash
 ./bin/go test -fuzz=FuzzGrammarJSON --use-grammar --grammar=./testdata/JSON.json --focus-on-new-code=false
 ```
 
-方法論のメモ:
+手法に関するメモ：
 
-- バイトレベルの変異が初期の構文チェックでほとんど弾かれる場合は、grammar modeを使う。
-- 文法は仕様全体をモデル化するのではなく、言語/プロトコルの**セキュリティに関係する部分集合**に絞る。
-- 整数、長さ、状態機械の境界を試すため、terminal/nonterminalには大きな境界値を使う。
-- grammar modeでは入力の文法が有効に保たれるが、対象に渡されるのは引き続き**バイト列/文字列**である。そのため、パース処理とセマンティックチェックはハーネスで実行されるコード内に残る。
+- バイトレベルの変異の大半が初期の構文チェックで弾かれる場合は、文法モードを使います。
+- 言語/プロトコルの仕様全体をモデル化するのではなく、**セキュリティに関わるサブセット**に文法を絞ります。
+- 終端記号/非終端記号に大きな境界値を使い、整数、長さ、状態機械の境界を重点的にテストします。
+- 文法モードでは入力が文法に適合したものになりますが、ターゲットが受け取るのは引き続き**バイト列/文字列**なので、パースやセマンティックチェックはハーネス化されたコード内で行われます。
 
-### Differential fuzzing: クラッシュだけでなく実装同士を比較する
+### <span class="translation-source-anchor" id="differential-fuzzing-compare-implementations-not-just-crashes"></span>差分ファジング: クラッシュだけでなく、実装同士を比較する
 
-Goエコシステムで有効な手法は、**grammar-based differential fuzzing**である。有効な構造化入力を生成し、2つのparser、client、または状態遷移エンジンに渡す。<sup>[[7]](#references)[[8]](#references)</sup>
+Goエコシステムで有効な手法は、**文法ベースの差分ファジング**です。構造的に妥当な入力を生成し、2つのパーサー、クライアント、または状態遷移エンジンに与えます。<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```go
 f.Fuzz(func(t *testing.T, data []byte) {
@@ -481,59 +481,59 @@ f.Fuzz(func(t *testing.T, data []byte) {
 })
 ```
 
-以下を検出結果として扱います。
+次のような事象を検出結果として扱います。
 
-- 一方の実装はpanicするが、もう一方は適切に拒否する
-- 入力の受理・拒否に不一致がある
-- parse treeやデコードされたオブジェクトが異なる
-- state transition、nonce、balance、state rootに差異がある
+- 一方の実装がパニックを起こし、もう一方は正常に拒否する
+- 入力を受理するか拒否するかの不一致
+- パースツリーまたはデコードされたオブジェクトの違い
+- 状態遷移、ノンス、残高、または状態ルートの不一致
 
-これは、純粋なクラッシュfuzzingでは見逃されがちな**consensus mismatch**、**parser ambiguity**、**仕様と実装の乖離**を見つける実践的な方法です。
+これは、純粋なクラッシュファジングでは見逃されがちな**コンセンサスの不一致**、**パーサーの曖昧さ**、**仕様と実装の乖離**を見つける実践的な方法です。
 
 {{#ref}}
 proof-assistant-formal-verification-security.md
 {{#endref}}
 
-### coverageレポートの作成にcampaign corpusを再利用する
+### <span class="translation-source-anchor" id="reuse-the-campaign-corpus-for-coverage-reporting"></span>キャンペーンのコーパスを再利用してカバレッジをレポートする
 
-campaign後、保存済みのqueue corpusを再実行すると、別途corpusを手動でエクスポートせずにGo coverageレポートを作成できます。<sup>[[7]](#references)[[8]](#references)</sup>
+キャンペーン終了後、保存されたキューのコーパスを再生してGoのカバレッジレポートを生成できます。別のコーパスを手動でエクスポートする必要はありません。<sup>[[7]](#references)[[8]](#references)</sup>
 
 ```bash
 ./bin/go test -fuzz=FuzzHarness --generate-coverage .
 ```
 
-同じ package から、同じ `-fuzz` target を指定してコマンドを実行し、gosentry が適切なキャッシュ済み campaign state を解決できるようにしてください。
+gosentryが適切なキャッシュ済みキャンペーン状態を解決できるよう、**同じパッケージ**から**同じ`-fuzz`ターゲット**を指定してコマンドを実行します。
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [ミューテーション文法 fuzzing](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
+- [1] [ミューテーション文法ファジング](https://projectzero.google/2026/03/mutational-grammar-fuzzing.html)
 - [2] [Jackalope](https://github.com/googleprojectzero/Jackalope)
-- [3] [AFL++ fuzzing の詳細](https://aflplus.plus/docs/fuzzing_in_depth/)
-- [4] [AFLNet 5 年後：カバレッジガイド型プロトコル fuzzing について](https://arxiv.org/abs/2412.20324)
-- [5] [Trailmark がコードをグラフに変換](https://blog.trailofbits.com/2026/04/23/trailmark-turns-code-into-graphs/)
+- [3] [AFL++ファジングの詳細](https://aflplus.plus/docs/fuzzing_in_depth/)
+- [4] [AFLNet、その5年後: カバレッジガイド付きプロトコルファジングについて](https://arxiv.org/abs/2412.20324)
+- [5] [Trailmarkはコードをグラフに変える](https://blog.trailofbits.com/2026/04/23/trailmark-turns-code-into-graphs/)
 - [6] [trailofbits/trailmark](https://github.com/trailofbits/trailmark)
-- [7] [Go の fuzzing にはツールキットの半分が欠けていた。修正するために toolchain を fork した。](https://blog.trailofbits.com/2026/05/12/go-fuzzing-was-missing-half-the-toolkit.-we-forked-the-toolchain-to-fix-it./)
+- [7] [Goのファジングにはツールキットの半分が欠けていた。修正するためにツールチェーンをフォークした。](https://blog.trailofbits.com/2026/05/12/go-fuzzing-was-missing-half-the-toolkit.-we-forked-the-toolchain-to-fix-it./)
 - [8] [trailofbits/gosentry](https://github.com/trailofbits/gosentry)
-- [9] [SNPSFuzzer：snapshot を使用したステートフルネットワークプロトコル向け高速 greybox fuzzer](https://arxiv.org/abs/2202.03643)
-- [10] [文法がなくても問題ない：システムコールの記述なしで Linux kernel を fuzzing する試み](https://seclab.bu.edu/papers/FuzzNG-ndss2023.pdf)
-- [11] [Snappy：適応型・変更可能な snapshot による効率的な fuzzing](https://project-theseus.nl/publication/2022/snappy/)
+- [9] [SNPSFuzzer: スナップショットを用いた、ステートフルなネットワークプロトコル向け高速グレーボックスファザー](https://arxiv.org/abs/2202.03643)
+- [10] [文法がなくても問題なし: システムコール記述なしでLinuxカーネルをファジングするために](https://seclab.bu.edu/papers/FuzzNG-ndss2023.pdf)
+- [11] [Snappy：適応型・可変スナップショットによる効率的なファジング](https://project-theseus.nl/publication/2022/snappy/)
 - [12] [Fuzz Introspector](https://google.github.io/oss-fuzz/advanced-topics/fuzz-introspector/)
-- [13] [AFL++ LLVM instrumentation：path と caller の coverage](https://github.com/AFLplusplus/AFLplusplus/blob/stable/instrumentation/README.llvm.md)
-- [14] [予測型コンテキスト依存 fuzzing](https://www.ndss-symposium.org/ndss-paper/predictive-context-sensitive-fuzzing/)
-- [15] [Android Offensive Security Blog - Binder fuzzing](https://androidoffsec.withgoogle.com/posts/binder-fuzzing/)
-- [16] [LKL Android Binder fuzzer - build と regression seed のドキュメント](https://github.com/lkl/linux/blob/master/tools/lkl/fuzzers/binder/README.md)
-- [17] [MAccConc：制御されたメモリアクセスのインターリーブによる Linux kernel の race condition の調査](https://projectzero.google/2026/09/maccconc-race-condition.html)
+- [13] [AFL++ LLVM インストルメンテーション：パスと呼び出し元のカバレッジ](https://github.com/AFLplusplus/AFLplusplus/blob/stable/instrumentation/README.llvm.md)
+- [14] [予測型コンテキスト依存ファジング](https://www.ndss-symposium.org/ndss-paper/predictive-context-sensitive-fuzzing/)
+- [15] [Android Offensive Security Blog - Binder ファジング](https://androidoffsec.withgoogle.com/posts/binder-fuzzing/)
+- [16] [LKL Android Binder ファザー - ビルドと回帰シードのドキュメント](https://github.com/lkl/linux/blob/master/tools/lkl/fuzzers/binder/README.md)
+- [17] [MAccConc：制御されたメモリアクセスのインターリーブによる Linux カーネルの競合状態の調査](https://projectzero.google/2026/09/maccconc-race-condition.html)
 - [18] [googleprojectzero/MAccConc](https://github.com/googleprojectzero/MAccConc)
-- [19] [KCOV：fuzzing のための code coverage](https://docs.kernel.org/dev-tools/kcov.html)
-- [20] [CFITSIO の拡張ファイル名構文](https://heasarc.gsfc.nasa.gov/docs/software/fitsio/filters.html)
-- [21] [Doyensec Advisory：CFITSIO 2025 年第 4 四半期](https://www.doyensec.com/resources/Doyensec_Advisory_CFITSIO_Q42025.pdf)
-- [22] [CFITSIO の拡張ファイル名構文の fuzzing：16 件のメモリ安全性脆弱性と Codex を活用したトリアージ](https://blog.doyensec.com/2026/04/20/cfitsio-fuzzing.html)
-- [23] [暗号技術の differential fuzzing](https://blog.quarkslab.com/differential-fuzzing-for-cryptography.html)
+- [19] [KCOV：ファジング向けコードカバレッジ](https://docs.kernel.org/dev-tools/kcov.html)
+- [20] [CFITSIO 拡張ファイル名構文](https://heasarc.gsfc.nasa.gov/docs/software/fitsio/filters.html)
+- [21] [Doyensec アドバイザリ：CFITSIO 第4四半期 2025](https://www.doyensec.com/resources/Doyensec_Advisory_CFITSIO_Q42025.pdf)
+- [22] [CFITSIO 拡張ファイル名構文のファジング：16件のメモリ安全性の脆弱性と Codex を活用したトリアージ](https://blog.doyensec.com/2026/04/20/cfitsio-fuzzing.html)
+- [23] [暗号技術の差分ファジング](https://blog.quarkslab.com/differential-fuzzing-for-cryptography.html)
 - [24] [NIST FIPS 203：モジュール格子ベースの鍵カプセル化メカニズム標準](https://doi.org/10.6028/NIST.FIPS.203)
-- [25] [XMSSMT OID parsing bug - RustCrypto issue #1442](https://github.com/RustCrypto/signatures/issues/1442)
+- [25] [XMSSMT OID の解析バグ - RustCrypto issue #1442](https://github.com/RustCrypto/signatures/issues/1442)
 - [26] [耐量子暗号実装の現状](http://blog.quarkslab.com/state-of-post-quantum-cryptography-implementations.html)
-- [27] [snapshot による CVE-2026-9539 への到達](http://blog.quarkslab.com/snapshotting-our-way-to-cve-2026-9539.html)
+- [27] [スナップショットで CVE-2026-9539 にたどり着く](http://blog.quarkslab.com/snapshotting-our-way-to-cve-2026-9539.html)
 - [28] [Quarkslab slirp_snapshots_stateful](https://github.com/quarkslab/slirp_snapshots_stateful)
-- [29] [Project Zero - fuzzer 対 AI：JavaScript engine における Fuzzilli と BigSleep の比較](https://projectzero.google/2026/10/fuzzing-v-AI.html)
+- [29] [Project Zero - ファザー対AI：JavaScriptエンジンにおけるFuzzilliとBigSleepの比較](https://projectzero.google/2026/10/fuzzing-v-AI.html)
 
 {{#include ../banners/hacktricks-training.md}}

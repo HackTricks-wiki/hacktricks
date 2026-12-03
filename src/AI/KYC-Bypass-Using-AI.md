@@ -1,52 +1,52 @@
-# AIを使用したKYC Bypass
+# <span class="translation-source-anchor" id="kyc-bypass-using-ai"></span>AIを利用したKYCのバイパス
 
 {{#include ../banners/hacktricks-training.md}}
 
-Generative models can be used to **ブラウザベースのKYC、年齢確認、生体 liveness ワークフローを bypass する**ことができます。弱点は、多くの場合、**transport や cloud liveness provider ではなく、camera trust boundary にあります**。デスクトップブラウザは通常、`getUserMedia()` が webcam として公開するデバイスを、そのまま信頼します。<sup>[[1]](#references)</sup>
+生成モデルを使うと、**ブラウザベースのKYC、年齢確認、生体認証のライブネス確認ワークフローを回避**できます。弱点は、多くの場合、**転送**やクラウドのライブネス確認プロバイダーではなく、**カメラの信頼境界**にあります。デスクトップブラウザーは通常、`getUserMedia()`がウェブカメラとして公開するデバイスをそのまま信頼します。<sup>[[1]](#references)</sup>
 
-## Practical Attack Chain
+## <span class="translation-source-anchor" id="practical-attack-chain"></span>実践的な攻撃チェーン
 
-1. **challenge に準拠した media を生成する**。source actor と victim reference image を使用し、video-to-video model で生成します。<sup>[[1]](#references)</sup>
-2. **signing または upload の前に偽造した stream を inject する**。たとえば、`v4l2loopback` で作成した Linux virtual camera に、OBS または FFmpeg から入力します。<sup>[[3]](#references)</sup>
-3. ブラウザと vendor SDK（WebRTC、AWS など）に、**攻撃者が制御する frames を、実際の webcam から取得されたかのように capture、sign、upload させる**。<sup>[[2]](#references)</sup>
+1. 動画から動画を生成するモデルを使い、元となる人物の映像と被害者の参照画像から、**チャレンジに適合するメディアを生成**します。<sup>[[1]](#references)</sup>
+2. たとえば、`v4l2loopback`で作成し、OBSまたはFFmpegから映像を入力するLinux仮想カメラを介して、**署名またはアップロードの前に偽造ストリームを注入**します。<sup>[[3]](#references)</sup>
+3. ブラウザーとベンダーのSDK（WebRTC、AWSなど）に、**攻撃者が制御するフレームを実際のウェブカメラからの映像であるかのように取り込み、署名し、アップロード**させます。<sup>[[2]](#references)</sup>
 
-これは assessment で重要です。signed WebSocket chunks や proprietary SDK framing により、**network-layer tampering** は実行が難しい場合がありますが、**camera-layer injection** は依然として機能する可能性があるためです。<sup>[[1]](#references)</sup>
+これは評価において重要です。署名付きWebSocketチャンクや独自SDKのフレーミングによって**ネットワーク層での改ざん**が現実的でない場合でも、**カメラ層への注入**は依然として機能するためです。<sup>[[1]](#references)</sup>
 
-## High-Value Testing Angles
+## <span class="translation-source-anchor" id="high-value-testing-angles"></span>優先度の高いテスト項目
 
-- **Virtual webcam acceptance**: デスクトップブラウザから flow が機能する場合、OBS、`v4l2loopback`、または vendor virtual cameras が通常の peripherals として受け入れられるかをテストします。<sup>[[1]](#references)</sup>
-- **Camera API redirection on mobile**: Frida などの runtime instrumentation が camera APIs に hook し、sensor buffers を MP4 ファイルまたは emulator-backed virtual camera の frames に置き換える場合、native flow も脆弱である可能性があります。これには client execution environment の制御が必要であり、root/jailbreak および application-integrity signals と併せて assessment する必要があります。<sup>[[1]](#references)</sup>
-- **Constraint weakening**: 正確な `deviceId`、`frameRate`、`width`、`height`、または `facingMode` を要求するページでは、`navigator.mediaDevices.getUserMedia` を monkeypatching し、strict constraints をより広い ranges に置き換えることで bypass できる場合があります。<sup>[[4]](#references)</sup>
-- **Low-quality generation plus post-processing**: 安価に生成した video を、FFmpeg で upscale または frame-interpolated することで capture constraints を満たせるかをテストします。<sup>[[1]](#references)</sup>
-- **Predictable active challenges**: 繰り返し行われる head-movement や light-flash sequences は、recording して generative workflow を通じて replay できる可能性があります。
-- **Weak replay detection**: crop や position shifts、overlay changes、わずかな motion などの単純な scene perturbations は、anti-replay logic が表面的な frame similarity のみを確認する場合に十分となる可能性があります。<sup>[[1]](#references)</sup>
+- **仮想ウェブカメラの受け入れ**：デスクトップブラウザーでワークフローが動作する場合、OBS、`v4l2loopback`、またはベンダー製の仮想カメラが通常の周辺機器として受け入れられるかをテストします。<sup>[[1]](#references)</sup>
+- **モバイルでのカメラAPIのリダイレクト**：Fridaなどによる実行時インストルメンテーションでカメラAPIをフックし、センサーバッファーをMP4ファイルやエミュレーター上の仮想カメラからのフレームに差し替えると、ネイティブアプリのフローにも脆弱性が残る場合があります。これはクライアントの実行環境を制御する必要があるため、root化／脱獄やアプリケーションの完全性を示すシグナルと併せて評価する必要があります。<sup>[[1]](#references)</sup>
+- **制約の緩和**：`deviceId`、`frameRate`、`width`、`height`、`facingMode`の厳密な指定を求めるページは、`navigator.mediaDevices.getUserMedia`をモンキーパッチして厳密な制約をより広い範囲に置き換えることで、回避できる場合があります。<sup>[[4]](#references)</sup>
+- **低品質な生成と後処理の組み合わせ**：低コストで生成した動画をFFmpegで十分にアップスケールまたはフレーム補間し、キャプチャ要件を満たせるかテストします。<sup>[[1]](#references)</sup>
+- **予測可能なアクティブチャレンジ**：頭の動きや光の点滅を繰り返し求めるシーケンスは、記録して生成ワークフローで再生する価値があります。
+- **リプレイ検出の不備**：リプレイ対策のロジックが表面的なフレーム類似度しか確認しない場合、トリミングや位置のずらし、オーバーレイの変更、わずかな動きといった単純なシーンの変化だけで十分なことがあります。<sup>[[1]](#references)</sup>
 
-## Mobile vs. Desktop Trust Differences
+## <span class="translation-source-anchor" id="mobile-vs-desktop-trust-differences"></span>モバイルとデスクトップの信頼性の違い
 
-Native mobile apps は、次の要素によって攻撃者のコストを高められます。<sup>[[1]](#references)</sup>
+ネイティブのモバイルアプリでは、次の方法で攻撃者のコストを高められます。<sup>[[1]](#references)</sup>
 
-- **hardware-backed provenance または attestation signals**。platform と capture stack が実際に公開している場合は、Secure Element-backed evidence を含みます。
-- **execution-integrity** signals。**Play Integrity** や **App Attest** などです。<sup>[[5]](#references)[[6]](#references)</sup>
-- video と accelerometer または gyroscope telemetry 間の **motion correlation**。
+- **ハードウェアに裏付けられた来歴情報またはアテステーションシグナル**。プラットフォームとキャプチャスタックが実際に提供する場合は、セキュアエレメントに裏付けられた証拠も含みます。
+- **実行環境の完全性**を示すシグナル。たとえば、**Play Integrity**や**App Attest**です。<sup>[[5]](#references)[[6]](#references)</sup>
+- **動画と加速度計またはジャイロスコープのテレメトリーとの動きの相関**。
 
-Desktop web flows には、通常、同等の camera chain of trust がないため、一般的に最も容易な path となります。<sup>[[1]](#references)</sup>
+デスクトップのウェブフローには通常、同等のカメラの信頼チェーンがないため、一般に最も容易に攻撃できる経路です。<sup>[[1]](#references)</sup>
 
-## Defensive Review Notes
+## <span class="translation-source-anchor" id="defensive-review-notes"></span>防御面のレビュー項目
 
-KYC または liveness integration を review する際は、次の点を確認します。<sup>[[1]](#references)</sup>
+KYCまたはライブネス確認の統合をレビューする際は、次の点を確認します。<sup>[[1]](#references)</sup>
 
-- mobile capture のみを対象に threat-modeling された workflow に対して、**desktop-browser fallback** を許可していないか。
-- suspicious sessions に対する強力な human escalation なしに、主に **algorithmic liveness** に依存していないか。
-- pre-record して generation pipeline に入力できる、**stable または predictable な challenges** を使用していないか。
-- **`getUserMedia` monkeypatching**、virtual cameras、整合しない browser hardware telemetry、または device attestation の欠如を検出しているか。<sup>[[1]](#references)</sup>
+- モバイルでの撮影のみを想定して脅威モデリングされたワークフローに、**デスクトップブラウザーへのフォールバック**を許可している。
+- 不審なセッションに対する人間によるエスカレーションが十分でないまま、主に**アルゴリズムによるライブネス検証**に依存している。
+- 事前に録画して生成パイプラインに取り込める、**一定または予測可能なチャレンジ**を使用している。
+- **`getUserMedia`のモンキーパッチ**、仮想カメラ、ブラウザーのハードウェアテレメトリーの不整合、またはデバイスアテステーションの欠如を検出する。<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [Synacktiv - KYC: generative video models を使用した年齢確認の Bypass](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
-- [2] [Amazon Rekognition Face Liveness](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)
+- [1] [Synacktiv - KYC：生成動画モデルを使った年齢確認の回避](https://www.synacktiv.com/en/publications/kyc-bypass-age-verification-using-generative-video-models.html)
+- [2] [Amazon Rekognition の顔のライブネス](https://docs.aws.amazon.com/rekognition/latest/dg/face-liveness.html)
 - [3] [v4l2loopback](https://github.com/v4l2loopback/v4l2loopback)
 - [4] [MDN - MediaDevices.getUserMedia()](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia)
-- [5] [Android Developers — Play Integrity API](https://developer.android.com/google/play/integrity)
-- [6] [Apple Developer — App Attest](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity)
+- [5] [Android デベロッパー — Play Integrity API](https://developer.android.com/google/play/integrity)
+- [6] [Appleデベロッパ — App Attest](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity)
 
 {{#include ../banners/hacktricks-training.md}}

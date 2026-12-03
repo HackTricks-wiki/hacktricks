@@ -1,179 +1,182 @@
-# macOS xpc_connection_get_audit_token Attack
+# <span class="translation-source-anchor" id="macos-xpc_connection_get_audit_token-attack"></span>macOS xpc_connection_get_audit_token 攻撃
 
 {{#include ../../../../../../banners/hacktricks-training.md}}
 
-**詳細については原文を確認してください:** [**https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/**](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)。以下はその要約です:<sup>[[1]](#references)</sup>
+**詳細については、元の投稿を確認してください:** [**https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/**](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)。以下は要約です:<sup>[[1]](#references)</sup>
 
-## Mach Messages の基本情報
+## <span class="translation-source-anchor" id="mach-messages-basic-info"></span>Machメッセージの基本情報
 
-Mach Messages について知らない場合は、まず以下のページを確認してください:
+Machメッセージについて知らない場合は、まずこちらのページを確認してください:
 
 
 {{#ref}}
 ../../
 {{#endref}}
 
-現時点では、以下を覚えておいてください（[こちらの定義](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing)）:<sup>[[1]](#references)</sup>\
-Mach messages は _mach port_ 経由で送信されます。これは mach kernel に組み込まれた、**単一の receiver と複数の sender による通信** channel です。**複数の process が** mach port に **messages を送信できます**が、どの時点でも、そこから **read できる process は1つだけ**です。file descriptors や sockets と同様に、mach ports は kernel によって割り当て・管理され、process から見えるのは integer だけです。process はこの integer を使用して、使用したい mach port を kernel に指定できます。
+ひとまず、次のことを覚えておいてください（[こちらの定義](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing)）:<sup>[[1]](#references)</sup>\
+Machメッセージは _machポート_ を介して送信されます。これはmachカーネルに組み込まれた**単一受信者・複数送信者の通信**チャネルです。**複数のプロセスが** machポートにメッセージを送信できますが、いかなる時点でも**そこから読み取れるプロセスは1つだけ**です。ファイルディスクリプターやソケットと同様に、machポートはカーネルによって割り当てられ管理されます。プロセスから見えるのは整数値だけであり、それを使って、使用するmachポートをカーネルに指定します。
 
-## XPC Connection
+## <span class="translation-source-anchor" id="xpc-connection"></span>XPC接続
 
-XPC connection の確立方法を知らない場合は、以下を確認してください:
+XPC接続の確立方法を知らない場合は、こちらを確認してください:
 
 
 {{#ref}}
 ../
 {{#endref}}
 
-## 脆弱性の概要
+## <span class="translation-source-anchor" id="vuln-summary"></span>脆弱性の概要
 
-知っておくべき重要な点は、**XPC の abstraction は one-to-one connection である**一方で、**複数の sender を扱える technology の上に構築されている**ことです。そのため:
+知っておくべき重要な点は、**XPCの抽象化は1対1の接続**である一方、その基盤となる技術では**複数の送信者が存在できるため、次のようになります:**
 
-- Mach ports は single receiver、**multiple sender** です。
-- XPC connection の audit token は、**最後に受信した message からコピーされた audit token** です。
-- XPC connection の **audit token** を取得することは、多くの **security checks** にとって重要です。<sup>[[1]](#references)</sup>
+- Machポートは受信者が1つで、**送信者は複数**です。
+- XPC接続の監査トークンは、**最後に受信したメッセージからコピーされた**監査トークンです。
+- XPC接続の**監査トークン**を取得することは、多くの**セキュリティチェック**に不可欠です。<sup>[[1]](#references)</sup>
 
-前述の状況は有望に聞こえますが、問題を引き起こさないシナリオもあります（[こちらより](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing)）:<sup>[[1]](#references)</sup>
+ただし、前述の状況は有望に見えるものの、問題を引き起こさないケースもあります（[こちらより](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing)）:<sup>[[1]](#references)</sup>
 
-- Audit tokens は、connection を受け入れるかどうかを判断する authorization check によく使用されます。この処理は service port への message を使用して行われるため、**まだ connection は確立されていません**。この port への追加 messages は、単に追加の connection requests として処理されます。したがって、**connection を受け入れる前の checks は脆弱ではありません**（これは `-listener:shouldAcceptNewConnection:` 内の audit token も安全であることを意味します）。そのため、**特定の actions を検証する XPC connections** を探すことになります。
-- XPC event handlers は同期的に処理されます。つまり、concurrent dispatch queues 上であっても、次の message の処理を開始する前に、1つの message の event handler を完了する必要があります。そのため、**XPC event handler 内では、他の通常の（reply ではない）messages によって audit token が上書きされることはありません**。<sup>[[1]](#references)</sup>
+- 監査トークンは、接続を受け入れるかどうかを判断する認可チェックによく使われます。これはサービスのポートにメッセージを送信して行われるため、**まだ接続は確立されていません**。このポートへの追加メッセージは、追加の接続要求として処理されるだけです。したがって、接続を受け入れる前の**チェックは脆弱ではありません**（つまり、`-listener:shouldAcceptNewConnection:`内では監査トークンは安全です）。そのため、私たちが探しているのは、**特定のアクションを検証するXPC接続**です。
+- XPCイベントハンドラーは同期的に処理されます。つまり、並行ディスパッチキュー上であっても、次のメッセージのハンドラーが呼び出される前に、1つのメッセージのイベントハンドラーが完了しなければなりません。したがって、**XPCイベントハンドラー内では、通常の（返信!ではない）他のメッセージによって監査トークンが上書きされることはありません**。<sup>[[1]](#references)</sup>
 
 これが悪用される可能性のある方法は2つあります:
 
 1. Variant1:
-- **Exploit** が service **A** と service **B** に **connect** する。
-- Service **B** は、user には実行できない **privileged functionality** を service A 内で呼び出せる。
-- Service **A** は、**`dispatch_async`** 内の connection の **event handler** の外部で **`xpc_connection_get_audit_token`** を呼び出す。
-- そのため、別の **message** によって **Audit Token** が **overwrite** される可能性がある。これは event handler の外部で非同期に dispatch されるためである。
-- Exploit は **service A への SEND right** を **service B に渡す**。
-- その結果、svc **B** が実際に **service A へ messages を送信**する。
-- **Exploit** は **privileged action** の呼び出しを試みる。RC において svc **A** は、**svc B が Audit token を overwrite している間**に、この **action** の authorization を **check** する（これにより exploit が privileged action にアクセスできる）。
-2. Variant 2:
-- Service **B** は、user には実行できない **privileged functionality** を service A 内で呼び出せる。
-- Exploit は **service A** に connect し、service A は exploit に、特定の **replay** **port** で response を期待する **message** を送信する。
-- Exploit は、その **reply port** を渡す message を **service B** に送信する。
-- Service **B** が reply すると、**exploit が privileged functionality に到達しようとして別の message を service A に送信している間に**、service B はその message を **service A に送信**する。このとき、service B からの reply によって Audit token が適切なタイミングで overwrite されることを期待する（Race Condition）。
+   - **攻撃者**がサービス**A**とサービス**B**に**接続**する
+     - サービス **B** は、ユーザーには呼び出せないサービス A の **特権機能**を呼び出すことができます
+   - サービス **A** は、接続の **`xpc_connection_get_audit_token`** を呼び出す際、_**イベントハンドラー**_ の外で **イベントハンドラー**が **`dispatch_async`** 内で実行されます。
+     - そのため、イベントハンドラーの外で非同期にディスパッチされている別のメッセージによって、**異なる**メッセージが Audit Token を**上書きする**可能性があります。
+   - このエクスプロイトは、**サービス A の SEND 権限をサービス B に渡します**。
+     - そのため、svc **B** が実際にサービス **A** に**メッセージを** **送信**します。
+   - **エクスプロイト**は、**特権アクション**の**呼び出し**を試みます。RC では svc **A** がこの**アクション**の認可を**確認**する一方、**svc B が Audit Token を上書きして**（ エクスプロイトが特権アクションを呼び出せるようになります）。
+2. バリアント 2:
+   - サービス **B** は、ユーザーには呼び出せないサービス A の **特権機能**を呼び出すことができます
+   - エクスプロイトは **サービス A** に接続し、A は特定の **リプレイ** **ポート**で応答を期待する**メッセージ**をエクスプロイトに**送信**します。
+   - エクスプロイトは **その返信ポート**を渡すメッセージをサービス **B** に送信します。
+   - サービス **B が返信すると**、**メッセージをサービス A に送信し**、その**一方で**、**エクスプロイト**は別の**メッセージをサービス A に送信**して、**特権機能にアクセス**しようとします。そして、サービス B からの返信が絶好のタイミングで Audit Token を上書きすることを期待します（競合状態）。
 
-## Variant 1: event handler の外部で xpc_connection_get_audit_token を呼び出す <a href="#variant-1-calling-xpc_connection_get_audit_token-outside-of-an-event-handler" id="variant-1-calling-xpc_connection_get_audit_token-outside-of-an-event-handler"></a>
+## バリアント 1：イベントハンドラーの外で xpc_connection_get_audit_token を呼び出す<a href="#variant-1-calling-xpc_connection_get_audit_token-outside-of-an-event-handler" id="variant-1-calling-xpc_connection_get_audit_token-outside-of-an-event-handler"></a>
 
-シナリオ:
+Scenario:
 
-- 接続可能な2つの mach services **`A`** と **`B`**（sandbox profile と、connection を受け入れる前の authorization checks に基づく）。
-- _**A**_ には、**`B` が通過できる（ただしアプリは通過できない）特定の action に対する authorization check** が必要です。
-- 例えば、B が何らかの **entitlements** を持っている、または **root** として実行されている場合、A に privileged action の実行を要求できる可能性があります。
-- この authorization check のために、_**A**_ は非同期に audit token を取得します。例えば、`dispatch_async` から `xpc_connection_get_audit_token` を呼び出します。
+- サンドボックスプロファイルと接続受け入れ前の認可チェックに基づき、どちらにも接続できる 2 つの Mach サービス **`A`** と **`B`**。
+- _**A**_ には、**`B`** は通過できるものの（当アプリは通過できない）、特定のアクションに対する**認可チェック**が必要です。
+  - たとえば、B に何らかの**エンタイトルメント**がある、または **root** として実行されている場合、A に特権アクションの実行を依頼できることがあります。
+- この認可チェックのため、**`A`** は非同期に監査トークンを取得します。たとえば、**`dispatch_async`** から `xpc_connection_get_audit_token` を呼び出します。
 
 > [!CAUTION]
-> この場合、attacker は **Race Condition** を発生させることができます。A に action の実行を要求する **exploit** を何度も実行する一方で、**B に `A` へ messages を送信させます**。RC が **成功**すると、**B** の **audit token** が memory にコピーされている間に、**exploit** の request が A によって **handled** されます。これにより、B だけが要求できる privileged action にアクセスできるようになります。
+> この場合、攻撃者は**競合状態**を引き起こし、**エクスプロイト**に**A にアクションの実行を要求**させることができます。複数回にわたってそれを行いながら、**B に `A` へメッセージを送信させます**。RC が**成功**すると、**B** の**監査トークン**がメモリにコピーされるのは、**エクスプロイト**のリクエストが A によって**処理**されている**間**であり、その結果、**B だけが要求できる特権アクションにアクセスできる**ようになります。
 
-これは **`A` が `smd`、`B` が `diagnosticd`** の場合に発生しました。smb の [`SMJobBless`](https://developer.apple.com/documentation/servicemanagement/1431078-smjobbless?language=objc) function を使用すると、新しい privileged helper toot を（**root** として）install できます。**root として実行されている process が** **smd に contact** すると、他の checks は実行されません。
+この問題は、**`A`** が `smd`、**`B`** が `diagnosticd` の場合に発生しました。smbの[`SMJobBless`](https://developer.apple.com/documentation/servicemanagement/1431078-smjobbless?language=objc)関数を使うと、新しい特権ヘルパーツールを（**root**として）インストールできます。**rootとして実行中のプロセスが** **smd**に接続すると、それ以上の確認は行われません。
 
-したがって、service **B** は **`diagnosticd`** です。これは root として実行され、process の **monitor** に使用できるため、monitoring が開始されると、**毎秒複数の messages を送信**します。
+したがって、サービス**B**は **`diagnosticd`** です。**root**として実行され、プロセスを**監視**できるため、監視が始まると、1秒あたり複数のメッセージを**送信します。**
 
-攻撃を実行するには:
+攻撃を実行するには：
 
-1. 標準の XPC protocol を使用して、`smd` という名前の service への **connection** を開始します。
-2. `diagnosticd` への secondary **connection** を作成します。通常の手順とは異なり、2つの新しい mach ports を作成して送信するのではなく、client port の send right を、`smd` connection に関連付けられた **send right** の duplicate に置き換えます。
-3. その結果、XPC messages は `diagnosticd` に dispatch できますが、`diagnosticd` からの responses は `smd` に reroute されます。`smd` から見ると、user と `diagnosticd` の両方からの messages が同じ connection から送信されているように見えます。
+1. 標準のXPCプロトコルを使用して、`smd`という名前のサービスに**接続**します。
+2. `diagnosticd`への2つ目の**接続**を確立します。通常の手順とは異なり、新しいmachポートを2つ作成して送信する代わりに、クライアントポートのsend rightを、`smd`接続に関連付けられた**send right**の複製に置き換えます。
+3. その結果、XPCメッセージは`diagnosticd`に送られますが、`diagnosticd`からの応答は`smd`に転送されます。`smd`から見ると、ユーザーと`diagnosticd`の両方からのメッセージが、同じ接続を介して送られているように見えます。
 
-![Image depicting the exploit process](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/exploit.png)
+![エクスプロイトの流れを示す画像](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/exploit.png)
 
-4. 次の step では、選択した process（user 自身の process でも可能）の monitoring を開始するよう `diagnosticd` に指示します。同時に、通常の 1004 messages を `smd` に大量送信します。ここでの目的は、elevated privileges を持つ tool を install することです。
-5. この action により、`handle_bless` function 内で race condition が発生します。タイミングが重要です。`xpc_connection_get_pid` function call は user の process の PID を返す必要があります（privileged tool は user の app bundle 内に存在するためです）。一方、`connection_is_authorized` subroutine 内の `xpc_connection_get_audit_token` function は、`diagnosticd` に属する audit token を参照する必要があります。<sup>[[1]](#references)</sup>
+4. 次に、`diagnosticd`に対し、選択したプロセス（ユーザー自身のプロセスである可能性もあります）の監視を開始するよう指示します。同時に、定型の1004メッセージを`smd`に大量に送信します。ここでの目的は、昇格された権限でツールをインストールすることです。
+5. この操作により、`handle_bless`関数内で競合状態が発生します。タイミングが重要です。`xpc_connection_get_pid`関数の呼び出しは、ユーザーのプロセスのPIDを返さなければなりません（特権ツールがユーザーのアプリバンドル内にあるためです）。しかし、特に`connection_is_authorized`サブルーチン内の`xpc_connection_get_audit_token`関数は、`diagnosticd`に属する監査トークンを参照しなければなりません。<sup>[[1]](#references)</sup>
 
-## Variant 2: reply forwarding
+## <span class="translation-source-anchor" id="variant-2-reply-forwarding"></span>バリエーション2：応答の転送
 
-XPC（Cross-Process Communication）environment では、event handlers は concurrent に実行されませんが、reply messages の処理には独特の挙動があります。具体的には、reply を期待する messages の送信方法が2つあります:
+XPC（プロセス間通信）環境では、イベントハンドラーは並行して実行されませんが、応答メッセージの処理には独特の動作があります。具体的には、応答を要求するメッセージを送信する方法が2つあります。
 
-1. **`xpc_connection_send_message_with_reply`**: ここでは、XPC message は指定された queue 上で受信・処理されます。
-2. **`xpc_connection_send_message_with_reply_sync`**: これに対して、この method では XPC message が現在の dispatch queue 上で受信・処理されます。
+1. **`xpc_connection_send_message_with_reply`**：この場合、XPCメッセージは指定されたキューで受信・処理されます。
+2. **`xpc_connection_send_message_with_reply_sync`**：一方、このメソッドでは、XPCメッセージは現在のディスパッチキューで受信・処理されます。
 
-この違いは重要です。reply packets が XPC event handler の実行と concurrent に parse される可能性があるためです。特に、`_xpc_connection_set_creds` は audit token の部分的な overwrite を防ぐための locking を実装していますが、この protection は connection object 全体には及びません。その結果、packet の parsing と event handler の実行の間に audit token を置き換えられるという vulnerability が発生します。
+この違いは重要です。これにより、**応答パケットがXPCイベントハンドラーの実行中に並行して解析される**可能性が生じます。注目すべき点として、`_xpc_connection_set_creds`は監査トークンの部分的な上書きを防ぐためのロックを実装していますが、その保護は接続オブジェクト全体には及びません。そのため、パケットの解析後、イベントハンドラーの実行前の間に監査トークンが置き換えられるという脆弱性が生じます。
 
-この vulnerability を exploit するには、以下の setup が必要です:
+この脆弱性を悪用するには、次の構成が必要です。
 
-- どちらも connection を確立できる、**`A`** と **`B`** と呼ばれる2つの mach services。
-- Service **`A`** には、**`B` だけが実行できる（user の application では実行できない）特定の action に対する authorization check** が含まれている。
-- Service **`A`** は reply を予期する message を送信する。
-- User は **`B`** に message を送信でき、B はそれに応答する。
+- **`A`** および **`B`** と呼ばれる2つのmachサービス。どちらも接続を確立できます。
+- サービス **`A`** には、**`B`** だけが実行できる（ユーザーのアプリケーションは実行できない）特定のアクションに対する認可チェックを含める必要があります。
+- サービス **`A`** は、応答を想定したメッセージを送信する必要があります。
+- ユーザーは、応答するサービス **`B`** にメッセージを送信できます。
 
-Exploit の手順は以下のとおりです:
+悪用の手順は次のとおりです。
 
-1. Service **`A`** が reply を期待する message を送信するまで待ちます。
-2. **`A`** に直接 reply する代わりに、reply port を hijack し、それを使用して service **`B`** に message を送信します。
-3. 次に forbidden action に関する message を dispatch し、**`B`** からの reply と concurrent に処理されることを期待します。<sup>[[1]](#references)</sup>
+1. サービス **`A`** が返信を期待するメッセージを送信するまで待ちます。
+2. **`A`** に直接返信する代わりに、返信ポートを乗っ取り、それを使ってサービス **`B`** にメッセージを送信します。
+3. 続いて、禁止された操作を伴うメッセージを送信し、それが **`B`** からの返信と並行して処理されることを期待します。<sup>[[1]](#references)</sup>
 
-以下は、説明した attack scenario の visual representation です:
-
-!\[https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/variant2.png]\(../../../../../../images/image (1) (1) (1) (1) (1) (1) (1).png)
+以下は、説明した攻撃シナリオを図で示したものです。
 
 <figure><img src="../../../../../../images/image (33).png" alt="https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/variant2.png" width="563"><figcaption></figcaption></figure>
 
-## Discovery Problems
+## <span class="translation-source-anchor" id="discovery-problems"></span>発見時の課題
 
-- **Instances の発見の難しさ**: `xpc_connection_get_audit_token` の使用箇所を static と dynamic の両方で検索するのは困難でした。
-- **Methodology**: Frida を使用して `xpc_connection_get_audit_token` function を hook し、event handlers から呼び出されていない calls を filter しました。しかし、この method は hook した process に限定され、active usage も必要でした。
-- **Analysis Tooling**: IDA/Ghidra などの tools を使用して到達可能な mach services を調査しましたが、dyld shared cache に関係する calls によって複雑化し、process は時間のかかるものでした。
-- **Scripting Limitations**: `dispatch_async` blocks からの `xpc_connection_get_audit_token` calls を script で分析しようとしましたが、blocks の parsing と dyld shared cache との相互作用が複雑であったため、妨げられました。<sup>[[1]](#references)</sup>
+- **インスタンスの特定の難しさ**：`xpc_connection_get_audit_token` の使用箇所を静的にも動的にも検索するのは困難でした。
+- **手法**：Fridaを使って`xpc_connection_get_audit_token`関数にフックを設置し、イベントハンドラーから呼び出されていない呼び出しを除外しました。ただし、この手法はフックを設置したプロセスに限定され、対象の機能を実際に使用する必要がありました。
+- **解析ツール**：到達可能なMachサービスの調査にはIDA/Ghidraなどのツールを使用しましたが、dyld共有キャッシュが関わる呼び出しによって解析が複雑になり、時間もかかりました。
+- **スクリプト作成の制約**：`dispatch_async`ブロックからの`xpc_connection_get_audit_token`呼び出しをスクリプトで解析しようとしましたが、ブロックの解析やdyld共有キャッシュとの相互作用が複雑で、作業は難航しました。<sup>[[1]](#references)</sup>
 
-## The fix <a href="#the-fix" id="the-fix"></a>
+## 修正<a href="#the-fix" id="the-fix"></a>
 
-- **Reported Issues**: `smd` 内で発見された general および specific issues の詳細を記載した report が Apple に submit されました。
-- **Apple's Response**: Apple は `xpc_connection_get_audit_token` を `xpc_dictionary_get_audit_token` に置き換えることで、`smd` の issue に対応しました。<sup>[[1]](#references)[[2]](#references)</sup>
-- **Nature of the Fix**: `xpc_dictionary_get_audit_token` function は、受信した XPC message に紐づく mach message から audit token を直接取得するため、安全と考えられています。ただし、`xpc_connection_get_audit_token` と同様に、public API の一部ではありません。
-- **Absence of a Broader Fix**: connection に保存された audit token と一致しない messages を破棄するなど、より包括的な fix を Apple が実装しなかった理由は不明です。特定のシナリオ（`setuid` の使用など）では正当な audit token の変更が発生する可能性があり、それが要因かもしれません。
-- **Current Status**: この issue は iOS 17 と macOS 14 にも残っており、これを発見して理解しようとする人々にとって challenge となっています。<sup>[[1]](#references)</sup>
+- **報告した問題**：`smd`で見つかった一般的な問題と具体的な問題について、Appleに報告を提出しました。
+- **Appleの対応**：Appleは`smd`で`xpc_connection_get_audit_token`を`xpc_dictionary_get_audit_token`に置き換え、問題に対処しました。<sup>[[1]](#references)[[2]](#references)</sup>
+- **修正の内容**：`xpc_dictionary_get_audit_token`関数は、受信したXPCメッセージに関連付けられたMachメッセージから監査トークンを直接取得するため、安全と見なされています。ただし、`xpc_connection_get_audit_token`と同様、公開APIには含まれていません。
+- **より包括的な修正がないこと**：接続に保存された監査トークンと一致しないメッセージを破棄するなど、Appleがより包括的な修正を実装しなかった理由は不明です。特定の状況（例：`setuid`の使用）で監査トークンが正当に変更される可能性が、理由の一つかもしれません。
+- **現在の状況**：この問題はiOS 17とmacOS 14でも残っており、特定して理解しようとする人々にとって課題となっています。<sup>[[1]](#references)</sup>
 
-## Finding vulnerable code paths in practice (2024–2025)
+## <span class="translation-source-anchor" id="finding-vulnerable-code-paths-in-practice-20242025"></span>実環境で脆弱なコードパスを見つける（2024～2025年）
 
-この bug class について XPC services を audit する際は、message の event handler の外部で、または reply processing と concurrent に実行される authorization に注目してください。
+この種のバグについてXPCサービスを監査する際は、メッセージのイベントハンドラー外、または返信処理と並行して行われる認可処理に注目してください。
 
-Static triage hints:
-- `dispatch_async`/`dispatch_after` 経由で queue に追加された blocks、または message handler の外部で実行される他の worker queues から到達可能な `xpc_connection_get_audit_token` calls を検索します。
-- per-connection state と per-message state を混在させる authorization helpers を探します（例えば、PID を `xpc_connection_get_pid` から取得し、audit token を `xpc_connection_get_audit_token` から取得するもの）。
-- NSXPC code では、checks が `-listener:shouldAcceptNewConnection:` で実行されていることを確認します。または per-message checks の場合、implementation が per-message audit token を使用していることを確認します（例えば lower-level code で message の dictionary から `xpc_dictionary_get_audit_token` を使用するもの）。
+静的トリアージの手がかり：
+- `dispatch_async`/`dispatch_after`や、メッセージハンドラー外で実行されるその他のワーカキューに登録されたブロックから到達可能な`xpc_connection_get_audit_token`の呼び出しを検索します。
+- 接続単位の状態とメッセージ単位の状態を混在させる認可ヘルパーを探します（例：PIDは`xpc_connection_get_pid`から取得する一方、監査トークンは`xpc_connection_get_audit_token`から取得する）。
+- NSXPCコードでは、チェックが`-listener:shouldAcceptNewConnection:`で行われていることを確認してください。メッセージ単位のチェックの場合は、実装がメッセージ単位の監査トークンを使用していることを確認します（例：低レベルコードで、メッセージの辞書を介して`xpc_dictionary_get_audit_token`を使用する）。
 
-Dynamic triage tips:
-- `xpc_connection_get_audit_token` を hook し、user stack に event-delivery path（例: `_xpc_connection_mach_event`）が含まれていない invocations に flag を立てます。Example Frida hook:
+動的トリアージのヒント：
+- `xpc_connection_get_audit_token`にフックを仕掛け、ユーザースタックにイベント配信経路（例：`_xpc_connection_mach_event`）が含まれない呼び出しを検出します。Fridaフックの例：
+
 ```javascript
 Interceptor.attach(Module.getExportByName(null, 'xpc_connection_get_audit_token'), {
-onEnter(args) {
-const bt = Thread.backtrace(this.context, Backtracer.ACCURATE)
-.map(DebugSymbol.fromAddress).join('\n');
-if (!bt.includes('_xpc_connection_mach_event')) {
-console.log('[!] xpc_connection_get_audit_token outside handler\n' + bt);
-}
-}
+  onEnter(args) {
+    const bt = Thread.backtrace(this.context, Backtracer.ACCURATE)
+      .map(DebugSymbol.fromAddress).join('\n');
+    if (!bt.includes('_xpc_connection_mach_event')) {
+      console.log('[!] xpc_connection_get_audit_token outside handler\n' + bt);
+    }
+  }
 });
 ```
+
 Notes:
-- macOSでは、保護された/AppleのバイナリへのinstrumentingにはSIPの無効化またはdevelopment environmentが必要になる場合があります。自身でビルドしたもの、またはuserland servicesでのテストを優先してください。
-- reply-forwarding races（Variant 2）では、`xpc_connection_send_message_with_reply`と通常のリクエストのタイミングをfuzzingしながら、reply packetsのconcurrent parsingを監視し、authorizationで使用されるeffective audit tokenに影響を与えられるか確認してください。
+- macOSでは、保護されたバイナリやApple製バイナリを計測するには、SIPを無効にするか開発環境を用意する必要がある場合があります。自作のビルドやユーザーランドのサービスでのテストを推奨します。
+- 返信転送競合（バリアント2）については、`xpc_connection_send_message_with_reply`と通常のリクエストのタイミングをファジングして返信パケットの並行解析を監視し、認可時に使われる有効な監査トークンを操作できるか確認します。
 
-## Exploitation primitives you will likely need
+## <span class="translation-source-anchor" id="exploitation-primitives-you-will-likely-need"></span>必要になる可能性が高いエクスプロイトプリミティブ
 
-- Multi-sender setup（Variant 1）：AおよびBへのconnectionsを作成し、Aのclient portのsend rightをduplicateしてBのclient portとして使用します。これにより、BのrepliesがAへdeliveryされます。
+- 複数送信元のセットアップ（バリアント1）：AとBへの接続を作成し、Aのクライアントポートの送信権を複製してBのクライアントポートとして使用します。これにより、Bへの返信がAに届きます。
+
 ```c
 // Duplicate a SEND right you already hold
 mach_port_t dup;
 mach_port_insert_right(mach_task_self(), a_client, a_client, MACH_MSG_TYPE_MAKE_SEND);
 dup = a_client; // use `dup` when crafting B’s connect packet instead of a fresh client port
 ```
-- Reply hijack (Variant 2): A の pending request（reply port）から send-once right を取得し、その reply port を使って B に crafted message を送信する。これにより、privileged request の解析中に B の reply が A に届く。
 
-これらには、XPC bootstrap および message format の low-level な mach message crafting が必要です。正確な packet layout と flag については、このセクションの mach/XPC primer pages を確認してください。
+- 返信の乗っ取り（バリアント2）：Aの保留中のリクエストから送信専用権（返信ポート）を取得し、その返信ポートを使って細工したメッセージをBに送信します。これにより、特権リクエストの解析中にBからの返信がAに届きます。
 
-## Useful tooling
+これらには、XPCのブートストラップとメッセージ形式に合わせた低レベルのMachメッセージ作成が必要です。正確なパケットレイアウトとフラグについては、このセクションのMach/XPC入門ページを参照してください。
 
-- XPC sniffing/dynamic inspection: gxpc（open-source XPC sniffer）は、connections の列挙や traffic の観察に役立ち、multi-sender setup と timing の検証に利用できます。例: `gxpc -p <PID> --whitelist <service-name>`。
-- libxpc に対する Classic dyld interposing: `xpc_connection_send_message*` と `xpc_connection_get_audit_token` に interpose して、black-box testing 中の call site と stack をログに記録します。
+## <span class="translation-source-anchor" id="useful-tooling"></span>便利なツール
+
+- XPCのスニッフィング／動的検査：オープンソースのXPCスニファーであるgxpcは、接続の一覧表示やトラフィックの観察に役立ち、複数送信元のセットアップとタイミングの検証に使えます。例：`gxpc -p <PID> --whitelist <service-name>`。
+- libxpcの従来型dyldインターポジション：ブラックボックステスト中に呼び出し元とスタックを記録するには、`xpc_connection_send_message*`と`xpc_connection_get_audit_token`にインターポーズします。
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [Sector 7 – 全員が一度に話さないように！Audit Token Spoofing による macOS の Privileges Elevation](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)
-- [2] [Apple – macOS Ventura 13.4 の security content について（CVE‑2023‑32405）](https://support.apple.com/en-us/106333)
+- [1] [セクター7 – 一斉に話さないこと!監査トークンの偽装によるmacOSの権限昇格](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)
+- [2] [Apple – macOS Ventura 13.4のセキュリティコンテンツについて（CVE‑2023‑32405）](https://support.apple.com/en-us/106333)
 
 
 {{#include ../../../../../../banners/hacktricks-training.md}}
+
