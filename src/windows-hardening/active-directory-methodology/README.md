@@ -29,8 +29,8 @@
 
 ### <span class="translation-source-anchor" id="kerberos-authentication"></span>**Kerberos認証**
 
-**ADを攻撃する**方法を学ぶには、**理解**する必要があります。**Kerberos認証プロセス**を十分に。\
-[**まだ仕組みがわからない場合は、このページをお読みください。**](kerberos-authentication.md)
+**ADを攻撃する**方法を学ぶには、**Kerberos認証プロセス**を十分に**理解する**必要があります。\
+[**仕組みがまだわからない場合は、このページをご覧ください。**](kerberos-authentication.md)
 
 ## <span class="translation-source-anchor" id="cheat-sheet"></span>チートシート
 
@@ -39,7 +39,7 @@ ADで列挙／悪用できるコマンドをすばやく確認するには、[ht
 > [!WARNING]
 > Kerberos通信では通常、クライアントが正しいSPNのチケットを取得できるように、**完全修飾ドメイン名（FQDN）が必要です**。IPアドレスでマシンにアクセスすると、KerberosではなくNTLMにフォールバックすることがよくあります。
 
-## <span class="translation-source-anchor" id="active-directory-の-recon-認証情報セッションなし"></span><span class="translation-source-anchor" id="recon-active-directory-no-credssessions"></span>Active Directoryの偵察（認証情報／セッションなし）
+## <span class="translation-source-anchor" id="recon-active-directory-no-credssessions"></span>Active Directoryの偵察（認証情報／セッションなし）
 
 AD環境にアクセスできても、認証情報やセッションがない場合は、次のことができます。
 
@@ -71,7 +71,7 @@ AD環境にアクセスできても、認証情報やセッションがない場
 - **ネットワークを汚染する**
   - 認証情報を収集する[**Responderを使ってサービスになりすます**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)
   - [**リレー攻撃を悪用**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack)してホストにアクセスする
-  - **evil-S**を使って[**偽のUPnPサービス**](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)を公開し、認証情報を収集する
+  - **evil-S**を使って[**偽のUPnPサービス**](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md)[**SDP**](https://medium.com/@nickvangilder/exploiting-multifunction-printers-during-a-penetration-test-engagement-28d3840d8856)を公開し、認証情報を収集する
 - [**OSINT**](https://book.hacktricks.wiki/en/generic-methodologies-and-resources/external-recon-methodology/index.html)：
   - 社内文書、ソーシャルメディア、ドメイン環境内のサービス（主にWeb）、および公開情報からユーザー名や氏名を抽出します。
   - 従業員のフルネームがわかったら、さまざまなADの**ユーザー名の規則を**[**試してみましょう**](https://activedirectorypro.com/active-directory-user-naming-convention/)。よくある規則は、_名姓_、_名.姓_、_名姓_（それぞれ先頭3文字）、_名.姓_、_名の頭文字＋姓_、_名の頭文字.姓_、_姓名_、_姓.名_、_姓＋名の頭文字_、_姓.名の頭文字_、_ランダムな英字3文字と数字3桁_（abc123）です。
@@ -118,7 +118,7 @@ Get-GlobalAddressList -ExchHostname [ip] -UserName [domain]\[username] -Password
 >
 > ただし、この前に実施したはずの偵察段階で、**会社で働いている人々の名前**を入手しておく必要があります。名前と姓を使って、[**namemash.py**](https://gist.github.com/superkojiman/11076951)スクリプトで有効と思われるユーザー名を生成できます。
 
-### <span class="translation-source-anchor" id="netlogonの脆弱なチャネルのallow-list悪用onelogon"></span><span class="translation-source-anchor" id="netlogon-vulnerable-channel-allow-list-abuse-onelogon"></span>Netlogonの脆弱なチャネルの許可リスト悪用（Onelogon）
+### <span class="translation-source-anchor" id="netlogon-vulnerable-channel-allow-list-abuse-onelogon"></span>Netlogonの脆弱なチャネルの許可リスト悪用（Onelogon）
 
 DCに**Zerologon**のパッチを適用した後でも、明示的に許可リストに登録されたアカウントは、**旧式または脆弱なNetlogonセキュアチャネルの動作**によって依然として危険にさらされる可能性があります。危険な設定は、GPO **`Domain controller: Allow vulnerable Netlogon secure channel connections`** または対応するレジストリ値 **`HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters\VulnerableChannelAllowList`** です。
 
@@ -158,7 +158,7 @@ Notes:
 - DCの**System**イベント**5827/5828/5829/5830/5831**を監視し、脆弱なNetlogon接続が拒否、検出、またはポリシーによって明示的に許可されたことを確認してください。
 - `VulnerableChannelAllowList`に含まれるアカウントは、レガシー依存関係が解消されるまで**高リスク**として扱ってください。
 
-### <span class="translation-source-anchor" id="1つまたは複数のusernameが分かっている場合"></span><span class="translation-source-anchor" id="knowing-one-or-several-usernames"></span>1つまたは複数のユーザー名が分かっている場合
+### <span class="translation-source-anchor" id="knowing-one-or-several-usernames"></span>1つまたは複数のユーザー名が分かっている場合
 
 さて、有効なユーザー名はすでに分かっているものの、パスワードが分からない場合は、次を試してください：
 
@@ -180,11 +180,11 @@ password-spraying.md
 ../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="ntlm-relay"></span>NTLMリレー
+### <span class="translation-source-anchor" id="ntlm-relay"></span>NTLM リレー
 
 Active Directoryの列挙によって、ユーザー名、メール識別子や命名パターン、候補となるホスト、認証を強制できる可能性のあるサービスが得られます。その情報を使って、有効なNTLM[**リレー攻撃**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack)と、AD環境への侵入経路の可能性を特定してください。
 
-### <span class="translation-source-anchor" id="netexec-workspaceを活用したreconとrelay-postureの確認"></span><span class="translation-source-anchor" id="netexec-workspace-driven-recon--relay-posture-checks"></span>NetExecのワークスペースを活用した偵察とリレー態勢の確認
+### <span class="translation-source-anchor" id="netexec-workspace-driven-recon--relay-posture-checks"></span>NetExecのワークスペースを活用した偵察とリレー態勢の確認
 
 - **`nxcdb`ワークスペース**を使い、AD偵察の状態を案件ごとに管理します。`workspace create <name>`プロトコルごとのSQLiteデータベースが`~/.nxc/workspaces/<name>`（smb/mssql/winrm/ldapなど）に作成されます。`proto smb|mssql|winrm`で表示を切り替え、収集したシークレットを`creds`で一覧表示できます。作業が終わったら、機密データを手動で削除してください：`rm -rf ~/.nxc/workspaces/<name>`.<sup>[[6]](#references)</sup>
 - **`netexec smb <cidr>`** によるサブネットの簡易検出で、**ドメイン**、**OSビルド**、**SMB署名の要件**、**Null Auth**が確認できます。`(signing:False)`と表示されるメンバーは**リレー攻撃を受けやすく**、一方でDCでは多くの場合、署名が必須です。
@@ -197,7 +197,7 @@ cat hosts /etc/hosts | sponge /etc/hosts
 
 - 署名によって**DCへのSMBリレーがブロックされている**場合も、**LDAP**の設定状況を調べましょう。`netexec ldap <dc>`は`(signing:None)`／チャネルバインディングが弱いことを示します。SMB署名が必須でもLDAP署名が無効なDCは、**SPNなしのRBCD**などの悪用に使える、依然として有効な**LDAPへのリレー**ターゲットです。
 
-### <span class="translation-source-anchor" id="クライアント側のプリンターからの-credential-leak--ドメイン全体の-credential-一括検証"></span><span class="translation-source-anchor" id="client-side-printer-credential-leaks--bulk-domain-credential-validation"></span>クライアント側のプリンターからの認証情報漏えい → ドメイン認証情報の一括検証
+### <span class="translation-source-anchor" id="client-side-printer-credential-leaks--bulk-domain-credential-validation"></span>クライアント側のプリンターからの認証情報漏えい → ドメイン認証情報の一括検証
 
 - プリンターやWebのUIでは、**マスクされた管理者パスワードがHTMLに埋め込まれている**ことがあります。ソースや開発者ツールを確認すると、平文（例：`<input value="<password>">`）が見つかり、Basic認証でスキャン／印刷リポジトリにアクセスできる場合があります。
 - 取得した印刷ジョブには、ユーザーごとのパスワードが記載された**オンボーディング資料の平文**が含まれていることがあります。テスト時は対応関係を維持してください。<sup>[[6]](#references)</sup>
@@ -208,7 +208,7 @@ cat IT_Procedures.txt | grep Password: | cut -d' ' -f3 > passwords
 netexec smb <dc> -u usernames -p passwords --no-bruteforce --continue-on-success
 ```
 
-### <span class="translation-source-anchor" id="steal-ntlm-creds"></span>NTLM認証情報を盗む
+### <span class="translation-source-anchor" id="steal-ntlm-creds"></span>NTLM 認証情報の窃取
 
 **匿名ユーザーまたはゲストユーザー**で**他のPCや共有にアクセス**できる場合、（SCFファイルなどの）ファイルを**配置**できます。それが何らかの方法でアクセスされると、あなたに対するNTLM認証が**引き起こされる**ため、それを解読するための**NTLMチャレンジ**を**盗む**ことができます。
 
@@ -229,7 +229,7 @@ netexec smb <dc> -u usernames -p passwords --no-bruteforce --continue-on-success
 
 この手法は、キーがNTハッシュではない暗号化タイプ（例：Kerberos etype 17／18 AES）には**機能しません**。ドメインでAESのみが強制されている場合は、通常のパスワードモードに戻す必要があります。
 
-#### <span class="translation-source-anchor" id="nt-hash-コーパスの作成"></span><span class="translation-source-anchor" id="building-an-nt-hash-corpus"></span>NTハッシュコーパスの構築
+#### <span class="translation-source-anchor" id="building-an-nt-hash-corpus"></span>NTハッシュコーパスの構築
 
 - **DCSync／NTDS** – 履歴も含めて最大数のNTハッシュ（およびその以前の値）を取得するには、履歴オプション付きで`secretsdump.py`を使います：
 
@@ -248,7 +248,7 @@ dcsync.md
 - **メタデータを記録** – 各ハッシュの取得元となったユーザー名／ドメインを記録しておきます（ワードリストに16進数しか含まれていなくても同様です）。ハッシュが一致すれば、Hashcatが候補を出力した時点で、どのプリンシパルがパスワードを使い回しているのかすぐに分かります。
 - シャッキング時に一致する可能性を最大限に高めるには、同じフォレスト、または信頼関係のあるフォレストから候補を選びます。
 
-#### <span class="translation-source-anchor" id="hashcatのnt-candidateモード"></span><span class="translation-source-anchor" id="hashcat-nt-candidate-modes"></span>HashcatのNT候補モード
+#### <span class="translation-source-anchor" id="hashcat-nt-candidate-modes"></span>HashcatのNT候補モード
 
 | ハッシュタイプ                                | パスワードモード | NT候補モード |
 | ---------------------------------------- | ------------- | ----------------- |
@@ -295,7 +295,7 @@ kerberoast.md
 
    必要であれば、後から`hashcat -m 1000 <matched_hash> wordlists/`を使って平文を復元することもできます。
 
-#### <span class="translation-source-anchor" id="例--キャッシュされた認証情報mode-31600"></span><span class="translation-source-anchor" id="example--cached-credentials-mode-31600"></span>例 – キャッシュされた資格情報（モード31600）
+#### <span class="translation-source-anchor" id="example--cached-credentials-mode-31600"></span>例 – キャッシュされた資格情報（モード31600）
 
 1. 侵害したワークステーションから、キャッシュされたログオン情報をダンプします。
 
@@ -315,7 +315,7 @@ NetNTLMチャレンジレスポンス（`-m 27000/27100`）やDCC（`-m 31500`�
 
 
 
-## <span class="translation-source-anchor" id="認証情報セッションを使用したactive-directoryの列挙"></span><span class="translation-source-anchor" id="enumerating-active-directory-with-credentialssession"></span>認証情報／セッションを使ったActive Directoryの列挙
+## <span class="translation-source-anchor" id="enumerating-active-directory-with-credentialssession"></span>認証情報／セッションを使ったActive Directoryの列挙
 
 このフェーズでは、**有効なドメインアカウントの認証情報またはセッションを侵害している必要があります。** 有効な認証情報、またはドメインユーザーとしてのシェルがある場合でも、**先に挙げた方法で他のユーザーを侵害できる可能性は残っている**ことを忘れないでください。
 
@@ -351,7 +351,7 @@ kerberos-double-hop-problem.md
 
 > この列挙セクションは短く見えますが、全体の中で最も重要な部分です。リンク（特にcmd、powershell、powerview、BloodHoundのリンク）を開き、ドメインの列挙方法を学んで、慣れるまで練習してください。評価の際、ここがDAへの道を見つけるか、何もできないと判断する重要な局面になります。
 
-### <span class="translation-source-anchor" id="予測可能な事前作成コンピューターアカウント---gmsa-passwordへのアクセス"></span><span class="translation-source-anchor" id="predictable-pre-created-computer-accounts---gmsa-password-access"></span>予測可能な事前作成済みコンピューターアカウント -> gMSAパスワードへのアクセス
+### <span class="translation-source-anchor" id="predictable-pre-created-computer-accounts---gmsa-password-access"></span>予測可能な事前作成済みコンピューターアカウント -> gMSAパスワードへのアクセス
 
 従来のドメイン参加用に準備されたコンピューターアカウントでは、予測可能な初期パスワードが残っている場合があります。NetExecの`pre2k`モジュールは、特徴的な`userAccountControl`値`4128`（`WORKSTATION_TRUST_ACCOUNT | PASSWD_NOTREQD`）を特定し、末尾の`$`を除いたコンピューター名の先頭14文字を使ってKerberos TGTを試みます。このUAC値は候補の選別に使い、**Pre-Windows 2000 Compatible Access**への所属だけでパスワードが弱いと判断しないでください。<sup>[[18]](#references)[[20]](#references)</sup>
 
@@ -420,13 +420,13 @@ kerberoast.md
 
 ドメインの認証情報またはユーザーセッションを使っている場合は、NTLM の[**リレー攻撃**](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md#relay-attack)を再検討しましょう。認証済みの列挙や強制認証の手法を使うと、未認証の偵察では利用できなかったリレー経路が明らかになることがあります。
 
-### <span class="translation-source-anchor" id="コンピューター共有--smb-共有内の認証情報を探す"></span><span class="translation-source-anchor" id="looks-for-creds-in-computer-shares--smb-shares"></span>コンピューターの共有 | SMB 共有から認証情報を探す
+### <span class="translation-source-anchor" id="looks-for-creds-in-computer-shares--smb-shares"></span>コンピューターの共有 | SMB 共有から認証情報を探す
 
 基本的な認証情報を入手したら、AD 内で共有されている**興味深いファイルを** **見つけられる**か確認しましょう。手作業でも可能ですが、非常に退屈で反復的な作業です（確認が必要な文書が何百件も見つかった場合はなおさらです）。
 
 [**使用できるツールについては、こちらをご覧ください。**](../../network-services-pentesting/pentesting-smb/index.html#domain-shared-folders-search)
 
-### <span class="translation-source-anchor" id="ntlm-認証情報を窃取する"></span><span class="translation-source-anchor" id="steal-ntlm-creds-1"></span>NTLM 認証情報の窃取
+### <span class="translation-source-anchor" id="steal-ntlm-creds-1"></span>NTLM 認証情報の窃取
 
 他の PC や共有に**アクセス**できる場合は、（SCF ファイルなどの）**ファイルを配置**できます。何らかの形でそのファイルが開かれると、**あなたに対する NTLM 認証を誘発**し、**NTLM チャレンジ**を**盗み**取って解読できる場合があります。
 
@@ -444,21 +444,21 @@ kerberoast.md
 printnightmare.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="特権のある認証情報セッションを使った-active-directory-の権限昇格"></span><span class="translation-source-anchor" id="privilege-escalation-on-active-directory-with-privileged-credentialssession"></span>特権認証情報／セッションを使った Active Directory の権限昇格
+## <span class="translation-source-anchor" id="privilege-escalation-on-active-directory-with-privileged-credentialssession"></span>特権認証情報／セッションを使った Active Directory の権限昇格
 
 **以下の手法では、通常のドメインユーザー権限だけでは不十分で、攻撃を実行するには特別な権限または認証情報が必要です。**
 
 ### <span class="translation-source-anchor" id="hash-extraction"></span>ハッシュの抽出
 
-[AsRepRoast](asreproast.md)、[パスワードスプレー](password-spraying.md)、[Kerberoast](kerberoast.md)を使って、**ローカル管理者アカウントを侵害**できていることを願います。中継攻撃も含む[Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)、[EvilSSDP](../../generic-methodologies-and-resources/pentesting-network/spoofing-ssdp-and-upnp-devices.md)、[ローカルでの権限昇格](../windows-local-privilege-escalation/index.html)を行っていることでしょう。\
-それから、メモリ内とローカルにあるすべてのハッシュをダンプする時間です。\
+うまくいけば、**ローカル管理者アカウントを侵害**し、[AsRepRoast](asreproast.md)、[パスワードスプレー](password-spraying.md)、[Kerberoast](kerberoast.md)、[Responder](../../generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md)（リレーを含む）、[EvilSSDP](../../network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md)、[ローカルでの権限昇格](../windows-local-privilege-escalation/index.html)を行えていることでしょう。\
+次に、メモリ内およびローカルにあるすべてのハッシュをダンプします。\
 [**ハッシュを取得するさまざまな方法については、このページをお読みください。**](https://github.com/carlospolop/hacktricks/blob/master/windows-hardening/active-directory-methodology/broken-reference/README.md)
 
 ### <span class="translation-source-anchor" id="pass-the-hash"></span>パス・ザ・ハッシュ
 
-**ユーザーのハッシュを入手したら**、それを使ってユーザーに**なりすます**ことができます。\
-その**ハッシュ**を使って**NTLM認証を実行**する**ツール**を使う必要があります。そのツールは認証を**実行**します。**または**新しい**sessionlogon**を作成して、その**ハッシュ**を**LSASS**に**注入**することもできます。そうすると、**NTLM認証が実行される**たびに、その**ハッシュが使用されます。** 後者の方法はmimikatzが実行するものです。\
-[**詳しくはこのページをご覧ください。**](../ntlm/index.html#pass-the-hash)
+**ユーザーのハッシュを取得したら**、それを使ってそのユーザーに**なりすます**ことができます。\
+その**ハッシュ**を使用して**NTLM認証を** **実行**する**ツール**を使うか、**または**新しい**sessionlogon**を作成し、その**ハッシュ**を**LSASS**内に**注入**する、そうすれば、**NTLM認証が実行される**たびに、その**ハッシュが使用されます。** 後者の方法がmimikatzの動作です。\
+[**詳しくは、このページをお読みください。**](../ntlm/index.html#pass-the-hash)
 
 ### Over Pass the Hash／Pass the Key
 
@@ -493,9 +493,9 @@ crackmapexec smb --local-auth 10.10.10.10/23 -u administrator -H 10298e182387f9c
 
 ### <span class="translation-source-anchor" id="mssql-abuse--trusted-links"></span>MSSQLの悪用と信頼されたリンク
 
-ユーザーが**MSSQLインスタンスへのアクセス**権限を持っている場合、それを使ってMSSQLホスト上で（SAとして実行されていれば）**コマンドを実行**したり、NetNTLM**ハッシュ**を**窃取**したり、**中継** **攻撃**を実行したりできる可能性があります。\
-別のインスタンスからデータベースリンクを通じてMSSQLインスタンスが信頼されている場合、リンク先データベースに対する権限を持つユーザーは、信頼関係を**利用してもう一方のインスタンスでクエリを実行**できる可能性があります。こうした信頼関係は連鎖することがあり、最終的に設定ミスのあるデータベースに到達すると、ユーザーがコマンドを実行できる場合があります。\
-**データベース間のリンクは、フォレストの信頼関係をまたいでも機能します。**
+ユーザーに**MSSQLインスタンスへのアクセス**権限があれば、それを使ってMSSQLホスト上で（SAとして実行されている場合）**コマンドを実行**できる可能性があります。また、NetNTLMの**ハッシュ**を**窃取**したり、**リレー** **攻撃**を実行したりすることもできます。\
+あるMSSQLインスタンスが、別のインスタンスからデータベースリンクを通じて信頼されている場合、リンク先のデータベースに対する権限を持つユーザーは、**その信頼関係を利用して、もう一方のインスタンスでクエリを実行できる**可能性があります。これらの信頼関係は連鎖し、最終的にはユーザーがコマンドを実行できる、設定ミスのあるデータベースにたどり着くことがあります。\
+**データベース間のリンクは、フォレスト間の信頼関係を越えて機能します。**
 
 
 {{#ref}}
@@ -516,9 +516,9 @@ lansweeper-security.md
 
 ### <span class="translation-source-anchor" id="unconstrained-delegation"></span>制約のない委任
 
-属性[ADS_UF_TRUSTED_FOR_DELEGATION](<https://msdn.microsoft.com/en-us/library/aa772300(v=vs.85).aspx>)を持つコンピューターオブジェクトが見つかり、そのコンピューターに対するドメイン権限がある場合、そのコンピューターにログインしたすべてのユーザーのメモリからTGTをダンプできます。\
-そのため、**ドメイン管理者がそのコンピューターにログインすると**、その管理者のTGTをダンプし、[Pass the Ticket](pass-the-ticket.md)を使ってその管理者になりすますことができます。\
-制約付き委任を利用すれば、**プリントサーバーを自動的に侵害**することさえ可能です（できればDCであるとよいでしょう）。
+属性 [ADS_UF_TRUSTED_FOR_DELEGATION](<https://msdn.microsoft.com/en-us/library/aa772300(v=vs.85).aspx>) を持つ Computer オブジェクトが見つかり、そのコンピューターでドメイン権限を持っている場合、そのコンピューターにログインするすべてのユーザーのメモリから TGT をダンプできます。\
+つまり、**Domain Admin がそのコンピューターにログインすると**、その TGT をダンプして、[Pass the Ticket](pass-the-ticket.md) を使ってそのユーザーになりすますことができます。\
+制約付き委任を利用すれば、**プリントサーバーを自動的に侵害する**ことさえ可能です（できれば DC であることを期待します）。
 
 
 {{#ref}}
@@ -535,7 +535,7 @@ unconstrained-delegation.md
 constrained-delegation.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="resource-based-constrained-delegation"></span><span class="translation-source-anchor" id="resourced-based-constrain-delegation"></span>リソースベースの制約付き委任
+### <span class="translation-source-anchor" id="resourced-based-constrain-delegation"></span>リソースベースの制約付き委任
 
 リモートコンピューターのActive Directoryオブジェクトに対する**WRITE**権限があれば、**高い権限**でコードを実行できるようになります。
 
@@ -553,7 +553,7 @@ resource-based-constrained-delegation.md
 acl-persistence-abuse/
 {{#endref}}
 
-### <span class="translation-source-anchor" id="printer-spoolerサービスの悪用"></span><span class="translation-source-anchor" id="printer-spooler-service-abuse"></span>プリンター スプーラー サービスの悪用
+### <span class="translation-source-anchor" id="printer-spooler-service-abuse"></span>プリンター スプーラー サービスの悪用
 
 ドメイン内で**待ち受け中のスプーラーサービス**を発見すると、これを**悪用**して**新たな認証情報を取得**し、**権限を昇格**できる場合があります。
 
@@ -562,10 +562,10 @@ acl-persistence-abuse/
 printers-spooler-service-abuse.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="サードパーティのセッションの悪用"></span><span class="translation-source-anchor" id="third-party-sessions-abuse"></span>サードパーティーのセッションの悪用
+### <span class="translation-source-anchor" id="third-party-sessions-abuse"></span>サードパーティーのセッションの悪用
 
-**他のユーザー**が**侵害された**マシンに**アクセス**すると、**メモリから認証情報を収集**したり、**そのユーザーのプロセスにビーコンを注入**してなりすましたりできます。\
-通常、ユーザーはRDP経由でシステムにアクセスします。そこで、他のユーザーのRDPセッションに対して実行できる攻撃をいくつか紹介します。
+**他のユーザー**が**侵害された**マシンに**アクセス**すると、**メモリから認証情報を収集**し、さらに **そのプロセスにビーコンを注入**して、ユーザーになりすますこともできます。\
+通常、ユーザーは RDP 経由でシステムにアクセスします。ここでは、サードパーティの RDP セッションに対して実行できる攻撃をいくつか紹介します。
 
 
 {{#ref}}
@@ -601,7 +601,7 @@ ad-certificates/certificate-theft.md
 ad-certificates/domain-escalation.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="高権限アカウントでのポストエクスプロイテーション"></span><span class="translation-source-anchor" id="post-exploitation-with-high-privilege-account"></span>高い権限を持つアカウントによる侵害後の活動
+## <span class="translation-source-anchor" id="post-exploitation-with-high-privilege-account"></span>高い権限を持つアカウントによる侵害後の活動
 
 ### <span class="translation-source-anchor" id="dumping-domain-credentials"></span>ドメイン認証情報のダンプ
 
@@ -613,7 +613,7 @@ ad-certificates/domain-escalation.md
 
 `ntds.dit`と`SYSTEM`ハイブを含む、読み取り可能なバックアップアーカイブは、展開する前であっても、ディレクトリの機密データが露出したものとして扱う必要があります。古いパスワードハッシュがあっても、他のオブジェクト属性が安全だとは限りません。`description`などのフィールドに、認証情報や運用上のメモが含まれていることがあります。まずアーカイブ内のメンバー名を確認し、展開したデータベースの内容が通常の列挙結果に含まれないようにしてください。
 
-### <span class="translation-source-anchor" id="永続化のためのprivesc"></span><span class="translation-source-anchor" id="privesc-as-persistence"></span>権限昇格を永続化に利用する
+### <span class="translation-source-anchor" id="privesc-as-persistence"></span>権限昇格を永続化に利用する
 
 前述の手法の一部は、永続化にも利用できます。\
 たとえば、次のようなことができます。
@@ -636,7 +636,7 @@ ad-certificates/domain-escalation.md
   Add-DomainObjectAcl -TargetIdentity "DC=SUB,DC=DOMAIN,DC=LOCAL" -PrincipalIdentity bfarmer -Rights DCSync
   ```
 
-### Silver Ticket
+### <span class="translation-source-anchor" id="silver-ticket"></span>シルバーチケット
 
 **Silver Ticket攻撃**では、**NTLMハッシュ**（たとえば**コンピューターアカウントのハッシュ**）を使って、特定のサービス用の**正規のサービスチケット（TGS）** を作成します。この手法は**サービスの権限にアクセスする**ために使用されます。
 
@@ -645,7 +645,7 @@ ad-certificates/domain-escalation.md
 silver-ticket.md
 {{#endref}}
 
-### Golden Ticket
+### <span class="translation-source-anchor" id="golden-ticket"></span>ゴールデンチケット
 
 **Golden Ticket攻撃**では、攻撃者がActive Directory（AD）環境の**krbtgtアカウントのNTLMハッシュ**を取得します。このアカウントは、ADネットワーク内での認証に不可欠なすべての**チケット認可チケット（TGT）** への署名に使われるため、特別なアカウントです。
 
@@ -656,7 +656,7 @@ silver-ticket.md
 golden-ticket.md
 {{#endref}}
 
-### Diamond Ticket
+### <span class="translation-source-anchor" id="diamond-ticket"></span>ダイヤモンドチケット
 
 これは、**一般的なGolden Ticketの検知メカニズムを回避する**方法で偽造されたGolden Ticketのようなものです。
 
@@ -735,8 +735,8 @@ skeleton-key.md
 
 ### <span class="translation-source-anchor" id="custom-ssp"></span>カスタム SSP
 
-[SSP（Security Support Provider）とは何か、こちらをご覧ください。](../authentication-credentials-uac-and-efs/index.html#security-support-provider-interface-sspi)\
-独自の**SSP**を作成して、**捕捉**するために **平文**の**資格情報**を取得できます。
+SSP（Security Support Provider）とは何かについては[こちらをご覧ください。](../authentication-credentials-uac-and-efs/index.html#security-support-provider-interface-sspi)\
+**独自のSSP**を作成して、マシンへのアクセスに使用される**認証情報**を**平文**で**取得**できます。
 
 
 {{#ref}}
@@ -745,8 +745,8 @@ custom-ssp.md
 
 ### DCShadow
 
-ADに**新しいドメイン コントローラー**を登録し、それを使って、指定したオブジェクトの**属性を変更**（SIDHistory、SPN など）します。変更に関する**ログ**を一切**残さず**に**変更**できます。**DA**権限が必要で、**ルート ドメイン**内にいる必要があります。\
-誤ったデータを使うと、かなり厄介なログが残るので注意してください。
+ADに**新しいドメイン コントローラー**を登録し、それを使って、指定したオブジェクトの**属性を変更**（SIDHistory、SPN など）します。変更に関する**ログ**を一切**残さず**に**変更**できます。**DA権限が必要**で、**ルートドメイン**内にいる必要があります。\
+誤ったデータを使用すると、かなりひどいログが出力されるので注意してください。
 
 
 {{#ref}}
@@ -763,7 +763,7 @@ dcshadow.md
 laps.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="forest-の権限昇格---domain-trusts"></span><span class="translation-source-anchor" id="forest-privilege-escalation---domain-trusts"></span>フォレストでの権限昇格 - ドメイン信頼関係
+## <span class="translation-source-anchor" id="forest-privilege-escalation---domain-trusts"></span>フォレストでの権限昇格 - ドメイン信頼関係
 
 Microsoft はセキュリティ境界として**フォレスト**を捉えています。つまり、**単一のドメインが侵害されると、フォレスト全体が侵害される可能性がある**ということです。<sup>[[1]](#references)</sup>
 
@@ -783,7 +783,7 @@ Microsoft はセキュリティ境界として**フォレスト**を捉えてい
 6. DC2 は共有信頼キーを使ってインター レルム TGT を検証し、有効であれば、クライアントがアクセスしようとしているドメイン 2 のサーバー用に**チケット保証サービス（TGS）** を発行します。
 7. 最後に、クライアントはこの TGS をサーバーに提示して、ドメイン 2 のサービスへのアクセスを取得します。TGS はサーバーのアカウント ハッシュで暗号化されています。
 
-### <span class="translation-source-anchor" id="trust-の種類"></span><span class="translation-source-anchor" id="different-trusts"></span>さまざまな信頼関係
+### <span class="translation-source-anchor" id="different-trusts"></span>さまざまな信頼関係
 
 **信頼関係は一方向または双方向に設定できる**点に注意することが重要です。2方向のオプションでは、両方のドメインが互いに信頼します。一方、**1方向**の信頼関係では、一方のドメインが**信頼される**ドメイン、もう一方が**信頼する**ドメインになります。後者の場合、**信頼される側のドメインから、信頼する側のドメイン内のリソースにのみアクセスできます**。
 
@@ -798,7 +798,7 @@ Domain AがDomain Bを信頼する場合、Aが信頼する側のドメインで
 - **フォレスト信頼**：2つのフォレストルートドメイン間の双方向の推移的信頼関係で、セキュリティ対策を強化するためにSIDフィルタリングも適用されます。
 - **MIT信頼**：Windows以外の[RFC4120準拠](https://tools.ietf.org/html/rfc4120)のKerberosドメインとの間で確立されます。MIT信頼はやや特殊で、Windowsエコシステム外のKerberosベースのシステムとの統合が必要な環境に適しています。
 
-#### <span class="translation-source-anchor" id="trust-関係におけるその他の違い"></span><span class="translation-source-anchor" id="other-differences-in-trusting-relationships"></span>**信頼関係**におけるその他の違い
+#### <span class="translation-source-anchor" id="other-differences-in-trusting-relationships"></span>**信頼関係**におけるその他の違い
 
 - 信頼関係は**推移的**（AがBを信頼し、BがCを信頼する場合、AはCを信頼する）にも、**非推移的**にも設定できます。
 - 信頼関係は、**双方向の信頼**（双方が互いを信頼する）にも、**一方向の信頼**（一方だけが他方を信頼する）にも設定できます。
@@ -816,7 +816,7 @@ Domain AがDomain Bを信頼する場合、Aが信頼する側のドメインで
 - **外部ドメインのグループメンバーシップ**：プリンシパルは、外部ドメイン内のグループのメンバーになることもできます。ただし、この方法の有効性は、信頼関係の種類とグループのスコープによって異なります。
 - **アクセス制御リスト（ACL）**：プリンシパルは**ACL**、特に**DACL**内の**ACE**のエンティティとして指定され、特定のリソースへのアクセス権を付与されることがあります。ACL、DACL、ACEの仕組みをさらに詳しく知りたい場合は、「[An ACE Up The Sleeve](https://specterops.io/assets/resources/an_ace_up_the_sleeve.pdf)」というホワイトペーパーが非常に参考になります。<sup>[[17]](#references)</sup>
 
-### <span class="translation-source-anchor" id="権限を持つ外部ユーザーgroup-の検索"></span><span class="translation-source-anchor" id="find-external-usersgroups-with-permissions"></span>アクセス許可を持つ外部ユーザー／グループを見つける
+### <span class="translation-source-anchor" id="find-external-usersgroups-with-permissions"></span>アクセス許可を持つ外部ユーザー／グループを見つける
 
 **`CN=<user_SID>,CN=ForeignSecurityPrincipals,DC=domain,DC=com`** を確認すると、ドメイン内の外部セキュリティプリンシパルを見つけられます。これらは**外部ドメイン／フォレスト**のユーザーまたはグループです。
 
@@ -860,8 +860,8 @@ nltest /server:dc.sub.domain.local /domain_trusts /all_trusts
 ```
 
 > [!WARNING]
-> 信頼キーは**2つ**あり、1つは _子ドメイン --> 親ドメイン_ 用、もう1つは _親ドメイン_ --> _子ドメイン_ 用です。\
-> 現在のドメインで使用されているキーは、次の方法で確認できます。
+> 信頼済みキーは**2つ**あり、1つは _子 --> 親_ 用、もう1つは _親_ --> _子_ 用です。\
+> 現在のドメインで使用されているキーは、次のコマンドで確認できます:
 >
 > ```bash
 > Invoke-Mimikatz -Command '"lsadump::trust /patch"' -ComputerName dc.my.domain.local
@@ -939,7 +939,7 @@ WhenChanged     : 2/19/2021 10:50:56 PM
 external-forest-domain-oneway-inbound.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="外部フォレストドメイン---一方向outbound"></span><span class="translation-source-anchor" id="external-forest-domain---one-way-outbound"></span>外部フォレストドメイン - 一方向（アウトバウンド）
+### <span class="translation-source-anchor" id="external-forest-domain---one-way-outbound"></span>外部フォレストドメイン - 一方向（アウトバウンド）
 
 ```bash
 Get-DomainTrust -Domain current.local
@@ -964,8 +964,8 @@ external-forest-domain-one-way-outbound.md
 
 信頼されているドメインを侵害するもう1つの方法は、ドメインの信頼関係と**逆方向**に作成された[**SQL 信頼リンク**](abusing-ad-mssql.md#mssql-trusted-links)を見つけることです（これはあまり一般的ではありません）。
 
-信頼されているドメインを侵害するもう1つの方法は、信頼されているドメインの**ユーザーがアクセスできる**マシンで**RDP**経由でログインするのを待つことです。その後、攻撃者は RDP セッションのプロセスにコードを注入し、そこから**被害者の元のドメインにアクセス**できます。\
-さらに、**被害者がハードドライブをマウントしていた場合**、攻撃者は**RDP セッション**のプロセスから、**ハードドライブのスタートアップフォルダー**に**バックドア**を保存できます。この手法は**RDPInception**と呼ばれます。
+信頼されているドメインを侵害するもう1つの方法は、信頼されているドメインの**ユーザーがアクセスできる**マシンで**RDP**経由でログインするのを待つことです。その後、攻撃者はRDPセッションのプロセスにコードを挿入し、そこから**被害者のオリジンドメインにアクセス**できます。\
+さらに、**被害者がハードドライブをマウントしていた**場合、攻撃者は**RDPセッション**のプロセスから、**ハードドライブのスタートアップフォルダー**に**バックドア**を保存できます。この手法は**RDPInception**と呼ばれます。
 
 
 {{#ref}}
@@ -986,11 +986,11 @@ rdp-sessions-abuse.md
 
 [**ドメインの信頼関係に関する詳細情報（ired.team）。**](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/child-domain-da-to-ea-in-parent-domain)<sup>[[3]](#references)</sup>
 
-## <span class="translation-source-anchor" id="オンホストインプラントからのldapベースのad悪用"></span><span class="translation-source-anchor" id="ldap-based-ad-abuse-from-on-host-implants"></span>ホスト上のインプラントによるLDAPベースのAD悪用
+## <span class="translation-source-anchor" id="ldap-based-ad-abuse-from-on-host-implants"></span>ホスト上のインプラントによるLDAPベースのAD悪用
 
 [LDAP BOF Collection](https://github.com/P0142/LDAP-Bof-Collection)は、bloodyAD形式のLDAPプリミティブを、ホスト上のインプラント（Adaptix C2など）内で完全に実行されるx64 Beacon Object Fileとして再実装します。オペレーターは`git clone https://github.com/P0142/ldap-bof-collection.git && cd ldap-bof-collection && make`を使ってパックをコンパイルし、`ldap.axs`を読み込んでから、ビーコンから`ldap <subcommand>`を呼び出します。すべての通信は、現在のログオンセキュリティコンテキストを使い、署名またはシーリングを適用したLDAP（389）、あるいは証明書を自動的に信頼するLDAPS（636）を経由するため、SOCKSプロキシもディスク上の痕跡も必要ありません。<sup>[[4]](#references)</sup>
 
-### <span class="translation-source-anchor" id="インプラント側のldap列挙"></span><span class="translation-source-anchor" id="implant-side-ldap-enumeration"></span>インプラント側でのLDAP列挙
+### <span class="translation-source-anchor" id="implant-side-ldap-enumeration"></span>インプラント側でのLDAP列挙
 
 - `get-users`、`get-computers`、`get-groups`、`get-usergroups`、`get-groupmembers`は、短縮名やOUパスを完全なDNに解決し、対応するオブジェクトをダンプします。
 - `get-object`、`get-attribute`、`get-domaininfo`は、任意の属性（セキュリティ記述子を含む）と、`rootDSE`からフォレスト／ドメインのメタデータを取得します。
@@ -1004,17 +1004,17 @@ ldap get-writable --detailed
 ldap get-acl "CN=Tier0,OU=Admins,DC=corp,DC=local"
 ```
 
-### <span class="translation-source-anchor" id="エスカレーションと永続化のためのldap書き込みプリミティブ"></span><span class="translation-source-anchor" id="ldap-write-primitives-for-escalation--persistence"></span>権限昇格と永続化のためのLDAP書き込みプリミティブ
+### <span class="translation-source-anchor" id="ldap-write-primitives-for-escalation--persistence"></span>権限昇格と永続化のためのLDAP書き込みプリミティブ
 
 - オブジェクト作成用BOF（`add-user`、`add-computer`、`add-group`、`add-ou`）を使うと、OUへの権限がある場所に新しいプリンシパルやコンピューターアカウントを仕込めます。`add-groupmember`、`set-password`、`add-attribute`、`set-attribute`は、プロパティへの書き込み権限が見つかれば、標的を直接乗っ取ります。
 - `add-ace`、`set-owner`、`add-genericall`、`add-genericwrite`、`add-dcsync`などのACL関連コマンドは、任意のADオブジェクトに対するWriteDACL／WriteOwnerを、パスワードのリセット、グループメンバーシップの制御、またはDCSyncレプリケーション権限に変換し、PowerShell／ADSIの痕跡を残しません。`remove-*`系のコマンドで、注入したACEを削除できます。
 
-### <span class="translation-source-anchor" id="委任roastingkerberosの悪用"></span><span class="translation-source-anchor" id="delegation-roasting-and-kerberos-abuse"></span>委任、ロースト攻撃、Kerberosの悪用
+### <span class="translation-source-anchor" id="delegation-roasting-and-kerberos-abuse"></span>委任、ロースト攻撃、Kerberosの悪用
 
 - `add-spn`／`set-spn`を使うと、侵害したユーザーをすぐにKerberoast攻撃の対象にできます。`add-asreproastable`（UACの切り替え）は、パスワードに触れることなく、そのユーザーをAS-REPロースト攻撃の対象にします。
 - 委任マクロ（`add-delegation`、`set-delegation`、`add-constrained`、`add-unconstrained`、`add-rbcd`）は、ビーコンから`msDS-AllowedToDelegateTo`、UACフラグ、または`msDS-AllowedToActOnBehalfOfOtherIdentity`を書き換え、制約付き／非制約付き／RBCDの攻撃経路を可能にし、リモートPowerShellやRSATを不要にします。
 
-### <span class="translation-source-anchor" id="sidhistoryの注入ouの移動攻撃対象領域の調整"></span><span class="translation-source-anchor" id="sidhistory-injection-ou-relocation-and-attack-surface-shaping"></span>sidHistoryの注入、OUの移動、攻撃対象領域の形成
+### <span class="translation-source-anchor" id="sidhistory-injection-ou-relocation-and-attack-surface-shaping"></span>sidHistoryの注入、OUの移動、攻撃対象領域の形成
 
 - `add-sidhistory`は、制御下のプリンシパルのSID履歴に特権SIDを注入し（[SID履歴の注入](sid-history-injection.md)を参照）、LDAP／LDAPS経由でステルス性の高いアクセス権の継承を実現します。
 - `move-object`はコンピューターやユーザーのDN/OUを変更します。これにより、攻撃者は委任された権限の対象に資産を移動させてから、`set-password`、`add-groupmember`、または`add-spn`を使用できます。移動権限と継承の確認については、[OUの移動と継承された権限](acl-persistence-abuse/#moving-an-object-into-inherited-ou-permissions)を参照してください。
@@ -1042,7 +1042,7 @@ https://cloud.hacktricks.wiki/en/pentesting-cloud/azure-security/az-lateral-move
 ldap-signing-and-channel-binding.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="impacketの活動におけるプロトコルレベルのフィンガープリンティング"></span><span class="translation-source-anchor" id="protocol-level-fingerprinting-of-impacket-activity"></span>Impacketの活動をプロトコルレベルでフィンガープリントする
+### <span class="translation-source-anchor" id="protocol-level-fingerprinting-of-impacket-activity"></span>Impacketの活動をプロトコルレベルでフィンガープリントする
 
 一般的なADの攻撃手法を検出する場合、名前を変更したバイナリ、サービス名、一時バッチファイル、出力パスなど、**オペレーターが変更できる痕跡だけに頼らないでください**。正規のWindowsクライアントが[Kerberos](kerberos-authentication.md)、[NTLM](../ntlm/README.md)、SMB、LDAP、DCE/RPC、WMIのトラフィックをどのように生成するかをベースライン化し、オペレーターが`psexec.py`を編集した後も残る**実装上の癖**を探します。`wmiexec.py`、`dcomexec.py`、`atexec.py`、または`ntlmrelayx.py`。<sup>[[8]](#references)</sup>
 
@@ -1066,13 +1066,13 @@ ldap-signing-and-channel-binding.md
   - アラートに昇格させる前に、Samba/Linuxクライアント、アプライアンス、レガシーソフトウェアを対象に検証する
   - ベースラインへの信頼度を高めながら、検出を補足情報 -> ハンティング -> アラートへと段階的に昇格させる
 
-### <span class="translation-source-anchor" id="deception-techniquesの実装"></span><span class="translation-source-anchor" id="implementing-deception-techniques"></span>**デセプション手法の実装**
+### <span class="translation-source-anchor" id="implementing-deception-techniques"></span>**デセプション手法の実装**
 
 - デセプションの実装では、期限切れにならないパスワードや「委任に対して信頼する」と設定されたアカウントなどの特徴を持つ、デコイユーザーやコンピューターといった罠を仕掛けます。詳細な手法として、特定の権限を持つユーザーを作成したり、高い権限を持つグループに追加したりします。<sup>[[2]](#references)</sup>
 - 実用例として、次のようなツールを使用できます。`Create-DecoyUser -UserFirstName user -UserLastName manager-uncommon -Password Pass@123 | DeployUserDeception -UserFlag PasswordNeverExpires -GUID d07da11f-8a3d-42b6-b0aa-76c962be719a -Verbose`
 - デセプション手法の導入について詳しくは、[GitHubのDeploy-Deception](https://github.com/samratashok/Deploy-Deception)をご覧ください。
 
-### <span class="translation-source-anchor" id="deceptionの特定"></span><span class="translation-source-anchor" id="identifying-deception"></span>**デセプションの特定**
+### <span class="translation-source-anchor" id="identifying-deception"></span>**デセプションの特定**
 
 - **ユーザーオブジェクト**: 不審な兆候には、一般的でないObjectSID、ログオン頻度の低さ、作成日、不正なパスワードの試行回数の少なさなどがあります。
 - **一般的な兆候**: デコイの可能性があるオブジェクトの属性を実際のオブジェクトと比較すると、不整合が見つかることがあります。[HoneypotBuster](https://github.com/JavelinNetworks/HoneypotBuster)などのツールは、こうした偽装の特定に役立ちます。
