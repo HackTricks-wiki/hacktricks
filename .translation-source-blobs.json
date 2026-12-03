@@ -178,6 +178,7 @@
     "src/network-services-pentesting/32100-udp-pentesting-pppp-cs2-p2p-cameras.md": "036505a6fe4f6d8e42ec7cd00411a2c1f6c18895",
     "src/network-services-pentesting/3632-pentesting-distcc.md": "6d765c994caea3e833ea73a7b1b794059a66baa4",
     "src/network-services-pentesting/4000-10080-pentesting-tidb.md": "4e9e892448a1de6a45d1717e5df0931a061d9b20",
+    "src/network-services-pentesting/44818-ethernetip.md": "eb36053d712b7cce5492c43364987d895a660fb1",
     "src/network-services-pentesting/4840-pentesting-opc-ua.md": "d36f069239ac3e2cdcec9373c76d24128282dac6",
     "src/network-services-pentesting/5985-5986-pentesting-winrm.md": "40b3f4298c2a07c30c3462c109f42cbab546e7ce",
     "src/network-services-pentesting/6000-pentesting-x11.md": "f8c251ad9ed17bc183695b0b1ea1b64923174b70",
