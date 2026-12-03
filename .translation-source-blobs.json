@@ -239,6 +239,7 @@
     "src/pentesting-web/rate-limit-bypass.md": "98a7acb9c3d6defa5b8830fffa8226e5598c3281",
     "src/pentesting-web/registration-vulnerabilities.md": "cf0d0f79f49e5255b3d01f08b87cf4c95fae9a91",
     "src/pentesting-web/reset-password.md": "8aab65189a718dbe0aaead43032e9a1147ba81f8",
+    "src/pentesting-web/rsql-injection.md": "fa0635990ca1b33813b7c516a9846a876a9293f2",
     "src/pentesting-web/saml-attacks/saml-basics.md": "d0b9072a7cce8aadf0cc5637493e859398c263e6",
     "src/pentesting-web/sql-injection/ms-access-sql-injection.md": "0488f8b4b317c4cbe3cea7eea470d720c4fcc96d",
     "src/pentesting-web/sql-injection/mssql-injection.md": "3e773a09a09423508b2f588a2194bb6d00a92e31",
