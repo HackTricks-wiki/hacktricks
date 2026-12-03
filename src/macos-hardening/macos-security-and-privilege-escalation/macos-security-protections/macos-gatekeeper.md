@@ -1,33 +1,33 @@
-# macOS Gatekeeper / Quarantine / XProtect
+# <span class="translation-source-anchor" id="macos-gatekeeper--quarantine--xprotect"></span>macOS Gatekeeper / Karantina / XProtect
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 
 ## Gatekeeper
 
-**Gatekeeper**, Mac işletim sistemleri için geliştirilmiş ve kullanıcıların sistemlerinde **yalnızca güvenilir yazılımları çalıştırmasını** sağlamayı amaçlayan bir güvenlik özelliğidir. Kullanıcının indirdiği ve **App Store dışındaki kaynaklardan** gelen bir uygulama, plug-in veya yükleyici paketi gibi yazılımları açmaya çalıştığında bunları **doğrular**.
+**Gatekeeper** , Mac işletim sistemleri için geliştirilmiş bir güvenlik özelliğidir ve kullanıcıların sistemlerinde **yalnızca güvenilir yazılımları çalıştırmasını** sağlamak üzere tasarlanmıştır. Kullanıcının indirdiği ve **App Store dışındaki kaynaklardan** (ör. bir uygulama, eklenti veya yükleme paketi) açmaya çalıştığı yazılımları **doğrulayarak** çalışır.
 
-Gatekeeper'ın temel mekanizması **doğrulama** sürecidir. İndirilen yazılımın **tanınmış bir geliştirici tarafından imzalanıp imzalanmadığını** kontrol ederek yazılımın orijinalliğini doğrular. Ayrıca yazılımın Apple tarafından **notarize edilip edilmediğini** kontrol ederek bilinen zararlı içerik barındırmadığını ve notarizasyon sonrasında üzerinde değişiklik yapılmadığını teyit eder.
+Gatekeeper'ın temel mekanizması **doğrulama** sürecidir. İndirilen yazılımın **tanınmış bir geliştirici tarafından imzalanıp imzalanmadığını** kontrol ederek yazılımın gerçekliğini doğrular. Ayrıca yazılımın **Apple tarafından noter onayından geçirilip geçirilmediğini** denetler; böylece bilinen kötü amaçlı içerik barındırmadığını ve noter onayından sonra üzerinde değişiklik yapılmadığını doğrular.
 
-Ek olarak Gatekeeper, indirilen yazılımın ilk kez açılmasını **onaylamalarını isteyerek** kullanıcı denetimini ve güvenliğini artırır. Bu koruma, kullanıcıların zararsız bir veri dosyası sandıkları potansiyel olarak zararlı çalıştırılabilir kodları yanlışlıkla çalıştırmalarını önlemeye yardımcı olur.
+Gatekeeper, indirilen yazılım ilk kez açılırken kullanıcıdan **açılmasını onaylamasını isteyerek** kullanıcı denetimini ve güvenliği de güçlendirir. Bu koruma, kullanıcıların zararsız bir veri dosyası sanabilecekleri potansiyel olarak zararlı çalıştırılabilir kodları yanlışlıkla çalıştırmalarını önlemeye yardımcı olur.
 
-### Application Signatures
+### <span class="translation-source-anchor" id="application-signatures"></span>Uygulama İmzaları
 
-Kod imzaları olarak da bilinen uygulama imzaları, Apple'ın güvenlik altyapısının kritik bir bileşenidir. **Yazılım yazarının (geliştiricinin) kimliğini doğrulamak** ve kodun son imzalandığından beri değiştirilmediğinden emin olmak için kullanılırlar.
+Kod imzaları olarak da bilinen uygulama imzaları, Apple'ın güvenlik altyapısının kritik bir bileşenidir. Yazılımın yazarının (geliştiricinin) kimliğini **doğrulamak** ve kodun son imzalanmasından bu yana değiştirilmediğinden emin olmak için kullanılırlar.
 
 İşleyişi şöyledir:
 
-1. **Uygulamayı İmzalama:** Geliştirici uygulamasını dağıtmaya hazır olduğunda, **uygulamayı bir private key kullanarak imzalar**. Bu private key, Apple Developer Program'a kaydolduğunda Apple'ın geliştiriciye verdiği bir **sertifikayla ilişkilidir**. İmzalama süreci, uygulamanın tüm bölümlerinin kriptografik hash'ini oluşturmayı ve bu hash'i geliştiricinin private key'iyle şifrelemeyi içerir.
-2. **Uygulamayı Dağıtma:** İmzalanmış uygulama, karşılık gelen public key'i içeren geliştirici sertifikasıyla birlikte kullanıcılara dağıtılır.
-3. **Uygulamayı Doğrulama:** Kullanıcı uygulamayı indirip çalıştırmaya çalıştığında, Mac işletim sistemi hash'i çözmek için geliştirici sertifikasındaki public key'i kullanır. Ardından uygulamanın mevcut durumuna göre hash'i yeniden hesaplar ve bu değeri çözülmüş hash ile karşılaştırır. Değerler eşleşirse, **uygulamanın geliştirici tarafından imzalandıktan sonra değiştirilmediği** anlaşılır ve sistem uygulamanın çalışmasına izin verir.
+1. **Uygulamayı imzalama:** Geliştirici, uygulamasını dağıtmaya hazır olduğunda **uygulamayı özel bir anahtar kullanarak imzalar**. Bu özel anahtar, geliştirici Apple Developer Program'a kaydolduğunda **Apple'ın geliştiriciye verdiği bir sertifikayla** ilişkilidir. İmzalama işlemi, uygulamanın tüm bileşenlerinin kriptografik özetini oluşturmayı ve bu özeti geliştiricinin özel anahtarıyla şifrelemeyi içerir.
+2. **Uygulamayı dağıtma:** İmzalanmış uygulama, ilgili ortak anahtarı içeren geliştirici sertifikasıyla birlikte kullanıcılara dağıtılır.
+3. **Uygulamayı doğrulama:** Kullanıcı uygulamayı indirip çalıştırmayı denediğinde, Mac işletim sistemi özeti çözmek için geliştiricinin sertifikasındaki ortak anahtarı kullanır. Ardından uygulamanın mevcut durumuna göre özeti yeniden hesaplar ve şifresi çözülmüş özetle karşılaştırır. Özetler eşleşirse **uygulamanın geliştirici tarafından imzalandıktan sonra değiştirilmediği** anlaşılır ve sistem uygulamanın çalıştırılmasına izin verir.
 
-Uygulama imzaları, Apple'ın Gatekeeper teknolojisinin temel bir parçasıdır. Kullanıcı **internetten indirilen bir uygulamayı açmaya** çalıştığında Gatekeeper uygulama imzasını doğrular. Uygulama Apple'ın tanınmış bir geliştiriciye verdiği sertifikayla imzalanmışsa ve kod üzerinde değişiklik yapılmamışsa Gatekeeper uygulamanın çalışmasına izin verir. Aksi takdirde uygulamayı engeller ve kullanıcıyı uyarır.
+Uygulama imzaları, Apple'ın Gatekeeper teknolojisinin temel bir parçasıdır. Kullanıcı **internetten indirilen bir uygulamayı açmaya** çalıştığında Gatekeeper uygulama imzasını doğrular. Uygulama, Apple'ın tanınmış bir geliştiriciye verdiği sertifikayla imzalanmışsa ve kod üzerinde değişiklik yapılmamışsa Gatekeeper uygulamanın çalıştırılmasına izin verir. Aksi takdirde uygulamayı engeller ve kullanıcıyı uyarır.
 
-macOS Catalina'dan itibaren **Gatekeeper, uygulamanın Apple tarafından notarize edilip edilmediğini de kontrol eder**; bu da ek bir güvenlik katmanı sağlar. Notarizasyon süreci uygulamada bilinen güvenlik sorunları ve zararlı kod olup olmadığını kontrol eder. Bu kontroller başarılı olursa Apple, Gatekeeper'ın doğrulayabileceği bir ticket'ı uygulamaya ekler.
+macOS Catalina'dan itibaren **Gatekeeper, uygulamanın Apple tarafından noter onayından geçirilip geçirilmediğini de denetler** ve böylece ek bir güvenlik katmanı sağlar. Noter onayı sürecinde uygulama bilinen güvenlik sorunları ve kötü amaçlı kodlar açısından denetlenir. Denetimler başarıyla tamamlanırsa Apple, Gatekeeper'ın doğrulayabileceği bir bileti uygulamaya ekler.
 
-#### Check Signatures
+#### <span class="translation-source-anchor" id="check-signatures"></span>İmzaları Denetleme
 
-Bazı **malware örneklerini** incelerken, binary'nin imzasını her zaman **kontrol etmelisiniz**; çünkü imzalayan **geliştirici** daha önce **malware ile ilişkili** olabilir.
+Bir **kötü amaçlı yazılım örneğini** incelerken ikilinin **imzasını** daima **imzalayan geliştiricinin** zaten **kötü amaçlı yazılımla** **ilişkili** olabileceğini göz önünde bulundurarak denetlemelisiniz.
 
 ```bash
 # Get signer
@@ -46,20 +46,20 @@ spctl --assess --verbose /Applications/Safari.app
 codesign -s <cert-name-keychain> toolsdemo
 ```
 
-### Notarization
+### <span class="translation-source-anchor" id="notarization"></span>Noter Onayı
 
-Apple'ın notarizasyon süreci, kullanıcıları potansiyel olarak zararlı yazılımlardan korumak için ek bir güvenlik önlemi sağlar. Bu süreçte **geliştirici, uygulamasını incelenmek üzere** **Apple's Notary Service**'e gönderir; bu hizmet App Review ile karıştırılmamalıdır. Hizmet, gönderilen yazılımı **kötü amaçlı içerik** ve kod imzalamayla ilgili olası sorunlar açısından inceleyen **otomatik bir sistemdir**.
+Apple'ın noter onayı süreci, kullanıcıları potansiyel olarak zararlı yazılımlardan korumak için ek bir güvenlik önlemi sağlar. Bu süreçte **geliştirici uygulamasını incelenmek üzere gönderir** ; incelemeyi, App Review ile karıştırılmaması gereken **Apple Noter Onayı Hizmeti** gerçekleştirir. Bu hizmet, gönderilen yazılımları **otomatik bir sistemle** inceler; **kötü amaçlı içerik** bulunup bulunmadığını ve kod imzalamayla ilgili olası sorunları denetler.
 
-Yazılım bu incelemeyi herhangi bir sorun saptanmadan **geçerse**, Notary Service bir notarizasyon bileti oluşturur. Geliştiricinin bu bileti yazılımına **eklemesi** gerekir; bu işlem 'stapling' olarak bilinir. Ayrıca notarizasyon bileti çevrimiçi olarak da yayımlanır ve Apple'ın güvenlik teknolojisi Gatekeeper tarafından erişilebilir.
+Yazılım bu denetimden **sorunsuz geçerse** Noter Onayı Hizmeti bir noter onayı bileti oluşturur. Geliştiricinin daha sonra **bu bileti yazılıma eklemesi** gerekir; bu işleme “zımbalama” denir. Ayrıca noter onayı bileti çevrimiçi olarak da yayımlanır ve Apple'ın güvenlik teknolojisi Gatekeeper bu bilete erişebilir.
 
-Kullanıcının yazılımı ilk kez yüklemesi veya çalıştırması sırasında, notarizasyon biletinin varlığı — ister yürütülebilir dosyaya eklenmiş olsun ister çevrimiçi olarak bulunsun — **Gatekeeper'a yazılımın Apple tarafından notarize edildiğini bildirir**. Bunun sonucunda Gatekeeper, ilk başlatma iletişim kutusunda yazılımın Apple tarafından kötü amaçlı içerik açısından denetlendiğini belirten açıklayıcı bir mesaj gösterir. Böylece bu süreç, kullanıcıların sistemlerine yükledikleri veya çalıştırdıkları yazılımların güvenliğine duydukları güveni artırır.
+Kullanıcı yazılımı ilk kez yüklediğinde veya çalıştırdığında, noter onayı biletinin mevcut olması — yürütülebilir dosyaya zımbalanmış ya da çevrimiçi bulunmuş olsun — **Gatekeeper'a yazılımın Apple tarafından noter onayından geçtiğini bildirir**. Bunun sonucunda Gatekeeper, ilk açılış iletişim kutusunda yazılımın Apple tarafından kötü amaçlı içeriğe karşı denetlendiğini belirten açıklayıcı bir mesaj görüntüler. Böylece bu süreç, kullanıcıların sistemlerine yükledikleri veya çalıştırdıkları yazılımların güvenliğine duydukları güveni artırır.
 
-### spctl & syspolicyd
+### <span class="translation-source-anchor" id="spctl--syspolicyd"></span>spctl ve syspolicyd
 
 > [!CAUTION]
-> Sequoia sürümünden itibaren **`spctl`**'nin Gatekeeper yapılandırmasını değiştirmeye artık izin vermediğini unutmayın.
+> Sequoia sürümünden itibaren **`spctl`** 'nin Gatekeeper yapılandırmasını değiştirmeye artık izin vermediğini unutmayın.
 
-**`spctl`**, Gatekeeper'ı (XPC mesajları aracılığıyla `syspolicyd` arka plan süreciyle) listelemek ve onunla etkileşim kurmak için kullanılan CLI aracıdır. Örneğin, GateKeeper'ın **durumunu** görmek mümkündür:
+**`spctl`** , Gatekeeper'ı listelemek ve onunla etkileşim kurmak için kullanılan CLI aracıdır (`syspolicyd` arka plan programıyla XPC mesajları üzerinden). Örneğin, GateKeeper'ın **durumunu** şu şekilde görüntüleyebilirsiniz:
 
 ```bash
 # Check the status
@@ -69,13 +69,13 @@ spctl --status
 > [!CAUTION]
 > GateKeeper imza denetimlerinin her dosyada değil, yalnızca **Quarantine özniteliğine sahip dosyalarda** yapıldığını unutmayın.
 
-GateKeeper, **tercihlere ve imzaya** göre bir binary'nin yürütülüp yürütülemeyeceğini denetler:
+GateKeeper, bir ikili dosyanın yürütülüp yürütülemeyeceğini **tercihlere ve imzaya** göre denetler:
 
 <figure><img src="../../../images/image (1150).png" alt=""><figcaption></figcaption></figure>
 
-**`syspolicyd`**, Gatekeeper'ı uygulamaktan sorumlu ana daemon'dır. `/var/db/SystemPolicy` konumunda bulunan bir veritabanını yönetir. [Veritabanını destekleyen kodu burada](https://opensource.apple.com/source/Security/Security-58286.240.4/OSX/libsecurity_codesigning/lib/policydb.cpp), [SQL şablonunu ise burada](https://opensource.apple.com/source/Security/Security-58286.240.4/OSX/libsecurity_codesigning/lib/syspolicy.sql) bulabilirsiniz. Veritabanının SIP tarafından kısıtlanmadığını ve root tarafından yazılabilir olduğunu unutmayın. Diğer veritabanının bozulması durumunda `/var/db/.SystemPolicy-default` veritabanı orijinal yedek olarak kullanılır.
+**`syspolicyd`** , Gatekeeper'ı yürütmekten sorumlu ana arka plan programıdır. Bir veritabanını `/var/db/SystemPolicy` konumunda tutar; veritabanını destekleyen kodu [burada](https://opensource.apple.com/source/Security/Security-58286.240.4/OSX/libsecurity_codesigning/lib/policydb.cpp) bulabilirsiniz ve SQL şablonunu [burada](https://opensource.apple.com/source/Security/Security-58286.240.4/OSX/libsecurity_codesigning/lib/syspolicy.sql) bulabilirsiniz. Veritabanının SIP tarafından kısıtlanmadığını ve root tarafından yazılabildiğini; diğer veritabanının bozulması durumunda özgün yedek olarak `/var/db/.SystemPolicy-default` veritabanının kullanıldığını unutmayın.
 
-Ayrıca, **`/var/db/gke.bundle`** ve **`/var/db/gkopaque.bundle`** paketleri, veritabanına eklenen kuralları içeren dosyalar barındırır. Bu veritabanını root olarak şu komutla inceleyebilirsiniz:
+Ayrıca **`/var/db/gke.bundle`** ve **`/var/db/gkopaque.bundle`** paketleri, veritabanına eklenen kuralları içeren dosyalar barındırır. Bu veritabanını root olarak şu komutla inceleyebilirsiniz:
 
 ```bash
 # Open database
@@ -91,12 +91,12 @@ anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] exists an
 [...]
 ```
 
-**`syspolicyd`**, `assess`, `update`, `record` ve `cancel` gibi farklı işlemlere sahip bir XPC sunucusu da sunar. Bu işlemlere **`Security.framework`'ün `SecAssessment*`** API'leriyle de erişilebilir ve **`spctl`** aslında XPC üzerinden **`syspolicyd`** ile iletişim kurar.
+**`syspolicyd`** ayrıca `assess`, `update`, `record` ve `cancel` gibi farklı işlemler sunan bir XPC sunucusu da sağlar. Bu işlemlere **`Security.framework`'ün `SecAssessment*`** API'leriyle de erişilebilir; **`spctl`** ise XPC üzerinden **`syspolicyd`** ile iletişim kurar.
 
-İlk kuralın "**App Store**" ile, ikincisinin ise "**Developer ID**" ile bittiğine ve önceki görüntüde **App Store'dan gelen ve kimliği doğrulanmış geliştiriciler tarafından yayımlanan uygulamaların çalıştırılmasına izin verildiğine** dikkat edin.\
-Bu ayarı **App Store** olarak **değiştirirseniz**, "**Notarized Developer ID" kuralları kaybolur**.
+İlk kuralın "**App Store**" ile, ikinci kuralın ise "**Developer ID**" ile bittiğine ve önceki görüntüde **App Store’dan gelen uygulamaların ve kimliği doğrulanmış geliştiricilerin uygulamalarının çalıştırılmasına izin verildiğine** dikkat edin.\
+Bu ayarı App Store olarak **değiştirirseniz** , "**Notarized Developer ID" kuralları kaybolur**.
 
-**GKE türünde** binlerce kural da vardır:
+Ayrıca **GKE türünde** binlerce kural vardır:
 
 ```bash
 SELECT requirement,allow,disabled,label from authority where label = 'GKE' limit 5;
@@ -107,19 +107,19 @@ cdhash H"0a71962e7a32f0c2b41ddb1fb8403f3420e1d861"|1|0|GKE
 cdhash H"8d0d90ff23c3071211646c4c9c607cdb601cb18f"|1|0|GKE
 ```
 
-Bunlar şu dosyalardan alınan hash'lerdir:
+Bunlar, şu kaynaklardan gelen karmalardır:
 
 - `/var/db/SystemPolicyConfiguration/gke.bundle/Contents/Resources/gke.auth`
 - `/var/db/gke.bundle/Contents/Resources/gk.db`
 - `/var/db/gkopaque.bundle/Contents/Resources/gkopaque.db`
 
-Ya da önceki bilgileri şu şekilde listeleyebilirsiniz:
+Önceki bilgileri şu komutla da listeleyebilirsiniz:
 
 ```bash
 sudo spctl --list
 ```
 
-**`spctl`**'nin **`--master-disable`** ve **`--global-disable`** seçenekleri bu imza denetimlerini tamamen **devre dışı bırakır**:
+**`--master-disable`** ve **`--global-disable`** **`spctl`** seçenekleri bu imza denetimlerini tamamen **devre dışı bırakır** :
 
 ```bash
 # Disable GateKeeper
@@ -135,13 +135,13 @@ Tamamen etkinleştirildiğinde yeni bir seçenek görünür:
 
 <figure><img src="../../../images/image (1151).png" alt=""><figcaption></figcaption></figure>
 
-**Bir App'in GateKeeper tarafından çalıştırılmasına izin verilip verilmeyeceğini** şu şekilde kontrol edebilirsiniz:
+Bir uygulamanın GateKeeper tarafından çalıştırılmasına izin verilip verilmeyeceğini şu komutla **kontrol edebilirsiniz** :
 
 ```bash
 spctl --assess -v /Applications/App.app
 ```
 
-macOS 14 ve sonraki sürümlerde **`syspolicy_check`**, bir uygulama paketi için dağıtım öncesi kullanışlı bir üst düzey kontroldür. Basit bir `spctl` sonucuna kıyasla güvenilir yürütmeyle ilgili daha eyleme dönük tanı bilgileri sunar; ancak Apple, karantina aktarımını da sınadığı için gerçek indirme/çıkarma/ilk başlatma yolunun test edilmesini yine de önerir.<sup>[[14]](#references)</sup>
+macOS 14 ve sonraki sürümlerde **`syspolicy_check`** , uygulama paketleri için dağıtım öncesinde kullanılabilecek yararlı, üst düzey bir denetim aracıdır. Tek başına alınan bir `spctl` sonucuna kıyasla güvenilir yürütme konusunda daha işe yarar tanılama bilgileri sağlar. Bununla birlikte Apple, karantina bilgisinin aktarımını da sınadığı için gerçek indirme/çıkarma/ilk başlatma sürecinin test edilmesini önermeye devam eder.<sup>[[14]](#references)</sup>
 
 ```bash
 # Check the complete app bundle before distribution
@@ -151,7 +151,7 @@ syspolicy_check distribution /path/to/App.app
 spctl --assess --type execute -vv /path/to/App.app
 ```
 
-GateKeeper'a belirli uygulamaların çalıştırılmasına izin vermek için yeni kurallar eklemek mümkündür:
+Belirli uygulamaların çalıştırılmasına izin vermek için GateKeeper’a şu komutla yeni kurallar ekleyebilirsiniz:
 
 ```bash
 # Check if allowed - nop
@@ -168,17 +168,17 @@ spctl --assess -v /Applications/App.app
 /Applications/App.app: accepted
 ```
 
-**kernel extensions** ile ilgili olarak, `/var/db/SystemPolicyConfiguration` klasörü yüklenmesine izin verilen kext’lerin listelerini içeren dosyalar barındırır. Ayrıca `spctl`, yeni önceden onaylanmış kernel extension’ları ekleyebildiği ve bunların `kext-allowed-teams` anahtarı altında NVRAM’e de kaydedilmesi gerektiği için `com.apple.private.iokit.nvram-csr` yetkisine sahiptir.
+**Çekirdek uzantılarına** gelince, `/var/db/SystemPolicyConfiguration` klasöründe yüklenmesine izin verilen kext’lerin listelerini içeren dosyalar bulunur. Ayrıca `spctl`, önceden onaylanmış yeni çekirdek uzantıları ekleyebildiğinden `com.apple.private.iokit.nvram-csr` yetkisine sahiptir. Bu uzantıların `kext-allowed-teams` anahtarı altında NVRAM’e de kaydedilmesi gerekir.
 
-#### macOS 15 (Sequoia) ve sonrasında Gatekeeper’ı yönetme
+#### <span class="translation-source-anchor" id="managing-gatekeeper-on-macos-15-sequoia-and-later"></span>macOS 15 (Sequoia) ve sonraki sürümlerde Gatekeeper’ı yönetme
 
-- Uzun süredir kullanılan Finder **Ctrl+Open / sağ tıklama → Aç** atlatma yöntemi kaldırıldı; kullanıcıların engelleme iletişim kutusu ilk kez gösterildikten sonra engellenen uygulamaya **Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç** üzerinden açıkça izin vermesi gerekir.<sup>[[4]](#references)</sup>
-- `spctl --master-disable/--global-disable` artık kullanıcı müdahalesi olmadan ilke değişiklikleri yapmak için kabul edilmiyor. Kural veritabanını veya genel değerlendirme durumunu değiştiren işlemler kullanımdan kaldırıldı; değerlendirme için `spctl` kullanın ve zorunlu kılma ayarlarını arayüz üzerinden yapılandırın veya MDM kullanın.
+- Finder’daki uzun süredir kullanılan **Ctrl+Open / Sağ tıklama → Aç** atlatma yöntemi kaldırıldı; ilk engelleme iletişim kutusundan sonra kullanıcıların engellenen uygulamaya açıkça **Sistem Ayarları → Gizlilik ve Güvenlik → Yine de Aç** bölümünden izin vermesi gerekir.<sup>[[4]](#references)</sup>
+- `spctl --master-disable/--global-disable` komutları artık gözetimsiz ilke değişiklikleri için kabul edilmiyor. Kural veritabanını veya genel değerlendirme durumunu değiştiren işlemler kullanımdan kaldırılmıştır; bu nedenle değerlendirme için `spctl` kullanın, uygulama zorlamasını ise kullanıcı arayüzü veya MDM üzerinden yapılandırın.
 
-macOS 15 Sequoia’dan itibaren son kullanıcılar Gatekeeper ilkesini artık `spctl` üzerinden değiştiremez. Yönetim, Sistem Ayarları üzerinden veya `com.apple.systempolicy.control` payload’ını içeren bir MDM yapılandırma profili dağıtılarak yapılır. App Store’dan ve kimliği doğrulanmış geliştiricilerden gelen uygulamalara izin veren (ancak “Her Yerden” seçeneğine izin vermeyen) örnek profil parçası:
+macOS 15 Sequoia’dan itibaren son kullanıcılar Gatekeeper ilkesini artık `spctl` üzerinden değiştiremez. Yönetim, Sistem Ayarları üzerinden veya `com.apple.systempolicy.control` yükünü içeren bir MDM yapılandırma profili dağıtılarak gerçekleştirilir. App Store’dan gelen uygulamalara ve kimliği doğrulanmış geliştiricilerin uygulamalarına (ancak “Anywhere” seçeneğine değil) izin veren örnek profil parçası:
 
 <details>
-<summary>App Store’dan ve kimliği doğrulanmış geliştiricilerden gelen uygulamalara izin veren MDM profili</summary>
+<summary>App Store’dan gelen uygulamalara ve kimliği doğrulanmış geliştiricilerin uygulamalarına izin veren MDM profili</summary>
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -216,26 +216,26 @@ macOS 15 Sequoia’dan itibaren son kullanıcılar Gatekeeper ilkesini artık `s
 
 </details>
 
-### Quarantine Dosyaları
+### <span class="translation-source-anchor" id="quarantine-files"></span>Karantina Dosyaları
 
-Bir uygulama veya dosya **indirildiğinde**, web tarayıcıları ya da e-posta istemcileri gibi belirli macOS **uygulamaları**, indirilen dosyaya genellikle "**quarantine flag**" olarak bilinen bir **extended file attribute** ekler. Bu öznitelik, dosyanın güvenilmeyen bir kaynaktan (internet) geldiğini ve potansiyel riskler taşıyabileceğini **işaretlemek** için bir güvenlik önlemi görevi görür. Ancak tüm uygulamalar bu özniteliği eklemez; örneğin, yaygın BitTorrent istemcisi yazılımları genellikle bu işlemi atlar.
+Bir uygulama veya dosya **indirildiğinde** , web tarayıcıları veya e-posta istemcileri gibi belirli macOS **uygulamaları** , indirilen dosyaya genellikle “**karantina işareti**” olarak bilinen bir **genişletilmiş dosya özniteliği ekler**. Bu öznitelik, dosyanın güvenilmeyen bir kaynaktan (internet) geldiğini ve olası riskler taşıdığını belirtmek için bir güvenlik önlemi olarak dosyayı **işaretler** . Ancak tüm uygulamalar bu özniteliği eklemez; örneğin yaygın BitTorrent istemci yazılımları genellikle bu işlemi atlar.
 
-**Bir quarantine flag'in varlığı, kullanıcı dosyayı çalıştırmaya çalıştığında macOS'un Gatekeeper güvenlik özelliğini devreye sokar**.
+**Karantina işaretinin varlığı, kullanıcı dosyayı çalıştırmaya çalıştığında macOS'in Gatekeeper güvenlik özelliğini devreye sokar**.
 
-**Quarantine flag'in bulunmadığı** durumlarda (bazı BitTorrent istemcileriyle indirilen dosyalarda olduğu gibi), Gatekeeper **denetimleri yapılmayabilir**. Bu nedenle kullanıcılar, daha az güvenli veya bilinmeyen kaynaklardan indirilen dosyaları açarken dikkatli olmalıdır.
+**Karantina işaretinin bulunmadığı** durumlarda (bazı BitTorrent istemcileri aracılığıyla indirilen dosyalarda olduğu gibi), Gatekeeper'ın **denetimleri yapılmayabilir**. Bu nedenle kullanıcılar, daha az güvenli veya bilinmeyen kaynaklardan indirilen dosyaları açarken dikkatli olmalıdır.
 
-> [!NOTE] > Kod imzalarının **geçerliliğini denetlemek**, kodun ve paketteki tüm kaynakların kriptografik **hash** değerlerini oluşturmayı içeren, **kaynak yoğun** bir işlemdir. Ayrıca sertifika geçerliliğini denetlemek, sertifikanın verildikten sonra iptal edilip edilmediğini öğrenmek için Apple sunucularına **çevrimiçi olarak** bağlanmayı gerektirir. Bu nedenlerle, her uygulama başlatıldığında kod imzasının ve notarization'ın tam denetimini yapmak **uygulanabilir değildir**.
+> [!NOTE] > **Denetleme** , kod imzalarının **geçerliliğini** doğrulamak; kodun ve birlikte sunulan tüm kaynaklarının kriptografik **özetlerini** oluşturmayı içeren, **yoğun kaynak kullanan** bir işlemdir. Ayrıca, sertifika geçerliliğini denetlemek, sertifikanın verildikten sonra iptal edilip edilmediğini öğrenmek için Apple sunucularına yönelik bir **çevrimiçi denetim** yapılmasını gerektirir. Bu nedenlerle, her uygulama başlatıldığında kod imzasını ve noter onayını bütünüyle denetlemek **uygulanabilir değildir**.
 >
-> Bu nedenle, bu denetimler **yalnızca quarantine özniteliğine sahip uygulamalar çalıştırıldığında yapılır**.
+> Bu nedenle, bu denetimler **yalnızca karantina özniteliğine sahip uygulamalar çalıştırılırken yapılır.**
 
 > [!WARNING]
-> Bu öznitelik, dosyayı oluşturan/indiren **uygulama tarafından ayarlanmalıdır**.
+> Bu öznitelik, dosyayı **oluşturan/indiren uygulama tarafından ayarlanmalıdır** .
 >
-> Ancak sandboxed dosyalar, oluşturdukları her dosya için bu özniteliğe sahip olur. Sandboxed olmayan uygulamalar ise bu özniteliği kendileri ayarlayabilir veya **Info.plist** içinde [**LSFileQuarantineEnabled**](https://developer.apple.com/documentation/bundleresources/information_property_list/lsfilequarantineenabled?language=objc) anahtarını belirtebilir; bu da sistemin oluşturulan dosyalara `com.apple.quarantine` extended attribute'ünü eklemesini sağlar,
+> Ancak korumalı alan içinde çalışan dosyalar, oluşturdukları her dosyaya bu özniteliği ekler. Korumalı alan dışında çalışan uygulamalar ise bu özniteliği kendileri ayarlayabilir veya [**LSFileQuarantineEnabled**](https://developer.apple.com/documentation/bundleresources/information_property_list/lsfilequarantineenabled?language=objc) anahtarını sistemin oluşturulan dosyalara `com.apple.quarantine` genişletilmiş özniteliğini eklemesini sağlayan **Info.plist** dosyasında belirtebilir,
 
-Ayrıca **`qtn_proc_apply_to_self`** çağrısı yapan bir işlem tarafından oluşturulan tüm dosyalar quarantine'e alınır. **`qtn_file_apply_to_path`** API'si de belirtilen dosya yoluna quarantine özniteliğini ekler.
+Ayrıca, **`qtn_proc_apply_to_self`** işlevini çağıran bir süreç tarafından oluşturulan tüm dosyalar karantinaya alınır. Ya da **`qtn_file_apply_to_path`** API'si, belirtilen dosya yoluna karantina özniteliğini ekler.
 
-Durumunu **denetlemek ve etkinleştirmek/devre dışı bırakmak** (root gerekir) için:
+Durumunu **denetlemek ve etkinleştirmek/devre dışı bırakmak** (root yetkisi gerekir) için:
 
 ```bash
 spctl --status
@@ -246,7 +246,7 @@ spctl --disable
 #You can also allow nee identifies to execute code using the binary "spctl"
 ```
 
-Ayrıca bir dosyada quarantine genişletilmiş özniteliğinin bulunup bulunmadığını şu şekilde **öğrenebilirsiniz**:
+Bir dosyanın karantina genişletilmiş özniteliğine sahip olup olmadığını **öğrenmek** için:
 
 ```bash
 xattr file.png
@@ -254,7 +254,7 @@ com.apple.macl
 com.apple.quarantine
 ```
 
-**Genişletilmiş** **özniteliklerin** **değerini** kontrol edin ve quarantine özniteliğini yazan uygulamayı şu komutla bulun:
+**genişletilmiş** **özniteliklerin** **değerini** denetleyip karantina özniteliğini hangi uygulamanın yazdığını öğrenmek için:
 
 ```bash
 xattr -l portada.png
@@ -272,11 +272,11 @@ com.apple.quarantine: 00C1;607842eb;Brave;F643CD5F-6071-46AB-83AB-390BA944DEC5
 # F643CD5F-6071-46AB-83AB-390BA944DEC5 -- UID assigned to the file downloaded
 ```
 
-Aslında bir process, oluşturduğu dosyalara “quarantine flags ayarlayabilir” (oluşturulan bir dosyaya USER_APPROVED flag'ini uygulamayı denedim ama uygulanmıyor):
+Aslında bir süreç, "oluşturduğu dosyalara karantina işaretleri ekleyebilir" (oluşturulan bir dosyaya USER_APPROVED işaretini eklemeyi denedim ama eklenmedi):
 
 <details>
 
-<summary>Quarantine flags uygulama kaynak kodu</summary>
+<summary>Kaynak kodu: karantina işaretlerini uygula</summary>
 
 ```c
 #include <stdio.h>
@@ -340,7 +340,7 @@ int main() {
 
 </details>
 
-Ve bu özniteliği şu şekilde **kaldırın**:
+Bu özniteliği **kaldırmak** için:
 
 ```bash
 xattr -d com.apple.quarantine portada.png
@@ -348,37 +348,37 @@ xattr -d com.apple.quarantine portada.png
 find . -iname '*' -print0 | xargs -0 xattr -d com.apple.quarantine
 ```
 
-Ve karantinaya alınmış tüm dosyaları şu komutla bulun:
+Karantinaya alınmış tüm dosyaları bulmak için:
 
 ```bash
 find / -exec ls -ld {} \; 2>/dev/null | grep -E "[x\-]@ " | awk '{printf $9; printf "\n"}' | xargs -I {} xattr -lv {} | grep "com.apple.quarantine"
 ```
 
-Quarantine bilgileri ayrıca LaunchServices tarafından yönetilen **`~/Library/Preferences/com.apple.LaunchServices.QuarantineEventsV2`** merkezi veritabanında da saklanır; böylece GUI dosyanın kaynağıyla ilgili verileri alabilir. Ayrıca, kaynak bilgilerini gizlemek isteyebilecek uygulamalar bu verilerin üzerine yazabilir. Bu işlem LaunchServices API'leri aracılığıyla da yapılabilir.
+Karantina bilgileri, dosyanın kaynakları hakkında GUI'nin bilgi almasını sağlayan **`~/Library/Preferences/com.apple.LaunchServices.QuarantineEventsV2`** konumundaki LaunchServices tarafından yönetilen merkezi bir veritabanında da saklanır. Ayrıca bu bilgiler, kaynaklarını gizlemek isteyen uygulamalar tarafından üzerine yazılabilir. Dahası, bu işlem LaunchServices API'lerinden yapılabilir.
 
 #### **libquarantine.dylib**
 
-Bu kütüphane, extended attribute alanlarını değiştirmeye olanak tanıyan çeşitli işlevler dışa aktarır.
+Bu kitaplık, genişletilmiş öznitelik alanlarını değiştirmeye olanak tanıyan çeşitli işlevleri dışa aktarır.
 
-`qtn_file_*` API'leri dosya quarantine politikalarıyla ilgilenir; `qtn_proc_*` API'leri ise işlemlere (işlemin oluşturduğu dosyalara) uygulanır. Dışa aktarılmayan `__qtn_syscall_quarantine*` işlevleri, politikaları uygulayan ve ilk argüman olarak "Quarantine" ile `mac_syscall` çağırarak istekleri `Quarantine.kext`'e gönderen işlevlerdir.
+`qtn_file_*` API'leri dosya karantina politikalarını ele alırken, `qtn_proc_*` API'leri süreçlere (süreç tarafından oluşturulan dosyalara) uygulanır. Dışa aktarılmayan `__qtn_syscall_quarantine*` işlevleri, ilk argüman olarak "Quarantine" ile `mac_syscall` çağrısı yaparak istekleri `Quarantine.kext`'e gönderen politikaları uygular.
 
 #### **Quarantine.kext**
 
-Kernel extension'a yalnızca sistemdeki **kernel cache** aracılığıyla erişilebilir; ancak extension'ın sembolleri çözümlenmiş bir sürümünü içeren **Kernel Debug Kit'i** [**https://developer.apple.com/**](https://developer.apple.com/) adresinden indirebilirsiniz.
+Kernel uzantısına yalnızca sistemdeki **çekirdek önbelleği** üzerinden erişilebilir; ancak uzantının sembolleri çözümlenmiş bir sürümünü içeren [**https://developer.apple.com/**](https://developer.apple.com/) adresinden **Kernel Debug Kit'i** _indirebilirsiniz_ .
 
-Bu Kext, tüm dosya yaşam döngüsü olaylarını yakalamak için MACF aracılığıyla çeşitli çağrıları hook'lar: oluşturma, açma, yeniden adlandırma, hard link oluşturma... hatta `com.apple.quarantine` extended attribute'unun ayarlanmasını önlemek için `setxattr` çağrısını bile.
+Bu Kext, tüm dosya yaşam döngüsü olaylarını yakalamak için MACF üzerinden çeşitli çağrılara kanca atar: oluşturma, açma, yeniden adlandırma, sabit bağlantı oluşturma... hatta `setxattr`, `com.apple.quarantine` genişletilmiş özniteliğinin ayarlanmasını engellemek için.
 
 Ayrıca birkaç MIB kullanır:
 
-- `security.mac.qtn.sandbox_enforce`: Sandbox ile birlikte quarantine'ı zorunlu kılar
-- `security.mac.qtn.user_approved_exec`: Quarantine uygulanmış işlemler yalnızca onaylanmış dosyaları çalıştırabilir
+- `security.mac.qtn.sandbox_enforce`: Sandbox boyunca karantinayı zorunlu kılar
+- `security.mac.qtn.user_approved_exec`: Karantinaya alınan süreçler yalnızca onaylanmış dosyaları çalıştırabilir
 
-#### Provenance xattr (Ventura ve sonrası)
+#### <span class="translation-source-anchor" id="provenance-xattr-ventura-and-later"></span>Provenance xattr (Ventura ve sonrası)
 
-macOS 13 Ventura, quarantine uygulanmış bir uygulamanın çalışmasına ilk kez izin verildiğinde doldurulan ayrı bir provenance mekanizması sundu.<sup>[[2]](#references)</sup> İki artefact oluşturulur:
+macOS 13 Ventura, karantinaya alınmış bir uygulamanın ilk kez çalıştırılmasına izin verildiğinde doldurulan ayrı bir kaynak izleme mekanizması sundu.<sup>[[2]](#references)</sup> İki öğe oluşturulur:
 
-- `.app` bundle dizinindeki `com.apple.provenance` xattr'ı (bir primary key ve flag'ler içeren sabit boyutlu bir binary değer).
-- Uygulamanın cdhash'ini ve metadata'sını depolayan, `/var/db/SystemPolicyConfiguration/ExecPolicy/` konumundaki ExecPolicy veritabanının `provenance_tracking` tablosunda bir satır.
+- `com.apple.provenance` xattr'ı, `.app` paket dizininde bulunur (birincil anahtar ve bayraklar içeren sabit boyutlu ikili değer).
+- ExecPolicy veritabanındaki `provenance_tracking` tablosunda, `/var/db/SystemPolicyConfiguration/ExecPolicy/` konumunda uygulamanın cdhash değerini ve meta verilerini saklayan bir satır.
 
 Pratik kullanım:
 
@@ -395,11 +395,11 @@ log show --last 2d --style syslog --predicate 'process == "syspolicyd" && eventM
 
 ### XProtect
 
-XProtect, macOS'te yerleşik bir **kötü amaçlı yazılım karşıtı** özelliktir. XProtect, **herhangi bir uygulama ilk kez başlatıldığında veya değiştirildiğinde, bilinen kötü amaçlı yazılımlar ve güvenli olmayan dosya türlerinden oluşan veritabanına göre kontrol eder**. Safari, Mail veya Messages gibi belirli uygulamalar aracılığıyla bir dosya indirdiğinizde XProtect dosyayı otomatik olarak tarar. Veritabanındaki bilinen kötü amaçlı yazılımlardan herhangi biriyle eşleşirse XProtect **dosyanın çalışmasını engeller** ve sizi tehdit konusunda uyarır.
+XProtect, macOS'te yerleşik bir **kötü amaçlı yazılım önleme** özelliğidir. XProtect, bilinen kötü amaçlı yazılımlardan ve güvensiz dosya türlerinden oluşan veritabanına karşı **her uygulamayı ilk kez başlatıldığında veya değiştirildiğinde denetler** . Safari, Mail veya Mesajlar gibi belirli uygulamalar aracılığıyla bir dosya indirdiğinizde XProtect dosyayı otomatik olarak tarar. Veritabanındaki bilinen kötü amaçlı yazılımlardan biriyle eşleşirse XProtect **dosyanın çalışmasını engeller** ve sizi tehdit konusunda uyarır.
 
-XProtect veritabanı, Apple tarafından yeni kötü amaçlı yazılım tanımlarıyla **düzenli olarak güncellenir** ve bu güncellemeler Mac'inize otomatik olarak indirilip yüklenir. Böylece XProtect, bilinen en güncel tehditlere karşı her zaman güncel kalır.
+XProtect veritabanı, Apple tarafından yeni kötü amaçlı yazılım tanımlarıyla **düzenli olarak güncellenir** ; bu güncellemeler Mac'inize otomatik olarak indirilip yüklenir. Böylece XProtect, bilinen en yeni tehditlere karşı her zaman güncel kalır.
 
-Ancak **XProtect'in tam özellikli bir antivirüs çözümü olmadığını** belirtmek gerekir. Yalnızca bilinen tehditlerden oluşan belirli bir listeyi kontrol eder ve çoğu antivirüs yazılımı gibi erişim anında tarama yapmaz.
+Ancak **XProtect'in tüm özelliklere sahip bir antivirüs çözümü olmadığını** belirtmek gerekir. Yalnızca bilinen tehditlerden oluşan belirli bir listeyi denetler ve çoğu antivirüs yazılımı gibi erişim sırasında tarama yapmaz.
 
 En son XProtect güncellemesi hakkında şu komutu çalıştırarak bilgi alabilirsiniz:
 
@@ -407,53 +407,53 @@ En son XProtect güncellemesi hakkında şu komutu çalıştırarak bilgi alabil
 system_profiler SPInstallHistoryDataType 2>/dev/null | grep -A 4 "XProtectPlistConfigData" | tail -n 5
 ```
 
-XProtect, SIP tarafından korunan **/Library/Apple/System/Library/CoreServices/XProtect.bundle** konumunda bulunur ve bundle içinde XProtect'in kullandığı bilgileri bulabilirsiniz:
+XProtect, SIP tarafından korunan **/Library/Apple/System/Library/CoreServices/XProtect.bundle** konumunda bulunur. Paketin içinde XProtect'in kullandığı şu bilgileri bulabilirsiniz:
 
-- **`XProtect.bundle/Contents/Resources/LegacyEntitlementAllowlist.plist`**: Bu cdhash'lere sahip kodların legacy entitlements kullanmasına izin verir.
-- **`XProtect.bundle/Contents/Resources/XProtect.meta.plist`**: BundleID ve TeamID aracılığıyla yüklenmesi engellenen veya minimum sürümü belirtilen eklentilerin ve uzantıların listesi.
-- **`XProtect.bundle/Contents/Resources/XProtect.yara`**: Malware tespit etmek için Yara kuralları.
-- **`XProtect.bundle/Contents/Resources/gk.db`**: Engellenen uygulamaların ve TeamID'lerin hash'lerini içeren SQLite3 veritabanı.
+- **`XProtect.bundle/Contents/Resources/LegacyEntitlementAllowlist.plist`**: Bu cdhash değerlerine sahip kodların eski yetkilendirmeleri kullanmasına izin verir.
+- **`XProtect.bundle/Contents/Resources/XProtect.meta.plist`**: BundleID ve TeamID üzerinden yüklenmesine izin verilmeyen veya minimum sürümü belirtilen eklenti ve uzantıların listesi.
+- **`XProtect.bundle/Contents/Resources/XProtect.yara`**: Kötü amaçlı yazılımları tespit etmeye yönelik Yara kuralları.
+- **`XProtect.bundle/Contents/Resources/gk.db`**: SQLite3-tietokanta, joka sisältää estetyt sovellukset ja TeamID-tunnukset.
 
-Gatekeeper süreciyle ilişkili olmayan, XProtect ile ilgili başka bir App'in **`/Library/Apple/System/Library/CoreServices/XProtect.app`** konumunda bulunduğunu unutmayın.
+Huomaa, että polussa **`/Library/Apple/System/Library/CoreServices/XProtect.app`** on toinen XProtectiin liittyvä appi, joka ei osallistu Gatekeeper-prosessiin.
 
-> XProtect Remediator: Modern macOS'te Apple, malware ailelerini tespit edip etkisiz hale getirmek için launchd aracılığıyla düzenli olarak çalışan isteğe bağlı tarayıcılar (XProtect Remediator) sağlar. Bu taramaları unified logs'ta gözlemleyebilirsiniz:
+> XProtect Remediator: Moderneissa macOS-versioissa Apple toimittaa pyynnöstä toimivia tarkistusohjelmia (XProtect Remediator), jotka suoritetaan säännöllisesti launchd:n kautta haittaohjelmaperheiden havaitsemiseksi ja poistamiseksi. Näitä tarkistuksia voi seurata yhdistetyistä lokeista:
 >
 > ```bash
 > log show --last 2h --predicate 'subsystem == "com.apple.XProtectFramework" || category CONTAINS "XProtect"' --style syslog
 > ```
 
-### Gatekeeper Değil
+### <span class="translation-source-anchor" id="not-gatekeeper"></span>Ei Gatekeeper
 
 > [!CAUTION]
-> Gatekeeper'ın **bir uygulamayı her çalıştırdığınızda yürütülmediğini** unutmayın. Yalnızca _**AppleMobileFileIntegrity**_ (AMFI), daha önce Gatekeeper tarafından çalıştırılıp doğrulanmış bir uygulamayı yeniden çalıştırdığınızda **yürütülebilir kod imzalarını doğrular**.
+> Huomaa, että Gatekeeperia **ei suoriteta joka kerta** , kun suoritat sovelluksen. Vain _**AppleMobileFileIntegrity**_ (AMFI) **varmistaa suoritettavan koodin allekirjoitukset** , kun suoritat sovelluksen, jonka Gatekeeper on jo aiemmin suorittanut ja varmistanut.
 
-Bu nedenle, daha önce bir uygulamayı Gatekeeper'ın önbelleğine alması için çalıştırmak, ardından **uygulamanın yürütülebilir olmayan dosyalarını** (Electron asar veya NIB dosyaları gibi) **değiştirmek** mümkündü. Başka bir koruma yoksa uygulama, **kötü amaçlı** eklemelerle **çalıştırılıyordu**.
+Siksi aiemmin oli mahdollista suorittaa sovellus, jotta Gatekeeper tallentaisi sen välimuistiin, ja sitten **muokata sovelluksen muita kuin suoritettavia tiedostoja** (kuten Electronin asar- tai NIB-tiedostoja). Jos muita suojauksia ei ollut käytössä, sovellus **suoritettiin** **haitallisine** lisäyksineen.
 
-Ancak macOS artık uygulama paketlerinin içindeki dosyaların değiştirilmesini **engellediğinden** bu artık mümkün değil. Bu nedenle [Dirty NIB](../macos-proces-abuse/macos-dirty-nib.md) saldırısını denerseniz, uygulamayı Gatekeeper'ın önbelleğine almak için çalıştırdıktan sonra paketi değiştiremeyeceğinizden artık bu saldırının kullanılamadığını görürsünüz. Örneğin, exploit'te belirtildiği gibi Contents dizininin adını NotCon olarak değiştirip uygulamanın ana binary'sini Gatekeeper'ın önbelleğine almak için çalıştırırsanız bir hata tetiklenir ve uygulama çalıştırılmaz.
+Nyt tämä ei kuitenkaan ole enää mahdollista, koska macOS **estää tiedostojen muokkaamisen** sovelluspakettien sisällä. Jos siis kokeilet [Dirty NIB](../macos-proces-abuse/macos-dirty-nib.md) -hyökkäystä, huomaat, ettei sitä enää voi käyttää hyväksi. Kun olet suorittanut sovelluksen, jotta Gatekeeper tallentaa sen välimuistiin, et voi enää muokata pakettia. Jos esimerkiksi muutat Contents-hakemiston nimeksi NotCon (kuten hyökkäyksessä neuvotaan) ja suoritat sitten sovelluksen pääbinaarin, jotta Gatekeeper tallentaa sen välimuistiin, tapahtuu virhe eikä sovellusta suoriteta.
 
-## Gatekeeper Atlatmaları
+## <span class="translation-source-anchor" id="gatekeeper-bypasses"></span>Gatekeeperin ohitukset
 
-Gatekeeper'ı atlatmanın (kullanıcıya Gatekeeper'ın engellemesi gereken bir şeyi indirip çalıştırmasını sağlamanın) her yolu macOS'ta bir güvenlik açığı olarak kabul edilir. Geçmişte Gatekeeper'ı atlatmaya olanak tanıyan tekniklere atanmış bazı CVE'ler şunlardır:
+Mitä tahansa tapaa ohittaa Gatekeeper (saada käyttäjä lataamaan jotain ja suorittamaan se, vaikka Gatekeeperin pitäisi estää se) pidetään macOS:n haavoittuvuutena. Seuraavat CVE-tunnukset on annettu tekniikoille, joilla Gatekeeper on aiemmin voitu ohittaa:
 
 ### [CVE-2021-1810](https://labs.withsecure.com/publications/the-discovery-of-cve-2021-1810)
 
-**Archive Utility** ile dosyalar çıkarıldığında, **886 karakteri aşan yollara** sahip dosyalara com.apple.quarantine genişletilmiş özniteliğinin eklenmediği gözlemlendi. Bu durum, söz konusu dosyaların Gatekeeper'ın güvenlik denetimlerini **atlamasına** istemeden olanak tanıyordu.<sup>[[5]](#references)</sup>
+Havaittiin, että jos tiedostot puretaan **Arkistotyökalulla** , tiedostot, joiden **polku on yli 886 merkkiä pitkä** , eivät saa com.apple.quarantine-laajennettua attribuuttia. Näin nämä tiedostot voivat tahattomasti **kiertää Gatekeeperin** tietoturvatarkistukset.<sup>[[5]](#references)</sup>
 
-Daha fazla bilgi için [**orijinal rapora**](https://labs.withsecure.com/publications/the-discovery-of-cve-2021-1810) bakın.<sup>[[5]](#references)</sup>
+Lisätietoja on [**alkuperäisessä raportissa**](https://labs.withsecure.com/publications/the-discovery-of-cve-2021-1810).<sup>[[5]](#references)</sup>
 
 ### [CVE-2021-30990](https://ronmasas.com/posts/bypass-macos-gatekeeper)
 
-**Automator** ile bir uygulama oluşturulduğunda, uygulamanın ne çalıştırması gerektiğine ilişkin bilgiler yürütülebilir dosyada değil, `application.app/Contents/document.wflow` dosyasındadır. Yürütülebilir dosya, **Automator Application Stub** adlı genel bir Automator binary'sidir.
+Kun sovellus luodaan **Automatorilla**, tiedot sen suoritettavista toimista ovat tiedostossa `application.app/Contents/document.wflow`, eivät suoritettavassa tiedostossa. Suoritettava tiedosto on vain yleiskäyttöinen Automator-binaari nimeltä **Automator Application Stub**.
 
-Bu nedenle, `application.app/Contents/MacOS/Automator\ Application\ Stub` dosyasını **sistemdeki başka bir Automator Application Stub'a sembolik bağlantı olarak işaret edebilir** ve gerçek yürütülebilir dosyada quarantine xattr bulunmadığından **Gatekeeper'ı tetiklemeden** `document.wflow` içindeki (betiğinizi) çalıştırabilirsiniz.<sup>[[6]](#references)</sup>
+Siksi voit asettaa tiedoston `application.app/Contents/MacOS/Automator\ Application\ Stub` **osoittamaan symbolisella linkillä toiseen järjestelmässä olevaan Automator Application Stub -tiedostoon** , jolloin se suorittaa tiedostossa `document.wflow` olevan sisällön (komentosarjasi) **käynnistämättä Gatekeeperia** , koska varsinaisella suoritettavalla tiedostolla ei ole karanteenin xattr-attribuuttia.<sup>[[6]](#references)</sup>
 
-Örnek varsayılan konum: `/System/Library/CoreServices/Automator\ Application\ Stub.app/Contents/MacOS/Automator\ Application\ Stub`
+Esimerkki odotetusta sijainnista: `/System/Library/CoreServices/Automator\ Application\ Stub.app/Contents/MacOS/Automator\ Application\ Stub`
 
-Daha fazla bilgi için [**orijinal rapora**](https://ronmasas.com/posts/bypass-macos-gatekeeper) bakın.<sup>[[6]](#references)</sup>
+Lisätietoja on [**alkuperäisessä raportissa**](https://ronmasas.com/posts/bypass-macos-gatekeeper).<sup>[[6]](#references)</sup>
 
 ### [CVE-2022-22616](https://www.jamf.com/blog/jamf-threat-labs-safari-vuln-gatekeeper-bypass/)
 
-Bu atlatma yönteminde, sıkıştırma işlemine `application.app` yerine `application.app/Contents` dizininden başlayan bir zip dosyası oluşturuldu. Böylece **quarantine özniteliği `application.app/Contents` içindeki tüm dosyalara** eklendi ancak Gatekeeper'ın denetlediği **`application.app` dosyasına eklenmedi**. Bu nedenle `application.app` çalıştırıldığında **quarantine özniteliği bulunmadığından** Gatekeeper atlatıldı.<sup>[[7]](#references)</sup>
+Tässä ohituksessa luotiin zip-tiedosto, jonka pakkaaminen aloitettiin polusta `application.app/Contents` eikä polusta `application.app`. Siksi **karanteeniattribuutti** lisättiin kaikkiin polussa **`application.app/Contents` oleviin tiedostoihin** , mutta **ei tiedostoon `application.app`**, jota Gatekeeper tarkisti, joten Gatekeeper ohitettiin, koska kun `application.app` käynnistettiin, sillä **ei ollut karanteeniattribuuttia.**<sup>[[7]](#references)</sup>
 
 ```bash
 zip -r test.app/Contents test.zip
@@ -463,17 +463,17 @@ Daha fazla bilgi için [**orijinal rapora**](https://www.jamf.com/blog/jamf-thre
 
 ### [CVE-2022-32910](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-32910)
 
-Bileşenler farklı olsa da bu güvenlik açığının exploitation yöntemi öncekiyle çok benzerdir. Bu durumda **`application.app/Contents`** içinden bir Apple Archive oluşturacağız; böylece **Archive Utility** arşivi açtığında **`application.app`** quarantine özniteliğini almayacaktır.<sup>[[8]](#references)</sup>
+Bileşenler farklı olsa da bu güvenlik açığından yararlanma yöntemi öncekiyle çok benzerdir. Bu durumda **`application.app/Contents`** konumundan bir Apple Archive oluşturacağız; böylece **`application.app` karantina özniteliğini almayacak** , **Archive Utility** ile açıldığında.<sup>[[8]](#references)</sup>
 
 ```bash
 aa archive -d test.app/Contents -o test.app.aar
 ```
 
-Daha fazla bilgi için [**orijinal rapora**](https://www.jamf.com/blog/jamf-threat-labs-macos-archive-utility-vulnerability/) göz atın.<sup>[[8]](#references)</sup>
+Daha fazla bilgi için [**orijinal rapora**](https://www.jamf.com/blog/jamf-threat-labs-macos-archive-utility-vulnerability/) bakın.<sup>[[8]](#references)</sup>
 
 ### [CVE-2022-42821](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
 
-ACL **`writeextattr`**, herhangi birinin dosyadaki bir özniteliğe yazmasını önlemek için kullanılabilir:
+ACL'deki **`writeextattr`** , herhangi birinin bir dosyaya öznitelik yazmasını önlemek için kullanılabilir:
 
 ```bash
 touch /tmp/no-attr
@@ -482,7 +482,7 @@ xattr -w attrname vale /tmp/no-attr
 xattr: [Errno 13] Permission denied: '/tmp/no-attr'
 ```
 
-`com.apple.acl.text`/AppleDouble mekanizması ve eksiksiz sidecar yeniden üretimi için bkz. [AppleDouble ACL quarantine bypass reproduction](macos-fs-tricks/macos-appledouble-acl-quarantine-bypass.md). Gatekeeper uygulama ZIP varyantı aşağıdaki diziyi kullanır:
+`com.apple.acl.text`/AppleDouble mekanizması ve tam yan dosya yeniden üretimi için [AppleDouble ACL karantina atlatma yeniden üretimi](macos-fs-tricks/macos-appledouble-acl-quarantine-bypass.md) sayfasına bakın. Gatekeeper uygulamasının ZIP varyantı şu sıralamayı kullanır:
 
 ```bash
 chmod +a "everyone deny write,writeattr,writeextattr" /tmp/test
@@ -491,7 +491,7 @@ python3 -m http.server
 # Download the zip from the browser and decompress it, the file should be without a quarantine xattr
 ```
 
-Daha fazla bilgi için [**orijinal rapora**](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/) göz atın.<sup>[[9]](#references)</sup>
+Daha fazla bilgi için [**orijinal rapora**](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/) bakın.<sup>[[9]](#references)</sup>
 
 Bunun AppleArchives kullanılarak da istismar edilebileceğini unutmayın:
 
@@ -504,11 +504,11 @@ aa archive -d app -o test.aar
 
 ### [CVE-2023-27943](https://blog.f-secure.com/discovery-of-gatekeeper-bypass-cve-2023-27943/)
 
-Bazı macOS dahili sorunları nedeniyle **Google Chrome'un indirilen dosyalara quarantine özniteliğini ayarlamadığı** keşfedildi.<sup>[[10]](#references)</sup>
+Bazı macOS iç sorunları nedeniyle **Google Chrome'un indirilen dosyalara karantina özniteliğini ayarlamadığı** keşfedildi.<sup>[[10]](#references)</sup>
 
 ### [CVE-2023-27951](https://redcanary.com/blog/gatekeeper-bypass-vulnerabilities/)
 
-AppleDouble, bir dosyanın özniteliklerini adı `._` ile başlayan ayrı bir dosyada saklar; bu, dosya özniteliklerinin **macOS makineleri arasında** kopyalanmasına yardımcı olur. Ancak bir AppleDouble dosyası açıldıktan sonra `._` ile başlayan dosyaya **quarantine özniteliği atanmıyordu**.<sup>[[11]](#references)</sup>
+AppleDouble, bir dosyanın özniteliklerini adı `._` ile başlayan ayrı bir dosyada saklar; bu, dosya özniteliklerinin **macOS makineleri arasında** kopyalanmasını sağlar. Ancak bir AppleDouble dosyası açıldıktan sonra `._` ile başlayan dosyaya **karantina özniteliği atanmıyordu**.<sup>[[11]](#references)</sup>
 
 ```bash
 mkdir test
@@ -520,8 +520,8 @@ aa archive -d test/ -o test.aar
 # If you download and decompress the resulting test.aar, test/._a won't have a quarantine attribute
 ```
 
-Quarantine attribute ayarlanmamış bir dosya oluşturulabildiğinden, **Gatekeeper'ı bypass etmek mümkündü.** Yöntem, AppleDouble adlandırma kuralını (`._` ile başlatma) kullanarak bir **DMG dosya uygulaması oluşturmak** ve **görünür bir dosyayı, quarantine attribute içermeyen bu gizli dosyaya symlink olarak bağlamaktı.**\
-**DMG dosyası çalıştırıldığında**, quarantine attribute içermediği için **Gatekeeper'ı bypass eder.**
+Karantina özniteliği ayarlanmamış bir dosya oluşturabilmek, **Gatekeeper'ı atlatmayı mümkün kıldı.** İşin püf noktası, AppleDouble adlandırma kuralını kullanarak (`._` ile başlatarak) **bir DMG uygulama dosyası oluşturmak** ve karantina özniteliği olmayan bu gizli dosyaya sembolik bağlantı veren **görünür bir dosya oluşturmaktı** .\
+**DMG dosyası çalıştırıldığında**, karantina özniteliğine sahip olmadığı için **Gatekeeper'ı atlatır**.
 
 ```bash
 # Create an app bundle with the backdoor an call it app.app
@@ -541,21 +541,21 @@ aa archive -d s/ -o app.aar
 
 ### [CVE-2023-41067]
 
-Apple, iyileştirilmiş kontrollerle macOS Sonoma 14.0'da bir LaunchServices mantık hatasını düzeltti. Kamuya açık güvenlik duyurusunda yalnızca bir uygulamanın Gatekeeper'ı atlatabileceği belirtiliyor; bu nedenle yalnızca CVE kaydına dayanarak belirli bir taşıyıcı biçimi veya exploitation zinciri çıkarsamayın.<sup>[[13]](#references)</sup>
+Apple, macOS Sonoma 14.0'da LaunchServices mantık hatasını iyileştirilmiş denetimlerle düzeltti. Kamuya açık güvenlik duyurusunda yalnızca bir uygulamanın Gatekeeper'ı atlatabileceği belirtiliyor; bu nedenle yalnızca CVE girdisinden belirli bir taşıyıcı biçimi veya istismar zinciri çıkarsamayın.<sup>[[13]](#references)</sup>
 
 ### [CVE-2024-27853]
 
-Mart 2024'te yayımlanan macOS 14.4'teki bir Gatekeeper atlatma açığı, `libarchive`'ın kötü amaçlı ZIP dosyalarını işleme biçiminden kaynaklanıyordu ve uygulamaların değerlendirmeden kaçmasına olanak tanıyordu. Apple'ın sorunu giderdiği 14.4 veya sonraki bir sürüme güncelleyin.<sup>[[1]](#references)</sup>
+Mart 2024'te yayımlanan macOS 14.4'te, `libarchive`'ın kötü amaçlı ZIP dosyalarını işlemesinden kaynaklanan bir Gatekeeper atlatma açığı, uygulamaların değerlendirmeden kaçmasına olanak tanıyordu. Apple'ın sorunu giderdiği 14.4 veya sonraki bir sürüme güncelleyin.<sup>[[1]](#references)</sup>
 
 ### [CVE-2024-44128](https://support.apple.com/en-us/121234)
 
-İndirilen bir uygulamaya gömülü **Automator Quick Action workflow**, Gatekeeper değerlendirmesi yapılmadan tetiklenebiliyordu; çünkü workflow'lar veri olarak ele alınıyor ve Automator helper tarafından normal notarization istemi yolunun dışında çalıştırılıyordu. Bu nedenle, bir shell script çalıştıran Quick Action içeren (ör. `Contents/PlugIns/*.workflow/Contents/document.wflow` içinde) hazırlanmış bir `.app`, başlatıldığında hemen çalışabilirdi. Apple, ek bir onay iletişim kutusu ekledi ve Ventura **13.7**, Sonoma **14.7** ve Sequoia **15** sürümlerinde değerlendirme yolunu düzeltti.<sup>[[3]](#references)</sup>
+İndirilen bir uygulamanın içine gömülü **Automator Hızlı Eylem iş akışı** , Gatekeeper değerlendirmesinden geçmeden tetiklenebilirdi; çünkü iş akışları veri olarak ele alınıyor ve normal noter tasdiki istemi akışının dışında Automator yardımcı süreci tarafından çalıştırılıyordu. Bu nedenle kabuk betiği çalıştıran bir Hızlı Eylemi içeren hazırlanmış bir `.app` (ör. `Contents/PlugIns/*.workflow/Contents/document.wflow` içinde) başlatılır başlatılmaz çalışabilirdi. Apple, Ventura **13.7**, Sonoma **14.7** ve Sequoia **15** sürümlerinde ek bir onay iletişim kutusu ekledi ve değerlendirme yolunu düzeltti.<sup>[[3]](#references)</sup>
 
-### Çıkarma ve kopyalama sınırlarında karantina yayılımı hataları
+### <span class="translation-source-anchor" id="quarantine-propagation-failures-at-extraction-and-copy-boundaries"></span>Ayıklama ve kopyalama sınırlarında karantina aktarım hataları
 
-2024 tarihli bir çalışma, iZip (ZIP/TAR/7Z), Archiver (ARCHIVER/ZIP/TAR/7Z), BetterZip (ZIP/TAR/7Z), WinRAR (ZIP/TAR/7Z) ve 7z Utility'nin (DMG/ZIP/7Z) test edilen sürümlerinde yayılım boşlukları saptadı; VMware Tools ile ana bilgisayardan sanal makineye yapılan kopyalamalarda da özniteliğin kaybolduğunu gözlemledi. Bazı üreticiler daha sonra düzeltmeler yayımladıklarını duyurdu; bu nedenle bu adları kalıcı bir güvenlik açığı bulunan yazılım listesi olarak değil, **sürüme özgü yeniden testler** için ipuçları olarak değerlendirin. Aynı güven sınırı sorunu yerel Unix iş akışlarında da geçerlidir: `curl`/`scp` karantina eklemez, komut satırındaki `tar`/`unzip` ise bunu bir taşıyıcı arşivden otomatik olarak devralmaz.<sup>[[15]](#references)</sup>
+2024 tarihli bir araştırmada iZip (ZIP/TAR/7Z), Archiver (ARCHIVER/ZIP/TAR/7Z), BetterZip (ZIP/TAR/7Z), WinRAR (ZIP/TAR/7Z) ve 7z Utility'nin (DMG/ZIP/7Z) test edilen sürümlerinde aktarım boşlukları bulundu; ayrıca VMware Tools ile ana makineden konuk makineye yapılan kopyalamalarda özniteliğin kaybolduğu gözlemlendi. Daha sonra birkaç satıcı düzeltmeler duyurdu; bu nedenle bu adları kalıcı bir güvenlik açığı bulunan yazılım listesi olarak değil, **sürüme özgü yeniden testler** için ipuçları olarak değerlendirin. Aynı güven sınırı sorunu yerel Unix iş akışlarında da geçerlidir: `curl`/`scp` karantina eklemez ve komut satırındaki `tar`/`unzip`, karantina bilgisini taşıyıcı arşivden otomatik olarak devralmaz.<sup>[[15]](#references)</sup>
 
-Saldırgan odaklı testlerde, **her** tarayıcı, e-posta istemcisi, arşiv, disk görüntüsü, cloud-sync, paylaşılan klasör ve sanal makine kopyalama geçişinden sonra taşıyıcıyı ve son uygulamayı karşılaştırın. Açık bir `spctl` reddi, eksik bir xattr'ı düzeltmez: karantina yoksa Gatekeeper'ın normal ilk açılış yolu bu değerlendirmeyi hiç istemeyebilir.<sup>[[15]](#references)</sup>
+Saldırı amaçlı testlerde, **her** tarayıcı, e-posta istemcisi, arşiv, disk görüntüsü, bulut eşitleme, paylaşılan klasör ve sanal makine kopyalama geçişinden sonra taşıyıcıyı ve son uygulamayı karşılaştırın. Açık bir `spctl` reddi, eksik bir xattr'ı onarmaz: karantina yoksa Gatekeeper'ın normal ilk açılış yolu bu değerlendirmeyi hiç istemeyebilir.<sup>[[15]](#references)</sup>
 
 ```bash
 # 1. Confirm the browser-downloaded carrier is quarantined
@@ -570,7 +570,7 @@ find ./out -type d -name '*.app' -prune -exec sh -c \
   'for app do xattr -p com.apple.quarantine "$app" >/dev/null 2>&1 || echo "$app"; done' sh {} +
 ```
 
-### uchg (bu [konuşmadan](https://codeblue.jp/2023/result/pdf/cb23-bypassing-macos-security-and-privacy-mechanisms-from-gatekeeper-to-system-integrity-protection-by-koh-nakagawa.pdf))
+### <span class="translation-source-anchor" id="uchg-from-this-talk"></span>uchg (bu [konuşmadan](https://codeblue.jp/2023/result/pdf/cb23-bypassing-macos-security-and-privacy-mechanisms-from-gatekeeper-to-system-integrity-protection-by-koh-nakagawa.pdf))
 
 - Bir uygulama içeren dizin oluşturun.
 - Uygulamaya uchg ekleyin.
@@ -579,11 +579,11 @@ find ./out -type d -name '*.app' -prune -exec sh -c \
 - Kurban tar.gz dosyasını açar ve uygulamayı çalıştırır.
 - Gatekeeper uygulamayı denetlemez.<sup>[[12]](#references)</sup>
 
-### Quarantine xattr'ını Önleme
+### <span class="translation-source-anchor" id="prevent-quarantine-xattr"></span>Karantina xattr'ını önleme
 
-Bir ".app" paketine quarantine xattr eklenmezse, uygulama çalıştırıldığında **Gatekeeper tetiklenmez**.
+Bir ".app" paketine karantina xattr'ı eklenmezse, uygulama çalıştırıldığında **Gatekeeper tetiklenmez**.
 
-Genişletilmiş öznitelikleri önleyebilen veya silebilen dosya sistemi, bayrak, ACL ve AppleDouble tabanlı temel işlemler için [macOS FS Tricks](macos-fs-tricks/README.md#avoid-quarantine-xattrs-tricks) sayfasına bakın.
+Genişletilmiş öznitelikleri engelleyebilen veya silebilen dosya sistemi, bayrak, ACL ve AppleDouble tabanlı temel yöntemler için [macOS FS Tricks](macos-fs-tricks/README.md#avoid-quarantine-xattrs-tricks) sayfasına bakın.
 
 
 
@@ -591,19 +591,19 @@ Genişletilmiş öznitelikleri önleyebilen veya silebilen dosya sistemi, bayrak
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Apple Platform Security: macOS Sonoma 14.4'ün güvenlik içeriği hakkında (CVE-2024-27853 dahildir)](https://support.apple.com/en-us/HT214084)
-- [2] [Eclectic Light: macOS artık uygulamaların kaynağını nasıl izliyor?](https://eclecticlight.co/2023/05/10/how-macos-now-tracks-the-provenance-of-apps/)
+- [1] [Apple Platform Güvenliği: macOS Sonoma 14.4'ün güvenlik içeriği hakkında (CVE-2024-27853 dahildir)](https://support.apple.com/en-us/HT214084)
+- [2] [Eclectic Light: macOS artık uygulamaların kökenini nasıl izliyor?](https://eclecticlight.co/2023/05/10/how-macos-now-tracks-the-provenance-of-apps/)
 - [3] [Apple: macOS Sonoma 14.7 / Ventura 13.7'nin güvenlik içeriği hakkında (CVE-2024-44128)](https://support.apple.com/en-us/121234)
-- [4] [MacRumors: macOS 15 Sequoia, Control-tıklama ile “Open” Gatekeeper atlatma yöntemini kaldırıyor](https://www.macrumors.com/2024/08/06/macos-sequoia-gatekeeper-security-change/)
-- [5] [WithSecure Labs: CVE-2021-1810'un keşfi](https://labs.withsecure.com/publications/the-discovery-of-cve-2021-1810)
-- [6] [CVE-2021-30990, macOS Gatekeeper'ı atlatma](https://ronmasas.com/posts/bypass-macos-gatekeeper)
-- [7] [Jamf Threat Labs, Gatekeeper'ın atlatılmasına olanak tanıyan Safari güvenlik açığını belirledi](https://www.jamf.com/blog/jamf-threat-labs-safari-vuln-gatekeeper-bypass/)
-- [8] [Jamf Threat Labs, Gatekeeper'ın atlatılmasına olanak tanıyan macOS Archive Utility güvenlik açığını belirledi (CVE-2022-32910)](https://www.jamf.com/blog/jamf-threat-labs-macos-archive-utility-vulnerability/)
-- [9] [Gatekeeper'ın Aşil topuğu: Bir macOS güvenlik açığının ortaya çıkarılması](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
-- [10] [F-Secure: Gatekeeper atlatma yönteminin keşfi (CVE-2023-27943)](https://blog.f-secure.com/discovery-of-gatekeeper-bypass-cve-2023-27943/)
-- [11] [Mac Monitor'ın yardımıyla Gatekeeper atlatma açığını bulma ve bildirme](https://redcanary.com/blog/gatekeeper-bypass-vulnerabilities/)
-- [12] [CODE BLUE 2023: macOS Güvenlik ve Gizlilik Mekanizmalarını Atlatma — Gatekeeper'dan System Integrity Protection'a (Koh Nakagawa)](https://codeblue.jp/2023/result/pdf/cb23-bypassing-macos-security-and-privacy-mechanisms-from-gatekeeper-to-system-integrity-protection-by-koh-nakagawa.pdf)
-- [13] [Apple: macOS Sonoma 14'ün güvenlik içeriği hakkında (CVE-2023-41067)](https://support.apple.com/en-us/HT213940)
-- [14] [Apple Developer Forums: Noter onaylı bir ürünü test etme](https://developer.apple.com/forums/thread/130560)
-- [15] [Unit 42: Gatekeeper'ı atlatma — macOS güvenlik mekanizmasındaki zayıflıkları ortaya çıkarma](https://unit42.paloaltonetworks.com/gatekeeper-bypass-macos/)
+- [4] [MacRumors: macOS 15 Sequoia, Control tuşuna basıp tıklayarak “Aç” seçeneğiyle Gatekeeper'ı atlama yöntemini kaldırıyor](https://www.macrumors.com/2024/08/06/macos-sequoia-gatekeeper-security-change/)
+- [5] [WithSecure Labs: CVE-2021-1810'un Keşfi](https://labs.withsecure.com/publications/the-discovery-of-cve-2021-1810)
+- [6] [CVE-2021-30990, macOS Gatekeeper'ı Atlatma](https://ronmasas.com/posts/bypass-macos-gatekeeper)
+- [7] [Jamf Threat Labs, Gatekeeper'ı atlatmaya olanak tanıyan Safari güvenlik açığını tespit etti](https://www.jamf.com/blog/jamf-threat-labs-safari-vuln-gatekeeper-bypass/)
+- [8] [Jamf Threat Labs, Gatekeeper atlatmasına olanak tanıyan macOS Arşiv Yardımcı Programı güvenlik açığını tespit etti (CVE-2022-32910)](https://www.jamf.com/blog/jamf-threat-labs-macos-archive-utility-vulnerability/)
+- [9] [Gatekeeper’ın Aşil topuğu: macOS güvenlik açığının ortaya çıkarılması](https://www.microsoft.com/en-us/security/blog/2022/12/19/gatekeepers-achilles-heel-unearthing-a-macos-vulnerability/)
+- [10] [F-Secure: Gatekeeper atlatmasının keşfi (CVE-2023-27943)](https://blog.f-secure.com/discovery-of-gatekeeper-bypass-cve-2023-27943/)
+- [11] [Mac Monitor’ın yardımıyla Gatekeeper atlatma istismarını bulma ve bildirme](https://redcanary.com/blog/gatekeeper-bypass-vulnerabilities/)
+- [12] [CODE BLUE 2023: macOS güvenlik ve gizlilik mekanizmalarını atlatma — Gatekeeper’dan Sistem Bütünlüğü Koruması’na (Koh Nakagawa)](https://codeblue.jp/2023/result/pdf/cb23-bypassing-macos-security-and-privacy-mechanisms-from-gatekeeper-to-system-integrity-protection-by-koh-nakagawa.pdf)
+- [13] [Apple: macOS Sonoma 14’ün güvenlik içeriği hakkında (CVE-2023-41067)](https://support.apple.com/en-us/HT213940)
+- [14] [Apple Developer Forums: Noter tasdikli bir ürünü test etme](https://developer.apple.com/forums/thread/130560)
+- [15] [Unit 42: Gatekeeper atlatması — macOS güvenlik mekanizmasındaki zayıflıkların ortaya çıkarılması](https://unit42.paloaltonetworks.com/gatekeeper-bypass-macos/)
 {{#include ../../../banners/hacktricks-training.md}}

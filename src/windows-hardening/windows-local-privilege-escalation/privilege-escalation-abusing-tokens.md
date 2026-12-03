@@ -128,7 +128,7 @@ reg.CloseKey(key)
 
 Bu ayrıcalığı kötüye kullanmanın diğer yolları: [https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges#seloaddriverprivilege](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges#seloaddriverprivilege)
 
-### SeTakeOwnershipPrivilege
+### <span class="translation-source-anchor" id="setakeownershipprivilege"></span>Sahipliği Alma Ayrıcalığı
 
 Bu, **SeRestorePrivilege**'e benzer. Temel işlevi, bir sürecin **bir nesnenin sahipliğini üstlenmesini** sağlayarak WRITE_OWNER erişim hakları verilmesi yoluyla açık ve isteğe bağlı erişim gereksinimini aşmaktır. Süreç, önce yazma amacıyla hedeflenen kayıt defteri anahtarının sahipliğini güvence altına almayı, ardından yazma işlemlerine izin vermek için DACL'yi değiştirmeyi içerir.<sup>[[2]](#references)</sup>
 
@@ -148,7 +148,7 @@ icacls 'C:\some\file.txt' /grant <your_username>:F #Now you have full access
 c:\inetpub\wwwwroot\web.config
 ```
 
-### SeDebugPrivilege
+### <span class="translation-source-anchor" id="sedebugprivilege"></span>Hata Ayıklama Ayrıcalığı
 
 Bu ayrıcalık, **diğer süreçlerin hata ayıklanmasına** ve bu süreçlerin belleğinin okunup belleğe yazılmasına olanak tanır. Bu ayrıcalıkla, çoğu antivirüs ve ana bilgisayar saldırı önleme çözümünden kaçabilen çeşitli bellek enjeksiyonu stratejileri kullanılabilir.<sup>[[2]](#references)</sup>
 
