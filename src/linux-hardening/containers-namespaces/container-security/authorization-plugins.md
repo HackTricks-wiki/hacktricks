@@ -1,34 +1,34 @@
-# Runtime Authorization Plugins
+# <span class="translation-source-anchor" id="runtime-authorization-plugins"></span>ランタイム認可プラグイン
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## 概要
+## <span class="translation-source-anchor" id="overview"></span>概要
 
-Runtime authorization plugins は、呼び出し元が特定の daemon アクションを実行できるかどうかを判断する追加のポリシーレイヤーです。典型的な例は Docker です。デフォルトでは、Docker daemon と通信できるユーザーは、実質的に daemon を広範囲に制御できます。Authorization plugins は、認証済みユーザーと要求された API 操作を調べ、ポリシーに従ってリクエストを許可または拒否することで、そのモデルを制限しようとします。
+ランタイム認可プラグインは、呼び出し元が特定のデーモン操作を実行できるかどうかを判断する追加のポリシーレイヤーです。Dockerはその典型例です。デフォルトでは、Dockerデーモンと通信できる人は誰でも、実質的にデーモンを広範に制御できます。認可プラグインは、認証済みユーザーと要求されたAPI操作を調べ、ポリシーに従ってリクエストを許可または拒否することで、このモデルを制限しようとします。
 
-このトピックを独立したページで扱うのは、攻撃者がすでに Docker API にアクセスできる場合や、`docker` グループのユーザー権限を持っている場合に、悪用のモデルが変わるためです。このような環境では、「daemon に到達できるか」だけでなく、「daemon は authorization layer によって制限されているか。また制限されているなら、未処理の endpoint、脆弱な JSON parsing、plugin 管理権限を通じてそのレイヤーを回避できるか」が問題になります。
+攻撃者がすでにDocker API、または`docker`グループのユーザーにアクセスできる場合、悪用のモデルが変わるため、このトピックには独立したページを設ける価値があります。こうした環境では、もはや問題は「デーモンに到達できるか」だけではなく、「デーモンは認可レイヤーによって制限されているのか。制限されているなら、未処理のエンドポイント、脆弱なJSON解析、あるいはプラグイン管理権限を通じて、そのレイヤーを回避できるか」になります。
 
-## 動作
+## <span class="translation-source-anchor" id="operation"></span>動作
 
-リクエストが Docker daemon に届くと、authorization subsystem はリクエストのコンテキストを、インストールされている1つ以上の plugin に渡します。plugin は、認証済みユーザーの identity、リクエストの詳細、選択された header、および content type が適切な場合はリクエストまたはレスポンス本文の一部を参照できます。複数の plugin を連鎖させることができ、すべての plugin がリクエストを許可した場合にのみアクセスが許可されます。
+リクエストがDockerデーモンに到達すると、認可サブシステムはリクエストのコンテキストを、インストール済みの1つ以上のプラグインに渡すことができます。プラグインからは、認証済みユーザーのID、リクエストの詳細、選択されたヘッダー、およびコンテンツタイプが適切な場合はリクエストまたはレスポンス本文の一部を確認できます。複数のプラグインを連結でき、すべてのプラグインがリクエストを許可した場合にのみアクセスが認められます。
 
-このモデルは強固に見えますが、安全性はポリシーの作成者が API をどれだけ完全に理解しているかに全面的に依存します。`docker run --privileged` をブロックしても `docker exec` を無視したり、トップレベルの `Binds` のような代替 JSON key を見落としたり、plugin の管理を許可したりする plugin は、制限されているという誤った安心感を与えながら、直接的な権限昇格の経路を残す可能性があります。
+このモデルは強固に見えますが、安全性はポリシー作成者がAPIをどれだけ完全に理解しているかに全面的に左右されます。`docker run --privileged`をブロックしても`docker exec`を見落としたり、トップレベルの`Binds`などの別のJSONキーを見逃したり、プラグイン管理を許可したりするプラグインでは、制限されているという誤った安心感を与えながら、直接的な権限昇格経路を残してしまう可能性があります。
 
-## よくある Plugin の調査対象
+## <span class="translation-source-anchor" id="よくある-plugin-の調査対象"></span><span class="translation-source-anchor" id="common-plugin-targets"></span>一般的なプラグインの対象
 
-ポリシーを確認するうえで重要な領域は次のとおりです。
+ポリシーのレビューで重要となる領域は次のとおりです。
 
-- container 作成 endpoint
-- `Binds`、`Mounts`、`Privileged`、`CapAdd`、`PidMode`、namespace 共有オプションなどの `HostConfig` field
-- `docker exec` の動作
-- plugin 管理 endpoint
-- 想定されるポリシーモデルの範囲外で runtime アクションを間接的に引き起こせる endpoint
+- コンテナ作成エンドポイント
+- `HostConfig`フィールド。`Binds`、`Mounts`、`Privileged`、`CapAdd`、`PidMode`、および名前空間共有オプションなど
+- `docker exec`の動作
+- プラグイン管理エンドポイント
+- 意図されたポリシーモデルの範囲外で、ランタイム操作を間接的に引き起こせるあらゆるエンドポイント
 
-歴史的には、Twistlock の `authz` plugin や、`authobot` のような学習用の単純な plugin が、このモデルの調査を容易にしました。ポリシーファイルやコードパスから、endpoint とアクションの対応付けが実際にどのように実装されているかが分かったためです。評価作業における重要な教訓は、ポリシーの作成者が、最も目立つ CLI コマンドだけでなく、API の全体像を理解する必要があるということです。
+かつては、Twistlockの`authz`プラグインや`authobot`のような学習用のシンプルなプラグインが、このモデルの学習に役立ちました。ポリシーファイルやコードパスから、エンドポイントと操作の対応付けが実際にどう実装されているかが分かったためです。評価作業で重要なのは、最も目立つCLIコマンドだけでなく、APIの全体像をポリシー作成者が理解していなければならないという点です。
 
-## 悪用
+## <span class="translation-source-anchor" id="abuse"></span>悪用
 
-最初の目的は、実際に何がブロックされるかを把握することです。daemon がアクションを拒否すると、エラーに plugin 名が漏れることがあり、使用されている制御の特定に役立ちます：
+まず、実際に何がブロックされているかを把握します。デーモンが操作を拒否すると、エラーにプラグイン名が含まれることが多く、使用中の制御を特定する手がかりになります。
 
 ```bash
 docker ps
@@ -36,9 +36,9 @@ docker run --rm -it --privileged ubuntu:24.04 bash
 docker plugin ls
 ```
 
-より広範な endpoint profiling が必要な場合は、`docker_auth_profiler` などのツールが役立ちます。プラグインで実際に許可されている API route と JSON structure を確認するという、繰り返しの多い作業を自動化できます。
+より広範なエンドポイントのプロファイリングが必要な場合は、`docker_auth_profiler`などのツールが役立ちます。プラグインで実際に許可されているAPIルートやJSON構造を確認するという、通常は繰り返しがちな作業を自動化できるためです。
 
-環境でカスタムプラグインが使われており、API を操作できる場合は、実際にフィルタリングされている object field を列挙してください。
+環境でカスタムプラグインが使われていて、APIを操作できる場合は、実際にフィルタリングされているオブジェクトフィールドを列挙します。
 
 ```bash
 docker version
@@ -47,11 +47,11 @@ curl --unix-socket /var/run/docker.sock http:/version
 curl --unix-socket /var/run/docker.sock http:/v1.41/containers/json
 ```
 
-これらのチェックが重要なのは、多くの認可失敗が概念全般ではなく、特定のフィールドに関するものだからです。プラグインはCLIのパターンを拒否しても、同等のAPI構造を完全にはブロックしない場合があります。
+多くの認可の不備は、概念単位ではなくフィールド単位で発生するため、これらの確認は重要です。プラグインはCLIのパターンを拒否しても、同等のAPI構造を完全にはブロックしない場合があります。
 
-### 完全な例: `docker exec` によりコンテナ作成後に権限が追加される
+### <span class="translation-source-anchor" id="完全な例-docker-exec-によりコンテナ作成後に権限が追加される"></span><span class="translation-source-anchor" id="full-example-docker-exec-adds-privilege-after-container-creation"></span>完全な例：コンテナ作成後に`docker exec`で権限を追加する
 
-特権コンテナの作成をブロックする一方で、制限のないコンテナの作成と `docker exec` を許可するポリシーは、依然としてバイパスされる可能性があります。
+特権コンテナの作成をブロックしていても、制限なしのコンテナ作成と`docker exec`を許可するポリシーは、依然として回避される可能性があります。
 
 ```bash
 docker run -d --security-opt seccomp=unconfined --security-opt apparmor=unconfined ubuntu:24.04 sleep infinity
@@ -59,15 +59,15 @@ docker ps
 docker exec -it --privileged <container_id> bash
 ```
 
-daemonが2つ目のステップを受け入れると、ユーザーは、ポリシー作成者が制限されていると考えていたコンテナ内で、特権を持つ対話型プロセスを取り戻したことになります。
+デーモンが2番目の手順を受け入れると、ポリシー作成者が制限されていると考えていたコンテナ内で、ユーザーは特権を持つ対話型プロセスを再び実行できるようになります。
 
-呼び出し元がDocker socketに直接アクセスできない場合でも、制限付きの`sudo`ルールによって同じ経路が開かれることがあります。たとえば、root権限で実行される`/usr/bin/docker exec *`の許可があれば、呼び出し元がDockerの`--privileged`および`--user root`オプションを指定できる場合があります。ただし、実行中のコンテナが必要です。Linuxホストによっては、`docker ps`が拒否されても、`containerd-shim`プロセスのコマンドラインからコンテナIDを確認できます。このルールは調査の手掛かりとして扱ってください。実際に適用されるsudoポリシー、daemonの認可制御、user namespace、そして起動したプロセスがホストデバイスや書き込み可能なホストマウントにアクセスできるかを確認します。Dockerの[execオプションに関するドキュメント](https://docs.docker.com/reference/cli/docker/container/exec/)を参照してください。
+呼び出し元がDockerソケットに直接アクセスできない場合でも、制限付きの`sudo`ルールによって同じ経路が生じることがあります。たとえば、root権限で実行できる`/usr/bin/docker exec *`の許可があると、呼び出し元がDockerの`--privileged`および`--user root`オプションを指定できる場合があります。実行中のコンテナは依然として必要です。Linuxホストによっては、`docker ps`が拒否されても、`containerd-shim`プロセスのコマンドラインにコンテナIDが表示されます。このルールは調査の手掛かりとして扱い、実効的なsudoポリシー、デーモンの認可制御、ユーザー名前空間、さらに生成されたプロセスがホストデバイスや書き込み可能なホストマウントにアクセスできるかを確認してください。Dockerは、[CLIリファレンス](https://docs.docker.com/reference/cli/docker/container/exec/)でexecのオプションを説明しています。
 
-呼び出し元が選んだComposeファイルを受け取るroot実行のラッパーでは、`privileged: true`を拒否し、bind mountに`:ro`を必須とするだけでなく、[Composeのサービスモデル](https://docs.docker.com/reference/compose-file/services/)全体を検証する必要があります。`cap_add`、`security_opt`、devices、namespaces、build inputs、およびサポートされるすべてのvolume構文を確認してください。読み取り専用のbind mountでも、daemonやkernelのポリシーによっては、適切なcapabilitiesと緩和されたsecurity confinementを持つコンテナ内から書き込み可能になることがあります。ホストパスのprefixだけを使ったallowlistや、最終パス要素に対するsymlinkチェックも要確認です。sudoルールと文字どおりの`docker-compose up`呼び出しは調査対象を特定する材料にはなりますが、悪用可能かどうかを決めるのは、ラッパーの実効的な検証と実行時のdaemon制限です。
+呼び出し元が選んだComposeファイルを受け付けるroot実行のラッパーでは、`privileged: true`を拒否し、バインドマウントに`:ro`を必須にするだけでなく、[Composeのサービスモデル全体](https://docs.docker.com/reference/compose-file/services/)を検証する必要があります。`cap_add`、`security_opt`、デバイス、名前空間、ビルド入力、そしてサポートされているすべてのボリューム構文を確認してください。読み取り専用のバインドマウントでも、デーモンとカーネルのポリシーによっては、適切なケーパビリティと緩和されたセキュリティ制約を持つコンテナ内から書き込み可能になることがあります。ホストパスのプレフィックスだけに基づく許可リストや、最終パス要素に対するシンボリックリンクのチェックも確認が必要です。sudoルールと文字どおりの`docker-compose up`呼び出しは候補を特定するものです。悪用可能かどうかは、ラッパーの実効的な検証と実行時のデーモン制限によって決まります。
 
-### 全文例：Raw API経由のBind Mount
+### <span class="translation-source-anchor" id="全文例raw-api経由のbind-mount"></span><span class="translation-source-anchor" id="full-example-bind-mount-through-raw-api"></span>完全な例：生のAPI経由でのバインドマウント
 
-不適切なポリシーの中には、1つのJSON形式しか検査しないものがあります。root filesystemのbind mountが一貫してブロックされていなければ、ホストをマウントできてしまいます。
+壊れたポリシーの中には、JSONの一つの形式しか検査しないものがあります。ルートファイルシステムのバインドマウントが一貫してブロックされていなければ、ホストをマウントできてしまいます。
 
 ```bash
 docker version
@@ -79,7 +79,7 @@ docker start <container_id>
 docker exec -it <container_id> chroot /host /bin/bash
 ```
 
-同じ考え方は `HostConfig` の下にも見られる場合があります：
+同じ考え方は`HostConfig`内に現れることもあります。
 
 ```bash
 curl --unix-socket /var/run/docker.sock \
@@ -88,11 +88,11 @@ curl --unix-socket /var/run/docker.sock \
   http:/v1.41/containers/create
 ```
 
-影響はホストのファイルシステムへの完全な脱出です。興味深い点は、この bypass が kernel bug ではなく、ポリシーの適用範囲が不完全なことに起因する点です。
+その結果、ホストのファイルシステム全体から脱出できてしまいます。興味深い点は、この回避がカーネルのバグではなく、ポリシーの適用範囲が不完全なことに起因する点です。
 
-### 完全な例: 未チェックの Capability 属性
+### <span class="translation-source-anchor" id="完全な例-未チェックの-capability-属性"></span><span class="translation-source-anchor" id="full-example-unchecked-capability-attribute"></span>完全な例：未チェックのケーパビリティ属性
 
-ポリシーで capability 関連の属性のフィルタリングを忘れると、攻撃者は危険な capability を再取得するコンテナを作成できる可能性があります:
+ポリシーがケーパビリティ関連の属性のフィルタリングを忘れていると、攻撃者は危険なケーパビリティを取り戻すコンテナを作成できる可能性があります。
 
 ```bash
 curl --unix-socket /var/run/docker.sock \
@@ -104,11 +104,11 @@ docker exec -it <container_id> bash
 capsh --print
 ```
 
-`CAP_SYS_ADMIN` または同等に強力な capability があると、[capabilities.md](protections/capabilities.md) や [privileged-containers.md](privileged-containers.md) で説明されている多くの breakout 手法が利用可能になります。
+`CAP_SYS_ADMIN`または同等に強力なケーパビリティが存在すると、[capabilities.md](protections/capabilities.md)および[privileged-containers.md](privileged-containers.md)で説明されている多くの脱出手法が実行可能になります。
 
-### 完全な例: Plugin を無効化する
+### <span class="translation-source-anchor" id="完全な例-plugin-を無効化する"></span><span class="translation-source-anchor" id="full-example-disabling-the-plugin"></span>完全な例：プラグインの無効化
 
-plugin の管理操作が許可されている場合、最も確実な bypass は制御機能を完全にオフにすることです:
+プラグイン管理操作が許可されている場合、最も簡単な回避策は制御機能を完全に無効化することです。
 
 ```bash
 docker plugin ls
@@ -117,11 +117,11 @@ docker run --rm -it --privileged -v /:/host ubuntu:24.04 chroot /host /bin/bash
 docker plugin enable <plugin_name>
 ```
 
-これは control-plane レベルでのポリシー不備です。authorization layer は存在しますが、制限対象であるはずのユーザーに、それを無効化する権限が残っています。
+これは制御プレーンレベルでのポリシーの不備です。認可レイヤーは存在しますが、本来制限されるはずのユーザーが、それを無効化する権限を依然として持っています。
 
-## 確認
+## <span class="translation-source-anchor" id="確認"></span><span class="translation-source-anchor" id="checks"></span>確認項目
 
-これらのコマンドは、ポリシー層が存在するか、またそれが完全なものか、あるいは表面的なものにすぎないかを特定するためのものです。
+これらのコマンドは、ポリシーレイヤーが存在するか、またそれが完全なものか、あるいは表面的なものにすぎないかを特定することを目的としています。
 
 ```bash
 docker plugin ls
@@ -130,19 +130,19 @@ docker run --rm -it --privileged ubuntu:24.04 bash
 curl --unix-socket /var/run/docker.sock http:/v1.41/plugins 2>/dev/null
 ```
 
-ここで興味深い点は次のとおりです。
+注目すべき点：
 
-- plugin 名を含む拒否メッセージは、authorization layer の存在を裏付け、多くの場合、正確な実装を明らかにします。
-- 攻撃者から見える plugin list だけで、disable または reconfigure 操作が可能かどうかを特定できる場合があります。
-- 明白な CLI 操作だけをブロックし、raw API requests をブロックしないポリシーは、バイパスできないことが証明されるまでは、バイパス可能なものとして扱うべきです。
+- プラグイン名を含む拒否メッセージは、認可レイヤーの存在を裏付け、多くの場合、具体的な実装も明らかにします。
+- 攻撃者から見えるプラグイン一覧があれば、無効化や再設定の操作が可能かどうかを見極めるのに十分な場合があります。
+- 明らかなCLI操作だけをブロックし、生のAPIリクエストをブロックしないポリシーは、そうでないと証明されるまでは回避可能と見なすべきです。
 
-## Runtime のデフォルト設定
+## <span class="translation-source-anchor" id="runtime-のデフォルト設定"></span><span class="translation-source-anchor" id="runtime-defaults"></span>実行時のデフォルト設定
 
-| Runtime / platform | デフォルトの状態 | デフォルトの動作 | よくある手動での弱体化 |
+| ランタイム／プラットフォーム | デフォルトの状態 | デフォルトの動作 | よくある手動での弱体化 |
 | --- | --- | --- | --- |
-| Docker Engine | デフォルトでは有効になっていない | authorization plugin が設定されていない限り、daemon へのアクセスは実質的にすべて許可するか、すべて拒否するかのどちらかです | 不完全な plugin policy、allowlist ではなく blacklist を使用、plugin management を許可、フィールド単位の見落とし |
-| Podman | 一般的な直接の同等機能はありません | Podman は通常、Docker-style authz plugins よりも Unix permissions、rootless execution、API exposure の判断に依存します | rootful Podman API を広範囲に公開、socket permissions が弱い |
-| containerd / CRI-O | 制御モデルが異なります | これらの runtime は通常、Docker authz plugins ではなく、socket permissions、node trust boundaries、上位レイヤーの orchestrator controls に依存します | socket を workloads に mount、node-local trust assumptions が弱い |
-| Kubernetes | Docker authz plugins ではなく、API-server と kubelet のレイヤーで authn/authz を使用します | Cluster RBAC と admission controls が主な policy layer です | 範囲の広すぎる RBAC、弱い admission policy、kubelet または runtime APIs の直接公開 |
+| Docker Engine | デフォルトでは有効になっていない | 認可プラグインが設定されていない限り、デーモンへのアクセス権は実質的に全か無かです | 不完全なプラグインポリシー、許可リストではなく拒否リストを使う、プラグイン管理を許可する、フィールド単位の見落とし |
+| Podman | 直接対応する一般的な機能はない | Podmanでは通常、Docker形式の認可プラグインよりも、Unix権限、rootless実行、API公開の判断に依存します | root権限で動作するPodman APIを広く公開する、ソケット権限が弱い |
+| containerd／CRI-O | 制御モデルが異なる | これらのランタイムでは通常、Docker認可プラグインではなく、ソケット権限、ノードの信頼境界、上位レイヤーのオーケストレーター制御に依存します | ソケットをワークロードにマウントすること、ノードローカルの信頼性に関する前提が弱いこと |
+| Kubernetes | Docker の認可プラグインではなく、API サーバーと kubelet の各レイヤーで認証・認可を行う | クラスター RBAC とアドミッション制御が主なポリシーレイヤー | 過度に広範な RBAC、弱いアドミッションポリシー、kubelet またはランタイム API の直接公開 |
 
 {{#include ../../../banners/hacktricks-training.md}}
