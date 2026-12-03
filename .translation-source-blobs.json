@@ -115,6 +115,7 @@
     "src/generic-methodologies-and-resources/pentesting-wifi/wps.md": "01664a1aa83d7131a724bdbbf97ace6600481d2c",
     "src/generic-methodologies-and-resources/phishing-methodology/ai-agent-abuse-local-ai-cli-tools-and-mcp.md": "946a4c77c12074510c6db8c3e8066d524da964c6",
     "src/generic-methodologies-and-resources/python/basic-python.md": "f8171da4246ddba8761d62acb0ea724df804a22c",
+    "src/generic-methodologies-and-resources/python/class-pollution-pythons-prototype-pollution.md": "45580a70c798e994278f1e0a49851813829b6581",
     "src/generic-methodologies-and-resources/python/pyscript.md": "ad12d508ae6b4771e9e6252f2b111ed6f1a5fab2",
     "src/generic-methodologies-and-resources/rust-basics.md": "87d9e3c03195f34a450c0d989312b4ace0d4881a",
     "src/generic-methodologies-and-resources/threat-modeling.md": "92c418dcf17db9fa915398de749e59e71ca47eb0",
