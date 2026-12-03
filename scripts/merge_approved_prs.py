@@ -29,7 +29,7 @@ def should_handle_event(name, event):
     if name == "workflow_run":
         run = event.get("workflow_run", {})
         return run.get("status") == "completed" and run.get("name") != WORKFLOW_NAME
-    return name in ("workflow_dispatch", "pull_request_target", "schedule")
+    return name in ("workflow_dispatch", "schedule")
 
 
 def gh_json(arguments):
