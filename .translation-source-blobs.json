@@ -185,6 +185,7 @@
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-tcc/macos-tcc-payloads.md": "18935acea3c84a1c17f9aa0723e1f20be7c81f03",
     "src/mobile-pentesting/android-app-pentesting/README.md": "7c4718b56a12c0bdf959931b173f57b9dcc6c66a",
     "src/mobile-pentesting/android-app-pentesting/abusing-android-media-pipelines-image-parsers.md": "e25eda4f442f0f998609eef1c5a43b86d12ff0ee",
+    "src/mobile-pentesting/android-app-pentesting/android-applications-basics.md": "c8bffdc14d3f9595e45ae0ba4b06e6cd943009e5",
     "src/mobile-pentesting/android-app-pentesting/android-physical-attacks.md": "7435f3f8d71acdcc06108bed89610e652695d746",
     "src/mobile-pentesting/android-app-pentesting/android-selinux-policy-analysis.md": "bd6fffb7cb71785f3fefa8e3abc2c233a2c6598b",
     "src/mobile-pentesting/android-app-pentesting/bypass-biometric-authentication-android.md": "4efc074319a247e9310738ba88cfd6dc3183ead4",
