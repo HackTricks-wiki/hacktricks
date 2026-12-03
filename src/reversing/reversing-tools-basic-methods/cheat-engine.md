@@ -2,168 +2,169 @@
 
 {{#include ../../banners/hacktricks-training.md}}
 
-[**Cheat Engine**](https://www.cheatengine.org/downloads.php) 是一个有用的程序，用于查找运行中游戏的重要数值在内存中的保存位置，并修改这些数值。\
-下载并运行它后，你会看到一个关于如何使用该工具的**教程**。如果你想学习如何使用该工具，强烈建议完成该教程。
+[**Cheat Engine**](https://www.cheatengine.org/downloads.php) 是一款实用程序，可用于查找运行中的游戏在内存中存储重要数值的位置，并对其进行修改。\
+下载并运行后，你会**看到**一份关于如何使用该工具的**教程**。如果你想学习如何使用该工具，强烈建议完成教程。
 
-## 你在搜索什么？
+## <span class="translation-source-anchor" id="what-are-you-searching"></span>你要搜索什么？
 
-![Cheat Engine - 你在搜索什么？：你在搜索什么？](<../../images/image (762).png>)
+![Cheat Engine - 你要搜索什么？：你要搜索什么？](<../../images/image (762).png>)
 
-该工具非常适合查找程序的**某个数值**（通常是数字）**存储在内存中的位置**。\
-**通常，数字**以 **4bytes** 形式存储，但你也可以在 **double** 或 **float** 格式中找到它们，或者你可能想查找某些**非数字内容**。因此，你需要确保**选择**要**搜索的内容**：
+该工具非常适合查找程序**某个数值**（通常是数字）**在内存中的存储位置**。\
+**数字通常**以**4 字节**格式存储，但也可能以**双精度**或**浮点数**格式存储；你也可以搜索**非数字内容**。因此，你需要确认自己**选择**了要**搜索的内容**：
 
-![Cheat Engine - 你在搜索什么？：通常，数字以 4bytes 形式存储，但你也可以在 double 或 float 格式中找到它们，或者你可能想查找某些内容……](<../../images/image (324).png>)
+![Cheat Engine - 你要搜索什么？：数字通常以 4 字节格式存储，但也可能以双精度或浮点数格式存储；你也可以搜索……](<../../images/image (324).png>)
 
-你还可以指定不同类型的**搜索**：
+你还可以指定**不同**类型的**搜索**：
 
-![Cheat Engine - 你在搜索什么？：你还可以指定不同类型的搜索](<../../images/image (311).png>)
+![Cheat Engine - 你要搜索什么？：你还可以指定不同类型的搜索](<../../images/image (311).png>)
 
-你还可以勾选复选框，以便**在扫描内存时暂停游戏**：
+你还可以勾选此框，以便**扫描内存时暂停游戏**：
 
-![Cheat Engine - 你在搜索什么？：你还可以勾选复选框，以便在扫描内存时暂停游戏](<../../images/image (1052).png>)
+![Cheat Engine - 你要搜索什么？：你还可以勾选此框，以便扫描内存时暂停游戏](<../../images/image (1052).png>)
 
-### 热键
+### <span class="translation-source-anchor" id="hotkeys"></span>热键
 
-在 _**Edit --> Settings --> Hotkeys**_ 中，你可以为不同用途设置不同的**热键**，例如**暂停** **游戏**（如果你想在某个时候扫描内存，这会非常有用）。还有其他选项可用：
+在 _**Edit --> Settings --> Hotkeys**_ 中，你可以为不同用途设置不同的**热键**，例如**暂停** **游戏**（如果你想在某个时候扫描内存，这会非常有用）。还有其他选项：
 
-![你在搜索什么？- 热键：在 Edit -- Settings -- Hotkeys 中，你可以为不同用途设置不同的热键，例如暂停游戏（如果你想在某个时候……](<../../images/image (864).png>)
+![你要搜索什么？- 热键：在 Edit -- Settings -- Hotkeys 中，你可以为不同用途设置不同的热键，例如暂停游戏（如果你想在某个时候……，这会非常有用）](<../../images/image (864).png>)
 
-## 修改数值
+## <span class="translation-source-anchor" id="modifying-the-value"></span>修改数值
 
-当你**找到**正在**查找的数值**所在的位置后（后续步骤会对此进行更多介绍），你可以双击该数值，然后再次双击其值来**修改它**：
+找到你**要查找的** **数值** **所在的位置**后（后续步骤会进一步介绍），你可以双击它，然后双击其数值来**修改**：
 
-![热键 - 修改数值：当你找到正在查找的数值所在的位置后（后续步骤会对此进行更多介绍），你可以双击该数值，然后再次双击……](<../../images/image (563).png>)
+![热键 - 修改数值：找到你要查找的数值所在的位置后（后续步骤会进一步介绍），你可以双击它，然后双击其数值来修改……](<../../images/image (563).png>)
 
-最后**勾选复选框**，使修改写入内存：
+最后**勾选复选框**，即可在内存中完成修改：
 
-![热键 - 修改数值：最后勾选复选框，使修改写入内存](<../../images/image (385).png>)
+![热键 - 修改数值：最后勾选复选框，即可在内存中完成修改](<../../images/image (385).png>)
 
-对**内存**的**更改**会立即**应用**（请注意，除非游戏再次使用该数值，否则该数值**不会在游戏中更新**）。
+对**内存**的**更改**将立即**生效**（请注意，除非游戏再次使用该数值，否则该数值**不会在游戏中更新**）。
 
-## 搜索数值
+## <span class="translation-source-anchor" id="searching-the-value"></span>搜索数值
 
-假设存在一个你想要提升的重要数值（例如用户的生命值），现在你要在内存中查找这个数值。
+所以，假设有一个重要的数值（例如用户的生命值），你想要提高它，并且正在内存中寻找这个数值)
 
-### 通过已知的变化
+### <span class="translation-source-anchor" id="through-a-known-change"></span>通过已知变化查找
 
-假设你要查找数值 100，你**执行扫描**来搜索该数值，并找到大量匹配项：
+假设你要查找数值 100，**执行一次扫描**来搜索这个数值，就会找到许多匹配项：
 
-![搜索数值 - 通过已知的变化：假设你要查找数值 100，你执行扫描来搜索该数值，并找到大量匹配项](<../../images/image (108).png>)
+![搜索数值 - 通过已知变化查找：假设你要查找数值 100，执行一次扫描来搜索这个数值，就会找到许多匹配项](<../../images/image (108).png>)
 
-然后，你进行某项操作，使**数值发生变化**，接着**暂停**游戏并**执行** **下一次扫描**：
+接着，做点什么让**数值发生变化**，然后**暂停**游戏并**执行**一次**再次扫描**：
 
-![搜索数值 - 通过已知的变化：然后，你进行某项操作，使数值发生变化，接着暂停游戏并执行下一次扫描](<../../images/image (684).png>)
+![搜索数值 - 通过已知变化查找：接着，做点什么让数值发生变化，然后暂停游戏并执行再次扫描](<../../images/image (684).png>)
 
-Cheat Engine 会搜索从 **100 变为新数值**的**数值**。恭喜，你已经**找到**了目标数值的**地址**，现在可以修改它了。\
-_如果仍然存在多个数值，请再次进行操作以修改该数值，然后执行另一次“下一次扫描”来筛选地址。_
+Cheat Engine 会搜索**从 100 变成新数值**的**数值**。恭喜，你已经**找到了**要找的数值的**地址**，现在可以修改它了。\
+_如果还剩下多个数值，就再次做点什么来修改该数值，然后再执行一次“再次扫描”，以筛选这些地址。_
 
-### 未知数值，已知变化
+### <span class="translation-source-anchor" id="unknown-value-known-change"></span>数值未知，变化已知
 
-在这种情况下，你**不知道数值本身**，但知道**如何使它发生变化**（甚至知道变化量），因此可以查找该数值。
+在**不知道数值**，但知道**如何让它变化**（甚至知道变化量）的情况下，你可以查找该数值。
 
-首先，执行一次类型为“**Unknown initial value**”的扫描：
+首先，执行一次类型为“**初始数值未知**”的扫描：
 
-![通过已知的变化 - 未知数值，已知变化：首先，执行一次类型为“Unknown initial value”的扫描](<../../images/image (890).png>)
+![通过已知变化查找 - 数值未知，变化已知：首先，执行一次类型为“初始数值未知”的扫描](<../../images/image (890).png>)
 
-然后，使数值发生变化，指明**数值**发生了**怎样的变化**（在本例中，数值减少了 1），并执行**下一次扫描**：
+然后让数值发生变化，指出**数值** **如何** **变化**（在我的例子中，它减少了 1），再执行一次**再次扫描**：
 
-![通过已知的变化 - 未知数值，已知变化：然后，使数值发生变化，指明数值发生了怎样的变化（在本例中，数值减少了 1），并执行下一次扫描](<../../images/image (371).png>)
+![通过已知变化查找 - 数值未知，变化已知：然后让数值发生变化，指出数值如何变化（在我的例子中，它减少了 1），再执行一次再次扫描](<../../images/image (371).png>)
 
-你将看到所有以所选方式发生变化的**数值**：
+系统会显示**所有按所选方式发生变化的数值**：
 
-![通过已知的变化 - 未知数值，已知变化：你将看到所有以所选方式发生变化的数值](<../../images/image (569).png>)
+![通过已知变化查找 - 数值未知，变化已知：系统会显示所有按所选方式发生变化的数值](<../../images/image (569).png>)
 
-找到目标数值后，就可以修改它。
+找到目标数值后，就可以修改它了。
 
-请注意，存在**大量可能的变化**，你可以根据需要重复这些**步骤**，以筛选结果：
+请注意，**可能的变化方式很多**，你可以根据需要重复这些**步骤**来筛选结果：
 
-![通过已知的变化 - 未知数值，已知变化：请注意，存在大量可能的变化，你可以根据需要重复这些步骤，以筛选结果](<../../images/image (574).png>)
+![通过已知变化查找 - 数值未知，变化已知：请注意，可能的变化方式很多，你可以根据需要重复这些步骤来筛选结果](<../../images/image (574).png>)
 
-### 随机内存地址 - 查找代码
+### <span class="translation-source-anchor" id="random-memory-address---finding-the-code"></span>随机内存地址 - 查找代码
 
-到目前为止，我们已经学会了如何查找存储某个数值的地址，但在**不同的游戏执行过程中，该地址很可能位于内存中的不同位置**。下面来了解如何始终找到该地址。
+到目前为止，我们已经学会了如何找到存储某个数值的地址，但在**游戏的不同运行过程中，该地址很可能位于内存中的不同位置**。那么，我们来看看如何始终找到这个地址。
 
-使用前面提到的一些技巧，找到当前游戏存储重要数值的地址。然后（如果愿意，可以先暂停游戏），右键单击找到的**地址**，并选择“**Find out what accesses this address**”或“**Find out what writes to this address**”：
+使用前面提到的一些技巧，找到当前游戏存储重要数值的地址。然后（如果愿意，可以先暂停游戏），在找到的**地址**上**单击右键**，选择“**找出是什么访问了这个地址**”或“**找出是什么写入了这个地址**”：
 
-![未知数值，已知变化 - 随机内存地址 - 查找代码：使用前面提到的一些技巧，找到当前游戏存储重要数值的地址。然后……](<../../images/image (1067).png>)
+![数值未知，变化已知 - 随机内存地址 - 查找代码：使用前面提到的一些技巧，找到当前游戏存储重要数值的地址。然后……](<../../images/image (1067).png>)
 
-**第一个选项**用于了解**代码**的哪些**部分**正在**使用**该**地址**（这对于其他用途也很有帮助，例如**了解可以在哪里修改游戏代码**）。\
-**第二个选项**更加**具体**，在本例中也更有帮助，因为我们想知道**该数值是从哪里写入的**。
+**第一个选项**有助于了解哪些**代码** **部分**正在**使用**这个**地址**（这对于了解更多信息也很有用，例如 **可以在哪里修改游戏代码**之类的事情很有用）。\
+**第二个选项**更加**具体**，在这种情况下会更有帮助，因为我们想知道**这个值是从哪里写入的**。
 
-选择其中一个选项后，**debugger** 会**附加**到程序，一个新的**空窗口**会出现。现在，**运行**游戏并**修改**该**数值**（不要重启游戏）。该**窗口**应当会填充正在**修改**该**数值**的**地址**：
+选择其中一个选项后，**调试器**将**附加**到程序上，并会出现一个新的**空窗口**。现在，**玩** **游戏**并**修改**该**值**（不要重新启动游戏）。这个**窗口**中应该会**填入**正在**修改**该**值**的**地址**：
 
-![未知数值，已知变化 - 随机内存地址 - 查找代码：选择其中一个选项后，debugger 会附加到程序，一个新的空窗口会出现。现在……](<../../images/image (91).png>)
+![未知值，已知变化 - 随机内存地址 - 查找代码：选择其中一个选项后，调试器将附加到程序上，并会出现一个新的空窗口……](<../../images/image (91).png>)
 
-现在你已经找到了修改该数值的地址，可以按自己的需求**修改代码**（Cheat Engine 支持快速将其修改为 NOPs）：
+现在你已经找到了修改该值的地址，可以**随意修改代码**（Cheat Engine 可以很快将其修改为 NOP）：
 
-![未知数值，已知变化 - 随机内存地址 - 查找代码：现在你已经找到了修改该数值的地址，可以按自己的需求修改代码（Cheat Engine……](<../../images/image (1057).png>)
+![未知值，已知变化 - 随机内存地址 - 查找代码：现在你已经找到了修改该值的地址，可以随意修改代码（Cheat Engine……](<../../images/image (1057).png>)
 
-这样，你就可以修改代码，使其不再影响该数值，或者始终以有利的方式影响它。
+因此，你现在可以修改代码，使其不影响你的数值，或者始终朝有利的方向影响数值。
 
-### 随机内存地址 - 查找指针
+### <span class="translation-source-anchor" id="random-memory-address---finding-the-pointer"></span>随机内存地址 - 查找指针
 
-按照前面的步骤，找到目标数值所在的位置。然后使用“**Find out what writes to this address**”，找出哪个地址写入了该数值，并双击它以查看反汇编视图：
+按照前面的步骤，找到你感兴趣的值所在的位置。然后，使用“**找出哪些代码写入此地址**”来确定哪个地址会写入这个值，并双击它以打开反汇编视图：
 
-![随机内存地址 - 查找代码 - 随机内存地址 - 查找指针：按照前面的步骤，找到目标数值所在的位置。然后使用“Find out……](<../../images/image (1039).png>)
+![随机内存地址 - 查找代码 - 随机内存地址 - 查找指针：按照前面的步骤，找到你感兴趣的值所在的位置。然后，使用“找出……](<../../images/image (1039).png>)
 
-然后，执行新的扫描，**搜索位于“\[]”之间的十六进制数值**（本例中是 $edx 的值）：
+然后，进行一次新扫描，**搜索“\[]”之间的十六进制值**（本例中是 $edx 的值）：
 
-![随机内存地址 - 查找代码 - 随机内存地址 - 查找指针：然后，执行新的扫描，搜索位于“\[]”之间的十六进制数值（本例中是 $edx 的值）](<../../images/image (994).png>)
+![随机内存地址 - 查找代码 - 随机内存地址 - 查找指针：然后，进行一次新扫描，搜索“ ()”之间的十六进制值（本例中是 $edx 的值）](<../../images/image (994).png>)
 
 （_如果出现多个结果，通常需要选择地址最小的那个_）\
-现在，我们已经**找到将修改目标数值的指针**。
+现在，我们已找**到将修改目标值的指针**。
 
-点击“**Add Address Manually**”：
+点击“**手动添加地址**”：
 
-![随机内存地址 - 查找代码 - 随机内存地址 - 查找指针：点击“Add Address Manually”](<../../images/image (990).png>)
+![随机内存地址 - 查找代码 - 随机内存地址 - 查找指针：点击“手动添加地址”](<../../images/image (990).png>)
 
-现在，勾选“Pointer”复选框，并在文本框中添加找到的地址（在本例中，上一张图片中找到的地址是“Tutorial-i386.exe”+2426B0）：
+现在，勾选“指针”复选框，并在文本框中输入找到的地址（在本例中，上一张图中找到的地址是“Tutorial-i386.exe”+2426B0）：
 
-![随机内存地址 - 查找代码 - 随机内存地址 - 查找指针：现在，勾选“Pointer”复选框，并在文本框中添加找到的地址（在本例中……](<../../images/image (392).png>)
+![随机内存地址 - 查找代码 - 随机内存地址 - 查找指针：现在，勾选“指针”复选框，并在文本框中输入找到的地址（在本例中，……](<../../images/image (392).png>)
 
-（注意，第一个“Address”会根据你输入的指针地址自动填充）
+（注意，第一个“地址”会根据你输入的指针地址自动填入）
 
-点击 OK，将创建一个新的指针：
+点击“确定”，即可创建一个新指针：
 
-![随机内存地址 - 查找代码 - 随机内存地址 - 查找指针：点击 OK，将创建一个新的指针](<../../images/image (308).png>)
+![随机内存地址 - 查找代码 - 随机内存地址 - 查找指针：点击“确定”，即可创建一个新指针](<../../images/image (308).png>)
 
-现在，每次修改该数值时，你修改的都是重要数值，即使该数值所在的内存地址发生了变化。
+现在，每次修改该值时，你修改的都是**这个重要的值，即使存储该值的内存地址发生了变化。**
 
-### Code Injection
+### <span class="translation-source-anchor" id="code-injection"></span>代码注入
 
-Code injection 是一种将一段代码注入目标进程，然后重新引导代码执行流程，使其经过你编写的代码的技术（例如给你增加分数，而不是扣除分数）。
+代码注入是一种将一段代码注入目标进程，然后重新定向代码的执行，使其经过你编写的代码的技术（例如，让你获得积分而不是失去积分）。
 
-假设你找到了将玩家生命值减 1 的地址：
+假设你找到了那个会让玩家生命值减 1 的地址：
 
-![随机内存地址 - 查找指针 - Code Injection：假设你找到了将玩家生命值减 1 的地址](<../../images/image (203).png>)
+![随机内存地址 - 查找指针 - 代码注入：假设你找到了那个会让玩家生命值减 1 的地址](<../../images/image (203).png>)
 
-点击 Show disassembler 以查看**反汇编代码**。\
-然后，点击 **CTRL+a** 调出 Auto assemble 窗口，并选择 _**Template --> Code Injection**_
+点击“显示反汇编器”以获取**反汇编代码**。\
+然后，点击**CTRL+a**打开自动汇编窗口，并选择 _**模板 --> 代码注入**_
 
-![随机内存地址 - 查找指针 - Code Injection：然后，点击 CTRL+a 调出 Auto assemble 窗口，并选择 Template -- Code Injection](<../../images/image (902).png>)
+![随机内存地址 - 查找指针 - 代码注入：然后，点击 CTRL+a 打开自动汇编窗口，并选择“模板 -- 代码注入”](<../../images/image (902).png>)
 
-填写要修改的指令的**地址**（通常会自动填充）：
+填写**要修改的指令地址**（通常会自动填入）：
 
-![随机内存地址 - 查找指针 - Code Injection：填写要修改的指令的地址（通常会自动填充）](<../../images/image (744).png>)
+![随机内存地址 - 查找指针 - 代码注入：填写要修改的指令地址（通常会自动填入）](<../../images/image (744).png>)
 
-随后会生成一个模板：
+系统将生成一个模板：
 
-![随机内存地址 - 查找指针 - Code Injection：随后会生成一个模板](<../../images/image (944).png>)
+![随机内存地址 - 查找指针 - 代码注入：系统将生成一个模板](<../../images/image (944).png>)
 
-在“**newmem**”部分插入新的 assembly 代码；如果不希望原始代码执行，则从“**originalcode**”中删除原始代码**。**在本例中，注入的代码会增加 2 分，而不是减少 1 分：
+将新的汇编代码插入“**newmem**”部分，并从“**originalcode**”中移除原始代码（如果你不想执行它）。在本例中，注入的代码会增加 2 点，而不是减去 1 点：
 
-![随机内存地址 - 查找指针 - Code Injection：在“newmem”部分插入新的 assembly 代码；如果不希望原始代码执行，则从“originalcode”中删除原始代码……](<../../images/image (521).png>)
+![随机内存地址 - 查找指针 - 代码注入：将新的汇编代码插入“ newmem ”部分，并从“ originalcode ”中移除原始代码（如果你……](<../../images/image (521).png>)
 
-**点击 execute 等按钮，你的代码就会被注入程序，从而改变该功能的行为！**
+**点击“执行”等操作，你的代码就应该会被注入程序，从而改变该功能的行为!**
 
-## 使用 AOB signatures 的 Relocation-safe code injection
+## <span class="translation-source-anchor" id="relocation-safe-code-injection-with-aob-signatures"></span>使用 AOB 特征码进行重定位安全的代码注入
 
-一个 hook `game.exe+123456` 的脚本可能会在 ASLR 或软件更新后失效。**Array of Bytes (AOB) signature** 会根据指令周围的 machine code 查找该指令。使用 `aobscanmodule` 将搜索范围限制在一个模块内。使 signature 足够长，以确保只返回一个匹配项。对 relocation bytes、地址以及其他可能发生变化的 bytes 使用 wildcard。不要对需要恢复的整个指令使用 wildcard。<sup>[[4]](#references)</sup>
+钩取 `game.exe+123456` 的脚本可能会在 ASLR 生效或软件更新后失效。**字节数组（AOB）特征码**会根据指令周围的机器码来查找指令。使用 `aobscanmodule` 将搜索范围限定在一个模块内。特征码应足够长，以确保只匹配一处。将重定位字节、地址和其他可能变化的字节设为通配符。不要将需要还原的整条指令都设为通配符。<sup>[[4]](#references)</sup>
 
-在 Memory View 中选择该指令，然后使用 **Tools → Auto Assemble → Template → AOB Injection**。生成的 `[DISABLE]` 块非常重要，必须恢复所有被覆盖的 bytes，并释放分配的内存。<sup>[[4]](#references)</sup>
+在内存视图中选择该指令，然后使用**工具 → 自动汇编 → 模板 → AOB 注入**。生成的 `[DISABLE]` 区块非常重要。它必须还原所有被覆盖的字节并释放分配的内存。<sup>[[4]](#references)</sup>
 
 <details>
-<summary>最小 x64 AOB injection skeleton</summary>
+<summary>精简版 x64 AOB 注入框架</summary>
+
 ```asm
 [ENABLE]
 aobscanmodule(INJECT,game.exe,F3 0F 11 83 A0 00 00 00 48 8B)
@@ -171,98 +172,101 @@ alloc(newmem,1024,INJECT)
 label(return)
 registersymbol(INJECT)
 newmem:
-movss [rbx+000000A0],xmm0
-jmp return
+  movss [rbx+000000A0],xmm0
+  jmp return
 INJECT:
-jmp newmem
-nop
-nop
-nop
+  jmp newmem
+  nop
+  nop
+  nop
 return:
 [DISABLE]
 INJECT:
-db F3 0F 11 83 A0 00 00 00
+  db F3 0F 11 83 A0 00 00 00
 unregistersymbol(INJECT)
 dealloc(newmem)
 ```
+
 </details>
 
 启用脚本前，请确认以下几点：
 
-1. AOB 返回**一个**地址。如果返回多个地址，请在两侧添加稳定的指令。
-2. 跳转会替换完整的指令。绝不要拆分指令。
-3. 分配的 cave 可通过生成的跳转到达。在 x64 上，远距离分配可能需要 14 字节的跳转。
-4. 注入的代码保留原函数所需的寄存器、标志位和栈对齐。
-5. disable block 恢复准确的原始字节。保存 table 前，多次测试启用和禁用。
+1. AOB 应只返回**一个**地址。如果返回多个地址，请在特征码两侧加入稳定的指令。
+2. 跳转会替换完整指令。切勿拆分指令。
+3. 生成的跳转可以到达分配的内存区域。在 x64 上，远距离分配可能需要 14 字节的跳转。
+4. 注入的代码会保留原函数所需的寄存器、标志位和栈对齐。
+5. 禁用代码块会还原完全一致的原始字节。保存表格前，请多次测试启用和禁用。
 
-## 可靠的指针工作流
+## <span class="translation-source-anchor" id="reliable-pointer-workflow"></span>可靠的指针工作流程
 
-一次运行中找到的指针只能算候选项。在多次全新执行中构建 pointer maps，并针对所有执行结果重新扫描。每次捕获之间都重启 target，使 ASLR 和 heap 分配发生变化。优先选择基址为 module 或其他稳定 symbol 的路径。拒绝只适用于某个存档、关卡或对象实例的路径。
+一次运行中找到的指针只能算候选项。请在多次全新运行中生成指针映射，并根据所有映射重新扫描。每次捕获之间都要重启目标程序，以便 ASLR 和堆分配发生变化。优先选择基址为模块或其他稳定符号的路径。舍弃只在某个存档、关卡或对象实例中有效的路径。
 
-**pointer must end with specific offsets** filter 及其 deviation 选项，可以在构建版本之间附近字段发生移动时保留有用路径。7.5 release 也加入了此 deviation 控制。它只是 filter，不能证明 pointer chain 是稳定的。<sup>[[1]](#references)</sup>
+**指针必须以特定偏移量结尾**筛选条件及其偏差选项，可以在相邻字段因版本构建不同而发生移动时保留有用的路径。7.5 版本还新增了此偏差控制选项。它只是筛选条件，并不能证明指针链稳定。<sup>[[1]](#references)</sup>
 
-当某个 structure 移动过于频繁而不适合进行 pointer scanning 时，可以 hook 访问它的指令。将 live object pointer 从寄存器捕获到一个 allocated symbol 中。对于 entity lists 和 managed objects，这通常更加可靠。
+当结构移动过于频繁，无法进行指针扫描时，可以挂钩访问该结构的指令。将实时对象指针从寄存器捕获到已分配的符号中。这通常更适用于实体列表和托管对象。
 
-## 跟踪代码而不是扫描值
+## <span class="translation-source-anchor" id="tracing-code-instead-of-scanning-values"></span>追踪代码，而非扫描数值
 
-当值被直接修改时，使用 **Find out what writes to this address**。当你需要找到所属 object，或写入通过 copied data 发生时，使用 **Find out what accesses this address**。在 target 中只触发一个操作。然后比较命中次数和寄存器状态。
+当数值被直接修改时，使用 **找出是什么写入了此地址**。当你需要找到所属对象，或写入操作通过复制的数据进行时，使用 **找出是什么访问了此地址**。在目标程序中仅触发一个操作，然后比较命中次数和寄存器状态。
 
-**Ultimap 2** 在受支持的 Intel CPU 上使用 Intel Processor Trace。与逐条指令进行单步执行相比，它可以用更少的中断记录已执行的 control flow。筛选 interesting action 发生期间执行过的代码，并移除 idle capture 期间也执行过的代码。Intel PT 不是 stealth 功能。target 仍然可以检测到 tracing、timing changes 或 Cheat Engine 本身。<sup>[[1]](#references)</sup>
+**Ultimap 2** 在受支持的 Intel CPU 上使用 Intel Processor Trace。它记录执行的控制流，相较于逐条单步执行，造成的中断更少。筛选出在目标操作发生时执行的代码，并移除在空闲捕获期间也执行的代码。Intel PT 并非隐身功能。目标程序仍可检测到追踪、计时变化或 Cheat Engine 本身。<sup>[[1]](#references)</sup>
 
-Cheat Engine 7.5 还加入了由 Windows 提供的 Intel PT interface。旧版基于 DBVM 的 Ultimap mode 与 Intel PT mode 具有不同的 hardware 和 OS 要求。不要假设支持 DBVM 的 CPU 也支持 Intel PT。<sup>[[1]](#references)</sup>
+Cheat Engine 7.5 还新增了由 Windows 提供的 Intel PT 接口。较旧的、基于 DBVM 的 Ultimap 模式与 Intel PT 模式对硬件和操作系统的要求不同。不要假设支持 DBVM 的 CPU 也支持 Intel PT。<sup>[[1]](#references)</sup>
 
-## Debugger 和 breakpoint 选择
+## <span class="translation-source-anchor" id="debugger-and-breakpoint-selection"></span>调试器与断点的选择
 
-选择能够正常工作的侵入性最低的 debugger：
+选择满足需求且干扰最小的调试器：
 
-- **Windows debugger** 很简单，但会创建普通的 debug events。Anti-debugging 检查可以检测到它。
-- **VEH debugger** 通过 vectored exception handler 处理 breakpoints。它可以规避一些基本的 debugger 检查，但并非不可见。
-- **Hardware breakpoints** 不会修改 instruction bytes，但 x86/x64 只提供少量 debug-register slots。
-- **Software breakpoints** 会将一个字节替换为 `INT3`。它们很容易被检测到，也可能与 integrity checks 冲突。
-- **DBVM debugger** 将部分操作移至 guest OS 之下。它拥有更高的权限，配置错误时可能导致 host 崩溃。
+- **Windows 调试器**操作简单，但会产生常规调试事件。反调试检查可以检测到它。
+- **VEH 调试器**通过向量化异常处理程序处理断点。它可以绕过一些基本的调试器检查，但并非隐形。
+- **硬件断点**不会修改指令字节，但 x86/x64 只提供少量调试寄存器槽位。
+- **软件断点**会将一个字节替换为 `INT3`。它们很容易被检测到，也可能与完整性检查冲突。
+- **DBVM 调试器**会将某些操作移至来宾操作系统之下执行。它拥有更高的权限，若配置不当，可能导致宿主机崩溃。
 
-当没有足够空间容纳普通 relative jump 时，Cheat Engine 7.5 可以使用基于 exception handler 和 `INT3` 的单字节跳转。将其视为 software breakpoint。验证 exception flow，不要假设它可以绕过 anti-tamper checks。<sup>[[1]](#references)</sup>
+当没有足够空间容纳常规相对跳转时，Cheat Engine 7.5 可以使用基于异常处理程序和 `INT3` 的单字节跳转。请将其视为软件断点。验证异常处理流程，不要假设它能绕过反篡改检查。<sup>[[1]](#references)</sup>
 
-DBVM 是 hypervisor，而不是通用的 invisibility switch。仅在 disposable lab 中使用它。不要将其 control interface 暴露给不受信任的代码。Kernel anti-cheat 和 endpoint products 仍然可能检测到 driver、hypervisor state 或被修改的 memory。
+DBVM 是虚拟机监控程序，不是通用的隐身开关。仅在一次性实验环境中使用。不要让不受信任的代码访问其控制接口。内核级反作弊和终端安全产品仍可能检测到该驱动、虚拟机监控程序状态或被修改的内存。
 
-## Managed runtimes 和近期的 7.6/7.7 features
+## <span class="translation-source-anchor" id="managed-runtimes-and-recent-7677-features"></span>托管运行时与近期的 7.6/7.7 功能
 
-对于 Mono、IL2CPP、.NET 和 Java targets，在可用时优先使用 runtime metadata，而不是盲目扫描。打开 **Mono → Activate mono features** 或对应的 runtime information window。首先定位 class、field 或 method。然后在 managed method 被 JIT-compiled 后，使用 native disassembly。
+对于 Mono、IL2CPP、.NET 和 Java 目标，如果有运行时元数据可用，优先使用它，而不是盲目扫描。打开 **Mono → 激活 Mono 功能** 或相应的运行时信息窗口。先定位类、字段或方法。然后，如果托管方法已由 JIT 编译，再使用本机反汇编。
 
-7.6 line 加入了仅针对 executable memory 的 `AOBSCANEX`、`gdbserver` debugger interface、Java metadata inspection、更快的 IL2CPP enumeration，以及一种忽略 ARM memory tagging 所使用的 upper pointer byte 的 pointer-scan 选项。7.7 line 加入了 native Linux builds、`HOOK`/`UNHOOK`、`aobscanfunction`、更好的 generic Mono method lookup、改进的 PDB structure support，以及基本的 Unreal Engine structure dissection。<sup>[[3]](#references)</sup>
+7.6 系列新增了仅针对可执行内存签名的 `AOBSCANEX`、`gdbserver` 调试器接口、Java 元数据检查、更快的 IL2CPP 枚举，以及一种指针扫描选项，可忽略 ARM 内存标记所用的指针高位字节。7.7 系列新增了原生 Linux 版本、`HOOK`/`UNHOOK`、`aobscanfunction`、更完善的 Mono 泛型方法查找、改进的 PDB 结构支持，以及基本的 Unreal Engine 结构解析。<sup>[[3]](#references)</sup>
 
-这些 additions 支持以下实用工作流：
+这些新增功能可实现一套实用的工作流程：
 
-1. 从 metadata 中解析 managed method 或 static field。
-2. 跟踪或反汇编该 method 生成的 native code。
-3. 使用 `AOBSCANEX` 或 `aobscanfunction` 定位稳定的 executable signature。
-4. 生成可逆的 hook。保留 original instructions，并验证 disable path。
-5. 每次 target 更新后重新检查 signature。成功匹配并不保证周围 logic 仍具有相同含义。
+1. 从元数据中解析托管方法或静态字段。
+2. 跟踪或反汇编为该方法生成的本机代码。
+3. 使用 `AOBSCANEX` 或 `aobscanfunction` 定位稳定的可执行代码签名。
+4. 生成可撤销的钩子。保留原始指令，并验证禁用钩子的流程。
+5. 每次目标更新后都重新检查签名。匹配成功并不意味着周边逻辑的含义仍然相同。
 
-## 使用 `ceserver` 的 remote targets
+## <span class="translation-source-anchor" id="remote-targets-with-ceserver"></span>使用 `ceserver` 连接远程目标
 
-`ceserver` 向 Cheat Engine GUI 提供 process enumeration、memory access 和 debugging。官方 builds 支持 Linux 和 Android。在 target 上运行匹配的 architecture，并通过 **Network** tab 进行连接。在 Android 上，转发 default port 可以避免将其暴露在 network 上：<sup>[[3]](#references)</sup>
+`ceserver` 可向 Cheat Engine 图形界面提供进程枚举、内存访问和调试功能。官方版本支持 Linux 和 Android。在目标设备上运行相应架构的版本，然后通过**网络**选项卡进行连接。在 Android 上，转发默认端口可避免将其暴露在网络上：<sup>[[3]](#references)</sup>
+
 ```bash
 adb push ceserver_arm64 /data/local/tmp/ceserver
 adb shell 'su -c "chmod 700 /data/local/tmp/ceserver && /data/local/tmp/ceserver"'
 adb forward tcp:52736 tcp:52736
 ```
-第三方 `frida-ceserver` bridge 可为 iOS targets 提供与 Cheat Engine 兼容的 interface。它不是官方的 `ceserver`，其支持的 operations 可能有所不同。<sup>[[2]](#references)</sup>
 
-假设该 protocol 授予 debugger-level access。将其绑定到 loopback，或将其置于 SSH/ADB tunnel 后。绝不要将 TCP 52736 暴露到不受信任的网络。session 结束后停止 server。
+第三方 `frida-ceserver` 桥接程序可为 iOS 目标提供兼容 Cheat Engine 的接口。它不是官方的 `ceserver`，支持的操作也可能有所不同。<sup>[[2]](#references)</sup>
 
-## Operational safety
+请假定该协议授予调试器级别的访问权限。将其绑定到环回地址，或通过 SSH/ADB 隧道进行访问。切勿将 TCP 52736 暴露到不受信任的网络。会话结束后停止服务器。
 
-只能连接到你拥有或获授权测试的软件。不要在 online game 或 production endpoint 旁运行 Cheat Engine。Memory writes、injected code、drivers 和 DBVM 可能导致 target 崩溃或损坏。<sup>[[3]](#references)</sup>
+## <span class="translation-source-anchor" id="operational-safety"></span>操作安全
 
-请从 official site 下载 builds，或编译已发布的 source。Security products 经常将 memory editors、debuggers 及其 drivers 归类为 hack tools。不要全局禁用 host protection。请使用专用 VM 或 lab host，并在运行前验证 artifact。<sup>[[3]](#references)</sup>
+仅连接到你拥有或获准测试的软件。不要在在线游戏或生产环境的终端旁运行 Cheat Engine。内存写入、注入代码、驱动程序和 DBVM 都可能导致目标崩溃或损坏。<sup>[[3]](#references)</sup>
+
+从官方网站下载版本，或编译已发布的源代码。安全产品通常会将内存编辑器、调试器及其驱动程序归类为黑客工具。不要全局关闭主机防护。请使用专用虚拟机或实验主机，并在运行前验证程序文件。<sup>[[3]](#references)</sup>
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [Cheat Engine 7.5 发行说明](https://github.com/cheat-engine/cheat-engine/releases/tag/7.5)
-- [2] [用于 remote targets 的 frida-ceserver bridge](https://github.com/gmh5225/frida-ceserver)
-- [3] [Cheat Engine 官方发行新闻](https://www.cheatengine.org/)
-- [4] [Cheat Engine Wiki：Auto Assembler AOBs](https://wiki.cheatengine.org/index.php?title=Tutorials:AOBs)
+- [2] [用于远程目标的 frida-ceserver 桥接程序](https://github.com/gmh5225/frida-ceserver)
+- [3] [Cheat Engine 官方发布消息](https://www.cheatengine.org/)
+- [4] [Cheat Engine Wiki：Auto Assembler AOB](https://wiki.cheatengine.org/index.php?title=Tutorials:AOBs)
 {{#include ../../banners/hacktricks-training.md}}
