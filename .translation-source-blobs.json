@@ -82,6 +82,7 @@
     "src/generic-methodologies-and-resources/pentesting-network/lateral-vlan-segmentation-bypass.md": "c1fd2b3960de0c159c8be21bbffd6ddb925f97c7",
     "src/generic-methodologies-and-resources/pentesting-network/network-protocols-explained-esp.md": "ece75f96649a4df03b630db9e13b2129ad32919a",
     "src/generic-methodologies-and-resources/pentesting-network/nmap-summary-esp.md": "29dbbc3931fad0d30ca4d609ffb6d99e0264f9b5",
+    "src/generic-methodologies-and-resources/pentesting-network/spoofing-llmnr-nbt-ns-mdns-dns-and-wpad-and-relay-attacks.md": "8747099b265b16025dc5ebafce7e2ae8b1676520",
     "src/generic-methodologies-and-resources/pentesting-wifi/open-wifi-opn.md": "0960f44145eb8fc11c698d413c62870573863903",
     "src/generic-methodologies-and-resources/pentesting-wifi/owe.md": "d2076022bb30d3068d332e413c339e50400f7b57",
     "src/generic-methodologies-and-resources/pentesting-wifi/wifi-direct-and-iot-provisioning.md": "f11f9e44bc0666417e3f73b01f8dc20c25c5ce37",
