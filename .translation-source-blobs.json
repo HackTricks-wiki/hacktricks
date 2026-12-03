@@ -121,6 +121,7 @@
     "src/linux-hardening/containers-namespaces/container-security/protections/selinux.md": "73417a3517a1e0747b96622982e0b02ecfe86670",
     "src/linux-hardening/containers-namespaces/container-security/runtime-api-and-daemon-exposure.md": "ab51965a434ccefb5e0fcad86aa9c96cc6fd9cf8",
     "src/linux-hardening/containers-namespaces/container-security/runtimes-and-engines.md": "85de53076c4103b54fb6ba74240985f777024d81",
+    "src/linux-hardening/main-system-information/escaping-from-limited-bash.md": "15ec9376c4c39b802e35442cb5c327a86e1eee6c",
     "src/linux-hardening/post-exploitation/README.md": "a916ce5d91cde72ac68d15a9faa01e47ab06b2e5",
     "src/linux-hardening/processes-crontab-systemd-dbus/d-bus-enumeration-and-command-injection-privilege-escalation.md": "407a56306ab03d3a285a9721c3d0a7c21af6a382",
     "src/linux-hardening/processes-crontab-systemd-dbus/payloads-to-execute.md": "b3008ffa37f7c5e876f627d6827ce221bb017019",
