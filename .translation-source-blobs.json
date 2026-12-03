@@ -188,6 +188,7 @@
     "src/network-services-pentesting/pentesting-ntp.md": "bfc01fbc282478f4b9eef663a91ed65f5db607aa",
     "src/network-services-pentesting/pentesting-pop.md": "f7960a50d916f3cb623c9f1dca31c8828f245edb",
     "src/network-services-pentesting/pentesting-rdp.md": "2ace3c0c983d863e2cbefb297546beaf9132b66b",
+    "src/network-services-pentesting/pentesting-smb/ksmbd-attack-surface-and-fuzzing-syzkaller.md": "7535d00c5d042a910775c5ab9b1209b939c7add1",
     "src/network-services-pentesting/pentesting-web/django.md": "16e000ef97452fdc76ce277128fbb9912666313d",
     "src/network-services-pentesting/pentesting-web/dotnetnuke-dnn.md": "6ff47ed10f89af70e1d7f550fb9fcb263c368577",
     "src/network-services-pentesting/pentesting-web/geonetwork.md": "15204bfa02508e42c08e8e789b7dbdd3e8477ce5",
