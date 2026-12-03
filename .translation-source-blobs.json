@@ -230,6 +230,7 @@
     "src/pentesting-web/hacking-with-cookies/cookie-jar-overflow.md": "03a87a20301d74cbcc3b0b7e67b32b4318d2a083",
     "src/pentesting-web/orm-injection.md": "7de907140223c74d77d2403e263a30c43fcf9528",
     "src/pentesting-web/postmessage-vulnerabilities/steal-postmessage-modifying-iframe-location.md": "5899425e97c73e95718a5830a6a065388904033e",
+    "src/pentesting-web/rsql-injection.md": "fa0635990ca1b33813b7c516a9846a876a9293f2",
     "src/pentesting-web/saml-attacks/saml-basics.md": "d0b9072a7cce8aadf0cc5637493e859398c263e6",
     "src/pentesting-web/sql-injection/mssql-injection.md": "3e773a09a09423508b2f588a2194bb6d00a92e31",
     "src/pentesting-web/sql-injection/oracle-injection.md": "b9be83cb60d233de7b8addb8fa4545850b665199",
