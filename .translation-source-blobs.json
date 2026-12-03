@@ -250,6 +250,7 @@
     "src/privacy/privacy-preserving-payment-protocols.md": "e6fd5214ecb2f8c2b415c7e607eb5fe41adab89b",
     "src/privacy/reproducible-privacy-testing.md": "7ab67dc6e97874564e8eae6cd35ca1371f550eee",
     "src/welcome/about-the-author.md": "7bbdee775cfdf1f8c550037a9ef00619c19cc365",
+    "src/windows-hardening/active-directory-methodology/README.md": "73f834cea57dba99955073874219c97a30606351",
     "src/windows-hardening/active-directory-methodology/abusing-ad-mssql.md": "94e040e176f91be48657b6f17fd158265d11e978",
     "src/windows-hardening/active-directory-methodology/ad-certificates/account-persistence.md": "8cb5136b8ea1380cda6451688365aa2b1c2f9430",
     "src/windows-hardening/active-directory-methodology/custom-ssp.md": "8c0204bc2eea009a10f85e29a8603d12d62017a2",
