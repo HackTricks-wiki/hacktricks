@@ -258,6 +258,7 @@
     "src/windows-hardening/active-directory-methodology/golden-ticket.md": "2ea5b9b5386bff487f3ba6617e91da0bc438c30d",
     "src/windows-hardening/active-directory-methodology/kerberos-double-hop-problem.md": "c890a779aa1a8d7ade0fbb42afb5e713d2eac7f2",
     "src/windows-hardening/active-directory-methodology/password-spraying.md": "2fbd22192477f0c0da224c62e77217ef9e7abcf3",
+    "src/windows-hardening/active-directory-methodology/privileged-groups-and-token-privileges.md": "c3c0e7c54dd6b707f944e77c05f54fb6c5d26af3",
     "src/windows-hardening/active-directory-methodology/security-descriptors.md": "929dc388df50fdcc983a15bcd82581f1f85d0984",
     "src/windows-hardening/lateral-movement/wmiexec.md": "c9a24a75fce6c64063f89cc6f49db8d90256aa93",
     "src/windows-hardening/windows-local-privilege-escalation/access-tokens.md": "f3ea9284e85e60d2d1e132dc799009a674d56b29",
