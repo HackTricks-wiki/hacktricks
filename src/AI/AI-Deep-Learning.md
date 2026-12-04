@@ -2,140 +2,136 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-<div><span class="translation-source-anchor" id="deep-learning-1"></span></div>
+## <span class="translation-source-anchor" id="deep-learning-1"></span>Diepleer <sup>[[1]](#references)</sup>
 
-## Diepleer <sup>[[1]](#references)</sup>
-
-Deep learning is 'n subset van machine learning wat neural networks met veelvuldige lae (deep neural networks) gebruik om komplekse patrone in data te modelleer. Dit het merkwaardige sukses in verskeie domeine behaal, insluitend rekenaarvisie, natuurliketaalverwerking en spraakherkenning.
+Diepleer is ’n deelversameling van masjienleer wat neurale netwerke met verskeie lae (diep neurale netwerke) gebruik om komplekse patrone in data te modelleer. Dit het merkwaardige sukses behaal in verskeie domeine, waaronder rekenaarvisie, natuurlike taalverwerking en spraakherkenning.
 
 ### <span class="translation-source-anchor" id="neural-networks"></span>Neurale netwerke
 
-Neural networks is die boustene van deep learning. Hulle bestaan uit onderling gekoppelde nodusse (neurone) wat in lae georganiseer is. Elke neuron ontvang insette, pas 'n geweegde som toe en stuur die resultaat deur 'n activation function om 'n uitset te produseer. Die lae kan soos volg gekategoriseer word:
-- **Input Layer**: Die eerste laag wat die insetdata ontvang.
-- **Hidden Layers**: Intermediêre lae wat transformasies op die insetdata uitvoer. Die aantal hidden layers en neurone in elke laag kan wissel, wat tot verskillende argitekture lei.
-- **Output Layer**: Die finale laag wat die uitset van die netwerk produseer, soos klaswaarskynlikhede in classification-take.
+Neurale netwerke is die boustene van diepleer. Hulle bestaan uit onderling gekoppelde nodusse (neurone) wat in lae gerangskik is. Elke neuron ontvang insette, bereken ’n geweegde som en stuur die resultaat deur ’n aktiveringsfunksie om ’n uitset te lewer. Die lae kan soos volg gekategoriseer word:
+- **Invoerlaag**: Die eerste laag wat die invoerdata ontvang.
+- **Versteekte lae**: Tussenliggende lae wat transformasies op die invoerdata uitvoer. Die aantal versteekte lae en neurone in elke laag kan wissel, wat tot verskillende argitekture lei.
+- **Uitvoerlaag**: Die finale laag wat die netwerk se uitset lewer, soos klaswaarskynlikhede by klassifikasietake.
 
 
 ### <span class="translation-source-anchor" id="activation-functions"></span>Aktiveringsfunksies
 
-Wanneer 'n laag neurone insetdata verwerk, pas elke neuron 'n gewig en 'n bias op die inset toe (`z = w * x + b`), waar `w` die gewig is, `x` die inset is en `b` die bias is. Die uitset van die neuron word dan deur 'n **activation function gestuur om nie-lineariteit** in die model in te voer. Hierdie activation function dui basies aan of die volgende neuron "geaktiveer moet word en in watter mate". Dit laat die netwerk toe om komplekse patrone en verwantskappe in die data te leer, waardeur dit enige kontinue funksie kan benader.
+Wanneer ’n laag neurone invoerdata verwerk, pas elke neuron ’n gewig en ’n afsnit op die invoer toe (`z = w * x + b`), waar `w` die gewig is, `x` die invoer is en `b` die afsnit is. Die neuron se uitset word dan deur ’n **aktiveringsfunksie gestuur om nie-lineariteit** in die model in te voer. Hierdie aktiveringsfunksie dui basies aan of die volgende neuron “geaktiveer moet word en in watter mate”. Dit stel die netwerk in staat om komplekse patrone en verwantskappe in die data te leer, sodat dit enige kontinue funksie kan benader.
 
-Activation functions voer dus nie-lineariteit in die neural network in, wat dit toelaat om komplekse verwantskappe in die data te leer. Algemene activation functions sluit in:
-- **Sigmoid**: Koppel insetwaardes aan 'n reeks tussen 0 en 1, en word dikwels in binary classification gebruik.
-- **ReLU (Rectified Linear Unit)**: Lewer die inset direk as dit positief is; anders lewer dit nul. Dit word wyd gebruik vanweë die eenvoud en doeltreffendheid daarvan tydens die training van deep networks.
-- **Tanh**: Koppel insetwaardes aan 'n reeks tussen -1 en 1, en word dikwels in hidden layers gebruik.
-- **Softmax**: Skakel rou tellings na waarskynlikhede om, en word dikwels in die output layer vir multi-class classification gebruik.
+Aktiveringsfunksies voer dus nie-lineariteit in die neurale netwerk in, sodat dit komplekse verwantskappe in die data kan leer. Algemene aktiveringsfunksies sluit in:
+- **Sigmoïed**: Karteer invoerwaardes na ’n reeks tussen 0 en 1; dit word dikwels in binêre klassifikasie gebruik.
+- **ReLU (Gerektifiseerde lineêre eenheid)**: Gee die invoer direk as uitset wanneer dit positief is; andersins lewer dit nul. Dit word wyd gebruik vanweë die eenvoud en doeltreffendheid daarvan wanneer diep netwerke opgelei word.
+- **Tanh**: Karteer invoerwaardes na ’n reeks tussen -1 en 1; dit word dikwels in versteekte lae gebruik.
+- **Softmax**: Skakel rou tellings om na waarskynlikhede; dit word dikwels in die uitvoerlaag vir multiklas-klassifikasie gebruik.
 
-### <span class="translation-source-anchor" id="backpropagation"></span>Terugpropagasie
+### <span class="translation-source-anchor" id="backpropagation"></span>Terugpropagering
 
-Backpropagation is die algoritme wat gebruik word om neural networks te train deur die gewigte van die verbindings tussen neurone aan te pas. Dit werk deur die gradient van die loss function ten opsigte van elke gewig te bereken en die gewigte in die teenoorgestelde rigting van die gradient by te werk om die loss te minimaliseer. Die stappe betrokke by backpropagation is:
+Terugpropagering is die algoritme wat gebruik word om neurale netwerke op te lei deur die gewigte van die verbindings tussen neurone aan te pas. Dit werk deur die gradiënt van die verliesfunksie ten opsigte van elke gewig te bereken en die gewigte in die teenoorgestelde rigting van die gradiënt aan te pas om die verlies te minimaliseer. Die stappe in terugpropagering is:
 
-1. **Forward Pass**: Bereken die uitset van die netwerk deur die inset deur die lae te stuur en activation functions toe te pas.
-2. **Loss Calculation**: Bereken die loss (fout) tussen die voorspelde uitset en die ware teiken deur 'n loss function te gebruik (bv. mean squared error vir regression, cross-entropy vir classification).
-3. **Backward Pass**: Bereken die gradients van die loss ten opsigte van elke gewig deur die kettingreël van calculus te gebruik.
-4. **Weight Update**: Werk die gewigte by deur 'n optimization algorithm te gebruik (bv. stochastic gradient descent, Adam) om die loss te minimaliseer.
+1. **Voorwaartse deurvoer**: Bereken die netwerk se uitset deur die invoer deur die lae te stuur en aktiveringsfunksies toe te pas.
+2. **Verliesberekening**: Bereken die verlies (fout) tussen die voorspelde uitset en die ware teiken deur ’n verliesfunksie te gebruik (bv. gemiddelde kwadraatfout vir regressie, kruis-entropie vir klassifikasie).
+3. **Terugwaartse deurvoer**: Bereken die gradiënte van die verlies ten opsigte van elke gewig deur die kettingreël van differensiaalrekening te gebruik.
+4. **Gewigopdatering**: Werk die gewigte met behulp van ’n optimaliseringsalgoritme (bv. stogastiese gradiëntafdaal, Adam) by om die verlies te minimaliseer.
 
-<div><span class="translation-source-anchor" id="convolutional-neural-networks-cnns-2"></span></div>
+## <span class="translation-source-anchor" id="convolutional-neural-networks-cnns-2"></span>Konvolusionele neurale netwerke (CNN’s) <sup>[[2]](#references)</sup>
 
-## Konvolusionele neurale netwerke (CNN's) <sup>[[2]](#references)</sup>
+Konvolusionele neurale netwerke (CNN’s) is ’n gespesialiseerde soort neurale netwerk wat ontwerp is om roosteragtige data, soos beelde, te verwerk. Hulle is besonder doeltreffend vir rekenaarvisietake, omdat hulle ruimtelike hiërargieë van kenmerke outomaties kan aanleer.
 
-Convolutional Neural Networks (CNNs) is 'n gespesialiseerde tipe neural network wat ontwerp is vir die verwerking van roosteragtige data, soos beelde. Hulle is besonder doeltreffend in computer vision-take vanweë hul vermoë om ruimtelike hiërargieë van features outomaties aan te leer.
+Die hoofkomponente van CNN’s sluit die volgende in:
+- **Konvolusielae**: Pas konvolusiebewerkings op die insetdata toe met behulp van aanleerbare filters (kerne) om plaaslike kenmerke te onttrek. Elke filter beweeg oor die inset en bereken ’n skalaarproduk, wat ’n kenmerkkaart oplewer.
+- **Poellae**: Verminder die ruimtelike dimensies van die kenmerkkaarte, terwyl belangrike kenmerke behoue bly. Algemene poelbewerkings sluit maksimumpoeling en gemiddeldepoeling in.
+- **Volledig gekoppelde lae**: Verbind elke neuron in een laag met elke neuron in die volgende laag, soortgelyk aan tradisionele neurale netwerke. Hierdie lae word tipies aan die einde van die netwerk vir klassifikasietake gebruik.
 
-Die hoofkomponente van CNNs sluit in:
-- **Convolutional Layers**: Pas convolution-bewerkings op die insetdata toe deur learnable filters (kernels) te gebruik om plaaslike features te onttrek. Elke filter gly oor die inset en bereken 'n dot product, wat 'n feature map produseer.
-- **Pooling Layers**: Verminder die grootte van die feature maps om hul ruimtelike dimensies te verklein terwyl belangrike features behoue bly. Algemene pooling-bewerkings sluit max pooling en average pooling in.
-- **Fully Connected Layers**: Verbind elke neuron in een laag met elke neuron in die volgende laag, soortgelyk aan tradisionele neural networks. Hierdie lae word tipies aan die einde van die netwerk vir classification-take gebruik.
-
-Binne 'n CNN se **`Convolutional Layers`** kan ons ook onderskei tussen:
-- **Initial Convolutional Layer**: Die eerste convolutional layer wat die rou insetdata (bv. 'n beeld) verwerk en nuttig is om basiese features soos rande en teksture te identifiseer.
-- **Intermediate Convolutional Layers**: Daaropvolgende convolutional layers wat voortbou op die features wat deur die aanvanklike laag geleer is, waardeur die netwerk meer komplekse patrone en representasies kan leer.
-- **Final Convolutional Layer**: Die laaste convolutional layers voor die fully connected layers, wat hoëvlak-features vaslê en die data vir classification voorberei.
+Binne ’n CNN **`Convolutional Layers`** kan ons ook onderskei tussen:
+- **Aanvanklike konvolusielaag**: Die eerste konvolusielaag wat die rou insetdata (bv. ’n beeld) verwerk en nuttig is om basiese kenmerke soos rande en teksture te identifiseer.
+- **Tussenliggende konvolusielae**: Daaropvolgende konvolusielae wat voortbou op die kenmerke wat die aanvanklike laag geleer het, sodat die netwerk meer komplekse patrone en voorstellings kan aanleer.
+- **Finale konvolusielaag**: Die laaste konvolusielae voor die volledig gekoppelde lae, wat hoëvlak-kenmerke vasvang en die data vir klassifikasie voorberei.
 
 > [!TIP]
-> CNNs is besonder doeltreffend vir image classification-, object detection- en image segmentation-take vanweë hul vermoë om ruimtelike hiërargieë van features in roosteragtige data aan te leer en die aantal parameters deur weight sharing te verminder.
-> Boonop werk hulle beter met data wat die feature locality-prinsipe ondersteun, waar naburige data (pixels) meer waarskynlik met mekaar verband hou as verafgeleë pixels, wat moontlik nie die geval is vir ander tipes data soos teks nie.
-> Let verder daarop dat CNNs selfs komplekse features sal kan identifiseer, maar nie enige ruimtelike konteks sal kan toepas nie; dit beteken dat dieselfde feature wat in verskillende dele van die beeld gevind word, dieselfde sal wees.
+> CNN’s is besonder doeltreffend vir beeldklassifikasie, voorwerpopsporing en beeldsegmentering, omdat hulle ruimtelike hiërargieë van kenmerke in roosteragtige data kan aanleer en die aantal parameters deur gewigdeling kan verminder.
+> Boonop, werk hulle beter met data wat die beginsel van kenmerklokaliteit ondersteun, waar aangrensende data (pixels) waarskynliker verwant is as pixels wat ver van mekaar af is; dit is dalk nie die geval vir ander soorte data soos teks nie.
+> Verder, let daarop dat CNN’s selfs komplekse kenmerke kan identifiseer, maar nie ruimtelike konteks kan toepas nie. Dit beteken dat dieselfde kenmerk, waar dit ook al in verskillende dele van die beeld voorkom, dieselfde sal wees.
 
-### <span class="translation-source-anchor" id="example-defining-a-cnn"></span>Voorbeeld van 'n CNN-definisie
+### <span class="translation-source-anchor" id="example-defining-a-cnn"></span>Voorbeeld van die definisie van ’n CNN
 
-*Hier sal jy 'n beskrywing vind van hoe om 'n Convolutional Neural Network (CNN) in PyTorch te definieer wat met 'n batch RGB-beelde as dataset van grootte 48x48 begin en convolutional layers en maxpool gebruik om features te onttrek, gevolg deur fully connected layers vir classification.*
+*Hier vind jy ’n beskrywing van hoe om ’n konvolusionele neurale netwerk (CNN) in PyTorch te definieer. Die netwerk begin met ’n bondel RGB-beelde as ’n datastel van grootte 48x48 en gebruik konvolusielae en maksimumpoeling om kenmerke te onttrek, gevolg deur volledig gekoppelde lae vir klassifikasie.*
 
-So kan jy 1 convolutional layer in PyTorch definieer: `self.conv1 = nn.Conv2d(in_channels=3, out_channels=32, kernel_size=3, padding=1)`.
+So kan jy 1 konvolusielaag in PyTorch definieer: `self.conv1 = nn.Conv2d(in_channels=3, out_channels=32, kernel_size=3, padding=1)`.
 
-- `in_channels`: Aantal insetkanale. In die geval van RGB-beelde is dit 3 (een vir elke kleurkanaal). As jy met grayscale-beelde werk, sal dit 1 wees.
+- `in_channels`: Aantal insetkanale. Vir RGB-beelde is dit 3 (een vir elke kleurkanaal). As jy met grysskaalbeelde werk, is dit 1.
 
-- `out_channels`: Aantal uitsetkanale (filters) wat die convolutional layer sal leer. Dit is 'n hyperparameter wat jy volgens jou modelargitektuur kan aanpas.
+- `out_channels`: Aantal uitsetkanale (filters) wat die konvolusielaag sal aanleer. Dit is ’n hiperparameter wat jy volgens jou modelargitektuur kan aanpas.
 
-- `kernel_size`: Grootte van die convolutional filter. 'n Algemene keuse is 3x3, wat beteken dat die filter 'n 3x3-area van die insetbeeld sal dek. Dit is soos 'n 3×3×3-kleurstempel wat gebruik word om die out_channels uit die in_channels te genereer:
-  1. Plaas daardie 3×3×3-stempel op die boonste linkerhoek van die beeldkubus.
-  2. Vermenigvuldig elke gewig met die pixel daaronder, tel hulle almal bymekaar, tel bias by → jy kry een getal.
-  3. Skryf daardie getal by posisie (0, 0) in 'n leë kaart.
-  4. Skuif die stempel een pixel na regs (stride = 1) en herhaal totdat jy 'n volledige 48×48-rooster gevul het.
+- `kernel_size`: Grootte van die konvolusiefilter. ’n Algemene keuse is 3x3, wat beteken dat die filter ’n area van 3x3 van die insetbeeld dek. Dit is soos ’n 3×3×3-kleurstempel wat gebruik word om die out_channels uit die in_channels te genereer:
+  1. Plaas die 3×3×3-stempel op die boonste linkerhoek van die beeldkubus.
+  2. Vermenigvuldig elke gewig met die pixel daaronder, tel hulle almal bymekaar, en tel die afwyking by → jy kry een getal.
+  3. Skryf daardie getal op posisie (0, 0) in ’n leë kaart.
+  4. Skuif die stempel een pixel na regs (stride = 1) en herhaal totdat jy ’n volledige 48×48-rooster ingevul het.
 
-- `padding`: Aantal pixels wat aan elke kant van die inset gevoeg word. Padding help om die ruimtelike dimensies van die inset te behou, wat meer beheer oor die uitsetgrootte moontlik maak. Byvoorbeeld, met 'n 3x3-kernel en 'n 48x48-pixel-inset sal padding van 1 die uitsetgrootte dieselfde hou (48x48) ná die convolution-bewerking. Dit is omdat die padding 'n rand van 1 pixel rondom die insetbeeld voeg, wat die kernel toelaat om oor die rande te gly sonder om die ruimtelike dimensies te verklein.
+- `padding`: Aantal pixels wat by elke kant van die invoer gevoeg word. Padding help om die ruimtelike afmetings van die invoer te behou, wat meer beheer oor die uitvoergrootte moontlik maak. Byvoorbeeld, met ’n 3x3-kern en ’n invoer van 48x48 pixels, sal ’n padding van 1 die uitvoergrootte ná die konvolusiebewerking dieselfde hou (48x48). Dit is omdat die padding ’n rand van 1 pixel rondom die invoerbeeld byvoeg, sodat die kern oor die rande kan beweeg sonder om die ruimtelike afmetings te verklein.
 
-Die aantal trainable parameters in hierdie laag is dus:
-- (3x3x3 (kernel size) + 1 (bias)) x 32 (out_channels) = 896 trainable parameters.
+Die aantal opleibare parameters in hierdie laag is dan:
+- (3x3x3 (kerngrootte) + 1 (bias)) x 32 (out_channels) = 896 opleibare parameters.
 
-Let daarop dat 'n Bias (+1) per gebruikte kernel bygevoeg word, omdat die funksie van elke convolutional layer is om 'n lineêre transformasie van die inset te leer, wat deur die volgende vergelyking voorgestel word:
+Let daarop dat ’n bias (+1) bygevoeg word vir elke gebruikte kern, omdat die funksie van elke konvolusielaag is om ’n lineêre transformasie van die invoer te leer, wat deur die vergelyking voorgestel word:
 
 ```plaintext
 Y = f(W * X + b)
 ```
 
-waar die `W` die gewigmatriks is (die geleerde filters, 3x3x3 = 27 parameters), `b` die bias-vektor is wat +1 vir elke output channel is.
+waar `W` die gewigsmatriks is (die aangeleerde filters, 3x3x3 = 27 parameters), en `b` die biasvektor is, wat +1 vir elke uitvoerkanaal is.
 
-Let daarop dat die output van `self.conv1 = nn.Conv2d(in_channels=3, out_channels=32, kernel_size=3, padding=1)` ’n tensor van vorm `(batch_size, 32, 48, 48)` sal wees, omdat 32 die nuwe aantal gegenereerde channels van grootte 48x48 pixels is.
+Let daarop dat die uitvoer van `self.conv1 = nn.Conv2d(in_channels=3, out_channels=32, kernel_size=3, padding=1)` ’n tensor met vorm `(batch_size, 32, 48, 48)` sal wees, omdat 32 die nuwe aantal gegenereerde kanale van 48x48 pixels groot is.
 
-Daarna kan ons hierdie convolutional layer aan ’n ander convolutional layer koppel, soos volg: `self.conv2 = nn.Conv2d(in_channels=32, out_channels=64, kernel_size=3, padding=1)`.
+Dan kan ons hierdie konvolusielaag soos volg aan ’n ander konvolusielaag koppel: `self.conv2 = nn.Conv2d(in_channels=32, out_channels=64, kernel_size=3, padding=1)`.
 
-Dit sal die volgende byvoeg: (32x3x3 (kernel size) + 1 (bias)) x 64 (out_channels) = 18,496 trainable parameters en ’n output van vorm `(batch_size, 64, 48, 48)`.
+Dit voeg (32x3x3 (kerngrootte) + 1 (bias)) x 64 (out_channels) = 18,496 opleibare parameters en ’n uitvoer met vorm `(batch_size, 64, 48, 48)` by.
 
-Soos jy kan sien, **groei die aantal parameters vinnig met elke bykomende convolutional layer**, veral namate die aantal output channels toeneem.
+Soos jy kan sien, **groei die aantal parameters vinnig met elke bykomende konvolusielaag**, veral namate die aantal uitvoerkanale toeneem.
 
-Een opsie om die hoeveelheid data wat gebruik word te beheer, is om **max pooling** ná elke convolutional layer te gebruik. Max pooling verminder die ruimtelike dimensies van die feature maps, wat help om die aantal parameters en computational complexity te verminder terwyl belangrike features behou word.
+Een manier om die hoeveelheid gebruikte data te beheer, is om **maksimum-poelvorming** ná elke konvolusielaag te gebruik. Maksimum-poelvorming verklein die ruimtelike afmetings van die kenmerkkaarte, wat help om die aantal parameters en die berekeningskompleksiteit te verminder, terwyl belangrike kenmerke behou word.
 
-Dit kan verklaar word as: `self.pool1 = nn.MaxPool2d(kernel_size=2, stride=2)`. Dit dui basies aan dat ’n rooster van 2x2 pixels gebruik moet word en dat die maksimum waarde uit elke rooster geneem moet word om die grootte van die feature map met die helfte te verminder. Verder beteken `stride=2` dat die pooling-operasie 2 pixels op ’n slag sal beweeg; in hierdie geval voorkom dit enige oorvleueling tussen die pooling-areas.
+Dit kan soos volg verklaar word: `self.pool1 = nn.MaxPool2d(kernel_size=2, stride=2)`. Dit dui basies aan dat ’n rooster van 2x2 pixels gebruik moet word en dat die maksimum waarde uit elke rooster geneem moet word om die grootte van die kenmerkkaart met die helfte te verklein. Verder beteken `stride=2` dat die poelbewerking elke keer 2 pixels sal beweeg, wat in hierdie geval enige oorvleueling tussen die poelstreke voorkom.
 
-Met hierdie pooling layer sal die output-vorm ná die eerste convolutional layer `(batch_size, 64, 24, 24)` wees nadat `self.pool1` op die output van `self.conv2` toegepas is, wat die grootte tot 1/4 van die vorige layer verminder.
+Met hierdie poellaag sal die uitvoervorm ná die eerste konvolusielaag `(batch_size, 64, 24, 24)` wees nadat `self.pool1` op die uitvoer van `self.conv2` toegepas is, wat die grootte tot 1/4 van die vorige laag verklein.
 
 > [!TIP]
-> Dit is belangrik om ná die convolutional layers te pool om die ruimtelike dimensies van die feature maps te verminder. Dit help om die aantal parameters en computational complexity te beheer, terwyl dit die aanvanklike parameters laat leer om belangrike features te identifiseer.
->You can see the convolutions before a pooling layer as ’n manier om features uit die input data te onttrek (soos lyne en rande). Hierdie inligting sal steeds in die pooled output teenwoordig wees, maar die volgende convolutional layer sal nie die oorspronklike input data kan sien nie, slegs die pooled output, wat ’n verkleinde weergawe van die vorige layer met daardie inligting is.
->In die gewone volgorde: `Conv → ReLU → Pool` werk elke 2×2 pooling window nou met feature activations (“edge present / not”) eerder as met rou pixelintensiteite. Deur die sterkste activation te behou, word die mees opvallende bewyse inderdaad behou.
+> Dit is belangrik om ná die konvolusielae te poel om die ruimtelike afmetings van die kenmerkkaarte te verklein, wat help om die aantal parameters en berekeningskompleksiteit te beheer, terwyl die aanvanklike parameter belangrike kenmerke leer.
+>Jy kan die konvolusies voor ’n poellaag beskou as ’n manier om kenmerke uit die invoerdata (soos lyne, rande) te onttrek. Hierdie inligting sal steeds in die gepoelde uitvoer voorkom, maar die volgende konvolusielaag sal nie die oorspronklike invoerdata kan sien nie, slegs die gepoelde uitvoer, wat ’n verkleinde weergawe van die vorige laag met daardie inligting is.
+>In die gewone volgorde: `Conv → ReLU → Pool` werk elke 2×2-poelvenster nou met kenmerkaktiverings (“rand teenwoordig / nie”), eerder as rou pixelintensiteite. Om die sterkste aktivering te behou, beteken inderdaad dat die opvallendste bewys behoue bly.
 
-Daarna, nadat ons soveel convolutional en pooling layers bygevoeg het as wat nodig is, kan ons die output flatten om dit aan fully connected layers te voer. Dit word gedoen deur die tensor na ’n 1D-vektor vir elke sample in die batch te reshape:
+Nadat soveel konvolusie- en poellaaie as nodig bygevoeg is, kan ons die uitvoer plat maak om dit aan volledig gekoppelde lae te voer. Dit word gedoen deur die tensor na ’n 1D-vektor vir elke monster in die bondel te hervorm:
 
 ```python
 x = x.view(-1, 64*24*24)
 ```
 
-En met hierdie 1D-vektor met al die opleidingsparameters wat deur die vorige konvolusie- en pooling-lae gegenereer is, kan ons ’n volledig gekoppelde laag soos volg definieer:
+Met hierdie 1D-vektor, wat al die opleiparameters bevat wat deur die vorige konvolusie- en poellaaie gegenereer is, kan ons ’n volledig gekoppelde laag soos volg definieer:
 
 ```python
 self.fc1 = nn.Linear(64 * 24 * 24, 512)
 ```
 
-Wat die afgeplatte uitvoer van die vorige laag sal neem en dit na 512 hidden units sal karteer.
+Dit sal die platgemaakte uitvoer van die vorige laag neem en dit na 512 versteekte eenhede karteer.
 
-Let daarop hoe hierdie laag `(64 * 24 * 24 + 1 (bias)) * 512 = 3,221,504` trainable parameters bygevoeg het, wat ’n beduidende toename teenoor die convolutional layers is. Dit is omdat fully connected layers elke neuron in een laag aan elke neuron in die volgende laag koppel, wat tot ’n groot aantal parameters lei.
+Let op hoe hierdie laag `(64 * 24 * 24 + 1 (bias)) * 512 = 3,221,504` opleibare parameters bygevoeg het, wat ’n beduidende toename teenoor die konvolusielae is. Dit is omdat ten volle gekoppelde lae elke neuron in een laag met elke neuron in die volgende laag verbind, wat ’n groot aantal parameters tot gevolg het.
 
-Laastens kan ons ’n output layer byvoeg om die finale class logits te produseer:
+Laastens kan ons ’n uitvoerlaag byvoeg om die finale klaslogits te produseer:
 
 ```python
 self.fc2 = nn.Linear(512, num_classes)
 ```
 
-Dit sal `(512 + 1 (bias)) * num_classes` afrigbare parameters byvoeg, waar `num_classes` die aantal klasse in die klassifikasietaak is (bv. 43 vir die GTSRB-datastel).
+Dit sal `(512 + 1 (bias)) * num_classes` opleibare parameters byvoeg, waar `num_classes` die aantal klasse in die klassifikasietaak is (bv. 43 vir die GTSRB-datastel).
 
-Een laaste algemene praktyk is om ’n dropout layer voor die fully connected layers by te voeg om overfitting te voorkom. Dit kan soos volg gedoen word:
+Nog ’n algemene praktyk is om ’n dropout-laag voor die ten volle gekoppelde lae by te voeg om oorpassing te voorkom. Dit kan soos volg gedoen word:
 
 ```python
 self.dropout = nn.Dropout(0.5)
 ```
-Hierdie laag stel tydens opleiding lukraak ’n fraksie van die inseteenhede op nul, wat help om oorpassing te voorkom deur die afhanklikheid van spesifieke neurone te verminder.
+Hierdie laag stel lukraak ’n gedeelte van die invoereenhede tydens opleiding op nul, wat help om oorpassing te voorkom deur die afhanklikheid van spesifieke neurone te verminder.
 
-### CNN Kodevoorbeeld
+### <span class="translation-source-anchor" id="cnn-code-example"></span>CNN-kodevoorbeeld
 
 ```python
 import torch
@@ -238,23 +234,23 @@ class MY_NET(nn.Module):
         return x
 ```
 
-### CNN Code-opleidingsvoorbeeld
+### <span class="translation-source-anchor" id="cnn-code-training-example"></span>CNN-kode-opleidingsvoorbeeld
 
-Die volgende code sal sommige opleidingsdata skep en die `MY_NET`-model wat hierbo gedefinieer is, oplei. Sommige interessante waardes om op te let:
+Die volgende kode sal opleidingsdata skep en die `MY_NET`-model wat hierbo gedefinieer is, oplei. Hier is ’n paar interessante waardes om op te let:
 
-- `EPOCHS` is die aantal kere wat die model die volledige datastel tydens opleiding sal sien. As EPOCH te klein is, leer die model moontlik nie genoeg nie; as dit te groot is, kan dit oorfit.
-- `LEARNING_RATE` is die stapgrootte vir die optimizer. ’n Klein learning rate kan tot stadige konvergensie lei, terwyl ’n groot een die optimale oplossing kan oorskiet en konvergensie kan voorkom.
-- `WEIGHT_DECAY` is ’n regularization-term wat help om overfitting te voorkom deur groot gewigte te penaliseer.
+- `EPOCHS` is die aantal kere wat die model die hele datastel tydens opleiding sal deurloop. As EPOCH te klein is, leer die model dalk nie genoeg nie; as dit te groot is, kan die model oorpas.
+- `LEARNING_RATE` is die stapgrootte vir die optimaliseerder. ’n Klein leertempo kan tot stadige konvergensie lei, terwyl ’n groot leertempo die optimale oplossing kan oorskiet en konvergensie kan verhoed.
+- `WEIGHT_DECAY` is ’n regulariseringsterm wat help om oorpassing te voorkom deur groot gewigte te penaliseer.
 
-Wat die training loop betref, is hier interessante inligting om te ken:
-- Die `criterion = nn.CrossEntropyLoss()` is die loss function wat vir multi-class classification-take gebruik word. Dit kombineer softmax-activation en cross-entropy-loss in ’n enkele funksie, wat dit geskik maak vir die opleiding van modelle wat class logits uitvoer.
-    - As daar van die model verwag word om ander soorte outputs te lewer, soos binary classification of regression, sal ons ander loss functions gebruik, soos `nn.BCEWithLogitsLoss()` vir binary classification of `nn.MSELoss()` vir regression.
-- Die `optimizer = optim.Adam(model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY)` initialiseer die Adam optimizer, wat ’n gewilde keuse vir die opleiding van deep learning-modelle is. Dit pas die learning rate vir elke parameter aan gebaseer op die eerste en tweede momente van die gradients.
-    - Ander optimizers, soos `optim.SGD` (Stochastic Gradient Descent) of `optim.RMSprop`, kan ook gebruik word, afhangend van die spesifieke vereistes van die opleidingstaak.
-- Die `model.train()`-metode stel die model in training mode, sodat lae soos dropout en batch normalization tydens opleiding anders as tydens evaluering optree.
-- `optimizer.zero_grad()` verwyder die gradients van alle geoptimaliseerde tensors voordat die backward pass uitgevoer word. Dit is nodig omdat gradients by verstek in PyTorch ophoop. Indien dit nie verwyder word nie, sal gradients van vorige iterasies by die huidige gradients gevoeg word, wat tot verkeerde updates lei.
-- `loss.backward()` bereken die gradients van die loss ten opsigte van die modelparameters, wat vervolgens deur die optimizer gebruik word om die gewigte by te werk.
-- `optimizer.step()` werk die modelparameters by gebaseer op die berekende gradients en die learning rate.
+Wat die opleidingslus betref, is hier ’n paar interessante dinge om te weet:
+- Die `criterion = nn.CrossEntropyLoss()` is die verliesfunksie wat vir multiklas-klassifikasietake gebruik word. Dit kombineer softmax-aktivering en kruis-entropieverlies in ’n enkele funksie, wat dit geskik maak vir die opleiding van modelle wat klaslogits uitvoer.
+    - As daar van die model verwag word om ander soorte uitvoer te lewer, soos binêre klassifikasie of regressie, sal ons ander verliesfunksies gebruik, soos `nn.BCEWithLogitsLoss()` vir binêre klassifikasie of `nn.MSELoss()` vir regressie.
+- Die `optimizer = optim.Adam(model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY)` initialiseer die Adam-optimaliseerder, wat ’n gewilde keuse is vir die opleiding van diepleermodelle. Dit pas die leertempo vir elke parameter aan op grond van die eerste en tweede momente van die gradiënte.
+    - Ander optimaliseerders soos `optim.SGD` (stogastiese gradiëntafsakking) of `optim.RMSprop` kan ook gebruik word, afhangend van die spesifieke vereistes van die opleidingstaak.
+- Die `model.train()`-metode stel die model in opleidingsmodus, waardeur lae soos dropout en bondelnormalisering tydens opleiding anders as tydens evaluering optree.
+- `optimizer.zero_grad()` maak die gradiënte van alle geoptimaliseerde tensors skoon voor die terugwaartse deurloop. Dit is nodig omdat gradiënte by verstek in PyTorch opbou. As hulle nie skoongemaak word nie, word gradiënte van vorige iterasies by die huidige gradiënte gevoeg, wat tot verkeerde opdaterings lei.
+- `loss.backward()` bereken die gradiënte van die verlies ten opsigte van die modelparameters, wat die optimaliseerder dan gebruik om die gewigte by te werk.
+- `optimizer.step()` werk die modelparameters by op grond van die berekende gradiënte en die leertempo.
 
 ```python
 import torch, torch.nn.functional as F
@@ -393,54 +389,54 @@ print("Confusion matrix (rows = true, cols = pred):")
 print(confusion_matrix(labels_all, preds_all))
 ```
 
-## Herhalende neurale netwerke (RNN's) <sup>[[3]](#references)</sup>
+## <span class="translation-source-anchor" id="recurrent-neural-networks-rnns-3"></span>Rekurrente neurale netwerke (RNN’s) <sup>[[3]](#references)</sup>
 
-Herhalende neurale netwerke (RNN's) is 'n klas neurale netwerke wat ontwerp is vir die verwerking van opeenvolgende data, soos tydreekse of natuurlike taal. Anders as tradisionele feedforward-neurale netwerke, het RNN's verbindings wat na hulself teruglus, sodat hulle 'n versteekte toestand kan behou wat inligting oor vorige insette in die reeks vaslê.
+Rekurrente neurale netwerke (RNN’s) is ’n klas neurale netwerke wat ontwerp is om sekwensiële data, soos tydreekse of natuurlike taal, te verwerk. Anders as tradisionele toevoervoortplantende neurale netwerke, het RNN’s verbindings wat na hulself teruglus, sodat hulle ’n versteekte toestand kan behou wat inligting oor vorige insette in die reeks vasvang.
 
-Die hoofkomponente van RNN's sluit in:
-- **Herhalende lae**: Hierdie lae verwerk invoerreekse een tydstap op 'n slag en werk hul versteekte toestand by op grond van die huidige invoer en die vorige versteekte toestand. Dit stel RNN's in staat om temporele afhanklikhede in die data aan te leer.
-- **Versteekte toestand**: Die versteekte toestand is 'n vektor wat die inligting van vorige tydstappe opsom. Dit word by elke tydstap opgedateer en word gebruik om voorspellings vir die huidige invoer te maak.
-- **Uitsetlaag**: Die uitsetlaag lewer die finale voorspellings op grond van die versteekte toestand. In baie gevalle word RNN's gebruik vir take soos taalmodellering, waar die uitset 'n waarskynlikheidsverdeling oor die volgende woord in 'n reeks is.
+Die hoofkomponente van RNN'e sluit in:
+- **Herhalende lae**: Hierdie lae verwerk invoerreekse een tydstap op ’n slag en werk hul versteekte toestand by op grond van die huidige invoer en die vorige versteekte toestand. Dit stel RNN'e in staat om tydsafhanklikhede in die data te leer.
+- **Versteekte toestand**: Die versteekte toestand is ’n vektor wat die inligting van vorige tydstappe opsom. Dit word by elke tydstap bygewerk en gebruik om voorspellings vir die huidige invoer te maak.
+- **Uitvoerlaag**: Die uitvoerlaag lewer die finale voorspellings op grond van die versteekte toestand. In baie gevalle word RNN'e gebruik vir take soos taalmodellering, waar die uitvoer ’n waarskynlikheidsverdeling oor die volgende woord in ’n reeks is.
 
-Byvoorbeeld, in 'n taalmodel verwerk die RNN 'n reeks woorde, byvoorbeeld, "The cat sat on the", en voorspel die volgende woord op grond van die konteks wat deur die vorige woorde verskaf word, in hierdie geval, "mat".
+Byvoorbeeld, in ’n taalmodel verwerk die RNN ’n reeks woorde, byvoorbeeld “The cat sat on the”, en voorspel die volgende woord op grond van die konteks wat deur die vorige woorde verskaf word—in hierdie geval, “mat”.
 
-### Long Short-Term Memory (LSTM) en Gated Recurrent Unit (GRU) <sup>[[3]](#references)</sup>
+### <span class="translation-source-anchor" id="long-short-term-memory-lstm-and-gated-recurrent-unit-gru-3"></span>Langkorttermyngeheue (LSTM) en omheinde herhalende eenheid (GRU) <sup>[[3]](#references)</sup>
 
-RNN's is besonder doeltreffend vir take wat opeenvolgende data behels, soos taalmodellering, masjienvertaling en spraakherkenning. Hulle kan egter sukkel met **langafstandafhanklikhede weens kwessies soos verdwynnende gradiënte**.
+RNN'e is veral doeltreffend vir take wat opeenvolgende data behels, soos taalmodellering, masjienvertaling en spraakherkenning. Hulle kan egter sukkel met **langafstandafhanklikhede weens probleme soos verdwynende gradiënte**.
 
-Om dit aan te spreek, is gespesialiseerde argitekture soos Long Short-Term Memory (LSTM) en Gated Recurrent Unit (GRU) ontwikkel. Hierdie argitekture stel hekmeganismes bekend wat die vloei van inligting beheer, sodat hulle langafstandafhanklikhede doeltreffender kan vaslê.
+Om dit aan te spreek, is gespesialiseerde argitekture soos langkorttermyngeheue (LSTM) en omheinde herhalende eenheid (GRU) ontwikkel. Hierdie argitekture voeg hekmeganismes by wat die vloei van inligting beheer, sodat hulle langafstandafhanklikhede doeltreffender kan vasvang.
 
-- **LSTM**: LSTM-netwerke gebruik drie hekke (insethek, vergeethek en uitsethek) om die vloei van inligting in en uit die seltoestand te reguleer, wat hulle in staat stel om inligting oor lang reekse heen te onthou of te vergeet. Die insethek beheer hoeveel nuwe inligting bygevoeg moet word op grond van die invoer en die vorige versteekte toestand; die vergeethek beheer hoeveel inligting weggegooi moet word. Deur die insethek en die vergeethek te kombineer, kry ons die nuwe toestand. Laastens kry ons ook die nuwe versteekte toestand deur die nuwe seltoestand met die inset en die vorige versteekte toestand te kombineer.
-- **GRU**: GRU-netwerke vereenvoudig die LSTM-argitektuur deur die inset- en vergeethekke in 'n enkele opdateringshek te kombineer, wat hulle rekenaarmatig doeltreffender maak terwyl hulle steeds langafstandafhanklikhede vaslê.
+- **LSTM**: LSTM-netwerke gebruik drie hekke (invoerhek, vergeethek en uitvoerhek) om die vloei van inligting in en uit die seltoestand te reguleer, wat hulle in staat stel om inligting oor lang reekse te onthou of te vergeet. Die invoerhek beheer hoeveel nuwe inligting bygevoeg moet word op grond van die invoer en die vorige versteekte toestand; die vergeethek beheer hoeveel inligting weggegooi moet word. Deur die invoerhek en die vergeethek te kombineer, kry ons die nuwe toestand. Laastens kry ons ook die nuwe versteekte toestand deur die nuwe seltoestand met die invoer en die vorige versteekte toestand te kombineer.
+- **GRU**: GRU-netwerke vereenvoudig die LSTM-argitektuur deur die invoer- en vergeethekke in ’n enkele bywerkingshek te kombineer. Dit maak hulle rekenaarmatig doeltreffender, terwyl hulle steeds langafstandafhanklikhede vasvang.
 
-## LLM's (Groottaalmodelle)
+## <span class="translation-source-anchor" id="llms-large-language-models"></span>LLM'e (groot taalmodelle)
 
-Groottaalmodelle (LLM's) is 'n soort deep learning-model wat spesifiek ontwerp is vir natuurliketaalverwerkingstake. Hulle word op groot hoeveelhede teksdata opgelei en kan mensagtige teks genereer, vrae beantwoord, tale vertaal en verskeie ander taalverwante take uitvoer.
-LLM's is tipies gebaseer op transformer-argitekture, wat selfaandagmeganismes gebruik om verhoudings tussen woorde in 'n reeks vas te lê, sodat hulle konteks kan verstaan en samehangende teks kan genereer.
+Groot taalmodelle (LLM'e) is ’n soort diepleermodel wat spesifiek ontwerp is vir take in natuurliketaalverwerking. Hulle word op enorme hoeveelhede teksdata opgelei en kan mensagtige teks genereer, vrae beantwoord, tale vertaal en verskeie ander taalverwante take uitvoer.
+LLM'e is tipies op transformatorargitekture gebaseer, wat selfaandagmeganismes gebruik om verwantskappe tussen woorde in ’n reeks vas te vang, sodat hulle konteks kan verstaan en samehangende teks kan genereer.
 
-### Transformer-argitektuur <sup>[[4]](#references)</sup>
-Die transformer-argitektuur is die grondslag van baie LLM's. Dit bestaan uit 'n enkodeerder-dekodeerderstruktuur, waar die enkodeerder die invoerreeks verwerk en die dekodeerder die uitsetreeks genereer. Die belangrikste komponente van die transformer-argitektuur sluit in:
-- **Selfaandagmeganisme**: Hierdie meganisme stel die model in staat om die belangrikheid van verskillende woorde in 'n reeks te weeg wanneer representasies gegenereer word. Dit bereken aandagtellings op grond van die verhoudings tussen woorde, sodat die model op relevante konteks kan fokus.
-- **Multi-Head Attention**: Hierdie komponent stel die model in staat om veelvuldige verhoudings tussen woorde vas te lê deur verskeie aandagkoppe te gebruik, wat elkeen op verskillende aspekte van die invoer fokus.
-- **Posisionele enkodering**: Aangesien transformers nie 'n ingeboude begrip van woordorde het nie, word posisionele enkodering by die invoer-inbeddings gevoeg om inligting oor die posisie van woorde in die reeks te verskaf.
+### <span class="translation-source-anchor" id="transformer-architecture-4"></span>Transformatorargitektuur <sup>[[4]](#references)</sup>
+Die transformatorargitektuur vorm die grondslag van baie LLM'e. Dit bestaan uit ’n enkodeerder-dekodeerderstruktuur, waar die enkodeerder die invoerreeks verwerk en die dekodeerder die uitvoerreeks genereer. Die sleutelkomponente van die transformatorargitektuur sluit in:
+- **Selfaandagmeganisme**: Hierdie meganisme stel die model in staat om die belangrikheid van verskillende woorde in ’n reeks te weeg wanneer dit voorstellings genereer. Dit bereken aandagtellings op grond van die verwantskappe tussen woorde, sodat die model op relevante konteks kan fokus.
+- **Multi-kopaandag**: Hierdie komponent stel die model in staat om verskeie verwantskappe tussen woorde vas te vang deur verskeie aandagkoppe te gebruik, wat elkeen op verskillende aspekte van die invoer fokus.
+- **Posisionele enkodering**: Aangesien transformators nie ’n ingeboude begrip van woordorde het nie, word posisionele enkodering by die invoerinbeddings gevoeg om inligting oor die posisie van woorde in die reeks te verskaf.
 
-## Diffusiemodelle <sup>[[5]](#references)</sup>
-Diffusiemodelle is 'n klas generatiewe modelle wat leer om data te genereer deur 'n diffusi proses te simuleer. Hulle is besonder doeltreffend vir take soos beeldgenerering en het die afgelope jare gewild geword.
-Diffusiemodelle werk deur 'n eenvoudige geraasverspreiding geleidelik in 'n komplekse dataverspreiding te omskep deur 'n reeks diffusiestappe. Die belangrikste komponente van diffusiemodelle sluit in:
-- **Voorwaartse diffusi proses**: Hierdie proses voeg geleidelik geraas by die data en omskep dit in 'n eenvoudige geraasverspreiding. Die voorwaartse diffusi proses word tipies deur 'n reeks geraasvlakke gedefinieer, waar elke vlak met 'n spesifieke hoeveelheid geraas ooreenstem wat by die data gevoeg word.
-- **Omgekeerde diffusi proses**: Hierdie proses leer om die voorwaartse diffusi proses om te keer en die data geleidelik van geraas te ontslae te raak om monsters uit die teikenverspreiding te genereer. Die omgekeerde diffusi proses word opgelei met behulp van 'n verliesfunksie wat die model aanmoedig om die oorspronklike data uit raserige monsters te rekonstrueer.
+## <span class="translation-source-anchor" id="diffusion-models-5"></span>Diffusiemodelle <sup>[[5]](#references)</sup>
+Diffusiemodelle is ’n klas generatiewe modelle wat leer om data te genereer deur ’n diffusieproses te simuleer. Hulle is besonder doeltreffend vir take soos beeldgenerering en het die afgelope paar jaar gewild geword.
+Diffusiemodelle werk deur ’n eenvoudige geraasverspreiding geleidelik in ’n komplekse dataverspreiding te omskep deur ’n reeks diffusie-stappe. Die belangrikste komponente van diffusiemodelle sluit in:
+- **Voorwaartse diffusieproses**: Hierdie proses voeg geleidelik geraas by die data en omskep dit in ’n eenvoudige geraasverspreiding. Die voorwaartse diffusieproses word tipies gedefinieer deur ’n reeks geraasvlakke, waar elke vlak ooreenstem met ’n spesifieke hoeveelheid geraas wat by die data gevoeg word.
+- **Omgekeerde diffusieproses**: Hierdie proses leer om die voorwaartse diffusieproses om te keer en die data geleidelik te ontgeraas om monsters uit die teikenverspreiding te genereer. Die omgekeerde diffusieproses word opgelei met behulp van ’n verliesfunksie wat die model aanmoedig om die oorspronklike data uit raserige monsters te rekonstrueer.
 
-Daarbenewens volg diffusiemodelle tipies hierdie stappe om 'n beeld uit 'n teksaanwysing te genereer:
-1. **Teksenkodering**: Die teksaanwysing word met behulp van 'n teksenkodeerder (bv. 'n transformer-gebaseerde model) in 'n latente representasie geënkodeer. Hierdie representasie vang die semantiese betekenis van die teks vas.
-2. **Geraasmonsterneming**: 'n Ewekansige geraasvektor word uit 'n Gaussiese verspreiding gemonster.
-3. **Diffusiestappe**: Die model pas 'n reeks diffusiestappe toe en omskep die geraasvektor geleidelik in 'n beeld wat met die teksaanwysing ooreenstem. Elke stap behels die toepassing van aangeleerde transformasies om die geraas uit die beeld te verwyder.
+Om ’n beeld uit ’n teksaanwysing te genereer, volg diffusiemodelle gewoonlik die volgende stappe:
+1. **Teksenkodering**: Die teksaanwysing word met behulp van ’n teksenkodeerder (bv. ’n transformatorgebaseerde model) in ’n latente voorstelling geënkodeer. Hierdie voorstelling vang die semantiese betekenis van die teks vas.
+2. **Geraasmonsterneming**: ’n Ewekansige geraasvektor word uit ’n Gaussiese verspreiding getrek.
+3. **Diffusiestappe**: Die model pas ’n reeks diffusiestappe toe en omskep die geraasvektor geleidelik in ’n beeld wat met die teksaanwysing ooreenstem. Elke stap behels die toepassing van aangeleerde transformasies om die beeld te ontgeraas.
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
 - [1] [PyTorch - Tutoriaal oor neurale netwerke](https://docs.pytorch.org/tutorials/beginner/blitz/neural_networks_tutorial.html)
 - [2] [PyTorch - Conv2d](https://docs.pytorch.org/docs/stable/generated/torch.nn.Conv2d.html)
 - [3] [PyTorch - LSTM](https://docs.pytorch.org/docs/stable/generated/torch.nn.LSTM.html)
-- [4] [PyTorch - Transformer](https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html)
-- [5] [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239)
+- [4] [PyTorch - Transformator](https://docs.pytorch.org/docs/stable/generated/torch.nn.Transformer.html)
+- [5] [Probabilistiese diffusiemodelle vir geraasverwydering](https://arxiv.org/abs/2006.11239)
 
 {{#include ../banners/hacktricks-training.md}}

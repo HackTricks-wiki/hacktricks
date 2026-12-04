@@ -1,39 +1,40 @@
-# Capture-weerstandige gemagtigde veldnodes
+# <span class="translation-source-anchor" id="capture-resilient-authorized-field-nodes"></span>Vaslegging-weerstandige gemagtigde veldnodusse
 
 {{#include ../banners/hacktricks-training.md}}
 
-'n Raspberry Pi, mini-PC, travel router of sellulêre toestel op die perseel kan aan 'n gemagtigde red team 'n volhoubare uitkykpunt bied. Dit is ook 'n waarskynlike punt van ontdekking, diefstal en attribution. Die regte ontwerpdoelwit is dus **stabiele, beheerde toegang met min authority op die veldnode**, nie 'n onnaspeurbare implant nie.
+’n Raspberry Pi, mini-rekenaar, reisroeteerder of sellulêre toestel op die perseel kan ’n gemagtigde rooispan ’n volhoubare uitkykpunt bied. Dit is ook ’n waarskynlike punt van ontdekking, diefstal en toeskrywing. Die regte ontwerpdoelwit is dus **stabiele, beheerde toegang met min gesag op die veldnodus**, nie ’n onopspoorbare implantaat nie.
 
-Hierdie gids is slegs van toepassing op toerusting wat met die perseeleienaar se skriftelike toestemming geplaas word. 'n Koffiewinkel, buurman, hotel of gedeelde gebou is nie binne omvang bloot omdat sy netwerk bereikbaar is nie. Moenie hardeware in 'n venue plaas wat nie toestemming gegee het nie, 'n captive portal omseil, iemand anders se credentials gebruik, met monitoring inmeng of probeer om evidence uit te wis nadat dit ontdek is nie.
+Hierdie gids is slegs van toepassing op toerusting wat met die skriftelike magtiging van die perseeleienaar geplaas word. ’n Koffiewinkel, buurman, hotel of gedeelde gebou val nie binne die omvang bloot omdat sy netwerk bereikbaar is nie. Moenie hardeware in ’n venue plaas sonder toestemming nie, ’n gevangeportaal omseil nie, iemand anders se geloofsbriewe gebruik nie, met monitering inmeng nie, of probeer om bewyse uit te wis nadat die toestel ontdek is nie.
 
 {% hint style="warning" %}
-Daar is geen betroubare “leave no traces”-instelling nie. Radio association-, DHCP/NAT-, carrier-, kamera-, aankoop-, toestel-, provider-, controller- en destination-rekords kan die toestel oorleef. 'n Aanspreeklike red team verwyder eerder **persoonlike en onverwante secrets** van die node, behou beskermde attribution aan die controller-kant en maak dit goedkoop om 'n capture te beperk.
+Daar is geen betroubare instelling vir “laat geen spore nie”. Rekords van radiokoppeling, DHCP/NAT, diensverskaffers, kameras, aankope, toestelle, verskaffers, beheerders en bestemmings kan die toestel oorleef. ’n Verantwoordbare rooispan verwyder eerder **persoonlike en onverwante geheime** van die nodus, behou beskermde toeskrywingsinligting aan die beheerderkant en maak dit goedkoop om ’n vaslegging in te perk.
 {% endhint %}
 
-## Voor- en nadele
+## <span class="translation-source-anchor" id="pros-and-cons"></span>Voor- en nadele
 
-**Voordele:** realistiese interne of target-adjacent bron; stabiele hoëspoed-testing; valideer NAC, egress, fisiese inventory en SOC-dekking; kan voortgaan ondanks veranderinge aan die operator se address; begrensde toegang kan sentraal herroep word.
+**Voordele:** ’n realistiese interne of teiken-aangrensende bron; stabiele hoëspoedtoetsing; bekragtig NAC, uitgaande verkeer, fisiese inventaris en SOC-dekking; kan voortgaan wanneer operateuradresse verander; toegang binne perke kan sentraal herroep word.
 
-**Nadele:** fisiese plasing skep sterk evidence; verlies kan device credentials, network profiles en versamelde data blootstel; herhaalde control traffic is detecteerbaar; krag, portals en radioveranderinge benadeel reliability; 'n breë tunnel kan 'n onbeheerde pivot word.
+**Nadele:** fisiese plasing skep sterk bewyse; verlies kan toestelbewyse, netwerkprofiele en versamelde data blootlê; herhaalde beheerverkeer kan opgespoor word; krag, portale en radioveranderinge benadeel betroubaarheid; ’n breë tonnel kan ’n onbeheerde springpunt word.
 
-## Threat model en ontwerp-invariante
+## <span class="translation-source-anchor" id="threat-model-and-design-invariants"></span>Bedreigingsmodel en ontwerp-invariante
 
-Aanvaar dat 'n vinder storage kan verwyder, firmware kan inspekteer, elke software-held secret kan kopieer, latere netwerkgedrag kan waarneem en die toestel aan die kliënt of wetstoepassing kan oorhandig. Full-disk encryption beskerm 'n afgeskakelde toestel slegs binne sy verklaarde threat model; 'n lopende, ontsluite node en keys wat aan memory vrygestel is, is verskillende gevalle.
+Aanvaar dat iemand wat die toestel vind, die berging kan verwyder, firmware kan ondersoek, elke geheim wat deur sagteware gehou word kan kopieer, latere netwerkgedrag kan waarneem en die toestel aan die kliënt of wetstoepassing kan oorhandig. Volskyf-enkripsie beskerm ’n afgeskakelde toestel slegs binne sy vermelde bedreigingsmodel; ’n lopende, ontsluite nodus en sleutels wat na geheue vrygestel is, is verskillende gevalle.
 
 | Invariant | Praktiese gevolg |
 |---|---|
-| Geen direkte operator-to-node-identiteit nie | Operator meld aan by die organisasie se gateway; die node het 'n ander device identity |
-| Geen persoonlike workstation-materiaal nie | Geen persoonlike SSH key, browser profile, email, password manager, phone pairing of cloud CLI cache nie |
-| Geen controller master secret nie | Een node kan nie 'n ander node enroll, policy verander of ander engagements decrypt nie |
-| Slegs outbound en beperk | Die veldnetwerk aanvaar geen management listener nie; die node bereik slegs benoemde rendezvous/update/time-dienste |
-| Kortstondige, begrensde authority | Elke credential het een device, audience, service, expiry en onmiddellike revocation path |
-| Minimum plaaslike data | Results word na die controller gestroom; caches is encrypted, met beperkte size/TTL en nie-authoritatief |
-| Controller accountability oorleef capture | Asset-to-engagement mapping, approvals, operator access en commands word sentraal gestoor en access-controlled |
-| Verlies stop werk | Discovery of onverklaarde state change aktiveer stop, revoke, notify en evidence preservation—nie remote destruction nie |
+| Geen direkte identiteit tussen operateur en nodus nie | Die operateur meld by die organisasie se poort aan; die nodus het ’n ander toestelidentiteit |
+| Geen materiaal van ’n persoonlike werkstasie nie | Geen persoonlike SSH-sleutel, blaaierprofiel, e-pos, wagwoordbestuurder, foonparing of wolk-CLI-kas nie |
+| Geen meestersleutel van die beheerder nie | Een nodus kan nie ’n ander een registreer, beleid verander of ander opdragte se data dekripteer nie |
+| Slegs uitgaande verkeer en beperk | Die veldnetwerk aanvaar geen bestuursluisteraar nie; die nodus bereik slegs benoemde rendezvous-, opdaterings- en tydsdienste |
+| Kortlewende, afgebakende magtiging | Elke geloofsbrief is gekoppel aan een toestel, gehoor, diens en vervaldatum, en het ’n onmiddellike herroepingsroete |
+| Minimale plaaslike data | Resultate word na die beheerder gestroom; kasgeheues is geënkripteer, beperk volgens grootte en TTL, en nie gesaghebbend nie |
+| Beheerder-aanspreeklikheid bly behoue ná vaslegging | Bate-na-opdrag-kartering, goedkeurings, operateurtoegang en opdragte word sentraal gestoor en toegangbeheer toegepas |
+| Verlies staak die werk | Ontdekking of ’n onverklaarde toestandsverandering lei tot staking, herroeping, kennisgewing en bewaring van bewyse—nie afstandvernietiging nie |
 
-NIST se IoT-baseline groepeer device identification, configuration, data protection, logical access, secure software update en cybersecurity-state awareness as kernvermoëns. Dit behandel spesifiek state awareness en off-device event records as ondersteuning vir compromise-ondersoeke.<sup>[[1]](#references)</sup>
+NIST se IoT-basislyn groepeer toestelidentifikasie, konfigurasie, databeskerming, logiese toegang, veilige sagteware-opdatering en bewustheid van kuberveiligheidstoestand as kernvermoëns. Dit beskou toestandsbewustheid en gebeurtenisrekords buite die toestel spesifiek as ondersteuning vir kompromie-ondersoek.<sup>[[1]](#references)</sup>
 
-## Verwysingsargitektuur
+## <span class="translation-source-anchor" id="reference-architecture"></span>Verwysingsargitektuur
+
 ```text
 operator workstation
   |  phishing-resistant MFA; named user; no field-device key
@@ -45,55 +46,59 @@ rendezvous/broker <==== outbound mTLS or WireGuard ==== field node
   |                                                     |-- approved site Wi-Fi/Ethernet
   +---- allowlisted owned test services                 +-- organization cellular fallback
 ```
-Die gateway moet weet watter benoemde operator watter benoemde device bereik het. Die veldnode benodig slegs 'n device credential vir die rendezvous. Dit leer nooit die operator se bronadres of authentication secret nie, en die operator kopieer nooit 'n private management key daarheen nie. Dit verminder die persoonlike skakel wat **uit die field storage** herwin kan word sonder om oefening-accountability te vernietig.
 
-Vir 'n groter vloot kan 'n workload-identity-stelsel kortlewende X.509-identiteite uitreik en keys outomaties roteer. SPIFFE beveel X.509 SVIDs aan waar moontlik en beskryf kort leeftye en gereelde rotasie as maatreëls wat blootstelling aan key compromise beperk.<sup>[[2]](#references)</sup> 'n Klein span kan dieselfde eienskappe met 'n private CA en geoutomatiseerde per-device certificates toepas; dit is nie nodig om SPIRE te installeer net om aan die patroon te voldoen nie.
+Die poort moet weet watter benoemde operateur toegang tot watter benoemde toestel verkry het. Die veldnodus benodig slegs ’n toestelkredensiaal vir die rendezvous. Dit kry nooit die operateur se bronadres of verifikasiegeheim te wete nie, en die operateur kopieer nooit ’n private bestuursleutel daarheen nie. Dit verminder die persoonlike koppeling wat **uit die veldberging** herwin kan word, sonder om aanspreeklikheid vir die oefening te vernietig.
 
-## Stap 1: magtig en registreer die plasing
+Vir ’n groter vloot kan ’n werklading-identiteitstelsel kortlewende X.509-identiteite uitreik en sleutels outomaties roteer. SPIFFE beveel X.509 SVID’s aan waar moontlik en beskryf hoe kort leeftye en gereelde rotasie blootstelling aan sleutelkompromittering beperk.<sup>[[2]](#references)</sup> ’n Klein span kan dieselfde eienskappe toepas met ’n private CA en outomatiese sertifikate per toestel; SPIRE hoef nie geïnstalleer te word bloot om aan die patroon te voldoen nie.
 
-1. Teken die eienaar, terrein, presiese toegelate plasingsone, toegelate networks, assessment-venster, toegelate destinations/actions en emergency contacts aan.
-2. Teken die model, serial, storage serial, bedrade/draadlose MACs, modem IMEI/eSIM of SIM ICCID, kragtoevoer en 'n huidige foto aan.
-3. Gee die device 'n nie-persoonlike engagement identifier, byvoorbeeld `E2026-014-DROP03`. Moenie 'n client name in broadcast hostnames of SSIDs enkodeer nie.
-4. Lig die exercise controller en die kleinste nodige physical-security/SOC-deconfliction-groep in oor wat “verlore,” “verskuif” en “ontdek” vir hierdie toets beteken.
-5. Stem vooraf saam oor wie dit mag terughaal en hoe 'n vinder dit kan rapporteer. 'n Veiligheidslabel kan sensitiewe client detail weglaat terwyl dit 'n beheerde callback verskaf.
-6. Stel 'n outomatiese authorization expiry. Connectivity wat ná die einde van die scope voortduur, mag nie permission verleng nie.
+## <span class="translation-source-anchor" id="step-1-authorize-and-register-the-placement"></span>Stap 1: magtig en registreer die plasing
 
-## Stap 2: bou 'n minimale recoverable image
+1. Teken die eienaar, ligging, presiese toegelate plasingsone, toegelate netwerke, assesseringsvenster, toegelate bestemmings/aksies en noodkontakte aan.
+2. Teken die model, reeksnommer, bergingreeksnommer, bedrade/draadlose MAC-adresse, modem-IMEI/eSIM of SIM-ICCID, kragtoevoer en ’n huidige foto aan.
+3. Gee die toestel ’n nie-persoonlike opdragidentifiseerder, byvoorbeeld `E2026-014-DROP03`. Moenie ’n kliëntnaam in uitsaai-gasheername of SSID’s enkodeer nie.
+4. Lig die oefeningbeheerder en die kleinste noodsaaklike groep vir fisiese sekuriteit/SOC-ontwarring in oor wat “verlore”, “verskuif” en “ontdek” vir hierdie toets beteken.
+5. Kom vooraf ooreen wie dit mag terughaal en hoe ’n vinder dit kan aanmeld. ’n Veiligheidsetiket kan sensitiewe kliëntbesonderhede weglaat, terwyl dit ’n beheerde terugbelmoontlikheid bied.
+6. Stel ’n outomatiese vervaldatum vir magtiging in. Verbinding wat voortduur nadat die omvang geëindig het, mag nie die toestemming verleng nie.
 
-Gebruik 'n ondersteunde OS image, verifieer sy signature/checksum deur die vendor se gedokumenteerde channel, installeer security updates en hou 'n reproduceerbare build manifest. Verkies 'n read-only of immutable base met 'n klein writable data partition waar die software dit toelaat.
+## <span class="translation-source-anchor" id="step-2-build-a-minimal-recoverable-image"></span>Stap 2: bou ’n minimale herstelbare beeld
 
-1. Verwyder default accounts, demo services, compilers en packages wat nie vir die gemagtigde workload nodig is nie.
-2. Deaktiveer local GUI, Bluetooth, discovery protocols, file sharing, Wi-Fi P2P en inbound administration tensy die exercise uitdruklik een vereis.
-3. Aktiveer secure boot en measured boot/TPM-backed key release indien die hardware dit werklik ondersteun; moenie beweer dat 'n Raspberry Pi-konfigurasie PC-class measured boot het sonder om die presiese model te valideer nie.
-4. Enkripteer local writable state en stel 'n streng maksimumgrootte en retention time op. Encryption is 'n delay/containment control, nie bewys dat 'n running node niks openbaar nie.
-5. Stuur belangrike logs off-device. Beperk local journals om storage exhaustion te voorkom, maar moenie log wiping of anti-forensic deletion konfigureer nie.
-6. Stoor die image manifest, package versions, configuration hash en recovery instructions by die controller.
-7. Reimage 'n spare vanaf die manifest en voer dieselfde health test uit. 'n Ontwerp wat slegs deur sy bouer recovered kan word, is nie field-ready nie.
+Gebruik ’n ondersteunde bedryfstelselbeeld, verifieer die handtekening/kontrolesom via die verskaffer se gedokumenteerde kanaal, installeer sekuriteitsopdaterings en hou ’n herhaalbare boumanifest. Verkies ’n leesalleen- of onveranderlike basis met ’n klein skryfbare datapartisie waar die sagteware dit toelaat.
 
-## Stap 3: reik identities uit met one-way trust
+1. Verwyder verstekrekeninge, demonstrasiedienste, samestellers en pakkette wat nie vir die gemagtigde werklading nodig is nie.
+2. Deaktiveer die plaaslike GUI, Bluetooth, ontdekkingsprotokolle, lêerdeling, Wi-Fi P2P en inkomende administrasie, tensy die oefening een daarvan uitdruklik vereis.
+3. Aktiveer veilige selflaai en gemete selflaai/TPM-gesteunde sleutelvrystelling indien die hardeware dit werklik ondersteun; moenie beweer dat ’n Raspberry Pi-konfigurasie gemete selflaai van ’n rekenaarklas het sonder om die presiese model te valideer nie.
+4. Enkripteer plaaslike skryfbare toestand en stel ’n streng maksimumgrootte en behoudstydperk in. Enkripsie is ’n beheermaatreël vir vertraging/indamming, nie ’n bewys dat ’n lopende nodus niks verklap nie.
+5. Stuur belangrike logboeke van die toestel af. Beperk plaaslike joernale om te voorkom dat berging uitgeput raak, maar moenie logboekuitwissing of anti-forensiese verwydering instel nie.
+6. Stoor die beeldmanifest, pakketweergawes, konfigurasie-hash en herstelinstruksies by die beheerder.
+7. Herinstalleer die beeld op ’n spaartoestel vanaf die manifest en voer dieselfde gesondheidstoets uit. ’n Ontwerp wat net deur die bouer daarvan herstel kan word, is nie veldgereed nie.
 
-Skep drie verskillende identities:
+## <span class="translation-source-anchor" id="step-3-issue-identities-with-one-way-trust"></span>Stap 3: reik identiteite met eenrigtingvertroue uit
 
-- 'n **device identity**, wat slegs deur die rendezvous vir hierdie device aanvaar word;
-- 'n **operator identity**, wat deur die organization gateway aanvaar word en met phishing-resistant MFA beskerm word; en
-- 'n **controller/deployment identity**, wat gebruik word om goedgekeurde jobs of configuration te sign, en buite sowel die operator as die field node gehou word.
+Skep drie verskillende identiteite:
 
-Die node moet die public key hê wat nodig is om signed jobs te verifieer, nooit die signing key nie. 'n Ge-capturede device credential mag nie by cloud consoles, source repositories, payment accounts, ander nodes of client production authenticate nie.
+- ’n **toestelidentiteit**, wat slegs deur die rendezvous vir hierdie toestel aanvaar word;
+- ’n **operateuridentiteit**, wat deur die organisasiepoort aanvaar word en met uitvissingbestande MFA beskerm word; en
+- ’n **beheerder-/ontplooiingsidentiteit**, wat gebruik word om goedgekeurde take of konfigurasie te onderteken en buite die operateur en veldnodus gehou word.
 
-Gebruik kort certificate lifetimes waar automatic renewal betroubaar is. Wanneer 'n long-lived WireGuard key operasioneel noodsaaklik is, behandel sy public key as die revocation handle en beperk dit met peer-specific tunnel address, firewall policy en broker authorization. Hou 'n getoetste controller action wat daardie peer onmiddellik verwyder.
+Die nodus moet die publieke sleutel hê wat nodig is om ondertekende take te verifieer, nooit die ondertekeningsleutel nie. ’n Gekompromitteerde toestelbewysstuk mag nie by wolkkonsoles, bronkodebewaarplekke, betaalrekeninge, ander nodusse of kliëntproduksie aanmeld nie.
 
-## Stap 4: stabiele outbound rendezvous
+Gebruik kort sertifikaatgeldigheidsperiodes waar outomatiese hernuwing betroubaar is. Wanneer ’n langlewende WireGuard-sleutel om operasionele redes nodig is, behandel die publieke sleutel daarvan as die herroepingsmerker en beperk dit met ’n ewekniespesifieke tonneladres, brandmuurbeleid en makelaarmagtiging. Hou ’n getoetste beheerderaksie gereed wat daardie eweknie onmiddellik verwyder.
 
-Die volgende owned-lab-patroon verskaf stabiele management deur NAT sonder om 'n inbound service bloot te stel. Dit is gewone WireGuard networking, nie 'n covert reverse shell nie. Gebruik documentation addresses en vervang hulle slegs met organization-owned endpoints.
+## <span class="translation-source-anchor" id="step-4-stable-outbound-rendezvous"></span>Stap 4: stabiele uitgaande rendezvous
 
-By die organization rendezvous, ken `10.77.0.1/32` toe; ken `10.77.0.20/32` aan die field node toe. Die gateway peer entry moet slegs die node se enkele address aanvaar:
+Die volgende patroon vir ’n laboratorium wat jy besit, bied stabiele bestuur deur NAT sonder om ’n inkomende diens bloot te stel. Dit is gewone WireGuard-netwerkwerk, nie ’n geheime omgekeerde dop nie. Gebruik dokumentasie-adresse en vervang hulle slegs met eindpunte wat deur die organisasie besit word.
+
+Ken by die organisasie-rendezvous `10.77.0.1/32` toe; ken `10.77.0.20/32` aan die veldnodus toe. Die poort se eweknie-inskrywing moet slegs die nodus se enkele adres aanvaar:
+
 ```ini
 # rendezvous: /etc/wireguard/wg-field.conf (relevant peer only)
 [Peer]
 PublicKey = <DROP03_PUBLIC_KEY>
 AllowedIPs = 10.77.0.20/32
 ```
-Die node wys uitwaarts na die rendezvous en hou die NAT-mapping slegs wanneer dit vereis word:
+
+Die nodus koppel uitwaarts aan die rendezvous en behou die NAT-kartering slegs wanneer dit nodig is:
+
 ```ini
 # field node: /etc/wireguard/wg-field.conf
 [Interface]
@@ -106,143 +111,144 @@ Endpoint = vpn.redteam.example:51820
 AllowedIPs = 10.77.0.1/32
 PersistentKeepalive = 25
 ```
-WireGuard dokumenteer 25 sekondes as ’n sinvolle keepalive-interval oor baie NAT/firewall-implementerings wanneer persistentie nodig is; dit is verkieslik om dit gedeaktiveer te laat wanneer dit nie nodig is nie.<sup>[[3]](#references)</sup> `AllowedIPs = 10.77.0.1/32` maak dit doelbewus ’n bestuursroete, nie ’n default-route pivot nie.
 
-Pas dan kontroles buite WireGuard toe:
+WireGuard dokumenteer 25 sekondes as ’n sinvolle keepalive-interval oor baie NAT-/brandmuurimplementasies wanneer volgehoue verbinding nodig is; dit is verkieslik om dit afgeskakel te laat wanneer dit nie nodig is nie.<sup>[[3]](#references)</sup> `AllowedIPs = 10.77.0.1/32` maak dit doelbewus ’n bestuursroete, nie ’n verstekroete-omleiding nie.
 
-1. Resolve `vpn.redteam.example` deur die goedgekeurde bootstrap-DNS-pad en pin die verwagte organisasie-endpoint in deployment-rekords.
-2. Laat op die node uitgaande DHCP/RA, vereiste DNS/NTP, die rendezvous-endpoint en die minimum goedgekeurde update-pad toe. Deny ongevraagde inkomende verkeer op elke uplink.
-3. Laat op die rendezvous slegs toe dat `10.77.0.20` die broker/health-service bereik wat vir die oefening vereis word. Moenie dit algemeen na ’n kliëntnetwerk forward nie.
-4. Plaas interaktiewe operator-toegang agter die organisasie-gateway. Vermy SSH vanaf die node oor die tunnel as ’n signed pull-job-interface die assessment bevredig.
-5. Konfigureer die service manager om die tunnel ná networking te start, dit ná ’n failure met begrensde backoff te restart en ’n alert te stuur ná herhaalde failures. ’n Restart loop mag nie die venue oorweldig of die onderliggende fout verberg nie.
-6. Verifieer die peer se jongste handshake, maar moenie “handshake bestaan” as bewys gebruik dat die device nie compromised is nie.
+Pas dan beheermaatreëls buite WireGuard toe:
 
-TURN kan relay-only bereikbaarheid vir ’n doelgeboude WebRTC control plane bied, en ’n message queue kan intermittent service hanteer. TURN gee uitdruklik aan ’n kliënt ’n publieke relay-adres agter NAT; sy server bly ’n observer.<sup>[[4]](#references)</sup> Kies een control architecture eerder as om tunnels te stapel sonder ’n verklaarde observer- of reliability-voordeel.
+1. Los `vpn.redteam.example` op via die goedgekeurde DNS-selflaairoete en teken die verwagte organisasie-eindpunt in ontplooiingsrekords aan.
+2. Laat op die nodus uitgaande DHCP/RA, vereiste DNS/NTP, die rendezvous-eindpunt en die minimum goedgekeurde opdateringsroete toe. Blokkeer ongevraagde inkomende verkeer op elke uplink.
+3. Laat op die rendezvous toe dat `10.77.0.20` slegs die makelaar-/gesondheidsdiens bereik wat vir die oefening nodig is. Stuur dit nie algemeen na ’n kliëntnetwerk aan nie.
+4. Plaas interaktiewe operateurtoegang agter die organisasie se poort. Vermy dit om SSH vanaf die nodus oor die tonnel bloot te stel as ’n ondertekende koptak-koppelvlak voldoende is vir die beoordeling.
+5. Stel die diensbestuurder so in dat die tonnel ná netwerkverbinding begin, ná ’n fout herbegin met begrensde wagtye tussen pogings, en ’n waarskuwing uitstuur ná herhaalde foute. ’n Herbeginlus mag nie die lokaal oorlaai of die onderliggende fout verberg nie.
+6. Verifieer die eweknie se jongste handdruk, maar moenie “handdruk bestaan” as bewys gebruik dat die toestel nie gekompromitteer is nie.
 
-## Stap 5: uplink-stabiliteit sonder persoonlike links
+TURN kan aflos-alleen-bereikbaarheid bied vir ’n doelgeboude WebRTC-beheervlak, en ’n boodskapry kan onderbroke diens verdra. TURN gee ’n kliënt uitdruklik ’n openbare aflosadres agter NAT; die bediener bly ’n waarnemer.<sup>[[4]](#references)</sup> Kies een beheerargitektuur eerder as om tonnels op mekaar te stapel sonder ’n verklaarde waarnemer- of betroubaarheidsvoordeel.
 
-Vir ’n gemagtigde venue-node, verkies hierdie volgorde:
+## <span class="translation-source-anchor" id="step-5-uplink-stability-without-personal-links"></span>Stap 5: stabiele uplink sonder persoonlike skakels
 
-1. wired client-provided of toegewyde test VLAN;
-2. owner-approved enterprise/guest Wi-Fi-profiel;
-3. organisasie-gekontrakteerde cellular/private APN fallback.
+Vir ’n gemagtigde lokaalnodus, verkies hierdie volgorde:
 
-Moet dit nooit met ’n persoonlike phone hotspot, home SSID, persoonlike eSIM, persoonlike Apple/Google-account of ’n Wi-Fi-profiel wat vanaf ’n daaglikse laptop geëksporteer is, provision nie. Dit is presies die artifacts waarby ’n capture sal aansluit.
+1. bedraad of ’n toegewyde toets-VLAN wat deur die kliënt verskaf word;
+2. ’n Wi-Fi-profiel vir ondernemings-/gastegebruik wat deur die eienaar goedgekeur is;
+3. ’n sellulêre/privaat-APN-terugvalopsie waarvoor die organisasie ’n kontrak het.
+
+Moet dit nooit met ’n persoonlike foonwarmkol, tuis-SSID, persoonlike eSIM, persoonlike Apple-/Google-rekening of ’n Wi-Fi-profiel wat vanaf ’n daaglikse skootrekenaar uitgevoer is, voorsien nie. Dit is presies die artefakte waarby ’n vaslegging sal aansluit.
 
 Vir elke goedgekeurde uplink:
 
-- teken SSID/BSSID of switch/VLAN en verwagte captive-portal-gedrag aan;
-- stel deterministiese prioriteit en ’n health check na ’n endpoint wat besit word;
-- laat failover slegs die underlay verander; die device- en operator-identiteite bly by die broker;
-- verseker dat DNS, IPv6 en application traffic nie tydens die transition die rendezvous omseil nie;
-- stuur ’n alert oor ’n onbekende SSID/BSSID, SIM-verandering, nuwe default gateway, public-IP/ASN-verandering of gelyktydige uplinks;
-- toets power loss, DHCP renewal, AP restart, public-IP-verandering, 24-uur idle, tunnel loss en primary-to-secondary-to-primary recovery voor deployment.
+- teken die SSID/BSSID of skakelaar/VLAN en verwagte gedrag van die gevangeportaal aan;
+- stel ’n deterministiese prioriteit en ’n gesondheidstoets na ’n beheerde eindpunt in;
+- laat failover slegs die onderliggende netwerk verander; die toestel- en operateuridentiteite bly by die makelaar;
+- verseker dat DNS-, IPv6- en toepassingverkeer nie tydens die oorgang die rendezvous omseil nie;
+- stuur ’n waarskuwing oor ’n onbekende SSID/BSSID, SIM-verandering, nuwe verstekpoort, verandering van openbare IP/ASN of gelyktydige uplinks;
+- toets kragverlies, DHCP-hernuwing, AP-herbegin, verandering van openbare IP, 24 uur se ledigheid, tonnelverlies en herstel van primêre na sekondêre en terug na primêre verbinding voor ontplooiing.
 
-Private MAC-addressing kan toevallige cross-network tracking verminder, maar ’n stabiele per-network MAC is dikwels nodig vir gemagtigde NAC. Teken aan wat die gekose OS werklik doen en moenie rondom ’n eienaar se access control roteer nie.
+Privaat MAC-adressering kan terloopse nasporing tussen netwerke verminder, maar ’n stabiele MAC per netwerk is dikwels nodig vir gemagtigde NAC. Teken aan wat die gekose bedryfstelsel werklik doen en moenie om die eienaar se toegangsbeheer draai nie.
 
-## Stap 6: beperk werk en data
+## <span class="translation-source-anchor" id="step-6-constrain-work-and-data"></span>Stap 6: beperk werk en data
 
-’n Veilige field node behoort nie arbitrêre shell text vanaf ’n mailbox te aanvaar nie. Definieer signed job types soos `health`, `fetch-owned-url`, `capture-approved-interface-for-60s` of ’n ander action wat uitdruklik in die rules of engagement benoem word. Validate destination, duration, rate, output size en scope weer op die node.
+’n Veilige veldnodus behoort nie arbitrêre dopteks vanaf ’n posbus te aanvaar nie. Definieer ondertekende werktipes soos `health`, `fetch-owned-url`, `capture-approved-interface-for-60s` of ’n ander aksie wat uitdruklik in die reëls van betrokkenheid genoem word. Valideer bestemming, duur, tempo, uitvoergrootte en omvang weer op die nodus.
 
-1. Gee aan elke job ’n unieke ID, device audience, issue time, expiry, scope reference en maximum output.
-2. Sign dit met die controller/deployment identity.
-3. Reject onbekende velde, expired/replayed jobs en jobs vir ’n ander device.
-4. Stream resultate na ’n collector wat besit word; encrypt en TTL enige onvermydelike plaaslike spool.
-5. Log accepted/rejected job ID en result hash by die controller. Moenie sensitiewe command parameters in ’n publieke monitoring channel plaas nie.
-6. Stop processing wanneer authorization expire, identity rotation fail of die controller die device as quarantined merk.
+1. Gee elke taak ’n unieke ID, toestelgehoor, uitreikingstyd, vervaldatum, omvangverwysing en maksimum uitvoer.
+2. Onderteken dit met die beheerder-/ontplooiingsidentiteit.
+3. Verwerp onbekende velde, take wat verval het of herhaal word, en take vir ’n ander toestel.
+4. Stroom resultate na ’n beheerde versamelaar; enkripteer enige onvermydelike plaaslike spool en stel ’n TTL daarvoor.
+5. Teken die aanvaar-/verwerpte taak-ID en resultaat-hash by die beheerder aan. Moenie sensitiewe opdragparameters in ’n openbare moniteringskanaal plaas nie.
+6. Staak verwerking wanneer magtiging verval, identiteitsrotasie misluk of die beheerder die toestel as in kwarantyn merk.
 
-## Monitoring vir discovery, loss of compromise
+## <span class="translation-source-anchor" id="monitoring-for-discovery-loss-or-compromise"></span>Monitering vir ontdekking, verlies of kompromittering
 
-Monitoring kan die controller vertel dat die waargenome toestand verander het. Dit kan nie betroubaar bewys dat “investigators die device gevind het” nie, en om responders te surveil of hul systems te probe, sou ’n gemagtigde assessment oorskry.
+Monitering kan die beheerder inlig dat die waargenome toestand verander het. Dit kan nie betroubaar bewys dat “ondersoekers die toestel gevind het” nie, en om respondente te probeer monitor of hul stelsels te ondersoek, sou die perke van ’n gemagtigde assessering oorskry.
 
-### Versamel off-device state
+### <span class="translation-source-anchor" id="collect-off-device-state"></span>Versamel toestand buite die toestel
 
-Stuur ’n signed, low-volume health record na die controller met ’n randomized maar begrensde operational interval. Sluit slegs in wat die controller nodig het:
+Stuur ’n ondertekende, lae-volume gesondheidsrekord met ’n ewekansige maar begrensde operasionele interval na die beheerder. Sluit slegs in wat die beheerder nodig het:
 
-- device ID, boot ID/counter en monotonic uptime;
-- configuration/image hash en software version;
-- device-certificate serial en renewal state;
-- uplink class, interface, BSSID of switch context soos gemagtig, default-gateway hash en public IP/ASN soos deur ’n owned service waargeneem;
-- tunnel handshake age, packet counters en queue depth;
-- enclosure switch- of hardware-tamper-state indien die eienaar die sensor goedgekeur het;
-- disk pressure, temperature, clock-offset estimate en last successful job ID;
-- ’n sequence number en signature om replay of gaps bloot te lê.
+- toestel-ID, selflaai-ID/-teller en monotone looptyd;
+- konfigurasie-/beeld-hash en sagtewareweergawe;
+- reeksnommer van toestelsertifikaat en hernuwingsstatus;
+- opskakelklas, koppelvlak, BSSID- of skakelaarkonteks soos gemagtig, verstekpoort-hash en openbare IP/ASN soos deur ’n beheerde diens waargeneem;
+- ouderdom van tonnelhanddruk, pakkettellers en tou-diepte;
+- omhulsel-skakelaar- of hardeware-peutertoestand indien die eienaar die sensor goedgekeur het;
+- skyfdruk, temperatuur, raming van klokafwyking en laaste suksesvolle taak-ID;
+- ’n volgordenommer en handtekening om herhaling of gapings aan die lig te bring.
 
-Store gateway authentication, policy decisions, operator access, job submission, result hashes, provider audit events en alerts sentraal. CISA beveel aan dat logs gesentraliseer word, teen deletion beskerm word, normale activity gebaseline word en incident-response contacts aangewys word.<sup>[[5]](#references)</sup>
+Stoor poortverifikasie, beleidsbesluite, operateurtoegang, taakinlewering, resultaat-hashes, verskaffer-ouditgebeure en waarskuwings sentraal. CISA beveel aan dat logs gesentraliseer word, teen uitvee beskerm word, normale aktiwiteit as basislyn vasgestel word en kontakpersone vir insidentreaksie aangewys word.<sup>[[5]](#references)</sup>
 
-### Discovery/compromise indicators
+### <span class="translation-source-anchor" id="discoverycompromise-indicators"></span>Aanwysers van ontdekking/kompromittering
 
-| Signal | Moontlike verklarings | Controller action |
+| Sein | Moontlike verklarings | Beheerderaksie |
 |---|---|---|
-| Heartbeat absent | power/network failure, portal change, damage, deliberate blocking of removal | corroborate provider/site state; moenie vanaf ’n ongoedgekeurde pad reconnect nie |
-| Boot counter changed unexpectedly | power cut, crash, removal of maintenance | quarantine jobs; vergelyk tyd en site events |
-| Config/image hash changed | update error, storage fault of tampering | stop work; revoke indien dit nie ’n controller-approved release is nie |
-| New uplink/BSSID/gateway/ASN | AP replacement, roaming, moved device of interception | vergelyk approved inventory; quarantine ’n onverklaarde transition |
-| Repeated rejected job/signature | corruption, replay of unauthorized controller | stop processing en ondersoek gateway/controller logs |
-| Device credential used twice or from incompatible paths | cloned key, snapshot reuse of network transition | revoke immediately; behou beide session records |
-| Unexpected local login, interface, process or privilege event | maintenance of compromise | isolate deur broker policy; preserve evidence |
-| Enclosure switch/state transition | service, movement of discovery | notify the named site contact; moenie destructive action trigger nie |
-| Provider abuse notice/account query or SOC alert | detection, misconfiguration of out-of-scope traffic | stop activity en invoke deconfliction/incident process |
-| Sentinel credential touched | iemand het ’n no-privilege decoy secret unique to this node gelees | revoke real device identity en preserve the alert trail |
+| Hartklop ontbreek | krag-/netwerkonderbreking, portaalverandering, skade, doelbewuste blokkering of verwydering | bevestig die verskaffer-/terreintoestand; moenie via ’n niegoedgekeurde roete herkoppel nie |
+| Selflaaiteller het onverwags verander | kragonderbreking, ineenstorting, verwydering of onderhoud | plaas take in kwarantyn; vergelyk tyd en terreingebeure |
+| Konfigurasie-/beeld-hash het verander | opdateringsfout, bergingsfout of peuterwerk | staak werk; herroep indien dit nie ’n deur die beheerder goedgekeurde weergawe is nie |
+| Nuwe opskakel/BSSID/poort/ASN | AP-vervanging, swerfgedrag, verskuifde toestel of onderskepping | vergelyk met die goedgekeurde voorraad; plaas ’n onverklaarde oorgang in kwarantyn |
+| Herhaalde afgekeurde taak/handtekening | korrupsie, herhaling of ongemagtigde beheerder | staak verwerking en ondersoek poort-/beheerderlogboeke |
+| Toestelbewysmiddel is twee keer of via onversoenbare roetes gebruik | gekloonde sleutel, hergebruik van momentopname of netwerkoorgang | herroep onmiddellik; bewaar albei sessierekords |
+| Onverwagte plaaslike aanmelding, koppelvlak, proses of voorreggebeurtenis | onderhoud of kompromittering | isoleer deur middel van makelaarbeleid; bewaar bewyse |
+| Oorgang in omhulselskakelaar/-toestand | diens, beweging of ontdekking | stel die genoemde terrein-kontak in kennis; moenie ’n vernietigende aksie uitvoer nie |
+| Verskafferkennisgewing oor misbruik/rekeningnavraag of SOC-waarskuwing | opsporing, verkeerde konfigurasie of verkeer buite die omvang | staak aktiwiteit en begin die proses vir dekonfliktering/voorvalhantering |
+| Sentinel-aanmeldbesonderheid gebruik | iemand het ’n lokgeheim sonder voorregte gelees wat uniek aan hierdie nodus is | herroep die werklike toestelidentiteit en bewaar die waarskuwing-spoor |
 
-’n Sentinel credential moet **geen access verleen nie**, slegs ’n organization-owned alert service call en in die rules of engagement disclosed word. Dit is ’n tripwire vir unauthorized reading, nie ’n beacon om whoever die equipment gevind het te track nie.
+’n Sentinel-aanmeldbesonderheid mag **geen toegang** verleen nie, mag slegs ’n waarskuwingsdiens wat deur die organisasie besit word, oproep, en moet in die reëls van betrokkenheid bekend gemaak word. Dit is ’n lokdraad vir ongemagtigde lees, nie ’n baken om enigiemand op te spoor wat die toerusting gevind het nie.
 
-### Alert thresholds
+### <span class="translation-source-anchor" id="alert-thresholds"></span>Waarskuwingsdrempels
 
-Gebruik stateful rules, nie een dramatiese “caught”-alarm nie:
+Gebruik toestandsgebaseerde reëls, nie een dramatiese “gevang”-alarm nie:
 
-- **warning:** een missed interval, normale address change of queue growth;
-- **degraded:** drie consecutive misses, renewal delay, primary-uplink loss of repeated restart;
-- **quarantine:** unapproved hash/boot/uplink change, duplicate credential, sentinel use of unexpected privileged event;
-- **confirmed discovery/loss:** site/controller report, physical inventory mismatch, device recovery deur ’n unplanned party of validated provider/SOC escalation.
+- **waarskuwing:** een gemiste interval, normale adresverandering of groeiende tou;
+- **verswak:** drie opeenvolgende gemiste intervalle, hernuwingsvertraging, verlies van primêre skakel of herhaalde herbegin;
+- **kwarantyn:** niegoedgekeurde hash-/selflaai-/skakelverandering, duplikaat-aanmeldbesonderheid, gebruik van die sentinel of onverwagte bevoorregte gebeurtenis;
+- **bevestigde ontdekking/verlies:** terrein-/beheerderverslag, fisiese voorraadverskil, toestelherwinning deur ’n onbeplande party of bekragtigde eskalasie na die verskaffer/SOC.
 
-Toets alert delivery deur ’n channel wat onafhanklik van die field node is. Vermy dit om sensitiewe client/device-detail na persoonlike messaging- of consumer-push-accounts te stuur.
+Toets waarskuwingsaflewering deur ’n kanaal wat onafhanklik van die veldnodus is. Vermy dit om sensitiewe kliënt-/toestelbesonderhede na persoonlike boodskapdienste of verbruikersstootkennisgewingsrekeninge te stuur.
 
-## Runbook vir vermoedelike discovery of capture
+## <span class="translation-source-anchor" id="suspected-discovery-or-capture-runbook"></span>Draaiboek vir vermoedelike ontdekking of beslaglegging
 
-1. **Stop:** suspend nuwe jobs en operator sessions. Moenie ’n “check if watched”-probe stuur nie.
-2. **Quarantine:** laat die broker die device identity en sy routes deny terwyl bestaande logs behou word.
-3. **Revoke:** revoke die device certificate/key, queue token, update credential en enige single-purpose service token. Suspend die organisasie-SIM wanneer physical loss plausible is.
-4. **Preserve:** snapshot controller-, gateway-, provider- en alert-records; teken trusted time, wie opgetree het en die laaste bekende configuration aan. Moenie die node clear of remote wipe nie.
-5. **Notify:** kontak die exercise controller, client incident contact en legal/privacy contacts wat in die authorization gedefinieer is. Indien ’n third party dit gevind het, gebruik die vooraf ooreengekome recovery process.
-6. **Assess:** aanvaar dat elke secret en cached result op die node exposed is. Enumerate presies waartoe elke secret toegang kon hê en of dit ná die suspicious event gebruik is.
-7. **Contain downstream:** rotate affected service credentials, invalidate pending jobs en inspect owned target/provider logs vir unexpected behavior.
-8. **Recover safely:** retrieve slegs deur ’n gemagtigde persoon; photograph/package dit, teken custody aan en acquire forensic evidence soos die client aandui.
-9. **Resume with a new identity:** moenie die captured credential stilweg her-enable nie. Rebuild vanaf die known manifest, fix die control failure en verkry eksplisiete approval.
+1. **Staak:** skort nuwe take en operateursessies op. Moenie ’n “kyk of ons dopgehou word”-toets stuur nie.
+2. **Kwarantyn:** stel die makelaar so in dat dit die toestelidentiteit en sy roetes weier, terwyl bestaande logs behoue bly.
+3. **Herroep:** herroep die toestelsertifikaat/-sleutel, toutoken, bywerkingsbewys en enige diensbewys vir ’n enkeldoel. Skort die organisasie se SIM op wanneer fisiese verlies waarskynlik is.
+4. **Bewaar:** neem momentopnames van beheerder-, poort-, verskaffer- en waarskuwingsrekords; teken betroubare tyd aan, wie opgetree het en die laaste bekende konfigurasie. Moenie die nodus uitvee of op afstand skoonvee nie.
+5. **Stel in kennis:** kontak die oefeningsbeheerder, die kliënt se voorvalkontak en die regs-/privaatheidskontakte wat in die magtiging omskryf word. As ’n derde party dit gevind het, volg die vooraf ooreengekome herwinningsproses.
+6. **Evalueer:** aanvaar dat elke geheim en gekas resultaat op die nodus blootgestel is. Lys presies waartoe elke geheim toegang kon verleen en of dit ná die verdagte gebeurtenis gebruik is.
+7. **Beperk verdere impak:** roteer die betrokke diensbewyse, maak hangende take ongeldig en ondersoek logs van teikens/verskaffers in eie besit vir onverwagte gedrag.
+8. **Herstel veilig:** haal dit slegs deur ’n gemagtigde persoon terug; neem foto’s/pak dit in, teken bewaring aan en verkry forensiese bewyse soos die kliënt voorskryf.
+9. **Hervat met ’n nuwe identiteit:** moet nooit die vasgelegde geloofsbriewe stilweg weer aktiveer nie. Herbou vanaf die bekende manifes, herstel die beheerfout en verkry uitdruklike goedkeuring.
 
-NIST se huidige incident-response guidance integreer preparation, detection, response en recovery in organization-wide cybersecurity risk management; preserve eers sodat die client kan bepaal wat gebeur het en die toepaslike response kan kies.<sup>[[6]](#references)</sup>
+NIST se huidige leiding oor insidentreaksie integreer voorbereiding, opsporing, reaksie en herstel in organisasiewye kuberveiligheidsrisikobestuur; bewaar eers die data sodat die kliënt kan vasstel wat gebeur het en die toepaslike reaksie kan kies.<sup>[[6]](#references)</sup>
 
-## Capture-drill voor deployment
+## <span class="translation-source-anchor" id="capture-drill-before-deployment"></span>Vasleggingsoefening voor ontplooiing
 
-Gee ’n unlocked test unit of ’n kopie van sy storage aan ’n separate reviewer en vra hulle om te enumerate:
+Gee ’n afsonderlike beoordelaar ’n ontsluite toetstoestel of ’n kopie van die berging en vra hulle om die volgende te lys:
 
-1. device/site/engagement-identifiers;
-2. operator names, personal accounts, home/workstation networks en recovery contacts;
-3. controller/broker-destinations en credentials;
-4. client network profiles en cached results;
-5. ander devices/projects wat met elke secret bereikbaar is;
-6. value- of payment-credentials;
-7. wat die controller kan revoke en hoe vinnig;
-8. watter activity steeds uit sentrale logs attributable bly.
+1. toestel-/terrein-/opdragidentifiseerders;
+2. operateurname, persoonlike rekeninge, tuis-/werkstasie-netwerke en herstelkontakte;
+3. beheerder-/makelaarbestemmings en geloofsbriewe;
+4. kliëntnetwerkprofiele en kasresultate;
+5. ander toestelle/projekte wat met elke geheim bereikbaar is;
+6. waarde- of betalingsgeloofsbriewe;
+7. wat die beheerder kan herroep en hoe vinnig;
+8. watter aktiwiteit steeds aan iemand toegeskryf kan word op grond van sentrale logs.
 
-Pass criteria: zero personal accounts/workstation keys; zero cross-engagement- of enrollment authority; geen payment credential nie; bounded encrypted cache; een documented device-revocation action; volledige controller-side accountability. Behandel enige onverwagte personal link of lateral capability as ’n release blocker.
+Slaagsyfer: geen persoonlike rekeninge/werkstasie-sleutels nie; geen gesag oor verskeie opdragte of inskrywings nie; geen betalingsgeloofsbriewe nie; ’n beperkte, geënkripteerde kas; een gedokumenteerde herroepingsaksie vir die toestel; volledige aanspreeklikheid aan die beheerderskant. Behandel enige onverwagte persoonlike skakel of laterale vermoë as ’n vrystellingsversperring.
 
-## Closeout
+## <span class="translation-source-anchor" id="closeout"></span>Afsluiting
 
-1. Stop jobs en disable die broker route aan die einde van die scope.
-2. Retrieve en reconcile die presiese inventory; report enigiets wat ontbreek.
-3. Preserve logs/results en, indien vereis, ’n forensic image volgens die engagement retention plan.
-4. Revoke device-, SIM-, queue-, update- en service-identities selfs wanneer die hardware recovered is.
-5. Slegs ná preservation/acceptance, sanitize of destroy media met die eienaar se goedgekeurde data-disposal process en record completion. Dit is lifecycle management, nie concealment nie.
-6. Remove venue NAC/DHCP reservations, broker routes, DNS, cloud roles, alert rules en temporary contacts.
-7. Document observed detection, missed telemetry, time to quarantine en elke artifact wat capture exposed.
+1. Stop take en deaktiveer die makelaarroete wanneer die omvang eindig.
+2. Haal die presiese voorraad op en versoen dit; meld enigiets wat ontbreek.
+3. Bewaar logs/resultate en, indien nodig, ’n forensiese beeld volgens die opdrag se bewaringsplan.
+4. Herroep toestel-, SIM-, tou-, opdaterings- en diensidentiteite, selfs wanneer die hardeware teruggekry is.
+5. Eers ná bewaring/aanvaarding, maak media skoon of vernietig dit volgens die eienaar se goedgekeurde proses vir dataverwydering, en teken die voltooiing aan. Dit is lewensiklusbestuur, nie verswyging nie.
+6. Verwyder terrein-NAC/DHCP-besprekings, makelaarroetes, DNS, wolkrolle, waarskuwingsreëls en tydelike kontakte.
+7. Dokumenteer waargenome opsporing, gemiste telemetrie, tyd tot kwarantyn en elke artefak wat deur vaslegging blootgelê is.
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
-- [1] [NIST — Katalogus van IoT-device-cybersecurity-vermoëns](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
-- [2] [SPIFFE — Concepts en kortstondige workload-identiteite](https://spiffe.io/docs/latest/spiffe/concepts/)
-- [3] [WireGuard — Quick Start: Persistent Keepalive](https://www.wireguard.com/quickstart/)
-- [4] [RFC 8656 — Traversal Using Relays around NAT (TURN)](https://www.rfc-editor.org/rfc/rfc8656.html)
-- [5] [CISA — Gebruik logging op besigheidstelsels](https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/use-logging-on-business-systems)
-- [6] [NIST SP 800-61 Rev. 3 — Aanbevelings en oorwegings vir incident response](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
+- [1] [NIST — Katalogus van kuberveiligheidsvermoëns vir IoT-toestelle](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) en [NIST — Bewustheid van kuberveiligheidsgebeure](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
+- [2] [SPIFFE — Konsepte en kortlewende werkladingsidentiteite](https://spiffe.io/docs/latest/spiffe/concepts/)
+- [3] [WireGuard — Vinnige begin: aanhoudende keepalive](https://www.wireguard.com/quickstart/)
+- [4] [RFC 8656 — Deurgang met relêers rondom NAT (TURN)](https://www.rfc-editor.org/rfc/rfc8656.html)
+- [5] [CISA — Gebruik van logging op besigheidstelsels](https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/use-logging-on-business-systems)
+- [6] [NIST SP 800-61 Rev. 3 — Aanbevelings en oorwegings vir insidentreaksie](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
 {{#include ../banners/hacktricks-training.md}}

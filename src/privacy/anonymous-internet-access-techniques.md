@@ -1,693 +1,693 @@
-# Katalogus van Anonymous Internet Access Techniques
+# <span class="translation-source-anchor" id="anonymous-internet-access-technique-catalog"></span>Katalog van tegnieke vir anonieme internettoegang
 
 {{#include ../banners/hacktricks-training.md}}
 
-Dit is die kanonieke inventaris van toegangspaaie. Dit dek protokol- en operasionele **families**, nie elke vendor name nie. Geen Internet-pad waarborg anonymity nie: rekening-, browser-, endpoint-, tydsberekening-, payment-, cloud-control-plane- en fisiese bewyse kan selfs ’n perfek lykende roete verydel.
+Dit is die kanonieke inventaris van toegangspaaie. Dit dek protokol- en bedryfs**families**, nie elke verskaffernaam nie. Geen internetroete waarborg anonimiteit nie: rekening-, blaaier-, eindpunt-, tydsberekenings-, betalings-, wolkbeheervlak- en fisiese bewyse kan selfs ’n roete wat perfek lyk, verydel.
 
-Elke inskrywing gebruik dieselfde velde. “Procedure” beteken ’n lawful deployment of ’n emulasie in ’n lab wat jy besit. Waar die werklike tegniek daarvan afhang dat ’n router gecompromise word, access gesteel word of ’n unwilling intermediary misbruik word, vervang die reproduction dit met systems wat deur die oefening besit word.
+Elke inskrywing gebruik dieselfde velde. “Prosedure” beteken ’n wettige ontplooiing of ’n nabootsing in ’n laboratorium wat jy besit. Waar die werklike tegniek afhang van die kompromittering van ’n roeteerder, die steel van toegang of die misbruik van ’n onwillige tussenganger, vervang die demonstrasie dit met stelsels wat deur die oefening besit word.
 
-## Coverage matrix
+## <span class="translation-source-anchor" id="coverage-matrix"></span>Dekkingsmatriks
 
-| Family | Wat die bestemming sien | Sterkste eienskap | Spoed | Behandeling |
+| Familie | Wat die bestemming sien | Sterkste eienskap | Spoed | Behandeling |
 |---|---|---|---|---|
-| Shared NAT/CGNAT | gedeelde public address | ambiguity tussen subscribers | high | deployable |
-| VPN, VPS, SOCKS/HTTP/SSH proxy | relay address | vinnige source-address separation | high | deployable |
-| Multi-hop/split relay, MASQUE | finale proxy | knowledge split of full-IP tunnel | high/moderate | deployable met trusted relays |
-| Tor, bridge, onion service | exit- of onion identity | multi-party path en common browser | moderate | deployable |
-| I2P, GNUnet, mixnet | overlay peer/gateway | overlay- of timing resistance | low/variable | application-specific |
-| OHTTP/ODoH, Private Relay | gateway/egress | source/request partitioning | high | slegs supported applications |
-| Public Wi-Fi, travel router | venue/tunnel address | location/access-path change | high | permission required |
-| Cellular/eSIM, satellite | carrier/provider address | onafhanklike fisiese uplink | high/variable | subscription/provider observes |
-| Remote browser/jump host | remote workspace | endpoint- en egress-separation | high | deployable |
-| Residential/mobile proxy | consumer/carrier address | consumer-network appearance | high | consent/provenance critical |
-| ORB/compromised relay | another victim se address | origin concealment en borrowed reputation | high | owned-lab reproduction only |
-| CDN/fronting/redirector | CDN/front address | beskerm back-end infrastructure | high | provider/owner approval required |
-| Fast flux/DGA/dead drop | rotating node/service | infrastructure discovery resistance | variable | owned-lab reproduction only |
-| Drop/nearest-neighbor | local target-adjacent address | kruis geografiese/network boundary | high | owned-site lab only |
-| Store-and-forward/offline | gateway of physical receiver | verminder interactive timing linkage | low | application-specific |
-| Pluggable/refraction transport | Tor entry of cooperating diversion proxy | censorship-resistant reachability | variable | supported client of research lab |
-| IPFS gateway/PIR/remote fetcher | gateway of application service | publisher/query/request partitioning | variable | bounded application only |
-| Anycast/QUIC/MPTCP | stable broker of multiple subflows | rendezvous en session continuity | high | availability, not anonymity |
-| CI/CD automation runner | hosted runner address | disposable accountable egress | high | owned workflow only |
-| Non-IP local first hop | organization gateway | verwyder Internet stack van sensor | low | owner-approved deployment |
+| Gedeelde NAT/CGNAT | gedeelde openbare adres | onsekerheid tussen intekenare | hoog | ontplooibaar |
+| VPN, VPS, SOCKS-/HTTP-/SSH-instaanbediener | aflosadres | vinnige skeiding van bronadresse | hoog | ontplooibaar |
+| Meervoudige hops/gesplete aflos, MASQUE | finale instaanbediener | gesplete kennis of volledige IP-tonnel | high/moderate | ontplooibaar met betroubare aflosbedieners |
+| Tor, brug, onion-diens | uitgang- of uie-identiteit | veelparty-roete en gemeenskaplike blaaier | matig | ontplooibaar |
+| I2P, GNUnet, mixnet | oorlaag-eweknie/-poort | oorlaag- of tydsberekeningweerstand | low/variable | toepassingspesifiek |
+| OHTTP/ODoH, Privaat aflos | gateway/egress | bron-/versoekpartisionering | hoog | slegs ondersteunde toepassings |
+| openbare Wi-Fi, reisroeteerder | lokaal-/tonneladres | ligging-/toegangspadverandering | hoog | toestemming vereis |
+| sellulêr/eSIM, satelliet | diensverskaffer-/verskafferadres | onafhanklike fisiese opskakel | high/variable | intekening-/diensverskaffer neem waar |
+| afgeleë blaaier/springgasheer | afgeleë werkruimte | eindpunt- en uitgaande verbindingskeiding | hoog | ontplooiingsgereed |
+| Residensiële/mobiele instaanbediener | verbruiker-/draeradres | voorkoms op verbruikersnetwerk | hoog | kritiek vir toestemming/herkoms |
+| ORB/gekompromitteerde aflosbediener | ’n ander slagoffer se adres | verberging van oorsprong en geleende reputasie | hoog | slegs reproduksie in ’n laboratorium onder eie beheer |
+| CDN/fronting/redirector | CDN-/vooradres | beskerm die agterkant-infrastruktuur | hoog | goedkeuring deur verskaffer/eienaar vereis |
+| vinnige wisseling/DGA/dooiemanstelsel | wisselende nodus/diens | weerstand teen infrastruktuurontdekking | wisselend | slegs reproduksie in ’n laboratorium onder eie beheer |
+| Drop/nearest-neighbor | plaaslike adres naby die teiken | oorsteek van ’n geografiese/netwerkgrens | hoog | slegs vir laboratorium op ’n eie webwerf |
+| Store-and-forward/offline | gateway of fisiese ontvanger | verminder koppeling op grond van interaktiewe tydsberekening | laag | toepassingspesifiek |
+| Inpropbare-/refraksievervoer | Tor-ingang of samewerkende omleidingsinstaanbediener | sensureerbestande bereikbaarheid | wisselend | ondersteunde kliënt of navorsingslaboratorium |
+| IPFS-gateway/PIR/afgeleë verkryger | gateway of toepassingsdiens | uitgewer/navraag/versoek-partisionering | wisselend | slegs begrensde toepassing |
+| Anycast/QUIC/MPTCP | stabiele makelaar of veelvuldige subvloeie | ontmoetingspunt en sessiekontinuïteit | hoog | beskikbaarheid, nie anonimiteit nie |
+| CI/CD-outomatiseringsloper | gehoste loperadres | weggooibare, verantwoordbare uitgaande verbinding | hoog | slegs werkvloei op eie stelsel |
+| Nie-IP plaaslike eerste hop | organisasiepoort | verwyder die internetprotokolstapel van die sensor | laag | ontplooiing wat deur die eienaar goedgekeur is |
 
-## Direct shared NAT and carrier-grade NAT
+## <span class="translation-source-anchor" id="direct-shared-nat-and-carrier-grade-nat"></span>Direkte gedeelde NAT en CGNAT (draer-graad-NAT)
 
-**Mechanics:** verskeie users deel een public address; die access provider map subscriber-side addresses en ports na die public tuple.
+**Werking:** verskeie gebruikers deel een publieke adres; die internettoegangsverskaffer koppel intekenaaradresse en -poorte aan die publieke tuple.
 
-**Pros:** vinnig; geen special client nie; destination-side IP alleen kan dalk slegs ’n household, venue of carrier pool identifiseer.
+**Voordele:** vinnig; geen spesiale kliënt nodig nie; die bestemmingskant se IP-adres alleen kan dalk net ’n huishouding, lokaal of diensverskafferpoel identifiseer.
 
-**Cons:** die provider kan subscriber/port/time mappings behou; accounts en fingerprints bly; ander users kan die address reputation beskadig.
+**Nadele:** die verskaffer kan intekenaar-/poort-/tydkarterings behou; rekeninge en vingerafdrukke bly bestaan; ander gebruikers kan die adres se reputasie benadeel.
 
-**Procedure:** (1) bevestig of die authorized access NAT/CGNAT gebruik; (2) teken die presiese public IP en source port by ’n owned endpoint aan; (3) hou application identities geskei; (4) moenie shared addressing as ’n privacy control behandel nie; (5) gebruik ’n stronger path indien die ISP nie destinations mag leer nie.
+**Prosedure:** (1) bevestig of die gemagtigde toegang NAT/CGNAT gebruik; (2) teken die presiese publieke IP-adres en bronpoort by ’n eindpunt wat jy besit aan; (3) hou toepassingidentiteite geskei; (4) moenie gedeelde adressering as ’n privaatheidsmaatreël beskou nie; (5) gebruik ’n sterker roete as die ISP nie bestemmings mag ken nie.
 
-**Detection:** destinations behoort source port en presiese tyd te behou, nie net IP nie. Providers correlate NAT allocation logs; investigators join account/device/browser evidence.
+**Opsporing:** bestemmings behoort die bronpoort en presiese tyd te behou, nie net die IP-adres nie. Verskaffers korreleer NAT-toewysingslogboeke; ondersoekers koppel rekening-/toestel-/blaaierbewyse.
 
-## Commercial VPN
+## <span class="translation-source-anchor" id="commercial-vpn"></span>Kommersiële VPN
 
-**Mechanics:** ’n encrypted full-tunnel connection terminateer by die VPN; destinations sien sy egress. Die VPN kan normaalweg source, timing en destinations aan mekaar koppel.
+**Werking:** ’n geënkripteerde voltonnelverbinding eindig by die VPN; bestemmings sien die VPN se uitgaande verkeer. Die VPN kan gewoonlik die bron, tydsberekening en bestemmings aan mekaar koppel.
 
-**Pros:** vinnig; eenvoudig; beskerm teen local passive observation; stabiele of gedeelde exits; goed vir controlled red-team egress.
+**Voordele:** vinnig; eenvoudig; beskerm teen plaaslike passiewe waarneming; stabiele of gedeelde uitgangspunte; geskik vir beheerde rooi-span-uitgaande verkeer.
 
-**Cons:** concentrated trust; billing/login telemetry; kill-switch/DNS/IPv6 failures; shared exits word dikwels reputation-blocked.
+**Nadele:** gekonsentreerde vertroue; fakturerings-/aanmeldtelemetrie; foute met noodskakelaar/DNS/IPv6; gedeelde uitgangspunte word dikwels weens hul reputasie geblokkeer.
 
-**Procedure:** (1) identify provider, owner, jurisdiction, retention en assessment policy; (2) installeer die signed official client; (3) enable full tunnel, always-on en fail-closed behavior; (4) route DNS en IPv6 doelbewus; (5) verify observed IPv4/IPv6/DNS by ’n owned endpoint; (6) stop/reconnect die tunnel en bevestig dat geen clear fallback bestaan nie.<sup>[[1]](#references)</sup>
+**Prosedure:** (1) identifiseer die verskaffer, eienaar, jurisdiksie, databewaring en assesseringsbeleid; (2) installeer die amptelike, ondertekende kliënt; (3) aktiveer voltonnel-, altyd-aan- en faalgeslote gedrag; (4) stuur DNS en IPv6 doelbewus deur die tonnel; (5) verifieer die waargenome IPv4/IPv6/DNS by ’n eindpunt wat jy besit; (6) stop/herkoppel die tonnel en bevestig dat daar geen onbeskermde terugval is nie.<sup>[[1]](#references)</sup>
 
-**Detection:** local networks sien ’n lang encrypted flow na VPN infrastructure; providers het authentication/connection records; destinations gebruik ASN/reputation plus account-, TLS/browser- en behavior correlation.
+**Opsporing:** plaaslike netwerke sien ’n lang geënkripteerde verbinding na VPN-infrastruktuur; verskaffers het stawings-/verbindingrekords; bestemmings gebruik ASN/reputasie saam met rekening-, TLS-/blaaier- en gedragskorrelasie.
 
-## Self-hosted VPN or rented VPS egress
+## <span class="translation-source-anchor" id="self-hosted-vpn-or-rented-vps-egress"></span>Selfgehoste VPN of uitgaande verkeer via ’n gehuurde VPS
 
-**Mechanics:** die operator beheer ’n WireGuard/OpenVPN gateway of forward traffic deur ’n rented server.
+**Werking:** die operateur beheer ’n WireGuard-/OpenVPN-poort of stuur verkeer deur ’n gehuurde bediener.
 
-**Pros:** voorspelbare hoë spoed; fixed allowlistable address; custom logging/firewall; goeie incident control.
+**Voordele:** voorspelbare hoë spoed; vaste adres wat by ’n toelaatlys gevoeg kan word; pasgemaakte aantekening/brandmuur; goeie beheer oor insidente.
 
-**Cons:** low anonymity set; cloud tenant, payment, source login, API en image history link die operator; ’n distinctive new server is maklik om te cluster.
+**Nadele:** klein anonimiteitsgroep; wolkhulptenant, betaling, bronaanmelding, API en beeldgeskiedenis koppel die operateur daaraan; ’n kenmerkende nuwe bediener is maklik om saam te groepeer.
 
-**Procedure:** (1) create ’n engagement-specific organization project; (2) provision ’n supported image en fixed address; (3) restrict management tot MFA/key-based administration; (4) configure full-tunnel egress en DNS; (5) allow slegs scoped destinations waar prakties; (6) test leak/failure behavior; (7) retain controller audit records; (8) destroy credentials en resources tydens teardown.
+**Prosedure:** (1) skep ’n organisasieprojek vir die spesifieke opdrag; (2) voorsien ’n ondersteunde beeld en vaste adres; (3) beperk bestuur tot MFA-/sleutelgebaseerde administrasie; (4) stel voltonnel-uitgaande verkeer en DNS op; (5) laat slegs bestemmings binne die omvang toe waar dit prakties is; (6) toets lek-/mislukkingsgedrag; (7) behou kontroleerderouditrekords; (8) vernietig geloofsbriewe en hulpbronne wanneer die omgewing afgebreek word.
 
-**Detection:** correlate hosting ASN, first-seen address, certificate/service fingerprint en scanning behavior; cloud owners gebruik control-plane-, console-, billing- en flow logs.
+**Opsporing:** korreleer die gasheer-ASN, die adres wat eerste waargeneem is, die sertifikaat-/diensvingerafdruk en skanderingsgedrag; wolkeienaars gebruik beheervlak-, konsole-, fakturerings- en vloeilogboeke.
 
-## HTTP CONNECT, SOCKS and SSH forwarding
+## <span class="translation-source-anchor" id="http-connect-socks-and-ssh-forwarding"></span>HTTP CONNECT-, SOCKS- en SSH-aanstuur
 
-**Mechanics:** ’n application vra ’n proxy om ’n TCP stream te open; SOCKS kan ook name resolution en UDP oordra, afhangend van die weergawe; SSH forward streams binne een encrypted session.
+**Werking:** ’n toepassing vra ’n instaanbediener om ’n TCP-stroom oop te maak; SOCKS kan, afhangend van die weergawe, ook naamresolusie en UDP vervoer; SSH stuur strome binne een geënkripteerde sessie aan.
 
-**Pros:** lightweight; per-application; vinnig; nuttig vir chaining en toegang tot segmented networks.
+**Voordele:** liggewig; per toepassing; vinnig; nuttig om verbindings te ketting en gesegmenteerde netwerke te bereik.
 
-**Cons:** applications kan dit bypass; DNS kan lek; proxy sien aangrensende endpoints; browser state bly; open proxies kan traps of compromised systems wees.
+**Nadele:** toepassings kan dit omseil; DNS kan uitlek; die instaanbediener sien aangrensende eindpunte; blaaierstatus bly behoue; oop instaanbedieners kan lokvalle of gekompromitteerde stelsels wees.
 
-**Procedure:** (1) deploy die proxy op ’n owned host; (2) require authentication en restrict source/destination; (3) configure een disposable application profile; (4) ensure remote DNS resolution waar nodig; (5) verify met ’n owned DNS/HTTP endpoint; (6) block direct egress vir die workload; (7) inspect en rotate proxy credentials.
+**Prosedure:** (1) ontplooi die instaanbediener op ’n gasheer wat jy besit; (2) vereis verifikasie en beperk die bron/bestemming; (3) stel een weggooibare toepassingsprofiel op; (4) verseker afstands-DNS-resolusie waar nodig; (5) verifieer met ’n DNS-/HTTP-eindpunt wat jy besit; (6) blokkeer direkte uitgaande verkeer vir die werklas; (7) inspekteer en roteer instaanbedienerbewyse.
 
-**Detection:** identify tunnel-capable processes, CONNECT/SOCKS negotiation, lang SSH sessions en destinations wat nie met die application ooreenstem nie; proxy logs reconstruct streams.
+**Opsporing:** identifiseer prosesse wat tonnels kan gebruik, CONNECT-/SOCKS-onderhandeling, lang SSH-sessies en bestemmings wat nie met die toepassing strook nie; instaanbedienerlogboeke kan strome rekonstrueer.
 
-## URL-rewriting web proxy and browser proxy extension
+## <span class="translation-source-anchor" id="url-rewriting-web-proxy-and-browser-proxy-extension"></span>Webinstaanbediener wat URL’s herskryf en blaaierinstaanbedieneruitbreiding
 
-**Mechanics:** ’n website fetch ’n destination en rewrite links/forms deur sy eie origin, of ’n extension stuur browser requests na ’n proxy. Die destination sien die service, terwyl die service plaintext kan sien ná TLS termination en content kan inject of retain.
+**Werking:** ’n webwerf haal ’n bestemming op en herskryf skakels/vorms deur sy eie oorsprong, of ’n uitbreiding stuur blaaierversoeke na ’n instaanbediener. Die bestemming sien die diens, terwyl die diens gewone teks kan sien nadat TLS beëindig is, en inhoud kan invoeg of behou.
 
-**Pros:** geen system-wide client nie; vinnig vir eenvoudige browsing; werk waar VPN installation onmoontlik is.
+**Voordele:** geen stelselwye kliënt nie; vinnig vir eenvoudige blaai; werk waar VPN-installasie onmoontlik is.
 
-**Cons:** proxy kan credentials/content lees, downloads rewrite en users fingerprint; scripts/WebSockets/downloads kan bypass; browser extension het broad privileges; klein anonymity set en gereelde blocking.
+**Nadele:** die instaanbediener kan aanmeldbewyse/inhoud lees, aflaaie herskryf en gebruikers vingerafdruk; skrifte/WebSockets/aflaaie kan dit omseil; die blaaieruitbreiding het breë voorregte; klein anonimiteitstel en gereelde blokkering.
 
-**Procedure:** (1) gebruik slegs ’n organization-operated proxy vir authorized testing; (2) isolateer dit in ’n disposable browser sonder personal accounts; (3) prohibit password entry en sensitive downloads; (4) verify dat elke subresource op ’n owned page deur die proxy resolve; (5) test WebSocket-, download- en form behavior; (6) remove die extension/profile ná gebruik.
+**Prosedure:** (1) gebruik slegs ’n instaanbediener wat deur die organisasie bedryf word vir gemagtigde toetsing; (2) isoleer dit in ’n weggooibare blaaier sonder persoonlike rekeninge; (3) verbied die invoer van wagwoorde en sensitiewe aflaaie; (4) verifieer dat elke subhulpbron op ’n bladsy wat jy besit deur die instaanbediener opgelos word; (5) toets WebSocket-, aflaai- en vormgedrag; (6) verwyder die uitbreiding/profiel ná gebruik.
 
-**Detection:** destination log die proxy; enterprise proxy/DNS en extension inventory identify die service; content-security/reporting of owned canary subresources reveal direct bypass; proxy logs map user session na targets.
+**Opsporing:** die bestemming teken die instaanbediener aan; ondernemingsinstaanbediener-/DNS-logboeke en die uitbreidinginventaris identifiseer die diens; inhoudsekuriteit/verslagdoening of subhulpbronne as kanaries wat jy besit, onthul direkte omseiling; instaanbedienerlogboeke koppel gebruikersessies aan teikens.
 
-## Multi-hop proxy or provider multi-hop VPN
+## <span class="translation-source-anchor" id="multi-hop-proxy-or-provider-multi-hop-vpn"></span>Meerhop-instaanbediener of instaan-VPN-verskaffer met meerhoproetering
 
-**Mechanics:** ’n entry sien die source terwyl een of meer traversal relays dit skei van ’n exit wat die destination sien.
+**Werking:** ’n ingang sien die bron, terwyl een of meer deurgangsrelêers dit skei van ’n uitgang wat die bestemming sien.
 
-**Pros:** geen gewone relay benodig albei kante nie; failure/seizure van een node reveal minder; flexible geography.
+**Voordele:** geen gewone relêer hoef albei kante te ken nie; mislukking of beslaglegging op een nodus onthul minder; buigsame geografie.
 
-**Cons:** shared administration/logs defeat die split; latency; timing correlation; meer failure en DNS routes; dieselfde account/payment kan elke hop join.
+**Nadele:** gedeelde administrasie/logboeke ondermyn die skeiding; latensie; tydsberekeningskorrelasie; meer fout- en DNS-roetes; dieselfde rekening/betaling kan al die hoppe aan mekaar koppel.
 
-**Procedure:** (1) define watter observer elke hop remove; (2) gebruik independently administered owned/approved relays waar separation saak maak; (3) enforce entry-only access vanaf die workload; (4) ensure elke relay kan slegs die volgende hop bereik; (5) verify logs op elke layer; (6) stop elke hop en confirm fail-closed behavior. Reproduce with [Lab 1](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain).
+**Prosedure:** (1) bepaal watter waarnemer elke hop uitsluit; (2) gebruik relêers wat onafhanklik geadministreer word en wat jy besit/goedgekeur het wanneer skeiding belangrik is; (3) dwing toegang slegs via die ingang vanaf die werklas af; (4) verseker dat elke relêer slegs die volgende hop kan bereik; (5) verifieer logboeke by elke laag; (6) stop elke hop en bevestig dat verkeer by mislukking geblokkeer word. Reproduseer met [Lab 1](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain).
 
-**Detection:** correlate adjacent NetFlow timing/volume, repeated proxy handshakes en common controller infrastructure; moenie operator geography uit die exit aflei nie.
+**Opsporing:** korreleer aangrensende NetFlow-tydsberekening/-volume, herhaalde instaanbedienerhanddrukke en gemeenskaplike beheerderinfrastruktuur; moenie die operateur se geografie uit die uitgang aflei nie.
 
-## Split-knowledge application relay and OHTTP
+## <span class="translation-source-anchor" id="split-knowledge-application-relay-and-ohttp"></span>Toepassingsrelêer met verdeelde kennis en OHTTP
 
-**Mechanics:** die client encrypt ’n stateless HTTP message na ’n gateway en stuur dit deur ’n relay. Die relay sien client IP maar nie die request nie; die gateway sien die request maar normaalweg slegs die relay IP.
+**Meganika:** die kliënt enkripteer ’n staatlose HTTP-boodskap vir ’n poort en stuur dit deur ’n aflosbediener. Die aflosbediener sien die kliënt se IP-adres, maar nie die versoek nie; die poort sien die versoek, maar gewoonlik net die aflosbediener se IP-adres.
 
-**Pros:** strong, auditable privacy partition vir supported requests; lower overhead as general anonymity networks.
+**Voordele:** sterk, ouditeerbare privaatheidskeiding vir ondersteunde versoeke; laer las as algemene anonimiteitsnetwerke.
 
-**Cons:** nie arbitrary browsing nie; cookies/authentication kan relink; relay/gateway collusion en traffic analysis bly; die application moet dit implementeer.
+**Nadele:** nie vir willekeurige blaai nie; koekies/staafverifikasie kan weer skakeling moontlik maak; samespanning tussen aflosbediener en poort en verkeersontleding bly moontlik; die toepassing moet dit implementeer.
 
-**Procedure:** (1) selecteer ’n application wat RFC 9458 explicitly support; (2) verify gateway keys deur die official configuration path; (3) avoid stable per-user fields; (4) stuur slegs die supported stateless request; (5) compare relay-, gateway- en target logs; (6) test key rotation/failure sonder direct fallback.<sup>[[2]](#references)</sup>
+**Prosedure:** (1) kies ’n toepassing wat RFC 9458 uitdruklik ondersteun; (2) verifieer poortsleutels via die amptelike konfigurasiepad; (3) vermy stabiele velde per gebruiker; (4) stuur slegs die ondersteunde staatlose versoek; (5) vergelyk die aflosbediener-, poort- en teikenlogboeke; (6) toets sleutelrotasie/-faling sonder direkte terugval.<sup>[[2]](#references)</sup>
 
-**Detection:** enterprise endpoints expose die initiating process en OHTTP relay; gateways detect malformed/replayed traffic; timing en stable payload/account fields kan requests correlate.
+**Opsporing:** ondernemings-eindpunte stel die proses wat die versoek begin en die OHTTP-aflosbediener bloot; poorte bespeur verkeerd gevormde/herhaalde verkeer; tydsberekening en stabiele inhouds-/rekeningvelde kan versoeke met mekaar verbind.
 
-## MASQUE CONNECT-UDP/CONNECT-IP and HTTP privacy proxies
+## <span class="translation-source-anchor" id="masque-connect-udpconnect-ip-and-http-privacy-proxies"></span>MASQUE CONNECT-UDP/CONNECT-IP en HTTP-privaatheidsinstaanbedieners
 
-**Mechanics:** HTTP Extended CONNECT oor TLS/QUIC dra UDP- of IP-packets deur ’n proxy. Dit kan ’n moderne VPN-like tunnel implementeer en transport met HTTP/3 blend, maar die proxy bly ’n observer.<sup>[[3]](#references)</sup>
+**Meganika:** HTTP Extended CONNECT oor TLS/QUIC dra UDP- of IP-pakkies deur ’n instaanbediener. Dit kan ’n moderne VPN-agtige tonnel implementeer en vervoer met HTTP/3 laat saamsmelt, maar die instaanbediener bly ’n waarnemer.<sup>[[3]](#references)</sup>
 
-**Pros:** efficient multiplexing/roaming; support UDP of full IP; deploy deur moderne HTTP infrastructure.
+**Voordele:** doeltreffende multiverbinding/roaming; ondersteun UDP of volledige IP; kan deur moderne HTTP-infrastruktuur ontplooi word.
 
-**Cons:** nie ’n anonymity network nie; proxy/account sien source en destinations; QUIC/HTTP fingerprints en well-known paths is sigbaar vir endpoints/providers.
+**Nadele:** nie ’n anonimiteitsnetwerk nie; die instaanbediener/rekening sien die bron en bestemmings; QUIC-/HTTP-vingerafdrukke en bekende paaie is vir eindpunte/diensverskaffers sigbaar.
 
-**Procedure:** (1) use ’n client/service wat RFC 9298/9484 support dokumenteer; (2) authenticate proxy certificate/configuration; (3) define allowed target routes; (4) enable encrypted DNS binne die path; (5) verify UDP, TCP, IPv6 en failover teen owned endpoints; (6) inspect proxy request- en flow logs.
+**Prosedure:** (1) gebruik ’n kliënt/diens wat ondersteuning vir RFC 9298/9484 dokumenteer; (2) staaf die instaanbedienersertifikaat/-konfigurasie; (3) definieer toegelate teikenroetes; (4) aktiveer geënkripteerde DNS binne die pad; (5) verifieer UDP, TCP, IPv6 en oorskakeling teenoor eindpunte wat jy besit; (6) ondersoek instaanbediener se versoek- en vloeilogboeke.
 
-**Detection:** endpoints sien die client process en virtual interface; networks kan sustained QUIC/TLS na ’n proxy classify; proxy logs expose CONNECT target/path en assigned routes.
+**Opsporing:** eindpunte sien die kliëntproses en virtuele koppelvlak; netwerke kan volgehoue QUIC/TLS-verbindings na ’n instaanbediener klassifiseer; instaanbedienerlogboeke stel CONNECT-teiken/-pad en toegewysde roetes bloot.
 
-## Tor Browser
+## <span class="translation-source-anchor" id="tor-browser"></span>Tor-blaaier
 
-**Mechanics:** Tor select guard-, middle- en exit relays; layered encryption beperk elke relay se view. Tor Browser voeg ’n standardized browser by wat bedoel is om fingerprinting te weerstaan.
+**Meganika:** Tor kies wag-, middel- en uitgangsaflosbedieners; gelaagde enkripsie beperk wat elke aflosbediener kan sien. Tor-blaaier bied ’n gestandaardiseerde blaaier wat ontwerp is om vingerafdrukke teë te werk.
 
-**Pros:** large public anonymity set; geen ordinary relay ken albei ends nie; destination unlinkability sonder om servers te operate.
+**Voordele:** ’n groot openbare anonimiteitspoel; geen gewone enkele aflosbediener ken albei kante nie; bestemmings kan nie aan mekaar gekoppel word nie, sonder dat jy bedieners hoef te bedryf.
 
-**Cons:** stadiger; TCP-focused; exit reputation/blocks; logins en disclosures identify die user; low-latency timing correlation bly.
+**Nadele:** stadiger; hoofsaaklik vir TCP; reputasie-/blokkeringsprobleme by uitgangsaflosbedieners; aanmeldings en bekendmakings identifiseer die gebruiker; korrelasie van tydsberekening met lae latensie bly moontlik.
 
-**Procedure:** (1) download en verify Tor Browser van die project; (2) keep defaults en avoid extensions; (3) choose ’n appropriate security level; (4) create ’n separate identity/session; (5) avoid identifying accounts en external active documents; (6) use HTTPS of authenticated onion services; (7) verify die exit slegs met ’n owned endpoint.<sup>[[4]](#references)</sup>
+**Prosedure:** (1) laai Tor-blaaier van die projek af en verifieer dit; (2) behou die verstekinstellings en vermy uitbreidings; (3) kies ’n gepaste sekuriteitsvlak; (4) skep ’n aparte identiteit/sessie; (5) vermy identifiserende rekeninge en eksterne aktiewe dokumente; (6) gebruik HTTPS of geverifieerde uiedienste; (7) verifieer die uitgang slegs met ’n eindpunt wat jy besit.<sup>[[4]](#references)</sup>
 
-**Detection:** local networks kan known guard traffic identify tensy ’n bridge/transport gebruik word; destinations sien exits en Tor Browser behavior; end-to-end observers correlate timing/volume.
+**Opsporing:** plaaslike netwerke kan bekende wagverkeer identifiseer, tensy ’n brug/vervoer gebruik word; bestemmings sien uitgangsaflosbedieners en Tor-blaaiergedrag; waarnemers aan albei kante kan tydsberekening/volume korreleer.
 
-## Tor bridges and pluggable transports
+## <span class="translation-source-anchor" id="tor-bridges-and-pluggable-transports"></span>Tor-brûe en inpropbare vervoermetodes
 
-**Mechanics:** ’n non-public bridge replace die public guard; obfs4, Snowflake of WebTunnel verander die first-hop transport om simple blocking/probing te weerstaan.
+**Meganika:** ’n nie-openbare brug vervang die openbare wagaflosbediener; obfs4, Snowflake of WebTunnel verander die eerstehop-vervoer om eenvoudige blokkering/ondersoek te weerstaan.
 
-**Pros:** circumvent censorship en hide obvious public-relay destinations; behou die Tor circuit ná entry.
+**Voordele:** omseil sensuur en verberg duidelike bestemmings van openbare aflosbedieners; behou die Tor-kring ná ingang.
 
-**Cons:** transport patterns/bridge discovery bly moontlik; variable performance; voeg geen protection teen accounts of global timing by nie.
+**Nadele:** vervoermodusse/ontdekking van brûe bly moontlik; wisselvallige werkverrigting; bied geen bykomende beskerming teen rekeninge of globale tydskorrelasie nie.
 
-**Procedure:** (1) probeer direct Tor first; (2) kies in Tor Browser Connection settings ’n built-in supported transport of request ’n official bridge; (3) moenie random binaries/lists gebruik nie; (4) connect en run ’n benign test; (5) test reconnect en clock; (6) keep all other browser settings standard.<sup>[[5]](#references)</sup>
+**Prosedure:** (1) probeer eers Tor direk; (2) kies in Tor-blaaier se verbindingsinstellings ’n ingeboude ondersteunde vervoermodus of vra vir ’n amptelike brug; (3) moenie lukrake binêre lêers/lyste gebruik nie; (4) koppel en voer ’n onskadelike toets uit; (5) toets herverbinding en die klok; (6) hou alle ander blaaierinstellings op die standaardwaardes.<sup>[[5]](#references)</sup>
 
-**Detection:** censors gebruik destination discovery, protocol/flow classification en active probing; defenders behoort circumvention use van compromise te onderskei en op endpoint process/context te steun.
+**Opsporing:** Sensore gebruik bestemmingsontdekking, protokol-/vloeiklassifikasie en aktiewe ondersoek; verdedigers moet die gebruik van omseiling van ’n kompromittering onderskei en op eindpuntprosesse/-konteks staatmaak.
 
-## VPN before Tor and Tor before VPN
+## <span class="translation-source-anchor" id="vpn-before-tor-and-tor-before-vpn"></span>VPN vóór Tor en Tor vóór VPN
 
-**Mechanics:** VPN-before-Tor hide direct Tor use van die access ISP maar expose die source aan die VPN. Tor-before-VPN gee die VPN post-Tor traffic en dikwels ’n stable customer/tunnel identity.
+**Meganika:** VPN-voor-Tor verberg direkte Tor-gebruik vir die toegangs-ISP, maar stel die bron aan die VPN bloot. Tor-voor-VPN gee die VPN verkeer ná Tor en dikwels ’n stabiele kliënt-/tonnelidentiteit.
 
-**Pros:** remove ’n specific observer wanneer correct designed; kan networks bereik wat een layer block.
+**Voordele:** verwyder ’n spesifieke waarnemer wanneer dit korrek ontwerp is; kan netwerke bereik wat een laag blokkeer.
 
-**Cons:** complexity, uncommon fingerprint, leaks, reduced anonymity set en false confidence; Tor Project behandel combinations as advanced.<sup>[[6]](#references)</sup>
+**Nadele:** kompleksiteit, ’n ongewone vingerafdruk, lekkasies, ’n kleiner anonimiteitsgroep en valse vertroue; die Tor Project beskou kombinasies as gevorderd.<sup>[[6]](#references)</sup>
 
-**Procedure:** (1) write die observer removed en new observer introduced; (2) use ’n disposable environment; (3) establish slegs die intended outer path; (4) enforce firewall routes; (5) verify DNS/IPv4/IPv6 en elke failure order; (6) compare beide providers se visibility; (7) abandon die stack indien dit geen measurable advantage het nie.
+**Prosedure:** (1) skryf neer watter waarnemer verwyder en watter nuwe waarnemer bekendgestel word; (2) gebruik ’n weggooibare omgewing; (3) vestig slegs die bedoelde buitenste roete; (4) dwing firewall-roetes af; (5) verifieer DNS/IPv4/IPv6 en elke mislukkingsvolgorde; (6) vergelyk albei verskaffers se sigbaarheid; (7) laat vaar die stapeling as dit geen meetbare voordeel inhou nie.
 
-**Detection:** local/VPN/Tor observers sien verskillende adjacent layers; timing bly end-to-end; unusual nested tunnel fingerprints en provider accounts kan sessions link.
+**Opsporing:** plaaslike/VPN-/Tor-waarnemers sien verskillende aangrensende lae; tydsberekening bly end-tot-end; ongewone geneste tonnelvingerafdrukke en verskafferrekeninge kan sessies aan mekaar koppel.
 
-## Onion service
+## <span class="translation-source-anchor" id="onion-service"></span>Uiediens
 
-**Mechanics:** beide client en service build Tor circuits na ’n rendezvous, wat die service IP verberg en ’n exit vermy.
+**Meganika:** sowel die kliënt as die diens bou Tor-kringe na ’n ontmoetingspunt, wat die diens se IP verberg en ’n uitgang vermy.
 
-**Pros:** source- en service-location protection; end-to-end onion authentication; geen public inbound port nie; optional client authorization.
+**Voordele:** beskerming van die bron en diens se ligging; end-tot-end-uieverifikasie; geen openbare inkomende poort nie; opsionele kliëntmagtiging.
 
-**Cons:** origin leaks deur updates/analytics/errors; onion key is critical; application identity/timing en host compromise bly.
+**Nadele:** die oorsprong kan deur opdaterings/ontledings/foute uitlek; die uiesleutel is krities; toepassingsidentiteit/tydsberekening en kompromittering van die gasheer bly risiko’s.
 
-**Procedure:** (1) isolateer die application en bind dit slegs aan loopback/socket; (2) install supported Tor; (3) configure ’n v3 onion service volgens official instructions; (4) protect/back up sy key slegs indien stable identity nodig is; (5) add client authorization vir closed use; (6) remove third-party fetches; (7) externally verify dat die origin nie reachable is nie.<sup>[[7]](#references)</sup>
+**Prosedure:** (1) isoleer die toepassing en bind dit slegs aan loopback/socket; (2) installeer ’n ondersteunde Tor-weergawe; (3) stel ’n v3-uiediens op volgens amptelike instruksies; (4) beskerm/rugsteun sy sleutel slegs as ’n stabiele identiteit nodig is; (5) voeg kliëntmagtiging by vir geslote gebruik; (6) verwyder derdeparty-versoeke; (7) verifieer ekstern dat die oorsprong nie bereikbaar is nie.<sup>[[7]](#references)</sup>
 
-**Detection:** host/network defenders find Tor process/configuration en outbound circuits; application errors, DNS, certificates of third-party resources kan origin expose.
+**Opsporing:** gasheer-/netwerkverdedigers vind Tor-prosesse/-konfigurasie en uitgaande kringe; toepassingsfoute, DNS, sertifikate of derdepartyhulpbronne kan die oorsprong blootlê.
 
-## I2P internal services
+## <span class="translation-source-anchor" id="i2p-internal-services"></span>I2P-interne dienste
 
-**Mechanics:** I2P gebruik aparte unidirectional inbound/outbound tunnels vir destinations binne die overlay; public-Internet outproxies voeg ’n trust point by.
+**Meganika:** I2P gebruik afsonderlike eenrigtingtonnels vir inkomende en uitgaande verkeer na bestemmings binne die oorlegnetwerk; uitgaan-instaanbedieners na die openbare internet voeg ’n vertrouenspunt by.
 
-**Pros:** decentralized internal publishing; geen official exit dependency nie; separate inbound/outbound paths.
+**Voordele:** gedesentraliseerde interne publisering; geen afhanklikheid van ’n amptelike uitgang nie; afsonderlike inkomende en uitgaande roetes.
 
-**Cons:** nie ’n general web replacement nie; smaller ecosystem; long-running peer behavior; outproxy kan public browsing observe.
+**Nadele:** nie ’n algemene plaasvervanger vir die web nie; kleiner ekosisteem; gedrag van eweknieë wat lank aanhou; ’n uitgaan-instaanbediener kan openbare blaaiwerk waarneem.
 
-**Procedure:** (1) install from official source; (2) use ’n dedicated context; (3) allow integration/bandwidth stabilization; (4) access ’n I2P-native owned service; (5) avoid outproxies tensy explicitly required; (6) verify shutdown gee geen direct fallback nie; (7) inspect local peer- en service logs.<sup>[[8]](#references)</sup>
+**Prosedure:** (1) installeer vanaf die amptelike bron; (2) gebruik ’n toegewyde konteks; (3) laat integrasie/bandwydtestabilisering toe; (4) verkry toegang tot ’n I2P-inheemse diens wat jy besit; (5) vermy uitgaan-instaanbedieners tensy dit uitdruklik vereis word; (6) verifieer dat afsluiting geen direkte terugvalroete bied nie; (7) ondersoek plaaslike eweknie- en dienslogboeke.<sup>[[8]](#references)</sup>
 
-**Detection:** local networks sien long-lived peer traffic en bootstrap behavior; endpoints expose router/application processes; outproxies log exits.
+**Opsporing:** plaaslike netwerke sien langdurige eweknieverkeer en selflaaigedrag; eindpunte openbaar roeteerder-/toepassingsprosesse; uitgaan-instaanbedieners teken uitgange aan.
 
-## Mixnets
+## <span class="translation-source-anchor" id="mixnets"></span>Mengnetwerke
 
-**Mechanics:** fixed-size packets, batching, delay, reordering en cover traffic verminder timing correlation; gateways bridge applications.
+**Meganika:** pakkies van vaste grootte, bondelverwerking, vertraging, herrangskikking en dekkingsverkeer verminder tydskorrelasie; poorte verbind toepassings.
 
-**Pros:** better resistance teen timing analysis as low-latency proxies; nuttig vir asynchronous messages/transactions.
+**Voordele:** beter weerstand teen tydsberekeningsontleding as laevertragingsinstaanbedieners; nuttig vir asinchroniese boodskappe/transaksies.
 
-**Cons:** latency, bandwidth overhead, smaller deployment en application limits; gateway/account metadata kan voortbestaan.
+**Nadele:** vertraging, bandwydteoorhoofse koste, kleiner ontplooiings- en toepassingsbeperkings; poort- en rekeningmetadata kan behoue bly.
 
-**Procedure:** (1) selecteer ’n maintained client en supported application; (2) lees die actual threat model; (3) install in ’n separate compartment; (4) send benign data na ’n owned endpoint; (5) measure latency/reliability en reply path; (6) test gateway failure; (7) never disable delays/cover traffic merely for speed.<sup>[[9]](#references)</sup>
+**Prosedure:** (1) kies ’n onderhoude kliënt en ondersteunde toepassing; (2) lees die werklike bedreigingsmodel; (3) installeer in ’n aparte kompartement; (4) stuur onskadelike data na ’n eindpunt wat jy besit; (5) meet vertraging/betroubaarheid en die antwoordpad; (6) toets poortfaling; (7) moet nooit vertragings/dekverkeer uitskakel bloot vir spoed nie.<sup>[[9]](#references)</sup>
 
-**Detection:** endpoints identify die client; access networks kan gateways/packet cadence classify; gateways en exits observe adjacent roles, terwyl broader correlation langer statistical windows benodig.
+**Opsporing:** eindpunte identifiseer die kliënt; toegangnetwerke kan poorte/pakketkadens klassifiseer; poorte en uitgangspunte sien aangrensende rolle, terwyl breër korrelasie langer statistiese tydvensters vereis.
 
-## GNUnet anonymous file sharing
+## <span class="translation-source-anchor" id="gnunet-anonymous-file-sharing"></span>GNUnet-anonieme lêerdeling
 
-**Mechanics:** GNUnet kan publish/search/download requests deur peers route en cover traffic add volgens ’n anonymity level. Sy documentation waarsku dat default level 1 geen cover traffic vereis nie en dat powerful traffic analysis origin kan identify.<sup>[[10]](#references)</sup>
+**Meganismes:** GNUnet kan publiseer-/soek-/aflaaiversoeke deur eweknieë roeteer en dekverkeer byvoeg volgens ’n anonimiteitsvlak. Sy eie dokumentasie waarsku dat verstekvlak 1 nie dekverkeer vereis nie en dat kragtige verkeersontleding moontlik die oorsprong kan identifiseer.<sup>[[10]](#references)</sup>
 
-**Pros:** decentralized, application-native anonymous sharing; tunable cover-traffic requirement.
+**Voordele:** gedesentraliseerde, toepassingsgeïntegreerde anonieme deling; verstelbare vereiste vir dekverkeer.
 
-**Cons:** nie ordinary anonymous web access nie; performance/storage cost; peer- en traffic-analysis limitations; GNUnet VPN documentation sê sy IP overlay bied nie goeie anonymity nie.
+**Nadele:** nie gewone anonieme webtoegang nie; koste in werkverrigting/berging; beperkings van eweknieë en verkeersontleding; GNUnet VPN-dokumentasie sê dat sy IP-oorleg nie goeie anonimiteit bied nie.
 
-**Procedure:** (1) install ’n maintained official build; (2) isolateer ’n test peer; (3) cap bandwidth/storage; (4) publish ’n harmless unique test file met ’n chosen anonymity level; (5) retrieve van ’n ander owned peer; (6) record cover-traffic en latency; (7) avoid claiming dat die IP VPN component equivalent anonymity bied.
+**Prosedure:** (1) installeer ’n onderhoude amptelike bouweergawe; (2) isoleer ’n toetspoort; (3) beperk bandwydte/berging; (4) publiseer ’n onskadelike, unieke toetslêer met ’n gekose anonimiteitsvlak; (5) haal dit van ’n ander eweknie wat jy besit af; (6) teken dekverkeer en vertraging aan; (7) moenie beweer dat die IP-VPN-komponent gelykwaardige anonimiteit bied nie.
 
-**Detection:** peer bootstrap, overlay traffic, local datastore/process en file identifiers; ’n broad observer kan traffic volume teen cover traffic analyze.
+**Opsporing:** eweknie-aanvangsverbinding, oorlegverkeer, plaaslike datastoor/proses en lêeridentifiseerders; ’n breë waarnemer kan verkeersvolume teenoor dekverkeer ontleed.
 
-## Encrypted DNS, ODoH and ECH
+## <span class="translation-source-anchor" id="encrypted-dns-odoh-and-ech"></span>Geënkripteerde DNS, ODoH en ECH
 
-**Mechanics:** DoH/DoT/DoQ encrypt na ’n resolver; ODoH split client address van query tussen proxy en resolver; ECH encrypt die inner TLS ClientHello/server name.
+**Meganismes:** DoH/DoT/DoQ enkripteer die verbinding met ’n resolver; ODoH skei die kliëntadres van die navraag tussen die instaanbediener en resolver; ECH enkripteer die interne TLS ClientHello/bedienernaam.
 
-**Pros:** remove plaintext DNS/SNI van sommige local observers; ODoH partition source/query knowledge.
+**Voordele:** verwyder gewone teks-DNS/SNI uit die sig van sommige plaaslike waarnemers; ODoH verdeel kennis van die bron/navraag.
 
-**Cons:** nie ’n IP-anonymity path nie; resolver/proxy behou roles; destination IP/timing/volume en endpoint bly; fallback kan lek.
+**Nadele:** nie ’n IP-anonimiteitspad nie; resolver/instaanbediener/bediener behou elk hul rol; bestemmings-IP/tydsberekening/volume en eindpunt bly sigbaar; terugval kan inligting uitlek.
 
-**Procedure:** (1) kies of OS, application of tunnel DNS beheer; (2) enable strict encrypted mode of supported ODoH; (3) test ’n unique owned domain; (4) capture locally om geen clear query te bevestig; (5) fail die resolver en verify intended behavior; (6) vir ECH, confirm server diagnostics show inner ClientHello acceptance.<sup>[[11]](#references)</sup>
+**Prosedure:** (1) kies of die bedryfstelsel, toepassing of tonnel DNS hanteer; (2) aktiveer streng geënkripteerde modus of ondersteunde ODoH; (3) toets ’n unieke domein wat jy besit; (4) neem ’n plaaslike opname om te bevestig dat geen onversluierde navraag sigbaar is nie; (5) laat die resolver faal en verifieer die beoogde gedrag; (6) bevestig vir ECH dat die bedienerdiagnostiek aanvaarding van die interne ClientHello toon.<sup>[[11]](#references)</sup>
 
-**Detection:** endpoint/resolver logs expose queries; networks identify encrypted-resolver endpoints en destination flows; ECH state is visible by endpoints/CDN al is dit op die path hidden.
+**Opsporing:** eindpunt-/resolverlogboeke stel navrae bloot; netwerke identifiseer geënkripteerde-resolver-eindpunte en bestemmingsverbindings; ECH-status is by eindpunte/CDN sigbaar, selfs wanneer dit op die netwerkpad versteek is.
 
-## Split-provider privacy relay
+## <span class="translation-source-anchor" id="split-provider-privacy-relay"></span>Privaatheidsaflos met geskeide verskaffers
 
-**Mechanics:** products soos iCloud Private Relay gebruik ’n ingress wat die client ken en ’n independently operated egress wat die destination ken, met coarse region handling.
+**Meganismes:** produkte soos iCloud Private Relay gebruik ’n ingangspunt wat die kliënt ken en ’n onafhanklik bedryfde uitgangspunt wat die bestemming ken, met hantering van ’n growwe streek.
 
-**Pros:** low-friction split knowledge; vinnig; integrated DNS/web protection vir supported traffic.
+**Voordele:** maklike verdeling van kennis; vinnig; geïntegreerde DNS-/webbeskerming vir ondersteunde verkeer.
 
-**Cons:** product/application scope is limited; account/platform provider identify steeds customer; nie arbitrary system anonymity nie; collusion/legal en timing risks.
+**Nadele:** produk-/toepassingsomvang is beperk; rekening-/platformverskaffer identifiseer steeds die kliënt; nie arbitrêre stelselanonieme werking nie; risiko’s van samespanning/regstappe en tydsberekening.
 
-**Procedure:** (1) confirm presies watter applications en traffic types supported word; (2) enable die feature onder ’n dedicated platform context waar toepaslik; (3) select region behavior; (4) test Safari/DNS en unsupported applications separately; (5) inspect die destination address; (6) test network switching/failure.<sup>[[12]](#references)</sup>
+**Prosedure:** (1) bevestig presies watter toepassings en verkeerstipes ondersteun word; (2) aktiveer die funksie binne ’n toegewyde platformkonteks waar toepaslik; (3) kies streekgedrag; (4) toets Safari/DNS en onondersteunde toepassings afsonderlik; (5) ondersoek die bestemmingsadres; (6) toets netwerkwisseling/faling.<sup>[[12]](#references)</sup>
 
-**Detection:** access sien ingress; destination sien egress; platform/relay logs en account records span hul respective layer; unsupported applications expose normal paths.
+**Opsporing:** toegang sien inkomende verkeer; bestemming sien uitgaande verkeer; platform-/aflosbedienerlogboeke en rekeningrekords dek hul onderskeie lae; toepassings wat nie ondersteun word nie, stel normale paaie bloot.
 
-## Remote browser, VDI, RDP or organization jump host
+## <span class="translation-source-anchor" id="remote-browser-vdi-rdp-or-organization-jump-host"></span>Afgeleë blaaier, VDI, RDP of organisasie se springbediener
 
-**Mechanics:** browsing/tool execution gebeur op ’n remote system; die destination sien sy egress terwyl die workspace provider die operator connection en control plane sien.
+**Werking:** blaai en gereedskapuitvoering vind op ’n afgeleë stelsel plaas; die bestemming sien die stelsel se uitgaande verkeer, terwyl die werkruim verskaffer die operateurverbinding en beheervlak sien.
 
-**Pros:** vinnig; isolate risky content; stable controlled egress; disposable state en strong organizational audit.
+**Voordele:** vinnig; isoleer riskante inhoud; stabiele, beheerde uitgaande verkeer; wegdoenbare toestand en sterk organisatoriese ouditering.
 
-**Cons:** provider/admin kan session/account observe; screen/clipboard/file channels leak; remote browser fingerprint kan unique wees; nie anonymous vir die workspace owner nie.
+**Nadele:** verskaffer-/administrateur kan die sessie/rekening waarneem; skerm-/knipbord-/lêerkanale lek inligting; afgeleë blaaier se vingerafdruk kan uniek wees; nie anoniem vir die werkruimeienaar nie.
 
-**Procedure:** (1) create een organization-owned workspace per engagement; (2) require MFA en restrict administration; (3) disable of constrain clipboard/upload/download; (4) route deur approved fixed egress; (5) use geen personal IdP/sync nie; (6) export slegs reviewed evidence; (7) destroy workspace en credentials volgens schedule.
+**Prosedure:** (1) skep een werkruimte wat deur die organisasie besit word vir elke opdrag; (2) vereis MFA en beperk administrasie; (3) deaktiveer of beperk knipbord/oplaai/aflaai; (4) stuur verkeer deur goedgekeurde, vaste uitgaande verkeer; (5) gebruik geen persoonlike IdP/sinkronisering nie; (6) voer slegs nagegane bewyse uit; (7) vernietig die werkruimte en geloofsbriewe volgens skedule.
 
-**Detection:** provider en IdP logs map user na session; destinations cluster workspace egress/browser; enterprise defenders identify remote-control protocols en anomalous cloud sessions.
+**Opsporing:** verskaffer- en IdP-logboeke koppel gebruikers aan sessies; bestemmings groepeer werkruimte se uitgaande verkeer/blaaier; ondernemingsverdedigers identifiseer afstandbeheerprotokolle en abnormale wolksessies.
 
-## Public or guest Wi-Fi
+## <span class="translation-source-anchor" id="public-or-guest-wi-fi"></span>Openbare of gas-Wi-Fi
 
-**Mechanics:** traffic exit deur die venue NAT of ’n tunnel wat daar begin word.
+**Werking:** verkeer verlaat die netwerk deur die lokaal se NAT of ’n tonnel wat daar begin is.
 
-**Pros:** hoë spoed en ’n shared non-home address; geen dedicated infrastructure nie.
+**Voordele:** hoë spoed en ’n gedeelde adres wat nie die huisadres is nie; geen toegewyde infrastruktuur nie.
 
-**Cons:** venue association/DHCP/portal, camera, purchase en location evidence; hostile peers/APs; terms; physical risk.
+**Nadele:** bewyse van assosiasie met die lokaal/DHCP/portaal, kameras, aankope en ligging; kwaadwillige eweknieë/toegangspunte; gebruiksvoorwaardes; fisiese risiko.
 
-**Procedure:** (1) obtain access wat aan guests offered word en verify SSID met staff; (2) use ’n patched low-trust device; (3) disable sharing/auto-join en enable private MAC; (4) complete die portal sonder reused identity; (5) start ’n fail-closed VPN/Tor path; (6) verify tethered traffic; (7) forget die network.
+**Prosedure:** (1) verkry toegang wat aan gaste gebied word en bevestig die SSID by personeel; (2) gebruik ’n bygewerkte toestel met lae vertrouensvlak; (3) deaktiveer deling/outomatiese aansluiting en aktiveer private MAC; (4) voltooi die portaal sonder ’n hergebruikte identiteit; (5) begin ’n VPN-/Tor-pad wat verkeer sluit indien dit faal; (6) verifieer verkeer deur die gekoppelde toestel; (7) vergeet die netwerk.
 
-**Detection:** venue correlate AP, MAC, DHCP, portal en time; destination sien venue/tunnel; investigators combine physical en device evidence. Never bypass access control.
+**Opsporing:** die lokaal korreleer AP, MAC, DHCP, portaal en tyd; bestemming sien lokaal/tonnel; ondersoekers kombineer fisiese en toestelbewyse. Moet nooit toegangsbeheer omseil nie.
 
-## Travel router
+## <span class="translation-source-anchor" id="travel-router"></span>Reisroeteerder
 
-**Mechanics:** ’n operator-owned router join venue Wi-Fi/Ethernet en provide ’n isolated internal network met enforced tunnel policy.
+**Werking:** ’n roeteerder wat die operateur besit, koppel aan die lokaal se Wi-Fi/Ethernet en bied ’n geïsoleerde interne netwerk met afgedwonge tonnelbeleid.
 
-**Pros:** isolate workstations; central kill switch/DNS; consistent client network; shield privileged endpoints teen local broadcasts.
+**Voordele:** isoleer werkstasies; sentrale noodskakelaar/DNS; konsekwente kliëntnetwerk; beskerm bevoorregte eindpunte teen plaaslike uitsendings.
 
-**Cons:** router word ’n stable radio/DHCP fingerprint; voeg attack surface by; captive portals en tethering kan tunnel bypass.
+**Nadele:** roeteerder word ’n stabiele radio-/DHCP-vingerafdruk; vergroot die aanvalsvlak; aanmeldportale en toestelverbinding kan die tonnel omseil.
 
-**Procedure:** (1) update supported firmware; (2) set unique management credentials en disable WAN admin/WPS/UPnP; (3) configure private upstream MAC waar permitted; (4) create ’n separate internal SSID; (5) enforce full-tunnel DNS/IPv6 firewall policy; (6) test portal, reconnect en tunnel failure.
+**Prosedure:** (1) werk ondersteunde fermware by; (2) stel unieke bestuursbewyse in en deaktiveer WAN-admin/WPS/UPnP; (3) stel ’n private MAC vir die stroomopverbinding in waar dit toegelaat word; (4) skep ’n aparte interne SSID; (5) dwing ’n brandmuurbeleid vir DNS/IPv6 oor die volle tonnel af; (6) toets die portaal, heraansluiting en tonnelfaling.
 
-**Detection:** venue sien router association en traffic shape; local RF/DHCP fingerprinting identifiseer dit; VPN provider sien venue source.
+**Opsporing:** die lokaal sien die roeteerder se assosiasie en verkeerspatroon; plaaslike RF-/DHCP-vingerafdrukke identifiseer dit; VPN-verskaffer sien die bron by die lokaal.
 
-## Cellular, prepaid SIM and eSIM
+## <span class="translation-source-anchor" id="cellular-prepaid-sim-and-esim"></span>Sellulêr, voorafbetaalde SIM en eSIM
 
-**Mechanics:** ’n modem gebruik carrier radio access en gewoonlik carrier NAT; ’n VPN/Tor layer kan die destination-visible exit verander.
+**Werking:** ’n modem gebruik die draer se radiotoegang en draer-NAT; ’n VPN-/Tor-laag kan die uitgangspunt wat die bestemming sien, verander.
 
-**Pros:** independent van local wired/Wi-Fi network; mobile; hoë spoed; useful backhaul vir authorized drops.
+**Voordele:** onafhanklik van plaaslike bedrade/Wi-Fi-netwerk; mobiel; hoë spoed; nuttige terugverbinding vir gemagtigde ontplooiings.
 
-**Cons:** carrier ken subscriber/eSIM, IMSI, IMEI, cells, time en assigned ports; registration laws vary; co-location met personal phone link devices.
+**Nadele:** draer ken intekenaar/eSIM, IMSI, IMEI, selle, tyd en toegewysde poorte; registrasiewette verskil; saamplek met persoonlike foon koppel toestelle.
 
-**Procedure:** (1) obtain service lawfully met accurate required details; (2) use ’n organization-owned separate modem/device; (3) record dit met die exercise controller; (4) disable unrelated radios/accounts; (5) establish approved tunnel; (6) test of tethered clients dit werklik volg; (7) verify provider- en retention assumptions voor travel.<sup>[[13]](#references)</sup>
+**Prosedure:** (1) verkry diens wettig met die vereiste besonderhede korrek; (2) gebruik ’n aparte modem/toestel wat deur die organisasie besit word; (3) teken dit by die oefeningsbeheerder aan; (4) deaktiveer onverwante radio’s/rekeninge; (5) stel die goedgekeurde tonnel op; (6) toets of gekoppelde kliënttoestelle dit inderdaad gebruik; (7) verifieer aannames oor die verskaffer en databehoud voor die reis.<sup>[[13]](#references)</sup>
 
-**Detection:** carrier records en RF location; enterprise USB/PCI/MDM inventory en rogue-hotspot surveys; destination/tunnel timing.
+**Opsporing:** diensverskafferrekords en RF-ligging; onderneming se USB-/PCI-/MDM-inventaris en opnames van ongemagtigde warmkolle; tydsberekening van bestemmings/tonnels.
 
-## Satellite Internet and satellite downlink abuse
+## <span class="translation-source-anchor" id="satellite-internet-and-satellite-downlink-abuse"></span>Satellietinternet en misbruik van satellietafskakels
 
-**Mechanics:** normale service gebruik ’n registered terminal/provider. Ouer one-way DVB-S abuse het ’n receiver binne ’n beam toegelaat om unencrypted downlink traffic te observe wat aan ’n legitimate subscriber gerig is, terwyl ’n ander path vir outbound requests gebruik is.
+**Werking:** normale diens gebruik ’n geregistreerde terminaal/verskaffer. Met ouer eensydige DVB-S-misbruik kon ’n ontvanger binne ’n straal ongeënkripteerde afskakelverkeer waarneem wat aan ’n wettige intekenaar gerig is, terwyl ’n ander roete vir uitgaande versoeke gebruik is.
 
-**Pros:** wide footprint; independent last mile; historical one-way abuse kon C2 verkeerdelik aan subscriber geography attribute.
+**Voordele:** wye dekking; onafhanklike laaste kilometer; historiese eensydige misbruik kon C2 verkeerdelik aan ’n intekenaar se geografiese ligging toeskryf.
 
-**Cons:** equipment/RF/provider records; latency en coverage; moderne bidirectional systems verskil; outbound path en asymmetric routing bly evidence.
+**Nadele:** toerusting-/RF-/verskafferrekords; vertraging en dekking; moderne tweerigtingstelsels verskil; uitgaande roete en asimmetriese roetering bly bewyse.
 
-**Procedure:** vir lawful access, register ’n owned terminal en tunnel traffic soos required. Om historical Turla behavior te emulate, replay synthetic one-way packet captures binne ’n RF-free lab en test of analysts ’n reply detect aan ’n host wat geen request gemaak het nie; moenie live satellite traffic intercept nie.<sup>[[14]](#references)</sup>
+**Prosedure:** registreer vir wettige toegang ’n terminaal wat jy besit en tonnel verkeer soos vereis. Om historiese Turla-gedrag na te boots, speel sintetiese eensydige pakkie-opnames in ’n RF-vrye laboratorium af en toets of ontleders ’n antwoord bespeur aan ’n gasheer wat geen versoek gestuur het nie; moenie regstreekse satellietverkeer onderskep nie.<sup>[[14]](#references)</sup>
 
-**Detection:** provider/terminal telemetry, RF direction finding, impossible/asymmetric flow, RTT/routing inconsistency en malware configuration.
+**Opsporing:** telemetrie van verskaffer/terminaal, RF-rigtingbepaling, onmoontlike/asimmetriese vloei, teenstrydighede in RTT/roetering en wanwarekonfigurasie.
 
-## Residential/mobile proxy or consented proxyware
+## <span class="translation-source-anchor" id="residentialmobile-proxy-or-consented-proxyware"></span>Residensiële/mobiele instaanbediener of instaanbedienersagteware met toestemming
 
-**Mechanics:** ’n backconnect gateway assign consumer broadband/mobile exits, hetsy sticky of rotating. Supply kan consensual, deceptively bundled of malicious wees.
+**Werking:** ’n terugverbinding-poort ken verbruikersbreëband-/mobiele uitgangspunte toe, hetsy klewerig of roterend. Die aanbod kan op toestemming berus, op misleidende wyse saamgebondel wees of kwaadwillig wees.
 
-**Pros:** hoë spoed; geographic choice; consumer ASN vermy sommige hosting blocks; large pools.
+**Voordele:** hoë spoed; geografiese keuse; verbruikers-ASN omseil sommige gasheerblokke; groot poele.
 
-**Cons:** provenance/consent en legal risk; broker sien customer; infected exits harm victims; rotation creates anomalies; duur en unreliable.
+**Nadele:** herkoms/toestemming en regsrisiko; makelaar sien die kliënt; besmette uitgangspunte benadeel slagoffers; rotasie skep afwykings; duur en onbetroubaar.
 
-**Procedure:** gebruik slegs documented, informed-consent organization-owned agents vir emulation: (1) enroll test endpoints; (2) inventory owners/IPs; (3) configure ’n gateway; (4) rotate sticky/per-request modes; (5) stuur slegs na ’n owned target; (6) compare gateway/exit/target logs; (7) remove elke agent.
+**Prosedure:** gebruik vir nabootsing slegs gedokumenteerde agente wat deur die organisasie besit word en waarvoor ingeligte toestemming verkry is: (1) skryf toetspunte in; (2) inventariseer eienaars/IP’s; (3) stel ’n poort op; (4) wissel tussen klewerige/per-versoek-modusse; (5) stuur slegs na ’n teiken wat jy besit; (6) vergelyk poort-/uitgangspunt-/teikenlogboeke; (7) verwyder elke agent.
 
-**Detection:** impossible travel, stable browser/account oor rapid IP/ASN changes, backconnect protocols, proxyware process/network artifacts en broker/controller relations.
+**Opsporing:** onmoontlike reis; stabiele blaaier/rekening ondanks vinnige IP-/ASN-veranderinge; terugverbindingprotokolle; proses-/netwerkspore van instaanbedienersagteware en verhoudings tussen makelaars/beheerders.
 
-## ORB, botnet and compromised edge-device relays
+## <span class="translation-source-anchor" id="orb-botnet-and-compromised-edge-device-relays"></span>ORB-, botnet- en gekompromitteerde randtoestel-aflosse
 
-**Mechanics:** leased of compromised routers/IoT/servers vorm access-, traversal- en exit-roles wat as ’n fleet administered word. Multiple APT customers kan dit deel.
+**Werking:** gehuurde of gekompromitteerde roeteerders/IoT-toestelle/bedieners vorm toegangs-, deurgangs- en uitgangsrolle wat as ’n vloot geadministreer word. Verskeie APT-kliënte kan dit deel.
 
-**Pros:** borrowed reputation/geography; short-lived exits; resilient multi-hop mesh; weak direct actor-to-IP link.
+**Voordele:** geleende reputasie/geografiese ligging; kortstondige uitgangspunte; veerkragtige meerhop-netwerk; swak direkte verband tussen akteur en IP.
 
-**Cons:** criminal victimization; implant/controller en fleet patterns; intermediary seizure; inconsistent performance; operator/customer service records.
+**Nadele:** kriminele viktimisering; patroonspore van inplantings/beheerders en vloot; beslaglegging op tussengangers; wisselvallige werkverrigting; diensrekords van operateurs/kliënte.
 
-**Procedure:** never compromise real devices. Use [Lab 1](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain): (1) create isolated entry/transit/target networks; (2) attach owned dual-homed relay containers; (3) forward slegs een test port; (4) send ’n benign request; (5) verify target sien slegs exit; (6) rotate exit; (7) tear down all named assets.<sup>[[15]](#references)</sup>
+**Prosedure:** moenie ooit werklike toestelle kompromitteer nie. Gebruik [Laboratorium 1](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain): (1) skep geïsoleerde toegangs-/deurgangs-/teikennetwerke; (2) koppel afloshouers met twee netwerkverbindings wat jy besit; (3) stuur slegs een toetspoort aan; (4) stuur ’n onskadelike versoek; (5) verifieer dat die teiken slegs die uitgangspunt sien; (6) wissel die uitgangspunt; (7) breek alle benoemde bates af.<sup>[[15]](#references)</sup>
 
-**Detection:** track topology, ports/services, controller relations, implant fingerprints en node lifecycle; centralize edge configuration/flow/integrity telemetry; moenie exit IP met actor gelykstel nie.
+**Opsporing:** volg topologie, poorte/dienste, beheerderverhoudings, inplantingvingerafdrukke en noduslewensiklus; sentraliseer telemetrie oor randkonfigurasie/-vloei/-integriteit; moenie uitgangs-IP met die akteur gelykstel nie.
 
-## CDN redirector, domain fronting and domainless fronting
+## <span class="translation-source-anchor" id="cdn-redirector-domain-fronting-and-domainless-fronting"></span>CDN-aanstuurbediener, domeinfronting en domeinlose fronting
 
-**Mechanics:** ’n public edge forward slegs traffic wat met ’n grammar match; fronting plaas ’n benign outer SNI en verskillende inner HTTP authority, of blank SNI, wanneer die intermediary dit toelaat.
+**Werking:** ’n publieke edge stuur slegs verkeer aan wat by ’n grammatika pas; fronting plaas ’n onskuldige buitenste SNI en ’n ander innerlike HTTP-gesag, of ’n leë SNI, wanneer die tussenganger dit toelaat.
 
-**Pros:** hide/protect back-end; fast global edge; blend destination met ’n shared service; rapid cutover.
+**Voordele:** verberg/beskerm die agterkant; vinnige wêreldwye edge; laat die bestemming saamsmelt met ’n gedeelde diens; vinnige oorskakeling.
 
-**Cons:** CDN sien alle routing en tenant; baie providers prohibit cross-tenant fronting; SNI/Host/process/flow en account artifacts; configuration reuse cluster campaigns.
+**Nadele:** CDN sien alle roetering en huurders; baie verskaffers verbied fronting oor huurders heen; SNI-/Host-/proses-/vloeivingerafdrukke en rekeningartefakte; hergebruik van konfigurasies groepeer veldtogte.
 
-**Procedure:** reproduce slegs op ’n owned reverse proxy met [Lab 2](authorized-adversary-emulation-labs.md#lab-2-snihost-mismatch-and-redirector-logging): create ’n local certificate/edge, route een mismatched Host na ’n owned target, log SNI en Host, stuur normal/mismatched requests, en remove containers.<sup>[[16]](#references)</sup>
+**Prosedure:** reproduseer dit slegs op ’n eie omgekeerde instaanbediener met [Laboratorium 2](authorized-adversary-emulation-labs.md#lab-2-snihost-mismatch-and-redirector-logging): skep ’n plaaslike sertifikaat/edge, roeteer een Host wat nie ooreenstem nie na ’n eie teiken, teken SNI en Host aan, stuur normale/nie-ooreenstemmende versoeke, en verwyder dan die houers.<sup>[[16]](#references)</sup>
 
-**Detection:** compare SNI/ECH/Host/`:authority` by endpoint of terminating edge; join initiating process, tenant/origin, request grammar en flow cadence.
+**Opsporing:** vergelyk SNI/ECH/Host/`:authority` by die eindpunt of terminerende edge; verbind die aanvangsproses, huurder/oorsprong, versoekgrammatika en vloeiritme.
 
-## Dynamic DNS, DGA, fast flux and double flux
+## <span class="translation-source-anchor" id="dynamic-dns-dga-fast-flux-and-double-flux"></span>Dinamiese DNS, DGA, fast flux en double flux
 
-**Mechanics:** DDNS update ’n stable name; DGA derive changing candidate names; fast flux rotate service addresses teen low TTL; double flux rotate ook name servers.
+**Werking:** DDNS dateer ’n stabiele naam op; DGA lei veranderende kandidaatname af; fast flux roteer diensadresse met ’n lae TTL; double flux roteer ook naambedieners.
 
-**Pros:** resilient discovery; rapid infrastructure replacement; shields controller agter many nodes.
+**Voordele:** veerkragtige ontdekking; vinnige vervanging van infrastruktuur; beskerm die beheerder agter baie nodusse.
 
-**Cons:** DNS create centralized telemetry; entropy/NXDOMAIN/churn; low TTL en broad ASN patterns; registration en authoritative infrastructure bly.
+**Nadele:** DNS skep gesentraliseerde telemetrie; entropie/NXDOMAIN/omwenteling; lae TTL en breë ASN-patrone; registrasie en gesaghebbende infrastruktuur bly bestaan.
 
-**Procedure:** use [Lab 3](authorized-adversary-emulation-labs.md#lab-3-fast-flux-dns-telemetry): serve ’n owned zone wat RFC 5737 addresses met five-second TTL return, query dit repeatedly, change die synthetic epoch, en validate analytics. Never point test records na third parties.<sup>[[17]](#references)</sup>
+**Prosedure:** gebruik [Laboratorium 3](authorized-adversary-emulation-labs.md#lab-3-fast-flux-dns-telemetry): bedien ’n eie sone wat RFC 5737-adresse met ’n TTL van vyf sekondes teruggee, vra dit herhaaldelik aan, verander die sintetiese epog en bekragtig die ontledings. Moet nooit toetsrekords na derde partye laat wys nie.<sup>[[17]](#references)</sup>
 
-**Detection:** sliding-window unique answers/ASNs, median TTL, geography, authoritative churn, DGA NXDOMAIN/lexical/temporal clusters en process follow-on; exclude legitimate CDNs met context.
+**Opsporing:** unieke antwoorde/ASN’s oor ’n glyvenster, mediaan-TTL, geografie, veranderinge by gesaghebbende bedieners, DGA-NXDOMAIN-/leksikale-/tydgroepe en daaropvolgende prosesaktiwiteit; sluit wettige CDN’s met konteks uit.
 
-## Legitimate web service, dead-drop resolver and one-way tasking
+## <span class="translation-source-anchor" id="legitimate-web-service-dead-drop-resolver-and-one-way-tasking"></span>Wettige webdiens, dooiepos-resolver en eenrigtingtaakstuur
 
-**Mechanics:** ’n public post, repository, document, object of feed bevat ’n encoded current endpoint of task. Die client kan results oor ’n ander channel return.
+**Werking:** ’n openbare plasing, bewaarplek, dokument, objek of toevoer bevat ’n geënkodeerde huidige eindpunt of taak. Die kliënt kan resultate oor ’n ander kanaal terugstuur.
 
-**Pros:** allowed high-reputation service; TLS; endpoint rotation sonder binary change; asymmetric tasking frustrate simple flow correlation.
+**Voordele:** toegelate diens met ’n hoë reputasie; TLS; eindpuntrotasie sonder om die binêre lêer te verander; asimmetriese taakstuur bemoeilik eenvoudige vloeikorrelering.
 
-**Cons:** stable object/account/API identifiers; provider records; endpoint decode/follow-on sequence; content kan seized of changed word.
+**Nadele:** stabiele objek-/rekening-/API-identifiseerders; verskafferrekords; eindpunt-dekodeer-/opvolgreeks; inhoud kan beslag gelê of verander word.
 
-**Procedure:** use [Lab 5](authorized-adversary-emulation-labs.md#lab-5-dead-drop-resolver-sequence): host ’n encoded pointer op een owned container, fetch/decode van ’n short-lived client, contact ’n second owned service, preserve beide logs, en tear down.
+**Prosedure:** gebruik [Laboratorium 5](authorized-adversary-emulation-labs.md#lab-5-dead-drop-resolver-sequence): huisves ’n geënkodeerde wyser op een eie houer, haal dit op/dekodeer dit vanaf ’n kortstondige kliënt, kontak ’n tweede eie diens, bewaar albei logs en breek dan alles af.
 
-**Detection:** correlate unusual process → stable object read → decode → new destination; hash/preserve content en retain full object paths, nie slegs domain nie.
+**Opsporing:** korreleer ’n ongewone proses → lees van ’n stabiele objek → dekodering → nuwe bestemming; bereken die hash van/behou die inhoud en hou volledige objekpaaie, nie net die domein nie.
 
-## Serverless, ephemeral container and cloud-NAT egress
+## <span class="translation-source-anchor" id="serverless-ephemeral-container-and-cloud-nat-egress"></span>Bedienerloos, kortstondige houer en uitgaande verkeer via wolk-NAT
 
-**Mechanics:** functions/short-lived jobs run agter provider NAT of ’n front; logical service bly stable terwyl instances en addresses rotate.
+**Werking:** funksies/kortstondige take loop agter ’n verskaffer se NAT of ’n front; die logiese diens bly stabiel terwyl instansies en adresse roteer.
 
-**Pros:** rapid deployment/destruction; provider-scale shared egress; min local disk; elastic regional routing.
+**Voordele:** vinnige ontplooiing en vernietiging; gedeelde uitgaande verkeer op verskafferskaal; min plaaslike skyfspasie; elastiese streekroetering.
 
-**Cons:** tenant, role, API, image, secret, invocation, billing en front-to-origin logs is durable; cold-start en platform fingerprints; provider policy.
+**Nadele:** huurder-, rol-, API-, beeld-, geheim-, aanroep-, fakturerings- en front-tot-oorsprong-logs is blywend; koue-aanvang- en platformvingerafdrukke; verskafferbeleid.
 
-**Procedure:** (1) use ’n organization-owned exercise tenant; (2) deploy ’n benign function wat slegs ’n owned endpoint request; (3) record project/role/image/config; (4) invoke oor verskeie instances; (5) compare target IPs met audit/request IDs; (6) test log retention; (7) remove function, roles en secrets.
+**Prosedure:** (1) gebruik ’n oefenhuurder wat deur die organisasie besit word; (2) ontplooi ’n onskadelike funksie wat slegs ’n eie eindpunt aanvra; (3) teken projek/rol/beeld/konfigurasie aan; (4) roep dit oor verskeie instansies aan; (5) vergelyk teiken-IP’s met oudit-/versoek-ID’s; (6) toets logbewaring; (7) verwyder die funksie, rolle en geheime.
 
-**Detection:** cloud audit/invocation logs, unusual role creation, shared egress plus stable request grammar, image/layer en secret reuse, en front-origin correlation.
+**Opsporing:** wolkoudits-/aanroeplogs, ongewone rolskepping, gedeelde uitgaande verkeer plus stabiele versoekgrammatika, hergebruik van beelde/lae en geheime, en korrelasie tussen front en oorsprong.
 
-## Authorized on-site drop
+## <span class="translation-source-anchor" id="authorized-on-site-drop"></span>Gemagtigde plasing op die perseel
 
-**Mechanics:** ’n inventoried small computer gebruik local wired/Wi-Fi en outbound VPN/cellular rendezvous, en present ’n local source.
+**Werking:** ’n Geïnventariseerde klein rekenaar gebruik plaaslike bedrade/Wi-Fi- en uitgaande VPN-/sellulêre verbinding, en tree as ’n plaaslike bron op.
 
-**Pros:** realistic internal-origin testing; high speed; kan NAC, physical inventory en egress controls test.
+**Voordele:** realistiese toetsing vanuit ’n interne oorsprong; hoë spoed; kan NAC, fisiese inventaris en uitgaande beheermaatreëls toets.
 
-**Cons:** physical discovery/theft; serial/MAC/USB/DHCP/PoE/RF en camera evidence; loss kan credentials expose.
+**Nadele:** fisiese ontdekking/diefstal; bewyse soos reeksnommer/MAC/USB/DHCP/PoE/RF en kameras; verlies kan geloofsbriewe blootlê.
 
-**Procedure:** volg [Capture-Resilient Authorized Field Nodes](capture-resilient-authorized-field-nodes.md): (1) obtain exact written placement authority; (2) record serial, MAC, photo, location en retrieval time; (3) use ’n signed minimal image en short-lived mutual credentials; (4) restrict outbound-only destinations/capabilities; (5) add server-side quarantine en bandwidth limits; (6) test SOC visibility en loss response; (7) retrieve, preserve required evidence, then sanitize volgens die agreed lifecycle policy. Never hide one in ’n unconsenting venue.
+**Prosedure:** volg [Gemagtigde veldnodusse wat vaslegging weerstaan](capture-resilient-authorized-field-nodes.md): (1) verkry presiese skriftelike toestemming vir plasing; (2) teken reeksnommer, MAC, foto, ligging en herwinningstyd aan; (3) gebruik ’n ondertekende minimale beeld en wederkerige geloofsbriewe met ’n kort geldigheidstyd; (4) beperk bestemmings/vermoëns tot dié vir uitgaande verbindings; (5) voeg kwarantyn en bandwydtebeperkings aan die bedienerkant by; (6) toets SOC-sigbaarheid en reaksie op verlies; (7) haal die toestel terug, bewaar vereiste bewyse en maak dit dan skoon volgens die ooreengekome lewensiklusbeleid. Moet dit nooit in ’n plek wegsteek waar mense nie toestemming gegee het nie.
 
-**Detection:** NAC/802.1X, switchport/PoE/DHCP, USB inventory, RF survey, recurring tunnel, receiving/camera en physical inspection.
+**Opsporing:** NAC/802.1X, skakelaarpoort/PoE/DHCP, USB-inventaris, RF-opname, herhalende tonnel, ontvangs-/kameratoesig en fisiese inspeksie.
 
-## Nearest-neighbor wireless pivot
+## <span class="translation-source-anchor" id="nearest-neighbor-wireless-pivot"></span>Draadlose sprong via ’n nabygeleë toestel
 
-**Mechanics:** ’n actor beheer ’n host binne radio range van die target, en gebruik dan target Wi-Fi credentials om die boundary remotely te cross. APT28 het nearby compromised organizations so gebruik.<sup>[[18]](#references)</sup>
+**Werking:** ’n Aanvaller beheer ’n gasheer binne radioafstand van die teiken en gebruik dan die teiken se Wi-Fi-geloofsbriewe om die grens op afstand oor te steek. APT28 het nabygeleë gekompromitteerde organisasies op hierdie manier gebruik.<sup>[[18]](#references)</sup>
 
-**Pros:** geen operator travel nie; target sien ’n local radio source; bypass controls wat slegs op Internet entry apply.
+**Voordele:** geen reis deur die operateur nie; die teiken sien ’n plaaslike radiobron; omseil beheermaatreëls wat slegs op internettoegang toegepas word.
 
-**Cons:** vereis ’n nearby compromised/owned dual-radio host en valid access; RADIUS/NAC/AP en neighbor endpoint evidence; signal/device anomalies.
+**Nadele:** vereis ’n nabygeleë gekompromitteerde of besitte gasheer met twee radio’s en geldige toegang; RADIUS-/NAC-/AP- en buur-eindpuntbewyse; sein-/toestelanomalieë.
 
-**Procedure:** reproduce slegs met die [two-owned-AP Lab 4](authorized-adversary-emulation-labs.md#lab-4-nearest-neighbor-wireless-pivot): join ’n owned pivot aan neighbor- en target-lab SSIDs, forward slegs een service, collect beide AP/pivot logs, enable dan EAP-TLS/device posture en confirm dat die second attempt fail.
+**Prosedure:** herhaal dit slegs met die [Lab 4 met twee AP’s wat jy besit](authorized-adversary-emulation-labs.md#lab-4-nearest-neighbor-wireless-pivot): koppel ’n besitte sprongtoestel aan die buur- en teikenlab se SSID’s, stuur slegs een diens deur, versamel die logs van albei AP’s en die sprongtoestel, aktiveer dan EAP-TLS/toestelposisie en bevestig dat die tweede poging misluk.
 
-**Detection:** correlate RADIUS identity, managed certificate/posture, first-seen device, AP edge/signal, concurrent login en physical presence; hunt nearby endpoints vir simultaneous radios, forwarding en tunnels.
+**Opsporing:** korreleer RADIUS-identiteit, bestuurde sertifikaat/toestelposisie, toestel wat vir die eerste keer gesien word, AP-rand/sein, gelyktydige aanmelding en fisiese teenwoordigheid; ondersoek nabygeleë eindpunte vir gelyktydige radio’s, deurstuur en tonnels.
 
-## Community mesh, delay-tolerant and offline store-and-forward
+## <span class="translation-source-anchor" id="community-mesh-delay-tolerant-and-offline-store-and-forward"></span>Gemeenskapsnetwerk, vertragingstolerante netwerk en vanlyn berg-en-stuur
 
-**Mechanics:** traffic traverse local peers, asynchronous gateways, removable media of scheduled queues eerder as een interactive Internet session.
+**Werking:** verkeer beweeg deur plaaslike eweknieë, asinchroniese poorte, verwyderbare media of geskeduleerde rye, eerder as deur een interaktiewe internetsessie.
 
-**Pros:** werk tydens disruption/censorship; delayed/batched delivery weaken simple timing; geen central last mile vir local communication.
+**Voordele:** werk tydens onderbrekings/sensuur; vertraagde/gebondelde aflewering maak eenvoudige tydsontleding minder doeltreffend; geen gesentraliseerde laaste skakel vir plaaslike kommunikasie nie.
 
-**Cons:** high latency; small anonymity set; custody/physical metadata; malicious peers; data reach uiteindelik ’n gateway wat dit observe.
+**Nadele:** hoë vertraging; klein anonimiteitsgroep; bewarings-/fisiese metadata; kwaadwillige eweknieë; data bereik uiteindelik ’n poort wat dit kan waarneem.
 
-**Procedure:** (1) build ’n isolated owned three-node mesh of file queue; (2) encrypt/authenticate content end to end; (3) remove direct Internet routes vanaf origin; (4) relay ’n benign file ná ’n controlled delay; (5) verify slegs gateway contacts owned destination; (6) compare custody/timestamps; (7) preserve required evidence, then sanitize temporary media/queues tydens approved closeout.
+**Prosedure:** (1) bou ’n geïsoleerde, besitte drietonnetjie-netwerk of lêerwaglys; (2) enkripteer/verifieer inhoud end-tot-end; (3) verwyder direkte internetroetes vanaf die oorsprong; (4) stuur ’n onskadelike lêer ná ’n beheerde vertraging deur; (5) verifieer dat slegs die poort die besitte bestemming kontak; (6) vergelyk bewaringstye/tydstempels; (7) bewaar vereiste bewyse en maak tydelike media/rye dan skoon tydens die goedgekeurde afsluiting.
 
-**Detection:** endpoint file/process activity, peer-radio links, removable-media audit, queue/gateway periodicity en content identifiers. Longer correlation windows replace interactive-flow analysis.
+**Opsporing:** lêer-/prosesaktiwiteit op eindpunte, eweknie-radioverbindings, oudit van verwyderbare media, periodisiteit van rye/poorte en inhoudsidentifiseerders. Langer korrelasievensters vervang ontleding van interaktiewe verkeersvloei.
 
-## TURN relay and forced-relay WebRTC
+## <span class="translation-source-anchor" id="turn-relay-and-forced-relay-webrtc"></span>TURN-aflos en WebRTC met afgedwonge aflos
 
-**Mechanics:** Traversal Using Relays around NAT (TURN) allocate ’n public relay address en dra UDP, TCP of TLS traffic tussen ’n client en peers. An ICE policy kan relay use forceer eerder as om ’n direct candidate bloot te stel. TURN solve reachability, nie general anonymity nie: die server authenticate die client en observe allocations, peers, time en volume.<sup>[[19]](#references)</sup>
+**Werking:** Traversal Using Relays around NAT (TURN) ken ’n openbare aflosadres toe en dra UDP-, TCP- of TLS-verkeer tussen ’n kliënt en eweknieë. ’n ICE-beleid kan aflosgebruik afdwing in plaas daarvan om ’n direkte kandidaat bloot te lê. TURN los bereikbaarheid op, nie algemene anonimiteit nie: die bediener staaf die kliënt en neem kennis van toewysings, eweknieë, tyd en volume.<sup>[[19]](#references)</sup>
 
-**Pros:** widely implemented; handles restrictive NAT; support mobile WebRTC; die peer ontvang nie die client se direct transport address wanneer relay-only policy korrek enforced word nie.
+**Voordele:** wyd geïmplementeer; hanteer beperkende NAT; ondersteun mobiele WebRTC; die eweknie ontvang nie die kliënt se direkte vervoeradres wanneer ’n slegs-aflosbeleid korrek toegepas word nie.
 
-**Cons:** TURN operator sien beide adjacent sides; application identity, media fingerprint en signaling bly; relay-only kos bandwidth en latency; misconfiguration kan steeds host- of server-reflexive candidates gather.
+**Nadele:** die TURN-operateur sien albei aangrensende kante; toepassingsidentiteit, mediavingerafdruk en seinverkeer bly sigbaar; aflos-alleen kos bandwydte en voeg latensie by; verkeerde konfigurasie kan steeds gasheer- of bedienerrefleksiewe kandidate versamel.
 
-**Procedure:** (1) deploy ’n organization-owned TURN service met TLS en short-lived credentials; (2) restrict realms, peers, ports, quotas en expiration; (3) set die test application na relay-only ICE; (4) call ’n owned peer; (5) inspect `getStats()` en packet capture om te confirm dat slegs relay candidates media dra; (6) fail die relay en confirm geen direct fallback nie; (7) retain allocation logs vir die engagement.
+**Prosedure:** (1) ontplooi ’n organisasiebeheerde TURN-diens met TLS en kortlewende aanmeldbesonderhede; (2) beperk gebiede, eweknieë, poorte, kwotas en vervaltye; (3) stel die toetstoepassing op aflos-alleen-ICE; (4) bel ’n eweknie wat jy besit; (5) inspekteer `getStats()` en pakkievaslegging om te bevestig dat slegs afloskandidate media vervoer het; (6) laat die aflos misluk en bevestig dat daar geen direkte terugval is nie; (7) bewaar toewysingslogboeke vir die opdrag.
 
-**Detection:** signaling, browser process en TURN allocations join die session aan die relay; networks observe sustained flows na TURN ports of TLS endpoints; die peer sien die allocated relay. **Captured node:** application state en ephemeral TURN credentials kan realm en rendezvous service reveal. Minimize exposure met per-device, short-lived credentials en hou operator authentication slegs by die controller.
+**Opsporing:** seinverkeer, blaaierproses en TURN-toewysings koppel die sessie aan die aflos; netwerke neem volgehoue verkeer na TURN-poorte of TLS-eindpunte waar; die eweknie sien die toegewysde aflos. **Gevange node:** toepassingstoestand en kortlewende TURN-aanmeldbesonderhede kan die gebied en ontmoetingsdiens blootlê. Beperk blootstelling met kortlewende aanmeldbesonderhede per toestel en hou operateurstawing slegs by die beheerder.
 
-## Outbound-only rendezvous or reverse overlay
+## <span class="translation-source-anchor" id="outbound-only-rendezvous-or-reverse-overlay"></span>Uitgaande-alleen-ontmoeting of omgekeerde oorlegnetwerk
 
-**Mechanics:** ’n node agter NAT initiateer ’n authenticated connection na ’n organization-controlled broker. Die operator authenticate apart by die broker, wat ’n narrow management channel authorize; geen inbound port forwarding of direct operator-to-node route is required nie.
+**Werking:** ’n node agter NAT begin ’n geverifieerde verbinding met ’n organisasiebeheerde tussenganger. Die operateur staaf afsonderlik by die tussenganger, wat ’n beperkte bestuurskanaal magtig; inkomende poortaanstuur of ’n direkte roete van die operateur na die node is nie nodig nie.
 
-**Pros:** stable agter NAT en captive last miles; central revocation en audit; field-node address changes vereis geen operator discovery nie; skei operator identity skoon van node credential.
+**Voordele:** stabiel agter NAT en op beperkende laaste myle; sentrale herroeping en ouditering; adresveranderings van veldnodes vereis nie dat die operateur hulle opspoor nie; skei operateuridentiteit netjies van die node-aanmeldbesonderhede.
 
-**Cons:** broker word ’n high-value correlation point; periodic keepalives is recognizable; ’n broad tunnel kan ’n unsafe pivot word; broker loss beëindig management.
+**Nadele:** die tussenganger word ’n waardevolle korrelasiepunt; periodieke lewensboodskappe is herkenbaar; ’n breë tonnel kan ’n onveilige springpunt word; as die tussenganger wegval, eindig bestuur.
 
-**Procedure:** volg [Capture-Resilient Authorized Field Nodes](capture-resilient-authorized-field-nodes.md#step-4-stable-outbound-rendezvous): issue een scoped device identity, permit slegs ’n owned broker en approved management service, use authenticated keepalive, enforce fail-closed routing, test address changes en reboot recovery, en revoke identity tydens die loss drill. WireGuard documenteer ’n 25-second persistent keepalive as ’n broadly useful NAT interval wanneer dit werklik nodig is.<sup>[[20]](#references)</sup>
+**Prosedure:** volg [Gemagtigde veldnodes wat bestand is teen vaslegging](capture-resilient-authorized-field-nodes.md#step-4-stable-outbound-rendezvous): reik een identiteitsbewys vir die toestel met beperkte omvang uit, laat slegs ’n eie tussenganger en goedgekeurde bestuursdiens toe, gebruik ’n geverifieerde lewensboodskap, dwing roetering af wat by mislukking gesluit bly, toets adresveranderings en herstel ná herlaai, en herroep die identiteitsbewys tydens die verliesoefening. WireGuard dokumenteer ’n aanhoudende lewensboodskap elke 25 sekondes as ’n breedweg nuttige NAT-interval wanneer dit werklik nodig is.<sup>[[20]](#references)</sup>
 
-**Detection:** broker en identity-provider logs map beide sides; access network sien ’n repeated encrypted destination/cadence; endpoint inventory show overlay agent. **Captured node:** assume device key, broker name, tunnel addresses en cached task data is exposed. Dit mag geen operator private key, personal account of reusable controller token bevat nie.
+**Opsporing:** tussenganger- en identiteitsverskafferlogboeke koppel albei kante; die toegangsnetwerk sien ’n herhaalde geënkripteerde bestemming en patroon; eindpuntinventaris toon die oorlegnetwerkagent. **Gevange node:** aanvaar dat sy toestelsleutel, tussengangernaam, tonneladresse en gekaste taakdata blootgelê is. Dit mag geen operateurprivate sleutel, persoonlike rekening of herbruikbare beheerdertoken bevat nie.
 
-## Pull mailbox, message queue or object-store rendezvous
+## <span class="translation-source-anchor" id="pull-mailbox-message-queue-or-object-store-rendezvous"></span>Ontmoeting via ’n trekposbus, boodskapry of objekstoor
 
-**Mechanics:** ’n field workload poll ’n authenticated mailbox vir signed, pre-approved jobs en post bounded results. Die operator skryf via ’n separate control plane; geen interactive socket bestaan tussen hulle nie.
+**Werking:** ’n veldwerklading raadpleeg ’n geverifieerde posbus vir ondertekende, vooraf goedgekeurde take en plaas beperkte resultate. Die operateur skryf na die ry via ’n afsonderlike beheervlak; daar is geen interaktiewe sok tussen hulle nie.
 
-**Pros:** verdra intermittent links; decouple timing en addressing; quotas en schemas kan capability beperk; easy centralized audit en revocation.
+**Voordele:** verdra onderbroke skakels; ontkoppel tydsberekening en adressering; kwotas en skemas kan vermoëns beperk; maklike sentrale ouditering en herroeping.
 
-**Cons:** polling cadence en stable object/queue names fingerprint die system; provider logs join producer en consumer; delayed control; captured queued data kan die exercise expose.
+**Nadele:** raadpleegfrekwensie en stabiele objek- of rynaamvingerafdrukke identifiseer die stelsel; verskafferlogboeke koppel die produsent en verbruiker; vertraagde beheer; vasgelegde data in die ry kan die oefening blootlê.
 
-**Procedure:** (1) create een engagement queue en een device identity; (2) define ’n signed schema van benign, explicitly scoped jobs; (3) set message TTL, maximum result size en rate; (4) allow node om slegs sy queue te pull en slegs sy result prefix te write; (5) test offline accumulation, duplicate delivery en revocation; (6) centralize immutable access logs; (7) delete queue nadat retention requirements satisfied is.
+**Prosedure:** (1) skep een opdragry en een toestelidentiteit; (2) definieer ’n ondertekende skema vir onskadelike, uitdruklik afgebakende take; (3) stel boodskap-TTL, maksimum resultaatgrootte en tempo in; (4) laat die node slegs uit sy eie ry lees en slegs na sy eie resultaatvoorvoegsel skryf; (5) toets vanlyn ophoping, duplikaataflewering en herroeping; (6) sentraliseer onveranderlike toegangslogboeke; (7) skrap die ry nadat daar aan die bewaringsvereistes voldoen is.
 
-**Detection:** hunt periodic API calls deur ’n unusual process, stable bucket/object/queue paths, identical user-agent of TLS behavior, en ’n fetch-then-new-connection sequence. **Captured node:** local cache kan pending jobs en object names reveal; hou cache encrypted, bounded en disposable, terwyl authoritative controller logs bewaar word.
+**Opsporing:** soek na periodieke API-oproepe deur ’n ongewone proses, stabiele emmer-/objek-/tou-paaie, identiese gebruikersagent- of TLS-gedrag, en ’n volgorde van aflaai gevolg deur ’n nuwe verbinding. **Vasgelegde nodus:** plaaslike kasgeheue kan hangende take en objekname openbaar; hou die kasgeheue geënkripteer, beperk en wegdoenbaar, terwyl gesaghebbende beheerderlogboeke behoue bly.
 
-## Dual-uplink failover and connection migration
+## <span class="translation-source-anchor" id="dual-uplink-failover-and-connection-migration"></span>Oorskakeling tussen dubbele uplinks en verbindingsmigrasie
 
-**Mechanics:** ’n approved field node het twee independent uplinks—soos venue Ethernet/Wi-Fi en organization cellular—en hou sy control session deur ’n overlay of message broker terwyl routes change. Dit is availability engineering, nie anonymity nie.
+**Meganisme:** ’n goedgekeurde veldnodus het twee onafhanklike uplinks—soos Ethernet/Wi-Fi by die lokaal en sellulêre verbinding van die organisasie—en behou sy beheersessie deur ’n oorlegnetwerk of boodskapmakelaar terwyl roetes verander. Dit is beskikbaarheidson ingenieurswese, nie anonimiteit nie.
 
-**Pros:** survive een provider, AP of captive-portal failure; support planned maintenance; permit quick isolation van ’n suspect path.
+**Voordele:** weerstaan die uitval van een verskaffer, toegangspunt of gevangeportaal; ondersteun beplande instandhouding; maak vinnige isolering van ’n verdagte pad moontlik.
 
-**Cons:** twee providers create twee location/account records; simultaneous use maak correlation makliker; route en DNS leaks tydens failover; cellular co-location evidence bly.
+**Nadele:** twee verskaffers skep twee ligging-/rekeningrekords; gelyktydige gebruik maak korrelasie makliker; roete- en DNS-lekkasies tydens oorskakeling; bewyse van sellulêre ko-lokalisering bly bestaan.
 
-**Procedure:** (1) register beide organization-owned interfaces en providers; (2) assign deterministic route priorities en health checks na owned endpoints; (3) bind DNS en management aan overlay; (4) prevent secondary path om inbound traffic te aanvaar; (5) unplug elke path en verify session recovery, source policy en geen direct destination access nie; (6) alert op unplanned path change; (7) document data use en roaming limits.
+**Prosedure:** (1) registreer albei koppelvlakke en verskaffers wat deur die organisasie besit word; (2) stel deterministiese roeteprioriteite en gesondheidskontroles vir besitte eindpunte in; (3) bind DNS en bestuur aan die oorlegnetwerk; (4) verhoed dat die sekondêre pad inkomende verkeer aanvaar; (5) ontkoppel elke pad en bevestig sessieherstel, bronbeleid en geen direkte toegang tot bestemmings nie; (6) waarsku oor onbeplande padveranderinge; (7) dokumenteer datagebruik en swerfbeperkings.
 
-**Detection:** correlate dieselfde device certificate, request grammar en timing oor ASNs; local inventory sien beide radios; carriers/venues retain hul own records. **Captured node:** beide SIM/device identifiers en known SSIDs kan visible wees; use organization assets en moenie die node met personal devices co-locate of pair nie.
+**Opsporing:** korreleer dieselfde toestelsertifikaat, versoekgrammatika en tydsberekening oor ASN’e heen; plaaslike inventaris toon albei radio’s; diensverskaffers/lokale hou hul eie rekords. **Vasgelegde nodus:** albei SIM-/toestelidentifiseerders en bekende SSID’s kan sigbaar wees; gebruik organisasiebates en plaas of koppel die nodus nooit saam met persoonlike toestelle nie.
 
-## Organization private APN or managed cellular tunnel
+## <span class="translation-source-anchor" id="organization-private-apn-or-managed-cellular-tunnel"></span>Organisasie se private APN of bestuurde sellulêre tonnel
 
-**Mechanics:** ’n carrier private APN plaas enrolled SIMs in ’n private routed domain of tunnel traffic na ’n enterprise gateway. Dit skei die device van public mobile Internet, maar hide dit nie vir carrier of contracting organization nie.
+**Meganisme:** ’n private APN van ’n diensverskaffer plaas ingeskrewe SIM’s in ’n privaat gerouteerde domein of tonnel verkeer na ’n ondernemingspoort. Dit skei die toestel van die openbare mobiele internet, maar verberg dit nie vir die diensverskaffer of kontrakterende organisasie nie.
 
-**Pros:** stable private addressing; carrier-level enrollment en traffic policy; avoid public inbound exposure; useful vir authorized remote appliances.
+**Voordele:** stabiele private adressering; inskrywing en verkeersbeleid op diensverskaffervlak; vermy blootstelling aan inkomende verkeer vanaf die openbare internet; nuttig vir gemagtigde afgeleë toestelle.
 
-**Cons:** subscriber, IMSI/IMEI, cell en billing attribution is strong; procurement lead time en cost; carrier/gateway outage; nie anonymous vir die operator nie.
+**Nadele:** toeskrywing aan intekenaar, IMSI/IMEI, sel en fakturering is sterk; lang aanlooptyd vir verkryging en hoë koste; onderbreking van diensverskaffer/poort; nie anoniem vir die operateur nie.
 
-**Procedure:** (1) contract APN in die assessment organization se naam; (2) whitelist slegs registered SIMs en gateway prefixes; (3) add application-layer mutual authentication; (4) restrict APN route tot rendezvous en update services; (5) test SIM removal, roaming, public-Internet breakout en revocation; (6) monitor carrier- en gateway records; (7) cancel of quarantine elke SIM tydens closeout.
+**Prosedure:** (1) sluit die APN-kontrak in die naam van die beoordelende organisasie; (2) witlys slegs geregistreerde SIM’s en poortvoorvoegsels; (3) voeg wedersydse verifikasie op die toepassingslaag by; (4) beperk die APN-roete tot die rendezvous- en opdateringsdienste; (5) toets SIM-verwydering, swerwing, toegang tot die openbare internet en herroeping; (6) monitor diensverskaffer- en poortrekords; (7) kanselleer of plaas elke SIM aan die einde van die werk in kwarantyn.
 
-**Detection:** carrier inventory en cell telemetry, APN gateway flows, SIM/IMEI mismatch en enterprise asset records. **Captured node:** SIM en modem identify die contract selfs wanneer storage encrypted is; capture resilience beteken dus rapid suspension en narrow authorization, nie deniability nie.
+**Opsporing:** diensverskafferinventaris en seltelemetrie, APN-poortvloeie, SIM/IMEI-wanpassing en ondernemingsbate-rekords. **Vasgelegde nodus:** die SIM en modem identifiseer die kontrak selfs wanneer berging geënkripteer is; veerkragtigheid teen vaslegging beteken dus vinnige opskorting en beperkte magtiging, nie ontkenbaarheid nie.
 
-## Long-range point-to-point wireless bridge
+## <span class="translation-source-anchor" id="long-range-point-to-point-wireless-bridge"></span>Langafstand-punt-tot-punt-draadlose brug
 
-**Mechanics:** directional Wi-Fi of ’n ander licensed/unlicensed point-to-point radio connect twee owner-approved sites, met Internet egress by die remote site. Dit kan apparent IP location verskuif sonder ’n commercial proxy.
+**Meganisme:** rigting-Wi-Fi of ’n ander gelisensieerde/ongelisensieerde punt-tot-punt-radio verbind twee goedgekeurde persele waarvan die eienaars toestemming gegee het, met internetuitgang by die afgeleë perseel. Dit kan die skynbare IP-ligging verander sonder om ’n kommersiële instaanbediener te gebruik.
 
-**Pros:** high throughput; independent van intermediate wired carriers; controllable RF en routing; useful vir segmentation- en remote-site monitoring tests.
+**Voordele:** hoë deurset; onafhanklik van tussenganger-bedrade diensverskaffers; beheer oor RF en roetering; nuttig om segmentering en monitering van afgeleë persele te toets.
 
-**Cons:** line-of-sight, spectrum, landlord en regulatory constraints; distinctive RF emissions en hardware; beide endpoints is physical evidence; weather/power/alignment affect stability.
+**Nadele:** siglyn-, spektrum-, verhuurder- en regulatoriese beperkings; kenmerkende RF-uitstralings en hardeware; albei eindpunte is fisiese bewyse; weer, krag en belyning beïnvloed stabiliteit.
 
-**Procedure:** (1) obtain written permission vir beide sites en verify spectrum/power rules; (2) survey path sonder transmitting buite approved parameters; (3) use authenticated encryption en management VLAN; (4) restrict bridge tot ’n owned rendezvous of test subnet; (5) test failover, alignment, power recovery en RF containment; (6) label/inventory beide radios; (7) remove hulle en verify configuration reset ná exercise.
+**Prosedure:** (1) verkry skriftelike toestemming vir albei persele en bevestig spektrum-/kragreëls; (2) ondersoek die pad sonder om buite goedgekeurde parameters uit te saai; (3) gebruik geverifieerde enkripsie en ’n bestuurs-VLAN; (4) beperk die brug tot ’n rendezvous- of toetsubnet wat jou organisasie besit; (5) toets oorskakeling, belyning, kragherstel en RF-beperking; (6) merk en inventariseer albei radio’s; (7) verwyder hulle en bevestig dat die konfigurasie ná die oefening teruggestel is.
 
-**Detection:** RF surveys, spectrum analysis, rooftop/site inspection, bridge MAC/OUI, management traffic en remote-site egress logs. **Captured node:** configuration reveal peer en management domain; gebruik unique exercise credentials, geen personal management accounts nie, en rapid peer-key revocation.
+**Opsporing:** RF-opnames, spektrumanalise, inspeksie van dak/perseel, brug-MAC/OUI, bestuursverkeer en uitgaande logboeke van die afgeleë perseel. **Vasgelegde nodus:** die konfigurasie openbaar die eweknie en bestuursdomein; gebruik unieke oefenlopiegeloofsbriewe, geen persoonlike bestuursrekeninge nie, en herroep ewekniesleutels vinnig.
 
-## Consented cooperative or community exit
+## <span class="translation-source-anchor" id="consented-cooperative-or-community-exit"></span>Toestemmende koöperatiewe of gemeenskapsuitgang
 
-**Mechanics:** volunteers of partner organizations knowingly run relays volgens ’n published policy. Traffic exits uit ’n shared community pool terwyl coordination layer abuse en revocation account.
+**Werking:** vrywilligers of vennootorganisasies bestuur relays met kennisname van ’n gepubliseerde beleid. Verkeer verlaat die netwerk via ’n gedeelde gemeenskapspoel, terwyl die koördineringslaag misbruik en herroeping hanteer.
 
-**Pros:** diverse non-cloud networks; explicit consent is safer than proxyware; shared governance kan trust distribute; useful vir research en censorship-resilience studies.
+**Voordele:** uiteenlopende netwerke wat nie wolkgebaseer is nie; uitdruklike toestemming is veiliger as proxyware; gedeelde bestuur kan vertroue versprei; nuttig vir navorsing en studies oor sensuurbestandheid.
 
-**Cons:** small pools en membership records reduce anonymity; exit operators receive complaints en observe traffic metadata; malicious participants, variable uptime en jurisdiction differences.
+**Nadele:** klein poele en ledeboeke verminder anonimiteit; uitgangsoperateurs ontvang klagtes en kan verkeersmetadata waarneem; kwaadwillige deelnemers, wisselende beskikbaarheid en verskille in jurisdiksie.
 
-**Procedure:** (1) publish acceptable-use en logging policy; (2) obtain informed opt-in van elke operator; (3) issue unique relay identity en restrict destinations/rates; (4) provide abuse handling en one-action revocation; (5) send slegs authorized traffic na owned endpoints tydens testing; (6) measure churn en correlation exposure; (7) remove relay cleanly wanneer consent eindig.
+**Prosedure:** (1) publiseer ’n beleid vir aanvaarbare gebruik en aantekening; (2) verkry elke operateur se ingeligte, uitdruklike toestemming; (3) reik ’n unieke relay-identiteit uit en beperk bestemmings/tempo’s; (4) voorsien ’n proses vir die hantering van misbruik en herroeping met een handeling; (5) stuur tydens toetsing slegs gemagtigde verkeer na eindpunte wat jy besit; (6) meet wisseling en blootstelling aan korrelasie; (7) verwyder die relay op ’n skoon manier wanneer toestemming eindig.
 
-**Detection:** membership/control-plane records, relay certificates, common software fingerprint en exit behavior identify die pool. **Captured node:** relay configuration kan cooperative identify maar behoort geen client identities te bevat nie; store client-to-session accountability by die authorized controller onder access control.
+**Opsporing:** lidmaatskap-/beheerlaagrekords, relay-sertifikate, algemene sagtewarevingerafdrukke en uitgangsgedrag identifiseer die poel. **Gevange node:** relay-opstelling kan die koöperasie identifiseer, maar behoort nie kliëntidentiteite te bevat nie; hou rekords wat kliënte aan sessies koppel by die gemagtigde beheerder, met toegangsbeheer.
 
-## IPv6 temporary addresses and prefix rotation
+## <span class="translation-source-anchor" id="ipv6-temporary-addresses-and-prefix-rotation"></span>IPv6-tydelike adresse en voorvoegselrotasie
 
-**Mechanics:** IPv6 privacy extensions create temporary interface identifiers sodat ’n stable address nie vir elke outbound connection reused word nie. Provider prefix changes kan rotation add, maar delegated prefix, subscriber record en upper-layer fingerprint bly.<sup>[[21]](#references)</sup>
+**Werking:** IPv6-privaatheidsuitbreidings skep tydelike koppelvlak-identifiseerders sodat ’n stabiele adres nie vir elke uitgaande verbinding hergebruik word nie. Veranderinge aan die verskaffer se voorvoegsel kan verdere rotasie bied, maar die toegewysde voorvoegsel, intekenaarrekord en hoërlaagvingerafdruk bly.<sup>[[21]](#references)</sup>
 
-**Pros:** verminder passive long-term tracking deur ’n stable interface identifier; ingebou in common operating systems; geen relay overhead nie.
+**Voordele:** verminder passiewe langtermynnasporing met ’n stabiele koppelvlak-identifiseerder; ingebou in algemene bedryfstelsels; geen relay-oorhoofse koste nie.
 
-**Cons:** nie source anonymity nie; ISP en local network ken steeds prefix/device; DNS, accounts en browser state link sessions; address churn complicate allowlists en logging.
+**Nadele:** bied nie bronanonimiteit nie; die ISP en plaaslike netwerk ken steeds die voorvoegsel/toestel; DNS, rekeninge en blaaierstatus koppel sessies; adreswisseling bemoeilik toelaatlyste en aantekening.
 
-**Procedure:** (1) inspect current stable en temporary addresses op ’n owned client; (2) enable OS-supported privacy-address default eerder as third-party spoofing; (3) request ’n owned IPv6 endpoint repeatedly across address lifetimes; (4) confirm inbound services bind slegs intended stable addresses; (5) retain DHCPv6/RA/neighbor en precise endpoint logs; (6) test VPN/firewall behavior vir elke IPv6 address.
+**Prosedure:** (1) ondersoek die huidige stabiele en tydelike adresse op ’n kliënt wat jy besit; (2) aktiveer die bedryfstelsel se ondersteunde verstekinstelling vir privaatheidsadresse eerder as nabootsing deur derde partye; (3) versoek herhaaldelik ’n IPv6-eindpunt wat jy besit, oor verskillende adreslewensduurtydperke heen; (4) bevestig dat inkomende dienste slegs aan die bedoelde stabiele adresse gekoppel is; (5) bewaar DHCPv6/RA/buurrekords en presiese eindpuntlogboeke; (6) toets VPN-/brandmuurgedrag vir elke IPv6-adres.
 
-**Detection:** correlate delegated prefix, layer-2 identity, neighbor discovery, account en endpoint telemetry eerder as om een address as een device te behandel. **Captured node:** network profiles en interface identifiers bly; temporary addressing prevent een passive identifier, nie forensic attribution nie.
+**Opsporing:** korreleer die toegewysde voorvoegsel, laag-2-identiteit, buurontdekking, rekening- en eindpunttelesie eerder as om een adres as een toestel te beskou. **Gevange node:** netwerkprofiele en koppelvlak-identifiseerders bly oor; tydelike adressering verhoed een passiewe identifiseerder, nie forensiese toeskrywing nie.
 
-## Tor pluggable transports: Snowflake, WebTunnel, obfs4 and meek
+## <span class="translation-source-anchor" id="tor-pluggable-transports-snowflake-webtunnel-obfs4-and-meek"></span>Tor-inpropbare vervoermetodes: Snowflake, WebTunnel, obfs4 en meek
 
-**Mechanics:** ’n pluggable transport verander hoe die first Tor connection verskyn of hoe dit ’n bridge bereik. Snowflake gebruik short-lived volunteer WebRTC proxies, WebTunnel lyk soos ordinary HTTPS, obfs4 weerstaan simple protocol identification en active probing, en meek relay deur supported web infrastructure. Dit is censorship-circumvention transports into Tor, nie extra end-to-end anonymity layers nie.<sup>[[22]](#references)</sup>
+**Werking:** ’n inpropbare vervoermetode verander hoe die eerste Tor-verbinding lyk of hoe dit ’n brug bereik. Snowflake gebruik kortstondige WebRTC-instaanbedieners wat deur vrywilligers bestuur word; WebTunnel lyk soos gewone HTTPS; obfs4 weerstaan eenvoudige protokolidentifikasie en aktiewe ondersoek; en meek stuur verkeer deur ondersteunde webinfrastruktuur. Dit is vervoermetodes om sensuur te omseil en by Tor aan te sluit, nie bykomende end-tot-end-anonimiteitslae nie.<sup>[[22]](#references)</sup>
 
-**Pros:** nuttig wanneer direct Tor of known relays blocked is; Snowflake vermy ’n stable public bridge address; integrated in maintained Tor clients; destination ontvang steeds ordinary Tor properties.
+**Voordele:** nuttig wanneer direkte Tor-verbindings of bekende relays geblokkeer word; Snowflake vermy ’n stabiele, openbare brugadres; geïntegreer in onderhoude Tor-kliënte; die bestemming sien steeds die gewone Tor-eienskappe.
 
-**Cons:** lower/variable performance; broker/front/bridge en local network observe verskillende metadata; transport fingerprints en blocking bly possible; volunteer proxy replace nie Tor nie en behoort nie met application plaintext vertrou te word nie.
+**Nadele:** swakker of wisselende werkverrigting; die makelaar/voorkant/brug en plaaslike netwerk sien verskillende metadata; vervoervingerafdrukke en blokkering bly moontlik; ’n instaanbediener wat deur vrywilligers bestuur word, vervang nie Tor nie en behoort nie met toepassingsgewone teks vertrou te word nie.
 
-**Procedure:** (1) install en verify official Tor Browser of supported Tor client; (2) select built-in transport in Connection/Bridges; (3) connect slegs aan ’n owned diagnostic page; (4) confirm page sien ’n Tor exit, nie die Snowflake/WebTunnel peer nie; (5) compare bootstrap en performance; (6) fail transport en confirm client connect nie silently direct nie; (7) return na standard supported configuration ná test.
+**Prosedure:** (1) installeer en verifieer die amptelike Tor Browser of ’n ondersteunde Tor-kliënt; (2) kies die ingeboude vervoermetode onder Verbinding/Brûe; (3) koppel slegs aan ’n diagnostiese bladsy wat jy besit; (4) bevestig dat die bladsy ’n Tor-uitgang sien, nie die Snowflake-/WebTunnel-eweknie nie; (5) vergelyk die aanvangsproses en werkverrigting; (6) laat die vervoermetode misluk en bevestig dat die kliënt nie ongemerk direk koppel nie; (7) keer ná die toets terug na die standaard, ondersteunde opstelling.
 
-**Detection:** ’n censor kan destination allowlists, TLS/WebRTC behavior, broker discovery en flow analysis combine; endpoints expose Tor en transport configuration. **Capture-resilient OPSEC:** use standard client, never copy personal browser state into it, en assume bridge/broker history recoverable is. **Monitoring:** watch Tor bootstrap logs, unexpected direct DNS/connection attempts en controller-side owned-page observations; transport failure is nie proof of discovery nie.
+**Opsporing:** ’n sensuurtoepasser kan toelaatlyste vir bestemmings, TLS-/WebRTC-gedrag, makelaarontdekking en verkeersvloei-ontleding kombineer; eindpunte wys Tor- en vervoerkonfigurasie. **OPSEC bestand teen vaslegging:** gebruik die standaardkliënt, moet nooit persoonlike blaaierstatus daarin kopieer nie, en aanvaar dat brug-/makelaargeskiedenis herwin kan word. **Monitering:** hou Tor-aanvangslogboeke, onverwagte direkte DNS-/verbindingspogings en waarnemings van die beheerder se kant op bladsye wat jy besit dop; mislukking van die vervoermetode bewys nie dat dit ontdek is nie.
 
-## Refraction networking or decoy routing
+## <span class="translation-source-anchor" id="refraction-networking-or-decoy-routing"></span>Refraction-netwerkvorming of lokroetering
 
-**Mechanics:** ’n cooperating network operator detect ’n covert signal in traffic wat blykbaar aan ’n allowed decoy gerig is en divert die flow na ’n circumvention proxy. Deployment vereis infrastructure in die network path; ’n client kan dit nie skep slegs deur ’n innocent website te selecteer nie.<sup>[[23]](#references)</sup>
+**Meganika:** ’n samewerkende netwerkoperateur bespeur ’n geheime sein in verkeer wat oënskynlik aan ’n toegelate lokteiken gerig is, en herlei die vloei na ’n omseilingsinstaanbediener. Ontplooiing vereis infrastruktuur op die netwerkroete; ’n kliënt kan dit nie bloot skep deur ’n onskuldige webwerf te kies nie.<sup>[[23]](#references)</sup>
 
-**Pros:** apparent destination kan moeilik wees vir ’n censor om te block sonder collateral damage; geen public bridge address hoef versprei te word nie; useful research model vir on-path-assisted circumvention.
+**Voordele:** dit kan vir ’n sensor moeilik wees om die oënskynlike bestemming te blokkeer sonder bykomende skade; geen openbare brugadres hoef versprei te word nie; ’n nuttige navorsingsmodel vir omseiling met hulp op die netwerkroete.
 
-**Cons:** specialized ISP/transit participation; deployability en performance hang van routing af; client-to-decoy flow en proxy-side activity bly; global/cooperating observer kan timing correlate.
+**Nadele:** deelname deur gespesialiseerde internetdiensverskaffers/vervoernetwerke is nodig; ontplooibaarheid en werkverrigting hang van roetering af; die kliënt-na-lokteiken-vloei en aktiwiteit aan die instaanbedienerkant bly sigbaar; ’n wêreldwye of samewerkende waarnemer kan tydsberekening korreleer.
 
-**Procedure:** do not signal through uninvolved networks. Reproduce architecture in ’n isolated lab: (1) create owned client, router, decoy en proxy namespaces; (2) use benign tagged test request; (3) let owned router redirect slegs daardie tag na proxy; (4) log pre/post-routing tuples en request IDs; (5) compare ordinary en signaled flows; (6) test false positives en removal; (7) destroy lab routes.
+**Prosedure:** moenie seine deur netwerke stuur wat nie betrokke is nie. Herhaal die argitektuur in ’n geïsoleerde laboratorium: (1) skep naamruimtes vir ’n eie kliënt, roeteerder, lokteiken en instaanbediener; (2) gebruik ’n onskadelike toetsversoek met ’n merker; (3) laat die eie roeteerder slegs daardie merker na die instaanbediener herlei; (4) teken voor-/na-roetering-tuples en versoek-ID’s aan; (5) vergelyk gewone en gemerkte vloeie; (6) toets vals positiewe en verwydering; (7) vernietig die laboratoriumroetes.
 
-**Detection:** authorized network operators kan routing divergence, unusual client hello/tag behavior en decoy-versus-back-end flow discrepancies inspect. **Capture-resilient OPSEC:** research client should hold only test keys en documentation addresses. **Monitoring:** compare signed lab-router decisions met proxy arrivals; moenie production transit providers probe om te bepaal of signaling detected is nie.
+**Opsporing:** gemagtigde netwerkoperateurs kan roeteringsafwykings, ongewone kliënt-hello-/merker-gedrag en verskille tussen lokteiken- en agterkantvloeie ondersoek. **OPSEC wat vangs kan weerstaan:** ’n navorsingskliënt behoort slegs toetssleutels en dokumentasieadresse te bevat. **Monitering:** vergelyk ondertekende besluite van die laboratoriumroeteerder met aankomste by die instaanbediener; moenie produksievervoerverskaffers ondersoek om vas te stel of hulle seinverkeer opgespoor het nie.
 
-## Content-addressed gateway or cached peer retrieval
+## <span class="translation-source-anchor" id="content-addressed-gateway-or-cached-peer-retrieval"></span>Inhoudgeadresseerde poort of herwinning vanaf ’n kasgenoot
 
-**Mechanics:** ’n HTTP gateway retrieve ’n IPFS content identifier (CID), moontlik uit sy cache of peers, en return die verifiable content na die client. Original publisher kan die gateway of ander peers sien eerder as die final reader; gateway sien reader IP en requested CID. Native peer-to-peer retrieval expose client aan peers en DHT/routing participants.<sup>[[24]](#references)</sup>
+**Meganika:** ’n HTTP-poort herwin ’n IPFS-inhoudidentifiseerder (CID), moontlik vanuit sy kas of vanaf eweknieë, en stuur die verifieerbare inhoud aan die kliënt terug. Die oorspronklike uitgewer sien moontlik die poort of ander eweknieë eerder as die eindleser; die poort sien die leser se IP-adres en die aangevraagde CID. Inheemse eweknie-na-eweknie-herwinning stel die kliënt aan eweknieë en DHT-/roeteringsdeelnemers bloot.<sup>[[24]](#references)</sup>
 
-**Pros:** publisher en reader kan deur caches geskei word; immutable content is hash-verifiable; replicated data survive een host; HTTP clients benodig geen native peer stack nie.
+**Voordele:** kasgeheues kan die uitgewer en leser van mekaar skei; onveranderlike inhoud kan met ’n hash geverifieer word; gerepliseerde data oorleef die verlies van een gasheer; HTTP-kliënte het nie ’n inheemse eweknie-stapel nodig nie.
 
-**Cons:** public CIDs en gateway logs reveal interests; first retrieval timing kan publisher en reader correlate; malicious web content en path-style same-origin hazards; public gateways is best-effort en prohibit abuse.
+**Nadele:** openbare CID’s en poortlogboeke onthul belangstellings; die tydsberekening van die eerste herwinning kan uitgewer en leser korreleer; kwaadwillige webinhoud en gevare van dieselfde oorsprong met padstyl; openbare poorte word op ’n beste-poging-grondslag bedryf en misbruik word verbied.
 
-**Procedure:** (1) publish harmless test file na ’n owned private IPFS swarm of owned gateway; (2) record CID; (3) retrieve deur ’n separate owned HTTP gateway using subdomain isolation; (4) verify bytes teen CID; (5) repeat after caching; (6) compare publisher-, peer- en gateway logs; (7) unpin en remove test content wanneer retention end.
+**Prosedure:** (1) publiseer ’n onskadelike toetslêer na ’n eie private IPFS-swarm of eie poort; (2) teken die CID aan; (3) herwin dit deur ’n afsonderlike eie HTTP-poort met subdomeinisolasie; (4) verifieer die grepe teen die CID; (5) herhaal nadat dit gekas is; (6) vergelyk die uitgewer-, eweknie- en poortlogboeke; (7) verwyder die vaspenning en toetsinhoud wanneer die bewaartydperk eindig.
 
-**Detection:** gateways log source/CID; DHT en peer connections reveal retrieval; endpoint history en file hashes identify content. **Capture-resilient OPSEC:** store geen private publishing key op ’n read-only field client nie en encrypt sensitive content voor content addressing. **Monitoring:** alert op unexpected pinning, peer-set change, CID requests buite allowlist of gateway account notices.
+**Opsporing:** poorte teken bron/CID aan; DHT- en eweknieverbindings onthul herwinning; eindpuntgeskiedenis en lêerhashes identifiseer inhoud. **OPSEC wat vangs kan weerstaan:** stoor geen private publiseringsleutel op ’n veldkliënt wat slegs-lees is nie, en enkripteer sensitiewe inhoud voordat dit inhoudgeadresseer word. **Monitering:** stel waarskuwings in vir onverwagte vaspenning, veranderinge in die eweknie-stel, CID-versoeke buite die toelaatlys of kennisgewings oor poortrekeninge.
 
-## Private information retrieval service
+## <span class="translation-source-anchor" id="private-information-retrieval-service"></span>Privaat inligtingherwinningsdiens
 
-**Mechanics:** Private Information Retrieval (PIR) laat ’n client een record uit ’n database retrieve terwyl die selected index cryptographically vir die server hidden bly onder ’n stated single- of multi-server threat model. Dit beskerm query selection vir ’n bounded dataset; dit is nie general web access of IP anonymity nie.<sup>[[25]](#references)</sup>
+**Meganika:** Private Inligtingherwinning (PIR) laat ’n kliënt toe om een rekord uit ’n databasis te herwin terwyl die gekose indeks kriptografies vir die bediener verborge bly, volgens ’n gespesifiseerde bedreigingsmodel met een of meer bedieners. Dit beskerm navraagkeuse vir ’n afgebakende datastel; dit is nie algemene webtoegang of IP-anonimiteit nie.<sup>[[25]](#references)</sup>
 
-**Pros:** strong application-specific query privacy; measurable leakage model; useful vir key directories, blocklists of small public databases; kan die behoefte verminder om presiese lookup terms te reveal.
+**Voordele:** sterk toepassingspesifieke privaatheid van navrae; ’n meetbare lekmodel; nuttig vir sleutelkatalogusse, bloklyste of klein openbare databasisse; kan die behoefte verminder om presiese soekterme bekend te maak.
 
-**Cons:** computation/bandwidth overhead; server leer connection time/IP tensy met ’n relay gekombineer; dataset version, response size en application state kan users partition; implementation maturity varieer.
+**Nadele:** ekstra verwerkings- en bandwydtekoste; die bediener leer die verbindingstyd en IP-adres ken, tensy ’n aflosbediener gebruik word; datastelweergawes, reaksiegroottes en toepassingstoestand kan gebruikers in groepe verdeel; die volwassenheid van implementerings wissel.
 
-**Procedure:** (1) deploy ’n audited PIR implementation teen ’n synthetic owned database; (2) publish dataset version en parameters; (3) retrieve verskeie indices deur identical request sizes; (4) verify correctness locally; (5) compare server logs en confirm index absent; (6) test malicious/truncated responses en version mismatch; (7) document exact privacy assumption eerder as om dit anonymous browsing te noem.
+**Prosedure:** (1) ontplooi ’n geouditeerde PIR-implementering teen ’n sintetiese databasis wat jy besit; (2) publiseer die datastelweergaw en parameters; (3) haal verskeie indekse op met identiese versoekgroottes; (4) verifieer die korrektheid plaaslik; (5) vergelyk bedienerlogboeke en bevestig dat die indeks ontbreek; (6) toets kwaadwillige/afgekapte antwoorde en weergawemismatches; (7) dokumenteer die presiese privaatheidsaanname eerder as om dit anonieme blaai te noem.
 
-**Detection:** networks sien service use en volume; endpoint telemetry expose client en final record use; compromised server kan datasets of timing manipulate. **Capture-resilient OPSEC:** keep slegs public database parameters en ’n bounded cache on client. **Monitoring:** validate signed dataset roots, fixed request shapes, error-rate changes en server-key rotations.
+**Opsporing:** netwerke sien diensgebruik en volume; eindpunttelemetrie onthul die kliënt en die gebruik van die finale rekord; ’n gekompromitteerde bediener kan datastelle of tydsberekening manipuleer. **OPSEC bestand teen vaslegging:** hou slegs openbare databasisparameters en ’n beperkte kas op die kliënt. **Monitering:** valideer ondertekende datastelwortels, vaste versoekvorms, veranderinge in foutkoerse en rotasies van bedienersleutels.
 
-## Constrained server-side fetcher, preview or rendering service
+## <span class="translation-source-anchor" id="constrained-server-side-fetcher-preview-or-rendering-service"></span>Beperkte bedienerkant-aflaaier, voorskou- of weergawegewingsdiens
 
-**Mechanics:** ’n remote service fetch of render ’n URL en return ’n screenshot, metadata of sanitized content. Destination sien fetcher address; service sien requester, URL en result. Abusing link-preview bots, security scanners of third-party URL fetchers is nie authorized proxy use nie.
+**Meganika:** ’n afgeleë diens laai ’n URL af of lewer dit weer en stuur ’n skermskoot, metadata of gesaniteerde inhoud terug. Die bestemming sien die aflaaier se adres; die diens sien die versoeker, URL en resultaat. Misbruik van bots vir skakelvoorskoue, sekuriteitskandeerders of derdeparty-URL-aflaaiers is nie gemagtigde instaanbedienergebruik nie.
 
-**Pros:** isolate active content van workstation; destination receive controlled fetcher fingerprint; kan file type, size, destination en rendering limits enforce; disposable execution environment.
+**Voordele:** isoleer aktiewe inhoud van die werkstasie; die bestemming ontvang ’n beheerde aflaaier-vingerafdruk; kan lêertipe-, grootte-, bestemming- en weergawegrense afdwing; weggooibare uitvoeringsomgewing.
 
-**Cons:** service het complete request knowledge; account/API/billing records; SSRF en data-exfiltration risk; scripts, authentication en interactive sites may not work; unique URLs correlate requester en fetch.
+**Nadele:** die diens ken die volledige versoek; rekening-/API-/faktureringrekords; SSRF- en data-eksfiltrasierisiko; skrifte, verifikasie en interaktiewe werwe werk moontlik nie; unieke URL’s koppel versoeker en aflaai.
 
-**Procedure:** (1) deploy organization-owned fetcher met strict allowlist van owned test domains; (2) block private, link-local, metadata en redirect-to-unapproved addresses; (3) cap methods, redirects, bytes en render time; (4) strip credentials/cookies; (5) submit owned URL; (6) compare requester-, fetcher- en target logs; (7) destroy render instance en retain central audit volgens policy.
+**Prosedure:** (1) ontplooi ’n organisasiebeheerde aflaaier met ’n streng toelaatlys van toetsdomeine wat jy besit; (2) blokkeer private, skakelplaaslike, metadata- en herleidingsadresse wat na niegoedgekeurde adresse wys; (3) beperk metodes, herleidings, grepe en weergawetyd; (4) verwyder geloofsbriewe/koekies; (5) dien ’n URL in wat jy besit; (6) vergelyk versoeker-, aflaaier- en teikenlogboeke; (7) vernietig die weergawe-instansie en behou die sentrale oudit volgens beleid.
 
-**Detection:** target sien service ASN/fingerprint; provider en controller logs map requester na URL; endpoint process/API calls show submission. **Capture-resilient OPSEC:** use one short-lived project token sonder arbitrary destination authority. **Monitoring:** alert op allowlist denials, redirect violations, fetches sonder controller job ID en provider abuse notices.
+**Opsporing:** die teiken sien die diens se ASN/vingerafdruk; verskaffer- en beheerderlogboeke koppel die versoeker aan die URL; eindpuntprosesse/API-oproepe toon die indiening. **OPSEC bestand teen vaslegging:** gebruik een kortstondige projekbewysstuk sonder magtiging vir arbitrêre bestemmings. **Monitering:** waarsku oor afkeurings deur die toelaatlys, herleidingsoortredings, aflaaie sonder ’n beheerdertaak-ID en kennisgewings oor verskaffermisbruik.
 
-## Anycast rendezvous pool
+## <span class="translation-source-anchor" id="anycast-rendezvous-pool"></span>Anycast-ontmoetingspoel
 
-**Mechanics:** multiple organization-controlled nodes advertise of front een stable service address, en routing selecteer ’n nearby instance. Anycast improve availability en hide ’n individual back-end van die client, maar operator control steeds all instances en service address is stable.<sup>[[26]](#references)</sup>
+**Meganika:** verskeie organisasiebeheerde nodusse kondig een stabiele diensadres aan of tree daarvoor op, en roetering kies ’n nabygeleë instansie. Anycast verbeter beskikbaarheid en verberg ’n individuele agterkant van die kliënt, maar die operateur beheer steeds alle instansies en die diensadres bly stabiel.<sup>[[26]](#references)</sup>
 
-**Pros:** resilient regional ingress; geen field reconfiguration wanneer een instance fail nie; DDoS/load distribution; central policy kan sessions tussen known nodes move.
+**Voordele:** veerkragtige streekstoegang; geen herkonfigurasie in die veld wanneer een instansie faal nie; DDoS-/lasverspreiding; sentrale beleid kan sessies tussen bekende nodusse verskuif.
 
-**Cons:** BGP/CDN en provider records identify organization; path changes kan stateful sessions break; monitoring verskil volgens client location; ’n single stable address is maklik blocked of reputation-clustered.
+**Nadele:** BGP/CDN- en verskafferrekords identifiseer die organisasie; padveranderinge kan sessies met toestand verbreek; monitering verskil volgens die kliënt se ligging; ’n enkele stabiele adres is maklik om te blokkeer of in ’n reputasiegroep te plaas.
 
-**Procedure:** use provider-supported organization project of isolated routing lab: (1) deploy twee identical authenticated health endpoints; (2) expose een documented service address; (3) keep session state by broker eerder as edge; (4) withdraw een node en verify reconnection; (5) test certificate, policy en log consistency; (6) alert op unauthorized origin/region; (7) remove advertisements en credentials tydens closeout.
+**Prosedure:** gebruik ’n verskafferondersteunde organisasieprojek of ’n geïsoleerde roeteringslaboratorium: (1) ontplooi twee identiese geverifieerde gesondheidseindpunte; (2) stel een gedokumenteerde diensadres beskikbaar; (3) hou sessietoestand by die makelaar eerder as by ’n randnodus; (4) trek een nodus terug en verifieer herverbinding; (5) toets sertifikaat-, beleids- en logboekkonsekwentheid; (6) waarsku oor ongemagtigde oorsprong/streek; (7) verwyder advertensies en geloofsbriewe tydens afsluiting.
 
-**Detection:** BGP/RPKI/history, provider tenancy, certificates en identical service behavior identify pool. **Capture-resilient OPSEC:** edge hou slegs regional service identity en geen operator- of fleet-enrollment key nie. **Monitoring:** probe elke region van authorized monitors, compare route origin en configuration digest, en treat unexpected origin as incident.
+**Opsporing:** BGP/RPKI/geskiedenis, verskaffer-huurderskap, sertifikate en identiese diensgedrag identifiseer die poel. **OPSEC bestand teen vaslegging:** ’n randnodus hou slegs streekdiensidentiteit en geen operateur- of vlootinskrywingsleutel nie. **Monitering:** toets elke streek vanaf gemagtigde monitors, vergelyk die roete-oorsprong en konfigurasiedigest, en hanteer ’n onverwagte oorsprong as ’n insident.
 
-## QUIC migration and Multipath TCP continuity
+## <span class="translation-source-anchor" id="quic-migration-and-multipath-tcp-continuity"></span>QUIC-migrasie en Multipath TCP-kontinuïteit
 
-**Mechanics:** QUIC connection IDs kan ’n client session alive hou oor NAT rebinding of address changes; Multipath TCP kan een reliable byte stream oor multiple subflows dra. Hulle improve continuity oor Wi-Fi/cellular transitions maar expose old en new paths aan common peer en kan cross-path correlation makliker maak.<sup>[[27]](#references)</sup>
+**Meganika:** QUIC-verbindings-ID’s kan ’n kliëntsessie aan die gang hou tydens NAT-herbinding of adresveranderinge; Multipath TCP kan een betroubare greepstroom oor verskeie substrome dra. Dit verbeter kontinuïteit tydens oorgange tussen Wi-Fi en sellulêre netwerke, maar stel ou en nuwe paaie aan dieselfde eweknie bloot en kan korrelasie tussen paaie vergemaklik.<sup>[[27]](#references)</sup>
 
-**Pros:** faster recovery tydens uplink changes; application session hoef nie restart nie; MPTCP kan resilience en throughput combine; valuable vir approved field nodes.
+**Voordele:** vinniger herstel tydens veranderinge aan die opskakel; die toepassingsessie hoef nie herbegin te word nie; MPTCP kan veerkragtigheid en deurset kombineer; nuttig vir goedgekeurde veldeindpunte.
 
-**Cons:** nie anonymity nie; peer sien migration/subflows; connection identifiers en simultaneous traffic link paths; middlebox/carrier support varieer; duplicated provider records increase exposure.
+**Nadele:** bied nie anonimiteit nie; die eweknie sien migrasie/subvloeie; verbindingsidentifiseerders en gelyktydige verkeer verbind paaie; ondersteuning deur middelbokse/diensverskaffers wissel; duplikaatverskafferrekords vergroot blootstelling.
 
-**Procedure:** (1) enable supported transport slegs tussen owned field client en rendezvous; (2) authenticate application independently of IP; (3) begin bounded transfer op approved Wi-Fi; (4) switch na organization cellular; (5) confirm path validation, data integrity en geen clear/direct fallback; (6) test idle timeout en return; (7) retain broker records van elke path transition.
+**Prosedure:** (1) aktiveer die ondersteunde vervoerprotokol slegs tussen ’n veldkliënt in eie besit en ’n rendezvous-eindpunt; (2) verifieer die toepassing onafhanklik van IP; (3) begin ’n beperkte oordrag op goedgekeurde Wi-Fi; (4) skakel oor na die organisasie se sellulêre netwerk; (5) bevestig padvalidering, data-integriteit en dat daar geen terugval na onversleutelde/verkeer direk na die bestemming is nie; (6) toets ledige tydverstreking en terugkeer; (7) bewaar makelaarrekords van elke padaanpassing.
 
-**Detection:** peer observe address migration of MPTCP subflows directly; access providers sien hul part; connection IDs, TLS identity en timing join beide. **Capture-resilient OPSEC:** store slegs device-scoped session material en expire resumable state quickly. **Monitoring:** alert op impossible path changes, simultaneous unapproved networks, migration storms en resumption after quarantine.
+**Opsporing:** die eweknie neem adresmigrasie of MPTCP-subvloeie direk waar; toegangsverskaffers sien hul deel; verbindings-ID’s, TLS-identiteit en tydsberekening koppel die twee. **OPSEC wat bestand is teen beslaglegging:** stoor slegs sessiemateriaal wat aan die toestel gekoppel is, en laat hervatbare toestand vinnig verval. **Monitering:** waarsku oor onmoontlike padveranderinge, gelyktydige niegoedgekeurde netwerke, migrasiestorms en hervatting ná kwarantyn.
 
-## Managed CI/CD or ephemeral automation runner egress
+## <span class="translation-source-anchor" id="managed-cicd-or-ephemeral-automation-runner-egress"></span>Uitgaande verkeer van bestuurde CI/CD- of kortstondige outomatiseringslopers
 
-**Mechanics:** ’n organization-owned workflow execute ’n bounded network check op ’n hosted runner. Destination sien cloud runner address terwyl platform repository, actor, workflow, token, log en billing attribution retain. Dit is remote execution met accountable egress, nie anonymity teenoor provider nie.<sup>[[28]](#references)</sup>
+**Werking:** ’n werkvloei wat deur die organisasie besit word, voer ’n beperkte netwerktoets op ’n gehuisveste loper uit. Die bestemming sien ’n wolkloperadres, terwyl die platform die bewaarplek, akteur, werkvloei, token, logboek en fakturering aan ’n bron toeskryf. Dit is afgeleë uitvoering met verantwoordbare uitgaande verkeer, nie anonimiteit teenoor die verskaffer nie.<sup>[[28]](#references)</sup>
 
-**Pros:** disposable clean environment; reproducible job definition; geen inbound connection nie; useful vir geographically distributed availability checks; strong controller audit.
+**Voordele:** weggooibare, skoon omgewing; herhaalbare werktakdefinisie; geen inkomende verbinding nie; nuttig vir geografies verspreide beskikbaarheidstoetse; sterk beheerderoudit.
 
-**Cons:** platform en organization identify initiator; broad workflow tokens en untrusted pull requests is dangerous; shared IP reputation; logs/artifacts kan secrets of target data retain.
+**Nadele:** die platform en organisasie kan die inisieerder identifiseer; ruim werkvloeitokens en onbetroubare trekversoeke is gevaarlik; gedeelde IP-reputasie; logs/artefakte kan geheime of teikendata behou.
 
-**Procedure:** (1) create private organization repository en environment vir assessment; (2) permit slegs manually approved, fixed benign jobs teen owned endpoints; (3) use minimal read-only workflow permissions en geen production secrets nie; (4) run check; (5) compare workflow-, provider- en target records; (6) verify artifacts contain geen credentials nie; (7) delete environment token en retain required audit.
+**Prosedure:** (1) skep ’n private organisasiebewaarplek en omgewing vir die assessering; (2) laat slegs handmatig goedgekeurde, vaste en onskadelike take teen eindpunte in eie besit toe; (3) gebruik minimale, leesalleen-werkvloeitoestemmings en geen produksiegeheime nie; (4) voer die toets uit; (5) vergelyk werkvloei-, verskaffer- en teikenrekords; (6) verifieer dat artefakte geen geloofsbriewe bevat nie; (7) skrap die omgewingstoken en bewaar die vereiste ouditrekords.
 
-**Detection:** provider audit en workflow logs provide direct attribution; targets identify runner ASNs/ranges en stable request grammar. **Capture-resilient OPSEC:** never place field-device, signing, wallet of cloud-administrator secrets in runner variables. **Monitoring:** require branch/environment approval en alert op workflow edits, fork execution, secret reads en unexpected destinations.
+**Opsporing:** verskafferoudits en werkvloeilogs gee direkte toeskrywing; teikens identifiseer loper-ASN’e/-reekse en stabiele versoekstrukture. **OPSEC wat bestand is teen beslaglegging:** plaas nooit geheime vir veldtoestelle, ondertekening, beursies of wolkadministrateurs in loperveranderlikes nie. **Monitering:** vereis tak-/omgewingsgoedkeuring en waarsku oor werkvloeiveranderinge, uitvoering vanaf vurke, toegang tot geheime en onverwagte bestemmings.
 
-## Non-IP local first hop to an owned gateway
+## <span class="translation-source-anchor" id="non-ip-local-first-hop-to-an-owned-gateway"></span>Nie-IP plaaslike eerste skakel na ’n poort in eie besit
 
-**Mechanics:** Bluetooth mesh, Wi-Fi Aware/Direct, low-power radio of ’n serial/optical link dra bounded messages van ’n nearby sensor na ’n owner-approved Internet gateway. Field device self het geen Internet route nie; gateway is die enigste egress. Radio range en protocol limits maak dit ’n telemetry/store-and-forward design, nie interactive anonymous Internet nie.
+**Werking:** Bluetooth-maasnetwerk, Wi-Fi Aware/Direct, laekrag-radio of ’n seriële/optiese skakel dra beperkte boodskappe van ’n nabygeleë sensor na ’n internetpoort wat deur die eienaar goedgekeur is. Die veldtoestel self het geen internetroete nie; die poort is die enigste uitgaande verbinding. Radioreikwydte en protokolbeperkings maak dit ’n telemetrie-/stoor-en-deurstuur-ontwerp, nie interaktiewe anonieme internet nie.
 
-**Pros:** verwyder Internet stack en credentials van die kleinste field device; low power; gateway centralize policy; kan temporary dead zones bridge.
+**Voordele:** verwyder ’n internetstapel en geloofsbriewe van die kleinste veldtoestel; lae kragverbruik; die poort sentraliseer beleid; kan tydelike gebiede sonder dekking oorbrug.
 
-**Cons:** RF/physical discovery, pairing en device identifiers; small bandwidth en range; gateway link steeds all messages; spectrum en encryption restrictions vary; capture kan queued data expose.
+**Nadele:** RF-/fisiese opsporing, paring en toestelidentifiseerders; beperkte bandwydte en reikwydte; die poort koppel steeds alle boodskappe; spektrum- en enkripsiebeperkings wissel; beslaglegging kan data blootstel wat in ’n tou wag.
 
-**Procedure:** (1) obtain site en spectrum approval; (2) pair een owned sensor met een owned gateway using unique keys; (3) define signed fixed-size message types, TTL en rate; (4) gee sensor geen default IP route nie; (5) laat gateway slegs na owned collector forward; (6) test replay, range loss en gateway outage; (7) inventory en retrieve beide devices.
+**Prosedure:** (1) verkry terrein- en spektrumgoedkeuring; (2) paar een sensor in eie besit met een poort in eie besit deur unieke sleutels te gebruik; (3) definieer ondertekende boodskaptipes van vaste grootte, TTL en tempo; (4) gee die sensor geen verstek-IP-roete nie; (5) laat die poort slegs na ’n versamelaar in eie besit aanstuur; (6) toets herspeel, verlies aan reikwydte en poortonderbreking; (7) registreer en haal albei toestelle terug.
 
-**Detection:** RF survey, pairing database, physical inspection en gateway process/flow logs reveal path. **Capture-resilient OPSEC:** sensor hou slegs pairwise key en bounded encrypted queue, nooit operator-, Wi-Fi-, cellular- of controller credentials nie. **Monitoring:** alert op new peers, sequence rollback, key failure, unusual RF rate en messages wat deur ’n unregistered gateway arriveer.
+**Opsporing:** RF-opname, koppelingsdatabasis, fisiese inspeksie en proses-/vloeiloglêers van die poort openbaar die roete. **OPSEC wat bestand is teen vaslegging:** die sensor bevat slegs sy paarsgewyse sleutel en ’n beperkte, geënkripteerde tou; nooit operateur-, Wi-Fi-, sellulêre of beheerderbewyse nie. **Monitering:** waarsku oor nuwe eweknieë, terugrol van reekse, sleutelfoute, ongewone RF-tempo en boodskappe wat deur ’n ongeregistreerde poort aankom.
 
-## Capture/compromise exposure matrix
+## <span class="translation-source-anchor" id="capturecompromise-exposure-matrix"></span>Matriks van blootstelling by vaslegging/kompromittering
 
-Hierdie tabel pas ’n capture-resilience check toe op elke family hierbo. “Minimize” beteken verminder secrets en blast radius op authorized assets; dit beteken nooit om evidence te clear of vir ’n investigation weg te steek nie.
+Hierdie tabel pas ’n toets vir weerstand teen vaslegging op elke familie hierbo toe. “Minimaliseer” beteken om geheime en die omvang van skade op gemagtigde bates te verminder; dit beteken nooit om bewyse uit te wis of ’n ondersoek te ontduik nie.
 
-| Technique family | Wat ’n captured endpoint/relay kan reveal | Minimum authorized control |
+| Tegniekfamilie | Wat ’n vasgelegde eindpunt/aflos kan openbaar | Minimum gemagtigde beheermaatreël |
 |---|---|---|
-| NAT/CGNAT, public Wi-Fi, travel router | known networks, DHCP/portal history, MACs, tunnel peer | separate organization device; private MAC waar supported; geen personal accounts nie; controller inventory |
-| VPN, VPS, HTTP/SOCKS/SSH, multi-hop | provider/hostnames, keys, routes, logs en adjacent hop | een identity per engagement; short TTL; narrow routes; broker-side revocation; geen master keys nie |
-| OHTTP/ODoH, MASQUE, split-provider relay | relay/gateway configuration, application identifiers en cached requests | minimize payload identifiers; pin approved config; bounded cache; strict no-direct fallback |
-| Tor, bridge, onion service, I2P, mixnet, GNUnet | installed software, bridge/onion material, local state en peer history | standard client; separate service keys; encrypted minimal state; rotate compromised service identity |
-| Remote browser/VDI/jump host | workspace token, clipboard/files en remote tenant | phishing-resistant MFA at gateway; disabled transfer channels; rapid session revocation |
-| Cellular, satellite, private APN | SIM/eSIM, IMEI/terminal identity, provider en approximate location | organization contract; geen personal co-location nie; narrow APN/overlay policy; provider suspension runbook |
-| Residential/cooperative proxy, ORB lab | agent identity, controller/next hop, cached traffic | slegs consented/owned nodes; signed agent; per-node credential; controller-held participant mapping |
-| CDN/fronting, fast flux, serverless | tenant/origin/config, API tokens, deployment en billing references | dedicated project; least-privilege role; short-lived deploy token; provider audit retained centrally |
-| Dead drop, pull mailbox, store-and-forward | object names, queue, cached jobs/results en custody data | signed bounded jobs; TTL; encrypted cache; separate producer identity; immutable server logs |
-| Drop, nearest-neighbor, long-range bridge | serial/radio/SSID/peer, device key, physical placement artifacts | written placement; unique device identity; geen operator secret nie; tamper/state telemetry; revoke en recover |
-| TURN, reverse overlay, dual-uplink | realm/broker, device credential, peer/route en uplink profiles | outbound-only narrow service; short-lived device credential; independent operator login; fail-closed paths |
-| IPv6 temporary addressing | profiles, prefix history en endpoint/application state | treat slegs as anti-tracking; preserve network logs; pair with endpoint compartmentation |
-| Pluggable transport/refraction lab | bridge/broker/decoy settings, Tor state en research keys | standard client of isolated lab; geen personal browser state nie; geen production signaling nie |
-| IPFS/PIR/fetcher | requested CID/query client, cached content, gateway of service token | encrypted bounded cache; public-only parameters; short-lived allowlisted service token |
-| Anycast/QUIC/MPTCP | service nodes, connection IDs, resumable state en every known path | regional identity only; short resumption lifetime; central route/session revocation |
-| Managed CI/CD runner | repository, workflow, provider token, logs en artifacts | least-privilege workflow; geen production/field/wallet secrets nie; environment approval |
-| Non-IP local hop | radio peer, pairwise key, queued messages en gateway identity | unique pairwise key; fixed message schema; geen Wi-Fi/cellular/operator credential |
+| NAT/CGNAT, openbare Wi-Fi, reisroeteerder | bekende netwerke, DHCP-/portaalgeskiedenis, MAC-adresse, tonnel-eweknie | afsonderlike organisasietoestel; private MAC waar dit ondersteun word; geen persoonlike rekeninge nie; inventaris van beheerders |
+| VPN, VPS, HTTP/SOCKS/SSH, veelvuldige skakels | verskaffer/gasheername, sleutels, roetes, logs en aangrensende skakel | een identiteit per opdrag; kort TTL; beperkte roetes; herroeping aan die makelaar se kant; geen hoofsleutels nie |
+| OHTTP/ODoH, MASQUE, aflos met verdeelde verskaffers | aflos-/poortkonfigurasie, toepassingsidentifiseerders en gekasde versoeke | minimaliseer loonvrag-identifiseerders; maak goedgekeurde konfigurasie vas; beperkte kas; streng geen direkte terugval nie |
+| Tor, brug, onion-diens, I2P, mixnet, GNUnet | geïnstalleerde sagteware, brug-/onion-materiaal, plaaslike toestand en ewekniegeskiedenis | standaardkliënt; afsonderlike dienssleutels; minimale geënkripteerde toestand; roteer die gekompromitteerde diensidentiteit |
+| Afgeleë blaaier/VDI/springgasheer | werkruimtetoken, knipbord/lêers en afgeleë huurder | weerstandige MFA teen uitvissing by die poort; oordragkanale afgeskakel; vinnige herroeping van sessies |
+| Sellulêr, satelliet, private APN | SIM/eSIM, IMEI/terminaalidentiteit, verskaffer en benaderde ligging | organisasiekontrak; geen persoonlike mede-ligging; eng APN-/oorlegbeleid; diensverskaffer-opskortingsdraaiboek |
+| Residensiële/koöperatiewe instaanbediener, ORB-laboratorium | agentidentiteit, beheerder/volgende hop, gekasde verkeer | slegs nodusse met toestemming/waarvan jy eienaar is; ondertekende agent; geloofsbrief per nodus; deelnemerkartering wat deur die beheerder gehou word |
+| CDN/fronting, fast flux, bedienerloos | huurder/oorsprong/opstelling, API-tokens, ontplooiings- en faktureringsverwysings | toegewyde projek; rol met die minste voorregte; kortlewende ontplooiingstoken; ouditdata van diensverskaffer word sentraal bewaar |
+| Dooie-posbus, optrek-posbus, berg-en-aanstuur | voorwerpname, tou, gekasde take/resultate en bewaringdata | ondertekende, begrensde take; TTL; geënkripteerde kas; afsonderlike vervaardigeridentiteit; onveranderlike bedienerlogboeke |
+| Drop, naastebuur, langafstandbrug | reeksnommer/radio/SSID/eweknie, toestelsleutel, artefakte van fisiese plasing | skriftelike plasing; unieke toestelidentiteit; geen operateurgeheim nie; telemetrie oor peutering/toestand; herroep en herwin |
+| TURN, omgekeerde oorleg, dubbele uplink | ryk/makelaar, toestelgeloofsbrief, eweknie-/roete- en uplinkprofiele | uitgaande-diens met beperkte omvang; kortlewende toestelgeloofsbrief; onafhanklike operateuraanmelding; paaie wat by mislukking gesluit bly |
+| tydelike IPv6-adressering | profiele, voorvoegselgeskiedenis en eindpunt-/toepassingstoestand | beskou dit slegs as teenopsporing; behou netwerklogboeke; kombineer met kompartementalisering van eindpunte |
+| Inpropbare vervoer-/refaksielaboratorium | brug-/makelaar-/lokinstellings, Tor-toestand en navorsingsleutels | standaardkliënt of geïsoleerde laboratorium; geen persoonlike blaaierstatus nie; geen produksieseinering nie |
+| IPFS/PIR/fetcher | versoekte CID-/navraagkliënt, gekaste inhoud, poort- of dienstoken | geënkripteerde, begrensde kas; slegs publieke parameters; kortlewende token vir ’n toegelate diens |
+| Anycast/QUIC/MPTCP | diensknope, verbindings-ID's, hervatbare toestand en elke bekende roete | slegs streeksidentiteit; kort hervattingstydperk; sentrale herroeping van roetesessies |
+| Bestuurde CI/CD-loper | bewaarplek, werkvloei, verskaffertoken, logs en artefakte | werkvloei met die minste nodige voorregte; geen produksie-/veld-/beursiegeheime nie; omgewingsgoedkeuring |
+| Nie-IP plaaslike skakel | radiopaar, paarsgewyse sleutel, boodskappe in die tou en poortidentiteit | unieke paarsgewyse sleutel; vaste boodskapskema; geen Wi-Fi-/sellulêre-/operateurbewyse nie |
 
-## Monitoring possible discovery for every access family
+## <span class="translation-source-anchor" id="monitoring-possible-discovery-for-every-access-family"></span>Monitering van moontlike ontdekking vir elke toegangsfamilie
 
-Geen client-side test bewys dat ’n investigator of defender watch nie. Monitor changes in systems wat die engagement besit, corroborate dit met controller/client, en stop eerder as om observers te probe. Die rows hieronder dek elke technique hierbo; combineer dit met die [field-node alert states and response runbook](capture-resilient-authorized-field-nodes.md#monitoring-for-discovery-loss-or-compromise).
+Geen kliëntkanttoets bewys dat ’n ondersoeker of verdediger kyk nie. Monitor veranderinge in stelsels wat die opdrag besit, bevestig dit met die beheerder/kliënt en staak eerder as om waarnemers te ondersoek. Die rye hieronder dek elke tegniek hierbo; kombineer dit met die [veldnoodalarmtoestande en reaksiedraaiboek](capture-resilient-authorized-field-nodes.md#monitoring-for-discovery-loss-or-compromise).
 
-| Covered techniques | Safe controller-side signals | Quarantine/stop condition |
+| Tegnieke wat gedek word | Veilige seine aan die beheerkant | Kwarantyn-/staakvoorwaarde |
 |---|---|---|
-| NAT/CGNAT, public/guest Wi-Fi, travel router, cellular/eSIM, satellite, private APN | lease/portal/carrier session, public tuple, BSSID/cell/path change, provider notice | unapproved network/SIM/device, unexplained relocation of provider/SOC escalation |
-| VPN/VPS, HTTP/SOCKS/SSH, multi-hop, residential/cooperative proxy | peer authentication, tunnel state, route/DNS leaks, new admin/API event, complaint | duplicate/stolen credential, unknown administrator, direct fallback or out-of-scope egress |
-| OHTTP/ODoH/ECH, MASQUE, split-provider relay, TURN | relay/gateway allocation, key/config version, unsupported direct connection, error/replay rate | key mismatch, direct fallback, unknown realm/peer of provider abuse notice |
-| Tor Browser, bridges, Snowflake/WebTunnel/obfs4/meek, VPN±Tor, onion service | bootstrap state, circuit failure, onion descriptor/service health en owned canary page | personal-account crossover, unexpected non-Tor connection of compromised service key |
-| I2P, mixnet, GNUnet, mesh/store-forward, non-IP local hop | peer set, queue age/sequence, gateway arrival, radio association en content hash | unknown peer/gateway, sequence rollback, unauthorized content of missing custody record |
-| Remote browser/VDI/jump host, CI/CD runner, serverless | IdP session, workflow/image/config change, new token use, artifact/export en cloud audit | unknown login/workflow edit, secret read, unexpected destination of project-role escalation |
-| ORB lab, fast flux/DGA, CDN/fronting, dead drop/pull mailbox | owned node inventory, DNS/edge/object access, controller graph, job signature en TTL | unknown node/origin/object writer, unsigned/replayed job, topology escape from lab |
-| Drop/nearest-neighbor/long-range bridge/outbound overlay/dual uplink | signed heartbeat, boot/config hash, enclosure state, AP/switch context, duplicate identity | moved/opened node, unexpected boot/hash/path, sentinel use or site report |
-| IPv6 temporary addresses, QUIC migration, MPTCP | delegated prefix, connection ID/subflows, path-validation en broker session | impossible migration, simultaneous unapproved paths or session resumption after revoke |
-| IPFS/cache, PIR, constrained fetcher | CID/query-shape/root version, peer/gateway change, redirect/allowlist denial | unexpected pin/query/destination, unsigned dataset root or provider abuse notice |
-| Refraction/decoy-routing lab, anycast rendezvous | owned diversion decision, proxy arrival, BGP/RPKI origin, regional config digest | production-path signal, unknown route origin, region/config inconsistency |
+| NAT/CGNAT, openbare/gas-Wi-Fi, reisroeteerder, sellulêr/eSIM, satelliet, private APN | huurkontrak/portaal/draersessie, openbare tuple, verandering van BSSID/sel/roete, kennisgewing van verskaffer | netwerk/SIM/toestel wat nie goedgekeur is nie, onverklaarde verskuiwing of eskalasie deur verskaffer/SOC |
+| VPN/VPS, HTTP/SOCKS/SSH, meerstapverbinding, residensiële/koöperatiewe instaanbediener | eweknie-verifikasie, tonneltoestand, roete-/DNS-lekkasies, nuwe admin-/API-gebeurtenis, klagte | duplikaat/gesteelde geloofsbrief, onbekende administrateur, direkte terugval of uitgaande verkeer buite die omvang |
+| OHTTP/ODoH/ECH, MASQUE, aflos met geskeide verskaffers, TURN | toewysing van aflos/poort, sleutel-/konfigurasieweergawe, direkte verbinding wat nie ondersteun word nie, fout-/herspeeltempo | sleutelwanpassing, direkte terugval, onbekende realm/eweknie of kennisgewing van verskaffer oor misbruik |
+| Tor Browser, brûe, Snowflake/WebTunnel/obfs4/meek, VPN±Tor, onion-diens | selflaaitoestand, kringfout, onion-beskrywer-/diensgesondheid en eie kanariebladsy | kruising met persoonlike rekening, onverwagte nie-Tor-verbinding of gekompromitteerde dienssleutel |
+| I2P, mixnet, GNUnet, mesh/stoor-en-aanstuur, plaaslike sprong sonder IP | eweknie-stel, tououderdom/-volgorde, aankoms by poort, radio-assosiasie en inhoudshuts | onbekende eweknie/poort, volgorde-terugrol, ongemagtigde inhoud of ontbrekende bewaringsrekord |
+| Afgeleë blaaier/VDI/spronggasheer, CI/CD-loper, bedienerloos | IdP-sessie, werkvloei-/beeld-/konfigurasieverandering, nuwe tokengebruik, artefak/uitvoer en wolkoudit | onbekende aanmelding/werkvloeiredigering, geheimlesing, onverwagte bestemming of eskalasie van projekrol |
+| ORB-laboratorium, vinnige vloei/DGA, CDN/fronting, dooiepos/trekposbus | voorraadinventaris van eie nodusse, DNS-/rand-/objektoegang, beheerdergrafiek, taakhandtekening en TTL | onbekende nodus/oorsprong/objekskrywer, ongetekende/herhaalde taak, topologie-ontsnapping uit laboratorium |
+| Drop/naastebuur/langafstandbrug/uitgaande oorlegnetwerk/dubbele uplink | getekende hartklop, selflaai-/konfigurasiehuts, omhulseltoestand, AP-/skakelaarkonteks, duplikaatidentiteit | verskuifde/oopgemaakte nodus, onverwagte selflaai/huts/pad, gebruik van lokmiddel of terreinaanmelding |
+| tydelike IPv6-adresse, QUIC-migrasie, MPTCP | gedelegeerde voorvoegsel, verbindings-ID/subvloei, padvalidering en makelaarsessie | onmoontlike migrasie, gelyktydige paaie sonder goedkeuring of sessie-hervatting ná herroeping |
+| IPFS/kas, PIR, beperkte haalprogram | CID/navraagvorm/wortelweergawe, verandering van eweknie/poort, herleiding/toelatingslys-weiering | onverwagte penning/navraag/bestemming, ongetekende datastelwortel of kennisgewing van verskaffermisbruik |
+| laboratorium vir refraksie/lokroetering, anycast-ontmoetingspunt | eie afleidingsbesluit, aankoms by instaanbediener, BGP/RPKI-oorsprong, streekkonfigurasie-opsomming | sein vanaf produksiepad, onbekende roete-oorsprong, streek-/konfigurasie-teenstrydigheid |
 
-## Choosing and testing a path
+## <span class="translation-source-anchor" id="choosing-and-testing-a-path"></span>’n Pad kies en toets
 
-1. Noem die observer wat verwyder en data wat versteek moet word.
-2. Selecteer die least complex family wat dit verwyder.
-3. Draw source, entry, traversal, exit, DNS, account en payment observers.
-4. Gebruik ’n separate endpoint/application identity.
-5. Verify IPv4, IPv6, DNS, WebRTC/application bypass en destination view.
-6. Break elke hop en confirm dat failure closed is.
-7. Compare logs by elke component wat jy beheer.
-8. Record residual timing, provider-, endpoint- en physical links.
+1. Benoem die waarnemer wat verwyder moet word en die data wat versteek moet word.
+2. Kies die eenvoudigste familie wat dit verwyder.
+3. Teken waarnemers by die bron, ingang, deurvoer, uitgang, DNS, rekening en betaling aan.
+4. Gebruik ’n afsonderlike eindpunt-/toepassingsidentiteit.
+5. Verifieer IPv4, IPv6, DNS, WebRTC-/toepassingsomseiling en die bestemmingsaansig.
+6. Laat elke sprong faal en bevestig dat die fouttoestand geslote is.
+7. Vergelyk logboeke by elke komponent wat jy beheer.
+8. Teken oorblywende tydsberekening, verskaffer-, eindpunt- en fisiese skakels aan.
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
-- [1] [EFF — Choosing the VPN that is right for you](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
-- [2] [RFC 9458 — Oblivious HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)
-- [3] [RFC 9298 — Proxying UDP in HTTP](https://www.rfc-editor.org/rfc/rfc9298.html) and [RFC 9484 — Proxying IP in HTTP](https://www.rfc-editor.org/rfc/rfc9484.html)
-- [4] [Tor Project — Tor protections](https://support.torproject.org/about-tor/introduction/protections/) and [Tor specification introduction](https://spec.torproject.org/intro/)
-- [5] [Tor Project — Unblocking Tor](https://support.torproject.org/tor-browser/circumvention/unblocking-tor/)
-- [6] [Tor Project — Using Tor Browser with a VPN](https://support.torproject.org/tor-browser/general/vpn-with-tor/)
-- [7] [Tor Project — Onion services overview](https://community.torproject.org/onion-services/overview/)
-- [8] [I2P — Threat model](https://www.i2p.net/en/docs/overview/threat-model/)
-- [9] [Katzenpost — Threat model](https://katzenpost.network/docs/threat_model/)
-- [10] [GNUnet — Anonymous file sharing](https://docs.gnunet.org/master/users/fs.html) and [GNUnet VPN limitations](https://docs.gnunet.org/latest/users/vpn.html)
-- [11] [RFC 9230 — Oblivious DoH](https://www.rfc-editor.org/rfc/rfc9230.html) and [RFC 9849 — Encrypted Client Hello](https://www.rfc-editor.org/rfc/rfc9849.html)
-- [12] [Apple Platform Security — iCloud Private Relay security](https://support.apple.com/guide/security/secad8ce3233/web)
-- [13] [GSMA — Mandatory SIM registration](https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/programme/digital-identity/mandatory-sim-registration-policy-and-regulatory-perspectives-in-the-absence-of-data-protection-laws/)
-- [14] [Kaspersky Securelist — Satellite Turla](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)
-- [15] [Google Cloud/Mandiant — China-nexus espionage actors use ORB networks](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
-- [16] [MITRE ATT&CK — Domain Fronting (T1090.004)](https://attack.mitre.org/techniques/T1090/004/)
-- [17] [MITRE ATT&CK — Fast Flux DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)
-- [18] [Volexity — The Nearest Neighbor Attack](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
-- [19] [RFC 8656 — Traversal Using Relays around NAT (TURN)](https://www.rfc-editor.org/rfc/rfc8656.html)
-- [20] [WireGuard — Quick Start: NAT and Firewall Traversal Persistence](https://www.wireguard.com/quickstart/)
-- [21] [RFC 8981 — Temporary Address Extensions for Stateless Address Autoconfiguration in IPv6](https://www.rfc-editor.org/rfc/rfc8981.html)
-- [22] [Tor Project — Pluggable transports and bridges](https://support.torproject.org/tor-browser/circumvention/unblocking-tor/) and [Using Snowflake](https://support.torproject.org/anti-censorship/how-can-i-use-snowflake/)
-- [23] [Refraction Networking — project and deployment research](https://refraction.network/) and [Running Refraction Networking for Real](https://refraction.network/papers/deployment-pets20.pdf)
-- [24] [IPFS — HTTP Gateway concepts and request lifecycle](https://docs.ipfs.tech/concepts/ipfs-gateway/)
-- [25] [IETF PEARG — Private Information Retrieval overview](https://datatracker.ietf.org/meeting/121/materials/slides-121-pearg-call-me-by-my-name-simple-practical-private-information-retrieval-for-keyword-queries-00)
-- [26] [RFC 4786 — Operation of Anycast Services](https://www.rfc-editor.org/rfc/rfc4786.html)
-- [27] [RFC 9000 — QUIC connection migration](https://www.rfc-editor.org/rfc/rfc9000.html) and [RFC 8684 — Multipath TCP](https://www.rfc-editor.org/rfc/rfc8684.html)
-- [28] [GitHub — GitHub-hosted runners reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
+- [1] [EFF — Kies die VPN wat reg is vir jou](https://ssd.eff.org/module/choosing-vpn-thats-right-you)
+- [2] [RFC 9458 — Onbewuste HTTP](https://www.rfc-editor.org/rfc/rfc9458.html)
+- [3] [RFC 9298 — Proxying UDP in HTTP](https://www.rfc-editor.org/rfc/rfc9298.html) en [RFC 9484 — Proxying IP in HTTP](https://www.rfc-editor.org/rfc/rfc9484.html)
+- [4] [Tor Project — Tor-beskerming](https://support.torproject.org/about-tor/introduction/protections/) en [Inleiding tot die Tor-spesifikasie](https://spec.torproject.org/intro/)
+- [5] [Tor Project — Deblokkeer Tor](https://support.torproject.org/tor-browser/circumvention/unblocking-tor/)
+- [6] [Tor Project — Gebruik Tor Browser met ’n VPN](https://support.torproject.org/tor-browser/general/vpn-with-tor/)
+- [7] [Tor Project — Oorsig van uiedienste](https://community.torproject.org/onion-services/overview/)
+- [8] [I2P — Bedreigingsmodel](https://www.i2p.net/en/docs/overview/threat-model/)
+- [9] [Katzenpost — Bedreigingsmodel](https://katzenpost.network/docs/threat_model/)
+- [10] [GNUnet — Anonieme lêerdeling](https://docs.gnunet.org/master/users/fs.html) en [GNUnet VPN-beperkings](https://docs.gnunet.org/latest/users/vpn.html)
+- [11] [RFC 9230 — Oblivious DoH](https://www.rfc-editor.org/rfc/rfc9230.html) en [RFC 9849 — Geënkripteerde kliënthello](https://www.rfc-editor.org/rfc/rfc9849.html)
+- [12] [Apple Platform Security — iCloud Private Relay-sekuriteit](https://support.apple.com/guide/security/secad8ce3233/web)
+- [13] [GSMA — Verpligte SIM-registrasie](https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/programme/digital-identity/mandatory-sim-registration-policy-and-regulatory-perspectives-in-the-absence-of-data-protection-laws/)
+- [14] [Kaspersky Securelist — Turla-satelliet](https://securelist.com/satellite-turla-apt-command-and-control-in-the-sky/72081/)
+- [15] [Google Cloud/Mandiant — China-verwante spioenasie-akteurs gebruik ORB-netwerke](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
+- [16] [MITRE ATT&CK — Domeinfronting (T1090.004)](https://attack.mitre.org/techniques/T1090/004/)
+- [17] [MITRE ATT&CK — Vinnige Flux-DNS (T1568.001)](https://attack.mitre.org/techniques/T1568/001/)
+- [18] [Volexity — Die naastebuuraanval](https://www.volexity.com/blog/2024/11/22/the-nearest-neighbor-attack-how-a-russian-apt-weaponized-nearby-wi-fi-networks-for-covert-access/)
+- [19] [RFC 8656 — Deurgang met behulp van relais om NAT (TURN)](https://www.rfc-editor.org/rfc/rfc8656.html)
+- [20] [WireGuard — Vinnige begin: Volharding van NAT- en brandmuurtraversering](https://www.wireguard.com/quickstart/)
+- [21] [RFC 8981 — Uitbreidings vir tydelike adresse vir staatlose adresoutokonfigurasie in IPv6](https://www.rfc-editor.org/rfc/rfc8981.html)
+- [22] [Tor Project — Inpropbare vervoermetodes en brûe](https://support.torproject.org/tor-browser/circumvention/unblocking-tor/) en [Snowflake gebruik](https://support.torproject.org/anti-censorship/how-can-i-use-snowflake/)
+- [23] [Refraction Networking — projek- en ontplooiingsnavorsing](https://refraction.network/) en [Refraction Networking in die praktyk bedryf](https://refraction.network/papers/deployment-pets20.pdf)
+- [24] [IPFS — HTTP-poortbegrippe en versoeklewensiklus](https://docs.ipfs.tech/concepts/ipfs-gateway/)
+- [25] [IETF PEARG — Oorsig van private inligtingherwinning](https://datatracker.ietf.org/meeting/121/materials/slides-121-pearg-call-me-by-my-name-simple-practical-private-information-retrieval-for-keyword-queries-00)
+- [26] [RFC 4786 — Bedryf van enigeuitsaaidienste](https://www.rfc-editor.org/rfc/rfc4786.html)
+- [27] [RFC 9000 — QUIC-verbindingmigrasie](https://www.rfc-editor.org/rfc/rfc9000.html) en [RFC 8684 — Multipath TCP](https://www.rfc-editor.org/rfc/rfc8684.html)
+- [28] [GitHub — Verwysing vir GitHub-gehoste uitvoerders](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)
 {{#include ../banners/hacktricks-training.md}}
