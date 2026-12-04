@@ -1,141 +1,141 @@
-# Offensive Privacy, Αποφυγή Attribution και OPSEC
+# <span class="translation-source-anchor" id="offensive-privacy-attribution-evasion-and-opsec"></span>Επιθετική ιδιωτικότητα, αποφυγή απόδοσης και OPSEC
 
 {{#include ../banners/hacktricks-training.md}}
 
-Αυτή η ενότητα μελετά την ιδιωτικότητα από την οπτική γωνία μιας red team, ενός intrusion operator και του defender που προσπαθεί να ανασυνθέσει τις ενέργειες αυτού του operator. **Η ανωνυμία δεν είναι απλώς η απόκρυψη μιας διεύθυνσης IP.** Οι ώριμες επιχειρήσεις διαχωρίζουν τα άτομα, τα endpoints, τους λογαριασμούς, την υποδομή, τις διαδρομές δικτύου, τα payloads και τις πληρωμές που θα μπορούσαν να συνδεθούν σε ένα attribution graph.
+Αυτή η ενότητα εξετάζει την ιδιωτικότητα από τη σκοπιά μιας κόκκινης ομάδας, ενός χειριστή εισβολών και του αμυνόμενου που προσπαθεί να ανασυνθέσει τη δράση του χειριστή. **Η ανωνυμία δεν είναι απλώς η απόκρυψη μιας διεύθυνσης IP.** Οι ώριμες επιχειρήσεις διαχωρίζουν τα άτομα, τα τελικά σημεία, τους λογαριασμούς, τις υποδομές, τις διαδρομές δικτύου, τα ωφέλιμα φορτία και τις πληρωμές που θα μπορούσαν να συνδεθούν σε ένα γράφημα απόδοσης.
 
-Το υλικό περιλαμβάνει σκόπιμα τεχνικές που έχουν αναφερθεί σε κυβερνητικές και APT επιχειρήσεις: δίκτυα operational-relay-box (ORB), compromised edge devices, residential exits, redirector tiers, fast flux, domain fronting, dead-drop resolvers, nearby wireless pivots, covert drop devices, satellite-link abuse, false personas και financial layering. Κάθε τεχνική παρουσιάζεται ως:
+Το υλικό περιλαμβάνει σκόπιμα τεχνικές που έχουν αναφερθεί σε κυβερνητικές επιχειρήσεις και επιχειρήσεις APT: δίκτυα operational-relay-box (ORB), παραβιασμένες συσκευές δικτύου στα άκρα, οικιακές εξόδους, επίπεδα ανακατεύθυνσης, fast flux, domain fronting, dead-drop resolvers, ασύρματες μεταπηδήσεις σε κοντινή απόσταση, κρυφές συσκευές απόθεσης, κατάχρηση δορυφορικών συνδέσεων, ψευδείς περσόνες και πολυεπίπεδη διακίνηση χρημάτων. Κάθε τεχνική παρουσιάζεται ως εξής:
 
-1. ο επιχειρησιακός στόχος και η αντιστοίχιση με το ATT&CK;
-2. ο μηχανισμός και τα trust boundaries;
-3. τι μπορεί ακόμη να καταγράψει κάθε observer;
-4. τα λάθη και τα σταθερά artifacts που την αποκαλύπτουν;
-5. το defensive telemetry, τα analytics και τα mitigations· και
-6. ένα authorized emulation με χρήση ιδιόκτητης ή ρητά καθορισμένης υποδομής.
+1. ο επιχειρησιακός στόχος και η αντιστοίχιση με το ATT&CK·
+2. ο μηχανισμός και τα όρια εμπιστοσύνης·
+3. τι μπορεί να καταγράψει ακόμη κάθε παρατηρητής·
+4. τα λάθη και τα σταθερά ίχνη που την αποκαλύπτουν·
+5. αμυντικά δεδομένα τηλεμετρίας, αναλυτικές μέθοδοι και μέτρα μετριασμού· και
+6. μια εξουσιοδοτημένη προσομοίωση με χρήση ιδιόκτητης υποδομής ή υποδομής που έχει οριστεί ρητά στο πεδίο εφαρμογής.
 
-Επομένως, αυτό αποτελεί τόσο reference για offensive tradecraft όσο και attribution manual για defenders. Στόχος είναι να καταστεί η προηγμένη συμπεριφορά κατανοητή και ελέγξιμη, όχι να δημιουργηθεί η ψευδαίσθηση ότι μία commercial service κάνει έναν operator αόρατο.
+Επομένως, πρόκειται τόσο για αναφορά επιθετικών τεχνικών όσο και για εγχειρίδιο απόδοσης για αμυνόμενους. Στόχος είναι να γίνουν οι προηγμένες συμπεριφορές κατανοητές και ελέγξιμες, όχι να προσποιηθούμε ότι μία εμπορική υπηρεσία καθιστά έναν χειριστή αόρατο.
 
-**Research cutoff:** 8 September 2026. Η διαθεσιμότητα providers, η συμπεριφορά προϊόντων, οι κυρώσεις, τα όρια cash/prepaid, οι κανόνες SIM-registration και η ρύθμιση των crypto αλλάζουν συχνά· επαληθεύστε τα ξανά πριν βασιστείτε σε αυτά.
+**Ημερομηνία αποκοπής της έρευνας:** 8 Σεπτεμβρίου 2026. Η διαθεσιμότητα παρόχων, η συμπεριφορά προϊόντων, οι κυρώσεις, τα όρια για μετρητά/προπληρωμές, οι κανόνες εγγραφής SIM και οι κανονισμοί κρυπτονομισμάτων αλλάζουν συχνά· επαληθεύστε τα ξανά προτού βασιστείτε σε αυτά.
 
 {% hint style="danger" %}
-Η κατανόηση μιας τεχνικής δεν αποτελεί εξουσιοδότηση για την εκτέλεσή της. Οι σελίδες εξηγούν criminal abuse, όπως compromised routers, το Wi-Fi ενός γείτονα, hidden devices, stolen identities και laundering, σε επίπεδο μηχανισμού και detection. Τα βήματα αναπαραγωγής χρησιμοποιούν μόνο owned lab systems, synthetic identities και test assets. Ποτέ μην αποκτάτε πρόσβαση σε τρίτο μέρος, μην παρακάμπτετε KYC ή sanctions και μην αποκρύπτετε εγκληματικά έσοδα. Η μη εξουσιοδοτημένη πρόσβαση αποτελεί ποινικό αδίκημα σε πολλές δικαιοδοσίες, μεταξύ άλλων βάσει του US CFAA, του UK Computer Misuse Act και των νόμων κρατών-μελών της ΕΕ που εφαρμόζουν την Directive 2013/40/EU.<sup>[[2]](#references)</sup><sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
+Η κατανόηση μιας τεχνικής δεν αποτελεί εξουσιοδότηση για την εφαρμογή της. Οι σελίδες εξηγούν την εγκληματική κατάχρηση, όπως παραβιασμένους δρομολογητές, το Wi-Fi ενός γείτονα, κρυφές συσκευές, κλεμμένες ταυτότητες και νομιμοποίηση εσόδων από παράνομες δραστηριότητες, στο επίπεδο του μηχανισμού και του εντοπισμού. Τα βήματα αναπαραγωγής χρησιμοποιούν μόνο ιδιόκτητα εργαστηριακά συστήματα, συνθετικές ταυτότητες και δοκιμαστικά περιουσιακά στοιχεία. Μην αποκτάτε ποτέ πρόσβαση σε συστήματα τρίτων, μην παρακάμπτετε διαδικασίες KYC ή κυρώσεις και μην αποκρύπτετε εγκληματικά έσοδα. Η μη εξουσιοδοτημένη πρόσβαση αποτελεί ποινικό αδίκημα σε πολλές δικαιοδοσίες, μεταξύ άλλων βάσει του αμερικανικού CFAA, του βρετανικού Computer Misuse Act και των νόμων των κρατών-μελών της ΕΕ που εφαρμόζουν την Οδηγία 2013/40/ΕΕ.<sup>[[2]](#references)</sup><sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 {% endhint %}
 
-## Adversary objective map
+## <span class="translation-source-anchor" id="adversary-objective-map"></span>Χάρτης στόχων αντιπάλου
 
-| Adversary objective | Technique families | Principal defensive question |
+| Στόχος αντιπάλου | Οικογένειες τεχνικών | Κύριο αμυντικό ερώτημα |
 |---|---|---|
-| Απόκρυψη της προέλευσης του operator | VPN/Tor, external και multi-hop proxies, residential/mobile exits, ORBs, satellite links | Είναι η διεύθυνση του last hop asset του actor, ανυποψίαστου θύματος ή βραχύβιου relay; |
-| Διατήρηση του πραγματικού C2 ως μη ανιχνεύσιμου | redirectors, CDNs, domain fronting, dead-drop resolvers, dynamic DNS, fast flux | Ποια σταθερή συμπεριφορά επιβιώνει από την εναλλαγή IP/domain; |
-| Δανεισμός trust και reputation | compromised servers, routers, cloud και web-service accounts, domain shadowing | Συμπεριφέρεται ένα reputable asset διαφορετικά από το ιστορικό του baseline; |
-| Διέλευση από physical ή network boundary | nearest-neighbor Wi-Fi pivots, on-site drops, rogue peripherals, cellular backhaul | Ποιο νέο radio, device, switchport ή outbound tunnel εμφανίστηκε; |
-| Διαχωρισμός του ανθρώπου από την επιχείρηση | personas, account/device compartmentation, cover communications, procurement separation | Ποιο recovery field, browser, schedule, language, payment ή admin event συνδέει τις personas; |
-| Απόκρυψη funding και cash-out | mules/nominees, prepaid value, mixers, CoinJoin, peel chains, chain hopping, OTC brokers | Πού επανασυνδέονται τα on-chain και off-chain identity records; |
+| Απόκρυψη της προέλευσης του χειριστή | VPN/Tor, εξωτερικοί και πολυαλματικοί διακομιστές μεσολάβησης, οικιακές/κινητές έξοδοι, ORB, δορυφορικές συνδέσεις | Είναι η διεύθυνση του τελευταίου άλματος περιουσιακό στοιχείο του δράστη, ανυποψίαστο θύμα ή βραχύβιος αναμεταδότης; |
+| Κράτησε το πραγματικό C2 μη ανιχνεύσιμο | ανακατευθυντές, CDN, domain fronting, επιλυτές dead-drop, δυναμικό DNS, fast flux | Ποια σταθερή συμπεριφορά παραμένει μετά την εναλλαγή IP/domain; |
+| Εκμεταλλεύσου την εμπιστοσύνη και τη φήμη | παραβιασμένοι διακομιστές, δρομολογητές, λογαριασμοί cloud και διαδικτυακών υπηρεσιών, σκίαση domain | Συμπεριφέρεται ένα αξιόπιστο περιουσιακό στοιχείο διαφορετικά από το ιστορικό του βασικό μοτίβο; |
+| Διέσχισε ένα φυσικό ή δικτυακό όριο | μετακινήσεις μέσω Wi-Fi κοντινών κόμβων, επιτόπιες τοποθετήσεις, μη εξουσιοδοτημένα περιφερειακά, κυψελοειδής σύνδεση επιστροφής | Ποια νέα ραδιοσύνδεση, συσκευή, θύρα μεταγωγέα ή εξερχόμενη σήραγγα εμφανίστηκε; |
+| Διαχώρισε το άτομο από την επιχείρηση | προσωπεία, διαχωρισμός λογαριασμών/συσκευών, επικοινωνίες κάλυψης, διαχωρισμός προμηθειών | Ποιο πεδίο ανάκτησης, πρόγραμμα περιήγησης, χρονοδιάγραμμα, γλώσσα, πληρωμή ή συμβάν διαχείρισης συνδέει τις περσόνες; |
+| Συγκάλυψε τη χρηματοδότηση και την εξαργύρωση | ενδιάμεσοι/αχυράνθρωποι, προπληρωμένη αξία, μίκτες, CoinJoin, αλυσίδες peel, εναλλαγή αλυσίδων, μεσίτες OTC | Πού επανασυνδέονται τα αρχεία ταυτότητας εντός και εκτός αλυσίδας; |
 
-Οι πλησιέστερες έννοιες του ATT&CK για resource-development και C2 είναι οι **Acquire Infrastructure (T1583)**, **Compromise Infrastructure (T1584)**, **Establish/Compromise Accounts (T1585/T1586)**, **Proxy (T1090)**, **Dynamic Resolution (T1568)** και **Web Service (T1102)**.<sup>[[6]](#references)</sup><sup>[[7]](#references)</sup>
+Οι πλησιέστερες έννοιες του ATT&CK για την ανάπτυξη πόρων και το C2 είναι οι **Acquire Infrastructure (T1583)**, **Compromise Infrastructure (T1584)**, **Establish/Compromise Accounts (T1585/T1586)**, **Proxy (T1090)**, **Dynamic Resolution (T1568)** και **Web Service (T1102)**.<sup>[[6]](#references)</sup><sup>[[7]](#references)</sup>
 
-## Privacy, pseudonymity, anonymity και security
+## <span class="translation-source-anchor" id="privacy-pseudonymity-anonymity-and-security"></span>Ιδιωτικότητα, ψευδωνυμία, ανωνυμία και ασφάλεια
 
-| Goal | Meaning | Typical failure |
+| Στόχος | Σημασία | Συνήθης αστοχία |
 |---|---|---|
-| **Confidentiality** | Οι outsiders δεν μπορούν να διαβάσουν το περιεχόμενο | Τα metadata εξακολουθούν να ταυτοποιούν τα μέρη |
-| **Privacy** | Η αποκάλυψη πληροφοριών περιορίζεται σε ό,τι είναι απαραίτητο | Ένας provider διατηρεί περισσότερα δεδομένα από όσα αναμενόταν |
-| **Pseudonymity** | Η δραστηριότητα χρησιμοποιεί μια σταθερή identity που δεν συνδέεται δημόσια με legal identity | Recovery email, payment, IP, photo ή writing style τη συνδέει |
-| **Anonymity** | Ένας observer δεν μπορεί να διακρίνει τον actor από ένα meaningful set άλλων | Login, fingerprint, timing, location ή transaction correlation συρρικνώνει το set |
-| **Unlinkability** | Δύο ενέργειες δεν μπορούν αξιόπιστα να αποδοθούν στον ίδιο actor | Reused identifiers, simultaneous activity ή shared infrastructure τις συνδέουν |
-| **Security** | Τα συστήματα αντιστέκονται σε compromise | Ένας secure αλλά ταυτοποιημένος λογαριασμός παραμένει non-anonymous |
+| **Εμπιστευτικότητα** | Οι εξωτερικοί δεν μπορούν να διαβάσουν το περιεχόμενο | Τα μεταδεδομένα εξακολουθούν να αποκαλύπτουν την ταυτότητα των μερών |
+| **Ιδιωτικότητα** | Η αποκάλυψη πληροφοριών περιορίζεται σε ό,τι είναι απαραίτητο | Ένας πάροχος διατηρεί περισσότερα δεδομένα από όσα αναμένονται |
+| **Ψευδωνυμία** | Η δραστηριότητα χρησιμοποιεί σταθερή ταυτότητα που δεν συνδέεται δημόσια με τη νόμιμη ταυτότητα | Διεύθυνση ηλεκτρονικού ταχυδρομείου ανάκτησης, πληρωμή, IP, φωτογραφία ή τρόπος γραφής τη συνδέουν |
+| **Ανωνυμία** | Ένας παρατηρητής δεν μπορεί να ξεχωρίσει τον δράστη από ένα σημαντικό σύνολο άλλων | Η σύνδεση, το ψηφιακό αποτύπωμα, ο χρονισμός, η τοποθεσία ή η συσχέτιση συναλλαγών μειώνουν το σύνολο |
+| **Αδυναμία συσχέτισης** | Δεν είναι δυνατή η αξιόπιστη απόδοση δύο ενεργειών στον ίδιο δράστη | Η επαναχρησιμοποίηση αναγνωριστικών, η ταυτόχρονη δραστηριότητα ή η κοινή υποδομή τις συνδέουν |
+| **Ασφάλεια** | Τα συστήματα αντιστέκονται σε παραβιάσεις | Ένας ασφαλής αλλά ταυτοποιημένος λογαριασμός παραμένει μη ανώνυμος |
 
-Αυτές οι ιδιότητες εξαρτώνται από τον observer. Ένας merchant μπορεί να μη βλέπει τον αριθμό της κάρτας, ενώ ο issuer εξακολουθεί να γνωρίζει τον πελάτη και τη συναλλαγή. Ένας website μπορεί να βλέπει ένα Tor exit αντί για home IP, ενώ ένα account login ταυτοποιεί αμέσως τον χρήστη.
+Αυτές οι ιδιότητες εξαρτώνται από τον παρατηρητή. Ένας έμπορος μπορεί να μη βλέπει τον αριθμό της κάρτας, ενώ ο εκδότης εξακολουθεί να γνωρίζει τον πελάτη και τη συναλλαγή. Ένας ιστότοπος μπορεί να βλέπει έναν κόμβο εξόδου Tor αντί για μια οικιακή διεύθυνση IP, ενώ η σύνδεση σε έναν λογαριασμό ταυτοποιεί αμέσως τον χρήστη.
 
-## Start with the observer
+## <span class="translation-source-anchor" id="start-with-the-observer"></span>Ξεκινήστε από τον παρατηρητή
 
 Πριν επιλέξετε εργαλεία, καταγράψτε:
 
-1. **Assets:** identity, location, browsing destinations, message contents, social graph, payment details, client name, red-team source infrastructure ή stored evidence.
-2. **Observers:** local Wi-Fi operator, ISP/mobile carrier, VPN, Tor entry/exit, DNS resolver, website, ad network, cloud host, payment issuer, merchant, exchange, counterparties, employer ή government.
-3. **Correlation handles:** IP address, account/recovery fields, phone number, device identifiers, cookies, browser fingerprint, time zone, payment instrument, shipping address, writing style, transaction graph, physical presence και cameras.
-4. **Capability and time:** το passive commercial tracking διαφέρει από έναν targeted observer που μπορεί να κάνει subpoena providers, να κατασχέσει endpoints ή να παρακολουθεί και τα δύο άκρα μιας σύνδεσης.
-5. **Failure cost:** embarrassment, account suspension, client harm, financial loss, physical danger ή legal exposure.
+1. **Περιουσιακά στοιχεία:** ταυτότητα, τοποθεσία, προορισμούς περιήγησης, περιεχόμενο μηνυμάτων, κοινωνικό γράφημα, στοιχεία πληρωμής, όνομα πελάτη, υποδομή προέλευσης της ομάδας red team ή αποθηκευμένα στοιχεία.
+2. **Παρατηρητές:** διαχειριστής τοπικού Wi-Fi, πάροχος υπηρεσιών διαδικτύου/πάροχος κινητής τηλεφωνίας, VPN, κόμβος εισόδου/εξόδου Tor, επιλυτής DNS, ιστότοπος, δίκτυο διαφημίσεων, πάροχος φιλοξενίας στο cloud, εκδότης μέσου πληρωμής, έμπορος, ανταλλακτήριο, αντισυμβαλλόμενοι, εργοδότης ή κυβέρνηση.
+3. **Στοιχεία συσχέτισης:** διεύθυνση IP, πεδία λογαριασμού/ανάκτησης, αριθμός τηλεφώνου, αναγνωριστικά συσκευών, cookies, ψηφιακό αποτύπωμα προγράμματος περιήγησης, ζώνη ώρας, μέσο πληρωμής, διεύθυνση αποστολής, τρόπος γραφής, γράφημα συναλλαγών, φυσική παρουσία και κάμερες.
+4. **Δυνατότητες και χρόνος:** Η παθητική εμπορική παρακολούθηση διαφέρει από έναν στοχευμένο παρατηρητή που μπορεί να απαιτήσει δικαστικά στοιχεία από παρόχους, να κατασχέσει τερματικές συσκευές ή να παρακολουθεί και τα δύο άκρα μιας σύνδεσης.
+5. **Κόστος αποτυχίας:** αμηχανία, αναστολή λογαριασμού, βλάβη στον πελάτη, οικονομική απώλεια, σωματικός κίνδυνος ή νομική έκθεση.
 
-Στη συνέχεια επιλέξτε τα μικρότερα sustainable controls. Ένα περίπλοκο σχέδιο που παρακάμπτεται συστηματικά είναι πιο αδύναμο από ένα απλούστερο σχέδιο που χρησιμοποιείται με συνέπεια.
+Στη συνέχεια, επιλέξτε τα ελάχιστα βιώσιμα μέτρα ελέγχου. Ένα περίπλοκο σχέδιο που παρακάμπτεται συστηματικά είναι πιο αδύναμο από ένα απλούστερο σχέδιο που εφαρμόζεται με συνέπεια.
 
-## Quick decision table
+## <span class="translation-source-anchor" id="quick-decision-table"></span>Πίνακας γρήγορων αποφάσεων
 
-| Need | Sensible starting point | What it **does not** solve |
+| Ανάγκη | Εύλογη αφετηρία | Τι **δεν** επιλύει |
 |---|---|---|
-| Απόκρυψη browsing metadata από ISP/local network | Reputable VPN ή Tor Browser | Accounts, cookies, device fingerprint, endpoint compromise |
-| Ισχυρότερο web anonymity | Tor Browser· Tails για amnesic session | Global traffic correlation, personal disclosures, physical observation |
-| Persistent compartmentalized work | Whonix ή Qubes-Whonix· ξεχωριστά qubes/profiles | Hypervisor/host compromise, behavior linking identities |
-| Fast authorized red-team egress | Client-provided jump host ή engagement-specific VPS/VPN | Provider/customer attribution· scope και cloud policy obligations |
-| Μείωση merchant exposure ενός card number | Issuer virtual card ή tokenized wallet | Issuer/network knowledge, shipping, account και device data |
-| Ελαχιστοποίηση point-of-sale payment data | Lawfully obtained cash όπου γίνεται αποδεκτό | CCTV, receipts, withdrawal trail, cash limits |
-| Βελτίωση public-chain crypto privacy | Own wallet/node, new addresses, coin control, Tor, supported PayJoin | Exchange/KYC, counterparty records, permanent-chain analysis |
-| Default on-chain amount/receiver/sender confidentiality | Monero με separate wallet contexts και network privacy | Acquisition/off-ramp records, endpoint compromise, merchant/shipping data |
+| Απόκρυψη μεταδεδομένων περιήγησης από τον πάροχο υπηρεσιών διαδικτύου/τοπικό δίκτυο | Αξιόπιστο VPN ή Tor Browser | Λογαριασμοί, cookies, αποτύπωμα συσκευής, παραβίαση τερματικού |
+| Ισχυρότερη ανωνυμία στον ιστό | Tor Browser· Tails για συνεδρία χωρίς διατήρηση δεδομένων | Παγκόσμια συσχέτιση κίνησης, προσωπικές αποκαλύψεις, φυσική παρακολούθηση |
+| Διαρκής εργασία με διαχωρισμό περιβαλλόντων | Whonix ή Qubes-Whonix· ξεχωριστά qubes/προφίλ | Παραβίαση υπερεπόπτη/κεντρικού υπολογιστή, συσχέτιση ταυτοτήτων μέσω συμπεριφοράς |
+| Γρήγορη έξοδος red-team με εξουσιοδότηση | Jump host που παρέχεται από τον πελάτη ή VPS/VPN ειδικά για την ανάθεση | Απόδοση στον πάροχο/πελάτη· υποχρεώσεις σχετικά με το πεδίο εφαρμογής και την πολιτική cloud |
+| Μείωση της έκθεσης του αριθμού κάρτας στον έμπορο | Εικονική κάρτα από τον εκδότη ή ψηφιοποιημένο πορτοφόλι | Γνώση του εκδότη/δικτύου, στοιχεία αποστολής, λογαριασμού και συσκευής |
+| Ελαχιστοποίηση των δεδομένων πληρωμής στο σημείο πώλησης | Μετρητά που αποκτήθηκαν νόμιμα, όπου γίνονται δεκτά | Κάμερες CCTV, αποδείξεις, ίχνη ανάληψης, όρια μετρητών |
+| Βελτίωση της ιδιωτικότητας σε δημόσια blockchain | Δικό σας πορτοφόλι/κόμβος, νέες διευθύνσεις, έλεγχος νομισμάτων, Tor, υποστηριζόμενο PayJoin | Ανταλλακτήριο/KYC, αρχεία αντισυμβαλλομένων, ανάλυση μόνιμου blockchain |
+| Προεπιλεγμένη εμπιστευτικότητα ποσού/παραλήπτη/αποστολέα εντός αλυσίδας | Monero με ξεχωριστά περιβάλλοντα πορτοφολιού και ιδιωτικότητα δικτύου | Αρχεία απόκτησης/μετατροπής σε συμβατικό νόμισμα, παραβίαση τερματικού, δεδομένα εμπόρου/αποστολής |
 
-## Core rules
+## <span class="translation-source-anchor" id="core-rules"></span>Βασικοί κανόνες
 
-- **Διαχωρίστε τα contexts πριν ξεκινήσει η δραστηριότητα.** Η εκ των υστέρων εγκατάσταση διαχωρισμού, αφού accounts, devices και payments έχουν ήδη συνδεθεί, σπάνια αναιρεί το ιστορικό.
-- **Μην προσαρμόζεστε σε βαθμό μοναδικότητας.** Το browser fingerprinting μπορεί να συσχετίσει δραστηριότητα ακόμη και αφού διαγραφούν cookies ή αλλάξει η IP· οι standard configurations με μεγαλύτερα anonymity sets είναι συνήθως προτιμότερες.<sup>[[5]](#references)</sup>
-- **Προστατέψτε το endpoint.** Η network anonymity δεν μπορεί να σώσει ένα unlocked, infected ή seized device.
-- **Κρυπτογραφείτε το περιεχόμενο και ελαχιστοποιείτε τα metadata.** Η end-to-end encryption προστατεύει το message content, όχι απαραίτητα το ποιοι επικοινώνησαν, πότε, από πού ή με ποια συσκευή.
-- **Αντιμετωπίζετε τους providers ως observers.** VPNs, email services, cloud hosts, exchanges, payment issuers και alias forwarders βλέπουν διαφορετικά τμήματα της δραστηριότητας.
-- **Προτιμάτε επαληθεύσιμους ισχυρισμούς.** Αναζητήστε protocol documentation, reproducible software, public audits, retention details και transparency reports αντί για marketing τύπου «military-grade».
-- **Επανεκτιμάτε περιοδικά.** Οι services, οι νόμοι, οι threat actors και τα defaults αλλάζουν.
+- **Διαχωρίστε τα περιβάλλοντα πριν αρχίσετε.** Η εκ των υστέρων εφαρμογή διαχωρισμού, αφού έχουν ήδη συσχετιστεί λογαριασμοί, συσκευές και πληρωμές, σπάνια αναιρεί το ιστορικό.
+- **Μην προσαρμόζετε το σύστημά σας σε σημείο να γίνετε μοναδικοί.** Η αποτύπωση του προγράμματος περιήγησης μπορεί να συσχετίσει δραστηριότητες ακόμη και μετά τη διαγραφή των cookie ή την αλλαγή διεύθυνσης IP· συνήθως προτιμώνται τυπικές διαμορφώσεις με μεγαλύτερα σύνολα ανωνυμίας.<sup>[[5]](#references)</sup>
+- **Προστατέψτε το τερματικό.** Η ανωνυμία δικτύου δεν μπορεί να προστατεύσει μια ξεκλείδωτη, μολυσμένη ή κατασχεμένη συσκευή.
+- **Κρυπτογραφήστε το περιεχόμενο και ελαχιστοποιήστε τα μεταδεδομένα.** Η κρυπτογράφηση από άκρο σε άκρο προστατεύει το περιεχόμενο των μηνυμάτων, όχι απαραίτητα το ποιος επικοινώνησε, πότε, από πού ή με ποια συσκευή.
+- **Αντιμετωπίζετε τους παρόχους ως παρατηρητές.** Τα VPN, οι υπηρεσίες email, οι πάροχοι φιλοξενίας cloud, τα ανταλλακτήρια, οι εκδότες μέσων πληρωμής και οι υπηρεσίες προώθησης ψευδωνύμων βλέπουν διαφορετικά μέρη της δραστηριότητας.
+- **Προτιμήστε ισχυρισμούς που μπορούν να επαληθευτούν.** Αναζητήστε τεκμηρίωση πρωτοκόλλων, αναπαραγώγιμο λογισμικό, δημόσιους ελέγχους, λεπτομέρειες διατήρησης δεδομένων και εκθέσεις διαφάνειας, αντί για διαφημιστικούς ισχυρισμούς περί «στρατιωτικού επιπέδου».
+- **Επανεκτιμάτε περιοδικά.** Οι υπηρεσίες, οι νόμοι, οι φορείς απειλών και οι προεπιλεγμένες ρυθμίσεις αλλάζουν.
 
-## Offensive-first section map
+## <span class="translation-source-anchor" id="offensive-first-section-map"></span>Χάρτης ενοτήτων με έμφαση στις επιθετικές ενέργειες
 
-- [Anonymous Internet Access Technique Catalog](anonymous-internet-access-techniques.md) — 48 families access paths με pros, cons, deployment/emulation steps, detection, capture exposure και controller-side discovery monitoring.
-- [Anonymous Payment Technique Catalog](anonymous-payment-techniques.md) — 48 payment families με pros, cons, lawful workflows, detection, capture exposure και compromise monitoring.
-- [Capture-Resilient Authorized Field Nodes](capture-resilient-authorized-field-nodes.md) — stable outbound rendezvous, dual-uplink recovery, secret minimization, capture drills και discovery/compromise monitoring για owner-approved drops.
-- [Offensive Infrastructure and Attribution Evasion](offensive-infrastructure-and-attribution-evasion.md) — ORBs, multi-hop/residential relays, redirectors, fronting, fast flux, domain shadowing, web services και persona infrastructure.
-- [Covert Physical and Wireless Access](covert-physical-wireless-access.md) — nearest-neighbor attacks, public access, drop devices, cellular backhaul και satellite abuse.
-- [Government and APT Case Studies](government-and-apt-case-studies.md) — reconstructed public cases και το telemetry που τα αποκάλυψε.
-- [Financial Obfuscation Tradecraft](financial-obfuscation-tradecraft.md) — πώς λειτουργεί το payment layering, γιατί αποτυγχάνει και πώς το ακολουθούν οι investigators.
-- [Attribution, Detection and Countermeasures](attribution-detection-and-countermeasures.md) — cross-layer detection model και practical hunting logic.
-- [Authorized Adversary-Emulation Labs](authorized-adversary-emulation-labs.md) — reproducible exercises με χρήση owned networks και synthetic data.
+- [Κατάλογος τεχνικών ανώνυμης πρόσβασης στο Διαδίκτυο](anonymous-internet-access-techniques.md) — 48 οικογένειες διαδρομών πρόσβασης, με πλεονεκτήματα, μειονεκτήματα, βήματα ανάπτυξης/προσομοίωσης, ανίχνευση, έκθεση σε καταγραφή και παρακολούθηση εντοπισμού από την πλευρά του ελεγκτή.
+- [Κατάλογος τεχνικών ανώνυμων πληρωμών](anonymous-payment-techniques.md) — 48 οικογένειες πληρωμών, με πλεονεκτήματα, μειονεκτήματα, νόμιμες ροές εργασίας, ανίχνευση, έκθεση σε καταγραφή και παρακολούθηση παραβιάσεων.
+- [Εξουσιοδοτημένοι κόμβοι πεδίου ανθεκτικοί στην κατάσχεση](capture-resilient-authorized-field-nodes.md) — σταθερά σημεία συνάντησης για εξερχόμενες συνδέσεις, ανάκαμψη μέσω διπλής σύνδεσης, ελαχιστοποίηση μυστικών, ασκήσεις κατάσχεσης και παρακολούθηση εντοπισμού/παραβίασης για σημεία εγκατάστασης εγκεκριμένα από τον ιδιοκτήτη.
+- [Επιθετική υποδομή και αποφυγή απόδοσης ευθύνης](offensive-infrastructure-and-attribution-evasion.md) — ORB, αναμεταδότες πολλαπλών διαδρομών/οικιακών δικτύων, ανακατευθυντές, μετωποποίηση, γρήγορη εναλλαγή διευθύνσεων IP, σκίαση τομέων, υπηρεσίες ιστού και υποδομή ψηφιακών περσόνων.
+- [Κρυφή φυσική και ασύρματη πρόσβαση](covert-physical-wireless-access.md) — επιθέσεις σε κοντινές συσκευές, δημόσια πρόσβαση, συσκευές απόκρυψης, κυψελωτή οπισθοζεύξη και κατάχρηση δορυφορικών συνδέσεων.
+- [Μελέτες περιστατικών κυβερνήσεων και APT](government-and-apt-case-studies.md) — ανασυνθέσεις δημόσιων περιστατικών και τα δεδομένα τηλεμετρίας που τα αποκάλυψαν.
+- [Τεχνικές απόκρυψης χρηματοοικονομικών συναλλαγών](financial-obfuscation-tradecraft.md) — πώς λειτουργεί η διαστρωμάτωση πληρωμών, γιατί αποτυγχάνει και πώς την παρακολουθούν οι ερευνητές.
+- [Απόδοση ευθύνης, ανίχνευση και αντίμετρα](attribution-detection-and-countermeasures.md) — μοντέλο ανίχνευσης μεταξύ επιπέδων και πρακτική μεθοδολογία εντοπισμού απειλών.
+- [Εργαστήρια εξουσιοδοτημένης προσομοίωσης αντιπάλου](authorized-adversary-emulation-labs.md) — αναπαραγώγιμες ασκήσεις με χρήση ιδιόκτητων δικτύων και συνθετικών δεδομένων.
 
-## Operator fundamentals and supporting guides
+## <span class="translation-source-anchor" id="operator-fundamentals-and-supporting-guides"></span>Βασικές αρχές χειριστών και συνοδευτικοί οδηγοί
 
-- [Threat Modeling & Identity Separation](threat-modeling-and-identity-separation.md)
-- [Network Privacy & Anonymous Connectivity](network-privacy-and-anonymous-connectivity.md)
-- [Advanced Network Privacy Architectures](advanced-network-privacy-architectures.md)
-- [Privacy Operating Systems](privacy-operating-systems.md)
-- [Privacy-Preserving Communications and Sharing](privacy-preserving-communications-and-sharing.md)
-- [Authorized Red-Team Infrastructure](authorized-red-team-infrastructure.md)
-- [Private Digital Payments](private-digital-payments.md)
-- [Cryptocurrency Privacy](cryptocurrency-privacy.md)
-- [Privacy-Preserving Payment Protocols](privacy-preserving-payment-protocols.md)
-- [Reproducible Privacy Testing](reproducible-privacy-testing.md)
-- [Operational Privacy Playbooks](operational-privacy-playbooks.md)
+- [Μοντελοποίηση απειλών και διαχωρισμός ταυτότητας](threat-modeling-and-identity-separation.md)
+- [Ιδιωτικότητα δικτύου και ανώνυμη συνδεσιμότητα](network-privacy-and-anonymous-connectivity.md)
+- [Προηγμένες αρχιτεκτονικές ιδιωτικότητας δικτύου](advanced-network-privacy-architectures.md)
+- [Λειτουργικά συστήματα με έμφαση στην ιδιωτικότητα](privacy-operating-systems.md)
+- [Επικοινωνίες και κοινή χρήση που διαφυλάσσουν την ιδιωτικότητα](privacy-preserving-communications-and-sharing.md)
+- [Εξουσιοδοτημένη υποδομή red team](authorized-red-team-infrastructure.md)
+- [Ιδιωτικές ψηφιακές πληρωμές](private-digital-payments.md)
+- [Ιδιωτικότητα κρυπτονομισμάτων](cryptocurrency-privacy.md)
+- [Πρωτόκολλα πληρωμών που διαφυλάσσουν την ιδιωτικότητα](privacy-preserving-payment-protocols.md)
+- [Αναπαραγώγιμες δοκιμές ιδιωτικότητας](reproducible-privacy-testing.md)
+- [Εγχειρίδια επιχειρησιακής ιδιωτικότητας](operational-privacy-playbooks.md)
 
-## Guide and verification index
+## <span class="translation-source-anchor" id="guide-and-verification-index"></span>Ευρετήριο οδηγών και επαληθεύσεων
 
-| Technique | Deployment guide | Verification/failure test |
+| Τεχνική | Οδηγός ανάπτυξης | Δοκιμή επαλήθευσης/αποτυχίας |
 |---|---|---|
-| Όλες οι families τεχνικών Internet-access | [Anonymous Internet Access Technique Catalog](anonymous-internet-access-techniques.md) | Per-technique detection και [reproducible labs](authorized-adversary-emulation-labs.md) |
-| Όλες οι families payment techniques | [Anonymous Payment Technique Catalog](anonymous-payment-techniques.md) | Per-technique detection και [synthetic payment lab](authorized-adversary-emulation-labs.md#lab-6-synthetic-peel-chain-and-bridge-graph) |
-| Owner-approved physical field node | [Capture-Resilient Authorized Field Nodes](capture-resilient-authorized-field-nodes.md) | Capture drill, off-device state monitoring και suspected-discovery runbook |
-| ORBs, residential relays, fronting, fast flux και dead drops | [Offensive Infrastructure and Attribution Evasion](offensive-infrastructure-and-attribution-evasion.md) | [Owned emulation labs](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain) |
-| Nearest-neighbor Wi-Fi, drops, cellular και satellite paths | [Covert Physical and Wireless Access](covert-physical-wireless-access.md) | [Owned wireless-pivot lab](authorized-adversary-emulation-labs.md#lab-4-nearest-neighbor-wireless-pivot) |
-| Cross-layer infrastructure και operator attribution | [Attribution, Detection and Countermeasures](attribution-detection-and-countermeasures.md) | [Exercise report template](authorized-adversary-emulation-labs.md#exercise-report-template) |
-| Peel chains, mixers, chain hopping, nominees και OTC conversion | [Financial Obfuscation Tradecraft](financial-obfuscation-tradecraft.md) | [Synthetic transaction graph](authorized-adversary-emulation-labs.md#lab-6-synthetic-peel-chain-and-bridge-graph) |
-| Identity/browser compartment | [Threat Modeling & Identity Separation](threat-modeling-and-identity-separation.md) | [Browser and OS tests](reproducible-privacy-testing.md#browser-compartment-test) |
-| VPN, Tor, guest Wi-Fi, travel router, cellular | [Network Privacy & Anonymous Connectivity](network-privacy-and-anonymous-connectivity.md) | [Network-path test](reproducible-privacy-testing.md#network-path-test) |
-| Split relays, OHTTP, namespaces, bridges, onions, I2P | [Advanced Network Privacy Architectures](advanced-network-privacy-architectures.md) | [Tor/onion and route tests](reproducible-privacy-testing.md#tor-and-onion-service-test) |
-| Tails, Whonix και Qubes | [Privacy Operating Systems](privacy-operating-systems.md) | [OS isolation test](reproducible-privacy-testing.md#operating-system-isolation-test) |
-| Signal, SimpleX, Briar, OnionShare και encrypted files | [Privacy-Preserving Communications and Sharing](privacy-preserving-communications-and-sharing.md) | [Communications/file tests](reproducible-privacy-testing.md#communications-metadata-test) |
-| Authorized red-team egress/drop nodes | [Authorized Red-Team Infrastructure](authorized-red-team-infrastructure.md) | [Accountability drill](reproducible-privacy-testing.md#authorized-red-team-accountability-drill) |
-| Cash, prepaid και virtual cards | [Private Digital Payments](private-digital-payments.md) | [Payment privacy test](reproducible-privacy-testing.md#payment-privacy-test) |
-| Bitcoin, PayJoin/CoinJoin, Lightning και Monero | [Cryptocurrency Privacy](cryptocurrency-privacy.md) | [Payment privacy test](reproducible-privacy-testing.md#payment-privacy-test) |
-| Silent Payments, Zcash, Taler και federated e-cash | [Privacy-Preserving Payment Protocols](privacy-preserving-payment-protocols.md) | [Payment privacy test](reproducible-privacy-testing.md#payment-privacy-test) |
+| Όλες οι κατηγορίες τεχνικών πρόσβασης στο Διαδίκτυο | [Κατάλογος τεχνικών ανώνυμης πρόσβασης στο Διαδίκτυο](anonymous-internet-access-techniques.md) | Ανίχνευση ανά τεχνική και [αναπαραγώγιμα εργαστήρια](authorized-adversary-emulation-labs.md) |
+| Όλες οι κατηγορίες τεχνικών πληρωμών | [Κατάλογος τεχνικών ανώνυμων πληρωμών](anonymous-payment-techniques.md) | Ανίχνευση ανά τεχνική και [εργαστήριο συνθετικών πληρωμών](authorized-adversary-emulation-labs.md#lab-6-synthetic-peel-chain-and-bridge-graph) |
+| Φυσικός κόμβος πεδίου εγκεκριμένος από τον ιδιοκτήτη | [Εξουσιοδοτημένοι κόμβοι πεδίου ανθεκτικοί σε κατάσχεση](capture-resilient-authorized-field-nodes.md) | Άσκηση κατάσχεσης, παρακολούθηση κατάστασης εκτός συσκευής και εγχειρίδιο αντιμετώπισης υποψίας εντοπισμού |
+| ORBs, οικιστικοί αναμεταδότες, fronting, fast flux και dead drops | [Επιθετική υποδομή και αποφυγή απόδοσης ευθύνης](offensive-infrastructure-and-attribution-evasion.md) | [Εργαστήρια εξομοίωσης ιδιόκτητης υποδομής](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain) |
+| Wi‑Fi κοντινών συσκευών, drops, διαδρομές κινητής τηλεφωνίας και δορυφορικές διαδρομές | [Κρυφή φυσική και ασύρματη πρόσβαση](covert-physical-wireless-access.md) | [Εργαστήριο ιδιόκτητης ασύρματης μετάβασης σε άλλα συστήματα](authorized-adversary-emulation-labs.md#lab-4-nearest-neighbor-wireless-pivot) |
+| Απόδοση ευθύνης με βάση υποδομές πολλαπλών επιπέδων και χειριστές | [Απόδοση ευθύνης, ανίχνευση και αντίμετρα](attribution-detection-and-countermeasures.md) | [Πρότυπο αναφοράς άσκησης](authorized-adversary-emulation-labs.md#exercise-report-template) |
+| Peel chains, mixers, chain hopping, παρένθετα πρόσωπα και μετατροπή μέσω OTC | [Τεχνικές χρηματοοικονομικής απόκρυψης](financial-obfuscation-tradecraft.md) | [Συνθετικό γράφημα συναλλαγών](authorized-adversary-emulation-labs.md#lab-6-synthetic-peel-chain-and-bridge-graph) |
+| Διαχωρισμός ταυτότητας και προγράμματος περιήγησης | [Μοντελοποίηση απειλών και διαχωρισμός ταυτότητας](threat-modeling-and-identity-separation.md) | [Δοκιμές προγράμματος περιήγησης και λειτουργικού συστήματος](reproducible-privacy-testing.md#browser-compartment-test) |
+| VPN, Tor, Wi‑Fi επισκεπτών, ταξιδιωτικός δρομολογητής, κινητή τηλεφωνία | [Ιδιωτικότητα δικτύου και ανώνυμη συνδεσιμότητα](network-privacy-and-anonymous-connectivity.md) | [Δοκιμή διαδρομής δικτύου](reproducible-privacy-testing.md#network-path-test) |
+| Διαχωρισμένοι αναμεταδότες, OHTTP, χώροι ονομάτων, γέφυρες, onion, I2P | [Προηγμένες αρχιτεκτονικές ιδιωτικότητας δικτύου](advanced-network-privacy-architectures.md) | [Δοκιμές Tor/onion και δρομολόγησης](reproducible-privacy-testing.md#tor-and-onion-service-test) |
+| Tails, Whonix και Qubes | [Λειτουργικά συστήματα ιδιωτικότητας](privacy-operating-systems.md) | [Δοκιμή απομόνωσης λειτουργικού συστήματος](reproducible-privacy-testing.md#operating-system-isolation-test) |
+| Signal, SimpleX, Briar, OnionShare και κρυπτογραφημένα αρχεία | [Επικοινωνίες και κοινοποίηση με προστασία της ιδιωτικότητας](privacy-preserving-communications-and-sharing.md) | [Δοκιμές επικοινωνιών/αρχείων](reproducible-privacy-testing.md#communications-metadata-test) |
+| Εξουσιοδοτημένοι κόμβοι εξόδου/απόθεσης για red team | [Εξουσιοδοτημένη υποδομή Red Team](authorized-red-team-infrastructure.md) | [Άσκηση λογοδοσίας](reproducible-privacy-testing.md#authorized-red-team-accountability-drill) |
+| Μετρητά, προπληρωμένες και εικονικές κάρτες | [Ιδιωτικές ψηφιακές πληρωμές](private-digital-payments.md) | [Δοκιμή απορρήτου πληρωμών](reproducible-privacy-testing.md#payment-privacy-test) |
+| Bitcoin, PayJoin/CoinJoin, Lightning και Monero | [Ιδιωτικότητα κρυπτονομισμάτων](cryptocurrency-privacy.md) | [Δοκιμή απορρήτου πληρωμών](reproducible-privacy-testing.md#payment-privacy-test) |
+| Silent Payments, Zcash, Taler και ομοσπονδιακό ηλεκτρονικό χρήμα | [Πρωτόκολλα πληρωμών με προστασία της ιδιωτικότητας](privacy-preserving-payment-protocols.md) | [Δοκιμή απορρήτου πληρωμών](reproducible-privacy-testing.md#payment-privacy-test) |
 
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
-- [1] [EFF Surveillance Self-Defense — Το σχέδιο ασφάλειάς σας](https://ssd.eff.org/module/your-security-plan)
-- [2] [US Code, 18 USC §1030 — Απάτη και συναφής δραστηριότητα σε σχέση με υπολογιστές](https://uscode.house.gov/view.xhtml?req=title:18%20section:1030%20edition:prelim)
-- [3] [UK Computer Misuse Act 1990, section 1](https://www.legislation.gov.uk/ukpga/1990/18/section/1)
-- [4] [EUR-Lex — Directive 2013/40/EU σχετικά με επιθέσεις κατά information systems](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013L0040)
-- [5] [W3C — Μετριασμός του Browser Fingerprinting σε Web Specifications](https://www.w3.org/TR/fingerprinting-guidance/)
-- [6] [MITRE ATT&CK — Acquire Infrastructure (T1583) και Compromise Infrastructure (T1584)](https://attack.mitre.org/techniques/T1584/)
-- [7] [MITRE ATT&CK — Proxy (T1090)](https://attack.mitre.org/techniques/T1090/)
+- [1] [EFF Surveillance Self-Defense — Το σχέδιο ασφαλείας σας](https://ssd.eff.org/module/your-security-plan)
+- [2] [Κώδικας των ΗΠΑ, 18 USC §1030 — Απάτη και συναφείς δραστηριότητες σε σχέση με υπολογιστές](https://uscode.house.gov/view.xhtml?req=title:18%20section:1030%20edition:prelim)
+- [3] [Νόμος του Ηνωμένου Βασιλείου περί κατάχρησης υπολογιστών του 1990, άρθρο 1](https://www.legislation.gov.uk/ukpga/1990/18/section/1)
+- [4] [EUR-Lex — Οδηγία 2013/40/ΕΕ για τις επιθέσεις κατά συστημάτων πληροφοριών](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013L0040)
+- [5] [W3C — Μετριασμός της δακτυλοσκόπησης προγράμματος περιήγησης στις προδιαγραφές Ιστού](https://www.w3.org/TR/fingerprinting-guidance/)
+- [6] [MITRE ATT&CK — Απόκτηση υποδομής (T1583) και παραβίαση υποδομής (T1584)](https://attack.mitre.org/techniques/T1584/)
+- [7] [MITRE ATT&CK — Διακομιστής μεσολάβησης (T1090)](https://attack.mitre.org/techniques/T1090/)
 {{#include ../banners/hacktricks-training.md}}
