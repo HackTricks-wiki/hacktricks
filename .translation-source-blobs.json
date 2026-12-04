@@ -3,6 +3,7 @@
   "schema": 1,
   "segment_outputs": {
     "src/AI/AI-Models-RCE.md": "43012882dc7563c3faf4adfc3b623506284abe41",
+    "src/generic-methodologies-and-resources/basic-forensic-methodology/docker-forensics.md": "0ed6f73dcdc1114fefe0a8e00217ef545ee93e2c",
     "src/generic-methodologies-and-resources/pentesting-network/nmap-summary-esp.md": "9c43b25df9c5e2ade899c8bfc2045d8c02523cb7",
     "src/generic-methodologies-and-resources/python/bypass-python-sandboxes/reportlab-xhtml2pdf-triple-brackets-expression-evaluation-rce-cve-2023-33733.md": "615928651473d90ee2757e6a6fab0e0b4a64c06c",
     "src/hardware-physical-access/radio-hacking/pentesting-ble-bluetooth-low-energy.md": "17455300ec470351093aacaa24c80ced4ba6c322",
@@ -12,6 +13,7 @@
     "src/pentesting-web/websocket-attacks.md": "b614605a99ffd0e0652067c2e59016ed382242d7",
     "src/pentesting-web/xss-cross-site-scripting/dom-clobbering.md": "795bd3b84b3757eb8175d2db1f9c7885f80bc599",
     "src/windows-hardening/av-bypass.md": "2923ac1aecbc27e7bb1c94944dd823e6e07972ec",
+    "src/windows-hardening/lateral-movement/psexec-and-winexec.md": "d5a55a912cfbdd1bf0501ccd26908cff2b0f18a1",
     "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "70a7091fd0fde5baeb2bded2b3bb91cde884173b"
   },
   "sources": {
@@ -753,7 +755,7 @@
     "src/windows-hardening/basic-powershell-for-pentesters/powerview.md": "1352177382a785f9c71bdbed129269dd6b0ad675",
     "src/windows-hardening/checklist-windows-privilege-escalation.md": "06dce65d19b29e81f7c530d8eed4ce53ff89ed0b",
     "src/windows-hardening/cobalt-strike.md": "3e49ac03d43589aacedbfedf26e366f7c3e5637e",
-    "src/windows-hardening/lateral-movement/psexec-and-winexec.md": "a611cbff4aeae406a634a05b3718b2271de2241e",
+    "src/windows-hardening/lateral-movement/psexec-and-winexec.md": "bc58ab9faa9781dc13ed2ec6339c1d5df58ae244",
     "src/windows-hardening/lateral-movement/winrm.md": "e27da2de27e0a89ff2d96a047a2e1cf42e389bce",
     "src/windows-hardening/lateral-movement/wmiexec.md": "c9a24a75fce6c64063f89cc6f49db8d90256aa93",
     "src/windows-hardening/mythic.md": "a108fa57fb094434738eed3cd8bda46520d77707",
