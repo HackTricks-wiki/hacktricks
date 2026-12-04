@@ -1,89 +1,92 @@
-# Privacy-Preserving Communications and Sharing
+# <span class="translation-source-anchor" id="privacy-preserving-communications-and-sharing"></span>गोपनीयता-संरक्षक संचार और साझाकरण
 
 {{#include ../banners/hacktricks-training.md}}
 
-End-to-end encryption सामग्री की सुरक्षा करता है। यह अपने-आप account, phone number, contact graph, IP address, push token, notification preview, timing, file metadata या recipient behavior को छिपा नहीं देता। किसी tool का चयन इस आधार पर करें कि वह कौन-सा metadata हटाता है और किन observers को शामिल करता है।
+एंड-टू-एंड एन्क्रिप्शन सामग्री की रक्षा करता है। यह खाते, फ़ोन नंबर, संपर्क ग्राफ़, IP पते, पुश टोकन, सूचना के पूर्वावलोकन, समय, फ़ाइल मेटाडेटा या प्राप्तकर्ता के व्यवहार को अपने-आप छिपाता नहीं है। ऐसा टूल चुनें जो मेटाडेटा हटाता हो और यह ध्यान में रखें कि उससे कौन-से पर्यवेक्षक जुड़ते हैं।
 
-## Communication models की तुलना करें
+मैसेंजर-विशिष्ट मेटाडेटा लीक के लिए, [डिलीवरी-रसीद का समय](../generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md) WhatsApp पर क्लाइंट गतिविधि और स्थान का अनुमान लगाने के बारे में बताता है, Signal और Threema, जबकि [WhatsApp प्रीकी-बंडल का क्षय](../generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md) सर्वर-साइड का एक अलग रिफ़िल ओरेकल है, जिसके लिए संदेशों का डिलीवर होना आवश्यक नहीं है।
 
-| Tool/model | उपयोगी विशेषता | शेष observers और सीमाएं |
+## <span class="translation-source-anchor" id="compare-communication-models"></span>संचार मॉडल की तुलना करें
+
+| Tool/model | उपयोगी विशेषता | शेष पर्यवेक्षक और सीमाएँ |
 |---|---|---|
-| Signal | Mature E2EE; usernames number share किए बिना contact शुरू कर सकते हैं; sealed sender service metadata को कम करता है | Registration के लिए phone number आवश्यक है; service, push provider, contacts और endpoints कुछ observations बनाए रखते हैं |
-| SimpleX | कोई global user identifier नहीं; per-contact queues; optional Tor transport | Relay timing/transport, push service, invitations और endpoints; नया/छोटा ecosystem |
-| Briar | Direct synchronization; online होने पर Tor; offline होने पर Bluetooth/Wi-Fi; कोई central message store नहीं | Contacts और endpoints; local radio observers; Android-focused; दोनों sides उपलब्ध होने चाहिए या Mailbox का उपयोग करना होगा |
-| OnionShare | Temporary onion service के माध्यम से direct file/receive/chat/site; कोई storage provider नहीं | Sender computer ही service है; link bearer access जानता है; timing और endpoints बने रहते हैं |
-| `age` encrypted file | Transport से स्वतंत्र सरल recipient-key encryption | Transport sender/recipient/timing/size देखता है; filenames/archive metadata और endpoints बने रहते हैं |
-| Ordinary email + TLS | Server-to-server channel encryption | दोनों mail providers सामान्यतः content पढ़ सकते हैं और routing/account metadata बनाए रख सकते हैं |
+| संकेत | परिपक्व E2EE; फ़ोन नंबर साझा किए बिना उपयोगकर्ता नाम से संपर्क शुरू किया जा सकता है; सील्ड सेंडर सेवा के मेटाडेटा को कम करता है | पंजीकरण के लिए फ़ोन नंबर आवश्यक है; सेवा, पुश प्रदाता, संपर्क और एंडपॉइंट कुछ जानकारी देखते रहते हैं |
+| SimpleX | कोई वैश्विक उपयोगकर्ता पहचानकर्ता नहीं; हर संपर्क के लिए अलग कतारें; वैकल्पिक Tor ट्रांसपोर्ट | रिले का समय/ट्रांसपोर्ट, पुश सेवा, आमंत्रण और एंडपॉइंट; नया/छोटा इकोसिस्टम |
+| Briar | सीधा सिंक्रनाइज़ेशन; ऑनलाइन Tor; ऑफ़लाइन Bluetooth/Wi-Fi; कोई केंद्रीय संदेश संग्रह नहीं | संपर्क और एंडपॉइंट; स्थानीय रेडियो पर्यवेक्षक; Android-केंद्रित; दोनों पक्षों का उपलब्ध होना या Mailbox का उपयोग करना आवश्यक |
+| OnionShare | अस्थायी onion सेवा के ज़रिए सीधे फ़ाइल भेजना/प्राप्त करना, चैट करना या साइट चलाना; कोई स्टोरेज प्रदाता नहीं | भेजने वाले का कंप्यूटर ही सेवा है; लिंक पाने वाला पहुँच के बारे में जानता है; समय और एंडपॉइंट फिर भी सामने रहते हैं |
+| `age` एन्क्रिप्ट की गई फ़ाइल | ट्रांसपोर्ट से स्वतंत्र, प्राप्तकर्ता की कुंजी से सरल एन्क्रिप्शन | ट्रांसपोर्ट को भेजने वाला/प्राप्तकर्ता/समय/आकार दिखाई देता है; फ़ाइल नाम/आर्काइव मेटाडेटा और एंडपॉइंट फिर भी सामने रहते हैं |
+| सामान्य ईमेल + TLS | सर्वर-से-सर्वर चैनल एन्क्रिप्शन | दोनों मेल प्रदाता आम तौर पर संदेशों की सामग्री पढ़ सकते हैं और रूटिंग/खाते का मेटाडेटा सुरक्षित रखते हैं |
 
-## Signal: number disclosure के बिना private contact
+## <span class="translation-source-anchor" id="signal-private-contact-without-number-disclosure"></span>Signal: नंबर बताए बिना निजी संपर्क
 
-Signal usernames नए contact को user's phone number बताए बिना chat शुरू कर सकते हैं, लेकिन registration के लिए phone number अब भी आवश्यक है।<sup>[[1]](#references)</sup> Sealed sender एक incremental metadata protection है, सभी IP/timing correlation के विरुद्ध सुरक्षा नहीं।<sup>[[2]](#references)</sup>
+Signal यूज़रनेम से नए संपर्क को उपयोगकर्ता का फ़ोन नंबर बताए बिना चैट शुरू की जा सकती है, लेकिन पंजीकरण के लिए फ़ोन नंबर अब भी आवश्यक है।<sup>[[1]](#references)</sup> सीलबंद प्रेषक मेटाडेटा सुरक्षा में एक अतिरिक्त परत है; यह हर तरह के IP/समय-संबंधी सहसंबंध से सुरक्षा नहीं देता।<sup>[[2]](#references)</sup>
 
-### Workflow
+### <span class="translation-source-anchor" id="workflow"></span>वर्कफ़्लो
 
-1. Signal को official app store/project से install करें और पहले OS को update करें।
-2. ऐसे number से register करें जिसे उपयोग करने का आपको कानूनी अधिकार हो। Rented SMS activations, किसी अन्य व्यक्ति का number या false identity से प्राप्त provider account का उपयोग न करें।
-3. **Settings → Privacy → Phone Number** में threat model के अनुसार तय करें कि number कौन देख सकता है और number से account कौन खोज सकता है।
-4. New-contact discovery के लिए username बनाएं। इसका exact link/QR पहले से authenticated channel के माध्यम से share करें; usernames बदल सकते हैं और profile name नहीं होते।
-5. यदि convenience linkage के योग्य नहीं है, तो contact upload/permissions disable करें और जहाँ platform support करता हो वहाँ contacts manually add करें।
-6. Sensitive content भेजने से पहले contact details खोलें और safety number/QR की तुलना दूसरे channel या आमने-सामने करें।
-7. Linked devices, registration lock/PIN, notification previews, screen security, call relaying, disappearing-message defaults और backup behavior की समीक्षा करें।
-8. Non-sensitive test message और call भेजें। दोनों sides पर lock-screen, desktop, wearable और cloud-notification traces की जाँच करें।
-9. बदले हुए safety number या unexpected linked device को investigation event मानें, न कि ऐसा alert जिसे automatically dismiss कर दिया जाए।
+1. Signal को आधिकारिक ऐप स्टोर/प्रोजेक्ट से इंस्टॉल करें और पहले OS अपडेट करें।
+2. ऐसे नंबर से पंजीकरण करें जिसे इस्तेमाल करने का आपको कानूनी अधिकार हो। किराए पर लिए गए SMS सक्रियण, किसी दूसरे व्यक्ति का नंबर या झूठी पहचान से बनाया गया प्रदाता खाता इस्तेमाल न करें।
+3. **सेटिंग → गोपनीयता → फ़ोन नंबर** में, अपने जोखिम-परिदृश्य के अनुसार तय करें कि नंबर कौन देख सकता है और नंबर से खाता कौन ढूँढ़ सकता है।
+4. नए संपर्कों द्वारा खोजे जाने के लिए यूज़रनेम बनाएँ। उसका सटीक लिंक/QR पहले से प्रमाणित चैनल के ज़रिए साझा करें; यूज़रनेम बदले जा सकते हैं और वे प्रोफ़ाइल नाम नहीं होते।
+5. अगर सुविधा के लिए संपर्कों को खाते से जोड़ना उचित न लगे, तो संपर्क अपलोड/अनुमतियाँ बंद करें और जहाँ प्लेटफ़ॉर्म इसकी सुविधा देता हो, वहाँ संपर्कों को मैन्युअल रूप से जोड़ें।
+6. संवेदनशील सामग्री भेजने से पहले संपर्क का विवरण खोलें और किसी दूसरे चैनल पर या आमने-सामने सुरक्षा नंबर/QR की तुलना करें।
+7. लिंक किए गए डिवाइस, पंजीकरण लॉक/PIN, सूचनाओं के पूर्वावलोकन, स्क्रीन सुरक्षा, कॉल रिले, गायब होने वाले संदेशों की डिफ़ॉल्ट सेटिंग और बैकअप के व्यवहार की समीक्षा करें।
+8. एक गैर-संवेदनशील परीक्षण संदेश भेजें और कॉल करें। दोनों पक्षों के लॉक-स्क्रीन, डेस्कटॉप, पहनने योग्य डिवाइस और क्लाउड-सूचनाओं के निशानों की जाँच करें।
+9. बदले हुए सुरक्षा नंबर या अप्रत्याशित लिंक किए गए डिवाइस को जाँच की घटना मानें; उसे अपने-आप खारिज करने वाली चेतावनी न समझें।
 
-Pseudonymous profile photo, bio, group membership या schedule को identifying Signal context के साथ mix न करें।
+छद्मनाम वाली प्रोफ़ाइल फ़ोटो, परिचय, समूह सदस्यता या समय-सारणी को पहचान उजागर करने वाले Signal संदर्भ के साथ न मिलाएँ।
 
-## SimpleX: global identifier के बिना per-contact connections
+## <span class="translation-source-anchor" id="simplex-per-contact-connections-without-a-global-identifier"></span>SimpleX: बिना किसी सार्वभौमिक पहचानकर्ता के, हर संपर्क के लिए अलग कनेक्शन
 
-SimpleX messages को unidirectional queues के माध्यम से route करता है और network-wide user identifier assign नहीं करता। इसकी अपनी policy transport sessions, temporary server data, push-notification tradeoffs और endpoint responsibility का documentation देती है।<sup>[[3]](#references)</sup>
+SimpleX एकदिशीय क्यू के ज़रिए संदेश भेजता है और पूरे नेटवर्क में इस्तेमाल होने वाला कोई उपयोगकर्ता पहचानकर्ता नहीं देता। फिर भी इसकी अपनी नीति में ट्रांसपोर्ट सत्रों, सर्वर पर अस्थायी डेटा, पुश सूचनाओं से जुड़े समझौतों और एंडपॉइंट की ज़िम्मेदारी का उल्लेख है।<sup>[[3]](#references)</sup>
 
-### Workflow
+### <span class="translation-source-anchor" id="workflow-1"></span>वर्कफ़्लो
 
-1. Official project/store से maintained client download करें और publisher verify करें। जब identities को mix नहीं करना हो, तो dedicated OS/app profile का उपयोग करें।
-2. Context-specific display name और image के साथ एक **local** profile बनाएं। Backup के बिना app delete करने पर profile और connections खो सकते हैं।
-3. First launch पर notification mode को सोच-समझकर चुनें। Instant mobile push Apple/Google infrastructure को अतिरिक्त metadata expose कर सकता है।
-4. एक contact के लिए one-time invitation link बनाएं। इसे authenticated channel के माध्यम से transfer करें; live invitation प्राप्त करने वाला कोई भी व्यक्ति उसका उपयोग करने का प्रयास कर सकता है।
-5. Connect होने के बाद contact details खोलें और security code की तुलना आमने-सामने या independent verified channel पर करें।<sup>[[4]](#references)</sup>
-6. जहाँ supported हो, उसी profile को unrelated groups में recycle करने के बजाय प्रति-group incognito profile का उपयोग करें।
-7. यदि local network/server को direct IP नहीं दिखना चाहिए, तो client के supported Tor transport को configure करें। बदलाव के बाद connection confirm करें; unsupported system proxy को force न करें।
-8. Delivery receipts, link previews, calls, automatic downloads और database export/backup की समीक्षा करें। इनमें से प्रत्येक metadata या endpoint exposure को बदलता है।
-9. किसी spare isolated device पर recovery का परीक्षण करें, लेकिन duplicated live profile state न चलाएं; project चेतावनी देता है कि concurrent copies conversations को disrupt कर सकती हैं।
+1. आधिकारिक प्रोजेक्ट/स्टोर से ऐसा क्लाइंट डाउनलोड करें जिसका रखरखाव जारी हो, और प्रकाशक की पुष्टि करें। जब पहचानों को अलग रखना ज़रूरी हो, तो अलग OS/ऐप प्रोफ़ाइल इस्तेमाल करें।
+2. संदर्भ के अनुसार नाम और छवि वाली एक **स्थानीय** प्रोफ़ाइल बनाएँ। बैकअप के बिना ऐप हटाने से प्रोफ़ाइल और कनेक्शन खो सकते हैं।
+3. पहली बार ऐप खोलने पर सूचनाओं का तरीका सोच-समझकर चुनें। मोबाइल पर तुरंत पुश सूचनाएँ भेजने से Apple/Google के बुनियादी ढाँचे को अतिरिक्त मेटाडेटा उजागर हो सकता है।
+4. एक संपर्क के लिए एक बार इस्तेमाल होने वाला आमंत्रण लिंक बनाएँ। इसे प्रमाणित चैनल से भेजें; जिसे भी सक्रिय आमंत्रण मिलता है, वह इसे इस्तेमाल करने की कोशिश कर सकता है।
+5. कनेक्ट होने के बाद संपर्क का विवरण खोलें और आमने-सामने या किसी स्वतंत्र, सत्यापित चैनल पर सुरक्षा कोड की तुलना करें।<sup>[[4]](#references)</sup>
+6. जहाँ सुविधा उपलब्ध हो, वहाँ असंबंधित समूहों में एक ही प्रोफ़ाइल दोबारा इस्तेमाल करने के बजाय हर समूह के लिए गुप्त मोड वाली अलग प्रोफ़ाइल इस्तेमाल करें।
+7. अगर आप नहीं चाहते कि स्थानीय नेटवर्क/सर्वर आपका सीधा IP देखे, तो क्लाइंट में उपलब्ध Tor ट्रांसपोर्ट सेट करें। बदलाव के बाद कनेक्शन की पुष्टि करें; ऐसे सिस्टम प्रॉक्सी को ज़बरदस्ती लागू न करें जिसका समर्थन उपलब्ध न हो।
+8. डिलीवरी रसीदों, लिंक प्रीव्यू, कॉल, स्वचालित डाउनलोड और डेटाबेस एक्सपोर्ट/बैकअप की समीक्षा करें। हर चीज़ मेटाडेटा या एंडपॉइंट के उजागर होने के जोखिम को बदलती है।
+9. रिकवरी की जाँच किसी अलग-थलग अतिरिक्त डिवाइस पर करें और डुप्लिकेट लाइव प्रोफ़ाइल स्थिति न चलाएँ; प्रोजेक्ट चेतावनी देता है कि एक साथ चलने वाली प्रतियाँ बातचीत में बाधा डाल सकती हैं।
 
-Global identifier न होने से contact को content, profile reuse, invitation delivery, timing या social graph के माध्यम से user की पहचान करने से नहीं रोका जा सकता।
+वैश्विक पहचानकर्ता न होने से यह नहीं रुकता कि कोई संपर्क सामग्री, प्रोफ़ाइल का दोबारा उपयोग, निमंत्रण भेजने के तरीके, समय या सामाजिक नेटवर्क के ज़रिए उपयोगकर्ता की पहचान कर ले।
 
-## Briar: direct और disruption-resistant messaging
+## <span class="translation-source-anchor" id="briar-direct-and-disruption-resistant-messaging"></span>Briar: सीधे और व्यवधान-रोधी संदेश
 
-Briar devices के बीच सीधे synchronize करता है, online होने पर Tor के माध्यम से और local outages के दौरान Bluetooth/Wi-Fi के माध्यम से। Official threat model short-range radio की केवल limited adversarial monitoring मानता है, इसलिए local wireless invisible नहीं है।<sup>[[5]](#references)</sup>
+Briar डिवाइसों के बीच सीधे सिंक्रनाइज़ होता है—ऑनलाइन होने पर Tor के ज़रिए और स्थानीय व्यवधानों के दौरान Bluetooth/Wi-Fi के ज़रिए। आधिकारिक खतरा-मॉडल मानता है कि कम दूरी के रेडियो की केवल सीमित विरोधी निगरानी होती है, इसलिए स्थानीय वायरलेस अदृश्य नहीं है।<sup>[[5]](#references)</sup>
 
-### Workflow
+### <span class="translation-source-anchor" id="workflow-2"></span>वर्कफ़्लो
 
-1. Official Briar distribution से install करें और package source verify करें। Current security updates वाले supported Android device का उपयोग करें।
-2. Unique context nickname और strong password के साथ local account बनाएं। Password-reset path नहीं है; सुनिश्चित करें कि unlock secret recover किया जा सकता है।
-3. जब संभव हो, एक-दूसरे के QR codes scan करके face-to-face contacts add करें। इससे contact authenticate होता है और correlatable channel के माध्यम से link भेजने से बचा जा सकता है।
-4. Connectivity settings में केवल आवश्यक transports enable करें: Tor/Internet, Wi-Fi और/या Bluetooth। आवश्यकता न होने पर local radios disable करें।
-5. Asynchronous delivery के लिए dedicated powered device पर Briar Mailbox का मूल्यांकन करें; इसे message server की तरह inventory करें और physical रूप से सुरक्षित रखें।
-6. Internet उपलब्ध होने पर benign test भेजें, फिर owner-authorized location में Internet disable करके planned outage path का परीक्षण करें।
-7. Android backups, notification previews, screenshots और exported content की जाँच करें। Endpoint unlocked/compromised होने पर local encrypted storage expose हो जाती है।
-8. Lost contacts/devices हटाएं और physical custody या account password compromise होने पर पूरे context को retire करें।
+1. Briar को आधिकारिक वितरण स्रोत से इंस्टॉल करें और पैकेज के स्रोत की पुष्टि करें। मौजूदा सुरक्षा अपडेट वाले समर्थित Android डिवाइस का उपयोग करें।
+2. विशिष्ट संदर्भ के लिए अलग निकनेम और मज़बूत पासवर्ड से स्थानीय खाता बनाएँ। पासवर्ड रीसेट करने का कोई तरीका नहीं है; जाँच लें कि अनलॉक करने वाला गुप्त पासवर्ड वापस पाया जा सकता है।
+3. जहाँ संभव हो, आमने-सामने मिलकर एक-दूसरे के QR कोड स्कैन करके संपर्क जोड़ें। इससे संपर्क की पुष्टि होती है और ऐसे चैनल से लिंक भेजने से बचा जा सकता है, जिससे संबंध जोड़ा जा सके।
+4. कनेक्टिविटी सेटिंग में केवल ज़रूरी ट्रांसपोर्ट चालू करें: Tor/Internet, Wi-Fi और/या Bluetooth। स्थानीय रेडियो की ज़रूरत न हो तो उन्हें बंद कर दें।
+5. असिंक्रोनस डिलीवरी के लिए, Briar Mailbox को बिजली से जुड़े समर्पित डिवाइस पर चलाने पर विचार करें; उसे संदेश सर्वर की तरह सूचीबद्ध करें और भौतिक रूप से सुरक्षित रखें।
+6. इंटरनेट उपलब्ध होने पर एक सामान्य परीक्षण संदेश भेजें, फिर मालिक की अनुमति वाले स्थान पर इंटरनेट बंद करके नियोजित व्यवधान-पथ का परीक्षण करें।
+7. Android बैकअप, नोटिफ़िकेशन प्रीव्यू, स्क्रीनशॉट और एक्सपोर्ट की गई सामग्री की जाँच करें। एंडपॉइंट अनलॉक या हैक होने पर स्थानीय एन्क्रिप्टेड स्टोरेज उजागर हो जाता है।
+8. खोए हुए संपर्कों/डिवाइसों को हटाएँ और यदि डिवाइस का भौतिक नियंत्रण या खाते का पासवर्ड खतरे में पड़ जाए, तो पूरा संदर्भ बंद कर दें।
 
-## OnionShare: direct temporary transfer
+## <span class="translation-source-anchor" id="onionshare-direct-temporary-transfer"></span>OnionShare: सीधे अस्थायी फ़ाइल स्थानांतरण
 
-OnionShare sender/receiver के computer पर onion service चलाता है; files किसी storage provider पर upload नहीं की जातीं और traffic Tor के भीतर end-to-end encrypted होता है।<sup>[[6]](#references)</sup> Complete onion URL एक bearer capability है और इसे सुरक्षित रखना आवश्यक है।
+OnionShare भेजने वाले/प्राप्तकर्ता के कंप्यूटर पर एक onion सेवा चलाता है; फ़ाइलें किसी स्टोरेज प्रदाता पर अपलोड नहीं होतीं और Tor के भीतर ट्रैफ़िक एंड-टू-एंड एन्क्रिप्टेड रहता है।<sup>[[6]](#references)</sup> पूरा onion URL एक bearer capability है और इसे सुरक्षित रखना ज़रूरी है।
 
-### GUI file-sharing workflow
+### <span class="translation-source-anchor" id="gui-file-sharing-workflow"></span>GUI के ज़रिए फ़ाइल-साझाकरण की प्रक्रिया
 
-1. OnionShare को इसकी official signed distribution से install करें और recipient side पर Tor Browser install करें।
-2. Files की **sanitized copies** dedicated staging directory में रखें। OnionShare को personal home directory पर point न करें।
-3. **Share Files** खोलें, केवल staged files add करें, private key/access protection enabled रहने दें और one recipient के लिए **Stop sharing after files have been sent** enabled रखें।
-4. Sharing शुरू करें और complete onion URL को पहले से authenticated E2EE channel के माध्यम से भेजें। इसे email, issue trackers या public chats में paste न करें।
-5. Recipient Tor Browser में URL खोलता है, sender के साथ expected filenames/size verify करता है और download करता है।
-6. जब file स्वयं security boundary हो, तो दोनों sides integrity के लिए pre-agreed या separately delivered SHA-256 digest की तुलना करें।
-7. Confirm करें कि download के बाद OnionShare stopped है; अन्यथा इसे manually stop करें और application बंद करें।
-8. Retention policy के अनुसार staged copy delete करें और unintended filename disclosure के लिए OnionShare history/log settings की जाँच करें।
+1. OnionShare को उसके आधिकारिक हस्ताक्षरित वितरण से और प्राप्तकर्ता की ओर Tor Browser इंस्टॉल करें।
+2. फ़ाइलों की **साफ़ की हुई प्रतियाँ** एक अलग स्टेजिंग डायरेक्टरी में रखें। OnionShare को निजी होम डायरेक्टरी तक पहुँच न दें।
+3. **Share Files** खोलें, केवल स्टेजिंग फ़ाइलें जोड़ें, निजी कुंजी/पहुँच सुरक्षा चालू रहने दें, और एक प्राप्तकर्ता के लिए **फ़ाइलें भेजे जाने के बाद साझाकरण रोकें** विकल्प चालू रखें।
+4. साझाकरण शुरू करें और पूरा onion URL पहले से प्रमाणित E2EE चैनल के ज़रिए भेजें। इसे ईमेल, इश्यू ट्रैकर या सार्वजनिक चैट में पेस्ट न करें।
+5. प्राप्तकर्ता Tor Browser में URL खोलता है, भेजने वाले के साथ अपेक्षित फ़ाइलनाम/आकार की पुष्टि करता है और फिर डाउनलोड करता है।
+6. यदि फ़ाइल स्वयं सुरक्षा की सीमा है, तो उसकी अखंडता जाँचने के लिए पहले से तय किए गए या अलग से भेजे गए SHA-256 डाइजेस्ट की दोनों पक्ष तुलना करें।
+7. पुष्टि करें कि डाउनलोड के बाद OnionShare बंद हो गया है; अन्यथा उसे खुद रोकें और एप्लिकेशन बंद करें।
+8. प्रतिधारण नीति के अनुसार तैयार की गई प्रति हटाएँ और अनजाने में फ़ाइलनाम उजागर होने की जाँच के लिए OnionShare के इतिहास/लॉग की सेटिंग देखें।
 
-### CLI workflow
+### <span class="translation-source-anchor" id="cli-workflow"></span>CLI कार्यप्रवाह
 
-Official CLI files को positional arguments के रूप में स्वीकार करता है और default single completed share के बाद stop हो जाता है। Official CLI/Tor installed वाले host पर:
+आधिकारिक CLI फ़ाइलों को स्थितिगत तर्कों के रूप में स्वीकार करता है और डिफ़ॉल्ट रूप से एक शेयर पूरा होने के बाद रुक जाता है। आधिकारिक CLI/Tor स्थापित वाले होस्ट पर:
+
 ```bash
 # Inspect the installed version and options first
 onionshare-cli --help
@@ -91,15 +94,17 @@ onionshare-cli --help
 # Share one sanitized file; stop after one hour even if unused
 onionshare-cli --auto-stop-timer 3600 ./staging/report-clean.pdf
 ```
-परिणामी full URL को सुरक्षित रूप से साझा करें। जब तक threat model में परिणामी exposure की स्पष्ट आवश्यकता न हो, `--public`, `--no-autostop-sharing`, verbose filename logging या persistence न जोड़ें।<sup>[[7]](#references)</sup>
 
-प्राप्त documents को hostile मानें। उन्हें identity-bearing host पर खोलने के बजाय disposable VM/Dangerzone-style renderer में खोलें।
+प्राप्त पूरा URL सुरक्षित तरीके से भेजें। जब तक खतरे के मॉडल में उससे होने वाले जोखिम की स्पष्ट आवश्यकता न हो, `--public`, `--no-autostop-sharing`, विस्तृत फ़ाइलनाम लॉगिंग या स्थायित्व न जोड़ें।<sup>[[7]](#references)</sup>
 
-## `age` से किसी file को स्वतंत्र रूप से encrypt करें
+प्राप्त दस्तावेज़ों को अविश्वसनीय मानें। उन्हें पहचान उजागर करने वाले होस्ट पर खोलने के बजाय किसी अस्थायी VM या Dangerzone-जैसे रेंडरर में खोलें।
 
-Transport-independent encryption तब उपयोगी होता है जब कोई storage/email provider object को देख सकता हो। यह sender, recipient, size, timing या filename को छिपाता नहीं है, जब तक उन्हें अलग से handle न किया जाए।
+## <span class="translation-source-anchor" id="encrypt-a-file-independently-with-age"></span>किसी फ़ाइल को `age` से स्वतंत्र रूप से एन्क्रिप्ट करें
 
-### Recipient setup
+परिवहन से स्वतंत्र एन्क्रिप्शन तब उपयोगी है, जब स्टोरेज/ईमेल प्रदाता फ़ाइल देख सकता हो। जब तक प्रेषक, प्राप्तकर्ता, आकार, समय या फ़ाइलनाम को अलग से छिपाया न जाए, यह उन्हें गोपनीय नहीं रखता।
+
+### <span class="translation-source-anchor" id="recipient-setup"></span>प्राप्तकर्ता का सेटअप
+
 ```bash
 # Creates a secret identity file; protect its permissions and backup
 age-keygen -o recipient-identity.txt
@@ -107,21 +112,27 @@ age-keygen -o recipient-identity.txt
 # Derive a public recipient file safe to share
 age-keygen -y recipient-identity.txt > recipient-public.txt
 ```
-दूसरे चैनल के माध्यम से public recipient string को authenticate करें। इसके बाद sender चलाता है:
+
+सार्वजनिक प्राप्तकर्ता स्ट्रिंग की पुष्टि किसी दूसरे माध्यम से करें। फिर प्रेषक यह चलाता है:
+
 ```bash
 age -R recipient-public.txt -o package.tar.age package.tar
 ```
-प्राप्तकर्ता एक नए path पर decrypt करता है:
+
+प्राप्तकर्ता इसे नए पथ पर डिक्रिप्ट करता है:
+
 ```bash
 age --decrypt -i recipient-identity.txt -o package-restored.tar package.tar.age
 ```
-Official CLI चेतावनी देता है कि `-o` मौजूदा output को overwrite कर देता है, इसलिए नई directory का उपयोग करें और उसे स्थानांतरित करने से पहले digest/content सत्यापित करें।<sup>[[8]](#references)</sup> ciphertext के साथ identity file कभी न भेजें।
 
-## पुनरुत्पाद्य file-sanitization pipeline
+आधिकारिक CLI चेतावनी देता है कि `-o` मौजूदा आउटपुट को अधिलेखित कर देता है, इसलिए नई निर्देशिका का उपयोग करें और उसे स्थानांतरित करने से पहले डाइजेस्ट/सामग्री सत्यापित करें।<sup>[[8]](#references)</sup> सिफ़रटेक्स्ट के साथ पहचान फ़ाइल कभी न भेजें।
 
-Metadata stripping format-specific होता है। जब authenticity, forensics या chain of custody महत्वपूर्ण हों, तो encrypted original सुरक्षित रखें; किसी copy पर कार्य करें।
+## <span class="translation-source-anchor" id="reproducible-file-sanitization-pipeline"></span>पुनरुत्पाद्य फ़ाइल-स्वच्छीकरण पाइपलाइन
 
-### JPEG उदाहरण
+मेटाडेटा हटाने की प्रक्रिया फ़ॉर्मैट के अनुसार अलग होती है। प्रामाणिकता, फॉरेंसिक जाँच या अभिरक्षा-श्रृंखला महत्वपूर्ण होने पर एन्क्रिप्ट की हुई मूल प्रति सुरक्षित रखें; उसकी प्रतिलिपि पर काम करें।
+
+### <span class="translation-source-anchor" id="jpeg-example"></span>JPEG उदाहरण
+
 ```bash
 mkdir -p ./clean
 
@@ -135,58 +146,61 @@ exiftool -all= --icc_profile:all -tagsfromfile @ -colorspacetags \
 # Re-inspect the output
 exiftool -a -u -g1 ./clean/photo.jpg
 ```
-यह ExifTool की अधिक सुरक्षित JPEG guidance का अनुसरण करता है: हर tag को बिना सोचे हटाने से color information भी हट सकती है।<sup>[[9]](#references)</sup> इसके बाद faces, reflections, screens, landmarks और damage/noise के विशिष्ट patterns के लिए pixels का दृश्य निरीक्षण करें।
 
-### Office/PDF कार्यप्रवाह
+यह ExifTool के JPEG के लिए अधिक सुरक्षित मार्गदर्शन का पालन करता है: बिना सोचे-समझे हर टैग हटाने से रंग-संबंधी जानकारी भी हट सकती है।<sup>[[9]](#references)</sup> फिर छवि में चेहरों, प्रतिबिंबों, स्क्रीन, पहचान योग्य स्थलों और विशिष्ट क्षति/शोर के पैटर्न की आँखों से जाँच करें।
 
-1. Editable original को encrypted रखें और publication context से offline रखें।
-2. Authoring application में comments, tracked changes, hidden slides/sheets, embedded files, personal templates और document properties हटाएँ।
-3. Dedicated clean profile से नया PDF export करें; इसे cloud printer पर “print” न करें।
-4. Format-aware tools और disposable visual renderer—दोनों से निरीक्षण करें:
+### <span class="translation-source-anchor" id="officepdf-workflow"></span>Office/PDF कार्यप्रवाह
+
+1. संपादन योग्य मूल फ़ाइल को एन्क्रिप्टेड रखें और प्रकाशन के संदर्भ से अलग, ऑफ़लाइन रखें।
+2. लेखन अनुप्रयोग में टिप्पणियाँ, ट्रैक किए गए बदलाव, छिपी स्लाइड/शीट, एम्बेड की गई फ़ाइलें, व्यक्तिगत टेम्पलेट और दस्तावेज़ गुण हटाएँ।
+3. एक समर्पित स्वच्छ प्रोफ़ाइल से नया PDF निर्यात करें; क्लाउड प्रिंटर पर “प्रिंट” न करें।
+4. फ़ॉर्मैट को समझने वाले टूल और अस्थायी विज़ुअल रेंडरर—दोनों से जाँचें:
+
 ```bash
 exiftool -a -u -g1 ./clean/report.pdf
 pdfinfo ./clean/report.pdf
 ```
-5. Render किए गए output में names, paths, email addresses और revision text खोजें। Rasterization active structures को हटा सकता है, लेकिन accessibility/search को नुकसान पहुंचाता है और visible content या writing style को नहीं हटाता।
-6. Final artifact का hash बनाएं और publication compartment के माध्यम से **केवल** उसी copy को transfer करें।
 
-## Privacy Pass: service designers के लिए anonymous authorization
+5. रेंडर किए गए आउटपुट में नाम, पथ, ईमेल पते और संशोधन-पाठ खोजें। रास्टराइज़ेशन सक्रिय संरचनाएँ हटा सकता है, लेकिन इससे सुगम्यता/खोजने की क्षमता प्रभावित होती है और दृश्य सामग्री या लेखन-शैली नहीं हटती।
+6. अंतिम फ़ाइल का हैश बनाएँ और प्रकाशन के लिए निर्धारित पृथक परिवेश से **केवल** उसी प्रति को स्थानांतरित करें।
 
-Privacy Pass token **issuance** को **redemption** से अलग करता है। कोई origin यह जान सकता है कि client के पास issuer-approved token है, लेकिन client के specific issuance interaction को जाने बिना। किसी token का पुनः उपयोग, unique metadata, timing या collusion फिर से linkability ला सकता है।<sup>[[10]](#references)</sup>
+## <span class="translation-source-anchor" id="privacy-pass-anonymous-authorization-for-service-designers"></span>Privacy Pass: सेवा डिज़ाइनरों के लिए अनाम प्राधिकरण
 
-Safe deployment pattern:
+Privacy Pass टोकन के **जारीकरण** को **भुनाने** से अलग करता है। कोई ऑरिजिन यह जान सकता है कि क्लाइंट के पास जारीकर्ता द्वारा अनुमोदित टोकन है, बिना यह जाने कि क्लाइंट ने जारीकरण के लिए कौन-सी विशिष्ट प्रक्रिया अपनाई। टोकन का पुनः उपयोग, विशिष्ट मेटाडेटा, समय या मिलीभगत फिर से जुड़ाव संभव कर सकते हैं।<sup>[[10]](#references)</sup>
 
-1. वह statement define करें जिसे token prove करता है (उदाहरण के लिए, rate-limit eligibility), न कि कोई छिपी हुई global identity।
-2. Standardized architecture और issuance protocols का उपयोग करें; blind-signature cryptography को scratch से implement न करें।
-3. जहां वांछित property के लिए आवश्यक हो, issuer/attester और origin administration को अलग रखें।
-4. Public/private token metadata को न्यूनतम रखें और सुनिश्चित करें कि anonymity sets पर्याप्त बड़े हों।
-5. जहां supported हो, उपयोग से पहले batches issue करें ताकि issuance time, redemption time से आसानी से match न हो सके।
-6. प्रत्येक token को केवल एक बार redeem करें, origin-bound challenge को validate करें और expired token state को delete करें।
-7. Cookies, IP logging और application accounts को token privacy property को चुपचाप निष्प्रभावी करने से रोकें।
-8. Test करें कि क्या issuer और origin logs timing, metadata या unique errors का उपयोग करके किसी controlled issuance और redemption event को join कर सकते हैं।
+सुरक्षित परिनियोजन पैटर्न:
 
-Privacy Pass एक application feature है; इसे user किसी arbitrary account पर बस जोड़ नहीं सकता।
+1. वह कथन तय करें जिसे टोकन साबित करता है (उदाहरण के लिए, दर-सीमा के लिए पात्रता), न कि कोई छिपी हुई वैश्विक पहचान।
+2. मानकीकृत आर्किटेक्चर और जारी करने के प्रोटोकॉल का उपयोग करें; ब्लाइंड-सिग्नेचर क्रिप्टोग्राफी को शुरुआत से स्वयं लागू न करें।
+3. जहाँ वांछित गुण के लिए आवश्यक हो, वहाँ जारीकर्ता/प्रमाणकर्ता और ओरिजिन का प्रशासन अलग रखें।
+4. सार्वजनिक/निजी टोकन मेटाडेटा कम से कम रखें और सुनिश्चित करें कि गुमनामी समूह पर्याप्त बड़े हों।
+5. जहाँ समर्थन उपलब्ध हो, उपयोग से पहले टोकन के बैच जारी करें, ताकि जारी करने का समय और भुनाने का समय आसानी से मेल न खा जाए।
+6. हर टोकन का केवल एक बार उपयोग करें, ओरिजिन-बाउंड चुनौती मान्य करें और समय-सीमा समाप्त टोकन की स्थिति मिटा दें।
+7. कुकीज़, IP लॉगिंग और एप्लिकेशन खातों को चुपचाप टोकन की गोपनीयता को निष्फल न करने दें।
+8. जाँचें कि समय, मेटाडेटा या विशिष्ट त्रुटियों के ज़रिए जारीकर्ता और ओरिजिन के लॉग नियंत्रित जारीकरण और भुनाने की घटना को आपस में जोड़ सकते हैं या नहीं।
 
-## Communications verification checklist
+Privacy Pass एक एप्लिकेशन सुविधा है, ऐसी चीज़ नहीं जिसे उपयोगकर्ता किसी भी मनमाने खाते में जोड़ सके।
 
-- [ ] Contact/invitation/key को independently authenticated किया गया।
-- [ ] Phone number, username, profile, group और contact-upload exposure को समझा गया।
-- [ ] Direct IP, relay, Tor, push-provider और local-radio observers की सूची बनाई गई।
-- [ ] Notification previews, wearables, linked desktops और backups का परीक्षण किया गया।
-- [ ] Files को sanitized किया गया, आवश्यकता होने पर encrypted किया गया और disposable context में खोला गया।
-- [ ] Recovery, unrelated identities को bridge किए बिना काम करता है।
-- [ ] Logs, history और temporary share services के लिए shutdown/retention rule मौजूद है।
+## <span class="translation-source-anchor" id="communications-verification-checklist"></span>संचार सत्यापन जाँच-सूची
+
+- [ ] संपर्क/निमंत्रण/कुंजी को स्वतंत्र रूप से प्रमाणित किया गया।
+- [ ] फ़ोन नंबर, उपयोगकर्ता नाम, प्रोफ़ाइल, समूह और संपर्क अपलोड से होने वाले खुलासे को समझा गया।
+- [ ] प्रत्यक्ष IP, रिले, Tor, पुश-प्रदाता और स्थानीय रेडियो के पर्यवेक्षकों की सूची बनाई गई।
+- [ ] सूचना पूर्वावलोकन, पहनने योग्य उपकरणों, लिंक किए गए डेस्कटॉप और बैकअप की जाँच की गई।
+- [ ] फ़ाइलों को साफ़ किया गया, आवश्यकता पड़ने पर एन्क्रिप्ट किया गया और अस्थायी वातावरण में खोला गया।
+- [ ] असंबंधित पहचानों को जोड़े बिना खाता पुनर्प्राप्ति काम करती है।
+- [ ] लॉग, इतिहास और अस्थायी साझा-सेवाओं के लिए बंद करने/डेटा बनाए रखने का नियम है।
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [Signal — Phone Number Privacy और Usernames](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
-- [2] [Signal — Sealed Sender](https://signal.org/blog/sealed-sender/)
-- [3] [SimpleX — Privacy Policy और Conditions of Use](https://simplex.chat/privacy/) and [Protocol design](https://simplex.chat/docs/simplex.html)
-- [4] [SimpleX — Privacy और security guide](https://simplex.chat/docs/guide/privacy-security.html)
-- [5] [Briar — यह कैसे काम करता है](https://briarproject.org/how-it-works/) and [Quick Start](https://briarproject.org/quick-start/)
-- [6] [OnionShare — Security Design](https://docs.onionshare.org/2.6/en/security.html)
-- [7] [OnionShare 2.6.3 — Advanced Usage और CLI](https://docs.onionshare.org/2.6.3/en/advanced.html)
-- [8] [`age` — official CLI और usage](https://github.com/FiloSottile/age)
-- [9] [ExifTool FAQ — Safely removing metadata](https://exiftool.org/faq.html#Q32)
-- [10] [RFC 9576 — Privacy Pass Architecture](https://www.rfc-editor.org/rfc/rfc9576.html), [RFC 9577 — HTTP Authentication](https://www.rfc-editor.org/rfc/rfc9577.html), and [RFC 9578 — Issuance Protocols](https://www.rfc-editor.org/rfc/rfc9578.html)
+- [1] [Signal — फ़ोन नंबर की गोपनीयता और उपयोगकर्ता नाम](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
+- [2] [Signal — सीलबंद प्रेषक](https://signal.org/blog/sealed-sender/)
+- [3] [SimpleX — गोपनीयता नीति और उपयोग की शर्तें](https://simplex.chat/privacy/) और [प्रोटोकॉल डिज़ाइन](https://simplex.chat/docs/simplex.html)
+- [4] [SimpleX — गोपनीयता और सुरक्षा मार्गदर्शिका](https://simplex.chat/docs/guide/privacy-security.html)
+- [5] [Briar — यह कैसे काम करता है](https://briarproject.org/how-it-works/) और [त्वरित शुरुआत](https://briarproject.org/quick-start/)
+- [6] [OnionShare — सुरक्षा डिज़ाइन](https://docs.onionshare.org/2.6/en/security.html)
+- [7] [OnionShare 2.6.3 — उन्नत उपयोग और CLI](https://docs.onionshare.org/2.6.3/en/advanced.html)
+- [8] [`age` — आधिकारिक CLI और उपयोग](https://github.com/FiloSottile/age)
+- [9] [ExifTool FAQ — मेटाडेटा सुरक्षित रूप से हटाना](https://exiftool.org/faq.html#Q32)
+- [10] [RFC 9576 — प्राइवेसी पास आर्किटेक्चर](https://www.rfc-editor.org/rfc/rfc9576.html), [RFC 9577 — HTTP प्रमाणीकरण](https://www.rfc-editor.org/rfc/rfc9577.html), और [RFC 9578 — जारी करने के प्रोटोकॉल](https://www.rfc-editor.org/rfc/rfc9578.html)
 {{#include ../banners/hacktricks-training.md}}

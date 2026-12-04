@@ -121,8 +121,8 @@
   - [Pyscript](generic-methodologies-and-resources/python/pyscript.md)
   - [वेब अनुरोध](generic-methodologies-and-resources/python/web-requests.md)
   - [Python की मूल बातें](generic-methodologies-and-resources/python/basic-python.md)
-- [संदेश-प्रेषण प्रोटोकॉल पर साइड-चैनल हमले](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
-  - [WhatsApp प्रीकी बंडल साइड चैनल](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
+- [E2EE मैसेंजर की डिलीवरी-रसीद समय-संबंधी पार्श्व-चैनल](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
+- [WhatsApp प्रीकी-बंडल पुनःपूर्ति पार्श्व-चैनल](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
 - [खतरा मॉडलिंग](generic-methodologies-and-resources/threat-modeling.md)
 - [Lua सैंडबॉक्स से बच निकलना](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
