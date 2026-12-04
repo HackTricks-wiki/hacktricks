@@ -12,6 +12,7 @@
     "src/pentesting-web/xss-cross-site-scripting/dom-clobbering.md": "a125a7f22ad5cfb2a64f4af0c657c0422ca51409",
     "src/windows-hardening/active-directory-methodology/printnightmare.md": "c18a89dcc6496f5aa5f39afd956004c3aba20f76",
     "src/windows-hardening/av-bypass.md": "74f350637de24fed7131a3493786d142a7040444",
+    "src/windows-hardening/lateral-movement/psexec-and-winexec.md": "f5c51f9d02d3128672b00a97359b565a0d8e29ee",
     "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "19989a5434726fbcce1b7a624a86182775fd632a"
   },
   "sources": {
@@ -1116,7 +1117,7 @@
     "src/windows-hardening/lateral-movement/README.md": "620935aeebfd725bbbf3a87e7300d24d044f4964",
     "src/windows-hardening/lateral-movement/atexec.md": "9fb21dc077a33267c47d5609038bc32a9880abe3",
     "src/windows-hardening/lateral-movement/dcomexec.md": "51076e4c871dd0535d2789d24a7465e3863a318a",
-    "src/windows-hardening/lateral-movement/psexec-and-winexec.md": "a611cbff4aeae406a634a05b3718b2271de2241e",
+    "src/windows-hardening/lateral-movement/psexec-and-winexec.md": "bc58ab9faa9781dc13ed2ec6339c1d5df58ae244",
     "src/windows-hardening/lateral-movement/winrm.md": "e27da2de27e0a89ff2d96a047a2e1cf42e389bce",
     "src/windows-hardening/lateral-movement/wmiexec.md": "c9a24a75fce6c64063f89cc6f49db8d90256aa93",
     "src/windows-hardening/mythic.md": "a108fa57fb094434738eed3cd8bda46520d77707",
