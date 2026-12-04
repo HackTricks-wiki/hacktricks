@@ -33,7 +33,7 @@ Older or more specialized stacks may also expose endpoints such as `dockershim.s
 
 ### Validate equivalent Docker API mount forms at the management proxy
 
-A management UI may grant container creation while forbidding host bind mounts. That restriction must apply to every Docker API representation of a bind mount: `HostConfig.Binds` strings and `HostConfig.Mounts` objects both reach the daemon. In a Portainer proxy flaw, the non-administrator check inspected `Binds` but not a `Mounts` entry with `Type: "bind"`; a user with container-create rights could therefore request a host path despite the UI restriction. The following minimal request-body fragment shows the alternate field that mattered, not an unauthenticated Docker API escape:<sup>[[3]](#references)[[4]](#references)</sup>
+A management UI may allow container creation while forbidding host bind mounts. Both `HostConfig.Binds` strings and `HostConfig.Mounts` objects can request bind mounts through the Docker API. A Portainer container-create proxy checked `Binds` but missed `Mounts` entries with `Type: "bind"`. An authenticated non-administrator with container-create rights could use the alternate field despite the bind-mount restriction.<sup>[[3]](#references)[[4]](#references)</sup> The relevant request-body fragment is:<sup>[[3]](#references)</sup>
 
 ```json
 {
@@ -43,7 +43,7 @@ A management UI may grant container creation while forbidding host bind mounts. 
 }
 ```
 
-The precondition is an authenticated non-administrator who can create containers through an affected proxy with bind mounts disabled for that role. If accepted, the daemon mounts the source with its own privileges, so a read-write mount can expose host files to that container. Test authorization against both forms and distinguish the proxy's policy from direct daemon access.<sup>[[3]](#references)</sup>
+If the affected proxy accepts the request, the daemon mounts the source with its own privileges; a read-write mount can expose host files to the container. This is a proxy authorization gap, not unauthenticated access to the Docker daemon. Test both API forms when assessing the proxy's bind-mount restriction.<sup>[[3]](#references)</sup>
 
 ## Secure Remote Access
 
@@ -247,4 +247,3 @@ What is interesting here:
 - [2] [Kubernetes API Server Bypass Risks](https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/)
 - [3] [Portainer advisory - Bind-mount restriction bypass via HostConfig.Mounts](https://github.com/portainer/portainer/security/advisories/GHSA-7fw3-x4r2-g7wc)
 - [4] [Securelist - Virtualization Security: ESXi and Proxmox Ransomware Cases](https://securelist.com/virtualization-security-esxi-and-proxmox-ransomware-cases/121819)
-{{#include ../../../banners/hacktricks-training.md}}
