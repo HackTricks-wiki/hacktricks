@@ -1,89 +1,92 @@
-# Privacy-Preserving Communications and Sharing
+# <span class="translation-source-anchor" id="privacy-preserving-communications-and-sharing"></span>プライバシーを保護する通信と共有
 
 {{#include ../banners/hacktricks-training.md}}
 
-End-to-end encryptionはコンテンツを保護します。しかし、アカウント、電話番号、contact graph、IPアドレス、push token、notification preview、タイミング、ファイルメタデータ、受信者の行動を自動的に隠すわけではありません。どのメタデータを削除し、どの観測者を介在させるかを基準にツールを選択してください。
+エンドツーエンド暗号化はコンテンツを保護しますが、アカウント、電話番号、連絡先グラフ、IPアドレス、プッシュトークン、通知プレビュー、送信時刻、ファイルのメタデータ、受信者の行動を自動的に隠すものではありません。どのメタデータを削除できるか、またどのような監視者が新たに加わるかを基準にツールを選びましょう。
 
-## 通信モデルの比較
+メッセンジャー固有のメタデータ漏えいについては、[配信確認のタイミング](../generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)により、WhatsApp、Signal、Threemaにおけるクライアントの活動や位置の推測が可能になります。一方、[WhatsAppのプレキー・バンドル枯渇](../generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)は、メッセージが配信されなくても成立する、サーバー側の別個の補充オラクルです。
 
-| ツール/モデル | 有用な特性 | 残る観測者と制限 |
+## <span class="translation-source-anchor" id="compare-communication-models"></span>通信モデルを比較
+
+| Tool/model | 有用な特性 | 残る監視者と制限事項 |
 |---|---|---|
-| Signal | 成熟したE2EE。ユーザー名で電話番号を共有せずに連絡を開始可能。sealed senderによりサービスメタデータを削減 | 登録には電話番号が必要。service、push provider、contacts、endpointsには一部の観測情報が残る |
-| SimpleX | グローバルなユーザー識別子なし。連絡先ごとのキュー。Tor transportは任意 | Relayのタイミング/transport、push service、invitations、endpoints。より新しく、小規模なecosystem |
-| Briar | 直接同期。オンライン時はTor、オフライン時はBluetooth/Wi-Fi。中央のメッセージストアなし | Contactsとendpoints。ローカル無線の観測者。Android中心。双方が利用可能であるか、Mailboxを使用する必要がある |
-| OnionShare | 一時的なonion serviceを介した直接のファイル送受信/chat/site。storage providerなし | Senderのcomputerがserviceになる。linkの保有者はアクセスを知る。タイミングとendpointsは残る |
-| `age` encrypted file | transportから独立した単純なrecipient-key encryption | Transportはsender/recipient、タイミング、サイズを把握する。ファイル名/archiveメタデータとendpointsは残る |
-| 通常のemail + TLS | Server-to-serverのchannel encryption | 通常、双方のmail providersがコンテンツを読め、routing/accountメタデータを保持できる |
+| シグナル | 成熟したE2EE。電話番号を共有せずにユーザー名から連絡を開始できる。Sealed Senderによりサービス側のメタデータを削減 | 登録に電話番号が必要。サービス、プッシュ通知プロバイダー、連絡先、エンドポイントには一部の情報が残る |
+| SimpleX | グローバルなユーザー識別子なし。連絡先ごとのキュー。Tor経由の通信も利用可能 | リレーのタイミング／通信、プッシュサービス、招待、エンドポイントから情報が漏れる。比較的新しく、エコシステムも小規模 |
+| Briar | 直接同期。オンライン時はTor、オフライン時はBluetooth／Wi-Fiを使用。中央メッセージストアなし | 連絡先とエンドポイントに情報が残る。近距離無線の監視者にも見える。Android中心。双方が利用可能な状態にするか、Mailboxを使用する必要がある |
+| OnionShare | 一時的なオニオンサービスを介して、ファイルの直接送信・受信、チャット、サイト公開が可能。ストレージプロバイダー不要 | 送信者のコンピューターがサービスとなる。リンクを持つ人にはアクセスが分かる。タイミングとエンドポイントの情報は残る |
+| `age`暗号化ファイル | 通信手段に依存しない、受信者鍵によるシンプルな暗号化 | 通信手段から送信者、受信者、タイミング、サイズが分かる。ファイル名、アーカイブのメタデータ、エンドポイントの情報も残る |
+| 通常のメール＋TLS | サーバー間の通信路を暗号化 | どちらのメールプロバイダーも通常、内容を読み取り、ルーティング情報やアカウントのメタデータを保持できます |
 
-## Signal: 番号を開示しないプライベートな連絡
+## <span class="translation-source-anchor" id="signal-private-contact-without-number-disclosure"></span>Signal：電話番号を明かさずにプライベートに連絡
 
-Signal usernamesを使用すると、ユーザーの電話番号を新しい連絡先に明らかにせずにchatを開始できますが、登録には電話番号が必要です。<sup>[[1]](#references)</sup> Sealed senderは段階的なメタデータ保護であり、すべてのIP/タイミング相関に対する耐性ではありません。<sup>[[2]](#references)</sup>
+Signalのユーザー名を使えば、相手に自分の電話番号を知らせずにチャットを始められますが、登録には電話番号が必要です。<sup>[[1]](#references)</sup> Sealed Senderはメタデータ保護を段階的に強化する機能であり、IPアドレスやタイミングの相関分析をすべて防げるわけではありません。<sup>[[2]](#references)</sup>
 
-### ワークフロー
+### <span class="translation-source-anchor" id="workflow"></span>ワークフロー
 
-1. 公式のapp store/projectからSignalをインストールし、最初にOSを更新します。
-2. 合法的に使用する権利を持つ番号で登録します。レンタルSMS activation、他人の番号、虚偽の身元で取得したprovider accountは使用しないでください。
-3. **Settings → Privacy → Phone Number**で、threat modelに応じて、誰が番号を見られるか、また番号でaccountを検索できる人を設定します。
-4. 新しいcontactの発見用にusernameを作成します。その正確なlink/QRを、すでに認証済みのchannelを通じて共有します。usernameは変更可能で、profile nameではありません。
-5. 利便性がlinkageに見合わない場合はcontact upload/permissionsを無効にし、platformが対応している場合は手動でcontactsを追加します。
-6. 機密性の高いコンテンツを送る前に、contact detailsを開き、second channelまたは対面でsafety number/QRを比較します。
-7. linked devices、registration lock/PIN、notification previews、screen security、call relaying、disappearing-message defaults、backup behaviorを確認します。
-8. 機密性のないtest messageを送り、通話します。双方でlock-screen、desktop、wearable、cloud-notificationの痕跡を確認します。
-9. 変更されたsafety numberや予期しないlinked deviceは、自動的に無視するalertではなく、調査すべき事象として扱います。
+1. Signalは公式のアプリストアまたはプロジェクトからインストールし、まずOSをアップデートしてください。
+2. 適法に使用する権利のある電話番号で登録してください。レンタルSMS認証、他人の電話番号、または虚偽の身元情報で取得したプロバイダーアカウントは使用しないでください。
+3. **設定 → プライバシー → 電話番号**で、脅威モデルに応じて、電話番号を閲覧できる人と電話番号からアカウントを検索できる人を設定してください。
+4. 新しい連絡先に見つけてもらうため、ユーザー名を作成してください。正確なリンクまたはQRコードを、すでに認証済みの経路で共有してください。ユーザー名は変更でき、プロフィール名とは異なります。
+5. 利便性に見合うだけの価値がなければ、連絡先のアップロードやアクセス権限を無効にしてください。プラットフォームが対応している場合は、連絡先を手動で追加してください。
+6. 機密性の高い内容を送る前に、連絡先の詳細を開き、安全番号またはQRコードを別の経路か対面で照合してください。
+7. リンク済みデバイス、登録ロック/PIN、通知プレビュー、画面のセキュリティ、通話のリレー、消えるメッセージの既定値、バックアップの動作を確認してください。
+8. 機密性のないテストメッセージを送り、通話してください。双方でロック画面、デスクトップ、ウェアラブル端末、クラウド通知に残る痕跡を確認してください。
+9. 安全番号の変更や予期しないリンク済みデバイスは、調査が必要な事象として扱い、自動的に無視する警告とは考えないでください。
 
-pseudonymousなprofile photo、bio、group membership、scheduleを、個人を特定できるSignal contextと混在させないでください。
+仮名のプロフィール写真、自己紹介、グループ参加状況、行動予定を、本人を特定できるSignalの利用状況と結び付けないでください。
 
-## SimpleX: グローバルな識別子を使用しない連絡先ごとの接続
+## <span class="translation-source-anchor" id="simplex-per-contact-connections-without-a-global-identifier"></span>SimpleX：全体共通の識別子を使わず、連絡先ごとに接続
 
-SimpleXは一方向のqueuesを通じてメッセージをroutingし、network-wideなuser identifierを割り当てません。ただし、独自のpolicyではtransport sessions、temporary server data、push-notificationのトレードオフ、endpointの責任についても記載されています。<sup>[[3]](#references)</sup>
+SimpleXは一方向のキューを通じてメッセージをルーティングし、ネットワーク全体で共通のユーザー識別子を割り当てません。それでも、同サービスのポリシーには、通信セッション、一時的なサーバーデータ、プッシュ通知に伴うトレードオフ、エンドポイントの管理責任が記載されています。<sup>[[3]](#references)</sup>
 
-### ワークフロー
+### <span class="translation-source-anchor" id="workflow-1"></span>ワークフロー
 
-1. 維持管理されているclientを公式のproject/storeからダウンロードし、publisherを検証します。identityを混在させてはならない場合は、専用のOS/app profileを使用します。
-2. context固有のdisplay nameとimageを使用して**local** profileを作成します。backupなしでappを削除すると、profileとconnectionsを失う可能性があります。
-3. 初回起動時にnotification modeを意図的に選択します。Instant mobile pushにより、Apple/Google infrastructureに追加のメタデータが公開される可能性があります。
-4. 1人のcontact用にone-time invitation linkを作成します。認証済みchannelを通じて転送します。live invitationを取得した者は誰でも、それを使用しようとする可能性があります。
-5. 接続後、contact detailsを開き、対面または独立した検証済みchannelでsecurity codeを比較します。<sup>[[4]](#references)</sup>
-6. 対応している場合は、同じprofileを無関係な複数のgroupで再利用する代わりに、groupごとのincognito profileを使用します。
-7. local network/serverからdirect IPを見られないように、clientが対応するTor transportを設定します。変更後にconnectionを確認し、対応していないsystem proxyを強制しないでください。
-8. delivery receipts、link previews、calls、automatic downloads、database export/backupを確認します。それぞれがメタデータまたはendpoint exposureを変化させます。
-9. live profile stateを重複実行せず、予備の隔離されたdeviceでrecoveryをテストします。projectは、同時に存在するcopyがconversationsを妨害する可能性があると警告しています。
+1. 公式プロジェクトまたはストアから、保守されているクライアントをダウンロードし、提供元を確認してください。複数の身元情報を混在させたくない場合は、専用のOS/アプリプロファイルを使用してください。
+2. コンテキストに合った表示名と画像を使い、**ローカル**プロフィールを作成してください。バックアップなしでアプリを削除すると、プロフィールと接続が失われることがあります。
+3. 初回起動時に、通知モードを慎重に選択してください。即時のモバイルプッシュ通知により、Apple/Googleのインフラに追加のメタデータが露出する可能性があります。
+4. 連絡先ごとに、一度限りの招待リンクを作成してください。認証済みの経路で受け渡してください。有効な招待リンクを入手した人は誰でも、利用を試みる可能性があります。
+5. 接続後、連絡先の詳細を開き、対面または独立した認証済みの経路でセキュリティコードを照合してください。<sup>[[4]](#references)</sup>
+6. 対応している場合は、無関係なグループ間で同じプロフィールを使い回さず、グループごとにインコグニートプロフィールを使用してください。
+7. ローカルネットワークやサーバーに直接のIPアドレスを知られたくない場合は、クライアントが対応するTorトランスポートを設定してください。変更後に接続を確認し、非対応のシステムプロキシを無理に適用しないでください。
+8. 配信確認、リンクのプレビュー、通話、自動ダウンロード、データベースのエクスポート／バックアップを確認します。それぞれがメタデータやエンドポイントの露出に影響します。
+9. 予備の隔離された端末で復元をテストし、稼働中のプロファイル状態を複製して同時に実行しないでください。プロジェクトは、複製したコピーを同時に使うと会話に支障が生じる可能性があると警告しています。
 
-グローバルなidentifierがないからといって、contactがcontent、profile reuse、invitation delivery、タイミング、social graphを通じてユーザーを特定できなくなるわけではありません。
+グローバル識別子がなくても、コンテンツ、プロフィールの使い回し、招待の送信、タイミング、ソーシャルグラフを通じて、連絡先にユーザーを特定される可能性があります。
 
-## Briar: 直接的で妨害に強いメッセージング
+## <span class="translation-source-anchor" id="briar-direct-and-disruption-resistant-messaging"></span>Briar：直接通信と妨害への耐性を備えたメッセージング
 
-Briarはdevice間で直接同期し、オンライン時はTorを、ローカルで障害が発生している場合はBluetooth/Wi-Fiを使用します。公式のthreat modelは短距離無線に対する攻撃者の監視を限定的なものと想定しているため、local wirelessは不可視ではありません。<sup>[[5]](#references)</sup>
+Briarは、オンライン時にはTor経由で、また地域的な通信障害時にはBluetooth／Wi-Fi経由で、端末間で直接同期します。公式の脅威モデルでは、近距離無線に対する敵対的な監視は限定的であると想定しているため、ローカル無線通信は見えないわけではありません。<sup>[[5]](#references)</sup>
 
-### ワークフロー
+### <span class="translation-source-anchor" id="workflow-2"></span>ワークフロー
 
-1. 公式のBriar distributionからインストールし、package sourceを検証します。最新のsecurity updatesが適用された対応済みAndroid deviceを使用します。
-2. 固有のcontext nicknameと強力なpasswordでlocal accountを作成します。password-reset pathはないため、unlock secretを復元できることをテストします。
-3. 可能な場合は、互いのQR codeをスキャンして対面でcontactsを追加します。これによりcontactが認証され、相関可能なchannelを通じてlinkを送信せずに済みます。
-4. connectivity settingsで必要なtransportのみを有効にします。Tor/Internet、Wi-Fi、Bluetoothのいずれか、または複数を選択します。不要なlocal radiosは無効にします。
-5. 非同期deliveryには、専用の電源接続されたdevice上でBriar Mailboxを評価します。message serverと同様に、inventoryを作成し物理的に保護します。
-6. Internetが利用可能な状態で無害なtestを送信し、その後、所有者が認可した場所でInternetを無効にして、計画した障害時の経路をテストします。
-7. Android backups、notification previews、screenshots、exported contentを確認します。endpointがunlockまたはcompromiseされた場合、local encrypted storageも公開されます。
-8. 紛失したcontacts/devicesを削除し、物理的な管理権限またはaccount passwordが侵害された場合はcontext全体を廃止します。
+1. Briarは公式の配布元からインストールし、パッケージの入手元を確認します。セキュリティ更新が最新の、サポート対象Android端末を使用してください。
+2. 固有の文脈に合ったニックネームと強力なパスワードを使って、ローカルアカウントを作成します。パスワードをリセットする方法はありません。ロック解除用の秘密情報を復元できることを確認してください。
+3. 可能であれば、互いのQRコードをスキャンして対面で連絡先を追加します。これにより連絡先を認証でき、相関付けられる可能性のある経路でリンクを送る必要がなくなります。
+4. 接続設定では、必要な通信方式だけを有効にします。Tor／インターネット、Wi-Fi、Bluetoothのいずれか、または複数を選びます。必要がないときはローカル無線を無効にしてください。
+5. 非同期配信には、専用の常時給電端末でBriar Mailboxを使用することを検討します。メッセージサーバーと同様に、所在を把握し、物理的に保護してください。
+6. インターネット接続がある状態で問題のないテストメッセージを送り、次に、所有者の許可を得た場所でインターネットを無効にして、予定している通信障害時の手順をテストします。
+7. Androidのバックアップ、通知のプレビュー、スクリーンショット、エクスポートしたコンテンツを確認してください。端末のロックが解除された場合や侵害された場合、ローカルの暗号化ストレージも露出します。
+8. 連絡先や端末を紛失した場合は削除し、物理的な管理権限またはアカウントのパスワードが侵害された場合は、その文脈全体の利用を終了してください。
 
-## OnionShare: 直接的な一時転送
+## <span class="translation-source-anchor" id="onionshare-direct-temporary-transfer"></span>OnionShare：一時的な直接転送
 
-OnionShareはsender/receiverのcomputer上でonion serviceを実行します。ファイルはstorage providerにuploadされず、trafficはTor内部でend-to-end encryptedされます。<sup>[[6]](#references)</sup> 完全なonion URLはbearer capabilityであり、保護する必要があります。
+OnionShareは送信者／受信者のコンピューター上でオニオンサービスを実行します。ファイルはストレージプロバイダーにアップロードされず、通信はTor内でエンドツーエンド暗号化されます。<sup>[[6]](#references)</sup>完全なオニオンURLは、それを所持する人にアクセス権を与えるため、保護する必要があります。
 
-### GUI file-sharingワークフロー
+### <span class="translation-source-anchor" id="gui-file-sharing-workflow"></span>GUIでのファイル共有手順
 
-1. 公式の署名済みdistributionからOnionShareをインストールし、recipient側にはTor Browserをインストールします。
-2. ファイルの**sanitized copies**を専用のstaging directoryに置きます。OnionShareに個人のhome directoryを指定しないでください。
-3. **Share Files**を開き、staged filesのみを追加します。private key/access protectionは有効のままにし、recipientが1人の場合は**Stop sharing after files have been sent**を有効にします。
-4. sharingを開始し、完全なonion URLをすでに認証済みのE2EE channelを通じて送信します。email、issue trackers、public chatsには貼り付けないでください。
-5. recipientはTor BrowserでURLを開き、senderとexpected filenames/sizeを確認してからdownloadします。
-6. ファイル自体がsecurity boundaryとなる場合は、integrityのために、事前に合意した、または別途配信したSHA-256 digestを双方で比較します。
-7. download後にOnionShareが停止したことを確認します。停止していない場合は手動で停止し、applicationを閉じます。
-8. retention policyに従ってstaged copyを削除し、意図しないfilename disclosureがないかOnionShareのhistory/log settingsを確認します。
+1. OnionShareは公式の署名済み配布版からインストールし、受信者側にはTor Browserをインストールします。
+2. ファイルの**サニタイズ済みコピー**を専用の一時保管ディレクトリに入れます。OnionShareに個人用ホームディレクトリを指定しないでください。
+3. **Share Files**を開き、一時保管したファイルだけを追加します。秘密鍵によるアクセス保護は有効のままにし、受信者が1人の場合は**ファイル送信後に共有を停止**も有効にしておきます。
+4. 共有を開始し、完全なオニオンURLを、すでに認証済みのE2EEチャネルで送信します。メール、課題管理システム、公開チャットに貼り付けないでください。
+5. 受信者はTor BrowserでURLを開き、送信者とファイル名／サイズが想定どおりであることを確認してからダウンロードします。
+6. ファイル自体がセキュリティ境界となる場合は、完全性を確認するため、事前に合意したSHA-256ダイジェスト、または別途送信されたSHA-256ダイジェストを双方で照合します。
+7. ダウンロード後にOnionShareが停止したことを確認します。停止していない場合は手動で停止し、アプリケーションを終了してください。
+8. 保持ポリシーに従ってステージング済みのコピーを削除し、意図しないファイル名の漏えいがないか、OnionShareの履歴／ログ設定を確認します。
 
-### CLIワークフロー
+### <span class="translation-source-anchor" id="cli-workflow"></span>CLIでのワークフロー
 
-公式CLIはpositional argumentsとしてfilesを受け付け、デフォルトでは1回のcompleted shareの後に停止します。公式CLI/Torがインストールされたhostでは:
+公式CLIではファイルを位置引数として指定でき、既定では共有が1回完了すると停止します。公式CLIとTorがインストールされたホストで、次のようにします。
+
 ```bash
 # Inspect the installed version and options first
 onionshare-cli --help
@@ -91,15 +94,17 @@ onionshare-cli --help
 # Share one sanitized file; stop after one hour even if unused
 onionshare-cli --auto-stop-timer 3600 ./staging/report-clean.pdf
 ```
-結果の完全な URL は安全に伝達してください。脅威モデル上、結果として生じる露出が明示的に必要でない限り、`--public`、`--no-autostop-sharing`、詳細なファイル名ログ、または永続化を追加しないでください。<sup>[[7]](#references)</sup>
 
-受信したドキュメントは敵対的なものとして扱ってください。identity-bearing host 上ではなく、使い捨て VM／Dangerzone-style renderer で開いてください。
+生成された完全なURLを安全な方法で送信します。脅威モデル上、その結果生じる露出が明示的に必要でない限り、`--public`、`--no-autostop-sharing`、詳細なファイル名ログ記録、永続化を追加しないでください。<sup>[[7]](#references)</sup>
 
-## `age` でファイルを個別に暗号化する
+受信した文書は悪意あるものとして扱います。身元と結び付くホストではなく、使い捨てVMやDangerzoneのようなレンダラーで開いてください。
 
-ストレージ／メールプロバイダーにオブジェクトを見られる可能性がある場合、転送手段に依存しない暗号化が役立ちます。ただし、送信者、受信者、サイズ、タイミング、ファイル名を隠すことはできません。これらは別途処理する必要があります。
+## <span class="translation-source-anchor" id="encrypt-a-file-independently-with-age"></span>`age`でファイルを個別に暗号化する
 
-### 受信者のセットアップ
+保存／メールサービスのプロバイダーにファイルを見られる可能性がある場合、転送手段に依存しない暗号化が役立ちます。ただし、送信者、受信者、サイズ、タイミング、ファイル名は、それぞれ別途対処しない限り秘匿されません。
+
+### <span class="translation-source-anchor" id="recipient-setup"></span>受信者の設定
+
 ```bash
 # Creates a secret identity file; protect its permissions and backup
 age-keygen -o recipient-identity.txt
@@ -107,21 +112,27 @@ age-keygen -o recipient-identity.txt
 # Derive a public recipient file safe to share
 age-keygen -y recipient-identity.txt > recipient-public.txt
 ```
-公開受信者文字列を別のチャネルで認証します。その後、送信者は次を実行します：
+
+公開受信者文字列を別のチャネルで認証します。その後、送信者は次を実行します。
+
 ```bash
 age -R recipient-public.txt -o package.tar.age package.tar
 ```
-受信者は新しいパスに復号します：
+
+受信者は新しいパスに復号します。
+
 ```bash
 age --decrypt -i recipient-identity.txt -o package-restored.tar package.tar.age
 ```
-公式 CLI は、`-o` が既存の出力を上書きすることを警告しているため、新しいディレクトリを使用し、移動する前に digest/content を検証してください。<sup>[[8]](#references)</sup> ciphertext と一緒に identity file を送信しないでください。
 
-## 再現可能な file-sanitization pipeline
+公式CLIは、`-o`を指定すると既存の出力が上書きされると警告しています。そのため、新しいディレクトリを使い、移動する前にダイジェスト／内容を検証してください。<sup>[[8]](#references)</sup> 身元ファイルを暗号文と一緒に送信してはいけません。
 
-Metadata の除去方法は format 固有です。authenticity、forensics、または chain of custody が重要な場合は、暗号化された original を保持し、copy に対して操作してください。
+## <span class="translation-source-anchor" id="reproducible-file-sanitization-pipeline"></span>再現可能なファイルサニタイズの手順
 
-### JPEG の例
+メタデータの除去方法はファイル形式によって異なります。真正性、フォレンジック、または証拠保全の連鎖が重要な場合は、暗号化されたオリジナルを保持し、コピーを使って作業してください。
+
+### <span class="translation-source-anchor" id="jpeg-example"></span>JPEGの例
+
 ```bash
 mkdir -p ./clean
 
@@ -135,58 +146,61 @@ exiftool -all= --icc_profile:all -tagsfromfile @ -colorspacetags \
 # Re-inspect the output
 exiftool -a -u -g1 ./clean/photo.jpg
 ```
-これは ExifTool のより安全な JPEG ガイダンスに従ったものです。すべてのタグを無差別に削除すると、色の情報まで削除される可能性があります。<sup>[[9]](#references)</sup> その後、顔、反射、画面、ランドマーク、固有の損傷やノイズのパターンがないか、ピクセルを目視で検査します。
 
-### Office/PDF ワークフロー
+これはExifToolのより安全なJPEGのガイダンスに沿っています。タグをすべて無差別に削除すると、色の情報まで削除される可能性があります。<sup>[[9]](#references)</sup> その後、顔、反射、画面、目印、固有の損傷やノイズのパターンがないか、ピクセルを目視で確認してください。
 
-1. 編集可能なオリジナルは暗号化し、公開環境から切り離してオフラインで保管します。
-2. 作成アプリケーションで、コメント、変更履歴、非表示のスライドやシート、埋め込みファイル、個人用テンプレート、ドキュメントのプロパティを削除します。
-3. 専用のクリーンなプロファイルから新しい PDF をエクスポートします。クラウドプリンターに「印刷」しないでください。
-4. フォーマット対応ツールと、使い捨てのビジュアルレンダラーの両方で検査します。
+### <span class="translation-source-anchor" id="officepdf-workflow"></span>Office／PDFの手順
+
+1. 編集可能なオリジナルは暗号化し、公開作業の環境から切り離してオフラインで保管します。
+2. 作成に使用したアプリケーションで、コメント、変更履歴、非表示のスライド／シート、埋め込みファイル、個人用テンプレート、文書プロパティを削除します。
+3. 専用のクリーンなプロファイルから新しいPDFを書き出します。クラウドプリンターへの「印刷」はしないでください。
+4. 形式に対応したツールと使い捨てのビジュアルレンダラーの両方で確認します。
+
 ```bash
 exiftool -a -u -g1 ./clean/report.pdf
 pdfinfo ./clean/report.pdf
 ```
-5. レンダリングされた出力で、名前、パス、メールアドレス、リビジョンテキストを検索します。Rasterization によってアクティブな構造を除去できる場合がありますが、アクセシビリティや検索性が損なわれ、表示されるコンテンツや文体は除去されません。
-6. 最終 artifact を hash 化し、そのコピー**のみ**を publication compartment 経由で転送します。
 
-## Privacy Pass: service designers 向けの匿名 authorization
+5. レンダリングした出力を検索し、氏名、パス、メールアドレス、改訂履歴のテキストがないか確認します。ラスタライズによってアクティブな構造は除去できますが、アクセシビリティや検索性が損なわれ、表示されている内容や文体は除去されません。
+6. 最終成果物のハッシュを計算し、そのコピー**のみ**を公開用コンパートメント経由で転送します。
 
-Privacy Pass は token の**発行**と**redeem**を分離します。origin は、client が issuer に承認された token を保有していることを知ることはできますが、client が具体的にどの発行処理を行ったかを知ることはできません。token の再利用、固有の metadata、タイミング、または collusion によって、linkability が再び生じる可能性があります。<sup>[[10]](#references)</sup>
+## <span class="translation-source-anchor" id="privacy-pass-anonymous-authorization-for-service-designers"></span>Privacy Pass：サービス設計者のための匿名認可
 
-安全な deployment パターン:
+Privacy Passはトークンの**発行**と**利用**を分離します。オリジンは、クライアントが発行者に承認されたトークンを持っていることを知ることができますが、そのクライアントが具体的にどのような発行処理を行ったかは知りません。トークンの再利用、一意なメタデータ、タイミング、または共謀によって、再びリンク可能になることがあります。<sup>[[10]](#references)</sup>
 
-1. token が証明する statement（例: rate-limit の eligibility）を定義し、隠れた global identity は定義しません。
-2. 標準化された architecture と issuance protocol を使用し、blind-signature cryptography をゼロから実装しないでください。
-3. 必要な property がそれを要求する場合、issuer/attester と origin の administration を分離します。
-4. public/private token metadata を最小限にし、anonymity set が十分に大きいことを確認します。
-5. 対応している場合は使用前に batch 発行を行い、発行時刻と redeem 時刻が単純に一致しないようにします。
-6. 各 token は一度だけ redeem し、origin-bound challenge を検証して、期限切れの token state を削除します。
-7. cookies、IP logging、application accounts によって token の privacy property がひそかに無効化されないようにします。
-8. timing、metadata、または固有の error を使って、issuer と origin の logs が管理下の発行イベントと redeem イベントを join できるかテストします。
+安全な導入パターン：
 
-Privacy Pass は application feature であり、ユーザーが任意の account に後付けできるものではありません。
+1. 隠れたグローバルな身元ではなく、トークンが証明する内容（たとえば、レート制限の対象となる資格）を定義する。
+2. 標準化されたアーキテクチャと発行プロトコルを使用し、ブラインド署名暗号を一から実装しない。
+3. 求める特性の実現に必要な場合は、発行者／証明者の管理とオリジンの管理を分離する。
+4. 公開・非公開のトークンメタデータを最小限にし、十分に大きな匿名性集合を確保する。
+5. 対応している場合は、使用前にトークンをまとめて発行し、発行時刻と利用時刻が容易に結び付かないようにする。
+6. 各トークンは一度だけ利用し、オリジンにひも付いたチャレンジを検証し、期限切れのトークン状態を削除する。
+7. Cookie、IPログ、アプリケーションアカウントによって、トークンのプライバシー特性が知らないうちに損なわれないようにする。
+8. 管理された発行・利用イベントについて、タイミング、メタデータ、一意なエラーなどを使って発行者側とオリジン側のログを突合できるかテストする。
 
-## Communications verification checklist
+Privacy Passはアプリケーションの機能であり、ユーザーが任意のアカウントに後付けできるものではない。
 
-- [ ] Contact/invitation/key が独立して authenticated されている。
-- [ ] Phone number、username、profile、group、contact-upload の exposure を把握している。
-- [ ] 直接 IP、relay、Tor、push-provider、local-radio の observers を列挙している。
-- [ ] Notification previews、wearables、linked desktops、backups をテストしている。
-- [ ] Files を sanitized し、必要に応じて encrypted 化し、disposable context で開いた。
-- [ ] Recovery が、無関係な identities を bridge せずに機能する。
-- [ ] Logs、history、temporary share services に shutdown/retention rule がある。
+## <span class="translation-source-anchor" id="communications-verification-checklist"></span>コミュニケーションの確認チェックリスト
+
+- [ ] 連絡先／招待／鍵を独立した方法で認証した。
+- [ ] 電話番号、ユーザー名、プロフィール、グループ、連絡先アップロードによる情報露出を把握している。
+- [ ] 直接接続時のIP、リレー、Tor、プッシュ通知プロバイダー、近距離無線の監視者を洗い出した。
+- [ ] 通知のプレビュー、ウェアラブル端末、リンク済みデスクトップ、バックアップをテストした。
+- [ ] ファイルを無害化し、必要に応じて暗号化したうえで、使い捨ての環境で開いた。
+- [ ] 無関係なIDを結び付けずに復旧できる。
+- [ ] ログ、履歴、一時的な共有サービスについて、停止／保持のルールを定めている。
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [Signal — Phone Number Privacy と Usernames](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
-- [2] [Signal — Sealed Sender](https://signal.org/blog/sealed-sender/)
-- [3] [SimpleX — Privacy Policy と Conditions of Use](https://simplex.chat/privacy/) and [Protocol design](https://simplex.chat/docs/simplex.html)
-- [4] [SimpleX — Privacy と security guide](https://simplex.chat/docs/guide/privacy-security.html)
-- [5] [Briar — 仕組み](https://briarproject.org/how-it-works/) and [Quick Start](https://briarproject.org/quick-start/)
-- [6] [OnionShare — Security Design](https://docs.onionshare.org/2.6/en/security.html)
-- [7] [OnionShare 2.6.3 — Advanced Usage と CLI](https://docs.onionshare.org/2.6.3/en/advanced.html)
-- [8] [`age` — 公式 CLI と usage](https://github.com/FiloSottile/age)
-- [9] [ExifTool FAQ — metadata の安全な削除](https://exiftool.org/faq.html#Q32)
-- [10] [RFC 9576 — Privacy Pass Architecture](https://www.rfc-editor.org/rfc/rfc9576.html), [RFC 9577 — HTTP Authentication](https://www.rfc-editor.org/rfc/rfc9577.html), and [RFC 9578 — Issuance Protocols](https://www.rfc-editor.org/rfc/rfc9578.html)
+- [1] [Signal — 電話番号のプライバシーとユーザー名](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
+- [2] [Signal — 封印された送信者](https://signal.org/blog/sealed-sender/)
+- [3] [SimpleX — プライバシーポリシーと利用条件](https://simplex.chat/privacy/)および[プロトコル設計](https://simplex.chat/docs/simplex.html)
+- [4] [SimpleX — プライバシーとセキュリティのガイド](https://simplex.chat/docs/guide/privacy-security.html)
+- [5] [Briar — 仕組み](https://briarproject.org/how-it-works/)および[クイックスタート](https://briarproject.org/quick-start/)
+- [6] [OnionShare — セキュリティ設計](https://docs.onionshare.org/2.6/en/security.html)
+- [7] [OnionShare 2.6.3 — 高度な使い方とCLI](https://docs.onionshare.org/2.6.3/en/advanced.html)
+- [8] [`age` — 公式CLIと使い方](https://github.com/FiloSottile/age)
+- [9] [ExifTool FAQ — メタデータを安全に削除する](https://exiftool.org/faq.html#Q32)
+- [10] [RFC 9576 — Privacy Passのアーキテクチャ](https://www.rfc-editor.org/rfc/rfc9576.html), [RFC 9577 — HTTP認証](https://www.rfc-editor.org/rfc/rfc9577.html), および [RFC 9578 — 発行プロトコル](https://www.rfc-editor.org/rfc/rfc9578.html)
 {{#include ../banners/hacktricks-training.md}}

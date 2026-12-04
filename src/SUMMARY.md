@@ -121,8 +121,8 @@
   - [Pyscript](generic-methodologies-and-resources/python/pyscript.md)
   - [Webリクエスト](generic-methodologies-and-resources/python/web-requests.md)
   - [Pythonの基礎](generic-methodologies-and-resources/python/basic-python.md)
-- [メッセージングプロトコルに対するサイドチャネル攻撃](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
-  - [WhatsApp事前鍵バンドルのサイドチャネル](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
+- [E2EEメッセンジャーの配信確認通知タイミングのサイドチャネル](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
+- [WhatsAppのプレキー・バンドル補充サイドチャネル](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
 - [脅威モデリング](generic-methodologies-and-resources/threat-modeling.md)
 - [Luaサンドボックスの脱出](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
