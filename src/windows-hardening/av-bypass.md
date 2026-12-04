@@ -1568,7 +1568,7 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [1] [Προηγμένες τεχνικές αποφυγής εντοπισμού: ακριβής αντικατάσταση μονάδων](https://medium.com/@toneillcodes/advanced-evasion-tradecraft-precision-module-stomping-b51feb0978fe)
 - [2] [toneillcodes/windows-process-injection](https://github.com/toneillcodes/windows-process-injection)
 - [3] [Crystal Kit – ιστολόγιο](https://rastamouse.me/crystal-kit/)
-- [4] [Κιτ Κρυστάλλου – GitHub](https://github.com/rasta-mouse/Crystal-Kit)
+- [4] [rasta-mouse/Crystal-Kit](https://github.com/rasta-mouse/Crystal-Kit)
 - [5] [Elastic – Στοίβες κλήσεων: τέλος στα δωρεάν περάσματα για κακόβουλο λογισμικό](https://www.elastic.co/security-labs/call-stacks-no-more-free-passes-for-malware)
 - [6] [Crystal Palace – τεκμηρίωση](https://tradecraftgarden.org/docs.html)
 - [7] [simplehook – δείγμα](https://tradecraftgarden.org/simplehook.html)
