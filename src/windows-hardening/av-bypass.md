@@ -1568,7 +1568,7 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [1] [고급 회피 기법: 정밀 모듈 스톰핑](https://medium.com/@toneillcodes/advanced-evasion-tradecraft-precision-module-stomping-b51feb0978fe)
 - [2] [toneillcodes/windows-process-injection](https://github.com/toneillcodes/windows-process-injection)
 - [3] [Crystal Kit – 블로그](https://rastamouse.me/crystal-kit/)
-- [4] [크리스털 키트 – GitHub](https://github.com/rasta-mouse/Crystal-Kit)
+- [4] [rasta-mouse/Crystal-Kit](https://github.com/rasta-mouse/Crystal-Kit)
 - [5] [Elastic – 콜 스택: 더는 멀웨어에 봐주지 않는다](https://www.elastic.co/security-labs/call-stacks-no-more-free-passes-for-malware)
 - [6] [Crystal Palace – 문서](https://tradecraftgarden.org/docs.html)
 - [7] [simplehook – 샘플](https://tradecraftgarden.org/simplehook.html)
