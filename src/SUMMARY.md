@@ -121,8 +121,8 @@
   - [Pyscript](generic-methodologies-and-resources/python/pyscript.md)
   - [Requisições Web](generic-methodologies-and-resources/python/web-requests.md)
   - [Fundamentos de Python](generic-methodologies-and-resources/python/basic-python.md)
-- [Ataques de canal lateral a protocolos de mensagens](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
-  - [Canal lateral do pacote de pré-chaves do WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
+- [Canais laterais de temporização dos recibos de entrega do mensageiro E2EE](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
+- [Canal lateral de reabastecimento do pacote de pré-chaves do WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
 - [Modelagem de ameaças](generic-methodologies-and-resources/threat-modeling.md)
 - [Escapada da sandbox do Lua](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
