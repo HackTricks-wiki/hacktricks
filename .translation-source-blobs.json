@@ -2,13 +2,15 @@
   "assumed_baseline": "8481cea2a23b5c7f8eaec13775164aee08e2db00",
   "schema": 1,
   "segment_outputs": {
+    "src/AI/AI-Models-RCE.md": "43012882dc7563c3faf4adfc3b623506284abe41",
     "src/generic-methodologies-and-resources/python/bypass-python-sandboxes/reportlab-xhtml2pdf-triple-brackets-expression-evaluation-rce-cve-2023-33733.md": "615928651473d90ee2757e6a6fab0e0b4a64c06c",
     "src/hardware-physical-access/radio-hacking/pentesting-ble-bluetooth-low-energy.md": "17455300ec470351093aacaa24c80ced4ba6c322",
     "src/network-services-pentesting/pentesting-voip/README.md": "31437ff12ec4d88a02731865e216d07922c5b0e8",
     "src/pentesting-web/deserialization/java-hessian-burlap-amf-deserialization.md": "46c59bec2e27ac86493fc324d771057cc4283588",
     "src/pentesting-web/websocket-attacks.md": "b614605a99ffd0e0652067c2e59016ed382242d7",
     "src/pentesting-web/xss-cross-site-scripting/dom-clobbering.md": "795bd3b84b3757eb8175d2db1f9c7885f80bc599",
-    "src/windows-hardening/av-bypass.md": "2923ac1aecbc27e7bb1c94944dd823e6e07972ec"
+    "src/windows-hardening/av-bypass.md": "2923ac1aecbc27e7bb1c94944dd823e6e07972ec",
+    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "70a7091fd0fde5baeb2bded2b3bb91cde884173b"
   },
   "sources": {
     "src/AI/AI-A2A-Protocol.md": "4dae38cc573abf77c99904f8e802fef5a4d51349",
@@ -16,6 +18,7 @@
     "src/AI/AI-Deep-Learning.md": "1f64791f6815873f1399b31f7054345131136bbd",
     "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "2df992d53aa9238623a3c0773e4f41e22dfe1bb0",
     "src/AI/AI-MCP-Servers.md": "ef4b0305aae05685996d5bf75fd523d1e8b6e372",
+    "src/AI/AI-Models-RCE.md": "6132218c1ba992c6782024fdfceda0dcaaabaf88",
     "src/AI/AI-Prompts.md": "850900eddbd58bd19af017b62488d3369c92ac67",
     "src/AI/AI-Reinforcement-Learning-Algorithms.md": "efad8d208faaa047170ae1d9a1387246445a26db",
     "src/AI/AI-Supervised-Learning-Algorithms.md": "38f08759a5aed06421cfb5c1136541da183c9012",
@@ -778,7 +781,7 @@
     "src/windows-hardening/windows-local-privilege-escalation/local-ntlm-reflection-via-smb-arbitrary-port.md": "3fefdaa1057b307ada4008b7d26718218feb0f24",
     "src/windows-hardening/windows-local-privilege-escalation/named-pipe-client-impersonation.md": "01a20efcfcc48c258e6164c6de247403872baa21",
     "src/windows-hardening/windows-local-privilege-escalation/notepad-plus-plus-plugin-autoload-persistence.md": "2aa045610adfb76bf618e89addb59db6bf5b93e3",
-    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "e8f2a3088a5857f60e0cb408f74bebfd8e57eec7",
+    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "71349a94de2a44fc96fd019a78b60d6c1aa63f35",
     "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-with-autorun-binaries.md": "fc549a4a4e0879833962bb43ba6dc064352147a3",
     "src/windows-hardening/windows-local-privilege-escalation/roguepotato-and-printspoofer.md": "0b24b51bb3967e924bd3a9e5b18c9e028fd1a4e2",
     "src/windows-hardening/windows-local-privilege-escalation/secure-desktop-accessibility-registry-propagation-regpwn.md": "d644adf7d999c79dd740b4587027dab45db68088",
