@@ -1568,7 +1568,7 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [1] [高度な回避技法：精密なモジュールストンピング](https://medium.com/@toneillcodes/advanced-evasion-tradecraft-precision-module-stomping-b51feb0978fe)
 - [2] [toneillcodes/windows-process-injection](https://github.com/toneillcodes/windows-process-injection)
 - [3] [Crystal Kit – ブログ](https://rastamouse.me/crystal-kit/)
-- [4] [クリスタルキット – GitHub](https://github.com/rasta-mouse/Crystal-Kit)
+- [4] [rasta-mouse/Crystal-Kit](https://github.com/rasta-mouse/Crystal-Kit)
 - [5] [Elastic – コールスタック：マルウェアにもう見逃しはない](https://www.elastic.co/security-labs/call-stacks-no-more-free-passes-for-malware)
 - [6] [Crystal Palace – ドキュメント](https://tradecraftgarden.org/docs.html)
 - [7] [simplehook – サンプル](https://tradecraftgarden.org/simplehook.html)
