@@ -141,7 +141,8 @@ class WorkflowActivityTests(unittest.TestCase):
 
 
 class MergeFlowTests(unittest.TestCase):
-    def run_flow(self, prs, *, snapshots=None, comments=None, target_number=None, max_merges=1, capacity=True):
+    def run_flow(self, prs, *, snapshots=None, comments=None, target_number=None, max_merges=1, capacity=True,
+                 checks=True):
         def items(endpoint):
             if "/pulls?" in endpoint:
                 return prs
@@ -157,6 +158,7 @@ class MergeFlowTests(unittest.TestCase):
             patch.object(merger, "gh_json", return_value=next((item for item in prs if item["number"] == target_number), None)),
             patch.object(merger, "merge_details", side_effect=snapshot),
             patch.object(merger, "translator_has_capacity", return_value=capacity),
+            patch.object(merger, "head_checks_pass", side_effect=checks if callable(checks) else lambda *_: checks),
             patch.object(merger, "merge_pr", return_value=True) as merge,
         ):
             count = merger.merge_approved("owner/book", max_merges=max_merges, target_number=target_number)
@@ -182,6 +184,7 @@ class MergeFlowTests(unittest.TestCase):
             contextlib.redirect_stdout(io.StringIO()),
             patch.object(merger, "api_items", side_effect=[[pr(1)], [comment()]]),
             patch.object(merger, "merge_details", return_value=details(1)),
+            patch.object(merger, "head_checks_pass", return_value=True),
             patch.object(merger, "translator_has_capacity", side_effect=RuntimeError("temporary API inconsistency")),
             patch.object(merger, "merge_pr") as merge,
         ):
@@ -238,6 +241,76 @@ class MergeFlowTests(unittest.TestCase):
             return SimpleNamespace(returncode=0 if supplied == "new-head" else 1, stderr="Head changed")
         with patch.object(merger.subprocess, "run", side_effect=server), contextlib.redirect_stdout(io.StringIO()):
             self.assertFalse(merger.merge_pr("owner/book", 1, "old-head"))
+
+
+    def test_failing_or_unverifiable_checks_skip_only_that_pr(self):
+        def checks(repo, head):
+            if head == "head-1":
+                raise RuntimeError("API unavailable")
+            return head == "head-3"
+        count, merge = self.run_flow([pr(1), pr(2), pr(3)], checks=checks)
+        self.assertEqual(count, 1)
+        merge.assert_called_once_with("owner/book", 3, "head-3")
+
+    def test_checks_are_read_for_the_head_that_is_merged(self):
+        seen = []
+        count, merge = self.run_flow([pr(1)], checks=lambda repo, head: seen.append(head) or True)
+        self.assertEqual(seen, ["head-1"])
+        merge.assert_called_once_with("owner/book", 1, "head-1")
+
+
+def check(name, status="completed", conclusion="success"):
+    return {"name": name, "status": status, "conclusion": conclusion if status == "completed" else None}
+
+
+class HeadCheckTests(unittest.TestCase):
+    def gate(self, runs, statuses=(), state="success"):
+        def response(arguments):
+            if arguments[-1].endswith("/status"):
+                return {"state": state if statuses else "pending", "statuses": list(statuses)}
+            self.assertIn("/commits/abc123/check-runs?filter=latest", arguments[-1])
+            return [{"total_count": len(runs), "check_runs": runs}]
+        output = io.StringIO()
+        with patch.object(merger, "gh_json", side_effect=response), contextlib.redirect_stdout(output):
+            result = merger.head_checks_pass("owner/book", "abc123")
+        return result, output.getvalue()
+
+    def test_passed_validation_and_skipped_downstream_jobs_can_merge(self):
+        runs = [check("signal"), check("Validate translation tools"),
+                check("Translate (zh)", conclusion="skipped"), check("Audit", conclusion="neutral")]
+        self.assertEqual(self.gate(runs)[0], True)
+
+    def test_running_validation_defers(self):
+        result, output = self.gate([check("signal"), check("Validate translation tools", status="in_progress")])
+        self.assertFalse(result)
+        self.assertIn("still running", output)
+        self.assertFalse(self.gate([check("signal"), check("Validate translation tools", status="queued")])[0])
+
+    def test_failed_cancelled_or_timed_out_validation_defers(self):
+        for conclusion in ("failure", "cancelled", "timed_out", "action_required", "startup_failure", "stale"):
+            with self.subTest(conclusion=conclusion):
+                result, output = self.gate([check("signal"), check("Validate translation tools", conclusion=conclusion)])
+                self.assertFalse(result)
+                self.assertIn("did not pass", output)
+
+    def test_no_checks_yet_or_only_skipped_checks_defer(self):
+        self.assertFalse(self.gate([])[0])
+        self.assertFalse(self.gate([check("Translate (zh)", conclusion="skipped")])[0])
+
+    def test_commit_statuses_must_also_pass(self):
+        self.assertTrue(self.gate([check("signal")], statuses=[{"state": "success"}])[0])
+        self.assertFalse(self.gate([check("signal")], statuses=[{"state": "pending"}], state="pending")[0])
+        self.assertFalse(self.gate([check("signal")], statuses=[{"state": "failure"}], state="failure")[0])
+
+    def test_malformed_api_results_raise_instead_of_passing(self):
+        for pages in ([{"total_count": 1}], [["not a page"]], {"check_runs": []}):
+            with self.subTest(pages=pages), patch.object(merger, "gh_json", return_value=pages):
+                with self.assertRaises(RuntimeError):
+                    merger.head_checks_pass("owner/book", "abc123")
+        def bad_status(arguments):
+            return {"state": "success"} if arguments[-1].endswith("/status") else [{"check_runs": [check("signal")]}]
+        with patch.object(merger, "gh_json", side_effect=bad_status), self.assertRaises(RuntimeError):
+            merger.head_checks_pass("owner/book", "abc123")
 
 
 if __name__ == "__main__":

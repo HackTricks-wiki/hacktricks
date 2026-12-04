@@ -12,6 +12,9 @@ from pathlib import Path
 AUTHORIZED_USER = "carlospolop"
 WORKFLOW_NAME = "Auto Merge Approved PRs"
 TRANSLATOR_WAITING_STATUSES = ("queued", "waiting", "pending", "requested")
+# A skipped job is a job whose condition did not apply to this PR, and a
+# neutral check reports information only. Every other conclusion blocks.
+PASSING_CONCLUSIONS = ("success", "skipped", "neutral")
 
 
 def is_merge_comment(comment):
@@ -110,6 +113,45 @@ def translator_has_capacity(repo):
     return True
 
 
+def head_checks_pass(repo, head_sha):
+    """Allow a merge only when every check on the exact head commit passed.
+
+    A "merge" comment can arrive before the checks of a new push finish, so
+    the approval alone is not enough. Checks that are still running, failed,
+    or not created yet defer the merge. The merger runs again when a check
+    workflow completes, so a deferred PR is picked up later.
+    """
+    runs = []
+    for page in api_pages(f"repos/{repo}/commits/{head_sha}/check-runs?filter=latest&per_page=100"):
+        listed = page.get("check_runs") if isinstance(page, dict) else None
+        if not isinstance(listed, list):
+            raise RuntimeError("Expected check runs in GitHub API results")
+        runs.extend(listed)
+    status = gh_json(["api", f"repos/{repo}/commits/{head_sha}/status"])
+    statuses = status.get("statuses") if isinstance(status, dict) else None
+    if not isinstance(statuses, list):
+        raise RuntimeError("Expected commit statuses in GitHub API results")
+
+    pending = sorted(str(run.get("name")) for run in runs if run.get("status") != "completed")
+    failed = sorted(
+        f"{run.get('name')}={run.get('conclusion')}"
+        for run in runs
+        if run.get("status") == "completed" and run.get("conclusion") not in PASSING_CONCLUSIONS
+    )
+    if statuses and status.get("state") != "success":
+        failed.append(f"commit status={status.get('state')}")
+    if pending:
+        print(f"Checks still running on {head_sha[:12]}: {', '.join(pending)}; deferring merge.", flush=True)
+        return False
+    if failed:
+        print(f"Checks did not pass on {head_sha[:12]}: {', '.join(failed)}; deferring merge.", flush=True)
+        return False
+    if not any(run.get("conclusion") == "success" for run in runs):
+        print(f"No successful check on {head_sha[:12]} yet; deferring merge.", flush=True)
+        return False
+    return True
+
+
 def approved_by_title(pr):
     return (
         pr.get("user", {}).get("login") == AUTHORIZED_USER
@@ -168,6 +210,13 @@ def merge_approved(repo, max_merges=1, target_number=None):
             continue
         if details["mergeable"] == "UNKNOWN":
             print(f"GitHub has not calculated PR #{number}'s mergeability; checking with the server-side merge operation.", flush=True)
+        try:
+            checks_pass = head_checks_pass(repo, details["headRefOid"])
+        except RuntimeError as error:
+            print(f"Cannot verify PR #{number}'s checks; deferring merge: {error}", flush=True)
+            continue
+        if not checks_pass:
+            continue
         try:
             capacity = translator_has_capacity(repo)
         except RuntimeError as error:
