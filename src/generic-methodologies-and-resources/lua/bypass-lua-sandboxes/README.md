@@ -1,18 +1,19 @@
-# Lua sandbox'larını aşma (embedded VM'ler, game client'ları)
+# <span class="translation-source-anchor" id="bypass-lua-sandboxes-embedded-vms-game-clients"></span>Lua korumalı alanlarını aşma (gömülü VM'ler, oyun istemcileri)
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-Bu sayfa, uygulamalara (özellikle game client'larına, plugin'lere veya uygulama içi scripting engine'lerine) gömülü Lua "sandbox"larını enumerate etmek ve bunlardan çıkmak için pratik teknikleri bir araya getirir. Birçok engine kısıtlı bir Lua environment'ı sunar, ancak arbitrary command execution'ı veya bytecode loader'lar açığa çıktığında native memory corruption'ı mümkün kılan güçlü global'leri erişilebilir bırakır.
+Bu sayfada uygulamalara (özellikle oyun istemcilerine, eklentilere veya uygulama içi betik motorlarına) gömülü Lua “korumalı alanlarını” listeleyip aşmaya yönelik pratik teknikler derlenmiştir. Birçok motor kısıtlı bir Lua ortamı sunar, ancak keyfî komut yürütülmesine, hatta bayt kodu yükleyicileri açıksa yerel bellek bozulmasına olanak tanıyan güçlü global değişkenleri erişilebilir bırakır.
 
 Temel fikirler:
-- VM'yi bilinmeyen bir environment olarak ele alın: _G'yi enumerate edin ve hangi tehlikeli primitive'lere erişilebildiğini keşfedin.
-- stdout/print engellendiğinde, sonuçları gözlemlemek için VM içindeki herhangi bir UI/IPC channel'ını output sink olarak kötüye kullanın.
-- io/os açığa çıkmışsa genellikle doğrudan command execution elde edersiniz (io.popen, os.execute).
-- load/loadstring/loadfile açığa çıkmışsa, hazırlanmış Lua bytecode'u çalıştırmak bazı sürümlerde memory safety'yi aşabilir (≤5.1 verifier'ları bypass edilebilir; 5.2 verifier'ı kaldırdı) ve gelişmiş exploitation'a olanak sağlar.
+- VM'yi bilinmeyen bir ortam olarak ele alın: _G'yi listeleyin ve hangi tehlikeli temel işlevlere erişilebildiğini keşfedin.
+- stdout/print engellendiğinde, sonuçları gözlemlemek için VM içindeki tüm UI/IPC kanallarını çıktı hedefi olarak kullanın.
+- io/os açıksa, genellikle doğrudan komut yürütme olanağına sahip olursunuz (io.popen, os.execute).
+- load/loadstring/loadfile açıksa, hazırlanmış Lua bayt kodunu yürütmek bazı sürümlerde bellek güvenliğini aşabilir (≤5.1 sürümlerinde doğrulayıcı aşılabilir; 5.2'de doğrulayıcı kaldırılmıştır) ve gelişmiş istismarlara olanak tanır.
 
-## Sandbox environment'ını enumerate etme
+## <span class="translation-source-anchor" id="enumerate-the-sandboxed-environment"></span>Korumalı alan ortamını listeleyin
 
-- Erişilebilir table/function'ların envanterini çıkarmak için global environment'ı dump edin:
+- Erişilebilir tablo ve işlevleri envanterlemek için global ortamın dökümünü alın:
+
 ```lua
 -- Minimal _G dumper for any Lua sandbox with some output primitive `out`
 local function dump_globals(out)
@@ -22,7 +23,9 @@ local function dump_globals(out)
   end
 end
 ```
-- print() mevcut değilse, in-VM kanallarını yeniden kullanın. Bir MMO housing script VM'inde chat output yalnızca bir sound çağrısından sonra çalışıyordu; aşağıdaki yöntem güvenilir bir output function oluşturur:<sup>[[1]](#references)</sup>
+
+- print() yoksa VM içindeki kanalları başka amaçla kullanın. Örnek: ses çağrısından sonra sohbet çıktısının çalıştığı bir MMO konut betiği VM'sinde, aşağıdaki kod güvenilir bir çıktı işlevi oluşturur:<sup>[[1]](#references)</sup>
+
 ```lua
 -- Build an output channel using in-game primitives
 local function ButlerOut(label)
@@ -39,11 +42,13 @@ function OnMenu(menuNum)
   dump_globals(out)
 end
 ```
-Bu deseni hedefinize genelleyin: string kabul eden herhangi bir textbox, toast, logger veya UI callback'i reconnaissance için stdout işlevi görebilir.
 
-## io/os expose ediliyorsa doğrudan command execution
+Bu kalıbı hedefinize uyarlayın: dizeleri kabul eden tüm metin kutuları, bildirimler, günlük kaydediciler veya UI geri çağrıları keşif sırasında stdout görevi görebilir.
 
-Sandbox hâlâ io veya os standard libraries'lerini expose ediyorsa, muhtemelen anında command execution elde edersiniz:
+## <span class="translation-source-anchor" id="direct-command-execution-if-ioos-is-exposed"></span>io/os açıksa doğrudan komut yürütme
+
+Korumalı alan hâlâ standart io veya os kitaplıklarını sunuyorsa, büyük olasılıkla doğrudan komut yürütebilirsiniz:
+
 ```lua
 -- Windows example
 io.popen("calc.exe")
@@ -52,33 +57,37 @@ io.popen("calc.exe")
 os.execute("/usr/bin/id")
 io.popen("/bin/sh -c 'id'")
 ```
-Notlar:
 
-- Çalıştırma client process içinde gerçekleşir; harici debugger'ları engelleyen birçok anti-cheat/antidebug katmanı, in-VM process creation işlemini engelleyemez.
-- Ayrıca şunları da kontrol edin: package.loadlib (arbitrary DLL/.so loading), native modules ile require, LuaJIT'in ffi'si (mevcutsa) ve debug library (VM içinde privileges yükseltebilir).
+Notes:
 
-## auto-run callbacks üzerinden zero-click triggers
+- Yürütme istemci sürecinin içinde gerçekleşir; harici hata ayıklayıcıları engelleyen birçok anti-hile/anti-hata ayıklama katmanı, VM içinde süreç oluşturulmasını önleyemez.
+- Şunları da kontrol edin: package.loadlib (herhangi bir DLL/.so dosyasını yükleme), yerel modüllerle require, LuaJIT'in ffi'si (varsa) ve debug kitaplığı (VM içindeki ayrıcalıkları yükseltebilir).
 
-Host application client'lara script gönderiyorsa ve VM auto-run hooks'larını (ör. OnInit/OnLoad/OnEnter) açığa çıkarıyorsa, script yüklenir yüklenmez drive-by compromise gerçekleştirmek için payload'ınızı buraya yerleştirin:<sup>[[1]](#references)</sup>
+## <span class="translation-source-anchor" id="zero-click-triggers-via-auto-run-callbacks"></span>Otomatik çalıştırma geri çağrılarıyla sıfır tıklamalı tetikleme
+
+Ana uygulama istemcilere betik gönderiyorsa ve VM otomatik çalıştırma kancaları (örn. OnInit/OnLoad/OnEnter) sunuyorsa, betik yüklenir yüklenmez fırsatçı biçimde sistemin ele geçirilmesi için yükünüzü bu kancalara yerleştirin:<sup>[[1]](#references)</sup>
+
 ```lua
 function OnInit()
   io.popen("calc.exe") -- or any command
 end
 ```
-Herhangi bir eşdeğer callback (OnLoad, OnEnter vb.), script'ler istemciye otomatik olarak iletilip çalıştırıldığında bu tekniği genelleştirir.
 
-## Recon sırasında aranacak tehlikeli primitive'ler
+Betikler istemciye iletilip otomatik olarak yürütüldüğünde, eşdeğer tüm geri çağrılar (OnLoad, OnEnter vb.) bu tekniğe uyarlanabilir.
 
-_G enumeration sırasında özellikle şunları arayın:
-- io, os: io.popen, os.execute, file I/O, env access.
-- load, loadstring, loadfile, dofile: source veya bytecode çalıştırır; güvenilmeyen bytecode yüklemeyi destekler.
-- package, package.loadlib, require: dynamic library loading ve module surface.
-- debug: setfenv/getfenv (≤5.1), getupvalue/setupvalue, getinfo ve hooks.
-- LuaJIT-only: native code'u doğrudan çağırmak için ffi.cdef, ffi.load.
+## <span class="translation-source-anchor" id="dangerous-primitives-to-hunt-during-recon"></span>Keşif sırasında aranacak tehlikeli temel işlevler
 
-Ulaşılabiliyorsa minimal kullanım örnekleri:
+_G listelemesi sırasında özellikle şunları arayın:
+- io, os: io.popen, os.execute, dosya G/Ç'si, ortam erişimi.
+- load, loadstring, loadfile, dofile: kaynak kodu veya bayt kodu yürütür; güvenilmeyen bayt kodunun yüklenmesini destekler.
+- package, package.loadlib, require: dinamik kitaplık yükleme ve modül yüzeyi.
+- hata ayıklama: setfenv/getfenv (≤5.1), getupvalue/setupvalue, getinfo ve kancalar.
+- Yalnızca LuaJIT: Yerel kodu doğrudan çağırmak için ffi.cdef, ffi.load.
 
-Lua'nın loader API'si sürümler arasında değişmiştir: Lua 5.1'de `load`, bir reader function'dan okur ve `loadstring` bir string'den okur; Lua 5.2'nin `load` fonksiyonu bir string veya reader function kabul eder ve `loadstring`, eşdeğeri olarak deprecated edilmiştir.<sup>[[5]](#references)[[6]](#references)</sup>
+Asgari kullanım örnekleri (erişilebiliyorsa):
+
+Lua'nın yükleyici API'si sürümler arasında değişmiştir: Lua 5.1'de `load` bir okuyucu işlevinden, `loadstring` ise bir dizgeden okur; Lua 5.2'nin `load` işlevi bir dizgeyi veya okuyucu işlevini kabul eder ve eşdeğeri olan `loadstring` kullanımdan kaldırılmıştır.<sup>[[5]](#references)[[6]](#references)</sup>
+
 ```lua
 -- Lua 5.2+ source loader; Lua 5.1 use loadstring("return 1+1")
 local f = load("return 1+1")
@@ -93,28 +102,29 @@ print(g())
 local mylib = package.loadlib("./libfoo.so", "luaopen_foo")
 local foo = mylib()
 ```
-## İsteğe bağlı escalation: Lua bytecode loaders'ı kötüye kullanma
 
-load/loadstring/loadfile erişilebilir durumdayken io/os kısıtlanmışsa, hazırlanmış Lua bytecode'un çalıştırılması memory disclosure ve corruption primitive'lerine yol açabilir. Temel bilgiler:
-- Lua ≤ 5.1, bilinen bypass'lara sahip bir bytecode verifier ile birlikte sunuluyordu.<sup>[[4]](#references)</sup>
-- Lua 5.2, verifier'ı tamamen kaldırdı (resmî yaklaşım: uygulamalar yalnızca precompiled chunk'ları reddetmelidir); bu durum bytecode loading yasaklanmamışsa attack surface'i genişletir.<sup>[[2]](#references)[[3]](#references)</sup>
-- İş akışları genellikle şu şekildedir: in-VM output aracılığıyla pointer'ları leak etmek, type confusion oluşturmak için bytecode hazırlamak (ör. FORLOOP veya diğer opcode'lar çevresinde), ardından arbitrary read/write veya native code execution'a pivot etmek.<sup>[[2]](#references)[[4]](#references)</sup>
+## <span class="translation-source-anchor" id="optional-escalation-abusing-lua-bytecode-loaders"></span>İsteğe bağlı yükseltme: Lua bayt kodu yükleyicilerini kötüye kullanma
 
-Bu yol engine/version-specific'tir ve RE gerektirir. Ayrıntılı incelemeler, exploitation primitive'leri ve oyunlardaki example gadgetry için references bölümüne bakın.
+load/loadstring/loadfile erişilebilirken io/os kısıtlanmışsa, hazırlanmış Lua bayt kodunun çalıştırılması bellek ifşasına ve bozulma primitiflerine yol açabilir. Temel bilgiler:
+- Lua ≤ 5.1, bilinen atlatma yöntemlerine sahip bir bayt kodu doğrulayıcısıyla birlikte sunulmuştur.<sup>[[4]](#references)</sup>
+- Lua 5.2 doğrulayıcıyı tamamen kaldırmıştır (resmî yaklaşım: uygulamalar önceden derlenmiş parçaları reddetmelidir); bayt kodu yükleme yasaklanmamışsa bu, saldırı yüzeyini genişletir.<sup>[[2]](#references)[[3]](#references)</sup>
+- İş akışları genellikle şöyledir: VM içi çıktı yoluyla işaretçileri sızdırmak, tür karışıklıkları oluşturmak için bayt kodu hazırlamak (ör. FORLOOP veya diğer işlem kodları çevresinde), ardından keyfî okuma/yazma ya da yerel kod yürütmeye geçmek.<sup>[[2]](#references)[[4]](#references)</sup>
 
-## Detection and hardening notes (for defenders)
+Bu yol motora ve sürüme özgüdür ve tersine mühendislik gerektirir. Derinlemesine incelemeler, istismar primitifleri ve oyunlardaki örnek araçlar için kaynaklara bakın.
 
-- Server side: user script'lerini reddedin veya yeniden yazın; safe API'leri allowlist'e alın; io, os, load/loadstring/loadfile/dofile, package.loadlib, debug, ffi'yi kaldırın veya boş bind edin.
-- Client side: Lua'yı minimal bir _ENV ile çalıştırın, bytecode loading'i yasaklayın, strict bir bytecode verifier veya signature checks yeniden ekleyin ve client process'ten process creation'ı engelleyin.
-- Telemetry: script load işleminden kısa süre sonra gameclient → child process creation gerçekleştiğinde alert üretin; bunu UI/chat/script event'leriyle ilişkilendirin.
+## <span class="translation-source-anchor" id="detection-and-hardening-notes-for-defenders"></span>Tespit ve sağlamlaştırma notları (savunmacılar için)
+
+- Sunucu tarafı: kullanıcı betiklerini reddedin veya yeniden yazın; güvenli API'leri izin listesine alın; io, os, load/loadstring/loadfile/dofile, package.loadlib, debug ve ffi öğelerini kaldırın ya da boş bağlayın.
+- İstemci tarafı: Lua'yı asgari bir _ENV ile çalıştırın, bayt kodu yüklemeyi yasaklayın, katı bir bayt kodu doğrulayıcısını veya imza denetimlerini yeniden devreye alın ve istemci sürecinin işlem oluşturmasını engelleyin.
+- Telemetri: betik yüklemesinden kısa süre sonra gameclient → alt süreç oluşturulması durumunda uyarı verin; bunu arayüz/sohbet/betik olaylarıyla ilişkilendirin.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Bu Ev Perili: AION client'ında on yıllık bir RCE (housing Lua VM)](https://appsec.space/posts/aion-housing-exploit/)
-- [2] [Bytecode Breakdown: Factorio'nun Lua Security Flaws'ını çözümlemek](https://memorycorruption.net/posts/rce-lua-factorio/)
-- [3] [lua-l (2009): Bytecode verifier'ın kaldırılması üzerine tartışma](https://web.archive.org/web/20230308193701/https://lua-users.org/lists/lua-l/2009-03/msg00039.html)
-- [4] [Lua 5.1 bytecode'unu Exploit etmek (verifier bypass'ları/notları içeren gist)](https://gist.github.com/ulidtko/51b8671260db79da64d193e41d7e7d16)
-- [5] [Lua 5.1 Reference Manual](https://www.lua.org/manual/5.1/manual.html#pdf-loadstring)
-- [6] [Lua 5.2 Reference Manual](https://www.lua.org/manual/5.2/manual.html#pdf-load)
+- [1] [Bu Ev Perili: AION istemcisinde (Lua VM barındıran) on yıllık bir RCE](https://appsec.space/posts/aion-housing-exploit/)
+- [2] [Bayt Kodunun Çözümlenmesi: Factorio'nun Lua Güvenlik Açıklarını Ortaya Çıkarmak](https://memorycorruption.net/posts/rce-lua-factorio/)
+- [3] [lua-l (2009): Bayt kodu doğrulayıcısının kaldırılmasına ilişkin tartışma](https://web.archive.org/web/20230308193701/https://lua-users.org/lists/lua-l/2009-03/msg00039.html)
+- [4] [Lua 5.1 bayt kodunu istismar etme (doğrulayıcı atlatmaları/notları içeren gist)](https://gist.github.com/ulidtko/51b8671260db79da64d193e41d7e7d16)
+- [5] [Lua 5.1 Başvuru Kılavuzu](https://www.lua.org/manual/5.1/manual.html#pdf-loadstring)
+- [6] [Lua 5.2 Başvuru Kılavuzu](https://www.lua.org/manual/5.2/manual.html#pdf-load)
 
 {{#include ../../../banners/hacktricks-training.md}}

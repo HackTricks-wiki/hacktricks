@@ -1,39 +1,40 @@
-# Ele Geçirmeye Dayanıklı Yetkili Saha Düğümleri
+# <span class="translation-source-anchor" id="capture-resilient-authorized-field-nodes"></span>Ele Geçirmeye Dayanıklı Yetkili Saha Düğümleri
 
 {{#include ../banners/hacktricks-training.md}}
 
-Sahaya yerleştirilen bir Raspberry Pi, mini-PC, travel router veya cellular appliance, yetkili bir red team'e kalıcı bir erişim noktası sağlayabilir. Ancak aynı zamanda keşfedilme, çalınma ve attribution açısından da olası bir noktadır. Bu nedenle doğru tasarım hedefi, izlenemez bir implant değil, **saha düğümünde çok az yetkiyle istikrarlı ve kontrollü erişim** sağlamaktır.
+Sahaya yerleştirilen bir Raspberry Pi, mini bilgisayar, seyahat yönlendiricisi veya hücresel cihaz, yetkili bir kırmızı ekibe kalıcı bir erişim noktası sağlayabilir. Aynı zamanda bulunma, çalınma ve kiminle ilişkilendirilme olasılığı da yüksektir. Bu nedenle doğru tasarım hedefi, iz bırakmayan bir implant değil, **saha düğümünde çok az yetkiyle istikrarlı ve denetimli erişim** sağlamaktır.
 
-Bu kılavuz yalnızca site sahibinin yazılı yetkilendirmesiyle yerleştirilen ekipmanlar için geçerlidir. Bir coffee shop, komşu, otel veya ortak kullanılan bir bina, yalnızca ağına erişilebildiği için kapsam dahilinde değildir. Donanımı rıza göstermeyen bir mekânda gizlemeyin, captive portal'ı bypass etmeyin, başka bir kişinin kimlik bilgilerini kullanmayın, monitoring faaliyetlerini engellemeyin veya keşfedildikten sonra kanıtları silmeye çalışmayın.
+Bu kılavuz yalnızca saha sahibinin yazılı izniyle yerleştirilen ekipmanlar için geçerlidir. Bir kafenin, komşunun, otelin veya ortak kullanılan bir binanın ağına erişilebiliyor olması, bu yerleri kapsam içine sokmaz. Donanımı rıza göstermeyen bir mekânda saklamayın, captive portalı aşmayın, başkasının kimlik bilgilerini kullanmayın, izlemeyi aksatmayın veya cihaz bulunduktan sonra kanıtları silmeye çalışmayın.
 
 {% hint style="warning" %}
-Güvenilir bir “geride iz bırakmama” ayarı yoktur. Radio association, DHCP/NAT, carrier, kamera, satın alma, cihaz, provider, controller ve hedef kayıtları cihazdan sonra da varlığını sürdürebilir. Sorumlu bir red team bunun yerine düğümden **kişisel ve ilgisiz secret'ları** kaldırır, korunan controller tarafı attribution bilgisini saklar ve ele geçirilmeyi kontrol altına almayı kolaylaştırır.
+Güvenilir bir “hiç iz bırakmama” ayarı yoktur. Radyo bağlantısı, DHCP/NAT, operatör, kamera, satın alma, cihaz, hizmet sağlayıcı, denetleyici ve hedef kayıtları cihazdan sonra da varlığını sürdürebilir. Bunun yerine hesap verebilir bir kırmızı ekip, düğümdeki **kişisel ve ilgisiz sırları** kaldırır, denetleyici tarafındaki korumalı ilişkilendirme bilgilerini saklar ve cihazın ele geçirilmesini kolayca kontrol altına alır.
 {% endhint %}
 
-## Artıları ve eksileri
+## <span class="translation-source-anchor" id="pros-and-cons"></span>Artılar ve eksiler
 
-**Artıları:** gerçekçi bir internal veya hedefe yakın kaynak; istikrarlı yüksek hızlı testing; NAC, egress, fiziksel envanter ve SOC kapsamını doğrulama; operator adres değişiklikleri boyunca çalışmaya devam edebilme; bounded access merkezi olarak revoke edilebilir.
+**Artılar:** Gerçekçi bir iç ağ veya hedefe yakın kaynak; istikrarlı ve yüksek hızlı test; NAC, çıkış trafiği, fiziksel envanter ve SOC kapsamını doğrular; operatör adresi değişikliklerine rağmen çalışmaya devam edebilir; sınırlandırılmış erişim merkezi olarak iptal edilebilir.
 
-**Eksileri:** fiziksel yerleştirme güçlü kanıt oluşturur; kayıp, device credential'larını, network profile'larını ve toplanan verileri açığa çıkarabilir; tekrarlanan control traffic tespit edilebilir; güç, portal'lar ve radio değişiklikleri güvenilirliği azaltır; geniş bir tunnel kontrolsüz bir pivot'a dönüşebilir.
+**Eksiler:** Fiziksel yerleştirme güçlü kanıt oluşturur; kaybolması cihaz kimlik bilgilerini, ağ profillerini ve toplanan verileri açığa çıkarabilir; tekrarlanan denetim trafiği tespit edilebilir; güç, portallar ve radyo değişiklikleri güvenilirliği düşürür; geniş kapsamlı bir tünel denetimsiz bir sıçrama noktasına dönüşebilir.
 
-## Threat model ve tasarım değişmezleri
+## <span class="translation-source-anchor" id="threat-model-and-design-invariants"></span>Tehdit modeli ve tasarım değişmezleri
 
-Bir bulucunun storage'ı çıkarabileceğini, firmware'ı inceleyebileceğini, software tarafından tutulan her secret'ı kopyalayabileceğini, sonraki network behavior'ı gözlemleyebileceğini ve cihazı client'a veya law enforcement'a teslim edebileceğini varsayın. Full-disk encryption, yalnızca belirtilen threat model kapsamında kapalı bir cihazı korur; çalışan ve kilidi açılmış bir node ile memory'ye bırakılmış key'ler farklı durumlardır.
+Cihazı bulan kişinin depolamayı çıkarabileceğini, aygıt yazılımını inceleyebileceğini, yazılımda tutulan tüm sırları kopyalayabileceğini, sonraki ağ davranışlarını gözlemleyebileceğini ve cihazı müşteriye veya kolluk kuvvetlerine teslim edebileceğini varsayın. Tam disk şifrelemesi, kapalı bir cihazı yalnızca belirtilen tehdit modeli kapsamında korur; çalışır durumdaki, kilidi açılmış bir düğüm ile belleğe yüklenen anahtarlar farklı durumlardır.
 
-| Değişmez | Pratik sonuç |
+| Değişmez | Pratik sonucu |
 |---|---|
-| Operator ile node arasında doğrudan identity yok | Operator organization gateway'e sign in olur; node farklı bir device identity'ye sahiptir |
-| Kişisel workstation materyali yok | Kişisel SSH key'i, browser profile'ı, email, password manager, phone pairing veya cloud CLI cache'i yoktur |
-| Controller master secret yok | Tek bir node başka bir node'u enroll edemez, policy'yi değiştiremez veya diğer engagement'ların şifresini çözemez |
-| Yalnızca outbound ve dar kapsamlı | Field network hiçbir management listener kabul etmez; node yalnızca adı belirtilmiş rendezvous/update/time service'larına erişir |
-| Kısa ömürlü, kapsamı belirlenmiş authority | Her credential tek bir device, audience, service ve expiry ile tek bir immediate revocation path'e sahiptir |
-| Minimum yerel veri | Sonuçlar controller'a stream edilir; cache'ler encrypted durumdadır, size/TTL sınırlandırılmıştır ve authoritative değildir |
-| Controller accountability capture sonrasında da sürer | Asset-to-engagement mapping, approvals, operator access ve command'lar merkezi olarak saklanır ve access-controlled durumdadır |
-| Kayıp çalışmayı durdurur | Discovery veya açıklanamayan state change; remote destruction yerine stop, revoke, notify ve evidence preservation işlemlerini tetikler |
+| Operatör ile düğüm arasında doğrudan kimlik bağı yok | Operatör kurum ağ geçidinde oturum açar; düğümün ayrı bir cihaz kimliği vardır |
+| Kişisel iş istasyonu materyali yok | Kişisel SSH anahtarı, tarayıcı profili, e-posta, parola yöneticisi, telefon eşleştirmesi veya bulut CLI önbelleği yok |
+| Denetleyici ana sırrı yok | Bir düğüm başka bir düğümü kaydedemez, politikayı değiştiremez veya başka görevlerdeki verilerin şifresini çözemez |
+| Yalnızca dışarı yönlü ve dar kapsamlı | Saha ağı hiçbir yönetim dinleyicisini kabul etmez; düğüm yalnızca adı belirtilmiş buluşma noktası, güncelleme ve zaman hizmetlerine ulaşır |
+| Kısa ömürlü, kapsamı sınırlı yetki | Her kimlik bilgisi tek bir cihaza, hedef kitleye ve hizmete bağlıdır; bir sona erme süresi ve anında iptal yolu vardır |
+| Asgari düzeyde yerel veri | Sonuçlar denetleyiciye aktarılır; önbellekler şifrelenir, boyut ve TTL sınırlarına tabidir ve yetkili kaynak değildir |
+| Denetleyici hesap verebilirliği ele geçirilme durumunda da sürer | Varlık-etkileşim eşlemesi, onaylar, operatör erişimi ve komutlar merkezi olarak saklanır ve erişim denetimine tabidir |
+| Kayıp, çalışmayı durdurur | Keşfedilme veya açıklanamayan durum değişikliği; uzaktan imha değil, durdurma, iptal etme, bildirimde bulunma ve kanıtları koruma işlemlerini tetikler |
 
-NIST'in IoT baseline'ı device identification, configuration, data protection, logical access, secure software update ve cybersecurity-state awareness özelliklerini temel yetenekler olarak gruplandırır. Özellikle state awareness ve off-device event record'larını compromise investigation için destek olarak ele alır.<sup>[[1]](#references)</sup>
+NIST'in IoT temel çerçevesi; cihaz tanımlama, yapılandırma, veri koruma, mantıksal erişim, güvenli yazılım güncellemesi ve siber güvenlik durumu farkındalığını temel yetenekler olarak gruplandırır. Durum farkındalığını ve cihaz dışındaki olay kayıtlarını, güvenlik ihlallerinin soruşturulmasına özel olarak destek olarak değerlendirir.<sup>[[1]](#references)</sup>
 
-## Reference architecture
+## <span class="translation-source-anchor" id="reference-architecture"></span>Referans mimari
+
 ```text
 operator workstation
   |  phishing-resistant MFA; named user; no field-device key
@@ -45,55 +46,59 @@ rendezvous/broker <==== outbound mTLS or WireGuard ==== field node
   |                                                     |-- approved site Wi-Fi/Ethernet
   +---- allowlisted owned test services                 +-- organization cellular fallback
 ```
-Gateway, hangi adlandırılmış operatörün hangi adlandırılmış cihaza ulaştığını bilmelidir. Saha düğümünün rendezvous için yalnızca bir cihaz kimlik bilgisine ihtiyacı vardır. Operatörün kaynak adresini veya kimlik doğrulama sırrını hiçbir zaman öğrenmez ve operatör de özel bir yönetim anahtarını cihaza kopyalamaz. Bu, tatbikat hesap verebilirliğini yok etmeden **saha depolamasından** kurtarılabilir kişisel bağlantıyı azaltır.
 
-Daha büyük bir filo için workload-identity sistemi, kısa ömürlü X.509 kimlikleri yayınlayabilir ve anahtarları otomatik olarak döndürebilir. SPIFFE, mümkün olduğunda X.509 SVID'lerini önerir ve kısa ömürler ile sık rotasyonun anahtar ele geçirilmesine maruz kalmayı sınırladığını açıklar.<sup>[[2]](#references)</sup> Küçük bir ekip aynı özellikleri özel bir CA ve cihaz başına otomatik sertifikalarla uygulayabilir; yalnızca bu deseni karşılamak için SPIRE kurulması gerekmez.
+Ağ geçidi, hangi adlı operatörün hangi adlı cihaza eriştiğini bilmelidir. Saha düğümünün buluşma noktası için yalnızca bir cihaz kimlik bilgisine ihtiyacı vardır. Operatörün kaynak adresini veya kimlik doğrulama sırrını hiçbir zaman öğrenmez; operatör de özel bir yönetim anahtarını ona kopyalamaz. Bu, tatbikat hesap verebilirliğini ortadan kaldırmadan, **saha depolama alanından** kurtarılabilecek kişisel bağlantıyı azaltır.
 
-## Adım 1: yerleştirmeyi yetkilendirin ve kaydedin
+Daha büyük bir filo için iş yükü kimliği sistemi, kısa ömürlü X.509 kimlikleri verebilir ve anahtarları otomatik olarak yenileyebilir. SPIFFE, mümkün olduğunda X.509 SVID'lerin kullanılmasını önerir; kısa ömürlerin ve sık anahtar yenilemenin, anahtarın ele geçirilmesi durumundaki maruziyeti sınırladığını açıklar.<sup>[[2]](#references)</sup> Küçük bir ekip, özel bir CA ve otomatik olarak verilen cihaz başına sertifikalarla aynı özellikleri uygulayabilir; yalnızca bu örüntüyü karşılamak için SPIRE kurulması gerekmez.
 
-1. Sahibi, siteyi, izin verilen kesin yerleştirme bölgesini, izin verilen ağları, değerlendirme aralığını, izin verilen hedefleri/eylemleri ve acil durum irtibatlarını kaydedin.
-2. Modeli, seri numarasını, depolama seri numarasını, kablolu/kablosuz MAC'leri, modem IMEI/eSIM veya SIM ICCID'sini, güç kaynağını ve güncel bir fotoğrafı kaydedin.
-3. Cihaza kişisel olmayan bir engagement identifier verin; örneğin `E2026-014-DROP03`. Yayınlanan hostname'lerde veya SSID'lerde müşteri adı kodlamayın.
-4. Egzersiz kontrolörüne ve gerekli en küçük fiziksel güvenlik/SOC deconfliction grubuna bu test için “kayıp,” “taşınmış” ve “bulunmuş” ifadelerinin ne anlama geldiğini bildirin.
-5. Cihazı kimin geri alabileceğini ve bulan kişinin bunu nasıl bildirebileceğini önceden kararlaştırın. Bir güvenlik etiketi, kontrollü bir geri dönüş numarası sağlarken hassas müşteri ayrıntılarını içermeyebilir.
-6. Otomatik bir yetkilendirme sona erme zamanı belirleyin. Kapsam sona erdikten sonra bağlantının devam etmesi izni uzatmamalıdır.
+## <span class="translation-source-anchor" id="step-1-authorize-and-register-the-placement"></span>1\. Adım: yerleştirmeyi yetkilendirin ve kaydedin
 
-## Adım 2: kurtarılabilirliği en aza indirilmiş bir imaj oluşturun
+1. Sahibi, konumu, izin verilen kesin yerleştirme bölgesini, izin verilen ağları, değerlendirme süresini, izin verilen hedefleri/eylemleri ve acil durum irtibat kişilerini kaydedin.
+2. Modeli, seri numarasını, depolama birimi seri numarasını, kablolu/kablosuz MAC adreslerini, modem IMEI/eSIM veya SIM ICCID bilgisini, güç kaynağını ve güncel bir fotoğrafı kaydedin.
+3. Cihaza kişisel olmayan bir etkileşim kimliği verin; örneğin `E2026-014-DROP03`. İstemci adını yayınlanan ana makine adlarına veya SSID'lere kodlamayın.
+4. Tatbikat denetleyicisine ve gerekli olan en küçük fiziksel güvenlik/SOC koordinasyon grubuna, bu testte “kayıp”, “taşınmış” ve “keşfedilmiş” ifadelerinin ne anlama geldiğini bildirin.
+5. Kimin cihazı alabileceğini ve bulan kişinin nasıl bildirimde bulunabileceğini önceden kararlaştırın. Güvenlik etiketi, kontrollü bir geri arama olanağı sunarken hassas müşteri ayrıntılarını içermeyebilir.
+6. Yetkilendirmenin otomatik olarak sona ereceği bir süre belirleyin. Kapsam sona erdikten sonra bağlantının sürmesi, izni uzatmamalıdır.
 
-Desteklenen bir OS image kullanın, imzasını/checksum'ını üreticinin belgelenmiş kanalı üzerinden doğrulayın, security update'lerini yükleyin ve yeniden üretilebilir bir build manifest'i tutun. Yazılım izin veriyorsa, küçük bir yazılabilir veri bölümüne sahip salt okunur veya immutable bir temel tercih edin.
+## <span class="translation-source-anchor" id="step-2-build-a-minimal-recoverable-image"></span>2\. Adım: kurtarılabilir, asgari bir imaj oluşturun
 
-1. Yetkilendirilmiş workload için gerekmeyen varsayılan hesapları, demo servislerini, derleyicileri ve paketleri kaldırın.
-2. Egzersiz açıkça birini gerektirmediği sürece yerel GUI'yi, Bluetooth'u, discovery protokollerini, file sharing'i, Wi-Fi P2P'yi ve inbound administration'ı devre dışı bırakın.
-3. Donanım bunları gerçekten destekliyorsa secure boot'u ve measured boot/TPM-backed key release'ı etkinleştirin; kesin modeli doğrulamadan bir Raspberry Pi yapılandırmasının PC sınıfı measured boot'a sahip olduğunu iddia etmeyin.
-4. Yerel yazılabilir durumu şifreleyin ve katı bir maksimum boyut ile saklama süresi yapılandırın. Şifreleme, çalışan bir düğümün hiçbir şeyi açığa çıkarmadığının kanıtı değil, geciktirme/sınırlama kontrolüdür.
-5. Önemli log'ları cihaz dışına gönderin. Storage exhaustion'ı önlemek için yerel journal'ları sınırlandırın, ancak log wiping veya anti-forensic deletion yapılandırmayın.
-6. İmaj manifest'ini, paket sürümlerini, yapılandırma hash'ini ve recovery talimatlarını kontrolörde saklayın.
-7. Bir yedeği manifest'ten yeniden image'layın ve aynı health test'i çalıştırın. Yalnızca oluşturan kişinin kurtarabildiği bir tasarım field-ready değildir.
+Desteklenen bir işletim sistemi imajı kullanın; imzanın sağlama toplamını satıcının belgelediği kanal üzerinden doğrulayın, güvenlik güncellemelerini yükleyin ve yeniden üretilebilir bir derleme manifestosu tutun. Yazılımın izin verdiği durumlarda, küçük ve yazılabilir bir veri bölümü bulunan salt okunur veya değiştirilemez bir temel tercih edin.
 
-## Adım 3: one-way trust ile kimlikler yayınlayın
+1. Varsayılan hesapları, demo hizmetlerini, derleyicileri ve yetkilendirilmiş iş yükü için gerekmeyen paketleri kaldırın.
+2. Alıştırma açıkça gerektirmediği sürece yerel grafik kullanıcı arayüzünü, Bluetooth'u, keşif protokollerini, dosya paylaşımını, Wi-Fi P2P'yi ve gelen yönetim erişimini devre dışı bırakın.
+3. Donanım gerçekten destekliyorsa güvenli önyüklemeyi ve ölçümlü önyüklemeyi/TPM destekli anahtar serbest bırakmayı etkinleştirin; tam modeli doğrulamadan Raspberry Pi yapılandırmasının PC sınıfı ölçümlü önyüklemeyi desteklediğini iddia etmeyin.
+4. Yerel yazılabilir durumu şifreleyin ve kesin bir azami boyut ile saklama süresi belirleyin. Şifreleme, geciktirme ve sınırlama kontrolüdür; çalışan bir düğümün hiçbir şey açığa çıkarmadığının kanıtı değildir.
+5. Önemli günlükleri cihaz dışına gönderin. Depolama alanının tükenmesini önlemek için yerel günlükleri sınırlayın; ancak günlükleri silmeyi veya adli incelemeyi engelleyecek biçimde silmeyi yapılandırmayın.
+6. İmaj manifestosunu, paket sürümlerini, yapılandırma özetini ve kurtarma talimatlarını denetleyicide saklayın.
+7. Manifestodan yedek bir cihazı yeniden imajlayın ve aynı sistem durumu testini çalıştırın. Yalnızca imajı oluşturan kişinin kurtarabildiği bir tasarım sahaya hazır değildir.
+
+## <span class="translation-source-anchor" id="step-3-issue-identities-with-one-way-trust"></span>3\. Adım: tek yönlü güven ilişkisiyle kimlikler oluşturun
 
 Üç farklı kimlik oluşturun:
 
-- yalnızca bu cihazın rendezvous'u tarafından kabul edilen bir **cihaz kimliği**;
-- organization gateway tarafından kabul edilen ve phishing-resistant MFA ile korunan bir **operatör kimliği**; ve
-- onaylanmış job'ları veya configuration'ı imzalamak için kullanılan, hem operatörden hem de saha düğümünden ayrı tutulan bir **controller/deployment kimliği**.
+- yalnızca bu cihaz için buluşma noktası tarafından kabul edilen bir **cihaz kimliği**;
+- kurum ağ geçidi tarafından kabul edilen ve kimlik avına dayanıklı MFA ile korunan bir **operatör kimliği**; ve
+- onaylanmış işleri veya yapılandırmaları imzalamak için kullanılan, hem operatörden hem de saha düğümünden ayrı tutulan bir **denetleyici/dağıtım kimliği**.
 
-Düğüm, imzalanmış job'ları doğrulamak için gereken public key'e sahip olmalıdır; signing key'e hiçbir zaman sahip olmamalıdır. Ele geçirilmiş bir cihaz credential'ı cloud console'larında, source repository'lerinde, payment account'larında, diğer düğümlerde veya müşteri production ortamında authentication yapamamalıdır.
+Düğümde imzalı işleri doğrulamak için gereken açık anahtar bulunmalı, imzalama anahtarı asla bulunmamalıdır. Ele geçirilmiş bir cihaz kimlik bilgisi; bulut konsollarında, kaynak kod depolarında, ödeme hesaplarında, diğer düğümlerde veya müşterinin üretim ortamında kimlik doğrulaması yapamamalıdır.
 
-Otomatik yenilemenin güvenilir olduğu yerlerde kısa sertifika ömürleri kullanın. Uzun ömürlü bir WireGuard key operasyonel olarak gerekli olduğunda, public key'i revocation handle olarak kabul edin ve bunu peer-specific tunnel address, firewall policy ve broker authorization ile kısıtlayın. Bu peer'i hemen kaldıran, test edilmiş bir controller action'ı bulundurun.
+Otomatik yenilemenin güvenilir olduğu durumlarda kısa sertifika ömürleri kullanın. Uzun ömürlü bir WireGuard anahtarı operasyonel açıdan gerekliyse açık anahtarını iptal tanıtıcısı olarak değerlendirin ve eşe özgü tünel adresi, güvenlik duvarı politikası ve aracı yetkilendirmesiyle kısıtlayın. Bu eşi derhal kaldıran, test edilmiş bir denetleyici işlemi bulundurun.
 
-## Adım 4: kararlı dışa giden rendezvous
+## <span class="translation-source-anchor" id="step-4-stable-outbound-rendezvous"></span>4\. Adım: kararlı giden bağlantı buluşma noktası
 
-Aşağıdaki organization-owned lab pattern'i, inbound service açığa çıkarmadan NAT üzerinden kararlı management sağlar. Bu, covert reverse shell değil, sıradan WireGuard networking'dir. Documentation address'lerini kullanın ve bunları yalnızca organization-owned endpoint'lerle değiştirin.
+Aşağıdaki sahip olunan laboratuvar düzeni, gelen bir hizmeti dışarıya açmadan NAT arkasında kararlı yönetim bağlantısı sağlar. Bu, sıradan WireGuard ağıdır; gizli bir ters kabuk değildir. Belgeleme amacıyla ayrılmış adresleri kullanın ve bunları yalnızca kuruma ait uç noktalarla değiştirin.
 
-Organization rendezvous'unda `10.77.0.1/32` atayın; saha düğümüne `10.77.0.20/32` atayın. Gateway peer entry yalnızca düğümün tek adresini kabul etmelidir:
+Kurumun buluşma noktasında `10.77.0.1/32` adresini atayın; saha düğümüne `10.77.0.20/32` adresini atayın. Ağ geçidindeki eş girdisi yalnızca düğümün tek adresini kabul etmelidir:
+
 ```ini
 # rendezvous: /etc/wireguard/wg-field.conf (relevant peer only)
 [Peer]
 PublicKey = <DROP03_PUBLIC_KEY>
 AllowedIPs = 10.77.0.20/32
 ```
-Node, rendezvous'a dışa yönlü bağlantı kurar ve NAT mapping'i yalnızca gerektiğinde korur:
+
+Düğüm, giden bağlantıyı buluşma noktasına yönlendirir ve NAT eşlemesini yalnızca gerektiğinde açık tutar:
+
 ```ini
 # field node: /etc/wireguard/wg-field.conf
 [Interface]
@@ -106,143 +111,144 @@ Endpoint = vpn.redteam.example:51820
 AllowedIPs = 10.77.0.1/32
 PersistentKeepalive = 25
 ```
-WireGuard, persistence gerektiğinde birçok NAT/firewall uygulamasında 25 saniyeyi makul bir keepalive aralığı olarak belgeler; gerekli olmadığı durumlarda devre dışı bırakılması tercih edilir.<sup>[[3]](#references)</sup> `AllowedIPs = 10.77.0.1/32`, bunun varsayılan rota pivot'u değil, kasıtlı olarak bir yönetim yolu olmasını sağlar.
 
-Ardından kontrolleri WireGuard dışında uygulayın:
+WireGuard, süreklilik gerektiğinde birçok NAT/güvenlik duvarı uygulamasında 25 saniyeyi makul bir keepalive aralığı olarak belgeler; gerekli değilse devre dışı bırakmak tercih edilir.<sup>[[3]](#references)</sup> `AllowedIPs = 10.77.0.1/32` ayarı, bunun varsayılan rota geçişi değil, bilinçli olarak bir yönetim yolu olmasını sağlar.
 
-1. `vpn.redteam.example` adresini onaylı bootstrap DNS yolu üzerinden çözümleyin ve beklenen kuruluş endpoint'ini deployment kayıtlarına sabitleyin.
-2. Node üzerinde yalnızca çıkış yönlü DHCP/RA, gerekli DNS/NTP, rendezvous endpoint'i ve onaylanmış minimum update yoluna izin verin. Her uplink üzerinde istenmeyen inbound trafiği engelleyin.
-3. Rendezvous üzerinde `10.77.0.20` adresinin yalnızca exercise için gereken broker/health service'e erişmesine izin verin. Bu adresi genel olarak bir client network'e forward etmeyin.
-4. Interactive operator erişimini kuruluş gateway'inin arkasına alın. Signed pull-job interface değerlendirme için yeterliyse, node üzerinden tunnel aracılığıyla SSH açmaktan kaçının.
-5. Service manager'ı tunnel'ı networking sonrasında başlatacak, failure sonrasında sınırlı backoff ile yeniden başlatacak ve tekrarlanan failure durumunda alert gönderecek şekilde yapılandırın. Bir restart loop, venue'yu aşırı yüklememeli veya temel fault'u gizlememelidir.
-6. Peer'in latest handshake bilgisini doğrulayın; ancak “handshake mevcut” durumunu cihazın ele geçirilmediğinin kanıtı olarak kullanmayın.
+Ardından WireGuard dışında denetimler uygulayın:
 
-TURN, amaca özel bir WebRTC control plane için yalnızca relay üzerinden erişilebilirlik sağlayabilir; bir message queue ise aralıklı service durumlarına dayanabilir. TURN, NAT arkasındaki client'a açık bir relay adresi verir; server'ı ise observer olarak kalır.<sup>[[4]](#references)</sup> Observer veya reliability benefit açıkça belirtilmeden tunnel'ları üst üste eklemek yerine tek bir control architecture seçin.
+1. `vpn.redteam.example` adresini onaylı önyükleme DNS yolu üzerinden çözümleyin ve beklenen kuruluş uç noktasını dağıtım kayıtlarına sabitleyin.
+2. Düğümde, giden DHCP/RA trafiğine, gerekli DNS/NTP trafiğine, buluşma noktasına ve onaylanmış asgari güncelleme yoluna izin verin. Tüm yukarı bağlantılardaki istenmeyen gelen trafiği engelleyin.
+3. Buluşma noktasında, `10.77.0.20` adresinin yalnızca çalışma için gerekli aracı/bütünlük denetimi hizmetine erişmesine izin verin. Bu adresi genel olarak bir istemci ağına yönlendirmeyin.
+4. Etkileşimli operatör erişimini kuruluş ağ geçidinin arkasına alın. İmzalı bir çekme işi arayüzü değerlendirme gereksinimini karşılıyorsa düğümden tünel üzerinden SSH erişimini açmaktan kaçının.
+5. Hizmet yöneticisini, ağı yapılandırdıktan sonra tüneli başlatacak, arıza durumunda sınırlı geri çekilme aralıklarıyla yeniden başlatacak ve yinelenen arızalarda uyarı verecek şekilde yapılandırın. Yeniden başlatma döngüsü mekânı aşırı yüklememeli veya temel arızayı gizlememelidir.
+6. Eşin en son el sıkışmasını doğrulayın; ancak “el sıkışması mevcut” bilgisini cihazın güvenliğinin ihlal edilmediğinin kanıtı olarak kullanmayın.
 
-## Step 5: personal links olmadan uplink stability
+TURN, amaca özel bir WebRTC kontrol düzlemi için yalnızca aktarıcı üzerinden erişim sağlayabilir; bir ileti kuyruğu da kesintili hizmet koşullarına dayanabilir. TURN, NAT arkasındaki istemciye açık bir aktarıcı adresi sağlar; sunucusu ise gözlemci olmaya devam eder.<sup>[[4]](#references)</sup> Belirtilmiş bir gözlemci veya güvenilirlik avantajı olmadan tünelleri üst üste eklemek yerine tek bir kontrol mimarisi seçin.
 
-Yetkilendirilmiş bir venue node için şu sırayı tercih edin:
+## <span class="translation-source-anchor" id="step-5-uplink-stability-without-personal-links"></span>Adım 5: kişisel bağlantılar olmadan yukarı bağlantı kararlılığı
 
-1. client tarafından sağlanan wired veya dedicated test VLAN;
-2. owner tarafından onaylanmış enterprise/guest Wi-Fi profile;
-3. kuruluşun sözleşme yaptığı cellular/private APN fallback.
+Yetkili bir mekân düğümü için şu sırayı tercih edin:
 
-Buna asla personal phone hotspot, home SSID, personal eSIM, personal Apple/Google account veya günlük kullanılan bir laptop'tan export edilmiş Wi-Fi profile yüklemeyin. Bir capture'ın bağlanacağı artifact'ler tam olarak bunlardır.
+1. istemcinin sağladığı kablolu bağlantı veya özel test VLAN'ı;
+2. sahibinin onayladığı kurumsal/misafir Wi-Fi profili;
+3. kuruluşun sözleşme yaptığı hücresel/özel APN yedek bağlantısı.
 
-Her onaylanmış uplink için:
+Düğüme asla kişisel telefon erişim noktası, ev SSID'si, kişisel eSIM, kişisel Apple/Google hesabı veya günlük kullanılan bir dizüstü bilgisayardan dışa aktarılmış Wi-Fi profili tanımlamayın. Yakalama işleminde bağlanacak veriler tam da bunlardır.
 
-- SSID/BSSID veya switch/VLAN bilgisini ve beklenen captive-portal davranışını kaydedin;
-- deterministic priority ve owner tarafından işletilen bir endpoint'e health check ayarlayın;
-- failover yalnızca underlay'i değiştirsin; cihaz ve operator identity'leri broker'da kalmalıdır;
-- geçiş sırasında DNS, IPv6 ve application trafiğinin rendezvous'u bypass etmediğinden emin olun;
-- unknown SSID/BSSID, SIM değişikliği, yeni default gateway, public-IP/ASN değişikliği veya eşzamanlı uplink durumlarında alert üretin;
-- deployment öncesinde power loss, DHCP renewal, AP restart, public-IP değişikliği, 24-hour idle, tunnel loss ve primary-to-secondary-to-primary recovery senaryolarını test edin.
+Onaylı her yukarı bağlantı için:
 
-Private MAC addressing, rastgele ağlar arası tracking'i azaltabilir; ancak authorized NAC için network başına stable bir MAC çoğu zaman gereklidir. Seçilen OS'in gerçekte ne yaptığını kaydedin ve bir owner'ın access control'ü etrafında rotation yapmayın.
+- SSID/BSSID'yi veya anahtar/VLAN bilgilerini ve beklenen portal davranışını kaydedin;
+- belirleyici öncelik sırası ve sahip olduğunuz bir uç noktaya yönelik sağlık denetimi ayarlayın;
+- yedek bağlantıya geçiş yalnızca alt katmandaki bağlantıyı değiştirsin; cihaz ve operatör kimlikleri aracıda kalır;
+- geçiş sırasında DNS, IPv6 ve uygulama trafiğinin buluşma noktasını atlamadığından emin olun;
+- bilinmeyen SSID/BSSID, SIM değişikliği, yeni varsayılan ağ geçidi, genel IP/ASN değişikliği veya eşzamanlı yukarı bağlantılar için uyarı verin;
+- Dağıtımdan önce güç kaybını, DHCP yenilemesini, erişim noktası yeniden başlatmasını, genel IP değişikliğini, 24 saatlik boşta kalma durumunu, tünel kaybını ve birincil-ikincil-birincil bağlantı kurtarma sürecini test edin.
 
-## Step 6: work ve data'yı sınırlandırma
+Özel MAC adresi kullanımı, ağlar arası gelişigüzel izlemeyi azaltabilir; ancak yetkili NAC için çoğu zaman ağ başına sabit bir MAC gerekir. Seçilen işletim sisteminin gerçekte nasıl davrandığını kaydedin ve sahibin erişim denetimini aşmak için adresi değiştirmeyin.
 
-Güvenli bir field node, mailbox'tan arbitrary shell text kabul etmemelidir. `health`, `fetch-owned-url`, `capture-approved-interface-for-60s` gibi signed job type'ları veya rules of engagement içinde açıkça belirtilen başka bir action tanımlayın. Destination, duration, rate, output size ve scope'u node üzerinde tekrar doğrulayın.
+## <span class="translation-source-anchor" id="step-6-constrain-work-and-data"></span>6\. adım: işleri ve verileri kısıtlama
 
-1. Her job için unique ID, device audience, issue time, expiry, scope reference ve maximum output belirleyin.
-2. Job'ı controller/deployment identity ile sign edin.
-3. Unknown field'ları, expired/replayed job'ları ve başka bir cihaza ait job'ları reddedin.
-4. Result'ları owner tarafından işletilen bir collector'a stream edin; kaçınılmaz local spool verilerini encrypt edin ve TTL uygulayın.
-5. Accepted/rejected job ID ve result hash bilgilerini controller'da loglayın. Sensitive command parameter'larını public monitoring channel'a koymayın.
-6. Authorization sona erdiğinde, identity rotation başarısız olduğunda veya controller cihazı quarantined olarak işaretlediğinde processing'i durdurun.
+Güvenli bir saha düğümü, posta kutusundan gelen rastgele kabuk metinlerini kabul etmemelidir. `health`, `fetch-owned-url`, `capture-approved-interface-for-60s` gibi imzalı iş türleri veya angajman kurallarında açıkça belirtilen başka bir eylem tanımlayın. Hedefi, süreyi, hızı, çıktı boyutunu ve kapsamı düğümde yeniden doğrulayın.
 
-## Discovery, loss veya compromise için monitoring
+1. Her işe benzersiz bir kimlik, cihaz hedef kitlesi, düzenlenme zamanı, sona erme zamanı, kapsam referansı ve azami çıktı boyutu verin.
+2. Denetleyici/dağıtım kimliğiyle imzalayın.
+3. Bilinmeyen alanları, süresi dolmuş veya yeniden oynatılmış işleri ve başka bir cihaza yönelik işleri reddedin.
+4. Sonuçları sahip olduğunuz bir toplayıcıya aktarın; kaçınılmaz yerel arabelleği şifreleyin ve TTL uygulayın.
+5. Kabul edilen/reddedilen iş kimliğini ve sonuç karmasını denetleyicide kaydedin. Hassas komut parametrelerini herkese açık bir izleme kanalına koymayın.
+6. Yetkilendirme sona erdiğinde, kimlik rotasyonu başarısız olduğunda veya denetleyici cihazı karantinaya aldığında işlemeyi durdurun.
 
-Monitoring, controller'a observed state'in değiştiğini bildirebilir. Ancak “investigators cihazı buldu” durumunu güvenilir biçimde kanıtlayamaz; responders'ı surveil etmeye veya sistemlerini probe etmeye çalışmak authorized assessment sınırlarını aşar.
+## <span class="translation-source-anchor" id="monitoring-for-discovery-loss-or-compromise"></span>Keşif, kayıp veya ihlal izleme
 
-### Off-device state toplama
+İzleme, gözlemlenen durumun değiştiğini denetleyiciye bildirebilir. “Araştırmacıların cihazı bulduğunu” güvenilir biçimde kanıtlayamaz; müdahale ekiplerini gözetlemeye veya sistemlerini araştırmaya çalışmak yetkili bir değerlendirmenin kapsamını aşar.
 
-Controller'a randomized ancak bounded bir operational interval ile signed, low-volume bir health record gönderin. Yalnızca controller'ın ihtiyaç duyduğu bilgileri ekleyin:
+### <span class="translation-source-anchor" id="collect-off-device-state"></span>Cihaz dışındaki durumu toplayın
 
-- device ID, boot ID/counter ve monotonic uptime;
-- configuration/image hash ve software version;
-- device-certificate serial ve renewal state;
-- uplink class, interface, authorized olduğu ölçüde BSSID veya switch context, default-gateway hash ve owner tarafından işletilen bir service'in gözlemlediği public IP/ASN;
-- tunnel handshake age, packet counters ve queue depth;
-- owner sensor'ı onayladıysa enclosure switch veya hardware-tamper state;
-- disk pressure, temperature, clock-offset estimate ve last successful job ID;
-- replay veya gap durumlarını ortaya çıkarmak için sequence number ve signature.
+Denetleyiciye, rastgele belirlenmiş ancak sınırlandırılmış bir çalışma aralığında, düşük hacimli ve imzalı bir sağlık kaydı gönderin. Yalnızca denetleyicinin ihtiyaç duyduğu bilgileri ekleyin:
 
-Gateway authentication, policy decision, operator access, job submission, result hash, provider audit event ve alert kayıtlarını merkezi olarak saklayın. CISA; log'ların merkezileştirilmesini, silinmeye karşı korunmasını, normal activity için baseline oluşturulmasını ve incident-response contact'larının belirlenmesini önerir.<sup>[[5]](#references)</sup>
+- cihaz kimliği, önyükleme kimliği/sayacı ve monoton çalışma süresi;
+- yapılandırma/görüntü karması ve yazılım sürümü;
+- cihaz sertifikası seri numarası ve yenileme durumu;
+- izin verildiği ölçüde yukarı bağlantı sınıfı, arayüz, BSSID veya anahtar bağlamı, varsayılan ağ geçidi karması ve sahip olunan bir hizmetin gözlemlediği genel IP/ASN;
+- tünel el sıkışmasının yaşı, paket sayaçları ve kuyruk derinliği;
+- sahibin sensörü onaylaması durumunda muhafaza anahtarının veya donanım kurcalama durumunun bilgisi;
+- disk doluluğu, sıcaklık, saat kayması tahmini ve son başarılı iş kimliği;
+- yeniden oynatma veya boşlukları ortaya çıkarmak için sıra numarası ve imza.
 
-### Discovery/compromise göstergeleri
+Ağ geçidi kimlik doğrulamasını, ilke kararlarını, operatör erişimini, iş gönderimini, sonuç karmalarını, sağlayıcı denetim olaylarını ve uyarıları merkezi olarak saklayın. CISA; günlüklerin merkezileştirilmesini, silinmeye karşı korunmasını, olağan etkinliğin temel çizgisinin oluşturulmasını ve olay müdahale irtibat kişilerinin belirlenmesini önerir.<sup>[[5]](#references)</sup>
 
-| Signal | Possible explanations | Controller action |
+### <span class="translation-source-anchor" id="discoverycompromise-indicators"></span>Keşif/ihlal göstergeleri
+
+| Sinyal | Olası açıklamalar | Denetleyici eylemi |
 |---|---|---|
-| Heartbeat absent | power/network failure, portal change, damage, deliberate blocking or removal | provider/site state'i doğrulayın; onaylanmamış bir path üzerinden yeniden bağlanmayın |
-| Boot counter changed unexpectedly | power cut, crash, removal or maintenance | job'ları quarantine edin; time ve site event'lerini karşılaştırın |
-| Config/image hash changed | update error, storage fault or tampering | work'ü durdurun; controller-approved release değilse revoke edin |
-| New uplink/BSSID/gateway/ASN | AP replacement, roaming, moved device or interception | approved inventory ile karşılaştırın; açıklanamayan transition'ı quarantine edin |
-| Repeated rejected job/signature | corruption, replay or unauthorized controller | processing'i durdurun ve gateway/controller log'larını inceleyin |
-| Device credential used twice or from incompatible paths | cloned key, snapshot reuse or network transition | derhal revoke edin; her iki session kaydını saklayın |
-| Unexpected local login, interface, process or privilege event | maintenance or compromise | broker policy üzerinden isolate edin; evidence'ı koruyun |
-| Enclosure switch/state transition | service, movement or discovery | named site contact'a bildirin; destructive action tetiklemeyin |
-| Provider abuse notice/account query or SOC alert | detection, misconfiguration or out-of-scope traffic | activity'yi durdurun ve deconfliction/incident process'i başlatın |
-| Sentinel credential touched | someone read a no-privilege decoy secret unique to this node | gerçek device identity'yi revoke edin ve alert trail'i koruyun |
+| Kalp atışı yok | güç/ağ arızası, portal değişikliği, hasar, kasıtlı engelleme veya kaldırma | sağlayıcı/saha durumunu doğrulayın; onaylanmamış bir yol üzerinden yeniden bağlanmayın |
+| Önyükleme sayacı beklenmedik şekilde değişti | güç kesintisi, çökme, kaldırma veya bakım | işleri karantinaya alın; zamanı ve saha olaylarını karşılaştırın |
+| Yapılandırma/görüntü karması değişti | güncelleme hatası, depolama arızası veya kurcalama | işi durdurun; denetleyici tarafından onaylanmış bir sürüm değilse erişimi iptal edin |
+| Yeni uplink/BSSID/ağ geçidi/ASN | AP değişimi, dolaşım, taşınmış cihaz veya araya girme | onaylı envanteri karşılaştırın; açıklanamayan geçişi karantinaya alın |
+| Tekrarlanan reddedilmiş iş/imza | bozulma, yeniden oynatma veya yetkisiz denetleyici | işlemeyi durdurun ve ağ geçidi/denetleyici günlüklerini inceleyin |
+| Cihaz kimlik bilgisi iki kez veya uyumsuz yollardan kullanıldı | klonlanmış anahtar, anlık görüntünün yeniden kullanımı veya ağ geçişi | hemen iptal edin; her iki oturum kaydını da saklayın |
+| Beklenmeyen yerel oturum açma, arayüz, işlem veya ayrıcalık olayı | bakım veya güvenlik ihlali | aracı ilkesi üzerinden yalıtın; kanıtları koruyun |
+| Muhafaza anahtarı/durum geçişi | servis, hareket veya keşif | bildirilen saha iletişim kişisine haber ver; yıkıcı eylem başlatma |
+| Sağlayıcı kötüye kullanım bildirimi/hesap sorgusu veya SOC uyarısı | tespit, yanlış yapılandırma veya kapsam dışı trafik | faaliyeti durdur ve çakışmayı giderme/olay sürecini başlat |
+| Sentinel kimlik bilgisi kullanıldı | birisi, yalnızca bu düğüme özgü ve hiçbir ayrıcalık vermeyen bir tuzak sırrı okudu | gerçek cihaz kimliğini iptal et ve uyarı kayıtlarını koru |
 
-Bir sentinel credential **hiçbir access vermemeli**, yalnızca kuruluşun sahip olduğu bir alert service'i çağırmalı ve rules of engagement içinde açıklanmalıdır. Bu, unauthorized reading için bir tripwire'dır; equipment'ı bulan kişiyi tracking etmek için kullanılan bir beacon değildir.
+Bir sentinel kimlik bilgisi **hiçbir erişim** sağlamamalı, yalnızca kuruluşa ait bir uyarı hizmetini çağırmalı ve angajman kurallarında açıklanmalıdır. Bu, yetkisiz okumayı tespit etmeye yönelik bir tuzaktır; ekipmanı bulan kişiyi izlemek için bir işaret fişeği değildir.
 
-### Alert thresholds
+### <span class="translation-source-anchor" id="alert-thresholds"></span>Uyarı eşikleri
 
-Tek bir dramatik “caught” alarmı yerine stateful rule'lar kullanın:
+Tek bir çarpıcı “yakalandı” alarmı yerine durum bilgili kurallar kullanın:
 
-- **warning:** bir missed interval, normal address change veya queue growth;
-- **degraded:** art arda üç miss, renewal delay, primary-uplink loss veya tekrarlanan restart;
-- **quarantine:** onaylanmamış hash/boot/uplink change, duplicate credential, sentinel use veya beklenmeyen privileged event;
-- **confirmed discovery/loss:** site/controller report, physical inventory mismatch, cihazın plansız bir party tarafından bulunması veya doğrulanmış provider/SOC escalation.
+- **uyarı:** tek bir kaçırılan aralık, olağan adres değişikliği veya kuyrukta büyüme;
+- **bozulmuş:** art arda üç kaçırma, yenileme gecikmesi, birincil uplink kaybı veya tekrarlanan yeniden başlatma;
+- **karantinaya al:** onaylanmamış karma/önyükleme/uplink değişikliği, yinelenen kimlik bilgisi, sentinel kullanımı veya beklenmeyen ayrıcalıklı olay;
+- **doğrulanmış keşif/kayıp:** saha denetleyicisi bildirimi, fiziksel envanter uyuşmazlığı, planlanmamış bir tarafın cihazı kurtarması veya doğrulanmış sağlayıcı/SOC yükseltmesi.
 
-Alert delivery'yi field node'dan bağımsız bir channel üzerinden test edin. Sensitive client/device detail'larını personal messaging veya consumer push account'larına göndermekten kaçının.
+Uyarıların saha düğümünden bağımsız bir kanal üzerinden iletilmesini test edin. Hassas istemci/cihaz ayrıntılarını kişisel mesajlaşma veya tüketici anlık bildirim hesaplarına göndermekten kaçının.
 
-## Suspected discovery veya capture runbook
+## <span class="translation-source-anchor" id="suspected-discovery-or-capture-runbook"></span>Şüpheli keşif veya ele geçirilme müdahale kılavuzu
 
-1. **Stop:** yeni job'ları ve operator session'larını suspend edin. “Watched olup olmadığını kontrol eden” bir probe göndermeyin.
-2. **Quarantine:** mevcut log'ları korurken broker'ın device identity'yi ve route'larını deny etmesini sağlayın.
-3. **Revoke:** device certificate/key, queue token, update credential ve single-purpose service token'ları revoke edin. Physical loss olasıysa organization SIM'i suspend edin.
-4. **Preserve:** controller, gateway, provider ve alert kayıtlarının snapshot'ını alın; trusted time'ı, işlemi kimin yaptığını ve son known configuration'ı kaydedin. Node'u clear etmeyin veya remote wipe uygulamayın.
-5. **Notify:** exercise controller, client incident contact ve authorization içinde tanımlanan legal/privacy contact'ları bilgilendirin. Bir third party cihazı bulduysa önceden kararlaştırılmış recovery process'i kullanın.
-6. **Assess:** node üzerindeki her secret'ın ve cached result'ın exposed olduğunu varsayın. Her secret'ın tam olarak nelere access sağlayabildiğini ve suspicious event sonrasında kullanılıp kullanılmadığını belirleyin.
-7. **Contain downstream:** etkilenen service credential'larını rotate edin, pending job'ları invalidate edin ve beklenmeyen activity için owned target/provider log'larını inceleyin.
-8. **Recover safely:** yalnızca authorized bir kişi aracılığıyla retrieve edin; photograph/package işlemi yapın, custody'yi kaydedin ve client'ın yönlendirdiği şekilde forensic evidence alın.
-9. **Resume with a new identity:** captured credential'ı asla sessizce yeniden etkinleştirmeyin. Known manifest'ten rebuild edin, control failure'ı düzeltin ve explicit approval alın.
+1. **Durdur:** yeni işleri ve operatör oturumlarını askıya alın. İzlenip izlenmediğinizi “kontrol etmek” için bir yoklama göndermeyin.
+2. **Karantinaya al:** mevcut günlükleri koruyarak aracının cihaz kimliğini ve rotalarını reddetmesini sağlayın.
+3. **İptal et:** cihaz sertifikasını/anahtarını, kuyruk belirtecini, güncelleme kimlik bilgisini ve tek amaçlı tüm hizmet belirteçlerini iptal edin. Fiziksel kayıp olasılığı varsa kuruluşa ait SIM’i askıya alın.
+4. **Koru:** denetleyici, ağ geçidi, sağlayıcı ve uyarı kayıtlarının anlık görüntüsünü alın; güvenilir zamanı, işlemi kimin yaptığını ve bilinen son yapılandırmayı kaydedin. Düğümün kayıtlarını silmeyin veya düğümü uzaktan temizlemeyin.
+5. **Bildir:** yetkilendirmede tanımlanan tatbikat denetleyicisiyle, istemcinin olay iletişim kişisiyle ve hukuk/gizlilik iletişim kişileriyle irtibata geçin. Cihazı üçüncü bir taraf bulduysa önceden kararlaştırılmış kurtarma sürecini kullanın.
+6. **Değerlendir:** düğümdeki tüm sırların ve önbelleğe alınmış sonuçların açığa çıktığını varsayın. Her sırrın tam olarak nelere erişebildiğini ve şüpheli olaydan sonra kullanılıp kullanılmadığını belirleyin.
+7. **Sonraki sistemlerde etkileri sınırla:** etkilenen hizmet kimlik bilgilerini yenileyin, bekleyen işleri geçersiz kılın ve beklenmedik davranışlar için size ait hedef/sağlayıcı günlüklerini inceleyin.
+8. **Güvenli şekilde kurtar:** cihazı yalnızca yetkili bir kişi aracılığıyla geri alın; fotoğrafını çekin/paketleyin, muhafaza zincirini kaydedin ve istemcinin talimatlarına göre adli inceleme kanıtı toplayın.
+9. **Yeni bir kimlikle devam edin:** ele geçirilen kimlik bilgisini asla sessizce yeniden etkinleştirmeyin. Bilinen manifestten yeniden oluşturun, denetim hatasını giderin ve açık onay alın.
 
-NIST'in güncel incident-response guidance'ı preparation, detection, response ve recovery süreçlerini organization-wide cybersecurity risk management ile bütünleştirir; client'ın ne olduğunu belirleyebilmesi ve uygun response'u seçebilmesi için önce preservation yapın.<sup>[[6]](#references)</sup>
+NIST’in güncel olay müdahale kılavuzu; hazırlık, tespit, müdahale ve kurtarma süreçlerini kurum çapındaki siber güvenlik risk yönetimine entegre eder. Önce kanıtları koruyun; böylece müşteri ne olduğunu belirleyebilir ve uygun müdahaleyi seçebilir.<sup>[[6]](#references)</sup>
 
-## Deployment öncesi capture drill
+## <span class="translation-source-anchor" id="capture-drill-before-deployment"></span>Dağıtım öncesi ele geçirme tatbikatı
 
-Unlocked bir test unit'i veya storage kopyasını ayrı bir reviewer'a verin ve şunları enumerate etmesini isteyin:
+Kilitleri açılmış bir test cihazını veya depolama biriminin kopyasını bağımsız bir incelemeciye verin ve aşağıdakileri listelemesini isteyin:
 
-1. device/site/engagement identifier'ları;
-2. operator name'leri, personal account'lar, home/workstation network'leri ve recovery contact'ları;
-3. controller/broker destination'ları ve credential'ları;
-4. client network profile'ları ve cached result'lar;
-5. her secret ile erişilebilen diğer device/project'ler;
-6. value veya payment credential'ları;
-7. controller'ın neyi revoke edebildiği ve bunu ne kadar hızlı yapabildiği;
-8. hangi activity'nin central log'lardan attributable olarak kaldığı.
+1. cihaz/saha/çalışma kimlik bilgileri;
+2. operatör adları, kişisel hesaplar, ev/iş istasyonu ağları ve kurtarma iletişim bilgileri;
+3. denetleyici/aracı hedefleri ve kimlik bilgileri;
+4. müşteri ağ profilleri ve önbelleğe alınmış sonuçlar;
+5. her bir gizli bilgiyle erişilebilen diğer cihazlar/projeler;
+6. değer veya ödeme kimlik bilgileri;
+7. denetleyicinin neleri ve ne kadar hızlı iptal edebileceği;
+8. merkezi günlüklerden hangi etkinliklerin kime atfedilebileceği.
 
-Pass criteria: sıfır personal account/workstation key; sıfır cross-engagement veya enrollment authority; payment credential yok; bounded encrypted cache; belgelenmiş tek bir device-revocation action; eksiksiz controller-side accountability. Beklenmeyen her personal link'i veya lateral capability'yi release blocker olarak ele alın.
+Başarı ölçütleri: kişisel hesap veya iş istasyonu anahtarı sıfır; çalışmalar arası yetki veya kayıt yetkisi sıfır; ödeme kimlik bilgisi yok; kapsamı sınırlı, şifrelenmiş önbellek; belgelenmiş tek bir cihaz iptali işlemi; denetleyici tarafında eksiksiz hesap verebilirlik. Beklenmedik herhangi bir kişisel bağlantıyı veya yanal hareket olanağını yayına çıkışı engelleyen bir sorun olarak değerlendirin.
 
-## Closeout
+## <span class="translation-source-anchor" id="closeout"></span>Çalışma sonu
 
-1. Scope sona erdiğinde job'ları durdurun ve broker route'unu disable edin.
-2. Exact inventory'yi retrieve edip reconcile edin; eksik olan her şeyi raporlayın.
-3. Engagement retention plan'a uygun olarak log/result'ları ve gerekiyorsa forensic image'ı koruyun.
-4. Hardware recovery edilmiş olsa bile device, SIM, queue, update ve service identity'lerini revoke edin.
-5. Yalnızca preservation/acceptance sonrasında media'yı owner'ın onaylı data-disposal process'i ile sanitize veya destroy edin ve tamamlanmasını kaydedin. Bu, concealment değil lifecycle management'tır.
-6. Venue NAC/DHCP reservation'larını, broker route'larını, DNS'i, cloud role'larını, alert rule'larını ve temporary contact'ları kaldırın.
-7. Observed detection'ı, kaçırılan telemetry'yi, quarantine süresini ve capture'ın ortaya çıkardığı her artifact'i belgeleyin.
+1. Kapsam süresi sona erdiğinde işleri durdurun ve aracı rotasını devre dışı bırakın.
+2. Envanterin tamamını geri alın ve mutabakatını yapın; eksik olanları bildirin.
+3. Günlükleri/sonuçları ve gerekiyorsa adli bilişim görüntüsünü, çalışma saklama planına uygun olarak koruyun.
+4. Donanım geri alınmış olsa bile cihaz, SIM, kuyruk, güncelleme ve hizmet kimliklerini iptal edin.
+5. Yalnızca koruma/kabul işlemlerinden sonra, sahibinin onaylı veri imha sürecini kullanarak ortamları güvenli biçimde temizleyin veya imha edin ve tamamlandığını kaydedin. Bu, yaşam döngüsü yönetimidir; gizleme değildir.
+6. Mekânın NAC/DHCP rezervasyonlarını, aracı rotalarını, DNS kayıtlarını, bulut rollerini, uyarı kurallarını ve geçici iletişim bilgilerini kaldırın.
+7. Gözlemlenen tespitleri, kaçırılan telemetriyi, karantinaya alma süresini ve ele geçirmenin açığa çıkardığı her türlü öğeyi belgeleyin.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [NIST — IoT Device Cybersecurity Capability Catalog](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
-- [2] [SPIFFE — Concepts and short-lived workload identities](https://spiffe.io/docs/latest/spiffe/concepts/)
-- [3] [WireGuard — Quick Start: Persistent Keepalive](https://www.wireguard.com/quickstart/)
-- [4] [RFC 8656 — Traversal Using Relays around NAT (TURN)](https://www.rfc-editor.org/rfc/rfc8656.html)
-- [5] [CISA — Use Logging on Business Systems](https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/use-logging-on-business-systems)
-- [6] [NIST SP 800-61 Rev. 3 — Incident Response Recommendations and Considerations](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
+- [1] [NIST — IoT Cihazı Siber Güvenlik Yetenekleri Kataloğu](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) ve [NIST — Siber Güvenlik Olay Farkındalığı](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
+- [2] [SPIFFE — Kavramlar ve kısa ömürlü iş yükü kimlikleri](https://spiffe.io/docs/latest/spiffe/concepts/)
+- [3] [WireGuard — Hızlı Başlangıç: Kalıcı Keepalive](https://www.wireguard.com/quickstart/)
+- [4] [RFC 8656 — NAT Çevresinde Aktarıcı Kullanımı (TURN)](https://www.rfc-editor.org/rfc/rfc8656.html)
+- [5] [CISA — İş Sistemlerinde Günlük Kaydı Kullanımı](https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/use-logging-on-business-systems)
+- [6] [NIST SP 800-61 Rev. 3 — Olay Müdahalesi Önerileri ve Dikkat Edilmesi Gerekenler](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
 {{#include ../banners/hacktricks-training.md}}
