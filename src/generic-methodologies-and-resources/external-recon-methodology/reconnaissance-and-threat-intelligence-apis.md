@@ -150,7 +150,7 @@ Potražite domen (registrara, datume registracije i isteka, servere imena, IP ad
 - [21] [DeHashed](https://www.dehashed.com/)
 - [22] [psbdmp](https://psbdmp.ws/)
 - [23] [EmailRep](https://emailrep.io/)
-- [24] [Корнеллское исследование — протоколы проверки скомпрометированных учетных данных (включая GhostProject)](https://rist.tech.cornell.edu/papers/c3.pdf)
+- [24] [Kornelovo istraživanje — Protokoli za proveru kompromitovanih akreditiva (uključuje GhostProject)](https://rist.tech.cornell.edu/papers/c3.pdf)
 - [25] [BinaryEdge](https://www.binaryedge.io/)
 - [26] [API Have I Been Pwned](https://haveibeenpwned.com/API/v3)
 - [27] [IP2Location.io](https://www.ip2location.io/)

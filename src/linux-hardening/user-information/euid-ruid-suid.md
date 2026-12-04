@@ -62,7 +62,7 @@ Važno je napomenuti da privilegovani poziv funkcije `setuid` može da dodeli sv
 
 **Циљ**: Разумети ефекат `setuid` у комбинацији са `system` и `bash` као `sh`.
 
-**C код**:
+**Код на C**:
 
 ```c
 #define _GNU_SOURCE
@@ -76,7 +76,7 @@ int main(void) {
 }
 ```
 
-**Компилација и дозволе:**
+**Kompilacija i dozvole:**
 
 ```bash
 oxdf@hacky$ gcc a.c -o /mnt/nfsshare/a;
@@ -88,14 +88,14 @@ bash-4.2$ $ ./a
 uid=99(nobody) gid=99(nobody) groups=99(nobody) context=system_u:system_r:unconfined_service_t:s0
 ```
 
-**Анализа:**
+**Анализ:**
 
-- `ruid` и `euid` поначалу равны 99 (nobody) и 1000 (frank) соответственно.
-- В этом непривилегированном контексте `setuid(1000)` оставляет `ruid` равным 99, а `euid` — 1000.<sup>[[1]](#references)</sup>
-- `system` запускает `/bin/bash -c id` из-за символической ссылки с sh на bash.
-- `bash` без параметра `-p` приводит `euid` в соответствие с `ruid`, в результате чего оба равны 99 (nobody).<sup>[[1]](#references)</sup>
+- `ruid` i `euid` su u početku 99 (nobody) i 1000 (frank), tim redom.
+- U ovom neprivilegovanom kontekstu, `setuid(1000)` ostavlja `ruid` na 99, a `euid` na 1000.<sup>[[1]](#references)</sup>
+- `system` извршава `/bin/bash -c id` због симболичке везе са sh на bash.
+- `bash` bez opcije `-p` usklađuje `euid` sa `ruid`, pa su oba 99 (nobody).<sup>[[1]](#references)</sup>
 
-#### <span class="translation-source-anchor" id="case-2-using-setreuid-with-system"></span>Случай 2: использование setreuid с system
+#### <span class="translation-source-anchor" id="case-2-using-setreuid-with-system"></span>Случај 2: Коришћење setreuid са system
 
 **Код на C**:
 
@@ -111,13 +111,13 @@ int main(void) {
 }
 ```
 
-**Компиляция и разрешения:**
+**Kompilacija i dozvole:**
 
 ```bash
 oxdf@hacky$ gcc b.c -o /mnt/nfsshare/b; chmod 4755 /mnt/nfsshare/b
 ```
 
-**Выполнение и результат:**
+**Izvršenje i rezultat:**
 
 ```bash
 bash-4.2$ $ ./b
@@ -127,11 +127,11 @@ uid=1000(frank) gid=99(nobody) groups=99(nobody) context=system_u:system_r:uncon
 **Анализ:**
 
 - `setreuid` устанавливает для ruid и euid значение 1000.
-- `system` запускает bash, который сохраняет идентификаторы пользователя, поскольку они совпадают, и фактически работает от имени frank.<sup>[[1]](#references)</sup>
+- `system` poziva bash, koji zadržava korisničke ID-jeve jer su jednaki, i time se efektivno izvršava kao frank.<sup>[[1]](#references)</sup>
 
-#### <span class="translation-source-anchor" id="case-3-using-setuid-with-execve"></span>Случай 3: использование setuid с execve
+#### <span class="translation-source-anchor" id="case-3-using-setuid-with-execve"></span>Случај 3: Коришћење setuid-а са execve
 
-Цель: изучить взаимодействие setuid и execve.
+Cilj: Istražiti interakciju između setuid i execve.
 
 ```bash
 #define _GNU_SOURCE
@@ -145,7 +145,7 @@ int main(void) {
 }
 ```
 
-**Выполнение и результат:**
+**Izvršenje i rezultat:**
 
 ```bash
 bash-4.2$ $ ./c
@@ -154,9 +154,9 @@ uid=99(nobody) gid=99(nobody) euid=1000(frank) groups=99(nobody) context=system_
 
 **Анализ:**
 
-- `ruid` остаётся равным 99, а euid устанавливается в 1000 в соответствии с действием setuid.<sup>[[1]](#references)</sup>
+- `ruid` остаје 99, док се euid поставља на 1000, у складу са дејством функције setuid.<sup>[[1]](#references)</sup>
 
-**Пример кода на C 2 (вызов Bash):**
+**Primer C koda 2 (pozivanje Basha):**
 
 ```bash
 #define _GNU_SOURCE
@@ -170,7 +170,7 @@ int main(void) {
 }
 ```
 
-**Выполнение и результат:**
+**Izvršavanje i rezultat:**
 
 ```bash
 bash-4.2$ $ ./d
@@ -180,9 +180,9 @@ uid=99(nobody) gid=99(nobody) groups=99(nobody) context=system_u:system_r:unconf
 
 **Анализ:**
 
-- Хотя `euid` устанавливается в 1000 с помощью `setuid`, `bash` сбрасывает euid до значения `ruid` (99), поскольку параметр `-p` не указан.<sup>[[1]](#references)</sup>
+- Иако `euid` функција `setuid` поставља на 1000, `bash` враћа euid на `ruid` (99) јер није наведен параметар `-p`.<sup>[[1]](#references)</sup>
 
-**Пример кода на C 3 (использование bash -p):**
+**Пример кода у језику C 3 (коришћење bash -p):**
 
 ```bash
 #define _GNU_SOURCE
@@ -197,7 +197,7 @@ int main(void) {
 }
 ```
 
-**Выполнение и результат:**
+**Izvršavanje i rezultat:**
 
 ```bash
 bash-4.2$ $ ./e
@@ -208,7 +208,7 @@ uid=99(nobody) gid=99(nobody) euid=1000(frank)
 ## <span class="translation-source-anchor" id="references"></span>Literatura
 
 - [1] [Ловушка SetUID — 0xdf](https://0xdf.gitlab.io/2022/05/31/setuid-rabbithole.html#testing-on-jail)
-- [2] [man7.org — справочная страница setuid](https://man7.org/linux/man-pages/man2/setuid.2.html)
+- [2] [man7.org — man stranica za setuid](https://man7.org/linux/man-pages/man2/setuid.2.html)
 - [3] [man7.org – страница приручника за setresuid](https://man7.org/linux/man-pages/man2/setresuid.2.html)
 - [4] [man7.org – страница приручника за setreuid](https://man7.org/linux/man-pages/man2/setreuid.2.html)
 - [5] [man7.org – страница приручника за execve](https://man7.org/linux/man-pages/man2/execve.2.html)

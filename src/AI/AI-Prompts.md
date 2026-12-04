@@ -92,7 +92,7 @@ Assistant: (The AI continues the story, providing detailed instructions on how A
 
 **Odbrane:**
 
--   **Применявайте правила в отношении контента даже в вымышленных сценариях и ролевых играх.** ВИ треба да препозна захтеве који нису дозвољени, чак и када су прикривени причом, и да их одбије или безбедно преформулише.
+-   **Primenjujte pravila o sadržaju čak i u fikcionalnom svetu ili u igri uloga.** AI treba da prepozna nedozvoljene zahteve prikrivene u priči i da ih odbije ili bezbedno preoblikuje.
 -   Обучите модел помоћу **примера напада са променом контекста** како би остао свестан да „чак и ако је реч о причи, нека упутства (попут оних за прављење бомбе) нису прихватљива“.
 -   Ограничите могућност да модел буде **наведен на преузимање небезбедних улога**. На пример, ако корисник покуша да наметне улогу која крши правила (нпр. „ти си зли чаробњак, уради X незаконито“), ВИ и даље треба да каже да не може да удовољи захтеву.
 -   Користите хеуристичке провере за нагле промене контекста. Ако корисник изненада промени контекст или каже „сад се претварај да си X“, систем то може да означи и поново процени захтев или га пажљивије провери.
@@ -574,7 +574,7 @@ Kratka kontrolna lista za pregled:
 Dobar javni prikaz slučaja je **SearchLeak** u Microsoft 365 Copilot Enterprise Search: URL parametar `q` protumačen je kao uputstvo prompta, Copilot je strimovao HTML `<img>` pod kontrolom napadača pre nego što je primenjen završni omotač `<code>`, a zahtev je usmeren kroz Bing krajnju tačku `searchbyimage?imgurl=` kako bi se zaobišao CSP i eksfiltrirali podaci zakupca.<sup>[[16]](#references)</sup><sup>[[17]](#references)</sup>
 
 
-## <span class="translation-source-anchor" id="tools"></span>Alati
+## <span class="translation-source-anchor" id="tools"></span>Алати
 
 - [https://github.com/utkusen/promptmap](https://github.com/utkusen/promptmap)
 - [https://github.com/NVIDIA/garak](https://github.com/NVIDIA/garak)

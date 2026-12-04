@@ -338,7 +338,7 @@ A) Inicijalizacija sesije
 - Sačuvajte vraćeni `Mcp-Session-Id` i uključujte ga u naredne zahteve u skladu sa pravilima transporta.<sup>[[41]](#references)</sup>
 
 B) Nabrajanje mogućnosti
-- Alati
+- Алати
 
 ```json
 {"jsonrpc":"2.0","id":10,"method":"tools/list"}
@@ -757,7 +757,7 @@ EOF
 - [21] [Подршка за Otto — тестирање MCP сервера](https://bishopfox.com/blog/otto-support-testing-mcp-servers)
 - [22] [GHSA-3gcm-f6qx-ff7p / CVE-2025-59528 – убацивање JavaScript кода у Flowise CustomMCP](https://github.com/advisories/GHSA-3gcm-f6qx-ff7p)
 - [23] [GHSA-2vv2-3x8x-4gv7 / CVE-2025-8943 – извршавање прилагођених MCP команди у Flowise-у](https://github.com/advisories/GHSA-2vv2-3x8x-4gv7)
-- [24] [Преглед Metasploit-а 28. 11. 2025. – нови експлойти за прилагођени MCP и убацивање JS кода у Flowise](https://www.rapid7.com/blog/post/pt-metasploit-wrap-up-11-28-2025)
+- [24] [Metasploit — pregled 28. 11. 2025. – novi Flowise prilagođeni MCP i JS eksploiti za ubacivanje](https://www.rapid7.com/blog/post/pt-metasploit-wrap-up-11-28-2025)
 - [25] [JFrog – даљинско извршавање кода преко системских команди у Flowise-у (JFSA-2025-001380578)](https://research.jfrog.com/vulnerabilities/flowise-os-command-remote-code-execution-jfsa-2025-001380578)
 - [26] [MCP у Burp Suite-у: од пописивања до циљаног искоришћавања](https://trustedsec.com/blog/mcp-in-burp-suite-from-enumeration-to-targeted-exploitation)
 - [27] [Додатак MCP Attack Surface Detector (MCP-ASD)](https://github.com/hoodoer/MCP-ASD)

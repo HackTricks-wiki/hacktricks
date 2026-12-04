@@ -100,11 +100,11 @@ Mali nenegativni celi brojevi mogu da se konstruišu iz logičkih izraza bez kon
 - 2: (не \[]) + (не \[])
 - ...
 
-### <span class="translation-source-anchor" id="exploit-script"></span>Скрипт эксплойта <a href="#exploit-script-1" id="exploit-script-1"></a>
+### <span class="translation-source-anchor" id="exploit-script"></span>Eksploataciona skripta <a href="#exploit-script-1" id="exploit-script-1"></a>
 
-В исходном эксплойте использовались имена, а не константы, чтобы уложиться в ограничение длины в задании.<sup>[[1]](#references)</sup>
+Originalni eksploat je koristio imena umesto konstanti kako bi ostao u okviru ograničenja dužine izazova.<sup>[[1]](#references)</sup>
 
-Этот вспомогательный код перебирает смещения имён-кандидатов, создавая объект кода с пустым кортежем `co_names`.<sup>[[1]](#references)</sup>
+Ovaj pomoćni program pretražuje pomeraje kandidata za imena tako što konstruiše objekat koda sa praznom n-torkom `co_names`.<sup>[[1]](#references)</sup>
 
 ```python
 from types import CodeType
@@ -141,7 +141,7 @@ if __name__ == '__main__':
 # for i in $(seq 0 10000); do python find.py $i ; done
 ```
 
-Приведённый ниже генератор сопоставляет найденные смещения именам и формирует полезную нагрузку на уровне исходного кода.<sup>[[1]](#references)</sup>
+Generator ispod mapira pronađene pomeraje na imena i emituje sadržaj na nivou izvornog koda.<sup>[[1]](#references)</sup>
 
 ```python
 import sys
@@ -220,7 +220,7 @@ print(source)
 12345678910111213141516171819202122232425262728293031323334353637383940414243444546474849505152535455565758596061626364656667686970717273
 ```
 
-В общих чертах созданная полезная нагрузка получает глобальные переменные функции, восстанавливает `builtins` и вызывает `eval(input())`.<sup>[[1]](#references)</sup>
+Uopšteno, generisani sadržaj pribavlja globalne promenljive funkcije, vraća `builtins` i poziva `eval(input())`.<sup>[[1]](#references)</sup>
 
 ```python
 getattr = (None).__getattribute__('__class__').__getattribute__
@@ -237,17 +237,17 @@ builtins['eval'](builtins['input']())
 
 ---
 
-### <span class="translation-source-anchor" id="version-notes-and-affected-opcodes-python-311313"></span>Примечания по версиям и затронутые опкоды (Python 3.11–3.13)
+### <span class="translation-source-anchor" id="version-notes-and-affected-opcodes-python-311313"></span>Napomene o verzijama i pogođeni opkodovi (Python 3.11–3.13)
 
-- В CPython 3.11–3.13 инструкции по-прежнему используют целочисленные операнды для индексации таблиц констант и имён объекта кода. Ako je bilo koja torka kraća od indeksirane pozicije, neprovereni pristup može da pročita pokazivač na susedni objekat i izazove pad ili da izvrši operacije nad njim; tačno ponašanje zavisi od verzije i izdanja interpretera.<sup>[[2]](#references)[[3]](#references)</sup>
-  - `LOAD_CONST consti` и (начиная с 3.12) `RETURN_CONST consti` считывают `co_consts[consti]`.<sup>[[2]](#references)</sup>
-  - К таблице имён напрямую обращаются `LOAD_NAME`, `STORE_NAME`, `DELETE_NAME`, `STORE_GLOBAL`, `DELETE_GLOBAL`, `IMPORT_NAME`, `IMPORT_FROM`, `STORE_ATTR`, `DELETE_ATTR`, а также (начиная с 3.12) `LOAD_FROM_DICT_OR_GLOBALS`.<sup>[[2]](#references)</sup>
-  - `LOAD_GLOBAL namei` и `LOAD_ATTR namei` используют `co_names[namei >> 1]`; младший бит управляет документированным поведением NULL/метода. (Начиная с 3.12) `LOAD_SUPER_ATTR namei` использует `co_names[namei >> 2]` и кодирует два флага в младших битах.<sup>[[2]](#references)</sup>
+- Na CPython-u 3.11–3.13, instrukcije i dalje koriste celobrojne operande za indeksiranje tabela konstanti i imena objekta koda. Ako je bilo koja torka kraća od indeksirane pozicije, neprovereni pristup može da pročita pokazivač na susedni objekat i izazove pad ili da izvrši operacije nad njim; tačno ponašanje zavisi od verzije i izdanja interpretera.<sup>[[2]](#references)[[3]](#references)</sup>
+  - `LOAD_CONST consti` i (od 3.12) `RETURN_CONST consti` čitaju `co_consts[consti]`.<sup>[[2]](#references)</sup>
+  - Korisnici tabele imena uključuju `LOAD_NAME`, `STORE_NAME`, `DELETE_NAME`, `STORE_GLOBAL`, `DELETE_GLOBAL`, `IMPORT_NAME`, `IMPORT_FROM`, `STORE_ATTR`, `DELETE_ATTR`, i (od 3.12) `LOAD_FROM_DICT_OR_GLOBALS`.<sup>[[2]](#references)</sup>
+  - `LOAD_GLOBAL namei` i `LOAD_ATTR namei` koriste `co_names[namei >> 1]`; najniži bit kontroliše dokumentovano ponašanje NULL/metod. (Od 3.12) `LOAD_SUPER_ATTR namei` koristi `co_names[namei >> 2]` i pakuje dve zastavice u svoje najniže bitove.<sup>[[2]](#references)</sup>
 - Python 3.11+ uveo je adaptivne/ugrađene keševe koji dodaju skrivene unose `CACHE` između instrukcija. Ručno sastavljen bajtkod mora da uzme u obzir te unose prilikom izrade `co_code`.<sup>[[2]](#references)</sup>
 
 Praktična posledica: raspored bajtkoda i rekonstruisani pomaci zavise od verzije i izdanja. Testirajte tehniku i svaki generisani payload u ciljnoj verziji CPythona pre nego što se oslonite na njih.<sup>[[2]](#references)</sup>
 
-### <span class="translation-source-anchor" id="quick-scanner-for-useful-oob-indexes-311312-compatible"></span>Быстрый поиск полезных индексов за границами массива (совместимо с 3.11+/3.12+)
+### <span class="translation-source-anchor" id="quick-scanner-for-useful-oob-indexes-311312-compatible"></span>Brzi skener za korisne OOB indekse (kompatibilan sa 3.11+/3.12+)
 
 Ako želite da direktno iz bajtkoda, a ne iz izvornog koda visokog nivoa, tražite zanimljive objekte, možete da generišete minimalne objekte koda i isprobavate indekse grubom silom. Pomoćna funkcija u nastavku ubacuje ugrađene keše u skladu sa metapodacima `dis` ciljnog interpretera.<sup>[[2]](#references)</sup>
 
@@ -291,10 +291,10 @@ for idx in range(0, 300):
 ```
 
 Napomene
-- Чтобы проверить имена, замените `LOAD_CONST` на `LOAD_NAME`/`LOAD_GLOBAL`/`LOAD_ATTR` и скорректируйте использование стека и упакованный операнд для целевого опкода.<sup>[[2]](#references)</sup>
+- Da biste ispitali imena, zamenite `LOAD_CONST` sa `LOAD_NAME`/`LOAD_GLOBAL`/`LOAD_ATTR` i prilagodite upotrebu steka i upakovani operand ciljnom opkodu.<sup>[[2]](#references)</sup>
 - Po potrebi upotrebite `EXTENDED_ARG` ili više bajtova za `arg` da biste dosegli indekse veće od 255. Ova pomoćna funkcija ispisuje samo niži bajt operanda, pa za veće indekse treba napraviti sirove bajtove ili upotrebiti više učitavanja.<sup>[[2]](#references)</sup>
 
-### <span class="translation-source-anchor" id="minimal-bytecode-only-rce-pattern-co_consts-oob--builtins--evalinput"></span>Минимальный шаблон RCE только на байткоде (выход за границы co_consts → builtins → eval/input)
+### <span class="translation-source-anchor" id="minimal-bytecode-only-rce-pattern-co_consts-oob--builtins--evalinput"></span>Minimalni obrazac za RCE samo pomoću bajtkoda (OOB u co_consts → builtins → eval/input)
 
 Kada utvrdite indeks `co_consts` koji upućuje na modul ugrađenih funkcija, možete da rekonstruišete `eval(input())` bez `co_names` manipulisanjem stekom. Materijali sa zvaničnog takmičenja B01lers CTF 2024 `awpcode` opisuju isti obrazac čitanja van granica niza.<sup>[[4]](#references)</sup>
 
