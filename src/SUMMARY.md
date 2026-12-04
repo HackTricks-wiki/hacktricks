@@ -121,8 +121,8 @@
   - [Pyscript](generic-methodologies-and-resources/python/pyscript.md)
   - [Αιτήματα ιστού](generic-methodologies-and-resources/python/web-requests.md)
   - [Βασικές αρχές της Python](generic-methodologies-and-resources/python/basic-python.md)
-- [Επιθέσεις πλευρικού καναλιού σε πρωτόκολλα ανταλλαγής μηνυμάτων](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
-  - [Παράπλευρο Κανάλι Πακέτου Προκλειδιών του WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
+- [E2EE Messenger Πλευρικά κανάλια χρονισμού αποδεικτικών παράδοσης](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
+- [WhatsApp Πλευρικό κανάλι αναπλήρωσης πακέτου Prekey](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
 - [Μοντελοποίηση Απειλών](generic-methodologies-and-resources/threat-modeling.md)
 - [Διαφυγή από το Sandbox της Lua](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
