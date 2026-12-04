@@ -5,13 +5,15 @@
     "src/generic-methodologies-and-resources/python/bypass-python-sandboxes/reportlab-xhtml2pdf-triple-brackets-expression-evaluation-rce-cve-2023-33733.md": "0f921ec92f9c599ea996140f7e233ca98b9b0296",
     "src/linux-hardening/linux-basics/linux-privilege-escalation/README.md": "00117798ff09e92beab8b09c44c0de2a3eeacf57",
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-protocols.md": "94ce820b4abb13086486d0c21791c942fa18a54d",
+    "src/mobile-pentesting/android-app-pentesting/adb-commands.md": "1badce883c7d908cfd7c6233c1c53e113005d007",
     "src/network-services-pentesting/135-pentesting-msrpc.md": "376eb6049930b1f477405b26a944ca855534bb54",
     "src/network-services-pentesting/pentesting-voip/README.md": "8e461965c38abd494ce9b669d1835e3f9bff904a",
     "src/pentesting-web/deserialization/java-hessian-burlap-amf-deserialization.md": "06f17d41c81f99e77ad35f943c5a645fcf8dbf9d",
     "src/pentesting-web/deserialization/nodejs-proto-prototype-pollution/README.md": "249cbf9ec692ce88f6bb3f10f8f1b528d00ddb83",
     "src/pentesting-web/websocket-attacks.md": "da56b4c915e4ecb17dcd0609d2322edf763519ff",
     "src/pentesting-web/xss-cross-site-scripting/dom-clobbering.md": "ceff5a5deb3db58e889bd8cb19a445bdc3717501",
-    "src/windows-hardening/av-bypass.md": "d67d8a8fa91fdb3ed54f74bc30f8760357b04de6"
+    "src/windows-hardening/av-bypass.md": "d67d8a8fa91fdb3ed54f74bc30f8760357b04de6",
+    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "4fca3f0ef757a9cc0f043eea42f277fb2f41f3f0"
   },
   "sources": {
     "src/AI/AI-A2A-Protocol.md": "4dae38cc573abf77c99904f8e802fef5a4d51349",
@@ -385,6 +387,7 @@
     "src/mobile-pentesting/android-app-pentesting/README.md": "7c4718b56a12c0bdf959931b173f57b9dcc6c66a",
     "src/mobile-pentesting/android-app-pentesting/abusing-android-media-pipelines-image-parsers.md": "e25eda4f442f0f998609eef1c5a43b86d12ff0ee",
     "src/mobile-pentesting/android-app-pentesting/accessibility-services-abuse.md": "0d041b8922b611dca6457bcdeb821c53adacc43b",
+    "src/mobile-pentesting/android-app-pentesting/adb-commands.md": "512bc55865f04e143b9abd2eb803de8a4bba0874",
     "src/mobile-pentesting/android-app-pentesting/android-anti-instrumentation-and-ssl-pinning-bypass.md": "7cf722803da81e9bcbfc12b336015c52b1d1b27a",
     "src/mobile-pentesting/android-app-pentesting/android-applications-basics.md": "c8bffdc14d3f9595e45ae0ba4b06e6cd943009e5",
     "src/mobile-pentesting/android-app-pentesting/android-enterprise-work-profile-bypass.md": "068b0c09ce2be538df82d4d58c0a429b1b7b12ed",
@@ -809,7 +812,7 @@
     "src/windows-hardening/windows-local-privilege-escalation/local-ntlm-reflection-via-smb-arbitrary-port.md": "3fefdaa1057b307ada4008b7d26718218feb0f24",
     "src/windows-hardening/windows-local-privilege-escalation/named-pipe-client-impersonation.md": "01a20efcfcc48c258e6164c6de247403872baa21",
     "src/windows-hardening/windows-local-privilege-escalation/notepad-plus-plus-plugin-autoload-persistence.md": "2aa045610adfb76bf618e89addb59db6bf5b93e3",
-    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "e8f2a3088a5857f60e0cb408f74bebfd8e57eec7",
+    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "71349a94de2a44fc96fd019a78b60d6c1aa63f35",
     "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-with-autorun-binaries.md": "fc549a4a4e0879833962bb43ba6dc064352147a3",
     "src/windows-hardening/windows-local-privilege-escalation/roguepotato-and-printspoofer.md": "0b24b51bb3967e924bd3a9e5b18c9e028fd1a4e2",
     "src/windows-hardening/windows-local-privilege-escalation/secure-desktop-accessibility-registry-propagation-regpwn.md": "d644adf7d999c79dd740b4587027dab45db68088",
