@@ -4,11 +4,14 @@
   "segment_outputs": {
     "src/generic-methodologies-and-resources/python/bypass-python-sandboxes/reportlab-xhtml2pdf-triple-brackets-expression-evaluation-rce-cve-2023-33733.md": "4104e53580e1b82cd4512f457c2eff46ba5a3409",
     "src/hardware-physical-access/radio-hacking/pentesting-ble-bluetooth-low-energy.md": "855994b40039339b450c2078d0f029a6a301efb9",
+    "src/mobile-pentesting/android-app-pentesting/adb-commands.md": "1ad1e37108b62f955779bc20a391f69f8da4d809",
     "src/network-services-pentesting/pentesting-voip/README.md": "c147056028fbd70f764aa93eb0024afa7f8c16c2",
+    "src/pentesting-web/deserialization/java-hessian-burlap-amf-deserialization.md": "163aa6bc59f46b444c889319b3cbc86edd082843",
     "src/pentesting-web/websocket-attacks.md": "5bce91eb3f2d8a9fddfcdb19e18bf11c3f192ae1",
     "src/pentesting-web/xss-cross-site-scripting/dom-clobbering.md": "c12ae3fe6dd179bfc893089451de8e4dd5654bc8",
     "src/windows-hardening/active-directory-methodology/printnightmare.md": "a33604fb14f1a52cc65138f9ff9480f685750720",
-    "src/windows-hardening/av-bypass.md": "d744cf3a28ee3e52f54e8f1fdade1371d3816a03"
+    "src/windows-hardening/av-bypass.md": "d744cf3a28ee3e52f54e8f1fdade1371d3816a03",
+    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "9189d9ad05f9b9d055f3a6456e18daee2c2f4982"
   },
   "sources": {
     "src/AI/AI-Deep-Learning.md": "1f64791f6815873f1399b31f7054345131136bbd",
@@ -341,7 +344,7 @@
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-tcc/macos-tcc-payloads.md": "18935acea3c84a1c17f9aa0723e1f20be7c81f03",
     "src/mobile-pentesting/android-app-pentesting/README.md": "7c4718b56a12c0bdf959931b173f57b9dcc6c66a",
     "src/mobile-pentesting/android-app-pentesting/abusing-android-media-pipelines-image-parsers.md": "e25eda4f442f0f998609eef1c5a43b86d12ff0ee",
-    "src/mobile-pentesting/android-app-pentesting/adb-commands.md": "4c2f45ebf562f85d875a79af7b31cf4df488dfe8",
+    "src/mobile-pentesting/android-app-pentesting/adb-commands.md": "512bc55865f04e143b9abd2eb803de8a4bba0874",
     "src/mobile-pentesting/android-app-pentesting/android-anti-instrumentation-and-ssl-pinning-bypass.md": "7cf722803da81e9bcbfc12b336015c52b1d1b27a",
     "src/mobile-pentesting/android-app-pentesting/android-applications-basics.md": "c8bffdc14d3f9595e45ae0ba4b06e6cd943009e5",
     "src/mobile-pentesting/android-app-pentesting/android-hce-nfc-emv-relay-attacks.md": "83baeca4422df864329f4c5a4c4b99c7dbfa54e2",
@@ -518,6 +521,7 @@
     "src/pentesting-web/deserialization/exploiting-__viewstate-knowing-the-secret.md": "5abebc6bfa7b82d1209fe7ecfe96794a22770af1",
     "src/pentesting-web/deserialization/exploiting-__viewstate-parameter.md": "558ae0f6051a920bf8b9fcb237e9cbe7b08e1ed9",
     "src/pentesting-web/deserialization/java-dns-deserialization-and-gadgetprobe.md": "3e7430a299ed80891db02a17709f3a44c93ad804",
+    "src/pentesting-web/deserialization/java-hessian-burlap-amf-deserialization.md": "5cc9affb103efc918d23ce98bcd1c22a27d2329a",
     "src/pentesting-web/deserialization/java-signedobject-gated-deserialization.md": "ed813321a75f26a90a641d2ad34f8d56575e5cc6",
     "src/pentesting-web/deserialization/java-transformers-to-rutime-exec-payload.md": "7ce65e3fa5aa35c34e1a95522a9f1aeac56d5839",
     "src/pentesting-web/deserialization/jndi-java-naming-and-directory-interface-and-log4shell.md": "387cc1c46142807f73f9994d7257a084239e68bc",
@@ -701,6 +705,7 @@
     "src/windows-hardening/windows-local-privilege-escalation/local-ntlm-reflection-via-smb-arbitrary-port.md": "3fefdaa1057b307ada4008b7d26718218feb0f24",
     "src/windows-hardening/windows-local-privilege-escalation/named-pipe-client-impersonation.md": "01a20efcfcc48c258e6164c6de247403872baa21",
     "src/windows-hardening/windows-local-privilege-escalation/notepad-plus-plus-plugin-autoload-persistence.md": "2aa045610adfb76bf618e89addb59db6bf5b93e3",
+    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "71349a94de2a44fc96fd019a78b60d6c1aa63f35",
     "src/windows-hardening/windows-local-privilege-escalation/roguepotato-and-printspoofer.md": "0b24b51bb3967e924bd3a9e5b18c9e028fd1a4e2",
     "src/windows-hardening/windows-local-privilege-escalation/secure-desktop-accessibility-registry-propagation-regpwn.md": "d644adf7d999c79dd740b4587027dab45db68088",
     "src/windows-hardening/windows-local-privilege-escalation/sedebug-+-seimpersonate-copy-token.md": "c37d76199cceee169d4ccb161e90edfb37aa5747",
