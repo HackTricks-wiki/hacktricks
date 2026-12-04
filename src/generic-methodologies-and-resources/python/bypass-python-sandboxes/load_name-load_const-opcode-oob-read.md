@@ -239,17 +239,17 @@ builtins['eval'](builtins['input']())
 
 ### <span class="translation-source-anchor" id="version-notes-and-affected-opcodes-python-311313"></span>Примечания по версиям и затронутые опкоды (Python 3.11–3.13)
 
-- В CPython 3.11–3.13 инструкции по-прежнему используют целочисленные операнды для индексации таблиц констант и имён объекта кода. Если один из кортежей короче указанного индекса, непроверенный доступ может прочитать указатель на соседний объект, вызвать сбой или выполнить над ним операцию; точное поведение зависит от сборки интерпретатора.<sup>[[2]](#references)[[3]](#references)</sup>
+- В CPython 3.11–3.13 инструкции по-прежнему используют целочисленные операнды для индексации таблиц констант и имён объекта кода. Ako je bilo koja torka kraća od indeksirane pozicije, neprovereni pristup može da pročita pokazivač na susedni objekat i izazove pad ili da izvrši operacije nad njim; tačno ponašanje zavisi od verzije i izdanja interpretera.<sup>[[2]](#references)[[3]](#references)</sup>
   - `LOAD_CONST consti` и (начиная с 3.12) `RETURN_CONST consti` считывают `co_consts[consti]`.<sup>[[2]](#references)</sup>
   - К таблице имён напрямую обращаются `LOAD_NAME`, `STORE_NAME`, `DELETE_NAME`, `STORE_GLOBAL`, `DELETE_GLOBAL`, `IMPORT_NAME`, `IMPORT_FROM`, `STORE_ATTR`, `DELETE_ATTR`, а также (начиная с 3.12) `LOAD_FROM_DICT_OR_GLOBALS`.<sup>[[2]](#references)</sup>
   - `LOAD_GLOBAL namei` и `LOAD_ATTR namei` используют `co_names[namei >> 1]`; младший бит управляет документированным поведением NULL/метода. (Начиная с 3.12) `LOAD_SUPER_ATTR namei` использует `co_names[namei >> 2]` и кодирует два флага в младших битах.<sup>[[2]](#references)</sup>
-- В Python 3.11+ появились адаптивные/встроенные кэши, добавляющие скрытые записи `CACHE` между инструкциями. При создании `co_code` необходимо учитывать эти записи в байткоде, написанном вручную.<sup>[[2]](#references)</sup>
+- Python 3.11+ uveo je adaptivne/ugrađene keševe koji dodaju skrivene unose `CACHE` između instrukcija. Ručno sastavljen bajtkod mora da uzme u obzir te unose prilikom izrade `co_code`.<sup>[[2]](#references)</sup>
 
-Практический вывод: раскладка байткода и найденные смещения зависят от версии и сборки. Прежде чем полагаться на этот метод и созданную с его помощью полезную нагрузку, проверьте их на целевой версии CPython.<sup>[[2]](#references)</sup>
+Praktična posledica: raspored bajtkoda i rekonstruisani pomaci zavise od verzije i izdanja. Testirajte tehniku i svaki generisani payload u ciljnoj verziji CPythona pre nego što se oslonite na njih.<sup>[[2]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="quick-scanner-for-useful-oob-indexes-311312-compatible"></span>Быстрый поиск полезных индексов за границами массива (совместимо с 3.11+/3.12+)
 
-Если вы предпочитаете искать интересующие объекты непосредственно в байткоде, а не в исходном коде высокого уровня, можно создавать минимальные объекты кода и перебирать индексы. Вспомогательный код ниже вставляет встроенные кэши в соответствии с метаданными `dis` целевого интерпретатора.<sup>[[2]](#references)</sup>
+Ako želite da direktno iz bajtkoda, a ne iz izvornog koda visokog nivoa, tražite zanimljive objekte, možete da generišete minimalne objekte koda i isprobavate indekse grubom silom. Pomoćna funkcija u nastavku ubacuje ugrađene keše u skladu sa metapodacima `dis` ciljnog interpretera.<sup>[[2]](#references)</sup>
 
 ```python
 import dis, types
@@ -292,11 +292,11 @@ for idx in range(0, 300):
 
 Napomene
 - Чтобы проверить имена, замените `LOAD_CONST` на `LOAD_NAME`/`LOAD_GLOBAL`/`LOAD_ATTR` и скорректируйте использование стека и упакованный операнд для целевого опкода.<sup>[[2]](#references)</sup>
-- При необходимости используйте `EXTENDED_ARG` или несколько байтов `arg`, чтобы обратиться к индексам >255. Этот вспомогательный код выдаёт только младший байт операнда, поэтому для больших индексов потребуется вручную формировать байты или использовать несколько загрузок.<sup>[[2]](#references)</sup>
+- Po potrebi upotrebite `EXTENDED_ARG` ili više bajtova za `arg` da biste dosegli indekse veće od 255. Ova pomoćna funkcija ispisuje samo niži bajt operanda, pa za veće indekse treba napraviti sirove bajtove ili upotrebiti više učitavanja.<sup>[[2]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="minimal-bytecode-only-rce-pattern-co_consts-oob--builtins--evalinput"></span>Минимальный шаблон RCE только на байткоде (выход за границы co_consts → builtins → eval/input)
 
-Определив индекс `co_consts`, который соответствует модулю builtins, можно восстановить `eval(input())` без `co_names`, манипулируя стеком. В материалах официального CTF B01lers 2024 `awpcode` описан тот же шаблон чтения за границами массива.<sup>[[4]](#references)</sup>
+Kada utvrdite indeks `co_consts` koji upućuje na modul ugrađenih funkcija, možete da rekonstruišete `eval(input())` bez `co_names` manipulisanjem stekom. Materijali sa zvaničnog takmičenja B01lers CTF 2024 `awpcode` opisuju isti obrazac čitanja van granica niza.<sup>[[4]](#references)</sup>
 
 ```python
 # Build co_code that:
@@ -307,7 +307,7 @@ Napomene
 # This pattern is the same idea as the high-level exploit above, but expressed in raw bytecode.
 ```
 
-Этот подход, использующий только стек, полезен, когда задание даёт полный контроль над `co_code`, но требует, чтобы `co_consts=()` и `co_names=()`; он позволяет обойти приёмы на уровне исходного кода и уменьшить полезную нагрузку с помощью операций со стеком байткода и построителей кортежей.<sup>[[4]](#references)</sup>
+Ovaj pristup koji koristi samo stek koristan je kada vam zadatak daje direktnu kontrolu nad `co_code`, ali nameće `co_consts=()` i `co_names=()`; izbegava trikove na nivou izvornog koda i omogućava da payload ostane mali korišćenjem operacija steka bajtkoda i konstruktora torki.<sup>[[4]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="defensive-checks-and-mitigations-for-sandboxes"></span>Odbrambene provere i mere za ublažavanje rizika u izolovanim okruženjima
 

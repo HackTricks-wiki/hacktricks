@@ -4,7 +4,10 @@
   "segment_outputs": {
     "src/generic-methodologies-and-resources/pentesting-network/README.md": "a76dbd83ef57941843941e4eb30d1c0619475d19",
     "src/generic-methodologies-and-resources/pentesting-network/nmap-summary-esp.md": "a01fc9504b4635c5d1c61d91c5450ebef5000357",
+    "src/generic-methodologies-and-resources/python/bypass-python-sandboxes/load_name-load_const-opcode-oob-read.md": "c8a2848d2815fb8f12f13e8f18fa06a453c5fce5",
     "src/generic-methodologies-and-resources/python/bypass-python-sandboxes/reportlab-xhtml2pdf-triple-brackets-expression-evaluation-rce-cve-2023-33733.md": "1b64015cbb0fb9ee16175a14dae11dc805d62b79",
+    "src/linux-hardening/linux-basics/linux-privilege-escalation/README.md": "97d4c95e93d56cc34c9fe80a07f01ea708220f22",
+    "src/macos-hardening/macos-security-and-privilege-escalation/macos-proces-abuse/README.md": "a9f8f185312fb15db3e04f24a95fa449c667918d",
     "src/mobile-pentesting/android-app-pentesting/adb-commands.md": "fa72b21f9c75bd4d75cee2e3ff5812f867db61cd",
     "src/network-services-pentesting/pentesting-631-internet-printing-protocol-ipp.md": "a266a5223207415bfd5fbb1de7ed49d9d9689897",
     "src/network-services-pentesting/pentesting-ntp.md": "e7fd59dcf4f274938de0c0a4a22931b5519d68e1",
@@ -15,6 +18,7 @@
     "src/pentesting-web/xss-cross-site-scripting/dom-clobbering.md": "ab12e9ee7ced56a75dbf27954ad9f291d717b158",
     "src/windows-hardening/active-directory-methodology/printnightmare.md": "781d1f51f250969a903b30b0d381e89d187752b6",
     "src/windows-hardening/av-bypass.md": "9b582009c93abd24bec2a4f1df4a35f8ec5fdf76",
+    "src/windows-hardening/windows-local-privilege-escalation/dll-hijacking/advanced-html-staged-dll-sideloading.md": "c2e5d907a96ead78c31f45e9f7b51b67afa33ade",
     "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "e4c2a511cc07acc26687622858905fd0b6eb42d0"
   },
   "sources": {
@@ -751,6 +755,7 @@
     "src/windows-hardening/windows-local-privilege-escalation/arbitrary-kernel-rw-token-theft.md": "92227c14ca1aae1f138cce7b17d7bbd0a0e9048d",
     "src/windows-hardening/windows-local-privilege-escalation/create-msi-with-wix.md": "f3eea43e46534944ac460a566339fb99d5cd0307",
     "src/windows-hardening/windows-local-privilege-escalation/dll-hijacking/README.md": "c09cc54f0e4d76f7bdc12133c299b2c81fa02ba3",
+    "src/windows-hardening/windows-local-privilege-escalation/dll-hijacking/advanced-html-staged-dll-sideloading.md": "ff8beaccb81fb1059529acad522abc0ed8113fd1",
     "src/windows-hardening/windows-local-privilege-escalation/dll-hijacking/windows-cpython-build-landmark-sys-path-hijacking.md": "756ee1d45dc74f9422140de8af79cb480e0f3e4e",
     "src/windows-hardening/windows-local-privilege-escalation/dll-hijacking/writable-sys-path-dll-hijacking-privesc.md": "648cedf6453d9cb6a478454f467a33bf23521ae4",
     "src/windows-hardening/windows-local-privilege-escalation/dpapi-extracting-passwords.md": "5de072b1aea7efb8126fc3a656ba438c5205486e",
