@@ -8,10 +8,12 @@
     "src/network-services-pentesting/pentesting-voip/README.md": "bae8a65d34b5c7345f8a0ef264a6f68f560261b8",
     "src/network-services-pentesting/pentesting-web/uncovering-cloudflare.md": "ff51a0cdc40a8211a283afaf91e9c4a6466818df",
     "src/pentesting-web/deserialization/java-hessian-burlap-amf-deserialization.md": "7ccbbed1c3f79c3da935aa7009bf76344869a411",
+    "src/pentesting-web/sql-injection/README.md": "be34bf46eea2991c0a0e2d10e41ef7e3edb73ba0",
     "src/pentesting-web/websocket-attacks.md": "63b0553bd0b7d416c5ff4fdf488e08c1200efb97",
     "src/pentesting-web/xss-cross-site-scripting/dom-clobbering.md": "536c678dcc0fb73848d72eede8d4f0f4fdd37a5d",
+    "src/windows-hardening/active-directory-methodology/printnightmare.md": "7c8a6e81fb940831a8146d23daaa92022e9faa20",
     "src/windows-hardening/av-bypass.md": "cb2adac8973693d5817445f5b9074610f72f8377",
-    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "53ff513931e06506ad7fe47f073392d382d06dee"
+    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "0d32c0adf6db54dc51a539b02179be35bbdcbc75"
   },
   "sources": {
     "src/AI/AI-Deep-Learning.md": "1f64791f6815873f1399b31f7054345131136bbd",
@@ -789,6 +791,7 @@
     "src/windows-hardening/active-directory-methodology/over-pass-the-hash-pass-the-key.md": "a3890a21dbccb7416355bdc11c60f8158529ae7d",
     "src/windows-hardening/active-directory-methodology/password-spraying.md": "2fbd22192477f0c0da224c62e77217ef9e7abcf3",
     "src/windows-hardening/active-directory-methodology/printers-spooler-service-abuse.md": "3ccf787a22fd1f71f60d9264f5bc8e61e420f98a",
+    "src/windows-hardening/active-directory-methodology/printnightmare.md": "191a75a4c3446bb1faa7402134e077787b8afb09",
     "src/windows-hardening/active-directory-methodology/privileged-groups-and-token-privileges.md": "c3c0e7c54dd6b707f944e77c05f54fb6c5d26af3",
     "src/windows-hardening/active-directory-methodology/rdp-sessions-abuse.md": "e57860cffc394386574809eab2509e77189e7620",
     "src/windows-hardening/active-directory-methodology/resource-based-constrained-delegation.md": "62dac461b83e00d4d09408642cdcb919572429a0",
@@ -836,7 +839,7 @@
     "src/windows-hardening/windows-local-privilege-escalation/local-ntlm-reflection-via-smb-arbitrary-port.md": "3fefdaa1057b307ada4008b7d26718218feb0f24",
     "src/windows-hardening/windows-local-privilege-escalation/named-pipe-client-impersonation.md": "01a20efcfcc48c258e6164c6de247403872baa21",
     "src/windows-hardening/windows-local-privilege-escalation/notepad-plus-plus-plugin-autoload-persistence.md": "2aa045610adfb76bf618e89addb59db6bf5b93e3",
-    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "e8f2a3088a5857f60e0cb408f74bebfd8e57eec7",
+    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "71349a94de2a44fc96fd019a78b60d6c1aa63f35",
     "src/windows-hardening/windows-local-privilege-escalation/roguepotato-and-printspoofer.md": "0b24b51bb3967e924bd3a9e5b18c9e028fd1a4e2",
     "src/windows-hardening/windows-local-privilege-escalation/secure-desktop-accessibility-registry-propagation-regpwn.md": "d644adf7d999c79dd740b4587027dab45db68088",
     "src/windows-hardening/windows-local-privilege-escalation/sedebug-+-seimpersonate-copy-token.md": "c37d76199cceee169d4ccb161e90edfb37aa5747",
