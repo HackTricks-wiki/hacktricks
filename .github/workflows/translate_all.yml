@@ -1013,63 +1013,45 @@ jobs:
           cp "${ASSET}.gz.enc" "/tmp/searchindex-repo/${FILENAME}.gz"
           cp "${COMPACT_ASSET}.gz.enc" "/tmp/searchindex-repo/${COMPACT_FILENAME}.gz"
           
-          # Commit and push with retry logic
+          # Commit and push. Every attempt rebuilds the commit on the latest remote
+          # master, so concurrent writers and orphan resets by build_master.yml are
+          # harmless. GitHub sometimes rejects packs for a few minutes
+          # ("remote unpack failed: index-pack failed"), so back off with jitter
+          # instead of burning every attempt in a couple of minutes.
           cd /tmp/searchindex-repo
           git config user.name "GitHub Actions"
           git config user.email "github-actions@github.com"
-          git add "${FILENAME}.gz" "${COMPACT_FILENAME}.gz"
-          
-          if git diff --staged --quiet; then
-            echo "No changes to commit"
-          else
-            git commit -m "Update ${FILENAME} from hacktricks-cloud build"
-            
-            # Retry push up to 20 times with pull --rebase between attempts
-            MAX_RETRIES=20
-            RETRY_COUNT=0
-            while [ $RETRY_COUNT -lt $MAX_RETRIES ]; do
-              if git push origin master; then
-                echo "Successfully pushed on attempt $((RETRY_COUNT + 1))"
-                break
-              else
-                RETRY_COUNT=$((RETRY_COUNT + 1))
-                if [ $RETRY_COUNT -lt $MAX_RETRIES ]; then
-                  echo "Push failed, attempt $RETRY_COUNT/$MAX_RETRIES. Pulling and retrying..."
-                  
-                  # Try normal rebase first
-                  if git pull --rebase origin master 2>&1 | tee /tmp/pull_output.txt; then
-                    echo "Rebase successful, retrying push..."
-                  else
-                    # If rebase fails due to divergent histories (orphan branch reset), re-clone
-                    if grep -q "unrelated histories\|refusing to merge\|fatal: invalid upstream\|couldn't find remote ref" /tmp/pull_output.txt; then
-                      echo "Detected history rewrite, re-cloning repository..."
-                      cd /tmp
-                      rm -rf searchindex-repo
-                      git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${TARGET_REPO}.git" searchindex-repo
-                      cd searchindex-repo
-                      git config user.name "GitHub Actions"
-                      git config user.email "github-actions@github.com"
-                      
-                      # Re-copy ONLY the encrypted .gz version (no uncompressed .js)
-                      cp "${GITHUB_WORKSPACE}/${ASSET}.gz.enc" "${FILENAME}.gz"
-                      cp "${COMPACT_ASSET}.gz.enc" "${COMPACT_FILENAME}.gz"
-                      
-                      git add "${FILENAME}.gz" "${COMPACT_FILENAME}.gz"
-                      git commit -m "Update ${FILENAME}.gz from hacktricks-cloud build"
-                      echo "Re-cloned and re-committed, will retry push..."
-                    else
-                      echo "Rebase failed for unknown reason, retrying anyway..."
-                    fi
-                  fi
-                  
-                  sleep 1
-                else
-                  echo "Failed to push after $MAX_RETRIES attempts"
-                  exit 1
-                fi
-              fi
-            done
-          fi
+
+          publish_attempt() {
+            git fetch --depth 1 origin master || return 1
+            git checkout -q -f -B master FETCH_HEAD || return 1
+            cp "${GITHUB_WORKSPACE}/${ASSET}.gz.enc" "${FILENAME}.gz"
+            cp "${COMPACT_ASSET}.gz.enc" "${COMPACT_FILENAME}.gz"
+            git add "${FILENAME}.gz" "${COMPACT_FILENAME}.gz"
+            if git diff --staged --quiet; then
+              echo "No changes to commit"
+              return 0
+            fi
+            git commit -q -m "Update ${FILENAME} from ${GITHUB_REPOSITORY#*/} build" || return 1
+            git push origin master:master
+          }
+
+          MAX_RETRIES=20
+          for ((attempt = 1; attempt <= MAX_RETRIES; attempt++)); do
+            echo "Push attempt ${attempt}/${MAX_RETRIES}"
+            if publish_attempt; then
+              echo "Search index published on attempt ${attempt}"
+              break
+            fi
+            if [ "$attempt" -eq "$MAX_RETRIES" ]; then
+              echo "Failed to push after ${MAX_RETRIES} attempts" >&2
+              exit 1
+            fi
+            delay=$(( 5 * (1 << (attempt < 5 ? attempt - 1 : 4)) ))
+            delay=$(( (delay > 60 ? 60 : delay) + RANDOM % 10 ))
+            echo "Push failed; retrying from fresh remote state in ${delay}s"
+            sleep "$delay"
+          done
 
       # Login in AWS
       - name: Configure AWS credentials using OIDC
