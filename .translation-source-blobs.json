@@ -2,6 +2,7 @@
   "assumed_baseline": "8481cea2a23b5c7f8eaec13775164aee08e2db00",
   "schema": 1,
   "segment_outputs": {
+    "src/AI/AI-Models-RCE.md": "3e5231499fd6d083900d7142f57eca3ffa3a34bc",
     "src/generic-methodologies-and-resources/external-recon-methodology/README.md": "0d47a81b97d3312fab7fdb91e1f5faa8b178df7b",
     "src/generic-methodologies-and-resources/pentesting-network/README.md": "4f532dbbe78744d3ce6ab3f9a7acbad00afaf079",
     "src/generic-methodologies-and-resources/pentesting-network/nmap-summary-esp.md": "3671a990a67aa47c562b1b4904b3fb129976e474",
@@ -26,6 +27,7 @@
     "src/AI/AI-MCP-Servers.md": "ef4b0305aae05685996d5bf75fd523d1e8b6e372",
     "src/AI/AI-Model-Data-Preparation-and-Evaluation.md": "146af88bbc02d24c46822b146e89b8d612c5390d",
     "src/AI/AI-Model-Tools-and-Platforms.md": "78b84addeea7eab11c58ca45106515b5191eaf2c",
+    "src/AI/AI-Models-RCE.md": "6132218c1ba992c6782024fdfceda0dcaaabaf88",
     "src/AI/AI-Prompts.md": "850900eddbd58bd19af017b62488d3369c92ac67",
     "src/AI/AI-Reinforcement-Learning-Algorithms.md": "efad8d208faaa047170ae1d9a1387246445a26db",
     "src/AI/AI-Supervised-Learning-Algorithms.md": "38f08759a5aed06421cfb5c1136541da183c9012",
