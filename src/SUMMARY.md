@@ -121,8 +121,8 @@
   - [Pyscript](generic-methodologies-and-resources/python/pyscript.md)
   - [Żądania sieciowe](generic-methodologies-and-resources/python/web-requests.md)
   - [Podstawy języka Python](generic-methodologies-and-resources/python/basic-python.md)
-- [Ataki kanałem bocznym na protokoły przesyłania wiadomości](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
-  - [Kanał boczny pakietu kluczy wstępnych WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
+- [Boczne kanały czasowe potwierdzeń dostarczenia w komunikatorze E2EE](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
+- [Kanał boczny uzupełniania pakietu kluczy wstępnych WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
 - [Modelowanie zagrożeń](generic-methodologies-and-resources/threat-modeling.md)
 - [Ucieczka z piaskownicy Lua](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
