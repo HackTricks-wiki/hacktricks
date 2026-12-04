@@ -4,11 +4,13 @@
 
 - One home per mechanism; link entry points; split by task.
 - Main owns general techniques; Cloud provider/IAM; link by public URL.
-- Removed chapters need preservation and redirects.
+- Removed chapters need content preservation and redirects.
 
 ## Canonical boundaries
 
 - Board/fault/side-channel/signal → Hardware; firmware/radio distinct.
+- ADB TCP/5555/wireless service testing → `src/network-services-pentesting/5555-android-debug-bridge.md`; Android `adb-commands.md` is the tool reference; mDNS links to service testing.
+- Messenger receipt timing and WhatsApp prekey refills are sibling mechanisms in Generic Methodologies, linked from Privacy communications.
 - SSDP/UPnP/IGD/EvilSSDP → `src/network-services-pentesting/1900-udp-ssdp-upnp-spoofing.md`; 1900/UDP entry; methodology/AD link there.
 - Rlogin/Rsh trusted-host → `src/network-services-pentesting/pentesting-rlogin.md`; Rexec separate.
 - SCMR execution (PsExec, WinExec, SMBExec, SCMExec, SharpMove) → `src/windows-hardening/lateral-movement/psexec-and-winexec.md`; scheduler/DCOM/WMI/WinRM/RDP separate.
@@ -22,12 +24,12 @@
 - UTF-16 script/ICO sniffing → `src/pentesting-web/xs-search/README.md#content-sniffing-leaks-utf-16-scripts-and-ico-image-widths`; XSSI/headers/exfiltration link there; old URL redirects; citations remain.
 - XSS exfiltration script → `src/pentesting-web/xss-cross-site-scripting/xss-information-exfiltration-payload.md`.
 - Blockchain → top-level Blockchain; Bitcoin P2P stays in Network, DApp tests in Web, cryptocurrency privacy in Privacy.
-- Editor execution (VS Code/Visual Studio VSIX, design-time MSBuild) → `src/desktop-application-security/`; Electron webview escapes stay Electron; OS plugin/DLL hijacking stays Windows; old URLs redirect.
+- Editor execution (VSIX, MSBuild) → `src/desktop-application-security/`; Electron webview escapes stay Electron; OS plugin/DLL hijacking stays Windows.
 - Electron renderer/IPC → `src/desktop-application-security/electron-desktop-apps/README.md` and siblings; updater/local ASAR-snapshot separate; OS injection stays with OS; 80/443 is client pivot.
 - VM guest surfaces → `src/binary-exploitation/vm-escape-and-hypervisor-exploitation.md` (QEMU/KVM, VirtualBox, VMware); Slirp allocator stays in `libc-heap/`, listed with guest-to-host cases.
 - SOAP/REST → `src/pentesting-web/web-api-pentesting.md`; GraphQL → `src/pentesting-web/graphql.md` beneath it in SUMMARY; 80/443 links both. Cloud owns provider APIs.
 - Firebase RTDB rules/REST → `src/pentesting-web/firebase-realtime-database.md` under Web APIs; buckets stay Cloud; legacy URLs redirect.
-- Go `ServeMux` `CONNECT` path mismatch → `src/pentesting-web/403-and-401-bypasses.md#go-nethttp-servemux-connect-path-canonicalization`; 80/443 and TiDB link there, not a Go product guide.
+- Go `ServeMux` `CONNECT` path mismatch → `src/pentesting-web/403-and-401-bypasses.md#go-nethttp-servemux-connect-path-canonicalization`; 80/443 and TiDB link there.
 - RDPexec → `src/network-services-pentesting/pentesting-rdp.md#remote-command-execution-with-an-authenticated-rdp-session`; Windows Lateral Movement links directly there, avoiding a procedure-free stub.
 - Python `venv`/wheels → `src/generic-methodologies-and-resources/python/basic-python.md#virtual-environments-and-wheel-builds-venv`.
 - 401/403 bypasses → `src/pentesting-web/403-and-401-bypasses.md`; other request/response behavior → `src/pentesting-web/special-http-headers.md`. 80/443 links both; old routes redirect.
@@ -37,9 +39,9 @@
 - Keras `.keras`/HDF5 deserialization, Lambda/gadgets, pickle allowlisting → `src/AI/keras-model-deserialization-rce-and-gadget-hunting.md`; AI Models RCE is the overview. Python/Linux sudo link to the deep dive.
 - WSGI/uWSGI, Zabbix, CCTV → Network 80/443; SSRF links WSGI.
 - Python expression-evaluation probe → `src/generic-methodologies-and-resources/python/bypass-python-sandboxes/README.md#python-expression-evaluation-probe`; web entry links directly there.
-- Remote MCP → `src/AI/AI-MCP-Servers.md#remote-mcp-server-testing-workflow`; local CLI delivery → `src/generic-methodologies-and-resources/phishing-methodology/ai-agent-abuse-local-ai-cli-tools-and-mcp.md`.
+- Remote MCP → `src/AI/AI-MCP-Servers.md#remote-mcp-server-testing-workflow`; local CLI delivery → Phishing Methodology.
 - eSIM/eUICC, Java Card and OTA/APDU → `src/mobile-pentesting/esim-javacard-exploitation.md`; modem/IMS stays in `android-app-pentesting/baseband-and-soc-isolation-exploitation.md`.
-- Android interception: CA/proxy → `src/mobile-pentesting/android-app-pentesting/install-burp-certificate.md`; APK user-CA trust → sibling `make-apk-accept-ca-certificate.md`; pinning → sibling `android-anti-instrumentation-and-ssl-pinning-bypass.md`.
+- Android interception: CA/proxy → `src/mobile-pentesting/android-app-pentesting/install-burp-certificate.md`; user-CA trust → sibling `make-apk-accept-ca-certificate.md`; pinning → sibling `android-anti-instrumentation-and-ssl-pinning-bypass.md`.
 - Rooting-framework manager auth bypass → `src/mobile-pentesting/android-app-pentesting/android-rooting-frameworks-manager-auth-bypass-syscall-hook.md`; Linux links there; kernel exploits stay Binary.
 - vManage local ConfD/REST/import → `src/network-services-pentesting/cisco-sd-wan-manager-local-privilege-escalation.md`; UDP/12346 separate.
 - macOS AppleDouble/ACL quarantine → `src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-fs-tricks/macos-appledouble-acl-quarantine-bypass.md`; FS Tricks/Gatekeeper link; Gatekeeper keeps other variants.
@@ -50,15 +52,15 @@
 - Legacy PHP `safe_mode` Windows command-path, `fopen`, Linux `proc_open` → `src/network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/legacy-php-safe-mode-bypasses.md`; Perl extension stays separate.
 - PHP `pcntl_exec` → `src/network-services-pentesting/pentesting-web/php-tricks-esp/php-useful-functions-disable_functions-open_basedir-bypass/README.md#pcntl_exec-command-execution-with-disabled-functions`; Apache `mod_cgi` stays separate.
 - Recursive CSS `@import` stays with CSS injection; LESS compilation is distinct.
-- PHAR metadata object injection → `src/pentesting-web/deserialization/phar-deserialization.md`; File Inclusion keeps its distinct PHAR code-include example and links to the deserialization PoC. Old chapter URL redirects.
+- PHAR metadata injection → `src/pentesting-web/deserialization/phar-deserialization.md`; File Inclusion retains distinct code-include example and links there.
 - Format-string arbitrary-write `FmtStr` template → `src/binary-exploitation/format-strings/README.md#pwntools-template`; arbitrary-read examples stay separate. Old URL redirects.
-- Rails `_json` body-parameter collision → `src/pentesting-web/parameter-pollution.md#ruby-on-rails-_json-parameter-pollution`, not deserialization; context links directly. Keep version caveat and JSON example.
-- Adobe Reader PDF-upload XXE/SOP → `src/pentesting-web/file-upload/README.md#pdf-upload-adobe-reader-xxe-and-same-origin-policy-bypass`; Web XXE links there.
+- Rails `_json` collision → `src/pentesting-web/parameter-pollution.md#ruby-on-rails-_json-parameter-pollution`, not deserialization; retain version/JSON example.
+- Adobe Reader PDF-upload XXE/SOP → `src/pentesting-web/file-upload/README.md#pdf-upload-adobe-reader-xxe-and-same-origin-policy-bypass`.
 - FTP bounce scan → `src/network-services-pentesting/pentesting-ftp/ftp-bounce-attack.md`; relay → `src/network-services-pentesting/pentesting-ftp/ftp-bounce-protocol-relay.md`.
-- Office VBA junk/UserForms → `src/generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/office-file-analysis.md#vba-macro-analysis-junk-code-and-userforms`; Revit RFA → Binary.
+- Office VBA/UserForms → `src/generic-methodologies-and-resources/basic-forensic-methodology/specific-software-file-type-tricks/office-file-analysis.md#vba-macro-analysis-junk-code-and-userforms`; Revit RFA → Binary.
 - AD CS overview/enrollment/PKINIT/Schannel/hardening → `src/windows-hardening/active-directory-methodology/ad-certificates.md`; ESC exploitation/theft/persistence in siblings; old URL redirects.
 - Cross-surface tools → `src/generic-methodologies-and-resources/third-party-tools-and-resources.md`.
-- SQLMap request/detection/flags/`--eval`/tamper → `src/pentesting-web/sql-injection/sqlmap.md`; delayed stored-payload workflow → `sqlmap/second-order-injection-sqlmap.md`. Keep one tool cheatsheet; old nested index redirects.
+- SQLMap flags/`--eval`/tamper → `src/pentesting-web/sql-injection/sqlmap.md`; delayed stored-payload workflow → `sqlmap/second-order-injection-sqlmap.md`.
 
 ## Lookup terms
 
