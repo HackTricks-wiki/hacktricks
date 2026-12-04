@@ -1,141 +1,141 @@
-# Offensive Privacy, Attribution Evasion और OPSEC
+# <span class="translation-source-anchor" id="offensive-privacy-attribution-evasion-and-opsec"></span>आक्रामक गोपनीयता, आरोपण से बचाव और OPSEC
 
 {{#include ../banners/hacktricks-training.md}}
 
-यह section red team, intrusion operator और उस operator को reconstruct करने वाले defender के दृष्टिकोण से privacy का अध्ययन करता है। **Anonymity केवल IP address छिपाना नहीं है।** Mature operations उन लोगों, endpoints, accounts, infrastructure, network paths, payloads और payments को अलग रखते हैं जिन्हें attribution graph में जोड़ा जा सकता है।
+यह अनुभाग रेड टीम, घुसपैठ संचालक और उस संचालक का पुनर्निर्माण करने की कोशिश कर रहे रक्षक के दृष्टिकोण से गोपनीयता का अध्ययन करता है। **गुमनामी का मतलब केवल IP पता छिपाना नहीं है।** परिपक्व कार्रवाइयाँ उन लोगों, एंडपॉइंट, खातों, बुनियादी ढाँचे, नेटवर्क पथों, पेलोड और भुगतानों को अलग रखती हैं, जिन्हें जोड़कर आरोपण ग्राफ बनाया जा सकता है।
 
-इस सामग्री में जानबूझकर government और APT operations में रिपोर्ट की गई techniques शामिल हैं: operational-relay-box (ORB) networks, compromised edge devices, residential exits, redirector tiers, fast flux, domain fronting, dead-drop resolvers, nearby wireless pivots, covert drop devices, satellite-link abuse, false personas और financial layering। प्रत्येक technique इस प्रकार प्रस्तुत की गई है:
+इस सामग्री में जानबूझकर सरकारी और APT कार्रवाइयों में रिपोर्ट की गई तकनीकें शामिल हैं: ऑपरेशनल-रिले-बॉक्स (ORB) नेटवर्क, समझौता किए गए एज डिवाइस, आवासीय निकास, रीडायरेक्टर स्तर, फास्ट फ्लक्स, डोमेन फ्रंटिंग, डेड-ड्रॉप रिज़ॉल्वर, आस-पास के वायरलेस पिवट, छिपे हुए ड्रॉप डिवाइस, सैटेलाइट लिंक का दुरुपयोग, झूठी पहचानें और वित्तीय लेयरिंग। प्रत्येक तकनीक को इस प्रकार प्रस्तुत किया गया है:
 
-1. operational objective और ATT&CK mapping;
-2. mechanism और trust boundaries;
-3. प्रत्येक observer द्वारा अभी भी record की जा सकने वाली जानकारी;
-4. वे mistakes और stable artifacts जो इसे विफल करते हैं;
-5. defensive telemetry, analytics और mitigations; तथा
-6. owned या explicitly scoped infrastructure का उपयोग करते हुए authorized emulation।
+1. परिचालन उद्देश्य और ATT&CK मैपिंग;
+2. तंत्र और विश्वास सीमाएँ;
+3. हर पर्यवेक्षक अब भी क्या दर्ज कर सकता है;
+4. वे गलतियाँ और स्थायी निशान जो इसे विफल कर देते हैं;
+5. रक्षात्मक टेलीमेट्री, विश्लेषण और शमन; और
+6. स्वामित्व वाले या स्पष्ट रूप से निर्धारित दायरे के बुनियादी ढाँचे का उपयोग करके अधिकृत अनुकरण।
 
-इसलिए यह offensive tradecraft reference और defender's attribution manual दोनों है। उद्देश्य advanced behavior को समझने योग्य और testable बनाना है, न कि यह दिखाना कि कोई एक commercial service operator को invisible बना देती है।
+इसलिए यह आक्रामक ट्रेडक्राफ्ट संदर्भ और रक्षक की आरोपण मार्गदर्शिका—दोनों है। इसका उद्देश्य उन्नत व्यवहार को समझने और जाँचने योग्य बनाना है, न कि यह दिखावा करना कि कोई एक वाणिज्यिक सेवा किसी संचालक को अदृश्य बना देती है।
 
-**Research cutoff:** 8 September 2026. Provider availability, product behavior, sanctions, cash/prepaid thresholds, SIM-registration rules और crypto regulation अक्सर बदलते हैं; इन पर निर्भर करने से पहले इन्हें फिर से verify करें।
+**अनुसंधान की कटऑफ तारीख:** 8 सितंबर 2026। प्रदाताओं की उपलब्धता, उत्पादों का व्यवहार, प्रतिबंध, नकद/प्रीपेड सीमाएँ, SIM-पंजीकरण नियम और क्रिप्टो विनियमन अक्सर बदलते रहते हैं; इन पर निर्भर होने से पहले फिर से सत्यापन करें।
 
 {% hint style="danger" %}
-किसी technique को समझना उसे perform करने की authorization नहीं है। ये pages compromised routers, neighbor's Wi-Fi, hidden devices, stolen identities और laundering जैसे criminal abuse को mechanism-and-detection level पर समझाते हैं। Reproduction steps में केवल owned lab systems, synthetic identities और test assets का उपयोग किया जाता है। कभी भी किसी third party तक access न करें, KYC या sanctions से बचने का प्रयास न करें, और criminal proceeds को conceal न करें। Unauthorized access कई jurisdictions में criminalized है, जिसमें US CFAA, UK Computer Misuse Act और Directive 2013/40/EU लागू करने वाले EU member-state laws शामिल हैं।<sup>[[2]](#references)</sup><sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
+किसी तकनीक को समझना उसे करने की अनुमति नहीं है। इन पृष्ठों में समझौता किए गए राउटर, पड़ोसी के Wi‑Fi, छिपे हुए डिवाइस, चुराई गई पहचान और मनी लॉन्ड्रिंग जैसे आपराधिक दुरुपयोग को उनके तंत्र और पहचान के स्तर पर समझाया गया है। दोहराने के चरणों में केवल स्वामित्व वाली लैब प्रणालियों, कृत्रिम पहचानों और परीक्षण परिसंपत्तियों का उपयोग किया गया है। किसी तीसरे पक्ष तक कभी पहुँच न बनाएँ, KYC या प्रतिबंधों से बचने की कोशिश न करें और आपराधिक कमाई न छिपाएँ। कई न्यायक्षेत्रों में अनधिकृत पहुँच को अपराध माना गया है, जिनमें अमेरिकी CFAA, ब्रिटेन का Computer Misuse Act और Directive 2013/40/EU लागू करने वाले EU सदस्य देशों के कानून शामिल हैं।<sup>[[2]](#references)</sup><sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 {% endhint %}
 
-## Adversary objective map
+## <span class="translation-source-anchor" id="adversary-objective-map"></span>विरोधी के उद्देश्यों का मानचित्र
 
-| Adversary objective | Technique families | Principal defensive question |
+| विरोधी का उद्देश्य | तकनीक परिवार | रक्षा से जुड़ा मुख्य प्रश्न |
 |---|---|---|
-| Operator का origin छिपाना | VPN/Tor, external और multi-hop proxies, residential/mobile exits, ORBs, satellite links | क्या last-hop address actor asset, अनजाने victim या short-lived relay है? |
-| वास्तविक C2 को undiscoverable रखना | redirectors, CDNs, domain fronting, dead-drop resolvers, dynamic DNS, fast flux | IP/domain rotation के बाद कौन-सा stable behavior बना रहता है? |
-| Trust और reputation उधार लेना | compromised servers, routers, cloud और web-service accounts, domain shadowing | क्या कोई reputable asset अपने historical baseline से अलग व्यवहार कर रहा है? |
-| Physical या network boundary पार करना | nearest-neighbor Wi-Fi pivots, on-site drops, rogue peripherals, cellular backhaul | कौन-सा नया radio, device, switchport या outbound tunnel दिखाई दिया? |
-| Human को operation से अलग रखना | personas, account/device compartmentation, cover communications, procurement separation | कौन-सा recovery field, browser, schedule, language, payment या admin event personas को जोड़ता है? |
-| Funding और cash-out को obscure करना | mules/nominees, prepaid value, mixers, CoinJoin, peel chains, chain hopping, OTC brokers | On-chain और off-chain identity records फिर से कहाँ जुड़ते हैं? |
+| संचालक का मूल स्थान छिपाना | VPN/Tor, बाहरी और मल्टी-हॉप प्रॉक्सी, आवासीय/मोबाइल निकास, ORB, सैटेलाइट लिंक | क्या अंतिम-हॉप पता किसी अभिनेता की संपत्ति है, अनजाने पीड़ित की या अल्पकालिक रिले की? |
+| वास्तविक C2 को खोज से दूर रखें | रीडायरेक्टर, CDN, डोमेन फ्रंटिंग, डेड-ड्रॉप रिज़ॉल्वर, डायनेमिक DNS, फ़ास्ट फ़्लक्स | IP/डोमेन बदलने के बाद कौन-सा स्थिर व्यवहार बना रहता है? |
+| विश्वास और प्रतिष्ठा का लाभ उठाएँ | हैक किए गए सर्वर, राउटर, क्लाउड और वेब-सेवा खाते, डोमेन शैडोइंग | क्या प्रतिष्ठित संपत्ति अपने ऐतिहासिक आधार-स्तर से अलग व्यवहार कर रही है? |
+| किसी भौतिक या नेटवर्क सीमा को पार करें | निकटतम पड़ोसी के Wi-Fi के ज़रिए पिवट, परिसर में छोड़े गए उपकरण, दुष्ट परिधीय उपकरण, सेल्युलर बैकहॉल | कौन-सा नया रेडियो, डिवाइस, स्विचपोर्ट या आउटबाउंड टनल दिखाई दिया? |
+| व्यक्ति को अभियान से अलग रखें | छद्म पहचान, खाते/डिवाइस का पृथक्करण, आवरण-संचार, खरीद की पृथक व्यवस्था | कौन-सा रिकवरी फ़ील्ड, ब्राउज़र, समय-सारणी, भाषा, भुगतान या एडमिन घटना इन छद्म पहचानों को जोड़ती है? |
+| वित्तपोषण और नकदीकरण को अस्पष्ट करें | म्यूल/नामधारी, प्रीपेड मूल्य, मिक्सर, CoinJoin, पील चेन, चेन-हॉपिंग, OTC ब्रोकर | ऑन-चेन और ऑफ-चेन पहचान रिकॉर्ड फिर कहाँ जुड़ते हैं? |
 
-सबसे निकट के ATT&CK resource-development और C2 concepts हैं **Acquire Infrastructure (T1583)**, **Compromise Infrastructure (T1584)**, **Establish/Compromise Accounts (T1585/T1586)**, **Proxy (T1090)**, **Dynamic Resolution (T1568)** और **Web Service (T1102)**।<sup>[[6]](#references)</sup><sup>[[7]](#references)</sup>
+सबसे निकटवर्ती ATT&CK संसाधन-विकास और C2 अवधारणाएँ हैं **बुनियादी ढाँचा प्राप्त करना (T1583)**, **बुनियादी ढाँचे से समझौता करना (T1584)**, **खाते स्थापित करना/उनसे समझौता करना (T1585/T1586)**, **प्रॉक्सी (T1090)**, **डायनेमिक रिज़ॉल्यूशन (T1568)** और **वेब सेवा (T1102)**.<sup>[[6]](#references)</sup><sup>[[7]](#references)</sup>
 
-## Privacy, pseudonymity, anonymity और security
+## <span class="translation-source-anchor" id="privacy-pseudonymity-anonymity-and-security"></span>गोपनीयता, छद्मनामिता, गुमनामी और सुरक्षा
 
-| Goal | Meaning | Typical failure |
+| लक्ष्य | अर्थ | आम विफलता |
 |---|---|---|
-| **Confidentiality** | Outsiders content पढ़ नहीं सकते | Metadata फिर भी parties की पहचान कर सकता है |
-| **Privacy** | Information disclosure केवल आवश्यक सीमा तक सीमित है | Provider अपेक्षा से अधिक data retain करता है |
-| **Pseudonymity** | Activity ऐसी stable identity का उपयोग करती है जो publicly किसी legal identity से जुड़ी नहीं है | Recovery email, payment, IP, photo या writing style इसे जोड़ देता है |
-| **Anonymity** | Observer actor को meaningful set of others से अलग नहीं कर सकता | Login, fingerprint, timing, location या transaction correlation उस set को छोटा कर देता है |
-| **Unlinkability** | दो actions को reliably उसी actor से attribute नहीं किया जा सकता | Reused identifiers, simultaneous activity या shared infrastructure उन्हें जोड़ देते हैं |
-| **Security** | Systems compromise का प्रतिरोध करते हैं | Identified secure account फिर भी non-anonymous रहता है |
+| **गोपनीयता** | बाहरी लोग सामग्री पढ़ नहीं सकते | मेटाडेटा अब भी पक्षों की पहचान करता है |
+| **गोपनीयता** | जानकारी का खुलासा केवल आवश्यक सीमा तक सीमित है | सेवा प्रदाता अपेक्षा से अधिक डेटा रखता है |
+| **छद्मनामिता** | गतिविधि में ऐसी स्थिर पहचान का उपयोग होता है जो सार्वजनिक रूप से किसी कानूनी पहचान से जुड़ी नहीं होती | रिकवरी ईमेल, भुगतान, IP, फ़ोटो या लेखन शैली इसे जोड़ देती है |
+| **गुमनामी** | कोई पर्यवेक्षक किसी व्यक्ति को अन्य लोगों के एक सार्थक समूह से अलग नहीं पहचान सकता | लॉगिन, फ़िंगरप्रिंट, समय, स्थान या लेन-देन का सहसंबंध उस समूह को छोटा कर देता है |
+| **असंबद्धता** | दो कार्रवाइयों का विश्वसनीय रूप से एक ही व्यक्ति से संबंध नहीं जोड़ा जा सकता | दोबारा इस्तेमाल किए गए पहचानकर्ता, एक साथ की गई गतिविधि या साझा अवसंरचना उन्हें जोड़ देती है |
+| **सुरक्षा** | सिस्टम सेंधमारी का प्रतिरोध करते हैं | सुरक्षित लेकिन पहचानयुक्त खाता गुमनाम नहीं होता |
 
-ये properties observer-specific होती हैं। Merchant को card number दिखाई न दे सकता है, जबकि issuer customer और transaction को जानता रहता है। Website को home IP के बजाय Tor exit दिखाई दे सकता है, जबकि account login user की तुरंत पहचान कर देता है।
+ये गुण पर्यवेक्षक के अनुसार बदलते हैं। किसी व्यापारी को कार्ड नंबर दिखाई न दे, फिर भी जारीकर्ता ग्राहक और लेन-देन को जान सकता है। किसी वेबसाइट को घर के IP के बजाय Tor एग्ज़िट नोड दिखाई दे सकता है, जबकि खाता लॉगिन तुरंत उपयोगकर्ता की पहचान बता देता है।
 
-## Start with the observer
+## <span class="translation-source-anchor" id="start-with-the-observer"></span>पर्यवेक्षक से शुरुआत करें
 
-Tools चुनने से पहले लिखें:
+उपकरण चुनने से पहले, ये बातें लिख लें:
 
-1. **Assets:** identity, location, browsing destinations, message contents, social graph, payment details, client name, red-team source infrastructure या stored evidence।
-2. **Observers:** local Wi-Fi operator, ISP/mobile carrier, VPN, Tor entry/exit, DNS resolver, website, ad network, cloud host, payment issuer, merchant, exchange, counterparties, employer या government।
-3. **Correlation handles:** IP address, account/recovery fields, phone number, device identifiers, cookies, browser fingerprint, time zone, payment instrument, shipping address, writing style, transaction graph, physical presence और cameras।
-4. **Capability and time:** passive commercial tracking उस targeted observer से अलग है जो providers को subpoena कर सकता है, endpoints seize कर सकता है या connection के दोनों ends को watch कर सकता है।
-5. **Failure cost:** embarrassment, account suspension, client harm, financial loss, physical danger या legal exposure।
+1. **संपत्तियाँ:** पहचान, स्थान, ब्राउज़िंग गंतव्य, संदेशों की सामग्री, सामाजिक संबंधों का जाल, भुगतान विवरण, क्लाइंट का नाम, रेड-टीम के स्रोत की अवसंरचना या संग्रहित साक्ष्य।
+2. **पर्यवेक्षक:** स्थानीय Wi-Fi संचालक, ISP/मोबाइल कैरियर, VPN, Tor एंट्री/एग्ज़िट नोड, DNS रिज़ॉल्वर, वेबसाइट, विज्ञापन नेटवर्क, क्लाउड होस्ट, भुगतान जारीकर्ता, व्यापारी, एक्सचेंज, लेन-देन के अन्य पक्ष, नियोक्ता या सरकार।
+3. **सहसंबंध के सुराग:** IP पता, खाता/रिकवरी फ़ील्ड, फ़ोन नंबर, डिवाइस पहचानकर्ता, कुकीज़, ब्राउज़र फ़िंगरप्रिंट, समय क्षेत्र, भुगतान साधन, शिपिंग पता, लेखन शैली, लेन-देन का ग्राफ़, भौतिक मौजूदगी और कैमरे।
+4. **क्षमता और समय:** निष्क्रिय व्यावसायिक ट्रैकिंग, ऐसे लक्षित पर्यवेक्षक से अलग होती है जो सेवा प्रदाताओं को सम्मन भेज सके, एंडपॉइंट ज़ब्त कर सके या कनेक्शन के दोनों सिरों पर निगरानी रख सके।
+5. **विफलता की कीमत:** शर्मिंदगी, खाते का निलंबन, क्लाइंट को नुकसान, वित्तीय हानि, शारीरिक खतरा या कानूनी जोखिम।
 
-फिर सबसे छोटे sustainable controls चुनें। ऐसा complicated plan जिसे नियमित रूप से bypass किया जाता है, consistently उपयोग किए जाने वाले simpler plan से कमजोर होता है।
+इसके बाद ऐसे नियंत्रण चुनें जिन्हें टिकाऊ ढंग से लागू किया जा सके। जिस जटिल योजना को नियमित रूप से दरकिनार किया जाता हो, वह उस सरल योजना से कमज़ोर है जिसका लगातार इस्तेमाल किया जाता है।
 
-## Quick decision table
+## <span class="translation-source-anchor" id="quick-decision-table"></span>त्वरित निर्णय तालिका
 
-| Need | Sensible starting point | What it **does not** solve |
+| ज़रूरत | उचित शुरुआती विकल्प | यह किस समस्या का **समाधान नहीं** करता |
 |---|---|---|
-| ISP/local network से browsing metadata छिपाना | Reputable VPN या Tor Browser | Accounts, cookies, device fingerprint, endpoint compromise |
-| Stronger web anonymity | Tor Browser; amnesic session के लिए Tails | Global traffic correlation, personal disclosures, physical observation |
-| Persistent compartmentalized work | Whonix या Qubes-Whonix; separate qubes/profiles | Hypervisor/host compromise, behavior linking identities |
-| Fast authorized red-team egress | Client-provided jump host या engagement-specific VPS/VPN | Provider/customer attribution; scope और cloud policy obligations |
-| Card number का merchant exposure कम करना | Issuer virtual card या tokenized wallet | Issuer/network knowledge, shipping, account और device data |
-| Point-of-sale payment data कम करना | जहाँ स्वीकार हो वहाँ lawfully obtained cash | CCTV, receipts, withdrawal trail, cash limits |
-| Public-chain crypto privacy सुधारना | Own wallet/node, new addresses, coin control, Tor, supported PayJoin | Exchange/KYC, counterparty records, permanent-chain analysis |
-| On-chain amount/receiver/sender confidentiality का default | Separate wallet contexts और network privacy के साथ Monero | Acquisition/off-ramp records, endpoint compromise, merchant/shipping data |
+| ISP/स्थानीय नेटवर्क से ब्राउज़िंग मेटाडेटा छिपाना | प्रतिष्ठित VPN या Tor Browser | खाते, कुकीज़, डिवाइस फ़िंगरप्रिंट, एंडपॉइंट से समझौता |
+| वेब पर बेहतर गुमनामी | Tor Browser; स्मृति-रहित सत्र के लिए Tails | वैश्विक ट्रैफ़िक सहसंबंध, व्यक्तिगत खुलासे, भौतिक निगरानी |
+| लगातार अलग-अलग रखकर काम करना | Whonix या Qubes-Whonix; अलग-अलग qubes/प्रोफ़ाइल | हाइपरवाइज़र/होस्ट से समझौता, व्यवहार से पहचानों को जोड़ना |
+| तेज़, अधिकृत रेड-टीम ईग्रेस | क्लाइंट द्वारा दिया गया जंप होस्ट या एंगेजमेंट-विशिष्ट VPS/VPN | प्रदाता/ग्राहक की पहचान; दायरे और क्लाउड नीति संबंधी दायित्व |
+| कार्ड नंबर के प्रति व्यापारी का जोखिम घटाना | जारीकर्ता का वर्चुअल कार्ड या टोकनयुक्त वॉलेट | जारीकर्ता/नेटवर्क की जानकारी, शिपिंग, खाते और डिवाइस का डेटा |
+| बिक्री-बिंदु पर भुगतान डेटा कम करना | जहाँ स्वीकार्य हो, कानूनी रूप से प्राप्त नकदी | CCTV, रसीदें, नकदी निकासी का रिकॉर्ड, नकदी की सीमाएँ |
+| सार्वजनिक ब्लॉकचेन पर क्रिप्टो गोपनीयता बेहतर करना | अपना वॉलेट/नोड, नए पते, कॉइन कंट्रोल, Tor, समर्थित PayJoin | एक्सचेंज/KYC, प्रतिपक्ष के रिकॉर्ड, स्थायी ब्लॉकचेन विश्लेषण |
+| ऑन-चेन राशि/प्राप्तकर्ता/प्रेषक की डिफ़ॉल्ट गोपनीयता | अलग-अलग वॉलेट संदर्भों और नेटवर्क गोपनीयता के साथ Monero | खरीद/निकासी के रिकॉर्ड, एंडपॉइंट पर सेंध, व्यापारी/शिपिंग डेटा |
 
-## Core rules
+## <span class="translation-source-anchor" id="core-rules"></span>मुख्य नियम
 
-- **Activity शुरू होने से पहले contexts अलग करें।** Accounts, devices और payments link हो जाने के बाद separation को retrofitting करने से history शायद ही कभी undo होती है।
-- **खुद को uniqueness के लिए customize न करें।** Cookies clear करने या IP बदलने के बाद भी browser fingerprinting activity को correlate कर सकती है; बड़े anonymity sets वाली standard configurations आमतौर पर बेहतर होती हैं।<sup>[[5]](#references)</sup>
-- **Endpoint को protect करें।** Network anonymity किसी unlocked, infected या seized device को नहीं बचा सकती।
-- **Content encrypt करें और metadata कम करें।** End-to-end encryption message content को protect करती है, लेकिन जरूरी नहीं कि किसने, कब, कहाँ से या किस device से communicate किया, यह छिपाए।
-- **Providers को observers मानें।** VPNs, email services, cloud hosts, exchanges, payment issuers और alias forwarders activity के अलग-अलग हिस्से देखते हैं।
-- **Verifiable claims को प्राथमिकता दें।** “Military-grade” marketing के बजाय protocol documentation, reproducible software, public audits, retention details और transparency reports देखें।
-- **समय-समय पर reassess करें।** Services, laws, threat actors और defaults बदलते रहते हैं।
+- **गतिविधि शुरू होने से पहले संदर्भ अलग रखें।** खाते, डिवाइस और भुगतान आपस में जुड़ जाने के बाद अलगाव लागू करने से पुराना इतिहास शायद ही कभी मिटता है।
+- **खुद को इतना अनूठा न बना लें कि आपकी पहचान हो जाए।** कुकीज़ साफ़ करने या IP बदलने के बाद भी ब्राउज़र फ़िंगरप्रिंटिंग गतिविधियों को आपस में जोड़ सकती है; बड़े गुमनामी समूह वाली मानक सेटिंगें आम तौर पर बेहतर होती हैं।<sup>[[5]](#references)</sup>
+- **एंडपॉइंट की सुरक्षा करें।** नेटवर्क की गुमनामी किसी ऐसे डिवाइस को नहीं बचा सकती जो अनलॉक हो, संक्रमित हो या ज़ब्त कर लिया गया हो।
+- **सामग्री एन्क्रिप्ट करें और मेटाडेटा कम से कम रखें।** एंड-टू-एंड एन्क्रिप्शन संदेश की सामग्री की सुरक्षा करता है, लेकिन यह ज़रूरी नहीं कि किसने, कब, कहाँ से या किस डिवाइस से संवाद किया, इसकी भी सुरक्षा करे।
+- **सेवा प्रदाताओं को पर्यवेक्षक मानें।** VPN, ईमेल सेवाएँ, क्लाउड होस्ट, एक्सचेंज, भुगतान जारीकर्ता और उपनाम फ़ॉरवर्ड करने वाली सेवाएँ गतिविधि के अलग-अलग हिस्से देखती हैं।
+- **ऐसे दावों को प्राथमिकता दें जिन्हें सत्यापित किया जा सके।** “सैन्य-स्तर” की मार्केटिंग के बजाय प्रोटोकॉल दस्तावेज़, पुनरुत्पादित किए जा सकने वाले सॉफ़्टवेयर, सार्वजनिक ऑडिट, डेटा-प्रतिधारण का विवरण और पारदर्शिता रिपोर्ट देखें।
+- **समय-समय पर पुनर्मूल्यांकन करें।** सेवाएँ, कानून, ख़तरे पैदा करने वाले पक्ष और डिफ़ॉल्ट सेटिंगें बदलती रहती हैं।
 
-## Offensive-first section map
+## <span class="translation-source-anchor" id="offensive-first-section-map"></span>आक्रामक-पहले अनुभागों का मानचित्र
 
-- [Anonymous Internet Access Technique Catalog](anonymous-internet-access-techniques.md) — 48 access-path families के pros, cons, deployment/emulation steps, detection, capture exposure और controller-side discovery monitoring।
-- [Anonymous Payment Technique Catalog](anonymous-payment-techniques.md) — 48 payment families के pros, cons, lawful workflows, detection, capture exposure और compromise monitoring।
-- [Capture-Resilient Authorized Field Nodes](capture-resilient-authorized-field-nodes.md) — owner-approved drops के लिए stable outbound rendezvous, dual-uplink recovery, secret minimization, capture drills और discovery/compromise monitoring।
-- [Offensive Infrastructure and Attribution Evasion](offensive-infrastructure-and-attribution-evasion.md) — ORBs, multi-hop/residential relays, redirectors, fronting, fast flux, domain shadowing, web services और persona infrastructure।
-- [Covert Physical and Wireless Access](covert-physical-wireless-access.md) — nearest-neighbor attacks, public access, drop devices, cellular backhaul और satellite abuse।
-- [Government and APT Case Studies](government-and-apt-case-studies.md) — reconstructed public cases और उन्हें expose करने वाली telemetry।
-- [Financial Obfuscation Tradecraft](financial-obfuscation-tradecraft.md) — payment layering कैसे काम करती है, यह क्यों विफल होती है और investigators इसे कैसे follow करते हैं।
-- [Attribution, Detection and Countermeasures](attribution-detection-and-countermeasures.md) — cross-layer detection model और practical hunting logic।
-- [Authorized Adversary-Emulation Labs](authorized-adversary-emulation-labs.md) — owned networks और synthetic data का उपयोग करने वाले reproducible exercises।
+- [अनाम इंटरनेट पहुँच तकनीकों की सूची](anonymous-internet-access-techniques.md) — पहुँच-पथ के 48 परिवार; इनके लाभ-हानि, तैनाती/अनुकरण के चरण, पहचान, पकड़े जाने का जोखिम तथा नियंत्रक-पक्ष की खोज-निगरानी।
+- [अनाम भुगतान तकनीकों की सूची](anonymous-payment-techniques.md) — भुगतान के 48 परिवार; इनके लाभ-हानि, वैध कार्यप्रवाह, पहचान, पकड़े जाने का जोखिम तथा सेंध की निगरानी।
+- [पकड़े जाने के प्रति लचीले, अधिकृत फ़ील्ड नोड](capture-resilient-authorized-field-nodes.md) — मालिक की मंज़ूरी वाले ड्रॉप के लिए स्थिर आउटबाउंड रेंडीज़वू, दोहरे अपलिंक से बहाली, रहस्यों का न्यूनतम उपयोग, पकड़े जाने के अभ्यास तथा खोज/सेंध की निगरानी।
+- [आक्रामक अवसंरचना और एट्रिब्यूशन से बचाव](offensive-infrastructure-and-attribution-evasion.md) — ORB, बहु-हॉप/आवासीय रिले, रीडायरेक्टर, फ़्रंटिंग, फ़ास्ट फ़्लक्स, डोमेन शैडोइंग, वेब सेवाएँ और पर्सोना अवसंरचना।
+- [गुप्त भौतिक और वायरलेस पहुँच](covert-physical-wireless-access.md) — निकटतम-नोड हमले, सार्वजनिक पहुँच, ड्रॉप डिवाइस, सेलुलर बैकहॉल और उपग्रहों का दुरुपयोग।
+- [सरकारी और APT केस स्टडी](government-and-apt-case-studies.md) — सार्वजनिक मामलों का पुनर्निर्माण और उन्हें उजागर करने वाली टेलीमेट्री।
+- [वित्तीय लेन-देन को छिपाने की कार्य-पद्धति](financial-obfuscation-tradecraft.md) — भुगतान की परतें कैसे काम करती हैं, वे क्यों विफल होती हैं और जाँचकर्ता उनका पीछा कैसे करते हैं।
+- [एट्रिब्यूशन, पहचान और प्रतिकार](attribution-detection-and-countermeasures.md) — विभिन्न परतों में पहचान का मॉडल और व्यावहारिक ख़तरा-खोज तर्क।
+- [अधिकृत प्रतिद्वंद्वी-अनुकरण प्रयोगशालाएँ](authorized-adversary-emulation-labs.md) — स्वामित्व वाले नेटवर्क और सिंथेटिक डेटा का उपयोग करते हुए पुनरुत्पादित किए जा सकने वाले अभ्यास।
 
-## Operator fundamentals and supporting guides
+## <span class="translation-source-anchor" id="operator-fundamentals-and-supporting-guides"></span>ऑपरेटर के मूल सिद्धांत और सहायक मार्गदर्शिकाएँ
 
-- [Threat Modeling & Identity Separation](threat-modeling-and-identity-separation.md)
-- [Network Privacy & Anonymous Connectivity](network-privacy-and-anonymous-connectivity.md)
-- [Advanced Network Privacy Architectures](advanced-network-privacy-architectures.md)
-- [Privacy Operating Systems](privacy-operating-systems.md)
-- [Privacy-Preserving Communications and Sharing](privacy-preserving-communications-and-sharing.md)
-- [Authorized Red-Team Infrastructure](authorized-red-team-infrastructure.md)
-- [Private Digital Payments](private-digital-payments.md)
-- [Cryptocurrency Privacy](cryptocurrency-privacy.md)
-- [Privacy-Preserving Payment Protocols](privacy-preserving-payment-protocols.md)
-- [Reproducible Privacy Testing](reproducible-privacy-testing.md)
-- [Operational Privacy Playbooks](operational-privacy-playbooks.md)
+- [खतरा मॉडलिंग और पहचान पृथक्करण](threat-modeling-and-identity-separation.md)
+- [नेटवर्क गोपनीयता और गुमनाम कनेक्टिविटी](network-privacy-and-anonymous-connectivity.md)
+- [उन्नत नेटवर्क गोपनीयता आर्किटेक्चर](advanced-network-privacy-architectures.md)
+- [गोपनीयता-केंद्रित ऑपरेटिंग सिस्टम](privacy-operating-systems.md)
+- [गोपनीयता-संरक्षण संचार और साझाकरण](privacy-preserving-communications-and-sharing.md)
+- [अधिकृत रेड-टीम अवसंरचना](authorized-red-team-infrastructure.md)
+- [निजी डिजिटल भुगतान](private-digital-payments.md)
+- [क्रिप्टोकरेंसी की गोपनीयता](cryptocurrency-privacy.md)
+- [गोपनीयता-संरक्षण भुगतान प्रोटोकॉल](privacy-preserving-payment-protocols.md)
+- [पुनरुत्पादनीय गोपनीयता परीक्षण](reproducible-privacy-testing.md)
+- [परिचालन गोपनीयता कार्य-पुस्तिकाएँ](operational-privacy-playbooks.md)
 
-## Guide and verification index
+## <span class="translation-source-anchor" id="guide-and-verification-index"></span>गाइड और सत्यापन अनुक्रमणिका
 
-| Technique | Deployment guide | Verification/failure test |
+| तकनीक | परिनियोजन गाइड | सत्यापन/विफलता परीक्षण |
 |---|---|---|
-| All Internet-access technique families | [Anonymous Internet Access Technique Catalog](anonymous-internet-access-techniques.md) | Per-technique detection plus [reproducible labs](authorized-adversary-emulation-labs.md) |
-| All payment technique families | [Anonymous Payment Technique Catalog](anonymous-payment-techniques.md) | Per-technique detection plus [synthetic payment lab](authorized-adversary-emulation-labs.md#lab-6-synthetic-peel-chain-and-bridge-graph) |
-| Owner-approved physical field node | [Capture-Resilient Authorized Field Nodes](capture-resilient-authorized-field-nodes.md) | Capture drill, off-device state monitoring और suspected-discovery runbook |
-| ORBs, residential relays, fronting, fast flux और dead drops | [Offensive Infrastructure and Attribution Evasion](offensive-infrastructure-and-attribution-evasion.md) | [Owned emulation labs](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain) |
-| Nearest-neighbor Wi-Fi, drops, cellular और satellite paths | [Covert Physical and Wireless Access](covert-physical-wireless-access.md) | [Owned wireless-pivot lab](authorized-adversary-emulation-labs.md#lab-4-nearest-neighbor-wireless-pivot) |
-| Cross-layer infrastructure और operator attribution | [Attribution, Detection and Countermeasures](attribution-detection-and-countermeasures.md) | [Exercise report template](authorized-adversary-emulation-labs.md#exercise-report-template) |
-| Peel chains, mixers, chain hopping, nominees और OTC conversion | [Financial Obfuscation Tradecraft](financial-obfuscation-tradecraft.md) | [Synthetic transaction graph](authorized-adversary-emulation-labs.md#lab-6-synthetic-peel-chain-and-bridge-graph) |
-| Identity/browser compartment | [Threat Modeling & Identity Separation](threat-modeling-and-identity-separation.md) | [Browser and OS tests](reproducible-privacy-testing.md#browser-compartment-test) |
-| VPN, Tor, guest Wi-Fi, travel router, cellular | [Network Privacy & Anonymous Connectivity](network-privacy-and-anonymous-connectivity.md) | [Network-path test](reproducible-privacy-testing.md#network-path-test) |
-| Split relays, OHTTP, namespaces, bridges, onions, I2P | [Advanced Network Privacy Architectures](advanced-network-privacy-architectures.md) | [Tor/onion and route tests](reproducible-privacy-testing.md#tor-and-onion-service-test) |
-| Tails, Whonix और Qubes | [Privacy Operating Systems](privacy-operating-systems.md) | [OS isolation test](reproducible-privacy-testing.md#operating-system-isolation-test) |
-| Signal, SimpleX, Briar, OnionShare और encrypted files | [Privacy-Preserving Communications and Sharing](privacy-preserving-communications-and-sharing.md) | [Communications/file tests](reproducible-privacy-testing.md#communications-metadata-test) |
-| Authorized red-team egress/drop nodes | [Authorized Red-Team Infrastructure](authorized-red-team-infrastructure.md) | [Accountability drill](reproducible-privacy-testing.md#authorized-red-team-accountability-drill) |
-| Cash, prepaid और virtual cards | [Private Digital Payments](private-digital-payments.md) | [Payment privacy test](reproducible-privacy-testing.md#payment-privacy-test) |
-| Bitcoin, PayJoin/CoinJoin, Lightning और Monero | [Cryptocurrency Privacy](cryptocurrency-privacy.md) | [Payment privacy test](reproducible-privacy-testing.md#payment-privacy-test) |
-| Silent Payments, Zcash, Taler और federated e-cash | [Privacy-Preserving Payment Protocols](privacy-preserving-payment-protocols.md) | [Payment privacy test](reproducible-privacy-testing.md#payment-privacy-test) |
+| इंटरनेट तक पहुँचने की सभी तकनीकों के परिवार | [गुमनाम इंटरनेट पहुँच तकनीकों की सूची](anonymous-internet-access-techniques.md) | प्रत्येक तकनीक का पता लगाना और [पुनरुत्पादनीय लैब](authorized-adversary-emulation-labs.md) |
+| भुगतान तकनीकों के सभी परिवार | [गुमनाम भुगतान तकनीकों की सूची](anonymous-payment-techniques.md) | प्रत्येक तकनीक का पता लगाना और [सिंथेटिक भुगतान लैब](authorized-adversary-emulation-labs.md#lab-6-synthetic-peel-chain-and-bridge-graph) |
+| मालिक द्वारा अनुमोदित भौतिक फील्ड नोड | [पकड़े जाने से सुरक्षित अधिकृत फील्ड नोड](capture-resilient-authorized-field-nodes.md) | पकड़े जाने का अभ्यास, डिवाइस से बाहर की स्थिति की निगरानी और संदिग्ध खोज की कार्य-पुस्तिका |
+| ORB, आवासीय रिले, फ्रंटिंग, फ़ास्ट फ़्लक्स और डेड ड्रॉप | [आक्रामक इन्फ्रास्ट्रक्चर और एट्रिब्यूशन से बचाव](offensive-infrastructure-and-attribution-evasion.md) | [स्वामित्व वाली इम्यूलेशन लैब](authorized-adversary-emulation-labs.md#lab-1-owned-orb-and-redirector-chain) |
+| निकटतम पड़ोसी वाई-फ़ाई, ड्रॉप, सेल्युलर और सैटेलाइट पथ | [गुप्त भौतिक और वायरलेस पहुँच](covert-physical-wireless-access.md) | [स्वामित्व वाली वायरलेस-पिवट लैब](authorized-adversary-emulation-labs.md#lab-4-nearest-neighbor-wireless-pivot) |
+| क्रॉस-लेयर इन्फ्रास्ट्रक्चर और ऑपरेटर एट्रिब्यूशन | [एट्रिब्यूशन, पहचान और प्रतिकार](attribution-detection-and-countermeasures.md) | [अभ्यास रिपोर्ट का टेम्पलेट](authorized-adversary-emulation-labs.md#exercise-report-template) |
+| पील चेन, मिक्सर, चेन हॉपिंग, नामधारी और OTC रूपांतरण | [वित्तीय अस्पष्टीकरण की कार्य-पद्धतियाँ](financial-obfuscation-tradecraft.md) | [सिंथेटिक लेन-देन ग्राफ़](authorized-adversary-emulation-labs.md#lab-6-synthetic-peel-chain-and-bridge-graph) |
+| पहचान/ब्राउज़र कम्पार्टमेंट | [खतरा मॉडलिंग और पहचान पृथक्करण](threat-modeling-and-identity-separation.md) | [ब्राउज़र और OS परीक्षण](reproducible-privacy-testing.md#browser-compartment-test) |
+| VPN, Tor, अतिथि वाई-फ़ाई, यात्रा राउटर, सेल्युलर | [नेटवर्क गोपनीयता और अनाम कनेक्टिविटी](network-privacy-and-anonymous-connectivity.md) | [नेटवर्क-पथ परीक्षण](reproducible-privacy-testing.md#network-path-test) |
+| स्प्लिट रिले, OHTTP, नेमस्पेस, ब्रिज, ऑनियन, I2P | [उन्नत नेटवर्क गोपनीयता आर्किटेक्चर](advanced-network-privacy-architectures.md) | [Tor/ऑनियन और रूट परीक्षण](reproducible-privacy-testing.md#tor-and-onion-service-test) |
+| Tails, Whonix और Qubes | [गोपनीयता-केंद्रित ऑपरेटिंग सिस्टम](privacy-operating-systems.md) | [OS आइसोलेशन परीक्षण](reproducible-privacy-testing.md#operating-system-isolation-test) |
+| Signal, SimpleX, Briar, OnionShare और एन्क्रिप्टेड फ़ाइलें | [गोपनीयता-संरक्षण संचार और साझाकरण](privacy-preserving-communications-and-sharing.md) | [संचार/फ़ाइल परीक्षण](reproducible-privacy-testing.md#communications-metadata-test) |
+| अधिकृत रेड-टीम ईग्रेस/ड्रॉप नोड | [अधिकृत रेड-टीम अवसंरचना](authorized-red-team-infrastructure.md) | [जवाबदेही अभ्यास](reproducible-privacy-testing.md#authorized-red-team-accountability-drill) |
+| नकद, प्रीपेड और वर्चुअल कार्ड | [निजी डिजिटल भुगतान](private-digital-payments.md) | [भुगतान गोपनीयता परीक्षण](reproducible-privacy-testing.md#payment-privacy-test) |
+| Bitcoin, PayJoin/CoinJoin, Lightning और Monero | [क्रिप्टोकरेंसी की गोपनीयता](cryptocurrency-privacy.md) | [भुगतान गोपनीयता परीक्षण](reproducible-privacy-testing.md#payment-privacy-test) |
+| Silent Payments, Zcash, Taler और फ़ेडरेटेड ई-कैश | [गोपनीयता-संरक्षण भुगतान प्रोटोकॉल](privacy-preserving-payment-protocols.md) | [भुगतान गोपनीयता परीक्षण](reproducible-privacy-testing.md#payment-privacy-test) |
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [EFF Surveillance Self-Defense — Your Security Plan](https://ssd.eff.org/module/your-security-plan)
-- [2] [US Code, 18 USC §1030 — Computers के संबंध में fraud और संबंधित activity](https://uscode.house.gov/view.xhtml?req=title:18%20section:1030%20edition:prelim)
-- [3] [UK Computer Misuse Act 1990, section 1](https://www.legislation.gov.uk/ukpga/1990/18/section/1)
-- [4] [EUR-Lex — Information systems पर attacks संबंधी Directive 2013/40/EU](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013L0040)
-- [5] [W3C — Web Specifications में Browser Fingerprinting को Mitigate करना](https://www.w3.org/TR/fingerprinting-guidance/)
-- [6] [MITRE ATT&CK — Acquire Infrastructure (T1583) और Compromise Infrastructure (T1584)](https://attack.mitre.org/techniques/T1584/)
-- [7] [MITRE ATT&CK — Proxy (T1090)](https://attack.mitre.org/techniques/T1090/)
+- [1] [EFF निगरानी से आत्मरक्षा — आपकी सुरक्षा योजना](https://ssd.eff.org/module/your-security-plan)
+- [2] [अमेरिकी संहिता, 18 USC §1030 — कंप्यूटरों के संबंध में धोखाधड़ी और संबंधित गतिविधियाँ](https://uscode.house.gov/view.xhtml?req=title:18%20section:1030%20edition:prelim)
+- [3] [यूके कंप्यूटर दुरुपयोग अधिनियम 1990, धारा 1](https://www.legislation.gov.uk/ukpga/1990/18/section/1)
+- [4] [EUR-Lex — सूचना प्रणालियों पर हमलों के संबंध में निर्देश 2013/40/EU](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013L0040)
+- [5] [W3C — वेब विनिर्देशों में ब्राउज़र फ़िंगरप्रिंटिंग को कम करना](https://www.w3.org/TR/fingerprinting-guidance/)
+- [6] [MITRE ATT&CK — अवसंरचना प्राप्त करना (T1583) और अवसंरचना से समझौता करना (T1584)](https://attack.mitre.org/techniques/T1584/)
+- [7] [MITRE ATT&CK — प्रॉक्सी (T1090)](https://attack.mitre.org/techniques/T1090/)
 {{#include ../banners/hacktricks-training.md}}

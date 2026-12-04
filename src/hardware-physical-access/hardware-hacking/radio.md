@@ -1,208 +1,208 @@
-# Radio
+# <span class="translation-source-anchor" id="radio"></span>रेडियो
 
 {{#include ../../banners/hacktricks-training.md}}
 
-Signal की पहचान के बाद protocol-specific काम के लिए देखें [RFID/NFC, sub-GHz, infrared, BLE, and LoRaWAN testing](../radio-hacking/README.md).
+सिग्नल की पहचान के बाद प्रोटोकॉल-विशिष्ट काम के लिए, [RFID/NFC, सब-GHz, इन्फ्रारेड, BLE और LoRaWAN परीक्षण](../radio-hacking/README.md) देखें।
 
 ## SigDigger
 
-[**SigDigger**](https://github.com/BatchDrake/SigDigger) GNU/Linux और macOS के लिए एक मुफ़्त digital-signal analyzer है, जिसे अज्ञात radio signals से जानकारी निकालने के लिए बनाया गया है। यह SoapySDR के ज़रिए SDR devices को support करता है और FSK, PSK, ASK, analog video, bursty signals और analog voice channels के लिए real-time demodulation और analysis tools देता है।<sup>[[1]](#references)</sup>
+[**SigDigger**](https://github.com/BatchDrake/SigDigger) GNU/Linux और macOS के लिए एक मुफ़्त डिजिटल-सिग्नल विश्लेषक है, जिसे अज्ञात रेडियो सिग्नलों से जानकारी निकालने के लिए बनाया गया है। यह SoapySDR के ज़रिए SDR डिवाइसों का समर्थन करता है और FSK, PSK, ASK, एनालॉग वीडियो, बर्स्ट सिग्नलों तथा एनालॉग वॉइस चैनलों के लिए रीयल-टाइम डिमॉड्युलेशन और विश्लेषण टूल देता है।<sup>[[1]](#references)</sup>
 
-### Basic Config
+### <span class="translation-source-anchor" id="basic-config"></span>बुनियादी कॉन्फ़िगरेशन
 
-इंस्टॉल करने के बाद, कुछ settings configure करने पर विचार कर सकते हैं।\
-Settings में (दूसरे tab button में), **SDR device** या input file, tune करने की frequency और sample rate चुनें। अगर host support करता है, तो 2.56 Msps तक की rate व्यावहारिक हो सकती है।
+इंस्टॉल करने के बाद, कुछ ऐसी चीज़ें हैं जिन्हें कॉन्फ़िगर करने पर आप विचार कर सकते हैं।\
+सेटिंग्स में (दूसरे टैब बटन पर), कोई **SDR डिवाइस** या इनपुट फ़ाइल चुनें, ट्यून करने की फ़्रीक्वेंसी और सैंपल रेट सेट करें। होस्ट समर्थन करे तो 2.56 Msps तक की दर व्यावहारिक हो सकती है।
 
-![SigDigger settings में SDR device, input file, frequency और sample rate के विकल्प दिखाए गए हैं](<../../images/image (245).png>)
+![SDR डिवाइस, इनपुट फ़ाइल, फ़्रीक्वेंसी और सैंपल रेट विकल्प दिखाती SigDigger सेटिंग्स](<../../images/image (245).png>)
 
-GUI behaviour में, अगर आपका PC support करता है, तो कुछ चीज़ें enable करने की सलाह दी जाती है:
+GUI के व्यवहार में, यदि आपका PC समर्थन करता है, तो कुछ चीज़ें सक्षम करने की सलाह दी जाती है:
 
-![SigDigger - Basic Config: GUI behaviour में, अगर आपका PC support करता है, तो कुछ चीज़ें enable करने की सलाह दी जाती है](<../../images/image (472).png>)
+![SigDigger - बुनियादी कॉन्फ़िगरेशन: GUI के व्यवहार में, यदि आपका PC समर्थन करता है, तो कुछ चीज़ें सक्षम करने की सलाह दी जाती है](<../../images/image (472).png>)
 
 > [!TIP]
-> अगर आपका PC चीज़ें capture नहीं कर रहा है, तो OpenGL disable करके sample rate कम करने की कोशिश करें।
+> यदि आपको लगे कि आपका PC चीज़ें कैप्चर नहीं कर रहा है, तो OpenGL को अक्षम करने और सैंपल रेट कम करने की कोशिश करें।
 
-### Uses
+### <span class="translation-source-anchor" id="uses"></span>उपयोग
 
-- किसी signal को कुछ समय तक **capture करके उसका analysis करने** के लिए, ज़रूरत के अनुसार "Push to capture" button को दबाए रखें।
+- किसी सिग्नल को कुछ समय के लिए **कैप्चर करके उसका विश्लेषण** करने के लिए, "Push to capture" बटन को जितनी देर ज़रूरत हो, दबाए रखें।
 
-![Basic Config - Uses: किसी signal को कुछ समय तक capture करके उसका analysis करने के लिए, ज़रूरत के अनुसार "Push to capture" button को दबाए रखें](<../../images/image (960).png>)
+![बुनियादी कॉन्फ़िगरेशन - उपयोग: किसी सिग्नल को कुछ समय के लिए कैप्चर करके उसका विश्लेषण करने के लिए, "Push to capture" बटन को जितनी देर ज़रूरत हो, दबाए रखें](<../../images/image (960).png>)
 
-- SigDigger का **Tuner** बेहतर **signals capture करने** में मदद करता है (लेकिन यह उन्हें खराब भी कर सकता है)। आदर्श रूप से 0 से शुरू करें और इसे **बढ़ाते रहें, जब तक** कि आपको नज़र आए कि इससे आया **noise**, आपके ज़रूरी **signal में हुए सुधार** से **ज़्यादा** हो गया है।
+- SigDigger का **ट्यूनर** **बेहतर सिग्नल कैप्चर** करने में मदद करता है (लेकिन यह सिग्नल को ख़राब भी कर सकता है)। बेहतर होगा कि 0 से शुरू करें और इसे **बढ़ाते रहें, जब तक** कि आपको लगे कि इससे आया **शोर** आपके लिए ज़रूरी **सिग्नल के सुधार** से **ज़्यादा** हो गया है।
 
-![कैप्चर किए गए radio signal को बेहतर बनाने के लिए adjust किया गया SigDigger tuner control](<../../images/image (1099).png>)
+![कैप्चर किए गए रेडियो सिग्नल को बेहतर बनाने के लिए समायोजित SigDigger ट्यूनर नियंत्रण](<../../images/image (1099).png>)
 
-### Synchronize with radio channel
+### <span class="translation-source-anchor" id="synchronize-with-radio-channel"></span>रेडियो चैनल के साथ सिंक्रनाइज़ करें
 
-[**SigDigger** ](https://github.com/BatchDrake/SigDigger)से उस channel के साथ synchronize करें जिसे आप सुनना चाहते हैं। "Baseband audio preview" विकल्प configure करें, भेजी जा रही सारी जानकारी पाने के लिए bandwidth configure करें, फिर Tuner को उस level पर सेट करें जहाँ noise तेज़ी से बढ़ना शुरू होने से ठीक पहले हो:<sup>[[1]](#references)</sup>
+[**SigDigger** ](https://github.com/BatchDrake/SigDigger)के साथ, जिस चैनल को सुनना है उसके साथ सिंक्रनाइज़ करें, "Baseband audio preview" विकल्प कॉन्फ़िगर करें, भेजी जा रही सारी जानकारी पाने के लिए बैंडविड्थ सेट करें, और फिर ट्यूनर को उस स्तर पर सेट करें जहाँ शोर वास्तव में बढ़ना शुरू होने से ठीक पहले हो:<sup>[[1]](#references)</sup>
 
-![Baseband audio preview और configure किए गए bandwidth के साथ synchronized SigDigger radio channel](<../../images/image (585).png>)
+![बेसबैंड ऑडियो प्रीव्यू और बैंडविड्थ कॉन्फ़िगर करके रेडियो चैनल के साथ सिंक्रनाइज़ किया गया SigDigger](<../../images/image (585).png>)
 
-## Interesting tricks
+## <span class="translation-source-anchor" id="interesting-tricks"></span>दिलचस्प तरकीबें
 
-- जब कोई device जानकारी के bursts भेजता है, तो आम तौर पर **पहला हिस्सा preamble होता है**। इसलिए, अगर आपको वहाँ **जानकारी न मिले** या वहाँ **कुछ errors हों**, तो इसकी **चिंता** करने की **ज़रूरत नहीं** है।
-- Information frames में आम तौर पर आपको **अलग-अलग frames एक-दूसरे के साथ अच्छी तरह aligned** दिखने चाहिए:
+- जब कोई डिवाइस जानकारी के बर्स्ट भेजता है, तो आमतौर पर **पहला हिस्सा प्रीएम्बल होता है** , इसलिए अगर आपको वहाँ **जानकारी न मिले** या **कुछ त्रुटियाँ हों** , तो **चिंता** **करने** की ज़रूरत नहीं है।
+- जानकारी वाले फ़्रेमों में, आमतौर पर आपको **अलग-अलग फ़्रेम एक-दूसरे के साथ अच्छी तरह संरेखित** दिखने चाहिए:
 
-![Synchronize with radio channel - Interesting tricks: Information frames में आम तौर पर अलग-अलग frames एक-दूसरे के साथ अच्छी तरह aligned दिखने चाहिए](<../../images/image (1076).png>)
+![रेडियो चैनल के साथ सिंक्रनाइज़ करें - दिलचस्प तरकीबें: जानकारी वाले फ़्रेमों में, आमतौर पर आपको अलग-अलग फ़्रेम एक-दूसरे के साथ अच्छी तरह संरेखित दिखने चाहिए](<../../images/image (1076).png>)
 
-![Synchronize with radio channel - Interesting tricks: Information frames में आम तौर पर अलग-अलग frames एक-दूसरे के साथ अच्छी तरह aligned दिखने चाहिए](<../../images/image (597).png>)
+![रेडियो चैनल के साथ सिंक्रनाइज़ करना - दिलचस्प तरकीबें: सूचना फ़्रेमों में आपको आम तौर पर एक-दूसरे के साथ अच्छी तरह संरेखित अलग-अलग फ़्रेम मिलेंगे](<../../images/image (597).png>)
 
-- **Level transitions recover करने के बाद, आपको उन्हें decode करना पड़ सकता है।** Manchester encoding में, एक transition direction `0` और उसकी विपरीत direction `1` दर्शाती है; सटीक polarity इस्तेमाल किए गए convention पर निर्भर करती है।
-- Payload में Manchester encoding इस्तेमाल होने पर भी preamble में sampled level लगातार एक जैसा हो सकता है, इसलिए decode करने से पहले frame boundary पहचानें।
+- **स्तर के बदलावों को पुनः प्राप्त करने के बाद, आपको उन्हें डिकोड करना पड़ सकता है।** मैनचेस्टर एन्कोडिंग में, बदलाव की एक दिशा `0` दर्शाती है और विपरीत दिशा `1` दर्शाती है; सटीक ध्रुवता इस्तेमाल किए जा रहे कन्वेंशन पर निर्भर करती है।
+- प्रीएम्बल में एक ही सैंपल किए गए स्तर की लगातार शृंखला हो सकती है, भले ही पेलोड में मैनचेस्टर एन्कोडिंग इस्तेमाल हो, इसलिए डिकोड करने से पहले फ़्रेम की सीमा पहचानें।
 
-### Uncovering modulation type with IQ
+### <span class="translation-source-anchor" id="uncovering-modulation-type-with-iq"></span>IQ के ज़रिए मॉड्यूलेशन का प्रकार पहचानना
 
-Signals में जानकारी store करने के 3 तरीके हैं: **amplitude**, **frequency** या **phase** को modulate करके।\
-किसी signal की जाँच करते समय, यह पता लगाने के कई तरीके हैं कि जानकारी store करने के लिए इनमें से किसका इस्तेमाल हो रहा है (और तरीके नीचे दिए गए हैं), लेकिन एक अच्छा तरीका IQ graph देखना है।
+सिग्नलों में जानकारी संग्रहीत करने के 3 तरीके हैं: **आयाम**, **आवृत्ति** या **फेज़** को मॉड्यूलेट करना।\
+यदि आप किसी सिग्नल की जाँच कर रहे हैं, तो यह पता लगाने के कई तरीके हैं कि जानकारी संग्रहीत करने के लिए किसका इस्तेमाल हो रहा है (नीचे और तरीके दिए गए हैं), लेकिन एक अच्छा तरीका IQ ग्राफ़ देखना है।
 
-![यह पहचानने के लिए इस्तेमाल किया गया SigDigger IQ graph कि signal amplitude, frequency या phase modulation इस्तेमाल करता है](<../../images/image (788).png>)
+![यह पहचानने के लिए इस्तेमाल किया गया SigDigger IQ ग्राफ़ कि सिग्नल में आयाम, आवृत्ति या फेज़ मॉड्यूलेशन का उपयोग होता है या नहीं](<../../images/image (788).png>)
 
-- **AM पहचानना**: अगर IQ graph में, उदाहरण के लिए, **2 circles** दिखें (शायद एक 0 पर और दूसरा किसी अलग amplitude पर), तो इसका मतलब AM signal हो सकता है। ऐसा इसलिए है क्योंकि IQ graph में 0 और circle के बीच की दूरी signal का amplitude होती है, जिससे अलग-अलग amplitudes का इस्तेमाल आसानी से दिखता है।
-- **PM पहचानना**: पिछली image की तरह, अगर आपको ऐसे छोटे circles दिखें जो आपस में संबंधित न हों, तो संभवतः phase modulation इस्तेमाल हो रही है। ऐसा इसलिए है क्योंकि IQ graph में point और 0,0 के बीच का angle signal का phase होता है, यानी 4 अलग-अलग phases इस्तेमाल हो रहे हैं।
-  - ध्यान दें कि अगर जानकारी इस बात में छिपी है कि phase बदला है, न कि phase की value में, तो आपको अलग-अलग phases साफ़ तौर पर अलग दिखेंगे नहीं।
-- **FM पहचानना**: IQ में frequencies पहचानने के लिए कोई field नहीं होता (centre से दूरी amplitude होती है और angle phase)।\
-  इसलिए, FM पहचानने के लिए इस graph में आपको **मूल रूप से सिर्फ़ एक circle** दिखना चाहिए।\
-  इसके अलावा, frequency offset IQ circle के चारों ओर rotation rate बदल देता है। इसलिए SigDigger में rotation speed या direction का बदलना FM का संकेत हो सकता है।
+- **AM का पता लगाना**: यदि IQ ग्राफ़ में, उदाहरण के लिए, **2 वृत्त** दिखाई दें (संभवतः एक 0 पर और दूसरा किसी अलग आयाम पर), तो इसका अर्थ यह हो सकता है कि यह AM सिग्नल है। ऐसा इसलिए है क्योंकि IQ ग्राफ़ में 0 और वृत्त के बीच की दूरी सिग्नल का आयाम होती है, इसलिए अलग-अलग इस्तेमाल किए गए आयामों को देखना आसान है।
+- **PM का पता लगाना**: पिछले चित्र की तरह, यदि आपको आपस में असंबंधित छोटे वृत्त दिखाई दें, तो संभवतः फेज़ मॉड्यूलेशन का इस्तेमाल हो रहा है। ऐसा इसलिए है क्योंकि IQ ग्राफ़ में बिंदु और 0,0 के बीच का कोण सिग्नल का फेज़ होता है, जिसका अर्थ है कि 4 अलग-अलग फेज़ इस्तेमाल किए गए हैं।
+  - ध्यान दें कि यदि जानकारी इस बात में छिपी है कि फेज़ बदला है, न कि स्वयं फेज़ में, तो आपको अलग-अलग फेज़ स्पष्ट रूप से अलग-अलग दिखाई नहीं देंगे।
+- **FM का पता लगाना**: IQ में आवृत्तियों की पहचान करने के लिए कोई फ़ील्ड नहीं होता (केंद्र से दूरी आयाम है और कोण फेज़ है)।\
+  इसलिए, FM की पहचान करने के लिए इस ग्राफ़ में आपको **मूलतः केवल एक वृत्त दिखना चाहिए**।\
+  इसके अलावा, आवृत्ति ऑफ़सेट IQ वृत्त के चारों ओर घूमने की दर बदल देता है। इसलिए, SigDigger में घूमने की गति या दिशा में बदलाव FM का संकेत हो सकता है।
 
-## AM Example
+## <span class="translation-source-anchor" id="am-example"></span>AM का उदाहरण
 
 {{#file}}
 sigdigger_20220308_165547Z_2560000_433500000_float32_iq.raw
 {{#endfile}}
 
-### Uncovering AM
+### <span class="translation-source-anchor" id="uncovering-am"></span>AM का पता लगाना
 
-#### Checking the envelope
+#### <span class="translation-source-anchor" id="checking-the-envelope"></span>एनवेलप की जाँच करना
 
-[**SigDigger**](https://github.com/BatchDrake/SigDigger) से AM data की जाँच करते समय, signal का **envelope** अलग-अलग amplitude levels दिखा सकता है। इस sample signal में जानकारी amplitude-modulated pulses के रूप में भेजी जाती है; एक pulse कुछ इस तरह दिखता है:<sup>[[1]](#references)</sup>
+[**SigDigger**](https://github.com/BatchDrake/SigDigger) से AM डेटा की जाँच करते समय, सिग्नल का **एनवेलप** अलग-अलग आयाम स्तर दिखा सकता है। नमूना सिग्नल जानकारी को आयाम-मॉड्यूलेटेड पल्स के रूप में भेजता है; एक पल्स इस तरह दिखता है:<sup>[[1]](#references)</sup>
 
-![स्पष्ट pulse amplitude levels वाला SigDigger AM signal envelope](<../../images/image (590).png>)
+![स्पष्ट पल्स आयाम स्तरों वाला SigDigger AM सिग्नल एनवेलप](<../../images/image (590).png>)
 
-और waveform के साथ symbol का एक हिस्सा कुछ इस तरह दिखता है:
+और वेवफ़ॉर्म के साथ प्रतीक का एक हिस्सा इस तरह दिखता है:
 
-![Uncovering AM - Checking the envelope: Waveform के साथ symbol का एक हिस्सा इस तरह दिखता है](<../../images/image (734).png>)
+![AM का पता लगाना - एनवेलप की जाँच करना: और वेवफ़ॉर्म के साथ प्रतीक का एक हिस्सा इस तरह दिखता है](<../../images/image (734).png>)
 
-#### Checking the Histogram
+#### <span class="translation-source-anchor" id="checking-the-histogram"></span>हिस्टोग्राम की जाँच करना
 
-आप जानकारी वाले **पूरे signal को select** कर सकते हैं, **Amplitude** mode और **Selection** चुनकर **Histogram** पर click कर सकते हैं। आप देख सकते हैं कि सिर्फ़ 2 स्पष्ट levels मौजूद हैं।
+आप उस पूरे सिग्नल को **चुन सकते हैं** जहाँ जानकारी मौजूद है, **Amplitude** मोड और **Selection** चुन सकते हैं, और **Histogram.** पर क्लिक कर सकते हैं। आप देख सकते हैं कि केवल 2 स्पष्ट स्तर दिखाई देते हैं
 
-![चुने गए AM signal के लिए दो स्पष्ट levels दिखाता SigDigger amplitude histogram](<../../images/image (264).png>)
+![चुने गए AM सिग्नल के दो स्पष्ट स्तर दिखाने वाला SigDigger आयाम हिस्टोग्राम](<../../images/image (264).png>)
 
-उदाहरण के लिए, अगर इस AM signal में Amplitude के बजाय Frequency चुनें, तो आपको सिर्फ़ 1 frequency मिलेगी (frequency में modulate की गई जानकारी सिर्फ़ 1 freq का इस्तेमाल नहीं कर सकती)।
+उदाहरण के लिए, यदि आप इस AM सिग्नल में Amplitude के बजाय Frequency चुनते हैं, तो आपको केवल 1 आवृत्ति मिलती है (आवृत्ति में मॉड्यूलेट की गई जानकारी में सिर्फ़ 1 आवृत्ति का उपयोग नहीं हो सकता)।
 
-![AM signal के लिए एक frequency दिखाता SigDigger frequency histogram](<../../images/image (732).png>)
+![एक आवृत्ति दिखाने वाले AM सिग्नल का SigDigger आवृत्ति हिस्टोग्राम](<../../images/image (732).png>)
 
-अगर आपको बहुत सारी frequencies दिखें, तो संभवतः यह FM नहीं है; channel की वजह से signal frequency बदली होगी।
+यदि आपको बहुत सारी आवृत्तियाँ मिलती हैं, तो संभवतः यह FM नहीं होगा; सिग्नल की आवृत्ति शायद चैनल के कारण ही बदली थी।
 
-#### With IQ
+#### <span class="translation-source-anchor" id="with-iq"></span>IQ के साथ
 
-इस उदाहरण में आप देख सकते हैं कि एक **बड़ा circle** है, लेकिन centre में **बहुत सारे points** भी हैं।
+इस उदाहरण में आप देख सकते हैं कि **एक बड़ा वृत्त** है, लेकिन **केंद्र में बहुत सारे बिंदु भी हैं।**
 
-![Checking the Histogram - With IQ: इस उदाहरण में एक बड़ा circle और centre में बहुत सारे points दिखते हैं](<../../images/image (222).png>)
+![हिस्टोग्राम जाँचना - IQ के साथ: इस उदाहरण में आप देख सकते हैं कि एक बड़ा वृत्त है, लेकिन केंद्र में बहुत सारे बिंदु भी हैं](<../../images/image (222).png>)
 
-### Get Symbol Rate
+### <span class="translation-source-anchor" id="get-symbol-rate"></span>सिम्बल रेट प्राप्त करें
 
-#### With one symbol
+#### <span class="translation-source-anchor" id="with-one-symbol"></span>एक सिम्बल के साथ
 
-सबसे छोटा ऐसा interval चुनें जिसमें स्पष्ट रूप से एक symbol हो और **Selection freq** देखें। इस उदाहरण में यह 1.013 kHz है, यानी लगभग 1 kHz।
+सबसे छोटा ऐसा अंतराल चुनें जिसमें स्पष्ट रूप से एक सिम्बल समाता हो, और **Selection freq** देखें। इस उदाहरण में यह 1.013 kHz है, यानी लगभग 1 kHz।
 
-![Get Symbol Rate - With one symbol: सबसे छोटा ऐसा interval चुनें जिसमें स्पष्ट रूप से एक symbol हो और "Selection freq" देखें। इस उदाहरण में यह 1.013 kHz (यानी 1 kHz) है।](<../../images/image (78).png>)
+![सिम्बल रेट प्राप्त करें - एक सिम्बल के साथ: सबसे छोटा सिम्बल चुनें जो आपको मिल सके (ताकि आपको पक्का हो कि वह सिर्फ़ एक ही है) और "Selection freq" देखें। इस मामले में यह 1.013 kHz (यानी 1 kHz) होगा।](<../../images/image (78).png>)
 
-#### With a group of symbols
+#### <span class="translation-source-anchor" id="with-a-group-of-symbols"></span>सिम्बल के समूह के साथ
 
-आप चुने जाने वाले symbols की संख्या भी तय कर सकते हैं और SigDigger एक symbol की frequency calculate कर देगा (आमतौर पर जितने ज़्यादा symbols चुने जाएँ, उतना बेहतर)। इस उदाहरण में मैंने 10 symbols चुने और "Selection freq" 1.004 Khz है:
+आप चुने जाने वाले सिम्बलों की संख्या भी बता सकते हैं और SigDigger एक सिम्बल की आवृत्ति की गणना करेगा (संभवतः जितने अधिक सिम्बल चुने जाएँगे, परिणाम उतना ही बेहतर होगा)। इस स्थिति में मैंने 10 सिम्बल चुने हैं और "Selection freq" 1.004 Khz है:
 
-![दस चुने गए symbols के group का उपयोग करके SigDigger द्वारा की गई symbol-rate calculation](<../../images/image (1008).png>)
+![दस सिम्बलों के चुने हुए समूह का उपयोग करके SigDigger द्वारा सिम्बल रेट की गणना](<../../images/image (1008).png>)
 
-### Get Bits
+### <span class="translation-source-anchor" id="get-bits"></span>बिट्स प्राप्त करें
 
-AM की पहचान करने और **symbol rate** का अनुमान लगाने के बाद, signal region चुनें, amplitude sampling और decision levels configure करें, **Gardner clock recovery** चुनें और **Sample** दबाएँ:
+AM की पहचान करने और **सिम्बल रेट** का अनुमान लगाने के बाद, सिग्नल क्षेत्र चुनें, amplitude sampling और decision levels कॉन्फ़िगर करें, **Gardner clock recovery** चुनें और **Sample** दबाएँ:
 
-![AM sampling, symbol rate और Gardner clock recovery के लिए configure किया गया SigDigger Get Bits panel](<../../images/image (965).png>)
+![AM sampling, symbol rate और Gardner clock recovery के लिए कॉन्फ़िगर किया गया SigDigger Get Bits पैनल](<../../images/image (965).png>)
 
-- **Sync to selection intervals** का मतलब है कि अगर आपने पहले symbol rate पता लगाने के लिए intervals चुने हैं, तो उसी symbol rate का इस्तेमाल होगा।
-- **Manual** का मतलब है कि बताई गई symbol rate का इस्तेमाल होगा।
-- **Fixed interval selection** में आप चुनने के लिए intervals की संख्या बताते हैं और इससे symbol rate calculate होती है।
-- **Gardner clock recovery** एक उपयोगी default है, लेकिन इसके लिए symbol rate का अनुमानित मान फिर भी चाहिए।
+- **चयन अंतरालों के साथ सिंक करें** का अर्थ है कि यदि आपने पहले सिम्बल रेट खोजने के लिए अंतराल चुने थे, तो उसी सिम्बल रेट का उपयोग किया जाएगा।
+- **Manual** का अर्थ है कि बताए गए सिम्बल रेट का उपयोग किया जाएगा।
+- **Fixed interval selection** में आप चुने जाने वाले अंतरालों की संख्या बताते हैं और इसके आधार पर यह सिम्बल रेट की गणना करता है।
+- **Gardner clock recovery** एक उपयोगी डिफ़ॉल्ट है, लेकिन इसके लिए भी सिम्बल रेट का लगभग सही अनुमान चाहिए।
 
-Sample दबाने पर यह दिखाई देगा:
+Sample दबाने पर यह दिखाई देता है:
 
-![With a group of symbols - Get Bits: Sample दबाने पर यह दिखाई देगा](<../../images/image (644).png>)
+![सिम्बलों के समूह के साथ - बिट्स प्राप्त करें: Sample दबाने पर यह दिखाई देता है](<../../images/image (644).png>)
 
-अब, SigDigger को यह समझाने के लिए कि जानकारी ले जाने वाले level की **range कहाँ है**, **lower level** पर click करें और दबाए रखते हुए सबसे ऊँचे level तक जाएँ:
+अब, SigDigger को यह समझाने के लिए कि जानकारी ले जाने वाले स्तर की **सीमा कहाँ है** , आपको **निचले स्तर** पर क्लिक करके दबाए रखना होगा, और फिर सबसे ऊँचे स्तर तक ले जाना होगा:
 
-![नीचे वाले amplitude level से ऊपर वाले level तक SigDigger level-range selection](<../../images/image (439).png>)
+![निचले amplitude स्तर से ऊपरी स्तर तक SigDigger में स्तर-सीमा का चयन](<../../images/image (439).png>)
 
-उदाहरण के लिए, अगर amplitude के **4 अलग-अलग levels** होते, तो आपको **Bits per symbol को 2** पर configure करके सबसे छोटे से सबसे बड़े level तक select करना होता।
+यदि उदाहरण के लिए **आयाम के 4 अलग-अलग स्तर** होते, तो आपको **प्रति प्रतीक बिट्स को 2** पर कॉन्फ़िगर करना चाहिए था और सबसे छोटे से सबसे बड़े स्तर तक चुनना चाहिए।
 
-आखिर में, **Zoom** **बढ़ाकर** और **Row size बदलकर**, आप bits देख सकते हैं (और सभी bits पाने के लिए उन्हें select करके copy कर सकते हैं):
+अंत में **ज़ूम** **बढ़ाकर** और **पंक्ति का आकार बदलकर** आप बिट देख सकते हैं (और सभी बिट पाने के लिए उन्हें चुनकर कॉपी कर सकते हैं):
 
-![With a group of symbols - Get Bits: आखिर में Zoom बढ़ाकर और Row size बदलकर bits देखें; सभी bits पाने के लिए उन्हें select करके copy करें](<../../images/image (276).png>)
+![प्रतीकों के समूह के साथ - बिट प्राप्त करें: अंत में ज़ूम बढ़ाकर और पंक्ति का आकार बदलकर आप बिट देख सकते हैं (और सभी बिट पाने के लिए उन्हें चुनकर कॉपी कर सकते हैं)](<../../images/image (276).png>)
 
-अगर signal में प्रति symbol 1 से ज़्यादा bit हो (उदाहरण के लिए 2), तो SigDigger को **पता नहीं होगा कि कौन-सा symbol** 00, 01, 10 या 11 है। इसलिए, हर symbol को दिखाने के लिए वह अलग-अलग **grey scales** इस्तेमाल करेगा (और bits copy करने पर 0 से 3 तक के **numbers** इस्तेमाल होंगे, जिन्हें आपको process करना होगा)।
+अगर सिग्नल में प्रति प्रतीक 1 से अधिक बिट हैं (उदाहरण के लिए 2), तो SigDigger के पास यह जानने का **कोई तरीका नहीं है कि कौन-सा प्रतीक** 00, 01, 10, 11 है, इसलिए यह प्रत्येक को दर्शाने के लिए अलग-अलग **धूसर रंगों के स्तर** का उपयोग करेगा (और अगर आप बिट कॉपी करते हैं, तो यह **0 से 3 तक की संख्याओं** का उपयोग करेगा; आपको उन्हें संसाधित करना होगा)।
 
-**Manchester** जैसी line encodings के लिए, इस्तेमाल किए गए protocol convention के अनुसार हर valid transition pair (`01` या `10`) को एक data bit में बदलें।
+**Manchester** जैसे लाइन एन्कोडिंग के लिए, प्रत्येक मान्य संक्रमण जोड़ी (`01` या `10`) को प्रोटोकॉल में प्रयुक्त परंपरा के अनुसार एक डेटा बिट में बदलें।
 
-## FM Example
+## <span class="translation-source-anchor" id="fm-example"></span>FM उदाहरण
 
 {{#file}}
 sigdigger_20220308_170858Z_2560000_433500000_float32_iq.raw
 {{#endfile}}
 
-### Uncovering FM
+### <span class="translation-source-anchor" id="uncovering-fm"></span>FM को समझना
 
-#### Checking the frequencies and waveform
+#### <span class="translation-source-anchor" id="checking-the-frequencies-and-waveform"></span>आवृत्तियों और तरंगरूप की जाँच
 
-FM में modulate की गई जानकारी भेजने वाले signal का उदाहरण:
+FM में मॉड्यूलेट की गई जानकारी भेजने वाले सिग्नल का उदाहरण:
 
-![Uncovering FM - Checking the frequencies and waveform: FM में modulate की गई जानकारी भेजने वाले signal का उदाहरण](<../../images/image (725).png>)
+![FM को समझना - आवृत्तियों और तरंगरूप की जाँच: FM में मॉड्यूलेट की गई जानकारी भेजने वाले सिग्नल का उदाहरण](<../../images/image (725).png>)
 
-Spectrum में **दो frequencies** साफ़ दिखाई देती हैं, हालाँकि time-domain waveform में उन्हें पहचानना मुश्किल हो सकता है:
+स्पेक्ट्रम में **दो आवृत्तियाँ** स्पष्ट दिखाई देती हैं, हालाँकि समय-क्षेत्र के तरंगरूप में उन्हें पहचानना मुश्किल हो सकता है:
 
-![SigDigger FM waveform जिसमें दो frequencies को सीधे पहचानना मुश्किल है](<../../images/image (717).png>)
+![SigDigger का FM तरंगरूप, जिसमें दो आवृत्तियों को सीधे पहचानना मुश्किल है](<../../images/image (717).png>)
 
-ऐसा इसलिए होता है क्योंकि capture दोनों frequencies के बीच में centered है, इसलिए उनके frequency offsets लगभग एक-दूसरे के विपरीत होते हैं:
+ऐसा इसलिए होता है क्योंकि कैप्चर दोनों आवृत्तियों के बीच केंद्रित है, इसलिए उनके आवृत्ति ऑफ़सेट लगभग एक-दूसरे के विपरीत हैं:
 
-![SigDigger FM capture जिसमें दो frequencies लगभग एक-दूसरे के विपरीत दिखती हैं](<../../images/image (942).png>)
+![SigDigger का FM कैप्चर, जिसमें दो आवृत्तियाँ लगभग एक-दूसरे के ऋणात्मक रूप में दिखाई गई हैं](<../../images/image (942).png>)
 
-अगर synchronized frequency एक frequency के **ज़्यादा करीब** हो और दूसरी से दूर हो, तो आप 2 अलग-अलग frequencies आसानी से देख सकते हैं:
+अगर सिंक्रनाइज़ की गई आवृत्ति **एक आवृत्ति के अधिक निकट हो, दूसरी के नहीं** , तो आप 2 अलग-अलग आवृत्तियों को आसानी से देख सकते हैं:
 
-![Uncovering FM - Checking the frequencies and waveform: अगर synchronized frequency एक frequency के ज़्यादा करीब हो और दूसरी से दूर हो, तो आप 2 अलग-अलग frequencies आसानी से देख सकते हैं](<../../images/image (422).png>)
+![FM को समझना - आवृत्तियों और तरंगरूप की जाँच: अगर सिंक्रनाइज़ की गई आवृत्ति एक आवृत्ति के अधिक निकट हो, दूसरी के नहीं, तो आप 2 अलग-अलग आवृत्तियों को आसानी से देख सकते हैं](<../../images/image (422).png>)
 
-![Uncovering FM - Checking the frequencies and waveform: अगर synchronized frequency एक frequency के ज़्यादा करीब हो और दूसरी से दूर हो, तो आप 2 अलग-अलग frequencies आसानी से देख सकते हैं](<../../images/image (488).png>)
+![FM को समझना - आवृत्तियों और तरंगरूप की जाँच: अगर सिंक्रनाइज़ की गई आवृत्ति एक आवृत्ति के अधिक निकट हो, दूसरी के नहीं, तो आप 2 अलग-अलग आवृत्तियों को आसानी से देख सकते हैं](<../../images/image (488).png>)
 
-#### Checking the histogram
+#### <span class="translation-source-anchor" id="checking-the-histogram-1"></span>हिस्टोग्राम की जाँच
 
-जानकारी वाले signal का frequency histogram देखने पर आपको 2 अलग-अलग signals आसानी से दिखेंगे:
+जानकारी वाले सिग्नल का आवृत्ति हिस्टोग्राम देखने पर आप आसानी से 2 अलग-अलग सिग्नल देख सकते हैं:
 
-![Checking the frequencies and waveform - Checking the histogram: जानकारी वाले signal का frequency histogram देखने पर आपको 2 अलग-अलग signals आसानी से दिखेंगे](<../../images/image (871).png>)
+![आवृत्तियों और तरंगरूप की जाँच - हिस्टोग्राम की जाँच: जानकारी वाले सिग्नल का आवृत्ति हिस्टोग्राम देखने पर आप आसानी से 2 अलग-अलग सिग्नल देख सकते हैं](<../../images/image (871).png>)
 
-इस मामले में, अगर आप **Amplitude histogram** देखें, तो आपको **सिर्फ़ एक amplitude** मिलेगा, इसलिए यह **AM नहीं हो सकता** (अगर बहुत सारे amplitudes मिलें, तो ऐसा channel के दौरान signal की power घटने की वजह से हो सकता है):
+इस मामले में, अगर आप **आयाम हिस्टोग्राम** देखें, तो आपको **केवल एक आयाम** मिलेगा, इसलिए यह **AM नहीं हो सकता** (अगर आपको कई आयाम मिलते हैं, तो इसका कारण यह हो सकता है कि चैनल के दौरान सिग्नल की शक्ति कम हो गई हो):
 
-![FM signal के लिए एक amplitude level दिखाता SigDigger amplitude histogram](<../../images/image (817).png>)
+![FM सिग्नल का SigDigger आयाम हिस्टोग्राम, जिसमें एक ही आयाम स्तर दिखाया गया है](<../../images/image (817).png>)
 
-और यह phase histogram होगा (जिससे साफ़ पता चलता है कि signal phase में modulate नहीं है):
+और यह चरण हिस्टोग्राम होगा (जो स्पष्ट करता है कि सिग्नल चरण में मॉड्यूलेट नहीं है):
 
-![Checking the frequencies and waveform - Checking the histogram: यह phase histogram है, जिससे साफ़ पता चलता है कि signal phase में modulate नहीं है](<../../images/image (996).png>)
+![आवृत्तियों और तरंगरूप की जाँच - हिस्टोग्राम की जाँच: और यह चरण हिस्टोग्राम होगा (जो स्पष्ट करता है कि सिग्नल चरण में मॉड्यूलेट नहीं है)](<../../images/image (996).png>)
 
-#### With IQ
+#### <span class="translation-source-anchor" id="with-iq-1"></span>IQ के साथ
 
-IQ में frequencies पहचानने के लिए कोई field नहीं होता (centre से दूरी amplitude होती है और angle phase)।\
-इसलिए, FM पहचानने के लिए इस graph में आपको **मूल रूप से सिर्फ़ एक circle** दिखना चाहिए।\
-इसके अलावा, frequency offset IQ circle के चारों ओर rotation rate बदल देता है। इसलिए SigDigger में rotation speed या direction का बदलना FM का संकेत हो सकता है:
+IQ में आवृत्तियों की पहचान करने के लिए कोई फ़ील्ड नहीं होता (केंद्र से दूरी आयाम है और कोण फेज़ है)।\
+इसलिए, FM की पहचान करने के लिए, आपको इस ग्राफ़ में **मूलतः केवल एक वृत्त दिखाई देना चाहिए**।\
+इसके अलावा, आवृत्ति ऑफ़सेट से IQ वृत्त के चारों ओर घूमने की दर बदल जाती है। इसलिए SigDigger में, घूमने की गति या दिशा में बदलाव FM का संकेत हो सकता है:
 
-![IQ circle के चारों ओर acceleration में बदलाव दिखाता SigDigger IQ graph, जो FM का संकेत है](<../../images/image (81).png>)
+![SigDigger IQ ग्राफ़, जहाँ वृत्त के चारों ओर त्वरण में बदलाव FM के रूप में दिखाई देता है](<../../images/image (81).png>)
 
-### Get Symbol Rate
+### <span class="translation-source-anchor" id="get-symbol-rate-1"></span>सिंबल दर प्राप्त करें
 
-Symbols ले जाने वाली frequencies मिल जाने के बाद, symbol rate निकालने के लिए आप **AM example में इस्तेमाल की गई वही technique** इस्तेमाल कर सकते हैं।
+सिंबल ले जाने वाली आवृत्तियाँ खोज लेने के बाद, आप सिंबल दर प्राप्त करने के लिए **AM उदाहरण में इस्तेमाल की गई वही तकनीक** अपना सकते हैं।
 
-### Get Bits
+### <span class="translation-source-anchor" id="get-bits-1"></span>बिट प्राप्त करें
 
-Signal के **frequency में modulate होने** और **symbol rate** का पता चलने के बाद, bits पाने के लिए आप **AM example में इस्तेमाल की गई वही technique** इस्तेमाल कर सकते हैं।
+**यह पता लगा लेने के बाद कि सिग्नल फ़्रीक्वेंसी मॉड्यूलेटेड है** और **सिंबल दर** मालूम कर लेने के बाद, बिट प्राप्त करने के लिए आप **AM उदाहरण में इस्तेमाल की गई वही तकनीक** अपना सकते हैं।
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [SigDigger - GNU/Linux और macOS के लिए मुफ़्त digital signal analyzer](https://github.com/BatchDrake/SigDigger)
+- [1] [SigDigger - GNU/Linux और macOS के लिए मुफ़्त डिजिटल सिग्नल विश्लेषक](https://github.com/BatchDrake/SigDigger)
 
 {{#include ../../banners/hacktricks-training.md}}

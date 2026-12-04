@@ -1,39 +1,40 @@
-# Capture-Resilient Authorized Field Nodes
+# <span class="translation-source-anchor" id="capture-resilient-authorized-field-nodes"></span>कब्ज़े में लिए जाने पर भी सुरक्षित अधिकृत फ़ील्ड नोड्स
 
 {{#include ../banners/hacktricks-training.md}}
 
-एक on-site Raspberry Pi, mini-PC, travel router या cellular appliance authorized red team को एक टिकाऊ vantage point दे सकता है। यह discovery, theft और attribution का संभावित बिंदु भी है। इसलिए सही design objective **field node पर कम authority के साथ स्थिर, नियंत्रित access** है, न कि untraceable implant।
+साइट पर रखा Raspberry Pi, मिनी-PC, ट्रैवल राउटर या सेलुलर उपकरण किसी अधिकृत रेड टीम को लंबे समय तक उपयोगी पहुँच-बिंदु दे सकता है। यह खोजे जाने, चोरी होने और जिम्मेदारी तय होने का संभावित बिंदु भी है। इसलिए सही डिज़ाइन उद्देश्य है **फ़ील्ड नोड पर न्यूनतम अधिकार रखते हुए स्थिर, नियंत्रित पहुँच**, न कि ऐसा इम्प्लांट जिसका पता न लगाया जा सके।
 
-यह guide केवल उस equipment पर लागू होती है जिसे site owner की written authorization के साथ रखा गया हो। केवल इसलिए कि किसी coffee shop, neighbor, hotel या shared building का network reachable है, वह scope में नहीं आता। किसी असहमत venue में hardware न छिपाएं, captive portal को bypass न करें, किसी अन्य व्यक्ति के credentials का उपयोग न करें, monitoring में हस्तक्षेप न करें, या discovery के बाद evidence मिटाने का प्रयास न करें।
+यह मार्गदर्शिका केवल उस उपकरण पर लागू होती है जिसे साइट के मालिक की लिखित अनुमति से रखा गया हो। कॉफ़ी शॉप, पड़ोसी, होटल या साझा इमारत केवल इसलिए कार्यक्षेत्र में नहीं आ जाते कि उनका नेटवर्क उपलब्ध है। बिना सहमति वाले स्थल में हार्डवेयर न छिपाएँ, कैप्टिव पोर्टल को बायपास न करें, किसी और के क्रेडेंशियल का इस्तेमाल न करें, निगरानी में बाधा न डालें, और खोजे जाने के बाद सबूत मिटाने की कोशिश न करें।
 
 {% hint style="warning" %}
-कोई भरोसेमंद “leave no traces” setting नहीं होती। Radio association, DHCP/NAT, carrier, camera, purchase, device, provider, controller और destination records device के बाद भी मौजूद रह सकते हैं। एक accountable red team इसके बजाय node से **personal और unrelated secrets** हटाती है, protected controller-side attribution बनाए रखती है, और capture को contain करना आसान बनाती है।
+“कोई निशान न छोड़ें” वाली कोई भरोसेमंद सेटिंग नहीं है। रेडियो एसोसिएशन, DHCP/NAT, कैरियर, कैमरा, खरीद, डिवाइस, सेवा-प्रदाता, कंट्रोलर और गंतव्य के रिकॉर्ड डिवाइस के बाद भी मौजूद रह सकते हैं। इसके बजाय जवाबदेह रेड टीम नोड से **व्यक्तिगत और असंबंधित गोपनीय जानकारी** हटाती है, कंट्रोलर-पक्ष पर सुरक्षित एट्रिब्यूशन बनाए रखती है, और डिवाइस पकड़े जाने की स्थिति को कम खर्च में सीमित करने योग्य बनाती है।
 {% endhint %}
 
-## फायदे और नुकसान
+## <span class="translation-source-anchor" id="pros-and-cons"></span>फ़ायदे और नुकसान
 
-**फायदे:** realistic internal या target-adjacent source; स्थिर high-speed testing; NAC, egress, physical inventory और SOC coverage का validation; operator address changes के दौरान भी जारी रह सकता है; bounded access को centrally revoke किया जा सकता है।
+**फ़ायदे:** यथार्थवादी आंतरिक या लक्ष्य के निकट स्रोत; स्थिर, उच्च-गति परीक्षण; NAC, ईग्रेस, भौतिक इन्वेंटरी और SOC कवरेज का सत्यापन; ऑपरेटर के पते बदलने पर भी काम जारी रह सकता है; सीमित पहुँच को केंद्रीय रूप से रद्द किया जा सकता है।
 
-**नुकसान:** physical placement मजबूत evidence बनाता है; loss से device credentials, network profiles और collected data उजागर हो सकते हैं; repeated control traffic detect किया जा सकता है; power, portals और radio changes reliability को प्रभावित करते हैं; broad tunnel uncontrolled pivot बन सकता है।
+**नुकसान:** भौतिक रूप से रखे जाने से ठोस सबूत बनते हैं; खोने पर डिवाइस क्रेडेंशियल, नेटवर्क प्रोफ़ाइल और एकत्रित डेटा उजागर हो सकते हैं; बार-बार होने वाला कंट्रोल ट्रैफ़िक पकड़ा जा सकता है; बिजली, पोर्टल और रेडियो में बदलाव विश्वसनीयता घटाते हैं; व्यापक टनल अनियंत्रित पिवट बन सकती है।
 
-## Threat model और design invariants
+## <span class="translation-source-anchor" id="threat-model-and-design-invariants"></span>खतरा मॉडल और डिज़ाइन के अपरिवर्तनीय नियम
 
-मान लें कि finder storage हटा सकता है, firmware inspect कर सकता है, software-held हर secret की copy कर सकता है, बाद के network behavior को observe कर सकता है और device को client या law enforcement को सौंप सकता है। Full-disk encryption केवल powered-off device को उसके stated threat model के अंतर्गत सुरक्षित करती है; running unlocked node और memory में release की गई keys अलग मामले हैं।
+मानकर चलें कि डिवाइस पाने वाला व्यक्ति स्टोरेज निकाल सकता है, फ़र्मवेयर की जाँच कर सकता है, सॉफ़्टवेयर में रखे सभी गोपनीय मानों की प्रतिलिपि बना सकता है, बाद के नेटवर्क व्यवहार को देख सकता है और डिवाइस क्लाइंट या कानून प्रवर्तन को दे सकता है। फ़ुल-डिस्क एन्क्रिप्शन किसी बंद डिवाइस को केवल उसके घोषित खतरा मॉडल के तहत सुरक्षित रखता है; चालू और अनलॉक नोड तथा मेमोरी में जारी की गई कुंजियाँ अलग स्थितियाँ हैं।
 
-| Invariant | Practical consequence |
+| अपरिवर्तनीय नियम | व्यावहारिक परिणाम |
 |---|---|
-| Operator-to-node की direct identity नहीं | Operator organization gateway में sign in करता है; node की अलग device identity होती है |
-| Personal workstation material नहीं | Personal SSH key, browser profile, email, password manager, phone pairing या cloud CLI cache नहीं |
-| Controller master secret नहीं | एक node किसी अन्य को enroll नहीं कर सकता, policy बदल नहीं सकता या अन्य engagements को decrypt नहीं कर सकता |
-| Outbound-only और narrow | Field network कोई management listener स्वीकार नहीं करता; node केवल named rendezvous/update/time services तक पहुंचता है |
-| Short-lived, scoped authority | प्रत्येक credential में एक device, audience, service, expiry और immediate revocation path होता है |
-| Minimal local data | Results controller को stream किए जाते हैं; caches encrypted, size/TTL bounded और non-authoritative होते हैं |
-| Controller accountability capture के बाद भी बनी रहती है | Asset-to-engagement mapping, approvals, operator access और commands centrally तथा access-controlled रूप में store किए जाते हैं |
-| Loss से काम रुक जाता है | Discovery या unexplained state change से stop, revoke, notify और evidence preservation trigger होते हैं—remote destruction नहीं |
+| ऑपरेटर और नोड की पहचान सीधे तौर पर जुड़ी न हो | ऑपरेटर संगठन के गेटवे में साइन इन करता है; नोड की डिवाइस पहचान अलग होती है |
+| व्यक्तिगत वर्कस्टेशन की कोई सामग्री नहीं | कोई व्यक्तिगत SSH कुंजी, ब्राउज़र प्रोफ़ाइल, ईमेल, पासवर्ड मैनेजर, फ़ोन पेयरिंग या क्लाउड CLI कैश नहीं |
+| कंट्रोलर का कोई मास्टर सीक्रेट नहीं | कोई एक नोड दूसरे को एनरोल नहीं कर सकता, नीति नहीं बदल सकता और दूसरे एंगेजमेंट को डिक्रिप्ट नहीं कर सकता |
+| केवल आउटबाउंड और सीमित | फ़ील्ड नेटवर्क किसी प्रबंधन लिसनर को स्वीकार नहीं करता; नोड केवल नामित रेंडेज़वस/अपडेट/समय सेवाओं तक पहुँचता है |
+| अल्पकालिक, सीमित दायरे वाला प्राधिकरण | हर क्रेडेंशियल केवल एक डिवाइस, ऑडियंस, सेवा और समाप्ति-समय से जुड़ा होता है, और उसे तुरंत रद्द करने का मार्ग उपलब्ध होता है |
+| न्यूनतम स्थानीय डेटा | परिणाम कंट्रोलर तक स्ट्रीम होते हैं; कैश एन्क्रिप्टेड, आकार/TTL से सीमित और प्राधिकारिक नहीं होते |
+| डिवाइस पर कब्ज़ा हो जाने के बाद भी कंट्रोलर की जवाबदेही बनी रहती है | एसेट-से-एंगेजमेंट मैपिंग, अनुमोदन, ऑपरेटर की पहुँच और कमांड केंद्रीय रूप से संग्रहीत होते हैं और पहुँच-नियंत्रित होते हैं |
+| डिवाइस खोने पर काम रुक जाता है | डिवाइस का पता चलने या उसकी स्थिति में अस्पष्ट बदलाव पर काम रोकें, पहुँच रद्द करें, सूचना दें और साक्ष्य सुरक्षित रखें—दूर से नष्ट न करें |
 
-NIST का IoT baseline device identification, configuration, data protection, logical access, secure software update और cybersecurity-state awareness को core capabilities के रूप में समूहित करता है। यह विशेष रूप से state awareness और off-device event records को compromise investigation के समर्थन के रूप में देखता है।<sup>[[1]](#references)</sup>
+NIST का IoT बेसलाइन, डिवाइस पहचान, कॉन्फ़िगरेशन, डेटा सुरक्षा, तार्किक पहुँच, सुरक्षित सॉफ़्टवेयर अपडेट और साइबर सुरक्षा-स्थिति जागरूकता को मुख्य क्षमताओं के रूप में वर्गीकृत करता है। इसमें स्थिति-जागरूकता और डिवाइस से बाहर रखे गए इवेंट रिकॉर्ड को, विशेष रूप से, समझौते की जाँच में सहायक माना गया है।<sup>[[1]](#references)</sup>
 
-## Reference architecture
+## <span class="translation-source-anchor" id="reference-architecture"></span>संदर्भ आर्किटेक्चर
+
 ```text
 operator workstation
   |  phishing-resistant MFA; named user; no field-device key
@@ -45,55 +46,59 @@ rendezvous/broker <==== outbound mTLS or WireGuard ==== field node
   |                                                     |-- approved site Wi-Fi/Ethernet
   +---- allowlisted owned test services                 +-- organization cellular fallback
 ```
-gateway को यह जानना आवश्यक है कि किस named operator ने किस named device तक पहुंच बनाई। rendezvous के लिए field node को केवल device credential चाहिए। इसे operator का source address या authentication secret कभी पता नहीं चलता, और operator इसमें private management key कभी कॉपी नहीं करता। इससे exercise accountability को नष्ट किए बिना **field storage से** recover की जा सकने वाली व्यक्तिगत link कम होती है।
 
-बड़े fleet के लिए, workload-identity system short-lived X.509 identities जारी कर सकता है और keys को अपने-आप rotate कर सकता है। SPIFFE जहां संभव हो वहां X.509 SVIDs की अनुशंसा करता है और बताता है कि short lifetimes तथा frequent rotation key-compromise exposure को सीमित करते हैं।<sup>[[2]](#references)</sup> छोटी team private CA और automated per-device certificates के साथ यही properties लागू कर सकती है; केवल इस pattern को पूरा करने के लिए SPIRE install करना आवश्यक नहीं है।
+गेटवे को यह पता होना चाहिए कि किस नामित ऑपरेटर ने किस नामित डिवाइस तक पहुँच बनाई। फ़ील्ड नोड को रेंडेज़वस के लिए केवल डिवाइस क्रेडेंशियल की आवश्यकता होती है। उसे ऑपरेटर का स्रोत पता या प्रमाणीकरण रहस्य कभी पता नहीं चलता, और ऑपरेटर कभी भी निजी प्रबंधन कुंजी उसकी कॉपी नहीं करता। इससे अभ्यास की जवाबदेही को बरकरार रखते हुए, **फ़ील्ड स्टोरेज से** व्यक्तिगत संबंध का पता लगाने की संभावना घटती है।
 
-## Step 1: placement को authorize और register करें
+बड़े फ़्लीट के लिए, वर्कलोड-आइडेंटिटी सिस्टम अल्पकालिक X.509 पहचान जारी कर सकता है और कुंजियों को अपने-आप रोटेट कर सकता है। SPIFFE जहाँ संभव हो, X.509 SVID की अनुशंसा करता है और बताता है कि कम वैधता-अवधि तथा बार-बार रोटेशन से कुंजी के समझौता होने का जोखिम सीमित होता है।<sup>[[2]](#references)</sup> छोटी टीम निजी CA और स्वचालित, प्रति-डिवाइस प्रमाणपत्रों के साथ यही गुण अपना सकती है; इस पैटर्न को अपनाने के लिए केवल SPIRE इंस्टॉल करना आवश्यक नहीं है।
 
-1. Owner, site, exact allowed placement zone, allowed networks, assessment window, allowed destinations/actions और emergency contacts रिकॉर्ड करें।
-2. Model, serial, storage serial, wired/wireless MACs, modem IMEI/eSIM या SIM ICCID, power supply और एक current photograph रिकॉर्ड करें।
-3. Device को एक non-personal engagement identifier दें, उदाहरण के लिए `E2026-014-DROP03`। Broadcast hostnames या SSIDs में client name encode न करें।
-4. Exercise controller और आवश्यकतानुसार सबसे छोटे physical-security/SOC deconfliction group को बताएं कि इस test के लिए “lost,” “moved” और “discovered” का क्या अर्थ है।
-5. पहले से तय करें कि इसे कौन retrieve कर सकता है और finder इसकी report कैसे कर सकता है। Safety label में sensitive client detail छोड़ी जा सकती है, लेकिन controlled callback उपलब्ध होना चाहिए।
-6. Automatic authorization expiry सेट करें। Scope समाप्त होने के बाद connectivity जारी रहना permission को extend नहीं करना चाहिए।
+## <span class="translation-source-anchor" id="step-1-authorize-and-register-the-placement"></span>चरण 1: तैनाती को अधिकृत और पंजीकृत करें
 
-## Step 2: एक minimal recoverable image बनाएं
+1. स्वामी, साइट, सटीक अनुमत तैनाती क्षेत्र, अनुमत नेटवर्क, आकलन अवधि, अनुमत गंतव्य/कार्रवाइयाँ और आपातकालीन संपर्क दर्ज करें।
+2. मॉडल, सीरियल नंबर, स्टोरेज सीरियल नंबर, वायर्ड/वायरलेस MAC पते, मॉडेम IMEI/eSIM या SIM ICCID, बिजली आपूर्ति और एक वर्तमान फ़ोटो दर्ज करें।
+3. डिवाइस को एक गैर-व्यक्तिगत एंगेजमेंट पहचान दें, उदाहरण के लिए `E2026-014-DROP03`। प्रसारित होने वाले होस्टनेम या SSID में क्लाइंट का नाम न डालें।
+4. अभ्यास कंट्रोलर और आवश्यकतानुसार सबसे छोटे भौतिक-सुरक्षा/SOC समन्वय समूह को बताएं कि इस परीक्षण में “खो जाने,” “हिलाए जाने” और “मिल जाने” का क्या अर्थ है।
+5. पहले से तय करें कि कौन इसे वापस ले सकता है और खोजने वाला इसकी सूचना कैसे दे सकता है। सुरक्षा लेबल में संवेदनशील ग्राहक विवरण छोड़ा जा सकता है, साथ ही नियंत्रित कॉलबैक की सुविधा दी जा सकती है।
+6. अनुमति की स्वतः समाप्ति तय करें। दायरा समाप्त होने के बाद भी कनेक्टिविटी जारी रहने से अनुमति की अवधि नहीं बढ़नी चाहिए।
 
-Supported OS image का उपयोग करें, vendor के documented channel के माध्यम से उसके signature/checksum को verify करें, security updates install करें और reproducible build manifest रखें। जहां software इसकी अनुमति देता हो, small writable data partition के साथ read-only या immutable base को प्राथमिकता दें।
+## <span class="translation-source-anchor" id="step-2-build-a-minimal-recoverable-image"></span>चरण 2: न्यूनतम पुनर्प्राप्ति-योग्य इमेज बनाएँ
 
-1. Default accounts, demo services, compilers और authorized workload के लिए आवश्यक न होने वाले packages हटाएं।
-2. Local GUI, Bluetooth, discovery protocols, file sharing, Wi-Fi P2P और inbound administration को disable करें, जब तक exercise में इनमें से किसी की स्पष्ट आवश्यकता न हो।
-3. यदि hardware वास्तव में support करता हो तो secure boot और measured boot/TPM-backed key release enable करें; exact model को validate किए बिना यह दावा न करें कि Raspberry Pi configuration में PC-class measured boot है।
-4. Local writable state को encrypt करें और strict maximum size तथा retention time configure करें। Encryption delay/containment control है, यह इस बात का proof नहीं है कि running node कुछ भी reveal नहीं करता।
-5. Important logs को off-device भेजें। Storage exhaustion रोकने के लिए local journals की सीमा तय करें, लेकिन log wiping या anti-forensic deletion configure न करें।
-6. Image manifest, package versions, configuration hash और recovery instructions controller पर store करें।
-7. Manifest से एक spare को reimage करें और वही health test चलाएं। ऐसा design जिसे केवल उसका builder recover कर सके, field-ready नहीं है।
+समर्थित OS इमेज का उपयोग करें, विक्रेता के दस्तावेज़ित माध्यम से उसके हस्ताक्षर/चेकसम की पुष्टि करें, सुरक्षा अपडेट इंस्टॉल करें और पुनरुत्पादित की जा सकने वाली बिल्ड मेनिफ़ेस्ट बनाए रखें। जहाँ सॉफ़्टवेयर अनुमति देता हो, वहाँ छोटे राइटेबल डेटा पार्टिशन के साथ केवल-पढ़ने योग्य या अपरिवर्तनीय आधार को प्राथमिकता दें।
 
-## Step 3: one-way trust के साथ identities जारी करें
+1. डिफ़ॉल्ट खाते, डेमो सेवाएँ, कंपाइलर और अधिकृत कार्यभार के लिए आवश्यक न होने वाले पैकेज हटाएँ।
+2. स्थानीय GUI, Bluetooth, डिस्कवरी प्रोटोकॉल, फ़ाइल साझाकरण, Wi-Fi P2P और इनबाउंड प्रशासन को तब तक बंद रखें, जब तक अभ्यास के लिए इनमें से किसी की स्पष्ट रूप से आवश्यकता न हो।
+3. यदि हार्डवेयर वास्तव में समर्थन करता हो तो सुरक्षित बूट और मीज़र्ड बूट/TPM-समर्थित कुंजी रिलीज़ सक्षम करें; सटीक मॉडल की पुष्टि किए बिना यह दावा न करें कि Raspberry Pi कॉन्फ़िगरेशन में PC-स्तरीय मीज़र्ड बूट है।
+4. स्थानीय राइटेबल स्थिति को एन्क्रिप्ट करें और अधिकतम आकार तथा अवधारण समय की सख्त सीमाएँ तय करें। एन्क्रिप्शन देरी/नियंत्रण का उपाय है, इस बात का प्रमाण नहीं कि चल रहा नोड कुछ भी उजागर नहीं करता।
+5. महत्वपूर्ण लॉग डिवाइस से बाहर भेजें। स्टोरेज भरने से रोकने के लिए स्थानीय जर्नल की सीमा तय करें, लेकिन लॉग मिटाने या फॉरेंसिक साक्ष्य नष्ट करने वाला डिलीशन कॉन्फ़िगर न करें।
+6. इमेज मेनिफ़ेस्ट, पैकेज संस्करण, कॉन्फ़िगरेशन हैश और पुनर्प्राप्ति निर्देश कंट्रोलर पर रखें।
+7. मेनिफ़ेस्ट से किसी अतिरिक्त डिवाइस पर फिर से इमेज डालें और वही स्वास्थ्य परीक्षण चलाएँ। जो डिज़ाइन केवल उसका निर्माता ही पुनर्प्राप्त कर सके, वह फ़ील्ड के लिए तैयार नहीं है।
 
-तीन अलग identities बनाएं:
+## <span class="translation-source-anchor" id="step-3-issue-identities-with-one-way-trust"></span>चरण 3: एकतरफ़ा विश्वास के साथ पहचानें जारी करें
 
-- एक **device identity**, जिसे केवल इस device के rendezvous द्वारा स्वीकार किया जाए;
-- एक **operator identity**, जिसे organization gateway स्वीकार करे और जो phishing-resistant MFA से protected हो; और
-- एक **controller/deployment identity**, जिसका उपयोग approved jobs या configuration sign करने के लिए हो और जिसे operator तथा field node दोनों से बाहर रखा जाए।
+तीन अलग-अलग पहचानें बनाएँ:
 
-Node के पास signed jobs verify करने के लिए आवश्यक public key होनी चाहिए, signing key कभी नहीं। Captured device credential cloud consoles, source repositories, payment accounts, अन्य nodes या client production में authenticate नहीं कर सकना चाहिए।
+- एक **डिवाइस पहचान**, जिसे केवल इस डिवाइस का रेंडेज़वू स्वीकार करे;
+- एक **ऑपरेटर पहचान**, जिसे संगठन का गेटवे स्वीकार करे और जो फ़िशिंग-रोधी MFA से सुरक्षित हो; और
+- एक **कंट्रोलर/डिप्लॉयमेंट पहचान**, जिसका उपयोग अनुमोदित जॉब या कॉन्फ़िगरेशन पर हस्ताक्षर करने के लिए हो और जिसे ऑपरेटर तथा फ़ील्ड नोड—दोनों से अलग रखा जाए।
 
-जहां automatic renewal dependable हो, वहां short certificate lifetimes का उपयोग करें। जब long-lived WireGuard key operationally आवश्यक हो, तो उसकी public key को revocation handle मानें और उसे peer-specific tunnel address, firewall policy तथा broker authorization से constrain करें। ऐसा tested controller action रखें जो उस peer को तुरंत remove कर सके।
+नोड के पास हस्ताक्षरित जॉब की पुष्टि के लिए आवश्यक सार्वजनिक कुंजी होनी चाहिए, हस्ताक्षर करने वाली कुंजी कभी नहीं। पकड़े गए डिवाइस क्रेडेंशियल से क्लाउड कंसोल, स्रोत रिपॉज़िटरी, भुगतान खातों, अन्य नोड या ग्राहक के प्रोडक्शन परिवेश में प्रमाणीकरण संभव नहीं होना चाहिए।
 
-## Step 4: stable outbound rendezvous
+जहाँ स्वचालित नवीनीकरण भरोसेमंद हो, वहाँ कम अवधि वाले प्रमाणपत्र इस्तेमाल करें। जब परिचालन की दृष्टि से लंबे समय तक चलने वाली WireGuard कुंजी आवश्यक हो, तो उसकी सार्वजनिक कुंजी को निरस्तीकरण हैंडल मानें और उसे पीयर-विशिष्ट टनल पते, फ़ायरवॉल नीति तथा ब्रोकर प्राधिकरण के साथ सीमित करें। कंट्रोलर पर उस पीयर को तुरंत हटाने की परीक्षित कार्रवाई रखें।
 
-निम्न owned-lab pattern inbound service expose किए बिना NAT के माध्यम से stable management प्रदान करता है। यह ordinary WireGuard networking है, covert reverse shell नहीं। Documentation addresses का उपयोग करें और उन्हें केवल organization-owned endpoints से replace करें।
+## <span class="translation-source-anchor" id="step-4-stable-outbound-rendezvous"></span>चरण 4: स्थिर आउटबाउंड रेंडेज़वू
 
-Organization rendezvous पर `10.77.0.1/32` assign करें; field node को `10.77.0.20/32` assign करें। Gateway peer entry को केवल node के single address को accept करना चाहिए:
+संगठन के रेंडेज़वू पर नीचे दिया गया, अपने स्वामित्व वाली लैब का पैटर्न इनबाउंड सेवा उजागर किए बिना NAT के माध्यम से स्थिर प्रबंधन उपलब्ध कराता है। यह सामान्य WireGuard नेटवर्किंग है, कोई छिपा हुआ रिवर्स शेल नहीं। दस्तावेज़ीकरण के पतों का उपयोग करें और उन्हें केवल संगठन के स्वामित्व वाले एंडपॉइंट से बदलें।
+
+संगठन के रेंडेज़वू पर `10.77.0.1/32` और फ़ील्ड नोड पर `10.77.0.20/32` असाइन करें। गेटवे की पीयर एंट्री में केवल नोड का एकल पता स्वीकार होना चाहिए:
+
 ```ini
 # rendezvous: /etc/wireguard/wg-field.conf (relevant peer only)
 [Peer]
 PublicKey = <DROP03_PUBLIC_KEY>
 AllowedIPs = 10.77.0.20/32
 ```
-Node rendezvous की ओर outbound कनेक्शन बनाता है और NAT mapping को केवल आवश्यकता होने पर बनाए रखता है:
+
+नोड आउटबाउंड रूप से रेंडेज़वू की ओर कनेक्शन शुरू करे और NAT मैपिंग को केवल आवश्यकता होने पर बनाए रखे:
+
 ```ini
 # field node: /etc/wireguard/wg-field.conf
 [Interface]
@@ -106,143 +111,144 @@ Endpoint = vpn.redteam.example:51820
 AllowedIPs = 10.77.0.1/32
 PersistentKeepalive = 25
 ```
-WireGuard कई NAT/firewall implementations में, जब persistence आवश्यक हो, 25 seconds को एक उचित keepalive interval के रूप में document करता है; जब इसकी आवश्यकता न हो, तो इसे disabled रखना बेहतर है।<sup>[[3]](#references)</sup> `AllowedIPs = 10.77.0.1/32` जानबूझकर इसे management path बनाता है, default-route pivot नहीं।
 
-फिर WireGuard के बाहर controls लागू करें:
+WireGuard कई NAT/फ़ायरवॉल कार्यान्वयनों में, जहाँ कनेक्शन बनाए रखना आवश्यक हो, 25 सेकंड के keepalive अंतराल को उचित बताता है; जहाँ इसकी आवश्यकता न हो, इसे बंद रखना बेहतर है।<sup>[[3]](#references)</sup> `AllowedIPs = 10.77.0.1/32` जानबूझकर इसे प्रबंधन पथ बनाता है, डिफ़ॉल्ट-रूट बदलने का रास्ता नहीं।
 
-1. Approved bootstrap DNS path के माध्यम से `vpn.redteam.example` को resolve करें और deployment records में अपेक्षित organization endpoint को pin करें।
-2. Node पर outbound DHCP/RA, आवश्यक DNS/NTP, rendezvous endpoint और न्यूनतम approved update path की अनुमति दें। प्रत्येक uplink पर unsolicited inbound traffic को deny करें।
-3. Rendezvous पर `10.77.0.20` को केवल exercise के लिए आवश्यक broker/health service तक पहुंचने दें। इसे सामान्य रूप से client network में forward न करें।
-4. Interactive operator access को organization gateway के पीछे रखें। यदि signed pull-job interface assessment के लिए पर्याप्त है, तो tunnel के माध्यम से node से SSH expose करने से बचें।
-5. Service manager को networking के बाद tunnel start करने, failure के बाद bounded backoff के साथ restart करने और repeated failure के बाद alert करने के लिए configure करें। Restart loop को venue पर अत्यधिक भार नहीं डालना चाहिए या underlying fault को छिपाना नहीं चाहिए।
-6. Peer का latest handshake verify करें, लेकिन “handshake exists” को device के uncompromised होने का प्रमाण न मानें।
+इसके बाद WireGuard के बाहर नियंत्रण लागू करें:
 
-TURN purpose-built WebRTC control plane के लिए relay-only reachability प्रदान कर सकता है, और message queue intermittent service को सहन कर सकता है। TURN NAT के पीछे मौजूद client को स्पष्ट रूप से public relay address देता है; उसका server observer बना रहता है।<sup>[[4]](#references)</sup> बिना किसी स्पष्ट observer या reliability benefit के tunnels को stack करने के बजाय एक control architecture चुनें।
+1. स्वीकृत bootstrap DNS पथ से `vpn.redteam.example` का समाधान करें और परिनियोजन रिकॉर्ड में अपेक्षित संगठनात्मक endpoint को पिन करें।
+2. नोड पर आउटबाउंड DHCP/RA, आवश्यक DNS/NTP, rendezvous endpoint और न्यूनतम स्वीकृत अपडेट पथ की अनुमति दें। हर uplink पर अनचाहे इनबाउंड ट्रैफ़िक को रोकें।
+3. Rendezvous पर `10.77.0.20` को केवल अभ्यास के लिए आवश्यक broker/health सेवा तक पहुँचने दें। इसे सामान्य रूप से किसी client network में फ़ॉरवर्ड न करें।
+4. इंटरैक्टिव ऑपरेटर पहुँच को संगठन के gateway के पीछे रखें। यदि हस्ताक्षरित pull-job इंटरफ़ेस आकलन की ज़रूरत पूरी करता है, तो node से tunnel के पार SSH उपलब्ध कराने से बचें।
+5. सेवा प्रबंधक को इस तरह कॉन्फ़िगर करें कि tunnel नेटवर्किंग के बाद शुरू हो, विफलता के बाद सीमित backoff के साथ फिर शुरू हो और बार-बार विफल होने पर चेतावनी दे। Restart loop को स्थल पर अत्यधिक दबाव नहीं डालना चाहिए या मूल समस्या को छिपाना नहीं चाहिए।
+6. Peer का नवीनतम handshake सत्यापित करें, लेकिन “handshake मौजूद है” को इस बात का प्रमाण न मानें कि डिवाइस से छेड़छाड़ नहीं हुई है।
 
-## Step 5: personal links के बिना uplink stability
+विशेष रूप से बनाए गए WebRTC control plane के लिए TURN केवल relay के ज़रिए पहुँच उपलब्ध करा सकता है, और message queue रुक-रुककर उपलब्ध सेवा को सहन कर सकती है। TURN स्पष्ट रूप से NAT के पीछे मौजूद client को सार्वजनिक relay पता देता है; उसका server फिर भी एक पर्यवेक्षक बना रहता है।<sup>[[4]](#references)</sup> किसी घोषित पर्यवेक्षक या विश्वसनीयता लाभ के बिना tunnels की परतें जोड़ने के बजाय एक control architecture चुनें।
 
-Authorized venue node के लिए यह क्रम प्राथमिकता दें:
+## <span class="translation-source-anchor" id="step-5-uplink-stability-without-personal-links"></span>चरण 5: निजी लिंक के बिना uplink की स्थिरता
 
-1. client-provided wired या dedicated test VLAN;
-2. owner-approved enterprise/guest Wi-Fi profile;
-3. organization-contracted cellular/private APN fallback।
+अधिकृत स्थल-नोड के लिए इस क्रम को प्राथमिकता दें:
 
-इसे कभी भी personal phone hotspot, home SSID, personal eSIM, personal Apple/Google account या daily laptop से exported Wi-Fi profile से seed न करें। यही वे artifacts हैं जिनसे capture connect होगा।
+1. client द्वारा उपलब्ध कराया गया wired कनेक्शन या समर्पित test VLAN;
+2. मालिक द्वारा स्वीकृत enterprise/guest Wi-Fi प्रोफ़ाइल;
+3. संगठन द्वारा अनुबंधित cellular/private APN बैकअप।
 
-प्रत्येक approved uplink के लिए:
+इसमें कभी भी निजी फ़ोन का hotspot, घर का SSID, निजी eSIM, निजी Apple/Google खाता या रोज़ाना इस्तेमाल होने वाले laptop से निर्यात की गई Wi-Fi प्रोफ़ाइल न डालें। Capture में ठीक इन्हीं चीज़ों से जुड़ाव हो जाएगा।
 
-- SSID/BSSID या switch/VLAN और अपेक्षित captive-portal behavior record करें;
-- deterministic priority और owned endpoint के लिए health check निर्धारित करें;
-- failover केवल underlay बदले; device और operator identities broker पर बनी रहें;
-- सुनिश्चित करें कि transition के दौरान DNS, IPv6 और application traffic rendezvous को bypass न करें;
-- unknown SSID/BSSID, SIM change, new default gateway, public-IP/ASN change या simultaneous uplinks पर alert करें;
-- deployment से पहले power loss, DHCP renewal, AP restart, public-IP change, 24-hour idle, tunnel loss और primary-to-secondary-to-primary recovery का परीक्षण करें।
+हर स्वीकृत uplink के लिए:
 
-Private MAC addressing casual cross-network tracking को कम कर सकती है, लेकिन authorized NAC के लिए अक्सर per-network स्थिर MAC आवश्यक होता है। चुना गया OS वास्तव में क्या करता है, इसे record करें और owner के access control के आसपास rotate न करें।
+- SSID/BSSID या switch/VLAN और अपेक्षित captive-portal व्यवहार दर्ज करें;
+- निश्चित प्राथमिकता तय करें और अपने नियंत्रण वाले endpoint तक health check रखें;
+- Failover से केवल underlay बदले; डिवाइस और ऑपरेटर की पहचान broker पर ही बनी रहे;
+- सुनिश्चित करें कि संक्रमण के दौरान DNS, IPv6 और application ट्रैफ़िक rendezvous को बायपास न करें;
+- अज्ञात SSID/BSSID, SIM बदलने, नए default gateway, public-IP/ASN बदलने या एक साथ कई uplink सक्रिय होने पर चेतावनी दें;
+- परिनियोजन से पहले बिजली कटने, DHCP नवीनीकरण, AP restart, public-IP बदलने, 24 घंटे निष्क्रिय रहने, tunnel टूटने और primary-to-secondary-to-primary पर लौटने की जाँच करें।
 
-## Step 6: work और data को सीमित करें
+निजी MAC पता अलग-अलग नेटवर्कों पर सामान्य ट्रैकिंग घटा सकता है, लेकिन अधिकृत NAC के लिए अक्सर प्रति-नेटवर्क स्थिर MAC की आवश्यकता होती है। दर्ज करें कि चुना गया OS वास्तव में क्या करता है और मालिक के access control से बचने के लिए MAC न बदलें।
 
-एक safe field node को mailbox से arbitrary shell text स्वीकार नहीं करना चाहिए। Signed job types जैसे `health`, `fetch-owned-url`, `capture-approved-interface-for-60s` या rules of engagement में स्पष्ट रूप से नामित किसी अन्य action को define करें। Destination, duration, rate, output size और scope को node पर फिर से validate करें।
+## <span class="translation-source-anchor" id="step-6-constrain-work-and-data"></span>चरण 6: काम और डेटा को सीमित करें
 
-1. प्रत्येक job को unique ID, device audience, issue time, expiry, scope reference और maximum output दें।
-2. इसे controller/deployment identity से sign करें।
-3. Unknown fields, expired/replayed jobs और किसी अन्य device के लिए बने jobs को reject करें।
-4. Results को owned collector पर stream करें; अपरिहार्य local spool को encrypt और TTL करें।
-5. Controller पर accepted/rejected job ID और result hash log करें। Sensitive command parameters को public monitoring channel में न रखें।
-6. Authorization expire होने, identity rotation fail होने या controller द्वारा device को quarantined mark करने पर processing रोक दें।
+एक सुरक्षित फील्ड नोड को मेलबॉक्स से मनमाना शेल टेक्स्ट स्वीकार नहीं करना चाहिए। हस्ताक्षरित जॉब प्रकार परिभाषित करें, जैसे `health`, `fetch-owned-url`, `capture-approved-interface-for-60s` या नियमों में स्पष्ट रूप से नामित कोई अन्य कार्रवाई। नोड पर गंतव्य, अवधि, दर, आउटपुट आकार और दायरे को फिर से मान्य करें।
 
-## Discovery, loss या compromise के लिए Monitoring
+1. हर जॉब को एक विशिष्ट ID, डिवाइस ऑडियंस, जारी करने का समय, समाप्ति समय, दायरे का संदर्भ और अधिकतम आउटपुट दें।
+2. इसे कंट्रोलर/डिप्लॉयमेंट पहचान से हस्ताक्षरित करें।
+3. अज्ञात फ़ील्ड, समाप्त हो चुकी/दोबारा भेजी गई जॉब और किसी अन्य डिवाइस के लिए बनी जॉब अस्वीकार करें।
+4. नतीजे अपने कलेक्टर पर स्ट्रीम करें; अपरिहार्य स्थानीय स्पूल को एन्क्रिप्ट करें और उसका TTL निर्धारित करें।
+5. कंट्रोलर पर स्वीकार/अस्वीकार की गई जॉब ID और नतीजे का हैश लॉग करें। संवेदनशील कमांड पैरामीटर सार्वजनिक मॉनिटरिंग चैनल में न डालें।
+6. प्राधिकरण समाप्त होने, पहचान रोटेशन विफल होने या कंट्रोलर द्वारा डिवाइस को क्वारंटीन किए जाने पर प्रोसेसिंग रोक दें।
 
-Monitoring controller को यह बता सकती है कि observed state बदल गई है। यह विश्वसनीय रूप से “investigators ने device खोज लिया” सिद्ध नहीं कर सकती, और responders की निगरानी करने या उनके systems को probe करने का प्रयास authorized assessment की सीमा से बाहर होगा।
+## <span class="translation-source-anchor" id="monitoring-for-discovery-loss-or-compromise"></span>खोज, संपर्क टूटने या समझौता होने की निगरानी
 
-### Off-device state collect करें
+मॉनिटरिंग कंट्रोलर को बता सकती है कि देखी गई स्थिति बदल गई है। यह भरोसेमंद ढंग से साबित नहीं कर सकती कि “जांचकर्ताओं ने डिवाइस ढूंढ लिया,” और प्रतिक्रिया देने वालों की निगरानी करने या उनके सिस्टम की जांच करने का प्रयास अधिकृत आकलन के दायरे से बाहर होगा।
 
-Controller को randomized लेकिन bounded operational interval पर signed, low-volume health record भेजें। केवल वही शामिल करें जिसकी controller को आवश्यकता है:
+### <span class="translation-source-anchor" id="collect-off-device-state"></span>डिवाइस से बाहर की स्थिति एकत्र करें
 
-- device ID, boot ID/counter और monotonic uptime;
-- configuration/image hash और software version;
-- device-certificate serial और renewal state;
-- uplink class, interface, BSSID या authorized switch context, default-gateway hash और owned service द्वारा observed public IP/ASN;
-- tunnel handshake age, packet counters और queue depth;
-- यदि owner ने sensor को approve किया हो तो enclosure switch या hardware-tamper state;
-- disk pressure, temperature, clock-offset estimate और last successful job ID;
-- replay या gaps उजागर करने के लिए sequence number और signature।
+कंट्रोलर को यादृच्छिक, लेकिन सीमित परिचालन अंतराल पर कम मात्रा वाला, हस्ताक्षरित स्वास्थ्य रिकॉर्ड भेजें। इसमें केवल वही शामिल करें जिसकी कंट्रोलर को आवश्यकता है:
 
-Gateway authentication, policy decisions, operator access, job submission, result hashes, provider audit events और alerts को centrally store करें। CISA logs को centralize करने, उन्हें deletion से सुरक्षित रखने, normal activity का baseline बनाने और incident-response contacts नामित करने की recommendation देता है।<sup>[[5]](#references)</sup>
+- डिवाइस ID, बूट ID/काउंटर और मोनोटोनिक अपटाइम;
+- कॉन्फ़िगरेशन/इमेज हैश और सॉफ़्टवेयर संस्करण;
+- डिवाइस-सर्टिफ़िकेट सीरियल और नवीनीकरण स्थिति;
+- अपलिंक वर्ग, इंटरफ़ेस, BSSID या स्विच संदर्भ—अनुमति के अनुसार—डिफ़ॉल्ट गेटवे हैश और किसी स्वामित्व वाली सेवा द्वारा देखे गए सार्वजनिक IP/ASN;
+- टनल हैंडशेक की अवधि, पैकेट काउंटर और कतार की गहराई;
+- यदि स्वामी ने सेंसर को मंज़ूरी दी हो, तो एनक्लोज़र स्विच या हार्डवेयर-छेड़छाड़ की स्थिति;
+- डिस्क पर दबाव, तापमान, घड़ी के ऑफ़सेट का अनुमान और आखिरी सफल जॉब ID;
+- रीप्ले या छूटी हुई कड़ियों का पता लगाने के लिए अनुक्रम संख्या और हस्ताक्षर।
 
-### Discovery/compromise indicators
+गेटवे प्रमाणीकरण, नीति संबंधी निर्णय, ऑपरेटर की पहुंच, जॉब सबमिशन, नतीजों के हैश, प्रदाता के ऑडिट इवेंट और अलर्ट को केंद्रीय रूप से संग्रहित करें। CISA लॉग को केंद्रीकृत करने, उन्हें मिटाए जाने से सुरक्षित रखने, सामान्य गतिविधि का आधार-मान तय करने और घटना-प्रतिक्रिया संपर्क नामित करने की अनुशंसा करता है।<sup>[[5]](#references)</sup>
 
-| Signal | Possible explanations | Controller action |
+### <span class="translation-source-anchor" id="discoverycompromise-indicators"></span>खोज/समझौते के संकेतक
+
+| संकेत | संभावित स्पष्टीकरण | कंट्रोलर की कार्रवाई |
 |---|---|---|
-| Heartbeat absent | power/network failure, portal change, damage, deliberate blocking या removal | provider/site state से corroborate करें; unapproved path से reconnect न करें |
-| Boot counter changed unexpectedly | power cut, crash, removal या maintenance | jobs quarantine करें; time और site events की तुलना करें |
-| Config/image hash changed | update error, storage fault या tampering | work रोकें; यदि यह controller-approved release नहीं है तो revoke करें |
-| New uplink/BSSID/gateway/ASN | AP replacement, roaming, moved device या interception | approved inventory से तुलना करें; unexplained transition को quarantine करें |
-| Repeated rejected job/signature | corruption, replay या unauthorized controller | processing रोकें और gateway/controller logs की जांच करें |
-| Device credential used twice or from incompatible paths | cloned key, snapshot reuse या network transition | तुरंत revoke करें; दोनों session records सुरक्षित रखें |
-| Unexpected local login, interface, process or privilege event | maintenance या compromise | broker policy के माध्यम से isolate करें; evidence सुरक्षित रखें |
-| Enclosure switch/state transition | service, movement या discovery | named site contact को notify करें; destructive action trigger न करें |
-| Provider abuse notice/account query or SOC alert | detection, misconfiguration या out-of-scope traffic | activity रोकें और deconfliction/incident process लागू करें |
-| Sentinel credential touched | किसी ने केवल इसी node के लिए unique no-privilege decoy secret पढ़ा | वास्तविक device identity revoke करें और alert trail सुरक्षित रखें |
+| हार्टबीट अनुपस्थित | बिजली/नेटवर्क विफलता, पोर्टल में बदलाव, क्षति, जानबूझकर अवरोध या हटाना | प्रदाता/साइट की स्थिति की पुष्टि करें; गैर-अनुमोदित मार्ग से दोबारा कनेक्ट न करें |
+| बूट काउंटर में अप्रत्याशित बदलाव | बिजली कटना, क्रैश, हटाना या रखरखाव | जॉब को क्वारंटीन करें; समय और साइट की घटनाओं की तुलना करें |
+| कॉन्फ़िग/इमेज हैश में बदलाव | अपडेट त्रुटि, स्टोरेज की खराबी या छेड़छाड़ | काम रोकें; यदि रिलीज़ कंट्रोलर द्वारा अनुमोदित नहीं है, तो उसे रद्द करें |
+| नया अपलिंक/BSSID/गेटवे/ASN | AP बदलना, रोमिंग, डिवाइस का स्थान बदलना या अवरोधन | अनुमोदित इन्वेंटरी से तुलना करें; अस्पष्ट बदलाव को क्वारंटीन करें |
+| बार-बार अस्वीकृत जॉब/हस्ताक्षर | भ्रष्टाचार, रीप्ले या अनधिकृत कंट्रोलर | प्रोसेसिंग रोकें और गेटवे/कंट्रोलर लॉग की जाँच करें |
+| डिवाइस क्रेडेंशियल का दो बार या असंगत मार्गों से उपयोग | क्लोन की, स्नैपशॉट का दोबारा उपयोग या नेटवर्क बदलाव | तुरंत रद्द करें; दोनों सेशन रिकॉर्ड सुरक्षित रखें |
+| अप्रत्याशित स्थानीय लॉगिन, इंटरफ़ेस, प्रक्रिया या विशेषाधिकार संबंधी घटना | रखरखाव या सुरक्षा भंग | ब्रोकर नीति के माध्यम से अलग करें; साक्ष्य सुरक्षित रखें |
+| एनक्लोज़र स्विच/स्थिति में बदलाव | सेवा, गतिविधि या खोज | नामित साइट संपर्क को सूचित करें; विनाशकारी कार्रवाई न करें |
+| प्रदाता की दुरुपयोग सूचना/खाता संबंधी पूछताछ या SOC अलर्ट | पता लगना, गलत कॉन्फ़िगरेशन या दायरे से बाहर का ट्रैफ़िक | गतिविधि रोकें और डी-कन्फ्लिक्शन/घटना प्रक्रिया शुरू करें |
+| सेंटिनल क्रेडेंशियल का उपयोग हुआ | किसी ने बिना विशेषाधिकार वाले ऐसे डिकॉय सीक्रेट को पढ़ा जो केवल इस नोड के लिए विशिष्ट है | डिवाइस की वास्तविक पहचान रद्द करें और अलर्ट का रिकॉर्ड सुरक्षित रखें |
 
-Sentinel credential को **कोई access नहीं** देना चाहिए, केवल organization-owned alert service को call करना चाहिए और rules of engagement में disclose किया जाना चाहिए। यह unauthorized reading के लिए tripwire है, equipment खोजने वाले व्यक्ति को track करने के लिए beacon नहीं।
+सेंटिनल क्रेडेंशियल से **कोई पहुँच** नहीं मिलनी चाहिए, यह केवल संगठन के स्वामित्व वाली अलर्ट सेवा को कॉल करे और सहभागिता के नियमों में इसका खुलासा किया जाना चाहिए। यह अनधिकृत रूप से पढ़े जाने का पता लगाने वाला ट्रिपवायर है, उपकरण खोजने वाले व्यक्ति को ट्रैक करने वाला बीकन नहीं।
 
-### Alert thresholds
+### <span class="translation-source-anchor" id="alert-thresholds"></span>अलर्ट की सीमाएँ
 
-एक नाटकीय “caught” alarm के बजाय stateful rules का उपयोग करें:
+एक नाटकीय “पकड़े गए” अलार्म के बजाय स्थिति-आधारित नियमों का उपयोग करें:
 
-- **warning:** एक missed interval, normal address change या queue growth;
-- **degraded:** तीन consecutive misses, renewal delay, primary-uplink loss या repeated restart;
-- **quarantine:** unapproved hash/boot/uplink change, duplicate credential, sentinel use या unexpected privileged event;
-- **confirmed discovery/loss:** site/controller report, physical inventory mismatch, unplanned party द्वारा device recovery या validated provider/SOC escalation।
+- **चेतावनी:** एक अंतराल छूटना, पते में सामान्य बदलाव या कतार का बढ़ना;
+- **खराब स्थिति:** लगातार तीन बार संपर्क न होना, नवीनीकरण में देरी, प्राथमिक अपलिंक का खोना या बार-बार रीस्टार्ट होना;
+- **क्वारंटीन:** अस्वीकृत हैश/बूट/अपलिंक बदलाव, डुप्लिकेट क्रेडेंशियल, सेंटिनल का उपयोग या अप्रत्याशित विशेषाधिकार-युक्त घटना;
+- **पुष्ट खोज/गुमशुदगी:** साइट/कंट्रोलर की रिपोर्ट, भौतिक इन्वेंटरी में विसंगति, किसी अनियोजित पक्ष द्वारा डिवाइस की बरामदगी या प्रदाता/SOC की सत्यापित एस्केलेशन।
 
-Alert delivery का परीक्षण field node से independent channel के माध्यम से करें। Sensitive client/device detail को personal messaging या consumer push accounts पर भेजने से बचें।
+फ़ील्ड नोड से स्वतंत्र चैनल के ज़रिए अलर्ट पहुँचने की जाँच करें। संवेदनशील क्लाइंट/डिवाइस विवरण निजी मैसेजिंग या उपभोक्ता पुश खातों पर भेजने से बचें।
 
-## Suspected discovery or capture runbook
+## <span class="translation-source-anchor" id="suspected-discovery-or-capture-runbook"></span>संदिग्ध खोज या कब्ज़े की स्थिति में कार्रवाई प्रक्रिया
 
-1. **Stop:** नए jobs और operator sessions suspend करें। “check if watched” probe न भेजें।
-2. **Quarantine:** broker को device identity और उसके routes deny करने दें, जबकि existing logs सुरक्षित रहें।
-3. **Revoke:** device certificate/key, queue token, update credential और प्रत्येक single-purpose service token revoke करें। यदि physical loss संभव हो तो organization SIM suspend करें।
-4. **Preserve:** controller, gateway, provider और alert records का snapshot लें; trusted time, कार्रवाई करने वाले व्यक्ति और last known configuration record करें। Node को clear या remotely wipe न करें।
-5. **Notify:** exercise controller, client incident contact और authorization में परिभाषित legal/privacy contacts से संपर्क करें। यदि किसी third party ने इसे पाया है, तो pre-agreed recovery process का उपयोग करें।
-6. **Assess:** मानें कि node पर मौजूद प्रत्येक secret और cached result exposed है। ठीक-ठीक निर्धारित करें कि प्रत्येक secret किस access की अनुमति दे सकता था और suspicious event के बाद उसका उपयोग हुआ या नहीं।
-7. **Contain downstream:** प्रभावित service credentials rotate करें, pending jobs invalidate करें और unexpected behavior के लिए owned target/provider logs inspect करें।
-8. **Recover safely:** केवल authorized व्यक्ति के माध्यम से retrieve करें; इसकी photograph/package बनाएं, custody record करें और client के निर्देशानुसार forensic evidence acquire करें।
-9. **Resume with a new identity:** captured credential को कभी silently re-enable न करें। Known manifest से rebuild करें, control failure ठीक करें और explicit approval प्राप्त करें।
+1. **रोकें:** नए जॉब और ऑपरेटर सत्र निलंबित करें। “देख रहे हैं या नहीं, जाँचने” वाला प्रोब न भेजें।
+2. **क्वारंटीन करें:** ब्रोकर से डिवाइस की पहचान और उसके रूट अस्वीकार करवाएँ, साथ ही मौजूदा लॉग सुरक्षित रखें।
+3. **रद्द करें:** डिवाइस का सर्टिफ़िकेट/की, कतार टोकन, अपडेट क्रेडेंशियल और किसी भी एकल-उद्देश्य सेवा टोकन को रद्द करें। यदि भौतिक रूप से खोने की आशंका हो, तो संगठन का SIM निलंबित करें।
+4. **सुरक्षित रखें:** कंट्रोलर, गेटवे, प्रदाता और अलर्ट रिकॉर्ड का स्नैपशॉट लें; विश्वसनीय समय, कार्रवाई करने वाले व्यक्ति और अंतिम ज्ञात कॉन्फ़िगरेशन दर्ज करें। नोड को साफ़ न करें और न ही दूर से मिटाएँ।
+5. **सूचित करें:** अभ्यास नियंत्रक, क्लाइंट के घटना-संपर्क और प्राधिकरण में निर्दिष्ट कानूनी/गोपनीयता संपर्कों से संपर्क करें। यदि किसी तीसरे पक्ष ने इसे पाया हो, तो पहले से सहमत पुनर्प्राप्ति प्रक्रिया अपनाएँ।
+6. **आकलन करें:** मानकर चलें कि नोड पर मौजूद हर सीक्रेट और कैश किया गया परिणाम उजागर हो चुका है। सटीक रूप से सूची बनाएँ कि हर सीक्रेट किस चीज़ तक पहुँच दे सकता था और क्या संदिग्ध घटना के बाद उसका उपयोग हुआ।
+7. **आगे के जोखिम को रोकें:** प्रभावित सेवा क्रेडेंशियल बदलें, लंबित जॉब अमान्य करें और अप्रत्याशित गतिविधि के लिए स्वामित्व वाले लक्ष्य/प्रदाता के लॉग जाँचें।
+8. **सुरक्षित रूप से पुनर्प्राप्त करें:** केवल अधिकृत व्यक्ति के माध्यम से इसे प्राप्त करें; इसकी तस्वीर लें/पैकेज करें, अभिरक्षा का रिकॉर्ड रखें और क्लाइंट के निर्देशानुसार फॉरेंसिक साक्ष्य जुटाएँ।
+9. **नई पहचान के साथ फिर से शुरू करें:** पकड़े गए क्रेडेंशियल को कभी भी चुपचाप फिर से सक्रिय न करें। ज्ञात मैनिफ़ेस्ट से दोबारा बनाएँ, नियंत्रण की विफलता को ठीक करें और स्पष्ट स्वीकृति प्राप्त करें।
 
-NIST का current incident-response guidance preparation, detection, response और recovery को organization-wide cybersecurity risk management में integrate करता है; पहले preserve करें ताकि client यह निर्धारित कर सके कि क्या हुआ और उचित response चुन सके।<sup>[[6]](#references)</sup>
+NIST का वर्तमान घटना-प्रतिक्रिया मार्गदर्शन तैयारी, पहचान, प्रतिक्रिया और पुनर्प्राप्ति को संगठन-व्यापी साइबर सुरक्षा जोखिम प्रबंधन में एकीकृत करता है; पहले साक्ष्य सुरक्षित रखें ताकि क्लाइंट यह निर्धारित कर सके कि क्या हुआ और उचित प्रतिक्रिया चुन सके।<sup>[[6]](#references)</sup>
 
-## Capture drill before deployment
+## <span class="translation-source-anchor" id="capture-drill-before-deployment"></span>तैनाती से पहले कैप्चर ड्रिल
 
-एक unlocked test unit या उसके storage की copy किसी अलग reviewer को दें और उनसे यह enumerate करने को कहें:
+किसी अलग समीक्षक को अनलॉक की हुई परीक्षण इकाई या उसके स्टोरेज की प्रति दें और उनसे ये चीज़ें सूचीबद्ध करने को कहें:
 
-1. device/site/engagement identifiers;
-2. operator names, personal accounts, home/workstation networks और recovery contacts;
-3. controller/broker destinations और credentials;
-4. client network profiles और cached results;
-5. प्रत्येक secret से reachable अन्य devices/projects;
-6. value या payment credentials;
-7. controller क्या revoke कर सकता है और कितनी जल्दी;
-8. central logs से कौन-सी activity attributable बनी रहती है।
+1. डिवाइस/साइट/एंगेजमेंट पहचानकर्ता;
+2. ऑपरेटर के नाम, व्यक्तिगत खाते, घर/वर्कस्टेशन नेटवर्क और रिकवरी संपर्क;
+3. कंट्रोलर/ब्रोकर गंतव्य और क्रेडेंशियल;
+4. क्लाइंट नेटवर्क प्रोफ़ाइल और कैश किए गए परिणाम;
+5. प्रत्येक सीक्रेट से पहुँच योग्य अन्य डिवाइस/प्रोजेक्ट;
+6. मूल्य या भुगतान क्रेडेंशियल;
+7. कंट्रोलर क्या रद्द कर सकता है और कितनी जल्दी;
+8. केंद्रीय लॉग से किन गतिविधियों का स्रोत पता लगाया जा सकता है।
 
-Pass criteria: zero personal accounts/workstation keys; zero cross-engagement या enrollment authority; no payment credential; bounded encrypted cache; one documented device-revocation action; complete controller-side accountability। किसी भी unexpected personal link या lateral capability को release blocker मानें।
+सफलता के मानदंड: कोई व्यक्तिगत खाता/वर्कस्टेशन कुंजी नहीं; कोई क्रॉस-एंगेजमेंट या नामांकन प्राधिकरण नहीं; कोई भुगतान क्रेडेंशियल नहीं; सीमित एन्क्रिप्टेड कैश; डिवाइस रद्द करने की एक प्रलेखित कार्रवाई; कंट्रोलर की ओर से पूरी जवाबदेही। किसी भी अप्रत्याशित व्यक्तिगत लिंक या पार्श्व क्षमता को रिलीज़ रोकने वाला मानें।
 
-## Closeout
+## <span class="translation-source-anchor" id="closeout"></span>समापन
 
-1. Jobs रोकें और scope end पर broker route disable करें।
-2. Exact inventory retrieve और reconcile करें; जो कुछ missing हो उसकी report करें।
-3. Engagement retention plan के अनुसार logs/results और, यदि आवश्यक हो, forensic image सुरक्षित रखें।
-4. Hardware recover हो जाने पर भी device, SIM, queue, update और service identities revoke करें।
-5. Preservation/acceptance के बाद ही owner की approved data-disposal process से media sanitize या destroy करें और completion record करें। यह lifecycle management है, concealment नहीं।
-6. Venue NAC/DHCP reservations, broker routes, DNS, cloud roles, alert rules और temporary contacts हटाएं।
-7. Observed detection, missed telemetry, quarantine तक का समय और capture द्वारा exposed प्रत्येक artifact को document करें।
+1. स्कोप समाप्त होने पर जॉब रोकें और ब्रोकर रूट अक्षम करें।
+2. सटीक इन्वेंटरी वापस लेकर उसका मिलान करें; कुछ भी गुम हो तो रिपोर्ट करें।
+3. एंगेजमेंट की अवधारण योजना के अनुसार लॉग/परिणाम सुरक्षित रखें और, यदि आवश्यक हो, फोरेंसिक इमेज भी।
+4. हार्डवेयर वापस मिल जाने पर भी डिवाइस, SIM, क्यू, अपडेट और सेवा पहचान रद्द करें।
+5. साक्ष्य सुरक्षित रखने/स्वीकृति के बाद ही, स्वामी की स्वीकृत डेटा-निपटान प्रक्रिया से मीडिया को साफ़ करें या नष्ट करें और काम पूरा होने का रिकॉर्ड रखें। यह जीवनचक्र प्रबंधन है, छिपाव नहीं।
+6. स्थल के NAC/DHCP आरक्षण, ब्रोकर रूट, DNS, क्लाउड भूमिकाएँ, अलर्ट नियम और अस्थायी संपर्क हटाएँ।
+7. देखी गई पहचान, छूटी हुई टेलीमेट्री, क्वारंटीन तक लगने वाला समय और कैप्चर से उजागर हुई प्रत्येक आर्टिफ़ैक्ट का दस्तावेज़ीकरण करें।
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [NIST — IoT Device Cybersecurity Capability Catalog](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
-- [2] [SPIFFE — Concepts and short-lived workload identities](https://spiffe.io/docs/latest/spiffe/concepts/)
-- [3] [WireGuard — Quick Start: Persistent Keepalive](https://www.wireguard.com/quickstart/)
-- [4] [RFC 8656 — Traversal Using Relays around NAT (TURN)](https://www.rfc-editor.org/rfc/rfc8656.html)
-- [5] [CISA — Use Logging on Business Systems](https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/use-logging-on-business-systems)
-- [6] [NIST SP 800-61 Rev. 3 — Incident Response Recommendations and Considerations](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
+- [1] [NIST — IoT डिवाइस साइबर सुरक्षा क्षमता सूची](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) और [NIST — साइबर सुरक्षा घटनाओं की जागरूकता](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
+- [2] [SPIFFE — अवधारणाएँ और अल्पकालिक वर्कलोड पहचान](https://spiffe.io/docs/latest/spiffe/concepts/)
+- [3] [WireGuard — त्वरित शुरुआत: स्थायी कीपअलाइव](https://www.wireguard.com/quickstart/)
+- [4] [RFC 8656 — NAT के आसपास रिले के माध्यम से ट्रैवर्सल (TURN)](https://www.rfc-editor.org/rfc/rfc8656.html)
+- [5] [CISA — व्यावसायिक प्रणालियों पर लॉगिंग का उपयोग](https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/use-logging-on-business-systems)
+- [6] [NIST SP 800-61 Rev. 3 — घटना प्रतिक्रिया संबंधी अनुशंसाएँ और विचार](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
 {{#include ../banners/hacktricks-training.md}}

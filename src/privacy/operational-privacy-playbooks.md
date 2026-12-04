@@ -1,133 +1,133 @@
-# Operational Privacy Playbooks
+# <span class="translation-source-anchor" id="operational-privacy-playbooks"></span>परिचालन गोपनीयता कार्य-पुस्तिकाएँ
 
 {{#include ../banners/hacktricks-training.md}}
 
-ये playbooks इस section के बाकी हिस्सों के controls को जोड़ते हैं। ये शुरुआती बिंदु हैं, guarantees नहीं: जब भी कोई नया observer, account, device, location, payment, file या counterparty workflow में आए, threat model को अपडेट करें।
+ये कार्य-पुस्तिकाएँ इस अनुभाग के बाकी हिस्सों के नियंत्रणों को एक साथ जोड़ती हैं। ये शुरुआत करने के लिए हैं, गारंटी नहीं: जब भी कोई नया पर्यवेक्षक, खाता, उपकरण, स्थान, भुगतान, फ़ाइल या प्रतिपक्षी कार्यप्रवाह में शामिल हो, तो खतरे के मॉडल को अपडेट करें।
 
-## Universal preflight
+## <span class="translation-source-anchor" id="universal-preflight"></span>सार्वभौमिक पूर्व-जाँच
 
-1. वैध उद्देश्य और यह लिखें कि **किससे क्या private रहना चाहिए**।
-2. उन identities, devices, networks, accounts, payment rails, counterparties, physical locations और data को record करें जिन्हें activity छुएगी।
-3. सबसे मजबूत संभावित observer और failure के परिणाम की पहचान करें।
-4. Authorization, लागू कानून, provider terms और organizational policy की पुष्टि करें।
-5. तय करें कि safety, incident response, accounting और audit के लिए internally क्या attributable रहना चाहिए।
-6. सबसे छोटा workable compartment चुनें; उपयोग से पहले उसके recovery और shutdown paths स्थापित करें।
-7. Compartment को एक controlled service के विरुद्ध test करें, जिसमें IP/DNS/IPv6, browser identity, document metadata, payment statement और notification leakage शामिल हों।
+1. वैध उद्देश्य लिखें और यह भी कि **किससे** क्या निजी रखना है।
+2. उन पहचानों, उपकरणों, नेटवर्कों, खातों, भुगतान माध्यमों, प्रतिपक्षियों, भौतिक स्थानों और डेटा का रिकॉर्ड रखें जिनसे गतिविधि का संबंध होगा।
+3. सबसे ताकतवर संभावित पर्यवेक्षक और विफलता के परिणाम की पहचान करें।
+4. प्राधिकरण, लागू कानून, सेवा-प्रदाता की शर्तों और संगठन की नीति की पुष्टि करें।
+5. तय करें कि सुरक्षा, घटना-प्रतिक्रिया, लेखांकन और ऑडिट के लिए आंतरिक रूप से किस चीज़ का संबंध आपसे जुड़ा रहना चाहिए।
+6. सबसे छोटा कारगर पृथक परिवेश चुनें; इस्तेमाल से पहले उसके पुनर्प्राप्ति और बंद करने के रास्ते तय करें।
+7. एक नियंत्रित सेवा के साथ पृथक परिवेश की जाँच करें—इसमें IP/DNS/IPv6, ब्राउज़र पहचान, दस्तावेज़ मेटाडेटा, भुगतान विवरण और सूचनाओं से होने वाले डेटा-रिसाव की जाँच शामिल हो।
 
-[Threat Modeling and Identity Separation](threat-modeling-and-identity-separation.md) में दिए गए detailed model का उपयोग करें।
+[खतरे का मॉडल बनाना और पहचान को अलग रखना](threat-modeling-and-identity-separation.md) में दिया गया विस्तृत मॉडल इस्तेमाल करें।
 
-## Everyday privacy baseline
+## <span class="translation-source-anchor" id="everyday-privacy-baseline"></span>रोज़मर्रा की गोपनीयता का आधार
 
-Goal: commercial tracking, account takeover और अनावश्यक exposure को कम करना, बिना anonymous बनने की कोशिश किए।
+लक्ष्य: गुमनाम बनने की कोशिश किए बिना व्यावसायिक ट्रैकिंग, खाते पर कब्ज़े और अनावश्यक खुलासे को कम करना।
 
-- Maintained OS का उपयोग करें जिसमें full-disk encryption, automatic updates, screen lock और जहाँ उपलब्ध हो secure boot हो।
-- पहले password manager, recovery email और phishing-resistant MFA/security keys को व्यवस्थित करें।
-- App permissions, location history, advertising identifiers, cloud sync और third-party account connections की समीक्षा करें।
-- कम extensions वाले mainstream browser का उपयोग करें, जिसमें tracking protection और HTTPS हो, तथा work/personal/high-risk browsing के लिए अलग profiles हों।
-- Relationship के अनुसार private relay aliases या अलग email addresses का उपयोग करें; जब personal phone number केवल optional हो, तो उसका उपयोग न करें।
-- Content के लिए end-to-end encrypted messaging को प्राथमिकता दें, लेकिन याद रखें कि participants, timing, groups और endpoints metadata बने रहते हैं।
-- Files से metadata जानबूझकर हटाएँ और publish करने से पहले exported copy की जाँच करें—original की नहीं।
-- Payment-credential compartmentalization के लिए virtual-card या wallet tokens का उपयोग करें; इन्हें anonymous न समझें।
-- Encrypted recovery material का backup लें और restoration का test करें।
+- जहाँ उपलब्ध हो, पूर्ण-डिस्क एन्क्रिप्शन, स्वचालित अपडेट, स्क्रीन लॉक और सुरक्षित बूट वाले रखरखाव किए गए OS का इस्तेमाल करें।
+- सबसे पहले पासवर्ड मैनेजर, पुनर्प्राप्ति ईमेल और फ़िशिंग-रोधी MFA/सुरक्षा कुंजियों को व्यवस्थित करें।
+- ऐप अनुमतियों, स्थान इतिहास, विज्ञापन पहचानकर्ताओं, क्लाउड सिंक और तृतीय-पक्ष खातों के कनेक्शन की समीक्षा करें।
+- कम एक्सटेंशन वाले मुख्यधारा के ब्राउज़र का इस्तेमाल करें, जिसमें ट्रैकिंग सुरक्षा और HTTPS हो; काम, निजी और उच्च-जोखिम ब्राउज़िंग के लिए अलग-अलग प्रोफ़ाइल रखें।
+- रिश्ते के अनुसार निजी रिले उपनाम या अलग-अलग ईमेल पते इस्तेमाल करें; जब व्यक्तिगत फ़ोन नंबर देना केवल वैकल्पिक हो, तो उसे न दें।
+- संदेशों की सामग्री के लिए एंड-टू-एंड एन्क्रिप्टेड मैसेजिंग को प्राथमिकता दें, लेकिन याद रखें कि प्रतिभागी, समय, समूह और एंडपॉइंट मेटाडेटा बने रहते हैं।
+- फ़ाइलों से मेटाडेटा सोच-समझकर हटाएँ और प्रकाशित करने से पहले मूल फ़ाइल नहीं, बल्कि निर्यात की गई प्रति की जाँच करें।
+- भुगतान संबंधी क्रेडेंशियल अलग रखने के लिए वर्चुअल कार्ड या वॉलेट टोकन इस्तेमाल करें; उन्हें गुमनाम न कहें।
+- एन्क्रिप्ट की गई पुनर्प्राप्ति सामग्री का बैकअप लें और उसे बहाल करके जाँचें।
 
-## Pseudonymous publication
+## <span class="translation-source-anchor" id="pseudonymous-publication"></span>छद्मनाम से प्रकाशन
 
-Goal: casual readers और platforms को publication को civil identity से आसानी से link करने से रोकना। यह capable targeted investigation को नहीं रोकता।
+लक्ष्य: आम पाठकों और प्लेटफ़ॉर्म को किसी प्रकाशन को नागरिक पहचान से आसानी से जोड़ने से रोकना। इससे सक्षम, लक्षित जाँच को नहीं रोका जा सकता।
 
-1. तय करें कि platform, hosting provider, readers, contacts, local network, payment provider या legal process threat model में शामिल हैं या नहीं।
-2. Clean baseline से dedicated endpoint/account context बनाएँ। Personal browser sync, cloud documents, contact upload और notification previews disable करें।
-3. चुने गए network compartment के माध्यम से pseudonymous account बनाएँ। Usernames, avatars, recovery channels, writing boilerplate या personal identity-provider login दोबारा उपयोग न करें।
-4. जब speed से अधिक destination unlinkability महत्वपूर्ण हो, तो Tor Browser का उपयोग करें; extensions न जोड़ें, इसे बहुत अधिक resize/customize न करें और online रहते हुए downloaded documents को ordinary desktop session में न खोलें।
-5. ऐसी process से draft करें जो personal template names, revision authors, printer paths, GPS/EXIF, thumbnails या hidden layers embed न करे। Copy export करें और उचित metadata tools से उसकी जाँच करें।
-6. Content में self-identifying facts जाँचें: unique dates, workplace details, local weather/time zone, reflections, background audio, linguistic habits और prior-publication text reuse।
-7. अलग reply channel का उपयोग करें। हर direct contact, attachment और link को potential correlation या phishing attempt मानें।
-8. यदि money शामिल है, तो ऐसी lawful method का उपयोग करें जो केवल आवश्यक data expose करे। मानें कि readers को पता न होने पर भी platform और regulated intermediary payee को जान सकते हैं।
-9. Publish करने के बाद public result को अलग clean context से inspect करें। Record करें कि platform ने क्या जोड़ा या transform किया।
-10. Planned cadence तभी बनाए रखें जब उससे stable behavioral fingerprint न बने; compartment को चुपचाप repurpose करने के बजाय retire करें।
+1. निर्धारित करें कि प्लेटफ़ॉर्म, होस्टिंग प्रदाता, पाठक, संपर्क, स्थानीय नेटवर्क, भुगतान प्रदाता या कानूनी प्रक्रिया खतरे के मॉडल में शामिल हैं या नहीं।
+2. एक साफ़ आधार से समर्पित एंडपॉइंट/खाता संदर्भ बनाएँ। व्यक्तिगत ब्राउज़र सिंक, क्लाउड दस्तावेज़, संपर्क अपलोड और सूचना पूर्वावलोकन बंद करें।
+3. चुने हुए नेटवर्क कम्पार्टमेंट के माध्यम से छद्मनाम वाला खाता बनाएँ। उपयोगकर्ता नाम, अवतार, खाता-पुनर्प्राप्ति चैनल, लेखन के तयशुदा टेम्पलेट या व्यक्तिगत पहचान-प्रदाता लॉगिन का दोबारा उपयोग न करें।
+4. जब गंतव्य से असंबद्धता गति से अधिक महत्वपूर्ण हो, तब Tor Browser का उपयोग करें; उसमें एक्सटेंशन न जोड़ें, उसका आकार/रूप बहुत अधिक न बदलें, और डाउनलोड किए गए दस्तावेज़ों को ऑनलाइन रहते हुए किसी सामान्य डेस्कटॉप सत्र में न खोलें।
+5. ऐसी प्रक्रिया से मसौदा तैयार करें जो व्यक्तिगत टेम्पलेट नाम, संशोधन लेखकों के नाम, प्रिंटर पथ, GPS/EXIF, थंबनेल या छिपी हुई परतें एम्बेड न करे। एक प्रति निर्यात करें और उपयुक्त मेटाडेटा टूल से उसकी जाँच करें।
+6. सामग्री में अपनी पहचान बताने वाले तथ्यों की जाँच करें: विशिष्ट तारीखें, कार्यस्थल का विवरण, स्थानीय मौसम/समय क्षेत्र, प्रतिबिंब, पृष्ठभूमि की ध्वनि, भाषाई आदतें और पहले प्रकाशित पाठ का दोबारा उपयोग।
+7. जवाब के लिए अलग चैनल का उपयोग करें। हर सीधे संपर्क, अटैचमेंट और लिंक को संभावित सहसंबंध या फ़िशिंग प्रयास मानें।
+8. यदि धन शामिल है, तो ऐसा वैध तरीका अपनाएँ जो केवल आवश्यक डेटा उजागर करे। मानें कि पाठकों को जानकारी न होने पर भी प्लेटफ़ॉर्म और विनियमित मध्यस्थ को भुगतान पाने वाले की जानकारी हो सकती है।
+9. प्रकाशित करें, फिर किसी अलग, साफ़ संदर्भ से सार्वजनिक परिणाम की जाँच करें। प्लेटफ़ॉर्म ने उसमें क्या जोड़ा या बदला, इसका रिकॉर्ड रखें।
+10. नियोजित नियमितता तभी बनाए रखें जब उससे व्यवहार का स्थिर फ़िंगरप्रिंट न बने; कम्पार्टमेंट को चुपचाप नए काम में लगाने के बजाय उसे बंद कर दें।
 
-Serious journalism, activism, domestic abuse या state-level risk के लिए experienced digital-security organization से tailored help लें; static checklist local law या live adversary को model नहीं कर सकती।
+गंभीर पत्रकारिता, सक्रियता, घरेलू दुर्व्यवहार या राज्य-स्तरीय जोखिम के मामले में किसी अनुभवी डिजिटल-सुरक्षा संगठन से अनुकूलित सहायता लें; एक स्थिर चेकलिस्ट स्थानीय कानून या सक्रिय प्रतिद्वंद्वी का मॉडल नहीं बना सकती।
 
-## Authorized red-team engagement
+## <span class="translation-source-anchor" id="authorized-red-team-engagement"></span>अधिकृत रेड-टीम अभ्यास
 
-Goal: authorization, control और incident response बनाए रखते हुए operators की personal identities और home networks को target telemetry से बाहर रखना।
+लक्ष्य: प्राधिकरण, नियंत्रण और घटना-प्रतिक्रिया बनाए रखते हुए ऑपरेटरों की व्यक्तिगत पहचान और घरेलू नेटवर्क को लक्ष्य के टेलीमेट्री से बाहर रखना।
 
-### Before the start window
+### <span class="translation-source-anchor" id="before-the-start-window"></span>शुरुआत के समय से पहले
 
-- ROE infrastructure annex, targets/exclusions, source ranges, dates, emergency stop और third-party/provider permissions को finalise करें।
-- Dedicated operator profile या VM, engagement secrets, evidence store, cloud project, domains और budget allocate करें।
-- Client-provided egress या organization-controlled fixed bastion को प्राथमिकता दें। Full-tunnel IPv4/IPv6/DNS behavior और fail-closed policy test करें।
-- Operator से public infrastructure तक mapping को exercise controller या agreed escrow contact के पास store करें।
-- Rate limits, destination allowlists और destructive, wireless, physical, phishing या credential-collection actions के लिए separate approval स्थापित करें।
-- Organization-controlled payment rail का उपयोग करें और approvals को internally record करें।
+- ROE का इन्फ्रास्ट्रक्चर अनुबंध, लक्ष्य/बहिष्करण, स्रोत रेंज, तारीखें, आपातकालीन रोक और तृतीय-पक्ष/प्रदाता की अनुमतियाँ अंतिम रूप दें।
+- एक समर्पित ऑपरेटर प्रोफ़ाइल या VM, अभ्यास के गोपनीय डेटा, साक्ष्य भंडार, क्लाउड प्रोजेक्ट, डोमेन और बजट आवंटित करें।
+- ग्राहक-प्रदत्त एग्रेस या संगठन-नियंत्रित स्थिर बैस्टियन को प्राथमिकता दें। पूरे टनल में IPv4/IPv6/DNS व्यवहार और फ़ेल-क्लोज़ नीति का परीक्षण करें।
+- ऑपरेटर और सार्वजनिक इन्फ्रास्ट्रक्चर के बीच मैपिंग अभ्यास नियंत्रक या सहमत एस्क्रो संपर्क के पास रखें।
+- विनाशकारी, वायरलेस, भौतिक, फ़िशिंग या क्रेडेंशियल-संग्रह संबंधी कार्रवाइयों के लिए दर सीमाएँ, गंतव्य की अनुमति-सूचियाँ और अलग अनुमोदन तय करें।
+- संगठन-नियंत्रित भुगतान माध्यम का उपयोग करें और अनुमोदनों का आंतरिक रिकॉर्ड रखें।
 
-### During the engagement
+### <span class="translation-source-anchor" id="during-the-engagement"></span>अभ्यास के दौरान
 
-- Approved endpoint और tunnel से शुरू करें; assessment traffic से पहले observed egress verify करें।
-- Personal accounts, devices, phone numbers, repositories, SSH/GPG keys और cloud sync को compartment से बाहर रखें।
-- Operator/job, start/stop, source, scoped destination और configuration change log करें, लेकिन अनावश्यक client content collect न करें।
-- Scope ambiguity, unexpected third-party systems, provider abuse notification, safety impact, lost equipment या controller contact खोने पर रुकें।
-- Neighbor के Wi-Fi, stolen credentials, unapproved SIM/account या venue में छिपाए गए hardware के साथ कभी improvise न करें।
+- अनुमोदित एंडपॉइंट और टनल से शुरू करें; आकलन ट्रैफ़िक भेजने से पहले दिख रहे एग्रेस की पुष्टि करें।
+- व्यक्तिगत खातों, डिवाइसों, फ़ोन नंबरों, रिपॉज़िटरी, SSH/GPG कुंजियों और क्लाउड सिंक को कम्पार्टमेंट से बाहर रखें।
+- ऑपरेटर/कार्य, शुरुआत/समाप्ति, स्रोत, निर्धारित दायरे के गंतव्य और कॉन्फ़िगरेशन बदलाव का लॉग रखें—बिना ग्राहक की अनावश्यक सामग्री एकत्र किए।
+- दायरे को लेकर अस्पष्टता, अप्रत्याशित तृतीय-पक्ष प्रणालियाँ, सेवा प्रदाता की दुरुपयोग संबंधी सूचना, सुरक्षा पर प्रभाव, उपकरण खोना या नियंत्रक से संपर्क टूटना—इनमें से कुछ भी होने पर रुक जाएँ।
+- किसी पड़ोसी के Wi-Fi, चुराए गए क्रेडेंशियल, अनधिकृत SIM/खाते या किसी स्थल पर छिपाए गए हार्डवेयर का इस्तेमाल करके कभी भी जुगाड़ न करें।
 
-### End of engagement
+### <span class="translation-source-anchor" id="end-of-engagement"></span>कार्य-समाप्ति
 
-- Jobs और C2 रोकें; approved drop devices recover करें; tokens, credentials और certificates revoke करें।
-- Inventory के विरुद्ध infrastructure, domains, source addresses, expenses, data और provider cases का reconciliation करें।
-- Contract के अनुसार client data return/delete/retain करें, आवश्यक minimum audit evidence preserve करें और shutdown verify करने के लिए दूसरे operator से जाँच कराएँ।
+- जॉब और C2 रोकें; स्वीकृत ड्रॉप डिवाइस वापस लें; टोकन, क्रेडेंशियल और प्रमाणपत्र रद्द करें।
+- इन्वेंट्री से बुनियादी ढाँचे, डोमेन, स्रोत पते, खर्चों, डेटा और सेवा प्रदाता से जुड़े मामलों का मिलान करें।
+- अनुबंध के अनुसार क्लाइंट का डेटा लौटाएँ/हटाएँ/सुरक्षित रखें, आवश्यक न्यूनतम ऑडिट साक्ष्य संरक्षित करें और किसी दूसरे ऑपरेटर से शटडाउन की पुष्टि करवाएँ।
 
-Full build और teardown guide के लिए [Authorized Red-Team Infrastructure](authorized-red-team-infrastructure.md) देखें।
+निर्माण और विघटन की पूरी मार्गदर्शिका के लिए [अधिकृत रेड-टीम इन्फ्रास्ट्रक्चर](authorized-red-team-infrastructure.md) देखें।
 
-## Lawful private purchase or donation
+## <span class="translation-source-anchor" id="lawful-private-purchase-or-donation"></span>कानूनी रूप से निजी खरीदारी या दान
 
-Goal: issuer, accounting, tax और sanctions obligations पूरी करते हुए merchant या public को होने वाले disclosure को कम करना।
+लक्ष्य: जारीकर्ता, लेखांकन, कर और प्रतिबंध संबंधी दायित्वों का पालन करते हुए व्यापारी या आम लोगों के सामने जानकारी का खुलासा न्यूनतम रखना।
 
-1. सूची बनाएँ कि किसे क्या नहीं जानना चाहिए: public audience, merchant, payment intermediary, employer/family account delegate, delivery service या blockchain observer।
-2. Local rules, recipient/counterparty, provider terms, cash limits और recordkeeping needs जाँचें।
-3. Rail चुनें:
-   - accepted lawful local payments के लिए cash, जिसमें payment-network record न हो;
-   - online credential separation के लिए regulated virtual/merchant-specific card;
-   - cryptocurrency केवल acquisition, ledger, wallet backend, network, counterparty और later-spend links का analysis करने के बाद।
-4. आवश्यक truthful details का उपयोग करें और केवल optional loyalty/marketing information छोड़ें। किसी अन्य व्यक्ति की identity/address का उपयोग न करें और threshold के आसपास transaction split न करें।
-5. Merchant browser/account context अलग रखें और unrelated social login, loyalty या personal recovery channels से बचें।
-6. Confirm करें कि statements, receipts, notifications, shipping और public donor lists में क्या दिखाई देता है।
-7. Required receipt/tax/authorization evidence को encrypted रूप में store करें; refund window के बाद disposable payment credentials revoke करें।
+1. सूची बनाएँ कि किसे क्या नहीं पता चलना चाहिए: आम लोग, व्यापारी, भुगतान मध्यस्थ, नियोक्ता/परिवार के खाते का प्रतिनिधि, डिलीवरी सेवा या ब्लॉकचेन पर नज़र रखने वाला व्यक्ति।
+2. स्थानीय नियमों, प्राप्तकर्ता/प्रतिपक्ष, सेवा प्रदाता की शर्तों, नकद की सीमाओं और रिकॉर्ड रखने की ज़रूरतों की जाँच करें।
+3. भुगतान का तरीका चुनें:
+   - स्वीकार किए जाने वाले वैध स्थानीय भुगतानों के लिए नकद, जिनका भुगतान नेटवर्क में कोई रिकॉर्ड न हो;
+   - ऑनलाइन क्रेडेंशियल अलग रखने के लिए विनियमित वर्चुअल/व्यापारी-विशिष्ट कार्ड;
+   - क्रिप्टोकरेंसी का इस्तेमाल केवल अधिग्रहण, लेजर, वॉलेट बैकएंड, नेटवर्क, प्रतिपक्ष और बाद में किए जाने वाले खर्च के बीच संबंधों का विश्लेषण करने के बाद करें।
+4. आवश्यक विवरण सही-सही दें और केवल वैकल्पिक लॉयल्टी/मार्केटिंग जानकारी छोड़ें। किसी अन्य व्यक्ति की पहचान/पते का उपयोग न करें और न ही किसी सीमा से बचने के लिए लेन-देन को बाँटें।
+5. व्यापारी के ब्राउज़र/खाते का संदर्भ अलग रखें और असंबंधित सोशल लॉगिन, लॉयल्टी या व्यक्तिगत खाता-पुनर्प्राप्ति माध्यमों से बचें।
+6. पुष्टि करें कि स्टेटमेंट, रसीदों, सूचनाओं, शिपिंग और सार्वजनिक दानदाता सूचियों में क्या दिखाई देता है।
+7. ज़रूरी रसीद/कर/प्राधिकरण संबंधी साक्ष्य एन्क्रिप्ट करके रखें; रिफंड की अवधि समाप्त होने के बाद अस्थायी भुगतान क्रेडेंशियल रद्द कर दें।
 
-[Private Digital Payments](private-digital-payments.md) और [Cryptocurrency Privacy](cryptocurrency-privacy.md) देखें।
+[निजी डिजिटल भुगतान](private-digital-payments.md) और [क्रिप्टोकरेंसी गोपनीयता](cryptocurrency-privacy.md) देखें।
 
-## Travel and untrusted networks
+## <span class="translation-source-anchor" id="travel-and-untrusted-networks"></span>यात्रा और अविश्वसनीय नेटवर्क
 
-Goal: user द्वारा administer न किए जाने वाले networks पर data और accounts की सुरक्षा करना—unauthorized activity को छिपाना नहीं।
+लक्ष्य: ऐसे नेटवर्क पर डेटा और खातों की सुरक्षा करना जिनका प्रबंधन उपयोगकर्ता नहीं करता—अनधिकृत गतिविधि छिपाना नहीं।
 
-- Travel से पहले devices update करें और आवश्यक credentials/maps download करें।
-- Stored data कम करें; full-disk encryption, strong unlock, remote-recovery planning और legal advice के अनुसार powered-off border/physical-risk procedures का उपयोग करें।
-- Venue SSID/captive portal verify करें। उपयुक्त होने पर personal hotspot को प्राथमिकता दें, लेकिन याद रखें कि cellular subscriber और location records मौजूद रहते हैं।
-- Organizational data के लिए full/forced approved VPN का उपयोग करें; verify करें कि tethered devices भी इसका उपयोग करते हैं और IPv6/DNS behavior test करें।
-- Client isolation और repeatable policy के लिए travel router का उपयोग करें, anonymity guarantee के रूप में नहीं।
-- Public USB charging, borrowed computers, public printers और shared meeting-room systems को अलग threats मानें।
-- मानें कि physical presence, radio identifiers, portal login, cameras और payment/location records visit को correlate कर सकते हैं।
+- यात्रा से पहले डिवाइस अपडेट करें और ज़रूरी क्रेडेंशियल/मानचित्र डाउनलोड करें।
+- संग्रहित डेटा न्यूनतम रखें; कानूनी सलाह के अनुरूप फ़ुल-डिस्क एन्क्रिप्शन, मज़बूत अनलॉक सुरक्षा, दूरस्थ पुनर्प्राप्ति की योजना और सीमा-जाँच/भौतिक जोखिम के लिए डिवाइस बंद रखने की प्रक्रियाएँ अपनाएँ।
+- स्थल के SSID/कैप्टिव पोर्टल की पुष्टि करें। जहाँ उपयुक्त हो, व्यक्तिगत हॉटस्पॉट को प्राथमिकता दें, लेकिन याद रखें कि सेलुलर ग्राहक और स्थान संबंधी रिकॉर्ड मौजूद रहते हैं।
+- संगठन के डेटा के लिए पूर्ण/बलपूर्वक लागू अनुमोदित VPN का उपयोग करें; पुष्टि करें कि उससे टेदर किए गए डिवाइस भी जुड़ते हैं और IPv6/DNS व्यवहार की जाँच करें।
+- क्लाइंट आइसोलेशन और दोहराई जा सकने वाली नीति के लिए ट्रैवल राउटर का उपयोग करें, गुमनामी की गारंटी के रूप में नहीं।
+- सार्वजनिक USB चार्जिंग, उधार के कंप्यूटर, सार्वजनिक प्रिंटर और साझा मीटिंग-रूम सिस्टम को अलग-अलग खतरे मानें।
+- मानकर चलें कि वहाँ भौतिक उपस्थिति, रेडियो पहचानकर्ता, पोर्टल लॉगिन, कैमरे और भुगतान/स्थान रिकॉर्ड इस दौरे को आपस में जोड़ सकते हैं।
 
-Comparison और setup details [Network Privacy and Anonymous Connectivity](network-privacy-and-anonymous-connectivity.md) में हैं।
+तुलना और सेटअप का विवरण [नेटवर्क गोपनीयता और गुमनाम कनेक्टिविटी](network-privacy-and-anonymous-connectivity.md) में है।
 
-## Failure and exposure response
+## <span class="translation-source-anchor" id="failure-and-exposure-response"></span>विफलता और जोखिम उजागर होने पर प्रतिक्रिया
 
-जब कोई compartment leak हो जाए या उससे link होने की संभावना हो:
+जब कोई कम्पार्टमेंट लीक हो जाए या उसे आपस में जोड़े जाने की आशंका हो:
 
-1. यदि जारी रखने से harm बढ़ता है तो activity रोक दें; जहाँ लागू हो engagement emergency stop का उपयोग करें।
-2. Sensitive data फैलाए बिना आवश्यक evidence preserve करें। Exact time, observed indicator और affected assets record करें।
-3. Appropriate owner/controller/security contact को notify करें। Privacy narrative बचाने के लिए incident न छिपाएँ।
-4. Sessions, tokens, payment credentials और infrastructure access revoke करें; known-clean endpoint से secrets rotate करें।
-5. तय करें कि कौन-से edges link हुए: endpoint, account recovery, network, payment, metadata, content, behavior, counterparty या physical presence।
-6. पूरे affected compartment को burned मानें। केवल उसका username या exit IP बदलना पर्याप्त नहीं है।
-7. Breach, provider, client, financial और legal notification duties पूरी करें।
-8. Link पैदा करने वाली process बदलने के बाद ही rebuild करें; control को document और test करें।
+1. यदि गतिविधि जारी रखने से नुकसान बढ़ता हो, तो उसे रोक दें; जहाँ लागू हो, एंगेजमेंट का आपातकालीन रोक विकल्प इस्तेमाल करें।
+2. संवेदनशील डेटा फैलाए बिना आवश्यक साक्ष्य सुरक्षित रखें। सटीक समय, देखा गया संकेतक और प्रभावित परिसंपत्तियाँ दर्ज करें।
+3. उचित स्वामी/नियंत्रक/सुरक्षा संपर्क को सूचित करें। गोपनीयता की कहानी बनाए रखने के लिए किसी घटना को न छिपाएँ।
+4. सेशन, टोकन, भुगतान क्रेडेंशियल और इन्फ्रास्ट्रक्चर तक पहुँच रद्द करें; ज्ञात रूप से सुरक्षित एंडपॉइंट से सीक्रेट बदलें।
+5. निर्धारित करें कि कौन-से कनेक्शन जोड़ने वाले साबित हुए: एंडपॉइंट, अकाउंट रिकवरी, नेटवर्क, भुगतान, मेटाडेटा, सामग्री, व्यवहार, प्रतिपक्ष या भौतिक उपस्थिति।
+6. पूरे प्रभावित कम्पार्टमेंट को समझें कि उसकी गोपनीयता भंग हो चुकी है। केवल उसका यूज़रनेम या एग्ज़िट IP न बदलें।
+7. डेटा उल्लंघन, प्रदाता, क्लाइंट, वित्तीय और कानूनी सूचना देने के दायित्वों का पालन करें।
+8. केवल उस प्रक्रिया को बदलने के बाद ही पुनर्निर्माण करें जिसके कारण पहचान जुड़ी; नियंत्रण का दस्तावेज़ बनाएँ और उसका परीक्षण करें।
 
-## Periodic audit
+## <span class="translation-source-anchor" id="periodic-audit"></span>आवधिक ऑडिट
 
-- [ ] Threat model और legal/provider assumptions की dated schedule के अनुसार समीक्षा की गई।
-- [ ] Devices, accounts, aliases, domains, network paths और payment credentials की inventory बनाई गई।
-- [ ] Recovery paths अप्रत्याशित रूप से compartments को cross नहीं करते।
-- [ ] Full-tunnel, DNS, IPv6 और fail-closed behavior test किया गया।
-- [ ] Public files और profiles को metadata/content reuse के लिए जाँचा गया।
-- [ ] Wallet nodes/backends और crypto protocol assumptions current हैं।
-- [ ] Logs और receipts minimal, encrypted, access-controlled और retention limits के भीतर हैं।
-- [ ] पुराने compartments और engagement infrastructure पूरी तरह retire किए गए।
+- [ ] खतरे के मॉडल और कानूनी/प्रदाता संबंधी मान्यताओं की निर्धारित तारीख़ पर समीक्षा की गई।
+- [ ] डिवाइस, खाते, उपनाम, डोमेन, नेटवर्क पथ और भुगतान क्रेडेंशियल की सूची बनाई गई।
+- [ ] रिकवरी के रास्ते अनपेक्षित रूप से कम्पार्टमेंट के बीच से नहीं गुजरते।
+- [ ] फुल-टनल, DNS, IPv6 और विफलता पर बंद होने वाले व्यवहार का परीक्षण किया गया।
+- [ ] सार्वजनिक फ़ाइलों और प्रोफ़ाइलों में मेटाडेटा/सामग्री के पुनः उपयोग की जाँच की गई।
+- [ ] वॉलेट नोड/बैकएंड और क्रिप्टो प्रोटोकॉल संबंधी मान्यताएँ अद्यतन हैं।
+- [ ] लॉग और रसीदें न्यूनतम, एन्क्रिप्टेड, पहुँच-नियंत्रित और निर्धारित अवधारण अवधि के भीतर हैं।
+- [ ] पुराने विभागों और जुड़ाव के बुनियादी ढाँचे को पूरी तरह से हटा दिया गया।
 {{#include ../banners/hacktricks-training.md}}
