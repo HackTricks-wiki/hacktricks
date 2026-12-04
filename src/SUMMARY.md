@@ -121,8 +121,8 @@
   - [Pyscript](generic-methodologies-and-resources/python/pyscript.md)
   - [Web 请求](generic-methodologies-and-resources/python/web-requests.md)
   - [Python 基础](generic-methodologies-and-resources/python/basic-python.md)
-- [消息传递协议中的侧信道攻击](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
-  - [WhatsApp 预密钥包侧信道](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
+- [E2EE Messenger 投递回执时序侧信道](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
+- [WhatsApp 预密钥包补充侧信道](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
 - [威胁建模](generic-methodologies-and-resources/threat-modeling.md)
 - [Lua 沙箱逃逸](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
