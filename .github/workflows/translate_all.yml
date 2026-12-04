@@ -148,8 +148,8 @@ permissions:
 
 env:
   # Keep the shared validator and deployment tools on the same immutable revision.
-  SHARED_TRANSLATOR_REF: 425d8d14ace3c493e9b10c6a6e7d0e9d4688011b
-  SEGMENT_CANARY_REF: 425d8d14ace3c493e9b10c6a6e7d0e9d4688011b
+  SHARED_TRANSLATOR_REF: f81dc8fc85a86b5719379e4b4697ef6340691fa4
+  SEGMENT_CANARY_REF: f81dc8fc85a86b5719379e4b4697ef6340691fa4
   # Seed older branches from the English snapshot before the reported gap.
   INITIAL_SOURCE_REF: 8481cea2a23b5c7f8eaec13775164aee08e2db00
 
@@ -827,12 +827,14 @@ jobs:
             fi
             if [[ "$PUBLISH_REVIEWED" == true ]]; then
               # mdBook may need build-only files for unrelated sidebar entries.
-              # The upload step accepts only the verified chapter paths.
+              # The upload step accepts only the verified chapter paths, and
+              # those empty files must not enter the search index.
               export MDBOOK_BUILD__CREATE_MISSING=true
+              export MDBOOK_OUTPUT__HTML__SEARCH__CHAPTER='{"":{"enable":false}}'
             fi
-            # Keep the search UI and skip indexing chapters for a page-only upload.
-            exec env MDBOOK_BOOK__LANGUAGE="$BRANCH" \
-              MDBOOK_OUTPUT__HTML__SEARCH__CHAPTER='{"":{"enable":false}}' mdbook build
+            # Index the whole language branch: a retry replaces chapters, so the
+            # search index must be published again or it keeps the old text.
+            exec env MDBOOK_BOOK__LANGUAGE="$BRANCH" mdbook build
           fi
           navigation_options=()
           if [ "$LANDING_ONLY" = true ]; then
@@ -1098,8 +1100,10 @@ jobs:
 
       # Publish the pages first: a busy search index repository must not keep
       # validated pages out of production.
+      # A chapter retry republishes the index after its pages, except for a
+      # reviewed release, whose build may contain empty placeholder pages.
       - name: Push search index to hacktricks-searchindex repo
-        if: ${{ !inputs.retry_only && !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
+        if: ${{ !(inputs.retry_only && inputs.publish_reviewed) && !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
         shell: bash
         env:
           PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
