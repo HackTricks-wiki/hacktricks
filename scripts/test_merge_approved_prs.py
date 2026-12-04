@@ -158,6 +158,7 @@ class MergeFlowTests(unittest.TestCase):
             patch.object(merger, "gh_json", return_value=next((item for item in prs if item["number"] == target_number), None)),
             patch.object(merger, "merge_details", side_effect=snapshot),
             patch.object(merger, "translator_has_capacity", return_value=capacity),
+            patch.object(merger, "required_checks", return_value=()),
             patch.object(merger, "head_checks_pass", side_effect=checks if callable(checks) else lambda *_: checks),
             patch.object(merger, "merge_pr", return_value=True) as merge,
         ):
@@ -184,6 +185,7 @@ class MergeFlowTests(unittest.TestCase):
             contextlib.redirect_stdout(io.StringIO()),
             patch.object(merger, "api_items", side_effect=[[pr(1)], [comment()]]),
             patch.object(merger, "merge_details", return_value=details(1)),
+            patch.object(merger, "required_checks", return_value=()),
             patch.object(merger, "head_checks_pass", return_value=True),
             patch.object(merger, "translator_has_capacity", side_effect=RuntimeError("temporary API inconsistency")),
             patch.object(merger, "merge_pr") as merge,
@@ -244,7 +246,7 @@ class MergeFlowTests(unittest.TestCase):
 
 
     def test_failing_or_unverifiable_checks_skip_only_that_pr(self):
-        def checks(repo, head):
+        def checks(repo, head, required=()):
             if head == "head-1":
                 raise RuntimeError("API unavailable")
             return head == "head-3"
@@ -254,7 +256,7 @@ class MergeFlowTests(unittest.TestCase):
 
     def test_checks_are_read_for_the_head_that_is_merged(self):
         seen = []
-        count, merge = self.run_flow([pr(1)], checks=lambda repo, head: seen.append(head) or True)
+        count, merge = self.run_flow([pr(1)], checks=lambda repo, head, required: seen.append(head) or True)
         self.assertEqual(seen, ["head-1"])
         merge.assert_called_once_with("owner/book", 1, "head-1")
 
@@ -264,7 +266,7 @@ def check(name, status="completed", conclusion="success"):
 
 
 class HeadCheckTests(unittest.TestCase):
-    def gate(self, runs, statuses=(), state="success"):
+    def gate(self, runs, statuses=(), state="success", required=()):
         def response(arguments):
             if arguments[-1].endswith("/status"):
                 return {"state": state if statuses else "pending", "statuses": list(statuses)}
@@ -272,7 +274,7 @@ class HeadCheckTests(unittest.TestCase):
             return [{"total_count": len(runs), "check_runs": runs}]
         output = io.StringIO()
         with patch.object(merger, "gh_json", side_effect=response), contextlib.redirect_stdout(output):
-            result = merger.head_checks_pass("owner/book", "abc123")
+            result = merger.head_checks_pass("owner/book", "abc123", required)
         return result, output.getvalue()
 
     def test_passed_validation_and_skipped_downstream_jobs_can_merge(self):
@@ -311,6 +313,108 @@ class HeadCheckTests(unittest.TestCase):
             return {"state": "success"} if arguments[-1].endswith("/status") else [{"check_runs": [check("signal")]}]
         with patch.object(merger, "gh_json", side_effect=bad_status), self.assertRaises(RuntimeError):
             merger.head_checks_pass("owner/book", "abc123")
+
+
+    def test_required_validator_is_passed_to_the_head_check(self):
+        seen = []
+        prs = [dict(pr(1), base={"ref": "master"})]
+        with (
+            contextlib.redirect_stdout(io.StringIO()),
+            patch.object(merger, "api_items", side_effect=lambda endpoint: [comment()]),
+            patch.object(merger, "merge_details", return_value=details(1)),
+            patch.object(merger, "required_checks", side_effect=lambda repo, n, base: seen.append((n, base)) or (merger.VALIDATOR_CHECK,)),
+            patch.object(merger, "head_checks_pass", side_effect=lambda repo, head, required: seen.append((head, required)) or False),
+            patch.object(merger, "translator_has_capacity", return_value=True),
+            patch.object(merger, "merge_pr") as merge,
+        ):
+            merger.api_items.side_effect = [prs, [comment()]]
+            self.assertEqual(merger.merge_approved("owner/book"), 0)
+        self.assertEqual(seen, [(1, "master"), ("head-1", (merger.VALIDATOR_CHECK,))])
+        merge.assert_not_called()
+
+
+class RequiredValidatorTests(unittest.TestCase):
+    WORKFLOW = """name: Translator All
+on:
+  push:
+    branches:
+      - master
+    paths-ignore:
+      - 'docs/**'
+  pull_request:
+    branches: [master]
+    paths:
+      - 'src/**'
+      - 'scripts/translation*.py'
+      # tools
+      - "theme/book.js"
+      - '!src/ignored/**'
+  workflow_dispatch:
+    inputs: {}
+"""
+
+    def required(self, names, base="master"):
+        files = [{"filename": name} for name in names]
+        with (patch.object(merger, "api_items", return_value=files),
+              patch.object(merger.Path, "read_text", return_value=self.WORKFLOW)):
+            return merger.required_checks("owner/book", 7, base)
+
+    def test_reads_only_the_pull_request_paths(self):
+        self.assertEqual(merger.pull_request_paths(self.WORKFLOW),
+                         ["src/**", "scripts/translation*.py", "theme/book.js", "!src/ignored/**"])
+        with self.assertRaises(RuntimeError):
+            merger.pull_request_paths("on:\n  pull_request:\n    branches: [master]\n")
+
+    def test_github_glob_rules(self):
+        self.assertTrue(merger.paths_match(["src/**"], ["src/a/b/c.md"]))
+        self.assertTrue(merger.paths_match(["scripts/translation*.py"], ["scripts/translation_quality.py"]))
+        self.assertFalse(merger.paths_match(["scripts/translation*.py"], ["scripts/sub/translation.py"]))
+        self.assertFalse(merger.paths_match(["scripts/translator.py"], ["scripts/translatorXpy"]))
+        self.assertTrue(merger.paths_match(["**/README.md"], ["README.md"]))
+        self.assertFalse(merger.paths_match(["src/**", "!src/ignored/**"], ["src/ignored/a.md"]))
+
+    def test_paths_that_start_the_validator_require_it(self):
+        self.assertEqual(self.required(["src/page.md"]), (merger.VALIDATOR_CHECK,))
+        self.assertEqual(self.required(["README.md", "theme/book.js"]), (merger.VALIDATOR_CHECK,))
+
+    def test_other_paths_and_bases_do_not_require_it(self):
+        self.assertEqual(self.required(["scripts/merge_approved_prs.py", ".github/workflows/pr_event.yml"]), ())
+        self.assertEqual(self.required(["src/ignored/a.md"]), ())
+        self.assertEqual(self.required(["src/page.md"], base="release"), ())
+
+    def test_renamed_files_count_by_their_old_path(self):
+        files = [{"filename": "notes/page.md", "previous_filename": "src/page.md"}]
+        with (patch.object(merger, "api_items", return_value=files),
+              patch.object(merger.Path, "read_text", return_value=self.WORKFLOW)):
+            self.assertEqual(merger.required_checks("owner/book", 7, "master"), (merger.VALIDATOR_CHECK,))
+
+    def test_unlisted_or_unreadable_files_fail_closed(self):
+        self.assertEqual(self.required(["other.txt"] * merger.MAX_LISTED_FILES), (merger.VALIDATOR_CHECK,))
+        with patch.object(merger, "api_items", return_value=[{"name": "x"}]), self.assertRaises(RuntimeError):
+            merger.required_checks("owner/book", 7, "master")
+
+    def test_repository_workflow_requires_the_validator_for_book_pages(self):
+        filters = merger.pull_request_paths(merger.VALIDATOR_WORKFLOW.read_text(encoding="utf-8"))
+        self.assertTrue(merger.paths_match(filters, ["src/README.md"]))
+        self.assertFalse(merger.paths_match(filters, ["scripts/merge_approved_prs.py"]))
+
+
+class RequiredCheckGateTests(HeadCheckTests):
+    def test_absent_validator_defers_even_when_other_checks_passed(self):
+        result, output = self.gate([check("signal")], required=(merger.VALIDATOR_CHECK,))
+        self.assertFalse(result)
+        self.assertIn("Required check not reported", output)
+
+    def test_pending_or_failed_validator_defers(self):
+        for run in (check(merger.VALIDATOR_CHECK, status="in_progress"),
+                    check(merger.VALIDATOR_CHECK, conclusion="failure"),
+                    check(merger.VALIDATOR_CHECK, conclusion="skipped")):
+            with self.subTest(run=run):
+                self.assertFalse(self.gate([check("signal"), run], required=(merger.VALIDATOR_CHECK,))[0])
+
+    def test_successful_validator_on_the_head_allows_merge(self):
+        runs = [check("signal"), check(merger.VALIDATOR_CHECK), check("Translate (zh)", conclusion="skipped")]
+        self.assertTrue(self.gate(runs, required=(merger.VALIDATOR_CHECK,))[0])
 
 
 if __name__ == "__main__":
