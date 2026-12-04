@@ -121,8 +121,8 @@
   - [Pyscript](generic-methodologies-and-resources/python/pyscript.md)
   - [Веб-запити](generic-methodologies-and-resources/python/web-requests.md)
   - [Основи Python](generic-methodologies-and-resources/python/basic-python.md)
-- [Атаки за побічними каналами на протоколи обміну повідомленнями](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
-  - [Побічний канал пакета попередніх ключів WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
+- [Часові побічні канали квитанцій про доставлення в E2EE-месенджері](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
+- [Побічний канал поповнення пакета попередніх ключів WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
 - [Моделювання загроз](generic-methodologies-and-resources/threat-modeling.md)
 - [Вихід із пісочниці Lua](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
