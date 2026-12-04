@@ -1,10 +1,10 @@
-# Nadużywanie tokenów
+# <span class="translation-source-anchor" id="abusing-tokens"></span>Nadużywanie tokenów
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Tokeny
+## <span class="translation-source-anchor" id="tokens"></span>Tokeny
 
-Jeśli **nie wiesz, czym są Windows Access Tokens**, przeczytaj tę stronę przed kontynuowaniem:
+Jeśli **nie wiesz, czym są tokeny dostępu systemu Windows** , przeczytaj tę stronę przed kontynuowaniem:
 
 
 {{#ref}}
@@ -15,15 +15,15 @@ access-tokens.md
 
 ### SeImpersonatePrivilege
 
-To uprawnienie pozwala procesowi podszywać się pod inny proces (ale nie tworzyć tokenów), gdy może uzyskać uchwyt do danego tokenu. Uprzywilejowany token można pozyskać z usługi Windows (DCOM), nakłaniając ją do przeprowadzenia uwierzytelniania NTLM względem exploita, co następnie umożliwia uruchomienie procesu z uprawnieniami SYSTEM.<sup>[[2]](#references)</sup> Ten mechanizm można wykorzystać za pomocą narzędzi takich jak [JuicyPotato](https://github.com/ohpe/juicy-potato), [RogueWinRM](https://github.com/antonioCoco/RogueWinRM) (wymaga wyłączenia WinRM), [SweetPotato](https://github.com/CCob/SweetPotato) i [PrintSpoofer](https://github.com/itm4n/PrintSpoofer).
+To uprawnienie pozwala procesowi podszyć się (ale nie utworzyć) pod token, jeśli może uzyskać uchwyt do tego tokenu. Uprzywilejowany token można uzyskać z usługi systemu Windows (DCOM), nakłaniając ją do przeprowadzenia uwierzytelniania NTLM wobec exploita, co następnie umożliwia uruchomienie procesu z uprawnieniami SYSTEM.<sup>[[2]](#references)</sup> Ten mechanizm można wykorzystać za pomocą narzędzi takich jak [JuicyPotato](https://github.com/ohpe/juicy-potato), [RogueWinRM](https://github.com/antonioCoco/RogueWinRM) (które wymaga wyłączenia WinRM), [SweetPotato](https://github.com/CCob/SweetPotato) i [PrintSpoofer](https://github.com/itm4n/PrintSpoofer).
 
-Aplikacja webowa nasłuchująca wyłącznie na loopback może być osobnym tropem prowadzącym do wymuszenia uwierzytelnienia, jeśli użytkownik lokalny może uzyskać dostęp do uwierzytelnionego endpointu, który wysyła żądanie pod wskazany przez wywołującego URL, używając tożsamości o wyższych uprawnieniach. Sprawdź autoryzację endpointu i ograniczenia dotyczące URL-i, faktyczną tożsamość klienta wysyłającego żądanie oraz sposób uwierzytelniania, a także to, czy ten klient może połączyć się z listenerem kontrolowanym przez użytkownika o niższych uprawnieniach. Samo włączone `SeImpersonatePrivilege`, listener IIS ani parametr pobierania URL-a nie potwierdzają istnienia uprzywilejowanego tokenu ani ścieżki eskalacji. Podczas enumeracji ogranicz się do pasywnego przeglądu; nie wysyłaj żądań wymuszających uwierzytelnienie. Zobacz dokumentację Microsoft dotyczącą [podszywania się pod klienta](https://learn.microsoft.com/en-us/windows/win32/secauthz/client-impersonation) i [tożsamości puli aplikacji IIS](https://learn.microsoft.com/en-us/iis/manage/configuring-security/application-pool-identities).
+Lokalna aplikacja internetowa dostępna wyłącznie przez loopback może stanowić osobną wskazówkę do wymuszenia uwierzytelniania, jeśli lokalny użytkownik może uzyskać dostęp do uwierzytelnionego punktu końcowego, który wysyła żądanie do adresu URL wskazanego przez wywołującego, używając tożsamości o wyższych uprawnieniach. Sprawdź autoryzację punktu końcowego i ograniczenia dotyczące adresów URL, rzeczywistą tożsamość klienta wykonującego żądanie wychodzące oraz sposób jego uwierzytelniania, a także to, czy klient może połączyć się z odbiornikiem kontrolowanym przez użytkownika o niższych uprawnieniach. Samo włączone uprawnienie `SeImpersonatePrivilege`, nasłuchująca usługa IIS ani parametr pobierający adres URL nie potwierdzają istnienia uprzywilejowanego tokenu ani ścieżki eskalacji. Przeprowadzaj tę analizę pasywnie; nie wysyłaj żądań wymuszających uwierzytelnianie podczas enumeracji. Zobacz dokumentację firmy Microsoft dotyczącą [podszywania się pod klienta](https://learn.microsoft.com/en-us/windows/win32/secauthz/client-impersonation) i [tożsamości puli aplikacji IIS](https://learn.microsoft.com/en-us/iis/manage/configuring-security/application-pool-identities).
 
-Współczesne notatki dla operatorów:
+Współczesne wskazówki dla operatorów:
 
-- **JuicyPotato to przestarzałe narzędzie**: w Windows 10 1809+/Server 2019+ lepiej użyć **GodPotato**, **SigmaPotato**, **PrintNotifyPotato**, **RoguePotato**, **SharpEfsPotato/EfsPotato** lub **PrintSpoofer**, zależnie od tego, która powierzchnia RPC/COM jest nadal dostępna.
-- Jeśli przejęto usługę działającą jako **`LOCAL SERVICE`** lub **`NETWORK SERVICE`**, a `whoami /priv` pokazuje **filtrowany token** bez `SeImpersonatePrivilege`/`SeAssignPrimaryTokenPrivilege`, najpierw odzyskaj **domyślny zestaw uprawnień** tego konta (na przykład za pomocą **FullPowers**), a następnie ponownie wypróbuj narzędzia z rodziny potato.<sup>[[3]](#references)</sup>
-- Niektóre nowsze forki są wygodniejsze w użyciu niż oryginalne narzędzia. Na przykład **SigmaPotato** umożliwia refleksję i wykonywanie w pamięci oraz obsługuje nowsze wersje Windows, natomiast **PrintNotifyPotato** nadużywa usługi COM PrintNotify i często przydaje się, gdy klasyczna ścieżka przez Spooler jest wyłączona.
+- **JuicyPotato to przestarzałe narzędzie**: w systemie Windows 10 1809+ / Server 2019+ preferuj **GodPotato**, **SigmaPotato**, **PrintNotifyPotato**, **RoguePotato**, **SharpEfsPotato/EfsPotato**, lub **PrintSpoofer** , w zależności od tego, która powierzchnia RPC/COM jest nadal dostępna.
+- Jeśli przejęta przez Ciebie usługa działa jako **`LOCAL SERVICE`** lub **`NETWORK SERVICE`** , a `whoami /priv` pokazuje **filtrowany token** bez `SeImpersonatePrivilege`/`SeAssignPrimaryTokenPrivilege`, najpierw odzyskaj **domyślny zestaw uprawnień** konta (na przykład za pomocą **FullPowers**), a następnie ponów próbę z narzędziami z rodziny Potato.<sup>[[3]](#references)</sup>
+- Niektóre nowsze forki są wygodniejsze dla operatorów niż oryginalne narzędzia. Na przykład **SigmaPotato** umożliwia wykonywanie kodu przez refleksję i w pamięci oraz obsługuje nowsze wersje systemu Windows, natomiast **PrintNotifyPotato** nadużywa usługi COM PrintNotify i często przydaje się, gdy klasyczna ścieżka Spoolera jest wyłączona.
 
 ```cmd
 FullPowers.exe -c "cmd /c whoami /priv" -z
@@ -44,18 +44,18 @@ juicypotato.md
 
 ### SeAssignPrimaryPrivilege
 
-Jest bardzo podobne do **SeImpersonatePrivilege** — używa **tej samej metody**, aby uzyskać uprzywilejowany token.\
-Następnie to uprawnienie pozwala **przypisać token podstawowy** nowemu lub wstrzymanemu procesowi. Za pomocą uprzywilejowanego tokenu personifikacji można utworzyć token podstawowy (DuplicateTokenEx).\
-Mając token, można utworzyć **nowy proces** za pomocą 'CreateProcessAsUser' albo utworzyć wstrzymany proces i **ustawić token** (zazwyczaj nie można zmodyfikować tokenu podstawowego działającego procesu).<sup>[[2]](#references)</sup>
+Jest bardzo podobne do **SeImpersonatePrivilege** i wykorzystuje **tę samą metodę** , aby uzyskać uprzywilejowany token.\
+To uprawnienie pozwala następnie **przypisać token podstawowy** nowemu lub wstrzymanemu procesowi. Za pomocą uprzywilejowanego tokenu impersonacji można utworzyć token podstawowy (DuplicateTokenEx).\
+Mając token, możesz utworzyć **nowy proces** za pomocą „CreateProcessAsUser” albo utworzyć proces w stanie wstrzymania i **ustawić token** (zazwyczaj nie można zmodyfikować tokenu podstawowego działającego procesu).<sup>[[2]](#references)</sup>
 
 ### SeTcbPrivilege
 
-Jeśli ten token jest włączony, można użyć **KERB_S4U_LOGON**, aby uzyskać **token personifikacji** dowolnego innego użytkownika bez znajomości poświadczeń, **dodać dowolną grupę** (administratorów) do tokenu, ustawić **poziom integralności** tokenu na "**medium**" i przypisać ten token do **bieżącego wątku** (SetThreadToken).<sup>[[2]](#references)</sup>
+Po włączeniu tego tokenu możesz użyć **KERB_S4U_LOGON** , aby uzyskać **token personifikacji** dla dowolnego innego użytkownika bez znajomości jego poświadczeń, **dodać dowolną grupę** (administratorów) do tokenu, ustawić **poziom integralności** tokenu na „**średni**” i przypisać ten token do **bieżącego wątku** (SetThreadToken).<sup>[[2]](#references)</sup>
 
 ### SeBackupPrivilege
 
-To uprawnienie sprawia, że system **przyznaje pełne prawa dostępu do odczytu** do dowolnego pliku (ograniczone do operacji odczytu). Służy ono do **odczytywania hashy haseł lokalnych kont Administratora** z rejestru. Następnie można użyć narzędzi takich jak "**psexec**" lub "**wmiexec**" wraz z hashem (technika Pass-the-Hash). Ta technika nie zadziała jednak w dwóch przypadkach: gdy lokalne konto Administratora jest wyłączone lub gdy obowiązuje zasada odbierająca uprawnienia administracyjne lokalnym administratorom łączącym się zdalnie.<sup>[[2]](#references)</sup>\
-W praktyce najbardziej niezawodny, zwykle wbudowany sposób działania to **VSS + `robocopy /b`**: utworzenie/udostępnienie kopii w tle, a następnie skopiowanie `SAM`/`SYSTEM` lub `NTDS.dit` w **trybie kopii zapasowej**, który omija ACL plików.<sup>[[4]](#references)</sup>
+Dzięki temu uprawnieniu system przyznaje **pełny dostęp do odczytu** dowolnego pliku (ograniczony do operacji odczytu). Uprawnienie to służy do **odczytywania z rejestru skrótów haseł lokalnych kont administratora** . Następnie można użyć narzędzi takich jak „**psexec**” lub „**wmiexec**” wraz ze skrótem (technika Pass-the-Hash). Technika ta nie działa jednak w dwóch przypadkach: gdy konto lokalnego administratora jest wyłączone lub gdy obowiązuje zasada odbierająca uprawnienia administracyjne lokalnym administratorom łączącym się zdalnie.<sup>[[2]](#references)</sup>\
+W praktyce najbardziej niezawodny wbudowany sposób postępowania to zwykle **VSS + `robocopy /b`**: utwórz/udostępnij kopię w tle, a następnie skopiuj pliki `SAM`/`SYSTEM` lub `NTDS.dit` w **trybie kopii zapasowej**, co omija listy ACL plików.<sup>[[4]](#references)</sup>
 
 ```cmd
 :: shadow.txt
@@ -70,12 +70,12 @@ robocopy /b z:\Windows\System32\Config C:\temp SAM SYSTEM SECURITY
 robocopy /b z:\Windows\NTDS C:\temp ntds.dit
 ```
 
-Możesz **nadużyć tego uprawnienia** za pomocą:
+Możesz **nadużyć tego uprawnienia** , korzystając z:
 
 - [https://github.com/Hackplayers/PsCabesha-tools/blob/master/Privesc/Acl-FullControl.ps1](https://github.com/Hackplayers/PsCabesha-tools/blob/master/Privesc/Acl-FullControl.ps1)
 - [https://github.com/giuliano108/SeBackupPrivilege/tree/master/SeBackupPrivilegeCmdLets/bin/Debug](https://github.com/giuliano108/SeBackupPrivilege/tree/master/SeBackupPrivilegeCmdLets/bin/Debug)
-- śledząc **IppSec**: [https://www.youtube.com/watch?v=IfCysW0Od8w\&t=2610\&ab_channel=IppSec](https://www.youtube.com/watch?v=IfCysW0Od8w&t=2610&ab_channel=IppSec)
-- Lub zgodnie z opisem w sekcji **eskalacja uprawnień za pomocą Backup Operators** w:
+- obserwując **IppSec** w [https://www.youtube.com/watch?v=IfCysW0Od8w\&t=2610\&ab_channel=IppSec](https://www.youtube.com/watch?v=IfCysW0Od8w&t=2610&ab_channel=IppSec)
+- Lub, jak wyjaśniono w sekcji **eskalowanie uprawnień za pomocą operatorów kopii zapasowych** w:
 
 
 {{#ref}}
@@ -84,34 +84,34 @@ Możesz **nadużyć tego uprawnienia** za pomocą:
 
 ### SeRestorePrivilege
 
-To uprawnienie zapewnia **dostęp do zapisu** do dowolnego pliku systemowego, niezależnie od jego Access Control List (ACL). Otwiera wiele możliwości eskalacji, w tym możliwość **modyfikowania usług**, przeprowadzania DLL Hijacking oraz ustawiania **debuggerów** za pomocą Image File Execution Options, a także stosowania wielu innych technik.<sup>[[2]](#references)</sup>
+To uprawnienie zapewnia **prawo zapisu** do dowolnego pliku systemowego, niezależnie od listy kontroli dostępu (ACL) tego pliku. Otwiera to wiele możliwości eskalacji uprawnień, w tym **modyfikowanie usług**, przeprowadzanie ataków DLL Hijacking i ustawianie **debuggerów** za pomocą opcji Image File Execution Options, a także stosowanie wielu innych technik.<sup>[[2]](#references)</sup>
 
 ### SeCreateTokenPrivilege
 
-SeCreateTokenPrivilege to potężne uprawnienie, szczególnie przydatne, gdy użytkownik może podszywać się pod tokeny, ale również wtedy, gdy nie ma SeImpersonatePrivilege. Ta możliwość zależy od możliwości podszycia się pod token reprezentujący tego samego użytkownika, którego poziom integralności nie przekracza poziomu integralności bieżącego procesu.<sup>[[2]](#references)</sup>
+SeCreateTokenPrivilege to potężne uprawnienie, szczególnie przydatne, gdy użytkownik może personifikować tokeny, ale także wtedy, gdy nie ma uprawnienia SeImpersonatePrivilege. Możliwość ta zależy od tego, czy można personifikować token reprezentujący tego samego użytkownika, którego poziom integralności nie przekracza poziomu integralności bieżącego procesu.<sup>[[2]](#references)</sup>
 
 **Najważniejsze informacje:**
 
-- **Podszywanie się bez SeImpersonatePrivilege:** W określonych warunkach można wykorzystać SeCreateTokenPrivilege do EoP poprzez podszywanie się pod tokeny.
-- **Warunki podszywania się pod token:** Aby podszywanie się powiodło, token docelowy musi należeć do tego samego użytkownika, a jego poziom integralności musi być niższy lub równy poziomowi integralności procesu próbującego się pod niego podszyć.
-- **Tworzenie i modyfikowanie tokenów personifikacji:** Użytkownicy mogą utworzyć token personifikacji i rozszerzyć jego uprawnienia, dodając SID (Security Identifier) uprzywilejowanej grupy.
+- **Personifikacja bez SeImpersonatePrivilege:** W określonych warunkach można wykorzystać SeCreateTokenPrivilege do eskalacji uprawnień (EoP) poprzez personifikowanie tokenów.
+- **Warunki personifikacji tokenu:** Aby personifikacja się powiodła, token docelowy musi należeć do tego samego użytkownika, a jego poziom integralności musi być równy poziomowi integralności procesu podejmującego próbę personifikacji lub od niego niższy.
+- **Tworzenie i modyfikowanie tokenów personifikacji:** Użytkownicy mogą utworzyć token personifikacji i rozszerzyć jego możliwości, dodając SID uprzywilejowanej grupy (identyfikator zabezpieczeń).
 
 ### SeLoadDriverPrivilege
 
 To uprawnienie pozwala procesowi **ładować i wyładowywać sterowniki urządzeń** poprzez utworzenie wpisu rejestru z określonymi wartościami `ImagePath` i `Type`. Ponieważ bezpośredni dostęp do zapisu w `HKLM` (HKEY_LOCAL_MACHINE) jest ograniczony, można zamiast tego użyć `HKCU` (HKEY_CURRENT_USER). Wymagana jest jednak określona ścieżka, aby jądro rozpoznało wpis `HKCU` jako konfigurację sterownika.<sup>[[2]](#references)</sup>
 
-Współczesne zastosowania ofensywne zwykle wykorzystują **BYOVD** (bring your own vulnerable driver): ładują **podpisany, ale podatny na ataki** sterownik jądra, a następnie używają jego IOCTL-i, aby wyłączyć zabezpieczenia lub uzyskać wykonanie kodu w jądrze. Pamiętaj, że w nowszych kompilacjach Windows 11/Server **lista zablokowanych podatnych sterowników Microsoftu** i/lub **HVCI/Memory Integrity** często uniemożliwiają działanie starszych publicznych chainów, dlatego klasyczne przykłady w stylu `szkg64.sys` nie są już niezawodne we wszystkich przypadkach.
+Współczesne zastosowania ofensywne zwykle polegają na **BYOVD** (wykorzystaniu własnego podatnego sterownika): załadowaniu **podpisanego, ale podatnego** sterownika jądra, a następnie użyciu jego IOCTL-i do wyłączenia zabezpieczeń lub uzyskania możliwości wykonywania kodu w jądrze. Pamiętaj, że w nowszych kompilacjach systemów Windows 11/Server **lista blokowanych podatnych sterowników firmy Microsoft** i/lub **HVCI/Integralność pamięci** często unieszkodliwiają starsze, publicznie znane łańcuchy ataków, dlatego klasyczne przykłady w stylu `szkg64.sys` nie są już niezawodne w każdym przypadku.
 
-Ta ścieżka to `\Registry\User\<RID>\System\CurrentControlSet\Services\DriverName`, gdzie `<RID>` to Relative Identifier bieżącego użytkownika. W `HKCU` należy utworzyć całą tę ścieżkę i ustawić dwie wartości:<sup>[[2]](#references)</sup>
+Ta ścieżka to `\Registry\User\<RID>\System\CurrentControlSet\Services\DriverName`, gdzie `<RID>` jest identyfikatorem względnym bieżącego użytkownika. W `HKCU` należy utworzyć całą tę ścieżkę i ustawić dwie wartości:<sup>[[2]](#references)</sup>
 
 - `ImagePath`, czyli ścieżkę do pliku binarnego, który ma zostać wykonany
 - `Type` o wartości `SERVICE_KERNEL_DRIVER` (`0x00000001`).
 
-**Kolejne kroki:**
+**Wykonaj następujące kroki:**
 
 1. Użyj `HKCU` zamiast `HKLM` ze względu na ograniczony dostęp do zapisu.
-2. Utwórz w `HKCU` ścieżkę `\Registry\User\<RID>\System\CurrentControlSet\Services\DriverName`, gdzie `<RID>` oznacza Relative Identifier bieżącego użytkownika.
-3. Ustaw `ImagePath` na ścieżkę do pliku binarnego.
+2. Utwórz ścieżkę `\Registry\User\<RID>\System\CurrentControlSet\Services\DriverName` w `HKCU`, gdzie `<RID>` oznacza identyfikator względny bieżącego użytkownika.
+3. Ustaw `ImagePath` na ścieżkę uruchomienia pliku binarnego.
 4. Ustaw `Type` na `SERVICE_KERNEL_DRIVER` (`0x00000001`).
 
 ```python
@@ -126,11 +126,11 @@ reg.SetValueEx(key, "Type", 0, reg.REG_DWORD, 0x00000001)
 reg.CloseKey(key)
 ```
 
-Więcej sposobów na nadużycie tego uprawnienia znajdziesz na stronie [https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges#seloaddriverprivilege](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges#seloaddriverprivilege)
+Więcej sposobów nadużywania tego uprawnienia znajdziesz na [https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges#seloaddriverprivilege](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges#seloaddriverprivilege)
 
 ### SeTakeOwnershipPrivilege
 
-Działa podobnie do **SeRestorePrivilege**. Jego głównym zadaniem jest umożliwienie procesowi **przejęcia własności obiektu**, z pominięciem wymogu jawnego dostępu uznaniowego dzięki nadaniu praw dostępu WRITE_OWNER. Proces polega najpierw na przejęciu własności docelowego klucza rejestru w celu jego modyfikacji, a następnie na zmianie DACL, aby umożliwić operacje zapisu.<sup>[[2]](#references)</sup>
+Działa to podobnie do **SeRestorePrivilege**. Jego podstawową funkcją jest umożliwienie procesowi **przejęcia własności obiektu**, z pominięciem wymogu uzyskania jawnych uprawnień dostępu uznaniowego poprzez przyznanie praw dostępu WRITE_OWNER. Proces polega najpierw na przejęciu własności klucza rejestru, który ma być modyfikowany, a następnie na zmianie listy DACL, aby umożliwić zapis.<sup>[[2]](#references)</sup>
 
 ```bash
 takeown /f 'C:\some\file.txt' #Now the file is owned by you
@@ -150,15 +150,15 @@ c:\inetpub\wwwwroot\web.config
 
 ### SeDebugPrivilege
 
-Ten przywilej pozwala **debugować inne procesy**, w tym odczytywać i zapisywać dane w ich pamięci. Dzięki niemu można stosować różne strategie memory injection, które pozwalają omijać większość rozwiązań antywirusowych i hostowych systemów zapobiegania włamaniom.<sup>[[2]](#references)</sup>
+To uprawnienie pozwala **debugować inne procesy**, w tym odczytywać i zapisywać dane w pamięci. Dzięki niemu można stosować różne strategie wstrzykiwania kodu do pamięci, które pozwalają ominąć większość rozwiązań antywirusowych i systemów zapobiegania włamaniom na hostach.<sup>[[2]](#references)</sup>
 
-W nowoczesnych wersjach Windows pamiętaj, że `SeDebugPrivilege` zwykle wystarcza do otwierania **niechronionych procesów SYSTEM** i duplikowania ich tokenów, ale **nie** gwarantuje dostępu do **LSASS**. Jeśli włączono **RunAsPPL / LSA Protection**, niechronione procesy nie mogą odczytywać pamięci LSASS ani wykonywać do niego wstrzyknięć, nawet jeśli dostępne jest `SeDebugPrivilege`. W takim przypadku przejmij token z innego procesu SYSTEM, który nie jest chroniony przez PPL, albo połącz tę metodę z PPL bypass/BYOVD, zamiast zakładać, że `procdump` zadziała. Przykład kopiowania tokenu z użyciem `SeDebugPrivilege` + `SeImpersonatePrivilege` znajdziesz na [tej stronie](sedebug-+-seimpersonate-copy-token.md).
+We współczesnych wersjach systemu Windows pamiętaj, że `SeDebugPrivilege` zwykle wystarcza do otwierania **niechronionych procesów SYSTEM** i duplikowania ich tokenów, ale **nie** gwarantuje dostępu do **LSASS**. Jeśli włączono **RunAsPPL / ochronę LSA** , niechronione procesy nie mogą odczytywać pamięci LSASS ani wstrzykiwać do niego kodu, nawet jeśli dostępne jest `SeDebugPrivilege`. W takim przypadku przejmij token z innego, nieobjętego ochroną PPL procesu SYSTEM albo połącz tę metodę z obejściem PPL/BYOVD, zamiast zakładać, że zadziała `procdump`. Pełny przykład kopiowania tokenu z użyciem `SeDebugPrivilege` + `SeImpersonatePrivilege` znajdziesz na [tej stronie](sedebug-+-seimpersonate-copy-token.md).
 
-#### Zrzut pamięci
+#### <span class="translation-source-anchor" id="dump-memory"></span>Zrzut pamięci
 
-Do **zrzucenia pamięci procesu** możesz użyć [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) z pakietu [SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite). Można go wykorzystać między innymi w przypadku procesu **Local Security Authority Subsystem Service (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)**)**, który odpowiada za przechowywanie danych uwierzytelniających użytkowników po pomyślnym zalogowaniu się do systemu.
+Do **zapisania zrzutu pamięci procesu** możesz użyć [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) z pakietu [SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite). W szczególności może to dotyczyć procesu **Local Security Authority Subsystem Service (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)**)** , który odpowiada za przechowywanie poświadczeń użytkownika po jego pomyślnym zalogowaniu się do systemu.
 
-Następnie możesz załadować ten zrzut do mimikatz, aby uzyskać hasła:
+Następnie możesz wczytać ten zrzut w mimikatz, aby uzyskać hasła:
 
 ```
 mimikatz.exe
@@ -167,15 +167,15 @@ mimikatz # sekurlsa::minidump lsass.dmp
 mimikatz # sekurlsa::logonpasswords
 ```
 
-Wcześniej zapisany, możliwy do odczytania dump LSASS może być dostępny, nawet jeśli bieżące konto nie ma uprawnień do przechwycenia chronionego procesu na żywo. Traktuj plik dumpa lub archiwum o podobnej nazwie wyłącznie jako trop: sprawdź dostęp i zawartość, a następnie oceń, czy odzyskane dane uwierzytelniające są nadal ważne i zapewniają kontekst z wyższymi uprawnieniami. Sama nazwa pliku nie dowodzi, że archiwum zawiera dump ani że dane uwierzytelniające można ponownie wykorzystać.
+Wcześniej zapisany, czytelny zrzut LSASS może być dostępny, nawet jeśli bieżące konto nie ma uprawnień do przechwycenia aktywnego, chronionego procesu. Traktuj plik zrzutu lub archiwum o podobnej nazwie wyłącznie jako wskazówkę: sprawdź dostęp i zawartość, a następnie oceń, czy odzyskane poświadczenia są nadal ważne i zapewniają kontekst o wyższych uprawnieniach. Sama nazwa pliku nie dowodzi, że archiwum zawiera zrzut ani że poświadczenia można ponownie wykorzystać.
 
-#### RCE
+#### <span class="translation-source-anchor" id="rce"></span>Zdalne wykonanie kodu (RCE)
 
 Jeśli chcesz uzyskać powłokę `NT SYSTEM`, możesz użyć:
 
-- [**SeDebugPrivilege-Exploit (C++)**](https://github.com/bruno-1337/SeDebugPrivilege-Exploit)
-- [**SeDebugPrivilegePoC (C#)**](https://github.com/daem0nc0re/PrivFu/tree/main/PrivilegedOperations/SeDebugPrivilegePoC)
-- [**psgetsys.ps1 (Powershell Script)**](https://raw.githubusercontent.com/decoder-it/psgetsystem/master/psgetsys.ps1)
+- [**Exploit SeDebugPrivilege (C++)**](https://github.com/bruno-1337/SeDebugPrivilege-Exploit)
+- [**PoC SeDebugPrivilege (C#)**](https://github.com/daem0nc0re/PrivFu/tree/main/PrivilegedOperations/SeDebugPrivilegePoC)
+- [**psgetsys.ps1 (skrypt PowerShell)**](https://raw.githubusercontent.com/decoder-it/psgetsystem/master/psgetsys.ps1)
 
 ```bash
 # Get the PID of a process running as NT SYSTEM
@@ -184,7 +184,7 @@ import-module psgetsys.ps1; [MyProcess]::CreateProcessFromParent(<system_pid>,<c
 
 ### SeManageVolumePrivilege
 
-To uprawnienie (Wykonywanie zadań związanych z konserwacją woluminów) może umożliwiać uprzywilejowane operacje na woluminach, ale samo w sobie nie gwarantuje możliwości uzyskania uchwytu do woluminu w trybie surowym ani dostępu do dowolnych plików. Nadal mają znaczenie listy ACL urządzeń, stan tokena, wersja Windows i żądana operacja. Dozwolona operacja sterowania woluminem może zamiast tego zmienić listy ACL systemu plików; jest to działanie modyfikujące, które może wpłynąć na cały wolumin. Na hoście CA nadużycie certyfikatu wymaga również dostępu do użytecznego materiału klucza prywatnego, a dostęp do plików chronionych przez EFS nadal wymaga autoryzowanego klucza deszyfrującego lub odzyskiwania. Szczegółowe wymagania wstępne opisano poniżej.<sup>[[5]](#references)</sup>
+To uprawnienie (Wykonywanie zadań związanych z konserwacją woluminów) może umożliwiać wykonywanie uprzywilejowanych operacji na woluminach, ale samo w sobie nie gwarantuje dostępu do czytelnego uchwytu woluminu surowego ani dowolnych plików. Nadal mają znaczenie listy ACL urządzeń, stan tokenu, wersja systemu Windows i żądana operacja. Dozwolona operacja kontroli woluminu może zamiast tego zmienić listy ACL systemu plików; jest to działanie modyfikujące, które może objąć cały wolumin. Na hoście urzędu certyfikacji nadużycie certyfikatu wymaga również dostępu do użytecznego materiału klucza prywatnego, a pliki chronione przez EFS nadal wymagają autoryzowanego klucza deszyfrującego lub odzyskiwania. Szczegółowe wymagania wstępne znajdziesz poniżej.<sup>[[5]](#references)</sup>
 
 Zobacz szczegółowe techniki i środki zaradcze:
 
@@ -192,15 +192,15 @@ Zobacz szczegółowe techniki i środki zaradcze:
 semanagevolume-perform-volume-maintenance-tasks.md
 {{#endref}}
 
-## Sprawdzanie uprawnień
+## <span class="translation-source-anchor" id="check-privileges"></span>Sprawdź uprawnienia
 
 ```
 whoami /priv
 ```
 
-The **tokens oznaczone jako Disabled** można zazwyczaj włączyć, więc często można nadużywać zarówno uprawnień _Enabled_, jak i _Disabled_.
+Tokeny oznaczone jako **Wyłączone** można zazwyczaj włączyć, dlatego często można nadużyć zarówno uprawnień _Włączonych_ , jak i _Wyłączonych_ .
 
-### Włącz wszystkie tokeny
+### <span class="translation-source-anchor" id="enable-all-the-tokens"></span>Włącz wszystkie tokeny
 
 Jeśli masz wyłączone uprawnienia, możesz użyć skryptu [**EnableAllTokenPrivs.ps1**](https://raw.githubusercontent.com/fashionproof/EnableAllTokenPrivs/master/EnableAllTokenPrivs.ps1), aby włączyć wszystkie tokeny:
 
@@ -209,31 +209,31 @@ Jeśli masz wyłączone uprawnienia, możesz użyć skryptu [**EnableAllTokenPri
 whoami /priv
 ```
 
-Lub **skrypt** osadzony w tym [**poście**](https://www.leeholmes.com/adjusting-token-privileges-in-powershell/).
+Możesz też użyć **skryptu** osadzonego w tym [**wpisie**](https://www.leeholmes.com/adjusting-token-privileges-in-powershell/).
 
-## Tabela
+## <span class="translation-source-anchor" id="table"></span>Tabela
 
-Pełna ściągawka dotycząca uprawnień tokenów znajduje się pod adresem [https://github.com/gtworek/Priv2Admin](https://github.com/gtworek/Priv2Admin). Poniższe podsumowanie zawiera tylko bezpośrednie sposoby wykorzystania danego uprawnienia do uzyskania sesji administratora lub odczytu poufnych plików.<sup>[[1]](#references)</sup>
+Pełna ściągawka dotycząca uprawnień tokenów znajduje się pod adresem [https://github.com/gtworek/Priv2Admin](https://github.com/gtworek/Priv2Admin), a poniższe podsumowanie wymienia tylko bezpośrednie sposoby wykorzystania uprawnienia do uzyskania sesji administratora lub odczytu poufnych plików.<sup>[[1]](#references)</sup>
 
-| Uprawnienie               | Wpływ       | Narzędzie              | Sposób wykonania                                                                                                                                                                                                                                                                                                                                     | Uwagi                                                                                                                                                                                                                                                                                                                        |
-| ------------------------- | ----------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **`SeAssignPrimaryToken`** | _**Administrator**_ | narzędzie firm trzecich | _„Pozwala użytkownikowi podszywać się pod tokeny i uzyskać eskalację uprawnień do systemu NT za pomocą narzędzi takich jak potato.exe, rottenpotato.exe i juicypotato.exe”_                                                                                                                                                                              | Podziękowania dla [Aurélien Chalot](https://twitter.com/Defte_) za aktualizację. Wkrótce spróbuję opisać to w formie bardziej przypominającej przepis.                                                                                                                                                                                         |
-| **`SeBackup`**             | **Zagrożenie** | _**Wbudowane polecenia**_ | Odczyt poufnych plików za pomocą `robocopy /b` lub dedykowanych narzędzi do kopiowania obsługujących SeBackup.                                                                                                                                                                                                                                                                 | <p>- Przydatne do kopiowania `SAM`/`SYSTEM`, `SECURITY`, `NTDS.dit`, a czasem `%WINDIR%\MEMORY.DMP`.<br><br>- `robocopy` jest wygodny, ale dedykowane cmdlety/API SeBackup często zapewniają większą elastyczność w przypadku zablokowanych/otwartych plików.</p>                                                                                                   |
-| **`SeCreateToken`**        | _**Administrator**_ | narzędzie firm trzecich | Utworzenie dowolnego tokena, w tym z lokalnymi uprawnieniami administratora, za pomocą `NtCreateToken`.                                                                                                                                                                                                                                                                          |                                                                                                                                                                                                                                                                                                                                |
-| **`SeDebug`**              | _**Administrator**_ | **PowerShell**          | Powielenie tokena SYSTEM, który nie jest **PPL**, lub zrzucenie pamięci niezabezpieczonego procesu.                                                                                                                                                                                                                                                                 | <p>Zrzucanie LSASS jest zwykle blokowane, jeśli włączono RunAsPPL/LSA Protection.</p><p>Skrypt dostępny w repozytorium [FuzzySecurity](https://github.com/FuzzySecurity/PowerShell-Suite/blob/master/Conjure-LSASS.ps1)</p>                                                                                                               |
-| **`SeImpersonate`**        | _**Administrator**_ | narzędzie firm trzecich | Użycie **rodziny Potato** / podszywania się przez named pipe do uruchomienia procesu jako SYSTEM (`PrintSpoofer`, `RoguePotato`, `GodPotato`, `SigmaPotato`, `PrintNotifyPotato` itd.).                                                                                                                                                                                    | <p>Najbardziej praktyczne w przypadku kont usług, takich jak IIS APPPOOL, MSSQL, zadań harmonogramu lub dowolnego kontekstu, który ma już `SeImpersonatePrivilege`.</p>                                                                                                                                                                            |
-| **`SeLoadDriver`**         | _**Administrator**_ | narzędzie firm trzecich | <p>1. Załadowanie podpisanego, ale podatnego sterownika jądra (BYOVD)<br>2. Użycie IOCTL sterownika w celu uzyskania dostępu do odczytu/zapisu w jądrze, wyłączenia narzędzi bezpieczeństwa lub eskalacji uprawnień do SYSTEM<br><br>Alternatywnie, to uprawnienie może posłużyć do wyładowania sterowników związanych z bezpieczeństwem za pomocą wbudowanego polecenia <code>fltMC</code>, np. <code>fltMC sysmondrv</code></p>                     | <p>Starsze publicznie dostępne sterowniki, takie jak <code>szkg64.sys</code>, są coraz częściej blokowane we współczesnym Windows przez listę blokowanych podatnych sterowników / HVCI.</p>                                                                                                                                                                               |
-| **`SeRestore`**            | _**Administrator**_ | **PowerShell**          | <p>1. Uruchomienie PowerShell/ISE z dostępnym uprawnieniem SeRestore.<br>2. Włączenie uprawnienia za pomocą <a href="https://github.com/gtworek/PSBits/blob/master/Misc/EnableSeRestorePrivilege.ps1">Enable-SeRestorePrivilege</a>).<br>3. Zmiana nazwy utilman.exe na utilman.old<br>4. Zmiana nazwy cmd.exe na utilman.exe<br>5. Zablokowanie konsoli i naciśnięcie Win+U</p> | <p>Atak może zostać wykryty przez niektóre programy AV.</p><p>Alternatywna metoda polega na zastąpieniu plików binarnych usług znajdujących się w „Program Files” przy użyciu tego samego uprawnienia</p>                                                                                                                                                            |
-| **`SeTakeOwnership`**      | _**Administrator**_ | _**Wbudowane polecenia**_ | <p>1. <code>takeown.exe /f "%windir%\system32"</code><br>2. <code>icacls.exe "%windir%\system32" /grant "%username%":F</code><br>3. Zmiana nazwy cmd.exe na utilman.exe<br>4. Zablokowanie konsoli i naciśnięcie Win+U</p>                                                                                                                                       | <p>Atak może zostać wykryty przez niektóre programy AV.</p><p>Alternatywna metoda polega na zastąpieniu plików binarnych usług znajdujących się w „Program Files” przy użyciu tego samego uprawnienia.</p>                                                                                                                                                           |
-| **`SeTcb`**                | _**Administrator**_ | narzędzie firm trzecich | <p>Manipulowanie tokenami w celu nadania im lokalnych uprawnień administratora. Może wymagać SeImpersonate.</p><p>Do weryfikacji.</p>                                                                                                                                                                                                                                     |                                                                                                                                                                                                                                                                                                                                |
+| Uprawnienie                  | Wpływ      | Narzędzie                    | Ścieżka wykonania                                                                                                                                                                                                                                                                                                                                     | Uwagi                                                                                                                                                                                                                                                                                                                        |
+| -------------------------- | ----------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **`SeAssignPrimaryToken`** | _**Administrator**_ | Narzędzie innej firmy          | _„Pozwoliłoby to użytkownikowi podszywać się pod tokeny i eskalować uprawnienia do poziomu systemowego NT za pomocą narzędzi takich jak potato.exe, rottenpotato.exe i juicypotato.exe”_                                                                                                                                                                                                      | Dziękuję [Aurélien Chalot](https://twitter.com/Defte_) za aktualizację. Wkrótce spróbuję przeredagować tekst, aby bardziej przypominał instrukcję.                                                                                                                                                                                         |
+| **`SeBackup`**             | **Zagrożenie**  | _**Wbudowane polecenia**_ | Odczytuj poufne pliki za pomocą `robocopy /b` lub dedykowanych narzędzi do kopiowania obsługujących SeBackup.                                                                                                                                                                                                                                                                 | <p>- Doskonałe do plików `SAM`/`SYSTEM`, `SECURITY`, `NTDS.dit`, a czasami także `%WINDIR%\MEMORY.DMP`.<br><br>- `robocopy` jest wygodny, ale dedykowane polecenia cmdlet/API SeBackup są często bardziej elastyczne w przypadku zablokowanych lub otwartych plików.</p>                                                                                                   |
+| **`SeCreateToken`**        | _**Administrator**_ | Narzędzie innej firmy          | Utwórz dowolny token, w tym z uprawnieniami lokalnego administratora, za pomocą `NtCreateToken`.                                                                                                                                                                                                                                                                          |                                                                                                                                                                                                                                                                                                                                |
+| **`SeDebug`**              | _**Administrator**_ | **PowerShell**          | Zduplikuj token SYSTEM **niebędący tokenem PPL** lub zrzuć pamięć z niezabezpieczonego procesu.                                                                                                                                                                                                                                                                 | <p>Zrzucanie pamięci LSASS jest często blokowane, gdy włączone jest RunAsPPL/LSA Protection.</p><p>Skrypt można znaleźć na stronie [FuzzySecurity](https://github.com/FuzzySecurity/PowerShell-Suite/blob/master/Conjure-LSASS.ps1)</p>                                                                                                               |
+| **`SeImpersonate`**        | _**Administrator**_ | Narzędzie innej firmy          | Użyj **rodziny Potato** / podszywania się pod nazwane potoki, aby uruchomić proces jako SYSTEM (`PrintSpoofer`, `RoguePotato`, `GodPotato`, `SigmaPotato`, `PrintNotifyPotato` itd.).                                                                                                                                                                                    | <p>Najbardziej praktyczne w przypadku kont usług, takich jak IIS APPPOOL, MSSQL, zaplanowane zadania lub dowolny kontekst, który ma już uprawnienie `SeImpersonatePrivilege`.</p>                                                                                                                                                                            |
+| **`SeLoadDriver`**         | _**Administrator**_ | Narzędzie innej firmy          | <p>1. Załaduj podpisany, ale podatny na ataki sterownik jądra (BYOVD)<br>2. Użyj kodów IOCTL sterownika, aby uzyskać dostęp do odczytu/zapisu jądra, wyłączyć narzędzia zabezpieczające lub podnieść uprawnienia do SYSTEM<br><br>Alternatywnie uprawnienie może służyć do wyładowywania sterowników związanych z bezpieczeństwem za pomocą wbudowanego polecenia `fltMC`, np. `fltMC sysmondrv`</p>                     | <p>Starsze publiczne sterowniki, takie jak `szkg64.sys`, są coraz częściej blokowane we współczesnych systemach Windows przez listę blokowanych podatnych sterowników / HVCI.</p>                                                                                                                                                                               |
+| **`SeRestore`**            | _**Administrator**_ | **PowerShell**          | <p>1. Uruchom PowerShell/ISE z dostępnym uprawnieniem SeRestore.<br>2. Włącz to uprawnienie za pomocą <a href="https://github.com/gtworek/PSBits/blob/master/Misc/EnableSeRestorePrivilege.ps1">Enable-SeRestorePrivilege</a>).<br>3. Zmień nazwę utilman.exe na utilman.old<br>4. Zmień nazwę cmd.exe na utilman.exe<br>5. Zablokuj konsolę i naciśnij Win+U</p> | <p>Niektóre programy antywirusowe mogą wykryć atak.</p><p>Alternatywna metoda polega na zastąpieniu plików binarnych usług przechowywanych w „Program Files” przy użyciu tego samego uprawnienia</p>                                                                                                                                                            |
+| **`SeTakeOwnership`**      | _**Administrator**_ | _**Polecenia wbudowane**_ | <p>1. `takeown.exe /f "%windir%\system32"`<br>2. `icacls.exe "%windir%\system32" /grant "%username%":F`<br>3. Zmień nazwę cmd.exe na utilman.exe<br>4. Zablokuj konsolę i naciśnij Win+U</p>                                                                                                                                       | <p>Niektóre programy antywirusowe mogą wykryć atak.</p><p>Alternatywna metoda polega na zastąpieniu plików binarnych usług przechowywanych w „Program Files” przy użyciu tego samego uprawnienia.</p>                                                                                                                                                           |
+| **`SeTcb`**                | _**Administrator**_ | Narzędzie innej firmy          | <p>Manipuluj tokenami, aby uzyskać lokalne uprawnienia administratora. Może być wymagane SeImpersonate.</p><p>Do weryfikacji.</p>                                                                                                                                                                                                                                     |                                                                                                                                                                                                                                                                                                                                |
 
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
-- [1] [gtworek/Priv2Admin - ścieżki eskalacji uprawnień Windows do uprawnień administratora](https://github.com/gtworek/Priv2Admin)
-- [2] [Nadużywanie uprawnień tokenów w celu LPE](https://github.com/hatRiot/token-priv/blob/master/abusing_token_eop_1.0.txt)
-- [3] [itm4n – Oddajcie mi moje uprawnienia! Proszę?](https://itm4n.github.io/localservice-privileges/)
-- [4] [Microsoft – Robocopy (`/b` tryb kopii zapasowej omija kontrole ACL plików/folderów)](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy)
-- [5] [Microsoft – Wykonywanie zadań konserwacji woluminów (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
-- [6] [0xdf – HTB: Certificate (SeManageVolumePrivilege → eksfiltracja klucza CA → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
+- [1] [gtworek/Priv2Admin — ścieżki eskalacji od uprawnień systemu Windows do uprawnień administratora](https://github.com/gtworek/Priv2Admin)
+- [2] [Nadużywanie uprawnień tokenów w celu lokalnej eskalacji uprawnień](https://github.com/hatRiot/token-priv/blob/master/abusing_token_eop_1.0.txt)
+- [3] [itm4n — Oddajcie mi moje uprawnienia!, proszę?](https://itm4n.github.io/localservice-privileges/)
+- [4] [Microsoft — Robocopy (`/b` tryb kopii zapasowej omija sprawdzanie list kontroli dostępu do plików/folderów)](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy)
+- [5] [Microsoft — wykonywanie zadań związanych z konserwacją woluminów (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
+- [6] [0xdf — HTB: Certificate (SeManageVolumePrivilege → eksfiltracja klucza CA → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
 
 {{#include ../../banners/hacktricks-training.md}}
