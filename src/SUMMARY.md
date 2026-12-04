@@ -121,8 +121,8 @@
   - [PyScript](generic-methodologies-and-resources/python/pyscript.md)
   - [웹 요청](generic-methodologies-and-resources/python/web-requests.md)
   - [기본 Python](generic-methodologies-and-resources/python/basic-python.md)
-- [메시징 프로토콜에 대한 사이드 채널 공격](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
-  - [WhatsApp 프리키 번들 사이드 채널](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
+- [E2EE 메신저 전달 확인 타이밍 부채널](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
+- [WhatsApp 프리키 번들 보충 부채널](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
 - [위협 모델링](generic-methodologies-and-resources/threat-modeling.md)
 - [Lua 샌드박스 탈출](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
