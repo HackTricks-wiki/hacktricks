@@ -4,6 +4,7 @@
   "segment_outputs": {
     "src/generic-methodologies-and-resources/pentesting-network/README.md": "cd83671056b12bf75721fc6be5f46f6603e59925",
     "src/generic-methodologies-and-resources/pentesting-network/nmap-summary-esp.md": "76a50bdd55af444f9ad19f571852a26a031540fb",
+    "src/generic-methodologies-and-resources/pentesting-network/telecom-network-exploitation.md": "40556e0e8f462638ceec7fa1036513bf1bda42b0",
     "src/generic-methodologies-and-resources/python/bypass-python-sandboxes/reportlab-xhtml2pdf-triple-brackets-expression-evaluation-rce-cve-2023-33733.md": "13b8cf055643a431adc1cc86cd576ecd39b58044",
     "src/network-services-pentesting/pentesting-voip/README.md": "b588602646c37c73aa56ae95c7a03333c6f878c0",
     "src/pentesting-web/dependency-confusion.md": "ca2462491547dd7820b2c899f56603bc5cbb8c5c",
