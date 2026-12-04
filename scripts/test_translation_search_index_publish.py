@@ -4,7 +4,9 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
+from unittest.mock import patch
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -67,7 +69,7 @@ class PublishSearchIndexTest(unittest.TestCase):
         try:
             psi.publish(self.url, [("book/searchindex.js.gz.enc", "searchindex-cloud-hi.js.gz")],
                         "update hi", workdir=tempfile.mkdtemp(dir=self.root),
-                        deadline_seconds=0, sleep=lambda _: None)
+                        deadline_seconds=60, sleep=lambda _: None)
         finally:
             os.chdir(cwd)
         self.assertEqual(self.remote_files(), {"searchindex-cloud-hi.js.gz": "relative"})
@@ -84,8 +86,8 @@ class PublishSearchIndexTest(unittest.TestCase):
         real_remote_master = psi.remote_master
         calls = []
 
-        def stale_once(repo):
-            base = real_remote_master(repo)
+        def stale_once(repo, deadline):
+            base = real_remote_master(repo, deadline)
             if not calls:
                 calls.append(base)
                 # Another writer publishes after this job read master.
@@ -102,6 +104,46 @@ class PublishSearchIndexTest(unittest.TestCase):
         self.assertEqual(set(self.remote_files()), {"searchindex-cloud-es.js.gz",
                                                     "searchindex-cloud-fr.js.gz",
                                                     "searchindex-cloud-de.js.gz"})
+
+    def test_missing_source_and_local_errors_stop_without_retries(self):
+        delays = []
+        with self.assertRaises(SystemExit):
+            psi.publish(self.url, [(os.path.join(self.root, "missing"), "x")], "m",
+                        workdir=tempfile.mkdtemp(dir=self.root), sleep=delays.append)
+        source = self.write("x", "x")
+        real_git = psi.git
+
+        def broken_hash(repo, *args, **kwargs):
+            if args[0] == "hash-object":
+                raise subprocess.CalledProcessError(128, args, stderr=b"fatal: cannot hash")
+            return real_git(repo, *args, **kwargs)
+
+        with patch.object(psi, "git", broken_hash), self.assertRaises(SystemExit) as raised:
+            psi.publish(self.url, [(source, "x")], "m", workdir=tempfile.mkdtemp(dir=self.root),
+                        sleep=delays.append)
+        self.assertIn("cannot hash", str(raised.exception))
+        self.assertEqual(delays, [])
+
+    def test_hung_network_step_cannot_pass_the_deadline(self):
+        self.publish("searchindex-cloud-es.js.gz", "es")
+        source = self.write("de", "de")
+        real_git = psi.git
+        for command in ("ls-remote", "fetch", "push"):
+            with self.subTest(command=command):
+                def hanging(repo, *args, timeout=None, **kwargs):
+                    if args[0] == command:
+                        # A connection that never answers.
+                        return subprocess.run(["sleep", "60"], timeout=timeout, check=True)
+                    return real_git(repo, *args, timeout=timeout, **kwargs)
+
+                start = time.monotonic()
+                with patch.object(psi, "git", hanging), self.assertRaises(SystemExit) as raised:
+                    psi.publish(self.url, [(source, "searchindex-cloud-de.js.gz")], "de",
+                                deadline_seconds=2, workdir=tempfile.mkdtemp(dir=self.root),
+                                sleep=time.sleep)
+                self.assertLess(time.monotonic() - start, 10)
+                self.assertIn("could not publish", str(raised.exception))
+        self.assertEqual(set(self.remote_files()), {"searchindex-cloud-es.js.gz"})
 
     def test_gives_up_at_the_deadline(self):
         source = self.write("x", "x")
