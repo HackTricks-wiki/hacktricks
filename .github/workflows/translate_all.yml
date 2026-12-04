@@ -14,6 +14,7 @@ on:
       # Tool-only releases can be reviewed and dispatched without scheduling a book backfill.
       - 'scripts/translation_backlog.py'
       - 'scripts/upload_immutable_images.sh'
+      - 'scripts/publish_search_index.py'
       - 'scripts/audit_translation_editions.py'
       - 'scripts/translation_matrix.py'
       - 'scripts/seo_postprocess.py'
@@ -38,6 +39,7 @@ on:
       - '.github/workflows/build_master.yml'
       - 'scripts/translator.py'
       - 'scripts/test_translat*.py'
+      - 'scripts/publish_search_index.py'
       - 'theme/index.hbs'
       - 'theme/book.js'
       - 'theme/ht_searcher.js'
@@ -499,6 +501,7 @@ jobs:
           fi
           cp scripts/render_localized_error.py scripts/translation_matrix.py /tmp/
           cp scripts/seo_postprocess.py /tmp/seo_postprocess.py
+          cp scripts/publish_search_index.py /tmp/publish_search_index.py
           git checkout --detach "$SOURCE_REF"
           cp .github/license-redirect.html /tmp/license-redirect.html
           python -m pip install --disable-pip-version-check py3langid==0.4.0 markdown-it-py==4.3.0 mdit-py-plugins==0.6.1 regex==2026.11.25
@@ -939,120 +942,6 @@ jobs:
                   report.write(f"- {row['language']} {row['path']} leaf {row['leaf'] or '-'}: {row['reason']}\n")
           PY
       
-      - name: Push search index to hacktricks-searchindex repo
-        if: ${{ !inputs.retry_only && !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
-        shell: bash
-        env:
-          PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
-        run: |
-          set -euo pipefail
-          python /tmp/translation_backlog.py verify-publish-revision --language "$BRANCH"
-
-          ASSET="book/searchindex.js"
-          COMPACT_ASSET="/tmp/searchindex-v2.json"
-          TARGET_REPO="HackTricks-wiki/hacktricks-searchindex"
-          FILENAME="searchindex-${BRANCH}.js"
-          COMPACT_FILENAME="searchindex-v2-${BRANCH}.json"
-
-          if [ ! -f "$ASSET" ]; then
-            echo "Expected $ASSET to exist after build" >&2
-            exit 1
-          fi
-
-          TOKEN="${PAT_TOKEN}"
-          if [ -z "$TOKEN" ]; then
-            echo "No PAT_TOKEN available" >&2
-            exit 1
-          fi
-
-          # A transient network EOF must not discard a validated translation batch.
-          for attempt in 1 2 3; do
-            rm -rf /tmp/searchindex-repo
-            if git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${TARGET_REPO}.git" /tmp/searchindex-repo; then
-              break
-            fi
-            if [ "$attempt" -eq 3 ]; then
-              echo "Search index clone failed after three attempts" >&2
-              exit 1
-            fi
-            sleep "$attempt"
-          done
-          
-          # Compress the searchindex file
-          python3 /tmp/build_compact_search_index.py "$ASSET" "$COMPACT_ASSET"
-          gzip -9 -k -f "$ASSET"
-          gzip -9 -k -f "$COMPACT_ASSET"
-          
-          # Show compression stats
-          ORIGINAL_SIZE=$(wc -c < "$ASSET")
-          COMPRESSED_SIZE=$(wc -c < "${ASSET}.gz")
-          RATIO=$(awk "BEGIN {printf \"%.1f\", ($COMPRESSED_SIZE / $ORIGINAL_SIZE) * 100}")
-          echo "Compression: ${ORIGINAL_SIZE} bytes -> ${COMPRESSED_SIZE} bytes (${RATIO}%)"
-          
-          # XOR encrypt the compressed file
-          KEY='Prevent_Online_AVs_From_Flagging_HackTricks_Search_Gzip_As_Malicious_394h7gt8rf9u3rf9g'
-          cat > /tmp/xor_encrypt.py << 'EOF'
-          import sys
-          key = sys.argv[1]
-          input_file = sys.argv[2]
-          output_file = sys.argv[3]
-          with open(input_file, 'rb') as f:
-              data = f.read()
-          key_bytes = key.encode('utf-8')
-          encrypted = bytearray(len(data))
-          for i in range(len(data)):
-              encrypted[i] = data[i] ^ key_bytes[i % len(key_bytes)]
-          with open(output_file, 'wb') as f:
-              f.write(encrypted)
-          print(f"Encrypted: {len(data)} bytes")
-          EOF
-          python3 /tmp/xor_encrypt.py "$KEY" "${ASSET}.gz" "${ASSET}.gz.enc"
-          python3 /tmp/xor_encrypt.py "$KEY" "${COMPACT_ASSET}.gz" "${COMPACT_ASSET}.gz.enc"
-          
-          # Copy ONLY the encrypted .gz version to the searchindex repo (no uncompressed .js)
-          cp "${ASSET}.gz.enc" "/tmp/searchindex-repo/${FILENAME}.gz"
-          cp "${COMPACT_ASSET}.gz.enc" "/tmp/searchindex-repo/${COMPACT_FILENAME}.gz"
-          
-          # Commit and push. Every attempt rebuilds the commit on the latest remote
-          # master, so concurrent writers and orphan resets by build_master.yml are
-          # harmless. GitHub sometimes rejects packs for a few minutes
-          # ("remote unpack failed: index-pack failed"), so back off with jitter
-          # instead of burning every attempt in a couple of minutes.
-          cd /tmp/searchindex-repo
-          git config user.name "GitHub Actions"
-          git config user.email "github-actions@github.com"
-
-          publish_attempt() {
-            git fetch --depth 1 origin master || return 1
-            git checkout -q -f -B master FETCH_HEAD || return 1
-            cp "${GITHUB_WORKSPACE}/${ASSET}.gz.enc" "${FILENAME}.gz"
-            cp "${COMPACT_ASSET}.gz.enc" "${COMPACT_FILENAME}.gz"
-            git add "${FILENAME}.gz" "${COMPACT_FILENAME}.gz"
-            if git diff --staged --quiet; then
-              echo "No changes to commit"
-              return 0
-            fi
-            git commit -q -m "Update ${FILENAME} from ${GITHUB_REPOSITORY#*/} build" || return 1
-            git push origin master:master
-          }
-
-          MAX_RETRIES=20
-          for ((attempt = 1; attempt <= MAX_RETRIES; attempt++)); do
-            echo "Push attempt ${attempt}/${MAX_RETRIES}"
-            if publish_attempt; then
-              echo "Search index published on attempt ${attempt}"
-              break
-            fi
-            if [ "$attempt" -eq "$MAX_RETRIES" ]; then
-              echo "Failed to push after ${MAX_RETRIES} attempts" >&2
-              exit 1
-            fi
-            delay=$(( 5 * (1 << (attempt < 5 ? attempt - 1 : 4)) ))
-            delay=$(( (delay > 60 ? 60 : delay) + RANDOM % 10 ))
-            echo "Push failed; retrying from fresh remote state in ${delay}s"
-            sleep "$delay"
-          done
-
       # Login in AWS
       - name: Configure AWS credentials using OIDC
         uses: aws-actions/configure-aws-credentials@v6
@@ -1206,6 +1095,74 @@ jobs:
           aws s3 sync ./book "s3://hacktricks-wiki/$BRANCH" --delete
           bash /tmp/upload_immutable_images.sh hacktricks-wiki "$BRANCH"
           echo "Sync completed"
+
+      # Publish the pages first: a busy search index repository must not keep
+      # validated pages out of production.
+      - name: Push search index to hacktricks-searchindex repo
+        if: ${{ !inputs.retry_only && !inputs.navigation_only && !inputs.landing_only && !inputs.faq_only && !inputs.welcome_only }}
+        shell: bash
+        env:
+          PAT_TOKEN: ${{ secrets.PAT_TOKEN }}
+        run: |
+          set -euo pipefail
+          python /tmp/translation_backlog.py verify-publish-revision --language "$BRANCH"
+
+          ASSET="book/searchindex.js"
+          COMPACT_ASSET="/tmp/searchindex-v2.json"
+          TARGET_REPO="HackTricks-wiki/hacktricks-searchindex"
+          FILENAME="searchindex-${BRANCH}.js"
+          COMPACT_FILENAME="searchindex-v2-${BRANCH}.json"
+
+          if [ ! -f "$ASSET" ]; then
+            echo "Expected $ASSET to exist after build" >&2
+            exit 1
+          fi
+
+          TOKEN="${PAT_TOKEN}"
+          if [ -z "$TOKEN" ]; then
+            echo "No PAT_TOKEN available" >&2
+            exit 1
+          fi
+
+          # Compress the searchindex file
+          python3 /tmp/build_compact_search_index.py "$ASSET" "$COMPACT_ASSET"
+          gzip -9 -k -f "$ASSET"
+          gzip -9 -k -f "$COMPACT_ASSET"
+          
+          # Show compression stats
+          ORIGINAL_SIZE=$(wc -c < "$ASSET")
+          COMPRESSED_SIZE=$(wc -c < "${ASSET}.gz")
+          RATIO=$(awk "BEGIN {printf \"%.1f\", ($COMPRESSED_SIZE / $ORIGINAL_SIZE) * 100}")
+          echo "Compression: ${ORIGINAL_SIZE} bytes -> ${COMPRESSED_SIZE} bytes (${RATIO}%)"
+          
+          # XOR encrypt the compressed file
+          KEY='Prevent_Online_AVs_From_Flagging_HackTricks_Search_Gzip_As_Malicious_394h7gt8rf9u3rf9g'
+          cat > /tmp/xor_encrypt.py << 'EOF'
+          import sys
+          key = sys.argv[1]
+          input_file = sys.argv[2]
+          output_file = sys.argv[3]
+          with open(input_file, 'rb') as f:
+              data = f.read()
+          key_bytes = key.encode('utf-8')
+          encrypted = bytearray(len(data))
+          for i in range(len(data)):
+              encrypted[i] = data[i] ^ key_bytes[i % len(key_bytes)]
+          with open(output_file, 'wb') as f:
+              f.write(encrypted)
+          print(f"Encrypted: {len(data)} bytes")
+          EOF
+          python3 /tmp/xor_encrypt.py "$KEY" "${ASSET}.gz" "${ASSET}.gz.enc"
+          python3 /tmp/xor_encrypt.py "$KEY" "${COMPACT_ASSET}.gz" "${COMPACT_ASSET}.gz.enc"
+          
+          # Many jobs of both books push to this repository at the same time.
+          # The script only replaces this job's files and never overwrites a
+          # newer push; see scripts/publish_search_index.py.
+          python3 /tmp/publish_search_index.py \
+            --repo "https://x-access-token:${TOKEN}@github.com/${TARGET_REPO}.git" \
+            --file "${ASSET}.gz.enc=${FILENAME}.gz" \
+            --file "${COMPACT_ASSET}.gz.enc=${COMPACT_FILENAME}.gz" \
+            --message "Update ${FILENAME} from hacktricks build"
 
       # A completed chapter retry can redeploy its draft when that run is rerun.
       - name: Save validated translation drafts for a rerun
