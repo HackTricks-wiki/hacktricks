@@ -12,6 +12,7 @@
     "src/pentesting-web/hacking-with-cookies/README.md": "70b80f16d658ab35b544ca49d7cd1010a4a47bfb",
     "src/pentesting-web/websocket-attacks.md": "150f2e8c58a7c5d1aa3bd5937a8c171b0b13fe90",
     "src/pentesting-web/xss-cross-site-scripting/dom-clobbering.md": "152673bdd878d0b0bdc806c120d92ae48f357e67",
+    "src/windows-hardening/active-directory-methodology/README.md": "ecad1be3c11ea45269f661751865200ca98d3851",
     "src/windows-hardening/active-directory-methodology/printnightmare.md": "89e3a89707ba2b6b95cf722f8bed678d333d1a08",
     "src/windows-hardening/av-bypass.md": "383066f66f82595bdcaf8e9f031f96af578f6cc8",
     "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "3ad6cbd2e11b81bf90c7b3283216303c4c6459a9"

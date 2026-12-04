@@ -1056,11 +1056,11 @@ Ikiwa unataka kugundua mbinu za kawaida za AD, **usitegemee tu vielelezo vinavyo
 - **Bättre som korrelations-/poängsättningsfunktioner**:
   - Glesa eller duplicerade Kerberos-etyplistor, ovanliga eller saknade `PA-DATA`, eller en ordning på etyper i TGS-REQ som skiljer sig från inbyggda Windows
   - NTLM Type 1-meddelanden utan versionsinformation eller Type 3-meddelanden med null-värden för värdnamn
-  - Rå NTLMSSP som transporteras i DCE/RPC i stället för SPNEGO, saknade verifieringssläpvagnar för DCE/RPC eller avvikelser mellan SPNEGO- och Kerberos-OID:er
+  - NTLMSSP ghafi iliyobebwa ndani ya DCE/RPC badala ya SPNEGO, kukosekana kwa viambatisho vya uthibitishaji vya DCE/RPC, au kutolingana kwa OID za SPNEGO/Kerberos
   - Flera av dessa egenskaper från samma värd/användare/session/tidsfönster är betydligt starkare än ett enskilt svagt fält
 - **Använd som berikning, inte som fristående aviseringar**:
   - Standardfilnamn, utdatavägar, slumpmässiga tjänstenamn, tillfälliga batchnamn, standardnamn för datorkonton och verktygsspecifika HTTP-/WebDAV-/RDP-/MSSQL-strängar
-  - Dessa är enkla för operatörer att ändra och används bäst för att förklara varför ett kluster över flera protokoll är misstänkt
+  - Hivi ni rahisi kwa waendeshaji kuvibadilisha na vinafaa zaidi kutumiwa kueleza kwa nini kundi linalovuka itifaki linatia shaka
 - **Driftsanteckningar**:
   - Vissa av dessa signaler kräver dekrypterad trafik, [PCAP-/Zeek-tolkning](../../generic-methodologies-and-resources/basic-forensic-methodology/pcap-inspection/README.md), ETW eller insyn på tjänstesidan
   - Validera mot Samba-/Linux-klienter, apparater och äldre programvara innan de omvandlas till aviseringar
@@ -1068,14 +1068,14 @@ Ikiwa unataka kugundua mbinu za kawaida za AD, **usitegemee tu vielelezo vinavyo
 
 ### <span class="translation-source-anchor" id="implementing-deception-techniques"></span>**Implementera vilseledningstekniker**
 
-- Att implementera vilseledning innebär att sätta ut fällor, till exempel lockanvändare eller lockdatorer, med egenskaper som lösenord som inte upphör att gälla eller konton som markerats som betrodda för delegering. En detaljerad metod omfattar att skapa användare med särskilda rättigheter eller lägga till dem i grupper med höga behörigheter.<sup>[[2]](#references)</sup>
+- Utekelezaji wa udanganyifu unahusisha kuweka mitego, kama vile watumiaji au kompyuta za chambo, zenye sifa kama vile manenosiri yasiyoisha muda wake au zilizowekwa kuwa Trusted for Delegation. Mbinu ya kina inajumuisha kuunda watumiaji wenye ruhusa mahususi au kuwaongeza kwenye makundi yenye mamlaka ya juu.<sup>[[2]](#references)</sup>
 - Ett praktiskt exempel är att använda verktyg som: `Create-DecoyUser -UserFirstName user -UserLastName manager-uncommon -Password Pass@123 | DeployUserDeception -UserFlag PasswordNeverExpires -GUID d07da11f-8a3d-42b6-b0aa-76c962be719a -Verbose`
 - Mer information om hur du distribuerar vilseledningstekniker finns på [Deploy-Deception på GitHub](https://github.com/samratashok/Deploy-Deception).
 
 ### <span class="translation-source-anchor" id="identifying-deception"></span>**Identifiera vilseledning**
 
 - **För användarobjekt**: Misstänkta tecken är atypiskt ObjectSID, få inloggningar, skapandedatum och lågt antal felaktiga lösenord.
-- **Allmänna indikatorer**: Genom att jämföra attribut hos möjliga lockobjekt med äkta objekt kan avvikelser upptäckas. Verktyg som [HoneypotBuster](https://github.com/JavelinNetworks/HoneypotBuster) kan hjälpa till att identifiera sådan vilseledning.
+- **Viashiria vya Jumla**: Kulinganisha sifa za vitu vinavyoweza kuwa vya chambo na sifa za vitu halisi kunaweza kufichua kutolingana. Zana kama vile [HoneypotBuster](https://github.com/JavelinNetworks/HoneypotBuster) zinaweza kusaidia kutambua udanganyifu kama huo.
 
 ### <span class="translation-source-anchor" id="bypassing-detection-systems"></span>**Runda detektionssystem**
 
