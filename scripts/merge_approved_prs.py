@@ -3,6 +3,7 @@
 
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -15,6 +16,14 @@ TRANSLATOR_WAITING_STATUSES = ("queued", "waiting", "pending", "requested")
 # A skipped job is a job whose condition did not apply to this PR, and a
 # neutral check reports information only. Every other conclusion blocks.
 PASSING_CONCLUSIONS = ("success", "skipped", "neutral")
+# The translator workflow validates PRs that touch its pull_request paths.
+# Its check run can appear a few seconds after a push, so for those PRs the
+# merger waits for it by name instead of trusting the checks that exist.
+VALIDATOR_WORKFLOW = Path(__file__).resolve().parents[1] / ".github" / "workflows" / "translate_all.yml"
+VALIDATOR_CHECK = "Validate translation tools"
+VALIDATOR_BASE = "master"
+# GitHub lists at most 3000 changed files for a PR.
+MAX_LISTED_FILES = 3000
 
 
 def is_merge_comment(comment):
@@ -113,7 +122,71 @@ def translator_has_capacity(repo):
     return True
 
 
-def head_checks_pass(repo, head_sha):
+def pull_request_paths(workflow_text):
+    """Return the pull_request path filters of a workflow file."""
+    paths = []
+    in_trigger = in_paths = False
+    for line in workflow_text.splitlines():
+        if re.fullmatch(r"  pull_request:\s*", line):
+            in_trigger = True
+            continue
+        if not in_trigger:
+            continue
+        if re.match(r"  \S", line) or re.match(r"\S", line):
+            break
+        if re.fullmatch(r"    paths:\s*", line):
+            in_paths = True
+            continue
+        if in_paths:
+            item = re.fullmatch(r"\s+- (['\"]?)(.+?)\1\s*", line)
+            if item:
+                paths.append(item.group(2))
+            elif line.strip() and not line.strip().startswith("#"):
+                in_paths = False
+    if not paths:
+        raise RuntimeError("Cannot read the pull_request paths of the translator workflow")
+    return paths
+
+
+def glob_regex(pattern):
+    """Translate a GitHub Actions path filter into a regular expression."""
+    parts = re.split(r"(\*\*/?|\*|\?)", pattern)
+    table = {"**/": "(?:.*/)?", "**": ".*", "*": "[^/]*", "?": "[^/]"}
+    return re.compile("".join(table.get(part, re.escape(part)) for part in parts) + r"\Z")
+
+
+def paths_match(filters, names):
+    """Return True when GitHub would start the workflow for these changed files."""
+    for name in names:
+        matched = False
+        for pattern in filters:
+            negated = pattern.startswith("!")
+            if glob_regex(pattern[1:] if negated else pattern).match(name):
+                matched = not negated
+        if matched:
+            return True
+    return False
+
+
+def required_checks(repo, number, base_ref):
+    """Name the checks that must pass because the PR's files start them."""
+    if base_ref != VALIDATOR_BASE:
+        return ()
+    files = api_items(f"repos/{repo}/pulls/{number}/files?per_page=100")
+    if len(files) >= MAX_LISTED_FILES:
+        return (VALIDATOR_CHECK,)
+    names = []
+    for item in files:
+        if not isinstance(item, dict) or not isinstance(item.get("filename"), str):
+            raise RuntimeError("Expected changed files in GitHub API results")
+        names.append(item["filename"])
+        if isinstance(item.get("previous_filename"), str):
+            names.append(item["previous_filename"])
+    filters = pull_request_paths(VALIDATOR_WORKFLOW.read_text(encoding="utf-8"))
+    return (VALIDATOR_CHECK,) if paths_match(filters, names) else ()
+
+
+def head_checks_pass(repo, head_sha, required=()):
     """Allow a merge only when every check on the exact head commit passed.
 
     A "merge" comment can arrive before the checks of a new push finish, so
@@ -148,6 +221,11 @@ def head_checks_pass(repo, head_sha):
         return False
     if not any(run.get("conclusion") == "success" for run in runs):
         print(f"No successful check on {head_sha[:12]} yet; deferring merge.", flush=True)
+        return False
+    succeeded = {run.get("name") for run in runs if run.get("conclusion") == "success"}
+    missing = [name for name in required if name not in succeeded]
+    if missing:
+        print(f"Required check not reported as successful on {head_sha[:12]}: {', '.join(missing)}; deferring merge.", flush=True)
         return False
     return True
 
@@ -211,8 +289,9 @@ def merge_approved(repo, max_merges=1, target_number=None):
         if details["mergeable"] == "UNKNOWN":
             print(f"GitHub has not calculated PR #{number}'s mergeability; checking with the server-side merge operation.", flush=True)
         try:
-            checks_pass = head_checks_pass(repo, details["headRefOid"])
-        except RuntimeError as error:
+            required = required_checks(repo, number, (pr.get("base") or {}).get("ref", VALIDATOR_BASE))
+            checks_pass = head_checks_pass(repo, details["headRefOid"], required)
+        except (RuntimeError, OSError) as error:
             print(f"Cannot verify PR #{number}'s checks; deferring merge: {error}", flush=True)
             continue
         if not checks_pass:
