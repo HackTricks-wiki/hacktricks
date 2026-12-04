@@ -121,8 +121,8 @@
   - [Pyscript](generic-methodologies-and-resources/python/pyscript.md)
   - [Webanfragen](generic-methodologies-and-resources/python/web-requests.md)
   - [Python-Grundlagen](generic-methodologies-and-resources/python/basic-python.md)
-- [Seitenkanalangriffe auf Messaging-Protokolle](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
-  - [WhatsApp-Prekey-Bundle-Seitenkanal](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
+- [E2EE-Messenger-Seitenkanäle beim Timing von Zustellbestätigungen](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
+- [WhatsApp-Seitenkanal beim Auffüllen des Prekey-Bundles](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
 - [Bedrohungsmodellierung](generic-methodologies-and-resources/threat-modeling.md)
 - [Lua-Sandbox-Ausbruch](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
