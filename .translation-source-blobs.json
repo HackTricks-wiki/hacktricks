@@ -2,6 +2,7 @@
   "assumed_baseline": "8481cea2a23b5c7f8eaec13775164aee08e2db00",
   "schema": 1,
   "segment_outputs": {
+    "src/AI/AI-Models-RCE.md": "1c805f9659040d250e7b98d5695e265fd08723bc",
     "src/binary-exploitation/format-strings/format-strings-arbitrary-read-example.md": "7c1dff736c67f2c761f1824cf0e6c6b6923ef51a",
     "src/generic-methodologies-and-resources/python/bypass-python-sandboxes/reportlab-xhtml2pdf-triple-brackets-expression-evaluation-rce-cve-2023-33733.md": "8f74679cdf6d863d8a616311cd8f0ee058fa3f23",
     "src/hardware-physical-access/radio-hacking/pentesting-ble-bluetooth-low-energy.md": "0b4553995ec20055d2d8e6bf94288785cfa18d4f",
@@ -9,13 +10,16 @@
     "src/pentesting-web/deserialization/java-hessian-burlap-amf-deserialization.md": "85d6a87dee85b73bdb3f78c84e48fdb40481bf2a",
     "src/pentesting-web/websocket-attacks.md": "150f2e8c58a7c5d1aa3bd5937a8c171b0b13fe90",
     "src/pentesting-web/xss-cross-site-scripting/dom-clobbering.md": "152673bdd878d0b0bdc806c120d92ae48f357e67",
-    "src/windows-hardening/av-bypass.md": "383066f66f82595bdcaf8e9f031f96af578f6cc8"
+    "src/windows-hardening/active-directory-methodology/printnightmare.md": "89e3a89707ba2b6b95cf722f8bed678d333d1a08",
+    "src/windows-hardening/av-bypass.md": "383066f66f82595bdcaf8e9f031f96af578f6cc8",
+    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "3ad6cbd2e11b81bf90c7b3283216303c4c6459a9"
   },
   "sources": {
     "src/AI/AI-Assisted-Fuzzing-and-Vulnerability-Discovery.md": "e088d1d16edcd920fb697d875d02972fd2d4af9b",
     "src/AI/AI-Deep-Learning.md": "1f64791f6815873f1399b31f7054345131136bbd",
     "src/AI/AI-Exposed-Self-Hosted-AI-Services.md": "2df992d53aa9238623a3c0773e4f41e22dfe1bb0",
     "src/AI/AI-MCP-Servers.md": "ef4b0305aae05685996d5bf75fd523d1e8b6e372",
+    "src/AI/AI-Models-RCE.md": "6132218c1ba992c6782024fdfceda0dcaaabaf88",
     "src/AI/AI-Prompts.md": "850900eddbd58bd19af017b62488d3369c92ac67",
     "src/AI/AI-Reinforcement-Learning-Algorithms.md": "efad8d208faaa047170ae1d9a1387246445a26db",
     "src/AI/AI-Supervised-Learning-Algorithms.md": "38f08759a5aed06421cfb5c1136541da183c9012",
@@ -707,6 +711,7 @@
     "src/windows-hardening/active-directory-methodology/ldap-signing-and-channel-binding.md": "443786597973e9fec68b25d8d60f2e293cd4f059",
     "src/windows-hardening/active-directory-methodology/over-pass-the-hash-pass-the-key.md": "a3890a21dbccb7416355bdc11c60f8158529ae7d",
     "src/windows-hardening/active-directory-methodology/password-spraying.md": "2fbd22192477f0c0da224c62e77217ef9e7abcf3",
+    "src/windows-hardening/active-directory-methodology/printnightmare.md": "191a75a4c3446bb1faa7402134e077787b8afb09",
     "src/windows-hardening/active-directory-methodology/privileged-groups-and-token-privileges.md": "c3c0e7c54dd6b707f944e77c05f54fb6c5d26af3",
     "src/windows-hardening/active-directory-methodology/rdp-sessions-abuse.md": "e57860cffc394386574809eab2509e77189e7620",
     "src/windows-hardening/active-directory-methodology/resource-based-constrained-delegation.md": "62dac461b83e00d4d09408642cdcb919572429a0",
@@ -748,6 +753,7 @@
     "src/windows-hardening/windows-local-privilege-escalation/local-ntlm-reflection-via-smb-arbitrary-port.md": "3fefdaa1057b307ada4008b7d26718218feb0f24",
     "src/windows-hardening/windows-local-privilege-escalation/named-pipe-client-impersonation.md": "01a20efcfcc48c258e6164c6de247403872baa21",
     "src/windows-hardening/windows-local-privilege-escalation/notepad-plus-plus-plugin-autoload-persistence.md": "2aa045610adfb76bf618e89addb59db6bf5b93e3",
+    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "71349a94de2a44fc96fd019a78b60d6c1aa63f35",
     "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-with-autorun-binaries.md": "fc549a4a4e0879833962bb43ba6dc064352147a3",
     "src/windows-hardening/windows-local-privilege-escalation/roguepotato-and-printspoofer.md": "0b24b51bb3967e924bd3a9e5b18c9e028fd1a4e2",
     "src/windows-hardening/windows-local-privilege-escalation/secure-desktop-accessibility-registry-propagation-regpwn.md": "d644adf7d999c79dd740b4587027dab45db68088",

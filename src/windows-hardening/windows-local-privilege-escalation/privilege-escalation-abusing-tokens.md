@@ -1,29 +1,29 @@
-# Kutumia Vibaya Tokens
+# <span class="translation-source-anchor" id="abusing-tokens"></span>Matumizi Mabaya ya Tokeni
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Tokens
+## <span class="translation-source-anchor" id="tokens"></span>Tokeni
 
-Ikiwa **hujui Windows Access Tokens ni nini**, soma ukurasa huu kabla ya kuendelea:
+Ikiwa **hujui Tokeni za Ufikiaji za Windows ni nini** , soma ukurasa huu kabla ya kuendelea:
 
 
 {{#ref}}
 access-tokens.md
 {{#endref}}
 
-**Unaweza kuongeza mapendeleo kwa kutumia vibaya tokens ambazo tayari unazo.**
+**Unaweza kuongeza marupurupu kwa kutumia vibaya tokeni ambazo tayari unazo.**
 
 ### SeImpersonatePrivilege
 
-Privilege hii huruhusu mchakato kujifanya (lakini si kuunda) tokeni unapoweza kupata handle ya tokeni hiyo. Tokeni yenye mapendeleo ya juu inaweza kupatikana kutoka kwa huduma ya Windows (DCOM) kwa kuishawishi kufanya uthibitishaji wa NTLM dhidi ya exploit, kisha kuwezesha utekelezaji wa mchakato wenye mapendeleo ya SYSTEM.<sup>[[2]](#references)</sup> Mbinu hii inaweza kutumiwa kupitia zana kama vile [JuicyPotato](https://github.com/ohpe/juicy-potato), [RogueWinRM](https://github.com/antonioCoco/RogueWinRM) (inayohitaji WinRM iwe imezimwa), [SweetPotato](https://github.com/CCob/SweetPotato), na [PrintSpoofer](https://github.com/itm4n/PrintSpoofer).
+Ruhusa hii huwezesha mchakato kujifanya kuwa tokeni nyingine (lakini si kuunda tokeni) unapoweza kupata kishikio cha tokeni hiyo. Tokeni yenye marupurupu inaweza kupatikana kutoka kwa huduma ya Windows (DCOM) kwa kuishawishi itekeleze uthibitishaji wa NTLM dhidi ya unyonyaji, na hivyo kuwezesha utekelezaji wa mchakato wenye marupurupu ya SYSTEM.<sup>[[2]](#references)</sup> Mbinu hii inaweza kutumiwa vibaya kwa kutumia zana kama vile [JuicyPotato](https://github.com/ohpe/juicy-potato), [RogueWinRM](https://github.com/antonioCoco/RogueWinRM) (ambayo inahitaji WinRM izimwe), [SweetPotato](https://github.com/CCob/SweetPotato), na [PrintSpoofer](https://github.com/itm4n/PrintSpoofer).
 
-Programu ya wavuti inayopatikana kupitia loopback pekee inaweza kutoa njia tofauti ya kushawishi ombi ikiwa mtumiaji wa ndani anaweza kufikia endpoint iliyothibitishwa inayotuma ombi kwa URL iliyochaguliwa na mpigaji chini ya utambulisho wenye mapendeleo ya juu. Kagua ruhusa za endpoint na vizuizi vya URL, utambulisho halisi wa mteja anayetuma ombi la nje na tabia yake ya uthibitishaji, na ikiwa mteja huyo anaweza kufikia listener inayodhibitiwa na mtumiaji mwenye mapendeleo ya chini. `SeImpersonatePrivilege` iliyowezeshwa, listener ya IIS, au parameta ya kuchukua URL pekee havithibitishi kuwepo kwa tokeni yenye mapendeleo ya juu au njia ya kuongeza mapendeleo. Fanya ukaguzi huu bila kutuma ombi; usitume maombi ya kushawishi wakati wa uchunguzi. Rejelea nyaraka za Microsoft kuhusu [client impersonation](https://learn.microsoft.com/en-us/windows/win32/secauthz/client-impersonation) na [IIS application-pool identity](https://learn.microsoft.com/en-us/iis/manage/configuring-security/application-pool-identities).
+Programu ya wavuti inayopatikana kupitia loopback pekee inaweza kuwa kidokezo tofauti cha kulazimisha uthibitishaji ikiwa mtumiaji wa ndani anaweza kufikia endpoint iliyothibitishwa inayotuma ombi kwa URL iliyochaguliwa na mpigaji, kwa kutumia utambulisho wenye marupurupu zaidi. Kagua uidhinishaji wa endpoint na vizuizi vya URL, utambulisho halisi wa mteja anayetuma ombi na tabia yake ya uthibitishaji, na ikiwa mteja huyo anaweza kufikia kisikilizaji kinachodhibitiwa na mtumiaji mwenye marupurupu ya chini. Kuwashwa kwa `SeImpersonatePrivilege`, kisikilizaji cha IIS, au kigezo cha kuleta URL pekee hakuthibitishi kuwepo kwa tokeni yenye marupurupu au njia ya kuongeza marupurupu. Fanya ukaguzi huu bila kuingilia; usitume maombi ya kulazimisha uthibitishaji wakati wa kuorodhesha. Tazama nyaraka za Microsoft kuhusu [kujifanya kuwa mteja](https://learn.microsoft.com/en-us/windows/win32/secauthz/client-impersonation) na [utambulisho wa kundi la programu la IIS](https://learn.microsoft.com/en-us/iis/manage/configuring-security/application-pool-identities).
 
-Vidokezo vya sasa kwa waendeshaji:
+Vidokezo vya kisasa kwa waendeshaji:
 
-- **JuicyPotato ni ya zamani**: kwenye Windows 10 1809+/Server 2019+, pendelea **GodPotato**, **SigmaPotato**, **PrintNotifyPotato**, **RoguePotato**, **SharpEfsPotato/EfsPotato**, au **PrintSpoofer**, kutegemea ni uso gani wa RPC/COM ambao bado unaweza kufikiwa.
-- Ikiwa umeingilia huduma inayoendeshwa kama **`LOCAL SERVICE`** au **`NETWORK SERVICE`**, na `whoami /priv` inaonyesha **filtered token** isiyo na `SeImpersonatePrivilege`/`SeAssignPrimaryTokenPrivilege`, rejesha kwanza **seti chaguomsingi ya mapendeleo** ya akaunti hiyo (kwa mfano, kwa kutumia **FullPowers**) kisha ujaribu tena familia ya potato.<sup>[[3]](#references)</sup>
-- Baadhi ya fork mpya ni rahisi zaidi kwa waendeshaji kutumia kuliko zana asilia. Kwa mfano, **SigmaPotato** huongeza utekelezaji wa reflection/in-memory na uoanifu na Windows za kisasa, huku **PrintNotifyPotato** ikitumia vibaya huduma ya PrintNotify COM na mara nyingi ikifaa wakati njia ya kawaida ya Spooler imezimwa.
+- **JuicyPotato ni ya zamani**: kwenye Windows 10 1809+/Server 2019+, pendelea **GodPotato**, **SigmaPotato**, **PrintNotifyPotato**, **RoguePotato**, **SharpEfsPotato/EfsPotato**, au **PrintSpoofer** , kutegemea ni kiolesura gani cha RPC/COM bado kinaweza kufikiwa.
+- Ikiwa ulivamia huduma inayoendeshwa kama **`LOCAL SERVICE`** au **`NETWORK SERVICE`** na `whoami /priv` inaonyesha **tokeni iliyochujwa** bila `SeImpersonatePrivilege`/`SeAssignPrimaryTokenPrivilege`, rejesha kwanza **seti chaguomsingi ya marupurupu** ya akaunti (kwa mfano kwa kutumia **FullPowers**) kisha ujaribu tena familia ya potato.<sup>[[3]](#references)</sup>
+- Baadhi ya matawi mapya zaidi ni rahisi zaidi kutumia kwa waendeshaji kuliko zana za awali. Kwa mfano, **SigmaPotato** huongeza utekelezaji wa ndani ya kumbukumbu na uoanifu na Windows za kisasa, huku **PrintNotifyPotato** ikitumia vibaya huduma ya COM ya PrintNotify na mara nyingi ikiwa na manufaa wakati njia ya kawaida ya Spooler imezimwa.
 
 ```cmd
 FullPowers.exe -c "cmd /c whoami /priv" -z
@@ -44,18 +44,18 @@ juicypotato.md
 
 ### SeAssignPrimaryPrivilege
 
-Ni sawa sana na **SeImpersonatePrivilege**; hutumia **mbinu ileile** kupata token yenye mamlaka ya juu.\
-Kisha, privilege hii huruhusu **kukabidhi token msingi** kwa process mpya/iliyosimamishwa. Ukiwa na token ya impersonation yenye mamlaka ya juu, unaweza kuunda token msingi (DuplicateTokenEx).\
-Ukiwa na token hiyo, unaweza kuunda **process mpya** kwa kutumia 'CreateProcessAsUser' au kuunda process iliyosimamishwa na **kuweka token** (kwa kawaida, huwezi kubadilisha token msingi ya process inayoendeshwa).<sup>[[2]](#references)</sup>
+Inafanana sana na **SeImpersonatePrivilege**; itatumia **mbinu ileile** kupata tokeni yenye marupurupu.\
+Kisha, ruhusa hii huwezesha **kukabidhi tokeni ya msingi** kwa mchakato mpya/uliosimamishwa. Ukiwa na tokeni ya kuiga yenye marupurupu, unaweza kutoa tokeni ya msingi (DuplicateTokenEx).\
+Ukiwa na tokeni, unaweza kuunda **mchakato mpya** kwa kutumia 'CreateProcessAsUser' au kuunda mchakato uliosimamishwa na **kuweka tokeni** (kwa ujumla, huwezi kurekebisha tokeni msingi ya mchakato unaoendelea).<sup>[[2]](#references)</sup>
 
 ### SeTcbPrivilege
 
-Ikiwa token hii imewezeshwa, unaweza kutumia **KERB_S4U_LOGON** kupata **token ya impersonation** ya mtumiaji mwingine yeyote bila kujua credentials zake, **kuongeza group yoyote** (admins) kwenye token, kuweka **integrity level** ya token kuwa "**medium**", na kukabidhi token hii kwa **thread ya sasa** (SetThreadToken).<sup>[[2]](#references)</sup>
+Ukiwasha tokeni hii, unaweza kutumia **KERB_S4U_LOGON** kupata **tokeni ya uigaji** ya mtumiaji mwingine yeyote bila kujua vitambulisho vyake, **kuongeza kikundi chochote** (wasimamizi) kwenye tokeni, kuweka **kiwango cha uadilifu** cha tokeni kuwa "**wastani**", na kukabidhi tokeni hii kwa **thread ya sasa** (SetThreadToken).<sup>[[2]](#references)</sup>
 
 ### SeBackupPrivilege
 
-Privilege hii husababisha mfumo **kutoa ruhusa zote za kusoma** faili yoyote (kwa shughuli za kusoma pekee). Hutumika **kusoma password hashes za akaunti za Administrator wa ndani** kutoka kwenye registry. Baada ya hapo, zana kama "**psexec**" au "**wmiexec**" zinaweza kutumiwa pamoja na hash (mbinu ya Pass-the-Hash). Hata hivyo, mbinu hii hushindwa katika hali mbili: akaunti ya Local Administrator ikiwa imezimwa, au sera ikiondoa haki za usimamizi kwa Local Administrators wanaounganisha kwa mbali.<sup>[[2]](#references)</sup>\
-Kwa vitendo, utaratibu wa ndani unaotegemeka zaidi kwa kawaida ni **VSS + `robocopy /b`**: tengeneza/onyesha shadow copy, kisha nakili `SAM`/`SYSTEM` au `NTDS.dit` katika **backup mode**, ambayo hupita ACL za faili.<sup>[[4]](#references)</sup>
+Kwa kutumia ruhusa hii, mfumo husababisha **ruhusa zote za kusoma kutolewa** kwa faili yoyote (zinazohusu shughuli za kusoma pekee). Hutumika **kusoma heshi za nywila za akaunti za Msimamizi wa ndani** kutoka kwenye sajili, kisha zana kama vile "**psexec**" au "**wmiexec**" zinaweza kutumiwa pamoja na heshi hiyo (mbinu ya Pass-the-Hash). Hata hivyo, mbinu hii hushindwa katika hali mbili: akaunti ya Msimamizi wa Ndani ikiwa imezimwa, au ikiwa kuna sera inayoondoa haki za usimamizi kwa Wasimamizi wa Ndani wanaounganisha kwa mbali.<sup>[[2]](#references)</sup>\
+Kwa vitendo, utaratibu wa ndani unaotegemewa zaidi kwa kawaida ni **VSS + `robocopy /b`**: tengeneza/onyesha nakala ya kivuli, kisha nakili `SAM`/`SYSTEM` au `NTDS.dit` katika **hali ya kuhifadhi nakala**, ambayo hukwepa ACL za faili.<sup>[[4]](#references)</sup>
 
 ```cmd
 :: shadow.txt
@@ -70,12 +70,13 @@ robocopy /b z:\Windows\System32\Config C:\temp SAM SYSTEM SECURITY
 robocopy /b z:\Windows\NTDS C:\temp ntds.dit
 ```
 
-Unaweza **kutumia vibaya privilege hii** kwa kutumia:
+Unaweza **kutumia vibaya ruhusa hii** kwa:
 
 - [https://github.com/Hackplayers/PsCabesha-tools/blob/master/Privesc/Acl-FullControl.ps1](https://github.com/Hackplayers/PsCabesha-tools/blob/master/Privesc/Acl-FullControl.ps1)
 - [https://github.com/giuliano108/SeBackupPrivilege/tree/master/SeBackupPrivilegeCmdLets/bin/Debug](https://github.com/giuliano108/SeBackupPrivilege/tree/master/SeBackupPrivilegeCmdLets/bin/Debug)
 - kumfuata **IppSec** katika [https://www.youtube.com/watch?v=IfCysW0Od8w\&t=2610\&ab_channel=IppSec](https://www.youtube.com/watch?v=IfCysW0Od8w&t=2610&ab_channel=IppSec)
-- Au kama ilivyoelezwa katika sehemu ya **kuongeza privileges kwa kutumia Backup Operators** ya:
+- Au kama ilivyoelezwa katika sehemu ya **kuongeza marupurupu kwa kutumia Backup Operators** ya:
+
 
 {{#ref}}
 ../active-directory-methodology/privileged-groups-and-token-privileges.md
@@ -83,34 +84,34 @@ Unaweza **kutumia vibaya privilege hii** kwa kutumia:
 
 ### SeRestorePrivilege
 
-Privilege hii hutoa ruhusa ya **kuandika** kwenye faili yoyote ya mfumo, bila kujali Access Control List (ACL) ya faili. Hii hufungua uwezekano mwingi wa kuongeza privileges, ikiwemo uwezo wa **kurekebisha services**, kufanya DLL Hijacking, na kuweka **debuggers** kupitia Image File Execution Options, miongoni mwa mbinu nyingine.<sup>[[2]](#references)</sup>
+Ruhusa hii hutoa **ufikiaji wa kuandika** kwenye faili yoyote ya mfumo, bila kujali Orodha ya Udhibiti wa Ufikiaji (ACL) ya faili hiyo. Hufungua uwezekano mwingi wa kuongeza marupurupu, ikiwemo uwezo wa **kurekebisha huduma**, kutekeleza utekaji wa DLL, na kuweka **vitatuzi** kupitia Chaguo za Utekelezaji wa Faili za Picha, pamoja na mbinu nyingine nyingi.<sup>[[2]](#references)</sup>
 
 ### SeCreateTokenPrivilege
 
-SeCreateTokenPrivilege ni ruhusa yenye nguvu, inayofaa hasa mtumiaji anapoweza kuiga tokens, lakini pia inaweza kutumika bila SeImpersonatePrivilege. Uwezo huu hutegemea kuweza kuiga token inayomwakilisha mtumiaji huyo huyo na ambayo integrity level yake haizidi ile ya process ya sasa.<sup>[[2]](#references)</sup>
+SeCreateTokenPrivilege ni ruhusa yenye nguvu, inayofaa hasa mtumiaji anapoweza kuiga tokeni, lakini pia inafaa hata bila SeImpersonatePrivilege. Uwezo huu hutegemea uwezo wa kuiga tokeni inayowakilisha mtumiaji yuleyule na ambayo kiwango chake cha uadilifu hakizidi kile cha mchakato wa sasa.<sup>[[2]](#references)</sup>
 
 **Mambo Muhimu:**
 
-- **Kuiga bila SeImpersonatePrivilege:** Inawezekana kutumia SeCreateTokenPrivilege kupata EoP kwa kuiga tokens chini ya masharti maalum.
-- **Masharti ya kuiga Token:** Ili kuiga token kwa mafanikio, lazima iwe ya mtumiaji huyo huyo na integrity level yake iwe sawa au chini ya integrity level ya process inayojaribu kuiiga.
-- **Kuunda na Kurekebisha Impersonation Tokens:** Watumiaji wanaweza kuunda impersonation token na kuiboresha kwa kuongeza SID (Security Identifier) ya kundi lenye privileges.
+- **Kuiga bila SeImpersonatePrivilege:** Inawezekana kutumia SeCreateTokenPrivilege kupata EoP kwa kuiga tokeni katika hali mahususi.
+- **Masharti ya kuiga tokeni:** Ili uigaji ufanikiwe, tokeni lengwa lazima iwe ya mtumiaji yuleyule na iwe na kiwango cha uadilifu kilicho sawa au cha chini kuliko kiwango cha uadilifu cha mchakato unaojaribu kuiiga.
+- **Kuunda na kurekebisha tokeni za uigaji:** Watumiaji wanaweza kuunda tokeni ya uigaji na kuiboresha kwa kuongeza SID (Kitambulisho cha Usalama) cha kikundi chenye marupurupu.
 
 ### SeLoadDriverPrivilege
 
-Privilege hii huruhusu process **kupakia na kuondoa device drivers** kwa kuunda ingizo la registry lenye thamani maalum za `ImagePath` na `Type`. Kwa kuwa ruhusa ya moja kwa moja ya kuandika kwenye `HKLM` (HKEY_LOCAL_MACHINE) imezuiwa, badala yake unaweza kutumia `HKCU` (HKEY_CURRENT_USER). Hata hivyo, njia maalum inahitajika ili kernel itambue ingizo la `HKCU` kama usanidi wa driver.<sup>[[2]](#references)</sup>
+Ruhusa hii huwezesha mchakato **kupakia na kupakua viendeshi vya vifaa** kwa kuunda ingizo la sajili lenye thamani mahususi za `ImagePath` na `Type`. Kwa kuwa ufikiaji wa moja kwa moja wa kuandika kwenye `HKLM` (HKEY_LOCAL_MACHINE) umezuiwa, `HKCU` (HKEY_CURRENT_USER) inaweza kutumika badala yake. Hata hivyo, njia mahususi inahitajika ili ingizo la `HKCU` litambuliwe na kernel kama usanidi wa kiendeshi.<sup>[[2]](#references)</sup>
 
-Matumizi ya kisasa ya mashambulizi kwa kawaida ni **BYOVD** (bring your own vulnerable driver): pakia kernel driver **iliyosainiwa lakini iliyo hatarini**, kisha utumie IOCTLs zake kuzima ulinzi au kupata utekelezaji wa msimbo wa kernel. Kumbuka kuwa kwenye matoleo mapya ya Windows 11/Server, **Microsoft vulnerable driver blocklist** na/au **HVCI/Memory Integrity** mara nyingi huzuia mashambulizi ya zamani yaliyowekwa wazi, hivyo mifano ya kawaida ya mtindo wa `szkg64.sys` si ya kutegemewa kila mahali tena.
+Matumizi ya kisasa ya kiudhalilishaji kwa kawaida ni **BYOVD** (leta kiendeshi chako chenye udhaifu): pakia kiendeshi cha kernel **kilichotiwa saini lakini chenye udhaifu** , kisha utumie IOCTL zake kuzima ulinzi au kuruka hadi utekelezaji wa msimbo wa kernel. Kumbuka kwamba katika matoleo ya hivi karibuni ya Windows 11/Server, **orodha ya Microsoft ya kuzuia viendeshi vyenye udhaifu** na/au **HVCI/Memory Integrity** mara nyingi huvuruga minyororo ya zamani iliyochapishwa hadharani; kwa hiyo mifano ya kawaida ya aina ya `szkg64.sys` si ya kutegemewa tena katika hali zote.
 
-Njia hii ni `\Registry\User\<RID>\System\CurrentControlSet\Services\DriverName`, ambapo `<RID>` ni Relative Identifier ya mtumiaji wa sasa. Ndani ya `HKCU`, lazima uunde njia hii yote na kuweka thamani mbili:<sup>[[2]](#references)</sup>
+Njia hii ni `\Registry\User\<RID>\System\CurrentControlSet\Services\DriverName`, ambapo `<RID>` ni Kitambulishi Jamaa (Relative Identifier) cha mtumiaji wa sasa. Ndani ya `HKCU`, njia hii yote lazima iundwe na thamani mbili ziwekwe:<sup>[[2]](#references)</sup>
 
-- `ImagePath`, ambayo ni njia ya binary itakayoendeshwa
+- `ImagePath`, ambayo ni njia ya faili jozi itakayotekelezwa
 - `Type`, yenye thamani ya `SERVICE_KERNEL_DRIVER` (`0x00000001`).
 
-**Hatua za Kufuata:**
+**Hatua za kufuata:**
 
-1. Tumia `HKCU` badala ya `HKLM` kwa sababu ruhusa ya kuandika imezuiwa.
-2. Unda njia `\Registry\User\<RID>\System\CurrentControlSet\Services\DriverName` ndani ya `HKCU`, ambapo `<RID>` inawakilisha Relative Identifier ya mtumiaji wa sasa.
-3. Weka `ImagePath` iwe njia ya binary itakayoendeshwa.
+1. Fikia `HKCU` badala ya `HKLM` kwa sababu ufikiaji wa kuandika umezuiwa.
+2. Unda njia `\Registry\User\<RID>\System\CurrentControlSet\Services\DriverName` ndani ya `HKCU`, ambapo `<RID>` inawakilisha Kitambulishi Jamaa cha mtumiaji wa sasa.
+3. Weka `ImagePath` iwe njia ya utekelezaji ya faili jozi.
 4. Weka `Type` kuwa `SERVICE_KERNEL_DRIVER` (`0x00000001`).
 
 ```python
@@ -125,11 +126,11 @@ reg.SetValueEx(key, "Type", 0, reg.REG_DWORD, 0x00000001)
 reg.CloseKey(key)
 ```
 
-Njia zaidi za kutumia vibaya privilege hii zimo katika [https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges#seloaddriverprivilege](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges#seloaddriverprivilege)
+Njia zaidi za kutumia vibaya ruhusa hii katika [https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges#seloaddriverprivilege](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges#seloaddriverprivilege)
 
 ### SeTakeOwnershipPrivilege
 
-Hii inafanana na **SeRestorePrivilege**. Kazi yake kuu huruhusu process **kuchukua umiliki wa object**, na kukwepa sharti la kupata ruhusa ya wazi ya ufikiaji wa hiari kwa kutoa haki za ufikiaji za WRITE_OWNER. Mchakato huu huhusisha kwanza kupata umiliki wa registry key inayolengwa kwa madhumuni ya kuiandika, kisha kurekebisha DACL ili kuwezesha shughuli za uandishi.<sup>[[2]](#references)</sup>
+Hii inafanana na **SeRestorePrivilege**. Kazi yake kuu huruhusu mchakato **kumiliki kitu**, na hivyo kukwepa sharti la kuwa na ufikiaji wa hiari ulioidhinishwa waziwazi kwa kutoa haki za ufikiaji za WRITE_OWNER. Mchakato huu huhusisha kwanza kupata umiliki wa ufunguo wa sajili unaolengwa ili kuweza kuuandika, kisha kubadilisha DACL ili kuruhusu shughuli za uandishi.<sup>[[2]](#references)</sup>
 
 ```bash
 takeown /f 'C:\some\file.txt' #Now the file is owned by you
@@ -149,15 +150,15 @@ c:\inetpub\wwwwroot\web.config
 
 ### SeDebugPrivilege
 
-Privilege hii inaruhusu **debug michakato mingine**, ikiwemo kusoma na kuandika kwenye memory. Kwa kutumia privilege hii, unaweza kutumia mikakati mbalimbali ya memory injection inayoweza kukwepa suluhu nyingi za antivirus na host intrusion prevention.<sup>[[2]](#references)</sup>
+Ruhusa hii huruhusu **utatuzi wa hitilafu katika michakato mingine**, ikiwemo kusoma na kuandika kwenye kumbukumbu yake. Kwa kutumia ruhusa hii, mbinu mbalimbali za kuingiza msimbo kwenye kumbukumbu, zinazoweza kukwepa suluhu nyingi za kingavirusi na za kuzuia uvamizi kwenye seva pangishi, zinaweza kutumika.<sup>[[2]](#references)</sup>
 
-Kwenye Windows za kisasa, kumbuka kwamba `SeDebugPrivilege` kwa kawaida inatosha kufungua **michakato ya SYSTEM isiyolindwa** na kunakili tokens zake, lakini **haihakikishi** kwamba unaweza kufikia **LSASS**. Ikiwa **RunAsPPL / LSA Protection** imewashwa, michakato isiyolindwa haiwezi kusoma data kutoka LSASS wala kuingiza code ndani yake, hata kama `SeDebugPrivilege` ipo. Katika hali hiyo, iba token kutoka kwa mchakato mwingine wa SYSTEM usio wa PPL, au tumia PPL bypass/BYOVD badala ya kudhani kwamba `procdump` itafanya kazi. Kwa mfano kamili wa kunakili token kwa kutumia `SeDebugPrivilege` + `SeImpersonatePrivilege`, angalia [ukurasa huu](sedebug-+-seimpersonate-copy-token.md).
+Katika Windows za kisasa, kumbuka kwamba `SeDebugPrivilege` kwa kawaida inatosha kufungua **michakato ya SYSTEM isiyolindwa** na kunakili tokeni zake, lakini **haimaanishi** kwamba unaweza kufikia **LSASS**. Ikiwa **RunAsPPL / LSA Protection** imewashwa, michakato isiyolindwa haiwezi kusoma kutoka au kuingiza msimbo kwenye LSASS hata kama `SeDebugPrivilege` ipo. Katika hali hiyo, iba tokeni kutoka kwa mchakato mwingine wa SYSTEM usio wa PPL, au unganisha na njia ya kukwepa PPL/BYOVD badala ya kudhani kwamba `procdump` itafanya kazi. Kwa mfano kamili wa kunakili tokeni kwa kutumia `SeDebugPrivilege` + `SeImpersonatePrivilege`, angalia [ukurasa huu](sedebug-+-seimpersonate-copy-token.md).
 
-#### Dump memory
+#### <span class="translation-source-anchor" id="dump-memory"></span>Dum pu kumbukumbu
 
-Unaweza kutumia [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) kutoka kwenye [SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite) ili **kunasa memory ya mchakato**. Hasa, hii inaweza kutumika kwa mchakato wa **Local Security Authority Subsystem Service (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)**)**, ambao unawajibika kuhifadhi credentials za mtumiaji baada ya mtumiaji kuingia kwenye mfumo kwa mafanikio.
+Unaweza kutumia [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) kutoka kwenye [SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite) ili **kunasa kumbukumbu ya mchakato**. Hasa, hili linaweza kutumika kwa mchakato wa **Local Security Authority Subsystem Service (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)**)** , ambao huhusika na kuhifadhi vitambulisho vya mtumiaji baada ya mtumiaji kuingia kwenye mfumo kwa mafanikio.
 
-Kisha unaweza kupakia dump hii kwenye mimikatz ili kupata nywila:
+Kisha unaweza kupakia faili hii ya dump katika mimikatz ili kupata nywila:
 
 ```
 mimikatz.exe
@@ -166,15 +167,15 @@ mimikatz # sekurlsa::minidump lsass.dmp
 mimikatz # sekurlsa::logonpasswords
 ```
 
-Dump ya LSASS iliyohifadhiwa awali na inayoweza kusomeka inaweza kupatikana hata kama akaunti ya sasa haina ruhusa ya kunasa mchakato hai uliolindwa. Chukulia faili ya dump au archive yenye jina linalofanana kama kidokezo tu: thibitisha ufikiaji na yaliyomo, kisha tathmini ikiwa credential yoyote iliyopatikana bado ni halali na inatoa context yenye privilege ya juu zaidi. Majina ya faili pekee hayathibitishi kuwa archive ina dump au kwamba credentials zinaweza kutumika tena.
+Huenda faili ya dump ya LSASS iliyohifadhiwa awali na inayosomeka ikapatikana hata kama akaunti ya sasa haina ruhusa ya kunasa mchakato unaolindwa unaoendelea. Chukulia faili ya dump au hifadhi yenye jina linalofanana kama kidokezo tu: thibitisha ufikiaji na yaliyomo, kisha tathmini kama kitambulisho chochote kilichopatikana bado ni halali na kinatoa muktadha wenye mapendeleo ya juu zaidi. Majina ya faili pekee hayathibitishi kwamba hifadhi ina faili ya dump au kwamba vitambulisho vinaweza kutumika tena.
 
-#### RCE
+#### <span class="translation-source-anchor" id="rce"></span>Utekelezaji wa msimbo wa mbali (RCE)
 
-Ikiwa unataka kupata shell ya `NT SYSTEM`, unaweza kutumia:
+Ikiwa unataka kupata ganda la `NT SYSTEM`, unaweza kutumia:
 
 - [**SeDebugPrivilege-Exploit (C++)**](https://github.com/bruno-1337/SeDebugPrivilege-Exploit)
 - [**SeDebugPrivilegePoC (C#)**](https://github.com/daem0nc0re/PrivFu/tree/main/PrivilegedOperations/SeDebugPrivilegePoC)
-- [**psgetsys.ps1 (Powershell Script)**](https://raw.githubusercontent.com/decoder-it/psgetsystem/master/psgetsys.ps1)
+- [**psgetsys.ps1 (Hati ya PowerShell)**](https://raw.githubusercontent.com/decoder-it/psgetsystem/master/psgetsys.ps1)
 
 ```bash
 # Get the PID of a process running as NT SYSTEM
@@ -183,56 +184,56 @@ import-module psgetsys.ps1; [MyProcess]::CreateProcessFromParent(<system_pid>,<c
 
 ### SeManageVolumePrivilege
 
-Haki hii (Perform volume maintenance tasks) inaweza kusaidia katika shughuli za volume zenye upendeleo, lakini yenyewe haihakikishi handle ya raw-volume inayoweza kusomeka au ufikiaji wa faili kiholela. ACL za kifaa, hali ya token, toleo la Windows, na operesheni inayoombwa bado ni muhimu. Operesheni inayoruhusiwa ya kudhibiti volume inaweza badala yake kubadilisha ACL za filesystem; hili ni tendo linalobadilisha hali na linaweza kuathiri volume nzima. Kwenye CA host, certificate abuse pia huhitaji ufikiaji wa nyenzo za private key zinazoweza kutumika, na faili zinazolindwa na EFS bado zinahitaji ufunguo ulioidhinishwa wa decryption au recovery. Tazama masharti ya kina hapa chini.<sup>[[5]](#references)</sup>
+Haki hii (Kutekeleza kazi za matengenezo ya volume) inaweza kusaidia shughuli za volume zenye mapendeleo ya juu, lakini yenyewe haihakikishi ufikiaji wa kishikio cha raw-volume kinachosomeka au ufikiaji wa faili kiholela. ACL za kifaa, hali ya tokeni, toleo la Windows na operesheni iliyoombwa bado ni muhimu. Operesheni ya udhibiti wa volume inayoruhusiwa inaweza badala yake kubadilisha ACL za mfumo wa faili; hilo ni tendo linalobadilisha hali na linaweza kuathiri volume nzima. Kwenye seva pangishi ya CA, matumizi mabaya ya cheti pia yanahitaji ufikiaji wa nyenzo za ufunguo binafsi zinazoweza kutumika, na faili zinazolindwa na EFS bado zinahitaji ufunguo ulioidhinishwa wa kusimbua au kurejesha. Tazama masharti ya kina hapa chini.<sup>[[5]](#references)</sup>
 
-Tazama mbinu na hatua za kupunguza hatari kwa kina:
+Tazama mbinu za kina na hatua za kupunguza hatari:
 
 {{#ref}}
 semanagevolume-perform-volume-maintenance-tasks.md
 {{#endref}}
 
-## Check privileges
+## <span class="translation-source-anchor" id="check-privileges"></span>Angalia mapendeleo
 
 ```
 whoami /priv
 ```
 
-The **tokens zinazoonekana kama Disabled** kwa kawaida zinaweza kuwezeshwa, kwa hivyo mara nyingi unaweza kutumia vibaya privileges za _Enabled_ na _Disabled_.
+**Tokeni zinazoonekana kama Zimezimwa** kwa kawaida zinaweza kuwashwa, kwa hiyo mara nyingi unaweza kutumia vibaya mapendeleo ya _Yamewashwa_ na _Yamezimwa_ .
 
-### Wezesha tokens zote
+### <span class="translation-source-anchor" id="enable-all-the-tokens"></span>Washa tokeni zote
 
-Ikiwa una privileges zilizozimwa, unaweza kutumia script [**EnableAllTokenPrivs.ps1**](https://raw.githubusercontent.com/fashionproof/EnableAllTokenPrivs/master/EnableAllTokenPrivs.ps1) kuwezesha tokens zote:
+Ikiwa una mapendeleo yaliyolemazwa, unaweza kutumia hati [**EnableAllTokenPrivs.ps1**](https://raw.githubusercontent.com/fashionproof/EnableAllTokenPrivs/master/EnableAllTokenPrivs.ps1) kuwasha tokeni zote:
 
 ```bash
 .\EnableAllTokenPrivs.ps1
 whoami /priv
 ```
 
-Au **script** iliyopachikwa kwenye [**chapisho**](https://www.leeholmes.com/adjusting-token-privileges-in-powershell/).
+Au **hati** iliyopachikwa kwenye [**chapisho**](https://www.leeholmes.com/adjusting-token-privileges-in-powershell/) hili.
 
-## Jedwali
+## <span class="translation-source-anchor" id="table"></span>Jedwali
 
-Cheatsheet kamili ya token privileges inapatikana kwenye [https://github.com/gtworek/Priv2Admin](https://github.com/gtworek/Priv2Admin); muhtasari ulio hapa chini utaorodhesha tu njia za moja kwa moja za kutumia privilege kupata session ya admin au kusoma faili nyeti.<sup>[[1]](#references)</sup>
+Jedwali kamili la tokeni za haki katika [https://github.com/gtworek/Priv2Admin](https://github.com/gtworek/Priv2Admin), muhtasari ulio hapa chini utaorodhesha tu njia za moja kwa moja za kutumia haki hiyo kupata kipindi cha msimamizi au kusoma faili nyeti.<sup>[[1]](#references)</sup>
 
-| Privilege                  | Athari      | Tool                    | Njia ya utekelezaji                                                                                                                                                                                                                                                                                                                                     | Maelezo                                                                                                                                                                                                                                                                                                                        |
+| Haki                  | Athari      | Zana                    | Njia ya utekelezaji                                                                                                                                                                                                                                                                                                                                     | Maelezo                                                                                                                                                                                                                                                                                                                        |
 | -------------------------- | ----------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **`SeAssignPrimaryToken`** | _**Admin**_ | tool ya mtu wa tatu     | _"Ingemwezesha mtumiaji kuiga tokens na kupata privesc hadi nt system kwa kutumia tools kama potato.exe, rottenpotato.exe na juicypotato.exe"_                                                                                                                                                                                                      | Asante [Aurélien Chalot](https://twitter.com/Defte_) kwa sasisho. Nitajaribu kulifafanua upya kwa namna iliyo rahisi kufuata kama mapishi hivi karibuni.                                                                                                                                                                                         |
-| **`SeBackup`**             | **Tishio**  | _**Amri zilizojengewa ndani**_ | Soma faili nyeti kwa `robocopy /b` au helpers maalum za kunakili zinazotambua SeBackup.                                                                                                                                                                                                                                                                 | <p>- Nzuri kwa `SAM`/`SYSTEM`, `SECURITY`, `NTDS.dit`, na wakati mwingine `%WINDIR%\MEMORY.DMP`.<br><br>- `robocopy` ni rahisi kutumia, lakini cmdlets/APIs maalum za SeBackup mara nyingi zina unyumbufu zaidi kwa faili zilizofungwa/wazi.</p>                                                                                                   |
-| **`SeCreateToken`**        | _**Admin**_ | tool ya mtu wa tatu     | Unda token yoyote, ikijumuisha haki za admin wa ndani, kwa kutumia `NtCreateToken`.                                                                                                                                                                                                                                                                          |                                                                                                                                                                                                                                                                                                                                |
-| **`SeDebug`**              | _**Admin**_ | **PowerShell**          | Nakili token ya SYSTEM **isiyo PPL** au dump memory kutoka kwa process isiyolindwa.                                                                                                                                                                                                                                                                 | <p>Dumping ya LSASS huzuiwa kwa kawaida ikiwa RunAsPPL/LSA Protection imewashwa.</p><p>Script inapatikana kwenye [FuzzySecurity](https://github.com/FuzzySecurity/PowerShell-Suite/blob/master/Conjure-LSASS.ps1)</p>                                                                                                               |
-| **`SeImpersonate`**        | _**Admin**_ | tool ya mtu wa tatu     | Tumia **familia ya Potato** / uigaji kupitia named-pipe kuzindua SYSTEM (`PrintSpoofer`, `RoguePotato`, `GodPotato`, `SigmaPotato`, `PrintNotifyPotato`, n.k.).                                                                                                                                                                                    | <p>Inafaa zaidi kutumiwa kutoka kwenye akaunti za service kama IIS APPPOOL, MSSQL, scheduled tasks, au muktadha wowote ambao tayari una `SeImpersonatePrivilege`.</p>                                                                                                                                                                            |
-| **`SeLoadDriver`**         | _**Admin**_ | tool ya mtu wa tatu     | <p>1. Pakia kernel driver iliyosainiwa lakini iliyo hatarini (BYOVD)<br>2. Tumia IOCTL za driver kupata kernel R/W, kuzima zana za usalama, au kupata SYSTEM<br><br>Vinginevyo, privilege hii inaweza kutumiwa kupakua drivers zinazohusiana na usalama kwa amri iliyojengewa ndani ya <code>fltMC</code>, yaani <code>fltMC sysmondrv</code></p>                     | <p>Drivers za zamani zilizochapishwa hadharani kama <code>szkg64.sys</code> zinazidi kuzuiwa kwenye Windows za kisasa na vulnerable-driver blocklist / HVCI.</p>                                                                                                                                                                               |
-| **`SeRestore`**            | _**Admin**_ | **PowerShell**          | <p>1. Zindua PowerShell/ISE ikiwa na privilege ya SeRestore.<br>2. Washa privilege kwa kutumia <a href="https://github.com/gtworek/PSBits/blob/master/Misc/EnableSeRestorePrivilege.ps1">Enable-SeRestorePrivilege</a>).<br>3. Badilisha jina la utilman.exe kuwa utilman.old<br>4. Badilisha jina la cmd.exe kuwa utilman.exe<br>5. Funga console na ubonyeze Win+U</p> | <p>Baadhi ya software za AV zinaweza kugundua shambulio hili.</p><p>Njia mbadala hutegemea kubadilisha service binaries zilizohifadhiwa kwenye "Program Files" kwa kutumia privilege hiyo hiyo</p>                                                                                                                                                            |
-| **`SeTakeOwnership`**      | _**Admin**_ | _**Amri zilizojengewa ndani**_ | <p>1. <code>takeown.exe /f "%windir%\system32"</code><br>2. <code>icacls.exe "%windir%\system32" /grant "%username%":F</code><br>3. Badilisha jina la cmd.exe kuwa utilman.exe<br>4. Funga console na ubonyeze Win+U</p>                                                                                                                                       | <p>Baadhi ya software za AV zinaweza kugundua shambulio hili.</p><p>Njia mbadala hutegemea kubadilisha service binaries zilizohifadhiwa kwenye "Program Files" kwa kutumia privilege hiyo hiyo.</p>                                                                                                                                                           |
-| **`SeTcb`**                | _**Admin**_ | tool ya mtu wa tatu     | <p>Badilisha tokens ili ziwe na haki za admin wa ndani. Huenda ikahitaji SeImpersonate.</p><p>Bado haijathibitishwa.</p>                                                                                                                                                                                                                                     |                                                                                                                                                                                                                                                                                                                                |
+| **`SeAssignPrimaryToken`** | _**Msimamizi**_ | Zana ya mtu wa tatu          | _"Ingemwezesha mtumiaji kujifanya kuwa wamiliki wa tokeni na kupata haki za juu hadi kiwango cha mfumo wa NT akitumia zana kama potato.exe, rottenpotato.exe na juicypotato.exe"_                                                                                                                                                                                                      | Asante [Aurélien Chalot](https://twitter.com/Defte_) kwa sasisho. Nitajaribu kulieleza upya kwa mtindo unaofanana zaidi na mapishi hivi karibuni.                                                                                                                                                                                         |
+| **`SeBackup`**             | **Tishio**  | _**Amri zilizojengewa ndani**_ | Soma faili nyeti kwa kutumia `robocopy /b` au visaidizi maalum vya kunakili vinavyotambua SeBackup.                                                                                                                                                                                                                                                                 | <p>- Inafaa sana kwa `SAM`/`SYSTEM`, `SECURITY`, `NTDS.dit`, na wakati mwingine `%WINDIR%\MEMORY.DMP`.<br><br>- `robocopy` ni rahisi kutumia, lakini cmdlet/API maalum za SeBackup mara nyingi zina uwezo zaidi wa kushughulikia faili zilizofungwa au zilizo wazi.</p>                                                                                                   |
+| **`SeCreateToken`**        | _**Msimamizi**_ | Zana ya mtu wa tatu          | Unda tokeni yoyote, ikijumuisha haki za msimamizi wa ndani, ukitumia `NtCreateToken`.                                                                                                                                                                                                                                                                          |                                                                                                                                                                                                                                                                                                                                |
+| **`SeDebug`**              | _**Msimamizi**_ | **PowerShell**          | Nakili tokeni ya SYSTEM ambayo si **PPL** au tupa kumbukumbu kutoka kwa mchakato ambao haujalindwa.                                                                                                                                                                                                                                                                 | <p>Kutupa kumbukumbu ya LSASS kwa kawaida huzuiwa ikiwa RunAsPPL/LSA Protection imewashwa.</p><p>Hati inapatikana kwenye [FuzzySecurity](https://github.com/FuzzySecurity/PowerShell-Suite/blob/master/Conjure-LSASS.ps1)</p>                                                                                                               |
+| **`SeImpersonate`**        | _**Msimamizi**_ | Zana ya mtu wa tatu          | Tumia **familia ya Potato** / uigaji wa mtumiaji kupitia bomba lenye jina ili kuzindua SYSTEM (`PrintSpoofer`, `RoguePotato`, `GodPotato`, `SigmaPotato`, `PrintNotifyPotato`, n.k.).                                                                                                                                                                                    | <p>Inafaa zaidi katika akaunti za huduma kama IIS APPPOOL, MSSQL, kazi zilizopangwa, au muktadha wowote ambao tayari una `SeImpersonatePrivilege`.</p>                                                                                                                                                                            |
+| **`SeLoadDriver`**         | _**Msimamizi**_ | Zana ya wahusika wengine          | <p>1. Pakia kiendeshi cha kernel kilichotiwa saini lakini chenye udhaifu (BYOVD)<br>2. Tumia IOCTL za kiendeshi kupata uwezo wa kusoma/kuandika kernel, kuzima zana za usalama, au kupata mamlaka ya SYSTEM<br><br>Vinginevyo, ruhusa hii inaweza kutumika kupakua viendeshi vinavyohusiana na usalama kwa amri iliyojengewa ndani ya `fltMC`, yaani `fltMC sysmondrv`</p>                     | <p>Viendeshi vya zamani vya umma kama `szkg64.sys` vinazuiwa zaidi kwenye Windows za kisasa na orodha ya viendeshi vyenye udhaifu / HVCI.</p>                                                                                                                                                                               |
+| **`SeRestore`**            | _**Msimamizi**_ | **PowerShell**          | <p>1. Fungua PowerShell/ISE huku ruhusa ya SeRestore ikiwa ipo.<br>2. Washa ruhusa hiyo kwa kutumia <a href="https://github.com/gtworek/PSBits/blob/master/Misc/EnableSeRestorePrivilege.ps1">Enable-SeRestorePrivilege</a>).<br>3. Badilisha jina la utilman.exe liwe utilman.old<br>4. Badilisha jina la cmd.exe liwe utilman.exe<br>5. Funga skrini na ubonyeze Win+U</p> | <p>Baadhi ya programu za AV zinaweza kutambua shambulio hili.</p><p>Mbinu mbadala hutegemea kubadilisha faili za programu za huduma zilizohifadhiwa kwenye "Program Files" kwa kutumia ruhusa hiyo hiyo</p>                                                                                                                                                            |
+| **`SeTakeOwnership`**      | _**Msimamizi**_ | _**Amri zilizojengewa ndani**_ | <p>1. `takeown.exe /f "%windir%\system32"`<br>2. `icacls.exe "%windir%\system32" /grant "%username%":F`<br>3. Badilisha jina la cmd.exe liwe utilman.exe<br>4. Funga skrini na ubonyeze Win+U</p>                                                                                                                                       | <p>Baadhi ya programu za AV zinaweza kutambua shambulio hili.</p><p>Mbinu mbadala hutegemea kubadilisha faili za programu za huduma zilizohifadhiwa kwenye "Program Files" kwa kutumia ruhusa hiyo hiyo.</p>                                                                                                                                                           |
+| **`SeTcb`**                | _**Msimamizi**_ | Zana ya wahusika wengine          | <p>Dhibiti tokeni ili zijumuishe haki za msimamizi wa ndani. Huenda ikahitaji SeImpersonate.</p><p>Inahitaji kuthibitishwa.</p>                                                                                                                                                                                                                                     |                                                                                                                                                                                                                                                                                                                                |
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [gtworek/Priv2Admin - njia za kutumia privileges za Windows kupata admin](https://github.com/gtworek/Priv2Admin)
-- [2] [Kutumia vibaya Token Privileges kwa LPE](https://github.com/hatRiot/token-priv/blob/master/abusing_token_eop_1.0.txt)
-- [3] [itm4n – Nirudishie Privileges Zangu! Tafadhali?](https://itm4n.github.io/localservice-privileges/)
-- [4] [Microsoft – Robocopy (`/b` backup mode huruka ukaguzi wa ACL za faili/folda)](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy)
-- [5] [Microsoft – Tekeleza kazi za matengenezo ya volume (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
-- [6] [0xdf – HTB: Certificate (SeManageVolumePrivilege → utoaji wa CA key → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
+- [1] [gtworek/Priv2Admin - njia za kutumia vibaya ruhusa za Windows ili kupata haki za msimamizi](https://github.com/gtworek/Priv2Admin)
+- [2] [Kutumia Vibaya Haki za Tokeni kwa LPE](https://github.com/hatRiot/token-priv/blob/master/abusing_token_eop_1.0.txt)
+- [3] [itm4n – Nirudishieni Haki Zangu! Tafadhali?](https://itm4n.github.io/localservice-privileges/)
+- [4] [Microsoft – Robocopy (hali ya chelezo ya `/b` hukwepa ukaguzi wa ACL wa faili/folda)](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy)
+- [5] [Microsoft – Tekeleza kazi za matengenezo ya ujazo (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
+- [6] [0xdf – HTB: Cheti (SeManageVolumePrivilege → utoaji wa siri wa ufunguo wa CA → Cheti Dhahabu)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
 
 {{#include ../../banners/hacktricks-training.md}}
