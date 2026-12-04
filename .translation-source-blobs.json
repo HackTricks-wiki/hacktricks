@@ -2,6 +2,7 @@
   "assumed_baseline": "8481cea2a23b5c7f8eaec13775164aee08e2db00",
   "schema": 1,
   "segment_outputs": {
+    "src/binary-exploitation/ios-exploiting/ios-corellium.md": "f447f7cd9430f27be53cb42a187c8215d2bda4b2",
     "src/generic-methodologies-and-resources/pentesting-network/README.md": "cd83671056b12bf75721fc6be5f46f6603e59925",
     "src/generic-methodologies-and-resources/pentesting-network/nmap-summary-esp.md": "76a50bdd55af444f9ad19f571852a26a031540fb",
     "src/generic-methodologies-and-resources/pentesting-network/telecom-network-exploitation.md": "40556e0e8f462638ceec7fa1036513bf1bda42b0",
@@ -14,6 +15,7 @@
     "src/pentesting-web/xss-cross-site-scripting/dom-clobbering.md": "5901c633a1a866f6854a529edf08fa100f4ce248",
     "src/windows-hardening/active-directory-methodology/printnightmare.md": "e4f8213ba3be211b9762231ada891597aeeb7631",
     "src/windows-hardening/av-bypass.md": "1cbd5d836e8931199dbd4bacd451088d00ea28d0",
+    "src/windows-hardening/lateral-movement/psexec-and-winexec.md": "23b35348191e1569934b314b10d70423466f16c5",
     "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "be85686967fcbb5086e439a7186145058b4a8252"
   },
   "sources": {
@@ -698,7 +700,7 @@
     "src/windows-hardening/basic-cmd-for-pentesters.md": "4729e7d3682c7716ebc1fcfc843566f21674cb3e",
     "src/windows-hardening/checklist-windows-privilege-escalation.md": "06dce65d19b29e81f7c530d8eed4ce53ff89ed0b",
     "src/windows-hardening/cobalt-strike.md": "3e49ac03d43589aacedbfedf26e366f7c3e5637e",
-    "src/windows-hardening/lateral-movement/psexec-and-winexec.md": "a611cbff4aeae406a634a05b3718b2271de2241e",
+    "src/windows-hardening/lateral-movement/psexec-and-winexec.md": "bc58ab9faa9781dc13ed2ec6339c1d5df58ae244",
     "src/windows-hardening/lateral-movement/winrm.md": "e27da2de27e0a89ff2d96a047a2e1cf42e389bce",
     "src/windows-hardening/lateral-movement/wmiexec.md": "c9a24a75fce6c64063f89cc6f49db8d90256aa93",
     "src/windows-hardening/mythic.md": "a108fa57fb094434738eed3cd8bda46520d77707",
