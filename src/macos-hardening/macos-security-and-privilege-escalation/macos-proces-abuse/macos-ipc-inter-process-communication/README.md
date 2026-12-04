@@ -2,79 +2,79 @@
 
 {{#include ../../../../banners/hacktricks-training.md}}
 
-## <span class="translation-source-anchor" id="mach-messaging-via-ports"></span>ポートを介した Mach メッセージング
+## <span class="translation-source-anchor" id="mach-messaging-via-ports"></span>ポートを介したMachメッセージング
 
 ### <span class="translation-source-anchor" id="basic-information"></span>基本情報
 
-Mach は、リソースを共有するための **最小単位** として **タスク** を使用し、各タスクには **複数のスレッド** を含めることができます。これらの **タスクとスレッドは、POSIX のプロセスとスレッドに 1:1 で対応します**。
+Machでは、リソースを共有するための**最小単位**として**タスク**を使用し、各タスクには**複数のスレッド**を含めることができます。これらの**タスクとスレッドは、POSIXのプロセスとスレッドに1対1で対応しています**。
 
-タスク間の通信は、一方向の通信チャネルを利用する Mach のプロセス間通信（IPC）を介して行われます。**メッセージはポート間で転送されます**。ポートは、カーネルが管理する **メッセージキュー** のような役割を果たします。
+タスク間の通信はMachプロセス間通信（IPC）を介して行われ、一方向の通信チャネルを使用します。**メッセージはポート間で転送されます**。ポートはカーネルが管理する**メッセージキュー**のようなものです。
 
-**ポート** は Mach IPC の **基本的な** 要素です。ポートを使用して **メッセージを送信したり受信したり** できます。
+**ポート**はMach IPCの**基本**要素です。メッセージの**送信と受信**に使用できます。
 
-各プロセスには **IPC テーブル** があり、そこには **そのプロセスの Mach ポート** が記載されています。Mach ポートの名前は、実際には数値（カーネルオブジェクトへのポインタ）です。
+各プロセスには**IPCテーブル**があり、そこにはそのプロセスの**Machポート**が格納されています。Machポートの名前は実際には数値（カーネルオブジェクトへのポインター）です。
 
-プロセスは、特定の権限を伴うポート名を **別のタスクに** 送ることもできます。その場合、カーネルは **送信先タスクの IPC テーブル** にそのエントリを作成します。
+プロセスは、権限を付与したポート名を**別のタスクに**送信することもできます。するとカーネルによって、そのエントリーが**相手のタスクのIPCテーブル**に表示されます。
 
 ### <span class="translation-source-anchor" id="port-rights"></span>ポート権限
 
-タスクが実行できる操作を定義するポート権限は、この通信において重要です。利用できる **ポート権限** は次のとおりです（[定義はこちらから](https://docs.darlinghq.org/internals/macos-specifics/mach-ports.html)):<sup>[[1]](#references)</sup>
+タスクが実行できる操作を定めるポート権限は、この通信の要です。利用可能な**ポート権限**は次のとおりです（[定義はこちら](https://docs.darlinghq.org/internals/macos-specifics/mach-ports.html)）：<sup>[[1]](#references)</sup>
 
-- **受信権**。ポートに送られたメッセージを受信できます。MachポートはMPSC（複数プロデューサー、単一コンシューマー）キューです。つまり、システム全体で各ポートの**受信権は常に1つしか存在しません**（複数のプロセスが同じパイプの読み取り側のファイルディスクリプターを保持できるパイプとは異なります）。
-  - **受信権を持つタスク**はメッセージを受信でき、**送信権を作成する**こともできるため、メッセージを送信できます。元々、**自身のタスクだけが自分のポー**トに対する受信権を持ちます。
-  - 受信権の所有者が**終了する**か、その権利を破棄すると、**送信権は使えなくなります（dead name）。**
-- **送信権**。ポートにメッセージを送信できます。
-  - 送信権は**複製できる**ため、送信権を持つタスクはその権利を複製し、**第三のタスクに付与できます**。
-  - **ポート権限**もMachメッセージを通じて**渡せる**ことに注意してください。
-- **一度限りの送信権**。ポートにメッセージを1つ送信でき、その後は消滅します。
-  - この権利は**できません**（**複製**することは）が、**移動**することはできます。
-- **Port set right** は、単一のポートではなく _ポートセット_ を表します。ポートセットからメッセージをデキューすると、そのセットに含まれるいずれかのポートからメッセージがデキューされます。ポートセットを使うと、Unix における `select`/`poll`/`epoll`/`kqueue` と同様に、複数のポートを同時に監視できます。
-- **デッドネーム**。これは実際のポート権ではなく、単なるプレースホルダーです。ポートが破棄されると、そのポートに対する既存のポート権はすべてデッドネームになります。
+- **受信権限**は、ポートに送信されたメッセージの受信を可能にします。MachポートはMPSC（複数の送信者、単一の受信者）キューです。つまり、システム全体で各ポートに対する**受信権限は1つだけ**です（パイプの場合は、複数のプロセスが1つのパイプの読み取り側に対するファイル記述子をそれぞれ保持できます）。
+  - **受信権限を持つタスク**はメッセージを受信でき、メッセージを送信できるようにする**送信権限を作成**できます。元々、ポートの受信権限を持つのは**所有タスクのみ**です。
+  - 受信権限の所有者が**終了する**か、そのタスクを強制終了すると、**送信権限は無効になります（デッドネーム）**。
+- **送信権限**は、ポートへのメッセージ送信を可能にします。
+  - 送信権限は**複製**できます。送信権限を持つタスクはそれを複製し、**第三のタスクに付与**できます。
+  - **ポート権限**は、Machメッセージを介して**渡す**こともできます。
+- **一回限りの送信権限**は、ポートにメッセージを1つ送信でき、その後消滅します。
+  - この権限は**複製** **できません**が、**移動**できます。
+- **ポートセット権限**は単一のポートではなく、_ポートセット_ を表します。ポートセットからメッセージを取り出すと、セットに含まれるポートのいずれかからメッセージが取り出されます。ポートセットを使うと複数のポートを同時に監視できます。Unixの`select`/`poll`/`epoll`/`kqueue`とよく似ています。
+- **デッドネーム**は実際のポート権限ではなく、単なるプレースホルダーです。ポートが破棄されると、そのポートに対する既存のポート権限はすべてデッドネームになります。
 
-**タスクはSEND権をほかのタスクに譲渡でき**、それによって相手からメッセージを送り返せるようになります。**SEND権は複製もできるため、タスクはその権利を複製して第三のタスクに渡せます**。これと、**bootstrap server**と呼ばれる仲介プロセスを組み合わせることで、タスク間の効果的な通信が可能になります。
+**タスクはSEND権限を他のタスクに転送**でき、相手がメッセージを返信できるようになります。**SEND権限は複製もできるため、タスクは権限を複製して第三のタスクに渡せます**。これに、中継プロセスである**ブートストラップサーバー**を組み合わせることで、タスク間の効率的な通信が可能になります。
 
 ### <span class="translation-source-anchor" id="file-ports"></span>ファイルポート
 
-ファイルポートを使うと、ファイルディスクリプタをMachポート内にカプセル化できます（Machポート権を使用します）。作成できるのは、 `fileport` 指定されたファイルディスクリプタから、〜を用いて `fileport_makeport` そして、そこからファイルディスクリプタを作成する `fileport` ともに `fileport_makefd`.
+ファイルポートを使うと、ファイル記述子をMachポート（Machポート権限を使用）にカプセル化できます。指定したファイル記述子から`fileport`を`fileport_makeport`で作成し、`fileport`からファイル記述子を`fileport_makefd`で作成できます。
 
 ### <span class="translation-source-anchor" id="establishing-a-communication"></span>通信の確立
 
-前述のとおり、Machメッセージを使って権限を送ることはできます。しかし、Machメッセージを送るための権限をすでに持っていなければ、**権限を送ることはできません**。では、最初の通信はどのように確立されるのでしょうか？
+前述のとおり、Machメッセージを使って権利を送信できますが、Machメッセージを送信する権利をすでに持っていなければ、**権利を送信することはできません**。では、最初の通信はどのように確立されるのでしょうか？
 
-ここで関わるのが**bootstrap server**（macでは**launchd**）です。**誰でもbootstrap serverへのSEND権限を取得できる**ため、別のプロセスにメッセージを送るための権限を要求できます。
+このために**ブートストラップサーバー**（macでは**launchd**）が関与します。**誰でもブートストラップサーバーへのSEND権を取得できる**ため、別のプロセスにメッセージを送信する権利を要求できます。
 
-1. タスク**A**は**新しいポート**を作成し、そのポートの**RECEIVE権限**を取得します。
-2. タスク**A**はRECEIVE権限の保持者として、**そのポートのSEND権限を生成します**。
-3. タスク**A**は**bootstrap server**との**接続**を確立し、最初に生成したポートの**SEND権限をbootstrap serverに送ります**。
-   - 誰でもbootstrap serverへのSEND権限を取得できることを思い出してください。
-4. タスクAはあるものを送信します `bootstrap_register` 指定されたポートを名前に **関連付ける** ためのメッセージを、ブートストラップサーバーに送信します。たとえば `com.apple.taska`
-5. タスク **B** は **bootstrap server** とやり取りし、サービス名に対する bootstrap **lookup for the service** を実行します（`bootstrap_lookup`)。そのため、bootstrap server が応答できるように、Task B は lookup メッセージの中で、以前に作成したポートへの **SEND 権**を送ります。lookup が成功すると、**server は Task A から受け取った SEND 権を複製**し、**Task B に転送します**。
-   - 誰でも bootstrap server への SEND 権を取得できることを覚えておいてください。
-6. この SEND 権を使って、**Task B** は **Task A に** **メッセージを** **送信**できます。
-7. 双方向通信では、通常、task **B** は **RECEIVE** 権と **SEND** 権を持つ新しいポートを作成し、**SEND 権を Task A に渡します**。これにより、Task A は TASK B にメッセージを送信できます（双方向通信）。
+1. タスク**A**は**新しいポート**を作成し、そのポートの**RECEIVE権**を取得します。
+2. RECEIVE権を持つタスク**A**は、**そのポートのSEND権を生成します**。
+3. タスク**A**は**ブートストラップサーバー**との**接続**を確立し、最初に生成したポートの**SEND権を送信します**。
+   - ブートストラップサーバーへのSEND権は誰でも取得できることを覚えておきましょう。
+4. タスクAは`bootstrap_register`メッセージをブートストラップサーバーに送信し、`com.apple.taska`のような名前に対して、**指定したポートを関連付けます**
+5. タスク**B**は**ブートストラップサーバー**に問い合わせて、サービス名を**ブートストラップ検索**します（`bootstrap_lookup`）。ブートストラップサーバーが応答できるよう、タスクBは検索メッセージ内で、**以前に作成したポートへのSEND権**を送信します。検索に成功すると、**サーバーはタスクAから受け取ったSEND権を複製**し、**タスクBに送信します**。
+   - ブートストラップサーバーへのSEND権は誰でも取得できることを覚えておきましょう。
+6. このSEND権を使うと、**タスクB**は**タスクAに** **メッセージを** **送信**できます。
+7. 双方向通信を行う場合、通常、タスク**B**は**RECEIVE**権と**SEND**権を持つ新しいポートを生成し、**SEND権をタスクAに渡します**。これにより、タスクAはタスクBにメッセージを送信できるようになります（双方向通信）。
 
-bootstrap server は、task が申告したサービス名を **認証できません**。つまり、**task** は、たとえば **認可サービスの名前を名乗り**、すべてのリクエストを承認することで、**任意のシステム task になりすます**可能性があります。
+ブートストラップサーバーは、タスクが名乗るサービス名を**認証できません**。つまり、**タスク**が**任意のシステムタスクになりすます**可能性があります。たとえば、**認証サービスの名前を偽って名乗り**、すべての要求を承認することもできます。
 
-そこで Apple は、**システムが提供するサービスの名前**を、**SIP で保護された**ディレクトリにある安全な設定ファイルに保存しています。 `/System/Library/LaunchDaemons` および `/System/Library/LaunchAgents`。各サービス名とともに、**関連付けられたバイナリも保存されます**。bootstrap serverは、これらのサービス名それぞれについて**RECEIVE権を作成し、保持します**。
+その後、Appleは**システム提供サービスの名前**を、**SIPで保護された**ディレクトリにある安全な設定ファイルに保存します。ディレクトリは`/System/Library/LaunchDaemons`と`/System/Library/LaunchAgents`です。各サービス名とともに、**関連するバイナリも保存されます**。ブートストラップサーバーは、**これらのサービス名それぞれに対するRECEIVE権を作成して保持します**。
 
-これらの事前定義されたサービスでは、**lookupの処理が少し異なります**。サービス名が検索されると、launchdはそのサービスを動的に起動します。新しい処理の流れは次のとおりです。
+これらの事前定義されたサービスでは、**検索の手順が少し異なります**。サービス名を検索すると、launchdがサービスを動的に起動します。新しい手順は次のとおりです。
 
-- タスク **B** がサービス名のbootstrap **lookup** を開始します。
-- **launchd** はタスクが実行中かどうかを確認し、実行中でなければ**起動します**。
-- タスク **A** （サービス）が **bootstrap check-in** を実行します（`bootstrap_check_in()`)。ここでは、**bootstrap** サーバーが SEND 権を作成して保持し、**RECEIVE 権を Task A に移譲します**。
-- launchd は **SEND 権を複製して Task B に送ります**。
-- Task **B** は、**RECEIVE** 権と **SEND** 権を持つ新しいポートを生成し、**SEND 権を Task A に渡します**。これにより、Task A（svc）は TASK B にメッセージを送信できます（双方向通信）。
+- タスク**B**がサービス名のブートストラップ**検索**を開始します。
+- **launchd**はタスクが実行中かどうかを確認し、実行されていなければ**起動します**。
+- タスク**A**（サービス）が**ブートストラップチェックイン**を実行します（`bootstrap_check_in()`）。ここで**ブートストラップ**サーバーはSEND権を作成して保持し、**RECEIVE権をタスクAに移譲します**。
+- launchdは**SEND権を複製してタスクBに送信します**。
+- タスク **B** は、**RECEIVE** 権と **SEND** 権を持つ新しいポートを生成し、**SEND 権をタスク A に渡します**（svc）。これにより、タスク A は TASK B にメッセージを送信できます（双方向通信）。
 
-ただし、このプロセスが適用されるのは、事前定義されたシステムタスクだけです。システムタスク以外は引き続き当初の説明どおりに動作するため、なりすましが可能になるおそれがあります。
+ただし、このプロセスが適用されるのは、あらかじめ定義されたシステムタスクのみです。システム以外のタスクは引き続き従来の方法で動作するため、なりすましが可能になるおそれがあります。
 
 > [!CAUTION]
-> したがって、launchd がクラッシュするとシステム全体がクラッシュするため、launchd をクラッシュさせてはいけません。
+> したがって、launchd がクラッシュするとシステム全体がクラッシュするため、launchd は決してクラッシュしてはなりません。
 
 ### <span class="translation-source-anchor" id="a-mach-message"></span>Mach メッセージ
 
-[詳細はこちら](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)<sup>[[4]](#references)</sup>
+[詳しい情報はこちら](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)<sup>[[4]](#references)</sup>
 
-その `mach_msg` この関数は、実質的にシステムコールであり、Machメッセージの送受信に使用されます。この関数では、送信するメッセージを最初の引数として渡す必要があります。このメッセージは、次のもので始まる必要があります。 `mach_msg_header_t` 構造で、その後に実際のメッセージ内容が続きます。構造は次のように定義されます：
+本質的にはシステムコールである `mach_msg` 関数は、Mach メッセージの送受信に使用されます。この関数には、送信するメッセージを最初の引数として渡す必要があります。このメッセージは `mach_msg_header_t` 構造体で始まり、その後に実際のメッセージ内容が続きます。構造体は次のように定義されています。
 
 ```c
 typedef struct {
@@ -87,15 +87,15 @@ typedef struct {
 } mach_msg_header_t;
 ```
 
-_**受信権**_ を持つプロセスは、Mach port でメッセージを受信できます。逆に、**送信側**には _**送信権**_ または _**一度限りの送信権**_ が付与されます。一度限りの送信権は1件のメッセージの送信にしか使用できず、その後は無効になります。<sup>[[11]](#references)</sup>
+_**receive 権**_ を持つプロセスは、Mach ポートでメッセージを受信できます。一方、**送信側**には、_**send**_ 権または _**send-once 権**_ が付与されます。send-once 権はメッセージを1つだけ送信するためのもので、送信後は無効になります。<sup>[[11]](#references)</sup>
 
 最初のフィールド **`msgh_bits`** はビットマップです。
 
-- 最初のビット（最上位ビット）は、メッセージが複合型であることを示すために使用されます（詳細は後述します）
-- 3番目と4番目のビットはカーネルによって使用されます
-- **2バイト目の下位5ビット**は、キーと値の組み合わせを送信するための別の種類のポートである**voucher**に使用できます
-- **3バイト目の下位5ビット**は、**ローカルポート**に使用できます
-- **4バイト目の下位5ビット**は、**リモートポート**に使用できます
+- 最上位ビットは、メッセージが複合メッセージであることを示すために使用されます（詳細は後述）。
+- 3番目と4番目のビットはカーネルによって使用されます。
+- 2バイト目の**下位5ビット**は、キーと値の組み合わせを送信するための別種のポートである**voucher**に使用できます。
+- 3バイト目の**下位5ビット**は、**ローカルポート**に使用できます。
+- 4バイト目の**下位5ビット**は、**リモートポート**に使用できます。
 
 voucher、ローカルポート、リモートポートに指定できる型は次のとおりです（[**mach/message.h**](https://opensource.apple.com/source/xnu/xnu-7195.81.3/osfmk/mach/message.h.auto.html)より）。<sup>[[5]](#references)</sup>
 
@@ -112,32 +112,32 @@ voucher、ローカルポート、リモートポートに指定できる型は�
 #define MACH_MSG_TYPE_DISPOSE_SEND_ONCE 26      /* must hold sendonce right */
 ```
 
-たとえば、`MACH_MSG_TYPE_MAKE_SEND_ONCE` は、このポートに対して **send-once** **right** を派生させて転送する必要があることを **示す** ために使用できます。また、受信者が返信できないようにするため、`MACH_PORT_NULL` と指定することもできます。
+たとえば、`MACH_MSG_TYPE_MAKE_SEND_ONCE`を使用すると、このポートから派生した **send-once** **権**を**示し**、転送するよう指定できます。また、受信側が返信できないようにするには、`MACH_PORT_NULL`を指定することもできます。
 
-簡単に **双方向通信** を実現するため、プロセスは Mach **メッセージヘッダー** に _返信ポート_ と呼ばれる **Mach ポート**（**`msgh_local_port`**）を指定できます。メッセージの **受信者** は、このポートに **返信を送信** できます。
+簡単な**双方向通信**を実現するには、プロセスは Mach の**メッセージヘッダー**で**Mach ポート**を指定できます。このポートは _返信ポート_（**`msgh_local_port`**）と呼ばれ、メッセージの**受信側**が そのメッセージに**返信を送信**できます。
 
 > [!TIP]
-> この種の双方向通信は、応答を期待する XPC メッセージで使用されます（`xpc_connection_send_message_with_reply` と `xpc_connection_send_message_with_reply_sync`）。ただし、前述のとおり、双方向通信を実現するには **通常、別々のポートが作成されます**。
+> 返信を期待する XPC メッセージ（`xpc_connection_send_message_with_reply` および `xpc_connection_send_message_with_reply_sync`）では、この種の双方向通信が使用されます。ただし、前述のように、双方向通信を実現するために**通常は別々のポートが作成されます**。
 
 メッセージヘッダーのその他のフィールドは次のとおりです。
 
-- `msgh_size`: パケット全体のサイズ。
-- `msgh_remote_port`: このメッセージが送信されるポート。
-- `msgh_voucher_port`: [Mach voucher](https://robert.sesek.com/2023/6/mach_vouchers.html)。
-- `msgh_id`: このメッセージの ID。受信者が解釈します。
+- `msgh_size`：パケット全体のサイズ。
+- `msgh_remote_port`：このメッセージの送信先ポート。
+- `msgh_voucher_port`：[Mach voucher](https://robert.sesek.com/2023/6/mach_vouchers.html)。
+- `msgh_id`: 受信側によって解釈される、このメッセージのID。
 
 > [!CAUTION]
-> **Mach メッセージは `mach port` を介して送信されます**。これは Mach カーネルに組み込まれた、**受信者が1つ**、**送信者が複数** の通信チャネルです。**複数のプロセス** が Mach ポートに **メッセージを送信** できますが、ある時点でそこから **読み取れるのは1つのプロセスだけ** です。
+> なお、**machメッセージは`mach port`を介して送信されます**。これは**単一の受信者**、**複数の送信者**による通信チャネルで、machカーネルに組み込まれています。**複数のプロセス**がmach portに**メッセージを送信**できますが、常に**読み取り可能なのは単一のプロセスだけ**です。
 
-メッセージは **`mach_msg_header_t`** ヘッダー、その後に続く **本文**、さらに存在する場合は **トレーラー** で構成され、メッセージへの返信を許可できます。この場合、カーネルは一方のタスクからもう一方のタスクへメッセージを渡すだけで済みます。
+メッセージはまず **`mach_msg_header_t`** ヘッダーがあり、その後に**本体**、さらに（ある場合は）**トレーラー**が続きます。また、返信を許可することもできます。この場合、カーネルはメッセージを一方のタスクからもう一方のタスクへ渡すだけです。
 
-**トレーラー** は **カーネルによってメッセージに追加される情報** であり、ユーザーは設定できません。メッセージ受信時にフラグ `MACH_RCV_TRAILER_<trailer_opt>` を使用して要求できます（要求できる情報には複数の種類があります）。
+**トレーラー**は、**カーネルがメッセージに追加する情報**（ユーザーは設定できません）であり、`MACH_RCV_TRAILER_<trailer_opt>`フラグを指定してメッセージ受信時に要求できます（要求できる情報は複数あります）。
 
 #### <span class="translation-source-anchor" id="complex-messages"></span>複雑なメッセージ
 
-ただし、追加のポート権限を渡したりメモリを共有したりするものなど、より **複雑な** メッセージもあります。この場合、カーネルはそれらのオブジェクトも受信者に送る必要があります。このような場合、ヘッダーの `msgh_bits` の最上位ビットがセットされます。
+ただし、追加のポート権限を渡したり、メモリを共有したりする、より**複雑な**メッセージもあります。この場合、カーネルはこれらのオブジェクトも受信側に送る必要があります。この場合、ヘッダーの最上位ビットである`msgh_bits`がセットされます。
 
-渡すことができるディスクリプターは、[**`mach/message.h`**](https://opensource.apple.com/source/xnu/xnu-7195.81.3/osfmk/mach/message.h.auto.html) で定義されています：<sup>[[5]](#references)</sup>
+渡すことのできるディスクリプターは[**`mach/message.h`**](https://opensource.apple.com/source/xnu/xnu-7195.81.3/osfmk/mach/message.h.auto.html)で定義されています。<sup>[[5]](#references)</sup>
 
 ```c
 #define MACH_MSG_PORT_DESCRIPTOR                0
@@ -156,33 +156,33 @@ typedef struct{
 } mach_msg_type_descriptor_t;
 ```
 
-32ビットでは、すべてのディスクリプタは12Bで、ディスクリプタの種類は11バイト目にあります。64ビットでは、サイズはさまざまです。
+32ビットでは、すべてのディスクリプターのサイズは12バイトで、ディスクリプターの種類は11バイト目にあります。64ビットではサイズはさまざまです。
 
 > [!CAUTION]
-> カーネルはディスクリプタを一方のタスクからもう一方のタスクへコピーしますが、その前に **カーネルメモリ内にコピーを作成します**。「Feng Shui」として知られるこの手法は、プロセスに自分自身宛てのディスクリプタを送信させ、**カーネルに自身のメモリ内でデータをコピーさせる**ために、複数のエクスプロイトで悪用されてきました。その後、プロセスはメッセージを受信できます（カーネルはそれらを解放します）。
+> カーネルはディスクリプターを一方のタスクからもう一方のタスクへコピーしますが、その前に**カーネルメモリ上にコピーを作成**します。「風水」として知られるこの手法は、プロセスに自身へディスクリプターを送信させ、**カーネルにデータをそのメモリへコピーさせる**ため、いくつかのエクスプロイトで悪用されてきました。その後、プロセスはメッセージを受信できます（カーネルがそれらを解放します）。
 >
-> **脆弱なプロセスにポート権限を送信する**ことも可能で、そのプロセスが権限を処理していなくても、ポート権限はプロセス内に現れます。
+> **脆弱なプロセスにポート権限を送信する**ことも可能で、ポート権限は（プロセスがそれを処理していなくても）そのプロセス内に現れます。
 
-### <span class="translation-source-anchor" id="mac-ports-apis"></span>Mac Ports API
+### <span class="translation-source-anchor" id="mac-ports-apis"></span>MacのポートAPI
 
-ポートはタスクの名前空間に紐づいているため、ポートを作成または検索する際には、タスクの名前空間も照会されます（詳しくは `mach/mach_port.h` を参照）:<sup>[[6]](#references)</sup>
+ポートはタスクの名前空間に関連付けられているため、ポートの作成や検索時にはタスクの名前空間も照会されます（詳細は`mach/mach_port.h`を参照）。<sup>[[6]](#references)</sup>
 
-- **`mach_port_allocate` | `mach_port_construct`**: ポートを **作成** します。
-  - `mach_port_allocate` は **ポートセット** も作成できます。これはポートのグループに対する受信権です。メッセージを受信すると、そのメッセージがどのポートから来たかが示されます。
-- `mach_port_allocate_name`: ポートの名前を変更します（デフォルトでは32ビット整数）
-- `mach_port_names`: 対象からポート名を取得します
-- `mach_port_type`: ある名前に対してタスクが持つ権限を取得します
-- `mach_port_rename`: ポートの名前を変更します（FDに対するdup2と同様）
-- `mach_port_allocate`: 新しいRECEIVE、PORT_SET、またはDEAD_NAMEを割り当てます
-- `mach_port_insert_right`: RECEIVEを持つポートで新しい権限を作成します
+- **`mach_port_allocate` | `mach_port_construct`**: ポートを**作成**します。
+  - `mach_port_allocate`は、**ポートセット**（ポートのグループに対する受信権）も作成できます。メッセージを受信すると、その送信元のポートが示されます。
+- `mach_port_allocate_name`: ポートの名前を変更します（デフォルトでは32ビット整数）。
+- `mach_port_names`: 対象からポート名を取得します。
+- `mach_port_type`: 名前に対するタスクの権限を取得します。
+- `mach_port_rename`: ポートの名前を変更します（FDに対するdup2のようなもの）。
+- `mach_port_allocate`: 新しいRECEIVE、PORT_SET、またはDEAD_NAMEを割り当てます。
+- `mach_port_insert_right`: RECEIVE権限を持つポートに新しい権限を作成します。
 - `mach_port_...`
-- **`mach_msg`** | **`mach_msg_overwrite`**: **Machメッセージの送受信** に使用する関数です。overwrite版では、メッセージ受信用に別のバッファを指定できます（もう一方の版では同じバッファを再利用します）。
+- **`mach_msg`** | **`mach_msg_overwrite`**: **machメッセージの送受信**に使う関数です。overwrite版では、メッセージ受信に別のバッファを指定できます（もう一方の版では同じバッファを再利用します）。
 
 ### <span class="translation-source-anchor" id="debug-mach_msg"></span>mach_msgのデバッグ
 
-関数 **`mach_msg`** と **`mach_msg_overwrite`** はメッセージの送受信に使用されるため、これらにブレークポイントを設定すると、送受信されるメッセージを調べられます。
+メッセージの送受信に使用されるのは **`mach_msg`** と **`mach_msg_overwrite`** なので、これらにブレークポイントを設定すれば、送受信されたメッセージを調べることができます。
 
-たとえば、デバッグ可能なアプリケーションを起動してデバッグを始めてください。そのアプリケーションは **この関数を使用する`libSystem.B`をロードします**。
+デバッグ可能なアプリケーションのデバッグを開始すると、**`libSystem.B` が読み込まれ、この関数が使用されます**。
 
 <pre class="language-armasm"><code class="lang-armasm"><strong>(lldb) b mach_msg
 </strong>Breakpoint 1: where = libsystem_kernel.dylib`mach_msg, address = 0x00000001803f6c20
@@ -211,7 +211,7 @@ Target 0: (SandboxedShellApp) stopped.
     frame #9: 0x0000000181a1d5c8 dyld`invocation function for block in dyld4::Loader::findAndRunAllInitializers(dyld4::RuntimeState&) const::$_0::operator()() const + 168
 </code></pre>
 
-**`mach_msg`** の引数を取得するには、レジスタを確認します。これらが引数です（[mach/message.h](https://opensource.apple.com/source/xnu/xnu-7195.81.3/osfmk/mach/message.h.auto.html) から）:
+**`mach_msg`** の引数を確認するには、レジスタを調べます。引数は次のとおりです（[mach/message.h](https://opensource.apple.com/source/xnu/xnu-7195.81.3/osfmk/mach/message.h.auto.html) より）。
 
 ```c
 __WATCHOS_PROHIBITED __TVOS_PROHIBITED
@@ -225,7 +225,7 @@ extern mach_msg_return_t        mach_msg(
 	mach_port_name_t notify);
 ```
 
-レジストリから値を取得します。
+レジスタから値を取得します。
 
 ```armasm
 reg read $x0 $x1 $x2 $x3 $x4 $x5 $x6
@@ -238,7 +238,7 @@ reg read $x0 $x1 $x2 $x3 $x4 $x5 $x6
       x6 = 0x0000000000000000 ;mach_port_name_t (notify)
 ```
 
-最初の引数を確認してメッセージヘッダーを調べます：
+最初の引数を調べてメッセージヘッダーを確認します。
 
 ```armasm
 (lldb) x/6w $x0
@@ -253,9 +253,9 @@ reg read $x0 $x1 $x2 $x3 $x4 $x5 $x6
 ; 0x40000322 -> mach_msg_id_t (msgh_id)
 ```
 
-その種の `mach_msg_bits_t` は、返信を可能にするためによく使われます。
+この種の `mach_msg_bits_t` は、応答を可能にするためによく使われます。
 
-### <span class="translation-source-anchor" id="enumerate-ports"></span>ポートの列挙
+### <span class="translation-source-anchor" id="enumerate-ports"></span>ポートを列挙する
 
 ```bash
 lsmp -p <pid>
@@ -281,21 +281,21 @@ Process (1) : launchd
                   [...]
 ```
 
-**name** はポートに付けられるデフォルトの名前です（最初の3バイトで値が **増加** していることを確認してください）。**`ipc-object`** は、ポート固有の **識別子** を **難読化** したものです。\
-また、**`send`** 権限しかないポートは、その **所有者を識別** していることにも注目してください（ポート名 + pid）。\
-さらに、**`+`** は **同じポートに接続している他のタスク** を示すために使われています。
+**name** はポートに割り当てられるデフォルトの名前です（最初の3バイトで**増加**していることを確認してください）。**`ipc-object`** は、ポートの一意な**難読化された** **識別子**です。\
+**`send`** 権限のみを持つポートが、その所有者（ポート名＋PID）を**特定している**ことにも注目してください。\
+また、**`+`** は**同じポートに接続された他のタスク**を示すために使われています。
 
-[**procesxp**](https://www.newosxbook.com/tools/procexp.html) を使って、**登録済みのサービス名** も確認できます（`com.apple.system-task-port` が必要なため、SIPを無効にしておく必要があります）。
+[**procesxp**](https://www.newosxbook.com/tools/procexp.html) を使って、**登録済みサービス名**を確認することもできます（`com.apple.system-task-port` が必要なため、SIPは無効にしています）。
 
 ```
 procesp 1 ports
 ```
 
-このツールは、iOSで[http://newosxbook.com/tools/binpack64-256.tar.gz](http://newosxbook.com/tools/binpack64-256.tar.gz)からダウンロードしてインストールできます。
+このツールは、[http://newosxbook.com/tools/binpack64-256.tar.gz](http://newosxbook.com/tools/binpack64-256.tar.gz)からダウンロードしてiOSにインストールできます。
 
 ### <span class="translation-source-anchor" id="code-example"></span>コード例
 
-**送信側** がポートを **割り当て**、名前 `org.darlinghq.example` に対する **送信権** を作成して **bootstrap server** に送る一方、送信側はその名前に対する **送信権** を要求し、それを使って **メッセージを送信** している点に注目してください。<sup>[[1]](#references)</sup>
+**送信側**がポートを**割り当て**、名前 `org.darlinghq.example` の**送信権**を作成して**ブートストラップサーバー**に送信する一方で、送信側はその名前の**送信権**を要求して、それを使って **メッセージを送信**しています。<sup>[[1]](#references)</sup>
 
 {{#tabs}}
 {{#tab name="receiver.c"}}
@@ -427,42 +427,42 @@ int main() {
 
 ## <span class="translation-source-anchor" id="privileged-ports"></span>特権ポート
 
-一部の特別なポートでは、そのポートに対する **SEND** 権限を持つタスクが、**特定の機密性の高い操作を実行したり、特定の機密性の高いデータにアクセスしたり** できます。これらのポートは、その機能に加え、**タスク間で SEND 権限を共有できる** ことから、攻撃者にとって興味深いものです。
+一部の特別なポートは、タスクがそのポートに対する **SEND** 権限を持つ場合、**特定の機密性の高い操作を実行したり、機密データにアクセスしたり**できます。攻撃者の観点では、こうしたポートの機能に加えて、**タスク間でSEND権限を共有できる**ことから、これらのポートは興味深い対象となります。
 
-### <span class="translation-source-anchor" id="host-特殊ポート"></span><span class="translation-source-anchor" id="host-special-ports"></span>ホスト特殊ポート
+### <span class="translation-source-anchor" id="host-special-ports"></span>ホストの特別なポート
 
 これらのポートは番号で表されます。
 
-**SEND** 権限は **`host_get_special_port`** を呼び出すことで、**RECEIVE** 権限は **`host_set_special_port`** を呼び出すことで取得できます。ただし、どちらの呼び出しにも、root のみがアクセスできる **`host_priv`** ポートが必要です。さらに、以前は root が **`host_set_special_port`** を呼び出して任意のポートを乗っ取ることができ、たとえば `HOST_KEXTD_PORT` を乗っ取ってコード署名をバイパスできました（現在は SIP によって防止されています）。
+**SEND** 権限は **`host_get_special_port`** を呼び出すことで取得でき、**RECEIVE** 権限は **`host_set_special_port`** を呼び出すことで設定できます。ただし、どちらの呼び出しにも **`host_priv`** ポートが必要で、これにアクセスできるのはrootのみです。さらに、かつてはrootが **`host_set_special_port`** を呼び出して任意のポートを乗っ取り、たとえば `HOST_KEXTD_PORT` を乗っ取ってコード署名を回避することができました（現在はSIPによって阻止されています）。
 
-これらは2つのグループに分かれます。**最初の7つのポートはカーネルが所有**しており、1番は`HOST_PORT`、2番は`HOST_PRIV_PORT`、3番は`HOST_IO_MASTER_PORT`、7番は`HOST_MAX_SPECIAL_KERNEL_PORT`です。\
-番号**8** **から**始まるポートは**システムデーモンが所有**しており、その宣言は[**`host_special_ports.h`**](https://opensource.apple.com/source/xnu/xnu-4570.1.46/osfmk/mach/host_special_ports.h.auto.html)にあります。
+これらは2つのグループに分けられます。**最初の7つのポートはカーネルが所有しており**、1番が`HOST_PORT`、2番が`HOST_PRIV_PORT`、3番が`HOST_IO_MASTER_PORT`、7番が`HOST_MAX_SPECIAL_KERNEL_PORT`です。\
+番号**8** **から**始まるものは**システムデーモンが所有しており**、次のファイルで宣言されています。 [**`host_special_ports.h`**](https://opensource.apple.com/source/xnu/xnu-4570.1.46/osfmk/mach/host_special_ports.h.auto.html).
 
-- **ホストポート**: プロセスがこのポートに対する **SEND** 権限を持つ場合、以下のようなルーチンを呼び出して **システム** に関する **情報** を取得できます。
-  - `host_processor_info`: プロセッサ情報を取得
-  - `host_info`: ホスト情報を取得
-  - `host_virtual_physical_table_info`: 仮想／物理ページテーブル（MACH_VMDEBUG が必要）
-  - `host_statistics`: ホスト統計情報を取得
-  - `mach_memory_info`: カーネルメモリのレイアウトを取得
-- **ホスト特権ポート**: このポートに対する **SEND** 権限を持つプロセスは、起動データの表示やカーネル拡張の読み込みの試行など、**特権的な操作** を実行できます。この権限を取得するには、**プロセスが root である必要があります**。
-  - さらに、**`kext_request`** API を呼び出すには、Apple のバイナリにのみ付与される別のエンタイトルメント **`com.apple.private.kext*`** が必要です。
-  - 呼び出し可能なその他のルーチンは以下のとおりです。
-    - `host_get_boot_info`: `machine_boot_info()` を取得
-    - `host_priv_statistics`: 特権統計情報を取得
-    - `vm_allocate_cpm`: 連続した物理メモリを割り当て
-    - `host_processors`: ホストプロセッサへの送信権限
-    - `mach_vm_wire`: メモリを常駐させる
-  - **root** はこの権限にアクセスできるため、`host_set_[special/exception]_port[s]` を呼び出して **ホスト特殊ポートまたは例外ポートを乗っ取る** ことができます。
+- **Host port**：プロセスがこのポートに対する**SEND**権限を持っている場合、そのルーチンを呼び出して**システム**の**情報**を取得できます。たとえば、次のようなものがあります。
+  - `host_processor_info`：プロセッサ情報を取得
+  - `host_info`：ホスト情報を取得
+  - `host_virtual_physical_table_info`：仮想／物理ページテーブル（MACH_VMDEBUGが必要）
+  - `host_statistics`：ホスト統計情報を取得
+  - `mach_memory_info`：カーネルメモリのレイアウトを取得
+- **Host Priv port**：このポートに対する**SEND**権限を持つプロセスは、起動データの表示やカーネル拡張機能の読み込みの試行など、**特権操作**を実行できます。この権限を得るには、**プロセスがrootである必要があります**。
+  - さらに、**`kext_request`** APIを呼び出すには、**`com.apple.private.kext*`** という追加のエンタイトルメントが必要で、これらはAppleのバイナリにのみ付与されます。
+  - 呼び出し可能なその他のルーチンは次のとおりです。
+    - `host_get_boot_info`: Get `machine_boot_info()`
+    - `host_priv_statistics`：特権統計情報を取得
+    - `vm_allocate_cpm`：連続した物理メモリを割り当て
+    - `host_processors`：ホストプロセッサへの送信権を取得
+    - `mach_vm_wire`：メモリを常駐化
+  - **root**はこの権限にアクセスできるため、`host_set_[special/exception]_port[s]`を呼び出して、**ホストの特殊ポートまたは例外ポートを乗っ取る**ことができます。
 
-以下を実行すると、**すべてのホスト特殊ポートを確認** できます。
+次を実行すると、**ホストのすべての特殊ポートを確認できます**。
 
 ```bash
 procexp all ports | grep "HSP"
 ```
 
-### <span class="translation-source-anchor" id="task-special-ports"></span>タスクの特別なポート
+### <span class="translation-source-anchor" id="task-special-ports"></span>タスク特殊ポート
 
-これらはよく知られたサービス用に予約されたポートです。`task_[get/set]_special_port` を呼び出すことで取得・設定できます。これらは `task_special_ports.h` にあります。
+これらは、広く知られたサービス用に予約されているポートです。`task_[get/set]_special_port`を呼び出して取得／設定できます。これらは`task_special_ports.h`に定義されています。
 
 ```c
 typedef	int	task_special_port_t;
@@ -475,51 +475,51 @@ typedef	int	task_special_port_t;
 #define TASK_PAGED_LEDGER_PORT	6	/* Paged resource ledger for task. */
 ```
 
-ここから [here](https://web.mit.edu/darwin/src/modules/xnu/osfmk/man/task_get_special_port.html):<sup>[[8]](#references)</sup>
+[こちら](https://web.mit.edu/darwin/src/modules/xnu/osfmk/man/task_get_special_port.html)から：<sup>[[8]](#references)</sup>
 
-- **TASK_KERNEL_PORT**\[task-self send right]: このタスクを制御するために使用されるポート。タスクに影響するメッセージの送信に使用されます。これは **mach_task_self（下記の「タスクポート」を参照）** が返すポートです。
-- **TASK_BOOTSTRAP_PORT**\[bootstrap send right]: タスクのブートストラップポート。他のシステムサービスのポートを返すよう要求するメッセージの送信に使用されます。
-- **TASK_HOST_NAME_PORT**\[host-self send right]: このタスクが属するホストの情報を要求するために使用されるポート。これは **mach_host_self** が返すポートです。
-- **TASK_WIRED_LEDGER_PORT**\[ledger send right]: このタスクが有線カーネルメモリを取得する元を示すポート。
-- **TASK_PAGED_LEDGER_PORT**\[ledger send right]: このタスクがデフォルトのメモリ管理下にあるメモリを取得する元を示すポート。
+- **TASK_KERNEL_PORT**\[タスク自身の送信権]：このタスクを制御するためのポートです。タスクに影響を与えるメッセージの送信に使用されます。**mach_task_self（下記の「タスクポート」を参照）** が返すポートです。
+- **TASK_BOOTSTRAP_PORT**\[ブートストラップ送信権]：タスクのブートストラップポートです。他のシステムサービスポートを返すよう要求するメッセージの送信に使用されます。
+- **TASK_HOST_NAME_PORT**\[ホスト自身の送信権]：このタスクを含むホストの情報を要求するためのポートです。**mach_host_self**が返すポートです。
+- **TASK_WIRED_LEDGER_PORT**\[台帳の送信権]：このタスクがワイヤードカーネルメモリを割り当てる元を示すポートです。
+- **TASK_PAGED_LEDGER_PORT**\[台帳送信権]：このタスクが既定のメモリ管理対象メモリを取得する元を示すポート。
 
 ### <span class="translation-source-anchor" id="task-ports"></span>タスクポート
 
-もともと Mach には「プロセス」はなく、「タスク」がありました。タスクはスレッドのコンテナに近いものと考えられていました。Mach が BSD と統合された際、**各タスクは BSD プロセスに対応付けられました**。そのため、すべての BSD プロセスはプロセスとして必要な情報を持ち、すべての Mach タスクも内部の仕組みを持っています（存在しない pid 0 は例外で、これはその `kernel_task`).
+もともとMachには「プロセス」はなく、「タスク」があり、これはスレッドを格納するコンテナに近いものと考えられていました。MachがBSDと統合されたとき、**各タスクはBSDプロセスと対応付けられました**。したがって、すべてのBSDプロセスはプロセスとして必要な詳細情報を備えており、すべてのMachタスクにも内部機構があります（存在しないPID 0、つまり`kernel_task`を除きます）。
 
-これに関連する非常に興味深い関数が2つあります。<sup>[[7]](#references)</sup>
+これに関連する興味深い関数が2つあります。<sup>[[7]](#references)</sup>
 
-- `task_for_pid(target_task_port, pid, &task_port_of_pid)`: によって指定されたものに関連するタスクの task por に対する SEND 権を取得する `pid` そして、指定された先に渡してください `target_task_port` （通常は、これを使用した呼び出し元のタスクです `mach_task_self()`, ただし、別のタスクを介した SEND ポートである可能性もあります。)
-- `pid_for_task(task, &pid)`: タスクへの SEND 権限が与えられた場合、そのタスクがどの PID に関連付けられているかを特定する。
+- `task_for_pid(target_task_port, pid, &task_port_of_pid)`: 指定された`pid`に対応するタスクのポートのSEND権を取得し、指定された`target_task_port`に渡します（通常は`mach_task_self()`を使った呼び出し元タスクですが、別のタスクに対するSENDポートの場合もあります）。
+- `pid_for_task(task, &pid)`: タスクへのSEND権を指定すると、そのタスクに対応するPIDを調べます。
 
-タスク内で操作を実行するには、そのタスクには a が必要だった `SEND` 自身を呼び出す権利 `mach_task_self()` （それが使用するその `task_self_trap` (28)). この権限があれば、タスクは次のような複数の操作を実行できます。
+タスク内で操作を行うには、タスク自身に対する`SEND`権が必要です。これは`mach_task_self()`を呼び出して取得します（この関数は`task_self_trap`（28）を使用します）。この権限により、タスクは次のような操作を実行できます。
 
-- `task_threads`: タスクの各スレッドのすべてのタスクポートに対するSEND権を取得する
-- `task_info`: タスクに関する情報を取得
+- `task_threads`: タスクのスレッドに属するすべてのタスクポートへのSEND権を取得する
+- `task_info`: タスクに関する情報を取得する
 - `task_suspend/resume`: タスクを一時停止または再開する
 - `task_[get/set]_special_port`
-- `thread_create`: スレッドを作成
+- `thread_create`: スレッドを作成する
 - `task_[get/set]_state`: タスクの状態を制御する
-- その他の情報は [**mach/task.h**](https://github.com/phracker/MacOSX-SDKs/blob/master/MacOSX11.3.sdk/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/mach/task.h)
+- その他の関数は[**mach/task.h**](https://github.com/phracker/MacOSX-SDKs/blob/master/MacOSX11.3.sdk/System/Library/Frameworks/Kernel.framework/Versions/A/Headers/mach/task.h)にあります
 
 > [!CAUTION]
-> **別のタスク**の task port に対する SEND 権限があれば、その別のタスクに対してもこのような操作を実行できることに注意してください。
+> タスクポートに対するSEND権があれば、**別のタスク**に対してもこのような操作を実行できることに注意してください。
 
-さらに、task port も **`vm_map`** ポートであり、これにより呼び出し元は、次のような関数を使ってタスク内のメモリを **読み取り、操作** できます `vm_read()` および `vm_write()`. これは、別のタスクのタスクポートに対する SEND 権限を持つタスクは、**そのタスクにコードを注入できる**ことを意味します。
+さらに、タスクポートは **`vm_map`** ポートでもあり、呼び出し元は`vm_read()`や`vm_write()`などの関数を使って、タスク内の**メモリを読み取り、操作**できます。つまり、別のタスクのタスクポートに対するSEND権を持つタスクは、**そのタスクにコードを注入**できます。
 
-**カーネルもタスクである**ため、誰かが**SEND 権限**を取得できた場合、**`kernel_task`**、カーネルに任意の処理を実行させられるようになります（ジェイルブレイク）。
+**カーネルもタスク**であるため、誰かが **`kernel_task`** に対する**SEND権限**を取得できれば、カーネルに任意の処理を実行させることができます（脱獄）。
 
-- 呼び出し `mach_task_self()` 呼び出し元タスクがこのポートの**名前を取得する**ためです。このポートが**継承**されるのは、**`exec()`**; 新しいタスクが作成され、 `fork()` 新しいタスクポートを取得する（特例として、タスクも、...の後に新しいタスクポートを取得する `exec()`suid バイナリ内で）。タスクを起動してそのポートを取得する唯一の方法は、["port swap dance"を行うことです](https://robert.sesek.com/2014/1/changes_to_xnu_mach_ipc.html) あることをしている間に `fork()`.
-- これらはポートにアクセスするための制限です（取得元は `macos_task_policy` バイナリから `AppleMobileFileIntegrity`):
-  - アプリに **`com.apple.security.get-task-allow` entitlement** を持つプロセスは、**同じユーザーであればタスクポートにアクセスできます**（デバッグのために Xcode が追加することがよくあります）。**公証**プロセスでは、製品版リリースでこれを許可しません。
-  - **`com.apple.system-task-ports`** エンタイトルメントを持つアプリは、カーネルを除く**あらゆるプロセスのタスクポート**を取得できます。古いバージョンでは **`task_for_pid-allow`** と呼ばれていました。このエンタイトルメントは Apple のアプリケーションにのみ付与されます。
-  - **Root はタスクポートにアクセスできます**。対象は、**hardened** runtime を使用してコンパイルされておらず、Apple 製でもないアプリケーション**です**。
+- `mach_task_self()`を呼び出すと、呼び出し元タスクに対するこのポートの**名前を取得**できます。このポートが**継承**されるのは **`exec()`** をまたぐ場合のみです。`fork()`で新しく作成されたタスクには新しいタスクポートが割り当てられます（例外として、suidバイナリで`exec()`を実行した後も新しいタスクポートが割り当てられます）。タスクを起動してそのポートを取得する唯一の方法は、`fork()`の実行中に[「ポートスワップ・ダンス」](https://robert.sesek.com/2014/1/changes_to_xnu_mach_ipc.html)を行うことです。
+- ポートへのアクセスには、次の制限があります（バイナリ`AppleMobileFileIntegrity`に含まれる`macos_task_policy`より）。
+  - アプリに **`com.apple.security.get-task-allow`エンタイトルメント**がある場合、**同じユーザーのプロセスがタスクポートにアクセスできます**（デバッグ用にXcodeが追加することがよくあります）。**公証**のプロセスでは、製品版リリースでこれが許可されません。
+  - **`com.apple.system-task-ports`** エンタイトルメントを持つアプリは、カーネルを除く**任意のプロセスの**タスクポートを取得できます。以前のバージョンでは **`task_for_pid-allow`** という名前でした。これはApple製アプリにのみ付与されます。
+  - **ルートユーザーは** **ハードニング**されたランタイムでコンパイルされていない（かつApple製ではない）アプリケーションのタスクポートに**アクセスできます**。
 
-**task name port:** _task port_ の非特権版です。task を参照しますが、制御することはできません。これを通じて利用できると思われる唯一のものは `task_info()`.
+**タスク名ポート：** _タスクポート_ の非特権バージョンです。タスクを参照しますが、その制御はできません。利用できると思われる機能は`task_info()`だけです。
 
 ### <span class="translation-source-anchor" id="thread-ports"></span>スレッドポート
 
-スレッドにも関連付けられたポートがあり、タスクから **`task_threads`** を呼び出すか、プロセッサから `processor_set_threads` を呼び出すことで確認できます。スレッドポートに対する SEND 権限があれば、次のような `thread_act` サブシステムの関数を使用できます。
+スレッドにも関連付けられたポートがあり、タスクから **`task_threads`** を呼び出した場合や、プロセッサから`processor_set_threads`を呼び出した場合に確認できます。スレッドポートへのSEND権があれば、`thread_act`サブシステムの関数を次のように使用できます。
 
 - `thread_terminate`
 - `thread_[get/set]_state`
@@ -528,11 +528,11 @@ typedef	int	task_special_port_t;
 - `thread_info`
 - ...
 
-どのスレッドも、次を呼び出すことでこのポートを取得できます: **`mach_thread_sef`**.
+任意のスレッドから **`mach_thread_sef`** を呼び出すことで、このポートを取得できます。
 
-### <span class="translation-source-anchor" id="shellcode-injection-in-thread-via-task-port"></span>Task port を介したスレッドへのシェルコード注入
+### <span class="translation-source-anchor" id="shellcode-injection-in-thread-via-task-port"></span>タスクポート経由でスレッドにシェルコードをインジェクションする
 
-以下からシェルコードを取得できます:
+シェルコードは次の場所から入手できます。
 
 
 {{#ref}}
@@ -589,7 +589,7 @@ processIdentifier]);
 {{#endtab}}
 {{#endtabs}}
 
-前述のプログラムを**コンパイル**し、同じユーザーの権限でコードをインジェクトできるように**エンタイトルメント**を追加します（追加しない場合は **sudo** を使用する必要があります）。<sup>[[3]](#references)</sup>
+前述のプログラムを**コンパイル**し、同じユーザーとしてコードをインジェクトできるように**エンタイトルメント**を追加します（そうでない場合は**sudo**を使用する必要があります）。<sup>[[3]](#references)</sup>
 
 <details>
 
@@ -803,17 +803,17 @@ gcc -framework Foundation -framework Appkit sc_inject.m -o sc_inject
 ```
 
 > [!TIP]
-> iOS でこれを動作させるには、書き込み可能なメモリを実行可能にするための entitlement `dynamic-codesigning` が必要です。
+> iOSでこれを機能させるには、書き込み可能なメモリを実行可能にするために`dynamic-codesigning`エンタイトルメントが必要です。
 
-### <span class="translation-source-anchor" id="dylib-injection-in-thread-via-task-port"></span>Task port を介したスレッドへの Dylib インジェクション
+### <span class="translation-source-anchor" id="dylib-injection-in-thread-via-task-port"></span>タスクポート経由でスレッドにDylibをインジェクションする
 
-macOS では **スレッド** を **Mach** または **posix `pthread` API** を使用して操作できます。前のインジェクションで生成したスレッドは Mach API を使用して生成したため、**posix に準拠していません**。
+macOSでは**スレッド**を**Mach**経由、または**POSIXの`pthread` API**を使用して操作できます。前のインジェクションで生成したスレッドはMach APIを使って生成したため、**POSIX互換ではありません**。
 
-**単純なシェルコードを注入**してコマンドを実行できました。これは、**posix 準拠の API に対応する必要がなく**、Mach に対応するだけでよかったためです。**より複雑なインジェクション**では、**スレッド**も **posix 準拠**である必要があります。
+**POSIX互換APIを使う必要がなく**、Machだけでよかったため、コマンドを実行する**単純なシェルコードをインジェクション**できました。**より複雑なインジェクション**では、**スレッド**も**POSIX互換**である必要があります。
 
-そのため、**スレッドを改善する** には、**`pthread_create_from_mach_thread`** を呼び出して **有効な pthread を作成する** 必要があります。その後、この新しい pthread から **dlopen を呼び出して** システム内の **dylib をロード** できます。これにより、異なる動作を実行するたびに新しいシェルコードを記述する代わりに、カスタムライブラリをロードできます。<sup>[[2]](#references)</sup>
+したがって、**スレッドを改善する**には **`pthread_create_from_mach_thread`** を呼び出して、**有効なpthreadを作成する**必要があります。その後、この新しいpthreadから**dlopenを呼び出して**システム上の**dylibを読み込む**ことができます。そのため、別の処理を行う新しいシェルコードを書く代わりに、カスタムライブラリを読み込めます。<sup>[[2]](#references)</sup>
 
-**dylib の例** は以下で確認できます（たとえば、ログを生成し、そのログを監視できるものがあります）。
+**サンプルのdylib**はこちらにあります（たとえば、ログを生成して、それをリッスンできるようにするものなど）。
 
 
 {{#ref}}
@@ -1102,51 +1102,51 @@ gcc -framework Foundation -framework Appkit dylib_injector.m -o dylib_injector
 ./inject <pid-of-mysleep> </path/to/lib.dylib>
 ```
 
-### <span class="translation-source-anchor" id="thread-hijacking-via-task-port"></span>Task port を介したスレッドハイジャック <a href="#step-1-thread-hijacking" id="step-1-thread-hijacking"></a>
+### <span class="translation-source-anchor" id="thread-hijacking-via-task-port"></span>タスクポート経由でスレッドを乗っ取る <a href="#step-1-thread-hijacking" id="step-1-thread-hijacking"></a>
 
-この手法では、プロセスのスレッドをハイジャックします。
+この手法では、プロセスのスレッドを乗っ取ります。
 
 
 {{#ref}}
 macos-thread-injection-via-task-port.md
 {{#endref}}
 
-### <span class="translation-source-anchor" id="task-port-injection-detection"></span>Task Port インジェクションの検出
+### <span class="translation-source-anchor" id="task-port-injection-detection"></span>タスクポートインジェクションの検出
 
-`task_for_pid` または `thread_create_*` を呼び出すと、カーネル内の struct task にあるカウンターがインクリメントされます。このカウンターには、ユーザーモードから task_info(task, TASK_EXTMOD_INFO, ...) を呼び出してアクセスできます。
+`task_for_pid`または`thread_create_*`を呼び出すと、カーネル内のtask構造体のカウンターが増加します。この値には、ユーザーモードからtask_info(task, TASK_EXTMOD_INFO, ...)を呼び出してアクセスできます。
 
 ## <span class="translation-source-anchor" id="exception-ports"></span>例外ポート
 
-スレッドで例外が発生すると、その例外はスレッドに指定された例外ポートへ送られます。スレッドが処理しなければ、タスクの例外ポートへ送られます。タスクも処理しなければ、launchd が管理するホストポートへ送られ、そこで受理されます。これは例外トリアージと呼ばれます。
+スレッドで例外が発生すると、その例外はスレッドに指定された例外ポートに送られます。スレッドが例外を処理しない場合、タスクの例外ポートに送られます。タスクが処理しない場合、launchd が管理するホストポートに送られます（そこで確認応答されます）。これを例外トリアージと呼びます。
 
-適切に処理されなかった場合、最終的には通常、ReportCrash デーモンがレポートを処理します。ただし、同じタスク内の別のスレッドが例外を処理することも可能です。`PLCreashReporter` のようなクラッシュレポートツールは、この仕組みを利用しています。
+通常、適切に処理されなければ、最終的にレポートは ReportCrash デーモンによって処理されることに注意してください。ただし、同じタスク内の別のスレッドが例外を処理することも可能です。これは、`PLCreashReporter`のようなクラッシュレポートツールが行うことです。
 
 ## <span class="translation-source-anchor" id="other-objects"></span>その他のオブジェクト
 
 ### <span class="translation-source-anchor" id="clock"></span>クロック
 
-どのユーザーもクロックの情報にアクセスできますが、時刻の設定やその他の設定の変更には root 権限が必要です。
+誰でもクロックに関する情報にアクセスできますが、時刻を設定したりその他の設定を変更したりするには、root 権限が必要です。
 
-情報を取得するには、`clock` サブシステムの関数を呼び出せます。たとえば、`clock_get_time`、`clock_get_attributtes`、`clock_alarm` です。\
-値を変更するには、`clock_priv` サブシステムの `clock_set_time` や `clock_set_attributes` などの関数を使用できます。
+情報を取得するには、`clock`サブシステムの関数を呼び出します。たとえば、`clock_get_time`、`clock_get_attributtes`、`clock_alarm`などです。\
+値を変更するには、`clock_priv`サブシステムを使用し、`clock_set_time`や`clock_set_attributes`などの関数を呼び出します。
 
 ### <span class="translation-source-anchor" id="processors-and-processor-set"></span>プロセッサとプロセッサセット
 
-プロセッサ API では、`processor_start`、`processor_exit`、`processor_info`、`processor_get_assignment` などの関数を通じて、単一の論理プロセッサを制御できます。
+プロセッサ API を使用すると、`processor_start`、`processor_exit`、`processor_info`、`processor_get_assignment`などの関数を通じて、単一の論理プロセッサを制御できます。
 
-さらに、**プロセッサセット** の API を使うと、複数のプロセッサをグループ化できます。**`processor_set_default`** を呼び出すと、デフォルトのプロセッサセットを取得できます。\
-プロセッサセットを操作するための主な API は次のとおりです。
+さらに、**プロセッサセット** API を使うと、複数のプロセッサをグループ化できます。**`processor_set_default`** を呼び出すことで、デフォルトのプロセッサセットを取得できます。\
+プロセッサセットを操作する際に役立つ API をいくつか紹介します。
 
 - `processor_set_statistics`
-- `processor_set_tasks`: プロセッサセット内のすべてのタスクに対する send right の配列を返します
-- `processor_set_threads`: プロセッサセット内のすべてのスレッドに対する send right の配列を返します
+- `processor_set_tasks`：プロセッサセット内のすべてのタスクに対する send 権限の配列を返します
+- `processor_set_threads`：プロセッサセット内のすべてのスレッドに対する send 権限の配列を返します
 - `processor_set_stack_usage`
 - `processor_set_info`
 
-[**この記事**](https://reverse.put.as/2014/05/05/about-the-processor_set_tasks-access-to-kernel-memory-vulnerability/) で述べられているように、以前は **`processor_set_tasks`** を呼び出して各プロセスのホストポートを取得することで、前述の、ほかのプロセスのタスクポートを取得するための保護を回避し、そのプロセスを制御できました。<sup>[[10]](#references)</sup>\
-現在、この関数の使用には root 権限が必要で、保護も適用されているため、これらのポートを取得できるのは保護されていないプロセスに限られます。<sup>[[10]](#references)</sup>
+[**この記事**](https://reverse.put.as/2014/05/05/about-the-processor_set_tasks-access-to-kernel-memory-vulnerability/)で述べたように、以前は、**`processor_set_tasks`** を呼び出して各プロセスのホストポートを取得することで、前述の保護を回避し、他のプロセスのタスクポートを取得して制御できました。<sup>[[10]](#references)</sup>\
+現在、この関数を使うには root 権限が必要で、保護も施されているため、保護されていないプロセスからしかこれらのポートを取得できません。<sup>[[10]](#references)</sup>
 
-次のコードで試せます。
+次のようにして試せます。
 
 <details>
 
@@ -1257,44 +1257,44 @@ int main(int argc, char *argv[]) {
 
 ### <span class="translation-source-anchor" id="basic-information-1"></span>基本情報
 
-XPCは、XNU（macOSで使用されるカーネル）のプロセス間通信（inter-Process Communication）を意味し、macOSとiOSにおける**プロセス間の通信**のためのフレームワークです。XPCは、システム上の**異なるプロセス間で安全な非同期メソッド呼び出しを行う**仕組みを提供します。これはAppleのセキュリティモデルの一部であり、各**コンポーネント**がその役割を果たすために**必要な権限だけ**で動作する、**権限を分離したアプリケーションの作成**を可能にします。これにより、プロセスが侵害された場合に生じ得る被害を抑えられます。
+XPC（XNU（macOS が使用するカーネル）のプロセス間通信）は、macOS および iOS で**プロセス間通信**を行うためのフレームワークです。XPC は、システム上の**異なるプロセス間で安全かつ非同期にメソッドを呼び出す**仕組みを提供します。これは Apple のセキュリティパラダイムの一部であり、**権限を分離したアプリケーションの作成**を可能にします。各**コンポーネント**は、役割を果たすために必要な**権限だけ**で実行されるため、プロセスが侵害された場合に生じる被害を抑えられます。
 
-この**通信の仕組み**と、それが**どのように脆弱になり得るか**について詳しくは、以下を参照してください。
+この**通信の仕組み**や、どのように**脆弱性が生じ得るか**については、以下を参照してください。
 
 
 {{#ref}}
 macos-xpc/
 {{#endref}}
 
-## MIG - Mach Interface Generator
+## <span class="translation-source-anchor" id="mig---mach-interface-generator"></span>MIG - Mach インターフェイス・ジェネレーター
 
-MIGは、**Mach IPCのコードを作成するプロセスを簡素化する**ために作られました。RPCをプログラムする作業には、引数のパック、メッセージの送信、サーバーでのデータのアンパックなど、共通する処理が多いためです。
+MIG は、Mach IPC コードの作成を**簡素化する**ために作られました。これは、RPC のプログラミングでは多くの作業（引数のパッキング、メッセージの送信、サーバー側でのデータのアンパッキングなど）が共通しているためです。
 
-MICは基本的に、指定された定義（IDL -Interface Definition language-）に従ってサーバーとクライアントが通信するための**必要なコードを生成します**。生成されたコードが見栄えのよいものでなくても、開発者はそれをインポートするだけで済み、コードは以前よりずっと簡潔になります。
+MICは基本的に、所定の定義（IDL（インターフェース定義言語））に基づいて、サーバーとクライアントが通信するために必要な**コードを生成します**。生成されたコードがどれほど見苦しくても、開発者はそれをインポートするだけで済み、コードは以前よりずっとシンプルになります。
 
-詳しくは、以下を参照してください。
+詳細はこちらを確認してください:
 
 
 {{#ref}}
 macos-mig-mach-interface-generator.md
 {{#endref}}
 
-## <span class="translation-source-anchor" id="mig-handler-type-confusion---fake-vtable-pointer-chain-hijack"></span>MIGハンドラーの型の混同 -> 偽のvtableポインターチェーンの乗っ取り
+## <span class="translation-source-anchor" id="mig-handler-type-confusion---fake-vtable-pointer-chain-hijack"></span>MIGハンドラーの型混同 → 偽のvtableポインタチェーンによる乗っ取り
 
-MIGハンドラーが**Machメッセージで指定されたIDを使ってC++オブジェクトを取得し**（たとえば、内部のObject Mapから取得し）、その後**実際の動的型を検証せずに特定の具象型だと決めつける**と、後続の仮想呼び出しが攻撃者の制御するポインターを経由してディスパッチされる可能性があります。`coreaudiod`の`com.apple.audio.audiohald`サービス（CVE-2024-54529）では、`_XIOContext_Fetch_Workgroup_Port`は検索で得た`HALS_Object`を`ioct`として使用し、次の経路でvtable呼び出しを実行しました。<sup>[[9]](#references)</sup>
+MIGハンドラーがMachメッセージで渡されたIDを使って**C++オブジェクトを取得し**（たとえば内部のObject Mapから取得し）、実際の動的型を検証せずに**特定の具象型であると決めつける**と、その後の仮想関数呼び出しが攻撃者の制御するポインタを経由してディスパッチされる可能性があります。`coreaudiod`の`com.apple.audio.audiohald`サービス（CVE-2024-54529）では、`_XIOContext_Fetch_Workgroup_Port`が検索された`HALS_Object`を`ioct`として扱い、次のようにvtable経由で呼び出しを実行しました。<sup>[[9]](#references)</sup>
 
 ```asm
 mov rax, qword ptr [rdi]
 call qword ptr [rax + 0x168]  ; indirect call through vtable slot
 ```
 
-`rax` は **複数回のデリファレンス** に由来するため、悪用には単一の上書きではなく、構造化されたポインタチェーンが必要です。動作する配置の一例を以下に示します。
+`rax`は**複数回の間接参照**を経て得られるため、悪用には単一の上書きではなく、構造化されたポインタチェーンが必要です。動作するレイアウトの一例：
 
-1. **型を取り違えられたヒープオブジェクト**（`ioct` として扱われるもの）に、攻撃者が制御するメモリを指す **+0x68 のポインタ** を配置します。
-2. その制御下のメモリに、**偽の vtable** を指す **+0x0 のポインタ** を配置します。
-3. 偽の vtable に **+0x168 の呼び出し先** を書き込みます。これにより、ハンドラが `[rax+0x168]` をデリファレンスした際に、攻撃者が選んだコードへジャンプします。
+1. **型を取り違えられたヒープオブジェクト**（`ioct`として扱われる）内に、攻撃者が制御するメモリを指す **+0x68のポインタ**を配置します。
+2. その制御下にあるメモリに、**偽のvtable**を指す **+0x0のポインタ**を配置します。
+3. 偽のvtableでは **+0x168に呼び出し先**を書き込み、`[rax+0x168]`を逆参照したときにハンドラーが攻撃者の選んだコードへジャンプするようにします。
 
-概念的には、次のようになります。
+Conceptually:
 
 ```
 HALS_Object + 0x68  -> controlled_object
@@ -1302,25 +1302,25 @@ HALS_Object + 0x68  -> controlled_object
 *(fake_vtable + 0x168)     -> RIP target
 ```
 
-### <span class="translation-source-anchor" id="lldb-triage-to-anchor-the-gadget"></span>ガジェットを特定するためのLLDBによる初期調査
+### <span class="translation-source-anchor" id="lldb-triage-to-anchor-the-gadget"></span>LLDBでガジェットの位置を特定する
 
-1. **障害が発生するハンドラでブレーク**（または`mach_msg`/`dispatch_mig_server`）し、クラッシュを発生させてディスパッチチェーン（`HALB_MIGServer_server -> dispatch_mig_server -> _XIOContext_Fetch_Workgroup_Port`）を確認します。
-2. クラッシュ時のフレームで逆アセンブルし、**間接呼び出しのスロットオフセット**（`call qword ptr [rax + 0x168]`）を記録します。
-3. レジスタとメモリを調べ、`rdi`（ベースオブジェクト）と`rax`（vtableポインタ）の出所、および上記のオフセットに制御可能なデータで到達できるかどうかを確認します。
-4. オフセットマップを使って **0x68 -> 0x0 -> 0x168** チェーンに合わせてヒープを整形し、型の混同をMachサービス内で確実に制御フローを奪取できる状態へ変換します。
+1. **障害が発生するハンドラー**（または`mach_msg`/`dispatch_mig_server`）にブレークポイントを設定し、クラッシュを発生させてディスパッチチェーンを確認します（`HALB_MIGServer_server -> dispatch_mig_server -> _XIOContext_Fetch_Workgroup_Port`）。
+2. クラッシュ時のフレームで逆アセンブルし、**間接呼び出しスロットのオフセット**（`call qword ptr [rax + 0x168]`）を確認します。
+3. レジスターとメモリーを調べて、`rdi`（ベースオブジェクト）と`rax`（vtableポインタ）の由来、および上記のオフセットに制御可能なデータで到達できるかどうかを確認します。
+4. オフセットマップを使ってヒープを整形し、**0x68 → 0x0 → 0x168**のチェーンを作ることで、型混同をMachサービス内での確実な制御フロー乗っ取りに変えます。
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [Machポート – Darlingドキュメント](https://docs.darlinghq.org/internals/macos-specifics/mach-ports.html)
+- [1] [Machポート – Darling Docs](https://docs.darlinghq.org/internals/macos-specifics/mach-ports.html)
 - [2] [macOSでのコードインジェクション – knight.sc](https://knight.sc/malware/2019/03/15/code-injection-on-macos.html)
-- [3] [knightsc/inject.c – リモートMachタスクへのdlopenを使用したdylibインジェクション（Gist）](https://gist.github.com/knightsc/45edfc4903a9d2fa9f5905f60b02ce5a)
-- [4] [一斉に話さないで：audit tokenの偽装によるmacOSでの権限昇格 – Sector 7](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)
+- [3] [knightsc/inject.c – リモートMachタスクへのdlopenによるdylibインジェクション（Gist）](https://gist.github.com/knightsc/45edfc4903a9d2fa9f5905f60b02ce5a)
+- [4] [一斉に話さないで：監査トークンの偽装によるmacOSの権限昇格 – Sector 7](https://sector7.computest.nl/post/2023-10-xpc-audit-token-spoofing/)
 - [5] [XNU — `osfmk/mach/message.h`（Machメッセージの構造体とフラグ）](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/message.h)
 - [6] [XNU — `osfmk/mach/mach_port.defs`（ポート操作用MIGインターフェース）](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/mach_port.defs)
-- [7] [XNU — `osfmk/mach/task.defs`（`task_for_pid`、スレッド／タスクのポート操作）](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task.defs)
+- [7] [XNU — `osfmk/mach/task.defs`（`task_for_pid`、スレッド／タスクポート操作）](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/mach/task.defs)
 - [8] [task_get_special_port – MIT Darwin XNUマニュアル](https://web.mit.edu/darwin/src/modules/xnu/osfmk/man/task_get_special_port.html)
-- [9] [Project Zero – Sound Barrier 2](https://projectzero.google/2026/01/sound-barrier-2.html)
-- [10] [processor_set_tasks()によるカーネルメモリへのアクセスの脆弱性について – reverse.put.as](https://reverse.put.as/2014/05/05/about-the-processor_set_tasks-access-to-kernel-memory-vulnerability/)
+- [9] [プロジェクト・ゼロ – サウンドバリア 2](https://projectzero.google/2026/01/sound-barrier-2.html)
+- [10] [processor_set_tasks()によるカーネルメモリーへのアクセス脆弱性について – reverse.put.as](https://reverse.put.as/2014/05/05/about-the-processor_set_tasks-access-to-kernel-memory-vulnerability/)
 - [11] [XNU — `osfmk/ipc/ipc_port.h`（ポート権限と内部構造）](https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/ipc/ipc_port.h)
 
 {{#include ../../../../banners/hacktricks-training.md}}

@@ -5,18 +5,19 @@
 ## Objective-C
 
 > [!CAUTION]
-> Objective-C で書かれたプログラムは、[Mach-O バイナリ](macos-files-folders-and-binaries/universal-binaries-and-mach-o-format.md)にコンパイルしてもランタイムメタデータを保持します。これにはクラス名とメソッド名、メソッドの型エンコーディング、インスタンス変数の名前と型が含まれます。Objective-C の動的ランタイムは、この情報を利用します。 <sup>[[1]](#references)</sup>
+> Objective-Cで記述されたプログラムは、[Mach-Oバイナリ](macos-files-folders-and-binaries/universal-binaries-and-mach-o-format.md)にコンパイルされてもランタイムメタデータを保持します。このメタデータには、Objective-Cの動的ランタイムを支えるクラス名、メソッド名、型エンコーディング、インスタンス変数の名前と型が含まれます。<sup>[[1]](#references)</sup>
 
-この情報は[**class-dump**](https://github.com/nygard/class-dump)を使用して取得できます：
+この情報は、[**class-dump**](https://github.com/nygard/class-dump)を使って調べることができます。
 
 ```bash
 class-dump Kindle.app
 ```
-これらの名前は、binary の reversing をより困難にするために obfuscate されることがあります。
 
-## クラス、メソッド、オブジェクト
+リバースエンジニアリングを難しくするため、これらの名前は難読化されている場合があります。
 
-### インターフェース、プロパティ、メソッド
+## <span class="translation-source-anchor" id="classes-methods--objects"></span>クラス、メソッド、オブジェクト
+
+### <span class="translation-source-anchor" id="interface-properties--methods"></span>インターフェース、プロパティ、メソッド
 
 ```objectivec
 // Declare the interface of the class
@@ -33,7 +34,7 @@ class-dump Kindle.app
 @end
 ```
 
-### **クラス**
+### <span class="translation-source-anchor" id="class"></span>**クラス**
 
 ```objectivec
 @implementation MyVehicle
@@ -51,9 +52,9 @@ class-dump Kindle.app
 @end
 ```
 
-### **Object & Call Method**
+### <span class="translation-source-anchor" id="object--call-method"></span>**オブジェクトとメソッド呼び出し**
 
-インスタンスを作成するとき、**`alloc`** はオブジェクト用の領域を確保してゼロで初期化します。続いて **`init`** メソッドがオブジェクトの初期状態を設定します。 <sup>[[2]](#references)</sup>
+インスタンスを作成するには、**`alloc`** でオブジェクトの領域を確保し、ゼロ初期化します。次に、**`init`** メソッドでオブジェクトの初期状態を設定します。<sup>[[2]](#references)</sup>
 
 ```objectivec
 // Something like this:
@@ -67,9 +68,9 @@ MyVehicle *newVehicle = [MyVehicle new];
 [newVehicle addWheels:4];
 ```
 
-### **Class Methods**
+### <span class="translation-source-anchor" id="class-methods"></span>**クラスメソッド**
 
-Class methods are defined with the **plus sign** (+), not the hyphen (-) used with instance methods. For example, the **NSString** class method **`stringWithString`**:
+クラスメソッドは**プラス記号**（+）で定義します。インスタンスメソッドで使うハイフン（-）とは異なります。**NSString**のクラスメソッド **`stringWithString`** のように記述します。
 
 ```objectivec
 + (id)stringWithString:(NSString *)aString;
@@ -77,7 +78,7 @@ Class methods are defined with the **plus sign** (+), not the hyphen (-) used wi
 
 ### <span class="translation-source-anchor" id="setter--getter"></span>セッターとゲッター
 
-プロパティは、ドット記法を使うか、アクセサメソッドを直接呼び出して**設定**および**読み取り**ができます。
+プロパティの値は、ドット記法を使うか、アクセサーメソッドを直接呼び出すことで**設定**および**読み取り**ができます。
 
 ```objectivec
 // Set
@@ -89,9 +90,9 @@ NSLog(@"Number of wheels: %i", newVehicle.numberOfWheels);
 NSLog(@"Number of wheels: %i", [newVehicle numberOfWheels]);
 ```
 
-### **インスタンス変数**
+### <span class="translation-source-anchor" id="instance-variables"></span>**インスタンス変数**
 
-クラス内のコードでは、アクセサメソッドの代わりに、プロパティに対して自動生成されたインスタンス変数を使用できます。既定の変数名は、プロパティ名の先頭にアンダースコアを付けたものです。
+アクセサーメソッドの代わりに、クラス内のコードではプロパティ用に合成されたインスタンス変数を使用できます。デフォルトでは、プロパティ名の先頭にアンダースコアを付けた名前になります。
 
 ```objectivec
 - (void)makeLongTruck {
@@ -102,9 +103,9 @@ NSLog(@"Number of wheels: %i", [newVehicle numberOfWheels]);
 
 ### <span class="translation-source-anchor" id="protocols"></span>プロトコル
 
-プロトコルは、特定のクラス階層に依存しないメソッドを宣言します。プロトコルを採用するクラスは、その必須メソッドを実装する必要があります。 <sup>[[2]](#references)</sup>
+プロトコルは、特定のクラス階層に依存しないメソッドを宣言します。プロトコルを採用するクラスは、必須メソッドを実装する必要があります。<sup>[[2]](#references)</sup>
 
-プロトコルのメソッドは既定で**必須**です。`@required` は必須であることを明示し、`@optional` はそれ以降の宣言を任意にします。
+プロトコルメソッドはデフォルトで**必須**です。`@required`を使うとその状態を明示でき、`@optional`を使うと、それ以降の宣言が任意であることを示せます。
 
 ```objectivec
 @protocol myNewProtocol
@@ -116,7 +117,7 @@ NSLog(@"Number of wheels: %i", [newVehicle numberOfWheels]);
 @end
 ```
 
-### まとめて
+### <span class="translation-source-anchor" id="all-together"></span>まとめ
 
 ```objectivec
 // gcc -framework Foundation test_obj.m -o test_obj
@@ -171,9 +172,9 @@ int main(void) {
 }
 ```
 
-### 基本クラス
+### <span class="translation-source-anchor" id="basic-classes"></span>基本的なクラス
 
-#### String
+#### <span class="translation-source-anchor" id="string"></span>文字列
 
 ```objectivec
 // NSString
@@ -182,12 +183,13 @@ NSString *bookAuthor = [[NSString alloc] initWithCString:"J.D. Salinger" encodin
 NSString *bookPublicationYear = [NSString stringWithCString:"1951" encoding:NSUTF8StringEncoding];
 ```
 
-`NSString` のインスタンスは**不変**です。内容を追加すると新しい文字列が作成されます。
+`NSString`のインスタンスは**イミュータブル**であるため、内容を追加すると新しい文字列が生成されます。
 
 ```objectivec
 NSString *bookDescription = [NSString stringWithFormat:@"%@ by %@ was published in %@", bookTitle, bookAuthor, bookPublicationYear];
 ```
-または、**mutable**な文字列クラスを使用することもできます：
+
+または、**可変**文字列クラスを使うこともできます。
 
 ```objectivec
 NSMutableString *mutableString = [NSMutableString stringWithString:@"The book "];
@@ -198,7 +200,7 @@ NSMutableString *mutableString = [NSMutableString stringWithString:@"The book "]
 [mutableString appendString:bookPublicationYear];
 ```
 
-#### 番号
+#### <span class="translation-source-anchor" id="number"></span>数値
 
 ```objectivec
 // character literals.
@@ -219,7 +221,7 @@ NSNumber *yesNumber = @YES; // equivalent to [NSNumber numberWithBool:YES]
 NSNumber *noNumber = @NO; // equivalent to [NSNumber numberWithBool:NO]
 ```
 
-#### 配列、Set、Dictionary
+#### <span class="translation-source-anchor" id="array-sets--dictionary"></span>配列、セット、辞書
 
 ```objectivec
 // Immutable arrays
@@ -267,9 +269,9 @@ NSMutableDictionary *mutFruitColorsDictionary = [NSMutableDictionary dictionaryW
 [mutFruitColorsDictionary removeObjectForKey:@"grape"];
 ```
 
-### ブロック
+### <span class="translation-source-anchor" id="blocks"></span>ブロック
 
-ブロックは、実行可能なコードとキャプチャした状態をまとめるクロージャです。他の言語のラムダと同様に、引数として渡したり、コレクションに格納したりできます。 <sup>[[2]](#references)</sup>
+ブロックは、実行可能なコードをキャプチャした状態とともにまとめたクロージャです。引数として渡したり、コレクションに保存したりできるため、他の言語のラムダに似ています。<sup>[[2]](#references)</sup>
 
 ```objectivec
 returnType (^blockName)(argumentType1, argumentType2, ...) = ^(argumentType1 param1, argumentType2 param2, ...){
@@ -283,7 +285,8 @@ int (^suma)(int, int) = ^(int a, int b){
 };
 NSLog(@"3+4 = %d", suma(3,4));
 ```
-関数の**引数として使うブロック型を定義**することもできます。
+
+関数のパラメーターとして使用する**ブロック型を定義する**こともできます。
 
 ```objectivec
 // Define the block type
@@ -307,7 +310,7 @@ genericLogger(^{
 });
 ```
 
-### ファイル
+### <span class="translation-source-anchor" id="files"></span>ファイル
 
 ```objectivec
 // Manager to manage files
@@ -334,7 +337,7 @@ if ([fileManager removeItemAtPath:@"/path/to/file1.txt" error:nil]) {
 }
 ```
 
-ファイルの管理には、`NSString` のパスの代わりに `NSURL` オブジェクトも使えます。多くの Foundation API には、`copyItemAtURL:toURL:error:` のようにメソッド名の `Path` を `URL` に置き換えた対応メソッドがあります。Apple は、内部表現がより効率的なため、ファイルシステム上の場所を指定する際は URL を推奨しています。 <sup>[[3]](#references)</sup>
+ファイルは、`NSURL`パスの代わりに`NSString`オブジェクトを使って管理することもできます。Foundation APIの多くは、`URL`の代わりに`Path`を使った対応するメソッド名を公開しています。たとえば`copyItemAtURL:toURL:error:`があります。Appleは、ファイルシステム上の場所を表すにはURLを推奨しています。内部表現がより効率的だからです。<sup>[[3]](#references)</sup>
 
 ```objectivec
 NSURL *sourceURL = [NSURL fileURLWithPath:@"/path/to/file1.txt"];
@@ -347,8 +350,8 @@ if ([fileManager copyItemAtURL:sourceURL toURL:destinationURL error:nil]) {
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [Apple Developer - Objective-C runtime](https://developer.apple.com/documentation/objectivec/objective-c_runtime)
-- [2] [Apple - Programming with Objective-C](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/)
+- [1] [Apple Developer - Objective-Cランタイム](https://developer.apple.com/documentation/objectivec/objective-c_runtime)
+- [2] [Apple - Objective-Cを使ったプログラミング](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/)
 - [3] [Apple Developer - FileManager](https://developer.apple.com/documentation/foundation/filemanager)
 
 {{#include ../../banners/hacktricks-training.md}}

@@ -1,133 +1,133 @@
-# Operational Privacy Playbooks
+# <span class="translation-source-anchor" id="operational-privacy-playbooks"></span>実践的なプライバシー対策プレイブック
 
 {{#include ../banners/hacktricks-training.md}}
 
-これらのplaybookは、このセクションの他の部分にあるcontrolsを組み合わせたものです。保証ではなく出発点です。新しいobserver、account、device、location、payment、file、またはcounterpartyがworkflowに入るたびに、threat modelを更新してください。
+これらのプレイブックは、このセクションの他の箇所で紹介した対策を組み合わせたものです。出発点であり、保証ではありません。新たな監視者、アカウント、デバイス、場所、支払い手段、ファイル、または取引相手がワークフローに加わるたびに、脅威モデルを更新してください。
 
-## Universal preflight
+## <span class="translation-source-anchor" id="universal-preflight"></span>共通の事前確認
 
-1. 正当な目的と、**誰から**何をprivateに保つ必要があるかを書き出す。
-2. 活動が触れるidentity、device、network、account、payment rail、counterparty、physical location、dataを記録する。
-3. 最も強力と思われるobserverと、failure時の結果を特定する。
-4. authorization、適用法、provider terms、organizational policyを確認する。
-5. safety、incident response、accounting、auditのために、何を内部でattributableにしておく必要があるか決める。
-6. 実用可能な最小のcompartmentを選び、使用前にrecoveryとshutdownの経路を確立する。
-7. controlled serviceに対してcompartmentをtestする。IP/DNS/IPv6、browser identity、document metadata、payment statement、notification leakageを含める。
+1. 正当な目的と、**誰から**何を非公開にする必要があるかを書き出してください。
+2. この活動が関わる身元、デバイス、ネットワーク、アカウント、決済手段、取引相手、物理的な場所、データを記録してください。
+3. 最も有力と考えられる監視者と、失敗した場合の影響を特定してください。
+4. 権限、適用される法律、プロバイダーの利用規約、組織のポリシーを確認してください。
+5. 安全確保、インシデント対応、会計、監査のために、内部で追跡可能な状態にしておく必要があるものを決めてください。
+6. 実用上問題のない範囲で最小の隔離環境を選び、使用前に復旧手順と終了手順を整えてください。
+7. IP/DNS/IPv6、ブラウザーの識別情報、ドキュメントのメタデータ、支払い明細、通知からの情報漏えいなどを含め、管理下にあるサービスを使って隔離環境をテストしてください。
 
-詳細なmodelは[Threat Modeling and Identity Separation](threat-modeling-and-identity-separation.md)を使用してください。
+詳細なモデルについては、[脅威モデリングとアイデンティティの分離](threat-modeling-and-identity-separation.md)を参照してください。
 
-## Everyday privacy baseline
+## <span class="translation-source-anchor" id="everyday-privacy-baseline"></span>日常的なプライバシーの基本
 
-Goal: anonymousになろうとせず、commercial tracking、account takeover、不要なexposureを減らす。
+目標：匿名を目指すのではなく、商業的な追跡、アカウント乗っ取り、不要な情報露出を減らします。
 
-- full-disk encryption、automatic updates、screen lock、利用可能な場合はsecure bootを備えた、maintained OSを使用する。
-- まずpassword manager、recovery email、phishing-resistant MFA/security keysを整備する。
-- app permissions、location history、advertising identifiers、cloud sync、third-party account connectionsを確認する。
-- extensionsを少数に抑え、tracking protectionとHTTPSを有効にしたmainstream browserを使用し、work/personal/high-risk browsingには別々のprofilesを使用する。
-- 関係ごとにprivate relay aliasesまたは別々のemail addressesを使用する。単にoptionalである場合、personal phone numberは使用しない。
-- contentにはend-to-end encrypted messagingを優先する。ただし、participants、timing、groups、endpointsはmetadataとして残ることを忘れない。
-- fileからmetadataを意図的に削除し、公開前にoriginalではなくexported copyをinspectする。
-- payment-credential compartmentalizationにはvirtual-cardまたはwallet tokensを使用する。これらをanonymousとは呼ばない。
-- encrypted recovery materialをbackupし、restorationをtestする。
+- フルディスク暗号化、自動更新、画面ロックを備え、利用できる場合はセキュアブートにも対応した、保守が継続されているOSを使ってください。
+- まず、パスワードマネージャー、復旧用メールアドレス、フィッシング耐性のある多要素認証（MFA）／セキュリティキーを整えてください。
+- アプリの権限、位置情報履歴、広告識別子、クラウド同期、サードパーティーアカウントとの連携を見直してください。
+- 拡張機能を少数に抑え、トラッキング防止機能とHTTPSを備えた主流のブラウザーを使い、仕事用／個人用／高リスクの閲覧には別々のプロファイルを使ってください。
+- 関係先ごとにプライベートリレーのエイリアスまたは別のメールアドレスを使い、単に任意である場合は個人の電話番号を使わないでください。
+- メッセージの内容にはエンドツーエンド暗号化を使ってください。ただし、参加者、タイミング、グループ、エンドポイントはメタデータとして残ります。
+- ファイルのメタデータは意識して削除し、公開前に元ファイルではなく、書き出したコピーを確認してください。
+- 支払い情報を分離するには、バーチャルカードやウォレットのトークンを使ってください。ただし、それらを匿名と呼ばないでください。
+- 暗号化した復旧用データをバックアップし、復元をテストしてください。
 
-## Pseudonymous publication
+## <span class="translation-source-anchor" id="pseudonymous-publication"></span>仮名での公開
 
-Goal: casual readersやplatformsがpublicationをcivil identityに簡単にlinkできないようにする。これは、能力のあるtargeted investigationには対抗できない。
+目標：一般の読者やプラットフォームが、公開物と戸籍上の身元を簡単に結び付けられないようにします。これは、能力の高い標的型調査を阻止するものではありません。
 
-1. platform、hosting provider、readers、contacts、local network、payment provider、またはlegal processをthreat modelに含めるか定義する。
-2. clean baselineからdedicated endpoint/account contextを作成する。personal browser sync、cloud documents、contact upload、notification previewsを無効にする。
-3. 選択したnetwork compartmentを通じてpseudonymous accountを作成する。usernames、avatars、recovery channels、writing boilerplate、personal identity-provider loginをreuseしない。
-4. destination unlinkabilityがspeedより重要な場合はTor Browserを使用する。extensionsを追加したり、大幅にresize/customizeしたり、通常のdesktop sessionでonlineのままdownloaded documentsを開いたりしない。
-5. personal template names、revision authors、printer paths、GPS/EXIF、thumbnails、hidden layersを埋め込まないprocessでdraftを作成する。copyをexportし、適切なmetadata toolsでinspectする。
-6. self-identifying factsをcontentから確認する。unique dates、workplace details、local weather/time zone、reflections、background audio、linguistic habits、prior-publication text reuseなどを確認する。
-7. 別のreply channelを使用する。すべてのdirect contact、attachment、linkを、potential correlationまたはphishing attemptとして扱う。
-8. moneyが関係する場合、必要なdataのみをexposeするlawful methodを使用する。readersが知らなくても、platformとregulated intermediaryはpayeeを知っている可能性があると想定する。
-9. publishした後、別のclean contextからpublic resultをinspectする。platformが追加または変換した内容を記録する。
-10. stable behavioral fingerprintを作らない場合に限り、planned cadenceを維持する。compartmentを黙ってrepurposeするのではなく、retireする。
+1. プラットフォーム、ホスティングプロバイダー、読者、連絡先、ローカルネットワーク、決済プロバイダー、法的手続きのうち、何を脅威モデルに含めるかを定めます。
+2. クリーンな状態から、専用のエンドポイント／アカウント環境を作成します。個人用ブラウザーの同期、クラウド上のドキュメント、連絡先のアップロード、通知のプレビューを無効にします。
+3. 選択したネットワーク区画を通じて、仮名アカウントを作成します。ユーザー名、アバター、復旧用の連絡手段、定型文、個人のIDプロバイダーへのログイン情報を使い回さないでください。
+4. 接続先からの追跡可能性を速度より重視する場合は、Tor Browserを使用します。拡張機能を追加したり、大幅にサイズ変更・カスタマイズしたりしないでください。また、オンライン中に通常のデスクトップ環境でダウンロードした文書を開かないでください。
+5. 個人用テンプレート名、改訂者、プリンターのパス、GPS／EXIF情報、サムネイル、非表示レイヤーが埋め込まれない方法で作成します。コピーを書き出し、適切なメタデータツールで確認します。
+6. 固有の日付、職場の詳細、現地の天候やタイムゾーン、反射、背景音声、言語上の癖、過去に公開した文章の再利用など、身元の特定につながる情報がないか内容を確認します。
+7. 返信には別の連絡手段を使います。あらゆる直接連絡、添付ファイル、リンクを、相関付けやフィッシングの可能性があるものとして扱います。
+8. 金銭が関係する場合は、必要なデータだけが開示される、適法な方法を利用します。読者に知られなくても、プラットフォームや規制対象の仲介業者には受取人が分かるものと想定してください。
+9. 公開後、別のクリーンな環境から公開結果を確認します。プラットフォームが追加または変換した内容を記録します。
+10. 安定した行動パターンの指紋につながらない場合に限り、計画した頻度を維持します。環境を密かに別の用途に転用するのではなく、使用を終了します。
 
-serious journalism、activism、domestic abuse、state-level riskの場合は、経験豊富なdigital-security organizationからtailored helpを得てください。static checklistではlocal lawやlive adversaryをmodelできません。
+重大なリスクを伴うジャーナリズム、活動、家庭内暴力、または国家レベルの脅威に関わる場合は、デジタルセキュリティに詳しい組織に個別の支援を求めてください。静的なチェックリストでは、現地の法律や進行中の敵対者をモデル化できません。
 
-## Authorized red-team engagement
+## <span class="translation-source-anchor" id="authorized-red-team-engagement"></span>許可を得たレッドチーム演習
 
-Goal: authorization、control、incident responseを維持しながら、operatorsのpersonal identitiesとhome networksをtarget telemetryから外す。
+目標：許可、統制、インシデント対応を維持しつつ、運用担当者の個人情報と自宅のネットワークが標的側のテレメトリに記録されないようにします。
 
-### Before the start window
+### <span class="translation-source-anchor" id="before-the-start-window"></span>開始時間帯の前
 
-- ROE infrastructure annex、targets/exclusions、source ranges、dates、emergency stop、third-party/provider permissionsを確定する。
-- dedicated operator profileまたはVM、engagement secrets、evidence store、cloud project、domains、budgetを割り当てる。
-- client-provided egressまたはorganization-controlled fixed bastionを優先する。full-tunnel IPv4/IPv6/DNS behaviorとfail-closed policyをtestする。
-- operatorからpublic infrastructureへのmappingをexercise controllerまたは合意済みのescrow contactと保管する。
-- rate limits、destination allowlists、destructive、wireless、physical、phishing、credential-collection actionsに対する別個のapprovalを設定する。
-- organization-controlled payment railを使用し、approvalsを内部で記録する。
+- ROEのインフラ付属書、対象／除外対象、送信元範囲、日付、緊急停止手順、第三者／プロバイダーの許可を確定します。
+- 専用の運用担当者プロファイルまたはVM、演習用シークレット、証拠保管場所、クラウドプロジェクト、ドメイン、予算を割り当てます。
+- クライアント提供の出口経路、または組織が管理する固定バスティオンを優先します。IPv4／IPv6／DNSの全トンネル動作と、フェイルクローズポリシーをテストします。
+- 運用担当者と公開インフラの対応関係は、演習統括者または合意済みのエスクロー連絡先が保管します。
+- レート制限と接続先の許可リストを設定し、破壊的な操作、ワイヤレス、物理的な操作、フィッシング、認証情報の収集には個別の承認を求めます。
+- 組織が管理する決済手段を使い、承認を内部で記録します。
 
-### During the engagement
+### <span class="translation-source-anchor" id="during-the-engagement"></span>演習中
 
-- approved endpointとtunnelから開始し、assessment trafficの前にobserved egressを確認する。
-- personal accounts、devices、phone numbers、repositories、SSH/GPG keys、cloud syncをcompartmentから排除する。
-- operator/job、start/stop、source、scoped destination、configuration changeを記録する。ただし不要なclient contentは収集しない。
-- scope ambiguity、unexpected third-party systems、provider abuse notification、safety impact、lost equipment、controller contactの喪失があれば停止する。
-- neighborのWi-Fi、stolen credentials、未承認のSIM/account、venueに隠したhardwareを使ってimproviseしない。
+- 承認済みのエンドポイントとトンネルから開始し、評価トラフィックを送信する前に、実際の出口経路を確認します。
+- 個人アカウント、端末、電話番号、リポジトリ、SSH／GPGキー、クラウド同期を、この区画に持ち込まないでください。
+- 不要なクライアントコンテンツを収集せずに、運用担当者／作業、開始／停止時刻、送信元、スコープ内の接続先、設定変更を記録します。
+- スコープの曖昧さ、予期しないサードパーティーのシステム、プロバイダーからの不正利用通知、安全への影響、機器の紛失、またはコントローラーとの接続喪失があれば停止する。
+- 近隣住民のWi-Fi、盗んだ認証情報、未承認のSIM／アカウント、会場に隠した機器を使って、その場しのぎの対応をしてはならない。
 
-### End of engagement
+### <span class="translation-source-anchor" id="end-of-engagement"></span>契約終了時
 
-- jobsとC2を停止し、approved drop devicesを回収し、tokens、credentials、certificatesをrevokeする。
-- infrastructure、domains、source addresses、expenses、data、provider casesをinventoryと照合する。
-- contractに従ってclient dataをreturn/delete/retainし、必要最小限のaudit evidenceを保存し、別のoperatorにshutdownをverifyさせる。
+- 作業とC2を停止し、承認済みの設置機器を回収して、トークン、認証情報、証明書を失効させる。
+- インベントリと照合し、インフラ、ドメイン、送信元アドレス、経費、データ、プロバイダーとの案件を確認する。
+- 契約に従ってクライアントのデータを返却・削除・保持し、必要最小限の監査証跡を保存したうえで、別のオペレーターにシャットダウンを確認してもらう。
 
-完全なbuildとteardown guideは[Authorized Red-Team Infrastructure](authorized-red-team-infrastructure.md)を参照してください。
+構築と撤去の全手順については、[レッドチーム向けの許可済みインフラ](authorized-red-team-infrastructure.md)を参照。
 
-## Lawful private purchase or donation
+## <span class="translation-source-anchor" id="lawful-private-purchase-or-donation"></span>合法的な個人購入または寄付
 
-Goal: issuer、accounting、tax、sanctions obligationsを満たしながら、merchantまたはpublicへのdisclosureを最小限にする。
+目標：発行会社、会計、税務、制裁に関する義務を果たしつつ、販売者や一般への情報開示を最小限にする。
 
-1. 誰に何を知られてはならないかを列挙する。public audience、merchant、payment intermediary、employer/family account delegate、delivery service、blockchain observerなど。
-2. local rules、recipient/counterparty、provider terms、cash limits、recordkeeping needsを確認する。
-3. railを選択する。
-   - payment-network recordを残さない、受け入れられるlawful local paymentsにはcash。
-   - online credential separationにはregulated virtual/merchant-specific card。
-   - cryptocurrencyは、acquisition、ledger、wallet backend、network、counterparty、later-spend linksを分析した後に限る。
-4. 必須のdetailsはtruthfulに使用し、optionalなloyalty/marketing informationのみ省略する。他人のidentity/addressを使用したり、thresholdを回避するためにtransactionを分割したりしない。
-5. merchant browser/account contextを分離し、無関係なsocial login、loyalty、personal recovery channelsを避ける。
-6. statements、receipts、notifications、shipping、public donor listsに何が表示されるか確認する。
-7. 必須のreceipt/tax/authorization evidenceをencryptedで保存し、refund window後にdisposable payment credentialsをrevokeする。
+1. 誰に何を知られたくないかを洗い出す：一般の人々、販売者、決済仲介業者、勤務先／家族のアカウント代理人、配送業者、またはブロックチェーンの監視者。
+2. 現地の規則、受取人／取引相手、プロバイダーの利用規約、現金の上限、記録保存の要件を確認する。
+3. 決済手段を選ぶ：
+   - 決済ネットワーク上の記録を残さずに利用できる、合法な地域内決済には現金。
+   - オンラインで認証情報を分離するには、規制対象のバーチャルカード／加盟店専用カード。
+   - 暗号資産は、取得、台帳、ウォレットのバックエンド、ネットワーク、取引相手、その後の使用との関連性を分析した後に限り使用する。
+4. 必須情報は正確に記入し、任意のロイヤルティ／マーケティング情報のみ省略する。他人の身元や住所を使ったり、基準額を回避するために取引を分割したりしてはならない。
+5. 販売者とのやり取りには専用のブラウザー／アカウント環境を使い、無関係なソーシャルログイン、ロイヤルティプログラム、個人用のアカウント復旧手段は避ける。
+6. 明細、領収書、通知、配送情報、公開寄付者リストに何が表示されるか確認する。
+7. 必要な領収書、税務、承認の証拠は暗号化して保管し、返金可能期間の終了後に使い捨ての決済認証情報を失効させる。
 
-[Private Digital Payments](private-digital-payments.md)と[Cryptocurrency Privacy](cryptocurrency-privacy.md)を参照してください。
+[プライベートなデジタル決済](private-digital-payments.md)と[暗号資産のプライバシー](cryptocurrency-privacy.md)を参照。
 
-## Travel and untrusted networks
+## <span class="translation-source-anchor" id="travel-and-untrusted-networks"></span>旅行と信頼できないネットワーク
 
-Goal: userが管理していないnetworks上でdataとaccountsを保護すること。unauthorized activityを隠すことではない。
+目標：ユーザーが管理していないネットワーク上でデータとアカウントを保護すること。許可されていない活動を隠すことではない。
 
-- travel前にdevicesをupdateし、必要なcredentials/mapsをdownloadする。
-- stored dataを最小限にする。full-disk encryption、strong unlock、remote-recovery planning、legal adviceに適したpowered-off border/physical-risk proceduresを使用する。
-- venue SSID/captive portalを確認する。適切な場合はpersonal hotspotを優先するが、cellular subscriberとlocation recordsが残ることを忘れない。
-- organizational dataにはfull/forced approved VPNを使用する。tethered devicesもVPNを共有していることを確認し、IPv6/DNS behaviorをtestする。
-- client isolationとrepeatable policyのためにtravel routerを使用する。anonymousの保証として使用してはならない。
-- public USB charging、borrowed computers、public printers、shared meeting-room systemsを別々のthreatとして扱う。
-- physical presence、radio identifiers、portal login、cameras、payment/location recordsがvisitをcorrelateできると想定する。
+- 旅行前にデバイスを更新し、必要な認証情報や地図をダウンロードしておく。
+- 保存するデータを最小限にし、フルディスク暗号化と強固なロックを使用する。また、法的助言に沿って、遠隔復旧の計画と、国境での審査／物理的リスクに備えた電源オフ手順を用意する。
+- 会場のSSID／キャプティブポータルを確認します。適切な場合は個人用ホットスポットを優先しますが、携帯電話の契約者情報や位置情報の記録が残ることを忘れないでください。
+- 組織のデータには、承認済みのフル／強制VPNを使用します。テザリングされたデバイスにもVPNが適用されることを確認し、IPv6／DNSの動作をテストしてください。
+- クライアントの分離と一貫したポリシー適用には旅行用ルーターを使います。ただし、匿名性が保証されるわけではありません。
+- 公共のUSB充電器、借用したコンピューター、公共プリンター、共有の会議室システムは、それぞれ別個の脅威として扱います。
+- 現地への立ち入り、無線識別子、ポータルへのログイン、カメラ、支払い・位置情報の記録が訪問を関連付ける可能性があると想定します。
 
-comparisonとsetupの詳細は[Network Privacy and Anonymous Connectivity](network-privacy-and-anonymous-connectivity.md)にあります。
+比較と設定の詳細は、[ネットワークプライバシーと匿名接続](network-privacy-and-anonymous-connectivity.md)をご覧ください。
 
-## Failure and exposure response
+## <span class="translation-source-anchor" id="failure-and-exposure-response"></span>障害と情報漏えいへの対応
 
-compartmentがleakした、またはlinkされた可能性がある場合：
+コンパートメントから情報が漏れた、または関連付けられた可能性がある場合：
 
-1. 継続によってharmが増える場合はactivityを停止する。該当する場合はengagement emergency stopを使用する。
-2. sensitive dataを拡散せず、必要なevidenceを保存する。正確なtime、observed indicator、affected assetsを記録する。
-3. 適切なowner/controller/security contactにnotifyする。privacy narrativeを維持するためにincidentを隠してはならない。
-4. sessions、tokens、payment credentials、infrastructure accessをrevokeし、known-clean endpointからsecretsをrotateする。
-5. どのedgeがlinkを作ったかを特定する。endpoint、account recovery、network、payment、metadata、content、behavior、counterparty、physical presenceを確認する。
-6. affected compartment全体がburnedだと扱う。usernameまたはexit IPだけを変更して済ませない。
-7. breach、provider、client、financial、legal notification dutiesを果たす。
-8. linkの原因となったprocessを変更してからrebuildする。controlをdocumentし、testする。
+1. 活動の継続によって被害が拡大する場合は中止します。該当する場合は、業務上の緊急停止手順を使用してください。
+2. 機密データを拡散させずに、必要な証拠を保全します。正確な時刻、確認された兆候、影響を受けた資産を記録してください。
+3. 適切な所有者／管理者／セキュリティ担当者に通知します。プライバシーを守っているという説明を維持するために、インシデントを隠してはいけません。
+4. セッション、トークン、支払い認証情報、インフラへのアクセスを無効化し、安全が確認されたエンドポイントから秘密情報を更新します。
+5. どの要素が関連付けにつながったのかを特定します。エンドポイント、アカウント復旧手段、ネットワーク、支払い、メタデータ、コンテンツ、行動、取引相手、または物理的な立ち入りを確認してください。
+6. 影響を受けたコンパートメント全体が危険にさらされたものとして扱います。ユーザー名や出口IPだけを変更して済ませてはいけません。
+7. 侵害、プロバイダー、クライアント、財務、法律に関する通知義務を果たしてください。
+8. 関連付けの原因となったプロセスを変更してから再構築し、実施した対策を記録してテストしてください。
 
-## Periodic audit
+## <span class="translation-source-anchor" id="periodic-audit"></span>定期監査
 
-- [ ] threat modelとlegal/provider assumptionsを、日付のあるscheduleでreviewした。
-- [ ] devices、accounts、aliases、domains、network paths、payment credentialsをinventoryした。
-- [ ] recovery pathsが予期せずcompartmentsをcrossしていない。
-- [ ] full-tunnel、DNS、IPv6、fail-closed behaviorをtestした。
-- [ ] public filesとprofilesについてmetadata/content reuseを確認した。
-- [ ] wallet nodes/backendsとcrypto protocol assumptionsがcurrentのままである。
-- [ ] logsとreceiptsがminimal、encrypted、access-controlledで、retentionの範囲内にある。
-- [ ] old compartmentsとengagement infrastructureを完全にretireした。
+- [ ] 脅威モデルと法的・プロバイダー関連の前提を、日付を定めたスケジュールに沿って見直している。
+- [ ] デバイス、アカウント、別名、ドメイン、ネットワーク経路、支払い認証情報を一覧化している。
+- [ ] アカウント復旧経路が、予期せずコンパートメントをまたいでいない。
+- [ ] フルトンネル、DNS、IPv6、フェイルクローズの動作をテストしている。
+- [ ] 公開ファイルとプロフィールについて、メタデータやコンテンツの再利用がないか確認している。
+- [ ] ウォレットのノード／バックエンドと暗号プロトコルの前提が最新の状態に保たれている。
+- [ ] ログと領収書を最小限にとどめ、暗号化し、アクセスを制限したうえで、保存期間内に管理している。
+- [ ] 古いコンパートメントとエンゲージメント基盤は完全に廃止されました。
 {{#include ../banners/hacktricks-training.md}}

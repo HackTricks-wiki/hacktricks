@@ -1,111 +1,111 @@
-# FZ - Sub-GHz
+# <span class="translation-source-anchor" id="fz---sub-ghz"></span>FZ - サブGHz
 
 {{#include ../../../banners/hacktricks-training.md}}
 
 ## はじめに <a href="#introduction" id="introduction"></a>
 
-Flipper Zeroは内蔵モジュールにより、設定された地域の周波数制限の範囲内で、**300～928 MHzの無線周波数を受信・送信**できます。ゲート、バリア、無線ロック、スイッチ、ワイヤレスドアベル、スマートライトなどのデバイスで使われる、互換性のあるリモコンの読み取り、保存、エミュレートが可能です。<sup>[[1]](#references)</sup>
+Flipper Zeroは内蔵モジュールを使って、**設定された地域の周波数制限に従い、300～928 MHzの範囲の無線周波数を受信および送信**できます。ゲート、バリア、無線ロック、スイッチ、ワイヤレスドアベル、スマートライトなどの機器で使用される、対応リモコンの信号を読み取り、保存し、エミュレートできます。<sup>[[1]](#references)</sup>
 
 <figure><img src="../../../images/image (714).png" alt=""><figcaption></figcaption></figure>
 
-## Sub-GHzハードウェア <a href="#sub-ghz-hardware" id="sub-ghz-hardware"></a>
+## サブGHzハードウェア <a href="#sub-ghz-hardware" id="sub-ghz-hardware"></a>
 
-Flipper Zeroには、CC1101トランシーバーと無線アンテナをベースにしたサブ1 GHzモジュールが内蔵されています。実際の通信距離は、周波数、アンテナ、環境、送信機によって異なります。Flipperのドキュメントによると、条件が良ければ約50メートルまで通信できます。ハードウェアは300～348 MHz、387～464 MHz、779～928 MHzに対応していますが、ファームウェアと地域の規制によって、送信可能な周波数はさらに制限されます。<sup>[[1]](#references)[[2]](#references)</sup>
+Flipper Zeroには、CC1101トランシーバーと無線アンテナをベースにした、サブ1 GHz対応のモジュールが内蔵されています。実際の通信距離は周波数、アンテナ、環境、送信機によって異なります。Flipperの資料によると、好条件下では最大約50メートルです。ハードウェアは300～348 MHz、387～464 MHz、779～928 MHzに対応していますが、ファームウェアや地域の規制によって送信はさらに制限されます。<sup>[[1]](#references)[[2]](#references)</sup>
 
 <figure><img src="../../../images/image (923).png" alt=""><figcaption></figcaption></figure>
 
-## 操作
+## <span class="translation-source-anchor" id="actions"></span>操作
 
-### Frequency Analyser
+### <span class="translation-source-anchor" id="frequency-analyser"></span>周波数アナライザー
 
 > [!TIP]
-> リモコンが使用している周波数を見つける方法
+> リモコンが使用する周波数を調べる方法
 
-解析中、Flipper Zeroは周波数設定で利用可能なすべての周波数の信号強度（RSSI）をスキャンします。Flipper Zeroは、RSSI値が最も高く、信号強度が-90 [dBm](https://en.wikipedia.org/wiki/DBm)を超える周波数を表示します。<sup>[[1]](#references)</sup>
+解析中、Flipper Zeroは周波数設定で利用可能なすべての周波数の信号強度（RSSI）をスキャンします。Flipper Zeroは、RSSI値が最も高く、信号強度が[dBm](https://en.wikipedia.org/wiki/DBm)で-90を上回る周波数を表示します。<sup>[[1]](#references)</sup>
 
-リモコンの周波数を特定するには、次の手順を実行します。
+リモコンの周波数を調べるには、次の手順を行います。
 
-1. リモコンをFlipper Zeroの左側にぴったり近づけます。
-2. **Main Menu** **→ Sub-GHz**に進みます。
-3. **Frequency Analyzer**を選択し、解析したいリモコンのボタンを長押しします。
+1. リモコンをFlipper Zeroの左側に近づけます。
+2. **メインメニュー** **→ サブGHz**に移動します。
+3. **周波数アナライザー**を選択し、解析するリモコンのボタンを長押しします。
 4. 画面に表示された周波数を確認します。
 
-### Read
+### <span class="translation-source-anchor" id="read"></span>読み取り
 
 > [!TIP]
-> 使用されている周波数の情報を確認する（周波数を特定する別の方法）
+> 使用されている周波数の情報を調べる（周波数を調べる別の方法）
 
-**Read**オプションは、設定された周波数と変調方式（デフォルトでは433.92 MHz AM）で受信を行います。対応する信号を認識すると、画面に情報が表示され、後で保存して再生できます。<sup>[[1]](#references)</sup>
+**読み取り**オプションは、設定された周波数と変調方式（デフォルトは433.92 MHz AM）で受信します。対応する信号を検出すると、画面に情報が表示され、後で保存して再生できます。<sup>[[1]](#references)</sup>
 
-Readの使用中に**左ボタン**を押すと、設定を**変更できます**。\
-現在、**4種類の変調方式**（AM270、AM650、FM328、FM476）と、**複数の主要な周波数**が保存されています。
+読み取り中に**左ボタン**を押すと、**設定を変更**できます。\
+現在、**4種類の変調方式**（AM270、AM650、FM328、FM476）と、**関連する複数の周波数**が保存されています。
 
 <figure><img src="../../../images/image (947).png" alt=""><figcaption></figcaption></figure>
 
-許可されている周波数を選択できます。リモコンが使用する周波数がわからない場合は、**HoppingをON**（デフォルトではOFF）にしてから、Flipperが信号を捕捉して周波数を表示するまで、リモコンのボタンを数回押します。
+許可されている周波数を選択できます。リモコンが使用する周波数がわからない場合は、**ホッピングをオン**（デフォルトではオフ）にし、Flipperが信号を受信して周波数を表示するまで、リモコンのボタンを何度か押してください。
 
 > [!CAUTION]
-> 周波数の切り替えには時間がかかるため、切り替え中に送信された信号を取り逃すことがあります。より確実に受信するには、Frequency Analyzerで特定した周波数に固定してください。
+> 周波数の切り替えには時間がかかるため、切り替え中に送信された信号を受信できないことがあります。信号をより確実に受信するには、周波数アナライザーで特定した固定周波数を設定してください。
 
-### **Read Raw**
+### <span class="translation-source-anchor" id="read-raw"></span>**生データを読み取る**
 
 > [!TIP]
-> 設定周波数の信号を取得（および再生）する
+> 設定した周波数の信号を盗聴（および再生）する
 
-**Read Raw**オプションは、選択した周波数で送信された信号を記録します。許可されたテスト中に信号を取得して再生するために使用できます。<sup>[[1]](#references)</sup>
+**生データを読み取る**オプションでは、選択した周波数で送信された信号を記録します。許可されたテスト中に信号を取得して再生するために使用できます。<sup>[[1]](#references)</sup>
 
-デフォルトでは、**Read Rawも433.92 MHz、AM650を使用します**。Readで別の周波数または変調方式の信号が検出された場合は、Read Raw内でLeftを押して設定を変更してください。
+デフォルトでは、**生データの読み取りでも433.92 MHzとAM650が使用されます**。読み取りオプションで別の周波数または変調方式の信号が見つかった場合は、生データ読み取り画面で左を押して設定を変更してください。
 
-### Brute-Force
+### <span class="translation-source-anchor" id="brute-force"></span>ブルートフォース
 
-ガレージドアなどのデバイスで使われているプロトコルがわかっている場合、**候補コードを生成し、Flipper Zeroで送信できる**ことがあります。`flipperzero-bruteforce`プロジェクトは、一般的な固定コードプロトコルをいくつかサポートしています。<sup>[[3]](#references)</sup>
+ガレージドアなどの機器で使われているプロトコルがわかっている場合、**候補となるコードを生成し、Flipper Zeroで送信できる**可能性があります。`flipperzero-bruteforce`プロジェクトは、一般的な複数の固定コードプロトコルに対応しています。<sup>[[3]](#references)</sup>
 
-### Add Manually
+### <span class="translation-source-anchor" id="add-manually"></span>手動で追加
 
 > [!TIP]
 > 設定済みのプロトコル一覧から信号を追加する
 
-#### 対応プロトコル一覧 <a href="#id-3iglu" id="id-3iglu"></a>
+#### <span class="translation-source-anchor" id="list-of-supported-protocols"></span>対応プロトコル一覧 <a href="#id-3iglu" id="id-3iglu"></a>
 
-Add Manuallyメニューには、Flipper Zeroのドキュメントに記載されたプロトコルプリセットが表示されます。<sup>[[4]](#references)</sup>
+「手動で追加」メニューには、Flipper Zeroのドキュメントに記載されているプロトコルのプリセットが表示されます。<sup>[[4]](#references)</sup>
 
-| Princeton_433 (works with the majority of static code systems) | 433.92 | Static  |
+| Princeton_433（大半の固定コードシステムで動作） | 433.92 | 固定  |
 | -------------------------------------------------------------- | ------ | ------- |
-| Nice Flo 12bit_433                                             | 433.92 | Static  |
-| Nice Flo 24bit_433                                             | 433.92 | Static  |
-| CAME 12bit_433                                                 | 433.92 | Static  |
-| CAME 24bit_433                                                 | 433.92 | Static  |
-| Linear_300                                                     | 300.00 | Static  |
-| CAME TWEE                                                      | 433.92 | Static  |
-| Gate TX_433                                                    | 433.92 | Static  |
-| DoorHan_315                                                    | 315.00 | Dynamic |
-| DoorHan_433                                                    | 433.92 | Dynamic |
-| LiftMaster_315                                                 | 315.00 | Dynamic |
-| LiftMaster_390                                                 | 390.00 | Dynamic |
-| Security+2.0_310                                               | 310.00 | Dynamic |
-| Security+2.0_315                                               | 315.00 | Dynamic |
-| Security+2.0_390                                               | 390.00 | Dynamic |
+| 素敵な Flo 12bit_433                                             | 433.92 | 固定  |
+| いいね、Flo 24bit_433                                             | 433.92 | 固定  |
+| CAME 12ビット_433                                                 | 433.92 | 固定  |
+| CAME 24ビット_433                                                 | 433.92 | 固定  |
+| Linear_300                                                     | 300.00 | 固定  |
+| CAME TWEE                                                      | 433.92 | 固定  |
+| Gate TX_433                                                    | 433.92 | 静的  |
+| DoorHan_315                                                    | 315.00 | 動的 |
+| DoorHan_433                                                    | 433.92 | 動的 |
+| LiftMaster_315                                                 | 315.00 | 動的 |
+| LiftMaster_390                                                 | 390.00 | 動的 |
+| Security+2.0_310                                               | 310.00 | 動的 |
+| Security+2.0_315                                               | 315.00 | 動的 |
+| Security+2.0_390                                               | 390.00 | 動的 |
 
-### 対応Sub-GHzベンダー
+### <span class="translation-source-anchor" id="supported-sub-ghz-vendors"></span>対応するサブGHzベンダー
 
 Flipper Zeroの対応ベンダー一覧を確認してください。<sup>[[5]](#references)</sup>
 
-### 地域別の対応周波数
+### <span class="translation-source-anchor" id="supported-frequencies-by-region"></span>地域別の対応周波数
 
 送信する前に、公式の地域別周波数一覧を確認してください。<sup>[[6]](#references)</sup>
 
-### Test
+### <span class="translation-source-anchor" id="test"></span>テスト
 
 > [!TIP]
-> 保存された周波数のdBmを確認する
+> 保存した周波数のdBm値を取得する
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [Sub-GHz - Flipper Zeroユーザードキュメント](https://docs.flipperzero.one/sub-ghz)
+- [1] [サブGHz - Flipper Zeroユーザードキュメント](https://docs.flipperzero.one/sub-ghz)
 - [2] [Texas Instruments CC1101データシート](https://www.ti.com/lit/ds/symlink/cc1101.pdf)
 - [3] [tobiabocchi/flipperzero-bruteforce](https://github.com/tobiabocchi/flipperzero-bruteforce)
 - [4] [Flipper Zero - 手動で作成したリモコンを追加する](https://docs.flipperzero.one/sub-ghz/add-new-remote)
-- [5] [Flipper Zero - 対応Sub-GHzベンダー](https://docs.flipperzero.one/sub-ghz/supported-vendors)
-- [6] [Flipper Zero - 地域別Sub-GHz周波数](https://docs.flipperzero.one/sub-ghz/frequencies)
+- [5] [Flipper Zero - 対応サブGHzベンダー](https://docs.flipperzero.one/sub-ghz/supported-vendors)
+- [6] [Flipper Zero - 地域別サブGHz周波数](https://docs.flipperzero.one/sub-ghz/frequencies)
 
 {{#include ../../../banners/hacktricks-training.md}}

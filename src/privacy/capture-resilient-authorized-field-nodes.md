@@ -1,39 +1,40 @@
-# Capture-Resilient Authorized Field Nodes
+# <span class="translation-source-anchor" id="capture-resilient-authorized-field-nodes"></span>捕獲に強い、認可済みフィールドノード
 
 {{#include ../banners/hacktricks-training.md}}
 
-オンサイトの Raspberry Pi、mini-PC、travel router、または cellular appliance は、authorized red team に持続的な vantage point を提供できます。同時に、発見、窃盗、帰属特定の対象にもなり得ます。したがって、適切な設計目標は、追跡不能な implant ではなく、**field node の権限を低く抑えた、安定した管理下のアクセス**です。
+現地に設置した Raspberry Pi、ミニPC、トラベルルーター、または携帯通信機器は、認可を受けたレッドチームに継続的な足掛かりを提供できます。一方で、発見、盗難、活動の特定につながりやすい地点でもあります。したがって、適切な設計目標は、追跡不能なインプラントではなく、**フィールドノードの権限を最小限に抑えた、安定的かつ制御可能なアクセス**です。
 
-このガイドは、サイト所有者の書面による許可を得て設置された機器にのみ適用されます。ネットワークに接続できるというだけで、coffee shop、近隣住民、ホテル、共有ビルがスコープに含まれるわけではありません。承諾のない場所に hardware を隠したり、captive portal を bypass したり、他人の credentials を使用したり、monitoring を妨害したり、発見後に証拠を消去しようとしたりしないでください。
+このガイドの対象は、施設所有者の書面による許可を得て設置した機器に限ります。ネットワークに接続できるというだけで、コーヒーショップ、近隣の施設、ホテル、共有ビルが対象になるわけではありません。同意のない施設にハードウェアを隠したり、キャプティブポータルを迂回したり、他人の認証情報を使用したり、監視を妨害したり、発見後に証拠を消去しようとしたりしないでください。
 
 {% hint style="warning" %}
-信頼できる「痕跡を残さない」設定はありません。Radio association、DHCP/NAT、carrier、camera、購入記録、device、provider、controller、destination の記録は、device がなくなった後も残る可能性があります。説明責任のある red team は、代わりに **個人情報および無関係な secrets** を node から削除し、保護された controller 側の帰属情報を保持し、capture 時の封じ込めを容易にします。
+「痕跡を一切残さない」確実な設定はありません。無線接続、DHCP/NAT、通信事業者、カメラ、購入、デバイス、プロバイダー、コントローラー、接続先の各記録は、デバイスがなくなった後も残る可能性があります。責任あるレッドチームは、ノードから**個人情報や無関係な秘密情報**を取り除き、コントローラー側で保護された帰属情報を保持し、発見時の封じ込めを容易にします。
 {% endhint %}
 
-## Pros and cons
+## <span class="translation-source-anchor" id="pros-and-cons"></span>メリットとデメリット
 
-**Pros:** 現実的な内部または target に近接した source；安定した高速 testing；NAC、egress、物理 inventory、SOC coverage の検証；operator の address 変更後も継続可能；限定された access を中央から revoke 可能。
+**メリット:** 内部または対象に近接した現実的な送信元を用意できる。安定した高速テストが可能。NAC、送信トラフィック制御、物理資産管理、SOCの対応範囲を検証できる。オペレーター側のアドレス変更後も継続できる。範囲を限定したアクセスは中央から失効できる。
 
-**Cons:** 物理的な設置により強力な証拠が残る；紛失すると device credentials、network profiles、収集データが露出する可能性がある；繰り返される control traffic は検知可能；電源、portal、radio の変更により信頼性が低下する；広範な tunnel は管理不能な pivot になり得る。
+**デメリット:** 物理的な設置は強い証拠を生む。紛失するとデバイスの認証情報、ネットワークプロファイル、収集データが漏えいする可能性がある。繰り返される制御トラフィックは検知される。電源、ポータル、無線環境の変化によって信頼性が損なわれる。広範なトンネルは、制御されないピボットになり得る。
 
-## Threat model and design invariants
+## <span class="translation-source-anchor" id="threat-model-and-design-invariants"></span>脅威モデルと設計上の不変条件
 
-発見者が storage を取り外し、firmware を検査し、software が保持するすべての secrets をコピーし、その後の network behavior を監視し、device を client または law enforcement に提出できると仮定します。Full-disk encryption は、明示された threat model の範囲において、電源オフの device のみを保護します。実行中で unlock された node と、memory に展開された keys は別のケースです。
+発見者がストレージを取り外し、ファームウェアを調べ、ソフトウェアに保存されたすべての秘密情報を複製し、その後のネットワーク動作を観察し、デバイスを顧客または法執行機関に引き渡す可能性を想定してください。フルディスク暗号化が保護するのは、明示された脅威モデルにおける電源オフのデバイスだけです。起動中でロック解除されたノードや、メモリに読み込まれた鍵は別のケースです。
 
-| Invariant | Practical consequence |
+| 不変条件 | 実務上の影響 |
 |---|---|
-| No direct operator-to-node identity | Operator は organization gateway に sign in し、node には別の device identity を持たせる |
-| No personal workstation material | 個人の SSH key、browser profile、email、password manager、phone pairing、cloud CLI cache を置かない |
-| No controller master secret | 1 台の node から別の node を enroll したり、policy を変更したり、他の engagements を decrypt したりできない |
-| Outbound-only and narrow | Field network は management listener を受け付けず、node は指定された rendezvous/update/time services にのみ接続する |
-| Short-lived, scoped authority | 各 credential には、1 台の device、audience、service、expiry、即時 revoke path を 1 つずつ設定する |
-| Minimal local data | Results は controller に stream し、cache は encrypted、size/TTL を bounded にし、authoritative なものにしない |
-| Controller accountability survives capture | Asset-to-engagement mapping、approvals、operator access、commands を中央で保存し、access-controlled にする |
-| Loss stops work | 発見または説明のつかない state change が発生した場合、remote destruction ではなく、stop、revoke、notify、evidence preservation を実行する |
+| オペレーターとノードの間でIDを直接共有しない | オペレーターは組織のゲートウェイにサインインし、ノードには別のデバイスIDを割り当てる |
+| 個人のワークステーションの情報を持ち込まない | 個人のSSH鍵、ブラウザープロファイル、メール、パスワードマネージャー、電話のペアリング情報、クラウドCLIのキャッシュを含めない |
+| コントローラーのマスターシークレットを持たせない | 単一のノードから、別のノードの登録、ポリシーの変更、別のエンゲージメントの復号をできないようにする |
+| アウトバウンドのみ、かつ限定的 | フィールドネットワークは管理用リスナーを一切受け付けず、ノードが接続するのは、指定されたランデブー、更新、時刻サービスのみ |
+| 短期間でスコープが限定された権限 | 各認証情報は、単一のデバイス、対象者、サービス、有効期限、および即時失効手段にひも付けられる |
+| ローカルに保持するデータを最小限に | 結果はコントローラーにストリーミングされる。キャッシュは暗号化され、サイズとTTLに上限があり、権威ある情報源にはならない |
+| 端末が奪取されてもコントローラーによる説明責任を維持 | 資産とエンゲージメントの対応関係、承認、オペレーターのアクセス、コマンドは一元的に保存され、アクセス制御される |
+| 紛失時は作業を停止 | 発見または説明のつかない状態変更があれば、遠隔破壊ではなく、停止、失効、通知、証拠保全を実施する |
 
-NIST の IoT baseline は、device identification、configuration、data protection、logical access、secure software update、cybersecurity-state awareness を core capabilities として分類しています。特に、state awareness と off-device event records を、compromise investigation を支援するものとして扱っています。<sup>[[1]](#references)</sup>
+NISTのIoTベースラインでは、デバイス識別、構成、データ保護、論理アクセス、セキュアなソフトウェア更新、サイバーセキュリティ状態の認識を中核機能として分類しています。また、状態の把握とデバイス外部に保存されるイベント記録が、侵害の調査を支援すると明示しています。<sup>[[1]](#references)</sup>
 
-## Reference architecture
+## <span class="translation-source-anchor" id="reference-architecture"></span>参照アーキテクチャ
+
 ```text
 operator workstation
   |  phishing-resistant MFA; named user; no field-device key
@@ -45,55 +46,59 @@ rendezvous/broker <==== outbound mTLS or WireGuard ==== field node
   |                                                     |-- approved site Wi-Fi/Ethernet
   +---- allowlisted owned test services                 +-- organization cellular fallback
 ```
-Gatewayは、どの名前付きoperatorがどの名前付きdeviceに到達したかを把握する必要がある。field nodeに必要なのは、rendezvous用のdevice credentialだけである。field nodeがoperatorの送信元アドレスやauthentication secretを知ることはなく、operatorがprivate management keyをfield nodeにコピーすることもない。これにより、exerciseのaccountabilityを損なうことなく、**field storageから**復元可能な個人との紐付きを減らせる。
 
-より大規模なfleetでは、workload-identity systemによって短期間有効なX.509 identityを発行し、keyを自動的にrotateできる。SPIFFEは、可能な場合にはX.509 SVIDを推奨し、短い有効期間と頻繁なrotationがkey-compromise exposureを制限すると説明している。<sup>[[2]](#references)</sup> 小規模なteamでも、private CAとdeviceごとのcertificateを自動化することで同じ特性を適用できる。このpatternを満たすためだけにSPIREをinstallする必要はない。
+ゲートウェイは、どの名前付きオペレーターがどの名前付きデバイスにアクセスしたかを把握する必要があります。フィールドノードに必要なのは、ランデブー用のデバイス認証情報だけです。ノードがオペレーターの送信元アドレスや認証シークレットを知ることはなく、オペレーターが秘密の管理鍵をノードにコピーすることもありません。これにより、演習の説明責任を損なうことなく、**フィールドストレージから**復元可能な個人との関連付けを減らせます。
 
-## Step 1: authorize and register the placement
+大規模なフリートでは、ワークロードIDシステムを使って、有効期間の短いX.509 IDを発行し、鍵を自動的にローテーションできます。SPIFFEは、可能な場合にはX.509 SVIDを推奨し、有効期間を短くして頻繁にローテーションすることで、鍵が侵害された場合の影響を抑えられると説明しています。<sup>[[2]](#references)</sup> 小規模なチームでも、プライベートCAとデバイスごとの証明書の自動発行を使えば、同じ特性を実現できます。このパターンを満たすためだけにSPIREをインストールする必要はありません。
 
-1. owner、site、正確な許可配置zone、許可されたnetwork、assessment window、許可されたdestination/action、緊急連絡先を記録する。
-2. model、serial、storage serial、有線/無線MAC、modem IMEI/eSIMまたはSIM ICCID、power supply、現在の写真を記録する。
-3. deviceには、例えば`E2026-014-DROP03`のようなpersonと紐付かないengagement identifierを付与する。broadcast hostnameやSSIDにclient nameを含めない。
-4. このtestにおける「lost」「moved」「discovered」の意味をexercise controllerと、必要最小限のphysical-security/SOC deconfliction groupに伝える。
-5. 誰がretrieveできるか、finderがどのように報告できるかを事前に合意する。safety labelでは、sensitiveなclient detailを省略しつつ、controlled callbackを提供できる。
-6. 自動的なauthorization expiryを設定する。scope終了後もconnectivityが継続していては、permissionが延長されてはならない。
+## <span class="translation-source-anchor" id="step-1-authorize-and-register-the-placement"></span>ステップ1：設置を承認し、登録する
 
-## Step 2: build a minimal recoverable image
+1. 所有者、設置場所、許可される正確な設置区域、許可されるネットワーク、評価期間、許可される宛先とアクション、緊急連絡先を記録します。
+2. モデル、シリアル番号、ストレージのシリアル番号、有線／無線MACアドレス、モデムのIMEI／eSIMまたはSIMのICCID、電源、最新の写真を記録します。
+3. デバイスには、個人を特定しないエンゲージメント識別子（例：`E2026-014-DROP03`）を付与します。ブロードキャストされるホスト名やSSIDにクライアント名を含めないでください。
+4. 演習コントローラーと、物理セキュリティ／SOCの関係者のうち必要最小限のグループに、このテストで「紛失」「移動」「発見」が何を意味するかを伝えます。
+5. 誰が回収できるか、発見者がどのように報告できるかを事前に合意しておきます。安全ラベルには、機密性の高いクライアント情報を記載せず、管理された折り返し連絡先を示すことができます。
+6. 認可に自動有効期限を設定します。スコープの終了後も接続が続いているからといって、許可を延長してはなりません。
 
-supported OS imageを使用し、vendorが文書化したchannelを通じてsignature/checksumを検証し、security updateをinstallして、reproducible build manifestを保持する。softwareが許可する場合は、small writable data partitionを備えたread-onlyまたはimmutable baseを優先する。
+## <span class="translation-source-anchor" id="step-2-build-a-minimal-recoverable-image"></span>ステップ2：最小限の復旧可能なイメージを構築する
 
-1. default account、demo service、compiler、authorized workloadに不要なpackageを削除する。
-2. exerciseで明示的に必要とされない限り、local GUI、Bluetooth、discovery protocol、file sharing、Wi-Fi P2P、inbound administrationをdisableする。
-3. hardwareが実際にサポートしている場合は、secure bootとmeasured boot/TPM-backed key releaseをenableする。正確なmodelを検証せずに、Raspberry PiのconfigurationがPC-class measured bootを備えると主張してはならない。
-4. local writable stateをencryptし、strictなmaximum sizeとretention timeを設定する。Encryptionはdelay/containment controlであり、running nodeが何も明らかにしないことの証明ではない。
-5. 重要なlogをdevice外へ送信する。storage exhaustionを防ぐためlocal journalに上限を設けるが、log wipingやanti-forensic deletionをconfigureしてはならない。
-6. image manifest、package version、configuration hash、recovery instructionをcontrollerに保存する。
-7. manifestからspareをreimageし、同じhealth testを実行する。builderだけがrecoverできるdesignはfield-readyではない。
+サポート対象のOSイメージを使用し、ベンダーが文書化したチャネルを通じて署名／チェックサムを検証し、セキュリティ更新をインストールして、再現可能なビルドマニフェストを維持します。ソフトウェアが許す場合は、書き込み可能なデータパーティションを小さくした、読み取り専用または不変のベースを優先してください。
 
-## Step 3: issue identities with one-way trust
+1. 認可されたワークロードに不要なデフォルトアカウント、デモサービス、コンパイラー、パッケージを削除します。
+2. 演習で明示的に必要とされない限り、ローカルGUI、Bluetooth、探索プロトコル、ファイル共有、Wi-Fi P2P、受信側の管理機能を無効にします。
+3. ハードウェアが実際に対応している場合は、セキュアブートと、測定ブート／TPMに基づく鍵の解放を有効にします。正確なモデルで検証せずに、Raspberry Piの構成がPCクラスの測定ブートに対応すると主張してはなりません。
+4. ローカルの書き込み可能な状態を暗号化し、厳格な最大サイズと保持期間を設定します。暗号化は遅延・封じ込めのための制御であり、稼働中のノードから何も漏えいしないことの証明ではありません。
+5. 重要なログはデバイス外に送信します。ストレージの枯渇を防ぐためにローカルジャーナルの容量を制限しますが、ログ消去やフォレンジック対策を目的とした削除を設定してはなりません。
+6. イメージマニフェスト、パッケージのバージョン、構成ハッシュ、復旧手順をコントローラーに保管します。
+7. マニフェストから予備機にイメージを再作成し、同じヘルスチェックを実行します。構築者しか復旧できない設計は、現場で使える状態ではありません。
 
-3種類の異なるidentityを作成する。
+## <span class="translation-source-anchor" id="step-3-issue-identities-with-one-way-trust"></span>ステップ3：一方向の信頼関係でIDを発行する
 
-- **device identity**：このdevice用のrendezvousだけが受け入れるidentity。
-- **operator identity**：organization gatewayが受け入れ、phishing-resistant MFAで保護するidentity。
-- **controller/deployment identity**：approved jobまたはconfigurationへの署名に使用し、operatorとfield nodeの双方の外部で保持するidentity。
+次の3種類の異なるIDを作成します。
 
-nodeにはsigned jobをverifyするために必要なpublic keyを持たせるが、signing keyは決して持たせない。captureされたdevice credentialでcloud console、source repository、payment account、他のnode、client productionにauthenticateできてはならない。
+- **デバイスID**。このデバイス用のランデブーポイントでのみ受け入れられるもの。
+- **オペレーターID**。組織のゲートウェイで受け入れられ、フィッシング耐性のある多要素認証（MFA）で保護されるもの。
+- **コントローラー／デプロイID**。承認済みのジョブや構成への署名に使い、オペレーターと現場ノードのどちらからも分離して保管するもの。
 
-自動renewalを確実に行える場合は、短いcertificate lifetimeを使用する。長期間有効なWireGuard keyが運用上必要な場合は、そのpublic keyをrevocation handleとして扱い、peer固有のtunnel address、firewall policy、broker authorizationで制約する。そのpeerを即座にremoveする、test済みのcontroller actionを用意しておく。
+ノードには署名済みジョブを検証するための公開鍵だけを持たせ、署名鍵は持たせません。取得されたデバイス認証情報で、クラウドコンソール、ソースリポジトリ、決済アカウント、他のノード、クライアントの本番環境に認証できてはなりません。
 
-## Step 4: stable outbound rendezvous
+自動更新を確実に行える場合は、証明書の有効期間を短くします。長期間有効なWireGuard鍵が運用上必要な場合は、その公開鍵を失効用の識別子として扱い、ピアごとのトンネルアドレス、ファイアウォールポリシー、ブローカーによる認可で制限します。そのピアを直ちに削除する、テスト済みのコントローラー操作を用意します。
 
-以下のowned-lab patternは、inbound serviceを公開せずにNAT越しのstable managementを提供する。これは通常のWireGuard networkingであり、covert reverse shellではない。documentation addressを使用し、組織が所有するendpointに置き換える。
+## <span class="translation-source-anchor" id="step-4-stable-outbound-rendezvous"></span>ステップ4：安定した外向きランデブー
 
-organization rendezvousでは`10.77.0.1/32`を割り当て、field nodeには`10.77.0.20/32`を割り当てる。gateway peer entryでは、nodeの単一addressのみを受け入れるべきである。
+以下の管理下にあるラボのパターンでは、受信サービスを公開せずに、NAT経由で安定した管理を実現できます。これは通常のWireGuardネットワークであり、秘密のリバースシェルではありません。文書用アドレスを使用し、組織が所有するエンドポイントに置き換える場合に限って変更してください。
+
+組織のランデブーポイントに`10.77.0.1/32`を割り当て、現場ノードに`10.77.0.20/32`を割り当てます。ゲートウェイのピアエントリーでは、そのノードの単一のアドレスのみを許可します。
+
 ```ini
 # rendezvous: /etc/wireguard/wg-field.conf (relevant peer only)
 [Peer]
 PublicKey = <DROP03_PUBLIC_KEY>
 AllowedIPs = 10.77.0.20/32
 ```
-ノードは rendezvous への outbound 接続を開始し、必要な場合にのみ NAT mapping を維持します。
+
+ノードはランデブーポイントに向けて外向きに接続し、必要な場合にのみNATマッピングを維持します。
+
 ```ini
 # field node: /etc/wireguard/wg-field.conf
 [Interface]
@@ -106,143 +111,144 @@ Endpoint = vpn.redteam.example:51820
 AllowedIPs = 10.77.0.1/32
 PersistentKeepalive = 25
 ```
-WireGuardは、永続性が必要な場合、多くのNAT/firewall実装で25秒を妥当なkeepalive間隔として文書化しています。必要ない場合は無効のままにする方が望ましいです。<sup>[[3]](#references)</sup> `AllowedIPs = 10.77.0.1/32` により、これは意図的に管理用パスとなっており、default-route pivotではありません。
 
-次に、WireGuardの外側でcontrolsを適用します。
+WireGuardのドキュメントでは、永続接続が必要な場合、多くのNAT／ファイアウォール実装で妥当なキープアライブ間隔として25秒が示されています。不要な場合は無効にしておくのが望ましいです。<sup>[[3]](#references)</sup> `AllowedIPs = 10.77.0.1/32`とすることで、意図的に管理用経路とし、デフォルトルートの切り替えにはしません。
 
-1. 承認済みのbootstrap DNS pathを通じて`vpn.redteam.example`を解決し、想定するorganization endpointをdeployment recordsに固定します。
-2. node上では、outbound DHCP/RA、必要なDNS/NTP、rendezvous endpointおよび最小限の承認済みupdate pathを許可します。すべてのuplinkで、未承諾のinbound trafficを拒否します。
-3. rendezvousでは、`10.77.0.20`がexerciseに必要なbroker/health serviceにのみ到達できるようにします。client networkへ一般的にforwardしてはなりません。
-4. interactive operator accessはorganization gatewayの背後に置きます。signed pull-job interfaceでassessmentを満たせる場合は、tunnel経由でnodeからSSHを公開しないでください。
-5. service managerがnetworking後にtunnelを起動し、障害後は上限付きbackoffでrestartし、繰り返し失敗した場合にalertするよう設定します。restart loopによってvenueを圧迫したり、根本原因を隠したりしてはなりません。
-6. peerのlatest handshakeを確認しますが、「handshakeが存在する」ことをdeviceがcompromisedでない証拠として使用してはなりません。
+続いて、WireGuardの外側で制御を適用します。
 
-TURNは、専用のWebRTC control planeにrelay-only reachabilityを提供でき、message queueは断続的なserviceに耐えられます。TURNはNATの背後にいるclientにpublic relay addressを明示的に提供しますが、そのserverはobserverのままです。<sup>[[4]](#references)</sup> observerまたはreliability benefitを明示しないままtunnelを積み重ねるのではなく、1つのcontrol architectureを選択してください。
+1. 承認済みのブートストラップDNS経路を通じて`vpn.redteam.example`を名前解決し、期待される組織のエンドポイントをデプロイ記録に固定します。
+2. ノードでは、送信方向のDHCP／RA、必要なDNS／NTP、ランデブーエンドポイント、および承認済みの最小限の更新経路を許可します。すべてのアップリンクで、要求されていない受信トラフィックを拒否します。
+3. ランデブー側では、`10.77.0.20`から演習に必要なブローカー／ヘルスサービスへの通信だけを許可します。クライアントネットワーク内へ一般的に転送してはいけません。
+4. 対話的なオペレーターアクセスは組織のゲートウェイの背後に置きます。署名付きプルジョブのインターフェースで評価要件を満たせるなら、ノードからトンネル越しにSSHを公開するのは避けてください。
+5. サービスマネージャーを設定し、ネットワーク接続後にトンネルを起動させ、障害時には上限付きのバックオフで再起動し、障害が繰り返されたらアラートを出します。再起動ループによって会場に過度な負荷をかけたり、根本的な障害を見えにくくしたりしてはいけません。
+6. ピアの最新のハンドシェイクを確認します。ただし、「ハンドシェイクが存在する」ことを、デバイスが侵害されていない証拠として扱ってはいけません。
 
-## Step 5: personal linksを使わないuplink stability
+TURNは、専用に設計されたWebRTC制御プレーンに中継専用の到達性を提供でき、メッセージキューは断続的なサービスにも対応できます。TURNは、NATの背後にいるクライアントにパブリックな中継アドレスを明示的に提供しますが、サーバーは引き続き通信を観測できます。<sup>[[4]](#references)</sup>観測者や信頼性の面で明確な利点がないままトンネルを重ねるのではなく、制御アーキテクチャを1つ選んでください。
 
-承認済みのvenue nodeでは、次の順序を優先します。
+## <span class="translation-source-anchor" id="step-5-uplink-stability-without-personal-links"></span>ステップ5：個人所有のリンクに頼らないアップリンクの安定化
 
-1. client提供の有線接続または専用test VLAN；
-2. owner承認済みのenterprise/guest Wi-Fi profile；
-3. organizationが契約したcellular/private APN fallback。
+許可を得た会場ノードでは、次の順で優先します。
 
-personal phone hotspot、home SSID、personal eSIM、personal Apple/Google account、または日常用laptopからexportしたWi-Fi profileを決して登録しないでください。これらはcaptureが接続する対象となるartifactそのものです。
+1. クライアント提供の有線接続または専用テストVLAN；
+2. 所有者が承認したエンタープライズ／ゲストWi-Fiプロファイル；
+3. 組織が契約したセルラー／プライベートAPNのフォールバック。
 
-承認済みの各uplinkについて、次を実施します。
+個人のスマートフォンのテザリング、家庭のSSID、個人用eSIM、個人のApple／Googleアカウント、または普段使いのノートPCからエクスポートしたWi-Fiプロファイルを設定してはいけません。これらは、キャプチャされたデータが接続対象として拾うまさにその情報です。
 
-- SSID/BSSIDまたはswitch/VLAN、および想定されるcaptive-portal behaviorを記録する；
-- deterministic priorityと、所有するendpointへのhealth checkを設定する；
-- failoverではunderlayのみを変更し、deviceおよびoperator identityはbrokerに残す；
-- transition中にDNS、IPv6およびapplication trafficがrendezvousを迂回しないようにする；
-- unknown SSID/BSSID、SIM変更、新しいdefault gateway、public-IP/ASN変更、または同時uplinkをalertする；
-- deployment前に、power loss、DHCP renewal、AP restart、public-IP変更、24時間idle、tunnel loss、primary-to-secondary-to-primary recoveryをテストする。
+承認済みのアップリンクごとに、次のことを行います。
 
-Private MAC addressingは、ネットワーク間のcasual trackingを減らせますが、承認済みNACにはnetworkごとにstableなMACが必要になることがあります。選択したOSが実際に行うことを記録し、ownerのaccess controlを回避するためにrotateしないでください。
+- SSID／BSSID、またはスイッチ／VLANと、想定されるキャプティブポータルの動作を記録する；
+- 決定論的な優先順位を設定し、所有するエンドポイントへのヘルスチェックを行う；
+- フェイルオーバーではアンダーレイのみを切り替え、デバイスとオペレーターの識別情報はブローカー側に維持する；
+- 切り替え中にDNS、IPv6、アプリケーションのトラフィックがランデブーを迂回しないようにする；
+- 不明なSSID／BSSID、SIMの変更、新しいデフォルトゲートウェイ、パブリックIP／ASNの変更、または複数のアップリンクの同時使用を検知したらアラートを出す；
+- デプロイ前に、電源断、DHCPリースの更新、APの再起動、パブリックIPの変更、24時間のアイドル状態、トンネルの切断、およびプライマリからセカンダリを経てプライマリへ戻る復旧をテストします。
 
-## Step 6: workとdataを制限する
+プライベートMACアドレスを使えばネットワークをまたいだ気軽な追跡を減らせますが、承認済みのNACではネットワークごとに安定したMACアドレスが必要なことがよくあります。選択したOSが実際にどのように動作するかを記録し、所有者のアクセス制御を回避する目的でアドレスをローテーションしてはいけません。
 
-safeなfield nodeは、mailboxから任意のshell textを受け付けるべきではありません。`health`、`fetch-owned-url`、`capture-approved-interface-for-60s`など、rules of engagementで明示的に指定されたactionに対応するsigned job typeを定義します。destination、duration、rate、output size、scopeをnode上でも再度validateします。
+## <span class="translation-source-anchor" id="step-6-constrain-work-and-data"></span>ステップ 6：作業とデータを制限する
 
-1. すべてのjobに、unique ID、device audience、issue time、expiry、scope reference、maximum outputを付与する。
-2. controller/deployment identityでsignする。
-3. unknown field、expired/replayed job、および別device向けのjobをrejectする。
-4. resultをowned collectorへstreamし、避けられないlocal spoolはencryptしてTTLを設定する。
-5. accepted/rejected job IDとresult hashをcontrollerに記録する。sensitive command parameterをpublic monitoring channelに置かない。
-6. authorizationのexpiry、identity rotationの失敗、またはcontrollerによるdevice quarantine時にはprocessingを停止する。
+安全なフィールドノードは、メールボックスから任意のシェルテキストを受け入れてはなりません。`health`、`fetch-owned-url`、`capture-approved-interface-for-60s`、またはルール・オブ・エンゲージメントで明示的に指定された別のアクションなど、署名付きのジョブタイプを定義します。宛先、実行時間、レート、出力サイズ、スコープをノード上でもう一度検証してください。
 
-## discovery、lossまたはcompromiseのMonitoring
+1. 各ジョブには、一意の ID、デバイス対象、発行時刻、有効期限、スコープ参照、最大出力を設定します。
+2. コントローラー／デプロイのIDで署名します。
+3. 不明なフィールド、期限切れまたは再送されたジョブ、別のデバイス宛てのジョブは拒否します。
+4. 結果は所有するコレクターにストリーミングします。やむを得ずローカルに一時保存する場合は、暗号化し、TTLを設定します。
+5. 受理／拒否したジョブIDと結果のハッシュをコントローラーで記録します。機密性の高いコマンドパラメーターを公開監視チャネルに載せないでください。
+6. 認可の期限が切れた場合、IDのローテーションに失敗した場合、またはコントローラーがデバイスを隔離済みとマークした場合は、処理を停止します。
 
-Monitoringは、observed stateが変化したことをcontrollerに伝えられます。しかし、「investigatorがdeviceを発見した」ことを確実に証明するものではなく、respondersをsurveilしたり、そのsystemをprobeしたりすることはauthorized assessmentの範囲を超えます。
+## <span class="translation-source-anchor" id="monitoring-for-discovery-loss-or-compromise"></span>発見、紛失、侵害を検知するための監視
 
-### device外でstateを収集する
+監視によって、観測された状態が変化したことをコントローラーに知らせることはできます。しかし、「調査担当者がデバイスを発見した」ことを確実に証明することはできません。また、対応者を監視したり、そのシステムを調査したりすることは、認可された評価の範囲を超えます。
 
-randomizedだがboundedなoperational intervalで、signedかつlow-volumeのhealth recordをcontrollerへ送信します。controllerが必要とするものだけを含めます。
+### <span class="translation-source-anchor" id="collect-off-device-state"></span>デバイス外部に状態を送信する
 
-- device ID、boot ID/counter、monotonic uptime；
-- configuration/image hash、software version；
-- device-certificate serial、renewal state；
-- uplink class、interface、authorizedな場合のBSSIDまたはswitch context、default-gateway hash、owned serviceが観測したpublic IP/ASN；
-- tunnel handshake age、packet counters、queue depth；
-- ownerがsensorを承認している場合のenclosure switchまたはhardware-tamper state；
-- disk pressure、temperature、clock-offset estimate、last successful job ID；
-- replayまたはgapを明らかにするsequence numberとsignature。
+署名付きの低容量ヘルスレコードを、ランダム化されているものの運用上の上限を定めた間隔でコントローラーに送信します。コントローラーに必要な情報だけを含めます：
 
-gateway authentication、policy decision、operator access、job submission、result hash、provider audit event、alertをcentralに保存します。CISAは、logのcentralization、削除からの保護、通常activityのbaseline化、incident-response contactの指定を推奨しています。<sup>[[5]](#references)</sup>
+- デバイスID、ブートID／カウンター、単調増加する稼働時間；
+- 設定／イメージのハッシュとソフトウェアバージョン；
+- デバイス証明書のシリアル番号と更新状態；
+- 認可されている範囲でのアップリンクの種別、インターフェース、BSSIDまたはスイッチのコンテキスト、デフォルトゲートウェイのハッシュ、所有するサービスが観測したパブリックIP／ASN；
+- トンネルのハンドシェイク経過時間、パケットカウンター、キューの深さ；
+- 所有者がセンサーを承認している場合は、筐体スイッチまたはハードウェア改ざん状態；
+- ディスク使用状況、温度、クロックオフセットの推定値、最後に成功したジョブID；
+- リプレイや欠落を検知するためのシーケンス番号と署名。
 
-### Discovery/compromise indicators
+ゲートウェイ認証、ポリシー決定、オペレーターアクセス、ジョブ送信、結果ハッシュ、プロバイダー監査イベント、アラートを一元的に保存します。CISAは、ログの一元管理、削除からの保護、通常のアクティビティのベースライン作成、インシデント対応担当者の指定を推奨しています。<sup>[[5]](#references)</sup>
 
-| Signal | Possible explanations | Controller action |
+### <span class="translation-source-anchor" id="discoverycompromise-indicators"></span>発見／侵害の兆候
+
+| シグナル | 考えられる説明 | コントローラーの対応 |
 |---|---|---|
-| Heartbeat absent | power/network failure、portal change、damage、deliberate blockingまたはremoval | provider/site stateとcorroborateする；unapproved pathからreconnectしない |
-| Boot counter changed unexpectedly | power cut、crash、removalまたはmaintenance | jobをquarantineする；timeとsite eventを比較する |
-| Config/image hash changed | update error、storage faultまたはtampering | workを停止する；controller-approved releaseでなければrevokeする |
-| New uplink/BSSID/gateway/ASN | AP replacement、roaming、deviceの移動またはinterception | approved inventoryと比較する；説明できないtransitionをquarantineする |
-| Repeated rejected job/signature | corruption、replayまたはunauthorized controller | processingを停止し、gateway/controller logを調査する |
-| Device credential used twice or from incompatible paths | cloned key、snapshot reuseまたはnetwork transition | 即時revokeする；両方のsession recordを保持する |
-| Unexpected local login、interface、processまたはprivilege event | maintenanceまたはcompromise | broker policyを通じてisolateする；evidenceを保全する |
-| Enclosure switch/state transition | service、movementまたはdiscovery | 指定されたsite contactに通知する；destructive actionをtriggerしない |
-| Provider abuse notice/account queryまたはSOC alert | detection、misconfigurationまたはout-of-scope traffic | activityを停止し、deconfliction/incident processを開始する |
-| Sentinel credential touched | このnode専用のno-privilege decoy secretを誰かが読み取った | real device identityをrevokeし、alert trailを保全する |
+| ハートビートがない | 電源／ネットワーク障害、ポータルの変更、損傷、意図的な妨害または撤去 | プロバイダー／サイトの状態を裏付ける。不承認の経路から再接続しない |
+| 起動カウンターが予期せず変化 | 停電、クラッシュ、撤去またはメンテナンス | ジョブを隔離し、時刻とサイトのイベントを照合する |
+| 設定／イメージのハッシュが変化 | 更新エラー、ストレージ障害または改ざん | 作業を停止する。コントローラーが承認したリリースでない場合は失効させる |
+| 新しいアップリンク／BSSID／ゲートウェイ／ASN | APの交換、ローミング、デバイスの移動または傍受 | 承認済みインベントリと照合し、説明のつかない遷移は隔離する |
+| ジョブ／署名の拒否が繰り返される | 破損、リプレイまたは不正なコントローラー | 処理を停止し、ゲートウェイ／コントローラーのログを調査する |
+| デバイスの認証情報が、互換性のない経路から重複して使用された | 鍵の複製、スナップショットの再利用またはネットワーク遷移 | 直ちに失効させ、両方のセッション記録を保持する |
+| 予期しないローカルログイン、インターフェース、プロセスまたは権限イベント | メンテナンスまたは侵害 | ブローカーポリシーを通じて隔離し、証拠を保全する |
+| 筐体スイッチ／状態の遷移 | サービス、移動または検出 | 指定された現地連絡担当者に通知する。破壊的な操作は行わない |
+| プロバイダーからの不正利用通知／アカウントに関する問い合わせ、またはSOCアラート | 検知、設定ミス、または範囲外のトラフィック | 活動を停止し、デコンフリクション／インシデント対応プロセスを開始する |
+| センチネル認証情報へのアクセス | 誰かが、このノード専用の、権限を一切持たないおとりのシークレットを読み取った | 実際のデバイスIDを失効させ、アラートの記録を保全する |
 
-sentinel credentialは**accessを一切付与せず**、organization-owned alert serviceだけを呼び出し、rules of engagementに開示しなければなりません。これはunauthorized readingに対するtripwireであり、equipmentを発見した者をtrackingするbeaconではありません。
+センチネル認証情報は**アクセス権を一切持たず**、組織が所有するアラートサービスのみを呼び出すものとし、交戦規定で開示しなければなりません。これは不正な読み取りを検知するためのトリップワイヤーであり、機器を見つけた人物を追跡するビーコンではありません。
 
-### Alert thresholds
+### <span class="translation-source-anchor" id="alert-thresholds"></span>アラートのしきい値
 
-劇的な「caught」alarmを1つだけ使うのではなく、stateful ruleを使用します。
+一度きりの大げさな「検知」アラームではなく、状態に応じたルールを使用します。
 
-- **warning:** 1回のinterval miss、通常のaddress change、またはqueue growth；
-- **degraded:** 3回連続のmiss、renewal delay、primary-uplink loss、またはrepeated restart；
-- **quarantine:** unapproved hash/boot/uplink change、duplicate credential、sentinel use、またはunexpected privileged event；
-- **confirmed discovery/loss:** site/controller report、physical inventory mismatch、unplanned partyによるdevice recovery、またはvalidated provider/SOC escalation。
+- **警告：** 間隔を1回逃した、通常のアドレス変更、またはキューの増加。
+- **機能低下：** 3回連続の応答なし、更新の遅延、プライマリ・アップリンクの喪失、または再起動の繰り返し。
+- **隔離：** 未承認のハッシュ／起動／アップリンクの変更、認証情報の重複、センチネルの使用、または予期しない特権イベント。
+- **発見／紛失の確認：** 現地担当者またはコントローラーからの報告、実物の棚卸しとの不一致、予定外の人物によるデバイスの回収、またはプロバイダー／SOCによる確認済みのエスカレーション。
 
-field nodeから独立したchannelを通じてalert deliveryをテストします。sensitiveなclient/device detailをpersonal messagingやconsumer push accountへ送信しないでください。
+現場ノードとは独立したチャネルを通じて、アラートが届くことをテストしてください。機密性の高いクライアント／デバイス情報を、個人用メッセージングや一般消費者向けプッシュ通知アカウントに送信しないでください。
 
-## Discoveryまたはcaptureが疑われる場合のrunbook
+## <span class="translation-source-anchor" id="suspected-discovery-or-capture-runbook"></span>発見または捕獲が疑われる場合の対応手順
 
-1. **Stop:** 新しいjobとoperator sessionをsuspendします。「監視されているか確認する」probeを送信してはなりません。
-2. **Quarantine:** brokerでdevice identityとそのrouteをdenyし、既存のlogは保持します。
-3. **Revoke:** device certificate/key、queue token、update credential、single-purpose service tokenをrevokeします。physical lossが考えられる場合はorganization SIMをsuspendします。
-4. **Preserve:** controller、gateway、provider、alert recordをsnapshotし、trusted time、実施者、last known configurationを記録します。nodeをclearまたはremote wipeしてはなりません。
-5. **Notify:** authorizationで定義されたexercise controller、client incident contact、legal/privacy contactに連絡します。third partyが発見した場合は、事前合意済みのrecovery processを使用します。
-6. **Assess:** node上のすべてのsecretとcached resultがexposeされたと仮定します。各secretがaccessできた対象と、suspicious event後に使用されたかを正確に列挙します。
-7. **Contain downstream:** 影響を受けたservice credentialをrotateし、pending jobをinvalidateし、owned target/provider logでunexpected behaviorを調査します。
-8. **Recover safely:** authorized personを通じてのみretrieveし、撮影・梱包し、custodyを記録し、clientの指示に従ってforensic evidenceを取得します。
-9. **Resume with a new identity:** captured credentialを黙って再有効化してはなりません。known manifestからrebuildし、control failureを修正し、明示的な承認を取得します。
+1. **停止：** 新しいジョブとオペレーターのセッションを一時停止します。「監視されているか確認する」ためのプローブを送信しないでください。
+2. **隔離：** 既存のログを保持したまま、ブローカーでデバイスIDとそのルートを拒否します。
+3. **失効：** デバイス証明書／鍵、キュートークン、更新用認証情報、および単一用途のサービストークンをすべて失効させます。物理的な紛失が疑われる場合は、組織のSIMを停止します。
+4. **保全：** コントローラー、ゲートウェイ、プロバイダー、アラートの各記録をスナップショットとして保存し、信頼できる時刻、操作を行った人物、最後に確認された設定を記録します。ノードの記録を消去したり、リモートでワイプしたりしないでください。
+5. **通知：** 演習コントローラー、クライアントのインシデント連絡担当者、および許可で定められた法務／プライバシー担当者に連絡します。第三者が発見した場合は、事前に合意した回収手順を使用します。
+6. **評価：** ノード上のすべてのシークレットとキャッシュされた結果が漏えいしたものと想定します。各シークレットで何にアクセスできるか、疑わしいイベントの後に使用されたかを正確に特定します。
+7. **下流への影響を封じ込める：** 影響を受けたサービス認証情報をローテーションし、保留中のジョブを無効化して、所有するターゲット／プロバイダーのログに予期しない動作がないか確認します。
+8. **安全に回収：** 承認された人物を通じてのみ回収し、写真を撮って梱包し、保管・管理の履歴を記録したうえで、クライアントの指示に従ってフォレンジック証拠を取得します。
+9. **新しいIDで再開する：** 捕捉された認証情報を、通知せずに再び有効化してはならない。既知のマニフェストから再構築し、制御上の不備を修正して、明示的な承認を得る。
 
-NISTの現行incident-response guidanceは、preparation、detection、response、recoveryをorganization-wide cybersecurity risk managementに統合しています。clientが何が起きたかを判断し、適切なresponseを選択できるよう、まずpreserveしてください。<sup>[[6]](#references)</sup>
+NISTの現行インシデント対応ガイダンスは、準備、検知、対応、復旧を組織全体のサイバーセキュリティリスク管理に統合している。クライアントが何が起きたのかを判断し、適切な対応を選べるよう、まず証拠を保全する。<sup>[[6]](#references)</sup>
 
-## deployment前のCapture drill
+## <span class="translation-source-anchor" id="capture-drill-before-deployment"></span>導入前の捕捉訓練
 
-unlockされたtest unitまたはそのstorageのcopyを別のreviewerに渡し、次を列挙してもらいます。
+ロック解除済みのテスト機器、またはそのストレージのコピーを別のレビュアーに渡し、次の項目を洗い出してもらう：
 
-1. device/site/engagement identifier；
-2. operator name、personal account、home/workstation network、recovery contact；
-3. controller/broker destination、credential；
-4. client network profile、cached result；
-5. 各secretで到達可能な他のdevice/project；
-6. valueまたはpayment credential；
-7. controllerがrevokeできるものと、その所要時間；
-8. central logからattributableなまま残るactivity。
+1. デバイス／拠点／業務の識別情報；
+2. オペレーター名、個人アカウント、自宅／ワークステーションのネットワーク、復旧用連絡先；
+3. コントローラー／ブローカーの接続先と認証情報；
+4. クライアントのネットワークプロファイルとキャッシュされた結果；
+5. 各シークレットで到達可能な他のデバイス／プロジェクト；
+6. 価値のある資産または決済の認証情報；
+7. コントローラーが取り消せるものと、その所要時間；
+8. 中央ログから、どの活動の実行主体を特定できるか。
 
-Pass criteria：personal account/workstation keyがゼロ；cross-engagementまたはenrollment authorityがゼロ；payment credentialなし；bounded encrypted cache；documented device-revocation actionが1つ；controller-side accountabilityが完全であること。予期しないpersonal linkまたはlateral capabilityはrelease blockerとして扱います。
+合格基準：個人アカウント／ワークステーションキーがゼロであること、業務間で共有される権限や登録権限がゼロであること、決済認証情報がないこと、暗号化キャッシュの容量が制限されていること、文書化されたデバイス失効操作が1つあること、コントローラー側で完全な説明責任を確保できること。予期しない個人的な紐付けや横展開能力が見つかった場合は、リリースを阻止する。
 
-## Closeout
+## <span class="translation-source-anchor" id="closeout"></span>終了処理
 
-1. jobを停止し、scope終了時にbroker routeをdisableします。
-2. 正確なinventoryをretrieveしてreconcileし、missingなものがあれば報告します。
-3. engagement retention planに従い、log/resultおよび必要な場合はforensic imageを保全します。
-4. hardwareがrecoveredされた場合でも、device、SIM、queue、update、service identityをrevokeします。
-5. preservation/acceptance後にのみ、owner承認済みのdata-disposal processでmediaをsanitizeまたはdestroyし、完了を記録します。これはlifecycle managementであり、concealmentではありません。
-6. venue NAC/DHCP reservation、broker route、DNS、cloud role、alert rule、temporary contactを削除します。
-7. observed detection、missed telemetry、quarantineまでの時間、captureによって露出したすべてのartifactを記録します。
+1. スコープ終了時にジョブを停止し、ブローカー経路を無効化する。
+2. 正確なインベントリを回収して照合し、紛失物があれば報告する。
+3. 業務の保持計画に従ってログ／結果を保全し、必要に応じてフォレンジックイメージを作成する。
+4. ハードウェアを回収できた場合でも、デバイス、SIM、キュー、更新、サービスの各IDを失効させる。
+5. 保全／受領確認の後に限り、所有者が承認したデータ廃棄手順に従ってメディアをサニタイズまたは破棄し、完了を記録する。これはライフサイクル管理であり、隠蔽ではない。
+6. 会場のNAC／DHCP予約、ブローカー経路、DNS、クラウドロール、アラートルール、一時連絡先を削除する。
+7. 検知状況、欠落したテレメトリ、隔離までの時間、捕捉によって露呈したすべてのアーティファクトを文書化する。
 
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
-- [1] [NIST — IoT Device Cybersecurity Capability Catalog](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
-- [2] [SPIFFE — Concepts and short-lived workload identities](https://spiffe.io/docs/latest/spiffe/concepts/)
-- [3] [WireGuard — Quick Start: Persistent Keepalive](https://www.wireguard.com/quickstart/)
-- [4] [RFC 8656 — Traversal Using Relays around NAT (TURN)](https://www.rfc-editor.org/rfc/rfc8656.html)
-- [5] [CISA — Business SystemsでLoggingを使用する](https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/use-logging-on-business-systems)
-- [6] [NIST SP 800-61 Rev. 3 — Incident Response Recommendations and Considerations](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
+- [1] [NIST — IoTデバイスのサイバーセキュリティ機能カタログ](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/)および[NIST — サイバーセキュリティイベントの認識](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
+- [2] [SPIFFE — コンセプトと短命ワークロードID](https://spiffe.io/docs/latest/spiffe/concepts/)
+- [3] [WireGuard — クイックスタート：Persistent Keepalive](https://www.wireguard.com/quickstart/)
+- [4] [RFC 8656 — NAT越えリレー（TURN）](https://www.rfc-editor.org/rfc/rfc8656.html)
+- [5] [CISA — 業務システムでのログ記録の使用](https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/use-logging-on-business-systems)
+- [6] [NIST SP 800-61 Rev. 3 — インシデント対応に関する推奨事項と考慮事項](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
 {{#include ../banners/hacktricks-training.md}}
