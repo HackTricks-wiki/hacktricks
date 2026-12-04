@@ -1,133 +1,133 @@
-# Operational Privacy Playbooks
+# <span class="translation-source-anchor" id="operational-privacy-playbooks"></span>实用隐私操作手册
 
 {{#include ../banners/hacktricks-training.md}}
 
-这些 playbook 汇总了本节其他部分中的控制措施。它们是起点，而非保证：每当新的观察者、账户、设备、位置、支付方式、文件或交易对手进入工作流程时，都应更新 threat model。
+这些操作手册整合了本节其余部分介绍的控制措施。它们是起点，而非保证：每当新的观察者、账户、设备、地点、付款方式、文件或交易对象加入工作流程时，都要更新威胁模型。
 
-## Universal preflight
+## <span class="translation-source-anchor" id="universal-preflight"></span>通用事前检查
 
-1. 写明合法目标，以及必须对**谁**保持私密的信息。
-2. 记录活动将涉及的身份、设备、网络、账户、支付渠道、交易对手、物理位置和数据。
-3. 确定最可能的最强观察者，以及失败的后果。
-4. 确认授权、适用法律、provider 条款和组织政策。
-5. 确定哪些内容必须在内部保持可归因，以满足安全、incident response、会计和审计要求。
-6. 选择可行的最小 compartment；在使用前建立其恢复和关闭路径。
-7. 使用受控服务测试该 compartment，包括 IP/DNS/IPv6、浏览器身份、文档 metadata、支付账单和通知 leak。
+1. 写明正当目的，以及哪些信息必须对**谁**保密。
+2. 记录这项活动涉及的身份、设备、网络、账户、支付渠道、交易对象、实际地点和数据。
+3. 确定最可能出现的最强观察者，以及失败可能造成的后果。
+4. 确认授权、适用法律、服务提供商条款和组织政策。
+5. 确定哪些信息必须在内部保留可追溯性，以满足安全、事件响应、会计和审计需求。
+6. 选择可行的最小隔离区；使用前先建立恢复和关闭路径。
+7. 使用受控服务测试隔离区，包括 IP/DNS/IPv6、浏览器身份、文档元数据、付款账单和通知泄露。
 
-使用 [Threat Modeling and Identity Separation](threat-modeling-and-identity-separation.md) 中的详细模型。
+参阅[威胁建模与身份隔离](threat-modeling-and-identity-separation.md)中的详细模型。
 
-## Everyday privacy baseline
+## <span class="translation-source-anchor" id="everyday-privacy-baseline"></span>日常隐私基线
 
-目标：减少商业跟踪、account takeover 和不必要的暴露，而不是试图实现匿名。
+目标：减少商业追踪、账户接管和不必要的信息暴露，而不是试图变得匿名。
 
-- 使用维护良好的 OS，并启用全盘加密、自动更新、屏幕锁定，以及在可用时启用 secure boot。
-- 首先配置好 password manager、恢复 email 和抗 phishing 的 MFA/security keys。
-- 检查 app 权限、位置历史记录、广告标识符、cloud sync 和第三方账户连接。
-- 使用主流浏览器，安装少量 extensions，启用 tracking protection 和 HTTPS，并为工作、个人和高风险浏览分别使用独立 profile。
-- 按关系使用 private relay aliases 或不同的 email 地址；如果个人 phone number 只是可选项，则不要使用。
-- 内容通信优先使用端到端加密，但要记住参与者、时间、群组和 endpoint 仍属于 metadata。
-- 有意识地移除文件 metadata，并在发布前检查导出的副本，而不是原文件。
-- 使用 virtual-card 或 wallet token 进行支付凭据 compartmentalization；不要将其称为 anonymous。
-- 备份加密的恢复材料，并测试恢复。
+- 使用持续维护的操作系统，并启用全盘加密、自动更新、屏幕锁定，以及在可用时启用安全启动。
+- 优先妥善设置密码管理器、恢复邮箱，以及抗网络钓鱼的多重身份验证（MFA）/安全密钥。
+- 检查应用权限、位置记录、广告标识符、云同步和第三方账户关联。
+- 使用主流浏览器，尽量少装扩展，并启用跟踪防护和 HTTPS；为工作、个人用途和高风险浏览分别使用独立配置文件。
+- 按关系使用隐私中继别名或不同的电子邮件地址；如果个人电话号码并非必填，就不要提供。
+- 优先使用端到端加密的消息服务来保护内容，但要记住，参与者、时间、群组和终端仍会留下元数据。
+- 主动清除文件元数据，并在发布前检查导出的副本，而非原始文件。
+- 使用虚拟卡或钱包令牌隔离支付凭证；不要把它们称为匿名支付方式。
+- 备份加密的恢复材料，并测试能否恢复。
 
-## Pseudonymous publication
+## <span class="translation-source-anchor" id="pseudonymous-publication"></span>使用化名发布
 
-目标：防止普通读者和平台轻易将 publication 与真实身份关联起来。这无法应对有能力的定向调查。
+目标：防止普通读者和平台轻易将发布内容关联到法定身份。这无法抵御有能力的定向调查。
 
-1. 确定 platform、hosting provider、读者、联系人、本地网络、支付 provider 或法律程序是否属于 threat model。
-2. 从干净基线创建专用 endpoint/account context。禁用个人浏览器 sync、cloud documents、联系人上传和通知预览。
-3. 通过选定的网络 compartment 创建 pseudonymous account。不要重复使用用户名、头像、恢复渠道、写作模板或个人 identity-provider login。
-4. 当 destination unlinkability 比速度更重要时，使用 Tor Browser；不要添加 extensions、过度调整或定制它，也不要在普通桌面会话在线时打开下载的文档。
-5. 使用不会嵌入个人模板名称、修订作者、打印机路径、GPS/EXIF、缩略图或隐藏图层的流程进行起草。导出副本，并使用适当的 metadata tools 检查。
-6. 检查内容中的自我识别事实：独特日期、工作场所细节、当地天气/时区、反射、背景音频、语言习惯以及对之前 publication 文本的重复使用。
-7. 使用独立的回复渠道。将每个直接联系人、附件和 link 视为潜在的关联或 phishing 尝试。
-8. 如果涉及资金，使用只暴露必要数据的合法方式。假设 platform 和受监管 intermediary 可能知道收款人，即使读者不知道。
-9. 发布后，从另一个干净 context 检查公开结果。记录 platform 添加或转换的内容。
-10. 只有在不会形成稳定行为 fingerprint 的情况下，才保持计划好的发布频率；应废弃该 compartment，而不是在没有说明的情况下重新利用它。
+1. 明确平台、托管服务商、读者、联系人、本地网络、支付服务商或法律程序是否属于威胁模型的一部分。
+2. 从干净的基线环境创建专用终端／账户环境。关闭个人浏览器同步、云端文档、联系人上传和通知预览。
+3. 通过选定的网络隔离环境创建化名账户。不要重复使用用户名、头像、账户恢复渠道、写作模板或个人身份提供商登录信息。
+4. 当目的地不可关联性比速度更重要时，使用 Tor 浏览器；不要添加扩展程序、过度调整或自定义浏览器，也不要在联网的普通桌面会话中打开下载的文档。
+5. 使用不会嵌入个人模板名称、修订者姓名、打印机路径、GPS/EXIF 信息、缩略图或隐藏图层的流程起草内容。导出副本，并使用适当的元数据工具进行检查。
+6. 检查内容中是否包含可识别身份的信息：独特日期、工作场所细节、当地天气／时区、反光、背景音频、语言习惯以及重复使用此前已发表的文本。
+7. 使用单独的回复渠道。将每次直接联系、附件和链接都视为潜在的关联追踪或网络钓鱼企图。
+8. 如果涉及资金，使用只暴露必要数据的合法方式。即使读者不知道收款人是谁，也应假设平台和受监管的中介机构可能知晓。
+9. 发布后，在另一个干净环境中检查公开结果。记录平台添加或转换了哪些内容。
+10. 只有在不会形成稳定的行为特征时，才保持预先计划的发布频率；不再使用该隔离环境时，应将其弃用，而不是悄悄挪作他用。
 
-对于严肃 journalism、activism、domestic abuse 或 state-level risk，应向经验丰富的 digital-security organization 获取定制帮助；静态 checklist 无法建模当地法律或现实中的 adversary。
+对于涉及严肃新闻报道、行动主义、家庭暴力或国家级风险的情况，请向经验丰富的数字安全组织寻求针对性帮助；静态清单无法模拟当地法律环境或现实中的对手。
 
-## Authorized red-team engagement
+## <span class="translation-source-anchor" id="authorized-red-team-engagement"></span>经授权的红队行动
 
-目标：在保留授权、控制和 incident response 的同时，使 operators 的个人身份和家庭网络不出现在目标 telemetry 中。
+目标：避免将操作人员的个人身份和家庭网络暴露在目标遥测数据中，同时确保授权、控制和事件响应能力。
 
-### Before the start window
+### <span class="translation-source-anchor" id="before-the-start-window"></span>开始时间窗口之前
 
-- 完成 ROE infrastructure annex、目标/排除项、source ranges、日期、emergency stop 以及第三方/provider 权限。
-- 分配专用 operator profile 或 VM、engagement secrets、evidence store、cloud project、domains 和 budget。
-- 优先使用 client 提供的 egress 或组织控制的固定 bastion。测试 full-tunnel IPv4/IPv6/DNS 行为以及 fail-closed policy。
-- 将 operator 到公共 infrastructure 的映射存放在 exercise controller 或约定的 escrow contact 处。
-- 设置 rate limits、destination allowlists，并为 destructive、wireless、physical、phishing 或 credential-collection 操作设置单独审批。
-- 使用组织控制的支付渠道，并在内部记录审批。
+- 敲定交战规则（ROE）基础设施附录、目标／排除项、来源网段、日期、紧急停止机制以及第三方／服务提供商的许可。
+- 分配专用操作员配置文件或虚拟机、行动专用密钥、证据存储、云项目、域名和预算。
+- 优先使用客户提供的出口网络，或由组织控制的固定堡垒主机。测试全隧道下 IPv4／IPv6／DNS 的行为以及故障时默认阻断策略。
+- 由演练控制方或双方约定的托管联系人保存操作人员与公共基础设施之间的对应关系。
+- 设定速率限制和目的地允许列表，并要求对破坏性操作、无线操作、实体操作、网络钓鱼或凭据收集采取单独审批。
+- 使用由组织控制的支付渠道，并在内部记录审批情况。
 
-### During the engagement
+### <span class="translation-source-anchor" id="during-the-engagement"></span>行动期间
 
-- 从已批准的 endpoint 和 tunnel 启动；在 assessment traffic 之前验证实际观察到的 egress。
-- 不要将个人账户、设备、phone numbers、repositories、SSH/GPG keys 和 cloud sync 带入该 compartment。
-- 记录 operator/job、start/stop、source、scoped destination 和 configuration change，但不要收集不必要的 client content。
-- 遇到 scope 不明确、意外的第三方系统、provider abuse notification、安全影响、设备丢失或与 controller 失去联系时，立即停止。
-- 绝不要临时使用邻居的 Wi-Fi、盗取的 credentials、未经批准的 SIM/account，或隐藏在场所中的 hardware。
+- 从获批的终端和隧道启动；发送评估流量之前，先确认实际观测到的出口网络。
+- 不要在该隔离环境中使用个人账户、设备、电话号码、代码仓库、SSH/GPG 密钥或云同步服务。
+- 记录操作人员／任务、开始／停止时间、来源、授权范围内的目的地和配置变更，同时避免收集不必要的客户内容。
+- 遇到范围不明确、出现意外的第三方系统、收到服务提供商滥用通知、产生安全影响、设备丢失或与控制器失联时，立即停止。
+- 切勿擅自使用邻居的 Wi-Fi、盗取的凭据、未经批准的 SIM 卡/账户，或藏在场所内的硬件。
 
-### End of engagement
+### <span class="translation-source-anchor" id="end-of-engagement"></span>项目结束
 
-- 停止 jobs 和 C2；回收已批准的 drop devices；撤销 tokens、credentials 和 certificates。
-- 根据 inventory 核对 infrastructure、domains、source addresses、expenses、data 和 provider cases。
-- 按合同返还、删除或保留 client data，保留最低限度的审计证据，并由第二名 operator 验证关闭完成。
+- 停止作业和 C2；回收获准部署的设备；撤销令牌、凭据和证书。
+- 根据资产清单核对基础设施、域名、源地址、费用、数据和服务提供商相关案件。
+- 根据合同返还、删除或保留客户数据，留存最低限度的必要审计证据，并由第二名操作人员核验关闭情况。
 
-完整的构建和拆除指南请参阅 [Authorized Red-Team Infrastructure](authorized-red-team-infrastructure.md)。
+完整的搭建和拆除指南，请参阅[获准使用的红队基础设施](authorized-red-team-infrastructure.md)。
 
-## Lawful private purchase or donation
+## <span class="translation-source-anchor" id="lawful-private-purchase-or-donation"></span>合法的个人购买或捐赠
 
-目标：在履行 issuer、会计、税务和 sanctions 义务的同时，尽量减少向 merchant 或公众披露的信息。
+目标：尽量减少向商家或公众披露信息，同时履行发卡机构、会计、税务和制裁合规义务。
 
-1. 列出谁不应获知哪些信息：公众、merchant、payment intermediary、employer/family account delegate、delivery service 或 blockchain observer。
-2. 检查当地规则、recipient/counterparty、provider 条款、现金限额和记录保存需求。
-3. 选择支付渠道：
-   - 对于接受的合法本地支付，使用不会产生 payment-network 记录的现金；
-   - 对于在线凭据隔离，使用受监管的 virtual/merchant-specific card；
-   - 只有在分析 acquisition、ledger、wallet backend、network、counterparty 和后续支出的关联之后，才使用 cryptocurrency。
-4. 提供真实且必需的信息，只省略可选的 loyalty/marketing 信息。不要使用他人的身份/地址，也不要为了绕过阈值而拆分交易。
-5. 分离 merchant browser/account context，并避免无关的 social login、loyalty 或个人恢复渠道。
-6. 确认 statements、receipts、notifications、shipping 和公开 donor lists 中会显示哪些信息。
-7. 加密存储必要的 receipt/tax/authorization 证据；在退款窗口结束后撤销一次性支付 credentials。
+1. 列明哪些人不应获知哪些信息：公众、商家、支付中介、雇主/家庭账户授权人、配送服务或区块链观察者。
+2. 核查当地规定、收款人/交易对手、服务提供商条款、现金限额和记录保存要求。
+3. 选择支付方式：
+   - 对于当地接受且合法、不会留下支付网络记录的付款，使用现金；
+   - 在线支付时，使用受监管的虚拟卡或商家专用卡，以隔离凭据；
+   - 只有在分析过购买来源、账本、钱包后端、网络、交易对手及后续支出关联后，才使用加密货币。
+4. 如实填写要求提供的信息，只省略可选的会员/营销信息。不得使用他人的身份或地址，也不得拆分交易以规避限额。
+5. 将商家的浏览器/账户环境隔离开来，避免使用无关的社交账号登录、会员服务或个人账户恢复渠道。
+6. 确认账单、收据、通知、配送信息和公开捐赠者名单上会显示哪些内容。
+7. 对必要的收据、税务和授权证据进行加密存储；退款期限过后撤销一次性支付凭据。
 
-参阅 [Private Digital Payments](private-digital-payments.md) 和 [Cryptocurrency Privacy](cryptocurrency-privacy.md)。
+另请参阅[私密数字支付](private-digital-payments.md)和[加密货币隐私](cryptocurrency-privacy.md)。
 
-## Travel and untrusted networks
+## <span class="translation-source-anchor" id="travel-and-untrusted-networks"></span>旅行与不可信网络
 
-目标：保护用户未管理的网络上的数据和账户，而不是隐藏未经授权的活动。
+目标：保护用户在非其管理的网络上的数据和账户，而非掩盖未经授权的活动。
 
-- 更新设备，并在旅行前下载所需的 credentials/maps。
-- 减少存储的数据；使用全盘加密和强 unlock，制定远程恢复计划，并根据法律建议采取关机状态下的边境/物理风险措施。
-- 验证场所的 SSID/captive portal。适当时优先使用个人 hotspot，但要记住 cellular subscriber 和位置记录。
-- 对组织数据使用完整/强制的已批准 VPN；验证 tethered devices 是否共享该 VPN，并测试 IPv6/DNS 行为。
-- 使用 travel router 实现 client isolation 和可重复的 policy，但不要将其视为匿名保证。
-- 将公共 USB 充电、借用的计算机、公共打印机和共享会议室系统视为独立的威胁。
-- 假设物理 উপস্থিত、radio identifiers、portal login、摄像头以及支付/位置记录都可能将此次访问关联起来。
+- 出行前更新设备，并下载所需的凭据和地图。
+- 尽量减少设备中存储的数据；使用全盘加密和强解锁保护，制定远程恢复计划，并根据法律建议采取适当的关机措施，以应对边境检查或人身安全风险。
+- 核实场所的 SSID/强制门户。适当时优先使用个人热点，但请记住，蜂窝网络会留下用户身份和位置记录。
+- 处理组织数据时，使用完整隧道/强制启用的获批 VPN；确认网络共享设备也通过该 VPN 连接，并测试 IPv6/DNS 行为。
+- 使用旅行路由器实现客户端隔离和可重复执行的策略，而不要把它视为匿名保障。
+- 将公共 USB 充电、借用的电脑、公共打印机和共享会议室系统视为不同的威胁。
+- 假设现场出席、无线电标识符、门户登录、摄像头以及支付/位置记录都可能关联到这次访问。
 
-比较和配置细节见 [Network Privacy and Anonymous Connectivity](network-privacy-and-anonymous-connectivity.md)。
+比较和设置详情请见[网络隐私与匿名连接](network-privacy-and-anonymous-connectivity.md)。
 
-## Failure and exposure response
+## <span class="translation-source-anchor" id="failure-and-exposure-response"></span>故障与暴露事件响应
 
-当 compartment 发生 leak 或可能被关联时：
+当某个隔离区泄露或可能被关联时：
 
-1. 如果继续活动会增加损害，则停止活动；适用时使用 engagement emergency stop。
-2. 在不扩散敏感数据的情况下保留必要证据。记录确切时间、观察到的 indicator 和受影响的 assets。
-3. 通知适当的 owner/controller/security contact。不要为了维护隐私叙事而隐瞒 incident。
-4. 撤销 sessions、tokens、支付 credentials 和 infrastructure access；从已知干净的 endpoint 轮换 secrets。
-5. 确定发生关联的边：endpoint、account recovery、network、payment、metadata、content、behavior、counterparty 或 physical presence。
-6. 将整个受影响的 compartment 视为 burned。不要仅更换其 username 或 exit IP。
-7. 履行 breach、provider、client、financial 和 legal notification 义务。
-8. 只有在改变导致关联的流程后才能重建；记录该控制措施并进行测试。
+1. 如果继续操作会加重损害，就停止活动；适用时使用项目的紧急停止机制。
+2. 在不扩散敏感数据的前提下保留必要证据。记录准确时间、观察到的指标以及受影响的资产。
+3. 通知相应的所有者/控制者/安全联系人。不要为了维持隐私叙事而隐瞒事件。
+4. 撤销会话、令牌、支付凭证和基础设施访问权限；从确认安全的终端轮换密钥。
+5. 查明哪些关联点导致了关联：终端、账户恢复、网络、支付、元数据、内容、行为、交互方或现场出席。
+6. 将整个受影响的隔离区视为已暴露。不要只更改用户名或出口 IP。
+7. 履行数据泄露、服务提供商、客户、财务及法律方面的通知义务。
+8. 只有在改变导致关联的流程后才重新构建；记录所采取的控制措施并进行测试。
 
-## Periodic audit
+## <span class="translation-source-anchor" id="periodic-audit"></span>定期审计
 
-- [ ] 按有日期的计划审查 threat model 以及法律/provider 假设。
-- [ ] 清点 devices、accounts、aliases、domains、network paths 和 payment credentials。
-- [ ] 恢复路径不会意外跨越 compartments。
-- [ ] 已测试 full-tunnel、DNS、IPv6 和 fail-closed 行为。
-- [ ] 已检查公开文件和 profiles 中的 metadata/content reuse。
-- [ ] Wallet nodes/backends 和 crypto protocol 假设保持最新。
-- [ ] Logs 和 receipts 保持最小化、加密、访问受控，并处于保留期限内。
-- [ ] 旧 compartments 和 engagement infrastructure 已完全退役。
+- [ ] 按照注明日期的计划审查威胁模型及法律/服务提供商方面的假设。
+- [ ] 盘点设备、账户、别名、域名、网络路径和支付凭证。
+- [ ] 恢复路径不会意外跨越不同隔离区。
+- [ ] 测试全隧道、DNS、IPv6 和故障关闭行为。
+- [ ] 检查公开文件和个人资料是否重复使用元数据/内容。
+- [ ] 钱包节点/后端及加密货币协议假设保持最新。
+- [ ] 日志和收据应精简、加密、实施访问控制，并遵守保留期限。
+- [ ] 旧版版块和互动基础设施已全面停用。
 {{#include ../banners/hacktricks-training.md}}

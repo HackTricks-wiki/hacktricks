@@ -1,39 +1,40 @@
-# 抗捕获的授权现场节点
+# <span class="translation-source-anchor" id="capture-resilient-authorized-field-nodes"></span>抗捕获授权现场节点
 
 {{#include ../banners/hacktricks-training.md}}
 
-现场部署的 Raspberry Pi、mini-PC、travel router 或 cellular appliance 可以为授权 red team 提供持久的观察点。同时，它也很可能成为被发现、盗窃和归因的目标。因此，正确的设计目标是：**让现场节点拥有较少权限，同时保持稳定、受控的访问**，而不是构建无法追踪的 implant。
+现场部署的 Raspberry Pi、迷你电脑、旅行路由器或蜂窝网络设备，可以为获得授权的红队提供一个持久的观察点。它也很可能被发现、盗走并溯源。因此，正确的设计目标是**在现场节点上保留少量权限，同时实现稳定、可控的访问**，而不是植入无法追踪的设备。
 
-本指南仅适用于根据场所有者书面授权部署的设备。仅仅因为某个网络可访问，并不意味着咖啡店、邻居、酒店或共享建筑属于测试范围。不要在未经同意的场所隐藏硬件，不要绕过 captive portal，不要使用他人的凭据，不要干扰监控，也不要在设备被发现后尝试擦除证据。
+本指南仅适用于经场地所有者书面授权后部署的设备。仅仅因为网络可访问，并不意味着咖啡馆、邻居、酒店或共用建筑属于授权范围。不得在未经同意的场所藏匿硬件、绕过强制门户、使用他人凭据、干扰监控，或在设备被发现后试图销毁证据。
 
 {% hint style="warning" %}
-不存在可靠的“leave no traces”设置。Radio association、DHCP/NAT、carrier、camera、purchase、device、provider、controller 和 destination records 都可能在设备上保留。负责任的 red team 应从节点中移除**个人及无关的 secrets**，在 controller 端保留受保护的归因信息，并使设备被捕获后能够低成本地进行隔离。
+没有可靠的“无痕”设置。无线关联、DHCP/NAT、运营商、摄像头、购买、设备、服务提供商、控制器和目的地记录，都可能在设备被移除后继续留存。负责任的红队会从节点中移除**个人及无关机密**，保留受保护的控制器端归因信息，并以低成本控制设备被捕获后的影响。
 {% endhint %}
 
-## 优点和缺点
+## <span class="translation-source-anchor" id="pros-and-cons"></span>优缺点
 
-**优点：** 提供真实的内部或目标邻近 source；支持稳定的高速测试；可以验证 NAC、egress、physical inventory 和 SOC coverage；即使 operator address 发生变化也能继续运行；可以在中央撤销受限访问。
+**优点：** 可模拟来自内部或目标附近的真实流量；支持稳定、高速测试；可验证 NAC、出口流量控制、实物资产盘点和 SOC 覆盖情况；可在操作人员地址变更后继续运行；可通过中央系统撤销受限访问权限。
 
-**缺点：** 物理部署会产生强烈证据；设备丢失可能暴露 device credentials、network profiles 和 collected data；重复的 control traffic 容易被检测；电源、portals 和 radio 变化会降低可靠性；宽泛的 tunnel 可能演变为不受控的 pivot。
+**缺点：** 物理部署会留下有力证据；设备丢失可能暴露设备凭据、网络配置和收集的数据；反复出现的控制流量容易被检测；电源、门户和无线电环境变化会影响可靠性；宽泛的隧道可能演变成不受控的跳板。
 
-## Threat model 和设计不变量
+## <span class="translation-source-anchor" id="threat-model-and-design-invariants"></span>威胁模型与设计不变量
 
-假设发现设备的人可以移除存储介质、检查 firmware、复制软件持有的所有 secrets、观察设备之后的 network behavior，并将设备交给客户或执法机构。Full-disk encryption 只能在其声明的 threat model 下保护已关机的设备；正在运行且已解锁的节点，与已释放到内存中的 keys 属于不同情况。
+假设发现者可以拆下存储设备、检查固件、复制所有由软件持有的机密、观察之后的网络行为，并将设备交给客户或执法部门。在其既定威胁模型范围内，全盘加密只能保护已关机的设备；正在运行且已解锁的节点，以及已载入内存的密钥，则属于不同情况。
 
 | 不变量 | 实际影响 |
 |---|---|
-| 不存在 operator-to-node 的直接身份关联 | Operator 登录 organization gateway；节点使用不同的 device identity |
-| 不包含个人 workstation 材料 | 不得包含 personal SSH key、browser profile、email、password manager、phone pairing 或 cloud CLI cache |
-| 不包含 controller master secret | 单个节点无法 enroll 其他节点、修改 policy 或 decrypt 其他 engagements |
-| 仅出站且范围狭窄 | 现场网络不接受 management listener；节点只能连接指定的 rendezvous/update/time services |
-| 短期且受限的权限 | 每个 credential 仅对应一个 device、audience、service 和 expiry，并具备立即 revocation path |
-| 本地数据最少化 | Results 流向 controller；caches 经过加密，且具有大小和 TTL 限制，不具备权威性 |
-| 捕获后 controller accountability 仍然有效 | Asset-to-engagement mapping、approvals、operator access 和 commands 均集中存储并进行 access control |
-| 丢失后停止工作 | 发现设备或出现无法解释的 state change 时，应执行 stop、revoke、notify 和 evidence preservation，而不是 remote destruction |
+| 操作人员与节点不共用身份 | 操作人员登录组织网关；节点使用另一套设备身份 |
+| 不包含个人工作站资料 | 不包含个人 SSH 密钥、浏览器配置文件、电子邮件、密码管理器、手机配对信息或云 CLI 缓存 |
+| 不包含控制器主密钥 | 单个节点无法注册其他节点、更改策略或解密其他行动的数据 |
+| 仅允许出站连接，且范围有限 | 现场网络不接受任何管理监听连接；节点只连接指定的 rendezvous、更新和时间服务 |
+| 权限短暂且范围明确 | 每项凭证都限定到一台设备、一个受众、一个服务，并设有到期时间和即时撤销途径 |
+| 本地数据最少化 | 结果流式传送到控制器；缓存经过加密、受大小和 TTL 限制，且不具权威性 |
+| 即使设备被获取，控制器仍可追责 | 资产与演练的映射、审批、操作员访问权限及命令均集中存储并实施访问控制 |
+| 设备丢失即停止工作 | 发现设备或出现无法解释的状态变化时，应停止工作、撤销权限、通知相关人员并保全证据，而不是远程销毁设备 |
 
-NIST 的 IoT baseline 将 device identification、configuration、data protection、logical access、secure software update 和 cybersecurity-state awareness 归类为核心能力。它特别将 state awareness 和 off-device event records 视为支持 compromise investigation 的机制。<sup>[[1]](#references)</sup>
+NIST 的物联网基线将设备识别、配置、数据保护、逻辑访问、安全软件更新和网络安全状态感知列为核心能力。该基线特别指出，状态感知和存储在设备外的事件记录有助于调查设备是否遭到入侵。<sup>[[1]](#references)</sup>
 
-## Reference architecture
+## <span class="translation-source-anchor" id="reference-architecture"></span>参考架构
+
 ```text
 operator workstation
   |  phishing-resistant MFA; named user; no field-device key
@@ -45,55 +46,59 @@ rendezvous/broker <==== outbound mTLS or WireGuard ==== field node
   |                                                     |-- approved site Wi-Fi/Ethernet
   +---- allowlisted owned test services                 +-- organization cellular fallback
 ```
-网关必须知道哪个具名 operator 连接到了哪个具名 device。field node 只需要一个 device credential 用于 rendezvous。它永远不会获知 operator 的源地址或 authentication secret，而 operator 也不会将 private management key 复制到其中。这会减少可从 **field storage** 中恢复的个人关联信息，同时不会破坏 exercise accountability。
 
-对于规模更大的 fleet，workload-identity system 可以签发短期 X.509 identities 并自动轮换 keys。SPIFFE 在可能的情况下推荐使用 X.509 SVIDs，并说明较短的生命周期和频繁轮换有助于限制 key-compromise exposure。<sup>[[2]](#references)</sup> 小型团队可以通过 private CA 和自动化的 per-device certificates 应用相同属性；仅为满足这一模式，并不要求安装 SPIRE。
+网关必须知道哪个指定操作员访问了哪台指定设备。现场节点只需要用于 rendezvous 的设备凭证。它永远不会获知操作员的源地址或身份验证密钥，操作员也绝不会将私有管理密钥复制到节点上。这样可以减少从**现场存储中**恢复个人关联信息的可能性，同时不损害演练的可追责性。
 
-## Step 1: 授权并登记部署位置
+对于规模较大的设备群，可使用工作负载身份系统签发短期 X.509 身份并自动轮换密钥。SPIFFE 建议尽可能使用 X.509 SVID，并指出较短的有效期和频繁轮换可减少密钥泄露造成的风险。<sup>[[2]](#references)</sup>小团队也可通过私有 CA 和自动签发的设备专属证书实现同样的特性；仅为满足这一模式，并不要求安装 SPIRE。
 
-1. 记录 owner、site、确切的允许部署区域、允许的 networks、assessment window、允许的 destinations/actions 以及 emergency contacts。
-2. 记录 model、serial、storage serial、有线/无线 MACs、modem IMEI/eSIM 或 SIM ICCID、power supply 以及当前照片。
-3. 为 device 提供一个非个人化的 engagement identifier，例如 `E2026-014-DROP03`。不要在 broadcast hostnames 或 SSIDs 中编码 client name。
-4. 告知 exercise controller 以及最小必要范围内的 physical-security/SOC deconfliction group，在本次 test 中“lost”“moved”和“discovered”分别意味着什么。
-5. 预先约定谁可以 retrieve 它，以及 finder 如何报告。safety label 可以省略敏感的 client detail，同时提供受控的 callback。
-6. 设置 automatic authorization expiry。scope 结束后仍持续的 connectivity 不得延长 permission。
+## <span class="translation-source-anchor" id="step-1-authorize-and-register-the-placement"></span>步骤 1：授权并登记部署位置
 
-## Step 2: 构建最小可恢复 image
+1. 记录所有者、地点、精确的允许部署区域、允许使用的网络、评估时段、允许的目的地和操作，以及紧急联系人。
+2. 记录型号、序列号、存储设备序列号、有线/无线 MAC 地址、调制解调器 IMEI/eSIM 或 SIM ICCID、电源，以及当前照片。
+3. 为设备指定一个不含个人信息的演练标识符，例如 `E2026-014-DROP03`。广播主机名或 SSID 中不得包含客户名称。
+4. 告知演练控制员，以及尽可能小范围内负责现场安保/SOC 协调的人员，在本次测试中“丢失”“移动”和“发现”分别意味着什么。
+5. 预先约定谁可以取回设备，以及拾获者如何报告。安全标签可以省略敏感的客户信息，同时提供受控的回拨方式。
+6. 设置自动授权到期时间。授权范围结束后，即使连接仍在继续，也不得延长权限。
 
-使用受支持的 OS image，通过 vendor 的 documented channel 验证其 signature/checksum，安装 security updates，并保留可复现的 build manifest。在软件允许的情况下，优先使用 read-only 或 immutable base，并配置一个小型 writable data partition。
+## <span class="translation-source-anchor" id="step-2-build-a-minimal-recoverable-image"></span>步骤 2：构建可恢复的最小化映像
 
-1. 移除 default accounts、demo services、compilers 以及 authorized workload 不需要的 packages。
-2. 禁用 local GUI、Bluetooth、discovery protocols、file sharing、Wi-Fi P2P 和 inbound administration，除非 exercise 明确要求其中某项。
-3. 如果 hardware 确实支持，启用 secure boot 和 measured boot/TPM-backed key release；在验证确切 model 之前，不要声称 Raspberry Pi configuration 具备 PC-class measured boot。
-4. 加密 local writable state，并配置严格的 maximum size 和 retention time。Encryption 是 delay/containment control，而不是证明运行中的 node 不会泄露任何信息。
-5. 将重要 logs 发送到 off-device。限制 local journals 以防止 storage exhaustion，但不要配置 log wiping 或 anti-forensic deletion。
-6. 在 controller 处保存 image manifest、package versions、configuration hash 和 recovery instructions。
-7. 根据 manifest 为 spare 重新制作 image，并运行相同的 health test。只有构建者能够恢复的 design 尚未达到 field-ready 状态。
+使用受支持的操作系统映像，通过供应商记录的渠道验证其签名/校验和，安装安全更新，并保留可复现的构建清单。若软件允许，优先采用只读或不可变的基础系统，并配置一个较小的可写数据分区。
 
-## Step 3: 使用单向 trust 签发 identities
+1. 移除默认账户、演示服务、编译器以及授权工作负载不需要的软件包。
+2. 除非演练明确需要，否则禁用本地图形界面、蓝牙、发现协议、文件共享、Wi-Fi P2P 和入站管理功能。
+3. 如果硬件确实支持，请启用安全启动和度量启动/由 TPM 支持的密钥释放；未经针对确切型号的验证，不要声称 Raspberry Pi 配置具备 PC 级的度量启动。
+4. 加密本地可写状态，并设置严格的最大容量和保留时长。加密是一种延缓/遏制措施，并不能证明运行中的节点不会泄露任何信息。
+5. 将重要日志发送到设备外部。限制本地日志的大小以防存储空间耗尽，但不要配置清除日志或反取证删除功能。
+6. 在控制器上保存映像清单、软件包版本、配置哈希和恢复说明。
+7. 根据清单重新制作备用设备映像，并运行相同的健康检查。只有构建者本人才能恢复的设计，还不适合实地部署。
 
-创建三种不同的 identities：
+## <span class="translation-source-anchor" id="step-3-issue-identities-with-one-way-trust"></span>步骤 3：建立单向信任的身份
 
-- **device identity**，仅由该 device 的 rendezvous 接受；
-- **operator identity**，由 organization gateway 接受，并通过 phishing-resistant MFA 保护；以及
-- **controller/deployment identity**，用于签署已批准的 jobs 或 configuration，并保存在 operator 和 field node 之外。
+创建三种不同的身份：
 
-node 应持有用于验证 signed jobs 的 public key，而绝不能持有 signing key。被捕获的 device credential 不得用于向 cloud consoles、source repositories、payment accounts、other nodes 或 client production 进行 authentication。
+- **设备身份**，仅供此设备的会合服务器接受；
+- **操作员身份**，由组织网关接受，并通过抗网络钓鱼的多因素身份验证加以保护；以及
+- **控制器/部署身份**，用于签署已批准的作业或配置，并存放在操作员和现场节点之外。
 
-在 automatic renewal 可靠的情况下，使用较短的 certificate lifetimes。当 operationally necessary 而必须使用 long-lived WireGuard key 时，将其 public key 作为 revocation handle，并通过 peer-specific tunnel address、firewall policy 和 broker authorization 对其进行约束。保留一个经过测试的 controller action，以便立即移除该 peer。
+节点应持有用于验证已签名作业的公钥，绝不能持有签名密钥。被捕获的设备凭据不得用于登录云控制台、源代码仓库、支付账户、其他节点或客户生产环境。
 
-## Step 4: 稳定的 outbound rendezvous
+在自动续期可靠的情况下，使用较短的证书有效期。如果因运维需要而必须使用长期有效的 WireGuard 密钥，应将其公钥作为吊销标识，并通过特定对等节点的隧道地址、防火墙策略和代理授权对其加以限制。保留一项经过测试的控制器操作，以便立即移除该对等节点。
 
-以下 owned-lab pattern 可在不暴露 inbound service 的情况下，通过 NAT 提供稳定的 management。这是普通的 WireGuard networking，而不是 covert reverse shell。使用 documentation addresses，并仅将其替换为 organization-owned endpoints。
+## <span class="translation-source-anchor" id="step-4-stable-outbound-rendezvous"></span>步骤 4：稳定的出站会合
 
-在 organization rendezvous 处分配 `10.77.0.1/32`；为 field node 分配 `10.77.0.20/32`。gateway peer entry 应仅接受该 node 的单个 address：
+以下自有实验室模式可在不暴露入站服务的情况下，通过 NAT 实现稳定管理。这是常规的 WireGuard 网络配置，不是隐蔽的反向 shell。使用文档示例地址，并仅将其替换为组织自有的端点。
+
+在组织会合服务器上分配 `10.77.0.1/32`；为现场节点分配 `10.77.0.20/32`。网关的对等节点条目应仅接受该节点的单一地址：
+
 ```ini
 # rendezvous: /etc/wireguard/wg-field.conf (relevant peer only)
 [Peer]
 PublicKey = <DROP03_PUBLIC_KEY>
 AllowedIPs = 10.77.0.20/32
 ```
-该节点向外连接 rendezvous，并仅在需要时保持 NAT 映射：
+
+节点向会合服务器发起出站连接，并仅在需要时维持 NAT 映射：
+
 ```ini
 # field node: /etc/wireguard/wg-field.conf
 [Interface]
@@ -106,143 +111,144 @@ Endpoint = vpn.redteam.example:51820
 AllowedIPs = 10.77.0.1/32
 PersistentKeepalive = 25
 ```
-在许多 NAT/firewall 实现中，WireGuard 将 25 秒记录为需要持久连接时合理的 keepalive 间隔；不需要时，最好保持禁用。<sup>[[3]](#references)</sup> `AllowedIPs = 10.77.0.1/32` 有意将其设为管理路径，而不是 default-route pivot。
+
+WireGuard 文档指出，在许多 NAT/防火墙实现中，如果需要保持连接，25 秒是合理的 keepalive 间隔；如果不需要，则最好将其禁用。<sup>[[3]](#references)</sup> `AllowedIPs = 10.77.0.1/32` 有意将其设为管理通道，而不是默认路由切换点。
 
 然后在 WireGuard 之外应用控制措施：
 
-1. 通过批准的 bootstrap DNS 路径解析 `vpn.redteam.example`，并在 deployment records 中固定预期的组织 endpoint。
-2. 在节点上，允许出站 DHCP/RA、所需的 DNS/NTP、rendezvous endpoint 以及最低限度的批准更新路径。在每个 uplink 上拒绝未经请求的入站流量。
-3. 在 rendezvous 上，仅允许 `10.77.0.20` 访问演练所需的 broker/health service。不要将其一般性地转发到 client network。
-4. 将交互式 operator 访问置于组织 gateway 之后。如果 signed pull-job interface 能满足 assessment，避免通过 tunnel 暴露来自节点的 SSH。
-5. 配置 service manager 在 networking 之后启动 tunnel，失败后以有界 backoff 重启，并在反复失败后发出 alert。restart loop 不得压垮场地网络或掩盖底层故障。
-6. 验证 peer 的 latest handshake，但不要将“存在 handshake”作为设备未被 compromise 的证明。
+1. 通过获准的引导 DNS 路径解析 `vpn.redteam.example`，并在部署记录中固定预期的组织端点。
+2. 在节点上，允许出站 DHCP/RA、必要的 DNS/NTP、会合端点以及最低限度的获准更新路径。拒绝所有上行链路上的非请求入站流量。
+3. 在会合服务器上，仅允许 `10.77.0.20` 访问演练所需的代理/运行状况服务。不要将其普遍转发到客户端网络中。
+4. 将交互式操作员访问置于组织网关之后。如果经签名的拉取作业接口足以满足评估要求，就不要通过隧道从节点开放 SSH。
+5. 将服务管理器配置为在网络就绪后启动隧道，发生故障后以有上限的退避策略重启，并在连续多次失败后发出警报。重启循环不得使场地不堪重负，也不得掩盖根本故障。
+6. 检查对端最近一次握手，但不要把“存在握手”当作设备未遭入侵的证明。
 
-TURN 可以为专用的 WebRTC control plane 提供仅 relay 的可达性，而 message queue 可以容忍间歇性服务。TURN 会明确向 NAT 后的 client 提供 public relay address；其 server 仍然只是 observer。<sup>[[4]](#references)</sup> 应选择一种 control architecture，而不是在没有说明 observer 或 reliability benefit 的情况下堆叠 tunnels。
+TURN 可为专门构建的 WebRTC 控制平面提供仅中继的可达性，消息队列则可容忍间歇性服务。TURN 会明确为 NAT 后的客户端提供一个公共中继地址；其服务器仍然是观察者。<sup>[[4]](#references)</sup> 应选择一种控制架构，而不是在没有明确观察者或可靠性收益的情况下叠加隧道。
 
-## Step 5: 不使用个人 links 的 uplink 稳定性
+## <span class="translation-source-anchor" id="step-5-uplink-stability-without-personal-links"></span>步骤 5：在不使用个人网络连接的情况下保持上行链路稳定
 
-对于经过授权的 venue node，优先顺序如下：
+对于获准部署在场地的节点，优先采用以下顺序：
 
-1. client 提供的有线网络或专用 test VLAN；
-2. owner 批准的 enterprise/guest Wi-Fi profile；
-3. organization 签约的 cellular/private APN fallback。
+1. 客户端提供的有线网络或专用测试 VLAN；
+2. 所有者批准的企业/访客 Wi-Fi 配置；
+3. 组织签约的蜂窝网络/专用 APN 备用连接。
 
-绝不要使用个人 phone hotspot、家庭 SSID、个人 eSIM、个人 Apple/Google account，或从日常使用的 laptop 导出的 Wi-Fi profile 对其进行预置。这些正是 capture 会加入的 artifacts。
+切勿为其预置个人手机热点、家庭 SSID、个人 eSIM、个人 Apple/Google 账户，或从日常使用的笔记本电脑导出的 Wi-Fi 配置。这些正是捕获文件会一并收集的内容。
 
-对于每个批准的 uplink：
+对于每条获准的上行链路：
 
-- 记录 SSID/BSSID 或 switch/VLAN，以及预期的 captive-portal 行为；
-- 设置确定性的 priority，并对一个自有 endpoint 进行 health check；
-- 确保 failover 只改变 underlay；device 和 operator identities 保留在 broker；
-- 确保 DNS、IPv6 和 application traffic 在转换期间不会绕过 rendezvous；
-- 对未知 SSID/BSSID、SIM 变更、新 default gateway、public-IP/ASN 变更或 simultaneous uplinks 发出 alert；
-- 在 deployment 前测试断电、DHCP renewal、AP restart、public-IP 变更、24 小时 idle、tunnel loss，以及 primary-to-secondary-to-primary recovery。
+- 记录 SSID/BSSID 或交换机/VLAN，以及预期的强制门户行为；
+- 设置确定性的优先级，并通过自有端点进行运行状况检查；
+- 确保故障转移只更改底层网络；设备和操作员身份仍由代理处管理；
+- 确保 DNS、IPv6 和应用流量在切换期间不会绕过会合服务器；
+- 针对未知 SSID/BSSID、SIM 卡变更、新默认网关、公共 IP/ASN 变更或同时启用多条上行链路发出警报；
+- 部署前测试断电、DHCP 续租、AP 重启、公共 IP 变更、空闲 24 小时、隧道中断，以及从主链路切换到备用链路再恢复主链路。
 
-Private MAC addressing 可以减少普通的跨网络 tracking，但对于经过授权的 NAC，通常需要每个 network 使用稳定的 MAC。记录所选 OS 的实际行为，不要围绕 owner 的 access control 进行轮换。
+私有 MAC 地址可减少随意的跨网络追踪，但获准接入 NAC 通常需要每个网络使用稳定的 MAC 地址。记录所选操作系统的实际行为，不要通过轮换地址绕过所有者的访问控制。
 
-## Step 6: 限制工作与数据
+## <span class="translation-source-anchor" id="step-6-constrain-work-and-data"></span>步骤 6：限制工作内容和数据
 
-安全的 field node 不应接受来自 mailbox 的任意 shell 文本。定义 signed job types，例如 `health`、`fetch-owned-url`、`capture-approved-interface-for-60s`，或 rules of engagement 中明确列出的其他 action。在 node 上再次验证 destination、duration、rate、output size 和 scope。
+安全的现场节点不应接受来自邮箱的任意 shell 文本。应定义经过签名的作业类型，例如 `health`、`fetch-owned-url`、`capture-approved-interface-for-60s`，或交战规则中明确列出的其他操作。还应在节点上再次验证目标、时长、速率、输出大小和范围。
 
-1. 为每个 job 提供唯一 ID、device audience、issue time、expiry、scope reference 和 maximum output。
-2. 使用 controller/deployment identity 对其签名。
-3. 拒绝未知字段、已过期/重放的 jobs，以及面向其他 device 的 jobs。
-4. 将结果 stream 到自有 collector；对任何无法避免的 local spool 进行 encryption 并设置 TTL。
-5. 在 controller 记录已接受/拒绝的 job ID 和 result hash。不要将敏感的 command parameters 放入 public monitoring channel。
-6. 当 authorization 过期、identity rotation 失败或 controller 将 device 标记为 quarantined 时，停止处理。
+1. 为每项作业分配唯一 ID、设备受众、签发时间、到期时间、范围引用和最大输出量。
+2. 使用控制器/部署身份对其签名。
+3. 拒绝未知字段、已过期或重放的作业，以及面向其他设备的作业。
+4. 将结果流式传输至自有收集器；对任何无法避免的本地暂存数据进行加密并设置 TTL。
+5. 在控制器记录已接受/拒绝的作业 ID 和结果哈希。不要将敏感命令参数放入公开监控通道。
+6. 授权到期、身份轮换失败或控制器将设备标记为隔离时，停止处理。
 
-## 用于发现、丢失或 compromise 的 Monitoring
+## <span class="translation-source-anchor" id="monitoring-for-discovery-loss-or-compromise"></span>用于发现、丢失或失陷情况的监控
 
-Monitoring 可以告知 controller 所观察到的状态发生了变化。它不能可靠地证明“investigators 找到了 device”，而试图监视 responders 或 probe 其 systems 会超出 authorized assessment 的范围。
+监控可以告知控制器观测到的状态发生了变化，但无法可靠证明“调查人员发现了设备”；试图监视响应人员或探测其系统则会超出授权评估的范围。
 
-### 收集 off-device state
+### <span class="translation-source-anchor" id="collect-off-device-state"></span>收集设备外部的状态
 
-以随机但有界的 operational interval 向 controller 发送 signed、低流量的 health record。只包含 controller 所需的信息：
+以随机但有上限的运行间隔，向控制器发送低流量的签名运行状况记录。仅包含控制器所需的信息：
 
-- device ID、boot ID/counter 和 monotonic uptime；
-- configuration/image hash 和 software version；
-- device-certificate serial 和 renewal state；
-- uplink class、interface、经授权的 BSSID 或 switch context、default-gateway hash，以及 owned service 观察到的 public IP/ASN；
-- tunnel handshake age、packet counters 和 queue depth；
-- 如果 owner 批准了 sensor，则包括 enclosure switch 或 hardware-tamper state；
-- disk pressure、temperature、clock-offset estimate 和 last successful job ID；
-- sequence number 和 signature，用于暴露 replay 或 gaps。
+- 设备 ID、启动 ID/计数器和单调运行时长；
+- 配置/映像哈希和软件版本；
+- 设备证书序列号和续期状态；
+- 经授权的上行链路类别、接口、BSSID 或交换机上下文，以及默认网关哈希和由自有服务观测到的公网 IP/ASN；
+- 隧道握手时长、数据包计数器和队列深度；
+- 如果设备所有者批准了传感器，则记录机箱开关或硬件防篡改状态；
+- 磁盘压力、温度、时钟偏差估计值和最近一次成功作业 ID；
+- 序列号和签名，用于发现重放或数据缺失。
 
-集中存储 gateway authentication、policy decisions、operator access、job submission、result hashes、provider audit events 和 alerts。CISA 建议集中化 logs、保护 logs 免遭删除、建立正常 activity 的 baseline，并指定 incident-response contacts。<sup>[[5]](#references)</sup>
+在中央位置存储网关身份验证、策略决策、操作员访问、作业提交、结果哈希、服务提供商审计事件和警报。CISA 建议集中记录日志、保护日志不被删除、建立正常活动基线，并指定事件响应联系人。<sup>[[5]](#references)</sup>
 
-### Discovery/compromise indicators
+### <span class="translation-source-anchor" id="discoverycompromise-indicators"></span>发现/失陷指标
 
-| Signal | Possible explanations | Controller action |
+| 信号 | 可能的解释 | 控制器操作 |
 |---|---|---|
-| Heartbeat absent | power/network failure、portal 变更、damage、deliberate blocking 或 removal | corroborate provider/site state；不要从未批准的 path 重新连接 |
-| Boot counter changed unexpectedly | power cut、crash、removal 或 maintenance | quarantine jobs；对比 time 和 site events |
-| Config/image hash changed | update error、storage fault 或 tampering | stop work；如果不是 controller-approved release，则 revoke |
-| New uplink/BSSID/gateway/ASN | AP replacement、roaming、device 被移动或 interception | 对比 approved inventory；quarantine 无法解释的 transition |
-| Repeated rejected job/signature | corruption、replay 或 unauthorized controller | stop processing，并调查 gateway/controller logs |
-| Device credential used twice or from incompatible paths | cloned key、snapshot reuse 或 network transition | 立即 revoke；保留两条 session records |
-| Unexpected local login, interface, process or privilege event | maintenance 或 compromise | 通过 broker policy isolate；保留 evidence |
-| Enclosure switch/state transition | service、movement 或 discovery | 通知指定的 site contact；不要触发 destructive action |
-| Provider abuse notice/account query or SOC alert | detection、misconfiguration 或 out-of-scope traffic | 停止 activity，并启动 deconfliction/incident process |
-| Sentinel credential touched | 某人读取了仅对该 node 唯一且无 privilege 的 decoy secret | revoke real device identity，并保留 alert trail |
+| 心跳缺失 | 电源／网络故障、门户变更、设备损坏、蓄意阻断或移除 | 核实提供商／站点状态；不要通过未经批准的路径重新连接 |
+| 启动计数器意外变化 | 断电、崩溃、移除或维护 | 隔离作业；比对时间与站点事件 |
+| 配置／映像哈希已更改 | 更新错误、存储故障或篡改 | 停止作业；若并非控制器批准的版本，则撤销 |
+| 新的上行链路／BSSID／网关／ASN | 接入点更换、漫游、设备移动或拦截 | 比对已批准的资产清单；隔离无法解释的转换 |
+| 作业／签名反复遭拒 | 损坏、重放或未经授权的控制器 | 停止处理并调查网关／控制器日志 |
+| 设备凭据被重复使用，或从不兼容的路径使用 | 密钥克隆、快照重用或网络转换 | 立即撤销；保留两条会话记录 |
+| 意外的本地登录、接口、进程或权限事件 | 维护或入侵 | 通过代理策略隔离；保留证据 |
+| 外壳开关／状态转换 | 维修、移动或发现 | 通知指定的现场联系人；不要触发破坏性操作 |
+| 服务提供商滥用通知/账户查询或 SOC 警报 | 检测、配置错误或超出范围的流量 | 停止活动并启动冲突排查/事件处理流程 |
+| 哨兵凭据被使用 | 有人读取了专属于此节点、无任何权限的诱饵密钥 | 撤销真实设备身份并保留警报记录 |
 
-Sentinel credential 必须**不授予任何 access**，只能调用 organization-owned alert service，并且必须在 rules of engagement 中披露。它是用于检测 unauthorized reading 的 tripwire，而不是用于 tracking 找到设备的人。
+哨兵凭据必须**不授予任何访问权限**，只能调用组织自有的警报服务，并且必须在交战规则中予以披露。它是用于侦测未经授权读取行为的触发器，而不是用于追踪发现设备者的信标。
 
-### Alert thresholds
+### <span class="translation-source-anchor" id="alert-thresholds"></span>警报阈值
 
-使用有状态的 rules，而不是一个戏剧性的“caught” alarm：
+使用有状态规则，而不是只设置一个耸人听闻的“抓到了”警报：
 
-- **warning:** 一次 missed interval、正常的 address change 或 queue growth；
-- **degraded:** 连续三次 misses、renewal delay、primary-uplink loss 或 repeated restart；
-- **quarantine:** 未批准的 hash/boot/uplink change、duplicate credential、sentinel use 或 unexpected privileged event；
-- **confirmed discovery/loss:** site/controller report、physical inventory mismatch、设备被未计划的第三方找回，或经过验证的 provider/SOC escalation。
+- **警告：** 错过一个间隔、地址正常变更或队列增长；
+- **性能降级：** 连续三次未收到信号、续期延迟、主上行链路丢失或反复重启；
+- **隔离：** 未经批准的哈希值/启动项/上行链路变更、凭据重复、哨兵凭据被使用或发生意外的特权事件；
+- **确认发现/丢失：** 现场/控制器报告、实物清点不符、设备被计划外人员找回，或经核实的服务提供商/SOC 升级通报。
 
-通过独立于 field node 的 channel 测试 alert delivery。避免将敏感的 client/device detail 发送到个人 messaging 或 consumer push accounts。
+通过独立于现场节点的渠道测试警报送达。避免向个人消息账户或消费级推送账户发送敏感的客户/设备详情。
 
-## Suspected discovery or capture runbook
+## <span class="translation-source-anchor" id="suspected-discovery-or-capture-runbook"></span>疑似被发现或被取走时的处置手册
 
-1. **Stop:** suspend new jobs 和 operator sessions。不要发送“检查是否被监视”的 probe。
-2. **Quarantine:** 让 broker 拒绝 device identity 及其 routes，同时保留现有 logs。
-3. **Revoke:** revoke device certificate/key、queue token、update credential 和任何 single-purpose service token。如果 physical loss 可能发生，则 suspend organization SIM。
-4. **Preserve:** snapshot controller、gateway、provider 和 alert records；记录 trusted time、执行人员以及 last known configuration。不要 clear 或 remotely wipe node。
-5. **Notify:** 联系 exercise controller、client incident contact，以及 authorization 中定义的 legal/privacy contacts。如果是 third party 找到它，则使用预先约定的 recovery process。
-6. **Assess:** 假设 node 上的每个 secret 和 cached result 都已暴露。准确列出每个 secret 可访问的内容，以及 suspicious event 之后是否被使用。
-7. **Contain downstream:** rotate 受影响的 service credentials，invalidate pending jobs，并检查 owned target/provider logs 是否存在 unexpected behavior。
-8. **Recover safely:** 仅通过 authorized person retrieve；对其拍照/包装，记录 custody，并按照 client 指示获取 forensic evidence。
-9. **Resume with a new identity:** 绝不静默地重新启用 captured credential。根据 known manifest 重建，修复 control failure，并取得明确批准。
+1. **停止：** 暂停新任务和操作员会话。不要发送“检查是否被监视”的探测信号。
+2. **隔离：** 让代理拒绝该设备身份及其路由，同时保留现有日志。
+3. **撤销：** 撤销设备证书/密钥、队列令牌、更新凭据及任何单用途服务令牌。如果设备可能已实体丢失，则停用组织 SIM 卡。
+4. **保全：** 对控制器、网关、服务提供商和警报记录进行快照；记录可信时间、操作人员以及最后已知配置。不要清除节点数据，也不要远程擦除节点。
+5. **通知：** 联系演练控制员、客户事件联系人以及授权文件中指定的法律/隐私联系人。如果是第三方发现设备，则遵循事先约定的找回流程。
+6. **评估：** 假定节点上的所有密钥和缓存结果均已暴露。逐一列明每个密钥可访问的内容，以及其是否在可疑事件发生后被使用。
+7. **遏制下游影响：** 轮换受影响的服务凭据，使待处理任务失效，并检查自有目标/服务提供商日志，查找异常行为。
+8. **安全找回：** 仅由获授权人员取回；拍照并包装，记录保管链，并按照客户指示获取取证证据。
+9. **以新身份恢复：** 切勿在未告知的情况下重新启用已被捕获的凭证。依据已知清单重新构建，修复控制失效问题，并取得明确批准。
 
-NIST 当前的 incident-response guidance 将 preparation、detection、response 和 recovery 整合到组织范围的 cybersecurity risk management 中；应先 preserve，以便 client 确定发生了什么并选择适当的 response。<sup>[[6]](#references)</sup>
+NIST 当前的事件响应指南将准备、检测、响应和恢复纳入全组织网络安全风险管理；应先保全证据，以便客户判断发生了什么并选择适当的应对措施。<sup>[[6]](#references)</sup>
 
-## Capture drill before deployment
+## <span class="translation-source-anchor" id="capture-drill-before-deployment"></span>部署前的捕获演练
 
-将一台已解锁的 test unit 或其 storage 的副本交给独立 reviewer，并要求其列举：
+将一台已解锁的测试设备或其存储副本交给独立审查人员，请他们列出：
 
-1. device/site/engagement identifiers；
-2. operator names、personal accounts、home/workstation networks 和 recovery contacts；
-3. controller/broker destinations 和 credentials；
-4. client network profiles 和 cached results；
-5. 使用每个 secret 可 reach 的其他 devices/projects；
-6. value 或 payment credentials；
-7. controller 可以 revoke 什么，以及速度如何；
-8. 哪些 activity 仍可从 central logs 中归因。
+1. 设备/地点/任务标识；
+2. 操作人员姓名、个人账户、家庭/工作站网络和恢复联系人；
+3. 控制器/代理目标地址及凭证；
+4. 客户网络配置文件和缓存结果；
+5. 每个密钥还可访问的其他设备/项目；
+6. 价值或付款凭证；
+7. 控制器可以撤销哪些内容，以及撤销需要多长时间；
+8. 哪些活动仍可通过中央日志追溯。
 
-通过标准：零 personal accounts/workstation keys；零 cross-engagement 或 enrollment authority；无 payment credential；有界的 encrypted cache；一个有文档记录的 device-revocation action；完整的 controller-side accountability。将任何意外的 personal link 或 lateral capability 视为 release blocker。
+通过标准：不含个人账户/工作站密钥；不具备跨任务或注册权限；不含付款凭证；缓存范围受限且已加密；有一项记录在案的设备撤销操作；控制器端问责记录完整。任何意外的个人关联或横向访问能力，都应视为阻止发布的问题。
 
-## Closeout
+## <span class="translation-source-anchor" id="closeout"></span>收尾
 
-1. 在 scope 结束时停止 jobs，并 disable broker route。
-2. Retrieve 并核对 exact inventory；报告任何缺失项。
-3. 根据 engagement retention plan 保留 logs/results，并在需要时保留 forensic image。
-4. 即使 hardware 已 recovery，也 revoke device、SIM、queue、update 和 service identities。
-5. 仅在 preservation/acceptance 完成后，使用 owner 批准的 data-disposal process 对 media 进行 sanitize 或 destroy，并记录完成情况。这是 lifecycle management，而非 concealment。
-6. 移除 venue NAC/DHCP reservations、broker routes、DNS、cloud roles、alert rules 和临时 contacts。
-7. 记录已观察到的 detection、遗漏的 telemetry、quarantine 所需时间，以及 capture 暴露的每个 artifact。
+1. 任务范围结束时，停止作业并禁用代理路由。
+2. 取回并核对准确的资产清单；报告任何缺失项。
+3. 按照任务保留计划保全日志/结果；如有要求，还应保全取证映像。
+4. 即使硬件已收回，也要撤销设备、SIM 卡、队列、更新和服务身份。
+5. 只有在完成保全/验收后，才能按照所有者批准的数据处置流程清除或销毁介质，并记录完成情况。这是生命周期管理，而非隐瞒。
+6. 移除场地 NAC/DHCP 预留、代理路由、DNS、云角色、告警规则和临时联系人。
+7. 记录观察到的检测情况、缺失的遥测数据、隔离所需时间，以及捕获操作暴露的所有痕迹。
 
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
-- [1] [NIST — IoT 设备 Cybersecurity Capability Catalog](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/) and [NIST — Cybersecurity Event Awareness](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
-- [2] [SPIFFE — Concepts 和短期 workload identities](https://spiffe.io/docs/latest/spiffe/concepts/)
-- [3] [WireGuard — Quick Start：Persistent Keepalive](https://www.wireguard.com/quickstart/)
-- [4] [RFC 8656 — 使用 Relays 绕过 NAT（TURN）](https://www.rfc-editor.org/rfc/rfc8656.html)
-- [5] [CISA — 在 Business Systems 上使用 Logging](https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/use-logging-on-business-systems)
-- [6] [NIST SP 800-61 Rev. 3 — Incident Response Recommendations and Considerations](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
+- [1] [NIST — IoT 设备网络安全能力目录](https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/)和[NIST — 网络安全事件感知](https://pages.nist.gov/FederalProfile-8259A/technical/event/)
+- [2] [SPIFFE — 概念与短期工作负载身份](https://spiffe.io/docs/latest/spiffe/concepts/)
+- [3] [WireGuard — 快速入门：持久保活](https://www.wireguard.com/quickstart/)
+- [4] [RFC 8656 — NAT 周边中继遍历（TURN）](https://www.rfc-editor.org/rfc/rfc8656.html)
+- [5] [CISA — 在业务系统上使用日志记录](https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/use-logging-on-business-systems)
+- [6] [NIST SP 800-61 第 3 版 — 事件响应建议与注意事项](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
 {{#include ../banners/hacktricks-training.md}}
