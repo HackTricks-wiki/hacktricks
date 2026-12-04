@@ -1,0 +1,103 @@
+"""Concurrency tests for scripts/publish_search_index.py (same file as in hacktricks-cloud)."""
+
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+
+sys.path.insert(0, os.path.dirname(__file__))
+import publish_search_index as psi  # noqa: E402
+
+
+def run(*args, cwd=None):
+    return subprocess.run(args, cwd=cwd, check=True, stdout=subprocess.PIPE).stdout.decode().strip()
+
+
+class PublishSearchIndexTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = self.tmp.name
+        self.remote = os.path.join(self.root, "remote.git")
+        run("git", "init", "--quiet", "--bare", "--initial-branch=master", self.remote)
+        self.url = "file://" + self.remote
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, name, text):
+        path = os.path.join(self.root, "src", name)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as handle:
+            handle.write(text)
+        return path
+
+    def remote_files(self):
+        names = run("git", "--git-dir", self.remote, "ls-tree", "--name-only", "master").split()
+        return {n: run("git", "--git-dir", self.remote, "show", "master:" + n) for n in names}
+
+    def publish(self, name, text, **kwargs):
+        source = self.write(name + ".src", text)
+        kwargs.setdefault("sleep", lambda _: None)
+        return psi.publish(self.url, [(source, name)], "update " + name,
+                           workdir=tempfile.mkdtemp(dir=self.root), **kwargs)
+
+    def test_first_publish_and_unchanged_republish(self):
+        self.publish("searchindex-cloud-en.js.gz", "en")
+        self.assertEqual(self.publish("searchindex-cloud-en.js.gz", "en"), "unchanged")
+        self.assertEqual(self.remote_files(), {"searchindex-cloud-en.js.gz": "en"})
+
+    def test_concurrent_writers_and_history_resets_lose_no_file(self):
+        self.publish("searchindex-cloud-en.js.gz", "old en")
+        languages = [f"searchindex-cloud-{n:02d}.js.gz" for n in range(16)]
+        jobs = [(name, "new " + name, False) for name in languages]
+        jobs.insert(5, ("searchindex-cloud-en.js.gz", "new en", True))
+        jobs.insert(12, ("searchindex-book-en.js.gz", "book en", False))
+        with ThreadPoolExecutor(max_workers=len(jobs)) as pool:
+            list(pool.map(lambda job: self.publish(job[0], job[1], reset_history=job[2],
+                                                   deadline_seconds=120), jobs))
+        expected = {name: text for name, text, _ in jobs}
+        self.assertEqual(self.remote_files(), expected)
+
+    def test_reset_history_keeps_other_files_and_drops_parents(self):
+        self.publish("searchindex-cloud-es.js.gz", "es")
+        self.publish("searchindex-cloud-en.js.gz", "en", reset_history=True)
+        self.assertEqual(run("git", "--git-dir", self.remote, "rev-list", "--count", "master"), "1")
+        self.assertEqual(self.remote_files(), {"searchindex-cloud-es.js.gz": "es",
+                                               "searchindex-cloud-en.js.gz": "en"})
+
+    def test_stale_base_is_rejected_and_retried(self):
+        self.publish("searchindex-cloud-es.js.gz", "es")
+        real_remote_master = psi.remote_master
+        calls = []
+
+        def stale_once(repo):
+            base = real_remote_master(repo)
+            if not calls:
+                calls.append(base)
+                # Another writer publishes after this job read master.
+                self.publish("searchindex-cloud-fr.js.gz", "fr")
+            return base
+
+        psi.remote_master = stale_once
+        try:
+            delays = []
+            self.publish("searchindex-cloud-de.js.gz", "de", sleep=delays.append)
+        finally:
+            psi.remote_master = real_remote_master
+        self.assertEqual(len(delays), 1)
+        self.assertEqual(set(self.remote_files()), {"searchindex-cloud-es.js.gz",
+                                                    "searchindex-cloud-fr.js.gz",
+                                                    "searchindex-cloud-de.js.gz"})
+
+    def test_gives_up_at_the_deadline(self):
+        source = self.write("x", "x")
+        with self.assertRaises(SystemExit):
+            psi.publish("file://" + os.path.join(self.root, "missing.git"), [(source, "x")], "m",
+                        deadline_seconds=0, workdir=tempfile.mkdtemp(dir=self.root),
+                        sleep=lambda _: None)
+
+
+if __name__ == "__main__":
+    unittest.main()
