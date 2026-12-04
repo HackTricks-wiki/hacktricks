@@ -15,6 +15,10 @@ waits a random, growing delay and tries again until the deadline.
 --reset-history makes a commit without parents. The English build of
 HackTricks Cloud uses it to keep the repository small. It has the same lease,
 so it also never drops a file that another job just pushed.
+
+Only network steps (ls-remote, fetch, push) are retried, and each one gets
+a timeout that ends at the deadline, so a hung connection cannot keep the
+job running. Local errors, such as a missing index file, stop at once.
 """
 
 from __future__ import annotations
@@ -30,8 +34,12 @@ import time
 BRANCH = "master"
 
 
+class NetworkError(Exception):
+    """A network git step failed or timed out; the publisher may retry it."""
+
+
 def git(repo: str, *args: str, data: bytes | None = None, check: bool = True,
-        index: str | None = None) -> subprocess.CompletedProcess:
+        index: str | None = None, timeout: float | None = None) -> subprocess.CompletedProcess:
     env = {**os.environ, "GIT_INDEX_FILE": index} if index else None
     return subprocess.run(
         ["git", "-C", repo, *args],
@@ -40,11 +48,26 @@ def git(repo: str, *args: str, data: bytes | None = None, check: bool = True,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         check=check,
+        timeout=timeout,
     )
 
 
 def out(repo: str, *args: str, data: bytes | None = None, index: str | None = None) -> str:
     return git(repo, *args, data=data, index=index).stdout.decode().strip()
+
+
+def network(repo: str, deadline: float, *args: str) -> str:
+    """Run a network git command that must end before ``deadline``."""
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise NetworkError("deadline reached")
+    try:
+        return git(repo, *args, timeout=remaining).stdout.decode().strip()
+    except subprocess.TimeoutExpired as error:
+        raise NetworkError(f"git {args[0]} timed out after {error.timeout:.0f}s") from None
+    except subprocess.CalledProcessError as error:
+        lines = (error.stderr or b"").decode(errors="replace").strip().splitlines()
+        raise NetworkError(lines[-1] if lines else f"git {args[0]} exited with {error.returncode}") from None
 
 
 def build_commit(repo: str, base: str | None, files: list[tuple[str, str]], message: str,
@@ -62,12 +85,12 @@ def build_commit(repo: str, base: str | None, files: list[tuple[str, str]], mess
     return out(repo, "commit-tree", tree, *parents, data=message.encode())
 
 
-def remote_master(repo: str) -> str | None:
+def remote_master(repo: str, deadline: float) -> str | None:
     """Fetch the remote master and return its commit, or None for an empty repository."""
-    listing = out(repo, "ls-remote", "origin", "refs/heads/" + BRANCH)
+    listing = network(repo, deadline, "ls-remote", "origin", "refs/heads/" + BRANCH)
     if not listing:
         return None
-    git(repo, "fetch", "--quiet", "--depth", "1", "origin", "refs/heads/" + BRANCH)
+    network(repo, deadline, "fetch", "--quiet", "--depth", "1", "origin", "refs/heads/" + BRANCH)
     return out(repo, "rev-parse", "FETCH_HEAD")
 
 
@@ -91,18 +114,22 @@ def publish(url: str, files: list[tuple[str, str]], message: str, *, reset_histo
     while True:
         attempt += 1
         try:
-            base = remote_master(repo)
-            commit = build_commit(repo, base, files, message, reset_history)
+            base = remote_master(repo, deadline)
+            try:
+                commit = build_commit(repo, base, files, message, reset_history)
+            except subprocess.CalledProcessError as error:
+                # A local step failed; retrying would fail the same way.
+                lines = (error.stderr or b"").decode(errors="replace").strip().splitlines()
+                raise SystemExit(f"{names}: {lines[-1] if lines else error}") from None
             if commit is None:
                 print(f"{names}: already published")
                 return "unchanged"
             lease = f"--force-with-lease=refs/heads/{BRANCH}:{base or ''}"
-            git(repo, "push", "--quiet", lease, "origin", f"{commit}:refs/heads/{BRANCH}")
+            network(repo, deadline, "push", "--quiet", lease, "origin", f"{commit}:refs/heads/{BRANCH}")
             print(f"{names}: published on attempt {attempt}")
             return commit
-        except subprocess.CalledProcessError as error:
-            reason = (error.stderr or b"").decode(errors="replace").strip().splitlines()
-            reason = reason[-1] if reason else f"git exited with {error.returncode}"
+        except NetworkError as error:
+            reason = str(error)
         remaining = deadline - time.monotonic()
         if remaining <= 0:
             raise SystemExit(f"{names}: could not publish after {attempt} attempts: {reason}")
