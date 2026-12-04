@@ -156,7 +156,7 @@ Hunting ideas
 
 ## Troubleshooting common failures
 - Access is denied (5) when creating services: not truly local admin, UAC remote restrictions for local accounts, or EDR tampering protection on the service binary path.
-- The network path was not found (53) or could not connect to ADMIN$: firewall blocking SMB/RPC or admin shares disabled.
+- `The network path was not found (53)` or could not connect to ADMIN$: firewall blocking SMB/RPC or admin shares disabled.
 - Kerberos fails but NTLM is blocked: connect using hostname/FQDN (not IP), ensure proper SPNs, or supply -k/-no-pass with tickets when using Impacket.
 - Service start times out but payload ran: expected if not a real service binary; capture output to a file or use smbexec for live I/O.
 
