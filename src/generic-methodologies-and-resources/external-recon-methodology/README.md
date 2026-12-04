@@ -1,40 +1,40 @@
-# <span class="translation-source-anchor" id="external-recon-methodology"></span>बाहरी टोही कार्यप्रणाली
+# <span class="translation-source-anchor" id="external-recon-methodology"></span>बाहरी रिकॉन पद्धति
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## <span class="translation-source-anchor" id="assets-discoveries"></span>संपत्तियों की खोज
+## <span class="translation-source-anchor" id="assets-discoveries"></span>एसेट की खोज
 
-अतिरिक्त OSINT और वेब-खोज परियोजनाओं की वर्गीकृत सूची के लिए, [तृतीय-पक्ष टूल और संसाधन](../third-party-tools-and-resources.md#osint) देखें।
+अतिरिक्त OSINT और वेब-खोज परियोजनाओं की श्रेणीबद्ध सूची के लिए, [तृतीय-पक्ष टूल और संसाधन](../third-party-tools-and-resources.md#osint) देखें।
 
-> तो आपको बताया गया कि किसी कंपनी से जुड़ी हर चीज़ दायरे में है, और आप पता लगाना चाहते हैं कि वास्तव में इस कंपनी के स्वामित्व में क्या है।
+> तो आपको बताया गया कि किसी कंपनी से जुड़ी हर चीज़ दायरे में है, और आप पता लगाना चाहते हैं कि इस कंपनी के वास्तव में कौन-कौन से स्वामित्व वाले एसेट हैं।
 
-इस चरण का लक्ष्य **मुख्य कंपनी के स्वामित्व वाली सभी कंपनियों** और फिर इन कंपनियों की सभी **संपत्तियों** का पता लगाना है। ऐसा करने के लिए, हम:<sup>[[1]](#references)</sup>
+इस चरण का लक्ष्य **मुख्य कंपनी के स्वामित्व वाली सभी कंपनियों** और फिर इन कंपनियों के सभी **एसेट** प्राप्त करना है। ऐसा करने के लिए, हम:<sup>[[1]](#references)</sup>
 
-1. मुख्य कंपनी के अधिग्रहणों का पता लगाएंगे; इससे हमें दायरे में आने वाली कंपनियों का पता चलेगा।
-2. हर कंपनी का ASN (यदि कोई हो) पता लगाएंगे; इससे हमें हर कंपनी के स्वामित्व वाली IP रेंज मिलेंगी।
-3. अन्य संबंधित प्रविष्टियाँ (संगठन के नाम, डोमेन...) खोजने के लिए रिवर्स WHOIS लुकअप का उपयोग करेंगे (यह प्रक्रिया बार-बार की जा सकती है)।
-4. अन्य संपत्तियों की खोज के लिए Shodan के `org` और `ssl` फ़िल्टर जैसी अन्य तकनीकों का उपयोग करेंगे (`ssl` वाली तरकीब बार-बार अपनाई जा सकती है)।
+1. मुख्य कंपनी के अधिग्रहणों का पता लगाएँगे; इससे हमें दायरे में शामिल कंपनियों का पता चलेगा।
+2. हर कंपनी का ASN (यदि कोई हो) पता लगाएँगे; इससे हमें प्रत्येक कंपनी के स्वामित्व वाली IP रेंज मिलेंगी।
+3. पहली प्रविष्टि से जुड़ी अन्य प्रविष्टियाँ (संगठन के नाम, डोमेन...) खोजने के लिए रिवर्स whois लुकअप का उपयोग करेंगे (यह काम बार-बार किया जा सकता है)।
+4. अन्य एसेट खोजने के लिए Shodan `org`और `ssl`फ़िल्टर जैसी अन्य तकनीकों का उपयोग करेंगे (`ssl` वाली तरकीब बार-बार इस्तेमाल की जा सकती है)।
 
-हल किए गए सबडोमेन से HTTP क्रॉलिंग और पोर्ट खोज तक के चरणबद्ध हस्तांतरण के लिए, [पेनेट्रेशन टेस्टिंग कार्यप्रणाली](../pentesting-methodology.md#11-modern-recon-pipeline) देखें।
+हल किए गए सबडोमेन से HTTP क्रॉलिंग और पोर्ट खोज तक चरणबद्ध हस्तांतरण के लिए, [पेंटेस्टिंग पद्धति](../pentesting-methodology.md#11-modern-recon-pipeline) देखें।
 
 ### <span class="translation-source-anchor" id="acquisitions"></span>**अधिग्रहण**
 
-सबसे पहले, हमें यह जानना होगा कि **मुख्य कंपनी के स्वामित्व में और कौन-सी कंपनियाँ हैं**।\
-एक विकल्प है [https://www.crunchbase.com/](https://www.crunchbase.com) पर जाना, **खोजें** **मुख्य कंपनी** को, और **क्लिक करें** "**अधिग्रहण**" पर। वहाँ आपको मुख्य कंपनी द्वारा अधिग्रहित अन्य कंपनियाँ दिखेंगी।\
-एक अन्य विकल्प है मुख्य कंपनी का **विकिपीडिया** पेज खोलना और **अधिग्रहणों** की खोज करना।\
-सार्वजनिक कंपनियों के लिए, **SEC/EDGAR फाइलिंग**, **निवेशक संबंध** वाले पेज या स्थानीय कॉर्पोरेट रजिस्ट्रियों (जैसे, यूके में **Companies House** ) देखें।\
+सबसे पहले, हमें यह जानना होगा कि **मुख्य कंपनी के स्वामित्व वाली अन्य कंपनियाँ कौन-सी हैं**।\
+एक विकल्प है [https://www.crunchbase.com/](https://www.crunchbase.com) पर जाना, **मुख्य कंपनी** को **खोजें**, और "**अधिग्रहण** " पर **क्लिक** करें। वहाँ आपको मुख्य कंपनी द्वारा अधिग्रहित अन्य कंपनियाँ दिखाई देंगी।\
+दूसरा विकल्प है मुख्य कंपनी का **विकिपीडिया** पृष्ठ खोलना और **अधिग्रहणों** के बारे में खोजना।\
+सार्वजनिक कंपनियों के लिए, **SEC/EDGAR फ़ाइलिंग**, **निवेशक संबंध** वाले पृष्ठ या स्थानीय कॉर्पोरेट रजिस्ट्रियाँ (जैसे, यूके में **Companies House** ) देखें।\
 वैश्विक कॉर्पोरेट संरचनाओं और सहायक कंपनियों के लिए, **OpenCorporates** ([https://opencorporates.com/](https://opencorporates.com/)) और **GLEIF LEI** डेटाबेस ([https://www.gleif.org/](https://www.gleif.org/)) आज़माएँ।
 
-> ठीक है, इस बिंदु पर आपको दायरे में आने वाली सभी कंपनियों का पता होना चाहिए। अब पता लगाते हैं कि उनकी संपत्तियाँ कैसे खोजें।
+> ठीक है, अब तक आपको दायरे में शामिल सभी कंपनियों का पता चल जाना चाहिए। आइए जानें कि उनके एसेट कैसे खोजे जाएँ।
 
 ### <span class="translation-source-anchor" id="asns"></span>**ASN**
 
-एक स्वायत्त सिस्टम नंबर (**ASN**) **स्वायत्त सिस्टम** (AS) को **इंटरनेट असाइन्ड नंबर्स अथॉरिटी (IANA)** द्वारा दिया गया एक **विशिष्ट नंबर** है।\
-एक **AS** में **IP पतों** के **ब्लॉक** होते हैं, जिनमें बाहरी नेटवर्क तक पहुँचने के लिए स्पष्ट रूप से परिभाषित नीति होती है। इनका प्रशासन एक ही संगठन करता है, लेकिन इनमें कई ऑपरेटर शामिल हो सकते हैं।
+एक स्वायत्त प्रणाली संख्या (**ASN**) **विशिष्ट संख्या** होती है, जिसे **स्वायत्त प्रणाली** (AS) को **इंटरनेट असाइन्ड नंबर्स अथॉरिटी (IANA)** द्वारा सौंपा जाता है।\
+एक **AS** में **IP पतों** के **ब्लॉक** होते हैं, जिनकी बाहरी नेटवर्क तक पहुँचने की नीति स्पष्ट रूप से परिभाषित होती है। इनका प्रशासन एक ही संगठन करता है, लेकिन इनमें कई ऑपरेटर शामिल हो सकते हैं।
 
-यह पता लगाना उपयोगी है कि क्या **कंपनी को कोई ASN आवंटित किया गया है** , ताकि उसकी **IP रेंज** का पता चल सके। इन IP के भीतर के सभी **होस्ट** पर **कमज़ोरियों की जाँच** करना और **दायरे** में शामिल होस्ट पर **डोमेन खोजना** उपयोगी होगा।\
-आप [https://bgp.he.net/](https://bgp.he.net) या [https://ipinfo.io/](https://ipinfo.io/) में कंपनी के नाम, IP या डोमेन से खोज सकते हैं।\
-**कंपनी के क्षेत्र के आधार पर, अधिक जानकारी जुटाने के लिए ये लिंक उपयोगी हो सकते हैं:** [**AFRINIC**](https://www.afrinic.net) **(अफ़्रीका),** [**Arin**](https://www.arin.net/about/welcome/region/)**(उत्तरी अमेरिका),** [**APNIC**](https://www.apnic.net) **(एशिया),** [**LACNIC**](https://www.lacnic.net) **(लैटिन अमेरिका),** [**RIPE NCC**](https://www.ripe.net) **(यूरोप)। वैसे, संभवतः सारी** उपयोगी जानकारी **(IP रेंज और Whois)** पहले लिंक में पहले से ही मौजूद है।
+यह पता लगाना उपयोगी है कि क्या **कंपनी को कोई ASN आवंटित किया गया है** , ताकि उसकी **IP रेंज** का पता चल सके। इन IP के भीतर मौजूद **होस्ट** पर **भेद्यता परीक्षण** करना और **दायरे** के सभी होस्ट पर परीक्षण करके इन IP के भीतर **डोमेन ढूँढ़ना** उपयोगी होगा।\
+आप कंपनी के नाम, IP या डोमेन से [https://bgp.he.net/](https://bgp.he.net) या [https://ipinfo.io/](https://ipinfo.io/) में खोज सकते हैं।\
+**कंपनी के क्षेत्र के आधार पर, अधिक जानकारी जुटाने के लिए ये लिंक उपयोगी हो सकते हैं:** [**AFRINIC**](https://www.afrinic.net) **(अफ़्रीका),** [**Arin**](https://www.arin.net/about/welcome/region/)**(उत्तरी अमेरिका),** [**APNIC**](https://www.apnic.net) **(एशिया),** [**LACNIC**](https://www.lacnic.net) **(लैटिन अमेरिका),** [**RIPE NCC**](https://www.ripe.net) **(यूरोप)। वैसे, संभवतः सारी** उपयोगी जानकारी **(IP रेंज और Whois)** पहले लिंक में ही मौजूद है।
 
 ```bash
 #You can try "automate" this with amass, but it's not very recommended
@@ -43,7 +43,7 @@ amass intel -asn 8911,50313,394161
 ```
 
 इसके अलावा, [**BBOT**](https://github.com/blacklanternsecurity/bbot) **का** 
- एन्यूमरेशन स्कैन के अंत में ASNs को अपने आप एकत्रित करके उनका सारांश देता है।
+ एन्यूमरेशन स्कैन के अंत में ASNs को अपने आप एकत्रित और सारांशित करता है।
 
 ```bash
 bbot -t tesla.com -f subdomain-enum
@@ -62,25 +62,25 @@ bbot -t tesla.com -f subdomain-enum
 
 ```
 
-आप किसी संगठन की IP रेंज [ASNLookup](https://asnlookup.com/) से भी ढूँढ़ सकते हैं, जिसकी मुफ़्त API योजना सीमित है।
+आप [ASNLookup](https://asnlookup.com/) का इस्तेमाल करके भी किसी संगठन की IP रेंज खोज सकते हैं; इसमें सीमित मुफ़्त API स्तर उपलब्ध है।
 
 ### <span class="translation-source-anchor" id="looking-for-vulnerabilities"></span>**कमज़ोरियों की तलाश**
 
-इस बिंदु पर हमें **दायरे के भीतर की सभी संपत्तियों** का पता है, इसलिए यदि आपको अनुमति है तो आप सभी होस्ट पर कोई **कमज़ोरी स्कैनर** (Nessus, OpenVAS, [**Nuclei**](https://github.com/projectdiscovery/nuclei)) चला सकते हैं।\
-इसके अलावा, आप [**पोर्ट स्कैन**](../pentesting-network/index.html#discovering-hosts-from-the-outside) चला सकते हैं **या** Shodan, Censys जैसी सेवाओं का इस्तेमाल कर सकते हैं, या ZoomEye का इस्तेमाल **खुले पोर्ट ढूँढ़ने के लिए** कर सकते हैं। **आपको जो भी मिले, उसके आधार पर** इस किताब में देखें कि चल रही विभिन्न सेवाओं का पेनिट्रेशन टेस्ट कैसे करें।\
-**यह भी उल्लेखनीय है कि आप कुछ** डिफ़ॉल्ट उपयोगकर्ता नाम **और** पासवर्ड **सूचियाँ तैयार करके सेवाओं पर** ब्रूट फ़ोर्स हमला करने की कोशिश कर सकते हैं, [https://github.com/x90skysn3k/brutespray](https://github.com/x90skysn3k/brutespray) का इस्तेमाल करके।
+अब हम **स्कोप में शामिल सभी एसेट्स** जानते हैं, इसलिए यदि आपको अनुमति है, तो आप सभी होस्ट पर कोई **कमज़ोरी स्कैनर** (Nessus, OpenVAS, [**Nuclei**](https://github.com/projectdiscovery/nuclei)) चला सकते हैं।\
+इसके अलावा, आप कुछ [**पोर्ट स्कैन**](../pentesting-network/index.html#discovering-hosts-from-the-outside) चला सकते हैं **या Shodan, Censys जैसी सेवाओं का इस्तेमाल** कर सकते हैं, या ZoomEye का इस्तेमाल **खुले पोर्ट खोजने** के लिए कर सकते हैं। **आपको जो भी मिले, उसके आधार पर** इस किताब में देखें कि चल रही अलग-अलग सेवाओं का पेनटेस्ट कैसे करें।\
+**यह भी उल्लेखनीय है कि आप कुछ डिफ़ॉल्ट** उपयोगकर्ता नाम **और** पासवर्ड **सूचियाँ तैयार करके** [https://github.com/x90skysn3k/brutespray](https://github.com/x90skysn3k/brutespray) से सेवाओं पर ब्रूट फोर्स हमला करने की कोशिश कर सकते हैं।
 
 ## <span class="translation-source-anchor" id="domains"></span>डोमेन
 
-> हमें दायरे में आने वाली सभी कंपनियों और उनकी संपत्तियों का पता है; अब दायरे में आने वाले डोमेन ढूँढ़ने का समय है।
+> हम स्कोप में शामिल सभी कंपनियों और उनके एसेट्स को जानते हैं; अब स्कोप में शामिल डोमेन खोजने का समय है।
 
-_कृपया ध्यान दें कि आगे बताई गई तकनीकों से सबडोमेन भी मिल सकते हैं, और उस जानकारी को कम करके नहीं आँकना चाहिए।_
+_ध्यान दें कि नीचे दी गई तकनीकों से सबडोमेन भी मिल सकते हैं और उस जानकारी को कम नहीं आँकना चाहिए।_
 
-सबसे पहले, आपको हर कंपनी का **मुख्य डोमेन** ढूँढ़ना चाहिए। उदाहरण के लिए, _Tesla Inc._ का डोमेन _tesla.com_ होगा।
+सबसे पहले, आपको हर कंपनी का **मुख्य डोमेन** खोजना चाहिए। उदाहरण के लिए, _Tesla Inc._ का मुख्य डोमेन _tesla.com_ होगा।
 
 ### <span class="translation-source-anchor" id="reverse-dns"></span>**रिवर्स DNS**
 
-डोमेन की IP रेंज ढूँढ़ने के बाद, आप उन IP पर **रिवर्स DNS लुकअप** कर सकते हैं, ताकि दायरे में और डोमेन मिल सकें। पीड़ित का DNS सर्वर या कोई प्रसिद्ध DNS सर्वर (1.1.1.1, 8.8.8.8) इस्तेमाल करें।
+डोमेन की IP रेंज खोजने के बाद, आप उन IP पर **रिवर्स DNS लुकअप** चला सकते हैं, ताकि स्कोप में आने वाले और डोमेन मिल सकें। पीड़ित का DNS सर्वर या कोई प्रसिद्ध DNS सर्वर (1.1.1.1, 8.8.8.8) इस्तेमाल करें।
 
 ```bash
 dnsrecon -r <DNS Range> -n <IP_DNS>   #DNS reverse of all of the addresses
@@ -89,55 +89,55 @@ dnsrecon -r 157.240.221.35/24 -n 1.1.1.1 #Using cloudflares dns
 dnsrecon -r 157.240.221.35/24 -n 8.8.8.8 #Using google dns
 ```
 
-इसके लिए व्यवस्थापक को PTR को मैन्युअल रूप से सक्षम करना होगा।\
-इस जानकारी के लिए आप [SecurityTrails](https://securitytrails.com/) का भी इस्तेमाल कर सकते हैं, हालाँकि ऐतिहासिक DNS डेटा के लिए सशुल्क योजना आवश्यक है।\
-बड़ी रेंज के लिए, [**massdns**](https://github.com/blechschmidt/massdns) और [**dnsx**](https://github.com/projectdiscovery/dnsx) जैसे टूल रिवर्स लुकअप और जानकारी संवर्धन को स्वचालित करने में उपयोगी हैं।
+इसके काम करने के लिए, व्यवस्थापक को PTR मैन्युअल रूप से सक्षम करना होगा।\
+इस जानकारी के लिए आप [SecurityTrails](https://securitytrails.com/) का भी इस्तेमाल कर सकते हैं, हालाँकि ऐतिहासिक DNS डेटा के लिए सशुल्क योजना चाहिए।\
+बड़ी रेंज के लिए, रिवर्स लुकअप और डेटा संवर्धन को स्वचालित करने हेतु [**massdns**](https://github.com/blechschmidt/massdns) और [**dnsx**](https://github.com/projectdiscovery/dnsx) जैसे टूल उपयोगी हैं।
 
 ### <span class="translation-source-anchor" id="reverse-whois-loop"></span>**रिवर्स Whois (लूप)**
 
-**whois** में आपको कई दिलचस्प **जानकारियाँ** मिल सकती हैं, जैसे **संगठन का नाम**, **पता**, **ईमेल**, फ़ोन नंबर... लेकिन इससे भी दिलचस्प बात यह है कि **इनमें से किसी भी फ़ील्ड के आधार पर रिवर्स whois लुकअप** करने पर आपको **कंपनी से जुड़ी और संपत्तियाँ** मिल सकती हैं (उदाहरण के लिए, अन्य whois रजिस्ट्रियों में जहाँ वही ईमेल दिखाई देता है)।\
+**whois** में आपको कई दिलचस्प **जानकारियाँ** मिल सकती हैं, जैसे **संगठन का नाम**, **पता**, **ईमेल**, फ़ोन नंबर... लेकिन इससे भी दिलचस्प बात यह है कि **इनमें से किसी भी फ़ील्ड के आधार पर रिवर्स Whois लुकअप** करके आप **कंपनी से जुड़े और एसेट्स खोज सकते हैं** (उदाहरण के लिए, अन्य Whois रजिस्ट्रियाँ जहाँ वही ईमेल दिखाई देता है)।\
 आप इन जैसे ऑनलाइन टूल इस्तेमाल कर सकते हैं:
 
 - [https://ip.thc.org/](https://ip.thc.org/) - **मुफ़्त** (वेब और API)
-- [https://viewdns.info/reversewhois/](https://viewdns.info/reversewhois/) - **निःशुल्क**
-- [https://www.reversewhois.io/](https://www.reversewhois.io) - **निःशुल्क**
-- [https://www.whoxy.com/](https://www.whoxy.com) - **निःशुल्क** वेब इंटरफ़ेस; सशुल्क API।
+- [https://viewdns.info/reversewhois/](https://viewdns.info/reversewhois/) - **मुफ़्त**
+- [https://www.reversewhois.io/](https://www.reversewhois.io) - **मुफ़्त**
+- [https://www.whoxy.com/](https://www.whoxy.com) - **मुफ़्त** वेब इंटरफ़ेस; सशुल्क API।
 - [https://reversewhois.domaintools.com/](https://reversewhois.domaintools.com) - सशुल्क
-- [https://drs.whoisxmlapi.com/reverse-whois-search](https://drs.whoisxmlapi.com/reverse-whois-search) - निःशुल्क नहीं (केवल **100 निःशुल्क** खोजें)
-- [https://www.domainiq.com/](https://www.domainiq.com) - निःशुल्क नहीं
-- [https://securitytrails.com/](https://securitytrails.com/) - वर्तमान DNS/सबडोमेन के लिए सीमित निःशुल्क API पहुँच; ऐतिहासिक और रिवर्स लुकअप के लिए सशुल्क प्लान आवश्यक है।
-- [https://whoisfreaks.com/](https://whoisfreaks.com/) - साइन अप करने पर 500 निःशुल्क API क्रेडिट; उसके बाद सशुल्क।
+- [https://drs.whoisxmlapi.com/reverse-whois-search](https://drs.whoisxmlapi.com/reverse-whois-search) - मुफ़्त नहीं (केवल **100 मुफ़्त** खोजें)
+- [https://www.domainiq.com/](https://www.domainiq.com) - मुफ़्त नहीं
+- [https://securitytrails.com/](https://securitytrails.com/) - मौजूदा DNS/सबडोमेन के लिए सीमित मुफ़्त API एक्सेस; ऐतिहासिक और रिवर्स लुकअप के लिए सशुल्क प्लान ज़रूरी है।
+- [https://whoisfreaks.com/](https://whoisfreaks.com/) - साइन अप करने पर 500 मुफ़्त API क्रेडिट; उसके बाद सशुल्क।
 
-आप [**DomLink** ](https://github.com/vysecurity/DomLink)का उपयोग करके इस काम को स्वचालित कर सकते हैं (इसके लिए whoxy API key आवश्यक है)।\
-आप [amass](https://github.com/owasp-amass/amass) से कुछ स्वचालित रिवर्स whois खोज भी कर सकते हैं: `amass intel -d tesla.com -whois`
+आप इस कार्य को [**DomLink** ](https://github.com/vysecurity/DomLink)का इस्तेमाल करके स्वचालित कर सकते हैं (इसके लिए whoxy API कुंजी चाहिए)।\
+आप [amass](https://github.com/owasp-amass/amass) के साथ कुछ स्वचालित रिवर्स whois खोज भी कर सकते हैं: `amass intel -d tesla.com -whois`
 
-**ध्यान दें कि हर बार कोई नया डोमेन मिलने पर, आप इस तकनीक का उपयोग करके और डोमेन नाम खोज सकते हैं।**
+**ध्यान दें कि हर बार नया डोमेन मिलने पर आप इस तकनीक का इस्तेमाल करके और डोमेन नाम खोज सकते हैं।**
 
 ### <span class="translation-source-anchor" id="trackers"></span>**ट्रैकर्स**
 
-अगर आपको 2 अलग-अलग पेजों पर एक ही ट्रैकर की **एक ही ID** मिलती है, तो आप मान सकते हैं कि **दोनों पेज** **एक ही टीम द्वारा प्रबंधित** किए जाते हैं।\
-उदाहरण के लिए, अगर आपको कई पेजों पर एक ही **Google Analytics ID** या एक ही **Adsense ID** दिखाई दे।
+अगर आपको 2 अलग-अलग पेजों पर **एक ही ट्रैकर की एक ही ID** मिलती है, तो आप मान सकते हैं कि **दोनों पेज** **एक ही टीम द्वारा प्रबंधित किए जाते हैं**।\
+उदाहरण के लिए, अगर आपको कई पेजों पर एक ही **Google Analytics ID** या एक ही **Adsense ID** दिखाई देती है।
 
-कुछ पेज और टूल आपको इन और अन्य ट्रैकर्स के आधार पर खोज करने देते हैं:
+कुछ पेज और टूल आपको इन ट्रैकर्स और अन्य चीज़ों के आधार पर खोज करने देते हैं:
 
-- [**उडोन**](https://github.com/dhn/udon)
+- [**Udon**](https://github.com/dhn/udon)
 - [**BuiltWith**](https://builtwith.com)
 - [**Publicwww**](https://publicwww.com)
 - [**SpyOnWeb**](https://spyonweb.net/)
-- [**StackScan**](https://www.stackscan.com) - **सशुल्क** वेब और API सेवा ([मूल्य निर्धारण](https://www.stackscan.com/pricing)); फिलहाल किसी निःशुल्क प्लान का विज्ञापन नहीं किया जाता। किसी भी सर्व किए गए एसेट के आधार पर संबंधित खोज करें—सिर्फ़ ट्रैकर ID के आधार पर नहीं: किसी स्क्रिप्ट का पाथ, स्वयं होस्ट किए गए बंडल का नाम, या वह होस्ट जहाँ से एसेट लोड होता है। यह उन सभी साइटों की सूची देता है जिन पर वह एसेट मौजूद है।
+- [**StackScan**](https://www.stackscan.com) - **सशुल्क** वेब और API सेवा ([मूल्य निर्धारण](https://www.stackscan.com/pricing)); फ़िलहाल किसी मुफ़्त प्लान का विज्ञापन नहीं किया गया है। सिर्फ़ ट्रैकर ID ही नहीं, बल्कि किसी भी उपलब्ध एसेट के आधार पर खोजें: स्क्रिप्ट पाथ, स्वयं होस्ट किए गए बंडल का नाम या वह होस्ट जिससे एसेट लोड होता है—यह उन सभी साइटों को दिखाता है जिनमें वह मौजूद है।
 
-API किसी एक डोमेन के लिए टेक स्टैक लौटाता है, जो यह पुष्टि करने के लिए उपयोगी है कि संभावित एसेट उसी डोमेन समूह से संबंधित है:
+API एक डोमेन के लिए टेक स्टैक दिखाता है, जो यह पुष्टि करने में उपयोगी है कि कोई संभावित एसेट उसी एस्टेट का हिस्सा है:
 
 ```bash
 curl -H "Authorization: Bearer $TOKEN" -H "X-Tenant-Id: $WORKSPACE" \
   "https://api.stackscan.com/v1/tech-lookup/domains/lookup?domain=tesla.com"
 ```
 
-यह हर पहचानी गई तकनीक को उसकी श्रेणी के साथ लौटाता है। एसेट के आधार पर संबंधित खोज फिलहाल केवल वेब पर उपलब्ध है; API प्रति-डोमेन लुकअप की सुविधा देता है।
+यह हर पहचानी गई तकनीक को उसकी श्रेणी के साथ दिखाता है। एसेट के आधार पर खोज फ़िलहाल केवल वेब पर उपलब्ध है; API प्रति-डोमेन लुकअप प्रदान करता है।
 
 ### <span class="translation-source-anchor" id="favicon"></span>**फ़ेविकॉन**
 
-क्या आप जानते हैं कि एक ही फ़ेविकॉन आइकन हैश खोजकर हम अपने लक्ष्य से संबंधित डोमेन और सबडोमेन ढूँढ़ सकते हैं? [@m4ll0k2](https://twitter.com/m4ll0k2) द्वारा बनाया गया [favihash.py](https://github.com/m4ll0k/BBTz/blob/master/favihash.py) टूल ठीक यही करता है। इसका उपयोग इस तरह करें:
+क्या आप जानते हैं कि एक ही फ़ेविकॉन आइकन हैश खोजकर हम अपने लक्ष्य से जुड़े डोमेन और सबडोमेन ढूँढ़ सकते हैं? [@m4ll0k2](https://twitter.com/m4ll0k2) द्वारा बनाया गया [favihash.py](https://github.com/m4ll0k/BBTz/blob/master/favihash.py) टूल ठीक यही करता है। इसका इस्तेमाल इस तरह करें:
 
 ```bash
 cat my_targets.txt | xargs -I %% bash -c 'echo "http://%%/favicon.ico"' > targets.txt
@@ -146,11 +146,11 @@ python3 favihash.py -f https://target/favicon.ico -t targets.txt -s
 
 ![फ़ेविकॉन हैश साझा करने वाले डोमेन खोजने के लिए इस्तेमाल किए गए Favihash के परिणाम](https://www.infosecmatter.com/wp-content/uploads/2020/07/favihash.jpg)
 
-सरल शब्दों में, favihash हमें ऐसे डोमेन खोजने में मदद करेगा जिनके फ़ेविकॉन आइकन का हैश हमारे लक्ष्य के समान हो।
+सीधे शब्दों में कहें तो, favihash हमें ऐसे डोमेन खोजने में मदद करेगा जिनका फ़ेविकॉन आइकन हैश हमारे लक्ष्य के समान हो।
 
 ![समान फ़ेविकॉन हैश वाले डोमेन खोजने के लिए इस्तेमाल किया गया favihash आउटपुट](https://www.infosecmatter.com/wp-content/uploads/2020/07/favihash.jpg)<sup>[[11]](#references)</sup>
 
-उसी तकनीक के अन्य उजागर इंस्टेंस खोजने के लिए किसी ज्ञात फ़ेविकॉन हैश को Shodan या FOFA में पिवट के रूप में इस्तेमाल करें।<sup>[[5]](#references)</sup>
+समान तकनीक के अन्य उजागर इंस्टेंस खोजने के लिए, किसी ज्ञात फ़ेविकॉन हैश को Shodan या FOFA में पिवट के रूप में इस्तेमाल करें।<sup>[[5]](#references)</sup>
 
 ```bash
 shodan search org:"Target" http.favicon.hash:116323821 --fields ip_str,port --separator " " | awk '{print $1":"$2}'
@@ -158,7 +158,7 @@ shodan search org:"Target" http.favicon.hash:116323821 --fields ip_str,port --se
 icon_hash="116323821"
 ```
 
-वेब के **फ़ेविकॉन हैश की गणना** इस तरह कर सकते हैं (फ़ेविकॉन के **base64-एन्कोड किए गए** बाइट्स पर MMH3):
+यहाँ बताया गया है कि वेब के **फ़ेविकॉन हैश की गणना** कैसे करें (**base64-एन्कोड किए गए** फ़ेविकॉन बाइट्स पर MMH3):
 
 ```python
 import mmh3
@@ -173,60 +173,60 @@ def fav_hash(url):
     return fhash
 ```
 
-आप [**httpx**](https://github.com/projectdiscovery/httpx) (`httpx -l targets.txt -favicon`) के साथ बड़े पैमाने पर फ़ेविकॉन हैश भी प्राप्त कर सकते हैं और फिर Shodan/Censys में पिवट कर सकते हैं।
+आप [**httpx**](https://github.com/projectdiscovery/httpx) (`httpx -l targets.txt -favicon`) से बड़े पैमाने पर फ़ेविकॉन हैश भी प्राप्त कर सकते हैं, और फिर Shodan/Censys में पिवट कर सकते हैं।
 
 फ़ेविकॉन फ़िंगरप्रिंट को सुराग मानें और आसपास के संकेतों से उनकी पुष्टि करें।<sup>[[3]](#references)[[4]](#references)</sup>
 
-- **हैश को प्रमाण नहीं, बल्कि एक संकेत मानें**: MMH3 संक्षिप्त होता है; टकराव, दोबारा इस्तेमाल किए गए आइकन और जानबूझकर की गई नकल संभव हैं।
-- **सिर्फ़ ... तक सीमित न रहें** `/favicon.ico`: फ़्रेमवर्क/बिल्ड पाथ, manifest फ़ाइलें, `browserconfig.xml`, `site.webmanifest`, `apple-touch-icon*`, इनलाइन डेटा URL और HTML `<link rel="icon">` टैग जाँचें।
-- **WAF/SSO/IdP नियंत्रणों के पीछे भी स्थिर एसेट उपलब्ध रह सकते हैं**: आइकन को सीधे अनुरोध करें और `ETag`, `Last-Modified`, रीडायरेक्ट तथा कैश हेडर की समीक्षा करें।
-- **आसपास के संकेतों से मिलानों की पुष्टि करें**: शीर्षक, HTML/बॉडी हैश, हेडर, TLS प्रमाणपत्र के विषय/SAN, उत्पाद घटक और उजागर पोर्ट की तुलना करें।
-- **HTML/बॉडी हैश के आधार पर समूह बनाएँ**: एकसमान टेम्पलेट फ़िंगरप्रिंट को मज़बूत करता है; अलग-अलग टेम्पलेट सामान्य या साझा आइकन का संकेत देते हैं।
-- **असंबंधित हस्ताक्षरों, पोर्ट और उत्पादों में दिखने वाले हैश को संभावित हनीपॉट या प्लेसहोल्डर मानें।**
-- **अस्पष्ट लक्ष्यों पर, किसी असली पेज की तुलना ऐसे गैर-मौजूद पाथ से करें** जैसे `/_favicon_probe_<8-hex>`; मिलते-जुलते होस्टिंग या पार्किंग जवाब साझा आइकन की वजह समझा सकते हैं।
-- **फ़ेविकॉन हैश को उत्पादों और CPE से जोड़ने वाले Nuclei डिटेक्शन नियमों या सार्वजनिक डेटासेट से शुरुआती जाँच करें।**
+- **हैश को संकेत मानें, प्रमाण नहीं**: MMH3 संक्षिप्त होता है; टकराव, दोबारा इस्तेमाल किए गए आइकन और जानबूझकर की गई नकल संभव हैं।
+- **सिर्फ़** `/favicon.ico` ही नहीं, इनकी भी जाँच करें: फ़्रेमवर्क/बिल्ड पाथ, मेनिफ़ेस्ट फ़ाइलें, `browserconfig.xml`, `site.webmanifest`, `apple-touch-icon*`, इनलाइन डेटा URL और HTML `<link rel="icon">` टैग।
+- **WAF/SSO/IdP नियंत्रणों के पीछे भी स्थिर एसेट उपलब्ध हो सकते हैं**: आइकन को सीधे अनुरोध करें और `ETag`, `Last-Modified`, रीडायरेक्ट और कैश हेडर की समीक्षा करें।
+- **आसपास के संकेतों से मिलानों की पुष्टि करें**: शीर्षक, HTML/बॉडी हैश, हेडर, TLS प्रमाणपत्र के विषय/SAN, उत्पाद घटकों और खुले पोर्ट की तुलना करें।
+- **HTML/बॉडी हैश के आधार पर क्लस्टर करें**: एक जैसा टेम्पलेट फ़िंगरप्रिंट को अधिक विश्वसनीय बनाता है; अलग-अलग टेम्पलेट किसी सामान्य या साझा आइकन का संकेत देते हैं।
+- **अगर कोई हैश असंबंधित सिग्नेचर, पोर्ट और उत्पादों में दिखाई दे, तो उसे संभावित हनीपॉट या प्लेसहोल्डर मानें।**
+- **अस्पष्ट लक्ष्यों पर, किसी वास्तविक पेज की तुलना किसी गैर-मौजूद पाथ** `/_favicon_probe_<8-hex>` जैसे पाथ से करें; समान होस्टिंग या पार्किंग प्रतिक्रियाएँ साझा आइकन की वजह समझा सकती हैं।
+- **फ़ेविकॉन हैश को उत्पादों और CPE से मैप करने वाले Nuclei डिटेक्शन नियमों या सार्वजनिक डेटासेट से शुरुआती जाँच करें।**
 - **IP-केंद्रित कवरेज की कमी याद रखें**: CDN के पीछे, SNI-रूट किए गए, anycast और केवल-डोमेन वाले सरफ़ेस Shodan-जैसे डेटासेट में छूट सकते हैं।
 
 ### <span class="translation-source-anchor" id="copyright--uniq-string"></span>**कॉपीराइट / विशिष्ट स्ट्रिंग**
 
-वेब पेजों के भीतर ऐसे **स्ट्रिंग खोजें जो एक ही संगठन की अलग-अलग वेबसाइटों पर साझा हो सकते हैं**। **कॉपीराइट स्ट्रिंग** इसका अच्छा उदाहरण हो सकती है। फिर उस स्ट्रिंग को **google**, दूसरे **ब्राउज़रों** या यहाँ तक कि **shodan** में खोजें: `shodan search http.html:"Copyright string"`
+वेब पेजों में ऐसे **स्ट्रिंग खोजें जो एक ही संगठन की अलग-अलग वेबसाइटों पर साझा हो सकते हैं**। **कॉपीराइट स्ट्रिंग** इसका अच्छा उदाहरण हो सकती है। फिर उस स्ट्रिंग को **google**, अन्य **ब्राउज़र** या यहाँ तक कि **shodan** में खोजें: `shodan search http.html:"Copyright string"`
 
 ### <span class="translation-source-anchor" id="crt-time"></span>**CRT समय**
 
-अक्सर एक cron जॉब होती है, जैसे
+आमतौर पर ऐसा क्रॉन जॉब होता है जो
 
 ```bash
 # /etc/crontab
 37 13 */10 * * certbot renew --post-hook "systemctl reload nginx"
 ```
 
-सर्वर के सभी प्रमाणपत्रों को एक ही समय पर नवीनीकृत करने के लिए। प्रमाणपत्रों के टाइमस्टैम्प या सर्टिफिकेट-ट्रांसपेरेंसी लॉग की स्थितियों का सहसंबंध करने से संबंधित डोमेन का पता चल सकता है।<sup>[[6]](#references)</sup>
+सर्वर पर सभी प्रमाणपत्रों का एक ही समय में नवीनीकरण करता है। प्रमाणपत्र टाइमस्टैम्प या सर्टिफ़िकेट ट्रांसपेरेंसी लॉग की स्थितियों का मिलान करने से संबंधित डोमेन का पता चल सकता है।<sup>[[6]](#references)</sup>
 
-**सर्टिफिकेट ट्रांसपेरेंसी** लॉग का भी सीधे उपयोग करें:
+साथ ही **सर्टिफ़िकेट पारदर्शिता** लॉग का सीधे उपयोग करें:
 
 - [https://crt.sh/](https://crt.sh/)
 - [https://sslmate.com/certspotter/](https://sslmate.com/certspotter/)
 - [https://search.censys.io/](https://search.censys.io/)
-- [https://chaos.projectdiscovery.io/](https://chaos.projectdiscovery.io/) + [**अराजकता-क्लाइंट**](https://github.com/projectdiscovery/chaos-client)
+- [https://chaos.projectdiscovery.io/](https://chaos.projectdiscovery.io/) + [**chaos-client**](https://github.com/projectdiscovery/chaos-client)
 
-### <span class="translation-source-anchor" id="mail-dmarc-information"></span>मेल DMARC जानकारी
+### <span class="translation-source-anchor" id="mail-dmarc-information"></span>ईमेल DMARC जानकारी
 
-आप [https://dmarc.live/info/google.com](https://dmarc.live/info/google.com) जैसी वेबसाइट या [https://github.com/Tedixx/dmarc-subdomains](https://github.com/Tedixx/dmarc-subdomains) जैसे टूल का उपयोग करके **एक जैसी DMARC जानकारी साझा करने वाले डोमेन और सबडोमेन** खोज सकते हैं।\
-एक और उपयोगी सेवा है [**dmarcian**](https://dmarcian.com/)।
+आप [https://dmarc.live/info/google.com](https://dmarc.live/info/google.com) जैसी वेब सेवा या [https://github.com/Tedixx/dmarc-subdomains](https://github.com/Tedixx/dmarc-subdomains) जैसे टूल का उपयोग करके **एक जैसी dmarc जानकारी साझा करने वाले डोमेन और सबडोमेन** खोज सकते हैं।\
+एक अन्य उपयोगी सेवा [**dmarcian**](https://dmarcian.com/) है।
 
 ### <span class="translation-source-anchor" id="passive-takeover"></span>**निष्क्रिय टेकओवर**
 
-जब कोई क्लाउड प्रदाता IP फिर से आवंटित करता है, तो छोड़ा गया A रिकॉर्ड फिर से पहुँच योग्य हो सकता है। संदर्भित शोध में एक अवसरवादी कार्यप्रवाह दिखाया गया है, जो एक इंस्टेंस उपलब्ध कराता है और उसके पते का निष्क्रिय DNS डेटा से मिलान करता है; टेकओवर परिदृश्यों का परीक्षण केवल अधिकृत दायरे में करें।<sup>[[7]](#references)</sup>
+जब कोई क्लाउड प्रदाता किसी IP को फिर से आवंटित करता है, तो छोड़ा गया A रिकॉर्ड फिर से पहुँच योग्य हो सकता है। संदर्भित शोध में एक अवसरवादी कार्यप्रवाह दिखाया गया है, जो एक इंस्टेंस उपलब्ध कराता है और उसके पते का निष्क्रिय DNS डेटा से मिलान करता है; टेकओवर के परिदृश्यों का परीक्षण केवल अधिकृत दायरे में करें।<sup>[[7]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="other-ways"></span>**अन्य तरीके**
 
-जब भी आपको कोई नया डोमेन मिले, लागू खोज-पिवट दोहराएँ: हर नतीजे से अतिरिक्त प्रमाणपत्र नाम, निष्क्रिय-DNS संबंध, फ़ेविकॉन मिलान और संगठन पहचानकर्ता सामने आ सकते हैं, जो शुरुआती डोमेन से दिखाई नहीं दे रहे थे।<sup>[[9]](#references)[[10]](#references)</sup>
+जब भी आपको कोई नया डोमेन मिले, लागू खोज-पिवट दोहराएँ: हर नतीजे से अतिरिक्त प्रमाणपत्र नाम, निष्क्रिय DNS संबंध, फ़ेविकॉन मिलान और संगठन पहचानकर्ता सामने आ सकते हैं, जो मूल शुरुआती डोमेन से दिखाई नहीं देते थे।<sup>[[9]](#references)[[10]](#references)</sup>
 
 **Shodan**
 
-चूँकि अब आपको उस संगठन का नाम पता है जिसके पास IP स्पेस है, आप Shodan में इस डेटा से खोज सकते हैं: `org:"Tesla, Inc."` मिले हुए होस्ट में TLS प्रमाणपत्र देखें कि कहीं कोई नया अप्रत्याशित डोमेन तो नहीं है।
+जैसा कि आप पहले से जानते हैं कि IP स्पेस का मालिक संगठन कौन-सा है। आप Shodan में इस डेटा के आधार पर खोज सकते हैं: `org:"Tesla, Inc."` मिले हुए होस्ट में TLS प्रमाणपत्र के नए, अप्रत्याशित डोमेन देखें।
 
-आप मुख्य वेब पेज का **TLS प्रमाणपत्र** देख सकते हैं, **संगठन का नाम** प्राप्त कर सकते हैं और फिर **shodan** को ज्ञात सभी वेब पेजों के **TLS प्रमाणपत्रों** में उस नाम को इस फ़िल्टर से खोज सकते हैं: `ssl:"Tesla Motors"` या [**sslsearch**](https://github.com/HarshVaragiya/sslsearch) जैसे टूल का उपयोग करें।
+आप मुख्य वेब पेज का **TLS प्रमाणपत्र** देख सकते हैं, **संगठन का नाम** प्राप्त कर सकते हैं और फिर उस नाम को **shodan** द्वारा ज्ञात सभी वेब पेजों के **TLS प्रमाणपत्रों** में इस फ़िल्टर से खोज सकते हैं: `ssl:"Tesla Motors"` या [**sslsearch**](https://github.com/HarshVaragiya/sslsearch) जैसे टूल का उपयोग करें।
 
 **Assetfinder**
 
@@ -234,22 +234,22 @@ def fav_hash(url):
 
 **निष्क्रिय DNS / ऐतिहासिक DNS**
 
-निष्क्रिय DNS डेटा ऐसे **पुराने और भूले हुए रिकॉर्ड** खोजने के लिए बहुत उपयोगी है, जो अब भी रिज़ॉल्व होते हैं या जिनका टेकओवर किया जा सकता है। देखें:
+निष्क्रिय DNS डेटा ऐसे **पुराने और भुला दिए गए रिकॉर्ड** खोजने के लिए बढ़िया है, जो अब भी रिज़ॉल्व होते हैं या जिनका टेकओवर किया जा सकता है। देखें:
 
 - [https://securitytrails.com/](https://securitytrails.com/)
 - [https://www.domaintools.com/platform](https://www.domaintools.com/platform)
 - [https://docs.domaintools.com/dnsdb/](https://docs.domaintools.com/dnsdb/)
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-1"></span>**कमज़ोरियों की तलाश**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-1"></span>**कमज़ोरियाँ ढूँढ़ना**
 
-कुछ [डोमेन टेकओवर](../../pentesting-web/domain-subdomain-takeover.md#domain-takeover) की जाँच करें। हो सकता है कोई कंपनी **किसी डोमेन का उपयोग कर रही हो** , लेकिन उसने **उसका स्वामित्व खो दिया हो**। बस उसे (अगर काफ़ी सस्ता हो तो) रजिस्टर करें और कंपनी को इसकी जानकारी दें।
+कुछ [डोमेन टेकओवर](../../pentesting-web/domain-subdomain-takeover.md#domain-takeover) की जाँच करें। हो सकता है कोई कंपनी **किसी डोमेन का उपयोग कर रही हो** , लेकिन उसने **उसका स्वामित्व खो दिया हो**। बस उसे (अगर काफ़ी सस्ता हो तो) रजिस्टर करें और कंपनी को सूचित करें।
 
-अगर आपको **ऐसा कोई डोमेन मिले जिसका IP अलग हो** उन IP से जिन्हें आपने एसेट खोज के दौरान पहले ही पाया है, तो आपको Nessus या OpenVAS का उपयोग करके **कमज़ोरियों का बुनियादी स्कैन** और [**पोर्ट स्कैन**](../pentesting-network/index.html#discovering-hosts-from-the-outside) **nmap/masscan/shodan** से करना चाहिए। चल रही सेवाओं के आधार पर, आप **इस किताब में उन पर "हमला" करने के कुछ तरीके** पा सकते हैं।\
-_ध्यान दें कि कभी-कभी डोमेन ऐसे IP पर होस्ट किया जाता है जिस पर क्लाइंट का नियंत्रण नहीं होता, इसलिए वह दायरे में नहीं आता। सावधान रहें।_
+अगर आपको ऐसा कोई **डोमेन मिले जिसका IP** एसेट खोज के दौरान पहले मिले IP से अलग हो, तो आपको **कमज़ोरियों का बुनियादी स्कैन** (Nessus या OpenVAS का उपयोग करके) और [**पोर्ट स्कैन**](../pentesting-network/index.html#discovering-hosts-from-the-outside) **nmap/masscan/shodan** से करना चाहिए। कौन-सी सेवाएँ चल रही हैं, इसके आधार पर आप **इस किताब में उन पर "हमला" करने की कुछ तरकीबें** पा सकते हैं।\
+_ध्यान दें कि कभी-कभी डोमेन ऐसे IP पर होस्ट किया जाता है जो क्लाइंट के नियंत्रण में नहीं होता, इसलिए वह दायरे में नहीं है। सावधान रहें।_
 
 ## <span class="translation-source-anchor" id="subdomains"></span>सबडोमेन
 
-> हमें दायरे में शामिल सभी कंपनियों, हर कंपनी की सभी संपत्तियों और कंपनियों से संबंधित सभी डोमेन के बारे में पता है।
+> हम दायरे में शामिल सभी कंपनियों, हर कंपनी की सभी एसेट और कंपनियों से जुड़े सभी डोमेन जानते हैं।
 
 अब मिले हुए हर डोमेन के सभी संभावित सबडोमेन खोजने का समय है।
 
@@ -258,7 +258,7 @@ _ध्यान दें कि कभी-कभी डोमेन ऐसे 
 
 ### **DNS**
 
-आइए **सबडोमेन** को **DNS** रिकॉर्ड से प्राप्त करने की कोशिश करें। हमें **ज़ोन ट्रांसफ़र** की भी कोशिश करनी चाहिए (अगर यह असुरक्षित हो, तो इसकी रिपोर्ट करें)।
+आइए **सबडोमेन** को **DNS** रिकॉर्ड से प्राप्त करने की कोशिश करें। हमें **ज़ोन ट्रांसफ़र** भी आज़माना चाहिए (यदि यह असुरक्षित हो, तो इसकी रिपोर्ट करें)।
 
 ```bash
 dnsrecon -a -d tesla.com
@@ -266,9 +266,9 @@ dnsrecon -a -d tesla.com
 
 ### **OSINT**
 
-सबडोमेन खोज से आगे बढ़कर इंफ़्रास्ट्रक्चर, प्रतिष्ठा, उल्लंघन रिकॉर्ड और डेटा संवर्धन को कवर करने वाले API और प्लेटफ़ॉर्म के लिए, [टोही और ख़तरा-खुफ़िया API कैटलॉग](reconnaissance-and-threat-intelligence-apis.md) देखें।
+सबडोमेन खोज से आगे जाकर इंफ्रास्ट्रक्चर, प्रतिष्ठा, डेटा उल्लंघन रिकॉर्ड और संवर्धन को कवर करने वाले API और प्लेटफ़ॉर्म के लिए, [टोही और थ्रेट-इंटेलिजेंस API कैटलॉग](reconnaissance-and-threat-intelligence-apis.md) देखें।
 
-कई सबडोमेन प्राप्त करने का सबसे तेज़ तरीका बाहरी स्रोतों में खोज करना है। सबसे ज़्यादा इस्तेमाल किए जाने वाले **टूल** ये हैं (बेहतर नतीजों के लिए API कुंजियाँ कॉन्फ़िगर करें):
+बड़ी संख्या में सबडोमेन पाने का सबसे तेज़ तरीका बाहरी स्रोतों में खोज करना है। सबसे अधिक इस्तेमाल किए जाने वाले **टूल** ये हैं (बेहतर परिणामों के लिए API कुंजियाँ कॉन्फ़िगर करें):
 
 
 - [**BBOT**](https://github.com/blacklanternsecurity/bbot)
@@ -336,9 +336,9 @@ vita -d tesla.com
 theHarvester -d tesla.com -b "anubis, baidu, bing, binaryedge, bingapi, bufferoverun, censys, certspotter, crtsh, dnsdumpster, duckduckgo, fullhunt, github-code, google, hackertarget, hunter, intelx, linkedin, linkedin_links, n45ht, omnisint, otx, pentesttools, projectdiscovery, qwant, rapiddns, rocketreach, securityTrails, spyse, sublist3r, threatcrowd, threatminer, trello, twitter, urlscan, virustotal, yahoo, zoomeye"
 ```
 
-**अन्य दिलचस्प टूल/API** भी हैं, जो सीधे तौर पर सबडोमेन खोजने में विशेषज्ञ न होने पर भी, सबडोमेन ढूँढ़ने में उपयोगी हो सकते हैं, जैसे:
+**अन्य दिलचस्प टूल/API** भी हैं, जो सीधे तौर पर सबडोमेन खोजने में विशेषज्ञ न होने पर भी उन्हें खोजने में उपयोगी हो सकते हैं, जैसे:
 
-- मुफ़्त API [**IP.THC.ORG**](https://ip.thc.org)
+- [**IP.THC.ORG**](https://ip.thc.org) मुफ़्त API
 
 ```bash
 curl https://ip.thc.org/tesla.com
@@ -350,7 +350,7 @@ curl https://ip.thc.org/tesla.com
 curl https://anubisdb.com/anubis/subdomains/tesla.com | jq -r ".[]"
 ```
 
-- मुफ़्त API [**RapidDNS**](https://rapiddns.io)
+- [**RapidDNS**](https://rapiddns.io) मुफ़्त API
 
 ```bash
 # Get Domains from rapiddns free API
@@ -381,7 +381,7 @@ crt tesla.com
 gau --subs tesla.com | cut -d "/" -f 3 | sort -u
 ```
 
-- [**SubDomainizer**](https://github.com/nsonaniya2010/SubDomainizer) **और** [**subscraper**](https://github.com/Cillian-Collins/subscraper): ये वेब को खंगालकर JS फ़ाइलें ढूँढ़ते हैं और उनसे सबडोमेन निकालते हैं।
+- [**SubDomainizer**](https://github.com/nsonaniya2010/SubDomainizer) **और** [**subscraper**](https://github.com/Cillian-Collins/subscraper): ये वेब पर JS फ़ाइलें खोजते हैं और उनमें से सबडोमेन निकालते हैं।
 
 ```bash
 # Get only subdomains from SubDomainizer
@@ -414,19 +414,19 @@ python3 censys-subdomain-finder.py tesla.com
 python3 DomainTrail.py -d example.com
 ```
 
-- [**SecurityTrails**](https://securitytrails.com/) मौजूदा DNS और सबडोमेन डेटा के लिए सीमित मुफ़्त API एक्सेस देता है; ऐतिहासिक DNS/IP डेटा के लिए सशुल्क योजना आवश्यक है।
+- [**SecurityTrails**](https://securitytrails.com/) मौजूदा DNS और सबडोमेन डेटा के लिए सीमित मुफ़्त API पहुँच प्रदान करता है; ऐतिहासिक DNS/IP डेटा के लिए सशुल्क योजना आवश्यक है।
 - [**chaos.projectdiscovery.io**](https://chaos.projectdiscovery.io/#/)
 - [**activedns.net**](https://activedns.net/)
 
-यह प्रोजेक्ट **बग-बाउंटी कार्यक्रमों से संबंधित सभी सबडोमेन मुफ़्त में** उपलब्ध कराता है। आप इस डेटा को [chaospy](https://github.com/Moaaz-0x/chaospy) का उपयोग करके भी देख सकते हैं, या इस प्रोजेक्ट द्वारा उपयोग किए गए स्कोप को भी [https://github.com/projectdiscovery/public-bugbounty-programs](https://github.com/projectdiscovery/public-bugbounty-programs) देख सकते हैं
+यह प्रोजेक्ट **बग-बाउंटी कार्यक्रमों से संबंधित सभी सबडोमेन मुफ़्त में उपलब्ध कराता है**। आप इस डेटा को [chaospy](https://github.com/Moaaz-0x/chaospy) का उपयोग करके भी प्राप्त कर सकते हैं, या इस प्रोजेक्ट द्वारा इस्तेमाल किए गए स्कोप तक भी पहुँच सकते हैं [https://github.com/projectdiscovery/public-bugbounty-programs](https://github.com/projectdiscovery/public-bugbounty-programs)
 
-आपको इनमें से कई टूल की **तुलना** यहाँ मिल सकती है: [https://blog.blacklanternsecurity.com/p/subdomain-enumeration-tool-face-off](https://blog.blacklanternsecurity.com/p/subdomain-enumeration-tool-face-off)
+आप इनमें से कई टूल की **तुलना** यहाँ पा सकते हैं: [https://blog.blacklanternsecurity.com/p/subdomain-enumeration-tool-face-off](https://blog.blacklanternsecurity.com/p/subdomain-enumeration-tool-face-off)
 
 ### <span class="translation-source-anchor" id="dns-brute-force"></span>**DNS ब्रूट फ़ोर्स**
 
-आइए, संभावित सबडोमेन नामों का इस्तेमाल करके DNS सर्वरों पर ब्रूट फ़ोर्स कर नए **सबडोमेन** खोजने की कोशिश करें।
+आइए, संभावित सबडोमेन नामों का उपयोग करके DNS सर्वरों पर ब्रूट फ़ोर्स करके नए **सबडोमेन** खोजने की कोशिश करें।
 
-इस काम के लिए आपको कुछ **आम सबडोमेन वर्डलिस्ट की ज़रूरत होगी, जैसे**:
+इसके लिए आपको कुछ **आम सबडोमेन शब्द-सूचियों की ज़रूरत होगी, जैसे**:
 
 - [https://gist.github.com/jhaddix/86a06c5dc309d08580a018c66354a056](https://gist.github.com/jhaddix/86a06c5dc309d08580a018c66354a056)
 - [https://wordlists-cdn.assetnote.io/data/manual/best-dns-wordlist.txt](https://wordlists-cdn.assetnote.io/data/manual/best-dns-wordlist.txt)
@@ -436,9 +436,9 @@ python3 DomainTrail.py -d example.com
 
 और अच्छे DNS रिज़ॉल्वर के IP भी। विश्वसनीय DNS रिज़ॉल्वर की सूची बनाने के लिए, आप [https://www.wirewiki.com/dns-servers/all.txt](https://www.wirewiki.com/dns-servers/all.txt) से रिज़ॉल्वर डाउनलोड कर सकते हैं और उन्हें फ़िल्टर करने के लिए [**dnsvalidator**](https://github.com/vortexau/dnsvalidator) का उपयोग कर सकते हैं। या आप इसका उपयोग कर सकते हैं: [https://raw.githubusercontent.com/trickest/resolvers/main/resolvers-trusted.txt](https://raw.githubusercontent.com/trickest/resolvers/main/resolvers-trusted.txt)
 
-DNS ब्रूट-फ़ोर्स के लिए सबसे ज़्यादा अनुशंसित टूल हैं:
+DNS ब्रूट-फ़ोर्स के लिए सबसे ज़्यादा सुझाए जाने वाले टूल हैं:
 
-- [**massdns**](https://github.com/blechschmidt/massdns): यह प्रभावी DNS ब्रूट-फ़ोर्स करने वाला पहला टूल था। यह बहुत तेज़ है, लेकिन इससे गलत सकारात्मक नतीजे मिलने की आशंका रहती है।
+- [**massdns**](https://github.com/blechschmidt/massdns): यह प्रभावी DNS ब्रूट-फ़ोर्स करने वाला पहला टूल था। यह बहुत तेज़ है, लेकिन इसमें गलत सकारात्मक परिणाम मिलने की आशंका रहती है।
 
 ```bash
 sed 's/$/.domain.com/' subdomains.txt > bf-subdomains.txt
@@ -446,13 +446,13 @@ sed 's/$/.domain.com/' subdomains.txt > bf-subdomains.txt
 grep -E "tesla.com. [0-9]+ IN A .+" /tmp/results.txt
 ```
 
-- [**gobuster**](https://github.com/OJ/gobuster): मेरी राय में यह केवल 1 रिज़ॉल्वर का उपयोग करता है
+- [**gobuster**](https://github.com/OJ/gobuster): मेरे विचार से यह केवल 1 रिज़ॉल्वर का उपयोग करता है।
 
 ```
 gobuster dns -d mysite.com -t 50 -w subdomains.txt
 ```
 
-- [**shuffledns**](https://github.com/projectdiscovery/shuffledns) `massdns` पर आधारित एक रैपर है, जिसे go में लिखा गया है। यह सक्रिय ब्रूट-फ़ोर्सिंग के ज़रिए मान्य सबडोमेन की गणना करने के साथ-साथ, वाइल्डकार्ड को संभालते हुए सबडोमेन रिज़ॉल्व करने और आसान इनपुट-आउटपुट सहायता भी देता है।
+- [**shuffledns**](https://github.com/projectdiscovery/shuffledns), `massdns` के चारों ओर बनाया गया, Go में लिखा एक रैपर है। यह सक्रिय ब्रूट-फ़ोर्सिंग के ज़रिए मान्य सबडोमेन की गणना करने के साथ-साथ, वाइल्डकार्ड हैंडलिंग और आसान इनपुट-आउटपुट सपोर्ट के साथ सबडोमेन को रिज़ॉल्व करने की सुविधा देता है।
 
 ```
 shuffledns -d example.com -list example-subdomains.txt -r resolvers.txt
@@ -464,55 +464,55 @@ shuffledns -d example.com -list example-subdomains.txt -r resolvers.txt
 puredns bruteforce all.txt domain.com
 ```
 
-- [**aiodnsbrute**](https://github.com/blark/aiodnsbrute) डोमेन नामों पर एसिंक्रोनस रूप से ब्रूट फ़ोर्स करने के लिए asyncio का उपयोग करता है।
+- [**aiodnsbrute**](https://github.com/blark/aiodnsbrute) डोमेन नामों को एसिंक्रोनस रूप से ब्रूट फ़ोर्स करने के लिए asyncio का उपयोग करता है।
 
 ```
 aiodnsbrute -r resolvers -w wordlist.txt -vv -t 1024 domain.com
 ```
 
-### <span class="translation-source-anchor" id="second-dns-brute-force-round"></span>DNS ब्रूट-फ़ोर्स का दूसरा दौर
+### <span class="translation-source-anchor" id="second-dns-brute-force-round"></span>DNS ब्रूट-फ़ोर्स का दूसरा चरण
 
-ओपन सोर्स और ब्रूट-फ़ोर्सिंग के ज़रिए सबडोमेन खोजने के बाद, आप और भी सबडोमेन खोजने की कोशिश के लिए मिले हुए सबडोमेन के रूपांतर बना सकते हैं। इस काम के लिए कई टूल उपयोगी हैं:
+ओपन सोर्स से सबडोमेन ढूँढ़ने और ब्रूट-फ़ोर्स करने के बाद, आप मिले हुए सबडोमेन में बदलाव करके और भी सबडोमेन ढूँढ़ने की कोशिश कर सकते हैं। इस काम के लिए कई टूल उपयोगी हैं:
 
-- [**dnsgen**](https://github.com/AlephNullSK/dnsgen)**:** दिए गए डोमेन और सबडोमेन से कई रूपांतर बनाता है।
+- [**dnsgen**](https://github.com/AlephNullSK/dnsgen)**:** डोमेन और सबडोमेन दिए जाने पर, यह उनके क्रमचय बनाता है।
 
 ```bash
 cat subdomains.txt | dnsgen -
 ```
 
-- [**goaltdns**](https://github.com/subfinder/goaltdns): दिए गए डोमेन और सबडोमेन से कई रूपांतर बनाता है।
-  - आप goaltdns के रूपांतरों की **वर्डलिस्ट** [**यहाँ**](https://github.com/subfinder/goaltdns/blob/master/words.txt) पा सकते हैं।
+- [**goaltdns**](https://github.com/subfinder/goaltdns): डोमेन और सबडोमेन दिए जाने पर, यह उनके क्रमचय बनाता है।
+  - आप goaltdns के क्रमचयों की **शब्द-सूची** [**यहाँ**](https://github.com/subfinder/goaltdns/blob/master/words.txt) पा सकते हैं।
 
 ```bash
 goaltdns -l subdomains.txt -w /tmp/words-permutations.txt -o /tmp/final-words-s3.txt
 ```
 
-- [**gotator**](https://github.com/Josue87/gotator)**:** दिए गए डोमेन और सबडोमेन से कई रूपांतर बनाता है। अगर रूपांतरों की फ़ाइल निर्दिष्ट नहीं की गई है, तो gotator अपनी फ़ाइल का उपयोग करेगा।
+- [**gotator**](https://github.com/Josue87/gotator)**:** डोमेन और सबडोमेन दिए जाने पर, यह उनके क्रमचय बनाता है। यदि क्रमचय वाली फ़ाइल निर्दिष्ट न की गई हो, तो gotator अपनी फ़ाइल का उपयोग करेगा।
 
 ```
 gotator -sub subdomains.txt -silent [-perm /tmp/words-permutations.txt]
 ```
 
-- [**altdns**](https://github.com/infosec-au/altdns): सबडोमेन के रूपांतर बनाने के अलावा, यह उन्हें रिज़ॉल्व करने की कोशिश भी कर सकता है (हालाँकि पहले बताए गए टूल का उपयोग करना बेहतर है)।
-  - आप altdns permutations **wordlist** [**यहाँ**](https://github.com/infosec-au/altdns/blob/master/words.txt) से प्राप्त कर सकते हैं।
+- [**altdns**](https://github.com/infosec-au/altdns): सबडोमेन के क्रमचय बनाने के अलावा, यह उन्हें रिज़ॉल्व करने की कोशिश भी कर सकता है (लेकिन ऊपर बताए गए टूल का उपयोग करना बेहतर है)।
+  - आप altdns permutations **शब्दसूची** [**यहाँ**](https://github.com/infosec-au/altdns/blob/master/words.txt) से प्राप्त कर सकते हैं।
 
 ```
 altdns -i subdomains.txt -w /tmp/words-permutations.txt -o /tmp/asd3
 ```
 
-- [**dmut**](https://github.com/bp0lr/dmut): सबडोमेन के permutations, mutations और बदलाव करने का एक अन्य टूल। यह परिणाम को brute force करेगा (यह DNS wild card का समर्थन नहीं करता)।
-  - आप dmut क्रमचय शब्दसूची [**यहाँ**](https://raw.githubusercontent.com/bp0lr/dmut/main/words.txt) प्राप्त कर सकते हैं।
+- [**dmut**](https://github.com/bp0lr/dmut): सबडोमेन के permutations, mutations और alterations करने का एक अन्य टूल। यह परिणाम को brute force करेगा (यह DNS wild card का समर्थन नहीं करता)।
+  - आप dmut permutations शब्दसूची [**यहाँ**](https://raw.githubusercontent.com/bp0lr/dmut/main/words.txt) से प्राप्त कर सकते हैं।
 
 ```bash
 cat subdomains.txt | dmut -d /tmp/words-permutations.txt -w 100 \
     --dns-errorLimit 10 --use-pb --verbose -s /tmp/resolvers-trusted.txt
 ```
 
-- [**alterx**](https://github.com/projectdiscovery/alterx)**:** किसी डोमेन के आधार पर, यह बताए गए पैटर्न के अनुसार **नए संभावित सबडोमेन नाम बनाता है** , ताकि अधिक सबडोमेन खोजे जा सकें।
+- [**alterx**](https://github.com/projectdiscovery/alterx)**:** किसी डोमेन के आधार पर, यह अधिक सबडोमेन खोजने के लिए बताए गए पैटर्न के आधार पर **संभावित नए सबडोमेन नाम बनाता है**।
 
 #### <span class="translation-source-anchor" id="smart-permutations-generation"></span>स्मार्ट permutations जनरेशन
 
-- [**regulator**](https://github.com/cramppet/regulator): खोजे गए सबडोमेन से regex-जैसे पैटर्न सीखता है और रिज़ॉल्व करने के लिए संभावित नाम बनाता है।<sup>[[8]](#references)</sup>
+- [**regulator**](https://github.com/cramppet/regulator): खोजे गए सबडोमेन से regex-जैसे पैटर्न सीखता है और resolve करने के लिए संभावित नाम बनाता है।<sup>[[8]](#references)</sup>
 
 ```bash
 python3 main.py adobe.com adobe adobe.rules
@@ -520,29 +520,29 @@ make_brute_list.sh adobe.rules adobe.brute
 puredns resolve adobe.brute --write adobe.valid
 ```
 
-- [**subzuf**](https://github.com/elceef/subzuf)**:** _subzuf_ एक सबडोमेन brute-force फ़ज़र है, जो बेहद सरल लेकिन प्रभावी DNS response-निर्देशित एल्गोरिदम के साथ काम करता है। यह दिए गए इनपुट डेटा के सेट—जैसे अनुकूलित wordlist या ऐतिहासिक DNS/TLS रिकॉर्ड—का उपयोग करके सटीक रूप से अधिक संबंधित डोमेन नाम बनाता है और DNS स्कैन के दौरान जुटाई गई जानकारी के आधार पर उन्हें लूप में और विस्तार देता है।
+- [**subzuf**](https://github.com/elceef/subzuf)**:** _subzuf_ एक सबडोमेन brute-force फ़ज़र है, जिसमें बेहद सरल, लेकिन प्रभावी DNS response-आधारित एल्गोरिदम शामिल है। यह उपलब्ध कराए गए इनपुट डेटा—जैसे अनुकूलित शब्दसूची या ऐतिहासिक DNS/TLS रिकॉर्ड—का उपयोग करके संबंधित डोमेन नामों को सटीकता से तैयार करता है और DNS स्कैन के दौरान जुटाई गई जानकारी के आधार पर उन्हें बार-बार और विस्तारित करता है।
 
 ```
 echo www | subzuf facebook.com
 ```
 
-### <span class="translation-source-anchor" id="subdomain-discovery-workflow"></span>**सबडोमेन खोज वर्कफ़्लो**
+### <span class="translation-source-anchor" id="subdomain-discovery-workflow"></span>**सबडोमेन खोज कार्यप्रवाह**
 
-Trickest वर्कफ़्लो के उदाहरण दोहराए जा सकने वाले सबडोमेन एन्यूमरेशन के लिए OSINT, DNS brute force और permutation चरणों को जोड़ते हैं।<sup>[[9]](#references)[[10]](#references)</sup>
+Trickest कार्यप्रवाह के उदाहरण, दोहराई जा सकने वाली सबडोमेन गणना के लिए OSINT, DNS brute force और permutation चरणों को मिलाते हैं।<sup>[[9]](#references)[[10]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="vhosts--virtual-hosts"></span>**VHosts / वर्चुअल होस्ट**
 
-अगर आपको ऐसा IP पता मिला है जिसमें सबडोमेन से संबंधित **एक या कई वेब पेज** हैं, तो आप **OSINT स्रोतों** में किसी IP के डोमेन देखकर या उस IP में **VHost डोमेन नामों को brute-force करके** **उस IP पर मौजूद वेबसाइटों वाले अन्य सबडोमेन खोजने** की कोशिश कर सकते हैं।
+अगर आपको ऐसा IP पता मिला है जिसमें सबडोमेन से संबंधित **एक या कई वेब पेज** हैं, तो आप **OSINT स्रोतों** में IP के डोमेन खोजकर या उस IP में **VHost डोमेन नामों को brute-force करके**, **उस IP पर वेब वाले अन्य सबडोमेन खोजने** की कोशिश कर सकते हैं।
 
 #### OSINT
 
-आप [**HostHunter**](https://github.com/SpiderLabs/HostHunter) **या अन्य APIs** का उपयोग करके IP में कुछ **VHosts खोज सकते हैं**।
+आप [**HostHunter**](https://github.com/SpiderLabs/HostHunter) **या अन्य API** का इस्तेमाल करके **IP में कुछ VHosts खोज सकते हैं**।
 
 **ब्रूट फ़ोर्स**
 
-अगर आपको संदेह है कि कोई सबडोमेन वेब सर्वर में छिपा हो सकता है, तो आप उसे brute force करने की कोशिश कर सकते हैं:
+अगर आपको संदेह है कि किसी वेब सर्वर में कोई सबडोमेन छिपा हो सकता है, तो आप उसे brute force करने की कोशिश कर सकते हैं:
 
-नाम-आधारित vhosts के लिए, `Host` हेडर को fuzz करें और डिफ़ॉल्ट प्रतिक्रिया को फ़िल्टर करने के लिए ffuf के auto-calibration का उपयोग करें।<sup>[[2]](#references)</sup>
+नाम-आधारित vhost के लिए, `Host` हेडर को fuzz करें और डिफ़ॉल्ट response को फ़िल्टर करने के लिए ffuf के auto-calibration का उपयोग करें।<sup>[[2]](#references)</sup>
 
 ```bash
 ffuf -u http://10.10.10.10 -H "Host: FUZZ.example.com" \
@@ -566,9 +566,9 @@ VHostScan -t example.com
 > [!TIP]
 > इस तकनीक से आप आंतरिक/छिपे हुए endpoints तक पहुँच भी सकते हैं।
 
-### <span class="translation-source-anchor" id="cors-brute-force"></span>**CORS पर ब्रूट फ़ोर्स हमला**
+### <span class="translation-source-anchor" id="cors-brute-force"></span>**CORS बलपूर्वक हमला**
 
-कभी-कभी आपको ऐसे पेज मिलेंगे जो केवल तभी _**Access-Control-Allow-Origin**_ हेडर लौटाते हैं, जब _**Origin**_ हेडर में कोई मान्य डोमेन/सबडोमेन सेट हो। ऐसी स्थितियों में, आप इस व्यवहार का दुरुपयोग करके नए **सबडोमेन** **खोज** सकते हैं।
+कभी-कभी आपको ऐसे पेज मिलेंगे जो _**Origin**_ हेडर में मान्य डोमेन/सबडोमेन सेट किए जाने पर ही _**Access-Control-Allow-Origin**_ हेडर लौटाते हैं। ऐसी स्थितियों में, आप इस व्यवहार का दुरुपयोग करके नए **सबडोमेन** **खोज** सकते हैं।
 
 ```bash
 ffuf -w subdomains-top1million-5000.txt -u http://10.10.10.208 -H 'Origin: http://FUZZ.crossfit.htb' -mr "Access-Control-Allow-Origin" -ignore-body
@@ -576,48 +576,48 @@ ffuf -w subdomains-top1million-5000.txt -u http://10.10.10.208 -H 'Origin: http:
 
 ### <span class="translation-source-anchor" id="buckets-brute-force"></span>**बकेट Brute Force**
 
-**सबडोमेन** ढूँढ़ते समय ध्यान दें कि क्या वे किसी भी प्रकार के **बकेट** की ओर **इशारा** कर रहे हैं, और ऐसा होने पर [**अनुमतियाँ जाँचें**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)**।**\
-इसके अलावा, चूँकि इस बिंदु पर आपको दायरे के सभी डोमेन पता होंगे, संभावित बकेट नामों पर [**ब्रूट फोर्स करें और अनुमतियाँ जाँचें**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)।
+**सबडोमेन** खोजते समय यह देखना न भूलें कि क्या वे किसी तरह के **बकेट** की ओर **इशारा** कर रहे हैं, और ऐसा होने पर [**अनुमतियाँ जाँचें**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)**।**\
+इसके अलावा, चूँकि इस समय तक आपको दायरे के सभी डोमेन पता चल चुके होंगे, संभावित बकेट नामों पर [**ब्रूट फोर्स करके अनुमतियाँ जाँचें**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)।
 
 ### <span class="translation-source-anchor" id="monitorization"></span>**निगरानी**
 
-आप **निगरानी** करके पता लगा सकते हैं कि किसी डोमेन के **नए सबडोमेन** बनाए गए हैं या नहीं। [**sublert** ](https://github.com/yassineaboukir/sublert/blob/master/sublert.py)के ज़रिए **सर्टिफ़िकेट ट्रांसपेरेंसी** लॉग की निगरानी करें।
+आप **निगरानी** करके पता लगा सकते हैं कि किसी डोमेन के **नए सबडोमेन** बनाए गए हैं या नहीं—**सर्टिफ़िकेट ट्रांसपेरेंसी** लॉग की निगरानी करके, जैसा [**sublert** ](https://github.com/yassineaboukir/sublert/blob/master/sublert.py)करता है।
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-2"></span>**कमज़ोरियों की तलाश**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-2"></span>**कमज़ोरियाँ खोजना**
 
 संभावित [**सबडोमेन टेकओवर**](../../pentesting-web/domain-subdomain-takeover.md#subdomain-takeover) की जाँच करें।\
-अगर **सबडोमेन** किसी **S3 बकेट** की ओर इंगित करता है, तो [**अनुमतियाँ जाँचें**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)।
+अगर **सबडोमेन** किसी **S3 बकेट** की ओर इंगित कर रहा है, तो [**अनुमतियाँ जाँचें**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)।
 
-अगर आपको ऐसा कोई **सबडोमेन मिलता है जिसका IP अलग** है उन IP से जिन्हें आपने एसेट डिस्कवरी में पहले ही पाया है, तो आपको **बुनियादी कमज़ोरी स्कैन** (Nessus या OpenVAS का इस्तेमाल करके) और [**पोर्ट स्कैन**](../pentesting-network/index.html#discovering-hosts-from-the-outside) **nmap/masscan/shodan** के साथ करना चाहिए। चल रही सेवाओं के आधार पर, आप **इस किताब में उन पर "हमला" करने के कुछ तरीके** पा सकते हैं।\
-_ध्यान दें कि कभी-कभी सबडोमेन ऐसे IP पर होस्ट होता है जो क्लाइंट के नियंत्रण में नहीं होता, इसलिए वह दायरे में नहीं आता। सावधान रहें।_
+अगर आपको ऐसा कोई **सबडोमेन मिलता है जिसका IP अलग है** उन IP से जो आपको एसेट डिस्कवरी में पहले ही मिले हैं, तो आपको **कमज़ोरियों का बुनियादी स्कैन** (Nessus या OpenVAS का इस्तेमाल करके) और [**पोर्ट स्कैन**](../pentesting-network/index.html#discovering-hosts-from-the-outside) (**nmap/masscan/shodan** से) करना चाहिए। चल रही सेवाओं के आधार पर, आप **इस किताब में उन पर "हमला" करने की कुछ तरकीबें** पा सकते हैं।\
+_ध्यान दें कि कभी-कभी सबडोमेन ऐसे IP पर होस्ट किया जाता है जो क्लाइंट के नियंत्रण में नहीं होता, इसलिए वह दायरे में नहीं आता। सावधान रहें।_
 
 ## <span class="translation-source-anchor" id="ips"></span>IP
 
-शुरुआती चरणों में आपने शायद **कुछ IP रेंज, डोमेन और सबडोमेन खोजे होंगे**।\
+शुरुआती चरणों में आपको शायद **कुछ IP रेंज, डोमेन और सबडोमेन मिले होंगे**।\
 अब **उन रेंज के सभी IP इकट्ठा करने** और **डोमेन/सबडोमेन के लिए DNS क्वेरी करने** का समय है।
 
-निम्नलिखित जैसी सेवाओं का उपयोग करके, आप **डोमेन और सबडोमेन द्वारा पहले इस्तेमाल किए गए IP** भी खोज सकते हैं। ये IP अब भी क्लाइंट के स्वामित्व में हो सकते हैं (और आपको [**CloudFlare बायपास**](../../network-services-pentesting/pentesting-web/uncovering-cloudflare.md) खोजने में मदद कर सकते हैं)।
+नीचे दी गई सेवाओं का इस्तेमाल करके आप **डोमेन और सबडोमेन द्वारा पहले इस्तेमाल किए गए IP** भी खोज सकते हैं। ये IP अब भी क्लाइंट के स्वामित्व में हो सकते हैं (और आपको [**CloudFlare बायपास**](../../network-services-pentesting/pentesting-web/uncovering-cloudflare.md) खोजने में मदद कर सकते हैं)।
 
 - [**SecurityTrails**](https://securitytrails.com/) (ऐतिहासिक DNS/IP डेटा के लिए सशुल्क प्लान आवश्यक है)
 
-किसी खास IP पते की ओर इंगित करने वाले डोमेन भी [**hakip2host**](https://github.com/hakluke/hakip2host) टूल या [**NetAPI**](https://netapi.com/lookup-ip/) जैसी ऑनलाइन रिवर्स IP लुकअप सेवा से जाँच सकते हैं।
+किसी खास IP पते की ओर इंगित करने वाले डोमेन देखने के लिए आप [**hakip2host**](https://github.com/hakluke/hakip2host) टूल या [**NetAPI**](https://netapi.com/lookup-ip/) जैसी ऑनलाइन रिवर्स IP लुकअप सेवा का इस्तेमाल कर सकते हैं।
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-3"></span>**कमज़ोरियों की तलाश**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-3"></span>**कमज़ोरियाँ खोजना**
 
-**CDN से संबंधित न होने वाले सभी IP का पोर्ट स्कैन करें** (क्योंकि वहाँ आपको शायद कुछ दिलचस्प नहीं मिलेगा)। खोजी गई चल रही सेवाओं में आपको **कमज़ोरियाँ मिल सकती हैं**।
+**CDN से संबंधित न होने वाले सभी IP का पोर्ट स्कैन करें** (क्योंकि वहाँ कुछ दिलचस्प मिलने की संभावना बहुत कम है)। खोजी गई चल रही सेवाओं में आपको **कमज़ोरियाँ मिल सकती हैं**।
 
-**होस्ट स्कैन करने के तरीके के बारे में** **एक** [**गाइड**](../pentesting-network/index.html) ढूँढ़ें।
+होस्ट स्कैन करने के तरीके के बारे में **एक** [**गाइड**](../pentesting-network/index.html) **ढूँढ़ें।**
 
 ## <span class="translation-source-anchor" id="web-servers-hunting"></span>वेब सर्वरों की खोज
 
-> हमने सभी कंपनियाँ और उनकी एसेट खोज ली हैं और हमें दायरे के IP रेंज, डोमेन और सबडोमेन पता हैं। अब वेब सर्वर खोजने का समय है।
+> हमने सभी कंपनियों और उनकी एसेट का पता लगा लिया है और हमें दायरे में आने वाली IP रेंज, डोमेन और सबडोमेन पता हैं। अब वेब सर्वर खोजने का समय है।
 
-पिछले चरणों में आपने शायद पहले ही **खोजे गए IP और डोमेन की टोही** कर ली होगी, इसलिए संभव है कि आपको **सभी संभावित वेब सर्वर पहले ही मिल गए हों**। लेकिन अगर ऐसा नहीं हुआ है, तो अब हम दायरे के भीतर वेब सर्वर खोजने के कुछ **तेज़ तरीके** देखेंगे।
+पिछले चरणों में आपने शायद **खोजे गए IP और डोमेन की रिकॉन** पहले ही कर ली होगी, इसलिए संभव है कि आपको **सभी संभावित वेब सर्वर पहले ही मिल गए हों**। लेकिन अगर ऐसा नहीं हुआ है, तो अब हम दायरे में वेब सर्वर खोजने की कुछ **तेज़ तरकीबें** देखेंगे।
 
-ध्यान दें कि यह **वेब ऐप्स की खोज पर केंद्रित** होगा, इसलिए आपको **कमज़ोरी स्कैन** और **पोर्ट स्कैनिंग** भी करनी चाहिए (**अगर दायरे के नियमों में इसकी अनुमति हो** )।
+कृपया ध्यान दें कि यह **वेब ऐप खोजने पर केंद्रित** है, इसलिए आपको **कमज़ोरी स्कैन** और **पोर्ट स्कैनिंग** भी करनी चाहिए (यदि दायरे के तहत इसकी **अनुमति हो** )।
 
-**वेब** सर्वरों से संबंधित **खुले पोर्ट** खोजने का एक **तेज़ तरीका** यहाँ [**masscan उपलब्ध है** ](../pentesting-network/index.html#http-port-discovery)।\
-वेब सर्वरों को खोजने के लिए एक और आसान टूल है [**httprobe**](https://github.com/tomnomnom/httprobe)**,** [**fprobe**](https://github.com/theblackturtle/fprobe) और [**httpx**](https://github.com/projectdiscovery/httpx)। आप बस डोमेन की एक सूची देते हैं और यह पोर्ट 80 (http) और 443 (https) से कनेक्ट करने की कोशिश करेगा। इसके अतिरिक्त, आप अन्य पोर्ट आज़माने का निर्देश दे सकते हैं:
+**तेज़ तरीका** खोजने का कि **कौन से पोर्ट खुले हैं** , जो **वेब** सर्वरों से संबंधित हैं, का उपयोग करके [**तेज़ तरीका यहाँ मिल सकता है** ](../pentesting-network/index.html#http-port-discovery)।\
+वेब सर्वर खोजने के लिए एक और उपयोगी टूल है [**httprobe**](https://github.com/tomnomnom/httprobe)**,** [**fprobe**](https://github.com/theblackturtle/fprobe) और [**httpx**](https://github.com/projectdiscovery/httpx)। आप बस डोमेन की एक सूची देते हैं और यह पोर्ट 80 (http) और 443 (https) से कनेक्ट करने की कोशिश करेगा। इसके अलावा, आप अन्य पोर्ट आज़माने का संकेत दे सकते हैं:
 
 ```bash
 cat /tmp/domains.txt | httprobe #Test all domains inside the file for port 80 and 443
@@ -626,35 +626,35 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 
 ### <span class="translation-source-anchor" id="screenshots"></span>**स्क्रीनशॉट**
 
-अब जब आपने दायरे में मौजूद **सभी वेब सर्वरों** (कंपनी के **IP** और सभी **डोमेन** तथा **सबडोमेन** में से) का पता लगा लिया है, तो शायद आपको **समझ नहीं आ रहा होगा कि शुरुआत कहाँ से करें**। तो इसे आसान बनाते हैं और सबसे पहले उन सभी के स्क्रीनशॉट लेते हैं। सिर्फ़ **नज़र डालने** से ही **मुख्य पृष्ठ** पर आपको ऐसे **अजीब** एंडपॉइंट मिल सकते हैं जिनके **अधिक** **असुरक्षित होने की संभावना** है।
+अब जब आपने दायरे में मौजूद **सभी वेब सर्वर** (कंपनी के **IP** और सभी **डोमेन** तथा **सबडोमेन** में से) खोज लिए हैं, तो शायद आपको **पता नहीं है कि शुरुआत कहाँ से करें**। तो, इसे आसान बनाते हैं और बस उन सभी के स्क्रीनशॉट लेकर शुरुआत करते हैं। सिर्फ **मुख्य पृष्ठ** पर **नज़र डालकर** आप ऐसे **अजीब** एंडपॉइंट ढूँढ़ सकते हैं जिनके **असुरक्षित** होने की **ज़्यादा संभावना** है।
 
-इस विचार को आज़माने के लिए आप [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), [**Gowitness**](https://github.com/sensepost/gowitness) या [**webscreenshot**](https://github.com/maaaaz/webscreenshot)**।**
+प्रस्तावित विचार को लागू करने के लिए आप [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), [**Gowitness**](https://github.com/sensepost/gowitness) या [**webscreenshot**](https://github.com/maaaaz/webscreenshot)**।**
 
-इसके अलावा, आप [**eyeballer**](https://github.com/BishopFox/eyeballer) का इस्तेमाल करके सभी **स्क्रीनशॉट** की जाँच करवा सकते हैं, ताकि यह बता सके कि **किनमें कमज़ोरियाँ होने की संभावना है** और किनमें नहीं।
+इसके अलावा, आप [**eyeballer**](https://github.com/BishopFox/eyeballer) का उपयोग करके सभी **स्क्रीनशॉट** की जाँच करवा सकते हैं, ताकि यह बता सके कि **किनमें कमज़ोरियाँ होने की संभावना है** और किनमें नहीं।
 
 ## <span class="translation-source-anchor" id="public-cloud-assets"></span>पब्लिक क्लाउड एसेट
 
-किसी कंपनी से जुड़े संभावित क्लाउड एसेट खोजने के लिए आपको **उस कंपनी की पहचान करने वाले कीवर्ड की सूची से शुरुआत करनी चाहिए**। उदाहरण के लिए, किसी क्रिप्टो कंपनी के लिए आप ऐसे शब्द इस्तेमाल कर सकते हैं: `"crypto", "wallet", "dao", "<domain_name>", <"subdomain_names">`।
+किसी कंपनी से संबंधित संभावित क्लाउड एसेट खोजने के लिए आपको **उस कंपनी की पहचान करने वाले कीवर्ड की सूची से शुरुआत करनी चाहिए**। उदाहरण के लिए, किसी क्रिप्टो कंपनी के लिए आप इस तरह के शब्द इस्तेमाल कर सकते हैं: `"crypto", "wallet", "dao", "<domain_name>", <"subdomain_names">`।
 
-आपको **बकेट में इस्तेमाल होने वाले आम शब्दों** की वर्डलिस्ट भी चाहिए होंगी:
+आपको **बकेट में इस्तेमाल होने वाले आम शब्दों** की वर्डलिस्ट भी चाहिए होगी:
 
 - [https://raw.githubusercontent.com/cujanovic/goaltdns/master/words.txt](https://raw.githubusercontent.com/cujanovic/goaltdns/master/words.txt)
 - [https://raw.githubusercontent.com/infosec-au/altdns/master/words.txt](https://raw.githubusercontent.com/infosec-au/altdns/master/words.txt)
 - [https://raw.githubusercontent.com/jordanpotti/AWSBucketDump/master/BucketNames.txt](https://raw.githubusercontent.com/jordanpotti/AWSBucketDump/master/BucketNames.txt)
 
-फिर, इन शब्दों से आपको **संयोजन** बनाने चाहिए (ज़्यादा जानकारी के लिए [**दूसरा चरण: DNS ब्रूट-फोर्स**](#second-dns-bruteforce-round) देखें)।
+फिर, उन शब्दों से आपको **क्रमचय** बनाने चाहिए (अधिक जानकारी के लिए [**DNS की दूसरी चरण की ब्रूट-फोर्सिंग**](#second-dns-bruteforce-round) देखें)।
 
-बनी हुई वर्डलिस्ट के साथ आप [**cloud_enum**](https://github.com/initstring/cloud_enum)**,** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**,** [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **या** [**S3Scanner**](https://github.com/sa7mon/S3Scanner)**।**
+बनी हुई वर्डलिस्ट के साथ आप [**cloud_enum**](https://github.com/initstring/cloud_enum)**,** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**,** जैसे टूल इस्तेमाल कर सकते हैं [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **या** [**S3Scanner**](https://github.com/sa7mon/S3Scanner)**।**
 
-याद रखें कि क्लाउड एसेट खोजते समय आपको **AWS में सिर्फ़ बकेट ही नहीं, दूसरी चीज़ें भी तलाशनी चाहिए**।
+याद रखें कि क्लाउड एसेट खोजते समय आपको **AWS में सिर्फ़ बकेट ही नहीं, बल्कि अन्य चीज़ें भी खोजनी चाहिए**।
 
 ### <span class="translation-source-anchor" id="looking-for-vulnerabilities-4"></span>**कमज़ोरियों की तलाश**
 
-अगर आपको **खुले बकेट या उजागर किए गए क्लाउड फ़ंक्शन** जैसी चीज़ें मिलें, तो आपको **उन तक पहुँचकर** यह देखना चाहिए कि वे क्या उपलब्ध कराते हैं और क्या आप उनका दुरुपयोग कर सकते हैं।
+अगर आपको **खुले बकेट या उजागर क्लाउड फ़ंक्शन** जैसी चीज़ें मिलती हैं, तो आपको **उन तक पहुँचकर** देखना चाहिए कि वे क्या उपलब्ध कराते हैं और क्या आप उनका दुरुपयोग कर सकते हैं।
 
 ## <span class="translation-source-anchor" id="emails"></span>ईमेल
 
-दायरे में मौजूद **डोमेन** और **सबडोमेन** से आपके पास **ईमेल खोजना शुरू करने के लिए ज़रूरी सब कुछ** है। कंपनी के ईमेल खोजने के लिए मेरे लिए ये **API** और **टूल** सबसे अच्छे साबित हुए हैं:
+दायरे में मौजूद **डोमेन** और **सबडोमेन** के साथ, आपके पास मूल रूप से **ईमेल खोजना शुरू करने के लिए ज़रूरी सब कुछ** है। ये वे **API** और **टूल** हैं जो किसी कंपनी के ईमेल ढूँढ़ने में मेरे लिए सबसे कारगर रहे हैं:
 
 - [**theHarvester**](https://github.com/laramies/theHarvester) - API के साथ
 - [**https://hunter.io/**](https://hunter.io/) का API (मुफ़्त संस्करण)
@@ -663,84 +663,84 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 
 ### <span class="translation-source-anchor" id="looking-for-vulnerabilities-5"></span>**कमज़ोरियों की तलाश**
 
-बाद में **वेब लॉगिन और प्रमाणीकरण सेवाओं (जैसे SSH) पर ब्रूट-फ़ोर्स हमले करने** के लिए ईमेल काम आएंगे। **फ़िशिंग हमलों** के लिए भी इनकी ज़रूरत होती है। इसके अलावा, ये API आपको ईमेल के पीछे मौजूद व्यक्ति के बारे में और भी **जानकारी** देंगे, जो फ़िशिंग अभियान के लिए उपयोगी है।
+ईमेल बाद में **वेब लॉगिन और प्रमाणीकरण सेवाओं (जैसे SSH) पर ब्रूट-फोर्स हमले** करने में काम आएँगे। साथ ही, इनकी ज़रूरत **फ़िशिंग** के लिए भी होती है। इसके अलावा, ये API आपको ईमेल के पीछे मौजूद व्यक्ति के बारे में और भी **जानकारी** देंगे, जो फ़िशिंग अभियान के लिए उपयोगी है।
 
 ## <span class="translation-source-anchor" id="credential-leaks"></span>क्रेडेंशियल लीक
 
-**डोमेन,** **सबडोमेन** और **ईमेल** की मदद से आप उन ईमेल से जुड़े ऐसे क्रेडेंशियल खोजना शुरू कर सकते हैं जो पहले लीक हुए हैं:
+**डोमेन,** **सबडोमेन** और **ईमेल** की मदद से आप उन ईमेल से जुड़े ऐसे क्रेडेंशियल ढूँढ़ना शुरू कर सकते हैं जो पहले लीक हुए थे:
 
 - [https://leak-lookup.com](https://leak-lookup.com/account/login)
 - [https://www.dehashed.com/](https://www.dehashed.com/)
 
 ### <span class="translation-source-anchor" id="looking-for-vulnerabilities-6"></span>**कमज़ोरियों की तलाश**
 
-अगर आपको **मान्य लीक हुए** क्रेडेंशियल मिलते हैं, तो यह बहुत आसान जीत है।
+अगर आपको **सही और लीक हुए** क्रेडेंशियल मिलते हैं, तो यह बहुत आसान सफलता है।
 
 ## <span class="translation-source-anchor" id="secrets-leaks"></span>सीक्रेट लीक
 
-क्रेडेंशियल लीक कंपनियों के उन हैक से जुड़े होते हैं जिनमें **संवेदनशील जानकारी लीक करके बेची गई** थी। हालाँकि, कंपनियाँ **अन्य लीक** से भी प्रभावित हो सकती हैं, जिनकी जानकारी उन डेटाबेस में नहीं होती:
+क्रेडेंशियल लीक उन कंपनियों के हैक से जुड़े होते हैं जहाँ **संवेदनशील जानकारी लीक करके बेची गई** थी। हालाँकि, कंपनियाँ **अन्य लीक** से भी प्रभावित हो सकती हैं जिनकी जानकारी उन डेटाबेस में नहीं है:
 
 ### <span class="translation-source-anchor" id="github-leaks"></span>GitHub लीक
 
-क्रेडेंशियल और API, **कंपनी** के **सार्वजनिक रिपॉज़िटरी** या उस कंपनी में काम करने वाले **उपयोगकर्ताओं** के रिपॉज़िटरी में लीक हो सकते हैं।\
-आप **Leakos** [**टूल**](https://github.com/carlospolop/Leakos) का उपयोग करके किसी **संगठन** और उसके **डेवलपर्स** के सभी **सार्वजनिक रिपॉज़िटरी** **डाउनलोड** कर सकते हैं और उन पर [**gitleaks**](https://github.com/gitleaks/gitleaks) अपने आप चला सकते हैं।
+क्रेडेंशियल और API **सार्वजनिक रिपॉज़िटरी** में लीक हो सकते हैं—यह **कंपनी** की हों या उस कंपनी में काम करने वाले **उपयोगकर्ताओं** की।\
+आप **टूल** [**Leakos**](https://github.com/carlospolop/Leakos) का इस्तेमाल करके किसी **संगठन** और उसके **डेवलपर्स** के सभी **सार्वजनिक रिपो** **डाउनलोड** कर सकते हैं और उन पर [**gitleaks**](https://github.com/gitleaks/gitleaks) अपने आप चला सकते हैं।
 
-**Leakos** का उपयोग उसे दिए गए **URL** के **टेक्स्ट** पर भी **gitleaks** चलाने के लिए किया जा सकता है, क्योंकि कभी-कभी **वेब पेजों में भी सीक्रेट होते हैं**।
+**Leakos** का इस्तेमाल दिए गए **URL** से प्राप्त सभी **पाठ** पर **gitleaks** चलाने के लिए भी किया जा सकता है, क्योंकि कभी-कभी **वेब पेजों में भी सीक्रेट होते हैं**।
 
-#### <span class="translation-source-anchor" id="github-dorks"></span>GitHub डॉर्क्स
+#### <span class="translation-source-anchor" id="github-dorks"></span>GitHub डॉर्क
 
-संगठन में खोजने के लिए संभावित **GitHub डॉर्क्स** देखने हेतु [GitHub dorks और leaks पेज](github-leaked-secrets.md) देखें।
+संगठन में खोजने के लिए संभावित **GitHub डॉर्क** देखने हेतु [GitHub डॉर्क और लीक पेज](github-leaked-secrets.md) देखें।
 
-### <span class="translation-source-anchor" id="pastes-leaks"></span>पेस्ट साइटों पर लीक
+### <span class="translation-source-anchor" id="pastes-leaks"></span>पेस्ट लीक
 
-कभी-कभी हमलावर या सिर्फ़ कर्मचारी **कंपनी की सामग्री किसी पेस्ट साइट पर प्रकाशित कर देते हैं**। इसमें **संवेदनशील जानकारी** हो भी सकती है और नहीं भी, लेकिन इसे खोजना बहुत उपयोगी है।\
-एक ही समय में 80 से अधिक पेस्ट साइटों पर खोज करने के लिए आप [**Pastos**](https://github.com/carlospolop/Pastos) टूल का उपयोग कर सकते हैं।
+कभी-कभी हमलावर या कर्मचारी बस **कंपनी की सामग्री किसी पेस्ट साइट पर प्रकाशित** कर देते हैं। इसमें **संवेदनशील जानकारी** हो भी सकती है और नहीं भी, लेकिन इसे खोजना बहुत दिलचस्प है।\
+आप एक ही समय में 80 से अधिक पेस्ट साइटों पर खोजने के लिए [**Pastos**](https://github.com/carlospolop/Pastos) टूल का इस्तेमाल कर सकते हैं।
 
 ### <span class="translation-source-anchor" id="google-dorks"></span>Google डॉर्क्स
 
-पुराने लेकिन असरदार Google डॉर्क्स, **ऐसी उजागर जानकारी खोजने के लिए हमेशा उपयोगी होते हैं जो वहाँ नहीं होनी चाहिए**। एकमात्र समस्या यह है कि [**google-hacking-database**](https://www.exploit-db.com/google-hacking-database) में कई **हज़ार** संभावित क्वेरीज़ हैं, जिन्हें आप मैन्युअल रूप से नहीं चला सकते। इसलिए, आप अपने पसंदीदा 10 चुन सकते हैं या उन सभी को **चलाने के लिए** [**Gorks**](https://github.com/carlospolop/Gorks) **जैसे किसी टूल का** इस्तेमाल कर सकते हैं।
+पुराने लेकिन भरोसेमंद Google dorks हमेशा **ऐसी उजागर जानकारी ढूँढ़ने में काम आते हैं जो वहाँ नहीं होनी चाहिए**। एकमात्र समस्या यह है कि [**google-hacking-database**](https://www.exploit-db.com/google-hacking-database) में **हज़ारों** संभावित क्वेरी हैं, जिन्हें आप मैन्युअल रूप से नहीं चला सकते। इसलिए, आप अपने पसंदीदा 10 चुन सकते हैं या **ऐसे किसी टूल** [**Gorks**](https://github.com/carlospolop/Gorks) का इस्तेमाल **उन सभी को चलाने के लिए** कर सकते हैं।
 
 _ध्यान दें कि जो टूल नियमित Google ब्राउज़र का उपयोग करके पूरा डेटाबेस चलाने की कोशिश करते हैं, वे कभी खत्म नहीं होंगे, क्योंकि Google आपको बहुत जल्द ब्लॉक कर देगा।_
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-7"></span>**कमज़ोरियों की तलाश**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-7"></span>**कमज़ोरियाँ ढूँढ़ना**
 
-अगर आपको **मान्य लीक हुए** क्रेडेंशियल या API टोकन मिलते हैं, तो यह बहुत आसान सफलता है।
+अगर आपको **मान्य लीक हुए** क्रेडेंशियल या API टोकन मिलते हैं, तो यह बहुत आसानी से मिलने वाली सफलता है।
 
 ## <span class="translation-source-anchor" id="public-code-vulnerabilities"></span>सार्वजनिक कोड की कमज़ोरियाँ
 
-अगर आपको पता चलता है कि कंपनी के पास **ओपन-सोर्स कोड** है, तो आप उसका **विश्लेषण** कर सकते हैं और उसमें **कमज़ोरियाँ** खोज सकते हैं।
+अगर आपको पता चलता है कि कंपनी के पास **ओपन-सोर्स कोड** है, तो आप उसका **विश्लेषण** कर सकते हैं और उसमें **कमज़ोरियाँ** ढूँढ़ सकते हैं।
 
-**भाषा के आधार पर** , आप अलग-अलग **टूल** इस्तेमाल कर सकते हैं; [सोर्स-कोड समीक्षा टूल की](../../network-services-pentesting/pentesting-web/code-review-tools.md) सूची देखें।
+**भाषा के आधार पर** अलग-अलग **टूल** उपलब्ध हैं; [सोर्स-कोड समीक्षा टूल](../../network-services-pentesting/pentesting-web/code-review-tools.md) की सूची देखें।
 
-कुछ मुफ़्त सेवाएँ भी हैं जो आपको सार्वजनिक रिपॉज़िटरी **स्कैन करने** देती हैं, जैसे:
+कुछ मुफ़्त सेवाएँ भी हैं जो आपको **सार्वजनिक रिपॉज़िटरी स्कैन** करने देती हैं, जैसे:
 
 - [**Snyk**](https://app.snyk.io/)
 
-## <span class="translation-source-anchor" id="pentesting-web-methodology"></span>[**पेंटेस्टिंग वेब कार्यप्रणाली**](../../network-services-pentesting/pentesting-web/index.html)
+## <span class="translation-source-anchor" id="pentesting-web-methodology"></span>[**पेंटेस्टिंग वेब पद्धति**](../../network-services-pentesting/pentesting-web/index.html)
 
-बग हंटर्स द्वारा पाई गई **ज़्यादातर कमज़ोरियाँ** **वेब एप्लिकेशन** में होती हैं, इसलिए इस बिंदु पर मैं **वेब एप्लिकेशन परीक्षण कार्यप्रणाली** के बारे में बात करना चाहूँगा, और आप यह जानकारी [**यहाँ पा सकते हैं**](../../network-services-pentesting/pentesting-web/index.html)।
+बग हंटर्स को मिलने वाली **ज़्यादातर कमज़ोरियाँ** **वेब एप्लिकेशनों** में होती हैं, इसलिए इस बिंदु पर मैं **वेब एप्लिकेशन परीक्षण पद्धति** के बारे में बात करना चाहूँगा, और आप यह जानकारी [**यहाँ पा सकते हैं**](../../network-services-pentesting/pentesting-web/index.html)।
 
-मैं [**वेब ऑटोमेटेड स्कैनर के ओपन-सोर्स टूल**](../../network-services-pentesting/pentesting-web/index.html#automatic-scanners) वाले अनुभाग का विशेष रूप से उल्लेख करना चाहता हूँ, क्योंकि, भले ही आपको उनसे बहुत संवेदनशील कमज़ोरियाँ मिलने की उम्मीद नहीं करनी चाहिए, वे शुरुआती वेब जानकारी पाने के लिए उन्हें **वर्कफ़्लो में शामिल करने** के काम आते हैं।
+मैं [**वेब ऑटोमेटेड स्कैनर ओपन सोर्स टूल्स**](../../network-services-pentesting/pentesting-web/index.html#automatic-scanners) अनुभाग का विशेष उल्लेख भी करना चाहता हूँ, क्योंकि भले ही आपको उनसे बहुत संवेदनशील कमज़ोरियाँ मिलने की उम्मीद न करनी चाहिए, शुरुआती वेब जानकारी पाने के लिए उन्हें **वर्कफ़्लो में शामिल करना** उपयोगी होता है।
 
 ## <span class="translation-source-anchor" id="recapitulation"></span>पुनरावलोकन
 
-> बधाई हो! इस बिंदु पर आपने **सभी बुनियादी गणना** पहले ही कर ली है। हाँ, यह बुनियादी है, क्योंकि इससे कहीं ज़्यादा गणना की जा सकती है (आगे और तरकीबें देखेंगे)।
+> बधाई हो! इस बिंदु तक आप **सभी बुनियादी एन्यूमरेशन** कर चुके हैं। हाँ, यह बुनियादी है, क्योंकि इससे कहीं अधिक एन्यूमरेशन किया जा सकता है (आगे और तरकीबें देखेंगे)।
 
 तो आप पहले ही यह कर चुके हैं:
 
-1. दायरे में आने वाली सभी **कंपनियों** को खोज लिया
-2. कंपनियों की सभी **संपत्तियाँ** खोज लीं (और अगर दायरे में था तो कुछ कमज़ोरियों के लिए स्कैन भी किया)
-3. कंपनियों से जुड़े सभी **डोमेन** खोज लिए
-4. डोमेन के सभी **सबडोमेन** खोज लिए (क्या किसी सबडोमेन पर कब्ज़ा किया जा सकता है?)
-5. स्कोप के अंदर सभी **IP** (CDN से आने वाले और **CDN से नहीं आने वाले**) खोजे।
-6. सभी **वेब सर्वर** खोजे और उनका **स्क्रीनशॉट** लिया (क्या कुछ अजीब दिखा, जिसकी और गहराई से जाँच करनी चाहिए?)
-7. कंपनी से संबंधित सभी **संभावित सार्वजनिक क्लाउड एसेट** खोजे।
-8. **ईमेल**, **क्रेडेंशियल लीक** और **सीक्रेट लीक** , जिनसे आपको **बहुत आसानी से बड़ी सफलता** मिल सकती है।
-9. **आपको मिली सभी वेबसाइटों का पेंटेस्ट करना**
+1. दायरे में आने वाली सभी **कंपनियाँ** ढूँढ़ लीं
+2. कंपनियों से जुड़े सभी **एसेट** ढूँढ़ लिए (और अगर दायरे में हो तो कुछ वल्नरेबिलिटी स्कैन भी किए)
+3. कंपनियों से जुड़े सभी **डोमेन** ढूँढ़ लिए
+4. डोमेनों के सभी **सबडोमेन** ढूँढ़ लिए (क्या किसी सबडोमेन पर कब्ज़ा किया जा सकता है?)
+5. स्कोप के अंदर सभी **IPs** (CDN से और **CDN से नहीं**) खोजे।
+6. सभी **वेब सर्वर** खोजे और उनका **स्क्रीनशॉट** लिया (क्या कुछ अजीब है जिस पर और गहराई से नज़र डालनी चाहिए?)
+7. कंपनी से जुड़ी सभी **संभावित सार्वजनिक क्लाउड परिसंपत्तियाँ** खोजीं।
+8. **ईमेल**, **क्रेडेंशियल लीक** और **सीक्रेट लीक** , जिनसे आपको **बहुत आसानी से बड़ी कामयाबी** मिल सकती है।
+9. **आपको मिली सभी वेबसाइटों का पेनटेस्ट करना**
 
 ## <span class="translation-source-anchor" id="full-recon-automatic-tools"></span>**पूर्ण रिकॉन के स्वचालित टूल**
 
-ऐसे कई टूल उपलब्ध हैं जो किसी दिए गए स्कोप पर प्रस्तावित कार्रवाइयों का कुछ हिस्सा करते हैं।
+ऐसे कई टूल उपलब्ध हैं जो दिए गए स्कोप पर प्रस्तावित कार्रवाइयों का कुछ हिस्सा कर सकते हैं।
 
 - [**https://github.com/yogeshojha/rengine**](https://github.com/yogeshojha/rengine)
 - [**https://github.com/j3ssie/Osmedeus**](https://github.com/j3ssie/Osmedeus)
@@ -751,15 +751,15 @@ _ध्यान दें कि जो टूल नियमित Google ब
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [जेसन हैडिक्स – बग हंटर की कार्यप्रणाली v4.0: रिकॉन संस्करण](https://www.youtube.com/watch?v=p4JgIu1mceI)
-- [2] [0xdf – HTB: गार्जियन](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)
-- [3] [Aaron Ringo (Bishop Fox) – फ़ेविकॉन पर: ब्राउज़र आइकन से लेकर अटैक सरफ़ेस इंटेलिजेंस तक](https://bishopfox.com/blog/on-favicons-from-browser-icons-to-attack-surface-intelligence)
+- [1] [जेसन हैडिक्स – बग हंटर की कार्यप्रणाली v4.0: टोही संस्करण](https://www.youtube.com/watch?v=p4JgIu1mceI)
+- [2] [0xdf – HTB: Guardian](https://0xdf.gitlab.io/2026/02/28/htb-guardian.html)
+- [3] [Aaron Ringo (Bishop Fox) – फ़ेविकॉन के बारे में: ब्राउज़र आइकन से लेकर अटैक सरफ़ेस इंटेलिजेंस तक](https://bishopfox.com/blog/on-favicons-from-browser-icons-to-attack-surface-intelligence)
 - [4] [BishopFox/Favicons](https://github.com/BishopFox/Favicons)
-- [5] [देवांश बाथम (@Asm0d3us) – बग बाउंटीज़, OSINT आदि के लिए favicon.ico का हथियारीकरण](https://medium.com/@Asm0d3us/weaponizing-favicon-ico-for-bugbounties-osint-and-what-not-ace3c214e139)
-- [6] [आर्सेनी शारोग्लाज़ोव – सर्टिफिकेट ट्रांसपेरेंसी पर समय-सहसंबंध हमले के ज़रिए डोमेन खोज](https://swarm.ptsecurity.com/discovering-domains-via-a-time-correlation-attack)
-- [7] [Kieran Miyamoto (kmsec.uk) – निष्क्रिय अधिग्रहण: एक महँगे सबडोमेन अधिग्रहण अभियान का पर्दाफ़ाश (और अनुकरण)](https://kmsec.uk/blog/passive-takeover/)
-- [8] [cramppet – Regulator: उपडोमेन खोजने की एक अनूठी विधि](https://cramppet.github.io/regulator/index.html)
-- [9] [Carlos Polop – संपूर्ण सबडोमेन खोज कार्यप्रवाह, भाग 1](https://trickest.com/blog/full-subdomain-discovery-using-workflow/)
-- [10] [Carlos Polop – स्वचालित Trickest वर्कफ़्लो का उपयोग करके पूर्ण सबडोमेन ब्रूट-फोर्स खोज, भाग 2](https://trickest.com/blog/full-subdomain-brute-force-discovery-using-workflow/)
+- [5] [Devansh Batham (@Asm0d3us) – BugBounties, OSINT और अन्य के लिए favicon.ico को हथियार बनाना](https://medium.com/@Asm0d3us/weaponizing-favicon-ico-for-bugbounties-osint-and-what-not-ace3c214e139)
+- [6] [Arseniy Sharoglazov – Certificate Transparency पर टाइम-कॉरिलेशन अटैक के ज़रिए डोमेन खोजें](https://swarm.ptsecurity.com/discovering-domains-via-a-time-correlation-attack)
+- [7] [Kieran Miyamoto (kmsec.uk) – पैसिव टेकओवर: महँगे सबडोमेन टेकओवर अभियान का खुलासा (और उसका अनुकरण)](https://kmsec.uk/blog/passive-takeover/)
+- [8] [cramppet – Regulator: सबडोमेन की गिनती करने का एक अनूठा तरीका](https://cramppet.github.io/regulator/index.html)
+- [9] [Carlos Polop – सबडोमेन खोजने की पूरी वर्कफ़्लो प्रक्रिया, भाग 1](https://trickest.com/blog/full-subdomain-discovery-using-workflow/)
+- [10] [Carlos Polop – स्वचालित Trickest वर्कफ़्लो के ज़रिए सबडोमेन की पूरी ब्रूट-फोर्स खोज, भाग 2](https://trickest.com/blog/full-subdomain-brute-force-discovery-using-workflow/)
 - [11] [InfoSecMatter – favihash आउटपुट का स्क्रीनशॉट](https://www.infosecmatter.com/wp-content/uploads/2020/07/favihash.jpg)
 {{#include ../../banners/hacktricks-training.md}}

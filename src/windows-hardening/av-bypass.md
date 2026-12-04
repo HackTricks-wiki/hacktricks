@@ -1568,7 +1568,7 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [1] [उन्नत बचाव-युक्तियाँ: सटीक मॉड्यूल स्टॉम्पिंग](https://medium.com/@toneillcodes/advanced-evasion-tradecraft-precision-module-stomping-b51feb0978fe)
 - [2] [toneillcodes/windows-process-injection](https://github.com/toneillcodes/windows-process-injection)
 - [3] [क्रिस्टल किट – ब्लॉग](https://rastamouse.me/crystal-kit/)
-- [4] [क्रिस्टल-किट – GitHub](https://github.com/rasta-mouse/Crystal-Kit)
+- [4] [रास्ता-माउस/क्रिस्टल-किट](https://github.com/rasta-mouse/Crystal-Kit)
 - [5] [Elastic – कॉल स्टैक: मैलवेयर को अब मुफ़्त में कोई छूट नहीं](https://www.elastic.co/security-labs/call-stacks-no-more-free-passes-for-malware)
 - [6] [क्रिस्टल पैलेस – दस्तावेज़](https://tradecraftgarden.org/docs.html)
 - [7] [simplehook – नमूना](https://tradecraftgarden.org/simplehook.html)
