@@ -1,89 +1,92 @@
-# Komunikacije i deljenje uz očuvanje privatnosti
+# <span class="translation-source-anchor" id="privacy-preserving-communications-and-sharing"></span>Komunikacija i deljenje uz zaštitu privatnosti
 
 {{#include ../banners/hacktricks-training.md}}
 
-End-to-end encryption štiti sadržaj. Ona automatski ne skriva nalog, broj telefona, graf kontakata, IP adresu, push token, preview notifikacija, vreme, metapodatke datoteka niti ponašanje primaoca. Izaberite alat prema metapodacima koje uklanja i posmatračima koje uvodi.
+End-to-end enkripcija štiti sadržaj. Ona ne skriva automatski nalog, broj telefona, mrežu kontakata, IP adresu, token za push obaveštenja, pregled obaveštenja, vreme slanja, metapodatke datoteke niti ponašanje primaoca. Izaberite alat na osnovu metapodataka koje uklanja i posmatrača koje uvodi.
 
-## Poređenje modela komunikacije
+Kada je reč o curenju metapodataka specifičnom za aplikacije za razmenu poruka, [vreme potvrde prijema](../generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md) obuhvata aktivnost klijenta i zaključivanje o lokaciji u aplikacijama WhatsApp, Signal i Threema, dok je [iscrpljivanje WhatsApp prekey paketa](../generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md) zaseban serverski oracle za dopunu koji ne zahteva isporučene poruke.
 
-| Alat/model | Korisno svojstvo | Preostali posmatrači i ograničenja |
+## <span class="translation-source-anchor" id="compare-communication-models"></span>Uporedite modele komunikacije
+
+| Tool/model | Korisno svojstvo | Preostali posmatrači i ograničenja |
 |---|---|---|
-| Signal | Zreo E2EE; usernames mogu započeti kontakt bez deljenja broja; sealed sender smanjuje servisne metapodatke | Broj telefona je potreban za registraciju; servis, push provider, kontakti i endpoints zadržavaju određena opažanja |
-| SimpleX | Nema globalni user identifier; queues po kontaktu; opcioni Tor transport | Relay timing/transport, push service, invitations i endpoints; noviji/manji ekosistem |
-| Briar | Direktna sinhronizacija; Tor online; Bluetooth/Wi-Fi offline; nema centralnog message store-a | Kontakti i endpoints; lokalni radio-posmatrači; fokusiran na Android; obe strane moraju biti dostupne ili se mora koristiti Mailbox |
-| OnionShare | Direktan file/receive/chat/site preko privremene onion usluge; nema storage provider-a | Računar pošiljaoca je servis; bearer link omogućava pristup; timing i endpoints ostaju |
-| `age` encrypted file | Jednostavna enkripcija ključem primaoca nezavisna od transporta | Transport vidi pošiljaoca/primaoca/timing/veličinu; filenames/archive metapodaci i endpoints ostaju |
-| Običan email + TLS | Enkripcija kanala između servera | Oba mail provider-a obično mogu čitati sadržaj i zadržavaju routing/account metapodatke |
+| Signal | Razvijena E2EE zaštita; korisnička imena omogućavaju započinjanje kontakta bez deljenja broja; sealed sender smanjuje količinu metapodataka dostupnih servisu | Za registraciju je potreban broj telefona; servis, pružalac push usluge, kontakti i krajnje tačke zadržavaju neke podatke |
+| SimpleX | Nema globalnog korisničkog identifikatora; redovi čekanja po kontaktu; opcioni Tor transport | Vreme prenosa/prevoz, push servis, pozivnice i krajnje tačke; noviji/manji ekosistem |
+| Briar | Direktna sinhronizacija; Tor kada je na mreži; Bluetooth/Wi-Fi kada je van mreže; nema centralnog skladišta poruka | Kontakti i krajnje tačke; lokalni posmatrači radio-saobraćaja; prvenstveno za Android; obe strane moraju biti dostupne ili koristiti Mailbox |
+| OnionShare | Direktno deljenje datoteka, prijem datoteka, ćaskanje i sajt preko privremene onion usluge; bez pružaoca skladišnog prostora | Računar pošiljaoca je usluga; svako ko ima vezu može da pristupi; vreme i krajnje tačke ostaju vidljivi |
+| šifrovana datoteka `age` | Jednostavno šifrovanje ključem primaoca, nezavisno od transporta | Transport vidi pošiljaoca, primaoca, vreme i veličinu; nazivi datoteka, metapodaci arhive i krajnje tačke ostaju vidljivi |
+| Obična e-pošta + TLS | Šifrovanje kanala između servera | Оба провајдера е-поште обично могу да читају содержaj и чувају метаподатке о рутирању и налогу |
 
-## Signal: privatni kontakt bez otkrivanja broja
+## <span class="translation-source-anchor" id="signal-private-contact-without-number-disclosure"></span>Signal: приватно повезивање без откривања броја
 
-Signal usernames mogu započeti chat bez otkrivanja broja telefona korisnika novom kontaktu, ali broj telefona i dalje ostaje potreban za registraciju.<sup>[[1]](#references)</sup> Sealed sender je postepena zaštita metapodataka, a ne zaštita od svake IP/timing korelacije.<sup>[[2]](#references)</sup>
+Корисничка имена у апликацији Signal омогућавају започињање ћаскања без откривања телефонског броја корисника новом контакту, али је за регистрацију и даље потребан број телефона.<sup>[[1]](#references)</sup> Sealed sender пружа додатну заштиту метаподатака, али не штити од свих облика корелације IP адреса и времена комуникације.<sup>[[2]](#references)</sup>
 
-### Radni tok
+### <span class="translation-source-anchor" id="workflow"></span>Tok rada
 
-1. Instalirajte Signal iz zvanične app store/projektne distribucije i prvo ažurirajte OS.
-2. Registrujte se brojem koji imate zakonsko pravo da koristite. Nemojte koristiti iznajmljene SMS aktivacije, broj druge osobe niti provider nalog pribavljen lažnim identitetom.
-3. U **Settings → Privacy → Phone Number** podesite ko može videti broj i ko može pronaći nalog pomoću broja, u skladu sa threat modelom.
-4. Kreirajte username za pronalaženje novih kontakata. Podelite njegov tačan link/QR preko već autentifikovanog kanala; usernames se mogu menjati i nisu ime profila.
-5. Onemogućite upload/permissions za kontakte ako pogodnost nije vredna povezivanja i ručno dodajte kontakte tamo gde platforma to podržava.
-6. Otvorite detalje kontakta i uporedite safety number/QR preko drugog kanala ili uživo pre slanja osetljivog sadržaja.
-7. Proverite linked devices, registration lock/PIN, notification previews, screen security, call relaying, podrazumevane disappearing-message postavke i ponašanje backup-a.
-8. Pošaljite neosetljivu testnu poruku i uputite poziv. Na obe strane proverite tragove na lock-screen-u, desktop-u, wearable uređajima i cloud-notification sistemu.
-9. Promenu safety number-a ili neočekivani linked device tretirajte kao događaj za istragu, a ne kao upozorenje koje treba automatski odbaciti.
+1. Инсталирајте Signal из званичне продавнице апликација/сајта пројекта и прво ажурирајте оперативни систем.
+2. Региструјте се бројем који имате законско право да користите. Не користите изнајмљене СМС активације, број друге особе нити налог код провајдера прибављен лажним идентитетом.
+3. У одељку **Подешавања → Приватност → Број телефона** подесите ко може да види број и ко може да пронађе налог помоћу броја, у складу са моделом претњи.
+4. Направите корисничко име за проналажење нових контаката. Поделите тачну везу/QR код преко већ потврђеног канала; корисничка имена се могу мењати и нису исто што и име профила.
+5. Искључите отпремање контаката/дозволе ако вам погодност не вреди повезивања података, а контакте додајте ручно тамо где платформа то подржава.
+6. Отворите детаље контакта и упоредите безбедносни број/QR код преко другог канала или уживо, пре размене осетљивог садржаја.
+7. Проверите повезане уређаје, закључавање регистрације/PIN, прегледе обавештења, безбедност екрана, прослеђивање позива, подразумевана подешавања за поруке које нестају и понашање резервних копија.
+8. Пошаљите пробну поруку која не садржи осетљиве податке и упутите позив. Проверите трагове на закључаном екрану, рачунару, носивим уређајима и у обавештењима у облаку на обе стране.
+9. Третирајте промењен безбедносни број или неочекивано повезан уређај као повод за истрагу, а не као обавештење које треба аутоматски одбацити.
 
-Nemojte mešati pseudonimnu profilnu fotografiju, bio, članstvo u grupama ili raspored sa identifikujućim Signal kontekstom.
+Не повезујте псеудонимну фотографију профила, биографију, чланство у групи или распоред са контекстом апликације Signal који открива ваш идентитет.
 
-## SimpleX: connections po kontaktu bez globalnog identifikatora
+## <span class="translation-source-anchor" id="simplex-per-contact-connections-without-a-global-identifier"></span>SimpleX: везе по контакту без глобалног идентификатора
 
-SimpleX usmerava poruke kroz unidirectional queues i ne dodeljuje network-wide user identifier. Njegova sopstvena politika i dalje dokumentuje transport sessions, privremene server podatke, kompromise push-notification sistema i odgovornost endpoint-a.<sup>[[3]](#references)</sup>
+SimpleX усмерава поруке кроз једносмерне редове и не додељује кориснички идентификатор који важи на целој мрежи. Ипак, његова политика описује сесије преноса, привремене податке на серверу, компромисе у вези са пусх обавештењима и одговорност крајњег уређаја.<sup>[[3]](#references)</sup>
 
-### Radni tok
+### <span class="translation-source-anchor" id="workflow-1"></span>Tok rada
 
-1. Preuzmite održavan client sa zvaničnog projekta/store-a i proverite izdavača. Koristite namenski OS/app profil kada identiteti ne smeju da se mešaju.
-2. Kreirajte **lokalni** profil sa display name-om i slikom specifičnim za kontekst. Brisanje aplikacije bez backup-a može dovesti do gubitka profila i connections.
-3. Pri prvom pokretanju namerno izaberite notification mode. Instant mobile push može izložiti dodatne metapodatke Apple/Google infrastrukturi.
-4. Kreirajte jednokratni invitation link za jedan kontakt. Prenesite ga preko autentifikovanog kanala; svako ko dobije aktivnu invitation može pokušati da je iskoristi.
-5. Nakon povezivanja otvorite detalje kontakta i uporedite security code uživo ili preko nezavisnog verifikovanog kanala.<sup>[[4]](#references)</sup>
-6. Koristite incognito per-group profil tamo gde je podržan, umesto recikliranja istog profila kroz nepovezane grupe.
-7. Konfigurišite client-ov podržani Tor transport ako lokalna mreža/server ne treba da vidi direktni IP. Potvrdite konekciju nakon promene; nemojte forsirati nepodržani system proxy.
-8. Proverite delivery receipts, link previews, calls, automatic downloads i database export/backup. Svaka od ovih funkcija menja metapodatke ili izloženost endpoint-a.
-9. Testirajte recovery na rezervnom izolovanom uređaju bez pokretanja dupliciranog live profile state-a; projekat upozorava da istovremene kopije mogu poremetiti conversations.
+1. Преузмите ажурирану верзију клијента са званичне продавнице/сајта пројекта и проверите издавача. Користите засебан профил оперативног система/апликације када је важно да се идентитети не мешају.
+2. Направите **локални** профил са именом и сликом за приказ који одговарају конкретном контексту. Ако избришете апликацију без резервне копије, можете изгубити профил и везе.
+3. При првом покретању пажљиво изаберите начин обавештавања. Тренутна мобилна пусх обавештења могу да открију додатне метаподатке инфраструктури компанија Apple/Google.
+4. Направите једнократну позивну везу за један контакт. Пошаљите је преко потврђеног канала; свако ко добије важећу позивницу може покушати да је искористи.
+5. Након повезивања отворите детаље контакта и упоредите безбедносни код уживо или преко независног, провереног канала.<sup>[[4]](#references)</sup>
+6. Користите инкогнито профил за сваку групу, ако је то подржано, уместо да исти профил користите у различитим, неповезаним групама.
+7. Подесите Tor транспорт који клијент подржава ако не желите да локална мрежа/сервер виде директну IP адресу. Потврдите везу након промене; не намећите системски прокси који није подржан.
+8. Pregledajte potvrde o isporuci, preglede linkova, pozive, automatska preuzimanja i izvoz/pravljenje rezervne kopije baze podataka. Svaka od ovih radnji menja metapodatke ili izloženost krajnje tačke.
+9. Testirajte oporavak na rezervnom, izolovanom uređaju, bez pokretanja dupliranog aktivnog stanja profila; projekat upozorava da istovremeno pokretanje kopija može da poremeti razgovore.
 
-Globalni identifier ne sprečava kontakt da identifikuje korisnika kroz sadržaj, ponovno korišćenje profila, isporuku invitation-a, timing ili social graph.
+Odsustvo globalnog identifikatora ne sprečava kontakt da identifikuje korisnika na osnovu sadržaja, ponovne upotrebe profila, isporuke pozivnice, vremena ili društvenog grafa.
 
-## Briar: direktno slanje poruka otporno na prekide
+## <span class="translation-source-anchor" id="briar-direct-and-disruption-resistant-messaging"></span>Briar: direktna komunikacija otporna na prekide
 
-Briar direktno sinhronizuje uređaje, preko Tor-a kada su online i preko Bluetooth/Wi-Fi-ja tokom lokalnih prekida. Zvanični threat model pretpostavlja samo ograničeno protivničko praćenje short-range radio komunikacije, pa lokalna wireless komunikacija nije nevidljiva.<sup>[[5]](#references)</sup>
+Briar se sinhronizuje direktno između uređaja — preko Tora kada je veza dostupna, a preko Bluetootha/Wi-Fi-ja tokom lokalnih prekida. Zvanični model pretnji pretpostavlja samo ograničeno protivničko nadgledanje radio-veza kratkog dometa, pa bežična lokalna veza nije nevidljiva.<sup>[[5]](#references)</sup>
 
-### Radni tok
+### <span class="translation-source-anchor" id="workflow-2"></span>Tok rada
 
-1. Instalirajte iz zvanične Briar distribucije i proverite izvor paketa. Koristite podržani Android uređaj sa aktuelnim security update-ima.
-2. Kreirajte lokalni nalog sa jedinstvenim context nickname-om i snažnom lozinkom. Ne postoji password-reset putanja; proverite da se unlock secret može obnoviti.
-3. Dodajte kontakte licem u lice skeniranjem QR kodova jedni drugih kada je moguće. Ovo autentifikuje kontakt i izbegava slanje linka kroz korelabilan kanal.
-4. U connectivity settings uključite samo potrebne transport-e: Tor/Internet, Wi-Fi i/ili Bluetooth. Isključite lokalne radio uređaje kada nisu potrebni.
-5. Za asinhronu isporuku procenite Briar Mailbox na namenskom uređaju koji je stalno napajan; inventarišite ga i fizički zaštitite kao message server.
-6. Pošaljite bezopasnu testnu poruku dok je Internet dostupan, a zatim testirajte planirani outage path sa onemogućenim Internetom na lokaciji za koju vlasnik daje ovlašćenje.
-7. Proverite Android backups, notification previews, screenshots i exportovan sadržaj. Lokalna encrypted storage je izložena kada je endpoint otključan ili kompromitovan.
-8. Uklonite izgubljene kontakte/uređaje i ugasite ceo kontekst ako su fizičko posedovanje ili password naloga kompromitovani.
+1. Instalirajte Briar iz zvaničnog izvora distribucije i proverite poreklo paketa. Koristite podržani Android uređaj sa najnovijim bezbednosnim ažuriranjima.
+2. Kreirajte lokalni nalog sa jedinstvenim nadimkom prikladnim za dati kontekst i jakom lozinkom. Lozinku nije moguće resetovati; proverite da li možete da povratite tajnu za otključavanje.
+3. Dodajte kontakte uživo, skeniranjem QR kodova jedni drugima kada je to moguće. Time potvrđujete identitet kontakta i izbegavate slanje linka kanalom koji bi mogao da se poveže s vama.
+4. U podešavanjima povezivanja uključite samo potrebne načine prenosa: Tor/internet, Wi-Fi i/ili Bluetooth. Isključite lokalne radio-veze kada nisu potrebne.
+5. Za asinhronu isporuku razmotrite Briar Mailbox na zasebnom uređaju koji je stalno priključen na napajanje; evidentirajte ga i fizički zaštitite kao server za poruke.
+6. Pošaljite bezazlenu probnu poruku dok je internet dostupan, a zatim testirajte planirani način rada tokom prekida, uz isključen internet, na lokaciji za koju imate odobrenje.
+7. Pregledajte Android rezervne kopije, preglede obaveštenja, snimke ekrana i izvezeni sadržaj. Lokalna šifrovana memorija je izložena kada je krajnja tačka otključana ili kompromitovana.
+8. Uklonite izgubljene kontakte/uređaje i napustite ceo kontekst ako je fizički pristup uređaju ili lozinka naloga kompromitovana.
 
-## OnionShare: direktan privremeni transfer
+## <span class="translation-source-anchor" id="onionshare-direct-temporary-transfer"></span>OnionShare: direktan, privremen prenos
 
-OnionShare pokreće onion servis na računaru pošiljaoca/primaoca; datoteke se ne upload-uju kod storage provider-a, a saobraćaj je end-to-end enkriptovan unutar Tor-a.<sup>[[6]](#references)</sup> Kompletan onion URL je bearer capability i mora biti zaštićen.
+OnionShare pokreće onion servis na računaru pošiljaoca/primaoca; datoteke se ne otpremaju kod pružaoca usluge skladištenja, a saobraćaj je šifrovan od kraja do kraja unutar Tora.<sup>[[6]](#references)</sup> Potpunu onion URL adresu, koja omogućava pristup, morate zaštititi.
 
-### GUI file-sharing workflow
+### <span class="translation-source-anchor" id="gui-file-sharing-workflow"></span>Radni tok za deljenje datoteka u grafičkom interfejsu
 
-1. Instalirajte OnionShare iz njegove zvanične potpisane distribucije i Tor Browser na strani primaoca.
-2. Stavite **sanitized copies** datoteka u namenski staging directory. Nemojte usmeravati OnionShare na lični home directory.
-3. Otvorite **Share Files**, dodajte samo staged files, ostavite uključenu zaštitu private key/access i zadržite uključenu opciju **Stop sharing after files have been sent** za jednog primaoca.
-4. Pokrenite sharing i pošaljite kompletan onion URL preko već autentifikovanog E2EE kanala. Nemojte ga nalepiti u email, issue trackers ili javne chatove.
-5. Primalac otvara URL u Tor Browser-u, sa pošiljaocem proverava očekivane filenames/size i preuzima datoteke.
-6. Obe strane upoređuju prethodno dogovoreni ili zasebno dostavljeni SHA-256 digest radi integriteta kada je sama datoteka security boundary.
-7. Potvrdite da je OnionShare zaustavljen nakon preuzimanja; u suprotnom ga ručno zaustavite i zatvorite aplikaciju.
-8. Obrišite staged copy u skladu sa retention policy-jem i proverite OnionShare history/log settings zbog nenamernog otkrivanja filename-a.
+1. Instalirajte OnionShare iz njegovog zvaničnog, potpisanog paketa za distribuciju, a Tor Browser na strani primaoca.
+2. Smestite **očišćene kopije** datoteka u namenski direktorijum za pripremu. Nemojte usmeravati OnionShare na lični početni direktorijum.
+3. Otvorite **Deljenje datoteka**, dodajte samo pripremljene datoteke, ostavite uključenu zaštitu privatnim ključem/pristupom i za jednog primaoca ostavite uključenu opciju **Zaustavi deljenje nakon slanja datoteka** .
+4. Pokrenite deljenje i pošaljite potpunu onion URL adresu preko već autentifikovanog E2EE kanala. Nemojte je lepiti u imejlove, sisteme za praćenje problema ili javna ćaskanja.
+5. Primalac otvara URL adresu u Tor Browseru, proverava sa pošiljaocem da li su nazivi datoteka i veličine očekivani, pa preuzima datoteke.
+6. Radi provere integriteta uporedite SHA-256 sažetak koji je prethodno dogovoren ili dostavljen zasebnim kanalom, ako je sama datoteka granica bezbednosti.
+7. Potvrdite da je OnionShare prestao sa radom nakon preuzimanja; u suprotnom ga ručno zaustavite i zatvorite aplikaciju.
+8. Izbrišite privremenu kopiju u skladu sa pravilima zadržavanja i pregledajte podešavanja OnionShare istorije/evidencije da biste proverili da li se nenamerno otkrivaju nazivi datoteka.
 
-### CLI workflow
+### <span class="translation-source-anchor" id="cli-workflow"></span>CLI tok rada
 
-Zvanični CLI prihvata datoteke kao positional arguments i zaustavlja se nakon podrazumevanog jednog završenog share-a. Na host-u sa instaliranim zvaničnim CLI/Tor-om:
+Zvanični CLI prihvata datoteke kao pozicione argumente i zaustavlja se nakon podrazumevanog jednog dovršenog deljenja. Na računaru sa instaliranim zvaničnim CLI-jem/Tor-om:
+
 ```bash
 # Inspect the installed version and options first
 onionshare-cli --help
@@ -91,15 +94,17 @@ onionshare-cli --help
 # Share one sanitized file; stop after one hour even if unused
 onionshare-cli --auto-stop-timer 3600 ./staging/report-clean.pdf
 ```
-Bezbedno dostavite dobijeni puni URL. Nemojte dodavati `--public`, `--no-autostop-sharing`, opširno beleženje imena datoteka ili persistence, osim ako model pretnji izričito zahteva tako nastalu izloženost.<sup>[[7]](#references)</sup>
 
-Primljene dokumente tretirajte kao zlonamerne. Otvarajte ih u privremenom VM-u/Dangerzone-style renderer-u, a ne na hostu koji sadrži identitet.
+Bezbedno dostavite dobijenu punu URL adresu. Nemojte dodavati `--public`, `--no-autostop-sharing`, opširno evidentiranje naziva datoteka niti trajno čuvanje, osim ako model pretnji izričito ne zahteva izlaganje koje bi time nastalo.<sup>[[7]](#references)</sup>
 
-## Nezavisno šifrovanje datoteke pomoću `age`
+Primljene dokumente smatrajte zlonamernim. Otvarajte ih u privremenoj virtuelnoj mašini/renderer-u u stilu Dangerzone-a, a ne na računaru povezanom s vašim identitetom.
 
-Šifrovanje nezavisno od transporta korisno je kada storage/email provajder može da vidi objekat. Ono ne skriva pošiljaoca, primaoca, veličinu, vreme slanja niti ime datoteke, osim ako se ti podaci zasebno ne obrade.
+## <span class="translation-source-anchor" id="encrypt-a-file-independently-with-age"></span>Nezavisno šifrujte datoteku pomoću `age`
 
-### Podešavanje primaoca
+Šifrovanje nezavisno od načina prenosa korisno je kada provajder skladištenja/e-pošte može da vidi objekat. Ono ne skriva pošiljaoca, primaoca, veličinu, vreme ni naziv datoteke, osim ako se oni zasebno ne zaštite.
+
+### <span class="translation-source-anchor" id="recipient-setup"></span>Podešavanje primaoca
+
 ```bash
 # Creates a secret identity file; protect its permissions and backup
 age-keygen -o recipient-identity.txt
@@ -107,21 +112,27 @@ age-keygen -o recipient-identity.txt
 # Derive a public recipient file safe to share
 age-keygen -y recipient-identity.txt > recipient-public.txt
 ```
-Potvrdite autentičnost javnog stringa primaoca putem drugog kanala. Pošiljalac zatim pokreće:
+
+Potvrdite javni niz primaoca putem drugog kanala. Zatim pošiljalac pokreće:
+
 ```bash
 age -R recipient-public.txt -o package.tar.age package.tar
 ```
-Primalac dešifruje u novu putanju:
+
+Primalac dešifruje datoteku na novu putanju:
+
 ```bash
 age --decrypt -i recipient-identity.txt -o package-restored.tar package.tar.age
 ```
-Zvanični CLI upozorava da `-o` prepisuje postojeći izlaz, zato koristite novi direktorijum i proverite digest/sadržaj pre nego što ga premestite.<sup>[[8]](#references)</sup> Nikada ne šaljite datoteku identiteta zajedno sa ciphertextom.
 
-## Reproduktivni pipeline za sanitizaciju datoteka
+Zvanični CLI upozorava da `-o` zamenjuje postojeću izlaznu datoteku, zato koristite nov direktorijum i proverite sažetak/kontent pre nego što je premestite.<sup>[[8]](#references)</sup> Nikada ne šaljite datoteku identiteta zajedno sa šifratom.
 
-Uklanjanje metapodataka zavisi od formata. Sačuvajte šifrovani original kada su autentičnost, forenzika ili lanac čuvanja važni; radite na kopiji.
+## <span class="translation-source-anchor" id="reproducible-file-sanitization-pipeline"></span>Ponovljiv tok rada za sanitizaciju datoteka
 
-### JPEG primer
+Uklanjanje metapodataka zavisi od formata. Sačuvajte šifrovani original ako su važni autentičnost, forenzika ili lanac čuvanja; radite na kopiji.
+
+### <span class="translation-source-anchor" id="jpeg-example"></span>Primer za JPEG
+
 ```bash
 mkdir -p ./clean
 
@@ -135,58 +146,61 @@ exiftool -all= --icc_profile:all -tagsfromfile @ -colorspacetags \
 # Re-inspect the output
 exiftool -a -u -g1 ./clean/photo.jpg
 ```
-Ovo prati bezbednije smernice ExifTool-a za JPEG: slepo uklanjanje svake oznake može ukloniti i informacije o boji.<sup>[[9]](#references)</sup> Zatim vizuelno pregledajte piksele da biste uočili lica, odraze, ekrane, orijentire i jedinstvene obrasce oštećenja/šuma.
 
-### Office/PDF workflow
+Ovo je u skladu sa bezbednijim JPEG smernicama za ExifTool: nasumično uklanjanje svih oznaka može ukloniti i informacije o boji.<sup>[[9]](#references)</sup> Zatim vizuelno pregledajte piksele tražeći lica, odraze, ekrane, orijentire i jedinstvene obrasce oštećenja/šuma.
 
-1. Čuvajte izvornik koji je moguće uređivati, šifrovan i van mreže u odnosu na kontekst objavljivanja.
-2. U aplikaciji za izradu uklonite komentare, praćene izmene, skrivene slajdove/listove, ugrađene datoteke, lične template-e i svojstva dokumenta.
-3. Izvezite novi PDF iz posebnog čistog profila; nemojte ga „štampati“ na cloud printer.
-4. Pregledajte ga pomoću alata koji razumeju format, kao i privremenog vizuelnog renderer-a:
+### <span class="translation-source-anchor" id="officepdf-workflow"></span>Tok rada za Office/PDF
+
+1. Čuvajte verziju za uređivanje šifrovanu i van mreže u kontekstu objavljivanja.
+2. U aplikaciji za izradu uklonite komentare, praćene izmene, skrivene slajdove/radne listove, ugrađene datoteke, lične predloške i svojstva dokumenta.
+3. Izvezite novi PDF iz namenski pripremljenog čistog profila; nemojte ga „štampati“ na štampaču u oblaku.
+4. Pregledajte ga pomoću alata koji poznaju format i privremenog vizuelnog renderera:
+
 ```bash
 exiftool -a -u -g1 ./clean/report.pdf
 pdfinfo ./clean/report.pdf
 ```
-5. Pretražite renderovani izlaz u potrazi za imenima, putanjama, email adresama i tekstom revizije. Rasterizacija može ukloniti aktivne strukture, ali narušava pristupačnost/pretragu i ne uklanja vidljivi sadržaj niti stil pisanja.
-6. Izračunajte hash konačnog artefakta i prenesite **samo** tu kopiju kroz publication compartment.
 
-## Privacy Pass: anonimna autorizacija za dizajnere servisa
+5. Pretražite prikazani izlaz u potrazi za imenima, putanjama, adresama e-pošte i tekstom revizija. Rasterizacija može ukloniti aktivne strukture, ali narušava pristupačnost/pretraživanje i ne uklanja vidljivi sadržaj ni stil pisanja.
+6. Izračunajte heš konačnog artefakta i prenesite **samo** tu kopiju kroz odeljak za objavljivanje.
 
-Privacy Pass razdvaja **izdavanje** tokena od njihove **iskorišćenosti**. Origin može saznati da klijent poseduje token odobren od issuer-a, a da ne sazna konkretnu interakciju klijenta prilikom izdavanja. Ponovna upotreba tokena, jedinstveni metadata podaci, vremensko podudaranje ili koluzija mogu ponovo uvesti mogućnost povezivanja.<sup>[[10]](#references)</sup>
+## <span class="translation-source-anchor" id="privacy-pass-anonymous-authorization-for-service-designers"></span>Privacy Pass: anonimno ovlašćivanje za dizajnere usluga
 
-Bezbedan obrazac implementacije:
+Privacy Pass razdvaja **izdavanje** tokena od njegovog **iskorišćavanja**. Poreklo može saznati da klijent poseduje token koji je odobrio izdavalac, a da pritom ne sazna za konkretnu interakciju klijenta prilikom izdavanja. Ponovna upotreba tokena, jedinstveni metapodaci, vreme ili dosluh mogu ponovo uspostaviti mogućnost povezivanja.<sup>[[10]](#references)</sup>
 
-1. Definišite tvrdnju koju token dokazuje (na primer, podobnost za rate-limit), a ne skrivenu globalnu identifikaciju.
-2. Koristite standardizovanu arhitekturu i protokole za izdavanje; nemojte implementirati blind-signature cryptography od nule.
-3. Razdvojite administraciju issuer/attester-a i origin-a kada to zahtevano svojstvo nalaže.
-4. Svedite javne/private token metadata podatke na minimum i obezbedite da anonymity set-ovi budu dovoljno veliki.
-5. Izdajte batch-eve pre upotrebe, kada je to podržano, kako se vreme izdavanja ne bi trivijalno poklapalo sa vremenom iskorišćenosti.
-6. Iskoristite svaki token jednom, validirajte challenge vezan za origin i obrišite stanje tokena kojima je istekao rok.
-7. Sprečite da cookies, IP logging i application accounts neprimetno ponište svojstvo privatnosti tokena.
-8. Testirajte da li issuer i origin logovi mogu povezati kontrolisani događaj izdavanja i iskorišćenosti pomoću vremenskog podudaranja, metadata podataka ili jedinstvenih grešaka.
+Obrazac za bezbednu primenu:
 
-Privacy Pass je funkcija aplikacije, a ne nešto što korisnik može naknadno dodati proizvoljnom nalogu.
+1. Definišite tvrdnju koju token dokazuje (na primer, ispunjavanje uslova za ograničenje stope zahteva), a ne skriveni globalni identitet.
+2. Koristite standardizovanu arhitekturu i protokole za izdavanje; nemojte sami implementirati kriptografiju slepog potpisa.
+3. Razdvojite administraciju izdavaoca/atestatora i izvora kada to zahteva željeno svojstvo.
+4. Svedite javne/privatne metapodatke tokena na minimum i obezbedite dovoljno velike skupove anonimnosti.
+5. Ako je podržano, izdajte tokene u serijama pre korišćenja, kako vreme izdavanja ne bi moglo jednostavno da se poveže s vremenom iskorišćavanja.
+6. Iskoristite svaki token samo jednom, proverite izazov vezan za izvor i izbrišite stanje isteklih tokena.
+7. Pazite da kolačići, beleženje IP adresa i nalozi u aplikaciji ne ponište neprimetno svojstvo privatnosti tokena.
+8. Proverite da li se zapisnici izdavaoca i izvora mogu povezati u kontrolisanom događaju izdavanja i iskorišćavanja pomoću vremena, metapodataka ili jedinstvenih grešaka.
 
-## Communications verification checklist
+Privacy Pass je funkcija aplikacije, a ne nešto što korisnik može naknadno da doda proizvoljnom nalogu.
 
-- [ ] Kontakt/pozivnica/ključ je nezavisno autentifikovan.
-- [ ] Izloženost phone number-a, username-a, profila, grupe i upload-a kontakata je razjašnjena.
-- [ ] Direktni IP, relay, Tor, push-provider i local-radio posmatrači su navedeni.
-- [ ] Notification previews, wearables, povezani desktop računari i backups su testirani.
-- [ ] Fajlovi su sanitizovani, po potrebi enkriptovani i otvoreni u disposable context-u.
-- [ ] Recovery funkcioniše bez povezivanja nepovezanih identiteta.
-- [ ] Za logove, istoriju i privremene share servise postoji pravilo za gašenje/čuvanje.
+## <span class="translation-source-anchor" id="communications-verification-checklist"></span>Kontrolna lista za proveru komunikacija
 
-## <span class="translation-source-anchor" id="references"></span>Литература
+- [ ] Kontakt/pozivnica/ključ nezavisno su provereni.
+- [ ] Poznato je kakva je izloženost broja telefona, korisničkog imena, profila, grupe i otpremanja kontakata.
+- [ ] Navedeni su posmatrači direktne IP adrese, releja, Tor-a, provajdera push obaveštenja i lokalne radio-veze.
+- [ ] Testirani su pregledi obaveštenja, nosivi uređaji, povezani računari i rezervne kopije.
+- [ ] Datoteke su očišćene od metapodataka, po potrebi šifrovane i otvorene u privremenom okruženju.
+- [ ] Oporavak funkcioniše bez povezivanja nepovezanih identiteta.
+- [ ] Za zapisnike, istoriju i privremene usluge za deljenje utvrđeno je pravilo isključivanja/čuvanja.
 
-- [1] [Signal — Privatnost phone number-a i usernames](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
-- [2] [Signal — Sealed Sender](https://signal.org/blog/sealed-sender/)
-- [3] [SimpleX — Privacy Policy i uslovi korišćenja](https://simplex.chat/privacy/) and [Protocol design](https://simplex.chat/docs/simplex.html)
-- [4] [SimpleX — Vodič za privatnost i bezbednost](https://simplex.chat/docs/guide/privacy-security.html)
-- [5] [Briar — Kako funkcioniše](https://briarproject.org/how-it-works/) and [Quick Start](https://briarproject.org/quick-start/)
-- [6] [OnionShare — Dizajn bezbednosti](https://docs.onionshare.org/2.6/en/security.html)
-- [7] [OnionShare 2.6.3 — Napredna upotreba i CLI](https://docs.onionshare.org/2.6.3/en/advanced.html)
-- [8] [`age` — zvanični CLI i upotreba](https://github.com/FiloSottile/age)
-- [9] [ExifTool FAQ — Bezbedno uklanjanje metadata podataka](https://exiftool.org/faq.html#Q32)
-- [10] [RFC 9576 — Privacy Pass arhitektura](https://www.rfc-editor.org/rfc/rfc9576.html), [RFC 9577 — HTTP Authentication](https://www.rfc-editor.org/rfc/rfc9577.html), and [RFC 9578 — Issuance Protocols](https://www.rfc-editor.org/rfc/rfc9578.html)
+## <span class="translation-source-anchor" id="references"></span>Literatura
+
+- [1] [Signal — privatnost broja telefona i korisnička imena](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
+- [2] [Signal — zapečaćeni pošiljalac](https://signal.org/blog/sealed-sender/)
+- [3] [SimpleX — politika privatnosti i uslovi korišćenja](https://simplex.chat/privacy/) i [dizajn protokola](https://simplex.chat/docs/simplex.html)
+- [4] [SimpleX — vodič za privatnost i bezbednost](https://simplex.chat/docs/guide/privacy-security.html)
+- [5] [Briar — kako funkcioniše](https://briarproject.org/how-it-works/) i [brzi početak](https://briarproject.org/quick-start/)
+- [6] [OnionShare — bezbednosni dizajn](https://docs.onionshare.org/2.6/en/security.html)
+- [7] [OnionShare 2.6.3 — напредна употреба и CLI](https://docs.onionshare.org/2.6.3/en/advanced.html)
+- [8] [`age` — званични CLI и упутство за употребу](https://github.com/FiloSottile/age)
+- [9] [Честа питања о ExifTool-у — безбедно уклањање метаподатака](https://exiftool.org/faq.html#Q32)
+- [10] [RFC 9576 — архитектура Privacy Pass-а](https://www.rfc-editor.org/rfc/rfc9576.html), [RFC 9577 — HTTP аутентификација](https://www.rfc-editor.org/rfc/rfc9577.html), и [RFC 9578 — протоколи за издавање](https://www.rfc-editor.org/rfc/rfc9578.html)
 {{#include ../banners/hacktricks-training.md}}

@@ -121,8 +121,8 @@
   - [Pyscript](generic-methodologies-and-resources/python/pyscript.md)
   - [Veb zahtevi](generic-methodologies-and-resources/python/web-requests.md)
   - [Osnove jezika Python](generic-methodologies-and-resources/python/basic-python.md)
-- [Napadi bočnim kanalima na protokole za razmenu poruka](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
-  - [Sporedni kanal paketa prethodnih ključeva za WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
+- [E2EE Messenger vremenski bočni kanali potvrda o isporuci](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
+- [WhatsApp bočni kanal dopune paketa predključeva](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
 - [Modelovanje pretnji](generic-methodologies-and-resources/threat-modeling.md)
 - [Izlazak iz Lua peskovnika](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
