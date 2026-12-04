@@ -14,6 +14,7 @@ on:
       # Tool-only releases can be reviewed and dispatched without scheduling a book backfill.
       - 'scripts/translation_backlog.py'
       - 'scripts/upload_immutable_images.sh'
+      - 'scripts/cloudfront_invalidate.sh'
       - 'scripts/publish_search_index.py'
       - 'scripts/audit_translation_editions.py'
       - 'scripts/translation_matrix.py'
@@ -336,7 +337,7 @@ jobs:
             aws s3 cp "$file" "s3://hacktricks-wiki/$path" --content-type "text/html; charset=utf-8" --no-progress
             paths+=("/$path")
           done
-          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "${paths[@]}"
+          bash scripts/cloudfront_invalidate.sh "$DISTRIBUTION_ID" "${paths[@]}"
 
       - name: Publish the license redirect
         if: ${{ inputs.license_only }}
@@ -352,7 +353,7 @@ jobs:
             aws s3 cp .github/license-redirect.html "s3://hacktricks-wiki$path" --content-type "text/html; charset=utf-8" --no-progress
             paths+=("$path")
           done < "$RUNNER_TEMP/license-locales"
-          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "${paths[@]}"
+          bash scripts/cloudfront_invalidate.sh "$DISTRIBUTION_ID" "${paths[@]}"
 
       - name: Publish only localized navigation and search scripts
         if: ${{ inputs.ui_assets_only }}
@@ -399,7 +400,7 @@ jobs:
           for index in "${!paths[@]}"; do
             aws s3 cp "${files[$index]}" "s3://hacktricks-wiki${paths[$index]}" --content-type "application/javascript; charset=utf-8" --no-progress
           done
-          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "${paths[@]}" /book.js /theme/ht_searcher.js
+          bash scripts/cloudfront_invalidate.sh "$DISTRIBUTION_ID" "${paths[@]}" /book.js /theme/ht_searcher.js
 
   select-languages:
     if: ${{ github.event_name != 'pull_request' && !inputs.validate_only && !inputs.audit_only && !inputs.error_pages_only && !inputs.license_only && !inputs.ui_assets_only }}
@@ -501,6 +502,7 @@ jobs:
           fi
           cp scripts/render_localized_error.py scripts/translation_matrix.py /tmp/
           cp scripts/seo_postprocess.py /tmp/seo_postprocess.py
+          cp scripts/cloudfront_invalidate.sh /tmp/cloudfront_invalidate.sh
           cp scripts/publish_search_index.py /tmp/publish_search_index.py
           git checkout --detach "$SOURCE_REF"
           cp .github/license-redirect.html /tmp/license-redirect.html
@@ -963,8 +965,7 @@ jobs:
           test -s book/toc.js
           aws s3 cp book/toc.html "s3://hacktricks-wiki/$BRANCH/toc.html"
           aws s3 cp book/toc.js "s3://hacktricks-wiki/$BRANCH/toc.js"
-          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" \
-            --paths "/$BRANCH/toc.html" "/$BRANCH/toc.js"
+          bash /tmp/cloudfront_invalidate.sh "$DISTRIBUTION_ID" "/$BRANCH/toc.html" "/$BRANCH/toc.js"
 
       - name: Post-process SEO artifacts
         if: ${{ !inputs.navigation_only || inputs.landing_only || inputs.faq_only || inputs.welcome_only }}
@@ -997,8 +998,7 @@ jobs:
           test -s book/index.html
           python /tmp/translation_backlog.py verify-publish-revision --language "$BRANCH"
           aws s3 cp book/index.html "s3://hacktricks-wiki/$BRANCH/index.html" --content-type "text/html; charset=utf-8" --no-progress
-          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" \
-            --paths "/$BRANCH/" "/$BRANCH/index.html"
+          bash /tmp/cloudfront_invalidate.sh "$DISTRIBUTION_ID" "/$BRANCH/" "/$BRANCH/index.html"
 
       - name: Publish only the selected localized welcome pages
         if: ${{ inputs.faq_only || inputs.welcome_only }}
@@ -1021,7 +1021,7 @@ jobs:
             aws s3 cp "book/$page" "s3://hacktricks-wiki/$BRANCH/$page" --content-type "text/html; charset=utf-8" --no-progress
             paths+=("/$BRANCH/$page")
           done
-          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "${paths[@]}"
+          bash /tmp/cloudfront_invalidate.sh "$DISTRIBUTION_ID" "${paths[@]}"
 
       - name: Publish only the requested localized chapters
         if: ${{ inputs.retry_only }}
@@ -1069,7 +1069,7 @@ jobs:
             fi
           done < /tmp/requested-html.txt
           if ((${#paths[@]})); then
-            aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "${paths[@]}"
+            bash /tmp/cloudfront_invalidate.sh "$DISTRIBUTION_ID" "${paths[@]}"
           fi
           exit "$incomplete"
 
