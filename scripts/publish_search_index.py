@@ -74,6 +74,8 @@ def remote_master(repo: str) -> str | None:
 def publish(url: str, files: list[tuple[str, str]], message: str, *, reset_history: bool = False,
             deadline_seconds: float = 1500, max_delay: float = 60, workdir: str | None = None,
             sleep=time.sleep) -> str:
+    # git runs inside the work repository, so relative sources must be resolved first.
+    files = [(os.path.abspath(source), dest) for source, dest in files]
     for source, _ in files:
         if not os.path.isfile(source):
             raise SystemExit(f"Missing search index file: {source}")
