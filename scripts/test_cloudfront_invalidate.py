@@ -55,6 +55,20 @@ class CloudFrontInvalidateTests(unittest.TestCase):
         _, calls = self.run_script("/en/*", "/robots.txt", "/sitemap.xml", "/fr/404.html", "/robots.txt")
         self.assertEqual(self.paths_of(calls[0]), ["/robots.txt", "/sitemap.xml", "/en/*", "/fr/404.html"])
 
+    def test_several_editions_become_one_site_wildcard(self):
+        paths = [f"/{lang}/{name}" for lang in ("es", "fr", "ja") for name in ("book.js", "toc.js")]
+        _, calls = self.run_script(*paths, "/book.js")
+        self.assertEqual(self.paths_of(calls[0]), ["/*"])
+
+    def test_one_file_in_every_edition_becomes_one_site_wildcard(self):
+        langs = "af de el en es fr hi it ja ko pl pt sr sw tr uk vi zh".split()
+        _, calls = self.run_script(*(f"/{lang}/404.html" for lang in langs), "/404.html")
+        self.assertEqual(self.paths_of(calls[0]), ["/*"])
+
+    def test_one_wildcard_keeps_root_files(self):
+        _, calls = self.run_script("/en/*", "/robots.txt")
+        self.assertEqual(self.paths_of(calls[0]), ["/robots.txt", "/en/*"])
+
     def test_no_paths_creates_no_invalidation(self):
         result, calls = self.run_script()
         self.assertEqual(result.returncode, 0)

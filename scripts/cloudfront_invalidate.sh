@@ -5,7 +5,8 @@
 # wildcard path is billed as one path. Several paths below the same top-level
 # folder (one language edition) are therefore sent as a single "/<folder>/*".
 # Objects that did not change are simply refetched from S3 on the next request.
-# A folder with one path and files at the site root keep their exact path.
+# A folder with one path and files at the site root keep their exact path, and
+# a request that would touch several editions becomes a single "/*".
 #
 # Only 15 wildcard invalidations may be in progress at once, and every language
 # job of a run publishes at the same time, so that error is retried.
@@ -29,6 +30,13 @@ mapfile -t paths < <(printf '%s\n' "$@" | awk -F/ '
       print ((folder in several) ? "/" folder "/*" : first[folder])
     }
   }')
+
+# Several editions in one request (site-wide UI assets) would need one wildcard
+# each, past the limit of 15 in progress, and one file in every edition (error
+# pages, license redirects) is billed per edition. "/*" is one path.
+if (($(printf '%s\n' "${paths[@]}" | grep -c '/\*$') > 1 || ${#paths[@]} > 15)); then
+  paths=("/*")
+fi
 
 echo "Invalidating ${#paths[@]} CloudFront path(s) for $# published path(s): ${paths[*]}"
 for attempt in 1 2 3 4 5 6 7 8; do
