@@ -1,89 +1,92 @@
-# Gizliliği Koruyan İletişim ve Paylaşım
+# <span class="translation-source-anchor" id="privacy-preserving-communications-and-sharing"></span>Gizliliği Koruyan İletişim ve Paylaşım
 
 {{#include ../banners/hacktricks-training.md}}
 
-Uçtan uca şifreleme içeriği korur. Hesabı, telefon numarasını, iletişim grafiğini, IP adresini, push token'ını, bildirim önizlemesini, zamanlamayı, dosya metadata'sını veya alıcının davranışını otomatik olarak gizlemez. Bir aracı, kaldırdığı metadata'ya ve dahil ettiği gözlemcilere göre seçin.
+Uçtan uca şifreleme içeriği korur. Hesabı, telefon numarasını, kişi ağını, IP adresini, anlık bildirim belirtecini, bildirim önizlemesini, zamanlamayı, dosya üst verilerini veya alıcının davranışlarını otomatik olarak gizlemez. Bir aracı, kaldırdığı üst verilere ve ortaya çıkardığı gözlemcilere göre seçin.
 
-## İletişim modellerini karşılaştırma
+Mesajlaşmaya özgü üst veri sızıntıları için [teslim alındı bildirimi zamanlaması](../generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md), WhatsApp, Signal ve Threema'da istemci etkinliği ile konum çıkarımını kapsar; [WhatsApp ön anahtar paketinin tükenmesi](../generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md) ise teslim edilmiş mesaj gerektirmeyen, sunucu tarafında ayrı bir yeniden doldurma oracle'ıdır.
 
-| Araç/model | Yararlı özellik | Kalan gözlemciler ve sınırlamalar |
+## <span class="translation-source-anchor" id="compare-communication-models"></span>İletişim modellerini karşılaştırın
+
+| Tool/model | Yararlı özellik | Geriye kalan gözlemciler ve sınırlamalar |
 |---|---|---|
-| Signal | Olgun E2EE; kullanıcı adları numara paylaşmadan iletişim başlatabilir; sealed sender servis metadata'sını azaltır | Kayıt için telefon numarası gerekir; servis, push sağlayıcısı, kişiler ve endpoint'ler bazı gözlemleri korur |
-| SimpleX | Global kullanıcı tanımlayıcısı yok; kişi başına kuyruklar; isteğe bağlı Tor transport | Relay zamanlaması/transport, push servisi, davetler ve endpoint'ler; daha yeni/küçük ekosistem |
-| Briar | Doğrudan senkronizasyon; çevrimiçiyken Tor; çevrimdışıyken Bluetooth/Wi-Fi; merkezi mesaj deposu yok | Kişiler ve endpoint'ler; yerel radyo gözlemcileri; Android odaklı; her iki taraf da kullanılabilir olmalı veya Mailbox kullanılmalı |
-| OnionShare | Geçici onion service üzerinden doğrudan dosya/alma/sohbet/site; storage provider yok | Gönderen bilgisayarı service olarak çalışır; link sahibi erişimi öğrenir; zamanlama ve endpoint'ler kalır |
-| `age` encrypted file | Transport'tan bağımsız basit alıcı anahtarı şifrelemesi | Transport göndereni/alıcıyı/zamanlamayı/boyutu görür; dosya adları/arşiv metadata'sı ve endpoint'ler kalır |
-| Ordinary email + TLS | Sunucudan sunucuya kanal şifrelemesi | Her iki mail provider da normalde içeriği okuyabilir ve routing/account metadata'sını saklayabilir |
+| Sinyal | Gelişmiş uçtan uca şifreleme; kullanıcı adları telefon numarasını paylaşmadan iletişim başlatmayı sağlar; mühürlü gönderen, hizmet üst verilerini azaltır | Kayıt için telefon numarası gerekir; hizmet, anlık bildirim sağlayıcısı, kişiler ve uç noktalar bazı gözlemleri saklar |
+| SimpleX | Küresel kullanıcı tanımlayıcısı yok; her kişi için ayrı kuyruklar; isteğe bağlı Tor aktarımı | Aktarma zamanlaması/taşıması, anlık bildirim hizmeti, davetler ve uç noktalar; daha yeni/küçük bir ekosistem |
+| Briar | Doğrudan eşitleme; çevrimiçiyken Tor; çevrimdışıyken Bluetooth/Wi-Fi; merkezi mesaj deposu yok | Kişiler ve uç noktalar; yerel radyo gözlemcileri; Android odaklı; her iki tarafın da erişilebilir olması veya Posta Kutusu'nun kullanılması gerekir |
+| OnionShare | Geçici bir onion hizmeti üzerinden doğrudan dosya gönderme/alma, sohbet ve site barındırma; depolama sağlayıcısı yok | Gönderenin bilgisayarı hizmeti sunar; bağlantıya sahip olan erişimi öğrenir; zamanlama ve uç noktalar görünür kalır |
+| `age` şifreli dosya | Aktarımdan bağımsız, alıcının anahtarını kullanan basit şifreleme | Aktarım katmanı göndereni/alıcıyı/zamanlamayı/boyutu görür; dosya adları/arşiv üst verileri ve uç noktalar görünür kalır |
+| Sıradan e-posta + TLS | Sunucular arası kanal şifrelemesi | Her iki e-posta sağlayıcısı da içeriği normalde okuyabilir ve yönlendirme/hesap üst verilerini saklayabilir |
 
-## Signal: numara ifşa etmeden özel iletişim kurma
+## <span class="translation-source-anchor" id="signal-private-contact-without-number-disclosure"></span>Signal: numarayı açıklamadan özel iletişim
 
-Signal kullanıcı adları, kullanıcının telefon numarasını yeni kişiye ifşa etmeden sohbet başlatabilir; ancak kayıt için telefon numarası gerekmeye devam eder.<sup>[[1]](#references)</sup> Sealed sender, tüm IP/zamanlama korelasyonlarına karşı direnç değil, kademeli bir metadata korumasıdır.<sup>[[2]](#references)</sup>
+Signal kullanıcı adları, kullanıcının telefon numarasını yeni kişiye açıklamadan sohbet başlatmayı sağlar; ancak kayıt için telefon numarası gerekir.<sup>[[1]](#references)</sup> Sealed Sender, tüm IP/zamanlama korelasyonlarına karşı koruma değil, üst veriler için ek bir korumadır.<sup>[[2]](#references)</sup>
 
-### İş akışı
+### <span class="translation-source-anchor" id="workflow"></span>İş akışı
 
-1. Signal'ı resmi app store/projesinden yükleyin ve önce OS'yi güncelleyin.
-2. Yasal olarak kullanma hakkına sahip olduğunuz bir numarayla kayıt olun. Kiralanmış SMS aktivasyonları, başka birinin numarasını veya sahte kimlikle edinilmiş bir provider hesabını kullanmayın.
-3. **Settings → Privacy → Phone Number** bölümünde, threat model'e göre numarayı kimlerin görebileceğini ve hesabı numarayla kimlerin bulabileceğini ayarlayın.
-4. Yeni kişi keşfi için bir kullanıcı adı oluşturun. Kullanıcı adının tam linkini/QR kodunu önceden authenticated bir channel üzerinden paylaşın; kullanıcı adları değişebilir ve profil adı değildir.
-5. Kolaylık bağlantılandırma riskine değmiyorsa kişi upload/izinlerini devre dışı bırakın ve platform destekliyorsa kişileri manuel olarak ekleyin.
-6. Hassas içerik göndermeden önce kişi ayrıntılarını açın ve safety number/QR kodunu ikinci bir channel üzerinden veya yüz yüze karşılaştırın.
-7. Linked devices, registration lock/PIN, bildirim önizlemeleri, screen security, call relaying, disappearing-message varsayılanları ve backup davranışını gözden geçirin.
-8. Hassas olmayan bir test mesajı gönderin ve arama yapın. Her iki tarafta lock-screen, desktop, wearable ve cloud-notification izlerini inceleyin.
-9. Değişen bir safety number'ı veya beklenmeyen bir linked device'ı otomatik olarak kapatılacak bir uyarı değil, soruşturma olayı olarak ele alın.
+1. Signal'ı resmî uygulama mağazasından/projesinden yükleyin ve önce işletim sistemini güncelleyin.
+2. Yasal olarak kullanma hakkına sahip olduğunuz bir numarayla kaydolun. Kiralık SMS aktivasyonları, başka birinin numarasını veya sahte kimlikle edinilmiş bir sağlayıcı hesabını kullanmayın.
+3. **Ayarlar → Gizlilik → Telefon Numarası** bölümünde, tehdit modelinize göre numarayı kimlerin görebileceğini ve hesabı numarayla kimlerin bulabileceğini belirleyin.
+4. Yeni kişilerin sizi bulabilmesi için bir kullanıcı adı oluşturun. Tam bağlantıyı/QR kodunu önceden kimliği doğrulanmış bir kanal üzerinden paylaşın; kullanıcı adları değiştirilebilir ve profil adı değildir.
+5. Kolaylık, bağlantı kurulması riskine değmiyorsa kişileri yükleme/izinlerini devre dışı bırakın ve platformun desteklediği yerlerde kişileri elle ekleyin.
+6. Hassas içerik göndermeden önce kişinin ayrıntılarını açın ve güvenlik numarasını/QR kodunu ikinci bir kanaldan veya yüz yüze karşılaştırın.
+7. Bağlı cihazları, kayıt kilidini/PIN'i, bildirim önizlemelerini, ekran güvenliğini, aramaların aktarılmasını, kaybolan mesaj varsayılanlarını ve yedekleme davranışını gözden geçirin.
+8. Hassas olmayan bir test mesajı gönderin ve arama yapın. Her iki tarafta da kilit ekranı, masaüstü, giyilebilir cihaz ve bulut bildirimi izlerini inceleyin.
+9. Değişen bir güvenlik numarasını veya beklenmedik bir bağlı cihazı, otomatik olarak göz ardı edilecek bir uyarı değil, araştırılması gereken bir olay olarak ele alın.
 
-Takma adlı profil fotoğrafını, bio'yu, grup üyeliğini veya programı kimlik belirten bir Signal bağlamıyla birleştirmeyin.
+Takma adlı bir profil fotoğrafını, biyografiyi, grup üyeliğini veya programı kimliğinizi açığa çıkaran bir Signal bağlamıyla karıştırmayın.
 
-## SimpleX: global tanımlayıcı olmadan kişi başına bağlantılar
+## <span class="translation-source-anchor" id="simplex-per-contact-connections-without-a-global-identifier"></span>SimpleX: genel bir tanımlayıcı olmadan, kişi başına bağlantılar
 
-SimpleX mesajları tek yönlü kuyruklar üzerinden yönlendirir ve ağ genelinde bir kullanıcı tanımlayıcısı atamaz. Kendi policy'si yine de transport session'larını, geçici server verilerini, push-notification ödünleşimlerini ve endpoint sorumluluğunu belgeler.<sup>[[3]](#references)</sup>
+SimpleX, mesajları tek yönlü kuyruklar üzerinden yönlendirir ve ağ genelinde kullanılan bir kullanıcı tanımlayıcısı atamaz. Kendi politikası yine de aktarım oturumlarını, geçici sunucu verilerini, anlık bildirim ödünleşimlerini ve uç nokta sorumluluğunu belgeliyor.<sup>[[3]](#references)</sup>
 
-### İş akışı
+### <span class="translation-source-anchor" id="workflow-1"></span>İş akışı
 
-1. Bakımı sürdürülen bir client'ı resmi proje/store üzerinden indirin ve publisher'ı doğrulayın. Kimliklerin birbirine karışmaması gereken durumlarda özel bir OS/app profili kullanın.
-2. Bağlama özgü bir görünen ad ve görsel içeren **local** bir profil oluşturun. Backup olmadan uygulamayı silmek profilin ve bağlantıların kaybedilmesine neden olabilir.
-3. İlk açılışta bildirim modunu bilinçli şekilde seçin. Anlık mobile push, Apple/Google altyapısına ek metadata ifşa edebilir.
-4. Bir kişi için tek kullanımlık bir invitation link oluşturun. Linki authenticated bir channel üzerinden aktarın; canlı bir daveti alan herkes onu kullanmayı deneyebilir.
-5. Bağlandıktan sonra kişi ayrıntılarını açın ve security code'u yüz yüze veya bağımsız, doğrulanmış bir channel üzerinden karşılaştırın.<sup>[[4]](#references)</sup>
-6. Destekleniyorsa aynı profili ilgisiz gruplarda yeniden kullanmak yerine grup başına incognito bir profil kullanın.
-7. Local network/server doğrudan IP'yi görmemeliyse client'ın desteklediği Tor transport'ı yapılandırın. Değişiklikten sonra bağlantıyı doğrulayın; desteklenmeyen bir system proxy'yi zorlamayın.
-8. Delivery receipts, link previews, calls, automatic downloads ve database export/backup ayarlarını gözden geçirin. Bunların her biri metadata'yı veya endpoint exposure'ını değiştirir.
-9. Aynı live profile state'i çoğaltmadan, yedek ve izole bir cihazda recovery'yi test edin; proje eşzamanlı kopyaların konuşmaları bozabileceği konusunda uyarır.
+1. Bakımı sürdürülen bir istemciyi resmî projeden/mağazadan indirin ve yayıncıyı doğrulayın. Kimliklerin birbirine karışmaması gerekiyorsa özel bir işletim sistemi/uygulama profili kullanın.
+2. Bağlama özel bir görünen ad ve görselle **yerel** bir profil oluşturun. Yedek almadan uygulamayı silmek, profilin ve bağlantıların kaybolmasına neden olabilir.
+3. İlk açılışta bildirim modunu bilinçli olarak seçin. Anında mobil anlık bildirim, Apple/Google altyapısına ek üst veriler açığa çıkarabilir.
+4. Tek bir kişi için tek kullanımlık bir davet bağlantısı oluşturun. Bunu kimliği doğrulanmış bir kanal üzerinden iletin; etkin bir davetiye edinen herkes onu kullanmayı deneyebilir.
+5. Bağlandıktan sonra kişinin ayrıntılarını açın ve güvenlik kodunu yüz yüze veya bağımsız, doğrulanmış bir kanal üzerinden karşılaştırın.<sup>[[4]](#references)</sup>
+6. Desteklendiği durumlarda, aynı profili birbiriyle ilgisiz gruplarda yeniden kullanmak yerine her grup için gizli bir profil kullanın.
+7. Yerel ağın/sunucunun doğrudan IP'yi görmemesi gerekiyorsa istemcinin desteklediği Tor aktarımını yapılandırın. Değişiklikten sonra bağlantıyı doğrulayın; desteklenmeyen bir sistem proxy'sini zorla kullanmayın.
+8. Teslim alındı bildirimlerini, bağlantı önizlemelerini, aramaları, otomatik indirmeleri ve veritabanı dışa aktarma/yedekleme işlemlerini gözden geçirin. Bunların her biri meta verileri veya uç noktanın maruz kalma düzeyini değiştirir.
+9. Eşzamanlı kopyaların konuşmaları aksatabileceği konusunda proje uyarıyor; yinelenen canlı profil durumunu çalıştırmadan, yalıtılmış yedek bir cihazda kurtarmayı test edin.
 
-Global tanımlayıcının olmaması, bir kişinin içerik, profilin yeniden kullanılması, davet teslimi, zamanlama veya sosyal graph üzerinden kullanıcıyı tanımlamasını engellemez.
+Küresel bir tanımlayıcının bulunmaması, bir kişinin içerik, profilin yeniden kullanımı, davet iletimi, zamanlama veya sosyal ağ üzerinden kullanıcıyı tanımlamasını engellemez.
 
-## Briar: doğrudan ve kesintilere dayanıklı mesajlaşma
+## <span class="translation-source-anchor" id="briar-direct-and-disruption-resistant-messaging"></span>Briar: doğrudan ve kesintilere dayanıklı mesajlaşma
 
-Briar, cihazlar arasında doğrudan senkronize olur; çevrimiçiyken Tor, yerel kesintilerde ise Bluetooth/Wi-Fi üzerinden çalışır. Resmi threat model, kısa menzilli radyo üzerindeki adversarial monitoring'in yalnızca sınırlı olduğunu varsayar; bu nedenle yerel wireless görünmez değildir.<sup>[[5]](#references)</sup>
+Briar, çevrimiçiyken Tor üzerinden, yerel kesintiler sırasında ise Bluetooth/Wi-Fi üzerinden cihazlar arasında doğrudan eşitlenir. Resmî tehdit modeli, kısa menzilli radyo iletişiminin yalnızca sınırlı ölçüde düşmanca izlenmesini varsayar; bu nedenle yerel kablosuz iletişim görünmez değildir.<sup>[[5]](#references)</sup>
 
-### İş akışı
+### <span class="translation-source-anchor" id="workflow-2"></span>İş akışı
 
-1. Resmi Briar distribution üzerinden yükleyin ve package source'u doğrulayın. Güncel security update'lerine sahip desteklenen bir Android cihaz kullanın.
-2. Benzersiz bir bağlam nickname'i ve güçlü bir password ile local account oluşturun. Password-reset yolu yoktur; unlock secret'ın kurtarılabildiğini test edin.
-3. Mümkün olduğunda birbirinizin QR kodlarını tarayarak kişileri yüz yüze ekleyin. Bu, kişiyi authenticate eder ve linkin korelasyon kurulabilir bir channel üzerinden gönderilmesini önler.
-4. Connectivity settings içinde yalnızca gereken transport'ları etkinleştirin: Tor/Internet, Wi-Fi ve/veya Bluetooth. Gerekmiyorsa local radio'ları devre dışı bırakın.
-5. Asenkron teslimat için özel ve sürekli çalışan bir cihazda Briar Mailbox'ı değerlendirin; onu bir message server gibi envanterleyin ve fiziksel olarak koruyun.
-6. Internet kullanılabilirken zararsız bir test gönderin, ardından Internet'i owner-authorized bir konumda devre dışı bırakarak planlanan kesinti yolunu test edin.
-7. Android backup'larını, bildirim önizlemelerini, screenshot'ları ve dışa aktarılan içeriği inceleyin. Local encrypted storage, endpoint unlock/compromise edildiğinde açığa çıkar.
-8. Kayıp kişileri/cihazları kaldırın ve fiziksel kontrol veya account password tehlikeye girdiyse tüm context'i kullanımdan çıkarın.
+1. Resmî Briar dağıtımını yükleyin ve paket kaynağını doğrulayın. Güncel güvenlik güncellemelerine sahip, desteklenen bir Android cihaz kullanın.
+2. Benzersiz, bağlama uygun bir takma ad ve güçlü bir parola kullanarak yerel bir hesap oluşturun. Parola sıfırlama yolu yoktur; kilit açma parolasının kurtarılabilir olduğundan emin olun.
+3. Mümkün olduğunda birbirinizin QR kodlarını tarayarak yüz yüze kişi ekleyin. Bu, kişinin kimliğini doğrular ve ilişkilendirilebilecek bir kanal üzerinden bağlantı göndermekten kaçınmanızı sağlar.
+4. Bağlantı ayarlarında yalnızca gereken aktarım yöntemlerini etkinleştirin: Tor/İnternet, Wi-Fi ve/veya Bluetooth. Gerekli olmadığında yerel radyoları devre dışı bırakın.
+5. Eşzamansız iletim için, özel ve sürekli açık bir cihazda Briar Mailbox kullanmayı değerlendirin; envanterini tutun ve fiziksel olarak bir mesaj sunucusu gibi koruyun.
+6. İnternet varken zararsız bir test mesajı gönderin, ardından sahibinin izin verdiği bir konumda İnternet'i devre dışı bırakarak planlanan kesinti senaryosunu test edin.
+7. Android yedeklerini, bildirim önizlemelerini, ekran görüntülerini ve dışa aktarılan içerikleri inceleyin. Uç noktanın kilidi açıldığında veya cihaz ele geçirildiğinde, yerel şifreli depolama alanı açığa çıkar.
+8. Kişinin fiziksel denetimi veya hesap parolası tehlikeye girerse kaybolan kişileri/cihazları kaldırın ve ilgili bağlamın tamamını kullanımdan kaldırın.
 
-## OnionShare: doğrudan geçici aktarım
+## <span class="translation-source-anchor" id="onionshare-direct-temporary-transfer"></span>OnionShare: doğrudan ve geçici aktarım
 
-OnionShare, gönderen/alıcı bilgisayarında bir onion service çalıştırır; dosyalar bir storage provider'a upload edilmez ve trafik Tor içinde uçtan uca şifrelenir.<sup>[[6]](#references)</sup> Tam onion URL'si bir bearer capability'dir ve korunmalıdır.
+OnionShare, gönderenin/alıcıların bilgisayarında bir onion hizmeti çalıştırır; dosyalar bir depolama sağlayıcısına yüklenmez ve Tor içindeki trafik uçtan uca şifrelenir.<sup>[[6]](#references)</sup> Onion URL'sinin tamamı, elinde bulunduranın erişim sağlayabileceği bir yetkidir ve korunmalıdır.
 
-### GUI file-sharing iş akışı
+### <span class="translation-source-anchor" id="gui-file-sharing-workflow"></span>GUI üzerinden dosya paylaşımı iş akışı
 
-1. OnionShare'ı resmi imzalı distribution üzerinden, alıcı tarafına da Tor Browser'ı yükleyin.
-2. Dosyaların **sanitized copies** kopyalarını özel bir staging directory'ye koyun. OnionShare'ı kişisel home directory'ye yönlendirmeyin.
-3. **Share Files** seçeneğini açın, yalnızca staging dosyalarını ekleyin, private key/access protection'ı etkin bırakın ve tek alıcı için **Stop sharing after files have been sent** seçeneğini etkin tutun.
-4. Paylaşımı başlatın ve tam onion URL'sini önceden authenticated bir E2EE channel üzerinden gönderin. URL'yi email'e, issue tracker'lara veya public chat'lere yapıştırmayın.
-5. Alıcı URL'yi Tor Browser'da açar, beklenen dosya adlarını/boyutu göndericiyle doğrular ve indirme yapar.
-6. Dosyanın kendisi security boundary olduğunda, bütünlük için önceden kararlaştırılmış veya ayrı şekilde iletilmiş SHA-256 digest'ini iki taraf da karşılaştırır.
-7. OnionShare'ın indirmeden sonra durduğunu doğrulayın; aksi halde manuel olarak durdurun ve uygulamayı kapatın.
-8. Staging kopyasını retention policy'ye göre silin ve istenmeyen dosya adı ifşası için OnionShare history/log ayarlarını inceleyin.
+1. OnionShare'i resmî imzalı dağıtımından, alıcı tarafına da Tor Browser'ı yükleyin.
+2. Dosyaların **arıtılmış kopyalarını** özel bir hazırlık dizinine koyun. OnionShare'i kişisel ana dizininize yönlendirmeyin.
+3. **Dosyaları Paylaş** seçeneğini açın, yalnızca hazırlanan dosyaları ekleyin, özel anahtar/erişim korumasını etkin bırakın ve tek bir alıcı için **Dosyalar gönderildikten sonra paylaşımı durdur** seçeneğini etkin tutun.
+4. Paylaşımı başlatın ve onion URL'sinin tamamını önceden kimliği doğrulanmış bir E2EE kanalı üzerinden gönderin. URL'yi e-postaya, sorun takip sistemlerine veya herkese açık sohbetlere yapıştırmayın.
+5. Alıcı URL'yi Tor Browser'da açar, beklenen dosya adlarını/boyutunu gönderenle doğrular ve indirir.
+6. Dosyanın kendisi güvenlik sınırını oluşturuyorsa, bütünlük için her iki taraf da önceden kararlaştırılmış veya ayrı bir kanaldan iletilmiş SHA-256 özetini karşılaştırır.
+7. İndirme sonrasında OnionShare'in durduğunu doğrulayın; durmadıysa elle durdurup uygulamayı kapatın.
+8. Retansiyon politikasına göre hazırlanan kopyayı silin ve OnionShare geçmişi/günlük ayarlarını inceleyerek dosya adlarının istenmeden ifşa edilip edilmediğini kontrol edin.
 
-### CLI iş akışı
+### <span class="translation-source-anchor" id="cli-workflow"></span>CLI iş akışı
 
-Resmi CLI, dosyaları positional argument olarak kabul eder ve varsayılan tek tamamlanmış paylaşımın ardından durur. Resmi CLI/Tor'ın yüklü olduğu bir host üzerinde:
+Resmî CLI, dosyaları konumsal bağımsız değişken olarak kabul eder ve varsayılan olarak tek bir paylaşım tamamlandıktan sonra durur. Resmî CLI/Tor'un yüklü olduğu bir makinede:
+
 ```bash
 # Inspect the installed version and options first
 onionshare-cli --help
@@ -91,15 +94,17 @@ onionshare-cli --help
 # Share one sanitized file; stop after one hour even if unused
 onionshare-cli --auto-stop-timer 3600 ./staging/report-clean.pdf
 ```
-Ortaya çıkan tam URL'yi güvenli biçimde iletin. Tehdit modeli ortaya çıkan maruziyeti açıkça gerektirmedikçe `--public`, `--no-autostop-sharing`, ayrıntılı dosya adı günlüğü veya persistence eklemeyin.<sup>[[7]](#references)</sup>
 
-Alınan belgeleri hostile kabul edin. Bunları kimlik barındıran ana makinede açmak yerine disposable bir VM/Dangerzone tarzı renderer içinde açın.
+Ortaya çıkan tam URL'yi güvenli bir şekilde iletin. Tehdit modeli, bunun yol açacağı ifşayı açıkça gerektirmediği sürece `--public`, `--no-autostop-sharing`, ayrıntılı dosya adı kaydı veya kalıcılık seçeneklerini eklemeyin.<sup>[[7]](#references)</sup>
 
-## `age` ile bir dosyayı bağımsız olarak şifreleme
+Alınan belgeleri kötü amaçlı kabul edin. Kimliğinizi ortaya koyan makinede açmak yerine, geçici bir VM'de/Dangerzone benzeri bir görüntüleyicide açın.
 
-Transport-independent encryption, bir storage/email provider'ın nesneyi görebileceği durumlarda kullanışlıdır. Göndereni, alıcıyı, boyutu, zamanlamayı veya dosya adını gizlemez; bunlar ayrıca ele alınmadıkça.
+## <span class="translation-source-anchor" id="encrypt-a-file-independently-with-age"></span>Bir dosyayı `age` ile bağımsız olarak şifreleyin
 
-### Alıcı kurulumu
+Aktarımdan bağımsız şifreleme, depolama/e-posta sağlayıcısının dosyayı görebileceği durumlarda yararlıdır. Göndereni, alıcıyı, boyutu, zamanlamayı veya dosya adını gizlemez; bunlar ayrıca ele alınmalıdır.
+
+### <span class="translation-source-anchor" id="recipient-setup"></span>Alıcı kurulumu
+
 ```bash
 # Creates a secret identity file; protect its permissions and backup
 age-keygen -o recipient-identity.txt
@@ -107,21 +112,27 @@ age-keygen -o recipient-identity.txt
 # Derive a public recipient file safe to share
 age-keygen -y recipient-identity.txt > recipient-public.txt
 ```
-Genel alıcı dizesini ikinci bir kanal üzerinden doğrulayın. Ardından gönderen şunu çalıştırır:
+
+Alıcının herkese açık dizesini ikinci bir kanal üzerinden doğrulayın. Ardından gönderen şu komutu çalıştırır:
+
 ```bash
 age -R recipient-public.txt -o package.tar.age package.tar
 ```
-Alıcı yeni bir path'in şifresini çözer:
+
+Alıcı, şifreyi yeni bir konuma çözer:
+
 ```bash
 age --decrypt -i recipient-identity.txt -o package-restored.tar package.tar.age
 ```
-Resmi CLI, `-o` seçeneğinin mevcut bir output'u üzerine yazdığı konusunda uyarır; bu nedenle yeni bir dizin kullanın ve dosyayı taşımadan önce digest/content değerini doğrulayın.<sup>[[8]](#references)</sup> Identity file'ı ciphertext ile birlikte asla göndermeyin.
 
-## Yeniden üretilebilir dosya sanitization pipeline'ı
+Resmî CLI, `-o` seçeneğinin mevcut bir çıktının üzerine yazdığı konusunda uyarır; bu nedenle yeni bir dizin kullanın ve dosyayı taşımadan önce özeti/içeriği doğrulayın.<sup>[[8]](#references)</sup> Kimlik dosyasını şifreli dosyayla asla göndermeyin.
 
-Metadata temizleme işlemi formata özeldir. Authenticity, forensics veya chain of custody önemli olduğunda şifrelenmiş aslı koruyun; bir kopya üzerinde çalışın.
+## <span class="translation-source-anchor" id="reproducible-file-sanitization-pipeline"></span>Tekrarlanabilir dosya temizleme hattı
 
-### JPEG örneği
+Üst verileri kaldırma işlemi biçime özeldir. Özgün dosyanın özgünlüğü, adli inceleme veya delil zinciri açısından önemli olduğu durumlarda şifrelenmiş hâlini saklayın; bir kopya üzerinde çalışın.
+
+### <span class="translation-source-anchor" id="jpeg-example"></span>JPEG örneği
+
 ```bash
 mkdir -p ./clean
 
@@ -135,58 +146,61 @@ exiftool -all= --icc_profile:all -tagsfromfile @ -colorspacetags \
 # Re-inspect the output
 exiftool -a -u -g1 ./clean/photo.jpg
 ```
-Bu, ExifTool'un daha güvenli JPEG yönergelerini izler: her etiketi körü körüne kaldırmak renk bilgilerini de kaldırabilir.<sup>[[9]](#references)</sup> Ardından pikselleri yüzler, yansımalar, ekranlar, önemli noktalar ve benzersiz hasar/gürültü desenleri açısından görsel olarak inceleyin.
 
-### Office/PDF iş akışı
+Bu yöntem, ExifTool'un JPEG için daha güvenli önerilerini izler: tüm etiketleri gelişigüzel kaldırmak renk bilgilerini de silebilir.<sup>[[9]](#references)</sup> Ardından görüntüyü inceleyerek yüzleri, yansımaları, ekranları, simge yapıları ve özgün hasar/gürültü örüntülerini kontrol edin.
 
-1. Düzenlenebilir orijinali şifrelenmiş ve yayınlama bağlamından çevrimdışı tutun.
-2. Yorumları, izlenen değişiklikleri, gizli slaytları/çalışma sayfalarını, gömülü dosyaları, kişisel şablonları ve belge özelliklerini authoring application içinde kaldırın.
-3. Özel ve temiz bir profilden yeni bir PDF dışa aktarın; bir cloud yazıcıya “yazdırmayın”.
-4. Hem biçim farkındalığına sahip araçlarla hem de kullan-at görsel renderer ile inceleyin:
+### <span class="translation-source-anchor" id="officepdf-workflow"></span>Office/PDF iş akışı
+
+1. Düzenlenebilir özgün dosyayı şifreli tutun ve yayımlama ortamından ayrı, çevrimdışı saklayın.
+2. Yazım uygulamasında yorumları, izlenen değişiklikleri, gizli slaytları/çalışma sayfalarını, gömülü dosyaları, kişisel şablonları ve belge özelliklerini kaldırın.
+3. Yeni PDF'yi özel, temiz bir profilden dışa aktarın; bulut yazıcısına “yazdırmayın”.
+4. Hem biçimi tanıyan araçlarla hem de geçici bir görsel görüntüleyiciyle inceleyin:
+
 ```bash
 exiftool -a -u -g1 ./clean/report.pdf
 pdfinfo ./clean/report.pdf
 ```
-5. Oluşturulan çıktıda adları, yolları, e-posta adreslerini ve revision metnini arayın. Rasterization, etkin yapıları kaldırabilir; ancak erişilebilirliği/aramayı olumsuz etkiler ve görünür içeriği veya yazım stilini kaldırmaz.
-6. Son artifact'ın hash'ini alın ve publication compartment üzerinden **yalnızca** bu kopyayı aktarın.
 
-## Privacy Pass: service designers için anonim authorization
+5. Oluşturulan çıktıda adları, yolları, e-posta adreslerini ve revizyon metinlerini arayın. Rasterleştirme etkin yapıları kaldırabilir; ancak erişilebilirliği/aranabilirliği azaltır ve görünür içeriği veya yazım tarzını ortadan kaldırmaz.
+6. Son dosyanın özetini alın ve yayımlama bölmesi üzerinden **yalnızca** bu kopyayı aktarın.
 
-Privacy Pass, token **issuance** işlemini **redemption** işleminden ayırır. Bir origin, client'ın issuer tarafından onaylanmış bir token'a sahip olduğunu, client'ın gerçekleştirdiği belirli issuance etkileşimini öğrenmeden tespit edebilir. Bir token'ın yeniden kullanılması, benzersiz metadata, zamanlama veya collusion, linkability'yi yeniden oluşturabilir.<sup>[[10]](#references)</sup>
+## <span class="translation-source-anchor" id="privacy-pass-anonymous-authorization-for-service-designers"></span>Privacy Pass: hizmet tasarımcıları için anonim yetkilendirme
 
-Güvenli deployment pattern:
+Privacy Pass, belirteç **verme** işlemini **kullanma** işleminden ayırır. Bir kaynak, istemcinin veren tarafından onaylanmış bir belirtece sahip olduğunu öğrenebilir; ancak istemcinin belirteç edinme sürecindeki etkileşiminin ayrıntılarını öğrenemez. Belirtecin yeniden kullanılması, benzersiz üst veriler, zamanlama veya tarafların iş birliği bağlantı kurulmasını yeniden mümkün kılabilir.<sup>[[10]](#references)</sup>
 
-1. Token'ın kanıtladığı ifadeyi (örneğin rate-limit uygunluğu) tanımlayın; gizli bir global identity tanımlamayın.
-2. Standardized architecture ve issuance protocols kullanın; blind-signature cryptography'yi sıfırdan implement etmeyin.
-3. İstenen property bunu gerektiriyorsa issuer/attester ve origin administration'ı ayırın.
-4. Public/private token metadata'yı en aza indirin ve anonymity set'lerin yeterince büyük olduğundan emin olun.
-5. Desteklendiğinde kullanımdan önce batch'ler halinde issue edin; böylece issuance time, redemption time ile kolayca eşleştirilemez.
-6. Her token'ı bir kez redeem edin, origin-bound challenge'ı validate edin ve süresi dolmuş token state'ini silin.
-7. Cookie'lerin, IP logging'in ve application account'larının token privacy property'sini fark edilmeden geçersiz kılmasını önleyin.
-8. Issuer ve origin log'larının, timing, metadata veya benzersiz hatalar kullanarak kontrollü bir issuance ve redemption event'ini birleştirip birleştiremediğini test edin.
+Güvenli dağıtım modeli:
 
-Privacy Pass bir application feature'dır; bir user'ın bunu rastgele bir account'a sonradan eklemesi mümkün değildir.
+1. Gizli bir genel kimliği değil, token’ın neyi kanıtladığını (örneğin, hız sınırı uygunluğunu) tanımlayın.
+2. Standartlaştırılmış mimariyi ve düzenleme protokollerini kullanın; kör imza kriptografisini sıfırdan uygulamayın.
+3. İstenen özellik bunu gerektiriyorsa düzenleyici/kanıtlayıcı ile kaynak yönetimini birbirinden ayırın.
+4. Herkese açık ve özel token meta verilerini en aza indirin ve anonimlik kümelerinin yeterince büyük olmasını sağlayın.
+5. Desteklendiği durumlarda, düzenleme zamanının kullanım zamanıyla kolayca eşleştirilememesi için token gruplarını kullanımdan önce düzenleyin.
+6. Her token’ı yalnızca bir kez kullanın, kaynağa bağlı sorgulamayı doğrulayın ve süresi dolmuş token durumunu silin.
+7. Çerezlerin, IP kayıtlarının ve uygulama hesaplarının token’ın gizlilik özelliğini fark ettirmeden boşa çıkarmamasını sağlayın.
+8. Düzenleyici ve kaynak günlüklerinin zamanlama, meta veriler veya benzersiz hatalar kullanarak denetimli bir düzenleme ve kullanım olayını ilişkilendirip ilişkilendiremeyeceğini test edin.
 
-## Communications verification checklist
+Privacy Pass bir uygulama özelliğidir; kullanıcının istediği bir hesaba ekleyebileceği bir şey değildir.
 
-- [ ] Contact/invitation/key bağımsız olarak authenticate edildi.
-- [ ] Phone number, username, profile, group ve contact-upload exposure anlaşıldı.
-- [ ] Direct IP, relay, Tor, push-provider ve local-radio observers listelendi.
-- [ ] Notification previews, wearables, linked desktops ve backups test edildi.
-- [ ] Files sanitize edildi, gerekirse encrypted hale getirildi ve disposable context'te açıldı.
-- [ ] Recovery, ilişkili olmayan identity'leri birbirine bağlamadan çalışıyor.
-- [ ] Logs, history ve temporary share services için bir shutdown/retention kuralı var.
+## <span class="translation-source-anchor" id="communications-verification-checklist"></span>İletişim doğrulama kontrol listesi
+
+- [ ] İletişim bilgisi/davet/anahtar bağımsız olarak doğrulandı.
+- [ ] Telefon numarası, kullanıcı adı, profil, grup ve yüklenen kişiler bilgilerinin açığa çıkma riski anlaşıldı.
+- [ ] Doğrudan IP, aktarıcı, Tor, anlık bildirim sağlayıcısı ve yerel radyo ağı gözlemcileri belirlendi.
+- [ ] Bildirim önizlemeleri, giyilebilir cihazlar, bağlı masaüstü bilgisayarlar ve yedeklemeler test edildi.
+- [ ] Dosyalar temizlendi, gerekiyorsa şifrelendi ve geçici bir ortamda açıldı.
+- [ ] Kurtarma işlemi, ilgisiz kimlikleri birbirine bağlamadan çalışıyor.
+- [ ] Günlükler, geçmiş ve geçici paylaşım hizmetleri için kapatma/saklama kuralı belirlendi.
 
 ## <span class="translation-source-anchor" id="references"></span>Kaynaklar
 
-- [1] [Signal — Phone Number Privacy and Usernames](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
-- [2] [Signal — Sealed Sender](https://signal.org/blog/sealed-sender/)
-- [3] [SimpleX — Privacy Policy and Conditions of Use](https://simplex.chat/privacy/) and [Protocol design](https://simplex.chat/docs/simplex.html)
-- [4] [SimpleX — Privacy and security guide](https://simplex.chat/docs/guide/privacy-security.html)
-- [5] [Briar — How it works](https://briarproject.org/how-it-works/) and [Quick Start](https://briarproject.org/quick-start/)
-- [6] [OnionShare — Security Design](https://docs.onionshare.org/2.6/en/security.html)
-- [7] [OnionShare 2.6.3 — Advanced Usage and CLI](https://docs.onionshare.org/2.6.3/en/advanced.html)
-- [8] [`age` — official CLI and usage](https://github.com/FiloSottile/age)
-- [9] [ExifTool FAQ — Safely removing metadata](https://exiftool.org/faq.html#Q32)
-- [10] [RFC 9576 — Privacy Pass Architecture](https://www.rfc-editor.org/rfc/rfc9576.html), [RFC 9577 — HTTP Authentication](https://www.rfc-editor.org/rfc/rfc9577.html), and [RFC 9578 — Issuance Protocols](https://www.rfc-editor.org/rfc/rfc9578.html)
+- [1] [Signal — Telefon Numarası Gizliliği ve Kullanıcı Adları](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
+- [2] [Signal — Mühürlü Gönderici](https://signal.org/blog/sealed-sender/)
+- [3] [SimpleX — Gizlilik Politikası ve Kullanım Koşulları](https://simplex.chat/privacy/) ve [Protokol tasarımı](https://simplex.chat/docs/simplex.html)
+- [4] [SimpleX — Gizlilik ve güvenlik kılavuzu](https://simplex.chat/docs/guide/privacy-security.html)
+- [5] [Briar — Nasıl çalışır?](https://briarproject.org/how-it-works/) ve [Hızlı Başlangıç](https://briarproject.org/quick-start/)
+- [6] [OnionShare — Güvenlik Tasarımı](https://docs.onionshare.org/2.6/en/security.html)
+- [7] [OnionShare 2.6.3 — İleri Düzey Kullanım ve CLI](https://docs.onionshare.org/2.6.3/en/advanced.html)
+- [8] [`age` — resmî CLI ve kullanımı](https://github.com/FiloSottile/age)
+- [9] [ExifTool SSS — Meta verileri güvenli şekilde kaldırma](https://exiftool.org/faq.html#Q32)
+- [10] [RFC 9576 — Privacy Pass Mimarisi](https://www.rfc-editor.org/rfc/rfc9576.html), [RFC 9577 — HTTP Kimlik Doğrulaması](https://www.rfc-editor.org/rfc/rfc9577.html), ve [RFC 9578 — Verme Protokolleri](https://www.rfc-editor.org/rfc/rfc9578.html)
 {{#include ../banners/hacktricks-training.md}}

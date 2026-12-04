@@ -121,8 +121,8 @@
   - [PyScript](generic-methodologies-and-resources/python/pyscript.md)
   - [Web İstekleri](generic-methodologies-and-resources/python/web-requests.md)
   - [Temel Python](generic-methodologies-and-resources/python/basic-python.md)
-- [Mesajlaşma Protokollerine Yönelik Yan Kanal Saldırıları](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
-  - [WhatsApp Ön Anahtar Paket Yan Kanalı](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
+- [E2EE Messenger Teslimat Makbuzu Zamanlama Yan Kanalları](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
+- [WhatsApp Ön Anahtar Paketi Yenileme Yan Kanalı](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
 - [Tehdit Modellemesi](generic-methodologies-and-resources/threat-modeling.md)
 - [Lua Korumalı Alanından Kaçış](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
