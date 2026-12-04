@@ -4,6 +4,8 @@
 
 End-to-end encryption protects content. It does not automatically hide the account, phone number, contact graph, IP address, push token, notification preview, timing, file metadata or recipient behavior. Select a tool by the metadata it removes and the observers it introduces.
 
+For messenger-specific metadata leakage, [delivery-receipt timing](../generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md) covers client activity and location inference across WhatsApp, Signal and Threema, while [WhatsApp prekey-bundle depletion](../generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md) is a separate server-side refill oracle that does not require delivered messages.
+
 ## Compare communication models
 
 | Tool/model | Useful property | Remaining observers and limits |
