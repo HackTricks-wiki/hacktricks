@@ -121,8 +121,8 @@
   - [Pyscript](generic-methodologies-and-resources/python/pyscript.md)
   - [Yêu cầu web](generic-methodologies-and-resources/python/web-requests.md)
   - [Python cơ bản](generic-methodologies-and-resources/python/basic-python.md)
-- [Tấn công kênh bên trên các giao thức nhắn tin](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
-  - [Kênh bên trong gói prekey WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
+- [Các kênh kề thời gian của biên nhận gửi tin nhắn trên E2EE Messenger](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
+- [Kênh kề về việc nạp lại gói prekey của WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
 - [Mô hình hóa mối đe dọa](generic-methodologies-and-resources/threat-modeling.md)
 - [Thoát sandbox Lua](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
