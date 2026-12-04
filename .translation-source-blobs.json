@@ -3,11 +3,13 @@
   "schema": 1,
   "segment_outputs": {
     "src/generic-methodologies-and-resources/python/bypass-python-sandboxes/reportlab-xhtml2pdf-triple-brackets-expression-evaluation-rce-cve-2023-33733.md": "8e66e5e793dd90eba6b2e950cee850d65bffc866",
+    "src/mobile-pentesting/android-app-pentesting/adb-commands.md": "04cc27e767f7486852d903dd2df05d1d2e3f6cca",
     "src/network-services-pentesting/pentesting-voip/README.md": "3d46552cd720f36b9619f0d488dbd8eb98d78725",
     "src/pentesting-web/deserialization/java-hessian-burlap-amf-deserialization.md": "319f94e5aadb3703af96026c69babb9a2019f650",
     "src/pentesting-web/websocket-attacks.md": "f2d7a3fd3df1446c522a381e0d7943cffd1d04d7",
     "src/pentesting-web/xss-cross-site-scripting/dom-clobbering.md": "0eb3f9a82f1d1b22ceb04b3568503ab1847e9307",
-    "src/windows-hardening/av-bypass.md": "03c5ea48c90bed11b3c9f79efc61a105a2f1e008"
+    "src/windows-hardening/av-bypass.md": "03c5ea48c90bed11b3c9f79efc61a105a2f1e008",
+    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "6226d95d27d83704d5bcf0b651e84b58cd7daca6"
   },
   "sources": {
     "src/AI/AI-A2A-Protocol.md": "4dae38cc573abf77c99904f8e802fef5a4d51349",
@@ -352,6 +354,7 @@
     "src/macos-hardening/macos-security-and-privilege-escalation/macos-security-protections/macos-tcc/macos-tcc-payloads.md": "18935acea3c84a1c17f9aa0723e1f20be7c81f03",
     "src/mobile-pentesting/android-app-pentesting/README.md": "7c4718b56a12c0bdf959931b173f57b9dcc6c66a",
     "src/mobile-pentesting/android-app-pentesting/abusing-android-media-pipelines-image-parsers.md": "e25eda4f442f0f998609eef1c5a43b86d12ff0ee",
+    "src/mobile-pentesting/android-app-pentesting/adb-commands.md": "512bc55865f04e143b9abd2eb803de8a4bba0874",
     "src/mobile-pentesting/android-app-pentesting/android-anti-instrumentation-and-ssl-pinning-bypass.md": "7cf722803da81e9bcbfc12b336015c52b1d1b27a",
     "src/mobile-pentesting/android-app-pentesting/android-applications-basics.md": "c8bffdc14d3f9595e45ae0ba4b06e6cd943009e5",
     "src/mobile-pentesting/android-app-pentesting/android-hce-nfc-emv-relay-attacks.md": "83baeca4422df864329f4c5a4c4b99c7dbfa54e2",
@@ -746,7 +749,7 @@
     "src/windows-hardening/windows-local-privilege-escalation/leaked-handle-exploitation.md": "2114ab9d699aa6b51c0ca4b3327e35a86f844693",
     "src/windows-hardening/windows-local-privilege-escalation/local-ntlm-reflection-via-smb-arbitrary-port.md": "3fefdaa1057b307ada4008b7d26718218feb0f24",
     "src/windows-hardening/windows-local-privilege-escalation/named-pipe-client-impersonation.md": "01a20efcfcc48c258e6164c6de247403872baa21",
-    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "e8f2a3088a5857f60e0cb408f74bebfd8e57eec7",
+    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "71349a94de2a44fc96fd019a78b60d6c1aa63f35",
     "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-with-autorun-binaries.md": "fc549a4a4e0879833962bb43ba6dc064352147a3",
     "src/windows-hardening/windows-local-privilege-escalation/roguepotato-and-printspoofer.md": "0b24b51bb3967e924bd3a9e5b18c9e028fd1a4e2",
     "src/windows-hardening/windows-local-privilege-escalation/secure-desktop-accessibility-registry-propagation-regpwn.md": "d644adf7d999c79dd740b4587027dab45db68088",
