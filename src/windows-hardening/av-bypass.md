@@ -1568,7 +1568,7 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [1] [高级规避技术：精准模块践踏](https://medium.com/@toneillcodes/advanced-evasion-tradecraft-precision-module-stomping-b51feb0978fe)
 - [2] [toneillcodes/windows-process-injection](https://github.com/toneillcodes/windows-process-injection)
 - [3] [Crystal Kit – 博客](https://rastamouse.me/crystal-kit/)
-- [4] [Crystal-Kit – GitHub 项目](https://github.com/rasta-mouse/Crystal-Kit)
+- [4] [rasta-mouse/Crystal-Kit](https://github.com/rasta-mouse/Crystal-Kit)
 - [5] [Elastic – 调用栈：恶意软件不再享有免费通行证](https://www.elastic.co/security-labs/call-stacks-no-more-free-passes-for-malware)
 - [6] [Crystal Palace – 文档](https://tradecraftgarden.org/docs.html)
 - [7] [simplehook – 示例](https://tradecraftgarden.org/simplehook.html)
