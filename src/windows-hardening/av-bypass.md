@@ -57,7 +57,7 @@ Ugunduzi tuli hufanywa kwa kuweka alama kwenye mifuatano ya herufi au safu za ba
 
 Ukisimba fiche faili ya binary, AV haitaweza kugundua programu yako, lakini utahitaji aina fulani ya kipakiaji ili kusimbua na kuendesha programu hiyo kwenye kumbukumbu.
 
-- **Ufichaji**
+- **Kuficha msimbo**
 
 Wakati mwingine unachohitaji kufanya ni kubadilisha baadhi ya mifuatano katika faili yako ya binary au hati ili ipite AV, lakini hii inaweza kuchukua muda mwingi kutegemea unachojaribu kuficha.
 
@@ -1568,7 +1568,7 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [1] [Mbinu za Kina za Kukwepa Ulinzi: Kukanyaga Moduli kwa Usahihi](https://medium.com/@toneillcodes/advanced-evasion-tradecraft-precision-module-stomping-b51feb0978fe)
 - [2] [toneillcodes/windows-process-injection](https://github.com/toneillcodes/windows-process-injection)
 - [3] [Crystal Kit – blogu](https://rastamouse.me/crystal-kit/)
-- [4] [Seti ya Crystal – GitHub](https://github.com/rasta-mouse/Crystal-Kit)
+- [4] [rasta-mouse/Crystal-Kit](https://github.com/rasta-mouse/Crystal-Kit)
 - [5] [Elastic – Fuatiliaji wa miito ya programu, hakuna tena mianya ya bure kwa programu hasidi](https://www.elastic.co/security-labs/call-stacks-no-more-free-passes-for-malware)
 - [6] [Crystal Palace – nyaraka](https://tradecraftgarden.org/docs.html)
 - [7] [simplehook – mfano](https://tradecraftgarden.org/simplehook.html)
