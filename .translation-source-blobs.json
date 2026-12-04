@@ -5,9 +5,12 @@
     "src/generic-methodologies-and-resources/python/bypass-python-sandboxes/reportlab-xhtml2pdf-triple-brackets-expression-evaluation-rce-cve-2023-33733.md": "2077dd0a7d349be45f51a16020944b1dcfb23f37",
     "src/hardware-physical-access/radio-hacking/pentesting-ble-bluetooth-low-energy.md": "5ad7e3d70f5abf6f28d67a18f1e0aa89f3d4ad21",
     "src/network-services-pentesting/pentesting-voip/README.md": "f31733d3abb9f373595b16782041eb46085af16c",
+    "src/pentesting-web/deserialization/java-hessian-burlap-amf-deserialization.md": "52e1d3cafdb6c8ba6573a4538970bf5dfd44937e",
+    "src/pentesting-web/mass-assignment-cwe-915.md": "40116b60a6377b15796d2e6642d95f51bf5698e4",
     "src/pentesting-web/websocket-attacks.md": "920b1d1346e6496bdcaca0f4bea4ec393215c705",
     "src/pentesting-web/xss-cross-site-scripting/dom-clobbering.md": "a266c378b99e2981f13b3f71efc7bbbd89ee8ee4",
-    "src/windows-hardening/av-bypass.md": "8c9f753cba878b807f0f1607895925742eb7b58c"
+    "src/windows-hardening/av-bypass.md": "8c9f753cba878b807f0f1607895925742eb7b58c",
+    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "f387726c59e20bf3626e05822ef3f524ac0ccc5e"
   },
   "sources": {
     "src/AI/AI-A2A-Protocol.md": "4dae38cc573abf77c99904f8e802fef5a4d51349",
@@ -564,6 +567,7 @@
     "src/pentesting-web/deserialization/exploiting-__viewstate-knowing-the-secret.md": "5abebc6bfa7b82d1209fe7ecfe96794a22770af1",
     "src/pentesting-web/deserialization/exploiting-__viewstate-parameter.md": "558ae0f6051a920bf8b9fcb237e9cbe7b08e1ed9",
     "src/pentesting-web/deserialization/java-dns-deserialization-and-gadgetprobe.md": "3e7430a299ed80891db02a17709f3a44c93ad804",
+    "src/pentesting-web/deserialization/java-hessian-burlap-amf-deserialization.md": "5cc9affb103efc918d23ce98bcd1c22a27d2329a",
     "src/pentesting-web/deserialization/java-signedobject-gated-deserialization.md": "ed813321a75f26a90a641d2ad34f8d56575e5cc6",
     "src/pentesting-web/deserialization/java-transformers-to-rutime-exec-payload.md": "7ce65e3fa5aa35c34e1a95522a9f1aeac56d5839",
     "src/pentesting-web/deserialization/jndi-java-naming-and-directory-interface-and-log4shell.md": "387cc1c46142807f73f9994d7257a084239e68bc",
@@ -600,6 +604,7 @@
     "src/pentesting-web/json-xml-yaml-hacking.md": "aa0d22e2f88a034df363aa2683230d37d6a82605",
     "src/pentesting-web/ldap-injection.md": "c09959a09c75ac796f20b6073e379976eef2a402",
     "src/pentesting-web/login-bypass/README.md": "02a3d9a285901ffc9d8e56186b781924d22296b9",
+    "src/pentesting-web/mass-assignment-cwe-915.md": "ce3862befdb240a8ace28a20292cb15ea45a8783",
     "src/pentesting-web/oauth-to-account-takeover.md": "a0bfeaba22ad4ec501f2818e5ba48ffdc8e1bdd5",
     "src/pentesting-web/orm-injection.md": "7de907140223c74d77d2403e263a30c43fcf9528",
     "src/pentesting-web/phone-number-injections.md": "357b101206230d6becf29b06f2b368eecf79995b",
@@ -767,6 +772,7 @@
     "src/windows-hardening/windows-local-privilege-escalation/msi-wrapper.md": "58eec4083d90da5bfd20c3015ae68149fdf6c710",
     "src/windows-hardening/windows-local-privilege-escalation/named-pipe-client-impersonation.md": "01a20efcfcc48c258e6164c6de247403872baa21",
     "src/windows-hardening/windows-local-privilege-escalation/notepad-plus-plus-plugin-autoload-persistence.md": "2aa045610adfb76bf618e89addb59db6bf5b93e3",
+    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "71349a94de2a44fc96fd019a78b60d6c1aa63f35",
     "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-with-autorun-binaries.md": "fc549a4a4e0879833962bb43ba6dc064352147a3",
     "src/windows-hardening/windows-local-privilege-escalation/roguepotato-and-printspoofer.md": "0b24b51bb3967e924bd3a9e5b18c9e028fd1a4e2",
     "src/windows-hardening/windows-local-privilege-escalation/secure-desktop-accessibility-registry-propagation-regpwn.md": "d644adf7d999c79dd740b4587027dab45db68088",

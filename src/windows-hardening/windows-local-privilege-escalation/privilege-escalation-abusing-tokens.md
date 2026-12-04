@@ -1,29 +1,29 @@
-# Misbruik van Tokens
+# <span class="translation-source-anchor" id="abusing-tokens"></span>Misbruik van tokens
 
 {{#include ../../banners/hacktricks-training.md}}
 
-## Tokens
+## <span class="translation-source-anchor" id="tokens"></span>Tekens
 
-As jy **nie weet wat Windows Access Tokens is nie**, lees hierdie bladsy voordat jy voortgaan:
+As jy **nie weet wat Windows-toegangstokens is nie** , lees hierdie bladsy voordat jy voortgaan:
 
 
 {{#ref}}
 access-tokens.md
 {{#endref}}
 
-**Jy kan dalk voorregte eskaleer deur tokens wat jy reeds het, te misbruik.**
+**Jy kan dalk jou voorregte verhoog deur tokens wat jy reeds het, te misbruik.**
 
 ### SeImpersonatePrivilege
 
-Hierdie privilege laat ’n proses toe om ’n token na te boots (maar nie te skep nie) wanneer dit ’n handle na daardie token kan verkry. ’n Bevoorregte token kan van ’n Windows-diens (DCOM) verkry word deur dit te dwing om NTLM-authentication teen ’n exploit uit te voer, wat daarna die uitvoering van ’n proses met SYSTEM-voorregte moontlik maak.<sup>[[2]](#references)</sup> Hierdie primitive kan uitgebuit word met tools soos [JuicyPotato](https://github.com/ohpe/juicy-potato), [RogueWinRM](https://github.com/antonioCoco/RogueWinRM) (waarvoor WinRM gedeaktiveer moet wees), [SweetPotato](https://github.com/CCob/SweetPotato) en [PrintSpoofer](https://github.com/itm4n/PrintSpoofer).
+Hierdie voorreg laat ’n proses toe om ’n token na te boots (maar nie te skep nie) wanneer dit ’n handvatsel na daardie token kan verkry. ’n Bevoorregte token kan van ’n Windows-diens (DCOM) verkry word deur dit te dwing om NTLM-verifikasie teen ’n uitbuiting uit te voer, wat dit daarna moontlik maak om ’n proses met SYSTEM-voorregte uit te voer.<sup>[[2]](#references)</sup> Hierdie primitief kan uitgebuit word met nutsgoed soos [JuicyPotato](https://github.com/ohpe/juicy-potato), [RogueWinRM](https://github.com/antonioCoco/RogueWinRM) (waarvoor WinRM gedeaktiveer moet wees), [SweetPotato](https://github.com/CCob/SweetPotato) en [PrintSpoofer](https://github.com/itm4n/PrintSpoofer).
 
-’n Loopback-only-webtoepassing kan ’n afsonderlike coercion-leidraad wees as ’n plaaslike gebruiker toegang het tot ’n geauthentiseerde endpoint wat ’n versoek na ’n URL wat deur die caller gekies is, onder ’n meer bevoorregte identiteit stuur. Gaan die endpoint se authorization en URL-beperkings na, die werklike uitgaande client-identiteit en authentication-gedrag, en of daardie client ’n listener kan bereik wat deur die gebruiker met minder voorregte beheer word. ’n Geaktiveerde `SeImpersonatePrivilege`, ’n IIS-listener of ’n URL-fetch-parameter alleen bewys nie dat daar ’n bevoorregte token of ’n eskalasiepad is nie. Hou hierdie ondersoek passief; moenie coercion-versoeke stuur tydens enumerasie nie. Sien Microsoft se dokumentasie oor [client impersonation](https://learn.microsoft.com/en-us/windows/win32/secauthz/client-impersonation) en [IIS application-pool identity](https://learn.microsoft.com/en-us/iis/manage/configuring-security/application-pool-identities).
+’n Webtoepassing wat slegs op die terugvoerlus luister, kan ’n afsonderlike leidraad vir gedwonge verifikasie wees as ’n plaaslike gebruiker toegang kan kry tot ’n geverifieerde eindpunt wat ’n versoek na ’n URL wat deur die oproeper gekies is, onder ’n meer bevoorregte identiteit rig. Gaan die eindpunt se magtiging en URL-beperkings na, asook die uitgaande kliënt se werklike identiteit en verifikasiegedrag, en of daardie kliënt ’n luisteraar kan bereik wat deur die gebruiker met minder voorregte beheer word. ’n Geaktiveerde `SeImpersonatePrivilege`, ’n IIS-luisteraar of ’n URL-ophaalparameter alleen bewys nie dat daar ’n bevoorregte token of ’n pad na voorregteverhoging is nie. Hou hierdie ondersoek passief; moenie versoeke vir gedwonge verifikasie stuur tydens verkenning nie. Sien Microsoft se dokumentasie oor [kliëntnabootsing](https://learn.microsoft.com/en-us/windows/win32/secauthz/client-impersonation) en [IIS-toepassingspoel-identiteit](https://learn.microsoft.com/en-us/iis/manage/configuring-security/application-pool-identities).
 
-Moderne operator-notas:
+Moderne notas vir operateurs:
 
-- **JuicyPotato is verouderd**: op Windows 10 1809+/Server 2019+ moet jy, afhangend van watter RPC/COM-oppervlak steeds bereikbaar is, eerder **GodPotato**, **SigmaPotato**, **PrintNotifyPotato**, **RoguePotato**, **SharpEfsPotato/EfsPotato** of **PrintSpoofer** gebruik.
-- As jy ’n diens wat as **`LOCAL SERVICE`** of **`NETWORK SERVICE`** loop, gekompromitteer het en `whoami /priv` ’n **filtered token** sonder `SeImpersonatePrivilege`/`SeAssignPrimaryTokenPrivilege` wys, herstel eers die rekening se **default privilege set** (byvoorbeeld met **FullPowers**) en probeer daarna weer die potato-familie.<sup>[[3]](#references)</sup>
-- Sommige nuwer forks is meer operator-vriendelik as die oorspronklike tools. **SigmaPotato** voeg byvoorbeeld reflection/in-memory-uitvoering en moderne Windows-versoenbaarheid by, terwyl **PrintNotifyPotato** die PrintNotify COM-diens misbruik en dikwels nuttig is wanneer die klassieke Spooler-pad gedeaktiveer is.
+- **JuicyPotato is verouderd**: op Windows 10 1809+/Server 2019+ verkies **GodPotato**, **SigmaPotato**, **PrintNotifyPotato**, **RoguePotato**, **SharpEfsPotato/EfsPotato**, of **PrintSpoofer** , afhangend van watter RPC/COM-koppelvlak steeds bereikbaar is.
+- As jy ’n diens gekompromitteer het wat as **`LOCAL SERVICE`** of **`NETWORK SERVICE`** loop, en `whoami /priv` ’n **gefiltreerde token** sonder `SeImpersonatePrivilege`/`SeAssignPrimaryTokenPrivilege` toon, herstel eers die rekening se **standaardvoorregtestel** (byvoorbeeld met **FullPowers**) en probeer daarna weer die Potato-familie.<sup>[[3]](#references)</sup>
+- Sommige nuwer vurke is makliker vir operateurs om te gebruik as die oorspronklike nutsgoed. **SigmaPotato** voeg byvoorbeeld refleksie/uitvoering in geheue en ondersteuning vir moderne Windows by, terwyl **PrintNotifyPotato** die PrintNotify COM-diens misbruik en dikwels nuttig is wanneer die klassieke Spooler-pad gedeaktiveer is.
 
 ```cmd
 FullPowers.exe -c "cmd /c whoami /priv" -z
@@ -44,18 +44,18 @@ juicypotato.md
 
 ### SeAssignPrimaryPrivilege
 
-Dit is baie soortgelyk aan **SeImpersonatePrivilege**; dit gebruik **dieselfde metode** om ’n bevoorregte token te kry.\
-Hierdie voorreg laat jou toe om **’n primary token aan ’n nuwe/opgeskorte proses toe te ken**. Met die bevoorregte impersonation token kan jy ’n primary token aflei (DuplicateTokenEx).\
-Met die token kan jy ’n **nuwe proses** met 'CreateProcessAsUser' skep, of ’n proses opgeskort skep en **die token stel** (oor die algemeen kan jy nie die primary token van ’n lopende proses wysig nie).<sup>[[2]](#references)</sup>
+Dit stem baie ooreen met **SeImpersonatePrivilege**; dit gebruik **dieselfde metode** om ’n bevoorregte token te verkry.\
+Hierdie voorreg laat jou dan toe om **’n primêre token toe te wys** aan ’n nuwe/opgeskorte proses. Met die bevoorregte nabootsingstoken kan jy ’n primêre token aflei (DuplicateTokenEx).\
+Met die token kan jy ’n **nuwe proses** met 'CreateProcessAsUser' skep, of ’n opgeskorte proses skep en die **token instel** (oor die algemeen kan jy nie die primêre token van ’n lopende proses wysig nie).<sup>[[2]](#references)</sup>
 
 ### SeTcbPrivilege
 
-As hierdie token geaktiveer is, kan jy **KERB_S4U_LOGON** gebruik om ’n **impersonation token** vir enige ander gebruiker te kry sonder om die credentials te ken, **’n arbitrêre groep** (admins) by die token te voeg, die token se **integrity level** op "**medium**" te stel en hierdie token aan die **huidige thread** toe te ken (SetThreadToken).<sup>[[2]](#references)</sup>
+As jy hierdie token geaktiveer het, kan jy **KERB_S4U_LOGON** gebruik om ’n **nabootsingstoken** vir enige ander gebruiker te kry sonder om die aanmeldbesonderhede te ken, ’n **willekeurige groep** (admins) by die token voeg, die **integriteitsvlak** van die token op „**medium**“ stel en hierdie token aan die **huidige draad** toewys (SetThreadToken).<sup>[[2]](#references)</sup>
 
 ### SeBackupPrivilege
 
-Hierdie voorreg veroorsaak dat die stelsel **lees-toegang** tot enige lêer toestaan (beperk tot leesbewerkings). Dit word gebruik om **die password hashes van plaaslike Administrator**-rekeninge uit die registry te lees; daarna kan tools soos "**psexec**" of "**wmiexec**" met die hash gebruik word (die Pass-the-Hash-tegniek). Hierdie tegniek misluk egter in twee gevalle: wanneer die Local Administrator-rekening gedeaktiveer is, of wanneer ’n policy administratiewe regte verwyder van Local Administrators wat op afstand verbind.<sup>[[2]](#references)</sup>\
-In die praktyk is die betroubaarste ingeboude werksvloei gewoonlik **VSS + `robocopy /b`**: skep/stel ’n shadow copy beskikbaar en kopieer dan `SAM`/`SYSTEM` of `NTDS.dit` in **backup mode**, wat die file ACLs omseil.<sup>[[4]](#references)</sup>
+Hierdie voorreg laat die stelsel toe om **leestoegang toe te staan** tot enige lêer (beperk tot leesbewerkings). Dit word gebruik om **die wagwoord-hashes van plaaslike Administrateur** -rekeninge uit die register te lees. Daarna kan nutsmiddels soos „**psexec**“ of „**wmiexec**“ met die hash gebruik word (die Pass-the-Hash-tegniek). Hierdie tegniek misluk egter in twee gevalle: wanneer die Plaaslike Administrateur-rekening gedeaktiveer is, of wanneer ’n beleid administratiewe regte verwyder van Plaaslike Administrateurs wat op afstand koppel.<sup>[[2]](#references)</sup>\
+In die praktyk is die betroubaarste ingeboude werkvloei gewoonlik **VSS + `robocopy /b`**: skep/stel ’n skadu-kopie beskikbaar en kopieer dan `SAM`/`SYSTEM` of `NTDS.dit` in **rugsteunmodus**, wat die lêer-ACL’s omseil.<sup>[[4]](#references)</sup>
 
 ```cmd
 :: shadow.txt
@@ -70,12 +70,12 @@ robocopy /b z:\Windows\System32\Config C:\temp SAM SYSTEM SECURITY
 robocopy /b z:\Windows\NTDS C:\temp ntds.dit
 ```
 
-Jy kan **hierdie voorreg misbruik** met:
+Jy kan **hierdie voorreg misbruik** deur:
 
 - [https://github.com/Hackplayers/PsCabesha-tools/blob/master/Privesc/Acl-FullControl.ps1](https://github.com/Hackplayers/PsCabesha-tools/blob/master/Privesc/Acl-FullControl.ps1)
 - [https://github.com/giuliano108/SeBackupPrivilege/tree/master/SeBackupPrivilegeCmdLets/bin/Debug](https://github.com/giuliano108/SeBackupPrivilege/tree/master/SeBackupPrivilegeCmdLets/bin/Debug)
-- volg **IppSec** by [https://www.youtube.com/watch?v=IfCysW0Od8w\&t=2610\&ab_channel=IppSec](https://www.youtube.com/watch?v=IfCysW0Od8w&t=2610&ab_channel=IppSec)
-- Of soos verduidelik in die afdeling oor **voorregte eskaleer met Backup Operators** van:
+- **IppSec** te volg by [https://www.youtube.com/watch?v=IfCysW0Od8w\&t=2610\&ab_channel=IppSec](https://www.youtube.com/watch?v=IfCysW0Od8w&t=2610&ab_channel=IppSec)
+- Of soos verduidelik in die afdeling **voorregte verhoog met Backup Operators** van:
 
 
 {{#ref}}
@@ -84,35 +84,35 @@ Jy kan **hierdie voorreg misbruik** met:
 
 ### SeRestorePrivilege
 
-Hierdie voorreg verleen **skryftoegang** tot enige stelsellêer, ongeag die lêer se Access Control List (ACL). Dit bied talle moontlikhede vir eskalasie, waaronder die vermoë om **dienste te wysig**, DLL Hijacking uit te voer en **debuggers** via Image File Execution Options in te stel, asook verskeie ander tegnieke.<sup>[[2]](#references)</sup>
+Hierdie voorreg verleen **skryftoegang** tot enige stelsellêer, ongeag die lêer se toegangsbeheerlys (ACL). Dit bied talle moontlikhede vir voorregteverhoging, insluitend die vermoë om **dienste te wysig**, DLL-kaping uit te voer en **ontfouters** via Image File Execution Options in te stel, onder verskeie ander tegnieke.<sup>[[2]](#references)</sup>
 
 ### SeCreateTokenPrivilege
 
-SeCreateTokenPrivilege is ’n kragtige toestemming, veral nuttig wanneer ’n gebruiker tokens kan naboots, maar ook wanneer SeImpersonatePrivilege ontbreek. Hierdie vermoë berus op die vermoë om ’n token na te boots wat dieselfde gebruiker verteenwoordig en waarvan die integriteitsvlak nie hoër is as dié van die huidige proses nie.<sup>[[2]](#references)</sup>
+SeCreateTokenPrivilege is ’n kragtige toestemming, veral nuttig wanneer ’n gebruiker tokens kan naboots, maar ook wanneer SeImpersonatePrivilege ontbreek. Hierdie vermoë berus op die moontlikheid om ’n token na te boots wat dieselfde gebruiker verteenwoordig en waarvan die integriteitsvlak nie hoër is as dié van die huidige proses nie.<sup>[[2]](#references)</sup>
 
 **Sleutelpunte:**
 
-- **Nabootsing sonder SeImpersonatePrivilege:** Dit is moontlik om SeCreateTokenPrivilege vir EoP te benut deur onder spesifieke voorwaardes tokens na te boots.
-- **Voorwaardes vir tokennabootsing:** Suksesvolle nabootsing vereis dat die teikentoken aan dieselfde gebruiker behoort en ’n integriteitsvlak het wat gelyk aan of laer is as dié van die proses wat die nabootsing probeer.
-- **Skep en wysig nabootsingstokens:** Gebruikers kan ’n nabootsingstoken skep en dit uitbrei deur ’n bevoorregte groep se SID (Security Identifier) by te voeg.
+- **Nabootsing sonder SeImpersonatePrivilege:** Dit is moontlik om SeCreateTokenPrivilege vir EoP te benut deur onder spesifieke omstandighede tokens na te boots.
+- **Voorwaardes vir tokennabootsing:** Suksesvolle nabootsing vereis dat die teikentoken aan dieselfde gebruiker behoort en ’n integriteitsvlak het wat gelyk aan of laer is as die integriteitsvlak van die proses wat die nabootsing probeer.
+- **Skep en wysig van nabootsingstokens:** Gebruikers kan ’n nabootsingstoken skep en dit uitbrei deur ’n bevoorregte groep se SID (sekuriteitsidentifiseerder) by te voeg.
 
 ### SeLoadDriverPrivilege
 
-Hierdie voorreg laat ’n proses toe om **toestelbestuurders te laai en te ontlaai** deur ’n registerinskrywing met spesifieke `ImagePath`- en `Type`-waardes te skep. Omdat direkte skryftoegang tot `HKLM` (HKEY_LOCAL_MACHINE) beperk is, kan `HKCU` (HKEY_CURRENT_USER) eerder gebruik word. ’n Spesifieke pad is egter nodig sodat die kern die `HKCU`-inskrywing as ’n bestuurderkonfigurasie herken.<sup>[[2]](#references)</sup>
+Hierdie voorreg laat ’n proses toe om **toestelaandrywers te laai en te ontlaai** deur ’n registerinskrywing met spesifieke `ImagePath`- en `Type`-waardes te skep. Aangesien direkte skryftoegang tot `HKLM` (HKEY_LOCAL_MACHINE) beperk is, kan `HKCU` (HKEY_CURRENT_USER) eerder gebruik word. ’n Spesifieke pad is egter nodig om die `HKCU`-inskrywing vir die kern as ’n drywerkonfigurasie herkenbaar te maak.<sup>[[2]](#references)</sup>
 
-Moderne offensiewe gebruik is gewoonlik **BYOVD** (bring your own vulnerable driver): laai ’n **ondertekende maar kwesbare** kernbestuurder en gebruik dan sy IOCTLs om beskermings te deaktiveer of na kernkode-uitvoering oor te gaan. Hou in gedagte dat die **Microsoft vulnerable driver blocklist** en/of **HVCI/Memory Integrity** op onlangse Windows 11/Server-bouweergawes dikwels ouer openbare kettings laat misluk; klassieke voorbeelde in die styl van `szkg64.sys` is dus nie meer oral betroubaar nie.
+Moderne offensiewe gebruik behels gewoonlik **BYOVD** (bring jou eie kwesbare drywer): laai ’n **ondertekende maar kwesbare** kerndrywer en gebruik dan sy IOCTL’s om beskermings te deaktiveer of oor te gaan na kerng kode-uitvoering. Hou in gedagte dat op onlangse Windows 11-/Server-bouweergawes die **Microsoft-lys van geblokkeerde kwesbare drywers** en/of **HVCI/Geheue-integriteit** dikwels ouer openbare aanvalskettings breek, dus is die klassieke `szkg64.sys`-agtige voorbeelde nie meer altyd betroubaar nie.
 
-Hierdie pad is `\Registry\User\<RID>\System\CurrentControlSet\Services\DriverName`, waar `<RID>` die Relative Identifier van die huidige gebruiker is. Binne `HKCU` moet hierdie hele pad geskep word, en twee waardes moet ingestel word:<sup>[[2]](#references)</sup>
+Hierdie pad is `\Registry\User\<RID>\System\CurrentControlSet\Services\DriverName`, waar `<RID>` die relatiewe identifiseerder van die huidige gebruiker is. Binne `HKCU` moet hierdie hele pad geskep word, en twee waardes moet ingestel word:<sup>[[2]](#references)</sup>
 
-- `ImagePath`, wat die pad is na die binêre lêer wat uitgevoer moet word
+- `ImagePath`, wat die pad na die binêre lêer is wat uitgevoer moet word
 - `Type`, met die waarde `SERVICE_KERNEL_DRIVER` (`0x00000001`).
 
 **Stappe om te volg:**
 
 1. Gebruik `HKCU` in plaas van `HKLM` weens beperkte skryftoegang.
-2. Skep die pad `\Registry\User\<RID>\System\CurrentControlSet\Services\DriverName` binne `HKCU`, waar `<RID>` die huidige gebruiker se Relative Identifier voorstel.
-3. Stel `ImagePath` in op die binêre lêer se uitvoeringspad.
-4. Stel `Type` in op `SERVICE_KERNEL_DRIVER` (`0x00000001`).
+2. Skep die pad `\Registry\User\<RID>\System\CurrentControlSet\Services\DriverName` binne `HKCU`, waar `<RID>` die huidige gebruiker se relatiewe identifiseerder voorstel.
+3. Stel `ImagePath` op die binêre lêer se uitvoeringspad.
+4. Stel `Type` op `SERVICE_KERNEL_DRIVER` (`0x00000001`).
 
 ```python
 # Example Python code to set the registry values
@@ -126,11 +126,11 @@ reg.SetValueEx(key, "Type", 0, reg.REG_DWORD, 0x00000001)
 reg.CloseKey(key)
 ```
 
-Meer maniere om hierdie privilege te misbruik: [https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges#seloaddriverprivilege](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges#seloaddriverprivilege)
+Meer maniere om hierdie voorreg te misbruik by [https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges#seloaddriverprivilege](https://www.ired.team/offensive-security-experiments/active-directory-kerberos-abuse/privileged-accounts-and-token-privileges#seloaddriverprivilege)
 
 ### SeTakeOwnershipPrivilege
 
-Dit is soortgelyk aan **SeRestorePrivilege**. Die primêre funksie daarvan laat ’n proses toe om **eienaarskap van ’n objek te aanvaar**, en omseil sodoende die vereiste vir eksplisiete diskresionêre toegang deur WRITE_OWNER-toegangsregte te voorsien. Die proses behels dat eienaarskap van die bedoelde registersleutel eers verkry word om dit te kan skryf, waarna die DACL gewysig word om skryfbewerkings toe te laat.<sup>[[2]](#references)</sup>
+Dit is soortgelyk aan **SeRestorePrivilege**. Die primêre funksie daarvan laat ’n proses toe om **eienaarskap van ’n objek te aanvaar**, waardeur die vereiste vir uitdruklike diskresionêre toegang omseil word deur WRITE_OWNER-toegangsregte te verskaf. Die proses behels dat eers eienaarskap van die bedoelde registersleutel verkry word om dit te kan skryf, waarna die DACL gewysig word om skryfbewerkings moontlik te maak.<sup>[[2]](#references)</sup>
 
 ```bash
 takeown /f 'C:\some\file.txt' #Now the file is owned by you
@@ -150,15 +150,15 @@ c:\inetpub\wwwwroot\web.config
 
 ### SeDebugPrivilege
 
-Hierdie privilege laat jou toe om **ander prosesse te debug**, insluitend om uit die geheue te lees en daarin te skryf. Met hierdie privilege kan verskeie memory injection-strategieë gebruik word wat die meeste antivirus- en host intrusion prevention-oplossings kan ontduik.<sup>[[2]](#references)</sup>
+Hierdie voorreg laat toe dat **ander prosesse ontfout word**, insluitend om geheue te lees en te skryf. Met hierdie voorreg kan verskeie strategieë vir geheue-inspuiting gebruik word wat die meeste antivirus- en gasheer-inbraakvoorkomingsoplossings kan ontduik.<sup>[[2]](#references)</sup>
 
-Onthou dat `SeDebugPrivilege` op moderne Windows gewoonlik genoeg is om **nie-beskermde SYSTEM-prosesse** oop te maak en hul tokens te dupliseer, maar dit waarborg **nie** dat jy toegang tot **LSASS** kan kry nie. As **RunAsPPL / LSA Protection** geaktiveer is, kan nie-beskermde prosesse nie in LSASS lees of kode daarin inject nie, selfs al is `SeDebugPrivilege` beskikbaar. In daardie geval, steel ’n token van ’n ander nie-PPL SYSTEM-proses, of kombineer dit met ’n PPL bypass/BYOVD eerder as om te aanvaar dat `procdump` sal werk. Sien [hierdie bladsy](sedebug-+-seimpersonate-copy-token.md) vir ’n volledige voorbeeld van token copying met `SeDebugPrivilege` + `SeImpersonatePrivilege`.
+Onthou dat `SeDebugPrivilege` op moderne Windows gewoonlik genoeg is om **nie-beskermde SYSTEM-prosesse** oop te maak en hul tokens te dupliseer, maar dit **waarborg nie** dat jy toegang tot **LSASS** kan kry nie. As **RunAsPPL / LSA-beskerming** geaktiveer is, kan nie-beskermde prosesse nie uit LSASS lees of kode daarin inspuit nie, selfs al is `SeDebugPrivilege` teenwoordig. Steel in daardie geval ’n token van ’n ander nie-PPL SYSTEM-proses, of kombineer dit met ’n PPL-omseiling/BYOVD, eerder as om te aanvaar dat `procdump` sal werk. Vir ’n volledige voorbeeld van tokenkopiëring met `SeDebugPrivilege` + `SeImpersonatePrivilege`, kyk na [hierdie bladsy](sedebug-+-seimpersonate-copy-token.md).
 
-#### Dump memory
+#### <span class="translation-source-anchor" id="dump-memory"></span>Geheue stort
 
-Jy kan [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) uit die [SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite) gebruik om **die geheue van ’n proses vas te lê**. Dit kan spesifiek op die **Local Security Authority Subsystem Service (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)**)**-proses toegepas word, wat verantwoordelik is vir die berging van gebruikersbewyse nadat ’n gebruiker suksesvol by ’n stelsel aangemeld het.
+Jy kan [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) uit die [SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite) gebruik om **die geheue van ’n proses vas te lê**. Spesifiek kan dit van toepassing wees op die **Local Security Authority Subsystem Service (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)**)** -proses, wat verantwoordelik is vir die berging van gebruikersbewyse nadat ’n gebruiker suksesvol by ’n stelsel aangemeld het.
 
-Jy kan hierdie dump dan in mimikatz laai om wagwoorde te verkry:
+Jy kan hierdie storting dan in mimikatz laai om wagwoorde te verkry:
 
 ```
 mimikatz.exe
@@ -167,15 +167,15 @@ mimikatz # sekurlsa::minidump lsass.dmp
 mimikatz # sekurlsa::logonpasswords
 ```
 
-'n Voorheen gestoorde, leesbare LSASS-dump kan beskikbaar wees, selfs al het die huidige rekening nie toestemming om die lewendige beskermde proses vas te lê nie. Beskou 'n dump-lêer of soortgelyk benoemde argief slegs as 'n leidraad: verifieer toegang en inhoud, en bepaal dan of enige herwonne aanmeldbesonderhede steeds geldig is en 'n konteks met hoër voorregte bied. Lêername alleen bewys nie dat 'n argief 'n dump bevat of dat aanmeldbesonderhede herbruikbaar is nie.
+’n Voorheen gestoorde, leesbare LSASS-storting kan beskikbaar wees sonder dat die huidige rekening toestemming het om die lewendige, beskermde proses vas te lê. Beskou ’n stortingslêer of ’n argief met ’n soortgelyke naam slegs as ’n leidraad: verifieer toegang en inhoud, en bepaal dan of enige herwonne geloofsbrief nog geldig is en ’n konteks met hoër voorregte verleen. Lêername alleen bewys nie dat ’n argief ’n storting bevat of dat die geloofsbriewe herbruikbaar is nie.
 
 #### RCE
 
-As jy 'n `NT SYSTEM`-shell wil kry, kan jy die volgende gebruik:
+As jy ’n `NT SYSTEM`-dop wil kry, kan jy die volgende gebruik:
 
-- [**SeDebugPrivilege-Exploit (C++)**](https://github.com/bruno-1337/SeDebugPrivilege-Exploit)
-- [**SeDebugPrivilegePoC (C#)**](https://github.com/daem0nc0re/PrivFu/tree/main/PrivilegedOperations/SeDebugPrivilegePoC)
-- [**psgetsys.ps1 (Powershell Script)**](https://raw.githubusercontent.com/decoder-it/psgetsystem/master/psgetsys.ps1)
+- [**SeDebugPrivilege-uitbuiting (C++)**](https://github.com/bruno-1337/SeDebugPrivilege-Exploit)
+- [**SeDebugPrivilege-PoC (C#)**](https://github.com/daem0nc0re/PrivFu/tree/main/PrivilegedOperations/SeDebugPrivilegePoC)
+- [**psgetsys.ps1 (PowerShell-skrip)**](https://raw.githubusercontent.com/decoder-it/psgetsystem/master/psgetsys.ps1)
 
 ```bash
 # Get the PID of a process running as NT SYSTEM
@@ -184,7 +184,7 @@ import-module psgetsys.ps1; [MyProcess]::CreateProcessFromParent(<system_pid>,<c
 
 ### SeManageVolumePrivilege
 
-Hierdie reg (Voer volume-instandhoudingstake uit) kan bevoorregte volume-bewerkings moontlik maak, maar waarborg nie op sigself 'n leesbare raw-volume-handle of arbitrêre lêertoegang nie. Toestel-ACL's, tokenstatus, Windows-weergawe en die aangevraagde bewerking is steeds belangrik. 'n Toegelate volumebeheerbewerking kan eerder lêerstelsel-ACL's verander; dit is 'n muterende aksie wat moontlik die hele volume raak. Op 'n CA-gasheer vereis sertifika misbruik ook toegang tot bruikbare private-sleutelmateriaal, en EFS-beskermde lêers vereis steeds 'n gemagtigde dekripsie- of herstelsleutel. Sien die gedetailleerde voorvereistes hieronder.<sup>[[5]](#references)</sup>
+Hierdie reg (Voer volumebestuurstake uit) kan bevoorregte volume-bewerkings moontlik maak, maar waarborg nie op sigself ’n leesbare rou-volume-handvatsel of arbitrêre lêertoegang nie. Toestel-ACL’s, tokenstatus, Windows-weergawe en die aangevraagde bewerking is steeds van belang. ’n Toegelate volumebeheerbewerking kan eerder lêerstelsel-ACL’s verander; dit is ’n muterende aksie wat moontlik die hele volume raak. Op ’n CA-gasheer vereis sertifikaatmisbruik ook toegang tot bruikbare privaat-sleutelmateriaal, en EFS-beskermde lêers vereis steeds ’n gemagtigde dekripsie- of herstelsleutel. Sien die gedetailleerde voorvereistes hieronder.<sup>[[5]](#references)</sup>
 
 Sien gedetailleerde tegnieke en versagtingsmaatreëls:
 
@@ -192,48 +192,48 @@ Sien gedetailleerde tegnieke en versagtingsmaatreëls:
 semanagevolume-perform-volume-maintenance-tasks.md
 {{#endref}}
 
-## Gaan voorregte na
+## <span class="translation-source-anchor" id="check-privileges"></span>Gaan voorregte na
 
 ```
 whoami /priv
 ```
 
-Die **tokens wat as Disabled verskyn** kan gewoonlik geaktiveer word, dus kan jy dikwels beide _Enabled_ en _Disabled_ privileges misbruik.
+Die **tokens wat as Disabled verskyn** , kan gewoonlik geaktiveer word, dus kan jy dikwels beide _Enabled_ - en _Disabled_ -voorregte misbruik.
 
-### Aktiveer al die tokens
+### <span class="translation-source-anchor" id="enable-all-the-tokens"></span>Aktiveer al die tokens
 
-As jy Disabled privileges het, kan jy die script [**EnableAllTokenPrivs.ps1**](https://raw.githubusercontent.com/fashionproof/EnableAllTokenPrivs/master/EnableAllTokenPrivs.ps1) gebruik om al die tokens te aktiveer:
+As jy gedeaktiveerde voorregte het, kan jy die skrip [**EnableAllTokenPrivs.ps1**](https://raw.githubusercontent.com/fashionproof/EnableAllTokenPrivs/master/EnableAllTokenPrivs.ps1) gebruik om al die tokens te aktiveer:
 
 ```bash
 .\EnableAllTokenPrivs.ps1
 whoami /priv
 ```
 
-Of die **script** wat in hierdie [**plasing**](https://www.leeholmes.com/adjusting-token-privileges-in-powershell/) ingebed is.
+Of die **skrip** wat in hierdie [**plasing**](https://www.leeholmes.com/adjusting-token-privileges-in-powershell/) ingebed is.
 
-## Table
+## <span class="translation-source-anchor" id="table"></span>Tabel
 
-Volledige naslaanlys van token-voorregte by [https://github.com/gtworek/Priv2Admin](https://github.com/gtworek/Priv2Admin); die opsomming hieronder lys slegs direkte maniere om die voorreg uit te buit om ’n admin-sessie te verkry of sensitiewe lêers te lees.<sup>[[1]](#references)</sup>
+Volledige cheatsheet vir token-voorregte by [https://github.com/gtworek/Priv2Admin](https://github.com/gtworek/Priv2Admin); die opsomming hieronder lys slegs direkte maniere om die voorreg uit te buit om ’n administrateursessie te verkry of sensitiewe lêers te lees.<sup>[[1]](#references)</sup>
 
-| Privilege                  | Impak       | Gereedskap              | Uitvoeringspad                                                                                                                                                                                                                                                                                                                                     | Opmerkings                                                                                                                                                                                                                                                                                                                    |
+| Voorreg                  | Impak      | Nutsprogram                    | Uitvoeringspad                                                                                                                                                                                                                                                                                                                                     | Opmerkings                                                                                                                                                                                                                                                                                                                        |
 | -------------------------- | ----------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **`SeAssignPrimaryToken`** | _**Admin**_ | 3departy-gereedskap     | _"Dit sal ’n gebruiker toelaat om tokens na te boots en na nt system te eskaleer met gereedskap soos potato.exe, rottenpotato.exe en juicypotato.exe"_                                                                                                                                                                                             | Dankie aan [Aurélien Chalot](https://twitter.com/Defte_) vir die bywerking. Ek sal dit binnekort in ’n meer resepagtige formaat probeer herformuleer.                                                                                                                                                                         |
-| **`SeBackup`**             | **Bedreiging** | _**Ingeboude opdragte**_ | Lees sensitiewe lêers met `robocopy /b` of toegewyde SeBackup-bewuste kopieerhulpmiddels.                                                                                                                                                                                                                                                         | <p>- Uitstekend vir `SAM`/`SYSTEM`, `SECURITY`, `NTDS.dit` en soms `%WINDIR%\MEMORY.DMP`.<br><br>- `robocopy` is gerieflik, maar toegewyde SeBackup-cmdlets/API’s is dikwels meer buigsaam vir geslote/oop lêers.</p>                                                                                                   |
-| **`SeCreateToken`**        | _**Admin**_ | 3departy-gereedskap     | Skep ’n arbitrêre token, insluitend plaaslike adminregte, met `NtCreateToken`.                                                                                                                                                                                                                                                                     |                                                                                                                                                                                                                                                                                                                                |
-| **`SeDebug`**              | _**Admin**_ | **PowerShell**          | Dupliseer ’n **nie-PPL** SYSTEM-token of stort geheue vanaf ’n nie-beskermde proses.                                                                                                                                                                                                                                                               | <p>Die storting van LSASS word gewoonlik geblokkeer as RunAsPPL/LSA Protection geaktiveer is.</p><p>Script beskikbaar by [FuzzySecurity](https://github.com/FuzzySecurity/PowerShell-Suite/blob/master/Conjure-LSASS.ps1)</p>                                                                                               |
-| **`SeImpersonate`**        | _**Admin**_ | 3departy-gereedskap     | Gebruik die **Potato-familie** / nabootsing van named pipes om SYSTEM te begin (`PrintSpoofer`, `RoguePotato`, `GodPotato`, `SigmaPotato`, `PrintNotifyPotato`, ens.).                                                                                                                                                                             | <p>Mees prakties vanaf diensrekeninge soos IIS APPPOOL, MSSQL, geskeduleerde take of enige konteks wat reeds `SeImpersonatePrivilege` besit.</p>                                                                                                                                                                            |
-| **`SeLoadDriver`**         | _**Admin**_ | 3departy-gereedskap     | <p>1. Laai ’n getekende maar kwesbare kerneldrywer (BYOVD)<br>2. Gebruik die drywer se IOCTL’s om kern-R/W te verkry, sekuriteitsnutsmiddels te deaktiveer of na SYSTEM te eskaleer<br><br>Alternatiewelik kan die voorreg gebruik word om sekuriteitsverwante drywers af te laai met die ingeboude opdrag <code>fltMC</code>, bv. <code>fltMC sysmondrv</code></p> | <p>Ouer publieke drywers soos <code>szkg64.sys</code> word toenemend op moderne Windows deur die bloklys vir kwesbare drywers / HVCI geblokkeer.</p>                                                                                                                                                                        |
-| **`SeRestore`**            | _**Admin**_ | **PowerShell**          | <p>1. Begin PowerShell/ISE met die SeRestore-voorreg beskikbaar.<br>2. Aktiveer die voorreg met <a href="https://github.com/gtworek/PSBits/blob/master/Misc/EnableSeRestorePrivilege.ps1">Enable-SeRestorePrivilege</a>).<br>3. Hernoem utilman.exe na utilman.old<br>4. Hernoem cmd.exe na utilman.exe<br>5. Sluit die konsole en druk Win+U</p> | <p>Die aanval kan deur sommige AV-sagteware opgespoor word.</p><p>’n Alternatiewe metode maak staat op die vervanging van diensbinêre lêers wat in "Program Files" gestoor is deur dieselfde voorreg te gebruik</p>                                                                                                                                                            |
-| **`SeTakeOwnership`**      | _**Admin**_ | _**Ingeboude opdragte**_ | <p>1. <code>takeown.exe /f "%windir%\system32"</code><br>2. <code>icacls.exe "%windir%\system32" /grant "%username%":F</code><br>3. Hernoem cmd.exe na utilman.exe<br>4. Sluit die konsole en druk Win+U</p>                                                                                                                                     | <p>Die aanval kan deur sommige AV-sagteware opgespoor word.</p><p>’n Alternatiewe metode maak staat op die vervanging van diensbinêre lêers wat in "Program Files" gestoor is deur dieselfde voorreg te gebruik.</p>                                                                                                           |
-| **`SeTcb`**                | _**Admin**_ | 3departy-gereedskap     | <p>Manipuleer tokens sodat plaaslike adminregte ingesluit word. SeImpersonate kan vereis word.</p><p>Moet nog geverifieer word.</p>                                                                                                                                                                                                               |                                                                                                                                                                                                                                                                                                                                |
+| **`SeAssignPrimaryToken`** | _**Administrateur**_ | Derdeparty-nutsding          | _“Dit sal ’n gebruiker in staat stel om tokens na te boots en voorregte tot NT SYSTEM te verhoog deur nutsmiddels soos potato.exe, rottenpotato.exe en juicypotato.exe te gebruik.”_                                                                                                                                                                                                      | Dankie [Aurélien Chalot](https://twitter.com/Defte_) vir die opdatering. Ek sal dit binnekort probeer herformuleer sodat dit meer soos ’n resep lees.                                                                                                                                                                                         |
+| **`SeBackup`**             | **Bedreiging**  | _**Ingeboude opdragte**_ | Lees sensitiewe lêers met `robocopy /b` of toegewyde kopieernutsmiddels wat SeBackup ondersteun.                                                                                                                                                                                                                                                                 | <p>- Ideaal vir `SAM`/`SYSTEM`, `SECURITY`, `NTDS.dit` en soms `%WINDIR%\MEMORY.DMP`.<br><br>- `robocopy` is handig, maar toegewyde SeBackup-cmdlets/API’s is dikwels buigsaamder vir geslote/oop lêers.</p>                                                                                                   |
+| **`SeCreateToken`**        | _**Administrateur**_ | Derdeparty-nutsding          | Skep ’n arbitrêre token met plaaslike administrateurregte met `NtCreateToken`.                                                                                                                                                                                                                                                                          |                                                                                                                                                                                                                                                                                                                                |
+| **`SeDebug`**              | _**Administrateur**_ | **PowerShell**          | Dupliseer ’n **nie-PPL** -SYSTEM-token of stort geheue vanaf ’n nie-beskermde proses.                                                                                                                                                                                                                                                                 | <p>Die storting van LSASS word gewoonlik geblokkeer as RunAsPPL/LSA-beskerming geaktiveer is.</p><p>Die skrip is te vinde by [FuzzySecurity](https://github.com/FuzzySecurity/PowerShell-Suite/blob/master/Conjure-LSASS.ps1)</p>                                                                                                               |
+| **`SeImpersonate`**        | _**Administrateur**_ | Derdeparty-nutsding          | Gebruik die **Potato-familie** / nabootsing via benoemde pype om SYSTEM te begin (`PrintSpoofer`, `RoguePotato`, `GodPotato`, `SigmaPotato`, `PrintNotifyPotato`, ens.).                                                                                                                                                                                    | <p>Mees prakties vanuit diensrekeninge soos IIS APPPOOL, MSSQL, geskeduleerde take, of enige konteks wat reeds `SeImpersonatePrivilege` besit.</p>                                                                                                                                                                            |
+| **`SeLoadDriver`**         | _**Admin**_ | Derdepartyhulpmiddel          | <p>1. Laai ’n ondertekende maar kwesbare kerneldrywer (BYOVD)<br>2. Gebruik die drywer se IOCTL’s om kern-R/W te verkry, sekuriteitsnutsmiddels te deaktiveer, of na SYSTEM te eskaleer<br><br>Alternatiewelik kan die reg gebruik word om sekuriteitsverwante drywers met die ingeboude `fltMC`-opdrag af te laai, bv. `fltMC sysmondrv`</p>                     | <p>Ouer openbare drywers soos `szkg64.sys` word toenemend op moderne Windows deur die kwesbare-drywer-blokkeerlys / HVCI geblokkeer.</p>                                                                                                                                                                               |
+| **`SeRestore`**            | _**Admin**_ | **PowerShell**          | <p>1. Begin PowerShell/ISE met die SeRestore-reg teenwoordig.<br>2. Aktiveer die reg met <a href="https://github.com/gtworek/PSBits/blob/master/Misc/EnableSeRestorePrivilege.ps1">Enable-SeRestorePrivilege</a>).<br>3. Hernoem utilman.exe na utilman.old<br>4. Hernoem cmd.exe na utilman.exe<br>5. Sluit die konsole en druk Win+U</p> | <p>Sommige AV-sagteware kan die aanval opspoor.</p><p>’n Alternatiewe metode berus op die vervanging van diensbinaries wat in "Program Files" gestoor is, met dieselfde reg</p>                                                                                                                                                            |
+| **`SeTakeOwnership`**      | _**Admin**_ | _**Ingeboude opdragte**_ | <p>1. `takeown.exe /f "%windir%\system32"`<br>2. `icacls.exe "%windir%\system32" /grant "%username%":F`<br>3. Hernoem cmd.exe na utilman.exe<br>4. Sluit die konsole en druk Win+U</p>                                                                                                                                       | <p>Sommige AV-sagteware kan die aanval opspoor.</p><p>’n Alternatiewe metode berus op die vervanging van diensbinaries wat in "Program Files" gestoor is, met dieselfde reg.</p>                                                                                                                                                           |
+| **`SeTcb`**                | _**Admin**_ | Derdepartyhulpmiddel          | <p>Manipuleer tekens sodat dit plaaslike adminregte insluit. SeImpersonate kan vereis word.</p><p>Moet nog geverifieer word.</p>                                                                                                                                                                                                                                     |                                                                                                                                                                                                                                                                                                                                |
 
 ## <span class="translation-source-anchor" id="references"></span>Verwysings
 
-- [1] [gtworek/Priv2Admin - uitbuitingspaaie van Windows-voorregte na admin](https://github.com/gtworek/Priv2Admin)
-- [2] [Misbruik van token-voorregte vir LPE](https://github.com/hatRiot/token-priv/blob/master/abusing_token_eop_1.0.txt)
-- [3] [itm4n – Gee my asseblief my voorregte terug!](https://itm4n.github.io/localservice-privileges/)
-- [4] [Microsoft – Robocopy (`/b`-rugsteunmodus omseil ACL-kontroles vir lêers/vouers)](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy)
+- [1] [gtworek/Priv2Admin - ontginningspaaie van Windows-regte na admin](https://github.com/gtworek/Priv2Admin)
+- [2] [Misbruik van tokenregte vir LPE](https://github.com/hatRiot/token-priv/blob/master/abusing_token_eop_1.0.txt)
+- [3] [itm4n – Gee my my regte terug! asseblief?](https://itm4n.github.io/localservice-privileges/)
+- [4] [Microsoft – Robocopy (`/b`-rugsteunmodus omseil lêer-/vouertoegangsbeheerlyste)](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/robocopy)
 - [5] [Microsoft – Voer volumebestuurstake uit (SeManageVolumePrivilege)](https://learn.microsoft.com/previous-versions/windows/it-pro/windows-10/security/threat-protection/security-policy-settings/perform-volume-maintenance-tasks)
-- [6] [0xdf – HTB: Sertifikaat (SeManageVolumePrivilege → CA-sleutel-uitvoer → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
+- [6] [0xdf – HTB: Certificate (SeManageVolumePrivilege → CA-sleuteluitvoer → Golden Certificate)](https://0xdf.gitlab.io/2025/10/04/htb-certificate.html)
 
 {{#include ../../banners/hacktricks-training.md}}
