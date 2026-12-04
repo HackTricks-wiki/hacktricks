@@ -121,8 +121,8 @@
   - [Pyscript](generic-methodologies-and-resources/python/pyscript.md)
   - [Webversoeke](generic-methodologies-and-resources/python/web-requests.md)
   - [Basiese Python](generic-methodologies-and-resources/python/basic-python.md)
-- [Sy-kanaalaanvalle op boodskapprotokolle](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
-  - [WhatsApp-voorafsleutelbundel-sykanaal](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
+- [E2EE-boodskapper se sykanaal vir afleweringskwitansie-tydsberekening](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
+- [WhatsApp-prekey-bundel-hervullingsykanaal](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
 - [Bedreigingsmodellering](generic-methodologies-and-resources/threat-modeling.md)
 - [Lua-sandputontsnapping](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
