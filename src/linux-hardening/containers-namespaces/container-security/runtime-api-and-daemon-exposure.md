@@ -31,6 +31,20 @@ Common local paths worth checking are:
 
 Older or more specialized stacks may also expose endpoints such as `dockershim.sock`, `frakti.sock`, or `rktlet.sock`. Those are less common in modern environments, but when encountered they should be treated with the same caution because they represent runtime-control surfaces rather than ordinary application sockets.
 
+### Validate equivalent Docker API mount forms at the management proxy
+
+A management UI may grant container creation while forbidding host bind mounts. That restriction must apply to every Docker API representation of a bind mount: `HostConfig.Binds` strings and `HostConfig.Mounts` objects both reach the daemon. In a Portainer proxy flaw, the non-administrator check inspected `Binds` but not a `Mounts` entry with `Type: "bind"`; a user with container-create rights could therefore request a host path despite the UI restriction. The following minimal request-body fragment shows the alternate field that mattered, not an unauthenticated Docker API escape:<sup>[[3]](#references)[[4]](#references)</sup>
+
+```json
+{
+  "HostConfig": {
+    "Mounts": [{"Type": "bind", "Source": "/host/path", "Target": "/mnt/host"}]
+  }
+}
+```
+
+The precondition is an authenticated non-administrator who can create containers through an affected proxy with bind mounts disabled for that role. If accepted, the daemon mounts the source with its own privileges, so a read-write mount can expose host files to that container. Test authorization against both forms and distinguish the proxy's policy from direct daemon access.<sup>[[3]](#references)</sup>
+
 ## Secure Remote Access
 
 If a daemon must be exposed beyond the local socket, the connection should be protected with TLS and preferably with mutual authentication so the daemon verifies the client and the client verifies the daemon. The old habit of opening the Docker daemon on plain HTTP for convenience is one of the most dangerous mistakes in container administration because the API surface is strong enough to create privileged containers directly.
@@ -231,4 +245,6 @@ What is interesting here:
 
 - [1] [containerd socket exploitation part 1](https://thegreycorner.com/2025/02/12/containerd-socket-exploitation-part-1.html)
 - [2] [Kubernetes API Server Bypass Risks](https://kubernetes.io/docs/concepts/security/api-server-bypass-risks/)
+- [3] [Portainer advisory - Bind-mount restriction bypass via HostConfig.Mounts](https://github.com/portainer/portainer/security/advisories/GHSA-7fw3-x4r2-g7wc)
+- [4] [Securelist - Virtualization Security: ESXi and Proxmox Ransomware Cases](https://securelist.com/virtualization-security-esxi-and-proxmox-ransomware-cases/121819)
 {{#include ../../../banners/hacktricks-training.md}}
