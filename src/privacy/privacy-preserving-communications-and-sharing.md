@@ -1,89 +1,92 @@
-# Mawasiliano na Kushiriki Yanayolinda Faragha
+# <span class="translation-source-anchor" id="privacy-preserving-communications-and-sharing"></span>Mawasiliano na Kushiriki Yanayolinda Faragha
 
 {{#include ../banners/hacktricks-training.md}}
 
-Usimbaji fiche wa mwisho-hadi-mwisho hulinda maudhui. Haufichi kiotomatiki akaunti, nambari ya simu, grafu ya mawasiliano, anwani ya IP, tokeni ya push, hakikisho la arifa, muda, metadata ya faili au tabia ya mpokeaji. Chagua tool kulingana na metadata inayoweza kuondoa na waangalizi inaowaongezea.
+Usimbaji fiche kutoka mwisho hadi mwisho hulinda maudhui. Haufichi kiotomatiki akaunti, nambari ya simu, mtandao wa anwani, anwani ya IP, tokeni ya arifa, muhtasari wa arifa, muda, metadata ya faili au tabia ya mpokeaji. Chagua zana kulingana na metadata inayoondoa na waangalizi inaowaongeza.
 
-## Linganisha miundo ya mawasiliano
+Kwa uvujaji wa metadata unaohusiana na programu za kutuma ujumbe, [muda wa risiti ya uwasilishaji](../generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md) huchunguza shughuli za mteja na makisio ya eneo katika WhatsApp, Signal na Threema, huku [upungufu wa vifurushi vya prekey vya WhatsApp](../generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md) ukiwa ni njia tofauti ya kutambua ujazaji upya upande wa seva ambayo haihitaji ujumbe kuwasilishwa.
 
-| Tool/model | Sifa muhimu | Waangalizi na vikwazo vilivyosalia |
+## <span class="translation-source-anchor" id="compare-communication-models"></span>Linganisha mifumo ya mawasiliano
+
+| Tool/model | Sifa muhimu | Waangalizi waliobaki na vikwazo |
 |---|---|---|
-| Signal | E2EE iliyokomaa; usernames zinaweza kuanzisha mawasiliano bila kushiriki nambari; sealed sender hupunguza metadata ya service | Nambari ya simu inahitajika kwa usajili; service, mtoa huduma wa push, contacts na endpoints huhifadhi baadhi ya taarifa |
-| SimpleX | Hakuna kitambulisho cha mtumiaji cha kimataifa; foleni za kila contact; Tor transport ya hiari | Muda/transport wa relay, service ya push, mialiko na endpoints; ecosystem mpya/ndogo |
-| Briar | Usawazishaji wa moja kwa moja; Tor ikiwa online; Bluetooth/Wi-Fi ikiwa offline; hakuna central message store | Contacts na endpoints; waangalizi wa radio za eneo; inalenga Android; pande zote lazima zipatikane au zitumie Mailbox |
-| OnionShare | Kushiriki faili/kupokea/chat/site moja kwa moja kupitia temporary onion service; hakuna storage provider | Kompyuta ya mtumaji ndiyo service; mwenye link hujua access; muda na endpoints bado vinaonekana |
-| `age` encrypted file | Usimbaji fiche rahisi wa recipient-key usiotegemea transport | Transport huona mtumaji/mpokeaji/muda/ukubwa; majina ya faili/metadata ya archive na endpoints bado vinaonekana |
-| Ordinary email + TLS | Usimbaji fiche wa channel kati ya servers | Watoa huduma wote wa barua kwa kawaida wanaweza kusoma maudhui na kuhifadhi routing/account metadata |
+| Signal | Usimbaji fiche thabiti kutoka mwisho hadi mwisho; majina ya watumiaji yanaweza kuanzisha mawasiliano bila kushiriki nambari; mtumaji aliyefichwa hupunguza metadata inayoonekana kwa huduma | Nambari ya simu inahitajika kwa usajili; huduma, mtoa huduma wa arifa, anwani na vifaa vya mwisho huhifadhi baadhi ya taarifa zinazoonekana |
+| SimpleX | Hakuna kitambulisho cha jumla cha mtumiaji; foleni tofauti kwa kila anwani; usafirishaji kupitia Tor ni wa hiari | Muda/usafirishaji wa relay, huduma ya arifa, mialiko na vifaa vya mwisho; mfumo ikolojia mpya/ndogo zaidi |
+| Briar | Usawazishaji wa moja kwa moja; Tor ikiwa mtandaoni; Bluetooth/Wi-Fi ikiwa nje ya mtandao; hakuna hifadhi kuu ya ujumbe | Anwani na vifaa vya mwisho; waangalizi wa redio ya ndani; hulenga Android; pande zote mbili lazima ziwepo au zitumie Mailbox |
+| OnionShare | Faili/kupokea/mazungumzo/tovuti ya moja kwa moja kupitia huduma ya onion ya muda; hakuna mtoa huduma wa hifadhi | Kompyuta ya mtumaji ndiyo huduma; mwenye kiungo hujua ufikiaji; muda na vifaa vya mwisho hubaki wazi |
+| Faili iliyosimbwa kwa `age` | Usimbaji fiche rahisi kwa ufunguo wa mpokeaji, usiotegemea njia ya usafirishaji | Njia ya usafirishaji huona mtumaji/mpokeaji/muda/ukubwa; majina ya faili/metadata ya kumbukumbu na vifaa vya mwisho hubaki wazi |
+| Barua pepe ya kawaida + TLS | Usimbaji fiche wa njia kati ya seva | Watoa huduma wote wawili wa barua pepe kwa kawaida wanaweza kusoma maudhui na kuhifadhi metadata ya uelekezaji/akaunti |
 
-## Signal: mawasiliano ya faragha bila kufichua nambari
+## <span class="translation-source-anchor" id="signal-private-contact-without-number-disclosure"></span>Signal: mawasiliano ya faragha bila kufichua nambari
 
-Signal usernames zinaweza kuanzisha chat bila kufichua nambari ya simu ya mtumiaji kwa contact mpya, lakini nambari ya simu bado inahitajika kwa usajili.<sup>[[1]](#references)</sup> Sealed sender ni ulinzi wa ziada wa metadata, si kinga dhidi ya correlation yote ya IP/muda.<sup>[[2]](#references)</sup>
+Majina ya watumiaji ya Signal yanaweza kuanzisha mazungumzo bila kumfichulia mtu mpya anayewasiliana naye nambari ya simu ya mtumiaji, lakini nambari ya simu bado inahitajika ili kujisajili.<sup>[[1]](#references)</sup> Sealed sender ni ulinzi wa ziada wa metadata, si kinga dhidi ya uhusishaji wote wa IP/muda.<sup>[[2]](#references)</sup>
 
-### Workflow
+### <span class="translation-source-anchor" id="workflow"></span>Mtiririko wa kazi
 
-1. Sakinisha Signal kutoka official app store/project na usasishe OS kwanza.
-2. Jisajili kwa nambari ambayo una haki kisheria ya kuitumia. Usitumie rented SMS activations, nambari ya mtu mwingine au akaunti ya provider iliyopatikana kwa utambulisho wa uongo.
-3. Katika **Settings → Privacy → Phone Number**, weka ni nani anayeweza kuona nambari na ni nani anayeweza kupata akaunti kwa nambari kulingana na threat model.
-4. Tengeneza username kwa ajili ya new-contact discovery. Shiriki link/QR yake halisi kupitia channel iliyothibitishwa tayari; usernames zinaweza kubadilika na si profile name.
-5. Zima contact upload/permissions ikiwa urahisi wake haufai kwa linkage, na ongeza contacts mwenyewe pale platform inapowezesha.
-6. Fungua maelezo ya contact na ulinganishe safety number/QR kupitia channel ya pili au ana kwa ana kabla ya kutuma maudhui nyeti.
-7. Kagua linked devices, registration lock/PIN, notification previews, screen security, call relaying, mipangilio chaguomsingi ya disappearing messages na tabia ya backup.
-8. Tuma ujumbe wa majaribio usio nyeti na piga simu. Kagua lock-screen, desktop, wearable na cloud-notification traces kwa pande zote.
-9. Chukulia safety number iliyobadilika au linked device isiyotarajiwa kama tukio la uchunguzi, si alert ya kupuuzwa kiotomatiki.
+1. Sakinisha Signal kutoka kwenye duka rasmi la programu/tovuti ya mradi na usasishe mfumo wa uendeshaji kwanza.
+2. Jisajili kwa nambari ambayo una haki ya kuitumia kisheria. Usitumie huduma za kukodisha nambari za SMS, nambari ya mtu mwingine au akaunti ya mtoa huduma iliyopatikana kwa kutumia utambulisho wa uongo.
+3. Katika **Mipangilio → Faragha → Nambari ya Simu**, weka mipangilio ya wanaoweza kuona nambari na wanaoweza kupata akaunti kwa kutumia nambari hiyo kulingana na modeli ya vitisho.
+4. Unda jina la mtumiaji ili watu wapya wakupate. Shiriki kiungo/QR yake halisi kupitia njia ambayo tayari imethibitishwa; majina ya watumiaji yanaweza kubadilika na si jina la wasifu.
+5. Zima upakiaji wa anwani/ruhusa ikiwa urahisi huo haufai hatari ya kuhusishwa, na ongeza anwani wewe mwenyewe pale ambapo mfumo unaruhusu.
+6. Fungua maelezo ya anwani na ulinganishe nambari ya usalama/QR kupitia njia ya pili au ana kwa ana kabla ya kutuma maudhui nyeti.
+7. Kagua vifaa vilivyounganishwa, kufuli ya usajili/PIN, muhtasari wa arifa, usalama wa skrini, uelekezaji wa simu, mipangilio chaguomsingi ya ujumbe unaopotea na namna hifadhi rudufu inavyofanya kazi.
+8. Tuma ujumbe na upige simu ya majaribio isiyo na taarifa nyeti. Kagua athari kwenye skrini iliyofungwa, kompyuta, kifaa cha kuvaliwa na arifa za wingu za pande zote mbili.
+9. Ichukulie nambari ya usalama iliyobadilika au kifaa kilichounganishwa bila kutarajiwa kama tukio linalohitaji uchunguzi, wala si arifa ya kupuuza kiotomatiki.
 
-Usichanganye pseudonymous profile photo, bio, group membership au ratiba na Signal context inayokutambulisha.
+Usichanganye picha ya wasifu, wasifu mfupi, uanachama wa vikundi au ratiba ya jina bandia na muktadha wa Signal unaotambulisha utambulisho wako.
 
-## SimpleX: connections za kila contact bila global identifier
+## <span class="translation-source-anchor" id="simplex-per-contact-connections-without-a-global-identifier"></span>SimpleX: miunganisho ya kila mtu bila kitambulisho cha jumla
 
-SimpleX hupitisha messages kupitia foleni za mwelekeo mmoja na haitoi network-wide user identifier. Policy yake yenyewe bado huandika kuhusu transport sessions, temporary server data, tradeoffs za push notifications na jukumu la endpoint.<sup>[[3]](#references)</sup>
+SimpleX huelekeza ujumbe kupitia foleni za njia moja na haitoi kitambulisho cha mtumiaji kinachotumika katika mtandao mzima. Hata hivyo, sera yake yenyewe inaeleza vipindi vya usafirishaji, data ya muda ya seva, athari za arifa za push na wajibu wa kulinda vifaa vya mwisho.<sup>[[3]](#references)</sup>
 
-### Workflow
+### <span class="translation-source-anchor" id="workflow-1"></span>Mtiririko wa kazi
 
-1. Pakua client inayodumishwa kutoka official project/store na uthibitishe publisher. Tumia dedicated OS/app profile wakati identities hazipaswi kuchanganywa.
-2. Tengeneza **local** profile yenye display name na image maalum kwa context. Kufuta app bila backup kunaweza kupoteza profile na connections.
-3. Wakati wa uzinduzi wa kwanza, chagua notification mode kwa makusudi. Instant mobile push inaweza kufichua metadata ya ziada kwa Apple/Google infrastructure.
-4. Tengeneza one-time invitation link kwa contact mmoja. Ipitishwe kupitia authenticated channel; mtu yeyote anayepata invitation hai anaweza kujaribu kuitumia.
-5. Baada ya kuunganisha, fungua maelezo ya contact na ulinganishe security code ana kwa ana au kupitia independent verified channel.<sup>[[4]](#references)</sup>
-6. Tumia incognito per-group profile inapowezekana badala ya kutumia tena profile ileile katika groups zisizohusiana.
-7. Sanidi supported Tor transport ya client ikiwa local network/server haipaswi kuona direct IP. Thibitisha connection baada ya mabadiliko; usilazimishe unsupported system proxy.
-8. Kagua delivery receipts, link previews, calls, automatic downloads na database export/backup. Kila moja hubadilisha metadata au endpoint exposure.
-9. Jaribu recovery kwenye spare isolated device bila kuendesha duplicated live profile state; project inaonya kuwa concurrent copies zinaweza kuvuruga conversations.
+1. Pakua programu-tumizi inayodumishwa kutoka kwenye duka/tovuti rasmi ya mradi na uthibitishe mchapishaji. Tumia wasifu maalum wa mfumo wa uendeshaji/programu ikiwa utambulisho haupaswi kuchanganywa.
+2. Unda wasifu wa **ndani ya kifaa** wenye jina na picha ya kuonyesha inayofaa muktadha. Kufuta programu bila nakala rudufu kunaweza kusababisha kupotea kwa wasifu na miunganisho.
+3. Unapofungua programu kwa mara ya kwanza, chagua kwa makini namna ya kupokea arifa. Arifa za papo hapo kupitia huduma za simu zinaweza kufichua metadata ya ziada kwa mifumo ya Apple/Google.
+4. Unda kiungo cha mwaliko cha matumizi ya mara moja kwa mtu mmoja. Kishiriki kupitia njia iliyothibitishwa; mtu yeyote atakayepata mwaliko unaotumika anaweza kujaribu kuutumia.
+5. Baada ya kuunganishwa, fungua maelezo ya anwani na ulinganishe msimbo wa usalama ana kwa ana au kupitia njia huru iliyothibitishwa.<sup>[[4]](#references)</sup>
+6. Tumia wasifu fiche wa kila kikundi pale unapowezekana badala ya kutumia tena wasifu uleule katika vikundi visivyohusiana.
+7. Sanidi usafirishaji wa Tor unaoungwa mkono na programu ikiwa mtandao/seva ya eneo lako haipaswi kuona IP ya moja kwa moja. Thibitisha muunganisho baada ya mabadiliko; usilazimishe proksi ya mfumo isiyoungwa mkono.
+8. Kagua stakabadhi za uwasilishaji, uhakiki wa viungo, simu, upakuaji wa kiotomatiki na uhamishaji/chelezo wa hifadhidata. Kila moja hubadilisha metadata au kufichua sehemu za mwisho.
+9. Jaribu urejeshaji kwenye kifaa cha ziada kilichotengwa, bila kuendesha hali rudufu ya wasifu unaotumika; mradi unaonya kuwa nakala zinazoendeshwa kwa wakati mmoja zinaweza kuvuruga mazungumzo.
 
-Kutokuwepo kwa global identifier hakumzuii contact kumtambua mtumiaji kupitia maudhui, profile reuse, invitation delivery, muda au social graph.
+Kutokuwepo kwa kitambulishi cha jumla hakumzuii mtu wa mawasiliano kumtambua mtumiaji kupitia maudhui, kutumia tena wasifu, uwasilishaji wa mwaliko, muda au mtandao wa kijamii.
 
-## Briar: messaging ya moja kwa moja na inayostahimili disruptions
+## <span class="translation-source-anchor" id="briar-direct-and-disruption-resistant-messaging"></span>Briar: ujumbe wa moja kwa moja unaostahimili kukatizwa
 
-Briar husawazisha moja kwa moja kati ya vifaa, kupitia Tor ikiwa online na kupitia Bluetooth/Wi-Fi wakati wa outages za eneo. Official threat model inachukulia kuwa kuna ufuatiliaji mdogo tu wa adui kwenye short-range radio, hivyo local wireless si ya siri kabisa.<sup>[[5]](#references)</sup>
+Briar husawazisha data moja kwa moja kati ya vifaa, kupitia Tor ikiwa vimeunganishwa kwenye intaneti na kupitia Bluetooth/Wi-Fi wakati wa kukatika kwa huduma za eneo husika. Muundo rasmi wa vitisho huchukulia kuwa ufuatiliaji hasidi wa masafa mafupi ya redio ni mdogo tu, kwa hiyo mawasiliano ya ndani yasiyotumia waya hayaonekani kabisa.<sup>[[5]](#references)</sup>
 
-### Workflow
+### <span class="translation-source-anchor" id="workflow-2"></span>Mtiririko wa kazi
 
-1. Sakinisha kutoka official Briar distribution na uthibitishe package source. Tumia Android device inayoungwa mkono yenye security updates za sasa.
-2. Tengeneza local account yenye context nickname ya kipekee na password imara. Hakuna password-reset path; jaribu kuhakikisha unlock secret inaweza kupatikana tena.
-3. Ongeza contacts ana kwa ana kwa kuscan QR codes za kila mmoja inapowezekana. Hii huthibitisha contact na huepuka kutuma link kupitia channel inayoweza ku-correlate.
-4. Katika connectivity settings, washa transports zinazohitajika pekee: Tor/Internet, Wi-Fi na/au Bluetooth. Zima local radios zisipohitajika.
-5. Kwa asynchronous delivery, tathmini Briar Mailbox kwenye dedicated powered device; iorodheshe na ilinde kimwili kama message server.
-6. Tuma test isiyo nyeti wakati Internet inapatikana, kisha jaribu outage path iliyopangwa Internet ikiwa imezimwa katika eneo lililoidhinishwa na owner.
-7. Kagua Android backups, notification previews, screenshots na exported content. Local encrypted storage hufichuka endpoint inapokuwa unlocked/compromised.
-8. Ondoa contacts/devices zilizopotea na retire context nzima ikiwa physical custody au account password imecompromise.
+1. Sakinisha Briar kutoka kwenye usambazaji rasmi na uthibitishe chanzo cha kifurushi. Tumia kifaa cha Android kinachotumika chenye masasisho ya sasa ya usalama.
+2. Fungua akaunti ya ndani yenye jina la utani la kipekee kwa muktadha huu na nenosiri imara. Hakuna njia ya kuweka upya nenosiri; hakikisha kuwa unaweza kurejesha siri ya kufungua.
+3. Ongeza watu wa mawasiliano ana kwa ana kwa kuchanganua misimbo ya QR ya kila mmoja inapowezekana. Hii huthibitisha mtu wa mawasiliano na huepusha kutuma kiungo kupitia njia inayoweza kuhusishwa na mtumaji.
+4. Katika mipangilio ya muunganisho, washa njia za mawasiliano zinazohitajika tu: Tor/Intaneti, Wi-Fi na/au Bluetooth. Zima redio za ndani zisipohitajika.
+5. Kwa uwasilishaji usiohitaji pande zote kuwa mtandaoni kwa wakati mmoja, tathmini matumizi ya Briar Mailbox kwenye kifaa maalum kinachowashwa kila wakati; orodhesha na kilinde kimwili kama seva ya ujumbe.
+6. Tuma ujumbe wa majaribio usio na madhara intaneti inapopatikana, kisha jaribu njia iliyopangwa ya kukabiliana na hitilafu ukiwa umezima intaneti katika eneo lililoidhinishwa na mmiliki.
+7. Kagua nakala rudufu za Android, muhtasari wa arifa, picha za skrini na maudhui yaliyohamishwa. Hifadhi ya ndani iliyosimbwa kwa njia fiche hufichuliwa kifaa cha mwisho kinapofunguliwa au kuathiriwa.
+8. Ondoa watu wa mawasiliano/vifaa vilivyopotea na acha kutumia muktadha mzima iwapo udhibiti wa kimwili au nenosiri la akaunti limeathiriwa.
 
-## OnionShare: temporary transfer ya moja kwa moja
+## <span class="translation-source-anchor" id="onionshare-direct-temporary-transfer"></span>OnionShare: uhamishaji wa moja kwa moja wa muda
 
-OnionShare huendesha onion service kwenye kompyuta ya mtumaji/mpokeaji; faili hazipakiwi kwa storage provider, na traffic husimbwa fiche kutoka mwisho hadi mwisho ndani ya Tor.<sup>[[6]](#references)</sup> Onion URL kamili ni bearer capability na lazima ilindwe.
+OnionShare huendesha huduma ya onion kwenye kompyuta ya mtumaji/mpokeaji; faili hazipakiiwi kwa mtoa huduma ya hifadhi, na trafiki husimbwa kwa njia fiche kutoka mwisho mmoja hadi mwingine ndani ya Tor.<sup>[[6]](#references)</sup> URL kamili ya onion ni uwezo wa ufikiaji unaompa yeyote aliye nayo ruhusa ya kutumia huduma hiyo, na lazima ilindwe.
 
-### GUI file-sharing workflow
+### <span class="translation-source-anchor" id="gui-file-sharing-workflow"></span>Mchakato wa kushiriki faili kwa kiolesura cha picha
 
-1. Sakinisha OnionShare kutoka official signed distribution yake na Tor Browser upande wa mpokeaji.
-2. Weka **sanitized copies** za faili kwenye dedicated staging directory. Usielekeze OnionShare kwenye personal home directory.
-3. Fungua **Share Files**, ongeza faili za staging pekee, acha private key/access protection ikiwa imewashwa, na uache **Stop sharing after files have been sent** ikiwa imewashwa kwa mpokeaji mmoja.
-4. Anza kushiriki na tuma onion URL kamili kupitia authenticated E2EE channel iliyopo tayari. Usiiweke kwenye email, issue trackers au public chats.
-5. Mpokeaji afungue URL katika Tor Browser, athibitishe filenames/size zinazotarajiwa na mtumaji, kisha apakue.
-6. Pande zote zilinganishe SHA-256 digest iliyokubaliwa mapema au iliyowasilishwa kando kwa integrity wakati faili lenyewe ni security boundary.
-7. Thibitisha OnionShare ilisimama baada ya download; la sivyo isimamishe mwenyewe na ufunge application.
-8. Futa staged copy kulingana na retention policy na kagua history/log settings za OnionShare ili kubaini filename disclosure isiyokusudiwa.
+1. Sakinisha OnionShare kutoka kwenye usambazaji wake rasmi uliotiwa saini na Tor Browser upande wa mpokeaji.
+2. Weka **nakala zilizotakaswa** za faili kwenye saraka maalum ya maandalizi. Usielekeze OnionShare kwenye saraka ya nyumbani ya kibinafsi.
+3. Fungua **Shiriki Faili**, ongeza faili za maandalizi pekee, acha ufunguo binafsi/ulinzi wa ufikiaji ukiwashwa, na uache **Simamisha kushiriki baada ya faili kutumwa** ikiwa imewashwa kwa mpokeaji mmoja.
+4. Anza kushiriki na utume URL kamili ya onion kupitia njia ya E2EE ambayo tayari imethibitishwa. Usiibandike kwenye barua pepe, mifumo ya kufuatilia masuala au gumzo za umma.
+5. Mpokeaji hufungua URL hiyo kwenye Tor Browser, huthibitisha majina/ukubwa wa faili unaotarajiwa na mtumaji, kisha hupakua.
+6. Pande zote mbili hulinganisha muhtasari wa SHA-256 uliokubaliwa mapema au uliowasilishwa kivyake ili kuthibitisha uadilifu, ikiwa faili yenyewe ndiyo mpaka wa usalama.
+7. Thibitisha kuwa OnionShare ilisimama baada ya upakuaji; la sivyo, isimamishe mwenyewe na ufunge programu.
+8. Futa nakala iliyowekwa tayari kulingana na sera ya muda wa kuhifadhi, na ukague mipangilio ya historia/rekodi za OnionShare ili kubaini kama majina ya faili yamefichuliwa bila kukusudia.
 
-### CLI workflow
+### <span class="translation-source-anchor" id="cli-workflow"></span>Mtiririko wa kazi wa CLI
 
-Official CLI hukubali faili kama positional arguments na husimama baada ya share moja chaguomsingi iliyokamilika. Kwenye host yenye official CLI/Tor iliyosakinishwa:
+CLI rasmi hupokea faili kama hoja za nafasi na husimama baada ya kushiriki mara moja kwa chaguomsingi kukamilika. Kwenye mashine iliyosakinishwa CLI/Tor rasmi:
+
 ```bash
 # Inspect the installed version and options first
 onionshare-cli --help
@@ -91,15 +94,17 @@ onionshare-cli --help
 # Share one sanitized file; stop after one hour even if unused
 onionshare-cli --auto-stop-timer 3600 ./staging/report-clean.pdf
 ```
-Wasilisha URL kamili inayotokana kwa usalama. Usiongeze `--public`, `--no-autostop-sharing`, logging ya verbose ya majina ya faili au persistence isipokuwa threat model ihitaji waziwazi exposure inayotokana.<sup>[[7]](#references)</sup>
 
-Chukulia nyaraka zilizopokelewa kuwa hostile. Zifungue katika VM ya kutupwa/renderer ya mtindo wa Dangerzone badala ya host yenye utambulisho.
+Wasilisha URL kamili inayotokana nayo kwa njia salama. Usiongeze `--public`, `--no-autostop-sharing`, uwekaji wa majina ya faili kwenye rekodi kwa kina au uhifadhi wa kudumu, isipokuwa modeli ya vitisho ihitaji wazi udhihirisho unaotokana na hayo.<sup>[[7]](#references)</sup>
 
-## Encrypt a file independently with `age`
+Chukulia hati zilizopokewa kuwa hatari. Zifungue kwenye VM inayoweza kutupwa/kitoleo cha aina ya Dangerzone badala ya mashine inayohusishwa na utambulisho wako.
 
-Encryption inayojitegemea na transport ni muhimu wakati storage/email provider anaweza kuona object. Haifichi mtumaji, mpokeaji, ukubwa, muda au jina la faili isipokuwa mambo hayo yashughulikiwe kando.
+## <span class="translation-source-anchor" id="encrypt-a-file-independently-with-age"></span>Simba faili kivyake kwa kutumia `age`
 
-### Recipient setup
+Usimbaji fiche usiofungamana na njia ya uhamishaji ni muhimu pale ambapo mtoa huduma wa hifadhi/barua pepe anaweza kuona faili. Haufichi mtumaji, mpokeaji, ukubwa, muda au jina la faili isipokuwa vipengele hivyo vishughulikiwe kando.
+
+### <span class="translation-source-anchor" id="recipient-setup"></span>Kuweka mpokeaji tayari
+
 ```bash
 # Creates a secret identity file; protect its permissions and backup
 age-keygen -o recipient-identity.txt
@@ -107,21 +112,27 @@ age-keygen -o recipient-identity.txt
 # Derive a public recipient file safe to share
 age-keygen -y recipient-identity.txt > recipient-public.txt
 ```
-Thibitisha uhalali wa string ya mpokeaji wa umma kupitia njia ya pili. Kisha mtumaji anaendesha:
+
+Thibitisha mfuatano wa maandishi wa mpokeaji wa umma kupitia njia ya pili. Kisha mtumaji anaendesha:
+
 ```bash
 age -R recipient-public.txt -o package.tar.age package.tar
 ```
-Mpokeaji anadecrypt hadi kwenye path mpya:
+
+Mpokeaji husimbua na kuhifadhi kwenye njia mpya:
+
 ```bash
 age --decrypt -i recipient-identity.txt -o package-restored.tar package.tar.age
 ```
-CLI rasmi inaonya kwamba `-o` hubadilisha output iliyopo, kwa hiyo tumia directory mpya na uthibitishe digest/content kabla ya kuihamisha.<sup>[[8]](#references)</sup> Usitume kamwe faili ya utambulisho pamoja na ciphertext.
 
-## Pipeline ya uondoaji wa metadata inayoweza kurudiwa
+CLI rasmi huonya kwamba `-o` hubatilisha faili ya towe iliyopo, kwa hiyo tumia saraka mpya na uthibitishe muhtasari wa hash/yaliyomo kabla ya kuihamisha.<sup>[[8]](#references)</sup> Usitume kamwe faili ya utambulisho pamoja na maandishi yaliyosimbwa.
 
-Uondoaji wa metadata hutegemea format. Hifadhi original iliyosimbwa kwa encryption wakati authenticity, forensics au chain of custody ni muhimu; fanyia kazi nakala.
+## <span class="translation-source-anchor" id="reproducible-file-sanitization-pipeline"></span>Mtiririko wa kazi unaoweza kurudiwa wa kusafisha faili
 
-### Mfano wa JPEG
+Uondoaji wa metadata hutegemea umbizo. Hifadhi nakala asilia iliyosimbwa ikiwa uhalisi, uchunguzi wa kitaalamu au mnyororo wa udhibiti ni muhimu; fanyia kazi nakala.
+
+### <span class="translation-source-anchor" id="jpeg-example"></span>Mfano wa JPEG
+
 ```bash
 mkdir -p ./clean
 
@@ -135,58 +146,61 @@ exiftool -all= --icc_profile:all -tagsfromfile @ -colorspacetags \
 # Re-inspect the output
 exiftool -a -u -g1 ./clean/photo.jpg
 ```
-Hii inafuata mwongozo salama wa ExifTool kuhusu JPEG: kuondoa kila tag bila kuchunguza kunaweza pia kuondoa taarifa za rangi.<sup>[[9]](#references)</sup> Kisha kagua pikseli kwa macho ili kubaini nyuso, mionekano, skrini, alama za maeneo na mifumo ya kipekee ya uharibifu/kelele.
 
-### Mtiririko wa Office/PDF
+Hii inafuata mwongozo salama zaidi wa JPEG wa ExifTool: kuondoa kila lebo bila kuchagua kunaweza pia kuondoa maelezo ya rangi.<sup>[[9]](#references)</sup> Kisha kagua picha kwa macho ili kutafuta nyuso, vioo vinavyoakisi, skrini, alama za maeneo na mifumo ya kipekee ya uharibifu/kelele.
 
-1. Hifadhi nakala asili inayoweza kuhaririwa ikiwa encrypted na nje ya mtandao wa muktadha wa uchapishaji.
-2. Ondoa maoni, mabadiliko yaliyofuatiliwa, slaidi/laha zilizofichwa, faili zilizopachikwa, templates binafsi na sifa za hati katika application ya uandishi.
-3. Export PDF mpya kutoka kwenye profile maalum safi; usi-“print” kwenda kwenye cloud printer.
-4. Kagua kwa kutumia tools zinazotambua format pamoja na visual renderer ya matumizi ya mara moja:
+### <span class="translation-source-anchor" id="officepdf-workflow"></span>Mtiririko wa kazi wa Office/PDF
+
+1. Hifadhi nakala asilia inayoweza kuhaririwa ikiwa imesimbwa na mbali na mazingira ya uchapishaji.
+2. Ondoa maoni, mabadiliko yaliyofuatiliwa, slaidi/ laha zilizofichwa, faili zilizopachikwa, violezo binafsi na sifa za hati ndani ya programu ya kuunda hati.
+3. Hamisha PDF mpya kutoka kwa wasifu maalum safi; usiichapishe kupitia kichapishi cha mtandaoni.
+4. Kagua kwa kutumia zana zinazotambua umbizo pamoja na kitoleo cha kuona kinachoweza kutupwa:
+
 ```bash
 exiftool -a -u -g1 ./clean/report.pdf
 pdfinfo ./clean/report.pdf
 ```
-5. Tafuta kwenye matokeo yaliyotolewa majina, paths, anwani za barua pepe na maandishi ya marekebisho. Rasterization inaweza kuondoa miundo inayotenda kazi lakini huharibu accessibility/search na haiondoi maudhui yanayoonekana au mtindo wa uandishi.
-6. Tengeneza hash ya artifact ya mwisho na uhamishe **nakala hiyo pekee** kupitia publication compartment.
 
-## Privacy Pass: idhini isiyojulikana kwa wabuni wa services
+5. Tafuta majina, njia za faili, anwani za barua pepe na maandishi ya marekebisho kwenye towe lililotolewa. Kubadilisha kuwa picha-rasta kunaweza kuondoa miundo tendaji, lakini hudhoofisha ufikivu/uwezo wa kutafuta na hakuondoi maudhui yanayoonekana au mtindo wa uandishi.
+6. Tengeneza hash ya faili ya mwisho na uhamishe **nakala hiyo pekee** kupitia sehemu maalum ya uchapishaji.
 
-Privacy Pass hutenganisha **utoaji** wa tokeni na **ukomboaji** wake. Origin inaweza kujua kwamba client anamiliki tokeni iliyoidhinishwa na issuer bila kujua interaction mahususi ya client wakati wa utoaji. Kutumia tena tokeni, metadata ya kipekee, timing au collusion kunaweza kurejesha linkability.<sup>[[10]](#references)</sup>
+## <span class="translation-source-anchor" id="privacy-pass-anonymous-authorization-for-service-designers"></span>Privacy Pass: uidhinishaji fiche kwa wabunifu wa huduma
 
-Muundo salama wa deployment:
+Privacy Pass hutenganisha **utoaji** wa tokeni na **ukombozi** wake. Asili inaweza kujua kwamba mteja ana tokeni iliyoidhinishwa na mtoaji bila kujua mwingiliano mahususi wa mteja wa kuipata. Kutumia tena tokeni, metadata ya kipekee, muda au kula njama kunaweza kurejesha uwezekano wa kuunganisha shughuli hizo.<sup>[[10]](#references)</sup>
 
-1. Bainisha taarifa inayothibitishwa na tokeni (kwa mfano, kustahiki rate-limit), badala ya identity ya kimataifa iliyofichwa.
-2. Tumia architecture na issuance protocols zilizosanifishwa; usiimplement blind-signature cryptography kutoka mwanzo.
-3. Tenganisha usimamizi wa issuer/attester na origin pale property inayohitajika inapohitaji hivyo.
-4. Punguza metadata ya tokeni ya umma/ya faragha na uhakikishe kuwa anonymity sets ni kubwa vya kutosha.
-5. Toa batches kabla ya matumizi pale inapowezekana ili muda wa issuance usilingane kwa urahisi na muda wa redemption.
-6. Redeem kila tokeni mara moja, validate challenge iliyofungwa kwa origin, na delete state ya tokeni zilizo-expire.
-7. Zuia cookies, IP logging na application accounts zisivuruge kimya kimya privacy property ya tokeni.
-8. Test kama logs za issuer na origin zinaweza kuunganisha tukio lililodhibitiwa la issuance na redemption kwa kutumia timing, metadata au errors za kipekee.
+Muundo wa uwekaji salama:
 
-Privacy Pass ni feature ya application, si kitu ambacho user anaweza kuongeza kwenye account yoyote kiholela.
+1. Fafanua dai ambalo tokeni inathibitisha (kwa mfano, kustahiki kikomo cha kasi), wala si utambulisho wa jumla uliofichwa.
+2. Tumia usanifu na itifaki za utoaji zilizosanifishwa; usitekeleze kriptografia ya saini fiche kuanzia mwanzo.
+3. Tenganisha usimamizi wa mtoaji/mthibitishaji na wa chanzo pale ambapo sifa inayotakiwa inahitaji hivyo.
+4. Punguza metadata ya tokeni ya umma/faragha na uhakikishe vikundi vya kutokujulikana ni vikubwa vya kutosha.
+5. Toa tokeni kwa mafungu kabla ya matumizi pale inapowezekana, ili muda wa utoaji usiweze kulinganishwa moja kwa moja na muda wa kukomboa.
+6. Komboa kila tokeni mara moja tu, thibitisha changamoto iliyofungamanishwa na chanzo, na ufute hali ya tokeni zilizoisha muda wake.
+7. Hakikisha vidakuzi, kumbukumbu za anwani za IP na akaunti za programu hazivunji kimyakimya sifa ya faragha ya tokeni.
+8. Jaribu kama kumbukumbu za mtoaji na chanzo zinaweza kuunganisha tukio lililodhibitiwa la utoaji na ukombozi kwa kutumia muda, metadata au hitilafu za kipekee.
 
-## Communications verification checklist
+Privacy Pass ni kipengele cha programu, si kitu ambacho mtumiaji anaweza kuongeza kwenye akaunti yoyote kiholela.
 
-- [ ] Contact/invitation/key ilithibitishwa kwa kujitegemea.
-- [ ] Exposure ya nambari ya simu, username, profile, group na contact-upload imeeleweka.
-- [ ] Direct IP, relay, Tor, push-provider na local-radio observers wameorodheshwa.
-- [ ] Notification previews, wearables, linked desktops na backups zilifanyiwa test.
-- [ ] Files zilisafishwa, zikasimbwa kwa encryption inapohitajika na kufunguliwa katika disposable context.
-- [ ] Recovery inafanya kazi bila kuunganisha identities zisizohusiana.
-- [ ] Logs, history na temporary share services zina shutdown/retention rule.
+## <span class="translation-source-anchor" id="communications-verification-checklist"></span>Orodha hakiki ya uthibitishaji wa mawasiliano
+
+- [ ] Anwani/mwaliko/ufunguo ulithibitishwa kwa njia huru.
+- [ ] Ufichuaji wa nambari ya simu, jina la mtumiaji, wasifu, kikundi na upakiaji wa anwani unaeleweka.
+- [ ] Waangalizi wa moja kwa moja wa IP, relay, Tor, mtoa huduma wa arifa na redio za karibu wameorodheshwa.
+- [ ] Muhtasari wa arifa, vifaa vinavyovaliwa, kompyuta za mezani zilizounganishwa na nakala rudufu vilijaribiwa.
+- [ ] Faili ziliondolewa metadata, zikasimbwa kwa njia fiche inapohitajika na kufunguliwa katika mazingira ya muda mfupi.
+- [ ] Urejeshaji hufanya kazi bila kuunganisha utambulisho usiohusiana.
+- [ ] Kumbukumbu, historia na huduma za muda za kushiriki zina kanuni za kuzima/kuhifadhi.
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Signal — Faragha ya Nambari za Simu na Usernames](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
-- [2] [Signal — Sealed Sender](https://signal.org/blog/sealed-sender/)
-- [3] [SimpleX — Privacy Policy na Masharti ya Matumizi](https://simplex.chat/privacy/) and [Protocol design](https://simplex.chat/docs/simplex.html)
-- [4] [SimpleX — Mwongozo wa Privacy na Security](https://simplex.chat/docs/guide/privacy-security.html)
-- [5] [Briar — Jinsi inavyofanya kazi](https://briarproject.org/how-it-works/) and [Quick Start](https://briarproject.org/quick-start/)
-- [6] [OnionShare — Muundo wa Security](https://docs.onionshare.org/2.6/en/security.html)
+- [1] [Signal — Faragha ya Nambari ya Simu na Majina ya Watumiaji](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
+- [2] [Signal — Mtumaji Aliyefichwa](https://signal.org/blog/sealed-sender/)
+- [3] [SimpleX — Sera ya Faragha na Masharti ya Matumizi](https://simplex.chat/privacy/) na [Muundo wa itifaki](https://simplex.chat/docs/simplex.html)
+- [4] [SimpleX — Mwongozo wa faragha na usalama](https://simplex.chat/docs/guide/privacy-security.html)
+- [5] [Briar — Jinsi inavyofanya kazi](https://briarproject.org/how-it-works/) na [Mwongozo wa Haraka](https://briarproject.org/quick-start/)
+- [6] [OnionShare — Muundo wa Usalama](https://docs.onionshare.org/2.6/en/security.html)
 - [7] [OnionShare 2.6.3 — Matumizi ya Juu na CLI](https://docs.onionshare.org/2.6.3/en/advanced.html)
 - [8] [`age` — CLI rasmi na matumizi](https://github.com/FiloSottile/age)
-- [9] [ExifTool FAQ — Kuondoa metadata kwa usalama](https://exiftool.org/faq.html#Q32)
-- [10] [RFC 9576 — Architecture ya Privacy Pass](https://www.rfc-editor.org/rfc/rfc9576.html), [RFC 9577 — HTTP Authentication](https://www.rfc-editor.org/rfc/rfc9577.html), and [RFC 9578 — Issuance Protocols](https://www.rfc-editor.org/rfc/rfc9578.html)
+- [9] [Maswali Yanayoulizwa Mara kwa Mara kuhusu ExifTool — Kuondoa metadata kwa usalama](https://exiftool.org/faq.html#Q32)
+- [10] [RFC 9576 — Usanifu wa Privacy Pass](https://www.rfc-editor.org/rfc/rfc9576.html), [RFC 9577 — Uthibitishaji wa HTTP](https://www.rfc-editor.org/rfc/rfc9577.html), na [RFC 9578 — Itifaki za Utoaji](https://www.rfc-editor.org/rfc/rfc9578.html)
 {{#include ../banners/hacktricks-training.md}}

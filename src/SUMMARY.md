@@ -121,8 +121,8 @@
   - [Pyscript](generic-methodologies-and-resources/python/pyscript.md)
   - [Maombi ya wavuti](generic-methodologies-and-resources/python/web-requests.md)
   - [Misingi ya Python](generic-methodologies-and-resources/python/basic-python.md)
-- [Mashambulizi ya njia saidizi dhidi ya itifaki za ujumbe](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
-  - [Njia ya Pembeni ya Kifurushi cha Funguo za Awali cha WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
+- [Njia za pembeni zinazotokana na muda wa risiti za uwasilishaji katika programu ya ujumbe ya E2EE](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
+- [Njia ya pembeni ya kujaza upya kifurushi cha funguo za awali za WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
 - [Uundaji wa Modeli ya Vitisho](generic-methodologies-and-resources/threat-modeling.md)
 - [Kutoroka kutoka Sandbox ya Lua](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
