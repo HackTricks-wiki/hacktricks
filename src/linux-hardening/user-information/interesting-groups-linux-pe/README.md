@@ -16,15 +16,15 @@
 %admin 	ALL=(ALL:ALL) ALL
 ```
 
-Kjo do të thotë se çdo përdorues që përputhet me njërën nga hyrjet mund të ekzekutojë çdo komandë si cilido përdorues i synuar përmes `sudo` (në varësi të pjesës tjetër të politikës).<sup>[[3]](#references)</sup>
+Ciò significa che qualsiasi utente corrispondente a una delle due voci può eseguire qualsiasi comando come qualsiasi utente di destinazione tramite `sudo` (fatte salve le altre regole dei criteri).<sup>[[3]](#references)</sup>
 
-Nëse është kështu, për t'u **bërë root, mjafton të ekzekutoni**:
+In tal caso, per **diventare root basta eseguire**:
 
 ```
 sudo su
 ```
 
-Nëse `sudo -l` lejon një thirrje të kufizuar të `adduser` me vetëm një emër përdoruesi, kontrolloni nëse krijon një grup primar me të njëjtin emër, i cili nuk ekziston ende. Një llogari e re në atë grup mund të fitojë privilegje nëse politika sudoers në fuqi ia jep tashmë ato grupit `%group`; verifikoni si sjelljen e krijimit të grupit, ashtu edhe rregullin për grupin, përpara se ta konsideroni këtë një rrugë për ngritjen e privilegjeve. Krijimi i një llogarie ndryshon sistemin, ndaj shqyrtoni fillimisht politikën.
+Se `sudo -l` consente un'invocazione limitata di `adduser` con il solo nome utente, verifica se crea un gruppo primario con lo stesso nome che ancora non esiste. Un nuovo account in quel gruppo potrebbe ottenere privilegi se i criteri sudoers effettivi li concedono già a `%group`; verifica sia il comportamento di creazione del gruppo sia la regola relativa al gruppo prima di considerare questa una possibile via di escalation. Krijimi i një llogarie ndryshon sistemin, ndaj shqyrtoni fillimisht politikën.
 
 ### <span class="translation-source-anchor" id="pe---method-2"></span>PE - Metoda 2
 
@@ -34,11 +34,11 @@ Gjeni të gjitha binaret SUID dhe kontrolloni nëse ekziston binari **Pkexec**:
 find / -perm -4000 2>/dev/null
 ```
 
-Nëse **pkexec është një binar SUID**, ai mund të ekzekutojë një program si një përdorues tjetër vetëm kur polkit autorizon veprimin e kërkuar; biti SUID nuk garanton vetvetiu qasje si root. Kontrolloni politikën e instaluar dhe autorizimin e sesionit të synuar, në vend që të supozoni se anëtarësia në **sudo** ose **admin** mjafton.<sup>[[4]](#references)[[5]](#references)</sup>
+Se **pkexec è un binario SUID**, può eseguire un programma come un altro utente solo quando polkit autorizza l'azione richiesta; il solo bit SUID non garantisce l'accesso root. Controlla i criteri installati e l'autorizzazione della sessione di destinazione invece di presumere che appartenere a **sudo** o **admin** sia sufficiente.<sup>[[4]](#references)[[5]](#references)</sup>
 
-Për rrugën më vete [CVE-2021-4034](https://www.qualys.com/2022/01/25/cve-2021-4034/pwnkit.txt), verifikoni fillimisht që `pkexec` është një skedar i ekzekutueshëm, në pronësi të root dhe me bitin **SUID** . Një binar i instaluar pa atë bit nuk përbën ngritjen lokale të privilegjeve përmes SUID, siç përshkruhet në këshillimin e sigurisë. Vargu i versionit upstream është vetëm një pikënisje: shpërndarjet mund ta [përshtatin rregullimin për versionet më të vjetra të paketave](https://ubuntu.com/security/CVE-2021-4034), prandaj kontrolloni paketën e instaluar nga furnizuesi dhe masat zbutëse përpara se ta quani të cenueshme.
+Per il percorso distinto di [CVE-2021-4034](https://www.qualys.com/2022/01/25/cve-2021-4034/pwnkit.txt), verifica innanzitutto che `pkexec` sia un file eseguibile **di proprietà di root e con bit SUID** . Un binario installato senza quel bit non costituisce l'escalation locale SUID descritta nell'avviso. Una stringa di versione upstream è solo un indizio: le distribuzioni possono [includere la correzione tramite backport in versioni precedenti del pacchetto](https://ubuntu.com/security/CVE-2021-4034), quindi controlla il pacchetto del fornitore installato e le mitigazioni prima di considerarlo vulnerabile.
 
-[CVE-2021-3560](https://securitylab.github.com/advisories/GHSL-2021-074-polkit/) është një tjetër rrugë e polkit: një garë autorizimi D-Bus, jo një cenueshmëri SUID e `pkexec`. Shqyrtoni paketën polkit të instaluar nga furnizuesi dhe nëse një veprim i privilegjuar D-Bus, i arritshëm, mund të bëjë një ndryshim të dobishëm; një rrugë për krijimin e llogarisë kërkon gjithashtu një shërbim të përshtatshëm, si AccountsService, ndërsa qasja sudo për grupin e ri varet nga politika sudo në fuqi. Një version i raportuar i polkit ose vetëm një shërbim i instaluar është thjesht një kandidat, veçanërisht kur furnizuesit [përshtatin rregullimet](https://access.redhat.com/security/cve/cve-2021-3560). Numërimi pasiv nuk duhet ta aktivizojë garën.
+[CVE-2021-3560](https://securitylab.github.com/advisories/GHSL-2021-074-polkit/) është një tjetër rrugë e polkit: një garë autorizimi D-Bus, jo një cenueshmëri SUID e `pkexec`. Esamina il pacchetto polkit del fornitore installato e verifica se un'azione D-Bus privilegiata raggiungibile può apportare una modifica utile; una procedura di creazione di account richiede anche un servizio adatto, come AccountsService, e l'accesso sudo di ogni nuovo gruppo dipende dai criteri sudo effettivi. Una versione di polkit segnalata o un servizio installato, da soli, indicano soltanto una possibile pista, soprattutto nei casi in cui i fornitori [includono le correzioni tramite backport](https://access.redhat.com/security/cve/cve-2021-3560). L'enumerazione passiva non dovrebbe attivare la race condition.
 
 Në shpërndarjet që ende përdorin backend-in e vjetër Local Authority, kontrolloni rregullat e tij për grupet me:
 
@@ -46,7 +46,7 @@ Në shpërndarjet që ende përdorin backend-in e vjetër Local Authority, kontr
 cat /etc/polkit-1/localauthority.conf.d/*
 ```
 
-Emrat e grupeve përkatëse dhe parazgjedhjet ndryshojnë sipas shpërndarjes; një grup është i dobishëm këtu vetëm nëse politika lokale e përmend atë.<sup>[[5]](#references)</sup>
+I nomi dei gruppi pertinenti e i valori predefiniti variano a seconda della distribuzione; in questo caso un gruppo è utile solo se è indicato nei criteri locali.<sup>[[5]](#references)</sup>
 
 Për t'u **bërë root, mund të ekzekutoni**:
 
@@ -62,7 +62,7 @@ polkit-agent-helper-1: error response to PolicyKit daemon: GDBus.Error:org.freed
 Error executing command as another user: Not authorized
 ```
 
-Në një sesion SSH pa një agjent autentikimi të regjistruar, `pkexec` mund të dështojë me këtë gabim edhe kur politika do ta lejonte veprimin; dokumentacioni i polkit përmend `pkttyagent` si agjent autentikimi në tekst për sesione jashtë mjedisit grafik. Il comportamento esatto dipende dalla versione e dalla distribuzione, quindi verifica la policy locale e la configurazione dell'agente. Una soluzione alternativa segnalata per alcune versioni di NixOS usa **2 sessioni SSH diverse**.<sup>[[1]](#references)[[4]](#references)[[5]](#references)</sup>
+In una sessione SSH senza un agente di autenticazione registrato, `pkexec` può restituire questo errore anche se i criteri consentirebbero altrimenti l'azione; la documentazione di polkit indica `pkttyagent` come agente di autenticazione testuale per le sessioni non desktop. Il comportamento esatto dipende dalla versione e dalla distribuzione, quindi verifica la policy locale e la configurazione dell'agente. Una soluzione alternativa segnalata per alcune versioni di NixOS usa **2 sessioni SSH diverse**.<sup>[[1]](#references)[[4]](#references)[[5]](#references)</sup>
 
 Una ACL che nega a un account l'accesso a `su` disciplina quell'eseguibile, non ogni percorso verso un'azione autorizzata da un amministratore. Se le credenziali di un amministratore sono state esposte indipendentemente, verifica se la policy polkit effettiva consente un'azione distinta, come l'avvio di un servizio di sistema transitorio tramite `systemd-run`, quale identità accetta l'agente di autenticazione e quale identità userebbe il servizio risultante. [Polkit distingue l'autenticazione come proprietario della sessione da quella come amministratore](https://polkit.pages.freedesktop.org/polkit/polkit.8.html), mentre [systemd-run può richiedere un servizio transitorio al gestore di sistema](https://systemd.io/CONTROL_GROUP_INTERFACE/). Una voce nella cronologia, un comando installato o un file di policy leggibile, da soli, non dimostrano né l'autorizzazione né la validità delle credenziali; una verifica passiva non dovrebbe inviare credenziali né avviare un'unità.
 

@@ -4,65 +4,65 @@
 
 ## <span class="translation-source-anchor" id="introduction-to-x64-1"></span>**Introduzione a x64**
 
-x64, noto anche come x86-64 o AMD64, è l’estensione a 64 bit dell’architettura del set di istruzioni x86. È tuttora diffuso nei computer desktop e server ed è l’architettura usata dai Mac basati su Intel; i Mac con chip Apple usano invece arm64. I manuali di architettura di Intel definiscono i registri, il set di istruzioni e le modalità operative riepilogati di seguito. <sup>[[1]](#references)</sup>
+x64, noto anche come x86-64 o AMD64, è l’estensione a 64 bit dell’architettura del set di istruzioni x86. È ancora molto diffuso nell’informatica desktop e server ed è l’architettura usata dai Mac basati su Intel; i Mac con Apple silicon usano invece arm64. I manuali dell’architettura Intel definiscono i registri, il set di istruzioni e le modalità operative riepilogati di seguito. <sup>[[1]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="registers"></span>**Registri**
 
-x64 amplia l’architettura x86 e include **16 registri per uso generale** denominati `rax`, `rbx`, `rcx`, `rdx`, `rbp`, `rsp`, `rsi`, `rdi` e da `r8` a `r15`. Ognuno di questi può contenere un valore a **64 bit** (8 byte). Questi registri hanno anche sottoregistri a 32, 16 e 8 bit, per garantire la compatibilità e svolgere compiti specifici.
+x64 amplia l’architettura x86 e dispone di **16 registri generici** denominati `rax`, `rbx`, `rcx`, `rdx`, `rbp`, `rsp`, `rsi`, `rdi` e da `r8` a `r15`. Ognuno di questi può contenere un valore a **64 bit** (8 byte). Questi registri dispongono anche di sottoregistri a 32, 16 e 8 bit, per garantire la compatibilità e svolgere compiti specifici.
 
 1. **`rax`** - Tradizionalmente usato per i **valori restituiti** dalle funzioni.
 2. **`rbx`** - Spesso usato come **registro base** per le operazioni di memoria.
-3. **`rcx`** - Comunemente usato come **contatore di cicli**.
-4. **`rdx`** - Usato in vari ruoli, tra cui le operazioni aritmetiche estese.
+3. **`rcx`** - Usato comunemente per i **contatori di ciclo**.
+4. **`rdx`** - Usato in vari ruoli, comprese le operazioni aritmetiche estese.
 5. **`rbp`** - **Puntatore base** del frame dello stack.
 6. **`rsp`** - **Puntatore dello stack**, tiene traccia della cima dello stack.
-7. **`rsi`** e **`rdi`** - Usati come indici di **origine** e **destinazione** nelle operazioni su stringhe e memoria.
-8. **`r8`**–**`r15`** - Registri aggiuntivi per uso generale introdotti con x64.
+7. **`rsi`** e **`rdi`** - Usati come indici **sorgente** e **destinazione** nelle operazioni su stringhe e memoria.
+8. Da **`r8`** a **`r15`** - Registri generici aggiuntivi introdotti con x64.
 
 ### <span class="translation-source-anchor" id="calling-convention"></span>**Convenzione di chiamata**
 
 La convenzione di chiamata x64 varia a seconda del sistema operativo. Per esempio:
 
-- **Windows**: i primi **quattro parametri** vengono passati nei registri **`rcx`**, **`rdx`**, **`r8`** e **`r9`**. Gli altri parametri vengono inseriti nello stack. Il valore restituito si trova in **`rax`**.
-- **System V (comunemente usata nei sistemi simili a UNIX)**: i primi **sei parametri interi o puntatori** vengono passati nei registri **`rdi`**, **`rsi`**, **`rdx`**, **`rcx`**, **`r8`**, e **`r9`**. Anche il valore restituito si trova in **`rax`**.
+- **Windows**: i primi **quattro parametri** vengono passati nei registri **`rcx`**, **`rdx`**, **`r8`** e **`r9`**. I parametri successivi vengono inseriti nello stack. Il valore restituito si trova in **`rax`**.
+- **System V (comunemente usato nei sistemi simili a UNIX)**: i primi **sei parametri interi o puntatori** vengono passati nei registri **`rdi`**, **`rsi`**, **`rdx`**, **`rcx`**, **`r8`**, e **`r9`**. Anche il valore restituito si trova in **`rax`**.
 
-Se la funzione ha più di sei argomenti, i **rimanenti vengono passati sullo stack**. **RSP**, il puntatore dello stack, deve essere allineato a **16 byte**: prima di ogni chiamata, l’indirizzo a cui punta deve essere divisibile per 16. Tai reiškia, kad paprastai prieš iškviesdami funkciją turėtume užtikrinti, jog RSP būtų tinkamai sulygiuotas mūsų apvalkalo kode. Tačiau praktikoje sistemos iškvietimai dažnai veikia net ir nesilaikant šio reikalavimo.
+Se la funzione ha più di sei parametri, i **rimanenti vengono passati nello stack**. **RSP**, il puntatore dello stack, deve essere **allineato a 16 byte**: ciò significa che, prima di ogni chiamata, l’indirizzo a cui punta deve essere divisibile per 16. Ciò significa che normalmente dovremmo assicurarci che RSP sia correttamente allineato nel nostro shellcode prima di effettuare una chiamata a funzione. Tuttavia, in pratica, le chiamate di sistema funzionano spesso anche se questo requisito non è soddisfatto.
 
 ### <span class="translation-source-anchor" id="calling-convention-in-swift"></span>Convenzione di chiamata in Swift
 
-Swift turi savo **iškvietimų konvenciją**, kurią galima rasti [**https://github.com/apple/swift/blob/main/docs/ABI/CallConvSummary.rst#x86-64**](https://github.com/apple/swift/blob/main/docs/ABI/CallConvSummary.rst#x86-64)
+Swift ha una propria **convenzione di chiamata** che si può trovare in [**https://github.com/apple/swift/blob/main/docs/ABI/CallConvSummary.rst#x86-64**](https://github.com/apple/swift/blob/main/docs/ABI/CallConvSummary.rst#x86-64)
 
-### <span class="translation-source-anchor" id="common-instructions"></span>**Bendrosios instrukcijos**
+### <span class="translation-source-anchor" id="common-instructions"></span>**Istruzioni comuni**
 
-x64 instrukcijų rinkinys yra platus: jis išlaiko suderinamumą su ankstesnėmis x86 instrukcijomis ir įtraukia naujų.
+Le istruzioni x64 offrono un ricco insieme, mantenendo la compatibilità con le precedenti istruzioni x86 e introducendone di nuove.
 
-- **`mov`**: **Perkelia** reikšmę iš vieno **registro** arba **atminties vietos** į kitą.
-  - Pavyzdys: `mov rax, rbx` — perkelia reikšmę iš `rbx` į `rax`.
-- **`push`** ir **`pop`**: įdeda reikšmes į **steką** arba iš jos pašalina.
-  - Pavyzdys: `push rax` — įdeda `rax` esančią reikšmę į steką.
-  - Pavyzdys: `pop rax` — paima viršutinę steko reikšmę ir įrašo ją į `rax`.
-- **`add`** ir **`sub`**: **sudėties** ir **atimties** operacijos.
-  - Pavyzdys: `add rax, rcx` — sudeda `rax` ir `rcx` esančias reikšmes, o rezultatą įrašo į `rax`.
-- **`mul`** ir **`div`**: **daugybos** ir **dalybos** operacijos. Pastaba: šių instrukcijų operandų naudojimui taikomos konkrečios taisyklės.
-- **`call`** ir **`ret`**: naudojamos **funkcijoms iškviesti** ir **iš jų grįžti**.
-- **`int`**: naudojama programinei **pertraukčiai** sukelti. Pavyzdžiui, `int 0x80` buvo naudojama sistemos iškvietimams 32 bitų „Linux“ sistemoje su x86 architektūra.
-- **`cmp`**: **Palygina** dvi reikšmes ir pagal rezultatą nustato procesoriaus vėliavėles.
-  - Pavyzdys: `cmp rax, rdx` — palygina `rax` su `rdx`.
-- **`je`, `jne`, `jl`, `jge`, ...**: **sąlyginio perėjimo** instrukcijos, keičiančios valdymo srautą pagal ankstesnės `cmp` arba testavimo instrukcijos rezultatus.
-  - Pavyzdys: po instrukcijos `cmp rax, rdx` vykdoma `je label` — pereinama į `label`, jei `rax` lygu `rdx`.
-- **`syscall`**: kai kuriose x64 sistemose (pavyzdžiui, šiuolaikinėse „Unix“ sistemose) naudojama **sistemos iškvietimams** atlikti.
-- **`sysenter`**: kai kuriose platformose naudojama optimizuota **sistemos iškvietimo** instrukcija.
+- **`mov`**: **Sposta** un valore da un **registro** o una **posizione di memoria** a un altro.
+  - Esempio: `mov rax, rbx` — Sposta il valore da `rbx` a `rax`.
+- **`push`** e **`pop`**: Inseriscono o rimuovono valori dallo **stack**.
+  - Esempio: `push rax` — Inserisce nello stack il valore contenuto in `rax`.
+  - Esempio: `pop rax` — Estrae il valore in cima allo stack e lo inserisce in `rax`.
+- **`add`** e **`sub`**: operazioni di **addizione** e **sottrazione** .
+  - Esempio: `add rax, rcx` — Somma i valori contenuti in `rax` e `rcx`, memorizzando il risultato in `rax`.
+- **`mul`** e **`div`**: operazioni di **moltiplicazione** e **divisione** . Nota: queste istruzioni hanno comportamenti specifici per quanto riguarda l'uso degli operandi.
+- **`call`** e **`ret`**: si usano per **chiamare** le funzioni e **ritornarvi**.
+- **`int`**: si usa per generare un **interrupt** software. Per esempio, `int 0x80` veniva usata per le chiamate di sistema in Linux x86 a 32 bit.
+- **`cmp`**: **Confronta** due valori e imposta i flag della CPU in base al risultato.
+  - Esempio: `cmp rax, rdx` — Confronta `rax` con `rdx`.
+- **`je`, `jne`, `jl`, `jge`, ...**: istruzioni di **salto condizionale** che modificano il flusso di controllo in base ai risultati di un precedente `cmp` o test.
+  - Esempio: dopo un'istruzione `cmp rax, rdx`, `je label` — Salta a `label` se `rax` è uguale a `rdx`.
+- **`syscall`**: si usa per le **chiamate di sistema** in alcuni sistemi x64 (come i moderni sistemi Unix).
+- **`sysenter`**: un'istruzione ottimizzata per le **chiamate di sistema** su alcune piattaforme.
 
-### <span class="translation-source-anchor" id="function-prologue"></span>**Prologo della funzione**
+### <span class="translation-source-anchor" id="function-prologue"></span>**Prologo di funzione**
 
-1. **Salva il vecchio puntatore di base**: `push rbp` (salva il puntatore di base del chiamante)
-2. **Sposta il puntatore dello stack corrente nel puntatore di base**: `mov rbp, rsp` (imposta il nuovo puntatore di base per la funzione corrente)
-3. **Alloca spazio nello stack per le variabili locali**: `sub rsp, <size>` (dove `<size>` è il numero di byte necessari)
+1. **Salva il vecchio puntatore base**: `push rbp` (salva il puntatore base del chiamante)
+2. **Sposta il puntatore dello stack corrente nel puntatore base**: `mov rbp, rsp` (imposta il nuovo puntatore base per la funzione corrente)
+3. **Alloca spazio sullo stack per le variabili locali**: `sub rsp, <size>` (dove `<size>` è il numero di byte necessari)
 
-### <span class="translation-source-anchor" id="function-epilogue"></span>**Epìlogo della funzione**
+### <span class="translation-source-anchor" id="function-epilogue"></span>**Epilogo della funzione**
 
-1. **Sposta il puntatore di base corrente nel puntatore dello stack**: `mov rsp, rbp` (dealloca le variabili locali)
-2. **Estrai il vecchio puntatore di base dallo stack**: `pop rbp` (ripristina il puntatore di base del chiamante)
+1. **Sposta il puntatore base corrente nel puntatore dello stack**: `mov rsp, rbp` (dealloca le variabili locali)
+2. **Estrai il vecchio puntatore base dallo stack**: `pop rbp` (ripristina il puntatore base del chiamante)
 3. **Ritorna**: `ret` (restituisce il controllo al chiamante)
 
 ## macOS
@@ -80,7 +80,7 @@ Esistono diverse classi di chiamate di sistema; [**puoi trovarle qui**](https://
 #define SYSCALL_CLASS_IPC	5	/* Mach IPC */
 ```
 
-Puoi trovare il numero di ciascuna chiamata di sistema [**a questo URL**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)**:**
+Poi puoi trovare il numero di ogni chiamata di sistema [**a questo URL**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)**:**
 
 ```c
 0	AUE_NULL	ALL	{ int nosys(void); }   { indirect syscall }
@@ -99,9 +99,9 @@ Puoi trovare il numero di ciascuna chiamata di sistema [**a questo URL**](https:
 [...]
 ```
 
-Per chiamare la chiamata di sistema `open` (**5**) della **classe Unix/BSD** , devi quindi sommare: `0x2000000`
+Quindi, per chiamare la chiamata di sistema `open` (**5**) della classe **Unix/BSD** , devi aggiungere: `0x2000000`
 
-Il numero della chiamata di sistema per chiamare open sarebbe quindi `0x2000005`
+Quindi, il numero della chiamata di sistema per invocare open sarebbe `0x2000005`
 
 ### <span class="translation-source-anchor" id="shellcodes"></span>Shellcode
 
@@ -178,9 +178,9 @@ int main(int argc, char **argv) {
 
 #### Shell
 
-I seguenti esempi minimi invocano `execve` usando la convenzione delle chiamate di sistema macOS x86-64:
+I seguenti esempi minimi invocano `execve` usando la convenzione delle chiamate di sistema x86-64 di macOS:
 
-Per l’implementazione corrispondente per ARM64 e il sorgente originale dello shellcode, consulta la [pagina sull’assembly di base per ARM64](arm64-basic-assembly.md#shell).
+Per l'implementazione ARM64 corrispondente e il codice sorgente originale dello shellcode, consulta la [pagina dell'assembly di base ARM64](arm64-basic-assembly.md#shell).
 
 {{#tabs}}
 {{#tab name="with adr"}}
@@ -223,9 +223,9 @@ _main:
 {{#endtab}}
 {{#endtabs}}
 
-#### <span class="translation-source-anchor" id="read-with-cat"></span>Leggi con cat
+#### <span class="translation-source-anchor" id="read-with-cat"></span>Leggere con cat
 
-L’obiettivo è eseguire `execve("/bin/cat", ["/bin/cat", "/etc/passwd"], NULL)`, quindi il secondo argomento (x1) è un array di parametri (che in memoria corrisponde a uno stack di indirizzi).
+L'obiettivo è eseguire `execve("/bin/cat", ["/bin/cat", "/etc/passwd"], NULL)`, quindi il secondo argomento (x1) è un array di parametri (che in memoria corrisponde a uno stack di indirizzi).
 
 ```armasm
 bits 64
@@ -258,7 +258,7 @@ cat_path:      db "/bin/cat", 0
 passwd_path:   db "/etc/passwd", 0
 ```
 
-#### <span class="translation-source-anchor" id="invoke-command-with-sh"></span>Invoca il comando con sh
+#### <span class="translation-source-anchor" id="invoke-command-with-sh"></span>Invocare un comando con sh
 
 ```armasm
 bits 64
@@ -298,7 +298,7 @@ sh_c_option:    db "-c", 0
 touch_command:  db "touch /tmp/lalala", 0
 ```
 
-#### <span class="translation-source-anchor" id="bind-shell"></span>Shell in ascolto
+#### <span class="translation-source-anchor" id="bind-shell"></span>Shell bind
 
 Shell bind da [https://packetstormsecurity.com/files/151731/macOS-TCP-4444-Bind-Shell-Null-Free-Shellcode.html](https://packetstormsecurity.com/files/151731/macOS-TCP-4444-Bind-Shell-Null-Free-Shellcode.html) sulla **porta 4444**<sup>[[2]](#references)</sup>
 
@@ -445,8 +445,8 @@ dup2:
 
 ## <span class="translation-source-anchor" id="references"></span>Riferimenti
 
-- [1] [Intel - Manuali per sviluppatori di software sulle architetture Intel 64 e IA-32](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html)
-- [2] [Packet Storm - Shellcode macOS bind shell sulla porta TCP 4444 (senza byte nulli)](https://packetstormsecurity.com/files/151731/macOS-TCP-4444-Bind-Shell-Null-Free-Shellcode.html)
-- [3] [Packet Storm - Shellcode macOS reverse shell 127.0.0.1:4444](https://packetstormsecurity.com/files/151727/macOS-127.0.0.1-4444-Reverse-Shell-Shellcode.html)
+- [1] [Intel - Manuali per sviluppatori software delle architetture Intel 64 e IA-32](https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html)
+- [2] [Packet Storm - Shellcode Bind Shell macOS TCP 4444 (senza null)](https://packetstormsecurity.com/files/151731/macOS-TCP-4444-Bind-Shell-Null-Free-Shellcode.html)
+- [3] [Packet Storm - Shellcode Reverse Shell macOS 127.0.0.1:4444](https://packetstormsecurity.com/files/151727/macOS-127.0.0.1-4444-Reverse-Shell-Shellcode.html)
 
 {{#include ../../../banners/hacktricks-training.md}}

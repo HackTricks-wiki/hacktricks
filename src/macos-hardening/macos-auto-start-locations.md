@@ -14,17 +14,17 @@ Questa sezione si basa in larga misura sulla serie di articoli [**Oltre i buoni 
 
 ### Launchd
 
-- Utile per eludere la sandbox: [✅](https://emojipedia.org/check-mark-button)
+- Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
 - Elusione di TCC: [🔴](https://emojipedia.org/large-red-circle)
 
 #### <span class="translation-source-anchor" id="locations"></span>Posizioni
 
 - **`/Library/LaunchAgents`**
   - **Attivazione**: accesso dell'utente (o registrazione esplicita)
-  - Richiede i permessi di root
+  - Richiede root
 - **`/Library/LaunchDaemons`**
   - **Attivazione**: avvio del sistema (o registrazione esplicita)
-  - Richiede i permessi di root
+  - Richiede root
 - **`/System/Library/LaunchAgents`**
   - **Attivazione**: accesso dell'utente; posizione di sistema Apple protetta
 - **`/System/Library/LaunchDaemons`**
@@ -188,12 +188,12 @@ Descrizione (xterm): [https://theevilbit.github.io/beyond/beyond_0018/](https://
   - **Attivazione**: all'avvio di una shell zsh di login; questi file vengono letti rispettivamente prima e dopo `.zshrc`.
 - **`/etc/zshenv`, `/etc/zprofile`, `/etc/zshrc`, `/etc/zlogin`**
   - **Attivazione**: aprire un terminale con zsh
-  - Richiede i privilegi di root
+  - Richiede root
 - **`~/.zlogout`**
   - **Attivazione**: una shell zsh di login termina normalmente; non a ogni uscita da un terminale o da una shell.
 - **`/etc/zlogout`**
   - **Attivazione**: uscire da un terminale con zsh
-  - Richiede i privilegi di root
+  - Richiede root
 - Possibili ulteriori dettagli in: **`man zsh`**
 - **`~/.bashrc`**
   - **Attivazione**: avviare Bash interattiva **non di login** . Bash interattiva di login legge questo file solo se un file di login lo include esplicitamente.
@@ -240,8 +240,8 @@ Il manuale locale di `tcsh(1)` documenta il suo ordine di avvio separato. Con un
 
 **Analisi tecnica**: [https://theevilbit.github.io/beyond/beyond_0021/](https://theevilbit.github.io/beyond/beyond_0021/)<sup>[[4]](#references)</sup>
 
-- Utile per aggirare il sandbox: [✅](https://emojipedia.org/check-mark-button)
-- Aggiramento di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
 
 #### <span class="translation-source-anchor" id="location"></span>Posizione
 
@@ -280,9 +280,9 @@ Per **aggiungere un'applicazione a questo elenco** , puoi usare:
 
 Analisi tecnica: [https://theevilbit.github.io/beyond/beyond_0020/](https://theevilbit.github.io/beyond/beyond_0020/)<sup>[[5]](#references)</sup>
 
-- Utile per aggirare il sandbox: [✅](https://emojipedia.org/check-mark-button)
+- Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
 - Aggiramento di TCC: [✅](https://emojipedia.org/check-mark-button)
-  - Terminale usa le autorizzazioni FDA dell'utente che lo utilizza
+  - Terminal usato per ottenere i permessi di Accesso completo al disco dell’utente che lo usa
 
 #### <span class="translation-source-anchor" id="location-1"></span>Posizione
 
@@ -384,16 +384,16 @@ Approfondimento: [https://theevilbit.github.io/beyond/beyond_0013/](https://thee
 Resoconto: [https://posts.specterops.io/audio-unit-plug-ins-896d3434a882](https://posts.specterops.io/audio-unit-plug-ins-896d3434a882)<sup>[[7]](#references)</sup>
 
 - Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
-- Aggiramento di TCC: [🟠](https://emojipedia.org/large-orange-circle)
-  - Potresti ottenere autorizzazioni TCC aggiuntive
+- Aggiramento del TCC: [🟠](https://emojipedia.org/large-orange-circle)
+  - Saatat saada lisää TCC-käyttöoikeuksia
 
 #### <span class="translation-source-anchor" id="location-3"></span>Posizione
 
 - **`/Library/Audio/Plug-Ins/HAL`**
-  - Richiede i privilegi di root
+  - Richiede root
   - **Attivazione**: il server Core Audio carica un plug-in HAL compatibile; il riavvio del server può causare una nuova individuazione
 - **`/Library/Audio/Plug-ins/Components`**
-  - Richiede i privilegi di root
+  - Richiede root
   - **Attivazione**: un host audio individua e istanzia l'Audio Unit installata
 - **`~/Library/Audio/Plug-ins/Components`**
   - **Attivazione**: un host audio individua e istanzia l'Audio Unit installata
@@ -409,25 +409,25 @@ I plug-in HAL e le Audio Unit seguono percorsi di caricamento distinti. [La guid
 
 ### <span class="translation-source-anchor" id="coremidi-drivers-midiserver"></span>Driver CoreMIDI (MIDIServer)
 
-Resoconto: [https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/](https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/)<sup>[[53]](#references)</sup>
+Approfondimento: [https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/](https://codecolor.ist/2019/11/21/two-macos-persistence-tricks-abusing-plugins/)<sup>[[53]](#references)</sup>
 
 - Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
   - Il tuo codice viene eseguito all'interno del processo `MIDIServer`, non nella sandbox della tua app
-- Aggiramento di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
   - `MIDIServer` toimii omalla `seatbelt`-hiekkalaatikkoprofiilillaan
 
-#### <span class="translation-source-anchor" id="location-4"></span>Sijainti
+#### <span class="translation-source-anchor" id="location-4"></span>Posizione
 
 - **`~/Library/Audio/MIDI Drivers/*.plugin`**
-  - Ei vaadi pääkäyttäjän oikeuksia (käyttäjän kirjoitettavissa)
-  - **Käynnistin**: `MIDIServer` käynnistyy (uudelleen). Se käynnistetään tarpeen mukaan, kun jokin prosessi käyttää ensimmäistä kertaa CoreMIDIa (avataan *Ääni-MIDI-asetukset*, GarageBand, DAW tai WebMIDIa käyttävä sivu).
+  - Non richiede privilegi di root (scrivibile dall’utente)
+  - **Attivazione**: `MIDIServer` si avvia o si riavvia. Viene avviato su richiesta la prima volta che un processo usa CoreMIDI (aprendo *Configurazione MIDI Audio*, GarageBand, una DAW o una pagina che usa WebMIDI)
 - **`/Library/Audio/MIDI Drivers/*.plugin`**
-  - Vaatii pääkäyttäjän oikeudet
+  - Richiede root
   - **Käynnistin**: sama kuin yllä
 
-#### <span class="translation-source-anchor" id="description--exploitation-5"></span>Kuvaus ja hyödyntäminen
+#### <span class="translation-source-anchor" id="description--exploitation-5"></span>Descrizione e sfruttamento
 
-Applen `MIDIServer` (`/System/Library/Frameworks/CoreMIDI.framework/MIDIServer`) lataa MIDI-**ajuripaketteja** `Audio/MIDI Drivers` -hakemistoista. Binääri on Applen allekirjoittama, mutta sen mukana toimitetaan `com.apple.security.cs.disable-library-validation`-oikeus, joten se lataa myös paketin, joka on **allekirjoittamaton tai toisen tiimin ad hoc -allekirjoittama**, jolloin koodi suoritetaan erillisessä, Applen omistamassa prosessissa **ilman pääkäyttäjän oikeuksia**.<sup>[[53]](#references)</sup>
+Applen `MIDIServer` (`/System/Library/Frameworks/CoreMIDI.framework/MIDIServer`) lataa MIDI-**ajuripaketteja** `Audio/MIDI Drivers` -hakemistoista. Il binario è firmato da Apple, ma viene distribuito con il diritto `com.apple.security.cs.disable-library-validation`, quindi caricherà un bundle **non firmato o firmato ad hoc da un team diverso**, consentendo l'esecuzione di codice all'interno di un processo separato, Applen omistamassa prosessissa **ilman pääkäyttäjän oikeuksia**.<sup>[[53]](#references)</sup>
 
 Vahvistettu macOS 26:ssa (vain luku):
 
@@ -438,7 +438,7 @@ codesign -d --entitlements :- /System/Library/Frameworks/CoreMIDI.framework/MIDI
   | grep disable-library-validation              # -> com.apple.security.cs.disable-library-validation
 ```
 
-Ajuri on tavallinen paketti, joka tarjoaa `MIDIDriverInterface`-tehtaan; kun hyötykuorma sijoitetaan tehtaaseen tai rakentajaan, se suoritetaan heti, kun `MIDIServer` luettelee ajurit. Rakenna se, sijoita se polkuun `~/Library/Audio/MIDI Drivers/Evil.plugin` ja käynnistä lataus kirjautumatta ulos tai käynnistämättä konetta uudelleen:
+Un driver è un bundle standard che esporta una factory `MIDIDriverInterface`; inserendo il payload nella factory o nel costruttore, questo viene eseguito non appena `MIDIServer` enumera i driver. Compilalo, copialo in `~/Library/Audio/MIDI Drivers/Evil.plugin`, quindi attiva il caricamento senza disconnetterti o riavviare:
 
 ```bash
 # starts MIDIServer, which scans the driver directories
@@ -449,11 +449,11 @@ open -a "Audio MIDI Setup"
 
 Ohje: [https://theevilbit.github.io/beyond/beyond_0012/](https://theevilbit.github.io/beyond/beyond_0012/)<sup>[[8]](#references)</sup>
 
-- Hyödyllinen hiekkalaatikon ohittamiseen: [✅](https://emojipedia.org/check-mark-button)
-- TCC:n ohitus: [🟠](https://emojipedia.org/large-orange-circle)
+- Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
+- Aggiramento del TCC: [🟠](https://emojipedia.org/large-orange-circle)
   - Saatat saada lisää TCC-käyttöoikeuksia
 
-#### <span class="translation-source-anchor" id="location-5"></span>Sijainti
+#### <span class="translation-source-anchor" id="location-5"></span>Posizione
 
 - `/System/Library/QuickLook`
 - `/Library/QuickLook`
@@ -461,11 +461,11 @@ Ohje: [https://theevilbit.github.io/beyond/beyond_0012/](https://theevilbit.gith
 - `/Applications/AppNameHere/Contents/Library/QuickLook/`
 - `~/Applications/AppNameHere/Contents/Library/QuickLook/`
 
-#### <span class="translation-source-anchor" id="description--exploitation-6"></span>Kuvaus ja hyödyntäminen
+#### <span class="translation-source-anchor" id="description--exploitation-6"></span>Descrizione e sfruttamento
 
-QuickLook-laajennukset voidaan suorittaa, kun **käynnistät tiedoston esikatselun** (paina välilyöntiä, kun tiedosto on valittuna Finderissa) ja asennettuna on **tiedostotyyppiä tukeva laajennus** .<sup>[[8]](#references)</sup>
+I plugin QuickLook possono essere eseguiti quando **attivi l'anteprima di un file** (premi la barra spaziatrice con il file selezionato nel Finder) e hai installato un **plugin che supporta quel tipo di file** .<sup>[[8]](#references)</sup>
 
-Voit kääntää oman QuickLook-laajennuksen, sijoittaa sen johonkin edellä mainituista sijainneista lataamista varten, siirtyä sitten tuettuun tiedostoon ja käynnistää sen painamalla välilyöntiä.
+Puoi compilare un tuo plugin QuickLook, inserirlo in una delle posizioni precedenti per caricarlo, quindi aprire un file supportato e premere la barra spaziatrice per attivarlo.
 
 Nämä polut viittaavat vanhoihin `.qlgenerator`-paketteihin; [Applen Quick Look -arkkitehtuurin oppaassa](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/Quicklook_Programming_Guide/Articles/QLArchitecture.html) kuvataan hakujärjestys ja vastaavat tiedostotyypit. Nykyiset Quick Look -**app-laajennukset** paketoidaan sovelluksen mukana, ja niihin sovelletaan erilaisia rekisteröinti- ja suoritusmääräyksiä. La presenza di un generatore non dimostra che venga selezionato per il tipo né che il suo codice venga eseguito direttamente in Finder. Il percorso legacy del generatore è stato esaminato tramite la documentazione e la presenza delle directory; sul Mac usato per la ricerca non è stato installato né caricato alcun generatore.
 
@@ -477,7 +477,7 @@ Nämä polut viittaavat vanhoihin `.qlgenerator`-paketteihin; [Applen Quick Look
 **Approfondimento**: [https://theevilbit.github.io/beyond/beyond_0022/](https://theevilbit.github.io/beyond/beyond_0022/)<sup>[[9]](#references)</sup>
 
 - Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
-- Aggiramento di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
 
 #### <span class="translation-source-anchor" id="location-6"></span>Posizione
 
@@ -531,7 +531,7 @@ Quella dell’utente root è memorizzata in **`/private/var/root/Library/Prefere
 - Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
   - Tuttavia, devi poter eseguire il binario `crontab`
   - Oppure essere root
-- Aggiramento di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
 
 #### <span class="translation-source-anchor" id="location-7"></span>Posizione
 
@@ -579,7 +579,7 @@ Analisi dettagliata: [https://theevilbit.github.io/beyond/beyond_0002/](https://
 - Aggiramento di TCC: [✅](https://emojipedia.org/check-mark-button)
   - In passato, iTerm2 disponeva di permessi TCC concessi
 
-#### <span class="translation-source-anchor" id="locations-2"></span>Percorsi
+#### <span class="translation-source-anchor" id="locations-2"></span>Posizioni
 
 - **`~/Library/Application Support/iTerm2/Scripts/AutoLaunch`**
   - **Attivazione**: avvia iTerm2 con uno script API Python idoneo in quella cartella
@@ -687,10 +687,10 @@ EOF
 
 - Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
   - Ma BetterTouchTool deve essere installato
-- Aggiramento del TCC: [✅](https://emojipedia.org/check-mark-button)
+- Aggiramento di TCC: [✅](https://emojipedia.org/check-mark-button)
   - Richiede le autorizzazioni Automazione-Scorciatoie e Accessibilità
 
-#### <span class="translation-source-anchor" id="location-10"></span>Percorso
+#### <span class="translation-source-anchor" id="location-10"></span>Posizione
 
 - Un file di script **già referenziato** da una preimpostazione attiva di BetterTouchTool, oppure la configurazione di tale preimpostazione in `~/Library/Application Support/BetterTouchTool/`. Il percorso esatto dello script dipende da come è stata configurata la preimpostazione.
 
@@ -700,10 +700,10 @@ EOF
 
 - Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
   - Ma Alfred deve essere installato
-- Aggiramento del TCC: [✅](https://emojipedia.org/check-mark-button)
+- Aggiramento di TCC: [✅](https://emojipedia.org/check-mark-button)
   - Richiede le autorizzazioni Automazione, Accessibilità e persino Accesso completo al disco
 
-#### <span class="translation-source-anchor" id="location-11"></span>Percorso
+#### <span class="translation-source-anchor" id="location-11"></span>Posizione
 
 - Uno script o un file **già referenziato** da un workflow Alfred installato, oppure tale workflow nella directory `Alfred.alfredpreferences` configurata dall'utente. La directory delle preferenze può essere sincronizzata e non si trova in un percorso universale prestabilito.
 
@@ -938,7 +938,7 @@ Resoconto: [https://theevilbit.github.io/beyond/beyond_0003/](https://theevilbit
 
 - Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
   - Ma devi eseguire `osascript` con gli argomenti
-- Aggiramento di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
 
 #### <span class="translation-source-anchor" id="locations-3"></span>Posizioni
 
@@ -990,7 +990,7 @@ Analisi tecnica: [https://theevilbit.github.io/beyond/beyond_0014/](https://thee
 
 - Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
   - Ma è necessario **eseguire** **`at`** e il servizio deve essere **abilitato**
-- Aggiramento di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
 
 #### <span class="translation-source-anchor" id="location-13"></span>Posizione
 
@@ -1110,7 +1110,7 @@ Le directory `Automator` e `Services` dell'utente erano presenti sul Mac di test
 Resoconto: [https://theevilbit.github.io/beyond/beyond_0024/](https://theevilbit.github.io/beyond/beyond_0024/)<sup>[[17]](#references)</sup>\
 Resoconto: [https://posts.specterops.io/folder-actions-for-persistence-on-macos-8923f222343d](https://posts.specterops.io/folder-actions-for-persistence-on-macos-8923f222343d)<sup>[[18]](#references)</sup>
 
-- Utile per aggirare il sandbox: [✅](https://emojipedia.org/check-mark-button)
+- Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
   - Ma devi poter chiamare `osascript` con argomenti per contattare **`System Events`** e configurare le Azioni cartella
 - Aggiramento del TCC: [🟠](https://emojipedia.org/large-orange-circle)
   - Dispone di alcune autorizzazioni TCC di base, ad esempio per Scrivania, Documenti e Download
@@ -1118,7 +1118,7 @@ Resoconto: [https://posts.specterops.io/folder-actions-for-persistence-on-macos-
 #### <span class="translation-source-anchor" id="location-14"></span>Posizione
 
 - **`/Library/Scripts/Folder Action Scripts`**
-  - Sono necessari i privilegi di root
+  - Richiede root
   - **Trigger**: Accesso alla cartella specificata
 - **`~/Library/Scripts/Folder Action Scripts`**
   - **Trigger**: Accesso alla cartella specificata
@@ -1222,7 +1222,7 @@ Articolo: [https://theevilbit.github.io/beyond/beyond_0027/](https://theevilbit.
 
 - Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
   - Ma è necessario aver installato un'applicazione malevola all'interno del sistema
-- Aggiramento di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
 
 #### <span class="translation-source-anchor" id="location-15"></span>Posizione
 
@@ -1313,7 +1313,7 @@ Analisi: [https://theevilbit.github.io/beyond/beyond_0017](https://theevilbit.gi
 - Utile per aggirare la sandbox: [🟠](https://emojipedia.org/large-orange-circle)
   - È necessario che si verifichi un'azione molto specifica
   - Finirai in un'altra sandbox
-- Aggiramento di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
 
 #### <span class="translation-source-anchor" id="location-16"></span>Posizione
 
@@ -1372,17 +1372,17 @@ pluginkit -e use -i com.example.InSync.InSync
 Approfondimento: [https://theevilbit.github.io/beyond/beyond_0016/](https://theevilbit.github.io/beyond/beyond_0016/)<sup>[[23]](#references)</sup>\
 Approfondimento: [https://posts.specterops.io/saving-your-access-d562bf5bf90b](https://posts.specterops.io/saving-your-access-d562bf5bf90b)<sup>[[24]](#references)</sup>
 
-- Utile per aggirare il sandbox: [🟠](https://emojipedia.org/large-orange-circle)
+- Utile per aggirare la sandbox: [🟠](https://emojipedia.org/large-orange-circle)
   - Ma finirai in un sandbox di applicazione comune
-- Aggiramento di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
 
 #### <span class="translation-source-anchor" id="location-18"></span>Posizione
 
 - `/System/Library/Screen Savers`
-  - Sono richiesti i privilegi di root
+  - Richiede root
   - **Attivazione**: seleziona il salvaschermo
 - `/Library/Screen Savers`
-  - Sono richiesti i privilegi di root
+  - Richiede root
   - **Attivazione**: seleziona il salvaschermo
 - `~/Library/Screen Savers`
   - **Attivazione**: seleziona il salvaschermo
@@ -1479,9 +1479,9 @@ void custom(int argc, const char **argv) {
 
 Approfondimento: [https://theevilbit.github.io/beyond/beyond_0011/](https://theevilbit.github.io/beyond/beyond_0011/)<sup>[[25]](#references)</sup>
 
-- Utile per aggirare il sandbox: [🟠](https://emojipedia.org/large-orange-circle)
+- Utile per aggirare la sandbox: [🟠](https://emojipedia.org/large-orange-circle)
   - Ma finirai nel sandbox di un'applicazione
-- Aggiramento di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
   - L'ambiente sandbox sembra molto limitato
 
 #### <span class="translation-source-anchor" id="location-19"></span>Posizione
@@ -1490,10 +1490,10 @@ Approfondimento: [https://theevilbit.github.io/beyond/beyond_0011/](https://thee
   - **Trigger**: viene creato un nuovo file con un'estensione gestita dal plugin Spotlight.
 - `/Library/Spotlight/`
   - **Trigger**: viene creato un nuovo file con un'estensione gestita dal plugin Spotlight.
-  - Sono necessari i privilegi root
+  - Richiede root
 - `/System/Library/Spotlight/`
   - **Trigger**: viene creato un nuovo file con un'estensione gestita dal plugin Spotlight.
-  - Sono necessari i privilegi root
+  - Richiede root
 - `Some.app/Contents/Library/Spotlight/`
   - **Trigger**: viene creato un nuovo file con un'estensione gestita dal plugin Spotlight.
   - È necessaria una nuova app
@@ -1638,7 +1638,7 @@ Articolo: [https://theevilbit.github.io/beyond/beyond_0032/](https://theevilbit.
 - Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
   - È necessaria un'app che dichiari il plugin, affinché questo venga individuato/registrato ed elaborato dal Dock
   - Il plugin viene caricato in un helper **firmato da Apple** che non dispone del diritto di app sandbox e ha la **convalida delle librerie disabilitata**. Nella ricerca citata questo helper non era visibile nell'interfaccia di gestione delle attività in background; è opportuno verificare la visibilità nella versione di destinazione.
-- Elusione di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
 
 #### <span class="translation-source-anchor" id="location-22"></span>Posizione
 
@@ -1678,7 +1678,7 @@ Analisi: [https://theevilbit.github.io/beyond/beyond_0033/](https://theevilbit.g
 
 - Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
   - L’estensione del widget viene eseguita nel **proprio processo** e aggiungerne una **non** genera un avviso di Gestione attività in background
-- Aggiramento di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
   - Il file plist di configurazione si trova in un contenitore protetto da TCC; per modificarlo dall’esterno è quindi necessario l’accesso completo al disco o un aggiramento di TCC
 
 #### <span class="translation-source-anchor" id="location-23"></span>Posizione
@@ -1702,7 +1702,7 @@ Analisi: [https://www.n00py.io/2016/10/using-email-for-persistence-on-os-x/](htt
 
 - Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
   - Tuttavia, Mail.app deve essere configurato con un account e in esecuzione; l’evento scatenante è un’email in entrata
-- Aggiramento di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
   - Per modificare le regole o gli script dall’esterno di Mail potrebbe essere necessario chiudere Mail e disporre dell’accesso completo al disco sulle versioni recenti di macOS
 
 #### <span class="translation-source-anchor" id="location-24"></span>Posizione
@@ -1725,9 +1725,9 @@ plutil -p ~/Library/Mail/V*/MailData/SyncedRules.plist 2>/dev/null | grep -iE "A
 
 Analisi: [https://www.jamf.com/blog/malicious-profiles-come/](https://www.jamf.com/blog/malicious-profiles-come/)<sup>[[44]](#references)</sup>
 
-- Utile per aggirare il sandbox: [🔴](https://emojipedia.org/large-red-circle)
+- Utile per aggirare la sandbox: [🔴](https://emojipedia.org/large-red-circle)
   - macOS moderno richiede l'**approvazione manuale dell'utente** in Impostazioni di Sistema → *Gestione dispositivo* (l'installazione silenziosa tramite `profiles install` non è più possibile al di fuori di MDM)
-- Aggiramento di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
 
 #### <span class="translation-source-anchor" id="location-25"></span>Posizione
 
@@ -1750,7 +1750,7 @@ sudo profiles show       # system (root)
 
 - Utile per aggirare la sandbox: [🔴](https://emojipedia.org/large-red-circle)
   - dyld **rimuove** `DYLD_*` per i binari SIP/di piattaforma, le app con runtime rafforzato e i processi setuid; quindi inietta solo nei processi non protetti e **non** aggira SIP né il runtime rafforzato
-- Aggiramento di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
 
 #### <span class="translation-source-anchor" id="location-26"></span>Posizione
 
@@ -1840,14 +1840,14 @@ python3 -c 'import json;d=json.load(open("'"$HOME"'/.claude/settings.json"));pri
 
 Approfondimenti: [estensioni esterne di Chrome](https://developer.chrome.com/docs/extensions/how-to/distribute/install-extensions)<sup>[[49]](#references)</sup>, [abuso di ExtensionInstallForcelist su macOS](https://macsecurity.net/view/492-extensioninstallforcelist-chrome-policy-mac)<sup>[[50]](#references)</sup>
 
-- Utile per eludere la sandbox: [✅](https://emojipedia.org/check-mark-button)
+- Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
   - Richiede un browser supportato e un'estensione installata e attivata. Su macOS, le estensioni esterne richiedono la conferma dell'utente; l'installazione forzata gestita richiede una policy aziendale applicabile.
-- Elusione di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
 
 > [!NOTE]
 > È diverso dagli **host di messaggistica nativi** (vedi la sezione *Host di messaggistica nativi di Chrome* qui sopra). In questo caso, la persistenza è data dall'**estensione installata automaticamente** stessa.
 
-#### <span class="translation-source-anchor" id="location-28"></span>Percorso
+#### <span class="translation-source-anchor" id="location-28"></span>Posizione
 
 - **File JSON delle estensioni esterne** (rilevati all'avvio del browser, quindi soggetti a una richiesta di attivazione su macOS):
   - Chrome: `~/Library/Application Support/Google/Chrome/External Extensions/<extID>.json` (per utente) oppure `/Library/Application Support/Google/Chrome/External Extensions/` (per tutti gli utenti)
@@ -1887,7 +1887,7 @@ Analisi: [Sfruttamento remoto di Mac tramite schemi URL personalizzati (Objectiv
 
 - Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
   - L'innesco è il clic della vittima su un link (ad es. in Chrome/Brave/Safari) oppure l'apertura di un file del tipo registrato
-- Aggiramento di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
 
 #### <span class="translation-source-anchor" id="location-29"></span>Posizione
 
@@ -1919,7 +1919,7 @@ Analisi: [https://docs.python.org/3/library/site.html](https://docs.python.org/3
 
 - Utile per aggirare la sandbox: [✅](https://emojipedia.org/check-mark-button)
   - Viene eseguito all'avvio dell'interprete Python pertinente quando è abilitata la relativa directory site; l'innesco non è universale per tutti gli ambienti virtuali, le build di Python o le opzioni di avvio
-- Aggiramento di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
   - Viene eseguito con i privilegi e le autorizzazioni TCC del processo che ha avviato l'interprete
 
 #### <span class="translation-source-anchor" id="location-30"></span>Posizione
@@ -1981,17 +1981,17 @@ Sono comparsi entrambi i marcatori. Ripetendo il test con `-s`, `-I` o `-S`, ent
 
 Approfondimento: [https://theevilbit.github.io/beyond/beyond_0019/](https://theevilbit.github.io/beyond/beyond_0019/)<sup>[[27]](#references)</sup>
 
-- Utile per eludere la sandbox: [🟠](https://emojipedia.org/large-orange-circle)
-  - Ma servono i privilegi di root
-- Elusione di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Utile per aggirare la sandbox: [🟠](https://emojipedia.org/large-orange-circle)
+  - Ma è necessario essere root
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
 
 #### <span class="translation-source-anchor" id="location-31"></span>Posizione
 
 - `/etc/periodic/daily`, `/etc/periodic/weekly`, `/etc/periodic/monthly`, `/usr/local/etc/periodic`
-  - Richiede privilegi di root
+  - Richiede root
   - **Attivazione**: allo scadere dell'intervallo previsto
 - `/etc/daily.local`, `/etc/weekly.local` o `/etc/monthly.local`
-  - Richiede privilegi di root
+  - Richiede root
   - **Attivazione**: allo scadere dell'intervallo previsto
 
 #### <span class="translation-source-anchor" id="description--exploitation-23"></span>Descrizione e sfruttamento
@@ -2119,7 +2119,7 @@ Approfondimento: [https://posts.specterops.io/persistent-credential-theft-with-a
 #### <span class="translation-source-anchor" id="location-33"></span>Posizione
 
 - `/Library/Security/SecurityAgentPlugins/`
-  - È necessario essere root
+  - Richiede root
   - È inoltre necessario configurare il database di autorizzazione per usare il plugin
 
 #### <span class="translation-source-anchor" id="description--exploitation-25"></span>Descrizione e sfruttamento
@@ -2184,12 +2184,12 @@ Analisi: [https://theevilbit.github.io/beyond/beyond_0030/](https://theevilbit.g
 
 - Utile per aggirare la sandbox: [🟠](https://emojipedia.org/large-orange-circle)
   - Ma devi essere root e l'utente deve usare man
-- Aggiramento di TCC: [🔴](https://emojipedia.org/large-red-circle)
+- Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
 
 #### <span class="translation-source-anchor" id="location-34"></span>Posizione
 
 - **`/private/etc/man.conf`**
-  - È necessario essere root
+  - Richiede root
   - **`/private/etc/man.conf`**: ogni volta che viene usato man
 
 #### <span class="translation-source-anchor" id="description--exploit-3"></span>Descrizione e exploit
@@ -2221,10 +2221,10 @@ touch /tmp/manconf
 - Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
   - Httpd non ha entitlement
 
-#### <span class="translation-source-anchor" id="location-35"></span>Percorso
+#### <span class="translation-source-anchor" id="location-35"></span>Posizione
 
 - **`/etc/apache2/httpd.conf`**
-  - Sono richiesti i privilegi di root
+  - Richiede root
   - Trigger: all'avvio di Apache2
 
 #### <span class="translation-source-anchor" id="description--exploit-4"></span>Descrizione e exploit
@@ -2265,10 +2265,10 @@ Analisi: [https://theevilbit.github.io/beyond/beyond_0031/](https://theevilbit.g
   - Ma devi essere root, auditd deve essere in esecuzione e deve verificarsi un avviso
 - Bypass di TCC: [🔴](https://emojipedia.org/large-red-circle)
 
-#### <span class="translation-source-anchor" id="location-36"></span>Percorso
+#### <span class="translation-source-anchor" id="location-36"></span>Posizione
 
 - **`/etc/security/audit_warn`**
-  - Sono richiesti i privilegi di root
+  - Richiede root
   - **Trigger**: quando auditd rileva un avviso
 
 #### <span class="translation-source-anchor" id="description--exploit-5"></span>Descrizione e exploit
@@ -2360,7 +2360,7 @@ Articolo: [https://theevilbit.github.io/beyond/beyond_0018/](https://theevilbit.
 #### <span class="translation-source-anchor" id="location-37"></span>Posizione
 
 - **`/opt/X11/etc/X11/xinit/privileged_startx.d`**
-  - Sono necessari i privilegi di root
+  - Richiede root
   - **Attivazione**: con XQuartz
 
 #### <span class="translation-source-anchor" id="description--exploit-6"></span>Descrizione e exploit
@@ -2593,7 +2593,7 @@ Analisi: [Scrivere plugin per Sudo (sigma-star)](https://blog.sigma-star.io/2025
 - Utile per aggirare la sandbox: [🔴](https://emojipedia.org/large-red-circle) (richiede i privilegi di root per scrivere in `/etc/sudo.conf`)
 - È necessario essere root per installarlo; il plugin viene quindi eseguito durante **ogni invocazione di `sudo`** (nel contesto di setuid-root)
 
-#### <span class="translation-source-anchor" id="location-44"></span>Percorso
+#### <span class="translation-source-anchor" id="location-44"></span>Posizione
 
 - **`/etc/sudo.conf`** — Le righe `Plugin` caricano oggetti condivisi da **`/usr/libexec/sudo/`** (o da un percorso assoluto). Per impostazione predefinita il file è assente (sudo usa una policy integrata), quindi crearlo è un metodo di aggancio semplice.
 
@@ -2618,10 +2618,10 @@ Esempio minimo: [https://github.com/johnboiles/coremediaio-dal-minimal-example](
 - **Meccanismo obsoleto:** deprecato a partire da macOS 12.3. Da macOS 14.1 in poi, i plugin video legacy sono disabilitati per impostazione predefinita. Prima che questo metodo possa funzionare, l’utente deve ripristinare il supporto video legacy da Recovery; una directory scrivibile da sola non basta. [Indicazioni aggiornate di Apple](https://support.apple.com/en-us/108387).
 - Per scrivere nella directory dei plugin è necessario essere root. L’esecuzione del codice dipende dalla presenza di un client compatibile che carichi ancora i plugin DAL; questo aspetto non è stato testato durante l’esecuzione su macOS 26.
 
-#### <span class="translation-source-anchor" id="location-45"></span>Percorso
+#### <span class="translation-source-anchor" id="location-45"></span>Posizione
 
 - **`/Library/CoreMediaIO/Plug-Ins/DAL/*.plugin`**
-  - È necessario essere root
+  - Richiede root
   - **Attivazione:** un client per fotocamera compatibile rileva i dispositivi **dopo il ripristino del supporto legacy**. La convalida della libreria del client può bloccare un plugin di terze parti.
 
 #### <span class="translation-source-anchor" id="description--exploitation-31"></span>Descrizione e sfruttamento

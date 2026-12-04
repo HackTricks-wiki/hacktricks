@@ -79,13 +79,13 @@ La gerarchia di un file DMG può variare in base al contenuto. Tuttavia, per i D
 
 ### <span class="translation-source-anchor" id="execution-from-public-directories"></span>Exécution depuis des répertoires publics
 
-Si un script de pré- ou post-installation exécute un fichier tel que **`/var/tmp/Installerutil`** et qu’un attaquant peut remplacer ce fichier, celui-ci peut élever ses privilèges lorsque le programme d’installation l’invoque. Les conférences et démonstrations citées présentent des variantes de ce modèle non sécurisé utilisant des scripts externes.<sup>[[1]](#references)</sup><sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
+Se uno script di pre- o post-installazione esegue un file come **`/var/tmp/Installerutil`** e un aggressore può sostituire quel file, può elevare i propri privilegi quando il programma di installazione lo esegue. Les conférences et démonstrations citées présentent des variantes de ce modèle non sécurisé utilisant des scripts externes.<sup>[[1]](#references)</sup><sup>[[3]](#references)</sup><sup>[[4]](#references)</sup>
 
 <figure><img src="../../../images/Pasted Graphic 5.png" alt="https://www.youtube.com/watch?v=iASSG0_zobQ"><figcaption><p><a href="https://www.youtube.com/watch?v=kCXhIYtODBg">https://www.youtube.com/watch?v=kCXhIYtODBg</a></p></figcaption></figure>
 
 ### AuthorizationExecuteWithPrivileges
 
-Il s’agit d’une [fonction publique](https://developer.apple.com/documentation/security/1540038-authorizationexecutewithprivileg) appelée par plusieurs programmes d’installation et de mise à jour pour **exécuter quelque chose en tant que root**. Cette fonction accepte en paramètre le **chemin** du **fichier** à **exécuter** , mais si un attaquant pouvait **modifier** ce fichier, il pourrait **détourner** son exécution avec les privilèges root afin d’**élever ses privilèges**.
+Questa è una [funzione pubblica](https://developer.apple.com/documentation/security/1540038-authorizationexecutewithprivileg) che diversi programmi di installazione e aggiornamento chiameranno per **eseguire qualcosa come root**. Cette fonction accepte en paramètre le **chemin** du **fichier** à **exécuter** , mais si un attaquant pouvait **modifier** ce fichier, il pourrait **détourner** son exécution avec les privilèges root afin d’**élever ses privilèges**.
 
 ```bash
 # Breakpoint in the function to check which file is loaded
@@ -97,11 +97,11 @@ Pour en savoir plus, consultez cette conférence : [https://www.youtube.com/watc
 
 ### <span class="translation-source-anchor" id="environment-and-shebang-abuse"></span>Détournement de l’environnement et du shebang
 
-Des vulnérabilités récentes de PackageKit ont montré que les scripts d’installation sont souvent exécutés en tant que **code root de confiance** alors qu’un contexte contrôlé par l’attaquant subsiste à proximité. Lors de l’audit des paquets de fournisseurs, prêtez une attention particulière à :
+Le vulnerabilità moderne di PackageKit hanno dimostrato che gli script del programma di installazione vengono spesso eseguiti come **codice root attendibile** , pur mantenendo nelle vicinanze un contesto controllato dall’aggressore. Quando verifichi i pacchetti dei fornitori, presta particolare attenzione a:
 
 - Les interpréteurs de commandes tels que `#!/bin/zsh` / `#!/bin/bash`
 - Les appels tels que `sudo -u $USER`, `launchctl asuser` ou toute logique qui fait confiance à `$USER`, `$HOME`, `PATH`, `TMPDIR` ou aux chemins relatifs
-- Les interpréteurs autres que les interpréteurs de commandes, susceptibles de charger des fichiers d’initialisation ou des bibliothèques contrôlés par l’utilisateur
+- Interpreti non shell che potrebbero caricare file di inizializzazione o librerie controllati dall’utente
 
 ```bash
 pkgutil --expand-full Target.pkg /tmp/target-pkg
@@ -109,15 +109,15 @@ find /tmp/target-pkg -type f \( -name preinstall -o -name postinstall \) -exec s
 rg -n '^#!/bin/(zsh|bash)|sudo -u |launchctl asuser|\$USER|\$HOME|PATH=|/usr/bin/env ' /tmp/target-pkg
 ```
 
-Pour la vulnérabilité d’environnement root de PackageKit de 2024 (héritage de `~/.zshenv` / `~/.bash*` lors des installations lancées par l’utilisateur), consultez [la page générale sur l’escalade de privilèges sous macOS](../macos-privilege-escalation.md). Si le paquet est **signé par Apple**, la même vulnérabilité de script peut avoir des **conséquences liées à SIP/TCC** , car `system_installd` peut avoir l’entitlement `com.apple.rootless.install.heritable` ; consultez [la page sur SIP](../macos-security-protections/macos-sip.md).<sup>[[5]](#references)</sup><sup>[[6]](#references)</sup>
+Per la vulnerabilità dell’ambiente root di PackageKit del 2024 (ereditarietà di `~/.zshenv` / `~/.bash*` durante installazioni avviate dall’utente), consulta [la pagina generica sull’elevazione dei privilegi in macOS](../macos-privilege-escalation.md). Se il pacchetto è **firmato da Apple**, lo stesso bug dello script può diventare **rilevante per SIP/TCC** perché `system_installd` potrebbe avere `com.apple.rootless.install.heritable`; consultez [la page sur SIP](../macos-security-protections/macos-sip.md).<sup>[[5]](#references)</sup><sup>[[6]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="stateful-inputs-and-implicit-callbacks"></span>Entrées avec état et rappels implicites
 
-Ne limitez pas l’audit à l’injection de commandes évidente. Un `preinstall`/`postinstall` exécuté avec les privilèges root peut franchir une frontière de confiance dès lors qu’il utilise un **état antérieur à l’installation** : des fichiers prévisibles dans `/tmp` ou `/var/tmp`, un arbre d’installation existant accessible en écriture à l’utilisateur, des fichiers de configuration, des métadonnées de dépôt ou un nom d’utilisateur passé ensuite à `chown`.<sup>[[9]](#references)[[10]](#references)</sup>
+Non limitare la verifica ai casi evidenti di command injection. Uno `preinstall`/`postinstall` eseguito come root può oltrepassare un confine di fiducia ogni volta che utilizza **stato esistente prima dell’installazione**: file prevedibili in `/tmp` o `/var/tmp`, un albero di installazione esistente scrivibile dall’utente, file di configurazione, metadati del repository o un nome utente passato successivamente a `chown`.<sup>[[9]](#references)[[10]](#references)</sup>
 
 Deux failles récentes des programmes d’installation de Homebrew illustrent des variantes réutilisables :
 
-- **Propriété choisie par l’attaquant :** une surcharge de l’utilisateur du paquet était lue depuis le fichier prévisible `/var/tmp/.homebrew_pkg_user.plist` sans vérifier son propriétaire, ses permissions, ses ACL, l’état des liens symboliques ni sa provenance. Un utilisateur non privilégié pouvait choisir son propre compte, puis un `postinstall` exécuté avec les privilèges root transférait récursivement à ce compte la propriété de l’arborescence et du cache Homebrew. Il s’agissait d’une faille d’attribution de privilèges, et non d’une injection dans le shell.<sup>[[9]](#references)</sup>
+- **Proprietà scelta dall’aggressore:** una sostituzione dell’utente del pacchetto veniva letta dal percorso prevedibile `/var/tmp/.homebrew_pkg_user.plist` senza verificarne proprietario, modalità, ACL, stato dei collegamenti simbolici o provenienza. Un utente con privilegi limitati poteva selezionare il proprio account e un successivo `postinstall` eseguito come root ne avrebbe trasferito ricorsivamente la proprietà dell’albero Homebrew e della cache. Il s’agissait d’une faille d’attribution de privilèges, et non d’une injection dans le shell.<sup>[[9]](#references)</sup>
 - **Callback degli strumenti da un albero esistente:** un `postinstall` eseguito come root ha lanciato `git checkout` all’interno di un’installazione che era intenzionalmente scrivibile dal suo utente normale. Piantare un eseguibile `.git/hooks/post-checkout` ha quindi trasformato un successivo aggiornamento del pacchetto tramite GUI/MDM in un’esecuzione di codice come root. Nel percorso Intel, la fusione della directory `.git` inclusa nel pacchetto con il repository esistente ha preservato anche gli hook aggiunti dall’aggressore.<sup>[[10]](#references)</sup>
 
 La seconda primitiva è facile da riprodurre durante un test autorizzato; l’attivazione avviene solo quando il programma di installazione privilegiato vulnerabile esegue successivamente un’operazione Git in grado di attivare un hook.<sup>[[10]](#references)</sup>

@@ -1473,13 +1473,13 @@ export PATH=/tmp:$PATH
 sudo less
 ```
 
-Tätä tekniikkaa voi käyttää myös silloin, kun **suid** -binääritiedosto **suorittaa toisen komennon määrittämättä sen polkua (tarkista aina komennolla** _**strings**_ **epäilyttävän SUID-binääritiedoston sisältö)**.
+Questa tecnica può essere usata anche se un binario **SUID** **esegue un altro comando senza specificarne il percorso (controlla sempre con** _**strings**_ **il contenuto di un binario SUID sospetto)**.
 
 [Hyötykuormaesimerkkejä suoritettavaksi.](../../processes-crontab-systemd-dbus/payloads-to-execute.md)
 
 ### <span class="translation-source-anchor" id="suid-binary-with-command-path"></span>SUID-binääritiedosto, jossa on komennon polku
 
-Jos **suid** -binääritiedosto **suorittaa toisen komennon määrittäen sen polun**, voit kokeilla **viedä ympäristöön funktion** , jonka nimi on sama kuin suid-tiedoston kutsuman komennon.
+Se il binario **SUID** **esegue un altro comando specificandone il percorso**, puoi provare a **esportare una funzione** con il nome del comando richiamato dal file SUID.
 
 Jos esimerkiksi suid-binääritiedosto kutsuu komentoa _**/usr/sbin/service apache2 start**_ , kokeile luoda funktio ja viedä se ympäristöön:
 
@@ -1492,11 +1492,11 @@ Kun sitten kutsut suid-binääritiedostoa, tämä funktio suoritetaan.
 
 ### <span class="translation-source-anchor" id="custom-suid-copy-wrappers"></span>Mukautetut SUID-kopiointikääreet
 
-Pääkäyttäjän omistama SUID-apuohjelma, joka hyväksyy lähde- ja kohdepolut, voi ylittää kaksi erilaista luottamusrajaa. Jos se muodostaa jommastakummasta argumentista komentotulkkikomennon (esimerkiksi välittää muodostetun `cp`-komennon funktiolle `system()`), komentotulkin metamerkit voivat suorittaa toisen komennon apuohjelman tehokkailla oikeuksilla. Vaikka se kutsuisi `cp`-komentoa turvallisesti ilman komentotulkkia, rajoittamaton kohdepolku voi sallia mielivaltaisen kirjoittamisen pääkäyttäjän oikeuksin esimerkiksi tiedostoon `/etc/passwd`. Tarkista kääreen argumenttien käsittely, tehokkaan UID:n toiminta, kohdepolun rajoitukset sekä se, säilyttääkö kopioitu tiedosto kutsujan määrittämän sisällön; yleinen `cp`-virhe tai pelkkä SUID-bitti ei todista kumpaakaan toimintatapaa. Luettele binääritiedosto ja käyttöoikeudet passiivisesti ennen manuaalista testausta.
+Pääkäyttäjän omistama SUID-apuohjelma, joka hyväksyy lähde- ja kohdepolut, voi ylittää kaksi erilaista luottamusrajaa. Se costruisce un comando shell a partire da uno dei due argomenti (ad esempio, passando un comando `cp` costruito a `system()`), i metacaratteri della shell potrebbero consentire di eseguire un altro comando con i privilegi effettivi. Vaikka se kutsuisi `cp`-komentoa turvallisesti ilman komentotulkkia, rajoittamaton kohdepolku voi sallia mielivaltaisen kirjoittamisen pääkäyttäjän oikeuksin esimerkiksi tiedostoon `/etc/passwd`. Esamina la gestione degli argomenti del wrapper, il comportamento dell'UID effettivo, le restrizioni sulla destinazione e se il file copiato conserva contenuti controllati dal chiamante; un errore generico di `cp` o il solo bit SUID non dimostrano nessuno dei due percorsi. Luettele binääritiedosto ja käyttöoikeudet passiivisesti ennen manuaalista testausta.
 
 ### <span class="translation-source-anchor" id="writable-script-executed-by-a-suid-wrapper"></span>SUID-kääreen suorittama kirjoitettavissa oleva skripti
 
-Yleinen mukautettujen sovellusten virheellinen määritys on pääkäyttäjän omistama SUID-binääritiedostokääre, joka suorittaa skriptin, vaikka skripti itsessään on tavallisten käyttäjien kirjoitettavissa.
+Una configurazione errata comune nelle applicazioni personalizzate è un wrapper binario SUID di proprietà di root che esegue uno script, mentre lo script stesso è scrivibile da utenti con pochi privilegi.
 
 Tyypillinen malli:
 
@@ -1526,7 +1526,7 @@ Tämä hyökkäysreitti on erityisen yleinen hakemistoon `/usr/local/bin` asenne
 
 ### <span class="translation-source-anchor" id="ld_preload--ld_library_path"></span>LD_PRELOAD ja **LD_LIBRARY_PATH**
 
-Ympäristömuuttujalla **LD_PRELOAD** määritetään yksi tai useampi jaettu kirjasto (.so-tiedosto), jotka lataaja lataa ennen kaikkia muita kirjastoja, myös C-standardikirjaston (`libc.so`). Tätä kutsutaan kirjaston esilataukseksi.
+La variabile d'ambiente **LD_PRELOAD** serve a specificare una o più librerie condivise (file .so) da caricare da parte del loader prima di tutte le altre, inclusa la libreria C standard (`libc.so`). Questo processo è noto come precaricamento di una libreria.
 
 Järjestelmän turvallisuuden ylläpitämiseksi ja tämän ominaisuuden väärinkäytön estämiseksi, erityisesti **suid/sgid** -suoritettavien tiedostojen kohdalla, järjestelmä kuitenkin asettaa tiettyjä ehtoja:
 

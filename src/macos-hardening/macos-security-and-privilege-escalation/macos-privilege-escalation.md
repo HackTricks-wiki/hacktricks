@@ -26,7 +26,7 @@ Viele Techniken zur Rechteausweitung, die Linux oder andere Unix-ähnliche Syste
 
 Die ursprüngliche [Sudo-Hijacking-Technik findest du im Beitrag zur Linux-Privilege-Escalation](../../linux-hardening/linux-basics/linux-privilege-escalation/index.html#sudo-hijacking).
 
-macOS **behält jedoch** den **`PATH`** des Benutzers bei, wenn er **`sudo`** ausführt. Das bedeutet, dass sich dieser Angriff auch durch das **Hijacking anderer Binärdateien** erreichen lässt, die das Opfer bei der **Verwendung von sudo** ausführt:
+macOS **behält jedoch** den **`PATH`** des Benutzers bei, wenn er **`sudo`** ausführt. Il che significa che un altro modo per realizzare questo attacco sarebbe **dirottare altri binari** che la vittima eseguirà comunque **quando esegue sudo:**
 
 ```bash
 # Let's hijack ls in /opt/homebrew/bin, as this is usually already in the users PATH
@@ -43,7 +43,7 @@ chmod +x /opt/homebrew/bin/ls
 sudo ls
 ```
 
-Beachte, dass Benutzer, die das Terminal verwenden, sehr wahrscheinlich **Homebrew installiert** haben. Daher ist es möglich, Binärdateien in **`/opt/homebrew/bin`** zu kapern.
+Tieni presente che è molto probabile che un utente che usa il terminale abbia **Homebrew installato**. Quindi è possibile dirottare i binari in **`/opt/homebrew/bin`**.
 
 ### Dock-Impersonation
 
@@ -53,7 +53,7 @@ Con un po' di **ingegneria sociale** potresti **spacciarti, per esempio, per Goo
 {{#tab name="Chrome Impersonation"}}
 Einige Vorschläge:
 
-- Prüfe, ob sich Chrome im Dock befindet. Falls ja, **entferne** diesen Eintrag und **füge** den **gefälschten** **Chrome-Eintrag an derselben Position** im Dock-Array hinzu.
+- Controlla nel Dock se è presente Chrome e, in tal caso, **rimuovi** quella voce e **aggiungi** la voce di Chrome **falsa** **nella stessa posizione** nell'array del Dock.
 
 <details>
 <summary>Skript zur Chrome-Dock-Impersonation</summary>
@@ -135,11 +135,11 @@ killall Dock
 {{#tab name="Finder Impersonation"}}
 Einige Vorschläge:
 
-- Du **kannst den Finder nicht aus dem Dock entfernen**. Wenn du ihn also zum Dock hinzufügen möchtest, kannst du den gefälschten Finder direkt neben den echten setzen. Dazu musst du **den gefälschten Finder-Eintrag am Anfang des Dock-Arrays hinzufügen**.
-- Eine andere Möglichkeit ist, ihn nicht im Dock abzulegen, sondern einfach zu öffnen. „Finder möchte Finder steuern“ ist nicht besonders ungewöhnlich.
-- Eine weitere Möglichkeit, ohne Nachfrage nach dem Passwort **Root-Rechte zu erlangen** , ohne dass ein schreckliches Dialogfeld erscheint, besteht darin, Finder tatsächlich nach dem Passwort für eine privilegierte Aktion fragen zu lassen:
+- **Non puoi rimuovere Finder dal Dock**, quindi, se vuoi aggiungerlo al Dock, puoi mettere il Finder falso accanto a quello vero. Per farlo, devi **aggiungere la voce del Finder falso all'inizio dell'array del Dock**.
+- Un'altra opzione è non inserirlo nel Dock e limitarsi ad aprirlo: «Finder chiede di controllare Finder» non è poi così strano.
+- Un'altra opzione per **ottenere i privilegi di root senza chiedere** la password, mostrando una finestra orribile, è far sì che Finder chieda davvero la password per eseguire un'azione con privilegi elevati:
   - Finder auffordern, eine neue **`/etc/pam.d`** -Datei **`sudo`** dorthin zu kopieren (im Dialog zur Passworteingabe steht dann „Finder möchte sudo kopieren“)
-  - Finder auffordern, ein neues **Autorisierungs-Plug-in** zu kopieren (Du kannst den Dateinamen so festlegen, dass im Dialog zur Passworteingabe „Finder möchte Finder.bundle kopieren“ steht)
+  - Chiedi a Finder di copiare un nuovo **plugin di autorizzazione** (puoi controllare il nome del file in modo che la richiesta della password indichi «Finder vuole copiare Finder.bundle»)
 
 <details>
 <summary>Skript zur Finder-Dock-Impersonation</summary>

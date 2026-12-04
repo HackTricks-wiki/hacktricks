@@ -221,17 +221,17 @@ Scegli il debugger meno invasivo tra quelli che funzionano:
 - **Debugger VEH** : gestisce i breakpoint tramite un gestore di eccezioni vettoriali. Evita alcuni controlli anti-debug di base, ma non è invisibile.
 - **Breakpoint hardware** : non modificano i byte delle istruzioni, ma x86/x64 offre solo pochi slot nei registri di debug.
 - **Breakpoint software** : sostituiscono un byte con `INT3`. Sono facili da rilevare e possono entrare in conflitto con i controlli di integrità.
-- **DBVM-debugger** verplaatst sommige bewerkingen naar onder het gastbesturingssysteem. Hij heeft veel meer bevoegdheden en kan de host laten crashen als hij verkeerd is geconfigureerd.
+- **Il debugger DBVM** sposta alcune operazioni al di sotto del sistema operativo guest. Dispone di privilegi molto più elevati e, se configurato in modo errato, può causare un arresto anomalo dell'host.
 
-Cheat Engine 7.5 kan een sprong van één byte gebruiken die is gebaseerd op een exceptionhandler en `INT3` wanneer er niet genoeg ruimte is voor een normale relatieve sprong. Behandel dit als een softwarematig breekpunt. Controleer de exceptionafhandeling en ga er niet van uit dat dit antitampercontroles omzeilt.<sup>[[1]](#references)</sup>
+Cheat Engine 7.5 può usare un salto di un byte basato su un gestore di eccezioni e su `INT3` quando non c'è spazio sufficiente per un normale salto relativo. Consideralo come un breakpoint software. Verifica il flusso delle eccezioni e non dare per scontato che aggiri i controlli anti-manomissione.<sup>[[1]](#references)</sup>
 
-DBVM is een hypervisor, geen algemene schakelaar voor onzichtbaarheid. Gebruik hem alleen in een wegwerpbare testomgeving. Stel de beheerinterface niet bloot aan niet-vertrouwde code. Kernel-anticheat- en endpointproducten kunnen de driver, de hypervisorstatus of gewijzigd geheugen nog steeds detecteren.
+DBVM è un hypervisor, non un interruttore universale per diventare invisibili. Usalo solo in un ambiente di test sacrificabile. Non esporre la sua interfaccia di controllo a codice non attendibile. Gli strumenti anti-cheat a livello kernel e i prodotti per la protezione degli endpoint potrebbero comunque rilevare il driver, lo stato dell'hypervisor o la memoria modificata.
 
 ## <span class="translation-source-anchor" id="managed-runtimes-and-recent-7677-features"></span>Beheerde runtimes en recente functies in 7.6/7.7
 
-Gebruik voor Mono-, IL2CPP-, .NET- en Java-doelen bij voorkeur runtime-metadata in plaats van blinde scans, als die beschikbaar is. Open **Mono → Mono-functies activeren** of het bijbehorende venster met runtime-informatie. Zoek eerst de klasse, het veld of de methode. Gebruik daarna de native disassembly wanneer de beheerde methode JIT-gecompileerd is.
+Per i target Mono, IL2CPP, .NET e Java, quando disponibili, preferisci i metadati di runtime alle scansioni alla cieca. Apri **Mono → Attiva le funzionalità Mono** o la finestra corrispondente con le informazioni sul runtime. Individua prima la classe, il campo o il metodo. Poi usa il disassemblato nativo quando il metodo gestito è compilato JIT.
 
-De 7.6-reeks voegde `AOBSCANEX` toe voor signatures die alleen in uitvoerbaar geheugen worden gezocht, een debuggerinterface voor `gdbserver`, inspectie van Java-metadata, snellere IL2CPP-enumeratie en een optie voor pointerscans die de bovenste pointerbyte negeert die wordt gebruikt voor ARM-geheugentagging. De 7.7-reeks voegde native Linux-builds, `HOOK`/`UNHOOK`, `aobscanfunction`, betere zoekmogelijkheden voor generieke Mono-methoden, verbeterde ondersteuning voor PDB-structuren en basale dissectie van Unreal Engine-structuren toe.<sup>[[3]](#references)</sup>
+La versione 7.6 ha introdotto `AOBSCANEX` per le firme limitate alla memoria eseguibile, un'interfaccia debugger `gdbserver`, l'ispezione dei metadati Java, un'enumerazione IL2CPP più rapida e un'opzione per la scansione dei puntatori che ignora il byte più significativo del puntatore, usato dal tagging della memoria ARM. La versione 7.7 ha introdotto build native per Linux, `HOOK`/`UNHOOK`, `aobscanfunction`, una ricerca generica dei metodi Mono migliorata, un supporto migliorato per le strutture PDB e una dissezione di base delle strutture di Unreal Engine.<sup>[[3]](#references)</sup>
 
 Deze toevoegingen maken de volgende workflow mogelijk:
 
@@ -239,11 +239,11 @@ Deze toevoegingen maken de volgende workflow mogelijk:
 2. Traceer of disassembleer de native code die voor die methode is gegenereerd.
 3. Gebruik `AOBSCANEX` of `aobscanfunction` om een stabiele uitvoerbare signature te vinden.
 4. Genereer een omkeerbare hook. Bewaar de oorspronkelijke instructies en controleer of uitschakelen goed werkt.
-5. Controleer de signature opnieuw na elke update van het doel. Een geslaagde match garandeert niet dat de omringende logica nog steeds dezelfde betekenis heeft.
+5. Ricontrolla la firma dopo ogni aggiornamento del target. Una corrispondenza riuscita non garantisce che la logica circostante abbia ancora lo stesso significato.
 
 ## <span class="translation-source-anchor" id="remote-targets-with-ceserver"></span>Doelen op afstand met `ceserver`
 
-`ceserver` geeft de Cheat Engine-GUI toegang tot procesenumeratie, geheugentoegang en debugging. Officiële builds zijn beschikbaar voor Linux en Android. Voer op het doel de build met de juiste architectuur uit en maak verbinding via het tabblad **Netwerk** . Op Android voorkom je blootstelling aan het netwerk door de standaardpoort door te sturen:<sup>[[3]](#references)</sup>
+`ceserver` geeft de Cheat Engine-GUI toegang tot procesenumeratie, geheugentoegang en debugging. Le build ufficiali sono disponibili per Linux e Android. Esegui sul target la versione con l'architettura corrispondente e connettiti tramite la scheda **Rete** . Op Android voorkom je blootstelling aan het netwerk door de standaardpoort door te sturen:<sup>[[3]](#references)</sup>
 
 ```bash
 adb push ceserver_arm64 /data/local/tmp/ceserver
@@ -251,15 +251,15 @@ adb shell 'su -c "chmod 700 /data/local/tmp/ceserver && /data/local/tmp/ceserver
 adb forward tcp:52736 tcp:52736
 ```
 
-De externe bridge `frida-ceserver` kan iOS-doelen een Cheat Engine-compatibele interface bieden. Dit is niet de officiële `ceserver`; de ondersteunde bewerkingen kunnen verschillen.<sup>[[2]](#references)</sup>
+Il bridge di terze parti `frida-ceserver` può fornire un'interfaccia compatibile con Cheat Engine per i target iOS. Non è il `ceserver` ufficiale e le operazioni supportate potrebbero essere diverse.<sup>[[2]](#references)</sup>
 
-Ga ervan uit dat het protocol toegang op debuggerniveau verleent. Koppel het aan de loopbackinterface of plaats het achter een SSH-/ADB-tunnel. Stel TCP-poort 52736 nooit bloot aan een niet-vertrouwd netwerk. Stop de server wanneer de sessie is afgelopen.
+Considera che il protocollo concede accesso a livello di debugger. Associalo all'interfaccia loopback oppure instrada la connessione tramite un tunnel SSH/ADB. Non esporre mai la porta TCP 52736 a una rete non attendibile. Arresta il server al termine della sessione.
 
 ## <span class="translation-source-anchor" id="operational-safety"></span>Veilig werken
 
-Koppel alleen aan software waarvan je eigenaar bent of die je bevoegd bent te testen. Voer Cheat Engine niet uit naast een onlinegame of een productie-endpoint. Geheugenschrijfbewerkingen, geïnjecteerde code, drivers en DBVM kunnen het doel laten crashen of beschadigen.<sup>[[3]](#references)</sup>
+Connettiti solo a software di tua proprietà o che sei autorizzato a testare. Non eseguire Cheat Engine accanto a un gioco online o a un endpoint di produzione. Le scritture in memoria, il codice iniettato, i driver e DBVM possono causare arresti anomali o danneggiare il target.<sup>[[3]](#references)</sup>
 
-Download builds van de officiële website of compileer de gepubliceerde broncode. Beveiligingsproducten classificeren geheugeneditors, debuggers en hun drivers vaak als hacktools. Schakel de hostbeveiliging niet volledig uit. Gebruik een speciale VM of testhost en controleer het bestand voordat je het uitvoert.<sup>[[3]](#references)</sup>
+Scarica le build dal sito ufficiale oppure compila il codice sorgente pubblicato. I prodotti di sicurezza spesso classificano gli editor di memoria, i debugger e i relativi driver come strumenti di hacking. Non disattivare globalmente la protezione dell'host. Usa una VM dedicata o un host di test e verifica l'artefatto prima di eseguirlo.<sup>[[3]](#references)</sup>
 
 
 

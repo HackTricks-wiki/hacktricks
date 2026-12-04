@@ -220,20 +220,20 @@ sqlite3 ~/Library/Group\ Containers/group.com.apple.notes/NoteStore.sqlite .tabl
 for i in $(sqlite3 ~/Library/Group\ Containers/group.com.apple.notes/NoteStore.sqlite "select Z_PK from ZICNOTEDATA;"); do sqlite3 ~/Library/Group\ Containers/group.com.apple.notes/NoteStore.sqlite "select writefile('body1.gz.z', ZDATA) from ZICNOTEDATA where Z_PK = '$i';"; zcat body1.gz.z ; done
 ```
 
-Si la commande ci-dessus est trop verbeuse, exportez `ZICNOTEDATA.ZDATA`, décompressez-le avec gunzip et analysez le protobuf : c’est généralement plus fiable que d’exécuter directement `strings` sur la base SQLite.
+Se la riga singola qui sopra è troppo rumorosa, esporta `ZICNOTEDATA.ZDATA`, decomprimila con gunzip e analizza il protobuf: di solito è più affidabile che eseguire `strings` direttamente sul database SQLite.
 
 ### <span class="translation-source-anchor" id="background-tasks--login-items"></span>Tâches d’arrière-plan / éléments d’ouverture de session
 
-Depuis **Ventura**, les éléments d’ouverture de session approuvés par l’utilisateur et plusieurs tâches d’arrière-plan sont suivis dans des stockages **BTM** , tels que **`~/Library/Application Support/com.apple.backgroundtaskmanagementagent/backgrounditems.btm`** et le cache système versionné **`/private/var/db/com.apple.backgroundtaskmanagement/BackgroundItems-v<xx>.btm`**.
+A partire da **Ventura**, gli elementi di login approvati dall’utente e diverse attività in background vengono registrati negli archivi **BTM** , come **`~/Library/Application Support/com.apple.backgroundtaskmanagementagent/backgrounditems.btm`** e cache système versionné **`/private/var/db/com.apple.backgroundtaskmanagement/BackgroundItems-v<xx>.btm`**.
 
-Ces fichiers sont utiles pour identifier rapidement les mécanismes de persistance, les outils auxiliaires et certains éléments d’arrière-plan gérés par MDM :
+Questi file sono utili per individuare rapidamente la persistenza, gli strumenti ausiliari e alcuni elementi in background gestiti da MDM:
 
 ```bash
 plutil -p ~/Library/Application\ Support/com.apple.backgroundtaskmanagementagent/backgrounditems.btm | head -100
 sfltool dumpbtm
 ```
 
-Pour en savoir plus sur la persistance et les mécanismes internes de BTM, consultez [la page sur les emplacements de démarrage automatique](../../macos-auto-start-locations.md#login-items) et [les notes sur la gestion des tâches d’arrière-plan](../macos-security-protections/README.md#background-tasks-management).
+Per quanto riguarda la persistenza e i meccanismi interni di BTM, consulta [la pagina sulle posizioni di avvio automatico](../../macos-auto-start-locations.md#login-items) e [le note su Background Tasks Management](../macos-security-protections/README.md#background-tasks-management).
 
 ## <span class="translation-source-anchor" id="preferences"></span>Préférences
 
@@ -246,7 +246,7 @@ Dans macOS, l’outil en ligne de commande **`defaults`** permet de **modifier l
 ## <span class="translation-source-anchor" id="opendirectory-permissionsplist"></span>Fichier permissions.plist d’OpenDirectory
 
 Le fichier `/System/Library/OpenDirectory/permissions.plist` contient les autorisations appliquées aux attributs des nœuds et est protégé par SIP.\
-Ce fichier accorde des autorisations à des utilisateurs spécifiques par UUID (et non par uid), afin qu’ils puissent accéder à certaines informations sensibles comme `ShadowHashData`, `HeimdalSRPKey` et `KerberosKeys`, entre autres :
+Questo file concede autorizzazioni a utenti specifici tramite UUID (e non uid), consentendo loro di accedere a informazioni sensibili specifiche, come `ShadowHashData`, `HeimdalSRPKey` e `KerberosKeys`, tra le altre:
 
 ```xml
 [...]
@@ -285,11 +285,11 @@ Ce fichier accorde des autorisations à des utilisateurs spécifiques par UUID (
 
 ### <span class="translation-source-anchor" id="darwin-notifications"></span>Notifications Darwin
 
-Le démon principal des notifications est **`/usr/sbin/notifyd`**. Pour recevoir des notifications, les clients doivent s’enregistrer via le port Mach `com.apple.system.notification_center` (vérifiez-les avec `sudo lsmp -p <pid notifyd>`). Le démon peut être configuré à l’aide du fichier `/etc/notify.conf`.
+Il demone principale per le notifiche è **`/usr/sbin/notifyd`**. Per ricevere notifiche, i client devono registrarsi tramite la porta Mach `com.apple.system.notification_center` (controllala con `sudo lsmp -p <pid notifyd>`). Il demone è configurabile tramite il file `/etc/notify.conf`.
 
-Les noms utilisés pour les notifications sont des notations DNS inversées uniques. Lorsqu’une notification est envoyée à l’un de ces noms, le ou les clients ayant indiqué qu’ils peuvent la traiter la reçoivent.
+I nomi utilizzati per le notifiche sono notazioni DNS inverse univoche; quando una notifica viene inviata a uno di questi nomi, la ricevono i client che hanno dichiarato di poterla gestire.
 
-Il est possible de vider l’état actuel (et de voir tous les noms) en envoyant le signal SIGUSR2 au processus notifyd, puis en lisant le fichier généré : `/var/run/notifyd_<pid>.status` :
+È possibile scaricare lo stato corrente (e visualizzare tutti i nomi) inviando il segnale SIGUSR2 al processo notifyd e leggendo il file generato: `/var/run/notifyd_<pid>.status`:
 
 ```bash
 ps -ef | grep -i notifyd
@@ -309,11 +309,11 @@ pid: 94379   memory 5   plain 0   port 0   file 0   signal 0   event 0   common 
 
 ### <span class="translation-source-anchor" id="distributed-notification-center"></span>Centre de notifications distribuées
 
-Le **Centre de notifications distribuées** , dont le principal binaire est **`/usr/sbin/distnoted`**, constitue une autre façon d’envoyer des notifications. Il expose certains services XPC et effectue des vérifications pour tenter de vérifier les clients.
+Il **Centro notifiche distribuite** , il cui binario principale è **`/usr/sbin/distnoted`**, è un altro modo per inviare notifiche. Espone alcuni servizi XPC ed esegue alcuni controlli per tentare di verificare i client.
 
 ### <span class="translation-source-anchor" id="apple-push-notifications-apn"></span>Notifications push Apple (APN)
 
-Dans ce cas, les applications peuvent s’enregistrer pour des **rubriques**. Le client génère un jeton en contactant les serveurs d’Apple via **`apsd`**.\
+In questo caso, le applicazioni possono registrarsi per **argomenti**. Il client genera un token contattando i server di Apple tramite **`apsd`**.\
 Quindi anche i provider avranno generato un token e potranno connettersi ai server di Apple per inviare messaggi ai client. Questi messaggi verranno ricevuti localmente da **`apsd`** , che inoltrerà la notifica all'applicazione in attesa.
 
 Le preferenze si trovano in `/Library/Preferences/com.apple.apsd.plist`.

@@ -81,7 +81,7 @@ L'enumerazione dei modelli di certificato nello schema di configurazione della f
 
 Il secondo scenario di abuso è una variante del primo:
 
-1. La CA aziendale concede agli utenti con privilegi limitati i diritti di registrazione.
+1. La CA aziendale concede i diritti di registrazione a utenti con privilegi limitati.
 2. Il requisito di approvazione del responsabile è disabilitato.
 3. Non è richiesta la presenza di firme autorizzate.
 4. Un descrittore di sicurezza eccessivamente permissivo sul modello di certificato concede agli utenti con privilegi limitati i diritti di registrazione dei certificati.
@@ -856,7 +856,7 @@ ESC14 prende di mira le **mappature esplicite dei certificati** in Active Direct
 - **Prerequisito storico/condizionale**: la destinazione ha una mappatura X509RFC822 debole in `altSecurityIdentities`, l'aggressore può modificare l'attributo `mail` di un utente richiedente, e un modello idoneo include tale indirizzo e-mail in un certificato di autenticazione client senza un'associazione SID in conflitto. L'autenticazione richiede inoltre un ambiente che accetti ancora la mappatura debole; la modalità di applicazione completa rifiuta le mappature dei certificati basate solo su una mappatura debole. Un attributo `mail` scrivibile, da solo, è soltanto una pista.
 #### <span class="translation-source-anchor" id="scenario-c-target-has-x509issuersubject-mapping"></span>Scenario C: la destinazione ha una mappatura X509IssuerSubject
 
-- **Prerequisito**: la destinazione ha una mappatura esplicita X509IssuerSubject debole in `altSecurityIdentities`. L'aggressore può impostare l'attributo `cn` o `dNSHostName` di un'entità principale vittima in modo che corrisponda al soggetto della mappatura X509IssuerSubject della destinazione. A quel punto, l'aggressore può richiedere un certificato spacciandosi per la vittima e usarlo per autenticarsi come destinazione.
+- **Prerequisito**: la destinazione ha una mappatura esplicita X509IssuerSubject debole in `altSecurityIdentities`. L'aggressore può impostare l'attributo `cn` o `dNSHostName` di un'entità principale vittima in modo che corrisponda al soggetto della mappatura X509IssuerSubject della destinazione. L’attaccante può quindi richiedere un certificato impersonando la vittima e usarlo per autenticarsi come target.
 #### <span class="translation-source-anchor" id="scenario-d-target-has-x509subjectonly-mapping"></span>Scenario D: la destinazione ha una mappatura X509SubjectOnly
 
 - **Prerequisito**: Il target ha una mappatura esplicita X509SubjectOnly debole in `altSecurityIdentities`. L’attaccante può impostare l’attributo `cn` o `dNSHostName` di un principal vittima in modo che corrisponda al subject della mappatura X509SubjectOnly del target. L’attaccante può quindi richiedere un certificato impersonando la vittima e usarlo per autenticarsi come target.
@@ -931,7 +931,7 @@ certipy auth -pfx 'administrator.pfx' -dc-ip '10.0.0.100' -ldap-shell
 
 #### <span class="translation-source-anchor" id="scenario-b-pkinitkerberos-impersonation-via-enrollment-agent-abuse"></span>Scénario B : usurpation d’identité via PKINIT/Kerberos par abus d’un agent d’inscription
 
-**Étape 1 : Demander un certificat à partir d’un modèle V1 (avec « Le demandeur fournit le sujet »), en y injectant la stratégie d’application « Agent de demande de certificat ».** Ce certificat est destiné à l’attaquant (`attacker@corp.local`) afin qu’il devienne un agent d’inscription. Aucun UPN n’est spécifié ici pour l’identité propre de l’attaquant, car l’objectif est d’obtenir les capacités d’un agent.
+**Passaggio 1: richiedere un certificato da un modello V1 (con «Il richiedente fornisce il soggetto»), inserendo la Application Policy «Certificate Request Agent».** Questo certificato è destinato all’aggressore (`attacker@corp.local`) affinché diventi un agente di registrazione. In questo caso non viene specificato alcun UPN per l’identità dell’aggressore, poiché l’obiettivo è ottenere i privilegi di agente.
 
 ```bash
 certipy req \
@@ -943,7 +943,7 @@ certipy req \
 
 - `-application-policies 'Certificate Request Agent'` : injecte l’OID `1.3.6.1.4.1.311.20.2.1`.
 
-**Étape 2 : Utiliser le certificat de l’« agent » pour demander un certificat au nom d’un utilisateur privilégié cible.** Cette étape ressemble à ESC3 : elle utilise le certificat de l’étape 1 comme certificat d’agent.
+**Passaggio 2: usare il certificato «agent» per richiedere un certificato per conto di un utente privilegiato bersaglio.** È un passaggio simile a ESC3, che usa come certificato dell’agente quello ottenuto al passaggio 1.
 
 ```bash
 certipy req \
@@ -963,13 +963,13 @@ certipy auth -pfx 'administrator.pfx' -dc-ip '10.0.0.100'
 
 ### <span class="translation-source-anchor" id="explanation-17"></span>Spiegazione
 
-**ESC16 (élévation de privilèges via l’absence de l’extension szOID_NTDS_CA_SECURITY_EXT)** désigne la suppression, à l’échelle de l’autorité de certification, de l’extension SID **szOID_NTDS_CA_SECURITY_EXT** . Il s’agit d’un indicateur de configuration, et non d’une preuve qu’un certificat peut servir à s’authentifier en tant qu’un autre compte. L’usurpation d’identité nécessite également le contrôle des attributs ou du mappage du compte concerné, un modèle d’authentification client auquel il est possible de s’inscrire, ainsi qu’un chemin de mappage de certificat accepté par le contrôleur de domaine ou le service concerné. Un KDC corrigé en mode Full Enforcement rejette les certificats sans extension SID, sauf s’ils disposent d’un autre mappage fort ; la procédure Kerberos reposant uniquement sur l’UPN ci-dessous s’applique aux anciens KDC ou à ceux en mode de compatibilité qui acceptent encore un mappage faible. Voir les [recommandations de Microsoft sur le mappage des certificats et l’application des stratégies](https://support.microsoft.com/en-us/servicing/os/windows-server/2022/05/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers).
+**ESC16 (escalation dei privilegi tramite l’assenza dell’estensione szOID_NTDS_CA_SECURITY_EXT)** descrive la soppressione a livello di CA dell’estensione SID **szOID_NTDS_CA_SECURITY_EXT** . Si tratta di un indicatore di configurazione, non della prova che un certificato possa autenticarsi come un altro account. Per l’impersonificazione è inoltre necessario controllare gli attributi o la mappatura dell’account interessato, disporre di un modello di autenticazione client per cui sia possibile richiedere un certificato e di un percorso di mappatura dei certificati accettato dal controller di dominio o dal servizio effettivo. Un KDC aggiornato in modalità Full Enforcement rifiuta i certificati privi di estensione SID, a meno che non dispongano di un’altra mappatura forte; la procedura Kerberos basata solo su UPN descritta di seguito si applica ai KDC meno recenti o in modalità compatibilità, che accettano ancora una mappatura debole. Voir les [recommandations de Microsoft sur le mappage des certificats et l’application des stratégies](https://support.microsoft.com/en-us/servicing/os/windows-server/2022/05/kb5014754-certificate-based-authentication-changes-on-windows-domain-controllers).
 
 Vous pouvez également consulter cet article pour en savoir plus sur le principe en détail :https://medium.com/@muneebnawaz3849/ad-cs-esc16-misconfiguration-and-exploitation-9264e022a8c6<sup>[[16]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="abuse-8"></span>Abuso
 
-L’exemple historique Kerberos reposant uniquement sur l’UPN ci-dessous est basé sur la [documentation ESC16 de Certipy](https://github.com/ly4k/Certipy/wiki/06-%E2%80%90-Privilege-Escalation#esc16-security-extension-disabled-on-ca-globally). Il nécessite un KDC qui accepte encore le mappage faible ainsi obtenu ; `StrongCertificateBindingEnforcement=1` n’est plus une dérogation prise en charge depuis la mise à jour de sécurité Windows du 9 septembre 2025.<sup>[[14]](#references)</sup>
+L’exemple historique Kerberos reposant uniquement sur l’UPN ci-dessous est basé sur la [documentation ESC16 de Certipy](https://github.com/ly4k/Certipy/wiki/06-%E2%80%90-Privilege-Escalation#esc16-security-extension-disabled-on-ca-globally). È necessario un KDC che accetti ancora la mappatura debole risultante; dopo l’aggiornamento di sicurezza di Windows del 9 settembre 2025, `StrongCertificateBindingEnforcement=1` non è più un’opzione di override supportata.<sup>[[14]](#references)</sup>
 
 Pour déterminer si l’environnement Active Directory Certificate Services (AD CS) est vulnérable à **ESC16**
 
@@ -1005,7 +1005,7 @@ certipy shadow \
     auto
 ```
 
-**Étape 4 : Demander un certificat en tant qu’utilisateur « victime » à partir d’un modèle d’authentification client auquel le compte peut s’inscrire (par exemple, « User ») sur l’autorité de certification configurée pour ESC16.** L’autorité de certification omet l’extension de sécurité SID du certificat émis, mais cela ne suffit pas à établir un mappage d’authentification exploitable. Définir la variable d’environnement du cache d’identifiants Kerberos (commande shell) :
+**Passaggio 4: richiedere un certificato come utente «vittima» usando un modello di autenticazione client per cui l’account può richiedere un certificato (ad es. «User») sulla CA configurata per ESC16.** La CA omette dal certificato rilasciato l’estensione di sicurezza SID, mais cela ne suffit pas à établir un mappage d’authentification exploitable. Définir la variable d’environnement du cache d’identifiants Kerberos (commande shell) :
 
 ```bash
 export KRB5CCNAME=victim.ccache

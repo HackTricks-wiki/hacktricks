@@ -132,7 +132,7 @@ In pratica, il caso di abuso non si limita a Finder. Qualsiasi **applicazione sc
 
 ## <span class="translation-source-anchor" id="bonjour-protocol"></span>Protocole Bonjour
 
-Bonjour, une technologie conçue par Apple, permet aux **appareils sur un même réseau de détecter les services qu’ils proposent**. Également appelé Rendezvous, **Zero Configuration** ou Zeroconf, il permet à un appareil de rejoindre un réseau TCP/IP, de **choisir automatiquement une adresse IP** et de diffuser ses services aux autres appareils du réseau.
+Bonjour, una tecnologia progettata da Apple, consente ai **dispositivi sulla stessa rete di rilevare i servizi offerti gli uni dagli altri**. Noto anche come Rendezvous, **Zero Configuration** o Zeroconf, consente a un dispositivo di connettersi a una rete TCP/IP, **scegliere automaticamente un indirizzo IP** e trasmettere i propri servizi agli altri dispositivi della rete.
 
 La mise en réseau sans configuration, assurée par Bonjour, permet aux appareils de :
 
@@ -140,13 +140,13 @@ La mise en réseau sans configuration, assurée par Bonjour, permet aux appareil
 - Effectuer la **traduction de noms en adresses** sans nécessiter de serveur DNS.
 - **Découvrir les services** disponibles sur le réseau.
 
-Les appareils utilisant Bonjour s’attribuent une **adresse IP de la plage 169.254/16** et vérifient qu’elle est unique sur le réseau. Les Mac conservent une entrée de table de routage pour ce sous-réseau, vérifiable avec `netstat -rn | grep 169`.
+I dispositivi che usano Bonjour si assegnano un **indirizzo IP compreso nell'intervallo 169.254/16** e ne verificano l'unicità sulla rete. I Mac mantengono una voce nella tabella di routing per questa subnet, verificabile con `netstat -rn | grep 169`.
 
-Pour le DNS, Bonjour utilise le **protocole DNS multidiffusion (mDNS)**. mDNS fonctionne sur le **port UDP 5353**, en utilisant des **requêtes DNS standard** envoyées à l’**adresse de multidiffusion 224.0.0.251**. Cette méthode permet à tous les appareils à l’écoute sur le réseau de recevoir les requêtes et d’y répondre, facilitant ainsi la mise à jour de leurs enregistrements.
+Per il DNS, Bonjour utilizza il **protocollo Multicast DNS (mDNS)**. mDNS opera sulla **porta 5353/UDP** e usa **query DNS standard** indirizzate all'**indirizzo multicast 224.0.0.251**. Questo approccio consente a tutti i dispositivi in ascolto sulla rete di ricevere e rispondere alle query, facilitando l'aggiornamento dei propri record.
 
-Lorsqu’il rejoint le réseau, chaque appareil choisit lui-même un nom, se terminant généralement par **.local**, qui peut être dérivé du nom d’hôte ou généré de façon aléatoire.
+Quando si connette alla rete, ogni dispositivo seleziona autonomamente un nome, che in genere termina con **.local** e può derivare dal nome host o essere generato casualmente.
 
-La découverte des services sur le réseau est assurée par **DNS Service Discovery (DNS-SD)**. En s’appuyant sur le format des enregistrements DNS SRV, DNS-SD utilise des **enregistrements DNS PTR** pour permettre de répertorier plusieurs services. Un client à la recherche d’un service particulier demande un enregistrement PTR pour `<Service>.<Domain>` et reçoit en retour une liste d’enregistrements PTR au format `<Instance>.<Service>.<Domain>` si le service est disponible sur plusieurs hôtes.
+La découverte des services sur le réseau est assurée par **DNS Service Discovery (DNS-SD)**. Sfruttando il formato dei record DNS SRV, DNS-SD usa i **record DNS PTR** per consentire l'elenco di più servizi. Un client che cerca un servizio specifico richiede un record PTR per `<Service>.<Domain>` e riceve in risposta un elenco di record PTR nel formato `<Instance>.<Service>.<Domain>`, se il servizio è disponibile da più host.
 
 L’utilitaire `dns-sd` peut servir à **découvrir et annoncer des services réseau**. Voici quelques exemples d’utilisation :
 
@@ -158,7 +158,7 @@ Pour rechercher des services SSH sur le réseau, utilisez la commande suivante :
 dns-sd -B _ssh._tcp
 ```
 
-Cette commande lance la recherche de services \_ssh.\_tcp et affiche des informations telles que l’horodatage, les indicateurs, l’interface, le domaine, le type de service et le nom de l’instance.
+Questo comando avvia la ricerca dei servizi \_ssh.\_tcp e mostra dettagli quali timestamp, flag, interfaccia, dominio, tipo di servizio e nome dell'istanza.
 
 ### <span class="translation-source-anchor" id="advertising-an-http-service"></span>Annonce d’un service HTTP
 
@@ -176,9 +176,9 @@ Pour rechercher ensuite des services HTTP sur le réseau :
 dns-sd -B _http._tcp
 ```
 
-Lorsqu’un service démarre, il signale sa disponibilité à tous les appareils du sous-réseau en diffusant sa présence en multidiffusion. Les appareils intéressés par ces services n’ont pas besoin d’envoyer de requêtes : il leur suffit d’écouter ces annonces.
+Quando un servizio viene avviato, ne annuncia la disponibilità a tutti i dispositivi della subnet trasmettendone la presenza in multicast. I dispositivi interessati a questi servizi non devono inviare richieste, ma semplicemente ascoltare questi annunci.
 
-Pour une interface plus conviviale, l’app **Discovery - DNS-SD Browser** , disponible sur l’App Store d’Apple, permet de visualiser les services proposés sur votre réseau local.
+Per un'interfaccia più intuitiva, l'app **Discovery - DNS-SD Browser** , disponibile sull'Apple App Store, può visualizzare i servizi offerti sulla rete locale.
 
 In alternativa, è possibile scrivere script personalizzati per esplorare e individuare servizi usando la libreria `python-zeroconf`. Lo script [**python-zeroconf**](https://github.com/jstasiak/python-zeroconf) mostra come creare un browser di servizi per i servizi `_http._tcp.local.`, stampando quelli aggiunti o rimossi:
 
@@ -250,8 +250,8 @@ Per tecniche più avanzate di **spoofing mDNS, impersonificazione e rilevamento 
 
 | Anno | CVE | Gravità | Problema | Corretto in |
 |------|-----|----------|-------|------------|
-|2024|CVE-2024-44183|Media|Un errore logico in *mDNSResponder* permetteva a un pacchetto appositamente creato di provocare una **negazione del servizio**|macOS Ventura 13.7 / Sonoma 14.7 / Sequoia 15.0 (settembre 2024) <sup>[[4]](#references)</sup>|
-|2025|CVE-2025-31222|Alta|Un problema di correttezza in *mDNSResponder* poteva essere sfruttato per ottenere un'**escalation dei privilegi locali**|macOS Ventura 13.7.6 / Sonoma 14.7.6 / Sequoia 15.5 (maggio 2025) <sup>[[5]](#references)</sup>|
+|2024|CVE-2024-44183|Medio|Un errore logico in *mDNSResponder* permetteva a un pacchetto appositamente creato di provocare una **negazione del servizio**|macOS Ventura 13.7 / Sonoma 14.7 / Sequoia 15.0 (settembre 2024) <sup>[[4]](#references)</sup>|
+|2025|CVE-2025-31222|Alto|Un problema di correttezza in *mDNSResponder* poteva essere sfruttato per ottenere un'**escalation dei privilegi locali**|macOS Ventura 13.7.6 / Sonoma 14.7.6 / Sequoia 15.5 (maggio 2025) <sup>[[5]](#references)</sup>|
 
 **Indicazioni per la mitigazione**
 

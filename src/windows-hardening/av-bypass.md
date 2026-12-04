@@ -1134,9 +1134,9 @@ CreateProcessAsPPL.exe 3 <anti-malware-signed-exe> <args>
 ```
 
 Primitive LOLBIN : ClipUp.exe
-- Le binaire système signé `C:\Windows\System32\ClipUp.exe` se lance lui-même et accepte un paramètre permettant d’écrire un fichier journal à un chemin spécifié par l’appelant.
+- Il binario di sistema firmato `C:\Windows\System32\ClipUp.exe` avvia un processo autonomo e accetta un parametro per scrivere un file di log in un percorso specificato dal chiamante.
 - Lorsqu’il est lancé comme processus PPL, l’écriture du fichier bénéficie de la protection PPL.
-- ClipUp ne peut pas analyser les chemins contenant des espaces ; utilisez des chemins courts 8.3 pour désigner des emplacements normalement protégés.
+- ClipUp non è in grado di analizzare percorsi contenenti spazi; usa i percorsi brevi 8.3 per accedere a posizioni normalmente protette.
 
 Utilitaires pour les chemins courts 8.3
 - Afficher les noms courts : `dir /x` dans chaque répertoire parent.
@@ -1144,9 +1144,9 @@ Utilitaires pour les chemins courts 8.3
 
 Chaîne d’exploitation (abstraite)
 1) Lancez le LOLBIN compatible PPL (ClipUp) avec `CREATE_PROTECTED_PROCESS` à l’aide d’un lanceur (par exemple, CreateProcessAsPPL).
-2) Transmettez l’argument de chemin du journal de ClipUp pour forcer la création d’un fichier dans un répertoire AV protégé (par exemple, Defender Platform). Utilisez des noms courts 8.3 au besoin.
-3) Si le binaire cible est normalement ouvert/verrouillé par l’AV pendant son exécution (par exemple, MsMpEng.exe), planifiez l’écriture au démarrage, avant le lancement de l’AV, en installant un service à démarrage automatique qui s’exécute de manière fiable plus tôt. Vérifiez l’ordre de démarrage avec Process Monitor (journalisation du démarrage).
-4) Au redémarrage, l’écriture bénéficiant de la protection PPL se produit avant que l’AV ne verrouille ses binaires, ce qui corrompt le fichier cible et empêche le démarrage.
+2) Passa l'argomento del percorso del log a ClipUp per forzare la creazione di un file in una directory AV protetta (ad es. Defender Platform). Se necessario, usa i nomi brevi 8.3.
+3) Se il binario di destinazione viene normalmente aperto/bloccato dall'AV mentre è in esecuzione (ad es. MsMpEng.exe), pianifica la scrittura all'avvio, prima che l'AV si avvii, installando un servizio ad avvio automatico che venga eseguito in modo affidabile in anticipo. Verifica l'ordine di avvio con Process Monitor (registrazione di avvio).
+4) Al riavvio, la scrittura supportata da PPL avviene prima che l'AV blocchi i suoi binari, danneggiando il file di destinazione e impedendo l'avvio.
 
 Exemple d’invocation (chemins masqués/raccourcis pour des raisons de sécurité) :
 
@@ -1156,15 +1156,15 @@ CreateProcessAsPPL.exe 1 C:\Windows\System32\ClipUp.exe -ppl C:\PROGRA~3\MICROS~
 ```
 
 Remarques et contraintes
-- Vous ne pouvez pas contrôler le contenu écrit par ClipUp, seulement son emplacement ; cette primitive convient à la corruption plutôt qu’à l’injection précise de contenu.
+- Non puoi controllare il contenuto scritto da ClipUp, ma solo la posizione; questa tecnica è adatta a danneggiare i file, non a inserirvi contenuti precisi.
 - Nécessite des privilèges d’administrateur local/SYSTEM pour installer/démarrer un service, ainsi qu’une fenêtre de redémarrage.
-- Le timing est crucial : la cible ne doit pas être ouverte ; l’exécution au démarrage évite les verrouillages de fichiers.
+- La tempistica è fondamentale: il file di destinazione non deve essere aperto; l'esecuzione all'avvio evita i blocchi dei file.
 
 Détections
-- Création de processus `ClipUp.exe` avec des arguments inhabituels, en particulier lorsque le processus parent est un lanceur non standard, au démarrage.
-- Nouveaux services configurés pour démarrer automatiquement des binaires suspects et démarrant systématiquement avant Defender/l’AV. Examinez la création/modification de services précédant les échecs de démarrage de Defender.
-- Surveillance de l’intégrité des fichiers des binaires Defender et des répertoires Platform ; recherchez les créations/modifications inattendues de fichiers par des processus dotés d’indicateurs de processus protégé.
-- Télémétrie ETW/EDR : recherchez les processus créés avec `CREATE_PROTECTED_PROCESS` et l’utilisation anormale du niveau PPL par des binaires autres que ceux de l’AV.
+- Creazione di processi di `ClipUp.exe` con argomenti insoliti, soprattutto se avviati da processi padre non standard, durante l'avvio.
+- Nuovi servizi configurati per l'avvio automatico di binari sospetti e che si avviano regolarmente prima di Defender/dell'AV. Esamina la creazione o modifica dei servizi prima degli errori di avvio di Defender.
+- Monitoraggio dell'integrità dei file nei binari di Defender e nelle directory Platform; creazioni o modifiche inattese di file da parte di processi con flag di processo protetto.
+- Telemetria ETW/EDR: cerca processi creati con `CREATE_PROTECTED_PROCESS` e un uso anomalo del livello PPL da parte di binari non AV.
 
 Misure di mitigazione
 - WDAC/Integrità del codice: limita quali binari firmati possono essere eseguiti come PPL e con quali processi padre; blocca l'invocazione di ClipUp al di fuori dei contesti legittimi.
