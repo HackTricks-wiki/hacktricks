@@ -1568,7 +1568,7 @@ Sleep(exec_delay_seconds * 1000); // config-controlled delay to outlive sandboxe
 - [1] [Fortgeschrittene Umgehungstechniken: Präzises Module Stomping](https://medium.com/@toneillcodes/advanced-evasion-tradecraft-precision-module-stomping-b51feb0978fe)
 - [2] [toneillcodes/windows-process-injection](https://github.com/toneillcodes/windows-process-injection)
 - [3] [Crystal Kit – Blog](https://rastamouse.me/crystal-kit/)
-- [4] [Crystal-Kit – auf GitHub](https://github.com/rasta-mouse/Crystal-Kit)
+- [4] [rasta-mouse/Crystal-Kit](https://github.com/rasta-mouse/Crystal-Kit)
 - [5] [Elastic – Aufrufstapel: Malware kommt nicht mehr ungestraft davon](https://www.elastic.co/security-labs/call-stacks-no-more-free-passes-for-malware)
 - [6] [Crystal Palace – Dokumentation](https://tradecraftgarden.org/docs.html)
 - [7] [simplehook – Beispiel](https://tradecraftgarden.org/simplehook.html)
