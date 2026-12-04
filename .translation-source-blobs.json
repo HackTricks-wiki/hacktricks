@@ -3,6 +3,7 @@
   "schema": 1,
   "segment_outputs": {
     "src/AI/AI-Models-RCE.md": "dc8dcaf9a1acae353cd4ac872858e0555cfd6016",
+    "src/binary-exploitation/rop-return-oriented-programing/brop-blind-return-oriented-programming.md": "e2e231c84d09489f522f4790b63567e2be9c57d8",
     "src/generic-methodologies-and-resources/pentesting-network/nmap-summary-esp.md": "69a66a525099e430a1de826b8d167f9499c06afe",
     "src/generic-methodologies-and-resources/python/bypass-python-sandboxes/reportlab-xhtml2pdf-triple-brackets-expression-evaluation-rce-cve-2023-33733.md": "562662f087340296b37aba4078d1414ac5c5f2a9",
     "src/network-services-pentesting/pentesting-voip/README.md": "e447865182e18d3138f0d77f2b6d007a1c0732d1",
@@ -12,6 +13,7 @@
     "src/pentesting-web/xss-cross-site-scripting/dom-clobbering.md": "93cf8a5d7de21cf33027d9ee3f42307ef14eafbf",
     "src/windows-hardening/active-directory-methodology/printnightmare.md": "f8910e8960757437594e501f0abe36ba3041c676",
     "src/windows-hardening/av-bypass.md": "38024c3cd7e73136480676662369ffa1d7412b2b",
+    "src/windows-hardening/lateral-movement/psexec-and-winexec.md": "fc1b20990ff931a0788b7e6d538c84b3e37fae7c",
     "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "4741b1b883cd798cdd93d6c274c7a164e3fef53d"
   },
   "sources": {
@@ -757,6 +759,7 @@
     "src/windows-hardening/basic-cmd-for-pentesters.md": "4729e7d3682c7716ebc1fcfc843566f21674cb3e",
     "src/windows-hardening/checklist-windows-privilege-escalation.md": "06dce65d19b29e81f7c530d8eed4ce53ff89ed0b",
     "src/windows-hardening/cobalt-strike.md": "3e49ac03d43589aacedbfedf26e366f7c3e5637e",
+    "src/windows-hardening/lateral-movement/psexec-and-winexec.md": "bc58ab9faa9781dc13ed2ec6339c1d5df58ae244",
     "src/windows-hardening/lateral-movement/winrm.md": "e27da2de27e0a89ff2d96a047a2e1cf42e389bce",
     "src/windows-hardening/lateral-movement/wmiexec.md": "c9a24a75fce6c64063f89cc6f49db8d90256aa93",
     "src/windows-hardening/mythic.md": "a108fa57fb094434738eed3cd8bda46520d77707",
