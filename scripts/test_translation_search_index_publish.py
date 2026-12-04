@@ -60,6 +60,18 @@ class PublishSearchIndexTest(unittest.TestCase):
         expected = {name: text for name, text, _ in jobs}
         self.assertEqual(self.remote_files(), expected)
 
+    def test_relative_source_paths_are_read_from_the_caller_directory(self):
+        self.write("book/searchindex.js.gz.enc", "relative")
+        cwd = os.getcwd()
+        os.chdir(os.path.join(self.root, "src"))
+        try:
+            psi.publish(self.url, [("book/searchindex.js.gz.enc", "searchindex-cloud-hi.js.gz")],
+                        "update hi", workdir=tempfile.mkdtemp(dir=self.root),
+                        deadline_seconds=0, sleep=lambda _: None)
+        finally:
+            os.chdir(cwd)
+        self.assertEqual(self.remote_files(), {"searchindex-cloud-hi.js.gz": "relative"})
+
     def test_reset_history_keeps_other_files_and_drops_parents(self):
         self.publish("searchindex-cloud-es.js.gz", "es")
         self.publish("searchindex-cloud-en.js.gz", "en", reset_history=True)
