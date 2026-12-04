@@ -1,89 +1,92 @@
-# Communications et partage préservant la vie privée
+# <span class="translation-source-anchor" id="privacy-preserving-communications-and-sharing"></span>Communications et partage préservant la confidentialité
 
 {{#include ../banners/hacktricks-training.md}}
 
-Le chiffrement de bout en bout protège le contenu. Il ne masque pas automatiquement le compte, le numéro de téléphone, le graphe de contacts, l'adresse IP, le push token, l'aperçu des notifications, les horaires, les métadonnées des fichiers ou le comportement du destinataire. Sélectionnez un outil selon les métadonnées qu'il supprime et les observateurs qu'il introduit.
+Le chiffrement de bout en bout protège le contenu. Il ne masque pas automatiquement le compte, le numéro de téléphone, le graphe des contacts, l’adresse IP, le jeton de notification push, l’aperçu des notifications, le moment des échanges, les métadonnées des fichiers ni le comportement des destinataires. Choisissez un outil en fonction des métadonnées qu’il supprime et des observateurs qu’il introduit.
 
-## Comparer les modèles de communication
+En matière de fuites de métadonnées propres aux messageries, [le minutage des accusés de réception](../generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md) permet d’inférer l’activité des clients et leur localisation sur WhatsApp, Signal et Threema, tandis que [l’épuisement des lots de préclés WhatsApp](../generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md) constitue un oracle de rechargement distinct côté serveur, qui ne nécessite pas que des messages soient livrés.
 
-| Outil/modèle | Propriété utile | Observateurs et limites restants |
+## <span class="translation-source-anchor" id="compare-communication-models"></span>Comparer les modèles de communication
+
+| Tool/model | Propriété utile | Observateurs et limites persistants |
 |---|---|---|
-| Signal | E2EE mature ; les usernames peuvent initier un contact sans partager le numéro ; sealed sender réduit les métadonnées du service | Un numéro de téléphone est requis pour l'inscription ; le service, le fournisseur push, les contacts et les endpoints conservent certaines observations |
-| SimpleX | Aucun identifiant utilisateur global ; queues par contact ; transport Tor optionnel | Horaires/transport du relay, service push, invitations et endpoints ; écosystème plus récent et plus restreint |
-| Briar | Synchronisation directe ; Tor en ligne ; Bluetooth/Wi-Fi hors ligne ; aucun stockage central des messages | Contacts et endpoints ; observateurs des radios locales ; orienté Android ; les deux parties doivent être disponibles ou utiliser Mailbox |
-| OnionShare | Fichier/réception/chat/site directs via un service onion temporaire ; aucun fournisseur de stockage | L'ordinateur de l'expéditeur est le service ; le détenteur du lien apprend l'accès ; les horaires et endpoints restent exposés |
-| Fichier chiffré avec `age` | Chiffrement simple avec la clé du destinataire, indépendant du transport | Le transport voit l'expéditeur/le destinataire, les horaires et la taille ; les noms de fichiers/métadonnées d'archive et les endpoints restent exposés |
-| E-mail ordinaire + TLS | Chiffrement du canal entre serveurs | Les deux fournisseurs de messagerie peuvent normalement lire le contenu et conserver les métadonnées de routage/compte |
+| Signal | Chiffrement de bout en bout éprouvé ; les noms d’utilisateur permettent d’engager le contact sans partager son numéro ; l’expéditeur scellé réduit les métadonnées visibles par le service | Un numéro de téléphone est requis pour l’inscription ; le service, le fournisseur de notifications push, les contacts et les terminaux conservent certaines informations |
+| SimpleX | Aucun identifiant utilisateur global ; files d’attente par contact ; transport Tor facultatif | Minutage et transport via relais, service de notifications push, invitations et terminaux ; écosystème plus récent et plus restreint |
+| Briar | Synchronisation directe ; Tor lorsque l’appareil est en ligne ; Bluetooth/Wi-Fi hors ligne ; aucun stockage central des messages | Contacts et terminaux ; observateurs locaux des transmissions radio ; conçu principalement pour Android ; les deux parties doivent être disponibles ou utiliser Mailbox |
+| OnionShare | Partage direct de fichiers, réception, clavardage ou hébergement de site via un service onion temporaire ; aucun fournisseur de stockage | L’ordinateur de l’expéditeur fait office de service ; toute personne disposant du lien peut y accéder ; le minutage et les terminaux restent visibles |
+| fichier chiffré de `age` | Chiffrement simple avec la clé du destinataire, indépendant du transport | Le transport voit l’expéditeur, le destinataire, le minutage et la taille ; les noms de fichiers, les métadonnées d’archive et les terminaux restent visibles |
+| Courriel ordinaire + TLS | Chiffrement du canal entre serveurs | Les deux fournisseurs de messagerie peuvent généralement lire le contenu et conserver les métadonnées de routage et de compte |
 
-## Signal : contact privé sans divulgation du numéro
+## <span class="translation-source-anchor" id="signal-private-contact-without-number-disclosure"></span>Signal : contacter quelqu’un en privé sans divulguer son numéro
 
-Les usernames Signal peuvent démarrer une conversation sans révéler le numéro de téléphone de l'utilisateur au nouveau contact, mais un numéro de téléphone reste requis pour l'inscription.<sup>[[1]](#references)</sup> Sealed sender constitue une protection incrémentale des métadonnées, et non une résistance à toute corrélation d'IP/horaires.<sup>[[2]](#references)</sup>
+Les noms d’utilisateur Signal permettent d’entamer une conversation sans révéler le numéro de téléphone de l’utilisateur au nouveau contact, mais un numéro de téléphone reste nécessaire pour s’inscrire.<sup>[[1]](#references)</sup> L’expéditeur scellé constitue une protection supplémentaire des métadonnées, et non une protection contre toute corrélation fondée sur l’adresse IP ou le minutage.<sup>[[2]](#references)</sup>
 
-### Workflow
+### <span class="translation-source-anchor" id="workflow"></span>Flux de travail
 
-1. Installez Signal depuis l'app store/le projet officiel et mettez d'abord à jour l'OS.
-2. Inscrivez-vous avec un numéro que vous êtes légalement autorisé à utiliser. N'utilisez pas d'activations SMS louées, le numéro d'une autre personne ou un compte fournisseur obtenu avec une fausse identité.
-3. Dans **Paramètres → Confidentialité → Numéro de téléphone**, définissez qui peut voir le numéro et qui peut trouver le compte grâce au numéro, selon le threat model.
-4. Créez un username pour la découverte de nouveaux contacts. Partagez son lien/QR exact via un canal déjà authentifié ; les usernames peuvent changer et ne correspondent pas au nom du profil.
-5. Désactivez l'importation des contacts/les permissions si la commodité ne justifie pas la liaison, et ajoutez manuellement les contacts lorsque la plateforme le permet.
-6. Ouvrez les détails du contact et comparez le safety number/QR via un second canal ou en personne avant d'échanger du contenu sensible.
-7. Vérifiez les appareils liés, le registration lock/PIN, les aperçus de notifications, la sécurité de l'écran, le relais des appels, les paramètres par défaut des messages éphémères et le comportement des sauvegardes.
-8. Envoyez un message de test non sensible et passez un appel. Inspectez des deux côtés les traces sur l'écran verrouillé, le desktop, les wearables et les notifications cloud.
-9. Considérez un safety number modifié ou un appareil lié inattendu comme un événement nécessitant une investigation, et non comme une alerte à ignorer automatiquement.
+1. Installez Signal depuis la boutique d’applications ou le site officiel du projet, et mettez d’abord le système d’exploitation à jour.
+2. Inscrivez-vous avec un numéro que vous êtes légalement autorisé à utiliser. N’utilisez pas de numéros loués pour recevoir des SMS d’activation, le numéro d’une autre personne ni un compte fournisseur obtenu sous une fausse identité.
+3. Dans **Paramètres → Confidentialité → Numéro de téléphone**, choisissez qui peut voir le numéro et qui peut retrouver le compte à l’aide du numéro, en fonction du modèle de menace.
+4. Créez un nom d’utilisateur pour être trouvé par de nouveaux contacts. Partagez son lien ou code QR exact par un canal déjà authentifié ; les noms d’utilisateur peuvent changer et ne correspondent pas au nom du profil.
+5. Désactivez l’importation des contacts et les autorisations correspondantes si le confort ne justifie pas le risque de recoupement, et ajoutez les contacts manuellement lorsque la plateforme le permet.
+6. Ouvrez les détails du contact et comparez le numéro de sécurité ou le code QR en personne ou par un second canal avant d’échanger du contenu sensible.
+7. Vérifiez les appareils associés, le verrouillage de l’inscription ou le code PIN, les aperçus des notifications, la sécurité de l’écran, le relais des appels, les paramètres par défaut des messages éphémères et le fonctionnement des sauvegardes.
+8. Envoyez un message et passez un appel de test sans contenu sensible. Vérifiez les traces sur les écrans verrouillés, les ordinateurs, les objets connectés et les notifications dans le cloud, des deux côtés.
+9. Considérez tout changement de numéro de sécurité ou tout appareil associé inattendu comme un motif d’enquête, et non comme une alerte à écarter automatiquement.
 
-Ne mélangez pas une photo de profil pseudonyme, une bio, une appartenance à un groupe ou des horaires avec un contexte Signal permettant l'identification.
+N’associez pas une photo de profil, une biographie, des appartenances à des groupes ou un emploi du temps sous pseudonyme à un contexte Signal permettant de vous identifier.
 
-## SimpleX : connexions par contact sans identifiant global
+## <span class="translation-source-anchor" id="simplex-per-contact-connections-without-a-global-identifier"></span>SimpleX : des connexions par contact sans identifiant global
 
-SimpleX achemine les messages via des queues unidirectionnelles et n'attribue aucun identifiant utilisateur à l'échelle du réseau. Sa propre policy documente néanmoins les sessions de transport, les données temporaires des serveurs, les compromis des push notifications et la responsabilité des endpoints.<sup>[[3]](#references)</sup>
+SimpleX achemine les messages par des files d’attente unidirectionnelles et n’attribue pas d’identifiant utilisateur à l’échelle du réseau. Sa propre politique décrit néanmoins les sessions de transport, les données temporaires des serveurs, les compromis liés aux notifications push et la responsabilité de l’utilisateur concernant ses appareils.<sup>[[3]](#references)</sup>
 
-### Workflow
+### <span class="translation-source-anchor" id="workflow-1"></span>Flux de travail
 
-1. Téléchargez un client maintenu depuis le projet/store officiel et vérifiez l'éditeur. Utilisez un profil d'OS/app dédié lorsque les identités ne doivent pas être mélangées.
-2. Créez un profil **local** avec un nom d'affichage et une image spécifiques au contexte. La suppression de l'app sans sauvegarde peut entraîner la perte du profil et des connexions.
-3. Au premier lancement, choisissez délibérément le mode de notification. Le push mobile instantané peut exposer des métadonnées supplémentaires à l'infrastructure Apple/Google.
-4. Créez un lien d'invitation à usage unique pour un contact. Transférez-le via un canal authentifié ; toute personne qui obtient une invitation active peut essayer de l'utiliser.
-5. Après la connexion, ouvrez les détails du contact et comparez le security code en personne ou via un canal indépendant vérifié.<sup>[[4]](#references)</sup>
-6. Utilisez un profil incognito par groupe lorsque cette option est prise en charge, plutôt que de réutiliser le même profil dans des groupes sans lien.
-7. Configurez le transport Tor pris en charge par le client si le réseau local/serveur ne doit pas voir l'IP directe. Confirmez la connexion après la modification ; ne forcez pas un proxy système non pris en charge.
-8. Vérifiez les accusés de réception, les link previews, les appels, les téléchargements automatiques et l'exportation/la sauvegarde de la base de données. Chacun modifie les métadonnées ou l'exposition de l'endpoint.
-9. Testez la récupération sur un appareil isolé de secours sans exécuter un état de profil live dupliqué ; le projet avertit que des copies concurrentes peuvent perturber les conversations.
+1. Téléchargez un client maintenu depuis le site officiel du projet ou sa boutique, et vérifiez l’éditeur. Utilisez un profil distinct du système d’exploitation ou de l’application lorsque les identités ne doivent pas être mélangées.
+2. Créez un profil **local** avec un nom d’affichage et une image adaptés au contexte. Supprimer l’application sans sauvegarde peut entraîner la perte du profil et des connexions.
+3. Au premier lancement, choisissez délibérément le mode de notification. Les notifications push mobiles instantanées peuvent exposer des métadonnées supplémentaires aux infrastructures d’Apple et de Google.
+4. Créez un lien d’invitation à usage unique pour un seul contact. Transférez-le par un canal authentifié ; toute personne qui obtient une invitation encore valide peut essayer de l’utiliser.
+5. Après la connexion, ouvrez les détails du contact et comparez le code de sécurité en personne ou par un canal indépendant et vérifié.<sup>[[4]](#references)</sup>
+6. Utilisez un profil incognito distinct pour chaque groupe lorsque cette option est prise en charge, plutôt que de réutiliser le même profil dans des groupes sans lien entre eux.
+7. Configurez le transport Tor pris en charge par le client si vous ne souhaitez pas que le réseau local ou le serveur voie l’adresse IP directe. Vérifiez la connexion après la modification ; ne forcez pas un proxy système non pris en charge.
+8. Vérifiez les accusés de réception, les aperçus de liens, les appels, les téléchargements automatiques et l’exportation/la sauvegarde de la base de données. Chacun de ces éléments modifie les métadonnées ou l’exposition des terminaux.
+9. Testez la récupération sur un appareil de réserve isolé, sans exécuter de copie du profil en production ; le projet avertit que des copies simultanées peuvent perturber les conversations.
 
-L'absence d'identifiant global n'empêche pas un contact d'identifier l'utilisateur grâce au contenu, à la réutilisation du profil, à la transmission de l'invitation, aux horaires ou au graphe social.
+L’absence d’identifiant global n’empêche pas un contact d’identifier l’utilisateur à partir du contenu, de la réutilisation du profil, de la transmission d’invitations, du timing ou du graphe social.
 
-## Briar : messagerie directe et résistante aux perturbations
+## <span class="translation-source-anchor" id="briar-direct-and-disruption-resistant-messaging"></span>Briar : messagerie directe et résistante aux perturbations
 
-Briar synchronise directement les appareils, via Tor lorsqu'ils sont en ligne et via Bluetooth/Wi-Fi pendant les pannes locales. Le threat model officiel suppose uniquement une surveillance adversariale limitée des radios à courte portée ; le wireless local n'est donc pas invisible.<sup>[[5]](#references)</sup>
+Briar synchronise directement les appareils, via Tor lorsque la connexion Internet est disponible et via Bluetooth/Wi-Fi lors des coupures locales. Le modèle de menace officiel ne suppose qu’une surveillance adversaire limitée des communications radio à courte portée ; les connexions sans fil locales ne sont donc pas invisibles.<sup>[[5]](#references)</sup>
 
-### Workflow
+### <span class="translation-source-anchor" id="workflow-2"></span>Flux de travail
 
-1. Installez depuis la distribution officielle de Briar et vérifiez la source du package. Utilisez un appareil Android pris en charge avec les mises à jour de sécurité actuelles.
-2. Créez un compte local avec un nickname unique au contexte et un mot de passe fort. Il n'existe aucun mécanisme de réinitialisation du mot de passe ; vérifiez que le secret de déverrouillage peut être récupéré.
-3. Ajoutez les contacts en face à face en scannant les QR codes de chacun lorsque cela est possible. Cela authentifie le contact et évite d'envoyer un lien via un canal corrélable.
-4. Dans les paramètres de connectivité, activez uniquement les transports nécessaires : Tor/Internet, Wi-Fi et/ou Bluetooth. Désactivez les radios locales lorsqu'elles ne sont pas nécessaires.
-5. Pour une livraison asynchrone, évaluez Briar Mailbox sur un appareil dédié et alimenté ; inventoriez-le et protégez-le physiquement comme un serveur de messages.
-6. Envoyez un test bénin lorsque Internet est disponible, puis testez le chemin prévu en cas de panne avec Internet désactivé, dans un emplacement autorisé par le propriétaire.
-7. Inspectez les sauvegardes Android, les aperçus de notifications, les captures d'écran et le contenu exporté. Le stockage local chiffré est exposé lorsque l'endpoint est déverrouillé ou compromis.
-8. Supprimez les contacts/appareils perdus et abandonnez tout le contexte si la garde physique ou le mot de passe du compte est compromis.
+1. Installez Briar depuis sa distribution officielle et vérifiez la source du paquet. Utilisez un appareil Android pris en charge et doté des dernières mises à jour de sécurité.
+2. Créez un compte local avec un pseudonyme unique adapté au contexte et un mot de passe robuste. Il n’existe aucun moyen de réinitialiser le mot de passe ; vérifiez que le secret de déverrouillage peut être récupéré.
+3. Ajoutez des contacts en personne en scannant les codes QR de chacun, si possible. Cela authentifie le contact et évite d’envoyer un lien par un canal susceptible d’être corrélé.
+4. Dans les paramètres de connectivité, activez uniquement les moyens de communication nécessaires : Tor/Internet, Wi-Fi et/ou Bluetooth. Désactivez les radios locales lorsque vous n’en avez pas besoin.
+5. Pour la remise asynchrone des messages, envisagez Briar Mailbox sur un appareil dédié et alimenté en permanence ; répertoriez-le et protégez-le physiquement comme un serveur de messagerie.
+6. Envoyez un message de test sans risque lorsque l’accès à Internet est disponible, puis testez le scénario de coupure prévu, avec Internet désactivé dans un lieu dont le propriétaire vous a autorisé l’accès.
+7. Examinez les sauvegardes Android, les aperçus de notifications, les captures d’écran et le contenu exporté. Le stockage local chiffré est exposé lorsque le terminal est déverrouillé ou compromis.
+8. Supprimez les contacts/appareils perdus et abandonnez tout le contexte si l’appareil a été physiquement compromis ou si le mot de passe du compte a été compromis.
 
-## OnionShare : transfert direct temporaire
+## <span class="translation-source-anchor" id="onionshare-direct-temporary-transfer"></span>OnionShare : transfert direct et temporaire
 
-OnionShare exécute un service onion sur l'ordinateur de l'expéditeur/du destinataire ; les fichiers ne sont pas téléversés vers un fournisseur de stockage et le trafic est chiffré de bout en bout à l'intérieur de Tor.<sup>[[6]](#references)</sup> L'URL onion complète est une capacité de type bearer et doit être protégée.
+OnionShare exécute un service onion sur l’ordinateur de l’expéditeur/du destinataire ; les fichiers ne sont pas téléversés vers un fournisseur de stockage et le trafic est chiffré de bout en bout à l’intérieur de Tor.<sup>[[6]](#references)</sup> L’URL onion complète est un jeton d’accès et doit être protégée.
 
-### Workflow GUI de partage de fichiers
+### <span class="translation-source-anchor" id="gui-file-sharing-workflow"></span>Procédure de partage de fichiers avec l’interface graphique
 
 1. Installez OnionShare depuis sa distribution officielle signée, ainsi que Tor Browser du côté du destinataire.
-2. Placez des **copies nettoyées** des fichiers dans un répertoire de staging dédié. Ne pointez pas OnionShare vers un répertoire personnel.
-3. Ouvrez **Share Files**, ajoutez uniquement les fichiers préparés, laissez la protection par clé privée/accès activée et gardez **Stop sharing after files have been sent** activé pour un seul destinataire.
-4. Démarrez le partage et envoyez l'URL onion complète via un canal E2EE déjà authentifié. Ne la collez pas dans un e-mail, un issue tracker ou des chats publics.
-5. Le destinataire ouvre l'URL dans Tor Browser, vérifie avec l'expéditeur les noms et la taille attendus, puis télécharge.
-6. Les deux parties comparent un digest SHA-256 convenu à l'avance ou transmis séparément afin de garantir l'intégrité lorsque le fichier lui-même constitue la frontière de sécurité.
-7. Confirmez qu'OnionShare s'est arrêté après le téléchargement ; sinon, arrêtez-le manuellement et fermez l'application.
-8. Supprimez la copie préparée conformément à la policy de conservation et inspectez les paramètres d'historique/log d'OnionShare afin de détecter toute divulgation involontaire de nom de fichier.
+2. Placez des **copies assainies** des fichiers dans un répertoire de préparation dédié. N’indiquez pas à OnionShare un répertoire personnel.
+3. Ouvrez **Partager des fichiers**, ajoutez uniquement les fichiers préparés, laissez la clé privée/la protection d’accès activée et gardez l’option **Arrêter le partage après l’envoi des fichiers** activée pour un seul destinataire.
+4. Démarrez le partage et envoyez l’URL onion complète par un canal E2EE déjà authentifié. Ne la collez pas dans un e-mail, un outil de suivi des problèmes ou un salon public.
+5. Le destinataire ouvre l’URL dans Tor Browser, vérifie auprès de l’expéditeur que les noms et la taille des fichiers sont ceux attendus, puis les télécharge.
+6. Pour garantir l’intégrité lorsque le fichier constitue la frontière de sécurité, les deux parties comparent une empreinte SHA-256 convenue à l’avance ou transmise séparément.
+7. Vérifiez qu’OnionShare s’est arrêté après le téléchargement ; sinon, arrêtez-le manuellement et fermez l’application.
+8. Supprimez la copie préparée conformément à la politique de conservation et vérifiez l’historique et les paramètres de journalisation d’OnionShare pour détecter toute divulgation involontaire de noms de fichiers.
 
-### Workflow CLI
+### <span class="translation-source-anchor" id="cli-workflow"></span>Flux de travail en ligne de commande
 
-La CLI officielle accepte les fichiers comme arguments positionnels et s'arrête après le partage unique terminé par défaut. Sur un hôte où la CLI officielle/Tor est installé :
+L’interface officielle en ligne de commande accepte les fichiers comme arguments positionnels et s’arrête après le partage unique terminé par défaut. Sur un hôte où l’interface officielle en ligne de commande et Tor sont installés :
+
 ```bash
 # Inspect the installed version and options first
 onionshare-cli --help
@@ -91,15 +94,17 @@ onionshare-cli --help
 # Share one sanitized file; stop after one hour even if unused
 onionshare-cli --auto-stop-timer 3600 ./staging/report-clean.pdf
 ```
-Transmettez l’URL complète résultante de manière sécurisée. N’ajoutez pas `--public`, `--no-autostop-sharing`, de journalisation détaillée des noms de fichiers ni de persistance, sauf si le modèle de menace exige explicitement cette exposition résultante.<sup>[[7]](#references)</sup>
 
-Considérez les documents reçus comme hostiles. Ouvrez-les dans une VM jetable ou un renderer de type Dangerzone, plutôt que sur l’hôte portant l’identité.
+Transmettez l’URL complète obtenue de manière sécurisée. N’ajoutez pas `--public`, `--no-autostop-sharing`, de journalisation détaillée des noms de fichiers ni de mécanisme de persistance, sauf si le modèle de menace exige explicitement l’exposition qui en résulte.<sup>[[7]](#references)</sup>
 
-## Chiffrer un fichier indépendamment avec `age`
+Considérez les documents reçus comme hostiles. Ouvrez-les dans une machine virtuelle jetable ou un outil de rendu de type Dangerzone, plutôt que sur l’hôte lié à votre identité.
 
-Le chiffrement indépendant du transport est utile lorsqu’un fournisseur de stockage ou de messagerie peut voir l’objet. Il ne dissimule pas l’expéditeur, le destinataire, la taille, le moment ni le nom du fichier, sauf si ces éléments sont traités séparément.
+## <span class="translation-source-anchor" id="encrypt-a-file-independently-with-age"></span>Chiffrer un fichier séparément avec `age`
 
-### Configuration du destinataire
+Le chiffrement indépendant du moyen de transport est utile lorsqu’un fournisseur de stockage ou de messagerie peut voir le fichier. Il ne masque pas l’expéditeur, le destinataire, la taille, l’heure ni le nom du fichier, à moins que ces éléments ne soient traités séparément.
+
+### <span class="translation-source-anchor" id="recipient-setup"></span>Configuration du destinataire
+
 ```bash
 # Creates a secret identity file; protect its permissions and backup
 age-keygen -o recipient-identity.txt
@@ -107,21 +112,27 @@ age-keygen -o recipient-identity.txt
 # Derive a public recipient file safe to share
 age-keygen -y recipient-identity.txt > recipient-public.txt
 ```
-Authentifiez la chaîne publique du destinataire via un second canal. L’expéditeur exécute ensuite :
+
+Vérifiez la chaîne publique du destinataire par un canal secondaire. L’expéditeur exécute ensuite :
+
 ```bash
 age -R recipient-public.txt -o package.tar.age package.tar
 ```
-Le destinataire déchiffre vers un nouveau chemin :
+
+Le destinataire déchiffre le fichier vers un nouveau chemin :
+
 ```bash
 age --decrypt -i recipient-identity.txt -o package-restored.tar package.tar.age
 ```
-Le CLI officiel avertit que `-o` écrase un fichier de sortie existant ; utilisez donc un nouveau répertoire et vérifiez l’empreinte/le contenu avant de le déplacer.<sup>[[8]](#references)</sup> N’envoyez jamais le fichier d’identité avec le ciphertext.
 
-## Pipeline reproductible de sanitization des fichiers
+L’interface officielle en ligne de commande avertit que `-o` écrase un fichier de sortie existant ; utilisez donc un nouveau répertoire et vérifiez le condensat ou le contenu avant de déplacer le fichier.<sup>[[8]](#references)</sup> N’envoyez jamais le fichier d’identité avec le texte chiffré.
 
-La suppression des métadonnées dépend du format. Conservez un original chiffré lorsque l’authenticité, la forensics ou la chaîne de conservation sont importantes ; travaillez sur une copie.
+## <span class="translation-source-anchor" id="reproducible-file-sanitization-pipeline"></span>Pipeline reproductible d’assainissement des fichiers
 
-### Exemple JPEG
+La suppression des métadonnées dépend du format. Conservez une copie originale chiffrée lorsque l’authenticité, l’analyse forensique ou la chaîne de possession est importante ; travaillez sur une copie.
+
+### <span class="translation-source-anchor" id="jpeg-example"></span>Exemple JPEG
+
 ```bash
 mkdir -p ./clean
 
@@ -135,58 +146,61 @@ exiftool -all= --icc_profile:all -tagsfromfile @ -colorspacetags \
 # Re-inspect the output
 exiftool -a -u -g1 ./clean/photo.jpg
 ```
-Cette démarche suit les recommandations plus sûres d’ExifTool pour les fichiers JPEG : supprimer aveuglément chaque tag peut également supprimer les informations de couleur.<sup>[[9]](#references)</sup> Inspectez ensuite visuellement les pixels à la recherche de visages, de reflets, d’écrans, de points de repère et de motifs de dommages/bruit uniques.
 
-### Flux de travail Office/PDF
+Cette méthode suit les recommandations plus sûres d’ExifTool pour les fichiers JPEG : supprimer aveuglément toutes les balises peut également supprimer des informations sur les couleurs.<sup>[[9]](#references)</sup> Examinez ensuite visuellement les pixels pour repérer les visages, les reflets, les écrans, les repères géographiques et les motifs de dommages ou de bruit distinctifs.
 
-1. Conservez l’original modifiable chiffré et hors ligne par rapport au contexte de publication.
-2. Supprimez les commentaires, les modifications suivies, les diapositives/feuilles masquées, les fichiers incorporés, les modèles personnels et les propriétés du document dans l’application de création.
-3. Exportez un nouveau PDF depuis un profil propre dédié ; ne l’« imprimez » pas vers une imprimante cloud.
-4. Inspectez-le avec des outils prenant en compte le format ainsi qu’avec un moteur de rendu visuel jetable :
+### <span class="translation-source-anchor" id="officepdf-workflow"></span>Flux de travail pour les documents Office et PDF
+
+1. Conservez l’original modifiable chiffré et hors ligne, à l’écart du contexte de publication.
+2. Supprimez les commentaires, les modifications suivies, les diapositives ou feuilles masquées, les fichiers intégrés, les modèles personnels et les propriétés du document dans l’application de création.
+3. Exportez un nouveau PDF depuis un profil propre dédié ; ne passez pas par une imprimante cloud.
+4. Examinez le document à l’aide d’outils adaptés au format et d’un outil de rendu visuel jetable :
+
 ```bash
 exiftool -a -u -g1 ./clean/report.pdf
 pdfinfo ./clean/report.pdf
 ```
-5. Recherchez dans le rendu final les noms, chemins, adresses e-mail et textes de révision. La rastérisation peut supprimer les structures actives, mais elle nuit à l’accessibilité et à la recherche ; elle ne supprime ni le contenu visible ni le style rédactionnel.
-6. Hachez l’artefact final et transférez **uniquement** cette copie via le compartiment de publication.
 
-## Privacy Pass : autorisation anonyme pour les concepteurs de services
+5. Recherchez dans le rendu les noms, chemins d’accès, adresses e-mail et textes de révision. La rastérisation peut supprimer les structures actives, mais nuit à l’accessibilité et à la recherche, et ne supprime ni le contenu visible ni le style d’écriture.
+6. Calculez le condensat du fichier final et transférez **uniquement** cette copie par le compartiment de publication.
 
-Privacy Pass sépare l’**émission** des tokens de leur **utilisation**. Une origine peut apprendre qu’un client possède un token approuvé par un issuer sans connaître l’interaction d’émission spécifique du client. La réutilisation d’un token, les métadonnées uniques, le timing ou la collusion peuvent réintroduire la possibilité de corrélation.<sup>[[10]](#references)</sup>
+## <span class="translation-source-anchor" id="privacy-pass-anonymous-authorization-for-service-designers"></span>Privacy Pass : autorisation anonyme pour les concepteurs de services
 
-Modèle de déploiement sûr :
+Privacy Pass sépare l’**émission** du jeton de sa **présentation**. Une origine peut apprendre qu’un client possède un jeton approuvé par un émetteur sans connaître l’interaction précise du client lors de l’émission. La réutilisation d’un jeton, des métadonnées uniques, le minutage ou la collusion peuvent réintroduire la possibilité de faire des liens entre ces éléments.<sup>[[10]](#references)</sup>
 
-1. Définissez l’énoncé que le token prouve (par exemple, l’éligibilité à une limitation de débit), et non une identité globale cachée.
-2. Utilisez l’architecture et les protocoles d’émission standardisés ; n’implémentez pas vous-même la cryptographie des signatures aveugles.
-3. Séparez l’administration de l’issuer/attester et celle de l’origine lorsque la propriété recherchée l’exige.
-4. Réduisez au minimum les métadonnées publiques/privées des tokens et assurez-vous que les ensembles d’anonymat sont suffisamment grands.
-5. Émettez des lots avant leur utilisation lorsque cela est pris en charge, afin que l’heure d’émission ne corresponde pas trivialement à l’heure d’utilisation.
-6. Utilisez chaque token une seule fois, validez le challenge lié à l’origine et supprimez l’état des tokens expirés.
-7. Empêchez les cookies, la journalisation des adresses IP et les comptes d’application de neutraliser silencieusement la propriété de confidentialité du token.
-8. Vérifiez si les logs de l’issuer et de l’origine peuvent relier un événement contrôlé d’émission et d’utilisation au moyen du timing, des métadonnées ou d’erreurs uniques.
+Modèle de déploiement sécurisé :
 
-Privacy Pass est une fonctionnalité d’application, et non quelque chose qu’un utilisateur peut ajouter à n’importe quel compte.
+1. Définissez l’assertion que le jeton prouve (par exemple, l’admissibilité à une limitation du débit), et non une identité globale cachée.
+2. Utilisez l’architecture et les protocoles d’émission normalisés ; n’implémentez pas la cryptographie à signature aveugle à partir de zéro.
+3. Séparez l’administration de l’émetteur/de l’attestateur et celle de l’origine lorsque la propriété recherchée l’exige.
+4. Réduisez au minimum les métadonnées publiques et privées des jetons et veillez à ce que les ensembles d’anonymat soient suffisamment grands.
+5. Émettez des lots avant leur utilisation lorsque cela est possible, afin que l’heure d’émission ne corresponde pas de façon évidente à l’heure d’échange.
+6. N’utilisez chaque jeton qu’une fois, validez le défi lié à l’origine et supprimez l’état des jetons expirés.
+7. Veillez à ce que les cookies, la journalisation des adresses IP et les comptes d’application ne compromettent pas discrètement la protection de la vie privée assurée par les jetons.
+8. Vérifiez si les journaux de l’émetteur et de l’origine permettent de rapprocher un événement contrôlé d’émission et d’échange à l’aide de l’horodatage, des métadonnées ou d’erreurs uniques.
 
-## Liste de vérification de la sécurité des communications
+Privacy Pass est une fonctionnalité de l’application, et non quelque chose qu’un utilisateur peut ajouter à n’importe quel compte.
 
-- [ ] Le contact/l’invitation/la clé a été authentifié(e) indépendamment.
-- [ ] L’exposition du numéro de téléphone, du nom d’utilisateur, du profil, du groupe et de l’importation des contacts est comprise.
-- [ ] Les observateurs directs des adresses IP, des relais, de Tor, du fournisseur de push et des communications radio locales sont recensés.
-- [ ] Les aperçus des notifications, les wearables, les postes de travail liés et les sauvegardes ont été testés.
-- [ ] Les fichiers ont été nettoyés, chiffrés si nécessaire et ouverts dans un contexte jetable.
-- [ ] La récupération fonctionne sans relier des identités distinctes.
-- [ ] Les logs, l’historique et les services temporaires de partage disposent d’une règle d’arrêt/de conservation.
+## <span class="translation-source-anchor" id="communications-verification-checklist"></span>Liste de vérification de la sécurité des communications
+
+- [ ] Le contact, l’invitation ou la clé a été authentifié de manière indépendante.
+- [ ] L’exposition du numéro de téléphone, du nom d’utilisateur, du profil, des groupes et des contacts importés est comprise.
+- [ ] Les observateurs directs des adresses IP, des relais, de Tor, des fournisseurs de notifications push et des communications radio locales sont répertoriés.
+- [ ] Les aperçus des notifications, les appareils connectés, les ordinateurs de bureau associés et les sauvegardes ont été testés.
+- [ ] Les fichiers ont été nettoyés, chiffrés si nécessaire et ouverts dans un environnement jetable.
+- [ ] La récupération fonctionne sans relier des identités sans rapport entre elles.
+- [ ] Les journaux, l’historique et les services de partage temporaires sont soumis à une règle de fermeture et de conservation.
 
 ## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Signal — Confidentialité du numéro de téléphone et noms d’utilisateur](https://support.signal.org/hc/en-us/articles/6829998083994-Phone-Number-Privacy-and-Usernames-Deeper-Dive)
-- [2] [Signal — Sealed Sender](https://signal.org/blog/sealed-sender/)
-- [3] [SimpleX — Politique de confidentialité et conditions d’utilisation](https://simplex.chat/privacy/) and [Protocol design](https://simplex.chat/docs/simplex.html)
+- [2] [Signal — Expéditeur scellé](https://signal.org/blog/sealed-sender/)
+- [3] [SimpleX — Politique de confidentialité et conditions d’utilisation](https://simplex.chat/privacy/) et [Conception du protocole](https://simplex.chat/docs/simplex.html)
 - [4] [SimpleX — Guide sur la confidentialité et la sécurité](https://simplex.chat/docs/guide/privacy-security.html)
-- [5] [Briar — Fonctionnement](https://briarproject.org/how-it-works/) and [Quick Start](https://briarproject.org/quick-start/)
+- [5] [Briar — Fonctionnement](https://briarproject.org/how-it-works/) et [Démarrage rapide](https://briarproject.org/quick-start/)
 - [6] [OnionShare — Conception de la sécurité](https://docs.onionshare.org/2.6/en/security.html)
-- [7] [OnionShare 2.6.3 — Utilisation avancée et CLI](https://docs.onionshare.org/2.6.3/en/advanced.html)
-- [8] [`age` — CLI officiel et utilisation](https://github.com/FiloSottile/age)
-- [9] [FAQ ExifTool — Suppression sûre des métadonnées](https://exiftool.org/faq.html#Q32)
-- [10] [RFC 9576 — Architecture de Privacy Pass](https://www.rfc-editor.org/rfc/rfc9576.html), [RFC 9577 — HTTP Authentication](https://www.rfc-editor.org/rfc/rfc9577.html), and [RFC 9578 — Issuance Protocols](https://www.rfc-editor.org/rfc/rfc9578.html)
+- [7] [OnionShare 2.6.3 — Utilisation avancée et interface en ligne de commande](https://docs.onionshare.org/2.6.3/en/advanced.html)
+- [8] [`age` — interface en ligne de commande officielle et utilisation](https://github.com/FiloSottile/age)
+- [9] [FAQ d’ExifTool — Suppression sécurisée des métadonnées](https://exiftool.org/faq.html#Q32)
+- [10] [RFC 9576 — Architecture de Privacy Pass](https://www.rfc-editor.org/rfc/rfc9576.html), [RFC 9577 — Authentification HTTP](https://www.rfc-editor.org/rfc/rfc9577.html), et [RFC 9578 — Protocoles d’émission](https://www.rfc-editor.org/rfc/rfc9578.html)
 {{#include ../banners/hacktricks-training.md}}

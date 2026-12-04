@@ -121,8 +121,8 @@
   - [Pyscript](generic-methodologies-and-resources/python/pyscript.md)
   - [Requêtes Web](generic-methodologies-and-resources/python/web-requests.md)
   - [Notions de base de Python](generic-methodologies-and-resources/python/basic-python.md)
-- [Attaques par canal auxiliaire contre les protocoles de messagerie](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
-  - [Canal auxiliaire du lot de préclés WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
+- [Canaux auxiliaires temporels des accusés de réception de livraison d’E2EE Messenger](generic-methodologies-and-resources/side-channel-attacks-on-messaging-protocols.md)
+- [Canal auxiliaire de rechargement du lot de préclés de WhatsApp](generic-methodologies-and-resources/whatsapp-prekey-bundle-side-channel.md)
 - [Modélisation des menaces](generic-methodologies-and-resources/threat-modeling.md)
 - [Évasion du bac à sable Lua](generic-methodologies-and-resources/lua/bypass-lua-sandboxes/README.md)
 
