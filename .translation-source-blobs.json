@@ -10,7 +10,8 @@
     "src/pentesting-web/websocket-attacks.md": "6c6bb60a5db53af4b1564820cc96235849567ef3",
     "src/pentesting-web/xss-cross-site-scripting/dom-clobbering.md": "c8f52cb3cc7516f51b8e82b83922bfb087bf7e24",
     "src/windows-hardening/active-directory-methodology/printnightmare.md": "c2ec5a59f27aba78471316c27445cd1b9f6d85c7",
-    "src/windows-hardening/av-bypass.md": "f959b376de597a963e7fe7d124cc311114512b74"
+    "src/windows-hardening/av-bypass.md": "f959b376de597a963e7fe7d124cc311114512b74",
+    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "94b513fe2dee5b7d1efa2ee86f8838d2beba6b4e"
   },
   "sources": {
     "src/AI/AI-A2A-Protocol.md": "4dae38cc573abf77c99904f8e802fef5a4d51349",
@@ -755,7 +756,7 @@
     "src/windows-hardening/windows-local-privilege-escalation/leaked-handle-exploitation.md": "2114ab9d699aa6b51c0ca4b3327e35a86f844693",
     "src/windows-hardening/windows-local-privilege-escalation/local-ntlm-reflection-via-smb-arbitrary-port.md": "3fefdaa1057b307ada4008b7d26718218feb0f24",
     "src/windows-hardening/windows-local-privilege-escalation/named-pipe-client-impersonation.md": "01a20efcfcc48c258e6164c6de247403872baa21",
-    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "e8f2a3088a5857f60e0cb408f74bebfd8e57eec7",
+    "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens.md": "71349a94de2a44fc96fd019a78b60d6c1aa63f35",
     "src/windows-hardening/windows-local-privilege-escalation/privilege-escalation-with-autorun-binaries.md": "fc549a4a4e0879833962bb43ba6dc064352147a3",
     "src/windows-hardening/windows-local-privilege-escalation/roguepotato-and-printspoofer.md": "0b24b51bb3967e924bd3a9e5b18c9e028fd1a4e2",
     "src/windows-hardening/windows-local-privilege-escalation/secure-desktop-accessibility-registry-propagation-regpwn.md": "d644adf7d999c79dd740b4587027dab45db68088",
