@@ -65,7 +65,7 @@ Apart from that information, to decrypt the databases you still need:<sup>[[2]](
 - The **DPAPI master keys**: Which can be found in `\Users\<username>\AppData\Roaming\Microsoft\Protect`
 - The **username** and **password** of the Windows user
 
-Then you can use the tool [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html)**:**
+Then you can use the tool [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html):
 
 ![Google Drive - Dropbox: Then you can use the tool DataProtectionDecryptor](<../../../images/image (443).png>)
 

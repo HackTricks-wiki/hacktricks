@@ -383,7 +383,7 @@ To interact with kdebug with a custom client these are usually the steps:
 - Read the buffer calling KERN_KDREADTR
 - To match each thread with its process call KERN_KDTHRMAP.
 
-In order to get this information it's possible to use the Apple tool **`trace`** or the custom tool [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html)**.**
+In order to get this information it's possible to use the Apple tool **`trace`** or the custom tool [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html).
 
 **Note that Kdebug is only available for 1 costumer at a time.** So only one k-debug powered tool can be executed at the same time.
 

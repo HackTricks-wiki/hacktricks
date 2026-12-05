@@ -263,14 +263,14 @@ Common segments loaded by this cmd:
 
 - **`__PAGEZERO`:** It instructs the kernel to **map** the **address zero** so it **cannot be read from, written to, or executed**. The maxprot and minprot variables in the structure are set to zero to indicate there are **no read-write-execute rights on this page**.
   - This allocation is important to **mitigate NULL pointer dereference vulnerabilities**. This is because XNU enforces a hard page zero that ensures the first page (only the first) of memory is innaccesible (except in i386). A binary could fulfil this requirements by crafting a small \_\_PAGEZERO (using the `-pagezero_size`) to cover the first 4k and having the rest of 32bit memory accessible in both user and kernel mode.
-- **`__TEXT`**: Contains **executable** **code** with **read** and **execute** permissions (no writable)**.** Common sections of this segment:
+- **`__TEXT`**: Contains **executable** **code** with **read** and **execute** permissions (no writable). Common sections of this segment:
   - `__text`: Compiled binary code
   - `__const`: Constant data (read only)
   - `__[c/u/os_log]string`: C, Unicode or os logs string constants
   - `__stubs` and `__stubs_helper`: Involved during the dynamic library loading process
   - `__unwind_info`: Stack unwind data.
   - Note that all this content is signed but also marked as executable (creating more options for exploitation of sections that doesn't necessarily need this privilege, like string dedicated sections).
-- **`__DATA`**: Contains data that is **readable** and **writable** (no executable)**.**
+- **`__DATA`**: Contains data that is **readable** and **writable** (no executable).
   - `__got:` Global Offset Table
   - `__nl_symbol_ptr`: Non lazy (bind at load) symbol pointer
   - `__la_symbol_ptr`: Lazy (bind on use) symbol pointer

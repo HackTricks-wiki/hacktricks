@@ -540,13 +540,13 @@ echo 'cp /bin/bash /tmp/bash; chmod +s /tmp/bash' > /home/user/overwrite.sh
 
 ### Cron using a script with a wildcard (Wildcard Injection)
 
-If a script is executed by root has a “**\***” inside a command, you could exploit this to make unexpected things (like privesc). Example:
+If a script is executed by root has a “\*” inside a command, you could exploit this to make unexpected things (like privesc). Example:
 
 ```bash
 rsync -a *.sh rsync://host.back/src/rbd #You can create a file called "-e sh myscript.sh" so the script will execute our script
 ```
 
-**If the wildcard is preceded of a path like** _**/some/path/\***_ **, it's not vulnerable (even** _**./\***_ **is not).**
+**If the wildcard is preceded of a path like** _**/some/path/\***_ **, it's not vulnerable (even** _./\*_ **is not).**
 
 Read the following page for more wildcard exploitation tricks:
 
