@@ -30,8 +30,10 @@ jobs:
     steps:
       - name: Dispatch the assigned PR agents
         uses: actions/github-script@v8
+        env:
+          FEED_DISPATCH_TOKEN: ${{ secrets.FEED_DISPATCH_TOKEN }}
         with:
-          github-token: ${{ secrets.FEED_DISPATCH_TOKEN }}
+          github-token: ${{ github.token }}
           script: |
             const source = context.repo;
             const feed = {owner: 'HackTricks-wiki', repo: 'HackTricks-Feed'};
@@ -39,7 +41,8 @@ jobs:
             async function dispatch(workflow_id, number, dry_run = false) {
               await github.rest.actions.createWorkflowDispatch({
                 ...feed, workflow_id, ref: 'main',
-                inputs: {repo: `${source.owner}/${source.repo}`, pr: String(number), dry_run: String(dry_run)}
+                inputs: {repo: `${source.owner}/${source.repo}`, pr: String(number), dry_run: String(dry_run)},
+                headers: {authorization: `Bearer ${process.env.FEED_DISPATCH_TOKEN}`}
               });
               core.info(`Dispatched ${workflow_id} for ${source.owner}/${source.repo}#${number}`);
             }
