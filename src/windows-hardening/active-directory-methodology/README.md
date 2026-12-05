@@ -885,7 +885,7 @@ Kluczowe jest zrozumienie, jak można wykorzystać kontekst nazewnictwa konfigur
 
 Kontener Sites w NC konfiguracji zawiera informacje o witrynach wszystkich komputerów dołączonych do domeny w lesie AD. Działając z uprawnieniami SYSTEM na dowolnym kontrolerze DC, atakujący mogą łączyć obiekty GPO z witrynami głównych kontrolerów DC. Działanie to może doprowadzić do przejęcia domeny głównej przez manipulowanie zasadami stosowanymi w tych witrynach.
 
-Szczegółowe informacje można znaleźć w opracowaniu [Omijanie filtrowania SID](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup>
+Aby uzyskać szczegółowe informacje, warto zapoznać się z badaniami na temat [omijania filtrowania SID](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup> Praktyczny sposób łączenia obiektów GPO z witryną z poziomu podrzędnego kontrolera domeny opisano w sekcji zobacz [łączenie obiektów GPO z lokacją między domenami](acl-persistence-abuse/#cross-domain-site-gpo-linking-from-a-child-dc).
 
 **Przejmij dowolne gMSA w lesie**
 
@@ -1106,3 +1106,4 @@ Jeśli chcesz wykrywać typowe techniki ataków na AD, **nie polegaj wyłącznie
 - [18] [Kod źródłowy modułu pre2k w NetExec](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
 - [19] [Microsoft ADSchema - atrybut msDS-GroupMSAMembership](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
 - [20] [0xdf - HTB Pirat](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+{{#include ../../banners/hacktricks-training.md}}
