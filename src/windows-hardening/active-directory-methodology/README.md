@@ -885,7 +885,7 @@ Il est essentiel de comprendre comment le contexte de nommage Configuration (NC)
 
 Le conteneur Sites de la NC de configuration contient des informations sur les sites de tous les ordinateurs joints au domaine dans la forêt AD. En opérant avec des privilèges SYSTEM sur n’importe quel DC, les attaquants peuvent lier des GPO aux sites du DC racine. Cette action peut compromettre le domaine racine en manipulant les stratégies appliquées à ces sites.
 
-Pour approfondir le sujet, on peut consulter des recherches sur le [contournement du filtrage SID](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup>
+Pour des informations approfondies, on peut consulter les recherches sur [Contourner le filtrage SID](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup> Pour une procédure pratique de liaison à un site depuis un contrôleur de domaine enfant, consultez [la liaison interdomaines de GPO de site](acl-persistence-abuse/#cross-domain-site-gpo-linking-from-a-child-dc).
 
 **Compromettre n’importe quel gMSA de la forêt**
 
@@ -1105,4 +1105,5 @@ Si vous souhaitez détecter les techniques courantes visant Active Directory, **
 - [17] [Un ACE dans sa manche : concevoir des portes dérobées DACL pour Active Directory](https://specterops.io/assets/resources/an_ace_up_the_sleeve.pdf)
 - [18] [Code source du module pre2k de NetExec](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
 - [19] [ADSchema de Microsoft - attribut msDS-GroupMSAMembership](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
-- [20] [0xdf - Pirate HTB](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+- [20] [0xdf - HTB Pirate](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+{{#include ../../banners/hacktricks-training.md}}
