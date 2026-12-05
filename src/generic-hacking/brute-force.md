@@ -1024,7 +1024,7 @@ Windowsハッシュの解析
 ## <span class="translation-source-anchor" id="references"></span>参考資料
 
 - [1] [GoBruteforcerの内部：AIが生成したサーバーのデフォルト設定、脆弱なパスワード、暗号資産に特化したキャンペーン](https://research.checkpoint.com/2026/inside-gobruteforcer-ai-generated-server-defaults-weak-passwords-and-crypto-focused-campaigns/)
-- [2] [John the Ripper：`office2john.py`](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
+- [2] [John the Ripper の `office2john.py` コンバーターのソースコード](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
 - [3] [Hashcatのハッシュ例とMicrosoft Officeのモード](https://hashcat.net/wiki/doku.php?id=example_hashes)
 - [4] [Hashcatのコンビネータ攻撃](https://hashcat.net/wiki/doku.php?id=combinator_attack)
 - [5] [認証情報の資産計画](https://pentestpartners.com/security-blog/estate-planning-of-credentials)
