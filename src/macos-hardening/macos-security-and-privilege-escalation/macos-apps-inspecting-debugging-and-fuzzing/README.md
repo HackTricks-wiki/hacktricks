@@ -46,7 +46,7 @@ disarm -e "code signature" /bin/ps # Extract code signature of a binary
 ```
 
 
-### Codesign / ldid
+### <span class="translation-source-anchor" id="codesign--ldid"></span>Podpisywanie kodu / ldid
 
 > [!TIP]
 > **`Codesign`** jest dostępny w **macOS** , a **`ldid`** można znaleźć w **iOS**

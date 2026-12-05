@@ -540,13 +540,13 @@ echo 'cp /bin/bash /tmp/bash; chmod +s /tmp/bash' > /home/user/overwrite.sh
 
 ### <span class="translation-source-anchor" id="cron-using-a-script-with-a-wildcard-wildcard-injection"></span>Cron: użycie skryptu z symbolem wieloznacznym (wstrzyknięcie przez symbol wieloznaczny)
 
-Jeśli skrypt wykonywany przez roota zawiera „**\***” wewnątrz polecenia, możesz to wykorzystać, aby wywołać nieoczekiwane skutki (np. eskalację uprawnień). Przykład:
+Jeśli skrypt uruchamiany przez roota zawiera „\*” wewnątrz polecenia, możesz to wykorzystać, by wywołać nieoczekiwane skutki (np. eskalację uprawnień). Przykład:
 
 ```bash
 rsync -a *.sh rsync://host.back/src/rbd #You can create a file called "-e sh myscript.sh" so the script will execute our script
 ```
 
-**Jeśli symbol wieloznaczny jest poprzedzony ścieżką, taką jak** _**/some/path/\***_ **, nie jest podatny na atak (nawet** _**./\***_ **też nie).**
+**Jeśli przed symbolem wieloznacznym znajduje się ścieżka, na przykład** _**/some/path/\***_ **, nie jest podatny (nawet** _./\*_ **nie jest).**
 
 Więcej sposobów wykorzystania symboli wieloznacznych znajdziesz na następującej stronie:
 
@@ -1981,7 +1981,7 @@ Pliki te wpływają na to, kto może się logować i w jaki sposób:
 - **`/etc/securetty`**: ogranicza miejsca, z których root może się logować (lista dozwolonych TTY).
 - **`/etc/motd`**: baner wyświetlany po zalogowaniu (może ujawniać informacje o środowisku lub konserwacji).
 
-### PermitRootLogin
+### <span class="translation-source-anchor" id="permitrootlogin"></span>Zezwalaj na logowanie jako root
 
 Określa, czy root może logować się za pomocą SSH. Domyślną wartością w upstreamie OpenSSH jest `prohibit-password`; konfiguracja dystrybucji może ją zmienić. Możliwe wartości:
 
@@ -1998,7 +1998,7 @@ Prywatny klucz CA może być również używany **bez możliwości odczytu** prz
 
 Informacje o odrębnej ścieżce zaufania do CA dla poszczególnych kont znajdziesz w artykule [Niejednoznaczność separatora podmiotu w certyfikacie SSH](../../../network-services-pentesting/pentesting-ssh.md#ssh-certificate-principal-delimiter-confusion).
 
-### AuthorizedKeysFile
+### <span class="translation-source-anchor" id="authorizedkeysfile"></span>Plik autoryzowanych kluczy
 
 Określa pliki zawierające klucze publiczne, których można używać do uwierzytelniania użytkowników. Może zawierać tokeny takie jak `%h`, które zostaną zastąpione katalogiem domowym. **Można podać ścieżki bezwzględne** (zaczynające się od `/`) lub **ścieżki względne względem katalogu domowego użytkownika**. Na przykład:
 

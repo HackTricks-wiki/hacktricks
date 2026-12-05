@@ -413,7 +413,7 @@ Znajdź **exploit w** [**https://github.com/Dec0ne/KrbRelayUp**](https://github.
 
 Więcej informacji o przebiegu ataku znajdziesz w [https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/](https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/)<sup>[[36]](#references)</sup>
 
-## Zawsze instaluj z podwyższonymi uprawnieniami
+## AlwaysInstallElevated
 
 **Jeśli** te 2 wpisy w rejestrze są **włączone** (wartość wynosi **0x1**), użytkownicy z dowolnymi uprawnieniami mogą **instalować** (uruchamiać) pliki `*.msi` jako NT AUTHORITY\\**SYSTEM**.
 
@@ -643,7 +643,7 @@ for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executabl
 )
 ```
 
-**Sprawdzanie uprawnień do folderów zawierających pliki binarne procesów (**[**przejęcie biblioteki DLL**](dll-hijacking/index.html)**)**
+**Sprawdzanie uprawnień do folderów zawierających pliki binarne procesów (**[**przejęcie biblioteki DLL**](dll-hijacking/index.html))
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v
@@ -817,7 +817,7 @@ Do wykrywania i wykorzystania tej podatności można użyć _exploit/windows/loc
 
 Jeśli usługa działa jako **`LocalSystem`**, **`LocalService`**, **`NetworkService`** lub uprzywilejowane konto domenowe, ale **użytkownicy z niskimi uprawnieniami mogą modyfikować plik EXE usługi lub jego folder nadrzędny**, często można przejąć usługę przez **zastąpienie pliku binarnego i ponowne uruchomienie usługi**.
 
-**Sprawdź, czy możesz zmodyfikować plik binarny uruchamiany przez usługę** albo czy masz **uprawnienia do zapisu w folderze** , w którym znajduje się plik binarny ([**przejęcie biblioteki DLL**](dll-hijacking/index.html)).\
+**Sprawdź, czy możesz zmodyfikować plik binarny uruchamiany przez usługę** lub czy masz **uprawnienia do zapisu w folderze** , w którym znajduje się plik binarny ([**przejęcie bibliotek DLL**](dll-hijacking/index.html)).\
 Możesz uzyskać informacje o każdym pliku binarnym uruchamianym przez usługę za pomocą **wmic** (nie w system32), a następnie sprawdzić swoje uprawnienia za pomocą **icacls**:
 
 ```bash
@@ -1619,8 +1619,8 @@ function Get-ApplicationHost {
 
 ### SCClient / SCCM
 
-Sprawdź, czy istnieje plik `C:\Windows\CCM\SCClient.exe`.\
-Instalatory są **uruchamiane z uprawnieniami SYSTEM**, wiele z nich jest podatnych na **sideloading bibliotek DLL (informacje z** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**).**
+Sprawdź, czy istnieje `C:\Windows\CCM\SCClient.exe`.\
+Instalatory są **uruchamiane z uprawnieniami SYSTEM**, a wiele z nich jest podatnych na **ładowanie boczne bibliotek DLL (informacje z** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)).
 
 ```bash
 $result = Get-WmiObject -Namespace "root\ccm\clientSDK" -Class CCM_Application -Property * | select Name,SoftwareVersion
@@ -2554,20 +2554,20 @@ sc start newservicename
 > [!TIP]
 > Tworząc plik binarny usługi, upewnij się, że jest to prawidłowa usługa albo że plik binarny szybko wykonuje niezbędne działania, ponieważ zostanie zakończony po 20 sekundach, jeśli nie będzie prawidłową usługą.
 
-### <span class="translation-source-anchor" id="alwaysinstallelevated-1"></span>AlwaysInstallElevated
+### AlwaysInstallElevated
 
 Z procesu o wysokim poziomie integralności możesz spróbować **włączyć wpisy rejestru AlwaysInstallElevated** , a następnie **zainstalować** powłokę zwrotną za pomocą pakietu _**.msi**_ .\
 [Więcej informacji o powiązanych kluczach rejestru i sposobie instalacji pakietu _.msi_ znajdziesz tutaj.](#alwaysinstallelevated)
 
 ### <span class="translation-source-anchor" id="high--seimpersonate-privilege-to-system"></span>Wysoki poziom integralności + uprawnienie SeImpersonate do SYSTEM
 
-**Możesz** [**znaleźć kod tutaj**](seimpersonate-from-high-to-system.md).
+**Możesz** [**znaleźć tutaj kod**](seimpersonate-from-high-to-system.md).
 
 ### <span class="translation-source-anchor" id="from-sedebug--seimpersonate-to-full-token-privileges"></span>Od SeDebug + SeImpersonate do pełnych uprawnień tokenu
 
 Jeśli masz te uprawnienia tokenu (prawdopodobnie znajdziesz je w procesie o wysokim poziomie integralności), będziesz w stanie **otworzyć niemal dowolny proces** (z wyjątkiem procesów chronionych) za pomocą uprawnienia SeDebug, **skopiować token** procesu i utworzyć **dowolny proces z tym tokenem**.\
 Korzystając z tej techniki, zazwyczaj **wybiera się dowolny proces działający jako SYSTEM ze wszystkimi uprawnieniami tokenu** (_tak, można znaleźć procesy SYSTEM bez wszystkich uprawnień tokenu_).\
-**Możesz znaleźć** [**tutaj przykładowy kod wykonujący opisaną technikę**](sedebug-+-seimpersonate-copy-token.md).
+**Możesz znaleźć** [**tutaj przykład kodu realizującego proponowaną technikę**](sedebug-+-seimpersonate-copy-token.md).
 
 ### <span class="translation-source-anchor" id="named-pipes"></span>**Nazwane potoki**
 
@@ -2578,7 +2578,7 @@ Jeśli chcesz zobaczyć przykład [**przejścia z wysokiego poziomu integralnoś
 ### <span class="translation-source-anchor" id="dll-hijacking"></span>Przechwytywanie bibliotek DLL
 
 Jeśli uda ci się **przechwycić bibliotekę DLL** **ładowaną** przez **proces** działający jako **SYSTEM** , będziesz mieć możliwość wykonania dowolnego kodu z tymi uprawnieniami. Dlatego przechwytywanie bibliotek DLL również przydaje się w tego rodzaju eskalacji uprawnień, a ponadto jest znacznie **łatwiejsze do przeprowadzenia z procesu o wysokim poziomie integralności** , ponieważ ma on **uprawnienia do zapisu** w folderach używanych do ładowania bibliotek DLL.\
-**Możesz** [**dowiedzieć się więcej o przechwytywaniu bibliotek DLL tutaj**](dll-hijacking/index.html).
+**Możesz** [**dowiedzieć się więcej o przejmowaniu bibliotek DLL tutaj**](dll-hijacking/index.html).
 
 ### <span class="translation-source-anchor" id="from-administrator-or-network-service-to-system"></span>**Od Administratora lub Network Service do System**
 
@@ -2602,7 +2602,7 @@ Jeśli uda ci się **przechwycić bibliotekę DLL** **ładowaną** przez **proce
 
 [**PrivescCheck**](https://github.com/itm4n/PrivescCheck)\
 [**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- Wyszukuje błędne konfiguracje i poufne pliki (**[**sprawdź tutaj**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**). Wykryto.**\
-[**JAWS**](https://github.com/411Hall/JAWS) **-- Wyszukuje możliwe błędne konfiguracje i zbiera informacje (**[**sprawdź tutaj**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**).**\
+[**JAWS**](https://github.com/411Hall/JAWS) **-- Sprawdź możliwe błędne konfiguracje i zbierz informacje (**[**sprawdź tutaj**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)).\
 [**privesc** ](https://github.com/enjoiz/Privesc)**-- Wyszukuje błędne konfiguracje**\
 [**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- Wyodrębnia zapisane informacje o sesjach PuTTY, WinSCP, SuperPuTTY, FileZilla i RDP. Użyj parametru -Thorough lokalnie.**\
 [**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- Wyodrębnia poświadczenia z Menedżera poświadczeń. Wykryto.**\
@@ -2615,7 +2615,7 @@ Jeśli uda ci się **przechwycić bibliotekę DLL** **ładowaną** przez **proce
 **Plik wykonywalny**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- Wyszukiwanie znanych luk umożliwiających eskalację uprawnień (należy skompilować za pomocą Visual Studio) ([**wersja wstępnie skompilowana**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
-[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Przeszukuje hosta w poszukiwaniu błędnych konfiguracji (służy raczej do zbierania informacji niż do eskalacji uprawnień; należy go skompilować) **(**[**wersja wstępnie skompilowana**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
+[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Wyszukuje błędne konfiguracje na hoście (bardziej narzędzie do zbierania informacji niż eskalacji uprawnień) (wymaga kompilacji) ([**wstępnie skompilowana**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt))\
 [**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- Wyodrębnia dane uwierzytelniające z wielu programów (w serwisie GitHub dostępny jest wstępnie skompilowany plik EXE)**\
 [**SharpUP**](https://github.com/GhostPack/SharpUp) **-- Port PowerUp do C#**\
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- Wykrywa błędne konfiguracje (w serwisie GitHub dostępny jest wstępnie skompilowany plik wykonywalny). Nie jest zalecany. Działa nieprawidłowo w systemie Win10.\

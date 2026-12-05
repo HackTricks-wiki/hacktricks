@@ -263,14 +263,14 @@ Typowe segmenty ładowane przez to polecenie:
 
 - **`__PAGEZERO`:** Instruuje jądro, aby **mapowało** **adres zerowy** , tak aby nie można było go **odczytywać, zapisywać ani wykonywać z niego kodu**. Zmienne maxprot i minprot w strukturze są ustawione na zero, aby wskazać, że na tej stronie **nie ma praw do odczytu, zapisu ani wykonywania**.
   - Ta alokacja jest ważna, aby **ograniczyć podatności wynikające z dereferencji wskaźnika NULL**. Dzieje się tak, ponieważ XNU wymusza istnienie chronionej strony zerowej, dzięki czemu pierwsza strona pamięci (i tylko ona) jest niedostępna (z wyjątkiem i386). Plik binarny może spełnić to wymaganie, tworząc mały \_\_PAGEZERO (za pomocą `-pagezero_size`), który obejmuje pierwsze 4k, i udostępniając pozostałą część pamięci 32-bitowej zarówno w trybie użytkownika, jak i jądra.
-- **`__TEXT`**: Zawiera **wykonywalny** **kod** z uprawnieniami do **odczytu** i **wykonywania** (bez prawa zapisu). Typowe sekcje tego segmentu:
+- **`__TEXT`**: Zawiera **wykonywalny** **kod** z uprawnieniami do **odczytu** i **wykonywania** (bez możliwości zapisu). Typowe sekcje tego segmentu:
   - `__text`: skompilowany kod binarny
   - `__const`: dane stałe (tylko do odczytu)
   - `__[c/u/os_log]string`: stałe tekstowe C, Unicode lub dzienników os
   - `__stubs` i `__stubs_helper`: używane podczas procesu ładowania bibliotek dynamicznych
   - `__unwind_info`: dane odwijania stosu.
   - Należy pamiętać, że cała ta zawartość jest podpisana, ale oznaczona jako wykonywalna (co daje więcej możliwości wykorzystania sekcji, które niekoniecznie wymagają tego uprawnienia, takich jak sekcje przeznaczone na ciągi znaków).
-- **`__DATA`**: zawiera dane z uprawnieniami do **odczytu** i **zapisu** (bez prawa wykonywania).
+- **`__DATA`**: Zawiera dane, które można **odczytywać** i **modyfikować** (bez możliwości wykonywania).
   - `__got:` globalna tablica offsetów
   - `__nl_symbol_ptr`: wskaźnik do symbolu bez opóźnionego wiązania (wiązanie podczas ładowania)
   - `__la_symbol_ptr`: wskaźnik do symbolu z opóźnionym wiązaniem (wiązanie przy użyciu)

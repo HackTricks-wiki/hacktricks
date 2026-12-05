@@ -43,7 +43,7 @@ Opcja `-Y` włącza zaufane przekazywanie X11, a `-C` żąda kompresji przekazyw
 ssh -Y -C <user>@<ip> #-Y is less secure but faster than -X
 ```
 
-### <span class="translation-source-anchor" id="remote-port2port"></span>Port2Port zdalnie
+### <span class="translation-source-anchor" id="remote-port2port"></span>Zdalne Port2Port
 
 Otwórz nowy port na serwerze SSH --> inny port
 
@@ -327,7 +327,7 @@ python reGeorgSocksProxy.py -p 8080 -u http://upload.sensepost.net:8080/tunnel/t
 Możesz pobrać go ze strony wydań [https://github.com/jpillora/chisel](https://github.com/jpillora/chisel)\
 Chisel przesyła ruch TCP/UDP przez HTTP, korzystając z połączenia chronionego przez SSH; używaj zgodnych kompilacji klienta i serwera oraz sprawdź składnię poleceń dla wybranego wydania.<sup>[[16]](#references)</sup>
 
-### socks
+### <span class="translation-source-anchor" id="socks-1"></span>gniazda
 
 ```bash
 ./chisel server -p 8080 --reverse #Server -- Attacker

@@ -427,13 +427,13 @@ Przykłady znajdziesz na następującej stronie:
 phishing-documents.md
 {{#endref}}
 
-## Phishing MFA
+## <span class="translation-source-anchor" id="phishing-mfa"></span>Wyłudzanie danych uwierzytelniających MFA
 
 ### <span class="translation-source-anchor" id="via-proxy-mitm"></span>Przez proxy MitM
 
 Poprzedni atak jest dość sprytny, ponieważ podszywasz się pod prawdziwą witrynę i zbierasz informacje wprowadzane przez użytkownika. Niestety, jeśli użytkownik nie podał poprawnego hasła lub jeśli podszywana aplikacja jest skonfigurowana do korzystania z uwierzytelniania dwuskładnikowego, **te informacje nie pozwolą ci podszyć się pod oszukanego użytkownika**.
 
-Właśnie w takich sytuacjach przydatne są narzędzia takie jak [**evilginx2**](https://github.com/kgretzky/evilginx2)**,** [**CredSniper**](https://github.com/ustayready/CredSniper) i [**muraena**](https://github.com/muraenateam/muraena) są przydatne. To narzędzie pozwala przeprowadzić atak typu MitM. W uproszczeniu atak przebiega następująco:
+W tym miejscu przydatne są narzędzia takie jak [**evilginx2**](https://github.com/kgretzky/evilginx2), [**CredSniper**](https://github.com/ustayready/CredSniper) i [**muraena**](https://github.com/muraenateam/muraena). To narzędzie pozwala przeprowadzić atak typu MitM. W uproszczeniu atak przebiega następująco:
 
 1. Podszywasz się pod formularz **logowania** prawdziwej strony.
 2. Użytkownik **wysyła** swoje **dane uwierzytelniające** na twoją fałszywą stronę, a narzędzie przesyła je do prawdziwej witryny, **sprawdzając, czy są poprawne**.

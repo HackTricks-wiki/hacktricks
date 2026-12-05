@@ -69,7 +69,7 @@ Instrukcje x64 obejmują bogaty zestaw, zachowujący zgodność ze starszymi ins
 
 ### <span class="translation-source-anchor" id="syscalls"></span>wywołania systemowe
 
-Istnieją różne klasy wywołań systemowych; [**znajdziesz je tutaj**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h)**:**
+Istnieją różne klasy wywołań systemowych, możesz [**znaleźć je tutaj**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h):
 
 ```c
 #define SYSCALL_CLASS_NONE	0	/* Invalid */
@@ -80,7 +80,7 @@ Istnieją różne klasy wywołań systemowych; [**znajdziesz je tutaj**](https:/
 #define SYSCALL_CLASS_IPC	5	/* Mach IPC */
 ```
 
-Numery poszczególnych wywołań systemowych znajdziesz [**pod tym adresem**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)**:**
+Następnie możesz znaleźć numer każdego wywołania systemowego [**pod tym adresem URL**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master):
 
 ```c
 0	AUE_NULL	ALL	{ int nosys(void); }   { indirect syscall }

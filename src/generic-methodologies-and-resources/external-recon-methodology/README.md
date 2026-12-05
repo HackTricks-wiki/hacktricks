@@ -374,7 +374,7 @@ crt(){
 crt tesla.com
 ```
 
-- [**gau**](https://github.com/lc/gau)**:** pobiera znane adresy URL dla podanej domeny z AlienVault Open Threat Exchange, Wayback Machine i Common Crawl.
+- [**gau**](https://github.com/lc/gau): pobiera znane adresy URL z AlienVault Open Threat Exchange, Wayback Machine i Common Crawl dla dowolnej domeny.
 
 ```bash
 # Get subdomains from GAUs found URLs
@@ -474,7 +474,7 @@ aiodnsbrute -r resolvers -w wordlist.txt -vv -t 1024 domain.com
 
 Po znalezieniu subdomen za pomocą źródeł otwartych i brute force możesz wygenerować warianty znalezionych subdomen, aby spróbować znaleźć ich jeszcze więcej. Przydatnych jest kilka narzędzi:
 
-- [**dnsgen**](https://github.com/AlephNullSK/dnsgen)**:** Generuje permutacje na podstawie domen i subdomen.
+- [**dnsgen**](https://github.com/AlephNullSK/dnsgen): Generuje permutacje na podstawie domen i subdomen.
 
 ```bash
 cat subdomains.txt | dnsgen -
@@ -487,7 +487,7 @@ cat subdomains.txt | dnsgen -
 goaltdns -l subdomains.txt -w /tmp/words-permutations.txt -o /tmp/final-words-s3.txt
 ```
 
-- [**gotator**](https://github.com/Josue87/gotator)**:** Generuje permutacje na podstawie domen i subdomen. Jeśli nie wskazano pliku z permutacjami, gotator użyje własnego.
+- [**gotator**](https://github.com/Josue87/gotator): Generuje permutacje na podstawie domen i subdomen. Jeśli nie wskazano pliku z permutacjami, gotator użyje własnego.
 
 ```
 gotator -sub subdomains.txt -silent [-perm /tmp/words-permutations.txt]
@@ -508,7 +508,7 @@ cat subdomains.txt | dmut -d /tmp/words-permutations.txt -w 100 \
     --dns-errorLimit 10 --use-pb --verbose -s /tmp/resolvers-trusted.txt
 ```
 
-- [**alterx**](https://github.com/projectdiscovery/alterx)**:** Na podstawie domeny **generuje nazwy potencjalnych nowych subdomen** według wskazanych wzorców, aby spróbować odkryć kolejne subdomeny.
+- [**alterx**](https://github.com/projectdiscovery/alterx): Na podstawie domeny **generuje nazwy nowych potencjalnych subdomen** według wskazanych wzorców, aby spróbować odkryć więcej subdomen.
 
 #### <span class="translation-source-anchor" id="smart-permutations-generation"></span>Inteligentne generowanie permutacji
 
@@ -520,7 +520,7 @@ make_brute_list.sh adobe.rules adobe.brute
 puredns resolve adobe.brute --write adobe.valid
 ```
 
-- [**subzuf**](https://github.com/elceef/subzuf)**:** _subzuf_ to narzędzie fuzzujące do ataków brute force na subdomeny, połączone z niezwykle prostym, ale skutecznym algorytmem kierowanym odpowiedziami DNS. Wykorzystuje dostarczony zestaw danych wejściowych, taki jak dostosowana lista słów lub historyczne rekordy DNS/TLS, aby precyzyjnie tworzyć kolejne pasujące nazwy domen i rozwijać je dalej w pętli na podstawie informacji zebranych podczas skanowania DNS.
+- [**subzuf**](https://github.com/elceef/subzuf): _subzuf_ to narzędzie do fuzzingu subdomen metodą brute force, połączone z niezwykle prostym, ale skutecznym algorytmem kierowanym odpowiedziami DNS. Wykorzystuje dostarczony zestaw danych wejściowych, taki jak dostosowana lista słów lub historyczne rekordy DNS/TLS, aby precyzyjnie tworzyć kolejne pasujące nazwy domen i rozwijać je dalej w pętli na podstawie informacji zebranych podczas skanowania DNS.
 
 ```
 echo www | subzuf facebook.com
@@ -576,7 +576,7 @@ ffuf -w subdomains-top1million-5000.txt -u http://10.10.10.208 -H 'Origin: http:
 
 ### <span class="translation-source-anchor" id="buckets-brute-force"></span>**Brute force zasobników**
 
-Szukając **subdomen** , zwracaj uwagę, czy nie **wskazują** na jakiś rodzaj **zasobnika**, a w takim przypadku [**sprawdź uprawnienia**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
+Szukając **subdomen** , zwróć uwagę, czy nie **wskazują** na jakiegoś rodzaju **zasobnik**, a w takim przypadku [**sprawdź uprawnienia**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
 Ponadto, skoro na tym etapie znasz już wszystkie domeny objęte zakresem, spróbuj [**odgadnąć nazwy możliwych zasobników metodą brute force i sprawdzić uprawnienia**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).
 
 ### <span class="translation-source-anchor" id="monitorization"></span>**Monitorowanie**
@@ -617,7 +617,7 @@ W poprzednich krokach prawdopodobnie przeprowadziłeś już **rozpoznanie wykryt
 Pamiętaj, że będzie to **ukierunkowane na wykrywanie aplikacji internetowych**, więc należy również **przeprowadzić skanowanie podatności** i **portów** (**jeśli zezwala na to zakres** ).
 
 **Szybką metodę** wykrywania **otwartych portów** związanych z serwerami **WWW** przy użyciu [**masscan** znajdziesz tutaj](../pentesting-network/index.html#http-port-discovery).\
-Innym przydatnym narzędziem do wyszukiwania serwerów WWW jest [**httprobe**](https://github.com/tomnomnom/httprobe)**,** [**fprobe**](https://github.com/theblackturtle/fprobe) oraz [**httpx**](https://github.com/projectdiscovery/httpx). Wystarczy przekazać listę domen, a narzędzie spróbuje połączyć się z portem 80 (http) i 443 (https). Możesz też wskazać inne porty do sprawdzenia:
+Innym przydatnym narzędziem do wyszukiwania serwerów WWW jest [**httprobe**](https://github.com/tomnomnom/httprobe), [**fprobe**](https://github.com/theblackturtle/fprobe) i [**httpx**](https://github.com/projectdiscovery/httpx). Wystarczy przekazać listę domen, a narzędzie spróbuje połączyć się z portem 80 (http) i 443 (https). Możesz też wskazać inne porty do sprawdzenia:
 
 ```bash
 cat /tmp/domains.txt | httprobe #Test all domains inside the file for port 80 and 443
@@ -644,7 +644,7 @@ Potrzebne będą też listy słów zawierające **popularne słowa używane w na
 
 Następnie utwórz z tych słów **permutacje** (więcej informacji znajdziesz w sekcji [**Druga runda brute-force DNS**](#second-dns-bruteforce-round)).
 
-Na podstawie powstałych list słów możesz użyć takich narzędzi jak [**cloud_enum**](https://github.com/initstring/cloud_enum)**,** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**,** [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **lub** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
+Korzystając z uzyskanych list słów, możesz użyć takich narzędzi jak [**cloud_enum**](https://github.com/initstring/cloud_enum), [**CloudScraper**](https://github.com/jordanpotti/CloudScraper), [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **lub** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
 
 Pamiętaj, że szukając zasobów w chmurze, należy s**zukać czegoś więcej niż tylko bucketów w AWS**.
 

@@ -66,7 +66,7 @@ Na przykład połącz się za pomocą `websocat "$BROWSER_WS"` i wyślij `{"id":
 
 ### Przeglądarki, WebSockety i zasada tego samego pochodzenia <a href="#browsers-websockets-and-same-origin-policy" id="browsers-websockets-and-same-origin-policy"></a>
 
-Witryny otwarte w przeglądarce mogą wysyłać żądania WebSocket i HTTP zgodnie z modelem bezpieczeństwa przeglądarki. Konieczne jest **początkowe połączenie HTTP** , aby **uzyskać unikalny identyfikator sesji debugowania**. **Zasada tego samego pochodzenia** **uniemożliwia** witrynom nawiązanie **tego połączenia HTTP**. Aby dodatkowo zabezpieczyć się przed [**atakami polegającymi na ponownym wiązaniu DNS**](https://en.wikipedia.org/wiki/DNS_rebinding)**,** Node.js sprawdza, czy nagłówki **„Host”** połączenia zawierają **adres IP** albo dokładnie **`localhost`** .<sup>[[4]](#references)</sup>
+Witryny otwarte w przeglądarce mogą wysyłać żądania WebSocket i HTTP zgodnie z modelem bezpieczeństwa przeglądarki. Konieczne jest **początkowe połączenie HTTP** , aby **uzyskać unikalny identyfikator sesji debugowania**. **Zasada tego samego pochodzenia** **uniemożliwia** witrynom nawiązanie **tego połączenia HTTP**. Aby zwiększyć bezpieczeństwo przed [**atakami typu DNS rebinding**](https://en.wikipedia.org/wiki/DNS_rebinding), Node.js sprawdza, czy nagłówki **„Host”** połączenia zawierają dokładnie **adres IP** albo **`localhost`** .<sup>[[4]](#references)</sup>
 
 > [!TIP]
 > Ten **środek bezpieczeństwa zapobiega wykorzystaniu inspektora** do uruchomienia kodu przez **samo wysłanie żądania HTTP** (co można zrobić, wykorzystując podatność SSRF).<sup>[[4]](#references)</sup>

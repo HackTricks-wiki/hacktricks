@@ -26,7 +26,7 @@ Ta ścieżka w rejestrze zawiera konfiguracje i zasady stosowane przez AppLocker
 
 - `HKLM\Software\Policies\Microsoft\Windows\SrpV2`
 
-### <span class="translation-source-anchor" id="bypass"></span>Obejście
+### <span class="translation-source-anchor" id="bypass"></span>Obejście zabezpieczeń
 
 - Przydatne **foldery z prawem zapisu** do obejścia zasad AppLocker: jeśli AppLocker zezwala na uruchamianie dowolnych plików w lokalizacji `C:\Windows\System32` lub `C:\Windows`, istnieją **foldery z prawem zapisu** , których można użyć, aby **obejść te zasady**.
 
@@ -71,7 +71,7 @@ LSA może zapisywać na dysku niektóre dane uwierzytelniające:
 
 To baza danych usługi Active Directory. Występuje wyłącznie na kontrolerach domeny.
 
-## Defender
+## <span class="translation-source-anchor" id="defender"></span>Obrońca
 
 [**Microsoft Defender**](https://en.wikipedia.org/wiki/Microsoft_Defender) to program antywirusowy dostępny w systemach Windows 10 i Windows 11 oraz w wersjach systemu Windows Server. **Blokuje** popularne narzędzia do testów penetracyjnych, takie jak **`WinPEAS`**. Istnieją jednak sposoby na **obejście tych zabezpieczeń**.
 
@@ -156,7 +156,7 @@ Hasła gMSA są przechowywane we właściwości LDAP _**msDS-ManagedPassword**_ 
 
 ![Przekazywanie uwierzytelniania NTLM w celu pobrania hasła gMSA](../../images/asd1.png)<sup>[[1]](#references)</sup>
 
-Hasło można odczytać za pomocą [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader)**:**<sup>[[2]](#references)</sup>
+Możesz odczytać to hasło za pomocą [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader):<sup>[[2]](#references)</sup>
 
 ```
 /GMSAPasswordReader --AccountName jkohler

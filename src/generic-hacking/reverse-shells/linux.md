@@ -6,7 +6,7 @@ Jeśli masz pytania dotyczące którejkolwiek z tych powłok, możesz sprawdzić
 
 ## <span class="translation-source-anchor" id="full-tty"></span>Pełny TTY
 
-**Po uzyskaniu powłoki zwrotnej**[ **przeczytaj tę stronę, aby uzyskać pełny TTY**](full-ttys.md).
+**Gdy uzyskasz odwrotną powłokę**[ **przeczytaj tę stronę, aby uzyskać pełny TTY**](full-ttys.md).
 
 Podstawowe ładunki powłoki zwrotnej zebrane poniżej są również opisane w ściągawkach HighOn.Coffee i PayloadsAllTheThings; przed wyborem sprawdź, czy interpreter i narzędzia są dostępne w systemie docelowym.<sup>[[1]](#references)[[4]](#references)</sup>
 

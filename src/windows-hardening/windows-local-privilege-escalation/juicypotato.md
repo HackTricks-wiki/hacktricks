@@ -21,7 +21,7 @@ _Słodzona wersja_ [_RottenPotatoNG_](https://github.com/breenmachine/RottenPota
 
 ### Podsumowanie <a href="#summary" id="summary"></a>
 
-[**Z pliku Readme projektu JuicyPotato**](https://github.com/ohpe/juicy-potato/blob/master/README.md)**:**<sup>[[1]](#references)</sup>
+[**Z pliku Readme dotyczącego Juicy Potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md):<sup>[[1]](#references)</sup>
 
 [RottenPotatoNG](https://github.com/breenmachine/RottenPotatoNG) i jego [warianty](https://github.com/decoder-it/lonelypotato) wykorzystują łańcuch eskalacji uprawnień oparty na [`BITS`](<https://msdn.microsoft.com/en-us/library/windows/desktop/bb968799(v=vs.85).aspx>) [usłudze](https://github.com/breenmachine/RottenPotatoNG/blob/4eefb0dd89decb9763f2bf52c7a067440a9ec1f0/RottenPotatoEXE/MSFRottenPotato/MSFRottenPotato.cpp#L126) z nasłuchującym na porcie `127.0.0.1:6666` listenerem MiTM, gdy masz uprawnienie `SeImpersonate` lub `SeAssignPrimaryToken`. Podczas analizy kompilacji systemu Windows znaleźliśmy konfigurację, w której `BITS` było celowo wyłączone, a port `6666` był zajęty.
 
@@ -75,7 +75,7 @@ Optional args:
 
 ### Podsumowanie <a href="#final-thoughts" id="final-thoughts"></a>
 
-[**z pliku Readme projektu juicy-potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts)**:**<sup>[[1]](#references)</sup>
+[**Z pliku Readme juicy-potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts):<sup>[[1]](#references)</sup>
 
 Jeśli użytkownik ma uprawnienie `SeImpersonate` lub `SeAssignPrimaryToken`, uzyskujesz uprawnienia **SYSTEM**.
 

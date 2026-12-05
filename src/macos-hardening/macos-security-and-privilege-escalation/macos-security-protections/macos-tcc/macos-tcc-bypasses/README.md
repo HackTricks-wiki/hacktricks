@@ -546,7 +546,7 @@ Czasami pliki przechowują poufne informacje, takie jak adresy e-mail, numery te
 
 ## <span class="translation-source-anchor" id="synthetic-clicks"></span>Kliknięcia programowe
 
-To już nie działa, ale [**kiedyś działało**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1)**:**
+To już nie działa, ale [**kiedyś działało**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1):
 
 <figure><img src="../../../../../images/image (29).png" alt=""><figcaption></figcaption></figure>
 

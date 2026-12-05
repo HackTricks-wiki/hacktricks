@@ -65,7 +65,7 @@ Oprócz tych informacji do odszyfrowania baz danych potrzebne są jeszcze:<sup>[
 - **Klucze główne DPAPI**: można je znaleźć w `\Users\<username>\AppData\Roaming\Microsoft\Protect`
 - **Nazwa użytkownika** i **hasło** użytkownika systemu Windows
 
-Następnie możesz użyć narzędzia [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html)**:**
+Następnie możesz użyć narzędzia [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html):
 
 ![Google Drive - Dropbox: Następnie możesz użyć narzędzia DataProtectionDecryptor](<../../../images/image (443).png>)
 

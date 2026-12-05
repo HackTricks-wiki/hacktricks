@@ -90,7 +90,7 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 >
 > Pozostałe punkty końcowe API można znaleźć w kodzie źródłowym [**SecKeyChain.h**](https://opensource.apple.com/source/libsecurity_keychain/libsecurity_keychain-55017/lib/SecKeychain.h.auto.html).
 
-Listę i **informacje** o każdym wpisie pęku kluczy można uzyskać za pomocą **Security Framework** albo sprawdzić otwartoźródłowe narzędzie CLI firmy Apple [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Przykłady użycia API:<sup>[[1]](#references)</sup>
+Wyświetl i pobierz **informacje** o każdym wpisie w pęku kluczy za pomocą **Security Framework** lub sprawdź też otwartoźródłowe narzędzie CLI Apple'a [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Kilka przykładów API:<sup>[[1]](#references)</sup>
 
 - API **`SecItemCopyMatching`** udostępnia informacje o każdym wpisie. Podczas korzystania z niego można ustawić następujące atrybuty:
   - **`kSecReturnData`**: jeśli ma wartość true, API spróbuje odszyfrować dane (ustaw wartość false, aby uniknąć potencjalnych wyskakujących okienek).
@@ -117,7 +117,7 @@ Oto **wymagania** , które trzeba spełnić, aby **wyeksportować sekret bez wy�
 
 - Jeśli na liście znajduje się **co najmniej jedna zaufana aplikacja** :
   - Wymagane są odpowiednie **uprawnienia** (**`Nil`** albo **przynależność** do listy dozwolonych aplikacji uprawnionych do dostępu do informacji o sekrecie).
-  - Podpis kodu musi być zgodny z **PartitionID**
+  - Podpis kodu musi odpowiadać wartości **PartitionID**
   - Podpis kodu musi być zgodny z podpisem jednej **zaufanej aplikacji** (lub aplikacja musi należeć do właściwej grupy KeychainAccessGroup)
 - Jeśli **wszystkie aplikacje są zaufane**:
   - Potrzebne są odpowiednie **uprawnienia**
