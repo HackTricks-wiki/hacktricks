@@ -885,7 +885,7 @@ Es fundamental comprender cómo se puede explotar el contexto de nombres de conf
 
 El contenedor Sites del NC de configuración incluye información sobre los sitios de todos los equipos unidos al dominio dentro del bosque de AD. Si operan con privilegios de SYSTEM en cualquier DC, los atacantes pueden vincular GPO a los sitios del DC raíz. Esta acción puede comprometer el dominio raíz al manipular las directivas aplicadas a esos sitios.
 
-Para obtener información detallada, se puede consultar la investigación sobre [Cómo eludir el filtrado de SID](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup>
+Para obtener información detallada, se puede consultar la investigación sobre [Cómo eludir el filtrado de SID](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup> Para ver un flujo de trabajo práctico para vincular sitios desde un controlador de dominio secundario, consulta [la vinculación de GPO de sitios entre dominios](acl-persistence-abuse/#cross-domain-site-gpo-linking-from-a-child-dc).
 
 **Comprometer cualquier gMSA del bosque**
 
@@ -1106,3 +1106,4 @@ Si quieres detectar técnicas comunes de AD, **no te bases únicamente en artefa
 - [18] [Código fuente del módulo pre2k de NetExec](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
 - [19] [ADSchema de Microsoft: atributo msDS-GroupMSAMembership](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
 - [20] [0xdf - Pirata de HTB](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+{{#include ../../banners/hacktricks-training.md}}
