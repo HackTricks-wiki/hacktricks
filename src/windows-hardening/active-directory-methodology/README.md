@@ -885,7 +885,7 @@ sid-history-injection.md
 
 Configuration NC के Sites कंटेनर में AD फ़ॉरेस्ट के भीतर डोमेन से जुड़े सभी कंप्यूटरों की साइटों की जानकारी होती है। किसी भी DC पर SYSTEM विशेषाधिकारों के साथ काम करके, हमलावर GPO को रूट DC साइटों से लिंक कर सकते हैं। इस कार्रवाई से इन साइटों पर लागू नीतियों में हेरफेर करके संभावित रूप से रूट डोमेन से छेड़छाड़ की जा सकती है।
 
-गहन जानकारी के लिए, [SID फ़िल्टरिंग को बायपास करना](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4) विषयक शोध देखा जा सकता है।<sup>[[12]](#references)</sup>
+गहन जानकारी के लिए, [SID फ़िल्टरिंग को बायपास करना](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4) पर शोध देखा जा सकता है।<sup>[[12]](#references)</sup> चाइल्ड DC से साइट-लिंकिंग की व्यावहारिक प्रक्रिया के लिए, [क्रॉस-डोमेन साइट GPO लिंकिंग](acl-persistence-abuse/#cross-domain-site-gpo-linking-from-a-child-dc) देखें।
 
 **फ़ॉरेस्ट के किसी भी gMSA से छेड़छाड़ करें**
 
@@ -1105,4 +1105,5 @@ ldap-signing-and-channel-binding.md
 - [17] [आस्तीन में एक ACE: Active Directory DACL बैकडोर डिज़ाइन करना](https://specterops.io/assets/resources/an_ace_up_the_sleeve.pdf)
 - [18] [NetExec pre2k मॉड्यूल का स्रोत](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
 - [19] [Microsoft ADSchema - msDS-GroupMSAMembership एट्रिब्यूट](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
-- [20] [0xdf - HTB समुद्री डाकू](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+- [20] [0xdf - HTB Pirate](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+{{#include ../../banners/hacktricks-training.md}}

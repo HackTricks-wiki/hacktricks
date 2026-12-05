@@ -323,6 +323,22 @@ OUned का एम्बेडेड Scapy LDAP सर्वर वास्त
 
 `gPCFileSysPath` या `gPLink` में बदलावों का GPO संस्करण में हुए बदलावों और नए Immediate/Scheduled Task XML से मिलान करें। अनपेक्षित नामकरण संदर्भों के लिंक, स्वीकृत DC/SYSVOL समूह से बाहर के UNC होस्ट, मशीन-खाता नामों को दूसरी ओर भेजने वाले DNS रिकॉर्ड, असामान्य मशीन खातों के LDAP/CIFS सेवा टिकटों, और RC4 सक्षम करने वाले `msDS-SupportedEncryptionTypes` बदलावों की जाँच करें।<sup>[[15]](#references)</sup>
 
+### <span class="translation-source-anchor" id="cross-domain-site-gpo-linking-from-a-child-dc"></span>चाइल्ड DC से क्रॉस-डोमेन साइट GPO लिंक करना
+
+AD साइट ऑब्जेक्ट फ़ॉरेस्ट-व्यापी Configuration naming context में रहते हैं, किसी डोमेन OU में नहीं। यदि आपके पास **राइटेबल चाइल्ड-डोमेन DC पर SYSTEM** का नियंत्रण है, तो आप उस DC की स्थानीय Configuration प्रतिकृति के माध्यम से किसी साइट का `gPLink` लिख सकते हैं। इसके बाद चाइल्ड डोमेन में होस्ट किया गया GPO, उस साइट में मौजूद अन्य डोमेन के कंप्यूटरों तक पहुँच सकता है, जिनमें रूट-डोमेन DC भी शामिल है। यह ट्रस्ट के पार SID इंजेक्ट करने पर निर्भर नहीं करता। यह साइट पर प्रत्यायोजित `WriteGPLink` ACE होने से अलग है: केवल चाइल्ड-डोमेन एडमिन टोकन आवश्यक सुरक्षा संदर्भ नहीं है।<sup>[[19]](#references)[[20]](#references)</sup>
+
+`Get-ADDomainController -Filter * -Server root.example | Select-Object HostName,Site` से लक्ष्य DC की साइट पहचानें।<sup>[[23]](#references)</sup> चाइल्ड-डोमेन GPO तैयार करें, जिसमें **कंप्यूटर-साइड** कार्रवाई हो, जैसे [ऊपर](#abuse-gpo---new-gpoimmediatetask) बताई गई Immediate Task। GroupPolicyBackdoor कंप्यूटर-नाम फ़िल्टर के साथ कोई टास्क इंजेक्ट कर सकता है, जिससे साइट में केवल चुने हुए होस्ट ही इसे चलाएँ।<sup>[[20]](#references)[[22]](#references)</sup> पुष्टि करें कि लक्ष्य कंप्यूटर के पास चाइल्ड-डोमेन GPO पर **Read** और **Apply Group Policy** अनुमतियाँ हैं और वह LDAP तथा SMB के माध्यम से इसके GPC/GPT तक पहुँच सकता है।<sup>[[20]](#references)[[24]](#references)</sup>
+
+SYSTEM के रूप में चल रहे शेल से **चाइल्ड DC पर**, `-Server` के साथ `New-GPLink` को उसी DC की ओर निर्देशित करें। इस ओवरराइड के बिना, cmdlet किसी दूसरे DC से संपर्क कर सकता है, जहाँ चाइल्ड DC की स्थानीय SYSTEM SID के पास साइट पर लिखने का कोई अधिकार नहीं होता। `-Domain` निर्दिष्ट करें, ताकि cmdlet चाइल्ड डोमेन में GPO का पता लगा सके।<sup>[[19]](#references)[[21]](#references)</sup>
+
+```powershell
+$siteDN = 'CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=root,DC=example'
+New-GPLink -Name 'Controlled-Child-GPO' -Target $siteDN -Domain child.root.example -Server child-dc.child.root.example
+Get-ADObject -Identity $siteDN -Server child-dc.child.root.example -Properties gPLink | Select-Object -ExpandProperty gPLink
+```
+
+Configuration-पार्टिशन प्रतिकृति और नीति रीफ़्रेश होने तक प्रतीक्षा करें, फिर केवल `gPLink` मान नहीं, बल्कि **लक्ष्य DC पर परिणामी नीति** सत्यापित करें। यह मार्ग विफल हो जाता है यदि लक्ष्य चाइल्ड-डोमेन GPO तक पहुँच नहीं सकता या उसे फ़िल्टर कर दिया जाता है। ट्रस्ट-बाउंड्री के संदर्भ के लिए, [फ़ॉरेस्ट प्रिविलेज एस्केलेशन](../#exploit-writeable-configuration-nc) देखें।<sup>[[19]](#references)[[20]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="writegplink--unc-path-hijacking-arp-spoofing"></span>WriteGPLink + UNC पथ हाइजैकिंग (ARP स्पूफ़िंग)
 
 किसी OU/डोमेन पर `WriteGPLink` होने से आप लक्ष्य कंटेनर की `gPLink` विशेषता में बदलाव करके, GPO को स्वयं संपादित किए बिना **मौजूदा GPO को लागू करने के लिए बाध्य** कर सकते हैं। यह तब दिलचस्प हो जाता है जब लिंक किया गया GPO पहले से ही **UNC पथों** (`\\HOST\share\...`) के ज़रिए दूरस्थ सामग्री का संदर्भ देता है, क्योंकि प्रमाणित उपयोगकर्ता **SYSVOL** पढ़ सकते हैं और ऑफ़लाइन पुनः उपयोग योग्य नीतियाँ खोज सकते हैं।<sup>[[11]](#references)</sup>
@@ -469,3 +485,10 @@ Notes:
 - [16] [Synacktiv GPOddity](https://github.com/synacktiv/GPOddity)
 - [17] [Synacktiv OUned](https://github.com/synacktiv/OUned)
 - [18] [HTB: हरक्यूलिस — OU मूवमेंट और इनहेरिटेड ACL का दुरुपयोग](https://0xdf.gitlab.io/2026/09/21/htb-hercules.html)
+- [19] [डोमेन के बीच सुरक्षा सीमा के रूप में SID फ़िल्टर? (भाग 4) - साइट पर GPO हमला](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4)
+- [20] [साइट अनसीन: Active Directory साइटों की गणना और उन पर हमला](https://www.synacktiv.com/en/publications/site-unseen-enumerating-and-attacking-active-directory-sites)
+- [21] [New-GPLink - Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/grouppolicy/new-gplink?view=windowsserver2025-ps)
+- [22] [GroupPolicyBackdoor](https://github.com/synacktiv/GroupPolicyBackdoor)
+- [23] [Get-ADDomainController - Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-addomaincontroller?view=windowsserver2025-ps)
+- [24] [Windows में Group Policy का दायरा - Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-scope)
+{{#include ../../../banners/hacktricks-training.md}}
