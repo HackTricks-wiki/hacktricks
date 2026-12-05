@@ -27,7 +27,7 @@
 - Editor execution (VSIX, MSBuild) → `src/desktop-application-security/`; Electron webview escapes stay Electron; OS plugin/DLL hijacking stays Windows.
 - Electron renderer/IPC → `src/desktop-application-security/electron-desktop-apps/README.md` and siblings; updater/local ASAR-snapshot separate; OS injection stays with OS; 80/443 is client pivot.
 - VM guest surfaces → `src/binary-exploitation/vm-escape-and-hypervisor-exploitation.md` (QEMU/KVM, VirtualBox, VMware); Slirp allocator stays in `libc-heap/`, listed with guest-to-host cases.
-- SOAP/REST → `src/pentesting-web/web-api-pentesting.md`; GraphQL → `src/pentesting-web/graphql.md` beneath it in SUMMARY; 80/443 links both. Cloud owns provider APIs.
+- Web APIs → `src/pentesting-web/web-api-pentesting.md`; Swagger UI/OpenAPI and .NET WSDL client proxy are separate children; GraphQL/Firebase siblings. 80/443 links directly; Cloud owns provider APIs.
 - Firebase RTDB rules/REST → `src/pentesting-web/firebase-realtime-database.md` under Web APIs; buckets stay Cloud; legacy URLs redirect.
 - Go `ServeMux` `CONNECT` path mismatch → `src/pentesting-web/403-and-401-bypasses.md#go-nethttp-servemux-connect-path-canonicalization`; 80/443 and TiDB link there.
 - RDPexec → `src/network-services-pentesting/pentesting-rdp.md#remote-command-execution-with-an-authenticated-rdp-session`; Windows Lateral Movement links directly there, avoiding a procedure-free stub.
