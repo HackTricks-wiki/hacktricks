@@ -66,7 +66,7 @@ PAGE_WS=$(curl -s http://127.0.0.1:9222/json/list | jq -r '[.[] | select(.type==
 
 ### ブラウザー、WebSocket、同一オリジンポリシー <a href="#browsers-websockets-and-same-origin-policy" id="browsers-websockets-and-same-origin-policy"></a>
 
-Webブラウザーで開いたWebサイトは、ブラウザーのセキュリティモデルに従ってWebSocketおよびHTTPリクエストを送信できます。**一意のデバッグセッションIDを取得する**には、**最初のHTTP接続**が必要です。**同一オリジンポリシー**により、Webサイトが**このHTTP接続**を行うことは**防がれます**。追加のセキュリティ対策として[**DNSリバインディング攻撃**](https://en.wikipedia.org/wiki/DNS_rebinding)**、** Node.jsは接続の **「Host」ヘッダー**が**IPアドレス**を指定しているか、または 厳密に **`localhost`** が指定されているかを検証します。<sup>[[4]](#references)</sup>
+Webブラウザーで開いたWebサイトは、ブラウザーのセキュリティモデルに従ってWebSocketおよびHTTPリクエストを送信できます。**一意のデバッグセッションIDを取得する**には、**最初のHTTP接続**が必要です。**同一オリジンポリシー**により、Webサイトが**このHTTP接続**を行うことは**防がれます**。[**DNSリバインディング攻撃**](https://en.wikipedia.org/wiki/DNS_rebinding)に対するセキュリティをさらに強化するため、Node.jsは、接続の **「Host」ヘッダー**に**IPアドレス**または **`localhost`** が正確に指定されていることを検証します。<sup>[[4]](#references)</sup>
 
 > [!TIP]
 > この**セキュリティ対策により、インスペクターを悪用して**、**HTTPリクエストを送信するだけで**コードを実行することを防ぎます（SSRFの脆弱性を悪用すれば可能です）。<sup>[[4]](#references)</sup>

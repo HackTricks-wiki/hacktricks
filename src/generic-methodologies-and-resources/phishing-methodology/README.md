@@ -4,7 +4,7 @@
 
 ## <span class="translation-source-anchor" id="methodology"></span>手法
 
-1. 被害者を調査する
+1. 被害者の偵察
    1. **被害者のドメイン**を選択する。
    2. 基本的なWeb列挙を行い、被害者が使用している**ログインポータルを検索**し、どれを**なりすます**か**決定**する。
    3. **OSINT**を使って**メールアドレスを見つける**。
@@ -433,7 +433,7 @@ phishing-documents.md
 
 前述の攻撃は、本物のウェブサイトを装い、ユーザーが入力した情報を収集するという、非常に巧妙なものです。ただし、ユーザーが正しいパスワードを入力しなかった場合や、偽装したアプリケーションで2FAが設定されている場合、**この情報だけでは、だまされたユーザーになりすますことはできません**]。
 
-このような場合に、[**evilginx2**](https://github.com/kgretzky/evilginx2)**、** [**CredSniper**](https://github.com/ustayready/CredSniper)、[**muraena**](https://github.com/muraenateam/muraena)などのツールが役立ちます。これらのツールを使うと、MitM型の攻撃を仕掛けることができます。基本的な攻撃の流れは次のとおりです：
+[**evilginx2**](https://github.com/kgretzky/evilginx2)のようなツールが役立ちます。[**CredSniper**](https://github.com/ustayready/CredSniper)や[**muraena**](https://github.com/muraenateam/muraena)が役立ちます。これらのツールを使うと、MitM型の攻撃を仕掛けることができます。基本的な攻撃の流れは次のとおりです：
 
 1. 本物のウェブページのログインフォームを**偽装します** ]。
 2. ユーザーが**認証情報**を偽のページに**送信**すると、ツールはそれを本物のウェブページに送り、**認証情報が有効かどうかを確認します**。

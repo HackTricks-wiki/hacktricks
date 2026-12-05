@@ -434,7 +434,7 @@ writable-sys-path-dll-hijacking-privesc.md
 
 ### <span class="translation-source-anchor" id="example"></span>例
 
-悪用可能な状況が見つかった場合、悪用を成功させるうえで特に重要なのは、**実行ファイルがそのDLLからインポートするすべての関数を、少なくともエクスポートするDLLを作成すること**です。なお、DLLハイジャックは、[中整合性レベルから高整合性レベルへ**昇格する（UACをバイパスする）**](../../authentication-credentials-uac-and-efs/index.html#uac)場合や から[ **高整合性からSYSTEMへ**](../index.html#from-high-integrity-to-system)。 実行を目的とするDLLハイジャックに焦点を当てたこの調査記事には、**有効なDLLの作成方法**の例があります： [**https://www.wietzebeukema.nl/blog/hijacking-dlls-in-windows**](https://www.wietzebeukema.nl/blog/hijacking-dlls-in-windows)**.**\
+悪用可能な状況が見つかった場合、悪用を成功させるうえで特に重要なのは、**実行ファイルがそのDLLからインポートするすべての関数を、少なくともエクスポートするDLLを作成すること**です。なお、DLL ハイジャックは、[中整合性レベルから高整合性レベルへ **（UAC をバイパスして）**](../../authentication-credentials-uac-and-efs/index.html#uac)、または[ **高整合性レベルから SYSTEM へ**](../index.html#from-high-integrity-to-system)権限を昇格する際に役立つことに注意してください。有効な DLL の**作成方法**の例は、実行を目的とした DLL ハイジャックに焦点を当てたこちらの DLL ハイジャックの解説で確認できます：[**https://www.wietzebeukema.nl/blog/hijacking-dlls-in-windows**](https://www.wietzebeukema.nl/blog/hijacking-dlls-in-windows)。\
 さらに、**次のセクション**では、**基本的なDLLコード**がいくつか紹介されています。**テンプレート**として使ったり、**不要な関数をエクスポートするDLL**を作成したりする際に役立つでしょう。
 
 ## <span class="translation-source-anchor" id="creating-and-compiling-dlls"></span>**DLLの作成とコンパイル**

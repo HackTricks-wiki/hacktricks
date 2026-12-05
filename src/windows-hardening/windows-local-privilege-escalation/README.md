@@ -413,7 +413,7 @@ Veeam Backup & Replication と Cloud Connect は、コアバックアップサ�
 
 攻撃の流れについて詳しくは、[https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/](https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/)<sup>[[36]](#references)</sup>を確認してください
 
-## AlwaysInstallElevated
+## 常に昇格インストール
 
 これら2つのレジスタが**有効**（値が**0x1**）**の場合**、任意の権限のユーザーが**インストール** （実行）できる `*.msi` ファイルは、NT AUTHORITY\\**SYSTEM** として実行されます。
 
@@ -441,7 +441,7 @@ Write-UserAddMSI
 
 作成したバイナリを実行するだけで、権限を昇格できます。
 
-### MSI Wrapper
+### <span class="translation-source-anchor" id="msi-wrapper"></span>MSIラッパー
 
 このツールを使って MSI ラッパーを作成する方法については、このチュートリアルをお読みください。**ただ** **コマンドライン**を**実行**したいだけなら、「**.bat**」ファイルをラップすることもできます。
 
@@ -643,7 +643,7 @@ for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executabl
 )
 ```
 
-**プロセスのバイナリが置かれたフォルダーのアクセス許可を確認する（**[**DLLハイジャック**](dll-hijacking/index.html)**）**
+**プロセスのバイナリがあるフォルダーのアクセス許可を確認（**[**DLL ハイジャック**](dll-hijacking/index.html)）
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v
@@ -817,7 +817,7 @@ net stop [service name] && net start [service name]
 
 サービスが **`LocalSystem`**、**`LocalService`**、**`NetworkService`**、または特権を持つドメインアカウントとして実行されている一方で、**低権限ユーザーがサービスのEXEまたはその親フォルダーを変更できる場合**、サービスは多くの場合、**バイナリを置き換えてサービスを再起動する**ことで乗っ取ることができます。
 
-**サービスによって実行されるバイナリを変更できるか**、またはバイナリがあるフォルダーへの**書き込み権限**があるかを確認します （[**DLLハイジャック**](dll-hijacking/index.html)）.\
+**サービスによって実行されるバイナリを変更できるか**、またはバイナリが配置されている**フォルダーへの書き込み権限**があるかを確認します（[**DLLハイジャック**](dll-hijacking/index.html)）。\
 **wmic**（system32にはありません）を使うと、サービスによって実行されるすべてのバイナリを取得できます。また、**icacls**でアクセス許可を確認できます。
 
 ```bash
@@ -1619,8 +1619,8 @@ function Get-ApplicationHost {
 
 ### SCClient / SCCM
 
-`C:\Windows\CCM\SCClient.exe`が存在するか確認してください。\
-インストーラーは**SYSTEM権限で実行され**、多くは**DLLサイドローディングの脆弱性を抱えています（情報の出典：** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**）。**
+`C:\Windows\CCM\SCClient.exe`が存在するか確認します。\
+インストーラーは**SYSTEM権限で**実行され、多くは**DLLサイドローディングに対して脆弱です（情報元：** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)）。
 
 ```bash
 $result = Get-WmiObject -Namespace "root\ccm\clientSDK" -Class CCM_Application -Property * | select Name,SoftwareVersion
@@ -2554,20 +2554,20 @@ sc start newservicename
 > [!TIP]
 > サービスバイナリを作成する際は、有効なサービスであること、または必要な処理を素早く実行することを確認してください。有効なサービスでない場合、20秒で終了させられます。
 
-### AlwaysInstallElevated
+### <span class="translation-source-anchor" id="alwaysinstallelevated-1"></span>AlwaysInstallElevated
 
 High Integrityのプロセスから、**AlwaysInstallElevatedのレジストリエントリを有効にし**、_**.msi**_ ラッパーを使ってリバースシェルを**インストール**できます。\
 [関連するレジストリキーと、_.msi_ パッケージのインストール方法について詳しくはこちら。](#alwaysinstallelevated)
 
 ### <span class="translation-source-anchor" id="high--seimpersonate-privilege-to-system"></span>High IntegrityとSeImpersonate権限からSystemへ
 
-**コードは** [**こちらで確認できます**](seimpersonate-from-high-to-system.md)。
+**コードはこちらで** [**確認できます**](seimpersonate-from-high-to-system.md)。
 
 ### <span class="translation-source-anchor" id="from-sedebug--seimpersonate-to-full-token-privileges"></span>SeDebug + SeImpersonateから完全なトークン権限へ
 
 これらのトークン権限があれば（おそらく、すでにHigh Integrityで動作しているプロセスで見つかるでしょう）、SeDebug権限を使って（保護されたプロセスを除く）**ほぼすべてのプロセスを開き**、プロセスの**トークンを複製し**、そのトークンを使って**任意のプロセスを作成**できます。\
 この手法では通常、**すべてのトークン権限を持つSYSTEM実行中のプロセスを選択します**（_はい、すべてのトークン権限を持たないSYSTEMプロセスも見つかります_）。\
-**この手法を実行するコードの** [**例はこちらで確認できます**](sedebug-+-seimpersonate-copy-token.md)。
+**提案された手法を実行するコード例は** [**こちらで確認できます**](sedebug-+-seimpersonate-copy-token.md)。
 
 ### <span class="translation-source-anchor" id="named-pipes"></span>**名前付きパイプ**
 
@@ -2578,7 +2578,7 @@ High Integrityのプロセスから、**AlwaysInstallElevatedのレジストリ�
 ### <span class="translation-source-anchor" id="dll-hijacking"></span>DLL ハイジャック
 
 **プロセス**が**SYSTEM**として実行中に、そのプロセスによって**読み込まれる** DLL を**ハイジャック**できれば、その権限で任意のコードを実行できます。したがって、DLL ハイジャックもこの種の権限昇格に有効です。さらに、高い整合性レベルのプロセスからは、DLL の読み込みに使われるフォルダーへの**書き込み権限**があるため、はるかに**簡単に実行できます**。\
-**DLL ハイジャックについては** [**こちらで詳しく確認できます**](dll-hijacking/index.html)。
+**できます** [**Dll hijackingについて詳しくはこちらをご覧ください**](dll-hijacking/index.html)。
 
 ### <span class="translation-source-anchor" id="from-administrator-or-network-service-to-system"></span>**Administrator または Network Service から System へ**
 
@@ -2602,7 +2602,7 @@ High Integrityのプロセスから、**AlwaysInstallElevatedのレジストリ�
 
 [**PrivescCheck**](https://github.com/itm4n/PrivescCheck)\
 [**PowerSploit-Privesc（PowerUP）**](https://github.com/PowerShellMafia/PowerSploit) **-- 設定ミスや機密ファイルを確認します（**[**こちらを確認**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**）。検出済み。**\
-[**JAWS**](https://github.com/411Hall/JAWS) **-- 考えられる設定ミスを確認し、情報を収集します（**[**こちらを確認**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**）。**\
+[**JAWS**](https://github.com/411Hall/JAWS) **-- 設定ミスの可能性を確認し、情報を収集します（**[**こちらを確認**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)）。\
 [**privesc** ](https://github.com/enjoiz/Privesc)**-- 設定ミスを確認します**\
 [**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- PuTTY、WinSCP、SuperPuTTY、FileZilla、および RDP の保存済みセッション情報を抽出します。ローカルでは -Thorough を使用してください。**\
 [**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- 資格情報マネージャーから認証情報を抽出します。検出済み。**\
@@ -2615,7 +2615,7 @@ High Integrityのプロセスから、**AlwaysInstallElevatedのレジストリ�
 **実行ファイル**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- 既知の権限昇格の脆弱性を検索（Visual Studioでコンパイルする必要あり）（[**コンパイル済み**](https://github.com/carlospolop/winPE/tree/master/binaries/watson)）\
-[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- ホストを列挙して設定ミスを検索（権限昇格というより情報収集ツール）（コンパイルが必要）**（**[**コンパイル済み**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**）**\
+[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- 設定ミスを探すためにホストを列挙します（権限昇格というより情報収集ツールです）（コンパイルが必要です）（[**コンパイル済み**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)）\
 [**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- 多数のソフトウェアから認証情報を抽出（GitHubにコンパイル済みexeあり）**\
 [**SharpUP**](https://github.com/GhostPack/SharpUp) **-- PowerUpのC#移植版**\
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- 設定ミスをチェック（GitHubにコンパイル済み実行ファイルあり）。推奨しません。Win10では正常に動作しません。\

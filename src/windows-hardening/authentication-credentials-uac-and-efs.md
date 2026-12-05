@@ -61,7 +61,7 @@ C:\windows\tracing
   - たとえば、**`<FilePathCondition Path="%OSDRIVE%*\allowed*"/>`**、任意の場所に **`allowed`という名前のフォルダー**を作成すれば、許可されます。
   - 組織は、**`%System32%\WindowsPowerShell\v1.0\powershell.exe`実行可能ファイルのブロック**に重点を置きがちですが、**その他**の[**PowerShell 実行可能ファイルの場所**](https://www.powershelladmin.com/wiki/PowerShell_Executables_File_System_Locations)、たとえば`%SystemRoot%\SysWOW64\WindowsPowerShell\v1.0\powershell.exe`や`PowerShell_ISE.exe`を見落としています。
 - システムへの負荷が増大し、何も壊れないことを確かめるために多くのテストが必要となるため、**DLL の適用が有効になっていることはほとんどありません**。そのため、**DLL をバックドアとして使えば AppLocker の回避に役立ちます**。
-- [**ReflectivePick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick)または[**SharpPick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick)を使用すると、任意のプロセスで**Powershell**コードを実行し、AppLockerを回避できます。詳細はこちら：[https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode](https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode)。<sup>[[1]](#references)</sup>
+- [**ReflectivePick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick)または[**SharpPick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick)を使用すると、任意のプロセスで**Powershell**コードを実行し、AppLockerを回避できます。詳細については、こちらを確認してください：[https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode](https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode)。<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="credentials-storage"></span>認証情報の保存場所
 
@@ -186,7 +186,7 @@ KDSルートキーの漏えい後にオフラインでパスワードを導出�
 
 ![https://cube0x0.github.io/Relaying-for-gMSA/](../images/asd1.png)<sup>[[3]](#references)</sup>
 
-このパスワードは[**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader)を使って読み取れます **：**
+このパスワードは[**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader)で読み取れます：
 
 ```
 /GMSAPasswordReader --AccountName jkohler

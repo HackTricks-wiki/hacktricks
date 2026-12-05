@@ -78,7 +78,7 @@ ldid -e <binary>
 ldid -S/tmp/entl.xml <binary>
 ```
 
-### SuspiciousPackage
+### <span class="translation-source-anchor" id="suspiciouspackage"></span>疑わしいパッケージ
 
 [**SuspiciousPackage**](https://mothersruin.com/software/SuspiciousPackage/get.html)は、**.pkg**ファイル（インストーラー）を調べ、インストール前にその内容を確認するのに役立つツールです。\
 これらのインストーラーには`preinstall`および`postinstall`のBashスクリプトが含まれており、マルウェアの作成者は通常これらを悪用して、**その** **マルウェア**を**永続化**させます。
@@ -383,7 +383,7 @@ dtruss -c -p 1000 #get syscalls of PID 1000
 - KERN_KDREADTRを呼び出してバッファを読み取る
 - 各スレッドをプロセスに対応付けるには、KERN_KDTHRMAPを呼び出します。
 
-この情報を取得するには、Appleのツール **`trace`** またはカスタムツール[kDebugView (kdv)](https://newosxbook.com/tools/kdv.html)。 を使用できます
+この情報を取得するには、Appleのツール **`trace`** またはカスタムツール[kDebugView (kdv)](https://newosxbook.com/tools/kdv.html)を使用できます。
 
 **Kdebugは一度に1人のユーザーしか利用できないことに注意してください。** そのため、k-debugを利用するツールは同時に1つしか実行できません。
 

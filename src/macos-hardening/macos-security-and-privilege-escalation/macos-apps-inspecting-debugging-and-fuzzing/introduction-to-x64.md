@@ -69,7 +69,7 @@ x64命令には豊富な種類があり、以前のx86命令との互換性を�
 
 ### <span class="translation-source-anchor" id="syscalls"></span>システムコール
 
-システムコールにはさまざまなクラスがあります。[**こちらで確認できます**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h)**：**
+システムコールにはいくつかの種類があります。[**こちらで確認できます**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h):
 
 ```c
 #define SYSCALL_CLASS_NONE	0	/* Invalid */
@@ -80,7 +80,7 @@ x64命令には豊富な種類があり、以前のx86命令との互換性を�
 #define SYSCALL_CLASS_IPC	5	/* Mach IPC */
 ```
 
-次に、各システムコール番号は[**このURLで確認できます**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)**：**
+次に、各システムコール番号は[**こちらのURL**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)で確認できます:
 
 ```c
 0	AUE_NULL	ALL	{ int nosys(void); }   { indirect syscall }

@@ -84,7 +84,7 @@ csrutil enable --without debug
 - macOSのシステムプロセスの**デバッグを防止し**、システムの中核コンポーネントを不正なアクセスや改変から保護します。
 - dtraceなどの**ツールによる**システムプロセスの調査を制限し、システム動作の完全性をさらに保護します。
 
-[**この講演でSIPについて詳しく見る**](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)。<sup>[[1]](#references)</sup>
+[**この講演でSIP情報について詳しく学ぶ**](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)。<sup>[[1]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="sip-related-entitlements"></span>**SIP関連のエンタイトルメント**
 

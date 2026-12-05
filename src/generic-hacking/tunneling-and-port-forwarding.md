@@ -43,7 +43,7 @@ SSHグラフィカル接続（X）
 ssh -Y -C <user>@<ip> #-Y is less secure but faster than -X
 ```
 
-### <span class="translation-source-anchor" id="remote-port2port"></span>リモートのポート間転送
+### <span class="translation-source-anchor" id="remote-port2port"></span>リモートPort2Port
 
 SSHサーバーに新しいポートを開き、別のポートへ転送
 
@@ -57,7 +57,7 @@ ssh -R 0.0.0.0:10521:127.0.0.1:1521 user@10.0.0.1 #Local port 1521 accessible in
 ssh -R 0.0.0.0:10521:10.0.0.1:1521 user@10.0.0.1 #Remote port 1521 accessible in port 10521 from everywhere
 ```
 
-### ポート間転送
+### Port2Port
 
 ローカルポート --> 侵害されたホスト（SSH） --> Third_box:Port
 
@@ -552,7 +552,7 @@ echo y | plink.exe -l root -pw password [-P 2222] -R 9090:127.0.0.1:9090 10.11.0
 
 ## Windows netsh
 
-### <span class="translation-source-anchor" id="port2port-3"></span>Port2Port
+### Port2Port
 
 永続的な`portproxy`ルールを作成または変更する場合は、ホストで必要な権限を持つコンテキストを使用してください。以下で使用する`v4tov4`の追加、表示、削除の各形式は、Microsoftのドキュメントに記載されています。<sup>[[24]](#references)</sup>
 
@@ -672,7 +672,7 @@ ssh <user>@1.1.1.2 -C -c blowfish-cbc,arcfour -o CompressionLevel=9 -D 1080
 
 ### DNSCat2
 
-[**ここからダウンロード**](https://github.com/iagox86/dnscat2)。
+[**こちらからダウンロード**](https://github.com/iagox86/dnscat2)。
 
 Dnscat2はDNSを介して暗号化されたコマンド＆コントロールチャネルを確立します。以下のサーバーおよびクライアントのコマンドは、文書化された使用方法に従っています。<sup>[[32]](#references)</sup>
 

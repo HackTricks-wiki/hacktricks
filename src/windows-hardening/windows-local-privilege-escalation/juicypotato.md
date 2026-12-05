@@ -21,7 +21,7 @@ _少し味付けした_ [_RottenPotatoNG_](https://github.com/breenmachine/Rotte
 
 ### 概要 <a href="#summary" id="summary"></a>
 
-[**juicy-potatoのReadmeより**](https://github.com/ohpe/juicy-potato/blob/master/README.md)**:**<sup>[[1]](#references)</sup>
+[**ジューシーポテトの README**](https://github.com/ohpe/juicy-potato/blob/master/README.md)より：<sup>[[1]](#references)</sup>
 
 [RottenPotatoNG](https://github.com/breenmachine/RottenPotatoNG)とその[派生版](https://github.com/decoder-it/lonelypotato)は、次を基盤とする権限昇格チェーンを利用します。[`BITS`](<https://msdn.microsoft.com/en-us/library/windows/desktop/bb968799(v=vs.85).aspx>) [サービス](https://github.com/breenmachine/RottenPotatoNG/blob/4eefb0dd89decb9763f2bf52c7a067440a9ec1f0/RottenPotatoEXE/MSFRottenPotato/MSFRottenPotato.cpp#L126) MiTMリスナーが`127.0.0.1:6666`で動作し、`SeImpersonate`または`SeAssignPrimaryToken`権限がある場合に使用できます。Windowsビルドの調査中に、`BITS`が意図的に無効化され、ポート`6666`が使用中になっている環境を発見しました。
 
@@ -75,7 +75,7 @@ Optional args:
 
 ### 最後に<a href="#final-thoughts" id="final-thoughts"></a>
 
-[**juicy-potatoのReadmeより**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts)**：**<sup>[[1]](#references)</sup>
+[**ジューシーポテトの Readme**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts)：<sup>[[1]](#references)</sup>
 
 ユーザーに`SeImpersonate`または`SeAssignPrimaryToken`の権限があれば、あなたは**SYSTEM**です。
 

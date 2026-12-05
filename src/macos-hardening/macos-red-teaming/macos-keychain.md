@@ -90,7 +90,7 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 >
 > その他の API エンドポイントについては、[**SecKeyChain.h**](https://opensource.apple.com/source/libsecurity_keychain/libsecurity_keychain-55017/lib/SecKeychain.h.auto.html) のソースコードを参照してください。
 
-各キーチェーン項目の**情報**を一覧表示して取得するには、**Security Framework**を使用するか、Apple のオープンソース CLI ツール「 [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html)。 API の使用例をいくつか紹介します。<sup>[[1]](#references)</sup>
+各キーチェーンエントリを一覧表示し、**情報**を取得するには、**Security Framework**を使用するか、AppleのオープンソースCLIツール「 [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html)」を確認することもできます。APIの例をいくつか紹介します。<sup>[[1]](#references)</sup>
 
 - API の **`SecItemCopyMatching`** は各項目の情報を返します。また、使用時に設定できる属性がいくつかあります。
   - **`kSecReturnData`**：true の場合、データの復号を試みます（ポップアップが表示される可能性を避けるには false に設定します）。
@@ -117,7 +117,7 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 
 - 信頼されたアプリが**1 つ以上**リストにある場合：
   - 適切な**認可**が必要です（**`Nil`** であるか、シークレット情報へのアクセスを認可されたアプリのリストに**含まれている**こと）。
-  - コード署名が**PartitionID**と一致している必要があります。
+  - コード署名が**PartitionID**と一致する必要があります
   - コード署名が**信頼されたアプリ**のいずれかと一致している必要があります（または、適切な KeychainAccessGroup のメンバーであること）。
 - 次の場合：**すべてのアプリケーションが信頼されている**:
   - 適切な**認可**が必要です

@@ -18,7 +18,7 @@
 
 これは、いずれかのエントリに一致するユーザーが、`sudo`を使って任意のコマンドを任意の対象ユーザーとして実行できることを意味します（ポリシーのほかの条件に従います）。<sup>[[3]](#references)</sup>
 
-この場合、**rootになるには次を実行するだけです**：
+この場合、**rootになるには次を実行するだけです**。
 
 ```
 sudo su
@@ -279,7 +279,7 @@ docker run --rm -it --pid=host --net=host --privileged -v /:/mnt <imagename> chr
 ../../containers-namespaces/container-security/
 {{#endref}}
 
-Dockerソケットへの書き込み権限がある場合は、Dockerソケットを悪用して特権を昇格する方法について[**こちらの記事**](../../linux-basics/linux-privilege-escalation/index.html#writable-docker-socket)をお読みください。
+Dockerソケットへの書き込み権限がある場合は、[**Dockerソケットを悪用して権限を昇格する方法についてのこの記事**](../../linux-basics/linux-privilege-escalation/index.html#writable-docker-socket)をお読みください。
 
 {{#ref}}
 https://github.com/KrustyHack/docker-privilege-escalation

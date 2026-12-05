@@ -244,7 +244,7 @@ IP空間を所有する組織の名前はすでに分かっています。その
 
 [ドメインテイクオーバー](../../pentesting-web/domain-subdomain-takeover.md#domain-takeover)が可能か確認してください。企業が**あるドメインを利用している**ものの、**所有権を失っている**場合があります。（十分に安価であれば）そのドメインを登録し、企業に知らせましょう。
 
-アセット探索ですでに見つけたものとは**異なるIPアドレスを持つドメイン**が見つかった場合、（NessusまたはOpenVASを使って）**基本的な脆弱性スキャン**を実施し、**nmap/masscan/shodan**で[**ポートスキャン**](../pentesting-network/index.html#discovering-hosts-from-the-outside)も行ってください。稼働しているサービスに応じて、この書籍の中から**それらを「攻撃」するためのテクニック**を見つけられます。\
+アセット探索ですでに見つけたものとは**異なるIPアドレスを持つドメイン**が見つかった場合、（NessusまたはOpenVASを使って）**基本的な脆弱性スキャン**を実施し、**nmap/masscan/shodan**で[**ポートスキャン**](../pentesting-network/index.html#discovering-hosts-from-the-outside)も行ってください。稼働しているサービスに応じて、この本の中から**それらを「攻撃」するための手法**を見つけられます。\
 _ドメインが、クライアントの管理下にないIPアドレス上でホストされている場合があり、その場合はスコープ外です。注意してください。_
 
 ## <span class="translation-source-anchor" id="subdomains"></span>サブドメイン
@@ -374,7 +374,7 @@ crt(){
 crt tesla.com
 ```
 
-- [**gau**](https://github.com/lc/gau)**:** 指定したドメインについて、AlienVaultのOpen Threat Exchange、Wayback Machine、Common Crawlから既知のURLを取得します。
+- [**gau**](https://github.com/lc/gau)：指定したドメインについて、AlienVault の Open Threat Exchange、Wayback Machine、Common Crawl から既知の URL を取得します。
 
 ```bash
 # Get subdomains from GAUs found URLs
@@ -474,7 +474,7 @@ aiodnsbrute -r resolvers -w wordlist.txt -vv -t 1024 domain.com
 
 オープンソースの情報収集やブルートフォースでサブドメインを見つけた後、見つかったサブドメインのバリエーションを生成し、さらに多くのサブドメインを探すことができます。この目的には、次のツールが役立ちます。
 
-- [**dnsgen**](https://github.com/AlephNullSK/dnsgen)**：** ドメインとサブドメインを指定すると、組み合わせを生成します。
+- [**dnsgen**](https://github.com/AlephNullSK/dnsgen)：ドメインとサブドメインから組み合わせを生成します。
 
 ```bash
 cat subdomains.txt | dnsgen -
@@ -487,7 +487,7 @@ cat subdomains.txt | dnsgen -
 goaltdns -l subdomains.txt -w /tmp/words-permutations.txt -o /tmp/final-words-s3.txt
 ```
 
-- [**gotator**](https://github.com/Josue87/gotator)**：** ドメインとサブドメインを指定すると、組み合わせを生成します。組み合わせのファイルが指定されていない場合、gotatorは独自のファイルを使用します。
+- [**gotator**](https://github.com/Josue87/gotator)：ドメインとサブドメインから組み合わせを生成します。組み合わせファイルが指定されていない場合、gotator は独自のファイルを使用します。
 
 ```
 gotator -sub subdomains.txt -silent [-perm /tmp/words-permutations.txt]
@@ -508,7 +508,7 @@ cat subdomains.txt | dmut -d /tmp/words-permutations.txt -w 100 \
     --dns-errorLimit 10 --use-pb --verbose -s /tmp/resolvers-trusted.txt
 ```
 
-- [**alterx**](https://github.com/projectdiscovery/alterx)**：** ドメインを基に、指定されたパターンに沿って**新たなサブドメイン名の候補を生成**し、さらに多くのサブドメインの発見を試みます。
+- [**alterx**](https://github.com/projectdiscovery/alterx)：ドメインを基に、指定されたパターンに基づいて**新たなサブドメイン名を生成**し、さらに多くのサブドメインの発見を試みます。
 
 #### <span class="translation-source-anchor" id="smart-permutations-generation"></span>スマートな置換候補の生成
 
@@ -520,7 +520,7 @@ make_brute_list.sh adobe.rules adobe.brute
 puredns resolve adobe.brute --write adobe.valid
 ```
 
-- [**subzuf**](https://github.com/elceef/subzuf)**：** _subzuf_ は、非常にシンプルながら効果的なDNS応答誘導型アルゴリズムを組み合わせた、サブドメイン総当たり用のファザーです。カスタマイズしたワードリストや過去のDNS/TLSレコードなど、与えられた入力データセットを活用して、対応するドメイン名を正確に合成します。さらに、DNSスキャン中に収集した情報を基にループ処理で候補を拡張します。
+- [**subzuf**](https://github.com/elceef/subzuf)：_subzuf_ は、非常にシンプルながら効果的なDNS応答ガイド型アルゴリズムを組み合わせた、サブドメイン総当たり用ファザーです。カスタマイズしたワードリストや過去のDNS/TLSレコードなど、与えられた入力データセットを活用して、対応するドメイン名を正確に合成します。さらに、DNSスキャン中に収集した情報を基にループ処理で候補を拡張します。
 
 ```
 echo www | subzuf facebook.com
@@ -576,7 +576,7 @@ ffuf -w subdomains-top1million-5000.txt -u http://10.10.10.208 -H 'Origin: http:
 
 ### <span class="translation-source-anchor" id="buckets-brute-force"></span>**バケットの総当たり**
 
-**サブドメイン**を探す際は、何らかの**バケット**を**指している**かどうかにも注意してください。その場合は[**権限を確認**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)してください。\
+**サブドメイン**を探す際は、何らかの**バケット**を**指している**かどうかに注意し、その場合は[**権限を確認**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)してください。\
 また、この時点ではスコープ内のすべてのドメインが分かっているはずなので、試しに[**考えられるバケット名を総当たりで調べ、権限を確認しましょう**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)。
 
 ### <span class="translation-source-anchor" id="monitorization"></span>**モニタリング**
@@ -617,7 +617,7 @@ _サブドメインが、クライアントの管理下にないIP上でホス�
 これは**Webアプリの発見を目的としている**点に注意してください。そのため、（スコープで**許可されている場合**は）**脆弱性スキャン**と**ポートスキャン**も実施してください。
 
 **素早く見つける方法**は、**ウェブ**サーバーに関連する**開放ポート**を使用して [**こちらで確認できます** ](../pentesting-network/index.html#http-port-discovery)。\
-Webサーバーを探すのに便利な別のツールとして、[**httprobe**](https://github.com/tomnomnom/httprobe)**、** [**fprobe**](https://github.com/theblackturtle/fprobe)、[**httpx**](https://github.com/projectdiscovery/httpx)があります。ドメインのリストを渡すだけで、ポート80（http）と443（https）への接続を試みます。さらに、ほかのポートも試すよう指定できます。
+Webサーバーを探すための使いやすいツールとして、[**httprobe**](https://github.com/tomnomnom/httprobe)、[**fprobe**](https://github.com/theblackturtle/fprobe)、[**httpx**](https://github.com/projectdiscovery/httpx)があります。ドメインのリストを渡すだけで、ポート80（http）と443（https）への接続を試みます。さらに、ほかのポートも試すよう指定できます。
 
 ```bash
 cat /tmp/domains.txt | httprobe #Test all domains inside the file for port 80 and 443
@@ -628,7 +628,7 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 
 対象範囲内にある**すべてのWebサーバー**（会社の**IP**やすべての**ドメイン**、**サブドメイン**）を見つけても、**どこから始めればいいかわからない**かもしれません。そこで、簡単にするため、まずはすべてのサーバーのスクリーンショットを撮ってみましょう。**メインページ**を**見る**だけで、**奇妙な**エンドポイントを見つけられることがあります。そうしたエンドポイントは、より**脆弱**である**可能性が高い**です。
 
-この方法を実行するには、[**EyeWitness**](https://github.com/RedSiege/EyeWitness)、[**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot)、[**Aquatone**](https://github.com/michenriksen/aquatone)、[**Shutter**](https://shutter-project.org/downloads/third-party-packages/)、[**Gowitness**](https://github.com/sensepost/gowitness)、または[**webscreenshot**](https://github.com/maaaaz/webscreenshot)を使えます。
+提案したアイデアを実行するには、[**EyeWitness**](https://github.com/RedSiege/EyeWitness)、[**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot)、[**Aquatone**](https://github.com/michenriksen/aquatone)、[**Shutter**](https://shutter-project.org/downloads/third-party-packages/)、[**Gowitness**](https://github.com/sensepost/gowitness)、または[**webscreenshot**](https://github.com/maaaaz/webscreenshot)を使用できます。
 
 さらに、[**eyeballer**](https://github.com/BishopFox/eyeballer)を使ってすべての**スクリーンショット**を調べ、**脆弱性を含んでいる可能性が高いもの**とそうでないものを判別することもできます。
 
@@ -644,7 +644,7 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 
 次に、それらの単語から**組み合わせ**を生成します（詳しくは[**第2段階のDNSブルートフォース**](#second-dns-bruteforce-round)を参照してください）。
 
-生成したワードリストを使って、[**cloud_enum**](https://github.com/initstring/cloud_enum)**、** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**、** [**cloudlist**](https://github.com/projectdiscovery/cloudlist)、**または** [**S3Scanner**](https://github.com/sa7mon/S3Scanner)などのツールを使えます。
+生成されたワードリストを使って、[**cloud_enum**](https://github.com/initstring/cloud_enum)、[**CloudScraper**](https://github.com/jordanpotti/CloudScraper)、[**cloudlist**](https://github.com/projectdiscovery/cloudlist) **または** [**S3Scanner**](https://github.com/sa7mon/S3Scanner)などのツールを使用できます。
 
 クラウドアセットを探すときは、**AWSのバケットだけでなく、ほかのものも探す**ようにしてください。
 
@@ -696,7 +696,7 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 攻撃者や従業員が、**ペーストサイトに会社のコンテンツを公開する**ことがあります。そこに**機密情報**が含まれている場合も、含まれていない場合もありますが、検索してみる価値は十分にあります。\
 ツール[**Pastos**](https://github.com/carlospolop/Pastos)を使うと、80以上のペーストサイトを同時に検索できます。
 
-### <span class="translation-source-anchor" id="google-dorks"></span>Googleの検索演算子
+### <span class="translation-source-anchor" id="google-dorks"></span>Google検索演算子
 
 昔からある定番のGoogle Dorksは、**公開されるべきではない情報の露出**を見つけるのにいつでも役立ちます。唯一の問題は、[**google-hacking-database**](https://www.exploit-db.com/google-hacking-database)には、手動では実行できないクエリが**何千件も**含まれていることです。そのため、お気に入りの10件を選ぶか、**たとえば** [**Gorks**](https://github.com/carlospolop/Gorks)のようなツールを使って、**すべて実行する**ことができます。
 

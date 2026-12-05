@@ -2,7 +2,7 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-**このページの初稿を執筆したのは** [**@m2rc_p**](https://twitter.com/m2rc_p)**!**
+**このページは最初に執筆したのは** [**@m2rc_p**](https://twitter.com/m2rc_p)!
 
 ## <span class="translation-source-anchor" id="stop-defender"></span>Defenderを停止する
 
@@ -486,11 +486,11 @@ autotok.sh Confused.exe  # wrapper that performs the 3 steps above sequentially
 - [**Obfuscator-LLVM**](https://github.com/obfuscator-llvm/obfuscator)：このプロジェクトの目的は、[LLVM](http://www.llvm.org/)コンパイルスイートのオープンソースフォークを提供し、[コード難読化](<http://en.wikipedia.org/wiki/Obfuscation_(software)>)と改ざん防止によってソフトウェアのセキュリティを強化することです。
 - [**ADVobfuscator**](https://github.com/andrivet/ADVobfuscator)：ADVobfuscatorは、外部ツールを使わず、コンパイラも変更せずに、`C++11/14`言語を使ってコンパイル時に難読化コードを生成する方法を示します。
 - [**obfy**](https://github.com/fritzone/obfy)：C++テンプレートメタプログラミングフレームワークで生成した難読化された処理の層を追加し、アプリケーションの解析を試みる人の作業を少し難しくします。
-- [**Alcatraz**](https://github.com/weak1337/Alcatraz)**：** Alcatrazはx64バイナリ難読化ツールで、.exe、.dll、.sysなど、さまざまなPEファイルを難読化できます。
+- [**Alcatraz**](https://github.com/weak1337/Alcatraz)：Alcatrazは、.exe、.dll、.sysなど、さまざまなPEファイルを難読化できるx64バイナリ難読化ツールです
 - [**metame**](https://github.com/a0rtega/metame)：Metameは、任意の実行ファイル向けのシンプルなメタモーフィックコードエンジンです。
 - [**ropfuscator**](https://github.com/ropfuscator/ropfuscator)：ROPfuscatorは、ROP（リターン指向プログラミング）を用いて、LLVM対応言語のコードを細粒度で難読化するフレームワークです。ROPfuscatorは、通常の命令をROPチェーンに変換することでアセンブリコードレベルでプログラムを難読化し、通常の制御フローという自然な概念を覆します。
 - [**Nimcrypt**](https://github.com/icyguider/nimcrypt)：Nimcryptは、Nimで書かれた.NET PEクリプターです。
-- [**inceptor**](https://github.com/klezVirus/inceptor)**：** Inceptorは、既存のEXE/DLLをシェルコードに変換し、それを読み込むことができます。
+- [**inceptor**](https://github.com/klezVirus/inceptor)：Inceptorは、既存のEXE/DLLをシェルコードに変換して読み込むことができます
 
 ### <span class="translation-source-anchor" id="llvm-compiler-assisted-per-function-self-masking"></span>LLVMコンパイラ支援による関数単位の自己マスキング
 

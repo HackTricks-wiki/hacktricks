@@ -16,7 +16,7 @@ MBRは最初の論理セクター（LBA 0）を占めます。4つの16バイト
 
 ![パーティション - MBR（マスターブートレコード）：MBRの上限は2.2 TB](<../../../images/image (304).png>)
 
-MBRの**バイト440～443**には、**Windowsディスク署名**があります（Windowsを使用している場合）。ハードディスクの論理ドライブ文字は、Windowsディスク署名によって決まります。この署名を変更すると、Windowsが起動できなくなる場合があります（ツール：[**Active Disk Editor**](https://www.disk-editor.org/index.html)**）。**
+MBRの**バイト440～443**には、**Windowsディスク署名**があります（Windowsを使用している場合）。ハードディスクの論理ドライブ文字は、Windowsディスク署名によって決まります。この署名を変更すると、Windowsが起動しなくなる可能性があります（ツール：[**Active Disk Editor**](https://www.disk-editor.org/index.html)）。
 
 ![パーティション - MBR（マスターブートレコード）：Windowsを使用している場合、MBRのバイト440～443にはWindowsディスク署名があります。ハードディスクの論理ドライブ文字は...](<../../../images/image (310).png>)
 
@@ -101,9 +101,9 @@ EFIではなくBIOSサービスを介した**GPTベースのブート**をサポ
 | 20 (0x14) | 4バイト  | 予約済み。ゼロでなければなりません                                                                                                                                                       |
 | 24 (0x18) | 8バイト  | 現在のLBA（このヘッダーコピーの位置）                                                                                                                                   |
 | 32 (0x20) | 8バイト  | バックアップLBA（もう一方のヘッダーコピーの位置）                                                                                                                               |
-| 40（0x28） | 8バイト  | パーティションで使用可能な最初のLBA（プライマリパーティションテーブルの最終LBA + 1）                                                                                                       |
-| 48（0x30） | 8バイト  | 使用可能な最後のLBA（セカンダリパーティションテーブルの最初のLBA − 1）                                                                                                                    |
-| 56（0x38） | 16バイト | 混合エンディアンのディスクGUID                                                                                                                                                    |
+| 40 (0x28) | 8バイト  | パーティションで使用可能な最初のLBA（プライマリパーティションテーブルの最終LBA + 1）                                                                                                       |
+| 48 (0x30) | 8バイト  | 使用可能な最後のLBA（セカンダリパーティションテーブルの最初のLBA − 1）                                                                                                                    |
+| 56 (0x38) | 16バイト | 混合エンディアンのディスクGUID                                                                                                                                                    |
 | 72（0x48） | 8バイト  | パーティションエントリ配列の開始LBA（プライマリコピーでは常に2）                                                                                                     |
 | 80（0x50） | 4バイト  | 配列内のパーティションエントリ数                                                                                                                                         |
 | 84（0x54） | 4バイト  | 1つのパーティションエントリのサイズ（通常は80hまたは128）                                                                                                                        |
@@ -130,7 +130,7 @@ EFIではなくBIOSサービスを介した**GPTベースのブート**をサポ
 
 ### <span class="translation-source-anchor" id="inspecting"></span>確認
 
-[**ArsenalImageMounter**](https://arsenalrecon.com/downloads/)でフォレンジックイメージをマウントした後、Windowsツールの[**Active Disk Editor**](https://www.disk-editor.org/index.html)を使って、最初のセクターを確認できます。 次の画像では、**セクター0**で**MBR**が検出され、解析されています。
+[**ArsenalImageMounter**](https://arsenalrecon.com/downloads/)でフォレンジックイメージをマウントした後、Windowsツールの[**Active Disk Editor**](https://www.disk-editor.org/index.html)を使って最初のセクターを調べることができます。次の画像では、**セクター0**で**MBR**が検出され、解釈されています。
 
 ![GPT（GUIDパーティションテーブル）- 確認：ArsenalImageMounterでフォレンジックイメージをマウントした後、WindowsツールのActive Disk Editorを使って最初のセクターを確認できます。次の...](<../../../images/image (354).png>)
 

@@ -782,7 +782,7 @@ hash-identifier
 
 ### <span class="translation-source-anchor" id="wordlist-generation-tools"></span>**ワードリスト生成ツール**
 
-- [**kwprocessor**](https://github.com/hashcat/kwprocessor)**:** ベース文字、キーマップ、入力経路を設定できる高度なキーボードウォーク生成ツール。
+- [**kwprocessor**](https://github.com/hashcat/kwprocessor)：基本文字、キーマップ、ルートを設定できる高度なキーボードウォーク生成ツール。
 
 ```bash
 kwp64.exe basechars\custom.base keymaps\uk.keymap routes\2-to-10-max-3-direction-changes.route -o D:\Tools\keywalk.txt

@@ -65,7 +65,7 @@ Dropboxが使用する暗号化について詳しく知るには、[https://blog
 - **DPAPIマスターキー**: `\Users\<username>\AppData\Roaming\Microsoft\Protect`にあります
 - Windowsユーザーの**ユーザー名**と**パスワード**
 
-次に、[**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html)**:** ツールを使用できます
+次に、[**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html) ツールを使用できます:
 
 ![Google Drive - Dropbox: DataProtectionDecryptorツールを使用できます](<../../../images/image (443).png>)
 

@@ -336,7 +336,7 @@ kerberos-double-hop-problem.md
 - また、より目立たずに偵察するには、[**PowerShellを使う**](../basic-powershell-for-pentesters/index.html)こともできます。
 - さらに、[**PowerViewを使う**](../basic-powershell-for-pentesters/powerview.md)と、より詳細な情報を取得できます。
 - Active Directoryの偵察に使えるもう一つの優れたツールは[**BloodHound**](bloodhound.md)です。（使用する収集方法によっては）**あまり目立たないとは言えません**が、**それを気にしない**のであれば、ぜひ試してみてください。ユーザーがRDPできる場所や、他のグループへの経路などを見つけられます。
-  - **その他の自動AD列挙ツール：** [**AD Explorer**](bloodhound.md#ad-explorer)**、** [**ADRecon**](bloodhound.md#adrecon)**、** [**Group3r**](bloodhound.md#group3r)**、** [**PingCastle**](bloodhound.md#pingcastle)。
+  - **その他の自動化された AD 列挙ツール:** [**AD Explorer**](bloodhound.md#ad-explorer)、[**ADRecon**](bloodhound.md#adrecon)、[**Group3r**](bloodhound.md#group3r)、[**PingCastle**](bloodhound.md#pingcastle)。
 - 興味深い情報が含まれている可能性がある[**ADのDNSレコード**](ad-dns-records.md)。
 - ディレクトリの列挙に使える**GUIツール**として、**SysInternals** Suiteの**AdExplorer.exe**があります。
 - **ldapsearch**でLDAPデータベースを検索し、_userPassword_ や _unixUserPassword_ フィールド、あるいはユーザーの _description_ や _info_ のメモから認証情報を探すこともできます。_info_ 内にある、ラベルのないパスワードらしき文字列は、あくまで候補にすぎません。用途と有効性を別途確認し、通常の列挙結果にはメモの内容を含めないでください。他の方法については、PayloadsAllTheThingsの[ADユーザーコメント内のパスワード](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Active%20Directory%20Attack.md#password-in-ad-user-comment)を参照してください。
@@ -724,7 +724,7 @@ security-descriptors.md
 ad-dynamic-objects-anti-forensics.md
 {{#endref}}
 
-### Skeleton Key
+### <span class="translation-source-anchor" id="skeleton-key"></span>スケルトンキー
 
 メモリ内の**LSASS**を改変して**共通パスワード**を設定し、すべてのドメインアカウントへのアクセスを可能にします。
 

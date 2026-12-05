@@ -156,7 +156,7 @@ c:\inetpub\wwwwroot\web.config
 
 #### <span class="translation-source-anchor" id="dump-memory"></span>メモリをダンプする
 
-[SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite)の[ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump)を使って、**プロセスのメモリを取得**できます。具体的には、これは**Local Security Authority Subsystem Service（**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)**）** プロセスに適用できます。このプロセスは、ユーザーがシステムへのログインに成功すると、ユーザーの認証情報を保存する役割を担います。
+[SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite)の[ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump)を使って、**プロセスのメモリを取得**できます。具体的には、これは**ローカル セキュリティ機関サブシステム サービス（**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)）プロセスに適用される場合があります。このプロセスは、ユーザーがシステムに正常にログインした後にユーザーの資格情報を保存する役割を担います。
 
 その後、このダンプをmimikatzに読み込ませると、パスワードを取得できます。
 

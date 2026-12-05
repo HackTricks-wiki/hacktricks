@@ -6,7 +6,7 @@
 
 ## <span class="translation-source-anchor" id="full-tty"></span>フルTTY
 
-**リバースシェルを取得したら**[ **このページを読んでフルTTYを取得してください**](full-ttys.md)。
+**リバースシェルを取得したら**[ **このページを読んで完全なTTYを取得してください**](full-ttys.md)。
 
 以下にまとめた基本的なリバースシェルのペイロードは、HighOn.CoffeeおよびPayloadsAllTheThingsのチートシートにも記載されています。使用するものを選ぶ前に、対象環境でインタープリターやユーティリティが利用可能か確認してください。<sup>[[1]](#references)[[4]](#references)</sup>
 
