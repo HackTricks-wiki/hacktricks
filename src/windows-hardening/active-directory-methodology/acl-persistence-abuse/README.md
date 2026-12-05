@@ -323,6 +323,22 @@ OUned 内嵌的 Scapy LDAP 服务器使用真实受控服务密钥验证 Kerbero
 
 将 `gPCFileSysPath` 或 `gPLink` 的变更与 GPO 版本变更及新增的即时任务/计划任务 XML 关联起来。调查指向意外命名上下文的链接、指向已批准 DC/SYSVOL 集合之外 UNC 主机的链接、重定向机器账户名称的 DNS 记录、异常机器账户的 LDAP/CIFS 服务票证， 以及启用 RC4 的 `msDS-SupportedEncryptionTypes` 变更。<sup>[[15]](#references)</sup>
 
+### <span class="translation-source-anchor" id="cross-domain-site-gpo-linking-from-a-child-dc"></span>从子域 DC 链接跨域站点 GPO
+
+AD 站点对象位于林范围的 Configuration 命名上下文中，而非域 OU 中。如果你控制了**可写子域 DC 上的 SYSTEM**，就可以通过该 DC 的本地 Configuration 副本写入站点的 `gPLink`。随后，托管在子域中的 GPO 可以应用于该站点内其他域的计算机，包括根域 DC。这不依赖于跨信任注入 SID。它不同于在站点上拥有委派的 `WriteGPLink` ACE：仅有子域管理员令牌并不是所需的安全上下文。<sup>[[19]](#references)[[20]](#references)</sup>
+
+使用 `Get-ADDomainController -Filter * -Server root.example | Select-Object HostName,Site` 确定目标 DC 所属的站点。<sup>[[23]](#references)</sup>准备一个子域 GPO，并配置一个**计算机端**操作， 例如[上文](#abuse-gpo---new-gpoimmediatetask)所述的即时任务。GroupPolicyBackdoor 可以注入带有计算机名称筛选条件的任务， 从而限制站点中哪些主机会运行该任务。<sup>[[20]](#references)[[22]](#references)</sup>确认目标计算机对该子域 GPO 具有**读取**和**应用组策略**权限，并且可以通过 LDAP 和 SMB 访问其 GPC/GPT。<sup>[[20]](#references)[[24]](#references)</sup>
+
+在以 SYSTEM 身份运行的 shell 中，**于子域 DC 上**将 `New-GPLink` 指向同一台 DC，并指定 `-Server`。如果不使用此覆盖参数，cmdlet 可能会联系另一台 DC，而子域 DC 的本地 SYSTEM SID 在那里不具备写入站点的权限。指定 `-Domain`，使 cmdlet 在子域中解析 GPO。<sup>[[19]](#references)[[21]](#references)</sup>
+
+```powershell
+$siteDN = 'CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=root,DC=example'
+New-GPLink -Name 'Controlled-Child-GPO' -Target $siteDN -Domain child.root.example -Server child-dc.child.root.example
+Get-ADObject -Identity $siteDN -Server child-dc.child.root.example -Properties gPLink | Select-Object -ExpandProperty gPLink
+```
+
+等待 Configuration 分区复制和策略刷新，然后验证**目标 DC 上的最终策略**，而不只是检查 `gPLink` 值。如果目标无法访问子域 GPO 或被筛选掉，则此路径会失效。有关信任边界的背景信息，请参阅[林权限提升](../#exploit-writeable-configuration-nc)。<sup>[[19]](#references)[[20]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="writegplink--unc-path-hijacking-arp-spoofing"></span>WriteGPLink + UNC 路径劫持（ARP 欺骗）
 
 对 OU/域拥有 `WriteGPLink` 权限，就可以修改目标容器的 `gPLink` 属性，并**强制应用现有 GPO**，而无需编辑 GPO 本身。如果所链接的 GPO 已经通过**UNC 路径**（`\\HOST\share\...`）引用远程内容，这就值得关注，因为经过身份验证的用户可以读取 **SYSVOL**，并离线查找可复用的策略。<sup>[[11]](#references)</sup>
@@ -469,3 +485,10 @@ Notes:
 - [16] [Synacktiv GPOddity](https://github.com/synacktiv/GPOddity)
 - [17] [Synacktiv OUned](https://github.com/synacktiv/OUned)
 - [18] [HTB：Hercules — OU 移动与继承 ACL 滥用](https://0xdf.gitlab.io/2026/09/21/htb-hercules.html)
+- [19] [SID 筛选作为域之间的安全边界？（第 4 部分）- 站点上的 GPO 攻击](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4)
+- [20] [站点隐踪：枚举和攻击 Active Directory 站点](https://www.synacktiv.com/en/publications/site-unseen-enumerating-and-attacking-active-directory-sites)
+- [21] [New-GPLink - Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/grouppolicy/new-gplink?view=windowsserver2025-ps)
+- [22] [GroupPolicyBackdoor](https://github.com/synacktiv/GroupPolicyBackdoor)
+- [23] [Get-ADDomainController - Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-addomaincontroller?view=windowsserver2025-ps)
+- [24] [Windows 中的组策略范围 - Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-scope)
+{{#include ../../../banners/hacktricks-training.md}}

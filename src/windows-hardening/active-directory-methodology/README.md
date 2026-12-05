@@ -885,7 +885,7 @@ sid-history-injection.md
 
 配置 NC 的 Sites 容器包含 AD 林中所有已加入域的计算机所在站点的信息。攻击者只要在任意 DC 上拥有 SYSTEM 权限，就可以将 GPO 链接到根 DC 站点。此举可能通过操纵应用于这些站点的策略来危及根域的安全。
 
-如需深入了解，可查阅关于[绕过 SID 筛选](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4)的研究。<sup>[[12]](#references)</sup>
+如需深入了解，可以查阅有关 [绕过 SID 筛选](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4) 的研究。<sup>[[12]](#references)</sup> 若要了解从子域控制器进行站点链接的实用流程， 请参阅[跨域站点 GPO 链接](acl-persistence-abuse/#cross-domain-site-gpo-linking-from-a-child-dc)。
 
 **攻陷林中的任意 gMSA**
 
@@ -1106,3 +1106,4 @@ ldap-signing-and-channel-binding.md
 - [18] [NetExec pre2k 模块源码](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
 - [19] [Microsoft ADSchema - msDS-GroupMSAMembership 属性](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
 - [20] [0xdf - HTB 海盗](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+{{#include ../../banners/hacktricks-training.md}}
