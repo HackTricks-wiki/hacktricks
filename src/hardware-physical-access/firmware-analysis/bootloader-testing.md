@@ -190,6 +190,21 @@ Qualcomm의 ABL을 사용해 **일반 부트로더 라이브러리(GBL)** 를 �
 - ABL이 `efisp`에서 가져온 GBL/UEFI 페이로드의 서명을 검증하는지 확인하세요. 검증하지 않는다면 `efisp`를 고위험 지속성 공격 표면으로 간주하세요.
 - ABL fastboot OEM 핸들러가 **인수 개수를 검증**하고 추가 토큰을 거부하도록 패치되었는지 확인하세요.<sup>[[8]](#references)[[9]](#references)</sup>
 
+## <span class="translation-source-anchor" id="samsung-s-lk-compressed-download-callback-overwrite-and-key2-fusing"></span>Samsung S-LK 압축 다운로드 콜백 덮어쓰기 및 KEY2 퓨징
+
+S-LK PoC는 Exynos `s5e8825` 및 `s5e9925`에서 이 로컬 USB 경로를 구현합니다. 모델명만으로는 호환성을 확인할 수 없습니다.<sup>[[17]](#references)</sup> Odin 다운로드 프로토콜을 통해 로더를 준비하고, 압축 다운로드 출력을 진행해 USB 응답 콜백에 도달할 수 있게 한 다음, 해당 콜백을 준비된 코드 내 포인터로 대체합니다.<sup>[[19]](#references)</sup> 리졸버는 콜백, 버퍼 레이아웃, 블록 I/O 루틴 및 실행 가능한 매핑을 제공된 LK 이미지에서 추출하고 예상치 못한 레이아웃은 거부하지만, 기기에서 동일한 이미지가 실행되는지는 확인할 수 없습니다.<sup>[[18]](#references)</sup> 퓨즈가 설정되지 않은 BootROM 다운로드 경로와 달리, 이 방식은 먼저 실행 중인 부트로더 내부에서 코드를 실행한 다음 신뢰 상태를 변경합니다.<sup>[[19]](#references)[[21]](#references)</sup>
+
+일치하는 기본 부트로더 아카이브와 기기 PIT를 사용하고, `sign_bl.py`에서 요구하는 서명 자료를 준비합니다.<sup>[[20]](#references)</sup> 서명 도구는 기록하기 전에 BL/PIT 제품 식별 정보와 파티션 크기를 확인합니다. 재서명된 출력을 기록합니다.<sup>[[20]](#references)</sup> 서명 작업을 수행하기 전에 Cargo로 저장소의 Rust Android 재서명 도구를 빌드합니다.<sup>[[17]](#references)</sup> 빌드 스크립트는 오프셋 리졸버를 호출하고 로더용 부트로더와 PIT를 패키징합니다. 다른 빌드의 오프셋이나 번들을 재사용하지 마세요.<sup>[[22]](#references)</sup> Odin 모드에서 libusb를 통해 휴대폰에 접근할 수 있는 경우, 문서에 설명된 작업 순서는 다음과 같습니다.<sup>[[17]](#references)</sup>
+
+```bash
+python3 -m pip install -r requirements.txt
+./sign_bl.py --soc s5e8825 BL.tar.md5 device.pit
+./build_loader.sh --soc s5e8825 BL_RESIGNED.tar.md5 device_RESIGNED.pit
+./flash_and_fuse.py --soc s5e8825
+```
+
+로더는 번들과 PIT 매핑을 검증하고, OTP 서비스를 호출해 Secure Boot KEY2를 기록하고 활성화한 다음, LK 블록 I/O 루틴을 통해 부트로더 이미지와 PIT를 플래시하고 읽기 되돌림 해시를 확인합니다.<sup>[[21]](#references)</sup> **퓨즈 작업이 플래싱보다 먼저 수행됩니다**: 이후 플래시 오류가 발생하면 일치하는 이미지 세트가 완성되지 않은 상태에서 신뢰 상태만 변경될 수 있습니다.<sup>[[21]](#references)</sup> 이 작업은 복구 가능성이 중요한 부트 체인 작업으로 취급해야 하며, 다른 Samsung 플랫폼을 위한 범용 잠금 해제가 아닙니다.<sup>[[17]](#references)[[21]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="hardware-caution"></span>하드웨어 주의 사항
 
 초기 부팅 중 SPI/NAND 플래시를 다룰 때(예: 읽기를 우회하려고 핀을 접지하는 경우) 주의하고, 항상 플래시 데이터시트를 확인하세요. 타이밍이 맞지 않는 단락은 기기나 프로그래머를 손상시킬 수 있습니다.
@@ -219,5 +234,9 @@ Qualcomm의 ABL을 사용해 **일반 부트로더 라이브러리(GBL)** 를 �
 - [14] [Secure Boot 변경을 위해 Windows 부팅 관리자의 해지 항목을 관리하는 방법](https://support.microsoft.com/en-us/servicing/os/windows/2023/03/how-to-manage-the-windows-boot-manager-revocations-for-secure-boot-changes-associated-with-cve-2023)
 - [15] [U-Boot 패치: 외부 데이터를 읽기 전에 크기 제한하기](https://github.com/u-boot/u-boot/commit/8f71d7170f5c3abadee45683e35ae6d925b6d417)
 - [16] [숨겨진 혜택: U-Boot SPL의 서명 검증 우회](https://www.binarly.io/blog/signature-verification-bypass-in-u-boot-spl)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [17] [SVE-2026-3546: S-LK용 서명되지 않은 코드 로드](https://github.com/Gabriel2392/SVE-2026-3546)
+- [18] [S-LK 플랫폼 오프셋 확인기](https://github.com/Gabriel2392/SVE-2026-3546/blob/master/resolve.py)
+- [19] [S-LK Odin 로더 및 퓨즈 드라이버](https://github.com/Gabriel2392/SVE-2026-3546/blob/master/flash_and_fuse.py)
+- [20] [S-LK 부트로더 및 PIT 서명 워크플로](https://github.com/Gabriel2392/SVE-2026-3546/blob/master/sign_bl.py)
+- [21] [S-LK 로더 페이로드](https://github.com/Gabriel2392/SVE-2026-3546/blob/master/loader/payload.c)
+- [22] [S-LK 로더 빌드 스크립트](https://github.com/Gabriel2392/SVE-2026-3546/blob/master/build_loader.sh)
