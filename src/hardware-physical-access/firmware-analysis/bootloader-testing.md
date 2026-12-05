@@ -190,6 +190,21 @@ Observações defensivas/de triagem:
 - Confirme se o ABL verifica a assinatura da carga útil GBL/UEFI proveniente de `efisp`. Caso contrário, trate `efisp` como uma superfície de persistência de alto risco.
 - Verifique se os manipuladores fastboot OEM do ABL foram corrigidos para **validar a quantidade de argumentos** e rejeitar tokens adicionais.<sup>[[8]](#references)[[9]](#references)</sup>
 
+## <span class="translation-source-anchor" id="samsung-s-lk-compressed-download-callback-overwrite-and-key2-fusing"></span>Sobrescrita do callback de download compactado do Samsung S-LK e fusão do KEY2
+
+A PoC do S-LK implementa este caminho USB local para Exynos `s5e8825` e `s5e9925`; o nome do modelo, por si só, não basta para confirmar a compatibilidade.<sup>[[17]](#references)</sup> Ela prepara um carregador através do protocolo de download Odin, avança a saída do download compactado até que o callback de resposta USB possa ser alcançado e substitui esse callback por um ponteiro para o código preparado.<sup>[[19]](#references)</sup> Seu resolvedor deduz o callback, o layout do buffer, as rotinas de E/S de blocos e o mapeamento executável a partir da imagem LK fornecida e rejeita layouts inesperados, mas não consegue confirmar que o dispositivo executa essa mesma imagem.<sup>[[18]](#references)</sup> Ao contrário de um caminho de download do BootROM sem fusíveis, esta abordagem primeiro obtém execução de código dentro do bootloader em execução e, em seguida, altera seu estado de confiança.<sup>[[19]](#references)[[21]](#references)</sup>
+
+Use um arquivo de bootloader original compatível e o PIT do dispositivo, com o material de assinatura esperado por `sign_bl.py`.<sup>[[20]](#references)</sup> O assinador verifica a identidade do produto BL/PIT e os tamanhos das partições antes de gravar as saídas reassinadas.<sup>[[20]](#references)</sup> Compile com Cargo o reassinador Android em Rust do repositório antes de usar o fluxo de assinatura.<sup>[[17]](#references)</sup> O script de compilação chama o resolvedor de deslocamentos e empacota o bootloader e o PIT para o carregador; não reutilize deslocamentos nem um pacote de outra compilação.<sup>[[22]](#references)</sup> Com acesso libusb ao telefone no modo Odin, o fluxo de trabalho documentado é:<sup>[[17]](#references)</sup>
+
+```bash
+python3 -m pip install -r requirements.txt
+./sign_bl.py --soc s5e8825 BL.tar.md5 device.pit
+./build_loader.sh --soc s5e8825 BL_RESIGNED.tar.md5 device_RESIGNED.pit
+./flash_and_fuse.py --soc s5e8825
+```
+
+O carregador valida o pacote e os mapeamentos PIT, chama o serviço OTP para gravar e ativar o Secure Boot KEY2, em seguida, grava as imagens do bootloader e o PIT por meio das rotinas de E/S de blocos do LK, verificando os hashes após a leitura.<sup>[[21]](#references)</sup> **A operação de fusão ocorre antes da gravação**: um erro posterior durante a gravação pode deixar o estado de confiança alterado sem um conjunto completo de imagens compatíveis.<sup>[[21]](#references)</sup> Trate isto como uma operação da cadeia de inicialização que exige atenção à recuperabilidade, não como um desbloqueio de uso geral para outras plataformas Samsung.<sup>[[17]](#references)[[21]](#references)</sup>
+
 ## <span class="translation-source-anchor" id="hardware-caution"></span>Cuidados com o hardware
 
 Tenha cuidado ao interagir com a memória flash SPI/NAND durante a inicialização (por exemplo, aterrando pinos para contornar as leituras) e consulte sempre a ficha técnica da memória flash. Curtos-circuitos no momento errado podem corromper o dispositivo ou o programador.
@@ -219,5 +234,9 @@ Tenha cuidado ao interagir com a memória flash SPI/NAND durante a inicializaç�
 - [14] [Como gerenciar as revogações do Gerenciador de Inicialização do Windows para alterações no Secure Boot](https://support.microsoft.com/en-us/servicing/os/windows/2023/03/how-to-manage-the-windows-boot-manager-revocations-for-secure-boot-changes-associated-with-cve-2023)
 - [15] [Patch do U-Boot: limitar o tamanho dos dados externos antes de lê-los](https://github.com/u-boot/u-boot/commit/8f71d7170f5c3abadee45683e35ae6d925b6d417)
 - [16] [Benefícios ocultos: contornando a verificação de assinatura no U-Boot SPL](https://www.binarly.io/blog/signature-verification-bypass-in-u-boot-spl)
-
-{{#include ../../banners/hacktricks-training.md}}
+- [17] [SVE-2026-3546: Carregamento de código não assinado para S-LK](https://github.com/Gabriel2392/SVE-2026-3546)
+- [18] [Resolvedor de deslocamento da plataforma S-LK](https://github.com/Gabriel2392/SVE-2026-3546/blob/master/resolve.py)
+- [19] [Carregador Odin e driver de fusíveis do S-LK](https://github.com/Gabriel2392/SVE-2026-3546/blob/master/flash_and_fuse.py)
+- [20] [Fluxo de assinatura do bootloader e do PIT do S-LK](https://github.com/Gabriel2392/SVE-2026-3546/blob/master/sign_bl.py)
+- [21] [Payload do carregador S-LK](https://github.com/Gabriel2392/SVE-2026-3546/blob/master/loader/payload.c)
+- [22] [Script de compilação do carregador S-LK](https://github.com/Gabriel2392/SVE-2026-3546/blob/master/build_loader.sh)
