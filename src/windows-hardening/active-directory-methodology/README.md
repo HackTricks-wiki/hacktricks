@@ -383,7 +383,7 @@ netexec ldap dc.corp.local -u 'APP01$' -p app01 -k --gmsa
 
 Доступна для читання копія блоба `msDS-ManagedPassword` у файлі, спільному ресурсі або резервній копії — це окремий шлях витоку: ACL, що контролює читання через LDAP, не захищає копію, збережену в іншому місці. Перш ніж інтерпретувати дані, переконайтеся, що це саме блоб керованого пароля, і відрізняйте цей випадок як від авторизованого читання через LDAP, так і від виведення ключа KDS root.
 
-### Kerberoast
+### <span class="translation-source-anchor" id="kerberoast"></span>Атака Kerberoast
 
 Kerberoasting полягає в отриманні **квитків TGS** , які використовують служби, пов’язані з обліковими записами користувачів, і зламі їхнього шифрування, що базується на паролях користувачів, **офлайн**.
 
@@ -885,7 +885,7 @@ sid-history-injection.md
 
 Контейнер Sites розділу конфігурації містить відомості про сайти всіх комп’ютерів, приєднаних до домену, у лісі AD. Маючи права SYSTEM на будь-якому DC, зловмисники можуть зв’язати GPO із сайтами кореневого DC. Ця дія може скомпрометувати кореневий домен через зміну політик, що застосовуються до цих сайтів.
 
-Докладніше про це можна дізнатися з дослідження [Обхід фільтрування SID](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup>
+Для детальнішої інформації можна ознайомитися з дослідженнями про [обхід фільтрації SID](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup> Щоб отримати практичний приклад зв’язування сайтів із дочірнього контролера домену, див. [зв’язування GPO сайтів між доменами](acl-persistence-abuse/#cross-domain-site-gpo-linking-from-a-child-dc).
 
 **Компрометація будь-якого gMSA у лісі**
 
@@ -1105,4 +1105,5 @@ ldap-signing-and-channel-binding.md
 - [17] [Козир у рукаві: створення бекдорів DACL в Active Directory](https://specterops.io/assets/resources/an_ace_up_the_sleeve.pdf)
 - [18] [Вихідний код модуля pre2k NetExec](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
 - [19] [Схема Microsoft AD — атрибут msDS-GroupMSAMembership](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
-- [20] [0xdf - Пірат HTB](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+- [20] [0xdf — HTB Pirate](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+{{#include ../../banners/hacktricks-training.md}}
