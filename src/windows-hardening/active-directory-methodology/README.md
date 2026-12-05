@@ -885,7 +885,7 @@ Yapılandırma Adlandırma Bağlamının (NC) nasıl istismar edilebileceğini a
 
 Yapılandırma NC'sinin Sites kapsayıcısı, AD ormanındaki etki alanına katılmış tüm bilgisayarların siteleri hakkındaki bilgileri içerir. Saldırganlar, herhangi bir DC'de SYSTEM ayrıcalıklarıyla çalışarak GPO'ları kök DC sitelerine bağlayabilir. Bu eylem, bu sitelere uygulanan ilkeleri değiştirerek potansiyel olarak kök etki alanını tehlikeye atar.
 
-Ayrıntılı bilgi için [SID Filtrelemesini Atlama](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4) hakkındaki araştırmaları inceleyebilirsiniz.<sup>[[12]](#references)</sup>
+Derinlemesine bilgi için [SID Filtrelemesini Atlatma](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4) üzerine yapılan araştırmalar incelenebilir.<sup>[[12]](#references)</sup> Bir alt etki alanı DC'sinden site bağlantısı kurmaya yönelik pratik bir iş akışı için [etki alanları arası site GPO'su bağlantısı](acl-persistence-abuse/#cross-domain-site-gpo-linking-from-a-child-dc) konusuna bakın.
 
 **Ormandaki herhangi bir gMSA'yı ele geçirme**
 
@@ -1105,4 +1105,5 @@ Yaygın AD saldırı tekniklerini tespit etmek istiyorsanız, yeniden adlandır�
 - [17] [Gizli Bir ACE: Active Directory DACL Arka Kapılarını Tasarlama](https://specterops.io/assets/resources/an_ace_up_the_sleeve.pdf)
 - [18] [NetExec pre2k modülü kaynak kodu](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
 - [19] [Microsoft ADSchema - msDS-GroupMSAMembership özniteliği](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
-- [20] [0xdf - HTB Korsanı](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+- [20] [0xdf - HTB Pirate](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+{{#include ../../banners/hacktricks-training.md}}

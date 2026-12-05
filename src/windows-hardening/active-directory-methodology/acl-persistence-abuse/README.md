@@ -323,6 +323,22 @@ Bir hesap parolasını sahte bir etki alanına eşitlemenin tüm Kerberos anahta
 
 `gPCFileSysPath` veya `gPLink` değişikliklerini GPO sürüm değişiklikleri ve yeni Immediate/Scheduled Task XML dosyalarıyla ilişkilendirin. Beklenmeyen adlandırma bağlamlarına yönelik bağlantıları, onaylı DC/SYSVOL kümesinin dışındaki UNC ana bilgisayarlarını, makine hesabı adlarını başka yerlere yönlendiren DNS kayıtlarını, alışılmadık makine hesaplarına ait LDAP/CIFS hizmet biletlerini ve RC4'ü etkinleştiren `msDS-SupportedEncryptionTypes` değişikliklerini araştırın.<sup>[[15]](#references)</sup>
 
+### <span class="translation-source-anchor" id="cross-domain-site-gpo-linking-from-a-child-dc"></span>Alt etki alanından siteler arası GPO bağlantısı
+
+AD site nesneleri, bir etki alanı OU’sunda değil, orman genelindeki Configuration adlandırma bağlamında bulunur. **Yazılabilir bir alt etki alanı DC’sinde SYSTEM** denetimine sahipseniz, bu DC’nin yerel Configuration çoğaltması üzerinden bir sitenin `gPLink` değerine yazabilirsiniz. Böylece alt etki alanında barındırılan bir GPO, kök etki alanı DC’si de dahil olmak üzere, söz konusu siteye bağlı diğer etki alanlarındaki bilgisayarlara ulaşabilir. Bu işlem, SID’lerin güven ilişkisi üzerinden enjekte edilmesine bağlı değildir. Sitede yetki devredilmiş bir `WriteGPLink` ACE’sine sahip olmaktan farklıdır: yalnızca alt etki alanı yöneticisinin belirteci gerekli güvenlik bağlamını sağlamaz.<sup>[[19]](#references)[[20]](#references)</sup>
+
+Hedef DC’nin sitesini `Get-ADDomainController -Filter * -Server root.example | Select-Object HostName,Site` ile belirleyin.<sup>[[23]](#references)</sup> Alt etki alanında, **bilgisayar tarafında** çalışan bir eylem içeren bir GPO hazırlayın; örneğin [yukarıda](#abuse-gpo---new-gpoimmediatetask) açıklanan Immediate Task. GroupPolicyBackdoor, bilgisayar adı filtresi içeren bir görev enjekte ederek sitedeki hangi ana bilgisayarların görevi çalıştıracağını sınırlar.<sup>[[20]](#references)[[22]](#references)</sup> Hedef bilgisayarın alt etki alanı GPO’su üzerinde **Okuma** ve **Grup İlkesini Uygula** izinlerine sahip olduğunu ve GPC/GPT’ye LDAP ve SMB üzerinden erişebildiğini doğrulayın.<sup>[[20]](#references)[[24]](#references)</sup>
+
+Alt DC’de **SYSTEM olarak çalışan** bir kabukta, `-Server` ile `New-GPLink` komutunu aynı DC’yi hedefleyecek şekilde çalıştırın. Bu geçersiz kılma olmadan cmdlet başka bir DC’ye bağlanabilir; bu durumda alt DC’nin yerel SYSTEM SID’si siteye yazma yetkisi sağlamaz. Cmdlet’in GPO’yu alt etki alanında çözümlemesi için `-Domain` belirtin.<sup>[[19]](#references)[[21]](#references)</sup>
+
+```powershell
+$siteDN = 'CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=root,DC=example'
+New-GPLink -Name 'Controlled-Child-GPO' -Target $siteDN -Domain child.root.example -Server child-dc.child.root.example
+Get-ADObject -Identity $siteDN -Server child-dc.child.root.example -Properties gPLink | Select-Object -ExpandProperty gPLink
+```
+
+Configuration bölümü çoğaltmasının ve ilke yenilemesinin tamamlanmasını bekleyin; ardından yalnızca `gPLink` değerini değil, **hedef DC’de oluşan ilkeyi** doğrulayın. A célútvonal meghiúsul, ha a cél nem fér hozzá a gyermekdomén GPO-jához, vagy a rendszer kiszűri. A bizalmi határ kontextusáról lásd: [erdőszintű jogosultságkiterjesztés](../#exploit-writeable-configuration-nc).<sup>[[19]](#references)[[20]](#references)</sup>
+
 ### <span class="translation-source-anchor" id="writegplink--unc-path-hijacking-arp-spoofing"></span>WriteGPLink + UNC yolu ele geçirme (ARP sahteciliği)
 
 Bir OU/etki alanı üzerindeki `WriteGPLink`, GPO'nun kendisini düzenlemeden hedef kapsayıcının `gPLink` özniteliğini değiştirmenize ve **mevcut bir GPO'nun uygulanmasını zorlamanıza** olanak tanır. Bağlantılı GPO, **UNC yolları** (`\\HOST\share\...`) üzerinden uzak içeriğe zaten başvuruyorsa bu yöntem ilgi çekici hâle gelir; çünkü kimliği doğrulanmış kullanıcılar **SYSVOL** 'ü okuyabilir ve çevrimdışı olarak yeniden kullanılabilir ilkeleri arayabilir.<sup>[[11]](#references)</sup>
@@ -469,3 +485,10 @@ Notes:
 - [16] [Synacktiv GPOddity](https://github.com/synacktiv/GPOddity)
 - [17] [Synacktiv OUned](https://github.com/synacktiv/OUned)
 - [18] [HTB: Hercules — OU taşıma ve devralınan ACL’lerin kötüye kullanımı](https://0xdf.gitlab.io/2026/09/21/htb-hercules.html)
+- [19] [SID filtresi etki alanları arasında güvenlik sınırı olarak mı? (Bölüm 4) - Sitede GPO saldırısı](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4)
+- [20] [Görünmeyen Site: Active Directory Sitelerini Listeleme ve Saldırma](https://www.synacktiv.com/en/publications/site-unseen-enumerating-and-attacking-active-directory-sites)
+- [21] [New-GPLink - Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/grouppolicy/new-gplink?view=windowsserver2025-ps)
+- [22] [GroupPolicyBackdoor](https://github.com/synacktiv/GroupPolicyBackdoor)
+- [23] [Get-ADDomainController - Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-addomaincontroller?view=windowsserver2025-ps)
+- [24] [Windows'ta Grup İlkesi kapsamı - Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-scope)
+{{#include ../../../banners/hacktricks-training.md}}
