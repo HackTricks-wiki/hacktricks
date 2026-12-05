@@ -474,7 +474,7 @@ mkdir /tmp/snap
 ls /tmp/snap/Users/admin_user # This will work
 ```
 
-Докладніше пояснення [**наведено в оригінальному звіті**](https://theevilbit.github.io/posts/cve_2020_9771/).<sup>[[20]](#references)</sup>
+Докладніше пояснення можна [**знайти в оригінальному звіті**](https://theevilbit.github.io/posts/cve_2020_9771/).<sup>[[20]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="cve-2021-1784--cve-2021-30808---mount-over-tcc-file"></span>CVE-2021-1784 і CVE-2021-30808 — монтування поверх файлу TCC
 
@@ -546,7 +546,7 @@ sudo plutil -p /var/db/locationd/clients.plist | head -40
 
 ## <span class="translation-source-anchor" id="synthetic-clicks"></span>Синтетичні натискання
 
-Тепер це вже не працює, але [**раніше працювало**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1)**:**
+Це більше не працює, але [**раніше працювало**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1):
 
 <figure><img src="../../../../../images/image (29).png" alt=""><figcaption></figcaption></figure>
 

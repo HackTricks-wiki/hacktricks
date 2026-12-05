@@ -643,7 +643,7 @@ for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executabl
 )
 ```
 
-**Перевірка дозволів на папки з виконуваними файлами процесів (**[**підміна DLL**](dll-hijacking/index.html)**)**
+**Перевірка дозволів для папок із бінарними файлами процесів (**[**перехоплення DLL**](dll-hijacking/index.html))
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v
@@ -817,7 +817,7 @@ net stop [service name] && net start [service name]
 
 Якщо служба працює від імені **`LocalSystem`**, **`LocalService`**, **`NetworkService`** або привілейованого доменного облікового запису, але **користувачі з низькими привілеями можуть змінювати EXE-файл служби або його батьківську папку**, службу часто можна перехопити, **замінивши бінарний файл і перезапустивши службу**.
 
-**Перевірте, чи можете ви змінити бінарний файл, який запускає служба** , або чи маєте **дозволи на запис до папки** , у якій розташовано цей файл ([**перехоплення DLL**](dll-hijacking/index.html)).\
+**Перевірте, чи можете ви змінити виконуваний службою двійковий файл** або чи маєте **дозвіл на запис до папки** , у якій розташовано двійковий файл ([**перехоплення DLL**](dll-hijacking/index.html)).\
 Отримати шлях до кожного бінарного файлу, який запускає служба, можна за допомогою **wmic** (не з system32), а потім перевірити дозволи за допомогою **icacls**:
 
 ```bash
@@ -1619,8 +1619,8 @@ function Get-ApplicationHost {
 
 ### SCClient / SCCM
 
-Перевірте, чи існує файл `C:\Windows\CCM\SCClient.exe`.\
-Інсталятори **запускаються з привілеями SYSTEM**, багато з них уразливі до **підміни DLL (інформація з** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**).**
+Перевірте, чи існує `C:\Windows\CCM\SCClient.exe`.\
+Інсталятори **запускаються з привілеями SYSTEM**, багато з них вразливі до **DLL Sideloading (інформація з** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)).
 
 ```bash
 $result = Get-WmiObject -Namespace "root\ccm\clientSDK" -Class CCM_Application -Property * | select Name,SoftwareVersion
@@ -2567,7 +2567,7 @@ sc start newservicename
 
 Якщо у вас є ці привілеї токена (імовірно, ви знайдете їх у процесі з високим рівнем цілісності), привілей SeDebug дасть змогу **відкрити майже будь-який процес** (крім захищених процесів), **скопіювати токен** цього процесу й створити **довільний процес із цим токеном**.\
 Зазвичай для цієї техніки **вибирають будь-який процес, що працює від SYSTEM і має всі привілеї токена** (_так, можна знайти процеси SYSTEM без усіх привілеїв токена_).\
-**Ви можете знайти** [**приклад коду, що реалізує запропоновану техніку, тут**](sedebug-+-seimpersonate-copy-token.md).
+**Ви можете знайти** [**приклад коду, що реалізує запропонований метод**](sedebug-+-seimpersonate-copy-token.md).
 
 ### <span class="translation-source-anchor" id="named-pipes"></span>**Іменовані канали**
 
@@ -2602,7 +2602,7 @@ sc start newservicename
 
 [**PrivescCheck**](https://github.com/itm4n/PrivescCheck)\
 [**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- Перевіряє неправильні налаштування та конфіденційні файли (**[**перегляньте тут**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**). Виявлено.**\
-[**JAWS**](https://github.com/411Hall/JAWS) **-- Перевіряє деякі можливі неправильні налаштування та збирає інформацію (**[**перегляньте тут**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**).**\
+[**JAWS**](https://github.com/411Hall/JAWS) **-- Перевірте наявність можливих помилок конфігурації та зберіть інформацію (**[**перевірте тут**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)).\
 [**privesc** ](https://github.com/enjoiz/Privesc)**-- Перевіряє неправильні налаштування**\
 [**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- Витягує збережені дані сеансів PuTTY, WinSCP, SuperPuTTY, FileZilla та RDP. Для локального використання застосуйте параметр -Thorough.**\
 [**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- Витягує облікові дані з диспетчера облікових даних. Виявлено.**\
@@ -2615,7 +2615,7 @@ sc start newservicename
 **Виконуваний файл**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- Пошук відомих вразливостей для підвищення привілеїв (потрібно скомпілювати за допомогою VisualStudio) ([**скомпільований файл**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
-[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Перевіряє хост на наявність помилок конфігурації (радше інструмент для збору інформації, ніж для підвищення привілеїв) (потрібно скомпілювати) **(**[**скомпільований файл**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
+[**SeatBelt**](https://github.com/GhostPack/Seatbelt) — Перебирає вузол у пошуках неправильних конфігурацій (радше інструмент для збору інформації, ніж для підвищення привілеїв) (потрібно скомпілювати) ([**попередньо скомпільований**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt))\
 [**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- Витягує облікові дані з багатьох програм (скомпільований exe-файл на GitHub)**\
 [**SharpUP**](https://github.com/GhostPack/SharpUp) **-- Перенесення PowerUp на C#**\
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- Перевірка на помилки конфігурації (скомпільований виконуваний файл на GitHub). Не рекомендовано. Погано працює у Win10.\

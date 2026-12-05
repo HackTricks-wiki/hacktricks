@@ -90,7 +90,7 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 >
 > Інші кінцеві точки API можна знайти у вихідному коді [**SecKeyChain.h**](https://opensource.apple.com/source/libsecurity_keychain/libsecurity_keychain-55017/lib/SecKeychain.h.auto.html).
 
-Переглядайте й отримуйте **відомості** про кожен запис у зв’язці ключів за допомогою **Security Framework** або скористайтеся відкритою CLI-утилітою Apple [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Деякі приклади API:<sup>[[1]](#references)</sup>
+Перелічіть і отримайте **інформацію** про кожен запис у зв’язці ключів за допомогою **Security Framework** або перевірте CLI-інструмент Apple з відкритим вихідним кодом [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Кілька прикладів API:<sup>[[1]](#references)</sup>
 
 - API **`SecItemCopyMatching`** надає відомості про кожен запис і має кілька атрибутів, які можна задати під час його використання:
   - **`kSecReturnData`**: якщо має значення true, API спробує розшифрувати дані (задайте false, щоб уникнути можливих спливних вікон)
@@ -117,7 +117,7 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 
 - Якщо в списку є **принаймні одна довірена** програма:
   - Потрібні відповідні **дозволи** (**`Nil`** або бути **частиною** списку дозволених програм для авторизації доступу до секретної інформації)
-  - Підпис коду має відповідати **PartitionID**
+  - Потрібно, щоб підпис коду відповідав **PartitionID**
   - Підпис коду має відповідати підпису однієї з **довірених програм** (або бути учасником відповідної KeychainAccessGroup)
 - Якщо **усі програми довірені**:
   - Потрібні відповідні **дозволи**

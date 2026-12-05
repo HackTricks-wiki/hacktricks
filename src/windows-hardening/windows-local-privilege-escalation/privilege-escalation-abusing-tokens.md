@@ -156,7 +156,7 @@ c:\inetpub\wwwwroot\web.config
 
 #### <span class="translation-source-anchor" id="dump-memory"></span>Дамп пам’яті
 
-Щоб **зняти дамп пам’яті процесу**, можна скористатися [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) з [пакета SysInternals](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite). Зокрема, це може стосуватися процесу **підсистемної служби локального центру безпеки (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)**)** , який відповідає за зберігання облікових даних користувача після успішного входу користувача в систему.
+Щоб **зняти дамп пам’яті процесу**, можна скористатися [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) з [пакета SysInternals](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite). Зокрема, це може стосуватися процесу **Local Security Authority Subsystem Service (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)), який відповідає за зберігання облікових даних користувачів після їхнього успішного входу в систему.
 
 Потім цей дамп можна завантажити в mimikatz, щоб отримати паролі:
 

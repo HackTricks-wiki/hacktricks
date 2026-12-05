@@ -65,7 +65,7 @@ Dropbox використовує **бази даних SQLite** для керу�
 - **Головні ключі DPAPI**: їх можна знайти в `\Users\<username>\AppData\Roaming\Microsoft\Protect`
 - **Ім’я користувача** та **пароль** користувача Windows
 
-Тоді можна скористатися інструментом [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html)**:**
+Потім можна скористатися інструментом [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html):
 
 ![Google Drive — Dropbox: тоді можна скористатися інструментом DataProtectionDecryptor](<../../../images/image (443).png>)
 

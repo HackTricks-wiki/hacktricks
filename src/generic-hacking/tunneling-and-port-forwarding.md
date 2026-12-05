@@ -43,7 +43,7 @@ OpenSSH може перенаправляти з’єднання X11, дові�
 ssh -Y -C <user>@<ip> #-Y is less secure but faster than -X
 ```
 
-### <span class="translation-source-anchor" id="remote-port2port"></span>Віддалений порт → порт
+### <span class="translation-source-anchor" id="remote-port2port"></span>Віддалений Port2Port
 
 Відкрити новий порт на SSH-сервері --> інший порт
 
@@ -57,7 +57,7 @@ ssh -R 0.0.0.0:10521:127.0.0.1:1521 user@10.0.0.1 #Local port 1521 accessible in
 ssh -R 0.0.0.0:10521:10.0.0.1:1521 user@10.0.0.1 #Remote port 1521 accessible in port 10521 from everywhere
 ```
 
-### Порт → порт
+### Port2Port
 
 Локальний порт --> скомпрометований вузол (SSH) --> Third_box:Port
 
@@ -552,7 +552,7 @@ echo y | plink.exe -l root -pw password [-P 2222] -R 9090:127.0.0.1:9090 10.11.0
 
 ## Windows netsh
 
-### <span class="translation-source-anchor" id="port2port-3"></span>Port2Port
+### Port2Port
 
 Під час створення або зміни постійних правил `portproxy` використовуйте контекст із необхідними для хоста дозволами. У документації Microsoft описано форми додавання, перегляду й видалення `v4tov4`, які наведено нижче.<sup>[[24]](#references)</sup>
 
@@ -672,7 +672,7 @@ ssh <user>@1.1.1.2 -C -c blowfish-cbc,arcfour -o CompressionLevel=9 -D 1080
 
 ### DNSCat2
 
-[**Завантажте тут**](https://github.com/iagox86/dnscat2).
+[**Завантажити звідси**](https://github.com/iagox86/dnscat2).
 
 Dnscat2 встановлює зашифрований канал керування через DNS; наведені нижче команди сервера та клієнта відповідають задокументованому використанню.<sup>[[32]](#references)</sup>
 

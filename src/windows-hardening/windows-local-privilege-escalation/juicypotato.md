@@ -21,7 +21,7 @@ _Підсолоджена версія_ [_RottenPotatoNG_](https://github.com/br
 
 ### Підсумок <a href="#summary" id="summary"></a>
 
-[**З файлу Readme Juicy Potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md)**:**<sup>[[1]](#references)</sup>
+[**З Readme juicy-potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md):<sup>[[1]](#references)</sup>
 
 [RottenPotatoNG](https://github.com/breenmachine/RottenPotatoNG) та його [варіанти](https://github.com/decoder-it/lonelypotato) використовують ланцюжок підвищення привілеїв, заснований на [`BITS`](<https://msdn.microsoft.com/en-us/library/windows/desktop/bb968799(v=vs.85).aspx>) [службі](https://github.com/breenmachine/RottenPotatoNG/blob/4eefb0dd89decb9763f2bf52c7a067440a9ec1f0/RottenPotatoEXE/MSFRottenPotato/MSFRottenPotato.cpp#L126) з прослуховувачем MiTM на `127.0.0.1:6666` і за наявності привілеїв `SeImpersonate` або `SeAssignPrimaryToken`. Під час аналізу збірки Windows ми виявили конфігурацію, у якій `BITS` було навмисно вимкнено, а порт `6666` уже використовувався.
 
@@ -75,7 +75,7 @@ Optional args:
 
 ### Підсумкові думки <a href="#final-thoughts" id="final-thoughts"></a>
 
-[**З файлу Readme Juicy-Potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts)**:**<sup>[[1]](#references)</sup>
+[**Із файлу Readme Juicy Potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts):<sup>[[1]](#references)</sup>
 
 Якщо користувач має привілей `SeImpersonate` або `SeAssignPrimaryToken`, то ви — **SYSTEM**.
 

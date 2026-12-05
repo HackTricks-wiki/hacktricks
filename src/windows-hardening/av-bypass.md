@@ -2,7 +2,7 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-**Спочатку цю сторінку написав** [**@m2rc_p**](https://twitter.com/m2rc_p)**!**
+**Цю сторінку спочатку написав** [**@m2rc_p**](https://twitter.com/m2rc_p)!
 
 ## <span class="translation-source-anchor" id="stop-defender"></span>Зупинка Defender
 
@@ -486,11 +486,11 @@ autotok.sh Confused.exe  # wrapper that performs the 3 steps above sequentially
 - [**Obfuscator-LLVM**](https://github.com/obfuscator-llvm/obfuscator): Мета цього проєкту — надати форк набору інструментів компіляції [LLVM](http://www.llvm.org/) з відкритим вихідним кодом, який підвищує безпеку програмного забезпечення завдяки [обфускації коду](<http://en.wikipedia.org/wiki/Obfuscation_(software)>) та захисту від підроблення.
 - [**ADVobfuscator**](https://github.com/andrivet/ADVobfuscator): ADVobfuscator демонструє, як за допомогою мови `C++11/14` генерувати обфускований код під час компіляції без зовнішніх інструментів і без модифікації компілятора.
 - [**obfy**](https://github.com/fritzone/obfy): Додає рівень обфускованих операцій, згенерованих засобами метапрограмування шаблонів C++, що трохи ускладнить життя тому, хто захоче зламати застосунок.
-- [**Alcatraz**](https://github.com/weak1337/Alcatraz)**:** Alcatraz — це обфускатор бінарних файлів x64, здатний обфускувати різні PE-файли, зокрема .exe, .dll і .sys.
+- [**Alcatraz**](https://github.com/weak1337/Alcatraz): Alcatraz — це обфускатор бінарних файлів x64, який може обфускувати різні PE-файли, зокрема .exe, .dll, .sys
 - [**metame**](https://github.com/a0rtega/metame): Metame — це простий рушій метаморфного коду для довільних виконуваних файлів.
 - [**ropfuscator**](https://github.com/ropfuscator/ropfuscator): ROPfuscator — це платформа для детальної обфускації коду мов, що підтримуються LLVM, із використанням ROP (програмування, орієнтованого на повернення). ROPfuscator обфускує програму на рівні асемблерного коду, перетворюючи звичайні інструкції на ланцюжки ROP і руйнуючи наше звичне уявлення про нормальний потік керування.
 - [**Nimcrypt**](https://github.com/icyguider/nimcrypt): Nimcrypt — це криптер PE-файлів .NET, написаний мовою Nim.
-- [**inceptor**](https://github.com/klezVirus/inceptor)**:** Inceptor може перетворювати наявні EXE/DLL на шелл-код, а потім завантажувати його.
+- [**inceptor**](https://github.com/klezVirus/inceptor): Inceptor може перетворювати наявні EXE/DLL на шеллкод, а потім завантажувати їх
 
 ### <span class="translation-source-anchor" id="llvm-compiler-assisted-per-function-self-masking"></span>Самомаскування окремих функцій за допомогою компілятора LLVM
 

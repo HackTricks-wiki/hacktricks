@@ -782,7 +782,7 @@ hash-identifier
 
 ### <span class="translation-source-anchor" id="wordlist-generation-tools"></span>**Інструменти для створення словників**
 
-- [**kwprocessor**](https://github.com/hashcat/kwprocessor)**:** Розширений генератор послідовностей клавіш із налаштовуваними базовими символами, розкладкою клавіатури та маршрутами.
+- [**kwprocessor**](https://github.com/hashcat/kwprocessor): розширений генератор клавіатурних прогулянок із налаштовуваними базовими символами, розкладкою клавіатури та маршрутами.
 
 ```bash
 kwp64.exe basechars\custom.base keymaps\uk.keymap routes\2-to-10-max-3-direction-changes.route -o D:\Tools\keywalk.txt

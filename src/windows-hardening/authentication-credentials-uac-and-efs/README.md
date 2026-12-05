@@ -156,7 +156,7 @@ EFS захищає файли за допомогою шифрування, ви
 
 ![Переспрямування автентифікації NTLM для отримання пароля gMSA](../../images/asd1.png)<sup>[[1]](#references)</sup>
 
-Цей пароль можна прочитати за допомогою [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader)**:**<sup>[[2]](#references)</sup>
+Ви можете прочитати цей пароль за допомогою [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader):<sup>[[2]](#references)</sup>
 
 ```
 /GMSAPasswordReader --AccountName jkohler

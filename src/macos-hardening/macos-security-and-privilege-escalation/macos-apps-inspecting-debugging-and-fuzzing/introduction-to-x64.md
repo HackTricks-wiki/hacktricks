@@ -69,7 +69,7 @@ Swift має власну **угоду про виклики**, яку можн�
 
 ### <span class="translation-source-anchor" id="syscalls"></span>системні виклики
 
-Існують різні класи системних викликів; [**знайти їх можна тут**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h)**:**
+Існують різні класи системних викликів, [**знайти їх можна тут**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h):
 
 ```c
 #define SYSCALL_CLASS_NONE	0	/* Invalid */
@@ -80,7 +80,7 @@ Swift має власну **угоду про виклики**, яку можн�
 #define SYSCALL_CLASS_IPC	5	/* Mach IPC */
 ```
 
-Далі можна знайти номер кожного системного виклику [**за цим URL**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)**:**
+Далі можна знайти номер кожного системного виклику [**за цим посиланням**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master):
 
 ```c
 0	AUE_NULL	ALL	{ int nosys(void); }   { indirect syscall }
