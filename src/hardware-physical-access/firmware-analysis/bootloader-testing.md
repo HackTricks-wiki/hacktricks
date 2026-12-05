@@ -190,6 +190,21 @@ Defensive/triage notes:
 - Confirm whether ABL performs signature verification on the GBL/UEFI payload from `efisp`. If not, treat `efisp` as a high‑risk persistence surface.
 - Track whether ABL fastboot OEM handlers are patched to **validate argument counts** and reject additional tokens.<sup>[[8]](#references)[[9]](#references)</sup>
 
+## Samsung S-LK compressed-download callback overwrite and KEY2 fusing
+
+The S-LK PoC implements this local USB path for Exynos `s5e8825` and `s5e9925`; a model name alone is not enough to establish compatibility.<sup>[[17]](#references)</sup> It stages a loader through the Odin download protocol, advances the compressed-download output until the USB response callback is reachable, and replaces that callback with a pointer into staged code.<sup>[[19]](#references)</sup> Its resolver derives the callback, buffer layout, block-I/O routines and executable mapping from the target's **exact LK image**, rejecting unexpected layouts.<sup>[[18]](#references)</sup> This differs from an unfused BootROM download mode: the attacker first obtains code execution inside the running bootloader, then changes its trust state.<sup>[[19]](#references)[[21]](#references)</sup>
+
+Use a matching stock bootloader archive and device PIT, with the signing material expected by `sign_bl.py`. The signer checks the BL/PIT product identity and partition sizes before writing re-signed outputs.<sup>[[20]](#references)</sup> The build script invokes the offset resolver and packages the bootloader and PIT for its loader; do not reuse offsets or a bundle from another build.<sup>[[22]](#references)</sup> With libusb access to the phone in Odin mode, the documented workflow is:<sup>[[17]](#references)</sup>
+
+```bash
+python3 -m pip install -r requirements.txt
+./sign_bl.py --soc s5e8825 BL.tar.md5 device.pit
+./build_loader.sh --soc s5e8825 BL_RESIGNED.tar.md5 device_RESIGNED.pit
+./flash_and_fuse.py --soc s5e8825
+```
+
+The loader validates the bundle and PIT mappings, calls the OTP service to write and activate Secure Boot KEY2, then flashes the bootloader images and PIT through LK block-I/O routines with read-back hash checks.<sup>[[21]](#references)</sup> **The fuse operation precedes flashing**: a later flash error can leave the trust state changed without a complete matching image set.<sup>[[21]](#references)</sup> Treat this as a recoverability-sensitive boot-chain operation, not a general-purpose unlock for other Samsung platforms.<sup>[[17]](#references)[[21]](#references)</sup>
+
 ## Hardware caution
 
 Be cautious when interacting with SPI/NAND flash during early boot (e.g., grounding pins to bypass reads) and always consult the flash datasheet. Mistimed shorts can corrupt the device or the programmer.
@@ -219,5 +234,11 @@ Be cautious when interacting with SPI/NAND flash during early boot (e.g., ground
 - [14] [How to manage Windows Boot Manager revocations for Secure Boot changes](https://support.microsoft.com/en-us/servicing/os/windows/2023/03/how-to-manage-the-windows-boot-manager-revocations-for-secure-boot-changes-associated-with-cve-2023)
 - [15] [U-Boot patch: bound the external data size before reading it](https://github.com/u-boot/u-boot/commit/8f71d7170f5c3abadee45683e35ae6d925b6d417)
 - [16] [Hidden beneFITs: Bypassing Signature Verification in U-Boot SPL](https://www.binarly.io/blog/signature-verification-bypass-in-u-boot-spl)
+- [17] [SVE-2026-3546: Unsigned code loading for S-LK](https://github.com/Gabriel2392/SVE-2026-3546)
+- [18] [S-LK platform offset resolver](https://github.com/Gabriel2392/SVE-2026-3546/blob/master/resolve.py)
+- [19] [S-LK Odin loader and fuse driver](https://github.com/Gabriel2392/SVE-2026-3546/blob/master/flash_and_fuse.py)
+- [20] [S-LK bootloader and PIT signing workflow](https://github.com/Gabriel2392/SVE-2026-3546/blob/master/sign_bl.py)
+- [21] [S-LK loader payload](https://github.com/Gabriel2392/SVE-2026-3546/blob/master/loader/payload.c)
+- [22] [S-LK loader build script](https://github.com/Gabriel2392/SVE-2026-3546/blob/master/build_loader.sh)
 
 {{#include ../../banners/hacktricks-training.md}}
