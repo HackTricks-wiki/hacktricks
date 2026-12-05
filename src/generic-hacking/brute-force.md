@@ -1024,7 +1024,7 @@ Probijanje heševa u uobičajenim aplikacijama
 ## <span class="translation-source-anchor" id="references"></span>Literatura
 
 - [1] [Unutar GoBruteforcer-a: podrazumevana podešavanja servera generisana veštačkom inteligencijom, slabe lozinke i kampanje usmerene na kriptovalute](https://research.checkpoint.com/2026/inside-gobruteforcer-ai-generated-server-defaults-weak-passwords-and-crypto-focused-campaigns/)
-- [2] [Džon Trbosjek: `office2john.py`](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
+- [2] [Изворни код конвертора John the Ripper `office2john.py`](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
 - [3] [Primeri heševa za Hashcat i režimi za Microsoft Office](https://hashcat.net/wiki/doku.php?id=example_hashes)
 - [4] [Kombinatorni napad u Hashcat-u](https://hashcat.net/wiki/doku.php?id=combinator_attack)
 - [5] [Planiranje upravljanja akreditivima](https://pentestpartners.com/security-blog/estate-planning-of-credentials)
