@@ -156,7 +156,7 @@ Las contraseñas de las gMSA se almacenan en la propiedad LDAP _**msDS-ManagedPa
 
 ![Retransmisión de la autenticación NTLM para recuperar una contraseña de gMSA](../../images/asd1.png)<sup>[[1]](#references)</sup>
 
-Puedes leer esta contraseña con [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader)**:**<sup>[[2]](#references)</sup>
+Puedes leer esta contraseña con [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader):<sup>[[2]](#references)</sup>
 
 ```
 /GMSAPasswordReader --AccountName jkohler
@@ -302,7 +302,7 @@ SSPI selecciona un protocolo de autenticación adecuado para dos máquinas que s
 
 <a id="uac"></a>
 
-## <span class="translation-source-anchor" id="uac---user-account-control"></span>UAC: Control de cuentas de usuario
+## <span class="translation-source-anchor" id="uac---user-account-control"></span>UAC - Control de cuentas de usuario
 
 [El Control de cuentas de usuario (UAC)](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/how-user-account-control-works) es una función que habilita un **aviso de consentimiento para las actividades con privilegios elevados**.
 

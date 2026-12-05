@@ -643,7 +643,7 @@ for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executabl
 )
 ```
 
-**Comprobar los permisos de las carpetas de los archivos binarios de los procesos (**[**secuestro de DLL**](dll-hijacking/index.html)**)**
+**Comprobación de los permisos de las carpetas de los binarios de los procesos (**[**secuestro de DLL**](dll-hijacking/index.html))
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v
@@ -1619,8 +1619,8 @@ function Get-ApplicationHost {
 
 ### SCClient / SCCM
 
-Comprueba si existe `C:\Windows\CCM\SCClient.exe`.\
-Los instaladores se **ejecutan con privilegios de SYSTEM**, muchos son vulnerables a **la carga lateral de DLL (información de** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**).**
+Compruebe si existe `C:\Windows\CCM\SCClient.exe`.\
+Los instaladores se **ejecutan con privilegios de SYSTEM**; muchos son vulnerables a **la carga lateral de DLL (información de** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)).
 
 ```bash
 $result = Get-WmiObject -Namespace "root\ccm\clientSDK" -Class CCM_Application -Property * | select Name,SoftwareVersion
@@ -2602,7 +2602,7 @@ Si consigues **secuestrar una DLL** que esté **siendo cargada** por un **proces
 
 [**PrivescCheck**](https://github.com/itm4n/PrivescCheck)\
 [**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- Busca configuraciones incorrectas y archivos sensibles (**[**consulta aquí**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**). Detectado.**\
-[**JAWS**](https://github.com/411Hall/JAWS) **-- Busca posibles configuraciones incorrectas y recopila información (**[**consulta aquí**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**).**\
+[**JAWS**](https://github.com/411Hall/JAWS) **-- Comprueba si hay posibles errores de configuración y recopila información (**[**consulta aquí**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)).\
 [**privesc** ](https://github.com/enjoiz/Privesc)**-- Busca configuraciones incorrectas**\
 [**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- Extrae información de sesiones guardadas de PuTTY, WinSCP, SuperPuTTY, FileZilla y RDP. Usa -Thorough en local.**\
 [**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- Extrae credenciales del Administrador de credenciales. Detectado.**\
@@ -2615,7 +2615,7 @@ Si consigues **secuestrar una DLL** que esté **siendo cargada** por un **proces
 **Ejecutable**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- Busca vulnerabilidades conocidas de escalada de privilegios (hay que compilarlo con Visual Studio) ([**precompilado**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
-[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Enumera el host en busca de configuraciones incorrectas (es más una herramienta de recopilación de información que de escalada de privilegios) (hay que compilarlo) **(**[**precompilado**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
+[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Enumera el host en busca de configuraciones incorrectas (es más una herramienta para recopilar información que para la elevación de privilegios) (debe compilarse) ([**precompilado**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt))\
 [**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- Extrae credenciales de numerosos programas (archivo exe precompilado en GitHub)**\
 [**SharpUP**](https://github.com/GhostPack/SharpUp) **-- Adaptación de PowerUp a C#**\
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- Comprueba si hay configuraciones incorrectas (ejecutable precompilado en GitHub). No se recomienda. No funciona bien en Win10.\

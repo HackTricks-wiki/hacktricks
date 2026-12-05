@@ -90,7 +90,7 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 >
 > Otros puntos de conexión de la API se encuentran en el código fuente de [**SecKeyChain.h**](https://opensource.apple.com/source/libsecurity_keychain/libsecurity_keychain-55017/lib/SecKeychain.h.auto.html).
 
-Enumera y obtén **información** sobre cada entrada del llavero mediante el **Security Framework** , o también puedes consultar la herramienta CLI de código abierto de Apple [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Algunos ejemplos de la API:<sup>[[1]](#references)</sup>
+Enumera y obtén **información** sobre cada entrada del llavero mediante el **Security Framework** , o también puedes consultar la herramienta de línea de comandos de código abierto de Apple [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Algunos ejemplos de API:<sup>[[1]](#references)</sup>
 
 - La API **`SecItemCopyMatching`** proporciona información sobre cada entrada y hay algunos atributos que puedes establecer al usarla:
   - **`kSecReturnData`**: Si es verdadero, intentará descifrar los datos (establécelo en falso para evitar posibles ventanas emergentes).
@@ -117,7 +117,7 @@ Y estos son los **requisitos** para poder **exportar un secreto sin mostrar un a
 
 - Si hay **1 o más aplicaciones de confianza** en la lista:
   - Se necesitan las **autorizaciones** adecuadas (**`Nil`**, o formar **parte** de la lista de aplicaciones permitidas en la autorización para acceder a la información secreta).
-  - La firma del código debe coincidir con **PartitionID**.
+  - La firma del código debe coincidir con **PartitionID**
   - La firma del código debe coincidir con la de una **aplicación de confianza** (o ser miembro del KeychainAccessGroup adecuado).
 - Si **todas las aplicaciones son de confianza**:
   - Se necesitan las **autorizaciones** adecuadas

@@ -540,13 +540,13 @@ echo 'cp /bin/bash /tmp/bash; chmod +s /tmp/bash' > /home/user/overwrite.sh
 
 ### <span class="translation-source-anchor" id="cron-using-a-script-with-a-wildcard-wildcard-injection"></span>Cron: uso de un script con un comodín (inyección de comodines)
 
-Si un script ejecutado por root incluye «**\***» dentro de un comando, podrías aprovecharlo para provocar efectos inesperados (como una escalada de privilegios). Ejemplo:
+Si un script ejecutado por root contiene un «\*» dentro de un comando, podrías aprovecharlo para provocar cosas inesperadas (como una escalada de privilegios). Ejemplo:
 
 ```bash
 rsync -a *.sh rsync://host.back/src/rbd #You can create a file called "-e sh myscript.sh" so the script will execute our script
 ```
 
-**Si el comodín va precedido de una ruta como** _**/some/path/\***_ **, no es vulnerable (tampoco** _**./\***_ **lo es).**
+**Si el comodín va precedido de una ruta como** _**/some/path/\***_ **, no es vulnerable (ni siquiera** _./\*_ **lo es).**
 
 Lee la siguiente página para ver más técnicas de explotación de comodines:
 
@@ -2368,7 +2368,7 @@ Aquí encontrarás más información y un patrón generalizado aplicable a otras
 ### <span class="translation-source-anchor" id="best-tool-to-look-for-linux-local-privilege-escalation-vectors-linpeas"></span>**La mejor herramienta para buscar vectores de escalada local de privilegios en Linux:** [**LinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/linPEAS)
 
 **LinEnum**: [https://github.com/rebootuser/LinEnum](https://github.com/rebootuser/LinEnum)(opción -t)\
-**Enumy**: [https://github.com/luke-goddard/enumy](https://github.com/luke-goddard/enumy)\
+**Enumeraciones**: [https://github.com/luke-goddard/enumy](https://github.com/luke-goddard/enumy)\
 **Comprobación de escalada de privilegios en Unix:** [http://pentestmonkey.net/tools/audit/unix-privesc-check](http://pentestmonkey.net/tools/audit/unix-privesc-check)\
 **Comprobador de privilegios de Linux:** [www.securitysift.com/download/linuxprivchecker.py](http://www.securitysift.com/download/linuxprivchecker.py)\
 **BeeRoot:** [https://github.com/AlessandroZ/BeRoot/tree/master/Linux](https://github.com/AlessandroZ/BeRoot/tree/master/Linux)\

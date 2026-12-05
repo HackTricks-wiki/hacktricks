@@ -238,7 +238,7 @@ macOS ofrece algunas API interesantes que proporcionan información sobre los pr
 
 **La captura de stackshots** es una técnica que se usa para capturar el estado de los procesos, incluidas las pilas de llamadas de todos los hilos en ejecución. Esto resulta especialmente útil para depurar, analizar el rendimiento y comprender el comportamiento del sistema en un momento determinado. En iOS y macOS, se pueden capturar stackshots con varias herramientas y métodos, como las herramientas **`sample`** y **`spindump`**.
 
-### Sysdiagnose
+### <span class="translation-source-anchor" id="sysdiagnose"></span>Diagnóstico del sistema
 
 Esta herramienta (`/usr/bini/ysdiagnose`) básicamente recopila mucha información de tu ordenador ejecutando decenas de comandos distintos, como `ps`, `zprint`...
 
@@ -383,7 +383,7 @@ Para interactuar con kdebug mediante un cliente personalizado, estos suelen ser 
 - Lee el búfer llamando a KERN_KDREADTR
 - Para asociar cada hilo con su proceso, llama a KERN_KDTHRMAP.
 
-Para obtener esta información, puedes usar la herramienta de Apple **`trace`** o la herramienta personalizada [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html).
+Para obtener esta información, es posible usar la herramienta de Apple **`trace`** o la herramienta personalizada [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html).
 
 **Ten en cuenta que Kdebug solo está disponible para un usuario a la vez.** Por lo tanto, solo se puede ejecutar una herramienta basada en k-debug a la vez.
 
@@ -430,7 +430,7 @@ Tienes que supervisar tu Mac con un comando como **`sudo eslogger fork exec rena
 
 [**Crescendo**](https://github.com/SuprHackerSteve/Crescendo) es una herramienta GUI con una apariencia que los usuarios de Windows quizá conozcan de _Procmon_, de Microsoft Sysinternals. Esta herramienta permite iniciar y detener la grabación de varios tipos de eventos, filtrarlos por categorías como archivos, procesos, red, etc., y guardar los eventos grabados en formato JSON.
 
-### Apple Instruments
+### <span class="translation-source-anchor" id="apple-instruments"></span>Instrumentos de Apple
 
 [**Apple Instruments**](https://developer.apple.com/library/archive/documentation/Performance/Conceptual/CellularBestPractices/Appendix/Appendix.html) forma parte de las herramientas de desarrollo de Xcode y se utiliza para supervisar el rendimiento de las aplicaciones, identificar fugas de memoria y rastrear la actividad del sistema de archivos.
 
@@ -666,8 +666,8 @@ Al hacer fuzzing en macOS, impide que el Mac entre en reposo:
 Si haces fuzzing a través de una conexión SSH, es importante asegurarte de que la sesión no se cierre. Por tanto, modifica el archivo sshd_config con:
 
 - TCPKeepAlive Sí
-- ClientAliveInterval 0
-- ClientAliveCountMax 0
+- Intervalo de actividad del cliente 0
+- Recuento máximo de actividad del cliente 0
 
 ```bash
 sudo launchctl unload /System/Library/LaunchDaemons/ssh.plist

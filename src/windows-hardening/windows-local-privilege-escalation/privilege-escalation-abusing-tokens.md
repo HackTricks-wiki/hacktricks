@@ -156,7 +156,7 @@ En las versiones modernas de Windows, recuerda que `SeDebugPrivilege` suele bast
 
 #### <span class="translation-source-anchor" id="dump-memory"></span>Volcar memoria
 
-Puedes usar [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) de la [suite SysInternals](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite) para **capturar la memoria de un proceso**. En concreto, esto puede aplicarse al proceso **Local Security Authority Subsystem Service (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)**)** , que se encarga de almacenar las credenciales de usuario una vez que este ha iniciado sesión correctamente en un sistema.
+Puedes usar [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) de la [suite SysInternals](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite) para **capturar la memoria de un proceso**. En concreto, esto puede aplicarse al proceso **Local Security Authority Subsystem Service (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)), que se encarga de almacenar las credenciales del usuario una vez que este ha iniciado sesión correctamente en un sistema.
 
 A continuación, puedes cargar este volcado en mimikatz para obtener contraseñas:
 

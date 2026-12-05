@@ -1,4 +1,4 @@
-# Shells - Linux
+# <span class="translation-source-anchor" id="shells---linux"></span>Intérpretes de comandos - Linux
 
 {{#include ../../banners/hacktricks-training.md}}
 
@@ -6,7 +6,7 @@ Si tienes preguntas sobre alguno de estos shells, puedes consultarlas en [explai
 
 ## <span class="translation-source-anchor" id="full-tty"></span>TTY completo
 
-**Cuando obtengas un shell inverso**[ **lee esta página para obtener un TTY completo**](full-ttys.md).
+**Una vez que obtengas una shell inversa**[ **lee esta página para obtener una TTY completa**](full-ttys.md).
 
 Las cargas útiles básicas de shell inverso recopiladas a continuación también están documentadas en las hojas de referencia de HighOn.Coffee y PayloadsAllTheThings; comprueba que el intérprete y las utilidades estén disponibles en el objetivo antes de elegir una.<sup>[[1]](#references)[[4]](#references)</sup>
 

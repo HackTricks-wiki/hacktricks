@@ -65,7 +65,7 @@ Además de esa información, para descifrar las bases de datos aún necesitas:<s
 - Las **claves maestras de DPAPI**: que se pueden encontrar en `\Users\<username>\AppData\Roaming\Microsoft\Protect`
 - El **nombre de usuario** y la **contraseña** del usuario de Windows
 
-A continuación, puedes usar la herramienta [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html)**:**
+Entonces puedes usar la herramienta [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html):
 
 ![Google Drive - Dropbox: A continuación, puedes usar la herramienta DataProtectionDecryptor](<../../../images/image (443).png>)
 

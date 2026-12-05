@@ -21,7 +21,7 @@ _Una versión mejorada de_ [_RottenPotatoNG_](https://github.com/breenmachine/Ro
 
 ### Resumen <a href="#summary" id="summary"></a>
 
-[**Del archivo README de Juicy Potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md)**:**<sup>[[1]](#references)</sup>
+[**Del archivo Readme de Juicy Potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md):<sup>[[1]](#references)</sup>
 
 [RottenPotatoNG](https://github.com/breenmachine/RottenPotatoNG) y sus [variantes](https://github.com/decoder-it/lonelypotato) aprovechan la cadena de escalada de privilegios basada en el [`BITS`](<https://msdn.microsoft.com/en-us/library/windows/desktop/bb968799(v=vs.85).aspx>) [servicio](https://github.com/breenmachine/RottenPotatoNG/blob/4eefb0dd89decb9763f2bf52c7a067440a9ec1f0/RottenPotatoEXE/MSFRottenPotato/MSFRottenPotato.cpp#L126) que tiene el receptor MiTM en `127.0.0.1:6666` y cuando se cuenta con los privilegios `SeImpersonate` o `SeAssignPrimaryToken`. Durante la revisión de una compilación de Windows, encontramos una configuración en la que `BITS` estaba deshabilitado intencionalmente y el puerto `6666` estaba ocupado.
 
@@ -75,7 +75,7 @@ Optional args:
 
 ### Reflexiones finales <a href="#final-thoughts" id="final-thoughts"></a>
 
-[**Del archivo Readme de juicy-potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts)**:**<sup>[[1]](#references)</sup>
+[**Del archivo README de juicy-potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts):<sup>[[1]](#references)</sup>
 
 Si el usuario tiene los privilegios `SeImpersonate` o `SeAssignPrimaryToken`, entonces eres **SYSTEM**.
 

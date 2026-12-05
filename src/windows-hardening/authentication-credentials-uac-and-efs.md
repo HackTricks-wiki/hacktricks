@@ -2,16 +2,16 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-## <span class="translation-source-anchor" id="applocker-policy"></span>Política de AppLocker
+## <span class="translation-source-anchor" id="applocker-policy"></span>Directiva de AppLocker
 
-Una lista blanca de aplicaciones es una lista de aplicaciones de software o ejecutables aprobados que pueden estar presentes y ejecutarse en un sistema. El objetivo es proteger el entorno frente a malware dañino y software no aprobado que no se ajusta a las necesidades empresariales específicas de una organización.
+Una lista blanca de aplicaciones es una lista de aplicaciones de software o ejecutables aprobados que pueden estar presentes y ejecutarse en un sistema. Su objetivo es proteger el entorno frente a malware dañino y software no aprobado que no se ajuste a las necesidades específicas de la organización.
 
-[AppLocker](https://docs.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/applocker/what-is-applocker) es la **solución de listas blancas de aplicaciones** de Microsoft y proporciona a los administradores de sistemas control sobre **qué aplicaciones y archivos pueden ejecutar los usuarios**. Proporciona un **control granular** sobre ejecutables, scripts, archivos del instalador de Windows, DLL, aplicaciones empaquetadas e instaladores de aplicaciones empaquetadas.\
+[AppLocker](https://docs.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/applocker/what-is-applocker) es la **solución de Microsoft para crear listas blancas de aplicaciones** y ofrece a los administradores del sistema control sobre **qué aplicaciones y archivos pueden ejecutar los usuarios**. Ofrece **control granular** sobre ejecutables, scripts, archivos del instalador de Windows, DLL, aplicaciones empaquetadas e instaladores de aplicaciones empaquetadas.\
 Es habitual que las organizaciones **bloqueen cmd.exe y PowerShell.exe** y el acceso de escritura a ciertos directorios, **pero todo esto se puede eludir**.
 
 ### <span class="translation-source-anchor" id="check"></span>Comprobación
 
-Comprueba qué archivos/extensiones están en la lista negra/blanca:
+Comprueba qué archivos y extensiones están en la lista negra o en la lista blanca:
 
 ```bash
 Get-ApplockerPolicy -Effective -xml
@@ -41,13 +41,13 @@ Get-AppLockerFileInformation -EventLog -EventType Audited -Statistics
 
 Para una prueba de ejecución controlada, compara el registro de eventos de AppLocker: **8003/8006** indican que el EXE/DLL o el script/MSI se habría bloqueado en modo de auditoría; **8004/8007** indican que realmente se bloqueó. Prueba el mismo tipo de archivo y la misma identidad que la ruta de ejecución prevista.<sup>[[8]](#references)</sup>
 
-Esta ruta del registro contiene las configuraciones y directivas aplicadas por AppLocker y permite revisar el conjunto actual de reglas aplicadas en el sistema:
+Esta ruta del Registro contiene las configuraciones y directivas aplicadas por AppLocker, lo que permite revisar el conjunto actual de reglas aplicadas en el sistema:
 
 - `HKLM\Software\Policies\Microsoft\Windows\SrpV2`
 
 ### <span class="translation-source-anchor" id="bypass"></span>Elusión
 
-- **Carpetas con permisos de escritura** útiles para eludir la directiva de AppLocker: si AppLocker permite ejecutar cualquier elemento dentro de `C:\Windows\System32` o `C:\Windows`, hay **carpetas con permisos de escritura** que puedes usar para **eludirla**.
+- **Carpetas con permisos de escritura** útiles para eludir la directiva de AppLocker: Si AppLocker permite ejecutar cualquier elemento dentro de `C:\Windows\System32` o `C:\Windows`, hay **carpetas con permisos de escritura** que puedes usar para **eludirla**.
 
 ```
 C:\Windows\System32\Microsoft\Crypto\RSA\MachineKeys
@@ -56,35 +56,35 @@ C:\Windows\Tasks
 C:\windows\tracing
 ```
 
-- Los binarios [**«LOLBAS»**](https://lolbas-project.github.io/) habitualmente **confiables** también pueden ser útiles para eludir AppLocker.
-- **También es posible eludir las reglas mal redactadas**
-  - Por ejemplo, **`<FilePathCondition Path="%OSDRIVE%*\allowed*"/>`**, puedes crear una **`allowed`, una carpeta llamada así** en cualquier lugar y se permitirá.
+- Los binarios de [**«LOLBAS»**](https://lolbas-project.github.io/), a los que normalmente se **confía** , también pueden ser útiles para eludir AppLocker.
+- **También se pueden eludir las reglas mal escritas**
+  - Por ejemplo, **`<FilePathCondition Path="%OSDRIVE%*\allowed*"/>`**, puedes crear una **carpeta llamada `allowed`** en cualquier lugar y se permitirá.
   - Las organizaciones también suelen centrarse en **bloquear el ejecutable `%System32%\WindowsPowerShell\v1.0\powershell.exe`**, pero se olvidan de las **otras** [**ubicaciones de los ejecutables de PowerShell**](https://www.powershelladmin.com/wiki/PowerShell_Executables_File_System_Locations), como `%SystemRoot%\SysWOW64\WindowsPowerShell\v1.0\powershell.exe` o `PowerShell_ISE.exe`.
-- **La aplicación de reglas a DLL rara vez está habilitada** debido a la carga adicional que puede suponer para un sistema y a la cantidad de pruebas necesarias para garantizar que nada deje de funcionar. Por eso, usar **DLL como puertas traseras ayudará a eludir AppLocker**.
+- **La aplicación de reglas a las DLL casi nunca está habilitada** debido a la carga adicional que puede suponer para el sistema y a la cantidad de pruebas necesarias para garantizar que nada deje de funcionar. Por eso, **usar DLL como puertas traseras ayudará a eludir AppLocker**.
 - Puedes usar [**ReflectivePick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick) o [**SharpPick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick) para **ejecutar código de PowerShell** en cualquier proceso y eludir AppLocker. Para obtener más información, consulta: [https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode](https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode).<sup>[[1]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="credentials-storage"></span>Almacenamiento de credenciales
 
 ### <span class="translation-source-anchor" id="security-accounts-manager-sam"></span>Administrador de cuentas de seguridad (SAM)
 
-Las credenciales locales están en este archivo; las contraseñas están cifradas mediante hash.
+Las credenciales locales se encuentran en este archivo; las contraseñas están cifradas mediante hash.
 
-### <span class="translation-source-anchor" id="local-security-authority-lsa---lsass"></span>Autoridad de seguridad local (LSA): LSASS
+### <span class="translation-source-anchor" id="local-security-authority-lsa---lsass"></span>Autoridad de seguridad local (LSA) - LSASS
 
-Las **credenciales** (cifradas mediante hash) se **guardan** en la **memoria** de este subsistema para el inicio de sesión único.\
-LSA **administra** la **directiva de seguridad** local (directiva de contraseñas, permisos de usuario...), la **autenticación**, los **tokens de acceso**...\
+Las **credenciales** (con hash) se **guardan** en la **memoria** de este subsistema para el inicio de sesión único.\
+**LSA** administra la **política de seguridad** local (política de contraseñas, permisos de usuarios...), la **autenticación**, los **tokens de acceso**...\
 LSA será quien **compruebe** las credenciales proporcionadas en el archivo **SAM** (para un inicio de sesión local) y **se comunique** con el **controlador de dominio** para autenticar a un usuario del dominio.
 
-Las **credenciales** se **guardan** en el **proceso LSASS**: tickets de Kerberos, hashes NT y LM y contraseñas que se pueden descifrar fácilmente.
+Las **credenciales** se **guardan** en el **proceso LSASS**: tickets de Kerberos, hashes NT y LM, contraseñas que se pueden descifrar fácilmente.
 
 ### <span class="translation-source-anchor" id="lsa-secrets"></span>Secretos de LSA
 
-LSA puede guardar algunas credenciales en el disco:
+LSA podría guardar algunas credenciales en el disco:
 
-- Contraseña de la cuenta de equipo de Active Directory (si no se puede acceder al controlador de dominio).
+- Contraseña de la cuenta de equipo de Active Directory (controlador de dominio inaccesible).
 - Contraseñas de las cuentas de los servicios de Windows
 - Contraseñas de las tareas programadas
-- Otras (contraseña de aplicaciones IIS...)
+- Otras (contraseñas de aplicaciones de IIS...)
 
 ### NTDS.dit
 
@@ -92,7 +92,7 @@ Es la base de datos de Active Directory. Solo está presente en los controladore
 
 ## Defender
 
-[**Microsoft Defender**](https://en.wikipedia.org/wiki/Microsoft_Defender) es un antivirus disponible en Windows 10 y Windows 11, y en algunas versiones de Windows Server. **Bloquea** herramientas habituales de pentesting, como **`WinPEAS`**. Sin embargo, hay formas de **eludir estas protecciones**.
+[**Microsoft Defender**](https://en.wikipedia.org/wiki/Microsoft_Defender) es un antivirus disponible en Windows 10 y Windows 11, así como en distintas versiones de Windows Server. **Bloquea** herramientas habituales de pentesting, como **`WinPEAS`**. Sin embargo, hay formas de **eludir estas protecciones**.
 
 ### <span class="translation-source-anchor" id="check-1"></span>Comprobación
 
@@ -132,17 +132,17 @@ EFS protege los archivos mediante cifrado, utilizando una **clave simétrica** c
 
 Los **escenarios de descifrado sin intervención del usuario** incluyen:
 
-- Cuando se mueven archivos o carpetas a un sistema de archivos que no es EFS, como [FAT32](https://en.wikipedia.org/wiki/File_Allocation_Table), se descifran automáticamente.
-- Los archivos cifrados que se envían por la red mediante el protocolo SMB/CIFS se descifran antes de la transmisión.
+- Cuando se mueven archivos o carpetas a un sistema de archivos que no sea EFS, como [FAT32](https://en.wikipedia.org/wiki/File_Allocation_Table), se descifran automáticamente.
+- Los archivos cifrados que se envían a través de la red mediante el protocolo SMB/CIFS se descifran antes de la transmisión.
 
-Este método de cifrado permite el **acceso transparente** del propietario a los archivos cifrados. Sin embargo, cambiar simplemente la contraseña del propietario e iniciar sesión no permitirá descifrarlos.
+Este método de cifrado permite que el propietario tenga **acceso transparente** a los archivos cifrados. Sin embargo, cambiar simplemente la contraseña del propietario e iniciar sesión no permitirá descifrarlos.
 
 **Conclusiones clave**:
 
 - EFS utiliza una FEK simétrica, cifrada con la clave pública del usuario.
-- El descifrado utiliza la clave privada del usuario para acceder a la FEK.
+- Para descifrar se usa la clave privada del usuario para acceder a la FEK.
 - El descifrado automático se produce en condiciones específicas, como al copiar archivos a FAT32 o transmitirlos por la red.
-- El propietario puede acceder a los archivos cifrados sin pasos adicionales.
+- El propietario puede acceder a los archivos cifrados sin realizar pasos adicionales.
 
 ### <span class="translation-source-anchor" id="check-efs-info"></span>Comprobar la información de EFS
 
@@ -158,7 +158,7 @@ certutil -user -importPFX My recovery.pfx
 cipher /d "C:\path\file"
 ```
 
-#### <span class="translation-source-anchor" id="being-authority-system"></span>Convertirse en la autoridad del sistema
+#### <span class="translation-source-anchor" id="being-authority-system"></span>Como autoridad del sistema
 
 Este método requiere que el **usuario víctima** esté **ejecutando** un **proceso** en el host. Si es así, desde una sesión de `meterpreter` puedes suplantar el token de proceso del usuario (`impersonate_token` desde `incognito`). Como alternativa, puedes `migrate` al proceso del usuario.
 
@@ -172,13 +172,13 @@ https://github.com/gentilkiwi/mimikatz/wiki/howto-~-decrypt-EFS-files
 
 ## <span class="translation-source-anchor" id="group-managed-service-accounts-gmsa"></span>Cuentas de servicio administradas de grupo (gMSA)
 
-Microsoft desarrolló las **cuentas de servicio administradas de grupo (gMSA)** para simplificar la administración de las cuentas de servicio en las infraestructuras de TI. A diferencia de las cuentas de servicio tradicionales, que suelen tener habilitada la opción «**La contraseña nunca expira**», las gMSA ofrecen una solución más segura y fácil de administrar:
+Microsoft desarrolló las **cuentas de servicio administradas de grupo (gMSA)** para simplificar la administración de las cuentas de servicio en las infraestructuras de TI. A diferencia de las cuentas de servicio tradicionales, que suelen tener habilitada la opción «**La contraseña nunca caduca**», las gMSA ofrecen una solución más segura y fácil de administrar:
 
 - **Administración automática de contraseñas**: las gMSA usan una contraseña compleja de 240 bytes que normalmente cambia cada 30 días. Los controladores de dominio la derivan mediante material de clave de KDS, lo que elimina la necesidad de actualizar manualmente la contraseña.<sup>[[16]](#references)[[20]](#references)</sup>
-- **Seguridad mejorada**: estas cuentas son inmunes a los bloqueos y no se pueden usar para iniciar sesión de forma interactiva, lo que aumenta su seguridad.
+- **Mayor seguridad**: estas cuentas no pueden bloquearse ni usarse para iniciar sesión de forma interactiva, lo que aumenta su seguridad.
 - **Compatibilidad con varios hosts**: las gMSA se pueden compartir entre varios hosts, por lo que son ideales para servicios que se ejecutan en varios servidores.
-- **Compatibilidad con tareas programadas**: a diferencia de las cuentas de servicio administradas, las gMSA permiten ejecutar tareas programadas.
-- **Administración simplificada de SPN**: el sistema actualiza automáticamente el Nombre principal de servicio (SPN) cuando se modifican los detalles sAMaccount o el nombre DNS del equipo, lo que simplifica la administración de SPN.
+- **Capacidad para ejecutar tareas programadas**: A diferencia de las cuentas de servicio administradas, las gMSA admiten la ejecución de tareas programadas.
+- **Administración simplificada de SPN**: El sistema actualiza automáticamente el Nombre de entidad de servicio (SPN) cuando cambia la información sAMaccount o el nombre DNS del equipo, lo que simplifica la administración de SPN.
 
 Un controlador de dominio construye el atributo LDAP _**msDS-ManagedPassword**_ al leerlo, a partir de material de contraseña derivado de KDS; el valor no es una contraseña almacenada de forma independiente. Normalmente cambia cada 30 días.<sup>[[20]](#references)</sup> El [MSDS-MANAGEDPASSWORD_BLOB](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/a9019740-3d73-46ef-a9ae-3ea8eb86ac2e) devuelto **no es una contraseña cifrada**: su campo `CurrentPassword` contiene la contraseña en texto sin cifrar.<sup>[[14]](#references)</sup> El acceso se comprueba con `msDS-GroupMSAMembership`, por lo que cualquier entidad principal con permisos de recuperación está incluida, no solo los administradores o los hosts del servicio.<sup>[[15]](#references)</sup> La conexión LDAP debe proporcionar confidencialidad, por ejemplo, mediante LDAPS o el sellado SASL.<sup>[[20]](#references)</sup>
 
@@ -186,7 +186,7 @@ Para derivar contraseñas sin conexión tras la exposición de la clave raíz de
 
 ![https://cube0x0.github.io/Relaying-for-gMSA/](../images/asd1.png)<sup>[[3]](#references)</sup>
 
-Puedes leer esta contraseña con [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader)**:**
+Puedes leer esta contraseña con [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader):
 
 ```
 /GMSAPasswordReader --AccountName jkohler
@@ -208,7 +208,7 @@ active-directory-methodology/laps.md
 
 ## <span class="translation-source-anchor" id="ps-constrained-language-mode"></span>Modo de lenguaje restringido de PS
 
-PowerShell [**Modo de lenguaje restringido**](https://devblogs.microsoft.com/powershell/powershell-constrained-language-mode/) **restringe muchas de las funciones** necesarias para usar PowerShell de forma eficaz, como el bloqueo de objetos COM y la autorización exclusiva de tipos de .NET aprobados, flujos de trabajo basados en XAML, clases de PowerShell y mucho más.
+El [**modo de lenguaje restringido**](https://devblogs.microsoft.com/powershell/powershell-constrained-language-mode/) de PowerShell **bloquea muchas de las funciones** necesarias para usar PowerShell de forma eficaz, como los objetos COM, y solo permite tipos de .NET aprobados, flujos de trabajo basados en XAML, clases de PowerShell y más.
 
 ### <span class="translation-source-anchor" id="check-2"></span>**Comprobar**
 
@@ -222,7 +222,7 @@ $ExecutionContext.SessionState.LanguageMode
 `powershell.exe -Version 2` era una opción heredada para volver a una versión anterior, disponible únicamente en equipos con el motor opcional de PowerShell 2 instalado. Ya no se incluye en Windows 11 24H2 ni en Windows Server 2025 actualizados; no lo consideres una forma vigente de eludir CLM.<sup>[[17]](#references)</sup> Con el control de aplicaciones, PowerShell ejecuta el código no confiable en modo de lenguaje restringido, mientras que los scripts de confianza según la directiva pueden ejecutarse en modo de lenguaje completo.<sup>[[18]](#references)</sup>
 
 En configuraciones anteriores, puedes usar [**PSByPassCLM**](https://github.com/padovah4ck/PSByPassCLM).\
-**Para compilarlo, quizá tengas que** **** _**Agregar una referencia**_ -> _Examinar_ ->_Examinar_ -> agregar `C:\Windows\Microsoft.NET\assembly\GAC_MSIL\System.Management.Automation\v4.0_3.0.0.0\31bf3856ad364e35\System.Management.Automation.dll` y **cambiar el proyecto a .Net4.5**.
+**Para compilarlo, puede que tengas que** **** _**Agregar una referencia**_ -> _Examinar_ ->_Examinar_ -> agregar `C:\Windows\Microsoft.NET\assembly\GAC_MSIL\System.Management.Automation\v4.0_3.0.0.0\31bf3856ad364e35\System.Management.Automation.dll` y **cambiar el proyecto a .Net4.5**.
 
 #### <span class="translation-source-anchor" id="direct-bypass"></span>Elusión directa:
 
@@ -266,7 +266,7 @@ Puedes encontrar más información [aquí](https://blog.netspi.com/15-ways-to-by
 
 ## <span class="translation-source-anchor" id="security-support-provider-interface-sspi"></span>Interfaz del proveedor de soporte de seguridad (SSPI)
 
-Es la API que se puede usar para autenticar a los usuarios.
+Es la API que se puede usar para autenticar usuarios.
 
 SSPI se encarga de encontrar el protocolo adecuado para dos equipos que quieren comunicarse. El método preferido para esto es Kerberos. A continuación, SSPI negociará qué protocolo de autenticación se utilizará; estos protocolos de autenticación se denominan proveedores de soporte de seguridad (SSP), se encuentran en cada equipo Windows en forma de DLL, y ambos equipos deben admitir el mismo protocolo para poder comunicarse.
 
@@ -285,9 +285,9 @@ SSPI se encarga de encontrar el protocolo adecuado para dos equipos que quieren 
 
 #### <span class="translation-source-anchor" id="the-negotiation-could-offer-several-methods-or-only-one"></span>La negociación puede ofrecer varios métodos o solo uno.
 
-## <span class="translation-source-anchor" id="uac---user-account-control"></span>UAC: Control de cuentas de usuario
+## <span class="translation-source-anchor" id="uac---user-account-control"></span>UAC - Control de cuentas de usuario
 
-[El Control de cuentas de usuario (UAC)](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/how-user-account-control-works) es una función que permite mostrar una **solicitud de consentimiento para actividades con privilegios elevados**.
+[El Control de cuentas de usuario (UAC)](https://docs.microsoft.com/en-us/windows/security/identity-protection/user-account-control/how-user-account-control-works) es una función que habilita un **aviso de consentimiento para las actividades con privilegios elevados**.
 
 {{#ref}}
 authentication-credentials-uac-and-efs/uac-user-account-control.md

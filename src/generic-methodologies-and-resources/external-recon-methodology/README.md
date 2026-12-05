@@ -207,7 +207,7 @@ Usa también directamente los registros de **transparencia de certificados** :
 - [https://crt.sh/](https://crt.sh/)
 - [https://sslmate.com/certspotter/](https://sslmate.com/certspotter/)
 - [https://search.censys.io/](https://search.censys.io/)
-- [https://chaos.projectdiscovery.io/](https://chaos.projectdiscovery.io/) + [**chaos-client**](https://github.com/projectdiscovery/chaos-client)
+- [https://chaos.projectdiscovery.io/](https://chaos.projectdiscovery.io/) + [**cliente de caos**](https://github.com/projectdiscovery/chaos-client)
 
 ### <span class="translation-source-anchor" id="mail-dmarc-information"></span>Información DMARC del correo
 
@@ -374,7 +374,7 @@ crt(){
 crt tesla.com
 ```
 
-- [**gau**](https://github.com/lc/gau)**:** obtiene URL conocidas de Open Threat Exchange de AlienVault, Wayback Machine y Common Crawl para cualquier dominio.
+- [**gau**](https://github.com/lc/gau): obtiene URL conocidas de Open Threat Exchange de AlienVault, Wayback Machine y Common Crawl para cualquier dominio.
 
 ```bash
 # Get subdomains from GAUs found URLs
@@ -474,7 +474,7 @@ aiodnsbrute -r resolvers -w wordlist.txt -vv -t 1024 domain.com
 
 Después de encontrar subdominios mediante fuentes abiertas y fuerza bruta, puedes generar variaciones de los subdominios encontrados para intentar descubrir aún más. Varias herramientas resultan útiles para este propósito:
 
-- [**dnsgen**](https://github.com/AlephNullSK/dnsgen)**:** Genera permutaciones a partir de dominios y subdominios.
+- [**dnsgen**](https://github.com/AlephNullSK/dnsgen): Genera permutaciones a partir de los dominios y subdominios.
 
 ```bash
 cat subdomains.txt | dnsgen -
@@ -487,7 +487,7 @@ cat subdomains.txt | dnsgen -
 goaltdns -l subdomains.txt -w /tmp/words-permutations.txt -o /tmp/final-words-s3.txt
 ```
 
-- [**gotator**](https://github.com/Josue87/gotator)**:** Genera permutaciones a partir de los dominios y subdominios. Si no se indica un archivo de permutaciones, gotator usará el suyo.
+- [**gotator**](https://github.com/Josue87/gotator): Genera permutaciones a partir de los dominios y subdominios. Si no se indica un archivo de permutaciones, gotator utilizará uno propio.
 
 ```
 gotator -sub subdomains.txt -silent [-perm /tmp/words-permutations.txt]
@@ -508,7 +508,7 @@ cat subdomains.txt | dmut -d /tmp/words-permutations.txt -w 100 \
     --dns-errorLimit 10 --use-pb --verbose -s /tmp/resolvers-trusted.txt
 ```
 
-- [**alterx**](https://github.com/projectdiscovery/alterx)**:** A partir de un dominio, **genera posibles nombres de subdominios nuevos** basándose en los patrones indicados para intentar descubrir más subdominios.
+- [**alterx**](https://github.com/projectdiscovery/alterx): A partir de un dominio, **genera nombres nuevos de posibles subdominios** según los patrones indicados para intentar descubrir más subdominios.
 
 #### <span class="translation-source-anchor" id="smart-permutations-generation"></span>Generación inteligente de permutaciones
 
@@ -520,7 +520,7 @@ make_brute_list.sh adobe.rules adobe.brute
 puredns resolve adobe.brute --write adobe.valid
 ```
 
-- [**subzuf**](https://github.com/elceef/subzuf)**:** _subzuf_ es un fuzzer de fuerza bruta para subdominios, combinado con un algoritmo de guía por respuestas DNS sumamente sencillo pero eficaz. Utiliza un conjunto de datos de entrada proporcionado, como una lista de palabras personalizada o registros históricos de DNS/TLS, para sintetizar con precisión más nombres de dominio relacionados y ampliarlos aún más en un ciclo, basándose en la información recopilada durante el escaneo DNS.
+- [**subzuf**](https://github.com/elceef/subzuf): _subzuf_ es una herramienta de fuzzing por fuerza bruta de subdominios, combinada con un algoritmo de guía mediante respuestas DNS inmensamente sencillo pero eficaz. Utiliza un conjunto de datos de entrada proporcionado, como una lista de palabras personalizada o registros históricos de DNS/TLS, para sintetizar con precisión más nombres de dominio relacionados y ampliarlos aún más en un ciclo, basándose en la información recopilada durante el escaneo DNS.
 
 ```
 echo www | subzuf facebook.com
@@ -576,7 +576,7 @@ ffuf -w subdomains-top1million-5000.txt -u http://10.10.10.208 -H 'Origin: http:
 
 ### <span class="translation-source-anchor" id="buckets-brute-force"></span>**Fuerza bruta de buckets**
 
-Al buscar **subdominios** , fíjate si **apuntan** a algún tipo de **bucket**, y, en ese caso, [**comprueba los permisos**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
+Al buscar **subdominios** , presta atención para ver si **apunta** a algún tipo de **bucket**, y, en ese caso, [**comprueba los permisos**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
 Además, como en este punto conocerás todos los dominios dentro del alcance, intenta [**fuerza bruta con posibles nombres de buckets y comprueba los permisos**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).
 
 ### <span class="translation-source-anchor" id="monitorization"></span>**Monitorización**
@@ -617,7 +617,7 @@ En los pasos anteriores probablemente ya hayas hecho un **reconocimiento de las 
 Ten en cuenta que esto estará **orientado al descubrimiento de aplicaciones web**, así que también debes **realizar el análisis de vulnerabilidades** y el **escaneo de puertos** (**si el alcance lo permite** ).
 
 Un **método rápido** para descubrir **puertos abiertos** relacionados con servidores **web** usando [**masscan** se puede encontrar aquí](../pentesting-network/index.html#http-port-discovery).\
-Otra herramienta práctica para buscar servidores web es [**httprobe**](https://github.com/tomnomnom/httprobe)**,** [**fprobe**](https://github.com/theblackturtle/fprobe) y [**httpx**](https://github.com/projectdiscovery/httpx). Solo tienes que pasarle una lista de dominios y probará a conectarse a los puertos 80 (HTTP) y 443 (HTTPS). Además, puedes indicarle que pruebe otros puertos:
+Otra herramienta sencilla para buscar servidores web es [**httprobe**](https://github.com/tomnomnom/httprobe), [**fprobe**](https://github.com/theblackturtle/fprobe) y [**httpx**](https://github.com/projectdiscovery/httpx). Solo tienes que pasarle una lista de dominios y probará a conectarse a los puertos 80 (HTTP) y 443 (HTTPS). Además, puedes indicarle que pruebe otros puertos:
 
 ```bash
 cat /tmp/domains.txt | httprobe #Test all domains inside the file for port 80 and 443
@@ -644,7 +644,7 @@ También necesitarás listas de palabras con **palabras comunes usadas en los bu
 
 Luego, con esas palabras, deberías generar **permutaciones** (consulta [**Fuerza bruta de DNS de segunda ronda**](#second-dns-bruteforce-round) para obtener más información).
 
-Con las listas de palabras resultantes, podrías usar herramientas como [**cloud_enum**](https://github.com/initstring/cloud_enum)**,** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**,** [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **o** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
+Con las listas de palabras resultantes, podrías usar herramientas como [**cloud_enum**](https://github.com/initstring/cloud_enum), [**CloudScraper**](https://github.com/jordanpotti/CloudScraper), [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **o** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
 
 Recuerda que, al buscar activos en la nube, debes **buscar algo más que solo buckets en AWS**.
 
