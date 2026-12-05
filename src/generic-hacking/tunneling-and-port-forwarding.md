@@ -43,7 +43,7 @@ evil-winrm -u username -i Jump
 ssh -Y -C <user>@<ip> #-Y is less secure but faster than -X
 ```
 
-### <span class="translation-source-anchor" id="remote-port2port"></span>Απομακρυσμένη θύρα προς θύρα
+### <span class="translation-source-anchor" id="remote-port2port"></span>Απομακρυσμένο Port2Port
 
 Άνοιγμα νέας θύρας στον διακομιστή SSH --> Άλλη θύρα
 
@@ -57,7 +57,7 @@ ssh -R 0.0.0.0:10521:127.0.0.1:1521 user@10.0.0.1 #Local port 1521 accessible in
 ssh -R 0.0.0.0:10521:10.0.0.1:1521 user@10.0.0.1 #Remote port 1521 accessible in port 10521 from everywhere
 ```
 
-### Θύρα προς θύρα
+### Port2Port
 
 Τοπική θύρα --> Παραβιασμένος κεντρικός υπολογιστής (SSH) --> Third_box:Port
 
@@ -552,7 +552,7 @@ echo y | plink.exe -l root -pw password [-P 2222] -R 9090:127.0.0.1:9090 10.11.0
 
 ## Windows netsh
 
-### <span class="translation-source-anchor" id="port2port-3"></span>Port2Port
+### Port2Port
 
 Χρησιμοποιήστε ένα περιβάλλον με τα απαιτούμενα δικαιώματα στον υπολογιστή κατά τη δημιουργία ή την αλλαγή μόνιμων κανόνων `portproxy`. Η Microsoft τεκμηριώνει τις μορφές προσθήκης, εμφάνισης και διαγραφής `v4tov4` που χρησιμοποιούνται παρακάτω.<sup>[[24]](#references)</sup>
 

@@ -90,7 +90,7 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 >
 > Άλλα τελικά σημεία API βρίσκονται στον πηγαίο κώδικα του [**SecKeyChain.h**](https://opensource.apple.com/source/libsecurity_keychain/libsecurity_keychain-55017/lib/SecKeychain.h.auto.html).
 
-Καταχωρίστε και λάβετε **πληροφορίες** για κάθε καταχώριση στην αλυσίδα κλειδιών χρησιμοποιώντας το **Security Framework** ή μπορείτε επίσης να ελέγξετε το εργαλείο CLI ανοιχτού κώδικα της Apple [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Ορισμένα παραδείγματα API:<sup>[[1]](#references)</sup>
+Καταγράψτε και λάβετε **πληροφορίες** για κάθε καταχώριση στο keychain χρησιμοποιώντας το **Security Framework** ή μπορείτε επίσης να ελέγξετε το εργαλείο γραμμής εντολών ανοιχτού κώδικα της Apple [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Μερικά παραδείγματα API:<sup>[[1]](#references)</sup>
 
 - Το API **`SecItemCopyMatching`** παρέχει πληροφορίες για κάθε καταχώριση, ενώ υπάρχουν ορισμένα χαρακτηριστικά που μπορείτε να ορίσετε κατά τη χρήση του:
   - **`kSecReturnData`**: Αν είναι true, θα επιχειρήσει να αποκρυπτογραφήσει τα δεδομένα (ορίστε το σε false για να αποφύγετε πιθανά αναδυόμενα παράθυρα)

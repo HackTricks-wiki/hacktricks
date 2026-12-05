@@ -21,7 +21,7 @@ _Μια πιο «γλυκιά» έκδοση του_ [_RottenPotatoNG_](https://
 
 ### Σύνοψη <a href="#summary" id="summary"></a>
 
-[**Από το αρχείο Readme του juicy-potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md)**:**<sup>[[1]](#references)</sup>
+[**Από το αρχείο Readme του juicy-potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md):<sup>[[1]](#references)</sup>
 
 [Το RottenPotatoNG](https://github.com/breenmachine/RottenPotatoNG) και οι [παραλλαγές](https://github.com/decoder-it/lonelypotato) του αξιοποιούν την αλυσίδα κλιμάκωσης προνομίων που βασίζεται στην [`BITS`](<https://msdn.microsoft.com/en-us/library/windows/desktop/bb968799(v=vs.85).aspx>) [υπηρεσία](https://github.com/breenmachine/RottenPotatoNG/blob/4eefb0dd89decb9763f2bf52c7a067440a9ec1f0/RottenPotatoEXE/MSFRottenPotato/MSFRottenPotato.cpp#L126) με ακροατή MiTM στη διεύθυνση `127.0.0.1:6666` και όταν διαθέτετε τα προνόμια `SeImpersonate` ή `SeAssignPrimaryToken`. Κατά την εξέταση μιας έκδοσης των Windows, εντοπίσαμε μια διαμόρφωση όπου η `BITS` ήταν απενεργοποιημένη σκόπιμα και η θύρα `6666` ήταν κατειλημμένη.
 
@@ -75,7 +75,7 @@ Optional args:
 
 ### Τελικές σκέψεις <a href="#final-thoughts" id="final-thoughts"></a>
 
-[**Από το αρχείο Readme του juicy-potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts)**:**<sup>[[1]](#references)</sup>
+[**Από το Readme του juicy-potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts):<sup>[[1]](#references)</sup>
 
 Αν ο χρήστης έχει δικαιώματα `SeImpersonate` ή `SeAssignPrimaryToken`, τότε είστε **SYSTEM**.
 

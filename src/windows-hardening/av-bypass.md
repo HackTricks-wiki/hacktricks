@@ -2,7 +2,7 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-**Αυτή η σελίδα γράφτηκε αρχικά από** [**@m2rc_p**](https://twitter.com/m2rc_p)**!**
+**Αυτή η σελίδα γράφτηκε αρχικά από τον/την** [**@m2rc_p**](https://twitter.com/m2rc_p)!
 
 ## <span class="translation-source-anchor" id="stop-defender"></span>Διακοπή του Defender
 
@@ -486,11 +486,11 @@ autotok.sh Confused.exe  # wrapper that performs the 3 steps above sequentially
 - [**Obfuscator-LLVM**](https://github.com/obfuscator-llvm/obfuscator): Στόχος αυτού του έργου είναι να προσφέρει ένα παρακλάδι της σουίτας μεταγλώττισης [LLVM](http://www.llvm.org/) ανοικτού κώδικα, με δυνατότητα ενίσχυσης της ασφάλειας του λογισμικού μέσω της [συσκότισης κώδικα](<http://en.wikipedia.org/wiki/Obfuscation_(software)>) και της προστασίας από αλλοίωση.
 - [**ADVobfuscator**](https://github.com/andrivet/ADVobfuscator): Το ADVobfuscator δείχνει πώς μπορεί να χρησιμοποιηθεί η γλώσσα `C++11/14` για τη δημιουργία συσκοτισμένου κώδικα κατά τον χρόνο μεταγλώττισης, χωρίς τη χρήση εξωτερικού εργαλείου και χωρίς τροποποίηση του μεταγλωττιστή.
 - [**obfy**](https://github.com/fritzone/obfy): Προσθέτει ένα επίπεδο συσκοτισμένων πράξεων, το οποίο δημιουργείται από το πλαίσιο μεταπρογραμματισμού προτύπων της C++ και δυσκολεύει λίγο τη ζωή όποιου θέλει να παραβιάσει την εφαρμογή.
-- [**Alcatraz**](https://github.com/weak1337/Alcatraz)**:** Το Alcatraz είναι ένας συσκοτιστής δυαδικών αρχείων x64 που μπορεί να συσκοτίσει διάφορα αρχεία PE, μεταξύ των οποίων: .exe, .dll, .sys
+- [**Alcatraz**](https://github.com/weak1337/Alcatraz): Το Alcatraz είναι ένας συσκοτιστή δυαδικών αρχείων x64 που μπορεί να συσκοτίσει διάφορα αρχεία PE, όπως: .exe, .dll, .sys
 - [**metame**](https://github.com/a0rtega/metame): Το Metame είναι μια απλή μηχανή μεταμορφικού κώδικα για αυθαίρετα εκτελέσιμα αρχεία.
 - [**ropfuscator**](https://github.com/ropfuscator/ropfuscator): Το ROPfuscator είναι ένα πλαίσιο συσκότισης κώδικα λεπτομερούς επιπέδου για γλώσσες που υποστηρίζονται από το LLVM, το οποίο χρησιμοποιεί ROP (προγραμματισμό προσανατολισμένο στην επιστροφή). Το ROPfuscator συσκοτίζει ένα πρόγραμμα σε επίπεδο κώδικα assembly, μετατρέποντας τις κανονικές εντολές σε αλυσίδες ROP και ανατρέποντας τη φυσική μας αντίληψη για την κανονική ροή ελέγχου.
 - [**Nimcrypt**](https://github.com/icyguider/nimcrypt): Το Nimcrypt είναι ένα .NET PE crypter γραμμένο σε Nim.
-- [**inceptor**](https://github.com/klezVirus/inceptor)**:** Το Inceptor μπορεί να μετατρέψει υπάρχοντα αρχεία EXE/DLL σε shellcode και στη συνέχεια να τα φορτώσει.
+- [**inceptor**](https://github.com/klezVirus/inceptor): Το Inceptor μπορεί να μετατρέψει υπάρχοντα αρχεία EXE/DLL σε shellcode και στη συνέχεια να τα φορτώσει
 
 ### <span class="translation-source-anchor" id="llvm-compiler-assisted-per-function-self-masking"></span>Αυτοσυσκότιση ανά συνάρτηση με υποβοήθηση του μεταγλωττιστή LLVM
 

@@ -643,7 +643,7 @@ for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executabl
 )
 ```
 
-**Έλεγχος δικαιωμάτων των φακέλων των εκτελέσιμων αρχείων των διεργασιών (**[**DLL Hijacking**](dll-hijacking/index.html)**)**
+**Έλεγχος δικαιωμάτων των φακέλων των εκτελέσιμων αρχείων των διεργασιών (**[**Παραβίαση DLL**](dll-hijacking/index.html))
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v
@@ -817,7 +817,7 @@ net stop [service name] && net start [service name]
 
 Αν μια υπηρεσία εκτελείται ως **`LocalSystem`**, **`LocalService`**, **`NetworkService`** ή ως προνομιούχος λογαριασμός τομέα, αλλά **χρήστες με χαμηλά προνόμια μπορούν να τροποποιήσουν το EXE της υπηρεσίας ή τον γονικό φάκελό του**, η υπηρεσία μπορεί συχνά να παραβιαστεί με **αντικατάσταση του δυαδικού αρχείου και επανεκκίνηση της υπηρεσίας**.
 
-**Ελέγξτε αν μπορείτε να τροποποιήσετε το δυαδικό αρχείο που εκτελείται από μια υπηρεσία** ή αν έχετε **δικαιώματα εγγραφής στον φάκελο** όπου βρίσκεται το δυαδικό αρχείο ([**Παραβίαση DLL**](dll-hijacking/index.html)).\
+**Έλεγξε αν μπορείς να τροποποιήσεις το δυαδικό αρχείο που εκτελείται από μια υπηρεσία** ή αν έχεις **δικαιώματα εγγραφής στον φάκελο** όπου βρίσκεται το δυαδικό αρχείο ([**Παραβίαση DLL**](dll-hijacking/index.html)).\
 Μπορείτε να εντοπίσετε κάθε δυαδικό αρχείο που εκτελείται από μια υπηρεσία χρησιμοποιώντας το **wmic** (όχι το system32) και να ελέγξετε τα δικαιώματά σας με το **icacls**:
 
 ```bash
@@ -1620,7 +1620,7 @@ function Get-ApplicationHost {
 ### SCClient / SCCM
 
 Ελέγξτε αν υπάρχει το `C:\Windows\CCM\SCClient.exe`.\
-Τα προγράμματα εγκατάστασης **εκτελούνται με δικαιώματα SYSTEM**, πολλά είναι ευάλωτα σε **DLL Sideloading (πληροφορίες από** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**).**
+Τα προγράμματα εγκατάστασης **εκτελούνται με δικαιώματα SYSTEM**, πολλά είναι ευάλωτα σε **DLL Sideloading (πληροφορίες από** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)).
 
 ```bash
 $result = Get-WmiObject -Namespace "root\ccm\clientSDK" -Class CCM_Application -Property * | select Name,SoftwareVersion
@@ -2561,13 +2561,13 @@ sc start newservicename
 
 ### <span class="translation-source-anchor" id="high--seimpersonate-privilege-to-system"></span>Υψηλή ακεραιότητα + δικαίωμα SeImpersonate σε System
 
-**Μπορείτε να** [**βρείτε τον κώδικα εδώ**](seimpersonate-from-high-to-system.md).
+**Μπορείτε** [**να βρείτε τον κώδικα εδώ**](seimpersonate-from-high-to-system.md).
 
 ### <span class="translation-source-anchor" id="from-sedebug--seimpersonate-to-full-token-privileges"></span>Από SeDebug + SeImpersonate σε πλήρη δικαιώματα διακριτικού
 
 Αν διαθέτετε αυτά τα δικαιώματα διακριτικού (πιθανότατα θα τα βρείτε ήδη σε μια διεργασία με υψηλή ακεραιότητα), θα μπορείτε να **ανοίξετε σχεδόν οποιαδήποτε διεργασία** (εκτός από προστατευμένες διεργασίες) με το δικαίωμα SeDebug, **αντιγράψετε το διακριτικό** της διεργασίας και να δημιουργήσετε μια **αυθαίρετη διεργασία με αυτό το διακριτικό**.\
 Με αυτήν την τεχνική συνήθως **επιλέγεται οποιαδήποτε διεργασία εκτελείται ως SYSTEM και διαθέτει όλα τα δικαιώματα του διακριτικού** (_ναι, μπορείτε να βρείτε διεργασίες SYSTEM χωρίς όλα τα δικαιώματα του διακριτικού_).\
-**Μπορείτε να βρείτε ένα** [**παράδειγμα κώδικα που εκτελεί την προτεινόμενη τεχνική εδώ**](sedebug-+-seimpersonate-copy-token.md).
+**Μπορείτε να βρείτε ένα** [**παράδειγμα κώδικα που υλοποιεί την προτεινόμενη τεχνική εδώ**](sedebug-+-seimpersonate-copy-token.md).
 
 ### <span class="translation-source-anchor" id="named-pipes"></span>**Επώνυμοι αγωγοί**
 
@@ -2578,7 +2578,7 @@ sc start newservicename
 ### <span class="translation-source-anchor" id="dll-hijacking"></span>Παραβίαση φόρτωσης DLL
 
 Αν καταφέρετε να **παραβιάσετε ένα DLL** που **φορτώνεται** από μια **διεργασία** που εκτελείται ως **SYSTEM** , θα μπορείτε να εκτελέσετε αυθαίρετο κώδικα με αυτά τα δικαιώματα. Επομένως, η παραβίαση φόρτωσης DLL είναι επίσης χρήσιμη για αυτόν τον τύπο κλιμάκωσης προνομίων και, επιπλέον, είναι πολύ **ευκολότερο να επιτευχθεί από μια διεργασία υψηλής ακεραιότητας** , καθώς αυτή θα έχει **δικαιώματα εγγραφής** στους φακέλους που χρησιμοποιούνται για τη φόρτωση DLL.\
-**Μπορείτε να** [**μάθετε περισσότερα για την παραβίαση φόρτωσης DLL εδώ**](dll-hijacking/index.html).
+**Μπορείτε** [**να μάθετε περισσότερα για την παραβίαση μέσω DLL hijacking εδώ**](dll-hijacking/index.html).
 
 ### <span class="translation-source-anchor" id="from-administrator-or-network-service-to-system"></span>**Από Administrator ή Network Service σε System**
 
@@ -2602,7 +2602,7 @@ sc start newservicename
 
 [**PrivescCheck**](https://github.com/itm4n/PrivescCheck)\
 [**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- Έλεγχος για εσφαλμένες ρυθμίσεις και ευαίσθητα αρχεία (**[**δείτε εδώ**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**). Εντοπίστηκε.**\
-[**JAWS**](https://github.com/411Hall/JAWS) **-- Έλεγχος για πιθανές εσφαλμένες ρυθμίσεις και συλλογή πληροφοριών (**[**δείτε εδώ**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**).**\
+[**JAWS**](https://github.com/411Hall/JAWS) **-- Ελέγξτε για πιθανές εσφαλμένες ρυθμίσεις και συλλέξτε πληροφορίες (**[**δείτε εδώ**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)).\
 [**privesc** ](https://github.com/enjoiz/Privesc)**-- Έλεγχος για εσφαλμένες ρυθμίσεις**\
 [**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- Εξάγει αποθηκευμένες πληροφορίες συνεδριών PuTTY, WinSCP, SuperPuTTY, FileZilla και RDP. Χρησιμοποιήστε το -Thorough τοπικά.**\
 [**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- Εξάγει διαπιστευτήρια από τη Διαχείριση διαπιστευτηρίων. Εντοπίστηκε.**\
@@ -2615,7 +2615,7 @@ sc start newservicename
 **Εκτελέσιμο**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- Αναζήτηση για γνωστές ευπάθειες κλιμάκωσης δικαιωμάτων (πρέπει να γίνει μεταγλώττιση με το VisualStudio) ([**μεταγλωττισμένο εκ των προτέρων**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
-[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Εξετάζει τον κεντρικό υπολογιστή αναζητώντας εσφαλμένες ρυθμίσεις (περισσότερο εργαλείο συλλογής πληροφοριών παρά κλιμάκωσης δικαιωμάτων) (πρέπει να γίνει μεταγλώττιση) **(**[**μεταγλωττισμένο εκ των προτέρων**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
+[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Εξετάζει τον κεντρικό υπολογιστή για λανθασμένες ρυθμίσεις (περισσότερο εργαλείο συλλογής πληροφοριών παρά κλιμάκωσης προνομίων) (πρέπει να μεταγλωττιστεί) ([**μεταγλωττισμένη έκδοση**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt))\
 [**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- Εξάγει διαπιστευτήρια από πολλά προγράμματα (υπάρχει μεταγλωττισμένο εκτελέσιμο στο GitHub)**\
 [**SharpUP**](https://github.com/GhostPack/SharpUp) **-- Μεταφορά του PowerUp σε C#**\
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- Έλεγχος για εσφαλμένες ρυθμίσεις (υπάρχει μεταγλωττισμένο εκτελέσιμο στο GitHub). Δεν συνιστάται. Δεν λειτουργεί καλά στα Windows 10.\

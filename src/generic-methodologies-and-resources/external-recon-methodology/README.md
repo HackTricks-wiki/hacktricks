@@ -374,7 +374,7 @@ crt(){
 crt tesla.com
 ```
 
-- [**gau**](https://github.com/lc/gau)**:** ανακτά γνωστές διευθύνσεις URL για οποιονδήποτε τομέα από το Open Threat Exchange της AlienVault, το Wayback Machine και το Common Crawl.
+- [**gau**](https://github.com/lc/gau): ανακτά γνωστές διευθύνσεις URL από το Open Threat Exchange της AlienVault, το Wayback Machine και το Common Crawl για οποιονδήποτε τομέα.
 
 ```bash
 # Get subdomains from GAUs found URLs
@@ -474,7 +474,7 @@ aiodnsbrute -r resolvers -w wordlist.txt -vv -t 1024 domain.com
 
 Αφού εντοπίσετε υποτομείς μέσω ανοιχτών πηγών και εξαντλητικής αναζήτησης, μπορείτε να δημιουργήσετε παραλλαγές των υποτομέων που βρέθηκαν, για να προσπαθήσετε να εντοπίσετε ακόμη περισσότερους. Για τον σκοπό αυτό είναι χρήσιμα διάφορα εργαλεία:
 
-- Το [**dnsgen**](https://github.com/AlephNullSK/dnsgen)**:** Δεδομένων των τομέων και των υποτομέων, δημιουργεί μεταθέσεις.
+- [**dnsgen**](https://github.com/AlephNullSK/dnsgen): Δεδομένων των domains και των subdomains, δημιουργεί παραλλαγές.
 
 ```bash
 cat subdomains.txt | dnsgen -
@@ -487,7 +487,7 @@ cat subdomains.txt | dnsgen -
 goaltdns -l subdomains.txt -w /tmp/words-permutations.txt -o /tmp/final-words-s3.txt
 ```
 
-- [**gotator**](https://github.com/Josue87/gotator)**:** Με δεδομένους τους τομείς και τους υποτομείς, δημιουργεί παραλλαγές. Αν δεν έχει οριστεί αρχείο παραλλαγών, το gotator θα χρησιμοποιήσει το δικό του.
+- [**gotator**](https://github.com/Josue87/gotator): Δεδομένων των domains και των subdomains, δημιουργεί παραλλαγές. Αν δεν οριστεί αρχείο παραλλαγών, το gotator θα χρησιμοποιήσει το δικό του.
 
 ```
 gotator -sub subdomains.txt -silent [-perm /tmp/words-permutations.txt]
@@ -508,7 +508,7 @@ cat subdomains.txt | dmut -d /tmp/words-permutations.txt -w 100 \
     --dns-errorLimit 10 --use-pb --verbose -s /tmp/resolvers-trusted.txt
 ```
 
-- [**alterx**](https://github.com/projectdiscovery/alterx)**:** Με βάση έναν τομέα, **δημιουργεί ονόματα νέων πιθανών υποτομέων** σύμφωνα με τα καθορισμένα μοτίβα, για να προσπαθήσει να εντοπίσει περισσότερους υποτομείς.
+- [**alterx**](https://github.com/projectdiscovery/alterx): Με βάση έναν τομέα, **δημιουργεί νέα πιθανά ονόματα υποτομέων** με βάση τα υποδεικνυόμενα μοτίβα, για να προσπαθήσει να ανακαλύψει περισσότερους υποτομείς.
 
 #### <span class="translation-source-anchor" id="smart-permutations-generation"></span>Έξυπνη δημιουργία παραλλαγών
 
@@ -520,7 +520,7 @@ make_brute_list.sh adobe.rules adobe.brute
 puredns resolve adobe.brute --write adobe.valid
 ```
 
-- [**subzuf**](https://github.com/elceef/subzuf)**:** Το _subzuf_ είναι ένα εργαλείο fuzzing για εξαντλητική αναζήτηση υποτομέων, σε συνδυασμό με έναν εξαιρετικά απλό αλλά αποτελεσματικό αλγόριθμο που καθοδηγείται από τις αποκρίσεις DNS. Χρησιμοποιεί ένα παρεχόμενο σύνολο δεδομένων εισόδου, όπως μια προσαρμοσμένη λίστα λέξεων ή ιστορικά αρχεία DNS/TLS, για να συνθέσει με ακρίβεια περισσότερα αντίστοιχα ονόματα τομέων και να τα επεκτείνει ακόμη περισσότερο σε επαναληπτικό βρόχο, με βάση τις πληροφορίες που συλλέγονται κατά τη σάρωση DNS.
+- [**subzuf**](https://github.com/elceef/subzuf): Το _subzuf_ είναι ένα εργαλείο fuzzing υποτομέων με brute force, σε συνδυασμό με έναν εξαιρετικά απλό αλλά αποτελεσματικό αλγόριθμο που καθοδηγείται από τις αποκρίσεις DNS. Χρησιμοποιεί ένα παρεχόμενο σύνολο δεδομένων εισόδου, όπως μια προσαρμοσμένη λίστα λέξεων ή ιστορικά αρχεία DNS/TLS, για να συνθέσει με ακρίβεια περισσότερα αντίστοιχα ονόματα τομέων και να τα επεκτείνει ακόμη περισσότερο σε επαναληπτικό βρόχο, με βάση τις πληροφορίες που συλλέγονται κατά τη σάρωση DNS.
 
 ```
 echo www | subzuf facebook.com
@@ -576,7 +576,7 @@ ffuf -w subdomains-top1million-5000.txt -u http://10.10.10.208 -H 'Origin: http:
 
 ### <span class="translation-source-anchor" id="buckets-brute-force"></span>**Εξαντλητική αναζήτηση buckets**
 
-Κατά την αναζήτηση για **υποτομείς** , προσέξτε αν **κατευθύνονται** σε κάποιο είδος **bucket**, και σε αυτή την περίπτωση [**ελέγξτε τα δικαιώματα**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
+Κατά την αναζήτηση **υποτομέων** , προσέξτε μήπως **κατευθύνεται** σε κάποιο είδος **bucket**, και, σε αυτή την περίπτωση, [**ελέγξτε τα δικαιώματα**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
 Επίσης, αφού σε αυτό το σημείο θα γνωρίζετε όλους τους τομείς εντός του πεδίου εφαρμογής, δοκιμάστε να [**εξαναγκάσετε με brute force πιθανά ονόματα bucket και να ελέγξετε τα δικαιώματα**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).
 
 ### <span class="translation-source-anchor" id="monitorization"></span>**Παρακολούθηση**
@@ -617,7 +617,7 @@ _Λάβετε υπόψη ότι μερικές φορές ο υποτομέας 
 Παρακαλούμε, σημειώστε ότι αυτό θα είναι **προσανατολισμένο στον εντοπισμό εφαρμογών ιστού**, επομένως θα πρέπει να κάνετε και **έλεγχο ευπαθειών** και **σάρωση θυρών** (**εφόσον επιτρέπεται** από το πεδίο εφαρμογής).
 
 Μια **γρήγορη μέθοδος** για τον εντοπισμό **ανοιχτών θυρών** που σχετίζονται με διακομιστές **ιστού** , με τη χρήση μπορείτε να βρείτε εδώ το [**masscan** ](../pentesting-network/index.html#http-port-discovery).\
-Ένα ακόμη εύχρηστο εργαλείο για την αναζήτηση διακομιστών ιστού είναι το [**httprobe**](https://github.com/tomnomnom/httprobe)**,** το [**fprobe**](https://github.com/theblackturtle/fprobe) και το [**httpx**](https://github.com/projectdiscovery/httpx). Απλώς δίνετε μια λίστα τομέων και το εργαλείο θα προσπαθήσει να συνδεθεί στις θύρες 80 (http) και 443 (https). Επιπλέον, μπορείτε να ορίσετε να δοκιμαστούν και άλλες θύρες:
+Ένα ακόμη εύχρηστο εργαλείο για την αναζήτηση διακομιστών ιστού είναι το [**httprobe**](https://github.com/tomnomnom/httprobe), το [**fprobe**](https://github.com/theblackturtle/fprobe) και το [**httpx**](https://github.com/projectdiscovery/httpx). Απλώς δίνετε μια λίστα τομέων και το εργαλείο θα προσπαθήσει να συνδεθεί στις θύρες 80 (http) και 443 (https). Επιπλέον, μπορείτε να ορίσετε να δοκιμαστούν και άλλες θύρες:
 
 ```bash
 cat /tmp/domains.txt | httprobe #Test all domains inside the file for port 80 and 443
@@ -628,7 +628,7 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 
 Τώρα που έχετε εντοπίσει **όλους τους διακομιστές ιστού** που περιλαμβάνονται στο πεδίο εφαρμογής (ανάμεσα στις **IP** της εταιρείας και σε όλους τους **τομείς** και τους **υποτομείς**), πιθανότατα **δεν ξέρετε από πού να ξεκινήσετε**. Ας το απλοποιήσουμε, λοιπόν, ξεκινώντας απλώς με τη λήψη στιγμιότυπων οθόνης όλων τους. Απλώς **ρίχνοντας μια ματιά** στην **κύρια σελίδα** , μπορείτε να εντοπίσετε **παράξενα** τελικά σημεία που είναι πιο **πιθανό** να είναι **ευάλωτα**.
 
-Για να εφαρμόσετε την παραπάνω ιδέα, μπορείτε να χρησιμοποιήσετε τα [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), το [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), το [**Gowitness**](https://github.com/sensepost/gowitness) ή το [**webscreenshot**](https://github.com/maaaaz/webscreenshot).
+Για να υλοποιήσετε την προτεινόμενη ιδέα, μπορείτε να χρησιμοποιήσετε τα [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), το [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), το [**Gowitness**](https://github.com/sensepost/gowitness) ή το [**webscreenshot**](https://github.com/maaaaz/webscreenshot).
 
 Επιπλέον, μπορείτε στη συνέχεια να χρησιμοποιήσετε το [**eyeballer**](https://github.com/BishopFox/eyeballer) για να αναλύσετε όλα τα **στιγμιότυπα οθόνης** και να σας υποδείξει **ποια είναι πιθανό να περιέχουν ευπάθειες** και ποια όχι.
 
@@ -644,7 +644,7 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 
 Στη συνέχεια, με αυτές τις λέξεις θα πρέπει να δημιουργήσετε **παραλλαγές** (για περισσότερες πληροφορίες, δείτε τη [**Δεύτερη προσπάθεια DNS brute-force**](#second-dns-bruteforce-round)).
 
-Με τις λίστες λέξεων που προκύπτουν, μπορείτε να χρησιμοποιήσετε εργαλεία όπως τα [**cloud_enum**](https://github.com/initstring/cloud_enum)**,** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**,** το [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **ή** το [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
+Με τις λίστες λέξεων που προκύπτουν, μπορείτε να χρησιμοποιήσετε εργαλεία όπως τα [**cloud_enum**](https://github.com/initstring/cloud_enum), [**CloudScraper**](https://github.com/jordanpotti/CloudScraper), το [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **ή** το [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
 
 Να θυμάστε ότι, όταν αναζητάτε στοιχεία νέφους, θα πρέπει να **ψάχνετε για περισσότερα από τα buckets στο AWS**.
 

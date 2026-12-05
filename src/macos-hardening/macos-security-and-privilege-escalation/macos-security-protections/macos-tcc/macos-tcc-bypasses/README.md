@@ -474,7 +474,7 @@ mkdir /tmp/snap
 ls /tmp/snap/Users/admin_user # This will work
 ```
 
-Μια πιο λεπτομερής εξήγηση [**υπάρχει στην αρχική αναφορά**](https://theevilbit.github.io/posts/cve_2020_9771/).<sup>[[20]](#references)</sup>
+Μια πιο λεπτομερής εξήγηση μπορεί να [**βρεθεί στην αρχική αναφορά**](https://theevilbit.github.io/posts/cve_2020_9771/).<sup>[[20]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="cve-2021-1784--cve-2021-30808---mount-over-tcc-file"></span>CVE-2021-1784 & CVE-2021-30808 - Προσάρτηση πάνω από αρχείο TCC
 
@@ -546,7 +546,7 @@ sudo plutil -p /var/db/locationd/clients.plist | head -40
 
 ## <span class="translation-source-anchor" id="synthetic-clicks"></span>Συνθετικά κλικ
 
-Αυτό δεν λειτουργεί πλέον, αλλά [**λειτουργούσε παλαιότερα**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1)**:**
+Αυτό δεν λειτουργεί πλέον, αλλά [**λειτουργούσε παλαιότερα**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1):
 
 <figure><img src="../../../../../images/image (29).png" alt=""><figcaption></figcaption></figure>
 

@@ -69,7 +69,7 @@
 
 ### <span class="translation-source-anchor" id="syscalls"></span>κλήσεις συστήματος
 
-Υπάρχουν διαφορετικές κατηγορίες κλήσεων συστήματος· [**μπορείτε να τις βρείτε εδώ**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h)**:**
+Υπάρχουν διαφορετικές κατηγορίες κλήσεων συστήματος, μπορείτε να [**τις βρείτε εδώ**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h):
 
 ```c
 #define SYSCALL_CLASS_NONE	0	/* Invalid */
@@ -80,7 +80,7 @@
 #define SYSCALL_CLASS_IPC	5	/* Mach IPC */
 ```
 
-Στη συνέχεια, μπορείτε να βρείτε τον αριθμό κάθε κλήσης συστήματος [**σε αυτήν τη διεύθυνση URL**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)**:**
+Στη συνέχεια, μπορείτε να βρείτε τον αριθμό κάθε κλήσης συστήματος [**σε αυτήν τη διεύθυνση URL**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master):
 
 ```c
 0	AUE_NULL	ALL	{ int nosys(void); }   { indirect syscall }

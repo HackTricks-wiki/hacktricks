@@ -65,7 +65,7 @@
 - Τα **κύρια κλειδιά DPAPI**: Μπορείτε να τα βρείτε στο `\Users\<username>\AppData\Roaming\Microsoft\Protect`
 - Το **όνομα χρήστη** και ο **κωδικός πρόσβασης** του χρήστη των Windows
 
-Στη συνέχεια, μπορείτε να χρησιμοποιήσετε το εργαλείο [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html)**:**
+Στη συνέχεια, μπορείτε να χρησιμοποιήσετε το εργαλείο [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html):
 
 ![Google Drive - Dropbox: Στη συνέχεια, μπορείτε να χρησιμοποιήσετε το εργαλείο DataProtectionDecryptor](<../../../images/image (443).png>)
 

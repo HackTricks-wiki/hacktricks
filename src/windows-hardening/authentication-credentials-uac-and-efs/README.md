@@ -156,7 +156,7 @@ sc query windefend
 
 ![Αναμετάδοση ελέγχου ταυτότητας NTLM για ανάκτηση κωδικού πρόσβασης gMSA](../../images/asd1.png)<sup>[[1]](#references)</sup>
 
-Μπορείτε να διαβάσετε αυτόν τον κωδικό πρόσβασης με το [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader)**:**<sup>[[2]](#references)</sup>
+Μπορείτε να διαβάσετε αυτόν τον κωδικό πρόσβασης με το [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader):<sup>[[2]](#references)</sup>
 
 ```
 /GMSAPasswordReader --AccountName jkohler

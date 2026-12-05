@@ -782,7 +782,7 @@ hash-identifier
 
 ### <span class="translation-source-anchor" id="wordlist-generation-tools"></span>**Εργαλεία δημιουργίας λιστών λέξεων**
 
-- [**kwprocessor**](https://github.com/hashcat/kwprocessor)**:** Προηγμένη γεννήτρια μοτίβων πληκτρολόγησης με ρυθμιζόμενους βασικούς χαρακτήρες, διάταξη πληκτρολογίου και διαδρομές.
+- [**kwprocessor**](https://github.com/hashcat/kwprocessor): Προηγμένη γεννήτρια ακολουθιών πληκτρολόγησης με διαμορφώσιμους βασικούς χαρακτήρες, διάταξη πλήκτρων και διαδρομές.
 
 ```bash
 kwp64.exe basechars\custom.base keymaps\uk.keymap routes\2-to-10-max-3-direction-changes.route -o D:\Tools\keywalk.txt

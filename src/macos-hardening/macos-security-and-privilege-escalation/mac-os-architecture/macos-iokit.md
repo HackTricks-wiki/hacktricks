@@ -4,15 +4,15 @@
 
 ## <span class="translation-source-anchor" id="basic-information"></span>Βασικές πληροφορίες
 
-Το I/O Kit είναι ένα ανοιχτού κώδικα, αντικειμενοστρεφές **πλαίσιο προγραμμάτων οδήγησης συσκευών** στον πυρήνα XNU, το οποίο διαχειρίζεται **προγράμματα οδήγησης συσκευών που φορτώνονται δυναμικά**. Επιτρέπει την προσθήκη αρθρωτού κώδικα στον πυρήνα εν λειτουργία, υποστηρίζοντας ποικίλο υλικό.
+Το I/O Kit είναι ένα πλαίσιο **προγραμμάτων οδήγησης συσκευών** ανοιχτού κώδικα και αντικειμενοστραφές, ενσωματωμένο στον πυρήνα XNU, το οποίο διαχειρίζεται **δυναμικά φορτωμένα προγράμματα οδήγησης συσκευών**. Επιτρέπει την άμεση προσθήκη αρθρωτού κώδικα στον πυρήνα, υποστηρίζοντας ποικίλο υλικό.
 
-Τα προγράμματα οδήγησης IOKit ουσιαστικά **εξάγουν συναρτήσεις από τον πυρήνα**. Οι **τύποι** των παραμέτρων αυτών των συναρτήσεων είναι **προκαθορισμένοι** και ελέγχονται. Επιπλέον, όπως και το XPC, το IOKit είναι απλώς ένα ακόμη επίπεδο **πάνω από τα μηνύματα Mach**.
+Τα προγράμματα οδήγησης IOKit ουσιαστικά **εξάγουν συναρτήσεις από τον πυρήνα**. Οι **τύποι** των παραμέτρων αυτών των συναρτήσεων είναι **προκαθορισμένοι** και επαληθεύονται. Επιπλέον, όπως και το XPC, το IOKit είναι απλώς ένα ακόμη επίπεδο **πάνω από τα μηνύματα Mach**.
 
-Ο **κώδικας του IOKit στον πυρήνα XNU** διατίθεται ως ανοιχτός κώδικας από την Apple στη διεύθυνση [https://github.com/apple-oss-distributions/xnu/tree/main/iokit](https://github.com/apple-oss-distributions/xnu/tree/main/iokit). Επιπλέον, τα στοιχεία του IOKit στον χώρο χρήστη διατίθενται επίσης ως ανοιχτός κώδικας στη διεύθυνση [https://github.com/opensource-apple/IOKitUser](https://github.com/opensource-apple/IOKitUser).
+Ο **κώδικας του πυρήνα XNU του IOKit** είναι διαθέσιμος ως ανοικτός κώδικας από την Apple στο [https://github.com/apple-oss-distributions/xnu/tree/main/iokit](https://github.com/apple-oss-distributions/xnu/tree/main/iokit). Επιπλέον, τα στοιχεία του IOKit στον χώρο χρήστη είναι επίσης διαθέσιμα ως ανοικτός κώδικας [https://github.com/opensource-apple/IOKitUser](https://github.com/opensource-apple/IOKitUser).
 
-Ωστόσο, **κανένα πρόγραμμα οδήγησης IOKit** δεν διατίθεται ως ανοιχτός κώδικας. Παρ’ όλα αυτά, περιστασιακά μια έκδοση προγράμματος οδήγησης μπορεί να περιλαμβάνει σύμβολα που διευκολύνουν την αποσφαλμάτωσή του. Δείτε πώς μπορείτε να [**αποκτήσετε τις επεκτάσεις προγραμμάτων οδήγησης από το firmware εδώ**](macos-kernel-extensions.md#download)**.**
+Ωστόσο, **κανένα πρόγραμμα οδήγησης IOKit** δεν είναι ανοικτού κώδικα. Παρ' όλα αυτά, κατά καιρούς μια έκδοση ενός προγράμματος οδήγησης μπορεί να συνοδεύεται από σύμβολα που διευκολύνουν τον εντοπισμό σφαλμάτων. Δείτε εδώ πώς να [**εξαγάγετε τις επεκτάσεις προγραμμάτων οδήγησης από το υλικολογισμικό**](macos-kernel-extensions.md#download).
 
-Είναι γραμμένο σε **C++**. Μπορείτε να αποκτήσετε τα σύμβολα C++ σε αναγνώσιμη μορφή με:
+Είναι γραμμένο σε **C++**. Μπορείτε να λάβετε αποδιαμορφωμένα σύμβολα C++ με:
 
 ```bash
 # Get demangled symbols
@@ -25,18 +25,18 @@ IOUserClient2022::dispatchExternalMethod(unsigned int, IOExternalMethodArguments
 ```
 
 > [!CAUTION]
-> Οι **εκτεθειμένες συναρτήσεις** του IOKit ενδέχεται να εκτελούν **πρόσθετους ελέγχους ασφαλείας** όταν ένας client προσπαθεί να καλέσει μια συνάρτηση, αλλά σημειώστε ότι οι εφαρμογές συνήθως **περιορίζονται** από το **sandbox** ως προς τις συναρτήσεις του IOKit με τις οποίες μπορούν να αλληλεπιδράσουν.
+> Οι **εκτεθειμένες συναρτήσεις** του IOKit θα μπορούσαν να εκτελούν **πρόσθετους ελέγχους ασφαλείας** όταν ένας πελάτης προσπαθεί να καλέσει μια συνάρτηση, αλλά σημειώστε ότι οι εφαρμογές συνήθως **περιορίζονται** από το **sandbox** ως προς τις συναρτήσεις IOKit με τις οποίες μπορούν να αλληλεπιδράσουν.
 
-## <span class="translation-source-anchor" id="drivers"></span>Οδηγοί
+## <span class="translation-source-anchor" id="drivers"></span>Προγράμματα οδήγησης
 
-Στο macOS βρίσκονται στα εξής:
+Στο macOS βρίσκονται στη θέση:
 
 - **`/System/Library/Extensions`**
   - Αρχεία KEXT ενσωματωμένα στο λειτουργικό σύστημα OS X.
 - **`/Library/Extensions`**
-  - Αρχεία KEXT εγκατεστημένα από λογισμικό τρίτων
+  - Αρχεία KEXT που έχουν εγκατασταθεί από λογισμικό τρίτων
 
-Στο iOS βρίσκονται στα εξής:
+Στο iOS βρίσκονται στη θέση:
 
 - **`/System/Library/Extensions`**
 
@@ -58,9 +58,9 @@ Index Refs Address            Size       Wired      Name (Version) UUID <Linked 
    10   12 0xffffff8003544000 0x92000    0x92000    com.apple.kec.corecrypto (11.1) F5F1255F-6552-3CF4-A9DB-D60EFDEB4A9A <8 7 6 5 3 1>
 ```
 
-Μέχρι και τον αριθμό 9, οι παρατιθέμενοι drivers είναι **φορτωμένοι στη διεύθυνση 0**. Αυτό σημαίνει ότι δεν πρόκειται για πραγματικούς drivers, αλλά ότι **αποτελούν μέρος του kernel και δεν μπορούν να αφαιρεθούν από τη μνήμη**.
+Μέχρι και τον αριθμό 9, τα προγράμματα οδήγησης που παρατίθενται **φορτώνονται στη διεύθυνση 0**. Αυτό σημαίνει ότι δεν είναι πραγματικά προγράμματα οδήγησης, αλλά **μέρος του πυρήνα και δεν μπορούν να αποφορτωθούν**.
 
-Για να βρείτε συγκεκριμένα extensions, μπορείτε να χρησιμοποιήσετε:
+Για να βρείτε συγκεκριμένες επεκτάσεις, μπορείτε να χρησιμοποιήσετε:
 
 ```bash
 kextfind -bundle-id com.apple.iokit.IOReportFamily #Search by full bundle-id
@@ -76,9 +76,9 @@ kextunload com.apple.iokit.IOReportFamily
 
 ## IORegistry
 
-Το **IORegistry** είναι ένα κρίσιμο μέρος του πλαισίου IOKit στα macOS και iOS και λειτουργεί ως βάση δεδομένων που αναπαριστά τη διαμόρφωση και την κατάσταση του υλικού του συστήματος. Είναι μια **ιεραρχική συλλογή αντικειμένων που αναπαριστούν όλο το υλικό και τους drivers** που έχουν φορτωθεί στο σύστημα, καθώς και τις μεταξύ τους σχέσεις.
+Το **IORegistry** είναι ένα κρίσιμο μέρος του πλαισίου IOKit στα macOS και iOS, το οποίο λειτουργεί ως βάση δεδομένων για την αναπαράσταση της διαμόρφωσης και της κατάστασης του υλικού του συστήματος. Είναι μια **ιεραρχική συλλογή αντικειμένων που αναπαριστούν όλο το υλικό και τα προγράμματα οδήγησης** που έχουν φορτωθεί στο σύστημα, καθώς και τις μεταξύ τους σχέσεις.
 
-Μπορείτε να ανακτήσετε το IORegistry χρησιμοποιώντας το εργαλείο γραμμής εντολών **`ioreg`** και να το επιθεωρήσετε από την κονσόλα (ιδιαίτερα χρήσιμο για το iOS).
+Μπορείτε να λάβετε το IORegistry χρησιμοποιώντας το εργαλείο γραμμής εντολών **`ioreg`** , για να το εξετάσετε από την κονσόλα (ιδιαίτερα χρήσιμο για iOS).
 
 ```bash
 ioreg -l #List all
@@ -86,29 +86,29 @@ ioreg -w 0 #Not cut lines
 ioreg -p <plane> #Check other plane
 ```
 
-Μπορείτε να κατεβάσετε το **`IORegistryExplorer`** από τα **Xcode Additional Tools** στη διεύθυνση [**https://developer.apple.com/download/all/**](https://developer.apple.com/download/all/) και να εξετάσετε το **macOS IORegistry** μέσω **γραφικού** περιβάλλοντος.
+Μπορείτε να κατεβάσετε το **`IORegistryExplorer`** από τα **Πρόσθετα εργαλεία του Xcode** από το [**https://developer.apple.com/download/all/**](https://developer.apple.com/download/all/) και να εξετάσετε τη **IORegistry του macOS** μέσω μιας **γραφικής** διεπαφής.
 
 <figure><img src="../../../images/image (1167).png" alt="" width="563"><figcaption></figcaption></figure>
 
-Στο IORegistryExplorer, τα «planes» χρησιμοποιούνται για την οργάνωση και την εμφάνιση των σχέσεων μεταξύ διαφορετικών αντικειμένων στο IORegistry. Κάθε plane αντιπροσωπεύει έναν συγκεκριμένο τύπο σχέσης ή μια συγκεκριμένη όψη της διαμόρφωσης του υλικού και των drivers του συστήματος. Ακολουθούν μερικά από τα συνήθη planes που μπορεί να συναντήσετε στο IORegistryExplorer:
+Στο IORegistryExplorer, τα «επίπεδα» χρησιμοποιούνται για την οργάνωση και την προβολή των σχέσεων μεταξύ διαφορετικών αντικειμένων στο IORegistry. Κάθε επίπεδο αντιπροσωπεύει έναν συγκεκριμένο τύπο σχέσης ή μια συγκεκριμένη προβολή της διαμόρφωσης υλικού και προγραμμάτων οδήγησης του συστήματος. Ακολουθούν ορισμένα από τα συνηθισμένα επίπεδα που μπορεί να συναντήσετε στο IORegistryExplorer:
 
-1. **IOService Plane**: Αυτό είναι το πιο γενικό plane και εμφανίζει τα αντικείμενα υπηρεσιών που αντιπροσωπεύουν drivers και nubs (κανάλια επικοινωνίας μεταξύ drivers). Δείχνει τις σχέσεις παρόχου-πελάτη μεταξύ αυτών των αντικειμένων.
-2. **IODeviceTree Plane**: Αυτό το plane αντιπροσωπεύει τις φυσικές συνδέσεις μεταξύ των συσκευών καθώς αυτές συνδέονται στο σύστημα. Χρησιμοποιείται συχνά για την απεικόνιση της ιεραρχίας των συσκευών που συνδέονται μέσω διαύλων όπως USB ή PCI.
-3. **IOPower Plane**: Εμφανίζει τα αντικείμενα και τις σχέσεις τους ως προς τη διαχείριση ενέργειας. Μπορεί να δείξει ποια αντικείμενα επηρεάζουν την κατάσταση ισχύος άλλων, κάτι χρήσιμο για τον εντοπισμό προβλημάτων που σχετίζονται με την ενέργεια.
-4. **IOUSB Plane**: Εστιάζει ειδικά στις συσκευές USB και στις σχέσεις τους, εμφανίζοντας την ιεραρχία των USB hubs και των συνδεδεμένων συσκευών.
-5. **IOAudio Plane**: Αυτό το plane χρησιμοποιείται για την αναπαράσταση των συσκευών ήχου και των σχέσεών τους μέσα στο σύστημα.
+1. **Επίπεδο IOService**: Αυτό είναι το πιο γενικό επίπεδο και εμφανίζει τα αντικείμενα υπηρεσιών που αντιπροσωπεύουν προγράμματα οδήγησης και κόμβους (κανάλια επικοινωνίας μεταξύ προγραμμάτων οδήγησης). Εμφανίζει τις σχέσεις παρόχου-πελάτη μεταξύ αυτών των αντικειμένων.
+2. **Επίπεδο IODeviceTree**: Αυτό το επίπεδο αναπαριστά τις φυσικές συνδέσεις μεταξύ των συσκευών, όπως αυτές συνδέονται στο σύστημα. Χρησιμοποιείται συχνά για την οπτικοποίηση της ιεραρχίας των συσκευών που συνδέονται μέσω διαύλων όπως οι USB ή PCI.
+3. **Επίπεδο IOPower**: Εμφανίζει αντικείμενα και τις μεταξύ τους σχέσεις από την άποψη της διαχείρισης ενέργειας. Μπορεί να δείξει ποια αντικείμενα επηρεάζουν την κατάσταση ενέργειας άλλων, κάτι χρήσιμο για τον εντοπισμό προβλημάτων που σχετίζονται με την ενέργεια.
+4. **Επίπεδο IOUSB**: Εστιάζει ειδικά στις συσκευές USB και τις μεταξύ τους σχέσεις, εμφανίζοντας την ιεραρχία των διανομέων USB και των συνδεδεμένων συσκευών.
+5. **Επίπεδο IOAudio**: Αυτό το επίπεδο αναπαριστά τις συσκευές ήχου και τις μεταξύ τους σχέσεις στο σύστημα.
 6. ...
 
-## <span class="translation-source-anchor" id="driver-comm-code-example"></span>Παράδειγμα κώδικα επικοινωνίας με driver
+## <span class="translation-source-anchor" id="driver-comm-code-example"></span>Παράδειγμα κώδικα επικοινωνίας με πρόγραμμα οδήγησης
 
-Ο παρακάτω κώδικας συνδέεται στην υπηρεσία IOKit `YourServiceNameHere` και καλεί τον selector 0:
+Ο παρακάτω κώδικας συνδέεται στην υπηρεσία IOKit `YourServiceNameHere` και καλεί τον επιλογέα 0:
 
-- Αρχικά καλεί τις **`IOServiceMatching`** και **`IOServiceGetMatchingServices`** για να αποκτήσει την υπηρεσία.
-- Στη συνέχεια δημιουργεί μια σύνδεση καλώντας την **`IOServiceOpen`**.
-- Τέλος, καλεί μια συνάρτηση με την **`IOConnectCallScalarMethod`**, υποδεικνύοντας τον selector 0 (ο selector είναι ο αριθμός που έχει εκχωρηθεί στη συνάρτηση που θέλετε να καλέσετε).
+- Αρχικά καλεί τις **`IOServiceMatching`** και **`IOServiceGetMatchingServices`** για να εντοπίσει την υπηρεσία.
+- Στη συνέχεια, δημιουργεί σύνδεση καλώντας τη **`IOServiceOpen`**.
+- Τέλος, καλεί μια συνάρτηση με τη **`IOConnectCallScalarMethod`** , καθορίζοντας τον επιλογέα 0 (ο επιλογέας είναι ο αριθμός που έχει εκχωρηθεί στη συνάρτηση που θέλετε να καλέσετε).
 
 <details>
-<summary>Παράδειγμα κλήσης selector ενός driver από τον χώρο χρήστη</summary>
+<summary>Παράδειγμα κλήσης από τον χώρο χρήστη σε επιλογέα προγράμματος οδήγησης</summary>
 
 ```objectivec
 #import <Foundation/Foundation.h>
@@ -167,31 +167,31 @@ int main(int argc, const char * argv[]) {
 
 </details>
 
-Υπάρχουν **άλλες** συναρτήσεις που μπορούν να χρησιμοποιηθούν για την κλήση συναρτήσεων του IOKit, πέρα από την **`IOConnectCallScalarMethod`**, όπως οι **`IOConnectCallMethod`**, **`IOConnectCallStructMethod`**...
+Υπάρχουν **και άλλες** συναρτήσεις που μπορούν να χρησιμοποιηθούν για την κλήση συναρτήσεων IOKit, εκτός από τη **`IOConnectCallScalarMethod`** , όπως οι **`IOConnectCallMethod`**, **`IOConnectCallStructMethod`**...
 
-## <span class="translation-source-anchor" id="reversing-driver-entrypoint"></span>Ανάλυση με αντίστροφη μηχανική του σημείου εισόδου του driver
+## <span class="translation-source-anchor" id="reversing-driver-entrypoint"></span>Αντίστροφη ανάλυση του σημείου εισόδου προγράμματος οδήγησης
 
-Θα μπορούσατε, για παράδειγμα, να τις αποκτήσετε από ένα [**είδωλο firmware (ipsw)**](macos-kernel-extensions.md#download). Στη συνέχεια, φορτώστε το στον decompiler της προτίμησής σας.
+Θα μπορούσατε, για παράδειγμα, να τις αποκτήσετε από μια [**εικόνα υλικολογισμικού (ipsw)**](macos-kernel-extensions.md#download). Στη συνέχεια, φορτώστε την στον αγαπημένο σας απομεταγλωττιστή.
 
-Θα μπορούσατε να ξεκινήσετε απομεταγλωττίζοντας τη συνάρτηση **`externalMethod`**, καθώς αυτή είναι η συνάρτηση του driver που θα λαμβάνει την κλήση και θα καλεί τη σωστή συνάρτηση:
+Μπορείτε να ξεκινήσετε απομεταγλωττίζοντας τη συνάρτηση **`externalMethod`** , καθώς αυτή είναι η συνάρτηση του προγράμματος οδήγησης που θα λάβει την κλήση και θα καλέσει τη σωστή συνάρτηση:
 
 <figure><img src="../../../images/image (1168).png" alt="" width="315"><figcaption></figcaption></figure>
 
 <figure><img src="../../../images/image (1169).png" alt=""><figcaption></figcaption></figure>
 
-Αυτή η απαίσια κλήση, μετά την αποκατάσταση του ονόματός της, σημαίνει:
+Αυτή η απαίσια αποσυμβολισμένη κλήση σημαίνει:
 
 ```cpp
 IOUserClient2022::dispatchExternalMethod(unsigned int, IOExternalMethodArgumentsOpaque*, IOExternalMethodDispatch2022 const*, unsigned long, OSObject*, void*)
 ```
 
-Σημειώστε ότι στον προηγούμενο ορισμό παραλείπεται η παράμετρος **`self`**, ενώ ο σωστός ορισμός θα ήταν:
+Σημειώστε ότι στον προηγούμενο ορισμό λείπει η παράμετρος **`self`**· ο σωστός ορισμός θα ήταν:
 
 ```cpp
 IOUserClient2022::dispatchExternalMethod(self, unsigned int, IOExternalMethodArgumentsOpaque*, IOExternalMethodDispatch2022 const*, unsigned long, OSObject*, void*)
 ```
 
-Στην πραγματικότητα, μπορείτε να βρείτε τον ακριβή ορισμό στη διεύθυνση [https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/Kernel/IOUserClient.cpp#L6388](https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/Kernel/IOUserClient.cpp#L6388):
+Στην πραγματικότητα, μπορείτε να βρείτε τον πραγματικό ορισμό στο [https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/Kernel/IOUserClient.cpp#L6388](https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/Kernel/IOUserClient.cpp#L6388):
 
 ```cpp
 IOUserClient2022::dispatchExternalMethod(uint32_t selector, IOExternalMethodArgumentsOpaque *arguments,
@@ -199,15 +199,15 @@ IOUserClient2022::dispatchExternalMethod(uint32_t selector, IOExternalMethodArgu
     OSObject * target, void * reference)
 ```
 
-Με αυτές τις πληροφορίες μπορείτε να ξαναγράψετε το Ctrl+Right -> `Edit function signature` και να ορίσετε τους γνωστούς τύπους:
+Με αυτές τις πληροφορίες, μπορείτε να πατήσετε Ctrl+Right → `Edit function signature` και να ορίσετε τους γνωστούς τύπους:
 
 <figure><img src="../../../images/image (1174).png" alt=""><figcaption></figcaption></figure>
 
-Ο νέος απομεταγλωττισμένος κώδικας θα μοιάζει ως εξής:
+Ο νέος απομεταγλωττισμένος κώδικας θα είναι κάπως έτσι:
 
 <figure><img src="../../../images/image (1175).png" alt=""><figcaption></figcaption></figure>
 
-Για το επόμενο βήμα πρέπει να έχουμε ορίσει τη δομή **`IOExternalMethodDispatch2022`**. Είναι ανοιχτού κώδικα στο [https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/IOKit/IOUserClient.h#L168-L176](https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/IOKit/IOUserClient.h#L168-L176), οπότε μπορείτε να την ορίσετε:
+Για το επόμενο βήμα, πρέπει να έχουμε ορίσει τη δομή **`IOExternalMethodDispatch2022`** . Είναι διαθέσιμη ως ανοικτού κώδικα στο [https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/IOKit/IOUserClient.h#L168-L176](https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/IOKit/IOUserClient.h#L168-L176)· μπορείτε να την ορίσετε:
 
 <figure><img src="../../../images/image (1170).png" alt=""><figcaption></figcaption></figure>
 
@@ -223,7 +223,7 @@ IOUserClient2022::dispatchExternalMethod(uint32_t selector, IOExternalMethodArgu
 
 <figure><img src="../../../images/image (1179).png" alt="" width="563"><figcaption></figcaption></figure>
 
-Και, καθώς γνωρίζουμε πλέον ότι εκεί υπάρχει ένας **πίνακας 7 στοιχείων** (ελέγξτε τον τελικό απομεταγλωττισμένο κώδικα), κάντε κλικ για να δημιουργήσετε έναν πίνακα 7 στοιχείων:
+Και τώρα που βρισκόμαστε εκεί, έχουμε έναν **πίνακα 7 στοιχείων** (ελέγξτε τον τελικό απομεταγλωττισμένο κώδικα). Κάντε κλικ για να δημιουργήσετε έναν πίνακα 7 στοιχείων:
 
 <figure><img src="../../../images/image (1180).png" alt="" width="563"><figcaption></figcaption></figure>
 
@@ -232,17 +232,17 @@ IOUserClient2022::dispatchExternalMethod(uint32_t selector, IOExternalMethodArgu
 <figure><img src="../../../images/image (1181).png" alt=""><figcaption></figcaption></figure>
 
 > [!TIP]
-> Αν θυμάστε, για να **καλέσουμε** μια **εξαγόμενη** συνάρτηση από τον χώρο χρήστη, δεν χρειάζεται να καλέσουμε το όνομα της συνάρτησης, αλλά τον **αριθμό selector**. Εδώ μπορείτε να δείτε ότι ο selector **0** αντιστοιχεί στη συνάρτηση **`initializeDecoder`**, ο selector **1** στη **`startDecoder`**, ο selector **2** στη **`initializeEncoder`**...
+> Αν θυμάστε, για να **καλέσουμε** μια **εξαγόμενη** συνάρτηση από τον χώρο χρήστη, δεν χρειάζεται να καλέσουμε το όνομα της συνάρτησης, αλλά τον **αριθμό επιλογέα**. Εδώ μπορείτε να δείτε ότι ο επιλογέας **0** είναι η συνάρτηση **`initializeDecoder`**, ο επιλογέας **1** είναι η **`startDecoder`**, ο επιλογέας **2** είναι η **`initializeEncoder`**...
 
 ## <span class="translation-source-anchor" id="recent-iokit-attack-surface-20232025"></span>Πρόσφατη επιφάνεια επίθεσης του IOKit (2023–2025)
 
-- **Καταγραφή πληκτρολογήσεων μέσω IOHIDFamily** – Το CVE-2024-27799 (14.5) έδειξε ότι ένας client `IOHIDSystem` με υπερβολικά χαλαρούς περιορισμούς μπορούσε να καταγράφει συμβάντα HID ακόμη και με ενεργή την ασφαλή εισαγωγή· βεβαιωθείτε ότι οι handlers `externalMethod` επιβάλλουν τον έλεγχο των entitlements, αντί να ελέγχουν μόνο τον τύπο του user client.<sup>[[2]](#references)</sup>
-- **Αλλοίωση μνήμης στο IOGPUFamily** – Τα CVE-2024-44197 και CVE-2025-24257 διόρθωσαν εγγραφές εκτός ορίων (OOB) που μπορούσαν να προκληθούν από εφαρμογές σε sandbox οι οποίες περνούσαν κακοσχηματισμένα δεδομένα μεταβλητού μήκους σε GPU user clients· το συνηθισμένο σφάλμα είναι ο ανεπαρκής έλεγχος ορίων γύρω από τα ορίσματα `IOConnectCallStructMethod`.<sup>[[1]](#references)</sup>
-- **Παρακολούθηση πληκτρολογήσεων μέσω παλαιότερων μηχανισμών** – Το CVE-2023-42891 (14.2) επιβεβαίωσε ότι οι HID user clients παραμένουν πιθανό διάνυσμα διαφυγής από sandbox· υποβάλετε σε fuzzing κάθε driver που εκθέτει ουρές πληκτρολογίου ή συμβάντων.<sup>[[3]](#references)</sup>
+- **Καταγραφή πληκτρολογήσεων μέσω του IOHIDFamily** – Το CVE-2024-27799 (14.5) έδειξε ότι ένας υπερβολικά επιτρεπτικός πελάτης `IOHIDSystem` μπορούσε να υποκλέψει συμβάντα HID ακόμη και με ενεργοποιημένη την ασφαλή εισαγωγή· βεβαιωθείτε ότι οι χειριστές `externalMethod` ελέγχουν τα δικαιώματα και όχι μόνο τον τύπο του πελάτη χρήστη.<sup>[[2]](#references)</sup>
+- **Καταστροφή μνήμης στο IOGPUFamily** – Τα CVE-2024-44197 και CVE-2025-24257 διόρθωσαν εγγραφές εκτός ορίων, προσβάσιμες από εφαρμογές σε sandbox που περνούσαν κακοσχηματισμένα δεδομένα μεταβλητού μήκους σε πελάτες GPU χρήστη· το συνηθισμένο σφάλμα είναι ο ανεπαρκής έλεγχος ορίων στα ορίσματα του `IOConnectCallStructMethod`.<sup>[[1]](#references)</sup>
+- **Παρακολούθηση πληκτρολογήσεων σε παλαιότερα συστήματα** – Το CVE-2023-42891 (14.2) επιβεβαίωσε ότι οι πελάτες χρήστη HID παραμένουν διάνυσμα διαφυγής από το sandbox· δοκιμάστε με fuzzing κάθε πρόγραμμα οδήγησης που εκθέτει ουρές πληκτρολογίου/συμβάντων.<sup>[[3]](#references)</sup>
 
-### <span class="translation-source-anchor" id="quick-triage--fuzzing-tips"></span>Συμβουλές για γρήγορη διαλογή και fuzzing
+### <span class="translation-source-anchor" id="quick-triage--fuzzing-tips"></span>Γρήγορη διαλογή και συμβουλές για fuzzing
 
-- Απαριθμήστε όλες τις εξωτερικές μεθόδους ενός user client από τον χώρο χρήστη, ώστε να δώσετε αρχικά δεδομένα σε έναν fuzzer:
+- Απαριθμήστε από τον χώρο χρήστη όλες τις εξωτερικές μεθόδους ενός πελάτη χρήστη, ώστε να τροφοδοτήσετε έναν fuzzer:
 
 ```bash
 # list selectors for a service
@@ -256,15 +256,15 @@ for sel, name in obj.external_methods():
 PY
 ```
 
-- Κατά το reverse engineering, προσέξτε τις μετρήσεις `IOExternalMethodDispatch2022`. Ένα συνηθισμένο μοτίβο σφαλμάτων σε πρόσφατα CVEs είναι η ασυμφωνία των `structureInputSize`/`structureOutputSize` με το πραγματικό μήκος του `copyin`, που οδηγεί σε πρόσβαση εκτός ορίων στο heap μέσα στο `IOConnectCallStructMethod`.
-- Η δυνατότητα πρόσβασης από το sandbox εξακολουθεί να εξαρτάται από τα entitlements. Πριν αφιερώσετε χρόνο σε έναν στόχο, ελέγξτε αν επιτρέπεται η πρόσβαση του client από εφαρμογή τρίτου μέρους:
+- Κατά την αντίστροφη μηχανική, προσέξτε τα πλήθη του `IOExternalMethodDispatch2022`. Ένα συνηθισμένο μοτίβο σφάλματος σε πρόσφατα CVE είναι η ασυμφωνία μεταξύ των `structureInputSize`/`structureOutputSize` και του πραγματικού μήκους `copyin`, η οποία οδηγεί σε πρόσβαση εκτός ορίων στο heap μέσω του `IOConnectCallStructMethod`.
+- Η δυνατότητα πρόσβασης από το sandbox εξακολουθεί να εξαρτάται από τα δικαιώματα. Πριν αφιερώσετε χρόνο σε έναν στόχο, ελέγξτε αν επιτρέπεται η πρόσβαση στον πελάτη από εφαρμογή τρίτου μέρους:
 
 ```bash
 strings /System/Library/Extensions/IOHIDFamily.kext/Contents/MacOS/IOHIDFamily | \
   grep -E "^com\.apple\.(driver|private)"
 ```
 
-- Για σφάλματα GPU/iomfb, η διαβίβαση υπερμεγέθων πινάκων μέσω του `IOConnectCallMethod` αρκεί συχνά για να προκαλέσει εσφαλμένο έλεγχο ορίων. Ελάχιστο πρόγραμμα δοκιμών (selector X) για την πρόκληση σύγχυσης μεγέθους:
+- Για σφάλματα GPU/iomfb, η μεταβίβαση υπερμεγέθων πινάκων μέσω του `IOConnectCallMethod` αρκεί συχνά για να ενεργοποιήσει εσφαλμένους ελέγχους ορίων. Ελάχιστος κώδικας δοκιμής (επιλογέας X) για την ενεργοποίηση σύγχυσης μεγέθους:
 
 ```c
 uint8_t buf[0x1000];
@@ -274,23 +274,23 @@ IOConnectCallStructMethod(conn, X, buf, sizeof(buf), buf, &outSz);
 
 
 
-## <span class="translation-source-anchor" id="driverkit--user-space-drivers"></span>DriverKit — Οδηγοί στον χώρο χρήστη
+## <span class="translation-source-anchor" id="driverkit--user-space-drivers"></span>DriverKit — Προγράμματα οδήγησης στον χώρο χρήστη
 
-### <span class="translation-source-anchor" id="driverkit-basics"></span>Βασικά στοιχεία του DriverKit
+### <span class="translation-source-anchor" id="driverkit-basics"></span>Βασικές αρχές του DriverKit
 
-Το **DriverKit** είναι το αντικατάστατο των επεκτάσεων πυρήνα (kexts) της Apple στον χώρο χρήστη και παρουσιάστηκε στο macOS 10.15. Τα δυαδικά αρχεία DriverKit (πακέτα `.dext`) εκτελούνται ως διεργασίες στον χώρο χρήστη, αλλά επικοινωνούν απευθείας με τον πυρήνα μέσω μιας προνομιούχας διεπαφής IOKit.<sup>[[4]](#references)</sup>
+Το **DriverKit** είναι η αντικατάσταση των επεκτάσεων πυρήνα (kexts) της Apple στον χώρο χρήστη, η οποία παρουσιάστηκε στο macOS 10.15. Τα δυαδικά αρχεία DriverKit (δέσμες `.dext`) εκτελούνται ως διεργασίες στον χώρο χρήστη, αλλά επικοινωνούν απευθείας με τον πυρήνα μέσω μιας προνομιούχας διεπαφής IOKit.<sup>[[4]](#references)</sup>
 
 Οι επεκτάσεις DriverKit διαχειρίζονται υλικό:
 - Ελεγκτές και συσκευές **USB**
 - Συσκευές **Thunderbolt** / PCIe
-- Συσκευές **HID** (πληκτρολόγια, ποντίκια, χειριστήρια παιχνιδιών)
+- **HID** (πληκτρολόγια, ποντίκια, χειριστήρια παιχνιδιών)
 - Υλικό **ήχου**
-- Διεπαφές **δικτύου**
-- Συσκευές **σειριακής επικοινωνίας** και **αποθήκευσης μπλοκ**
+- Διεπαφές **δικτύωσης**
+- Συσκευές **σειριακής** σύνδεσης και **αποθήκευσης μπλοκ**
 
-Σε αντίθεση με τα kexts (που απαιτούσαν εκκίνηση με απενεργοποιημένο SIP ή notarization), οι επεκτάσεις DriverKit εγκαθίστανται μέσω του `SystemExtensions.framework` και απαιτούν μόνο **εφάπαξ έγκριση από τον χρήστη**.<sup>[[5]](#references)</sup>
+Σε αντίθεση με τα kext (που απαιτούσαν εκκίνηση με απενεργοποιημένο SIP ή συμβολαιογραφική επικύρωση), οι επεκτάσεις DriverKit εγκαθίστανται μέσω του `SystemExtensions.framework` και απαιτούν μόνο **έγκριση από τον χρήστη μία φορά**.<sup>[[5]](#references)</sup>
 
-### <span class="translation-source-anchor" id="discovery--enumeration"></span>Εντοπισμός και απαρίθμηση
+### <span class="translation-source-anchor" id="discovery--enumeration"></span>Ανακάλυψη και απαρίθμηση
 
 ```bash
 # List all installed system extensions (includes DriverKit)
@@ -315,15 +315,15 @@ codesign -d --entitlements - /path/to/binary.dext/binary 2>&1 | grep driverkit
 ### <span class="translation-source-anchor" id="security-implications"></span>Επιπτώσεις στην ασφάλεια
 
 > [!WARNING]
-> Τα εκτελέσιμα DriverKit διαθέτουν **άμεσο κανάλι επικοινωνίας με τον πυρήνα**. Η αποστολή κακοσχηματισμένων μηνυμάτων μέσω αυτού του καναλιού μπορεί να ενεργοποιήσει ευπάθειες του πυρήνα. Κάθε driver καταχωρίζει συγκεκριμένες κλάσεις user-client, ενώ κακοσχηματισμένες κλήσεις `IOConnectCallMethod` μπορούν να προκαλέσουν αλλοίωση της μνήμης του πυρήνα.
+> Τα δυαδικά αρχεία DriverKit διαθέτουν **απευθείας κανάλι επικοινωνίας με τον πυρήνα**. Η αποστολή κακοσχηματισμένων μηνυμάτων μέσω αυτού του καναλιού μπορεί να ενεργοποιήσει ευπάθειες του πυρήνα. Κάθε πρόγραμμα οδήγησης καταχωρίζει συγκεκριμένες κλάσεις user-client, ενώ κακοσχηματισμένες κλήσεις `IOConnectCallMethod` μπορούν να προκαλέσουν αλλοίωση μνήμης του πυρήνα.
 
 **Επιφάνεια επίθεσης:**
-1. **Fuzzing μηνυμάτων IOKit προς τον πυρήνα** — Κάθε user-client του DriverKit εκθέτει selectors που μπορούν να κληθούν από τον χώρο χρήστη. Κακοσχηματισμένα ορίσματα ενεργοποιούν σφάλματα του πυρήνα.
-2. **Πλαστογράφηση συσκευής USB** — Ένα παραβιασμένο εκτελέσιμο USB DriverKit μπορεί να παρουσιάσει ένα κακόβουλο προφίλ συσκευής USB (π.χ. να προσομοιώσει πληκτρολόγιο για εισαγωγή εντολών μέσω HID).
-3. **Επιθέσεις DMA** — Οι επεκτάσεις PCIe/Thunderbolt DriverKit ενδέχεται να έχουν πρόσβαση μέσω DMA στη φυσική μνήμη.
-4. **Εμμονή** — Μόλις εγκατασταθούν ως επεκτάσεις συστήματος, τα εκτελέσιμα DriverKit παραμένουν εγκατεστημένα μετά από επανεκκινήσεις και ενημερώσεις της εφαρμογής.
+1. **Fuzzing μηνυμάτων IOKit του πυρήνα** — Κάθε user-client DriverKit εκθέτει selectors που μπορούν να κληθούν από τον χώρο χρήστη. Τα κακοσχηματισμένα ορίσματα προκαλούν σφάλματα στον πυρήνα.
+2. **Πλαστογράφηση συσκευών USB** — Ένα παραβιασμένο δυαδικό αρχείο USB DriverKit μπορεί να εμφανίσει ένα κακόβουλο προφίλ συσκευής USB (π.χ. να μιμηθεί πληκτρολόγιο για εισαγωγή μέσω HID).
+3. **Επιθέσεις DMA** — Οι επεκτάσεις DriverKit για PCIe/Thunderbolt ενδέχεται να έχουν πρόσβαση DMA στη φυσική μνήμη.
+4. **Μονιμότητα** — Μόλις εγκατασταθούν ως επέκταση συστήματος, τα δυαδικά αρχεία DriverKit παραμένουν ενεργά μετά από επανεκκινήσεις και ενημερώσεις εφαρμογών.
 
-### <span class="translation-source-anchor" id="driverkit-iokit-user-client-fuzzing"></span>Fuzzing user-client του DriverKit IOKit
+### <span class="translation-source-anchor" id="driverkit-iokit-user-client-fuzzing"></span>Fuzzing των IOKit user-client του DriverKit
 
 ```bash
 # Enumerate DriverKit user-client classes from entitlements
@@ -358,14 +358,14 @@ kern_return_t kr = IOConnectCallStructMethod(conn, X, buf, sizeof(buf), buf, &ou
 | CVE | Περιγραφή |
 |---|---|
 | CVE-2022-26766 | Ευπάθεια στη στοίβα USB του DriverKit — εκτέλεση κώδικα στον πυρήνα |
-| CVE-2021-30838 | Σύγχυση τύπων σε user-client του IOKit σε οδηγούς γραφικών |
-| CVE-2024-44197 | Εγγραφή εκτός ορίων στο IOGPUFamily μέσω κακοσχηματισμένων ορισμάτων του DriverKit |
+| CVE-2021-30838 | Σύγχυση τύπων σε IOKit user-client στα προγράμματα οδήγησης γραφικών |
+| CVE-2024-44197 | Εγγραφή εκτός ορίων (OOB) στο IOGPUFamily μέσω κακοσχηματισμένων ορισμάτων DriverKit |
 
 ## <span class="translation-source-anchor" id="references"></span>Πηγές
 
-- [1] [Ενημερώσεις ασφαλείας της Apple – macOS Sequoia 15.1 / Sonoma 14.7.1 (IOGPUFamily)](https://support.apple.com/en-us/121564)
-- [2] [Rapid7 – Σύνοψη του CVE-2024-27799 στο IOHIDFamily](https://www.rapid7.com/db/vulnerabilities/apple-osx-iohidfamily-cve-2024-27799/)
-- [3] [Ενημερώσεις ασφαλείας της Apple - macOS Sonoma 14.2 (CVE-2023-42891 IOKit)](https://support.apple.com/en-us/120879)
+- [1] [Ενημερώσεις ασφαλείας Apple – macOS Sequoia 15.1 / Sonoma 14.7.1 (IOGPUFamily)](https://support.apple.com/en-us/121564)
+- [2] [Rapid7 – Σύνοψη του IOHIDFamily CVE-2024-27799](https://www.rapid7.com/db/vulnerabilities/apple-osx-iohidfamily-cve-2024-27799/)
+- [3] [Ενημερώσεις ασφαλείας Apple - macOS Sonoma 14.2 (CVE-2023-42891 IOKit)](https://support.apple.com/en-us/120879)
 - [4] [Apple Developer — DriverKit](https://developer.apple.com/documentation/driverkit)
 - [5] [Apple Developer — Επεκτάσεις συστήματος](https://developer.apple.com/documentation/systemextensions)
 
