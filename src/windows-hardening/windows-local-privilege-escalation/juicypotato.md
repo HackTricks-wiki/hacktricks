@@ -21,7 +21,7 @@ _का मीठा रूप_ [_RottenPotatoNG_](https://github.com/breenmachi
 
 ### सारांश <a href="#summary" id="summary"></a>
 
-[**juicy-potato Readme से**](https://github.com/ohpe/juicy-potato/blob/master/README.md)**:**<sup>[[1]](#references)</sup>
+[**रसदार-आलू Readme से**](https://github.com/ohpe/juicy-potato/blob/master/README.md):<sup>[[1]](#references)</sup>
 
 [RottenPotatoNG](https://github.com/breenmachine/RottenPotatoNG) और इसके [वेरिएंट](https://github.com/decoder-it/lonelypotato) विशेषाधिकार वृद्धि की उस शृंखला का उपयोग करते हैं जो [`BITS`](<https://msdn.microsoft.com/en-us/library/windows/desktop/bb968799(v=vs.85).aspx>) [सेवा](https://github.com/breenmachine/RottenPotatoNG/blob/4eefb0dd89decb9763f2bf52c7a067440a9ec1f0/RottenPotatoEXE/MSFRottenPotato/MSFRottenPotato.cpp#L126) `127.0.0.1:6666` पर MiTM लिसनर चलाती है, और जब आपके पास `SeImpersonate` या `SeAssignPrimaryToken` विशेषाधिकार होते हैं। Windows बिल्ड की समीक्षा के दौरान हमें एक ऐसा सेटअप मिला जिसमें `BITS` को जानबूझकर अक्षम किया गया था और पोर्ट `6666` पहले से इस्तेमाल में था।
 
@@ -75,7 +75,7 @@ Optional args:
 
 ### अंतिम विचार <a href="#final-thoughts" id="final-thoughts"></a>
 
-[**juicy-potato की Readme से**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts)**:**<sup>[[1]](#references)</sup>
+[**रसदार-आलू के Readme से**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts):<sup>[[1]](#references)</sup>
 
 यदि उपयोगकर्ता के पास `SeImpersonate` या `SeAssignPrimaryToken` विशेषाधिकार हैं, तो आप **SYSTEM** हैं।
 

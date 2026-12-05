@@ -65,7 +65,7 @@ Dropbox द्वारा उपयोग किए जाने वाले �
 - **DPAPI मास्टर कुंजियाँ**: ये `\Users\<username>\AppData\Roaming\Microsoft\Protect` में मिल सकती हैं
 - Windows उपयोगकर्ता का **उपयोगकर्ता नाम** और **पासवर्ड**
 
-इसके बाद आप [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html)**:** टूल का उपयोग कर सकते हैं
+फिर आप [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html) टूल का उपयोग कर सकते हैं:
 
 ![Google Drive - Dropbox: इसके बाद आप DataProtectionDecryptor टूल का उपयोग कर सकते हैं](<../../../images/image (443).png>)
 

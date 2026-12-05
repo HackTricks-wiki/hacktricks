@@ -180,7 +180,7 @@ reg query "HKEY_LOCAL_MACHINE\SOFTWARE\MICROSOFT\WINDOWS NT\CURRENTVERSION\WINLO
 
 अधिक विस्तृत जानकारी के लिए आधिकारिक [दस्तावेज़](https://docs.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group) देखें।<sup>[[10]](#references)</sup>
 
-**तालिका, स्रोत:** [**दस्तावेज़**](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory).<sup>[[11]](#references)</sup>
+**तालिका स्रोत** [**दस्तावेज़**](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory) से।<sup>[[11]](#references)</sup>
 
 | Windows Server 2003 का प्रारंभिक रिलीज़ (RTM) | विंडोज़ सर्वर 2003 SP1+ | `Windows Server 2012`<br>`Windows Server 2008 R2`<br>`Windows Server 2008` | विंडोज़ सर्वर 2016          |
 | ----------------------- | ------------------------ | ----------------------------------------------------------------------------- | ---------------------------- |

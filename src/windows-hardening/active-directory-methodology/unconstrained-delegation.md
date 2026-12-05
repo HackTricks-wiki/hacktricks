@@ -32,7 +32,7 @@ Rubeus.exe dump
 Rubeus.exe monitor /interval:10 [/filteruser:<username>] #Check every 10s for new TGTs
 ```
 
-**Mimikatz** या **Pass the Ticket के लिए Rubeus** [**Pass the Ticket**](pass-the-ticket.md).\
+**Mimikatz** या **Rubeus for a** [**Pass the Ticket**](pass-the-ticket.md) के साथ Administrator (या पीड़ित उपयोगकर्ता) का टिकट मेमोरी में लोड करें।\
 अधिक जानकारी: [https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)<sup>[[2]](#references)</sup>\
 [**ired.team पर अप्रतिबंधित डेलिगेशन के बारे में अधिक जानकारी।**](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/domain-compromise-via-unrestricted-kerberos-delegation)<sup>[[2]](#references)[[3]](#references)</sup>
 

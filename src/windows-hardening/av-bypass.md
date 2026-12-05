@@ -2,7 +2,7 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-**यह पेज मूल रूप से** [**@m2rc_p**](https://twitter.com/m2rc_p)**!** ने लिखा था
+**यह पृष्ठ मूल रूप से इनके द्वारा लिखा गया था** [**@m2rc_p**](https://twitter.com/m2rc_p)!
 
 ## <span class="translation-source-anchor" id="stop-defender"></span>डिफेंडर को रोकना
 
@@ -486,11 +486,11 @@ autotok.sh Confused.exe  # wrapper that performs the 3 steps above sequentially
 - [**Obfuscator-LLVM**](https://github.com/obfuscator-llvm/obfuscator): इस परियोजना का उद्देश्य [LLVM](http://www.llvm.org/) कंपाइलेशन सूट का एक ओपन-सोर्स फ़ोर्क उपलब्ध कराना है, जो [कोड ऑब्फ़स्केशन](<http://en.wikipedia.org/wiki/Obfuscation_(software)>) और छेड़छाड़-रोध के ज़रिए सॉफ़्टवेयर सुरक्षा को बेहतर बना सके।
 - [**ADVobfuscator**](https://github.com/andrivet/ADVobfuscator): ADVobfuscator दिखाता है कि किसी बाहरी टूल का उपयोग किए बिना और कंपाइलर में बदलाव किए बिना, कंपाइल-टाइम पर ऑब्फ़स्केटेड कोड बनाने के लिए `C++11/14` भाषा का उपयोग कैसे किया जा सकता है।
 - [**obfy**](https://github.com/fritzone/obfy): C++ टेम्पलेट मेटाप्रोग्रामिंग फ़्रेमवर्क से जनरेट किए गए ऑब्फ़स्केटेड ऑपरेशनों की एक परत जोड़ें, जिससे एप्लिकेशन को क्रैक करने की कोशिश करने वाले व्यक्ति का काम थोड़ा कठिन हो जाएगा।
-- [**Alcatraz**](https://github.com/weak1337/Alcatraz)**:** Alcatraz एक x64 बाइनरी ऑब्फ़स्केटर है, जो .exe, .dll और .sys सहित कई प्रकार की PE फ़ाइलों को ऑब्फ़स्केट कर सकता है।
+- [**Alcatraz**](https://github.com/weak1337/Alcatraz): Alcatraz एक x64 बाइनरी ऑब्फ़स्केटर है, जो विभिन्न PE फ़ाइलों को ऑब्फ़स्केट कर सकता है, जिनमें शामिल हैं: .exe, .dll, .sys
 - [**metame**](https://github.com/a0rtega/metame): Metame मनमाने एक्ज़ीक्यूटेबल के लिए एक सरल मेटामॉर्फ़िक कोड इंजन है।
 - [**ropfuscator**](https://github.com/ropfuscator/ropfuscator): ROPfuscator, ROP (रिटर्न-ओरिएंटेड प्रोग्रामिंग) का उपयोग करके LLVM-समर्थित भाषाओं के लिए एक सूक्ष्म-स्तरीय कोड ऑब्फ़स्केशन फ़्रेमवर्क है। ROPfuscator असेंबली कोड स्तर पर नियमित निर्देशों को ROP चेन में बदलकर प्रोग्राम को ऑब्फ़स्केट करता है, जिससे सामान्य नियंत्रण प्रवाह की हमारी सहज समझ बाधित होती है।
 - [**Nimcrypt**](https://github.com/icyguider/nimcrypt): Nimcrypt, Nim में लिखा गया .NET PE क्रिप्टर है।
-- [**inceptor**](https://github.com/klezVirus/inceptor)**:** Inceptor मौजूदा EXE/DLL को शेलकोड में बदलकर लोड कर सकता है।
+- [**inceptor**](https://github.com/klezVirus/inceptor): Inceptor मौजूदा EXE/DLL को शेलकोड में बदलकर फिर उन्हें लोड कर सकता है
 
 ### <span class="translation-source-anchor" id="llvm-compiler-assisted-per-function-self-masking"></span>LLVM कंपाइलर-सहायता से प्रति-फ़ंक्शन स्व-मास्किंग
 

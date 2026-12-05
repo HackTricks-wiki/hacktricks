@@ -1,155 +1,155 @@
-# पार्टिशन/फ़ाइल सिस्टम/कार्विंग
+# <span class="translation-source-anchor" id="partitionsfile-systemscarving"></span>पार्टिशन/फ़ाइल सिस्टम/कार्विंग
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## पार्टिशन
+## <span class="translation-source-anchor" id="partitions"></span>पार्टिशन
 
-एक डिस्क में कई **पार्टिशन** हो सकते हैं: ब्लॉक्स की तार्किक रेंज, न कि भौतिक रूप से अलग स्टोरेज। पार्टिशन के शुरू होने की जगह और लंबाई **लॉजिकल सेक्टर** में मापी जाती है; यह न मानें कि हर इमेज में 512-बाइट सेक्टर होते हैं, क्योंकि 4096-बाइट लॉजिकल सेक्टर भी मौजूद हैं।<sup>[[4]](#references)</sup>
+एक डिस्क में कई **पार्टिशन** हो सकते हैं: ब्लॉक्स की तार्किक सीमाएँ, अलग-अलग भौतिक स्टोरेज नहीं। पार्टिशन के आरंभ और लंबाई को **तार्किक सेक्टरों** में मापा जाता है; यह न मानें कि हर इमेज में 512-बाइट सेक्टर ही होते हैं, क्योंकि 4096-बाइट के तार्किक सेक्टर भी मौजूद हैं।<sup>[[4]](#references)</sup>
 
-### MBR (मास्टर बूट रिकॉर्ड)
+### <span class="translation-source-anchor" id="mbr-master-boot-record"></span>MBR (मास्टर बूट रिकॉर्ड)
 
-MBR पहला लॉजिकल सेक्टर (LBA 0) लेता है; इसके चार 16-बाइट पार्टिशन एंट्रीज़ बाइट 446 से शुरू होते हैं। इससे पहले के क्षेत्र में बूट कोड होता है और इसमें डिस्क सिग्नेचर भी हो सकता है।<sup>[[4]](#references)</sup>\
-यह अधिकतम **4 पार्टिशन** की अनुमति देता है (इनमें से अधिकतम **सिर्फ 1** सक्रिय/**बूट करने योग्य** हो सकता है)। हालांकि, अगर आपको और पार्टिशन चाहिए, तो आप **extended partitions** इस्तेमाल कर सकते हैं। 512-बाइट वाले MBR के आखिरी **दो बाइट** बूट सिग्नेचर **0x55 0xAA** होते हैं। केवल एक पार्टिशन को सक्रिय के रूप में चिह्नित किया जा सकता है।\
-512-बाइट लॉजिकल सेक्टर होने पर, MBR के 32-बिट सेक्टर फ़ील्ड एड्रेसिंग को लगभग **2 TiB** (2.2 TB) तक सीमित करते हैं।<sup>[[4]](#references)</sup>
+MBR पहले तार्किक सेक्टर (LBA 0) में होता है; इसकी चार 16-बाइट की पार्टिशन प्रविष्टियाँ बाइट 446 से शुरू होती हैं। इससे पहले के क्षेत्र में बूट कोड शामिल होता है और इसमें डिस्क सिग्नेचर भी हो सकता है।<sup>[[4]](#references)</sup>\
+यह अधिकतम **4 पार्टिशन** की अनुमति देता है (इनमें से अधिकतम **सिर्फ 1** सक्रिय/**बूट करने योग्य** हो सकता है)। हालाँकि, यदि आपको अधिक पार्टिशन चाहिए, तो आप **विस्तारित पार्टिशन** का उपयोग कर सकते हैं। 512-बाइट वाले MBR के अंतिम **दो बाइट** बूट सिग्नेचर **0x55 0xAA** होते हैं। केवल एक पार्टिशन को सक्रिय के रूप में चिह्नित किया जा सकता है।\
+512-बाइट के तार्किक सेक्टरों के साथ, MBR के 32-बिट सेक्टर फ़ील्ड पता-योग्यता को लगभग **2 TiB** (2.2 TB) तक सीमित करते हैं।<sup>[[4]](#references)</sup>
 
 ![पार्टिशन - MBR (मास्टर बूट रिकॉर्ड): MBR अधिकतम 2.2TB की अनुमति देता है](<../../../images/image (350).png>)
 
 ![पार्टिशन - MBR (मास्टर बूट रिकॉर्ड): MBR अधिकतम 2.2TB की अनुमति देता है](<../../../images/image (304).png>)
 
-अगर Windows इस्तेमाल किया गया है, तो MBR के **बाइट 440 से 443** में **Windows Disk Signature** मिलता है। हार्ड डिस्क का लॉजिकल ड्राइव लेटर Windows Disk Signature पर निर्भर करता है। इस सिग्नेचर को बदलने से Windows बूट नहीं हो पाएगा ([**Active Disk Editor**](https://www.disk-editor.org/index.html)**)**।
+MBR के **बाइट 440 से 443** तक आपको **Windows Disk Signature** मिल सकता है (यदि Windows का उपयोग किया जाता है)। हार्ड डिस्क का तार्किक ड्राइव अक्षर Windows Disk Signature पर निर्भर करता है। इस सिग्नेचर को बदलने से Windows बूट नहीं हो पाएगा ([**Active Disk Editor**](https://www.disk-editor.org/index.html) टूल)।
 
-![पार्टिशन - MBR (मास्टर बूट रिकॉर्ड): अगर Windows इस्तेमाल किया गया है, तो MBR के बाइट 440 से 443 में Windows Disk Signature मिलता है। हार्ड डिस्क का लॉजिकल ड्राइव लेटर...](<../../../images/image (310).png>)
+![पार्टिशन - MBR (मास्टर बूट रिकॉर्ड): MBR के बाइट 440 से 443 तक आपको Windows Disk Signature मिल सकता है (यदि Windows का उपयोग किया जाता है)। हार्ड डिस्क का तार्किक ड्राइव अक्षर...](<../../../images/image (310).png>)
 
-**फ़ॉर्मैट**
+**फ़ॉर्मेट**
 
 | ऑफ़सेट      | लंबाई     | आइटम                |
 | ----------- | ---------- | ------------------- |
 | 0 (0x00)    | 446(0x1BE) | बूट कोड           |
-| 446 (0x1BE) | 16 (0x10)  | पहला पार्टिशन     |
-| 462 (0x1CE) | 16 (0x10)  | दूसरा पार्टिशन    |
-| 478 (0x1DE) | 16 (0x10)  | तीसरा पार्टिशन     |
-| 494 (0x1EE) | 16 (0x10)  | चौथा पार्टिशन    |
-| 510 (0x1FE) | 2 (0x2)    | सिग्नेचर 0x55 0xAA |
+| 446 (0x1BE) | 16 (0x10)  | पहला विभाजन     |
+| 462 (0x1CE) | 16 (0x10)  | दूसरा विभाजन    |
+| 478 (0x1DE) | 16 (0x10)  | तीसरा विभाजन     |
+| 494 (0x1EE) | 16 (0x10)  | चौथा विभाजन    |
+| 510 (0x1FE) | 2 (0x2)    | हस्ताक्षर 0x55 0xAA |
 
-**पार्टिशन रिकॉर्ड फ़ॉर्मैट**
+**विभाजन रिकॉर्ड प्रारूप**
 
 | ऑफ़सेट    | लंबाई   | आइटम                                                   |
 | --------- | -------- | ------------------------------------------------------ |
 | 0 (0x00)  | 1 (0x01) | सक्रिय फ़्लैग (0x80 = बूट करने योग्य)                          |
-| 1 (0x01)  | 1 (0x01) | शुरुआती हेड                                             |
-| 2 (0x02)  | 1 (0x01) | शुरुआती सेक्टर (बिट 0-5); सिलिंडर के ऊपरी बिट (6- 7) |
-| 3 (0x03)  | 1 (0x01) | शुरुआती सिलिंडर के सबसे निचले 8 बिट                           |
-| 4 (0x04)  | 1 (0x01) | पार्टिशन टाइप कोड (0x83 = Linux)                     |
+| 1 (0x01)  | 1 (0x01) | प्रारंभिक हेड                                             |
+| 2 (0x02)  | 1 (0x01) | प्रारंभिक सेक्टर (बिट 0-5); सिलेंडर के ऊपरी बिट (6- 7) |
+| 3 (0x03)  | 1 (0x01) | प्रारंभिक सिलेंडर के सबसे निचले 8 बिट                           |
+| 4 (0x04)  | 1 (0x01) | पार्टीशन प्रकार कोड (0x83 = Linux)                     |
 | 5 (0x05)  | 1 (0x01) | अंतिम हेड                                               |
-| 6 (0x06)  | 1 (0x01) | अंतिम सेक्टर (बिट 0-5); सिलिंडर के ऊपरी बिट (6- 7)   |
-| 7 (0x07)  | 1 (0x01) | अंतिम सिलिंडर के सबसे निचले 8 बिट                             |
-| 8 (0x08)  | 4 (0x04) | पार्टिशन से पहले के सेक्टर (little endian)            |
-| 12 (0x0C) | 4 (0x04) | पार्टिशन में मौजूद सेक्टर                                   |
+| 6 (0x06)  | 1 (0x01) | अंतिम सेक्टर (बिट 0-5); सिलेंडर के ऊपरी बिट (6- 7)   |
+| 7 (0x07)  | 1 (0x01) | अंतिम सिलेंडर के सबसे निचले 8 बिट                             |
+| 8 (0x08)  | 4 (0x04) | पार्टीशन से पहले के सेक्टर (लिटिल एंडियन)            |
+| 12 (0x0C) | 4 (0x04) | पार्टीशन में सेक्टर                                   |
 
-पूरी-डिस्क MBR इमेज में किसी पार्टिशन की जाँच करने के लिए, पहले उसका शुरुआती LBA और लॉजिकल सेक्टर साइज़ पता करें। `mount` में **बाइट ऑफ़सेट** दिया जाता है, LBA नहीं; नीचे दिया गया उदाहरण केवल 512-बाइट सेक्टर वाली उस इमेज के लिए सही है जिसका पार्टिशन LBA 63 से शुरू होता है। अविश्वसनीय इमेज या जर्नल वाले फ़ाइल सिस्टम के लिए, इसके बजाय [Image Acquisition & Mount](../image-acquisition-and-mount.md) में दिया गया पृथक, केवल-पढ़ने वाला वर्कफ़्लो इस्तेमाल करें।<sup>[[5]](#references)[[11]](#references)</sup>
+पूरी डिस्क की MBR इमेज में किसी पार्टीशन की जाँच करने के लिए, पहले उसका शुरुआती LBA और लॉजिकल सेक्टर आकार पता करें। `mount` को LBA नहीं, बल्कि **बाइट ऑफ़सेट** चाहिए; नीचे दिया गया उदाहरण केवल 512-बाइट सेक्टर वाली ऐसी इमेज के लिए मान्य है, जिसका पार्टीशन LBA 63 से शुरू होता है। अविश्वसनीय इमेज या जर्नल वाले फ़ाइल सिस्टम के लिए, इसके बजाय [इमेज अधिग्रहण और माउंट](../image-acquisition-and-mount.md) में दिया गया पृथक, केवल-पढ़ने योग्य तरीका अपनाएँ।<sup>[[5]](#references)[[11]](#references)</sup>
 
-![पार्टिशन - MBR (मास्टर बूट रिकॉर्ड): Linux में MBR माउंट करने के लिए, पहले आपको शुरुआती ऑफ़सेट पता करना होगा (आप fdisk और p कमांड इस्तेमाल कर सकते हैं)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
+![पार्टीशन - MBR (मास्टर बूट रिकॉर्ड): Linux में MBR को माउंट करने के लिए, पहले शुरुआती ऑफ़सेट पता करें (इसके लिए fdisk और p कमांड का उपयोग कर सकते हैं)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
 
 ```bash
 mmls -b 512 /path/to/image.dd  # Confirm the start LBA from this image
 sudo mount -o ro,loop,offset=$((63 * 512)),noatime /path/to/image.dd /media/part/
 ```
 
-**LBA (Logical block addressing)**
+**LBA (लॉजिकल ब्लॉक एड्रेसिंग)**
 
-**Logical block addressing** (**LBA**) कंप्यूटर स्टोरेज डिवाइसों पर संग्रहीत डेटा के **ब्लॉकों का स्थान निर्दिष्ट करने** की एक आम योजना है। इसका उपयोग आमतौर पर हार्ड डिस्क ड्राइव जैसे सेकेंडरी स्टोरेज सिस्टम में होता है। LBA एक विशेष रूप से सरल रैखिक एड्रेसिंग योजना है; **ब्लॉकों का स्थान एक पूर्णांक इंडेक्स से निर्धारित होता है**। पहला ब्लॉक LBA 0, दूसरा LBA 1, और इसी तरह आगे होता है।
+**लॉजिकल ब्लॉक एड्रेसिंग** (**LBA**) कंप्यूटर स्टोरेज डिवाइसों पर संग्रहीत डेटा के **ब्लॉक का स्थान निर्दिष्ट** करने की एक प्रचलित योजना है। आम तौर पर ये हार्ड डिस्क ड्राइव जैसे द्वितीयक स्टोरेज सिस्टम होते हैं। LBA एक विशेष रूप से सरल रैखिक एड्रेसिंग योजना है; **ब्लॉक का पता पूर्णांक इंडेक्स से लगाया जाता है**, जिसमें पहला ब्लॉक LBA 0, दूसरा LBA 1, और इसी तरह आगे होता है।
 
-### GPT (GUID Partition Table)
+### <span class="translation-source-anchor" id="gpt-guid-partition-table"></span>GPT (GUID पार्टीशन टेबल)
 
-GUID Partition Table (GPT) हर partition के लिए एक विशिष्ट GUID संग्रहीत करता है और primary तथा backup metadata का उपयोग करता है। इसका लेआउट MBR से इस प्रकार अलग है:<sup>[[4]](#references)</sup>
+GUID पार्टीशन टेबल (GPT) प्रत्येक पार्टीशन के लिए एक विशिष्ट GUID संग्रहीत करती है और प्राथमिक तथा बैकअप मेटाडेटा का उपयोग करती है। इसका लेआउट MBR से इस प्रकार अलग है:<sup>[[4]](#references)</sup>
 
-- **स्थान और आकार**: LBA 0 में एक **protective MBR** होता है। Primary GPT header LBA 1 पर होता है; इसके बाद partition-entry array आता है, और डिस्क के अंत में backup array और header होते हैं। GPT 64-bit LBA fields का उपयोग करता है, जबकि MBR partition entries में 32-bit LBA fields होते हैं।
-- **Partition की सीमाएँ**: आम 16-KiB entry array में **128 entries, प्रत्येक 128 bytes की**, होती हैं, लेकिन entries की संख्या header में दर्ज होती है, GPT में पहले से तय नहीं होती। Addressable size logical sector size पर भी निर्भर करता है (512-byte sectors के साथ लगभग **9.4 ZB**)।<sup>[[4]](#references)</sup>
-- **Partition के नाम**: अधिकतम 36 Unicode characters वाले partition नाम रखने की सुविधा देता है।
+- **स्थान और आकार**: LBA 0 में एक **सुरक्षात्मक MBR** होता है। प्राथमिक GPT हेडर LBA 1 पर होता है; इसके बाद पार्टीशन-एंट्री ऐरे आता है, जबकि बैकअप ऐरे और हेडर डिस्क के अंत में होते हैं। GPT में 64-बिट LBA फ़ील्ड का उपयोग होता है, जबकि MBR पार्टीशन एंट्री में 32-बिट LBA फ़ील्ड होते हैं।
+- **पार्टीशन सीमाएँ**: आम तौर पर 16-KiB की एंट्री ऐरे में **128 बाइट की 128 एंट्री** होती हैं, लेकिन एंट्री की संख्या GPT में तय नहीं होती, बल्कि हेडर में दर्ज होती है। पता लगाए जा सकने वाला आकार लॉजिकल सेक्टर के आकार पर भी निर्भर करता है (512-बाइट सेक्टर के साथ लगभग **9.4 ZB** )।<sup>[[4]](#references)</sup>
+- **पार्टीशन के नाम**: पार्टीशन को अधिकतम 36 यूनिकोड वर्णों का नाम देने की सुविधा देता है।
 
-**डेटा की मज़बूती और रिकवरी**:
+**डेटा की मज़बूती और पुनर्प्राप्ति**:
 
-- **Redundancy**: MBR के विपरीत, GPT partitioning और boot data को एक ही स्थान तक सीमित नहीं रखता। यह डेटा को डिस्क पर दोहराता है, जिससे डेटा की अखंडता और मज़बूती बढ़ती है।
-- **Cyclic Redundancy Check (CRC)**: Header और partition-entry array, दोनों का अपना CRC32 होता है। CRC असंगति का पता लगाता है; यह लगातार निगरानी नहीं करता और न ही स्वयं डिस्क की मरम्मत करता है। यदि primary copy अमान्य हो, तो किसी भी रिकवरी से पहले काम करने वाली कॉपी पर last LBA में backup को validate करें।<sup>[[4]](#references)</sup>
+- **अतिरेक**: MBR के विपरीत, GPT पार्टीशनिंग और बूट डेटा को एक ही स्थान तक सीमित नहीं रखता। यह इस डेटा की प्रतियाँ डिस्क पर कई जगह रखता है, जिससे डेटा की अखंडता और मज़बूती बढ़ती है।
+- **चक्रीय अतिरेक जाँच (CRC)**: हेडर और पार्टीशन-एंट्री ऐरे, दोनों का अपना CRC32 होता है। CRC किसी असंगति का पता लगाता है; यह लगातार निगरानी नहीं करता और न ही स्वयं डिस्क की मरम्मत करता है। यदि प्राथमिक प्रति अमान्य हो, तो कार्यशील प्रति पर कोई भी पुनर्प्राप्ति करने से पहले अंतिम LBA पर बैकअप की पुष्टि करें।<sup>[[4]](#references)</sup>
 
-**Protective MBR (LBA0)**:
+**सुरक्षात्मक MBR (LBA0)**:
 
-- GPT, protective MBR के ज़रिए backward compatibility बनाए रखता है। यह सुविधा legacy MBR स्थान में होती है, लेकिन इसे इस तरह बनाया गया है कि पुराने MBR-आधारित utilities GPT डिस्क को गलती से overwrite न कर सकें। इससे GPT-formatted डिस्क पर डेटा की अखंडता सुरक्षित रहती है।
+- GPT, सुरक्षात्मक MBR के ज़रिए पिछली प्रणालियों के साथ संगतता बनाए रखता है। यह सुविधा पुराने MBR वाले स्थान में मौजूद होती है, लेकिन इसे इस तरह बनाया गया है कि पुराने MBR-आधारित यूटिलिटी गलती से GPT डिस्क को अधिलेखित न कर दें। इस तरह GPT-स्वरूपित डिस्क पर डेटा की अखंडता सुरक्षित रहती है।
 
-![GPT डिस्क का लेआउट, जिसमें सुरक्षात्मक MBR, प्राथमिक विभाजन तालिका और डिस्क के अंत में बैकअप तालिका है](<../../../images/image (1062).png>)
+![सुरक्षात्मक MBR, प्राथमिक पार्टीशन टेबल और डिस्क के अंत में बैकअप टेबल वाले GPT डिस्क का लेआउट](<../../../images/image (1062).png>)
 
-Kbolino / Scorpiuss · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GUID_Partition_Table_Scheme.svg) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · PNG, 240 × 330.
+Kbolino / Scorpiuss · [विकिमीडिया कॉमन्स](https://commons.wikimedia.org/wiki/File:GUID_Partition_Table_Scheme.svg) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · PNG, 240 × 330.
 
-**Hybrid MBR (LBA 0 + GPT)**
+**हाइब्रिड MBR (LBA 0 + GPT)**
 
-[Wikipedia से](https://en.wikipedia.org/wiki/GUID_Partition_Table)।<sup>[[1]](#references)</sup>
+[विकिपीडिया से](https://en.wikipedia.org/wiki/GUID_Partition_Table)।<sup>[[1]](#references)</sup>
 
-ऐसे operating systems में, जो EFI के बजाय **BIOS services के ज़रिए GPT-आधारित boot** का समर्थन करते हैं, पहले sector का उपयोग अब भी **bootloader** code के पहले stage को संग्रहीत करने के लिए किया जा सकता है, लेकिन इसे **GPT** **partitions** को पहचानने के लिए **बदला** जाता है। MBR में मौजूद bootloader को sector size 512 bytes मानकर नहीं चलना चाहिए।
+ऐसे ऑपरेटिंग सिस्टम में जो EFI के बजाय BIOS सेवाओं के माध्यम से **GPT-आधारित बूट** का समर्थन करते हैं, पहले सेक्टर का उपयोग **बूटलोडर** कोड के पहले चरण को संग्रहीत करने के लिए भी किया जा सकता है, लेकिन इसे **GPT** **पार्टीशन** पहचानने के लिए **संशोधित** किया जाता है। MBR के बूटलोडर को यह नहीं मानना चाहिए कि सेक्टर का आकार 512 बाइट है।
 
-**Partition table header (LBA 1)**
+**पार्टीशन टेबल हेडर (LBA 1)**
 
-[Wikipedia से](https://en.wikipedia.org/wiki/GUID_Partition_Table)।<sup>[[1]](#references)</sup>
+[विकिपीडिया से](https://en.wikipedia.org/wiki/GUID_Partition_Table)।<sup>[[1]](#references)</sup>
 
-Partition table header डिस्क पर उपयोग किए जा सकने वाले blocks को परिभाषित करता है। यह partition table बनाने वाली partition entries की संख्या और उनका आकार भी निर्धारित करता है (table में offsets 80 और 84)।
+पार्टीशन टेबल हेडर डिस्क पर उपयोग किए जा सकने वाले ब्लॉकों को परिभाषित करता है। यह पार्टीशन टेबल बनाने वाली पार्टीशन प्रविष्टियों की संख्या और आकार भी परिभाषित करता है (टेबल में ऑफ़सेट 80 और 84)।
 
-| Offset    | Length   | Contents                                                                                                                                                                     |
+| ऑफ़सेट    | लंबाई   | सामग्री                                                                                                                                                                     |
 | --------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0 (0x00)  | 8 bytes  | Signature ("EFI PART", 45h 46h 49h 20h 50h 41h 52h 54h या 0x5452415020494645ULL[ ](https://en.wikipedia.org/wiki/GUID_Partition_Table#cite_note-8)little-endian machines पर) |
-| 8 (0x08)  | 4 bytes  | UEFI 2.8 के लिए Revision 1.0 (00h 00h 01h 00h)                                                                                                                                  |
-| 12 (0x0C) | 4 bytes  | Little endian में header का आकार (bytes में, आमतौर पर 5Ch 00h 00h 00h या 92 bytes)                                                                                                 |
-| 16 (0x10) | 4 bytes  | Little endian में header का [CRC32](https://en.wikipedia.org/wiki/CRC32) (offset +0 से header size तक); गणना के दौरान यह field शून्य होता है                             |
-| 20 (0x14) | 4 bytes  | Reserved; शून्य होना चाहिए                                                                                                                                                       |
-| 24 (0x18) | 8 bytes  | Current LBA (इस header copy का स्थान)                                                                                                                                   |
-| 32 (0x20) | 8 bytes  | Backup LBA (दूसरी header copy का स्थान)                                                                                                                               |
-| 40 (0x28) | 8 bytes  | Partitions के लिए पहला उपयोग योग्य LBA (primary partition table का last LBA + 1)                                                                                                       |
-| 48 (0x30) | 8 bytes  | आखिरी उपयोग योग्य LBA (secondary partition table का पहला LBA − 1)                                                                                                                    |
-| 56 (0x38) | 16 bytes | Mixed endian में Disk GUID                                                                                                                                                    |
-| 72 (0x48) | 8 bytes  | Partition entries के array का starting LBA (primary copy में हमेशा 2)                                                                                                     |
-| 80 (0x50) | 4 bytes  | Array में partition entries की संख्या                                                                                                                                         |
-| 84 (0x54) | 4 bytes  | एक partition entry का आकार (आमतौर पर 80h या 128)                                                                                                                        |
-| 88 (0x58) | 4 bytes  | Little endian में partition entries array का CRC32                                                                                                                            |
-| 92 (0x5C) | \*       | Reserved; block के बाकी हिस्से में शून्य होना चाहिए (512 bytes के sector size के लिए 420 bytes; बड़े sector sizes के साथ इससे अधिक हो सकता है)                                      |
+| 0 (0x00)  | 8 बाइट  | हस्ताक्षर ("EFI PART", 45h 46h 49h 20h 50h 41h 52h 54h या 0x5452415020494645ULL[ ](https://en.wikipedia.org/wiki/GUID_Partition_Table#cite_note-8)लिटिल-एंडियन मशीनों पर) |
+| 8 (0x08)  | 4 बाइट  | UEFI 2.8 के लिए संशोधन 1.0 (00h 00h 01h 00h)                                                                                                                                  |
+| 12 (0x0C) | 4 बाइट  | लिटिल-एंडियन में हेडर का आकार (बाइट में, आमतौर पर 5Ch 00h 00h 00h या 92 बाइट)                                                                                                 |
+| 16 (0x10) | 4 बाइट  | हेडर का [CRC32](https://en.wikipedia.org/wiki/CRC32) (ऑफ़सेट +0 से लेकर हेडर के आकार तक), लिटिल-एंडियन में; गणना के दौरान इस फ़ील्ड का मान शून्य रखा जाता है                             |
+| 20 (0x14) | 4 बाइट  | आरक्षित; शून्य होना चाहिए                                                                                                                                                       |
+| 24 (0x18) | 8 बाइट  | वर्तमान LBA (इस हेडर प्रति का स्थान)                                                                                                                                   |
+| 32 (0x20) | 8 बाइट  | बैकअप LBA (अन्य हेडर कॉपी का स्थान)                                                                                                                               |
+| 40 (0x28) | 8 बाइट  | पार्टिशनों के लिए पहला उपयोग योग्य LBA (प्राथमिक पार्टिशन तालिका का अंतिम LBA + 1)                                                                                                       |
+| 48 (0x30) | 8 बाइट  | अंतिम उपयोग योग्य LBA (द्वितीयक पार्टिशन तालिका का पहला LBA − 1)                                                                                                                    |
+| 56 (0x38) | 16 बाइट | मिश्रित एंडियन क्रम में डिस्क GUID                                                                                                                                                    |
+| 72 (0x48) | 8 बाइट  | पार्टिशन प्रविष्टियों के ऐरे का आरंभिक LBA (प्राथमिक कॉपी में हमेशा 2)                                                                                                     |
+| 80 (0x50) | 4 बाइट  | ऐरे में पार्टिशन प्रविष्टियों की संख्या                                                                                                                                         |
+| 84 (0x54) | 4 बाइट  | एकल पार्टिशन प्रविष्टि का आकार (आमतौर पर 80h या 128)                                                                                                                        |
+| 88 (0x58) | 4 बाइट  | लिटिल-एंडियन क्रम में पार्टिशन प्रविष्टियों के ऐरे का CRC32                                                                                                                            |
+| 92 (0x5C) | \*       | आरक्षित; ब्लॉक के शेष भाग में शून्य होना चाहिए (512 बाइट के सेक्टर आकार के लिए 420 बाइट; लेकिन बड़े सेक्टर आकारों के साथ इससे अधिक हो सकता है)                                      |
 
-**Partition entries (LBA 2–33)**
+**पार्टीशन प्रविष्टियाँ (LBA 2–33)**
 
-| GUID partition entry format |          |                                                                                                               |
+| GUID पार्टीशन प्रविष्टि प्रारूप |          |                                                                                                               |
 | --------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Offset                      | Length   | Contents                                                                                                      |
-| 0 (0x00)                    | 16 bytes | [Partition type GUID](https://en.wikipedia.org/wiki/GUID_Partition_Table#Partition_type_GUIDs) (mixed endian) |
-| 16 (0x10)                   | 16 bytes | विशिष्ट partition GUID (mixed endian)                                                                          |
-| 32 (0x20)                   | 8 bytes  | पहला LBA ([little endian](https://en.wikipedia.org/wiki/Little_endian))                                      |
-| 40 (0x28)                   | 8 bytes  | आखिरी LBA (समावेशी, आमतौर पर विषम)                                                                             |
-| 48 (0x30)                   | 8 bytes  | Attribute flags (उदाहरण के लिए, bit 60 read-only दर्शाता है)                                                               |
-| 56 (0x38)                   | 72 bytes | Partition का नाम (36 [UTF-16](https://en.wikipedia.org/wiki/UTF-16)LE code units)                               |
+| ऑफ़सेट                      | लंबाई   | सामग्री                                                                                                      |
+| 0 (0x00)                    | 16 बाइट | [पार्टीशन प्रकार GUID](https://en.wikipedia.org/wiki/GUID_Partition_Table#Partition_type_GUIDs) (मिश्रित एंडियन) |
+| 16 (0x10)                   | 16 बाइट | अद्वितीय पार्टीशन GUID (मिश्रित एंडियन)                                                                          |
+| 32 (0x20)                   | 8 बाइट  | पहला LBA ([लिटिल एंडियन](https://en.wikipedia.org/wiki/Little_endian))                                      |
+| 40 (0x28)                   | 8 बाइट  | अंतिम LBA (समावेशी, आमतौर पर विषम)                                                                             |
+| 48 (0x30)                   | 8 बाइट  | विशेषता फ़्लैग (उदा. बिट 60 केवल-पढ़ने के लिए दर्शाता है)                                                               |
+| 56 (0x38)                   | 72 बाइट | पार्टीशन का नाम (36 [UTF-16](https://en.wikipedia.org/wiki/UTF-16)LE कोड इकाइयाँ)                               |
 
-**Partition Types**
+**पार्टीशन प्रकार**
 
-![MBR (master Boot Record) - GPT (GUID Partition Table): 56 (0x38) | 72 bytes | Partition का नाम (36 UTF-16LE code units)](<../../../images/image (83).png>)
+![MBR (मास्टर बूट रिकॉर्ड) - GPT (GUID पार्टिशन टेबल): 56 (0x38) | 72 बाइट | पार्टिशन का नाम (36 UTF-16LE कोड यूनिट)](<../../../images/image (83).png>)
 
-अधिक partition types के लिए देखें [https://en.wikipedia.org/wiki/GUID_Partition_Table](https://en.wikipedia.org/wiki/GUID_Partition_Table)।<sup>[[1]](#references)</sup>
+पार्टिशन के अन्य प्रकार [https://en.wikipedia.org/wiki/GUID_Partition_Table](https://en.wikipedia.org/wiki/GUID_Partition_Table) में देखें।<sup>[[1]](#references)</sup>
 
-### जाँच करना
+### <span class="translation-source-anchor" id="inspecting"></span>निरीक्षण करना
 
-Forensics image को [**ArsenalImageMounter**](https://arsenalrecon.com/downloads/) से mount करने के बाद, आप Windows tool [**Active Disk Editor**](https://www.disk-editor.org/index.html)**.** का उपयोग करके पहला sector जाँच सकते हैं। नीचे दी गई image में **sector 0** पर एक **MBR** का पता लगाया गया और उसकी व्याख्या की गई:
+[**ArsenalImageMounter**](https://arsenalrecon.com/downloads/) के साथ फॉरेंसिक इमेज माउंट करने के बाद, आप Windows टूल [**Active Disk Editor**](https://www.disk-editor.org/index.html) का उपयोग करके पहला सेक्टर देख सकते हैं। निम्न छवि में **सेक्टर 0** पर एक **MBR** का पता लगाया गया और उसकी व्याख्या की गई:
 
-![GPT (GUID Partition Table) - जाँच करना: Forensics image को ArsenalImageMounter से mount करने के बाद, आप Windows tool Active Disk Editor का उपयोग करके पहला sector जाँच सकते हैं। नीचे दी गई...](<../../../images/image (354).png>)
+![GPT (GUID पार्टिशन टेबल) - निरीक्षण करना: ArsenalImageMounter के साथ फॉरेंसिक इमेज माउंट करने के बाद, आप Windows टूल Active Disk Editor का उपयोग करके पहला सेक्टर देख सकते हैं। इसमें...](<../../../images/image (354).png>)
 
-GPT के लिए, **LBA 1** पर primary header में _EFI PART_ signature देखें; LBA 0 में अब भी protective MBR होता है।<sup>[[4]](#references)</sup>
+GPT के लिए, प्राथमिक हेडर में **LBA 1** पर _EFI PART_ हस्ताक्षर देखें; LBA 0 में अब भी सुरक्षात्मक MBR होता है।<sup>[[4]](#references)</sup>
 
-### सूचीबद्ध partitions के बाहर डेटा ढूँढ़ना
+### <span class="translation-source-anchor" id="finding-data-outside-listed-partitions"></span>सूचीबद्ध पार्टिशनों के बाहर डेटा ढूँढ़ना
 
-हटाई गई partition entry या जानबूझकर छोड़ा गया खाली स्थान, मौजूदा partition map के बाहर filesystem छोड़ सकता है। **सत्यापित raw working copy** पर, unallocated ranges की सूची बनाएँ, फिर संभावित starting LBA को filesystem के रूप में जाँचें। `mmls` और `fsstat` **sector offsets** का उपयोग करते हैं; दोनों को वास्तविक logical sector size दें। GPT metadata sectors को hidden volume न समझें।<sup>[[5]](#references)[[6]](#references)</sup>
+हटाई गई पार्टिशन प्रविष्टि या जानबूझकर छोड़ा गया खाली क्षेत्र, वर्तमान पार्टिशन मैप के बाहर फ़ाइल सिस्टम छोड़ सकता है। **सत्यापित रॉ कार्यशील प्रतिलिपि** पर, अनावंटित रेंज सूचीबद्ध करें, फिर किसी संभावित शुरुआती LBA को फ़ाइल सिस्टम के रूप में जाँचें। `mmls` और `fsstat` **सेक्टर ऑफ़सेट** का उपयोग करते हैं; दोनों को वास्तविक लॉजिकल सेक्टर आकार दें। GPT मेटाडेटा सेक्टरों को छिपा हुआ वॉल्यूम न समझें।<sup>[[5]](#references)[[6]](#references)</sup>
 
 ```bash
 mmls -b 512 -A disk.img                # Unallocated ranges: Start and Length
 fsstat -b 512 -o 2048 disk.img       # Replace 2048 with a candidate Start LBA
 ```
 
-यदि `fsstat` gap के प्रारंभ में filesystem की पहचान नहीं कर पाता, तो TestDisk में **Analyse → Quick Search** का उपयोग करें, और आवश्यकता पड़ने पर **Deeper Search** चलाएँ। किसी उम्मीदवार की फ़ाइलें देखने के लिए `P` दबाएँ; साक्ष्य पर **Write** न चुनें। GPT images पर `sgdisk --verify disk.img` CRC और मुख्य/बैकअप के बीच सहमति जाँचता है, लेकिन repartitioning के बाद backup header पुराना हो सकता है, इसलिए recovery से पहले filesystem structures के आधार पर उम्मीदवार सीमाओं की पुष्टि करें।<sup>[[9]](#references)[[10]](#references)[[4]](#references)</sup>
+यदि `fsstat` खाली क्षेत्र के आरंभ में किसी फ़ाइल सिस्टम की पहचान नहीं कर पाता है, तो TestDisk में **Analyse → Quick Search** का उपयोग करें, और ज़रूरत पड़ने पर **Deeper Search** चलाएँ। फ़ाइलें देखने के लिए संभावित विकल्प पर `P` दबाएँ; साक्ष्य पर **Write** न चुनें। GPT इमेज पर, `sgdisk --verify disk.img` CRC और मुख्य/बैकअप के मेल की जाँच करता है, लेकिन पार्टिशन बदलने के बाद बैकअप हेडर पुराना हो सकता है, इसलिए पुनर्प्राप्ति से पहले फ़ाइल सिस्टम संरचनाओं से संभावित सीमाओं की पुष्टि करें।<sup>[[9]](#references)[[10]](#references)[[4]](#references)</sup>
 
-## File-Systems
+## <span class="translation-source-anchor" id="file-systems"></span>फ़ाइल सिस्टम
 
-### Windows के file-systems की सूची
+### <span class="translation-source-anchor" id="windows-file-systems-list"></span>Windows फ़ाइल सिस्टम की सूची
 
 - **FAT12/16**: MSDOS, WIN95/98/NT/200
 - **FAT32**: 95/2000/XP/2003/VISTA/7/8/10
@@ -159,91 +159,96 @@ fsstat -b 512 -o 2048 disk.img       # Replace 2048 with a candidate Start LBA
 
 ### FAT
 
-**FAT (File Allocation Table)** file system अपने मुख्य घटक—file allocation table—के इर्द-गिर्द बनाया गया है, जो volume के प्रारंभ में स्थित होती है। किसी volume में आमतौर पर **FAT की दो प्रतियाँ** होती हैं, हालांकि BPB एक प्रति की अनुमति देता है। FAT12/16 में root directory एक निश्चित क्षेत्र में होती है; FAT32 अपनी root directory को data area में, `BPB_RootClus` द्वारा निर्दिष्ट cluster पर रखता है।<sup>[[7]](#references)</sup>
+**FAT (फ़ाइल आवंटन तालिका)** फ़ाइल सिस्टम का डिज़ाइन इसके मुख्य घटक—फ़ाइल आवंटन तालिका—के इर्द-गिर्द बना है, जो वॉल्यूम के आरंभ में स्थित होती है। एक वॉल्यूम में आमतौर पर **दो FAT प्रतियाँ** होती हैं, हालाँकि BPB एक की अनुमति देता है। FAT12/16 में रूट डायरेक्टरी एक निश्चित क्षेत्र में होती है; FAT32 में रूट डायरेक्टरी डेटा क्षेत्र में, `BPB_RootClus` द्वारा निर्दिष्ट क्लस्टर पर संग्रहित होती है।<sup>[[7]](#references)</sup>
 
-Allocation unit एक **cluster** है: `BPB_BytsPerSec × BPB_SecPerClus`, जो आवश्यक नहीं कि 512 bytes हो। FAT type का निर्धारण data clusters की संख्या से होता है, न कि boot sector में मौजूद version string से। Cluster-count की सीमाएँ हैं:<sup>[[7]](#references)</sup>
+आवंटन इकाई एक **क्लस्टर** होती है: `BPB_BytsPerSec × BPB_SecPerClus`, जो आवश्यक नहीं कि 512 बाइट हो। FAT का प्रकार डेटा क्लस्टरों की संख्या से निर्धारित होता है, न कि बूट सेक्टर में मौजूद किसी संस्करण स्ट्रिंग से। क्लस्टर-संख्या की सीमाएँ हैं:<sup>[[7]](#references)</sup>
 
-- **FAT12**: 4,085 से कम data clusters।
-- **FAT16**: 4,085 से 65,524 data clusters।
-- **FAT32**: कम-से-कम 65,525 data clusters; cluster number के लिए प्रत्येक 32-bit FAT entry के केवल 28 bits का उपयोग होता है।
+- **FAT12**: 4,085 से कम डेटा क्लस्टर।
+- **FAT16**: 4,085 से 65,524 डेटा क्लस्टर।
+- **FAT32**: कम से कम 65,525 डेटा क्लस्टर; क्लस्टर संख्या के लिए प्रत्येक 32-बिट FAT प्रविष्टि के केवल 28 बिट उपयोग किए जाते हैं।
 
-32-bit file-size field किसी सामान्य file को **2³²−1 bytes** (लगभग 4 GiB से थोड़ा कम) तक सीमित करता है।<sup>[[7]](#references)</sup>
+32-बिट फ़ाइल-आकार फ़ील्ड किसी सामान्य फ़ाइल का आकार **2³²−1 बाइट** (4 GiB से थोड़ा कम) तक सीमित करता है।<sup>[[7]](#references)</sup>
 
-Root directory के प्रमुख घटकों में, विशेषकर FAT12 और FAT16 के लिए, शामिल हैं:
+रूट डायरेक्टरी के प्रमुख घटकों में, विशेष रूप से FAT12 और FAT16 के लिए, ये शामिल हैं:
 
-- **File/Folder Name** (अधिकतम 8 characters)
-- **Attributes**
-- **Creation, Modification और Last Access की तारीखें**
-- **FAT Table Address** (file के start cluster को दर्शाता है)
-- **File Size**
+- **फ़ाइल/फ़ोल्डर का नाम** (अधिकतम 8 अक्षर)
+- **विशेषताएँ**
+- **बनाने, संशोधित करने और अंतिम बार पहुँचने की तिथियाँ**
+- **FAT तालिका का पता** (फ़ाइल के शुरुआती क्लस्टर को दर्शाता है)
+- **फ़ाइल का आकार**
 
 ### EXT
 
-**Ext2** उन partitions के लिए सबसे आम file system है जिन्हें **journaling की आवश्यकता नहीं होती** (**ऐसे partitions जिनमें ज़्यादा बदलाव नहीं होते**), जैसे boot partition। **Ext3/4** में **journaling** होता है और आमतौर पर इनका उपयोग **बाकी partitions** के लिए किया जाता है।
+**Ext2** , बूट पार्टिशन जैसे **जर्नलिंग न करने वाले** पार्टिशनों (**ऐसे पार्टिशन जिनमें ज़्यादा बदलाव नहीं होते**) के लिए सबसे आम फ़ाइल सिस्टम है। **Ext3/4** **जर्नलिंग** करते हैं और आमतौर पर **बाकी पार्टिशनों** के लिए उपयोग किए जाते हैं।
 
-## **Metadata**
+## <span class="translation-source-anchor" id="metadata"></span>**मेटाडेटा**
 
-कुछ files में metadata होता है। यह जानकारी file की सामग्री के बारे में होती है और कभी-कभी किसी analyst के लिए उपयोगी हो सकती है। File type के आधार पर इसमें ऐसी जानकारी हो सकती है:
+कुछ फ़ाइलों में मेटाडेटा होता है। यह जानकारी फ़ाइल की सामग्री के बारे में होती है, जो कभी-कभी किसी विश्लेषक के लिए उपयोगी हो सकती है; फ़ाइल के प्रकार के आधार पर इसमें ऐसी जानकारी हो सकती है:
 
-- Title
-- उपयोग किया गया MS Office Version
-- Author
-- Creation और last modification की तारीखें
-- Camera का Model
-- GPS coordinates
-- Image की जानकारी
+- शीर्षक
+- उपयोग किया गया MS Office संस्करण
+- लेखक
+- बनाने और अंतिम बार संशोधित करने की तिथियाँ
+- कैमरे का मॉडल
+- GPS निर्देशांक
+- छवि जानकारी
 
-किसी file का metadata पाने के लिए [**exiftool**](https://exiftool.org) और [**Metadiver**](https://www.easymetadata.com/metadiver-2/) जैसे tools का उपयोग कर सकते हैं।
+फ़ाइल का मेटाडेटा प्राप्त करने के लिए आप [**exiftool**](https://exiftool.org) और [**Metadiver**](https://www.easymetadata.com/metadiver-2/) जैसे टूल इस्तेमाल कर सकते हैं।
 
-## **Deleted Files की Recovery**
+## <span class="translation-source-anchor" id="deleted-files-recovery"></span>**हटाई गई फ़ाइलों की पुनर्प्राप्ति**
 
-### Logged Deleted Files
+### <span class="translation-source-anchor" id="logged-deleted-files"></span>लॉग की गई हटाई गई फ़ाइलें
 
-जैसा कि पहले देखा गया, file के "deleted" होने के बाद भी कई जगहों पर वह सुरक्षित रह सकती है। ऐसा इसलिए है क्योंकि आमतौर पर file system से file हटाने पर उसे केवल deleted के रूप में चिह्नित किया जाता है, जबकि data को छुआ नहीं जाता। इसलिए files की registries (जैसे MFT) की जाँच करके deleted files ढूँढ़ना संभव है।<sup>[[2]](#references)</sup>
+जैसा कि पहले देखा गया था, ऐसी कई जगहें होती हैं जहाँ फ़ाइल को "हटाने" के बाद भी वह सेव रहती है। ऐसा इसलिए है क्योंकि आम तौर पर फ़ाइल सिस्टम से किसी फ़ाइल को हटाने पर उसे सिर्फ़ हटाई गई के रूप में चिह्नित किया जाता है, लेकिन डेटा को छुआ नहीं जाता। इसके बाद, फ़ाइलों की रजिस्ट्री (जैसे MFT) की जाँच करके हटाई गई फ़ाइलों को ढूँढ़ना संभव है।<sup>[[2]](#references)</sup>
 
-इसके अलावा, OS आमतौर पर file system में हुए बदलावों और backups के बारे में बहुत-सी जानकारी सहेजता है। इसलिए file या उसकी यथासंभव अधिक जानकारी recover करने के लिए इनका उपयोग करने की कोशिश की जा सकती है।
+इसके अलावा, OS आम तौर पर फ़ाइल सिस्टम में हुए बदलावों और बैकअप की बहुत-सी जानकारी सेव करता है, इसलिए फ़ाइल या उसकी अधिकतम संभव जानकारी को पुनर्प्राप्त करने के लिए इनका इस्तेमाल करने की कोशिश की जा सकती है।
 
-{{#ref}}
-file-data-carving-recovery-tools.md
-{{#endref}}
-
-### **File Carving**
-
-**File carving** ऐसी तकनीक है जो **bulk data में files ढूँढ़ने** का प्रयास करती है। इस तरह के tools काम करने के 3 मुख्य तरीके हैं: **file types के headers और footers के आधार पर**, file types की **structures के आधार पर**, और स्वयं **content के आधार पर**।
-
-साधारण header/footer carving यह मानती है कि blocks लगातार जुड़े हुए हैं और file के खंडित होने पर केवल उसका एक fragment दे सकती है। यह पूर्ण सीमा नहीं है: PhotoRec में कुछ खंडित JPEGs के लिए CPU-intensive **Paranoid → bruteforce** विकल्प है, जबकि format-aware fragment reassembly अन्य समर्थित types को recover कर सकता है। वर्तमान fragment-reassembly workflow के लिए [file carving and recovery tools](file-data-carving-recovery-tools.md#scalpel3-fragmented-carving) देखें।<sup>[[8]](#references)</sup>
-
-File carving के लिए कई tools उपलब्ध हैं; इनमें उन file types को निर्दिष्ट किया जा सकता है जिन्हें आप ढूँढ़ना चाहते हैं।
 
 {{#ref}}
 file-data-carving-recovery-tools.md
 {{#endref}}
 
-### Data Stream **C**arving
+### <span class="translation-source-anchor" id="file-carving"></span>**फ़ाइल कार्विंग**
 
-Data Stream Carving, File Carving के समान है, लेकिन **पूरी files ढूँढ़ने के बजाय, यह जानकारी के दिलचस्प fragments ढूँढ़ता है**।\
-उदाहरण के लिए, logged URLs वाली पूरी file ढूँढ़ने के बजाय, यह तकनीक URLs खोजेगी।
+**फ़ाइल कार्विंग** एक ऐसी तकनीक है जो **डेटा के बड़े समूह में फ़ाइलें ढूँढ़ने** की कोशिश करती है। इस तरह के टूल काम करने के 3 मुख्य तरीके हैं: **फ़ाइल प्रकार के हेडर और फ़ुटर के आधार पर**, फ़ाइल प्रकार की **संरचनाओं** के आधार पर और स्वयं **कंटेंट** के आधार पर।
+
+साधारण हेडर/फ़ुटर कार्विंग यह मानकर चलती है कि ब्लॉक लगातार हैं और अगर फ़ाइल बँटी हुई हो, तो यह केवल उसका एक अंश लौटा सकती है। यह कोई पूर्ण सीमा नहीं है: PhotoRec में कुछ खंडित JPEG के लिए CPU-गहन **Paranoid → bruteforce** विकल्प है, जबकि फ़ॉर्मैट की जानकारी के आधार पर टुकड़ों को फिर से जोड़कर अन्य समर्थित प्रकारों को पुनर्प्राप्त किया जा सकता है। टुकड़ों को फिर से जोड़ने की मौजूदा प्रक्रिया के लिए [फ़ाइल कार्विंग और रिकवरी टूल](file-data-carving-recovery-tools.md#scalpel3-fragmented-carving) देखें।<sup>[[8]](#references)</sup>
+
+फ़ाइल कार्विंग के लिए कई टूल उपलब्ध हैं, जिनमें आप उन फ़ाइल प्रकारों को निर्दिष्ट कर सकते हैं जिन्हें आप खोजना चाहते हैं।
+
 
 {{#ref}}
 file-data-carving-recovery-tools.md
 {{#endref}}
 
-### Secure Deletion
+### <span class="translation-source-anchor" id="data-stream-carving"></span>डेटा स्ट्रीम **कार्विंग**
 
-ज़ाहिर है, files और उनसे जुड़े logs के कुछ हिस्सों को **"securely" delete** करने के तरीके मौजूद हैं। उदाहरण के लिए, किसी file के **content को कई बार junk data से overwrite** करना, फिर उस file के बारे में **$MFT** और **$LOGFILE** से **logs** **हटाना**, और **Volume Shadow Copies हटाना** संभव है।<sup>[[3]](#references)</sup>\
-आप देख सकते हैं कि यह कार्रवाई करने के बाद भी **अन्य जगहों पर file के अस्तित्व के logs मौजूद हो सकते हैं**। यह सही है, और उन्हें ढूँढ़ना forensics professional के काम का हिस्सा है।
+डेटा स्ट्रीम कार्विंग, फ़ाइल कार्विंग के समान है, लेकिन **पूरी फ़ाइलें ढूँढ़ने के बजाय, यह जानकारी के रोचक अंश** ढूँढ़ती है।\
+उदाहरण के लिए, लॉग किए गए URL वाली पूरी फ़ाइल ढूँढ़ने के बजाय, यह तकनीक URL खोजती है।
+
+
+{{#ref}}
+file-data-carving-recovery-tools.md
+{{#endref}}
+
+### <span class="translation-source-anchor" id="secure-deletion"></span>सुरक्षित विलोपन
+
+बेशक, फ़ाइलों और उनसे जुड़े लॉग के कुछ हिस्सों को **"सुरक्षित रूप से" हटाने** के तरीके मौजूद हैं। उदाहरण के लिए, किसी फ़ाइल के कंटेंट को जंक डेटा से कई बार **ओवरराइट** करना, फिर फ़ाइल से जुड़े **लॉग** को **$MFT** और **$LOGFILE** से **हटाना** संभव है, और **वॉल्यूम शैडो कॉपी हटाना**।<sup>[[3]](#references)</sup>\
+आप देख सकते हैं कि ऐसा करने के बाद भी **अन्य जगहों पर फ़ाइल के मौजूद होने का रिकॉर्ड बचा हो सकता है**, और यह सही है; उन्हें ढूँढ़ना फॉरेंसिक विशेषज्ञ के काम का हिस्सा है।
+
+
 
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
-- [1] [GUID Partition Table - Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table)
-- [2] [हटाई गई files के साक्ष्य के लिए NTFS $I30 (directory) entries को कैसे scan करें](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)
-- [3] [Volume Shadow Copy Service (VSS)](https://docs.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service)
-- [4] [UEFI specification: GPT disk layout](https://uefi.org/specs/UEFI/2.9_A/05_GUID_Partition_Table_Format.html)
-- [5] [The Sleuth Kit mmls manual](https://sleuthkit.org/sleuthkit/man/mmls.html)
-- [6] [The Sleuth Kit fsstat manual](https://www.sleuthkit.org/sleuthkit/man/fsstat.html)
-- [7] [Microsoft FAT specification](https://academy.cba.mit.edu/classes/networking_communications/SD/FAT.pdf)
-- [8] [PhotoRec recovery options](https://www.cgsecurity.org/testdisk_doc/photorec.html)
-- [9] [TestDisk से deleted partition की recovery](https://www.cgsecurity.org/testdisk_doc/partition_recovery.html)
-- [10] [sgdisk manual](https://manpages.debian.org/trixie/gdisk/sgdisk.8.en.html)
-- [11] [mount(8) manual](https://man7.org/linux/man-pages/man8/mount.8.html)
+- [1] [GUID पार्टिशन टेबल - Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table)
+- [2] [हटाई गई फ़ाइलों के साक्ष्य के लिए NTFS $I30 (डायरेक्टरी) प्रविष्टियों को कैसे स्कैन करें](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)
+- [3] [वॉल्यूम शैडो कॉपी सर्विस (VSS)](https://docs.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service)
+- [4] [UEFI विनिर्देश: GPT डिस्क लेआउट](https://uefi.org/specs/UEFI/2.9_A/05_GUID_Partition_Table_Format.html)
+- [5] [द स्लीथ किट mmls मैनुअल](https://sleuthkit.org/sleuthkit/man/mmls.html)
+- [6] [द स्लीथ किट fsstat मैनुअल](https://www.sleuthkit.org/sleuthkit/man/fsstat.html)
+- [7] [Microsoft FAT विनिर्देश](https://academy.cba.mit.edu/classes/networking_communications/SD/FAT.pdf)
+- [8] [PhotoRec रिकवरी विकल्प](https://www.cgsecurity.org/testdisk_doc/photorec.html)
+- [9] [TestDisk हटाए गए पार्टिशन की रिकवरी](https://www.cgsecurity.org/testdisk_doc/partition_recovery.html)
+- [10] [sgdisk मैनुअल](https://manpages.debian.org/trixie/gdisk/sgdisk.8.en.html)
+- [11] [mount(8) मैनुअल](https://man7.org/linux/man-pages/man8/mount.8.html)
 {{#include ../../../banners/hacktricks-training.md}}

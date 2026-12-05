@@ -186,7 +186,7 @@ KDS रूट-कुंजी उजागर होने के बाद ऑ�
 
 ![https://cube0x0.github.io/Relaying-for-gMSA/](../images/asd1.png)<sup>[[3]](#references)</sup>
 
-आप यह पासवर्ड [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader)**:** से पढ़ सकते हैं
+आप इस पासवर्ड को [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader) से पढ़ सकते हैं:
 
 ```
 /GMSAPasswordReader --AccountName jkohler

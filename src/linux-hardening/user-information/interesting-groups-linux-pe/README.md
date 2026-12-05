@@ -279,7 +279,7 @@ docker run --rm -it --pid=host --net=host --privileged -v /:/mnt <imagename> chr
 ../../containers-namespaces/container-security/
 {{#endref}}
 
-यदि आपके पास docker सॉकेट पर लिखने की अनुमति है, तो [**docker सॉकेट का दुरुपयोग करके विशेषाधिकार कैसे बढ़ाएँ, इस पोस्ट को पढ़ें**](../../linux-basics/linux-privilege-escalation/index.html#writable-docker-socket)**।**
+यदि आपके पास docker socket पर लिखने की अनुमति है, तो [**docker socket का दुरुपयोग करके विशेषाधिकार कैसे बढ़ाएँ, इस पोस्ट को पढ़ें**](../../linux-basics/linux-privilege-escalation/index.html#writable-docker-socket)।
 
 {{#ref}}
 https://github.com/KrustyHack/docker-privilege-escalation

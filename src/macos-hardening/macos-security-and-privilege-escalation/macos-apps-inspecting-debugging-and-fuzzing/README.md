@@ -383,7 +383,7 @@ dtruss -c -p 1000 #get syscalls of PID 1000
 - KERN_KDREADTR को कॉल करके बफ़र पढ़ें
 - हर थ्रेड को उसकी प्रक्रिया से मिलाने के लिए KERN_KDTHRMAP कॉल करें।
 
-यह जानकारी पाने के लिए Apple के टूल **`trace`** या कस्टम टूल [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html). का उपयोग किया जा सकता है।
+यह जानकारी प्राप्त करने के लिए Apple टूल **`trace`** या कस्टम टूल [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html) का उपयोग किया जा सकता है।
 
 **ध्यान दें कि Kdebug एक समय में केवल 1 ग्राहक के लिए उपलब्ध है।** इसलिए एक समय में k-debug-संचालित केवल एक टूल चलाया जा सकता है।
 

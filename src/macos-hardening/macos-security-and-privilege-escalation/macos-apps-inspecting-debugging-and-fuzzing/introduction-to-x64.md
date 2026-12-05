@@ -69,7 +69,7 @@ x64 निर्देशों का एक समृद्ध समूह �
 
 ### <span class="translation-source-anchor" id="syscalls"></span>सिस्टम कॉल
 
-सिस्टम कॉल की अलग-अलग श्रेणियाँ होती हैं; आप उन्हें [**यहाँ देख सकते हैं**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h)**:**
+सिस्टम कॉल के अलग-अलग वर्ग होते हैं, आप [**उन्हें यहाँ ढूँढ़ सकते हैं**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h):
 
 ```c
 #define SYSCALL_CLASS_NONE	0	/* Invalid */
@@ -80,7 +80,7 @@ x64 निर्देशों का एक समृद्ध समूह �
 #define SYSCALL_CLASS_IPC	5	/* Mach IPC */
 ```
 
-इसके बाद, आप हर सिस्टम कॉल का नंबर [**इस URL पर देख सकते हैं**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)**:**
+इसके बाद, आप प्रत्येक सिस्टम कॉल नंबर [**इस URL पर**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master) ढूँढ़ सकते हैं:
 
 ```c
 0	AUE_NULL	ALL	{ int nosys(void); }   { indirect syscall }

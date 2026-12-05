@@ -10,7 +10,7 @@ IOKit ड्राइवर मूलतः **कर्नेल से फ़�
 
 **IOKit XNU कर्नेल कोड** Apple द्वारा [https://github.com/apple-oss-distributions/xnu/tree/main/iokit](https://github.com/apple-oss-distributions/xnu/tree/main/iokit) में ओपन-सोर्स किया गया है। इसके अलावा, यूज़र स्पेस के IOKit घटक भी ओपन-सोर्स हैं [https://github.com/opensource-apple/IOKitUser](https://github.com/opensource-apple/IOKitUser)।
 
-हालाँकि, **कोई भी IOKit ड्राइवर** ओपन-सोर्स नहीं है। फिर भी, कभी-कभी ड्राइवर की किसी रिलीज़ में ऐसे सिंबल शामिल हो सकते हैं जिनसे उसे डीबग करना आसान हो जाता है। [**यहाँ देखें कि फ़र्मवेयर से ड्राइवर एक्सटेंशन कैसे प्राप्त करें**](macos-kernel-extensions.md#download)**।**
+हालाँकि, **कोई भी IOKit ड्राइवर** ओपन सोर्स नहीं हैं। फिर भी, समय-समय पर किसी ड्राइवर का रिलीज़ ऐसे प्रतीकों के साथ आ सकता है जो उसे डीबग करना आसान बनाते हैं। यहाँ देखें कि [**फ़र्मवेयर से ड्राइवर एक्सटेंशन कैसे प्राप्त करें**](macos-kernel-extensions.md#download)।
 
 यह **C++** में लिखा गया है। आप C++ के डिमैंगल किए हुए सिंबल इस तरह प्राप्त कर सकते हैं:
 

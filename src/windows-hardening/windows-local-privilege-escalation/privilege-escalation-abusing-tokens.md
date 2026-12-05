@@ -156,7 +156,7 @@ c:\inetpub\wwwwroot\web.config
 
 #### <span class="translation-source-anchor" id="dump-memory"></span>मेमोरी डंप करें
 
-किसी प्रक्रिया की **मेमोरी कैप्चर करने** के लिए [SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite) से [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) का उपयोग किया जा सकता है। विशेष रूप से, यह **लोकल सिक्योरिटी अथॉरिटी सबसिस्टम सर्विस (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)**)** प्रक्रिया पर लागू हो सकता है, जो किसी उपयोगकर्ता के सिस्टम में सफलतापूर्वक लॉग इन करने के बाद उसके क्रेडेंशियल संग्रहीत करने के लिए ज़िम्मेदार होती है।
+किसी प्रक्रिया की **मेमोरी कैप्चर करने** के लिए [SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite) से [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump) का उपयोग किया जा सकता है। विशेष रूप से, यह **Local Security Authority Subsystem Service (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)) प्रक्रिया पर लागू हो सकता है, जो किसी उपयोगकर्ता के सिस्टम में सफलतापूर्वक लॉग इन करने के बाद उसके क्रेडेंशियल संग्रहीत करने के लिए ज़िम्मेदार होती है।
 
 इसके बाद आप पासवर्ड प्राप्त करने के लिए इस डंप को mimikatz में लोड कर सकते हैं:
 

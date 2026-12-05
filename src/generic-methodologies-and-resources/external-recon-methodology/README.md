@@ -64,7 +64,7 @@ bbot -t tesla.com -f subdomain-enum
 
 आप [ASNLookup](https://asnlookup.com/) का इस्तेमाल करके भी किसी संगठन की IP रेंज खोज सकते हैं; इसमें सीमित मुफ़्त API स्तर उपलब्ध है।
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities"></span>**कमज़ोरियों की तलाश**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities"></span>**कमज़ोरियाँ ढूँढ़ना**
 
 अब हम **स्कोप में शामिल सभी एसेट्स** जानते हैं, इसलिए यदि आपको अनुमति है, तो आप सभी होस्ट पर कोई **कमज़ोरी स्कैनर** (Nessus, OpenVAS, [**Nuclei**](https://github.com/projectdiscovery/nuclei)) चला सकते हैं।\
 इसके अलावा, आप कुछ [**पोर्ट स्कैन**](../pentesting-network/index.html#discovering-hosts-from-the-outside) चला सकते हैं **या Shodan, Censys जैसी सेवाओं का इस्तेमाल** कर सकते हैं, या ZoomEye का इस्तेमाल **खुले पोर्ट खोजने** के लिए कर सकते हैं। **आपको जो भी मिले, उसके आधार पर** इस किताब में देखें कि चल रही अलग-अलग सेवाओं का पेनटेस्ट कैसे करें।\
@@ -244,7 +244,7 @@ def fav_hash(url):
 
 कुछ [डोमेन टेकओवर](../../pentesting-web/domain-subdomain-takeover.md#domain-takeover) की जाँच करें। हो सकता है कोई कंपनी **किसी डोमेन का उपयोग कर रही हो** , लेकिन उसने **उसका स्वामित्व खो दिया हो**। बस उसे (अगर काफ़ी सस्ता हो तो) रजिस्टर करें और कंपनी को सूचित करें।
 
-अगर आपको ऐसा कोई **डोमेन मिले जिसका IP** एसेट खोज के दौरान पहले मिले IP से अलग हो, तो आपको **कमज़ोरियों का बुनियादी स्कैन** (Nessus या OpenVAS का उपयोग करके) और [**पोर्ट स्कैन**](../pentesting-network/index.html#discovering-hosts-from-the-outside) **nmap/masscan/shodan** से करना चाहिए। कौन-सी सेवाएँ चल रही हैं, इसके आधार पर आप **इस किताब में उन पर "हमला" करने की कुछ तरकीबें** पा सकते हैं।\
+अगर आपको ऐसा कोई **डोमेन मिले जिसका IP** एसेट खोज के दौरान पहले मिले IP से अलग हो, तो आपको **कमज़ोरियों का बुनियादी स्कैन** (Nessus या OpenVAS का उपयोग करके) और [**पोर्ट स्कैन**](../pentesting-network/index.html#discovering-hosts-from-the-outside) **nmap/masscan/shodan** से करना चाहिए। चल रही सेवाओं के आधार पर, आप **इस किताब में उन पर "हमला" करने की कुछ तरकीबें** पा सकते हैं।\
 _ध्यान दें कि कभी-कभी डोमेन ऐसे IP पर होस्ट किया जाता है जो क्लाइंट के नियंत्रण में नहीं होता, इसलिए वह दायरे में नहीं है। सावधान रहें।_
 
 ## <span class="translation-source-anchor" id="subdomains"></span>सबडोमेन
@@ -374,7 +374,7 @@ crt(){
 crt tesla.com
 ```
 
-- [**gau**](https://github.com/lc/gau)**:** यह किसी भी दिए गए डोमेन के लिए AlienVault के Open Threat Exchange, Wayback Machine और Common Crawl से ज्ञात URL प्राप्त करता है।
+- [**gau**](https://github.com/lc/gau): किसी भी दिए गए डोमेन के लिए AlienVault के Open Threat Exchange, Wayback Machine और Common Crawl से ज्ञात URL प्राप्त करता है।
 
 ```bash
 # Get subdomains from GAUs found URLs
@@ -474,7 +474,7 @@ aiodnsbrute -r resolvers -w wordlist.txt -vv -t 1024 domain.com
 
 ओपन सोर्स से सबडोमेन ढूँढ़ने और ब्रूट-फ़ोर्स करने के बाद, आप मिले हुए सबडोमेन में बदलाव करके और भी सबडोमेन ढूँढ़ने की कोशिश कर सकते हैं। इस काम के लिए कई टूल उपयोगी हैं:
 
-- [**dnsgen**](https://github.com/AlephNullSK/dnsgen)**:** डोमेन और सबडोमेन दिए जाने पर, यह उनके क्रमचय बनाता है।
+- [**dnsgen**](https://github.com/AlephNullSK/dnsgen): दिए गए डोमेन और सबडोमेन से विभिन्न रूप तैयार करता है।
 
 ```bash
 cat subdomains.txt | dnsgen -
@@ -487,7 +487,7 @@ cat subdomains.txt | dnsgen -
 goaltdns -l subdomains.txt -w /tmp/words-permutations.txt -o /tmp/final-words-s3.txt
 ```
 
-- [**gotator**](https://github.com/Josue87/gotator)**:** डोमेन और सबडोमेन दिए जाने पर, यह उनके क्रमचय बनाता है। यदि क्रमचय वाली फ़ाइल निर्दिष्ट न की गई हो, तो gotator अपनी फ़ाइल का उपयोग करेगा।
+- [**gotator**](https://github.com/Josue87/gotator): दिए गए डोमेन और सबडोमेन से विभिन्न रूप तैयार करता है। यदि permutations फ़ाइल निर्दिष्ट नहीं की गई है, तो gotator अपनी फ़ाइल का उपयोग करेगा।
 
 ```
 gotator -sub subdomains.txt -silent [-perm /tmp/words-permutations.txt]
@@ -508,7 +508,7 @@ cat subdomains.txt | dmut -d /tmp/words-permutations.txt -w 100 \
     --dns-errorLimit 10 --use-pb --verbose -s /tmp/resolvers-trusted.txt
 ```
 
-- [**alterx**](https://github.com/projectdiscovery/alterx)**:** किसी डोमेन के आधार पर, यह अधिक सबडोमेन खोजने के लिए बताए गए पैटर्न के आधार पर **संभावित नए सबडोमेन नाम बनाता है**।
+- [**alterx**](https://github.com/projectdiscovery/alterx): किसी डोमेन के आधार पर, बताए गए पैटर्न के अनुसार यह संभावित नए सबडोमेन नाम **बनाता है** , ताकि और अधिक सबडोमेन खोजे जा सकें।
 
 #### <span class="translation-source-anchor" id="smart-permutations-generation"></span>स्मार्ट permutations जनरेशन
 
@@ -520,7 +520,7 @@ make_brute_list.sh adobe.rules adobe.brute
 puredns resolve adobe.brute --write adobe.valid
 ```
 
-- [**subzuf**](https://github.com/elceef/subzuf)**:** _subzuf_ एक सबडोमेन brute-force फ़ज़र है, जिसमें बेहद सरल, लेकिन प्रभावी DNS response-आधारित एल्गोरिदम शामिल है। यह उपलब्ध कराए गए इनपुट डेटा—जैसे अनुकूलित शब्दसूची या ऐतिहासिक DNS/TLS रिकॉर्ड—का उपयोग करके संबंधित डोमेन नामों को सटीकता से तैयार करता है और DNS स्कैन के दौरान जुटाई गई जानकारी के आधार पर उन्हें बार-बार और विस्तारित करता है।
+- [**subzuf**](https://github.com/elceef/subzuf): _subzuf_ एक सबडोमेन ब्रूट-फोर्स फ़ज़र है, जिसमें बेहद सरल लेकिन प्रभावी DNS प्रतिक्रिया-निर्देशित एल्गोरिदम शामिल है। यह उपलब्ध कराए गए इनपुट डेटा—जैसे अनुकूलित शब्दसूची या ऐतिहासिक DNS/TLS रिकॉर्ड—का उपयोग करके संबंधित डोमेन नामों को सटीकता से तैयार करता है और DNS स्कैन के दौरान जुटाई गई जानकारी के आधार पर उन्हें बार-बार और विस्तारित करता है।
 
 ```
 echo www | subzuf facebook.com
@@ -576,14 +576,14 @@ ffuf -w subdomains-top1million-5000.txt -u http://10.10.10.208 -H 'Origin: http:
 
 ### <span class="translation-source-anchor" id="buckets-brute-force"></span>**बकेट Brute Force**
 
-**सबडोमेन** खोजते समय यह देखना न भूलें कि क्या वे किसी तरह के **बकेट** की ओर **इशारा** कर रहे हैं, और ऐसा होने पर [**अनुमतियाँ जाँचें**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)**।**\
+**सबडोमेन** खोजते समय ध्यान दें कि क्या वह किसी प्रकार के **बकेट** की ओर **इंगित** कर रहा है, और ऐसी स्थिति में [**अनुमतियाँ जाँचें**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)।\
 इसके अलावा, चूँकि इस समय तक आपको दायरे के सभी डोमेन पता चल चुके होंगे, संभावित बकेट नामों पर [**ब्रूट फोर्स करके अनुमतियाँ जाँचें**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)।
 
 ### <span class="translation-source-anchor" id="monitorization"></span>**निगरानी**
 
 आप **निगरानी** करके पता लगा सकते हैं कि किसी डोमेन के **नए सबडोमेन** बनाए गए हैं या नहीं—**सर्टिफ़िकेट ट्रांसपेरेंसी** लॉग की निगरानी करके, जैसा [**sublert** ](https://github.com/yassineaboukir/sublert/blob/master/sublert.py)करता है।
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-2"></span>**कमज़ोरियाँ खोजना**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-2"></span>**कमज़ोरियाँ ढूँढ़ना**
 
 संभावित [**सबडोमेन टेकओवर**](../../pentesting-web/domain-subdomain-takeover.md#subdomain-takeover) की जाँच करें।\
 अगर **सबडोमेन** किसी **S3 बकेट** की ओर इंगित कर रहा है, तो [**अनुमतियाँ जाँचें**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)।
@@ -602,7 +602,7 @@ _ध्यान दें कि कभी-कभी सबडोमेन ऐ�
 
 किसी खास IP पते की ओर इंगित करने वाले डोमेन देखने के लिए आप [**hakip2host**](https://github.com/hakluke/hakip2host) टूल या [**NetAPI**](https://netapi.com/lookup-ip/) जैसी ऑनलाइन रिवर्स IP लुकअप सेवा का इस्तेमाल कर सकते हैं।
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-3"></span>**कमज़ोरियाँ खोजना**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-3"></span>**कमज़ोरियाँ ढूँढ़ना**
 
 **CDN से संबंधित न होने वाले सभी IP का पोर्ट स्कैन करें** (क्योंकि वहाँ कुछ दिलचस्प मिलने की संभावना बहुत कम है)। खोजी गई चल रही सेवाओं में आपको **कमज़ोरियाँ मिल सकती हैं**।
 
@@ -617,7 +617,7 @@ _ध्यान दें कि कभी-कभी सबडोमेन ऐ�
 कृपया ध्यान दें कि यह **वेब ऐप खोजने पर केंद्रित** है, इसलिए आपको **कमज़ोरी स्कैन** और **पोर्ट स्कैनिंग** भी करनी चाहिए (यदि दायरे के तहत इसकी **अनुमति हो** )।
 
 **तेज़ तरीका** खोजने का कि **कौन से पोर्ट खुले हैं** , जो **वेब** सर्वरों से संबंधित हैं, का उपयोग करके [**तेज़ तरीका यहाँ मिल सकता है** ](../pentesting-network/index.html#http-port-discovery)।\
-वेब सर्वर खोजने के लिए एक और उपयोगी टूल है [**httprobe**](https://github.com/tomnomnom/httprobe)**,** [**fprobe**](https://github.com/theblackturtle/fprobe) और [**httpx**](https://github.com/projectdiscovery/httpx)। आप बस डोमेन की एक सूची देते हैं और यह पोर्ट 80 (http) और 443 (https) से कनेक्ट करने की कोशिश करेगा। इसके अलावा, आप अन्य पोर्ट आज़माने का संकेत दे सकते हैं:
+वेब सर्वर खोजने के लिए एक और आसान टूल है [**httprobe**](https://github.com/tomnomnom/httprobe), [**fprobe**](https://github.com/theblackturtle/fprobe) और [**httpx**](https://github.com/projectdiscovery/httpx)। आप बस डोमेन की एक सूची देते हैं और यह पोर्ट 80 (http) और 443 (https) से कनेक्ट करने की कोशिश करेगा। इसके अलावा, आप अन्य पोर्ट आज़माने का संकेत दे सकते हैं:
 
 ```bash
 cat /tmp/domains.txt | httprobe #Test all domains inside the file for port 80 and 443
@@ -628,7 +628,7 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 
 अब जब आपने दायरे में मौजूद **सभी वेब सर्वर** (कंपनी के **IP** और सभी **डोमेन** तथा **सबडोमेन** में से) खोज लिए हैं, तो शायद आपको **पता नहीं है कि शुरुआत कहाँ से करें**। तो, इसे आसान बनाते हैं और बस उन सभी के स्क्रीनशॉट लेकर शुरुआत करते हैं। सिर्फ **मुख्य पृष्ठ** पर **नज़र डालकर** आप ऐसे **अजीब** एंडपॉइंट ढूँढ़ सकते हैं जिनके **असुरक्षित** होने की **ज़्यादा संभावना** है।
 
-प्रस्तावित विचार को लागू करने के लिए आप [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), [**Gowitness**](https://github.com/sensepost/gowitness) या [**webscreenshot**](https://github.com/maaaaz/webscreenshot)**।**
+प्रस्तावित विचार को लागू करने के लिए आप [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), [**Gowitness**](https://github.com/sensepost/gowitness) या [**webscreenshot**](https://github.com/maaaaz/webscreenshot) का उपयोग कर सकते हैं।
 
 इसके अलावा, आप [**eyeballer**](https://github.com/BishopFox/eyeballer) का उपयोग करके सभी **स्क्रीनशॉट** की जाँच करवा सकते हैं, ताकि यह बता सके कि **किनमें कमज़ोरियाँ होने की संभावना है** और किनमें नहीं।
 
@@ -644,11 +644,11 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 
 फिर, उन शब्दों से आपको **क्रमचय** बनाने चाहिए (अधिक जानकारी के लिए [**DNS की दूसरी चरण की ब्रूट-फोर्सिंग**](#second-dns-bruteforce-round) देखें)।
 
-बनी हुई वर्डलिस्ट के साथ आप [**cloud_enum**](https://github.com/initstring/cloud_enum)**,** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**,** जैसे टूल इस्तेमाल कर सकते हैं [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **या** [**S3Scanner**](https://github.com/sa7mon/S3Scanner)**।**
+इनसे बनी वर्डलिस्ट के साथ आप [**cloud_enum**](https://github.com/initstring/cloud_enum), [**CloudScraper**](https://github.com/jordanpotti/CloudScraper), [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **या** [**S3Scanner**](https://github.com/sa7mon/S3Scanner) जैसे टूल का उपयोग कर सकते हैं।
 
 याद रखें कि क्लाउड एसेट खोजते समय आपको **AWS में सिर्फ़ बकेट ही नहीं, बल्कि अन्य चीज़ें भी खोजनी चाहिए**।
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-4"></span>**कमज़ोरियों की तलाश**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-4"></span>**कमज़ोरियाँ ढूँढ़ना**
 
 अगर आपको **खुले बकेट या उजागर क्लाउड फ़ंक्शन** जैसी चीज़ें मिलती हैं, तो आपको **उन तक पहुँचकर** देखना चाहिए कि वे क्या उपलब्ध कराते हैं और क्या आप उनका दुरुपयोग कर सकते हैं।
 
@@ -661,7 +661,7 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 - [**https://app.snov.io/**](https://app.snov.io/) का API (मुफ़्त संस्करण)
 - [**https://minelead.io/**](https://minelead.io/) का API (मुफ़्त संस्करण)
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-5"></span>**कमज़ोरियों की तलाश**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-5"></span>**कमज़ोरियाँ ढूँढ़ना**
 
 ईमेल बाद में **वेब लॉगिन और प्रमाणीकरण सेवाओं (जैसे SSH) पर ब्रूट-फोर्स हमले** करने में काम आएँगे। साथ ही, इनकी ज़रूरत **फ़िशिंग** के लिए भी होती है। इसके अलावा, ये API आपको ईमेल के पीछे मौजूद व्यक्ति के बारे में और भी **जानकारी** देंगे, जो फ़िशिंग अभियान के लिए उपयोगी है।
 
@@ -672,7 +672,7 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 - [https://leak-lookup.com](https://leak-lookup.com/account/login)
 - [https://www.dehashed.com/](https://www.dehashed.com/)
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-6"></span>**कमज़ोरियों की तलाश**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-6"></span>**कमज़ोरियाँ ढूँढ़ना**
 
 अगर आपको **सही और लीक हुए** क्रेडेंशियल मिलते हैं, तो यह बहुत आसान सफलता है।
 

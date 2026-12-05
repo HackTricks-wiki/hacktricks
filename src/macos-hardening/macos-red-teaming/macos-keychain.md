@@ -90,7 +90,7 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 >
 > अन्य API एंडपॉइंट [**SecKeyChain.h**](https://opensource.apple.com/source/libsecurity_keychain/libsecurity_keychain-55017/lib/SecKeychain.h.auto.html) सोर्स कोड में मिल सकते हैं।
 
-हर कीचेन एंट्री के बारे में **जानकारी** पाने और सूचीबद्ध करने के लिए **Security Framework** का उपयोग करें, या Apple के ओपन सोर्स CLI टूल [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html)**।** API के कुछ उदाहरण:<sup>[[1]](#references)</sup>
+**जानकारी** लेकर **Security Framework** का उपयोग करके कीचेन की प्रत्येक प्रविष्टि की सूची बनाएँ, या Apple के ओपन-सोर्स CLI टूल [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html) भी देख सकते हैं। कुछ API उदाहरण:<sup>[[1]](#references)</sup>
 
 - API **`SecItemCopyMatching`** हर एंट्री के बारे में जानकारी देता है, और इसका उपयोग करते समय आप कुछ एट्रिब्यूट सेट कर सकते हैं:
   - **`kSecReturnData`**: यदि true हो, तो यह डेटा को डिक्रिप्ट करने का प्रयास करेगा (संभावित पॉप-अप से बचने के लिए इसे false पर सेट करें)
@@ -117,7 +117,7 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 
 - यदि सूची में **1 या अधिक विश्वसनीय ऐप** हों:
   - उचित **अनुमतियाँ** आवश्यक हैं (**`Nil`**, या सीक्रेट की जानकारी तक पहुँचने की अनुमति में ऐप्स की स्वीकृत सूची का **हिस्सा** होना)
-  - कोड सिग्नेचर का **PartitionID** से मेल खाना आवश्यक है
+  - कोड हस्ताक्षर का **PartitionID** से मेल खाना आवश्यक है
   - कोड सिग्नेचर का किसी एक **विश्वसनीय ऐप** से मेल खाना आवश्यक है (या सही KeychainAccessGroup का सदस्य होना)
 - यदि **सभी एप्लिकेशन विश्वसनीय हों**:
   - उपयुक्त **अनुमतियाँ** आवश्यक हैं

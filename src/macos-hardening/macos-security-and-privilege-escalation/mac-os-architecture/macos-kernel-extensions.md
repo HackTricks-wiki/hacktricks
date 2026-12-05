@@ -167,7 +167,7 @@ JMATCHERS=xnu.matchers disarm --analyze kernel.rebuilt  # Note that xnu.matchers
 nm -a ~/Downloads/Sandbox.kext/Contents/MacOS/Sandbox | wc -l
 ```
 
-- [**theapplewiki.com**](https://theapplewiki.com/wiki/Firmware/Mac/14.x)**,** [**ipsw.me**](https://ipsw.me/)**,** [**theiphonewiki.com**](https://www.theiphonewiki.com/)
+- [**theapplewiki.com**](https://theapplewiki.com/wiki/Firmware/Mac/14.x), [**ipsw.me**](https://ipsw.me/), [**theiphonewiki.com**](https://www.theiphonewiki.com/)
 
 कभी-कभी Apple **kernelcache** को **symbols** के साथ जारी करता है। आप उन पृष्ठों के लिंक से कुछ ऐसे फ़र्मवेयर डाउनलोड कर सकते हैं जिनमें symbols हों। अन्य फ़ाइलों के साथ फ़र्मवेयर में **kernelcache** भी होगा।
 
@@ -192,13 +192,13 @@ ipsw img4 im4p extract out/Firmware/kernelcache*.im4p -o kcache.raw
 
 फ़र्मवेयर निकालने के बाद आपको इस तरह की फ़ाइल मिलेगी: **`kernelcache.release.iphone14`**। यह **IMG4** फ़ॉर्मैट में है; आप इससे उपयोगी जानकारी इस तरह निकाल सकते हैं:
 
-[**pyimg4**](https://github.com/m1stadev/PyIMG4)**:**
+[**pyimg4**](https://github.com/m1stadev/PyIMG4)]:
 
 ```bash
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
 
-[**img4tool**](https://github.com/tihmstar/img4tool)**:**
+[**img4tool**](https://github.com/tihmstar/img4tool)]:
 
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
@@ -208,7 +208,7 @@ img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
 
-[**img4tool**](https://github.com/tihmstar/img4tool)**:**
+[**img4tool**](https://github.com/tihmstar/img4tool)]:
 
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e

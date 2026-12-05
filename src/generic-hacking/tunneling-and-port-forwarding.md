@@ -43,7 +43,7 @@ SSH ग्राफ़िकल कनेक्शन (X)
 ssh -Y -C <user>@<ip> #-Y is less secure but faster than -X
 ```
 
-### <span class="translation-source-anchor" id="remote-port2port"></span>रिमोट पोर्ट2पोर्ट
+### <span class="translation-source-anchor" id="remote-port2port"></span>रिमोट Port2Port
 
 SSH सर्वर में नया पोर्ट खोलें --> अन्य पोर्ट
 
@@ -57,7 +57,7 @@ ssh -R 0.0.0.0:10521:127.0.0.1:1521 user@10.0.0.1 #Local port 1521 accessible in
 ssh -R 0.0.0.0:10521:10.0.0.1:1521 user@10.0.0.1 #Remote port 1521 accessible in port 10521 from everywhere
 ```
 
-### पोर्ट2पोर्ट
+### Port2Port
 
 स्थानीय पोर्ट --> समझौता किया गया होस्ट (SSH) --> Third_box:Port
 
@@ -552,7 +552,7 @@ echo y | plink.exe -l root -pw password [-P 2222] -R 9090:127.0.0.1:9090 10.11.0
 
 ## Windows netsh
 
-### <span class="translation-source-anchor" id="port2port-3"></span>Port2Port
+### Port2Port
 
 स्थायी `portproxy` नियम बनाते या बदलते समय, होस्ट के लिए आवश्यक अनुमतियों वाले संदर्भ का उपयोग करें। Microsoft नीचे इस्तेमाल किए गए `v4tov4` के जोड़ने, दिखाने और हटाने के तरीके दस्तावेज़ करता है।<sup>[[24]](#references)</sup>
 
@@ -672,7 +672,7 @@ ssh <user>@1.1.1.2 -C -c blowfish-cbc,arcfour -o CompressionLevel=9 -D 1080
 
 ### DNSCat2
 
-[**इसे यहाँ से डाउनलोड करें**](https://github.com/iagox86/dnscat2).
+[**इसे यहाँ से डाउनलोड करें**](https://github.com/iagox86/dnscat2)।
 
 Dnscat2, DNS के माध्यम से एक एन्क्रिप्टेड कमांड-एंड-कंट्रोल चैनल स्थापित करता है; नीचे दिए गए सर्वर और क्लाइंट कमांड इसके दस्तावेज़ीकृत उपयोग के अनुसार हैं।<sup>[[32]](#references)</sup>
 
