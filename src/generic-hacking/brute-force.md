@@ -670,7 +670,7 @@ john --wordlist=/usr/share/wordlists/rockyou.txt --format=NT file_NTLM.hashes
 hashcat -a 0 -m 1000 --username file_NTLM.hashes /usr/share/wordlists/rockyou.txt --potfile-path salida_NT.pot
 ```
 
-### Keepass
+### <span class="translation-source-anchor" id="keepass"></span>कीपास
 
 ```bash
 sudo apt-get install -y kpcli #Install keepass tools like keepass2john
@@ -714,7 +714,7 @@ mount /dev/mapper/mylucksopen /mnt
 
 एक और Luks BF ट्यूटोरियल: [http://blog.dclabs.com.br/2020/03/bruteforcing-linux-disk-encription-luks.html?m=1](http://blog.dclabs.com.br/2020/03/bruteforcing-linux-disk-encription-luks.html?m=1)
 
-### Mysql
+### <span class="translation-source-anchor" id="mysql-1"></span>मायएसक्यूएल
 
 ```bash
 #John hash format
@@ -729,7 +729,7 @@ gpg2john private_pgp.key #This will generate the hash and save it in a file
 john --wordlist=/usr/share/wordlists/rockyou.txt ./hash
 ```
 
-### Cisco
+### <span class="translation-source-anchor" id="cisco"></span>सिस्को
 
 <figure><img src="../images/image (663).png" alt=""><figcaption></figcaption></figure>
 
@@ -1024,7 +1024,7 @@ Windows हैश क्रैक करना
 ## <span class="translation-source-anchor" id="references"></span>संदर्भ
 
 - [1] [GoBruteforcer के अंदर: AI-जनित सर्वर डिफ़ॉल्ट, कमज़ोर पासवर्ड और क्रिप्टो-केंद्रित अभियान](https://research.checkpoint.com/2026/inside-gobruteforcer-ai-generated-server-defaults-weak-passwords-and-crypto-focused-campaigns/)
-- [2] [जॉन द रिपर: `office2john.py`](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
+- [2] [John the Ripper के `office2john.py` कन्वर्टर का सोर्स कोड](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
 - [3] [Hashcat के उदाहरण हैश और Microsoft Office मोड](https://hashcat.net/wiki/doku.php?id=example_hashes)
 - [4] [Hashcat कॉम्बिनेटर हमला](https://hashcat.net/wiki/doku.php?id=combinator_attack)
 - [5] [क्रेडेंशियल की संपदा-योजना](https://pentestpartners.com/security-blog/estate-planning-of-credentials)
