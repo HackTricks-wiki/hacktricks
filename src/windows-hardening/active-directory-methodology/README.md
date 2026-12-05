@@ -336,7 +336,7 @@ kerberos-double-hop-problem.md
 - 你也可以使用[**PowerShell 进行侦察**](../basic-powershell-for-pentesters/index.html)，这样会更加隐蔽
 - 你还可以[**使用 PowerView**](../basic-powershell-for-pentesters/powerview.md)提取更详细的信息
 - Active Directory 侦察的另一个出色工具是[**BloodHound**](bloodhound.md)。它**不太隐蔽**（具体取决于你使用的收集方法），但**如果你不在意这一点**，非常值得一试。你可以查找哪些用户能够通过 RDP 连接、通往其他组的路径等。
-  - **其他自动化 AD 枚举工具包括：** [**AD Explorer**](bloodhound.md#ad-explorer)**、** [**ADRecon**](bloodhound.md#adrecon)**、** [**Group3r**](bloodhound.md#group3r)**、** [**PingCastle**](bloodhound.md#pingcastle)。
+  - **其他自动化 AD 枚举工具包括：** [**AD Explorer**](bloodhound.md#ad-explorer)、[**ADRecon**](bloodhound.md#adrecon)、[**Group3r**](bloodhound.md#group3r)、[**PingCastle**](bloodhound.md#pingcastle)。
 - [**AD 的 DNS 记录**](ad-dns-records.md)，其中可能包含有用信息。
 - 可用于枚举目录的**图形界面工具**是 **AdExplorer.exe**，它来自 **SysInternal** 套件。
 - 你也可以使用**ldapsearch**搜索 LDAP 数据库，在 _userPassword_ 和 _unixUserPassword_ 字段中查找凭据，也可以查看用户的 _description_ 和 _info_ 备注。_info_ 中看似密码但未标明用途的字符串只能视为候选项：应单独确认其用途和有效性，并避免在常规枚举输出中泄露备注内容。其他方法请参阅 PayloadsAllTheThings 上的[AD 用户备注中的密码](https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Active%20Directory%20Attack.md#password-in-ad-user-comment)。

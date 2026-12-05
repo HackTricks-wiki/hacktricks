@@ -23,7 +23,7 @@
 
 尽可能多地收集目标信息，并生成自定义字典。以下工具可能会有所帮助：
 
-### Crunch
+### <span class="translation-source-anchor" id="crunch"></span>压缩
 
 ```bash
 crunch 4 6 0123456789ABCDEF -o crunch1.txt #From length 4 to 6 using that alphabet
@@ -82,7 +82,7 @@ Finished in 0.920s.
 
 ### [pydictor](https://github.com/LandGrey/pydictor)
 
-### <span class="translation-source-anchor" id="wordlists"></span>词表
+### <span class="translation-source-anchor" id="wordlists"></span>密码字典
 
 - [**https://github.com/danielmiessler/SecLists**](https://github.com/danielmiessler/SecLists)
 - [**https://github.com/Dormidera/WordList-Compendium**](https://github.com/Dormidera/WordList-Compendium)
@@ -782,7 +782,7 @@ hash-identifier
 
 ### <span class="translation-source-anchor" id="wordlist-generation-tools"></span>**密码字典生成工具**
 
-- [**kwprocessor**](https://github.com/hashcat/kwprocessor)**：** 高级键盘路径生成器，可配置基础字符、键盘映射和路径。
+- [**kwprocessor**](https://github.com/hashcat/kwprocessor)：高级键盘遍历生成器，可配置基础字符、键盘布局和路径。
 
 ```bash
 kwp64.exe basechars\custom.base keymaps\uk.keymap routes\2-to-10-max-3-direction-changes.route -o D:\Tools\keywalk.txt

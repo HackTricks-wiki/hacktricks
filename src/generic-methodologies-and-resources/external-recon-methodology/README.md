@@ -64,7 +64,7 @@ bbot -t tesla.com -f subdomain-enum
 
 你也可以通过 [ASNLookup](https://asnlookup.com/) 查找组织的 IP 地址范围；它提供有限的免费 API 配额。
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities"></span>**查找漏洞**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities"></span>**寻找漏洞**
 
 此时我们已经知道**范围内的所有资产**，因此如果获得授权，你可以使用一些**漏洞扫描器**（Nessus、OpenVAS、[**Nuclei**](https://github.com/projectdiscovery/nuclei)）扫描所有主机。\
 此外，你可以运行一些[**端口扫描**](../pentesting-network/index.html#discovering-hosts-from-the-outside)，**或者使用** Shodan、Censys 等服务， 或 ZoomEye **来查找**开放端口，**并根据发现的情况，** 查阅本书，了解如何对运行中的各种服务进行渗透测试。\
@@ -240,7 +240,7 @@ def fav_hash(url):
 - [https://www.domaintools.com/platform](https://www.domaintools.com/platform)
 - [https://docs.domaintools.com/dnsdb/](https://docs.domaintools.com/dnsdb/)
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-1"></span>**查找漏洞**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-1"></span>**寻找漏洞**
 
 检查是否存在[域名接管](../../pentesting-web/domain-subdomain-takeover.md#domain-takeover)的可能。或许某家公司**正在使用某个域名**，但**已经失去了所有权**。只要注册它（如果价格足够便宜），然后通知该公司。
 
@@ -374,7 +374,7 @@ crt(){
 crt tesla.com
 ```
 
-- [**gau**](https://github.com/lc/gau)**：** 针对指定域名，从 AlienVault 的 Open Threat Exchange、Wayback Machine 和 Common Crawl 获取已知 URL。
+- [**gau**](https://github.com/lc/gau)：从 AlienVault 的 Open Threat Exchange、Wayback Machine 和 Common Crawl 获取指定域名的已知 URL。
 
 ```bash
 # Get subdomains from GAUs found URLs
@@ -474,7 +474,7 @@ aiodnsbrute -r resolvers -w wordlist.txt -vv -t 1024 domain.com
 
 通过公开来源和暴力破解找到子域名后，你可以对找到的子域名进行变形，尝试发现更多子域名。以下工具可用于此目的：
 
-- [**dnsgen**](https://github.com/AlephNullSK/dnsgen)**：** 根据域名和子域名生成排列组合。
+- [**dnsgen**](https://github.com/AlephNullSK/dnsgen)：根据域名和子域名生成排列组合。
 
 ```bash
 cat subdomains.txt | dnsgen -
@@ -487,7 +487,7 @@ cat subdomains.txt | dnsgen -
 goaltdns -l subdomains.txt -w /tmp/words-permutations.txt -o /tmp/final-words-s3.txt
 ```
 
-- [**gotator**](https://github.com/Josue87/gotator)**：** 根据域名和子域名生成排列组合。如果未指定排列组合文件，gotator 将使用自带的文件。
+- [**gotator**](https://github.com/Josue87/gotator)：根据域名和子域名生成排列组合。如果未指定排列组合文件，gotator 将使用自己的文件。
 
 ```
 gotator -sub subdomains.txt -silent [-perm /tmp/words-permutations.txt]
@@ -508,7 +508,7 @@ cat subdomains.txt | dmut -d /tmp/words-permutations.txt -w 100 \
     --dns-errorLimit 10 --use-pb --verbose -s /tmp/resolvers-trusted.txt
 ```
 
-- [**alterx**](https://github.com/projectdiscovery/alterx)**：** 根据域名，按照指定模式**生成潜在的新子域名**，以尝试发现更多子域名。
+- [**alterx**](https://github.com/projectdiscovery/alterx)：根据域名，依据指定模式**生成新的潜在子域名**，以尝试发现更多子域名。
 
 #### <span class="translation-source-anchor" id="smart-permutations-generation"></span>智能排列组合生成
 
@@ -520,7 +520,7 @@ make_brute_list.sh adobe.rules adobe.brute
 puredns resolve adobe.brute --write adobe.valid
 ```
 
-- [**subzuf**](https://github.com/elceef/subzuf)**：** _subzuf_ 是一款子域名暴力破解模糊测试工具，结合了极其简单但有效的 DNS 响应引导算法。它利用提供的输入数据集（例如定制字典或历史 DNS/TLS 记录），准确合成更多相应的域名，并根据 DNS 扫描期间收集的信息循环扩展这些域名。
+- [**subzuf**](https://github.com/elceef/subzuf)：_subzuf_ 是一款子域名暴力枚举模糊测试工具，结合了一个极其简单但有效的 DNS 响应引导算法。它利用提供的输入数据集（例如定制字典或历史 DNS/TLS 记录），准确合成更多相应的域名，并根据 DNS 扫描期间收集的信息循环扩展这些域名。
 
 ```
 echo www | subzuf facebook.com
@@ -576,14 +576,14 @@ ffuf -w subdomains-top1million-5000.txt -u http://10.10.10.208 -H 'Origin: http:
 
 ### <span class="translation-source-anchor" id="buckets-brute-force"></span>**存储桶暴力破解**
 
-查找**子域名**时，请留意它是否**指向**任何类型的**存储桶**， 若是如此，请[**检查权限**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)。\
+寻找**子域名**时，留意它是否**指向**某种**存储桶**， 如果是这种情况，请[**检查权限**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)。\
 此外，此时你应该已经知道范围内的所有域名， 尝试[**暴力枚举可能的存储桶名称并检查权限**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)。
 
 ### <span class="translation-source-anchor" id="monitorization"></span>**监控**
 
 你可以通过监控 [**sublert** ](https://github.com/yassineaboukir/sublert/blob/master/sublert.py)所监视的**证书透明度**日志，来**监控**某个域名是否创建了**新的子域名**。
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-2"></span>**查找漏洞**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-2"></span>**寻找漏洞**
 
 检查是否存在[**子域名接管**](../../pentesting-web/domain-subdomain-takeover.md#subdomain-takeover)问题。\
 如果**子域名**指向某个**S3 存储桶**，请[**检查权限**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum)。
@@ -602,7 +602,7 @@ _请注意，有时子域名托管在不受客户控制的 IP 上，因此不在
 
 你也可以使用工具 [**hakip2host**](https://github.com/hakluke/hakip2host)，或使用在线反向 IP 查询服务（例如 [**NetAPI**](https://netapi.com/lookup-ip/)），检查哪些域名指向某个特定 IP 地址。
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-3"></span>**查找漏洞**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-3"></span>**寻找漏洞**
 
 **对所有不属于 CDN 的 IP 执行端口扫描**（因为你很可能不会在那里发现有趣的内容）。通过发现正在运行的服务，你或许**能够找到漏洞**。
 
@@ -617,7 +617,7 @@ _请注意，有时子域名托管在不受客户控制的 IP 上，因此不在
 请注意，这里将**侧重于发现 Web 应用**，因此你还应执行**漏洞扫描**和**端口扫描**（如果测试范围**允许**）。
 
 一种**快速方法**，用于发现与**Web**服务器相关的**开放端口**，使用 可以在此处找到使用 [**masscan** 的方法](../pentesting-network/index.html#http-port-discovery)。\
-另一个便于查找 Web 服务器的工具是 [**httprobe**](https://github.com/tomnomnom/httprobe)**、** [**fprobe**](https://github.com/theblackturtle/fprobe) 和 [**httpx**](https://github.com/projectdiscovery/httpx)。只需传入域名列表，它就会尝试连接 80 端口（http）和 443 端口（https）。此外，你还可以指定尝试其他端口：
+另一个用于查找 Web 服务器的便捷工具是 [**httprobe**](https://github.com/tomnomnom/httprobe)， [**fprobe**](https://github.com/theblackturtle/fprobe) 和 [**httpx**](https://github.com/projectdiscovery/httpx)。只需传入域名列表，它就会尝试连接 80 端口（http）和 443 端口（https）。此外，你还可以指定尝试其他端口：
 
 ```bash
 cat /tmp/domains.txt | httprobe #Test all domains inside the file for port 80 and 443
@@ -628,7 +628,7 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 
 现在，你已经发现范围内的**所有 Web 服务器**（包括公司的 **IP**、所有**域名**和**子域名**），你可能**不知道从何入手**。那么，我们把事情简单化，先给它们全部截个图。只需**看一看** **主页**，就能发现一些比较**奇怪**、更**容易** **存在漏洞**的端点。
 
-要实现这个想法，你可以使用 [**EyeWitness**](https://github.com/RedSiege/EyeWitness)、[**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot)、[**Aquatone**](https://github.com/michenriksen/aquatone)、[**Shutter**](https://shutter-project.org/downloads/third-party-packages/)、[**Gowitness**](https://github.com/sensepost/gowitness) 或 [**webscreenshot**](https://github.com/maaaaz/webscreenshot)。
+要实现这个想法，可以使用 [**EyeWitness**](https://github.com/RedSiege/EyeWitness)、[**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot)、[**Aquatone**](https://github.com/michenriksen/aquatone)、[**Shutter**](https://shutter-project.org/downloads/third-party-packages/)、[**Gowitness**](https://github.com/sensepost/gowitness) 或 [**webscreenshot**](https://github.com/maaaaz/webscreenshot)。
 
 此外，你还可以使用 [**eyeballer**](https://github.com/BishopFox/eyeballer) 扫描所有**屏幕截图**，判断**哪些可能包含漏洞**，哪些没有。
 
@@ -644,11 +644,11 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 
 然后，用这些词生成**排列组合**（详情请参阅[**第二轮 DNS 暴力破解**](#second-dns-bruteforce-round)）。
 
-有了生成的词表，你可以使用 [**cloud_enum**](https://github.com/initstring/cloud_enum)**、** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**、** [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **或** [**S3Scanner**](https://github.com/sa7mon/S3Scanner)。
+利用生成的字典，可以使用 [**cloud_enum**](https://github.com/initstring/cloud_enum)、[**CloudScraper**](https://github.com/jordanpotti/CloudScraper) 等工具， [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **或** [**S3Scanner**](https://github.com/sa7mon/S3Scanner)。
 
 请记住，查找云资产时，**不要只局限于 AWS 存储桶**。
 
-### <span class="translation-source-anchor" id="looking-for-vulnerabilities-4"></span>**查找漏洞**
+### <span class="translation-source-anchor" id="looking-for-vulnerabilities-4"></span>**寻找漏洞**
 
 如果你发现**开放的存储桶或暴露在外的云函数**，就应该**访问它们**，看看它们提供了什么，以及能否加以利用。
 

@@ -156,7 +156,7 @@ c:\inetpub\wwwwroot\web.config
 
 #### <span class="translation-source-anchor" id="dump-memory"></span>转储内存
 
-你可以使用 [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump)（来自 [SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite)）来**捕获进程的内存**。具体来说，这可能适用于 **本地安全机构子系统服务（**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)**）** 进程， 该进程负责在用户成功登录系统后存储其凭据。
+你可以使用 [ProcDump](https://docs.microsoft.com/en-us/sysinternals/downloads/procdump)（来自 [SysInternals Suite](https://docs.microsoft.com/en-us/sysinternals/downloads/sysinternals-suite)）来**捕获进程的内存**。具体来说，这可能适用于 **本地安全机构子系统服务 (**[**LSASS**](https://en.wikipedia.org/wiki/Local_Security_Authority_Subsystem_Service)) 进程，该进程负责在用户成功登录系统后存储用户凭据。
 
 然后，你可以在 mimikatz 中加载此转储以获取密码：
 

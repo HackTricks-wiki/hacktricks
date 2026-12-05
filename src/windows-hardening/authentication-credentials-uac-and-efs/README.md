@@ -42,7 +42,7 @@ C:\windows\tracing
   - 例如，**`<FilePathCondition Path="%OSDRIVE%*\allowed*"/>`**，你可以在任意位置创建一个名为 **`allowed` 的文件夹**，这样就能获得允许。
   - 组织通常也会专注于**阻止 `%System32%\WindowsPowerShell\v1.0\powershell.exe` 可执行文件**， 但会忽略**其他** [**PowerShell 可执行文件位置**](https://www.powershelladmin.com/wiki/PowerShell_Executables_File_System_Locations)，例如 `%SystemRoot%\SysWOW64\WindowsPowerShell\v1.0\powershell.exe` 或 `PowerShell_ISE.exe`。
 - 由于 DLL 强制执行会给系统带来额外负载，而且需要进行大量测试以确保不会造成故障，因此**极少启用 DLL 强制执行**。因此，利用 **DLL 作为后门有助于绕过 AppLocker**。
-- 你可以使用 [**ReflectivePick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick) 或 [**SharpPick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick) 在任何进程中**执行 PowerShell**代码并绕过 AppLocker。更多信息请参阅：[https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode](https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode)。<sup>[[4]](#references)</sup>
+- 你可以使用 [**ReflectivePick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick) 或 [**SharpPick**](https://github.com/PowerShellEmpire/PowerTools/tree/master/PowerPick) 在任何进程中**执行 PowerShell**代码并绕过 AppLocker。更多信息请参见：[https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode](https://hunter2.gitbook.io/darthsidious/defense-evasion/bypassing-applocker-and-powershell-contstrained-language-mode)。<sup>[[4]](#references)</sup>
 
 ## <span class="translation-source-anchor" id="credentials-storage"></span>凭据存储
 
@@ -156,7 +156,7 @@ gMSA 的密码存储在 LDAP 属性 _**msDS-ManagedPassword**_ 中，并由域�
 
 ![中继 NTLM 身份验证以获取 gMSA 密码](../../images/asd1.png)<sup>[[1]](#references)</sup>
 
-你可以使用 [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader)**：**<sup>[[2]](#references)</sup>读取此密码。
+你可以使用 [**GMSAPasswordReader**](https://github.com/rvazarkar/GMSAPasswordReader) 读取此密码：<sup>[[2]](#references)</sup>
 
 ```
 /GMSAPasswordReader --AccountName jkohler

@@ -441,7 +441,7 @@ Write-UserAddMSI
 
 只需执行生成的二进制文件即可提升权限。
 
-### MSI Wrapper
+### <span class="translation-source-anchor" id="msi-wrapper"></span>MSI 包装器
 
 阅读本教程，了解如何使用此工具创建 MSI 封装程序。请注意，如果你**只是**想要**执行** **命令行**，可以封装一个“**.bat**”文件。
 
@@ -544,7 +544,7 @@ reg query 'HKLM\System\CurrentControlSet\Control\LSA' /v LsaCfgFlags
 reg query "HKEY_LOCAL_MACHINE\SOFTWARE\MICROSOFT\WINDOWS NT\CURRENTVERSION\WINLOGON" /v CACHEDLOGONSCOUNT
 ```
 
-## <span class="translation-source-anchor" id="users--groups"></span>用户和组
+## <span class="translation-source-anchor" id="users--groups"></span>用户和群组
 
 ### <span class="translation-source-anchor" id="enumerate-users--groups"></span>枚举用户和组
 
@@ -643,7 +643,7 @@ for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executabl
 )
 ```
 
-**检查进程二进制文件所在文件夹的权限（**[**DLL 劫持**](dll-hijacking/index.html)**）**
+**检查进程二进制文件所在文件夹的权限（**[**DLL 劫持**](dll-hijacking/index.html)）
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v
@@ -817,7 +817,7 @@ net stop [service name] && net start [service name]
 
 如果服务以 **`LocalSystem`**、**`LocalService`**、**`NetworkService`** 或特权域账户身份运行，但**低权限用户可以修改服务 EXE 文件或其父文件夹**， 通常可以通过**替换二进制文件并重启服务**劫持该服务。
 
-**检查你是否可以修改服务执行的二进制文件**，或者是否对二进制文件所在的**文件夹拥有写入权限** （[**DLL 劫持**](dll-hijacking/index.html)）。\
+**检查你是否可以修改服务执行的二进制文件**，或者你是否对二进制文件所在的文件夹拥有**写入权限**（[**DLL 劫持**](dll-hijacking/index.html)）。\
 你可以使用 **wmic**（不在 system32 中）获取服务执行的所有二进制文件，并使用 **icacls** 检查权限：
 
 ```bash
@@ -1620,7 +1620,7 @@ function Get-ApplicationHost {
 ### SCClient / SCCM
 
 检查 `C:\Windows\CCM\SCClient.exe` 是否存在。\
-安装程序会**以 SYSTEM 权限运行**， 其中许多存在 **DLL 侧加载漏洞（信息来源：** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**）。**
+安装程序以**SYSTEM 权限**运行，其中许多容易受到**DLL 侧载攻击（信息来自** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)）。
 
 ```bash
 $result = Get-WmiObject -Namespace "root\ccm\clientSDK" -Class CCM_Application -Property * | select Name,SoftwareVersion
@@ -2561,13 +2561,13 @@ sc start newservicename
 
 ### <span class="translation-source-anchor" id="high--seimpersonate-privilege-to-system"></span>从高完整性级别 + SeImpersonate 权限提升至 System
 
-**你可以** [**在此处找到代码**](seimpersonate-from-high-to-system.md)。
+**您可以** [**在这里找到代码**](seimpersonate-from-high-to-system.md)。
 
 ### <span class="translation-source-anchor" id="from-sedebug--seimpersonate-to-full-token-privileges"></span>从 SeDebug + SeImpersonate 提升至完整令牌权限
 
 如果你拥有这些令牌权限（你很可能会在已处于高完整性级别的进程中发现这些权限），就可以利用 SeDebug 权限**打开几乎任何进程**（受保护进程除外）， **复制该进程的令牌**，并使用该令牌创建**任意进程**。\
 使用此技术时，通常会**选择一个以 SYSTEM 身份运行且拥有全部令牌权限的进程**（_是的，你可能会发现某些 SYSTEM 进程并不拥有全部令牌权限_）。\
-**你可以在此处找到** [**执行上述技术的代码示例**](sedebug-+-seimpersonate-copy-token.md)。
+**您可以找到一个** [**执行所提技术的代码示例**](sedebug-+-seimpersonate-copy-token.md)。
 
 ### <span class="translation-source-anchor" id="named-pipes"></span>**命名管道**
 
@@ -2578,7 +2578,7 @@ meterpreter 使用此技术通过 `getsystem` 提权。该技术包括**创建�
 ### <span class="translation-source-anchor" id="dll-hijacking"></span>DLL 劫持
 
 如果你成功**劫持了一个 DLL**，且该 DLL 被以 **SYSTEM** 身份运行的**进程** **加载**，就能够以这些权限执行任意代码。因此，DLL 劫持也适用于此类提权；此外，从高完整性进程实施**要容易得多**，因为该进程对用于加载 DLL 的文件夹拥有**写入权限**。\
-**你可以** [**在此处进一步了解 DLL 劫持**](dll-hijacking/index.html)。
+**你可以** [**在这里详细了解 DLL 劫持**](dll-hijacking/index.html)。
 
 ### <span class="translation-source-anchor" id="from-administrator-or-network-service-to-system"></span>**从 Administrator 或 Network Service 提升到 System**
 
@@ -2602,7 +2602,7 @@ meterpreter 使用此技术通过 `getsystem` 提权。该技术包括**创建�
 
 [**PrivescCheck**](https://github.com/itm4n/PrivescCheck)\
 [**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- 检查配置错误和敏感文件（**[**查看此处**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**）。已检测到。**\
-[**JAWS**](https://github.com/411Hall/JAWS) **-- 检查一些可能的配置错误并收集信息（**[**查看此处**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**）。**\
+[**JAWS**](https://github.com/411Hall/JAWS) **-- 检查可能存在的配置错误并收集信息（**[**点击此处查看**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)）。\
 [**privesc** ](https://github.com/enjoiz/Privesc)**-- 检查配置错误**\
 [**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- 提取 PuTTY、WinSCP、SuperPuTTY、FileZilla 和 RDP 保存的会话信息。在本地运行时使用 -Thorough。**\
 [**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- 从凭据管理器提取凭据。已检测到。**\
@@ -2615,7 +2615,7 @@ meterpreter 使用此技术通过 `getsystem` 提权。该技术包括**创建�
 **可执行文件**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- 搜索已知提权漏洞（需要使用 VisualStudio 编译）（[**预编译版本**](https://github.com/carlospolop/winPE/tree/master/binaries/watson)）\
-[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- 枚举主机以查找配置错误（更偏向信息收集，而非提权工具）（需要编译）**（**[**预编译版本**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**）**\
+[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- 枚举主机以查找配置错误（更像是信息收集工具，而非提权工具）（需要编译）（[**预编译版**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)）\
 [**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- 从大量软件中提取凭据（GitHub 上提供预编译的 exe）**\
 [**SharpUP**](https://github.com/GhostPack/SharpUp) **-- 将 PowerUp 移植到 C#**\
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- 检查配置错误（GitHub 上提供预编译的可执行文件）。不推荐。它在 Win10 上运行效果不佳。\

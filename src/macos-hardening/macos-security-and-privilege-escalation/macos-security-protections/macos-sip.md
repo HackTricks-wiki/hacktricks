@@ -84,7 +84,7 @@ csrutil enable --without debug
 - **阻止对 macOS 系统进程进行调试**，保护核心系统组件免受未经授权的访问和修改。
 - **禁止 dtrace 等工具**检查系统进程，进一步保护系统运行的完整性。
 
-[**在这场演讲中进一步了解 SIP**](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)。<sup>[[1]](#references)</sup>
+[**在这场演讲中进一步了解 SIP 信息**](https://www.slideshare.net/i0n1c/syscan360-stefan-esser-os-x-el-capitan-sinking-the-ship)。<sup>[[1]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="sip-related-entitlements"></span>**SIP 相关权限**
 

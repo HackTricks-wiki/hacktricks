@@ -69,7 +69,7 @@ x64 指令集十分丰富，既兼容早期的 x86 指令，也引入了新的�
 
 ### <span class="translation-source-anchor" id="syscalls"></span>系统调用
 
-系统调用有不同的类别，[**可在此处查看**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h)**：**
+系统调用有不同的类别，你可以[**在此处找到**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h)：
 
 ```c
 #define SYSCALL_CLASS_NONE	0	/* Invalid */
@@ -80,7 +80,7 @@ x64 指令集十分丰富，既兼容早期的 x86 指令，也引入了新的�
 #define SYSCALL_CLASS_IPC	5	/* Mach IPC */
 ```
 
-接下来，可以[**在此网址**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)查找每个系统调用的编号 **：**
+然后，你可以[**在此网址中找到**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)每个系统调用编号：
 
 ```c
 0	AUE_NULL	ALL	{ int nosys(void); }   { indirect syscall }

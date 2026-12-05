@@ -6,7 +6,7 @@
 
 ## <span class="translation-source-anchor" id="full-tty"></span>完整 TTY
 
-**获得反向 shell 后**[ **请阅读此页面以获取完整的 TTY**](full-ttys.md)。
+**拿到反向 Shell 后**[ **请阅读此页面以获取完整的 TTY**](full-ttys.md)。
 
 下文收集的基础反向 shell 载荷也记录在 HighOn.Coffee 和 PayloadsAllTheThings 备忘单中；选择载荷前，请确认目标系统上是否有相应的解释器和工具。<sup>[[1]](#references)[[4]](#references)</sup>
 

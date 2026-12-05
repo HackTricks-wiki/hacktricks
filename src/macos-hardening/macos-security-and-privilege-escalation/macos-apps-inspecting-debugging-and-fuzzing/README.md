@@ -383,7 +383,7 @@ dtruss -c -p 1000 #get syscalls of PID 1000
 - 调用 KERN_KDREADTR 读取缓冲区
 - 调用 KERN_KDTHRMAP，将每个线程与其进程对应起来。
 
-若要获取这些信息，可以使用 Apple 工具 **`trace`**，或自定义工具 [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html)。
+要获取此信息，可以使用 Apple 工具 **`trace`** 或自定义工具 [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html)。
 
 **请注意，Kdebug 同一时间只能供 1 个用户使用。** 因此，同一时间只能运行一个使用 k-debug 的工具。
 

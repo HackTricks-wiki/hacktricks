@@ -32,7 +32,7 @@ Rubeus.exe dump
 Rubeus.exe monitor /interval:10 [/filteruser:<username>] #Check every 10s for new TGTs
 ```
 
-使用 **Mimikatz** 或者 **Rubeus 来执行** [**票据传递**](pass-the-ticket.md)。\
+使用 **Mimikatz** 或 **Rubeus** 将管理员（或受害用户）的票证加载到内存中，以执行 [**传递票证**](pass-the-ticket.md)。\
 更多信息：[https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)<sup>[[2]](#references)</sup>\
 [**在 ired.team 查看有关不受约束委派的更多信息。**](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/domain-compromise-via-unrestricted-kerberos-delegation)<sup>[[2]](#references)[[3]](#references)</sup>
 

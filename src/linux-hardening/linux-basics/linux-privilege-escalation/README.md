@@ -540,13 +540,13 @@ echo 'cp /bin/bash /tmp/bash; chmod +s /tmp/bash' > /home/user/overwrite.sh
 
 ### <span class="translation-source-anchor" id="cron-using-a-script-with-a-wildcard-wildcard-injection"></span>Cron 使用含通配符的脚本（通配符注入）
 
-如果由 root 执行的脚本在某条命令中包含“**\***”，你就可以利用这一点造成意料之外的结果（例如提权）。示例：
+如果某个由 root 执行的脚本在命令中包含“\*”，你就可以利用这一点造成意外后果（例如提权）。示例：
 
 ```bash
 rsync -a *.sh rsync://host.back/src/rbd #You can create a file called "-e sh myscript.sh" so the script will execute our script
 ```
 
-**如果通配符前面带有路径，例如** _**/some/path/\***_ **，则不存在漏洞（即使** _**./\***_ **也不行）。**
+**如果通配符前面带有类似** _**/some/path/\***_ **，则不会受到影响（即使** _./\*_ **也不会）。**
 
 阅读以下页面，了解更多利用通配符的技巧：
 
@@ -1415,7 +1415,7 @@ cat /home/$USER/docker/previous/public/examples/flag
 
 Terraform 会解析符号链接，并将实际的 `/root/root.txt` 复制到攻击者可读取的目标位置。同样的方法也可用于向特权路径中**写入**内容：预先创建目标符号链接（例如，将提供程序的目标路径指向 `/etc/cron.d/` 内部）。
 
-### requiretty / !requiretty
+### <span class="translation-source-anchor" id="requiretty--requiretty"></span>要求 TTY / !要求 TTY
 
 在某些较旧的发行版上，sudo 可以配置为启用 `requiretty`，强制 sudo 只能从交互式 TTY 运行。如果设置了 `!requiretty`（或未设置该选项），则可以从反向 shell、cron 作业或脚本等非交互式上下文中执行 sudo。
 

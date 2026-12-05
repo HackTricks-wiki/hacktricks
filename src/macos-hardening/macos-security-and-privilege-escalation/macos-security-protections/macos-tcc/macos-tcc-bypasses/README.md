@@ -474,7 +474,7 @@ mkdir /tmp/snap
 ls /tmp/snap/Users/admin_user # This will work
 ```
 
-更详细的说明[**请参阅原始报告**](https://theevilbit.github.io/posts/cve_2020_9771/)。<sup>[[20]](#references)</sup>
+更详细的说明可[**在原始报告中找到**](https://theevilbit.github.io/posts/cve_2020_9771/)。<sup>[[20]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="cve-2021-1784--cve-2021-30808---mount-over-tcc-file"></span>CVE-2021-1784 和 CVE-2021-30808 - 覆盖挂载 TCC 文件
 
@@ -546,7 +546,7 @@ sudo plutil -p /var/db/locationd/clients.plist | head -40
 
 ## <span class="translation-source-anchor" id="synthetic-clicks"></span>合成点击
 
-这种方法现在已不起作用，不过[**过去确实有效**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1)**：**
+这已经不起作用了，但[**过去曾经有效**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1)：
 
 <figure><img src="../../../../../images/image (29).png" alt=""><figcaption></figcaption></figure>
 

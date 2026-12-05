@@ -66,7 +66,7 @@ PAGE_WS=$(curl -s http://127.0.0.1:9222/json/list | jq -r '[.[] | select(.type==
 
 ### 浏览器、WebSocket 与同源策略 <a href="#browsers-websockets-and-same-origin-policy" id="browsers-websockets-and-same-origin-policy"></a>
 
-在 Web 浏览器中打开的网站可以在浏览器安全模型下发起 WebSocket 和 HTTP 请求。必须先建立**初始 HTTP 连接**，才能**获取唯一的调试器会话 ID**。**同源策略** **会阻止**网站建立**此 HTTP 连接**。为进一步防范[**DNS 重绑定攻击**](https://en.wikipedia.org/wiki/DNS_rebinding)**，** Node.js 会验证连接的 **“Host”标头**是否指定了**IP 地址**，或者 是否准确指定了 **`localhost`**。<sup>[[4]](#references)</sup>
+在 Web 浏览器中打开的网站可以在浏览器安全模型下发起 WebSocket 和 HTTP 请求。必须先建立**初始 HTTP 连接**，才能**获取唯一的调试器会话 ID**。**同源策略** **会阻止**网站建立**此 HTTP 连接**。为进一步防范[**DNS 重绑定攻击**](https://en.wikipedia.org/wiki/DNS_rebinding)， Node.js 会验证连接的 **“Host” 标头**是否精确指定了 **IP 地址**或 **`localhost`**。<sup>[[4]](#references)</sup>
 
 > [!TIP]
 > 这些**安全措施可防止攻击者利用检查器**，仅通过**发送 HTTP 请求**来执行代码（这可能通过利用 SSRF 漏洞实现）。<sup>[[4]](#references)</sup>

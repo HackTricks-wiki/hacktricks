@@ -21,7 +21,7 @@ _加糖版的_ [_RottenPotatoNG_](https://github.com/breenmachine/RottenPotatoNG
 
 ### 摘要 <a href="#summary" id="summary"></a>
 
-[**摘自 Juicy-Potato 自述文件**](https://github.com/ohpe/juicy-potato/blob/master/README.md)**：**<sup>[[1]](#references)</sup>
+[**摘自 juicy-potato 自述文件**](https://github.com/ohpe/juicy-potato/blob/master/README.md)：<sup>[[1]](#references)</sup>
 
 [RottenPotatoNG](https://github.com/breenmachine/RottenPotatoNG) 及其 [变体](https://github.com/decoder-it/lonelypotato) 利用基于以下内容的提权链：[`BITS`](<https://msdn.microsoft.com/en-us/library/windows/desktop/bb968799(v=vs.85).aspx>) [服务](https://github.com/breenmachine/RottenPotatoNG/blob/4eefb0dd89decb9763f2bf52c7a067440a9ec1f0/RottenPotatoEXE/MSFRottenPotato/MSFRottenPotato.cpp#L126) 在 `127.0.0.1:6666` 上运行中间人监听器，并且你拥有 `SeImpersonate` 或 `SeAssignPrimaryToken` 权限。在一次 Windows 版本审查中，我们发现一种配置，其中 `BITS` 被有意禁用，且端口 `6666` 已被占用。
 
@@ -75,7 +75,7 @@ Optional args:
 
 ### 总结 <a href="#final-thoughts" id="final-thoughts"></a>
 
-[**摘自 juicy-potato 自述文件**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts)**：**<sup>[[1]](#references)</sup>
+[**来自 juicy-potato 自述文件**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts)：<sup>[[1]](#references)</sup>
 
 如果用户拥有 `SeImpersonate` 或 `SeAssignPrimaryToken` 权限，那么你就拥有 **SYSTEM** 权限。
 

@@ -16,7 +16,7 @@ MBR 占用第一个逻辑扇区（LBA 0）；其四个 16 字节的分区条目�
 
 ![分区 - MBR（主引导记录）：MBR 最大支持 2.2 TB](<../../../images/image (304).png>)
 
-从 MBR 的**第 440 至第 443 字节**可以找到**Windows 磁盘签名**（如果使用 Windows）。硬盘的逻辑驱动器号取决于 Windows 磁盘签名。更改此签名可能导致 Windows 无法启动（工具：[**Active Disk Editor**](https://www.disk-editor.org/index.html)**）**。
+从 MBR 的**第 440 至第 443 字节**可以找到**Windows 磁盘签名**（如果使用 Windows）。硬盘的逻辑驱动器号取决于 Windows 磁盘签名。更改此签名可能会导致 Windows 无法启动（工具：[**Active Disk Editor**](https://www.disk-editor.org/index.html)）。
 
 ![分区 - MBR（主引导记录）：从 MBR 的第 440 至第 443 字节可以找到 Windows 磁盘签名（如果使用 Windows）。硬盘的逻辑驱动器号……](<../../../images/image (310).png>)
 
@@ -130,7 +130,7 @@ Kbolino / Scorpiuss · [维基共享资源](https://commons.wikimedia.org/wiki/F
 
 ### <span class="translation-source-anchor" id="inspecting"></span>检查
 
-使用 [**ArsenalImageMounter**](https://arsenalrecon.com/downloads/) 挂载取证镜像后， 你可以使用 Windows 工具 [**Active Disk Editor**](https://www.disk-editor.org/index.html) 检查第一个扇区。 在下图中，检测到 **MBR** 位于 **扇区 0**，并对其进行了分析：
+使用 [**ArsenalImageMounter**](https://arsenalrecon.com/downloads/) 挂载取证映像后，可以使用 Windows 工具 [**Active Disk Editor**](https://www.disk-editor.org/index.html) 检查第一个扇区。在下图中，在 **扇区 0** 检测到一个 **MBR**，并对其进行了解析：
 
 ![GPT（GUID 分区表）- 检查：使用 ArsenalImageMounter 挂载取证镜像后，你可以使用 Windows 工具 Active Disk Editor 检查第一个扇区。在……](<../../../images/image (354).png>)
 

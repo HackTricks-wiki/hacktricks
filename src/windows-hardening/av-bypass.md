@@ -2,7 +2,7 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-**本页最初由** [**@m2rc_p**](https://twitter.com/m2rc_p)**!**
+**本页面最初由** [**@m2rc_p**](https://twitter.com/m2rc_p)!
 
 ## <span class="translation-source-anchor" id="stop-defender"></span>停止 Defender
 
@@ -486,11 +486,11 @@ autotok.sh Confused.exe  # wrapper that performs the 3 steps above sequentially
 - [**Obfuscator-LLVM**](https://github.com/obfuscator-llvm/obfuscator)：本项目旨在提供一个开源的[LLVM](http://www.llvm.org/)编译套件分支，通过[代码混淆](<http://en.wikipedia.org/wiki/Obfuscation_(software)>)和防篡改来增强软件安全性。
 - [**ADVobfuscator**](https://github.com/andrivet/ADVobfuscator)：ADVobfuscator 展示了如何利用 `C++11/14` 语言在编译时生成混淆代码，无需使用任何外部工具，也无需修改编译器。
 - [**obfy**](https://github.com/fritzone/obfy)：通过 C++ 模板元编程框架生成混淆操作，为应用程序增加一层保护，让试图破解应用的人更加难以得手。
-- [**Alcatraz**](https://github.com/weak1337/Alcatraz)**：** Alcatraz 是一款 x64 二进制混淆器，能够混淆多种 PE 文件，包括：.exe、.dll、.sys
+- [**Alcatraz**](https://github.com/weak1337/Alcatraz)：Alcatraz 是一款 x64 二进制混淆工具，能够混淆多种不同的 PE 文件，包括：.exe、.dll、.sys
 - [**metame**](https://github.com/a0rtega/metame)：Metame 是一款适用于任意可执行文件的简单变形代码引擎。
 - [**ropfuscator**](https://github.com/ropfuscator/ropfuscator)：ROPfuscator 是一款面向 LLVM 支持语言的细粒度代码混淆框架，使用 ROP（面向返回的编程）。ROPfuscator 在汇编代码层面混淆程序，将常规指令转换为 ROP 链，从而打破我们对正常控制流的固有认知。
 - [**Nimcrypt**](https://github.com/icyguider/nimcrypt)：Nimcrypt 是一款使用 Nim 编写的 .NET PE 加密器
-- [**inceptor**](https://github.com/klezVirus/inceptor)**：** Inceptor 能将现有的 EXE/DLL 转换为 shellcode，然后加载它们
+- [**inceptor**](https://github.com/klezVirus/inceptor)：Inceptor 能够将现有的 EXE/DLL 转换为 shellcode，然后加载它们
 
 ### <span class="translation-source-anchor" id="llvm-compiler-assisted-per-function-self-masking"></span>LLVM 编译器辅助的逐函数自掩蔽
 

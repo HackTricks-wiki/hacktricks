@@ -433,7 +433,7 @@ phishing-documents.md
 
 前一种攻击相当巧妙，因为您伪装成真实网站并收集用户输入的信息。不幸的是，如果用户没有输入正确的密码，或者您伪装的应用程序配置了双因素身份验证（2FA），**这些信息将无法让您冒充被诱骗的用户**。
 
-像 [**evilginx2**](https://github.com/kgretzky/evilginx2)**、** [**CredSniper**](https://github.com/ustayready/CredSniper) 和 [**muraena**](https://github.com/muraenateam/muraena) 这样的工具很有用。此工具可以让您发起类似中间人（MitM）的攻击。基本上，攻击按以下方式进行：
+这时，像 [**evilginx2**](https://github.com/kgretzky/evilginx2) 这样的工具， [**CredSniper**](https://github.com/ustayready/CredSniper) 和 [**muraena**](https://github.com/muraenateam/muraena) 就派上用场了。此工具可以让您发起类似中间人（MitM）的攻击。基本上，攻击按以下方式进行：
 
 1. 您**伪造真实网页的登录**表单。
 2. 用户将其**凭据** **发送**到您的伪造页面，工具会将这些凭据发送到真实网页，**并检查凭据是否有效**。

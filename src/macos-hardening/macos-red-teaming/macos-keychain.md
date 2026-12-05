@@ -90,7 +90,7 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 >
 > 其他 API 端点可在 [**SecKeyChain.h**](https://opensource.apple.com/source/libsecurity_keychain/libsecurity_keychain-55017/lib/SecKeychain.h.auto.html) 源代码中找到。
 
-使用 **Security Framework** 列出并获取每个钥匙串条目的 **信息**，或者也可以查看 Apple 的开源命令行工具 [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html)。 一些 API 示例：<sup>[[1]](#references)</sup>
+使用 **Security Framework** 列出并获取每个钥匙串条目的**信息**，或者也可以查看 Apple 的开源命令行工具 [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html)。一些 API 示例：<sup>[[1]](#references)</sup>
 
 - API **`SecItemCopyMatching`** 可提供每个条目的信息，使用时可以设置一些属性：
   - **`kSecReturnData`**：如果为 true，它会尝试解密数据（设为 false 可避免可能出现的弹窗）
@@ -117,7 +117,7 @@ security dump-keychain ~/Library/Keychains/login.keychain-db
 
 - 如果列出了**一个或多个受信任应用**：
   - 需要具有适当的**授权**（**`Nil`**，或者属于授权中允许访问机密信息的应用列表中的**一员**）
-  - 代码签名需要与 **PartitionID** 匹配
+  - 代码签名必须与**PartitionID**匹配
   - 代码签名需要与某个**受信任应用**的签名匹配（或者属于正确的 KeychainAccessGroup）
 - 如果**所有应用程序都受信任**：
   - 需要相应的**授权**

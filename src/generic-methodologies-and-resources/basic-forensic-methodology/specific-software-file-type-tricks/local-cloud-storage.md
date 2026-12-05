@@ -65,7 +65,7 @@ Dropbox 使用**SQLite 数据库**来管理文件。<sup>[[2]](#references)</sup
 - **DPAPI 主密钥**：可在 `\Users\<username>\AppData\Roaming\Microsoft\Protect` 中找到
 - Windows 用户的**用户名**和**密码**
 
-然后，您可以使用工具 [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html)**：**
+然后，您可以使用工具 [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html)：
 
 ![Google Drive - Dropbox：然后，您可以使用工具 DataProtectionDecryptor](<../../../images/image (443).png>)
 
