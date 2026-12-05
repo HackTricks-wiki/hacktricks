@@ -256,7 +256,7 @@ macOS генерише опширне записе евиденције који
 
 Нека поља у записима евиденције садрже ознаку `<private>` која скрива информације које могу да идентификују корисника или уређај. У старијим упутствима се понекад описује инсталирање сертификата ради откривања ових поља; актуелна упутства за отклањање грешака уместо тога користе профил конфигурације са изричито ограниченим опсегом и опцијом `Enable-Private-Data` или подешавање `OSLogPreferences` за сваку апликацију, а понашање може да се разликује у зависности од подсистема и издања macOS-а. Старија расправа о сертификатима и профилима сачувана је у референцама. <sup>[[8]](#references)</sup><sup>[[9]](#references)</sup>
 
-### Hopper
+### <span class="translation-source-anchor" id="hopper"></span>Hoper
 
 #### <span class="translation-source-anchor" id="left-panel"></span>Леви панел
 
@@ -383,7 +383,7 @@ dtruss -c -p 1000 #get syscalls of PID 1000
 - Pročitajte bafer pozivom KERN_KDREADTR
 - Da biste povezali svaku nit sa njenim procesom, pozovite KERN_KDTHRMAP.
 
-Da biste dobili ove informacije, možete da koristite Appleov alat **`trace`** ili prilagođeni alat [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html).
+Да бисте добили ове информације, можете да користите Apple алатку **`trace`** или прилагођену алатку [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html).
 
 **Imajte na umu da je Kdebug dostupan samo jednom korisniku u datom trenutku.** Zato istovremeno može da radi samo jedan alat koji koristi k-debug.
 

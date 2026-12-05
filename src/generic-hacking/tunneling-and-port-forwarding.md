@@ -43,7 +43,7 @@ Grafička SSH veza (X)
 ssh -Y -C <user>@<ip> #-Y is less secure but faster than -X
 ```
 
-### <span class="translation-source-anchor" id="remote-port2port"></span>Udaljeni port ka portu
+### <span class="translation-source-anchor" id="remote-port2port"></span>Udaljeni Port2Port
 
 Otvori novi port na SSH serveru --> drugi port
 
@@ -57,7 +57,7 @@ ssh -R 0.0.0.0:10521:127.0.0.1:1521 user@10.0.0.1 #Local port 1521 accessible in
 ssh -R 0.0.0.0:10521:10.0.0.1:1521 user@10.0.0.1 #Remote port 1521 accessible in port 10521 from everywhere
 ```
 
-### Port ka portu
+### Port2Port
 
 Lokalni port --> kompromitovani host (SSH) --> Third_box:Port
 
@@ -552,7 +552,7 @@ echo y | plink.exe -l root -pw password [-P 2222] -R 9090:127.0.0.1:9090 10.11.0
 
 ## Windows netsh
 
-### <span class="translation-source-anchor" id="port2port-3"></span>Port2Port
+### Port2Port
 
 Pri kreiranju ili izmeni trajnih pravila `portproxy`, koristite kontekst sa dozvolama koje zahteva računar. Microsoft dokumentuje oblike komandi `v4tov4` za dodavanje, prikaz i brisanje koji se koriste u nastavku.<sup>[[24]](#references)</sup>
 
@@ -672,7 +672,7 @@ ssh <user>@1.1.1.2 -C -c blowfish-cbc,arcfour -o CompressionLevel=9 -D 1080
 
 ### DNSCat2
 
-[**Преузмите га одавде**](https://github.com/iagox86/dnscat2).
+[**Преузмите га овде**](https://github.com/iagox86/dnscat2).
 
 Dnscat2 успоставља шифровани командно-контролни канал преко DNS-а; наредбе сервера и клијента у наставку прате документовану употребу.<sup>[[32]](#references)</sup>
 

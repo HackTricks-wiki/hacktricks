@@ -32,7 +32,7 @@ Rubeus.exe dump
 Rubeus.exe monitor /interval:10 [/filteruser:<username>] #Check every 10s for new TGTs
 ```
 
-Учитајте тикет администратора (или корисника-жртве) у меморију помоћу алатке **Mimikatz** или **Rubeus за** [**Pass the Ticket**](pass-the-ticket.md).\
+Učitajte tiket administratora (ili korisnika-žrtve) u memoriju pomoću alata **Mimikatz** ili **Rubeus za** [**prosleđivanje tiketa**](pass-the-ticket.md).\
 Више информација: [https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)<sup>[[2]](#references)</sup>\
 [**Више информација о неограниченој делегацији на ired.team.**](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/domain-compromise-via-unrestricted-kerberos-delegation)<sup>[[2]](#references)[[3]](#references)</sup>
 

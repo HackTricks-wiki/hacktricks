@@ -207,7 +207,7 @@ reg query "HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings"
 reg query "HKLM\Software\Microsoft\Windows\CurrentVersion\Internet Settings"
 ```
 
-### <span class="translation-source-anchor" id="drives"></span>Disk jedinice
+### <span class="translation-source-anchor" id="drives"></span>Diskovi
 
 ```bash
 wmic logicaldisk get caption || fsutil fsinfo drives
@@ -598,7 +598,7 @@ dir C:\Users
 Get-ChildItem C:\Users
 ```
 
-### <span class="translation-source-anchor" id="password-policy"></span>Политика лозинки
+### <span class="translation-source-anchor" id="password-policy"></span>Politika lozinki
 
 ```bash
 net accounts
@@ -643,7 +643,7 @@ for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executabl
 )
 ```
 
-**Provera dozvola za fascikle u kojima se nalaze izvršne datoteke procesa (**[**DLL otmica**](dll-hijacking/index.html)**)**
+**Provera dozvola fascikli binarnih datoteka procesa (**[**otimanje DLL-a**](dll-hijacking/index.html))
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v
@@ -817,7 +817,7 @@ Za otkrivanje i iskorišćavanje ove ranjivosti može se koristiti _exploit/wind
 
 Ako se servis izvršava kao **`LocalSystem`**, **`LocalService`**, **`NetworkService`** ili kao privilegovani domenski nalog, ali **korisnici sa niskim privilegijama mogu da menjaju izvršnu datoteku servisa ili njenu nadređenu fasciklu**, servis se često može preoteti tako što se **zameni binarna datoteka i servis ponovo pokrene**.
 
-**Proverite da li možete da izmenite binarnu datoteku koju servis izvršava** ili da li imate **dozvole za upis u fasciklu** u kojoj se binarna datoteka nalazi ([**DLL hijacking**](dll-hijacking/index.html)).\
+**Proverite da li možete da izmenite binarnu datoteku koju izvršava servis** ili da li imate **dozvole za upisivanje u fasciklu** u kojoj se binarna datoteka nalazi ([**otimanje DLL-a**](dll-hijacking/index.html)).\
 Možete da dobijete putanju do svake binarne datoteke koju servis izvršava pomoću **wmic** (ne iz fascikle system32), a zatim proverite svoje dozvole pomoću **icacls**:
 
 ```bash
@@ -1619,8 +1619,8 @@ function Get-ApplicationHost {
 
 ### SCClient / SCCM
 
-Proverite da li postoji `C:\Windows\CCM\SCClient.exe`.\
-Instalacioni programi se **pokreću sa SYSTEM privilegijama**, mnogi su podložni **DLL bočnom učitavanju (informacije sa** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**).**
+Proverite da li `C:\Windows\CCM\SCClient.exe` postoji.\
+Instalacioni programi se **pokreću sa SYSTEM privilegijama**, a mnogi su podložni **DLL bočnom učitavanju (informacije sa** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)).
 
 ```bash
 $result = Get-WmiObject -Namespace "root\ccm\clientSDK" -Class CCM_Application -Property * | select Name,SoftwareVersion
@@ -1860,7 +1860,7 @@ foreach ($item in $items)
 }
 ```
 
-### <span class="translation-source-anchor" id="logs"></span>Evidencija
+### <span class="translation-source-anchor" id="logs"></span>Евиденције
 
 ```bash
 # IIS
@@ -2561,13 +2561,13 @@ sc start newservicename
 
 ### <span class="translation-source-anchor" id="high--seimpersonate-privilege-to-system"></span>Висок ниво интегритета + привилегија SeImpersonate до SYSTEM-а
 
-**Можете** [**овде пронаћи код**](seimpersonate-from-high-to-system.md).
+**Možete** [**pronaći kod ovde**](seimpersonate-from-high-to-system.md).
 
 ### <span class="translation-source-anchor" id="from-sedebug--seimpersonate-to-full-token-privileges"></span>Од SeDebug + SeImpersonate до пуних привилегија токена
 
 Ако имате те привилегије токена (вероватно ћете их наћи у процесу који већ има висок ниво интегритета), моћи ћете да **отворите готово сваки процес** (осим заштићених процеса) помоћу привилегије SeDebug, **копирате токен** процеса и креирате **произвољан процес помоћу тог токена**.\
 Овом техником се обично **бира било који процес који ради као SYSTEM и има све привилегије токена** (_да, можете пронаћи SYSTEM процесе без свих привилегија токена_).\
-**Овде можете пронаћи** [**пример кода који извршава предложену технику**](sedebug-+-seimpersonate-copy-token.md).
+**Možete pronaći** [**primer koda koji izvršava predloženu tehniku ovde**](sedebug-+-seimpersonate-copy-token.md).
 
 ### <span class="translation-source-anchor" id="named-pipes"></span>**Именоване цеви**
 
@@ -2578,7 +2578,7 @@ Meterpreter користи ову технику за ескалацију пр�
 ### <span class="translation-source-anchor" id="dll-hijacking"></span>Отимање DLL-ова
 
 Ако успете да **отмете DLL** који **учитава** **процес** који се извршава као **SYSTEM** , моћи ћете да извршите произвољан код са тим дозволама. Стога је отимање DLL-ова такође корисно за ову врсту ескалације привилегија, а уз то га је **много лакше извести из процеса са високим нивоом интегритета** , јер такав процес има **дозволе за упис** у фасцикле које се користе за учитавање DLL-ова.\
-**Можете** [**сазнати више о отимању DLL-ова овде**](dll-hijacking/index.html).
+**Možete** [**saznati više o Dll hijacking-u ovde**](dll-hijacking/index.html).
 
 ### <span class="translation-source-anchor" id="from-administrator-or-network-service-to-system"></span>**Од администратора или Network Service до System**
 
@@ -2592,7 +2592,7 @@ Meterpreter користи ову технику за ескалацију пр�
 
 ## <span class="translation-source-anchor" id="more-help"></span>Додатна помоћ
 
-[Статичке извршне датотеке Impacket-а](https://github.com/ropnop/impacket_static_binaries)
+[Статичке Impacket бинарне датотеке](https://github.com/ropnop/impacket_static_binaries)
 
 ## <span class="translation-source-anchor" id="useful-tools"></span>Корисни алати
 
@@ -2602,7 +2602,7 @@ Meterpreter користи ову технику за ескалацију пр�
 
 [**PrivescCheck**](https://github.com/itm4n/PrivescCheck)\
 [**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- Проверава погрешне конфигурације и осетљиве датотеке (**[**погледајте овде**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**). Откривено.**\
-[**JAWS**](https://github.com/411Hall/JAWS) **-- Проверава неке могуће погрешне конфигурације и прикупља информације (**[**погледајте овде**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**).**\
+[**JAWS**](https://github.com/411Hall/JAWS) **-- Proverite da li postoje pogrešne konfiguracije i prikupite informacije (**[**proverite ovde**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)).\
 [**privesc** ](https://github.com/enjoiz/Privesc)**-- Проверава погрешне конфигурације**\
 [**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- Извлачи сачуване информације о сесијама из програма PuTTY, WinSCP, SuperPuTTY, FileZilla и RDP. Користите -Thorough локално.**\
 [**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- Извлачи акредитиве из Credential Manager-а. Откривено.**\
@@ -2615,7 +2615,7 @@ Meterpreter користи ову технику за ескалацију пр�
 **Извршне датотеке**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- Претрага познатих рањивости за ескалацију привилегија (потребно је компајлирати помоћу VisualStudio-а) ([**унапред компајлирана верзија**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
-[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Испитује систем у потрази за погрешним конфигурацијама (више служи за прикупљање информација него за ескалацију привилегија) (потребно је компајлирати) **(**[**унапред компајлирана верзија**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
+[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Претражује хост у потрази за погрешним конфигурацијама (више служи за прикупљање информација него за ескалацију привилегија) (мора да се компајлира) ([**унапред компајлирана верзија**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt))\
 [**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- Извлачи акредитиве из великог броја програма (унапред компајлирана .exe датотека на GitHub-у)**\
 [**SharpUP**](https://github.com/GhostPack/SharpUp) **-- Пренос алатке PowerUp на C#**\
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- Провера погрешних конфигурација (унапред компајлирана извршна датотека на GitHub-у). Не препоручује се. Не ради добро у Win10.\

@@ -2,7 +2,7 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-**Ovu stranicu je prvobitno napisao** [**@m2rc_p**](https://twitter.com/m2rc_p)**!**
+**Ovu stranicu je prvobitno napisao** [**@m2rc_p**](https://twitter.com/m2rc_p)!
 
 ## <span class="translation-source-anchor" id="stop-defender"></span>Zaustavljanje Defendera
 
@@ -486,11 +486,11 @@ autotok.sh Confused.exe  # wrapper that performs the 3 steps above sequentially
 - [**Obfuscator-LLVM**](https://github.com/obfuscator-llvm/obfuscator): Cilj ovog projekta je da obezbedi otvorenu verziju paketa alata za kompajliranje [LLVM](http://www.llvm.org/), koja omogućava veću bezbednost softvera pomoću [obfuskacije koda](<http://en.wikipedia.org/wiki/Obfuscation_(software)>) i zaštite od neovlašćenih izmena.
 - [**ADVobfuscator**](https://github.com/andrivet/ADVobfuscator): ADVobfuscator pokazuje kako se jezikom `C++11/14` može generisati obfuskovani kod tokom kompajliranja, bez upotrebe spoljašnjih alata i bez izmena kompajlera.
 - [**obfy**](https://github.com/fritzone/obfy): Dodaje sloj obfuskovanih operacija generisanih pomoću okvira za metaprogramiranje C++ šablona, što će osobi koja želi da razbije aplikaciju malo otežati posao.
-- [**Alcatraz**](https://github.com/weak1337/Alcatraz)**:** Alcatraz je obfuskator x64 binarnih fajlova koji može da obfuskuje razne PE fajlove, uključujući .exe, .dll i .sys.
+- [**Alcatraz**](https://github.com/weak1337/Alcatraz): Alcatraz је обфускатор x64 бинарних датотека који може да обфускира различите PE датотеке, укључујући: .exe, .dll, .sys
 - [**metame**](https://github.com/a0rtega/metame): Metame je jednostavan mehanizam za metamorfni kod namenjen proizvoljnim izvršnim fajlovima.
 - [**ropfuscator**](https://github.com/ropfuscator/ropfuscator): ROPfuscator je okvir za finozrnastu obfuskaciju koda za jezike koje podržava LLVM, a koristi ROP (programiranje orijentisano na povratak). ROPfuscator obfuskuje program na nivou asemblerskog koda tako što uobičajene instrukcije pretvara u ROP lance i time narušava naše intuitivno shvatanje uobičajenog toka kontrole.
 - [**Nimcrypt**](https://github.com/icyguider/nimcrypt): Nimcrypt je .NET PE kripter napisan u jeziku Nim.
-- [**inceptor**](https://github.com/klezVirus/inceptor)**:** Inceptor može da konvertuje postojeće EXE/DLL fajlove u šel-kod, a zatim da ih učita.
+- [**inceptor**](https://github.com/klezVirus/inceptor): Inceptor може да претвори постојеће EXE/DLL датотеке у шелкод и затим да их учита
 
 ### <span class="translation-source-anchor" id="llvm-compiler-assisted-per-function-self-masking"></span>Samomaskiranje svake funkcije uz pomoć LLVM kompajlera
 

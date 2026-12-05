@@ -1,53 +1,54 @@
-# macOS Kernel Extensions & Kernelcaches
+# <span class="translation-source-anchor" id="macos-kernel-extensions--kernelcaches"></span>macOS kernel proširenja i kernel kešovi
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Osnovne informacije
+## <span class="translation-source-anchor" id="basic-information"></span>Osnovne informacije
 
-Kernel extensions (Kexts) su **paketi** sa ekstenzijom **`.kext`** koji se **učitavaju direktno u prostor macOS kernela**, pružajući dodatnu funkcionalnost glavnom operativnom sistemu.
+Kernel proširenja (kextovi) su **paketi** sa ekstenzijom **`.kext`** koji se **učitavaju direktno u prostor macOS kernela**, pružajući dodatne funkcionalnosti glavnom operativnom sistemu.
 
-### Status deprecated funkcionalnosti i DriverKit / System Extensions
-Počevši od **macOS Catalina (10.15)**, Apple je većinu legacy KPI-jeva označio kao *deprecated* i uveo **System Extensions & DriverKit** framework-e koji se izvršavaju u **user-space-u**. Od **macOS Big Sur (11)**, operativni sistem će *odbiti da učita* third-party kexts koji se oslanjaju na deprecated KPI-jeve, osim ako je računar pokrenut u režimu **Reduced Security**. Na Apple Silicon uređajima, omogućavanje kexts dodatno zahteva da korisnik:
+### <span class="translation-source-anchor" id="deprecation-status--driverkit--system-extensions"></span>Zastarevanje i DriverKit / sistemska proširenja  
+Počevši od **macOS Catalina (10.15)** , Apple je većinu zastarelih KPI-ja označio kao *zastarele* i predstavio okvire **System Extensions i DriverKit** koji rade u **korisničkom prostoru**. Od **macOS Big Sur (11)** , operativni sistem će *odbiti da učita* kextove nezavisnih proizvođača koji se oslanjaju na zastarele KPI-je, osim ako je računar pokrenut u režimu **smanjene bezbednosti** . Na Apple Silicon računarima, za omogućavanje kextova korisnik dodatno mora da:
 
-1. Ponovo pokrene računar u **Recovery** režim → *Startup Security Utility*.
-2. Izabere **Reduced Security** i označi **„Allow user management of kernel extensions from identified developers“**.
-3. Ponovo pokrene računar i odobri kext u **System Settings → Privacy & Security**.
+1. Ponovo pokrene računar u **režimu oporavka** → *Startup Security Utility*.
+2. Izaberite **Smanjena bezbednost** i označite **„Dozvoli korisniku da upravlja ekstenzijama kernela od identifikovanih programera”**.
+3. Ponovo pokrene računar i odobri kext u **Podešavanja sistema → Privatnost i bezbednost**.
 
-User-land driver-i napisani pomoću DriverKit/System Extensions značajno **smanjuju attack surface**, jer su crash-evi ili memory corruption ograničeni na sandboxed proces, umesto na kernel space.<sup>[[1]](#references)</sup>
+Drajveri u korisničkom prostoru napisani pomoću DriverKit/System Extensions značajno **smanjuju površinu za napad** , jer su padovi sistema ili oštećenje memorije ograničeni na izolovan proces, a ne na prostor kernela.<sup>[[1]](#references)</sup>  
 
-> 📝 Počevši od macOS Sequoia (15), Apple je u potpunosti uklonio nekoliko legacy networking i USB KPI-jeva – jedino rešenje kompatibilno sa budućim verzijama za vendore jeste migracija na System Extensions.
+> 📝 Od macOS Sequoia (15), Apple je u potpunosti uklonio nekoliko zastarelih KPI-ja za umrežavanje i USB – jedino rešenje koje će biti kompatibilno i ubuduće jeste da dobavljači pređu na System Extensions.
 
-### Zahtevi
+### <span class="translation-source-anchor" id="requirements"></span>Preduslovi
 
-Očigledno, ovo je toliko moćno da je **učitavanje kernel extension-a komplikovano**. Ovo su **zahtevi** koje kernel extension mora da ispuni da bi bila učitana:
+Očigledno je da je ovo toliko moćno da je **učitavanje kernel proširenja komplikovano**. Ovo su **zahtevi** koje kernel proširenje mora da ispuni da bi se učitalo:
 
-- Prilikom **ulaska u recovery mode**, mora biti dozvoljeno učitavanje kernel **extensions**:
+- Pri **ulasku u režim oporavka**, mora se **dozvoliti učitavanje kernel proširenja** :
 
 <figure><img src="../../../images/image (327).png" alt=""><figcaption></figcaption></figure>
 
-- Kernel extension mora biti **potpisana kernel code signing sertifikatom**, koji može da **dodeli samo Apple**. Apple će detaljno proveriti kompaniju i razloge zbog kojih je sertifikat potreban.
-- Kernel extension takođe mora biti **notarized**; Apple će moći da proveri da li sadrži malware.
-- Zatim, **root** korisnik može da **učita kernel extension**, a fajlovi unutar paketa moraju **pripadati root-u**.
-- Tokom procesa upload-a, paket mora biti pripremljen na **zaštićenoj lokaciji koja nije root**: `/Library/StagedExtensions` (zahteva `com.apple.rootless.storage.KernelExtensionManagement` grant).
-- Na kraju, prilikom pokušaja učitavanja, korisnik će [**dobiti zahtev za potvrdu**](https://developer.apple.com/library/archive/technotes/tn2459/_index.html), a ako ga prihvati, računar mora biti **restartovan** da bi se extension učitao.
+- Kernel proširenje mora biti **potpisano sertifikatom za potpisivanje koda kernela**, koji može da **dodeli samo Apple**. Apple će detaljno proveriti kompaniju i razloge zbog kojih je to potrebno.
+- Kernel proširenje mora biti i **overeno**, kako bi Apple mogao da proveri da li sadrži malver.
+- Zatim, korisnik **root** može da **učita kernel proširenje** , a datoteke unutar paketa moraju **pripadati root-u**.
+- Tokom postupka otpremanja, paket mora biti pripremljen na **zaštićenoj lokaciji koja nije root**: `/Library/StagedExtensions` (zahteva ovlašćenje `com.apple.rootless.storage.KernelExtensionManagement`).
+- Konačno, prilikom pokušaja učitavanja, korisnik će [**dobiti zahtev za potvrdu**](https://developer.apple.com/library/archive/technotes/tn2459/_index.html) i, ako ga prihvati, računar se mora **ponovo pokrenuti** da bi se proširenje učitalo.
 
-### Proces učitavanja
+### <span class="translation-source-anchor" id="loading-process"></span>Postupak učitavanja
 
-U Catalina verziji proces je izgledao ovako: Zanimljivo je primetiti da se proces **verifikacije** odvija u **userland-u**. Međutim, samo aplikacije sa **`com.apple.private.security.kext-management`** grant-om mogu **zahtevati od kernela da učita extension**: `kextcache`, `kextload`, `kextutil`, `kextd`, `syspolicyd`
+U Catalini je to izgledalo ovako: Zanimljivo je da se postupak **provere** odvija u **korisničkom prostoru**. Međutim, samo aplikacije sa ovlašćenjem **`com.apple.private.security.kext-management`** mogu da **zatraže od kernela da učita proširenje**: `kextcache`, `kextload`, `kextutil`, `kextd`, `syspolicyd`
 
-1. **`kextutil`** cli **pokreće** proces **verifikacije** za učitavanje extension-a
-   - Komunicira sa **`kextd`** slanjem zahteva putem **Mach service-a**.
-2. **`kextd`** proverava nekoliko stvari, kao što je **signature**
-   - Komunicira sa **`syspolicyd`** da bi **proverio** da li extension može biti **učitan**.
-3. **`syspolicyd`** će **prikazati upit** **korisniku** ako extension prethodno nije bio učitan.
-   - **`syspolicyd`** će prijaviti rezultat procesu **`kextd`**
-4. **`kextd`** će konačno moći da **naloži kernelu da učita** extension
+1. CLI alat **`kextutil`** **pokreće** postupak **provere** radi učitavanja proširenja
+   - Razgovaraće sa **`kextd`** slanjem poruke preko **Mach servisa**.
+2. **`kextd`** će proveriti nekoliko stvari, kao što je **potpis**
+   - Komuniciraće sa **`syspolicyd`** da bi **proverio** da li se ekstenzija može **učitati**.
+3. **`syspolicyd`** će **zatražiti potvrdu** od **korisnika** ako ekstenzija ranije nije bila učitana.
+   - **`syspolicyd`** će proslediti rezultat procesu **`kextd`**
+4. **`kextd`** će konačno moći da **naloži jezgru da učita** ekstenziju
 
-Ako **`kextd`** nije dostupan, **`kextutil`** može da izvrši iste provere.
+Ako **`kextd`** nije dostupan, **`kextutil`** može da obavi iste provere.
 
-### Enumeracija i upravljanje (učitanim kexts)
+### <span class="translation-source-anchor" id="enumeration--management-loaded-kexts"></span>Nabrajanje i upravljanje (učitane kext ekstenzije)
 
-`kextstat` je bio istorijski alat, ali je **deprecated** u novijim verzijama macOS-a. Moderni interfejs je **`kmutil`**:
+`kextstat` je bio tradicionalni alat, ali je **zastareo** u novijim izdanjima macOS-a. Savremeni interfejs je **`kmutil`**:
+
 ```bash
 # List every extension currently linked in the kernel, sorted by load address
 sudo kmutil showloaded --sort
@@ -58,7 +59,9 @@ sudo kmutil showloaded --collection aux
 # Unload a specific bundle
 sudo kmutil unload -b com.example.mykext
 ```
-Starija sintaksa je i dalje dostupna za referencu:
+
+Starija sintaksa je i dalje dostupna kao referenca:
+
 ```bash
 # (Deprecated) Get loaded kernel extensions
 kextstat
@@ -66,7 +69,9 @@ kextstat
 # (Deprecated) Get dependencies of the kext number 22
 kextstat | grep " 22 " | cut -c2-5,50- | cut -d '(' -f1
 ```
-`kmutil inspect` se takođe može iskoristiti za **dump sadržaja Kernel Collection (KC)** ili za proveru da li kext razrešava sve zavisnosti simbola:
+
+`kmutil inspect` se takođe može koristiti za **izbacivanje sadržaja kolekcije jezgra (KC)** ili proveru da li kext razrešava sve zavisnosti simbola:
+
 ```bash
 # List fileset entries contained in the boot KC
 kmutil inspect -B /System/Library/KernelCollections/BootKernelExtensions.kc --show-fileset-entries
@@ -74,46 +79,48 @@ kmutil inspect -B /System/Library/KernelCollections/BootKernelExtensions.kc --sh
 # Check undefined symbols of a 3rd party kext before loading
 kmutil libraries -p /Library/Extensions/FancyUSB.kext --undef-symbols
 ```
-## Kernelcache
+
+## <span class="translation-source-anchor" id="kernelcache"></span>Keš jezgra
 
 > [!CAUTION]
-> Iako se očekuje da se kernel extensions nalaze u `/System/Library/Extensions/`, ako otvorite ovaj folder, **nećete pronaći nijedan binary**. To je zbog **kernelcache-a**, a da biste reverse-ovali jedan `.kext`, morate pronaći način da ga pribavite.
+> Iako se očekuje da se ekstenzije jezgra nalaze u fascikli `/System/Library/Extensions/`, ako otvorite tu fasciklu **nećete pronaći nijednu binarnu datoteku**. Razlog za to je **keš jezgra** ; da biste analizirali `.kext`, potrebno je da pronađete način da ga pribavite.
 
-**Kernelcache** je **pre-compiled i pre-linked verzija XNU kernela**, zajedno sa osnovnim device **drivers** i **kernel extensions**. Čuva se u **compressed** formatu i dekompresuje se u memoriju tokom boot-up procesa. Kernelcache omogućava **brže bootovanje** tako što obezbeđuje spremnu verziju kernela i ključnih driver-a, čime se smanjuju vreme i resursi koji bi inače bili potrebni za dinamičko učitavanje i povezivanje ovih komponenti tokom boot-a.
+**Keš jezgra** je **unapred kompajlirana i povezana verzija jezgra XNU**, zajedno sa ključnim **upravljačkim programima** i **ekstenzijama jezgra**. Čuva se u **komprimovanom** formatu i dekomprimuje u memoriju tokom pokretanja sistema. Keš jezgra omogućava **brže pokretanje sistema** tako što je unapred spremna verzija jezgra i ključnih upravljačkih programa, čime se smanjuju vreme i resursi koji bi se inače utrošili na dinamičko učitavanje i povezivanje ovih komponenti pri pokretanju.
 
-Glavne prednosti kernelcache-a su **brzina učitavanja** i činjenica da su svi moduli prelinked (nema prepreke pri učitavanju). Nakon što su svi moduli prelinked, KXLD može biti uklonjen iz memorije, pa **XNU ne može da učita nove KEXT-ove.**
+Glavne prednosti keša jezgra su **brzina učitavanja** i to što su svi moduli unapred povezani (nema zastoja pri učitavanju). Pošto su svi moduli unapred povezani, KXLD može da se ukloni iz memorije, pa **XNU ne može da učitava nove KEXT-ove.**
 
 > [!TIP]
-> Alat [https://github.com/dhinakg/aeota](https://github.com/dhinakg/aeota) dekriptuje Apple-ove AEA (Apple Encrypted Archive / AEA asset) kontejnere — encrypted container format koji Apple koristi za OTA assets i neke IPSW delove — i može da generiše osnovni .dmg/asset archive koji zatim možete extract-ovati pomoću priloženih aastuff alata.
+> Alat [https://github.com/dhinakg/aeota](https://github.com/dhinakg/aeota) dešifruje Apple-ove AEA (Apple Encrypted Archive / AEA asset) kontejnere — format šifrovanih kontejnera koji Apple koristi za OTA resurse i neke delove IPSW-a — i može da napravi odgovarajuću .dmg datoteku ili arhivu resursa, koju zatim možete da raspakujete pomoću priloženih aastuff alata.
 
 
-### Local Kerlnelcache
-
-U iOS-u se nalazi na lokaciji **`/System/Library/Caches/com.apple.kernelcaches/kernelcache`**, a u macOS-u možete ga pronaći pomoću: **`find / -name "kernelcache" 2>/dev/null`** \
-U mom slučaju, u macOS-u sam ga pronašao na:
+### <span class="translation-source-anchor" id="local-kerlnelcache"></span>Lokalni keš jezgra
+  
+U iOS-u se nalazi na putanji **`/System/Library/Caches/com.apple.kernelcaches/kernelcache`** , a u macOS-u ga možete pronaći pomoću: **`find / -name "kernelcache" 2>/dev/null`** \
+U mom slučaju, u macOS-u sam ga pronašao ovde:
 
 - `/System/Volumes/Preboot/1BAEB4B5-180B-4C46-BD53-51152B7D92DA/boot/DAD35E7BC0CDA79634C20BD1BD80678DFB510B2AAD3D25C1228BB34BCD0A711529D3D571C93E29E1D0C1264750FA043F/System/Library/Caches/com.apple.kernelcaches/kernelcache`
 
-Pronađite ovde i [**kernelcache verzije 14 sa symbols**](https://x.com/tihmstar/status/1295814618242318337?lang=en).
+Ovde možete pronaći i [**keš jezgra verzije 14 sa simbolima**](https://x.com/tihmstar/status/1295814618242318337?lang=en).
 
-#### IMG4 / BVX2 (LZFSE) compressed
+#### <span class="translation-source-anchor" id="img4--bvx2-lzfse-compressed"></span>Komprimovan format IMG4 / BVX2 (LZFSE)
 
-IMG4 file format je container format koji Apple koristi na svojim iOS i macOS uređajima za bezbedno **čuvanje i verifikaciju firmware** komponenti (kao što je **kernelcache**). IMG4 format uključuje header i nekoliko tagova koji enkapsuliraju različite delove podataka, uključujući stvarni payload (kao što su kernel ili bootloader), signature i skup manifest properties. Format podržava cryptographic verification, što uređaju omogućava da potvrdi autentičnost i integritet firmware komponente pre njenog izvršavanja.
+Format datoteke IMG4 je format kontejnera koji Apple koristi na svojim iOS i macOS uređajima za bezbedno **čuvanje i proveru firmverskih** komponenti (kao što je **keš jezgra**). Format IMG4 sadrži zaglavlje i nekoliko oznaka koje obuhvataju različite delove podataka, uključujući sam sadržaj (kao što su kernel ili pokretački program), potpis i skup svojstava manifesta. Format podržava kriptografsku proveru, što uređaju omogućava da potvrdi autentičnost i integritet komponente firmvera pre nego što je pokrene.
 
 Obično se sastoji od sledećih komponenti:
 
-- **Payload (IM4P)**:
-  - Često compressed (LZFSE4, LZSS, …)
-  - Opciono encrypted
+- **Sadržaj (IM4P)**:
+  - Često komprimovan (LZFSE4, LZSS, …)
+  - Opcionalno šifrovan
 - **Manifest (IM4M)**:
-  - Sadrži Signature
-  - Dodatni Key/Value dictionary
-- **Restore Info (IM4R)**:
-  - Poznat i kao APNonce
-  - Sprečava replay nekih update-a
-  - OPTIONAL: Obično se ne nalazi
+  - Sadrži potpis
+  - Dodatni rečnik ključ/vrednost
+- **Informacije o vraćanju (IM4R)**:
+  - Poznato i kao APNonce
+  - Sprečava ponovno puštanje nekih ažuriranja
+  - OPCIONO: Obično se ovo ne nalazi
 
-Dekompresujte Kernelcache:
+Dekompresujte kernelcache:
+
 ```bash
 # img4tool (https://github.com/tihmstar/img4tool)
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
@@ -130,36 +137,42 @@ disarm -L kernelcache.release.v57 # From unzip ipsw
 # disamer (extract specific parts, e.g. filesets) - [https://newandroidbook.com/tools/disarm.html](https://newandroidbook.com/tools/disarm.html)
 disarm -e filesets kernelcache.release.d23 
 ```
-#### Disarm simboli za kernel
 
-**`Disarm`** omogućava simboličko označavanje funkcija iz kernelcache-a pomoću matchers-a. Ovi matchers-i su samo jednostavna pravila obrazaca (tekstualne linije) koja govore alatu disarm kako da prepozna i automatski simbolički označi funkcije, argumente i panic/log stringove unutar binarne datoteke.
+#### <span class="translation-source-anchor" id="disarm-symbols-for-the-kernel"></span>Disarm simboli za kernel
 
-Dakle, navodite string koji funkcija koristi, a disarm će ga pronaći i **simbolički označiti**.
+**`Disarm`** omogućava simbolikaciju funkcija iz kernelcache-a pomoću uparivača. Ti uparivači su jednostavna pravila za obrasce (tekstualni redovi) koja govore alatu disarm kako da prepozna i automatski simbolikuje funkcije, argumente i nizove za panic/log unutar binarne datoteke.
 
-Neke `xnu.matchers` možete pronaći na [https://newosxbook.com/tools/disarm.html](https://newosxbook.com/tools/disarm.html), u odeljku **`Matchers`**. Takođe možete kreirati sopstvene matchers-e.
+Dakle, u suštini naznačite niz koji funkcija koristi, a disarm će ga pronaći i **simbolikovati**.
+
+Neke `xnu.matchers` možete pronaći u [https://newosxbook.com/tools/disarm.html](https://newosxbook.com/tools/disarm.html) u odeljku **`Matchers`** . Možete i da napravite sopstvene uparivače.
+
 ```bash
 # Go to /tmp/extracted where disarm extracted the filesets
 disarm -e filesets kernelcache.release.d23 # Always extract to /tmp/extracted
 cd /tmp/extracted
 JMATCHERS=xnu.matchers disarm --analyze kernel.rebuilt  # Note that xnu.matchers is actually a file with the matchers
 ```
-### Preuzimanje
 
-**IPSW (iPhone/iPad Software)** je Apple format paketa firmware-a koji se koristi za vraćanje uređaja, ažuriranja i kompletne firmware pakete. Između ostalog, sadrži **kernelcache**.
+### <span class="translation-source-anchor" id="download"></span>Preuzimanje
 
-- [**KernelDebugKit Github**](https://github.com/dortania/KdkSupportPkg/releases)
+**IPSW (iPhone/iPad Software)** je Apple-ov format paketa firmvera koji se koristi za vraćanje uređaja, ažuriranja i kompletne pakete firmvera. Između ostalog, sadrži **kernelcache**.
 
-Na adresi [https://github.com/dortania/KdkSupportPkg/releases](https://github.com/dortania/KdkSupportPkg/releases) moguće je pronaći sve kernel debug kit-ove. Možete ga preuzeti, montirati, otvoriti pomoću alata [Suspicious Package](https://www.mothersruin.com/software/SuspiciousPackage/get.html), pristupiti folderu **`.kext`** i **ekstrahovati ga**.
+- [**KernelDebugKit na GitHub-u**](https://github.com/dortania/KdkSupportPkg/releases)
+
+U [https://github.com/dortania/KdkSupportPkg/releases](https://github.com/dortania/KdkSupportPkg/releases) možete pronaći sve pakete za otklanjanje grešaka u kernelu. Možete da ga preuzmete, montirate, otvorite pomoću alata [Suspicious Package](https://www.mothersruin.com/software/SuspiciousPackage/get.html), pristupite fascikli **`.kext`** i **raspakujete** je.
 
 Proverite da li sadrži simbole pomoću:
+
 ```bash
 nm -a ~/Downloads/Sandbox.kext/Contents/MacOS/Sandbox | wc -l
 ```
-- [**theapplewiki.com**](https://theapplewiki.com/wiki/Firmware/Mac/14.x)**,** [**ipsw.me**](https://ipsw.me/)**,** [**theiphonewiki.com**](https://www.theiphonewiki.com/)
 
-Apple ponekad objavljuje **kernelcache** sa **symbols**. Neke firmware-e sa symbols možete preuzeti prateći linkove na tim stranicama. Firmware-i će, između ostalih datoteka, sadržati i **kernelcache**.
+- [**theapplewiki.com**](https://theapplewiki.com/wiki/Firmware/Mac/14.x), [**ipsw.me**](https://ipsw.me/), [**theiphonewiki.com**](https://www.theiphonewiki.com/)
 
-Da biste **extract** kernel cache, možete uraditi sledeće:
+Понекад Apple објављује **kernelcache** са **симболима**. Неки фирмвери са симболима могу се преузети преко веза на тим страницама. Фирмвери ће садржати **kernelcache** , између осталих датотека.
+
+Да бисте **издвојили** кеш језгра, можете да урадите следеће:
+
 ```bash
 # Install ipsw tool
 brew install blacktop/tap/ipsw
@@ -174,15 +187,19 @@ ipsw extract --kernel /path/to/YourFirmware.ipsw -o out/
 # If you get an IMG4 payload:
 ipsw img4 im4p extract out/Firmware/kernelcache*.im4p -o kcache.raw
 ```
-Druga opcija za **extract** fajlova počinje promenom ekstenzije sa `.ipsw` na `.zip` i **unzip**ovanjem.
 
-Nakon raspakivanja firmvera dobićete fajl poput: **`kernelcache.release.iphone14`**. On je u **IMG4** formatu, a zanimljive informacije možete izdvojiti pomoću:
+Још један начин да **издвојите** датотеке јесте да промените наставак из `.ipsw` у `.zip` и **распакујете** архиву.
 
-[**pyimg4**](https://github.com/m1stadev/PyIMG4)**:**
+Након издвајања фирмвера добићете датотеку попут: **`kernelcache.release.iphone14`**. Она је у формату **IMG4** ; занимљиве информације можете издвојити помоћу:
+
+[**pyimg4**](https://github.com/m1stadev/PyIMG4):
+
 ```bash
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
-[**img4tool**](https://github.com/tihmstar/img4tool)**:**
+
+[**img4tool**](https://github.com/tihmstar/img4tool):
+
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
@@ -190,17 +207,23 @@ img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```bash
 pyimg4 im4p extract -i kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
-[**img4tool**](https://github.com/tihmstar/img4tool)**:**
+
+[**img4tool**](https://github.com/tihmstar/img4tool):
+
 ```bash
 img4tool -e kernelcache.release.iphone14 -o kernelcache.release.iphone14.e
 ```
-### Provera kernelcache
 
-Proverite da li kernelcache ima simbole pomoću
+### <span class="translation-source-anchor" id="inspecting-kernelcache"></span>Прегледање кеша језгра
+
+Проверите да ли кеш језгра садржи симболе помоћу
+
 ```bash
 nm -a kernelcache.release.iphone14.e | wc -l
 ```
-Ovim sada možemo da **izdvojimo sve ekstenzije** ili **onu za koju smo zainteresovani:**
+
+Овим сада можемо да **издвојимо сва проширења** или **оно које вас занима:**
+
 ```bash
 # List all extensions
 kextex -l kernelcache.release.iphone14.e
@@ -213,48 +236,57 @@ kextex_all kernelcache.release.iphone14.e
 # Check the extension for symbols
 nm -a binaries/com.apple.security.sandbox | wc -l
 ```
-## Nedavne ranjivosti i tehnike eksploatacije
 
-| Godina | CVE | Sažetak |
+
+## <span class="translation-source-anchor" id="recent-vulnerabilities--exploitation-techniques"></span>Недавне рањивости и технике експлоатације
+
+| Godina | CVE | Сажетак |
 |------|-----|---------|
-| 2024 | **CVE-2024-44243** | Logički propust u **`storagekitd`** omogućio je *root* napadaču da registruje zlonamerni file-system bundle koji je na kraju učitao **unsigned kext**, **zaobilazeći System Integrity Protection (SIP)** i omogućavajući trajne rootkit-e. Ispravljeno u macOS 14.2 / 15.2. <sup>[[2]](#references)</sup>  |
-| 2021 | **CVE-2021-30892** (*Shrootless*) | Installation daemon sa entitlement-om `com.apple.rootless.install` mogao je biti zloupotrebljen za izvršavanje proizvoljnih post-install skripti, onemogućavanje SIP-a i učitavanje proizvoljnih kext-ova. <sup>[[3]](#references)</sup> |
+| 2024 | **CVE-2024-44243** | Логичка грешка у **`storagekitd`** омогућила је нападачу са привилегијама *root* да региструје злонамерни пакет система датотека који је на крају учитао **непотписани kext**, **заобилазећи заштиту System Integrity Protection (SIP)** и омогућавајући трајно присуство руткита. Исправљено у macOS 14.2 / 15.2. <sup>[[2]](#references)</sup>  |
+| 2021 | **CVE-2021-30892** (*Shrootless*) | Инсталациони демон са овлашћењем `com.apple.rootless.install` могао је бити злоупотребљен за извршавање произвољних скрипти након инсталације, онемогућавање SIP-а и учитавање произвољних kext-ова. <sup>[[3]](#references)</sup> |
 
-**Zaključci za red-teamere**
+**Закључци за црвени тим**
 
-1. **Potražite entitled daemon-e (`codesign -dvv /path/bin | grep entitlements`) koji komuniciraju sa Disk Arbitration, Installer ili Kext Management.**
-2. **Zloupotreba SIP bypass-a gotovo uvek omogućava učitavanje kext-a → izvršavanje koda u kernelu**.
+1. **Потражите демоне са овлашћењима (`codesign -dvv /path/bin | grep entitlements`) који ступају у интеракцију са Disk Arbitration, Installer или Kext Management.**  
+2. **Злоупотреба заобилажења SIP-а готово увек омогућава учитавање kext-а → извршавање кода у језгру**.
 
-**Saveti za odbranu**
+**Савети за одбрану**
 
-*Ostavite SIP uključen*, pratite `kmutil load`/`kmutil create -n aux` pozive koji potiču od non-Apple binarnih datoteka i generišite upozorenje na svaki upis u `/Library/Extensions`. Endpoint Security događaji `ES_EVENT_TYPE_NOTIFY_KEXTLOAD` pružaju gotovo real-time vidljivost.
+*Оставите SIP омогућен*, надгледајте позиве `kmutil load`/`kmutil create -n aux` који потичу од бинарних датотека које није направио Apple и упозорите на свако уписивање у `/Library/Extensions`. Догађаји Endpoint Security-ја `ES_EVENT_TYPE_NOTIFY_KEXTLOAD` пружају увид готово у реалном времену.
 
-## Debugging macOS kernela i kext-ova
+## <span class="translation-source-anchor" id="debugging-macos-kernel--kexts"></span>Отклањање грешака у језгру macOS-а и kext-овима
 
-Apple-ov preporučeni workflow je da izgradite **Kernel Debug Kit (KDK)** koji odgovara pokrenutom build-u, a zatim se povežete sa **LLDB** preko mrežne sesije **KDP (Kernel Debugging Protocol)**.
+Apple препоручује да направите **Kernel Debug Kit (KDK)** који одговара тренутно покренутој верзији система, а затим да повежете **LLDB** преко мрежне сесије **KDP (Kernel Debugging Protocol)** .
 
-### Jednokratni lokalni debugging panic-a
+### <span class="translation-source-anchor" id="one-shot-local-debug-of-a-panic"></span>Једнократно локално отклањање грешака након панике система
+
 ```bash
 # Create a symbolication bundle for the latest panic
 sudo kdpwrit dump latest.kcdata
 kmutil analyze-panic latest.kcdata -o ~/panic_report.txt
 ```
-### Udaljeno debugging uživo sa drugog Mac računara
 
-1. Preuzmite i instalirajte tačnu verziju **KDK**-a za ciljnu mašinu.
-2. Povežite ciljni Mac i host Mac pomoću **USB-C ili Thunderbolt kabla**.
-3. Na **ciljnom Mac računaru**:
+### <span class="translation-source-anchor" id="live-remote-debugging-from-another-mac"></span>Отклањање грешака уживо на даљину са другог Mac рачунара
+
+1. Преузмите и инсталирајте тачну верзију **KDK** -а за циљни рачунар.
+2. Повежите циљни Mac и Mac домаћинским **USB-C или Thunderbolt каблом**.
+3. На **циљном рачунару**:
+
 ```bash
 sudo nvram boot-args="debug=0x100 kdp_match_name=macbook-target"
 reboot
 ```
-4. Na **hostu**:
+
+4. На **рачунару домаћину**:
+
 ```bash
 lldb
 (lldb) kdp-remote "udp://macbook-target"
 (lldb) bt  # get backtrace in kernel context
 ```
-### Povezivanje LLDB-a sa određenim učitanim kext-om
+
+### <span class="translation-source-anchor" id="attaching-lldb-to-a-specific-loaded-kext"></span>Повезивање LLDB-а са одређеним учитаним kext-ом
+
 ```bash
 # Identify load address of the kext
 ADDR=$(kmutil showloaded --bundle-identifier com.example.driver | awk '{print $4}')
@@ -262,12 +294,13 @@ ADDR=$(kmutil showloaded --bundle-identifier com.example.driver | awk '{print $4
 # Attach
 sudo lldb -n kernel_task -o "target modules load --file /Library/Extensions/Example.kext/Contents/MacOS/Example --slide $ADDR"
 ```
-> ℹ️  KDP izlaže samo **read-only** interfejs. Za dinamičku instrumentaciju moraćete da zakrpite binarni fajl na disku, iskoristite **kernel function hooking** (npr. `mach_override`) ili migrirate driver u **hypervisor** radi potpunog read/write pristupa.
 
-## <span class="translation-source-anchor" id="references"></span>Reference
+> ℹ️  KDP излаже само интерфејс **само за читање** . За динамичку инструментацију мораћете да закрпите бинарну датотеку на диску, искористите **пресликавање функција језгра** (нпр. `mach_override`) или пребаците управљачки програм у **хипервизор** да бисте добили потпун приступ за читање и писање.
 
-- [1] [DriverKit security for macOS - Apple Platform Security Guide](https://support.apple.com/guide/security/driverkit-security-seca48c92d43/web)
-- [2] [Analyzing CVE-2024-44243, a macOS System Integrity Protection bypass through kernel extensions - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)
-- [3] [Microsoft finds new macOS vulnerability, Shrootless, that could bypass System Integrity Protection - Microsoft Security Blog](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
+## <span class="translation-source-anchor" id="references"></span>Literatura
+
+- [1] [Безбедност DriverKit-а за macOS — Apple-ов водич за безбедност платформе](https://support.apple.com/guide/security/driverkit-security-seca48c92d43/web)
+- [2] [Анализа рањивости CVE-2024-44243, заобилажења заштите System Integrity Protection у macOS-у путем екстензија језгра — блог о безбедности компаније Microsoft](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243-a-macos-system-integrity-protection-bypass-through-kernel-extensions/)
+- [3] [Microsoft открива нову рањивост у macOS-у, Shrootless, која би могла да заобиђе заштиту System Integrity Protection — блог о безбедности компаније Microsoft](https://www.microsoft.com/en-us/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/)
 
 {{#include ../../../banners/hacktricks-training.md}}

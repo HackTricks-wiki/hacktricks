@@ -65,7 +65,7 @@ Pored tih informacija, za dešifrovanje baza podataka i dalje vam je potrebno:<s
 - **Glavni DPAPI ključevi**: Mogu se pronaći u `\Users\<username>\AppData\Roaming\Microsoft\Protect`
 - **Korisničko ime** i **lozinka** Windows korisnika
 
-Zatim možete koristiti alat [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html)**:**
+Zatim možete da koristite alatku [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html):
 
 ![Google Drive - Dropbox: Zatim možete koristiti alat DataProtectionDecryptor](<../../../images/image (443).png>)
 

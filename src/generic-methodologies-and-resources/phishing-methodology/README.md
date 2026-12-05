@@ -4,7 +4,7 @@
 
 ## <span class="translation-source-anchor" id="methodology"></span>Методологија
 
-1. Извиђајте жртву
+1. Izviđanje žrtve
    1. Изаберите **домен жртве**.
    2. Обавите основно претраживање веба, **тражећи портале за пријаву** које жртва користи, а затим **одлучите** који ћете **имитирати**.
    3. Користите **OSINT** да бисте **пронашли адресе е-поште**.
@@ -433,7 +433,7 @@ phishing-documents.md
 
 Prethodni napad je prilično domišljat jer oponašate pravu veb-stranicu i prikupljate podatke koje unese korisnik. Nažalost, ako korisnik nije uneo ispravnu lozinku ili ako je aplikacija koju ste oponašali podešena za 2FA, **ovi podaci vam neće omogućiti da se predstavljate kao prevareni korisnik**.
 
-Tu su korisni alati kao što su [**evilginx2**](https://github.com/kgretzky/evilginx2)**,** [**CredSniper**](https://github.com/ustayready/CredSniper) i [**muraena**](https://github.com/muraenateam/muraena) su korisni. Ovaj alat vam omogućava da izvedete napad nalik MitM napadu. U osnovi, napad funkcioniše na sledeći način:
+Tu su korisni alati poput [**evilginx2**](https://github.com/kgretzky/evilginx2), [**CredSniper**](https://github.com/ustayready/CredSniper) i [**muraena**](https://github.com/muraenateam/muraena). Ovaj alat vam omogućava da izvedete napad nalik MitM napadu. U osnovi, napad funkcioniše na sledeći način:
 
 1. Oponašate **obrazac za prijavu** sa prave veb-stranice.
 2. Korisnik **šalje** svoje **akreditive** na vašu lažnu stranicu, a alat ih šalje pravoj veb-stranici i **proverava da li akreditivi funkcionišu**.

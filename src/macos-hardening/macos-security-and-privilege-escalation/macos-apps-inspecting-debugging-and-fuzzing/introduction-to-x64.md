@@ -69,7 +69,7 @@ Instrukcije x64 imaju bogat skup, uz očuvanje kompatibilnosti sa ranijim x86 in
 
 ### <span class="translation-source-anchor" id="syscalls"></span>sistemski pozivi
 
-Postoje različite klase sistemskih poziva; [**možete ih pronaći ovde**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h)**:**
+Postoje različite klase sistemskih poziva, možete ih [**pronaći ovde**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h):
 
 ```c
 #define SYSCALL_CLASS_NONE	0	/* Invalid */
@@ -80,7 +80,7 @@ Postoje različite klase sistemskih poziva; [**možete ih pronaći ovde**](https
 #define SYSCALL_CLASS_IPC	5	/* Mach IPC */
 ```
 
-Zatim, brojeve pojedinačnih sistemskih poziva možete pronaći [**na ovoj URL adresi**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)**:**
+Zatim možete pronaći broj svakog sistemskog poziva [**na ovom URL-u**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master):
 
 ```c
 0	AUE_NULL	ALL	{ int nosys(void); }   { indirect syscall }

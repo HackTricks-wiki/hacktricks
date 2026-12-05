@@ -90,7 +90,7 @@ Komanda `-S` postavlja listu particija stavke, dok `-k` prosleđuje trenutnu loz
 >
 > Ostale API krajnje tačke mogu se pronaći u izvornom kodu [**SecKeyChain.h**](https://opensource.apple.com/source/libsecurity_keychain/libsecurity_keychain-55017/lib/SecKeychain.h.auto.html).
 
-Nabrojte i preuzmite **informacije** o svakom unosu u privezak ključeva pomoću **Security Framework** -a, ili možete pogledati i Apple-ov CLI alat otvorenog koda [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Neki primeri API-ja:<sup>[[1]](#references)</sup>
+Наведите и преузмите **информације** о сваком уносу у привеску кључева помоћу **Security Framework-а** или можете погледати и Apple-ов алат командне линије отвореног кода [**security**](https://opensource.apple.com/source/Security/Security-59306.61.1/SecurityTool/macOS/security.c.auto.html). Неки примери API-ја:<sup>[[1]](#references)</sup>
 
 - API **`SecItemCopyMatching`** pruža informacije o svakom unosu, a postoje i atributi koje možete podesiti pri njegovom korišćenju:
   - **`kSecReturnData`**: Ako je vrednost true, pokušaće da dešifruje podatke (postavite na false da biste izbegli moguće iskačuće prozore).
@@ -117,7 +117,7 @@ A ovo su **zahtevi** za **izvoz tajne bez upita**:<sup>[[1]](#references)</sup>
 
 - Ako je navedena najmanje **1 pouzdana aplikacija** :
   - Potrebna su odgovarajuća **ovlašćenja** (**`Nil`**, ili morate biti **deo** liste dozvoljenih aplikacija u ovlašćenju za pristup poverljivim informacijama)
-  - Potpis koda mora odgovarati vrednosti **PartitionID**
+  - Potpis koda mora da odgovara vrednosti **PartitionID**
   - Potpis koda mora odgovarati potpisu jedne **pouzdane aplikacije** (ili morate biti član odgovarajuće grupe KeychainAccessGroup)
 - Ako su **sve aplikacije pouzdane**:
   - Potrebna su odgovarajuća **ovlašćenja**

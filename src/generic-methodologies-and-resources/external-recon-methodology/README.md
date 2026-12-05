@@ -374,7 +374,7 @@ crt(){
 crt tesla.com
 ```
 
-- [**gau**](https://github.com/lc/gau)**:** preuzima poznate URL-ove za bilo koji domen sa servisa AlienVault Open Threat Exchange, Wayback Machine i Common Crawl.
+- [**gau**](https://github.com/lc/gau): preuzima poznate URL-ove sa AlienVault-ovog Open Threat Exchange-a, Wayback Machine-a i Common Crawl-a za dati domen.
 
 ```bash
 # Get subdomains from GAUs found URLs
@@ -474,7 +474,7 @@ aiodnsbrute -r resolvers -w wordlist.txt -vv -t 1024 domain.com
 
 Након што пронађете поддомене помоћу отворених извора и претраге грубом силом, можете генерисати варијанте пронађених поддомена и покушати да пронађете још њих. У ту сврху је корисно неколико алатки:
 
-- [**dnsgen**](https://github.com/AlephNullSK/dnsgen)**:** На основу домена и поддомена генерише пермутације.
+- [**dnsgen**](https://github.com/AlephNullSK/dnsgen): Na osnovu domena i poddomena generiše permutacije.
 
 ```bash
 cat subdomains.txt | dnsgen -
@@ -487,7 +487,7 @@ cat subdomains.txt | dnsgen -
 goaltdns -l subdomains.txt -w /tmp/words-permutations.txt -o /tmp/final-words-s3.txt
 ```
 
-- [**gotator**](https://github.com/Josue87/gotator)**:** Генерише пермутације на основу домена и поддомена. Ако није наведена датотека са пермутацијама, gotator ће користити сопствену.
+- [**gotator**](https://github.com/Josue87/gotator): Na osnovu domena i poddomena generiše permutacije. Ako datoteka sa permutacijama nije navedena, gotator će koristiti sopstvenu.
 
 ```
 gotator -sub subdomains.txt -silent [-perm /tmp/words-permutations.txt]
@@ -508,7 +508,7 @@ cat subdomains.txt | dmut -d /tmp/words-permutations.txt -w 100 \
     --dns-errorLimit 10 --use-pb --verbose -s /tmp/resolvers-trusted.txt
 ```
 
-- [**alterx**](https://github.com/projectdiscovery/alterx)**:** На основу домена **генерише потенцијалне називе нових поддомена** према наведеним обрасцима, како би покушао да открије још поддомена.
+- [**alterx**](https://github.com/projectdiscovery/alterx): На основу домена **генерише имена нових потенцијалних поддомена** према наведеним обрасцима како би покушао да открије још поддомена.
 
 #### <span class="translation-source-anchor" id="smart-permutations-generation"></span>Паметно генерисање пермутација
 
@@ -520,7 +520,7 @@ make_brute_list.sh adobe.rules adobe.brute
 puredns resolve adobe.brute --write adobe.valid
 ```
 
-- [**subzuf**](https://github.com/elceef/subzuf)**:** _subzuf_ је алат за фузинг поддомена методом грубе силе, удружен са изузетно једноставним, али ефикасним алгоритмом вођеним DNS одговорима. Користи задати скуп улазних података, попут прилагођене листе речи или историјских DNS/TLS записа, да прецизно синтетизује додатне сродне називе домена и затим их даље проширује у петљи, на основу информација прикупљених током DNS скенирања.
+- [**subzuf**](https://github.com/elceef/subzuf): _subzuf_ је алат за грубо испитивање поддомена, повезан са изузетно једноставним, али ефикасним алгоритмом вођеним DNS одговорима. Користи задати скуп улазних података, попут прилагођене листе речи или историјских DNS/TLS записа, да прецизно синтетизује додатне сродне називе домена и затим их даље проширује у петљи, на основу информација прикупљених током DNS скенирања.
 
 ```
 echo www | subzuf facebook.com
@@ -576,7 +576,7 @@ ffuf -w subdomains-top1million-5000.txt -u http://10.10.10.208 -H 'Origin: http:
 
 ### <span class="translation-source-anchor" id="buckets-brute-force"></span>**Претрага сегмената за складиштење методом грубе силе**
 
-Док тражите **поддомене** , обратите пажњу да ли **упућују** на неку врсту **буцкета**, и у том случају [**проверите дозволе**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
+Док тражите **поддомене** , обратите пажњу да ли показује **на** неку врсту **складишта**, а у том случају [**проверите дозволе**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
 Такође, пошто ћете у овом тренутку знати све домене у оквиру обухвата, покушајте да [**бруталном силом погодите могуће називе буцкета и проверите дозволе**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).
 
 ### <span class="translation-source-anchor" id="monitorization"></span>**Надгледање**
@@ -617,7 +617,7 @@ _Имајте у виду да је поддомен понекад смеште
 Imajte na umu da će ovo biti **usmereno na otkrivanje veb-aplikacija**, zato bi trebalo da obavite i **proveru ranjivosti** i **skeniranje portova** (**ako je dozvoljeno** opsegom).
 
 **Brz način** za otkrivanje **otvorenih portova** povezanih sa **veb** serverima pomoću [**masscan** možete pronaći ovde](../pentesting-network/index.html#http-port-discovery).\
-Još jedan praktičan alat za pronalaženje veb servera je [**httprobe**](https://github.com/tomnomnom/httprobe)**,** [**fprobe**](https://github.com/theblackturtle/fprobe) i [**httpx**](https://github.com/projectdiscovery/httpx). Samo prosledite listu domena i alat će pokušati da se poveže na portove 80 (http) i 443 (https). Pored toga, možete navesti da se provere i drugi portovi:
+Још један практичан алат за проналажење веб сервера је [**httprobe**](https://github.com/tomnomnom/httprobe), [**fprobe**](https://github.com/theblackturtle/fprobe) и [**httpx**](https://github.com/projectdiscovery/httpx). Samo prosledite listu domena i alat će pokušati da se poveže na portove 80 (http) i 443 (https). Pored toga, možete navesti da se provere i drugi portovi:
 
 ```bash
 cat /tmp/domains.txt | httprobe #Test all domains inside the file for port 80 and 443
@@ -628,7 +628,7 @@ cat /tmp/domains.txt | httprobe -p http:8080 -p https:8443 #Check port 80, 443 a
 
 Sada kada ste otkrili **sve veb servere** u opsegu (među **IP adresama** kompanije i svim **domenima** i **poddomenima**), verovatno **ne znate odakle da počnete**. Zato pojednostavimo stvar i počnimo tako što ćemo napraviti snimke ekrana svih njih. Samo **bacivši pogled** na **glavnu stranicu** , možete pronaći **neobične** krajnje tačke koje su **podložnije** tome da budu **ranjive**.
 
-Za sprovođenje predložene ideje možete koristiti [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), [**Gowitness**](https://github.com/sensepost/gowitness) ili [**webscreenshot**](https://github.com/maaaaz/webscreenshot).
+За спровођење предложене идеје можете користити [**EyeWitness**](https://github.com/RedSiege/EyeWitness), [**HttpScreenshot**](https://github.com/breenmachine/httpscreenshot), [**Aquatone**](https://github.com/michenriksen/aquatone), [**Shutter**](https://shutter-project.org/downloads/third-party-packages/), [**Gowitness**](https://github.com/sensepost/gowitness) или [**webscreenshot**](https://github.com/maaaaz/webscreenshot).
 
 Osim toga, zatim možete upotrebiti [**eyeballer**](https://github.com/BishopFox/eyeballer) da pregleda sve **snimke ekrana** i utvrdi **koji verovatno sadrže ranjivosti**, a koji ne.
 
@@ -644,7 +644,7 @@ Biće vam potrebne i liste reči sa **uobičajenim rečima koje se koriste u naz
 
 Zatim, pomoću tih reči treba da generišete **permutacije** (za više informacija pogledajte [**Drugi krug DNS brute-force napada**](#second-dns-bruteforce-round)).
 
-Sa dobijenim listama reči možete koristiti alate kao što su [**cloud_enum**](https://github.com/initstring/cloud_enum)**,** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**,** [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **ili** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
+Помоћу добијених листа речи можете користити алате као што су [**cloud_enum**](https://github.com/initstring/cloud_enum), [**CloudScraper**](https://github.com/jordanpotti/CloudScraper), [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **или** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
 
 Imajte na umu da prilikom traženja sredstava u oblaku treba **tražiti i više od samih skladišta u AWS-u**.
 

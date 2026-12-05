@@ -255,7 +255,7 @@ Zato, ako korisnik uspe da ponovo pokrene TCC pomoću promenljive okruženja $HO
 
 ### <span class="translation-source-anchor" id="cve-2020-27937---directory-utility"></span>[CVE-2020-27937 – Uslužni program za direktorijume](#cve-2020-27937-directory-utility-1)
 
-### CVE-2021-30970 - Powerdir
+### <span class="translation-source-anchor" id="cve-2021-30970---powerdir"></span>CVE-2021-30970 – Powerdir
 
 **Prvi POC** koristi [**dsexport**](https://www.unix.com/man-page/osx/1/dsexport/) i [**dsimport**](https://www.unix.com/man-page/osx/1/dsimport/) za izmenu korisnikove **HOME** fascikle.
 
@@ -474,7 +474,7 @@ mkdir /tmp/snap
 ls /tmp/snap/Users/admin_user # This will work
 ```
 
-Detaljnije objašnjenje možete [**pronaći u originalnom izveštaju**](https://theevilbit.github.io/posts/cve_2020_9771/).<sup>[[20]](#references)</sup>
+Детаљније објашњење може се [**пронаћи у оригиналном извештају**](https://theevilbit.github.io/posts/cve_2020_9771/).<sup>[[20]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="cve-2021-1784--cve-2021-30808---mount-over-tcc-file"></span>CVE-2021-1784 i CVE-2021-30808 - montiranje preko TCC datoteke
 
@@ -546,7 +546,7 @@ U nekoliko slučajeva datoteke će čuvati osetljive informacije, poput imejl ad
 
 ## <span class="translation-source-anchor" id="synthetic-clicks"></span>Simulirani klikovi
 
-Ovo više ne funkcioniše, ali [**ranije je funkcionisalo**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1)**:**
+Ovo više ne funkcioniše, ali [**ranije jeste**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1):
 
 <figure><img src="../../../../../images/image (29).png" alt=""><figcaption></figcaption></figure>
 

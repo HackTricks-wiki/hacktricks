@@ -82,7 +82,7 @@ Finished in 0.920s.
 
 ### <span class="translation-source-anchor" id="pydictor"></span>[пидиктор](https://github.com/LandGrey/pydictor)
 
-### <span class="translation-source-anchor" id="wordlists"></span>Liste reči
+### <span class="translation-source-anchor" id="wordlists"></span>Rečnici
 
 - [**https://github.com/danielmiessler/SecLists**](https://github.com/danielmiessler/SecLists)
 - [**https://github.com/Dormidera/WordList-Compendium**](https://github.com/Dormidera/WordList-Compendium)
@@ -762,7 +762,7 @@ zip -r file.xls .
 crackpkcs12 -d /usr/share/wordlists/rockyou.txt ./cert.pfx
 ```
 
-## <span class="translation-source-anchor" id="tools"></span>Alati
+## <span class="translation-source-anchor" id="tools"></span>Алати
 
 **Primeri heševa:** [https://openwall.info/wiki/john/sample-hashes](https://openwall.info/wiki/john/sample-hashes)
 
@@ -782,7 +782,7 @@ hash-identifier
 
 ### <span class="translation-source-anchor" id="wordlist-generation-tools"></span>**Alati za generisanje rečnika**
 
-- [**kwprocessor**](https://github.com/hashcat/kwprocessor)**:** Napredni generator nizova pritisaka tastera sa podesivim osnovnim znakovima, rasporedom tastature i putanjama.
+- [**kwprocessor**](https://github.com/hashcat/kwprocessor): Napredni generator nizova pritisaka na tastaturi sa podesivim osnovnim znakovima, rasporedom tastera i putanjama.
 
 ```bash
 kwp64.exe basechars\custom.base keymaps\uk.keymap routes\2-to-10-max-3-direction-changes.route -o D:\Tools\keywalk.txt

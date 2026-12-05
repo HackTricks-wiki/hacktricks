@@ -540,13 +540,13 @@ echo 'cp /bin/bash /tmp/bash; chmod +s /tmp/bash' > /home/user/overwrite.sh
 
 ### <span class="translation-source-anchor" id="cron-using-a-script-with-a-wildcard-wildcard-injection"></span>Cron који користи скрипту са џокер-знаком (инјекција џокер-знака)
 
-Ако скрипта коју извршава root садржи „**\***“ у команди, могли бисте то да искористите за неочекиване радње (попут ескалације привилегија). Пример:
+Ako skriptu izvršava root, a ona unutar komande sadrži „\*“, ovo bi moglo da se iskoristi za izazivanje nepredviđenih posledica (kao što je eskalacija privilegija). Primer:
 
 ```bash
 rsync -a *.sh rsync://host.back/src/rbd #You can create a file called "-e sh myscript.sh" so the script will execute our script
 ```
 
-**Ако џокер-знаку претходи путања као што је** _**/some/path/\***_ **, није рањива (ни** _**./\***_ **није).**
+**Ako ispred džoker znaka stoji putanja kao što je** _**/some/path/\***_ **, nije ranjiva (čak ni** _./\*_ **nije).**
 
 На следећој страници погледајте још трикова за искоришћавање џокер-знакова:
 

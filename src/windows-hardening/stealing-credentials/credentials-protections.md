@@ -190,7 +190,7 @@ Detaljnije informacije potražite u zvaničnoj [dokumentaciji](https://docs.micr
 | Оператори резервне копије        | Оператори резервне копије         | Оператори резервне копије                                                              | Оператори резервне копије             |
 | Издавачи сертификата         |                          |                                                                               |                              |
 | Администратори домена           | Администратори домена            | Администратори домена                                                                 | Администратори домена                |
-| Контролери домена      | Контролери домена       | Контролори домена                                                            | Контролори домена           |
+| Контролори домена      | Контролори домена       | Контролори домена                                                            | Контролори домена           |
 | Администратори предузећа       | Администратори предузећа        | Администратори предузећа                                                             | Администратори предузећа            |
 |                         |                          |                                                                               | Администратори кључева предузећа        |
 |                         |                          |                                                                               | Администратори кључева                   |
@@ -198,7 +198,7 @@ Detaljnije informacije potražite u zvaničnoj [dokumentaciji](https://docs.micr
 | Оператери штампања         | Оператери штампања          | Оператери штампања                                                               | Оператери штампања              |
 |                         |                          | Контролори домена само за читање                                                  | Контролори домена само за читање |
 | Репликатор              | Репликатор               | Репликатор                                                                    | Репликатор                   |
-| Администратори шеме           | Администратори шеме            | Administratori šeme                                                                 | Administratori šeme                |
+| Administratori šeme           | Administratori šeme            | Administratori šeme                                                                 | Administratori šeme                |
 | Operateri servera        | Operateri servera         | Operateri servera                                                              | Operateri servera             |
 
 ## <span class="translation-source-anchor" id="references"></span>Literatura

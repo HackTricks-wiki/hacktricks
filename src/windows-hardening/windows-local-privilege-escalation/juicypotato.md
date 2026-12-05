@@ -21,7 +21,7 @@ _Заслађена верзија алата_ [_RottenPotatoNG_](https://github
 
 ### Сажетак <a href="#summary" id="summary"></a>
 
-[**Из датотеке Readme пројекта JuicyPotato**](https://github.com/ohpe/juicy-potato/blob/master/README.md)**:**<sup>[[1]](#references)</sup>
+[**Iz Readme-a za sočni krompir**](https://github.com/ohpe/juicy-potato/blob/master/README.md):<sup>[[1]](#references)</sup>
 
 [RottenPotatoNG](https://github.com/breenmachine/RottenPotatoNG) и његове [варијанте](https://github.com/decoder-it/lonelypotato) користе ланац подизања привилегија заснован на [`BITS`](<https://msdn.microsoft.com/en-us/library/windows/desktop/bb968799(v=vs.85).aspx>) [сервису](https://github.com/breenmachine/RottenPotatoNG/blob/4eefb0dd89decb9763f2bf52c7a067440a9ec1f0/RottenPotatoEXE/MSFRottenPotato/MSFRottenPotato.cpp#L126) који има MiTM слушач на адреси `127.0.0.1:6666`, под условом да имате привилегију `SeImpersonate` или `SeAssignPrimaryToken`. Током прегледа једне верзије Windows-а открили смо конфигурацију у којој је `BITS` намерно био онемогућен, а порт `6666` заузет.
 
@@ -75,7 +75,7 @@ Optional args:
 
 ### Zaključna razmatranja <a href="#final-thoughts" id="final-thoughts"></a>
 
-[**Iz datoteke Readme za juicy-potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts)**:**<sup>[[1]](#references)</sup>
+[**Iz dokumenta Readme za juicy-potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts):<sup>[[1]](#references)</sup>
 
 Ako korisnik ima privilegiju `SeImpersonate` ili `SeAssignPrimaryToken`, onda ste **SYSTEM**.
 
