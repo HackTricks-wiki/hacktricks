@@ -1024,7 +1024,7 @@ Descifrado de hashes de aplicaciones comunes
 ## <span class="translation-source-anchor" id="references"></span>Referencias
 
 - [1] [Dentro de GoBruteforcer: valores predeterminados de servidor generados por IA, contraseñas débiles y campañas centradas en criptomonedas](https://research.checkpoint.com/2026/inside-gobruteforcer-ai-generated-server-defaults-weak-passwords-and-crypto-focused-campaigns/)
-- [2] [John el Destripador: `office2john.py`](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
+- [2] [Código fuente del conversor `office2john.py` de John the Ripper](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
 - [3] [Hashes de ejemplo de Hashcat y modos de Microsoft Office](https://hashcat.net/wiki/doku.php?id=example_hashes)
 - [4] [Ataque combinatorio de Hashcat](https://hashcat.net/wiki/doku.php?id=combinator_attack)
 - [5] [Planificación patrimonial de credenciales](https://pentestpartners.com/security-blog/estate-planning-of-credentials)
