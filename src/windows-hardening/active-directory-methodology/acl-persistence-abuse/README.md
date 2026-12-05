@@ -323,6 +323,22 @@ Do not assume that synchronizing an account password into a dummy domain reprodu
 
 Correlate changes to `gPCFileSysPath` or `gPLink` with GPO version changes and new Immediate/Scheduled Task XML. Investigate links to unexpected naming contexts, UNC hosts outside the approved DC/SYSVOL set, DNS records redirecting machine-account names, LDAP/CIFS service tickets for unusual machine accounts, and `msDS-SupportedEncryptionTypes` changes that enable RC4.<sup>[[15]](#references)</sup>
 
+### Cross-domain site GPO linking from a child DC
+
+AD site objects live in the forest-wide Configuration naming context, not a domain OU. If you control **SYSTEM on a writable child-domain DC**, you can write a site’s `gPLink` through that DC’s local Configuration replica. A GPO hosted in the child domain can then reach computers in other domains that occupy the site, including a root-domain DC. This does not depend on injecting SIDs across the trust. It is distinct from having a delegated `WriteGPLink` ACE on the site: a child-domain admin token alone is not the required security context.<sup>[[19]](#references)[[20]](#references)</sup>
+
+Identify the target DC’s site with `Get-ADDomainController -Filter * -Server root.example | Select-Object HostName,Site`.<sup>[[23]](#references)</sup> Prepare a child-domain GPO with a **computer-side** action, such as the Immediate Task described [above](#abuse-gpo---new-gpoimmediatetask). GroupPolicyBackdoor can inject a task with a computer-name filter, limiting which hosts in the site run it.<sup>[[20]](#references)[[22]](#references)</sup> Confirm that the target computer has **Read** and **Apply Group Policy** on the child-domain GPO and can reach its GPC/GPT over LDAP and SMB.<sup>[[20]](#references)[[24]](#references)</sup>
+
+From a shell running as SYSTEM **on the child DC**, direct `New-GPLink` at that same DC with `-Server`. Without this override, the cmdlet may contact a different DC, where the child DC’s local SYSTEM SID provides no site-write authority. Specify `-Domain` so the cmdlet resolves the GPO in the child domain.<sup>[[19]](#references)[[21]](#references)</sup>
+
+```powershell
+$siteDN = 'CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=root,DC=example'
+New-GPLink -Name 'Controlled-Child-GPO' -Target $siteDN -Domain child.root.example -Server child-dc.child.root.example
+Get-ADObject -Identity $siteDN -Server child-dc.child.root.example -Properties gPLink | Select-Object -ExpandProperty gPLink
+```
+
+Wait for Configuration-partition replication and policy refresh, then verify the **resultant policy on the target DC**, not only the `gPLink` value. The path fails if the target cannot access the child-domain GPO or is filtered out. For the trust-boundary context, see [forest privilege escalation](../#exploit-writeable-configuration-nc).<sup>[[19]](#references)[[20]](#references)</sup>
+
 ### WriteGPLink + UNC path hijacking (ARP spoofing)
 
 `WriteGPLink` over an OU/domain lets you modify the target container's `gPLink` attribute and **force an existing GPO to apply** without editing the GPO itself. This becomes interesting when the linked GPO already references remote content over **UNC paths** (`\\HOST\share\...`), because authenticated users can read **SYSVOL** and hunt for reusable policies offline.<sup>[[11]](#references)</sup>
@@ -469,3 +485,10 @@ Notes:
 - [16] [Synacktiv GPOddity](https://github.com/synacktiv/GPOddity)
 - [17] [Synacktiv OUned](https://github.com/synacktiv/OUned)
 - [18] [HTB: Hercules — OU movement and inherited ACL abuse](https://0xdf.gitlab.io/2026/09/21/htb-hercules.html)
+- [19] [SID filter as security boundary between domains? (Part 4) - GPO on site attack](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4)
+- [20] [Site Unseen: Enumerating and Attacking Active Directory Sites](https://www.synacktiv.com/en/publications/site-unseen-enumerating-and-attacking-active-directory-sites)
+- [21] [New-GPLink - Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/grouppolicy/new-gplink?view=windowsserver2025-ps)
+- [22] [GroupPolicyBackdoor](https://github.com/synacktiv/GroupPolicyBackdoor)
+- [23] [Get-ADDomainController - Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-addomaincontroller?view=windowsserver2025-ps)
+- [24] [Group Policy scope in Windows - Microsoft Learn](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-scope)
+{{#include ../../../banners/hacktricks-training.md}}

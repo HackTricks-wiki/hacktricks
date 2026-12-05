@@ -885,7 +885,7 @@ Understanding how the Configuration Naming Context (NC) can be exploited is cruc
 
 The Configuration NC's Sites container includes information about all domain-joined computers' sites within the AD forest. By operating with SYSTEM privileges on any DC, attackers can link GPOs to the root DC sites. This action potentially compromises the root domain by manipulating policies applied to these sites.
 
-For in-depth information, one might explore research on [Bypassing SID Filtering](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup>
+For in-depth information, one might explore research on [Bypassing SID Filtering](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup> For a practical site-link workflow from a child DC, see [cross-domain site GPO linking](acl-persistence-abuse/#cross-domain-site-gpo-linking-from-a-child-dc).
 
 **Compromise any gMSA in the forest**
 
@@ -1106,3 +1106,4 @@ If you want to detect common AD tradecraft, **do not rely only on operator-contr
 - [18] [NetExec pre2k module source](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
 - [19] [Microsoft ADSchema - msDS-GroupMSAMembership attribute](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
 - [20] [0xdf - HTB Pirate](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+{{#include ../../banners/hacktricks-training.md}}
