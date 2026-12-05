@@ -563,7 +563,7 @@ set RHOSTS <ip>
 set PASS_FILE /usr/share/metasploit-framework/data/wordlists/passwords.lst
 ```
 
-### Winrm
+### WinRM
 
 ```bash
 crackmapexec winrm <IP> -d <Domain Name> -u usernames.txt -p passwords.txt
@@ -1024,7 +1024,7 @@ Hashes gängiger Anwendungen knacken
 ## <span class="translation-source-anchor" id="references"></span>Quellen
 
 - [1] [Einblicke in GoBruteforcer: KI-generierte Server-Standardeinstellungen, schwache Passwörter und kampagnen mit Schwerpunkt auf Kryptowährungen](https://research.checkpoint.com/2026/inside-gobruteforcer-ai-generated-server-defaults-weak-passwords-and-crypto-focused-campaigns/)
-- [2] [John der Ripper: `office2john.py`](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
+- [2] [Quellcode für den `office2john.py`-Konverter von John the Ripper](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
 - [3] [Hashcat-Beispiel-Hashes und Microsoft-Office-Modi](https://hashcat.net/wiki/doku.php?id=example_hashes)
 - [4] [Hashcat-Kombinationsangriff](https://hashcat.net/wiki/doku.php?id=combinator_attack)
 - [5] [Anmeldeinformationen planen](https://pentestpartners.com/security-blog/estate-planning-of-credentials)
