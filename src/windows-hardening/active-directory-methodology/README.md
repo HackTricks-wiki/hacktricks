@@ -885,7 +885,7 @@ sid-history-injection.md
 
 Kontejner Sites u konfiguracionom NC-u sadrži informacije o lokacijama svih računara pridruženih domenu u AD šumi. Napadači sa SYSTEM privilegijama na bilo kom kontroleru domena mogu da povežu GPO-ove sa lokacijama korenskih kontrolera domena. Ovim postupkom potencijalno se ugrožava korenski domen manipulisanjem smernicama koje se primenjuju na te lokacije.
 
-Za detaljnije informacije možete istražiti rad o [zaobilaženju SID filtriranja](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup>
+За детаљније информације, можете истражити рад о [заобилажењу SID филтрирања](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup> За практичан поступак повезивања локација из контролера домена детета, погледајте [повезивање GPO-а локације између домена](acl-persistence-abuse/#cross-domain-site-gpo-linking-from-a-child-dc).
 
 **Ugrožavanje bilo kog gMSA naloga u šumi**
 
@@ -1105,4 +1105,5 @@ Ako želite da otkrijete uobičajene tehnike napada na AD, **nemojte se oslanjat
 - [17] [Adut u rukavu: osmišljavanje DACL bekdorova za Active Directory](https://specterops.io/assets/resources/an_ace_up_the_sleeve.pdf)
 - [18] [Izvorni kôd modula NetExec pre2k](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
 - [19] [Microsoft ADSchema - atribut msDS-GroupMSAMembership](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
-- [20] [0xdf - HTB Пират](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+- [20] [0xdf - HTB Pirat](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+{{#include ../../banners/hacktricks-training.md}}
