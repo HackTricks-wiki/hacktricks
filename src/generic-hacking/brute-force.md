@@ -1024,7 +1024,7 @@ hashcat --example-hashes | grep -B1 -A2 "NTLM"
 ## <span class="translation-source-anchor" id="references"></span>Źródła
 
 - [1] [Wewnątrz GoBruteforcer: domyślne ustawienia serwerów generowane przez AI, słabe hasła i kampanie ukierunkowane na kryptowaluty](https://research.checkpoint.com/2026/inside-gobruteforcer-ai-generated-server-defaults-weak-passwords-and-crypto-focused-campaigns/)
-- [2] [John Rozpruwacz: `office2john.py`](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
+- [2] [Kod źródłowy konwertera `office2john.py` programu John the Ripper](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
 - [3] [Przykładowe skróty haseł Hashcat i tryby Microsoft Office](https://hashcat.net/wiki/doku.php?id=example_hashes)
 - [4] [Atak kombinacyjny Hashcat](https://hashcat.net/wiki/doku.php?id=combinator_attack)
 - [5] [Planowanie zarządzania poświadczeniami](https://pentestpartners.com/security-blog/estate-planning-of-credentials)

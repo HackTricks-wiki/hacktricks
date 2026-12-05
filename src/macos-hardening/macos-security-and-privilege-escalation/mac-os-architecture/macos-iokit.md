@@ -74,7 +74,7 @@ kextload com.apple.iokit.IOReportFamily
 kextunload com.apple.iokit.IOReportFamily
 ```
 
-## IORegistry
+## <span class="translation-source-anchor" id="ioregistry"></span>Rejestr IO
 
 **IORegistry** to kluczowy element frameworka IOKit w macOS i iOS, pełniący funkcję bazy danych odwzorowującej konfigurację i stan sprzętu systemu. Jest to **hierarchiczny zbiór obiektów reprezentujących cały sprzęt i sterowniki** załadowane w systemie oraz zachodzące między nimi relacje.
 
@@ -86,7 +86,7 @@ ioreg -w 0 #Not cut lines
 ioreg -p <plane> #Check other plane
 ```
 
-Możesz pobrać **`IORegistryExplorer`** z **Xcode Additional Tools** ze strony [**https://developer.apple.com/download/all/**](https://developer.apple.com/download/all/) i przejrzeć **IORegistry w macOS** za pomocą **interfejsu graficznego** .
+Możesz pobrać `IORegistryExplorer` z dodatkowych narzędzi Xcode dostępnych w witrynie [Apple Developer Downloads](https://developer.apple.com/download/all/) i przeglądać rejestr IORegistry systemu macOS za pomocą interfejsu graficznego.
 
 <figure><img src="../../../images/image (1167).png" alt="" width="563"><figcaption></figcaption></figure>
 
