@@ -885,7 +885,7 @@ Ni muhimu kuelewa jinsi Configuration Naming Context (NC) inavyoweza kutumiwa vi
 
 Kontena la Sites katika Configuration NC lina taarifa kuhusu tovuti za kompyuta zote zilizojiunga na kikoa ndani ya msitu wa AD. Kwa kutumia haki za SYSTEM kwenye DC yoyote, washambuliaji wanaweza kuunganisha GPO na tovuti za DC za mzizi. Kitendo hiki kinaweza kuhatarisha kikoa cha mzizi kwa kurekebisha sera zinazotumika kwenye tovuti hizi.
 
-Kwa maelezo ya kina, unaweza kuchunguza utafiti kuhusu [Kukwepa Uchujaji wa SID](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup>
+Kwa maelezo ya kina, mtu anaweza kuchunguza utafiti kuhusu [Kukwepa Uchujaji wa SID](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4).<sup>[[12]](#references)</sup> Kwa utaratibu wa vitendo wa kuunganisha tovuti kutoka kwa DC mtoto, tazama [kuunganisha GPO ya tovuti katika vikoa tofauti](acl-persistence-abuse/#cross-domain-site-gpo-linking-from-a-child-dc).
 
 **Hatarisha gMSA yoyote katika msitu**
 
@@ -1105,4 +1105,5 @@ Ikiwa unataka kugundua mbinu za kawaida za AD, **usitegemee tu vielelezo vinavyo
 - [17] [ACE Iliyofichwa: Kubuni Milango ya Nyuma ya DACL za Active Directory](https://specterops.io/assets/resources/an_ace_up_the_sleeve.pdf)
 - [18] [Msimbo chanzo wa moduli ya NetExec pre2k](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
 - [19] [Microsoft ADSchema - Sifa ya msDS-GroupMSAMembership](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
-- [20] [0xdf - HTB Mharamia](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+- [20] [0xdf - HTB Mporaji](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+{{#include ../../banners/hacktricks-training.md}}
