@@ -6,7 +6,7 @@ If you have questions about any of these shells, you can check them with [explai
 
 ## Full TTY
 
-**Once you get a reverse shell**[ **read this page to obtain a full TTY**](full-ttys.md)**.**
+**Once you get a reverse shell**[ **read this page to obtain a full TTY**](full-ttys.md).
 
 The baseline reverse-shell payloads collected below are also documented in the HighOn.Coffee and PayloadsAllTheThings cheat sheets; verify interpreter and utility availability on the target before selecting one.<sup>[[1]](#references)[[4]](#references)</sup>
 
