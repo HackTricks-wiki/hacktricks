@@ -866,7 +866,7 @@
     "src/windows-hardening/stealing-credentials/credentials-mimikatz.md": "5b776d0588ed6661eb59babceb74a964800abeb2",
     "src/windows-hardening/stealing-credentials/credentials-protections.md": "814e76e396683bb242b0b598051a2f2fa463e29a",
     "src/windows-hardening/stealing-credentials/wts-impersonator.md": "9cc7c580de99dd0e3f0c18942337bf3fa1ffab3f",
-    "src/windows-hardening/windows-local-privilege-escalation/README.md": "f0f58a00c7974081ee3c9993be47828a851712df",
+    "src/windows-hardening/windows-local-privilege-escalation/README.md": "523721b8be3da7ab32a481e9b98ba18874f019a4",
     "src/windows-hardening/windows-local-privilege-escalation/abusing-auto-updaters-and-ipc.md": "04a65a320388f0d5221a79a25fe79409dab44750",
     "src/windows-hardening/windows-local-privilege-escalation/access-tokens.md": "f3ea9284e85e60d2d1e132dc799009a674d56b29",
     "src/windows-hardening/windows-local-privilege-escalation/acls-dacls-sacls-aces.md": "8010775805c16f6a500fcc80566232d7676168e4",

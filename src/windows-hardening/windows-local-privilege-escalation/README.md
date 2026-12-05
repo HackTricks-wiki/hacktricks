@@ -413,7 +413,7 @@ Windows **डोमेन** परिवेशों में विशिष�
 
 हमले के प्रवाह के बारे में अधिक जानकारी के लिए देखें [https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/](https://research.nccgroup.com/2019/08/20/kerberos-resource-based-constrained-delegation-when-an-image-change-leads-to-a-privilege-escalation/)<sup>[[36]](#references)</sup>
 
-## हमेशा इंस्टॉल किया गया
+## <span class="translation-source-anchor" id="हमेशा-इंसटॉल-किया-गया"></span>AlwaysInstallElevated
 
 **यदि** ये 2 रजिस्टर **सक्षम** हैं (मान **0x1** है), तो किसी भी विशेषाधिकार वाले उपयोगकर्ता **इंस्टॉल** कर सकते हैं (निष्पादित) `*.msi` फ़ाइलों को NT AUTHORITY\\**SYSTEM** के रूप में।
 
@@ -643,7 +643,7 @@ for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executabl
 )
 ```
 
-**प्रक्रियाओं की बाइनरी फ़ाइलों वाले फ़ोल्डरों की अनुमतियाँ जाँचना (**[**DLL हाइजैकिंग**](dll-hijacking/index.html)**)**
+**प्रक्रियाओं की बाइनरी फ़ाइलों वाले फ़ोल्डरों की अनुमतियों की जाँच करना (**[**DLL Hijacking**](dll-hijacking/index.html))
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v
@@ -817,7 +817,7 @@ net stop [service name] && net start [service name]
 
 यदि कोई सेवा **`LocalSystem`**, **`LocalService`**, **`NetworkService`** या किसी विशेषाधिकार-प्राप्त डोमेन खाते के रूप में चलती है, लेकिन **कम विशेषाधिकार वाले उपयोगकर्ता सेवा EXE या उसके पैरेंट फ़ोल्डर में बदलाव कर सकते हैं**, तो अक्सर **बाइनरी को बदलकर और सेवा को रीस्टार्ट करके** सेवा पर नियंत्रण पाया जा सकता है।
 
-**जाँचें कि क्या आप सेवा द्वारा चलाए जाने वाले बाइनरी में बदलाव कर सकते हैं** या उस फ़ोल्डर पर **लिखने की अनुमति रखते हैं** जहाँ बाइनरी मौजूद है ([**DLL Hijacking**](dll-hijacking/index.html))**।**\
+**जाँचें कि क्या आप किसी सेवा द्वारा निष्पादित बाइनरी को संशोधित कर सकते हैं** या उस फ़ोल्डर पर आपके पास **लिखने की अनुमतियाँ** हैं जहाँ बाइनरी स्थित है ([**DLL हाइजैकिंग**](dll-hijacking/index.html))।\
 आप **wmic** (system32 में नहीं) का उपयोग करके सेवा द्वारा चलाए जाने वाले सभी बाइनरी की जानकारी प्राप्त कर सकते हैं और **icacls** से अपनी अनुमतियाँ जाँच सकते हैं:
 
 ```bash
@@ -1619,8 +1619,8 @@ function Get-ApplicationHost {
 
 ### SCClient / SCCM
 
-जाँचें कि `C:\Windows\CCM\SCClient.exe` मौजूद है या नहीं।\
-इंस्टॉलर **SYSTEM विशेषाधिकारों के साथ चलाए जाते हैं**, कई में **DLL साइडलोडिंग की कमज़ोरियाँ हैं (जानकारी यहाँ से** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**)।**
+जाँचें कि `C:\Windows\CCM\SCClient.exe` मौजूद है।\
+इंस्टॉलर **SYSTEM विशेषाधिकारों के साथ**चलाए जाते हैं, और उनमें से कई **DLL साइडलोडिंग के प्रति संवेदनशील हैं (जानकारी** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc) से)।
 
 ```bash
 $result = Get-WmiObject -Namespace "root\ccm\clientSDK" -Class CCM_Application -Property * | select Name,SoftwareVersion
@@ -2554,20 +2554,20 @@ sc start newservicename
 > [!TIP]
 > सेवा बाइनरी बनाते समय सुनिश्चित करें कि वह एक मान्य सेवा हो या बाइनरी आवश्यक कार्रवाइयाँ तेज़ी से करे, क्योंकि यदि वह मान्य सेवा नहीं है तो 20 सेकंड में उसे समाप्त कर दिया जाएगा।
 
-### <span class="translation-source-anchor" id="alwaysinstallelevated-1"></span>AlwaysInstallElevated
+### AlwaysInstallElevated
 
 High Integrity प्रक्रिया से आप **AlwaysInstallElevated रजिस्ट्री प्रविष्टियाँ सक्षम** करने और _**.msi**_ रैपर का उपयोग करके रिवर्स शेल **इंस्टॉल** करने की कोशिश कर सकते हैं।\
 [इसमें शामिल रजिस्ट्री कुंजियों और _.msi_ पैकेज इंस्टॉल करने के तरीके के बारे में अधिक जानकारी यहाँ उपलब्ध है।](#alwaysinstallelevated)
 
 ### <span class="translation-source-anchor" id="high--seimpersonate-privilege-to-system"></span>High + SeImpersonate विशेषाधिकार से System तक
 
-**आप** [**कोड यहाँ पा सकते हैं**](seimpersonate-from-high-to-system.md)**।**
+**आप** [**यहाँ कोड ढूँढ़ सकते हैं**](seimpersonate-from-high-to-system.md)।
 
 ### <span class="translation-source-anchor" id="from-sedebug--seimpersonate-to-full-token-privileges"></span>SeDebug + SeImpersonate से पूर्ण टोकन विशेषाधिकारों तक
 
 यदि आपके पास ये टोकन विशेषाधिकार हैं (संभवतः आपको ये पहले से ही High Integrity प्रक्रिया में मिलेंगे), तो SeDebug विशेषाधिकार के साथ आप **लगभग किसी भी प्रक्रिया को खोल** पाएँगे (संरक्षित प्रक्रियाओं को छोड़कर), प्रक्रिया का **टोकन कॉपी** कर पाएँगे और उस टोकन के साथ **कोई भी प्रक्रिया बना** पाएँगे।\
 इस तकनीक का उपयोग करते समय आम तौर पर **सभी टोकन विशेषाधिकारों के साथ SYSTEM के रूप में चल रही कोई प्रक्रिया चुनी जाती है** (_हाँ, आपको SYSTEM प्रक्रियाएँ ऐसी भी मिल सकती हैं जिनके पास सभी टोकन विशेषाधिकार नहीं होते_)।\
-**आप पा सकते हैं** [**यहाँ प्रस्तावित तकनीक को निष्पादित करने वाले कोड का एक उदाहरण**](sedebug-+-seimpersonate-copy-token.md)**।**
+**आप** [**प्रस्तावित तकनीक को निष्पादित करने वाले कोड का एक उदाहरण यहाँ देख सकते हैं**](sedebug-+-seimpersonate-copy-token.md)।
 
 ### <span class="translation-source-anchor" id="named-pipes"></span>**नामित पाइप**
 
@@ -2578,7 +2578,7 @@ High Integrity प्रक्रिया से आप **AlwaysInstallElevated
 ### <span class="translation-source-anchor" id="dll-hijacking"></span>DLL हाइजैकिंग
 
 यदि आप **किसी DLL को हाइजैक** करने में सफल होते हैं, जिसे **प्रोसेस** **लोड** कर रहा है और जो **SYSTEM** के रूप में चल रहा है, तो आप उन अनुमतियों के साथ मनमाना कोड चला सकेंगे। इसलिए DLL हाइजैकिंग इस तरह के विशेषाधिकार-वृद्धि के लिए भी उपयोगी है। इसके अलावा, इसे **उच्च इंटिग्रिटी वाली प्रोसेस से करना कहीं अधिक आसान** है, क्योंकि उसे DLL लोड करने के लिए उपयोग किए जाने वाले फ़ोल्डरों पर **लिखने की अनुमति** होगी।\
-**आप** [**DLL हाइजैकिंग के बारे में यहाँ और जान सकते हैं**](dll-hijacking/index.html)**।**
+**आप** [**DLL हाइजैकिंग के बारे में यहाँ और जान सकते हैं**](dll-hijacking/index.html)।
 
 ### <span class="translation-source-anchor" id="from-administrator-or-network-service-to-system"></span>**Administrator या Network Service से System तक**
 
@@ -2602,7 +2602,7 @@ High Integrity प्रक्रिया से आप **AlwaysInstallElevated
 
 [**PrivescCheck**](https://github.com/itm4n/PrivescCheck)\
 [**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- गलत कॉन्फ़िगरेशन और संवेदनशील फ़ाइलें जाँचें (**[**यहाँ देखें**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**)। पता लगाया गया।**\
-[**JAWS**](https://github.com/411Hall/JAWS) **-- कुछ संभावित गलत कॉन्फ़िगरेशन जाँचें और जानकारी एकत्र करें (**[**यहाँ देखें**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**)।**\
+[**JAWS**](https://github.com/411Hall/JAWS) **-- कुछ संभावित गलत कॉन्फ़िगरेशन की जाँच करें और जानकारी इकट्ठा करें (**[**यहाँ जाँचें**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md))।\
 [**privesc** ](https://github.com/enjoiz/Privesc)**-- गलत कॉन्फ़िगरेशन जाँचें**\
 [**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- PuTTY, WinSCP, SuperPuTTY, FileZilla और RDP के सहेजे गए सत्रों की जानकारी निकालता है। स्थानीय सिस्टम पर -Thorough का उपयोग करें।**\
 [**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- Credential Manager से क्रेडेंशियल निकालता है। पता लगाया गया।**\
@@ -2615,7 +2615,7 @@ High Integrity प्रक्रिया से आप **AlwaysInstallElevated
 **Exe**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- ज्ञात विशेषाधिकार-वृद्धि कमजोरियों को खोजता है (VisualStudio का उपयोग करके संकलित करना होगा) ([**पहले से संकलित**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
-[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- गलत कॉन्फ़िगरेशन खोजने के लिए होस्ट की गणना करता है (विशेषाधिकार-वृद्धि की बजाय जानकारी जुटाने का अधिक टूल) (संकलित करना होगा) **(**[**पहले से संकलित**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
+[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- गलत कॉन्फ़िगरेशन खोजने के लिए होस्ट की जाँच करता है (विशेषाधिकार बढ़ाने वाले टूल से ज़्यादा जानकारी इकट्ठा करने का टूल) (इसे कंपाइल करना ज़रूरी है) ([**पहले से कंपाइल किया हुआ**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt))\
 [**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- कई सॉफ़्टवेयर से क्रेडेंशियल निकालता है (GitHub पर पहले से संकलित exe)**\
 [**SharpUP**](https://github.com/GhostPack/SharpUp) **-- PowerUp का C# पोर्ट**\
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- गलत कॉन्फ़िगरेशन की जाँच करें (GitHub पर पहले से संकलित executable)। Win10 में यह ठीक से काम नहीं करता। इसकी अनुशंसा नहीं की जाती।\
