@@ -113,6 +113,12 @@ def files(matchobj):
     href =  matchobj.groups(0)[0].strip()
     title = ""
 
+    # Prevent path traversal: href must be a plain filename confined to src/files,
+    # not an absolute path or contain any directory traversal segments.
+    if not href or os.path.basename(href) != href or href in (".", ".."):
+        logger.error(f'Rejected path traversal attempt in file reference: {href}')
+        raise ValueError(f'Invalid file reference: {href}')
+
     try:
         for root, dirs, files in os.walk(os.getcwd()+'/src/files'):
             logger.debug(root)
