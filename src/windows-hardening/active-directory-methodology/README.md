@@ -885,7 +885,7 @@ Configuration Naming Context(NC)를 어떻게 악용할 수 있는지 이해하�
 
 Configuration NC의 Sites 컨테이너에는 AD 포리스트 내 도메인에 가입된 모든 컴퓨터의 사이트 정보가 포함됩니다. 공격자는 모든 DC에서 SYSTEM 권한으로 작업하여 GPO를 루트 DC 사이트에 연결할 수 있습니다. 이 작업을 통해 해당 사이트에 적용되는 정책을 조작하여 루트 도메인을 침해할 가능성이 있습니다.
 
-자세한 내용은 [SID 필터링 우회](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4) 연구 자료를 참조하세요.<sup>[[12]](#references)</sup>
+자세한 내용은 [SID 필터링 우회](https://itm8.com/articles/sid-filter-as-security-boundary-between-domains-part-4)에 관한 연구를 살펴볼 수 있습니다.<sup>[[12]](#references)</sup> 자식 DC에서 사이트 링크를 설정하는 실용적인 방법은 [도메인 간 사이트 GPO 연결](acl-persistence-abuse/#cross-domain-site-gpo-linking-from-a-child-dc)을 참조하세요.
 
 **포리스트의 모든 gMSA 침해**
 
@@ -1106,3 +1106,4 @@ ldap-signing-and-channel-binding.md
 - [18] [NetExec pre2k 모듈 소스](https://github.com/Pennyw0rth/NetExec/blob/main/nxc/modules/pre2k.py)
 - [19] [Microsoft ADSchema - msDS-GroupMSAMembership 특성](https://learn.microsoft.com/en-us/windows/win32/adschema/a-msds-groupmsamembership)
 - [20] [0xdf - HTB 해적](https://0xdf.gitlab.io/2026/09/05/htb-pirate.html)
+{{#include ../../banners/hacktricks-training.md}}
