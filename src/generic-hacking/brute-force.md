@@ -1024,7 +1024,7 @@ Craquer les hachages d’applications courantes
 ## <span class="translation-source-anchor" id="references"></span>Références
 
 - [1] [Dans les coulisses de GoBruteforcer : paramètres de serveur générés par l’IA, mots de passe faibles et campagnes axées sur la cryptographie](https://research.checkpoint.com/2026/inside-gobruteforcer-ai-generated-server-defaults-weak-passwords-and-crypto-focused-campaigns/)
-- [2] [John the Ripper : `office2john.py`](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
+- [2] [Code source du convertisseur `office2john.py` de John the Ripper](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
 - [3] [Exemples de hachages Hashcat et modes Microsoft Office](https://hashcat.net/wiki/doku.php?id=example_hashes)
 - [4] [Attaque par combinaison de Hashcat](https://hashcat.net/wiki/doku.php?id=combinator_attack)
 - [5] [Gestion prévisionnelle des identifiants](https://pentestpartners.com/security-blog/estate-planning-of-credentials)
