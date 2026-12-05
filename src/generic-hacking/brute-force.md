@@ -1024,7 +1024,7 @@ hashcat --example-hashes | grep -B1 -A2 "NTLM"
 ## <span class="translation-source-anchor" id="references"></span>参考资料
 
 - [1] [GoBruteforcer 内幕：AI 生成的服务器默认配置、弱密码与以加密货币为重点的活动](https://research.checkpoint.com/2026/inside-gobruteforcer-ai-generated-server-defaults-weak-passwords-and-crypto-focused-campaigns/)
-- [2] [John the Ripper：`office2john.py`](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
+- [2] [John the Ripper `office2john.py` 转换器的源代码](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
 - [3] [Hashcat 示例哈希与 Microsoft Office 模式](https://hashcat.net/wiki/doku.php?id=example_hashes)
 - [4] [Hashcat 组合攻击](https://hashcat.net/wiki/doku.php?id=combinator_attack)
 - [5] [凭据规划](https://pentestpartners.com/security-blog/estate-planning-of-credentials)
