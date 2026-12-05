@@ -263,14 +263,14 @@ Segmenti za kawaida zinazopakiwa na amri hii:
 
 - **`__PAGEZERO`:** Huelekeza kernel **kuweka kwenye ramani** **anwani sufuri** ili **isiweze kusomwa, kuandikiwa au kutekelezwa**. Vigezo vya maxprot na minprot katika muundo vimewekwa kuwa sifuri kuashiria kwamba **hakuna ruhusa za kusoma-kuandika-kutekeleza kwenye ukurasa huu**.
   - Ugawaji huu ni muhimu ili **kupunguza udhaifu wa kufikia kupitia kielekezi cha NULL**. Hii ni kwa sababu XNU hutekeleza ukurasa sifuri usiobadilika, unaohakikisha kwamba ukurasa wa kwanza tu wa kumbukumbu hauwezi kufikiwa (isipokuwa katika i386). Faili ya mfumo inayotekelezeka inaweza kutimiza mahitaji haya kwa kuunda \_\_PAGEZERO ndogo (kwa kutumia `-pagezero_size`) kufunika 4k za kwanza na kufanya sehemu iliyobaki ya kumbukumbu ya biti 32 ipatikane katika hali za mtumiaji na kernel.
-- **`__TEXT`**: Ina **msimbo** **unaotekelezeka** wenye ruhusa za **kusoma** na **kutekeleza** (hakuna ruhusa ya kuandika). Sehemu za kawaida za segmenti hii:
+- **`__TEXT`**: Ina msimbo **unaoweza kutekelezwa** **** wenye ruhusa za **kusoma** na **kutekeleza** (hakuna ruhusa ya kuandika). Sehemu za kawaida za segmenti hii:
   - `__text`: Msimbo wa binary uliokusanywa
   - `__const`: Data zisizobadilika (za kusoma tu)
   - `__[c/u/os_log]string`: Mifuatano isiyobadilika ya C, Unicode au kumbukumbu za os
   - `__stubs` na `__stubs_helper`: Hutumika wakati wa mchakato wa kupakia maktaba inayobadilika
   - `__unwind_info`: Data ya kuondoa fremu za stack.
   - Kumbuka kwamba maudhui haya yote yametiwa sahihi lakini pia yamewekewa alama ya kutekelezeka (jambo linalotoa chaguo zaidi za kutumia vibaya sehemu ambazo hazihitaji ruhusa hii, kama vile sehemu maalumu za mifuatano).
-- **`__DATA`**: Ina data ambazo **zinaweza kusomwa** na **kuandikwa** (haziwezi kutekelezwa).
+- **`__DATA`**: Ina data inayoweza **kusomwa** na **kuandikwa** (haiwezi kutekelezwa).
   - `__got:` Jedwali la Global Offset
   - `__nl_symbol_ptr`: Kielekezi cha alama kisicho cha uvivu (hufungwa wakati wa kupakia)
   - `__la_symbol_ptr`: Kielekezi cha alama cha uvivu (hufungwa kinapotumiwa)

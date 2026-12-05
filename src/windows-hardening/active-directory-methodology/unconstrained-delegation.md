@@ -32,7 +32,7 @@ Rubeus.exe dump
 Rubeus.exe monitor /interval:10 [/filteruser:<username>] #Check every 10s for new TGTs
 ```
 
-Pakia tiketi ya Msimamizi (au mtumiaji lengwa) kwenye kumbukumbu ukitumia **Mimikatz** au **Rubeus kwa ajili ya** [**Pass the Ticket**](pass-the-ticket.md).\
+Pakia tiketi ya Administrator (au mtumiaji mwathiriwa) kwenye kumbukumbu kwa kutumia **Mimikatz** au **Rubeus kwa** [**Kupitisha Tiketi**](pass-the-ticket.md).\
 Maelezo zaidi: [https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/](https://www.harmj0y.net/blog/activedirectory/s4u2pwnage/)<sup>[[2]](#references)</sup>\
 [**Maelezo zaidi kuhusu ukabidhi usio na kikomo kwenye ired.team.**](https://ired.team/offensive-security-experiments/active-directory-kerberos-abuse/domain-compromise-via-unrestricted-kerberos-delegation)<sup>[[2]](#references)[[3]](#references)</sup>
 

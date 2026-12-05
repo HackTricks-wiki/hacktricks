@@ -180,7 +180,7 @@ Ulinzi huu huwashwa mara tu mtumiaji ambaye ni mwanachama wa **kikundi cha Watum
 
 Kwa maelezo zaidi, rejelea [nyaraka rasmi](https://docs.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group).<sup>[[10]](#references)</sup>
 
-**Jedwali kutoka** [**kwenye nyaraka**](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory).<sup>[[11]](#references)</sup>
+**Jedwali kutoka** [**hati**](https://docs.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory).<sup>[[11]](#references)</sup>
 
 | Windows Server 2003, toleo lililotolewa kwa utengenezaji (RTM) | Windows Server 2003 SP1 na matoleo mapya zaidi | `Windows Server 2012`<br>`Windows Server 2008 R2`<br>`Windows Server 2008` | Windows Server 2016          |
 | ----------------------- | ------------------------ | ----------------------------------------------------------------------------- | ---------------------------- |

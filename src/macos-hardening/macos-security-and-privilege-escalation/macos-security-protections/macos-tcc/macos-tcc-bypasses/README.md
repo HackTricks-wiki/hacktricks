@@ -474,7 +474,7 @@ mkdir /tmp/snap
 ls /tmp/snap/Users/admin_user # This will work
 ```
 
-Maelezo ya kina zaidi yanaweza [**kupatikana kwenye ripoti ya awali**](https://theevilbit.github.io/posts/cve_2020_9771/).<sup>[[20]](#references)</sup>
+Maelezo ya kina zaidi yanaweza [**kupatikana katika ripoti ya awali**](https://theevilbit.github.io/posts/cve_2020_9771/).<sup>[[20]](#references)</sup>
 
 ### <span class="translation-source-anchor" id="cve-2021-1784--cve-2021-30808---mount-over-tcc-file"></span>CVE-2021-1784 & CVE-2021-30808 - Kupachika juu ya faili ya TCC
 
@@ -546,7 +546,7 @@ Mara kadhaa, faili huhifadhi taarifa nyeti kama vile barua pepe, nambari za simu
 
 ## <span class="translation-source-anchor" id="synthetic-clicks"></span>Mibofyo Bandia
 
-Hii haifanyi kazi tena, lakini [**ilifanya kazi zamani**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1)**:**
+Hii haifanyi kazi tena, lakini [**ilifanya kazi zamani**](https://twitter.com/noarfromspace/status/639125916233416704/photo/1):
 
 <figure><img src="../../../../../images/image (29).png" alt=""><figcaption></figcaption></figure>
 

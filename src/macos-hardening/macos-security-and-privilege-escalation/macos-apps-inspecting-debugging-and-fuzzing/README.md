@@ -383,7 +383,7 @@ Ili kuingiliana na kdebug kwa kutumia kiteja maalum, kwa kawaida hatua ni hizi:
 - Soma bafa kwa kuita KERN_KDREADTR
 - Ili kuoanisha kila nyuzi na mchakato wake, ita KERN_KDTHRMAP.
 
-Ili kupata maelezo haya, unaweza kutumia zana ya Apple **`trace`** au zana maalum [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html).
+Ili kupata maelezo haya, inawezekana kutumia zana ya Apple **`trace`** au zana maalum [kDebugView (kdv)](https://newosxbook.com/tools/kdv.html).
 
 **Kumbuka kuwa Kdebug inapatikana kwa mteja mmoja tu kwa wakati mmoja.** Kwa hiyo, zana moja tu inayotumia k-debug inaweza kuendeshwa kwa wakati mmoja.
 

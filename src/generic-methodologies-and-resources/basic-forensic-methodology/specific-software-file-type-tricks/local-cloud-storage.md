@@ -65,7 +65,7 @@ Mbali na taarifa hiyo, ili kusimbua hifadhidata bado unahitaji:<sup>[[2]](#refer
 - **Vifunguo vikuu vya DPAPI**: Vinavyoweza kupatikana katika `\Users\<username>\AppData\Roaming\Microsoft\Protect`
 - **Jina la mtumiaji** na **nenosiri** la mtumiaji wa Windows
 
-Kisha unaweza kutumia zana ya [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html)**:**
+Kisha unaweza kutumia zana ya [**DataProtectionDecryptor**](https://nirsoft.net/utils/dpapi_data_decryptor.html):
 
 ![Google Drive - Dropbox: Kisha unaweza kutumia zana ya DataProtectionDecryptor](<../../../images/image (443).png>)
 

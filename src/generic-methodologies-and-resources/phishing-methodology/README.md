@@ -4,7 +4,7 @@
 
 ## <span class="translation-source-anchor" id="methodology"></span>Mbinu
 
-1. Fanya utafiti kuhusu mlengwa
+1. Fanya upelelezi kuhusu mwathiriwa
    1. Chagua **kikoa cha mlengwa**.
    2. Fanya uchunguzi wa msingi wa wavuti kwa **kutafuta kurasa za kuingia** zinazotumiwa na mlengwa na **amua** ni ipi utakayo **iga**.
    3. Tumia **OSINT** kupata **barua pepe**.
@@ -433,7 +433,7 @@ phishing-documents.md
 
 Shambulio lililotangulia ni la werevu sana kwa kuwa unajifanya kuwa tovuti halisi na kukusanya maelezo yaliyoingizwa na mtumiaji. Kwa bahati mbaya, ikiwa mtumiaji hajaingiza nenosiri sahihi au ikiwa programu uliyoiga imesanidiwa kutumia 2FA, **maelezo haya hayatakuwezesha kujifanya mtumiaji aliyedanganywa**.
 
-Hapa ndipo zana kama vile [**evilginx2**](https://github.com/kgretzky/evilginx2)**,** [**CredSniper**](https://github.com/ustayready/CredSniper) na [**muraena**](https://github.com/muraenateam/muraena) zinafaa. Zana hii itakuwezesha kufanya shambulio linalofanana na MitM. Kimsingi, shambulio hilo hufanya kazi kwa njia ifuatayo:
+Hapa ndipo zana kama vile [**evilginx2**](https://github.com/kgretzky/evilginx2), [**CredSniper**](https://github.com/ustayready/CredSniper) na [**muraena**](https://github.com/muraenateam/muraena) zinafaa. Zana hii itakuwezesha kufanya shambulio linalofanana na MitM. Kimsingi, shambulio hilo hufanya kazi kwa njia ifuatayo:
 
 1. Unajifanya kuwa fomu ya **kuingia** ya ukurasa halisi.
 2. Mtumiaji **hutuma** **kitambulisho chake** kwenye ukurasa wako bandia, kisha zana hutuma kitambulisho hicho kwenye ukurasa halisi wa wavuti, **ikiangalia kama kitambulisho hicho kinafanya kazi**.

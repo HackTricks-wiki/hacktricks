@@ -2,7 +2,7 @@
 
 {{#include ../banners/hacktricks-training.md}}
 
-**Ukurasa huu uliandikwa awali na** [**@m2rc_p**](https://twitter.com/m2rc_p)**!**
+**Ukurasa huu uliandikwa awali na** [**@m2rc_p**](https://twitter.com/m2rc_p)!
 
 ## <span class="translation-source-anchor" id="stop-defender"></span>Kusimamisha Defender
 
@@ -486,11 +486,11 @@ autotok.sh Confused.exe  # wrapper that performs the 3 steps above sequentially
 - [**Obfuscator-LLVM**](https://github.com/obfuscator-llvm/obfuscator): Lengo la mradi huu ni kutoa tawi la chanzo-wazi la mkusanyiko wa zana za LLVM [LLVM](http://www.llvm.org/) linaloweza kuimarisha usalama wa programu kupitia [ufichaji wa msimbo](<http://en.wikipedia.org/wiki/Obfuscation_(software)>) na ulinzi dhidi ya kuchezea.
 - [**ADVobfuscator**](https://github.com/andrivet/ADVobfuscator): ADVobfuscator inaonyesha jinsi ya kutumia lugha ya `C++11/14` kuzalisha msimbo uliofichwa wakati wa ukompilishaji, bila kutumia zana yoyote ya nje wala kurekebisha kikompilishaji.
 - [**obfy**](https://github.com/fritzone/obfy): Huongeza safu ya utendaji uliofichwa inayozalishwa na mfumo wa metaprogramming wa templeti za C++, jambo litakalofanya maisha ya mtu anayetaka kuvunja programu kuwa magumu kidogo.
-- [**Alcatraz**](https://github.com/weak1337/Alcatraz)**:** Alcatraz ni kifichaji faili binary za x64 kinachoweza kuficha aina mbalimbali za faili za PE, zikiwemo: .exe, .dll, .sys
+- [**Alcatraz**](https://github.com/weak1337/Alcatraz): Alcatraz ni kificha-msimbo cha binary cha x64 kinachoweza kuficha faili mbalimbali za PE, zikiwemo: .exe, .dll, .sys
 - [**metame**](https://github.com/a0rtega/metame): Metame ni injini rahisi ya msimbo wa kimetamofia kwa faili za utekelezaji za aina yoyote.
 - [**ropfuscator**](https://github.com/ropfuscator/ropfuscator): ROPfuscator ni mfumo wa ufichaji wa msimbo wa kina kwa lugha zinazotumia LLVM, unaotumia ROP (programming inayolenga kurudi). ROPfuscator huficha programu katika kiwango cha msimbo wa assembly kwa kubadilisha maagizo ya kawaida kuwa minyororo ya ROP, na hivyo kuzuia dhana yetu ya kawaida ya mtiririko wa udhibiti.
 - [**Nimcrypt**](https://github.com/icyguider/nimcrypt): Nimcrypt ni kifichaji cha PE ya .NET kilichoandikwa kwa Nim
-- [**inceptor**](https://github.com/klezVirus/inceptor)**:** Inceptor inaweza kubadilisha EXE/DLL zilizopo kuwa shellcode na kisha kuzipakia
+- [**inceptor**](https://github.com/klezVirus/inceptor): Inceptor inaweza kubadilisha EXE/DLL zilizopo kuwa shellcode na kisha kuzit加载
 
 ### <span class="translation-source-anchor" id="llvm-compiler-assisted-per-function-self-masking"></span>Ujifichaji binafsi wa kila kitendakazi unaosaidiwa na kikompilishaji cha LLVM
 

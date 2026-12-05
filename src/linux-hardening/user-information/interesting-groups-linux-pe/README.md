@@ -18,7 +18,7 @@
 
 Hii inamaanisha kuwa mtumiaji yeyote anayelingana na mojawapo ya maingizo hayo anaweza kutekeleza amri yoyote kama mtumiaji mwingine yeyote lengwa kupitia `sudo` (kwa kuzingatia masharti mengine ya sera).<sup>[[3]](#references)</sup>
 
-Ikiwa ndivyo, ili **kupata haki za root, unaweza kutekeleza tu**:
+Ikiwa ndivyo, ili **upate ruhusa za root, tekeleza tu**:
 
 ```
 sudo su
@@ -279,7 +279,7 @@ Mwishowe, ikiwa hupendi mapendekezo yoyote ya awali, au hayafanyi kazi kwa sabab
 ../../containers-namespaces/container-security/
 {{#endref}}
 
-Ikiwa una ruhusa za kuandika kwenye soketi ya Docker, soma [**chapisho hili kuhusu jinsi ya kuongeza upendeleo kwa kutumia vibaya soketi ya Docker**](../../linux-basics/linux-privilege-escalation/index.html#writable-docker-socket).
+Ikiwa una ruhusa za kuandika kwenye soketi ya docker, soma [**chapisho hili kuhusu jinsi ya kuongeza mapendeleo kwa kutumia vibaya soketi ya docker**](../../linux-basics/linux-privilege-escalation/index.html#writable-docker-socket).
 
 {{#ref}}
 https://github.com/KrustyHack/docker-privilege-escalation

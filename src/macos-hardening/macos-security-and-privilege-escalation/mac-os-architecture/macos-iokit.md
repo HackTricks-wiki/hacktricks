@@ -4,15 +4,15 @@
 
 ## <span class="translation-source-anchor" id="basic-information"></span>Taarifa za Msingi
 
-I/O Kit ni **mfumo wa viendeshi vya vifaa** ulio wazi, unaolenga vitu, ndani ya kernel ya XNU, unaoshughulikia **viendeshi vya vifaa vinavyopakiwa kwa nguvu**. Huruhusu msimbo wa moduli kuongezwa kwenye kernel wakati wowote, na hivyo kusaidia aina mbalimbali za vifaa.
+I/O Kit ni mfumo huria wa **madereva ya vifaa** unaozingatia vitu katika kernel ya XNU, unaoshughulikia **madereva ya vifaa yanayopakiwa kwa nguvu**. Huruhusu msimbo wa moduli kuongezwa kwenye kernel papo hapo, na kusaidia maunzi mbalimbali.
 
-Viendeshi vya IOKit kimsingi **husafirisha vitendaji kutoka kwenye kernel**. **Aina** za vigezo vya vitendaji hivi **zimefafanuliwa mapema** na huthibitishwa. Zaidi ya hayo, kama ilivyo kwa XPC, IOKit ni safu nyingine tu **juu ya ujumbe wa Mach**.
+Madereva ya IOKit kwa kawaida **hutoa vitendaji kutoka kwenye kernel**. **Aina** za vigezo vya vitendaji hivi **hufafanuliwa mapema** na kuthibitishwa. Zaidi ya hayo, kama ilivyo kwa XPC, IOKit ni tabaka lingine tu **juu ya ujumbe wa Mach**.
 
-**Msimbo wa kernel ya XNU wa IOKit** umewekwa wazi na Apple kwenye [https://github.com/apple-oss-distributions/xnu/tree/main/iokit](https://github.com/apple-oss-distributions/xnu/tree/main/iokit). Zaidi ya hayo, vipengele vya IOKit vya nafasi ya mtumiaji pia vimewekwa wazi kwenye [https://github.com/opensource-apple/IOKitUser](https://github.com/opensource-apple/IOKitUser).
+**Msimbo wa kernel ya XNU wa IOKit** umewekwa wazi kama programu huria na Apple katika [https://github.com/apple-oss-distributions/xnu/tree/main/iokit](https://github.com/apple-oss-distributions/xnu/tree/main/iokit). Zaidi ya hayo, vipengele vya IOKit vya nafasi ya mtumiaji pia vimewekwa wazi kama programu huria [https://github.com/opensource-apple/IOKitUser](https://github.com/opensource-apple/IOKitUser).
 
-Hata hivyo, **hakuna viendeshi vya IOKit** vilivyo wazi. Hata hivyo, mara kwa mara toleo la kiendeshi linaweza kujumuisha alama zinazorahisisha kukitatua. Angalia jinsi ya [**kupata viendelezi vya kiendeshi kutoka kwenye firmware hapa**](macos-kernel-extensions.md#download)**.**
+Hata hivyo, **hakuna madereva ya IOKit** yaliyo programu huria. Hata hivyo, mara kwa mara toleo la dereva linaweza kuja na alama zinazorahisisha utatuzi wake. Angalia jinsi ya [**kupata viendelezi vya madereva kutoka kwenye programu dhibiti hapa**](macos-kernel-extensions.md#download).
 
-Imeandikwa kwa **C++**. Unaweza kupata alama za C++ zilizofafanuliwa kwa kuondoa uharibifu wa majina kwa kutumia:
+Imeandikwa kwa **C++**. Unaweza kupata alama za C++ zilizofafanuliwa upya kwa kutumia:
 
 ```bash
 # Get demangled symbols
@@ -25,18 +25,18 @@ IOUserClient2022::dispatchExternalMethod(unsigned int, IOExternalMethodArguments
 ```
 
 > [!CAUTION]
-> **Functions zilizo wazi za IOKit** zinaweza kufanya **ukaguzi wa ziada wa usalama** mteja anapojaribu kuita function, lakini kumbuka kwamba kwa kawaida programu **huzuiwa** na **sandbox** kuingiliana na functions zipi za IOKit.
+> Vitendaji **vinavyofichuliwa** na IOKit vinaweza kufanya **ukaguzi wa ziada wa usalama** mteja anapojaribu kuita kitendaji, lakini kumbuka kuwa programu kwa kawaida **huzuiwa** na **sandbox** katika vitendaji vya IOKit ambavyo zinaweza kuingiliana navyo.
 
 ## <span class="translation-source-anchor" id="drivers"></span>Viendeshi
 
-Katika macOS vinapatikana kwenye:
+Katika macOS vinapatikana katika:
 
 - **`/System/Library/Extensions`**
-  - Faili za KEXT zilizojumuishwa kwenye mfumo endeshi wa OS X.
+  - Faili za KEXT zilizojumuishwa ndani ya mfumo endeshi wa OS X.
 - **`/Library/Extensions`**
   - Faili za KEXT zilizosakinishwa na programu za wahusika wengine
 
-Katika iOS vinapatikana kwenye:
+Katika iOS vinapatikana katika:
 
 - **`/System/Library/Extensions`**
 
@@ -58,7 +58,7 @@ Index Refs Address            Size       Wired      Name (Version) UUID <Linked 
    10   12 0xffffff8003544000 0x92000    0x92000    com.apple.kec.corecrypto (11.1) F5F1255F-6552-3CF4-A9DB-D60EFDEB4A9A <8 7 6 5 3 1>
 ```
 
-Hadi nambari 9, viendeshi vilivyoorodheshwa **hupakiwa kwenye anwani 0**. Hii inamaanisha kwamba si viendeshi halisi bali ni **sehemu ya kernel na haviwezi kupakuliwa**.
+Hadi nambari 9, madereva yaliyoorodheshwa **yamepakiwa kwenye anwani 0**. Hii inamaanisha kuwa hayo si madereva halisi, bali ni **sehemu ya kernel na hayawezi kupakuliwa**.
 
 Ili kupata viendelezi mahususi, unaweza kutumia:
 
@@ -76,9 +76,9 @@ kextunload com.apple.iokit.IOReportFamily
 
 ## IORegistry
 
-**IORegistry** ni sehemu muhimu ya mfumo wa IOKit katika macOS na iOS, inayotumika kama hifadhidata ya kuwakilisha usanidi na hali ya maunzi ya mfumo. Ni **mkusanyiko wa vitu wenye muundo wa ngazi unaowakilisha maunzi na viendeshi vyote** vilivyopakiwa kwenye mfumo, pamoja na uhusiano wao.
+**IORegistry** ni sehemu muhimu ya mfumo wa IOKit katika macOS na iOS, inayotumika kama hifadhidata ya kuwakilisha usanidi na hali ya maunzi ya mfumo. Ni **mkusanyiko wa vitu vilivyopangwa kihierarkia vinavyowakilisha maunzi na madereva yote** yaliyopakiwa kwenye mfumo, pamoja na uhusiano wake.
 
-Unaweza kupata IORegistry kwa kutumia CLI **`ioreg`** ili kuikagua kutoka kwenye koni (ni muhimu sana kwa iOS).
+Unaweza kupata IORegistry kwa kutumia zana ya mstari wa amri **`ioreg`** ili kuichunguza kupitia koni (ni muhimu hasa kwa iOS).
 
 ```bash
 ioreg -l #List all
@@ -86,29 +86,29 @@ ioreg -w 0 #Not cut lines
 ioreg -p <plane> #Check other plane
 ```
 
-Unaweza kupakua **`IORegistryExplorer`** kutoka **Xcode Additional Tools** katika [**https://developer.apple.com/download/all/**](https://developer.apple.com/download/all/) na kukagua **macOS IORegistry** kupitia kiolesura cha **kielelezo**.
+Unaweza kupakua **`IORegistryExplorer`** kutoka **Xcode Additional Tools** kwenye [**https://developer.apple.com/download/all/**](https://developer.apple.com/download/all/) na kuchunguza **IORegistry ya macOS** kupitia kiolesura cha **michoro** .
 
 <figure><img src="../../../images/image (1167).png" alt="" width="563"><figcaption></figcaption></figure>
 
-Katika IORegistryExplorer, “tabaka” hutumiwa kupanga na kuonyesha uhusiano kati ya vitu tofauti katika IORegistry. Kila tabaka huwakilisha aina mahususi ya uhusiano au mwonekano fulani wa usanidi wa maunzi na viendeshi vya mfumo. Hapa kuna baadhi ya tabaka za kawaida unazoweza kukutana nazo katika IORegistryExplorer:
+Katika IORegistryExplorer, “planes” hutumiwa kupanga na kuonyesha uhusiano kati ya vitu tofauti katika IORegistry. Kila plane huwakilisha aina mahususi ya uhusiano au mwonekano fulani wa usanidi wa maunzi na madereva ya mfumo. Hizi hapa ni baadhi ya ndege za kawaida unazoweza kukutana nazo katika IORegistryExplorer:
 
-1. **IOService Plane**: Hili ndilo tabaka la jumla zaidi, linaloonyesha vitu vya huduma vinavyowakilisha viendeshi na nubs (njia za mawasiliano kati ya viendeshi). Linaonyesha uhusiano wa mtoa huduma na mteja kati ya vitu hivi.
-2. **IODeviceTree Plane**: Tabaka hili huwakilisha miunganisho ya kimwili kati ya vifaa vinapounganishwa kwenye mfumo. Mara nyingi hutumiwa kuonyesha kwa taswira mpangilio wa vifaa vilivyounganishwa kupitia mabasi kama USB au PCI.
-3. **IOPower Plane**: Huonyesha vitu na uhusiano wake kuhusiana na usimamizi wa nishati. Linaweza kuonyesha ni vitu gani vinavyoathiri hali ya nishati ya vingine, jambo linalofaa kwa utatuzi wa matatizo yanayohusiana na nishati.
-4. **IOUSB Plane**: Hujikita mahsusi kwenye vifaa vya USB na uhusiano wake, na huonyesha mpangilio wa vitovu vya USB na vifaa vilivyounganishwa.
-5. **IOAudio Plane**: Tabaka hili hutumika kuwakilisha vifaa vya sauti na uhusiano wake ndani ya mfumo.
+1. **Ndege ya IOService**: Hii ndiyo ndege ya jumla zaidi, inayoonyesha vipengee vya huduma vinavyowakilisha viendeshi na nubu (njia za mawasiliano kati ya viendeshi). Inaonyesha uhusiano wa mtoa huduma na mteja kati ya vipengee hivi.
+2. **Ndege ya IODeviceTree**: Ndege hii inawakilisha miunganisho halisi kati ya vifaa vinapounganishwa kwenye mfumo. Mara nyingi hutumiwa kuonyesha kwa taswira mpangilio wa vifaa vilivyounganishwa kupitia mabasi kama USB au PCI.
+3. **Ndege ya IOPower**: Huonyesha vipengee na uhusiano wake katika masuala ya usimamizi wa nishati. Inaweza kuonyesha ni vipengee vipi vinavyoathiri hali ya nishati ya vingine, jambo linalofaa kwa utatuzi wa matatizo yanayohusiana na nishati.
+4. **Ndege ya IOUSB**: Hulenga hasa vifaa vya USB na uhusiano wake, ikionyesha mpangilio wa vitovu vya USB na vifaa vilivyounganishwa.
+5. **Ndege ya IOAudio**: Ndege hii hutumika kuwakilisha vifaa vya sauti na uhusiano wake ndani ya mfumo.
 6. ...
 
-## <span class="translation-source-anchor" id="driver-comm-code-example"></span>Mfano wa Msimbo wa Mawasiliano na Kiendeshi
+## <span class="translation-source-anchor" id="driver-comm-code-example"></span>Mfano wa Msimbo wa Mawasiliano ya Kiendeshi
 
-Msimbo ufuatao huunganisha na huduma ya IOKit `YourServiceNameHere` na kuita selector 0:
+Msimbo ufuatao huunganisha kwenye huduma ya IOKit `YourServiceNameHere` na kuita kiteuzi 0:
 
-- Kwanza huitaa **`IOServiceMatching`** na **`IOServiceGetMatchingServices`** ili kupata huduma.
+- Kwanza huita **`IOServiceMatching`** na **`IOServiceGetMatchingServices`** ili kupata huduma.
 - Kisha huanzisha muunganisho kwa kuita **`IOServiceOpen`**.
-- Mwishowe huitaa chaguo la kukokotoa kwa kutumia **`IOConnectCallScalarMethod`**, ikibainisha selector 0 (selector ni nambari iliyokabidhiwa kwa chaguo la kukokotoa unalotaka kuita).
+- Hatimaye huita chaguo la kukokotoa kwa kutumia **`IOConnectCallScalarMethod`** , ikibainisha kiteuzi 0 (kiteuzi ni nambari iliyokabidhiwa kwa chaguo la kukokotoa unalotaka kuita).
 
 <details>
-<summary>Mfano wa mwito wa nafasi ya mtumiaji kwa selector ya kiendeshi</summary>
+<summary>Mfano wa simu kutoka nafasi ya mtumiaji kwenda kwa kiteuzi cha kiendeshi</summary>
 
 ```objectivec
 #import <Foundation/Foundation.h>
@@ -167,31 +167,31 @@ int main(int argc, const char * argv[]) {
 
 </details>
 
-Kuna functions **nyingine** zinazoweza kutumika kuita functions za IOKit mbali na **`IOConnectCallScalarMethod`**, kama vile **`IOConnectCallMethod`**, **`IOConnectCallStructMethod`**...
+Kuna chaguo za kukokotoa **nyingine** zinazoweza kutumika kuita chaguo za kukokotoa za IOKit, kando na **`IOConnectCallScalarMethod`** , kama vile **`IOConnectCallMethod`**, **`IOConnectCallStructMethod`**...
 
-## <span class="translation-source-anchor" id="reversing-driver-entrypoint"></span>Kuchanganua entrypoint ya driver
+## <span class="translation-source-anchor" id="reversing-driver-entrypoint"></span>Kubadili Uhandisi wa Kiingilio cha Kiendeshi
 
-Unaweza kupata hizi, kwa mfano, kutoka kwenye [**picha ya firmware (ipsw)**](macos-kernel-extensions.md#download). Kisha, ipakie kwenye decompiler unayoipenda.
+Unaweza kupata hizi, kwa mfano, kutoka kwenye [**picha ya programu dhibiti (ipsw)**](macos-kernel-extensions.md#download). Kisha ipakie kwenye kitenganishi msimbo unachokipenda.
 
-Unaweza kuanza kwa ku-decompile function ya **`externalMethod`**, kwa kuwa hii ndiyo function ya driver itakayopokea mwito na kuita function sahihi:
+Unaweza kuanza kwa kutenganisha msimbo wa chaguo la kukokotoa la **`externalMethod`** , kwa kuwa hili ndilo chaguo la kukokotoa la kiendeshi litakalopokea simu na kuita chaguo sahihi la kukokotoa:
 
 <figure><img src="../../../images/image (1168).png" alt="" width="315"><figcaption></figcaption></figure>
 
 <figure><img src="../../../images/image (1169).png" alt=""><figcaption></figcaption></figure>
 
-Mwito huo uliovurugwa vibaya unamaanisha:
+Simu hiyo mbaya isiyosomeka ina maana:
 
 ```cpp
 IOUserClient2022::dispatchExternalMethod(unsigned int, IOExternalMethodArgumentsOpaque*, IOExternalMethodDispatch2022 const*, unsigned long, OSObject*, void*)
 ```
 
-Kumbuka kwamba katika ufafanuzi uliotangulia kigezo cha **`self`** kimeachwa; ufafanuzi sahihi ungekuwa:
+Ona kwamba katika ufafanuzi uliotangulia, kigezo cha **`self`** hakipo; ufafanuzi sahihi ungekuwa:
 
 ```cpp
 IOUserClient2022::dispatchExternalMethod(self, unsigned int, IOExternalMethodArgumentsOpaque*, IOExternalMethodDispatch2022 const*, unsigned long, OSObject*, void*)
 ```
 
-Kwa kweli, unaweza kupata ufafanuzi halisi katika [https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/Kernel/IOUserClient.cpp#L6388](https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/Kernel/IOUserClient.cpp#L6388):
+Kwa hakika, unaweza kupata ufafanuzi halisi katika [https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/Kernel/IOUserClient.cpp#L6388](https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/Kernel/IOUserClient.cpp#L6388):
 
 ```cpp
 IOUserClient2022::dispatchExternalMethod(uint32_t selector, IOExternalMethodArgumentsOpaque *arguments,
@@ -199,23 +199,23 @@ IOUserClient2022::dispatchExternalMethod(uint32_t selector, IOExternalMethodArgu
     OSObject * target, void * reference)
 ```
 
-Kwa maelezo haya unaweza kuandika upya Ctrl+Right -> `Edit function signature` na kuweka aina zinazojulikana:
+Ukitumia taarifa hii, unaweza kuandika upya kwa kubonyeza Ctrl+Right -> `Edit function signature` na kuweka aina zinazojulikana:
 
 <figure><img src="../../../images/image (1174).png" alt=""><figcaption></figcaption></figure>
 
-Msimbo mpya uliodecompile utakuwa hivi:
+Msimbo mpya uliotenganishwa utaonekana hivi:
 
 <figure><img src="../../../images/image (1175).png" alt=""><figcaption></figcaption></figure>
 
-Kwa hatua inayofuata tunahitaji kuwa tumefafanua struct ya **`IOExternalMethodDispatch2022`**. Ni open source katika [https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/IOKit/IOUserClient.h#L168-L176](https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/IOKit/IOUserClient.h#L168-L176), unaweza kuifafanua:
+Kwa hatua inayofuata, tunahitaji kuwa tumefafanua muundo wa **`IOExternalMethodDispatch2022`** . Ni programu huria katika [https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/IOKit/IOUserClient.h#L168-L176](https://github.com/apple-oss-distributions/xnu/blob/1031c584a5e37aff177559b9f69dbd3c8c3fd30a/iokit/IOKit/IOUserClient.h#L168-L176); unaweza kuufafanua:
 
 <figure><img src="../../../images/image (1170).png" alt=""><figcaption></figcaption></figure>
 
-Sasa, ukifuata `(IOExternalMethodDispatch2022 *)&sIOExternalMethodArray` unaweza kuona data nyingi:
+Sasa, ukifuatilia `(IOExternalMethodDispatch2022 *)&sIOExternalMethodArray`, unaweza kuona data nyingi:
 
 <figure><img src="../../../images/image (1176).png" alt="" width="563"><figcaption></figcaption></figure>
 
-Badilisha Aina ya Data iwe **`IOExternalMethodDispatch2022:`**
+Badilisha Aina ya Data kuwa **`IOExternalMethodDispatch2022:`**
 
 <figure><img src="../../../images/image (1177).png" alt="" width="375"><figcaption></figcaption></figure>
 
@@ -223,26 +223,26 @@ baada ya mabadiliko:
 
 <figure><img src="../../../images/image (1179).png" alt="" width="563"><figcaption></figcaption></figure>
 
-Na kwa kuwa sasa tunajua kuwa humo tuna **array ya vipengele 7** (angalia msimbo wa mwisho uliodecompile), bofya ili kuunda array ya vipengele 7:
+Na sasa kwa kuwa tuko humo, tuna **mpangilio wenye vipengele 7** (angalia msimbo wa mwisho uliotolewa), bofya ili kuunda mpangilio wenye vipengele 7:
 
 <figure><img src="../../../images/image (1180).png" alt="" width="563"><figcaption></figcaption></figure>
 
-Baada ya array kuundwa unaweza kuona functions zote zilizosafirishwa:
+Baada ya mpangilio kuundwa, unaweza kuona vitendaji vyote vilivyosafirishwa:
 
 <figure><img src="../../../images/image (1181).png" alt=""><figcaption></figcaption></figure>
 
 > [!TIP]
-> Ukikumbuka, ili **kuita** function **iliyosafirishwa** kutoka user space hatuhitaji kuita jina la function, bali **nambari ya selector**. Hapa unaweza kuona kuwa selector **0** ni function **`initializeDecoder`**, selector **1** ni **`startDecoder`**, selector **2** ni **`initializeEncoder`**...
+> Ukikumbuka, ili **kuita** kitendaji **kilichosafirishwa** kutoka kwenye nafasi ya mtumiaji, hatuhitaji kuita jina la kitendaji, bali **nambari ya kiteuzi**. Hapa unaweza kuona kwamba kiteuzi **0** ni kitendaji **`initializeDecoder`**, kiteuzi **1** ni **`startDecoder`**, kiteuzi **2** ni **`initializeEncoder`**...
 
-## <span class="translation-source-anchor" id="recent-iokit-attack-surface-20232025"></span>Uso wa hivi karibuni wa mashambulizi ya IOKit (2023–2025)
+## <span class="translation-source-anchor" id="recent-iokit-attack-surface-20232025"></span>Sehemu ya mashambulizi ya hivi karibuni ya IOKit (2023–2025)
 
-- **Kunasa mibofyo ya vitufe kupitia IOHIDFamily** – CVE-2024-27799 (14.5) ilionyesha kuwa client ya `IOHIDSystem` yenye ruhusa pana inaweza kunasa matukio ya HID hata wakati ingizo salama limewashwa; hakikisha kuwa handlers za `externalMethod` zinatekeleza masharti ya entitlements badala ya kutegemea aina ya user-client pekee.<sup>[[2]](#references)</sup>
-- **Uharibifu wa kumbukumbu wa IOGPUFamily** – CVE-2024-44197 na CVE-2025-24257 zilirekebisha uandishi wa nje ya mipaka (OOB) unaoweza kufikiwa na programu zilizo kwenye sandbox zinazotuma data ya urefu tofauti iliyoharibika kwa GPU user clients; hitilafu ya kawaida ni ukaguzi duni wa mipaka ya hoja za `IOConnectCallStructMethod`.<sup>[[1]](#references)</sup>
-- **Ufuatiliaji wa zamani wa mibofyo ya vitufe** – CVE-2023-42891 (14.2) ilithibitisha kuwa HID user clients bado ni njia ya kutoroka sandbox; fanya fuzzing ya driver yoyote inayotoa foleni za kibodi/matukio.<sup>[[3]](#references)</sup>
+- **Kunaswa kwa mibofyo ya vitufe kupitia IOHIDFamily** – CVE-2024-27799 (14.5) ilionyesha kuwa kiteja cha `IOHIDSystem` chenye ruhusa pana kinaweza kunasa matukio ya HID hata wakati ingizo salama limewashwa; hakikisha vidhibiti vya `externalMethod` vinathibitisha haki badala ya kutegemea tu aina ya kiteja cha mtumiaji.<sup>[[2]](#references)</sup>
+- **Uharibifu wa kumbukumbu katika IOGPUFamily** – CVE-2024-44197 na CVE-2025-24257 zilirekebisha uandishi nje ya mipaka unaoweza kufikiwa na programu zilizo kwenye sandbox zinazotuma data yenye urefu badilifu iliyoharibika kwa kiteja cha GPU cha mtumiaji; hitilafu ya kawaida ni ukaguzi duni wa mipaka ya hoja za `IOConnectCallStructMethod`.<sup>[[1]](#references)</sup>
+- **Ufuatiliaji wa zamani wa mibofyo ya vitufe** – CVE-2023-42891 (14.2) ilithibitisha kuwa viteja vya HID vya mtumiaji bado ni njia ya kutoroka kwenye sandbox; fanya majaribio ya fuzzing kwenye viendeshi vyovyote vinavyotoa foleni za kibodi/matukio.<sup>[[3]](#references)</sup>
 
-### <span class="translation-source-anchor" id="quick-triage--fuzzing-tips"></span>Vidokezo vya uchunguzi wa haraka na fuzzing
+### <span class="translation-source-anchor" id="quick-triage--fuzzing-tips"></span>Vidokezo vya haraka vya uchunguzi na fuzzing
 
-- Orodhesha methods zote za nje za user client kutoka userland ili kuanzisha fuzzer:
+- Orodhesha mbinu zote za nje za kiteja cha mtumiaji kutoka kwenye userland ili kuandaa fuzzer:
 
 ```bash
 # list selectors for a service
@@ -256,15 +256,15 @@ for sel, name in obj.external_methods():
 PY
 ```
 
-- Unapofanya reverse engineering, zingatia hesabu za `IOExternalMethodDispatch2022`. Muundo wa kawaida wa hitilafu katika CVE za hivi karibuni ni kutolingana kwa `structureInputSize`/`structureOutputSize` na urefu halisi wa `copyin`, na kusababisha heap OOB katika `IOConnectCallStructMethod`.
-- Ufikikaji kutoka sandbox bado hutegemea entitlements. Kabla ya kutumia muda kuchunguza lengwa, angalia kama mteja anaruhusiwa kutoka kwenye programu ya mtu mwingine:
+- Unapofanya uhandisi wa kurudi nyuma, zingatia idadi za `IOExternalMethodDispatch2022`. Muundo wa kawaida wa hitilafu katika CVE za hivi karibuni ni kutolingana kwa `structureInputSize`/`structureOutputSize` na urefu halisi wa `copyin`, kunakosababisha ufikiaji nje ya mipaka ya heap katika `IOConnectCallStructMethod`.
+- Ufikikaji kutoka kwenye sandbox bado hutegemea haki. Kabla ya kutumia muda kuchunguza lengwa, angalia kama kiteja kinaruhusiwa kutoka kwenye programu ya mtu mwingine:
 
 ```bash
 strings /System/Library/Extensions/IOHIDFamily.kext/Contents/MacOS/IOHIDFamily | \
   grep -E "^com\.apple\.(driver|private)"
 ```
 
-- Kwa hitilafu za GPU/iomfb, kupitisha safu kubwa kupita kiasi kupitia `IOConnectCallMethod` mara nyingi kunatosha kusababisha ukaguzi usio sahihi wa mipaka. Harness ndogo (selector X) ya kusababisha mkanganyiko wa ukubwa:
+- Kwa hitilafu za GPU/iomfb, mara nyingi kupitisha mipangilio mikubwa kupita kiasi kupitia `IOConnectCallMethod` kunatosha kusababisha ukaguzi mbaya wa mipaka. Harness ndogo (kiteuzi X) ya kusababisha mkanganyiko wa ukubwa:
 
 ```c
 uint8_t buf[0x1000];
@@ -278,19 +278,19 @@ IOConnectCallStructMethod(conn, X, buf, sizeof(buf), buf, &outSz);
 
 ### <span class="translation-source-anchor" id="driverkit-basics"></span>Misingi ya DriverKit
 
-**DriverKit** ni mbadala wa Apple wa nafasi ya mtumiaji wa viendelezi vya kernel (kexts), ulioanzishwa katika macOS 10.15. Binaries za DriverKit (vifurushi vya `.dext`) huendeshwa kama michakato ya nafasi ya mtumiaji lakini huwasiliana moja kwa moja na kernel kupitia kiolesura cha IOKit chenye upendeleo.<sup>[[4]](#references)</sup>
+**DriverKit** ni mbadala wa Apple wa viendelezi vya kernel (kexts) vinavyofanya kazi kwenye nafasi ya mtumiaji, iliyoanzishwa katika macOS 10.15. Binari za DriverKit (vifurushi vya `.dext`) huendeshwa kama michakato ya nafasi ya mtumiaji lakini huwasiliana moja kwa moja na kernel kupitia kiolesura cha IOKit chenye upendeleo.<sup>[[4]](#references)</sup>
 
 Viendelezi vya DriverKit hudhibiti maunzi:
 - Vidhibiti na vifaa vya **USB**
 - Vifaa vya **Thunderbolt** / PCIe
 - **HID** (kibodi, panya, vidhibiti vya michezo)
-- Maunzi ya **Sauti**
-- Miingiliano ya **Mitandao**
-- Vifaa vya **Serial** na **Hifadhi ya Vizuizi**
+- Maunzi ya **sauti**
+- violesura vya **mtandao**
+- Vifaa vya **Serial** na **Hifadhi ya Kizuizi**
 
-Tofauti na kexts (ambazo zilihitaji kuwasha mfumo huku SIP ikiwa imezimwa au uthibitishaji wa notarization), viendelezi vya DriverKit husakinishwa kupitia `SystemExtensions.framework` na huhitaji tu **idhini ya mtumiaji ya mara moja**.<sup>[[5]](#references)</sup>
+Tofauti na kexts (zilizohitaji kuwasha mfumo SIP ikiwa imezimwa au kupata uthibitishaji), viendelezi vya DriverKit husakinishwa kupitia `SystemExtensions.framework` na huhitaji tu **idhini ya mtumiaji mara moja**.<sup>[[5]](#references)</sup>
 
-### <span class="translation-source-anchor" id="discovery--enumeration"></span>Ugunduzi na Uorodheshaji
+### <span class="translation-source-anchor" id="discovery--enumeration"></span>Ugunduzi na Uhesabuji
 
 ```bash
 # List all installed system extensions (includes DriverKit)
@@ -315,15 +315,15 @@ codesign -d --entitlements - /path/to/binary.dext/binary 2>&1 | grep driverkit
 ### <span class="translation-source-anchor" id="security-implications"></span>Athari za Usalama
 
 > [!WARNING]
-> Binaries za DriverKit zina **njia ya mawasiliano ya moja kwa moja na kernel**. Kutuma ujumbe wenye muundo usio sahihi kupitia njia hii kunaweza kusababisha udhaifu wa kernel. Kila driver husajili madarasa mahususi ya user-client, na miito ya `IOConnectCallMethod` yenye muundo usio sahihi inaweza kusababisha uharibifu wa kumbukumbu ya kernel.
+> Binaries za DriverKit zina **njia ya moja kwa moja ya mawasiliano na kernel**. Kutuma ujumbe usio sahihi kupitia njia hii kunaweza kusababisha udhaifu wa kernel. Kila kiendeshi husajili aina mahususi za user-client, na miito isiyo sahihi ya `IOConnectCallMethod` inaweza kusababisha uharibifu wa kumbukumbu ya kernel.
 
 **Eneo la mashambulizi:**
-1. **Fuzzing ya ujumbe wa Kernel IOKit** — Kila user-client ya DriverKit hufichua selectors zinazoweza kuitwa kutoka user space. Hoja zenye muundo usio sahihi husababisha hitilafu za kernel.
-2. **Kughushi kifaa cha USB** — Binary ya DriverKit ya USB iliyoathiriwa inaweza kuwasilisha wasifu hasidi wa kifaa cha USB (kwa mfano, kuiga kibodi kwa ajili ya sindikizo la HID).
-3. **Mashambulizi ya DMA** — Viendelezi vya DriverKit vya PCIe/Thunderbolt vinaweza kuwa na ufikiaji wa DMA kwenye kumbukumbu halisi.
-4. **Uendelevu** — Baada ya kusakinishwa kama kiendelezi cha mfumo, binaries za DriverKit hubaki hata baada ya kuwasha upya na kusasisha programu.
+1. **Ujaribishaji wa ujumbe wa Kernel IOKit** — Kila user-client ya DriverKit hutoa selectors zinazoweza kuitwa kutoka nafasi ya mtumiaji. Hoja zisizo sahihi husababisha hitilafu za kernel.
+2. **Kughushi kifaa cha USB** — Binary ya USB DriverKit iliyoathiriwa inaweza kuwasilisha wasifu hasidi wa kifaa cha USB (kwa mfano, kuiga kibodi ili kuingiza amri kupitia HID).
+3. **Mashambulizi ya DMA** — Viendelezi vya DriverKit vya PCIe/Thunderbolt vinaweza kupata ufikiaji wa DMA kwenye kumbukumbu halisi.
+4. **Kudumu** — Mara tu zinaposakinishwa kama viendelezi vya mfumo, binaries za DriverKit hudumu baada ya kuwasha upya na masasisho ya programu.
 
-### <span class="translation-source-anchor" id="driverkit-iokit-user-client-fuzzing"></span>Fuzzing ya IOKit User-Client ya DriverKit
+### <span class="translation-source-anchor" id="driverkit-iokit-user-client-fuzzing"></span>Ujaribishaji wa IOKit User-Client wa DriverKit
 
 ```bash
 # Enumerate DriverKit user-client classes from entitlements
@@ -357,16 +357,16 @@ kern_return_t kr = IOConnectCallStructMethod(conn, X, buf, sizeof(buf), buf, &ou
 
 | CVE | Maelezo |
 |---|---|
-| CVE-2022-26766 | Udhaifu katika stack ya USB ya DriverKit — utekelezaji wa msimbo wa kernel |
-| CVE-2021-30838 | Mkanganyiko wa aina ya user-client katika IOKit kwenye viendeshi vya michoro |
-| CVE-2024-44197 | Uandishi wa OOB katika IOGPUFamily kupitia hoja za DriverKit zilizoharibika |
+| CVE-2022-26766 | Udhaifu wa safu ya USB ya DriverKit — utekelezaji wa msimbo wa kernel |
+| CVE-2021-30838 | Mkanganyiko wa aina ya IOKit user-client katika viendeshi vya michoro |
+| CVE-2024-44197 | Uandishi wa nje ya mipaka (OOB) wa IOGPUFamily kupitia hoja zisizo sahihi za DriverKit |
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
-- [1] [Masasisho ya Usalama ya Apple – macOS Sequoia 15.1 / Sonoma 14.7.1 (IOGPUFamily)](https://support.apple.com/en-us/121564)
+- [1] [Taarifa za Usalama za Apple – macOS Sequoia 15.1 / Sonoma 14.7.1 (IOGPUFamily)](https://support.apple.com/en-us/121564)
 - [2] [Rapid7 – Muhtasari wa IOHIDFamily CVE-2024-27799](https://www.rapid7.com/db/vulnerabilities/apple-osx-iohidfamily-cve-2024-27799/)
-- [3] [Masasisho ya Usalama ya Apple - macOS Sonoma 14.2 (CVE-2023-42891 IOKit)](https://support.apple.com/en-us/120879)
+- [3] [Taarifa za Usalama za Apple - macOS Sonoma 14.2 (CVE-2023-42891 IOKit)](https://support.apple.com/en-us/120879)
 - [4] [Apple Developer — DriverKit](https://developer.apple.com/documentation/driverkit)
-- [5] [Apple Developer — Viendelezi vya Mfumo](https://developer.apple.com/documentation/systemextensions)
+- [5] [Msanidi Programu wa Apple — Viendelezi vya Mfumo](https://developer.apple.com/documentation/systemextensions)
 
 {{#include ../../../banners/hacktricks-training.md}}

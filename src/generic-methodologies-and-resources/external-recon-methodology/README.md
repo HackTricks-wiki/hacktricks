@@ -374,7 +374,7 @@ crt(){
 crt tesla.com
 ```
 
-- [**gau**](https://github.com/lc/gau)**:** hupata URL zinazojulikana kutoka AlienVault's Open Threat Exchange, Wayback Machine na Common Crawl kwa kikoa chochote.
+- [**gau**](https://github.com/lc/gau): huchukua URL zinazojulikana kutoka Open Threat Exchange ya AlienVault, Wayback Machine na Common Crawl kwa kikoa chochote.
 
 ```bash
 # Get subdomains from GAUs found URLs
@@ -474,7 +474,7 @@ aiodnsbrute -r resolvers -w wordlist.txt -vv -t 1024 domain.com
 
 Baada ya kupata vikoa vidogo kupitia vyanzo huria na ubashiri wa nguvu, unaweza kuzalisha mabadiliko ya vikoa vidogo vilivyopatikana ili kujaribu kupata vingine zaidi. Zana kadhaa zinafaa kwa kusudi hili:
 
-- [**dnsgen**](https://github.com/AlephNullSK/dnsgen)**:** Ukipewa vikoa na vikoa vidogo, huzalisha michanganyiko yake.
+- [**dnsgen**](https://github.com/AlephNullSK/dnsgen): Kwa kupewa vikoa na vikoa vidogo, tengeneza mchanganyiko.
 
 ```bash
 cat subdomains.txt | dnsgen -
@@ -487,7 +487,7 @@ cat subdomains.txt | dnsgen -
 goaltdns -l subdomains.txt -w /tmp/words-permutations.txt -o /tmp/final-words-s3.txt
 ```
 
-- [**gotator**](https://github.com/Josue87/gotator)**:** Kwa kupewa vikoa na vikoa vidogo, huzalisha mchanganyiko. Ikiwa faili la mchanganyiko halijaainishwa, gotator itatumia faili lake yenyewe.
+- [**gotator**](https://github.com/Josue87/gotator): Kwa kupewa vikoa na vikoa vidogo, tengeneza mchanganyiko. Ikiwa faili ya mchanganyiko haijaainishwa, gotator itatumia faili yake yenyewe.
 
 ```
 gotator -sub subdomains.txt -silent [-perm /tmp/words-permutations.txt]
@@ -508,7 +508,7 @@ cat subdomains.txt | dmut -d /tmp/words-permutations.txt -w 100 \
     --dns-errorLimit 10 --use-pb --verbose -s /tmp/resolvers-trusted.txt
 ```
 
-- [**alterx**](https://github.com/projectdiscovery/alterx)**:** Kwa kutegemea kikoa, **huzalisha majina mapya yanayowezekana ya vikoa vidogo** kwa kutumia ruwaza zilizoainishwa ili kujaribu kugundua vikoa vidogo zaidi.
+- [**alterx**](https://github.com/projectdiscovery/alterx): Kulingana na kikoa, **hutengeneza majina mapya ya vikoa vidogo vinavyowezekana** kulingana na mifumo iliyoonyeshwa ili kujaribu kugundua vikoa vidogo zaidi.
 
 #### <span class="translation-source-anchor" id="smart-permutations-generation"></span>Uzalishaji mahiri wa mchanganyiko
 
@@ -520,7 +520,7 @@ make_brute_list.sh adobe.rules adobe.brute
 puredns resolve adobe.brute --write adobe.valid
 ```
 
-- [**subzuf**](https://github.com/elceef/subzuf)**:** _subzuf_ ni kififuzaji cha kulazimisha vikoa vidogo, kilichounganishwa na algoriti rahisi sana lakini yenye ufanisi inayoongozwa na majibu ya DNS. Hutumia seti ya data ya ingizo iliyotolewa, kama vile orodha ya maneno maalum au rekodi za kihistoria za DNS/TLS, ili kuunda kwa usahihi majina zaidi ya vikoa yanayohusiana na kuyaendeleza zaidi kwa mzunguko kulingana na taarifa zilizokusanywa wakati wa uchanganuzi wa DNS.
+- [**subzuf**](https://github.com/elceef/subzuf): _subzuf_ ni kifaa cha kujaribu kwa nguvu majina ya vikoa vidogo, kilichounganishwa na algoriti rahisi mno lakini yenye ufanisi inayoongozwa na majibu ya DNS. Hutumia seti ya data ya ingizo iliyotolewa, kama vile orodha ya maneno maalum au rekodi za kihistoria za DNS/TLS, ili kuunda kwa usahihi majina zaidi ya vikoa yanayohusiana na kuyaendeleza zaidi kwa mzunguko kulingana na taarifa zilizokusanywa wakati wa uchanganuzi wa DNS.
 
 ```
 echo www | subzuf facebook.com
@@ -576,7 +576,7 @@ ffuf -w subdomains-top1million-5000.txt -u http://10.10.10.208 -H 'Origin: http:
 
 ### <span class="translation-source-anchor" id="buckets-brute-force"></span>**Kulazimisha Ndoo**
 
-Unapotafuta **vikoa vidogo** , angalia kama **vinaelekeza** kwenye aina yoyote ya **bucket**, na katika hali hiyo [**kagua ruhusa**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
+Unapotafuta **vikoa vidogo** , angalia ikiwa **vinaelekeza** kwenye aina yoyote ya **bucket**, na katika hali hiyo [**kagua ruhusa**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).\
 Pia, kwa kuwa kufikia hatua hii utakuwa unajua vikoa vyote vilivyo ndani ya wigo, jaribu [**kubashiri kwa nguvu majina ya bucket yanayowezekana na kukagua ruhusa**](https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-unauthenticated-enum-access/aws-s3-unauthenticated-enum.html#aws---s3-unauthenticated-enum).
 
 ### <span class="translation-source-anchor" id="monitorization"></span>**Ufuatiliaji**
@@ -617,7 +617,7 @@ Katika hatua zilizotangulia huenda tayari ulifanya **uchunguzi wa IP na vikoa vi
 Tafadhali kumbuka kuwa hili litaelekezwa kwenye **ugunduzi wa programu za wavuti**, kwa hivyo unapaswa **kuchunguza udhaifu** na **kuchanganua milango** pia (**ikiwa imekubaliwa** na wigo).
 
 **Njia ya haraka** ya kugundua **milango iliyo wazi** inayohusiana na seva za **wavuti** kwa kutumia [**masscan** inaweza kupatikana hapa](../pentesting-network/index.html#http-port-discovery).\
-Zana nyingine rahisi ya kutafuta seva za wavuti ni [**httprobe**](https://github.com/tomnomnom/httprobe)**,** [**fprobe**](https://github.com/theblackturtle/fprobe) na [**httpx**](https://github.com/projectdiscovery/httpx). Unapitisha tu orodha ya vikoa, kisha itajaribu kuunganisha kwenye mlango wa 80 (http) na 443 (https). Zaidi ya hayo, unaweza kubainisha ijaribu milango mingine:
+Zana nyingine rahisi ya kutafuta seva za wavuti ni [**httprobe**](https://github.com/tomnomnom/httprobe), [**fprobe**](https://github.com/theblackturtle/fprobe) na [**httpx**](https://github.com/projectdiscovery/httpx). Unapitisha tu orodha ya vikoa, kisha itajaribu kuunganisha kwenye mlango wa 80 (http) na 443 (https). Zaidi ya hayo, unaweza kubainisha ijaribu milango mingine:
 
 ```bash
 cat /tmp/domains.txt | httprobe #Test all domains inside the file for port 80 and 443
@@ -644,7 +644,7 @@ Utahitaji pia orodha za maneno za **maneno ya kawaida yanayotumiwa kwenye ndoo**
 
 Kisha, kwa kutumia maneno hayo, unapaswa kutengeneza **mchanganyiko wa vibadala** (angalia [**Uvamizi wa Nguvu za Kikatili wa DNS katika Raundi ya Pili**](#second-dns-bruteforce-round) kwa maelezo zaidi).
 
-Kwa orodha za maneno zitakazopatikana, unaweza kutumia zana kama vile [**cloud_enum**](https://github.com/initstring/cloud_enum)**,** [**CloudScraper**](https://github.com/jordanpotti/CloudScraper)**,** [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **au** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
+Kwa kutumia orodha za maneno zilizopatikana, unaweza kutumia zana kama vile [**cloud_enum**](https://github.com/initstring/cloud_enum), [**CloudScraper**](https://github.com/jordanpotti/CloudScraper), [**cloudlist**](https://github.com/projectdiscovery/cloudlist) **au** [**S3Scanner**](https://github.com/sa7mon/S3Scanner).
 
 Kumbuka kuwa unapotafuta rasilimali za Wingu, unapaswa t**afuta zaidi ya ndoo za AWS pekee**.
 

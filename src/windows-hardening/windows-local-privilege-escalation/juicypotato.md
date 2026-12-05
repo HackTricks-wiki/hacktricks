@@ -21,7 +21,7 @@ _Toleo lililoboreshwa la_ [_RottenPotatoNG_](https://github.com/breenmachine/Rot
 
 ### Muhtasari <a href="#summary" id="summary"></a>
 
-[**Kutoka kwenye faili la Readme la Juicy Potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md)**:**<sup>[[1]](#references)</sup>
+[**Kutoka kwenye faili la Readme la juicy-potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md):<sup>[[1]](#references)</sup>
 
 [RottenPotatoNG](https://github.com/breenmachine/RottenPotatoNG) na [lahaja](https://github.com/decoder-it/lonelypotato) zake hutumia mnyororo wa kuongeza upendeleo unaotegemea [`BITS`](<https://msdn.microsoft.com/en-us/library/windows/desktop/bb968799(v=vs.85).aspx>) [huduma](https://github.com/breenmachine/RottenPotatoNG/blob/4eefb0dd89decb9763f2bf52c7a067440a9ec1f0/RottenPotatoEXE/MSFRottenPotato/MSFRottenPotato.cpp#L126) ikiwa na msikilizaji wa MiTM kwenye `127.0.0.1:6666` na pale unapokuwa na upendeleo wa `SeImpersonate` au `SeAssignPrimaryToken`. Wakati wa kukagua muundo wa Windows, tuligundua usanidi ambapo `BITS` ilikuwa imezimwa kimakusudi na mlango `6666` ulikuwa unatumika.
 
@@ -75,7 +75,7 @@ Optional args:
 
 ### Mawazo ya mwisho <a href="#final-thoughts" id="final-thoughts"></a>
 
-[**Kutoka kwenye faili ya Readme ya juicy-potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts)**:**<sup>[[1]](#references)</sup>
+[**Kutoka kwenye Readme ya juicy-potato**](https://github.com/ohpe/juicy-potato/blob/master/README.md#final-thoughts):<sup>[[1]](#references)</sup>
 
 Ikiwa mtumiaji ana ruhusa za `SeImpersonate` au `SeAssignPrimaryToken`, basi wewe ni **SYSTEM**.
 

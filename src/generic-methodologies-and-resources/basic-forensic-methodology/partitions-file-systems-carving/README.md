@@ -1,155 +1,155 @@
-# Partitions/Mifumo ya Faili/Carving
+# <span class="translation-source-anchor" id="partitionsfile-systemscarving"></span>Partisheni/Mifumo ya Faili/Uchongaji
 
 {{#include ../../../banners/hacktricks-training.md}}
 
-## Partitions
+## <span class="translation-source-anchor" id="partitions"></span>Partisheni
 
-Diski inaweza kuwa na **partitions** nyingi: safu za kimantiki za blocks, si hifadhi zilizotenganishwa kimwili. Mwanzo na urefu wa partition hupimwa kwa **logical sectors**; usidhani kila image hutumia sekta za baiti 512, kwa sababu sekta za kimantiki za baiti 4096 pia zipo.<sup>[[4]](#references)</sup>
+Diski inaweza kuwa na **partisheni** nyingi: safu za kimantiki za vizuizi, si hifadhi zilizotenganishwa kimwili. Mwanzo na urefu wa partisheni hupimwa kwa **sekta za kimantiki**; usidhani kwamba kila picha hutumia sekta za baiti 512, kwa sababu sekta za kimantiki za baiti 4096 pia zipo.<sup>[[4]](#references)</sup>
 
-### MBR (master Boot Record)
+### <span class="translation-source-anchor" id="mbr-master-boot-record"></span>MBR (Rekodi Kuu ya Uanzishaji)
 
-MBR inachukua logical sector ya kwanza (LBA 0); entries zake nne za partition zenye baiti 16 huanza kwenye baiti ya 446. Eneo lililotangulia lina boot code na huenda likawa na disk signature.<sup>[[4]](#references)</sup>\
-Inaruhusu hadi **partitions 4** (zisizozidi **1** inaweza kuwa active/**bootable**). Hata hivyo, ukihitaji partitions zaidi unaweza kutumia **extended partitions**. **Baiti mbili** za mwisho za MBR yenye baiti 512 ni boot signature **0x55 0xAA**. Ni partition moja tu inayoweza kuwekewa alama ya active.\
-Kwa logical sectors za baiti 512, sehemu za sekta za biti 32 za MBR huwekea kikomo uwezo wa kushughulikia anwani hadi takriban **2 TiB** (2.2 TB).<sup>[[4]](#references)</sup>
+MBR inachukua sekta ya kwanza ya kimantiki (LBA 0); maingizo yake manne ya partisheni, yenye baiti 16 kila moja, huanza kwenye baiti ya 446. Eneo lililotangulia linajumuisha msimbo wa uanzishaji na huenda likajumuisha sahihi ya diski.<sup>[[4]](#references)</sup>\
+Inaruhusu hadi **partisheni 4** (zisizozidi **1 tu** zinaweza kuwa amilifu/**za kuanzisha**). Hata hivyo, ikiwa unahitaji partisheni zaidi, unaweza kutumia **partisheni zilizopanuliwa**. **Baiti mbili** za mwisho za MBR ya baiti 512 ndizo sahihi ya uanzishaji **0x55 0xAA**. Partisheni moja tu inaweza kuwekewa alama kuwa amilifu.\
+Kwa sekta za kimantiki za baiti 512, sehemu za sekta za MBR zenye biti 32 huweka kikomo cha anwani hadi takriban **TiB 2** (TB 2.2).<sup>[[4]](#references)</sup>
 
-![Partitions - MBR (master Boot Record): MBR inaruhusu ukubwa wa juu wa 2.2TB](<../../../images/image (350).png>)
+![Partisheni - MBR (Rekodi Kuu ya Uanzishaji): MBR huruhusu hadi TB 2.2](<../../../images/image (350).png>)
 
-![Partitions - MBR (master Boot Record): MBR inaruhusu ukubwa wa juu wa 2.2TB](<../../../images/image (304).png>)
+![Partisheni - MBR (Rekodi Kuu ya Uanzishaji): MBR huruhusu hadi TB 2.2](<../../../images/image (304).png>)
 
-Katika **baiti 440 hadi 443** za MBR unaweza kupata **Windows Disk Signature** (ikiwa Windows inatumika). Herufi ya logical drive ya hard disk hutegemea Windows Disk Signature. Kubadilisha signature hii kunaweza kuzuia Windows kuwaka (tool: [**Active Disk Editor**](https://www.disk-editor.org/index.html)**)**.
+Kutoka kwenye **baiti ya 440 hadi ya 443** ya MBR unaweza kupata **Sahihi ya Diski ya Windows** (ikiwa Windows inatumika). Herufi ya kiendeshi cha kimantiki ya diski kuu hutegemea Sahihi ya Diski ya Windows. Kubadilisha sahihi hii kunaweza kuzuia Windows kuwaka (zana: [**Active Disk Editor**](https://www.disk-editor.org/index.html)).
 
-![Partitions - MBR (master Boot Record): Katika baiti 440 hadi 443 za MBR unaweza kupata Windows Disk Signature (ikiwa Windows inatumika). Herufi ya logical drive ya hard disk...](<../../../images/image (310).png>)
+![Partisheni - MBR (Rekodi Kuu ya Uanzishaji): Kutoka kwenye baiti ya 440 hadi ya 443 ya MBR unaweza kupata Sahihi ya Diski ya Windows (ikiwa Windows inatumika). Herufi ya kiendeshi cha kimantiki ya diski kuu...](<../../../images/image (310).png>)
 
-**Muundo**
+**Umbizo**
 
-| Offset      | Length     | Kipengee                |
+| Nafasi ya kuanzia      | Urefu     | Kipengee                |
 | ----------- | ---------- | ------------------- |
-| 0 (0x00)    | 446(0x1BE) | Boot code           |
-| 446 (0x1BE) | 16 (0x10)  | Partition ya kwanza     |
-| 462 (0x1CE) | 16 (0x10)  | Partition ya pili    |
-| 478 (0x1DE) | 16 (0x10)  | Partition ya tatu     |
-| 494 (0x1EE) | 16 (0x10)  | Partition ya nne    |
-| 510 (0x1FE) | 2 (0x2)    | Signature 0x55 0xAA |
+| 0 (0x00)    | 446(0x1BE) | Msimbo wa uanzishaji           |
+| 446 (0x1BE) | 16 (0x10)  | Sehemu ya kwanza     |
+| 462 (0x1CE) | 16 (0x10)  | Sehemu ya pili    |
+| 478 (0x1DE) | 16 (0x10)  | Sehemu ya tatu     |
+| 494 (0x1EE) | 16 (0x10)  | Sehemu ya nne    |
+| 510 (0x1FE) | 2 (0x2)    | Sahihi 0x55 0xAA |
 
-**Muundo wa Rekodi ya Partition**
+**Muundo wa Rekodi ya Sehemu**
 
-| Offset    | Length   | Kipengee                                                   |
+| Uhamisho    | Urefu   | Kipengee                                                   |
 | --------- | -------- | ------------------------------------------------------ |
-| 0 (0x00)  | 1 (0x01) | Alama ya active (0x80 = bootable)                          |
-| 1 (0x01)  | 1 (0x01) | Start head                                             |
-| 2 (0x02)  | 1 (0x01) | Start sector (biti 0-5); biti za juu za cylinder (6- 7) |
-| 3 (0x03)  | 1 (0x01) | Biti 8 za chini za start cylinder                           |
-| 4 (0x04)  | 1 (0x01) | Msimbo wa aina ya partition (0x83 = Linux)                     |
-| 5 (0x05)  | 1 (0x01) | End head                                               |
-| 6 (0x06)  | 1 (0x01) | End sector (biti 0-5); biti za juu za cylinder (6- 7)   |
-| 7 (0x07)  | 1 (0x01) | Biti 8 za chini za end cylinder                             |
-| 8 (0x08)  | 4 (0x04) | Sekta zinazotangulia partition (little endian)            |
-| 12 (0x0C) | 4 (0x04) | Sekta zilizo kwenye partition                                   |
+| 0 (0x00)  | 1 (0x01) | Alama ya kuwezesha (0x80 = inaweza kuwashwa)                          |
+| 1 (0x01)  | 1 (0x01) | Kichwa cha kuanzia                                             |
+| 2 (0x02)  | 1 (0x01) | Sekta ya mwanzo (biti 0-5); biti za juu za silinda (6-7) |
+| 3 (0x03)  | 1 (0x01) | Biti 8 za chini za silinda ya mwanzo                           |
+| 4 (0x04)  | 1 (0x01) | Msimbo wa aina ya kizigeu (0x83 = Linux)                     |
+| 5 (0x05)  | 1 (0x01) | Kichwa cha mwisho                                               |
+| 6 (0x06)  | 1 (0x01) | Sekta ya mwisho (biti 0-5); biti za juu za silinda (6-7)   |
+| 7 (0x07)  | 1 (0x01) | Biti 8 za chini za silinda ya mwisho                             |
+| 8 (0x08)  | 4 (0x04) | Sekta zilizotangulia kizigeu (mpangilio mdogo wa baiti)            |
+| 12 (0x0C) | 4 (0x04) | Sekta katika kizigeu                                   |
 
-Ili kukagua partition katika image ya MBR ya diski nzima, kwanza pata start LBA yake na ukubwa wa logical sector. `mount` hutumia **byte offset**, si LBA; mfano ulio hapa chini unatumika tu kwa image yenye sekta za baiti 512 ambayo partition yake inaanzia LBA 63. Kwa image zisizoaminika au mifumo ya faili inayotumia journal, badala yake tumia utaratibu uliotengwa, wa kusoma tu, katika [Image Acquisition & Mount](../image-acquisition-and-mount.md).<sup>[[5]](#references)[[11]](#references)</sup>
+Ili kukagua kizigeu katika picha ya MBR ya diski nzima, pata kwanza LBA ya mwanzo na ukubwa wa sekta ya kimantiki. `mount` hupokea **offseti ya baiti**, si LBA; mfano ulio hapa chini ni sahihi tu kwa picha yenye sekta za baiti 512 ambayo kizigeu chake huanza kwenye LBA 63. Kwa picha zisizoaminika au mifumo ya faili yenye jarida, tumia utaratibu uliotengwa wa kusoma tu katika [Upataji na Uwekaji wa Picha](../image-acquisition-and-mount.md) badala yake.<sup>[[5]](#references)[[11]](#references)</sup>
 
-![Partitions - MBR (master Boot Record): Ili ku-mount MBR kwenye Linux, kwanza unahitaji kupata offset ya mwanzo (unaweza kutumia fdisk na amri ya p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
+![Vigeu - MBR (Rekodi Kuu ya Kuwasha): Ili kuweka MBR kwenye Linux, kwanza unahitaji kupata offseti ya mwanzo (unaweza kutumia fdisk na amri ya p)](<../../../images/image (413) (3) (3) (3) (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png>)
 
 ```bash
 mmls -b 512 /path/to/image.dd  # Confirm the start LBA from this image
 sudo mount -o ro,loop,offset=$((63 * 512)),noatime /path/to/image.dd /media/part/
 ```
 
-**LBA (Logical block addressing)**
+**Uwekaji Anwani wa Kizuizi cha Kimantiki (LBA)**
 
-**Logical block addressing** (**LBA**) ni mpango wa kawaida unaotumika **kubainisha mahali zilipo block** za data zilizohifadhiwa kwenye vifaa vya hifadhi ya kompyuta, kwa kawaida mifumo ya hifadhi ya pili kama vile hard disk drives. LBA ni mpango rahisi sana wa uelekezaji wa mstari; **block hutambuliwa kwa faharasa ya nambari kamili**, ambapo block ya kwanza ni LBA 0, ya pili ni LBA 1, na kuendelea.
+**Uwekaji anwani wa kizuizi cha kimantiki** (**LBA**) ni mpangilio wa kawaida unaotumika **kubainisha mahali pa vizuizi** vya data vilivyohifadhiwa kwenye vifaa vya hifadhi ya kompyuta, kwa kawaida mifumo ya hifadhi saidizi kama vile diski kuu. LBA ni mpangilio rahisi hasa wa uwekaji anwani wa mstari; **vizuizi hutambuliwa kwa kutumia faharasa kamili**, huku kizuizi cha kwanza kikiwa LBA 0, cha pili LBA 1, na kuendelea.
 
-### GPT (GUID Partition Table)
+### <span class="translation-source-anchor" id="gpt-guid-partition-table"></span>GPT (Jedwali la Vigeu la GUID)
 
-GUID Partition Table (GPT) huhifadhi GUID ya kipekee kwa kila partition na hutumia metadata ya msingi na ya chelezo. Mpangilio wake hutofautiana na MBR kama ifuatavyo:<sup>[[4]](#references)</sup>
+Jedwali la Vigeu la GUID (GPT) huhifadhi GUID ya kipekee kwa kila kizigeu na hutumia metadata ya msingi na chelezo. Mpangilio wake unatofautiana na MBR kama ifuatavyo:<sup>[[4]](#references)</sup>
 
-- **Mahali na Ukubwa**: LBA 0 ina **protective MBR**. GPT header ya msingi iko kwenye LBA 1; array ya partition entries hufuata, na array pamoja na header ya chelezo viko mwisho wa disk. GPT hutumia sehemu za LBA za biti 64, ilhali partition entries za MBR hutumia sehemu za LBA za biti 32.
-- **Vikomo vya Partition**: Array ya kawaida ya 16-KiB ya entries huhifadhi **entries 128 zenye baiti 128 kila moja**, lakini idadi ya entries hurekodiwa kwenye header badala ya kubainishwa moja kwa moja na GPT. Ukubwa unaoweza kushughulikiwa pia hutegemea ukubwa wa logical sector (takriban **9.4 ZB** kwa sectors za baiti 512).<sup>[[4]](#references)</sup>
-- **Majina ya Partition**: Hutoa uwezo wa kuzipa partition majina yenye hadi herufi 36 za Unicode.
+- **Mahali na Ukubwa**: LBA 0 ina **MBR ya ulinzi**. Kichwa cha msingi cha GPT kiko kwenye LBA 1; safu ya maingizo ya vigeu hufuata, na safu ya chelezo pamoja na kichwa chake viko mwisho wa diski. GPT hutumia sehemu za LBA za biti 64, ilhali maingizo ya vigeu ya MBR hutumia sehemu za LBA za biti 32.
+- **Vikomo vya Vigeu**: Safu ya kawaida ya maingizo ya KiB 16 huhifadhi **maingizo 128 ya baiti 128**, lakini idadi ya maingizo huwekwa kwenye kichwa badala ya kubainishwa moja kwa moja na GPT. Ukubwa unaoweza kufikiwa pia hutegemea ukubwa wa sekta ya kimantiki (takriban **9.4 ZB** kwa sekta za baiti 512).<sup>[[4]](#references)</sup>
+- **Majina ya Vigeu**: Hutoa uwezo wa kuzipa vigeu majina yenye hadi vibambo 36 vya Unicode.
 
 **Ustahimilivu na Urejeshaji wa Data**:
 
-- **Uredundansi**: Tofauti na MBR, GPT haihifadhi data ya partitioning na boot katika sehemu moja tu. Huiga data hii sehemu mbalimbali za disk, na hivyo kuongeza uadilifu na ustahimilivu wa data.
-- **Cyclic Redundancy Check (CRC)**: Header na array ya partition entries kila moja ina CRC32. CRC hutambua kutolingana; haifuatilii disk mfululizo wala kuitengeneza yenyewe. Ikiwa nakala ya msingi si halali, hakiki nakala ya chelezo kwenye LBA ya mwisho kabla ya kufanya urejeshaji wowote kwenye nakala ya kufanya kazi.<sup>[[4]](#references)</sup>
+- **Uwekaji Nakala Ziada**: Tofauti na MBR, GPT haiweki data ya vigeu na ya kuwasha mahali pamoja pekee. Huiga data hii sehemu mbalimbali za diski, na hivyo kuimarisha uadilifu na ustahimilivu wa data.
+- **Ukaguzi wa Ujirudiaji wa Mzunguko (CRC)**: Kichwa na safu ya maingizo ya vigeu kila kimoja kina CRC32. CRC hutambua kutolingana; haifuatilii diski kila mara wala haiirekebishi yenyewe. Nakala ya msingi ikiwa batili, thibitisha nakala ya chelezo kwenye LBA ya mwisho kabla ya kujaribu urejeshaji wowote kwenye nakala inayofanyiwa kazi.<sup>[[4]](#references)</sup>
 
-**Protective MBR (LBA0)**:
+**MBR ya Ulinzi (LBA0)**:
 
-- GPT hudumisha uoanifu wa nyuma kupitia protective MBR. Kipengele hiki kiko kwenye nafasi ya MBR ya zamani, lakini kimeundwa kuzuia zana za zamani zinazotegemea MBR zisifute kimakosa disks za GPT, hivyo kulinda uadilifu wa data kwenye disks zilizofomatiwa kwa GPT.
+- GPT hudumisha uoanifu wa kurudi nyuma kupitia MBR ya ulinzi. Kipengele hiki kiko katika eneo la MBR ya zamani, lakini kimeundwa kuzuia zana za zamani zinazotumia MBR kufuta kimakosa diski za GPT, hivyo kulinda uadilifu wa data kwenye diski zilizoumbizwa kwa GPT.
 
-![Mpangilio wa diski ya GPT wenye MBR ya ulinzi, jedwali kuu la sehemu za diski na jedwali la akiba mwishoni mwa diski](<../../../images/image (1062).png>)
+![Mpangilio wa diski ya GPT yenye MBR ya ulinzi, jedwali la msingi la vigeu na jedwali la chelezo mwisho wa diski](<../../../images/image (1062).png>)
 
 Kbolino / Scorpiuss · [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GUID_Partition_Table_Scheme.svg) · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) · PNG, 240 × 330.
 
-**Hybrid MBR (LBA 0 + GPT)**
+**MBR Mseto (LBA 0 + GPT)**
 
-[From Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table).<sup>[[1]](#references)</sup>
+[Kutoka Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table).<sup>[[1]](#references)</sup>
 
-Katika mifumo ya uendeshaji inayotumia **boot ya GPT kupitia huduma za BIOS** badala ya EFI, sector ya kwanza bado inaweza kutumika kuhifadhi msimbo wa hatua ya kwanza ya **bootloader**, lakini **umebadilishwa** ili kutambua **partition** za **GPT**. Bootloader katika MBR haipaswi kudhani kuwa ukubwa wa sector ni baiti 512.
+Katika mifumo ya uendeshaji inayotumia **uwashaji unaotegemea GPT kupitia huduma za BIOS** badala ya EFI, sekta ya kwanza bado inaweza kutumika kuhifadhi hatua ya kwanza ya msimbo wa **kipakiaji cha kuwasha** , lakini **ikabadilishwa** ili kutambua **vigeu** vya **GPT**. Kipakiaji cha kuwasha katika MBR hakipaswi kudhani kuwa ukubwa wa sekta ni baiti 512.
 
-**Header ya partition table (LBA 1)**
+**Kichwa cha jedwali la vigeu (LBA 1)**
 
-[From Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table).<sup>[[1]](#references)</sup>
+[Kutoka Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table).<sup>[[1]](#references)</sup>
 
-Header ya partition table hufafanua block zinazoweza kutumika kwenye disk. Pia hufafanua idadi na ukubwa wa partition entries zinazounda partition table (offsets 80 na 84 katika table).
+Kichwa cha jedwali la kizigeu kinafafanua vizuizi vinavyoweza kutumika kwenye diski. Pia kinafafanua idadi na ukubwa wa maingizo ya kizigeu yanayounda jedwali la kizigeu (nafasi za kuanzia 80 na 84 katika jedwali).
 
-| Offset    | Length   | Contents                                                                                                                                                                     |
+| Nafasi ya kuanzia    | Urefu   | Yaliyomo                                                                                                                                                                     |
 | --------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 0 (0x00)  | 8 bytes  | Signature ("EFI PART", 45h 46h 49h 20h 50h 41h 52h 54h or 0x5452415020494645ULL[ ](https://en.wikipedia.org/wiki/GUID_Partition_Table#cite_note-8)kwenye mashine za little-endian) |
-| 8 (0x08)  | 4 bytes  | Revision 1.0 (00h 00h 01h 00h) kwa UEFI 2.8                                                                                                                                  |
-| 12 (0x0C) | 4 bytes  | Ukubwa wa header katika little endian (kwa baiti, kwa kawaida 5Ch 00h 00h 00h au baiti 92)                                                                                 |
-| 16 (0x10) | 4 bytes  | [CRC32](https://en.wikipedia.org/wiki/CRC32) ya header (offset +0 hadi ukubwa wa header) katika little endian, huku sehemu hii ikiwekwa sifuri wakati wa kukokotoa             |
-| 20 (0x14) | 4 bytes  | Imehifadhiwa; lazima iwe sifuri                                                                                                                                              |
-| 24 (0x18) | 8 bytes  | LBA ya sasa (mahali ilipo nakala hii ya header)                                                                                                                             |
-| 32 (0x20) | 8 bytes  | LBA ya chelezo (mahali ilipo nakala nyingine ya header)                                                                                                                     |
-| 40 (0x28) | 8 bytes  | LBA ya kwanza inayoweza kutumika kwa partition (LBA ya mwisho ya primary partition table + 1)                                                                                |
-| 48 (0x30) | 8 bytes  | LBA ya mwisho inayoweza kutumika (LBA ya kwanza ya secondary partition table − 1)                                                                                           |
-| 56 (0x38) | 16 bytes | Disk GUID katika mixed endian                                                                                                                                               |
-| 72 (0x48) | 8 bytes  | LBA ya mwanzo ya array ya partition entries (daima 2 kwenye nakala ya msingi)                                                                                                |
-| 80 (0x50) | 4 bytes  | Idadi ya partition entries kwenye array                                                                                                                                     |
-| 84 (0x54) | 4 bytes  | Ukubwa wa partition entry moja (kwa kawaida 80h au 128)                                                                                                                     |
-| 88 (0x58) | 4 bytes  | CRC32 ya array ya partition entries katika little endian                                                                                                                    |
-| 92 (0x5C) | \*       | Imehifadhiwa; lazima iwe sifuri katika sehemu iliyosalia ya block (baiti 420 kwa sector yenye ukubwa wa baiti 512; lakini inaweza kuwa zaidi kwa sector kubwa)               |
+| 0 (0x00)  | baiti 8  | Sahihi ("EFI PART", 45h 46h 49h 20h 50h 41h 52h au 0x5452415020494645ULL[ ](https://en.wikipedia.org/wiki/GUID_Partition_Table#cite_note-8)kwenye mashine zinazotumia mpangilio wa baiti mdogo kwanza) |
+| 8 (0x08)  | baiti 4  | Toleo la 1.0 (00h 00h 01h 00h) kwa UEFI 2.8                                                                                                                                  |
+| 12 (0x0C) | baiti 4  | Ukubwa wa kichwa katika mpangilio wa baiti ndogo kwanza (kwa baiti, kwa kawaida 5Ch 00h 00h 00h au baiti 92)                                                                                                 |
+| 16 (0x10) | baiti 4  | [CRC32](https://en.wikipedia.org/wiki/CRC32) ya kichwa (nafasi ya kuanzia +0 hadi ukubwa wa kichwa) katika mpangilio wa baiti ndogo kwanza; sehemu hii huwekwa kuwa sifuri wakati wa kukokotoa                             |
+| 20 (0x14) | baiti 4  | Imehifadhiwa; lazima iwe sifuri                                                                                                                                                       |
+| 24 (0x18) | baiti 8  | LBA ya sasa (mahali pa nakala hii ya kichwa)                                                                                                                                   |
+| 32 (0x20) | baiti 8  | LBA ya chelezo (mahali pa nakala nyingine ya kichwa)                                                                                                                               |
+| 40 (0x28) | baiti 8  | LBA ya kwanza inayoweza kutumika kwa sehemu za diski (LBA ya mwisho ya jedwali la msingi la sehemu za diski + 1)                                                                                                       |
+| 48 (0x30) | baiti 8  | LBA ya mwisho inayoweza kutumika (LBA ya kwanza ya jedwali la pili la sehemu za diski − 1)                                                                                                                    |
+| 56 (0x38) | baiti 16 | GUID ya diski katika mpangilio mchanganyiko wa endian                                                                                                                                                    |
+| 72 (0x48) | baiti 8  | LBA ya kuanzia ya safu ya maingizo ya sehemu za diski (daima ni 2 katika nakala ya msingi)                                                                                                     |
+| 80 (0x50) | baiti 4  | Idadi ya maingizo ya sehemu za diski katika safu                                                                                                                                         |
+| 84 (0x54) | baiti 4  | Ukubwa wa ingizo moja la sehemu ya diski (kwa kawaida 80h au 128)                                                                                                                        |
+| 88 (0x58) | baiti 4  | CRC32 ya safu ya maingizo ya sehemu za diski katika mpangilio wa little endian                                                                                                                            |
+| 92 (0x5C) | \*       | Imehifadhiwa; lazima ijazwe sufuri katika sehemu iliyobaki ya bloku (baiti 420 kwa ukubwa wa sekta wa baiti 512; lakini inaweza kuwa zaidi kwa ukubwa mkubwa wa sekta)                                      |
 
-**Partition entries (LBA 2–33)**
+**Maingizo ya sehemu (LBA 2–33)**
 
-| Muundo wa GUID partition entry |          |                                                                                                               |
-| ------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------- |
-| Offset                         | Length   | Contents                                                                                                      |
-| 0 (0x00)                       | 16 bytes | [Partition type GUID](https://en.wikipedia.org/wiki/GUID_Partition_Table#Partition_type_GUIDs) (mixed endian) |
-| 16 (0x10)                      | 16 bytes | GUID ya kipekee ya partition (mixed endian)                                                                   |
-| 32 (0x20)                      | 8 bytes  | LBA ya kwanza ([little endian](https://en.wikipedia.org/wiki/Little_endian))                                  |
-| 40 (0x28)                      | 8 bytes  | LBA ya mwisho (inajumuishwa, kwa kawaida ni isiyo shufwa)                                                     |
-| 48 (0x30)                      | 8 bytes  | Bendera za sifa (kwa mfano, biti ya 60 huashiria ya kusoma pekee)                                             |
-| 56 (0x38)                      | 72 bytes | Jina la partition (vitengo 36 vya msimbo wa [UTF-16](https://en.wikipedia.org/wiki/UTF-16)LE)                 |
+| Muundo wa ingizo la sehemu la GUID |          |                                                                                                               |
+| --------------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
+| Mkao                      | Urefu   | Yaliyomo                                                                                                      |
+| 0 (0x00)                    | baiti 16 | [GUID ya aina ya sehemu](https://en.wikipedia.org/wiki/GUID_Partition_Table#Partition_type_GUIDs) (mpangilio mchanganyiko wa endian) |
+| 16 (0x10)                   | baiti 16 | GUID ya kipekee ya sehemu (mpangilio mchanganyiko wa endian)                                                                          |
+| 32 (0x20)                   | baiti 8  | LBA ya kwanza ([endian ndogo](https://en.wikipedia.org/wiki/Little_endian))                                      |
+| 40 (0x28)                   | baiti 8  | LBA ya mwisho (ikijumuishwa, kwa kawaida isiyo shufwa)                                                                             |
+| 48 (0x30)                   | baiti 8  | Bendera za sifa (k.m. biti 60 huashiria ya kusomeka pekee)                                                               |
+| 56 (0x38)                   | baiti 72 | Jina la sehemu (vipashio 36 vya msimbo vya [UTF-16](https://en.wikipedia.org/wiki/UTF-16)LE)                               |
 
-**Aina za Partition**
+**Aina za Sehemu**
 
-![MBR (master Boot Record) - GPT (GUID Partition Table): 56 (0x38) | 72 bytes | Jina la partition (vitengo 36 vya msimbo wa UTF-16LE)](<../../../images/image (83).png>)
+![MBR (Master Boot Record) - GPT (Jedwali la Vigawanyo la GUID): 56 (0x38) | baiti 72 | Jina la kigawanyo (vitengo 36 vya msimbo wa UTF-16LE)](<../../../images/image (83).png>)
 
-Aina zaidi za partition zinapatikana kwenye [https://en.wikipedia.org/wiki/GUID_Partition_Table](https://en.wikipedia.org/wiki/GUID_Partition_Table).<sup>[[1]](#references)</sup>
+Aina zaidi za vigawanyo katika [https://en.wikipedia.org/wiki/GUID_Partition_Table](https://en.wikipedia.org/wiki/GUID_Partition_Table).<sup>[[1]](#references)</sup>
 
-### Ukaguzi
+### <span class="translation-source-anchor" id="inspecting"></span>Ukaguzi
 
-Baada ya kupachika picha ya forensics kwa kutumia [**ArsenalImageMounter**](https://arsenalrecon.com/downloads/), unaweza kukagua sector ya kwanza kwa kutumia zana ya Windows [**Active Disk Editor**](https://www.disk-editor.org/index.html)**.** Kwenye picha ifuatayo, **MBR** ilitambuliwa kwenye **sector 0** na kufasiriwa:
+Baada ya kuweka picha ya uchunguzi wa kidijitali kwenye mfumo kwa kutumia [**ArsenalImageMounter**](https://arsenalrecon.com/downloads/), unaweza kukagua sekta ya kwanza kwa kutumia zana ya Windows [**Active Disk Editor**](https://www.disk-editor.org/index.html). Katika picha ifuatayo, **MBR** iligunduliwa kwenye **sekta ya 0** na kufasiriwa:
 
-![GPT (GUID Partition Table) - Ukaguzi: Baada ya kupachika picha ya forensics kwa kutumia ArsenalImageMounter, unaweza kukagua sector ya kwanza kwa kutumia zana ya Windows Active Disk Editor. Kwenye...](<../../../images/image (354).png>)
+![GPT (Jedwali la Vigawanyo la GUID) - Ukaguzi: Baada ya kuweka picha ya uchunguzi wa kidijitali kwenye mfumo kwa kutumia ArsenalImageMounter, unaweza kukagua sekta ya kwanza kwa kutumia zana ya Windows Active Disk Editor. Katika...](<../../../images/image (354).png>)
 
-Kwa GPT, tafuta signature ya _EFI PART_ kwenye header ya msingi katika **LBA 1**; LBA 0 bado ina protective MBR.<sup>[[4]](#references)</sup>
+Kwa GPT, tafuta sahihi ya _EFI PART_ katika kichwa msingi kwenye **LBA 1**; LBA 0 bado ina MBR ya ulinzi.<sup>[[4]](#references)</sup>
 
-### Kutafuta data nje ya partition zilizoorodheshwa
+### <span class="translation-source-anchor" id="finding-data-outside-listed-partitions"></span>Kutafuta data nje ya vigawanyo vilivyoorodheshwa
 
-Partition entry iliyofutwa au nafasi iliyoachwa bila kutumika kimakusudi inaweza kuacha filesystem nje ya ramani ya sasa ya partition. Kwenye **nakala ghafi iliyothibitishwa ya kufanya kazi**, orodhesha safu zisizotengwa, kisha jaribu LBA ya mwanzo inayowezekana kama filesystem. `mmls` na `fsstat` hutumia **offsets za sector**; zipatie zote mbili ukubwa halisi wa logical sector. Usizichukulie sectors za metadata za GPT kimakosa kuwa volume iliyofichwa.<sup>[[5]](#references)[[6]](#references)</sup>
+Ingizo la kigawanyo lililofutwa au nafasi iliyoachwa bila kutumika kimakusudi inaweza kuacha mfumo wa faili nje ya ramani ya sasa ya vigawanyo. Kwenye **nakala ghafi ya kufanya kazi iliyothibitishwa**, orodhesha maeneo yasiyotengwa, kisha jaribu LBA ya mwanzo inayowezekana kama mfumo wa faili. `mmls` na `fsstat` hutumia **mifarakano ya sekta**; ipe zote ukubwa halisi wa sekta ya kimantiki. Usikosee sekta za metadata za GPT kuwa ujazo uliofichwa.<sup>[[5]](#references)[[6]](#references)</sup>
 
 ```bash
 mmls -b 512 -A disk.img                # Unallocated ranges: Start and Length
 fsstat -b 512 -o 2048 disk.img       # Replace 2048 with a candidate Start LBA
 ```
 
-Ikiwa `fsstat` haiwezi kutambua mfumo wa faili mwanzoni mwa pengo, tumia TestDisk **Analyse → Quick Search**, kisha **Deeper Search** ikihitajika. Bonyeza `P` kwenye mgombea ili kukagua faili; usichague **Write** kwenye ushahidi. Kwenye picha za GPT, `sgdisk --verify disk.img` hukagua CRC na ulinganifu wa jedwali kuu na nakala rudufu, lakini kichwa rudufu kinaweza kuwa kimepitwa na wakati baada ya kugawa upya, kwa hiyo thibitisha mipaka ya wagombea kwa kutumia miundo ya mfumo wa faili kabla ya kurejesha.<sup>[[9]](#references)[[10]](#references)[[4]](#references)</sup>
+Ikiwa `fsstat` haiwezi kutambua mfumo wa faili mwanzoni mwa nafasi hiyo, tumia TestDisk **Analyse → Quick Search**, kisha **Deeper Search** ikihitajika. Bonyeza `P` kwenye chaguo linalowezekana ili kukagua faili; usichague **Write** kwenye ushahidi. Kwenye picha za GPT, `sgdisk --verify disk.img` hukagua CRC na ulinganifu wa kichwa kikuu na cha hifadhi, lakini kichwa cha hifadhi kinaweza kuwa kimepitwa na wakati baada ya kugawa upya, kwa hiyo thibitisha mipaka inayowezekana kwa kutumia miundo ya mfumo wa faili kabla ya urejeshaji.<sup>[[9]](#references)[[10]](#references)[[4]](#references)</sup>
 
-## Mifumo ya Faili
+## <span class="translation-source-anchor" id="file-systems"></span>Mifumo ya Faili
 
-### Orodha ya mifumo ya faili ya Windows
+### <span class="translation-source-anchor" id="windows-file-systems-list"></span>Orodha ya mifumo ya faili ya Windows
 
 - **FAT12/16**: MSDOS, WIN95/98/NT/200
 - **FAT32**: 95/2000/XP/2003/VISTA/7/8/10
@@ -159,96 +159,96 @@ Ikiwa `fsstat` haiwezi kutambua mfumo wa faili mwanzoni mwa pengo, tumia TestDis
 
 ### FAT
 
-Mfumo wa faili wa **FAT (File Allocation Table)** umeundwa kuzunguka sehemu yake kuu, jedwali la ugawaji wa faili, lililowekwa mwanzoni mwa volume. Volume huwa na **nakala mbili za FAT**, ingawa BPB inaruhusu moja. FAT12/16 huweka saraka kuu kwenye eneo lisilobadilika; FAT32 huhifadhi saraka yake kuu katika eneo la data, kwenye cluster iliyoainishwa na `BPB_RootClus`.<sup>[[7]](#references)</sup>
+Mfumo wa faili wa **FAT (Jedwali la Ugawaji wa Faili)** umeundwa kuzunguka sehemu yake kuu, jedwali la ugawaji wa faili, lililowekwa mwanzoni mwa ujazo. Kwa kawaida, ujazo huwa na **nakala mbili za FAT**, ingawa BPB inaruhusu nakala moja. FAT12/16 huweka saraka ya msingi katika eneo lisilobadilika; FAT32 huhifadhi saraka yake ya msingi katika eneo la data, kwenye klasta iliyotajwa na `BPB_RootClus`.<sup>[[7]](#references)</sup>
 
-Kipimo cha ugawaji ni **cluster**: `BPB_BytsPerSec × BPB_SecPerClus`, ambacho si lazima kiwe baiti 512. Aina ya FAT huamuliwa na idadi ya cluster za data, si mfuatano wa toleo kwenye boot sector. Mipaka ya idadi ya cluster ni:<sup>[[7]](#references)</sup>
+Kipimo cha ugawaji ni **klasta**: `BPB_BytsPerSec × BPB_SecPerClus`, ambacho si lazima kiwe baiti 512. Aina ya FAT hubainishwa na idadi ya klasta za data, si kwa mfuatano wa toleo katika sekta ya kuwasha. Mipaka ya idadi ya klasta ni:<sup>[[7]](#references)</sup>
 
-- **FAT12**: chini ya cluster 4,085 za data.
-- **FAT16**: cluster 4,085 hadi 65,524 za data.
-- **FAT32**: angalau cluster 65,525 za data; biti 28 pekee kati ya biti 32 za kila ingizo la FAT hutumika kwa nambari ya cluster.
+- **FAT12**: chini ya klasta 4,085 za data.
+- **FAT16**: klasta 4,085 hadi 65,524 za data.
+- **FAT32**: klasta 65,525 za data au zaidi; biti 28 pekee za kila ingizo la FAT la biti 32 hutumika kwa nambari ya klasta.
 
-Sehemu ya biti 32 ya ukubwa wa faili huweka kikomo cha faili ya kawaida kuwa **baiti 2³²−1** (chini kidogo ya 4 GiB).<sup>[[7]](#references)</sup>
+Sehemu ya ukubwa wa faili ya biti 32 huweka kikomo cha faili ya kawaida kuwa **baiti 2³²−1** (chini kidogo ya GiB 4).<sup>[[7]](#references)</sup>
 
-Vipengele muhimu vya saraka kuu, hasa kwa FAT12 na FAT16, ni pamoja na:
+Vipengele muhimu vya saraka ya msingi, hasa kwa FAT12 na FAT16, ni pamoja na:
 
-- **Jina la Faili/Folder** (hadi herufi 8)
+- **Jina la Faili/ Folda** (hadi vibambo 8)
 - **Sifa**
 - **Tarehe za Kuundwa, Kurekebishwa na Kufikiwa Mara ya Mwisho**
-- **Anwani ya Jedwali la FAT** (inayoonyesha cluster ya mwanzo ya faili)
+- **Anwani ya Jedwali la FAT** (inayoonyesha klasta ya mwanzo ya faili)
 - **Ukubwa wa Faili**
 
 ### EXT
 
-**Ext2** ndiyo mfumo wa faili unaotumika zaidi kwa partitions **zisizo na journaling** (**partitions ambazo hazibadiliki sana**), kama vile boot partition. **Ext3/4** zina **journaling** na kwa kawaida hutumika kwa **partitions nyingine**.
+**Ext2** ndiyo mfumo wa faili unaotumika sana kwa sehemu za diski **zisizo na uandishi wa kumbukumbu** (**sehemu ambazo hazibadiliki sana**) kama vile sehemu ya kuwasha. **Ext3/4** zina **uandishi wa kumbukumbu** na kwa kawaida hutumika kwa **sehemu nyingine**.
 
 ## **Metadata**
 
-Baadhi ya faili zina metadata. Taarifa hii inahusu maudhui ya faili na wakati mwingine inaweza kumvutia mchambuzi kwa kuwa, kutegemea aina ya faili, inaweza kuwa na taarifa kama:
+Baadhi ya faili huwa na metadata. Taarifa hizi zinahusu maudhui ya faili na wakati mwingine zinaweza kumvutia mchambuzi; kulingana na aina ya faili, zinaweza kuwa na taarifa kama vile:
 
 - Kichwa
 - Toleo la MS Office lililotumika
 - Mwandishi
 - Tarehe za kuundwa na kurekebishwa mara ya mwisho
-- Modeli ya kamera
-- Viwianishi vya GPS
+- Muundo wa kamera
+- Kuratibu za GPS
 - Taarifa za picha
 
 Unaweza kutumia zana kama [**exiftool**](https://exiftool.org) na [**Metadiver**](https://www.easymetadata.com/metadiver-2/) kupata metadata ya faili.
 
-## **Urejeshaji wa Faili Zilizofutwa**
+## <span class="translation-source-anchor" id="deleted-files-recovery"></span>**Kurejesha Faili Zilizofutwa**
 
-### Faili Zilizofutwa Zilizoandikwa Kwenye Rekodi
+### <span class="translation-source-anchor" id="logged-deleted-files"></span>Faili Zilizofutwa Zilizorekodiwa
 
-Kama ilivyoonekana awali, kuna maeneo kadhaa ambako faili hubaki kuhifadhiwa baada ya "kufutwa". Hii ni kwa sababu kwa kawaida kufuta faili kutoka kwenye mfumo wa faili huiweka tu alama kuwa imefutwa, lakini data haiguswi. Kisha, inawezekana kukagua rekodi za faili (kama vile MFT) na kupata faili zilizofutwa.<sup>[[2]](#references)</sup>
+Kama ilivyoonekana awali, kuna sehemu kadhaa ambapo faili bado huhifadhiwa baada ya "kufutwa". Hii ni kwa sababu kwa kawaida kufuta faili kutoka kwenye mfumo wa faili huiwekea tu alama kuwa imefutwa, lakini data haiguswi. Kisha, inawezekana kukagua rejista za faili (kama vile MFT) na kupata faili zilizofutwa.<sup>[[2]](#references)</sup>
 
-Pia, OS kwa kawaida huhifadhi taarifa nyingi kuhusu mabadiliko ya mfumo wa faili na nakala rudufu, kwa hiyo inawezekana kujaribu kuzitumia kurejesha faili au taarifa nyingi iwezekanavyo.
-
-
-{{#ref}}
-file-data-carving-recovery-tools.md
-{{#endref}}
-
-### **File Carving**
-
-**File carving** ni mbinu inayojaribu **kutafuta faili katika data nyingi**. Kuna njia kuu 3 ambazo zana kama hizi hutumia: **Kutegemea vichwa na miisho ya aina za faili**, kutegemea **miundo** ya aina za faili, na kutegemea **maudhui** yenyewe.
-
-File carving rahisi inayotegemea kichwa/mwisho hudhani kuwa vitalu viko mfululizo na inaweza kurejesha kipande tu faili inapogawanyika. Hiki si kikomo kamili: PhotoRec ina chaguo la **Paranoid → bruteforce** linalotumia CPU sana kwa baadhi ya JPEG zilizogawanyika, ilhali uunganishaji upya wa vipande unaotambua muundo wa faili unaweza kurejesha aina nyingine zinazotumika. Tazama [zana za file carving na urejeshaji](file-data-carving-recovery-tools.md#scalpel3-fragmented-carving) kwa utaratibu wa sasa wa kuunganisha upya vipande.<sup>[[8]](#references)</sup>
-
-Kuna zana kadhaa unazoweza kutumia kwa file carving, ukibainisha aina za faili unazotaka kutafuta
+Pia, kwa kawaida mfumo wa uendeshaji huhifadhi taarifa nyingi kuhusu mabadiliko ya mfumo wa faili na nakala rudufu, kwa hiyo inawezekana kujaribu kuzitumia kurejesha faili au taarifa nyingi iwezekanavyo.
 
 
 {{#ref}}
 file-data-carving-recovery-tools.md
 {{#endref}}
 
-### Data Stream **C**arving
+### <span class="translation-source-anchor" id="file-carving"></span>**Kuchonga Faili**
 
-Data Stream Carving inafanana na File Carving lakini **badala ya kutafuta faili kamili, hutafuta vipande vya taarifa vinavyovutia**.\
-Kwa mfano, badala ya kutafuta faili kamili yenye URL zilizoandikwa kwenye rekodi, mbinu hii itatafuta URL.
+**Kuchonga faili** ni mbinu inayojaribu **kutafuta faili ndani ya mkusanyiko mkubwa wa data**. Kuna njia kuu 3 ambazo zana za aina hii hutumia: **Kulingana na vichwa na vijachini vya aina za faili**, kulingana na **miundo** ya aina za faili na kulingana na **maudhui** yenyewe.
+
+Uchongaji rahisi wa kichwa/kijachini hudhani kuwa vitalu viko mfululizo na unaweza kurejesha kipande tu faili inapogawanyika. Hii si kikomo kamili: PhotoRec ina chaguo la **Paranoid → bruteforce** linalotumia CPU nyingi kwa baadhi ya JPEG zilizogawanyika, huku uunganishaji upya wa vipande unaozingatia umbizo ukiweza kurejesha aina nyingine zinazotumika. Tazama [zana za kuchonga na kurejesha faili](file-data-carving-recovery-tools.md#scalpel3-fragmented-carving) kwa utaratibu wa sasa wa kuunganisha upya vipande.<sup>[[8]](#references)</sup>
+
+Kuna zana kadhaa unazoweza kutumia kuchonga faili kwa kubainisha aina za faili unazotaka kutafuta
 
 
 {{#ref}}
 file-data-carving-recovery-tools.md
 {{#endref}}
 
-### Ufutaji Salama
+### <span class="translation-source-anchor" id="data-stream-carving"></span>Kuchonga **M**tiririko wa Data
 
-Ni wazi kuwa kuna njia za **kufuta faili na sehemu za rekodi zake kwa "usalama"**. Kwa mfano, inawezekana **kubadilisha maudhui** ya faili kwa data isiyo na maana mara kadhaa, kisha **kuondoa** **rekodi** za faili kutoka kwenye **$MFT** na **$LOGFILE**, na **kuondoa Volume Shadow Copies**.<sup>[[3]](#references)</sup>\
-Unaweza kugundua kuwa hata baada ya kufanya hivyo, huenda **bado kuna maeneo mengine yanayoonyesha kuwa faili hiyo ilikuwepo**; hilo ni kweli, na sehemu ya kazi ya mtaalamu wa forensics ni kuyapata.
+Kuchonga Mtiririko wa Data ni sawa na Kuchonga Faili, lakini **badala ya kutafuta faili kamili, hutafuta vipande vya taarifa vinavyovutia** .\
+Kwa mfano, badala ya kutafuta faili kamili yenye URL zilizorekodiwa, mbinu hii itatafuta URL.
+
+
+{{#ref}}
+file-data-carving-recovery-tools.md
+{{#endref}}
+
+### <span class="translation-source-anchor" id="secure-deletion"></span>Ufutaji Salama
+
+Ni wazi, kuna njia za **kufuta faili na sehemu za kumbukumbu zake kwa "usalama"**. Kwa mfano, inawezekana **kubatilisha maudhui** ya faili kwa data taka mara kadhaa, kisha **kuondoa** **kumbukumbu** kutoka kwenye **$MFT** na **$LOGFILE** zinazohusu faili hiyo, na **kuondoa Nakala za Kivuli za Kiasi**.<sup>[[3]](#references)</sup>\
+Unaweza kugundua kuwa hata baada ya kutekeleza hatua hiyo, kunaweza kuwa na **sehemu nyingine ambako uwepo wa faili bado umerekodiwa**, na hilo ni kweli; sehemu ya kazi ya mtaalamu wa uchunguzi wa kidijitali ni kuzitafuta.
 
 
 
 ## <span class="translation-source-anchor" id="references"></span>Marejeleo
 
 - [1] [Jedwali la Sehemu za GUID - Wikipedia](https://en.wikipedia.org/wiki/GUID_Partition_Table)
-- [2] [Jinsi ya kuchanganua ingizo za NTFS $I30 (saraka) ili kupata ushahidi wa faili zilizofutwa](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)
-- [3] [Huduma ya Volume Shadow Copy (VSS)](https://docs.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service)
-- [4] [Uainisho wa UEFI: Muundo wa diski ya GPT](https://uefi.org/specs/UEFI/2.9_A/05_GUID_Partition_Table_Format.html)
+- [2] [Jinsi ya kuchanganua maingizo ya NTFS $I30 (saraka) ili kupata ushahidi wa faili zilizofutwa](https://www.osforensics.com/faqs-and-tutorials/how-to-scan-ntfs-i30-entries-deleted-files.html)
+- [3] [Huduma ya Nakala ya Kivuli cha Kiasi (VSS)](https://docs.microsoft.com/en-us/windows-server/storage/file-server/volume-shadow-copy-service)
+- [4] [Uainisho wa UEFI: mpangilio wa diski wa GPT](https://uefi.org/specs/UEFI/2.9_A/05_GUID_Partition_Table_Format.html)
 - [5] [Mwongozo wa mmls wa The Sleuth Kit](https://sleuthkit.org/sleuthkit/man/mmls.html)
 - [6] [Mwongozo wa fsstat wa The Sleuth Kit](https://www.sleuthkit.org/sleuthkit/man/fsstat.html)
-- [7] [Uainisho wa FAT wa Microsoft](https://academy.cba.mit.edu/classes/networking_communications/SD/FAT.pdf)
-- [8] [Chaguo za urejeshaji za PhotoRec](https://www.cgsecurity.org/testdisk_doc/photorec.html)
-- [9] [Urejeshaji wa partitions zilizofutwa kwa TestDisk](https://www.cgsecurity.org/testdisk_doc/partition_recovery.html)
+- [7] [Uainisho wa Microsoft FAT](https://academy.cba.mit.edu/classes/networking_communications/SD/FAT.pdf)
+- [8] [Chaguo za urejeshaji wa PhotoRec](https://www.cgsecurity.org/testdisk_doc/photorec.html)
+- [9] [Urejeshaji wa sehemu zilizofutwa kwa TestDisk](https://www.cgsecurity.org/testdisk_doc/partition_recovery.html)
 - [10] [Mwongozo wa sgdisk](https://manpages.debian.org/trixie/gdisk/sgdisk.8.en.html)
 - [11] [Mwongozo wa mount(8)](https://man7.org/linux/man-pages/man8/mount.8.html)
 {{#include ../../../banners/hacktricks-training.md}}

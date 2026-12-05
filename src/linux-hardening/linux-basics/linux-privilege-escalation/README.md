@@ -540,13 +540,13 @@ echo 'cp /bin/bash /tmp/bash; chmod +s /tmp/bash' > /home/user/overwrite.sh
 
 ### <span class="translation-source-anchor" id="cron-using-a-script-with-a-wildcard-wildcard-injection"></span>Cron inayotumia hati yenye kadi-mwitu (udungaji wa kadi-mwitu)
 
-Ikiwa hati inayoendeshwa na root ina “**\***” ndani ya amri, unaweza kutumia hili kusababisha mambo yasiyotarajiwa (kama vile kuongeza ruhusa). Mfano:
+Ikiwa hati ya amri inaendeshwa na root na ina “\*” ndani ya amri, unaweza kutumia hili kusababisha mambo yasiyotarajiwa (kama vile kupandisha haki za ufikiaji). Mfano:
 
 ```bash
 rsync -a *.sh rsync://host.back/src/rbd #You can create a file called "-e sh myscript.sh" so the script will execute our script
 ```
 
-**Ikiwa kadi-mwitu imetanguliwa na njia kama** _**/some/path/\***_ **, haiwezi kudhulumiwa (hata** _**./\***_ **haiwezi).**
+**Kama kadi-mwitu imetanguliwa na njia kama** _**/some/path/\***_ **, haiko hatarini (hata** _./\*_ **haiko hatarini).**
 
 Soma ukurasa ufuatao kwa mbinu zaidi za kutumia vibaya kadi-mwitu:
 
@@ -1981,7 +1981,7 @@ Faili hizi huathiri nani anayeweza kuingia na jinsi:
 - **`/etc/securetty`**: huzuia mahali ambapo root inaweza kuingia (orodha ya TTY zinazoruhusiwa).
 - **`/etc/motd`**: bango linaloonyeshwa baada ya kuingia (linaweza kufichua maelezo ya mazingira au matengenezo).
 
-### PermitRootLogin
+### <span class="translation-source-anchor" id="permitrootlogin"></span>RuhusuKuingiaKamaMzizi
 
 Hubainisha kama root inaweza kuingia kwa kutumia ssh. Mpangilio chaguomsingi wa OpenSSH ya awali ni `prohibit-password`; usanidi wa usambazaji unaweza kuubatilisha. Thamani zinazowezekana:
 
@@ -1998,7 +1998,7 @@ Ufunguo wa faragha wa CA unaweza pia kutumika **bila kusomeka** na mtumiaji wa s
 
 Kwa njia tofauti ya uaminifu wa CA kwa kila akaunti, tazama [mkanganyiko wa kitenganishi cha mkuu wa cheti cha SSH](../../../network-services-pentesting/pentesting-ssh.md#ssh-certificate-principal-delimiter-confusion).
 
-### AuthorizedKeysFile
+### <span class="translation-source-anchor" id="authorizedkeysfile"></span>FailiYaFunguoZilizoidhinishwa
 
 Hubainisha faili zilizo na funguo za umma zinazoweza kutumika kwa uthibitishaji wa mtumiaji. Inaweza kuwa na tokeni kama `%h`, ambayo itabadilishwa na saraka ya nyumbani. **Unaweza kubainisha njia kamili** (zinazoanza na `/`) au **njia zinazohusiana na saraka ya nyumbani ya mtumiaji**. Kwa mfano:
 
@@ -2368,7 +2368,7 @@ Pata maelezo zaidi na uone muundo wa jumla unaoweza kutumika kwa mifumo mingine 
 ### <span class="translation-source-anchor" id="best-tool-to-look-for-linux-local-privilege-escalation-vectors-linpeas"></span>**Zana bora ya kutafuta njia za kupandisha haki za ndani kwenye Linux:** [**LinPEAS**](https://github.com/carlospolop/privilege-escalation-awesome-scripts-suite/tree/master/linPEAS)
 
 **LinEnum**: [https://github.com/rebootuser/LinEnum](https://github.com/rebootuser/LinEnum)(chaguo la -t)\
-**Enumy**: [https://github.com/luke-goddard/enumy](https://github.com/luke-goddard/enumy)\
+**Maadui**: [https://github.com/luke-goddard/enumy](https://github.com/luke-goddard/enumy)\
 **Ukaguzi wa Kupandisha Haki za Unix:** [http://pentestmonkey.net/tools/audit/unix-privesc-check](http://pentestmonkey.net/tools/audit/unix-privesc-check)\
 **Kikagua Haki za Ufikiaji za Linux:** [www.securitysift.com/download/linuxprivchecker.py](http://www.securitysift.com/download/linuxprivchecker.py)\
 **BeeRoot:** [https://github.com/AlessandroZ/BeRoot/tree/master/Linux](https://github.com/AlessandroZ/BeRoot/tree/master/Linux)\

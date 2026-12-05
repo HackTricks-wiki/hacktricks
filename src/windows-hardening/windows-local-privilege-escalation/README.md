@@ -643,7 +643,7 @@ for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executabl
 )
 ```
 
-**Kukagua ruhusa za folda zilizo na faili zinazotekelezeka za michakato (**[**Utekaji wa DLL**](dll-hijacking/index.html)**)**
+**Kukagua ruhusa za folda za faili zinazotekelezwa za michakato (**[**Utekaji nyara wa DLL**](dll-hijacking/index.html))
 
 ```bash
 for /f "tokens=2 delims='='" %%x in ('wmic process list full^|find /i "executablepath"^|find /i /v
@@ -817,7 +817,7 @@ Kwa ajili ya kugundua na kutumia vibaya athari hii ya kiusalama, unaweza kutumia
 
 Ikiwa huduma inaendeshwa kama **`LocalSystem`**, **`LocalService`**, **`NetworkService`**, au akaunti ya kikoa yenye mapendeleo, lakini **watumiaji wenye mapendeleo ya chini wanaweza kurekebisha EXE ya huduma au folda yake kuu**, mara nyingi huduma inaweza kutekwa kwa **kubadilisha jozi na kisha kuiwasha upya huduma**.
 
-**Angalia kama unaweza kurekebisha jozi inayoendeshwa na huduma** au kama una **ruhusa za kuandika kwenye folda** ambako jozi hiyo ipo ([**Utekaji wa DLL**](dll-hijacking/index.html)).\
+**Angalia kama unaweza kurekebisha faili jozi linalotekelezwa na huduma** au kama una **ruhusa za kuandika kwenye folda** ambako faili jozi hilo linapatikana ([**Utekaji wa DLL**](dll-hijacking/index.html)).\
 Unaweza kupata kila jozi inayoendeshwa na huduma kwa kutumia **wmic** (haipo kwenye system32), na kuangalia ruhusa zako kwa kutumia **icacls**:
 
 ```bash
@@ -1619,8 +1619,8 @@ function Get-ApplicationHost {
 
 ### SCClient / SCCM
 
-Angalia ikiwa `C:\Windows\CCM\SCClient.exe` ipo .\
-Visakinishaji **huendeshwa kwa ruhusa za SYSTEM**, vingi viko katika hatari ya **upakiaji wa DLL kutoka pembeni (Taarifa kutoka** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)**).**
+Angalia kama `C:\Windows\CCM\SCClient.exe` ipo.\
+Visakinishi **huendeshwa kwa mapendeleo ya SYSTEM**, vingi vinaweza kushambuliwa kupitia **upakiaji pembeni wa DLL (Taarifa kutoka** [**https://github.com/enjoiz/Privesc**](https://github.com/enjoiz/Privesc)).
 
 ```bash
 $result = Get-WmiObject -Namespace "root\ccm\clientSDK" -Class CCM_Application -Property * | select Name,SoftwareVersion
@@ -2578,7 +2578,7 @@ Ukitaka kusoma mfano wa [**jinsi ya kutoka kwenye uadilifu wa juu hadi System kw
 ### <span class="translation-source-anchor" id="dll-hijacking"></span>Utekaji wa DLL
 
 Ukifanikiwa **kuteka DLL** ambayo **inapakiwa** na **mchakato** unaoendeshwa kama **SYSTEM** , utaweza kutekeleza msimbo wowote kwa kutumia ruhusa hizo. Kwa hiyo, utekaji wa DLL pia ni muhimu kwa aina hii ya upandishaji wa ruhusa; zaidi ya hayo, ni **rahisi zaidi kufanikisha kutoka kwa mchakato wenye uadilifu wa juu** , kwa kuwa utakuwa na **ruhusa za kuandika** kwenye folda zinazotumiwa kupakia DLL.\
-**Unaweza** [**kujifunza zaidi kuhusu utekaji wa DLL hapa**](dll-hijacking/index.html).
+**Unaweza** [**kujifunza zaidi kuhusu utekaji nyara wa DLL hapa**](dll-hijacking/index.html).
 
 ### <span class="translation-source-anchor" id="from-administrator-or-network-service-to-system"></span>**Kuanzia kwa Administrator au Network Service hadi System**
 
@@ -2602,7 +2602,7 @@ Ukifanikiwa **kuteka DLL** ambayo **inapakiwa** na **mchakato** unaoendeshwa kam
 
 [**PrivescCheck**](https://github.com/itm4n/PrivescCheck)\
 [**PowerSploit-Privesc(PowerUP)**](https://github.com/PowerShellMafia/PowerSploit) **-- Hukagua usanidi usio sahihi na faili nyeti (**[**angalia hapa**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**). Imepatikana.**\
-[**JAWS**](https://github.com/411Hall/JAWS) **-- Hukagua baadhi ya usanidi usio sahihi unaowezekana na kukusanya maelezo (**[**angalia hapa**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)**).**\
+[**JAWS**](https://github.com/411Hall/JAWS) **-- Angalia baadhi ya usanidi usio sahihi unaowezekana na ukusanye maelezo (**[**angalia hapa**](https://github.com/carlospolop/hacktricks/blob/master/windows/windows-local-privilege-escalation/broken-reference/README.md)).\
 [**privesc** ](https://github.com/enjoiz/Privesc)**-- Hukagua usanidi usio sahihi**\
 [**SessionGopher**](https://github.com/Arvanaghi/SessionGopher) **-- Hutoa taarifa za vipindi vilivyohifadhiwa vya PuTTY, WinSCP, SuperPuTTY, FileZilla na RDP. Tumia -Thorough ndani ya mfumo wa ndani.**\
 [**Invoke-WCMDump**](https://github.com/peewpw/Invoke-WCMDump) **-- Hutoa vitambulisho vya kuingia kutoka kwa Kidhibiti cha Vitambulisho. Imepatikana.**\
@@ -2615,7 +2615,7 @@ Ukifanikiwa **kuteka DLL** ambayo **inapakiwa** na **mchakato** unaoendeshwa kam
 **Inatekeleza**
 
 [**Watson**](https://github.com/rasta-mouse/Watson) -- Tafuta udhaifu unaojulikana wa kupandisha marupurupu (inahitaji kutengenezwa kwa VisualStudio) ([**iliyokusanywa mapema**](https://github.com/carlospolop/winPE/tree/master/binaries/watson))\
-[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Huchunguza mfumo mwenyeji kutafuta usanidi usio sahihi (ni zaidi zana ya kukusanya taarifa kuliko ya kupandisha marupurupu) (inahitaji kutengenezwa) **(**[**iliyokusanywa mapema**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt)**)**\
+[**SeatBelt**](https://github.com/GhostPack/Seatbelt) -- Huchunguza mashine mwenyeji kutafuta mipangilio isiyo sahihi (ni zana zaidi ya kukusanya taarifa kuliko ya kuongeza marupurupu) (inahitaji kukompailiwa) ([**iliyokompailiwa mapema**](https://github.com/carlospolop/winPE/tree/master/binaries/seatbelt))\
 [**LaZagne**](https://github.com/AlessandroZ/LaZagne) **-- Hutoa vitambulisho vya kuingia kutoka programu nyingi (exe iliyokusanywa mapema kwenye GitHub)**\
 [**SharpUP**](https://github.com/GhostPack/SharpUp) **-- Toleo la PowerUp lililohamishiwa C#**\
 [~~**Beroot**~~](https://github.com/AlessandroZ/BeRoot) **~~**~~ -- Angalia usanidi usio sahihi (programu inayotekelezeka iliyokusanywa mapema kwenye GitHub). Haipendekezwi. Haifanyi kazi vizuri katika Win10.\

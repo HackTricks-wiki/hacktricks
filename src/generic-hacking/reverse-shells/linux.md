@@ -6,7 +6,7 @@ Ikiwa una maswali kuhusu ganda lolote kati ya haya, unaweza kuyakagua kwa [expla
 
 ## <span class="translation-source-anchor" id="full-tty"></span>TTY Kamili
 
-**Baada ya kupata shelli ya kurudi nyuma**[ **soma ukurasa huu ili kupata TTY kamili**](full-ttys.md).
+**Ukishapata ganda la nyuma**[ **soma ukurasa huu ili kupata TTY kamili**](full-ttys.md).
 
 Mizigo msingi ya shelli za kurudi nyuma iliyokusanywa hapa chini pia imeandikwa katika karatasi za kudokeza za HighOn.Coffee na PayloadsAllTheThings; hakikisha kuwa mkalimani na huduma zinapatikana kwenye lengwa kabla ya kuchagua mojawapo.<sup>[[1]](#references)[[4]](#references)</sup>
 
