@@ -1024,7 +1024,7 @@ Bẻ khóa hàm băm ứng dụng phổ biến
 ## <span class="translation-source-anchor" id="references"></span>Tài liệu tham khảo
 
 - [1] [Bên trong GoBruteforcer: cấu hình máy chủ mặc định do AI tạo, mật khẩu yếu và các chiến dịch tập trung vào tiền mã hóa](https://research.checkpoint.com/2026/inside-gobruteforcer-ai-generated-server-defaults-weak-passwords-and-crypto-focused-campaigns/)
-- [2] [John, công cụ bẻ khóa: `office2john.py`](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
+- [2] [Mã nguồn cho công cụ chuyển đổi `office2john.py` của John the Ripper](https://github.com/openwall/john/blob/bleeding-jumbo/run/office2john.py)
 - [3] [Ví dụ về hàm băm Hashcat và các chế độ Microsoft Office](https://hashcat.net/wiki/doku.php?id=example_hashes)
 - [4] [Tấn công kết hợp của Hashcat](https://hashcat.net/wiki/doku.php?id=combinator_attack)
 - [5] [Lập kế hoạch quản lý thông tin xác thực](https://pentestpartners.com/security-blog/estate-planning-of-credentials)
